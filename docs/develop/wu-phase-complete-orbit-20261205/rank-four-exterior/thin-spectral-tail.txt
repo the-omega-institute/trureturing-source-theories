@@ -1,0 +1,78 @@
+A uniform rank-three and rank-four thin-tail sector from the same CAR bound
+
+Use the actual original signed two-mode model, root odds (2,16),
+in all-rank-two.txt. Let L=λ_3+λ_4 be the total joint spectral tail
+and q the actual cold empty occupation. For supported top roots
+r,1 with 7/4≤r≤7/3, q≤11/200 and L≤10^−6, the original deficit
+of every complex physical frame is strictly greater than 1/8000.
+In particular no state in the original unfinished low-occupation
+interval can have nonpositive deficit and L≤10^−6. This last
+conclusion uses the already derived separated A localization of
+the top ratio of every hypothetical nonpositive state. The
+statement applies with tied lower roots and all allowed ranks.
+
+Write the roots r,1,c,d, their total cube sum T=(r³+1)/(1−L),
+and m_hi=k(1,r)/(4T). Thus T<15 and c,d≤1/20, since c³≤LT.
+Write H and S for the two unnormalized spectral blocks of ρ,
+with masses 1−L and L. Put w_h=Tr H P_w, and q the true total
+cold occupation. These blocks retain the original eigenvectors
+and the same signed jumps, and w−w_h≤L.
+
+Warm energy and the actual high-support transitions. Use the
+same adjusted degree prices from all-rank-two.txt with v=19/20,
+a_f=765/364, D_c=4γ(256r²+16r), μ_1=v k(1,r)−a_f+D_c and
+the other μ_i zero. For high rows subtract a_f r_i³ from v k_ij.
+For low rows use v k_ij with no subtraction. Add D_c on cells
+12 and 21. The high block of slacks is identical to the rank-two
+case. The low-low slacks are all nonnegative by k≥0.
+For u∈{r,1} and z∈{c,d} one has
+k(u,z)≥2(39/20)²u³>7u³ and
+k(z,u)≥(9/10)²u³, since 0≤z≤u/20. These make the mixed slacks
+positive, using μ_1<7/4, v=19/20, r³>5 and a_f<3.
+Taking the four degree sums therefore gives
+  v(E_w−m_hi)≥f(w_h−1/T)+γ(256r²+16r)(1−W_12−W_21)/T,
+  f=α log8.
+Also E_w≥m_hi by the six-cost bound. Indeed A≥k(1,r),
+B≥(81/100)(r³+1)>13/27≥k(1,r), and every triangle either
+isolates r (cost at least 3r³/2) or contains an edge from r
+to c or d (cost at least (81/200)r³).
+
+Cold energy. The true cold compression has total diagonal term
+at most 272q(1−q), by the same weighted Jensen argument on all
+four eigenlines. Within the high block, off-diagonals cost at
+most (256r²+16r)(1−W_12−W_21)/T by the literal CAR (L1).
+Within the low block, off-diagonals cost at most 272L:
+bound the entire nonnegative low-block mixed traces by L, each
+via Schatten Hölder and the norm-one cold jump.
+There remain only high-low cross terms. For high target and
+low source, use ||S^p||_op≤L^p and J_cJ_c*=P_c, the actual
+cold empty projection. As the least positive eigenvalue of
+H is 1/T, its supported cube-root inverse is at most
+T^(1/3)<3. Thus
+  Tr H^(2/3) J_c S^(1/3) J_c* ≤ 3q L^(1/3),
+  Tr H^(1/3) J_c S^(2/3) J_c* ≤ 9q L^(2/3).
+The other orientation costs at most L^(2/3) and L^(1/3),
+respectively, by Schatten Hölder and Tr H≤1. Summing with the
+actual exponent coefficients gives the additional mixed penalty
+  (768q+16)L^(1/3)+(144q+256)L^(2/3).
+All these inequalities remain valid at L=0 by continuity.
+
+Entropy and signed deficit. The actual joint entropy splits as
+  S_vN(ρ)=h(L)+(1−L)S_vN(ω_r)+L S_vN(S/L),
+as H,S have orthogonal supports. If L=0 use the continuous
+convention. The two Gibbs fields are still functions of w and
+q. Combining the warm estimate, its spare (1−v)(E_w−m_hi)≥0,
+and the cold estimate gives
+  Δ≥ F(q)+(1−L)G_w(r)+α h(L)
+      −α L log9
+      −γ[272L+(768q+16)L^(1/3)+(144q+256)L^(2/3)].
+For the warm entropy error use w−w_h≤L and the Gibbs constant
+α log(9/8) applied to the low mass, totalling α L log9;
+the low normalized entropy is nonnegative and can be dropped.
+There is no substitution of a different cold marginal.
+Use F(q)>19/40000, G_w(r)≥0, α<1 and log9<3.
+At q≤11/200 and L≤10^-6, the subtracted terms total at most
+  3·10^-6+γ[272·10^-6+(768·11/200+16)/100+
+                          (144·11/200+256)/10000].
+The resulting rational difference is greater than 1/8000.
+This proves the claimed all-rank sector, with strict positivity.

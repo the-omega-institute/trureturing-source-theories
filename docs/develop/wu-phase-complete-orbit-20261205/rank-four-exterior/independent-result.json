@@ -1,0 +1,118 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "theory_pin": "73722774e7aa582fce9d21b4cc21c357dccb5873",
+    "theory_pr": 450,
+    "decisive_answer": "No genuine full-rank physical state outside the stated open root box, including its boundary, can have nonpositive original signed cubic deficit at root odds (2,16).",
+    "validated_results": [
+      {
+        "claim": "exterior localization",
+        "open_box": {
+          "r": [
+            "49/25",
+            "51/25"
+          ],
+          "c": [
+            "7/100",
+            "1/5"
+          ],
+          "d_over_c": [
+            "4/25",
+            "41/50"
+          ]
+        },
+        "local_exterior_floor": "1/200000",
+        "physical_local_domain": "7/4 <= r <= 7/3, 0 <= d <= c <= 31r/100",
+        "outside_local_domain": "excluded by accepted rank-independent occupation, marginal, six-cost and triangle suppliers"
+      },
+      {
+        "claim": "small lower-root ratio sector",
+        "root_condition": "d <= c/7",
+        "eigenvalue_condition": "lambda_4 <= lambda_3/343",
+        "strict_deficit_floor": "1/100000",
+        "scope": "entire physical sector, using quantitative inherited cuts outside the scalar-localization region"
+      }
+    ],
+    "normalization": {
+      "reference_root": "second-largest actual joint cube root",
+      "roots": "(r,1,c,d)",
+      "eigenvalues": "(r^3,1,c^3,d^3)/(1+r^3+c^3+d^3)",
+      "q": "Tr rho J_c J_c* = (Tr_w rho)_00, actual cold empty occupation",
+      "jumps": [
+        "e tensor I",
+        "Z tensor e"
+      ],
+      "deficit": "E_2(rho;J_w)+E_16(rho;J_c)-[255/(1456 log 2)]D_rel(rho||d_2 tensor d_16)"
+    },
+    "analytic_checks": [
+      "signed complex CAR high-high payment",
+      "substochastic cold two-row rearrangement",
+      "shared actual row budget for cold diagonal and high-target low-source mixed terms",
+      "arbitrary lower warm ratio prices, including negative dual prices",
+      "both lower warm entropy branches and exact Gibbs field",
+      "monotone entropy endpoint bounds with L < 1/8",
+      "all seven closed exterior rectangles and boundary faces",
+      "full-rank B-pairing coercivity and inherited spectral exhaustion"
+    ],
+    "replay": {
+      "python": "3.12.13",
+      "companion_exit_code": 0,
+      "independent_exit_code": 0,
+      "accepted_rank_three_bytes_match_pin": true,
+      "old_rank_three_cover_repeated": false,
+      "exterior_leaf_counts": [
+        31,
+        629,
+        17629,
+        2023,
+        3022,
+        9076,
+        5970
+      ],
+      "exterior_total": 38380,
+      "ratio_leaf_counts": [
+        3633,
+        1400
+      ],
+      "ratio_total": 5033,
+      "independent_method": "separately implemented Fraction endpoint formulas, independent 40-term log constants on 10^20 grid and 24-term 60-bit downward variable logs; exact leaf-volume and exterior-volume checks",
+      "independent_statistics": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-four-exterior-audit/independent-statistics.json"
+    },
+    "uniform_conditioning": {
+      "valid": true,
+      "older_least_eigenvalue_bound": "lambda_4 > 1/(344*10^6), using thin-tail and ratio sectors",
+      "stronger_box_consequence": "lambda_4 > 21952/148281381327",
+      "spectral_condition_number": "lambda_1/lambda_4 < 2072671875/343",
+      "applies_to": "any remaining nonpositive normalized physical state; does not require spectral gap separation"
+    },
+    "remaining_scope": "The open box remains unresolved over genuine complex physical frames and actual occupation. It contains the Gibbs equality state D with roots (2,1,1/8,1/16). No proof of unrestricted full-rank nonnegativity, other odds, modes, signs, exponents, or the full Wu conjecture is claimed.",
+    "defects": [],
+    "presentation_clarifications": [
+      "For full rank, use the B coercivity vectors (sqrt(r^3),1) and (sqrt(8c^3),sqrt(8d^3)).",
+      "Warm dual prices may be negative; only their stated upper bounds are required.",
+      "The upper occupation cut uses the inherited union, including sections 73-78; Theorem 78.3 alone states only its displayed interval."
+    ],
+    "evidence_scope": "Ordinary analytic proof validation and fresh exact rational covers. Accepted earlier rank-three and historical supplier proofs are inherited. No Lean/kernel or official conjecture acceptance.",
+    "artifacts": {
+      "audit.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-four-exterior-audit/audit.txt",
+      "replay-companions.py": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-four-exterior-audit/replay-companions.py",
+      "companion-replay-output.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-four-exterior-audit/companion-replay-output.txt",
+      "independent-cover.py": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-four-exterior-audit/independent-cover.py",
+      "independent-replay-output.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-four-exterior-audit/independent-replay-output.txt",
+      "independent-statistics.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-four-exterior-audit/independent-statistics.json",
+      "source-pins.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-four-exterior-audit/source-pins.json"
+    },
+    "constraints": {
+      "shared_theory_read_only": true,
+      "builds": false,
+      "lean": false,
+      "repo_writes": false,
+      "publication": false,
+      "new_worker": false,
+      "network": false
+    },
+    "cleanup": "Both audit processes exited 0. No worktree, download cache, or extraction temporary was created; persistent audit evidence retained in the assigned directory."
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-four-exterior-audit/audit.txt"
+}

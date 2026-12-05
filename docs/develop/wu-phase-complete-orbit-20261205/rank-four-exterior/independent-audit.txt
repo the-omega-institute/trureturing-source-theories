@@ -1,0 +1,344 @@
+Independent review: original signed Wu cubic exterior localization
+Verdict: APPROVE (ordinary mathematical proof with exact rational replay).
+Date: 2026-12-05.
+
+Decisive conclusion
+
+No genuine complex full-rank trace-one physical state outside
+  49/25 < r < 51/25,  7/100 < c < 1/5,  4/25 < d/c < 41/50
+can have nonpositive original signed deficit at cube-root Gibbs odds (2,16).
+Every boundary face is excluded, as well as the exterior. On the exterior
+inside the broader physical localization 7/4 <= r <= 7/3, c <= 31r/100,
+the deficit is strictly greater than 1/200000. The earlier quantitative
+occupation, marginal and spectral cuts exclude its complement. This is
+not a proof of positivity throughout the retained open box.
+
+The d <= c/7 result and its 1/100000 local floor are also valid. Its stated
+uniform 1/100000 floor on the entire physical sector lambda_4 <= lambda_3/343
+follows by the quantitative inherited cuts, as detailed below.
+
+Scope and provenance
+
+The shared Theory checkout was read only. Exact pinned revision:
+  73722774e7aa582fce9d21b4cc21c357dccb5873
+  Theory #450: prove all complex rank-three Wu states at odds (2,16).
+Its HEAD matched this revision when inspected. Pinned Git bytes were read
+with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. The accepted
+all-rank-three.txt and rank-three-replay.py are exact byte matches to
+  docs/develop/wu-phase-complete-orbit-20261205/rank-three/.
+Their respective SHA256 values are
+  79df203d3de6a978bb3ba6b1fac9714041d197b73c4aae4c4756920c6d90e248
+  ac1423c00f3aa1a6320d58d550984382063170bec01f8134ea803a4f4fedfbd6.
+Full reviewed input and pinned source hashes are in source-pins.json.
+
+The external problem is Jinsong Wu, arXiv:2610.33686v1, Remark 3.15,
+(3.54)-(3.55), with the one-qubit supplier Theorem 3.1:
+  https://arxiv.org/html/2610.33686v1#S3.E54
+I checked the retained source-equation transcription and the pinned Theory
+normalization, rather than fetching a different external revision.
+The main pinned source is
+  docs/develop/theory/ContextualSpacetimeQuantum/
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md,
+particularly (109.1), Theorems 109.1 and 118.1, Lemma 125.1,
+and sections 130-134. The occupation and marginal suppliers are in
+WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md, sections 40,42,44,45.
+Accepted rank-three arguments and their historical supplier replays were
+used as source; the old two-dimensional rank-three cover was not rerun.
+This audit is not Lean/kernel validation, official conjecture acceptance,
+or an independent re-proof of every historical inherited theorem.
+
+1. Physical normalization and equality
+
+Let lambda_1 >= lambda_2 >= lambda_3 >= lambda_4 > 0 be the actual
+joint eigenvalues. The normalization is exactly
+  r=(lambda_1/lambda_2)^(1/3),
+  c=(lambda_3/lambda_2)^(1/3),
+  d=(lambda_4/lambda_2)^(1/3),  u=d/c,
+  T=1+r^3+c^3+d^3,  lambda=(r^3,1,c^3,d^3)/T.
+Thus the reference root is the second-largest joint root; r is a spectral
+ratio, not a change in the fixed warm Gibbs root odds 2.
+
+With e=|0><1| and Z=diag(1,-1), the literal jumps are
+  J_w=e tensor I,  J_c=Z tensor e,
+and D=d_2 tensor d_16, d_t=diag(1,t^3)/(1+t^3). Ordinary trace and natural
+logarithms are used. The energy is
+  E_t=9/[4(1+t^3)] {Tr rho(t^3 JJ*+J*J)
+        -t^2 Tr rho^(2/3) J rho^(1/3) J*
+        -t Tr rho^(1/3) J rho^(2/3) J*}.
+The deficit is Delta=E_w+E_c-alpha D_rel(rho||D), with
+  alpha=255/(1456 log 2), gamma=9/16388, theta=71/156.
+Every jump weight below is from this single actual complex eigenframe.
+In particular q=Tr rho J_c J_c*=sigma_00, sigma=Tr_w rho,
+is the actual cold empty occupation, not a spectral product parameter.
+
+For an original nonzero PSD observable X, Y=D^(1/6) X D^(1/6),
+rho=Y^3/Tr Y^3; its homogeneous deficit is (Tr Y^3) Delta.
+This invertible sandwich and positive spectral power preserve rank.
+X=0 has zero deficit and no normalized roots. The interior contains
+rho=D, whose normalized roots are (2,1,1/8,1/16) and u=1/2;
+its deficit is zero. No equality state has been removed or declared
+strictly positive by the exterior result. No claim about all interior
+equality cases is made.
+
+2. Cold two-row rearrangement and shared diagonal budget
+
+Write C_ij=|<v_i,J_c v_j>|^2 and p_i=sum_j C_ij. The partial-isometry
+initial/final projections are complementary, so each row and column sum
+is at most one, and C_ii <= p_i(1-p_i). Set
+  a=sum_i lambda_i C_ii,
+  x=sum_{i=1,2} lambda_i(C_i3+C_i4), q=sum_i lambda_i p_i.
+Weighted Jensen gives a <= q-q^2. The same row masses give a <= q-x.
+Therefore a <= q-max(q^2,x). These are simultaneous constraints on one
+physical matrix, and include the lower diagonal entries.
+
+The high-target mixed contribution from the low columns is at most b x,
+where b=256c+16c^2. Indeed, its coefficient relative to lambda_i is
+  256 z/r_i+16 z^2/r_i^2 <= b, z in {c,d}, r_i in {r,1}.
+For every q and x>=0,
+  b x-272 max(q^2,x) <= -(272-b)q^2.
+For x<=q^2 use bx<=bq^2; for x>=q^2 use b<272.
+Consequently the diagonal and these off-diagonal terms cannot spend
+independent copies of a row budget. Their sum is at most
+  272q-(272-b)q^2.
+The largest allowed c=217/300 gives b<272, checked exactly.
+
+For the remaining low-target rows, include both low loops only to enlarge
+the off-diagonal upper bound. The 2-by-4 rectangular submatrix is row and
+column substochastic. For source coefficients y_1>=y_2>=y_3>=y_4>=0
+and target coefficients x_3>=x_4>=0, let z_i=sum_j C_ij y_j.
+Row 3 gives z_3<=y_1, and both rows together give z_3+z_4<=y_1+y_2.
+The latter follows from column weights in [0,1] with total at most two.
+Thus x_3 z_3+x_4 z_4 <= x_3 y_1+x_4 y_2, by writing it as
+(x_3-x_4)z_3+x_4(z_3+z_4). Applying this separately to
+(c^2,d^2) against (r,1,c,d), and (c,d) against (r^2,1,c^2,d^2), gives
+  A=(256c^2 r+16cr^2+256d^2+16d)/T.
+Adding the low loops here is harmless overcounting in an upper bound;
+the diagonal estimate continues to concern the true diagonal quantity.
+
+Finally pinned Lemma 125.1 is the all-complex three-square identity for
+the literal signed jumps. It gives C_12+C_21 <= 1-W_12-W_21.
+The high-high coefficient is at most (256r^2+16r)/T. Accordingly the
+entire mixed cold quantity is at most
+  272q-(272-b)q^2+A+D_c(1-S_w)/(4T gamma),
+  D_c=4 gamma(256r^2+16r), S_w=W_12+W_21.
+No unsigned substitution, real-frame restriction, independent cold-row
+relaxation, or changed physical occupation enters this argument.
+
+3. Arbitrary lower-ratio warm prices
+
+Use a_f=765/364, beta=(3-a_f)/2, and inherited high prices
+  mu_1=k(1,r)-a_f+D_c, mu_2=0,
+  k(x,y)=(2x-y)^2(2x+y).
+For c<=7/20 subtract a_f r_i^3 from all four warm target rows.
+For S=c^3+d^3>0 put
+  M=min(k(d,c)-a_f d^3, beta S),
+  mu_3=M c^3/S, mu_4=M d^3/S.
+These are real dual prices; nonnegativity is not required. In particular
+M can be negative near u=1/2. What the cross-cell and loop proofs require
+is mu_i<=beta r_i^3, which holds from M<=beta S. The inherited high-low
+slacks therefore remain valid for either lower root, since 0<=d<=c and
+the worst endpoint used there is c. The large-c comparison still needs
+the physical hypothesis c/r<=31/100; certifying larger scalar rectangles
+does not enlarge the domain of that warm lemma.
+
+The lower loop adjusted cost is (3-a_f)r_i^3=2 beta r_i^3,
+so both loop slacks are nonnegative. The 43 price sum is exactly M,
+covered by k(d,c)-a_f d^3. For the reversed cell the directed difference is
+  [k(c,d)-a_f c^3]-[k(d,c)-a_f d^3]
+  =(c-d)[(7-a_f)(c^2+d^2)+(5-a_f)cd] >= 0.
+Thus every new cell is covered, even when the prices are negative.
+At S=0 set both lower prices to zero by convention. For c>=7/20 omit
+both lower row fields and use zero lower prices; the same large-c
+high-low checks apply because d<=c and k(x,r) decreases up to x=r/2.
+Warm degree identities sum these slacks and pay the high-high cold charge
+exactly once.
+
+The actual entropy is
+  h(L)+(1-L)h(1/(1+r^3))+L h(d^3/S), L=S/T.
+The high contribution is (1-L)G_w(r)>=theta k(1,r)/(4T).
+After the warm fields, the lower contribution for c<=7/20 is
+  M/(4T)+alpha L h(d^3/S)-alpha L log(9/8).
+If M=k(d,c)-a_f d^3, this is exactly L times the diagonal warm-qubit
+deficit with empty probability d^3/S. Wu's one-mode inequality makes it
+at least theta k(d,c)/(4T). If M=beta S, dropping the positive binary
+entropy gives [(beta/4)-alpha log(9/8)]L. The coefficient is positive
+by exact logarithm enclosures. The minimum of these two bounds is valid
+without deciding which branch attains M. The limit at d=0 is continuous.
+For c>=7/20 the valid lower contribution is
+  alpha L h(d^3/S)-alpha L log 9,
+since the omitted actual lower warm occupation is at most L.
+
+For d/c<=1/7 the simpler prices beta c^3,beta d^3 are valid because
+  k(1/7,1)>beta+(a_f+beta)/343.
+The normalized slack decreases to its worst endpoint u=1/7; the forward
+k(u,1) decreases on [0,1/7] while the subtracted u^3 term increases.
+The reversed cell is again covered by the directed difference above.
+This proves the simpler ratio certificate independently of the new
+arbitrary-ratio construction.
+
+4. Scalar reduction, entropy bounds and exact arithmetic
+
+The exact physical relative entropy is
+  log(9/8)+w log8+log(4097/4096)+q log4096-S_vN(rho).
+In particular gamma*4095-alpha log4096=-gamma*(352/91).
+Combining the preceding estimates cancels the paid cold charge and
+minimizes the positive q quadratic over all real numbers. Enlarging its
+minimization domain supplies a lower bound for every actual q; it does
+not assert that the minimizing real number is the physical occupation.
+The resulting expression is the one displayed in localization Section 3.
+
+For the small-c branch, h(L)>=L(1-L+log(1/L)). Its derivative is
+log(1/L)-2L>0 throughout 0<L<=1/8. For the large-c branch,
+  h(L)+L h(d^3/S)
+  =-lambda_3 log lambda_3-lambda_4 log lambda_4
+       -(1-L)log(1-L)
+  >=-lambda_3 log lambda_3-lambda_4 log lambda_4+L(1-L).
+The functions L(1-L) and -x log x increase on the ranges used:
+L<=1/8 and lambda_3,lambda_4<=1/8<1/e. The whole enlarged cover
+has L<1/8, not just its physical subset, checked exactly. Thus the
+endpoint substitutions in both entropy formulas are in the right
+direction. In particular the large-c checker keeps the conditional
+lower entropy; it does not discard it while using the stronger bound.
+
+T, L and each root are enclosed by monotone endpoints with d=c u.
+The negative mixed term uses an upper numerator and lower T. The negative
+q-square minimum uses the lower positive 272-b. The high warm square
+uses the distance of the r interval from 2. The lower warm square uses
+the distance of the u interval from 1/2 and lower c^3(1+2u), over upper T.
+Positive coefficients use lower logarithm constants; negative charges
+use upper constants. All these substitutions are valid, including on
+tied roots and zero boundaries of the scalar cover.
+
+The supplied logarithm implementation uses the positive atanh series,
+exact power-of-two reduction and downward integer rounding. Its variable
+log is called only at reciprocals of masses <=1/8, so its binary shift
+exponent is nonnegative. There is no hidden negative-shift domain call.
+The constant series tails are correct geometric upper bounds.
+
+replay-companions.py executed the exact original rank-four checkers after
+loading the exact accepted rank-three constants and slack assertions,
+skipping only the two already accepted rank-three verify(...) calls.
+Python 3.12.13, assertions enabled; exit 0. Original checker SHA256:
+  localization: 3d4312363d60d908dd850bcea63d851e97a447ac5cde5cd11c93d66200c3d631
+  ratio:        745abb79f1a812442190765ff71049b12fe0a09fb50ed9b3bc15bfa76e8c3dc4
+Fresh output is companion-replay-output.txt.
+
+independent-cover.py imports no author checker or proof code. It separately
+implements the scalar endpoint formulas, the two-dimensional ratio bound,
+40-term constant log brackets rounded outwards on a 10^20 grid, and
+24-term variable logs rounded down on a 60-bit grid. It verifies exact
+leaf volumes, coverage of boundary intersections, and the total exterior
+volume identity. Its full replay exited 0 with empty stderr.
+
+Exterior boxes: accepted leaf counts (maximum depth)
+  full r, c in [0,7/100], full u:                 31 (11)
+  full r, c in [1/5,7/20], full u:               629 (15)
+  full r, c in [7/20,217/300], full u:         17629 (21)
+  r in [7/4,49/25], center c, full u:           2023 (19)
+  r in [51/25,7/3], center c, full u:           3022 (21)
+  center r,c, u in [0,4/25]:                    9076 (21)
+  center r,c, u in [41/50,1]:                   5970 (19)
+Total 38380, all strictly above 1/200000. Independently rounded minimum
+accepted leaf floor is 500049422911/100000000000000000 > 1/200000.
+
+Ratio boxes: 3633 leaves (depth 21) and 1400 leaves (depth 16), total
+5033, all strictly above 1/100000. The independent counts exactly match
+the companion counts. independent-statistics.json gives every region's
+exact volume and rounded-down minimum leaf floor; independent-replay-output.txt
+gives the terminal PASS results. Finite exact covering, not numerical
+optimization or random fixtures, certifies the scalar inequalities.
+
+The seven exterior rectangles cover the complement of the stated open
+box in [7/4,7/3] x [0,217/300] x [0,1]. Split first by c, then by r
+within the center-c interval, then by u within the center-r,c rectangle.
+All intervals are closed; shared faces are included. Interiors do not
+overlap. The independent exact sum of their volumes is the enclosing
+volume minus the inner volume. The analytic physical domain is a subset
+of this cover, because c<=31r/100 implies c<=217/300.
+
+5. Exhaustion beyond the broad localization
+
+The accepted occupation and marginal cuts are rank independent. A
+hypothetical Delta<=0 must have q<1/5, s<23/1000, and E_w<h_*.
+Ky Fan applied to the rank-two marginal-line projection gives L<=s.
+The full-rank B cost is k(c,r)+k(d,1). For each cell the inherited
+square-root coercivity gives
+  B/(4T)>=(2/9)(sqrt(1-L)-sqrt(8L))^2>121/1800.
+Here the two vectors are (sqrt(r^3),1) and
+(sqrt(8c^3),sqrt(8d^3)); their norms are sqrt(T(1-L)) and
+sqrt(8TL). Thus the rank-three B exclusion extends to four roots
+without omitting the second low component. The uniform triangle floor
+is 1/96. The remaining A cost contains k(1,r) plus nonnegative k(d,c),
+so its first pair alone forces 7/4<r<7/3 as in the accepted proof.
+Finally
+  (c/r)^3 <= L(1+r^(-3))/(1-L) < (31/100)^3.
+The inequality replaces the rank-three equality, in the safe direction.
+This proves exhaustion for full rank without importing a rank-three-only
+identity as an equality. The seven-box strict floor now excludes the
+entire exterior, proving the decisive conclusion.
+
+For the global ratio-sector 1/100000 floor, the high-q bounds are at
+least gamma*256/(5000)>1/100000 on [1/5,7/20] and gamma/2 thereafter;
+the large-s bound is 72/512125. With L<23/1000, upper spectral ratios
+outside [7/4,7/3] have first-A cost at least (977/1000)*13/1480,
+whereas the B and triangle floors are larger. The bulk bound yields
+  theta*(977/1000)*(13/1480)-243/64000
+  =3869/35520000 > 1/100000.
+Within the r bracket, c/r>31/100 is impossible when L<=s<23/1000.
+Rank-one boundary states have the inherited pure/high-purity bounds;
+one can also bound each diagonal compression by w(1-w), q(1-q)
+directly, obtaining a much larger positive warm remainder.
+Thus no weak positivity or boundary limit replaces the claimed strict
+ratio-sector floor.
+
+6. Conditioning and the remaining box
+
+The thin-tail sector is consistent with the same physical cold q. Its
+cross-term estimates and signed CAR payment use the original jumps.
+I checked its warm mixed-cell constants and exact terminal inequality:
+  19/40000-3*10^(-6)
+  -gamma[272*10^(-6)+(768*11/200+16)/100
+                       +(144*11/200+256)/10000] > 1/8000.
+Using the inherited upper occupation union (including sections 73-78,
+not Theorem 78.3 in isolation) allows q<=11/200 for a remaining state.
+Hence L>10^(-6). Combining this with d>c/7 gives
+  lambda_4 > L/344 > 1/(344*10^6).
+This is a valid conservative uniform least-eigenvalue consequence.
+
+The new open box yields a stronger conditioning result without needing
+the thin-tail sector or any additional occupation replay. The function
+  lambda_4=c^3 u^3/[1+r^3+c^3(1+u^3)]
+is increasing in c and u and decreasing in r. Consequently every
+remaining hypothetical nonpositive state satisfies
+  lambda_4 > [(7/100)*(4/25)]^3 /
+       [1+(51/25)^3+(7/100)^3+((7/100)*(4/25))^3]
+           =21952/148281381327 (approximately 1.48043*10^(-7)).
+Also lambda_1/lambda_4=(r/(cu))^3 < (1275/7)^3
+  =2072671875/343 (approximately 6.04278*10^6).
+These are conditions on the actual density, not an inverse-regularity
+claim about an arbitrary unnormalized observable. The argument needs
+no lower bound on spectral gaps: repeated roots were allowed throughout.
+
+The retained interior remains a full physical complex-frame problem.
+Its Gibbs equality state is included; no assertion that every interior
+state has positive or nonnegative deficit follows from this certificate.
+Other odds, additional modes, arbitrary commutation signs and exponents,
+and Wu's full hypercontractive conjecture are outside this review.
+
+There is no substantive mathematical defect requiring repair in the
+reviewed exterior or ratio proof. For a manuscript expansion, the explicit
+full-rank B-vector comparison, the allowance of negative warm dual prices,
+and the actual Gibbs-field identity above remove potential ambiguities.
+The earlier occupation-union suppliers remain inherited, not re-certified
+by this worker.
+
+Execution and cleanup
+
+No Lean, build, repository write, publication, new worker, network call,
+shared-source modification or worktree creation was performed. All newly
+written review files are in this assigned research directory, except the
+explicit runner-owned result.json and completion.sentinel required by the
+artifact contract. All arithmetic processes reached real exit code 0.
+No running audit process or disposable worktree remains. The scripts,
+source hashes, statistics and outputs are retained here as audit evidence;
+there are no download/extraction caches or expendable temporary products.

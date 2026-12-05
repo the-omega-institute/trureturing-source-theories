@@ -1,0 +1,118 @@
+Strict full-rank Wu sector with d≤c/7, uniformly over complex frames
+
+Use the original signed cubic two-mode Wu deficit at root odds
+(2,16). For ordered roots (r,1,c,d) with 7/4≤r≤7/3,
+0≤d≤c/7 and c≤31r/100, every physical complex frame satisfies
+Δ>1/100000, at every actual cold occupation q. In particular
+any hypothetical nonpositive state in the full original
+problem must have λ_4>λ_3/343, after the established
+occupation and spectral cuts. This includes positive
+full-rank states with sizable spectral tail.
+
+Use the constants and warm and cold weights of all-rank-three.txt.
+Let T=1+r³+c³+d³ and L=(c³+d³)/T. The upper spectral qubit
+is still ω_r. The global spectral entropy is now
+h(L)+(1−L)S(ω_r)+L h(d³/(c³+d³)), with the last summand
+nonnegative. Drop this last summand for the lower deficit.
+
+Warm degree certificate. Use exactly the warm dual in
+all-rank-three.txt, with prices μ_1=k(1,r)−a_f+D_c,
+μ_2=0. In the c≤7/20 case also subtract the warm field
+a_f r_i³ on both lower rows and use the lower prices
+μ_3=β c³, μ_4=β d³, β=(3−a_f)/2. All cells joining the
+high and low sets satisfy the same bounds as in the
+rank-three proof. For low vertex i the positive root
+is no greater than c, so the outgoing high→low
+cost decreases at worst to the old bound with c, and
+the reverse low→high cost decreases at worst to
+k(c,r) or k(c,1) since both c,d≤7/20 in this branch.
+The added lower price and field on each are at most
+their prior bound at c. Supported diagonals have
+nonnegative slack, zero on the two lower loops.
+
+The 43 low-pair cell is covered by
+  k(d,c)≥k(1/7,1)c³
+       >β c³+(a_f+β)d³
+for c>0. The strict rational comparison uses d/c≤1/7.
+The reverse 34 cost k(c,d)−a_f c³ is at least
+k(d,c)−a_f d³ by the directed difference identity
+with 7x²+5xy+7y² > a_f(x²+xy+y²).
+For c=0 both these cells have zero slack.
+In the c≥7/20 certificate omit both lower fields and prices.
+The high-low slacks follow from the same large-c comparison
+in all-rank-three.txt, and all low-low raw costs are
+nonnegative. This proves the actual warm comparison,
+with μ_3+μ_4 in place of the rank-three μ_3 and c³+d³
+in place of c³. The high-high cold charge is paid exactly
+as before by the physical CAR transition inequality.
+After the warm Gibbs and entropy fields the same M(L)
+from the rank-three argument results.
+
+Cold allocation. If p_i is the actual cold row sum in
+spectral line i and a=Σ_i λ_i C_ii, set
+x=Σ_{i=1,2}λ_i(C_i3+C_i4). Again a≤q−max(q²,x)
+by physical row mass and weighted Jensen. The high-target
+mixed contribution from both low source columns is at most
+b x with b=256c+16c², since c bounds both their roots.
+The remaining cold off contribution has a low target on
+row 3 or 4. For its upper bound add back both low loops,
+so all sources may be considered with positive weights.
+The resulting rectangular weights have row and column
+sums at most one, and total at most two.
+For real increasing source coefficients y_j ordered
+y_1≥y_2≥y_3≥y_4≥0 and target coefficients x_3≥x_4≥0,
+the weighted sum of x_i y_j over these two rows is at
+most x_3 y_1+x_4 y_2. Indeed the total weighted column
+sum is at most y_1+y_2, while row 3 alone is at most y_1.
+Split x_3 into x_4 and x_3−x_4 to get the claim.
+Apply this first to c²,d² and source roots and then to
+c,d and their squared source roots. The total cold low-
+target upper bound is therefore
+  A=(256c²r+16cr²+256d²+16d)/T.
+Adding back the loops here only increases the bound
+for OFF cells. The separate exact diagonal estimate
+still holds for the true mixed quantity.
+
+Thus the same rank-three scalar lower bound applies,
+with the updated T,L,A, including
+−γ λ_field²/[4(272−b)] after minimizing in the actual q.
+For all d≤c/7 bound A using d=c/7 in its numerator and
+d=0 in its denominator. The entropy lower and positive
+small-L coefficient use L at d=0. The negative large-L
+coefficient and warm denominator use d=c/7.
+The two-variable rank-four-ratio-replay.py certifies
+strictly more than 1/100000 on the two closed rectangles
+used in rank-three-replay.py. All rounding and coverage
+are exact, using the inherited arithmetic inputs.
+
+The original localization is rank independent. The bottom
+joint sum is now L=(c³+d³)/T but the same Ky Fan and
+triangle arguments force r in [7/4,7/3], c/r≤31/100
+for any Δ≤0. The occupation proof applies outside q≤1/5.
+Hence a nonpositive state would have d>c/7.
+The sign for general remaining faithful spectra is open.
+
+Uniform original floor and joint spectral conditioning
+
+The strict floor 1/100000 also holds on the entire physical
+state space with λ_4≤λ_3/343. Outside q≤1/5 or s<23/1000
+use the quantitative occupation or marginal cuts. If the
+upper ratio is outside [7/4,7/3] while L≤s<23/1000, the
+normalized A cost is at least (977/1000)·13/1480, the B
+cost at least 121/1800 and the triangle costs at least
+1/96. The bulk deficit bound gives the exact floor
+3869/35520000>1/100000, using the same physical signed
+formula. Inside the upper bracket, L≤s already forces
+c/r<31/100. Thus the proved scalar certificate applies.
+Rank one uses the inherited high-purity or occupation
+bounds.
+
+Together with the independently derived thin-spectral-tail.txt
+sector, this constrains any residual nonpositive full-rank
+state to L>10^−6 and λ_4>λ_3/343. For the thin-tail use the
+published upper occupation cut through Theorem 78.3 to retain
+q≤11/200. The two spectral constraints imply
+  λ_4>1/(344·10^6),
+so that the whole residual full-rank problem has uniform spectral
+conditioning. This consequence uses the actual spectral state,
+without a restriction on its complex eigenframe.

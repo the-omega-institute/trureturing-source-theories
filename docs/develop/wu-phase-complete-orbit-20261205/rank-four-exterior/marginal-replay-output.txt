@@ -1,0 +1,6 @@
+PASS root-box spectral fractions and lambda_4 > 1/7000000
+PASS simultaneous base ordinate bounds u0* < 39/1000, u1* > 99/100
+PASS first slope 16/5 and all three second-slope groups 37/50
+PASS exact strict warm threshold gap: 13442049/3635200000000
+PASS s-L < 3/400 and s < 9/1000 conditional on the sourced Theorem 101.1
+ALL EXACT MARGINAL CONSTANT CHECKS PASSED

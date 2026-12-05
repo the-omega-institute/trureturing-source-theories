@@ -1,0 +1,198 @@
+{
+  "theory_pin": "73722774e7aa582fce9d21b4cc21c357dccb5873",
+  "covers": [
+    {
+      "sector": "exterior",
+      "box": [
+        [
+          "7/4",
+          "7/3"
+        ],
+        [
+          "0",
+          "7/100"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "leaves": 31,
+      "maximum_depth": 11,
+      "volume": "49/1200",
+      "minimum_leaf_floor_rounded_down": "2743689405889/500000000000000000",
+      "target": "1/200000"
+    },
+    {
+      "sector": "exterior",
+      "box": [
+        [
+          "7/4",
+          "7/3"
+        ],
+        [
+          "1/5",
+          "7/20"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "leaves": 629,
+      "maximum_depth": 15,
+      "volume": "7/80",
+      "minimum_leaf_floor_rounded_down": "1040586258709/200000000000000000",
+      "target": "1/200000"
+    },
+    {
+      "sector": "exterior",
+      "box": [
+        [
+          "7/4",
+          "7/3"
+        ],
+        [
+          "7/20",
+          "217/300"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "leaves": 17629,
+      "maximum_depth": 21,
+      "volume": "49/225",
+      "minimum_leaf_floor_rounded_down": "101951076611/20000000000000000",
+      "target": "1/200000"
+    },
+    {
+      "sector": "exterior",
+      "box": [
+        [
+          "7/4",
+          "49/25"
+        ],
+        [
+          "7/100",
+          "1/5"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "leaves": 2023,
+      "maximum_depth": 19,
+      "volume": "273/10000",
+      "minimum_leaf_floor_rounded_down": "5010413947631/1000000000000000000",
+      "target": "1/200000"
+    },
+    {
+      "sector": "exterior",
+      "box": [
+        [
+          "51/25",
+          "7/3"
+        ],
+        [
+          "7/100",
+          "1/5"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "leaves": 3022,
+      "maximum_depth": 21,
+      "volume": "143/3750",
+      "minimum_leaf_floor_rounded_down": "626838330863/125000000000000000",
+      "target": "1/200000"
+    },
+    {
+      "sector": "exterior",
+      "box": [
+        [
+          "49/25",
+          "51/25"
+        ],
+        [
+          "7/100",
+          "1/5"
+        ],
+        [
+          "0",
+          "4/25"
+        ]
+      ],
+      "leaves": 9076,
+      "maximum_depth": 21,
+      "volume": "26/15625",
+      "minimum_leaf_floor_rounded_down": "500049422911/100000000000000000",
+      "target": "1/200000"
+    },
+    {
+      "sector": "exterior",
+      "box": [
+        [
+          "49/25",
+          "51/25"
+        ],
+        [
+          "7/100",
+          "1/5"
+        ],
+        [
+          "41/50",
+          "1"
+        ]
+      ],
+      "leaves": 5970,
+      "maximum_depth": 19,
+      "volume": "117/62500",
+      "minimum_leaf_floor_rounded_down": "2500615417297/500000000000000000",
+      "target": "1/200000"
+    },
+    {
+      "sector": "ratio",
+      "box": [
+        [
+          "7/4",
+          "7/3"
+        ],
+        [
+          "0",
+          "7/20"
+        ]
+      ],
+      "leaves": 3633,
+      "maximum_depth": 21,
+      "volume": "49/240",
+      "minimum_leaf_floor_rounded_down": "5001976372329/500000000000000000",
+      "target": "1/100000"
+    },
+    {
+      "sector": "ratio",
+      "box": [
+        [
+          "7/4",
+          "7/3"
+        ],
+        [
+          "7/20",
+          "217/300"
+        ]
+      ],
+      "leaves": 1400,
+      "maximum_depth": 16,
+      "volume": "49/225",
+      "minimum_leaf_floor_rounded_down": "50248210791/5000000000000000",
+      "target": "1/100000"
+    }
+  ],
+  "lambda4_lower_bound": "21952/148281381327",
+  "spectral_condition_number_upper_bound": "2072671875/343",
+  "thin_tail_lower_bound": "56339/409700000"
+}

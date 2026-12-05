@@ -1,0 +1,106 @@
+Rigorous full-rank Wu localization to a three-root box
+
+In the original two-mode signed cubic Wu model at actual
+root odds (2,16), write the ordered joint positive roots
+as (r,1,c,d) after individual homogeneous normalization,
+and put u=d/c. Every physical full-rank state with Δ≤0
+must satisfy the strict spectral constraints
+  49/25<r<51/25,  7/100<c<1/5,  4/25<u<41/50.
+This holds for all complex eigenframes and actual occupations.
+On the exterior of this box within the already localized
+physical region [7/4,7/3], c≤31r/100 the proof gives the
+actual signed floor Δ>1/200000. The exterior outside that
+larger region is excluded by inherited quantitative cuts.
+
+1. Common physical cold bound
+
+Use T=1+r³+c³+d³, L=(c³+d³)/T and the exact warm and
+cold coefficients of all-rank-three.txt. Every step
+of the cold estimate in rank-four-ratio.txt works for
+arbitrary 0≤d≤c, without a bound on d/c.
+In particular the two low target rows form a rectangular
+substochastic matrix with the same physical cold jump
+weights. The off-diagonal mixed contribution on these
+two rows is at most the sum of their matching maxima
+  A=(256c²r+16cr²+256d²+16d)/T.
+The actual cold diagonal terms and the high targets
+from the two low columns share their row budget. With
+b=256c+16c², the aggregate estimate is
+  272q−(272−b)q²+A+D_c(1−S_w)/(4Tγ),
+where S_w=W_12+W_21 and D_c=4γ(256r²+16r). This follows
+from the same a≤q−max(q²,x), off row cost ≤b x and CAR
+high-high pairing inequality. The localized bound on c
+ensures b<272.
+
+2. Low warm pricing without a ratio constraint
+
+The high prices in all-rank-three.txt remain μ_1=k(1,r)−a_f+D_c
+and μ_2=0. For c≤7/20, subtract the physical warm row fields
+a_f times the cube mass of both low roots. Put β=(3−a_f)/2,
+S_l=c³+d³ and define
+  M_l=min(k(d,c)−a_f d³, β S_l),
+  μ_3=M_l c³/S_l,  μ_4=M_l d³/S_l.
+Use zero prices when S_l=0. The slack checks for cells
+between high and low groups follow exactly as in
+rank-four-ratio.txt because μ_i≤β r_i³ on the low group.
+The low loops are nonnegative by the same inequality.
+The 43 adjusted cost k(d,c)−a_f d³ is at least M_l.
+The 34 cell costs at least as much by the signed
+directed difference identity, since a_f<3<5.
+This proves the warm bound with the two low prices
+adding to M_l, for every low ratio. For c≥7/20 omit the
+low row fields and use zero prices on them, as before.
+
+The high warm and entropy terms together contribute
+at least θ k(1,r)/(4T). For c≤7/20, compare the full
+low warm entropy and price with the lower qubit
+ω_l whose occupation is d³/S_l. If M_l picks the
+pair cost, the result is L G_w(c/d), interpreted at
+d=0 by continuity. This is at least θ k(d,c)/(4T).
+If M_l picks βS_l, the result is at least
+(β/4−α log(9/8))L by dropping its positive binary entropy.
+Consequently the low warm contribution is at least
+  min{θ k(d,c)/(4T), (β/4−α log(9/8))L}.
+For c≥7/20 the low warm contribution is bounded by
+−α L log9 plus the actual conditional low entropy
+α L h(d³/S_l), since the omitted physical warm empty
+mass is at most L. No extra sign assumption about
+the actual low physical block is used.
+
+3. Exact exterior positivity
+
+Use the cold and warm bounds, the actual two Gibbs fields,
+and minimize the cold quadratic over real q as before.
+The lower bound is
+  γ−α log(4097/4096) + θ k(1,r)/(4T)
+  −γ[A+λ_field²/(4(272−b))] + B_l.
+For c≤7/20 the valid B_l is α h(L) plus the minimum
+in Section 2. For c≥7/20 it is
+  α[h(L)+L h(d³/S_l)−L log9].
+For the larger regime a convenient exact entropy lower
+bound is
+  h(L)+L h(d³/S_l)
+   ≥ −λ_3 log λ_3−λ_4 log λ_4+L(1−L).
+All these functions use continuous zero conventions.
+
+The companion rank-four-localization-replay.py proves the
+lower bound exceeds 1/200000 on seven closed exterior
+rectangles in (r,c,u) covering the complement of the
+stated open box within the larger region.
+Its rational box bounds use d=c u, the extrema of T,L
+under monotone replacement, exact lower bounds on
+−x log x for x≤1/8 from the reused positive log series,
+and lower bounds on the warm square factors from their
+distances to the zeros r=2 and u=1/2. Every replacement,
+logarithm truncation and finite coverage in the verifier
+is exact. No numerical minimization is the certificate.
+The analytic estimates were derived on the physical
+subset c≤31r/100, which is contained in these cover boxes.
+
+The inherited occupation, Ky Fan, bulk warm, triangle
+and pairing estimates force the broader physical region
+for every hypothetical Δ≤0 just as in all-rank-three.txt.
+The new exact exterior proof therefore requires the
+displayed strict root box for every remaining
+nonpositive physical state. Inside that box the general
+four-root original sign remains open.

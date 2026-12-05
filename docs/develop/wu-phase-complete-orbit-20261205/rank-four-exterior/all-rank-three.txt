@@ -1,0 +1,179 @@
+Strict original Wu deficit for every complex rank-three two-mode state
+
+Use the original cubic (3.54) at actual root odds (2,16) as in
+all-rank-two.txt, with literal J_w=e⊗I and J_c=Z⊗e. Every trace-one
+rank-three complex PSD density has strict deficit Δ>0, at every
+physical occupation. On the explicit localized spectral region
+r,1,c,0 with 7/4≤r≤7/3 and 0≤c≤31r/100, the stronger conclusion
+Δ>1/100000 holds for every complex eigenframe and every actual q.
+The proof uses the exact directed CAR constraints and a finite
+rational scalar certificate. The result also holds at c=0.
+
+1. Spectral notation and original quantities
+
+Write T=1+r³+c³ and λ_i=r_i³/T for r_i=(r,1,c,0).
+Let L=λ_3=c³/T and q be the empty occupation of the actual
+cold mode. Set γ=9/16388, α=255/(1456 log2), f=α log8,
+a_f=4f=765/364, λ_field=352/91, θ=71/156 and
+  F(q)=γ−α log(4097/4096)+γ(272q²−λ_field q).
+Write m_r=k(1,r)/(4(1+r³)), G_w(r)=m_r−α D_rel(ω_r||d_2),
+ω_r=diag(1,r³)/(1+r³), and m_hi=k(1,r)/(4T)=(1−L)m_r.
+The warm qubit inequality gives G_w(r)≥θ m_r, since
+α/α(2)=1−θ. In the actual joint spectrum the entropy is
+h(L)+(1−L)S_vN(ω_r), extended continuously at L=0.
+
+2. Warm comparison paying the cold high-high terms
+
+Let W_ij be the actual directed warm jump weights and
+S_w=W_12+W_21. Use k(u,v)=(2u−v)²(2u+v) and put
+D_c=4γ(256r²+16r), β=(3−a_f)/2>0.
+On all spectral cells start with k_ij, subtract a_f r_i³
+on rows 1 and 2, and add D_c on cells 12,21.
+For c≤7/20 also subtract a_f c³ on row 3.
+Use degree prices μ_1=k(1,r)−a_f+D_c, μ_2=μ_4=0,
+and μ_3=β c³ for c≤7/20 and zero otherwise.
+
+The slacks after subtracting μ_i+μ_j are nonnegative.
+Here are the full checks. The 21 slack vanishes, whereas
+12 is positive by the directed difference in all-rank-two.txt.
+Use k(1,r)≤13/27 and D_c≤12880/4097 to get μ_1<7/4.
+The 11 slack is (3−a_f)r³−2μ_1>0 since
+r³>5 and 3−a_f>7/10. The 22 slack is 3−a_f>0.
+On row 1 and column 3, k(r,c)≥2(169/100)²r³, so after
+a_f r³ the coefficient covers μ_1+μ_3. On row 2 and
+column 3, k(1,c)≥2(2−217/300)², which covers
+a_f+μ_3, since c≤217/300 and μ_3≤β(7/20)³.
+The analogous high-to-null terms have coefficient
+(8−a_f)r_i³ and cover each high price; the null-to-high
+coefficients r_i³ cover them as well.
+
+For c≤7/20, c/r≤1/5, so k(c,r)≥k(1/5,1)r³ and
+k(c,1)≥k(7/20,1). These inequalities follow by
+monotonicity of k(x,1) decreasing on x∈[0,1/2].
+The exact comparisons
+  k(1/5,1)(7/4)³ > 7/4+(a_f+β)(7/20)³,
+  k(7/20,1) > (a_f+β)(7/20)³
+give slacks 31 and 32. The 33 slack vanishes,
+34 has coefficient (8−a_f−β)c³ and 43 has (1−β)c³,
+both nonnegative. The 44 slack vanishes.
+
+For c≥7/20 using the larger-parameter certificate, row 3
+has no field subtraction and μ_3=0. Its only price to
+cover is μ_1 on 31. Now k(c,r)≥κ r³ with
+κ=k(31/100,1)=29241/125000. If r≤2, then
+μ_1≤13/27−a_f+9504/4097<κ(7/4)³.
+If r≥2 then μ_1<7/4<8κ. This covers 31 and all other
+low-to-high or low-to-low terms are nonnegative.
+
+Apply the actual warm degree identities. Let w be the
+actual warm empty mass and w_h that mass contributed by
+the two high eigenlines. The preceding slacks give
+  E_w−m_hi ≥ f(w_use−1/T)
+             +D_c(1−S_w)/(4T)+μ_3/(4T),
+where w_use=w for c≤7/20 and w_use=w_h for the larger
+certificate. In the latter case w−w_h≤L. Both estimates
+are valid at c=7/20 with their own prices.
+
+3. Cold row and spectral comparison
+
+Let C_ij be the squared modulus of the actual cold jump
+cell, so q_i=Σ_j C_ij is the empty mass on spectral line i
+and q=Σ λ_i q_i. By the physical partial isometry
+C_ii≤q_i(1−q_i), and by the row sum also
+C_ii≤q_i−C_i3 on i=1,2. Thus with
+a=Σ_i λ_i C_ii and x=λ_1 C_13+λ_2 C_23,
+  a≤q−max(q²,x).
+The q² bound is weighted Jensen and the x bound merely
+starts from the same actual row masses. They hold together
+for complex frames without any basis substitution.
+
+The original combined cold mixed quantity
+256 Tr ρ^(2/3)J_c ρ^(1/3)J_c* +16 Tr ρ^(1/3)J_c ρ^(2/3)J_c*
+has diagonal contribution 272 a. Its high-high off-diagonal
+contribution is at most D_c(1−S_w)/(4Tγ) by the physical
+CAR transition bound on the top two spectral eigenvectors.
+The low-target (row 3) contribution from the two high sources
+is at most A=(256 c² r+16 c r²)/T, because its combined
+row weights are at most one and those coefficients increase
+with the source root. The high-target contribution from
+source 3 is at most b x, where b=256c+16c²; indeed its
+coefficient divided by the physical row mass λ_i is
+256 c/r_i+16 c²/r_i²≤b. There are no other supported off-
+diagonal cells, since root 4 is zero. Here b<272 for c≤217/300.
+For every x≥0 and every q,
+  b x−272 max(q²,x)≤−(272−b)q².
+This uses x≤q² or x≥q² directly and pays the diagonal and
+off-diagonal contributions from the same physical row.
+It follows that the full mixed quantity is at most
+  272 q−(272−b)q² + A + D_c(1−S_w)/(4Tγ).
+
+4. Exact scalar certificate
+
+Adding E_c, the warm bound and the original Gibbs field
+gives the scalar floor
+  Δ ≥ γ−α log(4097/4096)
+      +(1−L)G_w(r)+α h(L)+M(L)
+      −γ A+γ[(272−b)q²−λ_field q],
+where M(L)=[(3−a_f)/8−α log(9/8)]L for c≤7/20 and
+M(L)=−α L log9 for the larger certificate. For the first
+identity the warm field on the low mass is exactly charged
+through its row subtraction and μ_3/(4T)=β L/4. The larger
+certificate instead uses w−w_h≤L, costing at most f L
+in addition to α L log(9/8). In both cases the original
+entropy splits as in Section 1, and the high-high cold
+charge is paid by the warm bound.
+
+Use (1−L)G_w(r)≥θ k(1,r)/(4T) and minimize the displayed
+quadratic in q over all reals, getting the term
+−γ λ_field²/[4(272−b)]. Also
+h(L)≥L(1−L+log(1/L)), continuous as zero at L=0.
+This last function increases for 0≤L≤1/10, and all
+L in our rectangles have that bound.
+
+The companion rank-three-replay.py proves the resulting
+scalar floor strictly exceeds 1/100000 on the two rectangles
+[7/4,7/3]×[0,7/20] and [7/4,7/3]×[7/20,217/300].
+It certifies respectively 723 and 1036 closed rational boxes
+by dyadic subdivision. On each it uses monotone endpoint
+bounds for T, L, the numerator of A and b. It bounds the
+warm k(1,r) from below by squared distance to 2 times
+2+r_lo. The logarithmic constant enclosures use the geometric
+tail of the atanh series. The lower variable log reduces 1/L
+by an exact integer power of two, then rounds every term
+of a positive truncated series down. Only exact integers
+and rational arithmetic decide coverage and inequalities.
+Checking larger rectangles is valid since the derived
+scalar formula applies on the contained physical region.
+The script also replays the elementary warm slack constants.
+
+5. Exhaustion in the original problem
+
+For q≥1/5 the published Theorems 40.1 and 42.2 give strict
+positivity at every rank. For q≤1/5, the published strict
+bulk bound forces E_w<h_*=9477/1136000 for any hypothetical
+Δ≤0. Theorem 45.2 requires s<23/1000 for the least actual
+cold marginal eigenvalue. Ky Fan gives L≤s. The six-cost
+bound and uniform triangle floor force an inexpensive
+pairing. The B pairing has normalized cost
+at least (2/9)(sqrt(1−L)−sqrt(8L))²>121/1800>h_* by the
+square-root coercivity of the two directed cells and
+the reverse Euclidean triangle inequality. Thus A is
+the unique minimizing pairing. Its first pair normalized
+cost is (1−L) f_A(1/r), where
+f_A(x)=(2x−1)²(2x+1)/(4(1+x³)).
+Its derivative and endpoint values show
+(977/1000)f_A(3/7),(977/1000)f_A(4/7)>h_*;
+hence 7/4<r<7/3. Equivalently normalizing the high root
+to one, the total cube sum is (1+r^−3)/(1−L)<5/4.
+This implies (c/r)³≤(23/1000)(5/4)<(31/100)³.
+We have proved a strict positive floor at every such
+physical state, contradicting Δ≤0. Hence no rank-three
+state survives the original cubic test at these odds.
+The first open joint rank is now four.
+
+Inputs. The physical normalization is Wu v1 (3.54)–(3.55).
+Use the signed CAR identity and degree proofs of the two
+rank-two manuscripts, and published Theory §§40,42,44,45,
+109,118 for the inherited cuts and orbit lower bounds.
+This is an analytic reduction with a rigorously replayed
+two-variable arithmetic certificate.

@@ -1,0 +1,13 @@
+PASS exact warm slacks and exhaustive localization constants
+PASS c in [0,7/20] on 723 exact closed boxes, depth 16
+strict lower bound 1/100000 verified by rational comparison
+PASS c in [7/20,217/300] on 1036 exact closed boxes, depth 14
+strict lower bound 1/100000 verified by rational comparison
+PASS r=(Fraction(7, 4), Fraction(7, 3)), c=(Fraction(0, 1), Fraction(7, 100)), u=(Fraction(0, 1), Fraction(1, 1)): 31 exact closed boxes, depth 11.
+PASS r=(Fraction(7, 4), Fraction(7, 3)), c=(Fraction(1, 5), Fraction(7, 20)), u=(Fraction(0, 1), Fraction(1, 1)): 629 exact closed boxes, depth 15.
+PASS r=(Fraction(7, 4), Fraction(7, 3)), c=(Fraction(7, 20), Fraction(217, 300)), u=(Fraction(0, 1), Fraction(1, 1)): 17629 exact closed boxes, depth 21.
+PASS r=(Fraction(7, 4), Fraction(49, 25)), c=(Fraction(7, 100), Fraction(1, 5)), u=(Fraction(0, 1), Fraction(1, 1)): 2023 exact closed boxes, depth 19.
+PASS r=(Fraction(51, 25), Fraction(7, 3)), c=(Fraction(7, 100), Fraction(1, 5)), u=(Fraction(0, 1), Fraction(1, 1)): 3022 exact closed boxes, depth 21.
+PASS r=(Fraction(49, 25), Fraction(51, 25)), c=(Fraction(7, 100), Fraction(1, 5)), u=(Fraction(0, 1), Fraction(4, 25)): 9076 exact closed boxes, depth 21.
+PASS r=(Fraction(49, 25), Fraction(51, 25)), c=(Fraction(7, 100), Fraction(1, 5)), u=(Fraction(41, 50), Fraction(1, 1)): 5970 exact closed boxes, depth 19.
+PASS original scalar lower bound 1/200000 on every exterior box.

@@ -1,0 +1,13 @@
+Integration preserves the exact author sources and checkers.
+The independent portable checker changes only THEORY and INPUTS path resolution.
+Sections 137-139 expand the shared cold row budget, allow negative dual prices,
+and use both lower masses in the inherited full-rank B-pairing coercivity.
+Section 140 independently checks the exact sourced Theorem 101.1, common-section
+vertices, simultaneous base bounds, grouped slopes and strict energy threshold.
+Pro incorrectly asserted nonnegative low prices. At d=c/2, M_l<0; all slack
+arguments require only their stated upper bounds. No source change is needed.
+The Pro final box uses a weaker older least-eigenvalue bound; the exact root
+box directly proves lambda_4>1/7000000. No thin-tail theorem is needed for it.
+The general full-rank sign inside the box, which contains Gibbs equality,
+is open. No main trureturing mutation, Lean, cold-decision, Gibbs synchronization
+or many-mode proof is part of this delivery.

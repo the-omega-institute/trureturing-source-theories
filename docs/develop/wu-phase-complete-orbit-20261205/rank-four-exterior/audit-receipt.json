@@ -1,0 +1,77 @@
+{
+  "accepted_theory_pr": 450,
+  "accepted_pin": "73722774e7aa582fce9d21b4cc21c357dccb5873",
+  "source": "arXiv:2610.33686v1 (3.54)-(3.55), ordinary physical coefficients",
+  "pro": {
+    "task_id": "87d9e691-0f93-47c3-960c-7d823420063f",
+    "observed_model": "gpt_6_pro",
+    "observed_effort": "pro",
+    "finish_reason": "stop",
+    "stream_DONE": true
+  },
+  "independent": {
+    "verdict": "approve",
+    "carrier_exit": 0,
+    "defects": []
+  },
+  "final_layout_replay": {
+    "author_exterior": [
+      31,
+      629,
+      17629,
+      2023,
+      3022,
+      9076,
+      5970
+    ],
+    "author_ratio": [
+      3633,
+      1400
+    ],
+    "accepted_rank_three_cover_rerun": true,
+    "independent_statistics_byte_exact": true,
+    "marginal_exact_threshold_gap": "13442049/3635200000000"
+  },
+  "review_resolutions": [
+    "Exact inherited constants and logarithm supplier reread and fully replayed.",
+    "Theorem 101.1 exact same-overlap section and energy conclusion independently checked.",
+    "All marginal root bounds, base ordinates, group slopes and threshold checked exactly.",
+    "Pro nonnegative-price sentence is false at d=c/2; only upper bounds on real dual prices are required.",
+    "Stronger lambda_4>1/7000000 follows directly from the verified root box."
+  ],
+  "scope": "Strict original physical exterior positivity; unrestricted interior full-rank sign remains open, Gibbs equality retained.",
+  "sha256": {
+    "all-rank-three.txt": "79df203d3de6a978bb3ba6b1fac9714041d197b73c4aae4c4756920c6d90e248",
+    "independent-audit.txt": "f6016dbbaec5ccab5c668d6bbedc7fbe7ca07f412a2922a79163137d6c9e4cb1",
+    "independent-cover-original.py": "c5fa8cd0f6b300f5eeb1b54ecafe80fcbeabc591dce7a49bf8e00116f8e2cc4a",
+    "independent-cover.py": "979283e3520a0abaad2d5c4f2eb6dcb868cea28e06a4d843d53963f38cf60608",
+    "independent-replay-output.txt": "1301e69a11563fd3f1da1748f80387ffce509f961bdfa091548551eeea873662",
+    "independent-result.json": "fb41b249fb0f869ae87dbdf7993741b2d1eba4a22998417bec5d84c513463b23",
+    "independent-source-pins.json": "400bbd96148a4311ec36e74de8734d87ca77dc792ea52295f4617868b25ba1ed",
+    "independent-statistics.json": "71f493839fe4a9ced01addf23c86fe49d2ab1a8284e0b5214657698ae833ee57",
+    "independent-terminal.json": "5a3b31af02fc383a9f553384a9209684fa86bf89e9eeba83670d0bebac510e7a",
+    "integration-notes.txt": "f5c7c28c21b076e769e59236d0e22e144719b1e3a4fba120ec1c92b7dceef19c",
+    "marginal-replay-output.txt": "603da7bce44baafb54abedc6700e0c82e7422d50ed1d9cd5819b24e092a1de6b",
+    "marginal-replay.py": "5e47e583b41e7669448b885b60fd0e2e14e217ce959c3989d9fd4117a7c2dfca",
+    "native-acceptance.json": "bb10c7f3a0c4c9aaf339918e14d753ef183d0d687fa73eb6d27f5086b8d26880",
+    "native-intake-output.txt": "3a07c17e8261c9dde4a24e5e2d597e47fec038a91f61e1188953f092f06b2974",
+    "oracle-audit.txt": "42d60b90236524af1dece56219bb4c3dd4dd79028aa0b4d412e016535aed669d",
+    "oracle-full-rank-localization.request.json": "07c21292b2753e7865253dede74aa39c23ff0330592e3320f701f982e1479890",
+    "oracle-full-rank-localization.sse": "749498c85f19b16521761d09826508b7456a6526afda7235a1262b549f8d8c30",
+    "oracle-terminal.json": "f1a51c5b23ed4d45db5e3f6c12bbbe98f9179ccbe05ab4f7d14964ae2fefee6c",
+    "rank-four-localization-replay-output.txt": "797d259602968fadb989dec243cac5860921989c1b9e807bfdffd1edfbba61f9",
+    "rank-four-localization-replay.py": "3d4312363d60d908dd850bcea63d851e97a447ac5cde5cd11c93d66200c3d631",
+    "rank-four-localization.txt": "34bbbe3e300eb5c48cef6c77c148d45643da9fefb2e091e466618936de3facd6",
+    "rank-four-marginal-localization.txt": "0be120ce109e06fdf384b9ab687f60c366a103b6064050430c85c582d94222b1",
+    "rank-four-ratio-replay-output.txt": "730511cbea2b8841a3bfdd5b86adff5841b7dd13f838d1928ce081db3ec47775",
+    "rank-four-ratio-replay.py": "745abb79f1a812442190765ff71049b12fe0a09fb50ed9b3bc15bfa76e8c3dc4",
+    "rank-four-ratio.txt": "eaf3bc0c3f5a178b8da34f5e3d40cecc3e124ecab9f01967afefede0f59b206b",
+    "rank-three-replay.py": "ac1423c00f3aa1a6320d58d550984382063170bec01f8134ea803a4f4fedfbd6",
+    "source-pins.json": "19a70546deb48317458b779492554c1bc3bfaf9adec444722c6673a53facd94b",
+    "supplied-independent-replay-output.txt": "1301e69a11563fd3f1da1748f80387ffce509f961bdfa091548551eeea873662",
+    "supplied-independent-statistics.json": "71f493839fe4a9ced01addf23c86fe49d2ab1a8284e0b5214657698ae833ee57",
+    "supplied-rank-four-localization-replay-output.txt": "797d259602968fadb989dec243cac5860921989c1b9e807bfdffd1edfbba61f9",
+    "supplied-rank-four-ratio-replay-output.txt": "730511cbea2b8841a3bfdd5b86adff5841b7dd13f838d1928ce081db3ec47775",
+    "thin-spectral-tail.txt": "74b2dcd3ba094a08e62c97c730c10c4df8602f36437d59fff499e683cc655a31"
+  }
+}

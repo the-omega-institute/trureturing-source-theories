@@ -1,0 +1,79 @@
+The actual cold marginal of any remaining candidate has s<9/1000
+
+Keep the same signed Wu cubic model at odds (2,16). Suppose
+a physical density with Δ≤0 survives the rank-four root
+localization of rank-four-localization.txt. Then it must obey
+  s−L<3/400,  s<9/1000,  λ_4>1/7000000,
+where s is the least eigenvalue of its actual cold marginal and
+L=λ_3+λ_4 is the bottom joint spectral sum. In particular the
+actual full-rank problem has improved marginal and joint conditioning.
+
+The root box gives
+  22/25 < λ_1 <179/200,   21/200 < λ_2 <59/500,
+  L <3/2000,              T <48/5,       d >7/625.
+Each follows by monotonicity of its rational fraction in the
+ordered cube roots and the exact root-box endpoints. The last
+two give λ_4=d³/T>1/7000000.
+
+For the cold marginal, use published Theorem 101.1, the
+same-overlap Birkhoff section, with x_i=sqrt(λ_i) decreasing.
+Write a=1/3 and b=sqrt(8)/3 for the two warm square-root
+weights. At each placement's low cold column with two
+values x_i≥x_j, its maximum ordinate is b x_i+a x_j.
+The set of placements with smallest first coordinate
+L contains exactly the lower two eigenvalues in that
+column (up to spectral ties). Both ordinates simultaneously
+reach
+  u_0^*=b x_3+a x_4,      u_1^*=b x_1+a x_2.
+Thus (u_0^*)²+(u_1^*)²≤1, u_0^*<39/1000 and u_1^*>99/100.
+
+Because s<23/1000 by Theorem 45.2, every other possible
+cold column mass is greater than s, being at least λ_2.
+The section vertices are the low point if s=L, or
+intersections of segments between one placement at L
+and one at a higher coordinate. Put z=s−L.
+The upper slope of the first ordinate along any such
+segment is at most 16/5. Indeed the higher mass v is
+at least 21/200, so this slope is bounded by
+  sqrt(v)/(v−L)
+  ≤ (1/sqrt(21/200))/(1−(3/2000)/(21/200)) <16/5.
+Using the maximal L ordinate is valid when some
+individual bases at L have smaller values.
+
+The second ordinate decreases by at least 37/50 times
+the difference in first coordinate for every such vertex
+segment, when the maximal L ordinate is used.
+If the high level uses both λ_1,λ_2, the complement
+has ordinate at most u_0^* and the coordinate difference
+is at most one, giving a slope exceeding 37/50.
+If the high level uses λ_2 and one of the lower masses,
+the remaining column is λ_1 and the other lower mass.
+The loss is at least (x_2−39/1000)/3>95/1000 and the
+coordinate difference is at most λ_2<118/1000.
+If it uses λ_1 and a lower mass, the loss is at least
+  b sqrt(λ_1) − (b−a) sqrt(λ_2) − (39/1000)/3.
+This exceeds (37/50)λ_1: use b>942/1000,
+b−a<610/1000 and sqrt(λ_2)<344/1000.
+The function (942/1000)sqrt(v)−(37/50)v decreases
+on [22/25,179/200] by its derivative, so it is bounded
+below by its value at 179/200. The rational lower square
+root 946/1000 there proves the claimed inequality.
+The first-coordinate difference is at most λ_1.
+
+All section points are therefore bounded coordinatewise by
+   u_0≤u_0^*+(16/5)z,    u_1≤u_1^*−(37/50)z,
+by the vertex description and convexity. Both right-hand
+sides are nonnegative. Consequently d_B=1−M(x;s) in
+Theorem 101.1 satisfies
+  d_B ≥ (6/5)z−11z².
+Here the coefficient bound uses u_1^*>99/100, u_0^*<39/1000,
+and the quadratic coefficient (16/5)²+(37/50)²<11.
+The bound grows on z∈[0,23/1000]. If z≥3/400, then
+d_B≥1341/160000, and Theorem 101.1 gives
+  E_w≥d_B−d_B²/2
+      ≥1341/160000−(1341/160000)²/2
+      >9477/1136000.
+This contradicts the actual strict bulk warm energy cap
+for Δ≤0. Thus z<3/400 and s<L+3/400<9/1000.
+No replacement of the physical cold marginal by a
+spectral block or approximate pinching was used.
