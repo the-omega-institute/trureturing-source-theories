@@ -1,0 +1,25 @@
+**命题 93.2 (Support-boundary squeeze).** Permit limiting slopes on $\partial\mathcal K$, and keep the same finite-label status and extended-rate refinement. Let $A_\pm$ consist of all active labels on the indicated side with $x(y)\in\mathcal K$, and let $D_\pm\subset A_\pm$ retain only those with interior slopes. With an empty minimum defined as $+\infty$, put
+
+$$
+ \begin{aligned}
+ L&=\max\left\{\min_{A_-}(I+\lambda),\ \min_{A_+}(I+\lambda)\right\},\\
+ U&=\max\left\{\min_{D_-}(I+\lambda),\ \min_{D_+}(I+\lambda)\right\},\\
+ q_n&=-\frac1n\log\frac{\mathcal E_n}{K_nw_n},\qquad -\log0=+\infty.
+ \end{aligned}
+\tag{93.8}
+$$
+
+Then
+
+$$
+ L\le\liminf_n q_n\le\limsup_n q_n\le U.
+\tag{93.9}
+$$
+
+Thus equality $L=U$ gives an exact extended exponent even in the presence of support-boundary labels. If on one side every potentially contributing label is inactive or exterior, then positive loss is impossible there for all sufficiently large $n$.
+
+*Proof.* For a boundary label 92.4 supplies the upper entropy estimate
+$\limsup n^{-1}\log C(n,k_n)\le h(x(y))$, allowing zero counts. Tilting and (93.7) bound its contribution from above with lower decay exponent at least $I(x(y))+\lambda(s,y)$. The same upper bound holds for interior labels by (93.6). Sum over the finite set $A_\pm$ and discard the eventually unreachable exterior labels. Each side sum consequently has lower limiting decay exponent at least its $A_\pm$ minimum. Applying (91.2) gives the lower bound $L$ in (93.9).
+
+For the opposite bound, every interior label is eventually reachable and has exactly the rate in 93.1. Each full sign sum is at least the sum over $D_\pm$, so its upper limiting exponent is at most the corresponding interior minimum. The maximum of these two upper bounds gives $U$. If an interior set is empty this assertion simply uses the bound $+\infty$. When there are no active nonexterior labels on a side, its sign sum is eventually zero exactly. No lower entropy estimate on arbitrary boundary layers is assumed. $\square$
+

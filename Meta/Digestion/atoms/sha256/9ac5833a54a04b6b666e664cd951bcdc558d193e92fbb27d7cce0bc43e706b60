@@ -1,0 +1,27 @@
+**命题 93.5 (A genuinely fixed-prior nominal resonance construction).** The algebraic hypotheses and infinitely many interior physical nominal hits of 93.4 can be realized with both temperatures and one prior fixed independently of $n$.
+
+*Proof.* Choose an initial finite scalar $\beta$. Its vector mean $\nabla\mathcal P(\beta\ell)$ is interior to $\mathcal K$ by 92.6. Choose an interior rational coefficient slope $x_0$ sufficiently close to this mean and put $a_*=\ell\cdot x_0$, an element of the physical number field. Strict positivity and continuity of $P''$ make $P'$ locally invertible. Thus this closeness can ensure a nearby $b_*$ with $P'(b_*)=a_*$. The strictly convex function
+
+$$
+ G(b)=P(b)-a_*b
+$$
+
+has a strict local minimum at $b_*$. Take one level just above $G(b_*)$, small enough that it has one solution $\beta_0<b_*$ and one solution $\beta_1>b_*$ in this neighborhood. Equality of their levels gives
+
+$$
+ \frac{P(\beta_1)-P(\beta_0)}{\beta_1-\beta_0}=a_*.
+\tag{93.18}
+$$
+
+These are two fixed finite temperatures whose Chernoff tilt is this $b_*$. Choose the single fixed prior by
+
+$$
+ \frac p{1-p}=\frac{c(\beta_0)}{c(\beta_1)},\qquad
+ p=\frac{c(\beta_0)}{c(\beta_0)+c(\beta_1)}\in(0,1).
+\tag{93.19}
+$$
+
+Its $t_*$ in (93.13) is exactly zero. If $q$ clears the coordinates of $x_0$, every sufficiently large multiple of $q$ has the integer vector $nx_0$, and the interior coefficient theorem 92.4 makes $na_*=\ell\cdot(nx_0)$ an actual score at that length. Thus the temperatures and prior remain fixed throughout an infinite nominally resonant subsequence. The actual threshold is still $na_*+e_n$; its sign, exact ties and nonzero decay depend on the partition tails as in 93.4. This construction establishes fixed-prior nominal resonance and does not prescribe an arbitrary rate for those tails. $\square$
+
+The exact supplied proof input for §93 is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-finite-temperature-renewal-20261205/number-field-binning-resonance.txt`, SHA-256 `9c846a6a77b94241dfb71d105841618934055a9fdcf71dd33af5d75f77951ed1`. Its part 1 supplies 93.1–93.2, part 2 supplies 93.3, and part 3 supplies 93.4–93.5. This repo-derived append uses the established physical identities and estimates of §§89–92 under the exact hypotheses above. The local Theory writing and intake skills were used directly, without surrounding research, other agents, oracle calls or Lean. Existing manuscript bytes, atom identities, authorship, source licenses and all old context versions are retained. The new formalizable claims remain outstanding; no frozen coverage, formal verification, universal Q6.1 conclusion or Q6.2 conclusion is asserted.
+
