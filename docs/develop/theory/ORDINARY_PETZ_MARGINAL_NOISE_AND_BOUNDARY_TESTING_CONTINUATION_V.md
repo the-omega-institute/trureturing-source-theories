@@ -2324,3 +2324,497 @@ Theorem 410.1 identifies the sharp asymptotic order of the worst one-copy square
 Here $Nb_m\asymp1$ means $N\asymp m^3$ and $N\Delta_m\asymp m^2$, rather than the bounded physical-loss regime $N\Delta=O(1)$ in Corollary 402.1. In that bounded regime the rotational upper budget already vanishes for this family. The sharpness statement does not extend to all common CPTP reverse channels: (413.1) explicitly gives a better one. It neither weakens nor settles unrestricted $C(2)=6$, produces a strict above-six seed, nor proves uniformly bounded-output compression in the strict-excess class. New claims remain ordinary mathematical statements and outstanding ledger claims, without Lean/kernel verification, frozen coverage, official formal acceptance or any additional independent review claim. The user owns scope, the parent owns publication, and this worker owns the append and local ingestion implementation.
 
 ## 追加锚（本行以下为增补区）
+
+## 415. Appendix: ordinary recovery with full-support spectral complexity
+
+This appendix starts at Theory base `be9ae05dff94b60b8c1164fce18a68a376d709da`. It proves source bounds for the actual ordinary map, an interlacing physical lower family, and their consequences for actual recomputed benchmarks and decisions. All earlier bytes and records remain unchanged; §421 also gives a linked correction of earlier risk-inequality orientations. Sections 416–418 concern counts on the entire positive reference supports; §§419–420 instead use actual source mass outside selected log-spectral windows. Polynomial and binned phases are proof devices; the implemented reverse channel throughout is the original ordinary Petz map.
+
+**Definition 415.1 (supported experiment and full spectral counts).** Let $\Phi:\mathcal B(H)\to\mathcal B(H')$ be any finite-dimensional CPTP map, and let $\rho,\sigma$ be densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write
+
+$$
+\begin{aligned}
+X&=\Phi(\rho),&\sigma'&=\Phi(\sigma),&
+a&=D(\rho\Vert\sigma)-D(X\Vert\sigma'),\\
+\Omega&=\{(\log s-\log r)/2:s\in\operatorname{spec}_{+}\sigma,
+                         \ r\in\operatorname{spec}_{+}\sigma'\},\\
+M&=|\Omega|,&D_{\rm freq}&=|\Omega-\Omega|\le M(M-1)+1.
+\end{aligned}
+\tag{415.1}
+$$
+
+Here $\operatorname{spec}_{+}$ lists distinct strictly positive eigenvalues, and all real differences, including negative and zero differences, are counted. No small positive eigenvalue is discarded. The references may be singular on their ambient carriers. The entropy $a$ is the actual discarded relative entropy of the displayed source, not a reference-spectrum proxy. It is finite and nonnegative. Use $f$, $d_{\rm B}^2=2(1-f)$, $d_1=\|\cdot\|_1/2$, $\beta$ and the supported $\mathcal R_t$ with its fixed CPTP completion exactly as in §391. In particular $\mathcal R_0$ is the actual ordinary Petz map for $(\sigma,\Phi)$.
+
+**Lemma 415.2 (supported amplitudes and the true integrated input).** Choose Kraus operators $K_\ell$ for $\Phi$. Put $P_\sigma=\operatorname{supp}\sigma$, $Q_\sigma=\operatorname{supp}\sigma'$ and form the operator with Kraus-ancilla blocks
+
+$$
+\begin{aligned}
+V_\ell&=\sqrt\sigma K_\ell^*\sigma'^{-1/2},&
+A_{t,\ell}&=\sigma^{it/2}V_\ell\sigma'^{-it/2}\sqrt X,\\
+V^*V&=Q_\sigma,&\|A_t\|_{\rm HS}^2&=1,&
+\sum_\ell A_{t,\ell}A_{t,\ell}^*&=\mathcal R_t(X).
+\end{aligned}
+\tag{415.2}
+$$
+
+The blocks are regarded as a single operator into $H\otimes\mathbb C^{\#\ell}$, with the sum of their squared Hilbert–Schmidt norms. They have frequencies in $\Omega$. For $f_t=f(\rho,\mathcal R_t(X))$,
+
+$$
+\int_{\mathbb R}\beta(t)[-2\log f_t]dt\le a,
+\qquad
+\int\beta(t)d_{\rm B}^2(\rho,\mathcal R_t(X))dt\le a.
+\tag{415.3}
+$$
+
+Proof. The identity $\sum_\ell\|(I-Q_\sigma)K_\ell\sqrt\sigma\|_{\rm HS}^2=0$ implies $K_\ell P_\sigma=Q_\sigma K_\ell P_\sigma$. Consequently $X=Q_\sigma XQ_\sigma$; no completion/reset term acts on $X$. The Kraus identity gives $V^*V=\sigma'^{-1/2}\Phi(\sigma)\sigma'^{-1/2}=Q_\sigma$, which proves normalization and the marginal formula. Expanding the two supported spectral resolutions expresses each block as a sum of $e^{it(\log s-\log r)/2}$ times a fixed matrix. Equation (415.3) is the integrated logarithmic-fidelity inequality of Junge–Renner–Sutter–Wilde–Winter, [arXiv:1509.07127v3, Eq. (17)](https://arxiv.org/abs/1509.07127v3), with the even-law sign conversion of §391; $2(1-f)\le-2\log f$ gives its second part. The infinite-integrand convention at $f=0$ is harmless. This is stronger than a fidelity estimate only for the averaged recovered state. $\square$
+
+**Lemma 415.3 (one fixed fidelity-attaining measurement).** For any two finite-dimensional densities $\rho,\tau$ there is a POVM $(E_i)$ with at most $\dim H$ outcomes such that
+
+$$
+\sum_i\sqrt{\operatorname{Tr}E_i\rho\ \operatorname{Tr}E_i\tau}=f(\rho,\tau).
+\tag{415.4}
+$$
+
+Choose such a POVM once for $\tau=\mathcal R_0(X)$, and keep it fixed at every other time. With $p_i=\operatorname{Tr}E_i\rho$ and $q_i(t)=\operatorname{Tr}E_i\mathcal R_t(X)$, this gives
+
+$$
+\sum_i(\sqrt{q_i(0)}-\sqrt{p_i})^2=d_{\rm B}^2(\rho,\mathcal R_0(X)),
+\qquad
+\int\beta(t)\sum_i(\sqrt{q_i(t)}-\sqrt{p_i})^2dt\le a.
+\tag{415.5}
+$$
+
+Proof. If $\rho>0$, the positive matrix $T=\rho^{-1/2}\sqrt{\sqrt\rho\tau\sqrt\rho}\rho^{-1/2}$ satisfies $T\rho T=\tau$. In an eigenbasis of $T$, $q_i=t_i^2p_i$, so the measured affinity is $\operatorname{Tr}\rho T=f(\rho,\tau)$. For singular $\rho$, replace only this target in the measurement construction by $(1-\varepsilon)\rho+\varepsilon I/\dim H$, keeping $\tau$ fixed. Choose rank-one eigenbasis measurements and take a convergent subsequence of their unitary bases. Continuity yields (415.4) for the original pair. For any POVM, measured affinity is at least quantum root fidelity: applying Hilbert–Schmidt Cauchy–Schwarz to $\sqrt\rho E_i\sqrt\tau$ and summing bounds $|\operatorname{Tr}U\sqrt\rho\sqrt\tau|$ by the measured affinity for every unitary $U$; maximizing $U$ gives $f$. Thus each time's measured Hellinger sum is at most $d_{\rm B}^2(\rho,\mathcal R_t(X))$. Use (415.3). $\square$
+
+## 416. A linear ordinary source bound for every supported pure source
+
+**Theorem 416.1 (pure-source $O(M)$ with no spectral floor).** If $\rho$ in Definition 415.1 is pure, then
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))
+\le\min\{2,K_Ma\},\qquad K_M=\frac{2M}{2\log2-1}.
+\tag{416.1}
+$$
+
+The count uses the full positive reference spectra and is independent of Kraus rank, spectral separation and the sizes of nonzero eigenvalues.
+
+Proof. For distinct real frequencies $\omega_1,\ldots,\omega_d$, let $\mathcal V$ be their scalar exponential span in $L^2(\beta(t)dt)$. Its continuous representatives make point evaluation well defined. For an orthonormal basis $(e_j)$ set $K(x)=\sum_j|e_j(x)|^2$. Then $\int\beta K=d$, and for any Hilbert-valued member $F$ of the span,
+$\|F(x)\|^2\le K(x)\|F\|_\beta^2$. Since $(\log\beta)'(t)=-\pi\tanh(\pi t/2)$, translation $F_x(t)=F(t-x)$ gives
+
+$$
+e^{-\pi|x|}\|F(0)\|^2\le K(x)\|F\|_\beta^2,
+\qquad
+\int e^{-\pi|x|}\beta(x)dx
+=2\int_1^\infty\frac{du}{u(1+u)^2}=2\log2-1.
+\tag{416.2}
+$$
+
+Integrating proves $\|F(0)\|^2\le d\|F\|_\beta^2/(2\log2-1)$. Apply this to $F(t)=((I-\rho)\otimes I)A_t$, whose frequency count is at most $M$. Purity and (415.2) give $\|F(t)\|^2=1-f_t^2\le-2\log f_t$. Hence its average is at most the actual $a$, and $d_{\rm B}^2(\rho,\mathcal R_0(X))\le2(1-f_0^2)$ proves (416.1). This full-line weighted argument does not assert a linear-dimensional endpoint estimate on an unweighted interval. $\square$
+
+## 417. Difference-spectrum recovery for arbitrary source rank
+
+**Lemma 417.1 (floor-free scalar Hellinger evaluation).** Suppose $q(t)\ge0$ is bounded and has real frequencies in a finite difference set of size $D$ containing zero, and let $p\ge0$. Then
+
+$$
+(\sqrt{q(0)}-\sqrt p)^2
+\le48D\int_{\mathbb R}\beta(t)(\sqrt{q(t)}-\sqrt p)^2dt.
+\tag{417.1}
+$$
+
+Proof. First let $g$ have $d$ exponential frequencies and use weight $w(t)=e^{-2\pi|t|}$. Its scalar evaluation kernel $K_w(x)$ satisfies $\int K_ww=d$. For $g_x(y)=g(y+t-x)$, translation gives $\|g_x\|_w^2\le e^{2\pi|t-x|}\|g\|_w^2$ and $g_x(x)=g(t)$. Therefore
+
+$$
+e^{-2\pi|t|-2\pi|x|}|g(t)|^2\le K_w(x)\|g\|_w^2.
+$$
+
+Integrate against $w(x)$ and use $\int e^{-2\pi|x|}w(x)dx=1/(2\pi)$ to obtain
+
+$$
+\sup_t e^{-2\pi|t|}|g(t)|^2\le2\pi d\int w(t)|g(t)|^2dt.
+\tag{417.2}
+$$
+
+Now put $g=q-p$, $H=(\sqrt q-\sqrt p)^2$, $\eta=\int\beta H$, and $G=\sup_t e^{-\pi|t|}|g(t)|$. The zero frequency ensures $d\le D$. Since $\beta(t)\ge(\pi/4)e^{-\pi|t|}$,
+
+$$
+\begin{aligned}
+w|g|^2&=w(\sqrt q+\sqrt p)^2H
+\le2w(2p+Ge^{\pi|t|})H
+\le(8/\pi)(2p+G)\beta H,\\
+G^2&\le16D(2p+G)\eta.
+\end{aligned}
+\tag{417.3}
+$$
+
+If $0\le G\le p$ with $p>0$, then $H(0)\le G^2/p\le48D\eta$. If $G>p$, then $H(0)\le|g(0)|\le G$ and (417.3) gives $G\le48D\eta$. If $G=p=0$ there is nothing to prove. No lower probability bound is used. $\square$
+
+**Theorem 417.2 (all-rank $48D_{\rm freq}a$).** For every source rank in Definition 415.1,
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))\le\min\{2,48D_{\rm freq}a\}.
+\tag{417.4}
+$$
+
+Proof. Use the single measurement in Lemma 415.3. Each $q_i(t)=\|(\sqrt{E_i}\otimes I)A_t\|_{\rm HS}^2$ has frequencies in $\Omega-\Omega$, irrespective of the Kraus rank. Apply Lemma 417.1 to each $p_i,q_i$ and sum; (415.5) proves (417.4). A general mixed source does not have its fidelity loss identified by leakage outside its support; this proof instead uses the fidelity-attaining measurement. $\square$
+
+## 418. Interlacing gives matching order on the actual physical family
+
+**Theorem 418.1 (ordinary-map lower order $\Theta(M)=\Theta(D_{\rm freq})$).** There are supported pure states, actual environmental pooling channels with retained qubit, and reference spectra on their full positive supports, indexed by $m\to\infty$, such that
+
+$$
+a_m=\Theta(m^{-1}),\quad
+M_m=\Theta(m),\quad D_{{\rm freq},m}=\Theta(m),\quad
+\frac{d_{\rm B}^2(\rho_m,\mathcal R_{0,m}(X_m))}{a_m}
+=\Theta(m)=\Theta(M_m)=\Theta(D_{{\rm freq},m}).
+\tag{418.1}
+$$
+
+Their ordinary recomputed benchmarks are exactly reversed by every $\mathcal R_{t,m}$. Sharpness is for the fixed ordinary map and the order of its count dependence. It is not a lower bound for the best common reverse channel.
+
+Proof. Fix $0<q<1$ and $0<\kappa<1/2$. For all sufficiently large $m$ put
+
+$$
+\begin{aligned}
+Z_m&=\sum_{j=0}^{m-1}q^j,&s_j&=q^j/Z_m,&S&=\operatorname{diag}(s_j),\\
+\delta&=\kappa/m,&c&=1-\delta>q,&
+b_j^2&=\delta s_j\prod_{k\ne j}\frac{s_j-cs_k}{s_j-s_k},\qquad b_j>0,\\
+A&=S-bb^*,&u_j&=m^{-1/2}.&&
+\end{aligned}
+\tag{418.2}
+$$
+
+Interlacing $s_j>cs_j>s_{j+1}$ and $s_{m-1}>cs_{m-1}>0$ makes every factor ratio positive. The determinant lemma and equality of all simple residues and the value at infinity give
+
+$$
+\frac{\det(zI-A)}{\det(zI-S)}
+=1+\sum_j\frac{b_j^2}{z-s_j}
+=\prod_j\frac{z-cs_j}{z-s_j}.
+\tag{418.3}
+$$
+
+Thus $A>0$ has spectrum $\{cs_j\}$, $\operatorname{Tr}A=c$, $\|b\|^2=\delta$, and evaluating at zero gives $b^*S^{-1}b=1-c^m$. Define normalized environmental reference $\sigma_E=A\oplus bb^*$ and source $\rho_E=uu^*\oplus0$ on $\mathbb C^m\oplus\mathbb C^m$. The channel with Kraus matrices $[I\ 0]$ and $[0\ I]$ pinches and identifies the ports, giving $\sigma'_E=S$ and $X_E=uu^*$. The source is supported because $A>0$; the second reference block has precisely its actual rank-one support.
+
+For completeness, all uniform estimates needed for the entropy are explicit. Let $H_q=\sum_{l\ge1}q^l/(1-q^l)<\infty$ and $r_j=b_j^2/s_j$. For $k>j$ the ratio in (418.2) is $1+\delta q^{k-j}/(1-q^{k-j})$; for $k<j$ it is $c[1-\delta q^{j-k}/(c(1-q^{j-k}))]$. Once all bracket decrements are at most $1/2$, the inequalities $\log(1+x)\le x$ and $\log(1-x)\ge-2x$ give
+
+$$
+\delta c^j e^{-2\delta H_q/c}\le r_j\le\delta c^j e^{\delta H_q}.
+\tag{418.4}
+$$
+
+Since $c^m\ge1-\kappa>1/2$, there are fixed $L,U>0$ with $L/m\le r_j\le U/m$. Set $z_j=u_jb_j/\sqrt{s_j}$, so $\sqrt L/m\le z_j\le\sqrt U/m$. The actual entropy loss, computed from the displayed pure source and its actual image, is
+
+$$
+\begin{aligned}
+a_m&=\langle u,(\log S-\log A)u\rangle\\
+&=\int_0^\infty
+\frac{|\langle u,(S+yI)^{-1}b\rangle|^2}
+ {1-b^*(S+yI)^{-1}b}\,dy.
+\end{aligned}
+\tag{418.5}
+$$
+
+This follows by the integral formula for the logarithm and Sherman–Morrison; the denominator is in $[c^m,1]$. Without that denominator the integral equals $I_0=z^*G_mz$, where
+
+$$
+(G_m)_{ij}=G((i-j)\omega),\quad
+G(v)=v/\sinh v,\quad G(0)=1,\quad \omega=-\tfrac12\log q>0.
+\tag{418.6}
+$$
+
+Indeed $\sqrt{s_is_j}\int_0^\infty[(s_i+y)(s_j+y)]^{-1}dy=G((i-j)\omega)$. Its entries are positive and $C_G=\sum_{n\in\mathbb Z}G(n\omega)<\infty$. Diagonal and row-sum estimates therefore yield
+
+$$
+L/m\le I_0\le UC_G/m,\qquad I_0\le a_m\le I_0/c^m.
+\tag{418.7}
+$$
+
+Thus the true entropy is $\Theta(1/m)$. Ordinary recovery puts exactly
+
+$$
+p_m=|b^*S^{-1/2}u|^2=(\sum_j z_j)^2\ge L
+\tag{418.8}
+$$
+
+in the wrong port, where the source has zero probability. Hence $f_0^2\le1-p_m$ and $d_{\rm B}^2\ge2(1-\sqrt{1-p_m})\ge p_m\ge L$; the upper bound two proves its ratio to $a_m$ is $\Theta(m)$.
+
+The environmental positive input eigenvalues are $\{cs_j\}\cup\{\delta\}$, and output eigenvalues are $\{s_k\}$. Their frequencies lie in
+
+$$
+\bigl(\tfrac12\log c+\omega\{-(m-1),\ldots,m-1\}\bigr)
+\ \cup\
+\bigl(\tfrac12\log(\delta Z_m)+\omega\{0,\ldots,m-1\}\bigr).
+\tag{418.9}
+$$
+
+The first progression already has $2m-1$ values, so $2m-1\le M_E\le3m-1$. Its self-differences have $4m-3$ values. The full difference set consists of that progression and the two cross-difference progressions, each with at most $3m-2$ values; the second self-difference progression is included in the first. Thus $4m-3\le D_E\le10m-7$, including possible offset overlaps.
+
+Finally append any fixed faithful qubit reference $\tau$ and any pure qubit source $\eta$, allowing $[\eta,\tau]\ne0$. Take $\sigma=\sigma_E\otimes\tau$, $\rho=\rho_E\otimes\eta$ and $\Phi=T\otimes\mathrm{id}_2$. The retained factors cancel in the actual discarded entropy and in recovery of the source. The full spectra add to $\Omega_E$ a fixed set of at most three qubit log differences, containing zero. Hence $M_E\le M\le3M_E$ and $D_E\le D_{\rm freq}\le9D_E$. The actual recomputed benchmarks are exactly $Y=\sigma_E\otimes\eta$ and $Y_1=S\otimes\eta$; every rotation returns $Y_1$ to $Y$. This proves (418.1) on the physical family, using every positive eigenvalue and no spectral floor.
+
+In this same family the full logistic average is a different common channel, still exact on $Y_1$, and has source Bures square at most $a_m$ by (415.3) and concavity of fidelity. Consequently the lower bound concerns $\mathcal R_0$, not optimization over all benchmark-exact channels. $\square$
+
+## 419. Actual spectral tails and a binned ordinary recovery bound
+
+**Theorem 419.1 (windows without spectral floors).** In Definition 415.1 choose closed intervals $I,I'$ of lengths $B,B'\ge0$ in the two log spectra. Their locations are unrestricted. Define actual source tails, only on positive reference supports, by
+
+$$
+p_{\rm in}=\operatorname{Tr}\rho\,1_{\{\log\sigma\notin I\}},\qquad
+p_{\rm out}=\operatorname{Tr}X\,1_{\{\log\sigma'\notin I'\}},\qquad
+E=a+p_{\rm in}+p_{\rm out}.
+\tag{419.1}
+$$
+
+For every $\delta>0$ and every source rank there is an absolute constant $C$ such that
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))
+\le\min\{2,C[1+(B+B')/\delta](E+\delta^2)\}.
+\tag{419.2}
+$$
+
+Thus for $E>0$ one has the bound $\min\{2,C'[E+(B+B')\sqrt E]\}$ by taking $\delta=\sqrt E$. The next section gives a stronger polynomial-window estimate. At $a=0$ ordinary Petz equality gives error zero, irrespective of the chosen tails.
+
+Proof. Write $U_t=\sigma^{it/2}$ and $U'_t=\sigma'^{it/2}$ on supports, so $A_t=(U_t\otimes I)V(U'_t)^*\sqrt X$. Round each log within its window down to the grid of spacing $\delta$ anchored at that window's lower endpoint; map every log outside to that endpoint. Let the resulting phase unitaries be $\widetilde U_t,\widetilde U'_t$ and their amplitude $\widetilde A_t$. It has norm one and $\widetilde A_0=A_0$. The two offsets cancel in squared-amplitude frequencies; their count is at most
+
+$$
+\widetilde D=2\lfloor B/\delta\rfloor+2\lfloor B'/\delta\rfloor+1.
+\tag{419.3}
+$$
+
+Let $P_{\rm tail}=1_{\{\log\sigma\notin I\}}$ on the positive input support and $q_{\rm tail}(t)=\operatorname{Tr}P_{\rm tail}\mathcal R_t(X)$. Apply the two-outcome measurement $P_{\rm tail},I-P_{\rm tail}$ and (415.3). In particular
+
+$$
+\int\beta(t)(\sqrt{q_{\rm tail}(t)}-\sqrt{p_{\rm in}})^2dt\le a,
+\qquad
+\Bigl(\int\beta q_{\rm tail}\Bigr)^{1/2}\le\sqrt{p_{\rm in}}+\sqrt a.
+\tag{419.4}
+$$
+
+The input phase alteration is applied at the actual $U'_t$, so its tail weight is precisely $q_{\rm tail}(t)$. Inside a window the squared phase alteration is at most $\delta^2t^2/4$, and outside it is at most four. For the output alteration the tail weight is exactly $p_{\rm out}$ because $V$ is an isometry. If $T_2=\int\beta(t)t^2dt<\infty$, splitting the two alterations gives
+
+$$
+\|A-\widetilde A\|_{L^2(\beta;{\rm HS})}
+\le\sqrt{\delta^2T_2/4+4(\sqrt{p_{\rm in}}+\sqrt a)^2}
+ +\sqrt{\delta^2T_2/4+4p_{\rm out}}.
+\tag{419.5}
+$$
+
+For the fixed ordinary-time POVM of Lemma 415.3, the Euclidean distance between the vectors of measured probability roots for two amplitudes is at most their joint Hilbert–Schmidt distance: apply the reverse triangle inequality to each measured block and use $\sum_i E_i=I$. Therefore its rounded Hellinger average has square root at most $\sqrt a+\|A-\widetilde A\|_{L^2(\beta;{\rm HS})}$. Apply Lemma 417.1 with count (419.3); its value at zero is still the actual ordinary recovery error. Equations (419.3)–(419.5) prove (419.2). Neither the physical reference nor the ordinary-time decoder has been rounded. $\square$
+
+## 420. Full Taylor remainder and a nearly linear window budget
+
+**Lemma 420.1 (polynomial Hellinger evaluation at the center).** If $q\ge0$ is a real polynomial of degree at most $L$ on $[-1,1]$ and $p\ge0$, then
+
+$$
+(\sqrt{q(0)}-\sqrt p)^2
+\le\frac6\pi(2L+3)\int_{-1}^1(\sqrt{q(t)}-\sqrt p)^2dt.
+\tag{420.1}
+$$
+
+Neither normalization nor an upper bound on $q$ is required.
+
+Proof. Put $g=q-p$, $H=(\sqrt q-\sqrt p)^2$ and $G=\max_{[-1,1]}\sqrt{1-t^2}|g(t)|$. The trigonometric polynomial $\sin\theta\,g(\cos\theta)$ has at most $2L+3$ Fourier modes. Cauchy–Schwarz for its coefficients and Parseval give
+
+$$
+G^2\le\frac{2L+3}{\pi}\int_{-1}^1\sqrt{1-t^2}|g(t)|^2dt
+\le\frac{2(2L+3)}\pi(2p+G)\int_{-1}^1H(t)dt.
+\tag{420.2}
+$$
+
+For the last inequality use $(\sqrt q+\sqrt p)^2\le2(q+p)$ and $\sqrt{1-t^2}(q+p)\le2p+G$. If $0\le G\le p$ with $p>0$, then $H(0)\le G^2/p$; if $G>p$, then $H(0)\le|g(0)|\le G$. The two cases in (420.2), and the zero case, prove (420.1). $\square$
+
+**Theorem 420.2 (factorial remainder, geometric rate and fixed-width rate).** In Theorem 419.1 put $W=\max(B,B')/4$. For $0<E\le1$, take any integer $k\ge1$ with
+
+$$
+\varepsilon_k=\frac{W^k}{k!}\le\min\{1,\sqrt E\}.
+\tag{420.3}
+$$
+
+Then for an absolute constant $C_0$,
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))\le\min\{2,C_0 kE\}.
+\tag{420.4}
+$$
+
+In particular, with absolute $C$ and for $0<E\le1$,
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))
+\le\min\{2,CE[1+B+B'+\log(1/E)]\}.
+\tag{420.5}
+$$
+
+For every fixed $W>0$ there is $C_W<\infty$, uniform in dimensions, source rank, window locations and spectra within these width bounds, such that
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))
+\le\min\left\{2,C_WE\left[1+
+\frac{\log(1/E)}{\log(e+\log(1/E))}\right]\right\}.
+\tag{420.6}
+$$
+
+For $W=0$ take $k=1$ in (420.4). For $E=0$ the error is zero by Petz equality, since then $a=0$. For $E>1$ the intrinsic upper bound two applies; equivalently (420.5) extends using $\log_+(1/E)$ and an enlarged constant.
+
+Proof. Center the two log windows separately at their midpoints. Subtracting these scalars from the supported logarithms changes $A_t$ by one scalar phase, preserving its marginal and leaving $A_0$ unchanged. In each true tail replace the centered log by zero. Let $H,H'$ be the resulting centered clipped logarithms divided by two, so $\|H\|\le B/4$, $\|H'\|\le B'/4$. Define
+
+$$
+F_t=(e^{itH}\otimes I)V e^{-itH'}\sqrt X.
+$$
+
+There is no alteration inside either window. The splitting and actual tail calculation (419.4) now give
+
+$$
+\|A-F\|_{L^2(\beta;{\rm HS})}
+\le2(\sqrt{p_{\rm in}}+\sqrt a)+2\sqrt{p_{\rm out}}.
+\tag{420.7}
+$$
+
+Only the irrelevant scalar phase in $A$ was changed before taking this norm. In particular the tail probability used here is measured on the actual rotated state before changing its input phase.
+
+For a Hermitian $J$ with $\|J\|\le W$, approximate $e^{itJ}$ by $T_{k-1}(itJ)=\sum_{j=0}^{k-1}(itJ)^j/j!$. The real-parameter integral remainder and the spectral theorem give the full estimate
+
+$$
+\sup_{|t|\le1}\|e^{itJ}-T_{k-1}(itJ)\|
+\le\frac{\|J\|^k}{k!}\le\frac{W^k}{k!}=\varepsilon_k.
+\tag{420.8}
+$$
+
+For a scalar spectral point $x$, the remainder integral has integrand derivative of modulus $|x|^k$, so (420.8) has no additional $e^W$ factor. It holds also for $k=1$. Replace both exponentials in $F_t$ by these Taylor polynomials and call the resulting amplitude $G_t$. It is a polynomial of degree at most $2(k-1)$, and $G_0=F_0=A_0$. The approximate factors have operator norm at most $1+\varepsilon_k\le2$. Splitting their product, using $V^*V=Q_\sigma$ and $\|\sqrt X\|_{\rm HS}=1$, gives the precise amplitude comparison
+
+$$
+\sup_{|t|\le1}\|G_t-F_t\|_{\rm HS}
+\le\varepsilon_k+(1+\varepsilon_k)\varepsilon_k
+\le3\varepsilon_k\le3\sqrt E.
+\tag{420.9}
+$$
+
+Use the fixed POVM of Lemma 415.3. Its $\widetilde q_i(t)=\|(\sqrt{E_i}\otimes I)G_t\|_{\rm HS}^2$ are nonnegative real polynomials of degree at most $4(k-1)$, though their sum need not be one away from zero. The probability-root comparison remains valid for these amplitudes without normalization. On $[-1,1]$ write $b_1=\beta(1)>0$. Combining (415.5), (420.7), and (420.9) in the $L^2$ norm over both time and outcome index gives
+
+$$
+\begin{aligned}
+\left[\int_{-1}^1\sum_i(\sqrt{\widetilde q_i(t)}-\sqrt{p_i})^2dt\right]^{1/2}
+&\le b_1^{-1/2}(3\sqrt a+2\sqrt{p_{\rm in}}+2\sqrt{p_{\rm out}})
+       +3\sqrt{2E}\\
+&\le\left(\sqrt{17/b_1}+3\sqrt2\right)\sqrt E.
+\end{aligned}
+\tag{420.10}
+$$
+
+Apply Lemma 420.1 with $L=4(k-1)$ and sum. At zero this sum is exactly the quantum Bures square, by $G_0=A_0$ and (415.5). For example one may take
+$C_0=(48/\pi)(\sqrt{17/b_1}+3\sqrt2)^2$, proving (420.4).
+
+To obtain (420.5), let $\ell=\log(1/E)\ge0$ and choose an integer
+
+$$
+k\ge\max\{1,2eW,\ell/(2\log2)\}.
+\tag{420.11}
+$$
+
+Since $k!\ge(k/e)^k$, the full remainder satisfies $W^k/k!\le(eW/k)^k\le2^{-k}\le\sqrt E$ (for $W=0$ the remainder is zero). Taking the least such integer gives $k=O(1+B+B'+\ell)$.
+
+For the sharper fixed-$W>0$ choice, choose a sufficiently large fixed integer $k_W$ and set
+
+$$
+k=\max\left\{k_W,\left\lceil\frac{4(1+\ell)}{\log(e+\ell)}\right\rceil\right\}.
+\tag{420.12}
+$$
+
+For all sufficiently large $\ell$, depending only on $W$, this $k$ satisfies $\log(k/(eW))\ge\tfrac12\log(e+\ell)$, and hence $k\log(k/(eW))\ge2(1+\ell)\ge\ell/2$. For the remaining bounded interval of $\ell$, enlarge $k_W\ge W$ until $W^k/k!\le e^{-\ell/2}$ there; the remainder is decreasing once $k\ge W$. This proves (420.3) for all $0<E\le1$, with a fixed coefficient in (420.12), and $k=O_W(1+\ell/\log(e+\ell))$. Equation (420.4) yields (420.6). If $W=0$, both clipped generators vanish and $k=1$ is exact. All these approximations act only on phases in the proof and preserve the actual ordinary-time amplitude exactly. $\square$
+
+If the windows cover both full positive log spectra, then $p_{\rm in}=p_{\rm out}=0$ and $E=a$. Thus bounded full-support widths give $O(a[1+\log(1/a)])$, and fixed widths give the stronger $O_W(a[1+\log(1/a)/\log(e+\log(1/a))])$ as $a\downarrow0$. If the windows omit positive eigenvalues, their actual source masses in (419.1) remain in $E$ even when the omitted reference mass is tiny.
+
+## 421. Exact recomputed benchmarks and the same physical decoder
+
+**Theorem 421.1 (uniform $N$-copy reverse and physical decisions).** Specialize to $H=E_0\otimes R$, $H'=F_0\otimes R$, $\Phi=T\otimes\mathrm{id}_R$ for a finite environmental CPTP channel. Define the actual retained marginals and benchmarks
+
+$$
+\begin{aligned}
+P&=\operatorname{Tr}_{E_0}\rho,&Q&=\operatorname{Tr}_{E_0}\sigma,&L&=Q^{-1/2}PQ^{-1/2},\\
+Y&=\sqrt\sigma(I_{E_0}\otimes L)\sqrt\sigma,&
+Y_1&=\sqrt{\sigma'}(I_{F_0}\otimes L)\sqrt{\sigma'},\\
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),&
+\Delta_T&=D(X\Vert\sigma')-D(P\Vert Q),&a&=\Delta-\Delta_T.
+\end{aligned}
+\tag{421.1}
+$$
+
+Let $b$ be any applicable upper bound on the actual source Bures square from (416.1), (417.4), (419.2) or (420.4)–(420.6); their minimum is also available when their hypotheses hold. Take $b=0$ at $a=0$ by Petz equality. Then the same fixed ordinary channel has
+
+$$
+\begin{aligned}
+\mathcal R_0(Y_1)&=Y,&\mathcal R_0(\sigma')&=\sigma,\\
+d_1\bigl(\rho^{\otimes N},\mathcal R_0^{\otimes N}(X^{\otimes N})\bigr)
+&\le\varepsilon_N:=\min\{1,\sqrt{Nb}\},&
+\mathcal R_0^{\otimes N}(Y_1^{\otimes N})&=Y^{\otimes N}.
+\end{aligned}
+\tag{421.2}
+$$
+
+These hold for every positive integer $N$, simultaneously on the two actual labels. For every source prior $\pi\in[0,1]$, every finite decision set, and every loss in $[0,1]$, the optimal collective Bayes risks satisfy
+
+$$
+r_{\mathsf C_N}\le r_{\mathsf O_N}+\pi\varepsilon_N,
+\qquad
+\mathsf O_N=(\rho^{\otimes N},Y^{\otimes N}),\quad
+\mathsf C_N=(X^{\otimes N},Y_1^{\otimes N}).
+\tag{421.3}
+$$
+
+Thus along any sequence with $\Delta>0$, $\Delta\to0$ and $N\Delta=O(1)$, $b=o(\Delta)$ suffices for a reverse comparison vanishing uniformly over priors and these bounded decision losses. Examples of sufficient budgets are $Ma=o(\Delta)$ for pure sources, $D_{\rm freq}a=o(\Delta)$ for arbitrary sources, and $kE=o(\Delta)$ under (420.3). The geometric or fixed-width expressions in (420.5)–(420.6) can replace $kE$.
+
+Proof. Both $Y,Y_1$ are supported densities: their traces are $\operatorname{Tr}QL=\operatorname{Tr}P=1$, and the retained marginals after compression are exactly the same $P,Q$. In the formula for $\mathcal R_0(Y_1)$ the inner sandwich is $Q_\sigma(I_{F_0}\otimes L)Q_\sigma$. Between the outer $\sqrt\sigma$ factors these support projections can be removed using $K_\ell P_\sigma=Q_\sigma K_\ell P_\sigma$. Since $T$ is trace preserving, $\Phi^*(I_{F_0}\otimes L)=I_{E_0}\otimes L$. This proves the exact first identity of (421.2), including singular references, and the same calculation with $L=I$ gives reference preservation. It uses the actual recomputation (421.1), not $\Phi(Y)$ in place of $Y_1$.
+
+For the source put $\tau=\mathcal R_0(X)$. Fidelity multiplicativity and the trace-fidelity bound give
+
+$$
+d_1(\rho^{\otimes N},\tau^{\otimes N})
+\le\sqrt{1-f(\rho,\tau)^{2N}}
+\le\sqrt{N(1-f(\rho,\tau)^2)}
+\le\sqrt{N d_{\rm B}^2(\rho,\tau)}.
+\tag{421.4}
+$$
+
+Pull any decision POVM on the original carrier back through $\mathcal R_0^{\otimes N}$. Its conditional loss is an effect between zero and identity. Source loss changes by at most $\varepsilon_N$ and benchmark loss is unchanged; weighting by exactly $\pi,1-\pi$ and taking infima proves (421.3). The one-copy channel is the same for both labels and all priors and losses, and its tensor powers serve every $N$. It may depend on the specified physical reference and compressor. The sufficient asymptotic budgets follow from $Nb\to0$. This is a reverse statement; a two-sided comparison still requires a forward estimate for the actual $\Phi(Y)-Y_1$, such as the separately applicable bounds in §394. In that forward direction, pulling a compressed measurement back through $\Phi^{\otimes N}$ instead gives $r_{\mathsf O_N}\le r_{\mathsf C_N}+(1-\pi)\varepsilon_F$. These pullbacks supply a linked correction to the inequality orientations in (394.5) and (402.3)–(402.4): their forward and reverse numerical error budgets stay the same, but the risk on the domain of the simulating channel is the left-hand risk. No earlier bytes or ledger records are rewritten. $\square$
+
+**Proposition 421.2 (conditional strict-score transfer for the same compressor).** In the retained-qubit case of Theorem 421.1, suppose $\eta>0$, $\Delta>0$ and $\|\rho-Y\|_1^2>(6+\eta)\Delta$. If an applicable source budget $b$ satisfies
+
+$$
+2\sqrt b<\bigl(\sqrt{6+\eta}-\sqrt{6+\eta/2}\bigr)\sqrt\Delta,
+\tag{421.5}
+$$
+
+then $\Delta_T>0$ and the actual compressed ordinary score obeys
+
+$$
+\frac{\|X-Y_1\|_1^2}{\Delta_T}>6+\eta/2.
+\tag{421.6}
+$$
+
+In particular each $b=o(\Delta)$ budget of Theorem 421.1 preserves a fixed strict margin eventually. This criterion is conditional on the specified physical compressor satisfying its budget.
+
+Proof. Exact benchmark reversal and trace contraction for the same $\mathcal R_0$ give
+
+$$
+\|\rho-Y\|_1
+\le\|\rho-\mathcal R_0(X)\|_1+\|\mathcal R_0(X-Y_1)\|_1
+\le2\sqrt b+\|X-Y_1\|_1.
+\tag{421.7}
+$$
+
+The premise implies $\|X-Y_1\|_1>\sqrt{6+\eta/2}\sqrt\Delta$. If $\Delta_T=0$, supported Petz equality for the actual retained partial trace gives $X=Y_1$, a contradiction. Since $0<\Delta_T\le\Delta$, division proves (421.6). No benchmark approximation or Gram-error budget enters this ordinary reverse. $\square$
+
+## 422. Attribution and remaining source quantifiers
+
+The supplied proof inputs are attributed as repo-derived research, with the following persistent paths and SHA-256 digests. Their arguments are presented above with explicit supported amplitudes, actual entropy and tails, statement boundaries, and physical quantifiers. Earlier authorship and source licenses remain intact; no external novelty or priority claim is made.
+
+- `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-rotation-minimax-20261205/finite-frequency-source.txt`: `508789b2d0ba0fecb776b47051791f41ae310f8375ce5e1e3255de4b1123d26b`; pure-source weighted evaluation and the interlacing lower family in §§416 and 418.
+- `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-difference-spectrum-20261206/difference-spectrum-proof.txt`: `b357307decf47d8702a764317cd8f6faca880af73129bd04604b15ac95a63ada`; scalar Hellinger evaluation and the arbitrary-rank count bound in §417, and the difference-count refinement in §418.
+- `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-difference-spectrum-20261206/spectral-binning-proof.txt`: `468933d091ac21ffec7ae76e2b0326d9a21acdf77765ffb15135c3cd65471cb6`; actual-tail amplitude comparison and the binned estimate in §419.
+- `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-difference-spectrum-20261206/polynomial-window-proof.txt`: `b7f78dce696a05d6ecd5f7daf76eb7b0bde9d6a0e9d34c336fc45b80a86bb0fd`; polynomial Hellinger evaluation and geometric window estimate in §420. The implementation retains its full factorial remainder and derives the additional fixed-width rate (420.6).
+
+The supplied earlier pure-source audit is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-rotation-minimax-20261205/spectral-audit/sshx-audit.txt`, SHA-256 `401ccd0944d1811c13f2b9c7c450c69c536778b8f92f05210a2b3b7b277e4dcb`. It checks the pure-source ordinary-map theorem and interlacing source, expressly limiting sharpness to $\mathcal R_0$. That is its scope; this appendix makes no audit-status claim about the newer proofs or about the present editorial implementation. Publication-owner verification of independent evidence is separate from this worker's local source implementation and ingestion.
+
+The external analytic input is specifically Junge, Renner, Sutter, Wilde and Winter, *Universal recovery maps and approximate sufficiency of quantum relative entropy*, [arXiv:1509.07127v3, Eq. (17)](https://arxiv.org/abs/1509.07127v3), under the supported convention of §391. The frequency evaluation, interlacing entropy calculation, spectral-tail approximation, polynomial remainder, and ordinary physical benchmark/decision arguments above are not attributed to that external equation.
+
+The full-support count dependence has sharp order for the fixed ordinary decoder on the family in §418. This leaves open the optimal dependence on $M$ for arbitrary sources when $D_{\rm freq}$ grows faster than $M$, and the necessity of the worst-case quadratic conversion $D_{\rm freq}\le M(M-1)+1$ on actual mixed physical examples. Neither the fixed-window upper rate nor its logarithmic factor is asserted sharp. The bounds do not construct a uniformly bounded-output compressor for every strict input, produce a strict above-six seed, or settle unrestricted $C(2)=6$. These remain open. The new claims are ordinary mathematical proofs and remain outstanding ledger claims; no Lean/kernel verification, frozen coverage or official formal acceptance is claimed. The user owns scope, the publication owner retains integration and publication, and this worker owns this append and changed-volume ingestion only.
+
+## 追加锚（本行以下为增补区）

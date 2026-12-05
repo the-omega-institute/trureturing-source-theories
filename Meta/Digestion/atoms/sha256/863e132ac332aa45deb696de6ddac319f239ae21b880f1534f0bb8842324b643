@@ -1,0 +1,18 @@
+**Lemma 415.3 (one fixed fidelity-attaining measurement).** For any two finite-dimensional densities $\rho,\tau$ there is a POVM $(E_i)$ with at most $\dim H$ outcomes such that
+
+$$
+\sum_i\sqrt{\operatorname{Tr}E_i\rho\ \operatorname{Tr}E_i\tau}=f(\rho,\tau).
+\tag{415.4}
+$$
+
+Choose such a POVM once for $\tau=\mathcal R_0(X)$, and keep it fixed at every other time. With $p_i=\operatorname{Tr}E_i\rho$ and $q_i(t)=\operatorname{Tr}E_i\mathcal R_t(X)$, this gives
+
+$$
+\sum_i(\sqrt{q_i(0)}-\sqrt{p_i})^2=d_{\rm B}^2(\rho,\mathcal R_0(X)),
+\qquad
+\int\beta(t)\sum_i(\sqrt{q_i(t)}-\sqrt{p_i})^2dt\le a.
+\tag{415.5}
+$$
+
+Proof. If $\rho>0$, the positive matrix $T=\rho^{-1/2}\sqrt{\sqrt\rho\tau\sqrt\rho}\rho^{-1/2}$ satisfies $T\rho T=\tau$. In an eigenbasis of $T$, $q_i=t_i^2p_i$, so the measured affinity is $\operatorname{Tr}\rho T=f(\rho,\tau)$. For singular $\rho$, replace only this target in the measurement construction by $(1-\varepsilon)\rho+\varepsilon I/\dim H$, keeping $\tau$ fixed. Choose rank-one eigenbasis measurements and take a convergent subsequence of their unitary bases. Continuity yields (415.4) for the original pair. For any POVM, measured affinity is at least quantum root fidelity: applying Hilbert–Schmidt Cauchy–Schwarz to $\sqrt\rho E_i\sqrt\tau$ and summing bounds $|\operatorname{Tr}U\sqrt\rho\sqrt\tau|$ by the measured affinity for every unitary $U$; maximizing $U$ gives $f$. Thus each time's measured Hellinger sum is at most $d_{\rm B}^2(\rho,\mathcal R_t(X))$. Use (415.3). $\square$
+

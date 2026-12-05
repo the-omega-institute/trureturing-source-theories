@@ -1,0 +1,93 @@
+**Theorem 418.1 (ordinary-map lower order $\Theta(M)=\Theta(D_{\rm freq})$).** There are supported pure states, actual environmental pooling channels with retained qubit, and reference spectra on their full positive supports, indexed by $m\to\infty$, such that
+
+$$
+a_m=\Theta(m^{-1}),\quad
+M_m=\Theta(m),\quad D_{{\rm freq},m}=\Theta(m),\quad
+\frac{d_{\rm B}^2(\rho_m,\mathcal R_{0,m}(X_m))}{a_m}
+=\Theta(m)=\Theta(M_m)=\Theta(D_{{\rm freq},m}).
+\tag{418.1}
+$$
+
+Their ordinary recomputed benchmarks are exactly reversed by every $\mathcal R_{t,m}$. Sharpness is for the fixed ordinary map and the order of its count dependence. It is not a lower bound for the best common reverse channel.
+
+Proof. Fix $0<q<1$ and $0<\kappa<1/2$. For all sufficiently large $m$ put
+
+$$
+\begin{aligned}
+Z_m&=\sum_{j=0}^{m-1}q^j,&s_j&=q^j/Z_m,&S&=\operatorname{diag}(s_j),\\
+\delta&=\kappa/m,&c&=1-\delta>q,&
+b_j^2&=\delta s_j\prod_{k\ne j}\frac{s_j-cs_k}{s_j-s_k},\qquad b_j>0,\\
+A&=S-bb^*,&u_j&=m^{-1/2}.&&
+\end{aligned}
+\tag{418.2}
+$$
+
+Interlacing $s_j>cs_j>s_{j+1}$ and $s_{m-1}>cs_{m-1}>0$ makes every factor ratio positive. The determinant lemma and equality of all simple residues and the value at infinity give
+
+$$
+\frac{\det(zI-A)}{\det(zI-S)}
+=1+\sum_j\frac{b_j^2}{z-s_j}
+=\prod_j\frac{z-cs_j}{z-s_j}.
+\tag{418.3}
+$$
+
+Thus $A>0$ has spectrum $\{cs_j\}$, $\operatorname{Tr}A=c$, $\|b\|^2=\delta$, and evaluating at zero gives $b^*S^{-1}b=1-c^m$. Define normalized environmental reference $\sigma_E=A\oplus bb^*$ and source $\rho_E=uu^*\oplus0$ on $\mathbb C^m\oplus\mathbb C^m$. The channel with Kraus matrices $[I\ 0]$ and $[0\ I]$ pinches and identifies the ports, giving $\sigma'_E=S$ and $X_E=uu^*$. The source is supported because $A>0$; the second reference block has precisely its actual rank-one support.
+
+For completeness, all uniform estimates needed for the entropy are explicit. Let $H_q=\sum_{l\ge1}q^l/(1-q^l)<\infty$ and $r_j=b_j^2/s_j$. For $k>j$ the ratio in (418.2) is $1+\delta q^{k-j}/(1-q^{k-j})$; for $k<j$ it is $c[1-\delta q^{j-k}/(c(1-q^{j-k}))]$. Once all bracket decrements are at most $1/2$, the inequalities $\log(1+x)\le x$ and $\log(1-x)\ge-2x$ give
+
+$$
+\delta c^j e^{-2\delta H_q/c}\le r_j\le\delta c^j e^{\delta H_q}.
+\tag{418.4}
+$$
+
+Since $c^m\ge1-\kappa>1/2$, there are fixed $L,U>0$ with $L/m\le r_j\le U/m$. Set $z_j=u_jb_j/\sqrt{s_j}$, so $\sqrt L/m\le z_j\le\sqrt U/m$. The actual entropy loss, computed from the displayed pure source and its actual image, is
+
+$$
+\begin{aligned}
+a_m&=\langle u,(\log S-\log A)u\rangle\\
+&=\int_0^\infty
+\frac{|\langle u,(S+yI)^{-1}b\rangle|^2}
+ {1-b^*(S+yI)^{-1}b}\,dy.
+\end{aligned}
+\tag{418.5}
+$$
+
+This follows by the integral formula for the logarithm and Sherman–Morrison; the denominator is in $[c^m,1]$. Without that denominator the integral equals $I_0=z^*G_mz$, where
+
+$$
+(G_m)_{ij}=G((i-j)\omega),\quad
+G(v)=v/\sinh v,\quad G(0)=1,\quad \omega=-\tfrac12\log q>0.
+\tag{418.6}
+$$
+
+Indeed $\sqrt{s_is_j}\int_0^\infty[(s_i+y)(s_j+y)]^{-1}dy=G((i-j)\omega)$. Its entries are positive and $C_G=\sum_{n\in\mathbb Z}G(n\omega)<\infty$. Diagonal and row-sum estimates therefore yield
+
+$$
+L/m\le I_0\le UC_G/m,\qquad I_0\le a_m\le I_0/c^m.
+\tag{418.7}
+$$
+
+Thus the true entropy is $\Theta(1/m)$. Ordinary recovery puts exactly
+
+$$
+p_m=|b^*S^{-1/2}u|^2=(\sum_j z_j)^2\ge L
+\tag{418.8}
+$$
+
+in the wrong port, where the source has zero probability. Hence $f_0^2\le1-p_m$ and $d_{\rm B}^2\ge2(1-\sqrt{1-p_m})\ge p_m\ge L$; the upper bound two proves its ratio to $a_m$ is $\Theta(m)$.
+
+The environmental positive input eigenvalues are $\{cs_j\}\cup\{\delta\}$, and output eigenvalues are $\{s_k\}$. Their frequencies lie in
+
+$$
+\bigl(\tfrac12\log c+\omega\{-(m-1),\ldots,m-1\}\bigr)
+\ \cup\
+\bigl(\tfrac12\log(\delta Z_m)+\omega\{0,\ldots,m-1\}\bigr).
+\tag{418.9}
+$$
+
+The first progression already has $2m-1$ values, so $2m-1\le M_E\le3m-1$. Its self-differences have $4m-3$ values. The full difference set consists of that progression and the two cross-difference progressions, each with at most $3m-2$ values; the second self-difference progression is included in the first. Thus $4m-3\le D_E\le10m-7$, including possible offset overlaps.
+
+Finally append any fixed faithful qubit reference $\tau$ and any pure qubit source $\eta$, allowing $[\eta,\tau]\ne0$. Take $\sigma=\sigma_E\otimes\tau$, $\rho=\rho_E\otimes\eta$ and $\Phi=T\otimes\mathrm{id}_2$. The retained factors cancel in the actual discarded entropy and in recovery of the source. The full spectra add to $\Omega_E$ a fixed set of at most three qubit log differences, containing zero. Hence $M_E\le M\le3M_E$ and $D_E\le D_{\rm freq}\le9D_E$. The actual recomputed benchmarks are exactly $Y=\sigma_E\otimes\eta$ and $Y_1=S\otimes\eta$; every rotation returns $Y_1$ to $Y$. This proves (418.1) on the physical family, using every positive eigenvalue and no spectral floor.
+
+In this same family the full logistic average is a different common channel, still exact on $Y_1$, and has source Bures square at most $a_m$ by (415.3) and concavity of fidelity. Consequently the lower bound concerns $\mathcal R_0$, not optimization over all benchmark-exact channels. $\square$
+

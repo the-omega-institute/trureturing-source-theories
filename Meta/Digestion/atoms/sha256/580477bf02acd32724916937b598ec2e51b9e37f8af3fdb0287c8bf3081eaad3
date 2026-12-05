@@ -1,0 +1,35 @@
+**Lemma 417.1 (floor-free scalar Hellinger evaluation).** Suppose $q(t)\ge0$ is bounded and has real frequencies in a finite difference set of size $D$ containing zero, and let $p\ge0$. Then
+
+$$
+(\sqrt{q(0)}-\sqrt p)^2
+\le48D\int_{\mathbb R}\beta(t)(\sqrt{q(t)}-\sqrt p)^2dt.
+\tag{417.1}
+$$
+
+Proof. First let $g$ have $d$ exponential frequencies and use weight $w(t)=e^{-2\pi|t|}$. Its scalar evaluation kernel $K_w(x)$ satisfies $\int K_ww=d$. For $g_x(y)=g(y+t-x)$, translation gives $\|g_x\|_w^2\le e^{2\pi|t-x|}\|g\|_w^2$ and $g_x(x)=g(t)$. Therefore
+
+$$
+e^{-2\pi|t|-2\pi|x|}|g(t)|^2\le K_w(x)\|g\|_w^2.
+$$
+
+Integrate against $w(x)$ and use $\int e^{-2\pi|x|}w(x)dx=1/(2\pi)$ to obtain
+
+$$
+\sup_t e^{-2\pi|t|}|g(t)|^2\le2\pi d\int w(t)|g(t)|^2dt.
+\tag{417.2}
+$$
+
+Now put $g=q-p$, $H=(\sqrt q-\sqrt p)^2$, $\eta=\int\beta H$, and $G=\sup_t e^{-\pi|t|}|g(t)|$. The zero frequency ensures $d\le D$. Since $\beta(t)\ge(\pi/4)e^{-\pi|t|}$,
+
+$$
+\begin{aligned}
+w|g|^2&=w(\sqrt q+\sqrt p)^2H
+\le2w(2p+Ge^{\pi|t|})H
+\le(8/\pi)(2p+G)\beta H,\\
+G^2&\le16D(2p+G)\eta.
+\end{aligned}
+\tag{417.3}
+$$
+
+If $0\le G\le p$ with $p>0$, then $H(0)\le G^2/p\le48D\eta$. If $G>p$, then $H(0)\le|g(0)|\le G$ and (417.3) gives $G\le48D\eta$. If $G=p=0$ there is nothing to prove. No lower probability bound is used. $\square$
+

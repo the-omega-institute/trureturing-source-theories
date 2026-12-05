@@ -1,0 +1,23 @@
+**Lemma 415.2 (supported amplitudes and the true integrated input).** Choose Kraus operators $K_\ell$ for $\Phi$. Put $P_\sigma=\operatorname{supp}\sigma$, $Q_\sigma=\operatorname{supp}\sigma'$ and form the operator with Kraus-ancilla blocks
+
+$$
+\begin{aligned}
+V_\ell&=\sqrt\sigma K_\ell^*\sigma'^{-1/2},&
+A_{t,\ell}&=\sigma^{it/2}V_\ell\sigma'^{-it/2}\sqrt X,\\
+V^*V&=Q_\sigma,&\|A_t\|_{\rm HS}^2&=1,&
+\sum_\ell A_{t,\ell}A_{t,\ell}^*&=\mathcal R_t(X).
+\end{aligned}
+\tag{415.2}
+$$
+
+The blocks are regarded as a single operator into $H\otimes\mathbb C^{\#\ell}$, with the sum of their squared Hilbert–Schmidt norms. They have frequencies in $\Omega$. For $f_t=f(\rho,\mathcal R_t(X))$,
+
+$$
+\int_{\mathbb R}\beta(t)[-2\log f_t]dt\le a,
+\qquad
+\int\beta(t)d_{\rm B}^2(\rho,\mathcal R_t(X))dt\le a.
+\tag{415.3}
+$$
+
+Proof. The identity $\sum_\ell\|(I-Q_\sigma)K_\ell\sqrt\sigma\|_{\rm HS}^2=0$ implies $K_\ell P_\sigma=Q_\sigma K_\ell P_\sigma$. Consequently $X=Q_\sigma XQ_\sigma$; no completion/reset term acts on $X$. The Kraus identity gives $V^*V=\sigma'^{-1/2}\Phi(\sigma)\sigma'^{-1/2}=Q_\sigma$, which proves normalization and the marginal formula. Expanding the two supported spectral resolutions expresses each block as a sum of $e^{it(\log s-\log r)/2}$ times a fixed matrix. Equation (415.3) is the integrated logarithmic-fidelity inequality of Junge–Renner–Sutter–Wilde–Winter, [arXiv:1509.07127v3, Eq. (17)](https://arxiv.org/abs/1509.07127v3), with the even-law sign conversion of §391; $2(1-f)\le-2\log f$ gives its second part. The infinite-integrand convention at $f=0$ is harmless. This is stronger than a fidelity estimate only for the averaged recovered state. $\square$
+

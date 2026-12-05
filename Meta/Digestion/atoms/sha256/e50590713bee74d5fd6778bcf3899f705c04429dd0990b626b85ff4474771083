@@ -1,0 +1,9 @@
+**Theorem 417.2 (all-rank $48D_{\rm freq}a$).** For every source rank in Definition 415.1,
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))\le\min\{2,48D_{\rm freq}a\}.
+\tag{417.4}
+$$
+
+Proof. Use the single measurement in Lemma 415.3. Each $q_i(t)=\|(\sqrt{E_i}\otimes I)A_t\|_{\rm HS}^2$ has frequencies in $\Omega-\Omega$, irrespective of the Kraus rank. Apply Lemma 417.1 to each $p_i,q_i$ and sum; (415.5) proves (417.4). A general mixed source does not have its fidelity loss identified by leakage outside its support; this proof instead uses the fidelity-attaining measurement. $\square$
+

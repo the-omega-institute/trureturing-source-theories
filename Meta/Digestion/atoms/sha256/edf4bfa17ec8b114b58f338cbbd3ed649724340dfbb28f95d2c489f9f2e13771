@@ -1,0 +1,4 @@
+## 415. Appendix: ordinary recovery with full-support spectral complexity
+
+This appendix starts at Theory base `be9ae05dff94b60b8c1164fce18a68a376d709da`. It proves source bounds for the actual ordinary map, an interlacing physical lower family, and their consequences for actual recomputed benchmarks and decisions. All earlier bytes and records remain unchanged; §421 also gives a linked correction of earlier risk-inequality orientations. Sections 416–418 concern counts on the entire positive reference supports; §§419–420 instead use actual source mass outside selected log-spectral windows. Polynomial and binned phases are proof devices; the implemented reverse channel throughout is the original ordinary Petz map.
+

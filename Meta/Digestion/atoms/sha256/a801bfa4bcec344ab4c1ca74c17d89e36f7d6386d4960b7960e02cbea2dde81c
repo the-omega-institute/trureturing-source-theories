@@ -1,0 +1,20 @@
+**Lemma 420.1 (polynomial Hellinger evaluation at the center).** If $q\ge0$ is a real polynomial of degree at most $L$ on $[-1,1]$ and $p\ge0$, then
+
+$$
+(\sqrt{q(0)}-\sqrt p)^2
+\le\frac6\pi(2L+3)\int_{-1}^1(\sqrt{q(t)}-\sqrt p)^2dt.
+\tag{420.1}
+$$
+
+Neither normalization nor an upper bound on $q$ is required.
+
+Proof. Put $g=q-p$, $H=(\sqrt q-\sqrt p)^2$ and $G=\max_{[-1,1]}\sqrt{1-t^2}|g(t)|$. The trigonometric polynomial $\sin\theta\,g(\cos\theta)$ has at most $2L+3$ Fourier modes. Cauchy–Schwarz for its coefficients and Parseval give
+
+$$
+G^2\le\frac{2L+3}{\pi}\int_{-1}^1\sqrt{1-t^2}|g(t)|^2dt
+\le\frac{2(2L+3)}\pi(2p+G)\int_{-1}^1H(t)dt.
+\tag{420.2}
+$$
+
+For the last inequality use $(\sqrt q+\sqrt p)^2\le2(q+p)$ and $\sqrt{1-t^2}(q+p)\le2p+G$. If $0\le G\le p$ with $p>0$, then $H(0)\le G^2/p$; if $G>p$, then $H(0)\le|g(0)|\le G$. The two cases in (420.2), and the zero case, prove (420.1). $\square$
+

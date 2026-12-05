@@ -1,0 +1,51 @@
+**Theorem 421.1 (uniform $N$-copy reverse and physical decisions).** Specialize to $H=E_0\otimes R$, $H'=F_0\otimes R$, $\Phi=T\otimes\mathrm{id}_R$ for a finite environmental CPTP channel. Define the actual retained marginals and benchmarks
+
+$$
+\begin{aligned}
+P&=\operatorname{Tr}_{E_0}\rho,&Q&=\operatorname{Tr}_{E_0}\sigma,&L&=Q^{-1/2}PQ^{-1/2},\\
+Y&=\sqrt\sigma(I_{E_0}\otimes L)\sqrt\sigma,&
+Y_1&=\sqrt{\sigma'}(I_{F_0}\otimes L)\sqrt{\sigma'},\\
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),&
+\Delta_T&=D(X\Vert\sigma')-D(P\Vert Q),&a&=\Delta-\Delta_T.
+\end{aligned}
+\tag{421.1}
+$$
+
+Let $b$ be any applicable upper bound on the actual source Bures square from (416.1), (417.4), (419.2) or (420.4)–(420.6); their minimum is also available when their hypotheses hold. Take $b=0$ at $a=0$ by Petz equality. Then the same fixed ordinary channel has
+
+$$
+\begin{aligned}
+\mathcal R_0(Y_1)&=Y,&\mathcal R_0(\sigma')&=\sigma,\\
+d_1\bigl(\rho^{\otimes N},\mathcal R_0^{\otimes N}(X^{\otimes N})\bigr)
+&\le\varepsilon_N:=\min\{1,\sqrt{Nb}\},&
+\mathcal R_0^{\otimes N}(Y_1^{\otimes N})&=Y^{\otimes N}.
+\end{aligned}
+\tag{421.2}
+$$
+
+These hold for every positive integer $N$, simultaneously on the two actual labels. For every source prior $\pi\in[0,1]$, every finite decision set, and every loss in $[0,1]$, the optimal collective Bayes risks satisfy
+
+$$
+r_{\mathsf C_N}\le r_{\mathsf O_N}+\pi\varepsilon_N,
+\qquad
+\mathsf O_N=(\rho^{\otimes N},Y^{\otimes N}),\quad
+\mathsf C_N=(X^{\otimes N},Y_1^{\otimes N}).
+\tag{421.3}
+$$
+
+Thus along any sequence with $\Delta>0$, $\Delta\to0$ and $N\Delta=O(1)$, $b=o(\Delta)$ suffices for a reverse comparison vanishing uniformly over priors and these bounded decision losses. Examples of sufficient budgets are $Ma=o(\Delta)$ for pure sources, $D_{\rm freq}a=o(\Delta)$ for arbitrary sources, and $kE=o(\Delta)$ under (420.3). The geometric or fixed-width expressions in (420.5)–(420.6) can replace $kE$.
+
+Proof. Both $Y,Y_1$ are supported densities: their traces are $\operatorname{Tr}QL=\operatorname{Tr}P=1$, and the retained marginals after compression are exactly the same $P,Q$. In the formula for $\mathcal R_0(Y_1)$ the inner sandwich is $Q_\sigma(I_{F_0}\otimes L)Q_\sigma$. Between the outer $\sqrt\sigma$ factors these support projections can be removed using $K_\ell P_\sigma=Q_\sigma K_\ell P_\sigma$. Since $T$ is trace preserving, $\Phi^*(I_{F_0}\otimes L)=I_{E_0}\otimes L$. This proves the exact first identity of (421.2), including singular references, and the same calculation with $L=I$ gives reference preservation. It uses the actual recomputation (421.1), not $\Phi(Y)$ in place of $Y_1$.
+
+For the source put $\tau=\mathcal R_0(X)$. Fidelity multiplicativity and the trace-fidelity bound give
+
+$$
+d_1(\rho^{\otimes N},\tau^{\otimes N})
+\le\sqrt{1-f(\rho,\tau)^{2N}}
+\le\sqrt{N(1-f(\rho,\tau)^2)}
+\le\sqrt{N d_{\rm B}^2(\rho,\tau)}.
+\tag{421.4}
+$$
+
+Pull any decision POVM on the original carrier back through $\mathcal R_0^{\otimes N}$. Its conditional loss is an effect between zero and identity. Source loss changes by at most $\varepsilon_N$ and benchmark loss is unchanged; weighting by exactly $\pi,1-\pi$ and taking infima proves (421.3). The one-copy channel is the same for both labels and all priors and losses, and its tensor powers serve every $N$. It may depend on the specified physical reference and compressor. The sufficient asymptotic budgets follow from $Nb\to0$. This is a reverse statement; a two-sided comparison still requires a forward estimate for the actual $\Phi(Y)-Y_1$, such as the separately applicable bounds in §394. In that forward direction, pulling a compressed measurement back through $\Phi^{\otimes N}$ instead gives $r_{\mathsf O_N}\le r_{\mathsf C_N}+(1-\pi)\varepsilon_F$. These pullbacks supply a linked correction to the inequality orientations in (394.5) and (402.3)–(402.4): their forward and reverse numerical error budgets stay the same, but the risk on the domain of the simulating channel is the left-hand risk. No earlier bytes or ledger records are rewritten. $\square$
+

@@ -1,0 +1,46 @@
+**Theorem 419.1 (windows without spectral floors).** In Definition 415.1 choose closed intervals $I,I'$ of lengths $B,B'\ge0$ in the two log spectra. Their locations are unrestricted. Define actual source tails, only on positive reference supports, by
+
+$$
+p_{\rm in}=\operatorname{Tr}\rho\,1_{\{\log\sigma\notin I\}},\qquad
+p_{\rm out}=\operatorname{Tr}X\,1_{\{\log\sigma'\notin I'\}},\qquad
+E=a+p_{\rm in}+p_{\rm out}.
+\tag{419.1}
+$$
+
+For every $\delta>0$ and every source rank there is an absolute constant $C$ such that
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))
+\le\min\{2,C[1+(B+B')/\delta](E+\delta^2)\}.
+\tag{419.2}
+$$
+
+Thus for $E>0$ one has the bound $\min\{2,C'[E+(B+B')\sqrt E]\}$ by taking $\delta=\sqrt E$. The next section gives a stronger polynomial-window estimate. At $a=0$ ordinary Petz equality gives error zero, irrespective of the chosen tails.
+
+Proof. Write $U_t=\sigma^{it/2}$ and $U'_t=\sigma'^{it/2}$ on supports, so $A_t=(U_t\otimes I)V(U'_t)^*\sqrt X$. Round each log within its window down to the grid of spacing $\delta$ anchored at that window's lower endpoint; map every log outside to that endpoint. Let the resulting phase unitaries be $\widetilde U_t,\widetilde U'_t$ and their amplitude $\widetilde A_t$. It has norm one and $\widetilde A_0=A_0$. The two offsets cancel in squared-amplitude frequencies; their count is at most
+
+$$
+\widetilde D=2\lfloor B/\delta\rfloor+2\lfloor B'/\delta\rfloor+1.
+\tag{419.3}
+$$
+
+Let $P_{\rm tail}=1_{\{\log\sigma\notin I\}}$ on the positive input support and $q_{\rm tail}(t)=\operatorname{Tr}P_{\rm tail}\mathcal R_t(X)$. Apply the two-outcome measurement $P_{\rm tail},I-P_{\rm tail}$ and (415.3). In particular
+
+$$
+\int\beta(t)(\sqrt{q_{\rm tail}(t)}-\sqrt{p_{\rm in}})^2dt\le a,
+\qquad
+\Bigl(\int\beta q_{\rm tail}\Bigr)^{1/2}\le\sqrt{p_{\rm in}}+\sqrt a.
+\tag{419.4}
+$$
+
+The input phase alteration is applied at the actual $U'_t$, so its tail weight is precisely $q_{\rm tail}(t)$. Inside a window the squared phase alteration is at most $\delta^2t^2/4$, and outside it is at most four. For the output alteration the tail weight is exactly $p_{\rm out}$ because $V$ is an isometry. If $T_2=\int\beta(t)t^2dt<\infty$, splitting the two alterations gives
+
+$$
+\|A-\widetilde A\|_{L^2(\beta;{\rm HS})}
+\le\sqrt{\delta^2T_2/4+4(\sqrt{p_{\rm in}}+\sqrt a)^2}
+ +\sqrt{\delta^2T_2/4+4p_{\rm out}}.
+\tag{419.5}
+$$
+
+For the fixed ordinary-time POVM of Lemma 415.3, the Euclidean distance between the vectors of measured probability roots for two amplitudes is at most their joint Hilbert–Schmidt distance: apply the reverse triangle inequality to each measured block and use $\sum_i E_i=I$. Therefore its rounded Hellinger average has square root at most $\sqrt a+\|A-\widetilde A\|_{L^2(\beta;{\rm HS})}$. Apply Lemma 417.1 with count (419.3); its value at zero is still the actual ordinary recovery error. Equations (419.3)–(419.5) prove (419.2). Neither the physical reference nor the ordinary-time decoder has been rounded. $\square$
+
