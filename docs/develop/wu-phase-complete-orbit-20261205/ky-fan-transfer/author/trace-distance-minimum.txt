@@ -1,0 +1,83 @@
+Sharp minimum cold-reflection distinguishability at fixed marginal displacement
+
+In trace-distance-transfer.txt the maximum was determined. There is
+also an exact minimum when the displacement is smaller than the joint
+middle gap. The proof uses the exterior-power variance of the actual
+cold spectral projection and applies to arbitrary warm dimension m>=2.
+
+Use the same Q, X, s, L and z. Let lambda_1>=...>=lambda_(2m)
+be the joint spectrum and put g=lambda_m-lambda_(m+1)>0.
+If 0<=z<=g and s<=1/2, then at fixed joint spectrum and any actual
+cold marginal sigma of that least mass,
+  min ||X||_1 = sqrt(z(g-z)).                           (1)
+This is also the sharp minimum of ||X||_HS. If g=0 the same
+assertion on the stated interval reduces to z=0.
+
+Let H be the self-adjoint operator on the m-th exterior power of
+the physical joint Hilbert space obtained by summing rho on the m
+slots. Its eigenvalues are the sums of any m distinct spectral
+lines of rho. The lowest eigenvalue is L and the next strictly
+larger value, when g>0, is L+g. Indeed any different m-set exchanges
+at least one line across the middle, and the smallest nonzero
+increase is realized by exchanging lambda_m and lambda_(m+1).
+If some top or bottom masses repeat, the middle gap still assures
+a unique bottom m-dimensional spectral space and the same first
+positive increase. Therefore
+  (H-L I)^2 >= g (H-L I)
+by functional calculus.
+
+Write q_1,...,q_m for an orthonormal basis of Q, and let
+psi=q_1 wedge ... wedge q_m be its normalized determinant.
+Expanding H psi, the terms with rho q_i projected back on Q
+give exactly Tr(Q rho) psi=s psi, since all off-diagonal
+replacement basis lines in Q repeat a vector and vanish.
+The remaining terms replace the i-th slot by (I-Q)rho q_i.
+They are mutually orthogonal for different i, since their
+occupied Q basis lines differ. Their squared norms sum to
+  ||(H-s I)psi||^2 = sum_i ||(I-Q)rho q_i||^2 = ||X||_HS^2.
+Since <psi,(H-L I)psi>=z, the spectral gap inequality gives
+  ||X||_HS^2 >= g z-z^2.
+The trace norm is at least the Hilbert--Schmidt norm.
+
+For attainment place the two middle joint masses in opposite cold
+and opposite warm coordinates, with lambda_m in the high cold
+block and lambda_(m+1) in the low cold block. Every other bottom
+joint line is in the low block, and every other top joint line is
+in the high block. Rotate only those middle lines by squared sine
+z/g. This maintains the joint spectrum. Off-block entries have
+distinct warm labels and vanish under partial trace, so the actual
+cold marginal is the prescribed sigma with least mass L+z. The
+single nonzero cross singular value is g sqrt((z/g)(1-z/g)),
+attaining (1) simultaneously in both norms. Basis choice and a tie
+of the cold marginal at 1/2 do not change the argument.
+
+The original full-rank Wu (2,16) box has g>207/2000 and
+0<=s-L<3/400 according to #451. Hence the exact physical
+minimum and maximum uniform-prior Helstrom advantages on the
+entire remaining box, with given joint spectrum and true marginal,
+are respectively
+  sqrt(z(g-z)),          sqrt(z(1-2L-z)).
+Both are attained with the declared cold reflection experiment.
+For the k equally spaced phase labels in trace-distance-transfer.txt
+the corresponding optimal successes over measurements at the
+least and greatest distinguishable states are
+  (1+2 sqrt(z(g-z)))/k,   (1+2 sqrt(z(1-2L-z)))/k.
+Their attaining states remain the same for all k. Continuity of
+rotations is not needed for these two endpoint assertions.
+
+As a consequence, if the optimal Helstrom advantage b is known
+and b<g/2, the weak correspondence z>=... from the upper envelope
+can be complemented by an upper bound in this root box:
+  z <= (g-sqrt(g^2-4b^2))/2.
+This uses z<g/2, so the map z -> z(g-z) is increasing.
+It is sharp at the middle-pair rotated family. Inserting this
+bound into the true-marginal Wu sufficient criterion (2)-(3) gives
+a safe inference from a bound on optimal phase distinguishability.
+It is logically distinct from using the success of a suboptimal
+measurement as an upper bound.
+
+Proof scope: standard exterior-power spectra and the
+Slater-determinant variance computation give the theorem without
+an assumption of a fermionic physical state. The actual input is
+the original bipartite density. The exterior power is used only
+to analyze the projection constraint.

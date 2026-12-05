@@ -1,0 +1,41 @@
+**Theorem 170.1 (middle-gap minimum and equality).** Let $g=\lambda_m-\lambda_{m+1}>0$ and $0\le z\le g$, with $s=L+z\le1/2$. At the same prescribed joint spectrum and prescribed actual cold marginal,
+
+$$
+\min\|X\|_1=\min\|X\|_{\rm HS}=\sqrt{z(g-z)}.
+\tag{170.1}
+$$
+
+The same physical state attains both minima. If $g=0$, the asserted interval is only $z=0$ and both minima are zero.
+
+Proof. On the complex Hilbert exterior power $\bigwedge^m\mathcal H$, let $H=d\Gamma(\rho)$ be the additive lift: on a decomposable wedge it replaces each slot in turn by $\rho$ applied to that slot, and sums. This is the additive lift, not the multiplicative operator $\bigwedge^m\rho$. In the orthonormal wedge basis of joint eigenvectors its eigenvalues are the sums over $m$ distinct joint lines. The least sum is $L$. Every other $m$-set exchanges a bottom line for a top line and increases the sum by at least $g$; exchanging the two middle lines realizes $L+g$. The bottom spectral plane is unique when $g>0$, even if there are ties within either group. Functional calculus therefore gives
+
+$$
+(H-LI)^2\ge g(H-LI).
+\tag{170.2}
+$$
+
+Choose an orthonormal basis $q_1,\ldots,q_m$ of $Q\mathcal H$ and its normalized determinant $\psi=q_1\wedge\cdots\wedge q_m$. In the expansion of $H\psi$, all off-diagonal replacements within $Q\mathcal H$ repeat an occupied basis vector and vanish; the diagonal replacements sum to $\operatorname{Tr}(Q\rho)\psi=s\psi$. Put $r_i=Q^\perp\rho q_i$. The remaining replacement wedges are orthogonal for distinct $i$: their sets of occupied $Q$ basis lines differ. Each has squared norm $\|r_i\|^2$, by the Gram determinant. Hence
+
+$$
+\langle\psi,H\psi\rangle=s,\qquad
+\|(H-sI)\psi\|^2=\sum_i\|r_i\|^2=\|X\|_{\rm HS}^2.
+\tag{170.3}
+$$
+
+Taking the expectation of (170.2) gives $\|X\|_{\rm HS}^2+z^2\ge gz$. Also $\|X\|_1\ge\|X\|_{\rm HS}$. Equality in the variance bound holds precisely when $\psi$ has spectral support only at $L$ and $L+g$ for $H$; equality of these two matrix norms holds precisely when $\operatorname{rank}X\le1$. These are necessary and sufficient equality conditions for the trace lower bound.
+
+For physical attainment initially place all bottom joint masses in the low cold block and all top masses in the high block, with the middle top mass $\lambda_m$ at $w_1f_1$ and the middle bottom mass $\lambda_{m+1}$ at $w_2f_0$. Fill the other slots with the remaining joint lines. Rotate just this middle pair by squared sine $z/g$. Its cross warm matrix unit has zero trace. Thus the exact marginal has low mass $L+z$, the spectrum is unchanged, and $X$ has one singular value $g\sqrt{(z/g)(1-z/g)}$. This proves simultaneous attainment, including $z=0$ and $z=g$. At $g=0,z=0$, the bottom-block diagonal placement suffices. $\square$
+
+For a concrete faithful equality point, put $T=36873$. In physical warm-first occupation order, the original Gibbs joint spectrum is $(32768,4096,8,1)/T$. The middle-pair state
+
+$$
+\rho_{\min}=\frac1T\begin{pmatrix}
+1&0&0&0\\0&4095&\sqrt{4087}&0\\
+0&\sqrt{4087}&9&0\\0&0&0&32768
+\end{pmatrix},\qquad
+\operatorname{Tr}_w\rho_{\min}=\frac1T\operatorname{diag}(10,36863)
+\tag{170.4}
+$$
+
+has $L=9/T$, $g=4088/T$, $z=1/T$ and $b=\sqrt{4087}/T$. The middle block has trace $4104/T$ and determinant $32768/T^2$, so its eigenvalues are exactly $4096/T$ and $8/T$. At this same spectrum and actual marginal, the maximum is instead $\sqrt{36854}/T$. Conjugating both attaining states by the same physical cold unitary conjugates their common marginal and declared reflection together, preserving these norm values without equating its occupation with $s$.
+

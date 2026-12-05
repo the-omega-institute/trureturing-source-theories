@@ -4300,3 +4300,330 @@ Wu retains credit for the original theorem, conjecture, normalization, coefficie
 The exact new formalization candidates for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are Theorems 154.1–158.1, Corollary 159.1, Lemmas 160.1–161.1, Theorems 162.1–163.1 and Proposition 164.1, with the literal jumps, physical marginals, all-real scope and explicit specializations stated here. Native ingestion preserves them as outstanding; it supplies no Lean/kernel proof, frozen membership or official all-density acceptance. The general faithful box, the full arbitrary-sign/multimode inequality (3.54) and Conjecture 3.14 remain open. At $q=a$ the parabolic strip does not assert strict positivity; the exact Gibbs state has deficit zero. GPU and Lean compilation are absent from this delivery.
 
 ## 追加锚（本行以下为增补区）
+
+## 166. Fixed actual cold marginals and the scope of the two extremization problems
+
+This append continues [the Ky Fan positivity-strip delivery #453](https://github.com/the-omega-institute/trureturing-source-theories/pull/453), following [#452](https://github.com/the-omega-institute/trureturing-source-theories/pull/452), and preserves every earlier byte. The precise preceding merge is recorded in the accompanying acceptance manifest. We use the actual cold-marginal decomposition (153.4), the support-aware entropy identity (154.3), and the original normalized thermal deficit (153.1)–(153.2). The entropy formula in §§167–168 concerns the specified two-warm-line faithful box. The trace, exterior-variance and phase-decision results in §§169–172 concern general finite complex warm spaces; they do not assert the same entropy formula in higher dimension.
+
+For these general results let $\rho\ge0$, $\operatorname{Tr}\rho=1$, on $\mathbb C^m\otimes\mathbb C^2$, $m\ge2$. All traces are ordinary, unnormalized matrix traces. Fix the actual marginal $\sigma=\operatorname{Tr}_w\rho$ and a declared orthonormal eigenbasis $f_0,f_1$ with least eigenvalue $s\le1/2$ at $f_0$. At a tie choose either line. Write
+
+$$
+\begin{gathered}
+Q=I_m\otimes|f_0\rangle\langle f_0|,\quad Q^\perp=I-Q,\quad
+P=Q\rho Q+Q^\perp\rho Q^\perp,\quad X=Q\rho Q^\perp,\\
+R=2Q-I,\quad \lambda_1\ge\cdots\ge\lambda_{2m}\ge0,\quad
+L=\sum_{i=m+1}^{2m}\lambda_i,\quad z=s-L,\quad C=1-2L,\\
+b=\|X\|_1=\tfrac12\|\rho-P\|_1,\qquad h(t)=-t\log t,\quad h(0)=0.
+\end{gathered}\tag{166.1}
+$$
+
+The nonzero singular values of $\rho-P=\left(\begin{smallmatrix}0&X\\X^\ast&0\end{smallmatrix}\right)$ are those of $X$ twice, proving the identity for $b$, including kernels. Ky Fan gives $z\ge0$. The pinch has both original physical marginals. As in §154, $\operatorname{supp}\rho\subseteq\operatorname{supp}P$, and $S(P)-S(\rho)=D_{\rm rel}(\rho\Vert P)$ uses logarithms only on that support. The optimization fixes the entire joint spectrum and the full cold marginal matrix; different optimizing states can have different warm marginals. The exterior power below is a mathematical auxiliary space; the input state remains this physical bipartite density.
+
+## 167. A coupled constraint on the two compression minima
+
+**Lemma 167.1 (coupled compression minima).** Let a Hermitian operator on a four-dimensional complex Hilbert space have eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4$. For any orthogonal decomposition into two planes, let $l_1\ge l_2$ and $u_1\ge u_2$ be its two compression spectra. Then
+
+$$
+l_2+u_2\le\lambda_2+\lambda_3.
+\tag{167.1}
+$$
+
+Proof. Choose a unit largest eigenvector $v_1$. Each plane intersects $v_1^\perp$ in dimension at least one. Choose unit vectors $q,r$ in these respective intersections; they are orthogonal. The compression minima give $l_2\le\langle q,\rho q\rangle$ and $u_2\le\langle r,\rho r\rangle$. In the three-dimensional space $v_1^\perp$, Ky Fan's maximum principle bounds the sum of these two Rayleigh quotients by $\lambda_2+\lambda_3$. The argument also covers repeated eigenvalues and needs no positivity. Equality requires both vectors to minimize their respective compressions and their span to maximize the rank-two trace in $v_1^\perp$; degeneracies allow the corresponding tied spectral subspaces. $\square$
+
+## 168. Exact full-box pinching entropy, with physical attainment
+
+**Theorem 168.1 (full faithful-box entropy envelope).** Take $m=2$, a prescribed strictly decreasing positive joint spectrum of sum one, and any prescribed actual cold marginal with least mass $s$. Assume
+
+$$
+\lambda_1>22/25,\quad 21/200<\lambda_2<59/500,\quad
+L=\lambda_3+\lambda_4<3/2000,\quad L\le s\le9/1000.
+\tag{168.1}
+$$
+
+These inequalities include the faithful residual box localized in #451. Put $k=\lambda_2+\lambda_3$ and define
+
+$$
+(x_*,y_*)=
+\begin{cases}
+(s-\lambda_3,\lambda_2),&s\le2\lambda_3,\\
+(\max\{\lambda_3,sk\},\ k-\max\{\lambda_3,sk\}),&s>2\lambda_3.
+\end{cases}
+\tag{168.2}
+$$
+
+The exact largest entropy increase over states with that spectrum and that literal marginal is
+
+$$
+F_\lambda(s)=h(s-x_*)+h(x_*)+h(1-s-y_*)+h(y_*)
+-\sum_{i=1}^4h(\lambda_i).
+\tag{168.3}
+$$
+
+Every value is physically attained in the prescribed cold eigenbasis. The formula includes $s=L$, where it is zero, and is increasing as a function of $s$ on this interval.
+
+Proof. Write $x=l_2$, $y=u_2$ for the smaller eigenvalues of the actual low and high compressions. Interlacing, their traces and Lemma 167.1 give
+
+$$
+\lambda_4\le x\le\min\{s/2,s-\lambda_3\},\qquad
+y\le\min\{\lambda_2,k-x\}.
+\tag{168.4}
+$$
+
+At a fixed positive trace $t$, $h(t-v)+h(v)$ increases with $v\le t/2$, since its derivative is $\log((t-v)/v)$. Here $\lambda_2<(1-s)/2$, by (168.1). We may therefore replace $y$ by its displayed upper bound when bounding the entropy above. If $s\le2\lambda_3$, every allowed $x$ is at most $s-\lambda_3\le\lambda_3$; hence that upper bound is $\lambda_2$, and the low entropy is maximized at $x=s-\lambda_3$.
+
+If $s>2\lambda_3$, the part $x\le\lambda_3$ cannot improve on $x=\lambda_3$. On $\lambda_3\le x\le s/2$, set $y=k-x$. The derivative of the resulting entropy is
+
+$$
+\log\frac{s-x}{x}-\log\frac{1-s-y}{y}.
+\tag{168.5}
+$$
+
+All denominators are positive and its sign is the sign of $sk-x$: cross multiplication subtracts $x$ from $sk$. Since $k<1/2$, the unconstrained maximum $sk$ is below $s/2$. This proves (168.2)–(168.3) as an upper bound. It uses a joint constraint on complementary compressions, rather than assuming that independent block entropy optima are jointly realizable.
+
+Here is a physical realization. Choose warm basis $w_1,w_2$ and the given $f_0,f_1$. Initially assign $\lambda_1,\lambda_4$ to $w_1f_1,w_2f_0$, and $\lambda_2,\lambda_3$ to $w_2f_1,w_1f_0$, respectively. These are two orthogonal two-planes. Rotating a high/low pair with original masses $a>b$ by squared sine $t$ changes its low diagonal mass to $b+(a-b)t$ and its high mass to $a-(a-b)t$. Each cross entry has distinct warm labels, so its warm partial trace is zero. The state retains its exact joint spectrum and has marginal $s|f_0\rangle\langle f_0|+(1-s)|f_1\rangle\langle f_1|$ when the low masses sum to $s$.
+
+In the first regime transfer $z=s-L$ only from $\lambda_1$ to $\lambda_4$. Its squared sine is $z/(\lambda_1-\lambda_4)$, and the compression spectra are $(\lambda_3,\lambda_4+z)$ and $(\lambda_1-z,\lambda_2)$. Their ordering follows from $s\le2\lambda_3$ and $\lambda_1-s>\lambda_2$.
+
+In the second regime transfer $x_*-\lambda_3$ from $\lambda_2$ to $\lambda_3$ and $s-x_*-\lambda_4$ from $\lambda_1$ to $\lambda_4$. Both transfers are nonnegative: $x_*\ge\lambda_3$ and $s-x_*\ge s/2>\lambda_3$. They are at most $s\le9/1000$, whereas both original gaps exceed $9/1000$ by (168.1). Thus both rotation angles exist. The low masses are $s-x_*\ge x_*$; the high masses are $\lambda_1-s+x_*+\lambda_4$ and $\lambda_2+\lambda_3-x_*=y_*$, in that order since $\lambda_1-s>\lambda_2$. This proves exact attainment for every prescribed marginal, including its arbitrary complex eigenbasis.
+
+Finally the derivative of the attained entropy is $\log((\lambda_1-z)/(\lambda_4+z))>0$ in the first regime, $\log((1-s-\lambda_2)/(s-\lambda_3))>0$ when $x_*=\lambda_3$, and $\log((1-s)/s)>0$ when $x_*=sk$. In the last case the entropy before subtracting $S(\rho)$ is $H_b(s)+H_b(k)$. The formulas agree at the regime boundaries. $\square$
+
+## 169. Sharp trace maximum for every admitted actual marginal
+
+**Theorem 169.1 (trace envelope and exact marginal feasibility).** For every $m\ge2$, every joint density spectrum, and every actual marginal in (166.1),
+
+$$
+b\le\sqrt{z(C-z)}=\sqrt{(s-L)(1-s-L)}.
+\tag{169.1}
+$$
+
+For every prescribed qubit marginal of least mass $s\in[L,1/2]$, a physical state with that marginal and the prescribed joint spectrum attains equality. Consequently $s\ge L$ is the exact feasibility condition. Singular spectra and repeated masses are allowed.
+
+Proof. An SVD extends the polar partial isometry of $X$ to a unitary identification $V:Q^\perp\mathcal H\to Q\mathcal H$, with $\operatorname{Re}\operatorname{Tr}(V^\ast X)=b$. For every real $\theta$, the following is a rank-$m$ orthogonal projection:
+
+$$
+Q_\theta=
+\begin{pmatrix}
+\cos^2\theta I&-\cos\theta\sin\theta V\\
+-\cos\theta\sin\theta V^\ast&\sin^2\theta I
+\end{pmatrix}.
+\tag{169.2}
+$$
+
+It projects onto $x\mapsto(\cos\theta x,-\sin\theta V^\ast x)$. Ky Fan gives
+
+$$
+L\le\operatorname{Tr}(\rho Q_\theta)
+=s\cos^2\theta+(1-s)\sin^2\theta-2b\cos\theta\sin\theta.
+\tag{169.3}
+$$
+
+Thus the real matrix $\left(\begin{smallmatrix}z&-b\\-b&C-z\end{smallmatrix}\right)$ is positive semidefinite. Its determinant proves (169.1); no rank assumption on $X$ was used.
+
+For attainment let $a_i=\lambda_i$, $d_i=\lambda_{m+i}$, $1\le i\le m$. If $L=1/2$, ordering and sum one force the uniform spectrum; $s=1/2$, $z=b=0$ and the assertion is immediate. Otherwise set $u=z/C\in[0,1/2]$. Choose a warm basis $w_i$ and any derangement $\pi$ of its $m$ labels. Put mass $a_i$ at $w_if_1$ and mass $d_i$ at $w_{\pi(i)}f_0$. Rotate all these mutually orthogonal pairs by the same squared sine $u$. The low mass becomes $L+u\sum_i(a_i-d_i)=L+uC=s$. All off-block warm matrix units have zero trace, so the actual marginal is exactly the specified $\sigma$. The cross singular values are
+
+$$
+(a_i-d_i)\sqrt{u(1-u)},\qquad
+b=C\sqrt{u(1-u)}=\sqrt{z(C-z)}.
+\tag{169.4}
+$$
+
+Zero gaps give zero singular values. The construction includes $s=1/2$ and a chosen tied marginal eigenbasis. Necessity of $s\ge L$ was already Ky Fan. $\square$
+
+## 170. Sharp minimum from exterior-power Slater variance
+
+**Theorem 170.1 (middle-gap minimum and equality).** Let $g=\lambda_m-\lambda_{m+1}>0$ and $0\le z\le g$, with $s=L+z\le1/2$. At the same prescribed joint spectrum and prescribed actual cold marginal,
+
+$$
+\min\|X\|_1=\min\|X\|_{\rm HS}=\sqrt{z(g-z)}.
+\tag{170.1}
+$$
+
+The same physical state attains both minima. If $g=0$, the asserted interval is only $z=0$ and both minima are zero.
+
+Proof. On the complex Hilbert exterior power $\bigwedge^m\mathcal H$, let $H=d\Gamma(\rho)$ be the additive lift: on a decomposable wedge it replaces each slot in turn by $\rho$ applied to that slot, and sums. This is the additive lift, not the multiplicative operator $\bigwedge^m\rho$. In the orthonormal wedge basis of joint eigenvectors its eigenvalues are the sums over $m$ distinct joint lines. The least sum is $L$. Every other $m$-set exchanges a bottom line for a top line and increases the sum by at least $g$; exchanging the two middle lines realizes $L+g$. The bottom spectral plane is unique when $g>0$, even if there are ties within either group. Functional calculus therefore gives
+
+$$
+(H-LI)^2\ge g(H-LI).
+\tag{170.2}
+$$
+
+Choose an orthonormal basis $q_1,\ldots,q_m$ of $Q\mathcal H$ and its normalized determinant $\psi=q_1\wedge\cdots\wedge q_m$. In the expansion of $H\psi$, all off-diagonal replacements within $Q\mathcal H$ repeat an occupied basis vector and vanish; the diagonal replacements sum to $\operatorname{Tr}(Q\rho)\psi=s\psi$. Put $r_i=Q^\perp\rho q_i$. The remaining replacement wedges are orthogonal for distinct $i$: their sets of occupied $Q$ basis lines differ. Each has squared norm $\|r_i\|^2$, by the Gram determinant. Hence
+
+$$
+\langle\psi,H\psi\rangle=s,\qquad
+\|(H-sI)\psi\|^2=\sum_i\|r_i\|^2=\|X\|_{\rm HS}^2.
+\tag{170.3}
+$$
+
+Taking the expectation of (170.2) gives $\|X\|_{\rm HS}^2+z^2\ge gz$. Also $\|X\|_1\ge\|X\|_{\rm HS}$. Equality in the variance bound holds precisely when $\psi$ has spectral support only at $L$ and $L+g$ for $H$; equality of these two matrix norms holds precisely when $\operatorname{rank}X\le1$. These are necessary and sufficient equality conditions for the trace lower bound.
+
+For physical attainment initially place all bottom joint masses in the low cold block and all top masses in the high block, with the middle top mass $\lambda_m$ at $w_1f_1$ and the middle bottom mass $\lambda_{m+1}$ at $w_2f_0$. Fill the other slots with the remaining joint lines. Rotate just this middle pair by squared sine $z/g$. Its cross warm matrix unit has zero trace. Thus the exact marginal has low mass $L+z$, the spectrum is unchanged, and $X$ has one singular value $g\sqrt{(z/g)(1-z/g)}$. This proves simultaneous attainment, including $z=0$ and $z=g$. At $g=0,z=0$, the bottom-block diagonal placement suffices. $\square$
+
+For a concrete faithful equality point, put $T=36873$. In physical warm-first occupation order, the original Gibbs joint spectrum is $(32768,4096,8,1)/T$. The middle-pair state
+
+$$
+\rho_{\min}=\frac1T\begin{pmatrix}
+1&0&0&0\\0&4095&\sqrt{4087}&0\\
+0&\sqrt{4087}&9&0\\0&0&0&32768
+\end{pmatrix},\qquad
+\operatorname{Tr}_w\rho_{\min}=\frac1T\operatorname{diag}(10,36863)
+\tag{170.4}
+$$
+
+has $L=9/T$, $g=4088/T$, $z=1/T$ and $b=\sqrt{4087}/T$. The middle block has trace $4104/T$ and determinant $32768/T^2$, so its eigenvalues are exactly $4096/T$ and $8/T$. At this same spectrum and actual marginal, the maximum is instead $\sqrt{36854}/T$. Conjugating both attaining states by the same physical cold unitary conjugates their common marginal and declared reflection together, preserving these norm values without equating its occupation with $s$.
+
+## 171. Exact binary, cyclic and continuous phase decisions
+
+**Theorem 171.1 (one physical phase family and its optimal measurements).** For the fixed state in (166.1), let $U_\phi=Q+e^{i\phi}Q^\perp$. Every phase state $U_\phi\rho U_\phi^\ast$ has the same joint spectrum and the same actual marginal $\sigma$. With equal priors on $\rho$ and $R\rho R$, the optimal success is $1/2+b$. For the $k\ge2$ equally spaced phases, the optimal success with one common POVM is
+
+$$
+p_{k,\rm opt}=\frac{1+2b}{k}.
+\tag{171.1}
+$$
+
+For uniform continuous phase and loss $1-\cos(\widehat\phi-\phi)$, the optimal average loss is $1-b$. The state of Theorem 169.1 simultaneously attains the largest binary and every finite-cyclic success, and the least continuous loss, at the prescribed spectrum and marginal. Under Theorem 170.1 the middle-pair state attains the opposite endpoints.
+
+Proof. The phases act on the actual cold eigenbasis, so commute with $\sigma$; partial trace proves the marginal assertion. The binary difference is $\rho-R\rho R=2(\rho-P)$, of trace norm $4b$. The Helstrom variational principle gives $1/2+\|\rho-R\rho R\|_1/4=1/2+b$. An optimal binary effect is the positive spectral projection of this difference, with any admissible completion on its kernel. The two-plane constructions make these the plus/minus lines of the nonzero cross entries.
+
+For finite $k$, average any POVM over the cyclic group with simultaneous relabeling. This preserves success and yields effects $M_j=U_jM_0U_j^\ast$, where $U_j=U_{2\pi j/k}$. The twirl of the off-diagonal blocks is zero, including $k=2$. Completeness forces
+
+$$
+M_0=\frac1k\begin{pmatrix}I&B\\B^\ast&I\end{pmatrix},\qquad
+\|B\|_{\rm op}\le1.
+\tag{171.2}
+$$
+
+The norm condition is equivalent to positivity, for example by the Schur complement of $I$. The common success is
+
+$$
+\operatorname{Tr}(\rho M_0)=\frac{1+2\operatorname{Re}\operatorname{Tr}(B^\ast X)}k
+\le\frac{1+2\|X\|_1}k.
+\tag{171.3}
+$$
+
+Choose $B=V$ from the polar identification in §169 for equality. This is one normalized positive POVM for all labels of that experiment, including rank-deficient $X$. The exceptional case $k=1$ has success one and is excluded from (171.1).
+
+For the circle, Haar averaging likewise yields a covariant POVM. Its scalar trace measure is invariant, with total mass $2m$, and thus equals $2m$ times normalized Haar measure. Positivity bounds every matrix entry by the diagonal trace measure, so the POVM is absolutely continuous. Conjugating its density by $U_\phi^\ast$ makes the resulting matrix function translation-invariant almost everywhere; hence it is a constant seed. Haar normalization sets its two diagonal blocks to $I$, and seed positivity is exactly $\|B\|_{\rm op}\le1$ for its cross block. At the reference phase the error density, up to the harmless sign of the error angle, is
+
+$$
+1+2\operatorname{Re}\big(e^{i\vartheta}\operatorname{Tr}(B^\ast X)\big).
+\tag{171.4}
+$$
+
+Its average cosine is $\operatorname{Re}\operatorname{Tr}(B^\ast X)$, so the largest cosine is $b$, attained by $B=V$. This proves the loss formula. Substituting the attained maximum and minimum of $b$ gives all claimed endpoints; there is no restriction to real states or to a separate measurement for each label. $\square$
+
+## 172. Exact operational inverses in the faithful box
+
+**Corollary 172.1 (certified success and displacement).** If any uniform-prior binary measurement on the declared reflection experiment has success $1/2+b_0$, $b_0\ge0$, then, for $C>0$,
+
+$$
+z\ge B_C(b_0),\qquad B_d(t)=\frac{d-\sqrt{d^2-4t^2}}2.
+\tag{172.1}
+$$
+
+If also $g>0$, $z<g/2$, and the *optimal* binary advantage is certified to be $b<g/2$, then
+
+$$
+B_C(b)\le z\le B_g(b).
+\tag{172.2}
+$$
+
+Each bound is separately sharp, at the uniform-pair and middle-pair rotations respectively. A certified upper bound $b_+<g/2$ on the optimal advantage also gives $z\le B_g(b_+)$. A single suboptimal measurement success supplies no such upper bound. Optimal cyclic success yields $b=(kp_{k,\rm opt}-1)/2$, and optimal continuous loss yields $b=1-\ell_{\rm opt}$, so the same inverses apply.
+
+Proof. Observed success cannot exceed the optimum, so $b_0\le b\le\sqrt{z(C-z)}$. The physical interval is $0\le z\le C/2$, on which this parabola increases, giving (172.1). Theorem 170.1 gives $z(g-z)\le b^2$; its increasing branch $z<g/2$ yields the upper inverse. The square roots are real under the stated certificates. Each physical attaining construction proves its claimed sharpness. Under (168.1), $g>207/2000$ and $z\le s\le9/1000<g/2$, so the required displacement branch already holds. The stronger necessary cutoff $z<3/400$ from #451 applies to its nonpositive candidates. The additional certificate $b<g/2$ is still required for the displayed upper inverse. If $C=0$ then $z=b=0$ directly. $\square$
+
+## 173. Entropy maximizers and discrimination maximizers are incompatible
+
+**Theorem 173.1 (strict small-displacement separation).** For $m=2$, any strictly decreasing joint spectrum and prescribed actual marginal satisfying
+
+$$
+0<z<\min\{\lambda_3-\lambda_4,\lambda_1-\lambda_2\},\qquad s=L+z\le1/2,
+\tag{173.1}
+$$
+
+every maximizer of $S(P)-S(\rho)$ has
+
+$$
+b_{\rm ent}=\sqrt{z(\lambda_1-\lambda_4-z)}
+<\sqrt{z(C-z)}=b_{\max}.
+\tag{173.2}
+$$
+
+Thus no state simultaneously maximizes the entropy increase and any of the optimal binary/cyclic successes (or minimizes the continuous loss) at these data. The squared gap is
+
+$$
+b_{\max}^2-b_{\rm ent}^2=z(\lambda_2-\lambda_3)>0.
+\tag{173.3}
+$$
+
+Proof. The small-displacement exact entropy theorem (158.4) applies. Strict monotonicity of the two entropy allocations before their entries meet forces the compression spectra $(\lambda_3,\lambda_4+z)$ and $(\lambda_1-z,\lambda_2)$. This conclusion uses the same interlacing argument as §158 and holds beyond the special numerical box.
+
+The low plane intersects the span of the top three spectral vectors. Any unit vector there has Rayleigh quotient at least $\lambda_3$, while its low-compression Rayleigh quotient is at most $\lambda_3$. With strictly decreasing joint eigenvalues, equality in the first statement forces that vector to be the third eigenline. Thus $Q$ contains that joint eigenline. Similarly the high plane intersects the bottom three spectral vectors; its minimum quotient is $\lambda_2$, so it contains the second eigenline. The remaining two-dimensional space is the span of the first and fourth eigenlines, split into one line in each cold plane. Its low mass is $\lambda_4+z$, fixing the squared sine $z/(\lambda_1-\lambda_4)$. Hence $X$ has exactly one nonzero singular value as in (173.2).
+
+The top-bottom rotation physically realizes this entropy maximum for every prescribed cold eigenbasis. Theorem 169.1 realizes the larger trace maximum at the same actual data. Subtraction uses $C=(\lambda_1-\lambda_4)+(\lambda_2-\lambda_3)$ and proves (173.3). Theorem 171.1 translates the gap into an exact finite-cyclic success gap $2(b_{\max}-b_{\rm ent})/k$ and continuous-loss gap $b_{\max}-b_{\rm ent}$. $\square$
+
+## 174. Maximum entropy inside the trace-maximal family
+
+**Theorem 174.1 (opposite pairing on the trace equality slice).** For $m=2$, a strictly decreasing joint density spectrum, and any prescribed actual marginal with $0<z\le1/2-L$, set $u=z/C$. Among the states attaining the trace maximum of Theorem 169.1, the exact largest entropy increase is
+
+$$
+\begin{aligned}
+G_\lambda(u)={}&h((1-u)\lambda_3+u\lambda_2)
++h((1-u)\lambda_4+u\lambda_1)\\
+&+h((1-u)\lambda_1+u\lambda_4)
++h((1-u)\lambda_2+u\lambda_3)
+-\sum_i h(\lambda_i).
+\end{aligned}\tag{174.1}
+$$
+
+Oppositely pairing $(\lambda_1,\lambda_4)$ and $(\lambda_2,\lambda_3)$ and using equal angles realizes it with the exact prescribed physical marginal. At $z=0$ the continuous extension is zero.
+
+Proof. At trace equality the positive matrix in §169 has determinant zero. Choose $\cos\theta=\sqrt{1-u}$, $\sin\theta=\sqrt u$. Its null direction makes $\operatorname{Tr}(\rho Q_\theta)=L$. The strict middle gap $\lambda_2>\lambda_3$ makes $Q_\theta$ exactly the bottom joint spectral projection, by Ky Fan equality. Indeed in a joint eigenbasis, any weight moved across that gap strictly raises its trace. Thus $\rho$ is block diagonal with respect to the graph plane $Q_\theta$ and its orthogonal graph complement.
+
+Use the common identification $V$ to identify the two original cold planes. Rotating the graph coordinates back gives two Hermitian operators $A,B$ on a common two-dimensional space, with spectra $(\lambda_1,\lambda_2)$ and $(\lambda_3,\lambda_4)$, such that the actual cold compressions, up to unitary identifications, are
+
+$$
+(1-u)B+uA,\qquad uB+(1-u)A.
+\tag{174.2}
+$$
+
+This characterizes the compressions of every trace maximizer, even if its particular polar extension is not unique. In the original physical warm coordinates its cross block is $\sqrt{u(1-u)}(A-B)V$, so the fixed actual marginal additionally requires $\operatorname{Tr}((A-B)V)=0$. This is a genuine constraint on the physical equality family. For an upper bound we may allow every relative eigenbasis of $A,B$, without assuming all of them preserve a physical marginal; the opposite-pair construction below satisfies that trace constraint.
+
+Write $A=a_0I+\mathbf a\cdot\boldsymbol\sigma$ and $B=b_0I+\mathbf d\cdot\boldsymbol\sigma$ in Pauli coordinates, with fixed lengths $|\mathbf a|=(\lambda_1-\lambda_2)/2$ and $|\mathbf d|=(\lambda_3-\lambda_4)/2$. The squared lengths of the traceless parts in (174.2) both have mixed term $2u(1-u)\mathbf a\cdot\mathbf d$; their other terms are fixed. At fixed trace $t$, the entropy of eigenvalues $t/2\pm r$ decreases with $r\ge0$, as its derivative is $\log((t/2-r)/(t/2+r))\le0$. Thus both compression entropies are simultaneously maximized by antiparallel Bloch vectors, where $\mathbf a\cdot\mathbf d=-|\mathbf a||\mathbf d|$. Their unordered eigenvalues are exactly the four arguments of $h$ in (174.1).
+
+For physical attainment choose the opposite pair placement from §168, and rotate both pairs with squared sine $u$. As in §169 all cross entries have zero warm trace and the least cold mass is $L+uC=s$. Its trace norm is $C\sqrt{u(1-u)}$, and its compression eigenvalues give (174.1). This matches the upper bound taken over the larger relative-eigenbasis class. $\square$
+
+## 175. The exact thermal use and the remaining sign problem
+
+**Corollary 175.1 (exact-envelope substitution in the inherited Wu bound).** In the faithful cubic $(t_w,t_c)=(2,16)$ residual box, keep the literal jumps, normalization, conditionals $\tau_i$ and deficits of §§153–154. Then
+
+$$
+\Delta(\rho)\ge\delta_c(\sigma)+s\delta_w(\tau_0)+(1-s)\delta_w(\tau_1)
+-\alpha F_\lambda(s).
+\tag{175.1}
+$$
+
+In particular, a nonpositive deficit requires the sum of these three true-marginal/conditional deficits to be at most $\alpha F_\lambda(s)$; a strictly larger sum certifies a positive deficit. The exact trace and phase envelopes refer to these same actual spectral and marginal constraints, but optimizing them does not optimize the signed thermal deficit.
+
+Proof. Substitute the exact entropy upper bound (168.3) into the already proved comparison (154.1), with $\alpha>0$. The entropy identity (154.3) and its support justification apply to this same $P$; the warm conditionals have not been replaced by joint eigenvalue surrogates. If a certified optimal-success upper bound gives $z\le\bar z$ by Corollary 172.1 and $L+\bar z\le9/1000$, monotonicity in Theorem 168.1 also permits the safe upper replacement $F_\lambda(s)\le F_\lambda(L+\bar z)$. This is a sufficient test using the retained actual conditional deficits. The opposite inverse from one observed suboptimal success gives a lower displacement bound and cannot justify that upper replacement. $\square$
+
+The scalar entropy cost has now been optimized throughout this box; no proof that the right side of (175.1) is nonnegative throughout the box is supplied. Its three positive terms and its entropy cost remain coupled through the physical state. The full faithful-box sign, Wu's general (3.54), and Conjecture 3.14 remain open. No change of physical cold site, CAR convention, or actual marginal is implicit in the operational tests.
+
+## 176. Sources, review scope and exact outstanding targets
+
+The author bytes are preserved separately as [exact-entropy-envelope.txt](../../wu-phase-complete-orbit-20261205/ky-fan-transfer/author/exact-entropy-envelope.txt), [trace-distance-transfer.txt](../../wu-phase-complete-orbit-20261205/ky-fan-transfer/author/trace-distance-transfer.txt), and [trace-distance-minimum.txt](../../wu-phase-complete-orbit-20261205/ky-fan-transfer/author/trace-distance-minimum.txt). The numbered manuscript supplies the explicit arguments, equality qualifications, physical attainment and operational normalization. Prior published inputs are cited by immutable public paths and hashes in the acceptance manifest, rather than copied again. In particular, the cold-marginal decomposition and entropy support argument belong to §§153–155, and the small-displacement entropy result belongs to §158.
+
+The independent [envelope/trace audit](../../wu-phase-complete-orbit-20261205/ky-fan-transfer/envelope-review/audit.txt) and [exterior-variance audit](../../wu-phase-complete-orbit-20261205/ky-fan-transfer/variance-review/audit.txt) both reached terminal `COMPLETE`, carrier exit zero and `approve`. Their original terminal status/result bytes are retained beside the audits and bound to the supplied source hashes. The first audit checks the full-box entropy value, actual-marginal attainment, trace equality slice and all phase normalizations. Its required physical clarification, $\operatorname{Tr}((A-B)V)=0$, is explicitly retained in §174. Its additional whole-box incompatibility result stays attributed to that review; the numbered separation theorem here is the requested small-$z$ statement. The second audit checks the additive exterior operator, normalized Slater variance, exact physical minimum, singular/tied endpoints and the branch-aware inverse. Neither audit certifies a signed full-box Wu minimum. The [resolution record](../../wu-phase-complete-orbit-20261205/ky-fan-transfer/review-resolution.json) identifies these qualifications precisely.
+
+The [Pro response](../../wu-phase-complete-orbit-20261205/ky-fan-transfer/pro-envelope-review.txt) terminates with `stop` and `[DONE]` through the observed oracle Pro-pool route. Its submitted scope is the two-warm-line entropy/trace maximum, small-$z$ separation and finite cyclic POVM; the exterior minimum, general-$m$ theorem, continuous phase and trace-slice entropy were outside that request. Although it approves the submitted arguments, its equations (5)–(6) drop $L$ in a subsequent rewrite: the correct trace square is $z(1-2L-z)$ and the correct squared separation is $z(\lambda_2-\lambda_3)$, as in the unchanged author text and independent audit. Its derived equations (8),(10) require the same correction. The [compact Pro receipt](../../wu-phase-complete-orbit-20261205/ky-fan-transfer/pro-receipt.json) retains request/stream/response hashes and scope; the response itself is preserved unedited. It is not an unrestricted certification of this append.
+
+Fresh exact replays include the first audit's rational logarithm enclosures on nine spectra and 225 physical slices (216 positive-displacement separations), the second audit's exact original-Gibbs-spectrum matrices, common complex marginal, binary effects and inverse branch counterexample, and a separate [general-space checker](../../wu-phase-complete-orbit-20261205/ky-fan-transfer/general-space-replay.py). The latter checks 18 exact complex fixtures for $m=2,3,4$, including singular and tied spectra, by determinant coefficients in the joint eigenbasis, literal partial traces and positive polar seeds. These general-space fixtures test the norm/variance/phase statements, not an extension of (168.3) beyond $m=2$. Finite replays support the displayed continuum proofs. Their final-layout results and exact source hashes are bound in the [acceptance manifest](../../wu-phase-complete-orbit-20261205/ky-fan-transfer/acceptance.json).
+
+Wu retains attribution for the original thermal problem, coefficient and one-mode inputs. Ky Fan's variational principles, Cauchy interlacing, the Helstrom decision formula, covariant phase twirling, SVD, Pauli coordinates and the Slater-determinant variance method are classical tools. The scalar residual inequality behind (170.2) is also the classical Kato–Temple variance principle; see [Cape–Tang–Priebe, Lemma 2.2 and Theorem 2.3](https://arxiv.org/html/1603.06100), identified in the exterior audit. The coupled compression argument and the explicit constrained formulas here are repository-derived deductions, without a claim of novelty against the entire literature. Independent reviews and the Pro response are checks with their declared scope, not original sources for Wu's theorem or replacements for the displayed proofs.
+
+Direct source inspection found `Matrix.IsHermitian.eigenvalues₀_antitone`, `Matrix.IsHermitian.eigenvectorBasis`, `Matrix.IsHermitian.spectral_theorem` and `Matrix.IsHermitian.trace_eq_sum_eigenvalues` in `Mathlib.Analysis.Matrix.Spectrum`, with Hermitian/matrix-linear-map bridges in `Mathlib.Analysis.Matrix.Hermitian`. Exterior-power construction and basis inputs include `exteriorPower.ιMulti`, `exteriorPower.map`, `Module.Basis.exteriorPower` and `exteriorPower.basis_apply`. The Gram-determinant lemmas `exteriorPower.inner_ιMulti_ιMulti`, `exteriorPower.inner_ιMulti_self` and `OrthonormalBasis.exteriorPower` in `Mathlib.Analysis.InnerProductSpace.ExteriorPower` currently have real scalar hypotheses; that file explicitly lists extension to `RCLike` as future work. They do not directly certify the complex auxiliary Hilbert space in §170. For singular values, `LinearMap.singularValues`, `LinearMap.singularValues_nonneg` and `LinearMap.support_singularValues` are available in `Mathlib.Analysis.InnerProductSpace.SingularValues`. The repository extends those foundations with `D5.S3.Quantum.Information.PartialTraceMutualInformation.partialTraceLeft`, `partialTraceRight`, `trace_partialTraceLeft`, `partialTraceLeft_kronecker` and `partialTraceLeft_posSemidef`; here `partialTraceLeft` traces out the warm factor. Its `D5.S3.Quantum.Foundation.FiniteTraceDistance.exists_svd_sqrt_eigenvalues` and `traceNorm_eq_max_re_tr_U` provide the square complex SVD and unitary trace duality used by §169. These last two modules are repository suppliers, rather than Mathlib declarations. Their exact inspected hashes and the remaining interfaces are recorded with Requests #1256.
+
+The outstanding formalization targets for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are Lemma 167.1, Theorems 168.1–171.1, Corollary 172.1, Theorems 173.1–174.1 and Corollary 175.1, including their literal hypotheses, attained extrema, and actual-marginal constraints. In particular the additive complex exterior lift, its Slater variance and equality condition require a proof; a multiplicative exterior map or real-only norm theorem does not cover that target. Native ingestion records these claims as outstanding. No Lean compilation, kernel acceptance, frozen membership or general thermal sign resolution is claimed.
+
+## 追加锚（本行以下为增补区）

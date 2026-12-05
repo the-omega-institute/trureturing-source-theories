@@ -1,0 +1,20 @@
+{
+  "author_input_sha256": {
+    "exact-entropy-envelope.txt": "c027ce3485b6afeb0066b11cbd582aa15bf1fd6af8fc5cd7d770226c2f69fa35",
+    "trace-distance-transfer.txt": "a599f9d5c9b90eefc20fcf00d4528f6ab2b91719204bad2c78bdc912279c4c44",
+    "trace-distance-minimum.txt": "b3b16c10c308e46ff8938f1fa71ca005a581dbfc15f7c33f700a5b862681aff7"
+  },
+  "envelope_audit": "Terminal COMPLETE, carrier exit 0, approve; no required mathematical repairs.",
+  "physical_clarification": {
+    "issue": "The graph/polar trace equality parametrization must retain Tr((A-B)V)=0 in the actual warm coordinates.",
+    "resolution": "Made explicit in Theorem 174.1 proof; upper optimization is a relaxation, with a physical opposite-pair attaining point. No extremal value changes."
+  },
+  "pro_algebra_correction": {
+    "issue": "Response Eqs (5),(6),(8),(10) contain the dropped-L algebraic rewrite described in pro-receipt.json.",
+    "resolution": "Theorems 169.1,173.1 and the phase formulas retain C=1-2L; direct subtraction gives z(lambda2-lambda3). Author trace-distance-transfer.txt and independent audit agree. No source-author correction was needed."
+  },
+  "variance_audit": "Terminal COMPLETE, carrier exit 0, approve; no blocking defects. Its branch, optimal-success and classical Kato\u2013Temple qualifications are explicit in \u00a7\u00a7170,172,176.",
+  "review_only_extensions": "The independent envelope audit proves additional full-box incompatibility. This narrow append only numbers the author-requested small-z statement.",
+  "formalization_scope": "Real-only Mathlib exterior inner product is not substituted for the complex Slater variance theorem.",
+  "candidate_cutoff_scope": "Corollary 172.1 derives z<g/2 directly from (168.1); #451 z<3/400 is explicitly only a necessary nonpositive-candidate cutoff."
+}

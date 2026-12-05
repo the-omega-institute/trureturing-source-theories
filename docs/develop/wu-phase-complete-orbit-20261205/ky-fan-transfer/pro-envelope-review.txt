@@ -1,0 +1,248 @@
+The entropy extremum, the trace-norm extremum, and the operational discrimination formula are all correct under the stated hypotheses. There is, however, an important distinction: the entropy-maximizing state and the trace-norm-maximizing state are generally different. In the small- $z$  regime, their exact values can both be calculated, and the gap between them is strict.I will give the derivations, including the fixed-marginal attainability and equality conditions.1. Notation and exact entropy extremumWrite
+$$C=\lambda _2+\lambda _3,\qquad
+L=\lambda _3+\lambda _4,\qquad
+z=s-L.$$
+Let the two eigenvalues of the compression  $Q\rho Q|_{\operatorname{ran}Q}$  be
+$$\ell_1\geq \ell_2,$$
+and those of the complementary compression be
+$$u_1\geq u_2.$$
+Thus
+$$\ell_1+\ell_2=s,\qquad
+u_1+u_2=1-s.$$
+The entropy gain is exactly
+$$\begin{aligned}
+\Delta S
+={}&h(\ell_1)+h(\ell_2)
++h(u_1)+h(u_2)\\
+&-\sum_{i=1}^4h(\lambda_i).
+\end{aligned}$$
+This follows because pinching replaces  $\rho$  by its two diagonal compression blocks.Three necessary inequalitiesCauchy interlacing gives
+$$\ell_1\geq\lambda_3,\qquad
+u_2\leq\lambda_2.$$
+Consequently,
+$$\boxed{
+\ell_2\leq s-\lambda_3,\qquad
+u_2\leq\lambda_2.
+}
+\tag{1}$$
+The third inequality is the important coupled constraint:
+$$\boxed{\ell_2+u_2\leq\lambda_2+\lambda_3=C.}
+\tag{2}$$
+Here is a precise proof.Let  $v_1$  be a normalized top eigenvector of  $\rho$ . Since both  $Q$  and  $I-Q$  have rank two, there exist unit vectors
+$$q\in\operatorname{ran}Q\cap v_1^\perp,
+\qquad
+p\in\operatorname{ran}(I-Q)\cap v_1^\perp.$$
+They are orthogonal because the two ranges are orthogonal.By the variational characterization of the smallest compression eigenvalue,
+$$\langle q,\rho q\rangle\geq\ell_2,\qquad
+\langle p,\rho p\rangle\geq u_2.$$
+Ky Fan's maximum principle, applied to the two-dimensional subspace
+ $\operatorname{span}\{p,q\}\subset v_1^\perp$ , gives
+$$\langle q,\rho q\rangle+
+\langle p,\rho p\rangle
+\leq\lambda_2+\lambda_3.$$
+This proves (2).OptimizationFor  $0\leq t\leq a/2$ , define
+$$F_a(t)=h(a-t)+h(t).$$
+Then
+$$F_a'(t)=\log\frac{a-t}{t}\geq0.$$
+The entropy optimization therefore reduces to maximizing
+$$F_s(x)+F_{1-s}(y)$$
+under
+$$x\leq s-\lambda_3,\quad
+y\leq\lambda_2,\quad
+x+y\leq C,$$
+and the smaller-eigenvalue conditions.There are two regimes.Regime I:  $L\leq s\leq2\lambda_3$ .The individual upper bounds can simultaneously be attained:
+$$x_*=s-\lambda_3,\qquad y_*=\lambda_2.$$
+Indeed,
+$$x_*+y_*=s-\lambda_3+\lambda_2\leq C.$$
+Regime II:  $s>2\lambda_3$ .The optimum saturates the coupled constraint:
+$$x+y=C.$$
+The remaining optimization is
+$$\max_x\{F_s(x)+F_{1-s}(C-x)\}.$$
+The stationary equation is
+$$\log\frac{s-x}{x}
+=
+\log\frac{1-s-C+x}{C-x}.$$
+Solving gives
+$$x=sC,\qquad y=(1-s)C.$$
+The constraint  $x\geq\lambda_3$ , which follows from  $x+y=C$  and  $y\leq\lambda_2$ , must also be respected. Thus
+$$x_*=\max\{\lambda_3,sC\},
+\qquad y_*=C-x_*.$$
+In particular, the proposed formula is correct.2. Exact attainability with the actual cold marginalThis is essential: the construction must preserve the prescribed partial trace, not merely its trace.Choose orthonormal bases
+$$(g_0,g_1)\quad\text{and}\quad(f_0,f_1)$$
+for the warm and cold factors, respectively, with  $f_0$  the prescribed low cold eigenline.The two complementary pairs of product vectors are
+$$\begin{aligned}
+a&=g_0\otimes f_0,& b&=g_1\otimes f_1,\\
+c&=g_1\otimes f_0,& d&=g_0\otimes f_1.
+\end{aligned}$$
+Each pair differs in both tensor factors. Consequently, coherence between the two vectors of either pair disappears under the warm partial trace.There are two constructions.First construction:  $sC\leq\lambda_3$ .Place  $\lambda_3$  on  $c$  and  $\lambda_2$  on  $d$ , without mixing them.Rotate the  $\lambda_1,\lambda_4$  eigenvectors in the  $a,b$  pair so that the  $Q$ -side diagonal entry is
+$$s-\lambda_3.$$
+The other entry is  $1-s-\lambda_2$ .The two compressed spectra are therefore
+$$\{\lambda_3,s-\lambda_3\},
+\qquad
+\{\lambda_2,1-s-\lambda_2\}.$$
+This realizes both entropy regimes wherever their optimizer has  $x_*=\lambda_3$ , including the entire first regime.Second construction:  $sC>\lambda_3$ .Rotate the  $\lambda_2,\lambda_3$  pair so its  $Q$ -side entry is  $sC$ , and its complementary entry is  $(1-s)C$ .Rotate the  $\lambda_1,\lambda_4$  pair so its  $Q$ -side entry is  $s(1-C)$ , and its complementary entry is  $(1-s)(1-C)$ .The resulting compression spectra are
+$$\{sC,s(1-C)\},
+\qquad
+\{(1-s)C,(1-s)(1-C)\}.$$
+These are precisely the stationary-point spectra.In both constructions, the cold marginal is exactly
+$$\boxed{\sigma=s|f_0\rangle\langle f_0|
+ +(1-s)|f_1\rangle\langle f_1|.}$$
+No adjustment of the prescribed marginal is needed.Thus the entropy upper bound is attained within the actual fixed-marginal problem.3. The exact entropy maximumCombining the upper bound and constructions gives the following theorem.Theorem 1 — Fixed-cold-marginal pinching extremum.Under the stated spectral assumptions, for every
+$$L\leq s\leq0.009,$$
+the maximum entropy gain over bipartite states with joint spectrum
+ $\{\lambda_i\}_{i=1}^4$  and the prescribed cold marginal is
+$$\boxed{
+\Delta S_{\max}
+=
+h(s-x_*)+h(x_*)
++h(1-s-y_*)+h(y_*)
+-\sum_{i=1}^4h(\lambda_i),
+}$$
+where
+$$(x_*,y_*)=
+\begin{cases}
+(s-\lambda_3,\lambda_2),
+& L\leq s\leq2\lambda_3,\\[2mm]
+\bigl(\max\{\lambda_3,s(\lambda_2+\lambda_3)\},
+\lambda_2+\lambda_3-x_*\bigr),
+& s>2\lambda_3.
+\end{cases}$$
+The result uses natural logarithms if entropy is measured in nats.The endpoint  $s=L$  is included: the optimizing  $Q$  is the bottom two-dimensional spectral subspace and the gain is zero.4. Exact trace-norm boundThe proposed bound
+$$\boxed{
+\|X\|_1\leq
+\sqrt{(s-L)(1-s-L)}
+}
+\tag{3}$$
+is also correct.Here is the projection argument with the normalization made explicit.Take the polar decomposition of
+$$X=Q\rho(I-Q).$$
+Extend its polar partial isometry to a unitary identification between the two rank-two spaces.For  $0\leq\theta\leq\pi/2$ , construct the rank-two graph projection  $Q_\theta$  using the common angle  $\theta$  and this polar identification, choosing its relative phase to make the cross term negative.Then
+$$\operatorname{Tr}(Q_\theta\rho)
+=
+s\cos^2\theta
++(1-s)\sin^2\theta
+-2\|X\|_1\cos\theta\sin\theta.$$
+Ky Fan's minimum principle gives
+$$\operatorname{Tr}(Q_\theta\rho)\geq L.$$
+Writing  $t=\tan\theta$ , this becomes positivity of the quadratic form with matrix
+$$\begin{pmatrix}
+s-L&-\|X\|_1\\
+-\|X\|_1&1-s-L
+\end{pmatrix}.$$
+Its determinant must be nonnegative. Hence
+$$\|X\|_1^2\leq(s-L)(1-s-L).$$
+Equality and constructionSet
+$$\eta=\frac{s-L}{1-2L}.$$
+For the stated range,  $0\leq\eta<1$ .Perform equal-angle rotations of the two spectral pairs
+$$(\lambda_1,\lambda_4),\qquad
+(\lambda_2,\lambda_3),$$
+with
+$$\sin^2\theta=\eta.$$
+The cold marginal remains exactly the prescribed diagonal matrix: both rotations connect vectors with different warm and cold labels.The off-diagonal block has two singular values
+$$(\lambda_1-\lambda_4)\sqrt{\eta(1-\eta)},$$
+
+$$(\lambda_2-\lambda_3)\sqrt{\eta(1-\eta)}.$$
+Therefore
+$$\begin{aligned}
+\|X\|_1
+&=(1-2L)\sqrt{\eta(1-\eta)}\\
+&=\sqrt{(s-L)(1-s-L)}.
+\end{aligned}$$
+This proves sharpness even under the actual marginal constraint.In particular, the constrained maximum of  $\|X\|_1$  is exactly the unconstrained Ky Fan upper bound.5. The important non-overlap: entropy optimum versus trace-norm optimumThis is the most interesting consequence of the two extremal calculations.Assume
+$$0<z=s-L<\min\{\lambda_3-\lambda_4,\lambda_1-\lambda_2\}.$$
+Under the numerical hypotheses, the second restriction is automatic:  $\lambda_1-\lambda_2>0.762$ , whereas  $\lambda_3-\lambda_4<0.0015$ .We are in the first entropy regime, so
+$$x_*=s-\lambda_3=\lambda_4+z,
+\qquad
+y_*=\lambda_2.$$
+At entropy equality,
+$$\ell_1=\lambda_3,\qquad u_2=\lambda_2.$$
+These two equalities have strong geometric consequences.Because  $Q$  has rank two,
+$$Q\cap\operatorname{span}\{v_1,v_2,v_3\}
+\neq\{0\}.$$
+Any nonzero vector in this intersection has Rayleigh quotient at least  $\lambda_3$ , while the largest eigenvalue of the  $Q$ -compression is exactly  $\lambda_3$ . Equality therefore forces the joint  $\lambda_3$ -eigenline to lie in  $Q$ .Likewise,
+$$Q^\perp\cap\operatorname{span}\{v_2,v_3,v_4\}
+\neq\{0\}.$$
+Its vector has Rayleigh quotient at most  $\lambda_2$ , while the smallest eigenvalue of the  $Q^\perp$ -compression is  $\lambda_2$ . Thus the joint  $\lambda_2$ -eigenline lies in  $Q^\perp$ .The remaining two-dimensional space is
+$$\operatorname{span}\{v_1,v_4\}.$$
+There is only one nontrivial rotation left: a rotation between the  $\lambda_1$  and  $\lambda_4$  eigenlines.Its  $Q$ -side  $\lambda_4$ -component has weight  $z$ , so its off-diagonal singular value is
+$$\sqrt{z(\lambda_1-\lambda_4-z)}.$$
+Consequently, every entropy-maximizing state in this strict regime has
+$$\boxed{
+\|X\|_{1,\mathrm{entropy}}
+=
+\sqrt{z(\lambda_1-\lambda_4-z)}.
+}
+\tag{4}$$
+Compare this with the actual trace-norm maximum:
+$$\boxed{
+\|X\|_{1,\max}
+=
+\sqrt{z(\lambda_1+\lambda_2-z)}.
+}
+\tag{5}$$
+Their squared difference is
+$$\boxed{
+\|X\|_{1,\max}^2-
+\|X\|_{1,\mathrm{entropy}}^2
+=z(\lambda_2+\lambda_4)>0.
+}
+\tag{6}$$
+This is a strict, exact separation.The reason is structural:Entropy maximization pins the  $\lambda_3$  and  $\lambda_2$  eigenlines to opposite cold blocks, leaving only the  $(\lambda_1,\lambda_4)$  rotation.Trace-norm maximization uses simultaneous equal-angle rotations in both spectral pairs, exploiting both spectral gaps.Thus no state simultaneously maximizes both quantities when  $z>0$  in this regime.6. Operational transfer: optimal phase discriminationNow consider the ensemble
+$$\rho_j=U_j\rho U_j^\dagger,
+\qquad
+U_j=Q+\omega^j(I-Q),
+\qquad
+\omega=e^{2\pi i/k},$$
+with equal prior probabilities, for  $k\geq2$ .The ensemble is covariant. We may choose a covariant POVM
+$$M_j=U_jM_0U_j^\dagger.$$
+The completeness condition is
+$$\sum_{j=0}^{k-1}U_jM_0U_j^\dagger=I.$$
+Write the seed in block form:
+$$M_0=
+\begin{pmatrix}
+A&B\\
+B^\dagger&D
+\end{pmatrix}.$$
+The phase twirl eliminates the off-diagonal blocks. Completeness therefore requires
+$$A=D=\frac{I_2}{k}.$$
+Positivity is equivalent to
+$$\left\|B\right\|_{\mathrm{op}}\leq\frac1k.$$
+The average success probability is
+$$P_{\mathrm{succ}}
+=\operatorname{Tr}(\rho M_0)
+=\frac1k+\frac2k\operatorname{Re}\operatorname{Tr}(X B^\dagger).$$
+By trace/operator norm duality,
+$$\max_{\|B\|_{\mathrm{op}}\leq1/k}
+\operatorname{Re}\operatorname{Tr}(XB^\dagger)
+=\frac{\|X\|_1}{k}.$$
+The maximizing seed is obtained by choosing the appropriately aligned polar partial isometry.Hence the exact operational formula is
+$$\boxed{
+P_{\mathrm{succ}}^{\mathrm{opt}}
+=\frac{1+2\|X\|_1}{k},
+\qquad k\geq2.
+}
+\tag{7}$$
+This is an equality, not a bound.For completeness,  $k=1$  is exceptional: there is only one state, so the success probability is  $1$ , not the expression in (7).Two different operational optimaFor a trace-norm-maximizing state,
+$$\boxed{
+P_{\mathrm{succ},\max}
+=
+\frac{1+2\sqrt{(s-L)(1-s-L)}}{k}.
+}
+\tag{8}$$
+For an entropy-maximizing state in the strict small- $z$  regime,
+$$\boxed{
+P_{\mathrm{succ},\mathrm{entropy}}
+=
+\frac{1+2\sqrt{z(\lambda_1-\lambda_4-z)}}{k}.
+}
+\tag{9}$$
+Their exact success-probability difference is
+$$\boxed{
+\frac{2}{k}
+\left[
+\sqrt{z(\lambda_1+\lambda_2-z)}
+-
+\sqrt{z(\lambda_1-\lambda_4-z)}
+\right]>0.
+}
+\tag{10}$$
+7. Final auditClaimVerdictEntropy upper bound from interlacing and orthogonal intersectionsCorrectPiecewise entropy optimizerCorrectAttainability with the actual cold marginalCorrectTrace-norm Ky Fan boundCorrectUniform two-pair rotations attain trace-norm boundCorrectSmall- $z$  entropy equality pins the  $\lambda_3,\lambda_2$  eigenlinesCorrectSmall- $z$  entropy-optimal trace normCorrectOptimal  $k$ -phase discrimination formulaCorrect, }k\geq2Simultaneous entropy and trace-norm optimality for  $z>0$ FalseStronger exact conclusion. The two optimization problems have different equality geometries. Their separation is quantified exactly by (6), not merely by a qualitative strict inequality. Moreover, the operational transfer formula converts that geometric separation directly into the exact discrimination gap (10).The physical interpretation is useful: maximizing the information gained by eliminating inter-block coherence is not the same as maximizing the distinguishability of phase-encoded states. The former can favor a single spectral-pair rotation, while the latter benefits from distributing coherence across both spectral pairs.

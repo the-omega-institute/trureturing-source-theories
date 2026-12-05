@@ -1,0 +1,38 @@
+**Theorem 171.1 (one physical phase family and its optimal measurements).** For the fixed state in (166.1), let $U_\phi=Q+e^{i\phi}Q^\perp$. Every phase state $U_\phi\rho U_\phi^\ast$ has the same joint spectrum and the same actual marginal $\sigma$. With equal priors on $\rho$ and $R\rho R$, the optimal success is $1/2+b$. For the $k\ge2$ equally spaced phases, the optimal success with one common POVM is
+
+$$
+p_{k,\rm opt}=\frac{1+2b}{k}.
+\tag{171.1}
+$$
+
+For uniform continuous phase and loss $1-\cos(\widehat\phi-\phi)$, the optimal average loss is $1-b$. The state of Theorem 169.1 simultaneously attains the largest binary and every finite-cyclic success, and the least continuous loss, at the prescribed spectrum and marginal. Under Theorem 170.1 the middle-pair state attains the opposite endpoints.
+
+Proof. The phases act on the actual cold eigenbasis, so commute with $\sigma$; partial trace proves the marginal assertion. The binary difference is $\rho-R\rho R=2(\rho-P)$, of trace norm $4b$. The Helstrom variational principle gives $1/2+\|\rho-R\rho R\|_1/4=1/2+b$. An optimal binary effect is the positive spectral projection of this difference, with any admissible completion on its kernel. The two-plane constructions make these the plus/minus lines of the nonzero cross entries.
+
+For finite $k$, average any POVM over the cyclic group with simultaneous relabeling. This preserves success and yields effects $M_j=U_jM_0U_j^\ast$, where $U_j=U_{2\pi j/k}$. The twirl of the off-diagonal blocks is zero, including $k=2$. Completeness forces
+
+$$
+M_0=\frac1k\begin{pmatrix}I&B\\B^\ast&I\end{pmatrix},\qquad
+\|B\|_{\rm op}\le1.
+\tag{171.2}
+$$
+
+The norm condition is equivalent to positivity, for example by the Schur complement of $I$. The common success is
+
+$$
+\operatorname{Tr}(\rho M_0)=\frac{1+2\operatorname{Re}\operatorname{Tr}(B^\ast X)}k
+\le\frac{1+2\|X\|_1}k.
+\tag{171.3}
+$$
+
+Choose $B=V$ from the polar identification in §169 for equality. This is one normalized positive POVM for all labels of that experiment, including rank-deficient $X$. The exceptional case $k=1$ has success one and is excluded from (171.1).
+
+For the circle, Haar averaging likewise yields a covariant POVM. Its scalar trace measure is invariant, with total mass $2m$, and thus equals $2m$ times normalized Haar measure. Positivity bounds every matrix entry by the diagonal trace measure, so the POVM is absolutely continuous. Conjugating its density by $U_\phi^\ast$ makes the resulting matrix function translation-invariant almost everywhere; hence it is a constant seed. Haar normalization sets its two diagonal blocks to $I$, and seed positivity is exactly $\|B\|_{\rm op}\le1$ for its cross block. At the reference phase the error density, up to the harmless sign of the error angle, is
+
+$$
+1+2\operatorname{Re}\big(e^{i\vartheta}\operatorname{Tr}(B^\ast X)\big).
+\tag{171.4}
+$$
+
+Its average cosine is $\operatorname{Re}\operatorname{Tr}(B^\ast X)$, so the largest cosine is $b$, attained by $B=V$. This proves the loss formula. Substituting the attained maximum and minimum of $b$ gives all claimed endpoints; there is no restriction to real states or to a separate measurement for each label. $\square$
+

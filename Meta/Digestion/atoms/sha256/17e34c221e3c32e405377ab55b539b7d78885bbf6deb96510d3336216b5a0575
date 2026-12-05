@@ -1,0 +1,14 @@
+**Corollary 175.1 (exact-envelope substitution in the inherited Wu bound).** In the faithful cubic $(t_w,t_c)=(2,16)$ residual box, keep the literal jumps, normalization, conditionals $\tau_i$ and deficits of §§153–154. Then
+
+$$
+\Delta(\rho)\ge\delta_c(\sigma)+s\delta_w(\tau_0)+(1-s)\delta_w(\tau_1)
+-\alpha F_\lambda(s).
+\tag{175.1}
+$$
+
+In particular, a nonpositive deficit requires the sum of these three true-marginal/conditional deficits to be at most $\alpha F_\lambda(s)$; a strictly larger sum certifies a positive deficit. The exact trace and phase envelopes refer to these same actual spectral and marginal constraints, but optimizing them does not optimize the signed thermal deficit.
+
+Proof. Substitute the exact entropy upper bound (168.3) into the already proved comparison (154.1), with $\alpha>0$. The entropy identity (154.3) and its support justification apply to this same $P$; the warm conditionals have not been replaced by joint eigenvalue surrogates. If a certified optimal-success upper bound gives $z\le\bar z$ by Corollary 172.1 and $L+\bar z\le9/1000$, monotonicity in Theorem 168.1 also permits the safe upper replacement $F_\lambda(s)\le F_\lambda(L+\bar z)$. This is a sufficient test using the retained actual conditional deficits. The opposite inverse from one observed suboptimal success gives a lower displacement bound and cannot justify that upper replacement. $\square$
+
+The scalar entropy cost has now been optimized throughout this box; no proof that the right side of (175.1) is nonnegative throughout the box is supplied. Its three positive terms and its entropy cost remain coupled through the physical state. The full faithful-box sign, Wu's general (3.54), and Conjecture 3.14 remain open. No change of physical cold site, CAR convention, or actual marginal is implicit in the operational tests.
+

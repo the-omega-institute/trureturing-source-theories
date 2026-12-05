@@ -1,0 +1,336 @@
+Independent exact audit — physical Wu faithful frontier
+2026-12-05. Verdict: APPROVE the two extremization formulas and the
+stated small-displacement strict incompatibility. No mathematical repair
+is required. The proofs below also establish strict incompatibility on
+the ENTIRE requested interval L<s<=9/1000, with the same prescribed joint
+spectrum and the same actual cold marginal. A precise physical constraint
+on the polar unitary is made explicit below; it does not change a value.
+
+Scope and source identity
+-------------------------
+Reviewed inputs in ../ky-fan-face-20261205:
+  exact-entropy-envelope.txt
+    SHA256 c027ce3485b6afeb0066b11cbd582aa15bf1fd6af8fc5cd7d770226c2f69fa35
+  trace-distance-transfer.txt
+    SHA256 a599f9d5c9b90eefc20fcf00d4528f6ab2b91719204bad2c78bdc912279c4c44
+  entropy-transverse.txt
+    SHA256 060f15eed44da4f9c042aff038240a3a6a354c00614012e06cdd4e6eddbba355
+
+Shared Theory was read directly from local Git objects at EXACTLY
+99886e73f04d3a8632ef2b42f9ba67cc85b964a0, with lazy fetching and optional
+locks disabled. In particular the occupation-transfer volume has SHA256
+63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6;
+signed-cold continuation III has SHA256
+bd03af39b18cc588c75e8ca2f54b041a6660dc6caf888cb4f9321d0eb50fcc58.
+No moving-checkout content was used in place of that pin.
+
+Notation: H(t)=-t log t-(1-t)log(1-t), h(t)=-t log t, h(0)=0.
+On C^2_w tensor C^2_c, fix the ACTUAL prescribed marginal
+sigma=s|f0><f0|+(1-s)|f1><f1|. The eigenbasis is a declared choice at a
+tie. Q=I_w tensor |f0><f0|, P=Q rho Q+Qperp rho Qperp. Write
+rho=[[A0,X],[X*,A1]] in cold-block order. These are physical warm
+coordinates, so the full marginal condition includes Tr X=0, not just
+Tr A0=s. Put lambda1>lambda2>lambda3>lambda4>0, sum lambda_i=1,
+L=lambda3+lambda4, z=s-L, k=lambda2+lambda3,
+d=lambda1-lambda4, delta=lambda2-lambda3, D=1-2L=d+delta.
+All logarithms are natural. The universal trace/decision results below
+also hold for arbitrary warm dimension m>=2 and non-strict spectra.
+
+1. Coupled compression bound and exact entropy envelope
+------------------------------------------------------
+Let l1>=l2 be the low compression eigenvalues, u1>=u2 the high ones.
+Take a top joint eigenvector v1. There are unit vectors e in
+Ran Q intersect v1perp and f in Ran Qperp intersect v1perp. They are
+orthogonal, and
+  l2+u2 <= <e,rho e>+<f,rho f> <= lambda2+lambda3 = k.       (A)
+The second inequality is rank-two Ky Fan INSIDE v1perp. This proves
+the coupled constraint without assuming that two independent block
+interlacing problems are simultaneously attainable.
+
+For x=l2 and y=u2, interlacing gives
+  lambda4<=x<=min(s/2,s-lambda3),
+  y<=min(lambda2,k-x).
+Throughout the stated box lambda2<(1-s)/2, since s<=9/1000 and
+lambda2<59/500. The block entropy h(t-v)+h(v) is strictly increasing
+in v<t/2. Consequently every feasible state has entropy at most
+  F_s(x)=h(s-x)+h(x)+h(1-s-ycap)+h(ycap),
+  ycap=min(lambda2,k-x).
+The caps used here are positive throughout the optimizing range.
+
+If s<=2lambda3, the entire allowed interval has x<=lambda3. Thus
+ycap=lambda2 and the unique maximum is x=s-lambda3.
+If s>2lambda3, F_s increases up to x=lambda3. For x>=lambda3,
+ycap=k-x and
+  F_s'(x)=log((s-x)(k-x)/(x(1-s-k+x))).
+The sign is the sign of sk-x. Since k<1/2,
+  sk<s/2<s-lambda3,
+and the unique maximizer is x=max(lambda3,sk). Substitution gives
+exactly formula (1) of exact-entropy-envelope.txt. Strict increase in y
+and strict concavity imply that every maximizing state's TWO compression
+spectra are the displayed ones. The optimizer is not only a supremum.
+
+There is a useful simpler expression. Set
+  sc=lambda3/k.
+Then the exact maximum Kmax(s)=max[S(P)-S(rho)] is
+  h(s-lambda3)+h(lambda3)+h(1-s-lambda2)+h(lambda2)-S(lambda)
+      for L<=s<=sc;                                    (B1)
+  H(s)+H(k)-S(lambda)
+      for sc<=s<=9/1000.                               (B2)
+Here S(lambda)=sum h(lambda_i). The change at 2lambda3 in the original
+formula is ONLY a change of low-block eigenvalue order: the value remains
+the top-bottom expression until sc. At sc the expressions and their
+first derivatives agree. At s=L the maximum is zero, and its right
+derivative in z is log(lambda1/lambda4), agreeing with the antecedent.
+
+For pinned roots (r,1,c,droot), lambda3/k=c^3/(1+c^3). On the CLOSED
+root box c in [7/100,1/5],
+  343/1000343 <= sc <= 1/126 < 9/1000.
+Thus the proportional-compression tail (B2) occurs before the marginal
+cap for every spectrum in the actual box, including all its corners.
+
+2. Physical attainment with the full prescribed marginal
+--------------------------------------------------------
+Choose physical warm labels w0,w1. Initially assign
+  lambda4 to w0 f0,  lambda1 to w1 f1;
+  lambda3 to w1 f0,  lambda2 to w0 f1.
+These are two orthogonal two-planes, each using DIFFERENT warm labels
+on its low and high line. In an (upper a, lower b) pair, transferring
+v from a to b is a unitary rotation with sin^2(theta)=v/(a-b).
+The resulting two-by-two matrix has diagonals b+v,a-v and off-diagonal
+squared modulus v(a-b-v). Its trace and determinant are a+b and ab,
+so its eigenvalues remain EXACTLY a,b.
+
+For s<=sc, use transfers
+  v23=0, v14=z.
+For s>=sc, use
+  v23=sk-lambda3, v14=s(1-k)-lambda4.                    (C)
+For the first regime both compression spectra are those in (B1), with
+the low entries exchanging order at s=2lambda3. For the second they
+are s(1-k),sk and (1-s)(1-k),(1-s)k. All transfers are nonnegative.
+The upper-gap checks are strict in this box:
+  d>22/25-3/2000=1757/2000,
+  delta>21/200-3/2000=207/2000,
+whereas each transfer is at most s<=9/1000. Also lambda1-s>lambda2,
+so the high eigenvalue order is correct; sk<s/2 fixes the low order in
+the second regime. No omitted interlacing or Horn condition is needed.
+
+The off-block X has support only at warm positions (0,1) and (1,0),
+so Tr X=0 exactly, including arbitrary phases in the two cells. The low
+and high traces are s,1-s. Therefore Tr_w rho is the FULL matrix sigma
+in its prescribed eigenbasis. This is not an auxiliary marginal, nor a
+replacement of its eigenvalue by the physical occupation q. Conjugating
+the cold coordinates to any prescribed f0,f1 realizes any sigma with
+these eigenvalues, with the original physical jump operators held fixed.
+All joint eigenvalues remain positive, so all these states are faithful.
+
+3. Exact trace maximum, all m, and equality structure
+----------------------------------------------------
+For dimension m on each side, X has a unitary polar identification
+V:high->low satisfying Re Tr V*X=||X||_1 (extend the polar map at a
+kernel). The rank-m graph projection
+  Qtheta=[[cos^2(theta) I, -cos(theta)sin(theta)V],
+          [-cos(theta)sin(theta)V*, sin^2(theta) I]]
+obeys Tr(rho Qtheta)>=L, where L is the bottom-m spectral mass.
+As theta ranges over R its trace has minimum equal to the least
+eigenvalue of [[s,-||X||_1],[-||X||_1,1-s]]. Hence
+  [[s-L,-||X||_1],[-||X||_1,1-s-L]] >= 0,
+and
+  ||X||_1^2 <= (s-L)(1-s-L)=z(D-z).                     (D)
+The eigenvalues of rho-P are +/- the singular values of X, with zeros,
+so (1/2)||rho-P||_1=||X||_1. There is no extra factor of two.
+
+For attainment pair each upper mass ai=lambda_i with a lower mass
+bi=lambda_(m+i), using a derangement of physical warm labels. Rotate
+all m pairs with the SAME u=sin^2(theta)=z/D. For L<=s<=1/2 and D>0,
+0<=u<=1/2. Partial tracing kills every paired cross cell. The marginal
+is precisely the prescribed sigma and
+  sum singular(X)=sum(ai-bi)sqrt(u(1-u))=D sqrt(u(1-u)),
+which attains (D). This also proves sufficiency of L<=s<=1/2 for the
+existence of a state with the prescribed joint spectrum and sigma.
+Necessity s>=L is ordinary Ky Fan applied to the physical Q.
+
+If L=1/2, sorted upper and lower masses have equal sums, forcing the
+whole joint spectrum uniform. Then s=1/2, X=0; no division by D is used.
+At z=0 every state in the fiber commutes with Q by equality in Ky Fan,
+so P=rho. At s=1/2 an arbitrary declared cold eigenbasis works and
+u=1/2; the trace, binary and phase formulas remain valid. Repeated
+eigenvalues and zero masses cause no problem for the inequality or the
+attaining construction. Strict-gap equality characterizations require
+their explicitly stated gap, rather than being silently extended to ties.
+
+For m=2, strict lambda2>lambda3 and 0<z<=D/2 give a particularly sharp
+necessity statement. If (D) is equality, the minimizing Qtheta has trace
+L and is therefore EXACTLY the bottom joint spectral projection. In
+coordinates identifying the high warm copy with the low one via V,
+rotating back writes
+  A0=(1-u)B+u A,
+  A1=u B+(1-u)A,
+  X= sqrt(u(1-u))(A-B),                                (E)
+where spec A=(lambda1,lambda2), spec B=(lambda3,lambda4), and u=z/D.
+Signs or a final V factor depend only on the chosen identification.
+Conversely all such data give equality since A-B is positive definite:
+A-B>=(lambda2-lambda3)I. This derives the common angle; it is not an
+assumption that all trace maximizers were diagonal paired constructions.
+
+Physical clarification: when undoing the high-copy identification, the
+off-block in physical warm coordinates is sqrt(u(1-u))(A-B)V.
+It MUST satisfy Tr[(A-B)V]=0 to have the prescribed actual marginal.
+Thus arbitrary A,B,V are not all physical points of this fiber. This
+restriction is necessary and sufficient in (E), and is easily met: choose
+V with zero diagonal in an eigenbasis of A-B. It never lowers the stated
+maximum. In particular opposite pairing with a warm-label swap does it.
+The source's characterization and all its attaining states are sound
+with this implicit physical condition made explicit.
+
+4. Entropy inside the trace-maximizing family
+--------------------------------------------
+Write A=a0 I+a.n and B=b0 I+b.n, with fixed nonzero Bloch vector lengths
+(lambda1-lambda2)/2 and (lambda3-lambda4)/2. Both squared compression
+lengths in (E) depend increasingly on a.b, with coefficient 2u(1-u)>0.
+At a fixed trace, two-dimensional entropy decreases strictly with the
+Bloch length. Therefore both block entropies are maximized together
+exactly by antiparallel Bloch directions. This gives the four entries
+  (1-u)lambda3+u lambda2, (1-u)lambda4+u lambda1,
+  (1-u)lambda1+u lambda4, (1-u)lambda2+u lambda3.         (F)
+Their h sum minus S(lambda) is EXACTLY the second extremization formula
+in trace-distance-transfer.txt. These entries need not stay in the same
+low-block order: their crossing is harmless because entropy is symmetric.
+Opposite pairing and distinct warm labels attain (F) with the prescribed
+sigma. Thus the relative-eigenbasis relaxation in the Bloch argument has
+a physical maximizing point, and is exact on the actual fiber.
+
+5. All entropy maximizers, and strict incompatibility on the WHOLE box
+--------------------------------------------------------------------
+For s<2lambda3 an entropy maximizer has low maximum lambda3 and high
+minimum lambda2. Intersect Ran Q with span(v1,v2,v3): the Rayleigh lower
+bound lambda3 equals the compression upper bound, forcing v3 in Ran Q.
+Intersect Ran Qperp with span(v2,v3,v4) to force v2 in Ran Qperp. The
+remaining spectral plane span(v1,v4) is split into one ray on each side.
+Its transfer is uniquely z. This validates the source's small-z
+necessity proof and gives ||X||_1=sqrt(z(d-z)) for EVERY maximizer there.
+
+For s>=2lambda3 the entropy maximum saturates (A): l2+u2=k. In its
+proof, the two Rayleigh lower bounds and the Ky Fan upper bound must all
+be equalities. Thus the two chosen vectors are compression minimum
+eigenvectors, and together span EXACTLY span(v2,v3). That spectral plane
+is reduced by Q; its orthogonal spectral plane span(v1,v4) is also
+reduced by Q. Each plane is split into one low and one high ray.
+This conclusion includes compression ties at the transition.
+
+Consequently EVERY entropy maximizer in the stated box, not merely our
+example, has the two pair transfers a=v23,b=v14 from (C), with a=0,b=z
+on the whole preceding regime s<=sc. Its exact coherence is
+  C_E(s)=sqrt(a(delta-a))+sqrt(b(d-b)).                  (G)
+For s<=sc this reduces to sqrt(z(d-z)); the source states the necessarily
+smaller small-z portion of this fact. Arbitrary physical phase choices
+do not affect these singular values.
+
+Two-term Cauchy gives
+  C_E(s)<=sqrt((a+b)((delta-a)+(d-b)))=sqrt(z(D-z)),
+and equality is equivalent to a/delta=b/d. Both gaps are strictly positive.
+For L<s<=sc, ad-b delta=-z delta<0. For sc<s<=9/1000,
+  ad-b delta=-(1-2s)(lambda1 lambda3-lambda2 lambda4)<0,  (H)
+since strict spectral ordering gives lambda1 lambda3>lambda2 lambda4.
+This proves STRICT incompatibility over the ENTIRE requested faithful
+box at every positive displacement, with the same spectrum AND the same
+full sigma. At z=0 both maxima are zero and incompatibility is not claimed.
+Do not extrapolate strictness to a tracial marginal s=1/2 or tied spectra.
+In the source's small-z regime the especially simple squared gap is
+  C_T^2-C_E^2=z(lambda2-lambda3)>0.
+
+In particular the exact maximum of entropy WITHIN trace maximizers is
+strictly less than Kmax(s) whenever L<s<=9/1000. This is a strict compact
+optimization separation, not just a comparison of two selected examples.
+At z down to zero their first-order entropy slopes differ by
+  (delta/D) log(lambda1 lambda3/(lambda2 lambda4))>0.
+
+6. Binary, cyclic and continuous phase decisions: same actual fiber
+------------------------------------------------------------------
+For the physical reflection R=2Q-I, rho-R rho R=2(rho-P). The equiprobable
+binary Helstrom success is therefore 1/2+||X||_1, and its exact maximum
+is 1/2+sqrt(z(D-z)). Any actually attained advantage b>=0 entails
+  z >= (D-sqrt(D^2-4b^2))/2,
+on the physical domain 0<=b<=D/2; monotonicity holds because z<=D/2.
+The common-angle family attains every point of this curve. A polar
+Helstrom effect is (1/2)[[I,V],[V*,I]], completed on any zero subspace.
+
+For kphase>=2 set Uj=Q+exp(2pi i j/kphase)Qperp. All orbit states have
+EXACTLY the original spectrum AND sigma, because the unitary commutes
+with sigma. Twirling a POVM preserves its uniform-prior success and gives
+effects Uj M0 Uj*. The geometric character sum forces the diagonal blocks
+of M0 to be I/kphase. Positivity permits exactly
+  M0=(1/kphase)[[I,C],[C*,I]], ||C||op<=1.
+Its success is (1+2 Re Tr C*X)/kphase. Set C=V to obtain
+  p_success=(1+2||X||_1)/kphase,
+and hence the sharp actual-fiber value (1+2sqrt(z(D-z)))/kphase.
+The effect is PSD: its two eigenvalue levels for unitary V are 0 and
+2/kphase. The orbit effects sum to I. This includes kphase=2 without
+using a false assertion that the +1 and -1 off-block characters differ
+in order two. One common POVM handles all labels of each experiment;
+there is no selection of a different measurement after seeing the label.
+
+For uniform continuous phase, averaging likewise gives a covariant POVM.
+Its trace measure is invariant and equals (joint dimension) times Haar,
+so positivity makes each entry absolutely continuous. Conjugating away
+the orbit yields a constant seed almost everywhere. It has diagonal I
+and off-diagonal contraction C. With normalized Haar dtheta/(2pi), the
+error density is 1+2 Re(e^{i theta}Tr C*X), with a possible harmless sign
+choice on theta. Its mean cosine is Re Tr C*X, not twice that value.
+Thus for loss 1-cos(error) the exact minimum is
+  1-||X||_1,
+and the sharp minimum over the prescribed fiber is 1-sqrt(z(D-z)).
+The same common-angle STATE attains every finite-order and continuous
+bound. These are distinct POVMs for the respective outcome spaces, all
+derived from the same polar seed; no universal outcome alphabet is claimed.
+
+7. Exact replay, overlap, and limits of this approval
+----------------------------------------------------
+audit-replay.py is an independent stdlib Fraction replay. It checks the
+central Gibbs-root spectrum and all eight CLOSED root-box corners, both
+compression-order/optimization transitions, the marginal cap, tiny
+positive displacement, and a rational grid. Each physical pair is checked
+by exact trace/determinant and transfer-gap identities; physical cross
+support has unequal warm labels. It checks the exact strict Cauchy
+determinant (H) and outward entropy separation against (F). Logarithms
+use a positive 28-term atanh sum after power-of-two reduction to [1,2],
+with the rational geometric tail
+  2t^57/[57(1-t^2)], 0<=t<=1/3.
+No binary floating-point value is used for a pass/fail inequality.
+Result: PASS, 9 spectra, 225 physical slices, 216 strict positive-
+displacement separation checks. All three optimizer branches were covered.
+The smallest certified entropy gap on those finite positive-displacement
+cases exceeds 2.86e-13 (this is a replay fact, not a uniform gap as z->0).
+The JSON receipt gives the exact rational floor, source hashes and counts.
+This finite replay
+supports, and does not replace, the continuum proof above.
+
+Known overlap at the fixed Theory pin:
+* occupation-transfer §§45.1 and 46.1 already give the actual-marginal
+  entropy chain, nonnegative cold excess, warm pinching and conditional
+  terms. The corresponding antecedent is a recombination/sharpening of
+  those facts, not an independent discovery of that marginal principle.
+* §47 already treats sharp condition-number control of binary-pinch
+  entropy. §§50–52 treat actual cold-measurement equality/recovery.
+* continuation III §103 has a different same-marginal entropy estimate;
+  §§111 and 117 already use same-state Ky Fan displacement arguments.
+  §§136–141 supply precisely this root box and the actual s<9/1000 bound.
+* §§99 and 105–108 already treat Helstrom/phase operational questions for
+  specific curved endpoint and recovery experiments. Their objective and
+  spectral constraints differ from the present full-spectrum pinching
+  extremization. Helstrom, Ky Fan, Bloch entropy monotonicity, trace-norm
+  duality and covariant POVM averaging are standard mathematical inputs.
+
+The specific full-box entropy maximum, maximum entropy on the full
+trace-maximizing family, and their same-spectrum/same-sigma strict
+separation are not the earlier statements just listed. This is a targeted
+overlap check, not an exhaustive literature novelty claim. No signed Wu
+energy minimum or full faithful-interior Wu positivity is proved here;
+maximizing entropy does not determine the state minimizing its deficit.
+The occupation/coercivity interval certificates later in entropy-transverse
+were not this audit's assignment and are not certified by this verdict.
+
+No repository modification, GitHub action, Lean invocation, spawned agent,
+worktree, download, or external service was used. Only this audit directory
+and the assigned runner terminal artifacts were written. No disposable
+tree/cache was created; retained files are the requested audit and exact
+replay/evidence. Formal/kernel or official acceptance is not asserted.

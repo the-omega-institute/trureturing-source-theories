@@ -1,0 +1,29 @@
+**Theorem 174.1 (opposite pairing on the trace equality slice).** For $m=2$, a strictly decreasing joint density spectrum, and any prescribed actual marginal with $0<z\le1/2-L$, set $u=z/C$. Among the states attaining the trace maximum of Theorem 169.1, the exact largest entropy increase is
+
+$$
+\begin{aligned}
+G_\lambda(u)={}&h((1-u)\lambda_3+u\lambda_2)
++h((1-u)\lambda_4+u\lambda_1)\\
+&+h((1-u)\lambda_1+u\lambda_4)
++h((1-u)\lambda_2+u\lambda_3)
+-\sum_i h(\lambda_i).
+\end{aligned}\tag{174.1}
+$$
+
+Oppositely pairing $(\lambda_1,\lambda_4)$ and $(\lambda_2,\lambda_3)$ and using equal angles realizes it with the exact prescribed physical marginal. At $z=0$ the continuous extension is zero.
+
+Proof. At trace equality the positive matrix in §169 has determinant zero. Choose $\cos\theta=\sqrt{1-u}$, $\sin\theta=\sqrt u$. Its null direction makes $\operatorname{Tr}(\rho Q_\theta)=L$. The strict middle gap $\lambda_2>\lambda_3$ makes $Q_\theta$ exactly the bottom joint spectral projection, by Ky Fan equality. Indeed in a joint eigenbasis, any weight moved across that gap strictly raises its trace. Thus $\rho$ is block diagonal with respect to the graph plane $Q_\theta$ and its orthogonal graph complement.
+
+Use the common identification $V$ to identify the two original cold planes. Rotating the graph coordinates back gives two Hermitian operators $A,B$ on a common two-dimensional space, with spectra $(\lambda_1,\lambda_2)$ and $(\lambda_3,\lambda_4)$, such that the actual cold compressions, up to unitary identifications, are
+
+$$
+(1-u)B+uA,\qquad uB+(1-u)A.
+\tag{174.2}
+$$
+
+This characterizes the compressions of every trace maximizer, even if its particular polar extension is not unique. In the original physical warm coordinates its cross block is $\sqrt{u(1-u)}(A-B)V$, so the fixed actual marginal additionally requires $\operatorname{Tr}((A-B)V)=0$. This is a genuine constraint on the physical equality family. For an upper bound we may allow every relative eigenbasis of $A,B$, without assuming all of them preserve a physical marginal; the opposite-pair construction below satisfies that trace constraint.
+
+Write $A=a_0I+\mathbf a\cdot\boldsymbol\sigma$ and $B=b_0I+\mathbf d\cdot\boldsymbol\sigma$ in Pauli coordinates, with fixed lengths $|\mathbf a|=(\lambda_1-\lambda_2)/2$ and $|\mathbf d|=(\lambda_3-\lambda_4)/2$. The squared lengths of the traceless parts in (174.2) both have mixed term $2u(1-u)\mathbf a\cdot\mathbf d$; their other terms are fixed. At fixed trace $t$, the entropy of eigenvalues $t/2\pm r$ decreases with $r\ge0$, as its derivative is $\log((t/2-r)/(t/2+r))\le0$. Thus both compression entropies are simultaneously maximized by antiparallel Bloch vectors, where $\mathbf a\cdot\mathbf d=-|\mathbf a||\mathbf d|$. Their unordered eigenvalues are exactly the four arguments of $h$ in (174.1).
+
+For physical attainment choose the opposite pair placement from §168, and rotate both pairs with squared sine $u$. As in §169 all cross entries have zero warm trace and the least cold mass is $L+uC=s$. Its trace norm is $C\sqrt{u(1-u)}$, and its compression eigenvalues give (174.1). This matches the upper bound taken over the larger relative-eigenbasis class. $\square$
+
