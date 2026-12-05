@@ -1,0 +1,45 @@
+**Theorem 470.1 (two actual likelihood commutations).** In Definition 467.1 assume
+
+$$
+[C,\rho]=0,\qquad [C,\sigma]=0.
+\tag{470.1}
+$$
+
+Then, even if $[\rho,\sigma]\ne0$,
+
+$$
+D(\rho\Vert\Gamma)\le a,
+\qquad \|\rho-\Gamma\|_1^2\le2a,
+\qquad -2\log f(\rho,\Gamma)\le a.
+\tag{470.2}
+$$
+
+The coefficient two in this sector is sharp. It does not assert that an unrestricted retained-dimension constant equals two.
+
+Proof. For faithful $\rho$ the actual $C$ is positive definite. Each logarithm can be split using exactly the commutation it requires:
+
+$$
+\log Z=\log\rho+\log C,
+\qquad \log\Gamma=\log\sigma+\log C.
+$$
+
+No commutation between $\log\rho$ and $\log\sigma$ is needed. Proposition 468.1 now reads
+
+$$
+a\ge\operatorname{Tr}\rho(\log\rho-\log\sigma-\log C)
+=D(\rho\Vert\Gamma).
+$$
+
+Pinsker and the entropy–fidelity inequality in (467.3) prove the remaining bounds.
+
+For singular $\rho$ use (468.4). Both commutations in (470.1) imply that $C_\varepsilon$ commutes with $\rho_\varepsilon$ and with $\sigma$. Apply the faithful proof, then use lower semicontinuity of $D(\rho_\varepsilon\Vert\Gamma_\varepsilon)$ and continuity of $a_\varepsilon$, fidelity and trace norm. This proves all supported cases.
+
+For sharpness let $\sigma=I_2/2$, $\rho=\operatorname{diag}(1/2+v,1/2-v)$, and let $\Phi$ be any fixed-output preparation channel. Then $C=I$, $\Gamma=\sigma$ and
+
+$$
+a=D(\rho\Vert\sigma)=2v^2+O(v^4),\qquad
+\|\rho-\Gamma\|_1^2=4v^2.
+$$
+
+Their quotient tends to two as $v\to0$, with faithful inputs for $|v|<1/2$. $\square$
+

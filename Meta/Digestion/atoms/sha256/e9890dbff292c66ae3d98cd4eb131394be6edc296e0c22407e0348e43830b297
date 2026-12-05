@@ -1,0 +1,55 @@
+**Definition 467.1 (actual ordinary channel, loss and score).** Let $\mathcal H,\mathcal K$ be finite-dimensional Hilbert spaces, let $\rho,\sigma$ be density matrices with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and let $\Phi$ be a completely positive trace-preserving map. Restrict input and output to the reference supports
+
+$$
+\mathcal H_\sigma=\operatorname{supp}\sigma,
+\qquad \mathcal K_S=\operatorname{supp}S,
+\qquad X=\Phi(\rho),\quad S=\Phi(\sigma).
+$$
+
+Every operator denoted by an inverse is inverted on its stated support. The adjoint is with respect to the trace pairing, and its input value is compressed to $\mathcal H_\sigma$. Define
+
+$$
+\begin{aligned}
+M&=S^{-1/2}XS^{-1/2},& C&=\Phi^*(M),\\
+\mathcal R(B)&=\sqrt\sigma\,\Phi^*(S^{-1/2}BS^{-1/2})\sqrt\sigma,
+&\Gamma&=\mathcal R(X)=\sqrt\sigma C\sqrt\sigma,\\
+a&=D(\rho\Vert\sigma)-D(X\Vert S),
+&Z&=\sqrt\rho C\sqrt\rho.
+\end{aligned}
+\tag{467.1}
+$$
+
+Thus $C$ is an actual adjoint likelihood, not a freely selected positive operator. In particular,
+
+$$
+\operatorname{Tr}(\sigma C)=1,\qquad
+\mathcal R(S)=\sigma,\qquad \operatorname{Tr}\Gamma=1.
+\tag{467.2}
+$$
+
+The map $\mathcal R$ is CP and trace preserving on $\mathcal K_S$: cyclicity gives
+
+$$
+\operatorname{Tr}\mathcal R(B)
+=\operatorname{Tr}S S^{-1/2}BS^{-1/2}
+=\operatorname{Tr}B.
+$$
+
+An ambient CPTP extension, if desired, sends the orthogonal complement of $\mathcal K_S$ to a fixed density. None of the evaluated states uses that extension. The supported restriction of $\Phi$ is itself CPTP. Indeed, each Kraus operator sends $\mathcal H_\sigma$ into $\mathcal K_S$: a vector orthogonal to $\mathcal K_S$ has zero expectation in the positive sum $\Phi(\sigma)$, and $\sigma$ is positive definite on $\mathcal H_\sigma$.
+
+All logarithms are natural. For a density $A$ and a positive, possibly unnormalized reference $B$,
+
+$$
+D(A\Vert B)=\operatorname{Tr}A(\log A-\log B),
+$$
+
+with value $+\infty$ unless $\operatorname{supp}A\subseteq\operatorname{supp}B$. Logarithms inside this trace are evaluated on the appropriate supports. In particular $Z$ need not be a density. For densities define root fidelity and half trace distance by
+
+$$
+f(A,B)=\|\sqrt A\sqrt B\|_1
+=\operatorname{Tr}\sqrt{\sqrt A B\sqrt A},
+\qquad h(A,B)=\tfrac12\|A-B\|_1.
+$$
+
+The trace norm $\|\cdot\|_1$ elsewhere is unhalved. The squared trace score is $\|\rho-\Gamma\|_1^2/a$ when $a>0$. In a physical partial-trace example this is the actual entropy-loss denominator, not an independently assigned small parameter.
+

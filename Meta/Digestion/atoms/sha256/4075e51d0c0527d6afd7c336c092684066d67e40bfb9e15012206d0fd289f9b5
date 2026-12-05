@@ -1,0 +1,61 @@
+**Proposition 470.2 (noncommuting inputs and noncommuting actual outputs in the sector).** Let $\mathcal H=\bigoplus_j\mathcal H_j$, let $P_j$ be the block projections, and choose faithful conditional densities $r_j,s_j$ and positive probability vectors $p,q$. Put
+
+$$
+\rho=\bigoplus_jp_jr_j,\qquad \sigma=\bigoplus_jq_js_j,
+\qquad \Phi(B)=\sum_j\operatorname{Tr}(P_jB)\tau_j,
+\tag{470.3}
+$$
+
+where each $\tau_j$ is an output density. This is an actual measure-and-prepare CPTP map. Its actual likelihood and return are
+
+$$
+\begin{aligned}
+X&=\sum_jp_j\tau_j,&S&=\sum_jq_j\tau_j,\\
+c_j&=\operatorname{Tr}(\tau_jS^{-1/2}XS^{-1/2}),&
+C&=\bigoplus_jc_jI_{\mathcal H_j},\\
+\Gamma&=\bigoplus_jq_jc_js_j.
+\end{aligned}
+$$
+
+Thus (470.1) holds. The $r_j,s_j$ need not commute and neither need $X,S$.
+
+Proof. The formula for $\Phi^*$ is $\Phi^*(M)=\bigoplus_j\operatorname{Tr}(\tau_jM)I_{\mathcal H_j}$, proving the assertions. To give exact faithful data, take two two-dimensional blocks and
+
+$$
+\begin{gathered}
+p=(2/3,1/3),\qquad q=(1/3,2/3),\\
+r_0=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix},\quad
+s_0=\operatorname{diag}(3/4,1/4),\\
+r_1=\operatorname{diag}(2/5,3/5),\quad
+s_1=\begin{pmatrix}1/2&-1/8\\-1/8&1/2\end{pmatrix},\\
+\tau_0=\operatorname{diag}(4/5,1/5),\qquad
+\tau_1=\begin{pmatrix}1/2&1/5\\1/5&1/2\end{pmatrix}.
+\end{gathered}
+\tag{470.4}
+$$
+
+These give
+
+$$
+X=\begin{pmatrix}7/10&1/15\\1/15&3/10\end{pmatrix},\qquad
+S=\begin{pmatrix}3/5&2/15\\2/15&2/5\end{pmatrix},
+\qquad [X,S]_{12}=1/25\ne0.
+$$
+
+Already $[r_0,s_0]\ne0$, so $[\rho,\sigma]\ne0$. The actual likelihood is nonscalar as well. For $A=\tau_0-\tau_1$, one has $X=S+A/3$ and
+
+$$
+c_0-c_1
+=\tfrac13\operatorname{Tr}(A S^{-1/2}A S^{-1/2})
+=\tfrac13\operatorname{Tr}\left[(S^{-1/4}A S^{-1/4})^2\right]>0.
+$$
+
+For a literal physical realization, choose Kraus operators $K_\ell$ for (470.3) and the isometry $Vv=\sum_\ell|\ell\rangle_E\otimes K_\ell v$. Then
+
+$$
+\operatorname{Tr}_E(VBV^*)=\Phi(B),\qquad
+V^*(I_E\otimes M)V=\Phi^*(M).
+$$
+
+For the physical states $V\rho V^*,V\sigma V^*$ the supported likelihood is $VCV^*$, and the actual ordinary partial-trace return is $V\Gamma V^*$. All inequalities transport isometrically. These embedded states are faithful on their reference support; no full-ambient-faithfulness assertion is needed for this realization. $\square$
+

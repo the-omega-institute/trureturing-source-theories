@@ -1,0 +1,34 @@
+**Corollary 473.1 (a sufficient Sylvester budget for six).** Under Lemma 472.1 suppose
+
+$$
+0<a<2/3,\qquad \beta\le a/4.
+\tag{473.1}
+$$
+
+Then
+
+$$
+\|\rho-\Gamma\|_1^2\le6a.
+\tag{473.2}
+$$
+
+For $a\ge2/3$, (473.2) holds for every pair of density matrices $\rho,\Gamma$ by their trace diameter. If $a\downarrow0$ along models satisfying Lemma 472.1 and $\beta=o(a)$, then
+
+$$
+\|\rho-\Gamma\|_1^2\le(4+o(1))a.
+\tag{473.3}
+$$
+
+Proof. Under (473.1) the number $q=e^{-a/2}-\beta$ is positive: it is at least $e^{-1/3}-1/6>0$. By (472.4) and Fuchs–van de Graaf,
+
+$$
+\begin{aligned}
+\tfrac14\|\rho-\Gamma\|_1^2
+&\le1-q^2\\
+&=1-e^{-a}+2\beta e^{-a/2}-\beta^2\\
+&\le a+2\beta\le3a/2.
+\end{aligned}
+$$
+
+The diameter bound is $\|\rho-\Gamma\|_1^2\le4$. The same calculation gives (473.3) when $\beta=o(a)$. At $a=0$, if the lemma applies and $\beta=0$, (472.4) directly gives $\rho=\Gamma$. $\square$
+

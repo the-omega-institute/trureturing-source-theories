@@ -1,0 +1,30 @@
+**Proposition 472.2 (quadratic branch and a general explicit estimate).** Under Lemma 472.1, if $[H,\sigma]=0$ then
+
+$$
+[H,W]=0,\qquad
+\beta=b_{\rm Syl}
+=\tfrac12\operatorname{Tr}\sqrt\sigma H^{-1}J^2\ge0.
+\tag{472.5}
+$$
+
+For arbitrary $H\ge hI$ with $h>0$,
+
+$$
+\beta\le
+\frac{\|\sqrt\sigma\|_\infty\|J\|_2^2
++\|[H,\sqrt\sigma]\|_2\|J\|_2}{2h}.
+\tag{472.6}
+$$
+
+Here $\|\cdot\|_2$ is Hilbert–Schmidt norm. The first expression is quadratic in $J$; the second displays explicitly the extra term when the indicated commutation is absent.
+
+Proof. If $[H,\sigma]=0$, functional calculus and the integral imply $W=\sqrt\sigma H^{-1}/2$, proving (472.5). For (472.6), the integral gives $\|W\|_\infty\le\|\sqrt\sigma\|_\infty/(2h)$, and
+
+$$
+H[H,W]+[H,W]H=[H,\sqrt\sigma].
+$$
+
+Entrywise inversion in an eigenbasis of $H$ gives
+$\|[H,W]\|_2\le\|[H,\sqrt\sigma]\|_2/(2h)$.
+Apply these bounds to $\operatorname{Tr}WJ^2$ and use Hilbert–Schmidt Cauchy–Schwarz on $\operatorname{Tr}[H,W]J$. The resulting nonnegative upper bound also bounds the positive part of $b_{\rm Syl}$. $\square$
+

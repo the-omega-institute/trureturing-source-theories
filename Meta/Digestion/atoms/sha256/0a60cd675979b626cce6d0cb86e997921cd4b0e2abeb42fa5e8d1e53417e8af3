@@ -1,0 +1,45 @@
+**Theorem 471.1 (mixed-output extension of Theorem 464.1).** In Definition 467.1 let $P=\operatorname{supp}\rho$ and suppose
+
+$$
+[P,\sigma]=0,\qquad PCP=cP\quad\hbox{for some }c>0.
+\tag{471.1}
+$$
+
+Put $s=\operatorname{Tr}(P\sigma)$, $\sigma_P=P\sigma P/s$ and $\gamma=sc$. Then $0<\gamma\le1$ and
+
+$$
+\begin{gathered}
+P\Gamma P=\gamma\sigma_P,\qquad
+f(\rho,\Gamma)=\sqrt\gamma\,f(\rho,\sigma_P),\\
+a\ge D(\rho\Vert\sigma_P)-\log\gamma,\\
+-2\log f(\rho,\Gamma)\le a,\qquad
+\|\rho-\Gamma\|_1^2\le4(1-e^{-a})\le4a.
+\end{gathered}
+\tag{471.2}
+$$
+
+The actual output $X$ may be mixed of any rank. The assumption is a scalar compression of the actual $C$, and does not require that $C$ globally commute with $\rho$ or with $\sigma$.
+
+Proof. Since $\sqrt\rho$ is supported on $P$, (471.1) gives $Z=c\rho$ and $D(\rho\Vert Z)=-\log c$. Since $P$ reduces $\sigma$,
+
+$$
+D(\rho\Vert\sigma)=D(\rho\Vert\sigma_P)-\log s.
+$$
+
+Proposition 468.1 yields the middle inequality in (471.2). The same reduction implies that $P$ commutes with $\sqrt\sigma$, so
+
+$$
+P\Gamma P=P\sqrt\sigma P\,C\,P\sqrt\sigma P
+=cP\sigma P=\gamma\sigma_P.
+$$
+
+Its trace is $\gamma$ and $\Gamma$ is a density, proving $\gamma\le1$. Sandwiching $\Gamma$ by $\sqrt\rho$ gives the exact fidelity factor in (471.2). In particular no cross-support entry of $\Gamma$ has been discarded in computing the physical fidelity. Finally,
+
+$$
+-2\log f(\rho,\Gamma)
+=-\log\gamma-2\log f(\rho,\sigma_P)
+\le-\log\gamma+D(\rho\Vert\sigma_P)\le a.
+$$
+
+Fuchs–van de Graaf finishes the proof. $\square$
+

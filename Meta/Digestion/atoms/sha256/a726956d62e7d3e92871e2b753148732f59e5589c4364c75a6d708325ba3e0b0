@@ -1,0 +1,76 @@
+**Proposition 468.1 (complementary entropy before commutation).** In Definition 467.1, with no commutation hypothesis at input or output,
+
+$$
+D(\rho\Vert\sigma)+D(\rho\Vert Z)\le a.
+\tag{468.1}
+$$
+
+In particular the second relative entropy is meaningful with its unnormalized reference. This is the pre-commutation content of the proof of Theorem 462.1, equivalently its order-one complementary argument from continuation I, Theorem 59.2.
+
+Proof. First suppose $\rho>0$ on $\mathcal H_\sigma$. Then $\rho\ge c\sigma$ for some $c>0$, hence $X\ge cS>0$ on $\mathcal K_S$. Put
+
+$$
+T=\sqrt X S^{-1/2}\sqrt X,
+\qquad
+\Psi(B)=\sqrt\rho\,\Phi^*(X^{-1/2}BX^{-1/2})\sqrt\rho.
+$$
+
+The map $\Psi$ is CPTP on these supports. Its trace identity uses $\Phi(\rho)=X$, and unitality of the supported adjoint gives
+
+$$
+\Psi(X)=\rho,\qquad
+X^{-1/2}T^2X^{-1/2}=S^{-1/2}XS^{-1/2},
+\qquad \Psi(T^2)=Z.
+$$
+
+Data processing, after normalizing $T^2$ if necessary, therefore yields
+
+$$
+D(\rho\Vert Z)\le D(X\Vert T^2).
+\tag{468.2}
+$$
+
+We give the other comparison directly. Diagonalize
+
+$$
+T^{-1}=X^{-1/2}\sqrt S X^{-1/2}=\sum_j c_jP_j,
+\qquad u_j=\operatorname{Tr}(XP_j)>0,
+\qquad \tau_j=\sqrt X P_j\sqrt X/u_j.
+$$
+
+The classical-to-quantum preparation channel $\mathcal P$ sending label $j$ to the density $\tau_j$ sends the list $(u_j)$ to $X$ and the positive list $(c_ju_j)$ to $\sqrt S$. Data processing with that possibly unnormalized second list gives
+
+$$
+D(X\Vert\sqrt S)
+\le \sum_j u_j\log(1/c_j)
+=\operatorname{Tr}X\log T.
+\tag{468.3}
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+D(X\Vert T^2)
+&=\operatorname{Tr}X\log X-2\operatorname{Tr}X\log T\\
+&\le\operatorname{Tr}X\log X-2D(X\Vert\sqrt S)\\
+&=-D(X\Vert S).
+\end{aligned}
+$$
+
+Together with (468.2) this proves (468.1). No logarithm of a product was split in this argument, and no commutation was used.
+
+For a singular source take $\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\sigma$, with $0<\varepsilon<1$, keeping $\sigma$ and $\Phi$ fixed. The actual quantities are
+
+$$
+\begin{aligned}
+X_\varepsilon&=(1-\varepsilon)X+\varepsilon S,&
+C_\varepsilon&=(1-\varepsilon)C+\varepsilon I,\\
+\Gamma_\varepsilon&=(1-\varepsilon)\Gamma+\varepsilon\sigma,&
+Z_\varepsilon&=\sqrt{\rho_\varepsilon}C_\varepsilon\sqrt{\rho_\varepsilon}.
+\end{aligned}
+\tag{468.4}
+$$
+
+The relative entropies defining $a_\varepsilon$ and $D(\rho_\varepsilon\Vert\sigma)$ are continuous on the fixed finite reference supports. Also $Z_\varepsilon\to Z$. Lower semicontinuity of $D(\rho_\varepsilon\Vert Z_\varepsilon)$ now proves (468.1). Lower semicontinuity remains valid for unnormalized references, since the usual nonnegative extended relative entropy differs from this trace convention by the continuous mass term $-\operatorname{Tr}\rho_\varepsilon+\operatorname{Tr}Z_\varepsilon$. In particular the finite right side of (468.1) forces $\operatorname{supp}\rho\subseteq\operatorname{supp}Z$. $\square$
+

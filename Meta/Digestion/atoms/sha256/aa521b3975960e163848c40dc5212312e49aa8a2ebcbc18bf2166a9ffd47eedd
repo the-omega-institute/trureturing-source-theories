@@ -1,0 +1,117 @@
+**Proposition 475.1 (faithful binary seed for a linear fidelity gap).** Let $\Phi_0$ be diagonal pinching in the qubit coordinate basis and set
+
+$$
+\rho_0=\frac1{10000}\begin{pmatrix}2003&3996\\3996&7997\end{pmatrix},
+\qquad
+\sigma_0=\frac1{10006}\begin{pmatrix}10001&-102\\-102&5\end{pmatrix}.
+\tag{475.1}
+$$
+
+These are faithful noncommuting densities. Their exact actual data are
+
+$$
+\begin{gathered}
+p=(2003/10000,7997/10000),\qquad
+q=(10001/10006,5/10006),\\
+X_0=\operatorname{diag}p,\qquad S_0=\operatorname{diag}q,\qquad
+H_0=\begin{pmatrix}100&-1\\-1&2\end{pmatrix},\\
+\sqrt{\sigma_0}=H_0/\sqrt{10006},\qquad
+C_0=T_0=10006\operatorname{diag}(p_0/10001,p_1/5),\\
+\Gamma_0=\sqrt{\sigma_0}T_0\sqrt{\sigma_0}
+=H_0\operatorname{diag}(p_0/10001,p_1/5)H_0.
+\end{gathered}
+\tag{475.2}
+$$
+
+Write
+
+$$
+a_0=D(\rho_0\Vert\sigma_0)-D(X_0\Vert S_0),\quad
+f_0=f(\rho_0,\Gamma_0),\quad
+d_0=\|[\sqrt{\sigma_0},\sqrt{\rho_0}]\sqrt{T_0}\|_1.
+$$
+
+Then the following strict rational enclosures hold:
+
+$$
+\frac{7465}{10000}<a_0<\frac{7466}{10000},\qquad
+\frac{5852}{10000}<f_0<\frac{5853}{10000},\qquad
+15<d_0<16.
+\tag{475.3}
+$$
+
+In particular, for $b_0=1-f_0$,
+
+$$
+b_0-a_0/2>1/40,\qquad b_0/a_0>1/2.
+\tag{475.4}
+$$
+
+Proof. The trace and determinant checks are exact. The eigenvalues of $\rho_0$ are $1999/2000,1/2000$, and
+
+$$
+\det\sigma_0=39601/10006^2>0,
+\qquad H_0^2=\begin{pmatrix}10001&-102\\-102&5\end{pmatrix}.
+$$
+
+The positive definite $H_0$ is therefore the asserted square-root numerator. Direct multiplication shows $[\rho_0,\sigma_0]\ne0$. Equations (475.2) follow from the actual pinching adjoint. The return is a positive density because its trace is $p_0+p_1=1$.
+
+For the enclosures (475.3) we use the existing finite rational certificate, specifically `exact_certificate()` in `petz-proof/rational-certificate.py`, whose SHA-256 is recorded in §478. It checks these exact matrices and all three strict rational bounds by integer and rational arithmetic. Here are the scalar identities and enclosure rules, so that the cited calculation has a specified mathematical scope.
+
+For positive two-by-two densities, the fidelity identity is
+
+$$
+f_0^2=\operatorname{Tr}(\rho_0\Gamma_0)
++2\sqrt{\det\rho_0\det\Gamma_0}.
+\tag{475.5}
+$$
+
+If
+
+$$
+r=\sqrt{((\sigma_0)_{11}-(\sigma_0)_{22})^2
++4(\sigma_0)_{12}^2},\qquad \lambda_\pm=(1\pm r)/2,
+$$
+
+spectral calculus gives
+
+$$
+\operatorname{Tr}\rho_0\log\sigma_0
+=\tfrac12\log\det\sigma_0
++\frac{\operatorname{Tr}(\rho_0\sigma_0)-1/2}{r}
+\log(\lambda_+/\lambda_-).
+\tag{475.6}
+$$
+
+Together with the exact eigenvalues of $\rho_0$ and the classical value $D(p\Vert q)$, this computes $a_0$. Formula (469.5) computes $\sqrt{\rho_0}$. For the real two-by-two matrix
+$K=[\sqrt{\sigma_0},\sqrt{\rho_0}]\sqrt{T_0}$, one uses
+
+$$
+\|K\|_1^2=\operatorname{Tr}(KK^*)+2|\det K|
+\tag{475.7}
+$$
+
+to compute $d_0$.
+
+Every square root is enclosed between adjacent rationals with denominator $10^{36}$ by integer square-root arithmetic. For $1\le u\le2$, putting $z=(u-1)/(u+1)$ gives
+
+$$
+\log u=2\sum_{j=0}^{n-1}\frac{z^{2j+1}}{2j+1}+R_n,
+\qquad
+0\le R_n\le\frac{2z^{2n+1}}{(2n+1)(1-z^2)}.
+\tag{475.8}
+$$
+
+The certificate takes $n=48$ and reduces other positive rational arguments by powers of two, enclosing $\log2$ in the same way. Monotonicity encloses logarithms and square roots of rational intervals. Rational interval addition, multiplication and division then evaluate (475.5)–(475.7). In particular the strict assertions in (475.3) are exact rational comparisons, not decimal output from a sampled search. The interval assertions in that existing function were rerun for this draft; `certificate-check.json` in the runner records that successful execution. Neither its repository-pinning entry point nor its numerical supplement was invoked.
+
+Finally, (475.3) already implies
+
+$$
+1-f_0-a_0/2>1-5853/10000-7466/20000
+=414/10000>1/40,
+$$
+
+proving (475.4). $\square$
+
+The certificate supports precisely this seed and these strict numerical inequalities. The physical lift and the all-small-parameter statements that follow are proved algebraically; they are not inferred from a numerical scan of physical states.
+

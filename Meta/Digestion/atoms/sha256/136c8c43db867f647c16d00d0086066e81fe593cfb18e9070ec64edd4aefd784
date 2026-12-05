@@ -1,0 +1,56 @@
+**Proposition 474.2 (exact physical benchmark and direction of the risk bound).** For the physical environment compressor
+
+$$
+\Phi=T\otimes\mathrm{id}_R:E_0\otimes R\longrightarrow F_0\otimes R,
+$$
+
+define the actual retained marginals and recomputed benchmarks by
+
+$$
+\begin{aligned}
+P_R&=\operatorname{Tr}_{E_0}\rho,&Q_R&=\operatorname{Tr}_{E_0}\sigma,
+&L_R&=Q_R^{-1/2}P_RQ_R^{-1/2},\\
+Y&=\sqrt\sigma(I_{E_0}\otimes L_R)\sqrt\sigma,
+&Y_1&=\sqrt S(I_{F_0}\otimes L_R)\sqrt S.
+\end{aligned}
+$$
+
+Then $Y,Y_1$ are densities and the same ordinary map satisfies
+
+$$
+\mathcal R(Y_1)=Y.
+\tag{474.4}
+$$
+
+Let $\varepsilon_N$ be any applicable bound in (474.1)–(474.3). For the experiments
+
+$$
+\mathsf O_N=(\rho^{\otimes N},Y^{\otimes N}),\qquad
+\mathsf C_N=(X^{\otimes N},Y_1^{\otimes N}),
+$$
+
+every finite decision problem with losses in $[0,1]$ and source prior $\pi\in[0,1]$ has optimal risks satisfying
+
+$$
+r_{\mathsf C_N}\le r_{\mathsf O_N}+\pi\varepsilon_N.
+\tag{474.5}
+$$
+
+Proof. Both benchmark traces are $\operatorname{Tr}Q_RL_R=1$. In substituting $Y_1$ into $\mathcal R$, the intermediate sandwich is $P_S(I_{F_0}\otimes L_R)P_S$. Each Kraus image of the input reference support lies in $P_S\mathcal K$, so these projections may be removed between the outside $\sqrt\sigma$ factors. Finally trace preservation of $T$ gives
+
+$$
+\Phi^*(I_{F_0}\otimes L_R)=I_{E_0}\otimes L_R,
+$$
+
+which proves (474.4), including singular references. Tensor powers recover the benchmark label exactly. Pull any decision POVM on the original carrier back by $\mathcal R^{\otimes N}$. The benchmark conditional loss is unchanged, and the source conditional loss changes by at most $\varepsilon_N$. Weighting by $\pi$ and taking infima proves (474.5). The benchmark used here is the actual recomputation $Y_1$; a general forward image $\Phi(Y)$ need not equal it. $\square$
+
+For clarity about scales, put
+
+$$
+\Delta=D(\rho\Vert\sigma)-D(P_R\Vert Q_R),\quad
+\Delta_T=D(X\Vert S)-D(P_R\Vert Q_R),\quad
+a=\Delta-\Delta_T.
+$$
+
+On bounded $N\Delta$ windows with $\Delta\downarrow0$, $a=o(\Delta)$ suffices in the exact sectors of §§469–471. In the Sylvester sector, $a+\beta=o(\Delta)$ suffices, since for $q=e^{-a/2}-\beta>0$ one has $1-q^2\le a+2\beta$, and $1-q^{2N}\le N(1-q^2)$. These are consequences under the stated hypotheses, not an unrestricted approximation theorem.
+

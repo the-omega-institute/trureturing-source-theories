@@ -1,0 +1,38 @@
+**Lemma 468.2 (trace Golden–Thompson bound without commutation).** In the same setting,
+
+$$
+e^{-a/2}
+\le A:=\operatorname{Tr}\sqrt\sigma\sqrt Z
+\le \|\sqrt\sigma\sqrt\rho\sqrt C\|_1.
+\tag{468.5}
+$$
+
+The middle expression is a real nonnegative trace. It is the trace itself that is bounded below. The lemma does not identify that trace, or the last trace norm, with physical fidelity in general.
+
+Proof. For faithful $\rho$, the preceding argument also has $C>0$ and $Z>0$. Define
+
+$$
+G=\exp\!\left(\tfrac12(\log\sigma+\log Z)\right),
+\qquad g=\operatorname{Tr}G.
+$$
+
+By direct expansion and nonnegativity of relative entropy to the density $G/g$,
+
+$$
+\begin{aligned}
+a&\ge D(\rho\Vert\sigma)+D(\rho\Vert Z)\\
+&=2D(\rho\Vert G/g)-2\log g
+\ge-2\log g.
+\end{aligned}
+$$
+
+Golden–Thompson gives $g\le\operatorname{Tr}\sqrt\sigma\sqrt Z$, proving the first inequality. A trace of two positive matrices is real and nonnegative. Finally, the trace is at most $\|\sqrt\sigma\sqrt Z\|_1$, and
+
+$$
+\|\sqrt\sigma\sqrt Z\|_1
+=\operatorname{Tr}\sqrt{\sqrt\sigma Z\sqrt\sigma}
+=\|\sqrt\sigma\sqrt\rho\sqrt C\|_1,
+$$
+
+since the matrices inside the latter trace-norm expressions have the same product with their adjoints. For singular $\rho$, apply the faithful trace inequality to (468.4) and use continuity of $a_\varepsilon$ and of all square roots. This passage imposes no commutation on the approximants. $\square$
+
