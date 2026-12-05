@@ -1,0 +1,33 @@
+**Theorem 83.1 (exact constrained physical minimum).** For the quadratic and Bloch vector of Theorem 81.2, impose any closed occupation slab $a\le x_i\le b$, $a\le b$. If $m=0$, occupation is constantly $1/2$: reject the slab if it excludes $1/2$, and otherwise use Theorem 82.1. If $m\ne0$, first intersect $[a,b]$ with $[(1-\|m\|)/2,(1+\|m\|)/2]$ and reject an empty intersection.
+
+For each endpoint $x$ of this intersection put $u=m/\|m\|$, $z=(2x-1)/\|m\|$, and choose an isometry $W_0:\mathbb R^2\to u^\perp$. If $|z|=1$ the slice is the single point $zu$. Otherwise its exact parameterization and quadratic are
+
+$$
+\begin{aligned}
+\nu&=zu+\sqrt{1-z^2}\,W_0v,&\|v\|&=1,\\
+B_z&=(1-z^2)W_0^\top BW_0,\\
+h_z&=\sqrt{1-z^2}\,W_0^\top(h+2zBu),\\
+\kappa_z&=\kappa+zh^\top u+z^2u^\top Bu.
+\end{aligned} \tag{83.1}
+$$
+
+Use the dimension-two form of Theorem 82.1 to obtain the exact slice minimum, including its quartic and three-dimensional certificate. For a point slab this completes the computation. For an intersection of positive length also retain every admitted stationary value of the sphere quadratic, as follows.
+
+Off the eigenvalue poles, enumerate every real root of (82.3), form its literal vector $\nu=-(B-\mu I)^{-1}h/2$, check its norm and occupation, and retain it if admitted. At a pole $\mu=\lambda_\ell$ a stationary family exists exactly when
+
+$$
+h\perp\ker(B-\mu I),\qquad
+\nu_0=-\tfrac12(B-\mu I)^\dagger h,\qquad \|\nu_0\|\le1.
+\tag{83.2}
+$$
+
+It consists of all $\nu_0+z_0$ with $z_0\in\ker(B-\mu I)$ and $\|z_0\|^2=1-\|\nu_0\|^2$. Every point has the same value
+$\kappa+\mu-h^\top(B-\mu I)^\dagger h/4$.
+Set $r=\sqrt{1-\|\nu_0\|^2}$ and $P=P_\ell$. If $r=0$ or $Pm=0$, occupation on this family is constant. If the kernel has dimension one, the possible $m\cdot\nu$ are exactly the two values $m\cdot\nu_0\pm r\|Pm\|$. If it has dimension at least two, every value in the closed interval between those endpoints occurs. Retain the common value exactly when the family meets the slab.
+
+The smallest retained value, including the endpoint slices, is the exact constrained physical deficit minimum. This construction includes joint rank loss, repeated eigenvalues, both slab endpoints and every phase, without assuming an endpoint minimum.
+
+Proof. Equation (81.3) gives the attainable interval and (83.1) parameterizes its full latitude circles. Substitution into (81.5) gives the displayed circle quadratic, to which Theorem 82.1 applies. At a stationary point in the strict interior of a slab, Lagrange multipliers for the sphere give $(B-\mu I)\nu=-h/2$. Invertibility gives the nonpole enumeration and (82.3). At a pole this linear equation is soluble precisely under the range condition in (83.2); orthogonality of range and kernel then gives the norm condition and full kernel sphere. Completing the square algebraically as in (82.1), even when $B-\mu I$ is indefinite, gives the common value.
+
+Projecting $m$ onto the kernel proves the stated occupation test. A one-dimensional sphere of free directions has two points, while a sphere in a kernel of dimension at least two has all projected values between the extrema. Finally, a nonempty closed slab on the sphere is compact. Its minimum either lies on a boundary latitude, already solved, or is an interior stationary point, already enumerated. This proves completeness and covers clamping, point slabs and singular stationary families. $\square$
+

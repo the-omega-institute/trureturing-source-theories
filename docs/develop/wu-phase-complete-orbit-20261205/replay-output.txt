@@ -1,0 +1,8 @@
+PASS signs (0, 0, 0): 64 Wick words, both generators, all three physical orbits
+PASS signs (0, 0, 1): 64 Wick words, both generators, all three physical orbits
+PASS signs (0, 1, 0): 64 Wick words, both generators, all three physical orbits
+PASS signs (0, 1, 1): 64 Wick words, both generators, all three physical orbits
+PASS signs (1, 0, 0): 64 Wick words, both generators, all three physical orbits
+PASS signs (1, 0, 1): 64 Wick words, both generators, all three physical orbits
+PASS signs (1, 1, 0): 64 Wick words, both generators, all three physical orbits
+PASS signs (1, 1, 1): 64 Wick words, both generators, all three physical orbits

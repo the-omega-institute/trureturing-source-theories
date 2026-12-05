@@ -1,0 +1,8 @@
+PASS signs (0, 0, 0): two directed gains factor in an actual mixed complex block
+PASS signs (0, 0, 1): two directed gains factor in an actual mixed complex block
+PASS signs (0, 1, 0): two directed gains factor in an actual mixed complex block
+PASS signs (0, 1, 1): two directed gains factor in an actual mixed complex block
+PASS signs (1, 0, 0): two directed gains factor in an actual mixed complex block
+PASS signs (1, 0, 1): two directed gains factor in an actual mixed complex block
+PASS signs (1, 1, 0): two directed gains factor in an actual mixed complex block
+PASS signs (1, 1, 1): two directed gains factor in an actual mixed complex block

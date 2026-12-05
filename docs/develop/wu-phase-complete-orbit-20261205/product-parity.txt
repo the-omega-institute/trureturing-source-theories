@@ -1,0 +1,145 @@
+Exact parity penalties on product inputs for all signed spins
+
+Keep the two equivalent occupation realizations, Wu cap, normalized
+density R, and convention of proof.txt. A partition of the site set
+defines tensor blocks Λ. Assume R=⊗_Λ R_Λ, where R_Λ is an arbitrary
+complex density, including singular ones. For a jump at j in Λ, split
+its parity string into the part inside Λ, giving J_j^Λ, and the diagonal
+unitaries W_(j,Γ) on each other block Γ. The product normalization means
+the original positive weighted input is the matching tensor product,
+up to a scalar T^(1/s). Work at T=1 below.
+
+1. Identity and exact equality condition
+
+For θ=1/s∈(0,1) and a Hermitian parity unitary W put
+  f_θ(A,W)=Tr A^θ W A^(1−θ) W.
+For a trace-one A≥0,
+  f_θ=f_(1−θ),     0≤f_θ≤1,
+and equality f_θ=1 holds exactly when A commutes with W. In an eigenbasis
+of A the formula is Σ_(k,l) x_k^θ x_l^(1−θ) |W_kl|². The entries
+|W_kl|² are bistochastic and Young's scalar bound by
+θ x_k+(1−θ)x_l gives ≤1. Strict scalar equality requires x_k=x_l
+unless W_kl=0, including zero eigenvalues, which is precisely commutation.
+Nonnegativity and the symmetry follow from the same formula or cyclicity.
+
+Define P_j=∏_(Γ≠Λ) f_θ(R_Γ,W_(j,Γ)).
+Let B_j be the sum of the two physical nonlinear terms in E_j
+on the internal density R_Λ with its internal signed jump J_j^Λ,
+with the same coefficients c_j t_j^(s−1) and c_j t_j. Thus B_j≥0.
+Using (2) in proof.txt, multiplicativity of functional calculus on
+tensor products and trace factorization give the exact identity
+  F(R)= Σ_Λ F_Λ(R_Λ;α) + Σ_j B_j(1−P_j).                     (1)
+F_Λ uses the induced signs on Λ, the actual β_j there and common
+global coefficient α. Linear occupation terms factor with other
+trace-one blocks. Both nonlinear terms have exactly the same factor
+P_j by the displayed symmetry, and relative entropy adds over the
+tensor product including rank loss. This proves (1) without changing
+any signed jump. Equality in dropping the nonnegative last sum holds
+exactly when for each j with B_j>0 every external parity unitary
+W_(j,Γ) commutes with R_Γ. A zero B_j imposes no commutation condition.
+
+For instance, suppose every block is either one site or a pair with
+negative sign and with repeated middle roots in R_Λ^(1/s). Wu Theorem
+3.1 and the existing all-real repeated-middle theorem apply to each
+block at its own maximal β_j. Since A_s decreases with the cap by
+the existing Lemma 3.1, the common coefficient suffices. Equation
+(1) proves (3.54) in this product class for arbitrary many modes,
+all cross-block signs, all finite unequal temperatures and real s>1.
+The source identifies these results for positive invertible inputs;
+the normalized formula extends them to the stated singular cases.
+
+2. Exact sharp local constant in the fixed singleton product class
+
+Fix the increasing-factor realization with forward strings J_j of
+proof.txt. Use singleton blocks, and consider any smooth product
+density curve approaching D with nonzero first direction at D.
+Write the first derivative of its i-th factor as
+  X_i = [[a_i x_i,z_i],[conj(z_i),b_i y_i]],
+  a_i x_i+b_i y_i=0.
+The diagonal part of the local relative entropy has quadratic weight
+  D_i^diag=(a_i x_i²+b_i y_i²)/2,
+and the off-diagonal part has weight
+  D_i^off=ℒ(a_i,b_i)|z_i|²,
+where ℒ=(log a_i−log b_i)/(a_i−b_i), extended at equal arguments
+by ℒ(x,x)=1/x. These are the Taylor coefficients of physical
+D_rel(R_i||d_i) by its Fréchet log Hessian. The intrinsic entropy
+and total energy have no linear term at D.
+
+The exact diagonal versus off-diagonal leading local energy ratios
+are 1 and A_s(β_i), respectively. Here is a verification using the
+source convention. Use the physical X near I at the one-site input
+and let its weighted variable be M(t)=D_i^(1/s)+t H, with diagonal
+D_i^(1/s)=diag(u,v). At an off-diagonal H, the positive generator
+sends the physical perturbation G^(−1)HG^(−1) to itself. Thus the
+energy coefficient in t² is
+  (ss'/2) |H_01|² (u^(s−1)−v^(s−1))/(u−v).
+The normalized density derivative has off-diagonal coefficient
+H_01(a_i−b_i)/(u−v), since the derivative of its total mass is zero.
+Dividing by its entropy weight gives
+  (ss'/2) (u−v)(u^(s−1)−v^(s−1))/
+                            [(a_i−b_i)(log a_i−log b_i)]
+  = A_s(β_i).
+All factors extend by limits when a_i=b_i. For a diagonal perturbation,
+write the physical state variable as I+t diag(w_i) with zero D_i-mean.
+Its generator is twice the direction, and its normalized density
+derivative is s D_i diag(w_i). The entropy and energy quadratic terms
+both equal s² Tr D_i diag(w_i)²/2. Diagonal and off-diagonal terms
+are orthogonal to second order by the symmetry under diagonal unitaries,
+which commute with the one-site semigroup. Density curves with the
+same first direction have the same quadratic coefficients at this
+stationary point. Thus this calculation applies to the original
+physical R_i path, including any required mass-one rescaling.
+
+Let
+  M_θ(a,b)=(a^θ−b^θ)(a^(1−θ)−b^(1−θ))/(a−b)²,
+  M_θ(a,a)=θ(1−θ)/a.
+For the spectator parity Z one has
+  1−f_θ(R_i(t),Z) = 4t² |z_i|² M_θ(a_i,b_i)+o(t²).           (2)
+In the R_i(t) eigenbasis the difference 1−f equals the squared
+off-diagonal entry of Z times
+(λ_+^θ−λ_-^θ)(λ_+^(1−θ)−λ_-^(1−θ)).
+That squared entry is 4 |(R_i(t))_01|²/(λ_+−λ_-)², by the spectral
+projections or the Bloch-vector formula. Their product extends
+with the displayed divided difference through equal eigenvalues.
+This proves (2) along every stated path.
+
+At Gibbs the local nonlinear term B_j takes its exact value
+B_j^0=2 c_j b_j, because t_j^s a_j=b_j. The Taylor coefficient in
+the correction of (1) is therefore
+  Σ_i 4|z_i|² M_θ(a_i,b_i) Σ_(j>i, ε_ij=−1) (2c_j b_j).
+The product entropy coefficient is Σ_i(D_i^diag+D_i^off).
+Consequently the infimum limiting ratio of physical energy to
+physical entropy over smooth product paths with nonzero tangent is
+  min {1, min_i [ A_s(β_i) +
+      4 M_θ(a_i,b_i)/ℒ(a_i,b_i) Σ_(j>i, ε_ij=−1) 2 c_j b_j ] }. (3)
+All weights are nonnegative. Diagonal or individual off-diagonal
+paths localized to the minimizing site attain each candidate, with
+faithful actual states at sufficiently small finite perturbation.
+For the original backward-string gauge the sum instead uses j<i.
+This is a sharp local product restriction. Product membership changes
+under the diagonal unitary connecting the two gauges.
+
+If the global cap is the largest actual β_j, (3) equals A_s(β) when
+some coldest site is absent from every later negative parity string.
+When all coldest sites have an outgoing negative edge, (3) is strictly
+larger since every summand is positive and A_s strictly decreases.
+The unrestricted physical Gibbs tangent coefficient still attains
+A_s(β) along a transported Wick degree-one coherence of a coldest
+site. For that direction, use the physical observable perturbation
+I+t(W γ_i W+W γ_i^* W) divided by the fixed normalization of γ_i.
+W is the diagonal unitary in proof.txt. Its nonzero matrix entries
+join only two occupations at site i with fixed other occupations
+and carry a parity sign depending on them. The generator acts with
+eigenvalue one. The two-dimensional calculation above then applies
+on each such pair, with the common scalar Gibbs weight of the
+spectator string multiplying numerator and denominator. Summing
+gives the stated sharp ratio. This also specifies how the extra
+product penalty vanishes for a parity-dressed coherence even when
+the product Hessian has a strict gap.
+
+At s=3, for example, take two CAR modes at β_1=3 log 16 and
+β_2=3 log 2 in this fixed order. The only coldest site has a later
+negative parity edge, so (3) is strictly separated from the usual
+local degree-one constant. All cross-block coefficients in (1)
+come from the actual signed model. The product calculation gives
+no claim about convex combinations or arbitrary entangled inputs.

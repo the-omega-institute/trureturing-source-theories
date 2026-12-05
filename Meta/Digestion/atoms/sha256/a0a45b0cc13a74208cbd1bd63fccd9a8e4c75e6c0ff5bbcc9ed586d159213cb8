@@ -1,0 +1,46 @@
+**Theorem 80.2 (source recursion, Wick identification and diagonal gauge).** In the occupation realization obtained recursively from Wu (3.22), the positive generator $L=-\left.\frac{d}{dt}\Phi_t^{(n)}\right|_{t=0}$ is
+
+$$
+L_A=\sum_j\bigl(2a_jK_{A_j}+2b_jK_{A_j^\ast}\bigr). \tag{80.2}
+$$
+
+Up to a scalar sign on each normalized generator, Wu's $\gamma_j$ is
+$\sqrt{\mu_j^2+\mu_j^{-2}}\,e_j^\ast\prod_{k<j,\ \varepsilon_{jk}=-1}Z_k$.
+Let
+
+$$
+W|x_1,\ldots,x_n\rangle
+=(-1)^{\sum_{j<k,\ \varepsilon_{jk}=-1}x_jx_k}|x_1,\ldots,x_n\rangle.
+\tag{80.3}
+$$
+
+Then $W=W^\ast=W^{-1}$, $WD=DW$, $WA_jW=J_j$, and conjugation by $W$ transports (80.2) to the same formula with jumps $J_j$. It preserves the physical deficit in Wu (3.54) with its original Gibbs reference. The results below hold separately in either gauge, with that gauge's parity supports and actual normalized density.
+
+Proof. For one site the negative derivative of Wu (3.26) is $2a_1K_e+2b_1K_{e^\ast}$. For the induction step, move Wu's last factor, written first in the source, to increasing order. The source's controlled unitary from (3.24) becomes
+
+$$
+W_n=I\otimes|0\rangle\langle0|+u_n\otimes|1\rangle\langle1|.
+$$
+
+In (3.22), $u_n$ is the product of $1-2(\mu_k^2+\mu_k^{-2})^{-1}\gamma_k^\ast\gamma_k$ over earlier negative neighbors. Here the normalized $\gamma_k^\ast\gamma_k$ is $Q_k=|0\rangle\langle0|_k$, so each factor is $1-2Q_k=-Z_k$. Thus $u_n$ is the product of the corresponding $Z_k$ times the scalar sign $(-1)^{\#\{k<n:\varepsilon_{kn}=-1\}}$. This scalar accounts for the harmless site sign in the displayed normalized $\gamma_n$; it cancels in conjugations and dissipators.
+
+An earlier $A_j^{(n-1)}$ has its only off-diagonal factor at $j$ and otherwise has factors $Z$ or $I$. Consequently $u_nA_j^{(n-1)}u_n=\varepsilon_{jn}A_j^{(n-1)}$. Conjugating its extension by $W_n$ gives
+
+$$
+W_n(A_j^{(n-1)}\otimes I)W_n
+=A_j^{(n-1)}\otimes\bigl(|0\rangle\langle0|+\varepsilon_{jn}|1\rangle\langle1|\bigr).
+$$
+
+Conjugation of a dissipator conjugates its jump. The negative derivative of $S_tT_t$ in (3.27) is the sum of the conjugated previous generator and the independent last-site generator from (3.26). This adds $Z_n$ to each earlier negative-neighbor jump and leaves the last jump $e_n$, proving (80.2) by induction.
+
+One can independently verify the identification on Wu's ordered Wick basis. For $k\ne j$, both $A_j$ and $A_j^\ast$ commute with $\gamma_k$ and $\gamma_k^\ast$: for $k<j$ their supports are disjoint, while a negative pair with $k>j$ supplies two anticommutation signs, at $j$ and $k$, which cancel. The $j$-th dissipator has eigenvalues $0,1,1,2$ on $I,e_j,e_j^\ast,Q_j-a_jI$, respectively, by direct two-by-two multiplication. All other factors of an ordered Wick word factor out of this dissipator. Hence (80.2) multiplies the word by its degree, which is Wu's positive Wick generator.
+
+Finally, changing $x_j$ from one to zero in (80.3) gives
+
+$$
+We_jW=e_j\prod_{k\ne j,\ \varepsilon_{jk}=-1}Z_k,
+\qquad WA_jW=J_j.
+$$
+
+The diagonal $W$ commutes with $D$, every occupation projection, all powers of $D$, and the reference logarithm. Functional calculus and trace invariance therefore transport the entire weighted energy and entropy, not merely the jumps. Ordinary reduced density matrices need not be preserved by this change of gauge; they must be computed from the density in the gauge being used. $\square$
+

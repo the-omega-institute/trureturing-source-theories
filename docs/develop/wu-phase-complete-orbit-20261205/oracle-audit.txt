@@ -1,0 +1,223 @@
+Adversarial audit: Wu v1 (3.54) all-phase continuationOverall verdict: the continuation has a sound and useful finite-dimensional optimization framework, but I would not accept the entire derivation as written without several additional checks. In particular, three logically separate claims need to be kept apart:Reconstruction of Wu's actual baby-Fock generator.Exact reduction of a physical one-site orbit to a real quadratic on  $S^2$ .Exact global and occupation-constrained optimization of that quadratic.The third part is substantially stronger than the earlier fixed-phase circle calculation. Its trust-region formulation is mathematically appropriate. The most important audit issue is ensuring that the generator reconstruction, parity transport, and signed Gram convention really produce the coefficients in that quadratic.I use Wu's fixed version arXiv:2610.33686v1, rather than treating the continuation's formulas as source-established facts.1. What Wu actually establishes in (3.20)–(3.27)The source defines the signed-spin relations
+$$\begin{aligned}
+\gamma_j^2&=0,\\
+\gamma_j\gamma_j^*+\gamma_j^*\gamma_j
+ &= (\mu_j^2+\mu_j^{-2})I,\\
+\gamma_i\gamma_j&=\varepsilon_{ij}\gamma_j\gamma_i,\\
+\gamma_i^*\gamma_j&=\varepsilon_{ij}\gamma_j\gamma_i^*.
+\end{aligned}$$
+The reference state is the product state with
+$$\sigma_j=\operatorname{diag}(a_j,b_j),\qquad
+a_j=\frac1{1+\mu_j^4},\quad
+b_j=\frac{\mu_j^4}{1+\mu_j^4}.$$
+Most importantly, (3.22) is a recursive algebra identification:
+$$\gamma_n=
+(\mu_n^2+\mu_n^{-2})^{1/2}e_{21}\otimes u_n,$$
+where  $u_n$  is the product of the specified earlier-mode parity factors.Wu then constructs the two commuting semigroup factors  $S_t,T_t$ , with
+$$\Phi_t^{(n)}=S_tT_t.$$
+The last-mode factor is the explicit qubit channel (3.26). Its generator, obtained by differentiating at zero, is
+$$\mathcal L_{\mathrm{qubit}}(X)
+=
+\begin{pmatrix}
+2b(x_{11}-x_{22})&x_{12}\\
+x_{21}&2a(x_{22}-x_{11})
+\end{pmatrix}$$
+when written on a general matrix  $X$ , with the diagonal entries interpreted as the displayed differences.More invariantly, for
+$$e=|0\rangle\langle1|,$$
+it is
+$$\boxed{
+\mathcal L_{\mathrm{qubit}}
+=2aK_e+2bK_{e^*},
+}$$
+where
+$$K_A(X)=\frac12(A^*AX+XA^*A)-A^*XA.$$
+This is an important normalization check: the factors are  $2a$  and  $2b$ , not  $a,b$ , and their order is tied to the convention  $e=|0\rangle\langle1|$ .Source: Wu (3.20)–(3.27), especially (3.22), (3.26), and (3.27). Borowiecki.devThere is one sign-convention correction to the generator display above: the matrix just displayed is  $\Theta'_0$ , not  $\mathcal L$ . Since Wu defines  $\Theta_t=e^{-t\mathcal L}$ , the generator is its negative. The boxed positive-dissipator formula is the correct one:
+$$\boxed{\mathcal L=2aK_e+2bK_{e^*}.}$$
+This distinction matters throughout the continuation.1.1 Does the proposed many-mode jump realization follow?The proposed occupation realization is
+$$\gamma_j/\sqrt{\mu_j^2+\mu_j^{-2}}
+=e_j^*\prod_{\substack{k<j\\\varepsilon_{jk}=-1}}Z_k.$$
+It has the correct occupation projection:
+$$\frac{\gamma_j^*\gamma_j}{\mu_j^2+\mu_j^{-2}}
+=e_je_j^*=Q_j.$$
+Consequently,
+$$\frac{\gamma_j^*\gamma_j}{\mu_j^2+\mu_j^{-2}}-a_jI
+=Q_j-a_jI,$$
+which is precisely the centered degree-two local Wick direction, up to the positive normalization.The proposed jumps
+$$A_j=e_j\prod_{\substack{k>j\\\varepsilon_{jk}=-1}}Z_k$$
+have the right local dissipator. The claimed commutation with all other signed-spin generators is also consistent: for a negative edge  $j<k$ , the anticommutation from  $e_j$  meeting  $Z_j$  cancels the anticommutation from  $Z_k$  meeting  $e_k^*$ .The local eigenvalues are therefore
+$$\begin{array}{c|c}
+\text{local direction}&\mathcal L_j\text{ eigenvalue}\\ \hline
+I&0\\
+e_j,e_j^*&1\\
+Q_j-a_jI&2.
+\end{array}$$
+This gives the correct degree eigenvalue on the ordered Wick basis, provided the tensor-product identification and parity ordering are maintained.A qualification: the recursive identification in Wu (3.22) is not itself the displayed closed-form  $A_j$  realization. One must prove the induction from (3.22), including the constant signs in  $1-2Q_k=-Z_k$ . Those constant signs do not change a Lindblad dissipator, but they must be accounted for in an operator-identification proof.1.2 The two parity representationsThe proposed diagonal unitary is
+$$W|x\rangle=(-1)^{\sum_{i<j,\ \varepsilon_{ij}=-1}x_ix_j}|x\rangle.$$
+For a fixed site  $j$ , changing  $x_j=1$  to  $x_j=0$  changes the exponent by
+$$-\sum_{k\ne j,\ \varepsilon_{jk}=-1}x_k.$$
+Hence
+$$We_jW=e_j
+\prod_{\substack{k\ne j\\\varepsilon_{jk}=-1}}Z_k.$$
+It follows that
+$$WA_jW
+=e_j\prod_{\substack{k<j\\\varepsilon_{jk}=-1}}Z_k
+=J_j.$$
+This is a valid gauge transformation. It preserves  $D$ , all occupation projections, and the generator under conjugation.In particular, for two modes with  $\varepsilon_{12}=-1$ ,
+$$A_1=e_1Z_2,\qquad A_2=e_2,$$
+whereas
+$$J_1=e_1,\qquad J_2=Z_1e_2.$$
+Thus the warm-first realization in the continuation is consistent with the two parity descriptions.There is, however, an important restriction on what this equivalence means: it is a unitary equivalence of the entire matrix problem, not an assertion that the ordinary reduced density matrices of individual modes are identical in the two representations. The continuation correctly warns about this. Bloch vectors and Gram matrices must be computed in the same representation as the density used in the energy formula.Source-scope conclusion: the finite-dimensional signed-spin model is the appropriate object for testing Wu's (3.54). It is not legitimate to replace it by an ordinary tensor-product model with all parity strings discarded.2. Audit of the three-dimensional quadraticThis is the most important structural reduction.Write
+$$F(R_V)=\kappa+h\cdot\nu+\nu^TB\nu,
+\qquad \|\nu\|=1.$$
+I find the underlying dimensional reduction correct, subject to the Gram and parity conventions above.2.1 The imaginary Gram component cannot be discardedFor a sesquilinear form linear in its first argument,
+$$H(B,C)=\overline{H(C,B)}.$$
+Therefore its Gram matrix on three Hermitian Pauli directions is Hermitian, not necessarily real symmetric.Write
+$$H(G_k,G_l)=S_{kl}+iI_{kl}.$$
+Then  $S$  is real symmetric PSD and  $I$  is real skew-symmetric.For
+$$V^*eV=\frac{p\cdot\sigma+iq\cdot\sigma}{2},
+\qquad p\times q=\nu,$$
+direct expansion gives
+$$\begin{aligned}
+H(V^*eV\,P,V^*eV\,P)
+&=\frac14\left(p^TSp+q^TSq+2p^TIq\right)\\
+&=\frac14\left(
+\operatorname{tr}S-\nu^TS\nu+2a\cdot\nu
+\right),
+\end{aligned}$$
+where
+$$a=(I_{23},I_{31},I_{12}).$$
+The sign is positive in front of  $2a\cdot\nu$  under the stated conventions.This is not a cosmetic refinement. It contributes the linear term
+$$-\frac12a_i^{\rm im}$$
+to  $h$ .For a real Bloch vector, the imaginary Gram matrix does not vanish: the orbit uses two orthogonal Pauli directions with a relative factor  $i$ . Taking only the real Gram part loses this contribution.2.2 The other parity-dependent jumpsSuppose  $J_j$ ,  $j\ne i$ , contains  $Z_i$ . Then
+$$U^*J_jU
+=\sum_{k=1}^3\nu_kJ_j^{(k)}.$$
+Because  $\nu$  is real,
+$$H_j(U^*J_jU,U^*J_jU)
+=\nu^TS_{j|i}\nu.$$
+The imaginary skew part cancels in this particular expression:
+$$\nu^TI_{j|i}\nu=0.$$
+Thus the asymmetry between the distinguished jump and the other jumps is real and mathematically justified:the distinguished jump contributes a signed linear chirality term;the other parity-dependent jumps contribute real quadratic forms;unchanged jumps contribute constants.The resulting quadratic coefficient
+$$B=\frac14S_i-\sum_{j\ne i:\,Z_i\text{ occurs in }J_j}S_{j|i}$$
+has the correct structure.It need not be PSD. This is crucial: a method assuming convexity of  $B$  would not be valid.2.3 Check of the linear coefficientThe occupation is
+$$x_i(\nu)=\frac{1+m\cdot\nu}{2}.$$
+Since
+$$\log D_i=-\log(1+e^{\beta_i})I-\beta_iQ_i,$$
+the occupation-dependent part of  $-\alpha D_{\rm rel}(R_V\|D)$  is
+$$-\alpha\beta_i x_i(\nu).$$
+Combining this with the linear occupation contribution in  $E_i$  gives
+$$\boxed{
+h=\frac12
+\left[
+\big(c_i(t_i^s-1)-\alpha\beta_i\big)m
+-a_i^{\rm im}
+\right].
+}$$
+This agrees with the continuation.The scalar  $\kappa$  can safely be fixed by evaluating the exact expression at  $\nu=e_3$ , provided the original unrotated density and the chosen realization are used consistently.3. Global sphere minimization: the trust-region argumentThis part is essentially correct. In fact, it removes the main limitation of the previous fixed-phase optimization.Set
+$$f(\nu)=\kappa+h^T\nu+\nu^TB\nu,\qquad
+\|\nu\|=1,$$
+with  $B=B^T$ .Let  $\mu\leq\lambda_{\min}(B)$ , and put
+$$M=B-\mu I.$$
+If  $h\in\operatorname{ran}M$ , completing the square gives
+$$\boxed{
+f(\nu)=\kappa+\mu-\frac14h^TM^\dagger h
++\left(\nu+\frac12M^\dagger h\right)^T
+M\left(\nu+\frac12M^\dagger h\right).
+}$$
+This identity is correct, including singular  $M$ .3.1 Regular caseFor  $\mu<\lambda_{\min}(B)$ ,  $M$  is positive definite.The optimality condition is
+$$\nu=-\frac12(B-\mu I)^{-1}h,$$
+with
+$$\boxed{
+\left\|(B-\mu I)^{-1}h\right\|^2=4.
+}$$
+The left side increases strictly with  $\mu$  when  $h\ne0$ .There is one useful precision concerning the endpoint:If  $P_{\min}h\ne0$ , the norm diverges as  $\mu\uparrow\lambda_{\min}$ .If  $P_{\min}h=0$ , its limiting value is finite.A regular root exists exactly when the limiting norm exceeds  $4$ .The continuation's threshold formulation captures this distinction.3.2 Singular or hard caseAt
+$$\mu=\lambda_{\min}(B),$$
+a solution exists only if
+$$P_{\min}h=0.$$
+Put
+$$n_0=-\frac12M^\dagger h.$$
+The complete optimizer family is
+$$\boxed{
+\nu=n_0+z,\qquad
+z\in\ker M,\qquad
+\|z\|^2=1-\|n_0\|^2.
+}$$
+In particular, this includes: $h=0$ ;scalar  $B$ ;repeated lowest eigenvalues;rank-deficient  $M$ ;optimizer spheres of positive dimension.One must not simply invert  $B-\mu I$  at a repeated eigenvalue.3.3 Secular polynomialFor distinct eigenvalues  $\lambda_l$ , the regular equation becomes
+$$\sum_l\frac{\|P_lh\|^2}{(\lambda_l-\mu)^2}=4.$$
+Clearing denominators gives
+$$\boxed{
+\sum_l\|P_lh\|^2
+\prod_{k\ne l}(\lambda_k-\mu)^2
+=
+4\prod_k(\lambda_k-\mu)^2.
+}$$
+The degree is at most six.The continuation correctly warns that clearing denominators does not authorize treating eigenvalue poles as regular solutions. Those belong to the singular analysis.3.4 The four-dimensional positivity certificateThe proposed certificate is
+$$\boxed{
+\begin{pmatrix}
+B-\mu I&h/2\\
+h^T/2&\kappa+\mu-\eta
+\end{pmatrix}\succeq0.
+}$$
+This is a valid necessary and sufficient certificate for
+$$\min_{\|\nu\|=1}f(\nu)\geq\eta.$$
+For sufficiency, evaluate the quadratic form of the block matrix on  $(\nu,1)$ .For necessity, use the global trust-region multiplier, including its singular hard case. This is the strong-duality property of the quadratic optimization over a sphere.A useful clarification: the PSD condition itself forces
+$$\mu\leq\lambda_{\min}(B).$$
+There is no need for an additional independent constraint.Verdict: I find no missing rank assumption or convexity assumption in this sphere optimization. The dimension-four certificate is a genuine finite exact certificate, not a relaxation.4. Occupation slabs and singular stationary pointsThis is also a substantial improvement over optimizing one circle at a fixed phase.The occupation constraint is
+$$a\leq \frac{1+m\cdot\nu}{2}\leq b.$$
+Let  $r=\|m\|$ .If  $r=0$ , occupation is constantly  $1/2$ , and the full sphere problem applies whenever the slab admits it.Otherwise, the admissible values of  $x$  are
+$$[a,b]\cap
+\left[\frac{1-r}{2},\frac{1+r}{2}\right].$$
+For a fixed endpoint  $x$ , set
+$$u=\frac mr,\qquad z=\frac{2x-1}{r}.$$
+Every point on the corresponding slice is
+$$\nu=zu+\sqrt{1-z^2}\,W_0v,
+\qquad \|v\|=1,$$
+where  $W_0:\mathbb R^2\to u^\perp$  is an isometry.Substitution produces
+$$B_z=(1-z^2)W_0^TBW_0,$$
+
+$$h_z=\sqrt{1-z^2}\,W_0^T(h+2zBu),$$
+and
+$$\kappa_z=\kappa+zh^Tu+z^2u^TBu.$$
+These expressions are correct.The endpoint minimization is therefore another exact trust-region problem, now in dimension two.4.1 Interior stationary pointsThe stationarity condition on the sphere is
+$$(B-\mu I)\nu=-h/2.$$
+At regular values, the secular equation enumerates all stationary candidates.At a pole, the continuation correctly requires
+$$h\perp\ker(B-\mu I).$$
+The solutions are
+$$\nu=n_0+z_0,\qquad
+z_0\in\ker(B-\mu I),\qquad
+\|z_0\|^2=1-\|n_0\|^2.$$
+A particularly important point is that the stationary value is constant across this entire kernel sphere. This follows directly from the completed-square identity, even when  $B-\mu I$  is indefinite.The slab-intersection calculation also checks out.Writing  $P$  for projection onto the kernel, the attainable occupation numerators are determined by
+$$m\cdot n_0
+\quad\text{and}\quad
+\|z_0\|\,\|Pm\|.$$
+For a one-dimensional kernel there are only two possible values:
+$$m\cdot n_0
+\pm\|z_0\|\,\|Pm\|.$$
+For kernel dimension at least two, every intermediate value occurs.The exceptional cases  $z_0=0$  and  $Pm=0$  reduce to constant occupation.4.2 Why the candidate enumeration is completeThe admissible region is compact.A global minimizer either:lies on an occupation boundary, in which case it is included in the endpoint-slice solver; orlies strictly inside the occupation slab, in which case it is stationary on the full sphere.Thus taking the least retained value gives the exact constrained minimum.This argument also covers a point slab, provided the endpoint slice is not counted twice in a way that changes the minimum.Verdict: the slab construction is sound. I would retain it, with the explicit convention that empty intersections are rejected before attempting the secular calculation.5. The complex-Gram witnessThe proposed cubic witness is a valuable adversarial check because it tests the sign of the imaginary contribution using an actual Gibbs density.Take
+$$s=3,\qquad a=\frac1{1+t^3},
+\qquad t>1.$$
+The stated Gram evaluations are consistent with the two directed terms:
+$$H_c(Z\otimes e,Z\otimes e)=2c_ca t^3,$$
+
+$$H_c(Z\otimes e^*,Z\otimes e^*)
+=c_ca(t^4+t^2).$$
+The mixed term vanishes.Since
+$$Y=-i(e-e^*),$$
+the convention linear in the first argument gives
+$$\begin{aligned}
+H_c(X\otimes Z,Y\otimes Z)
+&=i\left[
+H_c(Z\otimes e,Z\otimes e)
+-H_c(Z\otimes e^*,Z\otimes e^*)
+\right].
+\end{aligned}$$
+Consequently,
+$$\boxed{
+(I_c)_{12}
+=-c_ca\,t^2(t-1)^2<0.
+}$$
+This confirms the claimed sign.At  $R=D$ , the actual deficit vanishes:
+$$F(D)=0.$$
+If the imaginary Gram component is deleted while the other physical terms are retained, the reconstructed value at the indicated direction becomes
+$$\frac{(I_c)_{12}}2<0.$$
+This is a valid counterexample to the proposed real-Gram-only reconstruction.It does not establish that the original Wu deficit is negative. Rather, it establishes that the imaginary Gram component is indispensable to computing that deficit.That distinction should remain explicit in any publication.6. Remaining corrections and qualificationsI would make the following changes before accepting the continuation as a proof document.IssueAssessmentRequired treatmentGenerator versus semigroup derivativeSign-sensitiveExplicitly distinguish  $\mathcal L=-\Theta'_0$ Recursive-to-closed-form jumpsNeeds inductionInclude the parity recursion and constant-sign accountingImaginary Gram conventionCorrectPreserve linear-first convention throughoutChirality signCorrect under stated conventionRetain  $+2a\cdot\nu$  in (4)Global trust-region solutionCorrectState the endpoint threshold preciselyRepeated eigenvaluesCorrectly addressedNever divide at secular polesSingular stationary familiesCorrectRetain the entire kernel sphereSlab minimumCorrectState compactness and empty-slice conventionsGibbs witnessCorrectDescribe it as a reconstruction counterexampleSemidefinite inputsRequires continuity statementApproximate by  $R+\epsilon I$  and pass to the limitThere is one additional source-scope qualification.Wu's (3.54) is a conjectural finite signed-spin inequality, stated for positive invertible inputs. The source itself explicitly warns that proving the one-qubit inequality is insufficient for arbitrary signs. Borowiecki.dev+1The continuation studies the finite-dimensional physical orbit of a fixed normalized density. It does not establish positivity for every density, and certainly does not establish the full conjecture.That distinction is correctly preserved in the final paragraph of the proposed continuation.7. Final assessmentMathematical assessmentConditional acceptanceComponentAssessmentWu generator reconstructionCorrect structure; document inductionTwo parity representationsCorrectFull three-dimensional quadraticCorrect algebraic structureImaginary Gram/chiralityCorrect and essentialGlobal sphere optimizationCorrectRank-degenerate casesCorrectOccupation-slab solverCorrectGibbs counterexample to real-only GramCorrectProof of Wu (3.54)Not establishedThe main mathematical achievement is real: a physical one-site orbit in an arbitrary finite signed-spin system reduces to a quadratic optimization on  $S^2$ , with an exact four-dimensional positivity certificate and an exact lower-dimensional slab solver.The strongest part is the combination of the imaginary Gram contribution with the full trust-region hard-case treatment. Either omission would invalidate important parts of the result.I would make two final changes:Include the explicit recursive derivation of  $A_j$  from Wu's (3.22), rather than relying on the asserted identification.Present the sphere and slab algorithms as exact theorems about the supplied quadratic, conditional on the independently derived physical quadratic identity.With these qualifications, I find the all-phase optimization mathematically convincing. It is a pointwise orbit certificate, not a solution of Conjecture 3.14 or a proof of Wu's all-density inequality (3.54).
+{"task_id": "f12a87b4-12f1-4863-88e8-0377a18c44b3", "observed_model_switcher": "gpt_6_pro", "observed_model_effort": "pro"}

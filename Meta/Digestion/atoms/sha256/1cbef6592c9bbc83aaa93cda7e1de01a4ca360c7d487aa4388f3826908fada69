@@ -1,0 +1,71 @@
+**Theorem 86.1 (all signs and temperatures, exact product tangent rate).** Use the forward-string gauge $J_j$ of §80, real $s>1$, and smooth product density curves $R(t)=\bigotimes_iR_i(t)$ through $D$ with nonzero first direction. Define
+
+$$
+\begin{aligned}
+\mathcal L(a,b)&=\frac{\log a-\log b}{a-b},&\mathcal L(a,a)&=1/a,\\
+M_\theta(a,b)&=\frac{(a^\theta-b^\theta)(a^{1-\theta}-b^{1-\theta})}{(a-b)^2},
+&M_\theta(a,a)&=\theta(1-\theta)/a,
+\end{aligned} \tag{86.1}
+$$
+
+where $\theta=1/s$. The infimum of the limiting ratio of the actual energy $\sum_jE_j(R(t))$ to $D_{\rm rel}(R(t)\Vert D)$ is exactly
+
+$$
+\min\left\{1,\ \min_i\left[
+A_s(\beta_i)+\frac{4M_\theta(a_i,b_i)}{\mathcal L(a_i,b_i)}
+\sum_{j>i,\ \varepsilon_{ij}=-1}2c_jb_j\right]\right\}.
+\tag{86.2}
+$$
+
+Each candidate is attained by a diagonal or single-site off-diagonal faithful path. For the backward-string gauge replace $j>i$ by $j<i$. This is a local result within the specified product class, with arbitrary signs, site order and finite temperatures, including $\beta_i=0$.
+
+Proof. Write the derivative at site $i$ as
+
+$$
+X_i=\begin{pmatrix}a_ix_i&z_i\\\overline z_i&b_iy_i\end{pmatrix},
+\qquad a_ix_i+b_iy_i=0.
+$$
+
+The Fréchet log Hessian gives the local entropy coefficient
+
+$$
+D_i^{\rm diag}=\tfrac12(a_ix_i^2+b_iy_i^2),
+\qquad D_i^{\rm off}=\mathcal L(a_i,b_i)|z_i|^2.
+\tag{86.3}
+$$
+
+The diagonal and off-diagonal local energy-to-entropy ratios are $1$ and $A_s(\beta_i)$, respectively. To check the latter in the source normalization, let the weighted physical variable be $M(t)=d_i^{1/s}+tH$, with $d_i^{1/s}=\operatorname{diag}(u,v)$ and off-diagonal $H$. The generator sends the physical off-diagonal perturbation $d_i^{-1/(2s)}Hd_i^{-1/(2s)}$ to itself. The energy coefficient is therefore
+
+$$
+\frac{ss'}2|H_{01}|^2\frac{u^{s-1}-v^{s-1}}{u-v}.
+$$
+
+The derivative of the normalized density has entry $H_{01}(a_i-b_i)/(u-v)$ and zero mass derivative. Dividing by its entropy coefficient gives
+
+$$
+\frac{ss'}2\frac{(u-v)(u^{s-1}-v^{s-1})}
+{(a_i-b_i)(\log a_i-\log b_i)}=A_s(\beta_i).
+\tag{86.4}
+$$
+
+All divided differences extend at equality. For a diagonal physical perturbation $I+t\operatorname{diag}(w_i)$ with zero $d_i$-mean, the generator is twice the direction and the normalized density derivative is $sd_i\operatorname{diag}(w_i)$. Its entropy and energy coefficients both equal $s^2\operatorname{Tr}(d_i\operatorname{diag}(w_i)^2)/2$. Diagonal unitary symmetry makes diagonal and off-diagonal directions orthogonal to second order. Both energy and relative entropy to $D$ are stationary at Gibbs, so their Hessians depend only on the first direction, including after the mass-one rescaling. This proves the ratios for the original density paths.
+
+For a spectator parity $Z$ the exact leading loss is
+
+$$
+1-f_\theta(R_i(t),Z)=4t^2|z_i|^2M_\theta(a_i,b_i)+o(t^2).
+\tag{86.5}
+$$
+
+Indeed in an eigenbasis of $R_i(t)$, the difference from one is $|Z_{+-}|^2(\lambda_+^\theta-\lambda_-^\theta)(\lambda_+^{1-\theta}-\lambda_-^{1-\theta})$. The squared matrix entry is $4|(R_i(t))_{01}|^2/(\lambda_+-\lambda_-)^2$, by spectral projections or the Bloch formula. Their product has the continuous divided-difference limit (86.1), also through coincident eigenvalues.
+
+At Gibbs the internal nonlinear term in Theorem 85.1 is $B_j^0=2c_jb_j$, because $t_j^sa_j=b_j$. Products of the factors in (85.1) and (86.5) show that the extra energy coefficient in (85.2) is exactly
+
+$$
+\sum_i4|z_i|^2M_\theta(a_i,b_i)
+\sum_{j>i,\ \varepsilon_{ij}=-1}2c_jb_j.
+\tag{86.6}
+$$
+
+Product entropy has coefficient $\sum_i(D_i^{\rm diag}+D_i^{\rm off})>0$ for every nonzero tangent. The ratio is a weighted average of the candidates in (86.2), proving its lower bound. A nonzero diagonal path or an off-diagonal path localized at a minimizing site attains the appropriate candidate. Since $D$ is faithful, sufficiently small such perturbations are actual faithful densities. This proves sharpness and the reversed support rule for $A_j$. $\square$
+

@@ -1,0 +1,24 @@
+**Proposition 84.1 (a real-only Gram reconstruction is incorrect).** In the forward warm-first two-CAR gauge take $s=3$, any finite warm temperature, cold root odds $t>1$, $R=D$, and $i=c$. Let $a=(1+t^3)^{-1}$ and $c_c=9/[4(1+t^3)]$. The actual unrotated physical deficit is zero, while deleting only the imaginary Gram term from (81.6), keeping the actual occupations, entropy and all other terms, gives the strictly negative value
+
+$$
+\tfrac12(I_c)_{12}=-\tfrac12c_ca\,t^2(t-1)^2<0.
+\tag{84.1}
+$$
+
+Proof. The literal cold jump is $Z\otimes e$. Its warm parity commutes with the warm Gibbs factor and squares to identity. Direct two-by-two traces therefore give
+
+$$
+\begin{aligned}
+H_c(Z\otimes e,Z\otimes e)&=2c_cat^3,\\
+H_c(Z\otimes e^\ast,Z\otimes e^\ast)&=c_ca(t^4+t^2),
+\end{aligned}
+$$
+
+and the mixed term vanishes. Since $\sigma_2=-i(e-e^\ast)$ and the form is linear first,
+
+$$
+(I_c)_{12}=c_ca(2t^3-t^4-t^2)=-c_cat^2(t-1)^2.
+$$
+
+At the physical Gibbs density every directed cell has its detailed-balance root ratio, so its energy is zero; its relative entropy is also zero. In the direction $\nu=e_3$, deleting the $2a_c^{\rm im}\cdot\nu$ contribution changes the reconstructed deficit by $(I_c)_{12}/2$, proving (84.1). This is a counterexample to that reconstruction, not a negative-deficit example for Wu's actual inequality. It applies to faithful equal-cap or unequal-cap data. $\square$
+

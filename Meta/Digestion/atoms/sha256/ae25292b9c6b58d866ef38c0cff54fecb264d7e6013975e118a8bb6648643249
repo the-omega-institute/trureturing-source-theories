@@ -1,0 +1,15 @@
+**Definition 80.1 (finite signed occupation data).** Let $n\ge1$, let $\varepsilon_{jk}=\varepsilon_{kj}\in\{-1,1\}$ for distinct sites, and let $0\le\beta_j=\log(\mu_j^4)\le\beta<\infty$. Tensor factors are in increasing site order. Set
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,& Z&=\operatorname{diag}(1,-1),\\
+a_j&=(1+e^{\beta_j})^{-1},&b_j&=1-a_j,\\
+d_j&=\operatorname{diag}(a_j,b_j),&D&=\bigotimes_{j=1}^n d_j,\\
+A_j&=e_j\prod_{k>j,\ \varepsilon_{jk}=-1}Z_k,
+&J_j&=e_j\prod_{k<j,\ \varepsilon_{jk}=-1}Z_k,\\
+K_C(X)&=\tfrac12(C^\ast CX+XC^\ast C)-C^\ast XC.
+\end{aligned} \tag{80.1}
+$$
+
+Call $A_j$ the backward-string jumps and $J_j$ the forward-string jumps. These names refer to the opposite directions from which the strings enter a jump, as specified by the inequalities in (80.1).
+

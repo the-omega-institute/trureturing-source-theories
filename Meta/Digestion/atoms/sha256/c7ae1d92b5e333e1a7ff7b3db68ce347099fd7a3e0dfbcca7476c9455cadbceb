@@ -1,0 +1,24 @@
+**Definition 81.1 (normalized physical deficit).** For the data of §80 and real $s>1$, put
+
+$$
+\begin{aligned}
+s'&=s/(s-1),&t_j&=e^{\beta_j/s},&c_j&=\frac{ss'}{2(1+t_j^s)},\\
+\alpha=A_s(\beta)&=\frac{ss'\sinh(\beta/(2s))\sinh(\beta/(2s'))}
+{\beta\sinh(\beta/2)},& A_s(0)&=\tfrac12.
+\end{aligned} \tag{81.1}
+$$
+
+For nonzero physical $X\ge0$ set $G=D^{1/(2s)}$, $T=\operatorname{Tr}(GXG)^s$, and $R=(GXG)^s/T$. Write $C_j$ for the chosen jump, either $A_j$ for every site or $J_j$ for every site, and $Q_j=I-C_j^\ast C_j$. The normalized deficit and energy are
+
+$$
+\begin{aligned}
+F(R)&=\sum_jE_j(R)-\alpha D_{\rm rel}(R\Vert D),\\
+E_j(R)&=c_j[1+(t_j^s-1)\operatorname{Tr}(RQ_j)]\\
+&\quad-c_jt_j^{s-1}\operatorname{Tr}(R^{1-1/s}C_jR^{1/s}C_j^\ast)
+-c_jt_j\operatorname{Tr}(R^{1/s}C_jR^{1-1/s}C_j^\ast),\\
+D_{\rm rel}(R\Vert D)&=\operatorname{Tr}R(\log R-\log D),
+\end{aligned} \tag{81.2}
+$$
+
+with $0\log0=0$. The original homogeneous deficit is $TF(R)$. Every trace-one $R\ge0$ arises from $X=G^{-1}R^{1/s}G^{-1}$ at $T=1$. The entropy in (81.2) retains all Gibbs and normalization terms.
+

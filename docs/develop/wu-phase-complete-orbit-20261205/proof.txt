@@ -1,0 +1,252 @@
+Exact all-phase local orbit minimization for Wu's signed spin functional
+
+Source. Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1, §§2–3, in particular
+(3.20)–(3.27), (3.54)–(3.55) and Conjecture 3.14. The versioned HTML
+reread has SHA-256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+Theory pin ab6067ec2666ebc7bdac3eaa59abc7b9e71044b6 includes the fixed-phase
+cold circle at odds (2,16), §§77–79 of WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_
+CONTINUATION_III, and real directed cells in WU_ALL_REAL_REPEATED_MIDDLE_
+AND_FOUR_ROOT_THICKENING Lemma 3.2. This proof adds all-phase optimization,
+an exact occupation slab solver, and the signed many-mode extension.
+It gives a pointwise certificate on each actual orbit. Positivity on
+every remaining orbit of Wu's inequality is a separate question.
+
+1. Wu's Wick generator and two equivalent occupation realizations
+
+Let n≥1, ε_ij=ε_ji∈{±1} for i≠j, and β_j=log(μ_j^4)∈[0,β] with
+finite β. Write e=|0><1|, Z=diag(1,−1), a_j=1/(1+exp β_j),
+b_j=1−a_j, d_j=diag(a_j,b_j), D=⊗ d_j. Occupation tensor factors
+are in increasing order. Iterating the identification in Wu (3.22)
+gives normalized generators
+  γ_j/sqrt(μ_j^2+μ_j^(−2)) = e_j^* ∏_(k<j, ε_jk=−1) Z_k.
+Here (γ_j^*γ_j)/(μ_j^2+μ_j^(−2)) is the empty-site projection,
+as is required by Wu's centered word at (3.21). Denote
+  A_j = e_j ∏_(k>j, ε_jk=−1) Z_k,
+  J_j = e_j ∏_(k<j, ε_jk=−1) Z_k,
+  K_A(X) = (A^*AX+XA^*A)/2−A^*XA.
+In the first occupation realization the positive Wick generator is
+  L = sum_j [2a_j K_(A_j)+2b_j K_(A_j^*)].                    (1)
+
+Here is the source recursion giving the same formula. For n=1, differentiating
+Wu (3.26) at time zero gives the positive generator 2a_1 K_e+2b_1 K_(e^*)
+with e=E_01. Passing from n−1 to n, move Wu's written last tensor factor
+placement to increasing order. The controlled unitary W_n in (3.24) is
+I_previous tensor |0><0| + u_n tensor |1><1|. By (3.22), u_n is the
+product of the Z factors on earlier negative neighbors of n.
+For an earlier jump A_j^(n−1), its one non-diagonal factor lies at j and
+all its other factors are Z or I. Hence u_n A_j^(n−1) u_n =
+ε_jn A_j^(n−1). Conjugating A_j^(n−1) tensor I by W_n gives
+  A_j^(n−1) tensor (|0><0| + ε_jn |1><1|).
+Conjugating a dissipator by this unitary conjugates its jump. By (3.27)
+the derivative of S_t T_t at zero adds this conjugated earlier generator
+and the independent last-site generator from (3.26). The former adds
+Z_n precisely for negative pairs and the latter has jump e_n. This is
+the claimed recursion. One can also verify the result on each Wick word:
+For k≠j both A_j and A_j^* commute with γ_k and γ_k^*. If k<j
+the supports are disjoint. If k>j with ε_jk=−1, the e or e^* at
+site j meets a Z_j, and the Z_k meets the e or e^* at site k.
+The two signs cancel, while there are no such signs for ε_jk=+1.
+For j itself the parity factors of γ_j are earlier and those of A_j
+are later. The local dissipator acts with eigenvalue zero on I,
+one on e and e^*, and two on |0><0|−a_j I. This follows by multiplying
+the four two-by-two matrices. It follows by factoring out every other
+mode in an ordered Wick word that (1) multiplies that word by its
+degree. This is Wu's generator on its spanning set of Wick words.
+
+Let W multiply the computational basis vector |x_1,…,x_n> by
+  (−1)^(sum_(i<j, ε_ij=−1) x_i x_j).
+It is a diagonal self-adjoint unitary commuting with D and with all
+occupation projections. Evaluating it on basis vectors proves
+W e_j W = e_j ∏_(k≠j, ε_jk=−1) Z_k, hence W A_j W=J_j.
+Thus the occupation realization transported by W has jumps J_j and
+the same D, and every statement about (3.54) in this representation
+carries back by X -> W X W. In particular for two CAR modes the
+transported warm-first jumps are exactly e tensor I and Z tensor e.
+A rotation on a single tensor factor in either realization maps to a
+physical unitary orbit after applying W. The statement below applies
+directly to either realization, with that realization's own parity
+supports. Ordinary reduced density matrices need not commute with this
+change of representation, so the Bloch vector is always taken from the
+specific normalized density and realization used in the formula.
+
+2. Exact signed energy and reference entropy on a local orbit
+
+Fix real exponent s>1 and s'=s/(s−1). For each mode put
+  t_j=exp(β_j/s),  c_j=ss'/[2(1+t_j^s)],
+  α= ss' sinh(β/(2s)) sinh(β/(2s'))/[β sinh(β/2)]
+with α=1/2 at β=0, exactly Wu (3.55). For nonzero physical X≥0 set
+  G=D^(1/(2s)),  T=Tr(GXG)^s,  R=(GXG)^s/T.
+Conversely every density R≥0 arises at T=1. For any chosen jumps in
+(1) or its conjugate write Q_j=I−J_j^*J_j for the empty projection. The
+normalized deficit is
+  F(R)=sum_j E_j(R)−α D_rel(R||D),                            (2)
+  E_j(R)=c_j [1+(t_j^s−1)Tr(R Q_j)]
+    −c_j t_j^(s−1) Tr(R^(1−1/s) J_j R^(1/s) J_j^*)
+    −c_j t_j Tr(R^(1/s) J_j R^(1−1/s) J_j^*).
+The original deficit is T F(R). This is the inherited directed-cell
+calculation: expanding in a spectral basis of GXG, each cell on roots
+u and v for the entry from v to u has
+c_j[(t_j u)^s+v^s−(t_j u)^(s−1)v−t_j u v^(s−1)].
+The linear terms sum since J_jJ_j^*=Q_j and J_j^*J_j=I−Q_j.
+The entropy includes all Gibbs and mass terms through T D_rel(R||D).
+These identities hold at zero roots by continuity.
+
+Choose a site i. Put U=I on all other sites and V∈U(2) on site i.
+The physical orbit is R_V=U R U^*, with weighted input at mass T
+equal to G^(−1)(T R_V)^(1/s)G^(−1). Let σ_1=X, σ_2=Y, σ_3=Z be
+the Pauli matrices, with e=(σ_1+iσ_2)/2. It suffices to use SO(3)
+conjugation frames (p,q,ν) of the Pauli triple under V^*(·)V.
+Thus p,q,ν are real orthonormal vectors with p×q=ν and
+V^* Z V=ν·σ. Write m_k=Tr(R σ_k^(i)) for the marginal Bloch
+vector. The physical occupation x_i=Tr(R_V Q_i) is
+  x_i(ν)=(1+m·ν)/2.                                         (3)
+Every ν∈S² is realized. For fixed ν the two possible phase degrees
+give a common scalar phase on V^*eV, hence the energy below depends
+only on ν. The orbit may have additional invariances, which cause
+no omission.
+
+For each j let the positive sesquilinear form, linear in its first
+argument, be
+  H_j(B,C)=c_j t_j^(s−1) Tr(R^(1−1/s) B R^(1/s) C^*)
+           +c_j t_j Tr(R^(1/s) B R^(1−1/s) C^*).
+Its two diagonal expressions are squared Hilbert–Schmidt norms.
+For j=i write J_i=e_i P_i with P_i its product of parity factors
+on other sites, and let G_i^(k)=σ_k^(i) P_i. Put
+  (S_i)_kl=Re H_i(G_i^(k),G_i^(l)),
+  (I_i)_kl=Im H_i(G_i^(k),G_i^(l)),
+  a_i^im=((I_i)_23,(I_i)_31,(I_i)_12).
+Then S_i is real PSD and I_i is real skew-symmetric. Pulling the jump
+through the conjugation gives exactly
+  H_i(U^* J_i U,U^* J_i U)
+    =[tr S_i−ν^T S_i ν+2 a_i^im·ν]/4.                        (4)
+Indeed U^*J_iU=(p·G_i+i q·G_i)/2. The real part is
+(p^T S_i p+q^T S_i q)/4 and the cross is p^T I_i q/2.
+Use pp^T+qq^T=I−νν^T and p^T I_i q=a_i^im·(p×q).
+In particular dropping the imaginary Gram part changes the physical
+cold energy even with all powers evaluated at a real density.
+
+For every j≠i whose parity string contains Z_i, define J_j^(k) by
+replacing that Z_i with σ_k^(i). Its pulled back jump is
+sum_k ν_k J_j^(k), hence its nonlinear energy is ν^T S_{j|i} ν,
+where S_{j|i,kl}=Re H_j(J_j^(k),J_j^(l)) is real PSD.
+For every remaining mode j≠i the jump is unchanged. Every linear
+occupation term for j≠i is unchanged. The reference Gibbs contribution
+to the entropy from site i is log(1+exp β_i)−β_i(1−x_i),
+and the intrinsic entropy is invariant. Therefore the exact physical
+normalized deficit is
+  F(R_V)=κ+h^Tν+ν^T Bν,                                     (5)
+  h = [(c_i(t_i^s−1)−αβ_i)m−a_i^im]/2,
+  B = S_i/4 − sum_(j≠i with Z_i in J_j) S_{j|i}.
+The scalar κ is uniquely given by (5) at the unrotated ν=(0,0,1);
+formulae (2)–(4) directly compute every entry, without dividing by
+joint or marginal eigenvalues. This is real dimension three for
+any n, any symmetric sign pattern in Wu's model, arbitrary
+finite caps, every real s>1, and arbitrary complex PSD input.
+In the transported two-mode warm-first realization, choosing the
+cold site leaves the warm jump unchanged; (5) optimizes the full
+two-dimensional angular domain of the previous fixed-phase circles.
+Choosing the warm site keeps the parity-dependent quadratic from
+the cold jump, which the formula includes.
+
+3. Full sphere minimum and positivity certificate
+
+Let λ_min be the smallest eigenvalue of the real symmetric B.
+For µ≤λ_min put M=B−µI. If h belongs to ran M, then on the sphere
+  κ+h^Tν+ν^TBν
+   = κ+µ−h^T M^†h/4+(ν+M^†h/2)^T M(ν+M^†h/2).              (6)
+If h has any component in the lowest eigenspace or
+||M^†h/2||>1 at µ=λ_min with h in the range, choose the unique
+µ<λ_min satisfying
+  ||(B−µI)^(-1)h/2||=1.
+The norm increases from zero to infinity or the displayed threshold
+as µ increases to λ_min. The regular optimizer is
+ν=−(B−µI)^(-1)h/2. Otherwise µ=λ_min is allowed and all global
+optimizers are −M^†h/2+z with z∈ker M and squared norm
+||z||²=1−||M^†h/2||². Both descriptions follow by attainment
+in (6), which proves global optimality and exhausts minimizers.
+For distinct eigenvalues λ_l and their spectral projections P_l,
+regular µ is the root selected on (−∞,λ_min) of
+  sum_l ||P_l h||² ∏_(k≠l)(λ_k−µ)²
+    = 4 ∏_k (λ_k−µ)².                                      (7)
+This is at most degree six. Clearing denominators is legitimate
+only off the poles. The singular alternative covers h=0,
+scalar B and eigenvalues with multiplicity.
+
+For any real level η, positivity F≥η all along the full orbit
+is equivalent to existence of a real µ with
+  [[B−µ I, h/2],[h^T/2, κ+µ−η]] PSD.                        (8)
+For sufficiency test the block on (ν,1) for unit ν. Necessity
+uses the optimizing µ above. Equation (6) and Schur completion
+with h in the range give (8) exactly when the minimum is ≥η.
+The dimension of this certificate is four, independent of n,
+and strict positivity is allowed by taking η>0.
+
+4. Exact occupation slabs and every singular stationary point
+
+Impose an arbitrary closed physical occupation slab a≤x_i≤b.
+If m=0, occupation is the constant 1/2, so the full sphere
+test applies if admitted. Otherwise intersect the slab with
+[(1−||m||)/2,(1+||m||)/2]. For each endpoint x of that intersection,
+set z=(2x−1)/||m||, u=m/||m||, and choose an isometry W_0 from
+R² onto u^⊥. If |z|=1 the entire slice is the point z u.
+Otherwise parameterize every point by
+  ν=z u+sqrt(1−z²) W_0 v,  ||v||=1.
+On the slice use the new circle quadratic
+  B_z=(1−z²) W_0^T B W_0,
+  h_z=sqrt(1−z²) W_0^T(h+2z B u),
+  κ_z=κ+z h^T u+z² u^T B u.
+Equations (6)–(8) in dimension two give its exact min, quartic
+and three-by-three certificate, including repeated or singular
+data. The exact result includes every phase at the prescribed
+occupation.
+
+If the slab has positive length a minimum with strict occupation
+inequalities is a stationary point of the full quadratic on the
+sphere. Such points have (B−µI)ν=−h/2 for some real µ. Off the
+poles enumerate all real roots of (7) with their literal normalized
+solutions and retain the admitted occupations. At a pole µ=λ_l,
+a solution exists only if h⊥ker(B−µI) and
+n_0=−(B−µI)^†h/2 has ||n_0||≤1. All associated points have the
+form n_0+z_0 with z_0 in the kernel and ||z_0||²=1−||n_0||²,
+and give the same value by (6), even if M is indefinite.
+To test their intersection with the slab, project m on the
+kernel. If the free norm or projection vanishes, m·ν is constant.
+For a one-dimensional kernel the allowed values are the two
+endpoints m·n_0±||z_0||||P_l m||. For dimension at least two
+the entire closed interval between them occurs. Retain the
+common stationary value if and only if a point is admitted.
+Clamping, point slabs and empty intersections are explicit.
+Compactness and first-order stationarity now prove that the
+least retained value, including the slice endpoints, is the
+exact constrained physical minimum. This eliminates the
+phase variable without a grid even with joint rank drops,
+spectral multiplicities and singular stationary families.
+
+5. The complex Gram term is required at the physical Gibbs state
+
+Take the transported two-mode CAR representation at cubic s=3,
+with cold root odds t>1 and any finite warm odds. Use the
+Gibbs density R=D and i=c. The nonlinear traces factor across
+the warm mode because the warm parity commutes with its Gibbs
+density and squares to identity. If a=1/(1+t³), then
+  H_c(Z tensor e,Z tensor e)=2 c_c a t³,
+  H_c(Z tensor e^*,Z tensor e^*)=c_c a (t⁴+t²),
+and their mixed term is zero by the diagonal form. Since
+σ_2=−i(e−e^*), this gives
+  (I_c)_12=−c_c a t²(t−1)²<0.
+The physical deficit at the unrotated Gibbs density is exactly
+zero by (2), since both physical directed cells are at their
+reference detailed-balance ratios and the entropy is zero.
+If one replaces H_c by just its real Gram part in the trace
+reconstruction (4), keeping the genuine occupations, entropy
+and other coefficients, the displayed direction has deficit
+(I_c)_12/2<0. This analytic witness uses the actual literal
+parity jump, and shows the cost of omitting the imaginary
+term even in a faithful equal-cap or unequal-cap problem.
+
+The original (3.54) is homogeneous, so every minimum or certified
+level just given is multiplied by T for the original input. Results
+apply to every finite matrix density on the declared one-site orbit.
+The unrestricted optimization over different normalized densities
+and Wu's general time-contraction conjecture remain open.
