@@ -1,0 +1,36 @@
+**Theorem 389.1 (faithful version at the same collective scale).** Keep $\sigma,\sigma'$ fixed and put $\varepsilon=x^6$ and
+
+$$
+\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\sigma,\qquad
+P_\varepsilon=(1-\varepsilon)P+\varepsilon Q.
+\tag{389.1}
+$$
+
+The input and encoded source and both retained marginals are faithful. Using their actual likelihood and benchmarks gives
+
+$$
+\begin{aligned}
+L_\varepsilon&=(1-\varepsilon)E/q+\varepsilon I,\\
+Y_{i,\varepsilon}&=(1-\varepsilon)Y_i+\varepsilon\sigma'\quad(i=0,1),\\
+\Gamma_\varepsilon&=(1-\varepsilon)^2\Gamma.
+\end{aligned}
+\tag{389.2}
+$$
+
+The coefficients in (384.1), (385.1), the lower bound $d_{\rm B}^2\ge\ell_x(1+o(1))$, the common limit and risk gap in §§386–387, and both directional conclusions (388.3), (388.5) remain valid. In particular entropy still genuinely decreases and the same encoded source is used in both faithful experiments. The likelihood floor is positive at each $x$ and tends to zero; no uniform positive likelihood floor is asserted.
+
+Proof. The low eigenvalue computation for $A_s$ gives $\lambda_{\min}(\sigma)\ge c_0x^2$ for all small $x$, and $\det C$ and $\operatorname{Tr}C$ give the same type of bound for $\sigma'$. Also $Q$ has a uniform floor. Thus $\rho_\varepsilon\ge\varepsilon\sigma>0$, and its encoded and retained versions are positive definite. Every log-reference norm needed for the input and encoded relative entropies is $O(1+|\log x|)$. Mixing changes a state by at most $\varepsilon$ in half trace norm. In the fixed dimensions, entropy continuity bounds the entropy change by $O(\varepsilon|\log\varepsilon|)$, and the reference logarithm term changes by $O(\varepsilon(1+|\log x|))$. All three relative entropies in (384.1) therefore change by $o(x^2)$.
+
+Linearity in the source marginal gives the first two identities of (389.2), including the original unencoded benchmark before applying $\Phi$. The benchmark difference is multiplied by $1-\varepsilon$ and is traceless. Pairing it with $L_\varepsilon$ gives the exact third identity.
+
+For the support-complement measurement $U_x$ of §385, set $z_x=\operatorname{Tr}(\sigma'U_x)\in[0,1]$. The two faithful probabilities are
+
+$$
+u_0=(1-\varepsilon)\ell_x+\varepsilon z_x,\qquad
+u_1=\varepsilon z_x.
+$$
+
+Measurement monotonicity bounds their quantum Bures square below by the classical Bures square, which is at least $(\sqrt{u_0}-\sqrt{u_1})^2=\ell_x(1+o(1))$, since $\ell_x$ is of order $x^2$ and $\varepsilon=x^6$. This also preserves the family-specific obstruction in §385.
+
+Each encoded source or benchmark differs from its unsmoothed counterpart by at most $\varepsilon$ in half trace distance; every tensor power differs by at most $N\varepsilon$. Hence the same finite POVMs and the Helstrom continuity bound preserve the limiting risks and the product support-test separation. Along bounded $N\Delta_\varepsilon$, (384.1) implies $Nx^2=O(1)$ and $N\varepsilon\to0$. The common limit maps of §386 retain vanishing error by contraction. For (388.6), contraction and the triangle inequality change either one-copy simulation error by at most $2\varepsilon$, so its tensor error still tends to zero. The reverse risk lower bound (388.4) applies to the faithful states directly and has the same strict limit. Thus the simultaneous source smoothing preserves both directions of the simulation comparison, rather than only the benchmark distance. $\square$
+

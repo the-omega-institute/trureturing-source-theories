@@ -397,3 +397,467 @@ The first unsettled quantifiers remain explicit: the upper coefficient is for th
 Original source files retain their bytes, source attribution and provenance in the archive. Repository-derived editorial contributions follow the repository Apache-2.0 license. No external primary-source text is reprinted.
 
 ## 追加锚（本行以下为增补区）
+
+## 382. Appendix · Noncommuting rare blocks on the same encoded source
+
+This appendix is based on Theory read pin `c4f6c2355ebb5f66f9ed151aed021166590292af` and main read pin `353f0b8810cd409e0ae9adc1f842428989f5095b`. It appends §§382–390 without changing §§371–381. The first volume already proves the sharp generic power $d_{\rm B}^2\le\sqrt\Gamma$ and an order-attaining coherent family in Proposition 11.6. Its Theorem 12.1 already proves an entropy-exact, classical Poisson separation for testing the same encoded source. Those conclusions are antecedents, not new claims here. [First-volume §§11–12 at the Theory pin](https://github.com/the-omega-institute/trureturing-source-theories/blob/c4f6c2355ebb5f66f9ed151aed021166590292af/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#11-ordinary-petz-benchmark-drift-under-environment-erasure)
+
+The focus here is a different, fixed environment compression from dimension four to two. Its actual entropy loss strictly decreases, its rare conditional benchmark states do not commute, and its two binary experiments have a strict collective risk comparison at every positive finite loss scale and every interior prior. A common physical channel simulates the transported experiment from the recomputed experiment with vanishing error; the reverse state-simulation error stays positive. Both experiments use precisely the same encoded source.
+
+Use environment-first tensor order $K\otimes F\otimes R$, with each factor a qubit. The retained system is $R$, the environment is $K\otimes F$, and the encoder is
+
+$$
+\Phi=\operatorname{Tr}_K\otimes\mathrm{id}_{F\otimes R}.
+$$
+
+The retained readout is the CPTP partial trace: $\mathcal N=\operatorname{Tr}_{K\otimes F}$ before encoding and $\mathcal N'=\operatorname{Tr}_F$ after it, with $\mathcal N'\Phi=\mathcal N$. Thus the actual source and reference marginals $P,Q$ are identical before and after encoding. Both encoded benchmark comparisons use the identical readout $\mathcal N'$ on $F\otimes R$ and the identical source $\rho'=\Phi\rho$. No alternative marginal, source or readout is substituted.
+
+All logarithms are natural, $D(A\Vert B)=\operatorname{Tr}A(\log A-\log B)$ on compatible supports, and $\|\cdot\|_1$ is unhalved. In this appendix state-simulation errors use the half trace distance $d_1(A,B)=\|A-B\|_1/2$; this convention is specified independently of the unhalved deficiencies in first-volume §10. Root fidelity is $f(A,B)=\|\sqrt A\sqrt B\|_1$ and $d_{\rm B}^2=2(1-f)$. Write
+
+$$
+\begin{aligned}
+P&=\mathcal N\rho,&Q&=\mathcal N\sigma,&L&=Q^{-1/2}PQ^{-1/2},\\
+Y&=\sqrt\sigma(I_{K\otimes F}\otimes L)\sqrt\sigma,
+&Y_0&=\Phi Y,&Y_1&=\sqrt{\sigma'}(I_F\otimes L)\sqrt{\sigma'},\\
+\sigma'&=\Phi\sigma,&\rho'&=\Phi\rho,\\
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),
+&\Delta_T&=D(\rho'\Vert\sigma')-D(P\Vert Q),\\
+\Gamma&=\operatorname{Tr}[(I_F\otimes L)(Y_1-Y_0)].
+\end{aligned}
+\tag{382.1}
+$$
+
+The last expression is exactly the Pauli Gram defect in first-volume (11.1), with its ordinary trace normalization. The source below initially has rank one in each $K$ block and pure retained marginal; §389 gives a faithful source version. The joint reference is already faithful.
+
+## 383. Exact physical matrices and both actual benchmarks
+
+Let $0<x<1/2$, let $K$ have orthonormal labels $s=+1,-1$, and let $f_0,f_1$ and $e_0,e_1$ be the bases of $F$ and $R$. Within each $K$ block use the order
+
+$$
+h=f_0\otimes e_0,\quad h_1=f_0\otimes e_1,\quad
+l=f_1\otimes e_0,\quad l_1=f_1\otimes e_1.
+$$
+
+Set $E=e_0e_0^*$, $\Pi=I_F\otimes E$, $Z=hl^*+lh^*$, and define
+
+$$
+\begin{aligned}
+B&=\begin{pmatrix}x&x\\x&1\end{pmatrix},&
+D&=I_2\oplus B,&
+A_s&=D+sxZ
+=\begin{pmatrix}1&0&sx&0\\0&1&0&0\\sx&0&x&x\\0&0&x&1\end{pmatrix},\\
+M&=3+5x^2,&
+\sigma&=\frac{A_+^2\oplus A_-^2}{2M}.
+\end{aligned}
+\tag{383.1}
+$$
+
+**Lemma 383.1 (faithful reference and actual source).** The matrices in (383.1) give a faithful normalized reference. Its encoded reference and retained marginal are
+
+$$
+\begin{aligned}
+\sigma'&=\frac{H\oplus C}{M},&
+H&=\begin{pmatrix}1+x^2&0\\0&1\end{pmatrix},&
+C&=\begin{pmatrix}3x^2&x+x^2\\x+x^2&1+x^2\end{pmatrix},\\
+Q&=\frac{\widetilde Q}{M},&
+\widetilde Q&=\begin{pmatrix}1+4x^2&x+x^2\\x+x^2&2+x^2\end{pmatrix},&
+q&=\langle e_0,Qe_0\rangle=\frac{1+4x^2}{M}.
+\end{aligned}
+\tag{383.2}
+$$
+
+The vectors and density
+
+$$
+p=\frac{Q^{1/2}e_0}{\sqrt q},\qquad P=pp^*,\qquad
+w_s=\frac{(f_0+sx f_1)\otimes p}{\sqrt{1+x^2}},\qquad
+\rho=\frac{w_+w_+^*\oplus w_-w_-^*}{2}
+\tag{383.3}
+$$
+
+have actual marginal $\mathcal N\rho=P$, actual likelihood $L=E/q$, and encoded source
+
+$$
+\rho'=r_H P\oplus r_C P,\qquad
+r_H=\frac1{1+x^2},\quad r_C=\frac{x^2}{1+x^2}.
+\tag{383.4}
+$$
+
+In particular $Q\to\operatorname{diag}(1/3,2/3)$, so the retained reference has a uniform positive floor for all sufficiently small $x$.
+
+Proof. With the $I_2$ pivot the Schur complement of $A_s$ is $\left(\begin{smallmatrix}x-x^2&x\\x&1\end{smallmatrix}\right)$, whose determinant is $x-2x^2>0$. Thus $A_s>0$, and direct multiplication gives $\operatorname{Tr}A_s^2=3+5x^2=M$. Summing the two signs cancels the off-diagonal $F$ blocks of $A_s^2$ and gives $H,C$ in (383.2). Tracing $F$ gives $Q=(H+C)/M$. The vector $p$ is unit because $\|Q^{1/2}e_0\|^2=q$, and $Q^{-1/2}P Q^{-1/2}=E/q$. Each $w_s$ is unit with retained marginal $P$. The $F$ cross terms cancel in the average over $s$, yielding (383.4). All supports are compatible because $\sigma>0$. $\square$
+
+**Proposition 383.2 (exact transported and recomputed densities).** Put $a=(x,x)^{\mathsf T}$ and
+
+$$
+\begin{aligned}
+d&=\sqrt{\det C}=x\sqrt{2-2x+2x^2},\\
+v&=C^{1/2}e_0
+=\frac{(3x^2+d,\ x+x^2)^{\mathsf T}}{\sqrt{1+4x^2+2d}}.
+\end{aligned}
+\tag{383.5}
+$$
+
+The original benchmark has $K$ blocks $A_s\Pi A_s/(2Mq)$, and on the common encoded carrier
+
+$$
+Y_0=\frac{(1+x^2)E\ \oplus\ (aa^*+x^2E)}{Mq},\qquad
+Y_1=\frac{(1+x^2)E\ \oplus\ vv^*}{Mq}.
+\tag{383.6}
+$$
+
+Both have trace one. Their common rare-sector probability is $b_x=3x^2/(1+4x^2)$, whereas the source rare-sector probability is $s_x=x^2/(1+x^2)$.
+
+Proof. Positivity of $A_s$ gives $\sqrt\sigma=(A_+\oplus A_-)/\sqrt{2M}$. The two columns selected by $\Pi$ are $A_sh=h+sx l$ and $A_sl=sx h+x l+x l_1$. Their outer products, averaged over $s$, give the first formula of (383.6). For a positive two-by-two matrix, Cayley–Hamilton gives $C^{1/2}=(C+dI)/\sqrt{\operatorname{Tr}C+2d}$. This proves (383.5), and the root of $H$ gives the identical high block in $Y_1$. Also $\|v\|^2=C_{00}=3x^2$, so the two traces are $(1+4x^2)/(Mq)=1$. The probabilities follow by tracing the blocks. $\square$
+
+## 384. True entropy coefficients and a strictly smaller loss
+
+**Theorem 384.1 (actual physical entropy asymptotics).** For the single fixed encoder and actual states of §383, as $x\downarrow0$,
+
+$$
+\begin{aligned}
+D(P\Vert Q)&=\log M-(3+2\log2)x^2+o(x^2),\\
+D(\rho\Vert\sigma)&=\log M-2x^2+o(x^2),\\
+D(\rho'\Vert\sigma')&=\log M-(2+\log2)x^2+o(x^2),\\
+\Delta&=(1+2\log2)x^2+o(x^2),\\
+\Delta_T&=(1+\log2)x^2+o(x^2),\\
+\Delta-\Delta_T&=(\log2)x^2+o(x^2).
+\end{aligned}
+\tag{384.1}
+$$
+
+Consequently $0<\Delta_T<\Delta$ for all sufficiently small positive $x$, and the fraction of the original loss removed tends to $\log2/(1+2\log2)>0$.
+
+Proof. Write $\kappa=\sqrt2-1$. The positive-root formula applied to $\widetilde Q$ gives $p_1=\kappa x+O(x^2)$ and $p_0>0$. Its lower eigenvalue is $1+3x^2+O(x^3)$, with unit eigenvector $e_0-xe_1+O(x^2)$; its upper eigenvalue tends to two. The weight of $p$ in the upper eigenspace is $(1+\kappa)^2x^2+O(x^3)=2x^2+O(x^3)$. Spectral calculus therefore gives
+
+$$
+\langle p,\log\widetilde Q\,p\rangle
+=(3+2\log2)x^2+o(x^2).
+$$
+
+Since $P$ is pure and $Q=\widetilde Q/M$, this proves the first line.
+
+To calculate the joint entropy, reorder each $A_s$ as the high span $(h,h_1,l_1)$ followed by $l$. Its matrix is
+
+$$
+\begin{pmatrix}I_3&xv_s\\xv_s^*&x\end{pmatrix},\qquad
+v_s=(s,0,1)^{\mathsf T}.
+$$
+
+The isolated low eigenvalue $\alpha_s$ satisfies $\alpha_s=x-2x^2/(1-\alpha_s)=x-2x^2+O(x^3)$, and its unit eigenvector is $l-x(sh+l_1)+O(x^2)$. Its overlap with $w_s$ is $O(x^2)$: the $sx$ coefficient of $l$ in $w_s$ cancels the $-sx$ high component of this eigenvector. Thus its contribution to $\langle w_s,\log A_s\,w_s\rangle$ is $O(x^4|\log x|)=o(x^2)$. On the two-plane generated by $v_s$ and $l$, the other eigenvalue is $1+2x^2+O(x^3)$; its eigenvector tends to $(sh+l_1)/\sqrt2$ and has source weight tending to $1/2$. On the remaining high directions $A_s$ is the identity. Hence
+
+$$
+\langle w_s,\log A_s\,w_s\rangle=x^2+o(x^2),\qquad
+D(\rho\Vert\sigma)=\log M-\sum_s\langle w_s,\log A_s\,w_s\rangle.
+$$
+
+The factors $1/2$ in the two source and reference blocks cancel in the logarithms, giving the second line of (384.1).
+
+For the encoded entropy use its exact block expression
+
+$$
+D(\rho'\Vert\sigma')
+=\log M+r_H\log r_H+r_C\log r_C
+-r_H\langle p,\log H\,p\rangle-r_C\langle p,\log C\,p\rangle.
+\tag{384.2}
+$$
+
+Here $r_H\log r_H=-x^2+o(x^2)$ and $r_H\langle p,\log H\,p\rangle=x^2+o(x^2)$. The smaller eigenvalue of $C$ is $2x^2(1+O(x))$, by its determinant and its upper eigenvalue tending to one. Its small eigenvector is $e_0+O(x)$, so $p$ has only $O(x^2)$ weight on the upper eigenspace. It follows that $\langle p,\log C\,p\rangle=\log(2x^2)+o(1)$. Finally $r_C\log r_C=x^2\log(x^2)+o(x^2)$. Substitution into (384.2) cancels $x^2\log(x^2)$ and leaves the coefficient $-(2+\log2)$. Subtracting the same actual marginal entropy proves all remaining lines. This is a calculation of the physical entropies, not an entropy proxy. $\square$
+
+## 385. Gram defect, support leakage and the scope of the power obstruction
+
+**Proposition 385.1 (family-specific scales).** With $v=(v_0,v_1)^{\mathsf T}$ as in (383.5),
+
+$$
+\begin{aligned}
+\Gamma
+&=\frac{v_0^2-2x^2}{Mq^2}
+=\frac{x^2[3x^2+2x(\sqrt{2-2x+2x^2}-1)]}
+{(1+4x^2+2d)Mq^2}\\
+&=6(\sqrt2-1)x^3+O(x^4).
+\end{aligned}
+\tag{385.1}
+$$
+
+Let $u=(-v_1,v_0)^{\mathsf T}/\|v\|$ in the $f_1$ sector and let $U_x$ be its projector extended by zero on $f_0$. Its probabilities are zero under $Y_1$ and
+
+$$
+\ell_x=\operatorname{Tr}(Y_0U_x)
+=\frac{|\langle u,a\rangle|^2+x^2|\langle u,e_0\rangle|^2}{Mq}
+=\frac{4-2\sqrt2}{3}x^2+O(x^3)
+\tag{385.2}
+$$
+
+under $Y_0$. This is its full leakage outside $\operatorname{supp}Y_1$. In particular $d_{\rm B}^2(Y_0,Y_1)\ge\ell_x$. For every $\alpha>2/3$, no finite constant bounds $d_{\rm B}^2/\Gamma^\alpha$ along this family. This is a family-specific obstruction; the stronger sharp generic exponent $1/2$ is already first-volume Proposition 11.6.
+
+Proof. Only the low block contributes to the trace pairing with $E/q$, giving the first expression in (385.1). Substituting (383.5) and $d^2=2x^2-2x^3+2x^4$ gives the second. Since $Mq^2\to1/3$, its cubic coefficient is $6(\sqrt2-1)$. Also $v/x\to(\sqrt2,1)^{\mathsf T}$ and $Mq\to1$, which gives the coefficient $[(\sqrt2-1)^2+1]/3$ in (385.2). The other missing support vector, $f_0\otimes e_1$, has zero mass under both benchmarks. Measuring the support and its complement bounds quantum root fidelity above by $\sqrt{1-\ell_x}$, by monotonicity under a measurement. Hence $d_{\rm B}^2\ge2(1-\sqrt{1-\ell_x})\ge\ell_x$. The ratio in question diverges like a positive constant times $x^{2-3\alpha}$. $\square$
+
+For any sequence with $N\Delta\to\lambda\in(0,\infty)$, put $c=\lambda/(1+2\log2)$, so $Nx^2\to c$. The product support test is a physical POVM and gives
+
+$$
+\begin{aligned}
+d_1(Y_0^{\otimes N},Y_1^{\otimes N})
+&\ge1-(1-\ell_x)^N
+\longrightarrow1-\exp\left[-\frac{4-2\sqrt2}{3}c\right]>0,\\
+N\Gamma&\longrightarrow0.
+\end{aligned}
+\tag{385.3}
+$$
+
+The arrow in the first line applies to the displayed lower bound; no equality for the optimal benchmark distance is asserted. The collective tests against the source require the quantum conditional experiment below.
+
+## 386. The noncommuting marked-Poisson experiment and its exact risk limit
+
+The high conditional source is $P$, and the high conditional benchmark is $E$. The rare conditional source is also $P$, whereas the rare conditional benchmarks are
+
+$$
+T_0(x)=\frac{aa^*+x^2E}{3x^2}
+=T_0=\frac13\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+T_1(x)=\frac{vv^*}{3x^2}\longrightarrow T_1=\phi\phi^*,\quad
+\phi=\frac{(\sqrt2,1)^{\mathsf T}}{\sqrt3}.
+\tag{386.1}
+$$
+
+These limiting rare states are genuinely noncommuting:
+
+$$
+[T_0,T_1]=\frac{\sqrt2-1}{9}\begin{pmatrix}0&1\\-1&0\end{pmatrix}\ne0.
+\tag{386.2}
+$$
+
+**Theorem 386.1 (common quantum limit and all-prior Helstrom limit).** Let $x\downarrow0$ and integers $N=N(x)$ satisfy $Nx^2\to c\in(0,\infty)$. Define
+
+$$
+\begin{aligned}
+g&=e^{-\kappa^2c/2},&a_g&=g e_0+\sqrt{1-g^2}e_1,& A_g&=a_ga_g^*,\\
+p_j&=e^{-c}c^j/j!,&q_j&=e^{-3c}(3c)^j/j!,&\kappa&=\sqrt2-1.
+\end{aligned}
+\tag{386.3}
+$$
+
+On the direct-sum carrier $\mathcal H_\infty=\bigoplus_{j\ge0}(\mathbb C^2\otimes(\mathbb C^2)^{\otimes j})$, the limiting states are
+
+$$
+\mathcal R_c=\bigoplus_{j\ge0}p_j A_g\otimes E^{\otimes j},\qquad
+\mathcal Y_{i,c}=\bigoplus_{j\ge0}q_j E\otimes T_i^{\otimes j}\quad(i=0,1).
+\tag{386.4}
+$$
+
+Here the first qubit encodes the two-dimensional span of the high-sector product vectors, and $j$ records the rare count. The finite triple $(\rho'^{\otimes N},Y_0^{\otimes N},Y_1^{\otimes N})$ and (386.4) admit common CPTP simulation maps in both directions whose maximum half-trace error tends to zero. The maps may depend on $N,x,c$, but not on the hypothesis. For prior $\pi\in(0,1)$ on the source, let $r_{i,N}(x,\pi)$ be the optimal binary zero-one error against $Y_i^{\otimes N}$. Then
+
+$$
+\begin{aligned}
+r_{i,N}(x,\pi)&\longrightarrow r_i(c,\pi),\\
+r_i(c,\pi)&=\frac12\left(1-\sum_{j\ge0}
+\left\|\pi p_j A_g\otimes E^{\otimes j}
+-(1-\pi)q_j E\otimes T_i^{\otimes j}\right\|_1\right).
+\end{aligned}
+\tag{386.5}
+$$
+
+Use $E^{\otimes0}=T_i^{\otimes0}=1$. At loss scale $N\Delta\to\lambda>0$, the parameter is exactly $c=\lambda/(1+2\log2)$.
+
+Proof. Reading the $F$-label string preserves every hypothesis because all three states are block diagonal. Its rare count $J$ is binomial with parameters $(N,s_x)$ under the source and $(N,b_x)$ under either benchmark. Conditional on a string with $j$ rare positions, permute the retained factors into high and rare positions. The conditional states are respectively
+
+$$
+P^{\otimes(N-j)}\otimes P^{\otimes j},\qquad
+E^{\otimes(N-j)}\otimes T_i(x)^{\otimes j}.
+\tag{386.6}
+$$
+
+The conditional distribution of strings given $j$ is uniform under all hypotheses. The inner product of the high pure vectors is $g_{N,j}=p_0^{N-j}$, taken nonnegative. A single isometry on their span sends them to $a_{N,j}=g_{N,j}e_0+\sqrt{1-g_{N,j}^2}e_1$ and $e_0$. It preserves all their trace norms. At $j=N$ the high factor is the scalar one and both images are $e_0$; a channel with a fixed state on the unused complement supplies the same construction on the full carrier.
+
+Consequently the exact finite contrast sum is (386.5) with $p_j,q_j,a_g,E^{\otimes j},T_i$ replaced by the two binomial masses, $a_{N,j},P^{\otimes j},T_i(x)$, and with $0\le j\le N$. The Helstrom projector of each signed block, pulled back through the common ordering and isometry, is a physical optimal finite-copy POVM. Thus this reduction does not restrict the quantum tests to classical rare outcomes.
+
+For each fixed $j$, the binomial masses converge to $p_j,q_j$: $Ns_x\to c$ and $Nb_x\to3c$, and the fixed-count binomial formula tends to its Poisson value. Since $p_1=\kappa x+O(x^2)$, normalization gives $p_0^2=1-\kappa^2x^2+O(x^3)$ and $g_{N,j}\to g$. Also $P\to E$ and (386.1) holds in trace norm. Every fixed block therefore converges in trace norm. For either binomial law the mean stays bounded, so its tail above $m$ is at most its mean divided by $m+1$, uniformly along the sequence. The same bound applies to the Poisson tails. A contrast tail is bounded by $\pi\Pr_{\rho'}(J>m)+(1-\pi)\Pr_Y(J>m)$. Finite-block convergence followed by $m\to\infty$ proves convergence of the full sum.
+
+For completeness this also proves the common simulation assertion, rather than only risk convergence. The finite count-and-span reduction just described maps all three states exactly to their finite canonical direct-sum states. Conversely, condition on $j$, undo the span isometry on its range, draw a uniformly random label string of that count, and undo the ordering. Extend the inverse by an arbitrary fixed density on unused complements and on $j>N$. This is one channel for all three hypotheses and is exact on all finite canonical states. Both forward and reverse are CPTP, since they are compositions of projective label measurements, isometries with trace-preserving complement extensions, random state-independent permutations, and classical preparation. Finite-block convergence and the tail bound show that the finite canonical states approach (386.4) in trace norm. Contractivity then bounds the reverse simulation error by the same differences. This establishes the two directions on the countable direct sum. $\square$
+
+## 387. Strict comparison at every positive scale and every interior prior
+
+**Theorem 387.1 (strict noncommuting testing gap).** For every $c>0$ and $0<\pi<1$,
+
+$$
+r_0(c,\pi)>r_1(c,\pi).
+\tag{387.1}
+$$
+
+An explicit finite-matrix lower bound for this difference is as follows. Put $A=\pi ce^{-c}$, $B=(1-\pi)3ce^{-3c}$, $h=\sqrt{1-g^2}$ and
+
+$$
+\begin{aligned}
+M_{c,\pi}&=\begin{pmatrix}
+Ag^2-2B/3&-B/3&Agh\\
+-B/3&-B/3&0\\
+Agh&0&Ah^2
+\end{pmatrix},\\
+G(c,\pi)&=\frac12\left(\sqrt{(A+B)^2-\frac83ABg^2}-\|M_{c,\pi}\|_1\right)>0.
+\end{aligned}
+\tag{387.2}
+$$
+
+Then $r_0(c,\pi)-r_1(c,\pi)\ge G(c,\pi)$. Positivity is pointwise on the stated domain; no bound uniform as $c$ or $\pi$ approaches an endpoint is asserted. At equal priors the additional small-scale expansion is
+
+$$
+r_0(c,1/2)-r_1(c,1/2)
+=\frac{\sqrt2-1}{2}c+o(c)\qquad(c\downarrow0).
+\tag{387.3}
+$$
+
+Proof. The retained phase-damping channel
+
+$$
+\mathcal D(W)=tW+(1-t)Z_RWZ_R,\qquad
+t=\frac{1+1/\sqrt2}{2},\quad Z_R=\operatorname{diag}(1,-1)
+\tag{387.4}
+$$
+
+is CPTP, fixes $E$, and satisfies $\mathcal D(T_1)=T_0$. It multiplies off-diagonal entries by $1/\sqrt2$. On count $j$, apply the identity on the high-span qubit and $\mathcal D^{\otimes j}$ on the rare qubits. This is a common channel taking $(\mathcal R_c,\mathcal Y_{1,c})$ exactly to $(\mathcal R_c,\mathcal Y_{0,c})$. Trace-norm contraction orders each summand in (386.5).
+
+Strictness already occurs in the $j=1$ summand. Before damping it is the Hermitian matrix
+
+$$
+X=Aaa^*-Bbb^*,\qquad a=a_g\otimes e_0,\quad b=e_0\otimes\phi.
+\tag{387.5}
+$$
+
+Here $A,B>0$ and $0<\langle a,b\rangle=g\sqrt{2/3}<1$. The two eigenvalues on their span have opposite signs because their product is $-AB(1-2g^2/3)<0$. Let their orthogonal unit eigenvectors be $w_+,w_-$, and write $w_\pm=\alpha_\pm a+\beta_\pm b$. Both $\beta_\pm$ are nonzero: otherwise $a$ would be an eigenvector, contradicting $B\langle b,a\rangle\ne0$ and independence of $a,b$.
+
+With $U=I\otimes Z_R$, orthogonality gives
+
+$$
+\langle w_+,Uw_-\rangle
+=-2\langle w_+,(I\otimes e_1e_1^*)w_-\rangle
+=-\frac23\overline{\beta_+}\beta_-\ne0.
+\tag{387.6}
+$$
+
+Indeed the rare $e_1$ projection kills $a$ and has mass $1/3$ under $b$. The image of the positive Jordan part of $X$ under $t\,\mathrm{id}+(1-t)\operatorname{Ad}_U$ has support containing $w_+$; the image of the negative part has support containing $Uw_-$. Both mixture weights are positive, so these supports are nonorthogonal.
+
+For positive matrices $V,W$, equality $\|V-W\|_1=\operatorname{Tr}V+\operatorname{Tr}W$ is equivalent to orthogonal supports. To see necessity, choose a norming Hermitian contraction $H$ for $V-W$. Equality makes both nonnegative quantities $\operatorname{Tr}((I-H)V)$ and $\operatorname{Tr}((I+H)W)$ vanish, placing their supports in the orthogonal $+1$ and $-1$ eigenspaces of $H$. Sufficiency follows by taking the sign on orthogonal supports. Thus damping strictly decreases $\|X\|_1$ here.
+
+Before damping the norm is $\sqrt{(A+B)^2-8ABg^2/3}$, by the trace and determinant of the pure contrast. After damping the matrix is $M_{c,\pi}\oplus0$ in the order $(e_0e_0,e_0e_1,e_1e_0,e_1e_1)$. This proves the strict inequality in (387.2). The full risk difference is one half the sum of the nonnegative contrast decreases, so it is at least $G(c,\pi)>0$.
+
+For (387.3), the $j=0$ summands are identical. The total $j\ge2$ contribution is $O(c^2)$ by Poisson tails. In the $j=1$ contrast divide by $c/2$ and let $c\downarrow0$. Then $g\to1$, $A/(c/2)\to1$, $B/(c/2)\to3$, and the relevant rare differences are $E-3T_0$ and $E-3T_1$. The first is $-\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$ with trace norm two. The second has trace $-2$ and determinant $-1$, hence trace norm $2\sqrt2$. Multiplying their norm difference by $c/4$ gives (387.3). This local expansion is separate from the all-$c$, all-interior-prior proof. $\square$
+
+## 388. Explicit directional state-simulation gap on the same finite source
+
+For a binary pair $\mathsf E=(S_0,S_1)$ and target $\mathsf F=(T_0,T_1)$ define the directed state-simulation error
+
+$$
+\delta_{1/2}(\mathsf E\to\mathsf F)
+=\inf_{\Lambda\ {\rm CPTP}}\max_{k=0,1}d_1(\Lambda(S_k),T_k).
+\tag{388.1}
+$$
+
+The infimum is over one channel acting on both hypotheses, allowing all collective quantum channels. Let $\mathsf E_{i,N}=(\rho'^{\otimes N},Y_i^{\otimes N})$.
+
+**Theorem 388.1 (common finite simulator and a positive reverse lower bound).** A one-copy CPTP map $\Lambda_x$ on $F\otimes R$ satisfies
+
+$$
+d_1(\Lambda_x(\rho'),\rho')=O(x^3),\qquad
+d_1(\Lambda_x(Y_1),Y_0)=O(x^3).
+\tag{388.2}
+$$
+
+It can be chosen independently of $x$: pinch the $F$ sectors, act identically on $f_0$, and apply (387.4) on $f_1$. Consequently, whenever $N\Delta$ stays bounded,
+
+$$
+\delta_{1/2}(\mathsf E_{1,N}\to\mathsf E_{0,N})\le O(Nx^3)\longrightarrow0.
+\tag{388.3}
+$$
+
+For every prior $\pi$ one has the finite inequality
+
+$$
+\delta_{1/2}(\mathsf E_{0,N}\to\mathsf E_{1,N})
+\ge r_{0,N}(x,\pi)-r_{1,N}(x,\pi).
+\tag{388.4}
+$$
+
+Thus if $N\Delta\to\lambda\in(0,\infty)$ and $0<\pi<1$, with $c=\lambda/(1+2\log2)$,
+
+$$
+\liminf\delta_{1/2}(\mathsf E_{0,N}\to\mathsf E_{1,N})
+\ge r_0(c,\pi)-r_1(c,\pi)\ge G(c,\pi)>0.
+\tag{388.5}
+$$
+
+Proof. In block notation a channel on the full carrier is explicitly
+
+$$
+\Lambda_x(W)
+=|f_0\rangle\langle f_0|\otimes W_{00}
++|f_1\rangle\langle f_1|\otimes\mathcal D(W_{11}),\qquad
+W_{jj}=(\langle f_j|\otimes I)W(|f_j\rangle\otimes I).
+\tag{388.6}
+$$
+
+The high block of $\rho'$ is fixed. In the rare block, $P$ has off-diagonal entry $p_0\overline{p_1}=O(x)$, so $\|\mathcal D(P)-P\|_1=O(x)$; its probability is $s_x=O(x^2)$. For the benchmarks the high blocks are exactly identical, their rare probabilities are the same $b_x=O(x^2)$, and $T_1(x)=T_1+O(x)$ in trace norm by (383.5). Since $\mathcal D(T_1)=T_0=T_0(x)$, the rare conditional error is $O(x)$. This proves (388.2). Tensor telescoping gives $d_1(A^{\otimes N},B^{\otimes N})\le N d_1(A,B)$, so $\Lambda_x^{\otimes N}$ proves (388.3). The constants concern this fixed family, and bounded $N\Delta$ implies bounded $Nx^2$ by (384.1).
+
+For the reverse bound suppose a common simulator has maximum half-trace error $\varepsilon$. Pull an optimal target binary POVM back through its adjoint. For either hypothesis the change in error probability is at most $\varepsilon$, since an effect between zero and the identity distinguishes two states by at most their half trace distance. Weighting by $\pi,1-\pi$ gives $r_{0,N}\le r_{1,N}+\varepsilon$. Taking the infimum proves (388.4). Theorems 386.1 and 387.1 prove (388.5). The simulator (388.6) acts on retained rare qubits as well as the environment; it is an unrestricted state simulator, not an additional environment-only encoder or a claimed retained-marginal-preserving map. The original physical encoder remains exactly $\Phi$. $\square$
+
+## 389. Faithful source smoothing preserves all leading conclusions
+
+**Theorem 389.1 (faithful version at the same collective scale).** Keep $\sigma,\sigma'$ fixed and put $\varepsilon=x^6$ and
+
+$$
+\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\sigma,\qquad
+P_\varepsilon=(1-\varepsilon)P+\varepsilon Q.
+\tag{389.1}
+$$
+
+The input and encoded source and both retained marginals are faithful. Using their actual likelihood and benchmarks gives
+
+$$
+\begin{aligned}
+L_\varepsilon&=(1-\varepsilon)E/q+\varepsilon I,\\
+Y_{i,\varepsilon}&=(1-\varepsilon)Y_i+\varepsilon\sigma'\quad(i=0,1),\\
+\Gamma_\varepsilon&=(1-\varepsilon)^2\Gamma.
+\end{aligned}
+\tag{389.2}
+$$
+
+The coefficients in (384.1), (385.1), the lower bound $d_{\rm B}^2\ge\ell_x(1+o(1))$, the common limit and risk gap in §§386–387, and both directional conclusions (388.3), (388.5) remain valid. In particular entropy still genuinely decreases and the same encoded source is used in both faithful experiments. The likelihood floor is positive at each $x$ and tends to zero; no uniform positive likelihood floor is asserted.
+
+Proof. The low eigenvalue computation for $A_s$ gives $\lambda_{\min}(\sigma)\ge c_0x^2$ for all small $x$, and $\det C$ and $\operatorname{Tr}C$ give the same type of bound for $\sigma'$. Also $Q$ has a uniform floor. Thus $\rho_\varepsilon\ge\varepsilon\sigma>0$, and its encoded and retained versions are positive definite. Every log-reference norm needed for the input and encoded relative entropies is $O(1+|\log x|)$. Mixing changes a state by at most $\varepsilon$ in half trace norm. In the fixed dimensions, entropy continuity bounds the entropy change by $O(\varepsilon|\log\varepsilon|)$, and the reference logarithm term changes by $O(\varepsilon(1+|\log x|))$. All three relative entropies in (384.1) therefore change by $o(x^2)$.
+
+Linearity in the source marginal gives the first two identities of (389.2), including the original unencoded benchmark before applying $\Phi$. The benchmark difference is multiplied by $1-\varepsilon$ and is traceless. Pairing it with $L_\varepsilon$ gives the exact third identity.
+
+For the support-complement measurement $U_x$ of §385, set $z_x=\operatorname{Tr}(\sigma'U_x)\in[0,1]$. The two faithful probabilities are
+
+$$
+u_0=(1-\varepsilon)\ell_x+\varepsilon z_x,\qquad
+u_1=\varepsilon z_x.
+$$
+
+Measurement monotonicity bounds their quantum Bures square below by the classical Bures square, which is at least $(\sqrt{u_0}-\sqrt{u_1})^2=\ell_x(1+o(1))$, since $\ell_x$ is of order $x^2$ and $\varepsilon=x^6$. This also preserves the family-specific obstruction in §385.
+
+Each encoded source or benchmark differs from its unsmoothed counterpart by at most $\varepsilon$ in half trace distance; every tensor power differs by at most $N\varepsilon$. Hence the same finite POVMs and the Helstrom continuity bound preserve the limiting risks and the product support-test separation. Along bounded $N\Delta_\varepsilon$, (384.1) implies $Nx^2=O(1)$ and $N\varepsilon\to0$. The common limit maps of §386 retain vanishing error by contraction. For (388.6), contraction and the triangle inequality change either one-copy simulation error by at most $2\varepsilon$, so its tensor error still tends to zero. The reverse risk lower bound (388.4) applies to the faithful states directly and has the same strict limit. Thus the simultaneous source smoothing preserves both directions of the simulation comparison, rather than only the benchmark distance. $\square$
+
+## 390. Precise scope, source pins and verification status
+
+The input score is below six. Indeed, within each $K$ block, the leading source column is $h+\kappa xh_1+sx l+O(x^2)$ and the leading benchmark column is $h+sx l$; the second benchmark column is $O(x)$. The coefficient difference in their leading outer products is only $O(x^2)$ because $Mq=1+4x^2$ and the source column normalization is $1+x^2$. Thus each weighted $K$ block has residual $\kappa x(hh_1^*+h_1h^*)/2+O(x^2)$ in trace norm. The two blocks give
+
+$$
+\|\rho-Y\|_1=2\kappa x+O(x^2),\qquad
+\frac{\|\rho-Y\|_1^2}{\Delta}
+\longrightarrow\frac{4(\sqrt2-1)^2}{1+2\log2}<6.
+\tag{390.1}
+$$
+
+Faithful smoothing multiplies this residual exactly by $1-\varepsilon$. The construction does not supply a true strict-excess seed, resolve unrestricted $C(2)=6$ in first-volume Open Problem 8.1, or prove the strict-score bounded-output compression target. All three claims remain open. It also does not settle an estimate jointly using $\Gamma$ and the relative physical entropy loss: here $(\Delta-\Delta_T)/\Delta\to\log2/(1+2\log2)$ rather than zero. The limits and strict comparisons above concern $x\downarrow0$, $N\Delta\to\lambda\in(0,\infty)$ and fixed $\pi\in(0,1)$; no unrestricted finite-$x$ testing order or exact finite-$x$ source-preserving simulator is claimed.
+
+Attribution is `repo-derived`, with no external novelty or literature-priority claim. The physical matrices, entropy and leakage calculation, marked-Poisson risk formula and strict Jordan-support argument are supplied in the research input *A floor-free obstruction to Pauli Gram control of the actual Petz benchmark*, `proof.txt`, and the finite common simulator and reverse lower bound in `deficiency.txt`. The editorial presentation supplies explicit statement boundaries, the finite matrix $G(c,\pi)$, and the common forward/reverse count-and-span realization of the limit. All of these are ordinary finite-dimensional/direct-sum mathematical arguments. The first-volume §§11–12 at the canonical Theory pin are cited for the already established generic $1/2$ power and the entropy-exact classical separation; this family's $2/3$ obstruction is not a new generic sharp power.
+
+The exact persistent research directory is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-coherent-compression-fidelity-20261205/`. The supplied input bytes have SHA-256:
+
+- `proof.txt`: `67df0ea5bbbd7da11660ce7d7181e42d037f0aa5dbfb02d8556f9b247d98b7ae`.
+- `deficiency.txt`: `57dd4c5f9eedce97730fed041fe9447f636976afc0ee7f80babef6ffcc3b3ad1`.
+- `replay-output.txt`: `f9eb9dbae9068abbac986ebb2e7659c555d949bc0a70a1419cd09cda4994b313`.
+
+The repository intake pins are [Theory `c4f6c2355ebb5f66f9ed151aed021166590292af`](https://github.com/the-omega-institute/trureturing-source-theories/tree/c4f6c2355ebb5f66f9ed151aed021166590292af) and [main `353f0b8810cd409e0ae9adc1f842428989f5095b`](https://github.com/the-omega-institute/trureturing/tree/353f0b8810cd409e0ae9adc1f842428989f5095b). The supplied proof identifies Yang, *Quantum data processing equality*, [arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2), as its checked external version; no result of that paper is needed to replace any calculation above. Ordinary recovery follows the Petz convention already specified in first-volume §11; [Petz, *Sufficiency of channels over von Neumann algebras*, QJM 39 (1988), 97–108](https://doi.org/10.1093/qmath/39.1.97). The new assertions are attributed to the supplied research and the stated editorial derivations, not to either external paper.
+
+The supplied decimal replay reports $(\Delta/x^2,\Delta_T/x^2,\Gamma/x^3,\ell_x/x^2)$ tending numerically toward $(2.38629436,1.69314718,2.48528137,0.39052429)$. It also reports limiting risks approximately $(0.38440807,0.37012766)$ and converging finite-copy values. These are numerical illustrations, not interval certificates or proofs of the quantified statements. The analytic derivations in §§383–389 establish those statements. No independent review approval, Lean/kernel verification, frozen coverage or official formal acceptance is claimed by this appendix; parent-owner review and publication remain separate. Original research attribution and the repository source license are preserved; no external manuscript text is reprinted.
+
+## 追加锚（本行以下为增补区）

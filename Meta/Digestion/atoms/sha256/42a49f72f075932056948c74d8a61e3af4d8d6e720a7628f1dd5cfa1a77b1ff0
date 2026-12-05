@@ -1,0 +1,23 @@
+## 383. Exact physical matrices and both actual benchmarks
+
+Let $0<x<1/2$, let $K$ have orthonormal labels $s=+1,-1$, and let $f_0,f_1$ and $e_0,e_1$ be the bases of $F$ and $R$. Within each $K$ block use the order
+
+$$
+h=f_0\otimes e_0,\quad h_1=f_0\otimes e_1,\quad
+l=f_1\otimes e_0,\quad l_1=f_1\otimes e_1.
+$$
+
+Set $E=e_0e_0^*$, $\Pi=I_F\otimes E$, $Z=hl^*+lh^*$, and define
+
+$$
+\begin{aligned}
+B&=\begin{pmatrix}x&x\\x&1\end{pmatrix},&
+D&=I_2\oplus B,&
+A_s&=D+sxZ
+=\begin{pmatrix}1&0&sx&0\\0&1&0&0\\sx&0&x&x\\0&0&x&1\end{pmatrix},\\
+M&=3+5x^2,&
+\sigma&=\frac{A_+^2\oplus A_-^2}{2M}.
+\end{aligned}
+\tag{383.1}
+$$
+
