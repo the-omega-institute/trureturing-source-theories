@@ -1,0 +1,35 @@
+**Corollary 481.3 (coefficient six from decoder data).** Each of the following is sufficient for every source in the same fibre to obey
+
+$$
+D(\rho\Vert\Gamma)\le3\Delta,
+\qquad \|\rho-\Gamma\|_1^2\le6\Delta:
+\tag{481.7}
+$$
+
+$$
+Q_{3/2}\le-\frac32K;
+\tag{481.8}
+$$
+
+$$
+\log\operatorname{Tr}\Gamma e^{-3B/2}\le-\frac32K;
+\tag{481.9}
+$$
+
+$$
+\ell\ge K+\frac{3b^2}{16}.
+\tag{481.10}
+$$
+
+The implications are (481.10) $\Rightarrow$ (481.9) $\Rightarrow$ (481.8). They are sufficient tests, not equivalences or necessary conditions. More precisely, if $\delta=\ell-K-3b^2/16$, then
+
+$$
+D(\rho\Vert\Gamma)\le3\Delta-3\delta,
+\qquad \|\rho-\Gamma\|_1^2\le6\Delta-6\delta.
+\tag{481.11}
+$$
+
+Proof. At $s=3/2$, (481.2) gives $D\le3(\Delta+K)+2Q_{3/2}$, and (481.6) gives $D\le3\Delta-3\delta$. Pinsker proves the trace assertions. If $[X,S]=0$ then $e^{\log S+\log W}=X$, so $K=0$ exactly. No such commutation is required for the corollary. $\square$
+
+In particular, the fibre conclusion includes all coherences and all source ranks compatible with the fixed output. It does require $X$ faithful on $Q$; a singular retained marginal requires a separate logarithmic formulation. Theorem 480.1, Corollary 481.3 and the earlier $H>0$ Sylvester budget certify their respective sufficient sectors, whose union is also a sufficient sector. None establishes that this union contains every physical retained-qubit source/reference pair.
+

@@ -1,0 +1,32 @@
+**Proposition 479.2 (support restriction and the actual decoder).** The restriction $\Phi_{P,Q}:\mathcal B(P)\to\mathcal B(Q)$ is CPTP. In the rest of this append $\Phi$ denotes this restriction and $\Phi^*$ its unital adjoint. Define
+
+$$
+\begin{aligned}
+W&=S^{-1/2}XS^{-1/2},& C&=\Phi^*(W),\\
+\mathcal R_\sigma(Y)&=\sqrt\sigma\,
+\Phi^*(S^{-1/2}YS^{-1/2})\sqrt\sigma,
+&\Gamma&=\mathcal R_\sigma(X)=\sqrt\sigma C\sqrt\sigma,\\
+\Delta&=D(\rho\Vert\sigma)-D(X\Vert S).
+\end{aligned}
+\tag{479.4}
+$$
+
+Then $W,C,\Gamma$ are positive definite on their stated spaces, $\mathcal R_\sigma$ is CPTP, and
+
+$$
+\operatorname{Tr}\sigma C=\operatorname{Tr}SW=1,
+\qquad \mathcal R_\sigma(S)=\sigma,\qquad \Delta\ge0.
+\tag{479.5}
+$$
+
+These are the same physical return and reference recovery as before restriction.
+
+Proof. Every positive input $Y$ supported on $P$ satisfies $Y\le c\sigma$ for some finite $c$, so $\Phi(Y)\le cS$ has support in $Q$. This proves that the restriction is trace preserving as well as completely positive. Its adjoint sends the identity of $Q$ to that of $P$. Since $W\ge\lambda_{\min}(W)I_Q>0$, one has $C\ge\lambda_{\min}(W)I_P>0$. Congruence by $\sqrt\sigma$ proves positivity of $\Gamma$. The trace identity
+
+$$
+\operatorname{Tr}\mathcal R_\sigma(Y)
+=\operatorname{Tr}SS^{-1/2}YS^{-1/2}=\operatorname{Tr}Y
+$$
+
+proves trace preservation, and substitution of $S$ proves exact reference recovery. Positivity and the trace pairing give the remaining normalization identities; entropy data processing gives $\Delta\ge0$. $\square$
+

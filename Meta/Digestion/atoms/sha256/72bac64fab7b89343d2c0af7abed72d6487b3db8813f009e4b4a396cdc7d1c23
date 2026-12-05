@@ -1,0 +1,15 @@
+**Definition 481.1 (fixed marginal data).** Fix $\sigma,\Phi$ and an attainable density $X>0$ on $Q$. Keep $S,W,C,\Gamma$ as in (479.4), and define on the reference supports
+
+$$
+\begin{aligned}
+B&=\log\Gamma-\log\sigma-\log C,\\
+\ell&=\operatorname{Tr}\Gamma B,
+&b&=\lambda_{\max}(B)-\lambda_{\min}(B),\\
+K&=D(X\Vert S)-\operatorname{Tr}X\log W,
+&Q_s&=\log\operatorname{Tr}\exp(\log\Gamma-sB),\quad s>1.
+\end{aligned}
+\tag{481.1}
+$$
+
+These quantities depend only on the reference, the channel and the retained source; they do not depend on the choice of $\rho$ in the fibre $\Phi(\rho)=X$.
+

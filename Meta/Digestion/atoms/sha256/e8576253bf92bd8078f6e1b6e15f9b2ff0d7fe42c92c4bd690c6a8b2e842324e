@@ -1,0 +1,33 @@
+**Definition 479.1 (reference supports, entropy and testing conventions).** Let $\Phi:\mathcal B(\mathcal H)\to\mathcal B(\mathcal K)$ be a finite-dimensional CPTP map, let $\sigma$ be a density, and write
+
+$$
+P=\operatorname{supp}\sigma,\qquad S=\Phi(\sigma),\qquad Q=\operatorname{supp}S.
+$$
+
+All sources satisfy $\operatorname{supp}\rho\subseteq P$. The retained source $X=\Phi(\rho)$ is assumed positive definite on $Q$ throughout this append. Neither $\sigma$ nor $S$ need be faithful outside their reference supports. For a density $\omega$ and a positive, possibly unnormalized operator $A$, define
+
+$$
+D(\omega\Vert A)=\operatorname{Tr}\omega\log\omega-
+\operatorname{Tr}\omega\log A,
+\qquad
+\operatorname{Tr}\omega\log\omega=\sum_{\lambda_i>0}\lambda_i\log\lambda_i.
+\tag{479.1}
+$$
+
+The value is $+\infty$ if the support inclusion fails. The logarithm of $A$ is evaluated on its support. There is no added mass term $\operatorname{Tr}A-1$ in this convention. If $z=\operatorname{Tr}A>0$, then
+
+$$
+D(\omega\Vert A/z)=D(\omega\Vert A)+\log z.
+\tag{479.2}
+$$
+
+Consequently this entropy need not be nonnegative when its second argument is unnormalized. All logarithms are natural. Write
+
+$$
+h(\omega,\eta)=\frac12\|\omega-\eta\|_1,
+\qquad f(\omega,\eta)=\|\sqrt\omega\sqrt\eta\|_1.
+\tag{479.3}
+$$
+
+Testing errors use half trace norm $h$; the coefficient-six estimate uses the squared, unhalved trace norm.
+

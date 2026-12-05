@@ -1,0 +1,18 @@
+**Corollary 482.2 (decision-theoretic direction and equal priors).** For an effect $0\le M\le I$ on the input experiment, the effect $\mathcal R_\sigma^{*\otimes N}(M)$ on the retained experiment reproduces its reference-label probability exactly and its source-label probability to within $\epsilon_N(E)$. If $r(\mathsf E_N)$ and $r(\mathsf F_N)$ are the optimal equal-prior binary error probabilities, then
+
+$$
+0\le r(\mathsf F_N)-r(\mathsf E_N)\le\frac{\epsilon_N(E)}2.
+\tag{482.4}
+$$
+
+Proof. For trace-zero Hermitian $A$, $|\operatorname{Tr}MA|\le\|A\|_1/2$ for every effect. Apply this to the two differences in (482.3). The equal-prior risk is
+
+$$
+\frac12\operatorname{Tr}\rho^{\otimes N}(I-M)
++\frac12\operatorname{Tr}\sigma^{\otimes N}M.
+$$
+
+Pull back an optimal input effect through the reverse map to obtain the upper bound. Pull back any retained effect through the exact forward map to obtain the lower bound. $\square$
+
+These are comparisons of the source/reference experiments. The source/return testing problem in §485 is a separate binary pair, with its own explicitly stated equal-prior risk. For either application, $NE\to0$ suffices for the bound (482.3) to vanish. The source-dependent budgets need not have this behavior merely because $\Delta\to0$.
+

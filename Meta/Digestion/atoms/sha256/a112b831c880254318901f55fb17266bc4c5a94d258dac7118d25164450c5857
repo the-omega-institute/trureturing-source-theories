@@ -1,0 +1,42 @@
+**Proposition 483.1 (source-dependent sector with indefinite $H$).** Take
+
+$$
+r=\frac1{1000}\begin{pmatrix}977&-143\\-143&23\end{pmatrix},
+\qquad A=\begin{pmatrix}12&-1\\-1&38\end{pmatrix},
+\qquad s=\frac{A^2}{1590}.
+\tag{483.4}
+$$
+
+In (483.2), $L>0$ and $J<2\Delta$, while $H$ is indefinite and each of $[\rho,\sigma]$, $[\rho,C]$, $[\sigma,C]$ is nonzero. More strongly, the two source-dependent bounds certify
+
+$$
+2(\Delta+\kappa)<\frac{17}{5}\Delta,
+\qquad
+2(\Delta+\overline\kappa)<\frac{22}{5}\Delta.
+\tag{483.5}
+$$
+
+Proof. The determinants $\det r=1011/500000$, $\det A=455$ are positive, and $A>0$, so $\sqrt s=A/\sqrt{1590}$ and $G$ in (483.3) is rational. Block logarithms give
+
+$$
+\Delta=t\Delta_{\rm seed},\quad R=tR_{\rm seed},\quad
+L=tL_{\rm seed},\quad J=J_{\rm seed}.
+\tag{483.6}
+$$
+
+In particular $J$ does not scale by $t$. The rational interval procedure in §484 certifies
+
+$$
+\begin{aligned}
+0.0634183&<\Delta<0.0634184,&
+0.0398761&<L<0.0398763,\\
+0.1158938&<J<0.1158939,&
+0.0443000&<\kappa<0.0443003,\\
+0.0760175&<\overline\kappa<0.0760178,&
+-0.022070&<\det H_{\rm seed}<-0.022069,
+\end{aligned}
+\tag{483.7}
+$$
+
+where $H_{\rm seed}=(\sqrt r\sqrt T+\sqrt T\sqrt r)/2$. These rational bounds imply all asserted strict inequalities, including (483.5). On the first block the full $H$ restricts to $\sqrt t H_{\rm seed}$; the negative determinant makes it indefinite. Nonzero commutators already occur on the first block: $r$ and $s$ do not commute, and each has a nonzero off-diagonal entry in the basis where $T$ has two distinct diagonal entries. $\square$
+

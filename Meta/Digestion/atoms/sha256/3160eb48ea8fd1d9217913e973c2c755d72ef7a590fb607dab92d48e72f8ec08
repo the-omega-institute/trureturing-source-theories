@@ -1,0 +1,83 @@
+**Theorem 480.1 (two source-dependent budgets).** In §479 suppose additionally that $\rho>0$ on $P$. Set
+
+$$
+\begin{aligned}
+Z&=\sqrt\rho C\sqrt\rho,\\
+R&=\operatorname{Tr}\rho(\log Z-\log\rho-\log C),\\
+L&=\operatorname{Tr}\rho(\log\Gamma-\log\sigma-\log C),\\
+J&=\log\operatorname{Tr}\rho C-\operatorname{Tr}\rho\log C,\\
+\kappa&=R-L,\qquad \overline\kappa=J-L.
+\end{aligned}
+\tag{480.1}
+$$
+
+Then
+
+$$
+\begin{gathered}
+0\le R\le J,\\
+D(\rho\Vert\Gamma)\le\Delta+\kappa\le\Delta+\overline\kappa,\\
+\|\rho-\Gamma\|_1^2\le2(\Delta+\kappa)
+\le2(\Delta+\overline\kappa).
+\end{gathered}
+\tag{480.2}
+$$
+
+In particular, each of $\kappa\le2\Delta$, $\overline\kappa\le2\Delta$, or the pair $L\ge0$, $J\le2\Delta$, is sufficient for $\|\rho-\Gamma\|_1^2\le6\Delta$. No commutation or positivity of the Hermitian part $H=(\sqrt\rho\sqrt C+\sqrt C\sqrt\rho)/2$ is assumed.
+
+Proof. For a faithful density $A$ and positive definite $B$, diagonalize $A^{-1/2}BA^{-1/2}=\sum_jc_jP_j$, put $u_j=\operatorname{Tr}AP_j$, and use the preparation channel with output states $\sqrt A P_j\sqrt A/u_j$. It sends the lists $(u_j)$ and $(c_ju_j)$ to $A$ and $B$. Normalize the second list if necessary and apply entropy data processing. By (479.2), the normalization masses cancel, giving
+
+$$
+D(A\Vert B)\le-\operatorname{Tr}A\log(A^{-1/2}BA^{-1/2}).
+\tag{480.3}
+$$
+
+For completeness, the pre-commutation comparison from Proposition 468.1 follows directly from this fact. Put
+
+$$
+T=\sqrt X S^{-1/2}\sqrt X,\qquad
+\Psi(Y)=\sqrt\rho\,\Phi^*(X^{-1/2}YX^{-1/2})\sqrt\rho.
+$$
+
+This map is CPTP because its trace identity uses $\Phi(\rho)=X$. It sends $X$ to $\rho$ and $T^2$ to $Z$. Apply data processing and then (480.3) with $A=X$, $B=\sqrt S$ to obtain
+
+$$
+\begin{aligned}
+D(\rho\Vert Z)&\le D(X\Vert T^2),\\
+D(X\Vert\sqrt S)&\le\operatorname{Tr}X\log T,\\
+D(X\Vert T^2)&\le-D(X\Vert S).
+\end{aligned}
+$$
+
+Thus the possibly signed complementary entropy satisfies
+
+$$
+\mathcal Q:=D(\rho\Vert\sigma)+D(\rho\Vert Z)\le\Delta.
+\tag{480.4}
+$$
+
+Direct expansion, without splitting any logarithm of a product, gives
+
+$$
+D(\rho\Vert\Gamma)=\mathcal Q+R-L.
+\tag{480.5}
+$$
+
+Applying (480.3) to $A=\rho$, $B=Z$ proves $R\ge0$. If $z=\operatorname{Tr}Z=\operatorname{Tr}\rho C$, then
+
+$$
+J-R=D(\rho\Vert Z)+\log z=D(\rho\Vert Z/z)\ge0.
+$$
+
+This proves the entropy estimates. Pinsker in natural logarithms, $\|\rho-\Gamma\|_1^2\le2D(\rho\Vert\Gamma)$, proves the trace estimates. In particular both displayed upper budgets are nonnegative, even though their corrections are signed. $\square$
+
+The less expensive correction has the form
+
+$$
+J-L=\log\operatorname{Tr}\rho C+
+\operatorname{Tr}\rho(\log\sigma-\log\Gamma).
+\tag{480.6}
+$$
+
+It removes $\log Z$ and $\log\rho$ from the correction. It is a sufficient source-dependent estimate, rather than an assertion that its correction is automatically small. The all-rank theorem in §481 will avoid these source logarithms altogether.
+

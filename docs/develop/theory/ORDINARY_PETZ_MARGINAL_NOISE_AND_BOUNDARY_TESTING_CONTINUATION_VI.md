@@ -1138,3 +1138,848 @@ The readable statement boundaries are as follows. Proposition 468.1 and Lemma 46
 Production and verification boundary. This draft was prepared by one implementation runner using the supplied `theory-volume-template` skill. The four source manuscripts and the named prior theory sections were read, and the existing exact certificate function was executed with its rational assertions intact. Exact rational algebra also checked the physical marginals, likelihood restrictions, residual dilution and fixture commutators. The supplied high-precision pinching replay was executed as a numerical supplement to the sharpness proof; its last sampled ratio was about $3.999200776684$ at $u=10^{-8}$. This sample is not the proof of the limiting constant. No independent reviewer or multi-seat consensus is claimed. Standard references support the listed standard ingredients; the new sector and obstruction proofs are the displayed ordinary mathematics. No Lean run, repository edit, commit, network write, ingestion, formal acceptance or publication was performed. The owner retains approval, integration and delivery authority. The runner-owned draft and its exact-certificate evidence are retained in the attempt directory for that review; no worktree or build cache was created.
 
 ## 追加锚（本行以下为增补区）
+
+## 479. Logarithmic budgets and the supported ordinary decoder
+
+This append extends §§467–478 of *Ordinary Petz marginal noise and boundary testing, continuation VI*, at Theory revision `f52ca0fd47a76caac3a166927adf01453ddb9399`. It adds source-dependent logarithmic estimates, a decoder-only certificate valid on an entire marginal fibre, strict faithful physical examples, and a fixed-marginal obstruction to small source-dependent corrections. The coefficient-six conclusions below are sufficient-sector results. The original unrestricted retained-qubit problem $C(2)\le6$ remains open in this manuscript.
+
+**Definition 479.1 (reference supports, entropy and testing conventions).** Let $\Phi:\mathcal B(\mathcal H)\to\mathcal B(\mathcal K)$ be a finite-dimensional CPTP map, let $\sigma$ be a density, and write
+
+$$
+P=\operatorname{supp}\sigma,\qquad S=\Phi(\sigma),\qquad Q=\operatorname{supp}S.
+$$
+
+All sources satisfy $\operatorname{supp}\rho\subseteq P$. The retained source $X=\Phi(\rho)$ is assumed positive definite on $Q$ throughout this append. Neither $\sigma$ nor $S$ need be faithful outside their reference supports. For a density $\omega$ and a positive, possibly unnormalized operator $A$, define
+
+$$
+D(\omega\Vert A)=\operatorname{Tr}\omega\log\omega-
+\operatorname{Tr}\omega\log A,
+\qquad
+\operatorname{Tr}\omega\log\omega=\sum_{\lambda_i>0}\lambda_i\log\lambda_i.
+\tag{479.1}
+$$
+
+The value is $+\infty$ if the support inclusion fails. The logarithm of $A$ is evaluated on its support. There is no added mass term $\operatorname{Tr}A-1$ in this convention. If $z=\operatorname{Tr}A>0$, then
+
+$$
+D(\omega\Vert A/z)=D(\omega\Vert A)+\log z.
+\tag{479.2}
+$$
+
+Consequently this entropy need not be nonnegative when its second argument is unnormalized. All logarithms are natural. Write
+
+$$
+h(\omega,\eta)=\frac12\|\omega-\eta\|_1,
+\qquad f(\omega,\eta)=\|\sqrt\omega\sqrt\eta\|_1.
+\tag{479.3}
+$$
+
+Testing errors use half trace norm $h$; the coefficient-six estimate uses the squared, unhalved trace norm.
+
+**Proposition 479.2 (support restriction and the actual decoder).** The restriction $\Phi_{P,Q}:\mathcal B(P)\to\mathcal B(Q)$ is CPTP. In the rest of this append $\Phi$ denotes this restriction and $\Phi^*$ its unital adjoint. Define
+
+$$
+\begin{aligned}
+W&=S^{-1/2}XS^{-1/2},& C&=\Phi^*(W),\\
+\mathcal R_\sigma(Y)&=\sqrt\sigma\,
+\Phi^*(S^{-1/2}YS^{-1/2})\sqrt\sigma,
+&\Gamma&=\mathcal R_\sigma(X)=\sqrt\sigma C\sqrt\sigma,\\
+\Delta&=D(\rho\Vert\sigma)-D(X\Vert S).
+\end{aligned}
+\tag{479.4}
+$$
+
+Then $W,C,\Gamma$ are positive definite on their stated spaces, $\mathcal R_\sigma$ is CPTP, and
+
+$$
+\operatorname{Tr}\sigma C=\operatorname{Tr}SW=1,
+\qquad \mathcal R_\sigma(S)=\sigma,\qquad \Delta\ge0.
+\tag{479.5}
+$$
+
+These are the same physical return and reference recovery as before restriction.
+
+Proof. Every positive input $Y$ supported on $P$ satisfies $Y\le c\sigma$ for some finite $c$, so $\Phi(Y)\le cS$ has support in $Q$. This proves that the restriction is trace preserving as well as completely positive. Its adjoint sends the identity of $Q$ to that of $P$. Since $W\ge\lambda_{\min}(W)I_Q>0$, one has $C\ge\lambda_{\min}(W)I_P>0$. Congruence by $\sqrt\sigma$ proves positivity of $\Gamma$. The trace identity
+
+$$
+\operatorname{Tr}\mathcal R_\sigma(Y)
+=\operatorname{Tr}SS^{-1/2}YS^{-1/2}=\operatorname{Tr}Y
+$$
+
+proves trace preservation, and substitution of $S$ proves exact reference recovery. Positivity and the trace pairing give the remaining normalization identities; entropy data processing gives $\Delta\ge0$. $\square$
+
+## 480. Source-dependent signed logarithmic estimates
+
+**Theorem 480.1 (two source-dependent budgets).** In §479 suppose additionally that $\rho>0$ on $P$. Set
+
+$$
+\begin{aligned}
+Z&=\sqrt\rho C\sqrt\rho,\\
+R&=\operatorname{Tr}\rho(\log Z-\log\rho-\log C),\\
+L&=\operatorname{Tr}\rho(\log\Gamma-\log\sigma-\log C),\\
+J&=\log\operatorname{Tr}\rho C-\operatorname{Tr}\rho\log C,\\
+\kappa&=R-L,\qquad \overline\kappa=J-L.
+\end{aligned}
+\tag{480.1}
+$$
+
+Then
+
+$$
+\begin{gathered}
+0\le R\le J,\\
+D(\rho\Vert\Gamma)\le\Delta+\kappa\le\Delta+\overline\kappa,\\
+\|\rho-\Gamma\|_1^2\le2(\Delta+\kappa)
+\le2(\Delta+\overline\kappa).
+\end{gathered}
+\tag{480.2}
+$$
+
+In particular, each of $\kappa\le2\Delta$, $\overline\kappa\le2\Delta$, or the pair $L\ge0$, $J\le2\Delta$, is sufficient for $\|\rho-\Gamma\|_1^2\le6\Delta$. No commutation or positivity of the Hermitian part $H=(\sqrt\rho\sqrt C+\sqrt C\sqrt\rho)/2$ is assumed.
+
+Proof. For a faithful density $A$ and positive definite $B$, diagonalize $A^{-1/2}BA^{-1/2}=\sum_jc_jP_j$, put $u_j=\operatorname{Tr}AP_j$, and use the preparation channel with output states $\sqrt A P_j\sqrt A/u_j$. It sends the lists $(u_j)$ and $(c_ju_j)$ to $A$ and $B$. Normalize the second list if necessary and apply entropy data processing. By (479.2), the normalization masses cancel, giving
+
+$$
+D(A\Vert B)\le-\operatorname{Tr}A\log(A^{-1/2}BA^{-1/2}).
+\tag{480.3}
+$$
+
+For completeness, the pre-commutation comparison from Proposition 468.1 follows directly from this fact. Put
+
+$$
+T=\sqrt X S^{-1/2}\sqrt X,\qquad
+\Psi(Y)=\sqrt\rho\,\Phi^*(X^{-1/2}YX^{-1/2})\sqrt\rho.
+$$
+
+This map is CPTP because its trace identity uses $\Phi(\rho)=X$. It sends $X$ to $\rho$ and $T^2$ to $Z$. Apply data processing and then (480.3) with $A=X$, $B=\sqrt S$ to obtain
+
+$$
+\begin{aligned}
+D(\rho\Vert Z)&\le D(X\Vert T^2),\\
+D(X\Vert\sqrt S)&\le\operatorname{Tr}X\log T,\\
+D(X\Vert T^2)&\le-D(X\Vert S).
+\end{aligned}
+$$
+
+Thus the possibly signed complementary entropy satisfies
+
+$$
+\mathcal Q:=D(\rho\Vert\sigma)+D(\rho\Vert Z)\le\Delta.
+\tag{480.4}
+$$
+
+Direct expansion, without splitting any logarithm of a product, gives
+
+$$
+D(\rho\Vert\Gamma)=\mathcal Q+R-L.
+\tag{480.5}
+$$
+
+Applying (480.3) to $A=\rho$, $B=Z$ proves $R\ge0$. If $z=\operatorname{Tr}Z=\operatorname{Tr}\rho C$, then
+
+$$
+J-R=D(\rho\Vert Z)+\log z=D(\rho\Vert Z/z)\ge0.
+$$
+
+This proves the entropy estimates. Pinsker in natural logarithms, $\|\rho-\Gamma\|_1^2\le2D(\rho\Vert\Gamma)$, proves the trace estimates. In particular both displayed upper budgets are nonnegative, even though their corrections are signed. $\square$
+
+The less expensive correction has the form
+
+$$
+J-L=\log\operatorname{Tr}\rho C+
+\operatorname{Tr}\rho(\log\sigma-\log\Gamma).
+\tag{480.6}
+$$
+
+It removes $\log Z$ and $\log\rho$ from the correction. It is a sufficient source-dependent estimate, rather than an assertion that its correction is automatically small. The all-rank theorem in §481 will avoid these source logarithms altogether.
+
+**Proposition 480.2 (actual binary likelihood and spectral envelopes).** If $C=mF+M(I-F)$ with $0<m<M$, let $k=M/m$ and $w=\operatorname{Tr}\rho(I-F)$. Then
+
+$$
+J=g_k(w):=\log(1+(k-1)w)-w\log k.
+\tag{480.7}
+$$
+
+For a general spectrum in $[m,M]$, the same expression bounds $J$ from above with $w=(\operatorname{Tr}\rho C-m)/(M-m)$. In particular
+
+$$
+J\le\log\frac{k-1}{\log k}-1+\frac{\log k}{k-1},
+\qquad J\le\frac{(\log k)^2}{8}.
+\tag{480.8}
+$$
+
+The first bound is sharp over spectral weights. Thus, for example, $L\ge0$ together with $(\log k)^2\le16\Delta$ suffices for six in Theorem 480.1. For a physical partial trace with retained dimension two, $C=I_E\otimes W$ has at most two eigenvalues, so (480.7) is exact. A general CPTP map with qubit output need not have this property after applying its adjoint. If $C$ is scalar, normalization forces $C=I$ and Theorem 480.1 gives coefficient two.
+
+Proof. The binary formula is direct evaluation on the two spectral spaces. For the general case use the concavity chord
+
+$$
+\log C\ge(\log m)I+\frac{\log k}{M-m}(C-mI).
+$$
+
+The strictly concave function $g_k$ has its unique maximum at $w=1/\log k-1/(k-1)\in(0,1)$, which gives the first bound in (480.8), with equality for those binary weights. For the second bound let $Y$ have the spectral distribution of $\log C$ under $\rho$ and set $u(t)=\log\mathbb E e^{tY}-t\mathbb E Y$. Under exponential tilting, $u''(t)$ is a variance and is at most $(\log k)^2/4$. Indeed, for any variable in $[a,b]$, $\mathbb E[(Y-a)(b-Y)]\ge0$ implies $\operatorname{Var}Y\le(\mathbb EY-a)(b-\mathbb EY)\le(b-a)^2/4$. Integrate twice from $u(0)=u'(0)=0$. $\square$
+
+## 481. Decoder-only variational and oscillation tests on an entire marginal fibre
+
+**Definition 481.1 (fixed marginal data).** Fix $\sigma,\Phi$ and an attainable density $X>0$ on $Q$. Keep $S,W,C,\Gamma$ as in (479.4), and define on the reference supports
+
+$$
+\begin{aligned}
+B&=\log\Gamma-\log\sigma-\log C,\\
+\ell&=\operatorname{Tr}\Gamma B,
+&b&=\lambda_{\max}(B)-\lambda_{\min}(B),\\
+K&=D(X\Vert S)-\operatorname{Tr}X\log W,
+&Q_s&=\log\operatorname{Tr}\exp(\log\Gamma-sB),\quad s>1.
+\end{aligned}
+\tag{481.1}
+$$
+
+These quantities depend only on the reference, the channel and the retained source; they do not depend on the choice of $\rho$ in the fibre $\Phi(\rho)=X$.
+
+**Theorem 481.2 (variational self-bound at every source rank).** Every density $\rho$ supported on $P$ with $\Phi(\rho)=X$, including a singular density, satisfies $\ell\ge0$, $K\ge0$ and, for every $s>1$,
+
+$$
+\begin{aligned}
+D(\rho\Vert\Gamma)
+&\le E_s:=\frac{s(\Delta+K)+Q_s}{s-1}\\
+&\le\frac{s}{s-1}(\Delta+K-\ell)
++\frac{s^2b^2}{8(s-1)}.
+\end{aligned}
+\tag{481.2}
+$$
+
+In particular $E_s\ge0$ for an attainable fibre. No inverse of $\rho$ occurs in the assertion or proof.
+
+Proof. Unital operator Jensen for the logarithm gives
+
+$$
+q_\rho:=\operatorname{Tr}\rho\log C-\operatorname{Tr}X\log W\ge0.
+\tag{481.3}
+$$
+
+Expand the entropies using the finite convention (479.1). The source entropy term cancels, even for singular $\rho$, leaving the exact identity
+
+$$
+D:=D(\rho\Vert\Gamma)=\Delta+K-q_\rho-\operatorname{Tr}\rho B.
+\tag{481.4}
+$$
+
+The normalized Gibbs density $\omega_s=\exp(\log\Gamma-sB-Q_s)$ is faithful. Entropy nonnegativity $D(\rho\Vert\omega_s)\ge0$ gives
+
+$$
+D\ge-s\operatorname{Tr}\rho B-Q_s.
+$$
+
+Substitute (481.4) and rearrange:
+
+$$
+(s-1)D\le s(\Delta+K-q_\rho)+Q_s
+\le s(\Delta+K)+Q_s.
+\tag{481.5}
+$$
+
+Golden–Thompson and the scalar variance argument in Proposition 480.2, now applied to the spectral law of $B$ under $\Gamma$, give
+
+$$
+Q_s\le\log\operatorname{Tr}\Gamma e^{-sB}
+\le-s\ell+\frac{s^2b^2}{8}.
+\tag{481.6}
+$$
+
+This scalar use of the spectral law does not assume $[B,\Gamma]=0$.
+
+It remains to verify both signs with the unnormalized-reference convention. Set $A_0=e^{\log\sigma+\log C}$. Golden–Thompson gives $z_0=\operatorname{Tr}A_0\le\operatorname{Tr}\sigma C=1$. Since $D(\Gamma\Vert A_0)=\ell$, equation (479.2) yields $\ell\ge-\log z_0\ge0$. Similarly $A_1=e^{\log S+\log W}$ has trace $z_1\le\operatorname{Tr}SW=1$ and $D(X\Vert A_1)=K$, so $K\ge-\log z_1\ge0$. All second arguments and all logarithms used here are faithful on their fixed reference supports. This proves the theorem for every source rank. $\square$
+
+**Corollary 481.3 (coefficient six from decoder data).** Each of the following is sufficient for every source in the same fibre to obey
+
+$$
+D(\rho\Vert\Gamma)\le3\Delta,
+\qquad \|\rho-\Gamma\|_1^2\le6\Delta:
+\tag{481.7}
+$$
+
+$$
+Q_{3/2}\le-\frac32K;
+\tag{481.8}
+$$
+
+$$
+\log\operatorname{Tr}\Gamma e^{-3B/2}\le-\frac32K;
+\tag{481.9}
+$$
+
+$$
+\ell\ge K+\frac{3b^2}{16}.
+\tag{481.10}
+$$
+
+The implications are (481.10) $\Rightarrow$ (481.9) $\Rightarrow$ (481.8). They are sufficient tests, not equivalences or necessary conditions. More precisely, if $\delta=\ell-K-3b^2/16$, then
+
+$$
+D(\rho\Vert\Gamma)\le3\Delta-3\delta,
+\qquad \|\rho-\Gamma\|_1^2\le6\Delta-6\delta.
+\tag{481.11}
+$$
+
+Proof. At $s=3/2$, (481.2) gives $D\le3(\Delta+K)+2Q_{3/2}$, and (481.6) gives $D\le3\Delta-3\delta$. Pinsker proves the trace assertions. If $[X,S]=0$ then $e^{\log S+\log W}=X$, so $K=0$ exactly. No such commutation is required for the corollary. $\square$
+
+In particular, the fibre conclusion includes all coherences and all source ranks compatible with the fixed output. It does require $X$ faithful on $Q$; a singular retained marginal requires a separate logarithmic formulation. Theorem 480.1, Corollary 481.3 and the earlier $H>0$ Sylvester budget certify their respective sufficient sectors, whose union is also a sufficient sector. None establishes that this union contains every physical retained-qubit source/reference pair.
+
+## 482. One actual decoder on products and binary experiment comparison
+
+**Theorem 482.1 (same ordinary decoder, both labels, all copy numbers).** In §479 suppose $D(\rho\Vert\Gamma)\le E$ for some finite $E\ge0$. This includes $E=E_s$ from Theorem 481.2 at every source rank; $E=3\Delta$ under Corollary 481.3; and $E=\Delta+\kappa$ or $\Delta+\overline\kappa$ under Theorem 480.1. For every integer $N\ge1$ let
+
+$$
+\epsilon_N(E)=\min\left\{\sqrt{\frac{NE}{2}},\sqrt{1-e^{-NE}}\right\}.
+\tag{482.1}
+$$
+
+The forward map $\Phi^{\otimes N}$ sends the two labels of
+
+$$
+\mathsf E_N=(\rho^{\otimes N},\sigma^{\otimes N})
+\quad\hbox{to}\quad
+\mathsf F_N=(X^{\otimes N},S^{\otimes N})
+\tag{482.2}
+$$
+
+exactly. One and the same reverse map $\mathcal R_\sigma^{\otimes N}$ satisfies
+
+$$
+\begin{aligned}
+h\bigl(\rho^{\otimes N},\mathcal R_\sigma^{\otimes N}(X^{\otimes N})\bigr)
+&=h(\rho^{\otimes N},\Gamma^{\otimes N})\le\epsilon_N(E),\\
+h\bigl(\sigma^{\otimes N},\mathcal R_\sigma^{\otimes N}(S^{\otimes N})\bigr)&=0.
+\end{aligned}
+\tag{482.3}
+$$
+
+Thus the maximum reverse label error, measured in half trace norm, is at most $\epsilon_N(E)$; the forward label error is zero. In particular the coefficient-six fibre certificate gives $\epsilon_N(3\Delta)$ without imposing a new oscillation test on the $N$-copy carrier.
+
+Proof. The Petz map for $\sigma^{\otimes N}$ and $\Phi^{\otimes N}$ factorizes as $\mathcal R_\sigma^{\otimes N}$, by the tensor-product formulas for square roots, inverse square roots and adjoints. It returns $\Gamma^{\otimes N}$ on the source output and $\sigma^{\otimes N}$ on the reference output. Entropy additivity gives
+
+$$
+D(\rho^{\otimes N}\Vert\Gamma^{\otimes N})
+=ND(\rho\Vert\Gamma)\le NE.
+$$
+
+Pinsker gives the first term in (482.1). The inequalities $f\ge e^{-D/2}$ and $h\le\sqrt{1-f^2}$ give the second. These standard inequalities have the conventions and proof boundary stated in Lemma 467.2. $\square$
+
+**Corollary 482.2 (decision-theoretic direction and equal priors).** For an effect $0\le M\le I$ on the input experiment, the effect $\mathcal R_\sigma^{*\otimes N}(M)$ on the retained experiment reproduces its reference-label probability exactly and its source-label probability to within $\epsilon_N(E)$. If $r(\mathsf E_N)$ and $r(\mathsf F_N)$ are the optimal equal-prior binary error probabilities, then
+
+$$
+0\le r(\mathsf F_N)-r(\mathsf E_N)\le\frac{\epsilon_N(E)}2.
+\tag{482.4}
+$$
+
+Proof. For trace-zero Hermitian $A$, $|\operatorname{Tr}MA|\le\|A\|_1/2$ for every effect. Apply this to the two differences in (482.3). The equal-prior risk is
+
+$$
+\frac12\operatorname{Tr}\rho^{\otimes N}(I-M)
++\frac12\operatorname{Tr}\sigma^{\otimes N}M.
+$$
+
+Pull back an optimal input effect through the reverse map to obtain the upper bound. Pull back any retained effect through the exact forward map to obtain the lower bound. $\square$
+
+These are comparisons of the source/reference experiments. The source/return testing problem in §485 is a separate binary pair, with its own explicitly stated equal-prior risk. For either application, $NE\to0$ suffices for the bound (482.3) to vanish. The source-dependent budgets need not have this behavior merely because $\Delta\to0$.
+
+## 483. Strict faithful physical separation and rational certificates
+
+Use two qubits $E,R$, the fixed physical channel $\Phi=\operatorname{Tr}_E$, and the isometries
+
+$$
+V_0|j\rangle=|j\rangle_E|j\rangle_R,
+\qquad V_1|j\rangle=|1-j\rangle_E|j\rangle_R.
+\tag{483.1}
+$$
+
+The ranges are orthogonal and exhaust $E\otimes R$. For faithful real two-by-two densities $r,s$ let $p=\operatorname{diag}r$, $q=\operatorname{diag}s$, viewed as diagonal matrices, and set
+
+$$
+\begin{aligned}
+t&=\frac45,\qquad T=\operatorname{diag}(p_j/q_j),\qquad G=\sqrt s T\sqrt s,\\
+\rho&=tV_0rV_0^*+(1-t)V_1pV_1^*,\\
+\sigma&=tV_0sV_0^*+(1-t)V_1qV_1^*.
+\end{aligned}
+\tag{483.2}
+$$
+
+The actual retained states are $X=p$, $S=q$. The two Kraus operators $K_e=\langle e|_E\otimes I_R$ obey $\sum_eK_e^*K_e=I$, and give exactly
+
+$$
+C=I_E\otimes T,\qquad
+\Gamma=tV_0GV_0^*+(1-t)V_1pV_1^*.
+\tag{483.3}
+$$
+
+Each state in (483.2) and (483.3) is faithful on the entire four-dimensional space. Thus these are actual partial-trace examples, with no freely assigned loss or independently selected return.
+
+**Proposition 483.1 (source-dependent sector with indefinite $H$).** Take
+
+$$
+r=\frac1{1000}\begin{pmatrix}977&-143\\-143&23\end{pmatrix},
+\qquad A=\begin{pmatrix}12&-1\\-1&38\end{pmatrix},
+\qquad s=\frac{A^2}{1590}.
+\tag{483.4}
+$$
+
+In (483.2), $L>0$ and $J<2\Delta$, while $H$ is indefinite and each of $[\rho,\sigma]$, $[\rho,C]$, $[\sigma,C]$ is nonzero. More strongly, the two source-dependent bounds certify
+
+$$
+2(\Delta+\kappa)<\frac{17}{5}\Delta,
+\qquad
+2(\Delta+\overline\kappa)<\frac{22}{5}\Delta.
+\tag{483.5}
+$$
+
+Proof. The determinants $\det r=1011/500000$, $\det A=455$ are positive, and $A>0$, so $\sqrt s=A/\sqrt{1590}$ and $G$ in (483.3) is rational. Block logarithms give
+
+$$
+\Delta=t\Delta_{\rm seed},\quad R=tR_{\rm seed},\quad
+L=tL_{\rm seed},\quad J=J_{\rm seed}.
+\tag{483.6}
+$$
+
+In particular $J$ does not scale by $t$. The rational interval procedure in §484 certifies
+
+$$
+\begin{aligned}
+0.0634183&<\Delta<0.0634184,&
+0.0398761&<L<0.0398763,\\
+0.1158938&<J<0.1158939,&
+0.0443000&<\kappa<0.0443003,\\
+0.0760175&<\overline\kappa<0.0760178,&
+-0.022070&<\det H_{\rm seed}<-0.022069,
+\end{aligned}
+\tag{483.7}
+$$
+
+where $H_{\rm seed}=(\sqrt r\sqrt T+\sqrt T\sqrt r)/2$. These rational bounds imply all asserted strict inequalities, including (483.5). On the first block the full $H$ restricts to $\sqrt t H_{\rm seed}$; the negative determinant makes it indefinite. Nonzero commutators already occur on the first block: $r$ and $s$ do not commute, and each has a nonzero off-diagonal entry in the basis where $T$ has two distinct diagonal entries. $\square$
+
+**Proposition 483.2 (strict decoder-only fibre certificate outside the positive-$H$ sector).** Instead take
+
+$$
+\begin{aligned}
+r&=\frac1{1000}\begin{pmatrix}900&-299\\-299&100\end{pmatrix},
+&A&=\begin{pmatrix}36&1\\1&36\end{pmatrix},\\
+s&=\frac{A^2}{2594}
+=\frac1{2594}\begin{pmatrix}1297&72\\72&1297\end{pmatrix},
+&p&=\operatorname{diag}(9/10,1/10),\quad q=I_2/2,\\
+T&=\operatorname{diag}(9/5,1/5),&G&=A(T/2594)A.
+\end{aligned}
+\tag{483.8}
+$$
+
+For the fixed reference (483.2) and fixed retained source $X=p$, one has $K=0$ and the strictly positive rational margin
+
+$$
+\ell-K-\frac{3b^2}{16}>
+\frac{1378}{10^7}=0.0001378.
+\tag{483.9}
+$$
+
+Consequently every density $\omega$ on $E\otimes R$ with $\operatorname{Tr}_E\omega=p$, of any rank, obeys (481.7) for its actual ordinary return (483.3). For the particular source (483.8), $H$ is indefinite and $L=\operatorname{Tr}\rho B<0$, so both the earlier positive-$H$ hypothesis and the simpler source-sign test $L\ge0$ fail.
+
+Proof. Here $\det r=599/10^6>0$ and $\det A=1295>0$. The full reference spectrum is exactly
+
+$$
+\left\{\frac45\left(\frac12+\frac{36}{1297}\right),
+\frac45\left(\frac12-\frac{36}{1297}\right),\frac1{10},\frac1{10}\right\}.
+\tag{483.10}
+$$
+
+Its smallest eigenvalue is $1/10$. The actual likelihood spectrum is $\{9/5,1/5\}$ with both multiplicities two. Since $X,S$ commute, $K=0$. In the two parity blocks, the full $B$ is $B_0\oplus0$, where
+
+$$
+B_0=\log G-\log s-\log T.
+$$
+
+The identity $\det G=\det s\det T$ proves $\operatorname{Tr}B_0=0$ exactly. Its two eigenvalues have opposite signs, as also certified below, so the squared oscillation of the full $B$ is
+
+$$
+b^2=((B_0)_{00}-(B_0)_{11})^2+4(B_0)_{01}^2,
+\qquad \ell=\frac45\operatorname{Tr}GB_0.
+\tag{483.11}
+$$
+
+The rational certificate gives
+
+$$
+\begin{aligned}
+0.0004605&<\ell<0.0004607,\\
+0.0017212&<b^2<0.0017214,\\
+0.0001378471330773053877436
+&<\ell-\frac{3b^2}{16}
+<0.0001378471330773053877437,\\
+0.2838485&<\Delta<0.2838487,\\
+-0.010379&<L<-0.010378,\\
+\det H_{\rm seed}&<-0.00236.
+\end{aligned}
+\tag{483.12}
+$$
+
+Even the first two coarse intervals imply a strictly positive margin, since $0.0004605-(3/16)0.0017214=0.0001377375>0$; the sharper interval proves (483.9). Corollary 481.3 now applies on the entire fibre, without a parity-block restriction on $\omega$. The remaining sign and determinant assertions give the stated separation. All three pairwise commutators among $\rho,\sigma,C$ are nonzero by the same first-block check as in Proposition 483.1. $\square$
+
+All faithfulness, noncommutation and negative-determinant assertions in these examples are strict. The margins and the positive-matrix logarithms are continuous on fixed faithful supports. Therefore the strict properties persist on open neighborhoods of the displayed faithful pairs, with the physical channel unchanged. The decoder-only margin is continuous in the reference and retained marginal, so nearby fibres are certified as well. Noncommuting retained marginals occur in that neighborhood: keep the second source fixed and replace its reference by
+
+$$
+\sigma_\varepsilon=\sigma+\varepsilon\frac{I_E}{2}\otimes
+\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\tag{483.13}
+$$
+
+For sufficiently small nonzero real $\varepsilon$ it is a faithful density, its retained reference is $S_\varepsilon=I_2/2+\varepsilon\begin{pmatrix}0&1\\1&0\end{pmatrix}$, and $[X,S_\varepsilon]\ne0$. The strict fibre margin and indefinite $H$ persist. The exact floor $1/10$ in (483.10) is asserted for the displayed fixed reference, not for every perturbation.
+
+## 484. Reproducing the finite rational margin
+
+The following self-contained Python certificate uses only integers and rational numbers for acceptance. Decimal endpoints in its assertions are parsed as exact rationals. Interval endpoints are rounded outwards to the grid $10^{-50}\mathbb Z$. Square-root endpoints are obtained by integer square root and checked by squaring. For $1\le u\le2$, with $z=(u-1)/(u+1)$, the logarithm enclosure uses
+
+$$
+0\le\log u-2\sum_{j=0}^{63}\frac{z^{2j+1}}{2j+1}
+\le\frac{2z^{129}}{129(1-z^2)}.
+\tag{484.1}
+$$
+
+Powers-of-two reduction handles every other positive argument. For a real positive definite two-by-two matrix $M$, the eigenvalue formula and affine spectral interpolation give $\log M$ exactly before interval evaluation; square roots use
+
+$$
+\sqrt M=\frac{M+\sqrt{\det M}I}{\sqrt{\operatorname{Tr}M+2\sqrt{\det M}}}.
+\tag{484.2}
+$$
+
+Thus the strict assertions constitute a finite rational certificate, rather than a floating-point sample. The physical identities and full faithfulness are exact consequences of (483.1)–(483.3) and the positive two-by-two determinants; the code also checks the seed normalizations and return determinant identities. The general theorems are established by their proofs, not by these finite examples.
+
+```python
+from fractions import Fraction as F
+from math import isqrt
+
+GRID = 10**50
+
+def down(x):
+    return F((x.numerator * GRID) // x.denominator, GRID)
+
+def up(x):
+    return -down(-x)
+
+class I:
+    def __init__(self, lo=0, hi=None):
+        lo, hi = F(lo), F(lo if hi is None else hi)
+        assert lo <= hi
+        self.lo, self.hi = down(lo), up(hi)
+    def __add__(self, y):
+        y = iv(y)
+        return I(self.lo+y.lo, self.hi+y.hi)
+    __radd__ = __add__
+    def __neg__(self):
+        return I(-self.hi, -self.lo)
+    def __sub__(self, y):
+        return self + -iv(y)
+    def __rsub__(self, y):
+        return iv(y) + -self
+    def __mul__(self, y):
+        y = iv(y)
+        v = [a*b for a in (self.lo,self.hi) for b in (y.lo,y.hi)]
+        return I(min(v), max(v))
+    __rmul__ = __mul__
+    def __truediv__(self, y):
+        y = iv(y)
+        assert not y.lo <= 0 <= y.hi
+        return self * I(1/y.hi, 1/y.lo)
+    def __rtruediv__(self, y):
+        return iv(y) / self
+    def square(self):
+        lo = 0 if self.lo <= 0 <= self.hi else min(self.lo**2,self.hi**2)
+        return I(lo, max(self.lo**2,self.hi**2))
+    def sqrt(self):
+        assert self.lo >= 0
+        return I(sqrt_point(self.lo)[0], sqrt_point(self.hi)[1])
+    def log(self):
+        assert self.lo > 0
+        return I(log_point(self.lo).lo, log_point(self.hi).hi)
+
+def iv(x):
+    return x if isinstance(x,I) else I(x)
+
+def sqrt_point(x):
+    k = isqrt((x.numerator*GRID*GRID)//x.denominator)
+    lo = F(k,GRID)
+    hi = lo if lo*lo == x else F(k+1,GRID)
+    assert lo*lo <= x <= hi*hi
+    return lo, hi
+
+def log_unit(x):
+    assert 1 <= x <= 2
+    z = I((x-1)/(x+1))
+    z2, power, total = z.square(), z, I(0)
+    for j in range(64):
+        total = total + 2*power/(2*j+1)
+        power = power*z2
+    tail = 2*power/(129*(1-z2))
+    return I(total.lo,(total+tail).hi)
+
+LOG2 = log_unit(F(2))
+
+def log_point(x):
+    k = x.numerator.bit_length()-x.denominator.bit_length()
+    u = x/F(2)**k
+    while u < 1:
+        u *= 2
+        k -= 1
+    while u >= 2:
+        u /= 2
+        k += 1
+    return log_unit(u)+k*LOG2
+
+def mat(rows):
+    return [[iv(x) for x in row] for row in rows]
+
+def exact(rows):
+    return [[F(x) for x in row] for row in rows]
+
+def eye():
+    return exact([[1,0],[0,1]])
+
+def add(A,B):
+    return [[A[i][j]+B[i][j] for j in range(2)] for i in range(2)]
+
+def sub(A,B):
+    return [[A[i][j]-B[i][j] for j in range(2)] for i in range(2)]
+
+def scale(c,A):
+    return [[c*x for x in row] for row in A]
+
+def mul(A,B):
+    return [[sum(A[i][k]*B[k][j] for k in range(2))
+             for j in range(2)] for i in range(2)]
+
+def tr(A):
+    return A[0][0]+A[1][1]
+
+def det(A):
+    return A[0][0]*A[1][1]-A[0][1]*A[1][0]
+
+def root(A):
+    d = iv(det(A)).sqrt()
+    return scale(1/(iv(tr(A))+2*d).sqrt(),add(A,scale(d,eye())))
+
+def logm(A):
+    a = iv(tr(A))
+    g = (iv(A[0][0]-A[1][1]).square()+4*iv(A[0][1]).square()).sqrt()
+    assert g.lo > 0
+    lp, lm = ((a+g)/2).log(), ((a-g)/2).log()
+    return add(scale((lp+lm)/2,eye()),
+               scale((lp-lm)/g,sub(A,scale(a/2,eye()))))
+
+def entropy(A,B):
+    return tr(mul(A,sub(logm(A),logm(B))))
+
+def between(x,lo,hi):
+    x = iv(x)
+    assert F(lo) < x.lo <= x.hi < F(hi)
+
+def fixture(r,A,d,whole):
+    t = F(4,5)
+    s = scale(1/F(d),mul(A,A))
+    p, q = [r[j][j] for j in range(2)], [s[j][j] for j in range(2)]
+    T = exact([[p[0]/q[0],0],[0,p[1]/q[1]]])
+    G = mul(mul(A,scale(1/F(d),T)),A)
+    assert tr(r) == tr(s) == tr(G) == 1
+    assert r[0][0] > 0 and det(r) > 0
+    assert A[0][0] > 0 and det(A) > 0
+    assert det(G) == det(s)*det(T)
+    assert sub(mul(r,s),mul(s,r)) != exact([[0,0],[0,0]])
+    assert r[0][1] != 0 and s[0][1] != 0 and T[0][0] != T[1][1]
+    ri, si, Ti, Gi = mat(r),mat(s),mat(T),mat(G)
+    B = sub(sub(logm(Gi),logm(si)),logm(Ti))
+    loss = t*(entropy(ri,si)-sum(iv(p[j])*iv(p[j]/q[j]).log()
+                               for j in range(2)))
+    L = t*tr(mul(ri,B))
+    sr, sc = root(ri), root(Ti)
+    H = scale(F(1,2),add(mul(sr,sc),mul(sc,sr)))
+    assert tr(H).lo > 0
+    if not whole:
+        Z = mul(mul(sr,Ti),sr)
+        R = t*tr(mul(ri,sub(sub(logm(Z),logm(ri)),logm(Ti))))
+        J = iv(sum(p[j]*T[j][j] for j in range(2))).log()
+        J = J-sum(iv(p[j])*iv(T[j][j]).log() for j in range(2))
+        kappa, bar = R-L, J-L
+        between(loss,'0.0634183','0.0634184')
+        between(L,'0.0398761','0.0398763')
+        between(J,'0.1158938','0.1158939')
+        between(kappa,'0.0443000','0.0443003')
+        between(bar,'0.0760175','0.0760178')
+        between(det(H),'-0.022070','-0.022069')
+        assert L.lo > 0 and J.hi < (2*loss).lo
+        assert (2*(loss+kappa)).hi < (F(17,5)*loss).lo
+        assert (2*(loss+bar)).hi < (F(22,5)*loss).lo
+        print('source-dependent strict certificate: PASS')
+    else:
+        assert q == [F(1,2),F(1,2)]
+        assert det(r) == F(599,10**6)
+        spectrum = [t*(F(1,2)+F(36,1297)),
+                    t*(F(1,2)-F(36,1297)),F(1,10),F(1,10)]
+        assert sum(spectrum) == 1 and min(spectrum) == F(1,10)
+        ell = t*tr(mul(Gi,B))
+        b2 = (B[0][0]-B[1][1]).square()+4*B[0][1].square()
+        assert ((tr(B)+b2.sqrt())/2).lo > 0
+        assert ((tr(B)-b2.sqrt())/2).hi < 0
+        margin = ell-F(3,16)*b2
+        between(ell,'0.0004605','0.0004607')
+        between(b2,'0.0017212','0.0017214')
+        between(margin,'0.0001378471330773053877436',
+                       '0.0001378471330773053877437')
+        between(loss,'0.2838485','0.2838487')
+        between(L,'-0.010379','-0.010378')
+        assert det(H).hi < F('-0.00236')
+        assert margin.lo > F(1378,10**7)
+        print('whole-fibre strict certificate: PASS')
+        print('rational margin endpoints:',str(margin.lo),str(margin.hi))
+
+fixture(scale(F(1,1000),exact([[977,-143],[-143,23]])),
+        exact([[12,-1],[-1,38]]),1590,False)
+fixture(scale(F(1,1000),exact([[900,-299],[-299,100]])),
+        exact([[36,1],[1,36]]),2594,True)
+```
+
+## 485. A fixed-marginal positive logarithmic baseline and its Gaussian testing risk
+
+**Lemma 485.1 (strict complementary negativity at a reversible qubit pair).** If $x,s$ are faithful noncommuting qubit densities and $T=\sqrt x s^{-1/2}\sqrt x$, then the identity channel has actual $Z=T^2$ and
+
+$$
+D(x\Vert s)+D(x\Vert T^2)
+=2\bigl[D(x\Vert\sqrt s)-\operatorname{Tr}x\log T\bigr]<0.
+\tag{485.1}
+$$
+
+Proof. Put $A=x^{-1/2}\sqrt s x^{-1/2}=\lambda_0P_0+\lambda_1P_1$. Noncommutation implies $\lambda_0\ne\lambda_1$, since otherwise $\sqrt s$ would be proportional to $x$. Let
+
+$$
+u_j=\operatorname{Tr}xP_j,\qquad
+v_j=\frac{\lambda_ju_j}{\operatorname{Tr}\sqrt s},\qquad
+\tau_j=\frac{\sqrt x P_j\sqrt x}{u_j}.
+$$
+
+Both $u,v$ are strictly positive probability vectors and are linearly independent. The preparation channel sends them to $x$ and $\sqrt s/\operatorname{Tr}\sqrt s$. If data processing were equality, the finite-dimensional Petz equality theorem would give a recovery channel recovering both classical distributions. Its composite with preparation, followed by diagonal readout, is a two-by-two stochastic map fixing the two independent vectors $u,v$, and therefore is the identity. It would perfectly distinguish the pure states $\tau_0,\tau_1$.
+
+These states are not orthogonal. Their overlap vanishes precisely if the off-diagonal matrix entry of $x$ in the eigenbasis of $A$ vanishes. That would give $[x,A]=0$ and then $[x,\sqrt s]=0$, contradicting the hypothesis. Thus data processing is strict. Undoing the common trace normalization gives
+
+$$
+D(x\Vert\sqrt s)<-\operatorname{Tr}x\log A
+=\operatorname{Tr}x\log T.
+$$
+
+Since $A=T^{-1}$, this proves (485.1) by expansion. $\square$
+
+**Theorem 485.2 (positive signed-budget baseline with fixed faithful marginals).** On two qubits choose
+
+$$
+x=\operatorname{diag}(2/3,1/3),\qquad
+s=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix},\qquad
+H_0=\operatorname{diag}(1,-1),
+$$
+
+and, for $0<\eta<1/6$, set
+
+$$
+\begin{aligned}
+\sigma&=\frac{I_E}{2}\otimes s,\\
+\rho_\eta&=\frac{|0\rangle\langle0|}{2}\otimes(x+\eta H_0)
++\frac{|1\rangle\langle1|}{2}\otimes(x-\eta H_0),
+\qquad \Phi=\operatorname{Tr}_E.
+\end{aligned}
+\tag{485.2}
+$$
+
+The reference and both source marginals are fixed, all inputs are faithful, and the actual ordinary return is $\Gamma=I_E/2\otimes x$, independent of $\eta$. The actual entropy loss satisfies
+
+$$
+\begin{aligned}
+\Delta_\eta
+&=D(\rho_\eta\Vert\sigma)-D(x\Vert s)
+=D(\rho_\eta\Vert\Gamma)\\
+&=\frac12D(x+\eta H_0\Vert x)+\frac12D(x-\eta H_0\Vert x)
+=\frac94\eta^2+O(\eta^4)>0.
+\end{aligned}
+\tag{485.3}
+$$
+
+Nevertheless the corrections (480.1) have a positive baseline:
+
+$$
+\kappa_\eta\longrightarrow\kappa_0>0,
+\qquad
+\liminf_{\eta\downarrow0}\overline\kappa_\eta\ge\kappa_0.
+\tag{485.4}
+$$
+
+In particular neither correction admits a uniform upper bound by any function of $\Delta$ tending to zero as $\Delta\downarrow0$, even under these fixed-reference, fixed-marginal and uniformly faithful restrictions.
+
+Proof. Partial trace gives $X=x$ and the environment marginal $I_E/2$. The product reference has $C=I_E\otimes s^{-1/2}xs^{-1/2}$, and congruence gives exactly $\Gamma=I_E/2\otimes x$. The logarithms of the two blocks in $\rho_\eta$ give (485.3). The Taylor expansion is even in $\eta$, and its quadratic coefficient is $\tfrac12(1/x_0+1/x_1)=9/4$. Strict entropy positivity holds for every $\eta\ne0$.
+
+At $\eta=0$, the source equals $\Gamma$, the loss is zero, and the two complementary entropies factor across $E$. Lemma 485.1 gives
+
+$$
+\mathcal Q_0=D(x\Vert s)+D(x\Vert T^2)<0.
+$$
+
+Equation (480.5) then yields $\kappa_0=-\mathcal Q_0>0$. All positive-matrix square roots and logarithms are continuous near this faithful pair, so $\kappa_\eta\to\kappa_0$. Since $\overline\kappa_\eta\ge\kappa_\eta$, the second assertion follows.
+
+There is no spectral degeneration: $\lambda_{\min}(\sigma)=1/8$, $\lambda_{\min}(\rho_\eta)>1/12$, and the output likelihood and $Z_\eta$ stay in compact positive definite sets as $\eta\downarrow0$. Finally
+
+$$
+\|\rho_\eta-\Gamma\|_1=2\eta,
+\qquad \frac{\|\rho_\eta-\Gamma\|_1^2}{\Delta_\eta}\longrightarrow\frac{16}{9}.
+\tag{485.5}
+$$
+
+Thus the obstruction concerns the uncentered signed-budget method: the actual return remains close, and its exact entropy is $\Delta_\eta$. $\square$
+
+**Theorem 485.3 (equal-prior Gaussian risk for the same source/return pair).** Let $N\to\infty$ and $\eta=\eta_N\downarrow0$ satisfy $N\eta_N^2\to\tau\in(0,\infty)$. In the binary test between $\rho_{\eta_N}^{\otimes N}$ and its actual ordinary return $\Gamma^{\otimes N}$, with priors $1/2,1/2$, the optimal error converges to
+
+$$
+\Phi_{\rm G}\!\left(-\frac{\sqrt{\tau I}}2\right)
+=\Phi_{\rm G}\!\left(-\frac{3\sqrt{2\tau}}4\right),
+\qquad I=\frac92,
+\tag{485.6}
+$$
+
+where $\Phi_{\rm G}$ is the standard normal distribution function. Equivalently,
+
+$$
+h(\rho_{\eta_N}^{\otimes N},\Gamma^{\otimes N})
+\longrightarrow1-2\Phi_{\rm G}\!\left(-\frac{3\sqrt{2\tau}}4\right),
+\qquad N\Delta_{\eta_N}\longrightarrow\frac94\tau.
+\tag{485.7}
+$$
+
+Proof. Both hypotheses are diagonal in the product basis indexed by $(e,j)$. Under $\Gamma$, coordinate $(e,j)$ has probability $x_j/2$. Its source likelihood is $1+\eta U(e,j)$, with
+
+$$
+U(0,0)=1/x_0,\quad U(0,1)=-1/x_1,\quad
+U(1,0)=-1/x_0,\quad U(1,1)=1/x_1.
+$$
+
+Thus $\mathbb E_\Gamma U=0$ and $\mathbb E_\Gamma U^2=1/x_0+1/x_1=I=9/2$. The log likelihood ratio is
+
+$$
+L_N=\sum_{i=1}^N\log(1+\eta U_i)
+=\eta\sum_{i=1}^NU_i-\frac{\eta^2}{2}\sum_{i=1}^NU_i^2+O(N|\eta|^3),
+\tag{485.8}
+$$
+
+with a uniform deterministic remainder because $U$ is bounded. Since $N|\eta|^3\to0$, the central limit theorem and law of large numbers give under $\Gamma^{\otimes N}$
+
+$$
+L_N\ \Rightarrow\ \mathcal N(-\tau I/2,\tau I).
+$$
+
+Under the source, $\mathbb E_{\rho_\eta}U=\eta I$ and $\operatorname{Var}_{\rho_\eta}U\to I$. The bounded triangular-array central limit theorem and the corresponding law of large numbers applied to (485.8) give
+
+$$
+L_N\ \Rightarrow\ \mathcal N(+\tau I/2,\tau I).
+$$
+
+For equal priors the likelihood-ratio threshold is zero, so each limiting conditional error equals $\Phi_{\rm G}(-\sqrt{\tau I}/2)$. Ties have vanishing probability since the limiting laws are continuous. Dephasing in the common diagonal basis leaves both states unchanged; the diagonal part of every quantum effect has the same expectations. Hence the likelihood-ratio test is an optimal collective POVM among all quantum tests, which proves the converse as well as achievability. Finally the exact equal-prior formula $P_{\rm err}=(1-h)/2$ and (485.3) give (485.7). $\square$
+
+For this source/return pair, partial trace gives $x$ under both hypotheses, so the retained experiment has optimal error exactly $1/2$. The same ordinary decoder returns $\Gamma$ from this common output. The nondegenerate risk in (485.6) concerns precisely the signal lost on that compression. It coexists with bounded $N\Delta_\eta$ and the strictly positive source-dependent correction baseline. It neither refutes the ordinary-return estimate nor changes the separate decoder-only hypotheses of §481.
+
+## 追加锚（本行以下为增补区）

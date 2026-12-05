@@ -1,0 +1,64 @@
+**Theorem 485.2 (positive signed-budget baseline with fixed faithful marginals).** On two qubits choose
+
+$$
+x=\operatorname{diag}(2/3,1/3),\qquad
+s=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix},\qquad
+H_0=\operatorname{diag}(1,-1),
+$$
+
+and, for $0<\eta<1/6$, set
+
+$$
+\begin{aligned}
+\sigma&=\frac{I_E}{2}\otimes s,\\
+\rho_\eta&=\frac{|0\rangle\langle0|}{2}\otimes(x+\eta H_0)
++\frac{|1\rangle\langle1|}{2}\otimes(x-\eta H_0),
+\qquad \Phi=\operatorname{Tr}_E.
+\end{aligned}
+\tag{485.2}
+$$
+
+The reference and both source marginals are fixed, all inputs are faithful, and the actual ordinary return is $\Gamma=I_E/2\otimes x$, independent of $\eta$. The actual entropy loss satisfies
+
+$$
+\begin{aligned}
+\Delta_\eta
+&=D(\rho_\eta\Vert\sigma)-D(x\Vert s)
+=D(\rho_\eta\Vert\Gamma)\\
+&=\frac12D(x+\eta H_0\Vert x)+\frac12D(x-\eta H_0\Vert x)
+=\frac94\eta^2+O(\eta^4)>0.
+\end{aligned}
+\tag{485.3}
+$$
+
+Nevertheless the corrections (480.1) have a positive baseline:
+
+$$
+\kappa_\eta\longrightarrow\kappa_0>0,
+\qquad
+\liminf_{\eta\downarrow0}\overline\kappa_\eta\ge\kappa_0.
+\tag{485.4}
+$$
+
+In particular neither correction admits a uniform upper bound by any function of $\Delta$ tending to zero as $\Delta\downarrow0$, even under these fixed-reference, fixed-marginal and uniformly faithful restrictions.
+
+Proof. Partial trace gives $X=x$ and the environment marginal $I_E/2$. The product reference has $C=I_E\otimes s^{-1/2}xs^{-1/2}$, and congruence gives exactly $\Gamma=I_E/2\otimes x$. The logarithms of the two blocks in $\rho_\eta$ give (485.3). The Taylor expansion is even in $\eta$, and its quadratic coefficient is $\tfrac12(1/x_0+1/x_1)=9/4$. Strict entropy positivity holds for every $\eta\ne0$.
+
+At $\eta=0$, the source equals $\Gamma$, the loss is zero, and the two complementary entropies factor across $E$. Lemma 485.1 gives
+
+$$
+\mathcal Q_0=D(x\Vert s)+D(x\Vert T^2)<0.
+$$
+
+Equation (480.5) then yields $\kappa_0=-\mathcal Q_0>0$. All positive-matrix square roots and logarithms are continuous near this faithful pair, so $\kappa_\eta\to\kappa_0$. Since $\overline\kappa_\eta\ge\kappa_\eta$, the second assertion follows.
+
+There is no spectral degeneration: $\lambda_{\min}(\sigma)=1/8$, $\lambda_{\min}(\rho_\eta)>1/12$, and the output likelihood and $Z_\eta$ stay in compact positive definite sets as $\eta\downarrow0$. Finally
+
+$$
+\|\rho_\eta-\Gamma\|_1=2\eta,
+\qquad \frac{\|\rho_\eta-\Gamma\|_1^2}{\Delta_\eta}\longrightarrow\frac{16}{9}.
+\tag{485.5}
+$$
+
+Thus the obstruction concerns the uncentered signed-budget method: the actual return remains close, and its exact entropy is $\Delta_\eta$. $\square$
+

@@ -1,0 +1,31 @@
+## 483. Strict faithful physical separation and rational certificates
+
+Use two qubits $E,R$, the fixed physical channel $\Phi=\operatorname{Tr}_E$, and the isometries
+
+$$
+V_0|j\rangle=|j\rangle_E|j\rangle_R,
+\qquad V_1|j\rangle=|1-j\rangle_E|j\rangle_R.
+\tag{483.1}
+$$
+
+The ranges are orthogonal and exhaust $E\otimes R$. For faithful real two-by-two densities $r,s$ let $p=\operatorname{diag}r$, $q=\operatorname{diag}s$, viewed as diagonal matrices, and set
+
+$$
+\begin{aligned}
+t&=\frac45,\qquad T=\operatorname{diag}(p_j/q_j),\qquad G=\sqrt s T\sqrt s,\\
+\rho&=tV_0rV_0^*+(1-t)V_1pV_1^*,\\
+\sigma&=tV_0sV_0^*+(1-t)V_1qV_1^*.
+\end{aligned}
+\tag{483.2}
+$$
+
+The actual retained states are $X=p$, $S=q$. The two Kraus operators $K_e=\langle e|_E\otimes I_R$ obey $\sum_eK_e^*K_e=I$, and give exactly
+
+$$
+C=I_E\otimes T,\qquad
+\Gamma=tV_0GV_0^*+(1-t)V_1pV_1^*.
+\tag{483.3}
+$$
+
+Each state in (483.2) and (483.3) is faithful on the entire four-dimensional space. Thus these are actual partial-trace examples, with no freely assigned loss or independently selected return.
+
