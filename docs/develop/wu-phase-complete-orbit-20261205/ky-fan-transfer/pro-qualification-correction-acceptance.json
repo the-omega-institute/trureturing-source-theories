@@ -1,0 +1,26 @@
+{
+  "base_sha": "d06b11604668f05705e8c7ff45f6d46ae56041ba",
+  "immutable_prefix_bytes": 375712,
+  "immutable_prefix_sha256": "4c663a42006d5aca0b2516e68f3b5f071ca0838fb3b58aad4ef91fe5e326377f",
+  "source_sha256": "4ba6e05e7a51ad67e2676b1d1251f6549a31c762c249e7c1c1a77b70e3806133",
+  "source_lines": 4639,
+  "coarse_fallbacks": 0,
+  "old_context_records_preserved": 1134,
+  "old_context_files_extended_once": 138,
+  "old_metadata_and_dispositions_unchanged": true,
+  "new_nonformal_section_atom": {
+    "atom_id": "3398bda3b5d2dd9154a4bd5755356fa83fbb276b2a275dee6c9ab91ffcf2beff",
+    "lead": "## 177. Correction of the Pro-response qualification",
+    "start_byte": 375713,
+    "end_byte": 377390
+  },
+  "formalization_targets_unchanged": 9,
+  "exact_native_current_context_readbacks": 10,
+  "new_exact_atom_readback": true,
+  "mathematical_statements_and_author_review_replay_bytes_unchanged": true,
+  "fresh_mathematical_replays": "Already passed at #454; proof, author and checker bytes unchanged, so no repeat needed.",
+  "capacity": "PASS",
+  "reader_link_tests": "PASS",
+  "main_repository_mutated": false,
+  "lean_jobs_started": 0
+}
