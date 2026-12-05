@@ -1,0 +1,15 @@
+**Definition 415.1 (supported experiment and full spectral counts).** Let $\Phi:\mathcal B(H)\to\mathcal B(H')$ be any finite-dimensional CPTP map, and let $\rho,\sigma$ be densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write
+
+$$
+\begin{aligned}
+X&=\Phi(\rho),&\sigma'&=\Phi(\sigma),&
+a&=D(\rho\Vert\sigma)-D(X\Vert\sigma'),\\
+\Omega&=\{(\log s-\log r)/2:s\in\operatorname{spec}_{+}\sigma,
+                         \ r\in\operatorname{spec}_{+}\sigma'\},\\
+M&=|\Omega|,&D_{\rm freq}&=|\Omega-\Omega|\le M(M-1)+1.
+\end{aligned}
+\tag{415.1}
+$$
+
+Here $\operatorname{spec}_{+}$ lists distinct strictly positive eigenvalues, and all real differences, including negative and zero differences, are counted. No small positive eigenvalue is discarded. The references may be singular on their ambient carriers. The entropy $a$ is the actual discarded relative entropy of the displayed source, not a reference-spectrum proxy. It is finite and nonnegative. Use $f$, $d_{\rm B}^2=2(1-f)$, $d_1=\|\cdot\|_1/2$, $\beta$ and the supported $\mathcal R_t$ with its fixed CPTP completion exactly as in §391. In particular $\mathcal R_0$ is the actual ordinary Petz map for $(\sigma,\Phi)$.
+

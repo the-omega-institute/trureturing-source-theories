@@ -1,0 +1,27 @@
+**Proposition 421.2 (conditional strict-score transfer for the same compressor).** In the retained-qubit case of Theorem 421.1, suppose $\eta>0$, $\Delta>0$ and $\|\rho-Y\|_1^2>(6+\eta)\Delta$. If an applicable source budget $b$ satisfies
+
+$$
+2\sqrt b<\bigl(\sqrt{6+\eta}-\sqrt{6+\eta/2}\bigr)\sqrt\Delta,
+\tag{421.5}
+$$
+
+then $\Delta_T>0$ and the actual compressed ordinary score obeys
+
+$$
+\frac{\|X-Y_1\|_1^2}{\Delta_T}>6+\eta/2.
+\tag{421.6}
+$$
+
+In particular each $b=o(\Delta)$ budget of Theorem 421.1 preserves a fixed strict margin eventually. This criterion is conditional on the specified physical compressor satisfying its budget.
+
+Proof. Exact benchmark reversal and trace contraction for the same $\mathcal R_0$ give
+
+$$
+\|\rho-Y\|_1
+\le\|\rho-\mathcal R_0(X)\|_1+\|\mathcal R_0(X-Y_1)\|_1
+\le2\sqrt b+\|X-Y_1\|_1.
+\tag{421.7}
+$$
+
+The premise implies $\|X-Y_1\|_1>\sqrt{6+\eta/2}\sqrt\Delta$. If $\Delta_T=0$, supported Petz equality for the actual retained partial trace gives $X=Y_1$, a contradiction. Since $0<\Delta_T\le\Delta$, division proves (421.6). No benchmark approximation or Gram-error budget enters this ordinary reverse. $\square$
+

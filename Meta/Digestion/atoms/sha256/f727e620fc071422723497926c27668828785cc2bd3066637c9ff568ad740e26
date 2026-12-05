@@ -1,0 +1,101 @@
+**Theorem 420.2 (factorial remainder, geometric rate and fixed-width rate).** In Theorem 419.1 put $W=\max(B,B')/4$. For $0<E\le1$, take any integer $k\ge1$ with
+
+$$
+\varepsilon_k=\frac{W^k}{k!}\le\min\{1,\sqrt E\}.
+\tag{420.3}
+$$
+
+Then for an absolute constant $C_0$,
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))\le\min\{2,C_0 kE\}.
+\tag{420.4}
+$$
+
+In particular, with absolute $C$ and for $0<E\le1$,
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))
+\le\min\{2,CE[1+B+B'+\log(1/E)]\}.
+\tag{420.5}
+$$
+
+For every fixed $W>0$ there is $C_W<\infty$, uniform in dimensions, source rank, window locations and spectra within these width bounds, such that
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))
+\le\min\left\{2,C_WE\left[1+
+\frac{\log(1/E)}{\log(e+\log(1/E))}\right]\right\}.
+\tag{420.6}
+$$
+
+For $W=0$ take $k=1$ in (420.4). For $E=0$ the error is zero by Petz equality, since then $a=0$. For $E>1$ the intrinsic upper bound two applies; equivalently (420.5) extends using $\log_+(1/E)$ and an enlarged constant.
+
+Proof. Center the two log windows separately at their midpoints. Subtracting these scalars from the supported logarithms changes $A_t$ by one scalar phase, preserving its marginal and leaving $A_0$ unchanged. In each true tail replace the centered log by zero. Let $H,H'$ be the resulting centered clipped logarithms divided by two, so $\|H\|\le B/4$, $\|H'\|\le B'/4$. Define
+
+$$
+F_t=(e^{itH}\otimes I)V e^{-itH'}\sqrt X.
+$$
+
+There is no alteration inside either window. The splitting and actual tail calculation (419.4) now give
+
+$$
+\|A-F\|_{L^2(\beta;{\rm HS})}
+\le2(\sqrt{p_{\rm in}}+\sqrt a)+2\sqrt{p_{\rm out}}.
+\tag{420.7}
+$$
+
+Only the irrelevant scalar phase in $A$ was changed before taking this norm. In particular the tail probability used here is measured on the actual rotated state before changing its input phase.
+
+For a Hermitian $J$ with $\|J\|\le W$, approximate $e^{itJ}$ by $T_{k-1}(itJ)=\sum_{j=0}^{k-1}(itJ)^j/j!$. The real-parameter integral remainder and the spectral theorem give the full estimate
+
+$$
+\sup_{|t|\le1}\|e^{itJ}-T_{k-1}(itJ)\|
+\le\frac{\|J\|^k}{k!}\le\frac{W^k}{k!}=\varepsilon_k.
+\tag{420.8}
+$$
+
+For a scalar spectral point $x$, the remainder integral has integrand derivative of modulus $|x|^k$, so (420.8) has no additional $e^W$ factor. It holds also for $k=1$. Replace both exponentials in $F_t$ by these Taylor polynomials and call the resulting amplitude $G_t$. It is a polynomial of degree at most $2(k-1)$, and $G_0=F_0=A_0$. The approximate factors have operator norm at most $1+\varepsilon_k\le2$. Splitting their product, using $V^*V=Q_\sigma$ and $\|\sqrt X\|_{\rm HS}=1$, gives the precise amplitude comparison
+
+$$
+\sup_{|t|\le1}\|G_t-F_t\|_{\rm HS}
+\le\varepsilon_k+(1+\varepsilon_k)\varepsilon_k
+\le3\varepsilon_k\le3\sqrt E.
+\tag{420.9}
+$$
+
+Use the fixed POVM of Lemma 415.3. Its $\widetilde q_i(t)=\|(\sqrt{E_i}\otimes I)G_t\|_{\rm HS}^2$ are nonnegative real polynomials of degree at most $4(k-1)$, though their sum need not be one away from zero. The probability-root comparison remains valid for these amplitudes without normalization. On $[-1,1]$ write $b_1=\beta(1)>0$. Combining (415.5), (420.7), and (420.9) in the $L^2$ norm over both time and outcome index gives
+
+$$
+\begin{aligned}
+\left[\int_{-1}^1\sum_i(\sqrt{\widetilde q_i(t)}-\sqrt{p_i})^2dt\right]^{1/2}
+&\le b_1^{-1/2}(3\sqrt a+2\sqrt{p_{\rm in}}+2\sqrt{p_{\rm out}})
+       +3\sqrt{2E}\\
+&\le\left(\sqrt{17/b_1}+3\sqrt2\right)\sqrt E.
+\end{aligned}
+\tag{420.10}
+$$
+
+Apply Lemma 420.1 with $L=4(k-1)$ and sum. At zero this sum is exactly the quantum Bures square, by $G_0=A_0$ and (415.5). For example one may take
+$C_0=(48/\pi)(\sqrt{17/b_1}+3\sqrt2)^2$, proving (420.4).
+
+To obtain (420.5), let $\ell=\log(1/E)\ge0$ and choose an integer
+
+$$
+k\ge\max\{1,2eW,\ell/(2\log2)\}.
+\tag{420.11}
+$$
+
+Since $k!\ge(k/e)^k$, the full remainder satisfies $W^k/k!\le(eW/k)^k\le2^{-k}\le\sqrt E$ (for $W=0$ the remainder is zero). Taking the least such integer gives $k=O(1+B+B'+\ell)$.
+
+For the sharper fixed-$W>0$ choice, choose a sufficiently large fixed integer $k_W$ and set
+
+$$
+k=\max\left\{k_W,\left\lceil\frac{4(1+\ell)}{\log(e+\ell)}\right\rceil\right\}.
+\tag{420.12}
+$$
+
+For all sufficiently large $\ell$, depending only on $W$, this $k$ satisfies $\log(k/(eW))\ge\tfrac12\log(e+\ell)$, and hence $k\log(k/(eW))\ge2(1+\ell)\ge\ell/2$. For the remaining bounded interval of $\ell$, enlarge $k_W\ge W$ until $W^k/k!\le e^{-\ell/2}$ there; the remainder is decreasing once $k\ge W$. This proves (420.3) for all $0<E\le1$, with a fixed coefficient in (420.12), and $k=O_W(1+\ell/\log(e+\ell))$. Equation (420.4) yields (420.6). If $W=0$, both clipped generators vanish and $k=1$ is exact. All these approximations act only on phases in the proof and preserve the actual ordinary-time amplitude exactly. $\square$
+
+If the windows cover both full positive log spectra, then $p_{\rm in}=p_{\rm out}=0$ and $E=a$. Thus bounded full-support widths give $O(a[1+\log(1/a)])$, and fixed widths give the stronger $O_W(a[1+\log(1/a)/\log(e+\log(1/a))])$ as $a\downarrow0$. If the windows omit positive eigenvalues, their actual source masses in (419.1) remain in $E$ even when the omitted reference mass is tiny.
+

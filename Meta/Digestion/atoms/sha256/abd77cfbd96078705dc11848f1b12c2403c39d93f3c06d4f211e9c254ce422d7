@@ -1,0 +1,23 @@
+**Theorem 416.1 (pure-source $O(M)$ with no spectral floor).** If $\rho$ in Definition 415.1 is pure, then
+
+$$
+d_{\rm B}^2(\rho,\mathcal R_0(X))
+\le\min\{2,K_Ma\},\qquad K_M=\frac{2M}{2\log2-1}.
+\tag{416.1}
+$$
+
+The count uses the full positive reference spectra and is independent of Kraus rank, spectral separation and the sizes of nonzero eigenvalues.
+
+Proof. For distinct real frequencies $\omega_1,\ldots,\omega_d$, let $\mathcal V$ be their scalar exponential span in $L^2(\beta(t)dt)$. Its continuous representatives make point evaluation well defined. For an orthonormal basis $(e_j)$ set $K(x)=\sum_j|e_j(x)|^2$. Then $\int\beta K=d$, and for any Hilbert-valued member $F$ of the span,
+$\|F(x)\|^2\le K(x)\|F\|_\beta^2$. Since $(\log\beta)'(t)=-\pi\tanh(\pi t/2)$, translation $F_x(t)=F(t-x)$ gives
+
+$$
+e^{-\pi|x|}\|F(0)\|^2\le K(x)\|F\|_\beta^2,
+\qquad
+\int e^{-\pi|x|}\beta(x)dx
+=2\int_1^\infty\frac{du}{u(1+u)^2}=2\log2-1.
+\tag{416.2}
+$$
+
+Integrating proves $\|F(0)\|^2\le d\|F\|_\beta^2/(2\log2-1)$. Apply this to $F(t)=((I-\rho)\otimes I)A_t$, whose frequency count is at most $M$. Purity and (415.2) give $\|F(t)\|^2=1-f_t^2\le-2\log f_t$. Hence its average is at most the actual $a$, and $d_{\rm B}^2(\rho,\mathcal R_0(X))\le2(1-f_0^2)$ proves (416.1). This full-line weighted argument does not assert a linear-dimensional endpoint estimate on an unweighted interval. $\square$
+
