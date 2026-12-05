@@ -1,0 +1,24 @@
+**Proposition 217.2 (sufficient high-spectator condition at $\beta_c=0$).** Fix real $p>1$ and $\beta_w>0$. Set $\alpha=\alpha_w$ and $C=P/8-\alpha\ell>0$. If
+
+$$
+2\alpha\ell+\frac{U_w^2}{4C}\le\frac12,
+$$
+
+then the entire crossed family has $\Delta\ge0$ at $\beta_c=0$. The condition holds for all sufficiently large $\beta_w$ at fixed $p$. Each such $\beta_w$ also has an interval $0\le\beta_c<\varepsilon_w$ on which the entire family has the sign.
+
+Proof. At $\beta_c=0$ the cold mixed pair has equal deficits $C_m(w)=P(1-M)(1+w^2)/8-\alpha e(h)$, and the cold pure pair has equal deficits $C_P(w)=C+Pw^2/8$. All are nonnegative. Therefore each of the two actual-corner geometric means is nondecreasing in $w^2$, while its required threshold $PM(1-w^2)/8$ decreases. It suffices to take $w=0$.
+
+The first mean is at least $G_w+C_m(0)$ by the product inequality in §216. The second equals $\sqrt{(C+m_w)^2-\eta_w^2}$ and is at least $C+m_w-\eta_w^2/C$. Here $m_w\ge0$ and the estimate follows from
+
+$$
+\sqrt{a^2-d^2}=a-\frac{d^2}{a+\sqrt{a^2-d^2}}\ge a-\frac{d^2}{a}\qquad(a>0,\ |d|\le a).
+$$
+
+Subtracting $PM/8$ and substituting the exact means gives the lower bound
+
+$$
+[G_w-\alpha S(d_w)]+(P/4+U_w/2)(1-M)-2\alpha e(h)-\frac{U_w^2h^2}{4C}.
+$$
+
+Lemma 215.2 makes the first bracket strictly positive. Lemma 217.1 bounds the rest below by $[1/2-2\alpha\ell-U_w^2/(4C)]h^2\ge0$. This proves a strict four-gap margin, uniformly in the compact $(\lambda,v)$ domain. Since $\alpha_w,U_w\to0$ at fixed $p$ as $\beta_w\to\infty$, the displayed sufficient condition eventually holds. Continuity of the actual four gaps and threshold preserves the uniform strict margin for a small interval of positive $\beta_c$ at the fixed $\beta_w$. This continuity assertion alone is local in $\beta_c$; the next theorem supplies a uniform tail. $\square$
+

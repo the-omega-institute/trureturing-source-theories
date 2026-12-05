@@ -1,0 +1,20 @@
+**Theorem 216.1 (crossed rank-two sign for $\beta_w\le\log7$).** For every real $p>1$, every $0\le\beta_w\le\log7$, every finite $\beta_c\ge0$ and every $\lambda\in[0,1]$, the entire physical crossed family of §214 has $\Delta\ge0$.
+
+Proof. Put $X=e^{\beta_w}\in[1,7]$. Since $\alpha\le1/2$ and $P\ge4$, the actual spectator occupation deficits obey
+
+$$
+\frac{\delta_w(P_0)}P\ge f_0(X):=\frac{X}{2(1+X)}-\frac{\log(1+X)}8,\qquad
+\frac{\delta_w(P_1)}P\ge f_1(X):=\frac1{2(1+X)}-\frac{\log(1+X^{-1})}8.
+$$
+
+The derivatives are $f_0'=(3-X)/[8(1+X)^2]$ and $f_1'=(1-3X)/[8X(1+X)^2]<0$. On $[1,2]$ the endpoint bounds are $f_0>13/80$ and $f_1>5/48$, using $\log2<7/10$ and $\log(3/2)<1/2$. On $[2,3]$ they are $f_0>37/192$ and $f_1>1/12$, using $\log3<9/8$ and $\log(4/3)<1/3$. The exponential series through degrees three and four gives the respective bounds on $\log2$ and $\log3$. The other bounds use $\log(1+s)<s$. Both products $65/3840$ and $37/2304$ exceed $1/64$.
+
+On $[3,7]$ both functions are decreasing. At $X=7$, the bounds $\log8<21/10$ and $\log(8/7)<1/7$ give $f_0>7/40$ and $f_1>5/112$. Their product equals $1/128$. Thus throughout $[1,7]$,
+
+$$
+G_w:=\sqrt{\delta_w(P_0)\delta_w(P_1)}>
+P/\sqrt{128}\ge1/\sqrt8>\log2/2.
+$$
+
+The last strict inequality follows from $1/8>49/400$ and $\log2<7/10$. Lemma 215.1 gives the cold shortfall $B_{c,\alpha}=[\alpha\log2-\delta_c(I/2)]_+\le\log2/2$, using the one-mode sign. The four actual corners are nonnegative by §214. Their two geometric means together are at least $G_w+\sqrt{\delta_c(Q_0)\delta_c(Q_1)}$, hence at least $U_cv(1-v)\ge U_cMv(1-v)$. Theorem 208.1 proves the sign throughout the declared interval. $\square$
+

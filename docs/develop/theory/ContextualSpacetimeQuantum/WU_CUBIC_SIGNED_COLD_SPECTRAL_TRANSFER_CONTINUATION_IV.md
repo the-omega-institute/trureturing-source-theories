@@ -1097,3 +1097,410 @@ The native independent review `wu-common-split-minimum-audit-01a1da1d-20261205`,
 The new substantive proof targets for [Requests #1256, comment 7436915584](https://github.com/the-omega-institute/trureturing-requests/issues/1256#issuecomment-7436915584) are Theorem 208.1, Corollary 208.2, Theorems 209.1, 210.1, 210.2 and 212.1, and Propositions 211.1 and 212.2. The original sign is proved here for all common assigned spectra at all finite nonnegative two temperatures and real $p>1$, and for separately assigned spectra satisfying Theorem 210.2's explicit bound at strictly positive temperatures. Arbitrary separately assigned spectra outside that neighborhood, independently rotated warm frames, generic $U(4)$ eigenframes, the universal two-mode and higher-mode/all-sign inequality (3.54), and Conjecture 3.14 remain open on this line. No Lean/kernel verification, frozen membership or official Wu acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 214. Crossed rank two: pinned family and actual endpoint deficits
+
+This append continues [Theory #463](https://github.com/the-omega-institute/trureturing-source-theories/pull/463), §§203–207, at source revision `36b6d7d4169f01483e1db267221c04631df4d306`, and [Theory #464](https://github.com/the-omega-institute/trureturing-source-theories/pull/464), §§208–213, at release `45d1468f4aeb1ae131b21011f2fe0ca6d4030d6b`. It extends the sign to crossed rank-two spectra in two temperature sectors and bounds the remaining temperature domain for each fixed exponent. It leaves all predecessor bytes and claims intact. The earlier small-spectator sector, previously recorded only in Requests, is proved in Theorem 216.1. The new main statements are Lemmas 215.1–215.2, Theorem 216.2 and Theorem 218.1.
+
+Use Jinsong Wu, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), Theorem 3.1 and [(3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54), with exactly the density normalization of §203. Put
+
+$$
+\begin{gathered}
+p>1,\quad p'=p/(p-1),\quad r=1/p,\quad b=1-r,\quad P=pp'=1/(rb)\ge4,\\
+0\le\beta_w,\beta_c<\infty,\quad X_j=e^{\beta_j},\quad t_j=e^{\beta_j/p},\quad
+\gamma_j=\frac{P}{2(1+X_j)},\quad T_j=t_j^{p-1}+t_j,\quad U_j=\gamma_jT_j,\\
+d_j=\frac{\operatorname{diag}(1,X_j)}{1+X_j},\qquad
+\alpha_j=A_p(\beta_j),\quad \alpha=\min(\alpha_w,\alpha_c),\\
+A_p(\beta)=\frac{P}{\beta[\coth(r\beta/2)+\coth(b\beta/2)]}\quad(\beta>0),\qquad A_p(0)=\frac12.
+\end{gathered}
+$$
+
+The labels $w,c$ mean spectator and subsequently rotated mode; both are actual finite inverse temperatures. The signed jumps in warm-first order $00,01,10,11$ are $J_w=e\otimes I=E_{02}+E_{13}$ and $J_c=Z\otimes e=E_{01}-E_{23}$, with $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. For a normalized density $\rho$, actual empty occupation $z_j$, ordinary traces, and natural logarithms, retain
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j\left[1+(X_j-1)z_j-t_j^{p-1}\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)-t_j\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)\right],\\
+\Delta(\rho)&=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert d_w\otimes d_c).
+\end{aligned}
+$$
+
+Assign spectrum $(\lambda,0)$ to the even block $(00,11)$ and $(1-\lambda,0)$ to the odd block $(01,10)$, for every $\lambda\in[0,1]$. Allow every complex eigenframe within each block and every subsequent physical $I\otimes O$, $O\in U(2)$. This is the entire family used below. Write $P_i=|i\rangle\langle i|$, $\tau=\operatorname{diag}(\lambda,1-\lambda)$, $\sigma=O\tau O^\ast$, $Q_i=OP_iO^\ast$, and $v=|O_{01}|^2$. The four actual frame endpoints, in order $(++),(--),(+-),(-+)$, are
+
+$$
+P_0\otimes\sigma,\quad P_1\otimes(I-\sigma),\quad
+\tau\otimes Q_0,\quad (I-\tau)\otimes Q_1.
+$$
+
+For a qubit state $a$, let $\delta_{j,\alpha}(a)=E_j^{(1)}(a)-\alpha D_{\rm rel}(a\Vert d_j)$ use the same energy formula with jump $e$. Wu's one-mode Theorem 3.1 and $\alpha\le\alpha_j$ give $\delta_{j,\alpha}\ge0$. Each displayed warm factor commutes with $Z$. Thus the cold directed trace factors with $\operatorname{Tr}(a^bZa^rZ)=\operatorname{Tr}a=1$; the warm trace factors with the unit trace of the cold factor. Joint relative entropy is additive on these products. Consequently the physical corner gaps are exactly
+
+$$
+\begin{aligned}
+g_{++}&=\delta_w(P_0)+\delta_c(\sigma),&
+g_{--}&=\delta_w(P_1)+\delta_c(I-\sigma),\\
+g_{+-}&=\delta_w(\tau)+\delta_c(Q_0),&
+g_{-+}&=\delta_w(I-\tau)+\delta_c(Q_1),
+\end{aligned}
+$$
+
+where $\delta_j=\delta_{j,\alpha}$. In particular all four are nonnegative, including at $\lambda=0,1$. Set
+
+$$
+M=\lambda^r(1-\lambda)^b+\lambda^b(1-\lambda)^r\le1.
+$$
+
+The actual interference in Theorem 204.1 satisfies $2L(v)=U_cMv(1-v)$. The exact, physically attained four-gap criterion of Theorem 208.1 says that the entire frame family has $\Delta\ge0$ if and only if
+
+$$
+\mathcal G(v):=\sqrt{g_{++}g_{--}}+\sqrt{g_{+-}g_{-+}}\ \ge\ U_cMv(1-v)
+\qquad(0\le v\le1).
+$$
+
+This uses actual corners and the full joint Gibbs entropy. The auxiliary product/PPT criterion supplies an exact test, with no enlarged physical rotation domain. Rank loss uses $0^a=0$ for $a>0$ and $0\log0=0$. Positive homogeneous input mass multiplies $\Delta$ by that mass.
+
+## 215. Exact complementary pure shortfall and a sharp Gibbs-entropy floor
+
+For one mode suppress its subscript. The identities
+
+$$
+\alpha_*\beta=\frac{P(X+1-T)}{2(X-1)},\qquad
+\frac P4-\frac U2=\alpha_*\frac\beta2\tanh(\beta/2),\qquad \alpha_*=A_p(\beta)
+$$
+
+follow directly from (3.55), with continuous limits at zero. The function $A_p$ is nonincreasing: for $c>0$, the derivative of $\beta\coth(c\beta)$ has the sign of $\sinh(c\beta)\cosh(c\beta)-c\beta\ge0$. Hence $0<\alpha_*\le1/2$. Also $T\le X+1$, since $(e^{r\beta}-1)(e^{b\beta}-1)\ge0$, and $T\ge2\sqrt X$ by AM–GM.
+
+**Lemma 215.1 (exact nonnegative complementary pure shortfall).** Fix any real $p>1$, finite $\beta\ge0$, and $0\le\alpha\le\alpha_*$. A pure state of empty occupation $z$ has deficit
+
+$$
+q(z)=D_1+Hz-Uz(1-z),\quad
+D_1=\gamma-\alpha\log(1+X^{-1}),\quad
+D_0=\gamma X-\alpha\log(1+X),\quad H=D_0-D_1.
+$$
+
+Its complementary pair has the exact nonnegative maximal shortfall
+
+$$
+\begin{aligned}
+\max\left(0,\max_{0\le z\le1}\{Uz(1-z)-\sqrt{q(z)q(1-z)}\}\right)
+&=B_\alpha:=\max\{0,U/4-q(1/2)\}\\
+&=\max\left\{0,\alpha_*S(d)-(\alpha_*-\alpha)\log(2\cosh(\beta/2))\right\}.
+\end{aligned}
+$$
+
+In particular $B_{\alpha_*}=\alpha_*S(d)$.
+
+Proof. For a rank-one projection both directed traces equal $z(1-z)$, and its relative entropy is $\log(1+X)-\beta(1-z)$. This gives $q$. All its values are nonnegative by the one-mode theorem. Put $h_0=z(1-z)\in[0,1/4]$. Exact multiplication gives
+
+$$
+q(z)q(1-z)=D_0D_1+[H^2-U(D_0+D_1)]h_0+U^2h_0^2.
+$$
+
+Write $B=B_\alpha$. If $B\ge U/4$, or if $h_0\le B/U$, then $Uh_0-\sqrt{q(z)q(1-z)}\le B$ immediately. Otherwise subtract $(Uh_0-B)^2$ from the displayed product. The difference is affine in $h_0$; at $h_0=B/U$ it is the nonnegative product, and at $h_0=1/4$ it is $q(1/2)^2-(U/4-B)^2\ge0$ by the definition of $B$. It is therefore nonnegative between them, and squaring is reversible since $Uh_0-B\ge0$. This proves the upper bound. When $B>0$, $z=1/2$ attains it; when $B=0$, the external maximum with zero is necessary and gives the stated exact quantity.
+
+The midpoint is $q(1/2)=P/4-U/4-\alpha\log(2\cosh(\beta/2))$. Using the identities preceding the lemma and
+
+$$
+S(d)=\log(2\cosh(\beta/2))-(\beta/2)\tanh(\beta/2)
+$$
+
+gives the second formula. All quantities extend continuously to $\beta=0$. $\square$
+
+**Lemma 215.2 (pure occupation geometric mean dominates sharp Gibbs entropy).** At the mode's own coefficient $\alpha_*=A_p(\beta)$, the two occupation projections have deficits $D_0,D_1$ satisfying
+
+$$
+\sqrt{D_0D_1}\ge\alpha_*S(d)
+\qquad(p>1,\ 0\le\beta<\infty).
+$$
+
+The inequality is strict for $\beta>0$. At any smaller coefficient each occupation deficit increases, so the same lower bound remains valid.
+
+Proof. For $\beta>0$ put $y=\sqrt X>1$, $z=(y-1)/(y+1)$ and $u=\alpha_*\log(1+X^{-1})/\gamma$. Direct substitution of $\alpha_*\beta$ gives
+
+$$
+\frac{D_1}{\gamma}=1-u,\qquad
+\frac{D_0-D_1}{\gamma}=\frac{(X+1)T-4X}{X-1}\ge2yz,
+\qquad
+\frac{\alpha_*S(d)}\gamma=\frac{X+1-T}{X-1}+u\le z+u.
+$$
+
+Both comparisons use $T\ge2y$. Since $\alpha_*\le1/2$, $P\ge4$ and $\log(1+s)\le s$,
+
+$$
+0\le u\le u_*:=\frac{1+y^{-2}}4\le\frac12.
+$$
+
+The difference $F(u)=(1-u)(1-u+2yz)-(z+u)^2$ has derivative $-2y<0$, and exact factorization gives
+
+$$
+F(u_*)=\frac{(y-1)(3y+1)(y^2+1)}{2y(y+1)^2}>0.
+$$
+
+Thus $D_0D_1/\gamma^2\ge(1-u)(1-u+2yz)>(z+u)^2$, proving the strict claim. Continuity proves the tracial boundary. Decreasing the coefficient adds the nonnegative relative entropy times $\alpha_*-\alpha$ to each deficit. $\square$
+
+## 216. The enlarged small-spectator sector and the whole ordered sector
+
+**Theorem 216.1 (crossed rank-two sign for $\beta_w\le\log7$).** For every real $p>1$, every $0\le\beta_w\le\log7$, every finite $\beta_c\ge0$ and every $\lambda\in[0,1]$, the entire physical crossed family of §214 has $\Delta\ge0$.
+
+Proof. Put $X=e^{\beta_w}\in[1,7]$. Since $\alpha\le1/2$ and $P\ge4$, the actual spectator occupation deficits obey
+
+$$
+\frac{\delta_w(P_0)}P\ge f_0(X):=\frac{X}{2(1+X)}-\frac{\log(1+X)}8,\qquad
+\frac{\delta_w(P_1)}P\ge f_1(X):=\frac1{2(1+X)}-\frac{\log(1+X^{-1})}8.
+$$
+
+The derivatives are $f_0'=(3-X)/[8(1+X)^2]$ and $f_1'=(1-3X)/[8X(1+X)^2]<0$. On $[1,2]$ the endpoint bounds are $f_0>13/80$ and $f_1>5/48$, using $\log2<7/10$ and $\log(3/2)<1/2$. On $[2,3]$ they are $f_0>37/192$ and $f_1>1/12$, using $\log3<9/8$ and $\log(4/3)<1/3$. The exponential series through degrees three and four gives the respective bounds on $\log2$ and $\log3$. The other bounds use $\log(1+s)<s$. Both products $65/3840$ and $37/2304$ exceed $1/64$.
+
+On $[3,7]$ both functions are decreasing. At $X=7$, the bounds $\log8<21/10$ and $\log(8/7)<1/7$ give $f_0>7/40$ and $f_1>5/112$. Their product equals $1/128$. Thus throughout $[1,7]$,
+
+$$
+G_w:=\sqrt{\delta_w(P_0)\delta_w(P_1)}>
+P/\sqrt{128}\ge1/\sqrt8>\log2/2.
+$$
+
+The last strict inequality follows from $1/8>49/400$ and $\log2<7/10$. Lemma 215.1 gives the cold shortfall $B_{c,\alpha}=[\alpha\log2-\delta_c(I/2)]_+\le\log2/2$, using the one-mode sign. The four actual corners are nonnegative by §214. Their two geometric means together are at least $G_w+\sqrt{\delta_c(Q_0)\delta_c(Q_1)}$, hence at least $U_cv(1-v)\ge U_cMv(1-v)$. Theorem 208.1 proves the sign throughout the declared interval. $\square$
+
+**Theorem 216.2 (crossed rank-two sign for the full order $\beta_w\le\beta_c$).** For every real $p>1$, every $0\le\beta_w\le\beta_c<\infty$ and every $\lambda\in[0,1]$, the entire physical crossed family of §214 has $\Delta\ge0$.
+
+Proof. The elementary inequality
+
+$$
+\sqrt{(a+c)(b+d)}\ge\sqrt{ab}+\sqrt{cd}\qquad(a,b,c,d\ge0)
+$$
+
+follows on squaring from $(\sqrt{ad}-\sqrt{bc})^2\ge0$. Apply it to the actual corners and discard only nonnegative terms. With $G_w=\sqrt{\delta_w(P_0)\delta_w(P_1)}$ this gives
+
+$$
+\mathcal G(v)\ge G_w+\sqrt{\delta_c(Q_0)\delta_c(Q_1)}.
+$$
+
+Now $\alpha=\alpha_c\le\alpha_w$. Lemma 215.2 gives $G_w\ge\alpha_wS(d_w)\ge\alpha_cS(d_c)$. The second comparison holds because both $A_p(\beta)$ and $S(d_\beta)$ are nonnegative and nonincreasing; the entropy derivative is $-\beta e^\beta/(1+e^\beta)^2$. The cold pure empty occupations are $v,1-v$, in either order. Lemma 215.1 therefore gives
+
+$$
+\sqrt{\delta_c(Q_0)\delta_c(Q_1)}\ge U_cv(1-v)-\alpha_cS(d_c).
+$$
+
+Consequently $\mathcal G(v)\ge U_cv(1-v)\ge U_cMv(1-v)$. Apply Theorem 208.1. No spectral-gap division or independent optimization of complementary states was used. $\square$
+
+The same proof gives the useful sufficient condition $G_w\ge B_{c,\alpha}$ at arbitrary temperature order, with $B_{c,\alpha}$ the exact shortfall in Lemma 215.1. The high-spectator proof below also retains the mixed-state terms when that simpler condition is insufficient.
+
+## 217. Two scalar inequalities and the tracial rotated-mode prototype
+
+Put $h=2\lambda-1$, $S_\lambda=-\lambda\log\lambda-(1-\lambda)\log(1-\lambda)$ and $\ell=\log2$. Use $D=\lambda^b(1-\lambda)^r-\lambda^r(1-\lambda)^b$ and $e(h)=\ell-S_\lambda$.
+
+**Lemma 217.1 (overlap and entropy bounds).** For every real $p>1$ and every $h\in[-1,1]$,
+
+$$
+1-M\ge2rbh^2=2h^2/P,\qquad e(h)\le\ell h^2,\qquad |D|\le|h|.
+$$
+
+Proof. In the open interval direct differentiation gives $M''(h)=-4rbM(h)/(1-h^2)^2$. AM–GM gives $M(h)\ge\sqrt{1-h^2}$, so $M''\le-4rb$. Since $M(0)=1$ and $M'(0)=0$, integration on either side of zero gives the first bound. For the second,
+
+$$
+e(h)=\sum_{n\ge1}\frac{h^{2n}}{(2n)(2n-1)},\qquad
+\sum_{n\ge1}\frac1{(2n)(2n-1)}=\log2.
+$$
+
+Each $h^{2n}\le h^2$. Limits give both endpoint claims. Finally both weighted products defining $D$ lie between $\lambda$ and $1-\lambda$, so their difference has magnitude at most $|h|$. $\square$
+
+For completeness the exact one-qubit substitution used in both following proofs is recorded here. A state with eigenvalues $\lambda,1-\lambda$ and Bloch direction of $Z$-coordinate $w=1-2v$ has power diagonals $(s_a\pm d_aw)/2$, where $s_a=\lambda^a+(1-\lambda)^a$ and $d_a=\lambda^a-(1-\lambda)^a$. Thus
+
+$$
+\operatorname{Tr}(\rho^be\rho^re^\ast)
+=\frac{1+M-(1-M)w^2+2Dw}{4};
+$$
+
+the other directed trace changes $D$ to $-D$. Its relative entropy is $\log(2\cosh(\beta/2))-S_\lambda+\beta hw/2$. Write
+
+$$
+H=\gamma(X-1)-\alpha\beta,\qquad
+\phi=\frac P4-\frac U2-\alpha\log\cosh(\beta/2)=\delta_{\alpha}(I/2)\ge0.
+$$
+
+The pair of complementary mixed deficits has mean and half difference
+
+$$
+m=\phi+\frac U4(1-M)(1+w^2)-\alpha e(h),\qquad
+\eta=\frac w2[Hh-\gamma(t^{p-1}-t)D].
+$$
+
+For the complementary pure pair these become
+
+$$
+m_P=\phi+U/4-\alpha\ell+Uw^2/4,\qquad \eta_P=Hw/2.
+$$
+
+At the spectator's own sharp coefficient, its diagonal mixed pair has
+
+$$
+m_w=\alpha(\ell-S(d_w))+U_w(1-M)/2-\alpha e(h),\qquad |\eta_w|\le U_w|h|/2.
+$$
+
+Indeed $P/4-U_w/2=\alpha(\beta_w/2)\tanh(\beta_w/2)$, so its uniform-input deficit is $\alpha(\ell-S(d_w))$. For the difference bound suppose $h\ge0$. The two terms $H_wh$ and $\gamma_w(t_w^{p-1}-t_w)D$ are nonnegative: $D$ has the same sign as $b-r$, as does $t_w^{p-1}-t_w$. At the sharp coefficient,
+
+$$
+0\le H_w/\gamma_w=\frac{(X_w+1)T_w-4X_w}{X_w-1}\le T_w,
+$$
+
+using $2\sqrt{X_w}\le T_w\le X_w+1\le2X_w$. Each term is at most $U_wh$, since $|D|\le h$. Their difference has that same bound. Exchanging the spectral labels treats $h<0$; zero inverse temperature follows by continuity.
+
+**Proposition 217.2 (sufficient high-spectator condition at $\beta_c=0$).** Fix real $p>1$ and $\beta_w>0$. Set $\alpha=\alpha_w$ and $C=P/8-\alpha\ell>0$. If
+
+$$
+2\alpha\ell+\frac{U_w^2}{4C}\le\frac12,
+$$
+
+then the entire crossed family has $\Delta\ge0$ at $\beta_c=0$. The condition holds for all sufficiently large $\beta_w$ at fixed $p$. Each such $\beta_w$ also has an interval $0\le\beta_c<\varepsilon_w$ on which the entire family has the sign.
+
+Proof. At $\beta_c=0$ the cold mixed pair has equal deficits $C_m(w)=P(1-M)(1+w^2)/8-\alpha e(h)$, and the cold pure pair has equal deficits $C_P(w)=C+Pw^2/8$. All are nonnegative. Therefore each of the two actual-corner geometric means is nondecreasing in $w^2$, while its required threshold $PM(1-w^2)/8$ decreases. It suffices to take $w=0$.
+
+The first mean is at least $G_w+C_m(0)$ by the product inequality in §216. The second equals $\sqrt{(C+m_w)^2-\eta_w^2}$ and is at least $C+m_w-\eta_w^2/C$. Here $m_w\ge0$ and the estimate follows from
+
+$$
+\sqrt{a^2-d^2}=a-\frac{d^2}{a+\sqrt{a^2-d^2}}\ge a-\frac{d^2}{a}\qquad(a>0,\ |d|\le a).
+$$
+
+Subtracting $PM/8$ and substituting the exact means gives the lower bound
+
+$$
+[G_w-\alpha S(d_w)]+(P/4+U_w/2)(1-M)-2\alpha e(h)-\frac{U_w^2h^2}{4C}.
+$$
+
+Lemma 215.2 makes the first bracket strictly positive. Lemma 217.1 bounds the rest below by $[1/2-2\alpha\ell-U_w^2/(4C)]h^2\ge0$. This proves a strict four-gap margin, uniformly in the compact $(\lambda,v)$ domain. Since $\alpha_w,U_w\to0$ at fixed $p$ as $\beta_w\to\infty$, the displayed sufficient condition eventually holds. Continuity of the actual four gaps and threshold preserves the uniform strict margin for a small interval of positive $\beta_c$ at the fixed $\beta_w$. This continuity assertion alone is local in $\beta_c$; the next theorem supplies a uniform tail. $\square$
+
+## 218. A sufficient spectator cutoff and a bounded remaining temperature domain
+
+**Theorem 218.1 (fixed-exponent high-spectator coverage).** For every fixed real $p>1$ there is a finite sufficient cutoff $B(p)$ such that, for every $\beta_w\ge B(p)$ and every finite $\beta_c\ge0$, the entire physical crossed family of §214 has $\Delta\ge0$, uniformly for $\lambda\in[0,1]$ and all its complex frames and cold unitaries. This is a compactification of the remaining temperature domain at fixed $p$.
+
+A cutoff can be chosen by the following explicit scalar conditions. Put $s=\min(r,b)>0$, $A=P/4$, and
+
+$$
+\varepsilon=[8(P+4)]^{-1/2},\qquad
+R=\max\{\varepsilon,(\log8)/s\},\qquad
+\eta=\min_{\varepsilon\le x\le R}\{P/4-U(x)/2\}>0.
+$$
+
+Here $U(x)=P(e^{rx}+e^{bx})/[2(1+e^x)]$. Choose $B$ large enough that
+
+$$
+\begin{gathered}
+B\ge\max\{2R,2,8\ell,2/s\},\qquad
+A_p(B)\le\min\{1/(16\ell),P/(32\ell)\},\\
+P^2e^{-2sB}\le P/128,\qquad
+A_p(B)\log(2\cosh(R/2))\le\eta,\\
+2e^{-B/2}+2Be^{-sB/2}\le1,\qquad
+\sqrt{1/4+y_Bz_B}\ge3\exp(1)/2,\\
+y_B=e^{B/2},\qquad z_B=(y_B-1)/(y_B+1).
+\end{gathered}
+$$
+
+Every condition is attainable at fixed $p$. This is a sufficient cutoff, with no claim of optimality or uniformity as $p\downarrow1$ or $p\to\infty$.
+
+Proof. The bound $U(x)\le Pe^{-sx}$ follows immediately by bounding the two numerator terms separately. Moreover $U(x)<P/2$ for $x>0$, since $(e^{rx}-1)(e^{bx}-1)>0$; thus $\eta>0$. The coefficient $A_p$ decreases to zero, and $y_Bz_B\to\infty$. The exponential conditions hold on the entire tail: $Be^{-sB/2}$ is nonincreasing for $B\ge2/s$. Hence the displayed inequalities hold for every spectator inverse temperature $W\ge B$ after replacing $B$ by $W$, with $U_w^2\le P^2e^{-2sW}\le P/128$.
+
+Theorem 216.2 already treats $\beta_c\ge W$. It remains to take $x=\beta_c\le W$, so the common coefficient is $\alpha=\alpha_w$.
+
+First consider $0\le x\le\varepsilon$. For every $\alpha\in[0,1/2]$,
+
+$$
+\gamma(X-1)=\frac P2\tanh(x/2)\le Px/4,\qquad
+\gamma|t^{p-1}-t|\le\gamma(X-1)\le Px/4.
+$$
+
+Since $|a-b|\le\max(a,b)$ for $a,b\ge0$, these imply $|H|\le Px/4$, $|H|/2\le Ax$, and $(|H|+\gamma|t^{p-1}-t|)/2\le Ax$. Also $\varepsilon<1<\log3$, so $U_c\ge P/(1+e^x)\ge P/4$, and
+
+$$
+(16+64/P)A^2\varepsilon^2=P/8.
+$$
+
+Use the exact mixed and pure means $m_c,m_P$ and half differences $\eta_c,\eta_P$ from §217. They obey
+
+$$
+|\eta_c|\le Ax|hw|,\qquad |\eta_P|\le Ax|w|,\qquad
+m_c\ge h^2/16,\qquad m_P\ge P/32,\qquad m_w\ge0.
+$$
+
+Indeed $m_c\ge[U_c/(2P)-\alpha\ell]h^2\ge h^2/16$ by Lemma 217.1 and $\phi_c\ge0$. Likewise $m_P\ge U_c/4-\alpha\ell\ge P/32$. The spectator mixed mean is nonnegative by the one-mode theorem.
+
+For $h\ne0$, the difference-of-squares inequality of §217 gives $\sqrt{m_c^2-\eta_c^2}\ge m_c-16A^2x^2w^2$. At $h=0$, $\eta_c=0$ and the same bound holds directly, without division. Applying the product inequality to the first pair of physical corners yields
+
+$$
+\sqrt{g_{++}g_{--}}\ge G_w+m_c-16A^2x^2w^2.
+$$
+
+For the second pair the mean is $m_P+m_w\ge P/32$, and its half difference is $\eta_P+\eta_w$. Thus
+
+$$
+\sqrt{g_{+-}g_{-+}}\ge m_P+m_w-\frac{32}P\left(2A^2x^2w^2+\frac{U_w^2h^2}{2}\right).
+$$
+
+Substitute the exact means before estimating. Subtracting the actual threshold $U_cM(1-w^2)/4$ leaves at least
+
+$$
+\begin{aligned}
+&G_w-\alpha S(d_w)+2\phi_c\\
+&\quad+\frac{U_c+U_w}{2}(1-M)-2\alpha e(h)-\frac{16U_w^2}P h^2\\
+&\quad+\left[\frac{U_c}{2}-(16+64/P)A^2x^2\right]w^2.
+\end{aligned}
+$$
+
+The first line is nonnegative by Lemma 215.2. In the second line the three terms are bounded below respectively by $h^2/4$, $-h^2/8$, and $-h^2/8$. The final coefficient is nonnegative by the choice of $\varepsilon$. This proves the sign uniformly for $x\in[0,\varepsilon]$, retaining both actual corner sums.
+
+Next consider intermediate $x$. Lemma 215.1 writes the pure-cold shortfall as $B_{c,\alpha}=\max(0,B^{\rm raw})$, where
+
+$$
+B^{\rm raw}=\alpha\log(2\cosh(x/2))-P/4+U_c/2.
+$$
+
+It suffices to show $B^{\rm raw}\le0$, because the sufficient condition following Theorem 216.2 then applies. On $[\varepsilon,R]$ this follows from $\alpha\log(2\cosh(R/2))\le\eta$. On $[R,W/2]$, use $U_c\le P/8$, $\alpha\le P/(2W)$, and $\log(2\cosh(x/2))\le x/2+\ell$ to obtain
+
+$$
+\alpha\log(2\cosh(x/2))\le P/8+P\ell/(2W)\le3P/16\le P/4-U_c/2.
+$$
+
+On $[W/2,W-1]$, which is nonempty when $W\ge2$, the sharper inequality $\log(2\cosh(x/2))\le x/2+e^{-x}$ gives
+
+$$
+B^{\rm raw}\le-\frac{P}{4W}+\frac{Pe^{-W/2}}{2W}+\frac P2e^{-sW/2}\le0.
+$$
+
+The last step is precisely the exponential cutoff condition. The interval requirements are consistent because $W\ge2R$ and $W\ge2$.
+
+Finally take $W-1\le x\le W$. Since $\alpha\le\alpha_c$, Lemma 215.1 and the proof of Lemma 215.2 give
+
+$$
+B_{c,\alpha}\le\alpha_cS(d_c)\le\tfrac32\gamma_c\le\tfrac32\exp(1)\gamma_w.
+$$
+
+Here $(X_c+1-T_c)/(X_c-1)+u_c\le z_c+u_c\le3/2$, and $\gamma_c/\gamma_w=(1+e^W)/(1+e^x)\le\exp(1)$. The lower bound in Lemma 215.2, with $u_w\le1/2$, gives
+
+$$
+\frac{G_w}{\gamma_w}\ge\sqrt{(1-u_w)(1-u_w+2y_wz_w)}
+\ge\sqrt{1/4+y_wz_w}\ge3\exp(1)/2.
+$$
+
+Thus $G_w\ge B_{c,\alpha}$ on this last interval. All intervals have now been covered, and the four-gap test proves the theorem. Every estimate is uniform in $\lambda,v$; endpoints are included directly or by the continuous formulas already specified. $\square$
+
+**Corollary 218.2 (bounded residual temperature triangle at fixed $p$).** At each fixed real $p>1$, any temperature pair in the crossed family not covered by Theorems 216.1, 216.2 and 218.1 lies in
+
+$$
+\log7<\beta_w<B(p),\qquad 0\le\beta_c<\beta_w.
+$$
+
+Its closure is compact in the temperature plane. This does not assert the sign throughout that remaining domain.
+
+Proof. Exclude in turn the small-spectator sector, the ordered sector, and the sufficient high-spectator tail. $\square$
+
+## 219. Sources, archival handoff and remaining scope
+
+Wu retains authorship of the original signed-system problem and the sharp one-mode result: Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), Theorem 3.1 and (3.54)–(3.55). The physical normalization and attained reduction remain those of Theory #463 at `36b6d7d4169f01483e1db267221c04631df4d306`; the four-gap test and earlier common-spectrum sign remain those of Theory #464 at `45d1468f4aeb1ae131b21011f2fe0ca6d4030d6b`. The new deductions are `repo-derived` ordinary mathematics, without an exhaustive literature-priority claim.
+
+Proof credit belongs to the supplied `wu-parity-block-positive-20261205/rank-two-temperature` author: [ordered proof](../../wu-parity-block-positive-20261205/rank-two-temperature/author/ordered-proof.txt), [tracial reverse-order prototype](../../wu-parity-block-positive-20261205/rank-two-temperature/author/reverse-proof.txt), and [uniform high-spectator continuation](../../wu-parity-block-positive-20261205/rank-two-temperature/author/high-spectator-proof.txt). The earlier [crossed-rank-two frontier](../../wu-parity-block-positive-20261205/rank-two-temperature/author/crossed-rank-two-frontier.txt) supplies the earlier log-three bound and an ongoing separate obstruction to the two common-spectrum attaining branches after mass imbalance. That obstruction concerns attainments and is cited without an acceptance claim; no new unequal-spectrum global minimum follows from this append. The editorial synthesis makes the sufficient cutoff checklist explicit and uses $A=P/4$ in its near-tracial estimate.
+
+Both independent Codex CLI reviews returned `APPROVE` at carrier exit 0. The [ordered review](../../wu-parity-block-positive-20261205/rank-two-temperature/ordered-audit/independent-review.txt) verified the pure shortfall, Gibbs-entropy floor and ordered sign. Its [checker](../../wu-parity-block-positive-20261205/rank-two-temperature/ordered-audit/independent-check.py) independently evaluates the actual signed corner traces. The [high-spectator review](../../wu-parity-block-positive-20261205/rank-two-temperature/high-audit/audit.txt) verified the mixed and pure orientations, coupled cancellation and coverage of all finite rotated inverse temperatures. Its [replay](../../wu-parity-block-positive-20261205/rank-two-temperature/high-audit/audit_replay.py) combines symbolic identities with direct physical matrix diagnostics. The enlargement to the spectator interval through $\log7$ follows from the rational estimates in Theorem 216.1.
+
+The [Pro advisory](../../wu-parity-block-positive-20261205/rank-two-temperature/advisory/oracle-answer.txt) recommends retaining the coupled physical margins and explicitly does not prove the ordered or all-temperature crossed result. It supplies no assent to Theorems 216.2 or 218.1. The proofs here use the additional quantitative spectator floor and the near-tracial coupled estimate; advisory discussion is not an independent certificate.
+
+A minimal exact replay can independently substitute the four physical corner products into both literal signed jumps, verify the complementary-product polynomial, the factorization in Lemma 215.2, the directed-trace and half-difference formulas of §217, and the exact cancellation in Theorem 218.1. For rational roots at $p=3$, these matrix checks use exact Gaussian-rational frames; any required logarithms can reuse the outward rational atanh-series bounds archived with [the earlier replay](../../wu-parity-block-positive-20261205/editor/replay.py). Finite substitutions supplement the continuum proofs and do not certify arbitrary real exponents or the cutoff by sampling. The drafting editor symbolically checked the complementary product, the spectator factorization (including its derivative $-2y$), and the near-tracial cancellation. No standalone new exact signed-matrix replay is claimed in this draft.
+
+The editorial synthesis follows `theory-volume-template` and `codex-theory-ingest` from the pinned Theory checkout. The substantive new proof targets are Lemmas 215.1–215.2, Theorems 216.1–216.2, Lemma 217.1, Proposition 217.2, Theorem 218.1 and Corollary 218.2. All retain real $p>1$, the full interval $\lambda\in[0,1]$, finite nonnegative inverse temperatures and the original assigned-block/complex-frame/cold-unitary family. Neither $p=1,\infty$ nor an infinite inverse temperature is included. The residual triangle in Corollary 218.2, general separately assigned spectra, independent warm rotations, generic $U(4)$ eigenframes, the global all-temperature crossed sign, the arbitrary-mode/all-sign assertion (3.54), and Conjecture 3.14 are not proved here. No Lean/kernel verification, frozen membership or official Wu acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

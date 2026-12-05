@@ -1,0 +1,164 @@
+Crossed rank two at ordered finite temperatures
+
+Use the two-mode family of Theory #463 §§203–205 and the four
+gap criterion of Theory #464 Theorem 208.1. Assign spectra
+(λ,0) and (1−λ,0) to the even and odd blocks, respectively.
+Allow every complex pair of block frames and every subsequent
+cold local unitary. Write β_w for the spectator inverse
+temperature, β_c for the rotated mode inverse temperature,
+and take any real p>1. Then the original Wu v1 (3.54) sign
+holds whenever 0≤β_w≤β_c<∞, including λ=0,1.
+
+Write r=1/p, b=1−r, P=pp'≥4, and let d_j be the one-mode Gibbs
+state. Use X_j=e^(β_j), t_j=e^(β_j/p),
+γ_j=P/[2(1+X_j)], T_j=t_j^(p−1)+t_j, and U_j=γ_j T_j.
+Let α_j=A_p(β_j) and α=min(α_w,α_c), the coefficient of the
+actual two-mode problem. A nonnegative one-mode deficit
+δ_j at coefficient α is available by Wu v1 Theorem 3.1.
+For β>0 the coefficient is
+  A_p(β)=P/[β(coth(rβ/2)+coth(bβ/2))].
+It decreases to zero as β grows and equals 1/2 at β=0.
+The derivative of β coth(cβ) is nonnegative for c>0.
+
+1. Complementary pure states on the rotated mode.
+
+For a pure state with empty occupation z, the one-mode
+deficit is the quadratic q(z)=d_1+H z−U z(1−z), with U=γT,
+d_1=γ−α log(1+X^−1), d_0=q(1), and H=d_0−d_1.
+Indeed the directed absolute square of the lowering operator
+between the pure state and itself is z(1−z), and the entropy
+is the negative expectation of the Gibbs logarithm. For all
+0≤z≤1, the exact shortfall bound is
+
+  U z(1−z)−sqrt(q(z)q(1−z)) ≤ B,
+  B=max(0,U/4−q(1/2)).
+
+The maximum of zero and the left side over z is B. Put
+h=z(1−z), so the product inside the square root equals
+
+  d_0 d_1+[H²−U(d_0+d_1)]h+U²h².
+
+If B≥U/4 the bound follows from nonnegativity. Otherwise
+on h≤B/U it follows for the same reason. On [B/U,1/4],
+subtract (Uh−B)² from that polynomial. The difference is
+affine in h, is nonnegative at B/U, and is nonnegative
+at 1/4 by the definition of B. The bound follows by
+squaring with the nonnegative right side. When B>0, the
+midpoint attains B.
+
+At a mode's sharp coefficient α_j, this shortfall is
+exactly α_j S(d_j), where S is the binary Gibbs entropy.
+More generally at α≤α_j it is
+
+  B_j=max(0, α_j S(d_j)
+              −(α_j−α)log(2 cosh(β_j/2))).
+
+Indeed q(1/2)=P/4−U_j/4−α log(2 cosh(β_j/2)). Also
+P/4−U_j/2=α_j (β_j/2) tanh(β_j/2), by substituting
+the sharp coefficient from (3.55). The displayed identity
+extends to β_j=0 by continuity.
+
+2. Pure diagonal deficits dominate the Gibbs entropy.
+
+For one mode at its own sharp coefficient α_*, let D_0
+and D_1 be the deficits of the two occupation projections.
+For every p>1 and finite β≥0,
+
+  sqrt(D_0 D_1) ≥ α_* S(d).
+
+For β>0 put X=e^β, y=sqrt X, z=(y−1)/(y+1),
+and u=α_* log(1+1/X)/γ. Then
+
+  D_1/γ=1−u,
+  (D_0−D_1)/γ=[(X+1)T−4X]/(X−1) ≥ 2 y z,
+  α_* S(d)/γ=(X+1−T)/(X−1)+u ≤ z+u.
+
+Here T≥2sqrt X follows from AM–GM. The middle identity
+uses α_* β=P(X+1−T)/[2(X−1)]. From α_*≤1/2,
+log(1+s)≤s and P≥4,
+u≤u_*=(1+y^−2)/4≤1/2. The difference
+(1−u)(1−u+2 y z)−(z+u)² decreases in u.
+Its value at u_* factors as
+
+  (y−1)(3y+1)(y²+1)/(2y(y+1)²) ≥ 0.
+
+Taking square roots proves the claim. Continuity at β=0
+gives the boundary statement at the tracial state.
+
+3. Application to the actual crossed orbit.
+
+At the four diagonal frame endpoints the densities after
+the same cold unitary O, in order (++),(--),(+-),(-+), are
+
+  P_0 ⊗ σ,  P_1 ⊗ (I−σ),
+  τ ⊗ Q_0,  (I−τ) ⊗ Q_1,
+
+where τ=diag(λ,1−λ), σ=OτO*, and Q_i=OP_iO*. Their warm
+factors commute with Z, so the signed cold directed traces
+factor as in the one-mode expressions. The joint Gibbs
+entropy is additive on these products. Hence the four
+physical gaps are sums of genuine one-mode deficits and
+are nonnegative. Their two geometric means therefore obey
+
+  sqrt(g_++ g_--) + sqrt(g_+- g_-+)
+    ≥ sqrt(δ_w(P_0)δ_w(P_1))
+         + sqrt(δ_c(Q_0)δ_c(Q_1)).
+
+With β_w≤β_c, one has α=α_c≤α_w. Decreasing a one-mode
+coefficient increases each deficit, so section 2 gives
+
+  sqrt(δ_w(P_0)δ_w(P_1)) ≥ α_w S(d_w) ≥ α_c S(d_c).
+
+The last inequality holds because both A_p and the binary
+Gibbs entropy decrease in β, the latter having derivative
+−βe^β/(1+e^β)². The cold empty occupations are v and 1−v.
+Section 1 with α=α_c gives a lower bound
+U_c v(1−v)−α_c S(d_c) for their geometric mean. Adding
+the warm bound shows that the whole endpoint expression is
+at least U_c v(1−v). The actual signed interference is
+
+  2L = U_c v(1−v)[λ^r(1−λ)^b+λ^b(1−λ)^r]
+      ≤ U_c v(1−v)
+
+by weighted AM–GM. The exact four-gap criterion proves
+the desired sign. All steps include the spectral endpoints.
+
+The proof also supplies an explicit all-order sufficient
+condition sqrt(δ_w(P_0)δ_w(P_1))≥B_c. The comparison in
+section 3 proves it throughout the stated ordered sector.
+The opposite ordering at larger spectator inverse
+temperature remains a separate problem.
+
+4. A uniform spectator interval with arbitrary rotated temperature.
+
+The preceding sufficient condition proves the same sign
+for 0≤β_w≤log7 and arbitrary finite β_c. Indeed
+
+  B_c=max(0, α log2−δ_c(I/2))≤α log2≤(log2)/2.
+
+Substituting q(1/2) from section 1 gives this identity,
+since δ_c(I/2)=P/4−U_c/2−α log cosh(β_c/2).
+The one-mode theorem gives δ_c(I/2)≥0.
+
+For any actual α≤1/2 and X=e^(β_w), divide the warm
+pure deficits by P. They satisfy
+
+  δ_w(P_0)/P≥f_0(X)=X/[2(1+X)]−log(1+X)/8,
+  δ_w(P_1)/P≥f_1(X)=1/[2(1+X)]−log(1+1/X)/8.
+
+Their derivatives are (3−X)/[8(1+X)^2] and
+(1−3X)/[8X(1+X)^2]. On [1,2] the product of the
+lower bounds 13/80 and 5/48 exceeds 1/64. On [2,3]
+the bounds 37/192 and 1/12 give the same conclusion.
+These follow by evaluating the monotone endpoint
+bounds and using log2<7/10, log(3/2)<1/2,
+log3<9/8, log(4/3)<1/3, as in the log3 proof.
+
+For X∈[3,7], both functions are decreasing. The
+strict bounds log8<21/10 and log(8/7)<1/7 at X=7
+give f_0>7/40 and f_1>5/112, whose product is 1/128.
+Therefore throughout [1,7] the warm geometric mean
+is at least P/sqrt(128)≥1/sqrt8>7/20>log2/2.
+The strict comparison 1/8>49/400 is rational.
+This dominates B_c, and section 3 with its final
+four-gap step proves the desired sign.

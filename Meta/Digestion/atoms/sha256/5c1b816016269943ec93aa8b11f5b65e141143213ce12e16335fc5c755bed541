@@ -1,0 +1,56 @@
+**Lemma 217.1 (overlap and entropy bounds).** For every real $p>1$ and every $h\in[-1,1]$,
+
+$$
+1-M\ge2rbh^2=2h^2/P,\qquad e(h)\le\ell h^2,\qquad |D|\le|h|.
+$$
+
+Proof. In the open interval direct differentiation gives $M''(h)=-4rbM(h)/(1-h^2)^2$. AM–GM gives $M(h)\ge\sqrt{1-h^2}$, so $M''\le-4rb$. Since $M(0)=1$ and $M'(0)=0$, integration on either side of zero gives the first bound. For the second,
+
+$$
+e(h)=\sum_{n\ge1}\frac{h^{2n}}{(2n)(2n-1)},\qquad
+\sum_{n\ge1}\frac1{(2n)(2n-1)}=\log2.
+$$
+
+Each $h^{2n}\le h^2$. Limits give both endpoint claims. Finally both weighted products defining $D$ lie between $\lambda$ and $1-\lambda$, so their difference has magnitude at most $|h|$. $\square$
+
+For completeness the exact one-qubit substitution used in both following proofs is recorded here. A state with eigenvalues $\lambda,1-\lambda$ and Bloch direction of $Z$-coordinate $w=1-2v$ has power diagonals $(s_a\pm d_aw)/2$, where $s_a=\lambda^a+(1-\lambda)^a$ and $d_a=\lambda^a-(1-\lambda)^a$. Thus
+
+$$
+\operatorname{Tr}(\rho^be\rho^re^\ast)
+=\frac{1+M-(1-M)w^2+2Dw}{4};
+$$
+
+the other directed trace changes $D$ to $-D$. Its relative entropy is $\log(2\cosh(\beta/2))-S_\lambda+\beta hw/2$. Write
+
+$$
+H=\gamma(X-1)-\alpha\beta,\qquad
+\phi=\frac P4-\frac U2-\alpha\log\cosh(\beta/2)=\delta_{\alpha}(I/2)\ge0.
+$$
+
+The pair of complementary mixed deficits has mean and half difference
+
+$$
+m=\phi+\frac U4(1-M)(1+w^2)-\alpha e(h),\qquad
+\eta=\frac w2[Hh-\gamma(t^{p-1}-t)D].
+$$
+
+For the complementary pure pair these become
+
+$$
+m_P=\phi+U/4-\alpha\ell+Uw^2/4,\qquad \eta_P=Hw/2.
+$$
+
+At the spectator's own sharp coefficient, its diagonal mixed pair has
+
+$$
+m_w=\alpha(\ell-S(d_w))+U_w(1-M)/2-\alpha e(h),\qquad |\eta_w|\le U_w|h|/2.
+$$
+
+Indeed $P/4-U_w/2=\alpha(\beta_w/2)\tanh(\beta_w/2)$, so its uniform-input deficit is $\alpha(\ell-S(d_w))$. For the difference bound suppose $h\ge0$. The two terms $H_wh$ and $\gamma_w(t_w^{p-1}-t_w)D$ are nonnegative: $D$ has the same sign as $b-r$, as does $t_w^{p-1}-t_w$. At the sharp coefficient,
+
+$$
+0\le H_w/\gamma_w=\frac{(X_w+1)T_w-4X_w}{X_w-1}\le T_w,
+$$
+
+using $2\sqrt{X_w}\le T_w\le X_w+1\le2X_w$. Each term is at most $U_wh$, since $|D|\le h$. Their difference has that same bound. Exchanging the spectral labels treats $h<0$; zero inverse temperature follows by continuity.
+

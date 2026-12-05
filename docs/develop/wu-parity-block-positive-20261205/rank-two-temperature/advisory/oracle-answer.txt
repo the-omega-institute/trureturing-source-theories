@@ -1,0 +1,167 @@
+Crossed-rank-two sign: exact reduction and the remaining obstructionThe coupled-margin route is mathematically viable as a stronger sufficient-condition strategy, but the pure-cold scalar reduction does not establish the all-temperature sign. The important distinction is between:the nonnegative one-mode deficits supplied by Wu's sharp qubit inequality;the additional positive margin created by pairing warm mixed-state deficits with cold pure-state deficits;the genuinely crossed contribution, which cannot be discarded by independently minimizing the two one-mode terms.There is a useful exact inequality that preserves this coupling. It gives a more promising target than trying to extend the pure-cold shortfall estimate alone.I will keep the signed jumps
+$$J_w=E_{02}+E_{13},\qquad
+J_c=E_{01}-E_{23}$$
+and the joint Gibbs reference throughout. In particular, I will not replace the signed CAR problem by two independently optimized polar rotations.1. What the published inputs actually establishWu's Remark 3.15, equations (3.54)–(3.55), asks for the signed-system inequality
+$$\mathcal E_{p,\tau_n^\varepsilon}(x)
+\geq \alpha_p^*(\beta)
+\operatorname{Ent}_{p,\tau_n^\varepsilon}(x).$$
+The coefficient is
+$$\alpha_p^*(\beta)=
+\frac{pp'\sinh(\beta/(2p))
+\sinh(\beta/(2p'))}
+{\beta\sinh(\beta/2)}.$$
+Wu explicitly warns that the one-qubit theorem alone does not prove the arbitrary-sign assertion. arXiv+1Theorem 3.1 does, however, give the exact sharp one-qubit coefficient, including its continuous tracial limit. That is the correct source for the nonnegative one-mode deficits.The two Theory inputs have complementary scopes:Theory #463 establishes the fixed-parity-spectrum reduction and attained minimum, while explicitly retaining the full Wu sign as open. GitHubTheory #464 establishes the all-temperature common-parity minimum and a uniform neighborhood of unequal assigned spectra. Its four-gap criterion supplies the relevant exact PPT certificate. GitHubThe crossed-rank-two problem is not settled by either result.2. An exact decomposition that retains the crossed marginsIntroduce the abbreviations
+$$\begin{aligned}
+a&=d_w(P_0),&b&=d_w(P_1),\\
+c&=d_c(\sigma),&d&=d_c(I-\sigma),\\
+e&=d_w(\tau),&f&=d_w(I-\tau),\\
+g&=d_c(Q_0),&h&=d_c(Q_1).
+\end{aligned}$$
+All eight numbers are actual one-mode deficits evaluated at the physical states in the question. In particular, they are nonnegative by the one-mode inequality.The elementary identity
+$$\boxed{
+\begin{aligned}
+\sqrt{(a+c)(b+d)}
+={}&\sqrt{ab}+\sqrt{cd}\\
+&+\frac{(\sqrt{ad}-\sqrt{bc})^2}
+{\sqrt{(a+c)(b+d)}+\sqrt{ab}+\sqrt{cd}}
+\end{aligned}}
+\tag{1}$$
+holds for all nonnegative  $a,b,c,d$ , with the zero-denominator case interpreted by continuity.Indeed,
+$$(a+c)(b+d)-(\sqrt{ab}+\sqrt{cd})^2
+=(\sqrt{ad}-\sqrt{bc})^2.$$
+This gives an exact decomposition of your gap.Define
+$$\Delta_1=
+\frac{(\sqrt{ad}-\sqrt{bc})^2}
+{\sqrt{(a+c)(b+d)}+\sqrt{ab}+\sqrt{cd}},$$
+and
+$$\Delta_2=
+\frac{(\sqrt{eh}-\sqrt{fg})^2}
+{\sqrt{(e+g)(f+h)}+\sqrt{ef}+\sqrt{gh}}.$$
+Then the original inequality is equivalent to
+$$\boxed{
+\begin{aligned}
+&\sqrt{d_w(P_0)d_w(P_1)}
++\sqrt{d_c(\sigma)d_c(I-\sigma)}\\
+&+\sqrt{d_w(\tau)d_w(I-\tau)}
++\sqrt{d_c(Q_0)d_c(Q_1)}\\
+&+\Delta_1+\Delta_2
+\ \geq\ U_cMv(1-v).
+\end{aligned}}
+\tag{2}$$
+This is an exact identity-based reformulation, not an approximation.Why this mattersThe term
+$$\Delta_2=
+\frac{
+\left(
+\sqrt{d_w(\tau)d_c(Q_1)}
+-\sqrt{d_w(I-\tau)d_c(Q_0)}
+\right)^2
+}{
+\sqrt{(d_w(\tau)+d_c(Q_0))
+(d_w(I-\tau)+d_c(Q_1))}
++\sqrt{d_w(\tau)d_w(I-\tau)}
++\sqrt{d_c(Q_0)d_c(Q_1)}
+}
+\tag{3}$$
+is precisely a coupling contribution between:the warm mixed state  $\tau$  and its complement;the cold pure states  $Q_0,Q_1$ .It is nonnegative, but it is not uniformly strictly positive. It vanishes when the two cross-products balance:
+$$d_w(\tau)d_c(Q_1)
+=d_w(I-\tau)d_c(Q_0).$$
+Consequently, simply asserting that warm mixed-state and cold pure-state deficits reinforce one another is insufficient. Their relative sizes matter.Equation (3) gives the exact amount of reinforcement and identifies its degeneracy condition.There is an analogous coupling contribution  $\Delta_1$  involving the cold mixed state  $\sigma$  and the warm rank-one pair.3. The coupled-margin sufficient theoremHere is a useful rigorous intermediate result.Proposition. Suppose the physical one-mode deficits satisfy
+$$\begin{aligned}
+W_P+C_\sigma+W_\tau+C_Q
++\Delta_1+\Delta_2
+\geq U_cMv(1-v),
+\end{aligned}
+\tag{4}$$
+where
+$$\begin{aligned}
+W_P&=\sqrt{d_w(P_0)d_w(P_1)},\\
+C_\sigma&=\sqrt{d_c(\sigma)d_c(I-\sigma)},\\
+W_\tau&=\sqrt{d_w(\tau)d_w(I-\tau)},\\
+C_Q&=\sqrt{d_c(Q_0)d_c(Q_1)}.
+\end{aligned}$$
+Then the crossed-rank-two sign holds.Proof. Equation (1), applied to the two factors in the given gap, shows that its left-hand side is exactly the left-hand side of (4). ∎This proposition is formally elementary, but its value is that it isolates the missing estimate without changing the physical jumps or reference state.A simpler, stronger sufficient condition is
+$$\boxed{
+W_P+C_\sigma+W_\tau+C_Q
+\geq U_cMv(1-v).
+}
+\tag{5}$$
+Unlike (4), this discards both coupling margins. It is therefore not the best target for the hard regime.My recommendation is to investigate (4) directly, particularly the competition between  $W_\tau$ ,  $C_Q$ , and  $\Delta_2$ .4. Incorporating the actual one-mode theoremFor clarity, the one-mode deficits must be evaluated with the correct Gibbs reference, not with an artificial tracial reference.For a qubit reference
+$$\omega_j=
+\frac{e^{h_j\sigma_z}}{2\cosh h_j},$$
+a normalized density can be written
+$$\rho=\frac{e^{u\,n\cdot\sigma}}{2\cosh u},
+\qquad
+z=n_z.$$
+Its relative entropy is
+$$D(\rho\Vert\omega_j)
+=
+u\tanh u-\log\cosh u
++\log\cosh h_j-h_jz\tanh u.
+\tag{6}$$
+The corresponding one-mode deficit is
+$$d_j(\rho)
+=
+\mathcal E_{p,\omega_j}(X)
+-\alpha_j\operatorname{Ent}_{p,\omega_j}(X),
+\tag{7}$$
+where
+$$\alpha_j=
+\alpha_p^*(\beta_j).$$
+The energy expression is given explicitly by Wu's qubit calculation, equations (3.6)–(3.10). In particular, its angular dependence is quadratic in  $z$ . The resulting deficit is nonnegative for every physical state, including rank-one states by continuity. arXiv+1This gives an exact route to evaluating all eight entries in (2).One important point: the cold states  $Q_i=OP_iO^*$  must be evaluated in the cold Gibbs frame. Their Bloch coordinates change with the actual rotation  $O$ . Replacing them by independently optimized pure states would lose the crossed constraint.5. Why the pure-cold scalar test is insufficientYour scalar reduction uses
+$$q(z)=d_1+Hz-U_cz(1-z).$$
+Writing  $x=z(1-z)$ , we have
+$$q(z)=d_1+Hz-U_cx,$$
+and
+$$q(1-z)=d_1+H(1-z)-U_cx.$$
+Their product is
+$$\boxed{
+q(z)q(1-z)
+=d_1(d_1+H)
++\big[H^2-U_c(2d_1+H)\big]x
++U_c^2x^2.
+}
+\tag{8}$$
+Thus the product is quadratic in  $x$ , and its minimum on
+ $[0,1/4]$  can be determined exactly.The resulting shortfall estimate you supplied,
+$$\max\left\{0,\frac{U_c}{4}-q(1/2)\right\},
+\tag{9}$$
+is a legitimate scalar obstruction to that particular sufficient-condition argument.But it is not an obstruction to the original crossed sign.The reason is that the reduction has discarded the warm mixed-state contribution
+$$W_\tau=\sqrt{d_w(\tau)d_w(I-\tau)}$$
+and the coupling contribution  $\Delta_2$ .In the hard regime, these are precisely the terms that should be retained.There is also an important distinction between two possible arguments:Prove that the pure-cold contribution alone dominates the right-hand side.Prove that the pure-cold shortfall is compensated by the physical warm mixed-state contribution and the coupling margin.Only the second addresses the full problem.6. The ordered-temperature questionConsider
+$$0\leq\beta_w\leq\beta_c<\infty.$$
+I would not claim this entire ordered class from the present inputs.The reason is that ordering the temperatures does not, by itself, order the four physical deficits:
+$$d_w(\tau),\quad d_w(I-\tau),
+\quad d_c(Q_0),\quad d_c(Q_1).$$
+Their dependence involves both the Gibbs polarization and the state Bloch coordinates. In particular,  $\tau$  is fixed in the warm frame, whereas  $Q_i$  rotate in the cold frame.A comparison such as
+$$d_c(Q_i)\geq d_w(P_i)$$
+is not a consequence of  $\beta_w\leq\beta_c$  alone.A more promising approach is to establish a temperature-dependent lower bound for the sum of the mixed and pure margins, rather than attempting termwise comparison.For example, the desired intermediate theorem would be
+$$\boxed{
+W_\tau+C_Q+\Delta_2
+\geq
+U_cMv(1-v)-W_P-C_\sigma.
+}
+\tag{10}$$
+This formulation has three advantages:It preserves the actual physical states.It permits the warm mixed-state deficit to compensate for a cold pure-state shortfall.It retains the exact imbalance correction instead of assuming independent optimality.It also gives a concrete target for proving the ordered-temperature class.What would constitute a genuine obstruction?Suppose one finds parameters satisfying
+$$\beta_w\leq\beta_c,\qquad 0<\lambda<1,\qquad 0<v<1,$$
+and the actual physical states yield
+$$\begin{aligned}
+&W_P+C_\sigma+W_\tau+C_Q+\Delta_1+\Delta_2\\
+&\hspace{20mm}<U_cMv(1-v).
+\end{aligned}
+\tag{11}$$
+That would be an actual counterexample to the proposed sign in this rank-two sector.A failure of (5), or of the pure-cold estimate (9), is not such a counterexample.I do not have a rigorously established physical instance of (11), so I would not claim a refutation.7. Recommended next theoremI would prioritize the following statement.Coupled crossed-margin theorem (open).For every  $p>1$ , finite
+$$0\leq\beta_w\leq\beta_c,$$
+admissible  $\lambda$ , and physical cold rotation  $O$ , prove
+$$\begin{aligned}
+&\sqrt{d_w(P_0)d_w(P_1)}
++\sqrt{d_c(\sigma)d_c(I-\sigma)}\\
+&+\sqrt{d_w(\tau)d_w(I-\tau)}
++\sqrt{d_c(Q_0)d_c(Q_1)}\\
+&+\Delta_1+\Delta_2
+\geq U_cMv(1-v).
+\end{aligned}
+\tag{12}$$
+The most useful proof strategy would be:Substitute the exact Bloch-coordinate formulas for the four warm and cold states.Keep  $\lambda$ ,  $v$ , and the actual relative phase of  $O$  until the physical constraints have been imposed.Use the complementary-state relation  $Q_1=I-Q_0$  and the corresponding relation for  $P_1$ .Derive a lower bound for the combined quantity  $W_\tau+C_Q+\Delta_2$ .Treat the boundary cases  $\lambda=0,1$  and  $v=0,1$  by continuity, not by dividing by a vanishing margin.Only then attempt the temperature comparison.The particularly important degeneracy to investigate is
+$$d_w(\tau)d_c(Q_1)
+=d_w(I-\tau)d_c(Q_0).$$
+Any uniform proof must also work at this equality, where the second coupling correction disappears.8. Final assessmentQuestionAssessmentOne-mode nonnegativityEstablished by Wu's Theorem 3.1Exact crossed decompositionEstablished aboveCoupled warm-mixed/cold-pure compensationPromising, not yet provedPure-cold scalar reductionInsufficient in the stated hard regimeOrdered-temperature classOpen from the available estimatesActual physical counterexampleNone establishedFull arbitrary-temperature crossed signOpenMy central conclusion: Do not abandon the coupled-margin approach. Equation (3) identifies an exact positive term that the pure-cold scalar reduction throws away. Equation (12) is a clean next theorem, and the balanced-cross-product locus identifies the hardest configurations for it.There is, however, a significant limitation: the algebraic decomposition alone does not prove that the remaining physical margins dominate the CAR crossing. A genuine proof needs a new quantitative relation between the warm mixed deficit and the cold pure deficits.The distinction is essential to preserving the scope of Wu's conjectured signed-system inequality (3.54). arXiv+2I would next pursue an exact Bloch-coordinate minimization of (12), retaining the balance locus as a separate case rather than imposing a numerical temperature cutoff.

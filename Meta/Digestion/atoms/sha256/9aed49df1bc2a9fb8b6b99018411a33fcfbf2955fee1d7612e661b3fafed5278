@@ -1,0 +1,32 @@
+**Lemma 215.2 (pure occupation geometric mean dominates sharp Gibbs entropy).** At the mode's own coefficient $\alpha_*=A_p(\beta)$, the two occupation projections have deficits $D_0,D_1$ satisfying
+
+$$
+\sqrt{D_0D_1}\ge\alpha_*S(d)
+\qquad(p>1,\ 0\le\beta<\infty).
+$$
+
+The inequality is strict for $\beta>0$. At any smaller coefficient each occupation deficit increases, so the same lower bound remains valid.
+
+Proof. For $\beta>0$ put $y=\sqrt X>1$, $z=(y-1)/(y+1)$ and $u=\alpha_*\log(1+X^{-1})/\gamma$. Direct substitution of $\alpha_*\beta$ gives
+
+$$
+\frac{D_1}{\gamma}=1-u,\qquad
+\frac{D_0-D_1}{\gamma}=\frac{(X+1)T-4X}{X-1}\ge2yz,
+\qquad
+\frac{\alpha_*S(d)}\gamma=\frac{X+1-T}{X-1}+u\le z+u.
+$$
+
+Both comparisons use $T\ge2y$. Since $\alpha_*\le1/2$, $P\ge4$ and $\log(1+s)\le s$,
+
+$$
+0\le u\le u_*:=\frac{1+y^{-2}}4\le\frac12.
+$$
+
+The difference $F(u)=(1-u)(1-u+2yz)-(z+u)^2$ has derivative $-2y<0$, and exact factorization gives
+
+$$
+F(u_*)=\frac{(y-1)(3y+1)(y^2+1)}{2y(y+1)^2}>0.
+$$
+
+Thus $D_0D_1/\gamma^2\ge(1-u)(1-u+2yz)>(z+u)^2$, proving the strict claim. Continuity proves the tracial boundary. Decreasing the coefficient adds the nonnegative relative entropy times $\alpha_*-\alpha$ to each deficit. $\square$
+

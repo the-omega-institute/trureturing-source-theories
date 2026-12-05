@@ -1,0 +1,218 @@
+VERDICT: APPROVE, for the stated crossed-rank-two ordered-temperature family.
+Flight: wu-crossed-rank-two-ordered-audit-01a1da1d-20261205, attempt 1.
+
+The proof is valid for every real 1<p<infinity, 0<=beta_w<=beta_c<infinity,
+0<=lambda<=1, every complex eigenframe in each assigned parity block,
+and every subsequent cold U(2). No missing assumption or sign reversal
+was found. This proves the original density-normalized (3.54) sign on
+that family. It does not settle arbitrary signed systems, arbitrary
+multimode inputs, independent warm rotations, or the global time iff
+of Conjecture 3.14.
+
+Inputs and normalization
+
+The canonical checkout HEAD and the inspected manuscript equal the pin
+45d1468f4aeb1ae131b21011f2fe0ca6d4030d6b. The file is
+docs/develop/theory/ContextualSpacetimeQuantum/
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md;
+SHA256 c098abb19b1f031e92dff71848b0f43a5bd6c78c05a96f2b48d309319fe78092.
+I independently checked the algebra of §§203-204 and Theorem 208.1.
+The official arXiv v1 equations and one-qubit Theorem 3.1 were read
+directly; source-inputs.txt contains their extracted statements.
+
+Write r=1/p, b=1-r, P=pp'=1/(rb), X_j=exp(beta_j),
+gamma_j=P/[2(1+X_j)], T_j=X_j^r+X_j^b, U_j=gamma_j T_j.
+For J_w=e tensor I and J_c=Z tensor e the energy is exactly
+ E_j=gamma_j[1+(X_j-1)z_j-X_j^b F_j-X_j^r G_j],
+ F_j=Tr(rho^b J_j rho^r J_j*), G_j=Tr(rho^r J_j rho^b J_j*).
+The deficit is E_w+E_c-alpha D(rho||d_w tensor d_c), with the full
+joint relative entropy, d_j=diag(1,X_j)/(1+X_j), and
+alpha=min(A_p(beta_w),A_p(beta_c)).
+
+There is no entropy-normalization change hidden here. For trace-one
+rho, put M=rho^(1/p), H=d^(-1/(2p)) M d^(-1/(2p)). Source (2.1)-(2.4)
+give Ent=D(rho||d). After exchanging the two qubit basis vectors,
+source (3.2) has diagonal rates 2X/(1+X), 2/(1+X). In the Gibbs sandwich
+its two jump terms acquire factors X^(-r) and X^r. Their Dirichlet
+pairing P/4 therefore gives gamma X^b F and gamma X^r G as above;
+the anticommutator terms give gamma[X z+(1-z)]. The same calculation
+applies to each signed CAR jump. The one-mode input is precisely
+Theorem 3.1 at h=beta/2, with no multi-mode inequality assumed.
+The two-mode source backward strings (e tensor Z, I tensor e) are
+transported to (J_w,J_c) by diag(1,1,1,-1), which commutes with the
+product Gibbs state and preserves the complete deficit.
+Finite beta makes the Gibbs state invertible; continuity extends the
+one-qubit theorem to singular rho. The mass-m homogeneous deficit is
+m times the trace-one deficit.
+
+1. Complementary pure comparison
+
+For a pure one-qubit state with empty occupation z,
+ q(z)=d1+(d0-d1)z-Uz(1-z),
+ d1=gamma-alpha log(1+exp(-beta)),
+ d0=gamma X-alpha log(1+X).
+Its two directed traces both equal z(1-z), and its intrinsic entropy
+is zero. Thus this expression uses the actual Gibbs relative entropy.
+The one-mode theorem implies q(z)>=0 at every alpha<=A_p(beta).
+
+Set h=z(1-z), H=d0-d1, and
+ Q(h)=q(z)q(1-z)=d0 d1+[H^2-U(d0+d1)]h+U^2 h^2.
+For B=max(0,U/4-q(1/2)), the claimed inequality is exact:
+ max(0,max_z [U z(1-z)-sqrt(q(z)q(1-z))])=B.
+Indeed, Uh<=B is immediate. For Uh>B, subtract (Uh-B)^2 from Q(h).
+The difference is affine in h, nonnegative at h=B/U because Q>=0,
+and nonnegative at h=1/4 by the definition of B. Hence it is
+nonnegative throughout that interval. Squaring is reversible since
+Uh-B>0. When B>0, z=1/2 attains equality; when B=0 the outer maximum
+with zero supplies equality. U>0 at every allowed parameter.
+
+Put ell=log(1+exp(-beta)), C=log(2 cosh(beta/2)), and
+S(d)=ell+beta/(1+X)=C-(beta/2)tanh(beta/2).
+The sharp coefficient obeys
+ A_p(beta) beta=P(X+1-T)/[2(X-1)]  (beta>0),
+ P/4-U/2=A_p(beta)(beta/2)tanh(beta/2).
+Since q(1/2)=P/4-U/4-alpha C, it follows exactly that
+ B=max(0,A_p(beta)S(d)-(A_p(beta)-alpha)C).
+In particular B=A_p(beta)S(d) at the sharp coefficient, including
+beta=0 by continuity. This identity is not an approximation.
+
+2. Pure diagonal product bound, including its sign constraints
+
+At alpha_*=A_p(beta), let D0,D1 be the preceding occupation deficits.
+For beta>0 put y=sqrt(X)>1, zeta=(y-1)/(y+1),
+u=alpha_* log(1+1/X)/gamma. Direct algebra gives
+ D1/gamma=1-u,
+ (D0-D1)/gamma=[(X+1)T-4X]/(X-1)>=2y zeta,
+ alpha_* S(d)/gamma=(X+1-T)/(X-1)+u<=zeta+u.
+The two comparisons follow from T>=2sqrt(X); X-1>0 is essential.
+Monotonicity of A_p gives alpha_*<=1/2. Together with log(1+s)<=s
+and P>=4 this yields 0<=u<=u_*=(1+y^(-2))/4<=1/2.
+
+For Phi(u)=(1-u)(1-u+2y zeta)-(zeta+u)^2,
+ Phi'(u)=-2(1+zeta+y zeta)<0,
+ Phi(u_*)=(y-1)(3y+1)(y^2+1)/[2y(y+1)^2]>=0.
+Consequently D0 D1/gamma^2 >= (zeta+u)^2. Both sides before taking
+the final square root are nonnegative, and zeta+u>=0, proving
+ sqrt(D0 D1)>=alpha_* S(d).
+At beta=0, D0=D1=P/4-(log 2)/2 and alpha_* S(d)=(log 2)/2;
+the inequality also follows directly from P/4>=1>log 2.
+
+3. Actual signed CAR traces at the four endpoints
+
+Let mu=1-lambda, tau=diag(lambda,mu), sigma=O tau O*,
+Q_i=O P_i O*, v=|O_01|^2, h=v(1-v),
+A=lambda^b mu^r, B=lambda^r mu^b, and
+z=lambda(1-v)+mu v. In order (++),(--),(+-),(-+), the endpoint
+densities are exactly
+ P0 tensor sigma; P1 tensor (I-sigma);
+ tau tensor Q0; (I-tau) tensor Q1.
+The directly evaluated fields (z_w,z_c; F_w,G_w; F_c,G_c) are
+ ++: (1,z;     0,0; h+(1-v)^2 A+v^2 B, h+(1-v)^2 B+v^2 A),
+ --: (0,1-z;   0,0; h+(1-v)^2 B+v^2 A, h+(1-v)^2 A+v^2 B),
+ +-: (lambda,1-v; A,B; h,h),
+ -+: (mu,v;       B,A; h,h).
+These are literal traces with J_c=E_01-E_23, not commuting-jump
+substitutes. Every warm factor commutes with Z, so its cold trace
+factor is Tr(a^b Z a^r Z)=Tr(a)=1, including singular a.
+All four joint entropies equal the binary entropy h(lambda),
+and product Gibbs relative entropy is additive. Thus their gaps are
+ g++=delta_w(P0)+delta_c(sigma),
+ g--=delta_w(P1)+delta_c(I-sigma),
+ g+-=delta_w(tau)+delta_c(Q0),
+ g-+=delta_w(I-tau)+delta_c(Q1).
+Every summand is a genuine nonnegative one-mode deficit.
+
+For general parity-block frames a literal expansion also gives
+ kappa=Tr(rho^r J_c rho^b J_c)
+       =-conjugate(k_r) l_b-conjugate(k_b) l_r,
+where k_a=(rho^a)_03 and l_a=(rho^a)_12. The negative sign agrees
+with the physical CAR jump. Pulling the cold jump back gives a
+diagonal-parity term and the two ladder terms; its common cross term
+in F_c and G_c is 2 Re(a conjugate(b_c) kappa). Therefore the attained
+phase-minimized bilinear expression has interference coefficient
+ 2L=U_c v(1-v)(lambda^r mu^b+lambda^b mu^r).
+The phases of the two block corners can realize its maximum modulus,
+also for a complex O. Weighted AM-GM gives the bracket <=lambda+mu=1.
+At lambda=0 or 1 it is zero because r,b>0.
+
+4. The four-gap criterion and the ordered-temperature conclusion
+
+Theorem 208.1 has the correct factor 2L. With coordinate probabilities
+P0=(1+x)/2, Q0=(1+y)/2, the phase minimum is
+ sum g_ij P_i Q_j-4L sqrt(P0 P1 Q0 Q1).
+When all probabilities are positive, division by their common square
+root gives g00 R+g11/R+g01 S+g10/S-4L. The two positive odds R,S
+vary independently. Their infimum is
+ 2 sqrt(g00 g11)+2 sqrt(g01 g10)-4L.
+Boundary products require g_ij>=0; zero-gap cases follow by limits.
+This proves the claimed iff without an auxiliary spectral relaxation.
+The source PPT certificate is also correct: distribute off-diagonal
+weights s,t with s+t=2L, 0<=s<=sqrt(g00 g11),
+0<=t<=sqrt(g01 g10). The two-block PSD matrix M then satisfies
+H=(M+M^Gamma)/2, proving the additional PPT assertion.
+
+Dropping only nonnegative endpoint summands yields
+ sqrt(g++ g--)+sqrt(g+- g-+)
+ >=sqrt(delta_w(P0)delta_w(P1))+sqrt(delta_c(Q0)delta_c(Q1)).
+The denominator representation
+ A_p(beta)=P/[beta(coth(r beta/2)+coth(b beta/2))]
+shows A_p decreases: d/d beta[beta coth(c beta)]>=0 for c>0.
+Also S'(d_beta)=-beta exp(beta)/(1+exp(beta))^2<=0.
+For beta_w<=beta_c, alpha=alpha_c<=alpha_w, hence
+ sqrt(delta_w(P0)delta_w(P1))>=alpha_w S(d_w)>=alpha_c S(d_c).
+The complementary cold comparison at its sharp coefficient gives
+ sqrt(delta_c(Q0)delta_c(Q1))>=U_c v(1-v)-alpha_c S(d_c).
+Their sum is at least U_c v(1-v)>=2L. All four gaps are nonnegative,
+so the exact four-gap iff proves the original sign on the entire
+declared family. No integrality, real-frame, positive-rank, or strict
+temperature-separation assumption entered the proof.
+
+5. Elementary opposite-order extension
+
+The stated all-order sufficient condition is valid. It has a useful
+explicit subregion: write C_c=log(2 cosh(beta_c/2)) and
+K_c=(beta_c/2)tanh(beta_c/2). If beta_w>=beta_c>0 and
+ A_p(beta_w) <= A_p(beta_c) K_c/C_c,
+then the exact B_c equals zero. The cold complementary product alone
+is already at least U_c v(1-v), so the same four-gap argument proves
+the sign for every lambda and every allowed frame in this subregion.
+For each fixed beta_c>0 the threshold is positive, and A_p(beta_w)
+tends to zero as beta_w tends to infinity; thus this certifies an
+opposite-order tail. It makes no claim about all intervening parameters
+or a nontrivial beta_c=0 threshold.
+
+A further elementary improvement of the supplied sufficient test is
+available by retaining the dropped summands. For nonnegative a,b,c,d,
+sqrt((a+b)(c+d))>=sqrt(ac)+sqrt(bd). Thus the four-gap sum is at least
+ sqrt(delta_w(P0)delta_w(P1))
+ +sqrt(delta_c(sigma)delta_c(I-sigma))
+ +sqrt(delta_w(tau)delta_w(I-tau))
+ +sqrt(delta_c(Q0)delta_c(Q1)).
+This gives a spectrum-dependent sufficient condition: at each v the
+first three terms need only dominate B_c. To certify the entire cold
+orbit this condition must hold for every v in [0,1]. It is stronger than the supplied
+all-order comparison and retains actual mixed-state entropies.
+
+Replay and scope
+
+Run python3 independent-check.py. The checker imports no supplied
+replay or proof helpers. It verifies exactly the complementary
+polynomial, midpoint/entropy identities, factored remainder, all four
+signed CAR trace rows, signed phase coefficient, and independent-odds
+substitution. Its 1,029 high-precision one-mode samples and 144 direct
+complex rank-two states are additional diagnostics, not proofs of a
+continuum inequality. The maximum observed full phase-identity error
+was 9.77e-15. The analytic arguments above cover all allowed boundaries,
+including v=0,1, lambda=0,1, beta_w=0, and equal temperatures.
+
+No Pro consultation, Lean run, worktree, repository modification or
+network publication occurred. Only public source readback was used.
+No disposable download tree was created. The unique audit text,
+checker, source excerpts and replay output remain in this persistent
+audit directory; the native envelope and sentinel are in the runner's
+specified attempt directory. No kernel or official Wu acceptance is
+claimed. The full original time iff and unrestricted signed/multimode
+goal remain outside this approved theorem's scope.
+The original source time boundary is kept as written: for 1<p<=r<infinity,
+||Phi_t||_(p->r)<=1 iff exp(-2t)<=B_p(beta)/B_r(beta). No time-curve
+substitution or implication to that full iff is part of this approval.

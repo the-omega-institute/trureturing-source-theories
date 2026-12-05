@@ -1,0 +1,97 @@
+A high-spectator sector with a tracial rotated mode
+
+Use the same crossed rank-two family as in ordered-proof.txt.
+Let β_c=0, β_w>0, P=pp', α=A_p(β_w), and U_j=γ_j T_j as above.
+Put C=P/8−α log2, which is positive since P≥4 and α≤1/2.
+The following sufficient condition proves the original sign
+uniformly over the entire crossed rank-two spectral interval:
+
+  2α log2 + U_w²/(4C) ≤ 1/2.                             (1)
+
+It holds for all sufficiently large β_w at each fixed real p>1,
+because α and U_w both tend to zero. For each strict positive
+β_w satisfying (1), a neighborhood with positive β_c also
+satisfies the original sign.
+
+Proof. Write h=λ−(1−λ), and put
+M=λ^r(1−λ)^b+λ^b(1−λ)^r, H_λ=−λ log λ−(1−λ)log(1−λ).
+Write w=1−2v for the cold rotation. The four physical corner
+states are the products from section 3 of ordered-proof.txt.
+The actual cold deficits for the two complementary rotated
+mixed states both equal
+
+  C_m(w)=P(1−M)(1+w²)/8−α(log2−H_λ).
+
+For the two complementary rotated pure states, both equal
+
+  C_P(w)=C+P w²/8.
+
+Indeed at zero temperature γ=P/4, T=2, and the occupation
+term in the cold deficit is constant. For a spectrum
+(λ,1−λ) the sum of the two directed traces is
+[(1+M)−(1−M)w²]/2. The relative entropy is log2−H_λ.
+The pure formula specializes this expression to M=0.
+Consequently both geometric means of physical corners are
+nondecreasing in w². Their required threshold
+U_c M v(1−v) decreases in w². It suffices to take w=0.
+
+Let D_0,D_1 be the warm pure diagonal deficits and let
+m+d,m−d be the warm diagonal deficits at (λ,1−λ) and
+(1−λ,λ). They are nonnegative by the one-mode theorem.
+The first geometric mean at w=0 is at least
+sqrt(D_0 D_1)+C_m(0) by the elementary product inequality
+sqrt((a+c)(b+c))≥sqrt(ab)+c for nonnegative a,b,c.
+The second is sqrt((C+m)²−d²). Thus it is at least
+C+m−d²/C by the difference-of-squares identity and m≥0.
+
+The following expressions retain the actual warm Gibbs
+entropy and its sharp coefficient:
+
+  m = α(log2−S(d_w)) + U_w(1−M)/2 − α(log2−H_λ),
+  |d| ≤ U_w |h|/2.
+
+For the first, the average of the two diagonal warm
+directed energies differs from the uniform input by
+U_w(1−M)/2, and their average negative entropy changes
+by log2−H_λ. At its own sharp coefficient the warm uniform
+input has deficit α(log2−S(d_w)), from
+E(I/2)=α(β_w/2)tanh(β_w/2) and
+D(I/2∥d_w)=log cosh(β_w/2).
+For the second, set D=λ^b(1−λ)^r−λ^r(1−λ)^b and
+H=γ_w(X_w−1)−αβ_w. Direct energy subtraction gives
+d=(Hh−γ_w(t_w^(p−1)−t_w)D)/2.
+For h≥0 the two subtracted terms are nonnegative.
+Each power product lies between λ and 1−λ, so |D|≤h.
+Furthermore 0≤H≤U_w because
+H/γ_w=[(X_w+1)T_w−4X_w]/(X_w−1)
+and T_w≥2sqrt X_w, T_w≤X_w+1. Both terms are therefore
+at most U_w h. Exchanging the spectral labels treats h≤0.
+
+Use sqrt(D_0D_1)≥α S(d_w) from ordered-proof.txt.
+Subtracting the required threshold P M/8 from the two
+geometric means at w=0 now leaves at least
+
+  [sqrt(D_0D_1)−α S(d_w)]
+  +(P/4+U_w/2)(1−M)−2α(log2−H_λ)−U_w² h²/(4C).
+
+For |h|≤1 the elementary bounds
+
+  1−M ≥ 2rb h²,     log2−H_λ ≤ (log2)h²
+
+hold. For the first, in the open interval the second
+derivative of M as a function of h is
+−4rb M/(1−h²)² and M≥sqrt(1−h²) by AM–GM. Integrate the
+bound M''≤−4rb using M(0)=1 and M'(0)=0, and take limits
+at the ends. For the second, the even power series of
+log2−H_λ has positive coefficients whose sum at h=1
+is log2. Bound each even power by h². Since P=1/(rb),
+condition (1) makes the last three terms nonnegative.
+
+Moreover sqrt(D_0D_1)>α S(d_w) for β_w>0 by the strict
+factorization in section 2 of ordered-proof.txt. Thus there
+is a positive gap in the four-gap test at β_c=0 uniformly
+over λ and v. All four physical corner deficits are always
+nonnegative by the one-mode theorem. Uniform continuity on
+the compact λ,v domain preserves the strict gap for an
+interval of positive β_c at fixed β_w,p. This proves the
+stated positive-temperature extension.

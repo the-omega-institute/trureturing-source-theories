@@ -1,0 +1,24 @@
+**Theorem 216.2 (crossed rank-two sign for the full order $\beta_w\le\beta_c$).** For every real $p>1$, every $0\le\beta_w\le\beta_c<\infty$ and every $\lambda\in[0,1]$, the entire physical crossed family of §214 has $\Delta\ge0$.
+
+Proof. The elementary inequality
+
+$$
+\sqrt{(a+c)(b+d)}\ge\sqrt{ab}+\sqrt{cd}\qquad(a,b,c,d\ge0)
+$$
+
+follows on squaring from $(\sqrt{ad}-\sqrt{bc})^2\ge0$. Apply it to the actual corners and discard only nonnegative terms. With $G_w=\sqrt{\delta_w(P_0)\delta_w(P_1)}$ this gives
+
+$$
+\mathcal G(v)\ge G_w+\sqrt{\delta_c(Q_0)\delta_c(Q_1)}.
+$$
+
+Now $\alpha=\alpha_c\le\alpha_w$. Lemma 215.2 gives $G_w\ge\alpha_wS(d_w)\ge\alpha_cS(d_c)$. The second comparison holds because both $A_p(\beta)$ and $S(d_\beta)$ are nonnegative and nonincreasing; the entropy derivative is $-\beta e^\beta/(1+e^\beta)^2$. The cold pure empty occupations are $v,1-v$, in either order. Lemma 215.1 therefore gives
+
+$$
+\sqrt{\delta_c(Q_0)\delta_c(Q_1)}\ge U_cv(1-v)-\alpha_cS(d_c).
+$$
+
+Consequently $\mathcal G(v)\ge U_cv(1-v)\ge U_cMv(1-v)$. Apply Theorem 208.1. No spectral-gap division or independent optimization of complementary states was used. $\square$
+
+The same proof gives the useful sufficient condition $G_w\ge B_{c,\alpha}$ at arbitrary temperature order, with $B_{c,\alpha}$ the exact shortfall in Lemma 215.1. The high-spectator proof below also retains the mixed-state terms when that simpler condition is insufficient.
+

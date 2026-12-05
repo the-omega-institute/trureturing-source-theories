@@ -1,0 +1,11 @@
+## 215. Exact complementary pure shortfall and a sharp Gibbs-entropy floor
+
+For one mode suppress its subscript. The identities
+
+$$
+\alpha_*\beta=\frac{P(X+1-T)}{2(X-1)},\qquad
+\frac P4-\frac U2=\alpha_*\frac\beta2\tanh(\beta/2),\qquad \alpha_*=A_p(\beta)
+$$
+
+follow directly from (3.55), with continuous limits at zero. The function $A_p$ is nonincreasing: for $c>0$, the derivative of $\beta\coth(c\beta)$ has the sign of $\sinh(c\beta)\cosh(c\beta)-c\beta\ge0$. Hence $0<\alpha_*\le1/2$. Also $T\le X+1$, since $(e^{r\beta}-1)(e^{b\beta}-1)\ge0$, and $T\ge2\sqrt X$ by AM–GM.
+
