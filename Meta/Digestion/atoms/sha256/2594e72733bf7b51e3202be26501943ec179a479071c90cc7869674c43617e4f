@@ -1,0 +1,46 @@
+**Theorem 208.1 (four-gap iff and exact PPT minimum).** Fix any separately assigned parity spectra allowed in §203 and a cold magnitude $v\in[0,1]$. Let $f_v$ be the attained phase minimum in Theorem 204.1. For a requested real margin $d$, put $\epsilon_i=(-1)^i$ and
+
+$$
+D_{ij}=f_v(\epsilon_i,\epsilon_j),\qquad g_{ij}=D_{ij}-d,\qquad
+H_d=\begin{pmatrix}
+g_{00}&0&0&-L\\
+0&g_{01}&-L&0\\
+0&-L&g_{10}&0\\
+-L&0&0&g_{11}
+\end{pmatrix},\quad L=L(v)\ge0.
+$$
+
+The following are equivalent: every physical frame and azimuth at this $v$ has $\Delta\ge d$; $H_d$ is nonnegative on every product vector; $H_d$ is nonnegative on every normalized PPT state; and
+
+$$
+\boxed{\quad g_{ij}\ge0\quad(i,j\in\{0,1\}),\qquad
+\sqrt{g_{00}g_{11}}+\sqrt{g_{01}g_{10}}\ge2L.\quad}
+$$
+
+Here PPT means $\sigma\ge0$, $\operatorname{Tr}\sigma=1$, $\sigma^{\Gamma_2}\ge0$, with partial transpose on the second auxiliary coordinate. Consequently minimization of $H_0$ over PPT states has exactly the physical minimum at this fixed $v$.
+
+Proof. Set $u=(1+x)/2$, $q=(1+y)/2$, $P=(u,1-u)$ and $Q=(q,1-q)$. Bilinear endpoint interpolation gives
+
+$$
+f_v(x,y)-d=\sum_{i,j}g_{ij}P_iQ_j-4L\sqrt{P_0P_1Q_0Q_1}.
+$$
+
+This is precisely the phase-minimized product expectation of $H_d$. Both off-diagonal pairs simultaneously attain their negative contributions on real nonnegative product spinors. Conversely all product phases have expectation at least this value. The physical attainability in Theorem 204.1 identifies its minimum with the physical one.
+
+Basis products require $g_{ij}\ge0$. These conditions suffice on the boundary, where the interference vanishes. In the interior divide by $\sqrt{P_0P_1Q_0Q_1}$ and put
+
+$$
+R=\sqrt{\frac{P_0Q_0}{P_1Q_1}},\qquad
+S=\sqrt{\frac{P_0Q_1}{P_1Q_0}}.
+$$
+
+The result is $g_{00}R+g_{11}/R+g_{01}S+g_{10}/S-4L$. Every $R,S>0$ is realized, since $P_0/P_1=RS$ and $Q_0/Q_1=R/S$. Each opposite pair has infimum twice its geometric mean. This remains true with a zero coefficient, by taking the corresponding ratio to zero or infinity. If the displayed criterion fails, finite positive ratios already make the expectation strictly negative; §204 lifts them to actual physical frames. This proves necessity and sufficiency for product positivity, including all degeneracies.
+
+For the PPT certificate put $U=\sqrt{g_{00}g_{11}}$, $V=\sqrt{g_{01}g_{10}}$, $s=\min(U,2L)$ and $t=2L-s$. The criterion gives $0\le s\le U$, $0\le t\le V$. Let $M$ have diagonal $g$, off-diagonal entries $-s$ on $(00,11)$ and $-t$ on $(01,10)$, and no others. Its two $2\times2$ blocks are positive semidefinite by their diagonal and determinant tests, and
+
+$$
+H_d=\frac12(M+M^{\Gamma_2}).
+$$
+
+Thus $\operatorname{Tr}(H_d\sigma)\ge0$ for every PPT state. Every product projector is PPT, giving the converse. At the attained physical minimum $d_*$ this certificate gives $\operatorname{Tr}(H_0\sigma)\ge d_*$, and a minimizing product projector attains equality. No separability theorem or division by an endpoint gap is needed. $\square$
+

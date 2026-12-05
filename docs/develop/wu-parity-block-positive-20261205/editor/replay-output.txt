@@ -1,0 +1,5 @@
+PASS: general common-spectrum signed CAR traces and all-temperature coefficients
+PASS: two boundary branches and affine-in-squared-angle interior identity
+PASS: exact strict split-temperature branch switch, gain 17548955556191/242617977987840
+PASS: exact cubic endpoints, attained physical minimum, PPT certificate and Bell gap
+PASS: global cubic gap and rational zero-margin physical-positive/spectral-negative enclosures

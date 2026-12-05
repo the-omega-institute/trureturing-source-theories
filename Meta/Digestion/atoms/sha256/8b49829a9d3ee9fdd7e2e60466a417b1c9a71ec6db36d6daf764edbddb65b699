@@ -1,0 +1,17 @@
+**Corollary 208.2 (symmetric interval test and sharp endpoint stability).** The whole separately assigned-spectrum family has $\Delta\ge d$ if and only if the four $g_{ij}(v)$ are nonnegative on $[0,1]$ and, with
+
+$$
+P(v)=g_{00}g_{11},\quad Q(v)=g_{01}g_{10},\quad
+R(v)=4L(v)^2-P(v)-Q(v),
+$$
+
+one has $R(v)\le0$ or $R(v)^2\le4P(v)Q(v)$ at every $v$. The $g_{ij}$ have degree at most two, $P,Q,R$ at most four, and the final inequality at most eight. At a candidate endpoint with value $d$, minimality is equivalent to nonnegative other gaps and the product of the two adjacent gaps being at least $4L^2$. Strict failure of that adjacent-product test gives an arbitrarily nearby physical descent. If the adjacent gaps are nonnegative, their product strictly exceeds $4L^2$, and the opposite gap is positive, the endpoint is the unique minimizing coordinate pair.
+
+Proof. The interval criterion is obtained by squaring $\sqrt P+\sqrt Q\ge2L$ only on the branch $R>0$; all signs are retained. At a candidate endpoint one opposite-product term is zero, yielding the adjacent-product test. With flip probabilities $\varepsilon a,\varepsilon b$, the first variation is
+
+$$
+\varepsilon\bigl(\eta_1a+\eta_2b-4L\sqrt{ab}\bigr)+O(\varepsilon^2),
+$$
+
+where $\eta_1,\eta_2$ are the adjacent gaps. If $\eta_1\eta_2<4L^2$, finite $a,b>0$ make this coefficient negative, also if one adjacent gap vanishes. If $\eta_1\eta_2>4L^2$, both adjacent gaps are positive and their weighted arithmetic-geometric mean strictly exceeds the interference whenever both flips are interior. Edge points are strictly higher except possibly the opposite corner; its assumed positive gap excludes that case. $\square$
+

@@ -1,0 +1,94 @@
+**Theorem 209.1 (attained all-temperature two-branch formula).** For every real $p>1$, every finite $\beta_w,\beta_c\ge0$, and every common assigned spectrum above, the minimum of the original physical deficit over both complex parity eigenframes and every cold $U(2)$ is
+
+$$
+\boxed{\quad
+\min\left\{
+C_0-2k_c+q(k_w,|a_w|),\quad
+C_0-2k_w+q(k_c,|a_c|)
+\right\}.\quad}
+$$
+
+Both entries are physical attained values. The first is attained with the same real frame in both blocks followed by a cold Hadamard; the second with opposite diagonal block frames followed by a single cold rotation. Thus the theorem includes a choice between two actual physical families, rather than a lower-bound relaxation.
+
+Proof. Let $w=1-2v$. Direct substitution in the signed traces of §204 gives
+
+$$
+\begin{gathered}
+C=C_0-L,\quad L=k_c(1-w^2),\quad K=2(k_w-k_c)+L,\\
+A=a_w+a_cw,\qquad B=a_w-a_cw.
+\end{gathered}
+$$
+
+For completeness put $D=d_rd_b$, $H=s_rs_b$ and $T=d_bs_r-s_bd_r$. The identity $H+D=2(\lambda+\mu)=1$ follows by multiplying the two power sums. With phase-minimizing real corners, the directed traces $F_j=\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)$ and $G_j=\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)$ are
+
+$$
+\begin{aligned}
+F_w&=H/2+T(x+y)/4-Dxy/2,\\
+G_w&=H/2-T(x+y)/4-Dxy/2,\\
+F_c&=H/2+Dv(1-v)+\tfrac D2[(1-v)^2+v^2]xy
++Tw(x-y)/4+Dv(1-v)\sqrt{1-x^2}\sqrt{1-y^2},\\
+G_c&=F_c-Tw(x-y)/2.
+\end{aligned}
+$$
+
+The occupations are $z_w=1/2+(\lambda-\mu)(x+y)/2$ and $z_c=1/2+(\lambda-\mu)w(x-y)/2$. These formulas follow by multiplying the two parity power blocks and retaining the relative minus sign in $J_c$. Positive real corners and
+
+$$
+O_v=\begin{pmatrix}\sqrt{1-v}&\sqrt v\\\sqrt v&-\sqrt{1-v}\end{pmatrix}
+$$
+
+realize the displayed phase minimum. Substitution in §203's energy and joint entropy gives exactly the stated coefficients and $C_0$.
+
+Write $x=\cos(m+\delta)$, $y=\cos(m-\delta)$, where $0\le m\pm\delta\le\pi$. Introduce
+
+$$
+s=|\sin\delta|,\qquad z=|\cos m|,\qquad u=|w\sin m|.
+$$
+
+Their exact feasible region is
+
+$$
+0\le s\le1,\qquad z,u\ge0,\qquad z^2+s^2\le1,\qquad z^2+u^2\le1.
+$$
+
+The first quadratic constraint expresses $|\delta|\le\min(m,\pi-m)$; the second expresses $|w|\le1$. Conversely any such triple is realized by choosing the sign of $\cos m$, that of $\sin\delta$, and that of $w$. The signs minimizing the two linear terms can be chosen simultaneously. If $\sin m=0$, both $s$ and $u$ are zero. Since $\cos\delta=\sqrt{1-s^2}$, exact angular substitution reduces the minimum to that of
+
+$$
+C_0-2k_c+2k_wz^2+2k_cu^2-2(k_w-k_c)s^2
+-2|a_w|z\sqrt{1-s^2}-2|a_c|us.
+$$
+
+On $s=0$, minimize $u$ at zero and then minimize over $z\in[0,1]$, giving the first entry. On $s=1$, necessarily $z=0$; minimizing over $u\in[0,1]$ gives the second entry.
+
+If $\lambda>\mu$, then $k_w,k_c>0$. Consider a global minimizer with $0<s<1$ and both quadratic constraints strict. Minimization in $z,u\ge0$, also when a linear coefficient vanishes, gives
+
+$$
+z=\frac{|a_w|\sqrt{1-s^2}}{2k_w},\qquad
+u=\frac{|a_c|s}{2k_c}.
+$$
+
+These choices remain feasible in a neighborhood of $s$. Their value is affine in $s^2$, with slope
+
+$$
+G=\frac{a_w^2}{2k_w}-\frac{a_c^2}{2k_c}-2(k_w-k_c).
+$$
+
+An interior minimum therefore has $G=0$. The strict inequality $z^2+s^2<1$ then implies $|a_w|/(2k_w)<1$, and the same value is attained at $s=u=0$, $z=|a_w|/(2k_w)$.
+
+If $z^2+s^2=1$, at least one original coordinate $x,y$ is $\pm1$. At that fixed coordinate and the same $v$, the objective is affine in the other coordinate, so a joint endpoint has no larger value. If $z^2+u^2=1$ and $\sin m>0$, then $|w|=1$ and the objective is bilinear in $x,y$, again permitting a joint endpoint of no larger value. The case $\sin m=0$ already lies on $s=0$.
+
+At joint endpoints $x=y$, the seed is a warm diagonal qubit tensored with $I_c/2$, so cold rotation leaves it invariant; this value occurs on $s=0$. Joint endpoints $x=-y$ have $m=\pi/2$, $|\delta|=\pi/2$, hence $s=1$, and their cold-rotated values occur on that face. Compactness and these exhaustive cases show that neither an interior point nor an active boundary can improve on the two face minima.
+
+Explicitly the first face has $w=\delta=0$ and $x=y$ equal to $-a_w/(2k_w)$ clipped to $[-1,1]$. The second has $(x,y)=(-1,1)$ and $w=a_c/(2k_c)$ clipped to $[-1,1]$. These are the announced physical attainments. If $\lambda=\mu=1/4$, all $a_j,k_j$ vanish and the only density is $I/4$, with deficit $C_0$; the formula still holds. $\square$
+
+For equal temperatures put $a_w=a_c=a$, $k_w=k_c=k$. The theorem specializes to the exact common-spectrum minimum
+
+$$
+\Delta_{\min}=\begin{cases}
+C_0-2k-a^2/(2k),&k>0,\ |a|\le2k,\\
+C_0-2|a|,&|a|\ge2k,
+\end{cases}
+$$
+
+with the uniform-spectrum value $C_0$ when $k=a=0$. The two-temperature theorem removes any need to assume that the equal-frame Hadamard branch remains optimal when the temperatures split.
+

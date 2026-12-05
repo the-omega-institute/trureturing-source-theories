@@ -1,0 +1,149 @@
+Read-only canonical source: /Users/macstudio/omega/trureturing-source-theories
+Commit: 36b6d7d4169f01483e1db267221c04631df4d306
+Path: docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md
+
+## 203. Fixed assigned parity spectra: family and physical normalization
+
+This append follows [Theory #459](https://github.com/the-omega-institute/trureturing-source-theories/pull/459), merge `71efe6e0f890ce9f25fba96d818242053af9c08c`, §§196–202. It leaves those bytes and claims intact. It adds simultaneous optimization of both complex parity-block eigenframes and the entire cold unitary, with the two block spectra separately fixed. The one-site Pauli sphere optimization for arbitrary seeds is already [Theory III §§81–82](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md); it is not a new result here. The [original author text](../../wu-parity-rotation-20261205/author/fixed-parity-spectra.txt) and [independent audit](../../wu-parity-rotation-20261205/fixed-spectra-audit/audit.txt) retain their provenance.
+
+Use exactly §196 with two CAR modes: warm-first occupation order $00,01,10,11$, $J_w=e\otimes I=E_{02}+E_{13}$, $J_c=Z\otimes e=E_{01}-E_{23}$, $T=Z\otimes Z$, $r=1/p$, $b=1-r$, real $p>1$, finite $\beta_w,\beta_c\ge0$, $t_j=e^{\beta_j/p}$, $\gamma_j=pp'/[2(1+t_j^p)]$, $d_j=\operatorname{diag}(1,t_j^p)/(1+t_j^p)$ and $\alpha=A_p(\max(\beta_w,\beta_c))$, including $A_p(0)=1/2$. With actual empty occupations $z_j$ and ordinary traces, the physical deficit is
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j\left[1+(t_j^p-1)z_j-t_j^{p-1}\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)-t_j\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)\right],\\
+\Delta(\rho)&=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert d_w\otimes d_c).
+\end{aligned}
+$$
+
+Fix separately assigned spectra $\lambda_e^+\ge\lambda_e^-\ge0$ on $(00,11)$ and $\lambda_o^+\ge\lambda_o^-\ge0$ on $(01,10)$, whose four values sum to one. The family consists of every seed $[\rho,T]=0$ with these block spectra, followed by every physical $(I\otimes O)\rho(I\otimes O)^\ast$, $O\in U(2)$. There is no independent choice of marginal data. All these densities are physical inputs to the original homogeneous inequality: recover its positive input by the inverse Gibbs sandwich in §196. At mass $m>0$ its deficit is $m\Delta$.
+
+For $a>0$ set $s_a^e=(\lambda_e^+)^a+(\lambda_e^-)^a$, $d_a^e=(\lambda_e^+)^a-(\lambda_e^-)^a$, and analogously for $o$. In a seed eigenframe write
+
+$$
+E_a^\pm=(s_a^e\pm d_a^e x)/2,\qquad O_a^\pm=(s_a^o\pm d_a^o y)/2,\qquad -1\le x,y\le1.
+$$
+
+These are the power diagonals in the ordered even and odd blocks. Their corner moduli are $d_a^e\sqrt{1-x^2}/2$ and $d_a^o\sqrt{1-y^2}/2$; all positive powers share the phase of their block's corner. Every such coordinate and phase is realized by a complex block eigenframe. If a block is scalar its coordinate is redundant.
+
+## 204. Exact elimination of physical phases and block geometry
+
+**Theorem 204.1 (fixed-spectrum physical reduction).** For the family in §203 and fixed $v=|O_{01}|^2\in[0,1]$, the minimum over physical azimuths at prescribed $x,y$ is attained and equals
+
+$$
+f_v(x,y)=C(v)+A(v)x+B(v)y+K(v)xy-L(v)\sqrt{1-x^2}\sqrt{1-y^2},
+$$
+
+where $C,A,B,K$ are polynomials of degree at most two in $v$, and
+
+$$
+L(v)=\frac{\gamma_c(t_c^{p-1}+t_c)}2
+\left(d_r^ed_b^o+d_b^ed_r^o\right)v(1-v)\ge0.
+$$
+
+Explicitly let $D_{\epsilon,\eta}(v)$ be the actual deficit of the diagonal seed with $(x,y)=(\epsilon,\eta)$ after a cold rotation of magnitude $v$, for $\epsilon,\eta\in\{-1,1\}$. Then $(C,A,B,K)=\frac14\sum_{\epsilon,\eta}D_{\epsilon,\eta}(v)(1,\epsilon,\eta,\epsilon\eta)$. Consequently the entire family minimum is $\min_{(v,x,y)\in[0,1]\times[-1,1]^2}f_v(x,y)$, with physical attainment.
+
+Proof. Literal expansion of the two signed jumps gives, before the cold rotation,
+
+$$
+\begin{aligned}
+\operatorname{Tr}(\rho^aJ_w\rho^{1-a}J_w^\ast)&=E_a^+O_{1-a}^-+O_a^+E_{1-a}^-,\\
+\operatorname{Tr}(\rho^aJ_c\rho^{1-a}J_c^\ast)&=E_a^+O_{1-a}^++O_a^-E_{1-a}^-.
+\end{aligned}
+$$
+
+The distinct target rows have opposite parity, as do the distinct source columns; their cross entries vanish. These traces are bilinear in $x,y$. The seed occupations are $w=E_1^++O_1^+$ and $s=E_1^++O_1^-$; the rotated actual cold occupation is $q=s+(1-2s)v$. Warm energy is unchanged by $I\otimes O$. The entropy is exactly
+
+$$
+D_{\rm rel}=-S(\rho)+\log(1+t_w^p)+\log(1+t_c^p)-\beta_w(1-w)-\beta_c(1-q).
+$$
+
+Its intrinsic term $S(\rho)$ is fixed by the four assigned eigenvalues. Thus all occupation fields are affine in $x,y$ at fixed $v$, and no marginal entropy replaces the joint entropy.
+
+Put $B_a=\operatorname{Tr}(\rho^aJ_c\rho^{1-a}J_c^\ast)$, $\kappa=\operatorname{Tr}(\rho^rJ_c\rho^bJ_c)$ and $k_a=(\rho^a)_{03}$, $\ell_a=(\rho^a)_{12}$. Including the relative minus sign of $J_c$, §199 or direct entry expansion yields
+
+$$
+\kappa=-\overline{k_r}\ell_b-\overline{k_b}\ell_r,\qquad
+|\kappa|=\frac{d_r^ed_b^o+d_b^ed_r^o}{4}\sqrt{1-x^2}\sqrt{1-y^2}.
+$$
+
+The pullback is $hT+aJ_c+b_cJ_c^\ast$, with $|h|^2=v(1-v)$, $|a|=1-v$, $|b_c|=v$. Its mixed $T,J_c$ traces vanish by parity; its $T,T$ trace is one. The remaining directed trace is $v(1-v)+(1-v)^2B_r+v^2B_b+2\operatorname{Re}(a\overline{b_c}\kappa)$. Exchanging $r,b$ exchanges the two $B$ terms and keeps the cross term. Their negative energy coefficients sum to $-\gamma_c(t_c^{p-1}+t_c)$. A physical cold azimuth attains $\operatorname{Re}(a\overline{b_c}\kappa)=v(1-v)|\kappa|$, as explicitly realized in §197. This proves precisely the displayed $-L$ term. The rest is bilinear, determined by the four diagonal endpoints, and quadratic in $v$. Compactness and the realizing phases prove attainment, not a relaxation. $\square$
+
+## 205. Scalar minimum and equivalent univariate polynomial inequalities
+
+**Theorem 205.1 (exact scalar elimination and reversible sign test).** In Theorem 204.1, for each $v$ the exact minimum over both block frames and all cold azimuths is
+
+$$
+m(v)=\min_{-1\le y\le1}\left[C+By-\sqrt{(A+Ky)^2+L^2(1-y^2)}\right].
+$$
+
+For any real requested margin $d$, the entire physical family has $\Delta\ge d$ if and only if, for every $v\in[0,1]$, both $C-d+B\ge0$ and $C-d-B\ge0$, both $U+V+W\ge0$ and $U-V+W\ge0$, and the following implication hold:
+
+$$
+\begin{gathered}
+U=B^2-K^2+L^2,\quad V=2[(C-d)B-AK],\quad W=(C-d)^2-A^2-L^2,\\
+\bigl(U>0\ \text{and}\ -2U<V<2U\bigr)\ \Longrightarrow\ 4UW-V^2\ge0.
+\end{gathered}
+$$
+
+The two unsquared sign polynomials have degree at most two in $v$; $U,V,W$, endpoint tests and vertex selectors have degree at most four; the discriminator has degree at most eight. These are univariate polynomial interval tests, with the branch implication retained.
+
+Proof. At fixed $y$, scalar Cauchy–Schwarz on the upper unit semicircle gives
+
+$$
+\min_{-1\le x\le1}\bigl[(A+Ky)x-L\sqrt{1-y^2}\sqrt{1-x^2}\bigr]
+=-R,\qquad R=\sqrt{(A+Ky)^2+L^2(1-y^2)}.
+$$
+
+For $R>0$ the minimizing vector is $(x,\sqrt{1-x^2})=(-(A+Ky),L\sqrt{1-y^2})/R$, which belongs to that semicircle. If $R=0$ every $x$ works. For the scalar minimum one can test $y=\pm1$ and any isolated interior stationary point satisfying $2B\sqrt{Q(y)}=Q'(y)$, where $Q(y)=(A+Ky)^2+L^2(1-y^2)$. When $L>0$, $Q>0$ in the interior, and
+
+$$
+\frac{d^2}{dy^2}[-\sqrt Q]=\frac{(Q')^2-2Q''Q}{4Q^{3/2}}
+$$
+
+has constant-sign numerator. Hence there is at most one isolated stationary point; an affine or constant degeneracy is covered by endpoints. Squaring the stationary equation requires retaining its original sign condition. If $L=0$, the function is affine minus an absolute value, so an endpoint minimizes it.
+
+The inequality $C-d+By\ge\sqrt{Q(y)}$ for every $y$ is equivalent to $C-d\ge|B|$ together with $(C-d+By)^2-Q(y)\ge0$ throughout $[-1,1]$. The first condition is necessary and makes squaring reversible. The second polynomial is exactly $Uy^2+Vy+W$. A concave or affine quadratic, or a convex one whose vertex lies outside the interval, is minimized at an endpoint. Only if $U>0$ and $|V|<2U$ must its vertex also be tested; its value is $(4UW-V^2)/(4U)$. At equality $|V|=2U$ the endpoint test suffices. This proves necessity and sufficiency, including zero coefficients.
+
+No division by a spectral gap occurs. Scalar or zero blocks have $d_a=0$, redundant coordinates and $L=0$; individual zero eigenvalues use $r,b>0$ and $0\log0=0$. Repetition between blocks causes no difficulty and does not change their assigned spectra. The all-$v$ requirement cannot be replaced by finitely many samples. For unspecified real spectra or exponents the polynomial coefficients need not be algebraic; this equivalence alone is not an automatic exact sign algorithm for arbitrary real constants. $\square$
+
+
+Wu v1 source URL: https://arxiv.org/html/2610.33686v1
+
+S2.E1
+(2.1) Ent p , φ ⁡ ( X ) = Tr ⁡ ( 𝐣 φ 1 / p ​ ( X ) p ​ ( log ⁡ 𝐣 φ 1 / p ​ ( X ) p − log ⁡ D φ ) ) − ‖ 𝐣 φ 1 / p ​ ( X ) ‖ p p ​ log ​ ‖ 𝐣 φ 1 / p ​ ( X ) ‖ p p . \displaystyle\Ent_{p,\varphi}(X)=\Tr\!\left(\mathbf{j}_{\varphi}^{1/p}(X)^{p}(\log\mathbf{j}_{\varphi}^{1/p}(X)^{p}-\log D_{\varphi})\right)-\left\|\mathbf{j}_{\varphi}^{1/p}(X)\right\|_{p}^{p}\log\left\|\mathbf{j}_{\varphi}^{1/p}(X)\right\|_{p}^{p}.
+
+S2.E2
+(2.2) Ent p , φ ( X ) = D ( 𝐣 φ 1 / p ( X ) p ∥ D φ ) . \Ent_{p,\varphi}(X)=D(\mathbf{j}_{\varphi}^{1/p}(X)^{p}\|D_{\varphi}).
+
+S2.E4
+(2.4) ℰ p , φ ​ ( X ) \displaystyle\mathcal{E}_{p,\varphi}(X) = p ​ p ′ 4 ​ Tr ⁡ ( ( 𝐣 φ 1 / p ​ ( X ) ) p − 1 ​ 𝐣 φ 1 / p ​ ( ℒ ⁡ ( X ) ) ) . \displaystyle=\frac{pp^{\prime}}{4}\Tr\!\left((\mathbf{j}_{\varphi}^{1/p}(X))^{p-1}\mathbf{j}_{\varphi}^{1/p}(\mathcal{L}(X))\right).
+
+S3.E1
+(3.1) s + = e h 2 ​ cosh ⁡ h , s − = e − h 2 ​ cosh ⁡ h , σ = ( s + 0 0 s − ) . s_{+}=\frac{e^{h}}{2\cosh h},\qquad s_{-}=\frac{e^{-h}}{2\cosh h},\qquad\sigma=\begin{pmatrix}s_{+}&0\\
+0&s_{-}\end{pmatrix}.
+
+S3.E2
+(3.2) ℒ h ( 2 ) ​ ( x 11 x 12 x 21 x 22 ) = ( 2 ​ s − ​ ( x 11 − x 22 ) x 12 x 21 2 ​ s + ​ ( x 22 − x 11 ) ) . \mathcal{L}_{h}^{(2)}\begin{pmatrix}x_{11}&x_{12}\\
+x_{21}&x_{22}\end{pmatrix}=\begin{pmatrix}2s_{-}(x_{11}-x_{22})&x_{12}\\
+x_{21}&2s_{+}(x_{22}-x_{11})\end{pmatrix}.
+
+S3.E4
+(3.4) α p ​ ( ℒ h ( 2 ) ) = p ​ p ′ ​ sinh ⁡ ( h / p ) ​ sinh ⁡ ( h / p ′ ) 2 ​ h ​ sinh ⁡ h . \alpha_{p}(\mathcal{L}_{h}^{(2)})=\frac{pp^{\prime}\,\sinh(h/p)\sinh(h/p^{\prime})}{2h\sinh h}.
+
+S3.E6
+(3.6) D ( ρ ∥ σ ) = u tanh u − log cosh u + log cosh h − h z tanh u . D(\rho\|\sigma)=u\tanh u-\log\cosh u+\log\cosh h-hz\tanh u.
+
+S3.E7
+(3.7) 4 p ​ p ′ ​ ℰ p , σ ​ ( X ) = \displaystyle\frac{4}{pp^{\prime}}\mathcal{E}_{p,\sigma}(X)={} 1 − cosh ⁡ ( k ​ h ) 2 ​ cosh ⁡ h ​ ( ( 1 − z 2 ) + ( 1 + z 2 ) ​ cosh ⁡ ( k ​ u ) cosh ⁡ u ) − ( tanh ⁡ h ) ​ ( tanh ⁡ u ) ​ z \displaystyle 1-\frac{\cosh(kh)}{2\cosh h}\left((1-z^{2})+(1+z^{2})\frac{\cosh(ku)}{\cosh u}\right)-(\tanh h)\,(\tanh u)\,z
+
+S3.E54
+(3.54) ℰ s , τ n ε ​ ( x ) ≥ α s ∗ ​ ( β ) ​ Ent s , τ n ε ⁡ ( x ) , \mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x),
+
+S3.E55
+(3.55) α s ∗ ​ ( β ) = s ​ s ′ ​ sinh ⁡ ( β / ( 2 ​ s ) ) ​ sinh ⁡ ( β / ( 2 ​ s ′ ) ) β ​ sinh ⁡ ( β / 2 ) , α s ∗ ​ ( 0 ) = 1 2 . \alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}.
+
+Theorem 3.1 (Sharp p p -LSI on Qubits) .
+
+Remark 3.15 . The conjecture is proved here when p ≤ 2 ≤ r p\leq 2\leq r , and in the tracial case by the sharp Gross curve.
+Suppose that for every finite signed-spin system with 1 ≤ μ j 4 ≤ e β 1\leq\mu_{j}^{4}\leq e^{\beta} as above, every choice of its commutation signs, every 1 < s < ∞ 1<s<\infty , and every positive invertible x ∈ Γ ⟨ 1 , … , n ⟩ x\in\Gamma_{\langle 1,\ldots,n\rangle} , (3.54) ℰ s , τ n ε ​ ( x ) ≥ α s ∗ ​ ( β ) ​ Ent s , τ n ε ⁡ ( x ) , \mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x), where (3.55) α s ∗ ​ ( β ) = s ​ s ′ ​ sinh ⁡ ( β / ( 2 ​ s ) ) ​ sinh ⁡ ( β / ( 2 ​ s ′ ) ) β ​ sinh ⁡ ( β / 2 ) , α s ∗ ​ ( 0 ) = 1 2 . \alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}. Then Conjecture 3.14 holds.
+However, a proof for one qubit is insufficient to establish ( 3.54 ) for arbitrary signs.

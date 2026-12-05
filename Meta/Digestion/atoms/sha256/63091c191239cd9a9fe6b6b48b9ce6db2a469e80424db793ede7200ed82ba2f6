@@ -1,0 +1,28 @@
+**Theorem 212.1 (equal-temperature relaxation is strictly weaker).** For every nonconstant common assigned spectrum, every real $p>1$ and every finite equal temperature, the minimum over unrestricted auxiliary vectors and all $v$ is strictly below the physical minimum. Write $a_w=a_c=a$, $k_w=k_c=k>0$ and $h=|a|/k$. If $0\le h\le1$, the exact unrestricted minimum is $C_0-3k$ and the exact physical-minus-spectral gap is $k-a^2/(2k)>0$.
+
+Proof. Put $u=w^2$. The smaller eigenvalues of the even and odd auxiliary blocks are respectively
+
+$$
+\begin{aligned}
+e_e(u)&=C_0-\sqrt{4a^2+k^2(1-u)^2},\\
+e_o(u)&=C_0-2k(1-u)-\sqrt{4a^2u+k^2(1-u)^2}.
+\end{aligned}
+$$
+
+These follow directly from the blocks with diagonal pairs $(C_0+2a,C_0-2a)$ and $(C_0-2k(1-u)+2aw,C_0-2k(1-u)-2aw)$, both having off-diagonal $-k(1-u)$. For $|a|\le k$,
+
+$$
+e_e\ge C_0-\sqrt5\,k>C_0-3k,\qquad
+k^2(1+u)^2-[4a^2u+k^2(1-u)^2]=4u(k^2-a^2)\ge0.
+$$
+
+Hence $e_o\ge C_0-3k+ku\ge C_0-3k$. At $u=0$ the odd Bell vector $(|01\rangle+|10\rangle)/\sqrt2$ attains equality. The physical minimum from Theorem 209.1 is $C_0-2k-a^2/(2k)$, proving the exact gap in this range.
+
+For arbitrary $h$, compare gains below $C_0$, divided by $k$. The physical gain is $2+h^2/2$ for $h\le2$, and $2h$ for $h\ge2$. At $w=0$, the odd Bell gain is $3$ and the even gain is $\sqrt{4h^2+1}$. The former is strictly larger for $h<\sqrt2$. For $\sqrt2<h\le2$, the latter is larger because
+
+$$
+4h^2+1-(2+h^2/2)^2=\frac{(h^2-2)(6-h^2)}4>0.
+$$
+
+For $h\ge2$, $\sqrt{4h^2+1}>2h$. At $h=\sqrt2$, take $w^2=1/4$; the odd gain is $3/2+\sqrt{41}/4>3$, again strictly larger than the physical gain. These witnesses exhaust all $h\ge0$. $\square$
+

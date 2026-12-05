@@ -1,0 +1,186 @@
+Exact common-parity-spectrum minimum at arbitrary two temperatures
+
+Use Wu arXiv:2610.33686v1, Theorem 3.1 and (3.54)–(3.55),
+and the physical two-mode signed-jump conventions of Theory #463,
+§§203–205. Work with its whole family of even and odd eigenframes
+and all subsequent local cold rotations. Both blocks are assigned
+the same spectrum (λ,μ), λ≥μ≥0, λ+μ=1/2. The temperatures β_w,β_c
+are finite and nonnegative, and p>1 is real. Put α=A_p(max β_j).
+
+For r=1/p, b=1−r, d_s=λ^s−μ^s, s_s=λ^s+μ^s, define
+t_j=e^(β_j/p), γ_j=pp'/[2(1+t_j^p)], and
+
+  a_j = [γ_j(t_j^p−1)−αβ_j](λ−μ)/2
+      − γ_j(t_j^(p−1)−t_j)(d_b s_r−s_b d_r)/4,
+  k_j = γ_j(t_j^(p−1)+t_j)d_r d_b/4.
+
+Let C_0 be the fixed-spectrum constant at zero cold mixing.
+For k≥0 and A≥0 write
+  q(k,A)=min_{0≤z≤1}(2kz²−2Az).
+For k>0 it is attained at min(A/(2k),1). The exact physical
+minimum is
+
+  min { C_0−2k_c+q(k_w,|a_w|),
+        C_0−2k_w+q(k_c,|a_c|) }.                         (1)
+
+Both entries are attained by physical states. In the first,
+take the same real frame in both blocks and apply a cold
+Hadamard. In the second, take the opposite diagonal frames
+and a single cold rotation. In particular the original deficit
+is nonnegative throughout this family at arbitrary two temperatures.
+
+Proof of the minimum.
+
+The exact trace reduction gives the phase-minimized deficit
+  C + A x + B y + Kxy − L√(1−x²)√(1−y²),
+where w=1−2v and v is the cold mixing probability. Here
+  C=C_0−L, L=k_c(1−w²), K=2(k_w−k_c)+L,
+  A=a_w+a_c w, B=a_w−a_c w.
+These identities follow by expanding the two signed traces of
+§204. In the warm traces the constant is s_r s_b/2, the xy
+coefficient is −d_r d_b/2, and the two opposite directed linear
+coefficients are ±(d_b s_r−s_b d_r)(x+y)/4. For the cold traces,
+the constant becomes s_r s_b/2+v(1−v)d_r d_b, using
+s_r s_b+d_r d_b=1. The bilinear coefficient is
+d_r d_b[(1−v)²+v²]/2, and the opposite linear coefficients
+are ±(d_b s_r−s_b d_r)w(x−y)/4. The two corner products realize
+the optimal simultaneous phase as in §204. The occupations are
+1/2+(λ−μ)(x+y)/2 and 1/2+(λ−μ)w(x−y)/2.
+
+Write x=cos(m+δ), y=cos(m−δ), 0≤m±δ≤π. Set s=|sin δ|,
+z=|cos m|, and u=|w sin m|. The exact feasible region is
+
+  0≤s≤1,  z≥0, u≥0,  z²+s²≤1,  z²+u²≤1.                 (2)
+
+Indeed the first bound on z expresses |δ|≤min(m,π−m) and the
+second expresses |w|≤1. Conversely choose m with the desired
+sign of cos m, δ with the desired sign of sin δ, and w with
+the desired sign of w sin m. The two signs that minimize the
+linear terms can be chosen simultaneously. At sin m=0 both
+s and u vanish. This gives the exact objective
+
+  C_0−2k_c + 2k_w z²+2k_c u²−2(k_w−k_c)s²
+      −2|a_w|z√(1−s²)−2|a_c|u s.                        (3)
+
+The faces s=0 and s=1 give precisely the two entries in (1).
+The nonconstant spectrum case has k_w,k_c>0. Suppose (3)
+attains a global minimum with 0<s<1 and both quadratic
+constraints in (2) strict. Minimizing in z and u gives
+
+  z=|a_w|√(1−s²)/(2k_w),  u=|a_c|s/(2k_c),
+
+also when a coefficient vanishes. These choices stay feasible
+on a neighborhood in s. Their value is affine in s², with slope
+
+  G= a_w²/(2k_w)−a_c²/(2k_c)−2(k_w−k_c).
+
+At an interior minimum this slope is zero. The strict
+constraint z²+s²<1 implies |a_w|/(2k_w)<1, so the same
+value is attained at s=0, u=0, z=|a_w|/(2k_w).
+
+If z²+s²=1, one original coordinate x or y is ±1. For that
+coordinate and the same v the physical objective is affine in
+the other coordinate, so one may choose their joint endpoint
+of no larger value. If z²+u²=1 and sin m>0, then |w|=1 and
+the phase-minimized objective is bilinear in x,y. One may again
+take a joint endpoint of no larger value. The remaining sin m=0
+case already lies in s=0.
+
+At joint endpoints x=y the density is a warm diagonal qubit
+times I_c/2, so the cold rotation leaves it invariant. This
+value is included among the s=0 values. At joint endpoints
+x=−y the density is I_w/2 times a cold qubit, and its rotated
+value is included among the s=1 values. Compactness, the face
+attainments, and the preceding cases prove (1). For λ=μ=1/4,
+both k_j and a_j are zero and the density is I/4 throughout.
+
+Proof of the sign with the actual Gibbs reference.
+
+For s=0, use the same real block frame and a cold Hadamard.
+The rotated density is
+  ρ=[σ⊗|0〉〈0|+ZσZ⊗|1〉〈1|]/2,
+  σ=I/2+(λ−μ)(xZ+√(1−x²)X).
+The warm directed traces average the same one-mode energy
+of σ and ZσZ. The signed cold directed traces both give 1/2
+since Z(ZσZ)^r Z=σ^r. The actual entropy split is
+D(σ∥d_w)+D(I/2∥d_c). Therefore this objective value is the
+sum of the two corresponding one-mode deficits with coefficient α.
+For s=1 the rotated density is I_w/2⊗τ, with spectrum (2λ,2μ)
+on τ. The traces with the signed Z reduce to the one-mode
+traces of τ since the warm factor is uniform. The actual
+entropy splits as D(I/2∥d_w)+D(τ∥d_c). Both states attain their
+respective target values in (1).
+
+The one-mode theorem is valid at the actual β_j with coefficient
+A_p(β_j). For β>0, with B=β/2, formula (3.55) reads
+  A_p(β)=pp'/[β(coth(rB)+coth(bB))].
+The function β coth(cβ) is increasing for c>0, since its
+derivative has sign sinh(2cβ)/2−cβ. This makes A_p decreasing,
+with limit 1/2 at zero. Thus α≤A_p(β_j), and nonnegative
+relative entropy lets us apply Wu Theorem 3.1 to both modes
+at coefficient α. Continuity includes μ=0. This proves the
+original sign in the full common-assigned-spectrum family.
+
+Exact switch in the existing split-temperature example.
+
+For p=3, (λ,μ)=(8/18,1/18), t_w=5/4, t_c=25/16, the
+coefficients above satisfy |a_j|<2k_j and G is negative.
+Consequently the exact minimum is the second entry of (1).
+The Hadamard branch loses by
+17548955556191/242617977987840. This compares two actual
+physical minima and identifies the attaining family in the
+previous local descent example. Separately assigned unequal
+spectra and independent warm rotations remain outside (1).
+
+Uniform extension to nearby unequal assigned spectra.
+
+At strictly positive temperatures the sign still holds on an
+explicit neighborhood of common assigned spectra, including
+near rank loss. For j=w,c let B_j=β_j/2 and define
+
+  m_j=A_p(β_j)[B_j tanh B_j−log cosh B_j].
+
+It is strictly positive because the bracket has derivative
+B_j sech² B_j and vanishes at zero. For the uniform qubit
+the relative entropy against d_j is log cosh B_j, and its
+energy is γ_j(t_j−1)(t_j^(p−1)−1)/2=A_p(β_j) B_j tanh B_j.
+Since the common α is at most A_p(β_j), m_j lower bounds
+the corresponding uniform-qubit deficit. Equation (1) now
+gives a uniform fixed-temperature margin min(m_w,m_c) for
+all common spectra and frames.
+
+Let the sorted assigned spectra of the two blocks be
+(λ_e,μ_e) and (λ_o,μ_o). Set ε=|λ_e−λ_o|+|μ_e−μ_o|,
+and average the two sorted spectra coordinatewise while
+keeping both eigenframes and the final cold unitary. Denote
+the resulting state by ρ̄. These particular densities share
+an eigenbasis and ||ρ−ρ̄||₁=ε≤1. With r=1/p and b=1−r,
+the scalar Hölder inequality for nonnegative powers gives
+
+  ||ρ^s−ρ̄^s||₁ ≤ 4^(1−s) ε^s   for s=r,b.
+
+Each directed trace with signed jump of operator norm one
+therefore changes by at most R=4^(1−r) ε^r+4^(1−b) ε^b.
+This follows by inserting one intermediate product and using
+the other power's operator norm ≤1. Since ρ−ρ̄ has trace zero,
+each occupation changes by at most ε/2. The spread of the
+log product Gibbs reference is β_w+β_c. The entropy change
+of the common-basis densities is bounded by
+h₂(ε/2)+(ε/2) log 3, using the classical total variation
+entropy bound on four outcomes. For completeness, maximally
+couple the two spectra with disagreement probability ε/2.
+Each conditional entropy is at most h₂(ε/2)+(ε/2)log3
+by conditioning on agreement, which bounds the entropy
+difference in either direction.
+
+Thus the actual perturbed deficit is bounded below by
+
+  min(m_w,m_c)
+    − (ε/2) Σ_j γ_j(t_j^p−1)
+    − R Σ_j γ_j(t_j^(p−1)+t_j)
+    − α[h₂(ε/2)+(ε/2)(log3+β_w+β_c)].
+
+Whenever the displayed bound is nonnegative, the original
+sign holds uniformly over the entire independently assigned
+spectral orbit, retaining the same signed traces and physical
+rotations. There is no lower bound on retained eigenvalues.

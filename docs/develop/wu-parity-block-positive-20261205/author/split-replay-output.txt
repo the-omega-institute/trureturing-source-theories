@@ -1,0 +1,2 @@
+PASS: signed split-temperature coefficients and both physical branch attainments
+PASS: crossed rank-two coefficients and both rational geometric-mean margins

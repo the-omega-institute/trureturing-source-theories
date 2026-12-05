@@ -1,0 +1,59 @@
+**Proposition 212.2 (faithful cubic exact endpoints and zero-margin separation).** Take $p=3$ and the common assigned spectrum $(8/18,1/18)$. At $t_w=t_c=3/2$, fixed $v=1/2$, the exact physical-minus-spectral gap is $2449/144400$. At $t_w=t_c=4/3$, allowing every $v$, it is $354511/6976424$. At $t_w=t_c=5/4$, the actual physical minimum over every $v$ is strictly positive and the unrestricted auxiliary minimum is strictly negative at the same original margin zero:
+
+$$
+\frac{37}{1000}<\Delta_{\min}<\frac{39}{1000},\qquad
+-\frac{29}{1000}<\min_{v}\lambda_{\min}(H_v)<-\frac{28}{1000}.
+$$
+
+Proof. Here $d_r d_b=1/6$, $d_bs_r-s_bd_r=2/9$ and $s_rs_b=5/6$. For a common $t$ put $\beta=3\log t$ and
+
+$$
+\begin{aligned}
+\gamma&=\frac9{4(1+t^3)},\qquad q_t:=\alpha\beta=\frac94\frac{(t-1)(t^2-1)}{t^3-1},\\
+a&=\frac7{36}[\gamma(t^3-1)-q_t]-\frac{\gamma(t^2-t)}{18},\qquad
+k=\frac{\gamma(t^2+t)}{24},\\
+S&=2\left[\frac49\log\frac94+\frac1{18}\log18\right],\qquad
+\Omega=\alpha[S-2\log(1+t^3)+2\beta].
+\end{aligned}
+$$
+
+Subtracting only the common offset $\Omega$ leaves the exact physical endpoint table at $t=3/2$, $v=1/2$:
+
+$$
+\begin{array}{c|rrrr}
+(x,y)&(-1,-1)&(-1,1)&(1,-1)&(1,1)\\\hline
+D_{x,y}-\Omega&-201/1330&-117/1064&-117/1064&24/95
+\end{array}
+$$
+
+Walsh inversion gives $A=B=a=537/5320$, $K=L=k=9/112$ and $C=C_0-k$. The physical minimum is $C-k-a^2/(2k)$ at $x=y=-179/285$. The auxiliary eigenvalues at this $v$ are $C$, $C-2k$ and $C+k\pm\sqrt{4a^2+k^2}$. Since $a^2<2k^2$, the smallest is $C-2k$ on the odd Bell vector. Subtraction gives $k-a^2/(2k)=2449/144400$. Theorem 209.1 also proves that this physical minimum is the minimum over all cold magnitudes; the spectral minimum quoted here is at fixed $v=1/2$.
+
+At the physical minimum $d_*=C-k-a^2/(2k)$ the four gaps are nonnegative and
+
+$$
+\sqrt{g_{00}g_{11}}=2k-\frac{a^2}{2k},\qquad
+\sqrt{g_{01}g_{10}}=\frac{a^2}{2k}.
+$$
+
+They sum to $2k$, giving the saturated explicit PPT certificate of Theorem 208.1, while the Bell expectation of $H_{d_*}$ is $-2449/144400$.
+
+At $t=4/3$, direct substitution gives $a=1059/13468$, $k=9/104$, $0<a<k$ and $x=y=-353/777$. Theorem 212.1 now applies to the global spectral minimum and gives $k-a^2/(2k)=354511/6976424$.
+
+Finally at $t=5/4$ one has $a=325/5124$, $k=5/56$, $0<a<k$. Exact endpoint evaluation at $v=0$ gives
+
+$$
+V_0:=C_0-\Omega=\frac{3(t^3+t^2-11t+12)}{8(t^2-t+1)(t^2+t+1)},\qquad
+C_0=V_0+q_t\left[2+\frac{S-2\log(1+t^3)}{3\log t}\right].
+$$
+
+Thus the actual physical and spectral minima are $C_0-2k-a^2/(2k)$ and $C_0-3k$. To enclose them using rational arithmetic only, for each positive logarithm $\log z$ above set $h=(z-1)/(z+1)\in[0,1)$ and use
+
+$$
+2\sum_{j=0}^{59}\frac{h^{2j+1}}{2j+1}
+\ \le\ \log z\ \le\
+2\sum_{j=0}^{59}\frac{h^{2j+1}}{2j+1}
++\frac{2h^{121}}{121(1-h^2)}.
+$$
+
+The upper remainder follows by bounding every denominator in the remaining positive series by $121$ and summing a geometric series. The [author replay](../../wu-parity-block-positive-20261205/author/replay.py) and [editorial replay](../../wu-parity-block-positive-20261205/editor/replay.py) substitute these bounds for $z=t,9/4,18,1+t^3$, retain both bounds of the positive denominator $3\log t$, and check the stated strict rational enclosures. The coefficient formulas and the continuum minimum proofs establish coverage of every cold magnitude; these finite exact substitutions only establish the displayed arithmetic. This is a separation at the actual zero margin of Wu (3.54), with its Gibbs and entropy offset restored. $\square$
+
