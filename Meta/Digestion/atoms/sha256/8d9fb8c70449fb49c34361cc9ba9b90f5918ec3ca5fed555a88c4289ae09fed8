@@ -1,0 +1,37 @@
+**Lemma 110.1 (Capped-greedy endpoint lemma).** Temporarily start at $(A,y_0)$, where $y_0$ is either $L$ or $0$. Put
+
+$$
+\begin{gathered}
+\mathcal A(b)=\left\lfloor\frac{L-y_0+bq}{p}\right\rfloor,
+\qquad \mathcal B(a)=\left\lfloor\frac{y_0+pa}{q}\right\rfloor,\\
+g_0=0,\qquad g_{i+1}=\mathcal B(\mathcal A(g_i)),\qquad
+J(n)=\#\{i\ge0:g_i<n\}=\min\{i:g_i\ge n\}.
+\end{gathered}
+\tag{110.3}
+$$
+
+For any nonnegative integers $a,b$ with $y=y_0+ap-bq\in[0,L]$, the minimum number of switches in an uncut prefix having these loop counts and ending at $A$ is $2J(b)$. For an ending at $B$ it is $2J(b')+1$, where
+
+$$
+b'=\max\left(0,\left\lceil\frac{pa-L+y_0}{q}\right\rceil\right).
+\tag{110.4}
+$$
+
+Both minima are attained by finite capped greedy runs, allowing empty runs, including zero loop counts and exact endpoint contacts.
+
+Proof. The greedy cumulative counts obey Lemma 106.1. In the present range $g_{i+1}-g_i\in\{M-1,M\}$, so they are strictly increasing and unbounded. An uncut prefix ending at $A$ with $2i$ switches has completed $i$ negative stages; dominance forces $b\le g_i$. One ending at $B$ with $2i+1$ switches has reached at most $\mathcal A(g_i)$ positive loops. The condition $a\le\mathcal A(g_i)$ is equivalent to $b'\le g_i$. These prove necessity.
+
+For sufficiency, alternate greedy runs, capping the cumulative positive count at $a$ and the cumulative negative count at $b$. Before either cap is reached, this is the uncapped greedy construction. If the positive cap is reached first, then $\mathcal B(a)\ge b$, by $y\ge0$, so the following negative run can finish at its cap. If the negative cap is reached first, then $\mathcal A(b)\ge a$, by $y\le L$, so the following positive run can finish at its cap. Each capped run stays within the physical interval: it only truncates a legal monotone run.
+
+More precisely, let $i=J(b)$. Unless the negative cap was reached earlier after a positive cap, the uncapped construction reaches it by negative stage $i$. An optional final positive run then finishes $a$, with $2i$ switches in total, using empty stages if needed. For an ending at $B$, let $i=J(b')$. Since $\mathcal A(g_i)\ge a$, the positive cap is reached by positive stage $i+1$, unless it was reached earlier after a negative cap. The following negative stage finishes $b$, with $2i+1$ switches. These are exactly the stated lower bounds. $\square$
+
+For an actual reset start $z\in\{u,v\}$, use the following seed and initial-switch defect, and attach a subscript $z$ to $J$ and $\mathcal A$:
+
+$$
+(y_{0,u},\eta_u)=(L,0),\qquad
+(y_{0,v},\eta_v)=(0,c_B-\rho_U).
+\tag{110.5}
+$$
+
+At $v$ there is also the immediate one-edge negative-loop self arrow, of defect $q/2-\rho_U$. Every other first-reset arrow from $v$ starts with the actual switch $s_{BA}$: a negative loop at zero would already be a strict reset. Formula (110.5) includes that switch's loss and its unit duration.
+

@@ -649,3 +649,386 @@ To pass to the interval, each physical matrix entry is nondecreasing in $R$: onl
 Changing the split with fixed $C$ changes $D(w)$ by a constant multiple of $s_{AB}-s_{BA}$, whose absolute value is at most one. Every word's score changes by a uniformly bounded amount, so the limiting value is unchanged. This extends the asymmetric certificates to every positive split of $C=1$. Both reset seeds are accessible as in Lemma 100.1. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 110. Capped greedy endpoints and the actual signed reset arrows
+
+This append extends Theorem 107.2 from closed comparison to unconditional exact field-coordinate output in the remaining low-remainder range. Its baseline is Theory `dev` at revision `ebd340d9f56c69a474ce96154e6f679c31578762`, through §109. Retain the physical recurrence, prescribed Alice start, two free offline Bob endpoints, unit duration of every edge, and strict-reset convention of §100. Retain the countdown construction of §106 and its effective uncut estimates and rate from §107. In particular, assume for now
+
+$$
+L=Mq+r,\qquad M\ge2,\qquad 0<r<p\le q,\qquad
+p/q\notin\mathbb Q,\qquad K=\mathbb Q(\sqrt2).
+\tag{110.1}
+$$
+
+All parameters are exact elements of the positive real embedding of $K$. Let $u=(A,L)$ and $v=(B,0)$ be the actual strict-clip outputs. For a word $w$, write its signed defect at the uncut benchmark as
+
+$$
+\begin{gathered}
+\Phi(w)=D(w)-\rho_U|w|,\qquad
+h=1+q/p,\qquad a_0=\alpha/d,\\
+\rho_U=\frac{C}{2+h/a_0},\qquad
+\gamma=C-2\rho_U>0,\qquad \gamma a_0=\rho_Uh.
+\end{gathered}
+\tag{110.2}
+$$
+
+Here $H,d,U,\alpha$ are exactly those of Lemmas 106.2–106.3 and Theorem 107.1; no rank-one assumption is imposed. In normalized phase write $\omega=q/p$, $\ell=r/p$, $Tt=t+\omega\pmod1$, and $\widehat U(t)=U(pt)$. Thus $\int_0^1\widehat U=\alpha$.
+
+**Lemma 110.1 (Capped-greedy endpoint lemma).** Temporarily start at $(A,y_0)$, where $y_0$ is either $L$ or $0$. Put
+
+$$
+\begin{gathered}
+\mathcal A(b)=\left\lfloor\frac{L-y_0+bq}{p}\right\rfloor,
+\qquad \mathcal B(a)=\left\lfloor\frac{y_0+pa}{q}\right\rfloor,\\
+g_0=0,\qquad g_{i+1}=\mathcal B(\mathcal A(g_i)),\qquad
+J(n)=\#\{i\ge0:g_i<n\}=\min\{i:g_i\ge n\}.
+\end{gathered}
+\tag{110.3}
+$$
+
+For any nonnegative integers $a,b$ with $y=y_0+ap-bq\in[0,L]$, the minimum number of switches in an uncut prefix having these loop counts and ending at $A$ is $2J(b)$. For an ending at $B$ it is $2J(b')+1$, where
+
+$$
+b'=\max\left(0,\left\lceil\frac{pa-L+y_0}{q}\right\rceil\right).
+\tag{110.4}
+$$
+
+Both minima are attained by finite capped greedy runs, allowing empty runs, including zero loop counts and exact endpoint contacts.
+
+Proof. The greedy cumulative counts obey Lemma 106.1. In the present range $g_{i+1}-g_i\in\{M-1,M\}$, so they are strictly increasing and unbounded. An uncut prefix ending at $A$ with $2i$ switches has completed $i$ negative stages; dominance forces $b\le g_i$. One ending at $B$ with $2i+1$ switches has reached at most $\mathcal A(g_i)$ positive loops. The condition $a\le\mathcal A(g_i)$ is equivalent to $b'\le g_i$. These prove necessity.
+
+For sufficiency, alternate greedy runs, capping the cumulative positive count at $a$ and the cumulative negative count at $b$. Before either cap is reached, this is the uncapped greedy construction. If the positive cap is reached first, then $\mathcal B(a)\ge b$, by $y\ge0$, so the following negative run can finish at its cap. If the negative cap is reached first, then $\mathcal A(b)\ge a$, by $y\le L$, so the following positive run can finish at its cap. Each capped run stays within the physical interval: it only truncates a legal monotone run.
+
+More precisely, let $i=J(b)$. Unless the negative cap was reached earlier after a positive cap, the uncapped construction reaches it by negative stage $i$. An optional final positive run then finishes $a$, with $2i$ switches in total, using empty stages if needed. For an ending at $B$, let $i=J(b')$. Since $\mathcal A(g_i)\ge a$, the positive cap is reached by positive stage $i+1$, unless it was reached earlier after a negative cap. The following negative stage finishes $b$, with $2i+1$ switches. These are exactly the stated lower bounds. $\square$
+
+For an actual reset start $z\in\{u,v\}$, use the following seed and initial-switch defect, and attach a subscript $z$ to $J$ and $\mathcal A$:
+
+$$
+(y_{0,u},\eta_u)=(L,0),\qquad
+(y_{0,v},\eta_v)=(0,c_B-\rho_U).
+\tag{110.5}
+$$
+
+At $v$ there is also the immediate one-edge negative-loop self arrow, of defect $q/2-\rho_U$. Every other first-reset arrow from $v$ starts with the actual switch $s_{BA}$: a negative loop at zero would already be a strict reset. Formula (110.5) includes that switch's loss and its unit duration.
+
+**Lemma 110.2 (Complete signed-arrow formulas).** Put
+
+$$
+d_{z,b}=(L-y_{0,z}+bq)\bmod p\in[0,p),
+\qquad E_z(n)=J_z(n)-a_0n.
+\tag{110.6}
+$$
+
+Apart from the immediate self arrow at $v$, the infimum of $\Phi$ over first-reset arrows for each ordered pair of reset profiles is obtained among the following actual arrows, constructed using Lemma 110.1 and then one final strict clipping loop.
+
+For an arrow $z\to u$, take any integer $b\ge0$ and $a=\mathcal A_z(b)$. Its minimum-switch defect is
+
+$$
+\Phi_{zu}(b)=
+\eta_z+\gamma E_z(b)
+-\rho_U\left(\frac{L-y_{0,z}-d_{z,b}}p+1\right)
++\frac{p-d_{z,b}}2.
+\tag{110.7}
+$$
+
+For an arrow $z\to v$, write $a=\mathcal A_z(b)-k$ and retain exactly those integers $b,k$ satisfying
+
+$$
+\begin{gathered}
+b\ge0,\qquad 0\le k\le\lfloor L/p\rfloor,\qquad a\ge0,\\
+y=L-d_{z,b}-kp\in[0,q),\qquad
+\nu=\left\lfloor\frac{L-y}{q}\right\rfloor
+=\begin{cases}M&y\le r,\\M-1&y>r.\end{cases}
+\end{gathered}
+\tag{110.8}
+$$
+
+For $b\ge M$ its defect is
+
+$$
+\begin{aligned}
+\Phi_{zv}(b,k)={}&\eta_z+\gamma E_z(b-\nu)+c_A\\
+&-\rho_U\left(h\nu+\frac{L-y_{0,z}-d_{z,b}}p-k+2\right)
++\frac{q-y}{2}.
+\end{aligned}
+\tag{110.9}
+$$
+
+For $b<M$ use the same finite set of admissible $k$ and the exact formula
+
+$$
+\Phi_{zv}(b,k)=\eta_z+\gamma J_z(\max(0,b-\nu))
++c_A-\rho_U(a+b+2)+\frac{q-y}{2}.
+\tag{110.10}
+$$
+
+Proof. A final strict positive clip requires $L-p<y\le L$. The only integer $a$ in this interval is $\mathcal A_z(b)$, and its overshoot is $p-d_{z,b}>0$. In particular, $d_{z,b}=0$ is admissible: the prefix ends at $L$, and the next positive loop clips by the full positive amount $p$. A prefix move landing exactly at $L$ is itself still uncut.
+
+Lemma 110.1 gives $J_z(b)$ switch pairs before this last positive loop. Thus its signed defect is
+
+$$
+\eta_z+\gamma J_z(b)-\rho_U(a+b+1)+(p-d_{z,b})/2.
+$$
+
+Substitute $a+b=hb+(L-y_{0,z}-d_{z,b})/p$ and use $\gamma a_0=\rho_Uh$ to obtain (110.7).
+
+A final strict negative clip requires $0\le y<q$. Writing $a=\mathcal A_z(b)-k$ gives (110.8); $y\ge0$ implies $k\le\lfloor L/p\rfloor$. The identity
+
+$$
+\left\lceil\frac{pa-L+y_{0,z}}q\right\rceil
+=\left\lceil b-\frac{L-y}q\right\rceil=b-\nu
+$$
+
+shows that its uncut prefix needs $J_z(\max(0,b-\nu))$ pairs and one extra $s_{AB}$ switch. Its final clipping loss is $(q-y)/2$. Including both that extra switch and the final loop gives (110.10), and for $b\ge M$ the same substitution gives (110.9). Equality $y=r$ has $\nu=M$. Equality $y=q$ is excluded, because the final negative loop would only contact zero.
+
+All other uncut prefixes with these counts and final vertex have an even number of additional switches. Each additional pair increases $\Phi$ by $C-2\rho_U=\gamma>0$, including its two units of duration. The minimum-switch prefixes therefore give exactly the infima over all arrows. The immediate $v\to v$ clip was separated in (110.5). This exhausts the arrows without restarting any accumulated score at a reset. $\square$
+
+## 111. Endpoint-orbit jumps and the exact cyclic rank offset
+
+**Lemma 111.1 (Effective two-orbit decomposition).** The normalized step function $\widehat U$ admits an effective decomposition
+
+$$
+\widehat U(t)-\alpha
+=\kappa\bigl(I(t)-\ell\bigr)+G(t)-G(Tt),
+\qquad I=\mathbf1_{[0,\ell]},
+\tag{111.1}
+$$
+
+outside a finite, exactly known set of points. Here $\kappa\in\mathbb Z$ and $G$ is a bounded periodic piecewise affine function with breakpoints and coefficients in $K$. Each fixed rotation orbit meets the exceptional set only finitely many times, so the discrepancy in (111.1) has a uniformly bounded contribution to every orbit sum. If $\ell\in\mathbb Z+\mathbb Z\omega$, take $\kappa=0$. Otherwise $\kappa$ is minus the sum of the open-cell jumps of $\widehat U$ on $\ell+\mathbb Z\omega\pmod1$.
+
+Proof. By (106.6), every possible discontinuity belongs to one of
+
+$$
+\mathcal O_0=\mathbb Z\omega\pmod1,
+\qquad \mathcal O_\ell=\ell+\mathbb Z\omega\pmod1.
+$$
+
+Combine coincident endpoints before taking jumps. Since $\omega\in K\setminus\mathbb Q$, the pair $1,\omega$ is a rational basis for $K$. Expressing an endpoint difference in this basis decides exactly whether it lies in $\mathbb Z+\mathbb Z\omega$ and, if so, gives its unique integer rotation shift. This also decides whether the two endpoint orbits coincide.
+
+For a collection of jumps $\Delta_j$ at $e+n_j\omega\pmod1$ whose sum is zero, write $s(t)=\{t\}$. The function
+
+$$
+-\sum_j\Delta_j s(t-e-n_j\omega)
+=-\sum_j\Delta_j\bigl(s(t-e-n_j\omega)-s(t-e)\bigr)
+\tag{111.2}
+$$
+
+has those jumps, zero slope on its open cells, and zero mean. To express it as a coboundary, define
+
+$$
+H_{e,n}(t)=
+\begin{cases}
+\displaystyle\sum_{j=1}^{n}s(t-e-j\omega)&n>0,\\
+0&n=0,\\
+\displaystyle-\sum_{j=0}^{-n-1}s(t-e+j\omega)&n<0.
+\end{cases}
+$$
+
+Direct telescoping gives $H_{e,n}-H_{e,n}\circ T=s(t-e-n\omega)-s(t-e)$. Thus (111.2) is $G_e-G_e\circ T$ with $G_e=-\sum_j\Delta_jH_{e,n_j}$. This is a finite construction.
+
+The sum of all circle jumps of $\widehat U$ is zero. If its endpoint orbits coincide, apply this construction once. If they are distinct, $I$ has open-cell jumps $+1$ at $0$ and $-1$ at $\ell$. For the stated $\kappa$, the jumps of $\widehat U-\kappa I$ sum to zero separately on both orbits. Apply the construction on each orbit and add the two transfer functions. The resulting coboundary has the same jumps and mean as $\widehat U-\alpha-\kappa(I-\ell)$, proving (111.1) on all open cells. Record any different singleton values as a finite exception set. An irrational rotation visits each fixed point at most once, so these exceptions have a uniform total contribution. $\square$
+
+**Lemma 111.2 (Exact rank offset and a finite lift in the balanced case).** Suppose $\kappa=0$ in Lemma 111.1. For each reset seed $z$, set
+
+$$
+t_{0,z}=\{(L-y_{0,z})/p\},\qquad
+t_{n,z}=\{t_{0,z}+n\omega\}.
+\tag{111.3}
+$$
+
+Thus $t_{0,u}=0$ and $t_{0,v}=\{\ell+M\omega\}$. One can compute $n_{0,z}$, a rank $j_z\in\{0,\ldots,d-1\}$ and $\beta_z\in K$ such that for every $n\ge n_{0,z}$,
+
+$$
+\begin{aligned}
+J_z(n)&=J_z(n_{0,z})+
+\left\lfloor\frac{T_z(n)+d-1-j_z}{d}\right\rfloor,\\
+T_z(n)&=\alpha(n-n_{0,z})+G(t_{n_{0,z},z})-G(t_{n,z}),\\
+\beta_z&=\frac{G(t_{n_{0,z},z})-\alpha n_{0,z}+d-1-j_z}{d},\\
+E_z(n)&=J_z(n_{0,z})+\beta_z-\frac{G(t_{n,z})}{d}
+-\left\{\frac{\alpha n}{d}+\beta_z-\frac{G(t_{n,z})}{d}\right\}.
+\end{aligned}
+\tag{111.4}
+$$
+
+Moreover $E_z(n)$ is represented, on each of finitely many residue classes, by an effective piecewise affine function on a lifted circle, with exact tests for individual endpoint occurrences.
+
+Proof. For a phase $e\in K$, solve $t_{0,z}+n\omega=e\pmod1$ by writing $e-t_{0,z}=a+b\omega$ with $a,b\in\mathbb Q$. The only possible index is $n=b$; test that it is a nonnegative integer and that $a$ is an integer. Apply this test to the coding endpoints $0,\ell$ and all exceptional phases of the constructed coboundary and step function. Choose $n_{0,z}\ge H$ beyond all these actual nonnegative visits, and at least $H+1$ positions after every coding-endpoint visit, so that the preceding $H$ samples exclude that visit. Replay the physical countdown up to $n_{0,z}$. Its state then belongs to the regular invariant image $S(pt_{n_{0,z},z})$ from Lemma 106.2, and all its future samples and preceding regular windows remain regular.
+
+List the $d$ paths in ascending order of their countdown states at this position, and let $j_z$ be the number of paths preceding the actual path. Lemma 106.3 proves a fixed cyclic visitor order: at a global visit, the first path moves to the end; between visits their order is preserved. The actual path consequently makes its first visit at global visit number $j_z+1$, and then at $j_z+1+d,j_z+1+2d,\ldots$. If $N$ global visits have occurred, its count is exactly
+
+$$
+\#\{k\ge0:j_z+1+kd\le N\}
+=\left\lfloor\frac{N+d-1-j_z}{d}\right\rfloor.
+\tag{111.5}
+$$
+
+The formula also gives zero at $N=0$. On the segment $[n_{0,z},n)$ the number $N$ is precisely $\sum_{k=n_{0,z}}^{n-1}\widehat U(t_{k,z})$: the $d$ paths exhaust the invariant image, and at most one is at zero. This derives the offset $d-1-j_z$, rather than replacing the visit count by an unspecified bounded error. In the balanced case the coboundary telescopes on this entire segment, giving $T_z(n)$ and then all of (111.4).
+
+For the lift, compute $A,B\in\mathbb Q$ with $\alpha=A+B\omega$. Choose a positive integer $P$ such that
+
+$$
+P/d\in\mathbb Z,\qquad AP/d\in\mathbb Z,\qquad BP/d\in\mathbb Z.
+\tag{111.6}
+$$
+
+This is possible by clearing the two rational denominators and multiplying by $d$. For $n\equiv a\pmod P$, put $s_{n,z}=\{(t_{0,z}+n\omega)/P\}$. Then
+
+$$
+t_{n,z}=\{Ps_{n,z}\},\qquad
+\left\{\frac{\alpha n}{d}\right\}
+=\left\{\frac{Aa}{d}+\frac{BP}{d}s_{n,z}-\frac{Bt_{0,z}}d\right\}.
+\tag{111.7}
+$$
+
+Indeed the omitted multiples of $AP/d$ and $BP/d$ are integers. On each residue class, increasing $n$ by $P$ increases the lifted phase by $\omega\pmod1$; every tail is therefore dense on that circle. Substitution in (111.4) gives a finite piecewise affine expression, after partitioning at the breakpoints of $G$ and of the fractional parts. All its constants and breakpoints lie in $K$.
+
+A lifted singleton $s_*$ is not justified by density. Write
+
+$$
+Ps_*-t_{0,z}=a_*+b_*\omega,\qquad a_*,b_*\in\mathbb Q.
+\tag{111.8}
+$$
+
+It is reached exactly when the unique candidate $n=b_*$ is an integer in the required tail and residue class and $a_*\in P\mathbb Z$. This follows by equating rational and irrational coefficients in $t_{0,z}+n\omega=P(s_*+k)$, $k\in\mathbb Z$. The same calculation handles every singleton generated by the lifted partition. $\square$
+
+## 112. Balanced jumps: exact lifted infima and equality to the benchmark
+
+**Theorem 112.1 (Finite arrow-infimum decision when jumps balance).** Under (110.1), if $\kappa=0$, the four actual first-reset-arrow infima
+
+$$
+I_{zz'}=\inf\{\Phi(w):w\text{ is a first-reset arrow }z\to z'\},
+\qquad z,z'\in\{u,v\},
+\tag{112.1}
+$$
+
+are exactly computable in $K$. There is a reset cycle of strictly negative defect if and only if
+
+$$
+I_{uu}<0\quad\hbox{or}\quad I_{vv}<0
+\quad\hbox{or}\quad I_{uv}+I_{vu}<0.
+\tag{112.2}
+$$
+
+If none holds, $V_R=-\rho_U$, with exact field coordinates computable in finite time. Equality to zero in these tests is allowed, whether or not an infimum is attained.
+
+Proof. First compute the tails in Lemma 111.2. Choose an integer $b_*$ so large that for both seeds $b_*-M\ge n_{0,z}$ and $\mathcal A_z(b)\ge\lfloor L/p\rfloor$ for all $b\ge b_*$. The latter condition is effective because $\mathcal A_z$ is nondecreasing and unbounded. Replay all candidates with $b<b_*$ using Lemmas 110.1–110.2, including $b<M$ and the immediate $v\to v$ arrow. Only finitely many $k$ are permitted at each $b$.
+
+For each seed and residue $b\pmod P$, substitute (111.4) and (111.7) into (110.7)–(110.9). For a negative clip, split into the finitely many integers $0\le k\le\lfloor L/p\rfloor$ and $\nu\in\{M-1,M\}$. The term $E_z(b-\nu)$ uses the same lifted formulas with phase $\{s-\nu\omega/P\}$ and residue $b-\nu\pmod P$. Partition the lifted circle at every breakpoint of these expressions and at every boundary of the physical windows in (110.8). In particular, retain $d_{z,b}=0$, include $y=r$ in the branch $\nu=M$, and exclude $y=q$.
+
+On every nonempty open cell the relevant defect is affine in $s$. The fixed-residue orbit is dense on that cell, so its exact infimum is the smaller of the two one-sided affine endpoint limits. These limits count even when the endpoint itself is excluded. Evaluate singleton cells only after the exact orbit test (111.8); if a singleton is reached, evaluate its actual physical arrow, including all weak and strict inequalities. Every small index has already been replayed. This gives finitely many values in $K$, whose minimum is $I_{zz'}$. The infima are finite, since (111.4) bounds both discrepancies and all other terms in Lemma 110.2 are bounded. All four arrow types are nonempty: saturating legal ascents or descents and actual switches provide them.
+
+A simple cycle on two reset profiles is a self arrow or a pair of oppositely oriented arrows. An arrow with negative defect exists exactly when its infimum is negative. Independently choosing the two opposite arrows shows the analogous statement for their sum: if the sum of the infima is negative, approximate each within less than half the strict negative margin to obtain an actual negative cycle. If the sum is nonnegative, every such sum of actual defects is nonnegative. Thus (112.2) is exact even at zero and for unattained infima. Extra switch pairs cannot improve it, by Lemma 110.2. A general reset cycle decomposes into simple ones, so testing the simple cycles suffices.
+
+Suppose no strict test passes. Fix an effective uncut slope $\rho_\varepsilon<\rho_U$ and constant $K_\varepsilon$ from (107.3). Every reset cycle has nonnegative defect also at $\rho_\varepsilon$. For any original word, remove simple reset cycles as in Lemma 100.1. Its prefix through the first reset and its at-most-one remaining reset arrow each satisfy the lower estimate with error $K_\varepsilon+\rho_\varepsilon$; its final uncut tail has error $K_\varepsilon$. Consequently
+
+$$
+D(w)\ge\rho_\varepsilon|w|-(3K_\varepsilon+2\rho_\varepsilon)
+\tag{112.3}
+$$
+
+for every word, including words with missing pieces or no reset. Taking horizon limits at fixed width and then $\varepsilon\downarrow0$ gives a loss lower bound $\rho_U$. The physical greedy word attains that rate by Theorem 107.1. The bounded terminal correction (100.1) therefore gives $V_R=-\rho_U$ for the original offline problem. Its exact coefficients are obtained from (110.2). No attainment of an arrow infimum was used. $\square$
+
+## 113. Unbalanced jumps force an actual strict reset witness
+
+**Theorem 113.1 (Strict improvement in the unbalanced branch).** Under (110.1), if $\kappa\ne0$ in Lemma 111.1, at least one actual first-reset self arrow based at $u$ or $v$ has strictly negative defect. In particular $V_R>-\rho_U$. Enumeration of physical closed words from these seeds finds a strict witness in finite time.
+
+Proof. Here $\mathcal O_0$ and $\mathcal O_\ell$ are distinct, so $\ell\notin\mathbb Z+\mathbb Z\omega$. Suppose, to obtain a contradiction, that every self arrow at both seeds has nonnegative defect.
+
+For every $b\ge0$, Lemma 110.2 gives an actual $u\to u$ arrow with $a=\mathcal A_u(b)$. In (110.7) its defect is $\gamma E_u(b)$ plus a uniformly bounded phase term. Since $\gamma>0$, the assumed nonnegativity implies a uniform lower bound on $E_u(b)$.
+
+For every sufficiently large $b$, choose at $v$ the counts
+
+$$
+a=\lceil bq/p\rceil,\qquad y=ap-bq\in[0,p)\subset[0,q).
+\tag{113.1}
+$$
+
+Lemma 110.1 constructs an uncut prefix to $(B,y)$ after the initial $s_{BA}$, and its last negative loop strictly clips to $v$. This is an actual first-reset self arrow. Expressing $a=\mathcal A_v(b)-k$ gives an admissible bounded $k$ in (110.8). Its defect (110.9) is $\gamma E_v(b-\nu_b)$ plus a uniformly bounded term, where $\nu_b\in\{M-1,M\}$. Thus $E_v(b-\nu_b)$ is bounded below. Since every increment of $J_v$ is zero or one, shifting its argument by at most $M$ changes $E_v$ by a uniformly bounded amount. This gives a lower bound on $E_v(b)$ as well; the finitely many omitted indices do not matter.
+
+Apply cyclic fairness (106.8) to the actual initial-zero countdowns. For either seed, $E_z(n)$ differs by a uniform constant from
+
+$$
+\frac1d\sum_{j=0}^{n-1}\bigl(\widehat U(t_{0,z}+j\omega)-\alpha\bigr).
+\tag{113.2}
+$$
+
+In (111.1) the transfer function is bounded and the exceptional phases have a uniformly bounded total contribution. Therefore the forward sums of
+
+$$
+f(t)=\kappa\bigl(I(t)-\ell\bigr)
+\tag{113.3}
+$$
+
+are bounded below from both $0$ and $\ell+M\omega\pmod1$. Shifting the second seed back by $M$ steps changes any length-$n$ sum by at most $2M\|f\|_\infty$, so these lower bounds hold from $0$ and from $\ell$.
+
+The closed-interval indicator is invariant under $t\mapsto\ell-t\pmod1$, including both endpoints. Hence $f(\ell+j\omega)=f(-j\omega)$. With
+
+$$
+S_n^+=\sum_{j=0}^{n-1}f(j\omega),\qquad
+S_n^-=\sum_{j=-n}^{-1}f(j\omega),
+\tag{113.4}
+$$
+
+both sequences are bounded below: the forward sum from $\ell$ differs from $S_n^-$ by $f(0)-f(-n\omega)$, a bounded endpoint term.
+
+They are also bounded above. To see this without presupposing a bounded-remainder theorem, let $Q$ tend through convergent denominators for $\omega\bmod1$. The finite-interval estimate proved in (107.4), applied to the interval $[0,\ell)$ plus its singleton correction at $\ell$, gives a uniform bound $|S_Q^+|,|S_Q^-|\le W_f$. This holds for the negative block as well because the denominator estimate is uniform in its starting phase.
+
+Fix $n$ and take $Q>n$. The block on indices $Q-n,\ldots,Q-1$ is $S_Q^+-S_{Q-n}^+$, which has a uniform upper bound from the denominator estimate and the lower bound already proved. Since $Q\omega\to0\pmod1$, that block approaches the samples defining $S_n^-$ except possibly at the two endpoints of $I$. Each endpoint can occur at most once among the fixed $n$ samples; their total discrepancy is at most $2|\kappa|$. This proves an upper bound for $S_n^-$ independent of $n$. Likewise the block on indices $-Q,\ldots,-Q+n-1$ is $S_Q^--S_{Q-n}^-$ and approaches $S_n^+$ with the same bounded endpoint allowance. It proves a uniform upper bound for $S_n^+$. This argument requires no convergence choice for the endpoint values themselves.
+
+Divide by the nonzero integer $\kappa$. The forward sums of $F=I-\ell$ from $0$ are now bounded absolutely, say by $B_0$. For any starting phase $j\omega$, $j\ge0$, a length-$n$ sum is the difference of two such prefixes, so is bounded absolutely by $2B_0$. These starting phases are dense. For an arbitrary phase $t$ and fixed $n$, approximate $t$ by them. All $n$ sampled values converge except possibly the at-most-two exact endpoint hits. Their contribution adds at most two, uniformly in $n$. Thus every length and every starting phase have one common absolute bound.
+
+Define the bounded measurable function
+
+$$
+g(t)=\limsup_{n\to\infty}\sum_{j=0}^{n-1}F(T^jt).
+\tag{113.5}
+$$
+
+Removing the first term in the sum gives $g(Tt)=g(t)-F(t)$. Therefore $v(t)=\exp(2\pi i g(t))$ has modulus one and satisfies
+
+$$
+v(Tt)=\exp(2\pi i\ell)\,v(t).
+\tag{113.6}
+$$
+
+Since $v$ is a nonzero bounded measurable function on the circle, completeness of the integer Fourier basis in $L^2$ gives some $j\in\mathbb Z$ with $\widehat v(j)\ne0$. The $j$-th coefficient of $v\circ T$ is $\exp(2\pi i j\omega)\widehat v(j)$. Equation (113.6) forces $\exp(2\pi i\ell)=\exp(2\pi i j\omega)$, that is, $\ell\in\mathbb Z+\mathbb Z\omega$. This contradicts the distinct endpoint orbits. The required interval bounded-remainder necessity has thus been proved directly, including its endpoint convention.
+
+Consequently at least one of the actual self arrows used above has $\Phi<0$. It is a legal closed physical word with a strict clip and rate below $\rho_U$. Both reset profiles are finitely accessible from either prescribed Alice start, by §100. Repetition and (100.1) give strict improvement for the original value. Enumerating legal closed reset words by increasing length, with exact loss and profile equality, must eventually find such a witness. $\square$
+
+## 114. A terminating exact-coordinate algorithm at every physical width
+
+**Theorem 114.1 (Unconditional exact output for the two-component family).** For every physical two-component parameter tuple of §100 in $K$, with $L=2R>0$, there is a terminating algorithm that returns the two rational coefficients of $V_R\in\mathbb Q(\sqrt2)$. In particular, in (110.1) the algorithm decides $V_R=-\rho_U$ versus $V_R>-\rho_U$, and returns exact coordinates in both branches. In the strict branch it also returns an eventually periodic optimizing original Alice word after a finite access prefix.
+
+Proof. Here is the full low-remainder procedure. Compute $H,d,\widehat U,\alpha,a_0,\rho_U$ by §§106–107, using exact arithmetic and the terminating regular-rank test of Lemma 106.2. Compute the endpoint-orbit jumps and $\kappa$ by Lemma 111.1.
+
+If $\kappa=0$, compute the four infima by Theorem 112.1, including its finite initial replay, one-sided limits on open cells, actual singleton tests, and all physical endpoint inequalities. If none of the three strict tests (112.2) passes, return the exact coefficients of $-\rho_U$. This is a finite equality certificate, rather than a nonterminating search for an improvement.
+
+If a strict test passes, or if $\kappa\ne0$, enumerate positive-length closed physical words from $u$ and $v$ until a word with exact rate $\mu<\rho_U$ is found. Theorems 112.1 and 113.1 respectively prove termination of this search in the two cases. A closed uncut word cannot have such a rate: applying (107.3) to its arbitrary repetitions and then taking $\varepsilon\downarrow0$ gives rate at least $\rho_U$. Thus the witnessed word necessarily contains a strict clip.
+
+Choose, by exact sequential testing, $0<\varepsilon<a_0$ with $\mu<\rho_\varepsilon<\rho_U$. This search terminates since the explicit $\rho_\varepsilon$ in (107.3) increases to $\rho_U$ as $\varepsilon\downarrow0$. Compute its uniform $K_\varepsilon$ and set
+
+$$
+N=\left\lfloor\frac{2(K_\varepsilon+\rho_\varepsilon)}
+{\rho_\varepsilon-\mu}\right\rfloor.
+\tag{114.1}
+$$
+
+Apply Lemma 100.1: enumerate all legal positive-length physical words of length at most $N$ from each reset seed that return to that same profile. Exact minimization of $D(w)/|w|$ returns the global loss rate $\lambda$ and a minimizing closed word. Return the rational coefficients of $-\lambda$. Proposition 104.1 supplies an exact finite dynamic program if desired. The access prefix, repeated word, unfinished-period bound and (100.1) prove convergence of its payoff rate to $V_R$ along every sequence of original horizons, with the original free Bob endpoints. No alteration of the physical width or stopping convention is involved.
+
+Every finite arithmetic step is in $K$: orbit membership uses its rational basis $1,\omega$, and field comparisons, integer floors and conversion to the basis $1,\sqrt2$ are exact as in §104. The searches are terminating for the reasons proved above; no polynomial bound on their length is claimed.
+
+For the other widths, use the already terminating algorithms: rational $p/q$ and irrational widths $L<p+q$ use Theorem 99.1 in Continuation I; irrational residuals $r\ge p$ use Theorem 101.1, including $L=p+q$; and $r=0$, $M\ge2$, uses Theorem 103.1. The cases $M=0$ and $M=1$, $r<p$, fall below $p+q$. The only remaining irrational case is (110.1), now solved above. This proves exact coordinate output at every width of this specified physical family. $\square$
+
+## 115. Exact decision of periodic attainment
+
+**Theorem 115.1 (Periodic attainment at every width).** In the physical two-component family of §100, one can decide whether an eventually periodic original Alice word attains the exact value from either prescribed start. An affirmative decision gives a terminating search for an attaining word and its finite access prefix.
+
+Proof. The rational, thin-width, high-remainder and zero-remainder cases use Theorems 99.1, 101.1 and 103.1. In the remaining low-remainder range, strict improvement over the uncut benchmark yields a minimizing reset cycle by Lemma 100.1. It remains to consider equality to the benchmark. This is in the balanced-jump branch, where each ordered pair of reset profiles has a finite calculation of its arrow-defect infimum.
+
+In that calculation record whether the infimum is attained. Finite prefix candidates and reachable singleton cells attain their evaluated defects. Every open interval of a lifted residue-class partition contains actual orbit points. If the affine defect is constant on that interval, such points attain its value. If the affine defect has nonzero slope, its infimum is a one-sided endpoint limit and every point of the open interval has strictly larger defect. Take the minimum of the finitely many contributions and check whether a minimizing contribution is attained. This characterizes attainment in the original arrow family. For each fixed target the minimal switch count is realized by the capped greedy prefix, and each extra switch pair increases the defect by a strictly positive amount.
+
+At equality to the benchmark, every simple reset cycle has nonnegative defect. A zero-defect self cycle exists exactly when its arrow infimum is zero and attained. A zero-defect two-arrow cycle exists exactly when both directions are present, their infima sum to zero, and both infima are attained. A closed reset walk of zero defect decomposes into simple cycles, each of which then has zero defect.
+
+For a closed physical uncut word, displacement gives $ap-bq=0$ for its two loop counts. In the irrational case this forces $a=b=0$. Every positive-length closed word of this type switches only and loses $C/2$ per edge, strictly above the uncut benchmark. By the clipped-translation composition argument of Theorem 102.1, an eventually periodic Alice control eventually has a periodic physical profile. An attaining period must therefore include a strict clip and yield a zero-defect reset walk. Conversely a zero-defect reset cycle can be reached by an actual finite prefix and repeated. Formula (100.1) bounds the terminal correction throughout. This proves the decision. If the decision is affirmative, enumerate physical closed reset words until an equality witness is found, and use the finite access construction of Lemma 100.1. $\square$
+
+## 追加锚（本行以下为增补区）

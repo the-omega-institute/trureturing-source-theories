@@ -1,0 +1,72 @@
+**Lemma 110.2 (Complete signed-arrow formulas).** Put
+
+$$
+d_{z,b}=(L-y_{0,z}+bq)\bmod p\in[0,p),
+\qquad E_z(n)=J_z(n)-a_0n.
+\tag{110.6}
+$$
+
+Apart from the immediate self arrow at $v$, the infimum of $\Phi$ over first-reset arrows for each ordered pair of reset profiles is obtained among the following actual arrows, constructed using Lemma 110.1 and then one final strict clipping loop.
+
+For an arrow $z\to u$, take any integer $b\ge0$ and $a=\mathcal A_z(b)$. Its minimum-switch defect is
+
+$$
+\Phi_{zu}(b)=
+\eta_z+\gamma E_z(b)
+-\rho_U\left(\frac{L-y_{0,z}-d_{z,b}}p+1\right)
++\frac{p-d_{z,b}}2.
+\tag{110.7}
+$$
+
+For an arrow $z\to v$, write $a=\mathcal A_z(b)-k$ and retain exactly those integers $b,k$ satisfying
+
+$$
+\begin{gathered}
+b\ge0,\qquad 0\le k\le\lfloor L/p\rfloor,\qquad a\ge0,\\
+y=L-d_{z,b}-kp\in[0,q),\qquad
+\nu=\left\lfloor\frac{L-y}{q}\right\rfloor
+=\begin{cases}M&y\le r,\\M-1&y>r.\end{cases}
+\end{gathered}
+\tag{110.8}
+$$
+
+For $b\ge M$ its defect is
+
+$$
+\begin{aligned}
+\Phi_{zv}(b,k)={}&\eta_z+\gamma E_z(b-\nu)+c_A\\
+&-\rho_U\left(h\nu+\frac{L-y_{0,z}-d_{z,b}}p-k+2\right)
++\frac{q-y}{2}.
+\end{aligned}
+\tag{110.9}
+$$
+
+For $b<M$ use the same finite set of admissible $k$ and the exact formula
+
+$$
+\Phi_{zv}(b,k)=\eta_z+\gamma J_z(\max(0,b-\nu))
++c_A-\rho_U(a+b+2)+\frac{q-y}{2}.
+\tag{110.10}
+$$
+
+Proof. A final strict positive clip requires $L-p<y\le L$. The only integer $a$ in this interval is $\mathcal A_z(b)$, and its overshoot is $p-d_{z,b}>0$. In particular, $d_{z,b}=0$ is admissible: the prefix ends at $L$, and the next positive loop clips by the full positive amount $p$. A prefix move landing exactly at $L$ is itself still uncut.
+
+Lemma 110.1 gives $J_z(b)$ switch pairs before this last positive loop. Thus its signed defect is
+
+$$
+\eta_z+\gamma J_z(b)-\rho_U(a+b+1)+(p-d_{z,b})/2.
+$$
+
+Substitute $a+b=hb+(L-y_{0,z}-d_{z,b})/p$ and use $\gamma a_0=\rho_Uh$ to obtain (110.7).
+
+A final strict negative clip requires $0\le y<q$. Writing $a=\mathcal A_z(b)-k$ gives (110.8); $y\ge0$ implies $k\le\lfloor L/p\rfloor$. The identity
+
+$$
+\left\lceil\frac{pa-L+y_{0,z}}q\right\rceil
+=\left\lceil b-\frac{L-y}q\right\rceil=b-\nu
+$$
+
+shows that its uncut prefix needs $J_z(\max(0,b-\nu))$ pairs and one extra $s_{AB}$ switch. Its final clipping loss is $(q-y)/2$. Including both that extra switch and the final loop gives (110.10), and for $b\ge M$ the same substitution gives (110.9). Equality $y=r$ has $\nu=M$. Equality $y=q$ is excluded, because the final negative loop would only contact zero.
+
+All other uncut prefixes with these counts and final vertex have an even number of additional switches. Each additional pair increases $\Phi$ by $C-2\rho_U=\gamma>0$, including its two units of duration. The minimum-switch prefixes therefore give exactly the infima over all arrows. The immediate $v\to v$ clip was separated in (110.5). This exhausts the arrows without restarting any accumulated score at a reset. $\square$
+

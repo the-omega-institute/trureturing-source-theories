@@ -1,0 +1,65 @@
+**Theorem 113.1 (Strict improvement in the unbalanced branch).** Under (110.1), if $\kappa\ne0$ in Lemma 111.1, at least one actual first-reset self arrow based at $u$ or $v$ has strictly negative defect. In particular $V_R>-\rho_U$. Enumeration of physical closed words from these seeds finds a strict witness in finite time.
+
+Proof. Here $\mathcal O_0$ and $\mathcal O_\ell$ are distinct, so $\ell\notin\mathbb Z+\mathbb Z\omega$. Suppose, to obtain a contradiction, that every self arrow at both seeds has nonnegative defect.
+
+For every $b\ge0$, Lemma 110.2 gives an actual $u\to u$ arrow with $a=\mathcal A_u(b)$. In (110.7) its defect is $\gamma E_u(b)$ plus a uniformly bounded phase term. Since $\gamma>0$, the assumed nonnegativity implies a uniform lower bound on $E_u(b)$.
+
+For every sufficiently large $b$, choose at $v$ the counts
+
+$$
+a=\lceil bq/p\rceil,\qquad y=ap-bq\in[0,p)\subset[0,q).
+\tag{113.1}
+$$
+
+Lemma 110.1 constructs an uncut prefix to $(B,y)$ after the initial $s_{BA}$, and its last negative loop strictly clips to $v$. This is an actual first-reset self arrow. Expressing $a=\mathcal A_v(b)-k$ gives an admissible bounded $k$ in (110.8). Its defect (110.9) is $\gamma E_v(b-\nu_b)$ plus a uniformly bounded term, where $\nu_b\in\{M-1,M\}$. Thus $E_v(b-\nu_b)$ is bounded below. Since every increment of $J_v$ is zero or one, shifting its argument by at most $M$ changes $E_v$ by a uniformly bounded amount. This gives a lower bound on $E_v(b)$ as well; the finitely many omitted indices do not matter.
+
+Apply cyclic fairness (106.8) to the actual initial-zero countdowns. For either seed, $E_z(n)$ differs by a uniform constant from
+
+$$
+\frac1d\sum_{j=0}^{n-1}\bigl(\widehat U(t_{0,z}+j\omega)-\alpha\bigr).
+\tag{113.2}
+$$
+
+In (111.1) the transfer function is bounded and the exceptional phases have a uniformly bounded total contribution. Therefore the forward sums of
+
+$$
+f(t)=\kappa\bigl(I(t)-\ell\bigr)
+\tag{113.3}
+$$
+
+are bounded below from both $0$ and $\ell+M\omega\pmod1$. Shifting the second seed back by $M$ steps changes any length-$n$ sum by at most $2M\|f\|_\infty$, so these lower bounds hold from $0$ and from $\ell$.
+
+The closed-interval indicator is invariant under $t\mapsto\ell-t\pmod1$, including both endpoints. Hence $f(\ell+j\omega)=f(-j\omega)$. With
+
+$$
+S_n^+=\sum_{j=0}^{n-1}f(j\omega),\qquad
+S_n^-=\sum_{j=-n}^{-1}f(j\omega),
+\tag{113.4}
+$$
+
+both sequences are bounded below: the forward sum from $\ell$ differs from $S_n^-$ by $f(0)-f(-n\omega)$, a bounded endpoint term.
+
+They are also bounded above. To see this without presupposing a bounded-remainder theorem, let $Q$ tend through convergent denominators for $\omega\bmod1$. The finite-interval estimate proved in (107.4), applied to the interval $[0,\ell)$ plus its singleton correction at $\ell$, gives a uniform bound $|S_Q^+|,|S_Q^-|\le W_f$. This holds for the negative block as well because the denominator estimate is uniform in its starting phase.
+
+Fix $n$ and take $Q>n$. The block on indices $Q-n,\ldots,Q-1$ is $S_Q^+-S_{Q-n}^+$, which has a uniform upper bound from the denominator estimate and the lower bound already proved. Since $Q\omega\to0\pmod1$, that block approaches the samples defining $S_n^-$ except possibly at the two endpoints of $I$. Each endpoint can occur at most once among the fixed $n$ samples; their total discrepancy is at most $2|\kappa|$. This proves an upper bound for $S_n^-$ independent of $n$. Likewise the block on indices $-Q,\ldots,-Q+n-1$ is $S_Q^--S_{Q-n}^-$ and approaches $S_n^+$ with the same bounded endpoint allowance. It proves a uniform upper bound for $S_n^+$. This argument requires no convergence choice for the endpoint values themselves.
+
+Divide by the nonzero integer $\kappa$. The forward sums of $F=I-\ell$ from $0$ are now bounded absolutely, say by $B_0$. For any starting phase $j\omega$, $j\ge0$, a length-$n$ sum is the difference of two such prefixes, so is bounded absolutely by $2B_0$. These starting phases are dense. For an arbitrary phase $t$ and fixed $n$, approximate $t$ by them. All $n$ sampled values converge except possibly the at-most-two exact endpoint hits. Their contribution adds at most two, uniformly in $n$. Thus every length and every starting phase have one common absolute bound.
+
+Define the bounded measurable function
+
+$$
+g(t)=\limsup_{n\to\infty}\sum_{j=0}^{n-1}F(T^jt).
+\tag{113.5}
+$$
+
+Removing the first term in the sum gives $g(Tt)=g(t)-F(t)$. Therefore $v(t)=\exp(2\pi i g(t))$ has modulus one and satisfies
+
+$$
+v(Tt)=\exp(2\pi i\ell)\,v(t).
+\tag{113.6}
+$$
+
+Since $v$ is a nonzero bounded measurable function on the circle, completeness of the integer Fourier basis in $L^2$ gives some $j\in\mathbb Z$ with $\widehat v(j)\ne0$. The $j$-th coefficient of $v\circ T$ is $\exp(2\pi i j\omega)\widehat v(j)$. Equation (113.6) forces $\exp(2\pi i\ell)=\exp(2\pi i j\omega)$, that is, $\ell\in\mathbb Z+\mathbb Z\omega$. This contradicts the distinct endpoint orbits. The required interval bounded-remainder necessity has thus been proved directly, including its endpoint convention.
+
+Consequently at least one of the actual self arrows used above has $\Phi<0$. It is a legal closed physical word with a strict clip and rate below $\rho_U$. Both reset profiles are finitely accessible from either prescribed Alice start, by §100. Repetition and (100.1) give strict improvement for the original value. Enumerating legal closed reset words by increasing length, with exact loss and profile equality, must eventually find such a witness. $\square$
+
