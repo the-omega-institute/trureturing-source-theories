@@ -1985,3 +1985,141 @@ Finite exact replay is corroboration rather than an all-length proof. The statio
 These are repo-derived continuations for the specified pressure graph and the stated fixed-input number-field model. They do not settle unrestricted Q6.1 or universal quadratic-field membership, which remains open. Theory #68, Theorem 22.1 already supplies the exact-output obstruction on its promised hard family for representations with decidable zero comparison. Neither a finite-horizon algorithm nor a profile-width lower bound removes that obstruction.
 
 ## 追加锚（本行以下为增补区）
+
+## 81. Nonlattice Fourier separation and the centered local limit
+
+This append starts from `ff6785a46b` after §80 and concerns only the eight-loop graph of Definition 66.1. Alice words are literal words in $\mathcal A=\{I,X^+,X^-,Y^+,Y^-,p_0,p_1,p_2\}$; Bob minimizes over entire paths with both endpoints free, so $A(\varepsilon)=0$ and $W(w)=\min_j A_j(w)$. Retain $Z_n,B_b,R_b,r(b),P(b)=-\log r(b)$ and $c(b)=B_b(r(b))/(r(b)\partial_zR_b(r(b)))$ from §§71–73, and put $J(b)=P''(b)>0$. Thus $\pi_{n,b}(w)=e^{bW(w)}/Z_n(b)$, with every original Alice word counted once. All real temperatures below are finite. No previous statement is revised.
+
+**引理 81.1 (Separation on compact nonzero Fourier bands).** Fix real $b$ and $0<\delta<T<\infty$. There is $s>r(b)$, below the absolute convergence radius of $B_b,R_b$, such that $1-R_{b+it}(z)$ has no zero for $|z|\le s$, $\delta\le|t|\le T$. Uniformly on this band, $Z_n(b+it)=O(s^{-n})$.
+
+*Proof.* Each literal first-probe block $B=up_i$ contributes $e^{(b+it)S(B)}z^{L(B)}$, with $S=A_i(u)-32$ and $L=|u|+1$. Absolute values are majorized by $R_b(|z|)$, so no zero occurs for $|z|<r(b)$. At $|z|=r(b)$, equality $R_{b+it}(z)=1$ forces every individual block term to have phase $1$.
+
+For the first move from the free initial row, $A_j(e)=\min_i(C_{ij}+d_j(e))=d_j(e)$, since the diagonal of $C$ is zero and all its off-diagonals are strictly positive. For $e=I,X^+,X^-$ these rows are $(0,0,0),(0,\theta,0),(0,\theta-1,0)$, where $\theta=\sqrt2-1$. Their spreads are less than $1$; the designated row of $p_1$ is strictly minimizing, since each competing cost exceeds it by $33+A_i(e)-A_1(e)>32$. Hence the actual two-letter scores are
+
+$$
+W(Ip_1)=-32,\qquad W(X^+p_1)=\theta-32,\qquad
+W(X^-p_1)=\theta-1-32. \tag{81.1}
+$$
+
+Ratios of these equal-length phases give $e^{it\theta}=e^{it(\theta-1)}=1$, hence $e^{it}=1$. Irrationality of $\theta$ forces $t=0$; then the length-one block $p_1$ forces $z=r(b)$. Thus the compact band has no zero on the closed $r(b)$-disk. The same absolute majorants give joint continuity in $(t,z)$ on a uniformly larger analytic disk. Compactness permits a common enlargement to $s>r(b)$ with denominator bounded away from zero. The exact first-probe identity $\sum_nZ_n(b+it)z^n=B_{b+it}(z)/(1-R_{b+it}(z))$ and Cauchy's coefficient estimate prove the assertion. This establishes no uniform gap on an unbounded frequency band. $\square$
+
+**定理 81.2 (Local limit and exponential half-line kernels).** Fix real $b$, let $Y_n=W-nP'(b)$ under $\pi_{n,b}$, and set $\gamma_b=(2\pi J(b))^{-1/2}$. Then $\nu_n=\sqrt n\,\operatorname{Law}(Y_n)$ converges vaguely to $\gamma_b\,dx$, and $\sup_x\nu_n([x,x+1])\le C_b$. In particular, for any fixed interval with endpoints $\alpha<\omega$, open or closed,
+
+$$
+\sqrt n\,\pi_{n,b}\{Y_n\in[\alpha,\omega]\}\longrightarrow
+\gamma_b(\omega-\alpha). \tag{81.2}
+$$
+
+For $u>0$ and $t_n\to t\in\mathbb R$,
+
+$$
+\begin{aligned}
+\sqrt n\,\mathbb E_b[e^{-u(Y_n-t_n)}\mathbf1_{Y_n\ge t_n}]&\longrightarrow\gamma_b/u,\\
+\sqrt n\,\mathbb E_b[e^{-u(t_n-Y_n)}\mathbf1_{Y_n\le t_n}]&\longrightarrow\gamma_b/u.
+\end{aligned} \tag{81.3}
+$$
+
+Both limits hold with strict inequalities. Both scaled expectations are bounded by a constant depending only on $b,u$ for every real shift and every $n\ge1$.
+
+*Proof.* The local complex pole expansion (73.2), with the holomorphic branches through $b$, gives for sufficiently small fixed $|t|\le\delta$
+
+$$
+\varphi_n(t):=\mathbb E_b e^{itY_n}
+=\frac{c(b+it)}{c(b)}
+\exp\{n[P(b+it)-P(b)-itP'(b)]\}+O(\rho^n),\qquad \rho<1.
+\tag{81.4}
+$$
+
+The error is uniform, and $\Re[P(b+it)-P(b)-itP'(b)]\le-J(b)t^2/4$ after shrinking $\delta$. Thus $\varphi_n(v/\sqrt n)\to e^{-J(b)v^2/2}$. Lemma 81.1 and the real pole estimate also give exponential decay on each fixed band $\delta\le|t|\le T$. Consequently $\sqrt n\int_{-T}^T|\varphi_n(t)|\,dt$ is bounded. With $\widehat f(t)=\int e^{-itx}f(x)\,dx$, Fourier inversion, $v=t\sqrt n$ and dominated convergence show for every Schwartz $f$ with compact Fourier support that
+
+$$
+\int f\,d\nu_n\longrightarrow
+\frac{\widehat f(0)}{2\pi}\int_{\mathbb R}e^{-J(b)v^2/2}\,dv
+=\gamma_b\int f(x)\,dx. \tag{81.5}
+$$
+
+Choose a nonnegative Schwartz $K$ with integral $1$, compact smooth Fourier support, and $\inf_{[-1,1]}K>0$. Such a $K$ is obtained by squaring the modulus of the inverse Fourier transform of a nonzero nonnegative even smooth compactly supported function, dilating to ensure positivity on $[-1,1]$, and normalizing. Inversion and the preceding integral bound give $\sup_x\sqrt n\,\mathbb E_b K(Y_n-x)<\infty$, proving the unit-interval bound; finitely many small $n$ are absorbed in the constant.
+
+For $f\in C_c(\mathbb R)$ put $K_H(x)=HK(Hx)$. The functions $f*K_H$ are Schwartz with compact Fourier support and approach $f$ in the norm $\sum_{j\in\mathbb Z}\sup_{[j,j+1]}|\cdot|$: on a fixed compact set use uniform approximate-identity convergence, and outside a fixed neighborhood of $\operatorname{supp}f$ use the summable rapidly decreasing tails of $K_H$. The unit-interval bound therefore extends (81.5) to $C_c$, proving vague convergence. Continuous upper and lower approximations give (81.2) and vanishing scaled mass at bounded moving singletons. For (81.3), first truncate to a bounded interval, sandwich the moving endpoint between $t\pm\epsilon$, and apply the vague limit; then let $\epsilon\downarrow0$. The omitted exponential tails are uniformly bounded by a convergent geometric series using unit intervals. The same argument for $-Y_n$ proves the left version. Partitioning either half-line into unit intervals starting at an arbitrary shift gives the asserted global bound. $\square$
+
+## 82. Sharp deviations for the literal offline score
+
+**定理 82.1 (Exact one-sided deviation constants).** Fix real $\beta,b$ with $b\ne\beta$, put $a=P'(b)$, $q=b-\beta$ and $I_\beta(a)=qa-P(b)+P(\beta)>0$. For $t_n\to t\in\mathbb R$, the right tail when $q>0$ and the left tail when $q<0$ satisfy
+
+$$
+\pi_{n,\beta}\{\operatorname{sgn}(q)(W-na-t_n)\ge0\}
+\sim\frac{c(b)e^{-qt}}{c(\beta)|q|\sqrt{2\pi nJ(b)}}
+e^{-nI_\beta(a)}. \tag{82.1}
+$$
+
+Replacing $\ge$ by $>$ gives the same asymptotic.
+
+*Proof.* Strict convexity gives positivity of the displayed tangent gap. Define $c_{h,n}=Z_n(h)e^{-nP(h)}\to c(h)>0$. Exact tilting of the original word probabilities yields, for the indicated tail event $E_n$ and $Y_n=W-na$ under $\pi_{n,b}$,
+
+$$
+\pi_{n,\beta}(E_n)=\frac{c_{b,n}}{c_{\beta,n}}
+e^{-nI_\beta(a)-qt_n}
+\mathbb E_b[e^{-q(Y_n-t_n)}\mathbf1_{E_n}]. \tag{82.2}
+$$
+
+Apply the appropriate half-line limit of Theorem 81.2 with $|q|$. Its singleton conclusion proves the strict-tail assertion. The equality before taking limits retains the free endpoints and actual offline score. $\square$
+
+## 83. Exact Bayes prefactor uniformly over all priors
+
+**定理 83.1 (Fixed-temperature optimal risk with its full constant).** Fix $\beta_0<\beta_1$, set $d=\beta_1-\beta_0$ and $a=[P(\beta_1)-P(\beta_0)]/d$. There is a unique $b_*\in(\beta_0,\beta_1)$ with $P'(b_*)=a$. Write
+
+$$
+s=\frac{b_*-\beta_0}{d},\quad u=b_*-\beta_0,\quad v=\beta_1-b_*,\quad
+C=(1-s)P(\beta_0)+sP(\beta_1)-P(b_*)>0.
+$$
+
+Let $\operatorname{Risk}_n(p)$ be the minimum Bayes error for the literal word laws $\pi_{n,\beta_0},\pi_{n,\beta_1}$ with prior $p$ on $\beta_0$. Put
+
+$$
+D=\frac{c(b_*)}{c(\beta_0)^{1-s}c(\beta_1)^s\sqrt{2\pi J(b_*)}}
+\left(\frac1u+\frac1v\right).
+$$
+
+Then, with the endpoint factor interpreted as zero,
+
+$$
+\sup_{0\le p\le1}
+\left|\sqrt n\,e^{nC}\operatorname{Risk}_n(p)
+-D p^{1-s}(1-p)^s\right|\longrightarrow0. \tag{83.1}
+$$
+
+*Proof.* Strict convexity puts the secant slope strictly between the endpoint derivatives and proves existence and uniqueness of $b_*$. For $0<p<1$ the exact likelihood rule chooses $\beta_1$ above
+
+$$
+T_n=\frac{\log Z_n(\beta_1)-\log Z_n(\beta_0)+\log(p/(1-p))}{d}.
+\tag{83.2}
+$$
+
+Ties can be assigned either way because their two prior-weighted word probabilities coincide. The likelihood ratio depends exactly on $W$, so the threshold is optimal among all decisions on original Alice words. For fixed $p$, $t_n=T_n-na$ tends to $[\log(c(\beta_1)/c(\beta_0))+\log(p/(1-p))]/d$. The two rates in Theorem 82.1 coincide at $C$. Its right-tail constant weighted by $p$ and its left-tail constant weighted by $1-p$ sum to $D p^{1-s}(1-p)^s$.
+
+For completeness, the endpoint control is finite-volume and uniform. Let $Y_n=W-na$ under $\pi_{n,b_*}$ and let $H_n^+(t),H_n^-(t)$ denote the right and left expectations in (81.3), with exponents $u,v$ respectively and a complementary tie convention. Exact tilting and (83.2) give
+
+$$
+\begin{aligned}
+e^{nC}\operatorname{Risk}_n(p)
+&=\frac{c_{b_*,n}}{c_{\beta_0,n}^{1-s}c_{\beta_1,n}^s}
+p^{1-s}(1-p)^s[H_n^+(t_n)+H_n^-(t_n)],\\
+t_n&=\frac{\log(c_{\beta_1,n}/c_{\beta_0,n})+\log(p/(1-p))}{d}.
+\end{aligned} \tag{83.3}
+$$
+
+Indeed $u/d=s$ and $v/d=1-s$, so both weighted tails have exactly the common prior and normalization factor displayed. The real pole estimates bound that normalization above and away from zero for all $n\ge1$. The global-shift bounds of Theorem 81.2 imply
+
+$$
+\sqrt n\,e^{nC}\operatorname{Risk}_n(p)\le C_0p^{1-s}(1-p)^s \tag{83.4}
+$$
+
+for every interior prior, with a constant independent of $p,n$. On each compact interior prior interval, any sequence of priors has a convergent subsequence; along it $t_n$ has the corresponding finite limit and (81.3), (83.3) give (83.1). This sequential argument proves local uniformity. Near the two endpoints (83.4) and the same vanishing prior factor in the limit make the error uniformly small. At $p=0,1$ the optimal risk is exactly zero. This proves uniformity on the entire closed interval, including priors depending arbitrarily on $n$. $\square$
+
+## 84. Source and scope of the sharp-testing append
+
+The supplied `sharp-temperature-testing.txt` (SHA-256 `826e9165792c89385ecd6e1da8cb373cb0aabd81bcc42d75d3bfa356bebab6f3`) is the proof input for §§81–83. Its physical graph and first-probe identities are those of §§66 and 71, its analytic pressure is §72, and its local complex pole estimate is (73.2). This is a repo-derived continuation for that particular graph. The Fourier and tilting arguments above supply the nonlattice local limit and the exact constant; the source is not attributed a general theorem for arbitrary primitive graphs.
+
+The present author used the Theory writing and intake skills directly, without peers, oracle calls or Lean. Exact finite replay of the three two-letter blocks checks (81.1); the all-length conclusions rest on the arguments above. Earlier authorship, source licenses, atom identities and context versions are retained. The new formalizable claims remain outstanding; parent-owned merge, required checks and acceptance are separate. Universal Q6.1 and universal quadratic-field membership remain open, and no Q6.2 conclusion is asserted.
+
+## 追加锚（本行以下为增补区）

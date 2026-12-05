@@ -1,0 +1,39 @@
+**定理 81.2 (Local limit and exponential half-line kernels).** Fix real $b$, let $Y_n=W-nP'(b)$ under $\pi_{n,b}$, and set $\gamma_b=(2\pi J(b))^{-1/2}$. Then $\nu_n=\sqrt n\,\operatorname{Law}(Y_n)$ converges vaguely to $\gamma_b\,dx$, and $\sup_x\nu_n([x,x+1])\le C_b$. In particular, for any fixed interval with endpoints $\alpha<\omega$, open or closed,
+
+$$
+\sqrt n\,\pi_{n,b}\{Y_n\in[\alpha,\omega]\}\longrightarrow
+\gamma_b(\omega-\alpha). \tag{81.2}
+$$
+
+For $u>0$ and $t_n\to t\in\mathbb R$,
+
+$$
+\begin{aligned}
+\sqrt n\,\mathbb E_b[e^{-u(Y_n-t_n)}\mathbf1_{Y_n\ge t_n}]&\longrightarrow\gamma_b/u,\\
+\sqrt n\,\mathbb E_b[e^{-u(t_n-Y_n)}\mathbf1_{Y_n\le t_n}]&\longrightarrow\gamma_b/u.
+\end{aligned} \tag{81.3}
+$$
+
+Both limits hold with strict inequalities. Both scaled expectations are bounded by a constant depending only on $b,u$ for every real shift and every $n\ge1$.
+
+*Proof.* The local complex pole expansion (73.2), with the holomorphic branches through $b$, gives for sufficiently small fixed $|t|\le\delta$
+
+$$
+\varphi_n(t):=\mathbb E_b e^{itY_n}
+=\frac{c(b+it)}{c(b)}
+\exp\{n[P(b+it)-P(b)-itP'(b)]\}+O(\rho^n),\qquad \rho<1.
+\tag{81.4}
+$$
+
+The error is uniform, and $\Re[P(b+it)-P(b)-itP'(b)]\le-J(b)t^2/4$ after shrinking $\delta$. Thus $\varphi_n(v/\sqrt n)\to e^{-J(b)v^2/2}$. Lemma 81.1 and the real pole estimate also give exponential decay on each fixed band $\delta\le|t|\le T$. Consequently $\sqrt n\int_{-T}^T|\varphi_n(t)|\,dt$ is bounded. With $\widehat f(t)=\int e^{-itx}f(x)\,dx$, Fourier inversion, $v=t\sqrt n$ and dominated convergence show for every Schwartz $f$ with compact Fourier support that
+
+$$
+\int f\,d\nu_n\longrightarrow
+\frac{\widehat f(0)}{2\pi}\int_{\mathbb R}e^{-J(b)v^2/2}\,dv
+=\gamma_b\int f(x)\,dx. \tag{81.5}
+$$
+
+Choose a nonnegative Schwartz $K$ with integral $1$, compact smooth Fourier support, and $\inf_{[-1,1]}K>0$. Such a $K$ is obtained by squaring the modulus of the inverse Fourier transform of a nonzero nonnegative even smooth compactly supported function, dilating to ensure positivity on $[-1,1]$, and normalizing. Inversion and the preceding integral bound give $\sup_x\sqrt n\,\mathbb E_b K(Y_n-x)<\infty$, proving the unit-interval bound; finitely many small $n$ are absorbed in the constant.
+
+For $f\in C_c(\mathbb R)$ put $K_H(x)=HK(Hx)$. The functions $f*K_H$ are Schwartz with compact Fourier support and approach $f$ in the norm $\sum_{j\in\mathbb Z}\sup_{[j,j+1]}|\cdot|$: on a fixed compact set use uniform approximate-identity convergence, and outside a fixed neighborhood of $\operatorname{supp}f$ use the summable rapidly decreasing tails of $K_H$. The unit-interval bound therefore extends (81.5) to $C_c$, proving vague convergence. Continuous upper and lower approximations give (81.2) and vanishing scaled mass at bounded moving singletons. For (81.3), first truncate to a bounded interval, sandwich the moving endpoint between $t\pm\epsilon$, and apply the vague limit; then let $\epsilon\downarrow0$. The omitted exponential tails are uniformly bounded by a convergent geometric series using unit intervals. The same argument for $-Y_n$ proves the left version. Partitioning either half-line into unit intervals starting at an arbitrary shift gives the asserted global bound. $\square$
+

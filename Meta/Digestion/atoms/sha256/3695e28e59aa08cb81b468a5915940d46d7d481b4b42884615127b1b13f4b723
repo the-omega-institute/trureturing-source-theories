@@ -1,0 +1,6 @@
+## 84. Source and scope of the sharp-testing append
+
+The supplied `sharp-temperature-testing.txt` (SHA-256 `826e9165792c89385ecd6e1da8cb373cb0aabd81bcc42d75d3bfa356bebab6f3`) is the proof input for §§81–83. Its physical graph and first-probe identities are those of §§66 and 71, its analytic pressure is §72, and its local complex pole estimate is (73.2). This is a repo-derived continuation for that particular graph. The Fourier and tilting arguments above supply the nonlattice local limit and the exact constant; the source is not attributed a general theorem for arbitrary primitive graphs.
+
+The present author used the Theory writing and intake skills directly, without peers, oracle calls or Lean. Exact finite replay of the three two-letter blocks checks (81.1); the all-length conclusions rest on the arguments above. Earlier authorship, source licenses, atom identities and context versions are retained. The new formalizable claims remain outstanding; parent-owned merge, required checks and acceptance are separate. Universal Q6.1 and universal quadratic-field membership remain open, and no Q6.2 conclusion is asserted.
+

@@ -1,0 +1,13 @@
+**引理 81.1 (Separation on compact nonzero Fourier bands).** Fix real $b$ and $0<\delta<T<\infty$. There is $s>r(b)$, below the absolute convergence radius of $B_b,R_b$, such that $1-R_{b+it}(z)$ has no zero for $|z|\le s$, $\delta\le|t|\le T$. Uniformly on this band, $Z_n(b+it)=O(s^{-n})$.
+
+*Proof.* Each literal first-probe block $B=up_i$ contributes $e^{(b+it)S(B)}z^{L(B)}$, with $S=A_i(u)-32$ and $L=|u|+1$. Absolute values are majorized by $R_b(|z|)$, so no zero occurs for $|z|<r(b)$. At $|z|=r(b)$, equality $R_{b+it}(z)=1$ forces every individual block term to have phase $1$.
+
+For the first move from the free initial row, $A_j(e)=\min_i(C_{ij}+d_j(e))=d_j(e)$, since the diagonal of $C$ is zero and all its off-diagonals are strictly positive. For $e=I,X^+,X^-$ these rows are $(0,0,0),(0,\theta,0),(0,\theta-1,0)$, where $\theta=\sqrt2-1$. Their spreads are less than $1$; the designated row of $p_1$ is strictly minimizing, since each competing cost exceeds it by $33+A_i(e)-A_1(e)>32$. Hence the actual two-letter scores are
+
+$$
+W(Ip_1)=-32,\qquad W(X^+p_1)=\theta-32,\qquad
+W(X^-p_1)=\theta-1-32. \tag{81.1}
+$$
+
+Ratios of these equal-length phases give $e^{it\theta}=e^{it(\theta-1)}=1$, hence $e^{it}=1$. Irrationality of $\theta$ forces $t=0$; then the length-one block $p_1$ forces $z=r(b)$. Thus the compact band has no zero on the closed $r(b)$-disk. The same absolute majorants give joint continuity in $(t,z)$ on a uniformly larger analytic disk. Compactness permits a common enlargement to $s>r(b)$ with denominator bounded away from zero. The exact first-probe identity $\sum_nZ_n(b+it)z^n=B_{b+it}(z)/(1-R_{b+it}(z))$ and Cauchy's coefficient estimate prove the assertion. This establishes no uniform gap on an unbounded frequency band. $\square$
+
