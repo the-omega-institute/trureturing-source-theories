@@ -1,0 +1,40 @@
+**Theorem 448.1 (entropy-scale Helstrom crossover).** Let $N=N_m$ be positive integers, let $N\Delta\to\lambda\in(0,\infty)$, and suppose $mk_m\to\gamma\in[0,\infty]$. For prior $p\in[0,1]$ of the source label, the exact optimal binary risks in the original and recomputed retained experiments are
+
+$$
+R_m(p)=\frac{1-\sqrt{1-4p(1-p)a^{2N}}}{2},\qquad
+R_{1,m}(p)=\min(p,1-p),\qquad a=\langle v,w\rangle.
+\tag{448.1}
+$$
+
+Writing
+
+$$
+L_\gamma=\begin{cases}
+1,&\gamma=0,\\
+\exp[-\lambda\gamma/(12K)],&0<\gamma<\infty,\\
+0,&\gamma=\infty,
+\end{cases}
+\qquad
+R_\gamma(p)=\frac{1-\sqrt{1-4p(1-p)L_\gamma}}2,
+\tag{448.2}
+$$
+
+one has $a^{2N}\to L_\gamma$ and $\sup_{0\le p\le1}|R_m(p)-R_\gamma(p)|\to0$. Thus the original risk tends uniformly to $\min(p,1-p)$ when $mk\to0$, to the displayed nontrivial curve when $mk\to\gamma\in(0,\infty)$, and to zero when $mk\to\infty$. The retained risk is exactly $\min(p,1-p)$ throughout.
+
+Proof. From $a=1-d^2/2$ and Theorem 447.1,
+
+$$
+-\log a^2=d^2+O(d^4)=\left(\frac1{12}+o(1)\right)k^2,\qquad
+N k^2=(N\Delta)\frac{mk}{K+o(1)}.
+\tag{448.3}
+$$
+
+These relative estimates also prove divergence of $-N\log a^2$ when $mk\to\infty$; they do not require the absolute remainder $Nd^4$ to vanish in that regime. Exponentiation proves (448.2). The two pure $N$-copy states have overlap $a^N$. On their span the Helstrom difference $p\rho^{\otimes N}-(1-p)Y^{\otimes N}$ has trace $2p-1$ and determinant $-p(1-p)(1-a^{2N})$. Its trace norm is therefore $\sqrt{1-4p(1-p)a^{2N}}$, with the same formula at the degenerate endpoints. This proves (448.1); identical retained labels give its second formula. Finally
+
+$$
+|R_m(p)-R_\gamma(p)|\le\frac12\sqrt{|a^{2N}-L_\gamma|}
+\tag{448.4}
+$$
+
+by $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$ and $4p(1-p)\le1$. This proves uniformity, including priors depending on $m$. $\square$
+

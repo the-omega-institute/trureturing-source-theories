@@ -4098,3 +4098,367 @@ If each block contains at most two likelihoods, combine the estimate with Coroll
 The source argument is `fixed-retained-block-entropy-bound.txt` in the research directory cited in §444. Its spectral comparison uses the supported logistic input of Lemma 415.2 and the point evaluation of Lemma 417.1.
 
 ## 追加锚（本行以下为增补区）
+
+## 446. The actual two-flag experiment with a varying zero-leakage direction
+
+This batch appends to §445 at Theory base `afe8dde7fb`. It uses the exact interlacing products and determinant identity of Theorem 418.1, specifically (418.2)–(418.4) at geometric ratio $1/2$, and the signed direction and square-root resolvent in the proof of Lemma 441.1, specifically (441.5)–(441.9). Here the small parameter varies: $k=k_m>0$ tends to zero at an arbitrary rate as $m\to\infty$ through multiples of eight. All statements concern sufficiently large $m$, so assume $k\le1/1000$. No fixed-$\kappa$ separation constant or fixed-$\kappa$ dimension threshold from the statement of Lemma 441.1 is used. The estimates needed for this joint limit are proved below.
+
+**Proposition 446.1 (physical erasure and the recomputed benchmarks).** On $H_m=\mathbb C^m$, put
+
+$$
+\begin{gathered}
+Z_m=\sum_{j=0}^{m-1}2^{-j},\qquad s_i=2^{-i}/Z_m,\qquad S=\operatorname{diag}(s_i),\qquad
+\delta=k/m,\qquad c=1-\delta,\\
+z_i^2=\delta s_i\prod_{j\ne i}\frac{s_i-cs_j}{s_i-s_j},\qquad z_i>0,\qquad
+A=S-zz^*,\qquad g=S^{-1/2}z,\\
+G_+=\sum_{i<m/2}g_i^2,\qquad G_-=\sum_{i\ge m/2}g_i^2,\qquad
+y_i=\begin{cases}g_i,&i<m/2,\\-(G_+/G_-)g_i,&i\ge m/2,\end{cases}\qquad
+v=y/\|y\|,\qquad w=\sqrt A S^{-1/2}v.
+\end{gathered}
+\tag{446.1}
+$$
+
+Identify $H_m\otimes E$, $E=\mathbb C^2$, with the two physical environment flags $H_m\oplus H_m$. Define
+
+$$
+\sigma=A\oplus zz^*,\qquad \rho=vv^*\oplus0,\qquad
+\Phi=\operatorname{Tr}_E,\qquad
+P=\Phi(\rho)=vv^*,\qquad Q=\Phi(\sigma)=S.
+\tag{446.2}
+$$
+
+These are densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. The ordinary Petz map and its actual return are
+
+$$
+\begin{aligned}
+\mathcal R_{\sigma,\Phi}(X)
+&=\sqrt A S^{-1/2}XS^{-1/2}\sqrt A
+\ \oplus\ \sqrt{zz^*}S^{-1/2}XS^{-1/2}\sqrt{zz^*},\\
+Y:=\mathcal R_{\sigma,\Phi}(P)&=ww^*\oplus0,\\
+\Delta:=D(\rho\Vert\sigma)-D(P\Vert Q)
+&=\langle v,(\log S-\log A)v\rangle.
+\end{aligned}
+\tag{446.3}
+$$
+
+On the retained system, recomputing the ordinary benchmark at reference $Q$ for the identity map gives $Y_1=\mathcal R_{Q,\mathrm{id}}(P)=P$. Thus the recomputed retained experiment has labels $(P,P)$, whereas the original experiment has labels $(\rho,Y)$. In particular, $Y_1$ is a recomputed benchmark: the actual forward image of $Y$ is $\Phi(Y)=ww^*$, generally different from $P$.
+
+Proof. The interlacing $s_i>cs_i>s_{i+1}$ makes the products positive. The determinant identity from (418.3), with the rank-one vector now named $z$, reads
+
+$$
+1+\sum_i\frac{z_i^2}{\zeta-s_i}
+=\frac{\det(\zeta I-A)}{\det(\zeta I-S)}
+=\prod_i\frac{\zeta-cs_i}{\zeta-s_i}.
+\tag{446.4}
+$$
+
+Indeed the two rational functions have the same simple residues and the same value at infinity. Consequently $\operatorname{spec}A=\{cs_i\}$, $A>0$, $\operatorname{Tr}A=c$, $\|z\|^2=\delta$, and $\|g\|^2=1-c^m\le k$. This proves normalization and support inclusion in (446.2). The signed definition gives $g^*v=0$ exactly, and
+
+$$
+(\sqrt A S^{-1/2})^*(\sqrt A S^{-1/2})=I-gg^*
+\tag{446.5}
+$$
+
+makes $w$ a real unit vector. The displayed Petz formula follows from $\Phi^*(X)=X\otimes I_E$. Its second block on $P$ has trace
+
+$$
+\langle v,S^{-1/2}zz^*S^{-1/2}v\rangle=|g^*v|^2=0,
+\tag{446.6}
+$$
+
+so that positive block is zero. The angular displacement occurs entirely in the common first flag. The pure-state relative entropies on their actual supports give (446.3), without assigning a logarithm to the kernel of the second reference flag. Finally $Q>0$ implies $\sqrt Q Q^{-1/2}P Q^{-1/2}\sqrt Q=P$, proving the recomputed identity benchmark. $\square$
+
+Here the retained reference has rank $m$, and the retained system dimension grows with $m$; the unrounded source marginal has rank one. The environment dimension remains exactly two. The joint reference has rank $m+1$. These rank statements differ from the retained-qubit tensor extension in Theorem 418.1.
+
+## 447. Uniform triangular and log-convolution asymptotics
+
+**Theorem 447.1 (joint angular and entropy constants).** For every sequence $k_m>0$ tending to zero, including rates faster than any prescribed function of $1/m$, the actual states in Proposition 446.1 satisfy
+
+$$
+\begin{gathered}
+\omega=(\log2)/2,\qquad G(x)=x/\sinh x,\quad G(0)=1,\qquad
+K=\sum_{n\in\mathbb Z}G(n\omega)\in(0,\infty),\\
+\Delta=(K+o(1))\frac{k}{m},\qquad
+\|v-w\|^2=\left(\frac1{12}+o(1)\right)k^2,\qquad
+\|\rho-Y\|_1^2=\left(\frac13+o(1)\right)k^2.
+\end{gathered}
+\tag{447.1}
+$$
+
+Proof. Let $H=\sum_{\ell\ge1}(2^\ell-1)^{-1}<\infty$. Factoring the products in (446.1) above and below $i$ gives, as in (418.4),
+
+$$
+\delta c^i e^{-2\delta H/c}\le g_i^2\le\delta c^i e^{\delta H}.
+\tag{447.2}
+$$
+
+For $j>i$ the factor is $1+\delta/(2^{j-i}-1)$, and for $j<i$ it is $c[1-\delta/(c(2^{i-j}-1))]$. The bounds follow from $\log(1+x)\le x$ and $\log(1-x)\ge-2x$ for $0\le x\le1/2$. Their constants are independent of $m,k$. Since $1-k\le c^i\le1$, uniformly in $i$ one obtains
+
+$$
+g_i=\sqrt{k/m}\,(1+O(k)),\qquad
+G_+/G_-=1+O(k),\qquad
+v_i=\frac{\epsilon_i}{\sqrt m}(1+O(k)),\qquad
+\epsilon_i=\begin{cases}1,&i<m/2,\\-1,&i\ge m/2.\end{cases}
+\tag{447.3}
+$$
+
+Put $D=I-\sqrt A S^{-1/2}$. The square-root resolvent identity used in (441.5) gives
+
+$$
+D_{ij}=\frac1\pi\int_0^\infty\frac{\sqrt t}{d(t)}
+\frac{z_i z_j}{(s_i+t)(s_j+t)\sqrt{s_j}}\,dt,
+\qquad d(t)=1-z^*(S+tI)^{-1}z\in[c^m,1]\subset[1-k,1].
+\tag{447.4}
+$$
+
+In particular the right-column normalization $\sqrt{s_j}$ is retained; $D$ need not be symmetric. Removing the denominator gives
+
+$$
+(D_0)_{ij}=g_i g_j\frac{\sqrt{s_i}}{\sqrt{s_i}+\sqrt{s_j}},\qquad
+0\le(D-D_0)_{ij}\le\frac{k}{1-k}g_i g_j.
+\tag{447.5}
+$$
+
+The integral evaluation here is $\pi^{-1}\int_0^\infty\sqrt t/[(a+t)(b+t)]\,dt=(\sqrt a+\sqrt b)^{-1}$. Domination on absolute values by the rank-one matrix $gg^*$ proves $\|D-D_0\|\le k^2/(1-k)$ and $\|D\|\le k/(1-k)$. For $T_{ij}=g_i g_j\mathbf1_{i<j}$, geometric spacing gives
+
+$$
+|(D_0-T)_{ij}|\le g_i g_j2^{-|i-j|/2},\qquad
+\|D-T\|\le\frac{k^2}{1-k}+C_T\frac{k}{m}.
+\tag{447.6}
+$$
+
+The last estimate is the row and column Schur bound, using $g_i g_j\le2k/m$ and the fixed summable geometric kernel; one may take the same absolute $C_T=5+4\sqrt2$ as in (441.8). It is valid uniformly for small positive $k$, with no lower bound on $mk$.
+
+Set $e_i=\epsilon_i/\sqrt m$ and $U_{ij}=m^{-1}\mathbf1_{i<j}$. Equation (447.3) and an entrywise rank-one majorant give $\|T-kU\|=O(k^2)$, while $\|v-e\|=O(k)$ and $\|T\|\le\|g\|^2\le k$. Thus
+
+$$
+\left\|\frac{Dv}{k}-Ue\right\|=O(k+m^{-1}),\qquad
+\|Ue\|^2=\frac1m\sum_{i=0}^{m-1}
+\left(\frac1m\sum_{j>i}\epsilon_j\right)^2
+\longrightarrow\int_0^1\left(\int_x^1\epsilon(y)\,dy\right)^2dx=\frac1{12}.
+\tag{447.7}
+$$
+
+Here $\epsilon(y)=1$ on $[0,1/2)$ and $-1$ on $[1/2,1]$; the inner integral is $-x$ on the first half and $x-1$ on the second. The discrete sum excludes $j=i$ exactly as $T$ does. This proves the angular constant. As $v,w$ are real unit vectors, with $d=\|Dv\|$, their overlap is $a:=\langle v,w\rangle=1-d^2/2>0$. The exact pure-state formula then yields
+
+$$
+\|\rho-Y\|_1^2=4(1-a^2)=4d^2-d^4,
+\tag{447.8}
+$$
+
+proving the trace constant.
+
+For the entropy, the rank-one log resolvent (418.5), used for signed vectors in (441.12), gives the nonnegative integral
+
+$$
+\Delta=\int_0^\infty\frac{|v^*(S+tI)^{-1}z|^2}{d(t)}\,dt.
+\tag{447.9}
+$$
+
+Without the denominator this is $Q_0=u^*G_m u$, where $u_i=g_i v_i$ and $(G_m)_{ij}=G((i-j)\omega)$, because
+$\sqrt{s_i s_j}\int_0^\infty[(s_i+t)(s_j+t)]^{-1}dt=G((i-j)\omega)$, including the diagonal value one. The kernel is summable and its Schur bound is $\|G_m\|\le K$. By (447.3), replacing $u$ by $u_i^0=\sqrt k\,\epsilon_i/m$ changes $Q_0$ by $O(k^2/m)$. More explicitly, $\|u-u^0\|=O(k)\sqrt{k/m}$ and $\|u^0\|=\sqrt{k/m}$. Moreover
+
+$$
+\frac{(u^0)^*G_m u^0}{k/m}
+=\sum_{n\in\mathbb Z}G(n\omega)C_m(n),\qquad
+C_m(n)=\frac1m\sum_{\substack{0\le i<m\\0\le i+n<m}}\epsilon_i\epsilon_{i+n}.
+\tag{447.10}
+$$
+
+For each fixed $n$, only $O(|n|)$ sites lie at an endpoint or cross the sign change, so $C_m(n)\to1$; also $|C_m(n)|\le1$. Dominated convergence against the summable kernel proves $Q_0/(k/m)\to K$. The positive integral gives $Q_0\le\Delta\le Q_0/(1-k)$, completing (447.1). No positivity of the entries of $v$ is assumed and no subtraction of separately approximated entropies is used. Every error above tends to zero whenever $k\to0$ and $m\to\infty$, irrespective of their relative rate. $\square$
+
+## 448. Exact all-prior collective risk in the three regimes
+
+**Theorem 448.1 (entropy-scale Helstrom crossover).** Let $N=N_m$ be positive integers, let $N\Delta\to\lambda\in(0,\infty)$, and suppose $mk_m\to\gamma\in[0,\infty]$. For prior $p\in[0,1]$ of the source label, the exact optimal binary risks in the original and recomputed retained experiments are
+
+$$
+R_m(p)=\frac{1-\sqrt{1-4p(1-p)a^{2N}}}{2},\qquad
+R_{1,m}(p)=\min(p,1-p),\qquad a=\langle v,w\rangle.
+\tag{448.1}
+$$
+
+Writing
+
+$$
+L_\gamma=\begin{cases}
+1,&\gamma=0,\\
+\exp[-\lambda\gamma/(12K)],&0<\gamma<\infty,\\
+0,&\gamma=\infty,
+\end{cases}
+\qquad
+R_\gamma(p)=\frac{1-\sqrt{1-4p(1-p)L_\gamma}}2,
+\tag{448.2}
+$$
+
+one has $a^{2N}\to L_\gamma$ and $\sup_{0\le p\le1}|R_m(p)-R_\gamma(p)|\to0$. Thus the original risk tends uniformly to $\min(p,1-p)$ when $mk\to0$, to the displayed nontrivial curve when $mk\to\gamma\in(0,\infty)$, and to zero when $mk\to\infty$. The retained risk is exactly $\min(p,1-p)$ throughout.
+
+Proof. From $a=1-d^2/2$ and Theorem 447.1,
+
+$$
+-\log a^2=d^2+O(d^4)=\left(\frac1{12}+o(1)\right)k^2,\qquad
+N k^2=(N\Delta)\frac{mk}{K+o(1)}.
+\tag{448.3}
+$$
+
+These relative estimates also prove divergence of $-N\log a^2$ when $mk\to\infty$; they do not require the absolute remainder $Nd^4$ to vanish in that regime. Exponentiation proves (448.2). The two pure $N$-copy states have overlap $a^N$. On their span the Helstrom difference $p\rho^{\otimes N}-(1-p)Y^{\otimes N}$ has trace $2p-1$ and determinant $-p(1-p)(1-a^{2N})$. Its trace norm is therefore $\sqrt{1-4p(1-p)a^{2N}}$, with the same formula at the degenerate endpoints. This proves (448.1); identical retained labels give its second formula. Finally
+
+$$
+|R_m(p)-R_\gamma(p)|\le\frac12\sqrt{|a^{2N}-L_\gamma|}
+\tag{448.4}
+$$
+
+by $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$ and $4p(1-p)\le1$. This proves uniformity, including priors depending on $m$. $\square$
+
+## 449. Exact common minimax comparison and the actual trace score
+
+**Proposition 449.1 (midpoint comparison and growing-rank scores).** Define half-trace distance by $h(U,V)=\|U-V\|_1/2$. The common minimax simulation error from the recomputed retained experiment to the original one is exactly
+
+$$
+\begin{aligned}
+\eta_m(N)&:=\inf_{\Lambda\ {\rm CPTP}}
+\max\{h(\Lambda(P^{\otimes N}),\rho^{\otimes N}),
+h(\Lambda(P^{\otimes N}),Y^{\otimes N})\}\\
+&=\frac12h(\rho^{\otimes N},Y^{\otimes N})
+=\frac12\sqrt{1-a^{2N}}.
+\end{aligned}
+\tag{449.1}
+$$
+
+At the scaling of Theorem 448.1 it tends respectively to $0$, $\tfrac12\sqrt{1-\exp[-\lambda\gamma/(12K)]}$, and $1/2$ in the three regimes. The actual one-copy trace score satisfies
+
+$$
+\frac{\|\rho-Y\|_1^2}{\Delta}
+=\left(\frac1{3K}+o(1)\right)mk.
+\tag{449.2}
+$$
+
+In particular $k_m=\gamma/m$ with any fixed $\gamma>18K$ gives strict scores above six for all sufficiently large $m$, even though both $\Delta$ and $\|\rho-Y\|_1$ tend to zero. If $mk\to\infty$, the score diverges while the one-copy residual still vanishes.
+
+Proof. Both compressed labels equal $P^{\otimes N}$, so a common channel has a single output $Z$. The triangle inequality gives $\max\{h(Z,\rho^{\otimes N}),h(Z,Y^{\otimes N})\}\ge h(\rho^{\otimes N},Y^{\otimes N})/2$. The constant preparation channel
+
+$$
+\Lambda(X)=\operatorname{Tr}(X)\,\frac{\rho^{\otimes N}+Y^{\otimes N}}2
+\tag{449.3}
+$$
+
+attains this lower bound exactly. This channel is common to both labels and independent of the prior. The pure-state distance and Theorem 448.1 prove (449.1) and its limits. Dividing the two relative asymptotics in (447.1) proves (449.2) and its consequences. $\square$
+
+The minimax comparison is specifically for the original experiment and the retained experiment with its recomputed identity benchmark. It does not identify that retained experiment with the forward image $(P,ww^*)$ of the original pair. The above-six consequence uses growing retained reference rank $m$ and a fixed two-dimensional environment. It qualifies the outstanding strict-example scope recorded in §444 in this growing-rank setting; it does not settle the fixed retained-qubit coefficient $C(2)$ discussed earlier in this volume.
+
+## 450. Faithful rounding on every bounded entropy-copy window
+
+**Theorem 450.1 (simultaneous faithful approximation).** The states in Proposition 446.1 admit faithful approximations, with the same $H_m$ and two-dimensional environment, retaining the entropy and one-copy trace norm asymptotics of (447.1) and the actual trace score (449.2). Their optimal binary risks differ from the unrounded risks by $o(1)$ uniformly in the prior and in $N\Delta\le B$, for each fixed finite $B$; their common minimax values also differ by $o(1)$ uniformly on that window. Consequently the limits in §§448–449 hold with the actual rounded entropy loss in place of $\Delta$. The positive rounding parameters may be chosen as functions of $m,k_m$ alone, independently of $N$ and $p$.
+
+Proof. For each fixed $m$ let $J=I_{2m}/(2m)$ and take positive parameters $\alpha,\varepsilon<1$. Set
+
+$$
+\begin{gathered}
+\widehat\sigma=(1-\alpha)\sigma+\alpha J=A_\alpha\oplus B_\alpha,\qquad
+A_\alpha=(1-\alpha)A+\alpha I_m/(2m),\quad
+B_\alpha=(1-\alpha)zz^*+\alpha I_m/(2m),\\
+\widehat\rho=(1-\varepsilon)\rho+\varepsilon J,\qquad
+\widehat P=\Phi(\widehat\rho)=(1-\varepsilon)P+\varepsilon I_m/m,\qquad
+\widehat Q=\Phi(\widehat\sigma)=(1-\alpha)S+\alpha I_m/m,\\
+C_{\alpha,\varepsilon}=\widehat Q^{-1/2}\widehat P\widehat Q^{-1/2},\qquad
+\widehat Y=\mathcal R_{\widehat\sigma,\Phi}(\widehat P)
+=\sqrt{A_\alpha}C_{\alpha,\varepsilon}\sqrt{A_\alpha}
+\ \oplus\ \sqrt{B_\alpha}C_{\alpha,\varepsilon}\sqrt{B_\alpha},\\
+\widehat\Delta=D(\widehat\rho\Vert\widehat\sigma)-D(\widehat P\Vert\widehat Q),\qquad
+\widehat Y_1=\mathcal R_{\widehat Q,\mathrm{id}}(\widehat P)=\widehat P.
+\end{gathered}
+\tag{450.1}
+$$
+
+These formulas recompute both benchmarks from the actual rounded reference and marginal. Both joint inputs are faithful of rank $2m$, and both marginals have rank $m$; normalization and the physical channel are unchanged.
+
+First keep $\rho$ fixed and let $\alpha\downarrow0$. Diagonalizing $\sigma$ shows $D(\rho\Vert(1-\alpha)\sigma+\alpha J)\to D(\rho\Vert\sigma)$: the source has no mass on the kernel of $\sigma$, and every positive reference eigenvalue converges to its original value. Also $D(P\Vert\widehat Q)\to D(P\Vert S)$ since $S>0$ at this fixed $m$. The actual Petz return converges in trace norm to $Y$ by continuity of the square roots in (450.1) and of $\widehat Q^{-1/2}$ near $S$. Next fix this positive $\alpha$ and let $\varepsilon\downarrow0$. Entropy is continuous in the source at a fixed faithful reference, using $x\log x\to0$ at zero; the Petz return is linear and continuous in the source marginal.
+
+Consequently, for any chosen $r_m\downarrow0$, first choose $\alpha_m>0$ and then $\varepsilon_m>0$ sufficiently small that, simultaneously,
+
+$$
+|\widehat\Delta-\Delta|\le r_m\Delta,\qquad
+\|\widehat\rho-\rho\|_1\le r_m\min(\Delta,k),\qquad
+\|\widehat Y-Y\|_1\le r_m\min(\Delta,k).
+\tag{450.2}
+$$
+
+For sufficiently large $m$, Theorem 447.1 gives $\Delta>0$, so these are positive tolerances. This is a separate finite-dimensional continuity choice at each $m$; it imposes no uniform lower spectral floor and no restriction on how fast $k_m$ tends to zero. It gives $\widehat\Delta/\Delta\to1$ and
+$\|\widehat\rho-\widehat Y\|_1=\|\rho-Y\|_1+o(k)$, proving the entropy and actual trace score assertions.
+
+For any two density matrices $U,V$, telescoping their tensor products gives $h(U^{\otimes N},V^{\otimes N})\le Nh(U,V)$. Thus (450.2) implies
+
+$$
+h(\widehat\rho^{\otimes N},\rho^{\otimes N})
++h(\widehat Y^{\otimes N},Y^{\otimes N})
+\le N r_m\min(\Delta,k)\le r_m N\Delta=o(1)
+\tag{450.3}
+$$
+
+uniformly on each window $N\Delta\le B<\infty$. The optimal binary risk changes by at most the prior-weighted sum of these two half-trace errors, hence by $o(1)$ uniformly in $p$. The rounded retained risk is still exactly $\min(p,1-p)$ because both recomputed labels equal $\widehat P^{\otimes N}$. For the rounded original states, which need not be pure, the same triangle and midpoint proof still gives the exact common minimax value $\tfrac12h(\widehat\rho^{\otimes N},\widehat Y^{\otimes N})$. Equation (450.3) transfers its limit as well. Finally $\widehat\Delta/\Delta\to1$ makes $N\widehat\Delta\to\lambda$ equivalent to $N\Delta\to\lambda$, and bounded rounded windows equivalent to bounded original ones. This proves all the collective limits with the actual rounded entropy. $\square$
+
+## 451. Sources, dependency and scope of the zero-leakage window
+
+The supplied source is `zero-leakage-collective-window.txt` in `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-difference-spectrum-20261206`, SHA-256 `41c7d0943fc149b34a2243ef203ad957377f317d26d372a84b34a56e8941ed35`. This batch integrates that source into §§446–450, retaining its signed direction, triangular square-root asymptotics, signed log convolution, actual two-flag partial trace, all-prior risks, midpoint comparison and two-stage faithful rounding. The baseline manuscript bytes and numbering through §445 are unchanged.
+
+The precise inherited inputs are the rank-one interlacing construction and uniform product factorization in Theorem 418.1, (418.2)–(418.4); the nonsymmetric square-root integral, triangular estimate and signed vector in the proof of Lemma 441.1, (441.5)–(441.9); and the log integral and convolution identity (418.5)–(418.6), applied to signed vectors as in (441.12)–(441.13). The positive-vector entropy lower estimate and wrong-port separation from Theorem 418.1 are not applied to the signed vector. The fixed-parameter lower bound in the statement of Lemma 441.1 is replaced here by the uniform relative estimates of §447.
+
+The arguments have status `repo-derived`, with no external priority claim. They provide strict above-six ordinary trace scores at growing retained rank even when the environment has only two flags, and their faithful versions preserve the collective crossover. They assert no dimension-independent fixed-rank optimum and no uniform spectral floor. No new independent audit, Lean/kernel verification, frozen coverage or official formal acceptance is asserted; the propositions remain active ledger claims. The parent owns integration and publication.
+
+## 追加锚（本行以下为增补区）
+
+## 452. Sharp angle on the zero-leakage subspace
+
+**Theorem 452.1 (optimal normalized trace score in the geometric family).** Keep the physical two-flag partial trace of §446 and the geometric reference matrices $A_m,S_m$. Allow any complex unit source vector $v$ with $g_m^*v=0$, and denote its actual conditional entropy loss by $\Delta_m(v)$. Write $w=\sqrt{A_m}S_m^{-1/2}v$. At every rate $k_m\to0$ with $k_m>0$,
+
+$$
+\lim_{m\to\infty}
+\sup_{\|v\|=1,\ g_m^*v=0}
+\frac{\|vv^*-ww^*\|_1^2}{m k_m\Delta_m(v)}
+=\frac{4}{\pi^2 K}.
+$$
+
+The projected real cosine vectors described below attain the limit.
+
+Proof. Let $U_m$ have entries $m^{-1}\mathbf1_{i<j}$. The uniform triangular estimates in §447 give
+$\|(I-\sqrt{A_m}S_m^{-1/2})/k_m-U_m\|=O(k_m+m^{-1})$.
+The same log resolvent bounds, with $g_i/\sqrt{k_m/m}=1+O(k_m)$ uniformly, give
+$\Delta_m(v)/(k_m/m)=\langle v,G_m v\rangle+O(k_m)$ uniformly for unit $v$. Here $G_m$ is the kernel matrix of §447. It has a uniformly positive lower bound. By the logistic Fourier identity (396.3),
+
+$$
+\langle v,G_m v\rangle=\int_{\mathbb R}\beta(t)
+\left|\sum_i v_i e^{it i\omega}\right|^2dt
+\ge \frac{2\pi}{\omega}\min_{|t|\le\pi/\omega}\beta(t)\,\|v\|^2.
+$$
+
+The lower bound follows by restricting the positive integral to one period and using Fourier orthogonality. In particular $\Delta_m(v)>0$ for sufficiently large $m$. Both $v,w$ are unit, so with $d=v-w$ one has
+$1-|\langle v,w\rangle|^2=\|d\|^2-|\langle v,d\rangle|^2\le\|d\|^2$.
+For real $v$ the subtracted term is $\|d\|^4/4$.
+
+Identify each unit vector $v_m$ with the unit step function $f_m$ of value $\sqrt m\,v_{m,i}$ on the $i$-th mesh cell. Under this isometry the kernels of $U_m$ converge in Hilbert–Schmidt norm to the Volterra kernel $\mathbf1_{x<y}$. The kernels differ only on the diagonal cells, of total area $1/m$. Let $\mathcal V f(x)=\int_x^1 f(y)\,dy$. From any sequence of admissible $v_m$ extract a weakly convergent subsequence $f_m\rightharpoonup f$. The no-leakage constraint and the uniform estimate on $g_m$ give $\int_0^1 f_m=O(k_m)$, hence $\int_0^1 f=0$. Compactness of $\mathcal V$ shows $\|U_m v_m\|^2\to\|\mathcal V f\|_2^2$.
+
+Transport $G_m$ to the step subspace and compose it with cell averaging on $L^2(0,1)$, giving positive operators $B_m$. They converge strongly to $K I$. For each fixed mesh shift indexed by $n$, cell averaging followed by translation by $n/m$ converges strongly to the identity, using continuity of translations of the zero extension. Sum the shifts with coefficients $G(n\omega)$, which are absolutely summable. For fixed $h\in L^2(0,1)$, positivity gives
+
+$$
+\langle f_m,B_m f_m\rangle
+\ge 2\operatorname{Re}\langle f_m,B_m h\rangle-\langle h,B_m h\rangle .
+$$
+
+Pass to the lower limit and set $h=f$ to get $\liminf_m\langle v_m,G_m v_m\rangle\ge K\|f\|_2^2$. When $f=0$, the uniform spectral floor and the vanishing numerator give zero normalized score. Otherwise $u=\mathcal V f$ has both boundary values zero and $u'=-f$. The sharp interval Dirichlet Poincaré inequality gives $\|\mathcal V f\|_2^2\le \|f\|_2^2/\pi^2$. Apply this to a subsequence of near maximizers to obtain the upper limit.
+
+For attainment, take cell averages of $\sqrt2\cos(\pi x)$, convert to vectors and orthogonally project onto $g_m^\perp$ before normalizing. The projection has vanishing cost because $g_m/\|g_m\|$ converges in the step representation to the constant function one. These real vectors converge strongly to the cosine in the same representation and attain the Poincaré constant. Thus $\|v-w\|^2/k_m^2\to1/\pi^2$ and $\Delta_m(v)/(k_m/m)\to K$. The real pure-state formula gives equality in the limiting score. $\square$
+
+**Corollary 452.2 (collective limit in the maximizing direction).** For these projected cosines the original all-prior risk and the reverse deficiency for the recomputed benchmark experiment in §§448–449 hold with overlap limit $\exp[-\lambda\gamma/(\pi^2 K)]$. The same limits hold in the faithful approximation of §450.
+
+Proof. Use the attained angle and actual loss limits just proved in the exact product overlap calculation of §448. The faithful approximation only uses fixed-size continuity and a diagonal choice at scale $o(\Delta_m)$ and therefore applies to these vectors. For the supported experiment the actual forward erasure sends $\rho$ to $vv^*$ and $Y$ to $ww^*$, while the recomputed compressed pair consists of two copies of the label $vv^*$ as hypotheses. Relative to that recomputed experiment, the erasure has worst label error on $N$ copies $\sqrt{1-|\langle v,w\rangle|^{2N}}$. The ordinary reverse from the recomputed experiment has this same worst label error. The midpoint channel attains half of that error in the minimax reverse comparison. For the experiment on the direct image pair $(vv^*,ww^*)$, attaching the common first environment flag recovers both original states exactly. Its optimal risk therefore equals the original risk at every prior and copy count. Under the faithful rounding, the same attachment has $o(1)$ worst label error from the direct image pair on the bounded entropy-copy windows of §450. All errors here use half trace norm. The same limiting forward and ordinary reverse errors hold after the faithful approximation by contractivity and the copy-scale estimate of §450. $\square$
+
+## 453. Linear retained-rank dependence at pure output
+
+**Proposition 453.1 (lower rank order with a two-dimensional environment).** At every sufficiently large retained dimension $d$, ordinary Petz with a rank-one retained source has actual squared trace score at least $c d$ on a supported two-environment-flag partial trace, for a fixed $c>0$. The reference can be taken faithful. The bounded supported model of the existing main-repository theorem has upper order $4(1+d)$ at rank-one source output.
+
+Proof. In the same physical family fix $k_m=\kappa>0$ sufficiently small. Lemma 441.1 gives real unit vectors with exact zero leakage, positive overlap, $\|v-w\|\ge\kappa/(32\sqrt{10})$ and $\Delta\le49\kappa/m$. The partial trace and pure-state formula in §446 are exact also at fixed $\kappa$, so the actual score is at least a fixed positive multiple of $m$. At $d\ge m$ add a retained reference-only orthogonal port, with old reference weight $\theta\in(0,1)$ and positive reference on the extra port. Keep the old source unchanged. Both entropies increase by $-\log\theta$, and the ordinary benchmark stays on the old port with the same matrix, by cancellation of reference weights. Choosing the largest multiple of eight $m\le d$ proves the lower order. For faithful reference, at each $d$ perturb the joint reference by a sufficiently small positive uniform density. Keep the pure supported source fixed and apply the fixed-size continuity in §450.
+
+For the upper order, specialize the supported model theorem `D5.S3.Quantum.Recovery.PetzSupportedLogisticBound.ordinary_petz_traceNorm_sq_le_entropy_loss` at main revision `5fae61739bb4869c998aad9fcf525bbb48d0a761`. Its factor $4(1+\operatorname{rank}T\operatorname{rank}Q)$ becomes $4(1+d)$ when $T$ is the actual rank-one source output and $Q$ the actual rank-$d$ reference output. The upper assertion here uses exactly that theorem's supported model hypothesis. $\square$
+
+Sections 452–453 use the repo-derived arguments in `zero-leakage-angular-optimum.txt` and `pure-retained-rank-sharp-order.txt` in the research directory cited in §451. The linear lower order and the sharp normalized coefficient concern growing retained dimension. The cosine result is an exact supremum within the specified geometric reference family and zero-leakage subspace.
+
+## 追加锚（本行以下为增补区）

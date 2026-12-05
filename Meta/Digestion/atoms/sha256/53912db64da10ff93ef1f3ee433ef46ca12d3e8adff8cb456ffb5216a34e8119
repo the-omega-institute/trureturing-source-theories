@@ -1,0 +1,4 @@
+## 446. The actual two-flag experiment with a varying zero-leakage direction
+
+This batch appends to §445 at Theory base `afe8dde7fb`. It uses the exact interlacing products and determinant identity of Theorem 418.1, specifically (418.2)–(418.4) at geometric ratio $1/2$, and the signed direction and square-root resolvent in the proof of Lemma 441.1, specifically (441.5)–(441.9). Here the small parameter varies: $k=k_m>0$ tends to zero at an arbitrary rate as $m\to\infty$ through multiples of eight. All statements concern sufficiently large $m$, so assume $k\le1/1000$. No fixed-$\kappa$ separation constant or fixed-$\kappa$ dimension threshold from the statement of Lemma 441.1 is used. The estimates needed for this joint limit are proved below.
+
