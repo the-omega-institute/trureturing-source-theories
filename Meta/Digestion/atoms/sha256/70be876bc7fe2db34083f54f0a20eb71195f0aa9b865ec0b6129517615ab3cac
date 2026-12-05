@@ -1,0 +1,29 @@
+**Corollary 118.2 (signed transfer and necessary paired spectrum).** Retain the literal original cold jump $Z\otimes e$, $\theta=71/156$ and the original signed deficit $\Delta$ of §112. Set $h_*=9477/1136000<1/96$. For every physical complex state with $q=\sigma_{00}\le1/5$,
+
+$$
+\begin{gathered}
+M\ge h_*\ \Longrightarrow\ \Delta>0,\\
+\Delta\le0\ \Longrightarrow\ M<h_*\ \text{and the exact physical warm-orbit minimum is }M.
+\end{gathered}\tag{118.3}
+$$
+
+If any triangle cost is no greater than either paired cost, then every such state satisfies
+
+$$
+\Delta>\frac{\theta}{96}-\frac{243}{64000}
+=\frac{7069}{7488000}>0.
+\tag{118.4}
+$$
+
+At the first triangular spectrum the stronger exact physical result gives
+
+$$
+\Delta>\frac{2693029}{57408000}
++\frac{71}{156}\frac{s-1/92}{256}.
+\tag{118.5}
+$$
+
+Proof. The inherited signed estimate (112.1), from occupation-transfer §44, is $\Delta>\theta E_w-243/64000$ whenever $q\le1/5$. Combine it with (118.1) and the exact identity $\theta h_*=243/64000$. If a triangle is no greater than both paired costs, then $M\ge1/96$, proving (118.4). Equation (117.3) gives (118.5), with its strictness preserved. The attaining rank-three density above has $q=1/92$ in the formerly unfinished interval $(1/10240,2724999/50000000)$. The triangular floor already proves positivity at this spectrum; its new exact physical minimum is a stronger orbit result. At all occupations the second inherited inequality (112.1) also gives $\Delta\ge\delta_{16}(\sigma)+\theta[41/368+(s-1/92)/256]-\alpha h(s)$ on this spectrum, with the actual $\sigma$ and the original $\alpha$. $\square$
+
+Thus every hypothetical nonpositive state in that low-occupation interval must have the inexpensive attained paired spectrum in (118.3). Neither that remaining paired region nor the unrestricted Wu inequality is settled here.
+

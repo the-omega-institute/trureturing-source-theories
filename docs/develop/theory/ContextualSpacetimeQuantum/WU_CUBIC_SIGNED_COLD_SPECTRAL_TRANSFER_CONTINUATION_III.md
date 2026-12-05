@@ -2227,3 +2227,245 @@ The existing formalization thread is [Requests #1256](https://github.com/the-ome
 The full residual cold band is not eliminated. It is not proved that every state surviving earlier tests has a paired attained spectrum, nor that (112.2) makes the signed deficit nonnegative throughout its region. The exact physical triangle minimum and any further physical-gap refinement are left for separate work. The unrestricted all-density Wu inequality (3.54) and Conjecture 3.14 remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 115. A physical nilpotence certificate beyond the triangular relaxation
+
+This append continues §§109–114 at Theory [#446](https://github.com/the-omega-institute/trureturing-source-theories/pull/446), merge `f99c6e807b9ea9424183c49f5f1e4ac382ba1880`. Section 113 established only a strict lower bound and a paired upper bound at the first triangular spectrum. Sections 115–117 now determine its exact physical minimum, a full-rank example and a correction using the same cold marginal. Section 118 excludes the entire triangular branch from the inherited low-occupation signed-deficit reduction. These strengthen the earlier bounds by addition; prior statements retain their historical scope and bytes.
+
+Keep the original warm-first physical basis $00,01,10,11$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_w=e\otimes I$ and $J_c=Z\otimes e$. For ordered nonnegative roots $r_1\ge r_2\ge r_3\ge r_4$, $T=\sum_i r_i^3>0$, the state has joint eigenvalues $\lambda_i=r_i^3/T$. For any complex eigenframe $U$, put $K=U^\ast J_wU$, $W_{ij}=|K_{ij}|^2$ and
+
+$$
+k_{ij}=k(r_i,r_j)=(2r_i-r_j)^2(2r_i+r_j),\qquad A=k_{21}+k_{43}.
+$$
+
+The directed identity (109.4) gives $4TE_w=\sum_{ij}k_{ij}W_{ij}$. Its direction is target $i$, source $j$. The physical identities $K^2=0$, $\operatorname{Tr}K=0$ and $KK^\ast+K^\ast K=I$ hold at every rank of the density. In particular $\sum_j(W_{ij}+W_{ji})=1$.
+
+**Theorem 115.1 (nilpotence and complex-square certificate).** More generally, let $a_{ij}$ be real directed costs and choose real multipliers $\mu_i$ with $\mu_1+\mu_2=a_{21}$ and $\mu_3+\mu_4=a_{43}$. Set $A_a=a_{21}+a_{43}$, $S_{ij}=a_{ij}-\mu_i-\mu_j$. Suppose $S_{ij}\ge0$ off the diagonal, $d_i=S_{ii}>0$ for $1\le i\le3$, and $S_{44}=-c$, $c\ge0$. Define $g=(d_1^{-1}+d_2^{-1}+d_3^{-1})^{-1}$. Then $\sum a_{ij}W_{ij}\ge A_a$ for every physical complex $K$ if $c\le g$. If $c>g$, the same conclusion holds provided
+
+$$
+\begin{gathered}
+d_3>c,\quad D_0=(c-g)/4,\quad
+l=\min(S_{41},S_{42}),\quad m=S_{34},\quad n=\min(S_{14},S_{24}),\quad f=\min(S_{13},S_{23}),\\
+l,m,n>0,\qquad \omega=\tfrac12-D_0(l^{-1}+m^{-1}+n^{-1})>0,\\
+f\ge\frac{d_3c}{d_3-c}\frac{D_0}{l\omega}.
+\end{gathered}\tag{115.1}
+$$
+
+The paired physical frame with $W_{21}=W_{43}=1$ attains $A_a$. The certificate therefore applies both to the original costs and to the modified costs in §117.
+
+Proof. The degree identities imply $\sum a_{ij}W_{ij}-A_a=\sum S_{ij}W_{ij}$. From trace zero and weighted complex Cauchy–Schwarz,
+
+$$
+\sum_{i=1}^3 d_iW_{ii}\ge gW_{44}.
+\tag{115.2}
+$$
+
+This proves the first branch. For the second, it suffices to consider a physical frame with cost at most $A_a$. The complementary initial and final projections of $K$ give $|\langle v,Kv\rangle|^2\le p(1-p)\le1/4$, hence $W_{44}\le1/4$. Thus the total off-diagonal slack cost is at most $(c-g)W_{44}\le D_0$. Consequently
+
+$$
+W_{41}+W_{42}\le D_0/l,\quad W_{34}\le D_0/m,\quad
+W_{14}+W_{24}\le D_0/n,\quad W_{43}\ge\omega.
+\tag{115.3}
+$$
+
+The last estimate is the fourth degree identity, including $2W_{44}\le1/2$. Set $z=K_{33}+K_{44}$. The literal entry $(K^2)_{43}=0$ gives
+
+$$
+zK_{43}=-K_{41}K_{13}-K_{42}K_{23},\qquad
+|z|^2\le\frac{D_0}{l\omega}(W_{13}+W_{23}).
+\tag{115.4}
+$$
+
+Finally the exact complex square is
+
+$$
+d_3|K_{33}|^2-c|K_{44}|^2
+=(d_3-c)\left|K_{33}+\frac{cz}{d_3-c}\right|^2
+-\frac{d_3c}{d_3-c}|z|^2.
+\tag{115.5}
+$$
+
+The slack on entries $13,23$ absorbs the last term by (115.1). The first two diagonal costs and all remaining off-diagonal costs are nonnegative. Thus the slack sum is nonnegative. The physical pairing has just the two stated entries and gives equality. No phase restriction or independent Gram relaxation enters this argument. $\square$
+
+## 116. Exact first triangular physical orbit and a faithful full-rank example
+
+**Theorem 116.1 (exact triangular orbit and stable full-rank continuation).** For roots $(1,3/4,1/4,0)$, $T=23/16$, the original warm energy satisfies
+
+$$
+\min_{U\in U(4)}E_w\!\left(U\frac{\operatorname{diag}(1,(3/4)^3,(1/4)^3,0)}{T}U^\ast\right)
+=\frac{41}{368}.
+\tag{116.1}
+$$
+
+This pairing minimum persists in a relative neighborhood of those roots in the ordered nonnegative cone, while the degree-relaxation triangle remains strictly cheaper than both pairings. In particular, for the faithful roots $(1,3/4,1/4,1/20)$,
+
+$$
+T=\frac{11501}{8000},\qquad A=\frac{5063}{8000},\qquad
+\min_UE_w=\frac{5063}{46004}.
+\tag{116.2}
+$$
+
+Proof. Scale the costs by $64$ and take $\mu=(59,21,-11,13)/2$. The slack matrix is exactly
+
+$$
+S=\begin{pmatrix}
+133&235&417&476\\
+0&60&170&199\\
+0&0&14&7\\
+28&10&0&-13
+\end{pmatrix}.
+\tag{116.3}
+$$
+
+Here $64A=41$, $g>10$, $D_0<3/4$, $(l,m,n,f)=(10,7,199,170)$, $\omega>3/10$ and $D_0/(l\omega)<1/4$. Since $14\cdot13/(14-13)=182$ and $182/4<170$, Theorem 115.1 applies strictly. Dividing the scaled cost by $256T$ proves (116.1), attained for example by the warm-first density $\operatorname{diag}(0,27,1,64)/92$ and all its cold-unitary conjugates.
+
+For nearby roots choose the unscaled multipliers continuously as
+
+$$
+\begin{aligned}
+\mu_1&=(k_{21}+k_{31}-k_{32})/2,&
+\mu_2&=(k_{21}-k_{31}+k_{32})/2,\\
+\mu_3&=(k_{31}+k_{32}-k_{21})/2,&
+\mu_4&=k_{43}-\mu_3.
+\end{aligned}\tag{116.4}
+$$
+
+The slacks $21,31,32,43$ vanish identically. All other off-diagonal slacks and all required strict margins at the base point remain positive in a relative neighborhood. The strict triangle-versus-pairing comparison also persists. This is an all-complex-orbit local theorem and includes positive fourth roots.
+
+For the explicit positive fourth root $1/20$, the stronger modified-cost certificate of §117 passes exactly. Its diagonal slacks are $(133,60,16,-1748/125)$; its $(l,m,n,f)$ are $(112/25,828/125,23758/125,170)$. The rational replay verifies (115.1). Here $B=5873/8000$ and $H_4=2157/4000<\min(A,B)$, so this is still a triangular degree-relaxation branch. The faithful attaining density is $\operatorname{diag}(1,3375,125,8000)/11501$ in warm-first order. Its spectrum is $(8000,3375,125,1)/11501$, and its minimum is exactly (116.2). $\square$
+
+At the rank-three spectrum the older degree floor is $3/32$ and §113's loop-cap example gives a smaller relaxed value than the pairing. The stronger quadratic loop-cap relaxation cited by the research proof has raw value $3111/5120<41/64$. These are comparisons with relaxations; the exact physical value is proved by (115.4)–(115.5), independently of those relaxation optima.
+
+## 117. The correction uses the same physical cold marginal
+
+**Lemma 117.1 (explicit inherited projection comparison).** Let $Q$ be any rank-two projection on the physical warm/cold tensor product and $N=\|[Q,J_w]\|_{\rm HS}^2$. Write
+
+$$
+Q=\begin{pmatrix}F&C\\C^\ast&G\end{pmatrix},\quad
+Y=(F+G)/2,\quad t=\lambda_{\min}(Y).
+$$
+
+Let $P_c$ be any top eigenline projection of $Y$ and $R=I\otimes P_c$. Then the equal-rank leakage obeys
+
+$$
+\ell=\operatorname{Tr}(Q^\perp R)=\operatorname{Tr}(Q(I-R))=2t\le N.
+\tag{117.1}
+$$
+
+Proof. The projection identities give $0\le Y\le I$, $\operatorname{Tr}Y=1$, so $0\le t\le1/2$. Direct block multiplication of the commutator, followed by $Q^2=Q$, gives
+
+$$
+\begin{aligned}
+N&=2\|C\|_{\rm HS}^2+\|F-G\|_{\rm HS}^2,\\
+\|Q-I\otimes Y\|_{\rm HS}^2
+&=2\|C\|_{\rm HS}^2+\tfrac12\|F-G\|_{\rm HS}^2
+=2-2\operatorname{Tr}Y^2=4t(1-t)\le N.
+\end{aligned}\tag{117.2}
+$$
+
+Also $\operatorname{Tr}QR=\operatorname{Tr}(F+G)P_c=2(1-t)$. Both projections have rank two, hence $\|Q-R\|_{\rm HS}^2=4-2\operatorname{Tr}QR=4t$ and $\ell=2t$. Since $2t\le4t(1-t)$, (117.1) follows. The case $t=1/2$ permits any top eigenline. This is the full short projection argument already published as (111.3), also underlying equation (14) of the retained [paired-orbit proof](../../wu-phase-complete-orbit-20261205/directed-orbit/proof.txt). $\square$
+
+**Theorem 117.2 (triangular same-state linear correction).** At the first triangular spectrum, let $\sigma=\operatorname{Tr}_w\rho$ and $s=\lambda_{\min}(\sigma)$ for the same physical state. Then
+
+$$
+s\ge\frac1{92},\qquad
+E_w(\rho)\ge\frac{41}{368}+\frac{s-1/92}{256}.
+\tag{117.3}
+$$
+
+The positive linear correction and exact paired constant persist in a relative neighborhood, including the faithful example (116.2); no optimal slope or attainment at every prescribed marginal is asserted.
+
+Proof. In scaled cost units subtract one from each directed edge crossing $\{1,2\}\mid\{3,4\}$ and change the base multipliers by $\mu_3\mapsto\mu_3-1$, $\mu_4\mapsto\mu_4+1$. The paired cost remains $41$, and the new slack matrix is
+
+$$
+S'=\begin{pmatrix}
+133&235&417&474\\
+0&60&170&197\\
+0&0&16&7\\
+26&8&0&-15
+\end{pmatrix}.
+\tag{117.4}
+$$
+
+Here $g>23/2$, $D_0<7/8$, $(l,m,n,f)=(8,7,197,170)$, $\omega>1/4$ and $D_0/(l\omega)<7/16$. The absorption coefficient is below $16\cdot15\cdot7/16=105<170$. Theorem 115.1 therefore yields $64\sum k_{ij}W_{ij}\ge41+N$, with $N$ the crossing mass. For the actual spectral projection $Q$ onto two lowest joint eigenlines this mass equals $\|[Q,J_w]\|_{\rm HS}^2$.
+
+For completeness the spectral comparison also uses this same $Q$, which commutes with $\rho$. Let $s_*=\lambda_3+\lambda_4$ and $\mathcal D=\lambda_1-\lambda_4$. Ky Fan's rank-two principle and the marginal variational principle give $s\ge s_*$ and $s\le\operatorname{Tr}\rho R$. The positive compressions $Q^\perp RQ^\perp$ and $Q(I-R)Q$ each have trace $\ell$ from Lemma 117.1. Their spectral bounds give
+
+$$
+\begin{aligned}
+0\le s-s_*&\le\operatorname{Tr}\rho(R-Q)\\
+&=\operatorname{Tr}(\rho Q^\perp RQ^\perp)-\operatorname{Tr}(\rho Q(I-R)Q)\\
+&\le(\lambda_1-\lambda_4)\ell\le\mathcal D N.
+\end{aligned}\tag{117.5}
+$$
+
+At the first spectrum $s_*=1/92$, $\mathcal D=16/23$, and $1/(256T\mathcal D)=1/256$, proving (117.3). For nearby roots use $64$ times (116.4), shift the last two multipliers as above, and retain the subtraction of one on crossing costs. All strict margins persist, so $E_w\ge A/(4T)+(s-s_*)/(256T\mathcal D)$ there. The exact replay verifies this modified certificate also at fourth root $1/20$. This proof never replaces the actual cold marginal by an independent matrix. $\square$
+
+## 118. Uniform triangular branch exclusion for the original signed deficit
+
+Use $B=k_{31}+k_{42}$, $H_i$ from §109 and $M=\min(A,B)/(4T)$.
+
+**Theorem 118.1 (uniform triangle floor).** At every ordered nonnegative joint spectrum, including ranks and ties,
+
+$$
+\frac{H_i}{4T}\ge\frac1{96}\quad(1\le i\le4),\qquad
+E_w\ge\min(M,1/96).
+\tag{118.1}
+$$
+
+If $M<1/96$, its value is the attained exact physical warm-orbit minimum.
+
+Proof. Order the three triangle roots as $u\ge v\ge w\ge0$ and put $K_\triangle=k(v,u)+k(w,u)+k(w,v)$. We prove $K_\triangle\ge(u^3+v^3+w^3)/12$. The case $u=0$ is immediate. Since $\partial_xk(x,u)=2(2x-u)(6x+u)$, the function decreases on $[0,u/2]$ and increases on $[u/2,u]$.
+
+If $w\le u/3$, then $K_\triangle\ge5u^3/27$, while the root sum is at most $55u^3/27$ and $5/27>55/324$. If $v\ge2u/3$, then $K_\triangle\ge7u^3/27$, while the root sum is at most $3u^3$ and $7/27>1/4$.
+
+In the remaining case $u/3\le w\le v\le2u/3$, set $e_1=2v-u$, $e_2=2w-u$, $e_3=2w-v$. The identity $e_1-2e_2+2e_3=u$ and weighted Cauchy–Schwarz imply
+
+$$
+u^2\le\left(\frac1{2v+u}+\frac4{2w+u}+\frac4{2w+v}\right)K_\triangle
+\le\frac7uK_\triangle.
+\tag{118.2}
+$$
+
+The root sum is at most $43u^3/27$ and $1/7>43/324$. These cases cover the domain, with harmless overlaps. The isolated fourth root $z$ contributes $3z^3$ to $2H_i$, so $2H_i\ge(u^3+v^3+w^3)/12+3z^3\ge T/12$. This proves the triangle floor. The exact six-cost lower bound of Theorem 109.1 proves (118.1), and if $M<1/96$ its minimizing pairing is cheaper than every triangle and is physically attained. $\square$
+
+**Corollary 118.2 (signed transfer and necessary paired spectrum).** Retain the literal original cold jump $Z\otimes e$, $\theta=71/156$ and the original signed deficit $\Delta$ of §112. Set $h_*=9477/1136000<1/96$. For every physical complex state with $q=\sigma_{00}\le1/5$,
+
+$$
+\begin{gathered}
+M\ge h_*\ \Longrightarrow\ \Delta>0,\\
+\Delta\le0\ \Longrightarrow\ M<h_*\ \text{and the exact physical warm-orbit minimum is }M.
+\end{gathered}\tag{118.3}
+$$
+
+If any triangle cost is no greater than either paired cost, then every such state satisfies
+
+$$
+\Delta>\frac{\theta}{96}-\frac{243}{64000}
+=\frac{7069}{7488000}>0.
+\tag{118.4}
+$$
+
+At the first triangular spectrum the stronger exact physical result gives
+
+$$
+\Delta>\frac{2693029}{57408000}
++\frac{71}{156}\frac{s-1/92}{256}.
+\tag{118.5}
+$$
+
+Proof. The inherited signed estimate (112.1), from occupation-transfer §44, is $\Delta>\theta E_w-243/64000$ whenever $q\le1/5$. Combine it with (118.1) and the exact identity $\theta h_*=243/64000$. If a triangle is no greater than both paired costs, then $M\ge1/96$, proving (118.4). Equation (117.3) gives (118.5), with its strictness preserved. The attaining rank-three density above has $q=1/92$ in the formerly unfinished interval $(1/10240,2724999/50000000)$. The triangular floor already proves positivity at this spectrum; its new exact physical minimum is a stronger orbit result. At all occupations the second inherited inequality (112.1) also gives $\Delta\ge\delta_{16}(\sigma)+\theta[41/368+(s-1/92)/256]-\alpha h(s)$ on this spectrum, with the actual $\sigma$ and the original $\alpha$. $\square$
+
+Thus every hypothetical nonpositive state in that low-occupation interval must have the inexpensive attained paired spectrum in (118.3). Neither that remaining paired region nor the unrestricted Wu inequality is settled here.
+
+## 119. Triangular sources, exact replay and audit boundary
+
+The retained author inputs are the byte-preserved [physical-orbit proof](../../wu-phase-complete-orbit-20261205/triangle-exact/proof.txt), [uniform triangle exclusion](../../wu-phase-complete-orbit-20261205/triangle-exact/triangle-exclusion.txt), [rational replay](../../wu-phase-complete-orbit-20261205/triangle-exact/replay.py) and [fresh exact output](../../wu-phase-complete-orbit-20261205/triangle-exact/replay-output.txt). The [delivery replay](../../wu-phase-complete-orbit-20261205/triangle-exact/verify.py) additionally asserts the faithful value $5063/46004$, triangle dominance at both fixtures, modified slack matrices and the exact first-spectrum slope; its [output](../../wu-phase-complete-orbit-20261205/triangle-exact/verify-output.txt) is retained. These finite rational checks substantiate the constants and fixtures; the universal assertions are proved analytically above.
+
+The [independent audit text](../../wu-phase-complete-orbit-20261205/triangle-exact/audit.txt), terminal [raw oracle stream](../../wu-phase-complete-orbit-20261205/triangle-exact/oracle.sse) and compact [audit receipt](../../wu-phase-complete-orbit-20261205/triangle-exact/audit-receipt.json) preserve task `ab66f285-704f-4890-88e3-0e0122644541`, observed model `gpt_6_pro`, effort `pro`, terminal stop and `[DONE]`. That audit independently approves the nilpotence certificate, exact first-spectrum minimum, strict local continuation, modified-cost algebra and all three uniform-triangle cases. It accepts the directed-cell identity, six-cost matching reduction and signed-deficit estimate as supplied inherited inputs. Its sole conditional proof dependency is the projection comparison, whose referenced file was unavailable to that auditor. Lemma 117.1 now gives the full inherited proof from published §111 and equation (14) of the retained paired-orbit proof; Theorem 117.2 then applies Ky Fan and the spectral spread explicitly. This publication does not represent that supplied proof as a fresh independent audit or claim that the audit independently re-proved its inherited inputs.
+
+Wu [arXiv:2610.33686v1, (3.54)](https://arxiv.org/html/2610.33686v1#S3.E54) supplies the CAR model and original inequality. The specific inherited Theory inputs and licenses are those of §114; the projection argument is already published in §111. The new nilpotence certificate, physical triangular orbit, faithful example and uniform exclusion are repository-derived research contributions. Standard Cauchy–Schwarz, projection algebra and Ky Fan principles are used without a literature-priority claim. The newer `paired-candidates.txt` and `warm-occupation-stability.txt` are under separate mathematical review and supply no result or premise to this append.
+
+The precise next formalization candidate for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) is Theorem 115.1 for $K=U^\ast(e\otimes I)U$, including its literal $(K^2)_{43}$ identity and complex square, then the exact rational matrices (116.3), (117.4), inherited Lemma 117.1, same-state (117.5), and the three-case polynomial bound (118.2) with signed transfer (118.3). Existing atoms and statuses are preserved; newly ingested claims remain outstanding. No main trureturing write, Lean proof, frozen membership or official conjecture acceptance is claimed. The exact physical minimum on most triangular spectra remains a separate orbit question, and the unrestricted Wu (3.54)/Conjecture 3.14 remains open.
+
+## 追加锚（本行以下为增补区）

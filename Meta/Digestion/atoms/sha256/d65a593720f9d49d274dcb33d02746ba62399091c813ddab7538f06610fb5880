@@ -1,0 +1,47 @@
+**Theorem 115.1 (nilpotence and complex-square certificate).** More generally, let $a_{ij}$ be real directed costs and choose real multipliers $\mu_i$ with $\mu_1+\mu_2=a_{21}$ and $\mu_3+\mu_4=a_{43}$. Set $A_a=a_{21}+a_{43}$, $S_{ij}=a_{ij}-\mu_i-\mu_j$. Suppose $S_{ij}\ge0$ off the diagonal, $d_i=S_{ii}>0$ for $1\le i\le3$, and $S_{44}=-c$, $c\ge0$. Define $g=(d_1^{-1}+d_2^{-1}+d_3^{-1})^{-1}$. Then $\sum a_{ij}W_{ij}\ge A_a$ for every physical complex $K$ if $c\le g$. If $c>g$, the same conclusion holds provided
+
+$$
+\begin{gathered}
+d_3>c,\quad D_0=(c-g)/4,\quad
+l=\min(S_{41},S_{42}),\quad m=S_{34},\quad n=\min(S_{14},S_{24}),\quad f=\min(S_{13},S_{23}),\\
+l,m,n>0,\qquad \omega=\tfrac12-D_0(l^{-1}+m^{-1}+n^{-1})>0,\\
+f\ge\frac{d_3c}{d_3-c}\frac{D_0}{l\omega}.
+\end{gathered}\tag{115.1}
+$$
+
+The paired physical frame with $W_{21}=W_{43}=1$ attains $A_a$. The certificate therefore applies both to the original costs and to the modified costs in §117.
+
+Proof. The degree identities imply $\sum a_{ij}W_{ij}-A_a=\sum S_{ij}W_{ij}$. From trace zero and weighted complex Cauchy–Schwarz,
+
+$$
+\sum_{i=1}^3 d_iW_{ii}\ge gW_{44}.
+\tag{115.2}
+$$
+
+This proves the first branch. For the second, it suffices to consider a physical frame with cost at most $A_a$. The complementary initial and final projections of $K$ give $|\langle v,Kv\rangle|^2\le p(1-p)\le1/4$, hence $W_{44}\le1/4$. Thus the total off-diagonal slack cost is at most $(c-g)W_{44}\le D_0$. Consequently
+
+$$
+W_{41}+W_{42}\le D_0/l,\quad W_{34}\le D_0/m,\quad
+W_{14}+W_{24}\le D_0/n,\quad W_{43}\ge\omega.
+\tag{115.3}
+$$
+
+The last estimate is the fourth degree identity, including $2W_{44}\le1/2$. Set $z=K_{33}+K_{44}$. The literal entry $(K^2)_{43}=0$ gives
+
+$$
+zK_{43}=-K_{41}K_{13}-K_{42}K_{23},\qquad
+|z|^2\le\frac{D_0}{l\omega}(W_{13}+W_{23}).
+\tag{115.4}
+$$
+
+Finally the exact complex square is
+
+$$
+d_3|K_{33}|^2-c|K_{44}|^2
+=(d_3-c)\left|K_{33}+\frac{cz}{d_3-c}\right|^2
+-\frac{d_3c}{d_3-c}|z|^2.
+\tag{115.5}
+$$
+
+The slack on entries $13,23$ absorbs the last term by (115.1). The first two diagonal costs and all remaining off-diagonal costs are nonnegative. Thus the slack sum is nonnegative. The physical pairing has just the two stated entries and gives equality. No phase restriction or independent Gram relaxation enters this argument. $\square$
+

@@ -1,0 +1,24 @@
+**Theorem 118.1 (uniform triangle floor).** At every ordered nonnegative joint spectrum, including ranks and ties,
+
+$$
+\frac{H_i}{4T}\ge\frac1{96}\quad(1\le i\le4),\qquad
+E_w\ge\min(M,1/96).
+\tag{118.1}
+$$
+
+If $M<1/96$, its value is the attained exact physical warm-orbit minimum.
+
+Proof. Order the three triangle roots as $u\ge v\ge w\ge0$ and put $K_\triangle=k(v,u)+k(w,u)+k(w,v)$. We prove $K_\triangle\ge(u^3+v^3+w^3)/12$. The case $u=0$ is immediate. Since $\partial_xk(x,u)=2(2x-u)(6x+u)$, the function decreases on $[0,u/2]$ and increases on $[u/2,u]$.
+
+If $w\le u/3$, then $K_\triangle\ge5u^3/27$, while the root sum is at most $55u^3/27$ and $5/27>55/324$. If $v\ge2u/3$, then $K_\triangle\ge7u^3/27$, while the root sum is at most $3u^3$ and $7/27>1/4$.
+
+In the remaining case $u/3\le w\le v\le2u/3$, set $e_1=2v-u$, $e_2=2w-u$, $e_3=2w-v$. The identity $e_1-2e_2+2e_3=u$ and weighted Cauchy–Schwarz imply
+
+$$
+u^2\le\left(\frac1{2v+u}+\frac4{2w+u}+\frac4{2w+v}\right)K_\triangle
+\le\frac7uK_\triangle.
+\tag{118.2}
+$$
+
+The root sum is at most $43u^3/27$ and $1/7>43/324$. These cases cover the domain, with harmless overlaps. The isolated fourth root $z$ contributes $3z^3$ to $2H_i$, so $2H_i\ge(u^3+v^3+w^3)/12+3z^3\ge T/12$. This proves the triangle floor. The exact six-cost lower bound of Theorem 109.1 proves (118.1), and if $M<1/96$ its minimizing pairing is cheaper than every triangle and is physically attained. $\square$
+

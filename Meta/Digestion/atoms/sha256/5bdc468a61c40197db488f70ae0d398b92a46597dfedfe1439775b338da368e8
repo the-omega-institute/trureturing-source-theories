@@ -1,0 +1,47 @@
+**Theorem 116.1 (exact triangular orbit and stable full-rank continuation).** For roots $(1,3/4,1/4,0)$, $T=23/16$, the original warm energy satisfies
+
+$$
+\min_{U\in U(4)}E_w\!\left(U\frac{\operatorname{diag}(1,(3/4)^3,(1/4)^3,0)}{T}U^\ast\right)
+=\frac{41}{368}.
+\tag{116.1}
+$$
+
+This pairing minimum persists in a relative neighborhood of those roots in the ordered nonnegative cone, while the degree-relaxation triangle remains strictly cheaper than both pairings. In particular, for the faithful roots $(1,3/4,1/4,1/20)$,
+
+$$
+T=\frac{11501}{8000},\qquad A=\frac{5063}{8000},\qquad
+\min_UE_w=\frac{5063}{46004}.
+\tag{116.2}
+$$
+
+Proof. Scale the costs by $64$ and take $\mu=(59,21,-11,13)/2$. The slack matrix is exactly
+
+$$
+S=\begin{pmatrix}
+133&235&417&476\\
+0&60&170&199\\
+0&0&14&7\\
+28&10&0&-13
+\end{pmatrix}.
+\tag{116.3}
+$$
+
+Here $64A=41$, $g>10$, $D_0<3/4$, $(l,m,n,f)=(10,7,199,170)$, $\omega>3/10$ and $D_0/(l\omega)<1/4$. Since $14\cdot13/(14-13)=182$ and $182/4<170$, Theorem 115.1 applies strictly. Dividing the scaled cost by $256T$ proves (116.1), attained for example by the warm-first density $\operatorname{diag}(0,27,1,64)/92$ and all its cold-unitary conjugates.
+
+For nearby roots choose the unscaled multipliers continuously as
+
+$$
+\begin{aligned}
+\mu_1&=(k_{21}+k_{31}-k_{32})/2,&
+\mu_2&=(k_{21}-k_{31}+k_{32})/2,\\
+\mu_3&=(k_{31}+k_{32}-k_{21})/2,&
+\mu_4&=k_{43}-\mu_3.
+\end{aligned}\tag{116.4}
+$$
+
+The slacks $21,31,32,43$ vanish identically. All other off-diagonal slacks and all required strict margins at the base point remain positive in a relative neighborhood. The strict triangle-versus-pairing comparison also persists. This is an all-complex-orbit local theorem and includes positive fourth roots.
+
+For the explicit positive fourth root $1/20$, the stronger modified-cost certificate of §117 passes exactly. Its diagonal slacks are $(133,60,16,-1748/125)$; its $(l,m,n,f)$ are $(112/25,828/125,23758/125,170)$. The rational replay verifies (115.1). Here $B=5873/8000$ and $H_4=2157/4000<\min(A,B)$, so this is still a triangular degree-relaxation branch. The faithful attaining density is $\operatorname{diag}(1,3375,125,8000)/11501$ in warm-first order. Its spectrum is $(8000,3375,125,1)/11501$, and its minimum is exactly (116.2). $\square$
+
+At the rank-three spectrum the older degree floor is $3/32$ and §113's loop-cap example gives a smaller relaxed value than the pairing. The stronger quadratic loop-cap relaxation cited by the research proof has raw value $3111/5120<41/64$. These are comparisons with relaxations; the exact physical value is proved by (115.4)–(115.5), independently of those relaxation optima.
+

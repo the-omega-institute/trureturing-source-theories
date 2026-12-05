@@ -1,0 +1,36 @@
+**Theorem 117.2 (triangular same-state linear correction).** At the first triangular spectrum, let $\sigma=\operatorname{Tr}_w\rho$ and $s=\lambda_{\min}(\sigma)$ for the same physical state. Then
+
+$$
+s\ge\frac1{92},\qquad
+E_w(\rho)\ge\frac{41}{368}+\frac{s-1/92}{256}.
+\tag{117.3}
+$$
+
+The positive linear correction and exact paired constant persist in a relative neighborhood, including the faithful example (116.2); no optimal slope or attainment at every prescribed marginal is asserted.
+
+Proof. In scaled cost units subtract one from each directed edge crossing $\{1,2\}\mid\{3,4\}$ and change the base multipliers by $\mu_3\mapsto\mu_3-1$, $\mu_4\mapsto\mu_4+1$. The paired cost remains $41$, and the new slack matrix is
+
+$$
+S'=\begin{pmatrix}
+133&235&417&474\\
+0&60&170&197\\
+0&0&16&7\\
+26&8&0&-15
+\end{pmatrix}.
+\tag{117.4}
+$$
+
+Here $g>23/2$, $D_0<7/8$, $(l,m,n,f)=(8,7,197,170)$, $\omega>1/4$ and $D_0/(l\omega)<7/16$. The absorption coefficient is below $16\cdot15\cdot7/16=105<170$. Theorem 115.1 therefore yields $64\sum k_{ij}W_{ij}\ge41+N$, with $N$ the crossing mass. For the actual spectral projection $Q$ onto two lowest joint eigenlines this mass equals $\|[Q,J_w]\|_{\rm HS}^2$.
+
+For completeness the spectral comparison also uses this same $Q$, which commutes with $\rho$. Let $s_*=\lambda_3+\lambda_4$ and $\mathcal D=\lambda_1-\lambda_4$. Ky Fan's rank-two principle and the marginal variational principle give $s\ge s_*$ and $s\le\operatorname{Tr}\rho R$. The positive compressions $Q^\perp RQ^\perp$ and $Q(I-R)Q$ each have trace $\ell$ from Lemma 117.1. Their spectral bounds give
+
+$$
+\begin{aligned}
+0\le s-s_*&\le\operatorname{Tr}\rho(R-Q)\\
+&=\operatorname{Tr}(\rho Q^\perp RQ^\perp)-\operatorname{Tr}(\rho Q(I-R)Q)\\
+&\le(\lambda_1-\lambda_4)\ell\le\mathcal D N.
+\end{aligned}\tag{117.5}
+$$
+
+At the first spectrum $s_*=1/92$, $\mathcal D=16/23$, and $1/(256T\mathcal D)=1/256$, proving (117.3). For nearby roots use $64$ times (116.4), shift the last two multipliers as above, and retain the subtraction of one on crossing costs. All strict margins persist, so $E_w\ge A/(4T)+(s-s_*)/(256T\mathcal D)$ there. The exact replay verifies this modified certificate also at fourth root $1/20$. This proof never replaces the actual cold marginal by an independent matrix. $\square$
+

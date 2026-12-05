@@ -1,0 +1,27 @@
+**Lemma 117.1 (explicit inherited projection comparison).** Let $Q$ be any rank-two projection on the physical warm/cold tensor product and $N=\|[Q,J_w]\|_{\rm HS}^2$. Write
+
+$$
+Q=\begin{pmatrix}F&C\\C^\ast&G\end{pmatrix},\quad
+Y=(F+G)/2,\quad t=\lambda_{\min}(Y).
+$$
+
+Let $P_c$ be any top eigenline projection of $Y$ and $R=I\otimes P_c$. Then the equal-rank leakage obeys
+
+$$
+\ell=\operatorname{Tr}(Q^\perp R)=\operatorname{Tr}(Q(I-R))=2t\le N.
+\tag{117.1}
+$$
+
+Proof. The projection identities give $0\le Y\le I$, $\operatorname{Tr}Y=1$, so $0\le t\le1/2$. Direct block multiplication of the commutator, followed by $Q^2=Q$, gives
+
+$$
+\begin{aligned}
+N&=2\|C\|_{\rm HS}^2+\|F-G\|_{\rm HS}^2,\\
+\|Q-I\otimes Y\|_{\rm HS}^2
+&=2\|C\|_{\rm HS}^2+\tfrac12\|F-G\|_{\rm HS}^2
+=2-2\operatorname{Tr}Y^2=4t(1-t)\le N.
+\end{aligned}\tag{117.2}
+$$
+
+Also $\operatorname{Tr}QR=\operatorname{Tr}(F+G)P_c=2(1-t)$. Both projections have rank two, hence $\|Q-R\|_{\rm HS}^2=4-2\operatorname{Tr}QR=4t$ and $\ell=2t$. Since $2t\le4t(1-t)$, (117.1) follows. The case $t=1/2$ permits any top eigenline. This is the full short projection argument already published as (111.3), also underlying equation (14) of the retained [paired-orbit proof](../../wu-phase-complete-orbit-20261205/directed-orbit/proof.txt). $\square$
+

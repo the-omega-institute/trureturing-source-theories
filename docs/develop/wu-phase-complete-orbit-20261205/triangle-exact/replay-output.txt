@@ -1,0 +1,3 @@
+PASS physical minimum 41/368 and original deficit floor 2693029/57408000.
+PASS same-marginal slope 1/256 and full-rank minimum 5063/46004.
+PASS uniform triangle exclusion, original deficit floor 7069/7488000.
