@@ -1,0 +1,13 @@
+## 364. A faithful path and exact directional statistical deficiencies
+
+Use (363.4), its fixed three-to-two grouping, and the single path
+
+$$
+r=1/m,\quad t=r^2,\quad\tau=r^{24},\quad\mu=r^{60},\quad
+P_\mu=(1-\mu)P_t+\mu I/2,\quad\rho_i=a_iP_\mu,
+\qquad m\ge2.
+\tag{364.1}
+$$
+
+The reference remains (363.1). All full states and actual marginals are faithful at every finite $m$. Define $K=\ell+2d>0$, $\alpha=d^2/K=0.02196277176013114\ldots$, and let $\Delta'$ be the actual compressed loss.
+

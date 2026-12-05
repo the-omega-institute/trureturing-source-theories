@@ -1,0 +1,63 @@
+**Theorem 363.1 (Sharp output-mass Bures amplification).** For $a\ne b$, let the flag channel have at least two positive output masses, discarding every zero-mass output row. Define
+
+$$
+A_g=\sum_iK_{g|i}a_i,\quad B_g=\sum_iK_{g|i}b_i,\quad
+C_g=\sum_iK_{g|i}\sqrt{a_ib_i},\quad
+d_g=\sqrt{A_gB_g}-C_g,\quad p_{\min}=\min_gB_g>0.
+$$
+
+Here $K_{g|i}\ge0$, $\sum_gK_{g|i}=1$; its CPTP Kraus operators are $\sqrt{K_{g|i}}|g\rangle\langle i|$. With superscript zero denoting the controlled $\tau\downarrow0$ return,
+
+$$
+\Xi=\lim_{t\to0}\frac{d_B(\rho,Y^0)^2}{t^2}=D_H^2,\quad
+\Xi_{\mathcal K}=\lim_{t\to0}\frac{d_B(\mathcal M\rho,Z^0)^2}{t^2}
+=\sum_g\left(D_H\sqrt{B_g}-\frac{d_g}{\sqrt{B_g}}\right)^2,
+\quad\frac{\Xi_{\mathcal K}}\Xi\le\frac{1-p_{\min}}{p_{\min}}.
+\tag{363.2}
+$$
+
+For each $p_{\min}=r\in(0,1/2]$, deterministic three-to-two grouping attains equality. These coefficients are limits of faithful finite states, for example using $\tau=t^{12}$ and replacing $P_t$ by $(1-t^{30})P_t+t^{30}I/2$ for fixed positive $a,b$.
+
+Proof. The limiting amplitude and return at flag $i$ are
+
+$$
+K_i^0=\begin{pmatrix}\sqrt{b_i}&tH_i\\0&\sqrt{a_i-t^2H_i^2}\end{pmatrix},\quad
+y_i^0=K_i^0p_t=(t\sqrt{b_i}+tsH_i,\ s\sqrt{a_i-t^2H_i^2})^T.
+$$
+
+Exactly $\sum_i(K_i^0)^*K_i^0=I$ and $\sum_i\|y_i^0\|^2=1$. All overlaps with $\sqrt{a_i}p_t$ are positive for small $t$, so
+
+$$
+d_B(\rho,Y^0)^2=\sum_i\|y_i^0-\sqrt{a_i}p_t\|^2.
+\tag{363.3}
+$$
+
+Its component differences are $t[D_H\sqrt{b_i}+(s-1)H_i]$ and $s\sqrt{a_i}[\sqrt{1-t^2H_i^2/a_i}-1]$, proving $\Xi=D_H^2$. The actual grouped effect is $\begin{psmallmatrix}B_g&tW_g\\tW_g&A_g\end{psmallmatrix}$ with $W_g=C_g-cB_g$. Applying the same amplitude computation gives (363.2). Weighted Cauchy–Schwarz gives $d_g\ge0$, and $S=\sum_gd_g\le D_H$, because $\sum_g\sqrt{A_gB_g}\le1$ and $\sum_gC_g=c$. Also $\sum_gd_g^2/B_g\le S^2/p_{\min}$. With $x=S/D_H\in[0,1]$,
+
+$$
+\Xi_{\mathcal K}/D_H^2\le1-2x+x^2/p_{\min}\le1/p_{\min}-1,
+$$
+
+the last step being convexity and $p_{\min}\le1/2$. Zero-mass rows are discarded before any division or minimum; since every $b_i>0$, such a row is identically zero and its deletion loses no mass.
+
+For sharpness group the last two coordinates of
+
+$$
+\begin{aligned}
+a&=(1-r,3r/4,r/4),\qquad b=(1-r,r/4,3r/4),\\
+f&=\sqrt3/2,\quad d=1-f,\quad\ell=\tfrac12\log3,\quad c=1-rd.
+\end{aligned}
+\tag{363.4}
+$$
+
+Then $A=B=(1-r,r)$, $d_0=0$, $d_1=rd=D_H$, $W_0=rd(1-r)=-W_1$, and
+
+$$
+G_r=D(a\|b)+1-c^2=r\ell+2rd-r^2d^2,\quad
+E_r=\sum_gW_g^2/B_g=rd^2(1-r),\quad
+\Xi=r^2d^2,\quad\Xi_{\mathcal K}=E_r.
+\tag{363.5}
+$$
+
+The ratio is $(1-r)/r$, hence unbounded with fixed output dimension two. The finite-parameter realization follows from the square-root and smoothing estimates proved next, which give Bures error $O(t^6+t^{15})=o(t)$ on the stated fixed-$a,b$ path. This is a sharp coefficient law for this cancellation family of classical flag channels, not a general finite-parameter bound for quantum encoders.
+

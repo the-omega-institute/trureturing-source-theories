@@ -1,0 +1,62 @@
+**Theorem 364.1 (Physical amplification and a nonvanishing agreement scale).** Along (364.1),
+
+$$
+\begin{aligned}
+\Delta&\sim t^2G_r\sim r^5K,&\Delta'&\sim t^2E_r,\\
+d_B(\rho,Y)^2&\sim t^2r^2d^2,&d_B(\mathcal M\rho,Z)^2&\sim t^2E_r,\\
+\frac{1-F(\mathcal M\rho,Z)}{1-F(\rho,Y)}&\sim\frac{1-r}{r}\to\infty,&
+\frac{1-F(\mathcal M Y,Z)}\Delta&\longrightarrow\alpha/2.
+\end{aligned}
+\tag{364.2}
+$$
+
+Both actual losses are positive eventually. For $N=\lfloor\lambda/\Delta\rfloor$, $\lambda>0$,
+
+$$
+F(\rho^{\otimes N},Y^{\otimes N})\to1,\qquad
+F((\mathcal M\rho)^{\otimes N},Z^{\otimes N})\to e^{-\alpha\lambda/2},\qquad
+F((\mathcal M Y)^{\otimes N},Z^{\otimes N})\to e^{-\alpha\lambda/2}.
+\tag{364.3}
+$$
+
+Proof. Divide the common input flag by $1-r$, each rare flag by $r$, and the grouped flags by $(1-r,r)$. The normalized $a,b$ coordinates are in $\{1,1/4,3/4\}$ and normalized $w$ stay in a compact set with a positive effect determinant floor for small $t$. For each such normalized block $S=\sqrt{Q_\tau}\begin{psmallmatrix}b&tw\\tw&a\end{psmallmatrix}\sqrt{Q_\tau}$, the identity
+
+$$
+\sqrt S=\frac{S+\sqrt{\det S}I}{\sqrt{\operatorname{Tr}S+2\sqrt{\det S}}}
+$$
+
+gives $\|\sqrt S Q_\tau^{-1/2}-K^0\|\le C\sqrt\tau$ uniformly. Its high and low eigenvalues are $(1-\tau)b+O(\tau)$ and $\tau(a-t^2w^2/b)(1+O(\tau))$, with projection rotation $O(\sqrt\tau)$. Logarithm calculus therefore has error $O(\sqrt\tau(1+|\log\tau|))$ after subtracting diagonal limiting logarithms. Scalar flag logarithms cancel exactly, as do the retained scalar logarithms by the exact marginal. Thus
+
+$$
+|\Delta_\tau(P_t)-\Delta_0(P_t)|\le C\sqrt\tau(1+|\log\tau|),\quad
+d_B(Y_\tau(P_t),Y^0(P_t))\le C\sqrt\tau,
+\tag{364.4}
+$$
+
+also for the grouped family. The Bures estimate follows by summing squared errors of normalized amplitudes with their flag masses.
+
+For the product source, even after smoothing, the retained entropy cancels exactly:
+$\Delta(P_\mu)=\sum_i a_i\log a_i-\sum_i a_i\operatorname{Tr}P_\mu\log\sigma_i+\operatorname{Tr}P_\mu\log Q_\tau$.
+Since $\lambda_{\min}(\sigma)\ge C^{-1}r\tau$, smoothing costs $O(\mu(1+|\log(r\tau)|))$ in loss. Source and return each change by full trace at most $2\mu$, hence by $O(\sqrt\mu)$ in Bures distance, also after recomputation.
+
+Before smoothing, direct logarithm collapse gives the exact formula
+
+$$
+\Delta_0=t^2D(a\|b)-(1-t^2)\sum_i a_i\log(1-t^2H_i^2/a_i).
+\tag{364.5}
+$$
+
+Now $\sum H_i^2=O(r)$, $\max H_i^2/a_i\le C$ and $\sum H_i^4/a_i=O(r)$, so
+$\Delta_0=t^2G_r+O(rt^4)$, $\Delta'_0=t^2E_r+O(rt^4)$.
+In (363.3) the first-component cross terms cancel by $\sum\sqrt{b_i}H_i=0$; their squared sum is $t^2[D_H^2+(s-1)^2(1-c^2)]$, while the second-component sum is $O(rt^4)$. For the grouped family $A=B$ its first component is $tsW_g/\sqrt{B_g}$. Consequently
+
+$$
+d_B(\rho,Y^0)^2=t^2r^2d^2+O(rt^4),\qquad
+d_B(\mathcal M\rho,Z^0)^2=t^2E_r+O(rt^4).
+\tag{364.6}
+$$
+
+On (364.1), the leading loss is order $r^5$, the remainder $rt^4=r^9$, the collapse error is $O(r^{12}|\log r|)$, and the smoothing loss error is $O(r^{60}|\log r|)$. The Bures perturbation $O(r^{12}+r^{30})$ is negligible against the original scale $tr=r^3$. This proves the first two lines of (364.2). Contractivity gives $d_B(\mathcal M\rho,\mathcal M Y)=O(tr)=o(t\sqrt r)$, so the triangle inequality identifies $d_B(\mathcal M Y,Z)\sim t\sqrt{E_r}$. Division by $\Delta$ proves the agreement limit; exact tensorization proves (364.3).
+
+In particular $N d_B(\mathcal M Y,Z)^2\to\alpha\lambda$, rather than zero. Thus the extra benchmark-agreement condition in Corollary 349.1 does not follow merely from exact marginals, fixed dimensions, faithful finite parameters and vanishing genuine loss. Its strict-excess extension is not decided by this example.
+

@@ -1,0 +1,82 @@
+**Proposition 362.1 (Strict signed critical-window correction).** For fixed $r>0$, $0<k<1$, put $p=re^2$ and $\tau=e^{20}$. All states and marginals are faithful with positive actual loss for sufficiently small $e>0$, and
+
+$$
+\frac{\|\rho-Y\|_1^2}{\Delta}
+=6-[6+4r(1-k^2)]e^2+O(e^4(1+|\log e|))<6.
+\tag{362.2}
+$$
+
+The remainder is uniform for $r$ in a positive compact interval and $k$ in a compact subinterval of $(0,1)$.
+
+Proof. With $f_j=a-k^2pe^2/b_j$ and $K_j=\begin{psmallmatrix}\sqrt{b_j}&c_j/\sqrt{b_j}\\0&\sqrt{f_j}\end{psmallmatrix}$, let $\Delta_0,N_0$ be the collapsed quantities from (360.6). We establish the uniform two-variable expansions
+
+$$
+\begin{aligned}
+\frac{\Delta_0}{k^2pe^2}
+&=6+20e^2-(4+2q)p+O(e^4+pe^2+p^2(1+|\log p|)),\\
+\frac{N_0^2}{k^2pe^2}
+&=36+84e^2-(24+36q)p+O(e^4+pe^2+p^2).
+\end{aligned}
+\tag{362.3}
+$$
+
+Let $\lambda$ be the small eigenvalue of $P$. Then $\lambda=qp-qk^2p^2+O(p^3)$. For $X_j$, its trace and determinant are $T_j=a-jqpe$, $H_j=qp(1-p)ab_j$, so its small eigenvalue obeys
+
+$$
+\lambda_j=H_j/T_j+H_j^2/T_j^3+O(p^3)
+=qpb_j-qk^2p^2b_j+O(p^3).
+$$
+
+After factoring out $p$, these are jointly analytic near $p=e=0$. Thus $\delta_j=\lambda_j-b_j\lambda=p^3R_j(p,e)$ with bounded first two $e$ derivatives. At $e=0$ it vanishes exactly, and flag symmetry gives $\delta_j=O(p^3|e|)$, $\sum_j\delta_j=O(p^3e^2)$. For $f(x)=x\log x$, expansion at $b_j\lambda$ now gives summed low-entropy error $O(p^3e^2(1+|\log p|))$: the common $\log\lambda$ multiplies the summed $\delta_j$, and $\log b_j-\log a=O(e)$. The quadratic error is $O(p^5e^2)$. The large eigenvalues are $a(1-\lambda)+je(\lambda-qp)-\delta_j$; smoothness near $a$ gives summed error $O(p^3e^2)$. Therefore the exact source entropy increment is
+
+$$
+\begin{aligned}
+S_{\rm src}(p,e)-S_{\rm src}(p,0)
+&=\lambda H(e)+O(p^3e^2(1+|\log p|)),\\
+H(e)&=\sum_jb_j\log(b_j/a)=2e^2+\tfrac43e^4+O(e^6),\\
+S_{\rm src}(p,e)-S_{\rm src}(p,0)
+&=2qpe^2+\tfrac43qpe^4-2qk^2p^2e^2
++O(pe^6+p^2e^4+p^3e^2(1+|\log p|)).
+\end{aligned}
+\tag{362.4}
+$$
+
+Here $S_{\rm src}=\operatorname{Tr}\rho\log\rho$. In particular the $p\log p$ cancellation has been retained. The remaining terms in
+$\Delta_0=S_{\rm src}-\operatorname{Tr}P\log P-\sum_j[p(a-jqe)\log b_j+a(1-p)\log f_j]$
+vanish jointly with the source increment at $e=0$, and their scalar expansions are
+
+$$
+\begin{aligned}
+-\sum_jp(a-jqe)\log(b_j/a)
+&=p[(2-4q)e^2+(4-16q/3)e^4+O(e^6)],\\
+-a(1-p)\sum_j\log(f_j/a)
+&=4k^2pe^2+16k^2pe^4-4k^2p^2e^2+O(pe^6+p^2e^4).
+\end{aligned}
+$$
+
+Adding proves the loss expansion in (362.3).
+
+For the actual residual $E_j=X_j-K_jPK_j^*$, the entries are exactly
+
+$$
+\begin{aligned}
+(E_j)_{00}&=p(a-jqe)-pb_j-2hc_j-(1-p)c_j^2/b_j,\\
+(E_j)_{11}&=(1-p)(a-f_j),\\
+(E_j)_{01}&=ah-\sqrt{f_j}(\sqrt{b_j}h+c_j(1-p)/\sqrt{b_j}).
+\end{aligned}
+\tag{362.5}
+$$
+
+For small positive $p,e$, each determinant is negative: after division by $k\sqrt p\,e$, its off-diagonal tends to $3j/2$ and its diagonal entries tend to zero. Thus $\|E_j\|_1=\sqrt{((E_j)_{00}-(E_j)_{11})^2+4(E_j)_{01}^2}$. The normalized squared total norm $N_0^2/(k^2pe^2)$ is analytic in $p,e$, even in $e$: the normalized off-diagonal is analytic, the normalized diagonal difference is $\sqrt p$ times an analytic function, and the outer roots have positive value at the origin. Its two axes determine the required coefficients. At $p=0$ it is $4T(e)^2/e^2$, where
+
+$$
+T(e)=\sqrt a\left(\frac{a+2e}{\sqrt{a+e}}-\frac{a-2e}{\sqrt{a-e}}\right)
+=3e+\tfrac72e^3+O(e^5).
+$$
+
+At $e=0$, differentiating (362.5) gives diagonal derivatives $jk^2p(1+2\sqrt{1-p}),0$ and off-diagonal derivative $jk\sqrt p[1-p+\sqrt{1-p}/2]$. The resulting normalized squared norm is
+$4(1+2\sqrt{1-p})^2(1-qp)=36-(24+36q)p+O(p^2)$.
+This proves the second expansion, including diagonal errors.
+
+Division in (362.3) gives $N_0^2/\Delta_0=6-6e^2-4qp+O(e^4+pe^2+p^2(1+|\log p|))$. At $p=re^2,\tau=e^{20}$, (360.6) changes the score through the loss by $O(e^6(1+|\log e|))$ and through the norm by $O(e^8)$, since $\Delta_0\sim6k^2re^4$, $N_0\sim6k\sqrt r\,e^2$. This proves (362.2), faithfulness, positivity and compact uniformity. For $k^2=1/2,r=1$ the correction is $-8e^2$. This does not optimize the other free parameters of Theorem 350.2 in this critical window.
+
