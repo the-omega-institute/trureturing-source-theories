@@ -1,0 +1,84 @@
+Two modes are sufficient and necessary for failure at the product time infimum
+
+Use product-time.txt and its normalized forward gauge. Take n=2,
+ε_12=−1, p=2, r=4, d_2=diag(3/7,4/7). Choose the first site's
+finite Gibbs bias so B=B_(β_1)(4)=224. Let t_0=(log 8)/2 and z=e^(−2t_0)=1/8.
+The factor in brackets in (2) for site 2 is zero on Z_2=+1
+and 1/4 on Z_2=−1. Thus the conditional coherence multiplier V
+for site 1 has M_2=E V²=1/224 and M_4=E V⁴=1/28672.
+The site-1 quadratic condition is equality at t_0. The site-2
+condition is strict since B_(β_2)(4)<10/3 and z=1/8, and the
+diagonal condition is strict since z²<1/3. Consequently t_prod=t_0.
+
+Write a,b for the first site's masses, c=sqrt(ab),
+h=(a/b)^(1/4), H=diag(b,−a), σ=E_01+E_10. Consider the actual
+normalized product path X(δ)=(I+δ σ+δ² H) tensor I. For |δ|≤1
+it is faithful. Indeed h+1/h=223 implies h<1/2, hence
+a=h⁴/(1+h⁴)<1/16. Both diagonal entries are positive and
+the determinant of the first factor is 1−2aδ²−abδ⁴>0.
+
+More generally use I+δ σ+xH at the first site. The exact squared
+input 2 norm is 1+c²x²+2cδ². The exact fourth power of the output
+4 norm at t_0 is
+  a(1+bzx)^4+b(1−azx)^4
+  +4c M_2 δ² [h(1+bzx)^2+(1+bzx)(1−azx)+h^(−1)(1−azx)^2]
+  +2c M_4 δ⁴.
+This is the Gibbs average of the actual sandwiched 2×2 blocks,
+by the fourth trace identity in product-time.txt. The diagonal
+observable H carries the factor z, and the coherence carries V.
+
+In the difference of these fourth powers the standalone δ² term
+vanishes. After substituting x=δ², the coefficient of δ⁴ is
+  2c²(3z²−1) + 4c M_2 z(2bh+b−a−2a/h) + 2c M_4−4c².
+Because h<1/2, a<1/16 and a/h<1/8, the middle bracket is >1/2.
+The coefficient is therefore > c/896−6c². The only possible
+higher powers of δ are δ⁶ and δ⁸. The coefficient of δ⁶ is
+  4ab(b−a)z³ + 4c M_2 z²(h b²−ab+a²/h)−4c³  ≥−4c³.
+The inequality follows from u²−uv+v²≥0 with u=sqrt(h)b
+and v=a/sqrt(h). The coefficient of δ⁸ is ≥−c⁴, because the
+output diagonal fourth term is nonnegative.
+
+Since c=1/[(B−1)²−2]=1/49727, one has 4c³+c⁴<c²
+and 1/896>7c. For every 0<|δ|≤1 the full difference is
+strictly greater than (c/896−7c²)δ⁴>0. Thus the actual product
+semigroup fails local contraction at its infimum even in two modes.
+
+In one mode the product manifold is the whole positive cone and
+t_prod=T_full. The inherited Theorem 16.1 in Theory's
+WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING supplies
+local contraction at that threshold, for every pair of real
+exponents 1<p<r<∞ and every finite bias. Hence two modes are
+minimal for endpoint failure. The path has a pure coherence
+tangent, but a nonzero second-order diagonal correction. A
+strictly pure coherence ray in two modes still obeys the
+at-most-one-spectator criterion in product-time.txt §5.
+
+The endpoint failure persists for every fixed finite spectator tuple
+when the active site is sufficiently cold
+
+Let there be any number of modes, with fixed signs and all biases fixed
+except β_i, and suppose i has at least one later negative neighbor.
+Keep p=2, r=4 and let B=B_(β_i)(4) tend to infinity. At the unique
+coherence crossing for i, write z=e^(−2t) and M_2=z Π_j[m_j²+(1−m_j²)z²]
+over its later negative neighbors. Since M_2=1/B, z tends to zero.
+All other scalar crossing times stay bounded. For other sites j with
+fixed β_j, their times are bounded above by their no-spectator time,
+because every factor in their T_j is at most one, even if i appears
+in that product. Thus t_prod equals the crossing for i for large B.
+
+Use the same product path I+δσ+δ² diag(b,−a) at i. Its δ⁴ coefficient
+is the displayed three-term coefficient from the two-mode example with
+the actual spectator moments and x=δ². Here c B²→1, g=2bh+b−a−2a/h→1.
+The diagonal and input fourth contributions, multiplied by B⁴,
+tend to −2 and −4. The other fourth contribution satisfies
+2c M_4 B⁴≥2c M_2² B⁴=2c B²→2 by Jensen. The mixed contribution equals
+4(c B²)g Bz. Now
+  Bz = 1 / Π_j[m_j²+(1−m_j²)z²].
+If one or more spectators are unbiased, Bz tends to +∞. Otherwise
+it tends to 1/Π_j m_j²>1 by faithfulness and the nonempty index set.
+In both cases the lower limit of the scaled coefficient is strictly
+positive. For every sufficiently large but finite β_i the δ² term
+vanishes and the δ⁴ coefficient is positive. Hence the actual
+normalized faithful product path violates at t_prod for all
+sufficiently small nonzero δ. This applies to arbitrary finite
+biases of the other sites, including zero or tied biases.

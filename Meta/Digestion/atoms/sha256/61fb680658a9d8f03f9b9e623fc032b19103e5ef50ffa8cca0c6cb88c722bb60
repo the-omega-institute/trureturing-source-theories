@@ -1,0 +1,56 @@
+**Theorem 93.1 (finite-time curve recovers the product energy–entropy rate).** For $p>1$ put
+
+$$
+\begin{aligned}
+A_p(\beta)&=\frac{p^2\sinh(\beta/(2p))\sinh((1-1/p)\beta/2)}
+{(p-1)\beta\sinh(\beta/2)},&A_p(0)&=\tfrac12,\\
+C_p&=\min\left\{1,\ \min_i A_p(\beta_i)
+\left[1+2\sum_{j\in N_i^+}(1-m_j^2)\right]\right\}.
+\end{aligned} \tag{93.1}
+$$
+
+For the fixed physical data,
+
+$$
+\lim_{r\downarrow p}\frac{t_{\rm prod}(p,r)}{r-p}
+=\frac1{4(p-1)C_p}.
+\tag{93.2}
+$$
+
+The coefficient $C_p$ is precisely the infimum of the limiting ratio of the actual energy $\sum_jE_j(R)$ in (81.2), at exponent $s=p$, to $D_{\rm rel}(R\Vert D)$ over smooth normalized singleton product-density paths through $D$ with nonzero first direction, as in Theorem 86.1. All ties, including $\beta_i=0$ and ties between root slopes, are included.
+
+Proof. Direct differentiation, using the sum of the two hyperbolic cotangents, gives
+
+$$
+\partial_p\log B_\beta(p)=\frac1{2(p-1)A_p(\beta)},\qquad
+-\partial_t\log T_i(0)=2+4\sum_{j\in N_i^+}(1-m_j^2).
+\tag{93.3}
+$$
+
+The first formula extends to $\beta=0$, where both sides equal $1/(p-1)$. Every root of (89.3) tends to zero as $r\downarrow p$. Its defining function is smooth near $(t,r)=(0,p)$ with nonzero time derivative. Implicit differentiation gives the diagonal root slope $1/[4(p-1)]$ and the site-$i$ slope
+
+$$
+\frac1{4(p-1)A_p(\beta_i)
+\left[1+2\sum_{j\in N_i^+}(1-m_j^2)\right]}.
+\tag{93.4}
+$$
+
+The maximum of finitely many roots, each zero at $r=p$, has right slope equal to the maximum of their right slopes, even when they tie. This proves (93.2).
+
+To identify the energy constant without a normalization change, set $p'=p/(p-1)$ and $\theta=1/p$. With the divided differences of (86.1),
+
+$$
+\begin{aligned}
+\frac{M_\theta(a_i,b_i)}{\mathcal L(a_i,b_i)}
+&=\frac{2A_p(\beta_i)}{pp'},\\
+2c_jb_j&=pp'a_jb_j,\qquad 1-m_j^2=4a_jb_j,\\
+A_p(\beta_i)+\frac{4M_\theta(a_i,b_i)}{\mathcal L(a_i,b_i)}
+\sum_{j\in N_i^+}2c_jb_j
+&=A_p(\beta_i)\left[1+2\sum_{j\in N_i^+}(1-m_j^2)\right].
+\end{aligned} \tag{93.5}
+$$
+
+Here $c_j=pp'a_j/2$ is exactly the energy coefficient of (81.1). At $a_i=b_i$, $M_\theta(a_i,a_i)=\theta(1-\theta)/a_i$ and $\mathcal L(a_i,a_i)=1/a_i$, so the first identity remains valid. Taking the minimum with the diagonal ratio one in (86.2) gives $C_p$. The map $X_i\mapsto(d_i^{1/(2p)}X_id_i^{1/(2p)})^p$, followed by mass normalization, is smooth and invertible near $I\mapsto d_i$ and preserves product form. Thus the density and observable product tangents refer to the same local class. $\square$
+
+This is a slope identity between two independently computed local quantities. The proof does not integrate a product-only energy inequality along $P_tX$: the physical evolution can leave the product class. Backward-gauge versions again replace later negative neighbors by earlier ones.
+

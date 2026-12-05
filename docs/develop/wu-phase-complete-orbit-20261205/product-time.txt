@@ -1,0 +1,254 @@
+The exact local contraction-time infimum for positive product observables
+
+Use Wu's actual signed-spin generator in the forward-parity occupation
+gauge of proof.txt. Let β_i≥0 be finite, d_i=diag(a_i,b_i),
+a_i=1/(1+exp β_i), b_i=1−a_i, and D=⊗_i d_i. In particular
+Tr d_i=1 and β_i=|log(a_i/b_i)|. For 1<p<r<∞ and t≥0 write
+P_t=exp(−t L). Product
+observables in this gauge are positive X=⊗_i X_i, X_i in M_2.
+Use the source sandwiched norm ||X||_(p,D)=||D^(1/(2p)) X D^(1/(2p))||_p.
+The claim concerns an actual neighborhood of the scalar identity in
+the product domain. Normalization Tr(DX)=1 is allowed by homogeneity.
+
+Put
+  B_β(u)=sinh((1−1/u)β/2)/sinh(β/(2u)),  B_0(u)=u−1,
+  m_j=a_j−b_j,
+  T_i(t)=e^(−2t) ∏_(j>i, ε_ij=−1) [m_j²+(1−m_j²)e^(−4t)].
+Let t_prod be the largest of the unique scalar times at which each of
+these inequalities first holds:
+  e^(−4t) ≤ (p−1)/(r−1),
+  T_i(t) ≤ B_(β_i)(p)/B_(β_i)(r) for every i.              (1)
+The left sides decrease strictly from 1 to 0, and every right side
+is in (0,1). Thus t_prod>0 is well defined.
+
+For every fixed t>t_prod there is a neighborhood of I in the physical
+positive product class on which
+  ||P_t X||_(r,D) ≤ ||X||_(p,D),
+with strictness away from scalars. For every fixed 0≤t<t_prod there
+are faithful positive product inputs arbitrarily close to I which
+strictly violate it. Thus t_prod is the exact local time infimum.
+At t=t_prod the quadratic conditions are necessary, and the statement
+does not infer a nonlinear endpoint theorem from a semidefinite Hessian.
+When t_prod equals the full signed-spin threshold in the existing
+Theory Theorem 16.1, that theorem supplies the local endpoint.
+
+1. Exact propagation of every tangent on the product manifold
+
+Product factors may be normalized by Tr(d_i X_i)=1. On the normalized
+class each factor is recovered by the positive weighted partial
+expectation of X over its complementary tensor factors. That map is
+unital and contractive in operator norm on Hermitian inputs. Hence
+X→I implies every normalized X_i→I. The real tangent to the product
+class at I consists of sums of centered local changes
+  H=sum_i (A_i+Z_i^off),
+where A_i is diagonal centered under d_i and Z_i^off is a Hermitian
+off-diagonal matrix supported on i with coefficient z_i in entry 01.
+Kronecker identities on other sites are implicit.
+
+Every A_i is a scalar multiple of the centered occupation, hence
+P_t A_i=e^(−2t)A_i. The dressed off-diagonal observable
+  K_i=Z_i^off ∏_(j>i, ε_ij=−1) Z_j
+is a linear combination of the two transported degree-one words at
+site i, with the scalar source phase accounted for in proof.txt.
+The transported words have strings over later negative neighbors.
+The jump J_k=e_k ∏_(l<k, ε_kl=−1) Z_l and its adjoint have strings
+over earlier negative neighbors.
+
+For a subset S of the later negative neighbors of i, put
+  O_S=K_i ∏_(j∈S)(Z_j−m_j I).
+Compute each summand L_k=2a_k K_(J_k)+2b_k K_(J_k^*) of the source
+generator. For k≠i, both J_k and J_k^* commute with K_i. If k<i
+the supports are disjoint. If k>i and ε_ik=−1, the local
+off-diagonal letter at i anticommutes with the Z_i in J_k, and
+the Z_k in K_i anticommutes with the local letter of J_k. The two
+signs cancel. If k>i and ε_ik=+1, the overlaps are diagonal.
+Both jumps also commute with Z_j for every j≠k. In a dissipator,
+each factor commuting with the jump and its adjoint can be pulled
+outside on its original side. At k=i the spectator factors commute
+with both jumps and the own-site action sends K_i to K_i. The
+parities in this calculation square to I. At k∈S use
+Z_k−m_k I=2(Q_k−a_k I) and L_k(Q_k−a_k I)=2(Q_k−a_k I).
+At all other sites the entire O_S commutes with
+both jumps, so that summand vanishes. Thus L O_S=(1+2|S|)O_S.
+Expanding Z_j=m_j I+(Z_j−m_j I) now gives
+  P_t Z_i^off
+    =e^(−t) Z_i^off ∏_(j>i, ε_ij=−1)
+          [e^(−2t) I+(1−e^(−2t)) m_j Z_j].                 (2)
+Indeed multiply K_i by the expansion of the spectator product which
+removes its parity string at time zero, damp its centered factors, then
+multiply the Z_j in K_i back into each spectator. The squared
+Gibbs average of one bracket in (2) is
+  m_j²+(1−m_j²)e^(−4t),
+by Tr(d_j Z_j)=m_j and Z_j²=I.
+
+2. The exact quadratic comparison, with all spectator weights
+
+For u>1 the first derivative of log||I+H||_(u,D) at H=0 is
+Tr(DH). On centered H the second-order coefficient of an
+increment εH is the following quadratic form Q_u:
+- On diagonal A it is (u−1) Tr(D A²)/2.
+- On an entry pair joining two different eigenlines with Gibbs
+  masses a and b, it is
+       (ab)^(1/u) [(a^(1−1/u)−b^(1−1/u))/(a^(1/u)−b^(1/u))] |z|².
+  At repeated masses use the continuous divided difference.
+
+For verification let W=D^(1/u). The weighted linear increment is
+D^(1/(2u)) H D^(1/(2u)). The second derivative of Tr W^u along that
+increment is u times the Fréchet derivative of W^(u−1) paired with
+the increment. In a diagonal basis this gives the displayed divided
+differences. The additional log second derivative coming from the
+first trace derivative vanishes on centered tangent vectors. The
+matrix powers are smooth in a neighborhood since D>0 and u is fixed.
+The coefficient for a local unweighted coherence at site i and
+diagonal spectator multiplier M is consequently
+  sqrt(a_i b_i) B_(β_i)(u) |z_i|² Tr(D_(-i) M²).
+Indeed at a fixed spectator eigenline the two endpoint masses
+share its Gibbs scalar and the coefficient is homogeneous of
+degree one in those masses. Summing gives the displayed formula.
+
+Off-diagonal entries changing different sites have disjoint
+matrix support and hence no mutual Hessian terms. They also have
+no Hessian cross terms with diagonal changes. The centered diagonal
+changes at distinct sites are orthogonal under the product Gibbs
+expectation. Equation (2) preserves these disjoint-support facts.
+It follows that
+  Q_p(H)−Q_r(P_t H)
+   = Σ_i [(p−1)−(r−1)e^(−4t)] Tr(d_i A_i²)/2
+     + Σ_i sqrt(a_i b_i) |z_i|²
+          [B_(β_i)(p)−B_(β_i)(r) T_i(t)].                 (3)
+The difference between log input and output norms has zero gradient
+at I even on the full space, by stationarity of D. Thus changes in
+second derivatives of the product parametrization do not affect
+(3). If t>t_prod, its restriction to the product tangent is positive
+definite. Taylor's theorem in the finite-dimensional normalized product
+coordinates gives local strict norm contraction. If t<t_prod, one
+coefficient is negative and the corresponding one-site perturbation
+I+εA_i or I+ε Z_i^off is actual, positive and product for small ε.
+Its negative leading term gives a strict violation, proving sharpness.
+
+3. Comparison with the original unrestricted local time
+
+Let β_max=max_i β_i. The original local time from the repository's
+Theorem 16.1, matching Wu's conjectured global time at these exponents,
+is T_full=(1/2)log(B_(β_max)(r)/B_(β_max)(p)). The ratio
+B_β(r)/B_β(p) increases with β and is strictly increasing for β>0.
+For example, the derivative in β of log B_β(u) increases strictly
+with u because x coth(xβ/2) is strictly increasing in x>0. At β=0
+the ratio is (r−1)/(p−1). Thus the diagonal time in (1), equal to
+(1/4)log((r−1)/(p−1)), is strictly below T_full. A nonmaximal-bias
+site also has its time below T_full. Each coldest site at finite
+T_full>0 realizes equality in its (1) exactly if it has no later
+negative neighbor. With any such neighbor, its product suppression
+factor in (1) is strictly less than one because that neighbor's
+Gibbs state is faithful. This proves
+  t_prod=T_full if at least one coldest site has no later negative
+  neighbor, and t_prod<T_full otherwise.
+The genuine dressed K_i of any coldest site attains the full
+Hessian threshold by its degree-one decay and spectator parity
+of squared Gibbs average one. Thus at fixed ordering and any t
+strictly between the two thresholds, actual positive product
+observables contract near I while arbitrarily small positive
+observables along a parity-dressed direction violate. For two
+negative-sign modes with β_1>β_2, this strict separation occurs
+in the forward gauge. In the backward gauge replace “later”
+by “earlier” throughout, since the opposite incidence appears
+in the actual transported Wick-letter convention. This dependence
+reflects the definition of product observable in the chosen gauge.
+
+4. The product threshold endpoint can fail on an exact three-mode input
+
+Here is a positive invertible example with p=2, r=4 and the preceding
+actual forward gauge. Set the signs ε_12=ε_13=−1 and ε_23=+1.
+Choose the two spectators' Gibbs states d_2=d_3=diag(3/7,4/7)
+and let the first site's bias β_1 be the unique positive solution of
+  B_(β_1)(4)=1+2 cosh(β_1/4)=6272.
+Put z=1/8=exp(−2 t_0), so the spectator means are both −1/7.
+Each bracket in (2) has values 0 on Z=+1 and 2z=1/4 on Z=−1.
+For site 1 the conditional off-diagonal multiplier V at time t_0
+equals sqrt(z)(2z)^2 when both spectator occupations are 1 and
+zero on all other configurations. Thus
+  E V² = z (2z)^4 (4/7)^2 = 1/6272,
+  E V⁴ = (49/16)/6272²,
+with E the actual product Gibbs average on the spectators.
+The first coherence inequality in (1) is equality at t_0 because
+B_(β_1)(2)=1. The two spectator inequalities in (1) are strict:
+B_(β_j)(4)=1+(4/3)^(1/4)+(4/3)^(-1/4)<10/3<8, with no outward
+negative edges. The diagonal inequality is strict since
+exp(−4 t_0)=1/64<1/3. Therefore t_prod=t_0 for this actual model.
+
+For a real 0<|δ|<1 choose X=(I+δ σ_1) tensor I tensor I,
+a positive invertible normalized product input. Let a,b be the
+first site's Gibbs masses. The exact squared 2 norm is
+  ||X||_(2,D)^2=1+2 sqrt(ab) δ².
+On every spectator occupation at output time t_0 the local
+unweighted block is I+δ V σ_1. Its sandwiched 4 norm to the
+fourth power, before taking the spectator average, equals
+  1+4 sqrt(ab) B_(β_1)(4) δ² V²+2 sqrt(ab) δ⁴ V⁴.
+Indeed for a two-by-two Hermitian matrix with diagonal x,y and real
+off-diagonal h,
+  Tr M^4=x^4+y^4+4(x²+y²+xy)h²+2h⁴.
+Here x=a^(1/4), y=b^(1/4), h=δ V (ab)^(1/8), so the identity
+follows using B_(β_1)(4)=1+x/y+y/x. The full sandwiched trace is
+exactly the spectator Gibbs average of these local terms.
+
+The quadratic coefficients of ||P_(t_0) X||_(4,D)^4 and
+||X||_(2,D)^4 agree. At quartic order the former is strictly
+larger precisely when E V⁴>2 sqrt(ab). Write B=6272. Since
+B−1=e^(β_1/4)+e^(−β_1/4), one has
+  2 sqrt(ab)=2/[(B−1)²−2].
+Consequently the desired strict inequality is the integer comparison
+  49[(B−1)²−2] > 32 B²,
+equivalently 17 B²−98 B−49>0, true at B=6272. The exact fourth
+polynomials have no later terms. This proves strict failure at the
+product infimum time for every such δ, including arbitrarily small
+positive inputs in this example. The unrestricted local threshold
+in section 3 remains strictly larger. In particular the distinction
+between a sharp infimum and threshold attainment cannot be removed
+from the general product theorem.
+
+5. Exact single-site coherence criterion at exponents 2 and 4
+
+For any site i and any t≥0, let V_i be the real conditional multiplier
+in (2), including its e^(−t) factor. Write M_2=E V_i², M_4=E V_i⁴,
+B=B_(β_i)(4), c=sqrt(a_i b_i). The same exact two-by-two polynomial
+comparison, for X=I+δ σ_i with σ_i a normalized Hermitian off-diagonal
+Pauli direction and 0<|δ|≤1, gives contraction exactly when
+  2(B M_2−1) + (M_4−2c) δ² ≤ 0.                           (5)
+In particular the entire positive ray segment contracts exactly when
+  2(B M_2−1) + max{M_4−2c,0} ≤ 0.
+The coefficient M_4 is computable at any time as a product of the
+fourth moments of the independent brackets in (2), times e^(−4t).
+
+If i has at most one later negative neighbor, then M_4≤2M_2².
+For a single neighbor the larger squared bracket value is on the
+more probable Gibbs sign of Z (either sign can be used in a tie):
+the two squared values differ by 4e^(−2t)(1−e^(−2t))m_j. If the
+larger value x has probability p≥1/2, then E[Y²]≤x E[Y] and
+E[Y]≥p x for the squared bracket Y. The factor e^(−2t) in V_i²
+cancels from the moment ratio. With zero neighbors the ratio is one.
+Also 2c=2/[(B−1)²−2]>2/B² for all B≥3. Thus whenever the site's
+quadratic condition B M_2≤1 holds, (5) is strictly negative on
+every nonzero point of the ray segment. Section 4 uses two later
+negative neighbors, the smallest possible number for this type of
+endpoint violation on a single-site pure coherence ray at (2,4).
+
+6. Recovering the product energy–entropy constant from the time curve
+
+Let A_p(β)=p² sinh(β/(2p)) sinh((1−1/p)β/2)/
+                 [(p−1)β sinh(β/2)], with A_p(0)=1/2.
+For p fixed and r decreasing to p, each scalar root in (1) tends
+to zero. Differentiation gives
+  ∂_p log B_β(p)=1/[2(p−1) A_p(β)],
+  −∂_t log T_i(0)=2+4 Σ_(j>i, ε_ij=−1) (1−m_j²).
+The first identity follows by adding the two coth terms and extends
+to β=0. Each coherence root in (1) therefore has right derivative
+1/[4(p−1) A_p(β_i)(1+2 Σ_(j>i, ε_ij=−1)(1−m_j²))] with respect
+to r at r=p. The diagonal root has derivative 1/[4(p−1)].
+Taking the maximum of finitely many roots yields
+  lim_(r↓p) t_prod(p,r)/(r−p) = 1/[4(p−1) C_p],
+  C_p=min{1,min_i A_p(β_i)[1+2 Σ_(j>i, ε_ij=−1)(1−m_j²)]}.
+This is the same sharp product Gibbs energy–entropy constant as
+product-parity.txt (3), since 1−m_j²=4a_jb_j and
+M_(1/p)(a_i,b_i)/ℒ(a_i,b_i)=2 A_p(β_i)/(pp'). The identity recovers
+the infinitesimal variational constant from the finite-time curve
+for each sign pattern and temperature tuple.

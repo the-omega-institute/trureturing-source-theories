@@ -1,0 +1,51 @@
+**Theorem 92.1 (exact faithful product endpoint counterexample).** In the forward gauge let $p=2$, $r=4$, $\varepsilon_{12}=\varepsilon_{13}=-1$, and $\varepsilon_{23}=+1$. Set
+
+$$
+\begin{gathered}
+d_2=d_3=\operatorname{diag}(3/7,4/7),\qquad B=6272,\\
+q=\frac{B-1+\sqrt{(B-1)^2-4}}2,\qquad
+\beta_1=4\log q,\qquad d_1=\frac{\operatorname{diag}(1,q^4)}{1+q^4},\\
+t_0=\tfrac12\log8.
+\end{gathered} \tag{92.1}
+$$
+
+Then $t_{\rm prod}=t_0$, yet every $X=(I+\delta\sigma_1)\otimes I\otimes I$ with $0<|\delta|<1$ strictly violates contraction at $t_0$. These are faithful normalized positive product inputs arbitrarily close to $I$. The example has the smallest number of sites possible for the ray obstruction of Proposition 91.2.
+
+Proof. Here $B_{\beta_1}(2)=1$ and $B_{\beta_1}(4)=1+q+q^{-1}=B$. Both spectator means equal $-1/7$. At $z=e^{-2t_0}=1/8$, each spectator bracket $z+(1-z)m_jZ_j$ is zero on $Z_j=+1$ and $1/4$ on $Z_j=-1$. Consequently $V_1$ is zero except on the joint configuration $(-1,-1)$, of Gibbs probability $16/49$, where it equals $\sqrt{1/8}(1/4)^2$. Thus
+
+$$
+M_2=\frac1{6272},\qquad
+M_4=\frac{49}{16\cdot6272^2}=\frac1{12845056}.
+\tag{92.2}
+$$
+
+The first coherence condition is equality. Sites two and three have no later negative neighbors and have $T_j(t_0)=1/8$. Their $B_{\log(4/3)}(4)=1+(4/3)^{1/4}+(4/3)^{-1/4}<10/3<8$, so their coherence conditions are strict. The diagonal condition is strict since $e^{-4t_0}=1/64<1/3$. Uniqueness of the roots in (89.3) proves $t_{\rm prod}=t_0$.
+
+Writing $c=\sqrt{a_1b_1}$ gives the exact rational value
+
+$$
+2c=\frac2{(B-1)^2-2}=\frac2{39325439}.
+$$
+
+The two exact endpoint polynomials are therefore
+
+$$
+\begin{aligned}
+\|X\|_{2,D}^4&=1+4c\delta^2+4c^2\delta^4,\\
+\|P_{t_0}X\|_{4,D}^4&=1+4c\delta^2+\frac{2c}{12845056}\delta^4.
+\end{aligned} \tag{92.3}
+$$
+
+Their quartic difference is positive because
+
+$$
+\begin{aligned}
+M_4>2c
+&\iff49\bigl[(B-1)^2-2\bigr]>32B^2\\
+&\iff17B^2-98B-49>0,\\
+17\cdot6272^2-98\cdot6272-49&=668131023>0.
+\end{aligned} \tag{92.4}
+$$
+
+There are no omitted higher-order terms. Positivity of $I+\delta\sigma_1$ is strict for $|\delta|<1$, and its Gibbs mean is one. Proposition 91.2 excludes such a witness with fewer than two negative neighbors. Here $T_{\rm full}=\frac12\log6272>t_0$, so the inherited unrestricted local endpoint theorem is unaffected. This example proves failure for the stated model, rather than for every model with separated thresholds. $\square$
+

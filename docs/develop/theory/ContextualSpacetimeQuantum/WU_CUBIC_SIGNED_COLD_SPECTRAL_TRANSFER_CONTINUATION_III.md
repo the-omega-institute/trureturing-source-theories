@@ -677,3 +677,617 @@ This contribution is under the repository's [Apache-2.0 license](../../../../LIC
 For a supplied density these results compute the exact minimum on its declared one-site orbit and characterize whether that orbit has a specified deficit floor. They do not prove that every remaining orbit has nonnegative deficit. Wu's all-density finite signed-spin inequality (3.54) and time-contraction conjecture (3.53) remain open. The block class is a product class in a fixed gauge; neither its convex hull nor arbitrary entangled inputs are covered by the product argument. The sharp product tangent constant is local at Gibbs, rather than a global constant for all product densities. Existing outstanding atoms remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 88. Physical source eigenwords and exact product-tangent propagation
+
+This addition follows §§80–87 and Theory revision `2e7b80a69c02fda6ab6e1e69238b9a70686ef997`. It proves the exact infimum of contraction times near the scalar identity for positive tensor products in a fixed occupation gauge, gives exact endpoint obstructions, extends the time formula to arbitrary physical block products, and identifies the slope with the Gibbs constant of Theorem 86.1. Existing manuscript statements retain their scope and numbering. Throughout, Wu means *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, arXiv:2610.33686v1, especially (3.20)–(3.27), (3.53)–(3.55) and Conjecture 3.14.
+
+**Definition 88.1 (normalized product-observable problem).** Fix $n\ge1$, symmetric signs $\varepsilon_{ij}\in\{-1,1\}$ for $i\ne j$, and finite $\beta_i\ge0$. Put
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,&Z&=\operatorname{diag}(1,-1),&Q_i&=(I+Z_i)/2,\\
+a_i&=(1+e^{\beta_i})^{-1},&b_i&=1-a_i,&d_i&=\operatorname{diag}(a_i,b_i),\\
+D&=\bigotimes_i d_i,&m_i&=a_i-b_i,&N_i^+&=\{j>i:\varepsilon_{ij}=-1\},\\
+J_k&=e_k\prod_{\ell<k,\ \varepsilon_{k\ell}=-1}Z_\ell,
+&K_C(X)&=\tfrac12(C^\ast CX+XC^\ast C)-C^\ast XC,\\
+L_k&=2a_kK_{J_k}+2b_kK_{J_k^\ast},&L&=\sum_kL_k,&P_t&=e^{-tL}.
+\end{aligned} \tag{88.1}
+$$
+
+These are the actual forward-gauge jumps of §80. In particular $\operatorname{Tr}D=1$ and $\beta_i=|\log(a_i/b_i)|$. For $u>1$ use ordinary trace and the source norm
+
+$$
+\|X\|_{u,D}=\left(\operatorname{Tr}\left|D^{1/(2u)}XD^{1/(2u)}\right|^u\right)^{1/u}.
+\tag{88.2}
+$$
+
+The product domain consists of $X=\bigotimes_iX_i$ with every $X_i>0$ in this gauge. Homogeneity permits $\operatorname{Tr}(DX)=1$ and then $\operatorname{Tr}(d_iX_i)=1$ at every site by rescaling the factors. The output $P_tX$ is evaluated in the full matrix algebra.
+
+**Lemma 88.2 (source identity, each physical jump, and propagated coherence).** For a local Hermitian coherence $C_i(z)=z e_i+\overline z e_i^\ast$ define
+
+$$
+U_i=\prod_{j\in N_i^+}Z_j,\qquad K_i=C_i(z)U_i,
+\qquad O_S=K_i\prod_{j\in S}(Z_j-m_jI)\quad(S\subseteq N_i^+).
+$$
+
+Then, for every physical jump summand separately,
+
+$$
+L_kO_S=\bigl(\mathbf1_{\{k=i\}}+2\mathbf1_{\{k\in S\}}\bigr)O_S,
+\qquad P_tO_S=e^{-(1+2|S|)t}O_S.
+\tag{88.3}
+$$
+
+Consequently
+
+$$
+\begin{aligned}
+P_tC_i(z)&=e^{-t}C_i(z)\prod_{j\in N_i^+}
+\left[e^{-2t}I+(1-e^{-2t})m_jZ_j\right],\\
+T_i(t)&=e^{-2t}\prod_{j\in N_i^+}
+\left[m_j^2+(1-m_j^2)e^{-4t}\right].
+\end{aligned} \tag{88.4}
+$$
+
+Here $T_i(t)$ is the Gibbs second moment of the full real conditional multiplier in the first line, including $e^{-t}$. A centered local diagonal observable has decay $e^{-2t}$.
+
+Proof. First identify the generator and the degree-one word with the source. Set $\mu_i=e^{\beta_i/4}$, $r_i=\#\{k<i:\varepsilon_{ik}=-1\}$ and $\widehat\gamma_i=\gamma_i/\sqrt{\mu_i^2+\mu_i^{-2}}$. The recursive identification in Wu (3.22), with increasing tensor order, gives
+
+$$
+\widehat\gamma_i=(-1)^{r_i}e_i^\ast
+\prod_{k<i,\ \varepsilon_{ik}=-1}Z_k.
+\tag{88.5}
+$$
+
+Indeed $\widehat\gamma_k^\ast\widehat\gamma_k=Q_k$, so the source recursion factor is $I-2Q_k=-Z_k$. The one-site negative derivative of (3.26) is $2a_kK_e+2b_kK_{e^\ast}$, with eigenvalues $0,1,1,2$ on $I,e,e^\ast,Q-a_kI$. To see the many-site jump orientation, write the controlled unitary in (3.24) as $I\otimes Q_n+u_n\otimes(I-Q_n)$ after moving its last site to the end. For an earlier backward-string jump $A_j^{(n-1)}=e_j\prod_{j<k<n,\ \varepsilon_{jk}=-1}Z_k$, the identity $u_nA_j^{(n-1)}u_n=\varepsilon_{jn}A_j^{(n-1)}$ makes its conjugate
+
+$$
+A_j^{(n-1)}\otimes\bigl(Q_n+\varepsilon_{jn}(I-Q_n)\bigr).
+$$
+
+Differentiating the source product $S_tT_t$ in (3.27) therefore adds $Z_n$ to exactly the earlier negative-neighbor jumps and adds the last jump $e_n$. This is $L_A$ of (80.2). The diagonal unitary
+
+$$
+W|x\rangle=(-1)^{\sum_{i<j,\ \varepsilon_{ij}=-1}x_ix_j}|x\rangle
+$$
+
+commutes with $D$ and gives $WA_jW=J_j$ and
+
+$$
+W\widehat\gamma_iW=(-1)^{r_i}e_i^\ast U_i,
+\qquad
+K_i=(-1)^{r_i}\left(\overline z\,W\widehat\gamma_iW
++z\,W\widehat\gamma_i^\ast W\right).
+\tag{88.6}
+$$
+
+Thus the degree-one coherence has a string over later negative neighbors, whereas the physical dissipative jump at $k$ has its string over earlier negative neighbors. Formula (88.6) retains the source scalar sign; it has no effect on a dissipator.
+
+We now verify the stronger identity (88.3) directly, without assuming that arbitrary products of eigenvectors are eigenvectors. For $k<i$, $J_k,J_k^\ast$ have support disjoint from $K_i$. For $k>i$ with $\varepsilon_{ik}=-1$, its letter at $k$ anticommutes with the $Z_k$ in $K_i$, and its $Z_i$ anticommutes with the coherence at $i$. These two signs cancel. For a positive pair all overlaps are diagonal. Hence both $J_k$ and $J_k^\ast$ commute with $K_i$ whenever $k\ne i$. They also commute with every $Z_j$ for $j\ne k$.
+
+A factor commuting with a jump and its adjoint can be pulled through its dissipator on its original side. At $k=i$, all spectator factors commute with both jumps, and the one-site off-diagonal action is the identity; the jump parity squares to $I$. At $k\in S$, pull out $K_i$ and all other spectators, and use
+
+$$
+Z_k-m_kI=2(Q_k-a_kI),\qquad L_k(Q_k-a_kI)=2(Q_k-a_kI).
+$$
+
+At every other $k$ the entire observable commutes with both jumps, so its summand vanishes. This proves each equality in (88.3) and then their sum and exponential. Expanding each $Z_j=m_jI+(Z_j-m_jI)$ in $C_i(z)=K_iU_i$ and applying (88.3) proves (88.4). Finally,
+
+$$
+\operatorname{Tr}d_j\left[e^{-2t}I+(1-e^{-2t})m_jZ_j\right]^2
+=m_j^2+(1-m_j^2)e^{-4t}.
+$$
+
+Product trace factorization gives $T_i$. The diagonal decay follows from the same centered occupation calculation. $\square$
+
+## 89. Exact local product contraction-time infimum at real exponents
+
+For $u>1$ define
+
+$$
+B_\beta(u)=\frac{\sinh((1-1/u)\beta/2)}{\sinh(\beta/(2u))}\quad(\beta>0),
+\qquad B_0(u)=u-1.
+\tag{89.1}
+$$
+
+**Lemma 89.1 (real-exponent sandwiched Hessian, including ties).** Let $D$ be any faithful trace-one diagonal matrix with eigenvalues $\lambda_\alpha$. For centered Hermitian $H$, the expansion of $\log\|I+\eta H\|_{u,D}$ is $\eta^2Q_u(H)+o(\eta^2)$, where
+
+$$
+\begin{aligned}
+Q_u(H)&=\frac{u-1}{2}\sum_\alpha\lambda_\alpha H_{\alpha\alpha}^2
++\sum_{\alpha<\delta}c_u(\lambda_\alpha,\lambda_\delta)|H_{\alpha\delta}|^2,\\
+c_u(a,b)&=(ab)^{1/u}\frac{a^{1-1/u}-b^{1-1/u}}{a^{1/u}-b^{1/u}},
+\qquad c_u(a,a)=(u-1)a.
+\end{aligned} \tag{89.2}
+$$
+
+For binary Gibbs masses $a_i,b_i$ this coefficient is $\sqrt{a_ib_i}B_{\beta_i}(u)$. With a diagonal spectator multiplier $M$, its full coherence contribution is
+$\sqrt{a_ib_i}B_{\beta_i}(u)|z|^2\operatorname{Tr}(D_{-i}M^2)$.
+
+Proof. At $I$, the sandwiched matrix is $D^{1/u}$ and its linear increment is $D^{1/(2u)}HD^{1/(2u)}$. The trace second derivative of its $u$-th power is $u$ times the Fréchet derivative of the $(u-1)$-st power paired with that increment. Its diagonal entries give the first term of (89.2); one conjugate off-diagonal pair gives exactly $c_u(a,b)|H_{\alpha\delta}|^2$ after dividing the logarithm by $u$. The trace first derivative is $u\operatorname{Tr}(DH)=0$, so there is no additional logarithmic second-order term. The derivative on a repeated eigenvalue is the scalar derivative, giving the displayed continuous value. All matrix powers are smooth here for every fixed real $u>1$ because $D>0$.
+
+Substituting $b_i/a_i=e^{\beta_i}$ gives the hyperbolic expression. At a fixed spectator eigenline of Gibbs mass $w$, the endpoint masses are $wa_i,wb_i$; homogeneity of $c_u$ multiplies the contribution by $w$. Summing the squared multiplier over those eigenlines proves the spectator formula. This also covers repeated global masses and $\beta_i=0$. $\square$
+
+**Theorem 89.2 (sharp local infimum in the fixed product gauge).** Fix the data (88.1) and $1<p<r<\infty$. Let $t_{\rm prod}$ be the maximum of the unique scalar roots of
+
+$$
+e^{-4t}=\frac{p-1}{r-1},\qquad
+T_i(t)=\frac{B_{\beta_i}(p)}{B_{\beta_i}(r)}\quad(1\le i\le n).
+\tag{89.3}
+$$
+
+For every fixed $t>t_{\rm prod}$ there is $\rho_t>0$ such that every positive product observable with
+
+$$
+\left\|\frac{X}{\operatorname{Tr}(DX)}-I\right\|_{\rm op}<\rho_t
+$$
+
+satisfies $\|P_tX\|_{r,D}\le\|X\|_{p,D}$, strictly for nonscalar $X$. For every fixed $0\le t<t_{\rm prod}$, faithful positive product observables arbitrarily close to $I$ violate this inequality. Hence $t_{\rm prod}$ is the exact infimum of local product contraction times. At $t=t_{\rm prod}$ the quadratic conditions are necessary; an endpoint conclusion requires more than this Hessian.
+
+Proof. The left sides of (89.3) decrease strictly from one to zero. Each right side lies strictly between zero and one, since $B_\beta(u)$ increases strictly with $u>1$. All roots exist, are positive and are unique.
+
+Normalize each factor as in Definition 88.1. Its local coordinate is $X_i=I+A_i+C_i(z_i)$, with $A_i$ diagonal and $\operatorname{Tr}(d_iA_i)=0$. These coordinates describe a neighborhood of $I$ in the normalized positive product class. Conversely a normalized factor is recovered from $X$ by the weighted partial expectation over all other sites. That map is unital and contractive on Hermitian inputs, so $X\to I$ forces each $X_i\to I$.
+
+The product tangent is $H=\sum_i(A_i+C_i(z_i))$. Off-diagonal entries flipping different sites join disjoint pairs of computational eigenlines, and are Hessian orthogonal. They are also orthogonal to diagonal entries. Distinct centered diagonal site changes are orthogonal under the product Gibbs state. Lemma 88.2 preserves all these support facts and gives, by Lemma 89.1,
+
+$$
+\begin{aligned}
+Q_p(H)-Q_r(P_tH)
+&=\sum_i\frac{(p-1)-(r-1)e^{-4t}}2\operatorname{Tr}(d_iA_i^2)\\
+&\quad+\sum_i\sqrt{a_ib_i}|z_i|^2
+\left[B_{\beta_i}(p)-B_{\beta_i}(r)T_i(t)\right].
+\end{aligned} \tag{89.4}
+$$
+
+The semigroup is unital and Gibbs preserving: its one-site population rates preserve $d_i$, and all spectator jump parities commute with $D$ and square to $I$. Thus the full differential at $I$ of
+$\log\|X\|_{p,D}-\log\|P_tX\|_{r,D}$ is zero, namely $\operatorname{Tr}(DH)-\operatorname{Tr}(DP_tH)=0$. Second-order terms of the product parametrization therefore do not change (89.4).
+
+For $t>t_{\rm prod}$ this quadratic form is positive definite on the normalized product tangent. Taylor's theorem in its finite-dimensional coordinates proves strict positivity in a sufficiently small punctured neighborhood. For $t<t_{\rm prod}$ at least one coefficient is negative. A corresponding perturbation $I+\eta A_i$ or $I+\eta C_i(z_i)$, with identities at the other sites, is an actual faithful positive product for all sufficiently small real $\eta$. Its negative leading coefficient proves a strict violation. Homogeneity restores arbitrary mass and the scalar equality cases. $\square$
+
+## 90. Separation from the unrestricted local threshold
+
+**Proposition 90.1 (exact equality criterion and a dressed witness).** Put $\beta_* =\max_i\beta_i$ and
+
+$$
+T_{\rm full}=\frac12\log\frac{B_{\beta_*}(r)}{B_{\beta_*}(p)}.
+\tag{90.1}
+$$
+
+Then $t_{\rm prod}=T_{\rm full}$ exactly when at least one coldest site $i$, meaning $\beta_i=\beta_*$, has $N_i^+=\varnothing$. Otherwise $t_{\rm prod}<T_{\rm full}$. When equality holds, the inherited [Theorem 16.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#16-the-exact-sharp-local-time-for-positive-inputs) supplies local contraction at the endpoint, strictly away from scalars. When the thresholds differ, every fixed $t$ between them admits a product contraction neighborhood and arbitrarily small unrestricted positive violations.
+
+Proof. For $\beta>0$,
+
+$$
+\partial_\beta\log B_\beta(u)=\tfrac12\left[
+(1-1/u)\coth((1-1/u)\beta/2)
+-(1/u)\coth(\beta/(2u))\right].
+$$
+
+The function $x\mapsto x\coth(x\beta/2)$ is strictly increasing for $x>0$. Increasing $u$ increases the first argument and decreases the second, so $B_\beta(r)/B_\beta(p)$ increases strictly with $\beta>0$. At zero it equals $(r-1)/(p-1)$. The diagonal root in (89.3) is therefore strictly smaller than $T_{\rm full}$.
+
+Without spectators, site $i$ has root $\frac12\log(B_{\beta_i}(r)/B_{\beta_i}(p))$. This is strictly below $T_{\rm full}$ unless the site is coldest. Each nonempty $N_i^+$ lowers its root strictly: at every finite positive time its factors $m_j^2+(1-m_j^2)e^{-4t}$ are strictly below one, since $|m_j|<1$. The equality criterion follows.
+
+For a coldest site take $|z|=1$ in $K_i$ of Lemma 88.2. It is a Hermitian unitary, $LK_i=K_i$, and its spectator parity has squared Gibbs average one. Consequently the Hessian coefficient for $I+\eta K_i$ changes sign exactly at (90.1). Below that time it gives faithful positive violations for arbitrarily small $\eta\ne0$. This witness is generally parity dressed and need not be a tensor product. Theorem 89.2 gives product contraction above $t_{\rm prod}$. The inherited theorem applies to the full positive class at $T_{\rm full}$, proving the endpoint assertion when the times coincide. $\square$
+
+For example two negative-sign modes ordered with $\beta_1>\beta_2$ give a strict separation in the forward gauge. In the backward gauge all the results use earlier negative neighbors instead. The diagonal unitary $W$ preserves the full problem and Gibbs norm, but can change tensor-product membership; this is an effective product-gauge restriction.
+
+## 91. Exact fourth polynomial and minimization on a coherence ray
+
+**Proposition 91.1 (complete $(2,4)$ ray criterion).** Fix site $i$ and a Hermitian off-diagonal Pauli direction $\sigma_i$, so $\sigma_i^2=I$. Let $V_i$ denote the real conditional multiplier in (88.4), including $e^{-t}$, and write
+
+$$
+M_2=\mathbb E V_i^2=T_i(t),\qquad M_4=\mathbb E V_i^4,
+\qquad B=B_{\beta_i}(4),\qquad c=\sqrt{a_ib_i}.
+$$
+
+The expectation is over the actual product Gibbs state on the other sites. For $X=I+\delta\sigma_i$, $0<|\delta|\le1$, the exact polynomials are
+
+$$
+\begin{aligned}
+\|X\|_{2,D}^4&=1+4c\delta^2+4c^2\delta^4,\\
+\|P_tX\|_{4,D}^4&=1+4cBM_2\delta^2+2cM_4\delta^4,\\
+\|P_tX\|_{4,D}^4-\|X\|_{2,D}^4
+&=2c\delta^2\left[2(BM_2-1)+(M_4-2c)\delta^2\right].
+\end{aligned} \tag{91.1}
+$$
+
+Thus the whole positive ray segment contracts exactly when
+
+$$
+2(BM_2-1)+\max\{M_4-2c,0\}\le0.
+\tag{91.2}
+$$
+
+In particular at quadratic equality $BM_2=1$, every nonzero point contracts, is an equality, or violates according as $M_4<2c$, $M_4=2c$, or $M_4>2c$. The moments at any time are explicitly
+
+$$
+M_{2k}=e^{-2kt}\prod_{j\in N_i^+}
+\left[a_j\bigl(z+(1-z)m_j\bigr)^{2k}
++b_j\bigl(z-(1-z)m_j\bigr)^{2k}\right],
+\quad z=e^{-2t},\quad k=1,2.
+\tag{91.3}
+$$
+
+Proof. On a spectator eigenline the local sandwiched output has diagonal $x=a_i^{1/4}$, $y=b_i^{1/4}$ and an off-diagonal entry of modulus $|\delta V_i|(a_ib_i)^{1/8}$. Direct multiplication gives
+
+$$
+\operatorname{Tr}\begin{pmatrix}x&h\\\overline h&y\end{pmatrix}^{\!4}
+=x^4+y^4+4(x^2+xy+y^2)|h|^2+2|h|^4.
+$$
+
+Since $B=1+x/y+y/x$, Gibbs averaging gives the output polynomial. The input squared $2$-norm is $1+2c\delta^2$, which gives its fourth power. No higher terms remain. For $q=\delta^2\in(0,1]$, divide the last line of (91.1) by the positive factor $2cq$. Its sign is that of an affine function of $q$. Its supremum on $[0,1]$ is exactly the left side of (91.2), proving the complete ray test, including the rank-deficient endpoints by continuity. Equivalently the minimum divided input-minus-output deficit is $2(1-BM_2)+\min\{2c-M_4,0\}$. Independence of the spectator signs gives (91.3). $\square$
+
+**Proposition 91.2 (one negative neighbor cannot give this ray obstruction).** If $|N_i^+|\le1$, then $M_4\le2M_2^2$. Whenever $BM_2\le1$, every nonzero point of the ray in Proposition 91.1 strictly contracts. Thus an endpoint violation on a single-site pure-coherence ray at $(p,r)=(2,4)$ requires at least two negative spectator neighbors, hence at least three sites.
+
+Proof. With no neighbor the moment ratio is one. With one neighbor let $Y$ be the square of its bracket in (88.4). The difference between the squared values at $Z=+1$ and $Z=-1$ is $4z(1-z)m_j$. The larger value $y_{\max}$ therefore has Gibbs probability $\pi\ge1/2$; in a tie either sign may be selected. Thus
+
+$$
+\mathbb E Y^2\le y_{\max}\mathbb E Y,\qquad
+\mathbb E Y\ge\pi y_{\max},\qquad
+\frac{M_4}{M_2^2}=\frac{\mathbb E Y^2}{(\mathbb E Y)^2}\le\frac1\pi\le2.
+$$
+
+The outer exponential cancels in the ratio. Since $B=1+2\cosh(\beta_i/4)\ge3$,
+
+$$
+2c=\frac{2}{(B-1)^2-2}>\frac{2}{B^2}.
+\tag{91.4}
+$$
+
+The assumed quadratic condition gives $M_4\le2/B^2<2c$. Both terms in the bracket in (91.1) are then nonpositive and its second term is strictly negative for $\delta\ne0$. This proves strict contraction, including temperature ties. The minimality assertion concerns this declared ray class. $\square$
+
+## 92. A minimal three-mode ray witness for failure at the infimum
+
+**Theorem 92.1 (exact faithful product endpoint counterexample).** In the forward gauge let $p=2$, $r=4$, $\varepsilon_{12}=\varepsilon_{13}=-1$, and $\varepsilon_{23}=+1$. Set
+
+$$
+\begin{gathered}
+d_2=d_3=\operatorname{diag}(3/7,4/7),\qquad B=6272,\\
+q=\frac{B-1+\sqrt{(B-1)^2-4}}2,\qquad
+\beta_1=4\log q,\qquad d_1=\frac{\operatorname{diag}(1,q^4)}{1+q^4},\\
+t_0=\tfrac12\log8.
+\end{gathered} \tag{92.1}
+$$
+
+Then $t_{\rm prod}=t_0$, yet every $X=(I+\delta\sigma_1)\otimes I\otimes I$ with $0<|\delta|<1$ strictly violates contraction at $t_0$. These are faithful normalized positive product inputs arbitrarily close to $I$. The example has the smallest number of sites possible for the ray obstruction of Proposition 91.2.
+
+Proof. Here $B_{\beta_1}(2)=1$ and $B_{\beta_1}(4)=1+q+q^{-1}=B$. Both spectator means equal $-1/7$. At $z=e^{-2t_0}=1/8$, each spectator bracket $z+(1-z)m_jZ_j$ is zero on $Z_j=+1$ and $1/4$ on $Z_j=-1$. Consequently $V_1$ is zero except on the joint configuration $(-1,-1)$, of Gibbs probability $16/49$, where it equals $\sqrt{1/8}(1/4)^2$. Thus
+
+$$
+M_2=\frac1{6272},\qquad
+M_4=\frac{49}{16\cdot6272^2}=\frac1{12845056}.
+\tag{92.2}
+$$
+
+The first coherence condition is equality. Sites two and three have no later negative neighbors and have $T_j(t_0)=1/8$. Their $B_{\log(4/3)}(4)=1+(4/3)^{1/4}+(4/3)^{-1/4}<10/3<8$, so their coherence conditions are strict. The diagonal condition is strict since $e^{-4t_0}=1/64<1/3$. Uniqueness of the roots in (89.3) proves $t_{\rm prod}=t_0$.
+
+Writing $c=\sqrt{a_1b_1}$ gives the exact rational value
+
+$$
+2c=\frac2{(B-1)^2-2}=\frac2{39325439}.
+$$
+
+The two exact endpoint polynomials are therefore
+
+$$
+\begin{aligned}
+\|X\|_{2,D}^4&=1+4c\delta^2+4c^2\delta^4,\\
+\|P_{t_0}X\|_{4,D}^4&=1+4c\delta^2+\frac{2c}{12845056}\delta^4.
+\end{aligned} \tag{92.3}
+$$
+
+Their quartic difference is positive because
+
+$$
+\begin{aligned}
+M_4>2c
+&\iff49\bigl[(B-1)^2-2\bigr]>32B^2\\
+&\iff17B^2-98B-49>0,\\
+17\cdot6272^2-98\cdot6272-49&=668131023>0.
+\end{aligned} \tag{92.4}
+$$
+
+There are no omitted higher-order terms. Positivity of $I+\delta\sigma_1$ is strict for $|\delta|<1$, and its Gibbs mean is one. Proposition 91.2 excludes such a witness with fewer than two negative neighbors. Here $T_{\rm full}=\frac12\log6272>t_0$, so the inherited unrestricted local endpoint theorem is unaffected. This example proves failure for the stated model, rather than for every model with separated thresholds. $\square$
+
+## 93. Limiting time slope and the sharp product Gibbs constant
+
+**Theorem 93.1 (finite-time curve recovers the product energy–entropy rate).** For $p>1$ put
+
+$$
+\begin{aligned}
+A_p(\beta)&=\frac{p^2\sinh(\beta/(2p))\sinh((1-1/p)\beta/2)}
+{(p-1)\beta\sinh(\beta/2)},&A_p(0)&=\tfrac12,\\
+C_p&=\min\left\{1,\ \min_i A_p(\beta_i)
+\left[1+2\sum_{j\in N_i^+}(1-m_j^2)\right]\right\}.
+\end{aligned} \tag{93.1}
+$$
+
+For the fixed physical data,
+
+$$
+\lim_{r\downarrow p}\frac{t_{\rm prod}(p,r)}{r-p}
+=\frac1{4(p-1)C_p}.
+\tag{93.2}
+$$
+
+The coefficient $C_p$ is precisely the infimum of the limiting ratio of the actual energy $\sum_jE_j(R)$ in (81.2), at exponent $s=p$, to $D_{\rm rel}(R\Vert D)$ over smooth normalized singleton product-density paths through $D$ with nonzero first direction, as in Theorem 86.1. All ties, including $\beta_i=0$ and ties between root slopes, are included.
+
+Proof. Direct differentiation, using the sum of the two hyperbolic cotangents, gives
+
+$$
+\partial_p\log B_\beta(p)=\frac1{2(p-1)A_p(\beta)},\qquad
+-\partial_t\log T_i(0)=2+4\sum_{j\in N_i^+}(1-m_j^2).
+\tag{93.3}
+$$
+
+The first formula extends to $\beta=0$, where both sides equal $1/(p-1)$. Every root of (89.3) tends to zero as $r\downarrow p$. Its defining function is smooth near $(t,r)=(0,p)$ with nonzero time derivative. Implicit differentiation gives the diagonal root slope $1/[4(p-1)]$ and the site-$i$ slope
+
+$$
+\frac1{4(p-1)A_p(\beta_i)
+\left[1+2\sum_{j\in N_i^+}(1-m_j^2)\right]}.
+\tag{93.4}
+$$
+
+The maximum of finitely many roots, each zero at $r=p$, has right slope equal to the maximum of their right slopes, even when they tie. This proves (93.2).
+
+To identify the energy constant without a normalization change, set $p'=p/(p-1)$ and $\theta=1/p$. With the divided differences of (86.1),
+
+$$
+\begin{aligned}
+\frac{M_\theta(a_i,b_i)}{\mathcal L(a_i,b_i)}
+&=\frac{2A_p(\beta_i)}{pp'},\\
+2c_jb_j&=pp'a_jb_j,\qquad 1-m_j^2=4a_jb_j,\\
+A_p(\beta_i)+\frac{4M_\theta(a_i,b_i)}{\mathcal L(a_i,b_i)}
+\sum_{j\in N_i^+}2c_jb_j
+&=A_p(\beta_i)\left[1+2\sum_{j\in N_i^+}(1-m_j^2)\right].
+\end{aligned} \tag{93.5}
+$$
+
+Here $c_j=pp'a_j/2$ is exactly the energy coefficient of (81.1). At $a_i=b_i$, $M_\theta(a_i,a_i)=\theta(1-\theta)/a_i$ and $\mathcal L(a_i,a_i)=1/a_i$, so the first identity remains valid. Taking the minimum with the diagonal ratio one in (86.2) gives $C_p$. The map $X_i\mapsto(d_i^{1/(2p)}X_id_i^{1/(2p)})^p$, followed by mass normalization, is smooth and invertible near $I\mapsto d_i$ and preserves product form. Thus the density and observable product tangents refer to the same local class. $\square$
+
+This is a slope identity between two independently computed local quantities. The proof does not integrate a product-only energy inequality along $P_tX$: the physical evolution can leave the product class. Backward-gauge versions again replace later negative neighbors by earlier ones.
+
+## 94. Exact local time for arbitrary physical block products
+
+The singleton restriction can be replaced by any partition $\mathcal P$ of the sites into nonempty blocks, including noncontiguous blocks. Tensor factors retain their original site labels and order. A block product means $X=\bigotimes_{\Lambda\in\mathcal P}X_\Lambda>0$ in the forward gauge (88.1), with arbitrary complex Hermitian positive block factors. The output is evaluated in the full algebra, without a block-product restriction. Normalize $\operatorname{Tr}(D_\Lambda X_\Lambda)=1$, where $D_\Lambda=\bigotimes_{i\in\Lambda}d_i$.
+
+**Lemma 94.1 (physical block transport and parity cancellation).** For nonempty $S\subseteq\Lambda$ define
+
+$$
+E_\Lambda(S)=\left\{j\notin\Lambda:
+\#\{i\in S:i<j,\ \varepsilon_{ij}=-1\}\text{ is odd}\right\}.
+\tag{94.1}
+$$
+
+Choose an orientation $e_i$ or $e_i^\ast$ at each $i\in S$. Let $K_S$ be the increasing-order product of the corresponding full forward-gauge degree-one letters $e_i\prod_{j\in N_i^+}Z_j$ or their adjoints. Let $K_{S,\Lambda}$ restrict each letter and its string to $\Lambda$. For $U\subseteq\Lambda\setminus S$ put
+
+$$
+H_{S,U}=K_{S,\Lambda}\prod_{j\in U}(Z_j-m_jI).
+$$
+
+Then the exact complex-observable identity is
+
+$$
+P_tH_{S,U}=e^{-(|S|+2|U|)t}H_{S,U}
+\prod_{j\in E_\Lambda(S)}
+\left[e^{-2t}I+(1-e^{-2t})m_jZ_j\right].
+\tag{94.2}
+$$
+
+Real and imaginary Hermitian parts satisfy the same identity.
+
+Proof. For either $A=J_k$ or $A=J_k^\ast$, the dissipator has the bimodule identity
+
+$$
+K_A(CYE)=C K_A(Y)E
+\quad\text{if }[C,A]=[C,A^\ast]=[E,A]=[E,A^\ast]=0.
+\tag{94.3}
+$$
+
+Indeed $C,E$ commute with $A^\ast A$, so both anticommutator terms factor on their original sides; $A^\ast C=C A^\ast$ and $EA=AE$ factor the jump term. This proves the identity separately for both physical jump orientations. Each full degree-one letter commutes with both jumps at every other site, by the two-sign cancellation proved in Lemma 88.2. More explicitly, for a letter at $i\ne k$, supports are disjoint if $k<i$. If $i<k$ and $\varepsilon_{ik}=+1$, shared factors are diagonal. If $i<k$ and $\varepsilon_{ik}=-1$, the local matrix unit anticommutes with the jump's $Z_i$, and its $Z_k$ anticommutes with the jump's matrix unit at $k$. These two signs cancel for $J_k$ and $J_k^\ast$. At the active site, direct multiplication gives $K_e(e)=K_{e^\ast}(e)=e/2$, and likewise for $e^\ast$, while $K_e(Q)=-(I-Q)$ and $K_{e^\ast}(Q)=Q$. The earlier jump parity commutes with the bare active letter and squares to $I$. For $k\in S$, pull the letters before $k$ outside the $k$-th dissipator on the left and those after $k$ on the right. Their commutation with both jumps allows this operation even when they do not commute with the letter at $k$. The remaining degree-one local action has eigenvalue one. For $k\notin S$, the whole $K_S$ commutes with both jumps. Centered occupations at sites outside $S$ commute with all letters and with jumps at other sites. Thus, for every $V\subseteq S^c$, each summand separately gives
+
+$$
+L_k\left(K_S\prod_{j\in V}(Z_j-m_jI)\right)
+=\left(\mathbf1_{\{k\in S\}}+2\mathbf1_{\{k\in V\}}\right)
+K_S\prod_{j\in V}(Z_j-m_jI).
+\tag{94.4}
+$$
+
+The external factors of $K_S$ are exactly $\prod_{j\in E_\Lambda(S)}Z_j$: pairs of strings at an external site square to $I$. Consequently the full realization of $H_{S,U}$ is $K_S\prod_{j\in U}(Z_j-m_jI)\prod_{j\in E_\Lambda(S)}Z_j$. Expand each last $Z_j$ around $m_jI$, use (94.4), and multiply the external parity factors back. This proves (94.2), for complex letters as well as their adjoints. Strings at flipped sites can multiply an oriented matrix unit on its left or right; this only contributes a fixed orientation sign, independent of unflipped occupations. The argument uses the labelled incidence $i<j$, so it also proves the formula for interleaved blocks. $\square$
+
+**Theorem 94.2 (sharp positive block-product time infimum).** Fix (88.1), a partition $\mathcal P$, and $1<p<r<\infty$. Let $t_\mathcal P(p,r)$ be the maximum of the unique crossing times of
+
+$$
+\begin{aligned}
+e^{-4t}&\le\frac{p-1}{r-1},\\
+e^{-2|S|t}\prod_{j\in E_\Lambda(S)}
+\left[m_j^2+(1-m_j^2)e^{-4t}\right]
+&\le\frac{B_{\sum_{i\in S}\beta_i}(p)}
+{B_{\sum_{i\in S}\beta_i}(r)}
+\quad(\Lambda\in\mathcal P,\ \varnothing\ne S\subseteq\Lambda).
+\end{aligned} \tag{94.5}
+$$
+
+For every fixed $t>t_\mathcal P$, the norm inequality $\|P_tX\|_{r,D}\le\|X\|_{p,D}$ holds on a neighborhood of the scalar identity among positive physical block products, strictly away from scalars. For every $0\le t<t_\mathcal P$, faithful physical block products arbitrarily close to $I$ violate it. Thus (94.5) gives the exact local time infimum. A general endpoint assertion at $t=t_\mathcal P$ is not part of this theorem.
+
+Proof. A normalized block-product tangent is a sum of centered Hermitian observables supported within individual blocks. For a fixed nonempty flip set $S$, write $x\in\{0,1\}^S$ for target bits, $y=1-x$ for source bits, and $w\in\{0,1\}^{\Lambda\setminus S}$ for common unflipped bits. The oriented letter at $i\in S$ is $E_{x_i y_i}$. The sole entries of $K_{S,\Lambda}$ join $(y,w)$ to $(x,w)$ and equal
+
+$$
+(-1)^{\sum_{i\in S,\ i<j\in\Lambda,\ \varepsilon_{ij}=-1}v_j},
+\qquad v_j=\begin{cases}x_j,&j\in S,\\w_j,&j\notin S.\end{cases}
+\tag{94.6}
+$$
+
+Every earlier $Z_j$ multiplies the flipped matrix unit on its left in the increasing-order product, giving $(-1)^{x_j}$; at an unflipped site it evaluates on $w_j$. Choose one representative of each complementary pair $x,y$ and pair its actual matrix adjoint with it to obtain both real and imaginary Hermitian directions. Using the actual adjoint accounts for any fixed sign from reversing the ordered product. Distinct such pairs, or distinct flip sets, have disjoint unordered pairs of matrix entries. At a fixed unflipped occupation $x$, the two endpoint Gibbs masses are $A d(x)$ and $B d(x)$, where $A,B$ are products of the flipped-site masses and $d(x)$ is the product mass of the other sites. Lemma 89.1 and homogeneity of its divided difference give the entry coefficient
+
+$$
+d(x)\sqrt{AB}\,B_b(u),\qquad
+b=|\log(A/B)|=\left|\sum_{i\in S}\pm\beta_i\right|.
+\tag{94.7}
+$$
+
+This includes equal endpoint masses by the same continuous value. The internal parity on unflipped occupations has absolute value one. After removing this fixed parity, the centered occupation products indexed by $U\subseteq\Lambda\setminus S$ form an orthogonal basis of all entry amplitudes: two different products have a centered factor occurring exactly once under the product Gibbs expectation. Every off-diagonal Hermitian entry determines a unique nonempty flip set, an unordered complementary pair on that set, and the common unflipped bits. The occupation products span all complex amplitudes on those bits; real and imaginary Hermitian combinations give both real coordinates. Together with the centered diagonal occupation basis they therefore exhaust the full real centered Hermitian tangent of a block. Orthogonality follows from entry support and product Gibbs centering, so it persists for coincident Bohr frequencies and zero biases. By (94.2), the same basis is orthogonal at the output. For each orientation and $U$, the ratio of output to input quadratic weights is exactly
+
+$$
+\frac{B_b(r)}{B_b(p)}e^{-2(|S|+2|U|)t}
+\prod_{j\in E_\Lambda(S)}
+\left[m_j^2+(1-m_j^2)e^{-4t}\right].
+\tag{94.8}
+$$
+
+It is largest over $U$ at $U=\varnothing$. The ratio $B_b(r)/B_b(p)$ increases with $b\ge0$; Proposition 90.1 gives this order, or differentiate $\log B_b(u)$ in $b$ and then $u$, using the positive derivative of $x\coth(bx/2)$. The all-aligned orientation attains $b=\sum_{i\in S}\beta_i$. Thus the entire off-diagonal Hessian is nonnegative exactly under the second line of (94.5). The diagonal sector consists of nonempty centered occupation products within a block. Their eigenvalues are $2|U|$, and the largest ratio occurs at $|U|=1$, giving the first line. Different blocks have disjoint nonempty flip sets; their centered diagonal tangents are orthogonal.
+
+Every left side in (94.5) decreases strictly from one to zero, and its right side lies in $(0,1)$, so all crossings exist and are unique. Above their maximum the norm-difference Hessian is positive definite on normalized block coordinates. The full norm difference has zero gradient at $I$ by Gibbs stationarity, so curvature of the product parametrization adds no quadratic term. A normalized block is recovered from $X$ by the weighted conditional expectation over its complement, which is positive, unital and contractive on Hermitian inputs. Consequently $X\to I$ implies all normalized block factors tend to $I$, and Taylor's theorem supplies an actual product neighborhood. Below the maximum an attaining diagonal direction or the real or imaginary part of the all-aligned $H_{S,\varnothing}$ has negative norm-difference Hessian. Perturb just that block by $I+\eta H$; it is faithful for sufficiently small $\eta$ and gives strict violation. $\square$
+
+## 95. Block comparison, a strict three-domain example and the Gibbs slope
+
+**Proposition 95.1 (exact criterion for the unrestricted time).** Let $\beta_*=\max_i\beta_i$ and $T_{\rm full}=\tfrac12\log[B_{\beta_*}(r)/B_{\beta_*}(p)]$. Then $t_\mathcal P=T_{\rm full}$ exactly when some maximal-bias site has no later negative neighbor outside its own block. Otherwise $t_\mathcal P<T_{\rm full}$. In the equality case the inherited unrestricted Theorem 16.1 supplies contraction at the endpoint as well.
+
+Proof. A singleton flip at a maximal-bias site reaches $T_{\rm full}$ without an external parity factor. Any external factor strictly lowers its crossing since $|m_j|<1$ and $T_{\rm full}>0$. A nonmaximal singleton crosses strictly earlier. For $k=|S|\ge2$ its no-spectator crossing also lies strictly below $T_{\rm full}$. Indeed
+
+$$
+\frac1k\log\frac{B_{\sum_{i\in S}\beta_i}(r)}
+{B_{\sum_{i\in S}\beta_i}(p)}
+<\log\frac{B_{\beta_*}(r)}{B_{\beta_*}(p)}.
+\tag{95.1}
+$$
+
+To prove this, integrate $\partial_u\log B_b(u)=[2(u-1)A_u(b)]^{-1}$. The reciprocal identity in inherited Lemma 3.1 shows that $bA_u(b)=uu'/[\coth(b/(2u))+\coth(b/(2u'))]$ strictly increases for $b>0$, while $A_u$ decreases. Hence $kA_u(\sum_{i\in S}\beta_i)\ge kA_u(k\beta_*)>A_u(\beta_*)$ when $\beta_*>0$. At zero cap the same strict inequality follows from $A_u(0)=1/2$ and $k>1$. This proves (95.1). The diagonal crossing is also strictly earlier. There are finitely many sectors, proving the criterion. The attaining singleton direction is its block-internal dressed coherence. $\square$
+
+**Proposition 95.2 (strict singleton, block and full ordering).** Take three modes, $p=2$, $r=4$, $\varepsilon_{13}=\varepsilon_{23}=-1$, $\beta_3=0$, and $\beta_1=\beta_2=\beta$ with $B_\beta(4)=8$. Either sign $\varepsilon_{12}$ is allowed. For the singleton partition and $\mathcal P=\{\{1,2\},\{3\}\}$ one has
+
+$$
+t_{\rm prod}=\frac{\log3}{2}
+< t_\mathcal P=\frac{\log48}{4}
+< T_{\rm full}=\frac{\log8}{2}.
+\tag{95.2}
+$$
+
+Proof. Each cold singleton has an unbiased external spectator, so its crossing is at most $\log8/6$. If $\varepsilon_{12}=-1$, its additional factor can only lower that time. Site 3 crosses at $\log3/2$, and the diagonal time is $\log3/4$. Since $8<3^3$, this gives the first value. Inside the two-site block, either single flip has the one unbiased external spectator and crossing $\log8/6$. For $S=\{1,2\}$ the two external negative strings cancel, so $E_{\{1,2\}}(S)=\varnothing$ and the aligned joint coherence decays as $e^{-2t}$. The identity $B_{2\beta}(4)=1+[(8-1)^2-2]=48$ gives its crossing $\log48/4$. Now $3^2<48<8^2$ proves both strict inequalities and shows that this joint coherence attains the intermediate Hessian threshold. $\square$
+
+**Theorem 95.3 (block time slope).** For fixed $p>1$,
+
+$$
+\begin{aligned}
+\lim_{r\downarrow p}\frac{t_\mathcal P(p,r)}{r-p}
+&=\frac1{4(p-1)C_{p,\mathcal P}},\\
+C_{p,\mathcal P}
+&=\min\left\{1,\ \min_{\Lambda\in\mathcal P,\ \varnothing\ne S\subseteq\Lambda}
+A_p\!\left(\sum_{i\in S}\beta_i\right)
+\left[|S|+2\sum_{j\in E_\Lambda(S)}(1-m_j^2)\right]\right\}.
+\end{aligned} \tag{95.3}
+$$
+
+Proof. Differentiate the logarithm of each equation in (94.5) at $r=p$, $t=0$. Its time derivative in absolute value is $2|S|+4\sum_{j\in E_\Lambda(S)}(1-m_j^2)$, and its exponent derivative is $[2(p-1)A_p(\sum_{i\in S}\beta_i)]^{-1}$. The diagonal root has derivative $[4(p-1)]^{-1}$. Take the maximum of finitely many root derivatives, as in Theorem 93.1. Singletons recover (93.2); one full block gives $C_{p,\mathcal P}=A_p(\beta_*)$ by (95.1) and the attained maximal-bias singleton. It also identifies $C_{p,\mathcal P}$ as the sharp Gibbs tangent energy-to-relative-entropy ratio on normalized physical block-product densities. To see the normalization directly, fix $X$ and put $M=D^{1/(2p)}XD^{1/(2p)}$, $T=\operatorname{Tr}M^p$, $R=M^p/T$. Differentiating the sandwiched norm and including the anticommutator $\partial_pM=-\{\log D,M\}/(2p^2)$ gives
+
+$$
+\partial_p\log\|X\|_{p,D}=\frac{D_{\rm rel}(R\Vert D)}{p^2},\qquad
+-\left.\partial_t\log\|P_tX\|_{p,D}\right|_{t=0}
+=\frac{4E_p(R)}{pp'},\quad p'=p/(p-1),
+\tag{95.4}
+$$
+
+where $E_p$ is the actual normalized Wu energy of (81.2) at $s=p$. For a centered tangent, (94.8) has decay exponent $\lambda=2|S|+4\sum_{j\in E_\Lambda(S)}(1-m_j^2)$ and coefficient $q_p$ with $\partial_pq_p=q_p/[2(p-1)A_p(\sum_{i\in S}\beta_i)]$ in the aligned orientation. Equations (95.4) give the energy-to-entropy quadratic ratio $\lambda q_p/[4(p-1)\partial_pq_p]=A_p(\sum_{i\in S}\beta_i)[|S|+2\sum_j(1-m_j^2)]$. Other orientations have no smaller ratio, and diagonal sectors give $|U|$, whose minimum is one. The common orthogonal basis makes the infimum the minimum in (95.3); its sector is attained by faithful single-block tangent paths. The smooth invertible map from block observables to normalized block densities used in Theorem 93.1 preserves block products. This proves the claimed Gibbs interpretation. This differentiation does not use nonlinear endpoint attainment. $\square$
+
+## 96. A faithful two-mode endpoint witness with a diagonal correction
+
+The pure-coherence-ray minimality in Proposition 91.2 does not impose a three-mode minimum on all product curves. A second-order diagonal correction changes the quartic comparison.
+
+**Theorem 96.1 (two modes are necessary and sufficient for endpoint failure).** In the forward gauge take two modes, $\varepsilon_{12}=-1$, $p=2$, $r=4$, $d_2=\operatorname{diag}(3/7,4/7)$ and finite $\beta_1$ such that $B=B_{\beta_1}(4)=224$. Then $t_{\rm prod}=t_0=\log8/2$. Put
+
+$$
+a=a_1,\quad b=b_1,\quad c=\sqrt{ab},\quad h=(a/b)^{1/4},\quad
+H=\operatorname{diag}(b,-a),\quad \sigma=e+e^\ast.
+$$
+
+For every $0<|\delta|\le1$, the actual normalized faithful product
+
+$$
+X(\delta)=(I+\delta\sigma+\delta^2H)\otimes I
+\tag{96.1}
+$$
+
+strictly violates $\|P_{t_0}X\|_{4,D}\le\|X\|_{2,D}$. One mode cannot have such local endpoint failure, so two is the minimum number of modes.
+
+Proof. Let $z=e^{-2t_0}=1/8$. The spectator bracket in (88.4) is zero on $Z_2=+1$ and $1/4$ on $Z_2=-1$, whose Gibbs probability is $4/7$. The complete coherence multiplier $V$ therefore has
+
+$$
+M_2=\mathbb EV^2=\frac1{224},\qquad M_4=\mathbb EV^4=\frac1{28672}.
+\tag{96.2}
+$$
+
+Thus site 1's quadratic condition is equality; site 2's is strict because $B_{\beta_2}(4)<10/3<8$, and the diagonal condition is strict since $z^2<1/3$. This proves the claimed time. Also $h+h^{-1}=223$, $0<h<1/2$, $a=h^4/(1+h^4)<1/16$, and $a/h<1/8$. Both diagonal entries of the first factor of (96.1) are positive and its determinant is $1-2a\delta^2-ab\delta^4>0$ for $|\delta|\le1$. Its Gibbs mean is one since $\operatorname{Tr}(d_1H)=0$.
+
+For the more general factor $I+\delta\sigma+xH$ the exact squared input norm is $1+c^2x^2+2c\delta^2$. The output fourth norm power is
+
+$$
+\begin{aligned}
+a(1+bzx)^4+b(1-azx)^4
++4cM_2\delta^2\left[h(1+bzx)^2+(1+bzx)(1-azx)+h^{-1}(1-azx)^2\right]
++2cM_4\delta^4.
+\end{aligned} \tag{96.3}
+$$
+
+This follows by taking the actual spectator Gibbs average of the two-by-two fourth-trace identity in Proposition 91.1; $H$ decays by $z$ and the coherence by $V$. Subtract the fourth power of the input norm and set $x=\delta^2$. The quadratic coefficient is $4c[M_2(1+h+h^{-1})-1]=0$. The only other nonzero coefficients are
+
+$$
+\begin{aligned}
+q_4&=2c^2(3z^2-1)+4cM_2z(2bh+b-a-2a/h)+2cM_4-4c^2,\\
+q_6&=4ab(b-a)z^3+4cM_2z^2(hb^2-ab+a^2/h)-4c^3,\\
+q_8&=(ab^4+ba^4)z^4-c^4.
+\end{aligned} \tag{96.4}
+$$
+
+The bounds on $h,a,a/h$ give $2bh+b-a-2a/h>1/2$, hence $q_4>c/896-6c^2$. The expression $hb^2-ab+a^2/h$ is nonnegative by $u^2-uv+v^2\ge0$, with $u=\sqrt h\,b$, $v=a/\sqrt h$; thus $q_6\ge-4c^3$ and $q_8\ge-c^4$. Finally
+
+$$
+c=\frac1{(B-1)^2-2}=\frac1{49727},\qquad
+4c^3+c^4<c^2,\qquad \frac1{896}>7c.
+$$
+
+For $0<|\delta|\le1$ the full output-minus-input fourth-power difference is strictly greater than $(c/896-7c^2)\delta^4>0$. This is an exact finite polynomial proof. In one mode the product domain is the whole positive cone and its time equals $T_{\rm full}$; the inherited all-real repeated-middle Theorem 16.1 proves contraction in a neighborhood at that endpoint for all finite biases and $1<p<r<\infty$. This proves minimality. The path (96.1) has a pure coherence tangent but a nonzero second-order diagonal term, consistently with Proposition 91.2. $\square$
+
+## 97. Endpoint failure for every fixed nonempty spectator tuple at sufficiently cold bias
+
+**Theorem 97.1 (fixed-spectator cold persistence).** Fix any finite sign system and all biases except $\beta_i$, where site $i$ has at least one later negative neighbor. At $p=2$, $r=4$, every sufficiently large but finite $\beta_i$ gives failure of local product contraction at $t_{\rm prod}$. This includes arbitrary fixed finite biases at the other sites, including zero biases and ties among them.
+
+Proof. Write $B=B_{\beta_i}(4)\to\infty$, and let $z=e^{-2t}$ at the unique crossing for site $i$. Its second moment satisfies
+
+$$
+M_2=z\prod_{j\in N_i^+}[m_j^2+(1-m_j^2)z^2]=\frac1B.
+\tag{97.1}
+$$
+
+Therefore $z\to0$ and this site's crossing tends to infinity. Every other site's crossing is bounded above by its fixed no-spectator crossing, since each spectator factor is at most one, even when it involves the variable active bias. The diagonal crossing is fixed. Thus $t_{\rm prod}$ equals this site's crossing for large $B$.
+
+Use the same normalized faithful path $I+\delta\sigma+\delta^2\operatorname{diag}(b,-a)$ at site $i$, with identities elsewhere. Formula (96.3) holds with its actual finite spectator moments. Its quadratic coefficient vanishes, and its quartic coefficient is $q_4$ in (96.4). Now $cB^2\to1$ and $g=2bh+b-a-2a/h\to1$. After multiplication by $B^4$, the first and last $c^2$ contributions in $q_4$ tend to $-2$ and $-4$. Jensen gives
+
+$$
+2cM_4B^4\ge2cM_2^2B^4=2cB^2\longrightarrow2.
+$$
+
+The mixed contribution becomes $4(cB^2)gBz$, while
+
+$$
+Bz=\left(\prod_{j\in N_i^+}[m_j^2+(1-m_j^2)z^2]\right)^{-1}.
+\tag{97.2}
+$$
+
+If any spectator is unbiased, $Bz\to\infty$. Otherwise it tends to $(\prod_{j\in N_i^+}m_j^2)^{-1}>1$, since the set is nonempty and every fixed Gibbs state is faithful. Hence $\liminf B^4q_4>0$. For every sufficiently large finite bias, $q_4>0$ and the higher polynomial terms are dominated for sufficiently small nonzero $\delta$. The actual normalized product path then strictly violates at its exact infimum. This is a local endpoint counterexample, without an assertion about every intermediate-threshold model or the unrestricted endpoint. $\square$
+
+## 98. Sources, exact replay evidence and remaining scope
+
+The direct generator propagation, sharp singleton and arbitrary-block local time infima, exact endpoint witnesses, and Gibbs slope calculations are repository-derived mathematical contributions. Wu's [arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), particularly (3.20)–(3.27), (3.53)–(3.55) and Conjecture 3.14, supplies the signed-spin model, normalized thermal reference and recursive semigroup. The actual generator and gauge identification are proved in §80 and Lemma 88.2. The unrestricted local endpoint for every real $1<p<r<\infty$ is a separate inherited repository result: [all-real repeated-middle volume §§15–16](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes). It is not attributed to Wu's published all-input theorem beyond that source's stated exponent range.
+
+The retained author proofs are [product-time.txt](../../wu-phase-complete-orbit-20261205/product-time.txt), [block-product-time.txt](../../wu-phase-complete-orbit-20261205/block-product-time.txt), and [two-mode-endpoint.txt](../../wu-phase-complete-orbit-20261205/two-mode-endpoint.txt), dated 5 December 2026, with the preceding [source-generator proof](../../wu-phase-complete-orbit-20261205/proof.txt) and [product Gibbs calculation](../../wu-phase-complete-orbit-20261205/product-parity.txt). In the strict example, if $\varepsilon_{12}=-1$ the first cold singleton has an additional spectator and can cross earlier than $\log8/6$; Proposition 95.2 uses the valid upper bound and proves the exact overall singleton infimum from site 3. Existing statements, authorship and ledger dispositions are preserved.
+
+Fresh Python 3/SymPy executions of [time-replay.py](../../wu-phase-complete-orbit-20261205/time-replay.py), [block-product-time-replay.py](../../wu-phase-complete-orbit-20261205/block-product-time-replay.py), and [two-mode-endpoint-replay.py](../../wu-phase-complete-orbit-20261205/two-mode-endpoint-replay.py) reproduce the retained [time output](../../wu-phase-complete-orbit-20261205/time-replay-output.txt), [block output](../../wu-phase-complete-orbit-20261205/block-product-time-replay-output.txt), and [two-mode output](../../wu-phase-complete-orbit-20261205/two-mode-endpoint-replay-output.txt) byte for byte. These check 228 exact physical local-generator identities across all eight three-mode sign patterns, the three-mode endpoint moments and quartic comparison, 288 exact block propagation identities including noncontiguous blocks and parity cancellation, the strict three-domain ordering, and the two-mode exact polynomial coefficients and rational sign bounds. They substantiate these finite cases; the universal quantifiers rest on the analytic proofs above. The versioned Wu HTML was reread with SHA-256 `c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892`.
+
+An independent Codex review checked the singleton argument and supplied 4,160 exact four-mode local-generator identities over all 64 sign patterns, 384 controlled-recursion identities, 512 gauge identities and 256 stationarity identities, plus an independently exponentiated endpoint sector. Its 12 high-precision real-exponent complex Hessian checks, including repeated masses, and 48 finite-step slope checks are diagnostic numerical evidence. The initial Pro audit verified the singleton algebra conditionally and requested the direct physical generator argument. A second Pro audit checked the new two-mode arithmetic, positivity and cold-bias asymptotics, and requested explicit bimodule transport and orientation-resolved exhaustion for blocks. It did not certify the source identification or the completed revised proof. Lemmas 88.2 and 94.1 and Theorem 94.2 supply the requested calculations, adjoint pairing, and completeness through coincident frequencies; the corrected proof was also directly checked by the research coordinator. These audit qualifications do not substitute for the displayed proofs or assert a later Pro certification.
+
+This contribution is under the repository's [Apache-2.0 license](../../../../LICENSE); supplied author artifacts retain their provenance, and Wu's article retains its own [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/). The existing formalization thread is [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256). Concrete dependencies are the general signed block physical parity transport and the exact finite two-mode polynomial witness, followed by the real-exponent sandwiched norm Hessian and spectral coefficient identities. No new Lean/kernel proof, frozen membership or official Wu-conjecture acceptance is claimed; the new claims remain in the ordinary outstanding ledger.
+
+The conclusions are local at the scalar identity for fixed finite data and a declared physical occupation product gauge. The endpoint counterexamples and fixed-spectator cold persistence are at $2\to4$; pure-coherence-ray minimality and curved-product-path minimality are distinct. No assertion is made about every strict intermediate endpoint, arbitrary entangled inputs, convex hulls, dimension-uniform neighborhoods, or global contraction on products. The full all-exponent unrestricted Conjecture 3.14 remains open. The counterexamples occur below the unrestricted time and do not refute that conjecture. The singleton energy inequality is not integrated along an evolution that can leave its product domain.
+
+## 追加锚（本行以下为增补区）

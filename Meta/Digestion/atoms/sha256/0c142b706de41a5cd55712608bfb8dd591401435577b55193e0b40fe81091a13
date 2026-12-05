@@ -1,0 +1,25 @@
+**Proposition 90.1 (exact equality criterion and a dressed witness).** Put $\beta_* =\max_i\beta_i$ and
+
+$$
+T_{\rm full}=\frac12\log\frac{B_{\beta_*}(r)}{B_{\beta_*}(p)}.
+\tag{90.1}
+$$
+
+Then $t_{\rm prod}=T_{\rm full}$ exactly when at least one coldest site $i$, meaning $\beta_i=\beta_*$, has $N_i^+=\varnothing$. Otherwise $t_{\rm prod}<T_{\rm full}$. When equality holds, the inherited [Theorem 16.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#16-the-exact-sharp-local-time-for-positive-inputs) supplies local contraction at the endpoint, strictly away from scalars. When the thresholds differ, every fixed $t$ between them admits a product contraction neighborhood and arbitrarily small unrestricted positive violations.
+
+Proof. For $\beta>0$,
+
+$$
+\partial_\beta\log B_\beta(u)=\tfrac12\left[
+(1-1/u)\coth((1-1/u)\beta/2)
+-(1/u)\coth(\beta/(2u))\right].
+$$
+
+The function $x\mapsto x\coth(x\beta/2)$ is strictly increasing for $x>0$. Increasing $u$ increases the first argument and decreases the second, so $B_\beta(r)/B_\beta(p)$ increases strictly with $\beta>0$. At zero it equals $(r-1)/(p-1)$. The diagonal root in (89.3) is therefore strictly smaller than $T_{\rm full}$.
+
+Without spectators, site $i$ has root $\frac12\log(B_{\beta_i}(r)/B_{\beta_i}(p))$. This is strictly below $T_{\rm full}$ unless the site is coldest. Each nonempty $N_i^+$ lowers its root strictly: at every finite positive time its factors $m_j^2+(1-m_j^2)e^{-4t}$ are strictly below one, since $|m_j|<1$. The equality criterion follows.
+
+For a coldest site take $|z|=1$ in $K_i$ of Lemma 88.2. It is a Hermitian unitary, $LK_i=K_i$, and its spectator parity has squared Gibbs average one. Consequently the Hessian coefficient for $I+\eta K_i$ changes sign exactly at (90.1). Below that time it gives faithful positive violations for arbitrarily small $\eta\ne0$. This witness is generally parity dressed and need not be a tensor product. Theorem 89.2 gives product contraction above $t_{\rm prod}$. The inherited theorem applies to the full positive class at $T_{\rm full}$, proving the endpoint assertion when the times coincide. $\square$
+
+For example two negative-sign modes ordered with $\beta_1>\beta_2$ give a strict separation in the forward gauge. In the backward gauge all the results use earlier negative neighbors instead. The diagonal unitary $W$ preserves the full problem and Gibbs norm, but can change tensor-product membership; this is an effective product-gauge restriction.
+

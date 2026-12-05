@@ -1,0 +1,13 @@
+**Proposition 95.1 (exact criterion for the unrestricted time).** Let $\beta_*=\max_i\beta_i$ and $T_{\rm full}=\tfrac12\log[B_{\beta_*}(r)/B_{\beta_*}(p)]$. Then $t_\mathcal P=T_{\rm full}$ exactly when some maximal-bias site has no later negative neighbor outside its own block. Otherwise $t_\mathcal P<T_{\rm full}$. In the equality case the inherited unrestricted Theorem 16.1 supplies contraction at the endpoint as well.
+
+Proof. A singleton flip at a maximal-bias site reaches $T_{\rm full}$ without an external parity factor. Any external factor strictly lowers its crossing since $|m_j|<1$ and $T_{\rm full}>0$. A nonmaximal singleton crosses strictly earlier. For $k=|S|\ge2$ its no-spectator crossing also lies strictly below $T_{\rm full}$. Indeed
+
+$$
+\frac1k\log\frac{B_{\sum_{i\in S}\beta_i}(r)}
+{B_{\sum_{i\in S}\beta_i}(p)}
+<\log\frac{B_{\beta_*}(r)}{B_{\beta_*}(p)}.
+\tag{95.1}
+$$
+
+To prove this, integrate $\partial_u\log B_b(u)=[2(u-1)A_u(b)]^{-1}$. The reciprocal identity in inherited Lemma 3.1 shows that $bA_u(b)=uu'/[\coth(b/(2u))+\coth(b/(2u'))]$ strictly increases for $b>0$, while $A_u$ decreases. Hence $kA_u(\sum_{i\in S}\beta_i)\ge kA_u(k\beta_*)>A_u(\beta_*)$ when $\beta_*>0$. At zero cap the same strict inequality follows from $A_u(0)=1/2$ and $k>1$. This proves (95.1). The diagonal crossing is also strictly earlier. There are finitely many sectors, proving the criterion. The attaining singleton direction is its block-internal dressed coherence. $\square$
+

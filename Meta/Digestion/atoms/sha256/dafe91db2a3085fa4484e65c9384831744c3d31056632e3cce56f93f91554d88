@@ -1,0 +1,10 @@
+## 89. Exact local product contraction-time infimum at real exponents
+
+For $u>1$ define
+
+$$
+B_\beta(u)=\frac{\sinh((1-1/u)\beta/2)}{\sinh(\beta/(2u))}\quad(\beta>0),
+\qquad B_0(u)=u-1.
+\tag{89.1}
+$$
+

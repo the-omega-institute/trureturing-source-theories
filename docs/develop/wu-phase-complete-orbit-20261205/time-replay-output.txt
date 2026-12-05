@@ -1,0 +1,3 @@
+PASS 228 exact local-generator identities for all three-mode sign patterns.
+PASS actual three-mode Wick propagation, exact Gibbs moments, and strict fourth-order violation.
+E[V²]=1/6272, E[V⁴]=1/12845056, comparison=2/39325439

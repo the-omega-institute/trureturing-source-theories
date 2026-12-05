@@ -1,0 +1,11 @@
+**Proposition 95.2 (strict singleton, block and full ordering).** Take three modes, $p=2$, $r=4$, $\varepsilon_{13}=\varepsilon_{23}=-1$, $\beta_3=0$, and $\beta_1=\beta_2=\beta$ with $B_\beta(4)=8$. Either sign $\varepsilon_{12}$ is allowed. For the singleton partition and $\mathcal P=\{\{1,2\},\{3\}\}$ one has
+
+$$
+t_{\rm prod}=\frac{\log3}{2}
+< t_\mathcal P=\frac{\log48}{4}
+< T_{\rm full}=\frac{\log8}{2}.
+\tag{95.2}
+$$
+
+Proof. Each cold singleton has an unbiased external spectator, so its crossing is at most $\log8/6$. If $\varepsilon_{12}=-1$, its additional factor can only lower that time. Site 3 crosses at $\log3/2$, and the diagonal time is $\log3/4$. Since $8<3^3$, this gives the first value. Inside the two-site block, either single flip has the one unbiased external spectator and crossing $\log8/6$. For $S=\{1,2\}$ the two external negative strings cancel, so $E_{\{1,2\}}(S)=\varnothing$ and the aligned joint coherence decays as $e^{-2t}$. The identity $B_{2\beta}(4)=1+[(8-1)^2-2]=48$ gives its crossing $\log48/4$. Now $3^2<48<8^2$ proves both strict inequalities and shows that this joint coherence attains the intermediate Hessian threshold. $\square$
+

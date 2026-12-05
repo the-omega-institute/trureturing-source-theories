@@ -1,0 +1,19 @@
+**Proposition 91.2 (one negative neighbor cannot give this ray obstruction).** If $|N_i^+|\le1$, then $M_4\le2M_2^2$. Whenever $BM_2\le1$, every nonzero point of the ray in Proposition 91.1 strictly contracts. Thus an endpoint violation on a single-site pure-coherence ray at $(p,r)=(2,4)$ requires at least two negative spectator neighbors, hence at least three sites.
+
+Proof. With no neighbor the moment ratio is one. With one neighbor let $Y$ be the square of its bracket in (88.4). The difference between the squared values at $Z=+1$ and $Z=-1$ is $4z(1-z)m_j$. The larger value $y_{\max}$ therefore has Gibbs probability $\pi\ge1/2$; in a tie either sign may be selected. Thus
+
+$$
+\mathbb E Y^2\le y_{\max}\mathbb E Y,\qquad
+\mathbb E Y\ge\pi y_{\max},\qquad
+\frac{M_4}{M_2^2}=\frac{\mathbb E Y^2}{(\mathbb E Y)^2}\le\frac1\pi\le2.
+$$
+
+The outer exponential cancels in the ratio. Since $B=1+2\cosh(\beta_i/4)\ge3$,
+
+$$
+2c=\frac{2}{(B-1)^2-2}>\frac{2}{B^2}.
+\tag{91.4}
+$$
+
+The assumed quadratic condition gives $M_4\le2/B^2<2c$. Both terms in the bracket in (91.1) are then nonpositive and its second term is strictly negative for $\delta\ne0$. This proves strict contraction, including temperature ties. The minimality assertion concerns this declared ray class. $\square$
+

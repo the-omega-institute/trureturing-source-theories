@@ -1,0 +1,18 @@
+**Lemma 89.1 (real-exponent sandwiched Hessian, including ties).** Let $D$ be any faithful trace-one diagonal matrix with eigenvalues $\lambda_\alpha$. For centered Hermitian $H$, the expansion of $\log\|I+\eta H\|_{u,D}$ is $\eta^2Q_u(H)+o(\eta^2)$, where
+
+$$
+\begin{aligned}
+Q_u(H)&=\frac{u-1}{2}\sum_\alpha\lambda_\alpha H_{\alpha\alpha}^2
++\sum_{\alpha<\delta}c_u(\lambda_\alpha,\lambda_\delta)|H_{\alpha\delta}|^2,\\
+c_u(a,b)&=(ab)^{1/u}\frac{a^{1-1/u}-b^{1-1/u}}{a^{1/u}-b^{1/u}},
+\qquad c_u(a,a)=(u-1)a.
+\end{aligned} \tag{89.2}
+$$
+
+For binary Gibbs masses $a_i,b_i$ this coefficient is $\sqrt{a_ib_i}B_{\beta_i}(u)$. With a diagonal spectator multiplier $M$, its full coherence contribution is
+$\sqrt{a_ib_i}B_{\beta_i}(u)|z|^2\operatorname{Tr}(D_{-i}M^2)$.
+
+Proof. At $I$, the sandwiched matrix is $D^{1/u}$ and its linear increment is $D^{1/(2u)}HD^{1/(2u)}$. The trace second derivative of its $u$-th power is $u$ times the Fréchet derivative of the $(u-1)$-st power paired with that increment. Its diagonal entries give the first term of (89.2); one conjugate off-diagonal pair gives exactly $c_u(a,b)|H_{\alpha\delta}|^2$ after dividing the logarithm by $u$. The trace first derivative is $u\operatorname{Tr}(DH)=0$, so there is no additional logarithmic second-order term. The derivative on a repeated eigenvalue is the scalar derivative, giving the displayed continuous value. All matrix powers are smooth here for every fixed real $u>1$ because $D>0$.
+
+Substituting $b_i/a_i=e^{\beta_i}$ gives the hyperbolic expression. At a fixed spectator eigenline of Gibbs mass $w$, the endpoint masses are $wa_i,wb_i$; homogeneity of $c_u$ multiplies the contribution by $w$. Summing the squared multiplier over those eigenlines proves the spectator formula. This also covers repeated global masses and $\beta_i=0$. $\square$
+
