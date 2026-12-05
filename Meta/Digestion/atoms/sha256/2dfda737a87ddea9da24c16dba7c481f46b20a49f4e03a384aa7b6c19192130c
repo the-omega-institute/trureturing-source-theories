@@ -1,0 +1,4 @@
+## 462. Sharp ordinary Petz fidelity for every commuting input pair
+
+This append continues §461 at Theory dev `492921f05a940b2b80d5d01402bcd624515d0f85`. All spaces are finite dimensional, logarithms are natural, $f$ is root fidelity, $h(U,V)=\|U-V\|_1/2$, and $d_{\rm B}^2(U,V)=2(1-f(U,V))$. Relative entropy means the actual Umegaki quantity $D(U\Vert V)=\operatorname{Tr}U(\log U-\log V)$; the same trace formula is used for unnormalized positive references inside proofs. Inverses are supported inverses. Restrict channels to the full reference supports; fixed resets give ambient CPTP extensions.
+

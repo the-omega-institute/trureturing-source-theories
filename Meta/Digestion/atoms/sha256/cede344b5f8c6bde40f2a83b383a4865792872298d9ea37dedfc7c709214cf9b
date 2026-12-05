@@ -1,0 +1,19 @@
+**Corollary 465.1 (one ordinary decoder for both actual labels).** Use §421's physical environment compressor $\Phi=T\otimes\mathrm{id}_R:E_0\otimes R\to F_0\otimes R$, $X=\Phi\rho$, $S=\Phi\sigma$, with either Theorem 462.1's or Theorem 464.1's source hypotheses. Put $P_R=\operatorname{Tr}_{E_0}\rho$, $Q_R=\operatorname{Tr}_{E_0}\sigma$, $L=Q_R^{-1/2}P_RQ_R^{-1/2}$, and recompute the benchmarks
+
+$$
+Y=\sqrt\sigma(I_{E_0}\otimes L)\sqrt\sigma,\qquad
+Y_1=\sqrt S(I_{F_0}\otimes L)\sqrt S.
+$$
+
+For the same fixed $\mathcal R=\mathcal R_{\sigma,\Phi}$, every $N\ge1$ satisfies
+
+$$
+\mathcal R^{\otimes N}(Y_1^{\otimes N})=Y^{\otimes N},\qquad
+h(\rho^{\otimes N},\mathcal R^{\otimes N}(X^{\otimes N}))
+\le\varepsilon_N:=\sqrt{1-e^{-Na}}.
+$$
+
+Consequently, for $\mathsf O_N=(\rho^{\otimes N},Y^{\otimes N})$, $\mathsf C_N=(X^{\otimes N},Y_1^{\otimes N})$, source prior $\pi$ and any finite decision problem with loss in $[0,1]$, $r_{\mathsf C_N}\le r_{\mathsf O_N}+\pi\varepsilon_N$. If $a=o(\Delta)$ with $\Delta\downarrow0$ on bounded $N\Delta$ windows, this reverse error vanishes uniformly. Here $\Delta=D(\rho\Vert\sigma)-D(P_R\Vert Q_R)$, $\Delta_T=D(X\Vert S)-D(P_R\Vert Q_R)$ and $a=\Delta-\Delta_T$ is the actual compression loss.
+
+Proof. Supported Petz composition, or direct substitution using $\Phi^*(I_{F_0}\otimes L)=I_{E_0}\otimes L$, gives $\mathcal R(Y_1)=Y$; Kraus images of the reference support justify removing intermediate support projections as in §421. Fidelity multiplicativity gives $f(\rho^{\otimes N},\Gamma^{\otimes N})\ge e^{-Na/2}$, hence the stated half-trace bound and also $d_{\rm B}^2\le2(1-e^{-Na/2})$. Pull an original decision POVM back through $\mathcal R^{\otimes N}$: benchmark loss is unchanged and source loss changes by at most $\varepsilon_N$. This proves the risk inequality with the displayed orientation. The map is independent of $N$, priors and decision losses. For $T=\operatorname{Tr}_{E_0}$ the recomputed experiment is $(X^{\otimes N},X^{\otimes N})$ and $Y=\Gamma$; both identical labels return to $\Gamma^{\otimes N}$. The general forward image benchmark need not be $Y_1$. $\square$
+

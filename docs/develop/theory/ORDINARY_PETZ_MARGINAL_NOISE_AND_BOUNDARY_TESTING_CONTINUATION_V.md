@@ -4799,3 +4799,187 @@ At finite $\xi$, the exact risk representation (457.3) gives $\mathbb E Z_N\le(1
 The variational upper bound and the sine attainment in §461 use the independent GPT Pro review delivered through NyxID, task `b2434345-4276-478f-bd6a-e379d1f257a0`. The proof above uses the exact finite Fourier calculation and the actual two-flag experiment. The sharp collective optimization imposes the flat source spectrum of (454.1).
 
 ## 追加锚（本行以下为增补区）
+
+## 462. Sharp ordinary Petz fidelity for every commuting input pair
+
+This append continues §461 at Theory dev `492921f05a940b2b80d5d01402bcd624515d0f85`. All spaces are finite dimensional, logarithms are natural, $f$ is root fidelity, $h(U,V)=\|U-V\|_1/2$, and $d_{\rm B}^2(U,V)=2(1-f(U,V))$. Relative entropy means the actual Umegaki quantity $D(U\Vert V)=\operatorname{Tr}U(\log U-\log V)$; the same trace formula is used for unnormalized positive references inside proofs. Inverses are supported inverses. Restrict channels to the full reference supports; fixed resets give ambient CPTP extensions.
+
+**Theorem 462.1 (arbitrary commuting inputs and arbitrary outputs).** Let $\rho,\sigma$ be density matrices, $[\rho,\sigma]=0$, $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and let $\Phi$ be any CPTP channel. Put
+
+$$
+X=\Phi(\rho),\quad S=\Phi(\sigma),\quad
+\mathcal R(B)=\sqrt\sigma\,\Phi^*(S^{-1/2}BS^{-1/2})\sqrt\sigma,\quad
+\Gamma=\mathcal R(X),\quad a=D(\rho\Vert\sigma)-D(X\Vert S).
+$$
+
+Then, without any output commutation, likelihood cap or rank bound,
+
+$$
+-2\log f(\rho,\Gamma)\le a,\qquad
+\|\rho-\Gamma\|_1^2\le4(1-e^{-a})\le4a.
+\tag{462.1}
+$$
+
+Proof. On the reference supports $\mathcal R$ is CPTP: $\operatorname{Tr}\mathcal R(B)=\operatorname{Tr}S S^{-1/2}BS^{-1/2}=\operatorname{Tr}B$, and $\mathcal R(S)=\sigma$. First assume $\rho>0$ there, so $X>0$ on $\operatorname{supp}S$. Define
+
+$$
+C=\Phi^*(S^{-1/2}XS^{-1/2}),\quad Z=\sqrt\rho C\sqrt\rho,\quad
+T=\sqrt X S^{-1/2}\sqrt X,\quad m=\operatorname{Tr}T^2=\operatorname{Tr}Z,
+\quad \omega=T^2/m,\quad\chi=Z/m.
+$$
+
+All logarithms below are of positive matrices on these supports. The source-anchored auxiliary channel
+
+$$
+\Psi(B)=\sqrt\rho\,\Phi^*(X^{-1/2}BX^{-1/2})\sqrt\rho
+$$
+
+is CPTP by the same trace calculation, and $\Psi(X)=\rho$, $\Psi(T^2)=Z$. Thus $D(X\Vert\omega)-D(\rho\Vert\chi)\ge0$ by data processing.
+The other nonnegative term needed in the complementary identity is
+
+$$
+\operatorname{Tr}X\log T-D(X\Vert\sqrt S)\ge0.
+$$
+
+Here is a direct proof. Diagonalize $X^{-1/2}\sqrt S X^{-1/2}=\sum_j c_j P_j$, put $u_j=\operatorname{Tr}XP_j$ and $\tau_j=\sqrt X P_j\sqrt X/u_j$. The preparation channel sends the positive lists $(u_j)$ and $(c_ju_j)$ to $X$ and $\sqrt S$. Classical-to-quantum data processing, with reference normalization canceled, gives $D(X\Vert\sqrt S)\le\sum_j u_j\log(1/c_j)=\operatorname{Tr}X\log T$.
+Expanding logarithms now gives exactly the order-one complementary identity of continuation I, Theorem 59.2:
+
+$$
+\begin{aligned}
+\log m-D(X\Vert S)-D(\rho\Vert\chi)
+={}&2[\operatorname{Tr}X\log T-D(X\Vert\sqrt S)]\\
+&+D(X\Vert\omega)-D(\rho\Vert\chi)\ge0.
+\end{aligned}
+$$
+
+In particular the normalization cancels: $D(\rho\Vert Z)\le-D(X\Vert S)$. This use of Theorem 59.2 assumes neither its equality conditions nor commutation of $\rho$ with $C$. It yields
+
+$$
+a\ge D(\rho\Vert\sigma)+D(\rho\Vert Z)
+=2D(\rho\Vert G/g)-2\log g\ge-2\log g,
+\quad G=e^{(\log\sigma+\log Z)/2},\quad g=\operatorname{Tr}G.
+$$
+
+Golden–Thompson and trace-norm duality give
+
+$$
+g\le\operatorname{Tr}\sqrt\sigma\sqrt Z
+\le\|\sqrt\sigma\sqrt Z\|_1
+=\operatorname{Tr}\sqrt{\sqrt\sigma Z\sqrt\sigma}.
+$$
+
+Use input commutation precisely here: $\sqrt\sigma Z\sqrt\sigma=\sqrt\rho\Gamma\sqrt\rho$. The last trace is therefore the fidelity of the actual ordinary return, including all its coherences. This proves the logarithmic bound. The upper Fuchs–van de Graaf inequality gives $\|\rho-\Gamma\|_1^2\le4(1-f(\rho,\Gamma)^2)$, proving (462.1).
+For a nonfaithful source use $\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\sigma$. The reference and recovery map stay fixed, $X_\varepsilon=(1-\varepsilon)X+\varepsilon S$, and $\Gamma_\varepsilon=(1-\varepsilon)\Gamma+\varepsilon\sigma$. Entropy and fidelity are continuous on these fixed finite reference supports as $\varepsilon\downarrow0$. Initial support restriction handles singular references. $\square$
+
+The logarithmic coefficient is sharp. For any $t>0$, take $\rho=|0\rangle\langle0|$, $\sigma=\operatorname{diag}(e^{-t},1-e^{-t})$ and a constant channel preparing a pure state. Its ordinary return is $\sigma$, $a=t$ and $f^2=e^{-t}$, giving equality in the first bound.
+
+## 463. Three likelihoods, faithful physical inputs and a retained qubit
+
+**Proposition 463.1 (sharp trace coefficient four).** The supremum of $\|\rho-\mathcal R_{\sigma,\operatorname{Tr}_E}(\operatorname{Tr}_E\rho)\|_1^2/a$ over faithful commuting physical inputs with positive loss $a$, exactly three distinct likelihoods and retained dimension two is four.
+
+Proof. For $0<x<1/10$ set
+
+$$
+\begin{gathered}
+\rho_2=\operatorname{diag}(x,1-x),\quad\sigma_2=\operatorname{diag}(1-x,x),\quad
+c=\frac{1-x^2}{1+x^2},\quad s=\frac{2x}{1+x^2},\quad
+E=\begin{pmatrix}c^2&cs\\cs&s^2\end{pmatrix},\\
+r=x+(1-2x)s^2,\quad S_0=\operatorname{diag}(1-r,r),\quad
+X_0=\operatorname{diag}(r,1-r).
+\end{gathered}
+$$
+
+The projective measurement $\Phi_2(B)=\operatorname{diag}(\operatorname{Tr}EB,\operatorname{Tr}(I-E)B)$ is CPTP, with actual outputs $X_0,S_0$ and return
+
+$$
+\Gamma_2=\sqrt{\sigma_2}\left[\frac r{1-r}E+\frac{1-r}r(I-E)\right]\sqrt{\sigma_2}.
+$$
+
+For $F(u)=(1-2u)\log((1-u)/u)$ its actual entropy loss is $a_2=F(x)-F(r)$. Since $r=x+4x^2+O(x^3)$ and $F'(x)=-1/x+O(\log(1/x))$, Taylor expansion gives $a_2=4x+O(x^2\log(1/x))$; the second-order remainder is $O(x^2)$ because $F''(u)=O(x^{-2})$ between $x$ and $r$.
+Directly, $(\Gamma_2)_{12}=\sqrt{x(1-x)}cs[r/(1-r)-(1-r)/r]=-2\sqrt x+O(x^{3/2})$, and $(\Gamma_2)_{11}-x=O(x)$. A traceless Hermitian two-by-two matrix with diagonal $d,-d$ and off-diagonal $z$ has squared trace norm $4(d^2+|z|^2)$. Hence $\|\rho_2-\Gamma_2\|_1^2=16x+O(x^2)$.
+Now put $\eta=x^3$ and use the actual three-dimensional POVM
+
+$$
+\begin{gathered}
+\sigma_3=(1-\eta)\sigma_2\oplus\eta,\quad
+\rho_3=(1-\eta)\rho_2\oplus\eta,\quad
+E_0=E\oplus(1-r),\quad E_1=I_3-E_0,\\
+\Phi_3(B)=\operatorname{diag}(\operatorname{Tr}E_0B,\operatorname{Tr}E_1B),\quad
+\Phi_3(\sigma_3)=S_0,\quad X_\eta=\Phi_3(\rho_3)=(1-\eta)X_0+\eta S_0,\\
+\Gamma_3=[(1-\eta)^2\Gamma_2+\eta(1-\eta)\sigma_2]\oplus\eta.
+\end{gathered}
+$$
+
+The return formula follows by substituting $S_0^{-1/2}X_\eta S_0^{-1/2}=(1-\eta)S_0^{-1/2}X_0S_0^{-1/2}+\eta I$ into the ordinary map. The faithful inputs have exactly the likelihoods $x/(1-x),(1-x)/x,1$. Their true loss is
+
+$$
+a_3=(1-\eta)F(x)-D(X_\eta\Vert S_0)
+=a_2+O(\eta\log(1/x))=4x+o(x),\quad
+\|\rho_3-\Gamma_3\|_1^2=16x+o(x).
+$$
+
+The entropy estimate uses the binary relative-entropy derivative on probabilities between $r$ and $r+\eta(1-2r)$; its magnitude is $O(\log(1/x))$. The return formula changes the trace error by $O(\eta)$. The quotient thus tends to four, with positive loss for small $x$.
+For an actual partial trace, let $H=\mathbb C^3$, $F=R=\mathbb C^2$, $E_{\rm env}=H\otimes F$, and define
+
+$$
+Vv=\sum_{j=0}^1\sqrt{E_j}v\otimes|j\rangle_F\otimes|j\rangle_R,
+\quad\rho'=V\rho_3V^*,\quad\sigma'=V\sigma_3V^*.
+$$
+
+Then $V^*V=I$, $\operatorname{Tr}_{E_{\rm env}}(VBV^*)=\Phi_3(B)$, and $V^*(I\otimes M)V=\Phi_3^*(M)$. Since $\sqrt{\sigma'}=V\sqrt{\sigma_3}V^*$, the actual ordinary partial-trace return is $V\Gamma_3V^*$. Isometric invariance preserves both input entropy and trace error; the output entropy is already the same actual qubit entropy.
+To make the physical inputs faithful on the entire product, put $Q_\perp=I-VV^*$, $d=\operatorname{rank}Q_\perp=9$ and, for $0<\varepsilon<1$, set
+
+$$
+\rho_{x,\varepsilon}=(1-\varepsilon)\rho'+\varepsilon Q_\perp/d,\qquad
+\sigma_{x,\varepsilon}=(1-\varepsilon)\sigma'+\varepsilon Q_\perp/d.
+$$
+
+They commute, are faithful, and still have exactly the same three likelihoods; the new block has likelihood one. Their input entropy is exactly $(1-\varepsilon)D(\rho_3\Vert\sigma_3)$. At fixed $x$ the original qubit reference is positive definite, so the output entropy and the recomputed actual Petz return converge as $\varepsilon\downarrow0$. Choose $\varepsilon(x)>0$ so the loss change and the sum of source and return trace-norm changes are at most $x^2$. The limiting quotient remains four. Theorem 462.1 supplies the matching upper bound. $\square$
+
+## 464. Pure output with a reference-invariant source support
+
+**Theorem 464.1 (noncommuting states inside the source support).** In the finite supported setup of Theorem 462.1, replace input commutation by $X=|\psi\rangle\langle\psi|$ and $[P,\sigma]=0$, where $P=\operatorname{supp}\rho$. Set $s_0=\operatorname{Tr}\sigma P$, $\sigma_0=P\sigma P/s_0$ and $\gamma=s_0\langle\psi,S^{-1/2}\psi\rangle^2$. Then
+
+$$
+P\Gamma P=\gamma\sigma_0,\qquad
+f(\rho,\Gamma)=\sqrt\gamma f(\rho,\sigma_0),
+$$
+
+and both bounds (462.1) hold. Commutation of $\rho$ and $\sigma$ inside $P$ is unnecessary.
+
+Proof. Every positive $A$ supported by $P$ satisfies $A\le c\rho$ for some $c$, since $\rho$ is faithful there. Positivity forces $\Phi(A)$ to be supported by the rank-one $X$, and trace preservation gives $\Phi(A)=\operatorname{Tr}(A)X$. By linearity and duality, $P\Phi^*(M)P=\operatorname{Tr}(XM)P$ for every $M$. With $M=S^{-1/2}XS^{-1/2}$ and $[P,\sqrt\sigma]=0$, this proves the exact compression. Sandwiching by $\sqrt\rho$ proves the exact fidelity factor, even if $\Gamma$ has cross-support coherences.
+The input entropy splits as $D(\rho\Vert\sigma)=D(\rho\Vert\sigma_0)-\log s_0$, whereas $D(X\Vert S)=-\langle\psi,\log S\,\psi\rangle$. Scalar exponential Jensen in the spectral basis of $S$ gives
+
+$$
+\langle\psi,S^{-1/2}\psi\rangle\ge e^{-\langle\psi,\log S\,\psi\rangle/2},\qquad
+-\log\gamma\le-\log s_0+\langle\psi,\log S\,\psi\rangle.
+$$
+
+The standard entropy–fidelity inequality $-2\log f(\rho,\sigma_0)\le D(\rho\Vert\sigma_0)$ follows by scalar exponential Jensen with weights $p_i|\langle u_i,v_j\rangle|^2$ in the spectral bases of the two states, and $f\ge\operatorname{Tr}\sqrt\rho\sqrt{\sigma_0}$. Combining it with the exact factor gives $-2\log f(\rho,\Gamma)\le a$. Fuchs–van de Graaf proves the trace bound. All calculations take place on the actual reference supports. $\square$
+
+## 465. The fixed reverse product experiment
+
+**Corollary 465.1 (one ordinary decoder for both actual labels).** Use §421's physical environment compressor $\Phi=T\otimes\mathrm{id}_R:E_0\otimes R\to F_0\otimes R$, $X=\Phi\rho$, $S=\Phi\sigma$, with either Theorem 462.1's or Theorem 464.1's source hypotheses. Put $P_R=\operatorname{Tr}_{E_0}\rho$, $Q_R=\operatorname{Tr}_{E_0}\sigma$, $L=Q_R^{-1/2}P_RQ_R^{-1/2}$, and recompute the benchmarks
+
+$$
+Y=\sqrt\sigma(I_{E_0}\otimes L)\sqrt\sigma,\qquad
+Y_1=\sqrt S(I_{F_0}\otimes L)\sqrt S.
+$$
+
+For the same fixed $\mathcal R=\mathcal R_{\sigma,\Phi}$, every $N\ge1$ satisfies
+
+$$
+\mathcal R^{\otimes N}(Y_1^{\otimes N})=Y^{\otimes N},\qquad
+h(\rho^{\otimes N},\mathcal R^{\otimes N}(X^{\otimes N}))
+\le\varepsilon_N:=\sqrt{1-e^{-Na}}.
+$$
+
+Consequently, for $\mathsf O_N=(\rho^{\otimes N},Y^{\otimes N})$, $\mathsf C_N=(X^{\otimes N},Y_1^{\otimes N})$, source prior $\pi$ and any finite decision problem with loss in $[0,1]$, $r_{\mathsf C_N}\le r_{\mathsf O_N}+\pi\varepsilon_N$. If $a=o(\Delta)$ with $\Delta\downarrow0$ on bounded $N\Delta$ windows, this reverse error vanishes uniformly. Here $\Delta=D(\rho\Vert\sigma)-D(P_R\Vert Q_R)$, $\Delta_T=D(X\Vert S)-D(P_R\Vert Q_R)$ and $a=\Delta-\Delta_T$ is the actual compression loss.
+
+Proof. Supported Petz composition, or direct substitution using $\Phi^*(I_{F_0}\otimes L)=I_{E_0}\otimes L$, gives $\mathcal R(Y_1)=Y$; Kraus images of the reference support justify removing intermediate support projections as in §421. Fidelity multiplicativity gives $f(\rho^{\otimes N},\Gamma^{\otimes N})\ge e^{-Na/2}$, hence the stated half-trace bound and also $d_{\rm B}^2\le2(1-e^{-Na/2})$. Pull an original decision POVM back through $\mathcal R^{\otimes N}$: benchmark loss is unchanged and source loss changes by at most $\varepsilon_N$. This proves the risk inequality with the displayed orientation. The map is independent of $N$, priors and decision losses. For $T=\operatorname{Tr}_{E_0}$ the recomputed experiment is $(X^{\otimes N},X^{\otimes N})$ and $Y=\Gamma$; both identical labels return to $\Gamma^{\otimes N}$. The general forward image benchmark need not be $Y_1$. $\square$
+
+## 466. Sources and scope of the commuting and pure-output append
+
+These are `repo-derived` ordinary-math claims from `commuting-all-proof.txt`, `physical-partial-trace.txt` and the pure-output sector of `proof.txt` in `petz-q61-frontier-20261206/petz-fidelity-sectors`. The complementary identity is continuation I, Theorem 59.2; the physical decoder setup is §421. The proofs above establish arbitrary finite commuting input pairs and the separate pure-output extension under reference-invariant source support. They make no unrestricted noncommuting-source claim and do not contradict §453, where that invariant-support hypothesis is absent. No Lean verification, frozen coverage or publication is asserted. The owner retains final review and publication authority.
+
+## 追加锚（本行以下为增补区）

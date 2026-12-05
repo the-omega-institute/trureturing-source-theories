@@ -1,0 +1,69 @@
+**Theorem 462.1 (arbitrary commuting inputs and arbitrary outputs).** Let $\rho,\sigma$ be density matrices, $[\rho,\sigma]=0$, $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and let $\Phi$ be any CPTP channel. Put
+
+$$
+X=\Phi(\rho),\quad S=\Phi(\sigma),\quad
+\mathcal R(B)=\sqrt\sigma\,\Phi^*(S^{-1/2}BS^{-1/2})\sqrt\sigma,\quad
+\Gamma=\mathcal R(X),\quad a=D(\rho\Vert\sigma)-D(X\Vert S).
+$$
+
+Then, without any output commutation, likelihood cap or rank bound,
+
+$$
+-2\log f(\rho,\Gamma)\le a,\qquad
+\|\rho-\Gamma\|_1^2\le4(1-e^{-a})\le4a.
+\tag{462.1}
+$$
+
+Proof. On the reference supports $\mathcal R$ is CPTP: $\operatorname{Tr}\mathcal R(B)=\operatorname{Tr}S S^{-1/2}BS^{-1/2}=\operatorname{Tr}B$, and $\mathcal R(S)=\sigma$. First assume $\rho>0$ there, so $X>0$ on $\operatorname{supp}S$. Define
+
+$$
+C=\Phi^*(S^{-1/2}XS^{-1/2}),\quad Z=\sqrt\rho C\sqrt\rho,\quad
+T=\sqrt X S^{-1/2}\sqrt X,\quad m=\operatorname{Tr}T^2=\operatorname{Tr}Z,
+\quad \omega=T^2/m,\quad\chi=Z/m.
+$$
+
+All logarithms below are of positive matrices on these supports. The source-anchored auxiliary channel
+
+$$
+\Psi(B)=\sqrt\rho\,\Phi^*(X^{-1/2}BX^{-1/2})\sqrt\rho
+$$
+
+is CPTP by the same trace calculation, and $\Psi(X)=\rho$, $\Psi(T^2)=Z$. Thus $D(X\Vert\omega)-D(\rho\Vert\chi)\ge0$ by data processing.
+The other nonnegative term needed in the complementary identity is
+
+$$
+\operatorname{Tr}X\log T-D(X\Vert\sqrt S)\ge0.
+$$
+
+Here is a direct proof. Diagonalize $X^{-1/2}\sqrt S X^{-1/2}=\sum_j c_j P_j$, put $u_j=\operatorname{Tr}XP_j$ and $\tau_j=\sqrt X P_j\sqrt X/u_j$. The preparation channel sends the positive lists $(u_j)$ and $(c_ju_j)$ to $X$ and $\sqrt S$. Classical-to-quantum data processing, with reference normalization canceled, gives $D(X\Vert\sqrt S)\le\sum_j u_j\log(1/c_j)=\operatorname{Tr}X\log T$.
+Expanding logarithms now gives exactly the order-one complementary identity of continuation I, Theorem 59.2:
+
+$$
+\begin{aligned}
+\log m-D(X\Vert S)-D(\rho\Vert\chi)
+={}&2[\operatorname{Tr}X\log T-D(X\Vert\sqrt S)]\\
+&+D(X\Vert\omega)-D(\rho\Vert\chi)\ge0.
+\end{aligned}
+$$
+
+In particular the normalization cancels: $D(\rho\Vert Z)\le-D(X\Vert S)$. This use of Theorem 59.2 assumes neither its equality conditions nor commutation of $\rho$ with $C$. It yields
+
+$$
+a\ge D(\rho\Vert\sigma)+D(\rho\Vert Z)
+=2D(\rho\Vert G/g)-2\log g\ge-2\log g,
+\quad G=e^{(\log\sigma+\log Z)/2},\quad g=\operatorname{Tr}G.
+$$
+
+Golden–Thompson and trace-norm duality give
+
+$$
+g\le\operatorname{Tr}\sqrt\sigma\sqrt Z
+\le\|\sqrt\sigma\sqrt Z\|_1
+=\operatorname{Tr}\sqrt{\sqrt\sigma Z\sqrt\sigma}.
+$$
+
+Use input commutation precisely here: $\sqrt\sigma Z\sqrt\sigma=\sqrt\rho\Gamma\sqrt\rho$. The last trace is therefore the fidelity of the actual ordinary return, including all its coherences. This proves the logarithmic bound. The upper Fuchs–van de Graaf inequality gives $\|\rho-\Gamma\|_1^2\le4(1-f(\rho,\Gamma)^2)$, proving (462.1).
+For a nonfaithful source use $\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\sigma$. The reference and recovery map stay fixed, $X_\varepsilon=(1-\varepsilon)X+\varepsilon S$, and $\Gamma_\varepsilon=(1-\varepsilon)\Gamma+\varepsilon\sigma$. Entropy and fidelity are continuous on these fixed finite reference supports as $\varepsilon\downarrow0$. Initial support restriction handles singular references. $\square$
+
+The logarithmic coefficient is sharp. For any $t>0$, take $\rho=|0\rangle\langle0|$, $\sigma=\operatorname{diag}(e^{-t},1-e^{-t})$ and a constant channel preparing a pure state. Its ordinary return is $\sigma$, $a=t$ and $f^2=e^{-t}$, giving equality in the first bound.
+

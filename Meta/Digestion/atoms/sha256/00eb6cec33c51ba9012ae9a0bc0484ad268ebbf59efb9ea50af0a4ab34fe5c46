@@ -1,0 +1,4 @@
+## 466. Sources and scope of the commuting and pure-output append
+
+These are `repo-derived` ordinary-math claims from `commuting-all-proof.txt`, `physical-partial-trace.txt` and the pure-output sector of `proof.txt` in `petz-q61-frontier-20261206/petz-fidelity-sectors`. The complementary identity is continuation I, Theorem 59.2; the physical decoder setup is §421. The proofs above establish arbitrary finite commuting input pairs and the separate pure-output extension under reference-invariant source support. They make no unrestricted noncommuting-source claim and do not contradict §453, where that invariant-support hypothesis is absent. No Lean verification, frozen coverage or publication is asserted. The owner retains final review and publication authority.
+
