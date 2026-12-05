@@ -1978,3 +1978,349 @@ The sharp collective regime in §§405–407 is $N\Delta r^2\to\lambda>0$ with $
 All new claims remain ordinary mathematical statements, with proof independently under review. This intake asserts no review approval, numerical certification, Lean/kernel verification, frozen coverage or official formal acceptance. The ledger retains new claims as outstanding. Constructing uniformly bounded-output compressors for every strict input, producing a true strict above-six seed, and resolving unrestricted $C(2)=6$ remain open. The user owns scope, the parent owns publication, and this worker implements the append and local scoped ingestion only.
 
 ## 追加锚（本行以下为增补区）
+
+## 409. Audited source sharpness with the actual discarded entropy
+
+This appendix adds the source obstruction missing from §§400–408 and then phase-matches it to the benchmark witness of §404. Sections 410–413 prove a separation between two specified classes of common physical reverse channels. They do not change the exact testing limits or any earlier text. All notation, supported powers and CPTP completions are those of Definitions 391.1 and 400.1; in particular the error called sharp below is the squared Bures distance $d_{\rm B}^2=2(1-f)$, and $d_1$ denotes half trace distance.
+
+**Theorem 409.1 (source-side order $1/r$ under true loss).** Fix $0<\kappa<1/2$. There are physical environmental pooling channels, supported sources and references with identical faithful retained-qubit marginal, and $h_m=1/m$, $r_m=\tanh(\pi/(2m))$, for which the actual discarded entropy $a_m=\Theta(m^{-1})$ and
+
+$$
+d_{\rm B}^2(\rho_m,\mathcal R^{(h_m)}(\rho'_m))
+=\Theta(a_m/r_m)=\Theta(1).
+\tag{409.1}
+$$
+
+The lower bound holds for every probability mixture of the actual rotations supported in $[-1/m,1/m]$. Fully faithful versions exist. With an additional retained environmental spectator of active mass $w_m=m^{-2}$, their true losses and errors satisfy
+
+$$
+\widetilde\Delta_m\sim m^{-1},\qquad
+\widetilde a_m=\Theta(m^{-3})=o(\widetilde\Delta_m),\qquad
+d_{\rm B}^2(\widetilde\rho_m,
+\mathcal R^{(h_m)}(\widetilde\rho'_m))
+=\Theta(m^{-2})=\Theta(\widetilde a_m/r_m).
+\tag{409.2}
+$$
+
+Both ordinary benchmarks are the actual references and are returned exactly by every rotation. This is order sharpness for the indicated window family; it asserts neither an optimal numerical constant nor a lower bound against arbitrary reverse channels.
+
+Proof. On an $m$-dimensional port put
+
+$$
+s_j=e^{-2j}/Z_m,\quad S=\operatorname{diag}(s_j),\quad
+u_j=m^{-1/2},\quad v_j=\sqrt{s_j},\quad U=uu^\dagger,\quad
+B=\frac\kappa m vv^\dagger,\quad A=S-B.
+\tag{409.3}
+$$
+
+The environment is $F_A\oplus F_B$. Its two Kraus operators identify the two copies of $F$, so $T(Z)=Z_{AA}+Z_{BB}$ and $T$ is CPTP. Tensor with the identity on the retained qubit. For a fixed faithful qubit density $\vartheta$ take $\sigma=(A\oplus B)\otimes\vartheta$ and $\rho=(U\oplus0)\otimes\vartheta$. Their images are $S\otimes\vartheta$ and $U\otimes\vartheta$ and $P=Q=\vartheta$. Since
+
+$$
+S^{-1/2}BS^{-1/2}=\kappa P_{\boldsymbol 1},\qquad
+A=S^{1/2}(I-\kappa P_{\boldsymbol 1})S^{1/2}>0,
+$$
+
+the source entropy is finite on its actual support. Direct evaluation, with no changed reference, gives
+
+$$
+\begin{aligned}
+D(\rho\Vert\sigma)&=-\langle u,\log A\,u\rangle,\\
+D(\rho'\Vert\sigma')&=-\langle u,\log S\,u\rangle
+=(m-1)+\log Z_m,\\
+a_m&=\frac\kappa m\int_0^\infty
+\frac{|\langle u,(S+yI)^{-1}v\rangle|^2}
+{1-(\kappa/m)\langle v,(S+yI)^{-1}v\rangle}\,dy.
+\end{aligned}
+\tag{409.4}
+$$
+
+The last equality is the positive-resolvent formula for $\log S-\log A$ followed by the rank-one inverse identity. Its denominator is between $1-\kappa$ and $1$. Integrating each scalar resolvent product gives
+
+$$
+I_m=\frac1m\sum_{i,j=0}^{m-1}G(i-j)
+=1+\frac2m\sum_{k=1}^{m-1}(m-k)\frac{k}{\sinh k},\qquad
+G(z)=\frac z{\sinh z},\quad G(0)=1.
+\tag{409.5}
+$$
+
+Thus $\kappa I_m/m\le a_m\le\kappa I_m/[m(1-\kappa)]$ and $1\le I_m\le1+2\sum_{k\ge1}k/\sinh k<\infty$.
+
+The actual rotated reverse has output blocks
+
+$$
+\mathcal R_t(Z)_C=C^{(1+it)/2}S^{-(1+it)/2}
+Z S^{-(1-it)/2}C^{(1-it)/2},\qquad C=A,B.
+\tag{409.6}
+$$
+
+Summing block traces proves trace preservation, and $\mathcal R_t(S)=A\oplus B$. The retained $\vartheta$ factors cancel. The probability of the wrong flag is exactly
+
+$$
+p_m(t)=\frac\kappa{m^2}\left|\sum_{j=0}^{m-1}e^{ijt}\right|^2.
+\tag{409.7}
+$$
+
+For $|t|\le1/m$, its real-part bound is $p_m(t)\ge\kappa\cos^2(1)$. The source has zero wrong-flag probability. Measurement monotonicity gives $d_1\ge p_m$ and $d_{\rm B}^2\ge2(1-\sqrt{1-p_m})\ge p_m$, also after any such time mixture. The upper bound $d_{\rm B}^2\le2$, together with $a_m/r_m=\Theta(1)$, proves (409.1). For the normalized logistic window the exact flag probability has the limit
+
+$$
+\overline p_m\longrightarrow\frac\kappa2\int_{-1}^1
+\left[\frac{\sin(w/2)}{w/2}\right]^2dw>0.
+\tag{409.8}
+$$
+
+Indeed, after $t=w/m$, the density $\beta(w/m)/(mr_m)$ tends uniformly to $1/2$, and the normalized Dirichlet sum tends uniformly to $\int_0^1e^{ixw}dx$.
+
+For faithfulness set $\alpha=\operatorname{Tr}B=\kappa/m$,
+$B_\eta=(1-\eta)B+\eta\alpha S$, $A_\eta=S-B_\eta$, and
+$\rho_\eta=(1-\eta)(U\oplus0)+\eta(A_\eta\oplus B_\eta)$, with the same qubit factor. Both reference blocks and source are positive. At fixed $m$, the $B$-block contribution to the actual joint entropy is exactly $\eta\alpha\log\eta$; the $A$ block and encoded entropy converge by matrix-entropy continuity and positivity of $A,S$. Hence one may choose $\eta_m>0$ with entropy errors $o(m^{-1})$ and $o(1)$ as required. There is no uniform logarithm estimate at the singular $B$ endpoint. The wrong-flag probability for the old pure input and new reference is exactly $(1-\eta)p_m(t)+\eta\alpha$, uniformly in all real $t$. Mixing the source leaves flag contrast $(1-\eta)[(1-\eta)\overline p_m+\eta\alpha]$. Its classical Bures lower bound remains positive, while benchmark recovery remains exact.
+
+Finally take equally weighted direct sums of this faithful active pair, of mass $w_m$, with an identical source/reference spectator of mass $1-w_m$, and retain the outer flag in $T$. Relative entropy and squared Bures error scale exactly by $w_m$; half trace distance does also. The true input loss is
+$\widetilde\Delta_m=w_m[(m-1)+\log Z_m+a_m+o(1)]\sim m^{-1}$, and the encoded loss differs by precisely $\widetilde a_m=w_m a_{m,\eta_m}$. This proves (409.2). At $N_m\widetilde\Delta_m\to\lambda>0$, $N_m\widetilde a_m/r_m\to0$; the dilution itself gives no macroscopic reverse obstruction in that bounded true-loss window. $\square$
+
+## 410. Phase-matched sectors and the rotational-family sharpness theorem
+
+**Theorem 410.1 (one faithful pair against every global-time law).** For every sufficiently large integer $m$ there is a finite physical pair $\rho_m,\sigma_m>0$, an environmental CPTP map $\Phi_m=T_m\otimes\mathrm{id}_R$, and uniformly faithful qubit reference $Q_m$, with the actual objects of (400.1), such that
+
+$$
+a_m=\Theta(m^{-4}),\qquad
+\Delta_m\sim\frac2{3m},\qquad
+\Gamma_m\sim\frac{2-\sqrt3}{6m^2}.
+\tag{410.1}
+$$
+
+Write $X_m=\Phi_m(\rho_m)$, and for any Borel probability measure $\nu$ on $\mathbb R$ let $\mathcal R_\nu=\int\mathcal R_t\,d\nu(t)$, using this pair's actual rotated maps. There are constants $0<c<C<\infty$, independent of $m$ and $\nu$, such that
+
+$$
+c m^{-3}\le
+\inf_{\nu\in\mathcal P(\mathbb R)}
+\max\{d_{\rm B}^2(\rho_m,\mathcal R_\nu(X_m)),
+       d_{\rm B}^2(Y_m,\mathcal R_\nu(Y_{1,m}))\}
+\le C m^{-3}
+=\Theta(a_m^{2/3}\Gamma_m^{1/6}).
+\tag{410.2}
+$$
+
+The infimum permits full knowledge of the physical pair, but one law must act on both hypotheses. The same faithful sequence, chosen independently of any time law or copy number, also has the collective property of Theorem 411.1 and the better common channel of Theorem 413.1. The dimensions may grow with $m$.
+
+Proof, construction before faithful rounding. Put $\epsilon=1/m$, $x=\sqrt\epsilon$, $\omega=(\log3)/2$, and $b_m=\epsilon/m^2=m^{-3}$. Use the supported benchmark sector of (404.2)–(404.4), denoted by a superscript $\mathrm b$. Thus its source is $P=|e_0\rangle\langle e_0|$ on the retained bright environmental block; its two rare reference blocks are $JA_sJ^\dagger/4$, with $A_s=(I_2+sX/2)/3\oplus[1/3]$ and retained rays
+$e_1,xe_0+\sqrt{1-\epsilon}e_1,-xe_0+\sqrt{1-\epsilon}e_1$.
+The encoder keeps the bright block and pools the rare blocks. Its actual qubit reference is $Q=\operatorname{diag}(q,1-q)$, $q=1/2+\epsilon/3$. Both joint divergences are $\log2$, its discarded entropy is zero, and its true retained loss is $\log(2q)$.
+
+On a separate source sector $\mathrm s$ use (409.3), now with the phase-matched spectrum
+
+$$
+s_j=e^{-2\omega j}/Z_{m,\omega},\quad
+S=\operatorname{diag}(s_j),\quad U=uu^\dagger,\quad
+B=(\kappa/m)vv^\dagger,\quad A=S-B,
+\qquad
+\rho^{\mathrm s}=(U\oplus0)\otimes P,\quad
+\sigma^{\mathrm s}=(A\oplus B)\otimes Q.
+\tag{410.3}
+$$
+
+Pool its two flags as in §409. Its retained marginals are exactly the same $P,Q$ as those of the benchmark sector. Let $a^{\mathrm s}$ be its actual discarded entropy. Repeating (409.4)–(409.5) with $G(\omega(i-j))$ gives
+
+$$
+\frac\kappa m\le a^{\mathrm s}\le
+\frac{\kappa C_\omega}{m(1-\kappa)},\qquad
+C_\omega=1+2\sum_{k\ge1}\frac{\omega k}{\sinh(\omega k)}<\infty,
+\qquad
+\Delta^{\mathrm s}=\omega(m-1)+\log Z_{m,\omega}+a^{\mathrm s}.
+\tag{410.4}
+$$
+
+The qubit divergence cancels in this true retained loss. Form the equal-mass direct sums
+
+$$
+\rho=(1-b_m)\rho^{\mathrm b}\oplus b_m\rho^{\mathrm s},\qquad
+\sigma=(1-b_m)\sigma^{\mathrm b}\oplus b_m\sigma^{\mathrm s},
+\tag{410.5}
+$$
+
+and have the environmental encoder retain this outer label. This is one physical channel, not a choice depending on the unknown hypothesis. Both sectors have the same retained marginals, so the global likelihood is the same $L=P/q$ on each. All block masses cancel in the Petz factors. The actual ordinary and recomputed benchmarks are
+
+$$
+\begin{aligned}
+Y&=(1-b_m)Y^{\mathrm b}\oplus b_m[(A\oplus B)\otimes P],\\
+Y_1&=(1-b_m)Y_1^{\mathrm b}\oplus b_m[S\otimes P],\\
+a&=b_m a^{\mathrm s},\\
+\Delta&=(1-b_m)\log(2q)+b_m\Delta^{\mathrm s},\\
+\Gamma&=(1-b_m)\frac{(2-\sqrt3)(\epsilon/q)^2}{24}.
+\end{aligned}
+\tag{410.6}
+$$
+
+In particular the source-sector benchmark is exact under every rotation and contributes zero Gram defect. Equations (410.4)–(410.6) prove the three scales before rounding. Section 411 proves the lower bounds, §412 proves them for a single faithful sequence with the actual recomputed objects, and §401 with $h=1/m$ gives the upper bound: $r=\Theta(m^{-1})$, $a/r=O(m^{-3})$ and $Kr^2\sqrt\Gamma=O(m^{-3})$. This completes (410.2) after that rounding. $\square$
+
+## 411. A pointwise obstruction and arbitrary correlated product rotations
+
+**Theorem 411.1 (all collective time laws on the same pair).** Let $b_m=m^{-3}$. For the faithful sequence in Theorem 410.1 there are $c>0$ and $e_m=o(b_m)$ such that for every positive integer $N$ and every Borel probability law $\mu$ on $\mathbb R^N$, the common CPTP channel
+
+$$
+\mathcal M_{m,N,\mu}=\int_{\mathbb R^N}
+\bigotimes_{i=1}^N\mathcal R_{t_i}\,d\mu(t_1,\ldots,t_N)
+\tag{411.1}
+$$
+
+satisfies
+
+$$
+\begin{aligned}
+\max\{&d_1(\rho_m^{\otimes N},\mathcal M_{m,N,\mu}(X_m^{\otimes N})),\\
+&d_1(Y_m^{\otimes N},\mathcal M_{m,N,\mu}(Y_{1,m}^{\otimes N}))\}
+\ \ge\ &\frac{1-e^{-cNb_m}}2-Ne_m.
+\end{aligned}
+\tag{411.2}
+$$
+
+Thus for every sequence $Nb_m\to\lambda\in(0,\infty)$ the infimum over all such laws has a positive lower limit. The law may depend on $m,N$ and the known physical pair, including arbitrarily correlated times, a single shared time, independent sampling, or deterministic unequal times. It is selected before the input hypothesis; it does not read the retained outer sector to choose a different rotation rule there.
+
+Proof on the supported pair. There are fixed two-outcome physical tests: the wrong flag in the source sector, and the complements of the two original active benchmark lines in the benchmark sector. Their probabilities in their respective original labels are zero. Under $\mathcal R_t(X)$ and $\mathcal R_t(Y_1)$ they are respectively
+
+$$
+p_m(t)=b_m\frac\kappa{m^2}
+\left|\sum_{j=0}^{m-1}e^{ij\omega t}\right|^2,
+\qquad
+q_m(t)=(1-b_m)\frac\epsilon{16q}(1-\cos(\omega t)).
+\tag{411.3}
+$$
+
+The first is the actual squared norm in (409.6). For the second, each active benchmark block has mass $\epsilon/(12q)$ and eigenbasis probabilities $3/4,1/4$. Its modular relative phase is $\omega t$, so its probability outside the original line is $2(3/4)(1/4)(1-\cos(\omega t))$. Adding both block masses gives precisely (411.3).
+
+Let $\theta=\operatorname{dist}(\omega t,2\pi\mathbb Z)\in[0,\pi]$. If $\theta\le1/m$, the real-part argument gives $p_m(t)\ge b_m\kappa\cos^2(1)$. If $\theta>1/m$, then $1-\cos\theta\ge2\theta^2/\pi^2$ and
+
+$$
+q_m(t)\ge\frac{(1-b_m)\epsilon}{8\pi^2q m^2}.
+\qquad\text{Consequently}\qquad
+p_m(t)+q_m(t)\ge c_*b_m\quad(t\in\mathbb R)
+\tag{411.4}
+$$
+
+for a constant $c_*>0$ independent of $m,t$. The phase matching is essential: it includes every recurrence of either modular orbit, not only times near zero. Averaging (411.4) over any $\nu$ and using the zero false-alarm tests gives the one-copy squared Bures lower bound $c_*b_m/2$ in (410.2).
+
+For a fixed time vector the no-hit probabilities for the two tests on $N$ copies are respectively $\prod_i(1-p_m(t_i))$ and $\prod_i(1-q_m(t_i))$. Their product is at most $e^{-c_*Nb_m}$. If $H_{\mathrm s},H_{\mathrm b}$ denote the two conditional hit probabilities, then
+
+$$
+H_{\mathrm s}+H_{\mathrm b}
+\ge1-(1-H_{\mathrm s})(1-H_{\mathrm b})
+\ge1-e^{-c_*Nb_m}.
+\tag{411.5}
+$$
+
+This is pointwise in the entire time vector, so integration preserves it without any independence assumption on $\mu$. Taking the larger hit probability and using the physical tests proves (411.2) with $e_m=0$ for the supported pair. For the faithful pair §412 keeps the pointwise returned-probability sum at least $cb_m$ and makes each original one-copy false alarm at most $e_m=o(b_m)$. Original product false alarms are then at most $Ne_m$, proving (411.2) exactly as written. This argument bounds actual half trace distances; the support tests need not be optimal Helstrom tests. $\square$
+
+## 412. One faithful rounding uniformly before all time integrations
+
+**Lemma 412.1 (faithful joint quantifiers and actual entropy identities).** The supported construction of §410 admits a single choice of positive rounding parameters depending only on $m$, with all states faithful, preserving (410.1)–(410.2) and (411.2) simultaneously for every law. The encoder and the retained outer-sector label are unchanged. The discarded entropy of the benchmark sector remains exactly zero.
+
+Proof. First use the reference replacement in (407.1) only on the benchmark sector, with $\delta_m=m^{-14}$, temporarily leaving its source pure. Its actual retained reference is
+$Q_\delta=\operatorname{diag}(q_\delta,1-q_\delta)$ with
+$q_\delta=1/2+(1-2\delta)\epsilon/3$. Use this very $Q_\delta$ as the qubit reference in (410.3). Thus the two outer sectors still have identical actual marginals; no independent conditional likelihood is substituted. The reference floor on the qubit is uniform.
+
+On the principal $J$ support, scalar $(1-\delta)$ factors in the reference powers cancel their modular phases. On the complementary $J^\perp$ support the remaining cross terms are bounded by the outer square roots by $O(\sqrt\delta)$. All modular phase factors there have modulus one. The block computation in §407 therefore gives, before any integration, an $O(\sqrt\delta)$ trace-norm change in benchmark and decoded benchmark uniformly for every real $t$. The $O(\delta)$ change of $Q^{-1/2}$ has a uniform constant. Consequently the benchmark-sector Gram defect changes by $O(\sqrt\delta)=o(m^{-2})$, and its physical test probabilities change by the same uniform bound. The bright source is still recovered exactly at every time.
+
+Next set $B_\eta=(1-\eta)B+\eta(\kappa/m)S$, $A_\eta=S-B_\eta$ in the source sector. These are positive and preserve $S$. For the old pure source its wrong-flag probability before outer weighting is exactly
+
+$$
+(1-\eta)\frac\kappa{m^2}\left|\sum_{j=0}^{m-1}e^{ij\omega t}\right|^2
++\eta\frac\kappa m.
+\tag{412.1}
+$$
+
+The benchmark remains the environmental reference tensor $P$ and is exactly recovered for every $t$. Positivity of $A$ and $S$ gives continuity of the pure-source entropies at each fixed $m$. Choose $0<\eta_m\le m^{-2}$ small enough that $a^{\mathrm s}$ changes by $o(m^{-1})$ and $\Delta^{\mathrm s}$ by $o(1)$. Equation (412.1) is uniform over all times, including unbounded ones.
+
+Finally mix the entire source, with a weight $\tau_m>0$, with the new faithful global reference:
+
+$$
+\widehat\rho=(1-\tau_m)\rho+\tau_m\sigma_{\delta,\eta},\qquad
+\widehat P=(1-\tau_m)P+\tau_m Q_\delta,\qquad
+\widehat L=(1-\tau_m)Q_\delta^{-1/2}PQ_\delta^{-1/2}+\tau_m I.
+\tag{412.2}
+$$
+
+The reference is held fixed during this last mixing. Both sectors now have exactly the same $\widehat P,Q_\delta$, and all joint and encoded states are faithful. Because every actual rotation fixes that reference, source and benchmark outputs change by $O(\tau_m)$ uniformly in $t$; the actual benchmarks themselves are affine in the displayed likelihood. The Gram form annihilates $I$, so this mixing multiplies its defect exactly by $(1-\tau_m)^2$.
+
+Here are explicit identities for the faithful entropies, to fix their meaning. Write $\tau=\tau_m$, $\delta=\delta_m$,
+$\alpha=1-\tau+\tau(1-\delta)/2$, $\zeta=\tau\delta/2$, and let
+$d=D(\widehat P\Vert Q_\delta)$ be the actual binary marginal divergence. In the benchmark sector the two joint divergences are exactly equal to
+
+$$
+J_{\mathrm b}
+=\alpha\log\frac{2\alpha}{1-\delta}
+ +(\zeta+\tau/2)\log\tau.
+\tag{412.3}
+$$
+
+Indeed the bright source eigenvalues are $\alpha,\zeta$ against reference eigenvalues $(1-\delta)/2,\delta/2$, and each rare source block is $\tau$ times its reference. Pooling keeps this proportionality. This proves exact zero discarded entropy there even after both roundings.
+
+For the source sector put
+
+$$
+\begin{aligned}
+\Sigma_{\mathrm s}&=(A_\eta\oplus B_\eta)\otimes Q_\delta,&
+\Sigma'_{\mathrm s}&=S\otimes Q_\delta,\\
+\rho_{\mathrm s}&=(1-\tau)(U\oplus0)\otimes P+\tau\Sigma_{\mathrm s},&
+X_{\mathrm s}&=(1-\tau)U\otimes P+\tau\Sigma'_{\mathrm s},\\
+J_{\mathrm s}&=D(\rho_{\mathrm s}\Vert\Sigma_{\mathrm s}),&
+J'_{\mathrm s}&=D(X_{\mathrm s}\Vert\Sigma'_{\mathrm s}).
+\end{aligned}
+\tag{412.4}
+$$
+
+The actual global identities are
+
+$$
+\begin{aligned}
+\widehat\Delta&=(1-b_m)(J_{\mathrm b}-d)+b_m(J_{\mathrm s}-d),\\
+\widehat\Delta_T&=(1-b_m)(J_{\mathrm b}-d)+b_m(J'_{\mathrm s}-d),\\
+\widehat a&=b_m(J_{\mathrm s}-J'_{\mathrm s}),\\
+\widehat Y^{\mathrm s}&=(A_\eta\oplus B_\eta)\otimes\widehat P,&
+\widehat Y_1^{\mathrm s}&=S\otimes\widehat P,\\
+\widehat\Gamma&=(1-b_m)(1-\tau)^2\Gamma_{\mathrm b,\delta,0}.
+\end{aligned}
+\tag{412.5}
+$$
+
+All expressions are evaluated at positive matrices. As $\tau\downarrow0$ at fixed $m,\eta,\delta$, finite-dimensional entropy continuity gives the supported-source limits, with no uniform bound on a kernel logarithm assumed. Choose $0<\tau_m\le m^{-8}$ sufficiently small that $J_{\mathrm s}-J'_{\mathrm s}$ retains $a^{\mathrm s}+o(m^{-1})$, $J_{\mathrm s}-d$ retains $\Delta^{\mathrm s}+o(1)$, and $J_{\mathrm b}-d=\log(2q)+o(m^{-1})$. Such simultaneous diagonal choices exist. This proves (410.1) with the actual faithful losses, since $b_m\Delta^{\mathrm s}=O(m^{-2})$.
+
+The uniform returned-probability errors relative to (411.3) are $O(b_m\eta_m+\sqrt{\delta_m}+\tau_m)=o(b_m)$. Original false alarms are at most $e_m=O(\sqrt{\delta_m}+\tau_m)=o(b_m)$. Thus (411.4) persists with a smaller fixed $c>0$. For a one-copy time law at least one recovered test probability is at least $cb_m/2$, while its original probability is at most $e_m$. The classical squared Bures distance contains the term $(\sqrt{p_{\rm recovered}}-\sqrt{p_{\rm original}})^2$, which is bounded below by a fixed positive multiple of $b_m$. This proves the faithful one-copy lower bound; merely subtracting small trace errors from a squared Bures bound would not suffice. The collective hit proof gives (411.2), and $Ne_m\to0$ whenever $Nb_m$ stays bounded. The upper bound in (410.2) follows directly from Theorem 401.1 applied to the actual faithful data.
+
+The parameter sequence is fixed in the order $\delta_m,\eta_m,\tau_m$ before $N,\nu,\mu$ are selected. In particular it is not a separate faithfulness approximation for each time law, nor an interchange of a pointwise continuity limit with an unbounded time integral. $\square$
+
+## 413. A better common physical reverse controlled by the retained outer sector
+
+**Theorem 413.1 (sector control beats all global-time mixtures at the stated scale).** For the same faithful encoder, reference and pair of Theorem 410.1, there is one common CPTP reverse channel $\mathcal C_m$ with
+
+$$
+\mathcal C_m(Y_{1,m})=Y_m,\qquad
+ d_{\rm B}^2(\rho_m,\mathcal C_m(X_m))\le a_m.
+\tag{413.1}
+$$
+
+Consequently its product channel has worst half-trace error at most $\min\{1,\sqrt{Na_m}\}$ on the two actual product hypotheses. This error tends to zero at every $Nb_m\to\lambda\in(0,\infty)$, where Theorem 411.1 gives a positive uniform lower bound for every correlated product-rotation law.
+
+Proof. Read the retained outer environmental label, using the same operation for either hypothesis. In the benchmark sector use its ordinary map $\mathcal R_0^{\mathrm b}$. Its source is recovered exactly: the bright environmental block is kept identically and the rare source blocks are proportional to their reference with common factor $\tau_m$. Its actual ordinary benchmark is returned exactly as in §393. In the source sector use its full logistic average $\overline{\mathcal R}^{\mathrm s}$. Its actual benchmark is the product in (412.5), and every rotation returns it exactly. The imported source recovery bound (391.3) gives
+
+$$
+d_{\rm B}^2(\rho_{\mathrm s},
+\overline{\mathcal R}^{\mathrm s}(X_{\mathrm s}))
+\le2(1-e^{-(J_{\mathrm s}-J'_{\mathrm s})/2})
+\le J_{\mathrm s}-J'_{\mathrm s}.
+\tag{413.2}
+$$
+
+Pinching the outer label and applying these two CPTP branches defines a CPTP map on the whole output carrier, with the fixed completions of §391 where necessary. Its action does not use the unknown hypothesis. Root fidelity on equal-weight orthogonal direct sums is the weighted sum of sector root fidelities. Hence the global squared Bures error is $b_m$ times the source-sector error, at most $b_m(J_{\mathrm s}-J'_{\mathrm s})=a_m$, while its benchmark error is exactly zero. Fidelity multiplicativity and the usual trace-fidelity inequality give $d_1\le\sqrt{Na_m}$ on products. Since $a_m/b_m=\Theta(m^{-1})$, the asserted vanishing follows. $\square$
+
+This channel uses information physically retained in the encoded environment. It is a common reverse for both labels, but it selects its time rule by that environmental sector. The family (411.1) uses one externally selected time vector on all sectors of each copy. The separation is between these specified channel classes on the same actual physical experiment.
+
+## 414. Attribution, exact performance and the boundary of the separation
+
+The source input for §409 is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-short-window-sharpness-20261205/source-dirichlet-sharpness.txt`, SHA-256 `96eba457697d1164794318ebebcccdd79c2adf68f9b1fd878ecd46d1e8034927`. Its independent source-only review is `source-review/audit.txt` in the same directory, SHA-256 `296ab6917e7c158a1311dfe174e9e25cf77547011f3683a80c2e9fa035ad3fd8`. That audit approves the order $1/r$ for squared Bures source error under true discarded entropy in the specified window family, with the metric and decoder scope expressly restricted; it also supplies the faithful entropy and spectator checks. The exact limit (409.8) is a flag probability, not an asserted exact quantum Bures or half-trace error.
+
+The phase-matched two-sector input for §§410–413 is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-rotation-minimax-20261205/rotation-minimax.txt`, SHA-256 `298785561c8b855da7aa03a055dc9d67c2aec16373f0a27f5347715c55282207`. Attribution is repo-derived. The benchmark sector and its ordinary recovery come from §§404 and 407; the source sector uses the audited resolvent and Dirichlet construction with spectral spacing $2\omega$. This implementation makes the faithful entropy identities, quantifier order and classical Bures step explicit. The intake Theory revision is `2edc2748f41684eaa3a252a1f8747c70aeb41e59`. Existing authorship and source licenses are preserved. The external recovery input remains Junge, Renner, Sutter, Wilde and Winter, [arXiv:1509.07127v3](https://arxiv.org/abs/1509.07127v3), Eq. (17), Theorem 2.1 and Remark 2.2, with the exact convention stated in §391. The source-only audit is not an independent approval of the new combined rotational-family theorem.
+
+Theorem 410.1 identifies the sharp asymptotic order of the worst one-copy squared Bures error minimized over all global modular-time probability laws. Theorem 411.1 supplies a uniform positive collective half-trace lower bound, and Theorem 413.1 supplies a vanishing upper bound for a different common physical channel. Equation (411.2) is not an exact minimax half-trace value or an optimal limiting constant. The full optimal half-trace limits already proved in §§405–407 concern their particular independent-window and shared-window decoders on the benchmark-only family; they remain distinct exact performance statements. No exact all-prior Helstrom limit for the new two-sector family is inferred from its flag tests.
+
+Here $Nb_m\asymp1$ means $N\asymp m^3$ and $N\Delta_m\asymp m^2$, rather than the bounded physical-loss regime $N\Delta=O(1)$ in Corollary 402.1. In that bounded regime the rotational upper budget already vanishes for this family. The sharpness statement does not extend to all common CPTP reverse channels: (413.1) explicitly gives a better one. It neither weakens nor settles unrestricted $C(2)=6$, produces a strict above-six seed, nor proves uniformly bounded-output compression in the strict-excess class. New claims remain ordinary mathematical statements and outstanding ledger claims, without Lean/kernel verification, frozen coverage, official formal acceptance or any additional independent review claim. The user owns scope, the parent owns publication, and this worker owns the append and local ingestion implementation.
+
+## 追加锚（本行以下为增补区）

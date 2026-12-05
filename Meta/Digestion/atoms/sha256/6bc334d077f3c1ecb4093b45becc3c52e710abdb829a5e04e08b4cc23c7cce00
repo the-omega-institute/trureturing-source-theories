@@ -1,0 +1,73 @@
+**Theorem 410.1 (one faithful pair against every global-time law).** For every sufficiently large integer $m$ there is a finite physical pair $\rho_m,\sigma_m>0$, an environmental CPTP map $\Phi_m=T_m\otimes\mathrm{id}_R$, and uniformly faithful qubit reference $Q_m$, with the actual objects of (400.1), such that
+
+$$
+a_m=\Theta(m^{-4}),\qquad
+\Delta_m\sim\frac2{3m},\qquad
+\Gamma_m\sim\frac{2-\sqrt3}{6m^2}.
+\tag{410.1}
+$$
+
+Write $X_m=\Phi_m(\rho_m)$, and for any Borel probability measure $\nu$ on $\mathbb R$ let $\mathcal R_\nu=\int\mathcal R_t\,d\nu(t)$, using this pair's actual rotated maps. There are constants $0<c<C<\infty$, independent of $m$ and $\nu$, such that
+
+$$
+c m^{-3}\le
+\inf_{\nu\in\mathcal P(\mathbb R)}
+\max\{d_{\rm B}^2(\rho_m,\mathcal R_\nu(X_m)),
+       d_{\rm B}^2(Y_m,\mathcal R_\nu(Y_{1,m}))\}
+\le C m^{-3}
+=\Theta(a_m^{2/3}\Gamma_m^{1/6}).
+\tag{410.2}
+$$
+
+The infimum permits full knowledge of the physical pair, but one law must act on both hypotheses. The same faithful sequence, chosen independently of any time law or copy number, also has the collective property of Theorem 411.1 and the better common channel of Theorem 413.1. The dimensions may grow with $m$.
+
+Proof, construction before faithful rounding. Put $\epsilon=1/m$, $x=\sqrt\epsilon$, $\omega=(\log3)/2$, and $b_m=\epsilon/m^2=m^{-3}$. Use the supported benchmark sector of (404.2)–(404.4), denoted by a superscript $\mathrm b$. Thus its source is $P=|e_0\rangle\langle e_0|$ on the retained bright environmental block; its two rare reference blocks are $JA_sJ^\dagger/4$, with $A_s=(I_2+sX/2)/3\oplus[1/3]$ and retained rays
+$e_1,xe_0+\sqrt{1-\epsilon}e_1,-xe_0+\sqrt{1-\epsilon}e_1$.
+The encoder keeps the bright block and pools the rare blocks. Its actual qubit reference is $Q=\operatorname{diag}(q,1-q)$, $q=1/2+\epsilon/3$. Both joint divergences are $\log2$, its discarded entropy is zero, and its true retained loss is $\log(2q)$.
+
+On a separate source sector $\mathrm s$ use (409.3), now with the phase-matched spectrum
+
+$$
+s_j=e^{-2\omega j}/Z_{m,\omega},\quad
+S=\operatorname{diag}(s_j),\quad U=uu^\dagger,\quad
+B=(\kappa/m)vv^\dagger,\quad A=S-B,
+\qquad
+\rho^{\mathrm s}=(U\oplus0)\otimes P,\quad
+\sigma^{\mathrm s}=(A\oplus B)\otimes Q.
+\tag{410.3}
+$$
+
+Pool its two flags as in §409. Its retained marginals are exactly the same $P,Q$ as those of the benchmark sector. Let $a^{\mathrm s}$ be its actual discarded entropy. Repeating (409.4)–(409.5) with $G(\omega(i-j))$ gives
+
+$$
+\frac\kappa m\le a^{\mathrm s}\le
+\frac{\kappa C_\omega}{m(1-\kappa)},\qquad
+C_\omega=1+2\sum_{k\ge1}\frac{\omega k}{\sinh(\omega k)}<\infty,
+\qquad
+\Delta^{\mathrm s}=\omega(m-1)+\log Z_{m,\omega}+a^{\mathrm s}.
+\tag{410.4}
+$$
+
+The qubit divergence cancels in this true retained loss. Form the equal-mass direct sums
+
+$$
+\rho=(1-b_m)\rho^{\mathrm b}\oplus b_m\rho^{\mathrm s},\qquad
+\sigma=(1-b_m)\sigma^{\mathrm b}\oplus b_m\sigma^{\mathrm s},
+\tag{410.5}
+$$
+
+and have the environmental encoder retain this outer label. This is one physical channel, not a choice depending on the unknown hypothesis. Both sectors have the same retained marginals, so the global likelihood is the same $L=P/q$ on each. All block masses cancel in the Petz factors. The actual ordinary and recomputed benchmarks are
+
+$$
+\begin{aligned}
+Y&=(1-b_m)Y^{\mathrm b}\oplus b_m[(A\oplus B)\otimes P],\\
+Y_1&=(1-b_m)Y_1^{\mathrm b}\oplus b_m[S\otimes P],\\
+a&=b_m a^{\mathrm s},\\
+\Delta&=(1-b_m)\log(2q)+b_m\Delta^{\mathrm s},\\
+\Gamma&=(1-b_m)\frac{(2-\sqrt3)(\epsilon/q)^2}{24}.
+\end{aligned}
+\tag{410.6}
+$$
+
+In particular the source-sector benchmark is exact under every rotation and contributes zero Gram defect. Equations (410.4)–(410.6) prove the three scales before rounding. Section 411 proves the lower bounds, §412 proves them for a single faithful sequence with the actual recomputed objects, and §401 with $h=1/m$ gives the upper bound: $r=\Theta(m^{-1})$, $a/r=O(m^{-3})$ and $Kr^2\sqrt\Gamma=O(m^{-3})$. This completes (410.2) after that rounding. $\square$
+

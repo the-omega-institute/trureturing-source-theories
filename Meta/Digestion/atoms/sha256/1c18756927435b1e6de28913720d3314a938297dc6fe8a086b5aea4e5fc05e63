@@ -1,0 +1,55 @@
+**Theorem 411.1 (all collective time laws on the same pair).** Let $b_m=m^{-3}$. For the faithful sequence in Theorem 410.1 there are $c>0$ and $e_m=o(b_m)$ such that for every positive integer $N$ and every Borel probability law $\mu$ on $\mathbb R^N$, the common CPTP channel
+
+$$
+\mathcal M_{m,N,\mu}=\int_{\mathbb R^N}
+\bigotimes_{i=1}^N\mathcal R_{t_i}\,d\mu(t_1,\ldots,t_N)
+\tag{411.1}
+$$
+
+satisfies
+
+$$
+\begin{aligned}
+\max\{&d_1(\rho_m^{\otimes N},\mathcal M_{m,N,\mu}(X_m^{\otimes N})),\\
+&d_1(Y_m^{\otimes N},\mathcal M_{m,N,\mu}(Y_{1,m}^{\otimes N}))\}
+\ \ge\ &\frac{1-e^{-cNb_m}}2-Ne_m.
+\end{aligned}
+\tag{411.2}
+$$
+
+Thus for every sequence $Nb_m\to\lambda\in(0,\infty)$ the infimum over all such laws has a positive lower limit. The law may depend on $m,N$ and the known physical pair, including arbitrarily correlated times, a single shared time, independent sampling, or deterministic unequal times. It is selected before the input hypothesis; it does not read the retained outer sector to choose a different rotation rule there.
+
+Proof on the supported pair. There are fixed two-outcome physical tests: the wrong flag in the source sector, and the complements of the two original active benchmark lines in the benchmark sector. Their probabilities in their respective original labels are zero. Under $\mathcal R_t(X)$ and $\mathcal R_t(Y_1)$ they are respectively
+
+$$
+p_m(t)=b_m\frac\kappa{m^2}
+\left|\sum_{j=0}^{m-1}e^{ij\omega t}\right|^2,
+\qquad
+q_m(t)=(1-b_m)\frac\epsilon{16q}(1-\cos(\omega t)).
+\tag{411.3}
+$$
+
+The first is the actual squared norm in (409.6). For the second, each active benchmark block has mass $\epsilon/(12q)$ and eigenbasis probabilities $3/4,1/4$. Its modular relative phase is $\omega t$, so its probability outside the original line is $2(3/4)(1/4)(1-\cos(\omega t))$. Adding both block masses gives precisely (411.3).
+
+Let $\theta=\operatorname{dist}(\omega t,2\pi\mathbb Z)\in[0,\pi]$. If $\theta\le1/m$, the real-part argument gives $p_m(t)\ge b_m\kappa\cos^2(1)$. If $\theta>1/m$, then $1-\cos\theta\ge2\theta^2/\pi^2$ and
+
+$$
+q_m(t)\ge\frac{(1-b_m)\epsilon}{8\pi^2q m^2}.
+\qquad\text{Consequently}\qquad
+p_m(t)+q_m(t)\ge c_*b_m\quad(t\in\mathbb R)
+\tag{411.4}
+$$
+
+for a constant $c_*>0$ independent of $m,t$. The phase matching is essential: it includes every recurrence of either modular orbit, not only times near zero. Averaging (411.4) over any $\nu$ and using the zero false-alarm tests gives the one-copy squared Bures lower bound $c_*b_m/2$ in (410.2).
+
+For a fixed time vector the no-hit probabilities for the two tests on $N$ copies are respectively $\prod_i(1-p_m(t_i))$ and $\prod_i(1-q_m(t_i))$. Their product is at most $e^{-c_*Nb_m}$. If $H_{\mathrm s},H_{\mathrm b}$ denote the two conditional hit probabilities, then
+
+$$
+H_{\mathrm s}+H_{\mathrm b}
+\ge1-(1-H_{\mathrm s})(1-H_{\mathrm b})
+\ge1-e^{-c_*Nb_m}.
+\tag{411.5}
+$$
+
+This is pointwise in the entire time vector, so integration preserves it without any independence assumption on $\mu$. Taking the larger hit probability and using the physical tests proves (411.2) with $e_m=0$ for the supported pair. For the faithful pair §412 keeps the pointwise returned-probability sum at least $cb_m$ and makes each original one-copy false alarm at most $e_m=o(b_m)$. Original product false alarms are then at most $Ne_m$, proving (411.2) exactly as written. This argument bounds actual half trace distances; the support tests need not be optimal Helstrom tests. $\square$
+

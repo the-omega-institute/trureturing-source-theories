@@ -1,0 +1,76 @@
+**Lemma 412.1 (faithful joint quantifiers and actual entropy identities).** The supported construction of §410 admits a single choice of positive rounding parameters depending only on $m$, with all states faithful, preserving (410.1)–(410.2) and (411.2) simultaneously for every law. The encoder and the retained outer-sector label are unchanged. The discarded entropy of the benchmark sector remains exactly zero.
+
+Proof. First use the reference replacement in (407.1) only on the benchmark sector, with $\delta_m=m^{-14}$, temporarily leaving its source pure. Its actual retained reference is
+$Q_\delta=\operatorname{diag}(q_\delta,1-q_\delta)$ with
+$q_\delta=1/2+(1-2\delta)\epsilon/3$. Use this very $Q_\delta$ as the qubit reference in (410.3). Thus the two outer sectors still have identical actual marginals; no independent conditional likelihood is substituted. The reference floor on the qubit is uniform.
+
+On the principal $J$ support, scalar $(1-\delta)$ factors in the reference powers cancel their modular phases. On the complementary $J^\perp$ support the remaining cross terms are bounded by the outer square roots by $O(\sqrt\delta)$. All modular phase factors there have modulus one. The block computation in §407 therefore gives, before any integration, an $O(\sqrt\delta)$ trace-norm change in benchmark and decoded benchmark uniformly for every real $t$. The $O(\delta)$ change of $Q^{-1/2}$ has a uniform constant. Consequently the benchmark-sector Gram defect changes by $O(\sqrt\delta)=o(m^{-2})$, and its physical test probabilities change by the same uniform bound. The bright source is still recovered exactly at every time.
+
+Next set $B_\eta=(1-\eta)B+\eta(\kappa/m)S$, $A_\eta=S-B_\eta$ in the source sector. These are positive and preserve $S$. For the old pure source its wrong-flag probability before outer weighting is exactly
+
+$$
+(1-\eta)\frac\kappa{m^2}\left|\sum_{j=0}^{m-1}e^{ij\omega t}\right|^2
++\eta\frac\kappa m.
+\tag{412.1}
+$$
+
+The benchmark remains the environmental reference tensor $P$ and is exactly recovered for every $t$. Positivity of $A$ and $S$ gives continuity of the pure-source entropies at each fixed $m$. Choose $0<\eta_m\le m^{-2}$ small enough that $a^{\mathrm s}$ changes by $o(m^{-1})$ and $\Delta^{\mathrm s}$ by $o(1)$. Equation (412.1) is uniform over all times, including unbounded ones.
+
+Finally mix the entire source, with a weight $\tau_m>0$, with the new faithful global reference:
+
+$$
+\widehat\rho=(1-\tau_m)\rho+\tau_m\sigma_{\delta,\eta},\qquad
+\widehat P=(1-\tau_m)P+\tau_m Q_\delta,\qquad
+\widehat L=(1-\tau_m)Q_\delta^{-1/2}PQ_\delta^{-1/2}+\tau_m I.
+\tag{412.2}
+$$
+
+The reference is held fixed during this last mixing. Both sectors now have exactly the same $\widehat P,Q_\delta$, and all joint and encoded states are faithful. Because every actual rotation fixes that reference, source and benchmark outputs change by $O(\tau_m)$ uniformly in $t$; the actual benchmarks themselves are affine in the displayed likelihood. The Gram form annihilates $I$, so this mixing multiplies its defect exactly by $(1-\tau_m)^2$.
+
+Here are explicit identities for the faithful entropies, to fix their meaning. Write $\tau=\tau_m$, $\delta=\delta_m$,
+$\alpha=1-\tau+\tau(1-\delta)/2$, $\zeta=\tau\delta/2$, and let
+$d=D(\widehat P\Vert Q_\delta)$ be the actual binary marginal divergence. In the benchmark sector the two joint divergences are exactly equal to
+
+$$
+J_{\mathrm b}
+=\alpha\log\frac{2\alpha}{1-\delta}
+ +(\zeta+\tau/2)\log\tau.
+\tag{412.3}
+$$
+
+Indeed the bright source eigenvalues are $\alpha,\zeta$ against reference eigenvalues $(1-\delta)/2,\delta/2$, and each rare source block is $\tau$ times its reference. Pooling keeps this proportionality. This proves exact zero discarded entropy there even after both roundings.
+
+For the source sector put
+
+$$
+\begin{aligned}
+\Sigma_{\mathrm s}&=(A_\eta\oplus B_\eta)\otimes Q_\delta,&
+\Sigma'_{\mathrm s}&=S\otimes Q_\delta,\\
+\rho_{\mathrm s}&=(1-\tau)(U\oplus0)\otimes P+\tau\Sigma_{\mathrm s},&
+X_{\mathrm s}&=(1-\tau)U\otimes P+\tau\Sigma'_{\mathrm s},\\
+J_{\mathrm s}&=D(\rho_{\mathrm s}\Vert\Sigma_{\mathrm s}),&
+J'_{\mathrm s}&=D(X_{\mathrm s}\Vert\Sigma'_{\mathrm s}).
+\end{aligned}
+\tag{412.4}
+$$
+
+The actual global identities are
+
+$$
+\begin{aligned}
+\widehat\Delta&=(1-b_m)(J_{\mathrm b}-d)+b_m(J_{\mathrm s}-d),\\
+\widehat\Delta_T&=(1-b_m)(J_{\mathrm b}-d)+b_m(J'_{\mathrm s}-d),\\
+\widehat a&=b_m(J_{\mathrm s}-J'_{\mathrm s}),\\
+\widehat Y^{\mathrm s}&=(A_\eta\oplus B_\eta)\otimes\widehat P,&
+\widehat Y_1^{\mathrm s}&=S\otimes\widehat P,\\
+\widehat\Gamma&=(1-b_m)(1-\tau)^2\Gamma_{\mathrm b,\delta,0}.
+\end{aligned}
+\tag{412.5}
+$$
+
+All expressions are evaluated at positive matrices. As $\tau\downarrow0$ at fixed $m,\eta,\delta$, finite-dimensional entropy continuity gives the supported-source limits, with no uniform bound on a kernel logarithm assumed. Choose $0<\tau_m\le m^{-8}$ sufficiently small that $J_{\mathrm s}-J'_{\mathrm s}$ retains $a^{\mathrm s}+o(m^{-1})$, $J_{\mathrm s}-d$ retains $\Delta^{\mathrm s}+o(1)$, and $J_{\mathrm b}-d=\log(2q)+o(m^{-1})$. Such simultaneous diagonal choices exist. This proves (410.1) with the actual faithful losses, since $b_m\Delta^{\mathrm s}=O(m^{-2})$.
+
+The uniform returned-probability errors relative to (411.3) are $O(b_m\eta_m+\sqrt{\delta_m}+\tau_m)=o(b_m)$. Original false alarms are at most $e_m=O(\sqrt{\delta_m}+\tau_m)=o(b_m)$. Thus (411.4) persists with a smaller fixed $c>0$. For a one-copy time law at least one recovered test probability is at least $cb_m/2$, while its original probability is at most $e_m$. The classical squared Bures distance contains the term $(\sqrt{p_{\rm recovered}}-\sqrt{p_{\rm original}})^2$, which is bounded below by a fixed positive multiple of $b_m$. This proves the faithful one-copy lower bound; merely subtracting small trace errors from a squared Bures bound would not suffice. The collective hit proof gives (411.2), and $Ne_m\to0$ whenever $Nb_m$ stays bounded. The upper bound in (410.2) follows directly from Theorem 401.1 applied to the actual faithful data.
+
+The parameter sequence is fixed in the order $\delta_m,\eta_m,\tau_m$ before $N,\nu,\mu$ are selected. In particular it is not a separate faithfulness approximation for each time law, nor an interchange of a pointwise continuity limit with an unbounded time integral. $\square$
+

@@ -1,0 +1,24 @@
+**Theorem 413.1 (sector control beats all global-time mixtures at the stated scale).** For the same faithful encoder, reference and pair of Theorem 410.1, there is one common CPTP reverse channel $\mathcal C_m$ with
+
+$$
+\mathcal C_m(Y_{1,m})=Y_m,\qquad
+ d_{\rm B}^2(\rho_m,\mathcal C_m(X_m))\le a_m.
+\tag{413.1}
+$$
+
+Consequently its product channel has worst half-trace error at most $\min\{1,\sqrt{Na_m}\}$ on the two actual product hypotheses. This error tends to zero at every $Nb_m\to\lambda\in(0,\infty)$, where Theorem 411.1 gives a positive uniform lower bound for every correlated product-rotation law.
+
+Proof. Read the retained outer environmental label, using the same operation for either hypothesis. In the benchmark sector use its ordinary map $\mathcal R_0^{\mathrm b}$. Its source is recovered exactly: the bright environmental block is kept identically and the rare source blocks are proportional to their reference with common factor $\tau_m$. Its actual ordinary benchmark is returned exactly as in §393. In the source sector use its full logistic average $\overline{\mathcal R}^{\mathrm s}$. Its actual benchmark is the product in (412.5), and every rotation returns it exactly. The imported source recovery bound (391.3) gives
+
+$$
+d_{\rm B}^2(\rho_{\mathrm s},
+\overline{\mathcal R}^{\mathrm s}(X_{\mathrm s}))
+\le2(1-e^{-(J_{\mathrm s}-J'_{\mathrm s})/2})
+\le J_{\mathrm s}-J'_{\mathrm s}.
+\tag{413.2}
+$$
+
+Pinching the outer label and applying these two CPTP branches defines a CPTP map on the whole output carrier, with the fixed completions of §391 where necessary. Its action does not use the unknown hypothesis. Root fidelity on equal-weight orthogonal direct sums is the weighted sum of sector root fidelities. Hence the global squared Bures error is $b_m$ times the source-sector error, at most $b_m(J_{\mathrm s}-J'_{\mathrm s})=a_m$, while its benchmark error is exactly zero. Fidelity multiplicativity and the usual trace-fidelity inequality give $d_1\le\sqrt{Na_m}$ on products. Since $a_m/b_m=\Theta(m^{-1})$, the asserted vanishing follows. $\square$
+
+This channel uses information physically retained in the encoded environment. It is a common reverse for both labels, but it selects its time rule by that environmental sector. The family (411.1) uses one externally selected time vector on all sectors of each copy. The separation is between these specified channel classes on the same actual physical experiment.
+

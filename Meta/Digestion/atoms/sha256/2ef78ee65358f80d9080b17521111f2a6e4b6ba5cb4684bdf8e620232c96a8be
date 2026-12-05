@@ -1,0 +1,94 @@
+**Theorem 409.1 (source-side order $1/r$ under true loss).** Fix $0<\kappa<1/2$. There are physical environmental pooling channels, supported sources and references with identical faithful retained-qubit marginal, and $h_m=1/m$, $r_m=\tanh(\pi/(2m))$, for which the actual discarded entropy $a_m=\Theta(m^{-1})$ and
+
+$$
+d_{\rm B}^2(\rho_m,\mathcal R^{(h_m)}(\rho'_m))
+=\Theta(a_m/r_m)=\Theta(1).
+\tag{409.1}
+$$
+
+The lower bound holds for every probability mixture of the actual rotations supported in $[-1/m,1/m]$. Fully faithful versions exist. With an additional retained environmental spectator of active mass $w_m=m^{-2}$, their true losses and errors satisfy
+
+$$
+\widetilde\Delta_m\sim m^{-1},\qquad
+\widetilde a_m=\Theta(m^{-3})=o(\widetilde\Delta_m),\qquad
+d_{\rm B}^2(\widetilde\rho_m,
+\mathcal R^{(h_m)}(\widetilde\rho'_m))
+=\Theta(m^{-2})=\Theta(\widetilde a_m/r_m).
+\tag{409.2}
+$$
+
+Both ordinary benchmarks are the actual references and are returned exactly by every rotation. This is order sharpness for the indicated window family; it asserts neither an optimal numerical constant nor a lower bound against arbitrary reverse channels.
+
+Proof. On an $m$-dimensional port put
+
+$$
+s_j=e^{-2j}/Z_m,\quad S=\operatorname{diag}(s_j),\quad
+u_j=m^{-1/2},\quad v_j=\sqrt{s_j},\quad U=uu^\dagger,\quad
+B=\frac\kappa m vv^\dagger,\quad A=S-B.
+\tag{409.3}
+$$
+
+The environment is $F_A\oplus F_B$. Its two Kraus operators identify the two copies of $F$, so $T(Z)=Z_{AA}+Z_{BB}$ and $T$ is CPTP. Tensor with the identity on the retained qubit. For a fixed faithful qubit density $\vartheta$ take $\sigma=(A\oplus B)\otimes\vartheta$ and $\rho=(U\oplus0)\otimes\vartheta$. Their images are $S\otimes\vartheta$ and $U\otimes\vartheta$ and $P=Q=\vartheta$. Since
+
+$$
+S^{-1/2}BS^{-1/2}=\kappa P_{\boldsymbol 1},\qquad
+A=S^{1/2}(I-\kappa P_{\boldsymbol 1})S^{1/2}>0,
+$$
+
+the source entropy is finite on its actual support. Direct evaluation, with no changed reference, gives
+
+$$
+\begin{aligned}
+D(\rho\Vert\sigma)&=-\langle u,\log A\,u\rangle,\\
+D(\rho'\Vert\sigma')&=-\langle u,\log S\,u\rangle
+=(m-1)+\log Z_m,\\
+a_m&=\frac\kappa m\int_0^\infty
+\frac{|\langle u,(S+yI)^{-1}v\rangle|^2}
+{1-(\kappa/m)\langle v,(S+yI)^{-1}v\rangle}\,dy.
+\end{aligned}
+\tag{409.4}
+$$
+
+The last equality is the positive-resolvent formula for $\log S-\log A$ followed by the rank-one inverse identity. Its denominator is between $1-\kappa$ and $1$. Integrating each scalar resolvent product gives
+
+$$
+I_m=\frac1m\sum_{i,j=0}^{m-1}G(i-j)
+=1+\frac2m\sum_{k=1}^{m-1}(m-k)\frac{k}{\sinh k},\qquad
+G(z)=\frac z{\sinh z},\quad G(0)=1.
+\tag{409.5}
+$$
+
+Thus $\kappa I_m/m\le a_m\le\kappa I_m/[m(1-\kappa)]$ and $1\le I_m\le1+2\sum_{k\ge1}k/\sinh k<\infty$.
+
+The actual rotated reverse has output blocks
+
+$$
+\mathcal R_t(Z)_C=C^{(1+it)/2}S^{-(1+it)/2}
+Z S^{-(1-it)/2}C^{(1-it)/2},\qquad C=A,B.
+\tag{409.6}
+$$
+
+Summing block traces proves trace preservation, and $\mathcal R_t(S)=A\oplus B$. The retained $\vartheta$ factors cancel. The probability of the wrong flag is exactly
+
+$$
+p_m(t)=\frac\kappa{m^2}\left|\sum_{j=0}^{m-1}e^{ijt}\right|^2.
+\tag{409.7}
+$$
+
+For $|t|\le1/m$, its real-part bound is $p_m(t)\ge\kappa\cos^2(1)$. The source has zero wrong-flag probability. Measurement monotonicity gives $d_1\ge p_m$ and $d_{\rm B}^2\ge2(1-\sqrt{1-p_m})\ge p_m$, also after any such time mixture. The upper bound $d_{\rm B}^2\le2$, together with $a_m/r_m=\Theta(1)$, proves (409.1). For the normalized logistic window the exact flag probability has the limit
+
+$$
+\overline p_m\longrightarrow\frac\kappa2\int_{-1}^1
+\left[\frac{\sin(w/2)}{w/2}\right]^2dw>0.
+\tag{409.8}
+$$
+
+Indeed, after $t=w/m$, the density $\beta(w/m)/(mr_m)$ tends uniformly to $1/2$, and the normalized Dirichlet sum tends uniformly to $\int_0^1e^{ixw}dx$.
+
+For faithfulness set $\alpha=\operatorname{Tr}B=\kappa/m$,
+$B_\eta=(1-\eta)B+\eta\alpha S$, $A_\eta=S-B_\eta$, and
+$\rho_\eta=(1-\eta)(U\oplus0)+\eta(A_\eta\oplus B_\eta)$, with the same qubit factor. Both reference blocks and source are positive. At fixed $m$, the $B$-block contribution to the actual joint entropy is exactly $\eta\alpha\log\eta$; the $A$ block and encoded entropy converge by matrix-entropy continuity and positivity of $A,S$. Hence one may choose $\eta_m>0$ with entropy errors $o(m^{-1})$ and $o(1)$ as required. There is no uniform logarithm estimate at the singular $B$ endpoint. The wrong-flag probability for the old pure input and new reference is exactly $(1-\eta)p_m(t)+\eta\alpha$, uniformly in all real $t$. Mixing the source leaves flag contrast $(1-\eta)[(1-\eta)\overline p_m+\eta\alpha]$. Its classical Bures lower bound remains positive, while benchmark recovery remains exact.
+
+Finally take equally weighted direct sums of this faithful active pair, of mass $w_m$, with an identical source/reference spectator of mass $1-w_m$, and retain the outer flag in $T$. Relative entropy and squared Bures error scale exactly by $w_m$; half trace distance does also. The true input loss is
+$\widetilde\Delta_m=w_m[(m-1)+\log Z_m+a_m+o(1)]\sim m^{-1}$, and the encoded loss differs by precisely $\widetilde a_m=w_m a_{m,\eta_m}$. This proves (409.2). At $N_m\widetilde\Delta_m\to\lambda>0$, $N_m\widetilde a_m/r_m\to0$; the dilution itself gives no macroscopic reverse obstruction in that bounded true-loss window. $\square$
+
