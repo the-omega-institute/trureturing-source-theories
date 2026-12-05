@@ -1,0 +1,93 @@
+VERDICT: APPROVE
+
+The exact fixed-displacement assertion in ../joint-parity-fixed-phase.txt is supported. I find no blocking gap in the refinement from the flattened alternative to the actual phase qutrit. Both common species have the requisite tilted mean, the new compression by W+G handles the noncommutation of W with fine layers, and the error estimates admit strictly positive margins with the displacement fixed before N tends to infinity. No equality at arbitrary phase, or uniform fixed-layer constant-factor statement for fixed displacement, is asserted or established here.
+
+Sources and scope
+
+I audited the 15-line fixed-phase note against ../joint-parity-likelihood.txt, the definitions and estimates in ../joint-parity-phase.txt, ../joint-parity-mixing.txt and ../joint-support-testing.txt, and Theory at a85910d38cc5705d98e1ac091bf09978e5fb142a. The Theory path is docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md. A read-only git show of that exact revision has SHA256 6a12af2ca9e80f2d09d056878baff1a6f20cb73caf44189965f94058a4c78909, matching the pinned predecessor excerpt. Relevant baseline results are Lemma 238.1, Theorem 240.1 and Corollary 240.2. Theory's original scope statement leaves this fixed-phase parity conclusion open; the present note supplies an additional argument rather than citing that conclusion as already proved. Other reviewers' verdicts were not used.
+
+1. Exact common species, without averaging their eigenvalues
+
+Write a=2/3, b=1/6 and theta_j=(pi+delta+2pi j)/3. Direct multiplication gives the normalized eigenvector
+
+  e_j=(exp(i theta_j),exp(-i theta_j),1)/sqrt(3),
+  c_j=(1+cos(theta_j))/3.
+
+The common species are j=0,2, with limiting angles pi/3,5pi/3. The rare species is j=1, with d=(1-cos(delta/3))/3. For s_j=|<v_+,e_j>|^2=(1+2cos(theta_j))^2/9, set
+
+  t_j=b+(a-b)s_j,          p_j=a s_j/t_j.
+
+These are the exact A mass and high-null tilted probability of that species. At delta=0, s_0=s_2=4/9, t_0=t_2=7/18 and p_0=p_2=16/21. This is true for the two individual common eigenvectors, not merely their sum. Both one-sided displacement limits agree. Simultaneous conjugation by D_delta^* preserves these overlap probabilities.
+
+For the fine layer Q of counts (k,l,j), k+l+j=N, its scalar B weight is exactly mu=c_0^k c_2^l d^j, and
+
+  Tr(A Q)=N!/(k!l!j!) t_0^k t_2^l t_1^j.
+
+The exact tilted count law is the sum of independent Bin(k,p_0), Bin(l,p_2), Bin(j,p_1). Permuting the species placements does not change this law. Consequently, when j/N<=rho its mean fraction is at least 16/21-e(delta)-rho, with e(delta)->0. Taking rho and then the opening small enough gives a fixed gap above q*. Hoeffding therefore bounds the additional clamped lower-count cost by exp(-c4 N)Tr(AQ), uniformly in both common counts and N. Ceilings only require increasing the initial N. Also mu Tr(FQ)<=L_Q because the raised cutoff F is a subprojection of the natural lambda_n>mu cutoff. These are precisely the two estimates the unflattened argument needs.
+
+For completeness, the no-rare-layer lower bound also needs the actual common eigenvalues, not just the common tilted means. Define
+
+  ell_i=log(c_i/b)-p_i log(a/b),       i=0,2.
+
+At zero each ell_i equals tau=log(3)-(16/21)log(4)>0. By continuity, both remain at least tau/2 in a single sufficiently small two-sided neighborhood. Conditional on ANY common count type, the mean of log(mu/lambda_K) is therefore at least N tau/2. Hoeffding applied to K shows that its minimum-overlap expectation is at least 1-exp(-kappa N), uniformly in that type. Summing all no-rare types yields
+
+  L_N >= (t_0+t_2)^N [1-exp(-kappa N)],
+  t_0+t_2=m_delta=7/9+O(delta^2).
+
+This justifies the lower estimate invoked in line 9. It does not replace c_0,c_2 by an average. Keeping the displayed ell_i condition explicit would make the short note easier to verify, but it is a valid continuity consequence of its stated argument.
+
+2. Fine layers and the noncommuting small-sector projection
+
+After D_delta^*, the complete one-copy alternative eigenbasis is fixed: its common vectors are (exp(+-i pi/3),exp(-+i pi/3),1)/sqrt(3), and its rare line is v_-. Each common vector has w mass 1/2. Thus a fine count projection generally DOES NOT commute with the w-sector projection W. For example, already on one copy the common rank-one projection has commutator with |w><w| of Frobenius norm 1/sqrt(2). The original procedure of restricting each fine layer by I-W would not define orthogonal spectral layers. The new note correctly avoids that operation.
+
+The sum P over all retained fine layers is the coarse rare-count projection. It does commute with W, as does P'=SPS. Let H_i be the spectral projection of Q_i(W+G_i)Q_i at eigenvalues <=eta, eta=1/(128J), and let V_i=Ran H_i. For v in V_i,
+
+  ||Wv||^2+||G_i v||^2 <= eta ||v||^2.
+
+Within each orientation the addition of the V_i is an isometry, since H_i<=Q_i and the full Q_i are orthogonal. Its W component has norm <=sqrt(J eta). On the complement of W, the two coarse supports have product norm <=1/4 for all sufficiently large N by the sector estimate. Therefore the two unmodified family additions have cross Gram norm at most 1/4+J eta, and their combined least singular value is at least sqrt(3/4-1/128).
+
+The column replacement v -> (I-W)(I-G_i)v changes the combined operator by at most 2sqrt(2J eta)=1/4. Its least singular value remains at least
+
+  sqrt(3/4-1/128)-1/4 > 0.611.
+
+In fact the individual error has the stronger bound ||Wv||^2+||(I-W)G_i v||^2<=eta||v||^2, since those two components are orthogonal, but the weaker constants in the note suffice. The range is orthogonal to W. The paired compression is conjugated by S, because W and each paired G_i are even. The final range projection plus W is thus a genuine even projection. This argument accommodates empty retained spaces and accidental eigenvalue coincidences.
+
+3. Weighted errors survive the refinement
+
+For A, H_i<=Q_i allows exactly the original weighted filtered trace bound before inserting I-W. No commutation of H_i or Q_i with A or W is needed. Insertion of I-W adds O(Tr(AW)) per layer: the positive contraction W(I-G_i)H_i(I-G_i)W is bounded by W. The uniform Gram bound then controls the trace of the range projection by the sum of column costs. The sibling-orientation estimate continues to use the exact identity Tr(A'Q_i')=Tr(AQ_i), with F_i' a spectral cutoff of A'. The theta and angle estimates in the likelihood note do not require equal common roots.
+
+For B, an orthonormal basis of Q_i can be split into H_i and its complement because B is scalar, with its actual weight mu_i, on the full fine layer. The removed dimension is at most eta^-1 Tr[Q_i(W+G_i)]. For the retained vectors the image is accepted, and their squared miss is bounded by 2(||Wv||^2+||G_i v||^2). Hence
+
+  Tr(B(I-T)) <= O(J)[Tr(BW)+sum_i mu_i Tr(Q_i G_i)]
+                    +Tr(B Q_{rare>M}).
+
+Here sum_i mu_i Tr(Q_i W)<=Tr(BW), by positivity and spectral truncation. Although W itself is accepted, charging this trace for the dimensions removed in the compression is a legitimate overestimate. With G_i<=2(F_i+F_i'), the first high-count term is bounded by L and the second has the coarse near-zero-product estimate. Thus the newly charged BW term is the only additional exponential quantity to check.
+
+The one-copy w mass under the conjugated B is actually (1-d)/2 exactly. Under A it is 1/6+(1/3)sin^2(delta/3). Therefore, with r0 small, Tr(BW) and Tr(AW) have respective limiting rates D_Ber(r0||1/2) and D_Ber(r0||5/6), both strictly greater than C=-log(7/9). The note's weaker 1/2+O(|delta|) statement is sufficient.
+
+4. Fixed displacement and uniform exponent margins
+
+There is no hidden need to let delta decrease with N. The parameters can be chosen in this order:
+
+  (i) Fix 2/3<q0<q*<16/21, fixing positive count-angle and eigenvalue-gap exponents. Choose r0>0 small enough that both small-sector rates exceed C by a strict margin.
+  (ii) Choose rho>0 small enough that h(rho)+2rho log(3)<r0 log(3), that the common tilted mean remains above q*, and that h(rho) is smaller than the angle/cut residue exponents by a strict margin.
+  (iii) Choose a single delta_*>0 small enough to preserve these margins, to ensure both ell_i>tau/2, and to make D_Ber(rho||d)>C+eta and the two near-zero-product residues smaller than exp(-(C+eta)N). Then fix ANY 0<|delta|<delta_* and send N to infinity.
+
+In particular, the coarse trace sums obey
+
+  sum_i Tr(AQ_i) <= (N+1)m_delta^N exp(N h(rho)),
+  sum_i Tr(AQ_i') <= (N+1)(1/3+O(delta^2))^N exp(N h(rho)).
+
+The rare/common trace ratio is less than one for small displacement. Summing fine layers therefore causes no exponential loss beyond these coarse sums. The discarded B trace is a binomial rare-count tail with parameter d, independently of the split common roots. The bound 4^N(C0|delta|)^(ceil(q*N)-M) applies to every fine layer because it lies in P; converting to a Hilbert-Schmidt bound costs at most 3^N in the square. Its rate can be made arbitrarily large at step (iii). J<= (N+1)^2 and every extra compression loss is polynomial in J, so these factors cannot close a strict exponential gap.
+
+As a concrete consistency check, q0=.70, q*=.73, r0=.01 and rho=10^-6 are compatible. Using t=.5 in the count-angle estimate gives positive angle rates .030895 and .023395, and the lambda-gap rate is .041589. If the common tilts are at least p-.001, their Hoeffding rate is greater than .00191. Meanwhile h(rho)=.000014816 and the coarse angle gap is greater than .010969. At zero displacement the two W rates are 1.719664 and .637146, compared with C=.251314. Continuity supplies a neighborhood preserving these strict margins; choosing the opening still smaller handles the rare tail. These numbers illustrate existence, not an optimized phase range.
+
+It follows for some eta>0 and polynomial K_N that
+
+  L_N/4 <= e_parity,N <= K_N L_N + poly(N) exp(-(C+eta)N).
+
+The no-rare lower bound above makes the last term negligible relative to L_N after the opening neighborhood is reduced if necessary. Finally, Theory Lemma 238.1 applied to ALL fine layers, whose number is polynomial, puts L_N and the unrestricted risk between polynomial factors. The quantum Chernoff theorem at each fixed nonzero displacement gives their rate C_delta. Thus the parity risk has a limit exponent and it is exactly C_delta for the actual unflattened pair.
+
+Verification and disposition
+
+replay.py, run as python3 replay.py > replay.out, passed. It independently checks the physical one-copy eigenvectors, both exact common tilts on either side, the positive common-species mean log likelihood, the parity high-line angle, the exact B w mass, fine noncommutation versus coarse commutation, and the illustrative scalar margins. These finite checks corroborate the formulas; the uniform-in-N justification is the argument above. No builds, publication, dispatch, source edits outside this seat, or changes to either proof note were performed. The only writes outside this seat are the explicitly required runner result and completion artifacts. No worktree or disposable build material was created; review.txt, replay.py and replay.out are the retained audit evidence.

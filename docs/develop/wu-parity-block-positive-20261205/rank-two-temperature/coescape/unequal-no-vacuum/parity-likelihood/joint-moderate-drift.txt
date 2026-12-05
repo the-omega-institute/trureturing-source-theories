@@ -1,0 +1,19 @@
+Moderate drift past a joint Chernoff integer threshold
+
+Continue the actual matched marginal experiment and notation in joint-support-testing.txt. Fix an integer k>=1, p=16/21, v=p(1-p), lambda=log 4 and m=7/9. For epsilon_N=exp(-sigma_N N), suppose sigma_N approaches tau/k from above with
+ a_N = k sqrt(N) (sigma_N-tau/k)/(lambda sqrt(v)) -> infinity,
+ a_N = O(sqrt(log N)).
+Then the exact kth layer of the Nussbaum–Szkoła overlap has asymptotic
+ L_{N,k} ~ m^N N^k (2/7)^k/k! * exp(-a_N²/2)/(sqrt(2 pi) a_N).
+All j>k contribute exponentially less than m^N and the leading lower layer is
+ L_{N,k-1} ~ m^N N^(k-1) (2/7)^(k-1)/(k-1)!.
+Thus the two layer contributions give a constant-factor estimate of the optimal unrestricted quantum risk, with an actual finite-layer projection as in the joint proof. In particular if a_N²=2 log N-log log N+c+o(1), then
+ L_N/(m^N N^(k-1)) ->
+   (2/7)^(k-1)/(k-1)! + [(2/7)^k/k!] exp(-c/2)/sqrt(4 pi).
+This logarithmic drift locates where the k and k-1 layers are of the same order. The coefficient displayed is for the overlap, whose conversion to quantum risk is within constants.
+
+Proof: In the exact expectation for j=k, couple the N-k common-slot Bernoulli variables of parameter p_e to parameter p, at total variation cost O(N epsilon_N). This is exponentially negligible relative to any of the polynomial tails here. Conditional on the bounded number of rare-slot successes, the cutoff where the likelihood ratio reaches one is an integer T_N at np-a_N sqrt(n v)+O(1), n=N-k, with a uniform O(1) term. The N versus n substitution causes only O(a_N/sqrt N)=o(1) shift in the unnormalized cutoff. Beyond the cutoff the ratio falls geometrically, with exponent lambda+o(1) per count. Let Z~Bin(n,p), f(l)=P(Z=l). For positive j of order sqrt(n)/a_N with fixed upper multiple, the successive ratios give
+ f(T_N-j)/f(T_N)=exp(-a_N j/sqrt(nv)+o(1)),
+uniformly in those j. This follows by summing the logarithms of (T_N-i)(1-p)/[(n-T_N+i+1)p] for i=0,...,j-1. The uniform error is O(j a_N²/n+j²/n+j/sqrt n)=o(1), since a_N→∞ and a_N=O(sqrt(log N)). The lower ratios are nonincreasing as j grows, so the remainder beyond a fixed upper multiple of sqrt(nv)/a_N is bounded by a geometric tail of relative size O(exp(-multiple)). Thus the sum of f at and to the left of T_N is asymptotic to f(T_N) sqrt(nv)/a_N. Stirling and Taylor expansion of the binary relative entropy at p give f(T_N)~exp(-a_N²/2)/sqrt(2 pi n v), since a_N³/sqrt n→0 and the integer error is bounded. To the right, consecutive f ratios are nonincreasing and the ratio at cutoff is 1+O(a_N/sqrt n). Geometric likelihood damping therefore bounds the full right contribution by O(f(T_N)), negligible against the left sum. Both estimates are uniform over the finitely many rare-slot counts. This yields the kth-layer formula. The other j estimates and the finite cutoff are unchanged from joint-support-testing.txt. The asserted limit follows by evaluating exp(-a_N²/2)/(sqrt(2 pi) a_N) in the prescribed logarithmic window.
+
+For the loop-phase opening delta_N=exp(-sigma_N N), the same proof uses a_N=2k sqrt(N)(sigma_N-tau/(2k))/(lambda sqrt(v)). Flattening the two common eigenvalues gives relative 1+o(1) bounds for the exact overlap and risk, because the eigenvectors remain the same, the common eigenvalues have ratio 1+O(|delta_N|), and both alternatives have the identical rare eigenvalue. The finite per-layer shift -k log 27 in the log-likelihood has no effect on the displayed moderate asymptotics.

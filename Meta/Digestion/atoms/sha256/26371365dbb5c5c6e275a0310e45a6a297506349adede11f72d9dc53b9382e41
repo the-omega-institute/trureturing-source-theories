@@ -1,0 +1,25 @@
+**Theorem 244.1 (two-layer moderate drift).** In the mixing path write $s_N=\sigma_N$ and in the phase path write $s_N=2\sigma_N$. Let $s_N\to\tau/k$ from above for an integer $k\ge1$. Set $v_0=p_0(1-p_0)$ and
+$$
+z_N=\frac{k\sqrt N(s_N-\tau/k)}{\log4\sqrt{v_0}} .
+$$
+If $z_N\to\infty$ and $z_N=O(\sqrt{\log N})$, the $k$th overlap layer has asymptotic
+$$
+\mathcal L_{N,k}\sim
+ m^N N^k\frac{(2/7)^k}{k!}\frac{e^{-z_N^2/2}}{\sqrt{2\pi}\,z_N}.
+$$
+In the crossover window $z_N^2=2\log N-\log\log N+c+o(1)$ the full overlap has limit
+$$
+\frac{\mathcal L_N}{m^N N^{k-1}}\longrightarrow
+\frac{(2/7)^{k-1}}{(k-1)!}+\frac{(2/7)^k}{k!}\frac{e^{-c/2}}{\sqrt{4\pi}} .
+$$
+For both measurement classes the actual risk is comparable to this spectral overlap. The displayed coefficient belongs to the overlap.
+
+Proof. Keep the exact $k$th-layer expression from §239. Conditional on the finitely many rare-slot successes, the cutoff of its geometric likelihood at one is an integer $T=np_0-z_N\sqrt{nv_0}+O(1)$ with $n=N-k$. The square-root substitution changes the unnormalized cutoff by $o(1)$. The centering change contributes the bounded shift $kp_0$. Replacing the common-slot Bernoulli variables by ones with parameter $p_0$ has exponentially small total variation cost. The phase flattening and its fixed likelihood offset from §240 do not change this cutoff beyond $O(1)$. Let $f$ be the binomial mass with parameters $n,p_0$. For $j$ at most a fixed multiple of $\sqrt n/z_N$,
+$$
+\frac{f(T-j)}{f(T)}
+ =\exp\!\left[-\frac{z_N j}{\sqrt{nv_0}}+o(1)\right]
+$$
+uniformly, by multiplying the consecutive ratios $(T-i)(1-p_0)/[(n-T+i+1)p_0]$. Those ratios decrease as one moves left, so a geometric tail bounds the remainder past a large fixed multiple of $\sqrt n/z_N$. Thus the lower tail is asymptotic to $f(T)\sqrt{nv_0}/z_N$. Stirling's formula gives $f(T)\sim e^{-z_N^2/2}/\sqrt{2\pi nv_0}$, since the cubic remainder is $O(z_N^3/\sqrt n)=o(1)$. For the terms above the cutoff, the likelihood decreases geometrically at a rate bounded away from one. The successive binomial growth ratios there are at most $1+O(z_N/\sqrt n)$, so their weighted sum is $O(f(T))$, negligible against the lower tail. These estimates are uniform in the finitely many rare-slot successes.
+
+Use the outside normalization of the $k$th layer from §239. All $j>k$ within a fixed truncation cost exponentially less, the tail beyond it is negligible, and $j=k-1$ has expectation tending to one. At the displayed drift, $N e^{-z_N^2/2}/(\sqrt{2\pi}z_N)\to e^{-c/2}/\sqrt{4\pi}$. The same result holds on the actual phase path by the relative spectral comparison in §240. Theorem 243.1 gives the corresponding risk order under total parity. $\square$
+

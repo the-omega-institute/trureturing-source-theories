@@ -1,0 +1,34 @@
+**Lemma 242.1 (even cutoffs with two orientation bounds).** Fix $2/3<q_0<q_*<p_0$ and retain alternative layers whose rare count is at most $M\le \rho N$ for a sufficiently small fixed $\rho>0$. For a retained layer let $F_\nu$ be the null high-count projection at the first threshold $n_\nu$ with $\lambda_{n_\nu}>\mu_\nu$, increased if necessary to $\lceil q_*N\rceil$. Write $F'_\nu=SF_\nu S$, $G_\nu=F_\nu\vee F'_\nu$, $X_\nu=I-F_\nu$, and $\theta_\nu=\lambda_{n_\nu}$. Then $G_\nu$ is even. For some $c>0$, uniformly in the retained layers and all sufficiently small openings,
+$$
+\begin{aligned}
+\operatorname{Tr}\bigl[A(I-G_\nu)Q_\nu(I-G_\nu)\bigr]
+ &\le 2\operatorname{Tr}(AX_\nu Q_\nu)+O(e^{-cN}\operatorname{Tr}(AQ_\nu))+O(e^{-DN}),\\
+\operatorname{Tr}\bigl[A(I-G_\nu)Q'_\nu(I-G_\nu)\bigr]
+ &\le 2\operatorname{Tr}(AQ'_\nu)+O(e^{-cN}\operatorname{Tr}(AQ_\nu))+O(e^{-DN}),\\
+\mu_\nu\operatorname{Tr}(Q_\nu G_\nu)
+ &\le 2\mu_\nu\operatorname{Tr}(Q_\nu F_\nu)+O(e^{-DN}).
+\end{aligned}
+$$
+Here any desired fixed $D>0$ is allowed by reducing the admissible opening.
+
+Proof. For high-line projections $P,P'$ onto $u,\Pi u$, and their corresponding tensor count cutoffs $E_1,E_2$ at fractions $q_1,q_2$, respectively, insertion of their exponential count weights gives
+$$
+\|E_1E_2\|\le
+ e^{-t(q_1+q_2)N/2}\|e^{tP/2}e^{tP'/2}\|^N,\qquad t>0 .
+$$
+The logarithm of the one-slot norm is $2t/3+O(t^2)$ since the largest eigenvalue of $P+P'$ is $4/3$. Thus the angle between $F_\nu$ and $F'_\nu$ is exponentially small uniformly in $\nu$. The same holds for $F_0$ and $F'_\nu$ where $F_0$ is the null cutoff at fraction $q_0$. The addition map on the two high-count spaces has Gram lower bound $1-\|F_\nu F'_\nu\|$. Its range projection consequently obeys $G_\nu\le2(F_\nu+F'_\nu)$ for large $N$.
+
+In the mixing path, $F'_\nu Q_\nu$ and $F_\nu Q'_\nu$ vanish because their high-line count would have to be at once at most $M$ and at least $q_*N$. In the rotated phase path, the high lines of the cross orientations are within $O(|\delta|)$ of the respective rare lines. Expand both coarse count projections by selected positions. At least $\lceil q_*N\rceil-M$ slots in each product pair a high line with the orthogonal complement of its nearby rare line. Its total norm is bounded by $4^N(O(|\delta|))^{\lceil q_*N\rceil-M}$, even for a finer subprojection of a count layer. This gives arbitrarily fast exponential decay at small fixed $|\delta|$ and also bounds the Hilbert–Schmidt norms after a factor at most $3^{N/2}$.
+
+On the range of $F'_\nu$, let $V_\nu=F'_\nu X_\nu F'_\nu$, whose lower bound is $1-\|F_\nu F'_\nu\|^2$. The complementary join projection is
+$$
+I-G_\nu=X_\nu-X_\nu F'_\nu V_\nu^{-1}F'_\nu X_\nu.
+$$
+On $Q_\nu$ the correction uses $F'_\nu X_\nu Q_\nu=F'_\nu Q_\nu-F'_\nu F_\nu Q_\nu$. The first term has the arbitrarily fast decay just proved. For the second use $\|A^{1/2}X_\nu\|^2\le\theta_\nu$ and $\theta_\nu\operatorname{Tr}(F_\nu Q_\nu)\le\operatorname{Tr}(AQ_\nu)$. This yields the first bound. On $Q'_\nu$, the contribution $X_\nu Q'_\nu$ has the same leading trace bound as $Q'_\nu$, by the cross-product estimate. For the correction use
+$$
+\|A^{1/2}X_\nu F'_\nu\|^2
+ \le \lambda_{\lceil q_0N\rceil}+\theta_\nu\|F_0F'_\nu\|^2
+ =O(e^{-cN}\theta_\nu)
+$$
+and $\theta_\nu\operatorname{Tr}(F'_\nu Q'_\nu)\le\operatorname{Tr}(A'Q'_\nu)=\operatorname{Tr}(AQ_\nu)$. Apply the squared-triangle bound with leading term $A^{1/2}Q'_\nu$ and combine the two corrections before bounding their squared norm. Taking the trace of the join bound proves the last inequality. $\square$
+

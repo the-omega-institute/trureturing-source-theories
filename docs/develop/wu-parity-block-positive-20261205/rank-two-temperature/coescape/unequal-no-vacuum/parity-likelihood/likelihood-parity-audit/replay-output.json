@@ -1,0 +1,46 @@
+{
+  "actual_even_projection": {
+    "M": 0,
+    "N": 2,
+    "T_rank": 5,
+    "compression_nonzero_eigenvalue": "4/5",
+    "idempotence_Hermiticity_parity_and_complement": true,
+    "risk_at_epsilon_1_1000": "139/500"
+  },
+  "binomial_union_bounds": true,
+  "count_cut_cases": 1584,
+  "exact_likelihood_equalities": 1464,
+  "parameter_witness": {
+    "C_decimal": 0.25131442828090617,
+    "admissible_c3": "1/250",
+    "admissible_c4": "1/3000",
+    "angle_exponent_exact_lower": "479/192000",
+    "entropy_rho_decimal": 1.4815510057992861e-05,
+    "large_sector_exponent_decimal": 0.054913601698770166,
+    "p": "16/21",
+    "q0": "7/10",
+    "q_star": "11/15",
+    "r0": "1/20",
+    "rho": "1/1000000",
+    "scope": "small-opening neighborhoods chosen after these constants; decimals are illustrations",
+    "small_sector_exponent_decimal": 1.5127723302604774
+  },
+  "phase_exact": {
+    "W_does_not_commute_with_G": true,
+    "join_complement_identity": true,
+    "rare_eigenvalue": "2/30003",
+    "relative_common_splitting_squared": "120000/900060001",
+    "relative_operator_bracket_alpha": "1/50",
+    "same_eigenbasis_and_correct_rotation": true,
+    "z": "9999/10001 + 200*I/10001"
+  },
+  "source_sha256": {
+    "joint-moderate-drift.txt": "dcfb8028041fc617de73867e16cc50f0440854884832241933ab88250a2a60cb",
+    "joint-parity-likelihood.txt": "7624c852c0c1607343171c54c8035d1068ba2e1cca5aacea419cf453bb567177",
+    "joint-parity-mixing.txt": "cbfcf7dc2e7937b2104d6b2cb56287129ed7cf949bcab5d6cfd3f32a02470d41",
+    "joint-parity-phase.txt": "b3151c13bff20d318b9a41f2e4bd5fd0e53d4f4ac05e752161e3c87bd91486a4",
+    "joint-support-testing.txt": "aa21611ef8819879a147e86ee5707999be7fee878a1fe2f0826d23631eb3a721",
+    "support-opening-chernoff.txt": "9b2b4b94ee8248e1bd10e5b720bd0b956377a63e917ebed8cd0410c6db047444"
+  },
+  "status": "PASS"
+}

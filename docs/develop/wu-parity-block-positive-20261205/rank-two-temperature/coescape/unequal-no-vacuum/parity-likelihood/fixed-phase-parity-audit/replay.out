@@ -1,0 +1,181 @@
+{
+  "status": "pass",
+  "scope": "finite scalar and one-copy checks; not an asymptotic numerical proof",
+  "species_checks": [
+    {
+      "delta": -0.01,
+      "common_species": [
+        {
+          "species": 0,
+          "high_overlap": 0.4470116683211296,
+          "A_mass": 0.3901725008272314,
+          "tilted_high": 0.7637846804911324,
+          "mean_log_mu_over_lambda": 0.041702692559592025
+        },
+        {
+          "species": 2,
+          "high_overlap": 0.44187968968755814,
+          "A_mass": 0.38760651151044573,
+          "tilted_high": 0.7600142181403123,
+          "mean_log_mu_over_lambda": 0.043080656708889276
+        }
+      ],
+      "max_eigen_residual": 1.3877787807814457e-16,
+      "B_w_mass": 0.4999990740749314,
+      "coarse_commutator_F": 2.7221903640838083e-16,
+      "fine_commutator_F": 0.7071067811865475
+    },
+    {
+      "delta": -0.001,
+      "common_species": [
+        {
+          "species": 0,
+          "high_overlap": 0.4447010568978832,
+          "A_mass": 0.3890171951156083,
+          "tilted_high": 0.762093231321436,
+          "mean_log_mu_over_lambda": 0.042319152494634915
+        },
+        {
+          "species": 2,
+          "high_overlap": 0.4441878566823624,
+          "A_mass": 0.3887605950078479,
+          "tilted_high": 0.7617161862360657,
+          "mean_log_mu_over_lambda": 0.04245694778616005
+        }
+      ],
+      "max_eigen_residual": 5.551115123125783e-17,
+      "B_w_mass": 0.49999999074074075,
+      "coarse_commutator_F": 2.6044117862214116e-16,
+      "fine_commutator_F": 0.7071067811865475
+    },
+    {
+      "delta": -1e-06,
+      "common_species": [
+        {
+          "species": 0,
+          "high_overlap": 0.4444447010445767,
+          "A_mass": 0.38888901718895497,
+          "tilted_high": 0.7619049504272458,
+          "mean_log_mu_over_lambda": 0.04238794463154183
+        },
+        {
+          "species": 2,
+          "high_overlap": 0.4444441878443366,
+          "A_mass": 0.3888887605888349,
+          "tilted_high": 0.7619045733821715,
+          "mean_log_mu_over_lambda": 0.04238808242682213
+        }
+      ],
+      "max_eigen_residual": 2.237726045655905e-16,
+      "B_w_mass": 0.49999999999999084,
+      "coarse_commutator_F": 5.771763644736751e-16,
+      "fine_commutator_F": 0.7071067811865476
+    },
+    {
+      "delta": 0.0,
+      "common_species": [
+        {
+          "species": 0,
+          "high_overlap": 0.44444444444444486,
+          "A_mass": 0.38888888888888906,
+          "tilted_high": 0.7619047619047622,
+          "mean_log_mu_over_lambda": 0.04238801352914523
+        },
+        {
+          "species": 2,
+          "high_overlap": 0.44444444444444486,
+          "A_mass": 0.38888888888888906,
+          "tilted_high": 0.7619047619047622,
+          "mean_log_mu_over_lambda": 0.04238801352914523
+        }
+      ],
+      "max_eigen_residual": 2.7755575615628914e-17,
+      "B_w_mass": 0.4999999999999999,
+      "coarse_commutator_F": 0.0,
+      "fine_commutator_F": 0.7071067811865476
+    },
+    {
+      "delta": 1e-06,
+      "common_species": [
+        {
+          "species": 0,
+          "high_overlap": 0.4444441878443375,
+          "A_mass": 0.38888876058883537,
+          "tilted_high": 0.7619045733821721,
+          "mean_log_mu_over_lambda": 0.04238808242682168
+        },
+        {
+          "species": 2,
+          "high_overlap": 0.4444447010445767,
+          "A_mass": 0.38888901718895497,
+          "tilted_high": 0.7619049504272458,
+          "mean_log_mu_over_lambda": 0.04238794463154183
+        }
+      ],
+      "max_eigen_residual": 1.0466585080525833e-16,
+      "B_w_mass": 0.49999999999999073,
+      "coarse_commutator_F": 1.3610951820419041e-16,
+      "fine_commutator_F": 0.7071067811865477
+    },
+    {
+      "delta": 0.001,
+      "common_species": [
+        {
+          "species": 0,
+          "high_overlap": 0.4441878566823628,
+          "A_mass": 0.3887605950078481,
+          "tilted_high": 0.761716186236066,
+          "mean_log_mu_over_lambda": 0.04245694778616005
+        },
+        {
+          "species": 2,
+          "high_overlap": 0.44470105689788286,
+          "A_mass": 0.38901719511560806,
+          "tilted_high": 0.7620932313214358,
+          "mean_log_mu_over_lambda": 0.04231915249463514
+        }
+      ],
+      "max_eigen_residual": 7.850462293418876e-17,
+      "B_w_mass": 0.49999999074074086,
+      "coarse_commutator_F": 2.3582679304309313e-16,
+      "fine_commutator_F": 0.7071067811865475
+    },
+    {
+      "delta": 0.01,
+      "common_species": [
+        {
+          "species": 0,
+          "high_overlap": 0.4418796896875585,
+          "A_mass": 0.3876065115104459,
+          "tilted_high": 0.7600142181403126,
+          "mean_log_mu_over_lambda": 0.043080656708889054
+        },
+        {
+          "species": 2,
+          "high_overlap": 0.4470116683211296,
+          "A_mass": 0.3901725008272314,
+          "tilted_high": 0.7637846804911324,
+          "mean_log_mu_over_lambda": 0.041702692559592025
+        }
+      ],
+      "max_eigen_residual": 3.925231146709438e-17,
+      "B_w_mass": 0.4999990740749315,
+      "coarse_commutator_F": 1.5700924586837747e-16,
+      "fine_commutator_F": 0.7071067811865476
+    }
+  ],
+  "illustrative_margins": {
+    "count_angle_F_Fprime": 0.03089508407824093,
+    "count_angle_F0_Fprime": 0.023395084078240924,
+    "lambda_gap": 0.041588830833596754,
+    "entropy_rho": 1.4815510057964106e-05,
+    "coarse_angle_gap": 0.010969110152045797,
+    "W_A_rate_at_zero": 1.7196635557488669,
+    "W_B_rate_at_zero": 0.637145646205098,
+    "baseline_C": 0.25131442828090617,
+    "Hoeffding_rate_if_common_tilts_ge_p_minus_0p001": 0.0019100849997324195,
+    "B_tail_rate_lower_bound_if_log_abs_delta_le_minus_1e6": 1.9999891734739883,
+    "unmodified_gram_lower_bound": 0.7421875,
+    "filtered_min_singular_lower_bound": 0.6115030470056388
+  }
+}

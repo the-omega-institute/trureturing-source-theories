@@ -1,0 +1,312 @@
+VERDICT: APPROVE
+
+Independent audit of ../joint-parity-mixing.txt and ../joint-parity-phase.txt.
+Both constructions establish the claimed matching polynomial order for an
+actual binary projection commuting with total parity, at fixed positive sigma
+and in the stated finite critical-drift windows. I found no blocking gap.
+The proof is asymptotic in N; its constants may depend on the fixed opening
+rate and, in a drift window, on the specified finite limiting drift.
+
+Sources and pin
+
+I read Theory #470 at the exact revision
+a85910d38cc5705d98e1ac091bf09978e5fb142a, using a read-only local git show.
+The source is
+docs/develop/theory/ContextualSpacetimeQuantum/
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md.
+Its SHA256 is
+6a12af2ca9e80f2d09d056878baff1a6f20cb73caf44189965f94058a4c78909.
+In particular I checked §§234 and 237--241: the physical pair and its total
+parity, finite-layer lower bound, unrestricted integer powers and drift, and
+the phase rare root, flattening, and rotation. At this revision §241 expressly
+leaves total-parity polynomial order open, so the current drafts add a result
+beyond that revision rather than merely restating its exponent assertion.
+
+I independently checked the layer formula and normalization in the original
+checkpoint ../joint-support-testing.txt. The audited input SHA256 values are:
+  joint-parity-mixing.txt:
+    cbfcf7dc2e7937b2104d6b2cb56287129ed7cf949bcab5d6cfd3f32a02470d41
+  joint-parity-phase.txt:
+    b3151c13bff20d318b9a41f2e4bd5fd0e53d4f4ac05e752161e3c87bd91486a4
+  joint-support-testing.txt:
+    aa21611ef8819879a147e86ee5707999be7fee878a1fe2f0826d23631eb3a721
+
+1. Lower bound and parameters
+
+Put m=7/9, p=16/21, and tau=log(3)-p log(4)=0.04238801352914567>0.
+For mixing, the checkpoint gives
+  Tr(A Q_j)=binom(N,j) m_e^(N-j) n_e^j,
+  K~Bin(N-j,p_e)+Bin(j,q_e),
+and the corresponding layer of L is this trace times
+E min(1,mu_j/(a^K b^(N-K))). The log ratio is
+  N(tau-j sigma_N)-(K-Np)log(4)+j log(2/3)+O(N e_N).
+Thus the unrestricted lower bound L/4 has order m^N N^k for fixed
+k=floor(tau/sigma), including equality k sigma=tau. Restricting effects to
+the even algebra can only increase the optimal risk, so this remains a valid
+lower bound for the present problem. The phase path replaces sigma by 2 sigma
+and the fixed j-dependent constant by -j log(27), as in pinned §240.1.
+
+Choose M fixed and sufficiently large that the rare-root tail is o(m^N), with
+a strict exponential margin. Sufficient conditions are (M+1)sigma_*>log(9/7)
+for mixing and 2(M+1)sigma_*>log(9/7) for phase, where sigma_* is the limit in
+a drift window. The mixing condition inherited literally by the phase draft
+would be stronger and is also safe. Always take M>=k. A finite initial segment
+of N is immaterial. The union bound on M+1 rare positions applies because the
+one-slot rare eigenvalue is its probability, including the common rank-two
+multiplicity.
+
+The interval for q is nonempty: (k+1)sigma>tau in the fixed mixing case, and
+2(k+1)sigma>tau for phase. At the limiting critical rate the same strict
+inequality holds for j=k+1. Hence q and q0 can be fixed with
+2/3<q0<q<p and with a strict negative exponent for every filtered j>k.
+This includes k=0. The critical-drift statement uses a fixed boundary index
+k>=1; one should not replace that k by floor(tau/sigma_N) on every N.
+
+2. Product projection angle and the join
+
+Let F_{q1} and F'_{q2} be the upper-count projections for two lines whose
+overlap modulus is 1/3. Inserting the two inverse exponentials at the outside
+of their product gives, for t>0,
+  ||F_{q1} F'_{q2}||
+  <= exp[-t(q1+q2)N/2] ||exp(t P_+/2) exp(t P_-/2)||^N.
+There is no commutation assumption between the two counts here: each outside
+projection commutes only with its own count. Site factorization of the middle
+operator is valid. The one-site product is I+(t/2)(P_++P_-)+O(t^2).
+Since lambda_max(P_++P_-)=1+1/3=4/3, its log norm is (2/3)t+O(t^2).
+Both (q,q) and (q0,q) have average greater than 2/3. A fixed sufficiently
+small t therefore proves
+  ||F F'|| + ||F0 F'|| <= C exp(-c N).
+
+In particular the sum of the two count subspaces is direct for large N.
+The addition-map Gram eigenvalues are bounded below by 1-||FF'||, giving
+G=F join F' <=2(F+F') eventually. With X=I-F and V=F' X F' on ran F',
+  V >= (1-||FF'||^2) I,
+  I-G = X-XF' V^(-1) F'X.
+These are the correct product-angle and join formulas. The same argument
+applies exactly after the phase rotation: the two high lines still have
+overlap modulus 1/3, independently of delta.
+
+3. Both weighted orientations in the mixing proof
+
+Set t_j=Tr(AQ_j), s_j=Tr(AQ'_j), lambda=a^ceil(qN)b^(N-ceil(qN)), and
+lambda0=a^ceil(q0N)b^(N-ceil(q0N)). For 0<=j<=M,
+  t_j=O_M(m^N N^j),
+  s_j=binom(N,j)(2b)^(N-j)a^j=O_M((1/3)^N N^j).
+The second identity is exact: Q'_j is precisely the A eigenspace with j
+high-line slots, of rank binom(N,j)2^(N-j). It must not be replaced by t_j.
+
+For the direct orientation F'Q_j=0 when ceil(qN)>M. The first term of
+(I-G)Q_j has squared A-weighted Hilbert-Schmidt norm
+  ||A^(1/2) XQ_j||_2^2=Tr(A XQ_j)<=exp(-cN)t_j.
+This is the actual tilted lower tail from the checkpoint; its common-slot
+success probability tends to p>q. For the correction, F'XQ_j=-F'FQ_j and
+  ||A^(1/2) XF' V^(-1) F'XQ_j||_2
+  <= C sqrt(lambda) ||F'F|| ||FQ_j||_2.
+Since lambda Tr(FQ_j)<=t_j, its squared cost is exponentially small times
+t_j. The squared triangle inequality proves
+  Tr[A(I-G)Q_j(I-G)] <= C exp(-cN)t_j.
+
+For the opposite orientation FQ'_j=0, so XQ'_j=Q'_j. The essential distinct
+estimate is
+  ||A^(1/2) XF'||^2 <= lambda0+lambda ||F0F'||^2.
+Indeed split the positive commuting operator AX at the spectral projection
+F0: below F0 it is bounded by lambda0, and on F0 X it is bounded by lambda.
+Now lambda0/lambda decays exponentially, and the other angle also decays.
+Furthermore
+  lambda Tr(F'Q'_j)<=Tr(A'Q'_j)=Tr(AQ_j)=t_j.
+Applying this estimate to the join correction, with V^(-1) uniformly bounded,
+and including the first term gives
+  Tr[A(I-G)Q'_j(I-G)]
+  <= C [s_j+exp(-cN)t_j].
+This supplies the cross orientation cost; the proof does not rely on a false
+commutation of A with G or on a contraction inequality for an A-weighted norm.
+
+For j>k, the B-side removal cost satisfies
+  mu_j Tr(Q_jG)<=2 mu_j Tr(Q_jF)
+                    <=2(mu_j/lambda)t_j,
+and log(mu_j/lambda)/N tends to log(3)-j sigma-q log(4)<0.
+The conjugate inequality follows by parity. Because the number of retained
+layers is fixed, their polynomial factors N^j do not defeat the strict
+exponential margin. All four required pairings are therefore controlled:
+A against Q_j and Q'_j, and, by parity, A' against Q'_j and Q_j.
+
+4. Common w sectors and the actual even projection
+
+In a fixed sector with ell slots in w-perpendicular, the two truncated
+families have bases using (v_-,r_+) and (v_+,r_-), respectively, with at most
+M rare slots. Here r_+=(1,1,2)/sqrt(6), r_-=(1,1,-2)/sqrt(6), and
+|<r_+,r_->|=1/3. There are
+  D_ell=sum_{j=0}^M binom(ell,j)
+basis vectors in each family (terms with j>ell are zero). At least ell-2M
+positions in any cross overlap are common/common. Thus the overlap matrix
+has every entry of modulus at most 3^(-(ell-2M)), and its operator norm is
+at most its Hilbert-Schmidt norm, at most D_ell 3^(-(ell-2M)).
+It tends to zero. A fixed L0>=2M makes it <=1/4 for every ell>L0.
+
+The small sectors cannot be included in that uniform angle estimate: they
+can have genuine intersections. Accepting their entire sum W is legitimate
+and has A cost
+  Tr(AW)=sum_{ell=0}^{L0} binom(N,ell)b^(N-ell)(1-b)^ell
+        =O(N^L0 (1/6)^N).
+The perturbation N e_N=o(1) is used in the final equality. The exponentially
+smaller base 1/6 makes this negligible relative to m^N N^k.
+
+On W-perpendicular, addition of the two unmodified truncated families has
+smallest singular value at least sqrt(3/4). Within either family the layers
+are orthogonal. Restricting any individual layers to retained subspaces
+preserves the same lower bound. For filtered layers R<=Q chosen by the
+compression QGQ<=delta, ||G R||<=sqrt(delta). There are at most 2(M+1)
+columns of subspaces. Their simultaneous replacement v -> (I-G)v changes
+the addition map by norm at most sqrt(2(M+1)delta)=1/4. Consequently the
+modified map U has
+  U*U >= gamma I,  gamma=(sqrt(3/4)-1/4)^2>0.
+Its range projection is bounded above by gamma^(-1) UU*. This is the needed
+dimension-independent trace bound, despite the families not being mutually
+orthogonal. It yields the sum of the weighted costs in section 3, plus the
+unfiltered j<=k costs O(m^N N^k) and Tr(AW).
+
+For the B miss, the distance of a retained vector v to ran U is at most
+||Gv||. The rejected dimension inside each Q is at most delta^(-1)Tr(QG).
+Thus the weighted miss is at most (1+delta^(-1))mu_j Tr(Q_jG), plus the
+discarded tail. Unfiltered layers and W are accepted in full.
+
+Both W and G commute with S. The large-sector layer projections come in
+S-pairs, and using the same spectral cutoff delta sends each retained
+subspace to its paired one exactly, including multiplicities at the cutoff.
+Thus S intertwines U with the swap of its paired domain factors; its range
+is S-invariant. The projection onto W plus ran U commutes with S. Extending
+it by zero on tensor basis sectors containing vacuum preserves that fact.
+This proves a genuine physical even binary projection, not merely a formal
+sum of effects or an unrestricted test followed by unjustified averaging.
+
+5. Phase suppression and rotated weighted estimates
+
+Pinned §240.1 supplies v_delta=D_delta v_- and
+  d_delta=(1-cos(delta/3))/3=delta^2/54+O(delta^4),
+  c_delta=(1-d_delta)/2.
+Flattening only the common roots gives the two-sided one-copy operator
+comparison with factors 1+O(|delta|). At N copies it gives 1+o(1) whenever
+N|delta_N|->0, for each fixed effect separately. It therefore applies also
+when the minimization is restricted to even effects.
+
+In unambiguous conjugation notation, use
+  A_bar=D_delta* R(0) D_delta,
+  B_bar=D_delta* R_flat(delta) D_delta.
+The high null line is u=D_delta* v_+, while the rare alternative line is
+exactly v_-. D_delta commutes with Pi. The two count lines u and Pi u have
+inner product -1/3, so the angle proof is uniform and exact. The phase
+draft's phrase about conjugating "back" is read in this sense; it does not
+require changing the sign of D in the displayed high vector.
+
+Let P be the count line close to the appropriate fixed rare line E. Expand
+the upper count projector and Q_j as sums of tensor placement projections.
+Every pair with at least h=ceil(qN) P slots and j<=M E slots contains at
+least h-M slots with factor P(I-E). Since ||P(I-E)||<=C|delta_N| and every
+other one-site factor has norm at most one,
+  ||F'Q_j||, ||FQ'_j|| <=4^N (C|delta_N|)^(h-M).
+For delta_N=exp(-sigma_N N) with sigma_N bounded below,
+  log[RHS] <=-q sigma_N N^2+O(N).
+This is genuinely exp(-c N^2), not only exp(-cN). Multiplying by 3^(N/2)
+to bound the Hilbert-Schmidt norm preserves the quadratic suppression.
+The estimate is uniform over 0<=j<=M and the specified drift window.
+
+For completeness, write these two residual norms as eta_N=exp(-cN^2).
+In the direct correction use
+  F'XQ_j=F'Q_j-F'FQ_j.
+The first summand adds a superexponentially small weighted cost; the second
+has exactly the angle bound in section 3. In the opposite orientation,
+  ||A_bar^(1/2)XQ'_j||_2^2<=Tr(A_bar Q'_j),
+because X commutes with A_bar, and
+  F'XQ'_j=F'Q'_j-F'FQ'_j.
+The second summand is negligible by ||FQ'_j||_2<=eta_N. The first uses the
+same refined lambda0+lambda||F0F'||^2 estimate and the exact equality
+Tr(A_bar'Q'_j)=Tr(A_bar Q_j). Thus the two filtered costs are respectively
+  O(exp(-cN)t_j)+exp(-cN^2),
+  O(s_j+exp(-cN)t_j)+exp(-cN^2).
+
+The traces here have the claimed sizes without commutation assumptions.
+Indeed, with theta_delta=(2cos(delta/3)-1)^2/9, the direct common trace is
+7/9+O(delta^2), the direct rare trace is 2/9+O(delta^2), and the tilted
+common-slot high probability tends to p. For the opposite orientation the
+overlap is theta'_delta=(2cos(delta/3)+1)^2/9=1+O(delta^2), giving common
+trace 1/3+O(delta^2) and rare trace 2/3+O(delta^2). Since N delta_N^2=o(1),
+  t_j=O_M(m^N N^j),  s_j=O_M((1/3)^N N^j).
+The B miss now has an extra term 2mu_j Tr(Q_jF'), which is
+superexponentially small. The remaining ratio obeys
+  log(mu_j/lambda)/N ->log(3)-2j sigma-q log(4)<0
+for j>k. These observations justify the phase draft's transfer of every
+weighted estimate, including the opposite orientation.
+
+6. Phase small sectors without a false reducing-space assertion
+
+After this rotation, W still commutes with the two B layer families and S,
+but generally commutes with neither A_bar nor G. The draft explicitly
+handles that issue. Its one-slot w probability is exactly
+  <w,A_bar w>=1/6+(1/3)sin^2(delta/3).
+Therefore the same sector trace formula gives
+Tr(A_bar W)=O(N^L0 (1/6)^N), using N delta_N^2=o(1). This trace calculation
+does not require that W reduce A_bar.
+
+For retained v in W-perpendicular use C v=(I-W)(I-G)v. Its difference from
+v is -(I-W)Gv, so the perturbation of the addition map is still at most
+1/4, and its squared rejection-distance bound is still at most ||Gv||^2.
+Its range is orthogonal to W, so adjoining W remains a projection. The
+subspaces used to define the retained compression are Q_j(I-W) and their
+parity partners; their unmodified Gram bound remains valid.
+
+For the weighted trace, if R is one retained projection, the squared
+triangle inequality gives
+  ||A_bar^(1/2)(I-W)(I-G)R||_2^2
+  <=2||A_bar^(1/2)(I-G)R||_2^2
+      +2||A_bar^(1/2)W(I-G)R||_2^2.
+The second term is at most 2Tr(A_bar W), since
+  W(I-G)R(I-G)W<=W.
+This is a per-layer bound independent of rank. There are only finitely
+many layers, so it stays negligible. The first term is bounded by the
+full-layer estimates above via R<=Q_j. No A-weighted contraction by I-W
+is assumed. Parity still intertwines the modified addition map because
+I-W and I-G commute with S. Finally conjugation back by D_delta^tensor N
+preserves parity. This resolves the rotating common-sector difficulty.
+
+7. Threshold, drift, and precise scope of approval
+
+Combining the lower bound with the constructed even projection yields
+  mixing: e_N^even=Theta_sigma(m^N N^floor(tau/sigma)),
+  phase:  e_N^even=Theta_sigma(m^N N^floor(tau/(2sigma))).
+At sigma=tau/k or tau/(2k), the boundary layer is retained unfiltered,
+and its unrestricted overlap has the nonzero factor 1/2. Under finite drift
+sqrt(N)(sigma_N-sigma_*)->z, the factors are respectively
+  Phi(-k z/[log(4)sqrt(p(1-p))]),
+  Phi(-2k z/[log(4)sqrt(p(1-p))]).
+For every finite z these are strictly positive. The same fixed M,q,q0,L0
+can be used eventually, so the matching power N^k persists, even when the
+pointwise floor of tau/sigma_N changes. These factors describe the leading
+spectral overlap, not a claimed exact asymptotic constant of the optimal
+even risk. No such exact risk constant follows from the constant-factor
+projection argument, and neither draft claims one.
+
+This approval does not extend the result to fixed nonvanishing opening
+parameters, arbitrary moving rates outside the stated regimes, or an exact
+even-risk prefactor. It does not assert Lean/kernel or official acceptance.
+
+Replay and work boundary
+
+replay.py and replay-output.txt contain a successful independent finite
+replay (exit 0). It checks both one-site overlap formulas, both full-tensor
+weighted traces, the join identity, the refined opposite-orientation bound,
+both product-angle inequalities, both filtered-cost inequalities, sector
+trace identities, finite Gram and even-projection identities, the M=1
+support-angle bound for ell=5,...,20, and stable arbitrary-precision values
+of the quadratic suppression bound. The N=5 construction has two retained
+unfiltered columns; its filtered subspaces are empty at that finite size.
+Thus that projection replay checks the allowed empty-subspace case, while
+the nonempty filtered case is justified by the analytic Gram perturbation
+and trace argument above, not claimed to be numerically sampled there.
+Finite sampling is supplemental; the estimates above prove the limits.
+
+No new seat, worktree, build, or publication was created. All source and
+repository access outside this seat was read-only. The only authorized
+outside-seat writes are result.json and completion.sentinel (via temporary
+files and atomic rename) in this attempt's runner artifact directory.
+The review and replay are retained as audit evidence; no disposable build
+or download artifacts were created.
