@@ -1,0 +1,84 @@
+**定理 95.1 (Physical product, negative secondary mode and alternating fixed-prior threshold).** Let $B\subset\mathbb R$ be any compact interval of positive length. For all sufficiently large integers $M$, take the auxiliary graph with vertices $0,1$, one loop at $0$, two loops at $1$, all of cost zero, and $M$ distinct parallel edges in each direction, all of cost $-1$. Start its path at $0$ and allow either terminal vertex. Replace Alice by her graph product with this auxiliary graph and add the auxiliary cost to each original edge-pair payoff. Bob and his free endpoints are unchanged. For every legal length-$n$ product word $(w,a)$, writing $j(a)$ for its number of auxiliary switches,
+
+$$
+ \widetilde W(w,a)=W(w)-j(a),\qquad
+ \widetilde X(w,a)=X(w)-j(a)e_1,\qquad
+ |\widetilde X(w,a)|\le Cn.
+\tag{95.1}
+$$
+
+Both physical graphs are primitive, and every payoff stays in the original number field. With $Z_n$ the original partition, put
+
+$$
+ \begin{aligned}
+ t_\beta&=Me^{-\beta},\qquad
+ A_\beta=\begin{pmatrix}1&t_\beta\\t_\beta&2\end{pmatrix},\qquad
+ U_n(\beta)=e_0^{\mathsf T}A_\beta^n\mathbf1,\\
+ s_\beta&=\sqrt{1/4+t_\beta^2},\qquad
+ \lambda_\pm(\beta)=3/2\pm s_\beta,\qquad
+ r_\beta=\frac{s_\beta-3/2}{s_\beta+3/2}.
+ \end{aligned}
+\tag{95.2}
+$$
+
+Choose the positive unit Perron vector $v=(v_0,v_1)$ and set
+
+$$
+ a_+(\beta)=v_0(v_0+v_1)>0,\qquad
+ a_-(\beta)=v_1(v_1-v_0)>0,\qquad
+ d_\beta=\frac{a_-(\beta)}{a_+(\beta)}>0.
+\tag{95.3}
+$$
+
+There are $0<\sigma<1$ and $M_0$ such that for every integer $M\ge M_0$, uniformly on $B$, $s_\beta>3/2$, $\lambda_-<0$, $\sigma<r_\beta<1$, $r_\beta$ strictly decreases in $\beta$, and
+
+$$
+ \begin{aligned}
+ U_n(\beta)&=a_+(\beta)\lambda_+(\beta)^n
+                   [1+d_\beta(-r_\beta)^n],\\
+ \widetilde Z_n(\beta)&=Z_n(\beta)U_n(\beta)
+  =\widetilde c(\beta)e^{n\widetilde P(\beta)}
+                   [1+d_\beta(-r_\beta)^n+O(\sigma^n)],\\
+ \widetilde P(\beta)&=P(\beta)+\log\lambda_+(\beta),\qquad
+ \widetilde c(\beta)=c(\beta)a_+(\beta)>0.
+ \end{aligned}
+\tag{95.4}
+$$
+
+For any two fixed temperatures $\beta_0<\beta_1$ in $B$, set $D=\beta_1-\beta_0$ and fix the prior on $\beta_0$ by
+
+$$
+ \frac p{1-p}=\frac{\widetilde c(\beta_0)}{\widetilde c(\beta_1)},\qquad
+ p=\frac{\widetilde c(\beta_0)}{\widetilde c(\beta_0)+\widetilde c(\beta_1)}\in(0,1),\qquad
+ a_* =\frac{\widetilde P(\beta_1)-\widetilde P(\beta_0)}D.
+\tag{95.5}
+$$
+
+The exact likelihood threshold is $T_n=na_*+e_n$, where, writing $r_i=r_{\beta_i}$ and $d_i=d_{\beta_i}$,
+
+$$
+ \begin{aligned}
+ e_n&=\frac1D\left[
+  \log\{1+d_1(-r_1)^n+O(\sigma^n)\}
+ -\log\{1+d_0(-r_0)^n+O(\sigma^n)\}\right]\\
+ &=-\frac{d_0}D(-r_0)^n
+       +O(r_1^n+r_0^{2n}+\sigma^n)
+  =-\frac{d_0}D(-r_0)^n(1+o(1)).
+ \end{aligned}
+\tag{95.6}
+$$
+
+The $O(\sigma^n)$ terms in the logarithms denote the exact real remainders from (95.4). In particular $e_n>0$ at every sufficiently large odd horizon and $e_n<0$ at every sufficiently large even horizon.
+
+*Proof.* Product Alice paths are exactly pairs of an original word and an auxiliary path with the specified start. For each pair, every Bob path receives the same extra cost $-j(a)$. Taking the literal minimum over the original free-endpoint Bob paths therefore gives (95.1), before any temperature is introduced. It also proves exact factorization of physical word counts and weighted partitions. The coefficient bound follows from $|X(w)|\le C_0n$ and $j(a)\le n$. Alice's adjacency matrix is $(2d+1)\left(\begin{smallmatrix}1&M\\M&2\end{smallmatrix}\right)$, with every entry positive; Bob's original adjacency remains positive. Thus both graphs are primitive.
+
+The symmetric matrix in (95.2) has the displayed eigenvalues. Its Perron ratio is $v_1/v_0=(s_\beta+1/2)/t_\beta>1$. Projection between $e_0$ and $\mathbf1$ onto $v$ and its perpendicular unit vector $(v_1,-v_0)$ gives (95.3) and the exact first line of (95.4). A finite cover of the local complex pole neighborhoods of 89.1 gives $Z_n(\beta)=c(\beta)e^{nP(\beta)}(1+\eta_n(\beta))$ with $\eta_n=O(\sigma^n)$ uniformly on $B$, for a single $\sigma<1$ independent of $M$. As $M\to\infty$, $s_\beta\to\infty$ and $r_\beta\to1$ uniformly on $B$. Choose $M_0$ so that $s_\beta>3/2$ and $\inf_B r_\beta>\sigma$ for every $M\ge M_0$. Moreover
+
+$$
+ s_\beta'=-t_\beta^2/s_\beta<0,\qquad
+ r_\beta'=\frac{3s_\beta'}{(s_\beta+3/2)^2}<0.
+$$
+
+Multiplying $(1+\eta_n(\beta))[1+d_\beta(-r_\beta)^n]$ proves the uniform remainder in (95.4). Substitute it into the finite-horizon identity
+$DT_n=\log\widetilde Z_n(\beta_1)-\log\widetilde Z_n(\beta_0)+\log(p/(1-p))$. The residues cancel exactly by (95.5), giving (95.6); all logarithm arguments are positive. Since $r_0>\max\{r_1,\sigma\}$ and $r_0<1$, expanding the logarithms gives the stated relative equivalent and its strict parity signs. $\square$
+
