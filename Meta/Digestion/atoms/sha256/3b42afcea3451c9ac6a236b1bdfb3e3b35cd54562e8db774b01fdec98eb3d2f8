@@ -1,0 +1,92 @@
+**Theorem 455.1 (sharp flat-rank physical score).** Under (454.1),
+
+$$
+\sup_{\substack{P=P^*=P^2,\ \operatorname{rank}P=r\\Pg=0}}
+\frac{\|P/r-M(P/r)M^*\|_1^2}{\Delta(P/r)}
+=\left(\frac1{\pi^2\mu}+o(1)\right)
+\frac{mk(\log r)^2}{r^2}.
+\tag{455.1}
+$$
+
+Here is an explicit asymptotically attaining projector. Put $e=m^{-1/2}(1,\ldots,1)^T$, $Q=I-ee^*$, $\bar g=g/\|g\|$, $a=e^*\bar g$, and
+
+$$
+L=\bar g e^*-e\bar g^*,\quad O=I+L+\frac{L^2}{1+a},\quad
+f_j(a)=m^{-1/2}e^{2\pi\mathrm i ja/m},\quad
+c_j=(f_j+f_{m-j})/\sqrt2,\quad \ell=\lfloor r/\log r\rfloor.
+\tag{455.2}
+$$
+
+Choose $\theta_*$ as the smallest minimizer of $F$ in $[0,\pi]$. Let $\mathcal H_m$ consist of the $r-\ell$ indices in $\{1,\ldots,m-1\}\setminus\{1,\ldots,\ell,m-\ell,\ldots,m-1\}$ whose angles $2\pi j/m$ have least circular distance to $\theta_*$, breaking ties by increasing index. Define
+
+$$
+P_0=\sum_{j=1}^{\ell}c_jc_j^*+\sum_{j\in\mathcal H_m}f_jf_j^*,\qquad
+P_*=OP_0O^*.
+\tag{455.3}
+$$
+
+For all large $m$ this is well-defined, has rank $r$ and $P_*g=0$, and satisfies
+
+$$
+\|P_*/r-M(P_*/r)M^*\|_1
+=\left(\frac1\pi+o(1)\right)\frac{k\log r}{r},\qquad
+\Delta(P_*/r)=(\mu+o(1))\frac{k}{m}.
+\tag{455.4}
+$$
+
+Proof. The real rotation in (455.2) obeys $Oe=\bar g$, $O^*O=I$ and $\|O-I\|=O(k)$ by (447.3); it is $I$ if $\bar g=e$. In these rotated coordinates write $\widetilde M=O^*MO$. Equation (454.4) still reads $(I-\widetilde M)/k=U+O(k+m^{-1})$, since $\|U\|\le1$. For every rank-$r$ projection $P\le Q$, expansion with trace-norm errors bounded by operator norm times $\operatorname{Tr}(P/r)=1$ gives
+
+$$
+\|P/r-\widetilde M(P/r)\widetilde M^*\|_1
+=\frac{k}{r}\|UP+PU^*\|_1+O(k^2+k/m).
+\tag{455.5}
+$$
+
+For $u=e^{2\pi\mathrm i j/m}\ne1$, summing the finite geometric progression yields
+
+$$
+Uf_j=\frac{u}{m(1-u)}f_j-\frac1{m(1-u)}e,\quad
+QUQ=-\frac{Q}{2m}+\mathrm i B,\quad
+Bf_j=b_jf_j,\quad b_j=\frac1{2m}\cot\frac{\pi j}{m}.
+\tag{455.6}
+$$
+
+Here $B$ acts on $QH_m$, and $b_{m-j}=-b_j$. The two terms through $e$ each have rank at most one and trace norm at most $\|U\|$. The scalar compression contributes $-P/m$. Consequently
+
+$$
+\left|\|UP+PU^*\|_1-\|[B,P]\|_1\right|
+\le2\|U\|+r/m.
+\tag{455.7}
+$$
+
+To bound the commutator, let the nonzero singular values of $(Q-P)BP$ be $s_i$, with orthonormal right and left vectors $x_i\in\operatorname{Ran}P$, $y_i\in\operatorname{Ran}(Q-P)$. For its singular rank $d\le r$, the vectors $(x_i\pm y_i)/\sqrt2$ form orthonormal systems, and the difference of their summed $B$ expectations is $2\sum_i s_i$. The maximum and minimum variational principles therefore give, for $r\le m/4$,
+
+$$
+\|[B,P]\|_1=2\sum_i s_i
+\le\sum_{j=1}^{d}(b_j-b_{m-j})
+\le2\sum_{j=1}^{r}b_j
+=\frac1\pi\log r+O(1+r^2/m^2).
+\tag{455.8}
+$$
+
+The last estimate uses $\cot x=x^{-1}+O(x)$ on $(0,\pi/4]$ and the harmonic sum. The upper bound is attained for the commutator by the span of $c_1,\ldots,c_r$: $B$ sends each cosine into its orthogonal sine companion. Combining (455.5)–(455.8), the errors $k/r$, $k/m$ and $k^2$ are $o(k\log r/r)$ under (454.1). This proves the uniform leading numerator upper bound. Equation (454.4) supplies the uniform denominator lower bound in (455.1).
+
+For simultaneous attainment use $P_0$ in (455.3). Since $\theta_*$ is separated from zero and $r=o(m)$, its packet lies within angular distance $O(r/m)$ of $\theta_*$ and avoids the low cosine and sine frequencies. The packet vectors are $B$ eigenvectors, so
+
+$$
+\|[B,P_0]\|_1=2\sum_{j=1}^{\ell}b_j
+=\left(\frac1\pi+o(1)\right)\log r.
+\tag{455.9}
+$$
+
+Here $\ell/r\to0$ but $\log\ell/\log r\to1$. Meanwhile
+
+$$
+\langle f_j,G_mf_j\rangle
+=\sum_{|n|<m}(1-|n|/m)G(n\omega)e^{2\pi ijn/m}
+=F(2\pi j/m)+o(1)
+\tag{455.10}
+$$
+
+uniformly in $j$, by absolute summability and evenness. The low cosine vectors contribute at most $K\ell/r=o(1)$ to the normalized trace. All packet Rayleigh quotients tend uniformly to $\mu$. Rotation changes that normalized trace by at most $2K\|O-I\|=O(k)$. Thus (454.4) gives the second equality of (455.4), while (455.5), (455.7) and (455.9) give its first. Squaring and dividing proves (455.1). These are the actual physical quantities (454.2). $\square$
+

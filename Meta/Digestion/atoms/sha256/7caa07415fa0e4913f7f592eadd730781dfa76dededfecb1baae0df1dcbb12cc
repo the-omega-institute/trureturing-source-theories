@@ -1,0 +1,15 @@
+**Corollary 460.1 (shifting the cosine band).** Under (454.1), keep the rank-$r$ projection construction of Theorem 455.1 and replace the cosine frequencies $1,\dots,\ell$ by $L+1,\dots,L+\ell$, with $L=\lfloor\log r\rfloor$ and $\ell=\lfloor r/\log r\rfloor$. Keep the Fourier packet at a minimizer of $F$. The resulting family also attains (455.4) and the sharp leading score. Its actual collective all-prior limit is the Helstrom function in Theorem 457.1 with the exponential of minus the limit of $Nk^2/(4\pi^2 r L)$.
+
+Proof. The shifted band stays separated from the minimizing packet because $(L+\ell)/m\to0$ and the symbol minimizer is away from zero. The finite commutator calculation of §455 now gives $2\sum_{j=L+1}^{L+\ell}b_j=(1/\pi+o(1))\log r$, by uniform cotangent expansion and $\log[(L+\ell)/L]\sim\log r$. The fraction $\ell/r$ still vanishes, so the true entropy remains $(\mu+o(1))k/m$.
+
+For the principal angles the leading squared Frobenius norm has a mean-zero component $\sum_{j=L+1}^{L+\ell}b_j^2\sim 1/(4\pi^2L)$ and a constant component of order $r/m^2=o(1/L)$, by the same explicit Fourier coefficients in §457. The reciprocal-square tail estimate uses $\ell/L\to\infty$. The uniform Frobenius remainder after division by $k$ is $O(\sqrt r(k+1/m))=o(1/\sqrt L)$ by (454.1). Hence the actual angle deficits satisfy
+
+$$
+\sum_j(1-t_j^2)=\left(\frac1{4\pi^2}+o(1)\right)\frac{k^2}{L},
+\qquad \max_j(1-t_j^2)=O(k^2).
+$$
+
+Apply the exact plane-wise tensor formula and concentration proof of Theorem 457.1. The original and direct-image risks again agree, and the recomputed retained experiment again has two identical labels. Theorem 458.1 applies to the shifted vectors by its same fixed-size continuity and copy-scale estimates. $\square$
+
+For example take $r=\lfloor m^{1/3}\rfloor$, $k=\gamma r/m$ with $0<\gamma<\infty$, and copy counts satisfying $N\Delta\to\lambda\in(0,\infty)$ in each family. Both attain the same leading one-copy trace score, which tends to zero. The unshifted family has limiting exponent $\lambda\gamma/(24\mu)$ and the shifted family has exponent zero. Their actual optimal risks thus differ at every interior prior. The midpoint formula also yields different limiting reverse errors from the recomputed experiment. This derivation uses the repo-derived argument in `zero-leakage-flat-rank-angle-tail.txt` in the research directory of §459.
+

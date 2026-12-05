@@ -1,0 +1,30 @@
+**Theorem 461.1 (maximal angular energy and optimal limiting risk).** Under (454.1), optimize over all physical flat rank-$r$ projections $P$ on $g^\perp$. With $t_j(P)$ the principal-angle cosines of Theorem 457.1,
+
+$$
+\sup_P \frac{1}{k^2}\sum_{j=1}^r (1-t_j(P)^2) = \frac18+o(1).
+$$
+
+Whenever $Nk^2/r\to\xi\in[0,\infty]$, the infimum of the original optimal Bayes risk over these projections converges uniformly in the prior $p$ to
+
+$$
+\frac{1-\sqrt{1-4p(1-p)e^{-\xi/8}}}{2}.
+$$
+
+The same infimum holds for the direct image experiment. The family attaining the limit also attains the leading trace score (455.2) and has $\Delta\sim\mu k/m$. In this family the exponent at $N\Delta\to\lambda\in(0,\infty)$ and $mk/r\to\gamma\in[0,\infty]$ is $\lambda\gamma/(8\mu)$.
+
+Proof. Use the mean-zero rotation in §455 and let $Q=I-ee^*$, where $e$ is the unit constant vector. For each rotated projection $P\le Q$ the Fourier compression is $QUQ=-Q/(2m)+iB$. Orthogonal decomposition of the off-projection part gives
+
+$$
+\|(I-P)UP\|_{\rm F}^2
+=\|(Q-P)BP\|_{\rm F}^2+\|e^*UP\|_2^2
+\le\tfrac12\|B\|_{\rm F}^2+\|e^*UQ\|_2^2.
+$$
+
+Hermiticity makes the two off-diagonal blocks of $B$ have equal Frobenius norms. In the standard coordinates the $j$-th entry of $e^*U$ is $j/(m\sqrt m)$, for $0\le j<m$. Subtracting its mean gives $\|e^*UQ\|_2^2=(m^2-1)/(12m^2)$. The column $QUe$ has the same squared norm by reversal of the indices. Since $\|U\|_{\rm F}^2=(m-1)/(2m)$ and $e^*Ue=(m-1)/(2m)$, subtract the two off-diagonal Frobenius contributions, the constant entry square, and the squared norm $(m-1)/(4m^2)$ of the scalar part of $QUQ$. This yields $\|B\|_{\rm F}^2=(m-1)(m-2)/(12m^2)$. The bound is thus $(m-1)/(8m)$. The Frobenius remainder for the actual ordinary angle after dividing by $k$ is $O(\sqrt r(k+1/m))=o(1)$ uniformly, as in §457.
+
+For attainment replace the $\ell$ cosine vectors in (455.3) by the real sine vectors $(f_j-f_{m-j})/(i\sqrt2)$. The complementary cosine vectors give the same squared norms $b_j^2$ in the mean-zero off-diagonal block, and $e^*U(f_j-f_{m-j})/(i\sqrt2)=-\sqrt2 b_j$. The minimizing Fourier packet contributes $O(r/m^2)$ in the constant direction and zero in the other off-diagonal block. Thus the total squared norm is $3\sum_{j\le\ell} b_j^2+o(1)\to1/8$. The commutator nuclear norm and the entropy argument are the same as for the cosine packet in §455. The source is mapped back to $g^\perp$ by the same rotation.
+
+At finite $\xi$, the exact risk representation (457.3) gives $\mathbb E Z_N\le(1/8+o(1))Nk^2/r$ uniformly in $P$, because the largest squared sine deficit is uniformly $O(k^2)$. The Helstrom risk as a function of $Z_N$ is decreasing and convex. For $0<p<1$ this follows by differentiation for $Z_N>0$ and continuity at zero, and at the endpoint priors it is constant. Jensen's inequality gives the lower bound on the risk, with uniform convergence of the bound by the square-root Hölder estimate. The sine construction reaches it by the same concentration calculation as §457. For $\xi=\infty$, its risk tends uniformly to zero and all risks are nonnegative. In the sine family the faithful rounding of §458 preserves the curve on each bounded entropy-copy window. $\square$
+
+The variational upper bound and the sine attainment in §461 use the independent GPT Pro review delivered through NyxID, task `b2434345-4276-478f-bd6a-e379d1f257a0`. The proof above uses the exact finite Fourier calculation and the actual two-flag experiment. The sharp collective optimization imposes the flat source spectrum of (454.1).
+

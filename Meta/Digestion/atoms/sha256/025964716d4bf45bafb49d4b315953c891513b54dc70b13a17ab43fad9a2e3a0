@@ -1,0 +1,69 @@
+**Theorem 457.1 (flat-rank collective window).** Use $P_*$ in (455.3), $X=P_*/r$, $Y_{\rm ret}=MXM^*$, $\rho=X\oplus0$ and $Y=Y_{\rm ret}\oplus0$. If $t_1,\ldots,t_r\in[0,1]$ are the principal-angle cosines between $\operatorname{Ran}P_*$ and $M\operatorname{Ran}P_*$, then
+
+$$
+\sum_{j=1}^r(1-t_j^2)=\left(\frac1{24}+o(1)\right)k^2,\qquad
+\max_j(1-t_j^2)=O(k^2).
+\tag{457.1}
+$$
+
+For independent uniform $J_1,\ldots,J_N$ on $\{1,\ldots,r\}$ set $Z_N=\sum_{n=1}^N[-\log t_{J_n}^2]$, defined for all sufficiently large $m$. The exact optimal risk at source prior $p$ and the exact half-trace distance are
+
+$$
+R_m(p,N)=\frac12\mathbb E\left[1-\sqrt{1-4p(1-p)e^{-Z_N}}\right],\qquad
+h(\rho^{\otimes N},Y^{\otimes N})=\mathbb E\sqrt{1-e^{-Z_N}}.
+\tag{457.2}
+$$
+
+The direct physical image pair $(X,Y_{\rm ret})$ is exactly equivalent to $(\rho,Y)$ at every $N$: erasure and attachment of the common first flag are inverse channels on both labels. In contrast, recomputing the ordinary benchmark for the erased reference $S$ and identity channel gives the pair $(X,X)$, with exact risk $\min(p,1-p)$. Its reverse common minimax half-trace error is
+
+$$
+\eta_m(N)=\frac12h(\rho^{\otimes N},Y^{\otimes N})
+=\frac12\mathbb E\sqrt{1-e^{-Z_N}},
+\tag{457.3}
+$$
+
+attained by the constant channel preparing $(\rho^{\otimes N}+Y^{\otimes N})/2$.
+
+If $Nk^2/r\to\xi\in[0,\infty]$, then, with $e^{-\infty}=0$,
+
+$$
+\sup_{p\in[0,1]}\left|R_m(p,N)-
+\frac{1-\sqrt{1-4p(1-p)e^{-\xi/24}}}{2}\right|\to0,\qquad
+\eta_m(N)\to\frac12\sqrt{1-e^{-\xi/24}}.
+\tag{457.4}
+$$
+
+If instead $N\Delta(X)\to\lambda\in(0,\infty)$ and $mk/r\to\gamma\in[0,\infty]$, these formulas hold with $\xi=\lambda\gamma/\mu$.
+
+Proof. Work in the rotated coordinates of §455. The squared singular values of $P_0\widetilde M P_0$ on its range are $t_j^2$. Isometry on this range gives
+
+$$
+\sum_j(1-t_j^2)=\|(I-P_0)\widetilde M P_0\|_{\rm F}^2,\qquad
+\left|\frac{\|(I-P_0)\widetilde M P_0\|_{\rm F}}{k}
+-\|(I-P_0)UP_0\|_{\rm F}\right|
+=O(\sqrt r(k+m^{-1}))=o(1).
+\tag{457.5}
+$$
+
+The last implication follows from $kr/\log r\to0$, $\log r/\sqrt r\to0$ and $r=o(m)$. Inside $Q$, only the low cosines have off-projector $U$ image; its squared Frobenius norm is $\sum_{j\le\ell}b_j^2$. For fixed $j$, $b_j\to(2\pi j)^{-1}$, and $0<b_j\le(2\pi j)^{-1}$ on $j\le\ell\le m/4$. Dominated convergence with $\ell\to\infty$ yields
+
+$$
+\sum_{j\le\ell}b_j^2\to\frac1{4\pi^2}\sum_{j\ge1}j^{-2}=\frac1{24}.
+\tag{457.6}
+$$
+
+The omitted constant output direction must also be counted. By (455.6), $\langle e,Uf_j\rangle=-[m(1-e^{2\pi\mathrm i j/m})]^{-1}$. On $c_j$ the paired coefficients sum to $-1/(\sqrt2m)$, and on each packet vector they are $O(m^{-1})$, since the packet stays away from zero. Their total squared contribution is $O(r/m^2)=o(1)$, orthogonal to the $Q$ contribution. This proves the first assertion of (457.1). The largest squared sine is at most $\|(I-P_0)\widetilde M P_0\|^2\le\|\widetilde M-I\|^2=O(k^2)$, proving the second.
+
+Choose principal bases $u_j,v_j$ with $\langle u_i,v_j\rangle=\delta_{ij}t_j$. Their distinct planes $\operatorname{span}\{u_j,v_j\}$ are mutually orthogonal, even when a plane degenerates to a line. Since both states are uniform mixtures on their respective ranges, a tuple of $N$ plane labels has the same probability $r^{-N}$ under either hypothesis. Conditional on that tuple the states are pure, with squared overlap $\prod_n t_{J_n}^2=e^{-Z_N}$. Measuring the plane labels preserves both states. Blockwise Helstrom optimality proves (457.2). The stated physical channels prove the image equivalence, whereas $\mathcal R_{S,\mathrm{id}}(X)=X$ proves the recomputed collapse. A common reverse channel on identical labels has one output; the triangle inequality bounds its worst error below by half the distance of the target labels, and their midpoint attains it. This proves (457.3).
+
+Write $q_j=-\log t_j^2$. Equation (457.1) implies
+
+$$
+0\le q_j\le Ck^2,\qquad \sum_jq_j=(1/24+o(1))k^2,\qquad
+\mathbb E Z_N=(1/24+o(1))Nk^2/r,\quad
+\operatorname{Var}Z_N\le Ck^2\mathbb E Z_N.
+\tag{457.7}
+$$
+
+Thus $Z_N\to\xi/24$ in probability for finite $\xi$, by Markov at zero and the variance bound otherwise. For $\xi=\infty$, relative Chebyshev gives $Z_N/\mathbb E Z_N\to1$ in probability. Boundedness then gives $e^{-Z_N}\to e^{-\xi/24}$ in $L^1$. The inequality $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$ bounds the risk error uniformly in $p$ by $\tfrac12\sqrt{\mathbb E|e^{-Z_N}-e^{-\xi/24}|}$, and proves the midpoint limit as well. Finally $Nk^2/r=(N\Delta(X))(mk/r)/(\mu+o(1))$ by (455.4). $\square$
+

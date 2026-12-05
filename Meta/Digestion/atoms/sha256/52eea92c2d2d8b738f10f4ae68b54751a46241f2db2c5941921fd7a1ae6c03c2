@@ -1,0 +1,44 @@
+**Proposition 454.1 (physical affine loss and its spectral floor).** For every density $X$ supported on $g^\perp$, the actual source, reference, ordinary return and entropy loss are
+
+$$
+\rho_X=X\oplus0,\quad \sigma=A\oplus zz^*,\quad
+Y_X=(MXM^*)\oplus0,\quad
+\Delta(X)=D(\rho_X\Vert\sigma)-D(X\Vert S)
+=\operatorname{Tr}X(\log S-\log A).
+\tag{454.2}
+$$
+
+In particular $\Delta$ is affine. Set
+
+$$
+\begin{gathered}
+\omega=(\log2)/2,\quad G(t)=t/\sinh t,\quad G(0)=1,\quad
+G_{m,ij}=G((i-j)\omega),\\
+F(\theta)=\sum_{n\in\mathbb Z}G(n\omega)e^{in\theta},\qquad
+\mu=\min_{\theta\in[-\pi,\pi]}F(\theta)>0,\qquad K=F(0).
+\end{gathered}
+\tag{454.3}
+$$
+
+Uniformly over these densities, with $U_{ij}=m^{-1}\mathbf1_{i<j}$,
+
+$$
+\left\|\frac{I-M}{k}-U\right\|=O(k+m^{-1}),\qquad
+\frac{\Delta(X)}{k/m}=\operatorname{Tr}(XG_m)+O(k)\ge\mu-O(k).
+\tag{454.4}
+$$
+
+Proof. Equation (446.5) gives $M^*M=I-gg^*$, so $M$ is an isometry on $g^\perp$. The second positive Petz block has trace $g^*Xg=0$, hence vanishes. The source entropy terms in the two relative entropies cancel, proving (454.2). The square-root bound is (447.4)–(447.6), with $g_i=\sqrt{k/m}(1+O(k))$. Spectrally decompose $X$ to extend the uniform unit-vector log-resolvent estimate in §452 to (454.4).
+
+For completeness the logistic density $\beta(t)=\pi/[2(\cosh(\pi t)+1)]$ in (396.3) has Fourier transform $G$. Its exponentially convergent periodization gives the exact identity
+
+$$
+F(\theta)=\frac{2\pi}{\omega}\sum_{a\in\mathbb Z}
+\beta\left(\frac{\theta+2\pi a}{\omega}\right)>0,\qquad
+v^*G_m v=\frac1{2\pi}\int_{-\pi}^{\pi}F(\theta)
+\left|\sum_{j=0}^{m-1}v_j e^{ij\theta}\right|^2d\theta.
+\tag{454.5}
+$$
+
+Indeed both continuous periodic functions have Fourier coefficients $G(n\omega)$. The central positive term has a positive minimum on this compact interval, giving $G_m\ge\mu I$. Also $\|G_m\|\le K$. Positivity of every coefficient gives $F(\theta)\le F(0)$, strictly for $\theta\not\equiv0\pmod{2\pi}$, since already the $n=1$ term is strict. Thus $\mu<K$, and every minimizer is separated from zero modulo $2\pi$. In particular $\Delta(X)>0$ for all such $X$ at sufficiently large $m$. $\square$
+

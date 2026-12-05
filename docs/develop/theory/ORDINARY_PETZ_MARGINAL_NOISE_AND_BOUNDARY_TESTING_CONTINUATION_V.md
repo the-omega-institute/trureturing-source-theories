@@ -4462,3 +4462,340 @@ For the upper order, specialize the supported model theorem `D5.S3.Quantum.Recov
 Sections 452–453 use the repo-derived arguments in `zero-leakage-angular-optimum.txt` and `pure-retained-rank-sharp-order.txt` in the research directory cited in §451. The linear lower order and the sharp normalized coefficient concern growing retained dimension. The cosine result is an exact supremum within the specified geometric reference family and zero-leakage subspace.
 
 ## 追加锚（本行以下为增补区）
+
+## 454. Flat-rank sources and the positive entropy symbol
+
+This batch appends after §453 at linked Theory base `73e5b68303`. Keep the actual two-flag partial trace, $S,A,z,g$ of (446.1), and put $M=\sqrt A S^{-1/2}$. For the flat-rank and collective limits below the joint growth regime is
+
+$$
+k=k_m>0,\quad k\to0,\quad r=r_m\to\infty,\quad r=o(m),\quad
+\frac{kr}{\log r}\to0.
+\tag{454.1}
+$$
+
+All trace norms are unhalved unless $h(U,V)=\|U-V\|_1/2$ is explicitly used. The environment dimension is two. Complex source matrices are allowed.
+
+**Proposition 454.1 (physical affine loss and its spectral floor).** For every density $X$ supported on $g^\perp$, the actual source, reference, ordinary return and entropy loss are
+
+$$
+\rho_X=X\oplus0,\quad \sigma=A\oplus zz^*,\quad
+Y_X=(MXM^*)\oplus0,\quad
+\Delta(X)=D(\rho_X\Vert\sigma)-D(X\Vert S)
+=\operatorname{Tr}X(\log S-\log A).
+\tag{454.2}
+$$
+
+In particular $\Delta$ is affine. Set
+
+$$
+\begin{gathered}
+\omega=(\log2)/2,\quad G(t)=t/\sinh t,\quad G(0)=1,\quad
+G_{m,ij}=G((i-j)\omega),\\
+F(\theta)=\sum_{n\in\mathbb Z}G(n\omega)e^{in\theta},\qquad
+\mu=\min_{\theta\in[-\pi,\pi]}F(\theta)>0,\qquad K=F(0).
+\end{gathered}
+\tag{454.3}
+$$
+
+Uniformly over these densities, with $U_{ij}=m^{-1}\mathbf1_{i<j}$,
+
+$$
+\left\|\frac{I-M}{k}-U\right\|=O(k+m^{-1}),\qquad
+\frac{\Delta(X)}{k/m}=\operatorname{Tr}(XG_m)+O(k)\ge\mu-O(k).
+\tag{454.4}
+$$
+
+Proof. Equation (446.5) gives $M^*M=I-gg^*$, so $M$ is an isometry on $g^\perp$. The second positive Petz block has trace $g^*Xg=0$, hence vanishes. The source entropy terms in the two relative entropies cancel, proving (454.2). The square-root bound is (447.4)–(447.6), with $g_i=\sqrt{k/m}(1+O(k))$. Spectrally decompose $X$ to extend the uniform unit-vector log-resolvent estimate in §452 to (454.4).
+
+For completeness the logistic density $\beta(t)=\pi/[2(\cosh(\pi t)+1)]$ in (396.3) has Fourier transform $G$. Its exponentially convergent periodization gives the exact identity
+
+$$
+F(\theta)=\frac{2\pi}{\omega}\sum_{a\in\mathbb Z}
+\beta\left(\frac{\theta+2\pi a}{\omega}\right)>0,\qquad
+v^*G_m v=\frac1{2\pi}\int_{-\pi}^{\pi}F(\theta)
+\left|\sum_{j=0}^{m-1}v_j e^{ij\theta}\right|^2d\theta.
+\tag{454.5}
+$$
+
+Indeed both continuous periodic functions have Fourier coefficients $G(n\omega)$. The central positive term has a positive minimum on this compact interval, giving $G_m\ge\mu I$. Also $\|G_m\|\le K$. Positivity of every coefficient gives $F(\theta)\le F(0)$, strictly for $\theta\not\equiv0\pmod{2\pi}$, since already the $n=1$ term is strict. Thus $\mu<K$, and every minimizer is separated from zero modulo $2\pi$. In particular $\Delta(X)>0$ for all such $X$ at sufficiently large $m$. $\square$
+
+## 455. Exact leading flat-rank supremum and an explicit attaining projector
+
+**Theorem 455.1 (sharp flat-rank physical score).** Under (454.1),
+
+$$
+\sup_{\substack{P=P^*=P^2,\ \operatorname{rank}P=r\\Pg=0}}
+\frac{\|P/r-M(P/r)M^*\|_1^2}{\Delta(P/r)}
+=\left(\frac1{\pi^2\mu}+o(1)\right)
+\frac{mk(\log r)^2}{r^2}.
+\tag{455.1}
+$$
+
+Here is an explicit asymptotically attaining projector. Put $e=m^{-1/2}(1,\ldots,1)^T$, $Q=I-ee^*$, $\bar g=g/\|g\|$, $a=e^*\bar g$, and
+
+$$
+L=\bar g e^*-e\bar g^*,\quad O=I+L+\frac{L^2}{1+a},\quad
+f_j(a)=m^{-1/2}e^{2\pi\mathrm i ja/m},\quad
+c_j=(f_j+f_{m-j})/\sqrt2,\quad \ell=\lfloor r/\log r\rfloor.
+\tag{455.2}
+$$
+
+Choose $\theta_*$ as the smallest minimizer of $F$ in $[0,\pi]$. Let $\mathcal H_m$ consist of the $r-\ell$ indices in $\{1,\ldots,m-1\}\setminus\{1,\ldots,\ell,m-\ell,\ldots,m-1\}$ whose angles $2\pi j/m$ have least circular distance to $\theta_*$, breaking ties by increasing index. Define
+
+$$
+P_0=\sum_{j=1}^{\ell}c_jc_j^*+\sum_{j\in\mathcal H_m}f_jf_j^*,\qquad
+P_*=OP_0O^*.
+\tag{455.3}
+$$
+
+For all large $m$ this is well-defined, has rank $r$ and $P_*g=0$, and satisfies
+
+$$
+\|P_*/r-M(P_*/r)M^*\|_1
+=\left(\frac1\pi+o(1)\right)\frac{k\log r}{r},\qquad
+\Delta(P_*/r)=(\mu+o(1))\frac{k}{m}.
+\tag{455.4}
+$$
+
+Proof. The real rotation in (455.2) obeys $Oe=\bar g$, $O^*O=I$ and $\|O-I\|=O(k)$ by (447.3); it is $I$ if $\bar g=e$. In these rotated coordinates write $\widetilde M=O^*MO$. Equation (454.4) still reads $(I-\widetilde M)/k=U+O(k+m^{-1})$, since $\|U\|\le1$. For every rank-$r$ projection $P\le Q$, expansion with trace-norm errors bounded by operator norm times $\operatorname{Tr}(P/r)=1$ gives
+
+$$
+\|P/r-\widetilde M(P/r)\widetilde M^*\|_1
+=\frac{k}{r}\|UP+PU^*\|_1+O(k^2+k/m).
+\tag{455.5}
+$$
+
+For $u=e^{2\pi\mathrm i j/m}\ne1$, summing the finite geometric progression yields
+
+$$
+Uf_j=\frac{u}{m(1-u)}f_j-\frac1{m(1-u)}e,\quad
+QUQ=-\frac{Q}{2m}+\mathrm i B,\quad
+Bf_j=b_jf_j,\quad b_j=\frac1{2m}\cot\frac{\pi j}{m}.
+\tag{455.6}
+$$
+
+Here $B$ acts on $QH_m$, and $b_{m-j}=-b_j$. The two terms through $e$ each have rank at most one and trace norm at most $\|U\|$. The scalar compression contributes $-P/m$. Consequently
+
+$$
+\left|\|UP+PU^*\|_1-\|[B,P]\|_1\right|
+\le2\|U\|+r/m.
+\tag{455.7}
+$$
+
+To bound the commutator, let the nonzero singular values of $(Q-P)BP$ be $s_i$, with orthonormal right and left vectors $x_i\in\operatorname{Ran}P$, $y_i\in\operatorname{Ran}(Q-P)$. For its singular rank $d\le r$, the vectors $(x_i\pm y_i)/\sqrt2$ form orthonormal systems, and the difference of their summed $B$ expectations is $2\sum_i s_i$. The maximum and minimum variational principles therefore give, for $r\le m/4$,
+
+$$
+\|[B,P]\|_1=2\sum_i s_i
+\le\sum_{j=1}^{d}(b_j-b_{m-j})
+\le2\sum_{j=1}^{r}b_j
+=\frac1\pi\log r+O(1+r^2/m^2).
+\tag{455.8}
+$$
+
+The last estimate uses $\cot x=x^{-1}+O(x)$ on $(0,\pi/4]$ and the harmonic sum. The upper bound is attained for the commutator by the span of $c_1,\ldots,c_r$: $B$ sends each cosine into its orthogonal sine companion. Combining (455.5)–(455.8), the errors $k/r$, $k/m$ and $k^2$ are $o(k\log r/r)$ under (454.1). This proves the uniform leading numerator upper bound. Equation (454.4) supplies the uniform denominator lower bound in (455.1).
+
+For simultaneous attainment use $P_0$ in (455.3). Since $\theta_*$ is separated from zero and $r=o(m)$, its packet lies within angular distance $O(r/m)$ of $\theta_*$ and avoids the low cosine and sine frequencies. The packet vectors are $B$ eigenvectors, so
+
+$$
+\|[B,P_0]\|_1=2\sum_{j=1}^{\ell}b_j
+=\left(\frac1\pi+o(1)\right)\log r.
+\tag{455.9}
+$$
+
+Here $\ell/r\to0$ but $\log\ell/\log r\to1$. Meanwhile
+
+$$
+\langle f_j,G_mf_j\rangle
+=\sum_{|n|<m}(1-|n|/m)G(n\omega)e^{2\pi ijn/m}
+=F(2\pi j/m)+o(1)
+\tag{455.10}
+$$
+
+uniformly in $j$, by absolute summability and evenness. The low cosine vectors contribute at most $K\ell/r=o(1)$ to the normalized trace. All packet Rayleigh quotients tend uniformly to $\mu$. Rotation changes that normalized trace by at most $2K\|O-I\|=O(k)$. Thus (454.4) gives the second equality of (455.4), while (455.5), (455.7) and (455.9) give its first. Squaring and dividing proves (455.1). These are the actual physical quantities (454.2). $\square$
+
+## 456. Exact rank with unrestricted eigenvalues
+
+**Proposition 456.1 (exact-rank supremum equals the pure supremum).** For every sufficiently large $m$ and every integer $1\le r\le m-1$, in this same zero-leakage family,
+
+$$
+\sup_{\substack{X\ge0,\ \operatorname{Tr}X=1\\\operatorname{rank}X=r,\ Xg=0}}
+\frac{\|X-MXM^*\|_1^2}{\Delta(X)}
+= C_m:=\max_{\substack{\|v\|=1\\g^*v=0}}
+\frac{\|vv^*-Mvv^*M^*\|_1^2}{\Delta(vv^*)}.
+\tag{456.1}
+$$
+
+In particular $C_m=(4/(\pi^2K)+o(1))mk$ by Theorem 452.1. This exact-rank statement allows arbitrary positive nonzero eigenvalues; (455.1) requires every nonzero eigenvalue to equal $1/r$.
+
+Proof. Positivity in (454.4) makes the pure maximum finite and attained by compactness. Write $X=\sum_i q_i v_iv_i^*$ on $g^\perp$. The triangle inequality, the definition of $C_m$, and weighted Cauchy–Schwarz give
+
+$$
+\|X-MXM^*\|_1^2
+\le C_m\left(\sum_i q_i\sqrt{\Delta(v_iv_i^*)}\right)^2
+\le C_m\sum_i q_i\Delta(v_iv_i^*)=C_m\Delta(X).
+\tag{456.2}
+$$
+
+Conversely, for a maximizing $v$ and $r>1$, choose $r-1$ orthonormal vectors $w_i\in g^\perp\cap v^\perp$. The exact-rank densities $(1-\varepsilon)vv^*+\varepsilon\sum_i w_iw_i^*/(r-1)$ tend to $vv^*$ as $\varepsilon\downarrow0$. Continuity of numerator and positive denominator gives the reverse supremum inequality. The case $r=1$ is immediate. $\square$
+
+## 457. Collective principal angles, exact physical images and collapse
+
+**Theorem 457.1 (flat-rank collective window).** Use $P_*$ in (455.3), $X=P_*/r$, $Y_{\rm ret}=MXM^*$, $\rho=X\oplus0$ and $Y=Y_{\rm ret}\oplus0$. If $t_1,\ldots,t_r\in[0,1]$ are the principal-angle cosines between $\operatorname{Ran}P_*$ and $M\operatorname{Ran}P_*$, then
+
+$$
+\sum_{j=1}^r(1-t_j^2)=\left(\frac1{24}+o(1)\right)k^2,\qquad
+\max_j(1-t_j^2)=O(k^2).
+\tag{457.1}
+$$
+
+For independent uniform $J_1,\ldots,J_N$ on $\{1,\ldots,r\}$ set $Z_N=\sum_{n=1}^N[-\log t_{J_n}^2]$, defined for all sufficiently large $m$. The exact optimal risk at source prior $p$ and the exact half-trace distance are
+
+$$
+R_m(p,N)=\frac12\mathbb E\left[1-\sqrt{1-4p(1-p)e^{-Z_N}}\right],\qquad
+h(\rho^{\otimes N},Y^{\otimes N})=\mathbb E\sqrt{1-e^{-Z_N}}.
+\tag{457.2}
+$$
+
+The direct physical image pair $(X,Y_{\rm ret})$ is exactly equivalent to $(\rho,Y)$ at every $N$: erasure and attachment of the common first flag are inverse channels on both labels. In contrast, recomputing the ordinary benchmark for the erased reference $S$ and identity channel gives the pair $(X,X)$, with exact risk $\min(p,1-p)$. Its reverse common minimax half-trace error is
+
+$$
+\eta_m(N)=\frac12h(\rho^{\otimes N},Y^{\otimes N})
+=\frac12\mathbb E\sqrt{1-e^{-Z_N}},
+\tag{457.3}
+$$
+
+attained by the constant channel preparing $(\rho^{\otimes N}+Y^{\otimes N})/2$.
+
+If $Nk^2/r\to\xi\in[0,\infty]$, then, with $e^{-\infty}=0$,
+
+$$
+\sup_{p\in[0,1]}\left|R_m(p,N)-
+\frac{1-\sqrt{1-4p(1-p)e^{-\xi/24}}}{2}\right|\to0,\qquad
+\eta_m(N)\to\frac12\sqrt{1-e^{-\xi/24}}.
+\tag{457.4}
+$$
+
+If instead $N\Delta(X)\to\lambda\in(0,\infty)$ and $mk/r\to\gamma\in[0,\infty]$, these formulas hold with $\xi=\lambda\gamma/\mu$.
+
+Proof. Work in the rotated coordinates of §455. The squared singular values of $P_0\widetilde M P_0$ on its range are $t_j^2$. Isometry on this range gives
+
+$$
+\sum_j(1-t_j^2)=\|(I-P_0)\widetilde M P_0\|_{\rm F}^2,\qquad
+\left|\frac{\|(I-P_0)\widetilde M P_0\|_{\rm F}}{k}
+-\|(I-P_0)UP_0\|_{\rm F}\right|
+=O(\sqrt r(k+m^{-1}))=o(1).
+\tag{457.5}
+$$
+
+The last implication follows from $kr/\log r\to0$, $\log r/\sqrt r\to0$ and $r=o(m)$. Inside $Q$, only the low cosines have off-projector $U$ image; its squared Frobenius norm is $\sum_{j\le\ell}b_j^2$. For fixed $j$, $b_j\to(2\pi j)^{-1}$, and $0<b_j\le(2\pi j)^{-1}$ on $j\le\ell\le m/4$. Dominated convergence with $\ell\to\infty$ yields
+
+$$
+\sum_{j\le\ell}b_j^2\to\frac1{4\pi^2}\sum_{j\ge1}j^{-2}=\frac1{24}.
+\tag{457.6}
+$$
+
+The omitted constant output direction must also be counted. By (455.6), $\langle e,Uf_j\rangle=-[m(1-e^{2\pi\mathrm i j/m})]^{-1}$. On $c_j$ the paired coefficients sum to $-1/(\sqrt2m)$, and on each packet vector they are $O(m^{-1})$, since the packet stays away from zero. Their total squared contribution is $O(r/m^2)=o(1)$, orthogonal to the $Q$ contribution. This proves the first assertion of (457.1). The largest squared sine is at most $\|(I-P_0)\widetilde M P_0\|^2\le\|\widetilde M-I\|^2=O(k^2)$, proving the second.
+
+Choose principal bases $u_j,v_j$ with $\langle u_i,v_j\rangle=\delta_{ij}t_j$. Their distinct planes $\operatorname{span}\{u_j,v_j\}$ are mutually orthogonal, even when a plane degenerates to a line. Since both states are uniform mixtures on their respective ranges, a tuple of $N$ plane labels has the same probability $r^{-N}$ under either hypothesis. Conditional on that tuple the states are pure, with squared overlap $\prod_n t_{J_n}^2=e^{-Z_N}$. Measuring the plane labels preserves both states. Blockwise Helstrom optimality proves (457.2). The stated physical channels prove the image equivalence, whereas $\mathcal R_{S,\mathrm{id}}(X)=X$ proves the recomputed collapse. A common reverse channel on identical labels has one output; the triangle inequality bounds its worst error below by half the distance of the target labels, and their midpoint attains it. This proves (457.3).
+
+Write $q_j=-\log t_j^2$. Equation (457.1) implies
+
+$$
+0\le q_j\le Ck^2,\qquad \sum_jq_j=(1/24+o(1))k^2,\qquad
+\mathbb E Z_N=(1/24+o(1))Nk^2/r,\quad
+\operatorname{Var}Z_N\le Ck^2\mathbb E Z_N.
+\tag{457.7}
+$$
+
+Thus $Z_N\to\xi/24$ in probability for finite $\xi$, by Markov at zero and the variance bound otherwise. For $\xi=\infty$, relative Chebyshev gives $Z_N/\mathbb E Z_N\to1$ in probability. Boundedness then gives $e^{-Z_N}\to e^{-\xi/24}$ in $L^1$. The inequality $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$ bounds the risk error uniformly in $p$ by $\tfrac12\sqrt{\mathbb E|e^{-Z_N}-e^{-\xi/24}|}$, and proves the midpoint limit as well. Finally $Nk^2/r=(N\Delta(X))(mk/r)/(\mu+o(1))$ by (455.4). $\square$
+
+## 458. Faithful preservation on finite entropy-copy windows
+
+**Theorem 458.1 (faithful rounding for the flat-rank experiment).** There are faithful joint source and reference approximations in the same dimensions, with their ordinary Petz benchmarks recomputed, preserving (455.4), its trace score, and (457.4) uniformly in the prior on each window $N\Delta(X)\le B<\infty$. The same windows and limits may use the actual rounded entropy loss. The recomputed retained experiment still has identical labels. The direct physical image experiment has $o(1)$ common-flag reconstruction error on these windows and therefore the same limiting optimal risks. Rounding parameters are independent of $N$ and $p$.
+
+Proof. Put $J=I_{2m}/(2m)$ and use exactly the two-stage formulas (450.1), now with $\rho=X\oplus0$ and retained source $X$. Namely $\widehat\sigma=(1-\alpha)\sigma+\alpha J$, $\widehat\rho=(1-\varepsilon)\rho+\varepsilon J$, $\widehat X=\Phi(\widehat\rho)$, $\widehat S=\Phi(\widehat\sigma)$, and $\widehat Y=\mathcal R_{\widehat\sigma,\Phi}(\widehat X)$. At each fixed $m$, the source is supported on $\sigma$ and $S>0$. First let $\alpha\downarrow0$ with source fixed, then $\varepsilon\downarrow0$ at faithful reference. Support-restricted entropy continuity, $x\log x\to0$, and continuity of square roots and the inverse square root near $S$ give convergence of actual loss and benchmark, as in §450. No purity is needed.
+
+Let $a_m=k\log r/r$ and choose any $\tau_m\downarrow0$. The two parameters can consequently be chosen so that
+
+$$
+|\widehat\Delta-\Delta(X)|\le\tau_m\Delta(X),\qquad
+\|\widehat\rho-\rho\|_1+\|\widehat Y-Y\|_1
+\le\tau_m\min\{\Delta(X),a_m\}.
+\tag{458.1}
+$$
+
+This preserves the relative one-copy numerator and loss in (455.4), hence the score, while both joint inputs are faithful. The rounded source need not have flat rank $r$. Telescoping tensor products gives
+
+$$
+h(\widehat\rho^{\otimes N},\rho^{\otimes N})+
+h(\widehat Y^{\otimes N},Y^{\otimes N})
+\le\tfrac12\tau_m N\Delta(X)=o(1)
+\tag{458.2}
+$$
+
+uniformly on each stated window. This bounds changes in all-prior risks and in half the target distance. Both rounded recomputed retained labels equal $\widehat X^{\otimes N}$, so their risk is exactly $\min(p,1-p)$ and the midpoint proof still gives exact reverse minimax error $\tfrac12h(\widehat\rho^{\otimes N},\widehat Y^{\otimes N})$.
+
+For the direct image pair $(\Phi\widehat\rho,\Phi\widehat Y)$, let $T(V)=V\oplus0$. Since $T\Phi$ fixes both unrounded labels, contractivity and the triangle inequality give $h(T\Phi\widehat U,\widehat U)\le2h(\widehat U,U)$ for $U=\rho,Y$. Tensor telescoping transfers this to $o(1)$ on the same windows. Erasure is exact forward, so this reconstruction error bounds the difference of original and image risks uniformly in the prior. Finally $\widehat\Delta/\Delta(X)\to1$ transfers bounded windows and entropy scaling to the rounded loss. This proves every preservation assertion, without a uniform lower spectral floor. $\square$
+
+## 459. Sources and scope of the flat-rank continuation
+
+The supplied sources are `zero-leakage-flat-rank.txt`, SHA-256 `8a9de45d55d020ae68f0e11b03a09c83bade9d8d8fcff40b09c59f318a40f540`, and `zero-leakage-flat-rank-collective.txt`, SHA-256 `0cd6197f13b89b0dec4bf0c336c56fb2e797887387ef6bafd7cb1bb37e9fc196`, in `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-difference-spectrum-20261206`. Sections 454–458 integrate their arguments, specifying the rotation, frequency packet, actual physical image equivalence and finite-window rounding tolerances. The inherited inputs are the exact interlacing construction in §446, uniform square-root and log resolvents in §§447 and 452, the logistic identity (396.3), and fixed-dimensional continuity in §450. Existing bytes, numbering, authorship and source licenses through §453 are unchanged.
+
+These are `repo-derived` claims for the specified geometric zero-leakage family, with no external priority assertion. The constants $1/(\pi^2\mu)$, $1/\pi$ and $1/24$ concern respectively the flat-rank score, its one-copy norm and the collective angular energy. Unrestricted exact rank has the distinct supremum in §456. The supplied arguments are under parallel independent audit; this implementation does not assert its outcome. No Lean/kernel verification, frozen coverage or official acceptance is asserted. The propositions remain active ledger claims. The parent owns review, PR and acceptance.
+
+## 追加锚（本行以下为增补区）
+
+
+## 460. Equal leading trace scores and different collective risks
+
+**Corollary 460.1 (shifting the cosine band).** Under (454.1), keep the rank-$r$ projection construction of Theorem 455.1 and replace the cosine frequencies $1,\dots,\ell$ by $L+1,\dots,L+\ell$, with $L=\lfloor\log r\rfloor$ and $\ell=\lfloor r/\log r\rfloor$. Keep the Fourier packet at a minimizer of $F$. The resulting family also attains (455.4) and the sharp leading score. Its actual collective all-prior limit is the Helstrom function in Theorem 457.1 with the exponential of minus the limit of $Nk^2/(4\pi^2 r L)$.
+
+Proof. The shifted band stays separated from the minimizing packet because $(L+\ell)/m\to0$ and the symbol minimizer is away from zero. The finite commutator calculation of §455 now gives $2\sum_{j=L+1}^{L+\ell}b_j=(1/\pi+o(1))\log r$, by uniform cotangent expansion and $\log[(L+\ell)/L]\sim\log r$. The fraction $\ell/r$ still vanishes, so the true entropy remains $(\mu+o(1))k/m$.
+
+For the principal angles the leading squared Frobenius norm has a mean-zero component $\sum_{j=L+1}^{L+\ell}b_j^2\sim 1/(4\pi^2L)$ and a constant component of order $r/m^2=o(1/L)$, by the same explicit Fourier coefficients in §457. The reciprocal-square tail estimate uses $\ell/L\to\infty$. The uniform Frobenius remainder after division by $k$ is $O(\sqrt r(k+1/m))=o(1/\sqrt L)$ by (454.1). Hence the actual angle deficits satisfy
+
+$$
+\sum_j(1-t_j^2)=\left(\frac1{4\pi^2}+o(1)\right)\frac{k^2}{L},
+\qquad \max_j(1-t_j^2)=O(k^2).
+$$
+
+Apply the exact plane-wise tensor formula and concentration proof of Theorem 457.1. The original and direct-image risks again agree, and the recomputed retained experiment again has two identical labels. Theorem 458.1 applies to the shifted vectors by its same fixed-size continuity and copy-scale estimates. $\square$
+
+For example take $r=\lfloor m^{1/3}\rfloor$, $k=\gamma r/m$ with $0<\gamma<\infty$, and copy counts satisfying $N\Delta\to\lambda\in(0,\infty)$ in each family. Both attain the same leading one-copy trace score, which tends to zero. The unshifted family has limiting exponent $\lambda\gamma/(24\mu)$ and the shifted family has exponent zero. Their actual optimal risks thus differ at every interior prior. The midpoint formula also yields different limiting reverse errors from the recomputed experiment. This derivation uses the repo-derived argument in `zero-leakage-flat-rank-angle-tail.txt` in the research directory of §459.
+
+## 追加锚（本行以下为增补区）
+
+
+## 461. Sharp collective distinguishability among flat-rank sources
+
+**Theorem 461.1 (maximal angular energy and optimal limiting risk).** Under (454.1), optimize over all physical flat rank-$r$ projections $P$ on $g^\perp$. With $t_j(P)$ the principal-angle cosines of Theorem 457.1,
+
+$$
+\sup_P \frac{1}{k^2}\sum_{j=1}^r (1-t_j(P)^2) = \frac18+o(1).
+$$
+
+Whenever $Nk^2/r\to\xi\in[0,\infty]$, the infimum of the original optimal Bayes risk over these projections converges uniformly in the prior $p$ to
+
+$$
+\frac{1-\sqrt{1-4p(1-p)e^{-\xi/8}}}{2}.
+$$
+
+The same infimum holds for the direct image experiment. The family attaining the limit also attains the leading trace score (455.2) and has $\Delta\sim\mu k/m$. In this family the exponent at $N\Delta\to\lambda\in(0,\infty)$ and $mk/r\to\gamma\in[0,\infty]$ is $\lambda\gamma/(8\mu)$.
+
+Proof. Use the mean-zero rotation in §455 and let $Q=I-ee^*$, where $e$ is the unit constant vector. For each rotated projection $P\le Q$ the Fourier compression is $QUQ=-Q/(2m)+iB$. Orthogonal decomposition of the off-projection part gives
+
+$$
+\|(I-P)UP\|_{\rm F}^2
+=\|(Q-P)BP\|_{\rm F}^2+\|e^*UP\|_2^2
+\le\tfrac12\|B\|_{\rm F}^2+\|e^*UQ\|_2^2.
+$$
+
+Hermiticity makes the two off-diagonal blocks of $B$ have equal Frobenius norms. In the standard coordinates the $j$-th entry of $e^*U$ is $j/(m\sqrt m)$, for $0\le j<m$. Subtracting its mean gives $\|e^*UQ\|_2^2=(m^2-1)/(12m^2)$. The column $QUe$ has the same squared norm by reversal of the indices. Since $\|U\|_{\rm F}^2=(m-1)/(2m)$ and $e^*Ue=(m-1)/(2m)$, subtract the two off-diagonal Frobenius contributions, the constant entry square, and the squared norm $(m-1)/(4m^2)$ of the scalar part of $QUQ$. This yields $\|B\|_{\rm F}^2=(m-1)(m-2)/(12m^2)$. The bound is thus $(m-1)/(8m)$. The Frobenius remainder for the actual ordinary angle after dividing by $k$ is $O(\sqrt r(k+1/m))=o(1)$ uniformly, as in §457.
+
+For attainment replace the $\ell$ cosine vectors in (455.3) by the real sine vectors $(f_j-f_{m-j})/(i\sqrt2)$. The complementary cosine vectors give the same squared norms $b_j^2$ in the mean-zero off-diagonal block, and $e^*U(f_j-f_{m-j})/(i\sqrt2)=-\sqrt2 b_j$. The minimizing Fourier packet contributes $O(r/m^2)$ in the constant direction and zero in the other off-diagonal block. Thus the total squared norm is $3\sum_{j\le\ell} b_j^2+o(1)\to1/8$. The commutator nuclear norm and the entropy argument are the same as for the cosine packet in §455. The source is mapped back to $g^\perp$ by the same rotation.
+
+At finite $\xi$, the exact risk representation (457.3) gives $\mathbb E Z_N\le(1/8+o(1))Nk^2/r$ uniformly in $P$, because the largest squared sine deficit is uniformly $O(k^2)$. The Helstrom risk as a function of $Z_N$ is decreasing and convex. For $0<p<1$ this follows by differentiation for $Z_N>0$ and continuity at zero, and at the endpoint priors it is constant. Jensen's inequality gives the lower bound on the risk, with uniform convergence of the bound by the square-root Hölder estimate. The sine construction reaches it by the same concentration calculation as §457. For $\xi=\infty$, its risk tends uniformly to zero and all risks are nonnegative. In the sine family the faithful rounding of §458 preserves the curve on each bounded entropy-copy window. $\square$
+
+The variational upper bound and the sine attainment in §461 use the independent GPT Pro review delivered through NyxID, task `b2434345-4276-478f-bd6a-e379d1f257a0`. The proof above uses the exact finite Fourier calculation and the actual two-flag experiment. The sharp collective optimization imposes the flat source spectrum of (454.1).
+
+## 追加锚（本行以下为增补区）
