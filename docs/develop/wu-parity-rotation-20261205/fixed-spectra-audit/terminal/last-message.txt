@@ -1,0 +1,7 @@
+Approved within the stated scope. The specified spectrum’s exact physical minimum is attained at `(x,y,v)=(-1,1,0)`, approximately `0.0000086534507414991444121095752514`.
+
+All 96 independent exact checks passed. The signed jumps, physical entropy, phase term, rank degeneracies, sign equivalence, and uniform endpoint domination check out.
+
+The C/A/B/K test transfers to each fixed block spectrum after recomputing its coefficients. Uniform positivity across varying spectra remains the first gap; the full `U(4)` orbit is outside this result.
+
+Saved [audit.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-fixed-parity-spectra-audit-20261205/audit.txt). Runner result and completion sentinel were published atomically. Only audit evidence remains; no worktree or disposable build artifacts were created.

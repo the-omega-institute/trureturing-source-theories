@@ -1,0 +1,168 @@
+{
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-iv",
+  "source_sha256": "f12adfafaf5ab3486d6dba2a3e416590ec02705bc9d07d5085881576a6450771",
+  "new_atoms": [
+    {
+      "atom_id": "020c66a88462b676d15a20bfdf9003785c6ad10d13d2c69303b5bebc0a3d3fb7",
+      "lead": "**Theorem 206.2 (exact full fixed-spectrum minimum).** Fix $p=3$, $(t_w,t_c)=(2,16)$, the even block eigenvalues $2^3/\\mathcal T,(3/40)^3/\\mathcal T$ and odd block eigenvalues $1/\\mathcal T,(1/8)^3/\\mathcal T$, where the cube sum is $\\mathcal T=72019/8000$. Over every complex eigenframe of both assigned blocks and every cold $U(2)$, the minimum of the original physical deficit is attained at $(x,y,v)=(-1,1,0)$, by",
+      "formalizable": true
+    },
+    {
+      "atom_id": "06967a7de66017d6cf6da592be63fe9ce277b6b6a3b9ade0ffa96380a86652ac",
+      "lead": "**Lemma 206.1 (endpoint gap dominates physical interference).** Suppose at each $v$ the three endpoints other than $(-1,1)$ exceed $D_{-1,1}(v)$ by at least $\\delta>0$, and $\\delta>4L(v)$. Then $f_v$ is minimized uniquely in $(x,y)$ at $(-1,1)$.",
+      "formalizable": true
+    },
+    {
+      "atom_id": "82e10d96f2e855236836a99d5182464692a4cacae2bdf8e9c0a7ebf4ae2c51c4",
+      "lead": "## 207. Provenance, exact evidence and the remaining sign problem",
+      "formalizable": false
+    },
+    {
+      "atom_id": "953874b7546d1524f175306ee4e67e528dcdd19b8a471465ab3c3ba39dd8bc32",
+      "lead": "## 203. Fixed assigned parity spectra: family and physical normalization",
+      "formalizable": false
+    },
+    {
+      "atom_id": "a9ec4d6de591ddcb036cbc9b9fa7c949f3c93fdc1d3bb6fe69955b900da85e9b",
+      "lead": "**Theorem 205.1 (exact scalar elimination and reversible sign test).** In Theorem 204.1, for each $v$ the exact minimum over both block frames and all cold azimuths is",
+      "formalizable": true
+    },
+    {
+      "atom_id": "ee422d953ef7f94e00c757a5a4d9c56aae3f47666acb540e55e6c840b8b07e89",
+      "lead": "**Theorem 204.1 (fixed-spectrum physical reduction).** For the family in §203 and fixed $v=|O_{01}|^2\\in[0,1]$, the minimum over physical azimuths at prescribed $x,y$ is attained and equals",
+      "formalizable": true
+    }
+  ],
+  "readbacks": [
+    {
+      "command": "show-atom",
+      "atom_id": "020c66a88462b676d15a20bfdf9003785c6ad10d13d2c69303b5bebc0a3d3fb7",
+      "output_sha256": "fb3ba30dc4e39bf23c734fc05ab552d8eab012ea2d9d1d65c4ee2f8e9fce45a2",
+      "exact_raw": true
+    },
+    {
+      "command": "atom-context",
+      "atom_id": "020c66a88462b676d15a20bfdf9003785c6ad10d13d2c69303b5bebc0a3d3fb7",
+      "output_sha256": "fe1cfe5c72fc169265383dff89019f5059a2d43cbaac54ce04ffc0d5017a6120",
+      "exact_raw": true
+    },
+    {
+      "command": "show-atom",
+      "atom_id": "06967a7de66017d6cf6da592be63fe9ce277b6b6a3b9ade0ffa96380a86652ac",
+      "output_sha256": "d11afd87a723cacc3a11c26b39618c63be1fdfef149f303374c719d24bd154ba",
+      "exact_raw": true
+    },
+    {
+      "command": "atom-context",
+      "atom_id": "06967a7de66017d6cf6da592be63fe9ce277b6b6a3b9ade0ffa96380a86652ac",
+      "output_sha256": "f162674427df8a3902ea2d78a64b4aa09c3426ab676d6e5e13c52869e2e99e3d",
+      "exact_raw": true
+    },
+    {
+      "command": "show-atom",
+      "atom_id": "82e10d96f2e855236836a99d5182464692a4cacae2bdf8e9c0a7ebf4ae2c51c4",
+      "output_sha256": "975adf1db3bac4f12994fa58eaee7dac5ba54a7b53e7d9bc1aa55f01a671c93c",
+      "exact_raw": true
+    },
+    {
+      "command": "atom-context",
+      "atom_id": "82e10d96f2e855236836a99d5182464692a4cacae2bdf8e9c0a7ebf4ae2c51c4",
+      "output_sha256": "026c917b3fcf6642607e3d01a797a8c0e8e81950b3ea2e2167bd9012c3372df5",
+      "exact_raw": true
+    },
+    {
+      "command": "show-atom",
+      "atom_id": "953874b7546d1524f175306ee4e67e528dcdd19b8a471465ab3c3ba39dd8bc32",
+      "output_sha256": "02be9c688a5e72acd1c36b0589c1a0edd95dc257e657f1817d6ab0b0fff53edb",
+      "exact_raw": true
+    },
+    {
+      "command": "atom-context",
+      "atom_id": "953874b7546d1524f175306ee4e67e528dcdd19b8a471465ab3c3ba39dd8bc32",
+      "output_sha256": "6139c65816e86e0278a2819c679a5483b9fa0ea326612771c6bfdc36ef39485e",
+      "exact_raw": true
+    },
+    {
+      "command": "show-atom",
+      "atom_id": "a9ec4d6de591ddcb036cbc9b9fa7c949f3c93fdc1d3bb6fe69955b900da85e9b",
+      "output_sha256": "284401c5cb899c363a75cf094b7c131045749917d584e6fe7722f9c5830e3ad7",
+      "exact_raw": true
+    },
+    {
+      "command": "atom-context",
+      "atom_id": "a9ec4d6de591ddcb036cbc9b9fa7c949f3c93fdc1d3bb6fe69955b900da85e9b",
+      "output_sha256": "3cb31bb1ffa666a99b4e523d8ea7a9b12fcfb81a8a59ce3c2295c52a24b1d1ee",
+      "exact_raw": true
+    },
+    {
+      "command": "show-atom",
+      "atom_id": "ee422d953ef7f94e00c757a5a4d9c56aae3f47666acb540e55e6c840b8b07e89",
+      "output_sha256": "475ba8c969dc4078bb4e28b3409318720ad93b26ec9e0149cce8ab59a63572a9",
+      "exact_raw": true
+    },
+    {
+      "command": "atom-context",
+      "atom_id": "ee422d953ef7f94e00c757a5a4d9c56aae3f47666acb540e55e6c840b8b07e89",
+      "output_sha256": "1d494b144c0b7b3f765f027570b9fafe5da5bd378133237c0feb308482484991",
+      "exact_raw": true
+    }
+  ],
+  "prior_context_versions_preserved": 24,
+  "all_new_CAS_objects": [
+    {
+      "atom_id": "020c66a88462b676d15a20bfdf9003785c6ad10d13d2c69303b5bebc0a3d3fb7",
+      "bytes": 3132,
+      "exact_source_bytes": true
+    },
+    {
+      "atom_id": "06967a7de66017d6cf6da592be63fe9ce277b6b6a3b9ade0ffa96380a86652ac",
+      "bytes": 530,
+      "exact_source_bytes": true
+    },
+    {
+      "atom_id": "5107a03765a932a07b363f7779d88a10c4848e1f4513ae3e3662f9f78c9493b0",
+      "bytes": 73,
+      "exact_source_bytes": true
+    },
+    {
+      "atom_id": "65d6a4dc595b554311d6ec855cf261cfbd3cea04f2c84816c1c99be141650c4c",
+      "bytes": 66,
+      "exact_source_bytes": true
+    },
+    {
+      "atom_id": "6a27355497a7aabf29202804b010224c944c73009ee7da5f274aaed8930521c7",
+      "bytes": 76,
+      "exact_source_bytes": true
+    },
+    {
+      "atom_id": "82e10d96f2e855236836a99d5182464692a4cacae2bdf8e9c0a7ebf4ae2c51c4",
+      "bytes": 4120,
+      "exact_source_bytes": true
+    },
+    {
+      "atom_id": "953874b7546d1524f175306ee4e67e528dcdd19b8a471465ab3c3ba39dd8bc32",
+      "bytes": 2676,
+      "exact_source_bytes": true
+    },
+    {
+      "atom_id": "a9ec4d6de591ddcb036cbc9b9fa7c949f3c93fdc1d3bb6fe69955b900da85e9b",
+      "bytes": 2905,
+      "exact_source_bytes": true
+    },
+    {
+      "atom_id": "b9ff8148c97b4a470bd80f7f8daa293b316abaaaca11e736512032a25f7f0e99",
+      "bytes": 64,
+      "exact_source_bytes": true
+    },
+    {
+      "atom_id": "ee422d953ef7f94e00c757a5a4d9c56aae3f47666acb540e55e6c840b8b07e89",
+      "bytes": 2792,
+      "exact_source_bytes": true
+    },
+    {
+      "atom_id": "f9af9b68e428795a6b8eb68dc8be10701ec87f9c2bdd7345106c514eef9f7837",
+      "bytes": 73,
+      "exact_source_bytes": true
+    }
+  ]
+}

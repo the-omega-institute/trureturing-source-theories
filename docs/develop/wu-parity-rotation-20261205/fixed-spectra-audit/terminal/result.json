@@ -1,0 +1,64 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "summary": "The fixed assigned two-block spectral reduction is exact for the original signed Wu deficit. The specified faithful cubic spectrum has the claimed strictly positive attained minimum over all complex parity eigenframes and the entire physical cold U(2).",
+    "scope": {
+      "family": "(I tensor O)(rho_even direct-sum rho_odd)(I tensor O)*, with the two assigned block spectra fixed",
+      "general_reduction": "All real p>1, finite nonnegative temperatures, all ranks and repeated/zero block spectra",
+      "certified_fixture": "p=3, (t_w,t_c)=(2,16), normalized cubed roots (3/40,1,1/8,2) in occupation order",
+      "excludes": "No full U(4) isospectral minimum, uniform sign over other block spectra, or full all-mode/all-sign Wu theorem is claimed"
+    },
+    "pins": {
+      "theory": "79d29999d346bd10620123527cfc1f872f3936d2",
+      "main": "9421942dbd5dc6c552c260985ac3447ff267ed5b"
+    },
+    "findings": {
+      "signed_jumps_and_physical_entropy": "confirmed by direct expansion and pinned source identity",
+      "bilinear_dependence": "confirmed; four endpoint deficits determine C,A,B,K_bil and have degree at most two in v",
+      "cross_term": "confirmed: L=gamma_c*(t_c^(p-1)+t_c)*(d_r^e*d_(1-r)^o+d_(1-r)^e*d_r^o)*v*(1-v)/2, with a physically attainable minimizing phase",
+      "unsquared_squared_equivalence": "confirmed for every real margin d, retaining C-d>=abs(B), endpoint quadratic tests, and the conditional interior-vertex discriminator",
+      "rank_and_repeated_cases": "confirmed without division by block gaps; positive power calculus and 0 log 0 cover singular states",
+      "uniform_endpoint_domination": "confirmed with delta=11/100>4*L_max and L_max=194040/17356579<3/250",
+      "first_remaining_gap": "Uniform sign control as the actual assigned block eigenvalues vary; beyond that family, generic eigenframes and other physical signed systems require additional arguments"
+    },
+    "minimum": {
+      "attained": true,
+      "coordinates": {
+        "x": -1,
+        "y": 1,
+        "v": 0
+      },
+      "density_diagonal_common_denominator": {
+        "numerators": [
+          27,
+          64000,
+          125,
+          512000
+        ],
+        "denominator": 576152
+      },
+      "exact_expression": "95755/9441978976 - (255/(1456*log(2)))*D(rho_* || diag(1,8)/9 tensor diag(1,4096)/4097)",
+      "lower_bound": "0.0000086534507414991444121095752513975",
+      "upper_bound": "0.0000086534507414991444121095752513976",
+      "strict_requested_bounds": [
+        "865/10^8",
+        "866/10^8"
+      ]
+    },
+    "validation": {
+      "author_replay_exit_code": 0,
+      "independent_exact_check_exit_code": 0,
+      "independent_exact_physical_cases": 96,
+      "method": "Standalone Fraction-valued complex matrices and directed spectral cells cross-checked against mixed traces; independent outward rational logarithms; rational endpoint-gap bounds for every v",
+      "finite_checks_are_not_the_continuum_proof": true,
+      "evidence": [
+        "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-fixed-parity-spectra-audit-01a1da1d-20261205/attempt-1/audit.txt",
+        "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-fixed-parity-spectra-audit-01a1da1d-20261205/attempt-1/exact-check.py",
+        "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-fixed-parity-spectra-audit-01a1da1d-20261205/attempt-1/exact-check.log"
+      ]
+    },
+    "transfer": "C/A/B/K/L gives the same exact criterion for every separately fixed physical block spectrum after recomputing its coefficients; the single fixture sign does not automatically transfer. General non-parity last-mode orbits have the separate pinned 3x3 sphere reduction.",
+    "cleanup": "No worktree, Lean job, extra seat, publication, cache or download was created. Only audit evidence remains in the authorized research and runner directories."
+  },
+  "log_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-fixed-parity-spectra-audit-01a1da1d-20261205/attempt-1/audit.txt"
+}

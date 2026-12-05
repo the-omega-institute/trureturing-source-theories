@@ -1,0 +1,23 @@
+## 203. Fixed assigned parity spectra: family and physical normalization
+
+This append follows [Theory #459](https://github.com/the-omega-institute/trureturing-source-theories/pull/459), merge `71efe6e0f890ce9f25fba96d818242053af9c08c`, §§196–202. It leaves those bytes and claims intact. It adds simultaneous optimization of both complex parity-block eigenframes and the entire cold unitary, with the two block spectra separately fixed. The one-site Pauli sphere optimization for arbitrary seeds is already [Theory III §§81–82](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md); it is not a new result here. The [original author text](../../wu-parity-rotation-20261205/author/fixed-parity-spectra.txt) and [independent audit](../../wu-parity-rotation-20261205/fixed-spectra-audit/audit.txt) retain their provenance.
+
+Use exactly §196 with two CAR modes: warm-first occupation order $00,01,10,11$, $J_w=e\otimes I=E_{02}+E_{13}$, $J_c=Z\otimes e=E_{01}-E_{23}$, $T=Z\otimes Z$, $r=1/p$, $b=1-r$, real $p>1$, finite $\beta_w,\beta_c\ge0$, $t_j=e^{\beta_j/p}$, $\gamma_j=pp'/[2(1+t_j^p)]$, $d_j=\operatorname{diag}(1,t_j^p)/(1+t_j^p)$ and $\alpha=A_p(\max(\beta_w,\beta_c))$, including $A_p(0)=1/2$. With actual empty occupations $z_j$ and ordinary traces, the physical deficit is
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j\left[1+(t_j^p-1)z_j-t_j^{p-1}\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)-t_j\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)\right],\\
+\Delta(\rho)&=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert d_w\otimes d_c).
+\end{aligned}
+$$
+
+Fix separately assigned spectra $\lambda_e^+\ge\lambda_e^-\ge0$ on $(00,11)$ and $\lambda_o^+\ge\lambda_o^-\ge0$ on $(01,10)$, whose four values sum to one. The family consists of every seed $[\rho,T]=0$ with these block spectra, followed by every physical $(I\otimes O)\rho(I\otimes O)^\ast$, $O\in U(2)$. There is no independent choice of marginal data. All these densities are physical inputs to the original homogeneous inequality: recover its positive input by the inverse Gibbs sandwich in §196. At mass $m>0$ its deficit is $m\Delta$.
+
+For $a>0$ set $s_a^e=(\lambda_e^+)^a+(\lambda_e^-)^a$, $d_a^e=(\lambda_e^+)^a-(\lambda_e^-)^a$, and analogously for $o$. In a seed eigenframe write
+
+$$
+E_a^\pm=(s_a^e\pm d_a^e x)/2,\qquad O_a^\pm=(s_a^o\pm d_a^o y)/2,\qquad -1\le x,y\le1.
+$$
+
+These are the power diagonals in the ordered even and odd blocks. Their corner moduli are $d_a^e\sqrt{1-x^2}/2$ and $d_a^o\sqrt{1-y^2}/2$; all positive powers share the phase of their block's corner. Every such coordinate and phase is realized by a complex block eigenframe. If a block is scalar its coordinate is redundant.
+

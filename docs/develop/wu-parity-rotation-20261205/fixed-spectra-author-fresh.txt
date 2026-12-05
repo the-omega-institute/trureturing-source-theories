@@ -1,0 +1,2 @@
+Attained full orbit minimum: {'lo': '0.0000086534507414991444121', 'hi': '0.0000086534507414991444122'}
+PASS: three endpoint gaps dominate phase interference for every v

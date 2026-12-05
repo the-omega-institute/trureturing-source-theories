@@ -1,0 +1,10 @@
+**Lemma 206.1 (endpoint gap dominates physical interference).** Suppose at each $v$ the three endpoints other than $(-1,1)$ exceed $D_{-1,1}(v)$ by at least $\delta>0$, and $\delta>4L(v)$. Then $f_v$ is minimized uniquely in $(x,y)$ at $(-1,1)$.
+
+Proof. Set $a=(1+x)/2$, $b_0=(1-y)/2$. Bilinear interpolation puts total nonpreferred weight $a+b_0-ab_0\ge(a+b_0)/2$. Also
+
+$$
+\sqrt{1-x^2}\sqrt{1-y^2}\le\frac{(1-x^2)+(1-y^2)}2\le2(a+b_0).
+$$
+
+Thus $f_v-D_{-1,1}(v)\ge(\delta/2-2L(v))(a+b_0)$, positive unless $a=b_0=0$. $\square$
+
