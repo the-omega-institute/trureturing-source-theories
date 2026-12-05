@@ -1,0 +1,38 @@
+**Theorem 108.2 (An effective neighborhood with unconditional exact coordinate output).** Fix $p,q,M,c_A,c_B$ as in (106.1), except that the width varies. One can compute $\epsilon\in K$, $0<\epsilon\le p$, such that at every
+
+$$
+L=Mq+r,\qquad r\in K\cap[0,\epsilon),
+\tag{108.5}
+$$
+
+a terminating algorithm returns the exact field coordinates of $V_R$ and an eventually periodic attaining original Alice word from either prescribed start. This includes a nonempty interval of strictly positive remainders at every integer $M\ge2$, for every positive $C$.
+
+Proof. Reuse the strict witness of Theorem 103.1 at $L_0=Mq$. Explicitly, put $m=M-1$, $D_*=2+mh$, $\rho_*=C/D_*$. From $(A,0)$ make maximal uncut positive ascents, use $m$ negative loops in each of $k$ intermediate rounds, and use $M$ in the last round, retaining both switches in every round. The final high deficit is
+
+$$
+\delta_k=(Mq+kmq)\bmod p\in(0,p).
+$$
+
+For $t=k+1$, (103.1) gives duration $n_t=tD_*+h-\delta_k/p$ and loss $w_t=tC+\delta_k/2$, with
+
+$$
+w_t-\rho_*n_t=-\rho_*h+(1/2+\rho_*/p)\delta_k.
+\tag{108.6}
+$$
+
+Rotation by $mq$ modulo $p$ is irrational. Exact sequential testing of $k$ therefore finds $0<\delta_k<\rho_*h/(1/2+\rho_*/p)$, hence an explicit rate $\mu=w_t/n_t<\rho_*$. The sole strict clip is the last negative loop; the final switch closes at $(A,0)$. This is the same physical witness as in §103.
+
+Choose $N>M$ so large that
+
+$$
+\alpha_N=\frac{C}{2+h(M-1)N/(N-1)}>\mu,
+\qquad
+\epsilon=\min\left(p,\min_{M\le b<N}
+\operatorname{dist}(bq,p\mathbb Z)\right).
+\tag{108.7}
+$$
+
+The first search terminates since $\alpha_N\uparrow\rho_*$. The finite minimum is positive by irrationality and is computed exactly in $K$. For every $0\le r<\epsilon$, (108.1) holds with the same $N$ and the same strict gap $\alpha_N>\mu$.
+
+The witnessed word retains its old rate when the upper bound increases from $Mq$ to $Mq+r$. Run it from $(A,0)$. Before its final lower clip every old move was uncut, so all its old phases remain legal and unchanged under the larger upper bound. The final raw phase is still $-\delta_k$, so it still strictly resets to zero with the same loss. Its switches and duration are unchanged. Rotate at the lower reset output to base it at $(B,0)$. For $r>0$ apply Proposition 108.1 and Lemma 100.1; for $r=0$ use Theorem 103.1, or its uncut estimate in that lemma. These are terminating exact-output algorithms throughout (108.5). The interval is open at $\epsilon$: the strict separation certificate alone makes no assertion at that endpoint. $\square$
+

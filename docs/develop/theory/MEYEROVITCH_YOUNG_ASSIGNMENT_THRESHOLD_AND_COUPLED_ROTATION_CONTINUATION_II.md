@@ -418,3 +418,234 @@ For conditional coordinate output, enumerate $\varepsilon\downarrow0$ and legal 
 To cover all widths, rational $p/q$ and irrational widths $L<p+q$ use Theorem 99.1. For the other irrational widths write $M=\lfloor L/q\rfloor$, $r=L-Mq$. If $r\ge p$, apply Theorem 101.1. If $r=0$, $M\ge2$, apply Theorem 103.1. When $M=0$, or $M=1$ and $r<p$, the width is below $p+q$ and §99 applies. The only remaining case is (106.1). The critical equality $L=p+q$ has $M=1$, $r=p$ and belongs to Theorem 101.1. This proves the all-width assertion. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 108. Effective exact output for positive remainders near every multiple
+
+**Proposition 108.1 (Finite separation and a strict reset witness).** In (106.1), let $N\ge M$ be an integer such that
+
+$$
+\operatorname{dist}(bq,p\mathbb Z)>r
+\quad\hbox{for every integer }M\le b<N.
+\tag{108.1}
+$$
+
+Put $h=1+q/p$ and
+
+$$
+\begin{gathered}
+D_N=2+h\frac{(M-1)N}{N-1},\qquad
+H_N=h\frac{MN}{N-1}+L/p,\\
+\alpha_N=C/D_N,\qquad
+K_{0,N}=\alpha_NH_N+|c_A-c_B|/2.
+\end{gathered}
+\tag{108.2}
+$$
+
+Every uncut segment satisfies $D(w)\ge\alpha_N|w|-K_{0,N}$. Given any closed physical word containing a strict clip and having rate $\mu<\alpha_N$, Lemma 100.1 computes the exact value and an eventually periodic optimizer by the cutoff
+
+$$
+\left\lfloor
+\frac{2(K_{0,N}+\alpha_N)}{\alpha_N-\mu}
+\right\rfloor.
+\tag{108.3}
+$$
+
+Proof. Call a maximal nonempty $B$ run full when it has $M$ loops. Every uncut $B$ run has at most $M$ loops, and every full run starts in $[Mq,L]=[L-r,L]$. Between the starts of two consecutive full runs, the loop displacement is $ap-bq$ of absolute value at most $r$, and at least the first full run's $M$ negative loops have occurred. Condition (108.1) forces $b\ge N$ in each such gap. These gaps are disjoint, so for $J$ full runs and $b$ total negative loops, $J\le1+b/N$. There are at most $s/2+1$ nonempty $B$ runs when there are $s$ switches. Thus
+
+$$
+b\le(M-1)(s/2+1)+J
+\le(M-1)s/2+M+b/N.
+\tag{108.4}
+$$
+
+Together with $a\le(q/p)b+L/p$, this gives $|w|\le D_Ns/2+H_N$. The switch-cost estimate used in (107.8) proves the uncut bound. Each distance is exactly computable: with $a_b=\lfloor bq/p\rfloor$, compare $bq-a_bp$ and $(a_b+1)p-bq$. Finally apply the existing Lemma 100.1, with no bound imposed on an uncut flight or on total physical reachability. $\square$
+
+**Theorem 108.2 (An effective neighborhood with unconditional exact coordinate output).** Fix $p,q,M,c_A,c_B$ as in (106.1), except that the width varies. One can compute $\epsilon\in K$, $0<\epsilon\le p$, such that at every
+
+$$
+L=Mq+r,\qquad r\in K\cap[0,\epsilon),
+\tag{108.5}
+$$
+
+a terminating algorithm returns the exact field coordinates of $V_R$ and an eventually periodic attaining original Alice word from either prescribed start. This includes a nonempty interval of strictly positive remainders at every integer $M\ge2$, for every positive $C$.
+
+Proof. Reuse the strict witness of Theorem 103.1 at $L_0=Mq$. Explicitly, put $m=M-1$, $D_*=2+mh$, $\rho_*=C/D_*$. From $(A,0)$ make maximal uncut positive ascents, use $m$ negative loops in each of $k$ intermediate rounds, and use $M$ in the last round, retaining both switches in every round. The final high deficit is
+
+$$
+\delta_k=(Mq+kmq)\bmod p\in(0,p).
+$$
+
+For $t=k+1$, (103.1) gives duration $n_t=tD_*+h-\delta_k/p$ and loss $w_t=tC+\delta_k/2$, with
+
+$$
+w_t-\rho_*n_t=-\rho_*h+(1/2+\rho_*/p)\delta_k.
+\tag{108.6}
+$$
+
+Rotation by $mq$ modulo $p$ is irrational. Exact sequential testing of $k$ therefore finds $0<\delta_k<\rho_*h/(1/2+\rho_*/p)$, hence an explicit rate $\mu=w_t/n_t<\rho_*$. The sole strict clip is the last negative loop; the final switch closes at $(A,0)$. This is the same physical witness as in §103.
+
+Choose $N>M$ so large that
+
+$$
+\alpha_N=\frac{C}{2+h(M-1)N/(N-1)}>\mu,
+\qquad
+\epsilon=\min\left(p,\min_{M\le b<N}
+\operatorname{dist}(bq,p\mathbb Z)\right).
+\tag{108.7}
+$$
+
+The first search terminates since $\alpha_N\uparrow\rho_*$. The finite minimum is positive by irrationality and is computed exactly in $K$. For every $0\le r<\epsilon$, (108.1) holds with the same $N$ and the same strict gap $\alpha_N>\mu$.
+
+The witnessed word retains its old rate when the upper bound increases from $Mq$ to $Mq+r$. Run it from $(A,0)$. Before its final lower clip every old move was uncut, so all its old phases remain legal and unchanged under the larger upper bound. The final raw phase is still $-\delta_k$, so it still strictly resets to zero with the same loss. Its switches and duration are unchanged. Rotate at the lower reset output to base it at $(B,0)$. For $r>0$ apply Proposition 108.1 and Lemma 100.1; for $r=0$ use Theorem 103.1, or its uncut estimate in that lemma. These are terminating exact-output algorithms throughout (108.5). The interval is open at $\epsilon$: the strict separation certificate alone makes no assertion at that endpoint. $\square$
+
+## 109. A seven-edge exact interval and its finite replay certificate
+
+**Theorem 109.1 (Seven-edge interval fixture).** Set $p=1$, $q=\sqrt2$, $C=1$. For every positive split $c_A+c_B=1$, either prescribed Alice start, and every
+
+$$
+L\in K\cap[2\sqrt2,3]
+\quad\left(\text{equivalently }R\in K\cap[\sqrt2,3/2]\right),
+\tag{109.1}
+$$
+
+the exact value and an attaining period are
+
+$$
+V_R=\frac{2\sqrt2-5}{14},\qquad
+s_{AB}\,b\,b\,s_{BA}\,a\,a\,a,
+\tag{109.2}
+$$
+
+with the period entered at $(A,L)$ after a finite legal access prefix. The finite lower certificate below uses exact arithmetic and complete searches through proved cutoffs.
+
+Proof. Write $\sigma=\sqrt2$, $r=L-2\sigma$ and $\mu=(5-2\sigma)/14$. The period takes phases
+
+$$
+L,\quad L,\quad L-\sigma,\quad r,\quad r,\quad
+r+1,\quad r+2,\quad L.
+\tag{109.3}
+$$
+
+The two negative loops and first two positive loops are uncut. The last loop strictly clips by $3-2\sigma>0$, including at $L=3$. Total loss is $1+(3-2\sigma)/2=5/2-\sigma$ in duration seven. At $r=0$, the second negative loop contacts zero without clipping.
+
+For a matching lower certificate use the asymmetric split $c_A=1/3$, $c_B=2/3$. All constants below are exact. In the first row the zero-remainder estimate of §103 gives $D=3+\sigma$, $H=2(1+\sigma)+L$. The middle rows use (108.2), with separation minima
+
+$$
+\min_{2\le b<12}\operatorname{dist}(b\sigma,\mathbb Z)=5\sigma-7>1/100,
+\qquad
+\min_{2\le b<5}\operatorname{dist}(b\sigma,\mathbb Z)=3-2\sigma>17/100.
+\tag{109.4}
+$$
+
+The closed upper endpoint needs its own contact argument. At $L=3$, $r=3-2\sigma$, a gap between successive full two-loop negative runs with $b=2$ is possible only with $a=3$. Its displacement is $r$, so its high endpoints must be exactly $2\sigma$ and $3$. Such a gap occurs at most once: two occurrences force an uncut return to $2\sigma$ after a positive number of negative loops, contradicting $a-b\sigma=0$. Gaps with $b=3$ or $4$ remain impossible, since their distances to $\mathbb Z$ are strictly larger than $r$. Every other gap has at least five negative loops. Thus $J\le2+b/5$, instead of $1+b/5$. The run count of (108.4) gives
+
+$$
+|w|\le D_5s/2+H_{\rm end},\qquad
+D_5=(13+5\sigma)/4,\qquad
+H_{\rm end}=15(1+\sigma)/4+3.
+\tag{109.5}
+$$
+
+Equality remains uncut and the exceptional contact is retained. In each row set $\alpha=1/D$, $K_0=\alpha H+1/6$, and
+
+$$
+N_{\rm cut}=\left\lfloor
+\frac{2\{\alpha(H+1)+1/6\}}{\alpha-\mu}
+\right\rfloor.
+\tag{109.6}
+$$
+
+The denominator is positive: $\mu<4/(13+5\sigma)$ reduces, after clearing positive denominators, to $45-\sigma<56$; the other two baselines are larger. Lemma 100.1 applies in every row using the seven-edge witness, with (109.5) in the last row.
+
+| Width $L$ | Separation parameter | $D$ | $H$ | $N_{\rm cut}$ | Retained entries | Largest layer |
+| --- | --- | --- | --- | --- | --- | --- |
+| $2\sigma$ | zero remainder | $3+\sigma$ | $2+4\sigma$ | $59$ | $5107$ | $82$ |
+| $2\sigma+1/100$ | $N=12$ | $(34+12\sigma)/11$ | $2411/1100+46\sigma/11$ | $70$ | $12619$ | $180$ |
+| $2\sigma+17/100$ | $N=5$ | $(13+5\sigma)/4$ | $267/100+9\sigma/2$ | $98$ | $27370$ | $284$ |
+| $3$ | $N=5$, one exceptional gap | $(13+5\sigma)/4$ | $27/4+15\sigma/4$ | $125$ | $24677$ | $194$ |
+
+Here is a complete finite-state dynamic program for these certificates. Encode $a+b\sigma$ by reduced rational pairs $(a,b)$, coercing a rational $a$ to $(a,0)$. Identify states by exact equality of vertex and pair, and use exact comparisons. Addition is componentwise, multiplication is $(a,b)(c,d)=(ac+2bd,ad+bc)$, and division by $(c,d)\ne(0,0)$ is multiplication by $(c,-d)/(c^2-2d^2)$. For a sign, equal-sign coefficients are immediate; with opposite signs compare $a^2$ and $2b^2$ and retain the sign of the larger summand. Zero means both coefficients zero. To floor $x$, double a positive integer $B$ until $-B\le x<B$, then bisect the integer bracket until adjacent integers remain. These rules also compute the distances and floors in (109.4) and (109.6). Run the literal check below separately at each of the same four widths with $p=1$, $q=\sigma$, $c_A=1/3$, $c_B=2/3$.
+
+```text
+EDGES(A) = [a, s]                 # s denotes s_AB
+EDGES(B) = [b, t]                 # t denotes s_BA
+
+STEP((vertex,y), edge, p,q,L,c_A,c_B):
+    if edge == s: return ((B,y), c_A)
+    if edge == t: return ((A,y), c_B)
+    raw = y + (p if edge == a else -q)
+    y_new = min(L, max(0,raw))
+    return ((vertex,y_new), abs(raw-y_new)/2)
+
+CLOSED_SEARCH(L, D, H):
+    p = 1; q = (0,1); c_A = 1/3; c_B = 2/3
+    mu = (5-2*q)/14
+    alpha = 1/D
+    cutoff = floor(2*(alpha*(H+1)+1/6)/(alpha-mu))
+    best = +infinity; certificate = NONE
+    entries = 0; largest = 0
+    for seed in [(A,L), (B,0)]:
+        layer = { seed: (0, empty_word) }
+        for n = 1,...,cutoff:
+            next = empty ordered dictionary
+            for state, (loss,word) in layer in insertion order:
+                for edge in EDGES(state.vertex) in displayed order:
+                    target,increment = STEP(state,edge,p,q,L,c_A,c_B)
+                    candidate = loss+increment
+                    if target absent in next or candidate < next[target].loss:
+                        next[target] = (candidate, word concatenated with edge)
+            layer = next
+            entries = entries + size(layer)
+            largest = max(largest,size(layer))
+            if seed present in layer:
+                rate = layer[seed].loss/n
+                if rate < best:
+                    best = rate
+                    certificate = (seed,n,layer[seed].word,layer[seed].loss)
+    return (cutoff,best,certificate,entries,largest)
+
+for each of the four exact (L,D,H) rows in the table:
+    run CLOSED_SEARCH(L,D,H)
+    assert returned cutoff, entries, largest equal that row
+    assert best == (5-2*(0,1))/14
+    assert certificate == ((A,L),7,"sbbtaaa",5/2-(0,1))
+```
+
+Each layer is finite: at most $2^n$ legal words of length $n$ arise from one seed before merging; Proposition 104.1 gives a sharper bound. Retaining the least loss at a fixed state and length is exact because future guards, transitions and loss increments depend only on that state. Induction on length proves that each dictionary contains the minimum over every word at that state. Table entries sum all positive layer sizes for both seeds; largest layer is the maximum size of one seed's one layer. Equal-loss ties preserve the first word, and replacement preserves dictionary position. These conventions reproduce the displayed minimizing words. Lemma 100.1 makes these finite minima global all-word lower certificates.
+
+For completeness, the independent comparison with Bob's literal offline minimum is reproduced below. On $a,b,s,t$ respectively put $(d_e,t_e)=(1,0),(-\sigma,0),(0,-1/3),(0,-2/3)$ and use
+
+$$
+Q_e=\begin{pmatrix}
+t_e+d_e/2&t_e+d_e/2+L/2\\
+t_e-d_e/2+L/2&t_e-d_e/2
+\end{pmatrix}.
+\tag{109.7}
+$$
+
+```text
+for start in [A,B]:
+    for n = 1,...,7:
+        for every legal length-n word from start, using EDGES:
+            row = (0,0); state = (start,L/2); loss = 0
+            scores = [(0,0),(1,0)]       # both Bob starts, with zero score
+            for edge in word:
+                state,increment = STEP(state,edge,p,q,L,c_A,c_B)
+                loss = loss+increment
+                row = (min_i(row[i]+Q_edge[i,0]),
+                       min_i(row[i]+Q_edge[i,1]))   # simultaneous update
+                scores = [(j,z+Q_edge[i,j])
+                          for (i,z) in scores for j in [0,1]]
+            assert row[0]-row[1] == state.y-L/2
+            assert (row[0]+row[1])/2 == -loss
+            assert min(row) == -loss-abs(state.y-L/2)/2
+            assert min(z for (j,z) in scores) == min(row)
+```
+
+There are exactly $2\sum_{n=1}^7 2^n=508$ tested Alice words per width; every index $i$ in the row minimum ranges over $\{0,1\}$. For any seed phase $y$, normalize its row to $((y-L/2)/2,-(y-L/2)/2)$, whose mean is zero and whose difference is that physical profile. The same row update checks (109.3) with $y=L$. It also verifies the auxiliary eleven-edge word $a\,a\,s\,b\,t\,a\,a\,s\,b\,b\,t$ from $(A,0)$, with rate $3\sigma/22$; the smaller seven-edge rate is used in (109.6). This normalization subtracts a common accumulated mean to check increments; it does not restart Bob's minimization at a reset.
+
+To pass to the interval, each physical matrix entry is nondecreasing in $R$: only the off-diagonal entries increase. For a fixed Alice word every Bob path score, hence its offline minimum, is nondecreasing. Maximizing over words from the same prescribed Alice start preserves this order at each horizon. The two endpoint widths $2\sigma$ and $3$ have the same exact limiting value by the first and last complete searches. Intermediate horizon maxima are sandwiched between the endpoint maxima, so their limit is the same throughout the closed interval (109.1). The period (109.3) supplies attainment at every width there.
+
+Changing the split with fixed $C$ changes $D(w)$ by a constant multiple of $s_{AB}-s_{BA}$, whose absolute value is at most one. Every word's score changes by a uniformly bounded amount, so the limiting value is unchanged. This extends the asymmetric certificates to every positive split of $C=1$. Both reset seeds are accessible as in Lemma 100.1. $\square$
+
+## 追加锚（本行以下为增补区）
