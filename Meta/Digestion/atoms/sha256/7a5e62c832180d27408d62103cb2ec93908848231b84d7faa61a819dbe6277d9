@@ -1,0 +1,12 @@
+## 454. Flat-rank sources and the positive entropy symbol
+
+This batch appends after §453 at linked Theory base `73e5b68303`. Keep the actual two-flag partial trace, $S,A,z,g$ of (446.1), and put $M=\sqrt A S^{-1/2}$. For the flat-rank and collective limits below the joint growth regime is
+
+$$
+k=k_m>0,\quad k\to0,\quad r=r_m\to\infty,\quad r=o(m),\quad
+\frac{kr}{\log r}\to0.
+\tag{454.1}
+$$
+
+All trace norms are unhalved unless $h(U,V)=\|U-V\|_1/2$ is explicitly used. The environment dimension is two. Complex source matrices are allowed.
+

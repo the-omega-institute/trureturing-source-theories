@@ -1,0 +1,26 @@
+**Theorem 458.1 (faithful rounding for the flat-rank experiment).** There are faithful joint source and reference approximations in the same dimensions, with their ordinary Petz benchmarks recomputed, preserving (455.4), its trace score, and (457.4) uniformly in the prior on each window $N\Delta(X)\le B<\infty$. The same windows and limits may use the actual rounded entropy loss. The recomputed retained experiment still has identical labels. The direct physical image experiment has $o(1)$ common-flag reconstruction error on these windows and therefore the same limiting optimal risks. Rounding parameters are independent of $N$ and $p$.
+
+Proof. Put $J=I_{2m}/(2m)$ and use exactly the two-stage formulas (450.1), now with $\rho=X\oplus0$ and retained source $X$. Namely $\widehat\sigma=(1-\alpha)\sigma+\alpha J$, $\widehat\rho=(1-\varepsilon)\rho+\varepsilon J$, $\widehat X=\Phi(\widehat\rho)$, $\widehat S=\Phi(\widehat\sigma)$, and $\widehat Y=\mathcal R_{\widehat\sigma,\Phi}(\widehat X)$. At each fixed $m$, the source is supported on $\sigma$ and $S>0$. First let $\alpha\downarrow0$ with source fixed, then $\varepsilon\downarrow0$ at faithful reference. Support-restricted entropy continuity, $x\log x\to0$, and continuity of square roots and the inverse square root near $S$ give convergence of actual loss and benchmark, as in §450. No purity is needed.
+
+Let $a_m=k\log r/r$ and choose any $\tau_m\downarrow0$. The two parameters can consequently be chosen so that
+
+$$
+|\widehat\Delta-\Delta(X)|\le\tau_m\Delta(X),\qquad
+\|\widehat\rho-\rho\|_1+\|\widehat Y-Y\|_1
+\le\tau_m\min\{\Delta(X),a_m\}.
+\tag{458.1}
+$$
+
+This preserves the relative one-copy numerator and loss in (455.4), hence the score, while both joint inputs are faithful. The rounded source need not have flat rank $r$. Telescoping tensor products gives
+
+$$
+h(\widehat\rho^{\otimes N},\rho^{\otimes N})+
+h(\widehat Y^{\otimes N},Y^{\otimes N})
+\le\tfrac12\tau_m N\Delta(X)=o(1)
+\tag{458.2}
+$$
+
+uniformly on each stated window. This bounds changes in all-prior risks and in half the target distance. Both rounded recomputed retained labels equal $\widehat X^{\otimes N}$, so their risk is exactly $\min(p,1-p)$ and the midpoint proof still gives exact reverse minimax error $\tfrac12h(\widehat\rho^{\otimes N},\widehat Y^{\otimes N})$.
+
+For the direct image pair $(\Phi\widehat\rho,\Phi\widehat Y)$, let $T(V)=V\oplus0$. Since $T\Phi$ fixes both unrounded labels, contractivity and the triangle inequality give $h(T\Phi\widehat U,\widehat U)\le2h(\widehat U,U)$ for $U=\rho,Y$. Tensor telescoping transfers this to $o(1)$ on the same windows. Erasure is exact forward, so this reconstruction error bounds the difference of original and image risks uniformly in the prior. Finally $\widehat\Delta/\Delta(X)\to1$ transfers bounded windows and entropy scaling to the rounded loss. This proves every preservation assertion, without a uniform lower spectral floor. $\square$
+

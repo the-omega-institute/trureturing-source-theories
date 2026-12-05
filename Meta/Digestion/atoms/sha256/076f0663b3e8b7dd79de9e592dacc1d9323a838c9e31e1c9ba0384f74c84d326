@@ -1,0 +1,23 @@
+**Proposition 456.1 (exact-rank supremum equals the pure supremum).** For every sufficiently large $m$ and every integer $1\le r\le m-1$, in this same zero-leakage family,
+
+$$
+\sup_{\substack{X\ge0,\ \operatorname{Tr}X=1\\\operatorname{rank}X=r,\ Xg=0}}
+\frac{\|X-MXM^*\|_1^2}{\Delta(X)}
+= C_m:=\max_{\substack{\|v\|=1\\g^*v=0}}
+\frac{\|vv^*-Mvv^*M^*\|_1^2}{\Delta(vv^*)}.
+\tag{456.1}
+$$
+
+In particular $C_m=(4/(\pi^2K)+o(1))mk$ by Theorem 452.1. This exact-rank statement allows arbitrary positive nonzero eigenvalues; (455.1) requires every nonzero eigenvalue to equal $1/r$.
+
+Proof. Positivity in (454.4) makes the pure maximum finite and attained by compactness. Write $X=\sum_i q_i v_iv_i^*$ on $g^\perp$. The triangle inequality, the definition of $C_m$, and weighted Cauchy–Schwarz give
+
+$$
+\|X-MXM^*\|_1^2
+\le C_m\left(\sum_i q_i\sqrt{\Delta(v_iv_i^*)}\right)^2
+\le C_m\sum_i q_i\Delta(v_iv_i^*)=C_m\Delta(X).
+\tag{456.2}
+$$
+
+Conversely, for a maximizing $v$ and $r>1$, choose $r-1$ orthonormal vectors $w_i\in g^\perp\cap v^\perp$. The exact-rank densities $(1-\varepsilon)vv^*+\varepsilon\sum_i w_iw_i^*/(r-1)$ tend to $vv^*$ as $\varepsilon\downarrow0$. Continuity of numerator and positive denominator gives the reverse supremum inequality. The case $r=1$ is immediate. $\square$
+
