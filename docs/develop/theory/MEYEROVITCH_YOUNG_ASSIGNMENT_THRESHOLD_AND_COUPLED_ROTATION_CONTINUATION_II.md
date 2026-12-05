@@ -221,3 +221,200 @@ Meyerovitch and Young pose the original offline problem in §4 equation (6) and 
 For $r=0$ and $M=1$, the width is $L=q<p+q$ and §99 provides an exact finite solver. The remaining two-component range for the exact solver is irrational $p/q$ with $L\ge p+q$ and $0<r<p$ outside the previously computed sectors. General Q6.1 allows arbitrary primitive graph pairs.
 
 ## 追加锚（本行以下为增补区）
+
+## 106. Low remainders: greedy dominance and a finite countdown image
+
+Retain exactly the physical game, prescribed Alice start, offline free Bob endpoints, loss $D$, and strict-reset convention of §100. Every switch has duration one, endpoint contact is uncut, and (100.1) supplies the bounded terminal correction. Write
+
+$$
+L=Mq+r,\qquad M\ge2,\qquad 0<r<p\le q,\qquad
+p/q\notin\mathbb Q,\qquad m=M-1.
+\tag{106.1}
+$$
+
+All physical parameters belong to $K=\mathbb Q(\sqrt2)$ in its positive real embedding. The construction below allows more than one persistent countdown state; it requires no synchronization or mixing hypothesis.
+
+**Lemma 106.1 (Greedy dominance and the countdown).** Fix any initial phase $y\in[0,L]$ at $A$. Alternating maximal uncut $A$ and $B$ runs maximizes the cumulative number of $B$ loops after any specified number of complete rounds, among all uncut words with that many rounds. Empty runs are allowed. If $b_i$ is its cumulative $B$ count, with $b_0=0$, then
+
+$$
+\begin{gathered}
+\mathcal A(b)=\left\lfloor\frac{L-y+bq}{p}\right\rfloor,
+\qquad \mathcal B(a)=\left\lfloor\frac{y+pa}{q}\right\rfloor,\\
+a_i=\mathcal A(b_{i-1}),\quad b_i=\mathcal B(a_i),\qquad
+d_b=(L-y+bq)\bmod p,\\
+b_{i+1}=b_i+m+c(d_{b_i}),\qquad
+c(\theta)=\begin{cases}1&0\le\theta\le r,\\0&r<\theta<p.\end{cases}
+\end{gathered}
+\tag{106.2}
+$$
+
+The visited integer positions $b_i$ are exactly the zero states of the countdown driven by the rotation $\theta\mapsto\theta+q\bmod p$ on $E=\{0,\ldots,m\}$:
+
+$$
+G_c(0)=m-1+c,\qquad G_c(j)=j-1\quad(j>0).
+\tag{106.3}
+$$
+
+Proof. If $a,b$ are cumulative uncut loop counts, the phase is $y+pa-qb$. The upper guard bounds the next cumulative $A$ count by $\mathcal A(b)$, and the lower guard bounds the next cumulative $B$ count by $\mathcal B(a)$. Both functions are nondecreasing. Induction on the rounds bounds both counts of any competitor by the greedy counts: from $\widehat b_{i-1}\le b_{i-1}$ obtain $\widehat a_i\le\mathcal A(\widehat b_{i-1})\le a_i$ and then $\widehat b_i\le\mathcal B(\widehat a_i)\le b_i$. Truncating the final $B$ run preserves this bound.
+
+After a maximal ascent the phase is $L-d_b$. Since $0\le d_b<p\le q$, the following maximal descent has $M$ loops if $d_b\le r$ and $M-1$ otherwise. This proves (106.2), including its weak endpoint inequality. A visit followed by a jump of $m+c$ positions is represented by (106.3), with initial countdown zero; between visits it counts down. A word beginning at $B$ has an initial partial $B$ run of at most $M$ loops. Remove that run and, if present, its following switch before applying dominance at the new $A$ phase. A final partial $A$ run is covered by the displacement identity and needs no change to the round comparison. $\square$
+
+**Lemma 106.2 (Effective regular-window rank and invariant image).** A finite coding word is regular if some realizing phase has all its samples outside $\{0,r\}$. There is an effective integer $H\ge1$ and an effective $d\ge1$ such that every regular word of length at least $H$ has rank $d$, where rank is the cardinality of the image of $E$ under its successive countdown maps. At phases whose preceding $H$ samples are regular, the image
+
+$$
+S(\theta)=G_{c(\theta-q)}\circ\cdots\circ
+G_{c(\theta-Hq)}(E)
+\tag{106.4}
+$$
+
+has $d$ elements. If the current sample is also regular, $G_{c(\theta)}$ maps $S(\theta)$ bijectively onto $S(\theta+q)$.
+
+Proof. For length $h$, sort and deduplicate the exact circle endpoints
+
+$$
+\{-kq,\ r-kq\pmod p:0\le k<h\},
+\tag{106.5}
+$$
+
+using $0,p$ to cut the circle. Evaluate the coding at one midpoint of every nonempty open cell. These give precisely all regular words: a regular phase has an open neighborhood with the same word, and that word is constant on its partition cell. Endpoints and midpoints lie in $K$. Compute each rank by applying the maps to the finite set $E$.
+
+Let $d_*$ be the minimum rank over all nonempty regular words. It exists because ranks are integers between $1$ and $m+1$. Choose a word $w_*$ attaining it; it is realized throughout a nonempty open interval $I$. Irrational rotation visits $I$ from every phase. The open sets $I-kq$, $k\ge0$, cover the compact circle, so finitely many suffice. There is therefore a uniform finite bound on the time to hit $I$. Any sufficiently long regular word contains the whole word $w_*$ after such a hit. Composing maps before or after that subword cannot increase its rank, so every sufficiently long regular word has rank exactly $d_*$.
+
+The following stopping test needs neither $w_*$ nor that bound. Enumerate $h=1,2,\ldots$ using (106.5), until all regular words of lengths $h$ and $h+1$ have one common rank $d$. Set $H=h$. The preceding argument proves termination. For soundness of the first passing test, the image of a regular $(H+1)$-word is contained in the image of its last $H$ maps; both have $d$ elements, hence these images coincide. Applying this equality successively proves that the image of every longer regular word equals the image of its final $H$ maps. No shorter regular word can have smaller rank: its open realization interval permits a regular extension to length at least $H$, which would then also have smaller rank. Thus $d=d_*$.
+
+Apply the suffix-image equality to the $H+1$ samples from $\theta-Hq$ through $\theta$. It gives $G_{c(\theta)}S(\theta)=S(\theta+q)$. Both sets have cardinality $d$, so this is a bijection. No assertion that $d=1$ is needed. $\square$
+
+Define $U(\theta)=\mathbf1_{\{0\in S(\theta)\}}$ wherever the preceding $H$ samples are regular, and define $U(\theta)=0$ at all other phases. This is an exactly computable $0$–$1$ step function. Its possible exceptional points are
+
+$$
+\mathcal E_H=\{e+jq\pmod p:e\in\{0,r\},\ 1\le j\le H\}.
+\tag{106.6}
+$$
+
+Compute its open-cell values by (106.4); its values at these finitely many points have just been specified. In particular
+
+$$
+\alpha=\frac1p\int_0^pU(\theta)\,d\theta\in K.
+\tag{106.7}
+$$
+
+**Lemma 106.3 (Cyclic fairness and all endpoint landings).** For any initial phase, any initial countdown state in $E$, and any $N\ge0$, let $T_N$ count its zero states at positions $0,\ldots,N-1$. Then
+
+$$
+\left|T_N-\frac1d\sum_{k=0}^{N-1}U(\theta+kq)\right|
+\le3H+5.
+\tag{106.8}
+$$
+
+Proof. First take a segment for which the preceding $H$ samples and all current samples are regular. Start one path from each of the $d$ elements of its initial $S$. Bijectivity keeps their states distinct and makes them exhaust every subsequent $S$. Their total number of visits at each position is therefore $U$.
+
+Order the paths by their countdown states. If none is at zero, subtracting one preserves the order. If a path visits, it is first. Its new state is $m$ when $c=1$, or $m-1$ when $c=0$; all other new states are at most $m-1$. The only possible tie is $c=0$ with another old state $m$, which would be a collision, excluded by bijectivity. The visiting path moves to the end and the others retain their order. Visits consequently follow a fixed cyclic order of the $d$ paths. Each path's total differs from the aggregate divided by $d$ by at most one over the whole segment.
+
+An irrational rotation hits each of $0,r$ at most once: two hits of the same point would give a nonzero integer multiple of $q$ in $p\mathbb Z$. Thus there are at most two exceptional current positions. Remove them and split into at most three regular segments. Remove the first $H$ positions of each segment, or the whole segment if shorter. On each surviving segment the actual countdown lies in the image of its preceding $H$ maps, so the cyclic estimate applies to that path. There are at most $3H+2$ removed positions and at most three surviving segments. Each removed position contributes at most one to the difference, since its visit indicator and $U/d$ both lie in $[0,1]$. This proves (106.8).
+
+At exceptional current positions the actual map still uses $c(0)=c(r)=1$; only their contributions to the estimate were set aside. Points in (106.6) following them are covered by the discarded initial $H$ samples. No guard contact has been reclassified as a strict clip. $\square$
+
+## 107. Effective uncut rate, field membership and every closed comparator
+
+**Theorem 107.1 (Effective frequency and exact uncut rate).** With $H,d,U,\alpha$ as above, put $a_0=\alpha/d$. Then
+
+$$
+a_0\in K,\qquad \frac1{m+1}\le a_0\le\frac1m,
+\qquad
+\rho_U=\frac{C}{2+(1+q/p)/a_0}\in K.
+\tag{107.1}
+$$
+
+For each exact $\varepsilon\in K$ with $0<\varepsilon<a_0$, one can compute $B_\varepsilon$ such that every countdown satisfies
+
+$$
+|T_N-a_0N|\le\varepsilon N+B_\varepsilon.
+\tag{107.2}
+$$
+
+One can also compute $K_\varepsilon\ge0$ such that every uncut physical segment, from every initial physical profile, satisfies
+
+$$
+D(w)\ge\rho_\varepsilon|w|-K_\varepsilon,
+\qquad
+\rho_\varepsilon=
+\frac{C}{2+(1+q/p)/(a_0-\varepsilon)}.
+\tag{107.3}
+$$
+
+The infimal uncut asymptotic loss is exactly $\rho_U$, attained at every horizon in the limit by the physical greedy word.
+
+Proof. Here is an explicit effective rotation estimate, including point values. Represent $U$ on the circle as the sum of $J$ disjoint half-open intervals on which its open-cell value is one, plus corrections supported on $e$ partition points. Each correction has absolute size at most one. Both $J,e$ are computed from its finite exact partition. Set $W=8J+e$. For a convergent $A/Q$ to the irrational $\eta=(q/p)\bmod1$, the $Q$ orbit points of any starting phase are at circle distance less than $1/Q$ from the corresponding points with step $A/Q$, because $|\eta-A/Q|<1/Q^2$. The latter are a translated $Q$-point grid. Its count in any half-open interval differs from $Q$ times that interval's normalized length by at most two. Perturbation by less than $1/Q$ changes membership only at grid points within $1/Q$ of either endpoint; there are at most three per endpoint. The interval discrepancy is therefore at most eight. Each exact partition point occurs at most once in a $Q$-block of the irrational orbit, adding at most $e$. Consequently every such block satisfies
+
+$$
+\left|\sum_{k=0}^{Q-1}U(\theta+kq)-\alpha Q\right|\le W.
+\tag{107.4}
+$$
+
+This also covers singleton changes at endpoints. Continued fractions and their floors are exact in $K$, and their denominators are unbounded. Choose $Q$ with $W/Q\le\varepsilon$. Splitting a length $N$ into full $Q$-blocks and one remainder gives
+
+$$
+\left|\sum_{k=0}^{N-1}U(\theta+kq)-\alpha N\right|
+\le\varepsilon N+Q.
+\tag{107.5}
+$$
+
+Divide by $d\ge1$ and combine with (106.8). Thus $B_\varepsilon=Q+3H+5$ suffices in (107.2), uniformly in phase and countdown state. Successive visits have spacings $m$ or $m+1$, apart from a bounded initial wait. Their limiting frequency $a_0$ therefore lies in the interval in (107.1), and is positive.
+
+For the greedy trajectory exactly $i$ visits occur in $[0,b_i)$. Hence
+
+$$
+\frac{b_i}{i}\longrightarrow\frac1{a_0},\qquad
+b_i\le\frac{i+B_\varepsilon}{a_0-\varepsilon},
+\tag{107.6}
+$$
+
+uniformly in its seed. For an arbitrary uncut word with $a,b$ loops and $s$ switches, Lemma 106.1 applies to at most $s/2+1$ rounds, allowing at most $M$ initial $B$ loops. Also $pa-qb=y_{\rm end}-y_{\rm start}\le L$. With $h=1+q/p$ this gives
+
+$$
+\begin{gathered}
+b\le\frac{s}{2(a_0-\varepsilon)}+
+\frac{1+B_\varepsilon}{a_0-\varepsilon}+M,\qquad
+a\le(q/p)b+L/p,\\
+|w|\le D_\varepsilon s/2+H_\varepsilon,\\
+D_\varepsilon=2+\frac{h}{a_0-\varepsilon},\qquad
+H_\varepsilon=h\left(\frac{1+B_\varepsilon}{a_0-\varepsilon}+M\right)+L/p.
+\end{gathered}
+\tag{107.7}
+$$
+
+The switch counts differ by at most one, so their loss is at least $Cs/2-|c_A-c_B|/2$. Uncut words lose only on switches. Thus (107.3) holds with
+
+$$
+K_\varepsilon=\rho_\varepsilon H_\varepsilon+|c_A-c_B|/2.
+\tag{107.8}
+$$
+
+These constants cover switch-only words, empty loop runs, both initial vertices, and both partial end runs. As $\varepsilon\downarrow0$, $\rho_\varepsilon\uparrow\rho_U$, so no uncut infinite word has smaller limiting loss.
+
+For the actual greedy word, bounded displacement gives $a_i=(q/p)b_i+O(1)$. Its first $i$ rounds have duration $2i+h b_i+O(1)$ and loss $iC$. Equation (107.6) gives rate $\rho_U$. Each round has at most $\lfloor L/p\rfloor+M+2$ edges; unfinished rounds have bounded duration and loss, so the same limit holds at every horizon. Start at the actual phase $L/2$ at $A$, or precede the construction by the actual switch to $A$ from $B$. Equation (100.1) gives literal payoff rate $-\rho_U$ with both Bob endpoints free. $\square$
+
+**Theorem 107.2 (Field membership and closed comparison at every two-component width).** For the physical two-component family of §100, at every width $L>0$ in $K$ the horizon value exists, belongs to $K$, and the predicate $V_R\ge z$ is decidable for every $z\in K$, including equality. In (106.1), exact field-coordinate output and an eventually periodic optimizer are computable conditional on $V_R>-\rho_U$. That output search is not asserted to terminate when $V_R=-\rho_U$.
+
+Proof. First consider (106.1). If no simple reset cycle has rate below $\rho_U$, fix any $\varepsilon$ from Theorem 107.1. Every simple reset cycle has rate at least $\rho_\varepsilon$. The cycle-deletion proof of Lemma 100.1, using its first-reset-arrow estimate and (107.3), gives $D(w)\ge\rho_\varepsilon|w|-O(1)$ for every word. The remaining reset walk has at most one arrow, and its prefix and uncut tail obey the same uniform estimates. Greedy attainment followed by $\varepsilon\downarrow0$ proves existence of the value and $V_R=-\rho_U$.
+
+If some simple reset cycle has rate $\mu<\rho_U$, choose exact $0<\varepsilon<a_0$ with $\mu<\rho_\varepsilon$, by successively decreasing $\varepsilon$. Apply Lemma 100.1 with $\rho=\rho_\varepsilon$, $K_0=K_\varepsilon$. It gives existence of the value, its exact field coordinates, and a periodic optimizer after a finite access prefix. Thus these alternatives prove $V_R\in K$ without assuming an algorithm can first distinguish them.
+
+For a threshold $z\le-\rho_U$, answer yes using the greedy word, including equality. Otherwise put $t=-z<\rho_U$, and compute $0<\varepsilon<a_0$ with $\rho_\varepsilon>t$. Enumerate all positive-length legal closed physical words from $u=(A,L)$ and $v=(B,0)$ up to
+
+$$
+N_z=\left\lfloor
+\frac{2(K_\varepsilon+\rho_\varepsilon)}{\rho_\varepsilon-t}
+\right\rfloor.
+\tag{107.9}
+$$
+
+If $N_z<1$, the enumeration is empty. Answer yes precisely when a word in it has loss rate at most $t$, using a weak exact inequality in $K$. A passing word is directly repeatable from a reachable reset seed and proves the answer.
+
+Conversely suppose $V_R\ge z$. If every simple reset cycle had rate at least $\rho_\varepsilon$, cycle deletion would force $V_R\le-\rho_\varepsilon<z$, a contradiction. A strict witness below $\rho_\varepsilon$ therefore exists, so Lemma 100.1 supplies a global minimum loss rate $\lambda=-V_R\le t$. Decompose an attaining closed reset word into simple reset cycles. Since none can improve the global minimum, one has rate exactly $\lambda$. It has at most two first-reset arrows, each of loss at least $\rho_\varepsilon\ell-(K_\varepsilon+\rho_\varepsilon)$. Its rate at most $t$ forces its duration to be at most (107.9). The enumeration finds it even when $\lambda=t$. This proves comparison at exact ties without a strict threshold-gap assumption.
+
+For conditional coordinate output, enumerate $\varepsilon\downarrow0$ and legal closed reset words in a dovetailed search, until a word has rate below $\rho_\varepsilon$, then invoke Lemma 100.1. If $V_R>-\rho_U$, such a simple cycle exists by the first alternative above, so the search terminates. Under a supplied equality promise the coordinates are those of $-\rho_U$; the search itself supplies no finite equality-branch termination certificate. Deciding a single closed comparison at any given field threshold is not here identified with a terminating procedure that always outputs the unknown rational coefficients of $V_R$.
+
+To cover all widths, rational $p/q$ and irrational widths $L<p+q$ use Theorem 99.1. For the other irrational widths write $M=\lfloor L/q\rfloor$, $r=L-Mq$. If $r\ge p$, apply Theorem 101.1. If $r=0$, $M\ge2$, apply Theorem 103.1. When $M=0$, or $M=1$ and $r<p$, the width is below $p+q$ and §99 applies. The only remaining case is (106.1). The critical equality $L=p+q$ has $M=1$, $r=p$ and belongs to Theorem 101.1. This proves the all-width assertion. $\square$
+
+## 追加锚（本行以下为增补区）

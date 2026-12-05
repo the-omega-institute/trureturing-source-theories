@@ -1,0 +1,78 @@
+**Theorem 107.1 (Effective frequency and exact uncut rate).** With $H,d,U,\alpha$ as above, put $a_0=\alpha/d$. Then
+
+$$
+a_0\in K,\qquad \frac1{m+1}\le a_0\le\frac1m,
+\qquad
+\rho_U=\frac{C}{2+(1+q/p)/a_0}\in K.
+\tag{107.1}
+$$
+
+For each exact $\varepsilon\in K$ with $0<\varepsilon<a_0$, one can compute $B_\varepsilon$ such that every countdown satisfies
+
+$$
+|T_N-a_0N|\le\varepsilon N+B_\varepsilon.
+\tag{107.2}
+$$
+
+One can also compute $K_\varepsilon\ge0$ such that every uncut physical segment, from every initial physical profile, satisfies
+
+$$
+D(w)\ge\rho_\varepsilon|w|-K_\varepsilon,
+\qquad
+\rho_\varepsilon=
+\frac{C}{2+(1+q/p)/(a_0-\varepsilon)}.
+\tag{107.3}
+$$
+
+The infimal uncut asymptotic loss is exactly $\rho_U$, attained at every horizon in the limit by the physical greedy word.
+
+Proof. Here is an explicit effective rotation estimate, including point values. Represent $U$ on the circle as the sum of $J$ disjoint half-open intervals on which its open-cell value is one, plus corrections supported on $e$ partition points. Each correction has absolute size at most one. Both $J,e$ are computed from its finite exact partition. Set $W=8J+e$. For a convergent $A/Q$ to the irrational $\eta=(q/p)\bmod1$, the $Q$ orbit points of any starting phase are at circle distance less than $1/Q$ from the corresponding points with step $A/Q$, because $|\eta-A/Q|<1/Q^2$. The latter are a translated $Q$-point grid. Its count in any half-open interval differs from $Q$ times that interval's normalized length by at most two. Perturbation by less than $1/Q$ changes membership only at grid points within $1/Q$ of either endpoint; there are at most three per endpoint. The interval discrepancy is therefore at most eight. Each exact partition point occurs at most once in a $Q$-block of the irrational orbit, adding at most $e$. Consequently every such block satisfies
+
+$$
+\left|\sum_{k=0}^{Q-1}U(\theta+kq)-\alpha Q\right|\le W.
+\tag{107.4}
+$$
+
+This also covers singleton changes at endpoints. Continued fractions and their floors are exact in $K$, and their denominators are unbounded. Choose $Q$ with $W/Q\le\varepsilon$. Splitting a length $N$ into full $Q$-blocks and one remainder gives
+
+$$
+\left|\sum_{k=0}^{N-1}U(\theta+kq)-\alpha N\right|
+\le\varepsilon N+Q.
+\tag{107.5}
+$$
+
+Divide by $d\ge1$ and combine with (106.8). Thus $B_\varepsilon=Q+3H+5$ suffices in (107.2), uniformly in phase and countdown state. Successive visits have spacings $m$ or $m+1$, apart from a bounded initial wait. Their limiting frequency $a_0$ therefore lies in the interval in (107.1), and is positive.
+
+For the greedy trajectory exactly $i$ visits occur in $[0,b_i)$. Hence
+
+$$
+\frac{b_i}{i}\longrightarrow\frac1{a_0},\qquad
+b_i\le\frac{i+B_\varepsilon}{a_0-\varepsilon},
+\tag{107.6}
+$$
+
+uniformly in its seed. For an arbitrary uncut word with $a,b$ loops and $s$ switches, Lemma 106.1 applies to at most $s/2+1$ rounds, allowing at most $M$ initial $B$ loops. Also $pa-qb=y_{\rm end}-y_{\rm start}\le L$. With $h=1+q/p$ this gives
+
+$$
+\begin{gathered}
+b\le\frac{s}{2(a_0-\varepsilon)}+
+\frac{1+B_\varepsilon}{a_0-\varepsilon}+M,\qquad
+a\le(q/p)b+L/p,\\
+|w|\le D_\varepsilon s/2+H_\varepsilon,\\
+D_\varepsilon=2+\frac{h}{a_0-\varepsilon},\qquad
+H_\varepsilon=h\left(\frac{1+B_\varepsilon}{a_0-\varepsilon}+M\right)+L/p.
+\end{gathered}
+\tag{107.7}
+$$
+
+The switch counts differ by at most one, so their loss is at least $Cs/2-|c_A-c_B|/2$. Uncut words lose only on switches. Thus (107.3) holds with
+
+$$
+K_\varepsilon=\rho_\varepsilon H_\varepsilon+|c_A-c_B|/2.
+\tag{107.8}
+$$
+
+These constants cover switch-only words, empty loop runs, both initial vertices, and both partial end runs. As $\varepsilon\downarrow0$, $\rho_\varepsilon\uparrow\rho_U$, so no uncut infinite word has smaller limiting loss.
+
+For the actual greedy word, bounded displacement gives $a_i=(q/p)b_i+O(1)$. Its first $i$ rounds have duration $2i+h b_i+O(1)$ and loss $iC$. Equation (107.6) gives rate $\rho_U$. Each round has at most $\lfloor L/p\rfloor+M+2$ edges; unfinished rounds have bounded duration and loss, so the same limit holds at every horizon. Start at the actual phase $L/2$ at $A$, or precede the construction by the actual switch to $A$ from $B$. Equation (100.1) gives literal payoff rate $-\rho_U$ with both Bob endpoints free. $\square$
+
