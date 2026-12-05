@@ -1,0 +1,20 @@
+**定理 82.1 (Exact one-sided deviation constants).** Fix real $\beta,b$ with $b\ne\beta$, put $a=P'(b)$, $q=b-\beta$ and $I_\beta(a)=qa-P(b)+P(\beta)>0$. For $t_n\to t\in\mathbb R$, the right tail when $q>0$ and the left tail when $q<0$ satisfy
+
+$$
+\pi_{n,\beta}\{\operatorname{sgn}(q)(W-na-t_n)\ge0\}
+\sim\frac{c(b)e^{-qt}}{c(\beta)|q|\sqrt{2\pi nJ(b)}}
+e^{-nI_\beta(a)}. \tag{82.1}
+$$
+
+Replacing $\ge$ by $>$ gives the same asymptotic.
+
+*Proof.* Strict convexity gives positivity of the displayed tangent gap. Define $c_{h,n}=Z_n(h)e^{-nP(h)}\to c(h)>0$. Exact tilting of the original word probabilities yields, for the indicated tail event $E_n$ and $Y_n=W-na$ under $\pi_{n,b}$,
+
+$$
+\pi_{n,\beta}(E_n)=\frac{c_{b,n}}{c_{\beta,n}}
+e^{-nI_\beta(a)-qt_n}
+\mathbb E_b[e^{-q(Y_n-t_n)}\mathbf1_{E_n}]. \tag{82.2}
+$$
+
+Apply the appropriate half-line limit of Theorem 81.2 with $|q|$. Its singleton conclusion proves the strict-tail assertion. The equality before taking limits retains the free endpoints and actual offline score. $\square$
+

@@ -1,0 +1,4 @@
+## 81. Nonlattice Fourier separation and the centered local limit
+
+This append starts from `ff6785a46b` after §80 and concerns only the eight-loop graph of Definition 66.1. Alice words are literal words in $\mathcal A=\{I,X^+,X^-,Y^+,Y^-,p_0,p_1,p_2\}$; Bob minimizes over entire paths with both endpoints free, so $A(\varepsilon)=0$ and $W(w)=\min_j A_j(w)$. Retain $Z_n,B_b,R_b,r(b),P(b)=-\log r(b)$ and $c(b)=B_b(r(b))/(r(b)\partial_zR_b(r(b)))$ from §§71–73, and put $J(b)=P''(b)>0$. Thus $\pi_{n,b}(w)=e^{bW(w)}/Z_n(b)$, with every original Alice word counted once. All real temperatures below are finite. No previous statement is revised.
+

@@ -1,0 +1,50 @@
+**定理 83.1 (Fixed-temperature optimal risk with its full constant).** Fix $\beta_0<\beta_1$, set $d=\beta_1-\beta_0$ and $a=[P(\beta_1)-P(\beta_0)]/d$. There is a unique $b_*\in(\beta_0,\beta_1)$ with $P'(b_*)=a$. Write
+
+$$
+s=\frac{b_*-\beta_0}{d},\quad u=b_*-\beta_0,\quad v=\beta_1-b_*,\quad
+C=(1-s)P(\beta_0)+sP(\beta_1)-P(b_*)>0.
+$$
+
+Let $\operatorname{Risk}_n(p)$ be the minimum Bayes error for the literal word laws $\pi_{n,\beta_0},\pi_{n,\beta_1}$ with prior $p$ on $\beta_0$. Put
+
+$$
+D=\frac{c(b_*)}{c(\beta_0)^{1-s}c(\beta_1)^s\sqrt{2\pi J(b_*)}}
+\left(\frac1u+\frac1v\right).
+$$
+
+Then, with the endpoint factor interpreted as zero,
+
+$$
+\sup_{0\le p\le1}
+\left|\sqrt n\,e^{nC}\operatorname{Risk}_n(p)
+-D p^{1-s}(1-p)^s\right|\longrightarrow0. \tag{83.1}
+$$
+
+*Proof.* Strict convexity puts the secant slope strictly between the endpoint derivatives and proves existence and uniqueness of $b_*$. For $0<p<1$ the exact likelihood rule chooses $\beta_1$ above
+
+$$
+T_n=\frac{\log Z_n(\beta_1)-\log Z_n(\beta_0)+\log(p/(1-p))}{d}.
+\tag{83.2}
+$$
+
+Ties can be assigned either way because their two prior-weighted word probabilities coincide. The likelihood ratio depends exactly on $W$, so the threshold is optimal among all decisions on original Alice words. For fixed $p$, $t_n=T_n-na$ tends to $[\log(c(\beta_1)/c(\beta_0))+\log(p/(1-p))]/d$. The two rates in Theorem 82.1 coincide at $C$. Its right-tail constant weighted by $p$ and its left-tail constant weighted by $1-p$ sum to $D p^{1-s}(1-p)^s$.
+
+For completeness, the endpoint control is finite-volume and uniform. Let $Y_n=W-na$ under $\pi_{n,b_*}$ and let $H_n^+(t),H_n^-(t)$ denote the right and left expectations in (81.3), with exponents $u,v$ respectively and a complementary tie convention. Exact tilting and (83.2) give
+
+$$
+\begin{aligned}
+e^{nC}\operatorname{Risk}_n(p)
+&=\frac{c_{b_*,n}}{c_{\beta_0,n}^{1-s}c_{\beta_1,n}^s}
+p^{1-s}(1-p)^s[H_n^+(t_n)+H_n^-(t_n)],\\
+t_n&=\frac{\log(c_{\beta_1,n}/c_{\beta_0,n})+\log(p/(1-p))}{d}.
+\end{aligned} \tag{83.3}
+$$
+
+Indeed $u/d=s$ and $v/d=1-s$, so both weighted tails have exactly the common prior and normalization factor displayed. The real pole estimates bound that normalization above and away from zero for all $n\ge1$. The global-shift bounds of Theorem 81.2 imply
+
+$$
+\sqrt n\,e^{nC}\operatorname{Risk}_n(p)\le C_0p^{1-s}(1-p)^s \tag{83.4}
+$$
+
+for every interior prior, with a constant independent of $p,n$. On each compact interior prior interval, any sequence of priors has a convergent subsequence; along it $t_n$ has the corresponding finite limit and (81.3), (83.3) give (83.1). This sequential argument proves local uniformity. Near the two endpoints (83.4) and the same vanishing prior factor in the limit make the error uniformly small. At $p=0,1$ the optimal risk is exactly zero. This proves uniformity on the entire closed interval, including priors depending arbitrarily on $n$. $\square$
+
