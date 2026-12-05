@@ -1,0 +1,470 @@
+A quantitative transverse strip for the original signed Wu cubic problem
+5 December 2026. Exact analytic result and replay; no Lean or publication.
+
+RESULT
+
+Use the original warm-first physical jumps Jw=e tensor I, Jc=Z tensor e,
+root odds (2,16), and the actual ordinary cold marginal sigma=Tr_w rho.
+Let s=lambda_min(sigma), q=sigma_00, L=lambda_3+lambda_4 for decreasing
+joint eigenvalues, and z=s-L. No marginal is replaced by a spectral block.
+
+Within the remaining faithful root box of Theory sections 136--140,
+EVERY complex physical density satisfying
+
+  1/5000 <= s <= 3/2000,   q >= 1/100,   0 <= z <= 1/1000000          (A)
+
+has the original normalized deficit
+
+  Delta > 69/20000000 > 1/300000.                                  (B)
+
+In the narrower marginal interval there is a thicker strip:
+
+  1/4200 <= s <= 1/4000,   q >= 1/100,   0 <= z <= 1/400000
+       implies Delta > 19/8000000 > 1/500000.                        (C)
+
+These are uniform over all complex eigenframes, all actual warm
+occupations and all physical cold phases. In particular they include
+strictly positive z, rather than only the already decided z=0 face.
+The proof only needs lambda_4>1/7000000 from that root box; thus the
+statements also hold for any faithful density with this spectral floor
+and the displayed actual marginal and surplus constraints.
+
+A separate exact obstruction below shows that replacing the marginal
+baseline in this proof by Delta(Pi_sigma rho) is invalid: there are states
+IN (A) with Delta(rho)<Delta(Pi_sigma rho)-C z for any prescribed finite
+C, sufficiently near the face. Their full Delta is positive by (B).
+Thus this is a strict obstruction to a proposed quadratic pinching
+comparison, not a counterexample to Wu. A checked original-(2,16) signed
+thermal quadratic and an explicit mixed derivative bound are also given.
+
+1. Source and scope
+
+All shared Theory reads use SHA
+  99886e73f04d3a8632ef2b42f9ba67cc85b964a0
+in /Users/macstudio/omega/trureturing-source-theories, via read-only
+GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 git show. Retained snapshots are
+pinned-continuation.txt, pinned-occupation.txt, pinned-rank-two.txt and
+pinned-all-real.txt. Their exact blob content hashes are in replay-output.txt.
+The specific inputs are:
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III,
+    (101.1)--(101.2), sections 120,136--141;
+  WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER, sections 45--47;
+  WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES, sections 23,35,38--39;
+  WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING, sections 15--17.
+The assigned local rank-four-marginal-localization.txt, rank-four-cold-orbit.txt,
+controlled-phase-minimum.txt and cold-ky-fan-entropy.txt were read. The first
+three are hashed by the replay; their new assertions are not silently treated
+as independent audits. The root and marginal localization used here is also
+explicitly present in the pinned published sections 136--140.
+
+The Wu source is arXiv:2610.33686v1, (3.54)--(3.55), Theorem 3.1 and the
+quantifiers of Remark 3.15. The existing local v1 HTML has checked SHA256
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892;
+the supplied literal equation extraction was read. This note does not
+replace the coefficient by one from a later revision.
+
+Set e=|0><1|, Z=diag(1,-1), dt=diag(1,t^3)/(1+t^3), D=d2 tensor d16,
+
+  alpha=255/(1456 log 2), theta=71/156, gamma=9/16388,
+  fw=alpha log 8=765/1456, fc=alpha log 4096=765/364.
+
+With ordinary traces and natural logs, the exact positive energy is
+
+  Et(S;J)=9/[4(1+t^3)] {Tr S(t^3 JJ*+J*J)
+             -t^2 Tr(S^(2/3) J S^(1/3) J*)
+             -t Tr(S^(1/3) J S^(2/3) J*)},
+  Delta(rho)=E2(rho;Jw)+E16(rho;Jc)-alpha Drel(rho||D).              (1)
+
+The original homogeneous deficit is T Delta after the positive Gibbs
+sandwich, with T>0; every density has a corresponding positive observable.
+At rho=D all terms and Delta are exactly zero. We retain this equality,
+and make no positive constant claim at Gibbs.
+
+The root box is 49/25<r<51/25, 7/100<c<1/5, 4/25<d/c<41/50 for roots
+(r,1,c,d). In it the inherited necessary-candidate estimates give
+lambda_2>21/200, L<3/2000 and lambda_4>1/7000000. The last bound also
+follows directly from the strict root endpoints as in pinned section 140.
+The applied results below are conditional on this spectral floor, not on
+assuming the candidate actually has Delta<=0.
+
+2. Same-state gap and coherence estimates
+
+Let Pc be the least eigenline projection of the ACTUAL sigma and
+P=I tensor Pc. Then Tr rho P=s and Tr P=2. In a joint eigenbasis of rho
+write p_i=P_ii. For t in [lambda_3,lambda_2], the exact threshold identity is
+
+  z=sum_{i<=2}(lambda_i-t)p_i
+       +sum_{i>=3}(t-lambda_i)(1-p_i).                              (2)
+
+It uses only Tr P=2. Let Q be the bottom-two joint spectral projection,
+g=lambda_2-lambda_3, ell=Tr(Qperp P)=Tr(Q(I-P)). Then
+
+  g ell <= z,       ||P-Q||_HS^2=2 ell <= 2z/g.                     (3)
+
+In our box g>207/2000, hence ||P-Q||_HS^2<(4000/207)z when z>0.
+No internal low gap, nor lambda_4-lambda_3 difference, is divided out.
+
+For a scalar function f on the spectrum, elementary commutator algebra gives
+
+  ||P f(rho)(I-P)||_HS^2
+    =sum_{i<j}(f(lambda_i)-f(lambda_j))^2 |P_ij|^2.                  (4)
+
+Indeed twice either side is ||[P,f(rho)]||_HS^2. Since P is a projection,
+sum_{j!=i}|P_ij|^2=p_i(1-p_i). The triangle inequality about t, followed
+by p_i(1-p_i)<=p_i on the high indices and <=1-p_i on the low indices,
+therefore proves
+
+  ||P sqrt(rho)(I-P)||_HS^2 <= z,
+  ||P rho(I-P)||_HS^2 <= (lambda_1-lambda_4) z.                     (5)
+
+For the first line use (sqrt(a)-sqrt(b))^2<=|a-b|; for the second use
+(a-b)^2<=(lambda_1-lambda_4)|a-b|. This directly controls the physical
+cold off-block in its actual marginal eigenbasis. At z=0, (3) implies
+P=Q and rho is exactly cold-block diagonal in this basis.
+
+3. The exact binary entropy bound, with the factor that matters
+
+Let Pi=rho -> P rho P+(I-P)rho(I-P), K=S(Pi rho)-S(rho), and
+kappa=lambda_1/lambda_4. For faithful rho,
+
+  K <= log(kappa) z.                                               (6)
+
+Here is the proof including the important factor. Put U=2P-I,
+A=Pi rho and H=rho-A. The even resolvent expansion of
+F(t)=Tr(A+tH)log(A+tH)-Tr A log A, or its block Schur determinant,
+gives F(1)<=F'(1)/2 by -log(1-y)<=y/(1-y). Also
+Drel(rho||U rho U)=2 Tr H log rho=2F'(1). Thus
+
+  K <= (1/4) Drel(rho||U rho U)
+    =sum_{i<j}(lambda_i-lambda_j)(log lambda_i-log lambda_j)|P_ij|^2.
+
+For completeness the even expansion is
+F(t)=integral_0^infinity -log det(I-t^2 M_x) dx, where in the two
+P-blocks, M_x=(A0+x)^(-1/2) C (A1+x)^(-1) C* (A0+x)^(-1/2).
+Faithfulness ensures its eigenvalues lie in [0,1) at t=1 and justifies
+the derivative and integral. This is precisely the binary-pinch estimate
+of pinned section 47; it is stronger than a generic joint-convexity factor.
+Bound each logarithmic difference by log kappa, then use (2) and
+sum_j!=i |P_ij|^2=p_i(1-p_i), exactly as in (5). This proves (6).
+
+The assigned cold-ky-fan-entropy.txt used the weaker generic factor two in
+its faithful linear bound. The gain here comes from the exact binary
+factor 1/4 already proved in published section 47, combined with (2).
+Neither that factor nor the underlying binary-pinch theorem is claimed
+as a new result.
+
+4. A signed lower bound that really applies to the same state
+
+The physical signed marginal decomposition in pinned sections 45--46 is
+
+  Delta=delta16(sigma)+Gc+theta Ew
+        +(1-theta)(J_sigma+R_sigma)-alpha K,                        (7)
+
+where Ew=E2(rho;Jw), delta16(sigma)=E16(sigma;e)-alpha Drel(sigma||d16),
+Gc=E16(rho;Z tensor e)-E16(sigma;e),
+J_sigma=Ew-E2(Pi rho;Jw), and R_sigma is the mass-weighted warm conditional
+deficit at its own coefficient alpha(2). Every displayed remainder is
+nonnegative. Warm occupation pinching preserves the LITERAL signed cold
+energy; its two blocks have jumps e and -e. The sign cancels inside each
+block energy, and convexity/homogeneity then prove Gc>=0. Cold eigenbasis
+pinching preserves the warm jump, proving J_sigma>=0, and Wu's qubit
+inequality gives R_sigma>=0. This is not unsigned tensorization.
+
+Combining (6)--(7) gives the useful statewise bound
+
+  Delta >= delta16(sigma)+Gc+theta Ew
+             +(1-theta)(J_sigma+R_sigma)-alpha log(kappa) z.        (8)
+
+Because kappa<7000000<2^23, alpha log kappa<5865/1456<81/20. Hence
+
+  Delta >= delta16(sigma)+theta Ew -(81/20)z,                      (9)
+
+with a strict improvement over the right side when z>0. All quantities
+in (7)--(9) are for the same physical rho; q is never changed to s.
+At Gibbs, z=Ew=delta16=0, so the bound calibrates to the exact zero.
+At z=0 it recovers the known decided face. It does not assert
+Delta>=Delta(Pi rho)-(81/20)z; section 7 disproves that replacement.
+
+5. Exact marginal floors and the two positive-width strips
+
+Write x=s^(1/3), y=(1-s)^(1/3), and xi=(q-s)/(1-2s). This xi is the
+physical empty weight of the HIGH eigenline of the same sigma. For s<1/2,
+0<=xi<=1, q=s+(1-2s)xi. The actual two mixed traces of the one-qubit
+energy are
+
+  M1=(x^2+(y^2-x^2)xi)(y-(y-x)xi),
+  M2=(x+(y-x)xi)(y^2-(y^2-x^2)xi).
+
+Expanding the original energy and the actual Gibbs occupation field yields
+
+  delta16(sigma)=delta_diag(s)+A(s)xi+B(s)xi^2,                     (10)
+  A(s)=(4095 gamma-fc)(1-2s)-272 gamma
+                    +512 gamma x^2 y+32 gamma x y^2,
+  B(s)=272 gamma (y-x)(y^2-x^2),
+  delta_diag(s)=delta16(diag(s,1-s))>=0.
+
+The last inequality is the original one-qubit inequality; no scalar
+entropy term was simply dropped from an unnormalized formula. Formula
+(10) holds for complex marginal coherences, since their phase does not
+enter the two diagonal entries of either power.
+
+For the broad strip, A is increasing on [1/5000,3/2000]. Indeed
+
+  (x^2 y)'=(2-3s)/(3xy^2),   (x y^2)'=(1-3s)/(3x^2 y),
+
+and on this interval x<1/4, y<=1, 2-3s>7/4, 1-3s>0. Consequently
+
+  A'(s)>512 gamma (7/3)-2(4095 gamma-fc)
+        =134808/372827>0.
+
+At s=1/5000 use x>5848/100000 and y>9999/10000; the cubes verify
+these inequalities. Direct rational substitution in A gives A>-1/5000.
+Throughout the broad interval x<115/1000, y>9994/10000. Substituting
+these bounds in B gives B>13/100. For q>=1/100,
+
+  xi>17/2000.
+
+The polynomial (13/100)v^2-v/5000 is increasing for v>=17/2000, and
+its value at that endpoint is
+
+  3077/400000000 > 3/400000.
+
+Thus delta16(sigma)>3/400000. Apply (9) with z<=1/1000000 to obtain
+(B), since 3/400000-81/20000000=69/20000000.
+
+For the narrow strip [1/4200,1/4000], use
+x>6197/100000, x<63/1000 and y>9999/10000. Since
+4095 gamma-fc=54900/372827>0, independent endpoint substitution gives
+
+  A>=-68498078447853/2330168750000000000 > -1/30000,
+  B>8396946659421/60250000000000 >139/1000.
+
+Here xi>39/4000. The corresponding increasing quadratic at that point
+is 206219/16000000000>1/80000. Thus delta16(sigma)>1/80000 and (9)
+with z<=1/400000 proves (C), with margin 19/8000000.
+All endpoint comparisons above are exact Fraction arithmetic in replay.py.
+
+6. Checked signed thermal quadratic and a mixed derivative estimate
+
+This section is a calibration and a boundary on one attempted continuation;
+the positive-strip theorem above does not depend on a conjectural Hessian.
+
+Let N=diag(1,4096,8,32768), T0=36873, D=N/T0. Every Hermitian cold
+off-block direction with zero warm partial trace has the form
+
+  H(a,b,c)=[0,a,0,b; conj(a),0,c,0;
+             0,conj(c),0,-a; conj(b),0,-conj(a),0].
+
+For arbitrary complex a,b,c the ACTUAL signed deficit has expansion
+
+  Delta((N+epsilon H)/T0)
+     =epsilon^2[ |a|^2/31931536
+              +6031 |b|^2/4216410899792
+              +27249 |c|^2/1780168394368 ]+O(epsilon^3).           (11)
+
+In particular the real Hessian at D is at least ||V||_HS^2 on this
+six-real-dimensional density subspace. To check the conversion, its
+three ratios to ||V||_HS^2 are respectively
+  5641569/264992, 2001429567/1029145936, 9042771393/434505344,
+all strictly greater than one.
+
+Here is a finite exact derivation rather than a finite-difference test.
+For roots m=(1,16,2,32) and n_i=m_i^3, the order-zero and order-one
+coefficients of (N+epsilon H)^(k/3) are diag(m_i^k) and
+f_k[n_i,n_j]H_ij. Its order-two coefficient is
+sum_l f_k[n_i,n_l,n_j]H_il H_lj, k=1,2. Use f_k(n_i)=m_i^k,
+f'_k(n_i)=(k/3)m_i^(k-3) and the continuous divided differences
+at repeated arguments. Substitute these three coefficients in both
+literal mixed traces of (1). The entropy order-two coefficient is
+
+  (1/T0)sum_{i<j}|H_ij|^2 log(n_i/n_j)/(n_i-n_j).
+
+All n_i are powers of two, so multiplication by alpha makes every
+coefficient rational. The finite substitution gives (11), checked
+including all real/imaginary cross terms in replay.py. Independent local
+number phases also explain why the three different flip charges cannot
+have cross terms. The sign in Jc[2,3]=-1 is used throughout.
+
+A conservative mixed derivative bound can be proved without reusing a
+tracial-mode estimate. For a density R with lambda_min(R)>=2^-23 and
+Hermitian trace-zero directions A,B,C,
+
+  |D^3 Delta(R)[A,B,C]| <= 2^96 ||A||op ||B||op ||C||op.            (12)
+
+To see this, extend (1) holomorphically using principal powers and log,
+with no adjoint of the variable matrix. For unit directions take three
+complex variables of radius 2^-28. The real part of the matrix remains
+above 2^-24 I and its norm below 2. The accretive power integrals give
+||S^(1/3)||,||S^(2/3)||<3: use ||S(S+u)^-1||<=2 below u=1 and <=2/u
+above it. The log integral gives ||log S||<64, while ||log D||<16.
+Each energy coefficient gamma_t t^j is <=9/4; dimension-four trace bounds
+then give |Delta(S)|<2^12. The three-variable Cauchy estimate is exactly
+2^12 (2^28)^3=2^96. Scaling the directions proves (12).
+
+For example (11)--(12) keep the transverse Hessian >=(3/4)||V||_HS^2
+when ||R-D||op<=2^-98. This is merely a small explicit Gibbs continuation;
+the much more developed local and fixed-marginal Theory results already
+cover such a neighborhood. Neither (11) nor (12) licenses a zero first
+derivative at an arbitrary cold-eigenbasis pinch. That is the obstruction
+addressed next. Main trureturing's WuColdFullHessian.deficit(t,H) explicitly
+has odds (1/t,1), so its temperature-uniform/tracial-spectator constants
+were not transplanted to the different original odds (2,16) here.
+
+7. A strict obstruction to a quadratic comparison with the pinched deficit
+
+Let O=[323,-36;36,323]/325, Uc=I tensor O, and, in the cold eigenbasis,
+
+  N0=diag(8,4096,1,32768),
+  H0=[0,1,0,0;1,0,0,0;0,0,0,-1;0,0,-1,0],
+  rho(t)=Uc (N0+t H0) Uc*/36873,   |t|<=1.                        (13)
+
+The two warm blocks have determinants 8*4096-t^2 and 32768-t^2,
+so the state is strictly positive. Its ACTUAL cold marginal is fixed:
+
+  sigma=O diag(1/4097,4096/4097) O*,
+  s=1/4097,
+  q=1/4097+(4095/4097)(36/325)^2 in (1/100,1/50).
+
+Actual cold eigenbasis pinching sends every rho(t) to rho(0). The exact
+low joint eigenvalues before normalization are
+
+  a_t=(4104-sqrt(4088^2+4t^2))/2,
+  b_t=(32769-sqrt(32767^2+4t^2))/2.
+
+Consequently for 0<|t|<=1,
+
+  0<z(t)=(9-a_t-b_t)/36873
+       <= [585/78399897016] t^2 < 10^-6.                           (14)
+
+The elementary root enclosures in replay.py put the entire family |t|<=1
+inside the strict remaining root box and give lambda_4>1/7000000.
+Thus (B) applies to the entire family.
+
+Nevertheless the exact first derivative of the ORIGINAL signed deficit is
+
+  d/dt Delta(rho(t)) at 0
+        =-1438894706688/49999467202734765625 < -2^-26.              (15)
+
+For verification, replace e by O*eO in the cold jump, retain Jw=e tensor I,
+and use first divided differences of the roots (2,16,1,32). The linear
+occupation fields vanish because both actual marginals are constant.
+The entropy derivative vanishes because H0 is off-diagonal relative to
+N0. The warm derivative is zero because cold reflection negates H0 and
+preserves Jw. The cold derivative is
+
+ -gamma/36873 {256 Tr(dY J X J*+Y J dX J*)
+                   +16 Tr(dX J Y J*+X J dY J*)},
+
+with X=diag(2,16,1,32), Y=X^2, dX_ij=f_1[n_i,n_j](H0)_ij and
+likewise dY. This finite rational substitution gives (15). In particular
+assuming that this derivative vanishes would lose an actual thermal
+orientation term.
+
+There is also an explicit strict witness, without an uncontrolled O term.
+On the complex disc |t|<=1/2, the same accretive integral argument bounds
+|Delta(rho(t))|<2^12; its real part stays above (2*36873)^-1 I.
+Cauchy's formula therefore bounds the Taylor remainder by 2^15 t^2 for
+real |t|<=1/4. At the exact rational t=2^-48,
+
+  Delta(rho(t))-Delta(rho(0)) < -2^-75,
+  0<z(t)<2^-122.                                                  (16)
+
+Equations (14)--(15) moreover show that for EVERY fixed finite C>=0,
+Delta(rho(t))<Delta(Pi_sigma rho(t))-C z(t) for all sufficiently small
+positive t. The linear negative term dominates every quadratic term.
+This rules out uniform quadratic control of the change FROM THE PINCHED
+DEFICIT by z, even inside the physical root box, with the actual marginal
+fixed. It does not challenge (8), whose baseline is delta16(sigma).
+Both sides of the physical original inequality remain positive by (B).
+
+A second, simpler calibration makes the loss of the positive remainders
+transparent. Isospectrally rotate the |00>,|11> lines of D by squared sine
+u, with imaginary off-diagonal rotation entries. Then, exactly,
+
+  z=(32767/36873)u,
+  Ew/z=Ec/z=9207/4228,
+  Delta/z=54279/31408>0,
+  K/z ->15 log2 as u ->0.
+
+Thus [theta Ew-alpha K]/z -> -89919/54964<0. In fact (6) is sharp to
+first order on this physical fixed-spectrum family, with actual marginal
+still diagonal. A better argument near Gibbs must retain Gc and/or the
+warm gain, rather than expect the truncated expression to be positive.
+The negative cold-remainder mechanism is already present in pinned
+section 44.4; the exact ratios here are a calibration, not a claim to
+have discovered that mechanism.
+
+8. A complex, warm-coherent fixture in both proved strips
+
+Let V fix |01>,|10> and on the |00>,|11> plane be
+
+  [3999999, i*4000; i*4000,3999999]/4000001.
+
+Use the same O as above, U=(I tensor O)V and rho=U D U*. This is faithful,
+has the exact Gibbs joint spectrum with roots (2,1,1/8,1/16), and has
+a nonzero block between the two warm occupation sectors. Its actual warm
+marginal remains diagonal; no claim of warm marginal coherence is made. Write h=4000/4000001. Then
+
+  s=1/4097+(32767/36873)h^2,
+  z=(32767/36873)h^2 in (0,10^-6),
+  q=s+(1-2s)(36/325)^2 in (1/100,1/50),
+  1/4200<s<1/4000.
+
+The actual cold marginal is O diag(s,1-s) O*, with its complex state
+coherences retained. The exact replay computes powers from the declared
+complex unitary, not by numerical diagonalization. In particular
+
+  Ew=126852000000/65552032776004097,
+  Delta=9343335149123209275584/414713067606456044553765625.
+
+Both (B) and (C) apply. Since the joint spectrum equals that of D,
+alpha Drel=fw(w-1/9)+fc(q-1/4097); the fixture's entire deficit is rational.
+This verifies nonemptiness with a physical complex state and two genuine
+simultaneous signed jumps. A real-frame restriction was not used.
+
+9. What has and has not been settled
+
+New explicit exclusions are (A)--(C), using actual cold occupations and
+marginals in the remaining faithful box. The interesting overlap with the
+unfinished complete occupation interval is q in [1/100,2724999/50000000),
+with the stated s and small positive surplus. Higher q already has
+inherited complete-fiber exclusions. The z=0 face, rank <=3, the root-box
+exterior, product/block special families, and a Gibbs neighborhood have
+other inherited proofs. The present strip overlaps those at their
+boundaries and some interior points; no exhaustive claim of separation
+from every earlier qualitative neighborhood is made.
+
+Still open here: general positive z outside these strips, q<1/100 in the
+remaining window, and marginal spectra outside the displayed intervals.
+The exact sphere reduction and controlled-phase minimum in the assigned
+notes can be combined with this certificate, but this note does not prove
+that their remaining minima are nonnegative. It does not settle the full
+isospectral Gibbs orbit, all spectra in the faithful box, the unrestricted
+two-mode Wu inequality, higher-mode original quantifiers, or Conjecture
+3.14. No relaxed weight matrix is called a physical counterexample.
+
+The new analytic combination and constants are worker-derived. Wu supplies
+the model, coefficient and qubit inequality; the pinned Theory authors
+supply the signed marginal decomposition, binary entropy estimate and
+root localization. Projection identities, Cauchy estimates and divided
+differences are standard tools. Exact replay checks are not an independent
+review, Lean/kernel acceptance or official solution acceptance.
+
+10. Artifacts and execution boundary
+
+Run: python3 replay.py. This uses Python Fraction and SymPy, exact rational
+complex matrices and no floating-point acceptance criterion. replay-output.txt
+records PASS, every displayed finite constant, the strict obstruction and
+the full fixture. The universal statements rest on the proofs above.
+
+Persistent deliverables: proof.txt, replay.py, replay-output.txt and four
+pinned source snapshots in this assigned research directory. No worktree,
+build, Lean job, GitHub write, spawned agent, download or external message
+was created. A snapshot redirection accidentally created an untracked
+pinned-continuation.txt in the Theory root once; it was immediately moved
+here, leaving no file there. This transient write is disclosed rather
+than described as compliance with the no-repository-write constraint.
+No tracked repository content was edited. The disposable exploratory
+obstruction-check.py was removed after integration into replay.py.
+Only the required runner result.json and completion.sentinel are published
+outside this research directory, to the explicitly assigned attempt path.

@@ -1,0 +1,13 @@
+## 160. The exact cubic cold polynomial at the named colder site
+
+For the rest of this append set $p=3$, $t_w=2$, $t_c=16$, so $\beta_w=\log8$, $\beta_c=\log4096$, and use the CAR sign $V=Z$ for the inherited residual problem. The scalar cold estimates themselves also hold for $V=I$. Put
+
+$$
+\gamma=\frac9{4\cdot4097},\quad \alpha=\frac{255}{1456\log2},\quad
+g=\frac{765}{364},\quad a=\frac1{4097},\quad
+q=\operatorname{Tr}\sigma|0\rangle\langle0|.
+\tag{160.1}
+$$
+
+Thus $q$ is the empty occupation of the physically colder site, while $s$ is its least eigenvalue. They are different data.
+

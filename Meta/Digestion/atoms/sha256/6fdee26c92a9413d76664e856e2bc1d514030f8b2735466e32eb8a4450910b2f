@@ -1,0 +1,44 @@
+**Lemma 161.1 (strict cold rectangle floor).** Throughout the closed rectangle
+
+$$
+0\le x\le3/25,\qquad 1/25\le q\le11/200,
+\tag{161.1}
+$$
+
+the polynomial (160.2) satisfies $\delta_c(\sigma)>1/5000$.
+
+Proof. The byte-preserved [exact author replay](../../wu-phase-complete-orbit-20261205/ky-fan/author/transverse-strip-replay.py) is a terminating rational certificate for this assertion. Here are its enclosures and coverage rule. For rational $y\in[1,2]$, put $b=(y-1)/(y+1)$; then
+
+$$
+2\sum_{k=0}^{23}\frac{b^{2k+1}}{2k+1}\le\log y
+\le2\sum_{k=0}^{23}\frac{b^{2k+1}}{2k+1}
++\frac{2b^{49}}{49(1-b^2)}.
+\tag{161.2}
+$$
+
+This is the positive atanh series with its geometric tail. Reduce a positive rational argument exactly by powers of two to $[1,2]$; for an argument below one negate the reciprocal bounds. Denote these rational brackets by $\ell_-,\ell_+$. In particular $\alpha_-=255/(1456\ell_+(2))\le\alpha\le255/(1456\ell_-(2))=\alpha_+$ and $H_-(s)=-\sum_{m=s,1-s;,m>0}m\ell_+(m)\le H_b(s)$.
+
+On a cell $[x_-,x_+]\times[q_-,q_+]$, let $n_\pm=1+x_\pm^3$, $s_\pm=x_\pm^3/n_\pm$, and
+
+$$
+\begin{gathered}
+\varepsilon_- =\max(0,1-16x_+,16x_--1),\quad
+\varepsilon_+=\max(|1-16x_-|,|1-16x_+|),\\
+e_- =\gamma\varepsilon_-^2(1+16x_-)/n_+,\quad
+e_+=\gamma\varepsilon_+^2(1+16x_+)/n_-,\\
+A_-=e_--\alpha_+\ell_+(4097/4096)-gs_++\alpha_-H_-(s_-),\\
+C_-=272\gamma(1-x_+)^2(1+x_-)/n_+,\\
+v_-=(q_--s_+)/(1-2s_+),\quad v_+=(q_+-s_-)/(1-2s_-),\quad
+B_-=2[g(s_--a)-e_+].
+\end{gathered}\tag{161.3}
+$$
+
+Here $s\mapsto H_b(s)$ increases below $1/2$, and $v$ increases with $q$ and decreases with $s$ for these $q<1/2$. The replay checks $v_->0$. Every replacement therefore gives the lower bound
+
+$$
+\delta_c(\sigma)\ge A_-+\min(B_-v_-,B_-v_+)+C_-v_-^2.
+\tag{161.4}
+$$
+
+Accept a cell only if this rational number is strictly greater than $1/5000$. Otherwise bisect at the midpoint in the coordinate with larger relative width, comparing $(x_+-x_-)/(3/25)$ and $(q_+-q_-)/(3/200)$, taking $x$ at a tie. Both closed children cover their parent. The fresh exact replay accepts all 719 leaves at maximum depth 15 and exits zero. Thus it checks the whole closed rectangle, including its boundary and $x=0$, using no floating-point acceptance test. The inequality (161.4), series remainder and finite exhaustive bisection prove the assertion. $\square$
+

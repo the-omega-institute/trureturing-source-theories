@@ -1,0 +1,126 @@
+{
+  "conclusion": {
+    "verdict": "propose",
+    "stage": "thinking",
+    "result_kind": "exact_analytic_proof_with_symbolic_and_rational_replay",
+    "original_goal": "Continue the external Wu v1 original cubic problem with physical complex states, genuine signed jumps, checked exact arguments, and preserve the full goal.",
+    "full_goal_preserved": true,
+    "full_goal_status": "Unrestricted signed physical Wu v1 remains open; the cold-classical class and exact s=L face are settled.",
+    "theorem": {
+      "parameters": "Every real 1 <= r <= R < infinity, including the continuous r=R=1 endpoint; cubic exponent 3.",
+      "states": "Every complex trace-one PSD rho=sum_a p_a tau_a tensor |q_a><q_a| in an arbitrary orthonormal eigenbasis of sigma=Tr_w rho; arbitrary ranks, spectra and independent complex warm eigenframes.",
+      "physical_jumps": {
+        "warm": "e tensor I",
+        "cold": "Z tensor e",
+        "e": "|0><1|",
+        "Z": "diag(1,-1)"
+      },
+      "coefficient": "alpha(R)=3(R^2-1)/(4(R^2+R+1)log R), alpha(1)=1/2",
+      "exact_identity": "Delta=delta_R(sigma)+Pi_Z+sum_a p_a delta_r(tau_a)+(alpha(r)-alpha(R))*sum_a p_a D_rel(tau_a||d_r).",
+      "signed_gap": "Pi_Z=gamma_R sum_ab |<q_a,e q_b>|^2 [R^2 p_a^(2/3)p_b^(1/3)(1-Tr tau_a^(2/3) Z tau_b^(1/3) Z)+R p_a^(1/3)p_b^(2/3)(1-Tr tau_a^(1/3) Z tau_b^(2/3) Z)].",
+      "equality": "Delta=0 iff rho=d_r tensor d_R; in original PSD observable coordinates equality iff X=c I, c>=0.",
+      "strictness": "Every non-Gibbs state in this class is strict, including every rank-deficient state.",
+      "ky_fan_face": "For decreasing joint eigenvalues, L=lambda_3+lambda_4 and s=lambda_min(Tr_w rho) satisfy s>=L. Equality forces [rho,I tensor Q_min]=0 even at spectral ties, hence the theorem applies.",
+      "quantitative_penalty": "Pi_Z >= (gamma_R/3) sum_ab c_ab ||sqrt(tau_a)-Z sqrt(tau_b) Z||_HS^2 >= (gamma_R/12) sum_ab c_ab ||tau_a-Z tau_b Z||_1^2; c_ab=|<q_a,e q_b>|^2*(R^2 p_a^(2/3)p_b^(1/3)+R p_a^(1/3)p_b^(2/3)).",
+      "conditional_penalty": "For r<R, Delta>=delta_R(sigma)+Pi_Z+(alpha(r)-alpha(R))/2*||rho-d_r tensor sigma||_1^2."
+    },
+    "signed_spectator_reuse": {
+      "cubic": "The identity and penalty hold for arbitrary finite warm dimension and cold jump U tensor e. For a genuine Gibbs-modular realization require U unitary and [U,d_w]=0; retain actual conditional warm deficits.",
+      "real_powers": "For every real p>1 the same algebra holds with exponents (p-1)/p,1/p and mixed coefficients t^(p-1),t. Nonnegativity follows if the applicable one-mode/conditional inequalities are supplied. Independent strict qubit proof in this delivery is cubic only."
+    },
+    "overlap": {
+      "theory_commit": "99886e73f04d3a8632ef2b42f9ba67cc85b964a0",
+      "main_commit": "1edf95b82dbaea3b3362162b1a1d381eb3a6c378",
+      "section_39": "Occupation conditional deficits and Holder gaps overlap; matched-block theorem has an explicit rearrangement condition.",
+      "section_45": "Already analytically implies nonnegativity and inferable Gibbs equality for all cold-classical states. Do not claim this positivity as first or previously logically unavailable.",
+      "section_101": "Uses the same actual marginal in a Birkhoff relaxation. This proof instead uses exact equality of the physical rank-two Ky Fan minimum.",
+      "section_141": "Exterior/root-box result leaves Gibbs spectrum inside its interior. This proof settles cold-classical frames there, including arbitrary independent warm frames at the Gibbs joint spectrum.",
+      "main_lean": "WuOneModeCubic.one_mode_bound and WuCubicConditionalTensorization.occupation_conditional_bound are substantive one-mode/equal-odds occupation-block overlap. Main sources do not literally state the rotated independent-temperature signed penalty or Ky Fan bridge.",
+      "novelty_scope": "Explicit rotated parity-sensitive remainder, quantitative mismatch penalty, and exact physical s=L bridge; no exhaustive novelty claim."
+    },
+    "remaining": {
+      "unresolved": "General states with cold off-diagonal blocks in their marginal eigenbasis. Pinching introduces an unpaid -alpha times coherence entropy; no such cost is discarded here.",
+      "negative_state_requirement": "Any non-Gibbs negative or additional zero state must have s>L and fail cold-classicality. At the benchmark the inherited possible full-rank sector therefore has 0<s-L<3/400, plus its other existing restrictions.",
+      "not_claimed": [
+        "Unrestricted two-mode positivity",
+        "A positive-width neighborhood of s=L",
+        "General Gibbs synchronization",
+        "Many-mode positivity",
+        "Fresh Lean/kernel acceptance"
+      ]
+    },
+    "exact_complex_example": {
+      "s": {
+        "exact": "1/4097",
+        "decimal": "0.000244081034903587991"
+      },
+      "L": {
+        "exact": "1/4097",
+        "decimal": "0.000244081034903587991"
+      },
+      "q": {
+        "exact": "96953/2458441",
+        "decimal": "0.0394367812772403324"
+      },
+      "warm_occupation": {
+        "exact": "11697681928/85752770625",
+        "decimal": "0.136411708248522845"
+      },
+      "cold_marginal_deficit": {
+        "exact": "1296000000/6043932150481",
+        "decimal": "0.000214429938611547649"
+      },
+      "warm_conditional_deficit": {
+        "exact": "53617203412405439/4609020859381250000",
+        "decimal": "0.0116331006190333059"
+      },
+      "signed_penalty": {
+        "exact": "6054489056286097293312/22228382823373687372765625",
+        "decimal": "0.000272376497399516360"
+      },
+      "total_deficit": {
+        "exact": "1400910855776815989943192799/115587590681543174338381250000",
+        "decimal": "0.0121199070550443699"
+      }
+    },
+    "validation": {
+      "command": "/opt/homebrew/bin/python3.12 proof/replay.py > proof/replay-output.json",
+      "exit_code": 0,
+      "status": "passed",
+      "symbolic_identity_checks": 9,
+      "coverage": "Exact rational symbolic qubit identities, refined Young and derivative formulas, exact complex physical example, both transported signed generators, actual tensor marginal, s=L, exact decomposition and strict rational positivity.",
+      "formal_acceptance": "Analytic and exact algebraic evidence only; no Lean execution or kernel acceptance."
+    },
+    "constraints": {
+      "repository_mutations": false,
+      "lean_executed": false,
+      "github_writes": false,
+      "agents_spawned": false,
+      "writes": "Only the authorized research directory and runner attempt paths."
+    },
+    "artifacts": [
+      {
+        "research_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-face-audit-20261205/proof/audit.txt",
+        "runner_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-ky-fan-face-review-01a1da1d-20261205/attempt-1/proof/audit.txt",
+        "sha256": "3a649fba871d34067baa006f0b1f3b12f9b62ae82f983fe0bfee7a89156be7ac"
+      },
+      {
+        "research_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-face-audit-20261205/proof/replay.py",
+        "runner_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-ky-fan-face-review-01a1da1d-20261205/attempt-1/proof/replay.py",
+        "sha256": "4b6769436a30fb290b98457db6356201d1514edabbcce4b0f3fa7eda4a68ff69"
+      },
+      {
+        "research_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-face-audit-20261205/proof/replay-output.json",
+        "runner_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-ky-fan-face-review-01a1da1d-20261205/attempt-1/proof/replay-output.json",
+        "sha256": "b0f92a18103634d1044de1e11927f8c61c75edf9659b94c3c22e9dcc73b3b144"
+      },
+      {
+        "research_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-face-audit-20261205/proof/source-manifest.json",
+        "runner_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-ky-fan-face-review-01a1da1d-20261205/attempt-1/proof/source-manifest.json",
+        "sha256": "a6e458f313edeb02247e23850440c16b72bb8a64f4be121a5e44e46e0e3d75e9"
+      }
+    ],
+    "cleanup": "No worktree, download, disposable build project or cache was created. Requested proof/replay artifacts are retained; no temporary publication files remain after atomic renames."
+  },
+  "log_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-ky-fan-face-review-01a1da1d-20261205/attempt-1/proof/audit.txt"
+}

@@ -1,0 +1,53 @@
+**Theorem 162.1 (quadratic occupation floor).** For every actual qubit with $s\le9/1000$ and every physical $q$, including zero eigenvalues,
+
+$$
+\delta_c(\sigma)\ge\frac{(q-a)^2}{20},\qquad a=1/4097.
+\tag{162.1}
+$$
+
+Proof. Put $\kappa=1/20$, $d_s=s-a$, $c_s=1-2s$. Subtracting $\kappa(q-a)^2=\kappa(d_s+c_sv)^2$ from (160.2) gives coefficients
+
+$$
+A'=A-\kappa d_s^2,\quad J=(g-\kappa c_s)d_s-e_0,\quad
+C'=C-\kappa c_s^2,
+\qquad A'+2Jv+C'v^2.
+\tag{162.2}
+$$
+
+It suffices to prove $C'>0$ and $A'C'\ge J^2$, since completion of the square then proves the inequality even for every real $v$. The hypothesis implies $x<11/50$, checked by $9/1000<(11/50)^3/[1+(11/50)^3]$.
+
+First handle the central chart $b_-=1/20\le x\le b_+=3/40$, containing $x_0=1/16$. The diagonal identity is $A=e_0-\alpha D_{\rm bin}(s\Vert a)$. Applying $\log y\le y-1$ to its two terms gives $D_{\rm bin}(s\Vert a)\le(s-a)^2/[a(1-a)]$. Also
+
+$$
+\frac{|s-a|}{|x-x_0|}=\frac{x^2+xx_0+x_0^2}{(1+x^3)(1+x_0^3)}\le M_s:=b_+^2+b_+x_0+x_0^2,
+\qquad
+\frac{e_0}{(x-x_0)^2}=\frac{256\gamma(1+16x)}{1+x^3}.
+\tag{162.3}
+$$
+
+Set
+
+$$
+\begin{gathered}
+E_-=256\gamma(1+16b_-)/(1+b_+^3),\quad E_+=256\gamma(1+16b_+),\quad
+r_0=\max(x_0-b_-,b_+-x_0),\\
+K_-=E_--[\alpha_+/(a(1-a))+\kappa]M_s^2,\quad
+J_+=(g+\kappa)M_s+E_+r_0,\\
+C_0=272\gamma(1-b_+)^2(1+b_-)/(1+b_+^3)-\kappa.
+\end{gathered}\tag{162.4}
+$$
+
+Then $A'\ge K_-(x-x_0)^2$, $|J|\le J_+|x-x_0|$, and $C'\ge C_0$. With the rational $\alpha_+$ of (161.2), direct rational arithmetic, also executed in `verify_occupation_coercivity`, gives $K_->0$, $C_0>0$ and $K_-C_0>J_+^2$. At $x=x_0$, $d_s=e_0=A'=J=0$ exactly and the positive quadratic coefficient remains. This proves the central chart, including Gibbs itself, without an interval subdivision around a vanishing determinant.
+
+On $[0,b_-]$ and $[b_+,11/50]$, use the one-dimensional enclosures $s_\pm,e_\pm,A_-,C_-$ in (161.3). Let $d_\pm=s_\pm-a$ and $f_\pm=g-\kappa(1-2s_\pm)$; let $M_-,M_+$ be the minimum and maximum of the four products $d_if_j$ with $i,j\in\{-,+\}$. Then
+
+$$
+\begin{gathered}
+\widehat A=A_--\kappa\max(|d_-|,|d_+|)^2\le A',\quad
+\widehat C=C_--\kappa\le C',\\
+|J|\le\widehat J:=\max(|M_--e_+|,|M_+-e_-|).
+\end{gathered}\tag{162.5}
+$$
+
+Accept an interval only when $\widehat C>0$ and $\widehat A\widehat C>\widehat J^2$, and otherwise bisect into both closed midpoint children. The same exact author replay terminates on all 43 complementary leaves at maximum depth eight. Its rational comparisons establish a positive determinant there. Together the three closed charts cover $[0,11/50]$, proving (162.1). $\square$
+

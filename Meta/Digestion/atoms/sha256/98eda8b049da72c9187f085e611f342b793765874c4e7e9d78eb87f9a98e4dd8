@@ -1,0 +1,12 @@
+**Corollary 159.1 (coupled marginal and conditional test).** A faithful state with $\Delta(\rho)\le0$ must satisfy
+
+$$
+\delta_c(\sigma)+\sum_i m_i\delta_w(\tau_i)
+\le\alpha z\log(\lambda_1/\lambda_4).
+\tag{159.1}
+$$
+
+The right side can be replaced by $\alpha\Psi_\lambda(z)$ under (158.3), or by $\alpha z[1+\log(2\lambda_1/z)]$ at every rank. The conditional term can be retained exactly or bounded below by $[A_p(\beta_w)-\alpha]\sum_i m_iD_{\rm rel}(\tau_i\Vert d_w)$.
+
+Proof. Combine (154.1), (153.3) and Theorem 158.1. All terms belong to the same actual state, actual cold marginal and its actual conditional warm blocks. $\square$
+

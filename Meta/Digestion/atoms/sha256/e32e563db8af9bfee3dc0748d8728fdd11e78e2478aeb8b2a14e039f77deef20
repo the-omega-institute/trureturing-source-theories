@@ -1,0 +1,12 @@
+**Theorem 156.1 (sharp cold-marginal face).** One always has $s\ge L$. If $s=L$, then $[Q,\rho]=0$, so $\rho=P$ and the original Wu inequality holds, with equality exactly at $\rho=D$. This includes all ranks, repeated joint eigenvalues and arbitrary complex cold eigenbases, for both signs and every finite pair of temperatures in (153.1).
+
+Proof. Ky Fan's rank-two minimum gives $\operatorname{Tr}Q\rho=s\ge\lambda_3+\lambda_4$. In a joint spectral eigenbasis $v_i$, let $b_i=\langle v_i,Qv_i\rangle\in[0,1]$. For any $\xi\in[\lambda_3,\lambda_2]$, $\sum_i b_i=2$ gives
+
+$$
+z=\sum_{i\le2}(\lambda_i-\xi)b_i
++\sum_{i>2}(\xi-\lambda_i)(1-b_i).
+\tag{156.1}
+$$
+
+All summands are nonnegative. If $z=0$, every eigendirection strictly above $\xi$ has $b_i=0$, and every one strictly below $\xi$ has $b_i=1$. A projection annihilates a direction with diagonal entry zero and fixes one with diagonal entry one. Thus these eigenspaces reduce $Q$. The remaining eigenspace has constant eigenvalue $\xi$ and also reduces $Q$, since the other eigenspaces do. Hence $[Q,\rho]=0$ even when a tie crosses the middle cut. Apply Theorem 155.1. $\square$
+

@@ -1,0 +1,536 @@
+WU V1: ROTATED COLD-CLASSICAL STATES AND THE EXACT KY FAN FACE
+Independent analytic proof, signed remainder, quantitative penalty, and overlap audit
+Date: 2026-12-05
+
+RESULT AND SCOPE
+
+For every real 1 <= r <= R < infinity, Wu v1's original cubic inequality
+holds for every complex two-qubit density that is block diagonal in some
+orthonormal eigenbasis of its actual cold marginal. The cold eigenbasis need
+not be the occupation basis. The blocks may be singular, have arbitrary
+spectra, and have independently chosen complex warm eigenframes. Equality
+holds exactly at rho = d_r tensor d_R.
+
+In particular this settles every physical state with s = L, where
+  sigma = Tr_w rho, s = lambda_min(sigma),
+  L = lambda_3(rho) + lambda_4(rho)
+and the joint eigenvalues are in decreasing order. This implication includes
+all spectral ties. It follows from equality in the rank-two Ky Fan minimum,
+proved below, rather than from identifying a marginal eigenvalue with an
+occupation or with an unverified relaxation.
+
+The exact decomposition is (4), the squared-distance penalty is (7), and
+the equality classification is in Part 5. An arbitrary-dimensional signed
+spectator version and an algebraic extension to every real p > 1 appear in
+Part 7. The main theorem here is at p = 3; 'every real r,R' does not impose
+a rational grid on temperatures, spectra, or frames.
+
+Overlap is substantial: positivity on this whole class is already an
+analytic consequence of pinned Theory Section 45.1. The explicit rotated
+identity, its parity-sensitive remainder, the quantitative remainder and
+the exact Ky Fan equality bridge are the useful content of this delivery.
+This is not a claim of a first proof of that class's nonnegativity.
+The unrestricted physical Wu v1 goal remains open; see Parts 8 and 9.
+No repository was changed, no Lean was run, and no kernel acceptance is claimed.
+
+1. ORIGINAL PHYSICAL NORMALIZATION
+
+Use warm-first occupation order 00,01,10,11 and ordinary unnormalized
+traces, including the tensor partial trace. Set
+  e = |0><1|, Z = diag(1,-1),
+  J_w = e tensor I, J_c = Z tensor e,
+  d_t = diag(1,t^3)/(1+t^3), D = d_r tensor d_R,
+  gamma_t = 9/[4(1+t^3)],
+  alpha(t) = 3(t^2-1)/[4(t^2+t+1) log t], alpha(1) = 1/2,
+  alpha = alpha(R).
+For every trace-one PSD state A define
+  E_t(A;J) = gamma_t { Tr A(t^3 JJ* + J*J)
+              - t^2 Tr(A^(2/3) J A^(1/3) J*)
+              - t   Tr(A^(1/3) J A^(2/3) J*) }.
+All these mixed traces are real and nonnegative. Define
+  Delta(rho) = E_r(rho;J_w) + E_R(rho;J_c) - alpha D_rel(rho || D).
+This keeps the actual signed CAR jump: J_w J_c + J_c J_w = 0.
+
+Here is a direct check of the bridge to the original observable inequality.
+Put a=1/(1+t^3), b=t^3 a, N=J*J, P=JJ*, and
+  K_J(X) = {N,X}/2 - J* X J, L_t = 2a K_J + 2b K_(J*).
+For G=D^(1/6), M=GXG, modular covariance gives
+  G J G^(-1) = t^(-1/2) J,
+  G L_t(G^(-1) M G^(-1)) G
+    = a{N,M} + b{P,M} - 2at J* M J - 2b t^(-1) J M J*.
+Taking (9/8) Tr M^2 times this operator, and using cyclicity, gives
+  gamma_t [Tr M^3(t^3 P+N)
+           -t^2 Tr(M^2 J M J*)-t Tr(M J M^2 J*)].
+Consequently, for X>=0 nonzero, T=Tr M^3>0 and rho=M^3/T,
+the original homogeneous deficit is exactly T Delta(rho). Conversely
+  X = D^(-1/6) rho^(1/3) D^(-1/6)
+realizes every density (with T=1). Zero is handled separately. No physical
+states are lost by the sandwich. Equality in observable coordinates is
+X=c I, c>=0, including X=0.
+
+2. THE COLD-CLASSICAL DECOMPOSITION, WITHOUT A BASIS RESTRICTION
+
+Suppose q_0,q_1 is an arbitrary complex orthonormal cold basis and
+  Q_a = |q_a><q_a|,
+  rho = sum_a p_a tau_a tensor Q_a, p_a>=0, sum_a p_a=1,
+where each occupied tau_a is a warm density. Then
+  sigma = Tr_w rho = sum_a p_a Q_a.
+Thus this really is a basis of the actual cold marginal. If p_a=0 its
+tau_a is immaterial and all terms multiplied by a positive power of p_a
+are defined to be zero.
+
+Direct functional calculus gives, for every v>0,
+  rho^v = sum_a p_a^v tau_a^v tensor Q_a.
+Since J_w acts as the identity on the cold factor, it follows exactly that
+  E_r(rho;J_w) = sum_a p_a E_r(tau_a;e).                  (1)
+The direct-sum logarithm and log D = log d_r tensor I + I tensor log d_R
+give the exact entropy identity
+  D_rel(rho||D) = D_rel(sigma||d_R)
+                    + sum_a p_a D_rel(tau_a||d_r).        (2)
+In particular (2) does not assume that sigma commutes with d_R. A spectral
+logarithm on the support and 0 log 0 = 0 justify it on the PSD boundary.
+
+Define
+  w_ab = |<q_a,e q_b>|^2,
+  F_ab = Tr[tau_a^(2/3) Z tau_b^(1/3) Z],
+  G_ab = Tr[tau_a^(1/3) Z tau_b^(2/3) Z],
+and
+  Pi_Z = gamma_R sum_ab w_ab {
+       R^2 p_a^(2/3) p_b^(1/3) (1-F_ab)
+       +R p_a^(1/3) p_b^(2/3) (1-G_ab) }.
+The row label a is the target of e; b is the source. Do not symmetrize the
+R^2 and R coefficients or discard diagonal a=b cells.
+
+The affine cold terms depend only on sigma. Expanding the two mixed
+traces in the same basis gives
+  Tr(rho^(2/3) J_c rho^(1/3) J_c*)
+     = sum_ab w_ab p_a^(2/3) p_b^(1/3) F_ab,
+and the other trace is the identical expression with exponents swapped
+and F replaced by G. The corresponding marginal mixed traces replace
+F_ab,G_ab by 1. Therefore
+  E_R(rho;Z tensor e) = E_R(sigma;e) + Pi_Z.              (3)
+This is the claimed signed cold identity, not a comparison with a
+commuting model. Its Z conjugations preserve interference inside the
+warm conditional states, including their complex phases.
+
+Write the exact one-qubit deficit at its own coefficient as
+  delta_t(A)=E_t(A;e)-alpha(t) D_rel(A||d_t).
+Combining (1)--(3) yields the exact identity
+
+  Delta(rho) = delta_R(sigma) + Pi_Z
+       + sum_a p_a delta_r(tau_a)
+       + [alpha(r)-alpha(R)] sum_a p_a D_rel(tau_a||d_r). (4)
+
+The independent one-qubit verification in Part 4 proves that every term
+on the right is nonnegative. This is an identity in physical densities,
+not a spectral or occupation relaxation.
+
+3. EXACT SIGNED SPECTATOR GAPS AND A QUANTITATIVE PENALTY
+
+For any density matrices A,B on a finite-dimensional complex space,
+  d_23(A,B)=1-Tr(A^(2/3)B^(1/3)) >= 0,
+  d_13(A,B)=1-Tr(A^(1/3)B^(2/3)) >= 0.                  (5)
+A useful strengthened bound is
+  d_23(A,B), d_13(A,B)
+       >= (1/3)||sqrt A-sqrt B||_HS^2
+       >= (1/12)||A-B||_1^2.                            (6)
+Here is an elementary proof which also checks the equality condition.
+In the two eigenbases the trace is a sum with weights
+|<a_i,b_j>|^2. For scalar x,y>=0, refined Young gives
+  (2x+y)/3 - x^(2/3)y^(1/3)
+       >= (sqrt x-sqrt y)^2/3.
+For y>0, subtract the right side and multiply by 3: the result is
+  x - 3x^(2/3)y^(1/3) + 2sqrt(xy)
+       = y v^3(v-1)^2(v+2) >= 0, v=(x/y)^(1/6).
+The zero boundary follows by continuity; swapping x,y treats d_13.
+Summing over both eigenbases proves the first inequality of (6), because
+both densities have trace one. The second follows from
+  ||A-B||_1 <= ||sqrt A(sqrt A-sqrt B)||_1
+                 +||(sqrt A-sqrt B)sqrt B||_1
+             <= 2||sqrt A-sqrt B||_HS.
+In particular either gap in (5) vanishes if and only if A=B.
+
+Apply (6) with A=tau_a and B=Z tau_b Z. Let
+  c_ab = w_ab [R^2 p_a^(2/3)p_b^(1/3)
+                         +R p_a^(1/3)p_b^(2/3)].
+Then the quantitative signed penalty is
+  Pi_Z >= (gamma_R/3) sum_ab c_ab
+                  ||sqrt(tau_a)-Z sqrt(tau_b) Z||_HS^2
+        >= (gamma_R/12) sum_ab c_ab ||tau_a-Z tau_b Z||_1^2. (7)
+This holds for all ranks, not only invertible conditionals.
+
+For two occupied blocks, Pi_Z=0 precisely when
+  tau_a = Z tau_b Z for every w_ab>0.                    (8)
+If the cold basis is not an occupation basis, all four w_ab are positive:
+with v=|<0,q_0>|^2 in (0,1), they are
+  w_00=w_11=v(1-v), w_01=v^2, w_10=(1-v)^2.
+Then (8) reduces to tau_0=tau_1 and [tau_0,Z]=0.
+At an occupation basis there is one nonzero directed cross weight, and
+(8) instead reduces to tau_0=Z tau_1 Z. Thus the sign is essential even
+on the zero-penalty locus. At an empty block use only the remaining
+positive coefficients; the full Delta still has strict cold deficit.
+
+There is also a separate conditional synchronization bound. For r<R,
+alpha(r)>alpha(R) and (4), together with the usual quantum Pinsker
+inequality for natural logarithms, gives
+  Delta >= delta_R(sigma)+Pi_Z
+       +[alpha(r)-alpha(R)]/2 ||rho-d_r tensor sigma||_1^2. (9)
+Indeed block orthogonality makes the latter trace norm equal to
+sum_a p_a||tau_a-d_r||_1, and Jensen applies to its square. Formula (9)
+is a consequence of (4), not a needed premise of the proof. At r=R the
+last coefficient is zero; the strict one-qubit deficits still classify
+equality. There is no state-independent positive margin on this face,
+because it contains D and states converging to D.
+
+4. INDEPENDENT STRICT ONE-QUBIT CUBIC ARGUMENT
+
+This supplies the one-mode input to (4) without assuming a multi-mode
+inequality, an occupation-matching condition, or a numerical cover.
+It also checks directly the qubit ingredient of Wu v1 Theorem 3.1 at p=3.
+
+For t>1 put h=(3/2) log t>0. Use the Pauli axis W=-Z pointing toward the
+larger Gibbs eigenvalue. A positive qubit density has the representation
+  A=(I+tanh(u) n.sigma)/2, u>=0, |n|=1,
+with z the component of n along W. General complex off-diagonal entries
+are allowed; their azimuth does not enter the following calculation.
+Set k=1/3, H=cosh h, c=cosh(kh), and
+  K=(cosh h-cosh(kh))/(h sinh h)=(8/9)alpha(t),
+  N(u)=u tanh u-log cosh u+log cosh h.
+Then D_rel(A||d_t)=N(u)-h z tanh u. Direct matrix multiplication gives
+  (8/9) E_t(A;e)
+    =1-c/(2H)[(1-z^2)+(1+z^2) cosh(ku)/cosh u]
+       -tanh h tanh u z
+       +sinh(kh)sinh(ku) z/(H cosh u).
+Consequently F=(8/9)delta_t(A) is A0(u)+B(u)z+C(u)z^2-K N(u), where
+  A0=1-c/(2H)[1+cosh(ku)/cosh u],
+  B=[b0 sinh u+sinh(kh)sinh(ku)]/(H cosh u),
+  b0=(1-Hc)/sinh h,
+  C=c/(2H)[1-cosh(ku)/cosh u].
+For u>0, C>0. Complete the square:
+  F=G(u)+C(u)[z+B(u)/(2C(u))]^2,
+  G=A0-B^2/(4C)-K N.
+The exact algebra at u=h gives G(h)=0 and B(h)=-2C(h).
+
+For completeness the derivative and its sign can be checked explicitly.
+Set
+  a2=2 sinh(2h/3)^4/sinh(h)^2,
+  b2=2 sinh(h/3)^4/sinh(h)^2,
+  R0(u)=cosh(u/3)sinh u-(1/3)sinh(u/3)cosh u,
+  J_f(u)=(4/3)sinh(2u/3)-tanh(u/3),
+  J_g(u)=(2/3)sinh(4u/3)+(4/3)sinh(2u/3),
+  V(u)=R0(u)+a2 J_f(u)+b2 J_g(u).
+Differentiating the preceding rational angular minimum gives exactly
+  G'(u)=sech(u)^2 [V(u)/(2Hc)-K u],
+  V(h)/(2Hc h)=K.
+These identities and the square completion are replayed symbolically in
+replay.py using v=exp(h/3), x=exp(u/3), so the algebra checks are rational.
+The decisive signs can be checked without a general hyperbolic lemma:
+  R0''=(8/9)[(1/3)sinh(u/3)cosh u+cosh(u/3)sinh u]>0,
+  J_f''=(16/27)sinh(2u/3)
+             +(2/9)sech(u/3)^2 tanh(u/3)>0,
+  J_g''=(32/27)sinh(4u/3)+(16/27)sinh(2u/3)>0
+for u>0. All three functions vanish at zero, and a2,b2>0. Therefore
+V(0)=0, V''(u)>0, and
+  d[V(u)/u]/du = u^(-2) integral_0^u x V''(x) dx > 0.
+It follows that G'<0 for 0<u<h and G'>0 for u>h. Thus G>=0 with its
+unique zero at h. At h the angular square vanishes exactly at z=1.
+This proves delta_t(A)>=0 with equality exactly at A=d_t.
+
+The limit u=0 is strict when h>0: monotonicity gives
+G(0)>=G(h/2)>0. At a pure state use u->infinity; for u>=h+1 the lower
+bound G(u)>=G(h+1)>0 proves strictness at that boundary, by continuity
+of the energy and x log x. This is stronger than merely taking a
+nonnegative limit and does not leave pure equality unchecked.
+
+For t=1 work directly at h=0. Here
+  F=(8/9)delta_1(A)
+    = (1+z^2)/2 [1-cosh(u/3)/cosh u]
+       -(4/9)[u tanh u-log cosh u].
+Its minimum in z is H0(u) at z=0, and
+  H0'(u)=sech(u)^2[R0(u)/2-(4/9)u].
+Since R0(0)=0, R0'(0)=8/9, and R0''>0 on u>0, H0'>0 there.
+Thus delta_1(A)>0 unless u=0, namely A=I/2. The same increasing lower
+bound includes pure states.
+
+Finally alpha(t) is strictly decreasing for t>=1. In the variable h,
+  alpha(t)=(9/8) integral_(1/3)^1 sinh(vh)/sinh h dv.
+For 0<v<1 the integrand strictly decreases with h>0: its logarithmic
+derivative is v coth(vh)-coth h<0, because x coth x is strictly increasing
+(sinh x cosh x-x has positive derivative 2sinh(x)^2). The continuous
+value at h=0 is 1/2. Hence alpha(r)>=alpha(R), strictly if r<R.
+This completes every one-mode sign and strictness premise in (4).
+
+5. EQUALITY, RANKS, AND ORIGINAL OBSERVABLES
+
+The four contributions in (4) are nonnegative by Parts 3 and 4 and by
+relative entropy positivity. If Delta=0, first delta_R(sigma)=0 forces
+sigma=d_R. At every finite R its two eigenvalues are positive. The
+weighted one-mode deficits then force both tau_a=d_r. Thus
+rho=d_r tensor d_R. Conversely this state has zero mode energies,
+zero entropy and Pi_Z=0. This also covers R=r=1, when sigma=I/2 has
+no distinguished eigenbasis. All non-Gibbs states in the stated class,
+including every rank-deficient state, have strictly positive Delta.
+In observable coordinates the only equalities are X=c I for c>=0.
+
+6. WHY s=L IS AN EXACT PHYSICAL FACE
+
+Let lambda_1>=lambda_2>=lambda_3>=lambda_4>=0 be the eigenvalues of rho.
+For any rank-two orthogonal projection P, Tr(rho P)>=lambda_3+lambda_4=L.
+Here is the equality proof, including ties. Take rho eigenvectors v_i,
+theta_i=<v_i,P v_i>, with 0<=theta_i<=1 and sum theta_i=2. For any
+c in [lambda_3,lambda_2],
+  Tr(rho P)-L
+     =sum_(i<=2)(lambda_i-c)theta_i
+          +sum_(i>=3)(c-lambda_i)(1-theta_i) >=0.
+If equality holds, each eigenvector of eigenvalue >c has theta=0,
+hence P v=0; each eigenvector of eigenvalue <c has theta=1, hence P v=v.
+The remaining eigenspace is the scalar c eigenspace and is preserved
+by the self-adjoint P. Thus [rho,P]=0, even when lambda_2=lambda_3.
+Conversely a commuting P is minimizing precisely when its two
+eigenvalues belong to the bottom spectral pair, with ties allowed.
+
+Choose a least eigenline Q_- of sigma=Tr_w rho. The projection
+  P=I_w tensor Q_-
+has rank two and Tr(rho P)=Tr(sigma Q_-)=s. This proves s>=L universally.
+If s=L, equality above forces [rho,I tensor Q_-]=0. Therefore
+rho=B_- tensor Q_- + B_+ tensor (I-Q_-), with B_-,B_+>=0,
+and it belongs to the class of Part 2. This proves the advertised
+s=L corollary, for every complex physical frame and every rank.
+
+If s=1/2=L, the ordering of the joint eigenvalues forces all four to be
+1/4, so rho=I/4. There is no scalar-marginal degeneracy loophole.
+For an already cold-classical state, the exact s=L criterion is
+  p_- lambda_max(tau_-) <= p_+ lambda_min(tau_+),
+with the evident zero-block conventions. This orders its entire
+least-marginal block below the other block. Cold-classical states with
+s>L are also covered by (4); the two hypotheses are not equivalent.
+
+7. REUSABLE SIGNED SPECTATORS AND REAL POWERS
+
+The derivation of (2), (3), (5)--(8) is independent of warm dimension.
+Let H_w be any finite-dimensional complex Hilbert space, d_w a faithful
+density, and U a unitary on H_w. Replace J_c by U tensor e and Z by
+U ... U* throughout F_ab and G_ab. The same exact identity (3) and
+the same quantitative bounds hold. For this to arise from the original
+Gibbs-sandwiched modular generator with D=d_w tensor d_R, require
+[U,d_w]=0; then D J_c D^(-1)=R^(-3)J_c. In particular a genuine parity
+operator on any number of warm fermionic modes is allowed. No reality,
+positivity of entries, or removal of its signs is assumed.
+
+If a warm generator acts only on H_w, its cubic energy splits as (1).
+Thus the full analogue of (4) is valid with its actual conditional warm
+deficits. It proves a total inequality whenever those deficits are
+independently known nonnegative at the chosen coefficient. It does NOT
+prove an unknown many-mode warm inequality by asserting that premise.
+
+There is also an exact algebraic extension to every real p>1. Put
+  p'=p/(p-1), a=(p-1)/p, b=1/p,
+  t=exp(beta_c/p), gamma_(p,t)=pp'/[2(1+t^p)].
+For the normalized p-energy replace the mixed exponents 2/3,1/3 by
+a,b, the two mixed coefficients R^2,R by t^(p-1),t, and the affine
+coefficient R^3 by t^p. The same direct-sum computation yields
+  Pi_(p,U)=gamma_(p,t) sum_ij w_ij {
+     t^(p-1) p_i^a p_j^b [1-Tr(tau_i^a U tau_j^b U*)]
+       +t p_i^b p_j^a [1-Tr(tau_i^b U tau_j^a U*)] } >=0.
+Holder proves its sign for all these real powers, including singular
+densities, and entropy still splits exactly as (2). This is a reusable
+algebraic reduction. With Wu v1's one-qubit p-LSI as an input it yields
+the corresponding cold-classical nonnegativity at every real p>1.
+Only the cubic one-qubit strictness has been independently established
+here; no new all-p strictness or unrestricted tensorization is claimed.
+
+8. PHYSICAL FRAMES SETTLED AND THE REMAINING QUESTION
+
+The result treats all cold-classical states with arbitrary real spectra
+and arbitrary complex conditional and cold eigenframes; in particular
+it treats all Ky Fan equality states. It reaches the interior left by
+the root-only exterior exclusions: fix any 1<=r<=R and take
+  p_- = 1/(1+R^3), p_+=1-p_-,
+  tau_-=U_- d_r U_-*, tau_+=U_+ d_r U_+*,
+  rho=p_- tau_- tensor Q_- + p_+ tau_+ tensor Q_+,
+where U_-,U_+ and the cold orthonormal basis are arbitrary complex
+choices. These states have exactly the joint spectrum of D and satisfy
+s=L, since R>=r orders the low cold block below the high one. Every
+non-Gibbs state in this entire family is strict. Independent warm
+rotations are permitted; an assumption of common conditional eigenbases
+is unnecessary. At (r,R)=(2,16) the unnormalized cubic roots are
+(2,1,1/8,1/16), the same Gibbs spectrum explicitly placed inside the
+remaining box by Theory Section 141.
+
+For a concrete exact complex example choose
+  V_im(x)=[[c,i d],[i d,c]], V_re(x)=[[c,d],[-d,c]],
+  c=(1-x^2)/(1+x^2), d=2x/(1+x^2),
+  U_-=V_im(1/7), U_+=V_re(1/11), U_c=V_im(1/10),
+  Q_a=U_c |a><a| U_c*, A_a=U_a diag(1,2) U_a*,
+  M=(A_-/16) tensor Q_- + A_+ tensor Q_+,
+  rho=M^3/Tr M^3.
+It has s=L=1/4097 and q=sigma_00=96953/2458441, a nonzero imaginary
+cold marginal coherence, and noncommuting warm conditional states.
+The exact replay gives
+  delta_R(sigma) = 1296000000/6043932150481,
+  sum p_a [E_2(tau_a)-alpha(16)D_rel(tau_a||d_2)]
+    = 53617203412405439/4609020859381250000,
+  Pi_Z = 6054489056286097293312/22228382823373687372765625,
+  Delta = 1400910855776815989943192799/
+              115587590681543174338381250000 > 0.
+The approximate values are 0.000214429939, 0.011633100619,
+0.000272376497 and 0.012119907055, respectively. Positivity and the
+decomposition are exact rational checks; decimals are display only.
+In this example alpha(16)=255/(1456 log 2); equal joint spectrum with D
+makes its entropy cost an exact rational multiple of alpha(16) log 2.
+
+The result does not settle arbitrary coherent blocks in a marginal
+eigenbasis. Merely diagonalizing sigma never diagonalizes rho's cold
+blocks. In particular [rho,I tensor sigma]=0 is an insufficient test
+when sigma=I/2; an entangled Bell state gives an immediate example.
+At a nondegenerate sigma, that commutator condition is equivalent to
+cold-classicality, but degeneracy must be treated by the actual rank-one
+projector condition of Part 2.
+
+The precise obstruction to extending this proof by pinching is visible.
+For a general rho and its cold-eigenbasis pinch P_sigma rho, put
+  K=S(P_sigma rho)-S(rho),
+  J_w_gain=E_w(rho)-E_w(P_sigma rho),
+  G_c=E_c(rho)-E_R(sigma;e).
+Then the same entropy chain gives
+  Delta=delta_R(sigma)+G_c+J_w_gain
+       +sum_a p_a [E_r(tau_a)-alpha D_rel(tau_a||d_r)]-alpha K.
+Pinned Section 45 proves the two gains nonnegative, but these signs
+alone do not pay the -alpha K term. On the present class K=0 and
+G_c=Pi_Z exactly. Off this class a further quantitative comparison is
+needed. No missing coherence entropy has been dropped.
+
+Thus at the benchmark a non-Gibbs negative or extra zero state, if one
+exists, must lie off every cold-classical eigenbasis, and in particular
+must have s>L. Combined with the pinned necessary bound, its possible
+full-rank sector has 0<s-L<3/400 (and the other inherited restrictions).
+This does not establish a uniform collar around s=L or finish the
+remaining interior. The unrestricted signed two-mode inequality, its
+general Gibbs synchronization, and many-mode/full-real-exponent goals
+remain intact and unresolved by this delivery.
+
+9. PINNED OVERLAP AUDIT AND PROVENANCE
+
+Independent order of work: (1)--(8), the entropy decomposition, and the
+Ky Fan equality mechanism were derived before comparing the requested
+overlap sections. The original normalization was read from the shared
+Theory definitions and Wu v1. The one-qubit hyperbolic argument was then
+checked explicitly at p=3 against the original qubit calculation,
+including independent elementary derivative signs and symbolic algebra.
+No sibling worker proof, checker, oracle answer, or unpinned Theory
+result is an input to this proof or its replay.
+
+Theory source: /Users/macstudio/omega/trureturing-source-theories,
+strictly git-show at SHA 99886e73f04d3a8632ef2b42f9ba67cc85b964a0.
+All following paths are relative to docs/develop/theory/ContextualSpacetimeQuantum/.
+
+* WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md, Section 39
+  (lines 4944--4953) is an index to the global marginal continuation.
+  WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md, Section 39.1, already supplies
+  conditional deficits, occupation pinching, Holder gaps and strict
+  qubit equality. Section 39.3 Theorem 39.2 treats matched occupation
+  blocks under a stated rearrangement condition, not arbitrary rotated
+  cold eigenbasis blocks without that condition. This delivery reuses
+  the same elementary tensorization mechanism; its rotated formula is
+  (3)--(4), not the assertion that the matched criterion holds everywhere.
+
+* WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md, Section 45
+  (lines 1202--1364), especially the proof of Theorem 45.1, already gives
+    Delta=delta_R(sigma)+G_R+E_r(rho)
+                        -alpha D_rel(rho||d_r tensor sigma), G_R>=0,
+  and cold-eigenbasis pinching with the true warm conditionals. For the
+  present block-diagonal states its entropy cost K is exactly zero and
+  the conditional qubit inequality already proves Delta>=0. With the
+  earlier strict qubit result, equality is also inferable. Accordingly
+  neither this positivity nor its equality classification is claimed
+  as logically unavailable from the pinned source. The explicit signed
+  gap, its quantitative parity mismatch, and s=L equality bridge make
+  that implication directly usable on arbitrary physical frames.
+
+* WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md,
+  Section 101 (lines 1422--1500), uses the same actual cold marginal
+  and the same overlap matrix for rho and sqrt(rho), then makes a
+  Birkhoff scalar relaxation. The present s=L result instead uses
+  equality in the physical rank-two projection minimum; it needs no
+  assertion that a maximizing relaxed placement is realizable.
+
+* The same file, Section 141 (lines 3477--3488), explicitly preserves
+  the interior box, says Gibbs is inside it, and does not assert full
+  Gibbs synchronization. The present result handles the cold-classical
+  frames inside that box, including the same-spectrum family above.
+  It does not promote the exterior certificate to interior positivity.
+  Section 140 (read only to relate the boundary) supplies s-L<3/400;
+  our result disposes of its exact s=L boundary only, not a positive
+  neighborhood or all small s-L.
+
+Main Lean source was read in the existing /Users/macstudio/omega/trureturing
+checkout, observed HEAD 1edf95b82dbaea3b3362162b1a1d381eb3a6c378.
+The source hashes at delivery are retained in source-manifest.json.
+No build, git pull, worktree, checkout, PR, issue or GitHub write was used.
+
+* D5/S3/Quantum/Semigroups/WuOneModeCubic.lean:
+  one_mode_bound (line 367) proves the scalar OneModeBound; its angular
+  square and increasing secant derivative are substantive overlap with
+  Part 4. Source reading supplies no fresh compilation claim here.
+* WuCubicConditionalTensorization.lean:
+  mixed_trace_gaps (line 154) is an arbitrary-dimensional cubic Holder
+  gap, operator_deficit_split (line 435) is an exact occupation-block
+  identity, and occupation_conditional_bound (line 640) proves arbitrary
+  PSD occupation blocks at equal mode odds. Its occupationBlocks_apply
+  fixes the first physical occupation, and its D(r) has equal odds.
+  A common fermionic swap relates the two choices of occupation block.
+  The theorem is not literally a rotated cold-basis theorem with
+  independent r,R, and does not state (7) or the Ky Fan equality bridge.
+* WuCubicOperatorBridge.lean and WuRepeatedMiddleCubic.lean:
+  D(r), generator and the literal jumps verify equal-odds normalization.
+  The second jump is -Z tensor e, a global phase of J_c with the same
+  dissipator and mixed traces. Such a global phase is harmless;
+  dropping the spectator Z would not be.
+* WuTwoTemperatureCubicDeficit.lean:
+  entropy_eq_operator and deficit_eq_operator (line 148) identify the
+  full two-temperature trace deficit; near_rank_two_operator_deficit
+  keeps its explicit same-frame baseline premise. None of these source
+  statements is being cited as unrestricted positivity.
+* WuAlignedRealPowerOrbit.lean:
+  realPowerDeficit_affine (line 231) treats a different constrained
+  orbit by interpolation at fixed determinant and arbitrary real
+  powers. It supports no inference to arbitrary cold-classical frames.
+* WuPhysicalProductCut.lean and WuColdSignedGibbs.lean concern different
+  product-cut/signed-map estimates and do not state the rotated
+  marginal decomposition or the Ky Fan equality reduction.
+
+Wu primary source read:
+  https://arxiv.org/html/2610.33686v1
+  local shared HTML:
+  /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/
+    next-wu-exceptional-gibbs-four-root-20261203/wu-v1.html
+Theorem 3.1 supplies the one-qubit reference point; (2.1),(2.4) and
+(3.54)--(3.55) fix entropy, the factor 9/8, and the original coefficient.
+The exact definitions are independently expanded in Parts 1 and 4.
+No exhaustive literature-novelty claim is made.
+
+10. REPLAY, ACCEPTANCE BOUNDARY, AND RETAINED MATERIALS
+
+Command, from this research directory:
+  /opt/homebrew/bin/python3.12 proof/replay.py > proof/replay-output.json
+The replay uses Python >=3.12 and SymPy; it imports no author checker.
+It checks nine rational symbolic identities: the one-qubit physical
+energy, angular completion, radial derivative, its three Gibbs
+identities, refined Young factorization, and the two derivative formulas.
+It also checks the complex rational example's unitaries, actual tensor
+marginal, CAR sign, both transported generators, energy splitting,
+signed gap, refined gap inequalities, exact s=L and strictly positive
+rational deficit. The analytic sign arguments for arbitrary parameters
+are given above; a finite example is not their substitute.
+
+The replay's terminal exit and stdout are recorded in the result envelope
+and replay-output.json. This is an exact analytic proof supported by
+symbolic/rational checks, not a Lean theorem or kernel-accepted result.
+
+Persistent delivery: proof/audit.txt, proof/replay.py,
+proof/replay-output.json, proof/source-manifest.json in this research
+directory. The same worker-owned artifacts are published under the
+runner attempt's proof/ directory; result.json is published atomically
+before completion.sentinel. No worktree, package download, temporary
+project, or build cache was created. These requested proof and replay
+artifacts are intentionally retained; no disposable worktree needs cleanup.

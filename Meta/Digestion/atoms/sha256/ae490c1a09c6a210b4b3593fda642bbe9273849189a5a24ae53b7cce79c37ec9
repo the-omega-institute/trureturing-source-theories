@@ -1,0 +1,33 @@
+**Theorem 155.1 (strict classical-in-the-cold-basis inequality).** Every state $P$ of (153.4) obeys the exact decomposition
+
+$$
+\Delta(P)=\delta_c(\sigma)+\sum_i m_i\delta_w(\tau_i)+\mathcal G(P),
+\qquad \mathcal G(P)=E_c(P)-E_c^{(1)}(\sigma)\ge0.
+\tag{155.1}
+$$
+
+In this entire class, $\Delta(P)=0$ exactly at $P=D$. At each fixed actual cold marginal $\sigma$, its exact minimum is $\delta_c(\sigma)$, uniquely attained at $P=d_w\otimes\sigma$.
+
+Proof. Put $\eta_{ij}=\langle f_i,ef_j\rangle$. For $a\in\{\theta,1-\theta\}$ the cold mixed trace is
+
+$$
+\operatorname{Tr}P^aJ_cP^{1-a}J_c^\ast
+=\sum_{i,j}m_i^am_j^{1-a}|\eta_{ij}|^2
+\operatorname{Tr}(\tau_i^aV\tau_j^{1-a}V).
+\tag{155.2}
+$$
+
+The final factor is real, nonnegative and at most one by Schatten Hölder. The corresponding qubit mixed trace is precisely the same sum with that factor replaced by one. The affine cold trace agrees with the qubit trace because $V^2=I$. In particular, writing
+
+$$
+R_a=\sum_{i,j}m_i^am_j^{1-a}|\eta_{ij}|^2
+\left[1-\operatorname{Tr}(\tau_i^aV\tau_j^{1-a}V)\right],
+\qquad
+\mathcal G(P)=\gamma_c(t_c^{p-1}R_{1-\theta}+t_cR_\theta)
+\tag{155.3}
+$$
+
+makes every extra term explicit and nonnegative. For a term of nonzero weight, equality in its affinity holds exactly when $\tau_i=V\tau_jV$. To see this also for singular qubits, diagonalize the two density matrices. Scalar weighted Young bounds $x^ay^{1-a}$ by $ax+(1-a)y$, with equality exactly at $x=y$. The squared basis overlaps are doubly stochastic. Equality of the trace bound forces equal eigenvalues at every nonzero overlap, which is precisely equality of the two operators.
+
+The warm identity and entropy chain from §154 at $\rho=P$ now prove (155.1). If its value is zero, (153.3) forces $\sigma=d_c$ and every positive-mass $\tau_i=d_w$, giving $P=D$, also at equal temperatures. At fixed $\sigma$, the same strict warm deficits force these conditionals whenever the lower value $\delta_c(\sigma)$ is attained. Conversely $Vd_wV=d_w$ makes all affinities one and gives that value. A zero-mass block contributes nothing and does not alter matrix uniqueness. $\square$
+

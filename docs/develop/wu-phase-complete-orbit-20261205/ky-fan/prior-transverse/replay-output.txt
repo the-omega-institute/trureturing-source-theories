@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "cold_A_lower": "-68498078447853/2330168750000000000",
+  "cold_B_lower": "8396946659421/60250000000000",
+  "cold_floor": "206219/16000000000",
+  "broad_strip": {
+    "A_lower": "-475285405149/2447656250000000",
+    "B_lower": "61287387777/470703125000",
+    "A_derivative_lower": "134808/372827",
+    "cold_floor": "3077/400000000",
+    "width": "1/1000000",
+    "margin": "69/20000000"
+  },
+  "pinching_obstruction": {
+    "derivative": "-1438894706688/49999467202734765625",
+    "z_quadratic_upper": "585/78399897016",
+    "t": "1/281474976710656",
+    "deficit_drop_strict_upper": "-1/37778931862957161709568",
+    "q": "83273/6657625"
+  },
+  "thermal_hessian_ratios": [
+    "5641569/264992",
+    "2001429567/1029145936",
+    "9042771393/434505344"
+  ],
+  "generic_cauchy_bound_checks": {
+    "power_bound": "3",
+    "log_bound": "64",
+    "delta_bound": "4096",
+    "third_derivative_bound": "2^96"
+  },
+  "uniform_loss_upper": "5865/1456",
+  "strip_width": "1/400000",
+  "certified_margin": "19/8000000",
+  "thermal_quadratic_coefficients": [
+    "1/31931536",
+    "6031/4216410899792",
+    "27249/1780168394368"
+  ],
+  "corner_Ew_over_z": "9207/4228",
+  "corner_Delta_over_z": "54279/31408",
+  "corner_bad_limit": "-89919/54964",
+  "complex_fixture": {
+    "s": "144524344000009/589968294984036873",
+    "z": "524272000000/589968294984036873",
+    "q": "3802388717242266901/303977566622872657125",
+    "w": "7283617449778233/65552032776004097",
+    "Ew": "126852000000/65552032776004097",
+    "Ec": "181873039095318341158867428/7050122149309752757414015625",
+    "Delta": "9343335149123209275584/414713067606456044553765625"
+  },
+  "inputs_sha256": {
+    "pinned-continuation.txt": "bd03af39b18cc588c75e8ca2f54b041a6660dc6caf888cb4f9321d0eb50fcc58",
+    "pinned-occupation.txt": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+    "pinned-rank-two.txt": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511",
+    "pinned-all-real.txt": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+    "../paired-rank-two-frontier/rank-four-marginal-localization.txt": "0be120ce109e06fdf384b9ab687f60c366a103b6064050430c85c582d94222b1",
+    "../paired-rank-two-frontier/rank-four-cold-orbit.txt": "30df0a745c32fa9227fdd0dfb9312b2584113ff8ac85fe250733e3525534746e",
+    "../antipodal-occupation/controlled-phase-minimum.txt": "b4cd0df57f6e448c89a5ecfad40b961029f3d486a6cde19b5d218a1338f2acf9"
+  }
+}

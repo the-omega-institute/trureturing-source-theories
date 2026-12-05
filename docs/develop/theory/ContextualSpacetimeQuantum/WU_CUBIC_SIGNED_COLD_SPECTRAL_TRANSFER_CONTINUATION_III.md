@@ -3808,3 +3808,495 @@ The repository comparison is bounded to the stated Theory pin and frozen main pr
 Actionable dependencies for the existing [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are: retain the frozen two-mode cubic orbit declarations; extend the directed real-power cell and binary removable-ratio analysis; formalize independent pair permutations and spectator Schatten Hölder with zero blocks; formalize finite complex spinors, antiunitary particle-hole conjugation, the six-Majorana Parseval identity and four-by-four bistochastic decomposition; certify the two rational 28-placement minima, eight signed switching gauges and four-point moment polynomial; then connect invariant algebras, sandwiched norm differentiation, diagonal sharp witnesses and the exact local rate. Formalize finite algebra and finite replay as lemmas feeding the continuum statements, with explicit dimensions, complex scalars, zero spectra, original coefficients and reference. Native atom IDs and this delivery revision identify the exact new targets. No new claim here has Lean/kernel acceptance or frozen membership; statuses remain outstanding until the main repository proves and freezes them. This delivery performs no main trureturing write and starts no Lean build.
 
 ## 追加锚（本行以下为增补区）
+
+## 153. True cold marginals after the parity interpolation
+
+This append follows [Theory #452](https://github.com/the-omega-institute/trureturing-source-theories/pull/452), accepted revision `99886e73f04d3a8632ef2b42f9ba67cc85b964a0`, without changing any earlier manuscript or atom bytes. The source problem remains [Jinsong Wu, arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The cubic marginal/conditional comparison is inherited from the proof of occupation-transfer Theorem 45.1; its all-real extension and the new displacement refinements are written explicitly below. Sections 154–159 concern every real $p>1$, arbitrary finite $\beta_w,\beta_c\ge0$, both two-site exchange signs, and arbitrary complex density matrices, including singular and repeated spectra. The letters $w,c$ name the two tensor factors; their temperatures need not be ordered in these general results. Sections 160–164 specialize to the physically colder named site $c$ at cube-root odds $(t_w,t_c)=(2,16)$.
+
+Use the declared warm-first occupation gauge and ordinary tensor partial traces:
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+J_w=e\otimes I,\quad J_c=V\otimes e,\quad V\in\{I,Z\},\\
+d_j=\operatorname{diag}(a_j,1-a_j),\quad a_j=(1+e^{\beta_j})^{-1},\quad D=d_w\otimes d_c,\\
+\theta=1/p,\quad t_j=e^{\beta_j/p},\quad p'=p/(p-1),\quad
+\gamma_j=\frac{pp'}{2(1+t_j^p)},\quad
+\alpha=A_p(\max(\beta_w,\beta_c)),\\
+\Delta(\rho)=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert D),\quad
+D_{\rm rel}(R\Vert S)=\operatorname{Tr}R(\log R-\log S).
+\end{gathered}\tag{153.1}
+$$
+
+Here $V=Z$ is the CAR sign and $V=I$ the commuting sign. Zero eigenvalues have the continuous entropy convention. [All-real Lemma 3.2](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#3-coefficient-order-and-directed-real-power-energy) gives the original normalized energy, with the lowering target first:
+
+$$
+\begin{aligned}
+E_j(R)={}&\gamma_j\operatorname{Tr}R(t_j^pJ_jJ_j^\ast+J_j^\ast J_j)\\
+&-\gamma_j\left[t_j^{p-1}\operatorname{Tr}R^{1-\theta}J_jR^\theta J_j^\ast
++t_j\operatorname{Tr}R^\theta J_jR^{1-\theta}J_j^\ast\right].
+\end{aligned}\tag{153.2}
+$$
+
+Write $E_j^{(1)}$ for this same one-qubit functional with jump $e$, and $\delta_j(R)=E_j^{(1)}(R)-\alpha D_{\rm rel}(R\Vert d_j)$ for normalized qubits. Wu's one-mode theorem, coefficient ordering in all-real Lemma 3.1 and strict equality in [all-real Lemma 11.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#11-sharp-exceptional-margin-and-repeated-middle-equalities) imply
+
+$$
+\delta_j(R)\ge[A_p(\beta_j)-\alpha]D_{\rm rel}(R\Vert d_j)\ge0,
+\qquad \delta_j(R)=0\ \Longleftrightarrow\ R=d_j.
+\tag{153.3}
+$$
+
+For a trace-one $\rho\ge0$, let $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4\ge0$ be its joint eigenvalues. Put $\sigma=\operatorname{Tr}_w\rho$, $s=\lambda_{\min}(\sigma)$, $L=\lambda_3+\lambda_4$ and $z=s-L$. Choose any orthonormal eigenbasis $f_0,f_1$ of $\sigma$ with $f_0$ a low line, and define
+
+$$
+\begin{gathered}
+Q=I\otimes|f_0\rangle\langle f_0|,\quad
+P=Q\rho Q+(I-Q)\rho(I-Q),\\
+P=\sum_{i=0}^1 m_i\tau_i\otimes|f_i\rangle\langle f_i|,
+\qquad (m_0,m_1)=(s,1-s).
+\end{gathered}\tag{153.4}
+$$
+
+A zero-mass conditional is omitted. Both actual physical marginals of $P$ equal those of $\rho$. At $s=1/2$ any such basis can be chosen. No cold occupation is identified with $s$ and no joint eigenframe is identified with a marginal eigenbasis. For a nonzero positive observable $X$, $G=D^{1/(2p)}$, $T_X=\operatorname{Tr}(GXG)^p$ and $\rho=(GXG)^p/T_X$ recover exactly the original homogeneous deficit $T_X\Delta(\rho)$ in (3.54); singular densities describe its continuous PSD extension.
+
+## 154. Independent physical pinches and the entropy chain
+
+**Theorem 154.1 (global true-marginal energy and deficit comparison).** Under (153.1)–(153.4), at every rank,
+
+$$
+\begin{gathered}
+E_c(\rho)\ge E_c^{(1)}(\sigma),\qquad
+E_w(\rho)\ge E_w(P)=\sum_i m_iE_w^{(1)}(\tau_i),\\
+\Delta(\rho)\ge\delta_c(\sigma)+\sum_i m_i\delta_w(\tau_i)
+-\alpha\,[S(P)-S(\rho)],\qquad S(R)=-\operatorname{Tr}R\log R.
+\end{gathered}\tag{154.1}
+$$
+
+The first lower bound is attained at $d_w\otimes\sigma$ for every prescribed $\sigma$.
+
+Proof. For $0<a<1$, Lieb's joint trace concavity makes $R\mapsto\operatorname{Tr}R^aJR^{1-a}J^\ast$ concave. Both mixed traces in (153.2) have negative coefficients and the remaining term is affine. Thus each energy is convex and homogeneous of degree one, continuously also on the PSD boundary.
+
+Let $\mathcal P_w$ pinch in the physical warm occupation basis, that is, average conjugation by $Z\otimes I$. This conjugation commutes with $J_c=V\otimes e$, so it leaves the cold energy invariant. Convexity gives $E_c(\rho)\ge E_c(\mathcal P_w\rho)$. If the two warm blocks have masses $w_k$ and normalized cold states $S_k$, the sign $\pm e$ in each block cancels in both mixed traces. Hence
+
+$$
+E_c(\mathcal P_w\rho)=\sum_k w_kE_c^{(1)}(S_k)
+\ge E_c^{(1)}\left(\sum_k w_kS_k\right)=E_c^{(1)}(\sigma).
+\tag{154.2}
+$$
+
+This uses the unchanged true marginal, rather than an eigenvalue surrogate. At $d_w\otimes\sigma$, the identity $Vd_wV=d_w$ makes each warm affinity $\operatorname{Tr}d_w^aVd_w^{1-a}V$ equal one; equality follows directly in (153.2).
+
+Separately, conjugation by $I\otimes(|f_0\rangle\langle f_0|-|f_1\rangle\langle f_1|)$ commutes with $J_w$. Convexity gives the warm comparison, and its block identity follows by homogeneity. This reflection need not preserve the cold energy, and no such assertion is used.
+
+The Gibbs field $\operatorname{Tr}\rho\log D$ depends only on the two unchanged marginals. The direct-sum entropy formula for $P$ therefore gives the exact identity
+
+$$
+D_{\rm rel}(\rho\Vert D)=D_{\rm rel}(\sigma\Vert d_c)
++\sum_i m_iD_{\rm rel}(\tau_i\Vert d_w)+S(P)-S(\rho).
+\tag{154.3}
+$$
+
+Also $S(P)-S(\rho)=D_{\rm rel}(\rho\Vert P)\ge0$. Indeed $\ker P\subseteq\ker\rho$: a vector in $\ker P$ has both projected components of zero $\rho$ quadratic form, hence both are annihilated by $\rho$. The block diagonal $\log P$ then has the same trace against $P$ and $\rho$ on its support. This proves the identity also at singularity. Subtract (154.3) from the two energy bounds to prove (154.1). $\square$
+
+## 155. Exact arbitrary cold-eigenbasis block minimum
+
+**Theorem 155.1 (strict classical-in-the-cold-basis inequality).** Every state $P$ of (153.4) obeys the exact decomposition
+
+$$
+\Delta(P)=\delta_c(\sigma)+\sum_i m_i\delta_w(\tau_i)+\mathcal G(P),
+\qquad \mathcal G(P)=E_c(P)-E_c^{(1)}(\sigma)\ge0.
+\tag{155.1}
+$$
+
+In this entire class, $\Delta(P)=0$ exactly at $P=D$. At each fixed actual cold marginal $\sigma$, its exact minimum is $\delta_c(\sigma)$, uniquely attained at $P=d_w\otimes\sigma$.
+
+Proof. Put $\eta_{ij}=\langle f_i,ef_j\rangle$. For $a\in\{\theta,1-\theta\}$ the cold mixed trace is
+
+$$
+\operatorname{Tr}P^aJ_cP^{1-a}J_c^\ast
+=\sum_{i,j}m_i^am_j^{1-a}|\eta_{ij}|^2
+\operatorname{Tr}(\tau_i^aV\tau_j^{1-a}V).
+\tag{155.2}
+$$
+
+The final factor is real, nonnegative and at most one by Schatten Hölder. The corresponding qubit mixed trace is precisely the same sum with that factor replaced by one. The affine cold trace agrees with the qubit trace because $V^2=I$. In particular, writing
+
+$$
+R_a=\sum_{i,j}m_i^am_j^{1-a}|\eta_{ij}|^2
+\left[1-\operatorname{Tr}(\tau_i^aV\tau_j^{1-a}V)\right],
+\qquad
+\mathcal G(P)=\gamma_c(t_c^{p-1}R_{1-\theta}+t_cR_\theta)
+\tag{155.3}
+$$
+
+makes every extra term explicit and nonnegative. For a term of nonzero weight, equality in its affinity holds exactly when $\tau_i=V\tau_jV$. To see this also for singular qubits, diagonalize the two density matrices. Scalar weighted Young bounds $x^ay^{1-a}$ by $ax+(1-a)y$, with equality exactly at $x=y$. The squared basis overlaps are doubly stochastic. Equality of the trace bound forces equal eigenvalues at every nonzero overlap, which is precisely equality of the two operators.
+
+The warm identity and entropy chain from §154 at $\rho=P$ now prove (155.1). If its value is zero, (153.3) forces $\sigma=d_c$ and every positive-mass $\tau_i=d_w$, giving $P=D$, also at equal temperatures. At fixed $\sigma$, the same strict warm deficits force these conditionals whenever the lower value $\delta_c(\sigma)$ is attained. Conversely $Vd_wV=d_w$ makes all affinities one and gives that value. A zero-mass block contributes nothing and does not alter matrix uniqueness. $\square$
+
+## 156. The actual Ky Fan equality face, including spectral ties
+
+**Theorem 156.1 (sharp cold-marginal face).** One always has $s\ge L$. If $s=L$, then $[Q,\rho]=0$, so $\rho=P$ and the original Wu inequality holds, with equality exactly at $\rho=D$. This includes all ranks, repeated joint eigenvalues and arbitrary complex cold eigenbases, for both signs and every finite pair of temperatures in (153.1).
+
+Proof. Ky Fan's rank-two minimum gives $\operatorname{Tr}Q\rho=s\ge\lambda_3+\lambda_4$. In a joint spectral eigenbasis $v_i$, let $b_i=\langle v_i,Qv_i\rangle\in[0,1]$. For any $\xi\in[\lambda_3,\lambda_2]$, $\sum_i b_i=2$ gives
+
+$$
+z=\sum_{i\le2}(\lambda_i-\xi)b_i
++\sum_{i>2}(\xi-\lambda_i)(1-b_i).
+\tag{156.1}
+$$
+
+All summands are nonnegative. If $z=0$, every eigendirection strictly above $\xi$ has $b_i=0$, and every one strictly below $\xi$ has $b_i=1$. A projection annihilates a direction with diagonal entry zero and fixes one with diagonal entry one. Thus these eigenspaces reduce $Q$. The remaining eigenspace has constant eigenvalue $\xi$ and also reduces $Q$, since the other eigenspaces do. Hence $[Q,\rho]=0$ even when a tie crosses the middle cut. Apply Theorem 155.1. $\square$
+
+## 157. Sharp transverse Frobenius displacement
+
+**Theorem 157.1 (spectrum-dependent sharp coefficient).** With $d=\lambda_1-\lambda_4$,
+
+$$
+\|\rho-P\|_{\rm HS}^2\le2d(s-L).
+\tag{157.1}
+$$
+
+For each strictly ordered spectrum, the coefficient $2d$ is attained asymptotically as $s-L\downarrow0$ by actual physical states with any prescribed cold eigenbasis.
+
+Proof. In the joint eigenbasis,
+
+$$
+\|[\rho,Q]\|_{\rm HS}^2
+=\sum_{i\ne j}(\lambda_i-\lambda_j)^2|Q_{ij}|^2,
+\qquad \sum_{j\ne i}|Q_{ij}|^2=b_i(1-b_i).
+$$
+
+Since $|\lambda_i-\lambda_j|\le d$ and $|\lambda_i-\lambda_j|\le|\lambda_i-\xi|+|\lambda_j-\xi|$, the first sum is at most $2d\sum_i|\lambda_i-\xi|b_i(1-b_i)$. Above $\xi$ use $b_i(1-b_i)\le b_i$ and below it use $b_i(1-b_i)\le1-b_i$. Equation (156.1) gives (157.1), because relative to $Q$ the commutator and $\rho-P$ have the same two off-diagonal blocks up to sign and hence the same Hilbert–Schmidt norm.
+
+For sharpness, start with bottom masses $\lambda_3,\lambda_4$ in the low cold block and top masses $\lambda_1,\lambda_2$ in the other. Put the $\lambda_1$ and $\lambda_4$ lines at opposite warm labels. Rotate just those lines with squared sine $u$. The off-diagonal coupling vanishes under the warm partial trace, and so, for $L+du\le1/2$, the actual least cold mass is $s=L+du$. Directly,
+
+$$
+z=du,\qquad \|\rho-P\|_{\rm HS}^2=2d^2u(1-u),
+\qquad \frac{\|\rho-P\|_{\rm HS}^2}{z}=2d(1-u).
+\tag{157.2}
+$$
+
+The construction is in the coordinates $|w\rangle\otimes f_i$ and therefore works in any chosen cold eigenbasis. The equal-spectrum case has $d=z=0$ and is immediate. $\square$
+
+## 158. Sharp entropy slope and physical top-bottom attainment
+
+**Theorem 158.1 (entropy cost of the true displacement).** Put $h(x)=-x\log x$, $h(0)=0$. If $\lambda_4>0$, then
+
+$$
+0\le S(P)-S(\rho)\le z\log(\lambda_1/\lambda_4).
+\tag{158.1}
+$$
+
+At all ranks and $z>0$ one has the floor-free bound
+
+$$
+S(P)-S(\rho)\le z\,[1+\log(2\lambda_1/z)],
+\tag{158.2}
+$$
+
+with value zero at $z=0$ by continuity. If
+
+$$
+0\le z\le\min(\lambda_3-\lambda_4,\lambda_1-\lambda_2),\qquad
+L+z\le1/2,\qquad z\le\lambda_1-\lambda_4,
+\tag{158.3}
+$$
+
+the exact maximum of $S(P)-S(\rho)$ over joint states with this spectrum and actual least cold mass $L+z$ is
+
+$$
+\Psi_\lambda(z)=h(\lambda_4+z)+h(\lambda_1-z)-h(\lambda_4)-h(\lambda_1).
+\tag{158.4}
+$$
+
+In particular the slope in (158.1) is sharp at every strictly ordered faithful spectrum.
+
+Proof. Let $l_1\ge l_2$ and $u_1\ge u_2$ be the eigenvalues of the low and high compressions, respectively. Cauchy interlacing gives
+
+$$
+l_1\ge\lambda_3,\quad l_2\ge\lambda_4,\quad
+u_1\le\lambda_1,\quad u_2\le\lambda_2,\qquad
+\sum_i(l_i-\lambda_{i+2})=\sum_i(\lambda_i-u_i)=z,
+\tag{158.5}
+$$
+
+These are bounds for the two separately labeled blocks even if their eigenvalues interleave. Upper tangents to $h$ at the joint eigenvalues give
+
+$$
+\sum_i[h(l_i)-h(\lambda_{i+2})]\le(-1-\log\lambda_4)z,
+\qquad
+\sum_i[h(u_i)-h(\lambda_i)]\le(1+\log\lambda_1)z.
+$$
+
+Adding proves (158.1). For (158.2), write $l_i=\lambda_{i+2}+e_i$, $e_i\ge0$, $e_1+e_2=z$. The elementary subadditivity $h(x+y)\le h(x)+h(y)$ bounds the low increment by $h(e_1)+h(e_2)\le z\log(2/z)$. The high tangent estimate is unchanged, yielding the displayed $+1$ as well as the logarithm. If a high eigenvalue is zero its decrement is zero; positive high masses obey the same tangent bound. Thus the proof includes singularity.
+
+Before the low entries meet, decreasing $h'$ makes it optimal to spend all low increment on $\lambda_4$. Before the high entries meet, the same derivative comparison makes it optimal to remove all high decrement from $\lambda_1$. More explicitly, for low increment $e$ on $\lambda_3$ the derivative of $h(\lambda_3+e)+h(\lambda_4+z-e)$ is nonpositive under (158.3), so its maximum is at $e=0$. For high decrement $v$ from $\lambda_2$, the derivative of $h(\lambda_1-z+v)+h(\lambda_2-v)$ is nonpositive, so its maximum is at $v=0$. This gives (158.4) as an upper bound using only (158.5).
+
+It is physically attained by the top-bottom rotation in (157.2) with $u=z/(\lambda_1-\lambda_4)$. Its marginal is diagonal with masses $L+z,1-L-z$, while pinching gives exactly $\lambda_3,\lambda_4+z$ in the low block and $\lambda_1-z,\lambda_2$ in the high block. Continuity handles zero masses, and the zero-spread case has $z=0$. Differentiating (158.4) at zero when faithful gives $\log(\lambda_1/\lambda_4)$. After either pair meets, a concave allocation with the block sums and the interlacing constraints remains an upper bound, but (158.4) is asserted only before that water filling. $\square$
+
+## 159. Necessary tests for nonpositive states
+
+**Corollary 159.1 (coupled marginal and conditional test).** A faithful state with $\Delta(\rho)\le0$ must satisfy
+
+$$
+\delta_c(\sigma)+\sum_i m_i\delta_w(\tau_i)
+\le\alpha z\log(\lambda_1/\lambda_4).
+\tag{159.1}
+$$
+
+The right side can be replaced by $\alpha\Psi_\lambda(z)$ under (158.3), or by $\alpha z[1+\log(2\lambda_1/z)]$ at every rank. The conditional term can be retained exactly or bounded below by $[A_p(\beta_w)-\alpha]\sum_i m_iD_{\rm rel}(\tau_i\Vert d_w)$.
+
+Proof. Combine (154.1), (153.3) and Theorem 158.1. All terms belong to the same actual state, actual cold marginal and its actual conditional warm blocks. $\square$
+
+## 160. The exact cubic cold polynomial at the named colder site
+
+For the rest of this append set $p=3$, $t_w=2$, $t_c=16$, so $\beta_w=\log8$, $\beta_c=\log4096$, and use the CAR sign $V=Z$ for the inherited residual problem. The scalar cold estimates themselves also hold for $V=I$. Put
+
+$$
+\gamma=\frac9{4\cdot4097},\quad \alpha=\frac{255}{1456\log2},\quad
+g=\frac{765}{364},\quad a=\frac1{4097},\quad
+q=\operatorname{Tr}\sigma|0\rangle\langle0|.
+\tag{160.1}
+$$
+
+Thus $q$ is the empty occupation of the physically colder site, while $s$ is its least eigenvalue. They are different data.
+
+**Lemma 160.1 (cold polynomial with arbitrary phase).** For $0\le s<1/2$, let $x=(s/(1-s))^{1/3}$ and $v=(q-s)/(1-2s)$. The physical range is $0\le v\le1$, and
+
+$$
+\begin{gathered}
+\delta_c(\sigma)=A(x)+B(x)v+C(x)v^2,\\
+e_0=\gamma\frac{(16x-1)^2(16x+1)}{1+x^3},\quad
+A=e_0-\alpha\log(4097/4096)-gs+\alpha H_b(s),\\
+B=2[g(s-a)-e_0],\quad
+C=272\gamma\frac{(1-x)^2(1+x)}{1+x^3},\quad
+H_b(s)=-s\log s-(1-s)\log(1-s).
+\end{gathered}\tag{160.2}
+$$
+
+Proof. If $v$ is the squared physical-empty component of the high eigenline of $\sigma$, then $q=s+(1-2s)v$. The four squared jump entries in low-to-high eigenbasis order are $v(1-v),(1-v)^2,v^2,v(1-v)$, independently of the complex phase. Substitute roots $(x,1)/(1+x^3)^{1/3}$ in the target-first cubic cell (153.2). Its constant energy is $e_0$; collecting the other terms and the exact Gibbs field gives (160.2), using $\gamma\cdot3825=g(1-2a)$ and $\alpha\log4096=g$. This retains the true entropy and normalization. $\square$
+
+## 161. A closed rational cold rectangle certificate
+
+**Lemma 161.1 (strict cold rectangle floor).** Throughout the closed rectangle
+
+$$
+0\le x\le3/25,\qquad 1/25\le q\le11/200,
+\tag{161.1}
+$$
+
+the polynomial (160.2) satisfies $\delta_c(\sigma)>1/5000$.
+
+Proof. The byte-preserved [exact author replay](../../wu-phase-complete-orbit-20261205/ky-fan/author/transverse-strip-replay.py) is a terminating rational certificate for this assertion. Here are its enclosures and coverage rule. For rational $y\in[1,2]$, put $b=(y-1)/(y+1)$; then
+
+$$
+2\sum_{k=0}^{23}\frac{b^{2k+1}}{2k+1}\le\log y
+\le2\sum_{k=0}^{23}\frac{b^{2k+1}}{2k+1}
++\frac{2b^{49}}{49(1-b^2)}.
+\tag{161.2}
+$$
+
+This is the positive atanh series with its geometric tail. Reduce a positive rational argument exactly by powers of two to $[1,2]$; for an argument below one negate the reciprocal bounds. Denote these rational brackets by $\ell_-,\ell_+$. In particular $\alpha_-=255/(1456\ell_+(2))\le\alpha\le255/(1456\ell_-(2))=\alpha_+$ and $H_-(s)=-\sum_{m=s,1-s;,m>0}m\ell_+(m)\le H_b(s)$.
+
+On a cell $[x_-,x_+]\times[q_-,q_+]$, let $n_\pm=1+x_\pm^3$, $s_\pm=x_\pm^3/n_\pm$, and
+
+$$
+\begin{gathered}
+\varepsilon_- =\max(0,1-16x_+,16x_--1),\quad
+\varepsilon_+=\max(|1-16x_-|,|1-16x_+|),\\
+e_- =\gamma\varepsilon_-^2(1+16x_-)/n_+,\quad
+e_+=\gamma\varepsilon_+^2(1+16x_+)/n_-,\\
+A_-=e_--\alpha_+\ell_+(4097/4096)-gs_++\alpha_-H_-(s_-),\\
+C_-=272\gamma(1-x_+)^2(1+x_-)/n_+,\\
+v_-=(q_--s_+)/(1-2s_+),\quad v_+=(q_+-s_-)/(1-2s_-),\quad
+B_-=2[g(s_--a)-e_+].
+\end{gathered}\tag{161.3}
+$$
+
+Here $s\mapsto H_b(s)$ increases below $1/2$, and $v$ increases with $q$ and decreases with $s$ for these $q<1/2$. The replay checks $v_->0$. Every replacement therefore gives the lower bound
+
+$$
+\delta_c(\sigma)\ge A_-+\min(B_-v_-,B_-v_+)+C_-v_-^2.
+\tag{161.4}
+$$
+
+Accept a cell only if this rational number is strictly greater than $1/5000$. Otherwise bisect at the midpoint in the coordinate with larger relative width, comparing $(x_+-x_-)/(3/25)$ and $(q_+-q_-)/(3/200)$, taking $x$ at a tie. Both closed children cover their parent. The fresh exact replay accepts all 719 leaves at maximum depth 15 and exits zero. Thus it checks the whole closed rectangle, including its boundary and $x=0$, using no floating-point acceptance test. The inequality (161.4), series remainder and finite exhaustive bisection prove the assertion. $\square$
+
+## 162. Uniform cold occupation coercivity through Gibbs
+
+**Theorem 162.1 (quadratic occupation floor).** For every actual qubit with $s\le9/1000$ and every physical $q$, including zero eigenvalues,
+
+$$
+\delta_c(\sigma)\ge\frac{(q-a)^2}{20},\qquad a=1/4097.
+\tag{162.1}
+$$
+
+Proof. Put $\kappa=1/20$, $d_s=s-a$, $c_s=1-2s$. Subtracting $\kappa(q-a)^2=\kappa(d_s+c_sv)^2$ from (160.2) gives coefficients
+
+$$
+A'=A-\kappa d_s^2,\quad J=(g-\kappa c_s)d_s-e_0,\quad
+C'=C-\kappa c_s^2,
+\qquad A'+2Jv+C'v^2.
+\tag{162.2}
+$$
+
+It suffices to prove $C'>0$ and $A'C'\ge J^2$, since completion of the square then proves the inequality even for every real $v$. The hypothesis implies $x<11/50$, checked by $9/1000<(11/50)^3/[1+(11/50)^3]$.
+
+First handle the central chart $b_-=1/20\le x\le b_+=3/40$, containing $x_0=1/16$. The diagonal identity is $A=e_0-\alpha D_{\rm bin}(s\Vert a)$. Applying $\log y\le y-1$ to its two terms gives $D_{\rm bin}(s\Vert a)\le(s-a)^2/[a(1-a)]$. Also
+
+$$
+\frac{|s-a|}{|x-x_0|}=\frac{x^2+xx_0+x_0^2}{(1+x^3)(1+x_0^3)}\le M_s:=b_+^2+b_+x_0+x_0^2,
+\qquad
+\frac{e_0}{(x-x_0)^2}=\frac{256\gamma(1+16x)}{1+x^3}.
+\tag{162.3}
+$$
+
+Set
+
+$$
+\begin{gathered}
+E_-=256\gamma(1+16b_-)/(1+b_+^3),\quad E_+=256\gamma(1+16b_+),\quad
+r_0=\max(x_0-b_-,b_+-x_0),\\
+K_-=E_--[\alpha_+/(a(1-a))+\kappa]M_s^2,\quad
+J_+=(g+\kappa)M_s+E_+r_0,\\
+C_0=272\gamma(1-b_+)^2(1+b_-)/(1+b_+^3)-\kappa.
+\end{gathered}\tag{162.4}
+$$
+
+Then $A'\ge K_-(x-x_0)^2$, $|J|\le J_+|x-x_0|$, and $C'\ge C_0$. With the rational $\alpha_+$ of (161.2), direct rational arithmetic, also executed in `verify_occupation_coercivity`, gives $K_->0$, $C_0>0$ and $K_-C_0>J_+^2$. At $x=x_0$, $d_s=e_0=A'=J=0$ exactly and the positive quadratic coefficient remains. This proves the central chart, including Gibbs itself, without an interval subdivision around a vanishing determinant.
+
+On $[0,b_-]$ and $[b_+,11/50]$, use the one-dimensional enclosures $s_\pm,e_\pm,A_-,C_-$ in (161.3). Let $d_\pm=s_\pm-a$ and $f_\pm=g-\kappa(1-2s_\pm)$; let $M_-,M_+$ be the minimum and maximum of the four products $d_if_j$ with $i,j\in\{-,+\}$. Then
+
+$$
+\begin{gathered}
+\widehat A=A_--\kappa\max(|d_-|,|d_+|)^2\le A',\quad
+\widehat C=C_--\kappa\le C',\\
+|J|\le\widehat J:=\max(|M_--e_+|,|M_+-e_-|).
+\end{gathered}\tag{162.5}
+$$
+
+Accept an interval only when $\widehat C>0$ and $\widehat A\widehat C>\widehat J^2$, and otherwise bisect into both closed midpoint children. The same exact author replay terminates on all 43 complementary leaves at maximum depth eight. Its rational comparisons establish a positive determinant there. Together the three closed charts cover $[0,11/50]$, proving (162.1). $\square$
+
+## 163. Newly positive physical interior strips in the residual box
+
+**Theorem 163.1 (uniform and parabolic positive strips).** In the faithful CAR residual root box of [#451, §§136–140](#136-full-rank-physical-exterior-at-the-original-wu-odds), write the ordered roots and actual occupations as
+
+$$
+\begin{gathered}
+(r_1,r_2,r_3,r_4)=(r,1,c,d),\quad T=1+r^3+c^3+d^3,\quad\lambda_i=r_i^3/T,\\
+49/25<r<51/25,\quad7/100<c<1/5,\quad4/25<d/c<41/50,\\
+1/10240<q<2724999/50000000,\quad z=s-L\ge0.
+\end{gathered}\tag{163.1}
+$$
+
+Then the following strict normalized deficit bounds hold for arbitrary physical complex eigenframes:
+
+$$
+\begin{aligned}
+q\ge1/25,\quad z\le1/15000&\quad\Longrightarrow\quad\Delta(\rho)>1/100000,\\
+q\ge1/25,\quad z\le1/25000&\quad\Longrightarrow\quad\Delta(\rho)>1/25000.
+\end{aligned}\tag{163.2}
+$$
+
+Also, throughout (163.1), if $q\ne a$ and
+
+$$
+z\le\frac{(q-a)^2}{100},
+\tag{163.3}
+$$
+
+then $\Delta(\rho)>(q-a)^2/100>0$. In particular these statements include genuinely interior $s>L$ states, and use the physically colder site's named occupation $q$ rather than $s$.
+
+Proof. The inherited actual spectral fractions in (140.2) give $L<3/2000$, $\lambda_1<179/200$ and $d>7/625$. Hence
+
+$$
+\alpha\log(\lambda_1/\lambda_4)
+=\alpha\log((r/d)^3)<4,
+\tag{163.4}
+$$
+
+as checked with (161.2) at the rational upper ratio $[(51/25)/(7/625)]^3$. For either uniform strip, $s=L+z<3/2000+1/15000<(3/25)^3/[1+(3/25)^3]$, and $q<11/200$. Lemma 161.1 applies. Theorem 154.1 permits discarding its nonnegative warm conditionals. Using (158.1) and (163.4) proves the narrower margin
+
+$$
+\Delta>1/5000-4/25000=1/25000.
+$$
+
+For the wider strip use (158.2). The function $z[1+\log(2b/z)]$ increases for $0<z<2b$, and the exact replay checks
+
+$$
+\alpha_+\frac1{15000}\left[1+\ell_+\left(2\frac{179}{200}\,15000\right)\right]
+<\frac{19}{100000}.
+\tag{163.5}
+$$
+
+Thus $\Delta>1/5000-19/100000=1/100000$. At $z=0$ the entropy cost is zero directly.
+
+For the parabolic strip, the inherited occupation range $q<11/200$ gives $|q-a|<11/200$, hence $s<3/2000+(11/200)^2/100<9/1000$. Theorem 162.1 and (163.4) therefore give
+
+$$
+\Delta\ge\frac{(q-a)^2}{20}-\alpha z\log(\lambda_1/\lambda_4)
+>\frac{(q-a)^2}{20}-4z\ge\frac{(q-a)^2}{100}
+$$
+
+when $z>0$. At $z=0$, (154.1) gives the stronger $\Delta\ge(q-a)^2/20>(q-a)^2/100$. This also shows the parabolic statement does not need to assume the nonpositive-state conditioning (140.1): its own hypotheses already imply the required actual marginal range.
+
+The strips are physically nonempty away from the face. For example take roots $(2,1,1/8,3/40)$, normalize their cubes, put the top and bottom lines at opposite warm and cold coordinates, and perform the rotation of (157.2) with $z=1/30000$. Then conjugate the cold factor by $\left(\begin{smallmatrix}40&9\\-9&40\end{smallmatrix}\right)/41$. Its true marginal is this conjugation of $\operatorname{diag}(L+z,1-L-z)$ and its actual occupation is
+
+$$
+q=(L+z)+(1-2L-2z)\frac{81}{1681}
+=\frac{175981396861}{3631918170000}.
+$$
+
+The independent literal-matrix checker verifies the strict root box, $s<1/2$, (158.3), the inherited occupation interval and $q\ge1/25$. Thus both uniform strips apply to an actual faithful state with $z>0$. The same family at sufficiently smaller positive $z$ also satisfies the parabolic criterion, since $q-a$ stays bounded away from zero. $\square$
+
+## 164. Exact first variation and the limitation of direct pinch comparison
+
+**Proposition 164.1 (faithful signed derivative obstruction).** The original CAR deficit need not satisfy $\Delta(\rho)\ge\Delta(P)-C(s-L)$ for a locally uniform finite $C$, even on a faithful physical neighborhood in (163.1). This is an obstruction to comparison with the state's own pinch, not a negative physical deficit.
+
+Proof. For faithful cold blocks $A=s\tau_0$, $B=(1-s)\tau_1$ and an off-block direction $H=\left(\begin{smallmatrix}0&X\\X^\ast&0\end{smallmatrix}\right)$ with $\operatorname{Tr}X=0$, define
+
+$$
+T_a(X)=\sum_{i,j}f_a^{[1]}(\mu_i,\nu_j)\Pi_iX\Theta_j,\quad
+f_a(t)=t^a,\quad
+f_a^{[1]}(u,v)=\begin{cases}(u^a-v^a)/(u-v),&u\ne v,\\au^{a-1},&u=v,\end{cases}
+\tag{164.1}
+$$
+
+where $\Pi_i,\Theta_j$ are the spectral projections of $A,B$. Differentiating both powers, with the two off-block orientations paired, gives
+
+$$
+\begin{aligned}
+D\!\left[\operatorname{Tr}R^aJ_cR^{1-a}J_c^\ast\right]_{R=P}[H]
+=2\operatorname{Re}\operatorname{Tr}\big[&T_a(X)^\ast(J_cP^{1-a}J_c^\ast)_{01}\\
+&+T_{1-a}(X)^\ast(J_c^\ast P^aJ_c)_{01}\big].
+\end{aligned}\tag{164.2}
+$$
+
+The affine energy derivative is zero when the cold partial trace vanishes. Both mixed traces in (153.2), with their original coefficients, must be retained.
+
+For an exact fixture, use cold-low-first, warm-within-block coordinates, root list $(3/40,1/8,1,2)$, $T_0$ the sum of their cubes, and unnormalized $P_0$ the diagonal matrix of these cubes. Let $H_0$ have off-block $X=\operatorname{diag}(1,-1)$. Use the physical cold basis matrix
+
+$$
+F=\frac1{101}\begin{pmatrix}99&20\\-20&99\end{pmatrix}.
+\tag{164.3}
+$$
+
+Permute back to warm-first order and conjugate the cold factor by $F$ to obtain the actual physical density from $(P_0+uH_0)/T_0$. For all sufficiently small real $u$ it is faithful. Both physical partial traces of $H_0$ vanish, so both actual marginals and Gibbs fields stay constant; its cold-eigenbasis pinch stays exactly $P_0/T_0$. Reflection in the cold split makes its warm energy even, while the entropy derivative at zero is zero by the off-block trace. Its four diagonal eigenvalues are simple, so their first derivatives vanish and $s-L=O(u^2)$.
+
+The byte-preserved [rational signed derivative replay](../../wu-phase-complete-orbit-20261205/ky-fan/author/first-variation-replay.py) computes the exact nonzero $\Delta'(0)$ directly from the two mixed power derivatives. It also verifies normalization, the strict root ratios of (163.1), the inherited strict $q$ interval, and a positive $u^2$ coefficient for $s-L$. Its exact outputs are $\Delta'(0)=159557713920000/7583950664487623621$ and the $u^2$ coefficient $740556800/5923634769$. One sign of $u$ therefore lowers $\Delta$ linearly from its own pinch while $z$ is only quadratic. No fixed finite $C$ can give the proposed comparison. The energy/marginal comparison of §154 and entropy proof of §158 do not make that comparison and have no such derivative premise. No general statement about a first-order loss at Gibbs is inferred. $\square$
+
+## 165. Ky Fan provenance, reviews and exact formalization scope
+
+The byte-preserved author sources are [proof.txt](../../wu-phase-complete-orbit-20261205/ky-fan/author/proof.txt), using its §§1,2,4, and [entropy-transverse.txt](../../wu-phase-complete-orbit-20261205/ky-fan/author/entropy-transverse.txt), using its stronger marginal/entropy argument. The earlier Hessian route in author §3 remains archival context and is not a premise of this numbered append. The original [strip/coercivity replay](../../wu-phase-complete-orbit-20261205/ky-fan/author/transverse-strip-replay.py) and [first-variation replay](../../wu-phase-complete-orbit-20261205/ky-fan/author/first-variation-replay.py) are unchanged. Their final-layout outputs and exact input hashes are retained in the [acceptance manifest](../../wu-phase-complete-orbit-20261205/ky-fan/acceptance.json).
+
+The [focused independent audit](../../wu-phase-complete-orbit-20261205/ky-fan/strip-review/audit.txt) approves the scoped author claims with no required mathematical repair. It reread the original normalization, checked the all-rank true-marginal proof, sharp physical attainment and strict domains, and executed both exact author scripts. Its [separate checker](../../wu-phase-complete-orbit-20261205/ky-fan/strip-review/independent-check.py) imports no author implementation: it derives the angular polynomial, transforms the derivative fixture into literal physical warm-first coordinates, verifies both fixed partial traces, and certifies coercivity on 2,048 fixed closed cells plus the analytic central chart. Its final-layout output matches its supplied terminal output exactly. The [reviewed-source hashes](../../wu-phase-complete-orbit-20261205/ky-fan/reviewed-source-hashes.json) match all four author files byte for byte against the complete successful reads captured during that review, without duplicating raw tool logs. The [terminal receipts](../../wu-phase-complete-orbit-20261205/ky-fan/review-terminals.json) and archived result bind the review to the exact source hashes. The supplementary Hessian estimate in author §3 was outside this focused certification.
+
+The independent [face derivation and overlap audit](../../wu-phase-complete-orbit-20261205/ky-fan/face-review/audit.txt) and [earlier transverse approach](../../wu-phase-complete-orbit-20261205/ky-fan/prior-transverse/proof.txt) each completed with carrier exit zero and a `propose` result. They are independent prior approaches, not approvals of this final manuscript. The face derivation separately proves the cubic signed remainder, strictness, a quantitative mismatch penalty and the Ky Fan bridge, while identifying the §45.1 overlap. The transverse approach separately constructs smaller positive-width strips and a nonzero signed derivative; its additional thermal-Hessian discussion is not a premise of the numbered proofs here. Their exact proofs, scripts, results and source pins retain that attribution; review-only deductions are not promoted to numbered claims.
+
+The [Pro method review](../../wu-phase-complete-orbit-20261205/ky-fan/pro-method-review.txt) reached terminal `stop` and `[DONE]` through the observed oracle Pro-pool route. It isolates a possible first-derivative obstacle to the proposed direct rotation/interference absorption; it does not execute or certify the new numerical strip, and its proposed continuation estimates are not used here. Proposition 164.1 supplies the separate verified nonzero derivative fixture. The complete raw stream stays in the author's durable directory; its hash and request/text hashes are preserved in the [compact method receipt](../../wu-phase-complete-orbit-20261205/ky-fan/pro-method-receipt.json). A [fresh unversioned arXiv abstract check](../../wu-phase-complete-orbit-20261205/ky-fan/arxiv-check.json) on 5 December 2026 still lists only v1; the mathematical source remains the original (3.54)–(3.55).
+
+Wu retains credit for the original theorem, conjecture, normalization, coefficient and one-qubit theorem. The published inputs are all-real Lemmas 3.1,3.2,11.1, [global-marginal §39.1](WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md) for Lieb-concavity pinching and [§45](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md) for prior marginal comparisons, #451's three-variable exterior box and actual faithful marginal conditioning, and #452's independent parity interpolation. Standard finite-dimensional spectral calculus, Schatten Hölder, Ky Fan, Cauchy interlacing and entropy concavity are used explicitly above. At cubic exponent the nonnegativity of the cold-classical class already follows from §45.1; this append gives its explicit signed remainder, fixed-marginal exact minimum and Ky Fan equality bridge, rather than claiming its first positivity proof. The all-real statements use the separately published all-real qubit equality input. The sharp displacement/entropy attainments and new coupled strips are repository-derived deductions; no exhaustive literature-priority claim is made. Author, independent review and editorial expansions have separate attribution in the archive.
+
+The exact new formalization candidates for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are Theorems 154.1–158.1, Corollary 159.1, Lemmas 160.1–161.1, Theorems 162.1–163.1 and Proposition 164.1, with the literal jumps, physical marginals, all-real scope and explicit specializations stated here. Native ingestion preserves them as outstanding; it supplies no Lean/kernel proof, frozen membership or official all-density acceptance. The general faithful box, the full arbitrary-sign/multimode inequality (3.54) and Conjecture 3.14 remain open. At $q=a$ the parabolic strip does not assert strict positivity; the exact Gibbs state has deficit zero. GPU and Lean compilation are absent from this delivery.
+
+## 追加锚（本行以下为增补区）

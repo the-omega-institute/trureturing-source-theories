@@ -1,0 +1,50 @@
+## 153. True cold marginals after the parity interpolation
+
+This append follows [Theory #452](https://github.com/the-omega-institute/trureturing-source-theories/pull/452), accepted revision `99886e73f04d3a8632ef2b42f9ba67cc85b964a0`, without changing any earlier manuscript or atom bytes. The source problem remains [Jinsong Wu, arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The cubic marginal/conditional comparison is inherited from the proof of occupation-transfer Theorem 45.1; its all-real extension and the new displacement refinements are written explicitly below. Sections 154–159 concern every real $p>1$, arbitrary finite $\beta_w,\beta_c\ge0$, both two-site exchange signs, and arbitrary complex density matrices, including singular and repeated spectra. The letters $w,c$ name the two tensor factors; their temperatures need not be ordered in these general results. Sections 160–164 specialize to the physically colder named site $c$ at cube-root odds $(t_w,t_c)=(2,16)$.
+
+Use the declared warm-first occupation gauge and ordinary tensor partial traces:
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+J_w=e\otimes I,\quad J_c=V\otimes e,\quad V\in\{I,Z\},\\
+d_j=\operatorname{diag}(a_j,1-a_j),\quad a_j=(1+e^{\beta_j})^{-1},\quad D=d_w\otimes d_c,\\
+\theta=1/p,\quad t_j=e^{\beta_j/p},\quad p'=p/(p-1),\quad
+\gamma_j=\frac{pp'}{2(1+t_j^p)},\quad
+\alpha=A_p(\max(\beta_w,\beta_c)),\\
+\Delta(\rho)=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert D),\quad
+D_{\rm rel}(R\Vert S)=\operatorname{Tr}R(\log R-\log S).
+\end{gathered}\tag{153.1}
+$$
+
+Here $V=Z$ is the CAR sign and $V=I$ the commuting sign. Zero eigenvalues have the continuous entropy convention. [All-real Lemma 3.2](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#3-coefficient-order-and-directed-real-power-energy) gives the original normalized energy, with the lowering target first:
+
+$$
+\begin{aligned}
+E_j(R)={}&\gamma_j\operatorname{Tr}R(t_j^pJ_jJ_j^\ast+J_j^\ast J_j)\\
+&-\gamma_j\left[t_j^{p-1}\operatorname{Tr}R^{1-\theta}J_jR^\theta J_j^\ast
++t_j\operatorname{Tr}R^\theta J_jR^{1-\theta}J_j^\ast\right].
+\end{aligned}\tag{153.2}
+$$
+
+Write $E_j^{(1)}$ for this same one-qubit functional with jump $e$, and $\delta_j(R)=E_j^{(1)}(R)-\alpha D_{\rm rel}(R\Vert d_j)$ for normalized qubits. Wu's one-mode theorem, coefficient ordering in all-real Lemma 3.1 and strict equality in [all-real Lemma 11.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#11-sharp-exceptional-margin-and-repeated-middle-equalities) imply
+
+$$
+\delta_j(R)\ge[A_p(\beta_j)-\alpha]D_{\rm rel}(R\Vert d_j)\ge0,
+\qquad \delta_j(R)=0\ \Longleftrightarrow\ R=d_j.
+\tag{153.3}
+$$
+
+For a trace-one $\rho\ge0$, let $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4\ge0$ be its joint eigenvalues. Put $\sigma=\operatorname{Tr}_w\rho$, $s=\lambda_{\min}(\sigma)$, $L=\lambda_3+\lambda_4$ and $z=s-L$. Choose any orthonormal eigenbasis $f_0,f_1$ of $\sigma$ with $f_0$ a low line, and define
+
+$$
+\begin{gathered}
+Q=I\otimes|f_0\rangle\langle f_0|,\quad
+P=Q\rho Q+(I-Q)\rho(I-Q),\\
+P=\sum_{i=0}^1 m_i\tau_i\otimes|f_i\rangle\langle f_i|,
+\qquad (m_0,m_1)=(s,1-s).
+\end{gathered}\tag{153.4}
+$$
+
+A zero-mass conditional is omitted. Both actual physical marginals of $P$ equal those of $\rho$. At $s=1/2$ any such basis can be chosen. No cold occupation is identified with $s$ and no joint eigenframe is identified with a marginal eigenbasis. For a nonzero positive observable $X$, $G=D^{1/(2p)}$, $T_X=\operatorname{Tr}(GXG)^p$ and $\rho=(GXG)^p/T_X$ recover exactly the original homogeneous deficit $T_X\Delta(\rho)$ in (3.54); singular densities describe its continuous PSD extension.
+

@@ -1,0 +1,34 @@
+**Proposition 164.1 (faithful signed derivative obstruction).** The original CAR deficit need not satisfy $\Delta(\rho)\ge\Delta(P)-C(s-L)$ for a locally uniform finite $C$, even on a faithful physical neighborhood in (163.1). This is an obstruction to comparison with the state's own pinch, not a negative physical deficit.
+
+Proof. For faithful cold blocks $A=s\tau_0$, $B=(1-s)\tau_1$ and an off-block direction $H=\left(\begin{smallmatrix}0&X\\X^\ast&0\end{smallmatrix}\right)$ with $\operatorname{Tr}X=0$, define
+
+$$
+T_a(X)=\sum_{i,j}f_a^{[1]}(\mu_i,\nu_j)\Pi_iX\Theta_j,\quad
+f_a(t)=t^a,\quad
+f_a^{[1]}(u,v)=\begin{cases}(u^a-v^a)/(u-v),&u\ne v,\\au^{a-1},&u=v,\end{cases}
+\tag{164.1}
+$$
+
+where $\Pi_i,\Theta_j$ are the spectral projections of $A,B$. Differentiating both powers, with the two off-block orientations paired, gives
+
+$$
+\begin{aligned}
+D\!\left[\operatorname{Tr}R^aJ_cR^{1-a}J_c^\ast\right]_{R=P}[H]
+=2\operatorname{Re}\operatorname{Tr}\big[&T_a(X)^\ast(J_cP^{1-a}J_c^\ast)_{01}\\
+&+T_{1-a}(X)^\ast(J_c^\ast P^aJ_c)_{01}\big].
+\end{aligned}\tag{164.2}
+$$
+
+The affine energy derivative is zero when the cold partial trace vanishes. Both mixed traces in (153.2), with their original coefficients, must be retained.
+
+For an exact fixture, use cold-low-first, warm-within-block coordinates, root list $(3/40,1/8,1,2)$, $T_0$ the sum of their cubes, and unnormalized $P_0$ the diagonal matrix of these cubes. Let $H_0$ have off-block $X=\operatorname{diag}(1,-1)$. Use the physical cold basis matrix
+
+$$
+F=\frac1{101}\begin{pmatrix}99&20\\-20&99\end{pmatrix}.
+\tag{164.3}
+$$
+
+Permute back to warm-first order and conjugate the cold factor by $F$ to obtain the actual physical density from $(P_0+uH_0)/T_0$. For all sufficiently small real $u$ it is faithful. Both physical partial traces of $H_0$ vanish, so both actual marginals and Gibbs fields stay constant; its cold-eigenbasis pinch stays exactly $P_0/T_0$. Reflection in the cold split makes its warm energy even, while the entropy derivative at zero is zero by the off-block trace. Its four diagonal eigenvalues are simple, so their first derivatives vanish and $s-L=O(u^2)$.
+
+The byte-preserved [rational signed derivative replay](../../wu-phase-complete-orbit-20261205/ky-fan/author/first-variation-replay.py) computes the exact nonzero $\Delta'(0)$ directly from the two mixed power derivatives. It also verifies normalization, the strict root ratios of (163.1), the inherited strict $q$ interval, and a positive $u^2$ coefficient for $s-L$. Its exact outputs are $\Delta'(0)=159557713920000/7583950664487623621$ and the $u^2$ coefficient $740556800/5923634769$. One sign of $u$ therefore lowers $\Delta$ linearly from its own pinch while $z$ is only quadratic. No fixed finite $C$ can give the proposed comparison. The energy/marginal comparison of §154 and entropy proof of §158 do not make that comparison and have no such derivative premise. No general statement about a first-order loss at Gibbs is inferred. $\square$
+

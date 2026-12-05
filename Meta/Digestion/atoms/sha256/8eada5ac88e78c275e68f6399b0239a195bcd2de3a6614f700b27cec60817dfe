@@ -1,0 +1,37 @@
+**Theorem 154.1 (global true-marginal energy and deficit comparison).** Under (153.1)–(153.4), at every rank,
+
+$$
+\begin{gathered}
+E_c(\rho)\ge E_c^{(1)}(\sigma),\qquad
+E_w(\rho)\ge E_w(P)=\sum_i m_iE_w^{(1)}(\tau_i),\\
+\Delta(\rho)\ge\delta_c(\sigma)+\sum_i m_i\delta_w(\tau_i)
+-\alpha\,[S(P)-S(\rho)],\qquad S(R)=-\operatorname{Tr}R\log R.
+\end{gathered}\tag{154.1}
+$$
+
+The first lower bound is attained at $d_w\otimes\sigma$ for every prescribed $\sigma$.
+
+Proof. For $0<a<1$, Lieb's joint trace concavity makes $R\mapsto\operatorname{Tr}R^aJR^{1-a}J^\ast$ concave. Both mixed traces in (153.2) have negative coefficients and the remaining term is affine. Thus each energy is convex and homogeneous of degree one, continuously also on the PSD boundary.
+
+Let $\mathcal P_w$ pinch in the physical warm occupation basis, that is, average conjugation by $Z\otimes I$. This conjugation commutes with $J_c=V\otimes e$, so it leaves the cold energy invariant. Convexity gives $E_c(\rho)\ge E_c(\mathcal P_w\rho)$. If the two warm blocks have masses $w_k$ and normalized cold states $S_k$, the sign $\pm e$ in each block cancels in both mixed traces. Hence
+
+$$
+E_c(\mathcal P_w\rho)=\sum_k w_kE_c^{(1)}(S_k)
+\ge E_c^{(1)}\left(\sum_k w_kS_k\right)=E_c^{(1)}(\sigma).
+\tag{154.2}
+$$
+
+This uses the unchanged true marginal, rather than an eigenvalue surrogate. At $d_w\otimes\sigma$, the identity $Vd_wV=d_w$ makes each warm affinity $\operatorname{Tr}d_w^aVd_w^{1-a}V$ equal one; equality follows directly in (153.2).
+
+Separately, conjugation by $I\otimes(|f_0\rangle\langle f_0|-|f_1\rangle\langle f_1|)$ commutes with $J_w$. Convexity gives the warm comparison, and its block identity follows by homogeneity. This reflection need not preserve the cold energy, and no such assertion is used.
+
+The Gibbs field $\operatorname{Tr}\rho\log D$ depends only on the two unchanged marginals. The direct-sum entropy formula for $P$ therefore gives the exact identity
+
+$$
+D_{\rm rel}(\rho\Vert D)=D_{\rm rel}(\sigma\Vert d_c)
++\sum_i m_iD_{\rm rel}(\tau_i\Vert d_w)+S(P)-S(\rho).
+\tag{154.3}
+$$
+
+Also $S(P)-S(\rho)=D_{\rm rel}(\rho\Vert P)\ge0$. Indeed $\ker P\subseteq\ker\rho$: a vector in $\ker P$ has both projected components of zero $\rho$ quadratic form, hence both are annihilated by $\rho$. The block diagonal $\log P$ then has the same trace against $P$ and $\rho$ on its support. This proves the identity also at singularity. Subtract (154.3) from the two energy bounds to prove (154.1). $\square$
+

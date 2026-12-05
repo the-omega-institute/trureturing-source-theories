@@ -1,0 +1,296 @@
+Independent focused audit — Wu signed marginal / Ky Fan strips
+Date: 2026-12-05
+Verdict: APPROVE the scoped mathematical claims below. No required mathematical
+repair was found in entropy-transverse.txt or proof.txt Parts 1, 2 and 4.
+The source overlap in item 8 must remain explicit in any integration; this is
+not a finding of a new global all-density Wu theorem. No publication was made.
+
+1. Sources, execution and scope
+
+Theory was read at exactly 99886e73f04d3a8632ef2b42f9ba67cc85b964a0 in the
+shared /Users/macstudio/omega/trureturing-source-theories checkout. Each of
+the four cited manuscript files was compared byte for byte with git show at
+that SHA, with lazy fetching disabled. source-check.json records the hashes.
+Wu v1 was read from the original local source-v1.html, SHA256
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892:
+Theorem 3.1 and equations (3.54)-(3.55) agree with the cap and normalization.
+The pinned all-real Lemma 3.2 fixes the directed signed energy convention.
+Related main-trureturing pinching source was consulted read only; no claim
+of new Lean/kernel acceptance is made. No build, GitHub operation, worker,
+worktree or repository mutation was performed.
+
+Both requested exact replays exited 0. Their captured outputs are
+transverse-strip-replay-output.txt and first-variation-replay-output.txt.
+The former reproduces 719 closed leaves at maximum depth 15 and 43 closed
+leaves at maximum depth 8. An additional independent implementation, importing
+no author checker, passes with 2048 fixed equal closed cells plus the central
+analytic chart. It also independently derives the angular polynomial and
+recomputes the signed first variation in physical warm-first coordinates.
+Its code and actual output are independent-check.py and independent-output.txt.
+
+2. The signed physical comparison is valid at all joint ranks
+
+Use the source's finite nonnegative inverse temperatures, p>1, ordinary
+tensor cold marginal sigma=Tr_w rho, J_w=e tensor I and J_c=Z tensor e.
+The same alpha is used in both one-qubit deficits. Its ordering
+alpha <= min(A_p(beta_w),A_p(beta_c)) is essential when discarding their
+nonnegative deficits; no extension to unordered absolute negative
+temperatures is asserted.
+
+The mixed terms Tr S^a J S^(1-a) J* are jointly concave for 0<a<1;
+the original energy is their negative weighted sum plus an affine term.
+Thus it is convex and continuous on PSD matrices. Conjugating by physical
+warm Z changes J_c at most by a global sign (here it fixes it), so warm
+occupation pinching cannot increase E_c. On the resulting warm blocks the
+two jumps are +e and -e, with identical energy. Positive homogeneity and
+one-qubit convexity then give
+
+  E_c(rho) >= sum_i w_i E_c^(1)(S_i) >= E_c^(1)(sigma).
+
+These S_i sum with weights to the ACTUAL sigma, including its complex
+off-diagonal entry. No fermionic swap or substituted marginal is used.
+Equality is attained at d_w tensor sigma because d_w commutes with Z.
+
+Let P be the pinch in an actual sigma eigenbasis. The local cold reflection
+commutes with J_w, giving E_w(rho)>=E_w(P). Both physical marginals of P
+equal those of rho. Although D need not commute with this reflection,
+log D=log d_w tensor I + I tensor log d_c has the same expectation in rho
+and P. This, rather than a false assertion that D is fixed, proves
+
+  D(rho||D)=D(sigma||d_c)+sum_i m_i D(tau_i||d_w)+K,
+  K=S(P)-S(rho)=D(rho||P)>=0.
+
+Consequently the announced comparison
+
+  Delta(rho)>=delta_c(sigma)+sum_i m_i delta_w(tau_i)-alpha K
+
+holds for arbitrary complex phases, singular densities and every joint rank.
+One can retain the stronger nonnegative excess E_c(rho)-E_c^(1)(sigma)
+and the warm pinching gain in the exact identity. Crucially, the argument
+does not claim E_c(rho)>=E_c(P) for the rotated cold pinch.
+
+3. Face theorem and transverse HS coefficient
+
+On rho=P, expanding the two physical mixed traces produces
+Tr(tau_i^a Z tau_j^(1-a) Z) in [0,1]. The upper bound is Holder/Young
+for normalized PSD states. It remains valid at zero eigenvalues. Thus
+the displayed face decomposition with G(P)>=0 is correct. The inherited
+strict one-qubit equality forces every occupied warm conditional to d_w;
+then G=0 and equality in the total face theorem occurs only at D.
+At fixed full sigma the unique minimizer AMONG THESE FACE STATES is
+d_w tensor sigma, with value delta_c(sigma). This is not a minimization
+claim for the deficit over the whole unpinched fixed-marginal fiber.
+
+The Ky Fan equality s=L implies [Q,rho]=0 even at spectral ties: all
+eigenspaces strictly above or below a threshold between lambda_3 and
+lambda_2 lie in the required kernel or range of Q, and the threshold
+eigenspace has scalar rho. The projection-diagonal argument is sound.
+For general z=s-L the commutator calculation gives exactly
+
+  ||rho-P||_HS^2 <= 2(lambda_1-lambda_4) z.
+
+The top-bottom physical rotation gives the ratio
+2(lambda_1-lambda_4)(1-z/(lambda_1-lambda_4)), so the coefficient is
+sharp as z decreases to zero for distinct spectrum.
+
+4. Entropy displacement and ACTUAL fixed-marginal attainment
+
+For sorted low-block eigenvalues l_1>=l_2 and high-block eigenvalues
+u_1>=u_2, interlacing gives l_i>=lambda_(i+2), u_i<=lambda_i, with
+the two total changes equal to z. No assumption that the two compression
+spectra are globally ordered is made. Applying the concave tangents of
+h(t)=-t log t to each increase/decrease gives, for lambda_4>0,
+
+  0<=K<=z log(lambda_1/lambda_4).
+
+The high-block tangent has the correct sign: its displacement is negative,
+so h'(lambda_i)>=h'(lambda_1) gives an upper, not lower, bound after
+multiplication. At zero eigenvalues the alternative subadditivity argument
+gives K<=z[1+log(2 lambda_1/z)] for z>0. Its value at z=0 is 0.
+Zero high eigenvalues have zero decrease and are omitted from the tangent
+sum. These conventions avoid taking a logarithm of zero.
+
+For 0<=z<=min(lambda_3-lambda_4,lambda_1-lambda_2), with s=L+z<=1/2
+and z<=lambda_1-lambda_4, the exact maximum of K is
+
+  h(lambda_4+z)+h(lambda_1-z)-h(lambda_4)-h(lambda_1).
+
+To verify simultaneous attainability at a prescribed full true marginal,
+fix ANY orthonormal f_0,f_1 for that marginal. Place lambda_4 at
+|0_w,f_0>, lambda_3 at |1_w,f_0>, lambda_2 at |0_w,f_1>, and lambda_1
+at |1_w,f_1>. Rotate only the first and last of these lines, with squared
+sine z/(lambda_1-lambda_4) and any complex phase. Their different warm
+labels kill the off-diagonal entry under Tr_w. Therefore the true marginal
+is exactly (L+z)|f_0><f_0|+(1-L-z)|f_1><f_1|, not merely a prescribed
+diagonal block trace. The pinch eigenvalues are precisely lambda_3,
+lambda_4+z, lambda_1-z, lambda_2. Concavity shows these attain the separate
+optimal allocations until the corresponding entries meet. This proves
+the exact maximum and the sharp faithful slope. If lambda_1=lambda_4,
+all eigenvalues are equal and the only permitted z is zero; no division
+by zero is needed.
+
+The necessary test for Delta<=0 follows with the same actual conditional
+states: delta_c+sum m_i delta_w <= alpha z log(lambda_1/lambda_4).
+The exact maximum just proved improves its right side in the stated range.
+
+5. Exact scalar formula, q range and closed-cover directions
+
+At the original (2,16) odds, alpha=255/(1456 log 2), gamma=9/(4*4097),
+a=1/4097 and g=765/364. If x=(s/(1-s))^(1/3) and
+v=(q-s)/(1-2s), physical q belongs to [s,1-s] and v belongs to [0,1].
+The four squared transition entries of the cold qubit in low/high order
+are v(1-v),(1-v)^2,v^2,v(1-v), for arbitrary complex qubit eigenframes.
+Expansion of the original directed cells gives the printed A,B,C exactly;
+the independent symbolic check also verifies this identity. In particular
+the entropy field is g*q, not g*s, and gamma*3825=g*(1-2a).
+
+The logarithm enclosure in the author replay is rigorous: after 24 positive
+atanh terms on [1,2], its geometric remainder uses the first omitted
+denominator 49. Scaling and reciprocal negation preserve outward bounds.
+The endpoint estimates of the square in e0, its other positive factors,
+the increasing binary entropy (s<1/2), and the positive quadratic term all
+have the stated lower-bound direction. On the cold rectangle q<1/2,
+v increases with q and decreases with s. The two endpoint products for a
+possibly negative linear coefficient therefore also give a valid lower
+bound. These sign checks are needed; mere passing output would not suffice.
+
+The 719-leaf recursion begins with the CLOSED rectangle
+  0<=x<=3/25,  1/25<=q<=11/200.
+Every split includes both closed children. Every leaf is accepted only
+by a strict exact rational inequality delta_c>1/5000; repeated boundaries
+are harmless. Thus neither an open grid nor a sampled estimate is being
+used. The associated exact upper s is 27/15652.
+
+6. Certified positivity strips and strict endpoints
+
+In Theory #451's open root box
+  49/25<r<51/25, 7/100<c<1/5, 4/25<d/c<41/50,
+with roots (r,1,c,d) normalized by their cube sum, (140.2) supplies
+L<3/2000, d>7/625 and lambda_1<179/200. The replay independently checks
+alpha*log(((51/25)/(7/625))^3)<4. Since lambda_1/lambda_4=(r/d)^3,
+this is a valid strict entropy-cost coefficient throughout that box.
+
+For 1/25<=q<=11/200 and 0<=z<=1/25000 one has
+s<77/50000<27/15652. Hence
+  Delta>1/5000-4/25000=1/25000.
+For the wider 0<=z<=1/15000, s<47/30000<27/15652. The floor-free
+entropy upper bound, increasing over this z interval, gives
+alpha*K<19/100000, so
+  Delta>1/100000.
+Both inequalities include z=0 and their closed upper z endpoint.
+The specific announced residual occupation range is the smaller
+  1/25<=q<2724999/50000000<11/200;
+the strict inherited upper cutoff is not accidentally replaced by a
+lower or reversed cutoff. The scalar proof itself covers the larger
+closed q rectangle just stated. Inherited cuts handle other occupations;
+this audit does not extrapolate the 719-leaf certificate to q outside it.
+
+These strips contain faithful actual states with nonzero displacement.
+For example use roots (2,1,1/8,3/40), z=1/30000, the top-bottom rotation
+in item 4, and cold basis [[40,9],[-9,40]]/41. Its actual cold occupation is
+175981396861/3631918170000, strictly between 1/25 and 2724999/50000000.
+The independent checker verifies every rational inequality and the
+small-displacement entropy-attainment range. This is not a vacuous strip.
+
+7. Uniform quadratic occupation bound
+
+The certificate establishes
+  delta_c(sigma)>=(q-1/4097)^2/20
+for EVERY physical q in [s,1-s] when 0<=s<=9/1000. This is a qubit bound,
+not just a bound for occupations below the residual cutoff. Its proof
+actually makes the polynomial nonnegative for every real v.
+
+After subtraction the polynomial is A'+2Jv+C'v^2. Outside the central
+chart, the code proves C'>0 and A'C'>J^2. The four endpoint products
+enclose (g-kappa*(1-2s))*(s-a) for either sign of s-a; subtracting the
+e0 interval and taking both absolute endpoints correctly bounds |J|.
+Replacing C' by C-kappa is conservative since (1-2s)^2<=1. The two closed
+complementary segments have exactly 43 accepted leaves at depth at most 8.
+
+On 1/20<=x<=3/40 the chi-square estimate
+D_bin(s||a)<=(s-a)^2/[a(1-a)] and the exact slope identity for s(x)
+give the stated scaled determinant bounds. They are strictly positive
+off x=1/16. At x=1/16, A'=J=0 exactly and C'>0, so the remaining
+polynomial is C'v^2>=0. This handles the actual Gibbs equality rather
+than numerically subdividing around it. The independent 2048-cell
+certificate uses 32-term outward dyadic log brackets and fixed equal
+cells, and reproduces positivity without importing the adaptive checker.
+
+Consequently, within the localized domain s<=9/1000 and the faithful root
+box, q!=a and z<=(q-a)^2/100 imply
+  Delta>(q-a)^2/100>0.
+For z>0 the entropy coefficient is strictly below 4; at z=0 the stronger
+floor (q-a)^2/20 proves the same strict conclusion. For a statement on
+all physical states in the root box, one may instead argue by contradiction
+using pinned Corollary 140.1 to enforce s<9/1000 for a hypothetical
+nonpositive state. The domain restriction should not be silently dropped
+from the direct scalar proof. At q=a this criterion supplies no positive
+uniform floor; the exact comparisons or face theorem must be used.
+
+8. Source overlap, zero conventions and publication scope
+
+The marginal comparison is already explicitly proved for the cubic case
+in pinned Theory §45.1 (WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md),
+including the true marginal, warm occupation pinch, homogeneity/Jensen,
+and G_R>=0. That same section already introduces the actual cold-eigenbasis
+pinch P_sigma and the conditional entropy chain, then spends the coarser
+cost h(s). Theory §39.1 supplies the signed trace normalization,
+convexity and conditional deficit framework. The all-real directed cell
+and strict qubit equality are inherited from Lemmas 3.2 and 11.1.
+
+Therefore (1) and the conditional comparison must not be advertised as new
+cubic results. The present all-real extension is immediate from the same
+argument. The sharpened z-dependent entropy bounds and attainable maximum,
+the exact quadratic cold occupation certificate, and their explicit
+coupled strips are the advancement relative to these pinned sources.
+This is a precise attribution clarification, not a mathematical defect
+or a claim to have performed an exhaustive literature-priority search.
+
+A density has trace one, so there is no rank-zero density. A zero-mass
+conditional is omitted; it is never normalized by zero. All powers have
+positive exponent, so zero weighted mixed terms vanish. h(0)=0 and the
+entropy gain at z=0 is its continuous zero value. Pinching satisfies
+rho<=2P, giving support(rho) subset support(P) and finite D(rho||P).
+If s=0, positivity forces support(rho) into the one occupied cold line;
+the same conditional conventions apply. For the original homogeneous
+observable X=0, the deficit is separately zero; normalization to rho is
+only performed for X!=0. The faithful strips do not require a singular
+logarithm; the floor-free bound and face theorem cover their respective
+singular statements.
+
+9. First variation and final limitation
+
+The fixture uses J_c=Z_w tensor e_c, not a reflection average or an unsigned
+replacement. In its cold-first eigenbasis the ordinary permutation and
+local cold conjugation transform this to eta tensor Z_w. The independent
+checker constructs that transformation in the physical warm-first basis
+and verifies that BOTH physical partial traces of H vanish. The 1/T in
+the mixed derivative is correct: the two power factors scale by T^(-2/3)
+and T^(-1/3). The affine energy derivative and the entropy-field derivative
+are zero, and the warm energy is even on this ray. Thus the actual result is
+
+  Delta'(0)=159557713920000/7583950664487623621 != 0,
+  [u^2](s-L)=740556800/5923634769 > 0.
+
+The actual q=28986219/734665819 and s=19/72019 satisfy the inherited
+strict box at u=0 and hence near zero. The fixture's q is slightly BELOW
+1/25, so it is not evidence for the fixed-q strip; item 6 supplies a
+separate example inside that strip. Faithfulness follows from positivity
+of the two 2x2 determinants for sufficiently small |u|. The four simple
+eigenvalues have no first-order change, proving z=O(u^2). One sign of u
+therefore decreases Delta from Delta(P) linearly, disproving a universal
+local estimate Delta(rho)>=Delta(P)-C*z. This is not a negative-Wu-deficit
+counterexample. It is consistent with all new lower bounds, which compare
+to delta_c(sigma) and spend a different conditional budget.
+
+The supplementary derivative upper bound in proof.txt Part 3 was not
+certified in this focused audit and is not used in any approved strip.
+General faithful interior positivity beyond the stated sufficient tests,
+and the unrestricted original Wu problem, remain open. The audit delivers
+exact replays and an independent mathematical check, not formal proof
+compilation or official acceptance.
+
+Cleanup: no worktree, package, build cache or temporary source copy was
+created. Only the assigned audit/checker/evidence files and the requested
+runner-owned completion artifacts are retained. No other owner's work
+was touched.

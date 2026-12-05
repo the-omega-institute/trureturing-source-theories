@@ -1,0 +1,6 @@
+command: python3 ../ky-fan-face-20261205/first-variation-replay.py
+exit: 0
+cold occupation 28986219/734665819; low marginal mass 19/72019
+exact Delta'(0) 159557713920000/7583950664487623621
+exact s-L coefficient at u^2 740556800/5923634769
+PASS physical signed first variation and faithful root box

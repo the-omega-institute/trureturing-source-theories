@@ -1,0 +1,34 @@
+{
+  "review": "focused independent audit",
+  "evidence": "Exact complete source bytes found in successful reviewer read-command outputs, checked against current author files. No raw tool logs duplicated.",
+  "sources": [
+    {
+      "author_file": "proof.txt",
+      "sha256": "33ff3b90975cacd14850798c76e45366d20fd239cdd4718b5651e3bd3b22a85d",
+      "reviewer_captured_full_source_byte_exact": true,
+      "reviewer_read_command": "/bin/zsh -lc 'cat ../ky-fan-face-20261205/first-variation-replay.py ../ky-fan-face-20261205/proof.txt'",
+      "captured_output_sha256": "af0a5b6db2682b92b7cb6c3bbc432995d2ef54a2338badb6686b49adb838b84c"
+    },
+    {
+      "author_file": "entropy-transverse.txt",
+      "sha256": "060f15eed44da4f9c042aff038240a3a6a354c00614012e06cdd4e6eddbba355",
+      "reviewer_captured_full_source_byte_exact": true,
+      "reviewer_read_command": "/bin/zsh -lc 'cat brief.txt ../ky-fan-face-20261205/entropy-transverse.txt ../ky-fan-face-20261205/transverse-strip-replay.py'",
+      "captured_output_sha256": "6048428969deeec994ee3476fe8e4ddc80e41526d3e640bc6323a99000782e7b"
+    },
+    {
+      "author_file": "transverse-strip-replay.py",
+      "sha256": "0ac189fd7fda0e5c380e5db094da0d2c58312027a9e79501fafdb258f12aef19",
+      "reviewer_captured_full_source_byte_exact": true,
+      "reviewer_read_command": "/bin/zsh -lc 'cat brief.txt ../ky-fan-face-20261205/entropy-transverse.txt ../ky-fan-face-20261205/transverse-strip-replay.py'",
+      "captured_output_sha256": "6048428969deeec994ee3476fe8e4ddc80e41526d3e640bc6323a99000782e7b"
+    },
+    {
+      "author_file": "first-variation-replay.py",
+      "sha256": "c57bf64e1c85b5ca5376dc91912252b650adef8fcf1c2cbcd7652b9c56bfe907",
+      "reviewer_captured_full_source_byte_exact": true,
+      "reviewer_read_command": "/bin/zsh -lc 'cat ../ky-fan-face-20261205/first-variation-replay.py ../ky-fan-face-20261205/proof.txt'",
+      "captured_output_sha256": "af0a5b6db2682b92b7cb6c3bbc432995d2ef54a2338badb6686b49adb838b84c"
+    }
+  ]
+}

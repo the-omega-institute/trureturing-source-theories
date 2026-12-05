@@ -1,0 +1,40 @@
+{
+  "theory_sha": "99886e73f04d3a8632ef2b42f9ba67cc85b964a0",
+  "files": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md": "a3ff6a9f996860256edfdd874ddcf6a9a9dae51ab270127d4a29de3be4b3d94e",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md": "bd03af39b18cc588c75e8ca2f54b041a6660dc6caf888cb4f9321d0eb50fcc58",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43"
+  },
+  "reviewed_inputs_sha256": {
+    "proof.txt": "33ff3b90975cacd14850798c76e45366d20fd239cdd4718b5651e3bd3b22a85d",
+    "entropy-transverse.txt": "060f15eed44da4f9c042aff038240a3a6a354c00614012e06cdd4e6eddbba355",
+    "transverse-strip-replay.py": "0ac189fd7fda0e5c380e5db094da0d2c58312027a9e79501fafdb258f12aef19",
+    "first-variation-replay.py": "c57bf64e1c85b5ca5376dc91912252b650adef8fcf1c2cbcd7652b9c56bfe907"
+  },
+  "wu_v1": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-cubic-unequal-separated-quartic-window-20261203/source-v1.html",
+    "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "anchors": [
+      "S3.E54",
+      "S3.E55",
+      "S3.Thmtheorem1"
+    ]
+  },
+  "runtime": {
+    "python": "3.9.6",
+    "sympy": "1.14.0"
+  },
+  "replay_exit_codes": {
+    "transverse-strip-replay.py": 0,
+    "first-variation-replay.py": 0,
+    "independent-check.py": 0
+  },
+  "artifacts_sha256": {
+    "audit.txt": "b9d7e1c93d8fcc6544c08135fd1204b2cc82b44bcaa495781f8ab18dcefa12e9",
+    "independent-check.py": "1e034460a2423393265f2a31f5261ae3d02571907cc30c337747073c5b7e5dac",
+    "independent-output.txt": "158ce97655a426260c5b912a1478cbd8200b712502f43924a5d46be26aa6ff9c",
+    "transverse-strip-replay-output.txt": "079fa772582978f1ca755d363bc4f6a5a6c1ffd3fbcb7174b9ccc31419056bf9",
+    "first-variation-replay-output.txt": "2a58fe2e2d0951f4c47444c0e45070295bd5a4f63c93ca6566e45d75bac03365"
+  }
+}

@@ -1,0 +1,15 @@
+**Lemma 160.1 (cold polynomial with arbitrary phase).** For $0\le s<1/2$, let $x=(s/(1-s))^{1/3}$ and $v=(q-s)/(1-2s)$. The physical range is $0\le v\le1$, and
+
+$$
+\begin{gathered}
+\delta_c(\sigma)=A(x)+B(x)v+C(x)v^2,\\
+e_0=\gamma\frac{(16x-1)^2(16x+1)}{1+x^3},\quad
+A=e_0-\alpha\log(4097/4096)-gs+\alpha H_b(s),\\
+B=2[g(s-a)-e_0],\quad
+C=272\gamma\frac{(1-x)^2(1+x)}{1+x^3},\quad
+H_b(s)=-s\log s-(1-s)\log(1-s).
+\end{gathered}\tag{160.2}
+$$
+
+Proof. If $v$ is the squared physical-empty component of the high eigenline of $\sigma$, then $q=s+(1-2s)v$. The four squared jump entries in low-to-high eigenbasis order are $v(1-v),(1-v)^2,v^2,v(1-v)$, independently of the complex phase. Substitute roots $(x,1)/(1+x^3)^{1/3}$ in the target-first cubic cell (153.2). Its constant energy is $e_0$; collecting the other terms and the exact Gibbs field gives (160.2), using $\gamma\cdot3825=g(1-2a)$ and $\alpha\log4096=g$. This retains the true entropy and normalization. $\square$
+
