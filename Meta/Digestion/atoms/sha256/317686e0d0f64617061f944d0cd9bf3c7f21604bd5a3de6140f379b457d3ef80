@@ -1,0 +1,35 @@
+**Theorem 210.1 (original sign on every common assigned spectrum).** Under Theorem 209.1's assumptions, $\Delta(\rho)\ge0$ throughout the declared physical family, for every real $p>1$ and arbitrary finite nonnegative two temperatures, including rank loss and the tracial endpoints.
+
+Proof. For a one-mode density $\tau$ define $\delta_j(\tau)=E_j^{(1)}(\tau)-\alpha D_{\rm rel}(\tau\Vert d_j)$, using the same signed-trace normalization. On the first attaining face, the density after the cold Hadamard is
+
+$$
+\rho_H=\frac{\sigma\otimes|0\rangle\langle0|+Z\sigma Z\otimes|1\rangle\langle1|}{2},\qquad
+\sigma=\frac I2+(\lambda-\mu)\bigl(xZ+\sqrt{1-x^2}X\bigr).
+$$
+
+The eigenvalues of $\sigma$ are $(2\lambda,2\mu)$. Warm directed traces average the one-mode traces of $\sigma$ and $Z\sigma Z$, which agree since $ZeZ=-e$. For the signed cold jump $Z\otimes e$ the two directed traces equal $1/2$: for example
+
+$$
+\frac12\operatorname{Tr}\bigl(\sigma^b Z(Z\sigma Z)^rZ\bigr)
+=\frac12\operatorname{Tr}\sigma=\frac12.
+$$
+
+Its occupation is $1/2$, so its energy is $E_c^{(1)}(I/2)$. The actual entropy is
+
+$$
+D_{\rm rel}(\rho_H\Vert d_w\otimes d_c)
+=D_{\rm rel}(\sigma\Vert d_w)+D_{\rm rel}(I/2\Vert d_c),
+$$
+
+because $Z$ commutes with $d_w$ and $S(\rho_H)=S(\sigma)+\log2$. Hence the first branch value is $\delta_w(\sigma)+\delta_c(I/2)$.
+
+On the second face the rotated density is $I_w/2\otimes\tau$, with eigenvalues $(2\lambda,2\mu)$ on $\tau$. The signed cold traces reduce to its one-mode traces because the warm factor is uniform; the warm energy is $E_w^{(1)}(I/2)$. Entropy splits against the actual product Gibbs state, so this branch value is $\delta_w(I/2)+\delta_c(\tau)$.
+
+Wu v1 [Theorem 3.1, (3.4)](https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1), with $h=\beta_j/2$, proves the one-mode inequality with coefficient $A_p(\beta_j)$. This theorem is the one-mode input; the general signed inequality [(3.54)](https://arxiv.org/html/2610.33686v1#S3.E54) is not assumed. To compare the coefficients, for $\beta>0$ put $B=\beta/2$. Equation (3.55) is equivalently
+
+$$
+A_p(\beta)=\frac{pp'}{\beta[\coth(rB)+\coth(bB)]}.
+$$
+
+For each $c>0$, the derivative of $\beta\coth(c\beta)$ has the sign of $\sinh(2c\beta)/2-c\beta$, which is positive for $\beta>0$. Thus $A_p$ decreases, with continuous value $1/2$ at zero, and $\alpha\le A_p(\beta_j)$. Relative entropy is nonnegative, so the one-mode theorem gives $\delta_j(\tau)\ge0$. Both attained branches are therefore nonnegative, and Theorem 209.1 proves the claimed sign for the entire family. Continuity includes $\mu=0$ and zero temperatures. $\square$
+

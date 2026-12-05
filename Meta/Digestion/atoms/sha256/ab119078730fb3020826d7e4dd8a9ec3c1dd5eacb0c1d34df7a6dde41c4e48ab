@@ -1,0 +1,48 @@
+**Theorem 210.2 (explicit uniform margin and unequal-spectrum extension).** Fix $p>1$ and strictly positive finite $\beta_w,\beta_c$. Set $B_j=\beta_j/2$ and
+
+$$
+m_j=A_p(\beta_j)\bigl[B_j\tanh B_j-\log\cosh B_j\bigr],\qquad
+m=\min(m_w,m_c)>0.
+$$
+
+Every common-spectrum family in Theorem 209.1 has $\Delta\ge m$, uniformly over its spectrum and physical frames. More generally, assign sorted spectra $(\lambda_e,\mu_e)$ and $(\lambda_o,\mu_o)$ to the two blocks, with all four eigenvalues nonnegative and summing to one. Put
+
+$$
+\begin{aligned}
+\varepsilon&=|\lambda_e-\lambda_o|+|\mu_e-\mu_o|\le1,\\
+R_p(\varepsilon)&=4^{1-r}\varepsilon^r+4^{1-b}\varepsilon^b,\\
+\mathcal E(\varepsilon)&=\frac\varepsilon2\sum_{j=w,c}\gamma_j(t_j^p-1)
++R_p(\varepsilon)\sum_{j=w,c}\gamma_j(t_j^{p-1}+t_j)\\
+&\hspace{1em}+\alpha\left[h_2(\varepsilon/2)+\frac\varepsilon2(\log3+\beta_w+\beta_c)\right],\\
+h_2(q)&=-q\log q-(1-q)\log(1-q).
+\end{aligned}
+$$
+
+Then every physical frame and cold rotation of these separately assigned spectra satisfies
+
+$$
+\boxed{\qquad\Delta(\rho)\ge m-\mathcal E(\varepsilon).\qquad}
+$$
+
+In particular $\mathcal E(\varepsilon)\le m$ is an explicit sufficient neighborhood for the original sign. Strict inequality defines a neighborhood containing the whole common-spectrum locus, with no lower bound on retained eigenvalues.
+
+Proof. For the uniform one-mode qubit,
+
+$$
+D_{\rm rel}(I/2\Vert d_j)=\log\cosh B_j,\qquad
+E_j^{(1)}(I/2)=\frac{\gamma_j}2(t_j-1)(t_j^{p-1}-1)
+=A_p(\beta_j)B_j\tanh B_j.
+$$
+
+Since $\alpha\le A_p(\beta_j)$, its deficit is at least $m_j$. The bracket defining $m_j$ vanishes at $B_j=0$ and has derivative $B_j\operatorname{sech}^2B_j>0$. Each minimizing branch in Theorem 210.1 contains one uniform qubit and another nonnegative one-mode deficit. This proves the uniform common-spectrum margin $m$.
+
+Average the sorted block eigenvalues coordinatewise and keep the two eigenframes and the final cold unitary. The resulting density $\bar\rho$ has a common spectrum in both blocks, shares an eigenbasis with $\rho$, and satisfies $\|\rho-\bar\rho\|_1=\varepsilon$. For $0<s<1$, the scalar inequality $|a^s-b^s|\le|a-b|^s$ and concavity give
+
+$$
+\|\rho^s-\bar\rho^s\|_1\le4^{1-s}\varepsilon^s.
+$$
+
+Inserting one intermediate product in each directed trace, and using $\|J_j\|=1$ and $\|\rho^s\|,\|\bar\rho^s\|\le1$, bounds its change by $R_p(\varepsilon)$. Since $\rho-\bar\rho$ has trace zero, each projection occupation changes by at most $\varepsilon/2$. These estimates bound the energy change by the first two terms of $\mathcal E$.
+
+The logarithm of the product Gibbs reference has spectral spread $\beta_w+\beta_c$, so its trace pairing changes by at most $\varepsilon(\beta_w+\beta_c)/2$. For the common-basis eigenvalue distributions, total variation is $q=\varepsilon/2$. Couple them maximally, with disagreement probability $q$. Conditional on agreement one variable determines the other; conditional on disagreement there are at most three alternatives. Each conditional entropy is therefore at most $h_2(q)+q\log3$, bounding the entropy difference in either direction. This proves the last term of $\mathcal E$ and hence the displayed bound. Finally $\mathcal E(0)=0$ and continuity give the asserted neighborhood, including near rank loss. $\square$
+

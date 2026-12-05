@@ -1,0 +1,377 @@
+Independent mathematical fidelity audit
+Flight wu-common-split-minimum-audit-01a1da1d-20261205; review; attempt 1
+Verdict: APPROVE, within the explicitly stated common-assigned-spectrum family.
+
+The two-branch minimum is correct with the signed physical cold jump and
+the original joint Gibbs relative entropy. The strict unequal-temperature
+switch and its exact rational gap are correct. No additional ordering of
+the two temperatures, restriction to integer p, or restriction to real
+input matrices is needed. This is a mathematical prose audit with exact
+SymPy replay, not Lean/kernel or official Wu acceptance.
+
+Inputs used: ../unequal-temperature-minimum.txt; Theory commit
+36b6d7d4169f01483e1db267221c04631df4d306, §§203–205 of
+docs/develop/theory/ContextualSpacetimeQuantum/
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md; and the primary
+Wu v1 HTML at https://arxiv.org/html/2610.33686v1, Theorem 3.1,
+(2.1), (2.4), (3.6)–(3.7), (3.54)–(3.55), Remark 3.15.
+Source excerpts and hashes are in fidelity-source-evidence.txt and
+fidelity-source-manifest.json. No Pro, other audit, or author replay was
+used. No worktree, build, or external publication was made.
+
+1. Physical normalization and independent coefficient calculation
+
+Use occupation order 00,01,10,11, e=|0><1| and Z=diag(1,-1):
+
+  J_w=e tensor I,  J_c=Z tensor e,
+  d_j=diag(1,t_j^p)/(1+t_j^p),
+  r=1/p, b=1-r, t_j=exp(beta_j/p),
+  gamma_j=pp'/[2(1+t_j^p)].
+
+For every density in the family the normalized physical quantity is
+
+  Delta= sum_j gamma_j[1+(t_j^p-1)z_j
+          -t_j^(p-1) Tr(rho^b J_j rho^r J_j*)
+          -t_j Tr(rho^r J_j rho^b J_j*)]
+         -alpha D(rho || d_w tensor d_c).
+
+This is exactly Theory §203, using ordinary, unnormalized matrix traces.
+In Wu's notation the positive input is
+X=D^(-1/(2p)) rho^(1/p) D^(-1/(2p)), D=d_w tensor d_c.
+Its p-norm is one and (2.1) is precisely D(rho||D), not a sum of marginal
+entropies. No entropy replacement is used below.
+
+Write delta=lambda-mu, P=d_r d_b, H=d_b s_r-s_b d_r, where
+lambda+mu=1/2. Then
+
+  s_r s_b+P=2(lambda+mu)=1.
+
+In each parity block the diagonal entries of rho^a are
+(s_a +/- d_a x)/2 or (s_a +/- d_a y)/2. Put
+h_x=sqrt(1-x^2), h_y=sqrt(1-y^2). Expanding the literal 4 by 4 jumps gives
+
+  T_w^(br)=s_r s_b/2-Pxy/2+H(x+y)/4,
+  T_w^(rb)=s_r s_b/2-Pxy/2-H(x+y)/4,
+
+and, before rotating the cold mode,
+
+  B_c^(br)=s_r s_b/2+Pxy/2+H(x-y)/4,
+  B_c^(rb)=s_r s_b/2+Pxy/2-H(x-y)/4.
+
+Here (br) means Tr(rho^b J rho^r J*). These directed signs matter.
+For general complex parity corners with phases zeta_e,zeta_o,
+
+  kappa=Tr(rho^r J_c rho^b J_c)
+       =-P h_x h_y conjugate(zeta_e) zeta_o/2.
+
+For a cold rotation with mixing probability v, the pullback has a J_c
+coefficient of modulus 1-v and a J_c* coefficient of modulus v. Their
+relative azimuth can make their product with kappa positive real. The
+same kappa occurs in BOTH directed traces; their energy coefficients
+have the same negative sign. Thus the two trace cross terms are
+simultaneously maximized by physical phases. For example, equal real
+corner phases and a real rotation [[sqrt(1-v),-sqrt(v)],
+[sqrt(v),sqrt(1-v)]] attain this optimum for every x,y,v.
+
+The phase-maximized cold traces are
+
+  T_c^(br)=s_r s_b/2+v(1-v)P
+         +P[(1-v)^2+v^2]xy/2+H(1-2v)(x-y)/4
+         +P v(1-v)h_x h_y,
+  T_c^(rb)=the same expression with the H term negated.
+
+The occupations and exact joint entropy are
+
+  z_w=1/2+delta(x+y)/2,
+  z_c=1/2+delta(1-2v)(x-y)/2,
+  D=D0+beta_w delta(x+y)/2
+        +beta_c delta(1-2v)(x-y)/2,
+  D0=2lambda log(lambda)+2mu log(mu)
+      +sum_j log(1+t_j^p)-(beta_w+beta_c)/2,
+
+with 0 log 0=0. Consequently the manuscript's C0 must mean the constant
+coefficient at v=0, explicitly
+
+  C0=sum_j gamma_j[1+t_j^p-(t_j^(p-1)+t_j)s_r s_b]/2-alpha D0.
+
+Substitution yields exactly its a_j and k_j:
+
+  a_j=[gamma_j(t_j^p-1)-alpha beta_j]delta/2
+       -gamma_j(t_j^(p-1)-t_j)H/4,
+  k_j=gamma_j(t_j^(p-1)+t_j)P/4.
+
+With w=1-2v and L=k_c(1-w^2), the full phase minimum is
+
+  f=C0-L+(a_w+a_c w)x+(a_w-a_c w)y
+      +[2(k_w-k_c)+L]xy-L h_x h_y.
+
+These identities were recomputed in the independent replay, including
+the complex kappa. In particular an unsigned I tensor e is not used.
+
+2. Exact geometry, with no relaxation of physical variables
+
+Set theta_e=arccos x, theta_o=arccos y, m=(theta_e+theta_o)/2 and
+eta=(theta_e-theta_o)/2. Then 0<=m<=pi and
+|eta|<=min(m,pi-m). Define
+
+  s=|sin eta|, z=|cos m|, u=|w sin m|.
+
+Every physical point satisfies
+
+  s,z,u>=0,  s<=1,  z^2+s^2<=1,  z^2+u^2<=1.              (F)
+
+Conversely, if z<1, choose either sign of cos m with |cos m|=z;
+choose either sign of eta with |sin eta|=s and |eta|<=pi/2;
+and choose w with |w|=u/sqrt(1-z^2). The two bounds in (F)
+give respectively the angle constraint and |w|<=1. Both possible
+signs of cos m are allowed, and the sign of w sin eta can be chosen
+independently. They minimize the warm and cold linear terms
+simultaneously. At z=1 the constraints force s=u=0, and the map still
+exists with m=0 or pi. This also treats the only division-by-zero case.
+
+Use
+
+  xy=z^2-s^2,
+  h_x h_y=sin(m+eta)sin(m-eta)=1-z^2-s^2,
+  w^2(1-z^2)=u^2.
+
+After optimizing these independent signs, f becomes exactly
+
+  F(s,z,u)=C0-2k_c+2k_w z^2+2k_c u^2
+            -2(k_w-k_c)s^2
+            -2|a_w|z sqrt(1-s^2)-2|a_c|us.                (Q)
+
+Thus (F) is an exact feasible region for the minimized objective;
+there is no independent optimization of fictitious marginal data.
+
+3. Global minimum, including saturation, ties, and zero coefficients
+
+For lambda>mu, both k_w and k_c are strictly positive: r,b>0,
+finite t_j>=1 and gamma_j>0. Set A_w=|a_w|, A_c=|a_c|. On s=0,
+u=0 minimizes (Q), and the minimum is
+
+  M_w=C0-2k_c+q(k_w,A_w).
+
+On s=1, (F) forces z=0 and the minimum is
+
+  M_c=C0-2k_w+q(k_c,A_c).
+
+Here, for k>0,
+
+  q(k,A)=-A^2/(2k)         if 0<=A<=2k,
+          2k-2A           if A>=2k,
+  minimizing coordinate=min(A/(2k),1).
+
+The two formulas and minimizers coincide at A=2k. A=0 gives zero
+coordinate. These cases cover the boundary and unsaturated branches.
+
+For completeness the global exclusion of a smaller third branch is as
+follows. By compactness a global minimizer exists. If 0<s<1 and both
+quadratic inequalities in (F) are strict, minimizing in z,u forces
+
+  z=A_w sqrt(1-s^2)/(2k_w),  u=A_c s/(2k_c).               (R)
+
+This remains valid when either coefficient vanishes and its minimizing
+coordinate is zero. Strict upper constraints make (R) feasible in a
+neighborhood of s. After substitution the objective is affine in s^2
+with slope
+
+  G=A_w^2/(2k_w)-A_c^2/(2k_c)-2(k_w-k_c).
+
+An interior minimum therefore has G=0. The strict first bound and
+0<s<1 imply A_w/(2k_w)<1. At s=0,u=0,z=A_w/(2k_w) we attain the
+same value, already equal to M_w.
+
+If z^2+s^2=1, then h_x h_y=0, so x or y is an endpoint +/-1.
+For that endpoint and the same v the objective f is affine in the
+other coordinate. An endpoint of that coordinate has value no larger.
+If z^2+u^2=1 and sin m>0, then |w|=1, so L=0 and f is bilinear
+in x,y. Its minimum on the square occurs at a joint endpoint.
+If sin m=0, the point already has s=u=0.
+
+At a joint endpoint with x=y the density is a diagonal warm qubit
+tensor I_c/2; cold rotations leave it invariant, so it belongs to the
+s=0 values. At a joint endpoint with x=-y it is I_w/2 tensor a cold
+qubit; after rotation it belongs to the s=1 values. Thus the boundary
+reductions stay within the original physical family. Together these
+cases prove the manuscript's formula (1), with genuine attainment.
+
+Branch comparison in every saturation case is simply comparison of
+M_w,M_c using the displayed piecewise q. There is no generally valid
+G test once a coordinate saturates. If BOTH A_j<=2k_j, then
+M_w-M_c=-G: G>0 selects M_w, G<0 selects M_c, G=0 is a tie.
+In particular at equal temperatures a_w=a_c, k_w=k_c, and the branches
+tie. With G=0 and both unconstrained coordinates at most one, (R)
+is feasible for all 0<=s<=1 and also gives attaining intermediate
+points. No uniqueness of minimizers is claimed or needed.
+
+If lambda=mu=1/4, then a_j=k_j=0, rho=I/4 for the entire family,
+q(0,0)=0 and both branches equal C0. The rank-two boundary mu=0 has
+k_j>0, hence the same minimization proof applies directly. Its positive
+powers and entropy also follow continuously from mu>0. No negative
+spectral power or logarithm without a compensating eigenvalue occurs.
+At either beta_j=0, use t_j=1, a_j=0 and A_p(0)=1/2; no step divides
+by that beta. No ordering of beta_w,beta_c was used. The term zero
+temperature parameter here means beta=0, the tracial endpoint; an
+unbounded beta/infinite-cap theorem is not part of this finite statement.
+
+4. Explicit branch attainers and one-site sign transfer
+
+For M_w, choose the same real frame x=y=x_* in both parity blocks,
+where x_*=-sgn(a_w)min(A_w/(2k_w),1). If a_w=0 take x_*=0.
+Apply a cold Hadamard. The resulting state is exactly
+
+  rho_w=[sigma tensor |0><0|+Z sigma Z tensor |1><1|]/2,
+  sigma=I/2+delta[x_* Z+sqrt(1-x_*^2)X].
+
+sigma has spectrum (2lambda,2mu). Its warm traces average those of
+sigma and Z sigma Z; their one-site energies are equal. Each cold
+directed trace is 1/2, because Z(Z sigma Z)^a Z=sigma^a and r+b=1.
+Consequently
+
+  E_w(rho_w)=E_beta_w(sigma),
+  E_c(rho_w)=E_beta_c(I/2),
+  D(rho_w||d_w tensor d_c)=D(sigma||d_w)+D(I/2||d_c).
+
+The last identity uses the full joint entropy S(sigma)+log 2 and the
+actual Gibbs fields. In general it is not a statement about the entropy
+of rho_w's warm marginal. Its deficit is exactly
+C0-2k_c+2k_w x_*^2+2a_w x_*=M_w.
+
+For M_c, start with the opposite diagonal frames x=1,y=-1, giving
+rho=I_w/2 tensor diag(2lambda,2mu). Apply a cold rotation with
+
+  w_*=-sgn(a_c)min(A_c/(2k_c),1).
+
+It produces I_w/2 tensor tau with tau's Bloch direction
+w_* Z+sqrt(1-w_*^2)X. The signed Z in J_c contributes
+Tr[(I/2)^b Z(I/2)^r Z]=1. Hence its deficit is
+
+  [E_beta_w(I/2)-alpha D(I/2||d_w)]
+  +[E_beta_c(tau)-alpha D(tau||d_c)]
+  =C0-2k_w+2k_c w_*^2+2a_c w_*=M_c.
+
+There is no factor of two from either spectator.
+
+To verify the one-site source normalization, put h=beta/2 and
+nu_+=2lambda, nu_-=2mu. In the full-rank, nonconstant case write
+nu_+/-=exp(+/-u)/(2cosh u), so tanh u=2delta. Let
+k=|1-2/p|. Direct substitution into the one-site physical formula gives
+
+  (4/pp') E_beta(sigma_x)
+    =1-cosh(kh)/(2cosh h)
+         *[(1-x^2)+(1+x^2)cosh(ku)/cosh u]
+       +tanh h tanh u x
+       -sinh(kh)sinh(ku)/(cosh h cosh u) x,
+
+  D(sigma_x||d_beta)
+    =u tanh u-log cosh u+log cosh h+h x tanh u.
+
+Swap the occupation basis to Wu's diag(s_+,s_-) convention and put
+z_Wu=-x. These are exactly Wu (3.7) and (3.6). Theorem 3.1 therefore
+applies with coefficient
+
+  A_p(beta)=pp' sinh(r beta/2)sinh(b beta/2)
+             /[beta sinh(beta/2)],
+
+precisely (3.55), since beta=2h. This checks both the pp'/2 factor in
+gamma and the entropy normalization. Continuity treats u=0, pure
+sigma, and beta=0.
+
+For beta>0 the same coefficient is
+
+  A_p(beta)=pp'/[beta(coth(r beta/2)+coth(b beta/2))].
+
+For c>0, the derivative of beta coth(c beta) is positive: after
+multiplication by sinh(c beta)^2 its sign is that of
+sinh(2c beta)/2-c beta>0. Thus A_p decreases, with limit 1/2 at zero.
+The selected alpha=A_p(max beta_j) is <=A_p(beta_j) for both modes.
+Since relative entropy is nonnegative, the one-qubit inequality at
+A_p(beta_j) implies it at alpha. Each displayed branch deficit is
+therefore nonnegative, and so is the exact global minimum.
+
+This reasoning applies a one-qubit theorem only to the actual attaining
+states, after proving the global extremum theorem. It does not assume
+the arbitrary-sign tensorization whose absence Wu Remark 3.15 warns
+about.
+
+5. Direct unequal-temperature switch: exact reproducible evidence
+
+For p=3, lambda=4/9=8/18, mu=1/18, t_w=5/4, t_c=25/16,
+
+  s_r s_b=5/6, P=1/6, H=2/9, delta=7/18,
+  gamma_w=16/21, gamma_c=9216/19721,
+  alpha beta_w=1107/3416, alpha beta_c=1107/1708,
+  alpha=369/[3416 log(5/4)].
+
+Independent literal matrix traces give
+
+  a_w=2663/40992,        k_w=5/56,
+  a_c=128625/1202981,    k_c=75/962,
+  a_w/(2k_w)=2663/7320<1,
+  a_c/(2k_c)=1715/2501<1.
+
+Use x_*=-2663/7320 in the Hadamard construction and
+w_*=-1715/2501 in the cold-qubit construction. Scaled powers suffice
+to avoid numerical diagonalization: before rotating, rho^r has
+eigenvalues (2,1)/18^(1/3) in each block and rho^b has eigenvalues
+(4,1)/18^(2/3). The replay constructs these matrices explicitly,
+rotates them, and evaluates the two signed trace products divided by 18.
+
+The direct trace pairs (br,rb) are:
+
+  Hadamard branch, warm:
+     (78276517/214329600, 286811311/642988800),
+  Hadamard branch, cold: (1/2,1/2),
+  cold-qubit branch, warm: (1/2,1/2),
+  cold-qubit branch, cold:
+     (16961120/56295009, 25539550/56295009).
+
+The actual empty occupations are respectively
+
+  (z_w,z_c)=(47239/131760,1/2),
+  (z_w,z_c)=(1/2,5252/22509).
+
+Writing D0 as in section 1, the FULL physical deficits are
+
+  M_w=57437128751/144329552640-alpha D0,
+  M_c=27431547873/84242353468-alpha D0.
+
+Thus, directly from the matrices and actual Gibbs entropy fields,
+
+  M_w-M_c=17548955556191/242617977987840>0,
+  G=-17548955556191/242617977987840<0.
+
+The cold-qubit branch is the global minimum. Decimal diagnostics are
+M_w=0.10343342959134673523... and M_c=0.03110179241534754894...;
+the proof of the switch is the exact positive rational, not decimals.
+As a sign check, replacing only J_c by I tensor e in the Hadamard state
+changes its (br) trace to 114256369/321494400, which is not 1/2.
+
+Replay: PYTHONDONTWRITEBYTECODE=1 python3 fidelity-unequal-replay.py
+It independently verifies the symbolic trace identities, complex kappa,
+objective coefficients, transformed quadratic, both exact attaining
+matrix values, and an additional genuinely complex physical state.
+All assertions passed; outputs: fidelity-unequal-replay-output.json.
+The universal extremum and sign claims rest on the proofs above, not
+on a finite matrix sample.
+
+6. Scope and a stronger implication
+
+No mathematical correction is needed for the requested theorem. Making
+C0 explicit as above and stating the piecewise q and its degenerate
+case would make the claim easier to reuse. The minimum calculation in
+fact holds for every real alpha; only the concluding sign transfer
+requires alpha<=min(A_p(beta_w),A_p(beta_c)).
+
+The statement requires the SAME assigned spectrum in the two parity
+blocks and only the subsequent cold local U(2). It does not settle
+separately unequal block spectra, an additional arbitrary warm rotation,
+all signed-spin systems, arbitrary mode number, or the full original
+time necessity-and-sufficiency in Conjecture 3.14. Those are outside
+this audit's proved minimum and must remain distinguished from it.
+
+All unique audit artifacts are preserved in split-audit. The only writes
+outside it are the required worker-owned runner result envelope and
+completion sentinel. No worktree or disposable build/download tree was
+created; no temporary files remain after atomic runner publication.

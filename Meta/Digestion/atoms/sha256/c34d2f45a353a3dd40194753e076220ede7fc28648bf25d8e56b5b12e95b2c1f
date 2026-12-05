@@ -1,0 +1,10 @@
+## 212. Exact spectral separation, including Wu's original zero margin
+
+The auxiliary coordinate operator is
+
+$$
+H_v=C(v)I+A(v)Z\otimes I+B(v)I\otimes Z+K(v)Z\otimes Z-L(v)X\otimes X.
+$$
+
+Its product and PPT minima equal the physical minimum at fixed $v$ by Theorem 208.1. Its unrestricted eigenvectors belong to auxiliary coordinates for the two parity eigenframes; an entangled auxiliary vector need not represent any allowed physical frame.
+

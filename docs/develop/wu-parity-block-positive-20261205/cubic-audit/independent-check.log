@@ -1,0 +1,18 @@
+Actual empty occupations: [(7*x + 7*y + 18)/36, -(14*v*x - 14*v*y - 7*x + 7*y - 18)/36]
+Signed warm forward/reverse: -(3*x*y - 2*x - 2*y - 15)/36 -(3*x*y + 2*x + 2*y - 15)/36
+Signed cold forward/reverse: (-3*e*fb*v**2 + 3*e*fb*v - 3*eb*f*v**2 + 3*eb*f*v + 6*v**2*x*y - 6*v**2 - 6*v*x*y - 4*v*x + 4*v*y + 6*v + 3*x*y + 2*x - 2*y + 15)/36 (-3*e*fb*v**2 + 3*e*fb*v - 3*eb*f*v**2 + 3*eb*f*v + 6*v**2*x*y - 6*v**2 - 6*v*x*y + 4*v*x - 4*v*y + 6*v + 3*x*y - 2*x + 2*y + 15)/36
+ALL-v CAR coefficient identity: PASS
+C0_reduced = 3*(t**3 + t**2 - 11*t + 12)/(8*(t**2 - t + 1)*(t**2 + t + 1)) a = t*(t - 1)*(5*t**2 + 19*t + 5)/(16*(t + 1)*(t**2 - t + 1)*(t**2 + t + 1)) k = 3*t/(32*(t**2 - t + 1))
+t= 4/3 gamma= 243/364 alpha_beta= 63/148
+ a= 1059/13468 k= 9/104 x=y= -353/777 C0_reduced= 45/481
+ proposed physical min reduced= -200999/1744106 spectral at v=1/2= -639/3848 gap= 354511/6976424
+t= 3/2 gamma= 18/35 alpha_beta= 45/76
+ a= 537/5320 k= 9/112 x=y= -179/285 C0_reduced= 27/532
+ proposed physical min reduced= -10952/63175 spectral at v=1/2= -405/2128 gap= 2449/144400
+t= 4/3 all 16 Wick words: source L = signed jumps (Jw,Jc): PASS
+t= 4/3 source (2.4) directly at parent minimizer: E= 4923067/20929272 PASS
+t= 3/2 all 16 Wick words: source L = signed jumps (Jw,Jc): PASS
+t= 3/2 source (2.4) directly at parent minimizer: E= 415627/1516200 PASS
+ALL-v two-square identity under circle relations: PASS
+ALL-v auxiliary parity-block eigenvalues and Bell attainment: PASS
+PASS: independent all-v CAR, source Dirichlet normalization, square identity, and auxiliary spectral certificate

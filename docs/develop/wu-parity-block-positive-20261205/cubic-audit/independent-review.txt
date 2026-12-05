@@ -1,0 +1,146 @@
+VERDICT: APPROVE, within the stated assigned-spectrum family.
+Flight wu-parity-ppt-global-audit-01a1da1d-20261205; review/fidelity, attempt 1.
+Theory pin: 36b6d7d4169f01483e1db267221c04631df4d306, §§196, 203–205.
+Author materials: ../proof.txt §§2–3 and ../replay.py.
+Original source: arXiv:2610.33686v1 §3, especially (3.20)–(3.27),
+(3.54)–(3.55), using entropy/Dirichlet conventions (2.2), (2.4).
+No other review seat or Pro output was used. No author code was imported.
+
+1. Source normalization and literal signed CAR expansion.
+
+Let beta=3 log(t), d=diag(1,t^3)/(1+t^3), D=d tensor d,
+Jw=E02+E13, Jc=E01-E23, and T=Z tensor Z. These are the
+specified Lindblad jumps. In the source's recursive matrix representation,
+take the warm mode as the outer factor and the cold mode as the previous
+factor. Then (3.24)–(3.27) give precisely these two Lindblad jumps:
+the outer qubit has Jw, while controlled parity conjugates I tensor e
+into Jc. The source's Wick generators are, up to scalar and overall sign,
+(T Jw)^* and (T Jc)^*, not Jw^* and Jc^*. Confusing these two choices
+would describe a different matrix representation. It supplies no
+counterexample to the stipulated normalization.
+
+Writing pi0=1/(1+t^3), pi1=t^3/(1+t^3), P0=JJ*, P1=J*J,
+the source generator contribution is
+  L_J(X)=pi1(P0 X+X P0-2 J X J*)
+         +pi0(P1 X+X P1-2 J* X J).
+The inverse Gibbs sandwich is X=D^(-1/6) rho^(1/3) D^(-1/6).
+Equation (2.4), with pp'/4=9/8, therefore gives exactly
+  E_J=gamma[1+(t^3-1)z-t^2 F-t G],
+  gamma=9/[4(1+t^3)],
+  F=Tr(rho^(2/3) J rho^(1/3) J*),
+  G=Tr(rho^(1/3) J rho^(2/3) J*),  z=Tr(rho JJ*).
+In particular there is no missing factor of two. Equation (3.55) gives
+  q:=alpha beta=(9/4)(t-1)(t^2-1)/(t^3-1).
+The actual joint relative entropy is
+  Drel=-S+2 log(1+t^3)-beta(2-z_w-z_c),
+  S=log(18)-(8/3)log(2).
+Thus the common offset removed in the replay is exactly
+  Omega=alpha[S-2 log(1+t^3)+2 beta].
+The physical deficit equals V+Omega, where V=E_w+E_c-q(z_w+z_c).
+
+Here is an independent literal trace derivation for ALL v, not sampling.
+Put sx=sqrt(1-x^2), sy=sqrt(1-y^2), eta=cos(psi-phi),
+w=1-2v, and use O=[[sqrt(1-v),sqrt(v)],[sqrt(v),-sqrt(1-v)]].
+The two seed power corners have phases phi and psi. For a general cold
+unitary, its diagonal phases are absorbed into the available block phases;
+the final diagonal phase leaves both energies and Drel invariant.
+The exact occupations and warm traces are
+  z_w=1/2+7(x+y)/36,   z_c=1/2+7w(x-y)/36,
+  F_w=5/12+(x+y)/18-xy/12,
+  G_w=5/12-(x+y)/18-xy/12.
+Define
+  T0=5/12+v(1-v)/6,
+  R0=((1-v)^2+v^2)xy/12,
+  I0=v(1-v)sx sy eta/6.
+The signed cold traces are
+  F_c=T0+R0+w(x-y)/18+I0,
+  G_c=T0+R0-w(x-y)/18+I0.
+The relative minus sign in Jc is retained. Since its energy coefficients
+are negative, eta=1 minimizes the deficit and is physically attainable
+with phi=psi=0 and the displayed real O.
+
+The trace formulas give exactly
+  a=(7/36)[gamma(t^3-1)-q]-gamma(t^2-t)/18,
+  k=gamma(t^2+t)/24,
+  C0=Omega+gamma[1+t^3-(5/6)(t^2+t)]-q,
+  C(v)=C0-k(1-w^2), A(v)=a(1+w), B(v)=a(1-w),
+  K(v)=L(v)=k(1-w^2).
+The seed power data also give d_r=18^(-1/3), d_b=3*18^(-2/3),
+s_r=3*18^(-1/3), s_b=5*18^(-2/3), hence d_b*s_r-s_b*d_r=2/9
+and d_r^e*d_b^o+d_b^e*d_r^o=1/3.
+Every coefficient in the proposed free-mixing formula is correct.
+
+2. Exact physical global minimum over the stipulated family.
+
+Let x=cos(theta), y=cos(phi), m=(theta+phi)/2,
+delta=(theta-phi)/2. For all v in [0,1], including its endpoints,
+  f_v=C0+2a cos(m)cos(delta)-2aw sin(m)sin(delta)
+          -2k(1-w^2)sin(m)^2
+     =C0-2k-a^2/(2k)
+       +2k[cos(m)+a cos(delta)/(2k)]^2
+       +2k[w sin(m)-a sin(delta)/(2k)]^2.
+Expansion uses only cos^2+sin^2=1. No coordinate division or lost
+boundary occurs. For 0<=a<=2k the lower bound is attained with
+w=delta=0 and x=y=-a/(2k). An explicit realizing density is the
+seed with these coordinates, equal positive real corners, followed by
+the Hadamard cold rotation O=2^(-1/2)[[1,1],[1,-1]]. Its spectrum is
+(8/18,1/18) in each assigned parity block, hence it is faithful.
+Consequently
+  min_physical f = C0-2k-a^2/(2k).
+
+3. Relaxed spectral minimum: both auxiliary parity blocks.
+
+Set lambda=k(1-w^2), u=w^2, and
+  H_v=(C0-lambda)I+A ZI+B IZ+lambda ZZ-lambda XX.
+Its EVEN auxiliary block is
+  [[C0+2a,-lambda],[-lambda,C0-2a]],
+while its ODD auxiliary block is
+  [[C0-2lambda+2aw,-lambda],[-lambda,C0-2lambda-2aw]].
+Their smaller eigenvalues are exactly
+  e_even=C0-sqrt(4a^2+k^2(1-u)^2),
+  e_odd =C0-2k(1-u)-sqrt(4a^2 u+k^2(1-u)^2).
+If 0<=a<=k, then e_even>=C0-sqrt(5)k>C0-3k (k>0), and
+  k^2(1+u)^2-[4a^2 u+k^2(1-u)^2]=4u(k^2-a^2)>=0,
+so e_odd>=C0-3k+ku>=C0-3k.
+At u=0, the odd Bell vector (|01>+|10>)/sqrt(2) has eigenvalue
+C0-3k. This proves the all-v relaxed minimum and its exact attainment.
+The Bell vector belongs to the AUXILIARY coordinate qubits.
+
+4. Rational constants and the separate fixed-v check.
+
+At t=4/3:
+  gamma=243/364, q=63/148,
+  a=1059/13468, k=9/104, a/k=706/777<1,
+  C0=Omega+45/481, x=y=-353/777, v=1/2,
+  min_physical=Omega-200999/1744106,
+  min_spectral=Omega-639/3848,
+  min_physical-min_spectral=k-a^2/(2k)=354511/6976424.
+Both temperatures equal beta=3 log(4/3)>0. The gap is unaffected by
+Omega; the displayed absolute minima explicitly restore the actual Gibbs
+reference and entropy normalization.
+
+At t=3/2, FIXED v=1/2:
+  gamma=18/35, q=45/76, a=537/5320, k=9/112,
+  C0=Omega+27/532, x=y=-179/285,
+  min_physical=Omega-10952/63175,
+  min_spectral=Omega-405/2128,
+  gap=2449/144400.
+Here a>k, so the all-v spectral proof in part 3 is not asserted for this
+temperature. The fixed-v spectral calculation is valid because a^2<2k^2.
+The physical square certificate still proves the all-v physical minimum.
+
+independent-check.py verifies symbolically the complete complex-corner
+CAR polynomial, every coefficient for arbitrary v and t, the square
+identity, auxiliary characteristic polynomial, and Bell eigenvector. At
+both specified temperatures it independently builds the source OU
+superoperator from all 16 Wick-word degrees and checks agreement with
+the stipulated signed-jump generator. It also evaluates (2.4) directly
+at each physical minimizing density. See independent-check.log.
+
+Conclusion: no formula, sign, rational constant, or original normalization
+fails independent derivation under the specified physical representation.
+This is a fixed ASSIGNED-spectrum calculation. It does not settle the
+uniform question over all spectra, unrestricted U(4) frames, higher mode
+counts, or Wu Conjecture 3.14. No worktree, build, Lean run, or publication
+was performed. Unique audit text, checker and exact evidence remain in
+the audit directory; downloaded reproducible source copies are removed.

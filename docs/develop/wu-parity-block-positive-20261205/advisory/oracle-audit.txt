@@ -1,0 +1,137 @@
+1. Abstract product-positivity criterionVerdict: the proposed criterion is correct for the stated two-variable function, including degenerate cases in which one or more endpoint gaps vanish. The independence of the two positive ratios is essential. It is what makes the condition sharp rather than merely sufficient.Let
+$$f(x,y)-d=C-d+Ax+By+Kxy
+-L\sqrt{1-x^2}\sqrt{1-y^2}.$$
+Write the four endpoint values as  $g_{ij}$ , where  $i,j\in\{0,1\}$  index  $x,y\in\{-1,1\}$ , respectively.Put
+$$u=\frac{1+x}{2},\qquad v=\frac{1+y}{2}.$$
+The affine-bilinear part has the exact interpolation formula
+$$\begin{aligned}
+f-d={}&g_{00}uv+g_{01}u(1-v)\\
+&+g_{10}(1-u)v+g_{11}(1-u)(1-v)\\
+&-4L\sqrt{u(1-u)v(1-v)}.
+\end{aligned}$$
+For interior points, set
+$$r=\sqrt{\frac{u}{1-u}},\qquad
+s=\sqrt{\frac{v}{1-v}}.$$
+These variables range independently over all positive real numbers. Multiplication by the positive denominator  $(1+r^2)(1+s^2)$  reduces the desired inequality to
+$$g_{00}r^2s^2+g_{01}r^2+
+g_{10}s^2+g_{11}\geq 4Lrs.$$
+Dividing by  $rs$ , this becomes
+$$g_{00}rs+\frac{g_{11}}{rs}
++g_{01}\frac rs+g_{10}\frac sr\geq4L.$$
+Now  $rs$  and  $r/s$  are themselves independent positive variables. Consequently, the infimum of the left-hand side is
+$$2\sqrt{g_{00}g_{11}}+
+2\sqrt{g_{01}g_{10}},$$
+provided the four gaps are nonnegative.Thus the exact equivalence is
+$$\boxed{
+\min_{[-1,1]^2}f(x,y)\geq d
+\iff
+\begin{cases}
+g_{00},g_{01},g_{10},g_{11}\geq0,\\[2mm]
+\sqrt{g_{00}g_{11}}+
+\sqrt{g_{01}g_{10}}\geq2L.
+\end{cases}}$$
+This is not just an interior-point argument. The boundary follows by continuity.2. Decomposable positive realizationThere is also a useful operator-theoretic interpretation. It makes the connection with two-qubit product positivity precise.Use the computational basis  $00,01,10,11$ . Define the X-shaped Hermitian matrix
+$$H_d=
+\begin{pmatrix}
+g_{00}&0&0&-2L\\
+0&g_{01}&0&0\\
+0&0&g_{10}&0\\
+-2L&0&0&g_{11}
+\end{pmatrix}.$$
+For normalized product spinors
+$$|\alpha\rangle=(\cos\tfrac\theta2,
+e^{i\phi}\sin\tfrac\theta2),\qquad
+|\beta\rangle=(\cos\tfrac\psi2,
+e^{i\chi}\sin\tfrac\psi2),$$
+the expectation of this matrix, with the minimizing relative phase, is exactly
+$$\langle\alpha\otimes\beta,H_d
+\alpha\otimes\beta\rangle
+=f(x,y)-d.$$
+In particular, the factor  $2L$  in the matrix is necessary: the off-diagonal contribution to the product expectation is twice the matrix entry times the product of the two corresponding amplitudes.Define
+$$\lambda=\sqrt{g_{00}g_{11}},\qquad
+\mu=\sqrt{g_{01}g_{10}}.$$
+Suppose  $\lambda+\mu\geq2L$ . When  $\lambda+\mu>0$ , set
+$$\ell_e=\frac{2L\lambda}{\lambda+\mu},
+\qquad
+\ell_o=\frac{2L\mu}{\lambda+\mu}.$$
+Then
+$$\ell_e+\ell_o=2L,\qquad
+\ell_e\leq\lambda,\quad
+\ell_o\leq\mu.$$
+Take  $P$  supported on the even parity sector  $(00,11)$ , with diagonal entries  $g_{00},g_{11}$  and off-diagonal entries  $-\ell_e$ . Take  $Q$  supported on the odd parity sector  $(01,10)$ , with diagonal entries  $g_{01},g_{10}$  and off-diagonal entries  $-\ell_o$ .Both are positive semidefinite, because
+$$\det P=\lambda^2-\ell_e^2\geq0,
+\qquad
+\det Q=\mu^2-\ell_o^2\geq0.$$
+Partial transpose on the second qubit sends the  $01\leftrightarrow10$  off-diagonal entry of  $Q$  to the  $00\leftrightarrow11$  entry. Therefore
+$$\boxed{H_d=P+Q^{\Gamma_2}.}$$
+This is an explicit decomposable representation.If  $\lambda+\mu=0$ , the criterion forces  $L=0$ , and the diagonal decomposition suffices. The construction also handles a vanishing individual endpoint gap without dividing by it.This establishes a stronger interpretation than merely proving nonnegative expectations on product vectors: it gives a concrete positive-plus-partially-transposed-positive certificate.The converse is important to state correctly: this particular decomposition proves sufficiency, while the independent-ratio argument proves necessity for product positivity. The equivalence is not being inferred from an assumption that every block-positive operator has such a decomposition.3. Audit of the numerical physical instanceThere is an important distinction here: the auxiliary two-qubit product coordinates describe the two independently variable parity eigenframes. They are not the original physical two-CAR density matrix. Consequently, product positivity and ordinary spectral positivity are different tests.3.1 Check the physical normalization firstFor  $p=3$ ,
+$$p'=\frac32,\qquad r=\frac13,\qquad b=\frac23.$$
+At  $t_w=t_c=3/2$ , the prescribed physical normalization gives
+$$\gamma_w=\gamma_c
+=\frac{3(3/2)}{2(1+(3/2)^3)}
+=\frac{18}{35}.$$
+The parity spectra are
+$$\lambda_+=\frac8{18}=\frac49,\qquad
+\lambda_-=\frac1{18}.$$
+An especially useful exact simplification is
+$$\lambda_+^{1/3}=2\lambda_-^{1/3}.$$
+Writing  $q=\lambda_-^{1/3}$ , we obtain
+$$d_r=q,\qquad d_b=3q^2,
+\qquad \boxed{d_rd_b=\frac16}.$$
+Now use the actual physical interference coefficient from Theorem 204.1:
+$$L(v)=\frac{\gamma_c(t_c^{p-1}+t_c)}2
+(d_r^ed_b^o+d_b^ed_r^o)v(1-v).$$
+Since the spectra agree,
+$$L(v)=\frac{18}{35}\frac{15}{4}
+\frac16v(1-v).$$
+Therefore
+$$\boxed{L(v)=\frac9{28}v(1-v).}$$
+At  $v=1/2$ ,
+$$\boxed{L=\frac9{112}.}$$
+Normalization confirmedThis independently confirms the proposed  $L=k$ . In particular, there is no missing factor of two in the interference coefficient. The factor  $1/2$  in Theorem 204.1 and the two parity-corner contributions have both been accounted for.The sign is also correct: the relative minus sign in  $J_c=E_{01}-E_{23}$  is essential to obtaining the constructive phase-minimized interference.3.2 Check the proposed minimizerWith
+$$A=B=a=\frac{537}{5320},
+\qquad K=L=k=\frac9{112},$$
+the function is
+$$f(x,y)=C+a(x+y)+kxy
+-k\sqrt{1-x^2}\sqrt{1-y^2}.$$
+On the diagonal  $x=y=z$ ,
+$$f(z,z)=C-k+2az+2kz^2.$$
+Completing the square gives
+$$f(z,z)
+=C-k-\frac{a^2}{2k}
++2k\left(z+\frac{a}{2k}\right)^2.$$
+The stationary point is
+$$-\frac{a}{2k}
+=-\frac{537}{5320}\frac{112}{18}
+=-\frac{179}{285}.$$
+It lies strictly inside  $[-1,1]$ . Hence
+$$\boxed{\min f=C-k-\frac{a^2}{2k}.}$$
+The numerical location is therefore exactly correct, conditional on the proposed coefficients  $A,B,K$ .3.3 Comparison with the entangled spectral directionThe difference between the claimed ordinary spectral minimum and the product minimum is
+$$\begin{aligned}
+&\left(C-k-\frac{a^2}{2k}\right)-(C-2k)\\
+&=k-\frac{a^2}{2k}\\
+&=\frac9{112}
+-\frac{(537/5320)^2}{18/112}\\
+&=\boxed{\frac{2449}{144400}}>0.
+\end{aligned}$$
+Thus the proposed gap is arithmetically correct.The distinction is conceptually significant:The product minimum is attained by two independently chosen parity-frame spinors.The Bell direction  $(|01\rangle+|10\rangle)/\sqrt2$  is entangled across the auxiliary product decomposition.An entangled vector need not be available to the product-state optimization.Therefore, a positive product minimum does not establish that the corresponding auxiliary operator is positive semidefinite.This is exactly the distinction that makes the decomposable certificate useful.3.4 Endpoint-gap testTake  $d=C-2k$ . With the corner convention  $g_{00}=f(-1,-1)-d$ ,  $g_{01}=f(-1,1)-d$ ,  $g_{10}=f(1,-1)-d$ ,  $g_{11}=f(1,1)-d$ , the four gaps are
+$$\begin{aligned}
+g_{00}&=3k-2a,\\
+g_{01}&=k,\\
+g_{10}&=k,\\
+g_{11}&=3k+2a.
+\end{aligned}$$
+They are all strictly positive. Moreover,
+$$\begin{aligned}
+\sqrt{g_{00}g_{11}}+\sqrt{g_{01}g_{10}}
+&=\sqrt{9k^2-4a^2}+k\\
+&\geq2k
+\end{aligned}$$
+is equivalent to
+$$a^2\leq2k^2.$$
+Here this holds strictly, since
+$$k-\frac{a^2}{2k}
+=\frac{2449}{144400}>0.$$
+So the endpoint criterion certifies
+$$\boxed{\min_{x,y}f(x,y)>C-2k.}$$
+This also gives an exact, rational certificate rather than a floating-point positivity observation.4. Known mathematical antecedentsThere are three relevant bodies of literature. They should not be conflated.A. X-shaped two-qubit matrices and PPT criteria.The standard Peres–Horodecki results are:A. Peres, Separability Criterion for Density Matrices (1996), arXiv:quant-ph/9604005.M. Horodecki, P. Horodecki and R. Horodecki, Separability of Mixed States: Necessary and Sufficient Conditions (1996), arXiv:quant-ph/9605038.For  $2\times2$  systems, positivity under partial transpose is necessary and sufficient for separability. This is the relevant general framework for the partial-transpose construction. arXiv+1B. Decomposable positive maps.The positive-map/entanglement-witness correspondence provides the broader operator-theoretic setting. In two-qubit dimensions, decomposability is particularly strong: positive maps from  $M_2$  to  $M_2$  are decomposable.Your explicit  $P+Q^\Gamma$  construction is more informative for this particular problem than simply invoking that general theorem. It provides the actual diagonal allocations and verifies both determinants.C. X-state-specific criteria.The familiar X-state determinant conditions are closely related, but they are not themselves the theorem being proved here. In particular, one must distinguish:Positivity of an X-shaped density matrix.Positivity of its partial transpose.Nonnegative expectation on all product vectors.Positivity on the full Hilbert space.The fourth is strictly stronger than the third. Your endpoint geometric-mean condition characterizes the third for the specified bilinear-plus-interference family.I would describe the result as an exact two-qubit block-positivity criterion with an explicit decomposable witness, rather than claim a new general PPT theorem.5. An important source-provenance problemThere is a bibliographic error in the cited material that should be corrected before publication.The PR's §207 identifies Wu arXiv:2610.33686v1 as the source of equations (3.54)–(3.55). However, the actual arXiv record identifies that document as:Sharp Logarithmic Sobolev Inequalities for  $q$ -Araki-Woods Ornstein-Uhlenbeck Semigroups, by Jinsong Wu.Its subject is noncommutative logarithmic Sobolev inequalities and hypercontractivity, not the stated two-CAR physical inequality. arXiv+1Thus the citation cannot substantiate the claimed provenance. This does not invalidate the mathematics derived directly from the physical normalization in §203 or the algebraic arguments in §§204–205. But the actual original Wu source must be identified independently.6. What remains open in WuThe scope of the result matters more than the numerical positivity margin.The merged PR explicitly distinguishes the fixed-spectrum achievement from the original all-sign problem. GitHub+1The following remain unresolved:ProblemStatusFixed assigned even/odd spectra and simultaneous physical eigenframe optimizationAddressed by §§203–205Exact product positivity at a fixed  $v$ Established by the criterion abovePositive minimum for the specified cubic fixed-spectrum exampleClaimed in §206Uniform interval-test control as assigned eigenvalues varyOpenArbitrary  $U(4)$  eigenframesNot establishedIndependent warm rotationsNot establishedUniversal two-mode signOpenOriginal all-mode/all-sign Wu inequalityOpenConjecture 3.14OpenIn particular, the numerical example cannot be promoted to a universal sign theorem merely because its product minimum is strictly positive.7. Final audit verdictAbstract theorem: provedInterference normalization: independently confirmedNumerical minimizer and gap: exact arithmetic confirmedFull physical coefficient audit: incompleteMy conclusions are:The proposed abstract equivalence is correct, including zero endpoint gaps.The decomposable realization works. It can be constructed explicitly by splitting the  $2L$  anti-diagonal budget between two PSD parity blocks and partially transposing the odd block.The physical interference coefficient is exactly  $9/112$  at the specified  $v=1/2$ . The physical normalization introduces no missing factor.The proposed product minimizer is correct, conditional on  $A=B=537/5320$  and  $K=9/112$ .The claimed separation is exactly  $2449/144400$ , not a numerical approximation.The supplied data do not include the four physical endpoint values or an independently usable definition of  $A_3(\beta)$ . I therefore would not certify the remaining endpoint-derived coefficients  $A,B,K$  solely from their proposed values. They need a separate substitution into the actual Wu energy and entropy formulas.The arXiv citation in §207 is incorrect and needs repair.The most useful next mathematical step is to publish the four exact physical endpoint deficits at  $v=1/2$ , with their Walsh inversion into  $C,A,B,K$ . That would close the remaining numerical normalization gap and turn the abstract product-positivity result into a fully reproducible physical certificate.The broader achievement is already clear: this gives an exact bridge from physical parity-frame optimization to two-qubit product positivity, without confusing product positivity with ordinary spectral positivity or claiming to solve Wu's full inequality.

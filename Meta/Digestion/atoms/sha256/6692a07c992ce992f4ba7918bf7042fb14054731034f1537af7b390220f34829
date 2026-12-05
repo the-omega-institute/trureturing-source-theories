@@ -1,0 +1,33 @@
+## 209. Exact common-assigned-spectrum minimum at arbitrary two temperatures
+
+Assign the same spectrum $(\lambda,\mu)$ to both parity blocks, with $\lambda\ge\mu\ge0$ and $\lambda+\mu=1/2$. Write
+
+$$
+d_s=\lambda^s-\mu^s,\quad s_s=\lambda^s+\mu^s,\quad
+W_j=t_j^{p-1}+t_j,\quad S_\rho=-2(\lambda\log\lambda+\mu\log\mu).
+$$
+
+The common coefficient $\alpha$ still uses the larger of the two actual temperatures; no ordering of the warm and cold labels is imposed. Define
+
+$$
+\begin{aligned}
+a_j&=\frac{\lambda-\mu}{2}\bigl[\gamma_j(t_j^p-1)-\alpha\beta_j\bigr]
+-\frac{\gamma_j(t_j^{p-1}-t_j)}4(d_b s_r-s_b d_r),\\
+k_j&=\frac{\gamma_j W_j d_r d_b}{4},\\
+C_0&=\frac12\sum_{j=w,c}\gamma_j(1+t_j^p-W_j s_r s_b)
++\alpha\left[S_\rho-\sum_{j=w,c}\log(1+t_j^p)+\frac{\beta_w+\beta_c}{2}\right].
+\end{aligned}
+$$
+
+This $C_0$ is the constant term at zero cold mixing, including the intrinsic entropy and actual product Gibbs reference. For $k,A\ge0$ put
+
+$$
+q(k,A)=\min_{0\le z\le1}(2kz^2-2Az)
+=\begin{cases}
+-A^2/(2k),&k>0,\ A\le2k,\\
+2k-2A,&A\ge2k.
+\end{cases}
+$$
+
+The second branch includes $k=0$.
+

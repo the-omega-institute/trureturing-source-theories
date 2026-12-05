@@ -1,0 +1,12 @@
+## 208. Exact four-gap product positivity and a physical PPT certificate
+
+This append continues §§203–207 of [Theory #463](https://github.com/the-omega-institute/trureturing-source-theories/pull/463), source revision `36b6d7d4169f01483e1db267221c04631df4d306`, and the contribution registered at [Requests #1256, comment 7436530276](https://github.com/the-omega-institute/trureturing-requests/issues/1256#issuecomment-7436915584). It retains the physical family and normalization of §203: warm-first order $00,01,10,11$, signed jumps $J_w=E_{02}+E_{13}$ and $J_c=E_{01}-E_{23}$, every complex eigenframe of each assigned parity block, and every subsequent local cold $U(2)$. The main extension is the exact all-temperature two-branch minimum in Theorem 209.1 and its original-sign consequence in Theorem 210.1. Neither an independently rotated warm frame nor a generic $U(4)$ eigenframe is added to this family.
+
+Use real $p>1$, $p'=p/(p-1)$, $r=1/p$, $b=1-r$, finite $\beta_w,\beta_c\ge0$, $t_j=e^{\beta_j/p}$, $\gamma_j=pp'/[2(1+t_j^p)]$, $d_j=\operatorname{diag}(1,t_j^p)/(1+t_j^p)$ and $\alpha=A_p(\max_j\beta_j)$. Here $A_p$ is Wu v1 [(3.55)](https://arxiv.org/html/2610.33686v1#S3.E55), with $A_p(0)=1/2$. All deficits below are the actual
+
+$$
+\Delta(\rho)=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert d_w\otimes d_c)
+$$
+
+of §203, with ordinary traces and natural logarithms. In particular no marginal entropy replaces the joint Gibbs relative entropy. Zero eigenvalues use $0^s=0$ for $s>0$ and $0\log0=0$.
+

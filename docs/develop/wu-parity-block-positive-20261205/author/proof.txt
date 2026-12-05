@@ -1,0 +1,315 @@
+Wu (3.54) on fixed parity spectra as an exact product-positivity test
+
+Source. Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1, §3, (3.54)–(3.55).
+https://arxiv.org/html/2610.33686v1#S3.E54
+https://arxiv.org/html/2610.33686v1#S3.E55
+
+The physical input is the assigned-parity-spectrum family in Theory #463,
+§§203–205, commit 36b6d7d4169f01483e1db267221c04631df4d306.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/463
+For fixed v=|O_01|², with O the physical cold unitary, its azimuth-minimized
+deficit is C+Ax+By+Kxy−L√(1−x²)√(1−y²), where L≥0. Every x,y in
+[-1,1] and each minimizing azimuth configuration is realized by the
+physical rotations proved there. The present reduction uses exactly
+those coefficients for real p>1 and finite allowed temperatures,
+including rank loss and repeated assigned eigenvalues.
+
+1. Exact certificate at any requested margin.
+
+Write g_ij=D_ij(v)−d for the four endpoint deficits shifted by a
+requested real margin d. Use order 00,01,10,11 for the coordinate
+qubits and let H(g,L) have diagonal g and both opposite-corner
+off-diagonal pairs equal to −L. The following are equivalent.
+
+  (i) The physical family at this v has deficit ≥d.
+ (ii) The four g_ij are nonnegative and
+      √(g_00 g_11)+√(g_01 g_10) ≥ 2L.
+(iii) H(g,L) has nonnegative expectation on all product states.
+ (iv) H(g,L) has nonnegative expectation on all PPT states.
+
+Proof. Put a=(1+x)/2, b=(1+y)/2, and p=(a,1−a), q=(b,1−b).
+The phase-minimized deficit minus d is
+  Σ g_ij p_i q_j − 4L√(p_0 p_1 q_0 q_1).
+This is also the phase-minimized expectation of H on the product
+spinors with squared moduli p and q. Both opposite-corner terms
+reach their negative real values with real nonnegative spinors.
+The four basis products require g_ij≥0. On the rest of the
+boundary this already suffices because the interference vanishes.
+For interior p and q, divide by √(p_0 p_1 q_0 q_1).
+The resulting value is
+  g_00 R+g_11/R+g_01 S+g_10/S−4L,
+with R=√(p_0 q_0/(p_1 q_1)) and S=√(p_0 q_1/(p_1 q_0)).
+The independent odds p_0/p_1=RS and q_0/q_1=R/S realize all
+R,S>0. The infimum of each opposite pair is twice its geometric
+mean. With one zero diagonal coefficient the same infimum is
+approached by sending the corresponding ratio to zero or infinity.
+When the inequality in (ii) fails, finite ratios already give a
+strictly negative result and lift through §204 to physical data.
+
+For (ii) implies (iv), let u=√(g_00 g_11), w=√(g_01 g_10).
+Choose s=min(u,2L) and t=2L−s. The matrix M with diagonal g and
+opposite-corner entries −s on (00,11) and −t on (01,10) is PSD by
+its two 2×2 blocks. If Γ is the second-factor partial transpose,
+H(g,L)=(M+M^Γ)/2. A PPT state has nonnegative pairing with both
+terms. Since every product projector is PPT, (iv) implies (iii).
+In particular the PPT program has the exact physical minimum at
+each fixed v. The certificate is explicit even at a zero endpoint.
+
+For the entire cold rotation family put P(v)=g_00(v)g_11(v),
+Q(v)=g_01(v)g_10(v) and R(v)=4L(v)²−P(v)−Q(v). Besides the four
+quadratic conditions g_ij(v)≥0, the only check is
+  R(v)≤0 or R(v)²≤4P(v)Q(v)
+on [0,1]. Squaring is used only on R(v)>0. All quantities before
+the final squaring have degree at most four in v, and the last
+inequality has degree at most eight. This gives a symmetric
+certificate at each spectrum, with the same original quantifiers
+as the physical reduction.
+
+At any candidate endpoint ij, take d=D_ij(v). Minimality is
+equivalent to the other three gaps being nonnegative and the
+product of the two adjacent gaps being ≥4L². If the adjacent
+product is strictly smaller, the endpoint has an arbitrarily
+nearby physical descending direction. Indeed for the two flip
+probabilities a=εr, b=εs the first-order term equals
+αr+βs−4L√(rs), where α and β are the adjacent gaps. Some finite
+r,s>0 give a negative coefficient, including if one gap is zero.
+If the adjacent product is strictly larger, α and β are positive.
+The inequalities used in (ii) are then strict whenever both flip
+probabilities are interior, and every edge point except a far
+corner of zero gap is strictly above d. Thus if the opposite gap
+is also positive the endpoint is unique.
+
+2. Faithful cubic CAR example with both temperatures positive.
+
+Let p=3, t_w=t_c=t=3/2, v=1/2, and both assigned parity blocks
+have eigenvalues 8/18,1/18. Assign the even block to (00,11) and
+odd block to (01,10). Then β_w=β_c=3 log(3/2)>0. Retain the
+signed jumps J_w=E_02+E_13 and J_c=E_01−E_23.
+
+Write r=1/3 and b=2/3. For each parity block d_r=1/18^(1/3),
+d_b=3/18^(2/3), s_r=3/18^(1/3), and s_b=5/18^(2/3).
+Therefore d_b s_r−s_b d_r=2/9 and the two-corner coefficient sum
+d_r^e d_b^o+d_b^e d_r^o=1/3. The cold occupation is exactly 1/2.
+Its directed trace combines both orientations with equal
+coefficients at v=1/2, so the cold linear fields cancel. The
+common γ is 18/35. Equation (3.55) gives
+  αβ = (9/4)(t−1)(t²−1)/(t³−1) = 45/76.
+The two warm linear coefficients
+are equal by the identical assigned spectra, and their value is
+  a = [γ(t³−1)−αβ]·7/36 − γ(t²−t)·(2/9)/4 = 537/5320.
+Warm K before the cold contribution is γ(t²+t)/12. The cold
+contribution is −γ(t²+t)/24, giving
+  K = L = k = γ(t²+t)/24 = 9/112.
+The calculation uses the physical joint Gibbs relative entropy.
+Its intrinsic entropy and constant terms are absorbed into C.
+In the replay, a common offset
+α[S(ρ)−2 log(1+t³)+2β] is removed from all four deficits.
+This leaves a rational table of the actual endpoint differences.
+
+Write x=cos θ, y=cos φ for θ,φ in [0,π]. If m=(θ+φ)/2 and
+z=|cos m|, then x+y≥−2z and
+  xy−√(1−x²)√(1−y²)=cos(θ+φ)=2z²−1.
+Equality in the sum bound is attained with θ=φ and cos θ=−z.
+The physical minimum is therefore C−k−a²/(2k), attained by
+x=y=−a/(2k)=−179/285 with the realizing cold azimuth. Here
+0<a<2k. In contrast, the auxiliary unconstrained matrix
+C I + a(Z⊗I+I⊗Z)+k Z⊗Z−k X⊗X has eigenvalues
+  C, C−2k, C+k±√(4a²+k²).
+Since a²<2k², its minimum is C−2k on the Bell vector
+(|01〉+|10〉)/√2. The gap between exact physical and spectral
+minima is k−a²/(2k)=2449/144400. The same H shifted by the
+physical minimum is PPT-positive and detects the Bell projector
+with expectation −2449/144400. The tensor factors of this H
+encode the two parity-block eigenframe coordinates. The Bell
+projector is a state of these auxiliary two qubits.
+
+3. Exact minimum when the cold mixing is free.
+
+Keep the same two assigned spectra and equal temperatures, with
+t allowed to vary. Let a and k be the expressions in §2 before
+substitution of t, and write C_0=C(0) and w=1−2v. The two directed
+cold traces before rotation have constant s_r s_b/2=5/12, opposite
+linear fields proportional to x−y, and the same xy coefficient.
+In the rotated traces the constant becomes
+5/12+v(1−v)(1−2·5/12), the linear fields acquire the factor
+(1−v)^2−v²=w, and the xy coefficient acquires the factor
+(1−v)^2+v². The rotated cold occupation also acquires w in its
+x−y term. It follows that C(v)=C_0−k(1−w²), K(v)=L(v)=k(1−w²),
+A(v)=a(1+w), B(v)=a(1−w).
+
+For θ,φ in [0,π], put m=(θ+φ)/2 and δ=(θ−φ)/2. The full
+phase-minimized deficit is exactly
+  C_0 + 2a cos m cos δ − 2a w sin m sin δ
+      − 2k(1−w²)sin²m
+  = C_0−2k−a²/(2k)
+      + 2k(cos m + a cos δ/(2k))²
+      + 2k(w sin m − a sin δ/(2k))².
+The square decomposition is valid at the boundaries without
+division by a coordinate. If 0≤a≤2k, both squares vanish
+with δ=w=0 and cos m=−a/(2k). Thus the exact physical minimum
+with free cold mixing is the same as at v=1/2. In particular for
+t=3/2 the Bell vector of §2 lies 2449/144400 below the physical
+minimum over the whole cold rotation family.
+
+For 0≤a≤k the unconstrained spectral minimum over every v is also
+attained at v=1/2. Put u=w². The smaller eigenvalues of the
+two parity blocks of the auxiliary operator are
+  C_0 − √(4a²+k²(1−u)²)
+and
+  C_0 − 2k(1−u) − √(4a²u+k²(1−u)²).
+The first is at least C_0−√5 k. For the second,
+√(4a²u+k²(1−u)²)≤k(1+u), so it is at least C_0−3k.
+At u=0 the second bound is attained by the Bell projector.
+For example t=4/3 gives a=1059/13468, k=9/104 and 0<a<k.
+The exact global relaxation gap for that positive temperature,
+all cold magnitudes and the same assigned spectra is
+k−a²/(2k)=354511/6976424.
+
+4. Equal assigned spectra and equal temperatures at every real p>1.
+
+Let the common assigned spectrum be (λ,μ), where λ≥μ≥0 and
+λ+μ=1/2. Keep the two finite temperatures equal, with t=e^(β/p).
+For u>0 define d_u=λ^u−μ^u and s_u=λ^u+μ^u. Write r=1/p,
+b=1−r, γ=pp'/[2(1+t^p)] and α=A_p(β). The quantities replacing
+the cubic constants are
+  a = [γ(t^p−1)−αβ](λ−μ)/2
+      − γ(t^(p−1)−t)(d_b s_r−s_b d_r)/4,
+  k = γ(t^(p−1)+t)d_r d_b/4.
+For K and L use d_r^e d_b^o+d_b^e d_r^o=2d_r d_b.
+For C use s_r s_b+d_r d_b=2(λ+μ)=1.
+The four single-mode directed cold trace terms transform exactly
+as in §3. Before rotation the warm x and y fields coincide,
+and the cold x and y fields equal, respectively, the warm field
+and its negative. The Gibbs terms share these symmetries because
+the two temperatures are equal. Hence the formulas for C,A,B,K,L
+in §3 continue to hold with these a,k, including repeated or zero
+assigned eigenvalues.
+
+If k>0, put h=|a|/k. With θ,φ,m,δ as in §3, set
+R=√(cos²m+w²sin²m)∈[0,1]. Cauchy–Schwarz gives the sharp
+lower bound C_0−2k+2kR²−2|a|R. Every R attains this lower
+bound at w=δ=0, choosing cos m with sign opposite to a.
+Thus the physical minimum with all cold magnitudes is
+  C_0−2k−a²/(2k)  when h≤2,
+  C_0−2|a|         when h≥2.
+A minimizing pair has equal x and y, obtained by clipping
+−a/(2k) to [−1,1]. If k=0, λ=μ=1/4 and the orbit is a
+singleton with deficit C_0.
+
+For every k>0 the unrestricted spectral minimization is strictly
+below the physical minimum. Normalize the gains below C_0 by k.
+At w=0 the odd Bell gain is 3 and the even smaller eigenvalue
+has gain √(4h²+1). If h<√2, the Bell gain is strictly greater
+than the physical gain 2+h²/2. If √2<h≤2, the even gain is
+larger since 4h²+1−(2+h²/2)²=(h²−2)(6−h²)/4>0.
+If h≥2, the even gain is larger than the physical gain 2h.
+At the remaining boundary h=√2, take w²=1/4. The odd block
+gain is 3/2+√41/4>3, again strict. Thus every nonconstant
+common assigned spectrum and finite equal temperatures give a
+physical minimum certified by PPT and separated from the
+optimization over all auxiliary vectors. At 0≤h≤1 the exact
+gap remains k−a²/(2k) by the two block estimates in §3.
+
+5. Strict sign separation at Wu's original zero margin.
+
+For the common cubic spectra of §2 use t=5/4. Here
+a=325/5124, k=5/56 and 0<a<k. Both minima over the entire
+cold-rotation interval have the formulas of §3. To evaluate
+the actual deficits, let V_0 be the constant term from the
+four direct endpoint deficits at v=0 with the common entropy
+offset removed. Write S=2[(4/9)log(9/4)+(1/18)log18] and
+β=3log(5/4). Then
+  C_0 = V_0 + (αβ)[2+(S−2log(1+t³))/β].
+The exact replay bounds each positive logarithm log z by
+the first 60 terms of 2 atanh((z−1)/(z+1)) and upper tail
+2w^121/[121(1−w²)], with w=(z−1)/(z+1).
+It yields the rational enclosures
+  37/1000 < C_0−2k−a²/(2k) < 39/1000,
+  −29/1000 < C_0−3k < −28/1000.
+Consequently the original normalized Wu deficit stays positive
+on every allowed physical rotation of this spectrum, and the
+unrestricted eigenvalue relaxation is negative at the same
+zero margin. The PPT certificate is exact at the actual
+attained physical minimum and therefore also at zero.
+
+6. Uniform Wu sign for the common-spectrum and equal-temperature class.
+
+For each spectrum in §4 the minimizing representative can be
+taken with x=y, equal real nonnegative corners on the two parity
+blocks, and the cold Hadamard O. These choices give the
+attaining physical azimuth from §204. Before the rotation the
+density is
+  I/4 + (λ−μ)/2 [x Z⊗I + √(1−x²) X⊗X].
+After the rotation it is
+  ρ = [σ⊗|0〉〈0| + ZσZ⊗|1〉〈1|]/2,
+  σ = I/2 + (λ−μ)[xZ + √(1−x²) X].
+The warm energy is the one-mode energy E(σ), by direct
+conditional averaging and Z-conjugation of the warm jump.
+For the cold jump Z⊗|0〉〈1| the two directed mixed traces
+collapse to 1/2, since one of them is
+  Tr[σ^b Z (ZσZ)^r Z]/2 = Tr σ/2
+and the other exchanges the exponents. The cold occupation is
+1/2. Thus the cold energy is E(I/2). The actual joint Gibbs
+relative entropy is D(σ∥d)+D(I/2∥d), using the relative entropy
+chain rule and commutation of Z with d.
+
+It follows that the full physical orbit minimum equals the sum
+of the one-mode deficits at σ and I/2, with the original
+temperature and exponent. Wu v1 Theorem 3.1, with β=2h in
+(3.4), makes both deficits nonnegative for every real p>1.
+Continuity includes rank loss and the tracial case β=0.
+This proves the sign in (3.54) uniformly on the whole
+common-assigned-spectrum, equal-temperature two-mode orbit.
+At p=3 the existing Lean modules WuCubicConditionalTensorization
+and WuOneModeCubic supply the occupation-block result and
+the one-mode premise. The minimum-at-occupation-block argument
+and the all-real scope are the additional deductions here.
+
+7. The first obstruction when the temperatures split.
+
+Keep the common assigned spectrum and take finite temperatures
+β_w,β_c, with α=A_p(max(β_w,β_c)). Define a_j,k_j by the
+one-site formulas in §4 with this common α and the separate
+t_j,γ_j. Let C_0 be the constant at v=0. For a nonconstant
+spectrum k_w,k_c>0. The same signed traces give
+  C=C_0−k_c(1−w²), L=k_c(1−w²),
+  A=a_w+a_c w, B=a_w−a_c w, K=2(k_w−k_c)+L.
+Use m and δ as in §3 and let z=cos m, r_0=w sin m, u=sin δ.
+Since xy=z²−u², exact square completion gives
+  f = C_0−2k_c−a_w²/(2k_w) + G u²
+      + 2k_w(z+a_w cos δ/(2k_w))²
+      + 2k_c(r_0−a_c u/(2k_c))²,
+  G = a_w²/(2k_w)−a_c²/(2k_c)−2(k_w−k_c).
+
+Assume |a_w|<2k_w so that the symmetric Hadamard minimizer
+candidate is interior in z. If G≥0 the candidate attains the
+global minimum. If G<0, choose a small nonzero δ, put
+z=−a_w cos δ/(2k_w), m=arccos z, and
+w=a_c sin δ/(2k_c sin m). Then |w|<1 and both m±δ lie in [0,π]
+for all sufficiently small |δ|, so the square terms vanish
+at actual cold magnitudes and physical eigenframes. The
+strictly negative G sin²δ proves local failure of the
+symmetric Hadamard optimum. This is an iff for this
+symmetric optimizing strategy under the stated interior condition.
+
+For p=3 and spectra (8/18,1/18), take t_w=5/4, t_c=25/16.
+The two Gibbs temperatures are strictly positive and
+β_w=β_c/2. Equation (3.55) gives
+(a_w,k_w)=(2663/40992,5/56) and
+(a_c,k_c)=(128625/1202981,75/962).
+The value of G is −17548955556191/242617977987840, so the
+fixed equal-frame Hadamard choice does not minimize the
+whole physical family in this example. The descent statement
+concerns the actual deficit relative to its attained
+symmetric value and makes no assertion that the new value is negative.
+
+Uniform sign control with unequal assigned spectra or
+temperatures, arbitrary U(4) eigenframes, higher modes and the
+original Conjecture 3.14 remain open on this line.
+
+The partial transpose connection uses the same definition as
+Peres (arXiv:quant-ph/9604005) and Horodecki–Horodecki–Horodecki
+(arXiv:quant-ph/9605038). The two physical examples give a concrete
+CAR realization of the product and spectral separation. The
+matrix decomposition above proves the needed positivity directly.

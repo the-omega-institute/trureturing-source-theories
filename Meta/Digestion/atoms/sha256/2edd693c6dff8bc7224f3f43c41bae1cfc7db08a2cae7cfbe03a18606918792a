@@ -1,0 +1,34 @@
+**Proposition 211.1 (split-temperature branch switch).** For $p=3$, common assigned spectra $(8/18,1/18)$, $t_w=5/4$ and $t_c=25/16$, the second branch of Theorem 209.1 is strictly smaller than the equal-frame cold-Hadamard branch. The latter loses by exactly
+
+$$
+\frac{17548955556191}{242617977987840}>0.
+$$
+
+Proof. Both temperatures are strictly positive and $\beta_w=\beta_c/2$. Using the single common coefficient $\alpha=A_3(\beta_c)$ in the definitions of §209 gives
+
+$$
+(a_w,k_w)=\left(\frac{2663}{40992},\frac5{56}\right),\qquad
+(a_c,k_c)=\left(\frac{128625}{1202981},\frac{75}{962}\right).
+$$
+
+Both $0<a_j<2k_j$, so the second branch minus the first is exactly
+
+$$
+G=\frac{a_w^2}{2k_w}-\frac{a_c^2}{2k_c}-2(k_w-k_c)
+=-\frac{17548955556191}{242617977987840}.
+$$
+
+The first attains $C_0-2k_c-a_w^2/(2k_w)$ at $x=y=-a_w/(2k_w)$ and $v=1/2$. The second attains $C_0-2k_w-a_c^2/(2k_c)$ at $(x,y)=(-1,1)$ and $v=(1-a_c/(2k_c))/2$. These are both physical, proving the strict global branch switch.
+
+The same quantity also controls local departure from the first branch. With $x=\cos(m+\delta)$, $y=\cos(m-\delta)$, exact square completion gives
+
+$$
+\begin{aligned}
+f={}&C_0-2k_c-\frac{a_w^2}{2k_w}+G\sin^2\delta\\
+&+2k_w\left(\cos m+\frac{a_w\cos\delta}{2k_w}\right)^2
++2k_c\left(w\sin m-\frac{a_c\sin\delta}{2k_c}\right)^2.
+\end{aligned}
+$$
+
+For sufficiently small nonzero $\delta$, choose $\cos m=-a_w\cos\delta/(2k_w)$ and $w=a_c\sin\delta/(2k_c\sin m)$. The strict bound $a_w<2k_w$ makes these coordinates feasible with $|w|<1$ and $0<m\pm\delta<\pi$. Both squares vanish and $G\sin^2\delta<0$. Thus the switch also explains the physical local descent from the symmetric candidate. Theorem 210.1 still makes the new minimum nonnegative; a loss of that candidate's optimality is not a negative Wu deficit. $\square$
+

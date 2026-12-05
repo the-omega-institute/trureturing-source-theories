@@ -663,3 +663,437 @@ The criterion of Theorem 205.1 applies to each separately fixed assigned spectru
 Substantive proof targets for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are Theorems 204.1, 205.1, 206.2 and Lemma 206.1, with their exact native atoms and source revision supplied in the registration. The first missing step within this physical class is uniform control of the interval tests as the actual assigned block eigenvalues vary. Generic $U(4)$ eigenframes, independent warm rotations and other signed systems can leave the declared family. This append proves no full $U(4)$ isospectral minimum, universal two-mode sign, all-mode/all-sign Wu (3.54), or Conjecture 3.14. The full sign remains open; these ordinary proofs and exact replays claim no Lean/kernel or official Wu acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 208. Exact four-gap product positivity and a physical PPT certificate
+
+This append continues §§203–207 of [Theory #463](https://github.com/the-omega-institute/trureturing-source-theories/pull/463), source revision `36b6d7d4169f01483e1db267221c04631df4d306`, and the contribution registered at [Requests #1256, comment 7436530276](https://github.com/the-omega-institute/trureturing-requests/issues/1256#issuecomment-7436915584). It retains the physical family and normalization of §203: warm-first order $00,01,10,11$, signed jumps $J_w=E_{02}+E_{13}$ and $J_c=E_{01}-E_{23}$, every complex eigenframe of each assigned parity block, and every subsequent local cold $U(2)$. The main extension is the exact all-temperature two-branch minimum in Theorem 209.1 and its original-sign consequence in Theorem 210.1. Neither an independently rotated warm frame nor a generic $U(4)$ eigenframe is added to this family.
+
+Use real $p>1$, $p'=p/(p-1)$, $r=1/p$, $b=1-r$, finite $\beta_w,\beta_c\ge0$, $t_j=e^{\beta_j/p}$, $\gamma_j=pp'/[2(1+t_j^p)]$, $d_j=\operatorname{diag}(1,t_j^p)/(1+t_j^p)$ and $\alpha=A_p(\max_j\beta_j)$. Here $A_p$ is Wu v1 [(3.55)](https://arxiv.org/html/2610.33686v1#S3.E55), with $A_p(0)=1/2$. All deficits below are the actual
+
+$$
+\Delta(\rho)=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert d_w\otimes d_c)
+$$
+
+of §203, with ordinary traces and natural logarithms. In particular no marginal entropy replaces the joint Gibbs relative entropy. Zero eigenvalues use $0^s=0$ for $s>0$ and $0\log0=0$.
+
+**Theorem 208.1 (four-gap iff and exact PPT minimum).** Fix any separately assigned parity spectra allowed in §203 and a cold magnitude $v\in[0,1]$. Let $f_v$ be the attained phase minimum in Theorem 204.1. For a requested real margin $d$, put $\epsilon_i=(-1)^i$ and
+
+$$
+D_{ij}=f_v(\epsilon_i,\epsilon_j),\qquad g_{ij}=D_{ij}-d,\qquad
+H_d=\begin{pmatrix}
+g_{00}&0&0&-L\\
+0&g_{01}&-L&0\\
+0&-L&g_{10}&0\\
+-L&0&0&g_{11}
+\end{pmatrix},\quad L=L(v)\ge0.
+$$
+
+The following are equivalent: every physical frame and azimuth at this $v$ has $\Delta\ge d$; $H_d$ is nonnegative on every product vector; $H_d$ is nonnegative on every normalized PPT state; and
+
+$$
+\boxed{\quad g_{ij}\ge0\quad(i,j\in\{0,1\}),\qquad
+\sqrt{g_{00}g_{11}}+\sqrt{g_{01}g_{10}}\ge2L.\quad}
+$$
+
+Here PPT means $\sigma\ge0$, $\operatorname{Tr}\sigma=1$, $\sigma^{\Gamma_2}\ge0$, with partial transpose on the second auxiliary coordinate. Consequently minimization of $H_0$ over PPT states has exactly the physical minimum at this fixed $v$.
+
+Proof. Set $u=(1+x)/2$, $q=(1+y)/2$, $P=(u,1-u)$ and $Q=(q,1-q)$. Bilinear endpoint interpolation gives
+
+$$
+f_v(x,y)-d=\sum_{i,j}g_{ij}P_iQ_j-4L\sqrt{P_0P_1Q_0Q_1}.
+$$
+
+This is precisely the phase-minimized product expectation of $H_d$. Both off-diagonal pairs simultaneously attain their negative contributions on real nonnegative product spinors. Conversely all product phases have expectation at least this value. The physical attainability in Theorem 204.1 identifies its minimum with the physical one.
+
+Basis products require $g_{ij}\ge0$. These conditions suffice on the boundary, where the interference vanishes. In the interior divide by $\sqrt{P_0P_1Q_0Q_1}$ and put
+
+$$
+R=\sqrt{\frac{P_0Q_0}{P_1Q_1}},\qquad
+S=\sqrt{\frac{P_0Q_1}{P_1Q_0}}.
+$$
+
+The result is $g_{00}R+g_{11}/R+g_{01}S+g_{10}/S-4L$. Every $R,S>0$ is realized, since $P_0/P_1=RS$ and $Q_0/Q_1=R/S$. Each opposite pair has infimum twice its geometric mean. This remains true with a zero coefficient, by taking the corresponding ratio to zero or infinity. If the displayed criterion fails, finite positive ratios already make the expectation strictly negative; §204 lifts them to actual physical frames. This proves necessity and sufficiency for product positivity, including all degeneracies.
+
+For the PPT certificate put $U=\sqrt{g_{00}g_{11}}$, $V=\sqrt{g_{01}g_{10}}$, $s=\min(U,2L)$ and $t=2L-s$. The criterion gives $0\le s\le U$, $0\le t\le V$. Let $M$ have diagonal $g$, off-diagonal entries $-s$ on $(00,11)$ and $-t$ on $(01,10)$, and no others. Its two $2\times2$ blocks are positive semidefinite by their diagonal and determinant tests, and
+
+$$
+H_d=\frac12(M+M^{\Gamma_2}).
+$$
+
+Thus $\operatorname{Tr}(H_d\sigma)\ge0$ for every PPT state. Every product projector is PPT, giving the converse. At the attained physical minimum $d_*$ this certificate gives $\operatorname{Tr}(H_0\sigma)\ge d_*$, and a minimizing product projector attains equality. No separability theorem or division by an endpoint gap is needed. $\square$
+
+**Corollary 208.2 (symmetric interval test and sharp endpoint stability).** The whole separately assigned-spectrum family has $\Delta\ge d$ if and only if the four $g_{ij}(v)$ are nonnegative on $[0,1]$ and, with
+
+$$
+P(v)=g_{00}g_{11},\quad Q(v)=g_{01}g_{10},\quad
+R(v)=4L(v)^2-P(v)-Q(v),
+$$
+
+one has $R(v)\le0$ or $R(v)^2\le4P(v)Q(v)$ at every $v$. The $g_{ij}$ have degree at most two, $P,Q,R$ at most four, and the final inequality at most eight. At a candidate endpoint with value $d$, minimality is equivalent to nonnegative other gaps and the product of the two adjacent gaps being at least $4L^2$. Strict failure of that adjacent-product test gives an arbitrarily nearby physical descent. If the adjacent gaps are nonnegative, their product strictly exceeds $4L^2$, and the opposite gap is positive, the endpoint is the unique minimizing coordinate pair.
+
+Proof. The interval criterion is obtained by squaring $\sqrt P+\sqrt Q\ge2L$ only on the branch $R>0$; all signs are retained. At a candidate endpoint one opposite-product term is zero, yielding the adjacent-product test. With flip probabilities $\varepsilon a,\varepsilon b$, the first variation is
+
+$$
+\varepsilon\bigl(\eta_1a+\eta_2b-4L\sqrt{ab}\bigr)+O(\varepsilon^2),
+$$
+
+where $\eta_1,\eta_2$ are the adjacent gaps. If $\eta_1\eta_2<4L^2$, finite $a,b>0$ make this coefficient negative, also if one adjacent gap vanishes. If $\eta_1\eta_2>4L^2$, both adjacent gaps are positive and their weighted arithmetic-geometric mean strictly exceeds the interference whenever both flips are interior. Edge points are strictly higher except possibly the opposite corner; its assumed positive gap excludes that case. $\square$
+
+## 209. Exact common-assigned-spectrum minimum at arbitrary two temperatures
+
+Assign the same spectrum $(\lambda,\mu)$ to both parity blocks, with $\lambda\ge\mu\ge0$ and $\lambda+\mu=1/2$. Write
+
+$$
+d_s=\lambda^s-\mu^s,\quad s_s=\lambda^s+\mu^s,\quad
+W_j=t_j^{p-1}+t_j,\quad S_\rho=-2(\lambda\log\lambda+\mu\log\mu).
+$$
+
+The common coefficient $\alpha$ still uses the larger of the two actual temperatures; no ordering of the warm and cold labels is imposed. Define
+
+$$
+\begin{aligned}
+a_j&=\frac{\lambda-\mu}{2}\bigl[\gamma_j(t_j^p-1)-\alpha\beta_j\bigr]
+-\frac{\gamma_j(t_j^{p-1}-t_j)}4(d_b s_r-s_b d_r),\\
+k_j&=\frac{\gamma_j W_j d_r d_b}{4},\\
+C_0&=\frac12\sum_{j=w,c}\gamma_j(1+t_j^p-W_j s_r s_b)
++\alpha\left[S_\rho-\sum_{j=w,c}\log(1+t_j^p)+\frac{\beta_w+\beta_c}{2}\right].
+\end{aligned}
+$$
+
+This $C_0$ is the constant term at zero cold mixing, including the intrinsic entropy and actual product Gibbs reference. For $k,A\ge0$ put
+
+$$
+q(k,A)=\min_{0\le z\le1}(2kz^2-2Az)
+=\begin{cases}
+-A^2/(2k),&k>0,\ A\le2k,\\
+2k-2A,&A\ge2k.
+\end{cases}
+$$
+
+The second branch includes $k=0$.
+
+**Theorem 209.1 (attained all-temperature two-branch formula).** For every real $p>1$, every finite $\beta_w,\beta_c\ge0$, and every common assigned spectrum above, the minimum of the original physical deficit over both complex parity eigenframes and every cold $U(2)$ is
+
+$$
+\boxed{\quad
+\min\left\{
+C_0-2k_c+q(k_w,|a_w|),\quad
+C_0-2k_w+q(k_c,|a_c|)
+\right\}.\quad}
+$$
+
+Both entries are physical attained values. The first is attained with the same real frame in both blocks followed by a cold Hadamard; the second with opposite diagonal block frames followed by a single cold rotation. Thus the theorem includes a choice between two actual physical families, rather than a lower-bound relaxation.
+
+Proof. Let $w=1-2v$. Direct substitution in the signed traces of §204 gives
+
+$$
+\begin{gathered}
+C=C_0-L,\quad L=k_c(1-w^2),\quad K=2(k_w-k_c)+L,\\
+A=a_w+a_cw,\qquad B=a_w-a_cw.
+\end{gathered}
+$$
+
+For completeness put $D=d_rd_b$, $H=s_rs_b$ and $T=d_bs_r-s_bd_r$. The identity $H+D=2(\lambda+\mu)=1$ follows by multiplying the two power sums. With phase-minimizing real corners, the directed traces $F_j=\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)$ and $G_j=\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)$ are
+
+$$
+\begin{aligned}
+F_w&=H/2+T(x+y)/4-Dxy/2,\\
+G_w&=H/2-T(x+y)/4-Dxy/2,\\
+F_c&=H/2+Dv(1-v)+\tfrac D2[(1-v)^2+v^2]xy
++Tw(x-y)/4+Dv(1-v)\sqrt{1-x^2}\sqrt{1-y^2},\\
+G_c&=F_c-Tw(x-y)/2.
+\end{aligned}
+$$
+
+The occupations are $z_w=1/2+(\lambda-\mu)(x+y)/2$ and $z_c=1/2+(\lambda-\mu)w(x-y)/2$. These formulas follow by multiplying the two parity power blocks and retaining the relative minus sign in $J_c$. Positive real corners and
+
+$$
+O_v=\begin{pmatrix}\sqrt{1-v}&\sqrt v\\\sqrt v&-\sqrt{1-v}\end{pmatrix}
+$$
+
+realize the displayed phase minimum. Substitution in §203's energy and joint entropy gives exactly the stated coefficients and $C_0$.
+
+Write $x=\cos(m+\delta)$, $y=\cos(m-\delta)$, where $0\le m\pm\delta\le\pi$. Introduce
+
+$$
+s=|\sin\delta|,\qquad z=|\cos m|,\qquad u=|w\sin m|.
+$$
+
+Their exact feasible region is
+
+$$
+0\le s\le1,\qquad z,u\ge0,\qquad z^2+s^2\le1,\qquad z^2+u^2\le1.
+$$
+
+The first quadratic constraint expresses $|\delta|\le\min(m,\pi-m)$; the second expresses $|w|\le1$. Conversely any such triple is realized by choosing the sign of $\cos m$, that of $\sin\delta$, and that of $w$. The signs minimizing the two linear terms can be chosen simultaneously. If $\sin m=0$, both $s$ and $u$ are zero. Since $\cos\delta=\sqrt{1-s^2}$, exact angular substitution reduces the minimum to that of
+
+$$
+C_0-2k_c+2k_wz^2+2k_cu^2-2(k_w-k_c)s^2
+-2|a_w|z\sqrt{1-s^2}-2|a_c|us.
+$$
+
+On $s=0$, minimize $u$ at zero and then minimize over $z\in[0,1]$, giving the first entry. On $s=1$, necessarily $z=0$; minimizing over $u\in[0,1]$ gives the second entry.
+
+If $\lambda>\mu$, then $k_w,k_c>0$. Consider a global minimizer with $0<s<1$ and both quadratic constraints strict. Minimization in $z,u\ge0$, also when a linear coefficient vanishes, gives
+
+$$
+z=\frac{|a_w|\sqrt{1-s^2}}{2k_w},\qquad
+u=\frac{|a_c|s}{2k_c}.
+$$
+
+These choices remain feasible in a neighborhood of $s$. Their value is affine in $s^2$, with slope
+
+$$
+G=\frac{a_w^2}{2k_w}-\frac{a_c^2}{2k_c}-2(k_w-k_c).
+$$
+
+An interior minimum therefore has $G=0$. The strict inequality $z^2+s^2<1$ then implies $|a_w|/(2k_w)<1$, and the same value is attained at $s=u=0$, $z=|a_w|/(2k_w)$.
+
+If $z^2+s^2=1$, at least one original coordinate $x,y$ is $\pm1$. At that fixed coordinate and the same $v$, the objective is affine in the other coordinate, so a joint endpoint has no larger value. If $z^2+u^2=1$ and $\sin m>0$, then $|w|=1$ and the objective is bilinear in $x,y$, again permitting a joint endpoint of no larger value. The case $\sin m=0$ already lies on $s=0$.
+
+At joint endpoints $x=y$, the seed is a warm diagonal qubit tensored with $I_c/2$, so cold rotation leaves it invariant; this value occurs on $s=0$. Joint endpoints $x=-y$ have $m=\pi/2$, $|\delta|=\pi/2$, hence $s=1$, and their cold-rotated values occur on that face. Compactness and these exhaustive cases show that neither an interior point nor an active boundary can improve on the two face minima.
+
+Explicitly the first face has $w=\delta=0$ and $x=y$ equal to $-a_w/(2k_w)$ clipped to $[-1,1]$. The second has $(x,y)=(-1,1)$ and $w=a_c/(2k_c)$ clipped to $[-1,1]$. These are the announced physical attainments. If $\lambda=\mu=1/4$, all $a_j,k_j$ vanish and the only density is $I/4$, with deficit $C_0$; the formula still holds. $\square$
+
+For equal temperatures put $a_w=a_c=a$, $k_w=k_c=k$. The theorem specializes to the exact common-spectrum minimum
+
+$$
+\Delta_{\min}=\begin{cases}
+C_0-2k-a^2/(2k),&k>0,\ |a|\le2k,\\
+C_0-2|a|,&|a|\ge2k,
+\end{cases}
+$$
+
+with the uniform-spectrum value $C_0$ when $k=a=0$. The two-temperature theorem removes any need to assume that the equal-frame Hadamard branch remains optimal when the temperatures split.
+
+## 210. All-real Wu sign and an explicit unequal-spectrum neighborhood
+
+**Theorem 210.1 (original sign on every common assigned spectrum).** Under Theorem 209.1's assumptions, $\Delta(\rho)\ge0$ throughout the declared physical family, for every real $p>1$ and arbitrary finite nonnegative two temperatures, including rank loss and the tracial endpoints.
+
+Proof. For a one-mode density $\tau$ define $\delta_j(\tau)=E_j^{(1)}(\tau)-\alpha D_{\rm rel}(\tau\Vert d_j)$, using the same signed-trace normalization. On the first attaining face, the density after the cold Hadamard is
+
+$$
+\rho_H=\frac{\sigma\otimes|0\rangle\langle0|+Z\sigma Z\otimes|1\rangle\langle1|}{2},\qquad
+\sigma=\frac I2+(\lambda-\mu)\bigl(xZ+\sqrt{1-x^2}X\bigr).
+$$
+
+The eigenvalues of $\sigma$ are $(2\lambda,2\mu)$. Warm directed traces average the one-mode traces of $\sigma$ and $Z\sigma Z$, which agree since $ZeZ=-e$. For the signed cold jump $Z\otimes e$ the two directed traces equal $1/2$: for example
+
+$$
+\frac12\operatorname{Tr}\bigl(\sigma^b Z(Z\sigma Z)^rZ\bigr)
+=\frac12\operatorname{Tr}\sigma=\frac12.
+$$
+
+Its occupation is $1/2$, so its energy is $E_c^{(1)}(I/2)$. The actual entropy is
+
+$$
+D_{\rm rel}(\rho_H\Vert d_w\otimes d_c)
+=D_{\rm rel}(\sigma\Vert d_w)+D_{\rm rel}(I/2\Vert d_c),
+$$
+
+because $Z$ commutes with $d_w$ and $S(\rho_H)=S(\sigma)+\log2$. Hence the first branch value is $\delta_w(\sigma)+\delta_c(I/2)$.
+
+On the second face the rotated density is $I_w/2\otimes\tau$, with eigenvalues $(2\lambda,2\mu)$ on $\tau$. The signed cold traces reduce to its one-mode traces because the warm factor is uniform; the warm energy is $E_w^{(1)}(I/2)$. Entropy splits against the actual product Gibbs state, so this branch value is $\delta_w(I/2)+\delta_c(\tau)$.
+
+Wu v1 [Theorem 3.1, (3.4)](https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1), with $h=\beta_j/2$, proves the one-mode inequality with coefficient $A_p(\beta_j)$. This theorem is the one-mode input; the general signed inequality [(3.54)](https://arxiv.org/html/2610.33686v1#S3.E54) is not assumed. To compare the coefficients, for $\beta>0$ put $B=\beta/2$. Equation (3.55) is equivalently
+
+$$
+A_p(\beta)=\frac{pp'}{\beta[\coth(rB)+\coth(bB)]}.
+$$
+
+For each $c>0$, the derivative of $\beta\coth(c\beta)$ has the sign of $\sinh(2c\beta)/2-c\beta$, which is positive for $\beta>0$. Thus $A_p$ decreases, with continuous value $1/2$ at zero, and $\alpha\le A_p(\beta_j)$. Relative entropy is nonnegative, so the one-mode theorem gives $\delta_j(\tau)\ge0$. Both attained branches are therefore nonnegative, and Theorem 209.1 proves the claimed sign for the entire family. Continuity includes $\mu=0$ and zero temperatures. $\square$
+
+**Theorem 210.2 (explicit uniform margin and unequal-spectrum extension).** Fix $p>1$ and strictly positive finite $\beta_w,\beta_c$. Set $B_j=\beta_j/2$ and
+
+$$
+m_j=A_p(\beta_j)\bigl[B_j\tanh B_j-\log\cosh B_j\bigr],\qquad
+m=\min(m_w,m_c)>0.
+$$
+
+Every common-spectrum family in Theorem 209.1 has $\Delta\ge m$, uniformly over its spectrum and physical frames. More generally, assign sorted spectra $(\lambda_e,\mu_e)$ and $(\lambda_o,\mu_o)$ to the two blocks, with all four eigenvalues nonnegative and summing to one. Put
+
+$$
+\begin{aligned}
+\varepsilon&=|\lambda_e-\lambda_o|+|\mu_e-\mu_o|\le1,\\
+R_p(\varepsilon)&=4^{1-r}\varepsilon^r+4^{1-b}\varepsilon^b,\\
+\mathcal E(\varepsilon)&=\frac\varepsilon2\sum_{j=w,c}\gamma_j(t_j^p-1)
++R_p(\varepsilon)\sum_{j=w,c}\gamma_j(t_j^{p-1}+t_j)\\
+&\hspace{1em}+\alpha\left[h_2(\varepsilon/2)+\frac\varepsilon2(\log3+\beta_w+\beta_c)\right],\\
+h_2(q)&=-q\log q-(1-q)\log(1-q).
+\end{aligned}
+$$
+
+Then every physical frame and cold rotation of these separately assigned spectra satisfies
+
+$$
+\boxed{\qquad\Delta(\rho)\ge m-\mathcal E(\varepsilon).\qquad}
+$$
+
+In particular $\mathcal E(\varepsilon)\le m$ is an explicit sufficient neighborhood for the original sign. Strict inequality defines a neighborhood containing the whole common-spectrum locus, with no lower bound on retained eigenvalues.
+
+Proof. For the uniform one-mode qubit,
+
+$$
+D_{\rm rel}(I/2\Vert d_j)=\log\cosh B_j,\qquad
+E_j^{(1)}(I/2)=\frac{\gamma_j}2(t_j-1)(t_j^{p-1}-1)
+=A_p(\beta_j)B_j\tanh B_j.
+$$
+
+Since $\alpha\le A_p(\beta_j)$, its deficit is at least $m_j$. The bracket defining $m_j$ vanishes at $B_j=0$ and has derivative $B_j\operatorname{sech}^2B_j>0$. Each minimizing branch in Theorem 210.1 contains one uniform qubit and another nonnegative one-mode deficit. This proves the uniform common-spectrum margin $m$.
+
+Average the sorted block eigenvalues coordinatewise and keep the two eigenframes and the final cold unitary. The resulting density $\bar\rho$ has a common spectrum in both blocks, shares an eigenbasis with $\rho$, and satisfies $\|\rho-\bar\rho\|_1=\varepsilon$. For $0<s<1$, the scalar inequality $|a^s-b^s|\le|a-b|^s$ and concavity give
+
+$$
+\|\rho^s-\bar\rho^s\|_1\le4^{1-s}\varepsilon^s.
+$$
+
+Inserting one intermediate product in each directed trace, and using $\|J_j\|=1$ and $\|\rho^s\|,\|\bar\rho^s\|\le1$, bounds its change by $R_p(\varepsilon)$. Since $\rho-\bar\rho$ has trace zero, each projection occupation changes by at most $\varepsilon/2$. These estimates bound the energy change by the first two terms of $\mathcal E$.
+
+The logarithm of the product Gibbs reference has spectral spread $\beta_w+\beta_c$, so its trace pairing changes by at most $\varepsilon(\beta_w+\beta_c)/2$. For the common-basis eigenvalue distributions, total variation is $q=\varepsilon/2$. Couple them maximally, with disagreement probability $q$. Conditional on agreement one variable determines the other; conditional on disagreement there are at most three alternatives. Each conditional entropy is therefore at most $h_2(q)+q\log3$, bounding the entropy difference in either direction. This proves the last term of $\mathcal E$ and hence the displayed bound. Finally $\mathcal E(0)=0$ and continuity give the asserted neighborhood, including near rank loss. $\square$
+
+## 211. An exact strict switch between the two physical branches
+
+**Proposition 211.1 (split-temperature branch switch).** For $p=3$, common assigned spectra $(8/18,1/18)$, $t_w=5/4$ and $t_c=25/16$, the second branch of Theorem 209.1 is strictly smaller than the equal-frame cold-Hadamard branch. The latter loses by exactly
+
+$$
+\frac{17548955556191}{242617977987840}>0.
+$$
+
+Proof. Both temperatures are strictly positive and $\beta_w=\beta_c/2$. Using the single common coefficient $\alpha=A_3(\beta_c)$ in the definitions of §209 gives
+
+$$
+(a_w,k_w)=\left(\frac{2663}{40992},\frac5{56}\right),\qquad
+(a_c,k_c)=\left(\frac{128625}{1202981},\frac{75}{962}\right).
+$$
+
+Both $0<a_j<2k_j$, so the second branch minus the first is exactly
+
+$$
+G=\frac{a_w^2}{2k_w}-\frac{a_c^2}{2k_c}-2(k_w-k_c)
+=-\frac{17548955556191}{242617977987840}.
+$$
+
+The first attains $C_0-2k_c-a_w^2/(2k_w)$ at $x=y=-a_w/(2k_w)$ and $v=1/2$. The second attains $C_0-2k_w-a_c^2/(2k_c)$ at $(x,y)=(-1,1)$ and $v=(1-a_c/(2k_c))/2$. These are both physical, proving the strict global branch switch.
+
+The same quantity also controls local departure from the first branch. With $x=\cos(m+\delta)$, $y=\cos(m-\delta)$, exact square completion gives
+
+$$
+\begin{aligned}
+f={}&C_0-2k_c-\frac{a_w^2}{2k_w}+G\sin^2\delta\\
+&+2k_w\left(\cos m+\frac{a_w\cos\delta}{2k_w}\right)^2
++2k_c\left(w\sin m-\frac{a_c\sin\delta}{2k_c}\right)^2.
+\end{aligned}
+$$
+
+For sufficiently small nonzero $\delta$, choose $\cos m=-a_w\cos\delta/(2k_w)$ and $w=a_c\sin\delta/(2k_c\sin m)$. The strict bound $a_w<2k_w$ makes these coordinates feasible with $|w|<1$ and $0<m\pm\delta<\pi$. Both squares vanish and $G\sin^2\delta<0$. Thus the switch also explains the physical local descent from the symmetric candidate. Theorem 210.1 still makes the new minimum nonnegative; a loss of that candidate's optimality is not a negative Wu deficit. $\square$
+
+## 212. Exact spectral separation, including Wu's original zero margin
+
+The auxiliary coordinate operator is
+
+$$
+H_v=C(v)I+A(v)Z\otimes I+B(v)I\otimes Z+K(v)Z\otimes Z-L(v)X\otimes X.
+$$
+
+Its product and PPT minima equal the physical minimum at fixed $v$ by Theorem 208.1. Its unrestricted eigenvectors belong to auxiliary coordinates for the two parity eigenframes; an entangled auxiliary vector need not represent any allowed physical frame.
+
+**Theorem 212.1 (equal-temperature relaxation is strictly weaker).** For every nonconstant common assigned spectrum, every real $p>1$ and every finite equal temperature, the minimum over unrestricted auxiliary vectors and all $v$ is strictly below the physical minimum. Write $a_w=a_c=a$, $k_w=k_c=k>0$ and $h=|a|/k$. If $0\le h\le1$, the exact unrestricted minimum is $C_0-3k$ and the exact physical-minus-spectral gap is $k-a^2/(2k)>0$.
+
+Proof. Put $u=w^2$. The smaller eigenvalues of the even and odd auxiliary blocks are respectively
+
+$$
+\begin{aligned}
+e_e(u)&=C_0-\sqrt{4a^2+k^2(1-u)^2},\\
+e_o(u)&=C_0-2k(1-u)-\sqrt{4a^2u+k^2(1-u)^2}.
+\end{aligned}
+$$
+
+These follow directly from the blocks with diagonal pairs $(C_0+2a,C_0-2a)$ and $(C_0-2k(1-u)+2aw,C_0-2k(1-u)-2aw)$, both having off-diagonal $-k(1-u)$. For $|a|\le k$,
+
+$$
+e_e\ge C_0-\sqrt5\,k>C_0-3k,\qquad
+k^2(1+u)^2-[4a^2u+k^2(1-u)^2]=4u(k^2-a^2)\ge0.
+$$
+
+Hence $e_o\ge C_0-3k+ku\ge C_0-3k$. At $u=0$ the odd Bell vector $(|01\rangle+|10\rangle)/\sqrt2$ attains equality. The physical minimum from Theorem 209.1 is $C_0-2k-a^2/(2k)$, proving the exact gap in this range.
+
+For arbitrary $h$, compare gains below $C_0$, divided by $k$. The physical gain is $2+h^2/2$ for $h\le2$, and $2h$ for $h\ge2$. At $w=0$, the odd Bell gain is $3$ and the even gain is $\sqrt{4h^2+1}$. The former is strictly larger for $h<\sqrt2$. For $\sqrt2<h\le2$, the latter is larger because
+
+$$
+4h^2+1-(2+h^2/2)^2=\frac{(h^2-2)(6-h^2)}4>0.
+$$
+
+For $h\ge2$, $\sqrt{4h^2+1}>2h$. At $h=\sqrt2$, take $w^2=1/4$; the odd gain is $3/2+\sqrt{41}/4>3$, again strictly larger than the physical gain. These witnesses exhaust all $h\ge0$. $\square$
+
+**Proposition 212.2 (faithful cubic exact endpoints and zero-margin separation).** Take $p=3$ and the common assigned spectrum $(8/18,1/18)$. At $t_w=t_c=3/2$, fixed $v=1/2$, the exact physical-minus-spectral gap is $2449/144400$. At $t_w=t_c=4/3$, allowing every $v$, it is $354511/6976424$. At $t_w=t_c=5/4$, the actual physical minimum over every $v$ is strictly positive and the unrestricted auxiliary minimum is strictly negative at the same original margin zero:
+
+$$
+\frac{37}{1000}<\Delta_{\min}<\frac{39}{1000},\qquad
+-\frac{29}{1000}<\min_{v}\lambda_{\min}(H_v)<-\frac{28}{1000}.
+$$
+
+Proof. Here $d_r d_b=1/6$, $d_bs_r-s_bd_r=2/9$ and $s_rs_b=5/6$. For a common $t$ put $\beta=3\log t$ and
+
+$$
+\begin{aligned}
+\gamma&=\frac9{4(1+t^3)},\qquad q_t:=\alpha\beta=\frac94\frac{(t-1)(t^2-1)}{t^3-1},\\
+a&=\frac7{36}[\gamma(t^3-1)-q_t]-\frac{\gamma(t^2-t)}{18},\qquad
+k=\frac{\gamma(t^2+t)}{24},\\
+S&=2\left[\frac49\log\frac94+\frac1{18}\log18\right],\qquad
+\Omega=\alpha[S-2\log(1+t^3)+2\beta].
+\end{aligned}
+$$
+
+Subtracting only the common offset $\Omega$ leaves the exact physical endpoint table at $t=3/2$, $v=1/2$:
+
+$$
+\begin{array}{c|rrrr}
+(x,y)&(-1,-1)&(-1,1)&(1,-1)&(1,1)\\\hline
+D_{x,y}-\Omega&-201/1330&-117/1064&-117/1064&24/95
+\end{array}
+$$
+
+Walsh inversion gives $A=B=a=537/5320$, $K=L=k=9/112$ and $C=C_0-k$. The physical minimum is $C-k-a^2/(2k)$ at $x=y=-179/285$. The auxiliary eigenvalues at this $v$ are $C$, $C-2k$ and $C+k\pm\sqrt{4a^2+k^2}$. Since $a^2<2k^2$, the smallest is $C-2k$ on the odd Bell vector. Subtraction gives $k-a^2/(2k)=2449/144400$. Theorem 209.1 also proves that this physical minimum is the minimum over all cold magnitudes; the spectral minimum quoted here is at fixed $v=1/2$.
+
+At the physical minimum $d_*=C-k-a^2/(2k)$ the four gaps are nonnegative and
+
+$$
+\sqrt{g_{00}g_{11}}=2k-\frac{a^2}{2k},\qquad
+\sqrt{g_{01}g_{10}}=\frac{a^2}{2k}.
+$$
+
+They sum to $2k$, giving the saturated explicit PPT certificate of Theorem 208.1, while the Bell expectation of $H_{d_*}$ is $-2449/144400$.
+
+At $t=4/3$, direct substitution gives $a=1059/13468$, $k=9/104$, $0<a<k$ and $x=y=-353/777$. Theorem 212.1 now applies to the global spectral minimum and gives $k-a^2/(2k)=354511/6976424$.
+
+Finally at $t=5/4$ one has $a=325/5124$, $k=5/56$, $0<a<k$. Exact endpoint evaluation at $v=0$ gives
+
+$$
+V_0:=C_0-\Omega=\frac{3(t^3+t^2-11t+12)}{8(t^2-t+1)(t^2+t+1)},\qquad
+C_0=V_0+q_t\left[2+\frac{S-2\log(1+t^3)}{3\log t}\right].
+$$
+
+Thus the actual physical and spectral minima are $C_0-2k-a^2/(2k)$ and $C_0-3k$. To enclose them using rational arithmetic only, for each positive logarithm $\log z$ above set $h=(z-1)/(z+1)\in[0,1)$ and use
+
+$$
+2\sum_{j=0}^{59}\frac{h^{2j+1}}{2j+1}
+\ \le\ \log z\ \le\
+2\sum_{j=0}^{59}\frac{h^{2j+1}}{2j+1}
++\frac{2h^{121}}{121(1-h^2)}.
+$$
+
+The upper remainder follows by bounding every denominator in the remaining positive series by $121$ and summing a geometric series. The [author replay](../../wu-parity-block-positive-20261205/author/replay.py) and [editorial replay](../../wu-parity-block-positive-20261205/editor/replay.py) substitute these bounds for $z=t,9/4,18,1+t^3$, retain both bounds of the positive denominator $3\log t$, and check the stated strict rational enclosures. The coefficient formulas and the continuum minimum proofs establish coverage of every cold magnitude; these finite exact substitutions only establish the displayed arithmetic. This is a separation at the actual zero margin of Wu (3.54), with its Gibbs and entropy offset restored. $\square$
+
+## 213. Sources, proof provenance and physical boundary
+
+Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), retains authorship of the original signed problem (3.54), its coefficient (3.55), and the one-mode Theorem 3.1 used here with $h=\beta/2$. The density-coordinate normalization and signed CAR representation are §196 and [Theory #463](https://github.com/the-omega-institute/trureturing-source-theories/pull/463), §§203–205, at the pin in §208. The prior `wu-parity-rotation-20261205` author retains attribution for that physical reduction; III §§81–82 retain their earlier arbitrary-seed one-site sphere reduction. The present supplied `wu-parity-block-positive-20261205` [author proof](../../wu-parity-block-positive-20261205/author/proof.txt) supplies the four-gap certificate, common-spectrum deductions and cubic separation. Its [unequal-temperature continuation](../../wu-parity-block-positive-20261205/author/unequal-temperature-minimum.txt) supplies the main two-branch formula, sign transfer, strict switch and explicit unequal-spectrum neighborhood, extending its earlier equal-temperature result. These deductions are `repo-derived` ordinary mathematics, with no exhaustive literature-priority claim.
+
+The partial transpose convention is the standard one of [Peres](https://arxiv.org/abs/quant-ph/9604005) and [Horodecki–Horodecki–Horodecki](https://arxiv.org/abs/quant-ph/9605038). The special matrix certificate in Theorem 208.1 is proved explicitly here. The supplied [oracle advisory](../../wu-parity-block-positive-20261205/advisory/oracle-audit.txt) establishes the abstract geometric-mean test but leaves the proposed physical linear coefficients conditional. Its source-citation objection is not adopted: the pinned Wu v1 contains the cited Theorem 3.1 and (3.54)–(3.55), with precisely the coefficient displayed above.
+
+The earlier native independent review `wu-parity-ppt-global-audit-01a1da1d-20261205`, attempt 1, records `APPROVE` for the physically normalized cubic proof with common assigned spectrum $(8/18,1/18)$. Its [review](../../wu-parity-block-positive-20261205/cubic-audit/independent-review.txt) and independently written [checker](../../wu-parity-block-positive-20261205/cubic-audit/independent-check.py) derive the signed CAR traces for all cold magnitudes, the physical square identity, the fixed-$v$ $t=3/2$ comparison and the all-$v$ $t=4/3$ comparison; at those two temperatures the checker also constructs all 16 source Wick-word degrees and evaluates the source Dirichlet form directly. That approval is cited only for this cubic physically normalized scope. The publishing editor independently checked the two-temperature argument's feasible region, exhaustive minimum cases, branch realizations, coefficient comparison and perturbation estimate. The standalone [editorial replay and output](../../wu-parity-block-positive-20261205/editor/replay-output.txt) additionally check the general common-spectrum trace coefficients symbolically, the affine interior identity, strict rational branch switch, cubic endpoints, saturated PPT certificate and original-zero-margin logarithm bounds, without importing author helpers.
+
+The native independent review `wu-common-split-minimum-audit-01a1da1d-20261205`, attempt 1, returned `APPROVE` with carrier exit 0. Its [ordinary verification](../../wu-parity-block-positive-20261205/split-audit/fidelity-unequal-audit.txt) checks the signed traces, physical feasible region, all active-boundary cases, monotone coefficient comparison, and both physical attainments. The [independent replay](../../wu-parity-block-positive-20261205/split-audit/fidelity-unequal-replay.py) verifies the symbolic identities, the rational switch, and a genuinely complex input with physical corner phases.
+
+The new substantive proof targets for [Requests #1256, comment 7436915584](https://github.com/the-omega-institute/trureturing-requests/issues/1256#issuecomment-7436915584) are Theorem 208.1, Corollary 208.2, Theorems 209.1, 210.1, 210.2 and 212.1, and Propositions 211.1 and 212.2. The original sign is proved here for all common assigned spectra at all finite nonnegative two temperatures and real $p>1$, and for separately assigned spectra satisfying Theorem 210.2's explicit bound at strictly positive temperatures. Arbitrary separately assigned spectra outside that neighborhood, independently rotated warm frames, generic $U(4)$ eigenframes, the universal two-mode and higher-mode/all-sign inequality (3.54), and Conjecture 3.14 remain open on this line. No Lean/kernel verification, frozen membership or official Wu acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

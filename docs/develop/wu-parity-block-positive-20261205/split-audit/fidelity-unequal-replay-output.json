@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "complex_phase_kappa_and_simultaneous_alignment": true,
+    "general_signed_power_trace_identities": true,
+    "physical_deficit_coefficients_and_transformed_quadratic": true,
+    "exact_complex_density_with_signed_jump": true,
+    "strict_branch_switch_from_direct_4_by_4_matrices": true
+  },
+  "strict_switch": {
+    "p": 3,
+    "lambda": "4/9",
+    "mu": "1/18",
+    "t_w": "5/4",
+    "t_c": "25/16",
+    "alpha_beta_w": "1107/3416",
+    "alpha_beta_c": "1107/1708",
+    "a_w": "2663/40992",
+    "k_w": "5/56",
+    "a_c": "128625/1202981",
+    "k_c": "75/962",
+    "warm_branch_x": "-2663/7320",
+    "cold_branch_w": "-1715/2501",
+    "G": "-17548955556191/242617977987840",
+    "hadamard_minus_cold_branch": "17548955556191/242617977987840",
+    "gap_decimal": "0.07233163717599918629302957139195694553240",
+    "hadamard_occupations": [
+      "47239/131760",
+      "1/2"
+    ],
+    "cold_branch_occupations": [
+      "1/2",
+      "5252/22509"
+    ],
+    "hadamard_direct_traces_b_then_r": {
+      "warm": [
+        "78276517/214329600",
+        "286811311/642988800"
+      ],
+      "cold": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    "cold_branch_direct_traces_b_then_r": {
+      "warm": [
+        "1/2",
+        "1/2"
+      ],
+      "cold": [
+        "16961120/56295009",
+        "25539550/56295009"
+      ]
+    },
+    "hadamard_direct_energies_w_then_c": [
+      "48808493/300061440",
+      "729/3848"
+    ],
+    "cold_branch_direct_energies_w_then_c": [
+      "3/56",
+      "298514373/3008655481"
+    ],
+    "hadamard_value_minus_common_entropy_constant": "57437128751/144329552640",
+    "cold_branch_value_minus_common_entropy_constant": "27431547873/84242353468",
+    "complex_sample_value_minus_common_entropy_constant": "76456351327/157891256250",
+    "unsigned_cold_trace_b_for_hadamard_state": "114256369/321494400",
+    "alpha_exact": "369/(3416*log(5/4))",
+    "joint_Gibbs_entropy_constant_D0": "-9*log(5/4)/2 + 8*log(4/9)/9 - log(18)/9 + log(189/64) + log(19721/4096)",
+    "hadamard_actual_deficit_decimal_diagnostic": "0.1034334295913467352346536724500887819102",
+    "cold_branch_actual_deficit_decimal_diagnostic": "0.03110179241534754894162410105813183637777"
+  },
+  "all_assertions_passed": true
+}

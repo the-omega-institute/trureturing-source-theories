@@ -1,0 +1,5 @@
+Rational endpoint table after subtracting the common entropy offset: {(-1, -1): -201/1330, (-1, 1): -117/1064, (1, -1): -117/1064, (1, 1): 24/95}
+PASS: A=B=537/5320, K=L=9/112, physical minimizer x=y=-179/285
+PASS: exact Bell gap 2449/144400, PPT certificate saturated
+PASS: all-magnitude coefficient replay and exact global gap 354511/6976424
+PASS: at t=5/4 the actual Wu deficit is positive and the spectral bound is negative
