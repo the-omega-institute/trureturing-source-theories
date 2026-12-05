@@ -1,0 +1,11 @@
+{
+  "url": "https://arxiv.org/src/1110.6681v1",
+  "archive_bytes": 47728,
+  "archive_sha256": "2c670da64fca2deb22e3805e5f89e996b7599ed1b51f5a99e8a1c8de7cd1ea78",
+  "member": "OnOptMeasurementver3.tex",
+  "member_sha256": "c9671c5ccd8d3f636d6b128446c9df68303af497e0be77a628c19645737aeea5",
+  "member_bytes": 26503,
+  "excerpt_first_line": 274,
+  "excerpt": "\\begin{proposition} \\label{Prop 2}\nIf the horizontal average entropy $\\overline{S}_{\\leftrightarrow}(z)$ is a convex (concave) function for $z\\in[z_H,z_G]$,\nthen the ellipsoid is the type of $\\frak{E}_{\\leftrightarrow}$ ($\\frak{E}_{\\updownarrow}$): for all X states associated with the ellipsoid, the optimal decomposition is the horizontal (vertical) one.\n\\end{proposition}\n\nIn proving the Lemma, we see that (i) if $u+v\\geqslant|ad-bc|$,\n$\\overline{S}_{\\leftrightarrow}(z)$ is a convex function, (ii) if $(u+v)^2\\leqslant(a-b)(d-c)$, $\\overline{S}_{\\leftrightarrow}(z)$ is a concave function, and (iii) if the center of the ellipse coincides with the origin (i.e., $z_0=0$), then\n$\\overline{S}_{\\leftrightarrow}(z)$ is either convex or concave.\nThen from Proposition \\ref{Prop 2} we have two corollaries.\n\n\\begin{corollary}\\label{Coro 1}\n  If $u+v\\geqslant|ad-bc|$, the horizontal decomposition is optimal.\n  If $(u+v)^2\\leqslant(a-b)(d-c)$, the vertical decomposition is optimal.\n\\end{corollary}\n\n\\begin{corollary}\\label{Coro 2}\n  If the center of the ellipse coincides with the origin, then the horizontal decomposition is optimal for oblate ellipse (i.e., $\\ell_1>\\ell_3$), and the vertical decomposition is optimal for prolate ellipse (i.e., $\\ell_1<\\ell_3$).\n\\end{corollary}",
+  "assessment": "The literal v1 scalar horizontal condition is false. See exact counterexample in independent-replay-output.json. The general geometric overlap remains valid."
+}

@@ -1,0 +1,121 @@
+{
+  "theory_pin": "e8b6a13f30565ab3808f57664a5ca8c1f51775ab",
+  "read_only_checkout": "/Users/macstudio/omega/trureturing-source-theories",
+  "theory_files": [
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+      "bytes": 304582
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+      "sha256": "4ba6e05e7a51ad67e2676b1d1251f6549a31c762c249e7c1c1a77b70e3806133",
+      "bytes": 377433
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+      "bytes": 75867
+    }
+  ],
+  "public_sources": [
+    {
+      "url": "https://arxiv.org/html/quant-ph/0310037v1",
+      "retrieved_utc": "2026-12-05",
+      "sha256": "317772942b35ad6c095dd19c0e2057cb686dc376a3f39c3a815d5860d54728ce",
+      "bytes": 266298,
+      "title": "Monogamy of entanglement and other correlations",
+      "authors": [
+        "Masato Koashi",
+        "Andreas Winter"
+      ],
+      "scope": "Section II, Theorem 1, equation (2), rank-one refinement and proof; unregularized E_f and I-leftarrow"
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1016/0001-8708(73)90011-x",
+      "retrieved_utc": "2026-12-05",
+      "sha256": "26057af599bf5aee9c0250ae5d8dc82c61a18f659b09c6112379d90cd0d4e026",
+      "bytes": 6803,
+      "title": [
+        "Convex trace functions and the Wigner-Yanase-Dyson conjecture"
+      ],
+      "doi": "10.1016/0001-8708(73)90011-x",
+      "authors": [
+        {
+          "given": "Elliott H",
+          "family": "Lieb",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            1973,
+            12
+          ]
+        ]
+      },
+      "volume": "11",
+      "page": "267-288"
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1090/S0002-9939-1955-0069403-4",
+      "retrieved_utc": "2026-12-05",
+      "sha256": "0bbe8d8fc8f56e4ec17b3b872cecd406468a5e67f2c603ceb971526a8b2305db",
+      "bytes": 3045,
+      "title": [
+        "Positive functions on 𝐶*-algebras"
+      ],
+      "authors": [
+        {
+          "given": "W. Forrest",
+          "family": "Stinespring",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            1955,
+            4
+          ]
+        ]
+      },
+      "doi": "10.1090/s0002-9939-1955-0069403-4"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.33686v1",
+      "read_local_source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-cubic-unequal-separated-quartic-window-20261203/source-v1.html",
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+      "bytes": 1000582,
+      "excerpts": [
+        {
+          "id": "S3.E54",
+          "characters": 170
+        },
+        {
+          "id": "S3.E55",
+          "characters": 273
+        },
+        {
+          "id": "S3.Thmtheorem1",
+          "characters": 492
+        }
+      ]
+    }
+  ]
+}

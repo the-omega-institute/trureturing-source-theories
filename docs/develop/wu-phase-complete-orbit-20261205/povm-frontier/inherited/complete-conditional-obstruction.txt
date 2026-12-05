@@ -1,0 +1,168 @@
+First ancillary dimension for failure of the conditional Wu p-energy bound
+
+Fix a finite positive one-mode Gibbs state d=diag(a,b), with
+a=1/(1+t^p), b=t^p/(1+t^p), for any fixed real p>1 and t≥1.
+Use Wu's exact single-mode sandwiched p-energy E_p in Theory (81.2),
+extended by the identity on a passive ancillary qubit. Consider
+the specific conditional inequality
+  E_p(ρ) ≥ κ D_rel(ρ||d⊗Tr_active ρ).
+Its best nonnegative constant κ is zero when the ancillary dimension
+is two. This holds on faithful joint states, and the same example
+embeds in any larger ancillary dimension. With a one-dimensional
+ancilla, Wu's original one-mode Theorem 3.1 gives a positive constant
+at every finite odds. Thus the first ancillary dimension of this
+conditional extension's failure is exactly two.
+
+This statement keeps the unmodified sandwiched energy of (81.2)
+and replaces the Gibbs entropy by the actual conditional relative
+entropy to the passive marginal. Its scope is that specific
+conditional p-inequality. The modified log-Sobolev entropy
+production and versions changing the input norm are separate.
+
+1. The physical family and exact one-mode calculation
+
+In active-first order use J=e⊗I_anc. Let the spectator initially
+be diag(1−ε, ε) and use the product d⊗diag(1−ε, ε).
+Denote the four eigenvalues paired with the eigenvectors
+|1 0>, |0 0>, |1 1>, |0 1> by
+  A=b(1−ε),  B=a(1−ε),  C=b ε,  D=a ε.
+Rotate only |1 0> and |0 1> by an angle of squared sine u,
+keeping those four eigenvalues. With phases chosen real their
+rotated vectors are
+  v_A=sqrt(1−u)|1 0>+sqrt(u)|0 1>,
+  v_D=sqrt(1−u)|0 1>−sqrt(u)|1 0>.
+The other two lines are unchanged. Any passive basis can be
+used in place of 0,1, since J commutes with its rotations.
+The actual spectator marginal is diagonal with rare mass
+s=ε+(A−D)u, and the active empty occupation is a+(A−D)u.
+The actual spectral entropy is h(a)+h(ε). Taking the trace
+against the product Gibbs and actual spectator logarithms gives
+  D_rel(ρ||d⊗σ)=h(s)−h(ε)+p log(t)(A−D)u.             (1)
+
+Write c_p=p p'/[2(1+t^p)], p'=p/(p−1), and for source
+and target masses y,x define the exact directed cell
+  k_p(x,y)=t^p x+y−t^(p−1)x^(1−1/p)y^(1/p)
+                     −t x^(1/p)y^(1−1/p).
+Formula (81.2) and the complementary initial/final projections
+identify E_p=c_p Σ k_p(x_i,x_j)|J_ij|².
+This formula includes zero eigenvalues by continuity.
+The cells are nonnegative by weighted Young, which gives
+t^(p−1)x^(1−1/p)y^(1/p)≤(1−1/p)t^p x+(1/p)y
+and the complementary inequality for the other mixed term.
+When y=t^p x the entire directed cell vanishes.
+
+For the actual rotated eigenframe, J sends v_A to
+sqrt(1−u)|0 0>, sends v_D to −sqrt(u)|0 0>, and sends
+|1 1> to sqrt(u)v_A+sqrt(1−u)v_D. Thus the two original
+thermal pair terms vanish and
+  E_p(ρ)=c_p u[k_p(B,D)+k_p(A,C)].                      (2)
+At ε=0 this is exactly (p p'/2)b u. As ε tends to zero
+the coefficient of u in (2) tends to the same positive
+value. For ε=u³ the family is faithful, and (1) is
+b u log(1/u)+O(u). In particular
+  [E_p(ρ)/D_rel(ρ||d⊗σ)] log(1/u) → p p'/2.
+The ratio tends to zero. Choosing ε=0 proves it on rank-two
+states as well. The construction uses the actual passive
+marginal and every density has a positive observable
+representative via the inverse Gibbs sandwich. At p=3,
+t=2, the exact rank-two energy in (2) is 2u. The earlier
+signed two-mode construction adds a real dissipative cold
+jump which pays for the entropy. Keeping the spectator
+passive makes the conditional obstruction explicit.
+
+2. The mechanism for a general finite unital generator
+
+Let σ_S be any faithful state on a finite active system of
+dimension at least two. Let L be a fixed linear generator on
+active observables with L(I)=0, and act as identity extension
+on a passive qubit. For any fixed p>1 consider the energy
+with the same sandwiched form, up to a fixed scalar,
+  Tr[Y^(p−1) G (L⊗id)(G^(−1)Y G^(−1)) G],
+where Y=ρ^(1/p), G=σ_S^(1/(2p))⊗I. This is the form obtained
+by differentiating the sandwiched p-norm with respect to the
+active semigroup, using the positive-generator convention.
+The same conclusion holds for a nonnegative energy of this form.
+
+Indeed start with σ_S⊗diag(1−ε, ε) and rotate
+|i 0>, |j 1> with i≠j genuine Gibbs eigenlines of masses
+λ_i,λ_j>0. The spectator marginal remains diagonal with
+rare mass s=ε+[λ_i(1−ε)−λ_j ε]u. The total entropy is
+S(σ_S)+h(ε), and the active Gibbs logarithmic field changes
+by a bounded constant times u. Consequently the actual
+conditional relative entropy has leading term λ_i u log(1/u)
+for ε=u³, with no assumptions on spectral multiplicity.
+
+For fixed ε the two powers Y and Y^(p−1) are unitary
+rotations of diagonal matrices of norm at most one.
+Their first and second derivatives in the rotation angle
+are bounded uniformly in ε, since differentiating conjugation
+is a commutator with the fixed norm-one rotation generator.
+The sandwiched energy is then twice differentiable with
+uniform second derivative bound in ε, since G and L are fixed.
+At angle zero it vanishes because the Gibbs sandwich
+observable has active factor I. It is even in angle because
+conjugation by the passive sign diag(1,−1) reverses angle
+and commutes with the generator and G. It is therefore
+O(angle²)=O(u), uniformly through joint rank loss.
+Combining with the positive entropy leading term gives the
+same obstruction to a positive conditional coefficient.
+
+3. Matched conditioning order on a faithful spectator marginal
+
+For the single active Wu mode and any finite spectator dimension,
+impose that the actual spectator marginal σ has least eigenvalue
+at least m>0. Let κ(m) be the infimum of the same conditional
+energy-to-entropy ratio (on states of positive relative entropy).
+Then
+  1/[2(2+log(1/(a m)))] ≤ κ(m),
+and for spectator dimension two, or for the infimum over all
+dimensions, κ(m) is at most
+  (p p'/2+o(1))/log(1/m) as m↓0.
+Thus the loss of conditional coercivity has matching logarithmic
+order. This comparison does not require a lower joint eigenvalue.
+
+For the lower bound put Y=sqrt(ρ), with warm blocks
+A_0,C_0;C_0*,B_0, and T=sqrt(a)A_0+sqrt(b)B_0,
+W=sqrt(b)A_0−sqrt(a)B_0. Set v=||C_0||²_HS and
+w=||W||²_HS. These are the actual state block quantities.
+The exact marginal satisfies
+  σ=T²+W²+C_0 C_0*+C_0* C_0.
+The warm energy bound for every real p>1 follows directly
+from the same directed cells. Put x'=t^p x and y'=y.
+Then
+  k_p(x,y)=(x'^(1/p)−y'^(1/p))
+             (x'^(1−1/p)−y'^(1−1/p))
+         ≥[4/(p p')](sqrt(x')−sqrt(y'))².
+The scalar inequality is Cauchy–Schwarz for the integrals
+of the two power derivatives between x' and y'. Their
+geometric mean is (p p')^(-1/2) times the reciprocal
+square root. This holds at zero by continuity.
+Thus
+  E_p≥[2/(1+t^p)]||t^(p/2)YJ−JY||²_HS
+     =2(v+w)≥w+2v.
+The square-root block Hilbert space projection onto
+the matrices sqrt(d)⊗T is orthogonal. Also sqrt(σ)≥T
+by operator monotonicity, so ||sqrt(σ)−T||²_HS≤Tr σ−Tr T²
+=w+2v. Pythagoras gives
+  ||sqrt(ρ)−sqrt(d⊗σ)||²_HS≤2(w+2v)≤2E_p.
+
+For any density comparison S>0 with least eigenvalue μ,
+one has
+  D_rel(ρ||S)≤[2+log(1/μ)]||sqrt(ρ)−sqrt(S)||²_HS.
+In their two spectral bases use the classical weights
+μ_j |<v_i,w_j>|², and ratios r=λ_i/μ_j∈[0,1/μ].
+For x=sqrt(r), the function F(x)=x²log(x²)−x²+1
+has F(1)=F'(1)=0 and F''(x)=4log x+4≤4+2log(1/μ).
+Integrating the second derivative, including x<1 with
+its positive Taylor kernel, gives the scalar bound
+F(x)≤(2+log(1/μ))(x−1)², with continuity at zero.
+The linear corrections −r+1 sum to zero because both
+densities have trace one. Summing the Hellinger terms
+produces the exact matrix square-root difference.
+Apply this with S=d⊗σ and μ≥a m to finish the lower bound.
+
+For the upper bound choose the explicit faithful family
+in Section 1 at u=2m/b, ε=u³. Its actual rare marginal
+mass is 2m+O(m³)≥m for sufficiently small m. The energy
+and entropy asymptotics of (1)–(2) give the displayed
+upper constant. No fictitious ancillary marginal is used.

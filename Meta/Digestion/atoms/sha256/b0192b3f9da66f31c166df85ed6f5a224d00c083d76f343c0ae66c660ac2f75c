@@ -1,0 +1,26 @@
+**Proposition 189.1 (strict separation of optimized certificates).** At $O_2=\left(\begin{smallmatrix}60&11\\-11&60\end{smallmatrix}\right)/61$, with the original signed energies and natural-log entropies,
+
+$$
+\sup_M B_{\rm simp}(M)<-10^{-5},\qquad
+198\cdot10^{-6}<\sup_M B_{\rm full}(M)<199\cdot10^{-6}.
+$$
+
+In particular the actual $\Delta_{\rm Wu}(\rho_{O_2})$ is positive. The one-effect POVM gives the displayed lower certificate for $B_{\rm full}$; its optimality is not required or claimed.
+
+Proof. The byte-preserved rational replay checks faithfulness, the algebraic inequality $|k|>|ad-bc|$ (with the v1-source qualification in §195), quadratic coefficient in $(-89/100,-88/100)$ and vertex in $(64/100,65/100)$. Lemma 188.1 gives the exact entropy optimum. Its conjugated transverse projectors have actual warm conditionals $\left(\begin{smallmatrix}w&\pm k\\\pm k&1-w\end{smallmatrix}\right)$ and probabilities $1/2$. Thus $L_*=h(s)-S(\rho_0)+F((2w-1)^2+4k^2)$, using the warm marginal $w$ in the conditional state.
+
+For $R(\eta)=E_w^{(1)}(\eta)-A_wD(\eta\Vert d_w)\ge0$, the exact entropy chain rewrites the stronger certificate as
+
+$$
+B_{\rm full}(M)=\delta_c+E_w-\alpha H-\frac\alpha{A_w}\sum_i p_iR(\tau_i).
+$$
+
+Consequently
+
+$$
+\delta_c+E_w-\alpha H-\frac\alpha{A_w}R(\tau)
+\le\sup_M B_{\rm full}(M)\le\delta_c+E_w-\alpha H.
+$$
+
+The lower bound uses $M=(I)$. The upper quantity $\delta_c+E_w-\alpha H$ was already an available actual-marginal lower bound for the original deficit in occupation-transfer §45.1; this comparison is not a first positivity proof for a previously wholly uncertified state. The replay bounds its left endpoint above $198/10^6$, the upper endpoint below $199/10^6$, and the entropy-optimized simplified expression below $-1/100000$, all by rational root isolation and outward logarithm bounds. This does not replace the physical cold marginal with its eigenvalues in an energy field. The independent author's first fixture $O_1=\left(\begin{smallmatrix}437&84\\-84&437\end{smallmatrix}\right)/445$ has the same entropy optimum and warm energy, $B_{\rm simp}>1/50000$ and $79/100000<\Delta_{\rm Wu}<81/100000$. Its original chosen-measurement qualification is superseded only by the independently proved all-POVM optimum here. $\square$
+

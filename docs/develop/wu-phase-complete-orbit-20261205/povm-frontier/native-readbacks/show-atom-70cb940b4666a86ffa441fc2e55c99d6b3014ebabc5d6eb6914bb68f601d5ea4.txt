@@ -1,0 +1,57 @@
+dotnet build "src/TheoryDigestion/TheoryDigestion.csproj" -c Release -p:RestoreLockedMode=true --nologo
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  TheoryDigestion -> /Users/macstudio/omega/trureturing-source-theories-wu-povm-frontier-20261205/src/TheoryDigestion/bin/Release/net10.0/TheoryDigestion.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.49
+SHOW_ATOM atom_id=70cb940b4666a86ffa441fc2e55c99d6b3014ebabc5d6eb6914bb68f601d5ea4 source_id=wu-cubic-signed-cold-spectral-transfer-continuation-iv source_path=docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md atomizer=generic-v1
+HASH_RECORD raw_sha256=sha256:70cb940b4666a86ffa441fc2e55c99d6b3014ebabc5d6eb6914bb68f601d5ea4 normalized_sha256=sha256:70cb940b4666a86ffa441fc2e55c99d6b3014ebabc5d6eb6914bb68f601d5ea4 cas_ref=sha256:70cb940b4666a86ffa441fc2e55c99d6b3014ebabc5d6eb6914bb68f601d5ea4 source=ledger
+COVERAGE coverage_gids=[] source=coverage
+BEGIN_RAW_TEXT
+**Proposition 193.2 (true ordinary Petz residual and entropy scales).** For the same physical phase states, use $\rho_\psi$ as reference and the retained channel $\operatorname{Tr}_C$. The actual ordinary Petz return of $\rho_\phi$ is $\rho_\psi$, and its unhalved residual is $2\sqrt x$. For the uncorrected equatorial encoded state on warm system and classical record, use the encoded reference and the channel that forgets that record; its Petz return is the encoded reference and its residual is again $2\sqrt x$. With the record kept, the pair's relative entropy is the encoded divergence below. On the rotating family, for small $u$ put $r_+=b(1-\epsilon)$, $r_-=a\epsilon$ and $g_T=\sqrt{(2w-1)^2+4c_*^2}$. The actual loss under cold partial trace and its equatorial encoded counterpart are
+
+$$
+\mathcal D=x\frac{\log(r_+/r_-)}{r_+-r_-},\qquad
+\mathcal D_T=x\frac{\log((1+g_T)/(1-g_T))}{g_T},
+$$
+
+where the latter ratio has continuous value $2$ at zero. For opposite phases and $\epsilon=u^3$,
+
+$$
+\mathcal D=12bu\log(1/u)+O(u),\qquad
+\frac{\mathcal D_T}{u}\longrightarrow4b^2\frac{\log((1+|a-b|)/(1-|a-b|))}{|a-b|},
+$$
+
+with continuous ratio $2$ at $a=b$. If $N\mathcal D$ stays bounded then $Nu\to0$ and the original product hypotheses coalesce in trace norm; in the nontrivial window $Nu\to\lambda>0$, $N\mathcal D\to\infty$ and Theorem 193.1 still gives positive reverse deficiency.
+
+Proof. Both phase states have exactly the same warm marginal. The ordinary Petz map with reference $R$ always returns $R$ on its own retained marginal, directly from $R^{1/2}\Phi^{\ast}(\Phi(R)^{-1/2}\Phi(R)\Phi(R)^{-1/2})R^{1/2}=R$; faithfulness avoids support ambiguity. Their difference has two active eigenvalues $\pm\sqrt x$, proving the residual. The uncorrected equatorial record has two fair warm blocks with opposite corners. Forgetting the record returns the same actual $\tau$ for both labels, and the sum of the unhalved block contrast norms is $2\sqrt x$. Thus the same Petz argument applies to that encoded experiment. The conditional warm $Z$ used to exhibit phase-decision attainment in §192 is an invertible change of the retained experiment, not part of this record-forgetting channel.
+
+On the active input block, $\log R$ is affine in $R$ with slope $\log(r_+/r_-)/(r_+-r_-)$. The trace of $\rho_\phi(\rho_\phi-\rho_\psi)$ on that block is $x$. The complement is unchanged, giving $D(\rho_\phi\Vert\rho_\psi)=\mathcal D$, since the retained marginals agree. Apply the same affine-log calculation to the normalized encoded warm states to get $\mathcal D_T$. The two record blocks have weights $1/2$ and are unitarily equivalent, so their divergence sums to that value. The asymptotic formulas follow from $x\sim4b^2u$, $r_+\to b$, $r_-=au^3$. Finally the exact input fidelity tends to one when $Nu\to0$, and the fidelity/trace-distance inequality gives coalescence. The measurement channel itself loses $\mathcal D-\mathcal D_T$; its loss is not $\mathcal D_T$. These are absolute residual and actual divergence statements, with no normalized-score substitution. $\square$
+
+END_RAW_TEXT
+BEGIN_NORMALIZED_TEXT
+**Proposition 193.2 (true ordinary Petz residual and entropy scales).** For the same physical phase states, use $\rho_\psi$ as reference and the retained channel $\operatorname{Tr}_C$. The actual ordinary Petz return of $\rho_\phi$ is $\rho_\psi$, and its unhalved residual is $2\sqrt x$. For the uncorrected equatorial encoded state on warm system and classical record, use the encoded reference and the channel that forgets that record; its Petz return is the encoded reference and its residual is again $2\sqrt x$. With the record kept, the pair's relative entropy is the encoded divergence below. On the rotating family, for small $u$ put $r_+=b(1-\epsilon)$, $r_-=a\epsilon$ and $g_T=\sqrt{(2w-1)^2+4c_*^2}$. The actual loss under cold partial trace and its equatorial encoded counterpart are
+
+$$
+\mathcal D=x\frac{\log(r_+/r_-)}{r_+-r_-},\qquad
+\mathcal D_T=x\frac{\log((1+g_T)/(1-g_T))}{g_T},
+$$
+
+where the latter ratio has continuous value $2$ at zero. For opposite phases and $\epsilon=u^3$,
+
+$$
+\mathcal D=12bu\log(1/u)+O(u),\qquad
+\frac{\mathcal D_T}{u}\longrightarrow4b^2\frac{\log((1+|a-b|)/(1-|a-b|))}{|a-b|},
+$$
+
+with continuous ratio $2$ at $a=b$. If $N\mathcal D$ stays bounded then $Nu\to0$ and the original product hypotheses coalesce in trace norm; in the nontrivial window $Nu\to\lambda>0$, $N\mathcal D\to\infty$ and Theorem 193.1 still gives positive reverse deficiency.
+
+Proof. Both phase states have exactly the same warm marginal. The ordinary Petz map with reference $R$ always returns $R$ on its own retained marginal, directly from $R^{1/2}\Phi^{\ast}(\Phi(R)^{-1/2}\Phi(R)\Phi(R)^{-1/2})R^{1/2}=R$; faithfulness avoids support ambiguity. Their difference has two active eigenvalues $\pm\sqrt x$, proving the residual. The uncorrected equatorial record has two fair warm blocks with opposite corners. Forgetting the record returns the same actual $\tau$ for both labels, and the sum of the unhalved block contrast norms is $2\sqrt x$. Thus the same Petz argument applies to that encoded experiment. The conditional warm $Z$ used to exhibit phase-decision attainment in §192 is an invertible change of the retained experiment, not part of this record-forgetting channel.
+
+On the active input block, $\log R$ is affine in $R$ with slope $\log(r_+/r_-)/(r_+-r_-)$. The trace of $\rho_\phi(\rho_\phi-\rho_\psi)$ on that block is $x$. The complement is unchanged, giving $D(\rho_\phi\Vert\rho_\psi)=\mathcal D$, since the retained marginals agree. Apply the same affine-log calculation to the normalized encoded warm states to get $\mathcal D_T$. The two record blocks have weights $1/2$ and are unitarily equivalent, so their divergence sums to that value. The asymptotic formulas follow from $x\sim4b^2u$, $r_+\to b$, $r_-=au^3$. Finally the exact input fidelity tends to one when $Nu\to0$, and the fidelity/trace-distance inequality gives coalescence. The measurement channel itself loses $\mathcal D-\mathcal D_T$; its loss is not $\mathcal D_T$. These are absolute residual and actual divergence statements, with no normalized-score substitution. $\square$
+
+END_NORMALIZED_TEXT

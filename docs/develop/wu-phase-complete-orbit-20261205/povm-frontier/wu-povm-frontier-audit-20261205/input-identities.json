@@ -1,0 +1,70 @@
+{
+  "theory_pin": "e8b6a13f30565ab3808f57664a5ca8c1f51775ab",
+  "theory_files": [
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+      "pin": "e8b6a13f30565ab3808f57664a5ca8c1f51775ab",
+      "bytes": 304582,
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+      "pin": "e8b6a13f30565ab3808f57664a5ca8c1f51775ab",
+      "bytes": 377433,
+      "sha256": "4ba6e05e7a51ad67e2676b1d1251f6549a31c762c249e7c1c1a77b70e3806133"
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "pin": "e8b6a13f30565ab3808f57664a5ca8c1f51775ab",
+      "bytes": 75867,
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43"
+    }
+  ],
+  "research_inputs": [
+    {
+      "path": "../wu-discord-frontier-20261205/x-state-all-povm.txt",
+      "bytes": 6843,
+      "sha256": "9d7910da460ef8b8019584b21ee3d6ec2627a0a0759c5a0b340280b9f9a2d610"
+    },
+    {
+      "path": "../wu-discord-frontier-20261205/x-state-all-povm-replay.py",
+      "bytes": 3354,
+      "sha256": "b031f591f3a2e1a5b4c800afdebe407172429751843817ecdbbe4b56633e5bb2"
+    },
+    {
+      "path": "../wu-discord-frontier-20261205/collapsing-measurement.txt",
+      "bytes": 9113,
+      "sha256": "610dca1292481aff155b43152bf2c0bc1eba18cfaceba6e0984370cda4a3532a"
+    },
+    {
+      "path": "../wu-discord-frontier-20261205/proof.txt",
+      "bytes": 13404,
+      "sha256": "193b51e560af833d6aa4cfe06be50b1effd1a63d29b063fc25578f9fca0a1cf2"
+    },
+    {
+      "path": "../wu-discord-frontier-20261205/prior-1110.6681v1.txt",
+      "bytes": 24299,
+      "sha256": "b219d8afabab5f88d277315e1d077cd1dd5981398ee879e8e87201cfcc9e0734"
+    },
+    {
+      "path": "../wu-discord-frontier-20261205/prior-1311.0210v1.txt",
+      "bytes": 143223,
+      "sha256": "a7990692215a89552e8169eda504f46c1f51380667510608f5fedce5d06623c5"
+    },
+    {
+      "path": "../wu-discord-frontier-20261205/oracle-x-optimum.txt",
+      "bytes": 10627,
+      "sha256": "8d96d13dc1ed8ab10346ba6ca3d3e937b94b6e70bdd876c6393c62c91d0241e0"
+    },
+    {
+      "path": "../wu-discord-worker-20261205/proof.txt",
+      "bytes": 23277,
+      "sha256": "c187eb0c6befbdda9423d9ccdfaa73c6f06f27112aae7371cfa78c6ab6fd0e6e"
+    },
+    {
+      "path": "../wu-discord-worker-20261205/replay.py",
+      "bytes": 12528,
+      "sha256": "f4fd4468736e79cc0a96b5cbeb56c3a408da5de902932623a1b19565a88b1386"
+    }
+  ]
+}

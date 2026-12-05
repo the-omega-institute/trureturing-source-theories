@@ -1,0 +1,26 @@
+
+> test
+> node --test links.test.mjs
+
+TAP version 13
+# Subtest: cross-repository documents remain in the reader in both directions
+ok 1 - cross-repository documents remain in the reader in both directions
+  ---
+  duration_ms: 0.646792
+  type: 'test'
+  ...
+# Subtest: local fragments, images, escaped filenames, source code and external links
+ok 2 - local fragments, images, escaped filenames, source code and external links
+  ---
+  duration_ms: 0.236958
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 36.950416

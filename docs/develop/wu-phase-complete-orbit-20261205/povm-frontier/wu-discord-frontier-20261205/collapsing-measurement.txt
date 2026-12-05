@@ -1,0 +1,173 @@
+Optimal measured information at a collapsing cold eigenvalue
+
+This complements the measurement-optimized Wu cut in proof.txt with a
+limit on what any such measurement can extract. Write tau=Tr_C rho
+for the actual warm marginal, sigma=Tr_W rho for the qubit cold
+marginal, s=lambda_min(sigma), and assume tau>=m I with m>0. All
+entropies use natural logs. For arbitrary warm dimension,
+  max_{cold POVM M} I(W:M) <= (16||X||_HS^2+8s)/m
+                            <= 24s/m,                 (1)
+where X is the actual cold offblock in a sigma eigenbasis. The
+estimate holds all the way to s=0 with the zero limit. The order
+linear in s is sharp, and the best measured conditional entropy
+loss can still have order s log(1/s), as the example below shows.
+
+1. Conditional chi-square estimate and cold posteriors
+
+For any densities A,T with T>=m I, the natural-log relative entropy
+satisfies
+  D(A||T) <= Tr[(A-T)^2 T^(-1)] <= ||A-T||_HS^2/m.
+Indeed, in their two spectral bases, with overlap moduli squared
+u_ij, the entropy is sum_ij a_i u_ij log(a_i/t_j).
+Apply log x<=x-1 termwise, retaining zero eigenvalues by the
+continuous convention. The sum upper bound is
+Tr(A^2 T^(-1))-1, equal to the stated square by trace cyclicity.
+
+Put the dominant cold eigenspace first so its Bloch vector is
+(0,0,1-2s). Cold effects have form w(I+n dot Pauli), |n|<=1.
+Use the notation K_j of proof.txt. Then for each effect with
+p(n)=1+(1-2s)n_z>0, its conditional warm state differs from tau
+by K(n)/p(n) and its probability is w p(n). In these coordinates
+  ||n_x K_x+n_y K_y||_HS <=2||X||_HS sqrt(1-n_z^2),
+  ||K_z||_HS^2 <= 8 s^2.
+The latter uses K_z=2(s tau-A_rare) with A_rare positive of
+trace s. Squared distance between two PSD matrices of trace s
+is at most 2s^2 by the nonnegative cross trace. The first
+inequality follows from K_x,K_y being the real and imaginary
+paired forms of X. Squaring the sum with a factor two,
+  ||K(n)||_HS^2 <=8||X||_HS^2(1-n_z^2)+16 s^2 n_z^2.
+Here (1-n_z^2)/p(n)<=2, splitting n_z<0 from n_z>=0, and
+p(n)>=2s. Thus ||K(n)||_HS^2/p(n)<=16||X||_HS^2+8s.
+Summing conditional relative entropies with their actual weights,
+and using sum w_i=1, gives (1) by the first inequality of this
+section. Positivity of the two-block matrix gives
+X=A_dom^(1/2) V A_rare^(1/2) for an operator contraction V, so
+||X||_HS^2 <= ||A_dom||_op Tr A_rare <= s(1-s).
+At s=0 the joint support forces product and zero measured information.
+
+2. A physical matching order and a logarithmic residual
+
+Let d_w=diag(a,b), a,b>0, and start with the faithful product
+d_w tensor diag(1-epsilon,epsilon). Rotate only its joint
+levels |1,0> and |0,1> by squared sine u, with epsilon=u^3.
+All the states are faithful at every positive small u. The
+actual marginals are
+  sigma=diag(1-s,s), s=epsilon+(b-epsilon)u,
+  tau=diag(a+(b-epsilon)u,b-(b-epsilon)u).
+The sole cold offblock element has modulus
+(b-epsilon) sqrt(u(1-u)) and connects distinct warm labels,
+so its trace vanishes. The joint entropy stays h(a)+h(epsilon).
+Consequently
+  I(W:C)=b u log(1/u)+O(u), and s=b u+O(u^3).
+By (1) the optimal measured information is O(u), with a constant
+depending on the fixed faithful warm law. The equatorial Pinsker
+lower bound in proof.txt is at least
+2(b-epsilon)^2 u(1-u), so the optimal measured information
+has exactly linear order in u. The optimal residual loss
+therefore satisfies
+  inf_M L_M = b u log(1/u)+O(u) = s log(1/s)+O(s).
+Equivalently the actual Koashi-Winter entanglement term contributes
+only O(u) variation relative to the remaining entropy scales here.
+The statement concerns optimization over every cold POVM, with no
+projective restriction.
+
+For comparison with the actual warm energy, the two original thermal
+transitions in the eigenbasis retain zero directed cost and weights
+1-u. The two new directed cells have weights u and limiting costs
+b and b^2/a, before the factor pp'a/2, where p'=p/(p-1).
+Thus at every fixed real p>1,
+  E_w(rho)= (p p'/2)b u+o(u).
+This also follows from the independent four-line computation in the
+previous complete-conditional-obstruction.txt. The arbitrary measurement
+optimization does not change the logarithmic scale of that passive
+ancillary obstruction. In the active two-mode Wu problem this analysis
+concerns only the warm spectral energy and the measurement-dependent
+entropy term. The cold mode has its own actual contribution.
+
+3. Exact posterior quadratic variation and improved uniform upper bound
+
+The cold coordinate denominator admits an exact optimization. Let
+b be the actual cold Bloch vector, G_ij=Re Tr(K_i K_j), and let kappa
+be the largest generalized eigenvalue of (G,I-b b^T) for s>0.
+For any POVM, direct substitution gives its posterior HS variance
+  V_M=sum_i Prob(i)||tau_i-tau||_HS^2
+      =sum_i w_i n_i^T G n_i/(1+b dot n_i).
+By the Rayleigh quotient, every |n|<=1 satisfies
+n^T G n<=kappa[|n|^2-(b dot n)^2]<=kappa[1-(b dot n)^2].
+Divide by the positive denominator and sum. The POVM identities
+sum_i w_i=1 and sum_i w_i n_i=0 give V_M<=kappa. The projective
+axis attaining the Rayleigh quotient realizes equality, since both
+unit directions on that axis attain the termwise bounds. Thus
+  max_M V_M=kappa,       kappa <= max_M I(W:M) <= kappa/m.     (2)
+For the first entropy inequality, a trace-zero Hermitian matrix
+has squared trace norm at least twice its squared HS norm, from
+the equal positive and negative trace masses. Combine with quantum
+Pinsker. This argument applies to arbitrary warm dimension.
+
+In the actual cold eigenbasis,
+  kappa <= Tr[(I-b b^T)^(-1) G]
+         =4||X||_HS^2+||K_z||_HS^2/[4s(1-s)]
+         <=4s(1-s)+2s/(1-s) <= 6s.
+The two cold transverse Pauli matrices together contribute exactly
+4||X||_HS^2. The final scalar divides by s and uses convexity of
+4r+2/r on r=1-s in [1/2,1], with both endpoints equal to six.
+Thus 6s/m is a stronger all-POVM upper bound than (1), and the
+3x3 matrix expression is the exact value for the quadratic
+posterior variation. The entropy optimization can still differ.
+
+4. Exact accessible information in the rank-two limit and the faithful coefficient
+
+For the family in Section 2 at epsilon=0, purify using a qubit R:
+  |Psi>=sqrt(a)|00,0_R>+
+        sqrt(b)[sqrt(1-u)|10,1_R>+sqrt(u)|01,1_R>].
+The W,R marginal is |v><v|+bu|01><01| with
+  v=sqrt(a)|00>+sqrt(b(1-u))|11>.
+Its trace-one pure components live in the span of the normalized v
+and |01>. A normalized pure vector A v/||v||+B |01> has
+concurrence (twice the modulus of its 2x2 tensor determinant)
+  c=2 sqrt(ab(1-u)) |A|^2/(1-bu).
+Every pure ensemble has average |A|^2=1-bu, hence its average
+concurrence is exactly c_*=2 sqrt(ab(1-u)). The pure entropy is
+F(c)=h((1-sqrt(1-c^2))/2). It is convex on [0,1]:
+at 0<c<1 its second derivative is (atanh(r)-r)/r^3 with
+r=sqrt(1-c^2), which is nonnegative. The boundaries follow by
+continuity. Jensen gives entanglement of formation at least F(c_*).
+The equal superpositions v±sqrt(bu)|01>, normalized, have exactly
+this concurrence and average to the stated marginal. They are
+produced by the two actual equatorial projective outcomes on C,
+hence they realize the HJW minimum without using a general
+concurrence optimization theorem. Therefore the exact optimum
+over all cold POVMs is
+  J_0(u)=h(a+bu)-h((1-sqrt((b-a)^2+4ab u))/2).                (3)
+
+At epsilon=u^3 the trace distance (half trace norm) from the rank-two
+state at the same u is epsilon. Either entropy optimum can be chosen
+with at most four cold effects, as proved for the qubit in proof.txt.
+Compare each optimizer's value on the other state, using contraction
+of trace distance and the entropy continuity bound in dimensions at
+most 8 for the outcome system jointly with W. This bounds the
+difference of optimum measured informations by O(epsilon log(1/epsilon)).
+It is o(u^2), and the warm and joint entropies have the same
+first-order stability. Hence on the actual faithful family, with
+0<a<=b and fixed a,b,
+  max_M I(W:M)= b^2 [log(b/a)/(b-a)] u+O(u^2),
+with continuous coefficient 1/2 at a=b=1/2. The coefficient follows
+by differentiating (3); for a=b the first entropy changes by O(u^2)
+and the second is log 2-u/2+O(u^2). In particular the optimal
+residual has the sharper expansion
+  inf_M L_M=
+    b u log(1/u)+[b(1-log b)-ab log(b/a)/(b-a)]u+O(u^2)
+for fixed a<=b, interpreting the second factor continuously at a=b.
+The limiting pure-ensemble optimizer and the actual faithful
+extension retain the original state labels, marginal and warm
+energy. The passive logarithmic obstruction survives exact
+arbitrary cold measurement, with its optimized first two terms.
+
+Attribution. Umegaki-to-chi-square scalar comparison, positivity of
+block compressions, and the measurement conditional state formula
+are the explicit standard ingredients. The rotating physical family
+is prior in the adjacent complete-conditional-obstruction.txt and
+Bardet–Rouzé sparse-passive context (arXiv:1803.05379v3, Theorem 5.1).
+The new statement is the uniform directional information bound (1)
+for arbitrary cold POVM and its sharp-order consequence for the exact
+optimized residual on the same joint state.

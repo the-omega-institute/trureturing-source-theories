@@ -1,0 +1,4 @@
+## 189. Two signed certificates at one exact state and the whole complex orbit
+
+Use roots $r=(3/40,1,1/8,2)$ in base coordinate order, $T=\sum r_i^3=72019/8000$, and let $R$ act as $\left(\begin{smallmatrix}9999&-200\\200&9999\end{smallmatrix}\right)/10001$ on the ordered $(00,11)$ plane and as identity on $01,10$. Set $\rho_0=R\operatorname{diag}(r_i^3)R^{\ast}/T$ and $\rho_O=(I\otimes O)\rho_0(I\otimes O^{\ast})$. Its sole corner is real and negative before $O$. Write $(a,b,c,d)=\operatorname{diag}\rho_0$, $k=(\rho_0)_{03}$, $s=a+c$, $w=a+b$. The actual marginals are $\tau=\operatorname{diag}(w,1-w)$ and $\sigma_O=O\operatorname{diag}(s,1-s)O^{\ast}$.
+

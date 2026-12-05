@@ -1,0 +1,10 @@
+{
+  "model": "oracle/chrono-chatgpt-pro-pool",
+  "stream": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Prove or rigorously disprove equatorial optimality for the all-cold-POVM conditional entropy on the following entire one-corner X-state family, or at least the exact rational fixture below, including any change of optimum. The output concerns the physical signed two-mode Wu v1 (3.54) certificate at cubic (t_w,t_c)=(2,16).\n\nTake a faithful warm-first 4x4 X state with diagonal a,b,c,d>0 of sum one and only corner k = rho_00,11 (take real nonzero), k^2<ad. Set s=a+c, w=a+b, p(z)=1+(2s-1)z, m(z)=2w-1+(a-b-c+d)z. Cold POVM in the actual marginal eigenbasis: for unit Bloch z, the weighted warm entropy is f(z)=p(z) h((1-sqrt(m(z)^2+4k^2*(1-z^2))/p(z))/2). Refinement and the axially symmetric cost reduce the exact optimum to the lower convex envelope of f at z=0, because arbitrary z atoms with mean zero can split symmetrically in azimuth. Need an analytic global supporting line f(z)>=f(0)+f'(0)z or exact failed interval and optimizer. Find tractable algebraic curvature criteria, especially log bounds rigorous near z=1. No assumption that all X-state quantum discords have projective optima.\n\nFixture: roots (3/40,1,1/8,2), common normalizing cube sum T=72019/8000, rotate just |00>,|11> with [[9999,-200],[200,9999]]/10001, keep secondary levels fixed, then eigenbasis rotate cold to physical by [[60,11],[-11,60]]/61. The last rotation leaves the all-POVM entropy optimum unchanged. The exact equatorial simplified Wu lower certificate delta_c+(71/156) E_w - [255/(1456 log 2)](h(s)-S(rho)+f(0)) is strictly less than -1e-5. Here E_w is genuine warm signed-car statement with jump e tensor I, simplified cut uses actual reduced cold deficit, and negativity would be a limitation only of the simplified optimized certificate. If equatorial optimality fails, please determine whether the strict negative margin persists via a rigorous all-POVM upper bound on accessible information. Keep verification at sufficient analytic detail to reproduce it, and distinguish numerical diagnostics alone."
+    }
+  ]
+}

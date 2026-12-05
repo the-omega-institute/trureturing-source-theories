@@ -1,0 +1,449 @@
+Cold measurement discord and a complementary entanglement cut for the physical Wu problem
+5 December 2026. Independent mathematical worker result; no publication or formal acceptance.
+Read-only Theory pin: e8b6a13f30565ab3808f57664a5ca8c1f51775ab.
+
+RESULT AND PRECISE SCOPE
+
+For the actual two-CAR Wu energy, every cold POVM yields an exact
+conditional entropy chain and an energy-discord decomposition. Optimizing
+its scalar lower bound gives a Koashi-Winter expression in the entanglement
+of formation of the WARM--PURIFYING complement. It is not the entanglement
+of formation of the physical warm--cold state.
+
+An explicit faithful state in the (2,16) residual root box satisfies the
+new transverse-measurement scalar cut >1/50000, although the actual
+cold-eigenbasis conditional cut of Theory (154.1), and consequently its
+exact spectral entropy-envelope relaxation (175.1), are negative there.
+Even the eigenbasis version retaining the same warm-energy coefficient is
+negative. This is a strict statewise improvement of these named sufficient
+tests. A small open neighborhood is certified by rational thresholds below.
+
+This does not establish that an entirely previously uncertified state has
+been found: the stronger, exact true-marginal chain already in §45.1 can
+certify this fixture when its full conditional entropy is evaluated. The
+new result is the measurement/discord/complement formulation, its exact
+coefficient and a replayable separation from the named pinching tests.
+The general faithful-box sign remains open. All original deficits below
+refer to the input physical state with the literal signed cold jump.
+
+1. DEFINITIONS AND INPUTS
+
+Let A be the warm physical qubit and B the cold physical qubit, in the
+warm-first occupation order (00,01,10,11). Set
+  e=|0><1|, Z=diag(1,-1), Jw=e tensor I, Jc=Z tensor e.
+For real p>1, nu=1/p, p'=p/(p-1), finite beta_j>=0, put
+  t_j=exp(beta_j/p), d_j=diag(1,t_j^p)/(1+t_j^p),
+  gamma_j=pp'/[2(1+t_j^p)], D=d_w tensor d_c,
+  alpha=A_p(max(beta_w,beta_c)), a_w=A_p(beta_w),
+  eta=1-alpha/a_w >=0.
+Here A_p is exactly Wu v1's one-mode coefficient (3.55), not a modified
+log-Sobolev coefficient. For trace-one PSD R define
+  E_j(R)=gamma_j {Tr R(t_j^p Jj Jj*+Jj* Jj)
+       -t_j^(p-1) Tr R^(1-nu) Jj R^nu Jj*
+       -t_j Tr R^nu Jj R^(1-nu) Jj*}.
+Use natural logarithms, S(R)=-Tr R log R, and Drel(R||S).
+The same energy on a single qubit with jump e is denoted E_j^(1).
+It extends homogeneously to subnormalized PSD matrices, including zero.
+The physical normalized deficit and actual marginals are
+  Delta=Ew(rho)+Ec(rho)-alpha Drel(rho||D),
+  tau=Tr_B rho, sigma=Tr_A rho.
+Write
+  delta_c(sigma)=Ec^(1)(sigma)-alpha Drel(sigma||dc),
+  Gc=Ec(rho)-Ec^(1)(sigma),
+  H=Drel(rho||dw tensor sigma).
+
+Wu's one-mode theorem supplies E_w^(1)(u)>=a_w Drel(u||dw).
+Coefficient ordering supplies alpha<=a_w. Theory (153.2)--(153.3)
+specifies these exact conventions, including the original homogeneous
+observable-to-density substitution. No marginal is replaced by a list
+of joint eigenvalues.
+
+The inherited cold inequality Gc>=0 holds at all p>1 and all ranks:
+Lieb concavity makes each energy convex and degree-one homogeneous.
+Pinch physical warm occupation, whose parity conjugation fixes Jc.
+On the two warm blocks the cold jumps are +e,-e, with identical energies.
+Homogeneity and single-qubit convexity then give
+  Ec(rho)>=sum_i w_i Ec^(1)(sigma_i)>=Ec^(1)(sigma).
+This is precisely the cubic argument in §45.1 and the all-p statement
+of Theory Theorem 154.1. In particular the original CAR sign is kept.
+
+The exact marginal entropy chain, also inherited, is
+  Drel(rho||D)=Drel(sigma||dc)+H,
+  Delta=delta_c(sigma)+Gc+Ew(rho)-alpha H.             (1)
+For singular sigma, positivity places supp(rho) in A tensor supp(sigma),
+so every displayed relative entropy is finite on that support. The
+entropy expansion of H is valid there with 0 log 0=0.
+
+2. WARM ENERGY CONTRACTION UNDER EVERY COLD CPTP MAP
+
+Claim. For every finite-dimensional CPTP map Lambda:B->C,
+  Ew((id_A tensor Lambda)(rho)) <= Ew(rho),            (2)
+using jump e tensor I_C on the output. The input cold dimension can
+also be arbitrary for this claim. No covariance, unitality, or Gibbs
+preservation of Lambda is required. The output is not assigned a
+two-CAR cold generator or a physical cold Gibbs reference.
+
+Proof. Lieb's trace concavity theorem gives concavity of
+  R -> Tr R^a J R^(1-a) J*, 0<a<1,
+since it is the restriction of a jointly concave two-variable functional
+to equal arguments. Its two coefficients in Ew are negative; the rest
+is affine. Thus Ew is convex and homogeneous of degree one.
+
+Take a Stinespring isometry V:B->C tensor E for Lambda and W=I_A tensor V.
+Let omega=W rho W*. For every b>0, omega^b=W rho^b W*, with zero on
+the orthogonal complement of range W. The warm jump and its adjoint
+intertwine W. Substitution in both mixed traces and the affine term
+therefore preserves Ew exactly.
+
+Average over the finite unitary error basis on the d-dimensional E
+factor. Its conjugations commute with the warm jump and preserve its
+energy. Convexity gives
+  Ew(omega)>=Ew(rho_AC tensor I_E/d)=Ew(rho_AC).
+The last identity follows either from homogeneity and direct sums,
+or because the two fractional powers of I_E/d multiply to I_E/d and
+its trace is one. This proves (2), also at singularity. QED.
+
+The cubic version, with this same Stinespring/twirl proof, is ALREADY
+Theory §40.6, equation (10). This is its direct all-real-p extension
+and application, not a new cubic contraction theorem.
+
+There is an exact entropy counterpart. With sigma'=Lambda(sigma),
+tau unchanged, and H'=Drel(rho_AC||dw tensor sigma'),
+  H-H'=I(A:B)_rho-I(A:C)_rhoAC=I(A:E|C)_omega>=0.      (3)
+The equality follows by the isometry invariance of I(A:B) and the
+mutual information chain rule; strong subadditivity gives its sign.
+Consequently
+  Ew(rho)-alpha H = Ew(rho_AC)-alpha H'
+      +[Ew(rho)-Ew(rho_AC)]-alpha I(A:E|C)_omega.      (4)
+The two final terms have opposing signs. Energy contraction and
+relative-entropy DPI alone do not transfer a positive deficit from
+an arbitrary output to its input. Theory §40.6 already stresses this
+point for an occupation-pinch entropy. Here (3) is the exact loss
+for the ACTUAL-marginal conditional entropy.
+
+3. A COLD POVM GIVES AN EXACT CONDITIONAL DISCORD CHAIN
+
+Let M={M_x} be a finite POVM on B, sum M_x=I, and omit zero-probability
+outcomes. Define actual unnormalized warm conditional matrices and masses
+  A_x=Tr_B[(I tensor sqrt(M_x)) rho (I tensor sqrt(M_x))],
+  p_x=Tr A_x=Tr sigma M_x, tau_x=A_x/p_x.
+Equivalently A_x=Tr_B[(I tensor M_x)rho]. Thus sum A_x=tau.
+The measurement channel outputs the classical register X and state
+  rho_AX=sum_x A_x tensor |x><x|.
+Set
+  C_M=sum_x p_x Drel(tau_x||dw)
+      =-Tr tau log dw-sum_x p_x S(tau_x),
+  d_M=I(A:B)_rho-I(A:X)_rhoAX
+      =S(sigma)-S(rho)+sum_x p_x S(tau_x).             (5)
+Then, exactly,
+                         H=C_M+d_M,                 (6)
+and d_M>=0 by mutual-information DPI. By (3), d_M is also
+I(A:E|X) in a Stinespring dilation of this measurement. This is
+measurement-dependent one-way discord (with the direction B measured).
+It is not an uncorrected entropy increase under a general measurement.
+
+Indeed, writing H(p) for the classical outcome entropy gives
+  d_M=[S(rho_AX)-S(rho)]-[H(p)-S(sigma)].             (7)
+A measurement generally changes the cold marginal. The last bracket
+must be retained; no output marginal is substituted for physical sigma.
+For the two projectors in an eigenbasis of sigma it vanishes, and
+d_M=S(P_sigma rho)-S(rho)=K of §§45--46 and (154.3).
+
+Apply (2) to the measurement channel and use direct-sum homogeneity:
+  J_M=Ew(rho)-sum_x p_x Ew^(1)(tau_x)>=0,
+  R_M=sum_x p_x[Ew^(1)(tau_x)-a_w Drel(tau_x||dw)]>=0.
+Both definitions are physical input/output energy comparisons; the
+nonnegative R_M uses only Wu's genuine one-mode theorem. In particular
+  Ew(rho)=J_M+R_M+a_w C_M.
+Inserting this and (6) in (1) yields the EXACT decomposition
+  Delta=delta_c(sigma)+Gc+eta Ew(rho)
+           +(alpha/a_w)(J_M+R_M)-alpha d_M.           (8)
+The coefficient is eta=1-alpha/a_w, not a_w-alpha in front of Ew.
+Hence every such POVM gives the sufficient test
+  Delta>=delta_c(sigma)+eta Ew(rho)-alpha d_M.         (9)
+One may keep Gc or any certified portion of J_M,R_M.
+
+For comparison, another consequence, which does not retain actual Ew, is
+  Delta>=delta_c(sigma)+(a_w-alpha)C_M-alpha d_M.       (10)
+It is weaker than (9), because Ew>=a_w C_M. The two coefficients must
+not be confused. In (9) the input cold energy is compared only with
+its actual single-qubit marginal energy. No monotonicity of Ec under
+the cold channel is asserted or needed.
+
+4. RANK-ONE OPTIMIZATION AND KOASHI-WINTER
+
+Define the POVM version of the one-way discord by
+  D_B(rho)=min_M d_M
+   =S(sigma)-S(rho)+min_M sum_x p_x S(tau_x).          (11)
+Allow all finite POVMs; restricting to two orthogonal effects can
+change this quantity. Splitting an effect into rank-one effects
+refines its warm ensemble. Entropy concavity shows that refinement
+cannot increase the average conditional entropy. Thus rank-one POVMs
+suffice, with no real-plane or projective restriction.
+
+For completeness an optimal rank-one POVM on a qubit can be chosen
+with at most four nonzero effects. Represent its effects as weighted
+unit rays, with the four real matrix moments summing to I. The measures
+have fixed total mass two, hence form a compact convex moment slice;
+the conditional entropy objective is linear in their weights and
+continuous on the rays (also at zero probability by its p S limit).
+An extreme minimizer has at most four atoms. Otherwise split its
+support into five disjoint positive-mass pieces. A nonzero linear
+dependence of their four moment vectors gives positive and negative
+bounded perturbations preserving all moments, contradicting extremality.
+This also proves finite attainment rather than just an infimum.
+
+Choose any purification |Psi>_ABR of rho_AB and let
+  rho_AR=Tr_B |Psi><Psi|.
+The unregularized entanglement of formation is
+  E_F(rho_AR)=min_{rho_AR=sum_x p_x |psi_x><psi_x|}
+                      sum_x p_x S(Tr_R |psi_x><psi_x|).
+The Koashi-Winter identity (Theorem 1, equation (2), with the
+complementary labels interchanged) gives
+  E_F(rho_AR)=min_rank-one M on B sum_x p_x S(tau_x),
+  D_B(rho)=S(sigma)-S(rho)+E_F(rho_AR).                (12)
+
+Here is the underlying finite-dimensional argument. A rank-one outcome
+on B applied to the purification leaves a pure vector on AR, giving
+an ensemble of rho_AR with the stated warm reduction. Conversely write
+the purification coefficient map as T:B_conjugate->AR, so rho_AR=TT*.
+For any pure ensemble with unnormalized vectors xi_x, their vectors
+T^+ xi_x obey sum_x (T^+xi_x)(T^+xi_x)*=I on supp(T*T).
+They define rank-one measurement effects (with the basis conjugation
+in the purification convention). A missing kernel effect has zero
+probability and can be split into rank-one effects. Thus every pure
+ensemble is induced by a rank-one POVM. Taking both minima proves
+(12); it is also the standard HJW ensemble construction.
+
+Consequently the optimized scalar energy-discord bound is
+  Delta>=delta_c(sigma)+eta Ew(rho)-alpha D_B(rho)
+       =delta_c(sigma)+eta Ew(rho)
+             -alpha[S(sigma)-S(rho)+E_F(rho_AR)].       (13)
+The measurement eigenbasis cut with the same eta Ew is one member
+of this family, since D_B<=K. In particular a sufficient exact
+condition for positivity is
+  E_F(rho_AR)<S(rho)-S(sigma)
+                  +[delta_c(sigma)+eta Ew(rho)]/alpha. (14)
+An explicit POVM provides an UPPER bound on the required E_F and
+already suffices; no assertion that it is optimal is necessary.
+
+For a faithful physical 2x2 input, R can have dimension four and
+rho_AR is a 2x4 state of rank two. The familiar two-qubit concurrence
+formula does not evaluate this general complementary E_F. Using
+E_F(rho_AB) instead would be a different, incorrect quantity.
+Equations (12)--(14) use single-copy E_F, not entanglement cost or a
+regularized discord.
+
+5. AN EXACT PHYSICAL STATE AND A STRICTLY STRONGER NAMED CUT
+
+Now p=3, t_w=2,t_c=16. Then
+  dw=diag(1,8)/9, dc=diag(1,4096)/4097,
+  alpha=255/(1456 log 2), a_w=9/(28 log 2),
+  alpha/a_w=85/156, eta=71/156.
+
+In warm-first order let roots_base=(3/40,1,1/8,2), and T=72019/8000
+be their cube sum. Start with diag(roots_base^3)/T. Let R03 act on
+the ordered (00,11) plane by
+  [[9999,-200],[200,9999]]/10001
+and fix 01,10. Set
+  O=[[437,84],[-84,437]]/445,
+  U=(I tensor O) R03,
+  rho=U diag(roots_base^3) U*/T.                       (15)
+The frame is rational orthogonal. The state is faithful with ordered
+roots (2,1,1/8,3/40); d/c=3/5, strictly within (163.1).
+All partial traces here are literal ordinary tensor partial traces.
+
+Write rho0=R03 diag(roots_base^3) R03*/T, and abbreviate
+  a=(rho0)_00, b=(rho0)_11, c=(rho0)_22, d=(rho0)_33,
+  k=(rho0)_03=(rho0)_30, s=a+c, w=a+b.
+Only the corner entry k is off diagonal. Its actual marginals are
+  sigma=O diag(s,1-s) O*, tau=diag(w,1-w).
+With L=lambda_3+lambda_4=19/72019 and z=s-L,
+  z=(lambda_1-lambda_4)(200/10001)^2,
+  q=s+(1-2s)(84/445)^2.
+Replay gives outward enclosures
+  q in (0.03620692998953927, 0.03620692998953928),
+  s in (0.00061919120007021, 0.00061919120007023),
+  z in (0.00035537193015533, 0.00035537193015535),
+  w in (0.11148403242252540, 0.11148403242252541).
+It checks the inherited occupation range, s<9/1000,
+lambda_4>1/7000000, q-s>1/400, z<3/400, the bulk warm cap,
+and the small-s exterior exclusions are not met.
+In particular z>1/15000 and z>(q-1/4097)^2/100, so this state lies
+outside both uniform and parabolic sufficient strips of §163.
+
+Choose the physical cold rank-one projectors
+  M_+=O [[1,1],[1,1]] O*/2,
+  M_-=O [[1,-1],[-1,1]] O*/2.                         (16)
+They are transverse to the eigenbasis of the actual sigma. Both
+probabilities are exactly 1/2, and their ACTUAL warm conditional states
+are exactly
+  tau_+=[[w,k],[k,1-w]], tau_-=[[w,-k],[-k,1-w]].
+They have the same smaller eigenvalue
+  ell_M=[1-sqrt((1-2w)^2+4k^2)]/2.
+Thus, with h the binary entropy and S_lambda the actual joint entropy,
+  d_M=h(s)-S_lambda+h(ell_M),
+  K=h(s)-S_lambda+s h(a/s)+(1-s)h(b/(1-s)).            (17)
+These formulas alone evaluate both entropy costs, without numerical
+POVM optimization or an assumed closed formula for complementary E_F.
+The projector ensemble in (16) proves E_F(rho_AR)<=h(ell_M).
+
+The standard-library replay.py uses only exact rational matrix algebra,
+integer isolation of square/cube roots, and outward rational log
+enclosures. It certifies all of the following strict inequalities:
+  Ew in (0.00077806375565281, 0.00077806375565282),
+  delta_c in (0.00033708656046928, 0.00033708656046929),
+  d_M in (0.00265507836970610, 0.00265507836970612),
+  K in (0.00299107093532334, 0.00299107093532335),
+  K-d_M>1/3000,
+  B_M:=delta_c+(71/156)Ew-alpha d_M>1/50000.           (18)
+Therefore the ORIGINAL signed deficit is positive, by (9), for this
+faithful state. The fully evaluated signed energy/entropy gives the
+independent strict enclosure
+             79/100000<Delta(rho)<81/100000,
+with decimal Delta=0.00079960821511025604767... .
+
+The literal inherited cold-eigenbasis conditional test is
+  B_eig=delta_c+s delta_w(diag(a,c)/s)
+                    +(1-s)delta_w(diag(b,d)/(1-s))-alpha K,
+where delta_w uses coefficient alpha, not a_w. The exact replay shows
+  B_eig<-1/7000,
+  delta_c+(71/156)Ew-alpha K<-1/16000.                (19)
+Thus changing to (16) is essential for the sign of the second test
+while retaining exactly the same warm-energy coefficient. The exact
+spectral envelope F_lambda(s) of §168 is at least this state's K.
+Replacing K by that upper bound in B_eig only decreases it, so the
+inherited (175.1) cut is negative too. No approximate marginal or
+change of CAR convention enters this comparison.
+
+There is also a directly stated sufficient sector. Any physical state
+at (2,16), in particular one in the residual box, admitting a cold
+POVM with
+  delta_c>337/10^6, Ew>778/10^6, d_M<2656/10^6
+has, using alpha<253/1000,
+  Delta>337/10^6+(71/156)(778/10^6)-(253/1000)(2656/10^6)
+       =186437/9750000000>1/60000.                    (20)
+The fixture satisfies all three strict thresholds. These quantities
+are continuous in its faithful neighborhood (keep the physical POVM
+(16) fixed). The root, occupation and old-negative-cut conditions are
+also strict and continuous, since the actual cold spectrum is simple.
+Thus the separation persists on a nonempty open physical neighborhood,
+including complex perturbations, not just on a real isolated matrix.
+No uniform radius of that neighborhood is claimed.
+
+6. FIRST OBSTRUCTION AND THE REMAINING GAP
+
+The first tempting false step is to use one-mode Wu after a cold
+channel as though it bounded the INPUT H. It bounds C_M, and H=C_M+d_M.
+The same faithful residual fixture proves, strictly,
+  Ew-a_w H<-1/1200,
+  Ew-alpha H<-1/10000.                               (21)
+Thus even the smaller coefficient alpha cannot simply multiply the
+actual input conditional entropy in a warm-only inequality. This is
+an obstruction inside the precise faithful residual root box, not
+only a singular or infinite-dimensional limiting example. It is not
+a counterexample to the full two-mode Wu inequality: the physical
+cold contribution is present, and its actual Delta is positive.
+
+There is a second practical limitation. Keep the same spectrum and
+R03 but replace O by [[60,11],[-11,60]]/61, the rotation parameter
+1/11. For its analogous transverse measurement the same exact replay
+gives q=0.0330970615923257975... and the chosen scalar cut
+  delta_c+(71/156)Ew-alpha d_M<-1/100000.
+This demonstrates that this explicit measurement recipe does not
+settle the full residual box. It does NOT establish negativity of
+the optimized cut, since no POVM optimum is certified there.
+
+To prove the full faithful-box sign from (13), one would still need
+a state-coupled upper bound on complementary E_F (equivalently,
+an upper bound on optimized discord) small enough relative to the
+actual cold deficit and warm energy, or retained positive Gc,J_M,R_M.
+Neither Lieb/Stinespring contraction nor the Koashi-Winter identity
+provides that quantitative comparison. No such bound is proved here.
+The exact scalar entropy envelope in §§168,175 concerns an eigenbasis
+pinch; optimizing it is a different problem from minimizing (11).
+
+7. SOURCE OVERLAP AND ATTRIBUTION
+
+The file sources.json records exact local source hashes at the supplied
+read-only Theory pin; source-excerpts.txt retains directly read public
+primary-source excerpts/bibliographic readbacks. In particular:
+
+(a) Jinsong Wu, arXiv:2610.33686v1, Theorem 3.1 and (3.54)--(3.55),
+    https://arxiv.org/html/2610.33686v1#S3.E54
+    supplies the original signed problem, coefficient and one-mode
+    inequality. The actual energy normalization is Theory (153.2),
+    independently used in the exact matrix replay.
+
+(b) Theory WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md §40.6
+    already proves cubic CPTP energy contraction by Stinespring and
+    twirling, with the opposing-loss warning. §§45.1,46.1 already
+    prove Gc>=0, the actual marginal entropy chain, the cold eigenbasis
+    conditional argument, and its eta E warm coefficient. Their
+    eigenbasis special case is exactly (8), with R_M defined at a_w.
+    These are direct mathematical antecedents, not merely related work.
+
+(c) Theory WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md
+    §§153--155 supplies the all-p marginal/pinching setting and literal
+    signed conventions; §§156--165 supplies the Ky Fan displacement,
+    positive strips and first-variation obstruction; §§166--175 supplies
+    the exact scalar entropy envelope and separate trace/phase decision
+    problems; §§176--177 qualifies those sources/reviews. None of these
+    is treated as a proof of the full faithful sign. The cold phase
+    POVM used to discriminate phase states in §171 is not the cold
+    measurement optimizing I(A:X) in the present argument.
+
+(d) Elliott H. Lieb, Convex trace functions and the Wigner-Yanase-Dyson
+    conjecture, Advances in Mathematics 11 (1973), 267--288,
+    DOI:10.1016/0001-8708(73)90011-X,
+    supplies joint trace concavity. W. Forrest Stinespring, Positive
+    Functions on C*-Algebras, Proc. AMS 6 (1955), 211--216,
+    DOI:10.1090/S0002-9939-1955-0069403-4,
+    supplies the dilation theorem. Their classical ingredients are
+    not claimed as new; the finite composition proof is displayed above.
+
+(e) L. Henderson and V. Vedral, Classical, quantum and total correlations,
+    arXiv:quant-ph/0105028, and H. Ollivier and W. H. Zurek, Introducing
+    Quantum Discord, arXiv:quant-ph/0105072, are the standard antecedents
+    for classical correlations and discord. We specify unrestricted POVMs
+    in (11), to avoid conflating this with a projective-only definition.
+
+(f) Masato Koashi and Andreas Winter, Monogamy of entanglement and other
+    correlations, arXiv:quant-ph/0310037v1, §II, Theorem 1, equation (2),
+    https://arxiv.org/html/quant-ph/0310037v1#S2
+    explicitly proves E_f+I-leftarrow=S(A), including rank-one refinement
+    and the ensemble correspondence. It directly anteceds (12).
+    This source uses unregularized E_f in equation (2), separately from
+    regularized entanglement cost in equation (3). No priority claim is
+    made for the discord/entanglement identity.
+
+Narrow contribution relative to the inspected pin: extend the existing
+cubic comparison to arbitrary real p, express the original signed cut
+for arbitrary cold rank-one POVMs with the exact actual-marginal entropy
+correction, apply the known KW identity to its precise complementary
+system, and give a strict rational physical separation from the named
+eigenbasis sufficient tests together with (21). No claim of novelty
+against all external literature is warranted by this scoped search.
+
+8. REPRODUCTION AND WORKSPACE BOUNDARY
+
+Run in this assigned directory:
+  python3 -B replay.py
+Only the Python standard library is required. The script regenerates
+replay-output.json and asserts every rational threshold in (18)--(21),
+the sufficient-sector arithmetic, actual marginals, normalized density,
+rank-one effects, root box, signed energies and qualifications stated
+in the fixture section. Matrix powers of the four-by-four state are
+computed from the known rational spectral roots; they are not inferred
+from floating point eigendecomposition. The scalar square/cube roots
+use verified rational isolation, and logs use a range-reduced positive
+atanh series with an explicit geometric tail. The displayed decimals
+are outward-rounded labels; no float is a proof input.
+
+The continuum statements are proved above, not established by sampling.
+This is not Lean/kernel or official Wu-problem acceptance. No Lean,
+repository mutation, GitHub write/message, sub-agent, worktree, donor,
+or build cache was used. Only the assigned research directory and the
+designated runner result paths are written. Unique proof, replay and
+source-attribution evidence are retained here as the requested durable
+handoff; no downloaded package or full publication copy is retained.

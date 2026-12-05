@@ -1,0 +1,435 @@
+Independent audit: faithful collapsing optimum and cold phase statistical transfer
+Date: 2026-12-05 (Asia/Singapore)
+Verdict: APPROVE, with the channel and rate scopes made explicit below.
+
+The two requested deliverables are mathematically correct. No essential repair
+is needed. An exact curvature factorization strengthens the first deliverable
+and avoids any reliance on an unquantified limiting argument. Section 5 of the
+second deliverable does cover an arbitrary joint POVM on all N cold systems,
+with its classical output retained, followed by any common collective CPTP
+reverse. Its strictly positive lower limit is correct. It uses epsilon=u,
+a=3/4, b=1/4; its PPT proof does not apply to epsilon=u^3.
+
+Answer to the iteration question: YES. The epsilon=u family alone preserves
+the specified ordinary one-copy Petz residual and all the stated uniform
+one-copy phase decision optima, loses SLD information, and has a positive
+reverse deficiency even after arbitrary joint cold measurements with classical
+outputs. This conclusion does not combine different states from the two rates.
+It concerns Nu -> lambda>0, not bounded total true Umegaki loss.
+
+1. Inputs, conventions and independent evidence
+
+Primary inputs, relative to this audit directory:
+  ../wu-discord-frontier-20261205/collapsing-exact-faithful-optimum.txt
+    lines 3-65: first deliverable.
+  ../wu-discord-frontier-20261205/cold-phase-fidelity-transfer.txt
+    lines 4-205: second deliverable, including Section 5.
+  ../wu-discord-frontier-20261205/x-state-all-povm.txt
+    Sections 1-4, lines 3-109: reduction and its stated applications.
+
+The published predecessor was read directly at
+  /Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/
+  ContextualSpacetimeQuantum/
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md
+  lines 4476-4518, Theorem 171.1 and proof.
+Its b is the trace norm of the cold offblock. In this one-corner family that
+quantity is c=|k|, not the physical warm population denoted b below. The theorem
+gives the global phase decision predecessor; the cold encoder attainment is
+verified below. The supplied x-state Sections 3-4 give context for the entropy
+criterion; this audit makes no additional certification of their separate Wu
+energy fixtures or numerical energy bounds.
+
+Throughout, F is root fidelity, ||sqrt(rho)sqrt(sigma)||_1, not its square.
+All entropies and relative entropies use natural logarithms. Errors e are
+unhalved trace norms. For a half-trace-norm deficiency, divide every lower
+bound on max e by two. Every decoder or reverse is one channel common to the
+two hypotheses; it may depend on u, N, and the known experiment, not the unknown
+phase label. At x=0 the strict gaps and optimizer uniqueness claims are absent.
+
+I constructed verify.py independently; no supplied replay was executed. Its
+verification.json records source SHA-256 values, six exact symbolic identities,
+direct small-matrix checks, and 80-decimal scalar asymptotic checks. The actual
+command was `python3 verify.py > verification.stdout.txt 2> verification.stderr.txt`;
+it exited 0, with empty stderr. The nonempty stdout duplicated verification.json
+and was removed after checking it. Shared sources were read only. No Git
+operation, Lean invocation, external submission, or additional worker was used.
+
+2. The identical physical states and the positive-epsilon entropy optimum
+
+Avoiding the collision between physical populations and one-corner diagonal
+letters, write a,b>0, a+b=1, 0<u<1, 0<e<1, g=b-e. In physical warm-first order
+(00,01,10,11), the state is
+
+  rho_phi = diag(a(1-e), a e+g u, b(1-e)-g u, b e)
+              + k_phi |01><10| + conjugate(k_phi) |10><01|,
+  k_phi = g sqrt(u(1-u)) exp(i phi).
+
+Its eigenvalues are a(1-e), b(1-e), a e, b e, so every finite state is faithful.
+The phase variants are actual unitary rotations of the same thermal product,
+not independent perturbations of its offblock. Their marginals, spectrum and
+physical u,e are unchanged with phi. Define
+
+  c^2=g^2 u(1-u),    s=e+g u,    w=a+g u,
+  m=b(1-e)+a e=b+(a-b)e.
+
+The cold marginal is diag(1-s,s), the warm marginal is diag(w,1-w), and m is
+the trace of the active (01,10) plane. Interchanging the cold basis gives the
+one-corner convention (00,11) used in x-state-all-povm.txt. This is a coordinate
+change; all optimum measurements are conjugated accordingly.
+
+Rank-one refinement can only decrease average conditional warm entropy. In
+the second-cold-label posterior t (rare in the collapsing regime), the squared
+conditional Bloch length is exactly
+
+  q(t)=[A+(D-A)t]^2+K t(1-t),
+  A=2a(1-e)/(1-s)-1,  D=1-2b e/s,
+  K=4g^2 u(1-u)/[s(1-s)].
+
+The actual posterior probabilities pi satisfy sum pi=1 and sum pi t=s.
+Conversely, a distribution with this mean is realized by splitting each atom
+between opposite cold azimuths. To check this converse in the one-corner
+coordinates, put p(z)=1+(2s-1)z and t=s(1+z)/p(z). Then
+
+  1/p(z)=[t/s+(1-t)/(1-s)]/2,
+  z/p(z)=[t/s-(1-t)/(1-s)]/2.
+
+Thus weights pi/p(z), split over opposite azimuths, have total weight one
+and zero Bloch mean. This proves the all-POVM convex-envelope reduction,
+not just a projective comparison.
+
+Here is an exact positive-epsilon transfer of the curvature criterion. Put
+
+  H=ab u+e(1-e)(1-u)>0,
+  mu=K-(D-A)^2.
+
+Exact simplification gives
+
+  mu = 4u(1-u)g^2 H/[s^2(1-s)^2],
+  q'(1) = -8b e u(1-u)g^2/[s^2(1-s)],
+  V = D^2+q'(1)^2/(4mu) = 1-4ab e(1-e)/H.
+
+For g!=0, mu>0 and V<1 for every 0<u,e<1. These identities are independently
+checked by SymPy with exact zero remainders. Consequently the draft's smaller
+regime e/u->0 is valid, and so is its uniform small positive (u,e/u) statement.
+In fact the same criterion also applies to e=u, 0<u<1/4, a=3/4,b=1/4.
+At g=0 the state is an unchanged product and all measurements have zero
+measured mutual information; the vertex expression must not be used to infer
+uniqueness in this degenerate case.
+
+For completeness, the scalar curvature argument is correct. If
+  E(v)=h((1-sqrt(v))/2),
+then E'<0, E''<0 on 0<=v<1 and, for r=sqrt(v),
+  R(v)=2|E''(v)|/|E'(v)|
+      =[r/((1-v)atanh(r))-1]/v < 1/(1-v).
+At v=0 its continuous value is 2/3. Since q''=-2mu and
+(q')^2=4mu(V-q),
+  (E o q)''=2mu |E'(q)|[1-(V-q)R(q)]>0.
+Here 0<=V-q<=1-q and faithfulness puts q<1. Jensen now proves the exact
+minimum E(q(s)); equality forces every optimal rank-one effect to be equatorial.
+Both actual equatorial projective outcomes have probability 1/2 and this
+same conditional spectrum, at positive e.
+
+Hence the exact optimum measured information is
+  J(u,e)=h(w)-E((2w-1)^2+4c^2).
+There is also the useful identity
+  (2w-1)^2+4c^2=(a-b)^2+4[ab-e(1-e)]u.
+Relative to e=0 its squared argument changes by -4e(1-e)u and its warm
+occupation by -e u. E is analytic near (a-b)^2<1, including at a=b. It follows
+that J(u,e)-J(u,0)=O(e u), and at e=u^3 the error is O(u^4), as asserted.
+
+The proposed asymptotic vertex proof is also sound. With r=e/u,
+  b e/s= b r/[b+r(1-u)]=r+O(r^2),
+so 1-D^2=4r+O(r^2), uniformly for small u. Combined with q'(1)=O(r) and mu
+bounded below it gives V<1. A preliminary concern about this expansion was
+resolved by the exact simplification above; no erroneous expansion remains.
+
+For e=u^3, the first coefficient of J is
+  J(u,u^3)=b^2 [log(b/a)/(b-a)]u+O(u^2),
+with continuous coefficient 1/2 at a=b. Since S(rho)=h(a)+h(e),
+  inf_M L_M = E((2w-1)^2+4c^2)-h(a)-h(e)+h(s)
+             =b u log(1/u)
+              +[b(1-log b)-ab log(b/a)/(b-a)]u+O(u^2).
+This verifies the inherited logarithmic conditional-loss scale and its
+coefficient for the actual faithful states. This L_M is distinct from the
+phase-pair Umegaki/Petz loss Delta below.
+
+3. Exact phase decisions and all-single-copy-POVM root fidelity
+
+Take two phases phi,psi and put
+  x=4c^2 sin^2((phi-psi)/2).
+The active block has the same diagonals and eigenvalues in both hypotheses.
+For a positive 2x2 pair X,Y with common diagonals and equal corner magnitude r,
+  F(X,Y)^2=Tr(XY)+2sqrt(det X det Y)=q^2-4r^2 sin^2((phi-psi)/2),
+where q is the common block trace. Add the identical inactive diagonal blocks:
+  F_in=1-m+sqrt(m^2-x).
+
+For every cold effect M_i=v_i(I+n_i dot Pauli), |n_i|<=1, its unnormalized
+conditional warm block has phase-independent trace v_i p(z_i),
+  p(z)=1+(2s-1)z,
+and corner magnitude v_i c sqrt(n_ix^2+n_iy^2). Therefore
+  F_out=sum_i v_i sqrt(p(z_i)^2-x(n_ix^2+n_iy^2))
+       >=sum_i v_i f(z_i),
+  f(z)=sqrt((1+Bz)^2-x(1-z^2)),  B=2s-1.
+In these equations s is the one-corner cold-zero occupation; changing back
+to the physical dominant-first basis just changes B,z signs together.
+
+The radical is positive by faithful conditional positivity. Direct
+differentiation, also checked symbolically, gives the exact formula
+  f''(z)=x(1-B^2-x)/f(z)^3.
+For x>0, faithfulness gives x<4s(1-s)=1-B^2. Hence f is strictly convex.
+POVM normalization says sum v_i=1, sum v_i z_i=0. Jensen yields
+
+  inf over all single-copy cold POVMs F_out = sqrt(1-x).
+
+Equatorial rank-one effects attain equality for all phase pairs simultaneously.
+Conversely equality, for x>0, requires z_i=0 and |n_i|=1 for every nonzero
+effect. Thus the optimum and the stated equality characterization are exact.
+The argument works for mixed-rank effects and any number of outcomes; it
+does not assume a two-outcome optimizer at the start.
+
+Because 0<m<1, the function
+  l_t=t-sqrt(t^2-x)=x/[t+sqrt(t^2-x)]
+is strictly decreasing for t>=sqrt(x). Thus F_in=1-l_m is strictly smaller
+than sqrt(1-x)=1-l_1 when x>0.
+
+The same equatorial measurement preserves the advertised one-copy decisions.
+Its raw outcomes are fair, with normalized warm states having the same
+diagonal (w,1-w) and corners +k_phi,-k_phi. A known outcome-conditioned warm Z
+aligns the signs for the final decision. The remaining warm phase family has
+corner magnitude c. For ell equally spaced phases with uniform priors,
+any decoding POVM E_j has
+  Psucc = 1/ell + (2/ell) Re sum_j k_phi_j (E_j)_{opposite corner}.
+Positive 2x2 minors and Cauchy-Schwarz bound sum_j |(E_j)_{corner}|<=1.
+The effects (1/ell)[[1,exp(i phi_j)],[exp(-i phi_j),1]] on the active plane,
+with uniform effects on its complement, attain the upper bound. Therefore
+  Psucc_global=Psucc_encoded=(1+2c)/ell, ell>=2.
+In particular opposite-phase equal-prior Helstrom success is 1/2+c. The
+trace distance, and hence equal-prior Helstrom, is also preserved for any
+two phase labels. These are the specified uniform-prior decisions, not a
+claim that the entire statistical experiment or every prior is preserved.
+
+Expand root fidelity as F(phi,phi+dphi)=1-I_SLD dphi^2/8+o(dphi^2). Then
+  I_global=4c^2/m,    sup_M I_encoded=4c^2,
+and the equatorial channel attains the latter. This is the SLD of the
+retained warm-plus-record state, achievable by a subsequent suitable warm
+measurement. It is not Fisher information in the cold record alone, whose
+phase-independent probabilities contain zero such information.
+
+4. Product and classical-feedback encoders, and arbitrary common reverses
+
+For copywise cold POVMs chosen using earlier cold classical records, with the
+warm systems untouched until the final decoder, let t_{h,i} be the one-copy
+unnormalized block fidelity at outcome i given history h. Every node satisfies
+  sum_i t_{h,i}>=q0,  q0=sqrt(1-x).
+Along a complete history the warm blocks are tensor products, and their
+fidelity is the product of the t factors. Summing leaf fidelities backwards
+through the finite tree gives
+  F_encoded>=q0^N,   F_input=F_in^N.
+Repeated equatorial projective measurement attains q0^N. Thus this is the
+exact minimum in the stated product/classical-feedback encoder class. Further
+discarding records or postprocessing cannot decrease fidelity. A joint POVM
+on C^N is a larger class and is not covered by this induction alone.
+
+For any common collective CPTP reverse R, let
+  e_phi=||R(omega_phi)-rho_phi^{tensor N}||_1,
+and similarly e_psi. Fidelity continuity in exactly the required normalization
+follows from
+  |F(A,B)-F(C,D)|
+    <=||sqrt(A)-sqrt(C)||_2+||sqrt(B)-sqrt(D)||_2
+    <=sqrt(||A-C||_1)+sqrt(||B-D||_1).
+The first line uses the trace-norm triangle inequality and Hilbert-Schmidt
+Holder; the second is Powers-Stormer. Fidelity increases under R. If G is
+a lower bound on encoded fidelity larger than F_in^N, then
+  sqrt(e_phi)+sqrt(e_psi)>=G-F_in^N,
+  max(e_phi,e_psi)>=(G-F_in^N)^2/4.
+This checks the factor 1/4 in the draft for unhalved trace errors. It is a
+lower bound, not an exact value of the optimum reverse deficiency.
+
+At e=u^3 and opposite phases, c^2/u->b^2 and m->b. Consequently
+  F_in=1-2b u+O(u^2),
+  q0=1-2b^2 u+O(u^2).
+If Nu->lambda in (0,infinity), every allowed copywise/classical-feedback
+encoder and every common reverse obey the limiting bound
+  liminf max e >= [exp(-2b^2 lambda)-exp(-2b lambda)]^2/4>0.
+The right side is positive for every fixed 0<b<1,lambda>0. This asserts a
+liminf for the errors; the lower-bound expression itself converges. It is
+not uniform over lambda approaching zero or infinity.
+
+5. Ordinary Petz residual, actual loss, and the statistical window
+
+Take rho_psi as reference and N0=Tr_C. Both phase states have the identical
+warm marginal tau. The ordinary Petz map is
+  R_{rho_psi,N0}(X)
+    =rho_psi^{1/2}[(tau^{-1/2}X tau^{-1/2}) tensor I]rho_psi^{1/2}.
+Thus R_{rho_psi,N0}(tau)=rho_psi and
+  ||rho_phi-rho_psi||_1=2sqrt(x).
+
+Let T be the RAW equatorial measurement channel keeping W and its outcome
+record. Its output reference is T(rho_psi). Forgetting that raw record again
+has the same marginal tau for both hypotheses. Its ordinary Petz return is
+T(rho_psi), and
+  ||T(rho_phi)-T(rho_psi)||_1=2sqrt(x).
+This verifies preservation of the specified one-copy ordinary residual.
+
+Channel scope matters: these are the ordinary residuals for forgetting cold
+in the source, and forgetting the raw classical record in the encoded model,
+with their respective actual references. They are not the ordinary Petz
+residual of T itself. The outcome-conditioned Z from the decision proof is
+optional final decoding. If it is physically applied before taking the warm
+marginal, that warm marginal has corner k_phi and is no longer fixed in phi;
+one cannot then reuse the raw partial-trace Petz statement unchanged. The raw
+encoder already attains all the decisions by record-dependent decoding, so
+no such change is needed. No preservation of N-copy ordinary residuals is
+claimed here.
+
+The Umegaki loss for N0 is exactly
+  Delta=D(rho_phi||rho_psi)-D(tau||tau)=D(rho_phi||rho_psi).
+The active eigenvalues are r_+=b(1-e), r_-=a e, with r_+-r_-=g for small e.
+The logarithm on this plane is an affine function of its state with slope
+  log(r_+/r_-)/(r_+-r_-).
+The identical inactive part cancels, and
+  Tr[rho_phi(rho_phi-rho_psi)]=x.
+It follows exactly that
+  Delta=x log[b(1-e)/(a e)]/(b-e).
+The continuous ratio is used if the eigenvalues coincide. For the raw encoded
+reference and forgetting the raw record, the same affine-log calculation gives
+  Delta_T=x log((1+gT)/(1-gT))/gT,
+  gT=sqrt((2w-1)^2+4c^2),
+with ratio 2 at gT=0. In contrast, the contraction loss of the cold measurement
+channel T itself is Delta-Delta_T. These quantities must not be interchanged.
+
+For opposite phases and e=u^p, p=1 or 3,
+  Delta=4(b-e)u(1-u) log[b(1-e)/(a e)]
+       =4bp u log(1/u)+O(u).
+In particular the coefficients are 12b for e=u^3 and 4b for e=u. For either
+rate,
+  Delta_T/u -> 4b^2 log((1+|a-b|)/(1-|a-b|))/|a-b|,
+interpreted continuously at a=b, where the limit is 8b^2=2.
+The ordinary residual is 4c~4b sqrt(u), a different scale.
+
+If NDelta stays bounded while u->0, then Nu->0 since Delta/u grows as
+4bp log(1/u). Hence F_in^N->1 and
+  ||rho_phi^{tensor N}-rho_psi^{tensor N}||_1
+     <=2sqrt(1-F_in^{2N})->0.
+A constant preparation of one reference already gives vanishing maximum
+error on this pair. Conversely, in the positive-deficiency window Nu->lambda>0,
+NDelta diverges logarithmically. The deliverable states this distinction
+correctly and does not establish an obstruction at bounded true total loss.
+
+6. Section 5: SAME-STATE PPT bound for arbitrary joint cold POVMs
+
+Now use precisely a=3/4,b=1/4,e=u,0<u<1/4 in the same physical matrix above.
+Partial transpose Gamma on the physical cold occupation basis transfers its
+(01,10) corner to (00,11). The latter diagonal product is
+  ab u(1-u),
+and the corner squared is
+  (b-u)^2u(1-u)<ab u(1-u).
+The two remaining diagonal entries are positive. Thus rho_phi^Gamma and
+rho_psi^Gamma are positive definite trace-one states, for all phases and all
+u in this specified interval. Their active trace is 1-m rather than m, where
+  m=b+(a-b)u=1/4+u/2<1/2.
+Their exact root fidelity is
+  F_Gamma=m+sqrt((1-m)^2-x).
+Since 1-m>m, the same decreasing l_t identity gives F_Gamma>F_in for x>0.
+
+There is a direct channel proof covering EVERY joint cold POVM, with no
+separability assumption across different copies. For effects M_i on C^N, set
+  E_M(X)=direct-sum_i Tr_{C^N}[(I tensor M_i)X].
+Taking full transpose of an effect on the entire C^N register preserves its
+positivity and normalization, including when that effect is entangled across
+copies. For partial transpose Gamma_N on the entire C^N cut,
+
+  E_M(X)=E_{M^T}(X^{Gamma_N}).                         (*)
+
+This is entrywise the identity
+  sum_{c,d} X_{w c,v d}(M_i)_{d c}
+    =sum_{c,d} (X^{Gamma_N})_{w c,v d}(M_i^T)_{d c}.
+In particular, for the same two original physical states and the same encoder,
+their encoded outputs are also obtained by the legitimate CPTP channel
+E_{M^T} from the two auxiliary transposed states. Therefore
+
+  F_encoded >= F((rho_phi^Gamma)^{tensor N},
+                 (rho_psi^Gamma)^{tensor N}) = F_Gamma^N.
+
+No transpose of an encoded state or of a reverse channel is being asserted
+to be physical. Only the positive auxiliary input states and the transposed
+POVM are used. The source's separable-pulled-back-effect proof is also valid:
+a subsequent warm-plus-record effect has pullback sum_i L_{y|i} tensor M_i,
+which has positive partial transpose on C^N. The resulting probabilities equal
+those on the transposed input, and the fidelity-minimum-affinity identity
+then gives the same result. Proof (*) makes that final minimization unnecessary.
+
+Thus Section 5 applies to arbitrary joint cold measurements with a classical
+output, retaining all warm systems, followed by any common collective CPTP
+reverse. The reverse can couple all warm copies, use the entire classical
+record, append ancillary systems, and generate an entangled output. For finite
+classical outputs this is literally the draft's class. The same proof extends
+to countable outputs by normal trace-preserving channels, and to continuous
+POVMs in the usual measurable cq formulation: (*) holds outcome-set by
+outcome-set, and fidelity data processing applies. No bound on the number of
+finite outcomes is required. A cold quantum output retained coherently is a
+different encoder class and is not covered by this assertion.
+
+For every such encoder and reverse, fidelity continuity now yields
+  max(e_phi,e_psi)>=[F_Gamma^N-F_in^N]^2/4.
+For opposite phases and Nu->lambda>0,
+  F_Gamma=1-[2b^2/(1-b)]u+O(u^2),
+  F_in=1-2b u+O(u^2),
+so the lower-bound expression tends to
+  [exp(-2b^2 lambda/(1-b))-exp(-2b lambda)]^2/4
+    =[exp(-lambda/6)-exp(-lambda/2)]^2/4>0
+for b=1/4. At lambda=1 this is
+  0.014394128420011879569288753708412563
+in unhalved trace norm. For a half-trace deficiency it is half this number.
+As before this is a guaranteed lower limit, not an exact optimum value.
+
+There is also a useful consequence for the SLD claim in the question. Expand
+the same fidelity inequality around equal phases, or use SLD monotonicity
+directly in (*). For any fixed joint cold POVM at a reference phase,
+  I_encoded,N <= N*4c^2/(1-m) < N*4c^2/m = I_global,N.
+Thus the arbitrary-joint encoder class still loses SLD, for every N and every
+nonzero c in this PPT regime. This bound is not asserted to be the exact joint
+optimum. At one copy the exact optimum remains 4c^2; its ratio to global SLD is
+m->1/4. The joint PPT upper-bound ratio to global SLD is m/(1-m)->1/3.
+
+This single epsilon=u family therefore has, simultaneously, the exact
+equatorial entropy optimum from Section 2, the phase-decision attainment,
+the specified one-copy ordinary residual equality, strict SLD loss, the true
+loss Delta=4b u log(1/u)+O(u), and the all-joint-cold positive reverse bound.
+
+Do not transfer the PPT proof to epsilon=u^3: its transposed active determinant
+is ab e(1-e)-c^2~ab u^3-b^2u<0. For that rate the supplied proof establishes
+the sharper exact fidelity optimum over copywise/classical-feedback encoders;
+it supplies no all-joint-cold theorem. Conversely the Section 5 bound for
+epsilon=u is not an exact solution of arbitrary joint-POVM fidelity minimization.
+
+7. Reproducible checks and disposition
+
+verification.json records all six exact symbolic remainders as zero: mu,
+vertex V, q'(1), the e=0 quadratic, the equatorial squared radius, and the
+single-copy fidelity curvature numerator. Direct matrices checked fidelities,
+ordinary residuals, the actual ordinary Petz return, both relative entropies,
+the two SLD values, and conditional entropy. Across six faithful states and
+96 independently generated finite POVMs, every tested entropy and fidelity
+bound held; those samples illustrate, rather than replace, the proofs above.
+Two-step non-product classical feedback also satisfied the product bound.
+
+Arbitrary complex joint effects were tested for N=2 and N=3, with both
+rank-one effects and mixed-rank effects. The transpose encoder identity had
+zero reported entrywise discrepancy. Maximum direct-matrix formula error was
+1.213e-13 (relative entropy); other checked formula errors were below 9e-16.
+At b=1/4,lambda=1, the cubic copywise bound at u=10^-12 was
+0.019039341801240456415, versus limit 0.019039341801216676482. The linear PPT
+joint bound was 0.014394128419794891799, versus limit 0.014394128420011879569.
+The encoded-loss coefficient approached 0.5493061443340548456976 in both rates.
+
+Disposition: approve both requested deliverables. The exact curvature
+factorization and direct transpose-channel proof above are independently
+verified replacements if a more explicit presentation is desired. Preserve
+the rate distinction, root-fidelity convention, unhalved-error normalization,
+raw-record Petz channel, and the separation between Nu and NDelta windows.
+
+All authored files are within this private work target and the assigned
+native attempt directory. No worktree was created; no shared checkout was
+modified. Retained files are the requested audit, its reproducible verifier
+and verification result, and the required native result/completion artifacts.

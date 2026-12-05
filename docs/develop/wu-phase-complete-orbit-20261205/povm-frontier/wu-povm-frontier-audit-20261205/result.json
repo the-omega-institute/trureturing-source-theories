@@ -1,0 +1,114 @@
+{
+  "conclusion": {
+    "verdict": "comment",
+    "theory_pin": "e8b6a13f30565ab3808f57664a5ca8c1f51775ab",
+    "target_reviews": [
+      {
+        "target": "x-state-all-povm.txt",
+        "verdict": "comment",
+        "mathematical_core": "approve",
+        "settled": [
+          "The posterior-moment converse and curvature test establish the exact equatorial conditional-entropy minimum against all cold POVMs for both fixtures.",
+          "For the second faithful physical state, sup B_simplified < -1/100000, whereas 198/10^6 < sup B_full < 199/10^6.",
+          "The retained-energy one-effect certificate is strictly positive at the same input; the direct signed deficit is also independently positive."
+        ],
+        "required_correction": {
+          "id": "X1",
+          "location": "x-state-all-povm.txt:117-120",
+          "description": "Do not present the horizontal condition printed in Shi et al. 1110.6681v1 Corollary 1 as a valid sufficient theorem. Its literal u+v>=|ad-bc| criterion has an exact faithful counterexample. Keep the correct geometric attribution and independent curvature proof.",
+          "counterexample": {
+            "diagonal": [
+              "2/5",
+              "1/10",
+              "1/10",
+              "2/5"
+            ],
+            "corners": [
+              "4/25",
+              "1/1000"
+            ],
+            "vertical_conditional_Bloch_radius": "3/5",
+            "best_horizontal_conditional_Bloch_radius": "161/500"
+          }
+        },
+        "advisory_errors_verified": [
+          "The oracle curvature identity adds an erroneous positive term.",
+          "Its accessible-information subtraction uses the cold entropy instead of the warm entropy.",
+          "Its first displayed unrotated diagonal has incorrect normalization of the two small masses; its later rotated rational entries match."
+        ]
+      },
+      {
+        "target": "collapsing-measurement.txt",
+        "verdict": "approve",
+        "settled": [
+          "For arbitrary warm dimension and tau>=m I, all cold POVMs satisfy I(W:M)<=6s/m, including the product endpoint s=0.",
+          "The exact maximum posterior HS variation is the largest generalized eigenvalue of (G,I-b b^T), attained by a projective axis; kappa<=max I<=kappa/m.",
+          "The exact rank-two information formula and uniform O(u^3 log(1/u)) faithful perturbation justify coefficient b^2 log(b/a)/(b-a), with limit 1/2 at a=b=1/2.",
+          "The two-term residual expansion is correct. Its strict positivity rules out exact CPTP recovery of both rho and its specified product reference after any cold measurement for all sufficiently small positive u."
+        ],
+        "required_corrections": []
+      }
+    ],
+    "independent_replay": {
+      "status": "PASS",
+      "exit_code": 0,
+      "arithmetic": "rational outward intervals; factored directed cubic spectral cells; literal signed cold jump",
+      "second_fixture": {
+        "simplified_optimum_approx": "-0.00001225874159228872613059880",
+        "full_one_effect_approx": "0.0001981486465886636462840886",
+        "full_upper_approx": "0.0001983539812091898166516872",
+        "actual_signed_deficit_approx": "0.0007700156099911048160198628"
+      },
+      "collapse_checks": "Exact equatorial and tilted generalized-variation fixtures, plus rational rank-two coefficient checks at a=1/3 and a=1/2."
+    },
+    "limitations": [
+      "The full original Wu v1 (3.54) and the remaining faithful root box are not solved.",
+      "The exact optimizer of the energy-retaining certificate is not identified; rigorous upper and lower bounds suffice.",
+      "General X-state discord and exhaustive novelty of the collapse bound are not established.",
+      "No Lean/kernel or official acceptance is claimed."
+    ],
+    "procedural_deviation": {
+      "write_scope_compliance": false,
+      "description": "The reviewer mistakenly ran ../wu-discord-worker-20261205/replay.py directly once; its main rewrote the adjacent replay-output.json outside the allowed research folder. Prior byte identity was not captured. No source was edited; all subsequent writes stayed within the audit and runner directories.",
+      "affected_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/wu-discord-worker-20261205/replay-output.json"
+    },
+    "cleanup": {
+      "worktree_created": false,
+      "temporary_downloads_remaining": false,
+      "retained": "Requested audit and replay evidence in the persistent research folder and this runner attempt."
+    },
+    "artifacts": {
+      "audit.txt": {
+        "path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-povm-frontier-audit-01a1da1d-20261205/attempt-1/audit.txt",
+        "sha256": "b97bc65baa7e0383d1d0eb8c03e0e325b1ab127ba7f6a1d1ca72cce3a94c4812",
+        "bytes": 21541
+      },
+      "independent-replay.py": {
+        "path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-povm-frontier-audit-01a1da1d-20261205/attempt-1/independent-replay.py",
+        "sha256": "9b403928ee248b21391fe411a2dc73766c32a171975cef2253e82d972624cbc1",
+        "bytes": 12384
+      },
+      "independent-replay-output.json": {
+        "path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-povm-frontier-audit-01a1da1d-20261205/attempt-1/independent-replay-output.json",
+        "sha256": "a8cc8b5e329f9ff6c0007857e49477202b9b8be57edbece65ad192fc75678414",
+        "bytes": 4614
+      },
+      "independent-replay.stdout.txt": {
+        "path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-povm-frontier-audit-01a1da1d-20261205/attempt-1/independent-replay.stdout.txt",
+        "sha256": "a8cc8b5e329f9ff6c0007857e49477202b9b8be57edbece65ad192fc75678414",
+        "bytes": 4614
+      },
+      "input-identities.json": {
+        "path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-povm-frontier-audit-01a1da1d-20261205/attempt-1/input-identities.json",
+        "sha256": "fc9ed130513a4b1b46b725bd8c289192929b847d11340861229c39c3786520e1",
+        "bytes": 2662
+      },
+      "primary-source-check.json": {
+        "path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-povm-frontier-audit-01a1da1d-20261205/attempt-1/primary-source-check.json",
+        "sha256": "4e31f12a73fd6ffb0dc727a835ab48dd095bb1c5e358b492575a781735c7e538",
+        "bytes": 1867
+      }
+    }
+  },
+  "log_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-povm-frontier-audit-01a1da1d-20261205/attempt-1/audit.txt"
+}

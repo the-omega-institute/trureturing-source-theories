@@ -1,0 +1,89 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "status": "complete",
+    "summary": "Both requested deliverables are correct with the stated rate, encoder, and Petz-channel scopes. The epsilon=u family alone gives the requested same-state separation even against arbitrary joint cold POVMs with classical output and any common collective CPTP reverse.",
+    "deliverables": [
+      {
+        "name": "collapsing-exact-faithful-optimum.txt",
+        "verdict": "approve",
+        "result": "Exact all-cold-POVM entropy optimum holds at positive epsilon. No essential repair is required.",
+        "exact_curvature_evidence": {
+          "definitions": "g=b-epsilon; s=epsilon+g*u; H=a*b*u+epsilon*(1-epsilon)*(1-u)",
+          "mu": "4*u*(1-u)*g^2*H/(s^2*(1-s)^2)>0",
+          "vertex": "V=1-4*a*b*epsilon*(1-epsilon)/H<1",
+          "scope": "a,b>0; a+b=1; 0<u,epsilon<1; epsilon!=b. At epsilon=b the state is a product and all measurements tie.",
+          "consequence": "Equatorial entropy optimality holds throughout this nondegenerate faithful family, including the epsilon=u PPT rate. J(u,epsilon)-J(u,0)=O(epsilon*u)."
+        }
+      },
+      {
+        "name": "cold-phase-fidelity-transfer.txt",
+        "verdict": "approve",
+        "single_copy": {
+          "definitions": "c^2=(b-epsilon)^2*u*(1-u); m=b*(1-epsilon)+a*epsilon; x=4*c^2*sin^2((phi-psi)/2)",
+          "root_fidelity_input": "1-m+sqrt(m^2-x)",
+          "minimum_root_fidelity_all_cold_POVMs": "sqrt(1-x)",
+          "optimizer": "Every nonzero optimal effect is rank-one and equatorial when x>0.",
+          "uniform_cyclic_success": "(1+2*c)/ell for ell>=2, attained globally and after the same cold equatorial encoder",
+          "opposite_phase_Helstrom": "1/2+c",
+          "SLD_global": "4*c^2/m",
+          "SLD_optimal_encoded": "4*c^2",
+          "ordinary_unhalved_Petz_residual": "2*sqrt(x)",
+          "Petz_channel_scope": "Compare forgetting C in the original experiment with forgetting the raw outcome record in the equatorial encoded experiment, using each actual reference. This is not the ordinary Petz residual of the cold measurement channel itself."
+        },
+        "product_and_classical_feedback": {
+          "exact_minimum_root_fidelity": "(sqrt(1-x))^N",
+          "unhalved_reverse_error_lower_bound": "[(sqrt(1-x))^N-(1-m+sqrt(m^2-x))^N]^2/4",
+          "cubic_rate_limit": "[exp(-2*b^2*lambda)-exp(-2*b*lambda)]^2/4>0 for epsilon=u^3, opposite phases, N*u->lambda>0"
+        },
+        "true_loss": {
+          "original": "Delta=x*log(b*(1-epsilon)/(a*epsilon))/(b-epsilon)",
+          "encoded": "Delta_T=x*log((1+gT)/(1-gT))/gT; gT=sqrt((2*w-1)^2+4*c^2); continuous ratio 2 at gT=0",
+          "measurement_channel_contraction_loss": "Delta-Delta_T",
+          "cubic_rate": "Delta=12*b*u*log(1/u)+O(u)",
+          "linear_rate": "Delta=4*b*u*log(1/u)+O(u)",
+          "window": "At bounded N*Delta, N*u->0 and the original product hypotheses converge in trace norm. Positive reverse deficiency is established at N*u->lambda>0, where N*Delta diverges."
+        },
+        "arbitrary_joint_cold_POVMs": {
+          "family": "a=3/4, b=1/4, epsilon=u, 0<u<1/4",
+          "PPT_check": "(b-u)^2*u*(1-u)<a*b*u*(1-u)",
+          "same_output_identity": "E_M(X)=E_(M^T)(X^Gamma_N) for any joint cold POVM M on C^N",
+          "root_fidelity_lower_bound": "[m+sqrt((1-m)^2-x)]^N",
+          "unhalved_reverse_error_lower_bound": "[F_Gamma^N-F_input^N]^2/4",
+          "opposite_phase_positive_limit": "[exp(-lambda/6)-exp(-lambda/2)]^2/4>0 for N*u->lambda>0",
+          "limit_at_lambda_1": "0.014394128420011879569288753708412563",
+          "joint_SLD_bound": "I_encoded,N<=N*4*c^2/(1-m)<N*4*c^2/m",
+          "encoder_scope": "Every joint cold POVM with arbitrary finite classical output; extends to countable or standard measurable classical outputs by the same channel identity. Warm systems are retained. Any common collective CPTP reverse is allowed.",
+          "limits_of_claim": "No exact optimum joint fidelity or reverse deficiency is claimed. A coherent cold quantum output is outside this encoder class. The epsilon=u^3 states are not PPT for small u, so this proof does not supply their all-joint-cold extension."
+        }
+      }
+    ],
+    "verification": {
+      "exit_code": 0,
+      "exact_symbolic_zero_identities": 6,
+      "random_single_copy_POVMs": 96,
+      "joint_copy_counts": [
+        2,
+        3
+      ],
+      "maximum_direct_matrix_formula_error": 1.212363542890671e-13,
+      "asymptotic_decimal_precision": 80,
+      "source_sha256_file": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-cold-phase-transfer-audit-01a1da1d-20261205/attempt-1/verification.json",
+      "audit_file": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-cold-phase-transfer-audit-01a1da1d-20261205/attempt-1/audit.txt",
+      "reproducer_file": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-cold-phase-transfer-audit-01a1da1d-20261205/attempt-1/verify.py",
+      "persistent_audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/wu-cold-phase-transfer-audit-20261205/audit.txt"
+    },
+    "execution_constraints": {
+      "shared_checkouts_read_only": true,
+      "git_changes": false,
+      "external_submissions": false,
+      "lean_used": false,
+      "extra_workers": false,
+      "writes_only_to_authorized_work_and_attempt_paths": true,
+      "worktrees_created": 0,
+      "redundant_temporary_outputs_removed": true
+    }
+  },
+  "log_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-cold-phase-transfer-audit-01a1da1d-20261205/attempt-1/audit.txt"
+}

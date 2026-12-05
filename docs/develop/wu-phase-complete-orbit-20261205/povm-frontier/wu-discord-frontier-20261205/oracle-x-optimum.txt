@@ -1,0 +1,227 @@
+Result: equatorial optimality holds for the rational fixtureThere is a rigorous route that resolves the all-POVM optimization for the specified fixture, without assuming that arbitrary X states have projective-optimal discord.In fact, the fixture has a useful stronger property:
+$$\boxed{f''(z)>0\qquad(-1<z<1).}$$
+Consequently,  $f$  is strictly convex on the entire Bloch interval. Its tangent at the equator is a global supporting line, and Jensen's inequality proves that no general all-cold-POVM refinement can improve on the equatorial measurement.The proof can be reduced to positivity of two explicit rational polynomials. It does not require numerical sampling or an unverified endpoint approximation.This also means that the proposed change-of-optimum scenario does not occur for this fixture.1. Exact rational reconstructionI interpret the four supplied roots as the unnormalized diagonal entries obtained by cubing them, followed by normalization by  $T$ .Thus the initial diagonal is
+$$(a_0,b,c,d_0)
+=\frac1{72019}
+\left(
+\frac{27}{8000},8000,\frac{125}{8000},64000
+\right).$$
+Apply the specified real rotation to the  $(00,11)$  block. Write
+$$u=\frac{9999}{10001},\qquad
+v=\frac{200}{10001}.$$
+The resulting entries are
+$$\begin{aligned}
+a&=u^2a_0+v^2d_0,\\
+d&=v^2a_0+u^2d_0,\\
+k&=uv(a_0-d_0),
+\end{aligned}$$
+with  $b,c$  unchanged. The sign of  $k$  depends on the convention for the basis rotation and has no effect on the entropy.The exact values are
+$$\begin{aligned}
+a&=\frac{23179460027}{57626723616152},\\
+b&=\frac{8000}{72019},\\
+c&=\frac{125}{576152},\\
+d&=\frac{6398720199000}{7203340452019},\\
+k&=-\frac{127980450675}{7203340452019}.
+\end{aligned}$$
+These satisfy
+$$a+b+c+d=1,\qquad ad-k^2>0.$$
+In particular, this is a faithful state.Define
+$$A=2(a+c)-1,\quad
+B=2(a+b)-1,\quad
+C=a-b-c+d,\quad K=4k^2.$$
+The exact coefficients are
+$$\begin{aligned}
+A&=-\frac{7194419961981}{7203340452019},\\
+B&=-\frac{22388902284049}{28813361808076},\\
+C&=\frac{223951}{288076},\\
+K&=\frac{65515983019904431822500}
+{51888113667693291241176361}.
+\end{aligned}$$
+Use the abbreviations
+$$P(z)=1+Az,\qquad
+M(z)=B+Cz,$$
+and
+$$R(z)=M(z)^2+K(1-z^2),\qquad q(z)=\sqrt{R(z)}.$$
+Then the supplied entropy function is exactly
+$$f(z)=P(z)h\left(\frac{1-q(z)/P(z)}2\right).$$
+Here and below,  $h$  is binary entropy in bits.2. An exact curvature identityThis is the main analytical simplification.For arbitrary affine  $P$ , and positive  $q<P$ , put
+$$x=\frac qP,\qquad r=\frac{q'}A.$$
+The entropy function can be written
+$$f=\frac{1}{2\ln2}
+\left[
+2P\ln(2P)
+-(P+q)\ln(P+q)
+-(P-q)\ln(P-q)
+\right].$$
+Differentiating twice gives
+$$\boxed{
+(\ln2)f''(z)
+=
+\frac{A^2P}{P^2-q^2}
+\left(2-(r-x)^2\right)
+-\operatorname{artanh}(x)q''.
+}
+\tag{1}$$
+This identity is useful because it separates the algebraic curvature from the logarithmic entropy contribution.Now write
+$$R(z)=\alpha z^2+\beta z+\gamma,$$
+and define
+$$D=\beta^2-4\alpha\gamma.$$
+Since  $q=\sqrt R$ ,
+$$\boxed{q''(z)=-\frac{D}{4q(z)^3}.}
+\tag{2}$$
+In particular, when  $D>0$ , the square-root contribution is strictly concave.For  $0<x<1$ , the elementary logarithmic inequality
+$$\operatorname{artanh}(x)\ge x$$
+is rigorous throughout the interval, including arbitrarily close to either endpoint. It follows that
+$$(\ln2)f''
+\ge
+\frac{A^2P}{P^2-R}
+\left(2-(r-x)^2\right)
++\frac{D}{4PR}.
+\tag{3}$$
+The important point is that the right-hand side is entirely rational in  $z$ . No logarithms or square roots remain.This is a convenient sufficient curvature criterion for other one-corner X-state examples as well.3. Exact polynomial certificate for the fixtureWe now establish that the right-hand side of (3) is strictly positive.First, the polynomial  $R$  has
+$$D=
+\frac{1278766341536307558522517809495000000}
+{368744924038901792450090648255462073407977}>0.$$
+Thus  $q''<0$ .The positivity conditions for the logarithmic bound are also satisfied. In particular,
+$$P(z)=
+\frac{7203340452019-7194419961981z}
+{7203340452019}>0$$
+on  $[-1,1]$ , and
+$$\begin{aligned}
+P(z)^2-R(z)
+={}&\frac{3875}{8300438016223301776}\\
+&\cdot
+\left(
+844894142662885z^2
+-1690911919718966z
++846020767954149
+\right).
+\end{aligned}
+\tag{4}$$
+The quadratic in (4) has derivative at  $z=1$ 
+$$-1123634393196<0$$
+and value there
+$$2990898068>0.$$
+Its derivative is increasing, so it is negative throughout  $[-1,1]$ . The quadratic is therefore positive throughout that interval.Consequently,
+$$0<q(z)<P(z)\qquad(-1\le z\le1).$$
+Also,  $R>0$ : in the open interval this follows from  $K(1-z^2)>0$ , and at the endpoints  $M(-1)$  and  $M(1)$  are both nonzero.Rationalization of the curvature boundLet
+$$N(z)=P(z)R'(z)-2AR(z).$$
+Since
+$$r-x=\frac{N(z)}{2AP(z)\sqrt{R(z)}},$$
+the lower bound (3) becomes the following rational function:
+$$L(z)=
+\frac{A^2P}{P^2-R}
+\left(
+2-\frac{N^2}{4A^2P^2R}
+\right)
++\frac{D}{4PR}.$$
+Direct substitution of the exact rational coefficients gives the factorization
+$$\boxed{
+L(z)=
+\frac{-1568\,Q(z)}
+{2791852711955338224073625\,
+(7194419961981z-7203340452019)\,
+V(z)}
+}
+\tag{5}$$
+where
+$$V(z)=844894142662885z^2
+-1690911919718966z
++846020767954149$$
+and
+$$\begin{aligned}
+Q(z)={}&
+54674782197405889695935419108687885147766808708129z^2\\
+&-109485148876256891628439173070302390233046446435742z\\
+&+54810463976312883247541457721159791403262136856129.
+\end{aligned}$$
+Both polynomial signs can be settled without root approximations.For  $V$ ,
+$$V'(1)=-1123634393196<0,
+\qquad
+V(1)=2990898068>0.$$
+Hence  $V(z)>0$  on  $[-1,1]$ .For  $Q$ ,
+$$\begin{aligned}
+Q'(1)
+&=-135584481445112236568334852926619937512829019484\\
+&<0,
+\end{aligned}$$
+and
+$$Q(1)=97297461881315037703759545286317982499128516>0.$$
+Since  $Q'$  is increasing, it is negative throughout  $[-1,1]$ . Therefore
+$$Q(z)\ge Q(1)>0.$$
+Finally,
+$$7194419961981z-7203340452019
+\le -8920490038<0.$$
+Thus the numerator and denominator in (5) are both negative.We have proved
+$$L(z)>0\qquad(-1\le z\le1).$$
+Combining this with (3) yields the strict curvature result
+$$\boxed{
+f''(z)\ge \frac{L(z)}{\ln2}>0
+\qquad(-1<z<1).
+}
+\tag{6}$$
+This is an exact rational-polynomial certificate, not a floating-point curvature test.4. Global supporting line and all-POVM optimalityLet
+$$f_0=f(0),\qquad \ell=f'(0).$$
+Strict convexity implies
+$$\boxed{
+f(z)\ge f_0+\ell z
+\qquad(-1\le z\le1),
+}
+\tag{7}$$
+with equality only at  $z=0$ .For completeness, the slope is explicitly
+$$\ell=
+\frac1{\ln2}
+\left[
+\frac A2\ln\frac{4}{1-q_0^2}
+-q'(0)\operatorname{artanh}(q_0)
+\right],$$
+where
+$$q_0=\sqrt{B^2+K},
+\qquad
+q'(0)=\frac{BC}{q_0}.$$
+Numerically, only as a diagnostic,
+$$\begin{aligned}
+q_0&\approx0.777843986781591,\\
+f_0&\approx0.5031590132651084,\\
+\ell&\approx-0.5029707073569568.
+\end{aligned}$$
+Now consider an arbitrary cold POVM, including nonprojective POVMs and arbitrary refinements. In the cold marginal eigenbasis, its effects can be represented by positive weights  $\lambda_j$  and Bloch vectors whose longitudinal coordinates are  $z_j$ .Completeness gives
+$$\sum_j\lambda_j=1,\qquad
+\sum_j\lambda_jz_j=0.$$
+The azimuthal symmetrization specified in the question reduces its conditional entropy to
+$$\sum_j\lambda_j f(z_j).$$
+Applying (7),
+$$\begin{aligned}
+\sum_j\lambda_j f(z_j)
+&\ge
+\sum_j\lambda_j(f_0+\ell z_j)\\
+&=f_0+\ell\sum_j\lambda_jz_j\\
+&=f_0.
+\end{aligned}$$
+The equatorial POVM achieves equality.Therefore
+$$\boxed{
+\inf_{\text{all cold POVMs}}
+S(\text{warm}\mid\text{cold outcome})
+=f(0).
+}
+\tag{8}$$
+Moreover, strict convexity shows that equality requires every nonzero-weight effect to have  $z_j=0$ , after the stated azimuthal reduction.This is stronger than establishing optimality among projective measurements.It is important that the proof is fixture-specific: it does not establish universal projective optimality for X states.5. Consequence for the signed two-mode Wu certificateThe distinction between the conditional-entropy optimization and the signed warm-car contribution matters here.Equation (8) gives an exact all-POVM bound on accessible information. In the entropy convention of the question,
+$$\boxed{
+I_{\rm acc}\le h(s)-f(0),
+}$$
+and equality is attained by the equatorial measurement.Thus allowing arbitrary cold POVMs cannot increase the accessible information beyond the equatorial value.For the proposed simplified certificate, this means the replacement of the equatorial conditional entropy by the genuinely optimized all-POVM conditional entropy changes nothing:
+$$\begin{aligned}
+&\delta_c+\frac{71}{156}E_w
+-\frac{255}{1456\ln2}
+\left[h(s)-S(\rho)+
+\inf_{\mathrm{POVM}}S(\text{warm}\mid\text{cold outcome})\right]\\
+={}&
+\delta_c+\frac{71}{156}E_w
+-\frac{255}{1456\ln2}
+\left[h(s)-S(\rho)+f(0)\right].
+\end{aligned}$$
+Consequently, if the stated strict negative margin for the equatorial expression is certified, it persists unchanged under all cold POVMs.There is one important verification limitation: the prompt does not give the exact defining formula and numerical or algebraic inputs for  $E_w$ ,  $\delta_c$ , or the signed-car evaluation. I therefore cannot independently certify the claimed numerical inequality
+$$\delta_c+\frac{71}{156}E_w
+-\frac{255}{1456\ln2}
+[h(s)-S(\rho)+f(0)]<-10^{-5}.$$
+The conditional-entropy part, however, is now rigorously settled, and no additional POVM optimization error can invalidate that margin.6. What the calculation establishesQuestionResultFaithfulness of fixtureExact rationally verifiedSquare-root curvature $q''<0$ Logarithmic entropy contributionControlled by  $\operatorname{artanh}x\ge x$ Global curvature $f''>0$ Equatorial supporting lineStrict global supportAll-cold-POVM optimumExactly  $f(0)$ Change of optimumNoneAll-POVM accessible informationExactly bounded by the equatorial valueSigned warm-car numerical marginRequires the omitted  $E_w,\delta_c$  inputs for independent verificationThe key reusable result is the curvature identity (1) and the rational lower bound (3). They provide a practical test for extending this argument to other one-corner X-state families. In particular, the square-root discriminant  $D>0$  supplies a positive logarithmic-curvature contribution, while the remaining rational term can be checked by polynomial positivity.The physical cold-basis rotation by  $\left(\begin{smallmatrix}60&11\\-11&60\end{smallmatrix}\right)/61$  does not change this optimization: it merely conjugates the POVM optimization by a unitary and preserves the conditional-entropy optimum.Final verdict: the rational cubic fixture does not exhibit a hidden nonprojective improvement. Equatorial optimality holds against the entire all-cold-POVM class, with an exact global supporting-line proof.

@@ -1,0 +1,127 @@
+{
+  "source_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-iv",
+  "source_sha256": "a634efb315ce3b92a34d231a4c0fd6e14b499ed560f7e18f16567061c6761430",
+  "source_lines": 310,
+  "new_source_native_metadata": true,
+  "initial_context_provenance_exact": true,
+  "old_source_bytes_unchanged": true,
+  "new_atoms": [
+    {
+      "atom_id": "191dff1f73fc6af02c1b8e17896b0a235a3ca8f415e584d8fa1bfbd12902b3da",
+      "lead": "## 192. Same-state phase decisions, all-POVM fidelity and SLD Fisher loss",
+      "formalizable": false,
+      "raw_sha256": "191dff1f73fc6af02c1b8e17896b0a235a3ca8f415e584d8fa1bfbd12902b3da"
+    },
+    {
+      "atom_id": "205503bc90c4e07cae4b1e9c5693c460aaed21a5a6e516e62517974fba9af94c",
+      "lead": "**Theorem 194.1 (arbitrary finite joint cold record and collective reverse).** Use the same rotating family, now $a=3/4$, $b=1/4$, $\\epsilon=u$, $0<u<1/4$, and opposite phases when taking the limit. An encoder may measure all $N$ cold systems jointly with any finite classical output, retain every warm system, and later apply any collective CPTP decoder common to the hypotheses to warm systems and record. For every pair of phase labels, put $m_*=b+(a-b)u$ and $x=4(b-u)^2u(1-u)\\sin^2((\\phi-\\psi)/2)$. Then",
+      "formalizable": true,
+      "raw_sha256": "205503bc90c4e07cae4b1e9c5693c460aaed21a5a6e516e62517974fba9af94c"
+    },
+    {
+      "atom_id": "2ac3fcaf3fe5a2396e34b3a8bf1fbef3777e981d9a54a8b020993081a2ead509",
+      "lead": "## 187. Fixed predecessor, conventions and provenance",
+      "formalizable": false,
+      "raw_sha256": "2ac3fcaf3fe5a2396e34b3a8bf1fbef3777e981d9a54a8b020993081a2ead509"
+    },
+    {
+      "atom_id": "3e7b81575a192ffb98fbb3e65cdbed4a6c91bbda66c35b8efb882232820c4e29",
+      "lead": "## 188. Known posterior reduction and a sufficient faithful curvature criterion",
+      "formalizable": false,
+      "raw_sha256": "3e7b81575a192ffb98fbb3e65cdbed4a6c91bbda66c35b8efb882232820c4e29"
+    },
+    {
+      "atom_id": "3efebc5c3a191d04e93aacdd19cb4e23da67a4f92edbf691851e4fb1f2bcbc7a",
+      "lead": "**Lemma 188.1 (strict curvature criterion).** Suppose the quadratic coefficient of $q$ is $-\\mu<0$, and its vertex value $V$ on the full real line satisfies $V\\le1$. Then $F\\circ q$ is strictly convex on $[0,1]$, the exact conditional entropy minimum is $F(q(s))$, and every optimal rank-one POVM has equatorial support.",
+      "formalizable": true,
+      "raw_sha256": "3efebc5c3a191d04e93aacdd19cb4e23da67a4f92edbf691851e4fb1f2bcbc7a"
+    },
+    {
+      "atom_id": "4697abc45f153c0b9bd52465634eda6029f05bbe0b38395a1aa3d36ca6b620df",
+      "lead": "# Wu signed cold spectral transfer, continuation IV: measured information and phase experiments",
+      "formalizable": false,
+      "raw_sha256": "4697abc45f153c0b9bd52465634eda6029f05bbe0b38395a1aa3d36ca6b620df"
+    },
+    {
+      "atom_id": "598afe218796325819dd9e71991918603dc65b969e2be2fbba175e673841dff1",
+      "lead": "**Theorem 192.1 (decisions retained, fidelity and Fisher information lost).** One phase-independent equatorial cold projective measurement, keeping its record and warm qubit, retains optimal uniform-prior success $(1+2c_*)/\\ell$ for every $\\ell\\ge2$ equally spaced phases, and uniform-circle cosine loss $1-c_*$. In particular it retains opposite-phase equal-prior Helstrom success $1/2+c_*$. However",
+      "formalizable": true,
+      "raw_sha256": "598afe218796325819dd9e71991918603dc65b969e2be2fbba175e673841dff1"
+    },
+    {
+      "atom_id": "64aef20e7ff652407a4cbe91b7d064004955ade76a2acb0fc595da988b0bbcc0",
+      "lead": "## 195. Sources, qualifications and remaining Wu sign",
+      "formalizable": false,
+      "raw_sha256": "64aef20e7ff652407a4cbe91b7d064004955ade76a2acb0fc595da988b0bbcc0"
+    },
+    {
+      "atom_id": "70cb940b4666a86ffa441fc2e55c99d6b3014ebabc5d6eb6914bb68f601d5ea4",
+      "lead": "**Proposition 193.2 (true ordinary Petz residual and entropy scales).** For the same physical phase states, use $\\rho_\\psi$ as reference and the retained channel $\\operatorname{Tr}_C$. The actual ordinary Petz return of $\\rho_\\phi$ is $\\rho_\\psi$, and its unhalved residual is $2\\sqrt x$. For the uncorrected equatorial encoded state on warm system and classical record, use the encoded reference and the channel that forgets that record; its Petz return is the encoded reference and its residual is again $2\\sqrt x$. With the record kept, the pair's relative entropy is the encoded divergence below. On the rotating family, for small $u$ put $r_+=b(1-\\epsilon)$, $r_-=a\\epsilon$ and $g_T=\\sqrt{(2w-1)^2+4c_*^2}$. The actual loss under cold partial trace and its equatorial encoded counterpart are",
+      "formalizable": true,
+      "raw_sha256": "70cb940b4666a86ffa441fc2e55c99d6b3014ebabc5d6eb6914bb68f601d5ea4"
+    },
+    {
+      "atom_id": "af32dff9ef5b3b287f1fb930a83b3d6aa3f0c12322a9331314299759a01f4859",
+      "lead": "**Theorem 193.1 (copywise adaptive reverse deficiency).** On $N$ independent copies of the phase family, allow finite local cold POVMs chosen from preceding cold classical records. Retain all warm systems untouched until a later arbitrary collective CPTP decoder common to the hypotheses; partial erasure of records is allowed. For each pair of labels,",
+      "formalizable": true,
+      "raw_sha256": "af32dff9ef5b3b287f1fb930a83b3d6aa3f0c12322a9331314299759a01f4859"
+    },
+    {
+      "atom_id": "b0192b3f9da66f31c166df85ed6f5a224d00c083d76f343c0ae66c660ac2f75c",
+      "lead": "**Proposition 189.1 (strict separation of optimized certificates).** At $O_2=\\left(\\begin{smallmatrix}60&11\\\\-11&60\\end{smallmatrix}\\right)/61$, with the original signed energies and natural-log entropies,",
+      "formalizable": true,
+      "raw_sha256": "b0192b3f9da66f31c166df85ed6f5a224d00c083d76f343c0ae66c660ac2f75c"
+    },
+    {
+      "atom_id": "b45ecfa07c34ad41e4e24e6345bdce57af5ecbeebb930ba97f4d4ccc578ab1f1",
+      "lead": "## 189. Two signed certificates at one exact state and the whole complex orbit",
+      "formalizable": false,
+      "raw_sha256": "b45ecfa07c34ad41e4e24e6345bdce57af5ecbeebb930ba97f4d4ccc578ab1f1"
+    },
+    {
+      "atom_id": "b6abeeba6b22d5c15d89c0c91713586842ff51611c7b010fd1138eccc42786dc",
+      "lead": "**Theorem 190.1 (three-dimensional maximum and $6s/m$ bound).** Let $\\rho$ be any density on a finite warm space and a cold qubit, with actual $\\tau\\ge mI$, $m>0$. Write the cold Bloch vector as $b$, its least eigenvalue as $s\\in(0,1/2]$, and",
+      "formalizable": true,
+      "raw_sha256": "b6abeeba6b22d5c15d89c0c91713586842ff51611c7b010fd1138eccc42786dc"
+    },
+    {
+      "atom_id": "bd00ef639c1973100e773d66bc602a265ec0e2452d3a0fcc82cc0650741f9532",
+      "lead": "**Theorem 191.1 (faithful exact entropy optimum).** For fixed $a,b>0$, $a+b=1$, and $0<u,\\epsilon<1$ with $\\epsilon\\ne b$, equatorial projective measurements minimize conditional warm entropy over every finite cold POVM. In particular this includes all sufficiently small positive $\\epsilon/u$. At $\\epsilon=b$ the state is a product and every measurement gives zero information. With $Q=(2w-1)^2+4g^2u(1-u)$,",
+      "formalizable": true,
+      "raw_sha256": "bd00ef639c1973100e773d66bc602a265ec0e2452d3a0fcc82cc0650741f9532"
+    },
+    {
+      "atom_id": "d3b2f0b668717f62dac0a8fd51edfedb6fd50c997b179600974d59ce87cacfaf",
+      "lead": "## 191. Exact faithful collapsing optimum and stable logarithmic residual",
+      "formalizable": false,
+      "raw_sha256": "d3b2f0b668717f62dac0a8fd51edfedb6fd50c997b179600974d59ce87cacfaf"
+    },
+    {
+      "atom_id": "f1ea131cfcd506822b0d4e4f8246bd45bafbe3e73af38a3c53b9eae07af7af9a",
+      "lead": "**Theorem 189.2 (complete specified complex cold orbit).** For every $O\\in U(2)$, at fixed $t_w=2,t_c=16$ and the roots and $R$ above,",
+      "formalizable": true,
+      "raw_sha256": "f1ea131cfcd506822b0d4e4f8246bd45bafbe3e73af38a3c53b9eae07af7af9a"
+    }
+  ],
+  "formalizable_atom_count": 9,
+  "all_new_cas_and_occurrence_ranges_exact": true,
+  "native_exact_atom_readbacks": 9,
+  "native_exact_context_readbacks": 9,
+  "coarse_fallbacks": 0,
+  "new_review_seats": 0,
+  "lean_jobs_started": 0,
+  "mathematical_repairs": {
+    "X1": "resolved; original bytes retained",
+    "phase_Petz_channel": "raw record and actual reference explicitly fixed"
+  },
+  "general_signed_Wu": "outstanding",
+  "ingest_result": "INGEST residual_open_added=16 skipped_existing=0 coarse_fallbacks=0 open_genres=0 cas_objects_written=26 ledger_changed=true",
+  "native_build": "PASS; zero warnings/errors",
+  "reader_link_tests": "PASS; 2 tests",
+  "relative_archive_links_resolve": true,
+  "append_anchor": true,
+  "old_source_lines": 4871,
+  "all_existing_source_atom_metadata_bytes_unchanged": true,
+  "all_changed_paths_are_new": true
+}

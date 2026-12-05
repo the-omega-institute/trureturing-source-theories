@@ -1,0 +1,5 @@
+PASS: quadratic coefficient in (-89/100, -88/100)
+PASS: vertex value in (64/100, 65/100)
+Both physical cold rotations preserve the all-POVM entropy optimum.
+PASS: full optimized certificate in (198/10^6, 199/10^6)
+PASS: simplified optimized certificate below -1/100000

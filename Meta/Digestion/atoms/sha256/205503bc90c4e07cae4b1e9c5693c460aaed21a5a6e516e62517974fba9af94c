@@ -1,0 +1,21 @@
+**Theorem 194.1 (arbitrary finite joint cold record and collective reverse).** Use the same rotating family, now $a=3/4$, $b=1/4$, $\epsilon=u$, $0<u<1/4$, and opposite phases when taking the limit. An encoder may measure all $N$ cold systems jointly with any finite classical output, retain every warm system, and later apply any collective CPTP decoder common to the hypotheses to warm systems and record. For every pair of phase labels, put $m_*=b+(a-b)u$ and $x=4(b-u)^2u(1-u)\sin^2((\phi-\psi)/2)$. Then
+
+$$
+\mathsf F_\Gamma=m_*+\sqrt{(1-m_*)^2-x}>\mathsf F_{\rm in}^{(1)}
+\quad(x>0),\qquad
+\max(e_\phi,e_\psi)\ge\frac14\left[\mathsf F_\Gamma^N-(\mathsf F_{\rm in}^{(1)})^N\right]^2.
+$$
+
+If $Nu\to\lambda\in(0,\infty)$ for opposite phases, the bound tends to
+
+$$
+\frac14\left[e^{-2b^2\lambda/(1-b)}-e^{-2b\lambda}\right]^2
+=\frac14\left[e^{-\lambda/6}-e^{-\lambda/2}\right]^2>0.
+$$
+
+Proof. Partial transpose $\Gamma$ on the physical cold occupation basis moves the corner to the complementary two levels. Their diagonal product is $ab u(1-u)$, strictly larger than $(b-u)^2u(1-u)$, so the partial transpose is faithful positive. Its active trace is $1-m_*$, whereas $m_*<1/2$. The two-dimensional fidelity identity gives $\mathsf F_\Gamma$; the strictly decreasing function $q-\sqrt{q^2-x}$ shows its strict gap from the untransposed fidelity.
+
+For a joint cold POVM $(M_i)$, any later finite warm-and-record measurement has pulled-back effects $\sum_i L_{y|i}\otimes M_i$. They are separable across $W^N:C^N$; partial transpose leaves them positive and summing to identity. Applied to $(\rho_\phi^\Gamma)^{\otimes N},(\rho_\psi^\Gamma)^{\otimes N}$ they give precisely the same distributions. Their classical affinity is therefore at least $\mathsf F_\Gamma^N$. The minimum-affinity characterization of root fidelity over final measurements proves $\mathsf F_{\rm enc}\ge\mathsf F_\Gamma^N$. The continuity and decoder argument of Theorem 193.1 proves the error bound, for every subsequent collective CPTP decoder, not just a measurement decoder. The same proof covers an encoder whenever every pulled-back final effect is PPT in this cut; it makes no claim for unrestricted joint quantum encoders.
+
+Here $c_*^2\sim b^2u$, giving exponents $2b^2/(1-b)=1/6$ and $2b=1/2$. The one-copy Helstrom attainment, ordinary residual and affine-log loss of §§192–193 still apply, with $\mathcal D=4bu\log(1/u)+O(u)$. The exact factorization in Theorem 191.1 also gives the equatorial entropy optimum on these same $\epsilon=u$ states. The collective PPT conclusion does not need that entropy optimum. $\square$
+
