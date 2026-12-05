@@ -482,3 +482,184 @@ The [evidence manifest and runnable instructions](../../wu-parity-rotation-20261
 The substantive new proof candidates for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are Theorems 197.1 and 198.1, Corollary 198.2, Propositions 199.1 and 200.1, and Theorem 201.1, with exact atom IDs supplied by native scoped ingestion. On an interior positive-curvature branch, the still-needed sign inequality is $4D_2D_0\ge D_1^2$; the exact minimizer does not prove it universally. These are mathematical prose and exact finite replay results, not Lean/kernel or official Wu acceptance. The general faithful signed deficit, full arbitrary-sign/multimode (3.54), and Conjecture 3.14 remain open; optimizing this fixed last-mode orbit does not establish their sign.
 
 ## 追加锚（本行以下为增补区）
+
+## 203. Fixed assigned parity spectra: family and physical normalization
+
+This append follows [Theory #459](https://github.com/the-omega-institute/trureturing-source-theories/pull/459), merge `71efe6e0f890ce9f25fba96d818242053af9c08c`, §§196–202. It leaves those bytes and claims intact. It adds simultaneous optimization of both complex parity-block eigenframes and the entire cold unitary, with the two block spectra separately fixed. The one-site Pauli sphere optimization for arbitrary seeds is already [Theory III §§81–82](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md); it is not a new result here. The [original author text](../../wu-parity-rotation-20261205/author/fixed-parity-spectra.txt) and [independent audit](../../wu-parity-rotation-20261205/fixed-spectra-audit/audit.txt) retain their provenance.
+
+Use exactly §196 with two CAR modes: warm-first occupation order $00,01,10,11$, $J_w=e\otimes I=E_{02}+E_{13}$, $J_c=Z\otimes e=E_{01}-E_{23}$, $T=Z\otimes Z$, $r=1/p$, $b=1-r$, real $p>1$, finite $\beta_w,\beta_c\ge0$, $t_j=e^{\beta_j/p}$, $\gamma_j=pp'/[2(1+t_j^p)]$, $d_j=\operatorname{diag}(1,t_j^p)/(1+t_j^p)$ and $\alpha=A_p(\max(\beta_w,\beta_c))$, including $A_p(0)=1/2$. With actual empty occupations $z_j$ and ordinary traces, the physical deficit is
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j\left[1+(t_j^p-1)z_j-t_j^{p-1}\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)-t_j\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)\right],\\
+\Delta(\rho)&=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert d_w\otimes d_c).
+\end{aligned}
+$$
+
+Fix separately assigned spectra $\lambda_e^+\ge\lambda_e^-\ge0$ on $(00,11)$ and $\lambda_o^+\ge\lambda_o^-\ge0$ on $(01,10)$, whose four values sum to one. The family consists of every seed $[\rho,T]=0$ with these block spectra, followed by every physical $(I\otimes O)\rho(I\otimes O)^\ast$, $O\in U(2)$. There is no independent choice of marginal data. All these densities are physical inputs to the original homogeneous inequality: recover its positive input by the inverse Gibbs sandwich in §196. At mass $m>0$ its deficit is $m\Delta$.
+
+For $a>0$ set $s_a^e=(\lambda_e^+)^a+(\lambda_e^-)^a$, $d_a^e=(\lambda_e^+)^a-(\lambda_e^-)^a$, and analogously for $o$. In a seed eigenframe write
+
+$$
+E_a^\pm=(s_a^e\pm d_a^e x)/2,\qquad O_a^\pm=(s_a^o\pm d_a^o y)/2,\qquad -1\le x,y\le1.
+$$
+
+These are the power diagonals in the ordered even and odd blocks. Their corner moduli are $d_a^e\sqrt{1-x^2}/2$ and $d_a^o\sqrt{1-y^2}/2$; all positive powers share the phase of their block's corner. Every such coordinate and phase is realized by a complex block eigenframe. If a block is scalar its coordinate is redundant.
+
+## 204. Exact elimination of physical phases and block geometry
+
+**Theorem 204.1 (fixed-spectrum physical reduction).** For the family in §203 and fixed $v=|O_{01}|^2\in[0,1]$, the minimum over physical azimuths at prescribed $x,y$ is attained and equals
+
+$$
+f_v(x,y)=C(v)+A(v)x+B(v)y+K(v)xy-L(v)\sqrt{1-x^2}\sqrt{1-y^2},
+$$
+
+where $C,A,B,K$ are polynomials of degree at most two in $v$, and
+
+$$
+L(v)=\frac{\gamma_c(t_c^{p-1}+t_c)}2
+\left(d_r^ed_b^o+d_b^ed_r^o\right)v(1-v)\ge0.
+$$
+
+Explicitly let $D_{\epsilon,\eta}(v)$ be the actual deficit of the diagonal seed with $(x,y)=(\epsilon,\eta)$ after a cold rotation of magnitude $v$, for $\epsilon,\eta\in\{-1,1\}$. Then $(C,A,B,K)=\frac14\sum_{\epsilon,\eta}D_{\epsilon,\eta}(v)(1,\epsilon,\eta,\epsilon\eta)$. Consequently the entire family minimum is $\min_{(v,x,y)\in[0,1]\times[-1,1]^2}f_v(x,y)$, with physical attainment.
+
+Proof. Literal expansion of the two signed jumps gives, before the cold rotation,
+
+$$
+\begin{aligned}
+\operatorname{Tr}(\rho^aJ_w\rho^{1-a}J_w^\ast)&=E_a^+O_{1-a}^-+O_a^+E_{1-a}^-,\\
+\operatorname{Tr}(\rho^aJ_c\rho^{1-a}J_c^\ast)&=E_a^+O_{1-a}^++O_a^-E_{1-a}^-.
+\end{aligned}
+$$
+
+The distinct target rows have opposite parity, as do the distinct source columns; their cross entries vanish. These traces are bilinear in $x,y$. The seed occupations are $w=E_1^++O_1^+$ and $s=E_1^++O_1^-$; the rotated actual cold occupation is $q=s+(1-2s)v$. Warm energy is unchanged by $I\otimes O$. The entropy is exactly
+
+$$
+D_{\rm rel}=-S(\rho)+\log(1+t_w^p)+\log(1+t_c^p)-\beta_w(1-w)-\beta_c(1-q).
+$$
+
+Its intrinsic term $S(\rho)$ is fixed by the four assigned eigenvalues. Thus all occupation fields are affine in $x,y$ at fixed $v$, and no marginal entropy replaces the joint entropy.
+
+Put $B_a=\operatorname{Tr}(\rho^aJ_c\rho^{1-a}J_c^\ast)$, $\kappa=\operatorname{Tr}(\rho^rJ_c\rho^bJ_c)$ and $k_a=(\rho^a)_{03}$, $\ell_a=(\rho^a)_{12}$. Including the relative minus sign of $J_c$, §199 or direct entry expansion yields
+
+$$
+\kappa=-\overline{k_r}\ell_b-\overline{k_b}\ell_r,\qquad
+|\kappa|=\frac{d_r^ed_b^o+d_b^ed_r^o}{4}\sqrt{1-x^2}\sqrt{1-y^2}.
+$$
+
+The pullback is $hT+aJ_c+b_cJ_c^\ast$, with $|h|^2=v(1-v)$, $|a|=1-v$, $|b_c|=v$. Its mixed $T,J_c$ traces vanish by parity; its $T,T$ trace is one. The remaining directed trace is $v(1-v)+(1-v)^2B_r+v^2B_b+2\operatorname{Re}(a\overline{b_c}\kappa)$. Exchanging $r,b$ exchanges the two $B$ terms and keeps the cross term. Their negative energy coefficients sum to $-\gamma_c(t_c^{p-1}+t_c)$. A physical cold azimuth attains $\operatorname{Re}(a\overline{b_c}\kappa)=v(1-v)|\kappa|$, as explicitly realized in §197. This proves precisely the displayed $-L$ term. The rest is bilinear, determined by the four diagonal endpoints, and quadratic in $v$. Compactness and the realizing phases prove attainment, not a relaxation. $\square$
+
+## 205. Scalar minimum and equivalent univariate polynomial inequalities
+
+**Theorem 205.1 (exact scalar elimination and reversible sign test).** In Theorem 204.1, for each $v$ the exact minimum over both block frames and all cold azimuths is
+
+$$
+m(v)=\min_{-1\le y\le1}\left[C+By-\sqrt{(A+Ky)^2+L^2(1-y^2)}\right].
+$$
+
+For any real requested margin $d$, the entire physical family has $\Delta\ge d$ if and only if, for every $v\in[0,1]$, both $C-d+B\ge0$ and $C-d-B\ge0$, both $U+V+W\ge0$ and $U-V+W\ge0$, and the following implication hold:
+
+$$
+\begin{gathered}
+U=B^2-K^2+L^2,\quad V=2[(C-d)B-AK],\quad W=(C-d)^2-A^2-L^2,\\
+\bigl(U>0\ \text{and}\ -2U<V<2U\bigr)\ \Longrightarrow\ 4UW-V^2\ge0.
+\end{gathered}
+$$
+
+The two unsquared sign polynomials have degree at most two in $v$; $U,V,W$, endpoint tests and vertex selectors have degree at most four; the discriminator has degree at most eight. These are univariate polynomial interval tests, with the branch implication retained.
+
+Proof. At fixed $y$, scalar Cauchy–Schwarz on the upper unit semicircle gives
+
+$$
+\min_{-1\le x\le1}\bigl[(A+Ky)x-L\sqrt{1-y^2}\sqrt{1-x^2}\bigr]
+=-R,\qquad R=\sqrt{(A+Ky)^2+L^2(1-y^2)}.
+$$
+
+For $R>0$ the minimizing vector is $(x,\sqrt{1-x^2})=(-(A+Ky),L\sqrt{1-y^2})/R$, which belongs to that semicircle. If $R=0$ every $x$ works. For the scalar minimum one can test $y=\pm1$ and any isolated interior stationary point satisfying $2B\sqrt{Q(y)}=Q'(y)$, where $Q(y)=(A+Ky)^2+L^2(1-y^2)$. When $L>0$, $Q>0$ in the interior, and
+
+$$
+\frac{d^2}{dy^2}[-\sqrt Q]=\frac{(Q')^2-2Q''Q}{4Q^{3/2}}
+$$
+
+has constant-sign numerator. Hence there is at most one isolated stationary point; an affine or constant degeneracy is covered by endpoints. Squaring the stationary equation requires retaining its original sign condition. If $L=0$, the function is affine minus an absolute value, so an endpoint minimizes it.
+
+The inequality $C-d+By\ge\sqrt{Q(y)}$ for every $y$ is equivalent to $C-d\ge|B|$ together with $(C-d+By)^2-Q(y)\ge0$ throughout $[-1,1]$. The first condition is necessary and makes squaring reversible. The second polynomial is exactly $Uy^2+Vy+W$. A concave or affine quadratic, or a convex one whose vertex lies outside the interval, is minimized at an endpoint. Only if $U>0$ and $|V|<2U$ must its vertex also be tested; its value is $(4UW-V^2)/(4U)$. At equality $|V|=2U$ the endpoint test suffices. This proves necessity and sufficiency, including zero coefficients.
+
+No division by a spectral gap occurs. Scalar or zero blocks have $d_a=0$, redundant coordinates and $L=0$; individual zero eigenvalues use $r,b>0$ and $0\log0=0$. Repetition between blocks causes no difficulty and does not change their assigned spectra. The all-$v$ requirement cannot be replaced by finitely many samples. For unspecified real spectra or exponents the polynomial coefficients need not be algebraic; this equivalence alone is not an automatic exact sign algorithm for arbitrary real constants. $\square$
+
+## 206. Uniform endpoint gap and a strictly positive attained cubic minimum
+
+**Lemma 206.1 (endpoint gap dominates physical interference).** Suppose at each $v$ the three endpoints other than $(-1,1)$ exceed $D_{-1,1}(v)$ by at least $\delta>0$, and $\delta>4L(v)$. Then $f_v$ is minimized uniquely in $(x,y)$ at $(-1,1)$.
+
+Proof. Set $a=(1+x)/2$, $b_0=(1-y)/2$. Bilinear interpolation puts total nonpreferred weight $a+b_0-ab_0\ge(a+b_0)/2$. Also
+
+$$
+\sqrt{1-x^2}\sqrt{1-y^2}\le\frac{(1-x^2)+(1-y^2)}2\le2(a+b_0).
+$$
+
+Thus $f_v-D_{-1,1}(v)\ge(\delta/2-2L(v))(a+b_0)$, positive unless $a=b_0=0$. $\square$
+
+**Theorem 206.2 (exact full fixed-spectrum minimum).** Fix $p=3$, $(t_w,t_c)=(2,16)$, the even block eigenvalues $2^3/\mathcal T,(3/40)^3/\mathcal T$ and odd block eigenvalues $1/\mathcal T,(1/8)^3/\mathcal T$, where the cube sum is $\mathcal T=72019/8000$. Over every complex eigenframe of both assigned blocks and every cold $U(2)$, the minimum of the original physical deficit is attained at $(x,y,v)=(-1,1,0)$, by
+
+$$
+\rho_\ast=\operatorname{diag}(27,64000,125,512000)/576152.
+$$
+
+It equals exactly
+
+$$
+\begin{gathered}
+\Delta_\ast=\frac{95755}{9441978976}-\frac{255}{1456\log2}D_\ast,\\
+D_\ast=\sum_i\lambda_i\log\lambda_i+w\log9+(1-w)\log(9/8)
++s\log4097+(1-s)\log(4097/4096),\\
+\lambda=(27,64000,125,512000)/576152,\quad w=64027/576152,\quad s=152/576152,
+\end{gathered}
+$$
+
+and has the rigorous enclosure
+
+$$
+0.0000086534507414991444121095752513975
+\le\Delta_\ast\le
+0.0000086534507414991444121095752513976.
+$$
+
+In particular $865/10^8<\Delta_\ast<866/10^8$. The minimizing density is unique within the declared family; diagonal cold phases and eigenvector phase choices give the same density.
+
+Proof. Exact rational power matrices give $D_{\epsilon,\eta}(v)=D_{\epsilon,\eta}(0)+a_{\epsilon,\eta}v+b_{\epsilon,\eta}v^2$, with
+
+$$
+\begin{array}{c|rr}
+(\epsilon,\eta)&a_{\epsilon,\eta}&b_{\epsilon,\eta}\\\hline
+(-1,1)&21312/295061843&2416464/17356579\\
+(-1,-1)&135973926/3835803959&864144/17356579\\
+(1,1)&-517925574/3835803959&864144/17356579\\
+(1,-1)&-82181088/295061843&2416464/17356579
+\end{array}
+$$
+
+The preferred endpoint is strictly increasing in $v$. The other endpoint gaps, after subtracting its polynomial, have exact full-interval lower bounds respectively
+
+$$
+\frac{98651080405}{490982906752},\qquad
+\frac{643061530749}{490982906752},\qquad
+\frac{172337344937}{245491453376},
+$$
+
+all greater than $11/100$. These gaps are rational: the common intrinsic entropy cancels and $\alpha\beta_j$ is rational at these temperatures. The exact maximum of $L(v)$ is $194040/17356579<3/250$. Thus $\delta=11/100>4\max L$ in Lemma 206.1 forces $x=-1,y=1$, and the preferred endpoint's positive slope and curvature force $v=0$. Direct rational energy evaluation at that density gives $95755/9441978976$; the actual Gibbs relative entropy is the displayed $D_\ast$.
+
+The [byte-preserved author replay](../../wu-parity-rotation-20261205/author/fixed-parity-spectra-replay.py) determines each endpoint polynomial from physical $v=0,9/25,1$ after its quadratic form has been proved. It bounds the preferred endpoint above by $7/50$ and each other endpoint below by $1/4$, also yielding the sufficient gap $11/100$. The [independent exact checker](../../wu-parity-rotation-20261205/fixed-spectra-audit/exact-check.py) separately certifies the rational gap minima just displayed and encloses $\Delta_\ast$ using outward rational logarithms. Its positive atanh-series remainder is bounded by $2z^{2n+1}/[(2n+1)(1-z^2)]$ after $n$ terms, with exact range reduction and tolerance $10^{-75}$. The enclosure, unlike decimal minimization, is proof evidence; the uniform continuum argument is the endpoint-gap estimate above. $\square$
+
+## 207. Provenance, exact evidence and the remaining sign problem
+
+The normalization and original all-sign problem are Wu, [arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3), with the all-real density-coordinate derivation in the linked real-power volume and §196. The last-mode pullback, attainable phase and two-corner identity are inherited from §§197–199. The new scoped deductions are Theorems 204.1 and 205.1, Lemma 206.1 and Theorem 206.2: simultaneous fixed-block-frame reduction, its exact scalar/polynomial tests, and the attained positive minimum on the specified fixed-spectrum family. These are `repo-derived` ordinary mathematics; no exhaustive literature-priority claim is made. The arbitrary-seed Pauli sphere reduction of III §§81–82 remains prior work.
+
+The source author is the supplied `wu-parity-rotation-20261205` task. The existing independent native review `wu-fixed-parity-spectra-audit-01a1da1d-20261205` ended `COMPLETE`, verdict `approve`, carrier exit zero. Its [terminal envelope](../../wu-parity-rotation-20261205/fixed-spectra-audit/terminal/result.json), unedited audit, standalone checker and original successful output are archived separately from the author. The publishing editor consumed that terminal evidence, checked the physical derivation and reran both exact checkers. This delivery started no additional seat or Lean job; the independent review concerns the supplied fixed-spectrum argument, not a claim of blind consensus on every editorial sentence. The native writing/intake skills are `theory-volume-template` and `codex-theory-ingest`.
+
+The independent checker imports none of the author's helpers. Its 96 exact complex physical cases include ranks one through four, scalar/repeated blocks, a zero block and the fully repeated state; they corroborate signed cells versus mixed traces, bilinear interpolation, the two-corner coefficient and physically realized phase equality. They do not replace the continuum proof. The unchanged author replay reuses the already archived #458 exact supplier through the existing relative forwarding module; no second helper or absolute local import is needed. [The evidence manifest](../../wu-parity-rotation-20261205/fixed-spectra-evidence.json) binds original inputs, consumed terminal artifacts, fresh outputs and runnable commands. The prior main repository was consulted only at `9421942dbd5dc6c552c260985ac3447ff267ed5b`: `WuParityCoherence`, `TwistedTwoModeOUComparison` and `WuConjugateExponentEnergy` provide signed-jump and normalization context, not formal coverage of these new statements. Main's overall $-Z$ convention for the cold jump cancels in paired traces and does not remove the relative sign between its two transitions.
+
+The criterion of Theorem 205.1 applies to each separately fixed assigned spectrum, real $p>1$ and finite nonnegative temperatures after recomputing its physical coefficients. Only Theorem 206.2's declared spectrum and temperatures receive the numerical sign certificate above. Strict positivity and continuity on the compact rotation family imply some neighborhood of that spectrum and those parameters also has positive minimum; no explicit radius or verified uniform numerical margin on a neighborhood is asserted. The displayed numerical margins concern the stated orbit and endpoint-gap calculation only.
+
+Substantive proof targets for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are Theorems 204.1, 205.1, 206.2 and Lemma 206.1, with their exact native atoms and source revision supplied in the registration. The first missing step within this physical class is uniform control of the interval tests as the actual assigned block eigenvalues vary. Generic $U(4)$ eigenframes, independent warm rotations and other signed systems can leave the declared family. This append proves no full $U(4)$ isospectral minimum, universal two-mode sign, all-mode/all-sign Wu (3.54), or Conjecture 3.14. The full sign remains open; these ordinary proofs and exact replays claim no Lean/kernel or official Wu acceptance.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,356 @@
+Verdict: APPROVE, with the physical family and fixed-spectrum scope below.
+Date: 2026-12-05.
+
+The reduction in ../wu-parity-rotation-20261205/fixed-parity-spectra.txt
+is exact for the assigned two parity-block spectra, arbitrary complex
+eigenframes within those blocks, and every physical cold U(2). Its
+specified cubic fixture has the strictly positive, attained global
+minimum claimed there. I found no remaining mathematical gap in these
+statements. This does not determine the minimum of the full U(4)
+isospectral orbit, or prove the original signed Wu question in general.
+
+1. Inputs and source boundary
+
+Reviewed fixed-parity-spectra.txt, fixed-parity-spectra-replay.py, and
+the preceding proof.txt and replay.py in wu-parity-rotation-20261205.
+Also read arbitrary-last-mode.txt for the transfer boundary and the
+shared rational interval/matrix helper used by the author's replay.
+
+Physical normalization was checked by read-only git show at Theory
+79d29999d346bd10620123527cfc1f872f3936d2:
+  docs/develop/theory/ContextualSpacetimeQuantum/
+    WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md,
+      Definitions 2.1-2.2 and Lemma 3.2;
+    WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md,
+      (81.2), Theorems 81.2 and 82.1;
+    WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md,
+      initial normalization and Theorem 189.2.
+Main was read at 9421942dbd5dc6c552c260985ac3447ff267ed5b:
+  D5/S3/Quantum/Semigroups/WuParityCoherence.lean;
+  D5/S3/Quantum/Semigroups/TwistedTwoModeOUComparison.lean;
+  D5/S3/Quantum/Semigroups/WuConjugateExponentEnergy.lean.
+No Lean was run; these reads do not claim formal acceptance of the new
+orbit result. Main writes the second jump with -Z instead of Z. This
+is a global sign of that entire jump, which cancels in every paired
+energy and in the two-J trace below. It is not removal of the relative
+minus sign between the two cold transitions.
+
+The local saved Wu v1 equations were also read: (3.54) is the original
+signed finite-spin energy/entropy inequality and (3.55) is its coefficient.
+Their original all-mode, all-sign quantifiers are broader than this audit.
+
+2. Direct derivation with the original jumps and entropy
+
+Use occupation order 00,01,10,11, e=|0><1|, Z=diag(1,-1),
+J_w=e tensor I=E_02+E_13 and J_c=Z tensor e=E_01-E_23.
+For p>1 set r=1/p, b=1-r, t_j=exp(beta_j/p),
+gamma_j=pp'/[2(1+t_j^p)], and alpha=A_p(max beta_j).
+At trace-one density rho the source identity gives exactly
+
+ E_j = gamma_j [1+(t_j^p-1)z_j
+          -t_j^(p-1) Tr(rho^b J_j rho^r J_j*)
+          -t_j Tr(rho^r J_j rho^b J_j*)],
+ Delta = E_w+E_c-alpha D(rho || d_w tensor d_c).
+
+Here z_j is the actual empty occupation, d_j=diag(1,t_j^p)/(1+t_j^p),
+and every trace is the ordinary matrix trace. This is a density
+normalization of the original homogeneous deficit, whose value at
+mass T is T Delta. Every density in this family is physical: recover
+the original positive input by its Gibbs inverse sandwich.
+
+Let the seed commute with T_par=Z tensor Z. Its blocks are (00,11)
+and (01,10), with separately assigned eigenvalues lambda_e^+ >=
+lambda_e^- >=0 and lambda_o^+ >= lambda_o^- >=0. Their sum is one.
+For a>0 define s_a^e=lambda_e^+^a+lambda_e^-^a and
+d_a^e=lambda_e^+^a-lambda_e^-^a, and similarly for the odd block.
+The four power-diagonal entries, in parity order, are
+
+ E_a^+ = (s_a^e+d_a^e x)/2, E_a^- = (s_a^e-d_a^e x)/2,
+ O_a^+ = (s_a^o+d_a^o y)/2, O_a^- = (s_a^o-d_a^o y)/2,
+
+with x,y in [-1,1]. The off-diagonal magnitudes are respectively
+d_a^e sqrt(1-x^2)/2 and d_a^o sqrt(1-y^2)/2. Positive powers have
+the same off-diagonal phase within each block. Every such pair of
+coordinates and phases is realized by actual block eigenframes.
+
+Literal jump expansion, before any cold rotation, gives
+
+ Tr(rho^a J_w rho^b J_w*) = E_a^+ O_b^- + O_a^+ E_b^-,
+ Tr(rho^a J_c rho^b J_c*) = E_a^+ O_b^+ + O_a^- E_b^-.
+
+Cross entries between distinct target rows and source columns vanish
+because they have opposite parity. Thus these traces are bilinear in
+x,y, with no independent-marginal relaxation. The seed occupations
+are w=E_1^++O_1^+ and s=E_1^++O_1^-. A cold O of magnitude
+v=|O_01|^2 has actual cold occupation q=s+(1-2s)v. The warm energy
+and warm marginal are unchanged because J_w commutes with I tensor O.
+
+The exact entropy is
+
+ D = -S(rho)+log(1+t_w^p)+log(1+t_c^p)
+               -beta_w(1-w)-beta_c(1-q).
+
+The intrinsic entropy is fixed by the four actual eigenvalues; only
+the physical Gibbs fields vary. All displayed occupation fields are
+affine in x,y at fixed v. No marginal entropy replaces S(rho).
+
+3. Physical azimuth and its coefficient
+
+Write B_a=Tr(rho^a J_c rho^(1-a) J_c*) and
+kappa=Tr(rho^r J_c rho^b J_c). If k_a=(rho^a)_03 and
+l_a=(rho^a)_12, direct expansion, including the cold sign, yields
+
+ kappa = -conjugate(k_r) l_b-conjugate(k_b) l_r,
+ |kappa| = [d_r^e d_b^o+d_b^e d_r^o]
+                   sqrt(1-x^2)sqrt(1-y^2)/4.
+
+Pull back the jump through O as h T_par+a J_c+b_c J_c*. The
+moduli are |h|^2=v(1-v), |a|=1-v, |b_c|=v. Since T_par
+commutes with both powers, its mixed trace is exactly Tr rho=1;
+the mixed T_par/J terms vanish by parity. The remaining trace is
+
+ v(1-v)+(1-v)^2 B_r+v^2 B_b
+                         +2 Re(a conjugate(b_c) kappa).
+
+The exchanged-power trace has the same cross contribution. Both
+cross contributions have negative coefficients in the actual energy.
+A physical cold azimuth attains Re(a conjugate(b_c) kappa)
+=v(1-v)|kappa|. Hence the azimuth-minimized deficit is exactly
+
+ f_v(x,y)=C+A x+B y+K_bil x y-L sqrt(1-x^2)sqrt(1-y^2),
+ L=gamma_c(t_c^(p-1)+t_c)
+                  [d_r^e d_b^o+d_b^e d_r^o] v(1-v)/2 >=0.
+
+This confirms the factor 1/2 and the lowering sign in the questioned
+cross term. If kappa=0 the azimuth is immaterial. Otherwise an actual
+SU(2) realizes the maximizing relative phase, so this is an attained
+minimum, not merely a lower bound.
+
+The non-phase part is bilinear and equals the unique interpolation
+of its four endpoint deficits D_epsilon,eta(v). In particular
+C,A,B,K_bil are one-quarter of their sums weighted respectively by
+1, epsilon, eta, epsilon*eta. Each has degree at most two in v.
+The notation K_bil here distinguishes this coefficient from kappa;
+it is the coefficient called K in fixed-parity-spectra.txt.
+
+4. Exact minimization and sign equivalence
+
+At fixed y the only x-dependent part is
+(A+K_bil y)x-L sqrt(1-y^2)sqrt(1-x^2). Its exact minimum is
+
+ -sqrt((A+K_bil y)^2+L^2(1-y^2)).
+
+The minimizing upper semicircle vector is proportional to
+(-(A+K_bil y), L sqrt(1-y^2)); its second coordinate is nonnegative.
+If both entries vanish every x works. Thus the full fixed-v minimum
+is exactly the minimum over y in [-1,1] of
+
+ g_v(y)=C+B y-sqrt((A+K_bil y)^2+L^2(1-y^2)).
+
+For any real margin d, g_v(y)>=d for every y is equivalent to BOTH
+
+ C-d >= |B|,
+ (C-d+B y)^2-(A+K_bil y)^2-L^2(1-y^2) >=0 for all y in [-1,1].
+
+The first condition is necessary because an unsquared right-hand
+square root is nonnegative, and makes squaring reversible. Omitting
+it would be wrong; e.g. C=-1,A=B=K_bil=L=d=0 passes the squared
+test and has negative deficit.
+
+Writing the second polynomial as U y^2+V y+W gives
+
+ U=B^2-K_bil^2+L^2,
+ V=2[(C-d)B-A K_bil],
+ W=(C-d)^2-A^2-L^2.
+
+Its necessary and sufficient interval test is: both endpoints are
+nonnegative; and, WHEN U>0 and |V|<2U, also 4UW>=V^2.
+At equality |V|=2U the vertex is an endpoint already checked.
+If U<=0 an endpoint minimizes it. The branch condition must remain
+an implication, not an unconditional discriminator requirement.
+These checks are exactly those in the questioned text.
+
+C-d+B and C-d-B have degree <=2 in v. U,V,W and endpoint tests
+have degree <=4; 4UW-V^2 has degree <=8. Testing the whole orbit
+still means imposing these implications for EVERY v in [0,1].
+The reduction is finite in the polynomial expressions involved,
+not permission to replace the interval by finitely many samples.
+At arbitrary real spectral/exponent inputs its coefficients may be
+transcendental; the equivalence itself does not supply an automatic
+exact root/sign decision algorithm for unspecified real constants.
+
+For L>0 the radicand is positive in (-1,1). Its negative square
+root has second derivative of constant sign because Q'^2-2Q''Q
+is constant for quadratic Q. Endpoints and any isolated stationary
+point suffice; an identically affine/flat degeneracy is harmless
+and also covered by endpoints. For L=0 the function is affine minus
+an absolute value, hence concave and minimized at an endpoint.
+
+5. Rank and repeated spectra
+
+There is no division by a spectral gap in the derivation above.
+If either assigned block is scalar, all its d_a vanish and L=0;
+its coordinate is redundant and the deficit is independent of it.
+This includes a zero scalar block. Zero individual eigenvalues are
+also valid since r,b>0 and 0 log 0=0. Repetition across the two
+blocks does not invalidate these formulas or change the assigned
+block family. This proves the all-rank/repeated-case assertion;
+using a divided difference at 0/0 is unnecessary.
+
+6. Independent exact verification of the uniform fixture
+
+I executed the author's fixed-parity-spectra-replay.py with python3 -B;
+it exited 0, reporting
+  minimum in [0.0000086534507414991444121,
+              0.0000086534507414991444122]
+and PASS for the uniform three-endpoint gap certificate.
+
+I separately wrote and ran ./exact-check.py, importing neither the
+author's replay nor its helpers. The successful output is retained
+in ./exact-check.log. It uses Fraction-valued complex matrices and
+the directed spectral cell gamma(t u-v)^2(t u+v), cross-checks this
+against a separately expanded physical mixed-trace energy, and uses
+its own adaptive rational atanh-series logarithm enclosure. The
+positive tail is bounded by 2 z^(2n+1)/[(2n+1)(1-z^2)] after n terms,
+with rational range reduction and tail tolerance 10^-75. Decimal
+labels are outward-rounded and are not proof inputs.
+
+It passes 96 exact physical cases: eight spectra, three choices of
+complex parity frames, four complex cold rotations. These include
+ranks 1,2,3,4, a repeated even block, a repeated odd block, a zero
+scalar block and the completely repeated state. It verifies the
+signed two-corner formula, its exact magnitude, the bilinear
+interpolation, and equality at a realizing physical azimuth. These
+finite checks corroborate the identities; the continuum proof is
+the derivation above, not the samples.
+
+For the declared roots (3/40,1,1/8,2), T=72019/8000, p=3,
+(t_w,t_c)=(2,16), and alpha=255/(1456 log 2), the independent
+endpoint quadratics have the following exact slopes/curvatures.
+Only their common spectral entropy constant requires logarithms:
+
+ endpoint     coefficient of v       coefficient of v^2
+ (-1, 1)      21312/295061843         2416464/17356579
+ (-1,-1)      135973926/3835803959     864144/17356579
+ ( 1, 1)     -517925574/3835803959     864144/17356579
+ ( 1,-1)     -82181088/295061843      2416464/17356579
+
+The preferred endpoint is strictly increasing. At v=1 it is in
+[0.13930555332132218957953556943922,
+ 0.13930555332132218957953556943923], strictly below 7/50.
+The other endpoints have respective full-interval minima greater
+than 0.2549949421, 1.4490487682 and 0.8413151042, all above 1/4.
+Their gaps above the preferred endpoint are also certified directly
+as rational polynomials (entropy cancels), with lower bounds
+
+ 98651080405/490982906752,
+ 643061530749/490982906752,
+ 172337344937/245491453376,
+
+each greater than 11/100. The exact maximum of L is
+
+ L_max=194040/17356579
+      in [0.011179622435965059704449822744447,
+          0.011179622435965059704449822744448] < 3/250.
+
+To justify the endpoint-gap argument on the ENTIRE continuum, put
+a=(1+x)/2, b=(1-y)/2. The nonpreferred interpolation weight is
+a+b-ab >= (a+b)/2. Meanwhile
+sqrt(1-x^2)sqrt(1-y^2) <= [(1-x^2)+(1-y^2)]/2 <=2(a+b).
+Thus, uniformly in v,
+
+ f_v(x,y)-D_-1,1(v) >= [delta/2-2L(v)](a+b).
+
+Taking delta=11/100 gives a strictly positive coefficient since
+delta>4L_max. Equality requires a=b=0. The preferred endpoint's
+positive slope and curvature then force v=0. The physical minimizing
+density, in the original occupation basis, is
+
+ rho_* = diag(27,64000,125,512000)/576152.
+
+It has (x,y,v)=(-1,1,0); cold diagonal phases and eigenvector phases
+leave it unchanged. All four eigenvalues are strictly positive.
+The minimum is exactly Delta(rho_*), not just an enclosure or an
+unattained floor. Its exact total energy is 95755/9441978976. An
+explicit exact expression for the minimum is
+
+ 95755/9441978976 - [255/(1456 log 2)] * D_*,
+ D_* = sum_i lambda_i log lambda_i
+       +w log 9+(1-w)log(9/8)
+       +s log 4097+(1-s)log(4097/4096),
+ lambda=(27,64000,125,512000)/576152,
+ w=64027/576152, s=152/576152.
+
+The independent rational-log enclosure is
+
+ 0.0000086534507414991444121095752513975
+       <= min Delta <=
+ 0.0000086534507414991444121095752513976.
+
+In particular 865/10^8 < min Delta < 866/10^8, as claimed.
+
+7. Transfer and the first remaining gap
+
+For every separately fixed assigned pair of two-by-two block
+spectra, every real p>1 and finite nonnegative temperatures, the
+C/A/B/K_bil/L derivation and unsquared/squared interval equivalence
+transfer unchanged, with recomputed physical coefficients and the
+original entropy constant. They give an exact variational reduction
+and an exact sign/lower-margin criterion for that family. The cubic
+numbers, endpoint ordering and domination bounds proved here belong
+to this single specified spectrum and temperatures. Other spectra
+are not certified simply by reusing them. Strict positivity and
+continuity imply some neighborhood also works, but no explicit
+uniform neighborhood size or complete spectral region is proved here.
+
+The first missing step to extend this sign proof within the same
+physical class is to control the interval tests uniformly as the
+actual assigned block eigenvalues vary (and, if desired, p/caps).
+This audit supplies no such universal spectral estimate or negative
+counterexample. Even a proof for every such spectrum would only
+cover cold rotations of parity seeds. Generic U(4) eigenframes and
+independent warm rotations can leave this family and have additional
+physical couplings; general signed-spin systems require their own
+derivation. The algebraic C/A/B/K test transfers wherever its exact
+physical representation has been proved, not by substituting freely
+chosen marginals or changing the jump realization.
+
+For a fixed arbitrary seed without parity, the separate exact
+three-dimensional last-mode sphere minimization is already supplied
+by pinned Theory III 81.2/82.1 and discussed in arbitrary-last-mode.txt.
+That is a valid wider reduction, but its sign still depends on the
+physical input. Neither reduction establishes Wu's full all-mode,
+all-sign statement or the full two-mode U(4) spectral minimum.
+
+8. Integrity and completion
+
+SHA256 of audited local inputs:
+ fixed-parity-spectra.txt:
+   832cd4dce0303c2631c3a1e572ac1a0ea7329ec4dcc6aa29e2355c74a7417ac0
+ fixed-parity-spectra-replay.py:
+   8d09b7f232b9c044a104cb263bb18cbaa06f1b81ea12cb6238fd7ee1bde7a9cf
+ proof.txt:
+   4224571bfc92615709e12452a7317282e53f843d88e6494d03a28e2ca6e72723
+ shared wu-discord-worker-20261205/replay.py:
+   f4fd4468736e79cc0a96b5cbeb56c3a408da5de902932623a1b19565a88b1386
+ independent exact-check.py:
+   4f6e24f7cfe658591a89befaef9f9201410797517cb32077e1beb1ba993169c2
+
+SHA256 of exact pinned source blobs, in the Theory/Main order in §1:
+ Theory repeated-middle volume:
+   a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43
+ Theory continuation III:
+   b5545ec6bf9f114a938ef4618297ac93cf031ab5f1ba8f3a9464e99aa20cef40
+ Theory continuation IV:
+   a634efb315ce3b92a34d231a4c0fd6e14b499ed560f7e18f16567061c6761430
+ Main WuParityCoherence:
+   05b79a352c500b3c72b69385b065b42c771fa4095fc686b66a949dc1ef059792
+ Main TwistedTwoModeOUComparison:
+   c4666606e3304a2a1009214ef36ee7ae5efddeae417b92a5e75f954ab7a9422b
+
+All writes are confined to this isolated research directory and the
+specified runner attempt directory. No shared checkout was changed,
+no worktree created, no network publication or extra seat used.
+No Lean or long-lived background job was started. The standalone
+script and its exact log are retained here as reproducible audit
+evidence; no disposable build/cache/download artifacts remain.

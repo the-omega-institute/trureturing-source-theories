@@ -1,0 +1,36 @@
+**Theorem 205.1 (exact scalar elimination and reversible sign test).** In Theorem 204.1, for each $v$ the exact minimum over both block frames and all cold azimuths is
+
+$$
+m(v)=\min_{-1\le y\le1}\left[C+By-\sqrt{(A+Ky)^2+L^2(1-y^2)}\right].
+$$
+
+For any real requested margin $d$, the entire physical family has $\Delta\ge d$ if and only if, for every $v\in[0,1]$, both $C-d+B\ge0$ and $C-d-B\ge0$, both $U+V+W\ge0$ and $U-V+W\ge0$, and the following implication hold:
+
+$$
+\begin{gathered}
+U=B^2-K^2+L^2,\quad V=2[(C-d)B-AK],\quad W=(C-d)^2-A^2-L^2,\\
+\bigl(U>0\ \text{and}\ -2U<V<2U\bigr)\ \Longrightarrow\ 4UW-V^2\ge0.
+\end{gathered}
+$$
+
+The two unsquared sign polynomials have degree at most two in $v$; $U,V,W$, endpoint tests and vertex selectors have degree at most four; the discriminator has degree at most eight. These are univariate polynomial interval tests, with the branch implication retained.
+
+Proof. At fixed $y$, scalar Cauchy–Schwarz on the upper unit semicircle gives
+
+$$
+\min_{-1\le x\le1}\bigl[(A+Ky)x-L\sqrt{1-y^2}\sqrt{1-x^2}\bigr]
+=-R,\qquad R=\sqrt{(A+Ky)^2+L^2(1-y^2)}.
+$$
+
+For $R>0$ the minimizing vector is $(x,\sqrt{1-x^2})=(-(A+Ky),L\sqrt{1-y^2})/R$, which belongs to that semicircle. If $R=0$ every $x$ works. For the scalar minimum one can test $y=\pm1$ and any isolated interior stationary point satisfying $2B\sqrt{Q(y)}=Q'(y)$, where $Q(y)=(A+Ky)^2+L^2(1-y^2)$. When $L>0$, $Q>0$ in the interior, and
+
+$$
+\frac{d^2}{dy^2}[-\sqrt Q]=\frac{(Q')^2-2Q''Q}{4Q^{3/2}}
+$$
+
+has constant-sign numerator. Hence there is at most one isolated stationary point; an affine or constant degeneracy is covered by endpoints. Squaring the stationary equation requires retaining its original sign condition. If $L=0$, the function is affine minus an absolute value, so an endpoint minimizes it.
+
+The inequality $C-d+By\ge\sqrt{Q(y)}$ for every $y$ is equivalent to $C-d\ge|B|$ together with $(C-d+By)^2-Q(y)\ge0$ throughout $[-1,1]$. The first condition is necessary and makes squaring reversible. The second polynomial is exactly $Uy^2+Vy+W$. A concave or affine quadratic, or a convex one whose vertex lies outside the interval, is minimized at an endpoint. Only if $U>0$ and $|V|<2U$ must its vertex also be tested; its value is $(4UW-V^2)/(4U)$. At equality $|V|=2U$ the endpoint test suffices. This proves necessity and sufficiency, including zero coefficients.
+
+No division by a spectral gap occurs. Scalar or zero blocks have $d_a=0$, redundant coordinates and $L=0$; individual zero eigenvalues use $r,b>0$ and $0\log0=0$. Repetition between blocks causes no difficulty and does not change their assigned spectra. The all-$v$ requirement cannot be replaced by finitely many samples. For unspecified real spectra or exponents the polynomial coefficients need not be algebraic; this equivalence alone is not an automatic exact sign algorithm for arbitrary real constants. $\square$
+

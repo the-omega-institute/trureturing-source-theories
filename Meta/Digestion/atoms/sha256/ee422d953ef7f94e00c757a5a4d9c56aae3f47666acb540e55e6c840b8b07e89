@@ -1,0 +1,41 @@
+**Theorem 204.1 (fixed-spectrum physical reduction).** For the family in §203 and fixed $v=|O_{01}|^2\in[0,1]$, the minimum over physical azimuths at prescribed $x,y$ is attained and equals
+
+$$
+f_v(x,y)=C(v)+A(v)x+B(v)y+K(v)xy-L(v)\sqrt{1-x^2}\sqrt{1-y^2},
+$$
+
+where $C,A,B,K$ are polynomials of degree at most two in $v$, and
+
+$$
+L(v)=\frac{\gamma_c(t_c^{p-1}+t_c)}2
+\left(d_r^ed_b^o+d_b^ed_r^o\right)v(1-v)\ge0.
+$$
+
+Explicitly let $D_{\epsilon,\eta}(v)$ be the actual deficit of the diagonal seed with $(x,y)=(\epsilon,\eta)$ after a cold rotation of magnitude $v$, for $\epsilon,\eta\in\{-1,1\}$. Then $(C,A,B,K)=\frac14\sum_{\epsilon,\eta}D_{\epsilon,\eta}(v)(1,\epsilon,\eta,\epsilon\eta)$. Consequently the entire family minimum is $\min_{(v,x,y)\in[0,1]\times[-1,1]^2}f_v(x,y)$, with physical attainment.
+
+Proof. Literal expansion of the two signed jumps gives, before the cold rotation,
+
+$$
+\begin{aligned}
+\operatorname{Tr}(\rho^aJ_w\rho^{1-a}J_w^\ast)&=E_a^+O_{1-a}^-+O_a^+E_{1-a}^-,\\
+\operatorname{Tr}(\rho^aJ_c\rho^{1-a}J_c^\ast)&=E_a^+O_{1-a}^++O_a^-E_{1-a}^-.
+\end{aligned}
+$$
+
+The distinct target rows have opposite parity, as do the distinct source columns; their cross entries vanish. These traces are bilinear in $x,y$. The seed occupations are $w=E_1^++O_1^+$ and $s=E_1^++O_1^-$; the rotated actual cold occupation is $q=s+(1-2s)v$. Warm energy is unchanged by $I\otimes O$. The entropy is exactly
+
+$$
+D_{\rm rel}=-S(\rho)+\log(1+t_w^p)+\log(1+t_c^p)-\beta_w(1-w)-\beta_c(1-q).
+$$
+
+Its intrinsic term $S(\rho)$ is fixed by the four assigned eigenvalues. Thus all occupation fields are affine in $x,y$ at fixed $v$, and no marginal entropy replaces the joint entropy.
+
+Put $B_a=\operatorname{Tr}(\rho^aJ_c\rho^{1-a}J_c^\ast)$, $\kappa=\operatorname{Tr}(\rho^rJ_c\rho^bJ_c)$ and $k_a=(\rho^a)_{03}$, $\ell_a=(\rho^a)_{12}$. Including the relative minus sign of $J_c$, §199 or direct entry expansion yields
+
+$$
+\kappa=-\overline{k_r}\ell_b-\overline{k_b}\ell_r,\qquad
+|\kappa|=\frac{d_r^ed_b^o+d_b^ed_r^o}{4}\sqrt{1-x^2}\sqrt{1-y^2}.
+$$
+
+The pullback is $hT+aJ_c+b_cJ_c^\ast$, with $|h|^2=v(1-v)$, $|a|=1-v$, $|b_c|=v$. Its mixed $T,J_c$ traces vanish by parity; its $T,T$ trace is one. The remaining directed trace is $v(1-v)+(1-v)^2B_r+v^2B_b+2\operatorname{Re}(a\overline{b_c}\kappa)$. Exchanging $r,b$ exchanges the two $B$ terms and keeps the cross term. Their negative energy coefficients sum to $-\gamma_c(t_c^{p-1}+t_c)$. A physical cold azimuth attains $\operatorname{Re}(a\overline{b_c}\kappa)=v(1-v)|\kappa|$, as explicitly realized in §197. This proves precisely the displayed $-L$ term. The rest is bilinear, determined by the four diagonal endpoints, and quadratic in $v$. Compactness and the realizing phases prove attainment, not a relaxation. $\square$
+

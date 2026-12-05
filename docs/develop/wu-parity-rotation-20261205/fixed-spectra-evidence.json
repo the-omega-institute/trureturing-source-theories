@@ -1,0 +1,132 @@
+{
+  "dependency_merge": "71efe6e0f890ce9f25fba96d818242053af9c08c",
+  "base_sha": "15b27f5ad2a1c1ac5e8d9f37969a905c4126ef20",
+  "main_read_only_pin": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+  "source_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+  "source_sha256": "f12adfafaf5ab3486d6dba2a3e416590ec02705bc9d07d5085881576a6450771",
+  "old_prefix_sha256": "8e85b084f1d6cc4f934ebbfa605db3e21bca01b69bd3dfd9c7c202566ce78a47",
+  "append_sha256": "155f7a503fbcb472636bc14f4e3bd440090aaa15cbf322c1700ed3106c28020f",
+  "original_inputs_byte_preserved": [
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/author/fixed-parity-spectra.txt",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-20261205/fixed-parity-spectra.txt",
+      "sha256": "832cd4dce0303c2631c3a1e572ac1a0ea7329ec4dcc6aa29e2355c74a7417ac0"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/author/fixed-parity-spectra-replay.py",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-20261205/fixed-parity-spectra-replay.py",
+      "sha256": "8d09b7f232b9c044a104cb263bb18cbaa06f1b81ea12cb6238fd7ee1bde7a9cf"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit/audit.txt",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-fixed-parity-spectra-audit-20261205/audit.txt",
+      "sha256": "c66a129aa74548b79ca776c41b4d14d1c7bfb784ba72b27914bf7b7ac9bb3da7"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit/exact-check.py",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-fixed-parity-spectra-audit-20261205/exact-check.py",
+      "sha256": "4f6e24f7cfe658591a89befaef9f9201410797517cb32077e1beb1ba993169c2"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit/exact-check.log",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-fixed-parity-spectra-audit-20261205/exact-check.log",
+      "sha256": "1784697a064874be977155a01d52ea9f7382a30e001b9266dacca8fc592a3c4f"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit/terminal/status.json",
+      "input": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-fixed-parity-spectra-audit-01a1da1d-20261205/attempt-1/status.json",
+      "sha256": "d4d2a3725973eea1903038ec7062889493710207cc774959db6ed6dc2459d3e8"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit/terminal/result.json",
+      "input": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-fixed-parity-spectra-audit-01a1da1d-20261205/attempt-1/result.json",
+      "sha256": "1295441666646486cc9b8d34a5edb430aa2e2cac5c4c3d1847bd7716029b8578"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit/terminal/completion.sentinel",
+      "input": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-fixed-parity-spectra-audit-01a1da1d-20261205/attempt-1/completion.sentinel",
+      "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit/terminal/carrier.exit",
+      "input": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-fixed-parity-spectra-audit-01a1da1d-20261205/attempt-1/carrier.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit/terminal/last-message.txt",
+      "input": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-fixed-parity-spectra-audit-01a1da1d-20261205/attempt-1/last-message.txt",
+      "sha256": "1d1aee0d5b5a5988882abd75d8fdb5e7c87bcbda135463f270948190b9f5588d"
+    }
+  ],
+  "source_pins": [
+    {
+      "repository": "main",
+      "commit": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "path": "D5/S3/Quantum/Semigroups/WuParityCoherence.lean",
+      "sha256": "05b79a352c500b3c72b69385b065b42c771fa4095fc686b66a949dc1ef059792"
+    },
+    {
+      "repository": "main",
+      "commit": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "path": "D5/S3/Quantum/Semigroups/TwistedTwoModeOUComparison.lean",
+      "sha256": "c4666606e3304a2a1009214ef36ee7ae5efddeae417b92a5e75f954ab7a9422b"
+    },
+    {
+      "repository": "main",
+      "commit": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "path": "D5/S3/Quantum/Semigroups/WuConjugateExponentEnergy.lean",
+      "sha256": "c71804052b16e365c63e79a843851d44067dd1ab9cbe1a38561df3de595e9b7e"
+    },
+    {
+      "repository": "Theory",
+      "commit": "71efe6e0f890ce9f25fba96d818242053af9c08c",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+      "sha256": "8e85b084f1d6cc4f934ebbfa605db3e21bca01b69bd3dfd9c7c202566ce78a47"
+    },
+    {
+      "repository": "Theory",
+      "commit": "71efe6e0f890ce9f25fba96d818242053af9c08c",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+      "sha256": "b5545ec6bf9f114a938ef4618297ac93cf031ab5f1ba8f3a9464e99aa20cef40"
+    },
+    {
+      "repository": "Theory",
+      "commit": "71efe6e0f890ce9f25fba96d818242053af9c08c",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43"
+    }
+  ],
+  "consumed_terminal": {
+    "status": "COMPLETE",
+    "verdict": "approve",
+    "carrier_exit": 0
+  },
+  "fresh_exact_replays": [
+    {
+      "script": "docs/develop/wu-parity-rotation-20261205/author/fixed-parity-spectra-replay.py",
+      "exit": 0,
+      "output": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-author-fresh.txt",
+      "sha256": "727ecf69b6b5e3ab52e1e414f58f0d67d4817f5f1e0f65ae7e777b55e74d4a1a"
+    },
+    {
+      "script": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit/exact-check.py",
+      "exit": 0,
+      "output": "docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit-fresh.txt",
+      "sha256": "1784697a064874be977155a01d52ea9f7382a30e001b9266dacca8fc592a3c4f"
+    }
+  ],
+  "author_import": {
+    "relative_forwarder": "docs/develop/wu-parity-rotation-20261205/wu-phase-complete-orbit-20261205/wu-discord-worker-20261205/replay.py",
+    "existing_supplier": "docs/develop/wu-phase-complete-orbit-20261205/povm-frontier/wu-discord-worker-20261205/replay.py",
+    "supplier_sha256": "f4fd4468736e79cc0a96b5cbeb56c3a408da5de902932623a1b19565a88b1386",
+    "no_new_helper": true
+  },
+  "runnable_from_repository_root": [
+    "python3 -B docs/develop/wu-parity-rotation-20261205/author/fixed-parity-spectra-replay.py",
+    "python3 -B docs/develop/wu-parity-rotation-20261205/fixed-spectra-audit/exact-check.py"
+  ],
+  "scope": "Assigned fixed parity-block spectra and all cold U(2); general reduction for every real p>1 and finite nonnegative beta; one cubic spectrum sign only",
+  "full_sign": "open",
+  "lean_jobs": 0,
+  "new_seats": 0
+}

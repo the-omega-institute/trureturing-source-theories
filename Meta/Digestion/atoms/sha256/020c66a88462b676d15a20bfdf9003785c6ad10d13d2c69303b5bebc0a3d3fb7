@@ -1,0 +1,51 @@
+**Theorem 206.2 (exact full fixed-spectrum minimum).** Fix $p=3$, $(t_w,t_c)=(2,16)$, the even block eigenvalues $2^3/\mathcal T,(3/40)^3/\mathcal T$ and odd block eigenvalues $1/\mathcal T,(1/8)^3/\mathcal T$, where the cube sum is $\mathcal T=72019/8000$. Over every complex eigenframe of both assigned blocks and every cold $U(2)$, the minimum of the original physical deficit is attained at $(x,y,v)=(-1,1,0)$, by
+
+$$
+\rho_\ast=\operatorname{diag}(27,64000,125,512000)/576152.
+$$
+
+It equals exactly
+
+$$
+\begin{gathered}
+\Delta_\ast=\frac{95755}{9441978976}-\frac{255}{1456\log2}D_\ast,\\
+D_\ast=\sum_i\lambda_i\log\lambda_i+w\log9+(1-w)\log(9/8)
++s\log4097+(1-s)\log(4097/4096),\\
+\lambda=(27,64000,125,512000)/576152,\quad w=64027/576152,\quad s=152/576152,
+\end{gathered}
+$$
+
+and has the rigorous enclosure
+
+$$
+0.0000086534507414991444121095752513975
+\le\Delta_\ast\le
+0.0000086534507414991444121095752513976.
+$$
+
+In particular $865/10^8<\Delta_\ast<866/10^8$. The minimizing density is unique within the declared family; diagonal cold phases and eigenvector phase choices give the same density.
+
+Proof. Exact rational power matrices give $D_{\epsilon,\eta}(v)=D_{\epsilon,\eta}(0)+a_{\epsilon,\eta}v+b_{\epsilon,\eta}v^2$, with
+
+$$
+\begin{array}{c|rr}
+(\epsilon,\eta)&a_{\epsilon,\eta}&b_{\epsilon,\eta}\\\hline
+(-1,1)&21312/295061843&2416464/17356579\\
+(-1,-1)&135973926/3835803959&864144/17356579\\
+(1,1)&-517925574/3835803959&864144/17356579\\
+(1,-1)&-82181088/295061843&2416464/17356579
+\end{array}
+$$
+
+The preferred endpoint is strictly increasing in $v$. The other endpoint gaps, after subtracting its polynomial, have exact full-interval lower bounds respectively
+
+$$
+\frac{98651080405}{490982906752},\qquad
+\frac{643061530749}{490982906752},\qquad
+\frac{172337344937}{245491453376},
+$$
+
+all greater than $11/100$. These gaps are rational: the common intrinsic entropy cancels and $\alpha\beta_j$ is rational at these temperatures. The exact maximum of $L(v)$ is $194040/17356579<3/250$. Thus $\delta=11/100>4\max L$ in Lemma 206.1 forces $x=-1,y=1$, and the preferred endpoint's positive slope and curvature force $v=0$. Direct rational energy evaluation at that density gives $95755/9441978976$; the actual Gibbs relative entropy is the displayed $D_\ast$.
+
+The [byte-preserved author replay](../../wu-parity-rotation-20261205/author/fixed-parity-spectra-replay.py) determines each endpoint polynomial from physical $v=0,9/25,1$ after its quadratic form has been proved. It bounds the preferred endpoint above by $7/50$ and each other endpoint below by $1/4$, also yielding the sufficient gap $11/100$. The [independent exact checker](../../wu-parity-rotation-20261205/fixed-spectra-audit/exact-check.py) separately certifies the rational gap minima just displayed and encloses $\Delta_\ast$ using outward rational logarithms. Its positive atanh-series remainder is bounded by $2z^{2n+1}/[(2n+1)(1-z^2)]$ after $n$ terms, with exact range reduction and tolerance $10^{-75}$. The enclosure, unlike decimal minimization, is proof evidence; the uniform continuum argument is the endpoint-gap estimate above. $\square$
+

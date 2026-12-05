@@ -1,0 +1,127 @@
+Exact unsquared and polynomial tests at fixed parity block spectra
+
+Use the actual two-CAR deficit and exact phase elimination in
+proof.txt. Keep any fixed pair of eigenvalues lambda_e^+,lambda_e^-
+for the (00,11) block and lambda_o^+,lambda_o^- in (01,10), with
+the four nonnegative values summing to one and each pair descending.
+Vary all their complex eigenvectors and the entire physical cold
+unitary. This includes any repeated or zero physical eigenvalues.
+
+1. Exact reduction of the two eigenframe angles
+
+The real variables x and y in [-1,1] are the normalized diagonal
+differences of the respective pre-rotation parity blocks. The
+eigenvalues of each parity block are fixed, so its diagonal in any
+positive power is affine in the same variable. Let d_a^e and d_a^o
+be the difference of the two block eigenvalues to the power a.
+The corresponding corner magnitudes of those powers are
+d_a^e sqrt(1-x^2)/2 and d_a^o sqrt(1-y^2)/2. At zero block
+gap the block is independent of its variable.
+
+Fix the cold rotation magnitude v=|O_01|^2. At this v the signed
+deficit after minimizing the physical azimuth is exactly
+
+  C(v)+A(v)x+B(v)y+K(v)xy
+           -L(v) sqrt(1-x^2) sqrt(1-y^2),                (1)
+
+where C,A,B,K have degree at most two in v and
+
+  L(v)=[gamma (t^(p-1)+t)/2]
+       [d_r^e d_(1-r)^o+d_(1-r)^e d_r^o] v(1-v) >=0.    (2)
+
+Here the sign changes of the eigenvectors and the complex corners
+are among actual physical states, not independent marginals. To
+prove (1), each warm jump connects one occupation level to one level
+of the other parity. The two target rows have different parity and
+the two source columns have different parity. Both mixed traces
+therefore use only the corresponding diagonal entries of the two
+matrix powers; each product is of one entry from each block. The
+cold B_a traces have the same property. They are bilinear in x,y.
+All Gibbs fields are affine in x,y at fixed v. The full intrinsic
+entropy is constant. Thus the non-azimuth part is the unique
+bilinear interpolation of the four deficits at x,y in {-1,1}.
+The optimized cross term has exactly the product magnitude (2)
+by the two-corner identity of proof.txt. This verifies the complete
+statement with the signed jump and original entropy.
+
+For each fixed y, the minimum over x is
+
+  C(v)+B(v)y - sqrt((A(v)+K(v)y)^2+L(v)^2(1-y^2)).      (3)
+
+This follows from the scalar Cauchy-Schwarz equality over the upper
+unit semicircle (x,sqrt(1-x^2)). If the square root is positive,
+the realizing x is -(A+Ky) divided by this root, with nonnegative
+second coordinate L sqrt(1-y^2) divided by the same root. If the
+root vanishes then every x attains equality. Hence (3) is an exact
+one-variable minimum problem with no relaxation. The function
+-sqrt(Q(y)) for quadratic Q>=0 has second derivative
+(Q'^2-2 Q''Q)/(4 Q^(3/2)) wherever its denominator is positive.
+The numerator is constant, so the minimum can be evaluated by
+endpoints and the possible stationary point of (3) in the interior.
+With L>0 the radicand is positive everywhere in (-1,1).
+With L=0 the same function is affine minus an absolute value
+and its minimum is at an endpoint.
+
+2. Exact interval tests for sign or any desired lower margin
+
+For any real d, at fixed v the full orbit minimum is at least d
+exactly when
+
+  C(v)-d >= |B(v)|
+
+and the quadratic in y
+
+  Q_d(v,y)=(C(v)-d+B(v)y)^2
+            -(A(v)+K(v)y)^2-L(v)^2(1-y^2)               (4)
+
+is nonnegative on [-1,1]. The first condition ensures the sign of
+the unsquared side for all y, so squaring is reversible. Write
+Q_d=U(v)y^2+V(v)y+W(v). Both endpoint values must be nonnegative.
+If U>0 and |V|<2U then also require 4UW>=V^2. These conditions
+are sufficient and necessary, because if the vertex is outside
+the interval the lower endpoint is a minimum, and if the quadratic
+is concave or affine some endpoint is a minimum.
+
+Thus the physical sign throughout both eigenframes and all cold
+magnitudes is equivalent to checking these finite univariate
+polynomial inequalities for every v in [0,1]. The polynomials
+C-d+B and C-d-B have degree at most two, the endpoint and
+vertex-selection polynomials have degree at most four, and the
+vertex discriminator has degree at most eight. The coefficients
+use the fixed physical eigenvalues and the actual Gibbs fields,
+including their entropy constant. This leaves the variation of
+the actual block eigenvalues as a distinct issue. In particular
+the test of a fixed spectrum gives no automatic assertion for
+other spectra or densities outside the local physical orbit.
+
+3. A simultaneous physical sign certificate with an exact minimizer
+
+Use the same roots as the faithful fixture of proof.txt, namely
+even roots 2,3/40 and odd roots 1,1/8, all cubed and normalized.
+Use p=3 and the actual (t_w,t_c)=(2,16). Then the minimum over
+both arbitrary complex parity eigenframes and the whole cold
+unitary is exactly attained at x=-1, y=1, v=0. It exceeds
+865/10^8 and is below 866/10^8. This covers every orientation of
+the two respective parity blocks with those physical spectra.
+
+Here is a general endpoint gap argument used by the exact replay.
+For a fixed v, let a=(1+x)/2 and b=(1-y)/2. The bilinear
+interpolation uses weight (1-a)(1-b) on the (-1,1) endpoint.
+If each of the other three endpoint deficits is at least the
+(-1,1) endpoint plus delta, then its total excess is at least
+delta(a+b-ab)>=delta(a+b)/2. The nonnegative square-root product
+is at most ((1-x^2)+(1-y^2))/2<=2(a+b), by the arithmetic mean
+bound and 1-x^2<=4a, 1-y^2<=4b. Consequently delta>4L(v) forces
+the minimum at (-1,1) and excludes every other eigenframe angle.
+
+In the declared example the (-1,1) endpoint deficit is increasing
+in v, is always below 7/50, and its value at v=0 is in
+(865/10^8,866/10^8). The other three endpoint deficits are all
+above 1/4 throughout v in [0,1]. Also L(v)<=3/250. Thus one can
+take delta=11/100>4L(v), proving the claim. These inequalities
+use exact rational matrix powers and outward logarithm intervals.
+The check uses the physical three samples v=0,9/25,1 to interpolate
+each diagonal endpoint polynomial. Its quadratic coefficient and
+the thermal linear slope are exact. Only the constant entropy
+requires outward logarithm evaluation. Neither independent
+marginal relaxation nor numerical minimization is used.
