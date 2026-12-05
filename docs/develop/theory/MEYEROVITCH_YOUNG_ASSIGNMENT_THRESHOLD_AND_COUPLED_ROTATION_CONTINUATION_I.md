@@ -2853,3 +2853,212 @@ The exact supplied proof inputs are `number-field-score-resolution.txt` (SHA-256
 The present author used the local Theory writing and intake skills without additional agents, oracle calls or Lean, and consulted no neighboring research output. Earlier manuscript and atom bytes, source authorship, licenses and context versions are retained. The new formalizable claims remain outstanding in the source ledger; no Lean/kernel verification, main-repository change, universal Q6.1 conclusion, universal quadratic-field membership conclusion or Q6.2 conclusion is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 91. Bayes binning above and below the number-field observation scale
+
+This append, at base `efb930de8b9142facc7a74d1de6880916bc4a9aa`, returns to the separate degree-$d$ physical witness of §89: $d\ge2$, a fixed number field with its specified real embedding and basis $\ell=(1,\theta)$, complete two-state Bob with both endpoints free, and each original Alice word counted once after taking its actual offline minimum. No total-reality assumption is made. Sections 88 and 90 concern the different three-state game of Definition 66.1; their finite Bayes algebra applies here, but their bivariate/Pell limits are not hypotheses for this witness. We use the physical renewal and uniform Fourier bounds of Theorem 89.1, the field-norm and compactness conclusions of Lemma 89.2, and the supercritical half-open-window law (89.12).
+
+Fix finite real $\beta_0<\beta_1$. Positive definiteness in Theorem 89.1 gives $P''(\beta)>0$ all along the physical scalar line, so there is a unique $b_*\in(\beta_0,\beta_1)$ with
+
+$$
+a_*=P'(b_*)=\frac{P(\beta_1)-P(\beta_0)}{\beta_1-\beta_0},\qquad
+u=b_*-\beta_0>0,\quad v=\beta_1-b_*>0,\quad D=u+v.
+$$
+
+Put $\mathbf b=b_*\ell$, $m=\nabla\mathcal P(\mathbf b)$, $H=\nabla^2\mathcal P(\mathbf b)>0$, $J=\ell H\ell^{\mathsf T}>0$, $N=\sqrt n$, and $\mu_n=\Pr_{\mathbf b}$. For any prior $p_n\in(0,1)$ on $\beta_0$, use its exact threshold and normalization
+
+$$
+\begin{aligned}
+T_n&=\frac{\log Z_n(\beta_1)-\log Z_n(\beta_0)+\log(p_n/(1-p_n))}{D},\\
+K_n&=p_n\frac{Z_n(b_*)}{Z_n(\beta_0)}e^{-uT_n}
+=(1-p_n)\frac{Z_n(b_*)}{Z_n(\beta_1)}e^{vT_n}.
+\end{aligned}
+\tag{91.1}
+$$
+
+Except in the finite-separation assertion 91.7, assume $|T_n-na_*|\le MN$ for a fixed finite $M$, and put $z_n=(T_n-na_*)/N$. Let the observed score partition have half-open interval bins, with threshold bin
+
+$$
+\mathcal B_n=[T_n-l_nw_n,T_n+r_nw_n),\qquad
+0<E\le l_n,r_n\le B<\infty,\qquad w_n>0,\quad w_n\to0.
+$$
+
+Uniform binning is included by taking its actual width to be $(l_n+r_n)w_n$. Write $\mathcal E_n=R_{\rm bin}-R_{\rm full}$, $h_n=N^{-(d-1)}$, $Q_n=w_n^{-1/(d-1)}$, and use $g_H$ from (89.3) and $g_J(z)=(2\pi J)^{-1/2}e^{-z^2/(2J)}$. Constants below depend only on the fixed witness, temperatures and displayed fixed bounds, not on the allowed prior or bin phase; compact critical-width bounds are also fixed when used.
+
+**命题 91.1 (Exact sign-min loss).** At every finite horizon,
+
+$$
+\begin{aligned}
+\frac{\mathcal E_n}{K_n}
+&=\frac12\left(\int_{\mathcal B_n}|f_n|\,d\mu_n-
+ \left|\int_{\mathcal B_n}f_n\,d\mu_n\right|\right)\\
+&=\min\left\{\int_{\mathcal B_n}(f_n)_+\,d\mu_n,
+                  \int_{\mathcal B_n}(-f_n)_+\,d\mu_n\right\},\\
+f_n(W)&=e^{-u(W-T_n)}-e^{v(W-T_n)}.
+\end{aligned}
+\tag{91.2}
+$$
+
+The sign is that of $T_n-W$, with zero at ties. Uniformly on $\mathcal B_n$, $f_n(W)=D(T_n-W)+O(w_n^2)$ and $|f_n(W)|\le Cw_n$. On either side where $Ew_n/4\le|W-T_n|\le Bw_n$, also $|f_n(W)|\ge cw_n$ for all large $n$.
+
+*Proof.* Relative to the tilted physical word law, the prior-weighted densities are exactly $K_ne^{-u(W-T_n)}$ and $K_ne^{v(W-T_n)}$. They depend only on $W$, so the full word and full score have the same optimal risk. Every bin other than $\mathcal B_n$ has constant likelihood sign and contributes no loss. In the crossing bin, subtract the integral of pointwise minima from the minimum of the two integrals and use $\min(A,B)=(A+B-|A-B|)/2$. Writing $f=f_+-(-f)_+$ gives (91.2), including score ties. This rederives the algebra of (88.4) and (90.7) without importing a Pell limit or a rounding-based choice of prior. Taylor's formula gives the remaining estimates. $\square$
+
+**定理 91.2 (Supercritical constant).** If $w_n/h_n\to\infty$, then, uniformly in the stated margins and centers,
+
+$$
+\frac{\mathcal E_n}{K_n}
+=\frac{Dg_J(z_n)}{2}\min\{l_n^2,r_n^2\}\frac{w_n^2}{N}
++o(w_n^2/N).
+\tag{91.3}
+$$
+
+*Proof.* Divide each side of the crossing bin into a fixed number $j$ of equal half-open cells. Each cell has length between $Ew_n/j$ and $Bw_n/j$, hence is supercritical. The uniform law (89.12), applied to any such moving cell and its starting point, gives its mass as its length times $[g_J(z_n)+o(1)]/N$: the starting point is $O(w_n)$ from $T_n$, and $g_J$ is uniformly continuous on the bounded center range. Upper and lower Riemann sums for the distance from $T_n$, first taking $n\to\infty$ and then $j\to\infty$, yield
+
+$$
+\int_{\mathcal B_n}(T_n-W)_+\,d\mu_n
+=\frac{g_J(z_n)l_n^2w_n^2}{2N}+o(w_n^2/N),\qquad
+\int_{\mathcal B_n}(W-T_n)_+\,d\mu_n
+=\frac{g_J(z_n)r_n^2w_n^2}{2N}+o(w_n^2/N).
+$$
+
+Uniformity for the varying cell lengths follows from (89.12), or by applying it along any contrary sequence of lengths and centers. The whole bin has mass $O(w_n/N)$, so the likelihood Taylor error integrates to $O(w_n^3/N)=o(w_n^2/N)$. Now take the minimum in (91.2). $\square$
+
+**引理 91.3 (Uniform packing and two-sided affine strip hits).** For real $q\ge1$ let
+
+$$
+\mathcal L_q=\{(q^{d-1}\ell\cdot k,k_\perp/q):k\in\mathbb Z^d\}.
+\tag{91.4}
+$$
+
+For any fixed bounded horizontal width, the number of points of any affine translate in that strip over any vertical unit cube is uniformly bounded. For each fixed nonempty open horizontal interval $I$ there are $R_I<\infty$ and $q_I$ such that every affine translate of $\mathcal L_q$, $q\ge q_I$, meets $I\times\{|y|<R_I\}$.
+
+*Proof.* Lemma 89.2 gives precompactness and a uniform positive shortest-vector length; disjoint small balls about the points prove the packing assertion. If the second assertion failed, take $q_j\to\infty$ and translates missing $I\times\{|y|<j\}$. Choose convergent bases for a lattice subsequence, reduce each affine shift in that basis to $[0,1]^d$, and pass to a convergent shift subsequence. The limit is an affine translate of a lattice in the limit set of Lemma 89.2, so its first projection is dense. A limiting point strictly inside $I$ has finite vertical coordinate. Its fixed integer label persists in the approximating affine bases, contradicting the missing strips. The same lemma excludes nonzero horizontal vectors in each limiting linear lattice, a fact also used in 91.8. $\square$
+
+**定理 91.4 (Critical affine weighted constant and uniform positive loss).** If $0<c_-\le w_n/h_n\le c_+<\infty$, then for all sufficiently large $n$, uniformly over all the stated phases and priors,
+
+$$
+cK_nN^{-(2d-1)}\le\mathcal E_n\le CK_nN^{-(2d-1)}.
+\tag{91.5}
+$$
+
+Set $s=N^{d-1}(W-T_n)$, $y=(k_\perp-nm_\perp)/N$; these coordinates form an affine translate of $\mathcal L_N$. Along any subsequence with convergent bases and reduced shifts giving an affine limit $\mathcal L^{\rm aff}$, $z_n\to z$, and $l_nw_n/h_n\to L>0$, $r_nw_n/h_n\to R>0$, assume only that $-L,R$ avoid its first projection. Then
+
+$$
+\frac{N^{2d-1}\mathcal E_n}{K_n}\longrightarrow
+D\min\left\{
+\sum_{\substack{(s,y)\in\mathcal L^{\rm aff}\\-L\le s<R}}(-s)_+g_H(z-\theta\cdot y,y),\quad
+\sum_{\substack{(s,y)\in\mathcal L^{\rm aff}\\-L\le s<R}}s_+g_H(z-\theta\cdot y,y)
+\right\}.
+\tag{91.6}
+$$
+
+Both sums converge and are strictly positive. Avoidance at zero is unnecessary, and (91.5) needs no endpoint-avoidance assumption.
+
+*Proof.* At each fixed affine label,
+
+$$
+\frac{k-nm}{N}=(z_n+s/N^d-\theta\cdot y,y),\qquad
+N^d\mu_n\{X=k\}\longrightarrow g_H(z-\theta\cdot y,y),\qquad
+N^{d-1}f_n\longrightarrow-Ds.
+$$
+
+The point limit is Theorem 89.1. Packing and its Gaussian upper point bound give uniformly summable vertical tails, even after multiplying by the bounded scaled likelihood factor. On a fixed vertical truncation only finitely many labels occur; endpoint avoidance stabilizes their memberships. The finite-sum limit followed by tail removal proves (91.6). A label at $s=0$ has zero limiting weight. Density of the limiting first projection supplies points in both open halves of the bin, proving strict positivity.
+
+For the upper bound in (91.5), packing and the point bound give total bin mass $O(N^{-d})$, while $|f_n|=O(N^{-(d-1)})$. For the uniform lower bound apply 91.3 to the fixed intervals $(-3Ec_-/4,-Ec_-/4)$ and $(Ec_-/4,3Ec_-/4)$. They lie strictly inside every scaled left and right margin. Each has a point with uniformly bounded $|y|$, whose tilted mass is at least $cN^{-d}$ by the uniform local limit and Gaussian positivity on the resulting compact coefficient region. Its likelihood magnitude is at least $cN^{-(d-1)}$. These two points bound both sign integrals below, uniformly including boundary-resonant phases. This proves (91.5). $\square$
+
+**命题 91.5 (Subcritical exponential upper bound).** If $w_n/h_n\to0$, then
+
+$$
+\mathcal E_n\le CK_nw_nN^{-d}\exp(-cQ_n^2/n).
+\tag{91.7}
+$$
+
+*Proof.* Here $Q_n/N\to\infty$. For a sufficiently small fixed $\eta>0$, at most one coefficient vector in the bin can have $|k_\perp-nm_\perp|\le\eta Q_n$. Otherwise their nonzero integer difference $a$ has $|a_\perp|\le2\eta Q_n$, $|\ell\cdot a|\le2Bw_n$, hence $|a|\le C_0\eta Q_n$ for large $n$. The norm bound (89.10) would give
+$|\ell\cdot a|\ge c_0(C_0\eta Q_n)^{-(d-1)}>2Bw_n$, by choosing $\eta$ small, a contradiction. Thus at least one strict likelihood sign has all its mass in $|k_\perp-nm_\perp|>\eta Q_n$; a possible tie contributes to neither sign. At scale $N$ the bin has bounded horizontal width. Packing by vertical unit cubes and (89.3) bound that sign's total mass by $CN^{-d}e^{-cQ_n^2/n}$; polynomial Gaussian-tail factors are absorbed by decreasing $c>0$. Multiply by $|f_n|\le Cw_n$ and use (91.2). $\square$
+
+**定理 91.6 (Parameter-uniform exact center and matching subcritical lower bound).** On a sufficiently small closed real parameter ball about $\mathbf b$, uniformly in $\mathbf b'$ and exact integer centers $k=n\nabla\mathcal P(\mathbf b')\in\mathbb Z^d$,
+
+$$
+N^d\Pr_{\mathbf b'}\{X=k\}=g_{\nabla^2\mathcal P(\mathbf b')}(0)+o(1).
+\tag{91.8}
+$$
+
+Consequently every integer $k$ with $|k/n-m|$ sufficiently small has positive physical mass and
+
+$$
+\mu_n\{X=k\}\ge cN^{-d}\exp(-C|k-nm|^2/n)
+\tag{91.9}
+$$
+
+for all large $n$. If, in addition to $w_n/h_n\to0$, one has $w_nn^{d-1}\to\infty$, then
+
+$$
+cK_nw_nN^{-d}e^{-CQ_n^2/n}\le\mathcal E_n
+\le CK_nw_nN^{-d}e^{-cQ_n^2/n}.
+\tag{91.10}
+$$
+
+*Proof.* The uniform pole expansion and Fourier bounds in Theorem 89.1 imply a parameter-uniform exact-center limit, not merely a fixed-parameter additive local limit. Indeed, extend the characteristic function centered at $n\nabla\mathcal P(\mathbf b')$, evaluated at $t=\xi/N$, by zero from the rescaled coefficient torus to $\mathbb R^d$. On each bounded $\xi$-region its difference from $e^{-\xi^{\mathsf T}\nabla^2\mathcal P(\mathbf b')\xi/2}$ tends to zero uniformly in the ball, by the pole expansion and bounded third derivatives. In the remaining rescaled zero neighborhood both main terms are bounded by $Ce^{-c|\xi|^2}$, uniformly since the Hessians stay positive definite. The integrated pole error there and the integrated characteristic function outside that neighborhood are $O(N^d\rho^n)$ for some $\rho<1$. Splitting into a bounded region, its Gaussian tail, and these two errors proves uniform $L^1$ convergence to the parameter-dependent Gaussian. Fourier inversion at the exact integer center proves (91.8); its right side stays uniformly positive.
+
+The inverse function theorem gives a unique nearby $\mathbf b'=\mathbf b+\delta$ with $\nabla\mathcal P(\mathbf b')=k/n$ and $|\delta|\le C|k/n-m|$. Exact tilting back multiplies its centered mass by $Z_n(\mathbf b')e^{-\delta\cdot k}/Z_n(\mathbf b)$. The residue ratio is bounded above and away from zero, uniformly by (89.2), and cancellation of the linear Taylor term gives
+
+$$
+n[\mathcal P(\mathbf b')-\mathcal P(\mathbf b)]-\delta\cdot k
+\ge-C|k-nm|^2/n.
+$$
+
+This proves (91.9) and eventual reachability of every integer vector in that fixed rate neighborhood.
+
+Now $w_nn^{d-1}\to\infty$ is equivalent to $Q_n/n\to0$. In the scale-$Q_n$ affine lattice use coordinates $s=(W-T_n)/w_n$ and $y=(k_\perp-nm_\perp)/Q_n$. Lemma 91.3 supplies one point with bounded $|y|$ in each of $(-3E/4,-E/4)$ and $(E/4,3E/4)$, uniformly over all translations. Each lies inside its strict sign region and satisfies $|k-nm|\le CQ_n$, using $|T_n-na_*|\le MN$ and $N/Q_n\to0$. Since $Q_n/n\to0$, (91.9) applies, giving each mass at least $cN^{-d}e^{-CQ_n^2/n}$. Each likelihood magnitude is at least $cw_n$. The minimum in (91.2) gives the lower bound; 91.5 gives the upper bound. $\square$
+
+**命题 91.7 (Vanishing below finite separation).** If $w_nn^{d-1}\to0$, then $\mathcal E_n=0$ for every sufficiently large $n$, uniformly over arbitrary threshold locations and all $p_n\in(0,1)$, without the centrality hypothesis.
+
+*Proof.* The physical path bound in Theorem 89.1 gives $|X(w)|\le Cn$ for every reachable word. For two distinct scores, their distinct coefficient vectors therefore have difference of norm $O(n)$; (89.10) separates their scores by at least $cn^{-(d-1)}$. The threshold bin has width at most $2Bw_n$, so eventually contains at most one score. Only one strict likelihood sign can then occur, and (91.2) gives exactly zero loss. This finite identity needs no tilt estimate at an extreme prior. No general assertion is made here when $w_nn^{d-1}$ tends to a positive finite constant, or in the unresolved transition sequences between the stated hypotheses. $\square$
+
+**定理 91.8 (Nonresonant subcritical logarithmic constant).** Retain both subcritical hypotheses of 91.6 and put $A_n=Q_n^2/n\to\infty$. Along a subsequence let the scale-$Q_n$ affine lattices just used converge, by bases and reduced shifts, to $\mathcal L^{\rm aff}$ and let $l_n\to l$, $r_n\to r$. Suppose $-l,0,r$ all avoid its first projection. Define
+
+$$
+V(y)=\frac12(-\theta\cdot y,y)^{\mathsf T}H^{-1}(-\theta\cdot y,y),\qquad
+I_- =\min_{\substack{(s,y)\in\mathcal L^{\rm aff}\\-l<s<0}}V(y),\quad
+I_+ =\min_{\substack{(s,y)\in\mathcal L^{\rm aff}\\0<s<r}}V(y).
+$$
+
+Both minima are attained, and $\max\{I_-,I_+\}>0$. The exact logarithmic limit is
+
+$$
+-\frac1{A_n}\log\left(\frac{\mathcal E_n}{K_nw_nN^{-d}}\right)
+\longrightarrow\max\{I_-,I_+\}.
+\tag{91.11}
+$$
+
+*Proof.* The form $V$ is strictly coercive in $y$. Density gives a point in each open strip; discreteness and coercivity leave finitely many candidates below any fixed energy, so the minima exist. The vertical projection of the underlying limiting linear lattice is injective, since Lemma 89.2 excludes a nonzero horizontal vector. Hence at most one affine point in the two strips has $y=0$; the two minima cannot both vanish.
+
+At a fixed affine label with limit $(s,y)$, centrality and $N/Q_n\to0$ give
+
+$$
+\frac{k-nm}{Q_n}\longrightarrow(-\theta\cdot y,y).
+$$
+
+For $g=k/n-m$ and the exact saddle displacement $\delta$ of 91.6, Taylor expansion and inversion give
+
+$$
+\delta=H^{-1}g+O(|g|^2),\qquad
+\mathcal P(\mathbf b+\delta)-\mathcal P(\mathbf b)-\delta\cdot(k/n)
+=-\tfrac12g^{\mathsf T}H^{-1}g+O(|g|^3).
+$$
+
+Here $|g|=O(Q_n/n)$, so the cubic term multiplied by $n/A_n$ tends to zero. The exact-center limit (91.8) and uniform residue comparison bound the $N^d$-scaled prefactor above and away from zero. Thus
+$-A_n^{-1}\log[N^d\mu_n\{X=k\}]\to V(y)$. At a point strictly in one sign strip, $|f_n|/w_n\to D|s|>0$, whose logarithm divided by $A_n$ vanishes. On each fixed vertical truncation, the three nonresonance hypotheses stabilize all memberships and signs, and there are only finitely many affine labels. Each sign's finite sum consequently has rate the minimum of its occurring energies.
+
+For $|y|>L$, $L\ge1$, packing at scale $Q_n$ and the global Gaussian point bound give, for either sign, a normalized contribution at most
+
+$$
+\frac{1}{w_nN^{-d}}\int_{\mathcal B_n\cap\{|y|>L\}}(\pm f_n)_+\,d\mu_n
+\le C\exp(-cL^2A_n),\qquad A_n\ge1,
+$$
+
+with fixed positive constants (enlarging the minimum allowed $L$ if necessary). Indeed each vertical unit cube has uniformly bounded multiplicity in the fixed horizontal strip, and its point weights have exponent $-cQ_n^2|y|^2/n$; the Gaussian-series tail absorbs all polynomial factors. Choose $L$ avoiding limiting point heights, containing both minimizers, and so large that its tail exponent exceeds both $I_-$ and $I_+$. The tail cannot change either logarithmic rate. Finally, (91.2) takes the lesser of the two positive sign sums, which selects the larger rate and proves (91.11). $\square$
+
+The sole new supplied proof input is `number-field-binning-regimes.txt` (SHA-256 `2537cf879e38cca77e529f058463058afaff124fa678051c412205f546b25a47`), read from the assigned `q61-finite-temperature-renewal-20261205` directory. Its parts 1–8 correspond respectively to 91.1–91.8. This repo-derived append uses §§89–90 and §88 only within the hypotheses distinguished above, and does not revise their prior wording. The local writing and intake skills were used without other agents, oracle calls, neighboring research or review logs, or Lean. Earlier manuscript bytes, atom identities, authorship, licenses and context versions are retained. These new claims remain outstanding in the source ledger; no formal verification, universal Q6.1 conclusion or Q6.2 conclusion is asserted.
+
+## 追加锚（本行以下为增补区）

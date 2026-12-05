@@ -1,0 +1,10 @@
+**命题 91.5 (Subcritical exponential upper bound).** If $w_n/h_n\to0$, then
+
+$$
+\mathcal E_n\le CK_nw_nN^{-d}\exp(-cQ_n^2/n).
+\tag{91.7}
+$$
+
+*Proof.* Here $Q_n/N\to\infty$. For a sufficiently small fixed $\eta>0$, at most one coefficient vector in the bin can have $|k_\perp-nm_\perp|\le\eta Q_n$. Otherwise their nonzero integer difference $a$ has $|a_\perp|\le2\eta Q_n$, $|\ell\cdot a|\le2Bw_n$, hence $|a|\le C_0\eta Q_n$ for large $n$. The norm bound (89.10) would give
+$|\ell\cdot a|\ge c_0(C_0\eta Q_n)^{-(d-1)}>2Bw_n$, by choosing $\eta$ small, a contradiction. Thus at least one strict likelihood sign has all its mass in $|k_\perp-nm_\perp|>\eta Q_n$; a possible tie contributes to neither sign. At scale $N$ the bin has bounded horizontal width. Packing by vertical unit cubes and (89.3) bound that sign's total mass by $CN^{-d}e^{-cQ_n^2/n}$; polynomial Gaussian-tail factors are absorbed by decreasing $c>0$. Multiply by $|f_n|\le Cw_n$ and use (91.2). $\square$
+

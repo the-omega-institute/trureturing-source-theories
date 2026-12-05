@@ -1,0 +1,35 @@
+**定理 91.6 (Parameter-uniform exact center and matching subcritical lower bound).** On a sufficiently small closed real parameter ball about $\mathbf b$, uniformly in $\mathbf b'$ and exact integer centers $k=n\nabla\mathcal P(\mathbf b')\in\mathbb Z^d$,
+
+$$
+N^d\Pr_{\mathbf b'}\{X=k\}=g_{\nabla^2\mathcal P(\mathbf b')}(0)+o(1).
+\tag{91.8}
+$$
+
+Consequently every integer $k$ with $|k/n-m|$ sufficiently small has positive physical mass and
+
+$$
+\mu_n\{X=k\}\ge cN^{-d}\exp(-C|k-nm|^2/n)
+\tag{91.9}
+$$
+
+for all large $n$. If, in addition to $w_n/h_n\to0$, one has $w_nn^{d-1}\to\infty$, then
+
+$$
+cK_nw_nN^{-d}e^{-CQ_n^2/n}\le\mathcal E_n
+\le CK_nw_nN^{-d}e^{-cQ_n^2/n}.
+\tag{91.10}
+$$
+
+*Proof.* The uniform pole expansion and Fourier bounds in Theorem 89.1 imply a parameter-uniform exact-center limit, not merely a fixed-parameter additive local limit. Indeed, extend the characteristic function centered at $n\nabla\mathcal P(\mathbf b')$, evaluated at $t=\xi/N$, by zero from the rescaled coefficient torus to $\mathbb R^d$. On each bounded $\xi$-region its difference from $e^{-\xi^{\mathsf T}\nabla^2\mathcal P(\mathbf b')\xi/2}$ tends to zero uniformly in the ball, by the pole expansion and bounded third derivatives. In the remaining rescaled zero neighborhood both main terms are bounded by $Ce^{-c|\xi|^2}$, uniformly since the Hessians stay positive definite. The integrated pole error there and the integrated characteristic function outside that neighborhood are $O(N^d\rho^n)$ for some $\rho<1$. Splitting into a bounded region, its Gaussian tail, and these two errors proves uniform $L^1$ convergence to the parameter-dependent Gaussian. Fourier inversion at the exact integer center proves (91.8); its right side stays uniformly positive.
+
+The inverse function theorem gives a unique nearby $\mathbf b'=\mathbf b+\delta$ with $\nabla\mathcal P(\mathbf b')=k/n$ and $|\delta|\le C|k/n-m|$. Exact tilting back multiplies its centered mass by $Z_n(\mathbf b')e^{-\delta\cdot k}/Z_n(\mathbf b)$. The residue ratio is bounded above and away from zero, uniformly by (89.2), and cancellation of the linear Taylor term gives
+
+$$
+n[\mathcal P(\mathbf b')-\mathcal P(\mathbf b)]-\delta\cdot k
+\ge-C|k-nm|^2/n.
+$$
+
+This proves (91.9) and eventual reachability of every integer vector in that fixed rate neighborhood.
+
+Now $w_nn^{d-1}\to\infty$ is equivalent to $Q_n/n\to0$. In the scale-$Q_n$ affine lattice use coordinates $s=(W-T_n)/w_n$ and $y=(k_\perp-nm_\perp)/Q_n$. Lemma 91.3 supplies one point with bounded $|y|$ in each of $(-3E/4,-E/4)$ and $(E/4,3E/4)$, uniformly over all translations. Each lies inside its strict sign region and satisfies $|k-nm|\le CQ_n$, using $|T_n-na_*|\le MN$ and $N/Q_n\to0$. Since $Q_n/n\to0$, (91.9) applies, giving each mass at least $cN^{-d}e^{-CQ_n^2/n}$. Each likelihood magnitude is at least $cw_n$. The minimum in (91.2) gives the lower bound; 91.5 gives the upper bound. $\square$
+

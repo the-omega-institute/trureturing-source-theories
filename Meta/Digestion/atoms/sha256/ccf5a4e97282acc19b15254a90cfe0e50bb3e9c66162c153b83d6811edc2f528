@@ -1,0 +1,18 @@
+**命题 91.1 (Exact sign-min loss).** At every finite horizon,
+
+$$
+\begin{aligned}
+\frac{\mathcal E_n}{K_n}
+&=\frac12\left(\int_{\mathcal B_n}|f_n|\,d\mu_n-
+ \left|\int_{\mathcal B_n}f_n\,d\mu_n\right|\right)\\
+&=\min\left\{\int_{\mathcal B_n}(f_n)_+\,d\mu_n,
+                  \int_{\mathcal B_n}(-f_n)_+\,d\mu_n\right\},\\
+f_n(W)&=e^{-u(W-T_n)}-e^{v(W-T_n)}.
+\end{aligned}
+\tag{91.2}
+$$
+
+The sign is that of $T_n-W$, with zero at ties. Uniformly on $\mathcal B_n$, $f_n(W)=D(T_n-W)+O(w_n^2)$ and $|f_n(W)|\le Cw_n$. On either side where $Ew_n/4\le|W-T_n|\le Bw_n$, also $|f_n(W)|\ge cw_n$ for all large $n$.
+
+*Proof.* Relative to the tilted physical word law, the prior-weighted densities are exactly $K_ne^{-u(W-T_n)}$ and $K_ne^{v(W-T_n)}$. They depend only on $W$, so the full word and full score have the same optimal risk. Every bin other than $\mathcal B_n$ has constant likelihood sign and contributes no loss. In the crossing bin, subtract the integral of pointwise minima from the minimum of the two integrals and use $\min(A,B)=(A+B-|A-B|)/2$. Writing $f=f_+-(-f)_+$ gives (91.2), including score ties. This rederives the algebra of (88.4) and (90.7) without importing a Pell limit or a rounding-based choice of prior. Taylor's formula gives the remaining estimates. $\square$
+
