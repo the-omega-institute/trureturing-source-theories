@@ -1,0 +1,32 @@
+**Proposition 97.2 (Norm height cutoff, effective test and exponential exploration).** Under Theorem 97.1 choose an integer $D\ge1$ clearing denominators and an integer $H\ge1$ so that every lifted shift, signed reset seed and $B$ has form $(a_0+a_1\sqrt2)/D$ with $|a_i|\le H$. Let $N=2|V_A|$. Every reachable $x$ has scaled integer coefficients bounded by
+
+$$
+L=H+NH+N\bigl[NH+9N^2(N+2)H^3\bigr].
+\tag{97.5}
+$$
+
+There are at most $|V_A|(2L+1)^2$ reachable physical profiles. The SCC hypothesis has a polynomial-time exact graph and rational-linear-algebra test; for binary input the stated explicit state bound is singly exponential. This exponential order can be necessary for enumerating reachable profiles, without being necessary for a different algorithm computing the value.
+
+Proof. A simple path or cycle has at most $N$ edges, scaled coefficients bounded by $NH$, and absolute displacement at most $3NH/D$. For a nonzero integer pair with $|c_i|\le NH$,
+
+$$
+1\le|c_0^2-2c_1^2|=|c_0+c_1\sqrt2|\,|c_0-c_1\sqrt2|,
+\qquad |c_0+c_1\sqrt2|\ge(3NH)^{-1}.
+\tag{97.6}
+$$
+
+Also $2B+3NH/D\le3(N+2)H/D$. Therefore in a one-sign component (97.4) has at most $9N(N+2)H^2$ nonzero cycle summands, whose total scaled coefficients are bounded by $9N^2(N+2)H^3$. A zero shift has both coefficients zero. In a nonzero rank-one component divide one simple cycle's integer coefficient vector by its coordinate gcd to obtain a primitive vector $u$, with $|u_i|\le NH$. Every integer vector on its rational line equals $\ell u$ for an integer $\ell$: Bézout applied to $u$ makes this scalar integral. By (97.6) applied to $u$, the bounded excess has $|\ell|\le9N(N+2)H^2$, giving the same coefficient bound. Rank zero has no excess.
+
+An uncut segment uses at most $N$ components and $N-1$ crossing edges. Add its seed, the crossing-edge coefficient bound $NH$, and at most $N$ internal contributions consisting of a simple path and the preceding cycle excess. This is exactly (97.5); changing orientation preserves the bound. Taking all integer coefficient pairs in $[-L,L]^2$ gives the claimed over-cover, including reset segments of length zero.
+
+For the hypothesis test, find negative cycles with weights $d_e$ and with weights $-d_e$ by the finite shortest-path relaxation algorithm. Absence of a negative cycle in one of the two tests is exactly the one-weak-sign condition. For the rank test choose directed root paths of shifts $h_v$ inside an SCC and put $r_e=d_e+h_v-h_w$ for each internal $e:v\to w$. Potential terms telescope on cycles. Conversely, append a fixed return path from $w$ to the root to the two paths with shifts $h_v+d_e$ and $h_w$; the difference of the resulting closed-walk shifts is $r_e$. Decomposition of closed walks into simple cycles proves equality of the rational spans of the $r_e$ and cycle shifts. Compute its rank in the two rational coordinates of $K$. Path lengths, rational bit lengths and exact sign comparisons via integer squares are polynomial in the input length. A common denominator and $H$ can be chosen with $D,H\le2^{O(s)}$ for binary input length $s$, while $N=O(s)$, so (97.5) is singly exponential. The maximum cycle mean can also be computed in polynomial time in the size and bit length of the explicit graph, for example by the usual length-indexed maximum-path dynamic program.
+
+For the lower example take one primitive Alice vertex with one loop, shift $k=2^{-b}$, uncut gain zero, and radius $1$. Its actual matrix is
+
+$$
+Q=\begin{pmatrix}k/2&k/2+1\\-k/2+1&-k/2\end{pmatrix}.
+\tag{97.7}
+$$
+
+Direct minima give $x_j=\min(1,j2^{-b})$ from zero: exactly $2^b+1$ profiles for input bit length $O(b)$. Its two lift loops have one sign each. Once $x=1$ the mean gain is $-k/2$, so its value is directly $-k/2$ despite the exponential explicit search. The upper count and this example concern state enumeration, not a general lower bound on exact value computation.
+

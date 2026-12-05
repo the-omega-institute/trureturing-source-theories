@@ -1,0 +1,11 @@
+**Proposition 97.4 (Optional probes distinguish future literal scores).** To the wide witness of Theorem 97.3 one may separately add two rank-one probe loops at its macro vertex. The resulting game has no deterministic finite-state exact representation of all legal word scores by accumulated additive rewards and a state-dependent terminal correction, even allowing arbitrary real rewards. The uncut lift is unchanged by the probes. This assertion concerns the enlarged graph; Theorem 97.3 itself needs no probes or added edges.
+
+Proof. Its profiles satisfy $|x|\le R$ by the choice of $R$. Choose $C\in K$ with $C>2R$. Probe $j\in\{0,1\}$ has both columns equal, entry $-C$ on input row $j$ and $0$ on the other row. The designated row strictly minimizes both columns, so its exact score is $A_j-C$ and its output difference is zero. Relative to the prefix's own score $\min(A_0,A_1)$, the two one-probe increments are
+
+$$
+\bigl(-C+\max(x,0),\;-C+\max(-x,0)\bigr).
+\tag{97.10}
+$$
+
+Their difference is $x$, so the infinitely many macro profiles have distinct future incremental score maps. In a deterministic finite-state additive representation, subtracting the output on a prefix from the output on its extension cancels all previously accumulated rewards. The remainder depends only on the current state, the suffix and the two terminal corrections. At one Alice vertex there can be only finitely many such maps, contradicting (97.10). Both probe maps are constant, so they add no uncut lift edges. Adding loops preserves Alice primitivity; Bob is still the same complete graph. This excludes finite additive scoring realizations of all words for this optional extension, and supplies no general lower bound for algorithms computing $V$.
+

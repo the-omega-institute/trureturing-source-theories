@@ -1,0 +1,13 @@
+## 97. Oriented cycle drift, finite physical search and the critical width dichotomy
+
+This append starts from `492921f05a940b2b80d5d01402bcd624515d0f85`. It uses the literal offline game of Meyerovitch and Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4, equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). Alice has a finite primitive directed multigraph $G_A$, with prescribed start $v_0$ and free terminal vertex; parallel edges retain their identities. Bob has the complete two-vertex directed graph with both loops and both endpoints free. Every Alice edge $e$ has its actual matrix $Q_e\in K^{2\times2}$, where $K=\mathbb Q(\sqrt2)$ in its positive real embedding. No choice of Bob's response is made available to Alice before her whole word is fixed.
+
+For a legal Alice word $w=e_1\cdots e_n$, start $A=(0,0)$ and iterate
+
+$$
+A'_j=\min_{i=0,1}(A_i+Q_e(i,j)),\quad x=A_0-A_1,\quad m=(A_0+A_1)/2,\quad W(w)=m-|x|/2.
+\tag{97.1}
+$$
+
+Splitting a Bob walk at its last edge proves this recurrence by induction, and the last minimum is over both physical terminal states. Put $V_n=\max_{w:v_0,\,|w|=n}W(w)/n$; $V$ denotes its limiting value. All transitions below have physical duration one. The two-state normal form in §63 is used for arbitrarily many matrices here. The discrete projection of cycle displacements and finite-history refinement in [Theory volume I, §24](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#24-cycle-displacement-and-finite-history-for-the-closed-threshold) are antecedents for guarded two-coordinate viability with virtual starts; the present statements concern physical zero-start scores, signed one-coordinate lifts and exact weighted values.
+

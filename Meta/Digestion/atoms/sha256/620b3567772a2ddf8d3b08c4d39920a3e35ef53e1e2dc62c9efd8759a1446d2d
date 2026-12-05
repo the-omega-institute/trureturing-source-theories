@@ -1,0 +1,31 @@
+**Theorem 97.5 (Interior dual slope and wide-radius equality).** For a second family fix the primitive Alice graph and $d_e,t_e\in K$, and use (97.8) with $s_e=1$, $k_e=d_e$, $\tau_e=t_e$ on every edge. Denote its literal value at radius $R>0$ in $K$ by $V_R$. Over all directed simple Alice cycles put
+
+$$
+\Lambda=\min_{h\in[-1/2,1/2]}\max_C\frac{\sum_{e\in C}(t_e-hd_e)}{|C|}.
+\tag{97.11}
+$$
+
+Assume an interior minimizer exists; choose one $h\in K$ with $|h|<1/2$. There are $U:V_A\to K$ and $c_e\ge0$ in $K$ with
+
+$$
+t_e-hd_e=\Lambda+U(w)-U(v)-c_e\quad(e:v\to w).
+\tag{97.12}
+$$
+
+Call the zero-slack subgraph critical. Always $V_R\le\Lambda$. If a critical SCC contains a nonempty zero-displacement closed word, or contains cycles with opposite displacement signs, then $V_R=\Lambda$ for all sufficiently large $R$. Otherwise every cyclic critical SCC has all its simple cycle shifts strictly positive or all strictly negative, and the strict quantitative alternative in Theorem 97.6 holds at every finite radius. These alternatives are decidable by finite simple-cycle checks.
+
+Proof. Formula (97.11) is a finite maximum of affine functions, so its minimum and a minimizer are found exactly from endpoints, intersections and any flat minimizing interval. All breakpoints lie in $K$; an interior minimizing interval has a point in $K$. For $h$ as stated, the weights $t_e-hd_e-\Lambda$ have no positive cycle. Fix a root and let $U(w)$ be the maximum weight of a path from it to $w$. Cycles of nonpositive weight can be deleted, so simple paths give this finite maximum in $K$. Appending an edge shows (97.12) with $c_e\ge0$. Summing around a maximizing cycle gives $\sum c_e=0$, so all its edges are critical. Conversely every all-critical cycle maximizes the tilted mean.
+
+For a physical step let $z=x+d_e-x'$. Equation (97.9) and (97.12) give the exact identity
+
+$$
+m'-m=\Lambda+U(w)-U(v)+h(x'-x)-c_e+hz-|z|/2.
+\tag{97.13}
+$$
+
+Write $\delta=1/2-|h|>0$. The last terms lose at least $c_e+\delta|z|$. Summing (97.13) telescopes $U$ and $hx$; at fixed $R$ their boundary terms and the actual terminal correction $-|x|/2$ are bounded. This proves the upper rate bound uniformly over physical words. Here is also a direct proof of the limiting-value convention. Let $M_n$ be the maximum literal score with Alice start free, and $T$ the maximum absolute physical matrix entry at this fixed radius. After a prefix of score $W$, its row entries lie in $[W,W+R]$, so monotonicity and homogeneity give $M_{n+m}\le M_n+M_m+R$. Primitivity gives a common connector length $r$ between all Alice vertex pairs. Concatenating maximizing words with such a connector gives $M_{n+r+m}\ge M_n+M_m-rT$. Extending or truncating one edge changes an optimum by at most $T$, hence $M_{n+m}\ge M_n+M_m-2rT$. Thus $|M_{n+m}-M_n-M_m|\le C_R$ for a fixed $C_R$. Repeated concatenation in blocks of any fixed length $j$, with a bounded remainder, places the lower and upper limiting rates between $(M_j-C_R)/j$ and $(M_j+C_R)/j$. Their difference is at most $2C_R/j$ for every $j$, proving convergence. A connector of length $r$ from $v_0$ reaches the start of an optimal length-$(n-r)$ word, so the prescribed-start optimum is between $M_n-2rT$ and $M_n$ for $n\ge r$. Its limit is the same $V_R$.
+
+A critical closed word with zero shift has bounded intermediate displacements under arbitrary repetition. Prepend any fixed connector from $v_0$ and take $R$ large enough for this connector and all repeated-word offsets. All steps are uncut, and (97.13) then gives $W=n\Lambda+O(1)$. If one critical SCC has positive and negative cycles, critical directed connectors inside that SCC transport sufficiently many repetitions to two closed critical words at a common vertex, of shifts $p,-q$ with $p,q>0$. From the fixed connector's endpoint $x_0$, use the positive word below $x_0+q$ and the negative word above, in $[x_0,x_0+p+q)$. All internal offsets are bounded, so this is uncut for all sufficiently large $R$. Every used edge has zero slack and again $W=n\Lambda+O(1)$. The rules specify a fixed legal Alice word via the exact prefix recurrence; they require no observation of Bob's chosen response. If $p/q$ is irrational, infinitely many profiles are attained and this word is aperiodic: an eventually periodic uncut edge word in a bounded interval must have zero period shift and only finitely many profiles.
+
+Finally, decomposing a nonempty zero-shift closed word into simple cycles gives either a zero-shift simple cycle or cycles of opposite signs in its SCC. If neither occurs, each cyclic critical SCC has one strict sign on all its simple cycles. This proves exhaustiveness of the alternatives; mixed signs in different critical SCCs belong to the separated alternative, not to the equality construction.
+

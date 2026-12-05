@@ -1,0 +1,33 @@
+**Theorem 97.1 (Sign or discrete drift gives finite physical search).** For each nonconstant uncut branch of $Q_e$, write $x'=s_ex+k_e$, $s_e\in\{1,-1\}$, on its closed uncut interval. Form the orientation lift with vertices $(v,o)$, $o\in\{1,-1\}$, and edge
+
+$$
+(v,o)\longrightarrow(w,o'),\qquad o'=os_e,\qquad d_{e,o}=o'k_e,
+\tag{97.2}
+$$
+
+for every nonconstant edge $e:v\to w$. Constant projective maps contribute no lift edges. Suppose in every SCC of this finite lift either all directed simple cycle displacements have one weak sign, or their $\mathbb Q$-span has dimension at most one. Then the set of reachable physical profiles $(v,x)$ from $(v_0,0)$ is finite, with an effective a priori upper bound. Exact exploration using the original matrices terminates, computes $V\in K$ and exact closed threshold comparisons in $K$, and produces an eventually periodic legal Alice word attaining $V$. No restriction on the number of clipping bounds, on individual signs of edge shifts, or on reflections is imposed.
+
+Proof. First derive all branches directly. For $Q=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ set $\alpha=c-a$, $\beta=d-b$, $l=\min(\alpha,\beta)$, $u=\max(\alpha,\beta)$, $p(x)=\max(l,\min(u,x))$ and $\tau=\min(a+d,b+c)/2$. Taking the column minima in (97.1) gives
+
+$$
+x'=s p(x)+k,\qquad g_e(x):=m'-m=\tau-|x-p(x)|/2,
+\tag{97.3}
+$$
+
+with $(s,k)=(1,a-d)$ for $\alpha>\beta$, and $(-1,c-b)$ for $\alpha<\beta$. For $\alpha=\beta$ the map is constant, with output $a-b=c-d$. For a nonconstant branch the endpoints $l,u$ are uncut, including ties; each strict clip outside $[l,u]$ resets $x$ to one of two fixed outputs. Thus all reset outputs lie in $K$ and form a finite list with their target Alice vertices. The gain depends only on $(e,x)$, not on $m$.
+
+Let $B=\max_{e,i}|Q_e(i,0)-Q_e(i,1)|$. If $i_j$ minimizes column $j$, then $x'\le Q_e(i_1,0)-Q_e(i_1,1)$ and $x'\ge Q_e(i_0,0)-Q_e(i_0,1)$. Consequently $|x|\le B$ at every physical time, including the zero start, and every reset output is in this interval.
+
+Between resets initialize $o=1$ and put $y=ox$. Equation (97.2) gives $y'=y+d_{e,o}$ and $|y|\le B$. Fix an entry oriented vertex and entry value in a component $C$. Delete directed simple cycles from any internal path as an additive identity, leaving a vertex-simple path $P$ with the same endpoints. If $C_1,\ldots,C_t$ are the simple directed cycles, its displacement is
+
+$$
+d(P)+\sum_{j=1}^t n_jd(C_j),\qquad n_j\in\mathbb Z_{\ge0}.
+\tag{97.4}
+$$
+
+This deletion makes no assertion that the shortened path satisfies guards. Let $D_C$ bound $|d(P)|$ over the finite simple-path list, including empty paths. The original endpoints give $|\sum_jn_jd(C_j)|\le2B+D_C$. In a one-sign component let $\epsilon_C$ be the least nonzero $|d(C_j)|$; at most $\lfloor(2B+D_C)/\epsilon_C\rfloor$ nonzero cycle summands occur. Zero cycles add nothing. If every cycle is zero the simple-path list alone suffices. In a rank-one component, clearing denominators in the rational multiples of one nonzero cycle gives $c_C>0$ in $K$ with every cycle shift in $c_C\mathbb Z$. Then the excess in (97.4) is $\ell c_C$ with $|\ell|\le\lfloor(2B+D_C)/c_C\rfloor$. This gives finite, exactly enumerable internal shift lists, retaining endpoint vertices.
+
+The condensation graph is a finite DAG. From each reset seed, or the zero seed, an uncut segment visits each component at most once. Combine its finite internal lists with the finitely many intercomponent edges along all DAG routes. This produces a finite over-cover of all $(v,o,y)$, hence of $(v,x)$ by $x=oy$. Starting each segment with orientation $1$ loses no physical trajectory. Apply the actual column minima, including all strict clips and endpoint ties, in breadth-first search from $(v_0,0)$; the over-cover proves termination and is not used to admit infeasible paths. Exact equality and order in $K$ decide every transition. Label it with $g_e(x)$ and duration one.
+
+Let $\lambda$ be the maximum mean of a reachable directed simple cycle of the resulting finite weighted graph. There is a reachable cycle because arbitrary physical horizons exist. Deleting cycles from a path leaves a bounded-length residual path, so its total gain is at most $n\lambda+O(1)$. Reach a maximizing cycle from the actual start and repeat its physical edge word. The profile returns after each circuit; every intermediate horizon differs from $n\lambda$ by $O(1)$. Finally $W=m-|x|/2$ differs from accumulated mean gain by at most $B/2$. These two bounds prove $V_n\to\lambda$, attainment and $V=\lambda\in K$. Finite cycle enumeration computes it exactly. A freely chosen Alice start has the same limit: fixed primitive connectors reach each vertex, and monotonicity and additive homogeneity of the minima imply $\|F_w(A)-F_w(\widetilde A)\|_\infty\le\|A-\widetilde A\|_\infty$, so a bounded connector and its resulting profile change scores by a bounded amount. This also identifies the rate with the original free-start Q6.1 convention.
+
