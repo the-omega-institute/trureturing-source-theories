@@ -1,0 +1,65 @@
+**Theorem 387.1 (strict noncommuting testing gap).** For every $c>0$ and $0<\pi<1$,
+
+$$
+r_0(c,\pi)>r_1(c,\pi).
+\tag{387.1}
+$$
+
+An explicit finite-matrix lower bound for this difference is as follows. Put $A=\pi ce^{-c}$, $B=(1-\pi)3ce^{-3c}$, $h=\sqrt{1-g^2}$ and
+
+$$
+\begin{aligned}
+M_{c,\pi}&=\begin{pmatrix}
+Ag^2-2B/3&-B/3&Agh\\
+-B/3&-B/3&0\\
+Agh&0&Ah^2
+\end{pmatrix},\\
+G(c,\pi)&=\frac12\left(\sqrt{(A+B)^2-\frac83ABg^2}-\|M_{c,\pi}\|_1\right)>0.
+\end{aligned}
+\tag{387.2}
+$$
+
+Then $r_0(c,\pi)-r_1(c,\pi)\ge G(c,\pi)$. Positivity is pointwise on the stated domain; no bound uniform as $c$ or $\pi$ approaches an endpoint is asserted. At equal priors the additional small-scale expansion is
+
+$$
+r_0(c,1/2)-r_1(c,1/2)
+=\frac{\sqrt2-1}{2}c+o(c)\qquad(c\downarrow0).
+\tag{387.3}
+$$
+
+Proof. The retained phase-damping channel
+
+$$
+\mathcal D(W)=tW+(1-t)Z_RWZ_R,\qquad
+t=\frac{1+1/\sqrt2}{2},\quad Z_R=\operatorname{diag}(1,-1)
+\tag{387.4}
+$$
+
+is CPTP, fixes $E$, and satisfies $\mathcal D(T_1)=T_0$. It multiplies off-diagonal entries by $1/\sqrt2$. On count $j$, apply the identity on the high-span qubit and $\mathcal D^{\otimes j}$ on the rare qubits. This is a common channel taking $(\mathcal R_c,\mathcal Y_{1,c})$ exactly to $(\mathcal R_c,\mathcal Y_{0,c})$. Trace-norm contraction orders each summand in (386.5).
+
+Strictness already occurs in the $j=1$ summand. Before damping it is the Hermitian matrix
+
+$$
+X=Aaa^*-Bbb^*,\qquad a=a_g\otimes e_0,\quad b=e_0\otimes\phi.
+\tag{387.5}
+$$
+
+Here $A,B>0$ and $0<\langle a,b\rangle=g\sqrt{2/3}<1$. The two eigenvalues on their span have opposite signs because their product is $-AB(1-2g^2/3)<0$. Let their orthogonal unit eigenvectors be $w_+,w_-$, and write $w_\pm=\alpha_\pm a+\beta_\pm b$. Both $\beta_\pm$ are nonzero: otherwise $a$ would be an eigenvector, contradicting $B\langle b,a\rangle\ne0$ and independence of $a,b$.
+
+With $U=I\otimes Z_R$, orthogonality gives
+
+$$
+\langle w_+,Uw_-\rangle
+=-2\langle w_+,(I\otimes e_1e_1^*)w_-\rangle
+=-\frac23\overline{\beta_+}\beta_-\ne0.
+\tag{387.6}
+$$
+
+Indeed the rare $e_1$ projection kills $a$ and has mass $1/3$ under $b$. The image of the positive Jordan part of $X$ under $t\,\mathrm{id}+(1-t)\operatorname{Ad}_U$ has support containing $w_+$; the image of the negative part has support containing $Uw_-$. Both mixture weights are positive, so these supports are nonorthogonal.
+
+For positive matrices $V,W$, equality $\|V-W\|_1=\operatorname{Tr}V+\operatorname{Tr}W$ is equivalent to orthogonal supports. To see necessity, choose a norming Hermitian contraction $H$ for $V-W$. Equality makes both nonnegative quantities $\operatorname{Tr}((I-H)V)$ and $\operatorname{Tr}((I+H)W)$ vanish, placing their supports in the orthogonal $+1$ and $-1$ eigenspaces of $H$. Sufficiency follows by taking the sign on orthogonal supports. Thus damping strictly decreases $\|X\|_1$ here.
+
+Before damping the norm is $\sqrt{(A+B)^2-8ABg^2/3}$, by the trace and determinant of the pure contrast. After damping the matrix is $M_{c,\pi}\oplus0$ in the order $(e_0e_0,e_0e_1,e_1e_0,e_1e_1)$. This proves the strict inequality in (387.2). The full risk difference is one half the sum of the nonnegative contrast decreases, so it is at least $G(c,\pi)>0$.
+
+For (387.3), the $j=0$ summands are identical. The total $j\ge2$ contribution is $O(c^2)$ by Poisson tails. In the $j=1$ contrast divide by $c/2$ and let $c\downarrow0$. Then $g\to1$, $A/(c/2)\to1$, $B/(c/2)\to3$, and the relevant rare differences are $E-3T_0$ and $E-3T_1$. The first is $-\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$ with trace norm two. The second has trace $-2$ and determinant $-1$, hence trace norm $2\sqrt2$. Multiplying their norm difference by $c/4$ gives (387.3). This local expansion is separate from the all-$c$, all-interior-prior proof. $\square$
+

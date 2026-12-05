@@ -1,0 +1,48 @@
+**Theorem 386.1 (common quantum limit and all-prior Helstrom limit).** Let $x\downarrow0$ and integers $N=N(x)$ satisfy $Nx^2\to c\in(0,\infty)$. Define
+
+$$
+\begin{aligned}
+g&=e^{-\kappa^2c/2},&a_g&=g e_0+\sqrt{1-g^2}e_1,& A_g&=a_ga_g^*,\\
+p_j&=e^{-c}c^j/j!,&q_j&=e^{-3c}(3c)^j/j!,&\kappa&=\sqrt2-1.
+\end{aligned}
+\tag{386.3}
+$$
+
+On the direct-sum carrier $\mathcal H_\infty=\bigoplus_{j\ge0}(\mathbb C^2\otimes(\mathbb C^2)^{\otimes j})$, the limiting states are
+
+$$
+\mathcal R_c=\bigoplus_{j\ge0}p_j A_g\otimes E^{\otimes j},\qquad
+\mathcal Y_{i,c}=\bigoplus_{j\ge0}q_j E\otimes T_i^{\otimes j}\quad(i=0,1).
+\tag{386.4}
+$$
+
+Here the first qubit encodes the two-dimensional span of the high-sector product vectors, and $j$ records the rare count. The finite triple $(\rho'^{\otimes N},Y_0^{\otimes N},Y_1^{\otimes N})$ and (386.4) admit common CPTP simulation maps in both directions whose maximum half-trace error tends to zero. The maps may depend on $N,x,c$, but not on the hypothesis. For prior $\pi\in(0,1)$ on the source, let $r_{i,N}(x,\pi)$ be the optimal binary zero-one error against $Y_i^{\otimes N}$. Then
+
+$$
+\begin{aligned}
+r_{i,N}(x,\pi)&\longrightarrow r_i(c,\pi),\\
+r_i(c,\pi)&=\frac12\left(1-\sum_{j\ge0}
+\left\|\pi p_j A_g\otimes E^{\otimes j}
+-(1-\pi)q_j E\otimes T_i^{\otimes j}\right\|_1\right).
+\end{aligned}
+\tag{386.5}
+$$
+
+Use $E^{\otimes0}=T_i^{\otimes0}=1$. At loss scale $N\Delta\to\lambda>0$, the parameter is exactly $c=\lambda/(1+2\log2)$.
+
+Proof. Reading the $F$-label string preserves every hypothesis because all three states are block diagonal. Its rare count $J$ is binomial with parameters $(N,s_x)$ under the source and $(N,b_x)$ under either benchmark. Conditional on a string with $j$ rare positions, permute the retained factors into high and rare positions. The conditional states are respectively
+
+$$
+P^{\otimes(N-j)}\otimes P^{\otimes j},\qquad
+E^{\otimes(N-j)}\otimes T_i(x)^{\otimes j}.
+\tag{386.6}
+$$
+
+The conditional distribution of strings given $j$ is uniform under all hypotheses. The inner product of the high pure vectors is $g_{N,j}=p_0^{N-j}$, taken nonnegative. A single isometry on their span sends them to $a_{N,j}=g_{N,j}e_0+\sqrt{1-g_{N,j}^2}e_1$ and $e_0$. It preserves all their trace norms. At $j=N$ the high factor is the scalar one and both images are $e_0$; a channel with a fixed state on the unused complement supplies the same construction on the full carrier.
+
+Consequently the exact finite contrast sum is (386.5) with $p_j,q_j,a_g,E^{\otimes j},T_i$ replaced by the two binomial masses, $a_{N,j},P^{\otimes j},T_i(x)$, and with $0\le j\le N$. The Helstrom projector of each signed block, pulled back through the common ordering and isometry, is a physical optimal finite-copy POVM. Thus this reduction does not restrict the quantum tests to classical rare outcomes.
+
+For each fixed $j$, the binomial masses converge to $p_j,q_j$: $Ns_x\to c$ and $Nb_x\to3c$, and the fixed-count binomial formula tends to its Poisson value. Since $p_1=\kappa x+O(x^2)$, normalization gives $p_0^2=1-\kappa^2x^2+O(x^3)$ and $g_{N,j}\to g$. Also $P\to E$ and (386.1) holds in trace norm. Every fixed block therefore converges in trace norm. For either binomial law the mean stays bounded, so its tail above $m$ is at most its mean divided by $m+1$, uniformly along the sequence. The same bound applies to the Poisson tails. A contrast tail is bounded by $\pi\Pr_{\rho'}(J>m)+(1-\pi)\Pr_Y(J>m)$. Finite-block convergence followed by $m\to\infty$ proves convergence of the full sum.
+
+For completeness this also proves the common simulation assertion, rather than only risk convergence. The finite count-and-span reduction just described maps all three states exactly to their finite canonical direct-sum states. Conversely, condition on $j$, undo the span isometry on its range, draw a uniformly random label string of that count, and undo the ordering. Extend the inverse by an arbitrary fixed density on unused complements and on $j>N$. This is one channel for all three hypotheses and is exact on all finite canonical states. Both forward and reverse are CPTP, since they are compositions of projective label measurements, isometries with trace-preserving complement extensions, random state-independent permutations, and classical preparation. Finite-block convergence and the tail bound show that the finite canonical states approach (386.4) in trace norm. Contractivity then bounds the reverse simulation error by the same differences. This establishes the two directions on the countable direct sum. $\square$
+

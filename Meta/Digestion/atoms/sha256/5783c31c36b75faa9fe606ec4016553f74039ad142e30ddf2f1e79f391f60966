@@ -1,0 +1,19 @@
+## 386. The noncommuting marked-Poisson experiment and its exact risk limit
+
+The high conditional source is $P$, and the high conditional benchmark is $E$. The rare conditional source is also $P$, whereas the rare conditional benchmarks are
+
+$$
+T_0(x)=\frac{aa^*+x^2E}{3x^2}
+=T_0=\frac13\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+T_1(x)=\frac{vv^*}{3x^2}\longrightarrow T_1=\phi\phi^*,\quad
+\phi=\frac{(\sqrt2,1)^{\mathsf T}}{\sqrt3}.
+\tag{386.1}
+$$
+
+These limiting rare states are genuinely noncommuting:
+
+$$
+[T_0,T_1]=\frac{\sqrt2-1}{9}\begin{pmatrix}0&1\\-1&0\end{pmatrix}\ne0.
+\tag{386.2}
+$$
+

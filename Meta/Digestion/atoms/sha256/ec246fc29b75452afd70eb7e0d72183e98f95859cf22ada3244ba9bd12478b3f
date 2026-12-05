@@ -1,0 +1,23 @@
+**Proposition 383.2 (exact transported and recomputed densities).** Put $a=(x,x)^{\mathsf T}$ and
+
+$$
+\begin{aligned}
+d&=\sqrt{\det C}=x\sqrt{2-2x+2x^2},\\
+v&=C^{1/2}e_0
+=\frac{(3x^2+d,\ x+x^2)^{\mathsf T}}{\sqrt{1+4x^2+2d}}.
+\end{aligned}
+\tag{383.5}
+$$
+
+The original benchmark has $K$ blocks $A_s\Pi A_s/(2Mq)$, and on the common encoded carrier
+
+$$
+Y_0=\frac{(1+x^2)E\ \oplus\ (aa^*+x^2E)}{Mq},\qquad
+Y_1=\frac{(1+x^2)E\ \oplus\ vv^*}{Mq}.
+\tag{383.6}
+$$
+
+Both have trace one. Their common rare-sector probability is $b_x=3x^2/(1+4x^2)$, whereas the source rare-sector probability is $s_x=x^2/(1+x^2)$.
+
+Proof. Positivity of $A_s$ gives $\sqrt\sigma=(A_+\oplus A_-)/\sqrt{2M}$. The two columns selected by $\Pi$ are $A_sh=h+sx l$ and $A_sl=sx h+x l+x l_1$. Their outer products, averaged over $s$, give the first formula of (383.6). For a positive two-by-two matrix, Cayley–Hamilton gives $C^{1/2}=(C+dI)/\sqrt{\operatorname{Tr}C+2d}$. This proves (383.5), and the root of $H$ gives the identical high block in $Y_1$. Also $\|v\|^2=C_{00}=3x^2$, so the two traces are $(1+4x^2)/(Mq)=1$. The probabilities follow by tracing the blocks. $\square$
+

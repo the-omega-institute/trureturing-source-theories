@@ -1,0 +1,31 @@
+## 382. Appendix · Noncommuting rare blocks on the same encoded source
+
+This appendix is based on Theory read pin `c4f6c2355ebb5f66f9ed151aed021166590292af` and main read pin `353f0b8810cd409e0ae9adc1f842428989f5095b`. It appends §§382–390 without changing §§371–381. The first volume already proves the sharp generic power $d_{\rm B}^2\le\sqrt\Gamma$ and an order-attaining coherent family in Proposition 11.6. Its Theorem 12.1 already proves an entropy-exact, classical Poisson separation for testing the same encoded source. Those conclusions are antecedents, not new claims here. [First-volume §§11–12 at the Theory pin](https://github.com/the-omega-institute/trureturing-source-theories/blob/c4f6c2355ebb5f66f9ed151aed021166590292af/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#11-ordinary-petz-benchmark-drift-under-environment-erasure)
+
+The focus here is a different, fixed environment compression from dimension four to two. Its actual entropy loss strictly decreases, its rare conditional benchmark states do not commute, and its two binary experiments have a strict collective risk comparison at every positive finite loss scale and every interior prior. A common physical channel simulates the transported experiment from the recomputed experiment with vanishing error; the reverse state-simulation error stays positive. Both experiments use precisely the same encoded source.
+
+Use environment-first tensor order $K\otimes F\otimes R$, with each factor a qubit. The retained system is $R$, the environment is $K\otimes F$, and the encoder is
+
+$$
+\Phi=\operatorname{Tr}_K\otimes\mathrm{id}_{F\otimes R}.
+$$
+
+The retained readout is the CPTP partial trace: $\mathcal N=\operatorname{Tr}_{K\otimes F}$ before encoding and $\mathcal N'=\operatorname{Tr}_F$ after it, with $\mathcal N'\Phi=\mathcal N$. Thus the actual source and reference marginals $P,Q$ are identical before and after encoding. Both encoded benchmark comparisons use the identical readout $\mathcal N'$ on $F\otimes R$ and the identical source $\rho'=\Phi\rho$. No alternative marginal, source or readout is substituted.
+
+All logarithms are natural, $D(A\Vert B)=\operatorname{Tr}A(\log A-\log B)$ on compatible supports, and $\|\cdot\|_1$ is unhalved. In this appendix state-simulation errors use the half trace distance $d_1(A,B)=\|A-B\|_1/2$; this convention is specified independently of the unhalved deficiencies in first-volume §10. Root fidelity is $f(A,B)=\|\sqrt A\sqrt B\|_1$ and $d_{\rm B}^2=2(1-f)$. Write
+
+$$
+\begin{aligned}
+P&=\mathcal N\rho,&Q&=\mathcal N\sigma,&L&=Q^{-1/2}PQ^{-1/2},\\
+Y&=\sqrt\sigma(I_{K\otimes F}\otimes L)\sqrt\sigma,
+&Y_0&=\Phi Y,&Y_1&=\sqrt{\sigma'}(I_F\otimes L)\sqrt{\sigma'},\\
+\sigma'&=\Phi\sigma,&\rho'&=\Phi\rho,\\
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),
+&\Delta_T&=D(\rho'\Vert\sigma')-D(P\Vert Q),\\
+\Gamma&=\operatorname{Tr}[(I_F\otimes L)(Y_1-Y_0)].
+\end{aligned}
+\tag{382.1}
+$$
+
+The last expression is exactly the Pauli Gram defect in first-volume (11.1), with its ordinary trace normalization. The source below initially has rank one in each $K$ block and pure retained marginal; §389 gives a faithful source version. The joint reference is already faithful.
+

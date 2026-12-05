@@ -1,0 +1,45 @@
+**Theorem 388.1 (common finite simulator and a positive reverse lower bound).** A one-copy CPTP map $\Lambda_x$ on $F\otimes R$ satisfies
+
+$$
+d_1(\Lambda_x(\rho'),\rho')=O(x^3),\qquad
+d_1(\Lambda_x(Y_1),Y_0)=O(x^3).
+\tag{388.2}
+$$
+
+It can be chosen independently of $x$: pinch the $F$ sectors, act identically on $f_0$, and apply (387.4) on $f_1$. Consequently, whenever $N\Delta$ stays bounded,
+
+$$
+\delta_{1/2}(\mathsf E_{1,N}\to\mathsf E_{0,N})\le O(Nx^3)\longrightarrow0.
+\tag{388.3}
+$$
+
+For every prior $\pi$ one has the finite inequality
+
+$$
+\delta_{1/2}(\mathsf E_{0,N}\to\mathsf E_{1,N})
+\ge r_{0,N}(x,\pi)-r_{1,N}(x,\pi).
+\tag{388.4}
+$$
+
+Thus if $N\Delta\to\lambda\in(0,\infty)$ and $0<\pi<1$, with $c=\lambda/(1+2\log2)$,
+
+$$
+\liminf\delta_{1/2}(\mathsf E_{0,N}\to\mathsf E_{1,N})
+\ge r_0(c,\pi)-r_1(c,\pi)\ge G(c,\pi)>0.
+\tag{388.5}
+$$
+
+Proof. In block notation a channel on the full carrier is explicitly
+
+$$
+\Lambda_x(W)
+=|f_0\rangle\langle f_0|\otimes W_{00}
++|f_1\rangle\langle f_1|\otimes\mathcal D(W_{11}),\qquad
+W_{jj}=(\langle f_j|\otimes I)W(|f_j\rangle\otimes I).
+\tag{388.6}
+$$
+
+The high block of $\rho'$ is fixed. In the rare block, $P$ has off-diagonal entry $p_0\overline{p_1}=O(x)$, so $\|\mathcal D(P)-P\|_1=O(x)$; its probability is $s_x=O(x^2)$. For the benchmarks the high blocks are exactly identical, their rare probabilities are the same $b_x=O(x^2)$, and $T_1(x)=T_1+O(x)$ in trace norm by (383.5). Since $\mathcal D(T_1)=T_0=T_0(x)$, the rare conditional error is $O(x)$. This proves (388.2). Tensor telescoping gives $d_1(A^{\otimes N},B^{\otimes N})\le N d_1(A,B)$, so $\Lambda_x^{\otimes N}$ proves (388.3). The constants concern this fixed family, and bounded $N\Delta$ implies bounded $Nx^2$ by (384.1).
+
+For the reverse bound suppose a common simulator has maximum half-trace error $\varepsilon$. Pull an optimal target binary POVM back through its adjoint. For either hypothesis the change in error probability is at most $\varepsilon$, since an effect between zero and the identity distinguishes two states by at most their half trace distance. Weighting by $\pi,1-\pi$ gives $r_{0,N}\le r_{1,N}+\varepsilon$. Taking the infimum proves (388.4). Theorems 386.1 and 387.1 prove (388.5). The simulator (388.6) acts on retained rare qubits as well as the environment; it is an unrestricted state simulator, not an additional environment-only encoder or a claimed retained-marginal-preserving map. The original physical encoder remains exactly $\Phi$. $\square$
+

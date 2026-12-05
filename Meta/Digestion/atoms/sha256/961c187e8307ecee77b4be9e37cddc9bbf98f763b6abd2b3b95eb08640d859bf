@@ -1,0 +1,12 @@
+## 388. Explicit directional state-simulation gap on the same finite source
+
+For a binary pair $\mathsf E=(S_0,S_1)$ and target $\mathsf F=(T_0,T_1)$ define the directed state-simulation error
+
+$$
+\delta_{1/2}(\mathsf E\to\mathsf F)
+=\inf_{\Lambda\ {\rm CPTP}}\max_{k=0,1}d_1(\Lambda(S_k),T_k).
+\tag{388.1}
+$$
+
+The infimum is over one channel acting on both hypotheses, allowing all collective quantum channels. Let $\mathsf E_{i,N}=(\rho'^{\otimes N},Y_i^{\otimes N})$.
+

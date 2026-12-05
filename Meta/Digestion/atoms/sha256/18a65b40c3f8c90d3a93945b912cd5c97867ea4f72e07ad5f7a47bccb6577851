@@ -1,0 +1,25 @@
+## 390. Precise scope, source pins and verification status
+
+The input score is below six. Indeed, within each $K$ block, the leading source column is $h+\kappa xh_1+sx l+O(x^2)$ and the leading benchmark column is $h+sx l$; the second benchmark column is $O(x)$. The coefficient difference in their leading outer products is only $O(x^2)$ because $Mq=1+4x^2$ and the source column normalization is $1+x^2$. Thus each weighted $K$ block has residual $\kappa x(hh_1^*+h_1h^*)/2+O(x^2)$ in trace norm. The two blocks give
+
+$$
+\|\rho-Y\|_1=2\kappa x+O(x^2),\qquad
+\frac{\|\rho-Y\|_1^2}{\Delta}
+\longrightarrow\frac{4(\sqrt2-1)^2}{1+2\log2}<6.
+\tag{390.1}
+$$
+
+Faithful smoothing multiplies this residual exactly by $1-\varepsilon$. The construction does not supply a true strict-excess seed, resolve unrestricted $C(2)=6$ in first-volume Open Problem 8.1, or prove the strict-score bounded-output compression target. All three claims remain open. It also does not settle an estimate jointly using $\Gamma$ and the relative physical entropy loss: here $(\Delta-\Delta_T)/\Delta\to\log2/(1+2\log2)$ rather than zero. The limits and strict comparisons above concern $x\downarrow0$, $N\Delta\to\lambda\in(0,\infty)$ and fixed $\pi\in(0,1)$; no unrestricted finite-$x$ testing order or exact finite-$x$ source-preserving simulator is claimed.
+
+Attribution is `repo-derived`, with no external novelty or literature-priority claim. The physical matrices, entropy and leakage calculation, marked-Poisson risk formula and strict Jordan-support argument are supplied in the research input *A floor-free obstruction to Pauli Gram control of the actual Petz benchmark*, `proof.txt`, and the finite common simulator and reverse lower bound in `deficiency.txt`. The editorial presentation supplies explicit statement boundaries, the finite matrix $G(c,\pi)$, and the common forward/reverse count-and-span realization of the limit. All of these are ordinary finite-dimensional/direct-sum mathematical arguments. The first-volume §§11–12 at the canonical Theory pin are cited for the already established generic $1/2$ power and the entropy-exact classical separation; this family's $2/3$ obstruction is not a new generic sharp power.
+
+The exact persistent research directory is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-coherent-compression-fidelity-20261205/`. The supplied input bytes have SHA-256:
+
+- `proof.txt`: `67df0ea5bbbd7da11660ce7d7181e42d037f0aa5dbfb02d8556f9b247d98b7ae`.
+- `deficiency.txt`: `57dd4c5f9eedce97730fed041fe9447f636976afc0ee7f80babef6ffcc3b3ad1`.
+- `replay-output.txt`: `f9eb9dbae9068abbac986ebb2e7659c555d949bc0a70a1419cd09cda4994b313`.
+
+The repository intake pins are [Theory `c4f6c2355ebb5f66f9ed151aed021166590292af`](https://github.com/the-omega-institute/trureturing-source-theories/tree/c4f6c2355ebb5f66f9ed151aed021166590292af) and [main `353f0b8810cd409e0ae9adc1f842428989f5095b`](https://github.com/the-omega-institute/trureturing/tree/353f0b8810cd409e0ae9adc1f842428989f5095b). The supplied proof identifies Yang, *Quantum data processing equality*, [arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2), as its checked external version; no result of that paper is needed to replace any calculation above. Ordinary recovery follows the Petz convention already specified in first-volume §11; [Petz, *Sufficiency of channels over von Neumann algebras*, QJM 39 (1988), 97–108](https://doi.org/10.1093/qmath/39.1.97). The new assertions are attributed to the supplied research and the stated editorial derivations, not to either external paper.
+
+The supplied decimal replay reports $(\Delta/x^2,\Delta_T/x^2,\Gamma/x^3,\ell_x/x^2)$ tending numerically toward $(2.38629436,1.69314718,2.48528137,0.39052429)$. It also reports limiting risks approximately $(0.38440807,0.37012766)$ and converging finite-copy values. These are numerical illustrations, not interval certificates or proofs of the quantified statements. The analytic derivations in §§383–389 establish those statements. No independent review approval, Lean/kernel verification, frozen coverage or official formal acceptance is claimed by this appendix; parent-owner review and publication remain separate. Original research attribution and the repository source license are preserved; no external manuscript text is reprinted.
+
