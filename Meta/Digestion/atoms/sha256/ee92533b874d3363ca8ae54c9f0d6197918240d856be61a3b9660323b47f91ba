@@ -1,0 +1,8 @@
+**Proposition 179.3 (signed true cold partial trace).** For the physical jumps of Convention 178.1,
+
+$$
+E_c(\rho)\ge E_c^{(1)}(\sigma). \tag{179.3}
+$$
+
+Proof. Pinch in the physical warm occupation basis, by averaging conjugation with $Z\otimes I$. This commutes with $J_c=V\otimes e$ and preserves the cold energy. Convexity lowers it under the pinch. Its warm blocks have masses $r_k$ and normalized cold states $S_k$; their jumps are $e$ or $-e$, whose signs cancel in both mixed traces. Thus the pinched energy is $\sum_k r_kE_c^{(1)}(S_k)\ge E_c^{(1)}(\sum_k r_kS_k)=E_c^{(1)}(\sigma)$. Zero blocks are omitted. This is the all-real proof in §154.1 of the earlier cubic argument in the proof of occupation-transfer Theorem 45.1; it is a separate mechanism from spectator contraction. $\square$
+

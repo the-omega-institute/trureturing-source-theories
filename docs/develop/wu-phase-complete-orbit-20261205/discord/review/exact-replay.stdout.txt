@@ -1,0 +1,4 @@
+PASS original strict faithful root box and actual surplus in (17,19)e-6
+PASS eigenbasis certificate in (-2,-1)e-6
+PASS equatorial certificate above 7e-6 with the exact Pinsker gain
+diagnostics 8.3255042266e-05 3.13742392635e-07 -1.57879161727e-06 7.51732134658e-06

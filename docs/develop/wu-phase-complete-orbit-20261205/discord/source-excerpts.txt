@@ -1,0 +1,60 @@
+Wu v1 Theorem 3.1 (|h|=beta/2, with the declared occupation basis)
+Theorem 3.1   (Sharp  p p -LSI on Qubits) .
+
+ For every  1 < p < ∞ 1<p<\infty , we have that
+
+
+
+ (3.4)
+
+ α p ​ ( ℒ h ( 2 ) ) = p ​ p ′ ​ sinh ⁡ ( h / p ) ​ sinh ⁡ ( h / p ′ ) 2 ​ h ​ sinh ⁡ h . \alpha_{p}(\mathcal{L}_{h}^{(2)})=\frac{pp^{\prime}\,\sinh(h/p)\sinh(h/p^{\prime})}{2h\sinh h}.
+
+
+ In particular,  α 2 ​ ( ℒ h ( 2 ) ) = tanh ⁡ ( h / 2 ) h \displaystyle\alpha_{2}(\mathcal{L}_{h}^{(2)})=\frac{\tanh(h/2)}{h}  and  α 2 ​ ( ℒ 0 ( 2 ) ) = 1 2 \displaystyle\alpha_{2}(\mathcal{L}_{0}^{(2)})=\frac{1}{2} .
+
+
+
+ Proof.
+
+ Suppose that  σ x , σ y , σ z \sigma_{x},\sigma_{y},\sigma_{z}  are the Pauli matrices.
+We assume that  ‖ X ‖ p , σ = 1 \|X\|_{p,\sigma}=1 ,  X > 0 X>0  and let
+Wu v1 original target
+(3.54)
+
+ ℰ s , τ n ε ​ ( x ) ≥ α s ∗ ​ ( β ) ​ Ent s , τ n ε ⁡ ( x ) , \mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x),
+
+
+ where
+
+
+
+ (3.55)
+
+ α s ∗ ​ ( β ) = s ​ s ′ ​ sinh ⁡ ( β / ( 2 ​ s ) ) ​ sinh ⁡ ( β / ( 2 ​ s ′ ) ) β ​ sinh ⁡ ( β / 2 ) , α s ∗ ​ ( 0 ) = 1 2 . \alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}.
+
+
+ Then Conjecture  3.14  holds.
+However, a proof for one qubit is insufficient to establish ( 3.54 ) for arbitrary signs.
+
+
+
+
+
+ 4.  Complete Modified Logarithmic Sobolev Inequalities
+
+
+ In this section, we shall obtain the complete modified logarithmic Sobolev inequalities for the  q q -Araki-Woods Ornstein-Uhlenbeck semigroups via the intertwining property.
+It is worth to point out that Lee, Xu, Youn, and Zhang
+Koashi–Winter v1 Theorem 1 (A=W,B=R,B-prime=C; natural-log rescaling)
+Theorem 1 When ρAB′ is B-complement to ρAB,
+Ef (ρAB) +I←(ρAB′) = S(ρA) (2)
+and
+EC (ρAB) +C←
+D (ρAB′) = S(ρA), (3)
+whereρA ≡ TrB(ρAB) = TrB′ (ρAB′ ).
+Proof . Let ρABB ′ be the pure state satisfying
+TrB(ρABB ′ ) = ρAB′ and TrB′(ρABB ′ ) = ρAB. Take
+an ensemble {pi, |ψi⟩} achieving the minimum in eq. (1).
+Since ∑
+ipi|ψi⟩⟨ψi| = ρAB, there exists a measurement
+{ ˜Mi} on system B′ such that, if applied

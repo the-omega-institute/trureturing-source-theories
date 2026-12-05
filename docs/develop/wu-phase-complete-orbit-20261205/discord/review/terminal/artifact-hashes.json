@@ -1,0 +1,56 @@
+{
+  "artifact_root": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-discord-review-01a1da1d-20261205/attempt-1",
+  "persistent_root": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/wu-discord-audit-20261205",
+  "files": [
+    {
+      "name": "audit.txt",
+      "bytes": 20919,
+      "sha256": "a7b7ea02d629a6b0ffa324ae58c6842884de2f81589d60884bf37308cffbfd65"
+    },
+    {
+      "name": "source-hashes.json",
+      "bytes": 5705,
+      "sha256": "f168594cbd5708c322fc74bd0ed5a77f2501a5119872c61e59ced6650b7f21cd"
+    },
+    {
+      "name": "source-excerpts.txt",
+      "bytes": 47539,
+      "sha256": "a57d626a6f711d4430c2ef1a419125855a65c1f0789d15cf4383b8816747a194"
+    },
+    {
+      "name": "exact-replay.json",
+      "bytes": 4586,
+      "sha256": "f9479ac40ddd3b0d22eaaf808925980b5b459f701943f3ecca84e09d2a689277"
+    },
+    {
+      "name": "exact-replay.stdout.txt",
+      "bytes": 265,
+      "sha256": "4590ae9488553c1b538347cb2b1e7a4f061bcfe770783c4b602cab67d4643482"
+    },
+    {
+      "name": "independent-check.py",
+      "bytes": 4825,
+      "sha256": "f4fe1d344bd01a3923ed307c99c67277af06dd156276ebb4bef008fad00cc80e"
+    },
+    {
+      "name": "independent-check.json",
+      "bytes": 2498,
+      "sha256": "68e03369300110cff8e45dcc0599f574d453d646eaf8da42c1dd6fde478bca73"
+    },
+    {
+      "name": "record-evidence.py",
+      "bytes": 8318,
+      "sha256": "6ec5cab167cba1c7330e9f52a818b51eafeac797c0806ef6ed13154ca37250fa"
+    },
+    {
+      "name": "koashi-winter-v1.pdf",
+      "bytes": 151054,
+      "sha256": "1940353db47bb9f788452160fdf633f55c383b3771b0aeb918b0f722ad1002f6"
+    },
+    {
+      "name": "koashi-winter-v1.txt",
+      "bytes": 32511,
+      "sha256": "16b069e28cd6506f886d492ce0c5492f721b614d204d584d3e81f68a675914a0"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+Independent audit: two-qubit Wu v1 (3.54)Preliminary verdict: the variational strategy is sound, and the equatorial-coherence estimate has the right constant under natural-log entropy conventions. There are, however, several hypotheses that must be made explicit. More importantly, there is a stronger route than the Pinsker certificate: use the exact binary Holevo information of the conditional warm qubit, rather than its quadratic lower bound.The distinction between a negative lower certificate and a negative original Wu deficit is essential. The proposed fixture establishes the former, not the latter. Nothing in the argument as stated closes the arbitrary-complex-sign problem.1. Relative-entropy decomposition: correctWrite  $d_2=I_W/2$ , and use natural logarithms. Then
+$$D(\rho\Vert d_2\otimes\sigma)
+ =\ln2+S(\sigma)-S(\rho).$$
+For a cold POVM  $\{M_i\}$ , put
+$$p_i=\operatorname{Tr}[(I\otimes M_i)\rho],
+\qquad
+\tau_i=
+\frac{\operatorname{Tr}_C[(I\otimes M_i)\rho]}{p_i}.$$
+Since  $D(\tau_i\Vert d_2)=\ln2-S(\tau_i)$ ,
+$$\begin{aligned}
+&\sum_i p_iD(\tau_i\Vert d_2)+D_M\\
+&=\ln2-\sum_i p_iS(\tau_i)
+ +\sum_i p_iS(\tau_i)-S(\rho)+S(\sigma)\\
+&=D(\rho\Vert d_2\otimes\sigma).
+\end{aligned}$$
+This is an exact identity, not an inequality.There is an important entropy-unit qualification. If entropy is measured in bits, the first term is  $1$ , not  $\ln2$ , and the Pinsker constant below must also change. The displayed identities are mutually consistent with natural logarithms.2. The variational direction: correct, but easy to reverseLet
+$$I(W:C)_\rho=S(W)+S(C)-S(WC).$$
+For a measurement outcome register  $Y$ ,
+$$I(W:Y)=S(W)-\sum_i p_iS(\tau_i).$$
+Consequently,
+$$\boxed{D_M=I(W:C)-I(W:Y).}$$
+Thus minimizing  $D_M$  means maximizing the classical mutual information extracted by a cold measurement.For a purification  $|\Psi\rangle_{WCR}$ , rank-one POVMs on  $C$  prepare pure-state ensembles of  $\rho_{WR}$ . Conversely, HJW realizes every such ensemble. Therefore,
+$$\inf_{\{M_i\}}D_M
+ =
+E_F(W:R)-S(\rho)+S(\sigma).$$
+Rank-one refinement is legitimate here: refining a POVM cannot decrease the accessible classical mutual information, by data processing.The sign in the proposed Wu bound is
+$$\Delta\geq
+\delta_{16}(\sigma)+\theta E_w-\alpha D_M.$$
+Since  $\alpha>0$ , the best certificate is obtained by minimizing  $D_M$ , equivalently maximizing accessible information. Hence the Koashi–Winter substitution has the correct direction.In particular, one does not need to assert that every POVM has the same  $D_M$ . The point is that the original inequality holds for every POVM, so one is free to select the minimizing one.3. Local-CPTP monotonicity of  $E_w$ The proposed Stinespring argument is valid with a slightly more precise formulation.Suppose
+$$\Phi_C(\rho)=\operatorname{Tr}_E[V\rho V^*],$$
+where  $V:C\rightarrow C'\otimes E$  is an isometry.First,
+$$E_w((I\otimes V)\rho(I\otimes V^*))=E_w(\rho)$$
+by tensor-isometry invariance.Write the resulting state as  $\omega_{WC'E}$ . Twirling the discarded subsystem gives
+$$\mathcal T_E(\omega)
+ =
+\int_{\mathcal U(E)}
+ (I\otimes U)\omega(I\otimes U^*)\,dU
+ =
+\operatorname{Tr}_E(\omega)\otimes\frac{I_E}{d_E}.$$
+Convexity and cold-unitary invariance imply
+$$E_w\left(
+\operatorname{Tr}_E(\omega)\otimes\frac{I_E}{d_E}
+\right)
+\leq E_w(\omega).$$
+Finally, the maximally mixed ancilla is a convex mixture of pure ancillas. Tensor-isometry invariance and convexity give
+$$E_w(\eta\otimes I_E/d_E)\leq E_w(\eta).$$
+Together these establish
+$$\boxed{
+E_w((I_W\otimes\Phi_C)\rho)\leq E_w(\rho).
+}$$
+This proof does not require the channel to be unital, invertible, or a mixture of unitaries.Hypothesis to retain: the unitary-invariance axiom must apply to the enlarged cold system  $C'\otimes E$ , not merely to unitaries on the original two-dimensional cold space. If the stated axioms only concern the original cold representation, the Stinespring extension needs a separate justification.The corresponding assertion for  $E_c$  is not independently established by this argument. It uses a different mechanism, namely warm occupation pinching. Its validity depends on the precise definition of  $E_c$ , including how the signed  $+e$  and  $-e$  blocks enter the pinching and whether the pinching is indeed a convex mixture of allowed warm symmetries.4. Equatorial measurement: factor auditTake the cold eigenbasis with
+$$\sigma=\begin{pmatrix}s_0&0\\0&s_1\end{pmatrix},
+\qquad Q=|0\rangle\langle0|.$$
+Define the warm-operator block
+$$X=(I_W\otimes Q)\rho(I_W\otimes(I-Q)).$$
+The cold marginal being diagonal implies
+$$\operatorname{Tr}_W X=0.$$
+Consider the actual equatorial projectors
+$$P_\pm(\phi)=\frac12
+\left(I\pm(e^{i\phi}|0\rangle\langle1|
++e^{-i\phi}|1\rangle\langle0|)\right).$$
+They are valid rank-one POVM effects, and their outcome probabilities are exactly  $1/2$ . The conditional warm states are
+$$\tau_\pm=\tau_W\pm H_\phi,
+\qquad
+H_\phi=e^{i\phi}X+e^{-i\phi}X^*.$$
+Here  $H_\phi$  is Hermitian and traceless.Quantum Pinsker, with natural logarithms, gives
+$$\begin{aligned}
+I(W:Y_\phi)
+&=\frac12D(\tau_+\Vert\tau_W)
+ +\frac12D(\tau_-\Vert\tau_W)\\
+&\geq\frac12\|H_\phi\|_1^2.
+\end{aligned}$$
+For a traceless Hermitian two-dimensional matrix,
+$$\frac12\|H_\phi\|_1^2=\operatorname{Tr}(H_\phi^2).$$
+Expanding,
+$$\operatorname{Tr}(H_\phi^2)
+=
+2\|X\|_{\mathrm{HS}}^2
++2\operatorname{Re}
+\left(e^{2i\phi}\operatorname{Tr}(X^2)\right).$$
+Therefore,
+$$\boxed{
+\max_\phi I(W:Y_\phi)
+\geq
+2\|X\|_{\mathrm{HS}}^2+2|\operatorname{Tr}(X^2)|.
+}$$
+The coefficient 2 is correct.There are two subtleties worth preserving:If the Hermitian difference means  $H_\phi=(\tau_+-\tau_-)/2$ , the stated  $1/2$  coefficient is correct. If it means the full difference  $\tau_+-\tau_-$ , the Pinsker coefficient is  $1/8$ , not  $1/2$ .The maximizing phase is physically accessible. The entire equator is available, and the phase  $2\phi$  ranges over the whole circle. There is no additional restriction from positivity or from the cold eigenbasis.In particular, the  $|\operatorname{Tr}X^2|$  term must not be discarded merely because  $X$  is not Hermitian.5. The Ky Fan stepThe proposed estimate is
+$$\|X\|_{\mathrm{HS}}^2\geq z(g-z),
+\qquad z=s-L,\quad g=\lambda_2-\lambda_3.$$
+I would retain this as a conditional lemma rather than claim an independent verification of it.The prompt does not give the precise definitions relating  $s,L$  to the compression of  $\rho$ , or the ordering and admissible range of the four  $\lambda_j$ . Those are necessary to check the Ky Fan extremization and its equality cases.For the transfer, the required hypotheses should explicitly include: $\lambda_1\geq\lambda_2\geq\lambda_3\geq\lambda_4>0$ ;the precise identification of  $s$  and  $L$ ;the admissible interval for  $z$ ;the fact that  $Q$  is the spectral projection of the cold marginal, rather than an independently optimized rank-two projection.Assuming the stated sharp inequality with those hypotheses, the resulting certificate is
+$$I(W:Y_{\phi_*})\geq
+2z(g-z)+2|\operatorname{Tr}X^2|.$$
+That implication is correct.Notice that the spectral gap contributes through  $z(g-z)$ , whereas the additional trace-square contribution is sensitive to the complex orientation of the coherence. They are different sources of information.6. A substantially stronger condition: exact qubit Holevo curvatureThis is the most useful improvement I find.The Pinsker estimate replaces the actual binary mutual information by a universal quadratic lower bound. But the warm system is itself a qubit. Its entropy is known exactly, and its curvature can be substantially greater than the Pinsker constant when the warm marginal is biased.Write
+$$\tau_W=\frac{I+\mathbf r\cdot\boldsymbol\sigma}{2},
+\qquad
+H_\phi=\frac{\mathbf h_\phi\cdot\boldsymbol\sigma}{2}.$$
+The two conditional states have Bloch vectors
+$$\mathbf r+\mathbf h_\phi,\qquad
+\mathbf r-\mathbf h_\phi.$$
+Define
+$$b(t)=-t\ln t-(1-t)\ln(1-t).$$
+The exact mutual information of this projective measurement is
+$$\boxed{
+\begin{aligned}
+\chi_\phi={}&
+b\left(\frac{1+|\mathbf r|}{2}\right)\\
+&-\frac12b\left(\frac{1+|\mathbf r+\mathbf h_\phi|}{2}\right)\\
+&-\frac12b\left(\frac{1+|\mathbf r-\mathbf h_\phi|}{2}\right).
+\end{aligned}
+}$$
+There is no approximation here. Positivity of the original state ensures that both conditional Bloch vectors lie in the unit ball.The Pinsker bound is just one lower estimate for this expression.A useful strong-convexity refinementLet  $f(\mathbf r)=-S((I+\mathbf r\cdot\sigma)/2)$ . Its Hessian has:
+$$\begin{aligned}
+\text{radial eigenvalue}&=\frac{1}{1-|\mathbf r|^2},\\
+\text{transverse eigenvalue}&=
+\frac{\operatorname{atanh}|\mathbf r|}{|\mathbf r|}.
+\end{aligned}$$
+Both approach 1 at the maximally mixed state, and both are strictly greater than 1 away from it.Suppose the entire segment
+$$\{\mathbf r+t\mathbf h_\phi:-1\leq t\leq1\}$$
+satisfies
+$$|\mathbf r+t\mathbf h_\phi|\geq r_0>0.$$
+Then
+$$\chi_\phi\geq
+\frac{m(r_0)}{2}|\mathbf h_\phi|^2,$$
+where
+$$m(r_0)=
+\min\left\{
+\frac1{1-r_0^2},
+\frac{\operatorname{atanh}r_0}{r_0}
+\right\}>1.$$
+Compare this with Pinsker:
+$$\chi_\phi\geq\frac12|\mathbf h_\phi|^2.$$
+Thus the improvement is strict whenever the segment stays away from the maximally mixed state.This is particularly relevant to the proposed warm-classical fixture.Application to the fixtureFor
+$$\rho=\frac19|0\rangle\langle0|\otimes\tau_0
++\frac89|1\rangle\langle1|\otimes\tau_1,$$
+the warm marginal has eigenvalues  $1/9,8/9$ , hence
+$$|\mathbf r|=\frac79.$$
+The weighted cold off-diagonal contributions cancel in  $\sigma$ , while the warm-conditioned off-diagonal contributions do not.In the notation of the question,
+$$X=\begin{pmatrix}
+8c/9&0\\
+0&-8c/9
+\end{pmatrix}$$
+(up to the choice of cold eigenbasis ordering).Consequently, the equatorial perturbation is parallel to the warm Bloch vector. For the maximizing phase,
+$$|\mathbf h_{\phi_*}|=\frac{32|c|}{9}.$$
+Since the perturbation is small, the segment remains close to radius  $7/9$ . The radial entropy curvature at that radius is
+$$\frac{1}{1-(7/9)^2}=\frac{81}{32}.$$
+Thus the local quadratic mutual-information coefficient is approximately  $81/32$  times the Pinsker coefficient, not merely the Pinsker coefficient.Stronger structural certificateFor this fixture, the exact binary entropy expression should be used directly. It exploits the large warm occupation bias, which the dimension-free Pinsker estimate entirely ignores.This is a genuine improvement in the lower certificate, not a change to the original Wu deficit.7. An even stronger optimization: do not restrict to equatorial measurementsThe equatorial family is convenient because it gives equal outcome probabilities and a particularly clean coherence formula.But the Koashi–Winter optimization permits every rank-one cold POVM.For any cold projective measurement in direction  $\mathbf n\in S^2$ , calculate
+$$p_\pm(\mathbf n),\qquad
+\tau_\pm(\mathbf n).$$
+Then form the exact quantity
+$$\chi(\mathbf n)
+=
+S(\tau_W)
+-\sum_{\pm}p_\pm(\mathbf n)S(\tau_\pm(\mathbf n)).$$
+This gives
+$$\sup_{\mathrm{POVM}}I(W:Y)
+\geq
+\max_{\mathbf n\in S^2}\chi(\mathbf n).$$
+It follows that
+$$D_M\leq
+I(W:C)-\max_{\mathbf n\in S^2}\chi(\mathbf n).$$
+The Wu inequality therefore yields the stronger lower certificate
+$$\boxed{
+\Delta\geq
+\delta_{16}(\sigma)+\theta E_w
+-\alpha I(W:C)
++\alpha\max_{\mathbf n\in S^2}\chi(\mathbf n).
+}$$
+This is particularly attractive because it is an exact, finite-dimensional, two-parameter optimization. It requires no assumption that the optimal measurement is equatorial.I would use the equatorial expression as an analytic lower bound and the full projective optimization as the stronger pointwise condition on the faithful box.One qualification: projective measurements need not attain the accessible-information optimum for every qubit ensemble. That does not affect this inequality. The maximum over projective measurements is a lower bound on the maximum over all POVMs, which is exactly the direction needed.8. What the proposed fixture establishesThe fixture illustrates an important distinction between two measurements:In the cold eigenbasis, the warm conditional states coincide, so the measured mutual information is zero.In an appropriate equatorial basis, the warm conditional states separate, producing strictly positive mutual information.The reason is that the warm-classical decomposition retains different cold coherences in its two warm sectors, even though their weighted sum cancels in the cold marginal.This demonstrates that a cold-eigenbasis-only certificate can miss useful information.It does not demonstrate a negative  $\Delta$ . In particular, a negative value of
+$$\delta_{16}(\sigma)+\theta E_w-\alpha D_M$$
+only means that this particular lower estimate does not prove positivity.The distinction remains important even after the exact Holevo improvement: a negative improved certificate is still not a counterexample to the original inequality.9. Remaining proof obligationsComponentAudit resultRelative-entropy decompositionCorrectKoashi–Winter variational directionCorrectHJW rank-one refinementCorrectStinespring local-CPTP contractionCorrect with enlarged-system invarianceWarm occupation pinch for  $E_c$ Needs explicit signed-block derivationEquatorial probabilitiesExactly  $1/2$ Quantum Pinsker coefficientCorrect for natural logsTrace-square phase optimizationCorrectKy Fan boundRequires its full spectral hypothesesExact Holevo refinementEstablishedArbitrary-complex Wu signUnresolvedThere is also a coefficient check worth preserving. With the supplied constants,
+$$\frac{\alpha}{A_w}
+=
+\frac{255}{468}
+=\frac{85}{156},$$
+so
+$$\boxed{\theta=\frac{71}{156}>0.}$$
+This confirms that the  $E_w$  contribution has a positive coefficient. It also means that the stronger accessible-information estimate can only improve the certificate through the  $-\alpha D_M$  term; it does not change the sign or interpretation of the  $E_w$  contribution.10. Recommended next mathematical stepI would not spend the next round trying to sharpen the universal Pinsker constant.The better target is a warm-polarization-sensitive accessible-information inequality.For each faithful state in the box, compute or bound
+$$\mathcal A(\rho)=
+\max_{\mathbf n\in S^2}
+\left[
+S(\tau_W)-\sum_\pm p_\pm(\mathbf n)
+S(\tau_\pm(\mathbf n))
+\right].$$
+Then use
+$$\Delta\geq
+\delta_{16}(\sigma)+\theta E_w
+-\alpha[I(W:C)-\mathcal A(\rho)].$$
+The analytic version should exploit the warm Bloch radius and the direction of the coherence perturbation. The numerical or interval-certified version should optimize over the actual projective measurement sphere, rather than use the cold eigenbasis or a fixed equatorial phase.Final assessment: The transfer's information-theoretic backbone survives the factor and variational-direction audit. The equatorial Pinsker estimate is valid, and its phase optimization is physically realizable. The most promising strengthening is exact qubit entropy curvature, especially for warm-biased states such as the proposed fixture. The outstanding obstacle is no longer the existence of an informative cold measurement; it is proving a sufficiently strong uniform lower certificate over every faithful complex state, while retaining the original signed Wu expression.

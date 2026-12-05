@@ -1,0 +1,38 @@
+**Theorem 180.1 (POVM identity and cut).** Let $M=(M_i)$ be any finite cold POVM. Put $p_i=\operatorname{Tr}(\sigma M_i)$ and $p_i\tau_i=\operatorname{Tr}_C[(I\otimes M_i)\rho]$, omitting zero masses. Define
+
+$$
+\begin{gathered}
+E_w^M=\sum_i p_iE_w^{(1)}(\tau_i),\quad
+R_M=E_w^M-A_w\sum_i p_iD_{\rm rel}(\tau_i\Vert d_w)\ge0,\\
+G_c=E_c(\rho)-E_c^{(1)}(\sigma)\ge0,\quad
+L_M=\sum_i p_iS(\tau_i)-S(\rho)+S(\sigma)\ge0.
+\end{gathered}
+$$
+
+Then $E_w^M\le E_w(\rho)$ and the following exact identity and lower bound hold:
+
+$$
+\begin{aligned}
+\Delta={}&\delta_c+G_c+\vartheta E_w
+ +(1-\vartheta)(E_w-E_w^M)+(1-\vartheta)R_M-\alpha L_M,\\
+\Delta\ge{}&\delta_c+\vartheta E_w
+ +(1-\vartheta)(E_w-E_w^M)-\alpha L_M. \tag{180.1}
+\end{aligned}
+$$
+
+Proof. Each unnormalized conditional is positive: its partial trace also equals that of $(I\otimes\sqrt{M_i})\rho(I\otimes\sqrt{M_i})$. The measurement channel produces the flagged density $\sum_i p_i\tau_i\otimes|i\rangle\langle i|$; direct-sum powers give exactly $E_w^M$, and Theorem 179.2 proves its contraction. The one-mode theorem gives $R_M\ge0$.
+
+The true warm field is retained in the linear chain. Positivity gives $\operatorname{supp}\rho\subseteq W\otimes\operatorname{supp}\sigma$, and $\sum_i p_i\tau_i=\tau$. Hence, on that support,
+
+$$
+\begin{aligned}
+D_{\rm rel}(\rho\Vert d_w\otimes\sigma)
+ &=-S(\rho)-\operatorname{Tr}(\tau\log d_w)+S(\sigma)\\
+ &=\sum_i p_iD_{\rm rel}(\tau_i\Vert d_w)+L_M,\\
+D_{\rm rel}(\rho\Vert D)
+ &=D_{\rm rel}(\sigma\Vert d_c)+D_{\rm rel}(\rho\Vert d_w\otimes\sigma).
+\end{aligned} \tag{180.2}
+$$
+
+Indeed a vector in $W\otimes\ker\sigma$ has zero quadratic form under the positive $\rho$ and is annihilated by it, proving the support assertion. With $I(W:C)=S(\tau)+S(\sigma)-S(\rho)$ and $I(W:M)=S(\tau)-\sum_i p_iS(\tau_i)$, one has $L_M=I(W:C)-I(W:M)\ge0$ by relative-entropy data processing. Substitution in the original deficit yields (180.1). At a cold eigenbasis measurement $L_M=S(P_\sigma)-S(\rho)$; the exact gains and conditional remainder of cubic §46.1 are recovered. $\square$
+

@@ -1,0 +1,32 @@
+{
+  "terminal_chunk": {
+    "id": "chatcmpl_dbe55b86-46c6-41c6-8034-a62c5e6d24ef",
+    "object": "chat.completion.chunk",
+    "created": 1796455460,
+    "model": "oracle/chrono-chatgpt-pro-pool",
+    "choices": [
+      {
+        "index": 0,
+        "delta": {},
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 513,
+      "completion_tokens": 3834,
+      "total_tokens": 4347
+    },
+    "oracle": {
+      "task_id": "dbe55b86-46c6-41c6-8034-a62c5e6d24ef",
+      "conversation_id": null,
+      "pool": "chrono-chatgpt-pro-pool",
+      "model_label": "chatgpt-6-pro",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro",
+      "chatgpt_url": "https://chatgpt.com/c/6b13bc2a-5810-83ec-b4b7-2b18f8e82f7a",
+      "usage_estimated": true
+    }
+  },
+  "stream_sha256": "660fc9a5730850f3235faee228093a73f8c9819ce1a913c3d2eb6d2a6e6d0692",
+  "scope": "variational direction, factor and Stinespring route; imported spectral premise not independently verified; two corrections explicitly in manuscript"
+}

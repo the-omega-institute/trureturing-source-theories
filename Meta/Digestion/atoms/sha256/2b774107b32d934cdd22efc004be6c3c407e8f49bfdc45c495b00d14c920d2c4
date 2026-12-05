@@ -1,0 +1,30 @@
+**Theorem 181.1 (attained entropy optimum and dual).** Purify the same density on $WCR$, and let $\omega_{WR}=\operatorname{Tr}_C|\Psi\rangle\langle\Psi|$. The entanglement of formation is the convex roof of the warm reduced entropy of pure ensembles of $\omega_{WR}$. Then
+
+$$
+\begin{gathered}
+L_*:=\min_M L_M=E_F(\omega_{WR})-S(\rho)+S(\sigma),\\
+\Delta\ge\delta_c+\vartheta E_w-\alpha L_*. \tag{181.1}
+\end{gathered}
+$$
+
+For a qubit $C$, the minimum is attained with at most four rank-one effects. In any cold Pauli coordinates define
+
+$$
+B(n)=\operatorname{Tr}_C[(I\otimes(I+n\cdot\boldsymbol\sigma))\rho],\quad
+q(n)=\operatorname{Tr}B(n),\quad
+f(n)=q(n)S(B(n)/q(n)),\quad |n|=1,
+$$
+
+with value zero when $q(n)=0$. If $\operatorname{conv}_{S^2}f(0)$ denotes the least average of $f(n_i)$ over convex combinations with $\sum_iw_in_i=0$, then
+
+$$
+E_F(\omega_{WR})=\operatorname{conv}_{S^2}f(0)
+=\max_{b\in\mathbb R^3}\min_{|n|=1}\{f(n)-b\cdot n\}. \tag{181.2}
+$$
+
+The dual maximum is attained.
+
+Proof. Refining an effect into rank-one effects cannot increase average conditional entropy, by concavity. A rank-one measurement on the purifying system $C$ gives a pure ensemble of $\omega_{WR}$; conversely HJW realizes every pure ensemble by such a POVM on $\operatorname{supp}\sigma$, extended arbitrarily on its kernel. This is Koashi–Winter Theorem 1, equation (2), with $A=W$, $B=R$ and $B'=C$, rescaled to natural-log entropy; $C$ is the measured purifying factor. Dropping only the nonnegative warm drop in (180.1), and minimizing its loss, proves (181.1).
+
+Write each rank-one effect $w_i(I+n_i\cdot\boldsymbol\sigma)$, with $w_i\ge0$, $|n_i|=1$. Completeness is exactly $\sum_iw_i=1$, $\sum_iw_in_i=0$, and the cost is $\sum_iw_if(n_i)$. The perspective is continuous even when $q=0$, since $0\le f\le q\log2$. The convex hull of the compact graph $(n,f(n))$ is compact; its lower roof on the unit ball is finite and convex. At the interior point $0$ it has a finite subgradient $b$. A minimizing convex combination lies entirely on its supporting affine hyperplane: every graph point is above the plane, so an average on the plane uses contact points. Carathéodory on that hyperplane of dimension at most three gives at most four contact points. Their weights are the desired POVM. The supporting inequality also proves both equality in the dual formula and attainment at $b$. $\square$
+

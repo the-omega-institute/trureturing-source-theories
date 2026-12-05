@@ -1,0 +1,12 @@
+**Proposition 185.1 (physical complex extension).** The strict signs and original positivity in (184.2) persist on a nontrivial isospectral family with exactly the same cold marginal, classical in neither subsystem for every sufficiently small nonzero parameter.
+
+Proof. In cold-block order write the fixture as $\begin{pmatrix}A&X\\X^\ast&B\end{pmatrix}$, where $A=s\operatorname{diag}(w,1-w)$, $B=(1-s)\operatorname{diag}(w,1-w)$ and $X=\operatorname{diag}(8wc,-(1-w)c)$ is nonzero and trace zero. Conjugate by the physical block unitary $U_\eta=\operatorname{diag}(I,R_\eta)$, with
+
+$$
+R_\eta=\begin{pmatrix}\cos\eta&i\sin\eta\\i\sin\eta&\cos\eta\end{pmatrix}.
+$$
+
+The blocks become $A$, $XR_\eta^\ast$, $R_\eta X^\ast$, $R_\eta BR_\eta^\ast$. Their traces give the same diagonal cold masses; the off-block has trace $\cos\eta\operatorname{Tr}X=0$. The spectrum and faithfulness are preserved exactly by conjugation. The two eigenbasis conditional spectra, hence $L_{\rm eig}$, are unchanged. Define $B_X(\eta)$ using the actual fixed $X$-basis information, rather than keeping $16c^2$ as an unproved uniform bound. At zero it is at least the strict lower value in (184.2). Functional calculus, entropy, and the actual physical energies are continuous, so $B_{\rm eig}(\eta)<0$ and $B_X(\eta)>7\cdot10^{-6}$, and hence $\Delta(\rho_\eta)>0$, on some interval about zero. No numerical radius is asserted.
+
+A cold classical basis must diagonalize the simple unchanged cold marginal, but its cross block is nonzero. A warm classical basis must simultaneously diagonalize $A$ and $R_\eta BR_\eta^\ast$. These have simple spectra and do not commute when $\sin\eta\cos\eta\ne0$. Thus neither subsystem is classical for sufficiently small nonzero $\eta$. This is a physical continuity class, not a replacement density with a surrogate marginal. $\square$
+

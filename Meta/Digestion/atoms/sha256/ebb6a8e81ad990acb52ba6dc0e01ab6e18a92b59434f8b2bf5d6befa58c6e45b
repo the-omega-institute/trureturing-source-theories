@@ -1,0 +1,24 @@
+**Theorem 183.1 (projective information estimates).** In any cold Pauli coordinates put $b_j=\operatorname{Tr}(\sigma\sigma_j)$ and $K_j=\operatorname{Tr}_C[(I\otimes\sigma_j)\rho]-b_j\tau$. These are trace-zero Hermitian warm qubit matrices. Let $G_{jk}=\operatorname{Tr}(K_jK_k)$, a real symmetric positive semidefinite $3\times3$ matrix. If $\sigma$ is faithful, then
+
+$$
+\max_M I(W:M)\ge
+\lambda_{\max}\bigl((I-bb^T)^{-1/2}G(I-bb^T)^{-1/2}\bigr). \tag{183.1}
+$$
+
+In the actual cold eigenbasis let $X$ be the warm $2\times2$ off-block of $\rho$ between its two cold lines. Then
+
+$$
+\max_\phi I(W:M_\phi)\ge2\|X\|_{\rm HS}^2+2|\operatorname{Tr}X^2|. \tag{183.2}
+$$
+
+For $m=2$, $L=\lambda_3+\lambda_4$, $z=s-L$, $s=\lambda_{\min}\sigma$, and $g=\lambda_2-\lambda_3>0$, Theorem 170.1 of [#454](https://github.com/the-omega-institute/trureturing-source-theories/pull/454) gives the exact compatible minimum $\|X\|_{\rm HS}^2\ge z(g-z)$ on $0\le z\le g$, $s\le1/2$. Thus (183.2) is at least $2z(g-z)+2|\operatorname{Tr}X^2|$ on that interval. The joint spectrum and actual cold marginal are the ones of this density.
+
+Proof. Set $K(n)=\sum_jn_jK_j$ for a real unit vector $n$. Its projective measurement has masses $(1\pm b\cdot n)/2$ and conditional deviations from $\tau$ equal to $\pm K(n)/(1\pm b\cdot n)$. Quantum Pinsker with natural logs and unhalved trace norm, $D(R\Vert S)\ge\|R-S\|_1^2/2$, and the trace-zero qubit identity $\|K\|_1^2=2\|K\|_{\rm HS}^2$, give
+
+$$
+I(W:M_n)\ge\frac{\|K(n)\|_{\rm HS}^2}{1-(b\cdot n)^2}
+=\frac{n^TGn}{n^T(I-bb^T)n}.
+$$
+
+Faithfulness makes the denominator positive definite. Its largest generalized Rayleigh quotient proves (183.1), the exact optimum of this quadratic lower certificate. In the cold eigenbasis $\operatorname{Tr}X=0$. Equatorial projectors have masses $1/2$ and warm states $\tau\pm H_\phi$, with $H_\phi=e^{i\phi}X+e^{-i\phi}X^\ast$ (up to phase relabeling). Pinsker yields $I(W:M_\phi)\ge\|H_\phi\|_{\rm HS}^2$. Expanding and maximizing the phase gives $2\|X\|_{\rm HS}^2+2|\operatorname{Tr}X^2|$. The cited exact displacement theorem supplies the final substitution; no entropy-envelope bound is used to prove it here. If $\sigma$ is pure, positivity forces a product density and all $K_j$ vanish. $\square$
+

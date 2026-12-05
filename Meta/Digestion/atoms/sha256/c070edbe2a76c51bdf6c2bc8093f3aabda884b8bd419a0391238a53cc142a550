@@ -1,0 +1,8 @@
+**Theorem 179.2 (arbitrary spectator CPTP contraction).** For every finite-dimensional cold CPTP map $\Phi:C\to C'$ and density $\rho$,
+
+$$
+E_w((\operatorname{id}_W\otimes\Phi)(\rho))\le E_w(\rho). \tag{179.2}
+$$
+
+Proof. Implement $\Phi$ by a Stinespring isometry $U:C\to C'\otimes F$, followed by $\operatorname{Tr}_F$. Let $\widetilde\rho=(I\otimes U)\rho(I\otimes U^\ast)$. Lemma 179.1 preserves its energy. Haar twirling on $F$ produces $\eta\otimes I_F/\dim F$, where $\eta=(\operatorname{id}\otimes\Phi)(\rho)$. Every conjugate has energy $E_w(\widetilde\rho)$, so convexity bounds the twirled energy above by that number. Equation (179.1) identifies the twirled energy with $E_w(\eta)$, proving the direction claimed. The spectator formula is defined on every finite extension; no unitality or random-unitary representation of $\Phi$ is assumed. $\square$
+

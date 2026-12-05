@@ -1,0 +1,12 @@
+**Theorem 183.2 (sharp universal coefficient).** For every two-qubit density,
+
+$$
+\max_M I(W:M)\ge\frac23\|\rho-\tau\otimes\sigma\|_{\rm HS}^2. \tag{183.3}
+$$
+
+The universal constant $2/3$ cannot be increased.
+
+Proof. The denominator of the Rayleigh quotient in Theorem 183.1 is at most one on unit vectors, so its maximum is at least $\operatorname{Tr}G/3$. The Pauli expansion $\rho-\tau\otimes\sigma=\tfrac12\sum_jK_j\otimes\sigma_j$ gives $\operatorname{Tr}G=2\|\rho-\tau\otimes\sigma\|_{\rm HS}^2$. The pure-marginal case is zero. For sharpness take $\rho_\epsilon=(I+\epsilon\sum_j\sigma_j\otimes\sigma_j)/4$, $0<\epsilon<1/3$. Its eigenvalues are $(1-3\epsilon)/4$ and $(1+\epsilon)/4$ three times, and both marginals are $I/2$. Every rank-one cold effect produces a warm state with Bloch length $\epsilon$. Entropy concavity under refinement shows the global optimum is exactly $\log2-h((1+\epsilon)/2)=\epsilon^2/2+O(\epsilon^4)$. The squared correlation norm is $3\epsilon^2/4$. Their ratio tends to $2/3$, proving sharpness, without asserting equality for a nonzero finite correlation. $\square$
+
+These gains can be inserted into $\Delta\ge\delta_c+\vartheta E_w-\alpha I(W:C)+\alpha I(W:M)$, or evaluated in the full cut with its own energy drop. The eigenbasis and equatorial experiments may be compared and the better certificate selected; their gains are not added as if obtained by one experiment.
+

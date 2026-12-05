@@ -1,0 +1,375 @@
+Independent review: cold measurements in the physical Wu deficit
+Date: 2026-12-05
+Verdict: APPROVE, within the stated two-qubit certificate scope.
+
+The proposed POVM and displacement certificates genuinely bound the original
+signed deficit in the declared occupation gauge. The exact fixture replay
+passes, the original fixture has positive actual signed deficit, and the
+same-marginal complex isospectral extension is valid. This does not prove
+nonnegativity throughout the remaining faithful box or settle Wu (3.54).
+No mathematical repair of the submitted proof is required.
+
+This verdict is my own derivation and source/replay review. The supplied Pro
+note is fallible advisory material, not an authority. Its replacement of d_2
+by I/2 and its one-way ancillary inequality are not used. The separate active
+research worker's output was not consulted or incorporated. No agent was
+spawned, no repository was edited, and no Lean execution or publication occurred.
+
+1. Inputs and physical normalization
+
+Reviewed author proof.txt SHA-256:
+193b51e560af833d6aa4cfe06be50b1effd1a63d29b063fc25578f9fca0a1cf2
+Reviewed author replay.py SHA-256:
+8496c895eb3e8f7c8adfa675e69d25b59d5a6fef483e6c8c30c55f00a019542b
+
+Theory was read at the required immutable revision
+e8b6a13f30565ab3808f57664a5ca8c1f51775ab. The inspected main-repository
+revision is ff5cc20af238d94fae6537e4e06d3f1e61112957. Source bytes, full hashes,
+working-file/pin comparisons and original-publication URLs are recorded in
+source-hashes.json; relevant literal excerpts are in source-excerpts.txt.
+All inspected Theory and main working files matched their pinned bytes.
+
+Wu v1 (2.1), (2.4), (3.54)-(3.55), the all-real volume Lemmas 3.1-3.2,
+and continuation III (101.2), (153.1)-(153.2) agree as follows. With
+p'=p/(p-1), t_j=exp(beta_j/p), gamma_j=pp'/[2(1+t_j^p)],
+
+ A_p(beta)=pp' sinh(beta/(2p)) sinh(beta/(2p'))/[beta sinh(beta/2)],
+ A_p(0)=1/2,
+
+ E_j(Y)=gamma_j Tr Y(t_j^p J_j J_j*+J_j* J_j)
+   -gamma_j t_j^(p-1) Tr(Y^(1-1/p) J_j Y^(1/p) J_j*)
+   -gamma_j t_j Tr(Y^(1/p) J_j Y^(1-1/p) J_j*).
+
+These are ordinary traces on the actual normalized density, with positive
+powers also at zero eigenvalues. Both mixed traces have negative coefficients;
+the other terms are linear. In warm-first order the jumps remain literally
+J_w=e tensor I and J_c=Z tensor e, e=|0><1|, Z=diag(1,-1).
+Replacing Z by I gives the commuting-sign case.
+
+For clarity about the source frame: Wu's recursive representation has backward
+strings. At two CAR sites, W=diag(1,1,1,-1) transports its jumps e tensor Z,
+I tensor e to these forward-string jumps. W commutes with D and all its
+powers, so conjugating both the input and generator preserves the full energy,
+Gibbs field and mass entropy. Theory Theorem 80.2 and Wu (3.22)-(3.27) give
+this exact identification. Partial traces must be computed in the declared
+gauge; they are not asserted invariant under this nonlocal conjugation.
+
+For a nonzero positive source observable H, set G=D^(1/(2p)), M=GHG,
+T=Tr M^p, rho=M^p/T. The original homogeneous source deficit is T Delta(rho).
+Conversely H=D^(-1/(2p)) rho^(1/p) D^(-1/(2p)) realizes every density at
+T=1. Thus proving a lower bound on this Delta is a real source transfer.
+
+A_p decreases with beta, so alpha=A_p(beta_c)<=A_w=A_p(beta_w), and
+theta=1-alpha/A_w belongs to [0,1). At p=3 and cube-root odds (2,16),
+ d_w=diag(1,8)/9, d_c=diag(1,4096)/4097,
+ alpha=255/(1456 log 2), A_w=9/(28 log 2), theta=71/156.
+The Gibbs reference d_w must not be replaced by I/2.
+
+2. Spectator CPTP contraction and the separate signed cold comparison
+
+Lieb joint concavity applies to Tr(Y^a J Y^(1-a) J*) for 0<a<1. Hence
+the displayed energy is convex, degree-one homogeneous and continuous on PSD
+matrices. Its warm form extends without change to any finite spectator space.
+
+For a cold Stinespring isometry V, positive powers obey
+(VYV*)^a=VY^aV* on the enlarged space, with zero on the complement.
+Intertwining J_w gives exact isometric energy invariance. Twirling the discarded
+environment leaves Tr_E(omega) tensor I_E/d_E and, by convexity and invariance
+under spectator unitaries, cannot increase the warm energy. Finally,
+(eta tensor r)^a=eta^a tensor r^a gives
+
+ Tr[(eta tensor r)^a (J_w tensor I)
+     (eta tensor r)^(1-a) (J_w* tensor I)]
+ =Tr[eta^a J_w eta^(1-a) J_w*] Tr r,
+
+and the linear terms factor by the same Tr r=1. Thus adjoining or removing
+the normalized product factor preserves the energy exactly. This closes the
+argument E_w((id tensor Phi)rho)<=E_w(rho) for arbitrary finite CPTP Phi.
+It is stronger than the advisory note's one-way inequality: E(eta tensor r)
+<=E(eta), together with E(eta tensor r)<=E(omega), alone would not imply
+E(eta)<=E(omega). The submitted author proof supplies the needed equality.
+
+The cold comparison is separately valid and is not obtained by applying the
+warm spectator claim with labels exchanged. Average conjugation by Z tensor I.
+It commutes with J_c, so convexity decreases E_c and preserves sigma=Tr_W rho.
+The pinched state has warm blocks p_k S_k. In each block the cold jump is
+e or -e; both occurrences of this sign cancel in each mixed trace. Homogeneity
+and convexity then give E_c(rho)>=sum p_k E_c^(1)(S_k)>=E_c^(1)(sigma).
+No claim that an arbitrary warm CPTP channel preserves this signed energy
+is needed. This is exactly the mechanism of Theory (154.2).
+
+3. Entropy identity, lower-cut direction and HJW/Koashi-Winter
+
+For M_i>=0, sum M_i=I, the unnormalized warm conditional
+B_i=Tr_C[(I tensor M_i)rho] is positive: insert sqrt(M_i) on both sides
+under the partial trace. Write B_i=p_i tau_i and omit p_i=0. Then
+sum p_i tau_i=tau, and the flagged output has warm energy
+E_w^M=sum p_i E_w^(1)(tau_i)<=E_w(rho).
+
+The correct Gibbs-field calculation is
+
+ D(rho||d_w tensor sigma)=-S(rho)-Tr(tau log d_w)+S(sigma),
+ sum p_i D(tau_i||d_w)=-sum p_i S(tau_i)-Tr(tau log d_w).
+
+Their difference is exactly L_M=sum p_i S(tau_i)-S(rho)+S(sigma), also
+I(W:C)-I(W:M)>=0 by data processing. Positivity of rho implies support
+inside W tensor supp(sigma), so singular marginals cause no divergence gap.
+The further split adds D(sigma||d_c). This verifies the author's formula with
+the actual biased d_w, without any maximally mixed-reference substitution.
+
+There is an especially transparent slack identity. Put
+G_c=E_c(rho)-E_c^(1)(sigma)>=0,
+G_M=E_w(rho)-E_w^M>=0, and
+epsilon_i=E_w^(1)(tau_i)-A_w D(tau_i||d_w)>=0. Then exactly
+
+ Delta=delta_c+theta E_w+(1-theta)G_M-alpha L_M
+       +G_c+(1-theta)sum p_i epsilon_i.
+
+Thus author (1) has precisely the right constants and sign. Dropping its
+nonnegative channel gap gives Delta>=delta_c+theta E_w-alpha L_M. A lower
+bound for E_w can safely be substituted because theta>=0.
+
+In a purification of this same rho on W,C,R, set omega_WR=Tr_C |Psi><Psi|.
+Rank-one refinement can only decrease the average conditional warm entropy;
+each refined outcome prepares a pure ensemble member on WR. Conversely HJW
+realizes every pure decomposition of omega_WR by a POVM on C, extended on
+any unused purifier subspace if necessary. Therefore
+
+ min_M sum p_i S(tau_i)=E_F(omega_WR),
+ min_M L_M=E_F(omega_WR)-S(rho)+S(sigma).
+
+This is Koashi-Winter v1 Theorem 1 with A=W, B=R and B'=C. I inspected the
+original theorem and its two-direction proof, not just a secondary citation.
+Rescaling its entropies to natural logarithms rescales every term together.
+Since -alpha L_M increases when L_M decreases, substitution gives the best
+bound of the dropped-gap form, exactly author (2). No entanglement-of-cost
+regularization, equality for every measurement, or entropy-only optimization
+of the retained-gap bound is being asserted.
+
+4. Both finite four-effect formulas and their exact duals
+
+Every rank-one cold-qubit effect is w(I+n dot Pauli), |n|=1; completeness
+is sum w=1, sum w n=0. With B(n), p(n) as in the author proof,
+sum w f(n)=sum p_i S(tau_i), f(n)=p(n)S(B(n)/p(n)). Therefore the entropy
+minimum is conv_sphere(f)(0). If p vanishes, 0<=f<=p log 2 makes the
+zero convention continuous. For faithful sigma, p is strictly positive.
+
+The compact lifted graph (n,f(n)) has a lowest convex-hull point over 0.
+The convex roof is finite near this interior point of the unit ball, so a
+finite subgradient exists. Its supporting hyperplane has affine dimension
+at most three. Any decomposition of the boundary point uses only contacts
+with that hyperplane; Caratheodory there requires at most four graph points.
+This proves attainment by at most four rank-one effects, not just an upper
+bound on the number of unspecified outcomes. The exact attained dual is
+
+ max_(b in R^3) min_(|n|=1) [f(n)-b dot n].
+
+For the retained-gap cut, effects may have |n|<=1. Substitution into (1)
+gives exactly
+
+ delta_c+E_w+alpha[S(rho)-S(sigma)]-alpha sum w g(n),
+ g(n)=p(n)[E_w^(1)(B(n)/p(n))/A_w+S(B(n)/p(n))].
+
+The energy is bounded and continuous on normalized qubits, so g is continuous
+also at p=0. The same compactness/support argument on the closed ball gives
+the exact minimum conv_ball(g)(0), attained with at most four effects, and
+dual max_b min_(|n|<=1)[g(n)-b dot n]. These effects need not be rank one.
+Both formulas in the proof are correct. They are exact variational reductions,
+not a claim that a projective measurement always solves accessible information
+or that the remaining continuous optimizations already have closed formulas.
+
+5. Measured information, the spectral transfer and the sharp coefficient
+
+In the actual sigma eigenbasis, X=Q rho Qperp is identified between the two
+warm copies, and Tr X=0. Equatorial projectors have probabilities 1/2 and
+warm states tau+/-H_phi, H_phi=exp(i phi)X+exp(-i phi)X*. Natural-log Pinsker
+gives I(W:M_phi)>=||H_phi||_1^2/2=||H_phi||_HS^2 for a warm qubit. Maximizing
+its expansion yields 2||X||_HS^2+2|Tr X^2|. The factor and physically allowed
+phase are correct; X is not being assumed Hermitian.
+
+Theory 170.1 has explicit hypotheses g=lambda_2-lambda_3>0,
+L=lambda_3+lambda_4, z=s-L in [0,g], and s<=1/2. Its exterior-power proof
+also checks independently: on wedge^2, dGamma(rho) has bottom level L and
+next level L+g. The determinant of the actual low cold plane has expectation
+s and variance ||Q rho Qperp||_HS^2. Taking expectation of
+(H-L)^2>=g(H-L) gives ||X||_HS^2>=z(g-z). The stated faithful box lies on
+this branch, as does the replay fixture. Hence combining this lower bound
+with the equatorial estimate and the actual lower cut is justified. It is
+not an entropy-envelope substitution in the wrong direction or a choice of
+an unrelated rank-two projection. Outside the stated branch one cannot claim
+the same sharp constrained minimum merely by invoking its theorem.
+
+For the 3x3 certificate, K_j=Tr_C[(I tensor Pauli_j)rho]-b_j tau are
+traceless Hermitian and G_ij=Tr(K_i K_j) is a real PSD Gram matrix.
+For unit real n, t=b dot n, conditional deviations are +/-K(n)/(1+/-t).
+Pinsker, weighted by (1+/-t)/2, gives exactly
+
+ I(W:M_n)>=||K(n)||_HS^2/[1-(b dot n)^2].
+
+Faithful sigma gives I-bb^T>0; thus maximizing this lower estimate gives
+lambda_max((I-bb^T)^(-1/2)G(I-bb^T)^(-1/2)). This optimizes the quadratic
+certificate, not necessarily the actual information. A pure cold marginal
+forces a product state, so all K_j vanish and the singular denominator need
+not be used.
+
+The Pauli expansion gives ||rho-tau tensor sigma||_HS^2=Tr G/2. The largest
+eigenvalue of G is at least Tr G/3, and the denominator above is at most one.
+This proves max_M I(W:M)>=(2/3)||rho-tau tensor sigma||_HS^2 in the two-qubit
+setting. For rho_e=(I+e sum_j Pauli_j tensor Pauli_j)/4, 0<e<1/3, the joint
+eigenvalues are (1+e)/4 three times and (1-3e)/4 once. Every rank-one cold
+effect gives the same warm entropy h((1+e)/2). Rank-one refinement shows
+that the global POVM information optimum is log 2-h((1+e)/2), not just a
+projective lower estimate. Its expansion is e^2/2+O(e^4), whereas the squared
+HS correlation is 3e^2/4. The limiting ratio is 2/3, so no larger universal
+coefficient works. This sharpness is an information statement about arbitrary
+two-qubit states; it does not optimize the signed thermal deficit itself.
+
+6. Exact fixture replay and direct actual-deficit check
+
+I executed the submitted source unchanged with assertions enabled:
+ python3 -B ../wu-discord-frontier-20261205/replay.py
+Exit code: 0. The complete output is retained in exact-replay.stdout.txt.
+record-evidence.py also executes the identical source under __main__, captures
+its verified intervals without editing it, and records rational outward
+enclosures in exact-replay.json. Its additional physical formula is described
+below. The interval root bisection brackets, the 32-term atanh logarithm series
+with its geometric tail, reciprocal/scaling cases and two-eigenvalue spectral
+interpolation are all inclusion-valid Fraction arithmetic. Floating displays
+do not decide any assertion.
+
+Here w=1/9, s=23/100000, c=3/2000. Both cold conditional determinants are
+positive: s(1-s)-64c^2>0 and s(1-s)-c^2>0. The actual warm marginal equals
+d_w and the actual cold marginal is diag(s,1-s). Cold eigenbasis conditionals
+are identical warm states d_w; hence I(W:M_eig)=0 and L_eig=I(W:C).
+
+In the cold X experiment the joint law is classical after reading the warm
+occupation label. Its cold outcome biases relative to 1/2 are 8c and -c.
+Classical binary Pinsker gives
+ I(W:X)>=2[w(8c)^2+(1-w)c^2]=16c^2=9/250000.
+This uses the warm-label conditioning. It is not an identification of that
+constant with the weaker dimension-free equatorial expression alone.
+
+Certified values (decimal brackets below are rational outward enclosures):
+ E_w in [0.000083255042265970, 0.000083255042265971],
+ delta_c in [0.000000313742392635, 0.000000313742392636],
+ old cut in [-0.000001578791617266, -0.000001578791617265],
+ new cut in [0.000007517321346580, 0.000007517321346581],
+ z in [0.000018005972786750, 0.000018005972786751].
+In particular -2e-6<old<-1e-6 and new>7e-6 exactly as asserted.
+
+For an extra direct check of the original deficit, use the submitted spectral
+powers a_k=(w tau_0)^(k/3), b_k=((1-w)tau_1)^(k/3), k=1,2. The actual
+signed cold energy is
+
+ gamma[4096s+1-s
+   -256((a_2)00(a_1)11+(b_2)00(b_1)11)
+   -16((a_1)00(a_2)11+(b_1)00(b_2)11)].
+
+The minus sign in the second warm block has canceled twice, exactly as required
+by J_c=Z tensor e. Since tau=d_w,
+D(rho||D)=L_eig+D(sigma||d_c). Evaluating these independent physical expressions
+with the verified Fraction intervals certifies
+
+ 0.000090687706908422 <= Delta_actual <= 0.000090687706908423,
+
+and in particular Delta_actual>9/100000. The arithmetic helpers for this extra
+interval calculation are the reviewed author's helpers; it is not claimed as
+a second independently implemented interval library. independent-check.py
+separately builds the literal 4x4 density, signed jumps and Gibbs matrix and
+computes their spectral powers with mpmath at 80 digits. It agrees with these
+values and the cut signs. That separate calculation is explicitly numerical,
+and is not the rigorous basis for the rational verdict.
+
+The root ratios replay as approximately r=1.99990545775, c_root=0.122140936707,
+d/c=0.361332797636, strictly inside the cited residual root box. Its actual
+q=s satisfies the inherited occupation interval. L is the sum of the two low
+joint masses; z is not an independently chosen displacement. The old parabolic
+strip at this q reaches only (s-1/4097)^2/100 about 1.98276e-12, far below
+the actual z about 1.80060e-5. Thus that particular strip does not reach this
+fixture. This is not evidence that every earlier positivity argument fails.
+
+7. Same-marginal physical complex isospectral extension
+
+In cold-block order the fixture has A=s diag(w,1-w),
+B=(1-s)diag(w,1-w), X=diag(1/750,-1/750). Let
+R_eta=cos(eta)I+i sin(eta)Pauli_x and U=I_W tensor P_0+R_eta tensor P_1.
+This is a genuine unitary conjugation of the physical state, with the jumps
+and Gibbs reference held fixed. Its blocks are A, X R_eta*, R_eta B R_eta*.
+Since Tr X=Tr(X Pauli_x)=0, Tr(X R_eta*)=0 exactly, and the two diagonal
+block traces remain s and 1-s. Thus the entire cold marginal matrix is fixed,
+as is the joint spectrum. Both eigenbasis conditional spectra remain those
+of diag(w,1-w), so L_eig is also exactly fixed.
+
+All finite-dimensional matrix powers used here have positive exponents, and
+entropy is continuous. The eigenbasis and fixed-X measurement certificates
+are continuous functions of eta and have strict opposite signs at eta=0.
+Their signs therefore persist on an open interval around zero; the positive
+X certificate continues to imply a positive actual signed deficit there.
+This continuity argument does not silently assert that the fixed rational
+16c^2 gain survives unchanged after the perturbation. It uses the information
+of the same fixed experiment on the perturbed state.
+
+For sufficiently small nonzero eta, [A,R_eta B R_eta*] is nonzero, proportional
+to sin(2eta), because w differs from 1-w. Thus no warm classical basis can
+diagonalize both blocks. A cold classical basis would have to diagonalize the
+simple fixed sigma and hence have zero cross block, whereas X R_eta* is
+nonzero. The states are classical on neither subsystem. The imaginary entries
+are nonzero in the fixed occupation frame. Faithfulness is preserved by U.
+
+The independent 80-digit check at eta=0.001 gives old about -1.23755e-6,
+the actual-X-information cut about 7.85925e-6, and Delta_actual about
+9.10294e-5, with unchanged spectrum and cold marginal to numerical precision.
+This is a sanity check of the exact structural/continuity proof, not a
+certified radius of its interval. No numerical radius is claimed.
+
+8. Attribution, prior overlap and remaining scope
+
+Wu supplies the original normalization, coefficient and one-mode theorem.
+Lieb concavity, Stinespring dilation/twirling, HJW, Koashi-Winter, Pinsker,
+Pauli expansions and the supporting-hyperplane/Caratheodory reduction are
+standard ingredients. The review does not assign new priority to them.
+
+Theory occupation-transfer proof of 45.1 and Theorem 46.1 already contain
+the cold-eigenbasis entropy split and warm energy/channel-gap comparison.
+Continuation III 153-159 explicitly gives the all-real actual-marginal
+version, spectral displacement and entropy-cost antecedents. Theorem 170.1
+already supplies the sharp HS displacement lower bound. Theorem 163.1 is the
+particular previously positive parabolic strip being compared here; 175.1
+already substitutes an exact pinching entropy envelope into a thermal cut.
+The present proof extends that fixed measurement to arbitrary cold CPTP
+measurements and provides the stated attainable variational forms, quadratic
+information estimator and explicit separation of two lower certificates.
+
+The unperturbed fixture is warm occupation-classical. Positivity on such
+blocks already follows from conditional one-mode inequalities and the
+classical warm energy bound: D(rho||D)=D(diag(w,1-w)||d_w)
++sum w_k D(tau_k||d_c), E_c=sum w_k E_c^(1)(tau_k), and the warm energy
+dominates its diagonal-qubit counterpart by Holder/Young. The relevant
+block mechanisms appear in the pinned Theory cubic volume and in the main
+WuCubicConditionalTensorization source. The inspected main theorem uses its
+own parameterized setting; no automatic all-real/unequal-cap Lean acceptance
+is inferred from its name. Thus this example is an instructive certificate
+separation, not a first positivity proof for warm-classical states. An open
+complex family from a strict positive point is also a continuity consequence;
+the stronger assertion here is that the specified cut signs and exact cold
+marginal/spectrum constraints persist together.
+
+The full faithful residual-box signed sign, unrestricted complex two-mode
+four-root problem and general all-mode/all-sign source target remain open.
+No uniform positivity of either optimized POVM formula has been established.
+An optimized information or spectral-displacement statistic alone does not
+optimize Delta; actual energies, entropy loss and physical compatibility stay
+coupled. The sharp 2/3 coefficient is a universal information coefficient in
+the stated dimensional setting, not a sharp global thermal constant.
+
+Main-repository supplier inspection was read-only and is prior-overlap/context
+checking only. There was no Lean compilation, kernel/frozen acceptance or
+official full-problem acceptance in this review. The exact replay and analytic
+checks support precisely the mathematical claims above.
+
+Worktree/temporary-material status: no worktree or repository copy was created.
+All written materials are in the assigned audit and runner directories. The
+small downloaded Koashi-Winter v1 source and its extraction are retained as
+hashed audit source evidence. No build cache, package installation or disposable
+test tree was created. Audit sources, programs and receipts are retained for
+replay; there is no unfinished local job or cleanup dependency.
