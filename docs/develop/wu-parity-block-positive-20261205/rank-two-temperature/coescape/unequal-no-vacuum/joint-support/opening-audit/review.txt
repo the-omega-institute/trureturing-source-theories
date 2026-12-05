@@ -1,0 +1,180 @@
+Verdict: APPROVE the submitted support-opening asymptotic, with the scope stated below.
+
+Independent review, 2026-12-05. The audited file is ../support-opening-chernoff.txt. The fixed Theory revision is 56a87d571d4a12b1cad77935bbc28ced064cc9f5 (commit title: Clarify the tracial parameters in Wu marginal comparison (#469)). I read the pinned continuation-IV volume, especially Proposition 233.2, Theorem 234.1, and the correction in §236, using read-only git show with lazy fetching and optional locks disabled. The pinned volume SHA-256 is 70c95be20a98aabe7469853e043576468bd85abee8d51e58bf0104837dc35f0a. No current repository head was substituted for the pin. No other audit's live results or Pro response was used.
+
+1. Physical states and exact spectral factors
+
+Work on H_nv=span{u1=|01>,u2=|10>,g=|11>}, extended by zero on the vacuum when computing physical marginals. Put
+  v+=(1,1,1)/sqrt(3), v-=(1,1,-1)/sqrt(3),
+  P=|v+><v+|, Q=|v-><v-|.
+The source pair is rho+=I/6+P/2 and rho-=(I-Q)/2. In matrix coordinates both diagonals are 1/3 and both u_j,g coherences are 1/6; only the u1,u2 coherence changes from +1/6 to -1/6. Thus both full physical marginals agree. This is also equality of the signed single-mode CAR restrictions; the sign of the second jump does not alter equality between labels.
+
+For 0<e<1 the proposed perturbation has the exact decompositions
+  rho+,e = a_e P+b_e(I-P),
+  rho-,e = c_e(I-Q)+d_e Q,
+  a_e=(2-e)/3, b_e=(1+e)/6,
+  c_e=(3-e)/6, d_e=e/3.
+These are positive definite on H_nv, of spectra (a,b,b) and (c,c,d). They remain rank three in the physical four-dimensional space with a common missing vacuum; the opened direction is the former missing line inside H_nv. This is not mixing with I_4/4.
+
+Since Tr(PQ)=1/9, the four projector overlaps, with rows P,I-P and columns I-Q,Q, are
+       8/9   1/9
+      10/9   8/9.
+The entry 10/9 is a trace of two rank-two projections, not an overlap of two unit vectors, and is correct. Spectral functional calculus immediately gives exactly the moment printed in the note:
+  M_e(s)=c_e^(1-s)[(8/9)a_e^s+(10/9)b_e^s]
+          +d_e^(1-s)[(1/9)a_e^s+(8/9)b_e^s].
+For e>0, M_e(0)=M_e(1)=1. At e=0, using the actual support projection for the zero power, the endpoint s=1 instead has M_0(1)=7/9. Thus pointwise substitution of e=0 at the moving endpoint is not a valid minimizer argument; the boundary layer in the note addresses precisely this issue.
+
+The shared purity is
+  (1-e)^2/2+(2e-e^2)/3.
+Indeed the general purity formula stated in the note follows by expanding the square, since Tr rho=1 and Tr I_3=3. Mixing with the same I_3/3 preserves the equality of both marginals by linearity. Equality of marginal density matrices implies that any allowed copywise choice retaining only one marginal has the same joint retained-state/transcript law under both labels, even when the choice uses past records and final processing is collective. Its equal-prior error is exactly 1/2 for every N. As an additional check the full single-copy joint error is 1/3+e/6, attained within parity, since the state difference is (1-e)(|u1><u2|+|u2><u1|)/3.
+
+2. Uniform minimizer analysis and constants
+
+Let t=1-s, L=log(3/e), and F_e(t)=M_e(1-t). Then F_e=A_e+exp(-Lt)B_e with exactly the A_e,B_e in the note. For derivative orders j=0,1,2,
+  sup_{0<=t<=1}|D_t^j A_e(t)-D_t^j A_0(t)|=O(e),
+and similarly for B. These are genuinely uniform estimates: a_e,b_e,c_e stay bounded away from zero, and the exponentials and their first two t derivatives are smooth functions of these parameters on a compact rectangle. The small eigenvalue d_e has been isolated in exp(-Lt); it is not included in this smoothness assertion.
+
+At e=0,
+  A_0(t)=(16/27)(3/4)^t+(5/27)3^t,
+  B_0(t)=(2/27)(3/2)^t+(4/27)6^t.
+Consequently
+  m=A_0(0)=7/9,
+  b=B_0(0)=2/9,
+  a=A_0'(0)=[5 log 3-16 log(4/3)]/27
+             =[21 log 3-16 log 4]/27>0.
+The exact integer check is 3^21-4^16=6165385907>0. Numerically,
+  a=0.0329684549671131...,
+  a/m=0.0423880135291454...,
+  b/a=6.74044999815414...,
+  log(b/a)=1.90812668800028...,
+  C_0=log(9/7)=0.251314428280906....
+
+A_e is a positive sum of real exponentials, so A_e''>=0. Uniform convergence at t=0 gives A_e'(t)>=a/2 on [0,1] for all sufficiently small e. An explicit sufficient threshold is 0<e<=a/4: on 0<=e<=1/2 direct differentiation bounds |d A_e'(0)/de| by 2. Indeed a_e lies in [1/2,2/3], b_e in [1/6,1/4], c_e in [5/12,1/2], |log(c/a)|<1, |log(c/b)|<2, and |c'/c|<=2/5; inserting a'=-1/3,b'=1/6 in the two summands gives a bound smaller than 2.
+
+At the trial point t=(log L)/L, F_e(t)=m+O(log L/L). On the other hand
+  F_e(t)>=A_e(t)>=A_e(0)+(a/2)t.
+Since A_e(0)=m-e/9, every minimizer, without any prior selection of a stationary branch, satisfies t=O(log L/L). The constants here are independent of sufficiently small e.
+
+Uniqueness/interiority in fact hold for every 0<e<1. The moment is a sum of positive exponentials and A_e alone has two distinct, nonzero slopes, since b_e<c_e<a_e. Hence F_e is strictly convex. Direct endpoint differentiation gives
+  F_e'(0)=-D(rho+,e || rho-,e)<0,
+  F_e'(1)= D(rho-,e || rho+,e)>0.
+The states differ whenever e<1, so the relative entropies are strictly positive. This proves a unique interior minimizer t_e. Alternatively, the small-e endpoint signs in the note follow from the uniform estimates and eL -> 0.
+
+At this minimizer the stationarity equation is
+  exp(-Lt_e)[L B_e(t_e)-B_e'(t_e)]=A_e'(t_e),
+so its logarithm is exactly
+  Lt_e=log L+log{[B_e(t_e)-B_e'(t_e)/L]/A_e'(t_e)}.
+All logarithm arguments are positive for sufficiently small e, by A_e'>=a/2, B_e(t_e)->b>0, and bounded B_e'. Combining localization with the uniform C^2 bounds yields the stronger controlled estimate
+  Lt_e=log L+log(b/a)+O(log L/L+e),
+  t_e=[log L+log(b/a)]/L+O(log L/L^2+e/L).
+Further,
+  exp(-Lt_e)B_e(t_e)
+    =A_e'(t_e)/[L-B_e'(t_e)/B_e(t_e)]
+    =a/L+O(log L/L^2+e/L).
+Taylor expansion with a uniform second derivative bound now gives
+  Q_e:=min_s M_e(s)
+    =m+(a/L)[log L+log(b/a)+1]
+       +O((log L)^2/L^2+e).
+Expanding -log Q_e gives
+  C_e=C_0-(a/(mL))[log L+log(b/a)+1]
+       +O((log L)^2/L^2+e).
+In particular both displayed o(1/L) remainders in the submitted note are valid, including the additive constant +1 and the logarithmic constant log(b/a). This is an unrestricted equal-prior quantum Chernoff exponent at each fixed e, followed by e down to zero. All logarithms are natural.
+
+Common depolarization is a channel, so C_e<=C_0. The sign and size of the displayed leading loss agree with this independent check. No correction to the original calculation is needed.
+
+3. Independent phase/coherence extension on the same marginal-and-purity fiber
+
+There is a nontrivial phase opening requiring no change in either marginal, purity, or any coherence magnitude. Define
+  R(phi)=(1/6) [[2,exp(i phi),1],
+                [exp(-i phi),2,1],
+                [1,1,2]].
+Then R(0)=rho+, R(pi)=rho-. Its three eigenvalues are
+  [1+cos((phi+2 pi k)/3)]/3,  k=0,1,2,
+so it is PSD for all real phi. Its purity is 1/2 and determinant is (1+cos phi)/108. Both full marginals are constant: the only varying entry joins u1 and u2 and is discarded by either partial trace.
+
+Compare R(0) against R(pi+delta), with nonzero delta close to zero. The missing eigenvalue opens as
+  kappa_delta=[1-cos(delta/3)]/3
+             =delta^2/54+O(delta^4).
+An exact normalized eigenvector for this eigenvalue is
+  v_delta=(exp(i delta/3),exp(-i delta/3),-1)/sqrt(3).
+Its squared overlap with v+ is (2 cos(delta/3)-1)^2/9 -> 1/9. The other two eigenvalues stay near 1/2 and are bounded away from zero.
+
+Isolate the minimum-eigenvalue term in
+  Tr[R(0)^(1-t) R(pi+delta)^t]
+    =A_delta(t)+exp(-L_delta t)B_delta(t),
+  L_delta=log(1/kappa_delta),
+  B_delta(t)=<v_delta,R(0)^(1-t)v_delta>.
+The sum defining A_delta runs over the two remaining eigenprojections. Their gapped spectral sum and B_delta converge uniformly with their first two t derivatives to A_0,B_0 above. One may use O(|delta|) directly from smooth spectral perturbation; in fact conjugation under delta -> -delta makes the scalar sums even and gives O(delta^2). Also A_delta is a positive sum of exponentials. The same localization, strict convexity and stationarity argument therefore proves
+  min_s Tr[R(0)^s R(pi+delta)^(1-s)]
+    =m+(a/L_delta)[log L_delta+log(b/a)+1]+o(1/L_delta),
+  C_phase(delta)
+    =C_0-(a/(m L_delta))[log L_delta+log(b/a)+1]
+          +o(1/L_delta),
+  L_delta=log(54/delta^2)+O(delta^2).
+Thus the same exact constants govern a quadratic eigenvalue opening produced by loop phase, without common mixing. The single-copy risk for any phases phi,psi is 1/2-|sin((phi-psi)/2)|/6, attained in the one-particle parity sector. Single-marginal retention is still completely uninformative. This is a specified two-hypothesis loop-phase path, not an arbitrary unknown-phase, minimax, or all-coherence theorem. In particular the constant log(54) belongs inside L_delta if constants beyond the leading scale are retained.
+
+4. Explicit finite-copy bound and a sufficient joint scaling window
+
+The following bounds concern unrestricted optimal equal-prior risk R_N,e. They do not rely on interchanging the fixed-e Chernoff limit with a moving parameter. Form four-cell probability vectors
+  p_e=(8a,10b,a,8b)/9,
+  q_e=(8c,10c,d,8d)/9.
+Their coordinates sum to one, and
+  sum_i p_i^s q_i^(1-s)=M_e(s).
+These cells group the actual spectral overlaps by the two distinct eigenvalues of each density; tensor products preserve this identity and the corresponding sum of minimum eigenweights.
+
+For any binary quantum test with minus effect T, splitting each spectral overlap into its T and I-T contributions and using |x+y|^2<=2|x|^2+2|y|^2 gives
+  sum_{i,j}min(lambda_i,mu_j)|<e_i,f_j>|^2
+      <=2 Tr(A T)+2 Tr(B(I-T))=4R(T).
+Indeed use min(lambda_i,mu_j)<=lambda_i for the T term and <=mu_j for the I-T term, then T^2<=T and (I-T)^2<=I-T. Applied to tensor products, this gives
+  R_N,e >= (1/4) sum_x min(p_e^N(x),q_e^N(x)).
+
+Let s_e=1-t_e and define the tilted probability r_i=p_i^s_e q_i^(1-s_e)/Q_e and the variance
+  V_e=sum_i r_i [log(p_i/q_i)]^2
+      = (d^2/ds^2 log M_e)(s_e)>0.
+The mean log(p_i/q_i) under r is zero by stationarity. On N independent tilted cells put Z=sum log(p_i/q_i). Then
+  min(p_e^N,q_e^N)
+    =Q_e^N r^N min(exp((1-s_e)Z),exp(-s_e Z))
+    >=Q_e^N r^N exp(-|Z|).
+Chebyshev gives probability at least 1/2 for |Z|<=sqrt(2 N V_e). The quantum Chernoff upper inequality and the preceding lower bound therefore prove, for every N>=1 and 0<e<1,
+  (1/8) Q_e^N exp[-sqrt(2 N V_e)]
+       <= R_N,e <= (1/2) Q_e^N.
+The constants 1/8, 1/2, and 2 under the square root are explicit and valid without an asymptotic qualification. The lower bound also applies to parity-restricted risk; this particular upper bound is unrestricted.
+
+From the same A,B derivative formula at t_e,
+  V_e=F_e''(t_e)/F_e(t_e)
+      =(a/m)L+O(log L).
+In particular the variance grows rather than remaining uniformly bounded at the opening. Writing E_N,e=-log(R_N,e)/N gives the exact estimates
+  C_e+(log 2)/N <= E_N,e
+       <= C_e+sqrt(2 V_e/N)+(log 8)/N.
+Thus along e_N ->0 with L_N=log(3/e_N), the expansion for the rate E_N,e_N is justified through its complete displayed 1/L_N term whenever L_N^3=o(N):
+  E_N,e_N=C_0-(a/(mL_N))[log L_N+log(b/a)+1]
+                 +o(1/L_N).
+For just the leading loss (a/m)log L_N/L_N, the weaker sufficient condition L_N^3=o(N (log L_N)^2) suffices. These are sufficient windows from an elementary uniform bound, not sharp critical thresholds. Outside them this argument alone does not determine the subleading error, prefactor, or critical law. The four-cell argument and Chebyshev bound also apply to the phase pair with its spectral cells, giving the analogous unrestricted sufficient windows with L_delta; its tilted variance has the same leading coefficient.
+
+5. A leading triangular-limit statement including total parity
+
+Although a sharp joint critical law remains open here, the leading per-copy exponent for common mixing can be proved for every sequence e_N ->0, without a rate restriction:
+  lim_{N->infinity} -log R_N,e_N /N = C_0,
+and the same equality holds for the optimal total-parity-preserving risk R^Pi_N,e_N.
+
+For the upper bound on possible exponents, common depolarization is a CPTP channel and is parity covariant. Pulling an allowed noisy test back through its adjoint gives an allowed original test. Consequently R_N,e>=R_N,0 and R^Pi_N,e>=R^Pi_N,0. The unperturbed exponent C_0 from the pinned theorem, or its displayed spectral-overlap lower bound, gives limsup at most C_0 in both cases.
+
+For achievability, fix a block length k and use the source's parity-preserving projection Q_k onto the sum of the two support tensor powers. Under the original minus state it accepts minus with probability one; under plus let that probability be alpha_k. The source's elementary projection inequality gives
+  0<alpha_k<= (3/2)[m^k+(1/3)^k].
+Take k sufficiently large so alpha_k<1. Under perturbation the two binary output probabilities converge to alpha_k and 1 as e ->0, by continuity in a fixed finite dimension. For any fixed 0<s<1, their classical Chernoff moment H_e(s) tends to alpha_k^s. Repeat this block measurement on floor(N/k) blocks and use optimal classical decoding. The classical Chernoff upper inequality gives risk at most H_e_N(s)^floor(N/k)/2. Every block effect, and hence this total test, commutes with total parity. It follows that the liminf exponent is at least -s log(alpha_k)/k. First take s up to 1 and then k to infinity, using the bound on alpha_k, to reach C_0. Leftover copies are discarded. This proves the stated triangular limit; it does not establish the exact perturbed parity exponent at any fixed e>0 or its 1/L correction.
+
+A further explicit small-noise comparison, for either measurement class, is
+  0<=R_N,e-R_N,0<=N e/3,
+and likewise with superscript Pi. Each one-copy trace-norm change is 2e/3; tensor telescoping and the Lipschitz estimate for optimal equal-prior risk give the upper bound. Hence e_N=o(m^N/N) even gives relative risk convergence to the unperturbed risk, since that risk is bounded below by (1/4+o(1))m^N from the spectral-overlap/binomial estimate at the pin. This is a conservative continuity window, not the full joint crossover.
+
+6. Replay, provenance and outstanding scope
+
+replay.py is a standalone numerical check using NumPy and 100-digit mpmath; it performs no repository reads or writes. replay-output.json records its actual successful run. The checks include the four projector factors, full matrix moment values and marginal/purity equality, phase spectra/determinant/marginals, unrestricted and parity-twirled Helstrom risks for N=1,...,4, and the four-cell and explicit finite-N inequalities. Arbitrary-precision bisection checks the stationary point and scaled remainders for L from 10 through 10^6. For example, at L=10^6,
+  Lt-log L-log(b/a)=-0.00011040260665...,
+  L[Q-m-(a/L)(log L+log(b/a)+1)]=0.000034381200974...,
+  V/L=0.0423937874855... -> a/m.
+These finite computations support the independently supplied analytic proof; they are not proofs of its uniform limits. The convergence is slow, so small-e plots alone would be unreliable for checking the additive constant.
+
+The approved original claim is exactly the fixed-no-vacuum, equal-prior, unrestricted i.i.d. Chernoff asymptotic under common I_3/3 mixing, with the i.i.d. limit taken first. The explicit loop-phase path and finite-copy results above are additional independent deductions. The leading moving-e exponent including total parity is settled by the block argument above. A fixed-positive-e parity attainment theorem, its exact opening correction, and a sharp critical/prefactor law are not established here. No original Wu inequality outside the already proved sectors, arbitrary rank-three vacuum-supported model, all-mode assertion, Lean/kernel verification, official acceptance, or literature priority is inferred.
+
+Only this seat's review/replay/evidence and the requested attempt-directory artifacts were written. No repository mutation, build, worktree, dispatch, subagent, or external publication was performed. No temporary repository or download was created; the retained local files are the requested audit deliverables and their replay evidence.

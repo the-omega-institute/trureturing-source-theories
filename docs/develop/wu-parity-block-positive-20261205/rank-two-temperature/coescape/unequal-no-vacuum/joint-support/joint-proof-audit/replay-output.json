@@ -1,0 +1,414 @@
+{
+  "checks": {
+    "symbolic_pair": {
+      "passed": true,
+      "m_e": "7/9 - epsilon/9",
+      "n_e": "epsilon/9 + 2/9",
+      "p_e": "8*(epsilon - 2)/(3*(epsilon - 7))",
+      "q_e": "-(epsilon - 2)/(3*(epsilon + 2))",
+      "overlap_weights": [
+        [
+          "8/9",
+          "1/9"
+        ],
+        [
+          "10/9",
+          "8/9"
+        ]
+      ],
+      "purity": "(epsilon**2 - 2*epsilon + 3)/6"
+    },
+    "exact_cutoff_and_Chernoff_constants": {
+      "passed": true,
+      "delta": "1/32",
+      "retained_compression": "1/32",
+      "removed_compression": "31/32",
+      "nonzero_Gram_eigenvalue": "31/32",
+      "a_over_m_identity": true
+    },
+    "exact_tensor_layer_identity": {
+      "passed": true,
+      "cases": 18,
+      "samples": [
+        {
+          "N": 3,
+          "epsilon": "1/5",
+          "j": 0,
+          "L_Nj": "863576/2460375"
+        },
+        {
+          "N": 3,
+          "epsilon": "1/5",
+          "j": 1,
+          "L_Nj": "125284/820125"
+        },
+        {
+          "N": 3,
+          "epsilon": "1/5",
+          "j": 2,
+          "L_Nj": "14/1125"
+        },
+        {
+          "N": 3,
+          "epsilon": "1/5",
+          "j": 3,
+          "L_Nj": "1/3375"
+        }
+      ]
+    },
+    "projection_matrix_replay": {
+      "passed": true,
+      "cases": 108,
+      "maximum_dimension": 32,
+      "maximum_retained_layers": 5,
+      "empty_domains": 6,
+      "minimum_operator_eigenvalue": -2.6082366086656563e-16,
+      "minimum_B_bound_slack": -4.489850384396121e-16,
+      "minimum_nonempty_gram_eigenvalue": 0.941662630536895
+    },
+    "constants": {
+      "passed": true,
+      "tau": 0.042388013529145674,
+      "a": 0.0329684549671133,
+      "a_over_m": 0.042388013529145674,
+      "critical_denominator": 0.5904473196740414,
+      "integer_sign_gap": 6165385907
+    },
+    "fixed_thresholds": {
+      "passed": true,
+      "cases": [
+        {
+          "tau_over_sigma": 0.5,
+          "k": 0,
+          "target": 1.0,
+          "replay": [
+            {
+              "N": 1000,
+              "expectation": 0.9905159712582067
+            },
+            {
+              "N": 10000,
+              "expectation": 1.000000000000913
+            },
+            {
+              "N": 100000,
+              "expectation": 0.9999999999412008
+            }
+          ]
+        },
+        {
+          "tau_over_sigma": 1.0,
+          "k": 1,
+          "target": 0.5,
+          "replay": [
+            {
+              "N": 1000,
+              "expectation": 0.5211381448879615
+            },
+            {
+              "N": 10000,
+              "expectation": 0.5069595915590418
+            },
+            {
+              "N": 100000,
+              "expectation": 0.5023550092380202
+            }
+          ]
+        },
+        {
+          "tau_over_sigma": 1.5,
+          "k": 1,
+          "target": 1.0,
+          "replay": [
+            {
+              "N": 1000,
+              "expectation": 0.7927486729968716
+            },
+            {
+              "N": 10000,
+              "expectation": 0.992274972756575
+            },
+            {
+              "N": 100000,
+              "expectation": 1.0000000000186895
+            }
+          ]
+        },
+        {
+          "tau_over_sigma": 2.0,
+          "k": 2,
+          "target": 0.5,
+          "replay": [
+            {
+              "N": 1000,
+              "expectation": 0.5261322907870305
+            },
+            {
+              "N": 10000,
+              "expectation": 0.5080088588157321
+            },
+            {
+              "N": 100000,
+              "expectation": 0.5027852636584701
+            }
+          ]
+        },
+        {
+          "tau_over_sigma": 2.5,
+          "k": 2,
+          "target": 1.0,
+          "replay": [
+            {
+              "N": 1000,
+              "expectation": 0.6979502620506439
+            },
+            {
+              "N": 10000,
+              "expectation": 0.9278380324085095
+            },
+            {
+              "N": 100000,
+              "expectation": 0.9999974453643219
+            }
+          ]
+        }
+      ]
+    },
+    "critical_drift": {
+      "passed": true,
+      "cases": [
+        {
+          "k": 1,
+          "d": -0.2,
+          "Phi_target": 0.6325920139932374,
+          "replay": [
+            {
+              "N": 10000,
+              "expectation": 0.6396836828930325
+            },
+            {
+              "N": 100000,
+              "expectation": 0.6347464066894308
+            }
+          ]
+        },
+        {
+          "k": 1,
+          "d": 0.0,
+          "Phi_target": 0.5,
+          "replay": [
+            {
+              "N": 10000,
+              "expectation": 0.5069595915590418
+            },
+            {
+              "N": 100000,
+              "expectation": 0.5023550092380202
+            }
+          ]
+        },
+        {
+          "k": 1,
+          "d": 0.2,
+          "Phi_target": 0.3674079860067626,
+          "replay": [
+            {
+              "N": 10000,
+              "expectation": 0.3741265005286028
+            },
+            {
+              "N": 100000,
+              "expectation": 0.36943445068412606
+            }
+          ]
+        },
+        {
+          "k": 2,
+          "d": -0.2,
+          "Phi_target": 0.7509405441242616,
+          "replay": [
+            {
+              "N": 10000,
+              "expectation": 0.7577583516091555
+            },
+            {
+              "N": 100000,
+              "expectation": 0.7532685050356804
+            }
+          ]
+        },
+        {
+          "k": 2,
+          "d": 0.0,
+          "Phi_target": 0.5,
+          "replay": [
+            {
+              "N": 10000,
+              "expectation": 0.5080088588157321
+            },
+            {
+              "N": 100000,
+              "expectation": 0.5027852636584701
+            }
+          ]
+        },
+        {
+          "k": 2,
+          "d": 0.2,
+          "Phi_target": 0.24905945587573847,
+          "replay": [
+            {
+              "N": 10000,
+              "expectation": 0.25576955834013304
+            },
+            {
+              "N": 100000,
+              "expectation": 0.25117507700192593
+            }
+          ]
+        },
+        {
+          "k": 3,
+          "d": -0.2,
+          "Phi_target": 0.8452278553901178,
+          "replay": [
+            {
+              "N": 10000,
+              "expectation": 0.8511779075703048
+            },
+            {
+              "N": 100000,
+              "expectation": 0.8471286007239424
+            }
+          ]
+        },
+        {
+          "k": 3,
+          "d": 0.0,
+          "Phi_target": 0.5,
+          "replay": [
+            {
+              "N": 10000,
+              "expectation": 0.5100462829115483
+            },
+            {
+              "N": 100000,
+              "expectation": 0.5029224999490214
+            }
+          ]
+        },
+        {
+          "k": 3,
+          "d": 0.2,
+          "Phi_target": 0.1547721446098822,
+          "replay": [
+            {
+              "N": 10000,
+              "expectation": 0.16139583234993243
+            },
+            {
+              "N": 100000,
+              "expectation": 0.15672510752748442
+            }
+          ]
+        }
+      ]
+    },
+    "fixed_epsilon_comparison": {
+      "passed": true,
+      "cases": [
+        {
+          "tau_over_sigma": 0.5,
+          "predicted_log_prefactor": 0.22019210603228867,
+          "replay": [
+            {
+              "N": 100000,
+              "centered_log_value": 0.24939381125974425,
+              "minimizer_t": 0.0012908083656048704
+            },
+            {
+              "N": 10000000,
+              "centered_log_value": 0.22078093269396426,
+              "minimizer_t": 1.8352277950870236e-05
+            }
+          ]
+        },
+        {
+          "tau_over_sigma": 1.0,
+          "predicted_log_prefactor": -0.25276296849536806,
+          "replay": [
+            {
+              "N": 100000,
+              "centered_log_value": -0.15030975889156828,
+              "minimizer_t": 0.0024159827231896233
+            },
+            {
+              "N": 10000000,
+              "centered_log_value": -0.25061256904777096,
+              "minimizer_t": 3.506899503517541e-05
+            }
+          ]
+        },
+        {
+          "tau_over_sigma": 1.5,
+          "predicted_log_prefactor": -0.9873421149052983,
+          "replay": [
+            {
+              "N": 100000,
+              "centered_log_value": -0.7747831023255536,
+              "minimizer_t": 0.003477528977244272
+            },
+            {
+              "N": 10000000,
+              "centered_log_value": -0.9827636957264403,
+              "minimizer_t": 5.1168199845248716e-05
+            }
+          ]
+        },
+        {
+          "tau_over_sigma": 2.0,
+          "predicted_log_prefactor": -1.891820298110627,
+          "replay": [
+            {
+              "N": 100000,
+              "centered_log_value": -1.5358646315673923,
+              "minimizer_t": 0.004497203419496881
+            },
+            {
+              "N": 10000000,
+              "centered_log_value": -1.8840010829536809,
+              "minimizer_t": 6.686629558963852e-05
+            }
+          ]
+        },
+        {
+          "tau_over_sigma": 2.5,
+          "predicted_log_prefactor": -2.922634250923808,
+          "replay": [
+            {
+              "N": 100000,
+              "centered_log_value": -2.392388275692781,
+              "minimizer_t": 0.0054853696235420725
+            },
+            {
+              "N": 10000000,
+              "centered_log_value": -2.9107978958153353,
+              "minimizer_t": 8.226606145955208e-05
+            }
+          ]
+        }
+      ]
+    },
+    "exact_B_tail": {
+      "passed": true,
+      "cases": 110
+    }
+  },
+  "input_sha256": {
+    "joint-support-testing.txt": "aa21611ef8819879a147e86ee5707999be7fee878a1fe2f0826d23631eb3a721",
+    "support-opening-chernoff.txt": "9b2b4b94ee8248e1bd10e5b720bd0b956377a63e917ebed8cd0410c6db047444",
+    "marginal-collective-testing.txt": "77f9658415b7f437ccf3031375e8103bf6c2a350017707ae5b08fc6469db7376",
+    "marginal-readout.txt": "e15a925d9033d46f7ebc54b94001367069b8bf22b72476ecc6676be408caa7ac"
+  },
+  "all_passed": true
+}

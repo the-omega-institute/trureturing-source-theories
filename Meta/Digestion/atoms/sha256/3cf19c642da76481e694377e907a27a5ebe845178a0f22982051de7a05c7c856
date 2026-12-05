@@ -1,0 +1,6 @@
+**Corollary 239.2 (polynomial loss in the moving Chernoff bound).** For fixed $\sigma>0$ the true quantum risk divided by $\exp[-N C_{\varepsilon_N}]$ is of order
+$$
+N^{\lfloor\tau/\sigma\rfloor-\tau/\sigma}.
+$$
+Indeed Theorem 237.1 with $L=\sigma N+\log3$ gives $\exp[-N C_{\varepsilon_N}]=\Theta_\sigma((7/9)^N N^{\tau/\sigma})$, while Theorem 239.1 supplies the finite-copy risk.
+

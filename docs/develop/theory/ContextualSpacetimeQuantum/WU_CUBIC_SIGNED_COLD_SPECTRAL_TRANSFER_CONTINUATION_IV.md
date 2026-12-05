@@ -2174,3 +2174,121 @@ Three native Codex audits approved the thermal bound, the reconstruction and its
 The comparison that omits one full marginal uses $p=2$ and the tracial pair $\beta=(0,0)$. This is the temperature indicated by the malformed symbol in the second proof paragraph of Proposition 233.2. At these parameters the $u_1,u_2$ coherence state and the $u_j,g$ coherence state have energies $2-2\sqrt{2}/3$ and $5/3-\sqrt{2}/3$, respectively. Their spectra and occupations agree, so the second state's deficit exceeds the first by $(\sqrt{2}-1)/3$.
 
 ## 追加锚（本行以下为增补区）
+
+## 237. Chernoff parameter at a newly positive eigenvalue
+
+Use the densities $\rho_+,\rho_-$ of §234 on the fixed no-vacuum space, and put $A_\varepsilon=(1-\varepsilon)\rho_++\varepsilon I_3/3$ and $B_\varepsilon=(1-\varepsilon)\rho_-+\varepsilon I_3/3$. For $0<\varepsilon<1$ both are faithful on this three-dimensional space. The two one-mode marginals still agree between labels. Their common purity is $(1-\varepsilon)^2/2+(2\varepsilon-\varepsilon^2)/3$.
+
+**Theorem 237.1 (fixed-parameter Chernoff expansion).** Let $C_\varepsilon$ be the unrestricted equal-prior Chernoff exponent at fixed $\varepsilon$. Write
+$$
+m=\frac79,\qquad h=\frac29,\qquad
+\tau=\log3-\frac{16}{21}\log4>0,\qquad
+g=m\tau,\qquad L=\log(3/\varepsilon).
+$$
+If $s_\varepsilon$ minimizes the Chernoff moment, then, as $\varepsilon\downarrow0$,
+$$
+L(1-s_\varepsilon)=\log L+\log(h/g)+o(1),\qquad
+C_\varepsilon=-\log m-\frac{\tau}{L}\bigl[\log L+\log(h/g)+1\bigr]+o(L^{-1}).
+$$
+
+Proof. Use $a=(2-\varepsilon)/3,b=(1+\varepsilon)/6,c=(3-\varepsilon)/6,d=\varepsilon/3$. The spectral overlap weights in the order $(a,b)$ by $(c,d)$ are
+$$
+\begin{pmatrix}8/9&1/9\\10/9&8/9\end{pmatrix},
+$$
+since the exceptional directions have squared overlap $1/9$ and the complementary spectral projections have rank two. Put $t=1-s$. The moment is $A(t)+e^{-Lt}B(t)$, where
+$$
+A(t)=c^t[(8/9)a^{1-t}+(10/9)b^{1-t}],\qquad
+B(t)=(1/9)a^{1-t}+(8/9)b^{1-t}.
+$$
+These two functions and their first two derivatives approach the $\varepsilon=0$ coefficients uniformly to order $O(\varepsilon)$ for $0\le t\le1$. The limiting values at zero are $A(0)=m$, $B(0)=h$, and $A'(0)=[5\log3-16\log(4/3)]/27=g$. Its strict sign follows from $4^{16}<3^{21}$. Convexity gives $A'(t)\ge g/2$ for all sufficiently small $\varepsilon$.
+
+Comparison with $t=\log L/L$ confines every minimizer to $t=O(\log L/L)$. The derivative at zero is negative for large $L$ and the derivative at one is positive, so the strictly convex moment has a unique interior minimizer. Its stationarity equation is
+$$
+Lt_\varepsilon=\log L+
+\log\!\left(\frac{B(t_\varepsilon)-B'(t_\varepsilon)/L}{A'(t_\varepsilon)}\right).
+$$
+It yields $Lt_\varepsilon=\log L+\log(h/g)+o(1)$ and $e^{-Lt_\varepsilon}B(t_\varepsilon)=g/L+o(L^{-1})$. Taylor expansion of $A$ gives the minimum $m+(g/L)[\log L+\log(h/g)+1]+o(L^{-1})$. Taking the negative logarithm proves the claim by the quantum Chernoff theorem. [Chernoff theorem](https://arxiv.org/abs/quant-ph/0610027) · [Converse](https://arxiv.org/abs/quant-ph/0607216)
+
+## 238. Binary projection with finitely many alternative spectral layers
+
+**Lemma 238.1 (finite-layer projection).** Let $A=\sum_i a_i P_i$ and $B=\sum_j b_jQ_j$ be finite-dimensional density matrices. Use positive $B$ layers to form $B'=\sum_{j\in I} b_jQ_j$, with $J=|I|\ge1$. For these decompositions set $\mathcal L(A,B)=\sum_{i,j}\min(a_i,b_j)\operatorname{Tr}(P_iQ_j)$, and define $\mathcal L(A,B')$ by keeping the selected $j$. With the decision for $B$ on effect $T$ and equal-prior risk $R(T)$, there is a binary projection satisfying
+$$
+\frac14\mathcal L(A,B)\ \le\ \inf_T R(T)\ \le\ R(T_{\rm proj})\
+\le\frac12\left[(1+16J)\mathcal L(A,B')+\operatorname{Tr}(B-B')\right].
+$$
+
+Proof. For each pair of eigenvectors split their inner product into the matrix elements of $T$ and of $I-T$. Bound the squared sum by twice the sum of the two squares. Weight each first square by its $A$ eigenvalue and each second by its $B$ eigenvalue, both of which dominate their minimum. Sum and apply $T^2\le T$ and $(I-T)^2\le I-T$ to obtain the left inequality.
+
+For $j\in I$, put $F_j=1_{(b_j,\infty)}(A)$ and let $R_j$ project onto the spectral subspace of $Q_j F_j Q_j$ inside $\operatorname{ran}Q_j$ with eigenvalues at most $\delta=1/(16J)$. On the orthogonal direct sum of the $V_j=\operatorname{ran}R_j$ define $U(v_j)=\sum_j(I-F_j)v_j$. This map differs from the isometric addition map by norm at most $\sqrt{J\delta}=1/4$. Hence $U^\ast U\ge(9/16)I$ and the range projection $T_{\rm proj}$ is bounded above by $(16/9)UU^\ast$. The $A$ cost satisfies
+$$
+\operatorname{Tr}(AT_{\rm proj})
+\le \tfrac{16}{9}\sum_{j\in I}\operatorname{Tr}\bigl(A(I-F_j)Q_j(I-F_j)\bigr)
+=\tfrac{16}{9}\sum_{j\in I,\ i:\,a_i\le b_j}a_i\operatorname{Tr}(P_iQ_j).
+$$
+For each unit basis vector $v\in V_j$, the squared projection error onto $\operatorname{ran}U$ is at most $\|F_jv\|^2$, since $(I-F_j)v\in\operatorname{ran}U$. The removed dimension is at most $\delta^{-1}\operatorname{Tr}(Q_jF_j)$. Summing over a basis of $\operatorname{ran}Q_j$ bounds the $j$th unweighted miss by $(1+16J)\operatorname{Tr}(Q_jF_j)$. The discarded layers cost at most their trace. Together these estimates give the right inequality.
+
+The unrestricted optimal measurement also has dimension-free risk between $\mathcal L(A,B)/4$ and $\mathcal L(A,B)$ by Cheng and Liu's harmonic-mean theorem. Lemma 238.1 gives a direct alternative projection after a specified truncation of $B$. [Cheng–Liu, arXiv:2606.06246v1, equations (59) and (65)](https://arxiv.org/html/2606.06246v1#S4.Thmshadetheorem1)
+
+## 239. Integer powers in the joint copy-number and eigenvalue limit
+
+**Theorem 239.1 (sharp joint risk and critical drift).** With the same density matrices, set $\varepsilon_N=e^{-\sigma N}$ for fixed $\sigma>0$ and let $e_N$ be their optimal unrestricted equal-prior risk on $N$ copies. Then
+$$
+e_N=\Theta_\sigma\!\left((7/9)^N N^{\lfloor\tau/\sigma\rfloor}\right).
+$$
+The order is attained by the projection in Lemma 238.1. At $\sigma=\tau/k$ with $k\ge1$, the leading coefficient of the spectral overlap $\mathcal L$ has a factor $1/2$. If instead $\sqrt N(\sigma_N-\tau/k)\to z\in\mathbb R$, that factor is $\Phi(-kz/(\log4\sqrt{p_0(1-p_0)}))$ where $p_0=16/21$ and $\Phi$ is the standard normal CDF. The bounds apply to the physical binary test of the two density matrices. Their marginal and purity equality, and the error $1/2$ under adaptive one-mode retention, hold at each $N$.
+
+Proof. Write $P=I-|v_-\rangle\langle v_-|$ and $D=|v_-\rangle\langle v_-|$. The spectral projection of $B_\varepsilon^{\otimes N}$ for eigenvalue $\mu_j=c^{N-j}d^j$ sums over placements of exactly $j$ copies of $D$. Let $m_\varepsilon=\operatorname{Tr}A_\varepsilon P$, $h_\varepsilon=\operatorname{Tr}A_\varepsilon D$, $p_\varepsilon=(8a/9)/m_\varepsilon$, and $q_\varepsilon=(a/9)/h_\varepsilon$. By weighting each placement with the eigenvalues of $A_\varepsilon^{\otimes N}$ and using the overlap table in §237, the exact contribution from this layer is
+$$
+\mathcal L_{N,j}=\binom Nj m_\varepsilon^{N-j}h_\varepsilon^j
+\mathbb E\min\!\left(1,\frac{\mu_j}{a^K b^{N-K}}\right),\qquad
+K\ \sim\ \operatorname{Bin}(N-j,p_\varepsilon)+\operatorname{Bin}(j,q_\varepsilon)
+$$
+with independent summands. This identity follows from tensoring the two-column spectral overlap table. It also handles equal eigenvalues after collecting their weights.
+
+At $\varepsilon_N=e^{-\sigma_N N}$ with $\sigma_N$ bounded below by a positive constant, for fixed $j$ the factor outside the expectation is asymptotic to $(7/9)^N N^j(2/7)^j/j!$. Since $p_\varepsilon=p_0+O(\varepsilon)$, the log ratio in the expectation has the uniform expansion
+$$
+N(\tau-j\sigma_N)-(K-Np_0)\log4+j\log(2/3)+O(N\varepsilon).
+$$
+For fixed $\sigma$, concentration makes the expectation tend to one when $j\sigma<\tau$. When $j\sigma>\tau$, it is exponentially small by a bounded-Bernoulli tail estimate and the uniformly negative log ratio on the complement of that tail. For $j\sigma=\tau$, use the central limit theorem on $(K-Np_0)/\sqrt N$. Replacing the $N-j$ common-slot Bernoulli variables by ones of parameter $p_0$ changes the joint law by at most $O(N\varepsilon)$. The fixed $j$ rare slots do not affect the centered limit. Splitting on the two sides at distance $\eta\sqrt N$ from the log-ratio threshold, then sending $\eta$ to zero, gives limit $1/2$. Under the specified drift, the threshold is shifted by $-jz/\log4$ on this normalized scale and gives the stated $\Phi$ value.
+
+Retain the layers $0\le j\le M$ for a fixed integer $M$ with $(M+1)\inf_N\sigma_N>\log(9/7)$, increasing it if needed to cover $k=\lfloor\tau/\sigma\rfloor$. The union bound on $M+1$ rare positions gives discarded $B$ trace at most $\binom{N}{M+1}d^{M+1}=o((7/9)^N)$. Each discarded overlap contribution is bounded by its corresponding $B$ trace. The $j=0$ layer alone has order $(7/9)^N$. Thus the layer formula with this finite cutoff gives a constant-factor estimate of the optimal risk for every such sequence. At fixed $\sigma$ its leading layer is $j=k$, with coefficient $(2/7)^k/k!$ in $\mathcal L$, including the additional factor $1/2$ at threshold. Lemma 238.1 gives the claimed matching quantum order. The marginal experiment has identical retained states conditional on the selection of either mode in each copy, so the adaptive error follows as in §234.
+
+**Corollary 239.2 (polynomial loss in the moving Chernoff bound).** For fixed $\sigma>0$ the true quantum risk divided by $\exp[-N C_{\varepsilon_N}]$ is of order
+$$
+N^{\lfloor\tau/\sigma\rfloor-\tau/\sigma}.
+$$
+Indeed Theorem 237.1 with $L=\sigma N+\log3$ gives $\exp[-N C_{\varepsilon_N}]=\Theta_\sigma((7/9)^N N^{\tau/\sigma})$, while Theorem 239.1 supplies the finite-copy risk.
+
+## 240. Opening the same spectral direction by a loop phase
+
+**Theorem 240.1 (phase opening on the fixed marginal and purity fiber).** In the ordered basis $(u_1,u_2,g)$ put
+$$
+R(\phi)=\frac16\begin{pmatrix}2&e^{i\phi}&1\\ e^{-i\phi}&2&1\\1&1&2\end{pmatrix}.
+$$
+The two signed single-mode restrictions, the purity, and the absolute values of all matrix entries are constant in $\phi$. The states $R(0)$ and $R(\pi)$ are the pair in §234. In the comparison of $R(0)$ to $R(\pi+\delta)$, the Chernoff expansion is that of Theorem 237.1 with $L=\log(54/\delta^2)+O(\delta^2)$. If $\delta_N=e^{-\sigma N}$ for fixed $\sigma>0$, the optimal unrestricted equal-prior risk is
+$$
+\Theta_\sigma\!\left((7/9)^N N^{\lfloor\tau/(2\sigma)\rfloor}\right).
+$$
+The same binary projection after the spectral truncation attains this order. The overlap has the half-normal probability factor $1/2$ at $2k\sigma=\tau$ for integers $k\ge1$. If $\sqrt N(\sigma_N-\tau/(2k))\to z$, the overlap factor is $\Phi(-2kz/(\log4\sqrt{p_0(1-p_0)}))$.
+
+Proof. The only changing entry joins $u_1,u_2$, so it disappears in either one-mode reduction. The eigenvalues are $[1+\cos((\phi+2\pi j)/3)]/3$ for $j=0,1,2$. To see this, the cubic for $6R-2I$ is $x^3-3x-2\cos\phi$ and the stated roots follow by the triple-angle formula. It follows that the states are positive. Directly $\operatorname{Tr}R(\phi)^2=1/2$. For small nonzero $\delta$ the eigenvalue that opens is
+$$
+d_\delta=(1-\cos(\delta/3))/3=\delta^2/54+O(\delta^4).
+$$
+Its unit eigenvector is $v_\delta=(e^{i\delta/3},e^{-i\delta/3},-1)/\sqrt3$, whose squared overlap with $v_+$ is $(2\cos(\delta/3)-1)^2/9$. The two common eigenvalues are $1/2+O(|\delta|)$. In the exact Chernoff moment separate the term with factor $d_\delta^t$ for $t=1-s$. The gapped spectral sum and the coefficient of this rare term, with their first two $t$ derivatives, approach the functions in §237 to order $O(|\delta|)$ on $[0,1]$. This follows by summing the orthogonal projections of the two gapped eigenvalues and comparing their scalar factors to those at $1/2$. The sum of those projections is $I-|v_\delta\rangle\langle v_\delta|$. The stationarity and localization argument from §237 therefore applies unchanged, since $|\delta|=o(L^{-1})$.
+
+For the simultaneous limit, set both common eigenvalues of $R(\pi+\delta)$ equal to $c_\delta=(1-d_\delta)/2$ and retain all its eigenvectors. Call the resulting density $\widetilde R_\delta$. Spectral comparison gives $(1-C|\delta|)\widetilde R_\delta\le R(\pi+\delta)\le(1+C|\delta|)\widetilde R_\delta$ for small $\delta$ and an absolute $C$. Tensoring the inequalities shows that the true risk and the risk of the flattened pair are within factors $1+o(1)$ whenever $N|\delta_N|\to0$, since the null is the same and each alternative error is linear in the alternative. For the flattened pair the proof of §239 applies with column overlap $|\langle v_+,v_\delta\rangle|^2=1/9+O(\delta^2)$ and $\log d_\delta=-2\sigma_N N-\log54+O(\delta^2)$. The error terms are uniform in the count $K$. The constant $j\log(2/3)$ in the log ratio for the mixing path becomes $-j\log27$, which does not enter the normalized central limit. The layer cutoff and all estimates in §239 then give the asserted risk and overlap factors.
+
+**Corollary 240.2 (leading exponent under total parity).** For either opening, every sequence of opening parameters tending to zero has limiting equal-prior per-copy exponent $\log(9/7)$ even under total-parity-preserving effects.
+
+Proof. For the lower bound on the risk, keep the layer with no rare roots and apply the spectral-overlap lower bound. On the mixing path that layer has mass $m_\varepsilon^N$ times a tilted expectation tending to one. Its log ratio divided by $N$ tends in probability to $\tau>0$, because the common-slot tilted frequency tends to $16/21$. For the phase path the same argument applies to the flattened state, and the spectral comparison contributes only a factor $e^{o(N)}$ for every $\delta_N\to0$. These bounds give the upper bound $\log(9/7)$ on the exponent.
+
+For the matching test, fix a block length $\ell$ and apply the total-parity-preserving support projection of §234 separately on $\lfloor N/\ell\rfloor$ blocks. Denote the zero-parameter probability of the minus outcome under the plus state by $\alpha_\ell$. Under the minus state it is one, while $\alpha_\ell\le(3/2)[(7/9)^\ell+(1/3)^\ell]$. For each fixed $\ell$ the two block probabilities converge to their zero-parameter values along either path. For any fixed $s$ with $0<s<1$, the binary classical Chernoff moment tends to $\alpha_\ell^s$. Classical decoding of the block outcomes therefore achieves the exponent $-s\log(\alpha_\ell)/\ell$ in the limit. Take $s\uparrow1$ and then $\ell\to\infty$. The block effects commute with block parity, so the entire test commutes with total parity.
+
+## 241. Sources, replays, and scope
+
+The matrix pair and its zero-eigenvalue parity test come from §§233–234. The moving-eigenvalue proofs give the unrestricted polynomial order and the total-parity leading exponent for the mixing and loop-phase paths. The total-parity polynomial order and fixed-parameter opening correction remain open here. Cheng and Liu's 2026 result supplies the stronger unrestricted one-shot constants. The finite-layer construction, evaluated joint limit, and critical drift are repository-derived. [Cheng–Liu v1](https://arxiv.org/abs/2606.06246v1)
+
+The fixed-parameter audit approved Theorem 237.1 and supplied the loop-phase opening and the block test for the leading parity exponent. The independent joint investigation derived the same polynomial order with a separate spectral filter and replay. A further native Codex audit approved the direct finite-layer construction and the joint asymptotic. The Pro seat located the dimension-free Cheng–Liu comparison, which was checked in the original v1 text. [Fixed-parameter audit](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/joint-support/opening-audit/review.txt) · [Joint derivation](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/joint-support/joint-audit/review.txt) · [Joint proof audit](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/joint-support/joint-proof-audit/review.txt) · [Local exact replay](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/joint-support/replay.py)
+
+## 追加锚（本行以下为增补区）
