@@ -4615,3 +4615,230 @@ The author's `coherence/verify.py` and `verification.txt` provide exact symbolic
 All singular formulas in this batch are controlled limits along positive-$\tau$ paths. They are not evaluations of an infinite-minus-infinite entropy difference at $\tau=0$, and the triangular limiting return need not be the supported/completed return of the limiting reference. The flat result does not classify all higher jets, moving or singular $A$, arbitrary degeneration rates or vanishing environmental spectra. The flag law is not a universal quantum-channel amplification bound. The statistical path has scores tending to zero, so it supplies neither a strict-excess seed nor a counterexample under the strict-excess hypotheses of Corollary 349.1. Unrestricted $C(2)=6$ remains unsettled. This batch claims ordinary analytic proofs only: no new Lean/kernel verification, frozen coverage or official formal acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 366. Fixed modular information and environmental localization
+
+This batch addresses the ordinary-Petz localization question of [Open Problem 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources) and the sufficient decoder mechanism of [Theorem 10.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#10-protected-compression-exact-reverse-transport-and-binary-decision-comparison). It gives an unconditional recovery obstruction at an exact score at most two, then a stronger theorem conditional on one genuine score above six. The conditional construction fixes the seed's original retained matrices and the exact score, and admits a bounded encoder that still has strict score. Thus failure of this sufficient decoder criterion can coexist with score preservation. All decision statements below concern one copy.
+
+Use retained-first order $R\otimes E$, $R=\mathbb C^2$, natural logarithms and unhalved trace norm. For supported densities with faithful retained reference put
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma>0,\quad L=Q^{-1/2}PQ^{-1/2},\quad
+Y=\sqrt\sigma(L\otimes I_E)\sqrt\sigma,\quad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad e=\|\rho-Y\|_1,\quad S=e^2/\Delta
+\tag{366.1}
+$$
+
+when $\Delta>0$. For an environmental CPTP encoder $T$, write $M=\mathrm{id}_R\otimes T$, $\rho_T=M\rho$, $\sigma_T=M\sigma$, $s=\operatorname{supp}\sigma_T$. The actual completed reference Petz reverse is
+
+$$
+\mathcal D_\sigma(Z)=\sqrt\sigma M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma+
+\operatorname{Tr}((I-s)Z)\sigma.
+\tag{366.2}
+$$
+
+All inverse roots are supported. Its first term has trace $\operatorname{Tr}(sZ)$, so it is CPTP. If $K_a$ are Kraus operators of $M$, positivity of $\sigma_T=\sum_aK_a\sigma K_a^*$ gives $sK_a\sqrt\sigma=K_a\sqrt\sigma$. Cancelling supported roots, and using $M^*(L\otimes I)=L\otimes I$, proves
+
+$$
+\mathcal D_\sigma(\sigma_T)=\sigma,\qquad \mathcal D_\sigma(Y_T)=Y,\qquad
+0\le\Delta_T\le\Delta.
+\tag{366.3}
+$$
+
+Here $Y_T$ and $\Delta_T$ are recomputed from the actual compressed pair and the same retained $P,Q$. The loss inequalities use data processing first through $M$, then through the retained partial trace. For every CPTP reverse $\mathcal D$ exact on the reference, the triangle inequality and contraction give
+
+$$
+\|\rho-\mathcal DM\rho\|_1\ge
+\|\rho-\sigma\|_1-\|M(\rho-\sigma)\|_1.
+\tag{366.4}
+$$
+
+For an arbitrary reverse, the sum of its source and reference errors is at least the same right side. These inherited identities need no forward identity $M(Y)=Y_T$ and no bound on source rank.
+
+The source-weighted relative modular law of a faithful finite pair is
+
+$$
+\nu_{A,B}=\sum_{i,j}a_i|\langle u_i,v_j\rangle|^2\delta_{a_i/b_j},\qquad
+Au_i=a_i u_i,\quad Bv_j=b_j v_j.
+\tag{366.5}
+$$
+
+This is the probability spectral law of $\mathsf L_A\mathsf R_{B^{-1}}$ at the unit Hilbert--Schmidt vector $\sqrt A$, and $\int\log x\,d\nu=D(A\Vert B)$. Joint conjugation and tensoring both states with $\omega_d=I_d/d$ preserve it exactly: spectator overlaps force equal indices, ratios cancel $1/d$, and the $d$ weights $a_i/d$ sum to $a_i$. If $A,B$ have dimension $N$, its support has at most $N^2$ points in $[a_{\min}/b_{\max},a_{\max}/b_{\min}]$. This bounds spectral values and the weighted law, not eigenspace multiplicity. The full modular operator multiplicities grow by $d^2$; the eigenvalues of $d\rho,d\sigma$ are the core eigenvalues repeated $d$ times. Twins at the same $d$ have identical multisets, including multiplicities.
+
+## 367. The inherited hard block and an unconditional exact-score separation
+
+Here is the precise inherited expander input, with its authorship retained in [the original fixed-law proof][fixed-law] and [the earlier expander proof audit][expander-audit]. Set
+
+$$
+\begin{gathered}
+D_4=\operatorname{diag}(-3/4,-1/4,1/4,3/4),\quad R_4=\sqrt{I-D_4^2},\quad J_4=\operatorname{diag}(1,1,-1,-1),\\
+C=\frac1{\sqrt3}\begin{pmatrix}0&1&1&1\\-1&0&1&-1\\-1&-1&0&1\\-1&1&-1&0\end{pmatrix},\quad
+U_d=(C\otimes I_d)\operatorname{diag}(I_d,V_1,V_2,I_d),\\
+n=4d,\quad D_n=D_4\otimes I_d,\quad R_n=R_4\otimes I_d,\quad
+S_n=\begin{pmatrix}D_n&R_nU_d\\U_d^*R_n&-U_d^*D_nU_d\end{pmatrix}.
+\end{gathered}
+\tag{367.1}
+$$
+
+For an unbounded set of available $d$, the inherited choices $V_1,V_2$ give $S_n=S_n^*$, $S_n^2=I$, $\operatorname{Tr}_E S_n=0$ and the complex-matrix block gap
+
+$$
+\sum_{i,j}\|[X,(S_n)_{ij}]\|_2^2\ge\gamma(\|X\|_2^2-|\operatorname{Tr}X|^2/n),\qquad
+\gamma=1/80000.
+\tag{367.2}
+$$
+
+Consequently, for every environmental CPTP $T$ to dimension at most $k$, including pair-dependent encoders and singular output references,
+
+$$
+n\ge2k\quad\Longrightarrow\quad
+\|(\mathrm{id}_2\otimes T)(S_n/(2n))\|_1\le1-g,\qquad g=\gamma/16=1/1280000.
+\tag{367.3}
+$$
+
+For completeness, compose $T$ with $T^*(G^{-1/2}(\cdot)G^{-1/2})$, $G=T(I_n)$, on its support. The composite Kraus matrices $K_\ell$ have rank at most $k$ and $\sum\|K_\ell\|_2^2=n$. Put $F=(\mathrm{id}_2\otimes T)S_n$ and $E=\operatorname{Tr}(S_n(\mathrm{id}_2\otimes\operatorname{reverse}(T)T)S_n)$. Supported Hölder gives $\|F\|_1^2\le2nE$. The commutator identity, (367.2), and $|\operatorname{Tr}K_\ell|^2\le k\|K_\ell\|_2^2$ give $4n-2E\ge\gamma(n-k)$. Thus $\|F\|_1^2\le4n^2-\gamma n(n-k)$. Division by $4n^2$, $n\ge2k$ and $\sqrt{1-x}\le1-x/2$ prove (367.3). Existence in (367.2), rather than this channel deduction, uses the inherited Hastings input described in §370.
+
+Fix any $Q_h=\operatorname{diag}(q_0,q_1)>0$ of trace one, $\epsilon=\min(q_0,q_1)$, and define
+
+$$
+\begin{gathered}
+K_h=Q_h\otimes I_4/4,\qquad
+H=K_h+\frac\epsilon8\begin{pmatrix}D_4&R_4J_4\\J_4R_4&-D_4\end{pmatrix},\\
+W_d^h=\operatorname{diag}(I_n,U_d^*(J_4\otimes I_d)),\qquad
+\sigma_d^h=K_h\otimes\omega_d=Q_h\otimes I_n/n,\\
+\rho_d^h=W_d^h(H\otimes\omega_d)(W_d^h)^*
+=\sigma_d^h+\epsilon S_n/(2n),\qquad [W_d^h,K_h\otimes\omega_d]=0.
+\end{gathered}
+\tag{367.4}
+$$
+
+The perturbing matrix in $H$ is a traceless Hermitian involution, so $K_h/2\le H\le3K_h/2$. Both actual marginals in (367.4) are $Q_h$. Indeed $\operatorname{Tr}D_n=\operatorname{Tr}(R_nU_d)=0$, the latter because $C$ has zero diagonal; for $H$ use $\operatorname{Tr}(R_4J_4)=0$. The controlled unitary is joint, not environmental; it preserves these selected marginals, not the retained marginal on every input.
+
+**Theorem 367.1 (unconditional recovery separation with exact modular law and score).** The hard pairs $(\rho_d^h,\sigma_d^h)$ and easy pairs $(H\otimes\omega_d,K_h\otimes\omega_d)$ have the same actual $P=Q=Q_h$, positive true loss $h_*=D(H\Vert K_h)$ and exact ordinary score $\epsilon^2/h_*\le2$, independent of available $d$. Their full source-weighted modular laws, scaled spectral values and optimal two-sided relative domination constants are fixed; at each $d$ the two pairs are jointly unitarily equivalent. The easy pair has exact environmental Petz reconstruction at output dimension four. For every cap $k$, every available $d$ with $4d\ge2k$ and every environmental CPTP encoder to dimension at most $k$, every reference-exact CPTP reverse of the hard pair has source error at least $\epsilon g$. An arbitrary reverse has sum of the two reconstruction errors at least $\epsilon g$.
+
+Proof. Here $L=I$, hence the actual return is the reference on both sides and $e=\epsilon$, since the involution has $2n$ singular values one. Unitary invariance and the common spectator give $\Delta=h_*>0$ exactly, and Pinsker gives $h_*\ge\epsilon^2/2$. Equation (366.5) proves invariance of the full weighted law. Optimal domination constants are the extremal eigenvalues of $K_h^{-1/2}HK_h^{-1/2}$ and remain fixed under joint conjugation and the common spectator. Discarding the spectator on the easy side has actual reverse $X\mapsto X\otimes\omega_d$, by cancellation of the $K_h$ roots, and recovers both states. On the hard side (367.3) drops the input contrast $\epsilon$ to at most $\epsilon(1-g)$; (366.4) proves both error assertions. This is a recovery obstruction at bounded environmental cap, with no above-six seed. The four-label untwisting and this unconditional consequence are inherited antecedents, not a new expander construction. $\square$
+
+## 368. Compensated seed twins at the exact original retained pair and score
+
+A supported finite strict seed also supplies a faithful seed: mix both states with a common full-rank density. Joint convexity and lower semicontinuity give convergence of both relative entropies, while roots and the retained inverse root are continuous on the fixed retained reference support. Strictness persists for small smoothing. The exact original $P,Q$ below are those of the resulting faithful seed; this preliminary reduction is not asserted to preserve the marginals of a singular seed.
+
+**Theorem 368.1 (conditional exact-score localization obstruction).** Assume one faithful finite seed $(\rho_0,\sigma_0)$ on $R\otimes E_0$, $r=\dim E_0$, with original marginals $P,Q$, actual return $Y_0$, $\Delta_0>0$ and $S_0=\|\rho_0-Y_0\|_1^2/\Delta_0>6$. There exist fixed faithful densities $A,B$ on $R\otimes K$, $K=E_0\oplus\mathbb C^4$, and fixed $\theta,\eta,\Delta>0$, with hard/easy twins on $R\otimes K\otimes\mathbb C^d$ for all available $d$, such that:
+
+1. Both actual retained matrices are exactly the seed's original $P,Q$. Both true losses are the same fixed $\Delta$, both exact ordinary scores are the same fixed $S>6+\eta$, and both global triples $(\rho,\sigma,Y)$ are exactly statistically equivalent to $(A,B,Y_B)$, $Y_B=\sqrt B(L\otimes I_K)\sqrt B$.
+2. Their complete source-weighted modular law is exactly $\nu_{A,B}$, and the spectral and optimal domination invariants of §366 are fixed. The easy pair has exact environmental Petz reconstruction of all three labels at the single cap $r+4$.
+3. Every cap $k$, every available $d$ with $4d\ge2k$ and every environmental CPTP encoder to dimension at most $k$ obey the hard trace-contrast drop at least $b=\theta g/2$. Every reference-exact reverse, in particular (366.2), has source residual $q_d\ge b>a_\eta\sqrt\Delta$, where $a_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. An arbitrary reverse has sum of source/reference errors at least $b$.
+4. A specified environmental encoder to the fixed cap $r+1$ has actual compressed loss $\Delta_T>0$ and score $S_T>6+\eta$, while its actual completed reference Petz residual equals $\theta/2>a_\eta\sqrt\Delta$.
+
+Proof. Put $\xi=I_R/2\otimes I_{E_0}/r$. For sufficiently small $\theta>0$ the two matrices $\rho_s=\rho_0-\theta\xi$, $\sigma_s=\sigma_0-\theta\xi$ are positive definite, each of trace $1-\theta$; for example $\theta<2r\min(\lambda_{\min}\rho_0,\lambda_{\min}\sigma_0)$ suffices. Diagonalize the actual $L=Q^{-1/2}PQ^{-1/2}$, and use (367.4) in this retained basis with $Q_h=I_R/2$, $\epsilon=1/2$. Thus $K_h=I_8/8$, $H$ has marginal $I_R/2$, and
+
+$$
+A=\rho_s\oplus\theta H,\qquad B=\sigma_s\oplus\theta K_h,\qquad
+\operatorname{Tr}_K A=P,\quad \operatorname{Tr}_K B=Q.
+\tag{368.1}
+$$
+
+Direct sums here are environmental. The cancellation of $\theta I_R/2$ fixes both original marginals, not a convexly shifted retained source. The eight eigenvalues of $H$ are $3/16$ and $1/16$, each four times, so
+
+$$
+h_*=D(H\Vert K_h)=\tfrac34\log(3/2)+\tfrac14\log(1/2)>0.
+\tag{368.2}
+$$
+
+Let $W_d$ be identity on $E_0\otimes\mathbb C^d$ and $W_d^h$ on the hard block. In the $L$ eigenbasis it is controlled on $R$; since $B$ is tracial on that block,
+
+$$
+[W_d,B\otimes\omega_d]=[W_d,L\otimes I]=0.
+\tag{368.3}
+$$
+
+Set the easy pair to $(A\otimes\omega_d,B\otimes\omega_d)$, and the hard pair to $(W_d(A\otimes\omega_d)W_d^*,B\otimes\omega_d)$. The seed block is unchanged; (367.4) shows both hard-block marginals are $I_R/2$. Thus the hard actual marginals are also exactly $P,Q$. Equation (368.3) implies that $W_d$ commutes with $Y_B\otimes\omega_d$, so the actual return is that same matrix on both sides. Consequently the entire triples are related by joint unitary conjugation. Trace out the spectator after untwisting and append $\omega_d$ before twisting to obtain common forward/inverse CPTP maps for all three labels. These joint maps need not be environmental. Their exact common quantities are
+
+$$
+\begin{aligned}
+\Delta&=D(A\Vert B)-D(P\Vert Q)\\
+&=(1-\theta)D\left(\rho_s/(1-\theta)\Vert\sigma_s/(1-\theta)\right)+\theta h_*-D(P\Vert Q),\\
+e&=\|A-Y_B\|_1,\qquad S=e^2/\Delta.
+\end{aligned}
+\tag{368.4}
+$$
+
+For the tracial hard core itself, $\nu_{H,K_h}=(3/4)\delta_{3/2}+(1/4)\delta_{1/2}$. The law and domination assertions follow from §366. Every filtered tail $\int_{|\log x|>t}(1+|\log x|+(\log x)^2)\,d\nu$ is exactly zero beyond one fixed $t$, also after division by $\Delta$. This does not bound modular eigenspace dimensions or specify their orientation relative to the environmental factor.
+
+Discarding only $\mathbb C^d$ on the easy side gives $(A,B,Y_B)$, and its actual reference Petz reverse is $X\mapsto X\otimes\omega_d$, so all labels and the loss are recovered exactly. For the hard side, let $c=\|\rho_0-\sigma_0\|_1=\|\rho_s-\sigma_s\|_1$. Environmental restrictions of any $T$ to either input summand remain CPTP, even if $T$ mixes summands. Contraction on the seed and (367.3) give
+
+$$
+\|\rho_d-\sigma_d\|_1=c+\theta/2,\qquad
+\|M(\rho_d-\sigma_d)\|_1\le c+(\theta/2)(1-g)
+\quad(4d\ge2k).
+\tag{368.5}
+$$
+
+Equation (366.4) proves $q_d\ge b=\theta g/2$, and its arbitrary-reverse version proves the summed-error bound.
+
+The explicit bounded encoder first measures the two environmental summands. On $E_0\otimes\mathbb C^d$ it retains $E_0$ and traces out $\mathbb C^d$; on $\mathbb C^4\otimes\mathbb C^d$ it traces everything and prepares one orthogonal environmental flag. Its cap is $r+1$, and its actual pair and return are
+
+$$
+\rho_T=\rho_s\oplus\theta I_R/2,\quad \sigma_T=\sigma_s\oplus\theta I_R/2,\quad
+Y_T=\sqrt{\sigma_s}(L\otimes I_{E_0})\sqrt{\sigma_s}\oplus\theta L/2.
+\tag{368.6}
+$$
+
+In particular $Y_T$ is recomputed using the original $L$, not replaced by $\sigma_T$. The exact quantities are
+
+$$
+\begin{aligned}
+e_T&=\|\rho_s-\sqrt{\sigma_s}(L\otimes I_{E_0})\sqrt{\sigma_s}\|_1+(\theta/2)\|I_R-L\|_1,\\
+\Delta_T&=\Delta-\theta h_*,\qquad S_T=e_T^2/\Delta_T.
+\end{aligned}
+\tag{368.7}
+$$
+
+This is the true Umegaki denominator. The reference reverse appends $\omega_d$ on the seed block and $I_n/n$ on the hard flag block. Thus it reconstructs the seed exactly and replaces the hard source by its reference, with exact source error $q_T=\theta/2$.
+
+It remains to choose fixed parameters in the correct order. As $\theta\downarrow0$, positivity floors keep the seed roots and logarithms continuous. The seed contribution in (368.4) tends to $D(\rho_0\Vert\sigma_0)$, the hard block contributes $O(\theta)$, and $Y_B$ tends blockwise to $Y_0$. Thus $\Delta,\Delta_T\to\Delta_0>0$, $e,e_T\to\|\rho_0-Y_0\|_1$, and $S,S_T\to S_0>6$. Fix one small positive $\theta$ with $\Delta_T>0$ and $S,S_T>6$. Then choose
+
+$$
+0<\eta<\min\{S-6,S_T-6,2\sqrt6\,\theta g/\sqrt\Delta\}.
+\tag{368.8}
+$$
+
+Rationalization gives
+
+$$
+a_\eta=\frac{\eta/2}{\sqrt{6+\eta}+\sqrt{6+\eta/2}}<\frac\eta{4\sqrt6},\qquad
+a_\eta\sqrt\Delta<\theta g/2=b.
+\tag{368.9}
+$$
+
+All constants are now fixed before choosing $k,d,T$. There is one admissible $\eta$, not a claim for every prescribed margin. The flag residual $q_T=\theta/2$ also exceeds this threshold, even without the large-$d$ condition, while (368.7) keeps strict score. This completes all four conclusions. $\square$
+
+## 369. A one-copy decision consumer and the earlier construction's qualification
+
+**Corollary 369.1 (one-copy binary success loss).** In Theorem 368.1, test the two true hypotheses $(\rho_d,\sigma_d)$ at prior $1/2$. For every environmental encoder of cap $k$ with $4d\ge2k$, the input optimal success exceeds the compressed optimal success by at least $\theta g/8$. The easy twin has exact fixed-core equivalence and loses no optimal success under spectator discard. In Theorem 367.1 the analogous unconditional lower bound is $\epsilon g/4$.
+
+Proof. For any two densities the equal-prior optimum is $1/2+\|\rho-\sigma\|_1/4$, attained by the positive spectral projection of their difference. Equation (368.5) subtracts at least $\theta g/2$ from the unhalved trace contrast, so the success gap is at least $\theta g/8$. The unconditional contrast drop is $\epsilon g$. Exact two-way channels for the easy labels give equality of their optimal successes. The hypotheses here are source and reference; no identification with the source-versus-return experiment is made. No tensor-power or $N\Delta$ conclusion follows from this one-copy calculation. $\square$
+
+The [older general-$Q_h$ fixed-law construction][fixed-law] uses $A_{\rm old}=(1-\theta)\rho_0\oplus\theta H$ and $B_{\rm old}=(1-\theta)\sigma_0\oplus\theta K_h$, with $Q_h=Q$. Its exact retained source is $(1-\theta)P+\theta Q$, not the original $P$. Its positive true loss is exactly $(1-\theta)\Delta_0+\theta h_*+\chi_\theta$, where $\chi_\theta$ is the entropy concavity gap of that retained mixture. Its twist commutes with $B_{\rm old}$, but need not commute with the lifted actual likelihood. The [original twin note][same-data] correctly gives only a common strict lower threshold for that conditional construction: its hard/easy numerical scores need not coincide. These qualifications remain in force. The compensation in (368.1), the tracial hard reference, and the control in the actual $L$ eigenbasis are what additionally fix the original $P,Q$, the exact score, and all three global labels in Theorem 368.1. The old bound-only material is an antecedent, not a separate new theorem here.
+
+## 370. Attribution, review, source overlap and outstanding targets
+
+The authors of the supplied [fixed-law proof][fixed-law], its [checker][fixed-check], the [same-data twin note][same-data] and the [exact-score twin proof][exact-twins] retain attribution for their respective arguments. The editor has assembled the ordinary proofs, completed the threshold calculation, and checked the explicit one-flag reverse and elementary Helstrom consumer. The hard block, complex block-gap/channel estimates and supported Petz calculations are inherited from the cited expander audit; the strict-block mixture and norm contrast also retain the attribution in that audit to `next-petz-uniform-decoder-20261203/proof.txt` (SHA-256 `74c5359e383ebafcaa7769bf121fd769c6901643f470c14b1bc23953cb138bc0`). Their authorship is not reassigned to the assembly or the newer twin construction. The original author bytes and independent review/replay bytes are archived without normalization.
+
+The [first independent audit][modular-audit] approves the fixed-law construction and unconditional exact-score twin, and expressly limits the older conditional pair to common strict lower thresholds. Its original replay and a fresh replay are archived alongside the author output. The separate [exact-score audit][exact-audit] reviews the compensated blocks, both original marginals, the actual likelihood, triple equivalence, strict threshold and actual compressed denominator. Its terminal approval applies to this conditional scope, not to existence of a strict seed. The editor's separate finite-matrix replay checks a noncommuting seed, full weighted laws, exact three-label transport, both flag formulas and the one-copy decision factor. Its fixtures and the inherited toy unitaries are algebra checks, not certified expanders or strict seeds.
+
+The repository antecedents include [Definition 2.1 and Open Problem 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md), the supported reverse of Theorem 10.1, [II §§183–184, 187, 192](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md), [III Lemma 201.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md), and this volume's Proposition 294.1. The classical-label localization conditions constrain the source as well as the reference; a product reference alone does not put the coherent hard source in that class. Proposition 294.1 retains its fixed-chart hypotheses. At [main revision 30d9e4886c2b](https://github.com/the-omega-institute/trureturing/blob/30d9e4886c2bcb9aa6cb13570d5cf7d645cf7c54/D5/S3/Quantum/Recovery/LocalCompression/PetzBenchmarkDecoder.lean), `completed_petz_transitivity`, `compression_recovers_benchmark` and `strict_score_of_decoder_residual` already supply the supported decoder mechanism with preservation of the retained trace on every input. These were read, not rebuilt.
+
+No published expander predecessor was identified in the pinned ordinary-Petz Theory volumes. The identifiable antecedents are the archived [3 December expander audit][expander-audit] and [four-label untwisting audit, §7][four-label]. The former independently read Hastings, [*Random Unitaries Give Quantum Expanders*, arXiv:0706.0556v1](https://arxiv.org/abs/0706.0556v1), pp. 1–2 and 10, equations (1)–(3), (43)–(44); its recorded PDF SHA-256 is `695121c5b85c2816f940e02ed47eb0e2ee86b089249722a0bca125a3e10e68f2`. In the even-degree Hermitian random-unitary model, degree four has limiting nontrivial radius $\sqrt3/2<15/16$, supplying arbitrarily large available dimensions. The complex block gap and channel deduction are the inherited audit's work, not a theorem attributed directly to Hastings. This batch reuses that checked existence input; it makes no new literature-verification or priority claim.
+
+The decisive new refinement of the supplied notes is the compensated tracial construction at the original $P,Q$ and exact ordinary score. Its modular law fixes global pair information, not an environmental implementation of joint untwisting. The unconditional result is outside the strict class. The conditional result does not produce a seed or refute all score-preserving compression: (368.6) explicitly preserves strict score. General $C(2)=6$, its unrestricted upper bound, and existence or exclusion of a genuine above-six seed remain outstanding. The three numbered statements are ordinary analytic proof targets; no Lean job, kernel acceptance, frozen coverage or all-copy obstruction is claimed.
+
+[fixed-law]: ../wu-phase-complete-orbit-20261205/petz-exact-score/petz-strict-excess-worker-20261205/proof.txt
+[fixed-check]: ../wu-phase-complete-orbit-20261205/petz-exact-score/petz-strict-excess-worker-20261205/check.py
+[same-data]: ../wu-phase-complete-orbit-20261205/petz-exact-score/author/petz-same-data-twin.txt
+[exact-twins]: ../wu-phase-complete-orbit-20261205/petz-exact-score/author/petz-exact-score-twins.txt
+[modular-audit]: ../wu-phase-complete-orbit-20261205/petz-exact-score/petz-modular-compression-audit-20261205/audit.txt
+[exact-audit]: ../wu-phase-complete-orbit-20261205/petz-exact-score/exact-score-audit/audit.txt
+[expander-audit]: ../wu-phase-complete-orbit-20261205/petz-exact-score/inherited/expander-proof-audit.txt
+[four-label]: ../wu-phase-complete-orbit-20261205/petz-exact-score/inherited/four-label-audit.txt
+
+## 追加锚（本行以下为增补区）

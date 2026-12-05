@@ -1,0 +1,90 @@
+**Theorem 368.1 (conditional exact-score localization obstruction).** Assume one faithful finite seed $(\rho_0,\sigma_0)$ on $R\otimes E_0$, $r=\dim E_0$, with original marginals $P,Q$, actual return $Y_0$, $\Delta_0>0$ and $S_0=\|\rho_0-Y_0\|_1^2/\Delta_0>6$. There exist fixed faithful densities $A,B$ on $R\otimes K$, $K=E_0\oplus\mathbb C^4$, and fixed $\theta,\eta,\Delta>0$, with hard/easy twins on $R\otimes K\otimes\mathbb C^d$ for all available $d$, such that:
+
+1. Both actual retained matrices are exactly the seed's original $P,Q$. Both true losses are the same fixed $\Delta$, both exact ordinary scores are the same fixed $S>6+\eta$, and both global triples $(\rho,\sigma,Y)$ are exactly statistically equivalent to $(A,B,Y_B)$, $Y_B=\sqrt B(L\otimes I_K)\sqrt B$.
+2. Their complete source-weighted modular law is exactly $\nu_{A,B}$, and the spectral and optimal domination invariants of §366 are fixed. The easy pair has exact environmental Petz reconstruction of all three labels at the single cap $r+4$.
+3. Every cap $k$, every available $d$ with $4d\ge2k$ and every environmental CPTP encoder to dimension at most $k$ obey the hard trace-contrast drop at least $b=\theta g/2$. Every reference-exact reverse, in particular (366.2), has source residual $q_d\ge b>a_\eta\sqrt\Delta$, where $a_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. An arbitrary reverse has sum of source/reference errors at least $b$.
+4. A specified environmental encoder to the fixed cap $r+1$ has actual compressed loss $\Delta_T>0$ and score $S_T>6+\eta$, while its actual completed reference Petz residual equals $\theta/2>a_\eta\sqrt\Delta$.
+
+Proof. Put $\xi=I_R/2\otimes I_{E_0}/r$. For sufficiently small $\theta>0$ the two matrices $\rho_s=\rho_0-\theta\xi$, $\sigma_s=\sigma_0-\theta\xi$ are positive definite, each of trace $1-\theta$; for example $\theta<2r\min(\lambda_{\min}\rho_0,\lambda_{\min}\sigma_0)$ suffices. Diagonalize the actual $L=Q^{-1/2}PQ^{-1/2}$, and use (367.4) in this retained basis with $Q_h=I_R/2$, $\epsilon=1/2$. Thus $K_h=I_8/8$, $H$ has marginal $I_R/2$, and
+
+$$
+A=\rho_s\oplus\theta H,\qquad B=\sigma_s\oplus\theta K_h,\qquad
+\operatorname{Tr}_K A=P,\quad \operatorname{Tr}_K B=Q.
+\tag{368.1}
+$$
+
+Direct sums here are environmental. The cancellation of $\theta I_R/2$ fixes both original marginals, not a convexly shifted retained source. The eight eigenvalues of $H$ are $3/16$ and $1/16$, each four times, so
+
+$$
+h_*=D(H\Vert K_h)=\tfrac34\log(3/2)+\tfrac14\log(1/2)>0.
+\tag{368.2}
+$$
+
+Let $W_d$ be identity on $E_0\otimes\mathbb C^d$ and $W_d^h$ on the hard block. In the $L$ eigenbasis it is controlled on $R$; since $B$ is tracial on that block,
+
+$$
+[W_d,B\otimes\omega_d]=[W_d,L\otimes I]=0.
+\tag{368.3}
+$$
+
+Set the easy pair to $(A\otimes\omega_d,B\otimes\omega_d)$, and the hard pair to $(W_d(A\otimes\omega_d)W_d^*,B\otimes\omega_d)$. The seed block is unchanged; (367.4) shows both hard-block marginals are $I_R/2$. Thus the hard actual marginals are also exactly $P,Q$. Equation (368.3) implies that $W_d$ commutes with $Y_B\otimes\omega_d$, so the actual return is that same matrix on both sides. Consequently the entire triples are related by joint unitary conjugation. Trace out the spectator after untwisting and append $\omega_d$ before twisting to obtain common forward/inverse CPTP maps for all three labels. These joint maps need not be environmental. Their exact common quantities are
+
+$$
+\begin{aligned}
+\Delta&=D(A\Vert B)-D(P\Vert Q)\\
+&=(1-\theta)D\left(\rho_s/(1-\theta)\Vert\sigma_s/(1-\theta)\right)+\theta h_*-D(P\Vert Q),\\
+e&=\|A-Y_B\|_1,\qquad S=e^2/\Delta.
+\end{aligned}
+\tag{368.4}
+$$
+
+For the tracial hard core itself, $\nu_{H,K_h}=(3/4)\delta_{3/2}+(1/4)\delta_{1/2}$. The law and domination assertions follow from §366. Every filtered tail $\int_{|\log x|>t}(1+|\log x|+(\log x)^2)\,d\nu$ is exactly zero beyond one fixed $t$, also after division by $\Delta$. This does not bound modular eigenspace dimensions or specify their orientation relative to the environmental factor.
+
+Discarding only $\mathbb C^d$ on the easy side gives $(A,B,Y_B)$, and its actual reference Petz reverse is $X\mapsto X\otimes\omega_d$, so all labels and the loss are recovered exactly. For the hard side, let $c=\|\rho_0-\sigma_0\|_1=\|\rho_s-\sigma_s\|_1$. Environmental restrictions of any $T$ to either input summand remain CPTP, even if $T$ mixes summands. Contraction on the seed and (367.3) give
+
+$$
+\|\rho_d-\sigma_d\|_1=c+\theta/2,\qquad
+\|M(\rho_d-\sigma_d)\|_1\le c+(\theta/2)(1-g)
+\quad(4d\ge2k).
+\tag{368.5}
+$$
+
+Equation (366.4) proves $q_d\ge b=\theta g/2$, and its arbitrary-reverse version proves the summed-error bound.
+
+The explicit bounded encoder first measures the two environmental summands. On $E_0\otimes\mathbb C^d$ it retains $E_0$ and traces out $\mathbb C^d$; on $\mathbb C^4\otimes\mathbb C^d$ it traces everything and prepares one orthogonal environmental flag. Its cap is $r+1$, and its actual pair and return are
+
+$$
+\rho_T=\rho_s\oplus\theta I_R/2,\quad \sigma_T=\sigma_s\oplus\theta I_R/2,\quad
+Y_T=\sqrt{\sigma_s}(L\otimes I_{E_0})\sqrt{\sigma_s}\oplus\theta L/2.
+\tag{368.6}
+$$
+
+In particular $Y_T$ is recomputed using the original $L$, not replaced by $\sigma_T$. The exact quantities are
+
+$$
+\begin{aligned}
+e_T&=\|\rho_s-\sqrt{\sigma_s}(L\otimes I_{E_0})\sqrt{\sigma_s}\|_1+(\theta/2)\|I_R-L\|_1,\\
+\Delta_T&=\Delta-\theta h_*,\qquad S_T=e_T^2/\Delta_T.
+\end{aligned}
+\tag{368.7}
+$$
+
+This is the true Umegaki denominator. The reference reverse appends $\omega_d$ on the seed block and $I_n/n$ on the hard flag block. Thus it reconstructs the seed exactly and replaces the hard source by its reference, with exact source error $q_T=\theta/2$.
+
+It remains to choose fixed parameters in the correct order. As $\theta\downarrow0$, positivity floors keep the seed roots and logarithms continuous. The seed contribution in (368.4) tends to $D(\rho_0\Vert\sigma_0)$, the hard block contributes $O(\theta)$, and $Y_B$ tends blockwise to $Y_0$. Thus $\Delta,\Delta_T\to\Delta_0>0$, $e,e_T\to\|\rho_0-Y_0\|_1$, and $S,S_T\to S_0>6$. Fix one small positive $\theta$ with $\Delta_T>0$ and $S,S_T>6$. Then choose
+
+$$
+0<\eta<\min\{S-6,S_T-6,2\sqrt6\,\theta g/\sqrt\Delta\}.
+\tag{368.8}
+$$
+
+Rationalization gives
+
+$$
+a_\eta=\frac{\eta/2}{\sqrt{6+\eta}+\sqrt{6+\eta/2}}<\frac\eta{4\sqrt6},\qquad
+a_\eta\sqrt\Delta<\theta g/2=b.
+\tag{368.9}
+$$
+
+All constants are now fixed before choosing $k,d,T$. There is one admissible $\eta$, not a claim for every prescribed margin. The flag residual $q_T=\theta/2$ also exceeds this threshold, even without the large-$d$ condition, while (368.7) keeps strict score. This completes all four conclusions. $\square$
+

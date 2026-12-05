@@ -1,0 +1,141 @@
+Exact ordinary Petz score and fixed retained marginals in the hard/easy twins
+
+Assume a faithful finite physical seed (rho_0,sigma_0) on R tensor E_0
+with R=C^2, P=Tr_E rho_0, Q=Tr_E sigma_0, and true ordinary Petz score
+S_0=||rho_0-Y_0||_1^2/Delta_0>6. Here
+L=Q^(-1/2)P Q^(-1/2), Y_0=sqrt(sigma_0)(L tensor I)sqrt(sigma_0),
+and Delta_0=D(rho_0||sigma_0)-D(P||Q)>0. The faithful regularization
+in the fixed modular law construction reduces a supported strict seed
+to this setting.
+
+Theorem. There exist a single eta>0, a fixed faithful pair A,B on
+R tensor K for a finite K, and arbitrarily large d with hard and easy
+pairs on R tensor K tensor C^d having the following common data:
+the exact original marginals P,Q, a fixed positive actual loss Delta,
+the same complete source-weighted relative modular law, and one
+identical exact ordinary Petz score S>6+eta. The ordinary returned
+states are also jointly unitarily equivalent with the two hypotheses,
+with the same independent maximally mixed factor on the easy side.
+For every cap k all sufficiently large available hard members have
+completed reference Petz reconstruction error strictly greater than
+(sqrt(6+eta)-sqrt(6+eta/2))sqrt(Delta) for every environmental encoder
+to dimension <=k. The easy member has exact environmental Petz
+reconstruction at the single cap dim K. The hard residual lower bound
+applies to every reference-exact reverse. The statement is conditional
+on the genuine strict seed.
+
+1. Compensating both original retained marginals
+
+Fix a faithful xi=I_R/2 tensor I_(E_0)/dim E_0. For small theta>0,
+rho_0-theta xi and sigma_0-theta xi are positive definite by the
+two positive spectral floors. Each has trace 1-theta. Define
+
+  A=(rho_0-theta xi) direct-sum theta H,
+  B=(sigma_0-theta xi) direct-sum theta K_h
+
+on environment K=E_0 direct-sum C^4. Use the expander hard core
+(4)-(5) of ../petz-strict-excess-worker-20261205/proof.txt with
+Q_h=I_R/2, in an orthonormal eigenbasis of the actual likelihood L.
+In that core K_h=I_(R tensor C^4)/8, H has marginal I_R/2 and contrast
+epsilon=1/2. Thus A,B are faithful trace-one states with retained
+marginals exactly P,Q. All subsequent quantities use this same L.
+
+Let omega_d=I_d/d. The easy pair is (A tensor omega_d,B tensor omega_d).
+The hard pair is (W_d(A tensor omega_d)W_d*,B tensor omega_d),
+where W_d is the identity on E_0 tensor C^d and the controlled
+expander unitary W_d^h of (5) on C^4 tensor C^d. Because L is diagonal
+in the control basis and B is tracial on the hard block,
+
+  [W_d,B tensor omega_d]=0,   [W_d,L tensor I]=0.
+
+Both hard marginals equal the easy ones. On the hard block this is the
+zero retained trace of the expander involution and the tracial
+reference. This statement for the selected states suffices.
+
+2. Exact common score and equivalence of the three global labels
+
+Put Y_B=sqrt(B)(L tensor I_K)sqrt(B). The actual return is
+Y_B tensor omega_d on both sides, and W_d commutes with it by the
+two commutations above. The triple (rho,sigma,Y) is therefore jointly
+equivalent to (A,B,Y_B) tensor omega_d for both pairs. Trace norms,
+the complete modular law, the scaled spectra and optimal two-sided
+domination are fixed exactly as in (9)-(10) of the earlier proof.
+The true loss Delta=D(A||B)-D(P||Q) and unhalved ordinary Petz residual
+e=||A-Y_B||_1 are independent of d and common to both sides.
+This also identifies every global statistical experiment with these
+three state labels, by conjugating, tracing out the common factor,
+and reattaching it for the inverse CPTP map.
+
+To choose theta, write rho_s=rho_0-theta xi and sigma_s=sigma_0-theta xi.
+By the direct-sum formula with the same weights on both sides,
+
+  D(A||B)=(1-theta)D(rho_s/(1-theta)||sigma_s/(1-theta))
+             +theta D(H||K_h).
+
+This tends to D(rho_0||sigma_0) as theta decreases to zero, since the
+seed matrices stay uniformly positive near zero. The seed block of
+Y_B is sqrt(sigma_s)(L tensor I)sqrt(sigma_s), which converges in norm
+to Y_0. The hard block of both A and Y_B is O(theta) in trace norm
+with L fixed. Therefore e^2/Delta tends to S_0 and Delta tends to
+Delta_0. Fix any sufficiently small positive theta so that Delta>0
+and S=e^2/Delta>6. This limiting argument chooses fixed positive
+parameters. The statement of equality at the chosen parameters is exact.
+
+3. Environmental reconstruction separates the twins
+
+The easy encoder discards the C^d factor with output dimension dim K.
+Its completed reference Petz reverse appends omega_d, as one sees
+by cancelling the supported B roots. This recovers both hypotheses
+and the actual return exactly, and preserves Delta.
+
+For the hard pair, denote an arbitrary environmental CPTP encoder
+by T and its extension by M=id_R tensor T. The trace contrast on the
+input is ||rho_s-sigma_s||_1+theta/2 by the two flagged blocks and
+the normalized involution. On the encoded pair the triangle
+inequality, trace contraction on the seed block, and inherited
+expander bound (3) on the hard block give at most
+||rho_s-sigma_s||_1+(theta/2)(1-g) for 4d>=2k, g=1/1280000.
+The restriction of T to the hard block is CPTP even when T mixes
+inputs from the two blocks. Consequently every reference-exact
+decoder D satisfies ||rho-D M(rho)||_1>=theta g/2, including the
+actual supported completed reference Petz reverse. For an arbitrary
+decoder the sum of source and reference errors has the same lower
+bound. Every environmental encoder preserves P,Q and its actual
+compressed loss lies between zero and Delta by data processing.
+
+Choose 0<eta<min(S-6,2 sqrt(6) theta g/sqrt(Delta)).
+The identity
+sqrt(6+eta)-sqrt(6+eta/2)=(eta/2)/(sqrt(6+eta)+sqrt(6+eta/2))
+gives a threshold strictly less than theta g/2 after multiplying
+by sqrt(Delta). This proves the stated separation uniformly over
+encoders and caps in the given dimension regime.
+
+4. A bounded encoder that keeps the strict score
+
+Apply a block measurement on E_0 direct-sum (C^4 tensor C^d).
+On the seed block retain E_0 and discard C^d. Replace the whole
+hard block by a single orthogonal environmental flag. This defines
+a physical CPTP encoder of dimension dim E_0+1 for every d.
+Both hard-block states map to theta I_R/2 at the flag. The new
+actual return there is theta L/2, so the compressed quantities are
+
+  e_T=||rho_s-sqrt(sigma_s)(L tensor I)sqrt(sigma_s)||_1
+        + (theta/2)||I_R-L||_1,
+  Delta_T=Delta-theta D(H||K_h).
+
+As theta decreases to zero, e_T tends to e_0 and Delta_T tends to
+Delta_0>0. Choose theta in Section 2 small enough for e_T^2/Delta_T>6,
+and then choose eta in Section 3 with the additional upper bound
+e_T^2/Delta_T-6. The hard family admits a dimension-independent
+strictly excessive compressed score even though its bounded
+completed-decoder residual exceeds the sufficient threshold.
+
+Attribution and scope. The hard block, its untwisting, the expander
+compression bound and the strict-block norm contrast are inherited
+as described in ../petz-strict-excess-worker-20261205/proof.txt.
+The new choices are the tracial hard reference in the global
+likelihood eigenbasis and subtraction of theta xi from both seed
+blocks. Together they fix the original P,Q and make the exact score
+and all three state labels identical up to global equivalence.
+The strict-seed hypothesis remains open. The equal-score theorem
+at P=Q without a seed is in petz-same-data-twin.txt.

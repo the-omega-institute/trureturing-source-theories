@@ -1,0 +1,301 @@
+Finite modular spectra do not supply environmental decoder localization
+5 December 2026. Ordinary finite-dimensional mathematics; no Lean claim.
+
+RESULT. Conditional on one genuine supported ordinary-Petz score above
+six, there is a fixed eta>0 and a sequence of faithful physical data
+with the following properties simultaneously:
+
+ (i) Their actual retained P,Q and positive Umegaki loss Delta are fixed,
+     and their actual scores exceed 6+eta.
+ (ii) The reference is exactly B tensor I_d/d on a fixed quantum core
+      R tensor K, with R=C^2 and fixed dim K. There are fixed faithful
+      densities A,B and unitaries W_d commuting with B tensor I_d such
+      that rho_d=W_d(A tensor I_d/d)W_d*. Source rank is unrestricted.
+ (iii) The complete source-weighted relative modular spectral law is
+       IDENTICAL for all d, has finitely many atoms and compact positive
+       support. Both scaled ordinary spectra are fixed. Also fixed
+       two-sided domination m sigma_d <= rho_d <= M sigma_d holds.
+ (iv) For every finite output cap k, some member defeats EVERY
+      environmental CPTP compressor to dimension <=k: its actual
+      completed reference Petz decoder has residual greater than
+      a_eta sqrt(Delta), where
+      a_eta=sqrt(6+eta)-sqrt(6+eta/2).
+
+Thus a finite relative modular window, even with exactly zero entropy
+tail and the entire spectral law specified, cannot alone justify a
+bounded-core extension from classical labels to a coherent quantum
+spectator on the actual strict-excess class. The obstruction is
+conditional: existence of a strict seed and C(2)=6 remain unresolved.
+No below-six fixture is used as a strict seed.
+
+1. Attribution and the precise inherited boundary
+
+The read-only Theory HEAD was checked to be the requested
+e8b6a13f30565ab3808f57664a5ca8c1f51775ab. The files actually read under
+/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/
+are ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md, Theorem 10.1;
+Continuation II, Sections 168, 183--184, 187 and 192;
+Continuation III, Lemma 201.1; Continuation IV, Proposition 294.1.
+They supply supported Kraus-completed decoding, true-loss contraction,
+and strict-score transfer for arbitrary source ranks. Their bounded-core
+label results have additional structural hypotheses; they do not prove
+the coherent-spectator extension considered here.
+
+The requested ../../petz-strict-excess-hierarchy-20261205/proof.txt was
+read. Its fixed-target tangent and optimized boundary families are
+below-six obstructions, not strict seeds. The classical-label theorem
+in ../../next-petz-strict-excess-decoder-localization-20261204/proof.txt
+is an antecedent, not a result claimed here.
+
+The expander construction and channel bound used below are inherited
+from ../../next-petz-excess-expander-audit-20261203/proof.txt, Sections
+2--3. The conditional strict block mixture and norm-contrast argument
+are inherited from its Sections 4--7 and from
+../../next-petz-uniform-decoder-20261203/proof.txt, Part A. The audit
+attributes the existence input to Hastings, Random Unitaries Give
+Quantum Expanders, arXiv:0706.0556v1, even-degree Hermitian model.
+Here that input is used through the supplied proof; no fresh external
+source verification is claimed.
+
+Also read ../../petz-expander-finite-copy-independent-proof-audit.txt,
+Section 7: the hard block's exact joint untwisting to four classical
+environment labels is an antecedent, not a new claim here.
+
+The new step is its assembly with a REPLICATED strict seed into the
+fixed-core representation (6), followed by (7)--(10).
+In particular the gap is constant without the earlier amplitude-tuning
+argument. This strengthens the preceding obstruction by making the
+full modular law and all unitarily invariant, spectator-stable pair
+data constant. No claim of external literature priority is made.
+
+2. Physical quantities and the inherited expander bound
+
+All logarithms are natural and trace norms unhalved. For supported
+joint densities on R tensor E, R=C^2, define
+
+ P=Tr_E rho, Q=Tr_E sigma>0, L=Q^(-1/2)P Q^(-1/2),
+ Y=sqrt(sigma)(L tensor I_E)sqrt(sigma),
+ Delta=D(rho||sigma)-D(P||Q), e=||rho-Y||_1, S=e^2/Delta.
+
+For M=id_R tensor T with T environmental CPTP, let rho_T=M rho,
+sigma_T=M sigma and s_T=supp sigma_T. The ACTUAL reverse is
+
+ D_sigma(Z)=sqrt(sigma) M*(sigma_T^(-1/2)Z sigma_T^(-1/2))
+                  sqrt(sigma)+Tr[(I-s_T)Z]sigma.             (1)
+
+Supported inverses are used. Its first branch has trace Tr(s_T Z),
+so (1) is CPTP. If K_a are Kraus operators of M, positivity gives
+s_T K_a sqrt(sigma)=K_a sqrt(sigma). Cancelling the supported roots
+therefore gives D_sigma(sigma_T)=sigma and D_sigma(Y_T)=Y, with
+Y_T recomputed from sigma_T and the same P,Q. Also
+0<=Delta_T<=Delta by the two genuine data-processing inequalities.
+These are exact supported identities, with no source-rank restriction.
+
+For every reference-exact decoder D, norm contraction gives
+
+ ||rho-DM rho||_1 >= ||rho-sigma||_1-||M(rho-sigma)||_1.       (2)
+
+Fix D_4=diag(-3/4,-1/4,1/4,3/4), R_4=sqrt(I-D_4^2) and
+
+ C=1/sqrt(3) [[0,1,1,1],[-1,0,1,-1],
+             [-1,-1,0,1],[-1,1,-1,0]].
+
+For an unbounded sequence of d choose the unitaries V_1,V_2 from the
+inherited expander lemma. Put n=4d, D_n=D_4 tensor I_d,
+R_n=R_4 tensor I_d,
+
+ U_d=(C tensor I_d)diag(I_d,V_1,V_2,I_d),
+ S_n=[[D_n,R_n U_d],[U_d* R_n,-U_d* D_n U_d]].
+
+Then S_n=S_n*, S_n^2=I, Tr_E S_n=0, and, for n>=2k,
+
+ ||(id_2 tensor T)(S_n/(2n))||_1 <=1-g,
+ g=1/1280000,                                              (3)
+
+for EVERY environmental CPTP T with output dimension <=k.
+For clarity about the inherited constants: the complex block
+commutator gap is sum_ij||[X,(S_n)_ij]||_2^2 >=gamma
+(||X||_2^2-|Tr X|^2/n), gamma=1/80000. Compose T with its
+reference reverse at I_n. Its composite Kraus matrices K_l have
+rank <=k and sum_l||K_l||_2^2=n. If F=(id_2 tensor T)S_n and
+E=Tr[S_n(id_2 tensor reverse(T)T)S_n], the supported Holder
+inequality gives ||F||_1^2<=2n E, while the commutator identity
+gives 4n-2E>=gamma(n-k). Hence
+||F||_1^2<=4n^2-gamma n(n-k), which proves (3). The supplied
+audit proves the block gap from the Hastings input. Neither finite
+spectral multiplicity nor a numerical sample is used to assert it.
+
+3. A hard block with exactly fixed pair spectra
+
+Fix Q=diag(q_0,q_1)>0, q_0+q_1=1, epsilon=min(q_0,q_1), and
+J_4=diag(1,1,-1,-1).
+Define faithful densities on R tensor C^4 by
+
+ K=Q tensor I_4/4,
+ H=K+(epsilon/8) [[D_4,R_4 J_4],[J_4 R_4,-D_4]].            (4)
+
+The added matrix is a traceless Hermitian involution. Thus
+(1/2)K<=H<=(3/2)K, and H>0. Let omega_d=I_d/d and
+W_d^h=diag(I_n,U_d*(J_4 tensor I_d)). Multiplication gives
+
+ sigma_d^h=Q tensor I_n/n=K tensor omega_d,
+ rho_d^h=sigma_d^h+epsilon S_n/(2n)
+        =W_d^h(H tensor omega_d)(W_d^h)*,
+ [W_d^h,K tensor omega_d]=0.                               (5)
+
+In particular D(rho_d^h||sigma_d^h)=D(H||K)=:h_*>0 is
+EXACTLY independent of d. The actual marginals of BOTH states in
+(5) are Q: Tr D_n=0 and Tr(R_n U_d)=0, the latter because C has
+zero diagonal. Also Tr_E H=Q since Tr(R_4 J_4)=0. Thus untwisting
+preserves the retained pair for these selected states. It acts jointly
+on retained qubit and environment and does not preserve the retained
+marginal for EVERY input. This distinction is essential.
+
+For an explicit finite formula, the eight eigenvalues of H are
+lambda_(t,+/-)=[1+/-sqrt((q_0-q_1)^2
+                  +2epsilon(q_0-q_1)t+epsilon^2)]/8,
+where t=-3/4,-1/4,1/4,3/4. Consequently
+h_*=sum lambda log lambda-sum_i q_i log(q_i/4).
+Pinsker and the elementary relative-entropy Hessian bound give
+epsilon^2/2<=h_*<=epsilon/2. For the upper bound, along
+Q tensor I_n/n+s S_n/(2n), the spectral floor is
+(epsilon-s/2)/n and ||S_n/(2n)||_2^2=1/(2n); integrating
+f''(s)<=1/[2(epsilon-s/2)] twice gives the stated bound.
+This estimates, rather than replaces, the exact Umegaki entropy.
+
+4. Strict seed, replicated seed block, and constant true loss
+
+Assume a genuine finite supported strict seed exists. It can be made
+faithful by mixing both states with a common full-rank density:
+joint convexity and lower semicontinuity give convergence of each
+relative entropy, and roots and Q^(-1/2) are continuous on the fixed
+retained support. Thus strictness persists. Fix the resulting faithful
+rho_0,sigma_0 on R tensor E_0, with marginals P_0,Q, loss Delta_0>0,
+return Y_0, residual e_0, and delta_0=e_0^2/Delta_0-6>0.
+A retained unitary diagonalizes Q. Fix one small theta>0 below.
+
+On E_d=(E_0 direct-sum C^4) tensor C^d, take the environmental
+direct sums
+
+ rho_d=(1-theta)(rho_0 tensor omega_d) direct-sum theta rho_d^h,
+ sigma_d=(1-theta)(sigma_0 tensor omega_d) direct-sum theta sigma_d^h.
+
+Let A=(1-theta)rho_0 direct-sum theta H and
+B=(1-theta)sigma_0 direct-sum theta K. With W_d equal to identity
+on the seed block and W_d^h on the hard block, these identities become
+
+ sigma_d=B tensor omega_d,
+ rho_d=W_d(A tensor omega_d)W_d*, [W_d,B tensor I_d]=0.      (6)
+
+All matrices are faithful. Their ACTUAL retained pair is
+P_theta=(1-theta)P_0+theta Q, Q, independently of d. Additivity
+on tensor factors and the exact block entropy formula give
+
+ Delta_bar=(1-theta)Delta_0+theta h_*+chi_theta>0,
+ chi_theta=S(P_theta)-(1-theta)S(P_0)-theta S(Q),
+ 0<=chi_theta<=h(theta),
+ h(theta)=-theta log theta-(1-theta)log(1-theta).             (7)
+
+The true loss Delta_bar is constant; no limiting denominator is used.
+The actual likelihood is L_theta=(1-theta)L_0+theta I. The seed
+block of the recomputed return is
+(1-theta)[(1-theta)Y_0+theta sigma_0] tensor omega_d.
+Its residual alone gives e_d>=e_0-4theta. Choose theta such that
+
+ theta<min(1/4,e_0/8),
+ (e_0-4theta)^2>(6+delta_0/2)M_*,
+ M_*=Delta_0+theta epsilon/2+h(theta).                      (8)
+
+Such theta exists by continuity and strictness at zero. Since
+Delta_bar<=M_*, every ACTUAL score exceeds 6+delta_0/2.
+
+5. The complete modular law and all its filtered tails are fixed
+
+For faithful A,B of dimension N, define the probability law
+
+ nu_(A,B)=sum_ij a_i |<u_i,v_j>|^2 delta_(a_i/b_j),          (9)
+
+using spectral bases A u_i=a_i u_i, B v_j=b_j v_j. Equivalently
+this is the spectral law of L_A R_(B^-1) at the unit Hilbert--Schmidt
+vector sqrt(A). In particular integral log x dnu=D(A||B).
+It is independent of spectral-basis choices. Joint unitary
+conjugation preserves it, and
+nu_(A tensor omega_d,B tensor omega_d)=nu_(A,B): the overlaps
+have delta_(a,b) on spectator coordinates, the ratios cancel 1/d,
+and the d weights a_i/d sum to a_i. Thus (6) proves
+
+ nu_(rho_d,sigma_d)=nu_(A,B) for EVERY d.                   (10)
+
+This law has at most N^2 atoms in a fixed interval [ell,u] with
+0<ell<=u<infinity. For L>max(|log ell|,|log u|), the nonnegative
+filtered entropy-energy tail
+integral_(|log x|>L)(1+|log x|+(log x)^2) dnu is exactly zero,
+even divided by the actual positive Delta_bar. The full modular
+operator spectrum also lies in that same interval. The eigenvalues
+of d rho_d and d sigma_d are those of A and B, each repeated d
+times. Also sigma_d^(-1/2)rho_d sigma_d^(-1/2) is unitarily
+equivalent to (B^(-1/2)A B^(-1/2)) tensor I_d. Its spectral
+values, hence the optimal fixed domination constants m,M, do not
+vary with d. These assertions concern spectral VALUES and laws,
+not a bounded dimension of their eigenspaces.
+
+6. Every bounded environmental compressor still fails
+
+Write c_0=||rho_0-sigma_0||_1. The input direct sum gives
+||rho_d-sigma_d||_1=(1-theta)c_0+theta epsilon.
+An arbitrary environmental compressor may mix both summands and
+the spectator. Its restrictions to the summands are nevertheless
+CPTP. Contraction on the replicated seed and (3) on the hard block
+give, whenever 4d>=2k,
+
+ ||M(rho_d-sigma_d)||_1
+ <=(1-theta)c_0+theta epsilon(1-g).
+
+Therefore (2), for the ACTUAL completed decoder (1), yields
+q_d>=b_*:=theta epsilon g>0. Choose once and for all
+
+ 0<eta<min(delta_0/2,4sqrt(6)b_*/sqrt(M_*)).
+
+Rationalizing gives a_eta<=eta/(4sqrt(6)); hence
+q_d>=b_*>a_eta sqrt(M_*)>=a_eta sqrt(Delta_bar).
+Every k is defeated by a sufficiently large available d. The same
+bound applies to any reference-exact reverse, not just (1).
+For an arbitrary reverse D, the sum of its source and reference
+reconstruction errors is at least b_*.
+
+This proves the stated conditional theorem. All these compressors
+preserve the actual retained marginal for EVERY input and always have
+0<=Delta_T<=Delta_bar. The obstruction does not rely on any failure of
+those conditions. We make no assertion about arbitrary joint channels
+that preserve only the two selected marginal states.
+
+7. Answer to the frontier question and first unresolved gap
+
+The quantitative argument excludes the specific mechanism
+"uniform relative modular spectral localization (even finite support)
+plus bounded relative domination supplies bounded environmental
+completed-decoder localization for coherent spectators." A bound
+allowed to depend on the ENTIRE fixed law (10), Delta_bar, P_theta,Q,
+the fixed reference core B and m,M is still defeated. Global unitary
+equivalence of the binary pair to a fixed experiment with an independent
+spectator supplies no environmental implementation of that equivalence.
+
+The first unresolved step in applying this theorem unconditionally
+INSIDE the strict class is exactly the assumed >6 seed. No such seed
+is produced or inferred from the hierarchy's below-six examples. The
+unconditional hard blocks (5) have P=Q, Y=sigma and score <=2 by
+Pinsker. The theorem excludes a proposed sufficient mechanism,
+conditional on nonemptiness of the strict class; it does not refute
+all score-preserving compression or prove a value of C(2).
+
+Verification: check.py tests the new tensor/unitary identities, exact
+gap formula, domination and modular moments using deterministic small
+matrices, without claiming those toy unitaries are expanders. Its toy
+seed is expressly below six and tests algebra only. check-output.txt
+contains the successful replay. The universal statements are proved
+above, with the expander lemma explicitly attributed. No independent
+review, official acceptance or formal verification is claimed.
+
+Only the assigned research directory and runner terminal artifact paths
+were written. No worktree, download, build or background job was created;
+there is no disposable worktree or temporary computation to clean.

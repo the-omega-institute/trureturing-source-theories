@@ -1,0 +1,49 @@
+## 366. Fixed modular information and environmental localization
+
+This batch addresses the ordinary-Petz localization question of [Open Problem 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources) and the sufficient decoder mechanism of [Theorem 10.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#10-protected-compression-exact-reverse-transport-and-binary-decision-comparison). It gives an unconditional recovery obstruction at an exact score at most two, then a stronger theorem conditional on one genuine score above six. The conditional construction fixes the seed's original retained matrices and the exact score, and admits a bounded encoder that still has strict score. Thus failure of this sufficient decoder criterion can coexist with score preservation. All decision statements below concern one copy.
+
+Use retained-first order $R\otimes E$, $R=\mathbb C^2$, natural logarithms and unhalved trace norm. For supported densities with faithful retained reference put
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma>0,\quad L=Q^{-1/2}PQ^{-1/2},\quad
+Y=\sqrt\sigma(L\otimes I_E)\sqrt\sigma,\quad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad e=\|\rho-Y\|_1,\quad S=e^2/\Delta
+\tag{366.1}
+$$
+
+when $\Delta>0$. For an environmental CPTP encoder $T$, write $M=\mathrm{id}_R\otimes T$, $\rho_T=M\rho$, $\sigma_T=M\sigma$, $s=\operatorname{supp}\sigma_T$. The actual completed reference Petz reverse is
+
+$$
+\mathcal D_\sigma(Z)=\sqrt\sigma M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma+
+\operatorname{Tr}((I-s)Z)\sigma.
+\tag{366.2}
+$$
+
+All inverse roots are supported. Its first term has trace $\operatorname{Tr}(sZ)$, so it is CPTP. If $K_a$ are Kraus operators of $M$, positivity of $\sigma_T=\sum_aK_a\sigma K_a^*$ gives $sK_a\sqrt\sigma=K_a\sqrt\sigma$. Cancelling supported roots, and using $M^*(L\otimes I)=L\otimes I$, proves
+
+$$
+\mathcal D_\sigma(\sigma_T)=\sigma,\qquad \mathcal D_\sigma(Y_T)=Y,\qquad
+0\le\Delta_T\le\Delta.
+\tag{366.3}
+$$
+
+Here $Y_T$ and $\Delta_T$ are recomputed from the actual compressed pair and the same retained $P,Q$. The loss inequalities use data processing first through $M$, then through the retained partial trace. For every CPTP reverse $\mathcal D$ exact on the reference, the triangle inequality and contraction give
+
+$$
+\|\rho-\mathcal DM\rho\|_1\ge
+\|\rho-\sigma\|_1-\|M(\rho-\sigma)\|_1.
+\tag{366.4}
+$$
+
+For an arbitrary reverse, the sum of its source and reference errors is at least the same right side. These inherited identities need no forward identity $M(Y)=Y_T$ and no bound on source rank.
+
+The source-weighted relative modular law of a faithful finite pair is
+
+$$
+\nu_{A,B}=\sum_{i,j}a_i|\langle u_i,v_j\rangle|^2\delta_{a_i/b_j},\qquad
+Au_i=a_i u_i,\quad Bv_j=b_j v_j.
+\tag{366.5}
+$$
+
+This is the probability spectral law of $\mathsf L_A\mathsf R_{B^{-1}}$ at the unit Hilbert--Schmidt vector $\sqrt A$, and $\int\log x\,d\nu=D(A\Vert B)$. Joint conjugation and tensoring both states with $\omega_d=I_d/d$ preserve it exactly: spectator overlaps force equal indices, ratios cancel $1/d$, and the $d$ weights $a_i/d$ sum to $a_i$. If $A,B$ have dimension $N$, its support has at most $N^2$ points in $[a_{\min}/b_{\max},a_{\max}/b_{\min}]$. This bounds spectral values and the weighted law, not eigenspace multiplicity. The full modular operator multiplicities grow by $d^2$; the eigenvalues of $d\rho,d\sigma$ are the core eigenvalues repeated $d$ times. Twins at the same $d$ have identical multisets, including multiplicities.
+

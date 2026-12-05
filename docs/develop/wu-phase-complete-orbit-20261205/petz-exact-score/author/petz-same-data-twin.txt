@@ -1,0 +1,50 @@
+A bounded-core twin at the same modular law and true Petz loss
+
+Use the data and assumptions of the independent construction proof.txt
+in ../petz-strict-excess-worker-20261205, especially its fixed core
+densities A,B, equation (6), and Delta_bar in (7). Compare the hard pair
+(rho_d,sigma_d) to the physical untwisted pair
+  rho_d^easy=A tensor I_d/d, sigma_d^easy=B tensor I_d/d.
+The cold/warm terminology of the other research line is irrelevant.
+The channel is the actual retained-R partial trace on this bipartite
+Petz system. Both pairs have exactly the same retained P_theta,Q,
+true gap Delta_bar, same ordinary spectra, optimal relative
+domination constants and complete finite modular law for each d.
+The hard pair's invariants are those verified in the independent proof.
+The easy pair's follow immediately by tensoring the same A,B.
+
+Let the easy environmental encoder discard the uniform spectator
+factor, retaining the fixed core E_0 direct-sum C^4. It has output
+dimension dim(E_0)+4 for all d. Its actual forward pair is A,B.
+The reference Petz reverse of id_R tensor Tr_d is precisely
+  X -> X tensor I_d/d,
+because in the supported Petz sandwich the B^(1/2) and B^(-1/2)
+cancel, and the spectator's two half powers multiply to I_d/d.
+The core B is faithful here. The actual compressed Umegaki loss
+is exactly Delta_bar and the decoder reconstructs the easy
+source and reference without error. In contrast, the hard pair
+at these same data obeys the strictly positive dimension-dependent
+lower bound in the independent proof for every fixed output cap.
+
+The easy pair also lies in the same strict-excess class used in
+that theorem, conditional on the seed. Its seed flag block and
+recomputed residual lower bound are identical to those in the
+hard pair, so the same choice of theta and eta gives the strict
+lower score in both. Their exact numerical ordinary return scores
+need not coincide, because the global conjugation can move the
+retained likelihood in the hard block. This distinguishes the
+observed equal modular/entropy data from additional score data.
+
+There is also an unconditional exact-data separation at P=Q,
+using only the redoubled hard core (4)-(5) of that proof. Pick
+A=H, B=K with the same fixed reference. Then the actual return is
+sigma for both, their unhalved input trace residual e equals
+epsilon, their true positive gap is h_*, and both exact scores
+are epsilon^2/h_*. This score is at most two by Pinsker. The
+easy pair decodes exactly at environmental dimension four, while
+every fixed output cap has a hard instance where any
+reference-exact decoder incurs source error at least epsilon g.
+Thus even fixing the score as well as the full modular law and
+marginals cannot determine a bounded environmental reconstruction
+cost in general. The strict-excess extension has the indicated
+seed assumption and the strictly common lower threshold.

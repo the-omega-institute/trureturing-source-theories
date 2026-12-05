@@ -1,0 +1,137 @@
+Independent proof audit of the finite-copy Petz expander obstruction
+
+The finite-copy claim holds. With fixed 0 < β < κ/(2−κ), κ = γ/8, the audited expander gives a positive, dimension-independent bound on decoder deficiency at Nε² → λ ∈ (0,∞). This audit supplies the parameterized finite-N bound, extends it to classical feedforward, and proves an exact-recovery threshold for joint environmental encoding.
+
+Inputs
+
+  petz-expander-finite-copy-deficiency-proof.txt, lines 3–39
+  SHA-256 15f02c9601c5a13e05616527cfd7be8978881744779693afcfbe1205702f0fda
+  petz-expander-compression-audit-result.txt, lines 34–70
+  SHA-256 3cbde9c22203715f29feece7771750b442cd7750ba69572f9914291e547224a8
+
+The construction input is the audited complex involution S on A⊗E, with dim A = 2 and dim E = d = 4n, or its realification on A⊗ℂ^(2d). The block commutator gap has γ = 1/80000. Use D = S/(2d), σ = (I+βZ)⊗I_d/(2d), and ρ = σ+εD. In the real case use the realified S and replace 2d by 4d in the denominators. The symbol d continues to denote the environmental dimension of one complex sector. The same involution is used for all β, ε and N.
+
+1. Actual Petz channels
+
+Put Q = (I+βZ)/2 and denote the full environmental dimension by e (d or 2d). The reference is σ = Q⊗I_e/e. The audited identity Tr_E S = 0, or its realification, gives Tr_E ρ = Tr_E σ = Q. Both states are faithful for 0 < ε < 1−β and noncommuting because the off-diagonal qubit block of S and β are nonzero.
+
+For any environmental CPTP encoder Λ, including a joint encoder on E^N, let ω_F = Λ(I_(e^N)/e^N) and Φ′ = Tr_F. Write ρ_N = ρ^⊗N and σ_N = σ^⊗N. The encoded reference is σ′_N = Q^⊗N⊗ω_F and both encoded states have retained marginal Q^⊗N. The actual ordinary Petz channels for the original and encoded partial traces act on every matrix B on A^N by
+
+  R_(σ_N,Tr_(E^N))(B) = B ⊗ I_(e^N)/e^N,
+  R_(σ′_N,Φ′)(B)     = B ⊗ ω_F.
+
+These formulas follow by inserting B between the inverse square roots of Q^⊗N in the Petz formula. Each map is CP and trace-preserving, including for singular ω_F. For a classical record the second formula takes values in the direct sum of its output blocks. The actual recovered state is σ_N on the input and σ′_N on the output. The environmental transpose channel used in the weighted estimate serves a separate purpose.
+
+2. Resolvent expansion with uniform remainder
+
+Let X be a density, D = D* with Tr D = 0, and −cX ≤ D ≤ cX. Since cX±D are positive and vanish on ker X, D is supported on supp X. For 0 < ε < 1/c work on this support. Put R_t = (X+tI)^−1 and C_t = R_t^(1/2) D R_t^(1/2). Order and X(X+tI)^−1 ≤ I give −cI ≤ C_t ≤ cI. The resolvent of X+εD factors as R_t^(1/2)(I+εC_t)^−1R_t^(1/2). Using
+
+  (I+εC_t)^−1 = I−εC_t+ε²C_t²(I+εC_t)^−1
+
+in the square-root difference integral gives, for a(X,Y) = Tr √X √Y,
+
+  1−a(X,X+εD)
+    = (ε²/π)∫₀^∞ t^(1/2) Tr[√X R_t^(1/2) C_t²
+                                       (I+εC_t)^−1 R_t^(1/2)] dt.
+
+Indeed the square-root difference is (1/π)∫₀^∞ t^(1/2)[R_t−(X+εD+tI)^−1]dt. The linear term in 1−a before taking Tr D = 0 is −ε Tr D/2, since (√x/π)∫₀^∞ t^(1/2)/(x+t)² dt = 1/2 for x > 0. The remaining trace is nonnegative. Sandwich C_t²(I+εC_t)^−1 between C_t²/(1+cε) and C_t²/(1−cε) using scalar functional calculus.
+
+The integral with the inverse factor replaced by I is finite for each fixed X on its support. The weighted trace is O(t^(1/2)) at zero and O(t^(−5/2)) at infinity. By the sandwich, this integral divided by π equals the limit of (1−a)/ε². Since both matrices have trace one, 1−a = ||√(X+εD)−√X||_2²/2. The square-root derivative H solves √X H+H√X=D, hence H_ij=D_ij/(√x_i+√x_j). With h_X(D) = ||H||_2²/2 the nonasymptotic estimate is
+
+  ε² h_X(D)/(1+cε) ≤ 1−a(X,X+εD) ≤ ε² h_X(D)/(1−cε).       (1)
+
+The deviation from ε²h_X(D) is at most ε³ c h_X(D)/(1−cε). The coefficient itself is bounded by c²/8. Apply (√x_i+√x_j)² ≥ 4√(x_i x_j), then Schatten Hölder on X^−1/4 D X^−1/4 = X^1/4 (X^−1/2 D X^−1/2) X^1/4. Thus the absolute error bound is uniform even for a varying encoder whose smallest positive reference eigenvalue tends to zero.
+
+3. Spectral weights and realification
+
+In either model the order bound holds with c = 1/(1−β), and positive encoders preserve it. In each complex sector ||D||_2² = 1/(2d) and x_i ≤ (1+β)/(2d), so h_σ(D) ≥ C_in = 1/[8(1+β)]. For a complex sector let G = Λ(I_d), G₀ = I₂⊗G, and F = (id_A⊗Λ)(S). With support inverses, the audited Kraus identity gives
+
+  P = Tr[F G₀^−1/2 F G₀^−1/2],
+  4d−2P ≥ γ(d−m),   P/(2d) ≤ 1−κ_m,   κ_m = (γ/4)(1−m/d).
+
+The estimate holds for a finite classical record with quantum block dimensions m_j ≤ m. Use the direct sum of G_j = Λ_j(I_d), take inverses on each support, and use composite Kraus operators A_(j,b)* G_j^−1/2 A_(j,a). Their ranks are at most m and their squared Hilbert–Schmidt norms sum to d. The resulting P is the sum over record blocks. The same proof applies to supported ranks at most m if the ambient output is padded.
+
+The encoded reference is diagonal in a joint eigenbasis of Z and G, with eigenvalues x_i = (1±β)g_i/(2d) on the support. The arithmetic–geometric mean inequality gives
+
+  h_σ′(F/(2d)) ≤ (1/8) Σ_ij |F_ij/(2d)|²/√(x_i x_j)
+                ≤ P/[16d(1−β)] ≤ C_out(m) = (1−κ_m)/[8(1−β)].
+
+For m ≤ d/2 use κ = γ/8 and C_out = (1−κ)/[8(1−β)]. Then C_in > C_out exactly when β(2−κ) < κ. For example β = κ/4 is fixed and strictly positive. The earlier trace-norm construction used β = 1/4, while this affinity comparison requires the smaller parameter just specified.
+
+A fixed environmental unitary identifies the realification with S⊕bar S. The input state and reference are the direct sums of their normalized sector states with common weights 1/2, so their affinity is the sector mean. Restrict the encoder to each embedded sector and apply the complex estimate to each restriction. Provisionally retaining a sector flag gives output affinity equal to the mean. Erasing that flag is CPTP and increases affinity. The sector projection commutes with every doubled environmental block, so the scalar commutator gap applies within each sector.
+
+4. Finite-N and critical-window deficiency
+
+Affinity is symmetric, belongs to [0,1], is multiplicative on tensor products, and is nondecreasing under CPTP channels. The last property follows from Lieb joint concavity of Tr √X √Y by a unitary twirl on the discarded system of a Stinespring representation. All affinities here use Tr √X √Y.
+
+Let a_N = a(σ_N,ρ_N), let a′_N be the affinity of the actual compressed pair, and let δ_N be the infimum over CPTP decoders of the larger of the two unhalved trace-norm errors. If a decoder attains maximum error r, Powers–Størmer gives ||√X−√Y||_2 ≤ √||X−Y||_1. Changing each argument of the decoded affinity in turn costs at most √r by Hilbert–Schmidt Cauchy–Schwarz. Since the decoded affinity is at least a′_N, the bound using the observed gap is
+
+  δ_N ≥ (a′_N−a_N)²/4.                                     (2)
+
+The forward deficiency is zero by applying the encoder. An optional stronger bound from the same affinities is
+
+  δ_N ≥ 2[1−cos((arccos a_N−arccos a′_N)/2)].
+
+The positive square roots are Hilbert–Schmidt unit vectors, their spherical angle is a metric, and each decoding error moves a vector by an angle at most arccos(1−r/2).
+
+For independently applied local environmental encoders set
+
+  u = ε² C_in/(1+cε),  v = ε² C_out/(1−cε),  [x]_+ = max(x,0).
+
+Equations (1) and (2) and tensorization give the parameterized finite-N bound for every N ≥ 1 and 0 < ε < 1−β,
+
+  δ_N ≥ (1/4) { [ ([1−v]_+)^N − (1−u)^N ]_+ }².            (3)
+
+One may substitute C_out(m) for C_out. If the memory caps differ, the first power can be replaced by the product of the respective lower bases. The input base stays positive. If 0 < ε < (C_in−C_out)/(c(C_in+C_out)), both bases lie in [0,1] and their difference of powers is strictly positive, so all clipping may be removed. The encoders may depend on ε, N and d. The decoder may be collective. If the trace errors are halved, (2) and (3) are halved.
+
+At ε ↓ 0 and Nε² → λ ∈ (0,∞), N log(1−u) → −λC_in and N log(1−v) → −λC_out. Therefore uniformly over the allowed encoders,
+
+  liminf δ_N ≥ (e^(−λ C_out)−e^(−λ C_in))²/4 > 0.
+
+For these states ε²/2 < L = D(ρ‖σ) ≤ ε²/[2(1−β−ε)]. For the lower bound, measuring the signs of S gives equal reference probabilities and probabilities (1±ε)/2 under ρ. The binary relative entropy has second derivative 1/(1−ε²). For the upper bound, the state segment has spectral floor at least (1−β−ε)/(2e), and ||D||_2² = 1/(2e). Integrating the logarithm resolvent bounds the relative-entropy Hessian by 1/(1−β−ε), and integrating the Hessian twice gives the upper bound. Thus NL stays bounded away from zero and infinity in the critical window. The input score is ε/√L < √2, and the question restricted to scores above √6 stays open.
+
+5. Classical feedforward
+
+At stage k allow a finite instrument on E_k chosen using the earlier classical history h, with each quantum output fiber of dimension at most m. Previously produced quantum outputs are untouched and the decoder may use them all and the whole transcript. Both hypotheses supply a fresh copy at each conditional step. For next symbol j write a_(h,j) for the affinity of the two subnormalized outputs of that instrument, including A_k. The sum over j is the affinity of its one-copy direct-sum output, hence is at least b = [1−v]_+. Along a complete history the subnormalized quantum states are tensor products over the stages. The final affinity with the transcript is the sum over paths of products of a_(h,j). Backward induction on the instrument tree gives a′_N ≥ b^N. Subsequent processing of the environmental outputs, including erasure of the transcript, can only increase affinity. This proves (3) for this adaptive class. The actual Petz channel still has the formula in section 1.
+
+For product encoders one can also allow countably additive classical records with a fixed finite quantum fiber of dimension at most m. Use the finite control measure Tr Λ_(·)(I_e) on each record space. The two output matrix densities are integrable, and conditional expectations on finite partitions approximate both densities in integrated trace norm. They are the lifted outputs of finite instruments whose fiber cap is still m. Integrated Powers–Størmer and Cauchy–Schwarz give convergence of their affinities. Tensor products converge in integrated trace norm for each fixed N. Any decoder of the original records can be applied to the lifted coarse records by sampling inside partition cells with the normalized control measure, which is independent of the hypothesis. Contractivity gives convergence of the decoded states, so the same deficiency bound holds. The encoded reference still factors as Q^⊗N times the environmental record state.
+
+6. Joint environmental encoding and the exact-recovery threshold
+
+For an arbitrary joint Λ on E^N across copy boundaries, section 1 and (2) apply. The quantitative comparison (3) uses the product or classical-feedforward structure. General joint environmental compression under a total quantum memory cap is a distinct problem. Without a cap the identity encoder recovers exactly. The following lemma addresses exact recovery with a cap for every N. A dimension-independent lower bound on approximate joint environmental recovery at Nε² → λ remains open here.
+
+Claim. Fix the above β. For all sufficiently small ε > 0, uniformly in the audited expander dimension and N, exact recovery of both hypotheses after a joint environmental encoder requires quantum dimension at least d^N in some output block. Finite classical records are allowed. In the real model the original environmental dimension is (2d)^N and the threshold d^N is attainable with a classical sector record and complex CPTP encoders.
+
+Use D₀, R, U from (36) of the construction and W = RU. The top-left, top-right and bottom-right environmental blocks of 2dρ in the complex case are
+
+  A₀ = (1+β)I+εD₀,  εW,  B₀ = (1−β)I−εU*D₀U.
+
+Let α = (1−β)/(1+β) and M = αD₀+U*D₀U. The Hilbert–Schmidt distance of K to the scalars is bounded by C z, where z = ||[K,W]||_2+||[K,W*]||_2+||[K,M]||_2 and C is independent of n. To prove this, use the following estimates.
+
+  • WW* = R² and its two spectral values differ by 1/2. The projection P on indices (0,3) is affine in R², and R^−1 is affine in P. Thus [K,P] and [K,U] = [K,R^−1W] have norms bounded by constants times z. Pinching K by P and I−P changes it by ||[K,P]||_2. The pinched matrix still has commutators with U and M bounded by constants times z, because their operator norms are bounded.
+  • Write K_P and K_Q for the pinched blocks, ordered (0,3) and (1,2). Put J = [[0,1],[-1,0]] and H = [[1,1],[1,−1]]. Then U_PP = J⊗I_n/√3. The block M_PP is a real symmetric traceless two-by-two matrix tensored with I_n, with off-diagonal entries −1/6 from columns 0 and 3 of the conference matrix. Averaging K_P with its conjugate by J⊗I_n changes it by ||[K_P,J⊗I_n]||_2/2 and gives I₂⊗X+J⊗Y. Its commutator with M_PP has norm at least (√2/3)||Y||_2, by the explicit two-by-two commutator with J. Hence K_P is within a constant times z of I₂⊗X.
+  • U_QP = −H⊗I_n/√3 has uniformly bounded inverse. Its commutator block with the pinched matrix puts K_Q within a constant times z of I₂⊗X. Now U_PQ = (H⊗I_n) diag(U₁,U₂)/√3. Its commutator block bounds ||[X,U_j]||_2 for j = 1,2 by constants times z. Gap (35) puts X within a constant times z of (Tr X/n)I_n. The combined estimates prove the uniform commutant bound.
+
+The environmental blocks of ρ^⊗N include A₀^⊗N, up to a common scalar, and tensors with εW or B₀ replacing A₀ at any one site. A matrix commuting with all blocks also commutes with the inverse of A₀^⊗N. Multiplying the one-site replacement block by this inverse isolates a ratio at that site. The original blocks are closed under adjoint and A₀^⊗N is selfadjoint, so the matrix also commutes with the adjoint of this ratio. In particular it commutes at each site with W_ε, W_ε* and M_ε, where
+
+  W_ε = (1+β) W A₀^−1,
+  M_ε = (1+β)(αI−B₀ A₀^−1)/ε = (1+β) M A₀^−1.
+
+Their operator-norm deviations from W, W*, M are O(ε) uniformly, since A₀ ≥ (1+β−3ε/4)I. For any traceless K in the commutant of this perturbed triple, the unperturbed estimate gives ||K||_2 ≤ O(ε)||K||_2. For sufficiently small ε the local commutant is scalar. Expanding a joint operator in matrix units of the other sites forces it to be scalar at each site, hence scalar on E^N.
+
+Suppose exact decoding of both hypotheses is possible. Relative entropy data processing in both directions gives equality for the encoder. The Petz equality theorem for this encoder and the faithful σ_N supplies exact recovery by the identity on A^N tensored with Λ^*(G^−1/2 (·) G^−1/2), where G = Λ(I_(e^N)) and the inverse is on the support. Compose this environmental recovery with Λ to obtain a unital, trace-preserving channel M_env with Kraus products K_l of rank at most m. Extended by the identity on A^N it fixes ρ_N. Expanding squared commutators gives
+
+  Σ_l ||[I_(A^N)⊗K_l,ρ_N]||_2²
+    = 2 Tr ρ_N² − 2 Tr[ρ_N(id_(A^N)⊗M_env)(ρ_N)] = 0.
+
+In the complex model each K_l is then scalar on E^N by the block argument, and a nonzero one has rank d^N. In the real model compress K_l to any whole sector of (S⊕bar S)^⊗N. Each diagonal sector block commutes with that sector's local matrices, originals or conjugates at each site. It is therefore scalar on a sector of dimension d^N. A nonzero positive Kraus product A_(j,a)* G_j^−1/2 A_(j,a) has a nonzero diagonal block in some sector because the sector projectors sum to the identity. Its rank is at least d^N. Measuring and storing the sector label together with the d^N-dimensional sector state attains the bound with a classical record, since both hypotheses are block diagonal there.
+
+7. Lossless compression using the retained qubits
+
+The same states admit exact compression when the encoder can act on A and E together, still keeping a qubit designated as the retained system with common marginal Q on this pair. In the complex construction take J₀ = diag(1,1,−1,−1)⊗I_n and conjugate by V = diag(I,J₀ U) in the qubit basis. This commutes with Z⊗I and sends S to
+
+  [[D₀, RJ₀], [J₀R, −D₀]].
+
+All environmental matrices here are diagonal on the four block labels, with scalar blocks on the n-dimensional multiplicity. Since Tr D₀ = Tr RJ₀ = 0 the retained marginal stays Q. The latter trace cancels the equal radii in the first and fourth and in the second and third blocks. Discard the maximally mixed n-dimensional factor and store only the qubit and the four-valued classical label. The decoder reattaches I_n/n and undoes V. For the realification apply the blockwise realification of V, which gives the same four blocks with multiplicity 2n. The compressed reference is Q⊗I₄/4, so its actual ordinary retained Petz channel sends B to B⊗I₄/4. Tensoring gives zero deficiency for all N with a four-valued record per copy. This encoder uses a controlled unitary on the retained qubit and environment, outside the class id_(A^N)⊗Λ.
+
+This is a mathematical proof audit. The repositories and goal.json were inspected read-only. No build or Oracle call was used.

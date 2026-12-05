@@ -1,0 +1,65 @@
+{
+  "immutable_prefix_preserved": true,
+  "source_sha256": "c1aef273c43136d3e1515c66bd0a7daf571b7e05b7ba8abe5b84c0991305adb1",
+  "source_lines": 4844,
+  "old_context_files_extended_once": 152,
+  "old_context_versions_preserved": 1500,
+  "old_metadata_and_dispositions_unchanged": true,
+  "coarse_fallbacks": 0,
+  "new_atoms": [
+    {
+      "atom_id": "6fd1ee0360709fe584be861e405531f99883eac5ac8d6ae09fc5f8cdf0184ab8",
+      "start_byte": 331347,
+      "end_byte": 334903,
+      "lead": "## 366. Fixed modular information and environmental localization"
+    },
+    {
+      "atom_id": "76bf03498c5c0ff09965268018ff0f6f0ad0c4967f84545e45d3ff9939b59e2a",
+      "start_byte": 334903,
+      "end_byte": 337717,
+      "lead": "## 367. The inherited hard block and an unconditional exact-score separation"
+    },
+    {
+      "atom_id": "fec26bfaabe3c9005185e024f7f710654e7f0effcbc37f7b9bf9123cfa88f0b2",
+      "start_byte": 337717,
+      "end_byte": 339578,
+      "lead": "**Theorem 367.1 (unconditional recovery separation with exact modular law and score).** The hard pairs $(\\rho_d^h,\\sigma_d^h)$ and easy pairs $(H\\otimes\\omega_d,K_h\\otimes\\omega_d)$ have the same actual $P=Q=Q_h$, positive true loss $h_*=D(H\\Vert K_h)$ and exact ordinary score $\\epsilon^2/h_*\\le2$, independent of available $d$. Their full source-weighted modular laws, scaled spectral values and optimal two-sided relative domination constants are fixed; at each $d$ the two pairs are jointly unitarily equivalent. The easy pair has exact environmental Petz reconstruction at output dimension four. For every cap $k$, every available $d$ with $4d\\ge2k$ and every environmental CPTP encoder to dimension at most $k$, every reference-exact CPTP reverse of the hard pair has source error at least $\\epsilon g$. An arbitrary reverse has sum of the two reconstruction errors at least $\\epsilon g$."
+    },
+    {
+      "atom_id": "7f2f1e3404360e1396bf464212b403e3885bda1f3e318113033c52c04aaf5fc2",
+      "start_byte": 339578,
+      "end_byte": 340155,
+      "lead": "## 368. Compensated seed twins at the exact original retained pair and score"
+    },
+    {
+      "atom_id": "f9fb4a383be92c0bbd223e0a6250d09e3bdd78b446a6a6a7189f16aabe9a844a",
+      "start_byte": 340155,
+      "end_byte": 346863,
+      "lead": "**Theorem 368.1 (conditional exact-score localization obstruction).** Assume one faithful finite seed $(\\rho_0,\\sigma_0)$ on $R\\otimes E_0$, $r=\\dim E_0$, with original marginals $P,Q$, actual return $Y_0$, $\\Delta_0>0$ and $S_0=\\|\\rho_0-Y_0\\|_1^2/\\Delta_0>6$. There exist fixed faithful densities $A,B$ on $R\\otimes K$, $K=E_0\\oplus\\mathbb C^4$, and fixed $\\theta,\\eta,\\Delta>0$, with hard/easy twins on $R\\otimes K\\otimes\\mathbb C^d$ for all available $d$, such that:"
+    },
+    {
+      "atom_id": "5d49dc03d5812036ca70969c334d33cb93f2f7d6506f432c2724724d118d5bba",
+      "start_byte": 346946,
+      "end_byte": 349030,
+      "lead": "**Corollary 369.1 (one-copy binary success loss).** In Theorem 368.1, test the two true hypotheses $(\\rho_d,\\sigma_d)$ at prior $1/2$. For every environmental encoder of cap $k$ with $4d\\ge2k$, the input optimal success exceeds the compressed optimal success by at least $\\theta g/8$. The easy twin has exact fixed-core equivalence and loses no optimal success under spectator discard. In Theorem 367.1 the analogous unconditional lower bound is $\\epsilon g/4$."
+    },
+    {
+      "atom_id": "a337e6efb19d9a053f817aa55a818f870205dfaf38e4a76a08f74e18e0a1b257",
+      "start_byte": 349030,
+      "end_byte": 354368,
+      "lead": "## 370. Attribution, review, source overlap and outstanding targets"
+    }
+  ],
+  "formalizable_proof_targets": 3,
+  "exact_native_atom_readbacks": 7,
+  "exact_native_current_context_readbacks": 7,
+  "relative_archive_links_resolve": true,
+  "lean_jobs_started": 0,
+  "main_trureturing_mutated": false,
+  "ingest_result": "INGEST residual_open_added=7 skipped_existing=148 coarse_fallbacks=0 open_genres=0 cas_objects_written=13 ledger_changed=true",
+  "native_build": "PASS",
+  "reader_link_tests": "PASS",
+  "all_new_cas_objects_hash_verified": 13,
+  "capacity": "PASS",
+  "whitespace_validation": "PASS; content-addressed raw atom terminal blank lines preserved"
+}

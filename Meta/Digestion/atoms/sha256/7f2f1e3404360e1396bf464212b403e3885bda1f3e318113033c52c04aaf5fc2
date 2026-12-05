@@ -1,0 +1,4 @@
+## 368. Compensated seed twins at the exact original retained pair and score
+
+A supported finite strict seed also supplies a faithful seed: mix both states with a common full-rank density. Joint convexity and lower semicontinuity give convergence of both relative entropies, while roots and the retained inverse root are continuous on the fixed retained reference support. Strictness persists for small smoothing. The exact original $P,Q$ below are those of the resulting faithful seed; this preliminary reduction is not asserted to preserve the marginals of a singular seed.
+

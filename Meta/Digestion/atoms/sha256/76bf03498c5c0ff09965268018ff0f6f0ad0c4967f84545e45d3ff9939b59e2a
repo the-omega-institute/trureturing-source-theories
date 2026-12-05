@@ -1,0 +1,49 @@
+## 367. The inherited hard block and an unconditional exact-score separation
+
+Here is the precise inherited expander input, with its authorship retained in [the original fixed-law proof][fixed-law] and [the earlier expander proof audit][expander-audit]. Set
+
+$$
+\begin{gathered}
+D_4=\operatorname{diag}(-3/4,-1/4,1/4,3/4),\quad R_4=\sqrt{I-D_4^2},\quad J_4=\operatorname{diag}(1,1,-1,-1),\\
+C=\frac1{\sqrt3}\begin{pmatrix}0&1&1&1\\-1&0&1&-1\\-1&-1&0&1\\-1&1&-1&0\end{pmatrix},\quad
+U_d=(C\otimes I_d)\operatorname{diag}(I_d,V_1,V_2,I_d),\\
+n=4d,\quad D_n=D_4\otimes I_d,\quad R_n=R_4\otimes I_d,\quad
+S_n=\begin{pmatrix}D_n&R_nU_d\\U_d^*R_n&-U_d^*D_nU_d\end{pmatrix}.
+\end{gathered}
+\tag{367.1}
+$$
+
+For an unbounded set of available $d$, the inherited choices $V_1,V_2$ give $S_n=S_n^*$, $S_n^2=I$, $\operatorname{Tr}_E S_n=0$ and the complex-matrix block gap
+
+$$
+\sum_{i,j}\|[X,(S_n)_{ij}]\|_2^2\ge\gamma(\|X\|_2^2-|\operatorname{Tr}X|^2/n),\qquad
+\gamma=1/80000.
+\tag{367.2}
+$$
+
+Consequently, for every environmental CPTP $T$ to dimension at most $k$, including pair-dependent encoders and singular output references,
+
+$$
+n\ge2k\quad\Longrightarrow\quad
+\|(\mathrm{id}_2\otimes T)(S_n/(2n))\|_1\le1-g,\qquad g=\gamma/16=1/1280000.
+\tag{367.3}
+$$
+
+For completeness, compose $T$ with $T^*(G^{-1/2}(\cdot)G^{-1/2})$, $G=T(I_n)$, on its support. The composite Kraus matrices $K_\ell$ have rank at most $k$ and $\sum\|K_\ell\|_2^2=n$. Put $F=(\mathrm{id}_2\otimes T)S_n$ and $E=\operatorname{Tr}(S_n(\mathrm{id}_2\otimes\operatorname{reverse}(T)T)S_n)$. Supported Hölder gives $\|F\|_1^2\le2nE$. The commutator identity, (367.2), and $|\operatorname{Tr}K_\ell|^2\le k\|K_\ell\|_2^2$ give $4n-2E\ge\gamma(n-k)$. Thus $\|F\|_1^2\le4n^2-\gamma n(n-k)$. Division by $4n^2$, $n\ge2k$ and $\sqrt{1-x}\le1-x/2$ prove (367.3). Existence in (367.2), rather than this channel deduction, uses the inherited Hastings input described in §370.
+
+Fix any $Q_h=\operatorname{diag}(q_0,q_1)>0$ of trace one, $\epsilon=\min(q_0,q_1)$, and define
+
+$$
+\begin{gathered}
+K_h=Q_h\otimes I_4/4,\qquad
+H=K_h+\frac\epsilon8\begin{pmatrix}D_4&R_4J_4\\J_4R_4&-D_4\end{pmatrix},\\
+W_d^h=\operatorname{diag}(I_n,U_d^*(J_4\otimes I_d)),\qquad
+\sigma_d^h=K_h\otimes\omega_d=Q_h\otimes I_n/n,\\
+\rho_d^h=W_d^h(H\otimes\omega_d)(W_d^h)^*
+=\sigma_d^h+\epsilon S_n/(2n),\qquad [W_d^h,K_h\otimes\omega_d]=0.
+\end{gathered}
+\tag{367.4}
+$$
+
+The perturbing matrix in $H$ is a traceless Hermitian involution, so $K_h/2\le H\le3K_h/2$. Both actual marginals in (367.4) are $Q_h$. Indeed $\operatorname{Tr}D_n=\operatorname{Tr}(R_nU_d)=0$, the latter because $C$ has zero diagonal; for $H$ use $\operatorname{Tr}(R_4J_4)=0$. The controlled unitary is joint, not environmental; it preserves these selected marginals, not the retained marginal on every input.
+

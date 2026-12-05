@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "Finite algebra fixtures only; no strict seed or certified toy expander",
+  "seed_score": 1.5512934859126564,
+  "largest_identity_discrepancy": 2.3869795029440866e-13,
+  "checks": 67,
+  "records": [
+    {
+      "d": 1,
+      "exact_common_loss": 0.4826615497769752,
+      "exact_common_score": 1.5445920436857374,
+      "flag_loss": 0.48004530905815324,
+      "flag_score": 1.5431667914159481,
+      "flag_residual": 0.01,
+      "one_copy_flag_success_drop": 0.0025000000000000577
+    },
+    {
+      "d": 2,
+      "exact_common_loss": 0.4826615497769752,
+      "exact_common_score": 1.5445920436857374,
+      "flag_loss": 0.48004530905815324,
+      "flag_score": 1.5431667914159481,
+      "flag_residual": 0.01,
+      "one_copy_flag_success_drop": 0.0024999999999999467
+    },
+    {
+      "d": 3,
+      "exact_common_loss": 0.4826615497769752,
+      "exact_common_score": 1.5445920436857374,
+      "flag_loss": 0.48004530905815324,
+      "flag_score": 1.5431667914159481,
+      "flag_residual": 0.010000000000000005,
+      "one_copy_flag_success_drop": 0.0024999999999999467
+    }
+  ]
+}

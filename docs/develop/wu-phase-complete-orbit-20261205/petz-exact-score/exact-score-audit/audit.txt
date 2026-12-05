@@ -1,0 +1,125 @@
+AUDIT — exact-score hard/easy twins (5 Dec 2026)
+
+Verdict: APPROVE, conditional on the stated faithful strict seed. I find no
+algebraic flaw in the new assembly. The word “conditional” is essential:
+no existence of a seed with ordinary score >6 is proved here.
+
+Setup and positive compensation.  Let (rho0,sigma0) be a faithful seed on
+R=C^2 tensor E0, with P=Tr_E rho0, Q=Tr_E sigma0>0,
+L=Q^{-1/2} P Q^{-1/2}, Y0=sqrt(sigma0)(L tensor I)sqrt(sigma0),
+Delta0=D(rho0||sigma0)-D(P||Q)>0, and
+S0=||rho0-Y0||_1^2/Delta0>6.  Put
+xi=(I_R/2) tensor (I_E0/dim E0).  If m=dim E0, then for
+0<theta<2m min(lambda_min(rho0),lambda_min(sigma0)) both
+rho_s=rho0-theta xi and sigma_s=sigma0-theta xi are positive, with
+trace 1-theta.
+
+Use the inherited hard core in an eigenbasis of L with Q_h=I_R/2,
+K_h=I_{R tensor C^4}/8 and epsilon=1/2.  Its H is
+K_h+(epsilon/8) T4, where
+T4=[[D4,R4 J4],[J4 R4,-D4]], D4=diag(-3/4,-1/4,1/4,3/4),
+R4=(I-D4^2)^{1/2}, and J4=diag(1,1,-1,-1).  T4 is a traceless
+Hermitian involution; Tr_{C^4} T4=0 (the off-diagonal trace is
+Tr(R4 J4)=0), so Tr_E H=I_R/2.  In this special case H has eigenvalues
+1/16 and 3/16, hence is faithful.
+
+Define K=E0 direct-sum C^4 and
+A=rho_s direct-sum theta H,
+B=sigma_s direct-sum theta K_h.
+Both are faithful trace-one states.  Their retained marginals are exactly
+Tr_E A=P-theta I/2+theta I/2=P and
+Tr_E B=Q-theta I/2+theta I/2=Q.
+Thus the original P,Q, and hence the actual L, are retained exactly.
+
+Exact twins and the complete triple.  Let omega_d=I_d/d.  The easy pair is
+(A tensor omega_d,B tensor omega_d).  For the hard pair use the inherited
+W_d^h=diag(I_{4d},U_d^*(J4 tensor I_d)), with the unitaries U_d from
+(3)--(5) of the inherited proof, and let W_d be identity on the E0 block
+and W_d^h on the C^4 block.  Since the hard reference is tracial and the
+R basis diagonalizes L,
+[W_d,B tensor I_d]=0 and [W_d,L tensor I]=0.
+Consequently both twins have the same sigma_d=B tensor omega_d and the
+same actual return Y_d=Y_B tensor omega_d, where
+Y_B=sqrt(B)(L tensor I_K)sqrt(B).  The hard rho is
+W_d(A tensor omega_d)W_d^*, while the easy rho is A tensor omega_d.
+The hard-core identity from (5) is
+rho_h^d=K_h tensor omega_d + epsilon S_{4d}/(2(4d));
+Tr_E S_{4d}=0, so its selected retained marginal is I_R/2.  Together
+with Tr_E H=I_R/2 this proves the hard and easy global marginals are P,Q.
+
+The three labels (rho,sigma,Y) are jointly unitarily equivalent: W_d
+maps the easy rho to the hard rho and fixes sigma and Y.  Therefore
+Delta_theta=D(A||B)-D(P||Q) and e_theta=||A-Y_B||_1 are exact common
+values for every d, and S_theta=e_theta^2/Delta_theta is exact common
+ordinary score.  As theta tends to zero, Delta_theta tends to Delta0 and
+ e_theta tends to e0=||rho0-Y0||_1 (the hard direct-sum terms are O(theta));
+choose theta small enough that Delta_theta>0 and S_theta>6.  Afterward
+choose eta below S_theta-6 (and below the compressed-score margin below).
+The full source-weighted modular law is also exact and common:
+nu_(rho_d,sigma_d)=nu_(A,B), because joint conjugation preserves the law
+and nu_(A tensor omega_d,B tensor omega_d)=nu_(A,B).  Thus its atoms,
+all filtered tails, scaled spectra, and domination spectrum are fixed.
+
+Easy bounded exact reconstruction.  The environmental channel tracing out
+C^d has output K.  For sigma=B tensor omega_d its completed Petz branch is
+D(Z)=sqrt(B tensor omega_d)[B^{-1/2}(Tr_d Z)B^{-1/2}
+ tensor I_d]sqrt(B tensor omega_d), with the supported completion if
+needed.  Hence D(X)=X tensor omega_d for every X on R tensor K, and in
+particular it exactly recovers both easy hypotheses and the return.  The
+cap is dim K, independent of d.
+
+Hard uniform obstruction.  The inherited constants are
+ gamma=1/80000 for the block commutator gap and
+ g=1/1280000 in
+ ||(id_R tensor T)(S_{4d}/(2(4d)))||_1 <= 1-g
+for every environmental CPTP T of output dimension k whenever 4d>=2k.
+The hard contrast has norm epsilon=1/2.  For any global environmental
+T, its restrictions to the seed and hard summands are CPTP, even if T
+mixes their outputs.  Direct-sum additivity, contraction on the seed,
+and the displayed expander bound give
+ ||(id tensor T)(rho_d-sigma_d)||_1
+ <= ||rho_s-sigma_s||_1 + theta(1/2)(1-g),
+whereas ||rho_d-sigma_d||_1=||rho_s-sigma_s||_1+theta/2.
+Every reference-exact CPTP decoder D therefore obeys
+ ||rho_d-D(id tensor T)(rho_d)||_1 >= theta g/2.
+The supported completed Petz reverse is CPTP and reference-exact: for a
+faithful input reference, the output support of id tensor T is
+I_R tensor supp T(I_E), which commutes with L, so the supported-root
+cancellation gives D_sigma(sigma_T)=sigma and D_sigma(Y_T)=Y.
+Thus the same lower bound applies to the actual completed reverse.
+For any cap k choose an available d with 4d>=2k.  If
+0<eta<2 sqrt(6) (theta g/2)/sqrt(Delta_theta), then
+sqrt(6+eta)-sqrt(6+eta/2)<eta/(4 sqrt(6))
+and the required threshold is strictly below theta g/2.  This is a
+uniform completed-decoder obstruction despite exact P,Q and 0<=Delta_T<=Delta.
+
+Separate exact compressed score.  Use the block channel that traces C^d
+on E0, and maps the entire C^4 tensor C^d block to one orthogonal flag.
+For either twin, both hard hypotheses have environmental reduction
+I_R/2, so the compressed pair is
+rho_T=rho_s direct-sum theta I_R/2,
+sigma_T=sigma_s direct-sum theta I_R/2.
+Its actual return has hard block theta L/2.  Consequently the exact
+(unhalved) formulas are
+ e_T=||rho_s-sqrt(sigma_s)(L tensor I)sqrt(sigma_s)||_1
+      +(theta/2)||I_R-L||_1,
+ Delta_T=Delta_theta-theta D(H||K_h).
+As theta tends to zero, e_T^2/Delta_T tends to S0; choose theta small
+enough that this compressed score is still >6.  Choose the same eta below
+that margin and the hard threshold margin.  This channel has output
+environment dimension dim E0+1 and proves a bounded, strictly excessive
+compressed score; its completed decoder nevertheless falls under the
+hard lower bound.  The easy cap dim K gives exact reconstruction, while
+this flag cap only preserves score.
+
+Scope.  The result answers the iteration question “yes” in the conditional
+sense: identical retained P,Q, positive fixed actual loss, identical
+ordinary score, and the entire globally equivalent triple can coexist
+with bounded exact recovery for one twin and a uniform environment-only
+completed-decoder obstruction for the other.  The equivalence is global
+and partition-sensitive; W_d is not an environment-only unitary, so it
+does not transfer to an environmental encoder.  The argument uses only
+the inherited expander theorem and constants gamma=1/80000,
+g=1/1280000 (Hastings input as supplied), and makes no claim that a strict
+seed exists or that C(2)=6 is settled.  No below-six example is used as a
+seed.
