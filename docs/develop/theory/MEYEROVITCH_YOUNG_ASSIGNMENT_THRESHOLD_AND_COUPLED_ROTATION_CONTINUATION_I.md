@@ -3062,3 +3062,243 @@ with fixed positive constants (enlarging the minimum allowed $L$ if necessary). 
 The sole new supplied proof input is `number-field-binning-regimes.txt` (SHA-256 `2537cf879e38cca77e529f058463058afaff124fa678051c412205f546b25a47`), read from the assigned `q61-finite-temperature-renewal-20261205` directory. Its parts 1–8 correspond respectively to 91.1–91.8. This repo-derived append uses §§89–90 and §88 only within the hypotheses distinguished above, and does not revise their prior wording. The local writing and intake skills were used without other agents, oracle calls, neighboring research or review logs, or Lean. Earlier manuscript bytes, atom identities, authorship, licenses and context versions are retained. These new claims remain outstanding in the source ledger; no formal verification, universal Q6.1 conclusion or Q6.2 conclusion is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 92. Exact coefficient entropy and finite-gap Bayes saturation
+
+This append starts at `c8a7bafab4835979e6551b6196c8ed32c9426150`, after §91. Retain literally the separate degree-$d$ witness of §89, not the three-state game of Definition 66.1: $d\ge2$, the fixed real embedding of the degree-$d$ number field, the basis $\ell=(1,\theta_2,\ldots,\theta_d)$ with $0<\theta_j<1$, complete two-state Bob including loops, and one-vertex Alice with its $2d+1$ distinct idle, shift and probe loops. The move matrices are exactly (89.1); probe $p_i$ has row $i$ constantly $-32$ and its other row constantly $1$. The physical row starts at $(0,0)$, both Bob endpoints remain free, and $W(w)=\min_k A(w)_k=\ell\cdot X(w)$ is computed before applying any temperature. Here $A(w)$ denotes the physical row only when its argument is a word; the two-argument $A(n,k)$ below is a word count. No total-reality assumption or change of graph, endpoint convention or word multiplicity is made.
+
+Write $a=2d+1$ for the alphabet size. Let $A(n,k)$ count the literal length-$n$ Alice words ending in a probe and having $X=k\in\mathbb Z^d$, and let $C(n,k)$ count all literal length-$n$ words with that coefficient vector. Set $A(0,k)=C(0,k)=\mathbf1_{k=0}$. Denote the attainable coefficient-slope body by $\mathcal K$, to distinguish it from the underlying number field. Norms below are fixed Euclidean norms; their constants may depend on this fixed witness.
+
+**命题 92.1 (Probe-ended convolution, completion embedding and support group).** For all nonnegative $n,m$ and integer $t,k$,
+
+$$
+ A(n+m,t)\ge\sum_{k'+k''=t}A(n,k')A(m,k''),\qquad
+ A(n,k)\le C(n,k)\le A(n+1,k-32e_1).
+\tag{92.1}
+$$
+
+The support $S=\{(n,k):A(n,k)>0\}\subset\mathbb Z^{d+1}$ is an additive semigroup containing zero, with $|k|\le C_Xn$. Its generated integer group is $\mathbb Z^{d+1}$, and
+
+$$
+ \mathcal K=\overline{\{k/n:(n,k)\in S,\ n>0\}}
+\tag{92.2}
+$$
+
+is a compact, convex, full-dimensional body.
+
+*Proof.* A word ending at a probe leaves a constant physical row by (89.4). Concatenating it with any word adds the two offline scores, and uniqueness of field coordinates adds the coefficient vectors. In particular, two nonempty probe-ended words concatenate to another such word. Splitting at the prescribed position $n$ recovers the two words and their individual vectors, so the concatenation map is injective even across distinct coefficient pairs with the same sum. This proves the convolution; empty factors give its stated zero-length cases.
+
+For any original word $w$, choose the smallest $i\in\{0,1\}$ minimizing its final physical row. The exact probe identity gives $W(wp_i)=W(w)-32$ and $X(wp_i)=X(w)-32e_1$. The first $n$ letters recover $w$, so this is an injection into the stated length-$n+1$ probe-ended layer. The other comparison is inclusion. The coefficient bound is the physical minimizing-path bound of 89.1; it holds also at ties.
+
+The length-two first-probe words idle $p_1$, $M_j^+p_1$, $M_j^-p_1$ have vectors $-32e_1$, $-32e_1+e_j$, $-33e_1+e_j$. Their equal-length differences generate $(0,\mathbb Z^d)$, since $e_j$ and $-e_1+e_j$ generate $\mathbb Z^d$. A length-one probe gives $(1,-32e_1)$, completing the support group. These length-two slopes also affinely span $\mathbb R^d$, so $\mathcal K$ is full dimensional. Boundedness gives compactness. If $k/n$ and $l/m$ are realized slopes, concatenate $p$ copies of the first word and $q$ of the second. The resulting slope is their convex combination with weight $pn/(pn+qm)$. These length weights approximate every number in $[0,1]$ as $p,q$ vary. Approximate two arbitrary points of the closure by realized slopes to prove convexity of (92.2). $\square$
+
+**定理 92.2 (Globally defined vector pressure).** For every $\mathbf b\in\mathbb R^d$ the finite limit
+
+$$
+ \Phi(\mathbf b)=\lim_{n\to\infty}\frac1n
+ \log\sum_k A(n,k)e^{\mathbf b\cdot k}
+ =\lim_{n\to\infty}\frac1n
+ \log\sum_k C(n,k)e^{\mathbf b\cdot k}
+\tag{92.3}
+$$
+
+exists. It is convex and globally Lipschitz. On every scalar point $\mathbf b=\beta\ell$ it equals $P(\beta)$, and on a neighborhood of that point it equals the analytic vector pressure $\mathcal P$ of 89.1.
+
+*Proof.* Write $U_n(\mathbf b)=\sum_k A(n,k)e^{\mathbf b\cdot k}>0$. Multiplying the convolution by $e^{\mathbf b\cdot t}$ and summing gives $U_{n+m}\ge U_nU_m$. There is at least one probe-ended word of every positive length, and the coefficient bound gives
+
+$$
+ -C_X|\mathbf b|\le n^{-1}\log U_n(\mathbf b)
+ \le\log a+C_X|\mathbf b|.
+$$
+
+Fekete's lemma proves the first finite limit. Summing the completion comparison gives
+$U_n(\mathbf b)\le Z_n(\mathbf b)\le e^{32\mathbf b\cdot e_1}U_{n+1}(\mathbf b)$, proving the second. The finite normalized log sums are convex and $C_X$-Lipschitz, so their limit has both properties. For $\mathbf b=\beta\ell$, $Z_n(\mathbf b)$ is the literal scalar partition. On the neighborhood supplied by (89.2) its normalized logarithm tends to $\mathcal P$; thus (92.3) identifies the two pressures there. This construction does not assume global analyticity away from those neighborhoods. $\square$
+
+**定理 92.3 (Closed concave entropy and exact duality).** With $\log0=-\infty$ and the supremum of an empty set equal to $-\infty$, define, for $x\in\mathcal K$,
+
+$$
+ h(x)=\lim_{\epsilon\downarrow0}\limsup_{n\to\infty}
+ \sup_{\substack{k\in\mathbb Z^d\\|k/n-x|<\epsilon}}
+ \frac1n\log A(n,k).
+\tag{92.4}
+$$
+
+Then $0\le h\le\log a$, and $h$ is upper semicontinuous and concave on $\mathcal K$. Extended by $-\infty$ off $\mathcal K$, it satisfies
+
+$$
+ \Phi(\mathbf b)=\max_{x\in\mathcal K}\{h(x)+\mathbf b\cdot x\},\qquad
+ h(x)=\inf_{\mathbf b\in\mathbb R^d}
+ \{\Phi(\mathbf b)-\mathbf b\cdot x\}\quad(x\in\mathcal K).
+\tag{92.5}
+$$
+
+*Proof.* Every neighborhood of $x\in\mathcal K$ contains a realized slope. Repeating its probe-ended word produces that slope at arbitrarily large lengths, with count at least one. This proves the lower bound in (92.4); the total word bound gives the upper bound. For upper semicontinuity, if $x_j\to x$, then for every $\epsilon>0$ and all large $j$, the $\epsilon/2$-ball about $x_j$ lies in the $\epsilon$-ball about $x$. The defining upper limits give $\limsup_jh(x_j)$ at most the upper limit for that $\epsilon$-ball, and then at most $h(x)$ on letting $\epsilon\downarrow0$.
+
+For concavity, choose a finite family of $A(m,k)$ words at one common vector and length with $|k/m-x|<\epsilon$ and $m^{-1}\log A(m,k)\ge h(x)-\epsilon$; such families exist with arbitrarily large $m$ by (92.4). Choose a second family similarly near $y$. Concatenate $p$ blocks from the first family followed by $q$ from the second, retaining their fixed block lengths and positions. The resulting words are distinct, their counts are at least the product of family sizes to these powers, and their length fractions can approach any prescribed $\lambda,1-\lambda$. Taking these repetitions to infinity shows that the upper limit for a neighborhood of $\lambda x+(1-\lambda)y$ is at least $\lambda h(x)+(1-\lambda)h(y)-\epsilon$, with the neighborhood radius tending to zero with $\epsilon$. Letting $\epsilon\downarrow0$ proves concavity.
+
+There are $O((n+1)^d)$ possible coefficient vectors at length $n$. Thus the logarithmic sum and its largest summand differ by $o(n)$. Along a subsequence realizing the upper limiting largest summand, extract $k_n/n\to x\in\mathcal K$. Definition (92.4) bounds its upper count rate by $h(x)$, giving the upper pressure bound in (92.5). For the reverse bound, choose shrinking neighborhoods and increasingly long layers with slopes approaching any specified $x$ and rates approaching $h(x)$ from below. Since the pressure limit exists along every subsequence, it is at least $h(x)+\mathbf b\cdot x$. Compactness and upper semicontinuity give a maximum. Finally, the extended $h$ is a proper closed concave function: its hypograph is closed and convex, including at $\partial\mathcal K$ since $\mathcal K$ is compact. Closed concave conjugacy, equivalently separation of this hypograph, gives the second equality of (92.5). $\square$
+
+**定理 92.4 (Finite conductor and every interior integer layer).** If $k_n\in\mathbb Z^d$ and $k_n/n\to x\in\operatorname{int}\mathcal K$, then both counts are positive for all sufficiently large $n$, and
+
+$$
+ \lim_{n\to\infty}\frac1n\log A(n,k_n)
+ =\lim_{n\to\infty}\frac1n\log C(n,k_n)=h(x).
+\tag{92.6}
+$$
+
+For a limiting slope outside $\mathcal K$, both counts are eventually zero. At a boundary slope, the unconditional assertion here is only the upper limiting rate at most $h(x)$.
+
+*Proof.* Choose finitely many realized pairs $v_j=(n_j,k_j)\in S$, $n_j>0$, whose slope hull contains a ball about $x$. To obtain them, take the vertices of a small full-dimensional simplex about $x$ inside $\mathcal K$ and approximate them by realized slopes sufficiently closely to retain a smaller ball. Enlarge this family by the length-one and length-two witnesses in 92.1, so its integer span is $\mathbb Z^{d+1}$. Let $S_0=\sum_j\mathbb Z_{\ge0}v_j$ and $\mathcal C_0=\sum_j\mathbb R_{\ge0}v_j$.
+
+There is a finite conductor $z\in S_0$ such that
+
+$$
+ z+(\mathcal C_0\cap\mathbb Z^{d+1})\subset S_0.
+\tag{92.7}
+$$
+
+Indeed, represent $p\in\mathcal C_0\cap\mathbb Z^{d+1}$ as $\sum_jt_jv_j$, $t_j\ge0$, and round each $t_j$ down. The residual $r=p-\sum_j\lfloor t_j\rfloor v_j$ is an integer point of the bounded set $\{\sum_j\alpha_jv_j:0\le\alpha_j\le1\}$, so only finitely many residuals occur. Since the integer span is full, write each such $r=u_r-v_r$ with $u_r,v_r\in S_0$. Put $z=\sum_rv_r$. Then $z+r=u_r+\sum_{r'\ne r}v_{r'}\in S_0$ for every residual, which proves (92.7) after adding the rounded part. Every member of $S_0$ is physically attainable by probe-ended concatenation.
+
+Choose a closed ball about $x$ strictly inside the slope hull. All sufficiently long integer pairs $(N,k)$ with $k/N$ in this ball belong to $S_0$: after subtracting the fixed $z$, the length remains positive and the slope remains in the larger hull, hence the difference is in $\mathcal C_0\cap\mathbb Z^{d+1}$. Apply (92.7). This establishes actual saturation of these integer layers, not merely density of slopes.
+
+Fix $0<\delta<1$. Definition (92.4) supplies a single length $m$ and vector $k_0$ with a family of $A(m,k_0)$ words of rate at least $h(x)-\delta$, and with $x_0=k_0/m$ so close to $x$ that
+
+$$
+ x+\frac{1-\delta}{\delta}(x-x_0)
+$$
+
+lies strictly in the smaller ball just chosen. Put $j_n=\lfloor(1-\delta)n/m\rfloor$. The residual pair $(n-j_nm,k_n-j_nk_0)$ has length asymptotic to $\delta n$ and slope tending to the displayed point. The conductor therefore supplies one probe-ended realization of this residual for each sufficiently large $n$. Append it to $j_n$ freely chosen blocks from the fixed family. Splitting at the first $j_n$ prescribed length-$m$ positions recovers all choices. Thus
+
+$$
+ \liminf_n\frac1n\log A(n,k_n)
+ \ge(1-\delta)(h(x)-\delta).
+$$
+
+Let $\delta\downarrow0$. The upper limit is at most $h(x)$ directly from (92.4), proving the first equality in (92.6). The comparison (92.1) bounds $C(n,k_n)$ between $A(n,k_n)$ and $A(n+1,k_n-32e_1)$; the latter also has limiting slope $x$ and normalization $(n+1)/n\to1$. This proves the second equality and eventual positivity. The same comparison gives the boundary upper bound. If the limiting slope is outside $\mathcal K$, an infinite subsequence with $C(n,k_n)>0$ would, by completion, give realized slopes $(k_n-32e_1)/(n+1)$ converging outside the closed set $\mathcal K$, a contradiction. $\square$
+
+For the testing results retain exactly the notation and hypotheses preceding 91.1: finite $\beta_0<\beta_1$, their Chernoff tilt $b_*$, $\mathbf b=b_*\ell$, $m=\nabla\mathcal P(\mathbf b)$, $a_*=\ell\cdot m$, $D=\beta_1-\beta_0=u+v$, the exact prior-dependent $T_n,K_n$ in (91.1), and $\mu_n=\Pr_{\mathbf b}$. The observed partition has half-open interval bins and crossing bin $\mathcal B_n=[T_n-l_nw_n,T_n+r_nw_n)$ with $0<E\le l_n,r_n\le B$. Write $\mathcal E_n=R_{\rm bin}-R_{\rm full}$. Except for the small-gap zero assertion below, assume $|T_n-na_*|\le M\sqrt n$. We now take
+
+$$
+ w_nn^{d-1}\longrightarrow\gamma\in(0,\infty),\qquad
+ Q_n=w_n^{-1/(d-1)},\qquad Q_n/n\longrightarrow\rho=\gamma^{-1/(d-1)}>0.
+\tag{92.8}
+$$
+
+**定理 92.5 (Nonresonant finite-gap saturation, eventual zero and exact strict exponent).** Pass to a subsequence on which $l_n\to l$, $r_n\to r$ and the affine lattices with coordinates
+
+$$
+ s=\frac{\ell\cdot k-T_n}{w_n},\qquad
+ y=\frac{k_\perp-nm_\perp}{Q_n},\qquad k\in\mathbb Z^d,
+\tag{92.9}
+$$
+
+converge by bases and reduced shifts to $\mathcal L^{\rm aff}$. Their linear parts are $\mathcal L_{Q_n}$ of (91.4), so such subsequences exist. Choose $R<\infty$ so that every physically reachable candidate in $|s|\le B+1$ has $|y|<R$ for all large $n$, and every $y$ with
+
+$$
+ x(y)=m+\rho(-\theta\cdot y,y)\in\mathcal K
+\tag{92.10}
+$$
+
+also has $|y|<R$. Choose its boundary to contain no limiting point with $|s|\le B+1$. Impose precisely the following nonresonance conditions inside this cutoff: no limiting point has $s=-l,0,r$; and every limiting point with $-l<s<r$ has $x(y)\notin\partial\mathcal K$. Define the finite sets
+
+$$
+ \begin{aligned}
+ S_-&=\{(s,y)\in\mathcal L^{\rm aff}:-l<s<0,\ x(y)\in\operatorname{int}\mathcal K\},\\
+ S_+&=\{(s,y)\in\mathcal L^{\rm aff}:0<s<r,\ x(y)\in\operatorname{int}\mathcal K\},\\
+ I(x)&=\Phi(\mathbf b)-\mathbf b\cdot x-h(x)\quad(x\in\mathcal K).
+ \end{aligned}
+\tag{92.11}
+$$
+
+If either side set is empty, $\mathcal E_n=0$ for every sufficiently large $n$ in this subsequence. If both are nonempty, $\mathcal E_n>0$ eventually and
+
+$$
+ -\lim_{n\to\infty}\frac1n
+ \log\frac{\mathcal E_n}{K_nw_n}
+ =\max\left\{\min_{(s,y)\in S_-}I(x(y)),\
+                 \min_{(s,y)\in S_+}I(x(y))\right\}>0.
+\tag{92.12}
+$$
+
+*Proof.* The coefficient bound, centrality and $Q_n/n\to\rho>0$ bound $y$ for all reachable vectors in the bounded horizontal strip. Compactness of $\mathcal K$ bounds the $y$ satisfying (92.10). Thus the required strict enclosing cutoff exists. There are only countably many limiting point heights, so increase $R$ if necessary to avoid them. Mahler precompactness in 89.2 gives convergent linear bases; reducing each affine shift in its basis to $[0,1]^d$ and extracting a further subsequence gives the stated affine convergence.
+
+The strip and cutoff are compact. In convergent bases with bounded reduced shifts, every point there has a label in one fixed finite subset of $\mathbb Z^d$. Cutoff and endpoint avoidance stabilize relevant label membership and its strict sign. At a persisting label, the identity
+
+$$
+ \frac{k}{n}=m+\left(\frac{T_n}{n}-a_*+\frac{w_ns}{n}
+             -\frac{Q_n}{n}\theta\cdot y,\ \frac{Q_n}{n}y\right)
+ \longrightarrow x(y)
+\tag{92.13}
+$$
+
+uses $T_n/n\to a_*$ and $w_n/n\to0$. By support nonresonance a candidate is either exterior, and eventually unreachable by 92.4, or interior, and eventually reachable by that same theorem. At an interior label,
+
+$$
+ \frac1n\log\mu_n\{X=k\}
+ =\frac1n\log C(n,k)+\mathbf b\cdot\frac{k}{n}
+       -\frac1n\log Z_n(\mathbf b)
+ \longrightarrow-I(x(y)).
+\tag{92.14}
+$$
+
+For a negative $s$, $f_n/w_n\to-Ds>0$, while for a positive $s$, $-f_n/w_n\to Ds>0$, by (91.2). Each strictly positive limiting likelihood factor adds zero logarithmic rate. All physically reachable points of either strict sign have been included in the finite label list. An empty side set therefore makes its exact sign sum eventually zero, proving eventual equality of full and binned Bayes risks. If both sets are nonempty, each sign sum is positive eventually, and its rate after division by $w_n$ is the least $I$ among its finite set. The exact sign-min identity (91.2) chooses the smaller of the two sums, hence the larger of their exponents, proving the equality in (92.12).
+
+For strictness, (92.5) gives $I\ge0$. Differentiability of $\Phi=\mathcal P$ at $\mathbf b$ gives, for $x\ne m$ and small $t>0$,
+
+$$
+ \begin{aligned}
+ I(x)&\ge\Phi(\mathbf b)-\Phi(\mathbf b+t(x-m))
+                   +t(x-m)\cdot x\\
+     &=t|x-m|^2+o(t)>0.
+ \end{aligned}
+$$
+
+In fact the maximizing slope in (92.5) must be $m$ by this argument, so $I(m)=0$. In (92.10), $x(y)=m$ exactly when $y=0$. Lemma 89.2 excludes a nonzero horizontal vector from the limiting linear lattice; therefore its affine coset contains at most one point with $y=0$. At least one of the two nonempty finite side sets contains no such point, and its minimum $I$ is strictly positive. This proves the final strict inequality. Limiting endpoints, a limiting tie at zero, and slopes on $\partial\mathcal K$ are excluded exactly as stated; (92.6) supplies no general lower boundary rate for them. $\square$
+
+**命题 92.6 (Haar genericity at a fixed limiting linear lattice).** Fix any limiting linear lattice $\mathcal L\in\mathcal O$ from 89.2 and fixed $l,r,\rho>0$. For Haar-almost every affine phase in $\mathbb R^d/\mathcal L$, both nonresonance conditions of 92.5 hold, with a strict enclosing cutoff chosen as there. This is a statement about Haar phase; it asserts no equidistribution of the actual phases arising at a fixed prior.
+
+*Proof.* First $m\in\operatorname{int}\mathcal K$. The first-probe law of (89.5) has $q(C)>0$ for every first-probe block and finite mean length. Hence
+
+$$
+ m=\sum_C\frac{q(C)L(C)}{\mathbb E_qL}\frac{X(C)}{L(C)}
+$$
+
+is a convex average of slopes in $\mathcal K$, with every displayed weight positive and total weight one. If $m$ belonged to a supporting hyperplane of $\mathcal K$, all these slopes would have to lie in that hyperplane, since their signed distances from it have one sign and weighted mean zero. The length-two slopes in 92.1 affinely span $\mathbb R^d$, a contradiction.
+
+Let $H_0=\{x:\ell\cdot x=\ell\cdot m\}$, an affine hyperplane of dimension $d-1$. Its section $\mathcal K\cap H_0$ contains a relative neighborhood of $m$, and
+
+$$
+ \partial_{H_0}(\mathcal K\cap H_0)=H_0\cap\partial\mathcal K.
+\tag{92.15}
+$$
+
+Indeed a point interior to $\mathcal K$ is relative interior in the section. Conversely, at a point of $H_0\cap\partial\mathcal K$ choose a nonzero supporting functional of $\mathcal K$. Its restriction to the tangent space of $H_0$ cannot vanish: otherwise its normal is parallel to $\ell$ and its supporting plane is $H_0$, which contains the interior point $m$. Its nonzero restriction supports the section properly, proving (92.15). The relative boundary of this compact convex body has $(d-1)$-dimensional Lebesgue measure zero. For example, contracting the body about a relative interior point places it in its relative interior; the boundary lies in the difference between the body and every such contraction, whose volumes tend to zero.
+
+Represent Haar phase by Lebesgue-uniform $v$ in a fundamental parallelepiped for $\mathcal L$. For each integer lattice label, $s=-l,0,r$ restricts $v$ to one of three affine hyperplanes, all null. The map $y\mapsto m+\rho(-\theta\cdot y,y)$ is an affine isomorphism from $\mathbb R^{d-1}$ to $H_0$. Thus the $y$ for which $x(y)\in\partial\mathcal K$ form a null set by (92.15). Its product with the horizontal coordinate is null by Fubini, and translating by the fixed label preserves nullity. Taking the countable union over labels proves simultaneous avoidance of these events, even before imposing the finite cutoff. For each remaining phase a cutoff boundary can avoid the countable set of point heights as in 92.5. $\square$
+
+**定理 92.7 (All-phase small- and large-finite-gap regimes).** Fix the physical graph, temperatures and $E,B,M$ above. There is $\gamma_0>0$ such that for every $0<\gamma<\gamma_0$ in (92.8), $\mathcal E_n=0$ for all sufficiently large $n$, uniformly over all bin phases and all threshold locations, including noncentral ones and all priors in $(0,1)$. There is $\Gamma<\infty$ such that for every fixed $\gamma>\Gamma$, all sufficiently large $n$ have strictly positive loss uniformly over the stated central thresholds and all phases. More precisely, there are positive constants $c,C$ such that
+
+$$
+ cK_nw_nn^{-d/2}e^{-CQ_n^2/n}
+ \le\mathcal E_n\le
+ CK_nw_nn^{-d/2}e^{-cQ_n^2/n}
+\tag{92.16}
+$$
+
+for all sufficiently large $n$ in this large-gap regime. For each fixed $\gamma>\Gamma$, $Q_n^2/n\sim\gamma^{-2/(d-1)}n$, so these are upper and lower exponentials in $-n$ with strictly positive exponent constants. Neither regime requires endpoint or support nonresonance.
+
+*Proof.* The field-norm separation in 91.7 supplies $c_{\rm sep}>0$ such that any two distinct reachable length-$n$ scores differ by at least $c_{\rm sep}n^{-(d-1)}$. Set $\gamma_0=c_{\rm sep}/(2B)$. For $\gamma<\gamma_0$, the threshold bin has width at most $2Bw_n<c_{\rm sep}n^{-(d-1)}$ eventually. It contains at most one actual score, irrespective of its location. Thus at most one strict likelihood sign occurs, and (91.2) gives exact zero. This proof uses neither centrality nor a distributional approximation.
+
+For the large-gap assertion apply 91.3 at $q=Q_n$ to the fixed intervals $(-3E/4,-E/4)$ and $(E/4,3E/4)$. Every affine phase has an integer coefficient vector in each interval with $|y|\le R_E$, where $R_E$ is fixed independently of $\gamma$ and phase. Both intervals lie strictly inside the respective margins. The exact coordinates (92.9), centrality and bounded $s,y$ give
+
+$$
+ |k-nm|\le C_1Q_n+C_2\sqrt n
+$$
+
+for fixed constants independent of $\gamma$ and phase. Let $\eta>0$ be the radius of the exact saddle neighborhood in 91.6 where (91.9) holds. Choose $\Gamma$ large enough that $C_1\Gamma^{-1/(d-1)}<\eta/2$. For every fixed $\gamma>\Gamma$, both vectors have $|k/n-m|<\eta$ for all sufficiently large $n$. They are physically reachable, with masses at least $cn^{-d/2}\exp(-CQ_n^2/n)$ by (91.9), since $\sqrt n/Q_n\to0$. Each is separated from the threshold by at least $Ew_n/4$, so its strict signed likelihood magnitude is at least $cw_n$. Both sign sums in (91.2) have this lower bound, proving the left side of (92.16).
+
+At any fixed finite $\gamma$, $w_n/h_n\to0$ for $h_n=n^{-(d-1)/2}$ and $d\ge2$. The upper bound of 91.5 therefore gives the right side of (92.16), without nonresonance. Finally (92.8) gives the asserted linear-in-$n$ scale of $Q_n^2/n$. These are sufficient small and large ranges; this theorem makes no claim of a single sharp critical $\gamma$ between them. $\square$
+
+The exact supplied proof input for §92 is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-finite-temperature-renewal-20261205/number-field-binning-saturation.txt`, SHA-256 `bc940c1db19cbb76322642cf9be4cae346379fca5ae96add0bb4dd05710e25a2`. Its four parts are expanded above using only the literal physical identities and the previously established §§89–91 estimates. This is a repo-derived continuation; the finite-conductor, entropy-duality and null-boundary arguments are supplied explicitly rather than assumed as new physical hypotheses. The local writing and intake skills were used without neighboring research, other agents, oracle calls or Lean. Earlier manuscript and atom bytes, authorship, source licenses and prior context versions are preserved. The new formalizable claims remain outstanding in the source ledger; no Lean verification, frozen coverage, universal Q6.1 claim or Q6.2 claim is asserted.
+
+## 追加锚（本行以下为增补区）

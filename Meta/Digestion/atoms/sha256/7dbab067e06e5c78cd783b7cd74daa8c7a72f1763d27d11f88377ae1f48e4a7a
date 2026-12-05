@@ -1,0 +1,24 @@
+**定理 92.3 (Closed concave entropy and exact duality).** With $\log0=-\infty$ and the supremum of an empty set equal to $-\infty$, define, for $x\in\mathcal K$,
+
+$$
+ h(x)=\lim_{\epsilon\downarrow0}\limsup_{n\to\infty}
+ \sup_{\substack{k\in\mathbb Z^d\\|k/n-x|<\epsilon}}
+ \frac1n\log A(n,k).
+\tag{92.4}
+$$
+
+Then $0\le h\le\log a$, and $h$ is upper semicontinuous and concave on $\mathcal K$. Extended by $-\infty$ off $\mathcal K$, it satisfies
+
+$$
+ \Phi(\mathbf b)=\max_{x\in\mathcal K}\{h(x)+\mathbf b\cdot x\},\qquad
+ h(x)=\inf_{\mathbf b\in\mathbb R^d}
+ \{\Phi(\mathbf b)-\mathbf b\cdot x\}\quad(x\in\mathcal K).
+\tag{92.5}
+$$
+
+*Proof.* Every neighborhood of $x\in\mathcal K$ contains a realized slope. Repeating its probe-ended word produces that slope at arbitrarily large lengths, with count at least one. This proves the lower bound in (92.4); the total word bound gives the upper bound. For upper semicontinuity, if $x_j\to x$, then for every $\epsilon>0$ and all large $j$, the $\epsilon/2$-ball about $x_j$ lies in the $\epsilon$-ball about $x$. The defining upper limits give $\limsup_jh(x_j)$ at most the upper limit for that $\epsilon$-ball, and then at most $h(x)$ on letting $\epsilon\downarrow0$.
+
+For concavity, choose a finite family of $A(m,k)$ words at one common vector and length with $|k/m-x|<\epsilon$ and $m^{-1}\log A(m,k)\ge h(x)-\epsilon$; such families exist with arbitrarily large $m$ by (92.4). Choose a second family similarly near $y$. Concatenate $p$ blocks from the first family followed by $q$ from the second, retaining their fixed block lengths and positions. The resulting words are distinct, their counts are at least the product of family sizes to these powers, and their length fractions can approach any prescribed $\lambda,1-\lambda$. Taking these repetitions to infinity shows that the upper limit for a neighborhood of $\lambda x+(1-\lambda)y$ is at least $\lambda h(x)+(1-\lambda)h(y)-\epsilon$, with the neighborhood radius tending to zero with $\epsilon$. Letting $\epsilon\downarrow0$ proves concavity.
+
+There are $O((n+1)^d)$ possible coefficient vectors at length $n$. Thus the logarithmic sum and its largest summand differ by $o(n)$. Along a subsequence realizing the upper limiting largest summand, extract $k_n/n\to x\in\mathcal K$. Definition (92.4) bounds its upper count rate by $h(x)$, giving the upper pressure bound in (92.5). For the reverse bound, choose shrinking neighborhoods and increasingly long layers with slopes approaching any specified $x$ and rates approaching $h(x)$ from below. Since the pressure limit exists along every subsequence, it is at least $h(x)+\mathbf b\cdot x$. Compactness and upper semicontinuity give a maximum. Finally, the extended $h$ is a proper closed concave function: its hypograph is closed and convex, including at $\partial\mathcal K$ since $\mathcal K$ is compact. Closed concave conjugacy, equivalently separation of this hypograph, gives the second equality of (92.5). $\square$
+

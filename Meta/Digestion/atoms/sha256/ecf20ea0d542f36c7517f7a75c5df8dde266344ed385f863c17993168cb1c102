@@ -1,0 +1,23 @@
+**命题 92.1 (Probe-ended convolution, completion embedding and support group).** For all nonnegative $n,m$ and integer $t,k$,
+
+$$
+ A(n+m,t)\ge\sum_{k'+k''=t}A(n,k')A(m,k''),\qquad
+ A(n,k)\le C(n,k)\le A(n+1,k-32e_1).
+\tag{92.1}
+$$
+
+The support $S=\{(n,k):A(n,k)>0\}\subset\mathbb Z^{d+1}$ is an additive semigroup containing zero, with $|k|\le C_Xn$. Its generated integer group is $\mathbb Z^{d+1}$, and
+
+$$
+ \mathcal K=\overline{\{k/n:(n,k)\in S,\ n>0\}}
+\tag{92.2}
+$$
+
+is a compact, convex, full-dimensional body.
+
+*Proof.* A word ending at a probe leaves a constant physical row by (89.4). Concatenating it with any word adds the two offline scores, and uniqueness of field coordinates adds the coefficient vectors. In particular, two nonempty probe-ended words concatenate to another such word. Splitting at the prescribed position $n$ recovers the two words and their individual vectors, so the concatenation map is injective even across distinct coefficient pairs with the same sum. This proves the convolution; empty factors give its stated zero-length cases.
+
+For any original word $w$, choose the smallest $i\in\{0,1\}$ minimizing its final physical row. The exact probe identity gives $W(wp_i)=W(w)-32$ and $X(wp_i)=X(w)-32e_1$. The first $n$ letters recover $w$, so this is an injection into the stated length-$n+1$ probe-ended layer. The other comparison is inclusion. The coefficient bound is the physical minimizing-path bound of 89.1; it holds also at ties.
+
+The length-two first-probe words idle $p_1$, $M_j^+p_1$, $M_j^-p_1$ have vectors $-32e_1$, $-32e_1+e_j$, $-33e_1+e_j$. Their equal-length differences generate $(0,\mathbb Z^d)$, since $e_j$ and $-e_1+e_j$ generate $\mathbb Z^d$. A length-one probe gives $(1,-32e_1)$, completing the support group. These length-two slopes also affinely span $\mathbb R^d$, so $\mathcal K$ is full dimensional. Boundedness gives compactness. If $k/n$ and $l/m$ are realized slopes, concatenate $p$ copies of the first word and $q$ of the second. The resulting slope is their convex combination with weight $pn/(pn+qm)$. These length weights approximate every number in $[0,1]$ as $p,q$ vary. Approximate two arbitrary points of the closure by realized slopes to prove convexity of (92.2). $\square$
+
