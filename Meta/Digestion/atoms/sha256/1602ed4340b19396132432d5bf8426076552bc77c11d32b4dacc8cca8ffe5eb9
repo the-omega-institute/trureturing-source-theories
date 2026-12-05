@@ -1,0 +1,61 @@
+**Proposition 463.1 (sharp trace coefficient four).** The supremum of $\|\rho-\mathcal R_{\sigma,\operatorname{Tr}_E}(\operatorname{Tr}_E\rho)\|_1^2/a$ over faithful commuting physical inputs with positive loss $a$, exactly three distinct likelihoods and retained dimension two is four.
+
+Proof. For $0<x<1/10$ set
+
+$$
+\begin{gathered}
+\rho_2=\operatorname{diag}(x,1-x),\quad\sigma_2=\operatorname{diag}(1-x,x),\quad
+c=\frac{1-x^2}{1+x^2},\quad s=\frac{2x}{1+x^2},\quad
+E=\begin{pmatrix}c^2&cs\\cs&s^2\end{pmatrix},\\
+r=x+(1-2x)s^2,\quad S_0=\operatorname{diag}(1-r,r),\quad
+X_0=\operatorname{diag}(r,1-r).
+\end{gathered}
+$$
+
+The projective measurement $\Phi_2(B)=\operatorname{diag}(\operatorname{Tr}EB,\operatorname{Tr}(I-E)B)$ is CPTP, with actual outputs $X_0,S_0$ and return
+
+$$
+\Gamma_2=\sqrt{\sigma_2}\left[\frac r{1-r}E+\frac{1-r}r(I-E)\right]\sqrt{\sigma_2}.
+$$
+
+For $F(u)=(1-2u)\log((1-u)/u)$ its actual entropy loss is $a_2=F(x)-F(r)$. Since $r=x+4x^2+O(x^3)$ and $F'(x)=-1/x+O(\log(1/x))$, Taylor expansion gives $a_2=4x+O(x^2\log(1/x))$; the second-order remainder is $O(x^2)$ because $F''(u)=O(x^{-2})$ between $x$ and $r$.
+Directly, $(\Gamma_2)_{12}=\sqrt{x(1-x)}cs[r/(1-r)-(1-r)/r]=-2\sqrt x+O(x^{3/2})$, and $(\Gamma_2)_{11}-x=O(x)$. A traceless Hermitian two-by-two matrix with diagonal $d,-d$ and off-diagonal $z$ has squared trace norm $4(d^2+|z|^2)$. Hence $\|\rho_2-\Gamma_2\|_1^2=16x+O(x^2)$.
+Now put $\eta=x^3$ and use the actual three-dimensional POVM
+
+$$
+\begin{gathered}
+\sigma_3=(1-\eta)\sigma_2\oplus\eta,\quad
+\rho_3=(1-\eta)\rho_2\oplus\eta,\quad
+E_0=E\oplus(1-r),\quad E_1=I_3-E_0,\\
+\Phi_3(B)=\operatorname{diag}(\operatorname{Tr}E_0B,\operatorname{Tr}E_1B),\quad
+\Phi_3(\sigma_3)=S_0,\quad X_\eta=\Phi_3(\rho_3)=(1-\eta)X_0+\eta S_0,\\
+\Gamma_3=[(1-\eta)^2\Gamma_2+\eta(1-\eta)\sigma_2]\oplus\eta.
+\end{gathered}
+$$
+
+The return formula follows by substituting $S_0^{-1/2}X_\eta S_0^{-1/2}=(1-\eta)S_0^{-1/2}X_0S_0^{-1/2}+\eta I$ into the ordinary map. The faithful inputs have exactly the likelihoods $x/(1-x),(1-x)/x,1$. Their true loss is
+
+$$
+a_3=(1-\eta)F(x)-D(X_\eta\Vert S_0)
+=a_2+O(\eta\log(1/x))=4x+o(x),\quad
+\|\rho_3-\Gamma_3\|_1^2=16x+o(x).
+$$
+
+The entropy estimate uses the binary relative-entropy derivative on probabilities between $r$ and $r+\eta(1-2r)$; its magnitude is $O(\log(1/x))$. The return formula changes the trace error by $O(\eta)$. The quotient thus tends to four, with positive loss for small $x$.
+For an actual partial trace, let $H=\mathbb C^3$, $F=R=\mathbb C^2$, $E_{\rm env}=H\otimes F$, and define
+
+$$
+Vv=\sum_{j=0}^1\sqrt{E_j}v\otimes|j\rangle_F\otimes|j\rangle_R,
+\quad\rho'=V\rho_3V^*,\quad\sigma'=V\sigma_3V^*.
+$$
+
+Then $V^*V=I$, $\operatorname{Tr}_{E_{\rm env}}(VBV^*)=\Phi_3(B)$, and $V^*(I\otimes M)V=\Phi_3^*(M)$. Since $\sqrt{\sigma'}=V\sqrt{\sigma_3}V^*$, the actual ordinary partial-trace return is $V\Gamma_3V^*$. Isometric invariance preserves both input entropy and trace error; the output entropy is already the same actual qubit entropy.
+To make the physical inputs faithful on the entire product, put $Q_\perp=I-VV^*$, $d=\operatorname{rank}Q_\perp=9$ and, for $0<\varepsilon<1$, set
+
+$$
+\rho_{x,\varepsilon}=(1-\varepsilon)\rho'+\varepsilon Q_\perp/d,\qquad
+\sigma_{x,\varepsilon}=(1-\varepsilon)\sigma'+\varepsilon Q_\perp/d.
+$$
+
+They commute, are faithful, and still have exactly the same three likelihoods; the new block has likelihood one. Their input entropy is exactly $(1-\varepsilon)D(\rho_3\Vert\sigma_3)$. At fixed $x$ the original qubit reference is positive definite, so the output entropy and the recomputed actual Petz return converge as $\varepsilon\downarrow0$. Choose $\varepsilon(x)>0$ so the loss change and the sum of source and return trace-norm changes are at most $x^2$. The limiting quotient remains four. Theorem 462.1 supplies the matching upper bound. $\square$
+

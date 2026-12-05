@@ -1,0 +1,19 @@
+**Theorem 464.1 (noncommuting states inside the source support).** In the finite supported setup of Theorem 462.1, replace input commutation by $X=|\psi\rangle\langle\psi|$ and $[P,\sigma]=0$, where $P=\operatorname{supp}\rho$. Set $s_0=\operatorname{Tr}\sigma P$, $\sigma_0=P\sigma P/s_0$ and $\gamma=s_0\langle\psi,S^{-1/2}\psi\rangle^2$. Then
+
+$$
+P\Gamma P=\gamma\sigma_0,\qquad
+f(\rho,\Gamma)=\sqrt\gamma f(\rho,\sigma_0),
+$$
+
+and both bounds (462.1) hold. Commutation of $\rho$ and $\sigma$ inside $P$ is unnecessary.
+
+Proof. Every positive $A$ supported by $P$ satisfies $A\le c\rho$ for some $c$, since $\rho$ is faithful there. Positivity forces $\Phi(A)$ to be supported by the rank-one $X$, and trace preservation gives $\Phi(A)=\operatorname{Tr}(A)X$. By linearity and duality, $P\Phi^*(M)P=\operatorname{Tr}(XM)P$ for every $M$. With $M=S^{-1/2}XS^{-1/2}$ and $[P,\sqrt\sigma]=0$, this proves the exact compression. Sandwiching by $\sqrt\rho$ proves the exact fidelity factor, even if $\Gamma$ has cross-support coherences.
+The input entropy splits as $D(\rho\Vert\sigma)=D(\rho\Vert\sigma_0)-\log s_0$, whereas $D(X\Vert S)=-\langle\psi,\log S\,\psi\rangle$. Scalar exponential Jensen in the spectral basis of $S$ gives
+
+$$
+\langle\psi,S^{-1/2}\psi\rangle\ge e^{-\langle\psi,\log S\,\psi\rangle/2},\qquad
+-\log\gamma\le-\log s_0+\langle\psi,\log S\,\psi\rangle.
+$$
+
+The standard entropy–fidelity inequality $-2\log f(\rho,\sigma_0)\le D(\rho\Vert\sigma_0)$ follows by scalar exponential Jensen with weights $p_i|\langle u_i,v_j\rangle|^2$ in the spectral bases of the two states, and $f\ge\operatorname{Tr}\sqrt\rho\sqrt{\sigma_0}$. Combining it with the exact factor gives $-2\log f(\rho,\Gamma)\le a$. Fuchs–van de Graaf proves the trace bound. All calculations take place on the actual reference supports. $\square$
+
