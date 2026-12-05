@@ -1,0 +1,20 @@
+### Proposition 28.1. The common difference factor in the proof of Theorem 26.1
+
+In the high-shift argument of §26.1, the displayed expression $N/(4\sqrt\nu\sqrt{s_1})+O(s_1^{-3/2})$ is the **partial derivative in $\nu$ at fixed $P$** of the corrected trace. Integrating it gives a lower bound proportional to $|\nu_1-\nu_2|/\sqrt{s_1}$. The competing polynomial change retains the same absolute difference factor.
+
+Proof. Keep the compact interval $I\subset(0,\infty)$ and fixed $N>0$ of §26.1. Uniformly for $\nu\in I$ and the compact polynomial surrogate,
+$$
+\partial_\nu U(s;\nu,P)=\frac{N}{4\sqrt\nu\sqrt s}+O(s^{-3/2}).
+$$
+For sufficiently large $s_1$, integration at fixed $P_1$ therefore gives
+$$
+|U(s_1;\nu_1,P_1)-U(s_1;\nu_2,P_1)|
+\ge c\,s_1^{-1/2}|\nu_1-\nu_2|.
+$$
+Equality at the first $n-1$ shifts, whose inverse constant was fixed before choosing $s_1$, gives $\|P_1-P_2\|\le C|\nu_1-\nu_2|$. The polynomial contribution at fixed $\nu_2$ is at most
+$$
+C\frac{z'(s_1)}{z(s_1)^3}|\nu_1-\nu_2|
+=o(s_1^{-1/2})|\nu_1-\nu_2|,
+$$
+uniformly on $I$. Equality also at the last trace is impossible unless $\nu_1=\nu_2$; the first readings then give $P_1=P_2$. This supplies the explicit difference factor in that proof without changing its theorem or any earlier bytes. ∎
+

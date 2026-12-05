@@ -1,0 +1,46 @@
+### Theorem 29.1. Uniform collapse rates and exponential topological confidence
+
+For $q\ge2(n-1)$ independent scalar global trace readings with Gaussian noise standard deviation $\sigma$, write $e=\sigma/\sqrt q$. Over all Borel causal randomized choices of positive shifts, the sharp minimax expected errors, uniformly for $0<t\le1$ and sufficiently small $e>0$, are
+$$
+\begin{aligned}
+\mathcal R_{\rm coeff}(P_A)&\asymp\min(1,e/t^n),\\
+\mathcal R_{\rm roots}(P_A)&\asymp\min(1,e^{1/n}/t),\\
+\mathcal R_{\rm roots}(H_t)&\asymp\min(t,e^{1/n}).
+\end{aligned}
+$$
+Here coefficient loss uses any fixed norm and root loss is maximum matching distance. Constants depend only on $k$ and the fixed calibration. A fixed design with repetition attains these orders and has edge-count, hence Betti-number, error at most $C\exp(-c/e^2)$ uniformly in $t$. The reflected pair gives a lower error bound $c\exp(-C/e^2)$ uniformly in $t$. All lower alternatives are physical and fixed before the private seed, and their external port data agree.
+
+Proof. The exact physical trace, including the dynamic vertex masses, is
+$$
+T_t(s)=K_t(s)+N r_\nu(s)+w_t'(s)\frac{H_t'(w_t(s))}{H_t(w_t(s))},
+$$
+where $N$ is the hidden support count, $K_t$ is calibrated and includes $nb'/b$, and $r_\nu(s)=\sum_{j\ge1}(s+\pi^2j^2/\nu)^{-1}$. Indeed the hidden zero-sum current block is $b(s)[w_t(s)I-tA]$. In particular there is no prefactor $t$ on $N r_\nu$.
+
+For $0\le t\le1$, $w_t,w_t'>0$ and $w_t-td\ge a_0/b>0$. The positive summands $a_0/b$ and $td\cosh\tau$ give, uniformly at large $s$,
+$$
+w_t\ge c\sqrt s\,e^{\sqrt{\nu s}},\qquad w_t'/w_t=O(s^{-1/2}).
+$$
+Expand the root resolvents through their linear term, using $\sum\xi_j=-d$. After subtracting $w_t'(n/w_t-td/w_t^2)$ the remaining term is at most
+$$
+\frac{n(td)^2w_t'}{w_t^2(w_t-td)}.
+$$
+Its ratio to $r_\nu(s)\asymp s^{-1/2}$ tends uniformly to zero. Thus one sufficiently high fixed shift separates successive $N$ by at least half its fixed positive $r_\nu$ value. Round the averaged reading there to recover $N$ with the stated Gaussian tail.
+
+Choose any other $n-2$ distinct positive shifts. At fixed $N$ differences $R$ of two $H_t$ have degree at most $n-2$, and the exact difference of logarithmic derivatives reduces to the square system
+$$
+R\longmapsto\left(R'(w_t(s_i))-\frac{Q'(w_t(s_i))}{Q(w_t(s_i))}R(w_t(s_i))\right)_{i=1}^{n-1}.
+$$
+The confluent Cauchy zero-count proof of §23.1 makes it invertible. Its inverse is uniformly bounded on the compact real-rooted surrogate and $0\le t\le1$: evaluation gaps stay positive, the nodes remain distinct, and at $t=0$, $Q=w^n$, its coefficient entries are $(j-n)w_i^{j-1}$ for $0\le j\le n-2$, a nonsingular scaled Vandermonde. The exact difference identity therefore bounds $H_t$ coefficient error by a constant times trace error. Repeating the $n-1$ shifts with balanced allocation and using the Borel approximate minimum-distance estimator of §25.1 gives coefficient risk $O(e)$. Dividing its coefficient of $w^j$ by $t^{n-j}$ gives $O(e/t^n)$ for $P_A$; boundedness of the surrogate gives saturation at $O(1)$. Rouché root matching gives $O(e^{1/n})$ for $H_t$, while its root interval $[-td,td]$ gives $O(t)$. Divide by $t$ for $P_A$. On the wrong-$N$ event use these bounded diameters, so its Gaussian tail does not spoil uniformity.
+
+For the matching lower bounds take positive complete physical matrices $B_0,B_1$ in the chart of §23.1 whose zero-sum polynomials differ only by a nonzero constant and have disjoint simple roots. Such a pair exists by a small constant perturbation at an interior simple polynomial. Put
+$$
+A_i(\delta)=(1-\delta)\frac d n(J-I)+\delta B_i,\qquad0<\delta\le1.
+$$
+Their polynomial difference is $c_0\delta^n$ and root maximum matching separation is $c_1\delta$. After physical scaling, the corresponding differences are $c_0(t\delta)^n$ and $c_1t\delta$. Their trace difference at every $s>0$ is bounded by
+$$
+C(t\delta)^n\frac{w_t'(s)}{(w_t(s)-td)^{n+1}}\le C'(t\delta)^n.
+$$
+Uniformity follows at zero from $a_0(0)>0$, on compact intervals by continuity, and at infinity by the exponential bound. The conditional Gaussian chain rule, including the independent seed in the transcript, bounds KL by $C(t\delta)^{2n}/e^2$ for any causal policy. Choose $\delta=c\min(1,e^{1/n}/t)$ with $c$ small and fixed. Two-point testing proves all three orders with alternatives selected independently of the seed.
+
+For topology the original reflected pair has exact mean difference $3r_\nu(s)$ at every $t>0$, bounded by $3r_\nu(0)=\nu/2$. Its KL is at most $C/e^2$ for every policy, and the relative-entropy testing inequality gives $c\exp(-C/e^2)$. The port block depends only on the calibration, $t$ and the fixed degree, so the compared graphs agree in all port observations. ∎
+

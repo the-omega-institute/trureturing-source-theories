@@ -1,0 +1,13 @@
+## 29. Sharp Gaussian information through known physical collapse
+
+Use the calibrated family of §1, put $n=k-1\ge5$, and multiply every present hidden edge's conductivity and density by a known $t\in(0,1]$. Its support is unchanged. The unscaled adjacency is $A$, with weighted degree $d$. Let
+$$
+\begin{aligned}
+\tau&=\sqrt{\nu s},& b(s)&=\tau\operatorname{csch}\tau,\\
+a_0(s)&=sm+g+D_{\rm att}(s),&
+w_t(s)&=a_0(s)/b(s)+td\cosh\tau,\\
+H_t(w)&=t^nP_A(w/t).
+\end{aligned}
+$$
+The roots of $H_t$ are $t$ times the hidden zero-sum eigenvalues; its second coefficient is $td$.
+

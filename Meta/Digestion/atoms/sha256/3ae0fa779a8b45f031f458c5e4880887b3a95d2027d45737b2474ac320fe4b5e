@@ -1,0 +1,4 @@
+## 28. A derivative clarification for jointly unknown inverse diffusivity
+
+This append continues §§23–27 after Theory PR #436, merged at `cf1f904d3f175b18faddcb8f248ffbda61d138b2`. It preserves all earlier source bytes. Here $\nu$ is the hidden density/conductivity ratio, hence inverse diffusivity; the hidden adjacency remains unknown. Sections 29–30 address known physical collapse, §§31–33 a restricted low-frequency experiment, and §§34–35 arbitrary connected graphs with positive dynamic vertex masses.
+

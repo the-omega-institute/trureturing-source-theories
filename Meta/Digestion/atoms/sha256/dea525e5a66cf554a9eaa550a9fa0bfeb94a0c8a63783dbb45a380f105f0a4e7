@@ -1,0 +1,36 @@
+### Lemma 32.1. Hermite nonsingularity throughout the common physical chart
+
+Let $Q$ be a monic degree-five physical polynomial in the compact common chart of §31. For four band nodes with arbitrary repetitions, the Hermite system for
+$$
+R'(u+2)-\frac{Q'(u+2)}{Q(u+2)}R(u+2),\qquad \deg R\le3,
+$$
+has trivial kernel. The normalized divided-difference determinants and their first coefficient derivatives are uniformly controlled on the compact coefficient ball and closed ordered-node simplex. Four distinct normalized trace responses within either support class identify the coefficient point globally on that chart.
+
+Proof. Write the roots of $Q$ as $1-s$, with distinct nonnegative $s$ and multiplicities $m_s$ summing to five. Put $z=1+t$ and expand
+$$
+(R/Q)(1+t)=\sum_s\sum_{\ell=1}^{m_s}\frac{a_{s,\ell}}{(t+s)^\ell}.
+$$
+Since $\deg R\le3$, this is $O(t^{-2})$, hence $\sum_s a_{s,1}=0$. Multiplying its $t$ derivative by $t^2$ and substituting $w=1/t$ gives
+$$
+f(w)=-\sum_s\sum_{\ell=1}^{m_s}\ell a_{s,\ell}
+\frac{w^{\ell-1}}{(1+sw)^{\ell+1}},\qquad f(0)=0.
+$$
+For completeness consider any prefix of $j$ functions in this five-function system, ordered by increasing $s$ and then increasing $\ell$. If its parameters are $s_1<\cdots<s_q$ with multiplicities $m_1,\ldots,m_q$, its basis is $b_{a,k}(w)=w^k/(1+s_aw)^{k+2}$, $0\le k<m_a$, and its Wronskian is
+$$
+W_j(w)=\frac{C_j}{\prod_a(-1)^{m_a(m_a-1)/2}m_a!}
+\prod_{a<b}(s_b-s_a)^{m_am_b}
+\prod_a(1+s_aw)^{-m_a(j+1)},
+\qquad C_j=\prod_{r=0}^{j-1}(-1)^r(r+1)!.
+$$
+For distinct parameters this follows by factoring the derivative matrix into row factors $(-1)^r(r+1)!$, column factors $(1+sw)^{-2}$, and the Vandermonde in $s/(1+sw)$. Divide by within-group parameter Vandermondes and take coincident limits. The new columns are
+$$
+\frac{\partial_s^k(1+sw)^{-2}}{k!}=(-1)^k(k+1)b_{s,k}(w),
+$$
+which gives exactly the displayed constants. Every prefix has this form. All factors are nonzero for $w\ge0$, including $w=0$ and $s=0$.
+
+Nonzero leading Wronskians imply the needed zero count by induction, not merely by dimension. Divide a linear combination by its first nonvanishing basis function and differentiate. A leading Wronskian of $r$ differentiated ratios equals the old leading Wronskian of size $r+1$ divided by the first function to power $r+1$, as follows from triangular product-rule row operations and expansion along the constant first column. Thus the differentiated system has the same property. A zero of multiplicity $m$ contributes $m-1$ derivative zeros there, and Rolle gives one between each pair of distinct zeros. Induction proves at most $j-1$ zeros counting multiplicity for a nonzero combination of $j$ functions, including endpoints.
+
+Four vanishing Hermite data in the band would give four positive zeros of $f$, counted with multiplicity, in addition to $f(0)=0$. The five-function zero bound forbids this unless $f$ vanishes identically. Then $R/Q$ is constant and its decay at infinity forces $R=0$. Multiplication by the nonvanishing denominators and the smooth band coordinate change preserve zero orders. Vanishing successive Newton divided differences means precisely vanishing the corresponding Hermite data, so the same conclusion holds for every partial collision pattern.
+
+The determinants are continuous and nowhere zero on a compact product; their absolute values have a positive minimum. The integral formula for divided differences bounds first coefficient derivatives using ordinary mixed derivatives through order three. This also proves continuity at $v=0$ and extends nonsingularity to small $v$. For two polynomials giving the same four distinct responses in one support class, their difference satisfies the homogeneous equations with one true logarithmic derivative. Apply the same zero argument at their four physical $z>1$ to obtain zero difference. This proves global injectivity on the chart as well as local rank. ∎
+

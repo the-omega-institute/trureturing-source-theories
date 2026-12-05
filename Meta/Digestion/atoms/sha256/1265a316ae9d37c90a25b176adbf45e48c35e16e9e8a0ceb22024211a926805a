@@ -1,0 +1,9 @@
+## 34. Global scalar topology on arbitrary dynamic-mass metric graphs
+
+Now let $G$ be any connected finite metric graph with at least one edge and no isolated vertices. Loops and multiple edges are permitted. An edge $e$ has length $\ell_e>0$, constant conductivity $c_e>0$ and density $\rho_e>0$; every vertex has positive dynamic mass $m_v$ and zero ground. Continuity and physical vertex flux define $L=d^*d$ in the edge-plus-vertex heat Hilbert space. Put
+$$
+A_e=\ell_e\sqrt{\rho_e/c_e},\qquad C_e=\sqrt{c_e\rho_e},\qquad
+h_v=\frac{\sum_{e\text{ incident to }v}C_e}{m_v},\qquad A=\sum_e A_e.
+$$
+A loop contributes both incidences. Vertex and edge counts and all these parameters may be unknown.
+
