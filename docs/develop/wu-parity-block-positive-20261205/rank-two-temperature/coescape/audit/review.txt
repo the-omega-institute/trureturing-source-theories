@@ -1,0 +1,262 @@
+Independent review: wu-raising-leakage-audit-01a1da1d-20261205, attempt 1
+Verdict: APPROVE, within the explicitly stated two-mode, rank-at-most-two scope.
+
+The proposed localization inequality, its optimal exponent, the actual-support
+zero-leakage classification, the signed deficit split on the target family,
+and the weighted estimate (1)--(2) are correct. Conditional negative-deficit
+sequences in the declared joint regime have distance to that nonnegative
+family tending to zero at the claimed rate. This does not prove their existence,
+their convergence to one particular density, or eventual nonnegativity inside
+the shrinking neighborhood.
+
+I read ../proof.txt as conjectural input. The physical normalization was checked
+against exact git object reads at Theory pin
+32617536d6231a24a8eb72298d11c45b2fd46d2c, sections 196 and 203, and the archived
+Wu v1 HTML, Theorem 3.1 and (3.54)--(3.55). No Pro answer, sibling audit result,
+publication output, Lean, worktree creation, or network publication was used.
+The checked source paths and SHA256 digests are in replay-results.json. The
+archived primary HTML digest is
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+
+1. Physical exterior algebra and vacuum discarded mass
+
+The basis used in the proof is (00,10,01,11). Permuting the genuine Kronecker
+jumps e tensor I and Z tensor e from (00,01,10,11) gives precisely
+
+  C1(s,u1,u2,z) = (0,s,0,u2),
+  C2(s,u1,u2,z) = (0,0,s,-u1).
+
+The minus sign is physical. The four lexicographic three-row minors of
+[psi,C1 psi,C2 psi] are
+
+  s^3, -s^2 u1, -s^2 u2, s^2 z.
+
+With arbitrary complex coordinates, their squared moduli sum to
+|s|^4 ||psi||^2, hence |s|^4 for a unit vector. The Gram-Schur complement
+identity gives determinant |s|^4 for the creation columns after projecting
+off psi. For D=c1 C1+c2 C2, CAR gives D*D+DD*=||c||^2 I. Thus D*D<=||c||^2 I,
+and the larger eigenvalue of the projected two-column Gram matrix is <=1.
+The smaller eigenvalue is at least its determinant |s|^4. This remains true
+when the matrix is singular: then s=0 and both sides of the lower bound vanish.
+
+For rank two, projecting off the one remaining support direction removes at
+most the larger singular value squared. For rank one it removes no additional
+direction, so the same lower bound still holds. Averaging over the positive
+eigenvalues of rho and using Jensen yields L>=sum lambda_i |s_i|^4>=a^2.
+No reality assumption or phase alignment is needed.
+
+2. The one-particle discarded mass
+
+For q=||Qg||^2>0 let xi=Qg/sqrt(q). Write x=<xi,10>, y=<xi,01>. The row of
+creation overlaps is s(x,y)+sqrt(q)(u2,-u1). If (x,y) is nonzero, right multiply
+by the unit column (y,-x)/sqrt(|x|^2+|y|^2). The s term vanishes algebraically,
+while the remaining functional is
+
+  sqrt(q) (x u1+y u2)/sqrt(|x|^2+|y|^2).
+
+This is the Hermitian inner product with a fixed unit one-particle vector
+having coordinates (conjugate(x),conjugate(y))/sqrt(|x|^2+|y|^2). If x=y=0,
+choose any unit column; the resulting one-particle functional is still unit.
+Therefore averaging gives L>=q mu, with mu the smaller eigenvalue of R rho R.
+
+For rank one, mu=0. For q=1, mu<=Tr(rho)=1. For rank two and q<1 define
+pg=P_S g/sqrt(1-q), and choose a unit chi in S perpendicular to pg. Since
+chi is in S, chi is also perpendicular to g. Choose a unit one-particle u
+perpendicular to R chi. Using rho<=P_S,
+
+  mu <= <u,rho u> <= ||P_S u||^2 = |<pg,u>|^2 <= q.
+
+The last step uses ||pg-<g,pg>g||^2=q. This also handles q=0, yielding mu=0
+directly. Thus mu^2<=q mu<=L, including all boundary cases.
+
+3. Trace-norm localization and actual support
+
+Let S0 project onto g and a top eigenvector of R rho R. Its discarded mass is
+t=a+mu<=2 sqrt(L). When t<1, the normalized compression S0 rho S0/(1-t)
+belongs to I. Projecting any purification and normalizing gives overlap
+sqrt(1-t), hence trace distance at most 2 sqrt(t) after partial trace. When
+t=1, the general bound 2 on density-matrix trace distance suffices. Thus
+
+  dist_1(rho,I) <= 2 sqrt(2) L^(1/4).
+
+For actual rank two, zero leakage makes the two-dimensional support invariant
+under both creations. The discarded-mass bounds force that support to be
+span(g,u) for a unit one-particle u, and every such plane is invariant. For
+actual rank one, invariance of its line under each nilpotent creation means
+both creations annihilate it. Their joint kernel is exactly span(g).
+
+It is essential that I contains all densities supported inside an invariant
+two-plane, including rank-one densities whose own support is not invariant.
+For example |10><10| belongs to I but has actual-support leakage 1. The exact
+zero-leakage set is the rank-two part of I together with |g><g|; it is not
+closed. The proof respects this distinction. Any publication wording that
+equates all of I with actual-support zero leakage would be false.
+
+4. Sharp actual-rank-two sequence
+
+For 0<s<1 let t=sqrt(1-s^2), psi=(s,t,0,0), chi=(0,0,s,-t). These are
+orthonormal. Both eigenvalues 1-s^4 and s^4 are positive, so the actual support
+is exactly their two-plane, not just an assigned larger plane. Directly,
+
+  C2 psi=chi, C1 psi=s|10>, C2 chi=0, C1 chi=s g,
+  ||Q C1 psi||^2=||Q C1 chi||^2=s^4.
+
+Consequently L(rho_s)=s^4 exactly. Every sigma in I has zero vacuum row and
+column. H=|00><10|+|10><00| has operator norm 1, so trace duality gives
+
+  ||rho_s-sigma||_1 >= Tr(H rho_s)=2(1-s^4)s sqrt(1-s^2).
+
+Any uniform bound C L^theta with theta>1/4 therefore fails. This proves sharpness
+of the exponent, not optimality of the prefactor 2 sqrt(2), and does not prove
+that this particular sequence has negative Wu deficit. It also illustrates
+rank collapse: rho_s tends to |10><10|, despite L(rho_s) tending to zero.
+
+5. Exact signed energy and actual joint Gibbs entropy on I
+
+Let u=a1|01>+a2|10>, wj=|aj|^2, w1+w2=1. The isometry U=(u,g) satisfies
+
+  U*J1 U=conjugate(a1)e, U*J2 U=-conjugate(a2)e.
+
+For rho=U tau U*, the actual empty occupations are z1=w1 tau00 and
+z2=w2 tau00. Functional calculus on this isometric copy gives rho^h=U tau^h U*
+for every h>0, even for pure tau. Both directed mixed traces therefore carry
+the same wj. In the pinned normalization put s_j=exp(-beta_j),
+A_j=exp(-r beta_j), B_j=exp(-b beta_j), P=pp'. Then
+
+  2E_j/P = [z_j+s_j(1-z_j)-A_j T_j-B_j V_j]/(1+s_j).
+
+The constant term is the occupied-state energy. It is retained, yielding
+
+  E1(rho)=w1 E1(tau)+w2 E1(P1),
+  E2(rho)=w2 E2(tau)+w1 E2(P1).
+
+Writing h_j=log(1+s_j), actual joint relative entropy is exactly
+
+  Drel(rho||d1 tensor d2)
+    =-S(tau)+(w1 beta1+w2 beta2)tau00+h1+h2
+    =w1[Drel(tau||d1)+Drel(P1||d2)]
+      +w2[Drel(P1||d1)+Drel(tau||d2)].
+
+Thus the claimed convex combination of one-mode deficits is exact, including
+arbitrary complex coherences, weights 0 or 1, and rank-one tau. There is no
+replacement of joint entropy by marginal entropies.
+
+Wu's one-mode Theorem 3.1 at h=beta/2 has exactly the coefficient A_p(beta)
+used here. In the equivalent expression
+
+  A_p(beta)=P/[beta(coth(r beta/2)+coth(b beta/2))],
+
+each beta coth(c beta) is nondecreasing, so A_p is nonincreasing and <=1/2,
+with its continuous value 1/2 at zero. Hence the common alpha=A_p(beta_*) is
+no greater than either one-mode sharp coefficient. Nonnegativity of relative
+entropy then transfers the one-mode inequality to the common coefficient.
+Finite-temperature Gibbs states are faithful; singular tau follows by
+continuity with 0^h=0 and 0 log 0=0. This proves Delta>=0 on the whole of I.
+
+6. Weighted joint-escape estimate and constants
+
+The expression is symmetric under p and p', so r=min(1/p,1/p') lies in
+(0,1/2], b=1-r, and P=1/(rb). With beta_*>0, (3.55) gives
+
+  alpha beta_j/P
+   =(beta_j/beta_*)(1-A_*)(1-B_*)/[2(1-s_*)]
+   <= (beta_j/beta_*)(1-A_*)/2
+   <= (1-A_j)/2.
+
+The first inequality uses B_*>=s_*, and the second uses concavity of
+1-exp(-r x) with value zero at x=0. If beta_*=0 all beta_j are zero, and the
+same bound reads 0<=0. Thus there is no missing zero-temperature-parameter
+case (beta=0 is the infinite-physical-temperature endpoint).
+
+For every eigenvalue lambda in [0,1], lambda^b>=lambda, so
+
+  ||rho^b-rho||_1=Tr(rho^b)-1 <= m^r-1,
+
+where m is the actual rank. For m<=2, convexity on r in [0,1] gives
+2^r-1<=r, which is even stronger than the claimed 2r. Independently, for the
+full four-dimensional space, 4^r-1<=2r on [0,1/2] by its endpoint chord.
+This explicitly supplies the otherwise cross-referenced finite-cap step.
+
+Since rho^r<=P_S and 0<=J P_S J*<=I,
+
+  T_j <= Tr(rho J_j P_S J_j*)+2r = M_j+2r.
+
+Schatten Holder and ||J_j||<=1 give 0<=V_j<=1. No cancellation of complex
+phases is used in either estimate. For arbitrary nonnegative T,V, the exact
+denominator identity is
+
+  [z+s(1-z)-A T-B V]/(1+s) - [z-A T-B V-s]
+     = s[2-2z+A T+B V+s]/(1+s) >=0.
+
+This establishes the stated lower energy bound. Subtracting 2alpha/P times
+the actual joint relative entropy and using S(rho)>=0 gives the occupation
+term z_j(1-2alpha beta_j/P)>=A_j z_j. Since
+
+  z_j=Tr(rho J_j J_j*)=M_j+ell_j,
+
+the surviving positive term is exactly A_j ell_j. Also alpha<=1/2 implies
+2alpha/P<=1/P=rb<=r, and log(1+s_j)<=s_j. The remaining negative error is
+
+  B_j+(1+r)s_j <= (2+r)B_j <= 3B_j,
+
+because s_j<=B_j and r<=1/2. Consequently
+
+  Delta/P >= (1/2) sum_j [A_j ell_j-2r A_j-3B_j].
+
+All constants in (1) are valid. Since A_min=exp(-r beta_*)>0 and ell_j>=0,
+Delta<0 implies (in fact strictly)
+
+  L < H := sum_j exp(r(beta_*-beta_j))
+                    [2r+3 exp(-(1-2r)beta_j)].
+
+Using <= as in (2) is harmless. Although the energy estimate itself works
+for all ranks in dimension four with the 2r bound, localization to I requires
+the rank-at-most-two hypothesis. Extending that conclusion to rank three
+or four is unjustified; a faithful state has Q=0 regardless of its geometry.
+
+7. Answer to the iteration question and exact rate
+
+For two modes set beta_min=min beta_j and K=r(beta_*-beta_min). For every
+negative-deficit density of rank at most two,
+
+  dist_1(rho,I) <= 2 sqrt(2) H^(1/4)
+    <= 2 sqrt(2) {2 exp(K)[2r+3 exp(-(1-2r)beta_min)]}^(1/4).
+
+When r tends to zero, beta_min tends to infinity, and K stays bounded, the
+right side tends to zero. This requires no extra assumption about r beta_min.
+It is distance to a closed family; subsequential limits lie in I, but the
+sequence need not have one limit and leakage need not be continuous there.
+The rate is a valid upper bound, not a proved optimal thermal rate.
+
+The strict sign assertion off a fixed neighborhood is also valid. If distance
+is at least epsilon>0, localization forces L>=epsilon^4/64. For all sufficiently
+late parameters H<epsilon^4/64, and (1) yields
+
+  Delta >= (P/2) exp(-r beta_*) [epsilon^4/64-H] >0.
+
+There need not be a uniform positive limiting margin: its prefactor may tend
+to zero. Sign in the shrinking neighborhood, unbounded scaled temperature
+separation, general ranks, arbitrary commutation-sign systems, higher mode
+counts and Conjecture 3.14's original time equivalence remain unproved here.
+No existence of negative examples, Lean/kernel verification, or official Wu
+acceptance is asserted.
+
+8. Reproduction and file disposition
+
+Run `python3 replay.py` in this audit directory. It performs exact SymPy CAR,
+complex exterior, Gram, phase-cancellation, sharp-sequence, signed-compression,
+energy/entropy-split and denominator identities, plus exact complex fixture
+inequalities and actual-support rank-one edge cases. The output also records
+600 fixed-seed floating stress cases covering complex rank-one/rank-two states,
+zero beta_j, both beta_j zero, unequal finite beta_j and real exponents. Those
+samples supplement the preceding proof and do not establish its quantifiers.
+
+Final replay: PASS, 35 exact checks and 600 numerical stress cases. Minimum
+numerical weighted-bound margin was about 0.00109844; no inequality violation
+was found. See replay-results.json and replay-output.txt for exact outputs.
+
+All review sources, replay code and evidence are retained here as the requested
+deliverable. No worktree or temporary source checkout was created. No build,
+background worker, download, or disposable intermediate remains. The only
+writes outside audit are the explicitly required runner result envelope and
+completion sentinel, published atomically after verification.

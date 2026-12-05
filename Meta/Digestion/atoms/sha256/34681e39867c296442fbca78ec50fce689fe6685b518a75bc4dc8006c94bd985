@@ -1,0 +1,18 @@
+## 222. Raising-invariant supports and the sharp stability exponent
+
+Define the compact union of density families
+
+$$
+\mathcal I=\bigcup_{u\in\operatorname{ran}R,\ \|u\|=1}
+\{\sigma\ge0:\operatorname{Tr}\sigma=1,\ \operatorname{ran}\sigma\subseteq\operatorname{span}\{g,u\}\},
+\qquad d_1(\rho,\mathcal I)=\inf_{\sigma\in\mathcal I}\|\rho-\sigma\|_1.
+$$
+
+For rank at most two, retain the actual $P_S$ in the one-directional raising leakage
+
+$$
+L(\rho)=\sum_j\operatorname{Tr}(\rho J_jQJ_j^\ast)
+=\sum_i\lambda_i\sum_j\|QC_j\psi_i\|^2,
+\quad \rho=\sum_i\lambda_i|\psi_i\rangle\langle\psi_i|,\quad\lambda_i>0.
+$$
+

@@ -1,0 +1,13 @@
+**Lemma 221.1 (sharp two-mode bidirectional support leakage).** If $P_S$ is any complex orthogonal projection with $1\le\operatorname{rank}P_S\le2$, $Q=I-P_S$, and $\psi\in\operatorname{ran}P_S$ is unit, then
+
+$$
+\sum_{j=1}^2\left(\|QJ_j\psi\|^2+\|QC_j\psi\|^2\right)\ge\tfrac12.
+\tag{221.1}
+$$
+
+The same inequality holds after averaging any density supported on this subspace, and the constant $1/2$ is attained even with actual rank two.
+
+Proof. The four self-adjoint Majoranas $M_{2j-1}=J_j+C_j$, $M_{2j}=i(J_j-C_j)$ obey $M_iM_k+M_kM_i=2\delta_{ik}I$. Therefore $\operatorname{Re}\langle M_i\psi,M_k\psi\rangle=\delta_{ik}$. Each expectation $\langle\psi,M_i\psi\rangle$ is real. A real orthogonal change of the four Majoranas puts their expectation vector on its first axis. The remaining three vectors are real orthonormal and complex orthogonal to $\psi$. The space $W=\operatorname{ran}P_S\cap\psi^\perp$ has real dimension at most two; real Bessel gives a total squared projection onto $W$ of at most two. Thus the squared $Q$-norms of these three vectors sum to at least one. Include the nonnegative first term and undo the orthogonal change. The parallelogram identity gives $\sum_i\|QM_i\psi\|^2=2\sum_j(\|QJ_j\psi\|^2+\|QC_j\psi\|^2)$, proving (221.1). Averaging preserves it.
+
+For sharpness take $\psi=(f+|10\rangle)/\sqrt2$, $\chi=(|01\rangle-g)/\sqrt2$, and $P_S=|\psi\rangle\langle\psi|+|\chi\rangle\langle\chi|$. For each of $\psi,\chi$, the two mode-1 leakages are $1/4$ each and the two mode-2 leakages vanish. Hence the density $P_S/2$ attains $1/2$ on its actual support. $\square$
+

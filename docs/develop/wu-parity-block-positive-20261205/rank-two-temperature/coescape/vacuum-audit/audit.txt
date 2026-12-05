@@ -1,0 +1,141 @@
+Independent review: equal-temperature no-vacuum theorem
+Flight wu-no-vacuum-equal-temperature-audit-01a1da1d-20261205, attempt 1
+Verdict: APPROVE, for the precise two-mode CAR theorem below.
+
+Scope. For every density rho supported on span{|01>,|10>,|11>}, every
+real 1<p<infinity, and every finite beta>=0 with beta_w=beta_c=beta,
+the original normalized Wu deficit at alpha=A_p(beta) is nonnegative.
+This includes ranks 1,2,3, complex eigenframes and all spectral endpoints.
+It does not establish the arbitrary-mode/arbitrary-sign conjecture or
+its full time characterization. No p=1,infinity or beta=infinity is used.
+
+Pinned reference, read only:
+32617536d6231a24a8eb72298d11c45b2fd46d2c
+in /Users/macstudio/omega/trureturing-source-theories.
+Manuscript docs/develop/theory/ContextualSpacetimeQuantum/
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md,
+lines 316-333 and 486-495, gives the exact signed jumps, coefficient,
+ordinary-trace energy and actual relative entropy. The one-mode theorem
+is Wu, arXiv:2610.33686v1, Theorem 3.1; its singular-state applicability
+and coefficient monotonicity are also recorded in the pinned manuscript
+017_032_REFERENCE_AND_CONTROL.md, lines 4549-4555. Other audits and
+oracle outputs were not read. No extra agents or seats were invoked.
+
+1. Spectral-row formula, independently derived.
+Use the warm-first basis 00,01,10,11 and signed physical jumps
+J_w=E_02+E_13, J_c=E_01-E_23. Put g=|11>, P=I-|00><00|.
+For all h>0, rho^h=P rho^h P, and
+P J_w P=|01><g|, P J_c P=-|10><g|.
+Consequently, with a=<g,rho^r g>, c=<g,rho^b g>,
+r=1/p, b=1-r, and S_h=Tr(rho^h),
+  sum_j Tr(rho^b J_j rho^r J_j*)=a(S_b-c),
+  sum_j Tr(rho^r J_j rho^b J_j*)=c(S_r-a).
+Compression is used only inside these supported mixed traces; the full
+occupation terms are retained. Their sum is z_w+z_c=1-q, where
+q=<g,rho g>. The actual entropy is
+  D(rho||d_beta tensor d_beta)
+    =-S(rho)+2 log(1+exp(-beta))+beta(1-q).
+Thus, for X=exp(beta), t=exp(beta/p), gamma=pp'/[2(1+X)],
+U=gamma(t^(p-1)+t)>0 and H=gamma(X-1)-alpha beta,
+  Delta=C+H(1-q)-gamma[t^(p-1)a S_b+t c S_r]+U a c,
+  C=2gamma-2alpha log(1+exp(-beta))+alpha S(rho).
+This is exactly the submitted (1), with the true joint entropy.
+If lambda_1,lambda_2,lambda_3 are the eigenvalues on P, then
+  (a,c,q)=sum_i x_i(lambda_i^r,lambda_i^b,lambda_i),
+  x_i=|<g,psi_i>|^2, x_i>=0, sum_i x_i=1.
+Every such row is a row of a unitary. Remaining rows, phases and complex
+orientations disappear from these exact sums, rather than being relaxed.
+
+2. Minimum on the simplex boundary, including dependent forms.
+On the two-dimensional affine tangent sum_i v_i=0, let A(v)=da(v)
+and B(v)=dc(v). If A,B are independent, choose v with A(v)=1,
+B(v)=-1. The second derivative along v is -2U<0. An interior
+point cannot be a minimum (the average at its two nearby neighbors
+is strictly smaller). Equivalently det Hess=-U^2 det(A,B)^2<0.
+If A,B are dependent, their common kernel contains a nonzero tangent v.
+Along its full chord in the simplex, a and c remain fixed, while q is
+affine. Hence Delta is affine and has a value no larger at one of the
+boundary endpoints. This includes the cases in which one or both
+forms vanish. In particular p=2, repeated eigenvalues and scalar spectra
+cause no gap. At an interior global minimum that affine chord is constant.
+Compactness therefore puts some global minimum on the boundary.
+Example checking the subtle case: p=2, lambda=(1,4,9)/14 and
+v=(1,-2,1) give da=dc=0 but dq=1/7. The deficit varies as
+-H h/7 on x+h v. The null-direction argument needs affinity, not
+constancy; the submitted proof states precisely the needed affinity.
+
+3. Cold occupation conditioning, with the signed Z preserved.
+For rho=w tau_0 tensor P_0+(1-w) tau_1 tensor P_1, w is the
+EMPTY cold probability (P_0), not the occupied one. This convention
+clarifies the submitted sentence calling it the cold occupation.
+The warm energy is w E_w(tau_0)+(1-w)E_w(tau_1), since b+r=1.
+The first cold mixed trace is exactly
+  w^b(1-w)^r Tr(tau_0^b Z tau_1^r Z),
+and the other exchanges r,b. Both extra traces are real, nonnegative,
+and at most one: trace of two positive matrices is nonnegative, and
+Schatten Holder with exponents 1/b,1/r gives the upper bound one.
+Their coefficients in the original energy are negative. Therefore
+  E_c(rho)>=E_c(diag(w,1-w)).
+This retains the relative CAR sign through conjugation by Z; it does not
+replace the signed cold operator by an unsigned tensor operator.
+For the actual product Gibbs reference the exact identity is
+  D(rho||d_w tensor d_c)
+    =w D(tau_0||d_w)+(1-w)D(tau_1||d_w)
+      +D(diag(w,1-w)||d_c).
+It follows that Delta(rho) is at least the corresponding weighted sum
+of two warm one-mode deficits and the cold diagonal one-mode deficit.
+Wu's one-mode theorem at the same alpha proves nonnegativity. This
+argument also applies for unequal temperatures on this block algebra
+when alpha<=A_p(beta_j). No unweighted entropy or marginal-entropy
+inequality is substituted. Zero blocks are handled by continuity.
+
+4. Boundary realization has exactly the same original objective.
+Suppose x_k=0 and i,j are the other indices, with x_i+x_j=1.
+For arbitrary theta choose
+  psi_i=sqrt(x_i) g+exp(i theta)sqrt(x_j)|01>,
+  psi_j=sqrt(x_j) g-exp(i theta)sqrt(x_i)|01>,
+  psi_k=|10>.
+These vectors are orthonormal, retain their assigned eigenvalues, and
+have exactly the prescribed g row. They form a cold-occupation-block
+state: the first two vectors have cold occupation 1; the last has cold
+occupation 0. Section 3 proves its deficit nonnegative. Section 1 proves
+its deficit is exactly (1) for this spectrum and row, not merely a bound
+on the original objective. Combining with section 2 proves the theorem
+for every spectrum and every complex eigenframe. Vertices, zero and
+repeated eigenvalues are included directly (0^r=0^b=0, 0 log 0=0).
+No general orbit invariance under arbitrary U(3) is assumed; only the
+specific row invariance of the equal-temperature objective is used.
+
+5. Earlier rank-two edge proof also checks out.
+For fixed edge spectrum (L,M), the submitted derivative is
+  F'(1)=L(U-H)-gamma[t^(p-1)L^r M^b+t L^b M^r].
+The quadratic coefficient is UL. At the sharp alpha,
+  H/gamma=[(X+1)(t^(p-1)+t)-4X]/(X-1), beta>0.
+Using 2sqrt(X)<=t^(p-1)+t<=X+1 gives 0<=H<=U; at beta=0, H=0.
+The one-mode pure-state deficit with empty probability z is exactly
+  d_1-(U-H)z+Uz^2.
+The one-mode theorem at z=(U-H)/(2U) gives d_1>=(U-H)^2/(4U).
+The expansion F(1)-F'(1)(1-s)+UL(1-s)^2 and F(1)>=d_1
+therefore give the claimed nonnegative lower bound. For L=0 use the
+constant edge or continuity. The three-dimensional proof above avoids
+needing this subsidiary edge estimate or an additional plane theorem.
+
+Verification. replay.py is an independent native matrix implementation,
+not a reuse of another audit's replay. Exact SymPy identities check
+signed 4x4 traces and the complete deficit for p=2,3,4, temperatures
+beta=0 and beta=p log 2, rank-one/rank-two/full-rank/repeated spectra,
+an exact complex eigenframe, the conditional traces, the actual entropy
+chain, and the tangent Hessian determinant. The separate numeric sweep
+covers nonintegral exponents, phases, boundary realizations and cold
+conditional comparisons; it is diagnostic only. See replay-output.json
+for actual counts and residuals: 24 exact full-objective fixtures, 240
+interior and 2880 boundary spectral cases, and 160 conditional cases.
+The maximum diagnostic residual was 3.20e-14; the comparison minimum
+-2.14e-14 is floating-point roundoff, not an exact negative witness.
+The universal certificate is the
+analytic argument above with the cited one-mode theorem.
+
+No worktree, Lean build, publication, oracle call or additional seat was
+created. Persistent evidence consists only of audit.txt, replay.py and
+replay-output.json in vacuum-audit, plus the explicitly required native
+result envelope and completion sentinel in the runner attempt directory.

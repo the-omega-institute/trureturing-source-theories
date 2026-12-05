@@ -1,0 +1,46 @@
+{
+  "theory_pin": "32617536d6231a24a8eb72298d11c45b2fd46d2c",
+  "proof_sha256": "fc577c576c8db964de0965d3c5222b7cc2bf79b4a98dce1b32b3bba31fb2386c",
+  "exact": {
+    "full_objective_exact_fixtures": 24,
+    "exact_occupation_and_directed_trace_checks": 36,
+    "conditional_exact_trace_checks": 4,
+    "actual_joint_entropy_chain_exact": true,
+    "tangent_hessian_determinant_exact": true,
+    "dependent_tangent_forms_boundary_chord_exact": true
+  },
+  "diagnostic": {
+    "interior_spectral_cases": 240,
+    "boundary_spectral_cases": 2880,
+    "conditional_cases": 160,
+    "p_grid": [
+      1.01,
+      1.2,
+      1.5,
+      2,
+      3,
+      4.7,
+      10,
+      100
+    ],
+    "beta_grid": [
+      0,
+      1e-05,
+      0.3,
+      2,
+      12
+    ],
+    "max_absolute_residuals": {
+      "row": 2.4868995751603507e-14,
+      "phase_invariance": 2.1316282072803006e-14,
+      "boundary_realization": 3.197442310920451e-14,
+      "warm_conditioning": 1.0380585280245214e-14,
+      "entropy_chain": 1.0658141036401503e-14
+    },
+    "smallest_sampled_deficit": 2.2538762099662528e-05,
+    "smallest_cold_energy_comparison_margin": -2.1316282072803006e-14,
+    "smallest_conditional_deficit_comparison_margin": -2.1316282072803006e-14,
+    "largest_conditional_extra_trace": 0.9999900442119647,
+    "role": "Diagnostics supplement the analytic proof; not a universal numerical certificate."
+  }
+}

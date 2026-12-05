@@ -1,0 +1,90 @@
+Uniform exponent-end sign from CAR support leakage
+
+At any fixed finite inverse-temperature cap B, the physical
+two-mode Wu deficit is strictly positive on every density of
+rank at most two once pp' is sufficiently large. There is
+no constraint on the actual complex eigenspaces or on parity
+allocation. This statement uses the signed CAR jump operators
+J_1=e⊗I and J_2=Z⊗e of Theory #463, with both β_j in [0,B].
+
+The support estimate works more generally for n CAR modes.
+Let P_S be a complex orthogonal projection of rank at most n,
+let Q=I−P_S, and let ψ be a unit vector in its range. For the
+2n self-adjoint Majoranas A_i made from the jumps J_j by
+A_{2j−1}=J_j+J_j*, A_{2j}=i(J_j−J_j*), the real inner products
+Re⟨A_iψ,A_kψ⟩ are δ_ik by the CAR relations. The vector of
+expectations ⟨ψ,A_iψ⟩ is real. A real orthogonal change of
+Majoranas puts it on the first coordinate axis. Then the
+remaining 2n−1 real orthonormal vectors are in the complex
+orthogonal complement of ψ. The subspace
+ran(P_S)∩ψ^⊥ has real dimension at most 2n−2, so Bessel's
+inequality gives
+
+  sum_i ||Q A_i ψ||² ≥ 1.
+
+The sum is invariant under the orthogonal change of Majoranas.
+Undoing it and using the parallelogram law gives
+
+  sum_j [||Q J_j ψ||²+||Q J_j* ψ||²] ≥ 1/2.              (1)
+
+This estimate also holds after averaging any density supported
+on P_S. In two modes it is sharp. Take
+ψ=(|00〉+|10〉)/sqrt2 and project onto the span of ψ and
+(|01〉−|11〉)/sqrt2. The warm jump and its adjoint each leak
+squared norm 1/4, and the cold jump and its adjoint have zero
+leakage. The total is 1/2.
+
+Use r=min(1/p,1/p')∈(0,1/2] and b=1−r.
+Exchanging p and p' exchanges both powers and the two
+coefficients in the energy, so the physical deficit is
+invariant. Write P=pp'=1/(rb), X_j=e^(β_j), and
+γ_j=P/[2(1+X_j)]. For the actual density ρ of rank at most
+two, choose P_S as its support. The same argument allows
+rank at most n for the n-mode energy written in this convention.
+Since ρ^r≤P_S and each eigenvalue lies in [0,1],
+
+  ||ρ^b−ρ||_1 ≤ n r.
+
+Indeed the derivative in the exponent is bounded by
+1/(e b)≤2/e<1 uniformly in the eigenvalue. The convention
+for a zero eigenvalue is zero at any positive exponent.
+
+With z_j=Tr(ρ J_j J_j*) the exact directed energy is
+
+  E_j/γ_j = 1+(X_j−1)z_j
+     − X_j^(1−r) Tr(ρ^b J_j ρ^r J_j*)
+     − X_j^r Tr(ρ^r J_j ρ^b J_j*).
+
+The first directed trace is at most Tr(ρ J_j P_S J_j*)+nr,
+and the second is at most Tr(ρ J_j* P_S J_j)+nr. This uses
+ρ^r≤P_S, positivity of the retained powers and ||J_j||=1.
+Since X_j^(1−r)≤X_j and X_j^r≤1+r(X_j−1), the exact
+occupation terms then give
+
+  E_j/γ_j ≥ X_j Tr(ρ J_j Q J_j*)+Tr(ρ J_j* Q J_j)
+                         −2X_j n r−r(X_j−1).
+
+Here J_jJ_j*+J_j*J_j=I, and the extra X_j^r−1 term
+multiplies a positive trace bounded by one. After multiplying
+by γ_j, the magnitude of the error is at most P r(n+1/2).
+Sum the leakage terms with γ_j≥P/[2(1+e^B)] and X_j≥1.
+From (1) and P r≤2 the total energy satisfies
+
+  E(ρ) ≥ P/[4(1+e^B)]−(2n²+n).
+
+For the two-mode theorem take n=2. The actual Gibbs relative
+entropy is bounded above by 2 log(1+e^B), by the lowest
+eigenvalue of the joint Gibbs reference and nonnegative
+von Neumann entropy. Wu's original α is at most 1/2.
+Consequently
+
+  Δ(ρ) ≥ pp'/[4(1+e^B)]−10−log(1+e^B).
+
+In particular this yields strict sign whenever
+pp'>4(1+e^B)[10+log(1+e^B)]. All estimates are uniform on
+the rank-two boundary including rank one. At each fixed
+p in the strict range, continuity also gives a uniform
+positive-definite neighborhood, for the same finite cap
+and the same exact coefficient. Establishing a uniform
+neighborhood while p approaches its endpoints would require
+tracking the small-exponent power of the extra eigenvalues.

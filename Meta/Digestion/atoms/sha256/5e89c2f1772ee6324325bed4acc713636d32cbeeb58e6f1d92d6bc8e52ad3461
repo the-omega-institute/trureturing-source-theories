@@ -1,0 +1,28 @@
+**Theorem 225.1 (equal-temperature no-vacuum sign).** Let both physical modes have the same finite inverse temperature $\beta\ge0$ and let $p>1$ be real. In the signed CAR representation of §203, every density supported on $\operatorname{span}\{|01\rangle,|10\rangle,|11\rangle\}$ has nonnegative original Wu deficit at $\alpha=A_p(\beta)$. This includes every rank and arbitrary complex coherences.
+
+Proof. Write $g=|11\rangle$, $u_1=|01\rangle$, $u_2=|10\rangle$. The compressed jumps are $|u_1\rangle\langle g|$ and $-|u_2\rangle\langle g|$. For any fixed spectrum $(\lambda_1,\lambda_2,\lambda_3)$ on this three-dimensional space, let $x_i$ be the squared overlaps of $g$ with its orthonormal eigenvectors. All $x$ in the probability simplex occur by extending the unit row $(\sqrt{x_i})$ to a unitary. Set
+
+$$
+a=\sum_i\lambda_i^r x_i,\quad c=\sum_i\lambda_i^b x_i,\quad q=\sum_i\lambda_i x_i,\quad S_r=\sum_i\lambda_i^r,\quad S_b=\sum_i\lambda_i^b,
+$$
+
+where $r=1/p$ and $b=1-r$. Summing the actual directed traces over the modes gives $a(S_b-c)$ and $c(S_r-a)$. The signs of the compressed jumps cancel in each directed trace. The actual empty occupations sum to $1-q$. With $X=e^\beta$, $t=e^{\beta/p}$, $\gamma=pp'/[2(1+X)]$, $U=\gamma(t^{p-1}+t)$, and $H=\gamma(X-1)-\alpha\beta$, the exact deficit is
+
+$$
+C+H(1-q)-\gamma[t^{p-1}aS_b+t cS_r]+Uac,\qquad
+C=2\gamma-2\alpha\log(1+e^{-\beta})+\alpha S(\rho).
+$$
+
+If the linear parts of $a,c$ are independent on the simplex tangent, their product has a negative quadratic direction in the interior. If they are dependent, a common null direction leaves an affine function along a segment through each interior point. In either case the minimum is attained on the boundary. This includes dependent forms arising from repeated or zero eigenvalues and from $p=2$.
+
+At a boundary point, place the two eigenvectors whose overlaps may be nonzero in $\operatorname{span}\{g,u_1\}$ with the prescribed $g$ row, and the remaining vector along $u_2$. This realization gives the same deficit, as the formula depends only on $x$ and the fixed spectrum. The realized density is block diagonal in the cold occupation. Write it as $q_c\tau_0\otimes P_0+(1-q_c)\tau_1\otimes P_1$ using normalized warm states on the occupied blocks. The warm energy is their weighted one-mode energy. The cold energy is bounded below by the cold diagonal one-mode energy at $\operatorname{diag}(q_c,1-q_c)$, because its directed trace has the form
+
+$$
+q_c^b(1-q_c)^r\operatorname{Tr}(\tau_0^b Z\tau_1^r Z)
+\le q_c^b(1-q_c)^r
+$$
+
+by Schatten Hölder, with the other power order treated by exchanging $r,b$. The joint Gibbs relative entropy splits exactly into the classical cold relative entropy and the weighted warm conditional relative entropies. Wu v1 Theorem 3.1 proves nonnegativity at the attaining boundary realization. Continuity covers zero occupation blocks. The original minimum therefore has the asserted sign. $\square$
+
+The occupation conditioning step itself permits distinct finite inverse temperatures by $\alpha\le A_p(\beta_j)$. Equality of temperatures was used in summing the two modes to the same spectral-row function.
+

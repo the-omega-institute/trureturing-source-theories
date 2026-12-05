@@ -1504,3 +1504,300 @@ A minimal exact replay can independently substitute the four physical corner pro
 The editorial synthesis follows `theory-volume-template` and `codex-theory-ingest` from the pinned Theory checkout. The substantive new proof targets are Lemmas 215.1–215.2, Theorems 216.1–216.2, Lemma 217.1, Proposition 217.2, Theorem 218.1 and Corollary 218.2. All retain real $p>1$, the full interval $\lambda\in[0,1]$, finite nonnegative inverse temperatures and the original assigned-block/complex-frame/cold-unitary family. Neither $p=1,\infty$ nor an infinite inverse temperature is included. The residual triangle in Corollary 218.2, general separately assigned spectra, independent warm rotations, generic $U(4)$ eigenframes, the global all-temperature crossed sign, the arbitrary-mode/all-sign assertion (3.54), and Conjecture 3.14 are not proved here. No Lean/kernel verification, frozen membership or official Wu acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 220. Rank-two support leakage in the original physical normalization
+
+This append follows §219 at Theory pin `32617536d6231a24a8eb72298d11c45b2fd46d2c` ([Theory #465](https://github.com/the-omega-institute/trureturing-source-theories/pull/465)). It adds a finite-temperature-cap exponent-end theorem for every two-mode density of rank at most two, a classification with a sharp stability exponent for raising-invariant supports, their all-temperature physical sign, and localization in a specified joint exponent/temperature limit. The signed normalization remains that of [Theory #463](https://github.com/the-omega-institute/trureturing-source-theories/pull/463), §§203–205. Existing claims and source bytes are unchanged.
+
+Use physical occupation order $00,01,10,11$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_1=e\otimes I$, $J_2=Z\otimes e$, and $C_j=J_j^\ast$. Put $f=|00\rangle$, $g=|11\rangle$ and $R=|10\rangle\langle10|+|01\rangle\langle01|$. All supports and subspaces are complex. For a density $\rho$, let $P_S$ be its actual support projection and $Q=I-P_S$; powers at zero eigenvalues are zero for every positive exponent. Write
+
+$$
+\begin{gathered}
+p'=p/(p-1),\qquad r=\min(1/p,1/p')\in(0,1/2],\qquad b=1-r,\qquad P=pp'=1/(rb),\\
+X_j=e^{\beta_j},\qquad \gamma_j=\frac{P}{2(1+X_j)},\qquad
+d_j=\frac{\operatorname{diag}(1,X_j)}{1+X_j},\qquad
+z_j=\operatorname{Tr}(\rho J_jJ_j^\ast),\qquad \beta_*=\max_j\beta_j,\\
+\alpha=A_p(\beta_*),\qquad
+A_p(\beta)=\frac{P(1-e^{-r\beta})(1-e^{-b\beta})}{2\beta(1-e^{-\beta})}\quad(\beta>0),\qquad A_p(0)=\tfrac12.
+\end{gathered}
+$$
+
+Exchanging $p,p'$ swaps the two directed terms and leaves the original expression invariant, so using the smaller reciprocal exponent does not change it. Wu v1 (3.54)–(3.55) becomes exactly
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j\left[1+(X_j-1)z_j
+-X_j^b\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)
+-X_j^r\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)\right],\\
+\Delta(\rho)&=E_1(\rho)+E_2(\rho)-\alpha D(\rho\Vert d_1\otimes d_2),\\
+D(\rho\Vert d_1\otimes d_2)&=-S(\rho)+\sum_{j=1}^2\left[\beta_jz_j+\log(1+e^{-\beta_j})\right].
+\end{aligned}
+\tag{220.1}
+$$
+
+The coefficient is the original absolute coefficient: $0<\alpha\le1/2$ at finite temperatures. Indeed
+
+$$
+A_p(\beta)=\frac{P}{\beta[\coth(r\beta/2)+\coth(b\beta/2)]}.
+$$
+
+For $c>0$, $\beta\coth(c\beta)$ increases, because $\sinh x\cosh x>x$ for $x>0$ (differentiate their difference). Its limit at zero is $1/c$. Thus $A_p$ is nonincreasing from $1/2$, and $\alpha\le A_p(\beta_j)$. No coefficient renormalization or commuting replacement for $J_2$ is made.
+
+## 221. Sharp bidirectional leakage and uniform finite-cap exponent-end sign
+
+**Lemma 221.1 (sharp two-mode bidirectional support leakage).** If $P_S$ is any complex orthogonal projection with $1\le\operatorname{rank}P_S\le2$, $Q=I-P_S$, and $\psi\in\operatorname{ran}P_S$ is unit, then
+
+$$
+\sum_{j=1}^2\left(\|QJ_j\psi\|^2+\|QC_j\psi\|^2\right)\ge\tfrac12.
+\tag{221.1}
+$$
+
+The same inequality holds after averaging any density supported on this subspace, and the constant $1/2$ is attained even with actual rank two.
+
+Proof. The four self-adjoint Majoranas $M_{2j-1}=J_j+C_j$, $M_{2j}=i(J_j-C_j)$ obey $M_iM_k+M_kM_i=2\delta_{ik}I$. Therefore $\operatorname{Re}\langle M_i\psi,M_k\psi\rangle=\delta_{ik}$. Each expectation $\langle\psi,M_i\psi\rangle$ is real. A real orthogonal change of the four Majoranas puts their expectation vector on its first axis. The remaining three vectors are real orthonormal and complex orthogonal to $\psi$. The space $W=\operatorname{ran}P_S\cap\psi^\perp$ has real dimension at most two; real Bessel gives a total squared projection onto $W$ of at most two. Thus the squared $Q$-norms of these three vectors sum to at least one. Include the nonnegative first term and undo the orthogonal change. The parallelogram identity gives $\sum_i\|QM_i\psi\|^2=2\sum_j(\|QJ_j\psi\|^2+\|QC_j\psi\|^2)$, proving (221.1). Averaging preserves it.
+
+For sharpness take $\psi=(f+|10\rangle)/\sqrt2$, $\chi=(|01\rangle-g)/\sqrt2$, and $P_S=|\psi\rangle\langle\psi|+|\chi\rangle\langle\chi|$. For each of $\psi,\chi$, the two mode-1 leakages are $1/4$ each and the two mode-2 leakages vanish. Hence the density $P_S/2$ attains $1/2$ on its actual support. $\square$
+
+**Theorem 221.2 (all-frame rank-at-most-two sign at the exponent ends).** Fix a finite cap $B\ge0$. For every real $p>1$, every $\beta_1,\beta_2\in[0,B]$, and every physical two-mode density of rank at most two, with no parity or eigenframe restriction,
+
+$$
+\Delta(\rho)\ge\frac{pp'}{4(1+e^B)}-10-\log(1+e^B).
+\tag{221.2}
+$$
+
+In particular $\Delta(\rho)>0$ uniformly throughout this rank-restricted domain whenever
+
+$$
+pp'>4(1+e^B)\,[10+\log(1+e^B)].
+\tag{221.3}
+$$
+
+Proof. For $0<\lambda\le1$, $\sup_\lambda(-\lambda^t\log\lambda)=1/[\exp(1)t]$. Integration over $b\le t\le1$ and $b\ge1/2$ give $0\le\lambda^b-\lambda\le r/[\exp(1)b]\le r$; the zero eigenvalue is immediate. Hence $\|\rho^b-\rho\|_1\le2r$, while $0\le\rho^r\le P_S$. Put
+
+$$
+\begin{gathered}
+u_j=\operatorname{Tr}(\rho J_jP_SJ_j^\ast),\qquad
+v_j=\operatorname{Tr}(\rho J_j^\ast P_SJ_j),\\
+\ell_j^+=\operatorname{Tr}(\rho J_jQJ_j^\ast)=z_j-u_j,\qquad
+\ell_j^-=\operatorname{Tr}(\rho J_j^\ast QJ_j)=1-z_j-v_j.
+\end{gathered}
+$$
+
+Positivity, cyclicity and $\|J_j\|=1$ bound the two directed traces in (220.1) above by $u_j+2r$ and $v_j+2r$, respectively. Since $X_j\ge1$, $X_j^b\le X_j$, $X_j^r\le1+r(X_j-1)$ by concavity, and $v_j\le1$, it follows that
+
+$$
+E_j/\gamma_j\ge X_j\ell_j^++\ell_j^--4X_jr-r(X_j-1).
+$$
+
+The last two terms, multiplied by $\gamma_j$, have magnitude at most $5Pr/2$. Since $Pr=1/b\le2$, their sum over the two modes is at most ten. Also $\gamma_j\ge P/[2(1+e^B)]$ and $X_j\ge1$. Lemma 221.1 averaged in $\rho$ therefore gives $E_1+E_2\ge P/[4(1+e^B)]-10$. The least eigenvalue of $d_1\otimes d_2$ is at least $(1+e^B)^{-2}$, so $D(\rho\Vert d_1\otimes d_2)\le2\log(1+e^B)$, using $S(\rho)\ge0$. Apply $\alpha\le1/2$ to finish. This includes rank one and all complex supports; no limiting support-power substitution was used. $\square$
+
+## 222. Raising-invariant supports and the sharp stability exponent
+
+Define the compact union of density families
+
+$$
+\mathcal I=\bigcup_{u\in\operatorname{ran}R,\ \|u\|=1}
+\{\sigma\ge0:\operatorname{Tr}\sigma=1,\ \operatorname{ran}\sigma\subseteq\operatorname{span}\{g,u\}\},
+\qquad d_1(\rho,\mathcal I)=\inf_{\sigma\in\mathcal I}\|\rho-\sigma\|_1.
+$$
+
+For rank at most two, retain the actual $P_S$ in the one-directional raising leakage
+
+$$
+L(\rho)=\sum_j\operatorname{Tr}(\rho J_jQJ_j^\ast)
+=\sum_i\lambda_i\sum_j\|QC_j\psi_i\|^2,
+\quad \rho=\sum_i\lambda_i|\psi_i\rangle\langle\psi_i|,\quad\lambda_i>0.
+$$
+
+**Theorem 222.1 (raising classification with optimal distance exponent).** Every density of rank at most two satisfies
+
+$$
+d_1(\rho,\mathcal I)\le2\sqrt2\,L(\rho)^{1/4}.
+\tag{222.1}
+$$
+
+The exponent $1/4$ cannot be increased, even restricting to actual rank two; no optimality of the displayed prefactor is asserted. The two-dimensional subspaces invariant under both $C_1,C_2$ are exactly $\operatorname{span}\{g,u\}$ with unit one-particle $u$. Thus at rank two, $L=0$ is equivalent to $\rho\in\mathcal I$. At rank one, $L=0$ holds only for $|g\rangle\langle g|$.
+
+Proof. Put $a=\langle f,\rho f\rangle$, $\mu=\lambda_{\min}(R\rho R|_{\operatorname{ran}R})$ and $q=\|Qg\|^2$. We first prove $a^2\le L$ and $\mu^2\le L$.
+
+For a unit $\psi\in\operatorname{ran}P_S$, temporarily order its coordinates as $(f,|10\rangle,|01\rangle,g)$ and write $\psi=(s,u_1,u_2,z)$. The signed creation columns are $C_1\psi=(0,s,0,u_2)$ and $C_2\psi=(0,0,s,-u_1)$. The four three-row minors of $[\psi,C_1\psi,C_2\psi]$ are $s^3,-s^2u_1,-s^2u_2,s^2z$. Their squared absolute values sum to $|s|^4$. By the Gram determinant identity this is the determinant of the two-column Gram matrix after projecting the creation columns off $\psi$. That Gram matrix is at most $I$: the CAR relation bounds $\|c_1C_1+c_2C_2\|\le\|(c_1,c_2)\|_2$. Its smaller eigenvalue is consequently at least $|s|^4$, including determinant zero. The support has at most one additional line orthogonal to $\psi$, which can remove at most the larger eigenvalue from the total squared column norms. Thus $\sum_j\|QC_j\psi\|^2\ge|s|^4$. Averaging in the eigenvectors and Jensen yield $L\ge\sum_i\lambda_i|\langle f,\psi_i\rangle|^4\ge a^2$.
+
+If $q>0$, take the unit $\xi=Qg/\sqrt q\in\operatorname{ran}Q$, so $\langle\xi,g\rangle=\sqrt q$. Its two creation overlaps form the row
+
+$$
+s(\langle\xi,10\rangle,\langle\xi,01\rangle)+\sqrt q\,(u_2,-u_1).
+$$
+
+Apply this row to a unit column annihilated by its first fixed row. The resulting squared absolute value is $q$ times a squared overlap of $R\psi$ with a fixed unit one-particle vector. It is bounded above by $\sum_j\|QC_j\psi\|^2$. Averaging shows $L\ge q\mu$.
+
+Also $\mu\le q$. At rank one $\mu=0$, and at $q=1$ the assertion follows from $\rho\le I$. At rank two with $q<1$, let $p_g=P_Sg/\sqrt{1-q}$ and choose unit $\chi\in\operatorname{ran}P_S$ orthogonal to $p_g$; then $\chi\perp g$. Choose a unit one-particle vector $v$ perpendicular to $R\chi$. Since $\rho\le P_S$,
+
+$$
+\mu\le\langle v,\rho v\rangle\le\|P_Sv\|^2
+=|\langle p_g,v\rangle|^2\le q,
+$$
+
+the last inequality following because the component of $p_g$ perpendicular to $g$ has squared norm $q$. This includes $q=0$, where $\mu=0$. Combining the cases proves $\mu^2\le L$.
+
+Let $\Pi$ project onto $g$ and a largest eigenvector of $R\rho R$. Its discarded mass is $\delta=1-\operatorname{Tr}(\Pi\rho)=a+\mu\le2\sqrt L$. If $\delta<1$, the density $\Pi\rho\Pi/(1-\delta)$ belongs to $\mathcal I$. Projecting and normalizing a purification of $\rho$ gives overlap $\sqrt{1-\delta}$, hence trace distance at most $2\sqrt\delta$ after partial trace. If $\delta=1$, any density in $\mathcal I$ has distance at most two. This proves (222.1).
+
+Every plane $\operatorname{span}\{g,u\}$ is creation-invariant. Conversely $L=0$ makes each positive-eigenvalue support vector leak zero, so its actual support is creation-invariant; the discarded-mass argument places $\rho$ in $\mathcal I$. At rank two its actual support must be the whole indicated plane. Applying this argument to the normalized projection onto any invariant two-plane proves the claimed classification of planes. An invariant line is killed by both creations, since each is nilpotent; their joint kernel is exactly $\mathbb Cg$, proving the rank-one assertion.
+
+For optimality let $0<s<1$, $b_s=\sqrt{1-s^2}$ and
+
+$$
+\psi_s=sf+b_s|10\rangle,\qquad \chi_s=s|01\rangle-b_sg,\qquad
+\rho_s=(1-s^4)|\psi_s\rangle\langle\psi_s|+s^4|\chi_s\rangle\langle\chi_s|.
+$$
+
+These support vectors are orthonormal and both weights are positive. Here $C_2\psi_s=\chi_s$, $C_1\psi_s=s|10\rangle$ has leakage $s^4$, $C_2\chi_s=0$, and $C_1\chi_s=sg$ has leakage $s^4$, because $\|Qg\|^2=s^2$. Thus $L(\rho_s)=s^4$. Every $\sigma\in\mathcal I$ has zero vacuum row. The norm-one Hermitian test $|f\rangle\langle10|+|10\rangle\langle f|$ gives
+
+$$
+\|\rho_s-\sigma\|_1\ge2(1-s^4)s\sqrt{1-s^2}.
+$$
+
+As $s\downarrow0$ this excludes any bound $C L^\theta$ with fixed $C$ and $\theta>1/4$. $\square$
+
+Membership in $\mathcal I$ does not itself imply zero actual-support leakage at rank one. For a unit $v=cu+dg$ in one of the planes, $|c|^2+|d|^2=1$, direct creation gives $L(|v\rangle\langle v|)=|c|^4$. For example $|10\rangle\langle10|\in\mathcal I$ has $L=1$. Its containing two-plane is invariant; its actual one-dimensional support is not.
+
+## 223. The actual all-temperature sign on the invariant family
+
+**Theorem 223.1 (physical sign on every raising-invariant two-plane).** For every $\rho\in\mathcal I$, every real $p>1$ and every finite $\beta_1,\beta_2\ge0$, the original physical deficit (220.1) satisfies $\Delta(\rho)\ge0$. This includes every rank-one density belonging to $\mathcal I$, regardless of its actual-support leakage.
+
+Proof. Write $u=a_1|01\rangle+a_2|10\rangle$, $|a_1|^2+|a_2|^2=1$, and identify $\rho$ on the ordered basis $(u,g)$ with a qubit density $\tau$. Put $z=\tau_{00}$ and $P_1=|1\rangle\langle1|$. The compressed jumps are $\overline{a_1}e$ and $-\overline{a_2}e$, while the actual empty occupations are $z_1=|a_1|^2z$, $z_2=|a_2|^2z$. The powers of $\rho$ stay on this plane, so both directed traces have the same respective factors $|a_j|^2$. Consequently each physical energy equals $|a_j|^2 E_j^{(1)}(\tau)+(1-|a_j|^2)E_j^{(1)}(P_1)$, with its original $\beta_j,p$.
+
+For the joint entropy, $S(\rho)=S(\tau)$ and the Gibbs logarithmic expectation in (220.1) is affine in the two specified occupations. Thus, writing $\delta_j(\eta)=E_j^{(1)}(\eta)-\alpha D(\eta\Vert d_j)$ with the common absolute $\alpha=A_p(\beta_*)$, the exact identity is
+
+$$
+\Delta(\rho)=|a_1|^2[\delta_1(\tau)+\delta_2(P_1)]
++|a_2|^2[\delta_1(P_1)+\delta_2(\tau)].
+\tag{223.1}
+$$
+
+Each bracket contains the intrinsic entropy $S(\tau)$ once; no marginal entropy or freely chosen marginal was substituted. Wu's sharp one-mode Theorem 3.1 gives $E_j^{(1)}(\eta)\ge A_p(\beta_j)D(\eta\Vert d_j)$ for every qubit density, including pure states by continuity at fixed positive exponents. Since $\alpha\le A_p(\beta_j)$ and relative entropy is nonnegative, each $\delta_j\ge0$. Apply (223.1). $\square$
+
+## 224. Weighted localization for comparable scaled-temperature co-escape
+
+**Theorem 224.1 (uniform weighted physical bound).** For every real $p>1$, every finite nonnegative temperature pair and every density of rank at most two, retain the original absolute coefficient $\alpha=A_p(\beta_*)\le1/2$ and put
+
+$$
+s_j=e^{-\beta_j},\qquad A_j=e^{-r\beta_j},\qquad B_j=e^{-b\beta_j},\qquad
+\ell_j=\operatorname{Tr}(\rho J_jQJ_j^\ast).
+$$
+
+Then
+
+$$
+\frac{\Delta(\rho)}P\ge\frac12\sum_{j=1}^2[A_j\ell_j-2rA_j-3B_j].
+\tag{224.1}
+$$
+
+In particular, a negative deficit entails
+
+$$
+L(\rho)\le\sum_{j=1}^2e^{r(\beta_*-\beta_j)}
+\left[2r+3e^{-(b-r)\beta_j}\right].
+\tag{224.2}
+$$
+
+Proof. For $\beta_*>0$, the exact coefficient gives
+
+$$
+\frac{\alpha\beta_j}P
+=\frac{\beta_j}{\beta_*}\frac{(1-e^{-r\beta_*})(1-e^{-b\beta_*})}{2(1-e^{-\beta_*})}
+\le\frac{\beta_j}{2\beta_*}(1-e^{-r\beta_*})
+\le\frac{1-e^{-r\beta_j}}2.
+\tag{224.3}
+$$
+
+The first inequality uses $b\le1$; the second uses concavity of $1-e^{-rx}$ and its zero value at zero. At $\beta_*=0$ both temperature-field sides vanish.
+
+Set $T_j=\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)$ and $V_j=\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)$. The rank-two power estimate used in Theorem 221.2 yields
+
+$$
+0\le T_j\le\operatorname{Tr}(\rho J_jP_SJ_j^\ast)+2r,
+\qquad 0\le V_j\le1.
+$$
+
+For the second bound, Schatten Hölder with reciprocal exponents $r,b$ gives $|\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)|\le\|\rho^r\|_{1/r}\|J_j\rho^bJ_j^\ast\|_{1/b}\le1$; positivity gives its sign. Divide the exact energy (220.1) by $P/2$ to obtain
+
+$$
+\frac{2E_j}P=\frac{z_j+s_j(1-z_j)-A_jT_j-B_jV_j}{1+s_j}
+\ge z_j-A_j\operatorname{Tr}(\rho J_jP_SJ_j^\ast)-2rA_j-B_j-s_j.
+$$
+
+Indeed dropping $s_j(1-z_j)$ is harmless, and division of a numerator at most one by $1+s_j$ loses at most $s_j$. On subtracting the exact joint relative entropy, (224.3) bounds its occupation field by $(1-A_j)z_j$. Its intrinsic contribution is nonnegative. The absolute bound $\alpha\le1/2$ gives $2\alpha/P\le1/P=rb\le r$, so its logarithmic term costs at most $rs_j$. Since $z_j-\operatorname{Tr}(\rho J_jP_SJ_j^\ast)=\ell_j$ and $s_j\le B_j$, the total remaining error $B_j+(1+r)s_j$ is at most $3B_j$. This proves (224.1). If $\Delta<0$, divide the resulting weighted leakage bound by $\min_jA_j=e^{-r\beta_*}$ to obtain (224.2). $\square$
+
+**Corollary 224.2 (localization with explicit scaled-temperature hypotheses).** Let $p_k>1$ be real, let each $\beta_{j,k}\ge0$ be finite, and let each $\rho_k$ have rank at most two. Use the original coefficient $\alpha_k=A_{p_k}(\max_j\beta_{j,k})$, in particular the absolute bound $\alpha_k\le1/2$. Assume
+
+$$
+r_k=\min(1/p_k,1/p'_k)\longrightarrow0,\qquad
+\beta_{\min,k}=\min_j\beta_{j,k}\longrightarrow\infty,\qquad
+r_k(\max_j\beta_{j,k}-\min_j\beta_{j,k})\le C<\infty.
+\tag{224.4}
+$$
+
+For every $k$ with $\Delta(\rho_k)<0$,
+
+$$
+d_1(\rho_k,\mathcal I)\le
+2\sqrt2\left\{2e^C\left[2r_k+3e^{-(1-2r_k)\beta_{\min,k}}\right]\right\}^{1/4}\longrightarrow0.
+\tag{224.5}
+$$
+
+For each fixed $\varepsilon>0$, sufficiently late parameters in (224.4) give strict $\Delta>0$ for every rank-at-most-two density with $d_1(\rho,\mathcal I)\ge\varepsilon$. There is no required bound on $r_k\beta_{\min,k}$ or $r_k\beta_{*,k}$ separately.
+
+Proof. In (224.2) each exponential prefactor is at most $e^C$ and $b-r=1-2r$. Sum the two modes and apply (222.1), giving (224.5). Eventually $r_k\le1/4$, so the error tends to zero. More directly, if $d_1\ge\varepsilon$, then $L\ge\varepsilon^4/64$. Inequality (224.1) gives
+
+$$
+\frac{2\Delta}P\ge e^{-r\beta_*}
+\left\{L-2e^C[2r+3e^{-(1-2r)\beta_{\min}}]\right\}>0
+$$
+
+once the error is smaller than $\varepsilon^4/64$. This proves the strict statement even though its positive prefactor may tend to zero. $\square$
+
+Theorem 223.1 supplies the exact sign on $\mathcal I$. Convergence to this nonnegative family does not establish nonnegativity in the shrinking neighborhood (224.5): the deficit and its parameters vary together, and continuity supplies no uniform error comparison there. Sign inside that neighborhood, and joint escape with unbounded scaled-temperature separation, remain outstanding.
+
+## 225. Equal-temperature sign on the full no-vacuum subspace
+
+**Theorem 225.1 (equal-temperature no-vacuum sign).** Let both physical modes have the same finite inverse temperature $\beta\ge0$ and let $p>1$ be real. In the signed CAR representation of §203, every density supported on $\operatorname{span}\{|01\rangle,|10\rangle,|11\rangle\}$ has nonnegative original Wu deficit at $\alpha=A_p(\beta)$. This includes every rank and arbitrary complex coherences.
+
+Proof. Write $g=|11\rangle$, $u_1=|01\rangle$, $u_2=|10\rangle$. The compressed jumps are $|u_1\rangle\langle g|$ and $-|u_2\rangle\langle g|$. For any fixed spectrum $(\lambda_1,\lambda_2,\lambda_3)$ on this three-dimensional space, let $x_i$ be the squared overlaps of $g$ with its orthonormal eigenvectors. All $x$ in the probability simplex occur by extending the unit row $(\sqrt{x_i})$ to a unitary. Set
+
+$$
+a=\sum_i\lambda_i^r x_i,\quad c=\sum_i\lambda_i^b x_i,\quad q=\sum_i\lambda_i x_i,\quad S_r=\sum_i\lambda_i^r,\quad S_b=\sum_i\lambda_i^b,
+$$
+
+where $r=1/p$ and $b=1-r$. Summing the actual directed traces over the modes gives $a(S_b-c)$ and $c(S_r-a)$. The signs of the compressed jumps cancel in each directed trace. The actual empty occupations sum to $1-q$. With $X=e^\beta$, $t=e^{\beta/p}$, $\gamma=pp'/[2(1+X)]$, $U=\gamma(t^{p-1}+t)$, and $H=\gamma(X-1)-\alpha\beta$, the exact deficit is
+
+$$
+C+H(1-q)-\gamma[t^{p-1}aS_b+t cS_r]+Uac,\qquad
+C=2\gamma-2\alpha\log(1+e^{-\beta})+\alpha S(\rho).
+$$
+
+If the linear parts of $a,c$ are independent on the simplex tangent, their product has a negative quadratic direction in the interior. If they are dependent, a common null direction leaves an affine function along a segment through each interior point. In either case the minimum is attained on the boundary. This includes dependent forms arising from repeated or zero eigenvalues and from $p=2$.
+
+At a boundary point, place the two eigenvectors whose overlaps may be nonzero in $\operatorname{span}\{g,u_1\}$ with the prescribed $g$ row, and the remaining vector along $u_2$. This realization gives the same deficit, as the formula depends only on $x$ and the fixed spectrum. The realized density is block diagonal in the cold occupation. Write it as $q_c\tau_0\otimes P_0+(1-q_c)\tau_1\otimes P_1$ using normalized warm states on the occupied blocks. The warm energy is their weighted one-mode energy. The cold energy is bounded below by the cold diagonal one-mode energy at $\operatorname{diag}(q_c,1-q_c)$, because its directed trace has the form
+
+$$
+q_c^b(1-q_c)^r\operatorname{Tr}(\tau_0^b Z\tau_1^r Z)
+\le q_c^b(1-q_c)^r
+$$
+
+by Schatten Hölder, with the other power order treated by exchanging $r,b$. The joint Gibbs relative entropy splits exactly into the classical cold relative entropy and the weighted warm conditional relative entropies. Wu v1 Theorem 3.1 proves nonnegativity at the attaining boundary realization. Continuity covers zero occupation blocks. The original minimum therefore has the asserted sign. $\square$
+
+The occupation conditioning step itself permits distinct finite inverse temperatures by $\alpha\le A_p(\beta_j)$. Equality of temperatures was used in summing the two modes to the same spectral-row function.
+
+## 226. Sources and proof scope
+
+Wu retains authorship of the original problem and sharp one-mode input: Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), Theorem 3.1 and (3.54)–(3.55). Theory #463 provides the exact signed physical normalization; Theory #465 supplies the preceding temperature-sector results for its specified crossed family. The support, localization and no-vacuum deductions are `repo-derived`.
+
+Proof credit belongs to the supplied author of [the raising-leakage and co-escape proof](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/author/proof.txt) and [the finite-cap exponent-end proof](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/author/rank-two-exponent-ends.txt). The drafting Codex editor checked the Gram-minor identity, the two discarded-mass estimates, the actual-support rank-one distinction, the sharp rank-two sequence, the signed compression and the weighted error constants. The skill context is the pinned `theory-volume-template` and `codex-theory-ingest`; the editor prepared this append without repository mutation, ingestion, Lean or publication.
+
+The [finite replay](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/author/replay.py) checks the signed CAR, exterior minors, exact leakage saturation, sharp-sequence identities and physical invariant-plane energy/entropy decomposition. Its [output](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/author/replay-output.txt) records finite algebraic checks, which supplement the continuum proofs rather than certify all real parameters by sampling.
+
+The independent raising-leakage and no-vacuum reviews both returned `APPROVE` with carrier exit 0. The [raising-leakage review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/audit/review.txt) and its [replay](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/audit/replay.py) check the Gram minors, sharp sequence, signed energy and entropy split, and the weighted Gibbs bound. The [no-vacuum review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/vacuum-audit/audit.txt) and its [replay](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/vacuum-audit/replay.py) verify the spectral-row minimization and occupation conditioning for every rank in the stated space. The [no-vacuum author proof](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/author/equal-temperature-no-vacuum.txt) gives the attaining boundary construction.
+
+The proof targets are Lemma 221.1, Theorem 221.2, Theorems 222.1 and 223.1, Theorem 224.1, Corollary 224.2 and Theorem 225.1. The finite-cap sign covers arbitrary complex rank-at-most-two densities; the all-temperature sign is restricted to $\mathcal I$; the joint-escape assertion has exactly (224.4) and the original absolute coefficient. The sign at higher rank outside the equal-temperature no-vacuum subspace, uniform sign in the shrinking neighborhood, unbounded scaled-temperature separation, arbitrary-mode/all-sign (3.54), and Conjecture 3.14 are not proved here. Neither an endpoint exponent nor an infinite inverse temperature is included in the theorems. No Lean/kernel verification, frozen membership or official Wu acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

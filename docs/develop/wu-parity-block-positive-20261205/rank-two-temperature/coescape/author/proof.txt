@@ -1,0 +1,165 @@
+Raising support leakage in two CAR modes
+
+Use J_1=e⊗I and J_2=Z⊗e in the physical signed convention of
+Theory #463 §§203–205. Write C_j=J_j* for the creation operators,
+g=|11〉 for the joint occupied vector, f=|00〉 for the vacuum, and
+R for the one-particle projection. For a density ρ of rank at
+most two, let P_S be its support, Q=I−P_S, and set
+
+  L(ρ)=Σ_j Tr(ρ J_j Q J_j*)=Σ_i λ_i Σ_j ||Q C_j ψ_i||².
+
+The two claims are the sharp distance estimate and the weighted
+thermal bound established below. The exact coefficient and joint
+Gibbs entropy are those of Wu arXiv:2610.33686v1 (3.54)–(3.55).
+
+1. Sharp distance to the raising-invariant supports.
+
+Let 𝓘 be all densities supported on span{g,u} for some unit
+one-particle vector u. Then
+
+  inf_{σ∈𝓘} ||ρ−σ||₁ ≤ 2√2 L(ρ)^(1/4).
+
+The power 1/4 is optimal, including among actual rank-two
+densities. The rank-two states with L(ρ)=0 are exactly the
+rank-two states in 𝓘. Among rank-one states, L(ρ)=0 singles
+out the occupied projection |g〉〈g|.
+
+Proof. Put a=〈f,ρf〉, μ=λ_min(RρR|ran R), and
+q=||Qg||². We prove a²≤L and μ²≤L.
+
+Given unit ψ in P_S, use occupation coordinates ordered as
+(f,|10〉,|01〉,g), and write ψ=(s,u_1,u_2,z). The two columns
+C_1ψ and C_2ψ are (0,s,0,u_2) and (0,0,s,−u_1). The four
+three-row minors of [ψ,C_1ψ,C_2ψ], in lexicographic row
+order, are s³, −s²u_1, −s²u_2, and s²z. Their squared moduli
+sum to |s|⁴. Equivalently the determinant of the Gram matrix
+of the two creation columns after projecting off ψ is |s|⁴.
+The larger eigenvalue of this two-column Gram matrix is at
+most one, because a complex combination c_1 C_1+c_2 C_2
+has operator norm at most ||c||₂ by the CAR anticommutator.
+Its smaller eigenvalue is therefore at least |s|⁴, including
+the singular case. The support can contain at most one
+additional complex line orthogonal to ψ. The sum of the
+squared projected leakages is at least that smaller eigenvalue.
+Averaging in the eigenvectors of ρ and applying Jensen gives
+L≥Σ_i λ_i |〈f,ψ_i〉|⁴≥a².
+
+For q>0 put ξ=Qg/√q. This is a unit vector in Q and
+〈ξ,g〉=√q. For ψ as above the row of overlaps with ξ from
+the two creation columns equals
+
+  s (〈ξ,10〉,〈ξ,01〉)+√q (u_2,−u_1).
+
+Choose a unit direction of ℂ² orthogonal to the first fixed
+row vector. Taking the squared modulus of that component
+eliminates s. The contribution is q times the squared modulus
+of the projection of (u_1,u_2) on a fixed unit one-particle
+direction. The sum of projected creation leakages is at least
+that contribution. Averaging in ρ therefore gives L≥q μ.
+
+Also μ≤q. This is immediate for rank one or q=1. For rank
+two and q<1 let p_g=P_S g/||P_S g|| and choose unit χ in
+P_S orthogonal to p_g. Then χ⊥g. Choose unit u in the
+one-particle space perpendicular to Rχ. The Rayleigh quotient
+〈u,ρu〉 is at most ||P_S u||²=|〈p_g,u〉|²≤q, because the
+component of p_g orthogonal to g has norm √q. This includes
+q=0, where μ=0 directly. Thus μ²≤L.
+
+Let S project onto the span of g and a largest eigenvector of
+RρR. Its discarded mass is a+μ≤2√L. Normalizing SρS gives a
+density in 𝓘 at trace distance at most 2√(a+μ). For example,
+project a purification of ρ, normalize, then use its overlap
+√(1−a−μ) and contractivity under partial trace. If a+μ=1, any
+choice in 𝓘 gives distance at most 2. This proves the bound.
+The defining two-planes of 𝓘 are invariant under both creations,
+and a rank-two state in 𝓘 has one of these planes as its actual
+support. Conversely, the discarded-mass bound places every
+zero-leakage state in 𝓘. A zero-leakage rank-one range must be
+in the joint kernel of the two creations, since each creation
+is nilpotent and leaves the line invariant. The joint kernel is
+the occupied line.
+
+For sharpness, take 0<s<1, b_s=√(1−s²),
+ψ_s=s f+b_s|10〉, χ_s=s|01〉−b_sg, and
+ρ_s=(1−s⁴)|ψ_s〉〈ψ_s|+s⁴|χ_s〉〈χ_s|. These are orthonormal
+support vectors. The leak of ψ_s is exactly s⁴: C_2ψ_s=χ_s
+and projecting C_1ψ_s=s|10〉 off the support leaves squared
+norm s⁴. The leak of χ_s is also s⁴: C_2χ_s=0 and C_1χ_s=s g
+with ||Qg||²=s². Thus L(ρ_s)=s⁴. Every σ∈𝓘 has zero vacuum
+matrix row. Testing with |f〉〈10|+|10〉〈f| gives trace norm
+distance at least 2(1−s⁴)s b_s, proving the exponent is sharp.
+
+2. Original sign at zero raising leakage.
+
+Let ρ be supported on span{u,g}, where u=a_1|01〉+a_2|10〉
+is unit. Identify the two-dimensional density in this basis
+with a qubit τ, having empty occupation z=τ_00. Its entropy
+is S(ρ). The two compressed jumps are a_1-bar e and
+−a_2-bar e. The actual empty occupations are |a_1|² z and
+|a_2|² z. Both directed mixed traces therefore scale with the
+same respective factors |a_j|², since the powers of ρ are
+supported on this plane.
+
+Put α=A_p(max β_j). The exact physical two-mode deficit is
+
+  |a_1|²[δ_1(τ)+δ_2(P_1)] + |a_2|²[δ_1(P_1)+δ_2(τ)],
+
+where δ_j is the actual one-mode deficit at its own β_j and
+the common coefficient α, and P_1 is the occupied projection.
+Indeed each bracket has the same intrinsic entropy, and the
+Gibbs logarithmic expectation is affine in the specified
+occupations. The energy equality follows from the compressed
+jumps and the exact occupation terms. Since α≤A_p(β_j), Wu's
+Theorem 3.1 proves nonnegativity for every real p>1, each
+finite pair β_1,β_2≥0, and every τ including rank one.
+
+3. Uniform weighted thermal bound in the joint limit.
+
+Put r=min(1/p,1/p') and b=1−r. The original expression is
+invariant under exchanging p and p'. Write P=pp'=1/(rb),
+β_*=max β_j, s_j=e^(−β_j), A_j=e^(−rβ_j), B_j=e^(−bβ_j),
+and ℓ_j=Tr(ρ J_j Q J_j*). Then
+
+  Δ(ρ)/P ≥ (1/2)Σ_j [ A_j ℓ_j − 2r A_j − 3 B_j ].          (1)
+
+In particular, any negative-deficit rank-two example satisfies
+
+  L(ρ) ≤ Σ_j e^[r(β_*−β_j)] [2r+3e^(−(b−r)β_j)].           (2)
+
+For the proof let z_j be the actual empty occupation. From
+(3.55), for β_*>0,
+
+  αβ_j/P = (β_j/β_*) (1−e^(−rβ_*))(1−e^(−bβ_*))
+                             /[2(1−e^(−β_*))]
+           ≤ (1−e^(−rβ_j))/2 .
+
+The first inequality in this comparison uses that the second
+factor divided by 1−e^(−β_*) is at most one. Concavity of
+1−e^(−rx) gives the comparison at β_j. Both sides vanish
+at a zero exponent of the temperature term. By the exact
+physical energy formula,
+
+  2E_j/P=[z_j+s_j(1−z_j)−A_j T_j−B_j V_j]/(1+s_j),
+
+where T_j=Tr(ρ^b J_jρ^r J_j*) and V_j is the opposite power
+order. Since ρ^r≤P_S and ||ρ^b−ρ||₁≤2r as in the finite-cap
+proof, T_j≤Tr(ρ J_j P_S J_j*)+2r. Schatten Hölder and
+||J_j||≤1 give 0≤V_j≤1. Dropping a nonnegative occupation
+term and bounding the denominator errors yields
+
+  2E_j/P ≥ z_j−A_j Tr(ρ J_j P_S J_j*)−2r A_j−B_j−s_j .
+
+The relative entropy is exactly
+−S(ρ)+Σ_j [β_j z_j+log(1+s_j)]. Since S≥0,
+2α/P≤1/P≤r and log(1+s_j)≤s_j, subtract the entropy
+bound and use J_j J_j*=J_j(P_S+Q)J_j*. The remaining
+negative terms B_j+(1+r)s_j are at most 3B_j. This gives (1).
+Divide by the smallest A_j to obtain (2).
+
+Consequently in a joint limit r→0, min β_j→∞, and bounded
+r(max β_j−min β_j), every negative-deficit sequence approaches
+𝓘 in trace norm at the proved rate. In particular there is
+strict sign eventually on any fixed positive distance from
+𝓘 in this joint regime. The exact sign on 𝓘 is section 2.
+Uniform sign in the shrinking neighborhood and unbounded
+scaled temperature separation are separate remaining cases.

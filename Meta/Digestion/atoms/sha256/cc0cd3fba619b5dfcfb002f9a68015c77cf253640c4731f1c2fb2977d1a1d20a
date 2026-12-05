@@ -1,0 +1,30 @@
+**Corollary 224.2 (localization with explicit scaled-temperature hypotheses).** Let $p_k>1$ be real, let each $\beta_{j,k}\ge0$ be finite, and let each $\rho_k$ have rank at most two. Use the original coefficient $\alpha_k=A_{p_k}(\max_j\beta_{j,k})$, in particular the absolute bound $\alpha_k\le1/2$. Assume
+
+$$
+r_k=\min(1/p_k,1/p'_k)\longrightarrow0,\qquad
+\beta_{\min,k}=\min_j\beta_{j,k}\longrightarrow\infty,\qquad
+r_k(\max_j\beta_{j,k}-\min_j\beta_{j,k})\le C<\infty.
+\tag{224.4}
+$$
+
+For every $k$ with $\Delta(\rho_k)<0$,
+
+$$
+d_1(\rho_k,\mathcal I)\le
+2\sqrt2\left\{2e^C\left[2r_k+3e^{-(1-2r_k)\beta_{\min,k}}\right]\right\}^{1/4}\longrightarrow0.
+\tag{224.5}
+$$
+
+For each fixed $\varepsilon>0$, sufficiently late parameters in (224.4) give strict $\Delta>0$ for every rank-at-most-two density with $d_1(\rho,\mathcal I)\ge\varepsilon$. There is no required bound on $r_k\beta_{\min,k}$ or $r_k\beta_{*,k}$ separately.
+
+Proof. In (224.2) each exponential prefactor is at most $e^C$ and $b-r=1-2r$. Sum the two modes and apply (222.1), giving (224.5). Eventually $r_k\le1/4$, so the error tends to zero. More directly, if $d_1\ge\varepsilon$, then $L\ge\varepsilon^4/64$. Inequality (224.1) gives
+
+$$
+\frac{2\Delta}P\ge e^{-r\beta_*}
+\left\{L-2e^C[2r+3e^{-(1-2r)\beta_{\min}}]\right\}>0
+$$
+
+once the error is smaller than $\varepsilon^4/64$. This proves the strict statement even though its positive prefactor may tend to zero. $\square$
+
+Theorem 223.1 supplies the exact sign on $\mathcal I$. Convergence to this nonnegative family does not establish nonnegativity in the shrinking neighborhood (224.5): the deficit and its parameters vary together, and continuity supplies no uniform error comparison there. Sign inside that neighborhood, and joint escape with unbounded scaled-temperature separation, remain outstanding.
+
