@@ -1,0 +1,67 @@
+**命题 94.1 (Primitive physical product, boundary conditions and both spectral coefficients).** Fix any compact interval $B\subset\mathbb R$ of finite temperatures with nonempty interior. Alice's original single vertex has the $2d+1$ distinct moves and probes of §89. Add an auxiliary vertex $i\in\{0,1\}$, with $M$ distinct zero-cost loops at $0$, $M+1$ distinct zero-cost loops at $1$, and one edge of cost $-1$ in each direction between them. An actual Alice edge is a pair of an original move or probe and an auxiliary edge, and its payoff against every original Bob edge is the sum of their two payoffs. Alice starts at the product vertex with auxiliary coordinate $0$ and has free terminal auxiliary vertex. Bob is still the complete directed graph on $\{0,1\}$, including both loops, with both initial and terminal Bob vertices free as in §89. Every legal Alice path is counted once, including the distinct auxiliary loop choices.
+
+For every positive integer $M$ both physical graphs are primitive and all payoffs are finite elements of $K$. If $j(a)$ is the number of auxiliary transitions in a length-$n$ auxiliary path $a$, the actual offline minimum and its unique coefficient vector are
+
+$$
+ \widetilde W(w,a)=W(w)-j(a),\qquad
+ \widetilde X(w,a)=X(w)-j(a)e_1\in\mathbb Z^d,
+ \qquad |\widetilde X(w,a)|\le Cn.
+\tag{94.1}
+$$
+
+Put $t_\beta=e^{-\beta}$, $s_\beta=\sqrt{1/4+t_\beta^2}$ and
+
+$$
+ \begin{aligned}
+ A_\beta&=\begin{pmatrix}M&t_\beta\\t_\beta&M+1\end{pmatrix},\qquad
+ \lambda_\pm(\beta)=M+\tfrac12\pm s_\beta,\\
+ a_+(\beta)&=v_0(v_0+v_1)=\frac{s_\beta-1/2+t_\beta}{2s_\beta}>0,\\
+ a_-(\beta)&=v_1(v_1-v_0)=\frac{s_\beta+1/2-t_\beta}{2s_\beta}>0,
+ \end{aligned}
+\tag{94.2}
+$$
+
+where $(v_0,v_1)$ is the positive unit Perron eigenvector. With the specified initial vertex and free terminal vertex, the exact auxiliary and product partitions are
+
+$$
+ \begin{aligned}
+ U_n(\beta)&=e_0^{\mathsf T}A_\beta^n\mathbf1
+       =a_+(\beta)\lambda_+(\beta)^n+a_-(\beta)\lambda_-(\beta)^n,\\
+ \widetilde Z_n(\beta)&=Z_n(\beta)U_n(\beta),\\
+ \widetilde P(\beta)&=P(\beta)+\log\lambda_+(\beta),\qquad
+ \widetilde c(\beta)=c(\beta)a_+(\beta).
+ \end{aligned}
+\tag{94.3}
+$$
+
+There are $\sigma<1$ and an integer $M_0$ such that, for every fixed integer $M\ge M_0$, uniformly for $\beta\in B$,
+
+$$
+ 0<\sigma<r_\beta:=\frac{\lambda_-(\beta)}{\lambda_+(\beta)}<1,
+ \qquad d_\beta:=\frac{a_-(\beta)}{a_+(\beta)}>0,
+\tag{94.4}
+$$
+
+$r_\beta$ is strictly increasing in $\beta$, and
+
+$$
+ \widetilde Z_n(\beta)
+ =\widetilde c(\beta)e^{n\widetilde P(\beta)}
+     \bigl[1+d_\beta r_\beta^n+O(\sigma^n)\bigr].
+\tag{94.5}
+$$
+
+*Proof.* Pairing an arbitrary original word with a legal auxiliary path from $0$ is a bijection onto legal product Alice paths. Its auxiliary cost is independent of the Bob walk, so it can be taken outside the literal minimum over the original free-endpoint Bob paths. This proves (94.1), including ties. The coefficient bound follows from $|X(w)|\le C_0n$ and $0\le j(a)\le n$. The Alice adjacency is $(2d+1)\left(\begin{smallmatrix}M&1\\1&M+1\end{smallmatrix}\right)$, whose entries are positive; Bob's adjacency is unchanged and positive. Thus both graphs are primitive. This is an actual finite physical graph product, with the minimum performed before introducing any Gibbs parameter.
+
+The symmetric matrix $A_\beta$ has eigenvalues (94.2). Its positive Perron vector satisfies $v_1/v_0=(s_\beta+1/2)/t_\beta>1$, and the other unit eigenvector is $(v_1,-v_0)$. Taking their two spectral projections between $e_0$ and $\mathbf1$ gives exactly the two positive coefficients in (94.2), hence (94.3). In particular the secondary coefficient is present with these boundary conditions.
+
+Theorem 89.1 supplies, on a complex neighborhood of every finite real $\beta$, the original partition with exponentially small relative error. A finite cover of $B$ gives a common $0<\sigma<1$ and the exact real remainders
+
+$$
+ \eta_n(\beta):=\frac{Z_n(\beta)}{c(\beta)e^{nP(\beta)}}-1,
+ \qquad \sup_{\beta\in B}|\eta_n(\beta)|=O(\sigma^n).
+\tag{94.6}
+$$
+
+Taking $M$ large makes $\lambda_->0$ and $r_\beta\to1$ uniformly on $B$, so (94.4) follows. For $A=M+1/2$ one has $s_\beta'=-t_\beta^2/s_\beta<0$ and $r_\beta'=-2A s_\beta'/(A+s_\beta)^2>0$. Finally the exact normalized product partition is $(1+\eta_n(\beta))(1+d_\beta r_\beta^n)$. Its extra term $\eta_n(\beta)(1+d_\beta r_\beta^n)$ is $O(\sigma^n)$ uniformly on $B$, proving (94.5). $\square$
+

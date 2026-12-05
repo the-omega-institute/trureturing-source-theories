@@ -1,0 +1,143 @@
+**定理 94.4 (Fixed rational slope, actual finite-gap bins and full fixed-prior loss prefactor).** For every fixed field witness above and every $B$ as in 94.1, choose an integer $M\ge M_0$ once. There exist two fixed finite temperatures $\beta_0<b_*<\beta_1$ in $B$, a fixed rational coefficient slope $x_0\in\mathbb Q^d$, and the single fixed prior (94.7) such that
+
+$$
+ \widetilde P'(b_*)=a_* =\ell\cdot x_0
+   =\frac{\widetilde P(\beta_1)-\widetilde P(\beta_0)}D.
+\tag{94.16}
+$$
+
+Let $q$ clear all coordinates of $x_0$, put $\mathbf b=b_*\ell$, $I_0=I_{\mathbf b}(x_0)$, $u=b_*-\beta_0>0$, $v=\beta_1-b_*>0$, and $\tau=-\log r_{\beta_1}>0$. All sufficiently large multiples of $q$ physically attain $k_n^0=nx_0$ and its exact score $na_*$. There is $\Gamma<\infty$ such that for every fixed finite $\gamma>\Gamma$ there are an infinite subsequence of these multiples and one fixed $l\in(0,1)$ for which the following holds. Set
+
+$$
+ w_n=\gamma n^{-(d-1)},\qquad Q_n=w_n^{-1/(d-1)},\qquad
+ \rho=Q_n/n=\gamma^{-1/(d-1)}>0.
+\tag{94.17}
+$$
+
+Use the actual uniform half-open partition of the score line into bins
+
+$$
+ [\,T_n-lw_n+j(l+3)w_n,\ T_n-lw_n+(j+1)(l+3)w_n\,),
+ \qquad j\in\mathbb Z.
+\tag{94.18}
+$$
+
+Its crossing bin is $[T_n-lw_n,T_n+3w_n)$; all graph parameters, temperatures, prior, $\gamma,l$ and right margin $3$ are fixed along the subsequence. Only its offset follows the exact threshold. Write $\mathcal E_n=R_{\rm bin}-R_{\rm full}$ for this physical product experiment and define the exact normalization
+
+$$
+ K_n=p\frac{\widetilde Z_n(b_*)}{\widetilde Z_n(\beta_0)}e^{-uT_n}
+ =(1-p)\frac{\widetilde Z_n(b_*)}{\widetilde Z_n(\beta_1)}e^{vT_n}.
+\tag{94.19}
+$$
+
+Then $\mathcal E_n>0$ eventually and, along the subsequence,
+
+$$
+ \mathcal E_n\sim K_n C_{x_0}d_{\beta_1}\,n^{-d/2}
+                    e^{-n(I_0+\tau)}.
+\tag{94.20}
+$$
+
+Equivalently the full exponential normalization and prefactor are
+
+$$
+ \begin{aligned}
+ \mathcal E_n&\sim\mathcal A\,n^{-d/2}
+                         e^{-n(\mathcal C+I_0+\tau)},\\
+ \mathcal C&=\widetilde P(\beta_0)+u a_*-\widetilde P(b_*)
+            =\widetilde P(\beta_1)-v a_*-\widetilde P(b_*)>0,\\
+ \mathcal A&=\frac{d_{\beta_1}\widetilde c(\mathbf b(x_0))}
+                  {\widetilde c(\beta_0)+\widetilde c(\beta_1)}
+           \frac1{(2\pi)^{d/2}\sqrt{\det H(\mathbf b(x_0))}}>0.
+ \end{aligned}
+\tag{94.21}
+$$
+
+*Proof.* The order of the choices controls both the threshold tail and the covering candidate. First fix $B,M$ and hence
+
+$$
+ \tau_{\min}:=\min_{\beta\in B}(-\log r_\beta)>0.
+\tag{94.22}
+$$
+
+This lower bound is independent of the endpoint pair to be chosen. Select any $\beta\in\operatorname{int}B$. Positive definiteness in 94.3 gives $\widetilde P''(\beta)>0$ and the local uniform saddle estimates near $\beta\ell$. Choose $x_0\in\mathbb Q^d$ as close to $\nabla G(\beta\ell)$ as needed. The inverse function theorem for the strictly increasing scalar derivative gives a nearby $b_*$ with $\widetilde P'(b_*)=\ell\cdot x_0$. Both $b_*$ and $\nabla G(b_*\ell)$ tend to their values at $\beta$ as this approximation is tightened. Thus $x_0$ can be chosen so that a fixed closed neighborhood $V_0$ of $x_0$ lies in the saddle neighborhood of 94.3 at $\mathbf b=b_*\ell$ and
+
+$$
+ \sup_{x\in V_0}I_{\mathbf b}(x)<\tfrac12\tau_{\min}.
+\tag{94.23}
+$$
+
+Now $\widetilde P(t)-a_*t$ has a strict local minimum at $b_*$. Take a common level just above this minimum, within $\operatorname{int}B$, to obtain $\beta_0<b_*<\beta_1$ with equal values. This proves the secant identity (94.16). Fix this pair and then fix precisely the prior (94.7). Theorem 94.2 gives $T_n=na_*+e_n$, with $e_n\sim(d_{\beta_1}/D)e^{-n\tau}>0$ and $\tau\ge\tau_{\min}$. By 94.3, every sufficiently large multiple of $q$ physically attains $nx_0$. This fixes the slope, both temperatures and the one prior before any subsequence or binning choices.
+
+For such multiples introduce the ambient coordinates
+
+$$
+ (s_n,y_n)=\left(\frac{\ell\cdot k-T_n}{w_n},
+                   \frac{k_\perp-nx_{0,\perp}}{Q_n}\right),
+ \qquad k\in\mathbb Z^d.
+\tag{94.24}
+$$
+
+Since $nx_0$ is integral, this is exactly the full linear field lattice $\mathcal L_{Q_n}$ of 89.2 translated by $(-e_n/w_n,0)$, rather than a restricted physical subset. The translation tends to zero. Lemma 91.3, with the fixed interval $(1,2)$, gives $R_{12}<\infty$, independent of $\gamma$ and of the affine phase, and for every sufficiently large such $n$ an ambient integer candidate with
+
+$$
+ 1<s_n<2,\quad |y_n|<R_{12},\qquad
+ \frac{k}{n}=x_0+\rho(-\theta\cdot y_n,y_n)
+                    +\frac{e_n+w_ns_n}{n}e_1.
+\tag{94.25}
+$$
+
+Choose $\Gamma$ large enough that for every fixed $\gamma>\Gamma$ these displacements lie in $V_0$ for all sufficiently large $n$. This is possible because $\rho=\gamma^{-1/(d-1)}$, the vertical bound is fixed, and the last term tends to zero. The moving-center lower bound (94.12), applied to this very integer candidate, proves that it is physically attained and has
+
+$$
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+    \ge c n^{-d/2}e^{-n\tau/2}.
+\tag{94.26}
+$$
+
+Indeed (94.23) bounds its actual rate by $\tau_{\min}/2\le\tau/2$. The covering theorem alone supplied an ambient label; (94.12) is what supplies a positive number of actual product paths at that label.
+
+Fix any such finite $\gamma$. By 89.2 pass to an infinite subsequence of the allowed multiples with converging bases for $\mathcal L_{Q_n}$. Its limiting lattice $\mathcal L$ is linear and has no nonzero vertical vector, so its origin is its only point with first coordinate zero. The physical bound $|\widetilde X|\le Cn$ from (94.1) confines every reachable candidate with $s_n\in[-1,3]$ to a fixed vertical cutoff, since $Q_n=\rho n$ and $x_0$ is fixed. Choose a larger strict cutoff. Converging invertible bases make the integer labels in this bounded rectangle a single finite set; every candidate that can enter the physical bin is included. Enlarge the rectangle slightly if needed when taking limits. There are only finitely many nonzero limiting labels in it, and none has first coordinate zero. Choose $0<l<1$ smaller than the distance from zero of every negative first coordinate in that finite set. Thus no nonzero limiting label in the cutoff has first coordinate in $[-l,0]$. Along the subsequence, the sole physically attained score strictly below $T_n$ in the bin (94.18) is consequently the nominal coefficient vector $k_n^0=nx_0$, at
+
+$$
+ (s_n,y_n)=(-e_n/w_n,0),\qquad \widetilde W=na_*<T_n.
+\tag{94.27}
+$$
+
+It lies strictly inside the bin for all large $n$. The candidates (94.25) remain strictly in its positive side. No condition on a limiting positive label at the endpoint $3$ is needed, since these candidates stay in $(1,2)$.
+
+The exact sign-min identity is valid for the product because its two prior-weighted likelihoods relative to $\widetilde\mu_{n,\mathbf b}$ are $K_ne^{-u(W-T_n)}$ and $K_ne^{v(W-T_n)}$. Put $f_n(W)=e^{-u(W-T_n)}-e^{v(W-T_n)}$ and
+
+$$
+ S_- =\sum_{\substack{W\text{ in the crossing bin}\\W<T_n}}
+                 \widetilde\mu_{n,\mathbf b}\{\widetilde W=W\}f_n(W),\qquad
+ S_+ =\sum_{\substack{W\text{ in the crossing bin}\\W>T_n}}
+                 \widetilde\mu_{n,\mathbf b}\{\widetilde W=W\}(-f_n(W)).
+\tag{94.28}
+$$
+
+Then $\mathcal E_n/K_n=\min(S_-,S_+)$, exactly as in (91.2); all other bins have constant likelihood sign. At the sole negative score, (94.8), (94.12) and the relative mean value estimate give
+
+$$
+ \begin{aligned}
+ f_n(na_*)&=e^{ue_n}-e^{-ve_n}=De_n(1+o(1)),\\
+ S_-&\sim C_{x_0}d_{\beta_1}\,n^{-d/2}e^{-n(I_0+\tau)}.
+ \end{aligned}
+\tag{94.29}
+$$
+
+This estimate remains relative at the exponentially small distance $e_n$. At the attained positive candidate in (94.25), $W-T_n\in(w_n,2w_n)$, so $-f_n(W)\ge c w_n$. By (94.26),
+
+$$
+ S_+\ge c w_n n^{-d/2}e^{-n\tau/2},\qquad
+ \frac{S_-}{S_+}\le Cw_n^{-1}e^{-n(I_0+\tau/2)}(1+o(1))\longrightarrow0.
+\tag{94.30}
+$$
+
+Here $I_0\ge0$ and $w_n$ is polynomial. Thus both sides are positive and the minimum is eventually $S_-$, proving (94.20) with no $D$ factor left over: the $D$ in the likelihood cancels the $1/D$ in the explicit threshold remainder.
+
+Finally (94.5), $e_n\to0$, and (94.19) give
+$K_n\sim[\widetilde c(b_*)/(\widetilde c(\beta_0)+\widetilde c(\beta_1))]e^{-n\mathcal C}$. Strict scalar convexity makes the chord excess $\mathcal C$ in (94.21) positive. Substitution of $C_{x_0}$ from (94.12) cancels $\widetilde c(b_*)$ and yields exactly $\mathcal A$. All choices precede the horizon subsequence, except for the subsequence-dependent but then fixed left margin. This proves an actual fixed-prior finite-separation experiment with an explicit nonzero secondary-mode threshold penalty and its full prefactor. $\square$
+
+This repo-derived append expands the three parts of the exact proof input cited above: part 1 gives 94.1–94.2, part 2 gives the ambient lattice and direct torus/saddle argument in 94.3, and part 3 gives the fixed choices, physically attained covering candidate, bin construction and prefactor in 94.4. It uses only the stated physical renewal and field-lattice results already in this volume. The local Theory writing and intake skills were followed directly, without surrounding research, other agents, oracle calls or Lean. Existing manuscript bytes, atom bytes and identities, source metadata, authorship, licenses and all old context versions are preserved. These new formalizable claims remain outstanding; this append records no frozen coverage or formal verification and asserts no universal Q6.1 or Q6.2 conclusion.
+

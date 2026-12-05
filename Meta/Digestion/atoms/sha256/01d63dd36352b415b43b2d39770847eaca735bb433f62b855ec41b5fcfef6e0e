@@ -1,0 +1,85 @@
+**定理 94.3 (Full ambient coefficient lattice and direct product torus LLT).** For every $n\ge2$, differences of actual length-$n$ product coefficient vectors generate $\mathbb Z^d$. Consequently inversion uses the full torus $\mathbb R^d/(2\pi\mathbb Z^d)$ with lattice covolume one. At a vector parameter $\mathbf b$ near any scalar point $\beta\ell$, $\beta\in B$, the product vector pressure and leading coefficient are
+
+$$
+ G(\mathbf b)=\mathcal P(\mathbf b)+\log\lambda_+(b_1),\qquad
+ \widetilde c(\mathbf b)=c(\mathbf b)a_+(b_1),\qquad
+ \widetilde Z_n(\mathbf b)=Z_n(\mathbf b)e_0^{\mathsf T}A_{b_1}^n\mathbf1.
+\tag{94.9}
+$$
+
+Here $\widetilde c(\beta\ell)=\widetilde c(\beta)$, $G(\beta\ell)=\widetilde P(\beta)$, and $b_1=\beta$ on that scalar line. On a sufficiently small closed real ball $U$ about the scalar point, $G,\widetilde c$ are analytic, $\widetilde c>0$, and $H(\mathbf b')=\nabla^2G(\mathbf b')>0$. Uniformly for $\mathbf b'\in U$, with $m(\mathbf b')=\nabla G(\mathbf b')$ and the product tilted physical law $\widetilde\mu_{n,\mathbf b'}$,
+
+$$
+ \sup_{\mathbf b'\in U}\sup_{k\in\mathbb Z^d}
+ \left|n^{d/2}\widetilde\mu_{n,\mathbf b'}\{\widetilde X=k\}
+ -g_{H(\mathbf b')}\left(\frac{k-nm(\mathbf b')}{\sqrt n}\right)\right|
+ \longrightarrow0,
+ \qquad g_H(z)=\frac{e^{-z^{\mathsf T}H^{-1}z/2}}{(2\pi)^{d/2}\sqrt{\det H}}.
+\tag{94.10}
+$$
+
+Fix $\mathbf b$ in the interior of a suitably smaller such ball and put $m=\nabla G(\mathbf b)$. For every $x$ in a sufficiently small closed neighborhood $V$ of $m$, let $\mathbf b(x)$ be the unique nearby solution of $\nabla G(\mathbf b(x))=x$, and define
+
+$$
+ I_{\mathbf b}(x)=G(\mathbf b)-G(\mathbf b(x))
+                         +(\mathbf b(x)-\mathbf b)\cdot x,
+ \qquad 0\le I_{\mathbf b}(x)\le C|x-m|^2.
+\tag{94.11}
+$$
+
+Uniformly for every ambient integer vector $k$ with $k/n\in V$,
+
+$$
+ \begin{aligned}
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ &=C_{k/n}\,n^{-d/2}e^{-nI_{\mathbf b}(k/n)}(1+o(1)),\\
+ C_x&=\frac{\widetilde c(\mathbf b(x))}{\widetilde c(\mathbf b)}
+                      g_{H(\mathbf b(x))}(0)>0,\\
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ &\ge c\,n^{-d/2}e^{-nI_{\mathbf b}(k/n)}
+ \quad\hbox{for all sufficiently large }n.
+ \end{aligned}
+\tag{94.12}
+$$
+
+In particular every such integer vector is physically attained. For every fixed rational $x\in V$, the first line holds at $k=nx$ along all sufficiently large $n$ for which $nx\in\mathbb Z^d$, with the full constant $C_x$.
+
+*Proof.* Fix one auxiliary zero-cost loop at vertex $0$ and use its all-loop path for every compared word. The original length-two probe-ended blocks idle $p_1$, $M_j^+p_1$, $M_j^-p_1$ have coefficient vectors $-32e_1$, $-32e_1+e_j$, $-33e_1+e_j$. Append the same $n-2$ probes to each. The exact reset additivity (89.4) preserves their differences $e_j,-e_1+e_j$, which generate $\mathbb Z^d$. These are legal product paths from the required auxiliary start. This proves the ambient-lattice assertion at every $n\ge2$, without assuming attainability of any additional integer vector.
+
+Equation (94.1) factors the vector partition exactly as in (94.9). The two auxiliary eigenvalues are distinct and analytic on a sufficiently small complex neighborhood of each real parameter; the real dominant coefficient is positive, and the other eigenvalue has strictly smaller modulus there after shrinking. Multiplying the two local analytic partition expansions gives
+$\widetilde Z_n(\mathbf b')=\widetilde c(\mathbf b')e^{nG(\mathbf b')}(1+O(\zeta^n))$ uniformly on a complex neighborhood, for some $\zeta<1$. The function $\log\lambda_+(b_1)$ is convex on the real line: it is the limit of the convex functions $n^{-1}\log U_n(b_1)$. Its full vector Hessian is therefore positive semidefinite. The original Hessian is positive definite on a small real ball by 89.1, hence so is $H$; shrinking to $U$ makes its eigenvalues uniformly bounded away from zero.
+
+For completeness the coefficient local limit follows directly from torus inversion. The normalized characteristic function is the product of the original coefficient characteristic function and $U_n(b_1'+it_1)/U_n(b_1')$. The latter has modulus at most one, since its real path weights are positive. Thus the original uniform exponential Fourier decay from 89.1 persists everywhere outside a fixed neighborhood of zero on the full coefficient torus. Near zero the analytic product expansion gives the centered characteristic function
+
+$$
+ \widetilde\varphi_{n,\mathbf b'}(t)
+ =\frac{\widetilde c(\mathbf b'+it)}{\widetilde c(\mathbf b')}
+   e^{n[G(\mathbf b'+it)-G(\mathbf b')-it\cdot m(\mathbf b')]}
+       +O(\zeta_0^n),\qquad
+ |\widetilde\varphi_{n,\mathbf b'}(t)|\le Ce^{-cn|t|^2}+C\zeta_0^n
+\tag{94.13}
+$$
+
+uniformly on $U$, with $\zeta_0<1$. Taylor expansion has uniformly bounded cubic remainder and quadratic part $-t^{\mathsf T}H(\mathbf b')t/2$. Extend $\widetilde\varphi_{n,\mathbf b'}(z/\sqrt n)$ by zero from the rescaled torus. On bounded $z$-sets it converges uniformly in $\mathbf b'$ to $e^{-z^{\mathsf T}H(\mathbf b')z/2}$. The Gaussian bound controls the remaining near-zero tail; the integrated near-zero error and outside-neighborhood contribution are $O(n^{d/2}\zeta_i^n)$. Splitting the integral into a bounded set, its Gaussian tail and these exponential errors proves uniform $L^1$ convergence. In
+
+$$
+ \widetilde\mu_{n,\mathbf b'}\{\widetilde X=k\}
+  =(2\pi)^{-d}\int_{[-\pi,\pi]^d}
+       e^{-it\cdot(k-nm(\mathbf b'))}\widetilde\varphi_{n,\mathbf b'}(t)\,dt,
+\tag{94.14}
+$$
+
+the remaining phase has modulus one. Rescaling proves (94.10), including the exact-center constant $g_{H(\mathbf b')}(0)$ whenever $k=nm(\mathbf b')$ is integral. No proper sublattice, multiplicity or additional covolume factor enters this inversion.
+
+The inverse function theorem produces $\mathbf b(x)$ with $|\mathbf b(x)-\mathbf b|\le C|x-m|$. Positive definiteness and Taylor's theorem give (94.11): its expression is the convexity remainder of $G$ at $\mathbf b(x)$ evaluated at $\mathbf b$. For every integer $k$ with $k/n=x\in V$, apply the uniform exact-center consequence of (94.10) at $\mathbf b(x)$ and tilt back by the exact identity
+
+$$
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ =\frac{\widetilde Z_n(\mathbf b(x))}{\widetilde Z_n(\mathbf b)}
+      e^{-(\mathbf b(x)-\mathbf b)\cdot k}
+        \widetilde\mu_{n,\mathbf b(x)}\{\widetilde X=k\}.
+\tag{94.15}
+$$
+
+The analytic partition ratio supplies the residue ratio in $C_x$ and the exponent $-nI_{\mathbf b}(x)$. On the closed neighborhood $V$, all Gaussian constants and residues are uniformly positive, so the additive exact-center error becomes a uniform relative error and proves (94.12). Its strictly positive lower bound proves actual physical attainability, also for moving integer centers. $\square$
+

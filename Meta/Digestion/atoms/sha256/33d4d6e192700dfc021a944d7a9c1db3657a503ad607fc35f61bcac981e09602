@@ -1,0 +1,29 @@
+**定理 94.2 (One fixed prior and the exact secondary threshold remainder).** Fix $B,M$ as in 94.1 and any two fixed temperatures $\beta_0<\beta_1$ in $B$. Write $D=\beta_1-\beta_0$ and set, once and for all,
+
+$$
+ \frac p{1-p}=\frac{\widetilde c(\beta_0)}{\widetilde c(\beta_1)},
+ \qquad p=\frac{\widetilde c(\beta_0)}
+                  {\widetilde c(\beta_0)+\widetilde c(\beta_1)}\in(0,1),
+ \qquad
+ a_* =\frac{\widetilde P(\beta_1)-\widetilde P(\beta_0)}D.
+\tag{94.7}
+$$
+
+For this prior on $\beta_0$, the exact likelihood threshold is $T_n=na_*+e_n$, where, writing $r_i=r_{\beta_i}$ and $d_i=d_{\beta_i}$,
+
+$$
+ \begin{aligned}
+ e_n={1\over D}\bigl[&\log(1+d_1r_1^n)-\log(1+d_0r_0^n)\\
+                    &+\log(1+\eta_n(\beta_1))-\log(1+\eta_n(\beta_0))\bigr],\\
+ e_n&=\frac{d_1}{D}r_1^n
+        +O\bigl(r_1^{2n}+r_0^n+\sigma^n\bigr)
+      \sim\frac{d_1}{D}r_1^n>0.
+ \end{aligned}
+\tag{94.8}
+$$
+
+In particular $\tau=-\log r_1>0$ is the exact exponential threshold-distance rate; the temperatures, graph and prior in this statement are independent of $n$.
+
+*Proof.* Insert the exact product factorization following (94.6) into
+$DT_n=\log\widetilde Z_n(\beta_1)-\log\widetilde Z_n(\beta_0)+\log(p/(1-p))$. The leading coefficients cancel by (94.7), giving the exact first line of (94.8); all logarithms have positive real arguments. Expanding each logarithm gives the displayed error for this fixed pair, with constants allowed to depend on $D$. Strict monotonicity gives $0<\sigma<r_0<r_1<1$. Thus $r_0^n$, $\sigma^n$ and the log-square term $r_1^{2n}$ are all $o(r_1^n)$. The positive coefficient $d_1/D$ proves eventual strict positivity, not merely an unspecified exponentially small bound. $\square$
+
