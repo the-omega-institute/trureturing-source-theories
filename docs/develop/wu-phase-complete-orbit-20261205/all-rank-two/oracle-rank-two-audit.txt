@@ -1,0 +1,161 @@
+Scoped Pro audit excerpt, 5 December 2026.
+
+The complete local stream also reviews a separately reserved higher-rank
+thin-tail proposal. This publication retains the introduction and sections
+1-5 verbatim, followed by the final mathematical conclusion. Sections 6
+and the intervening checklist are omitted from this scoped excerpt. The
+complete raw stream, terminal stop and [DONE] are hashed in audit-receipt.json.
+The CAR conjugation objection below is resolved by amendments.txt and replay.py.
+
+Independent audit: rank-two result at odds  $(2,16)$ Verdict: the central all-complex rank-two argument is mathematically sound, conditional on the stated inherited Wu occupation and six-cost results. The physical CAR transition inequality is valid for arbitrary complex vectors, including singular and degenerate cases. The variable-ratio degree certificate has the correct orientation, and its slack calculations are consistent.There is, however, an important correction: one displayed intermediate expansion in the CAR proof is false as written. The subsequent three-square identity is independently valid and is sufficient to establish the required inequality, so this error does not destroy the main argument.I distinguish below between:the exact rank-two theorem;exhaustion of all rank-two spectra;the additional rank-three/four thin-tail result.The last is a separate extension and should not be conflated with an unrestricted higher-rank theorem.1. The physical CAR inequality is validWith warm-first ordering  $00,01,10,11$ , the two jumps act as
+$$J_w(a,b,c,d)=(c,d,0,0),$$
+
+$$J_c(a,b,c,d)=(b,0,-d,0).$$
+For arbitrary complex vectors  $u=(a,b,c,d)$  and  $v=(x,y,z,t)$ , the four amplitudes are indeed
+$$\begin{aligned}
+&\bar a z+\bar b t,\\
+&\bar x c+\bar y d,\\
+&\bar a y-\bar c t,\\
+&\bar x b-\bar z d.
+\end{aligned}$$
+The signs in the last two expressions are important.A correction to the expansionThe claimed intermediate expansion using
+$$L=bz-cy$$
+is not correct.For example, take
+$$u=(0,0,1,i),\qquad v=(1,i,0,0).$$
+The four squared amplitudes sum to  $4$ , whereas the displayed expression  $AD_0+B_0C+2\operatorname{Re}(\bar a\bar tL-\bar d x\bar L)$  gives  $0$ .This is a genuine algebraic error.Fortunately, the subsequent three-square identity is correct:
+$$\begin{aligned}
+\|u\|^2\|v\|^2-S
+={}&|at-dx-bz+cy|^2\\
+&+|\bar a x+\bar d t|^2\\
+&+|\bar b y+\bar c z|^2.
+\end{aligned}$$
+Direct expansion verifies this identity, including all complex conjugations. It also works when either vector has zero components.Consequently,
+$$\boxed{
+|\langle u,J_wv\rangle|^2+
+|\langle v,J_wu\rangle|^2+
+|\langle u,J_cv\rangle|^2+
+|\langle v,J_cu\rangle|^2
+\leq \|u\|^2\|v\|^2.
+}$$
+In particular, (L1) holds for all complex unit vectors, without requiring orthogonality.Assessment: the physical CAR supplier survives. The erroneous intermediate expansion must be corrected or removed; the three-square identity is an adequate replacement.2. Rank-two physical compression and cold energyWrite the supported eigenvalues as
+$$\lambda_1=\frac{r^3}{T},\qquad
+\lambda_2=\frac1T,\qquad T=r^3+1.$$
+For the full orthonormal eigenframe, the warm CAR relation gives
+$$\sum_j(W_{ij}+W_{ji})=1.$$
+This is the correct directed transition identity. It is important not to interchange  $W_{12}$  and  $W_{21}$ : the physical minimizing product has  $W_{21}=1$ , because  $e$  maps the warm excited vector to the warm empty vector.The cold compression is also correctly oriented:
+$$C_{ij}=\langle\psi_i,J_c\psi_j\rangle.$$
+Applying (L1) to the two supported eigenvectors yields
+$$|C_{12}|^2+|C_{21}|^2
+\leq 1-W_{12}-W_{21}.$$
+For the diagonal contributions, let  $q_i$  be the cold-empty occupation of supported eigenvector  $i$ . Then
+$$|C_{ii}|^2\leq q_i(1-q_i),
+\qquad
+q=\frac{r^3q_1+q_2}{T}.$$
+Weighted Jensen gives
+$$\frac{r^3q_1(1-q_1)+q_2(1-q_2)}{T}
+\leq q(1-q).$$
+The two off-diagonal coefficients are
+$$256r^2+16r,\qquad 256r+16r^2.$$
+The first is the larger for  $r\geq1$ . Thus the cold energy estimate (2) has the correct coefficient and sign:
+$$E_c\geq
+\gamma\left[
+1+3823q+272q^2
+-\frac{(256r^2+16r)(1-S)}{T}
+\right].$$
+In particular, the estimate does not replace the signed cold jump by an unsigned or warm-independent jump. This is essential to the validity of the argument.3. Variable-ratio degree certificateI independently checked the main slack calculations.Set
+$$v=\frac{19}{20},\qquad
+a_f=\frac{765}{364},
+\qquad
+D_c=4\gamma(256r^2+16r).$$
+On  $7/4\leq r\leq7/3$ ,
+$$k(1,r)\leq\frac{13}{27},
+\qquad
+D_c\leq\frac{12880}{4097}.$$
+Therefore
+$$\mu_1=vk(1,r)-a_f+D_c<\frac74.$$
+The diagonal slacks are
+$$s_{11}=(3v-a_f)r^3-2\mu_1,$$
+
+$$s_{22}=3v-a_f.$$
+Both are strictly positive. Indeed,
+$$3v-a_f>\frac7{10},
+\qquad r^3>5.$$
+The important cross slack is
+$$s_{12}
+=(r-1)\left[
+v(7r^2+5r+7)-a_f(r^2+r+1)
+\right].$$
+Its positivity follows from  $5v>a_f$ .The remaining high-to-null and null-to-high slacks are respectively
+$$(8v-a_f)r^3-\mu_1,\quad
+8v-a_f,\quad
+vr^3-\mu_1,\quad v,$$
+and are strictly positive.The only zero high-support cell is  $21$ ; the null-null cells also have zero slack. Thus the asserted degree-price certificate has the correct structure.Using the four degree equations gives
+$$\boxed{
+v(E_w-m_r)
+\geq f\left(w-\frac1T\right)
++\frac{\gamma(256r^2+16r)}{T}(1-S).
+}$$
+The normalization is correct: the warm energy has denominator  $4T$ , and  $a_f/4=f$ .Combining this with the cold estimate and the direct entropy identity cancels both the warm Gibbs displacement and the signed cold-transition penalty. The remaining energy excess is
+$$(1-v)(E_w-m_r)=\frac{E_w-m_r}{20}.$$
+Hence (1) follows, provided the inherited six-cost lower bound  $E_w\geq m_r$  is available.Equality is also consistent with the certificate:  $S=W_{21}=1$ , forcing the two supported vectors to be the warm excited and warm empty vectors with a common cold vector, up to phases.The six-cost comparison is compatible with this equality configuration:the paired  $A$  cost is  $k(1,r)$ ;the other pairing is  $r^3+1$ ;the four triangle costs have the stated lower bounds.Thus the product configuration is an actual physical minimizer, not merely a relaxation minimizer.4. Strict positivity and exact arithmeticThe warm product reference has
+$$\omega_r=\operatorname{diag}
+\left(\frac1T,\frac{r^3}{T}\right)$$
+in the appropriate physical ordering. The one-mode Wu estimate with the stronger coefficient  $\alpha(2)>\alpha$  supplies
+$$G_w(r)\geq0.$$
+This is the required inherited one-mode input.The quadratic part is
+$$F(q)=
+\gamma-\alpha\log(4097/4096)
+-\gamma\frac{352}{91}q+272\gamma q^2.$$
+Its minimizer is
+$$q_*=\frac{11}{1547}.$$
+The exact minimum is
+$$m=
+\frac9{16388}
+-\frac{255}{1456\log2}\log(4097/4096)
+-\frac9{16388}
+\frac{(352/91)^2}{1088}.$$
+The rational arithmetic in the supplied lower bound checks out:
+$$m>
+\frac{36097261857}{75597528301568}
+>
+\frac{19}{40000}.$$
+For clarity, the first comparison uses
+$$\log2>\frac23,\qquad
+\log(1+x)<x.$$
+The rational numerator and denominator are consistent with those substitutions.Therefore the variable-ratio band satisfies
+$$\boxed{\Delta(\rho)>\frac{19}{40000}.}$$
+At  $r=2$ , the separate thermal-core argument is also arithmetically consistent. In particular,
+$$\frac{109}{364}-\frac{1408}{3}\gamma
+=\frac{62189}{1491308}>0.$$
+Its stronger fixed-spectrum estimate is
+$$\Delta\geq F(q)+\frac{62189}{1491308}E_w.$$
+The fixed-spectrum and variable-ratio arguments are compatible, although their excess-energy constants differ.5. Exhaustion of all rank-two spectral ratiosThis is the step that turns the band theorem into an all-rank-two theorem.For  $q\geq1/5$ , positivity is supplied by the inherited occupation-transfer results.For  $q\leq1/5$ , suppose instead that
+$$\Delta(\rho)\leq0.$$
+The inherited lower-occupation estimate implies
+$$E_w<h_*=\frac{9477}{1136000}.$$
+The six-cost comparison and triangle floor exclude the triangle alternative because
+$$\frac1{96}>h_*.$$
+The other pairing costs  $1/4>h_*$ . Therefore the  $A$ -pairing must satisfy
+$$\frac{k(1,r)}{4(r^3+1)}<h_*.$$
+Putting  $x=1/r$ , this becomes
+$$f_A(x)=
+\frac{(2x-1)^2(2x+1)}
+{4(1+x^3)}<h_*.$$
+The derivative is correctly calculated:
+$$f_A'(x)=
+\frac{(2x-1)(2x^3+3x^2+12x+2)}
+{4(1+x^3)^2}.$$
+Thus the unique minimum is at  $x=1/2$ .The endpoint checks are:
+$$f_A(3/7)=0.00878378\ldots>h_*,$$
+
+$$f_A(4/7)=0.00921375\ldots>h_*.$$
+Consequently,
+$$\frac37<x<\frac47,
+\qquad
+\boxed{\frac74<r<\frac73.}$$
+But this is exactly the interval covered by the variable-ratio theorem, which gives
+$$\Delta(\rho)>\frac{19}{40000}.$$
+Contradiction.The rank-one case is separately covered by the inherited large-purity result.Therefore the rank-two spectral exhaustion is complete. There is no remaining supported rank-two ratio outside the certified band that could furnish a nonpositive deficit.
+[Reserved higher-rank discussion and intervening checklist omitted.]
+
+Final mathematical conclusion: accepting the explicitly identified inherited occupation, six-cost, triangle, and one-mode Wu suppliers, the proposed argument establishes strict positivity of the original signed Wu cubic deficit for every complex rank-two density matrix at root odds  $(2,16)$ , including arbitrary physical cold occupation and singular marginals. The three-square identity repairs the CAR presentation without changing the theorem.The first unresolved spectral ranks remain three and four. The thin-tail result is a restricted additional sector, not a proof for all states of those ranks, and nothing here proves unrestricted higher-rank positivity or the unequal-odds conjecture.

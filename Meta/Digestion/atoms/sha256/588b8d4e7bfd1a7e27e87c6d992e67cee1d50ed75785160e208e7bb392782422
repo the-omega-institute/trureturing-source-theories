@@ -1,0 +1,69 @@
+**Theorem 126.1 (thermal supported spectrum).** For every physical complex density with spectrum $(8/9,1/9,0,0)$,
+
+$$
+\Delta(\rho)\ge F(q)+B_0E_w,\qquad
+\Delta(\rho)\ge m+B_0E_w>\frac{19}{40000}+B_0E_w>0.
+\tag{126.2}
+$$
+
+At each $q\in[0,1]$ the exact minimum is $F(q)$, attained precisely by $\rho=d_2\otimes|\xi\rangle\langle\xi|$ with $\|\xi\|=1$ and $|\xi_0|^2=q$. The global minimum on this spectrum is exactly $m$, attained by those products at $q=q_*$, with arbitrary cold phase.
+
+Proof. Choose an orthonormal eigenframe $U$ with supported columns $u,v$ of masses $8/9,1/9$. Write $K=U^\ast J_wU$, $W_{ij}=|K_{ij}|^2$, $C_{ij}=\langle\psi_i,J_c\psi_j\rangle$, with indices target, source. From the actual CAR and directed expansion,
+
+$$
+\sum_j(W_{ij}+W_{ji})=1,\qquad
+36E_w=\sum_{ij}k_{ij}W_{ij},\qquad
+(k_{ij})=\begin{pmatrix}24&45&64&64\\0&3&8&8\\8&1&0&0\\8&1&0&0\end{pmatrix}.
+\tag{126.3}
+$$
+
+Subtracting the degree equations with prices $(8,1,0,0)$ gives
+
+$$
+36E_w-9(1-W_{12}-W_{21})
+=8W_{11}+45W_{12}+56(W_{13}+W_{14})+W_{22}+7(W_{23}+W_{24})\ge0.
+\tag{126.4}
+$$
+
+Also $9w=8\sum_jW_{1j}+\sum_jW_{2j}$. The degree equation at vertex two gives the independent identity
+
+$$
+36E_w-27(w-1/9)
+=24W_{12}+40(W_{13}+W_{14})+6W_{22}+8(W_{23}+W_{24})+8(W_{31}+W_{41})+4(W_{32}+W_{42})\ge0.
+\tag{126.5}
+$$
+
+Lemma 125.1 and (126.4) therefore imply $|C_{12}|^2+|C_{21}|^2\le4E_w$.
+
+Split the actual support vector into warm-coordinate columns $X_i,Y_i$ according to cold occupation. Then $C=X^\ast ZY$, $X^\ast X+Y^\ast Y=I_2$, $q_i=\|X_i\|^2$, $q=(8q_1+q_2)/9$ and $|C_{ii}|^2\le q_i(1-q_i)$. Inserting the supported roots in the two mixed traces gives, exactly,
+
+$$
+256\operatorname{Tr}(\rho^{2/3}J_c\rho^{1/3}J_c^\ast)+16\operatorname{Tr}(\rho^{1/3}J_c\rho^{2/3}J_c^\ast)
+=\frac{2176|C_{11}|^2+1056|C_{12}|^2+576|C_{21}|^2+272|C_{22}|^2}{9}.
+\tag{126.6}
+$$
+
+The diagonal part is at most $272q(1-q)$: the Jensen difference is $272\cdot8(q_1-q_2)^2/81$. The off-diagonal part is at most $(1408/3)E_w$. Thus
+
+$$
+E_c\ge\gamma[1+3823q+272q^2-(1408/3)E_w].
+\tag{126.7}
+$$
+
+The exact spectral entropy yields
+
+$$
+D_{\rm rel}(\rho\Vert D)=(w-1/9)\log8+\log(4097/4096)+12q\log2.
+\tag{126.8}
+$$
+
+Put $f=\alpha\log8=765/1456$. Equation (126.5) gives $E_w-f(w-1/9)\ge(109/364)E_w$. Since $12\alpha\log2/\gamma-3823=352/91$ and $109/364-(1408/3)\gamma=B_0>0$, (126.7) proves (126.2)'s first inequality. Completing the square gives $F(q)=m+272\gamma(q-q_*)^2$. The strict elementary inequalities $\log2>2/3$ and $\log(1+x)<x$ for $x>0$ give
+
+$$
+c_0>\frac{23702787}{48867180544},\qquad
+m>\frac{36097261857}{75597528301568}>\frac{19}{40000}.
+\tag{126.9}
+$$
+
+For each declared product, $E_w=0$, $w=1/9$ and $C$ is diagonal with opposite signed entries of common squared modulus $q(1-q)$. Hence $\Delta=F(q)$. Conversely, $\Delta=F(q)$ forces $E_w=0$ by $B_0>0$. The nonnegative cells in (126.3) vanish; (126.4) forces $W_{21}\ge1$, and $\|J_w\|=1$ forces equality. Therefore $|\langle v,J_wu\rangle|=1$. Equality in the norm and Cauchy–Schwarz bounds gives $u=|1\rangle\xi$, $v=e^{i\phi}|0\rangle\xi$ up to phases. Their weighted density is the asserted product. This proves both equality statements, including $q=0,1$. $\square$
+

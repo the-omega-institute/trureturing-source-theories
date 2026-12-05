@@ -1,0 +1,24 @@
+slack 1 1 Bernstein lower bound 31326363/7456540
+slack 1 2 Bernstein lower bound 201909/11648
+slack 1 3 Bernstein lower bound 7054000481/238609280
+slack 1 4 Bernstein lower bound 7054000481/238609280
+slack 2 2 Bernstein lower bound 681/910
+slack 2 3 Bernstein lower bound 10007/1820
+slack 2 4 Bernstein lower bound 10007/1820
+slack 3 1 Bernstein lower bound 309395953/59652320
+slack 3 2 Bernstein lower bound 19/20
+slack 4 1 Bernstein lower bound 309395953/59652320
+slack 4 2 Bernstein lower bound 19/20
+PASS exact directed-degree residual identity
+PASS full complex original expansion and three squares; Pro counterexample gives 4, misquoted conjugation gives 0
+PASS exact supported cold coefficients and occupation Jensen square
+B-A Bernstein lower bound 49/8
+H1-A Bernstein lower bound 1127/128
+H2-A Bernstein lower bound 53/8
+H3-A Bernstein lower bound 49/16
+H4-A Bernstein lower bound 49/16
+mu upper bound 150946897/100663290 <7/4; 3v-af= 681/910 >7/10
+endpoint 3/7 cost 13/1480 excess over h* 18551/42032000
+endpoint 4/7 cost 15/1628 excess over h* 402861/462352000
+pure-cold strict floor 36097261857/75597528301568 >19/40000; q* 11/1547
+ALL EXACT ALL-RATIO REPLAY CHECKS PASSED

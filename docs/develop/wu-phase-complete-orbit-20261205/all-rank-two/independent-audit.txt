@@ -1,0 +1,298 @@
+Independent audit of the all-complex rank-two Wu cubic sector
+5 December 2026
+
+VERDICT: APPROVE. No mathematical repair is required for all-rank-two.txt.
+
+The claimed closed-band comparison, fixed-physical-q exact minimum and
+minimizer characterization are valid. The full ratio exclusion, together
+with the inherited occupation cuts, closes EVERY trace-one rank-two
+complex PSD state at root Gibbs odds (2,16). The cold occupation is the
+actual physical q throughout. Neither an unsigned cold generator nor a
+cold eigenbasis occupation has been substituted.
+
+This is an independent analytic and exact-arithmetic audit, not Lean/kernel
+verification or official acceptance of Wu's conjecture. No publication,
+repository mutation, build, extra worker or external message was performed.
+
+0. Inputs and immutable source boundary
+
+Audited local all-rank-two.txt SHA256:
+ f6012ed266988b84c3cdd89ac2a34b12e391f6487012618d9038400eae61bffc
+Audited local thermal proof.txt SHA256:
+ e23d3f2e55fb1c8cd09d430b395315b54da35540b938564fd7d9e1a4c3d3f4b2
+
+Theory commit: 421d8ffe00c880fb37aded0665bc8961088cc540.
+Direct excerpts, including the complete requested sections 44, 109 and 118,
+are retained in pinned-sections.txt. The replay records SHA256 digests of
+the complete immutable source blobs and both inherited arithmetic scripts.
+
+The shared checkout initially had the requested HEAD and then advanced to
+7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab during the audit. The supplied
+thermal replay therefore refused its moving-HEAD check. No checkout was
+changed or reset. All final source snapshots and inherited script executions
+use git show at the explicit requested commit, with lazy fetch and optional
+Git locks disabled. The independent replay checks the thermal algebra too;
+no result depends on the advanced HEAD.
+
+1. Original normalization and scope
+
+In warm-first order 00,01,10,11 use literally
+ e=|0><1|, Z=diag(1,-1), Jw=e tensor I, Jc=Z tensor e,
+ d_t=diag(1,t^3)/(1+t^3), D=d_2 tensor d_16,
+ gamma=9/(4*4097), alpha=255/(1456 log 2).
+
+Wu v1 (3.55) with s=3, s'=3/2, beta=12 log 2 gives this alpha.
+Differentiating the one-mode semigroup gives
+ L_t=2a_t K_J+2b_t K_(J*), a_t=1/(1+t^3), b_t=t^3 a_t,
+ K_J(X)={J*J,X}/2-J*XJ.
+For G=D^(1/6), Y=GXG, GJG^(-1)=t^(-1/2)J. Consequently
+ G L_t(X) G=a_t{J*J,Y}+b_t{JJ*,Y}
+              -2a_t t J*YJ-2b_t t^(-1)JYJ*.
+Taking (9/8)Tr against Y^2 yields, at target/source roots u,v,
+ gamma_t[t^3u^3+v^3-t^2u^2v-tuv^2]
+ =gamma_t(tu-v)^2(tu+v).
+This independently checks the directed signs, factor 9/8, ordinary trace,
+and the normalization used in both submitted proofs.
+
+For rho=Y^3/Tr Y^3, the original homogeneous deficit equals
+ (Tr Y^3)[Ew+Ec-alpha Drel(rho||D)].
+Every trace-one PSD rho is realized by X=D^(-1/6)rho^(1/3)D^(-1/6),
+and nonzero scalar rescaling is harmless. X=0 has zero deficit.
+
+The cached original v1 HTML has SHA256
+ c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+Its literal equations and quantifier context are in wu-v1-equations.txt.
+Original Remark 3.15 quantifies over every finite signed-spin system, every
+choice of signs, every 1<s<infinity, and positive INVERTIBLE x. The audited
+result is the continuous PSD boundary sector at two modes, CAR sign, s=3
+and the exact odds (2,16). A rank-two X is not invertible. This result does
+not settle that original universal statement, other signs or exponents,
+rank-three/rank-four densities, or arbitrary unequal odds. The local proof's
+remaining-scope statements correctly retain those boundaries.
+
+2. Independent signed amplitude and cold estimate
+
+For arbitrary complex u=(a,b,c,d), v=(x,y,z,t), not even orthogonal,
+the literal four amplitudes are
+ abar*z+bbar*t, xbar*c+ybar*d,
+ abar*y-cbar*t, xbar*b-zbar*d.
+If their squared moduli sum to A, direct expansion proves
+ ||u||^2||v||^2-A
+ =|a*t-d*x-b*z+c*y|^2
+   +|abar*x+dbar*t|^2+|bbar*y+cbar*z|^2.
+The replay expands all 16 independent real variables exactly. Thus unit
+vectors satisfy the claimed transition inequality, with the parity minus
+sign retained, including every complex phase and zero component.
+
+Write a rank-two spectrum as (r^3,1,0,0)/T, r>=1, T=r^3+1.
+In its decreasing-root frame put Wij=|<psi_i,Jw psi_j>|^2 and
+S=W12+W21. The signed identity gives |C12|^2+|C21|^2<=1-S.
+The cold mixed-trace coefficients on support are exactly
+ [272r^3, 256r^2+16r; 256r+16r^2, 272]/T.
+The 12 coefficient is the larger one because their difference is
+240r(r-1)>=0.
+
+For psi_i split into cold-empty and cold-occupied warm columns Xi,Yi,
+Cii=Xi* Z Yi, qi=||Xi||^2, and the physical q=(r^3q1+q2)/T.
+Cauchy-Schwarz gives |Cii|^2<=qi(1-qi), while the exact Jensen defect is
+ q(1-q)-[r^3q1(1-q1)+q2(1-q2)]/T
+ =r^3(q1-q2)^2/T^2 >=0.
+It follows at the actual q that
+ Ec>=gamma[1+3823q+272q^2]
+      -gamma(256r^2+16r)(1-S)/T.                 (A)
+The basis used to diagonalize rho never changes q's physical definition.
+
+3. Directed adjusted certificate on the CLOSED ratio band
+
+For 7/4<=r<=7/3 let k(u,v)=(2u-v)^2(2u+v),
+ m=k(1,r)/(4T), v0=19/20, f=765/1456, af=4f=765/364,
+ Dc=4gamma(256r^2+16r), mu=v0 k(1,r)-af+Dc.
+The actual CAR jump obeys the four exact degree identities
+ sum_j(Wij+Wji)=1,
+ Ew=sum_ij k(r_i,r_j)Wij/(4T),
+ w=[r^3 sum_j W1j+sum_j W2j]/T.
+Both the target/source orientation and the occupation row sums are correct.
+
+Subtract degree prices (mu,0,0,0) from
+ lij=v0 k(r_i,r_j)-af r_i^3+Dc 1_{ij=12 or 21}.
+All slacks, grouped without omitting loops or null cells, are:
+ s11=(3v0-af)r^3-2mu; s22=3v0-af;
+ s12=(r-1)[v0(7r^2+5r+7)-af(r^2+r+1)]; s21=0;
+ s1j=(8v0-af)r^3-mu, s2j=8v0-af (j=3,4);
+ si1=v0 r^3-mu, si2=v0 (i=3,4);
+ sij=0 (i,j=3,4).
+
+The bound k(1,r)<=13/27 follows from derivative (r-2)(3r+2),
+and Dc<=12880/4097 by its positive derivative. Thus
+ mu<=150946897/100663290<7/4,
+ 3v0-af=681/910>7/10, r^3>=343/64>5,
+ 5v0>af.
+These inequalities make EVERY listed nonzero slack strictly positive,
+at both endpoints as well as throughout the interval. For example
+s11>(7/10)*5-2*(7/4)=0, and si1>v0*5-7/4=3.
+For s12, even the coefficient of r in the bracket is positive;
+the r^2 and constant coefficients are larger positive numbers.
+
+Multiplying by the actual nonnegative W and using all degree equations
+therefore proves
+ v0(Ew-m)>=f(w-1/T)+gamma(256r^2+16r)(1-S)/T.    (B)
+The replay checks this polynomial identity with the degree residuals,
+not by optimization or sampling. This independently proves the proposed
+directed certificate.
+
+For an additional independent check of Ew>=m on this band, use degree
+prices (k(1,r),0,0,0) on the UNADJUSTED k costs. The only zero slacks
+are again cell 21 and the null block. Its potentially small slacks are
+ 3r^3-2k(1,r)>15-26/27>0,
+ r^3-k(1,r)>5-13/27>0,
+ k(r,1)-k(1,r)=(r-1)(7r^2+5r+7)>0.
+The remaining slacks are 3, 8, 1, or 8r^3-k(1,r)>0.
+This proves Ew>=m without relying on Theorem 109.1 for the band minimum.
+
+4. Exact fixed-q value, equality and strictness
+
+For every q in [0,1], choose any unit xi with |xi_0|^2=q and set
+ rho0=omega_r tensor |xi><xi|, omega_r=diag(1,r^3)/T.
+It is physical, has precisely the prescribed joint spectrum, and satisfies
+ Ew(rho0)=m, w0=1/T,
+ Ec(rho0)=gamma[1+3823q+272q^2].
+Its two diagonal cold support amplitudes have opposite signs and equal
+squared modulus q(1-q). The mixed traces factor because omega_r commutes
+with Z. Arbitrary cold phase is allowed, including q=0,1.
+
+At fixed joint spectrum rho and rho0 have the same spectral entropy.
+Their actual cold occupations are identical, so the EXACT entropy difference
+is alpha[Drel(rho||D)-Drel(rho0||D)]=f(w-1/T).
+Combining this identity with (A) and (B) proves
+ Delta(rho)>=F(q)+G_w(r)+(Ew-m)/20,
+ F(q)=gamma-alpha log(4097/4096)-gamma(352/91)q+272gamma q^2,
+ G_w(r)=m-alpha Drel(omega_r||d_2).
+This verifies the displayed theorem with its unmodified constants.
+
+Since Ew>=m, the exact fixed-physical-q minimum is F(q)+G_w(r).
+To characterize equality, (B)'s gap is a sum of nonnegative weighted
+slacks. Equality forces all positive-slack weights to vanish. Vertex 1's
+degree equation then gives W21=1. Thus |<psi_2,Jw psi_1>|=1.
+The norm of Jw is one, and Jw*Jw projects onto warm-occupied vectors.
+Equality in the two norm/Cauchy-Schwarz steps forces
+ psi_1=|1>xi and psi_2=phase*|0>xi.
+Their density is exactly rho0. Conversely every such product attains.
+This also proves equality in the sharpened comparison has precisely the
+declared products. No unphysical relaxed W is used for attainment.
+
+The sharp one-qubit theorem gives m>=alpha(2)Drel(omega_r||d_2), with
+ alpha(2)-alpha(16)=213/(1456 log2)>0.
+Thus G_w(r)>=0, and it is strictly positive for r!=2; at r=2 it is zero.
+The thermal replay's W1, W2 and B=62189/1491308>0 are independently
+verified as a separate, consistent special case. At r=2 the new bound
+has the stronger excess coefficient 1/20.
+
+Using log2>2/3 and log(1+x)<x,
+ min_q F(q)>36097261857/75597528301568>19/40000.
+The final rational excess above 19/40000 is
+117772446097/47248455188480000. The minimizer is q=11/1547.
+Thus the ENTIRE closed ratio band is uniformly strictly positive at
+EVERY physical q, with all complex eigenframes included.
+
+5. All-q coverage and independent full-ratio exclusion
+
+The fermionic swap |ab> -> (-1)^(ab)|ba> sends the actual warm-first
+jumps to cold-first Jc=e tensor I and Jw=Z tensor e, sends D to
+d_16 tensor d_2, and sends the physical cold projection to |0><0| tensor I.
+The replay checks all three matrices exactly. Hence the inherited cuts
+apply to the SAME state and q, with preserved CAR signs and normalization.
+
+For 1/5<=q<=7/20, occupation-transfer Theorem 42.2 gives
+ Delta>C_w(P)+J_w^gain+q gamma*256/1000>0.
+For 7/20<=q<=1, Theorem 40.1 gives
+ Delta>C_w(P)+J_w^gain+gamma/2>0.
+Here C_w(P)>=0 by the sharp warm one-qubit inequality at the smaller
+cold coefficient, and J_w^gain>=0 by convexity/Lieb concavity and physical
+occupation pinching. Zero-mass blocks contribute zero. The first interval
+is closed at both ends; the second includes q=1 by the strict explicit
+endpoint bound. Thus NO upper-q interval or endpoint is unaccounted for.
+The exact rational tangent replay for Theorem 42.2 passed, and the upper
+sector's polynomial, entropy and root-bracket constants were replayed.
+
+For 0<=q<=1/5, section 44 gives, with theta=71/156,
+ Delta>theta Ew-243/64000.
+This is obtained by retaining the nonnegative actual warm gain, then
+dropping it; it is valid at every rank and complex phase, not only at
+the previously unfinished narrow q interval. The 198 closed bulk cells
+and their rational root enclosures passed at the requested commit.
+Thus Delta<=0 would force Ew<h*=9477/1136000, because
+theta h*=243/64000 exactly and h*<1/96.
+
+I also independently checked the required six-cost implication. Orient
+every nonloop edge toward the smaller root; the cost difference is
+(v-u)(7v^2+5uv+7u^2)>=0. The nonnegative degree polytope's extreme
+components are isolated edges of weight 1, loops of weight 1/2, and
+odd cycles of weight 1/2. A leaf forces an isolated edge; a component
+with more edges than vertices admits a two-sided incidence-kernel
+perturbation; an even cycle admits an alternating perturbation. These
+facts exhaust the extreme components. Replacing two isolated loops by
+an edge does not increase cost since
+ 2k(u,v)-k(u,u)-k(v,v)=(u-v)(13u^2+5uv+v^2)<=0
+for 0<=u<=v. Four vertices therefore leave the pairings and triangles
+listed in section 109; the unused third pairing is no cheaper than B.
+This reasoning applies at zero roots and ties too.
+
+At rank two the six normalized costs are exactly
+ A/(4T)=k(1,r)/(4T), B/(4T)=1/4,
+ (3r^3+1)/(8T), (r^3+3)/(8T),
+ (k(1,r)+T)/(8T), (k(1,r)+T)/(8T).
+In fact all four triangles are >=1/8, stronger than section 118's
+general 1/96 floor. Consequently Ew<h* forces A/(4T)<h* at the
+actual spectrum. No assertion that a nonphysical triangle attains is
+needed. This independently verifies section 118's use in the argument.
+
+Write x=1/r in (0,1]. Then
+ f_A(x)=(2x-1)^2(2x+1)/(4(1+x^3)),
+ f_A'(x)=(2x-1)(2x^3+3x^2+12x+2)/(4(1+x^3)^2).
+It decreases strictly to 1/2 and increases strictly thereafter.
+The exact endpoint values are
+ f_A(3/7)=13/1480, f_A(4/7)=15/1628,
+and their positive gaps above h* are respectively
+ 18551/42032000 and 402861/462352000.
+Therefore f_A(x)<h* implies 3/7<x<4/7, equivalently
+7/4<r<7/3. The closed-band theorem already proves strict positivity
+there. This contradiction closes every finite rank-two ratio r>=1,
+including the equal-eigenvalue case and ratios arbitrarily near rank one.
+No further s, phase, eigenframe or warm-occupation exclusion is required.
+
+As an additional consequence of these same checked constants, one can
+give a single global rank-two margin:
+ Delta>72/2560625.
+Indeed this is (1/5)gamma*256/1000, the least inherited upper-q
+margin. On low-q ratios outside the band, all six costs are at least
+13/1480, so Delta>theta(13/1480-h*)>72/2560625. Inside the band
+the stronger floor 19/40000 applies. This quantitative strengthening
+is optional; the submitted all-rank-two positivity does not need it.
+
+6. Rank-one remark, checks and artifacts
+
+The inherited Theorem 43.1 actually covers rank one at all q, without
+needing an occupation split. For a separate direct check at (2,16), a
+rank-one density has entropy zero and its single-mode overlap obeys
+|<psi,J psi>|^2<=u(1-u). The cold pure deficit is >=F(q).
+The warm pure deficit is at least
+ 1/4-alpha log(9/8)+(1/4-f)w+(3/2)w^2
+ >2601413/12719616>1/5
+after completing the square and using log(9/8)<1/8, log2>2/3.
+Hence the strict rank-one remark is independently valid, and is stronger
+than the strictness needed for this review.
+
+Final exact replay: PYTHONDONTWRITEBYTECODE=1 python3 -B replay.py.
+All checks pass. Besides the universal polynomial and rational checks,
+the replay constructs exact rational-complex physical eigenframes at
+r=7/4, 2 and 7/3. Product fixtures attain both comparison and warm minimum;
+complex fixtures obey the comparison and detect nonzero differences
+between the literal signed and unsigned cold energies. These finite
+fixtures are regression evidence only; universality is proved above.
+
+Preserved worker-owned evidence: review.txt, replay.py, replay-output.txt,
+pinned-sections.txt and wu-v1-equations.txt, all in the assigned persistent
+audit directory. The runner-required result envelope and sentinel are in
+its separately assigned attempt directory. No worktree, dependency cache,
+download, build product or extra worker was created. No worktree cleanup
+is needed; no reusable temporary material is left outside those locations.

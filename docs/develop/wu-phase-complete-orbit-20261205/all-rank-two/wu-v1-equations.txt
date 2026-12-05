@@ -1,0 +1,17 @@
+Original local Wu v1 HTML SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892
+
+S3.E54
+\mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x),
+
+S3.E55
+\alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}.
+
+S3.Thmtheorem1
+p
+1<p<\infty
+\alpha_{p}(\mathcal{L}_{h}^{(2)})=\frac{pp^{\prime}\,\sinh(h/p)\sinh(h/p^{\prime})}{2h\sinh h}.
+\displaystyle\alpha_{2}(\mathcal{L}_{h}^{(2)})=\frac{\tanh(h/2)}{h}
+\displaystyle\alpha_{2}(\mathcal{L}_{0}^{(2)})=\frac{1}{2}
+
+Original quantifier context before (3.54):
+ext="r^{\prime}\to p^{\prime}" display="inline" intent=":literal"> r ′ → p ′ , where 2 < r ′ < p ′ , and use the preceding calculation. ∎ These estimates suggest the following sharp hypercontractivity conjecture. Conjecture 3.14 . Suppose that { Φ t } t ≥ 0 is a q -Araki-Woods Ornstein-Uhlenbeck semigroup with ‖ A ‖ < ∞ . For 1 < p ≤ r < ∞ , (3.53) ‖ Φ t ‖ p → r ≤ 1 if and only if e − 2 ​ t ≤ B p ​ ( β ) B r ​ ( β ) . Remark 3.15 . The conjecture is proved here when p ≤ 2 ≤ r , and in the tracial case by the sharp Gross curve. Suppose that for every finite signed-spin system with 1 ≤ μ j 4 ≤ e β as above, every choice of its commutation signs, every 1 < s < ∞ , and every positive invertible x ∈ Γ ⟨ 1 , … , n ⟩ , <table 

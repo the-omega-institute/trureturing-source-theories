@@ -1,0 +1,229 @@
+Exact signed thermal rank-two orbit: fixed-occupation minimum and strict Wu positivity
+5 December 2026. Worker result; analytic proof with exact algebra replay, no Lean.
+
+1. Statement and boundary
+
+Use the original Wu v1 (3.54)--(3.55) normalization in the pinned Theory
+checkout 421d8ffe00c880fb37aded0665bc8961088cc540, warm-first order
+00,01,10,11. Literally e=|0><1|, Z=diag(1,-1),
+ Jw=e tensor I, Jc=Z tensor e,
+ gamma=9/(4*4097), alpha=255/(1456 log 2), D=d2 tensor d16.
+For any trace-one complex PSD rho use the actual energies
+ Et=9/[4(1+t^3)] {Tr rho(t^3 JJ*+J*J)
+     -t^2 Tr(rho^(2/3) J rho^(1/3) J*)
+     -t Tr(rho^(1/3) J rho^(2/3) J*)},
+ Ew=E2(rho;Jw), Ec=E16(rho;Jc),
+ Delta=Ew+Ec-alpha Drel(rho||D).
+Let sigma=Tr_w rho, q=sigma_00, s=lambda_min(sigma),
+ tau=Tr_c rho and w=tau_00. No phase, eigenframe or marginal
+ substitution is imposed anywhere below.
+
+THEOREM. Suppose spec(rho)=(8/9,1/9,0,0). Put
+ c0=gamma-alpha log(4097/4096), lambda=352/91,
+ B=62189/1491308 >0,
+ F(q)=c0-gamma lambda q+272 gamma q^2.
+Then at EVERY q in [0,1], with the actual Ew and sigma,
+                Delta(rho) >= F(q)+B Ew.                 (T1)
+Consequently
+ Delta(rho) >= m+B Ew > 19/40000+B Ew >0,
+ m=c0-gamma lambda^2/1088
+   =9/(16388)-255 log(4097/4096)/(1456 log 2)
+       -(9/16388)(352/91)^2/1088.                         (T2)
+At each fixed q, the exact minimum of Delta over this physical orbit
+is F(q), attained precisely by
+ rho=d2 tensor |xi><xi|, ||xi||=1, |xi_0|^2=q.
+The global minimum is exactly m, attained at q=11/1547 with arbitrary
+cold phase. Numerically m=0.0004799504027190234557426991... (the decimal
+is corroboration, not the proof of the strict rational margin).
+
+In particular the entire requested residual region
+ 1/10240<q<2724999/50000000,
+ q-s>1/400, 0<=s<11/2000
+is strictly positive. There is NO remaining (q,s) parameter on this
+exact joint spectrum. In fact on that residual rectangle (T1) applies
+without using any inherited small-s or large-s exclusion.
+
+2. A literal two-mode CAR transition inequality, all complex vectors
+
+For any two unit vectors u,v in C^4, not even requiring orthogonality,
+ |<u,Jw v>|^2+|<v,Jw u>|^2
+ +|<u,Jc v>|^2+|<v,Jc u>|^2 <=1.                         (L1)
+Here the minus sign in the second warm block of Jc is essential to
+the following proof and is never removed.
+
+Write u=(a,b,c,d), v=(x,y,z,t). Put
+ A=|a|^2+|d|^2, B0=|b|^2+|c|^2,
+ C=|x|^2+|t|^2, D0=|y|^2+|z|^2, L=bz-cy.
+The four literal amplitudes are
+ abar*z+bbar*t, xbar*c+ybar*d,
+ abar*y-cbar*t, xbar*b-zbar*d.
+Their squared moduli sum exactly to
+ S=A D0+B0 C+2 Re(abar*tbar*L-d*x*Lbar).
+There is also the exact three-square identity
+ ||u||^2 ||v||^2-S
+  =|a*t-d*x-b*z+c*y|^2
+    +|abar*x+dbar*t|^2+|bbar*y+cbar*z|^2 >=0.
+This identity alone proves (L1). Alternatively Cauchy--Schwarz gives
+ |L|<=sqrt(B0 D0),
+ |a||t|+|d||x|<=sqrt(A C).
+Thus S<=(sqrt(A D0)+sqrt(B0 C))^2
+       <=(A+B0)(C+D0)=1.
+This proves (L1) including every complex phase and zero component.
+It is a physical two-mode identity, not an independent Gram relaxation.
+
+3. Exact warm identities at the fixed supported eigenvalues
+
+Choose a full orthonormal eigenframe U whose first two columns are
+u,v with masses 8/9,1/9. Its last two columns span the null space.
+Set K=U*Jw U and Wij=|Kij|^2; indices are target, source. The exact
+CAR relations give KK*+K*K=I, hence
+                   sum_j(Wij+Wji)=1.                   (D)
+With roots (2,1,0,0) and T=9 the directed warm cell identity is
+ 36 Ew=sum_ij kij Wij,
+ k=[[24,45,64,64],[0,3,8,8],[8,1,0,0],[8,1,0,0]].        (W0)
+In particular Ew>=0. These identities follow immediately by inserting
+the two nonzero powers in the displayed physical energy; they agree
+with pinned manuscript (109.4) and need no orbit-minimum theorem.
+
+Use the degree equations (D) with multipliers (8,1,0,0). Direct
+subtraction gives the exact nonnegative identity
+ 36 Ew-9(1-W12-W21)
+  =8W11+45W12+56(W13+W14)+W22+7(W23+W24)>=0.            (W1)
+Also w=(8 sum_j W1j+sum_j W2j)/9, because Jw Jw* is the physical
+warm-empty projection. Using the degree equation at index 2 gives
+ 9(w-1/9)=8W11+7W12+8(W13+W14)-W22-W32-W42.
+Consequently another exact identity is
+ 36 Ew-27(w-1/9)
+  =24W12+40(W13+W14)+6W22+8(W23+W24)
+       +8(W31+W41)+4(W32+W42)>=0.                     (W2)
+Equivalently w-1/9<=(4/3)Ew.
+
+Put Cij=<psi_i,Jc psi_j> for the same support vectors. By (L1)
+ W12+W21+|C12|^2+|C21|^2<=1.
+Combining this with (W1) proves the uniform physical transition bound
+                   |C12|^2+|C21|^2<=4 Ew.              (W3)
+The constants are not inferred from numerical optimization.
+
+4. Exact signed cold compression and its occupation coupling
+
+Split each support vector by physical cold occupation. If its two
+warm-coordinate columns are Xi,Yi in C^2, then
+ Cij=Xi* Z Yj. In matrix notation, C=X* Z Y, with X*X+Y*Y=I.
+This is the exact joint compression requested in the brief. Put
+ qi=||Xi||^2. Cauchy--Schwarz gives |Cii|^2<=qi(1-qi),
+ and the ACTUAL occupation is q=(8q1+q2)/9.
+
+Insertion of rho^(1/3)=U diag(2,1,0,0) U*/9^(1/3)
+and rho^(2/3)=U diag(4,1,0,0) U*/9^(2/3) gives exactly
+ 256 Tr(rho^(2/3) Jc rho^(1/3) Jc*)
+ +16 Tr(rho^(1/3) Jc rho^(2/3) Jc*)
+   =[2176|C11|^2+1056|C12|^2+576|C21|^2+272|C22|^2]/9.
+Its diagonal contribution is at most
+ (272/9)[8q1(1-q1)+q2(1-q2)]<=272 q(1-q),
+because the Jensen difference is 272*(8/81)*(q1-q2)^2>=0.
+Its off-diagonal contribution is at most
+ (1056/9)(|C12|^2+|C21|^2)<=(1408/3) Ew
+by (W3). Therefore the literal signed cold energy obeys
+ Ec>=gamma[1+3823q+272q^2-(1408/3) Ew].                  (C1)
+No assertion that Jc can be replaced by I tensor e on rho is used.
+
+5. Entropy, exact minimum, and the strict rational margin
+
+At this joint spectrum S(rho)=h(1/9), so the entropy identity is
+ Drel(rho||D)=(w-1/9)log8+log(4097/4096)+12q log2.       (H)
+This is pinned (103.3), also obtained directly by taking log D.
+Let f=alpha log8=765/1456. From (W2),
+ Ew-f(w-1/9)>=[1-(4/3)f]Ew=(109/364)Ew.
+Combining this with (C1) and (H) gives (T1), since EXACTLY
+ 12alpha log2/gamma-3823=352/91,
+ 109/364-(1408/3)gamma
+        =109/364-1056/4097=62189/1491308>0.
+Completing the square gives
+ F(q)=m+272gamma(q-11/1547)^2.
+
+The elementary strict bounds log2>2/3 and log(1+x)<x for x>0 give
+ c0>gamma-(3/2)(255/1456)/4096=23702787/48867180544.
+Thus
+ m>36097261857/75597528301568 >19/40000.
+Both final comparisons are exact rational arithmetic. The log2 bound
+also follows from log2=2*atanh(1/3)=2/3+positive terms.
+This proves (T2) with a uniform margin, including singular marginals.
+
+For attainment, let xi be any unit cold vector with |xi_0|^2=q and
+rho=d2 tensor |xi><xi|. It has the specified joint spectrum, Ew=0,
+w=1/9. The two signed cold support compressions are diagonal with
+opposite signs and common squared modulus q(1-q), so directly
+Delta=F(q). This proves the exact minimum at each q and globally.
+Conversely equality Delta=F(q) in (T1) forces Ew=0 because B>0.
+By (W0) every positive-cost cell vanishes, in particular W12=0;
+(W1) then forces W21>=1, while ||Jw||=1 gives W21<=1.
+Thus |<v,Jw u>|=1. Equality in Cauchy--Schwarz makes u=|1>xi
+and v a phase times |0>xi. Their weighted density is exactly the
+stated product. This proves the equality characterization.
+
+6. Direct same-marginal gain corollary: where the fractional powers go
+
+Retain the ACTUAL cold marginal sigma with eigenvalues s,1-s.
+For s<1/2 set xi=(q-s)/(1-2s), x=s^(1/3), y=(1-s)^(1/3), and
+ M1=(x^2+(y^2-x^2)xi)(y-(y-x)xi),
+ M2=(x+(y-x)xi)(y^2-(y^2-x^2)xi).
+These are precisely the two one-qubit mixed traces of sigma. The
+joint estimate before (C1), subtracted from the exact marginal energy,
+gives the rigorous lower bound
+ Ec(rho)-E16(sigma;e)
+ >=gamma[256 M1+16 M2-272q(1-q)-(1408/3)Ew].            (G)
+The bound's right side need not be positive for every state; it is
+an independently usable bound and is not a sign claim about that side.
+
+At fixed q, as s decreases to zero, its marginal expression expands as
+ 256 M1+16 M2-272q(1-q)
+ =[256q^2+16(1-q)^2]s^(1/3)
+  +[256(1-q)^2+16q^2]s^(2/3)+O(s).
+The expansion is uniform for q in any fixed compact subinterval of
+[0,1], and even uniformly for feasible q in [0,1]. It follows directly
+from xi=q+O(s), y=1+O(s); all coefficients are bounded there.
+Thus along any fixed-q or compact-q thermal-rank-two path with
+Ew=O(s), (G) gives the two positive fractional-power gains uniformly
+over COMPLEX eigenframes. This generalizes the explicit-family
+mechanism in the prior audit. The main theorem is stronger in scope:
+it absorbs the entire possible joint excess by warm energy and does
+not need a rate condition, a cold eigenbasis gauge, or an asymptotic
+limit. It does not claim a universal positive bound of the form
+G>=c s^(1/3) without its Ew correction.
+
+7. Inputs, reproducibility and what is still open
+
+Read first: pinned manuscript III sections 101--103,109--119 and
+occupation-transfer section 45. Also read the supplied
+triangle-exact/paired-candidates.txt, sharp-projection-and-pinch.txt,
+and paired-branch-audit/proof-audit.txt. The latter are fallible prior
+research; no unproved claim from them is a premise of this proof.
+The new argument uses only the original normalization, its immediate
+directed spectral expansion, literal 4x4 matrix algebra, and ordinary
+Cauchy--Schwarz. In particular it does not rely on the 4071-box
+large-marginal certificate or the one-qubit log-Sobolev inequality.
+
+replay.py checks the pinned HEAD and source digests, derives both
+warm identities exactly, verifies the full complex transition expansion
+as a polynomial in real and imaginary parts, checks the cold weights,
+Jensen difference, entropy constants, rational floor and product
+attainment. Rational complex frames also exercise the literal signed
+jumps and (G). Sampling corroborates formulas only: the universal
+inequalities are proved above. No Lean/kernel or official conjecture
+acceptance is claimed. This is a worker proof for integration/review,
+not a fabricated multi-seat consensus or literature-priority claim.
+
+Nothing remains on spec(rho)=(8/9,1/9,0,0), at any q or s. The full
+original all-density Wu inequality remains open outside this spectrum.
+In the inexpensive separated pairing, the unaddressed spectral
+parameters are the supported ratio r1/r2 different from 2, and/or the
+nonzero lower roots r3,r4 (with their physical eigenframes and actual
+q,s). This proof asserts no neighborhood theorem in those parameters.
+
+Artifacts: proof.txt, replay.py, replay-output.txt. The assigned runner
+envelope and sentinel are published separately. No repository write,
+worktree, Lean/build, download, extra worker, or external message was
+created. The exploratory script is removed after verification; the
+proof and exact replay are intentionally retained in the assigned
+persistent research folder. Only the runner-required envelope and
+sentinel are written in its explicitly assigned attempt directory.

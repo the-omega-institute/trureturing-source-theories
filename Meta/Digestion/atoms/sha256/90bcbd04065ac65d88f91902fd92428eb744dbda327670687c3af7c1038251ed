@@ -1,0 +1,13 @@
+## 126. Exact thermal rank-two minimum at every cold occupation
+
+Put
+
+$$
+\begin{gathered}
+c_0=\gamma-\alpha\log(4097/4096),\quad\lambda=\frac{352}{91},\quad
+F(q)=c_0-\gamma\lambda q+272\gamma q^2,\quad B_0=\frac{62189}{1491308},\\
+q_* =\frac{11}{1547},\qquad
+m=c_0-\frac{\gamma\lambda^2}{1088}.
+\end{gathered}\tag{126.1}
+$$
+

@@ -2683,3 +2683,266 @@ Wu [arXiv:2610.33686v1, (3.54) and Theorem 3.1](https://arxiv.org/html/2610.3368
 The scope is fixed odds $(2,16)$ and the stated local cold-marginal domain. New claims remain outstanding in the Theory ledger; no Lean proof, frozen membership, main-repository write or official unrestricted Wu solution is claimed. `decision-transfer.txt` and paired-branch results provide no content or premise to this independent step. The unrestricted Wu (3.54)/Conjecture 3.14 remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 124. All physical complex rank-two states at the original Wu odds
+
+This append follows [Theory #448](https://github.com/the-omega-institute/trureturing-source-theories/pull/448). It proves strict Wu v1 (3.54) for every physical complex rank-two state at cube-root Gibbs odds $(2,16)$, with no restriction on its eigenframe or actual cold occupation. It also determines the exact fixed-occupation minimum on a closed interval of supported spectral ratios. Earlier statements about unfinished rank-two sectors describe their earlier scope; their bytes and ledger dispositions are preserved.
+
+Use warm-first order $00,01,10,11$, ordinary trace, natural logarithms and the literal matrices
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+d_t=\operatorname{diag}(1,t^3)/(1+t^3),\quad D=d_2\otimes d_{16},\quad
+\alpha=\frac{255}{1456\log2},\quad\gamma=\frac9{16388},\\
+E_t(\rho;J)=\frac9{4(1+t^3)}\left[\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right],\\
+E_w=E_2(\rho;J_w),\quad E_c=E_{16}(\rho;J_c),\quad
+\Delta(\rho)=E_w+E_c-\alpha D_{\rm rel}(\rho\Vert D),\\
+\sigma=\operatorname{Tr}_w\rho,\quad q=\sigma_{00},\quad
+w=\operatorname{Tr}\rho(J_wJ_w^\ast),\quad
+k(u,v)=(2u-v)^2(2u+v).
+\end{gathered}\tag{124.1}
+$$
+
+Every state quantified below is a complex positive semidefinite $4\times4$ matrix of trace one. Fractional powers and $x\log x$ have their continuous values at zero. The ordinary partial trace and its occupation $q$ always belong to that same state. For rank two, write its two positive eigenvalues as $(r^3,1)/T$, $T=r^3+1$, $r\ge1$; the spectral ratio $r$ is distinct from the fixed warm Gibbs odds $2$.
+
+The exact inherited inputs are pinned at [Theory #447, revision `421d8ffe00c880fb37aded0665bc8961088cc540`](https://github.com/the-omega-institute/trureturing-source-theories/tree/421d8ffe00c880fb37aded0665bc8961088cc540): [occupation-transfer Theorems 40.1 and 42.2](https://github.com/the-omega-institute/trureturing-source-theories/blob/421d8ffe00c880fb37aded0665bc8961088cc540/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md), its §44 signed estimate as explicitly recorded in [(112.1)](https://github.com/the-omega-institute/trureturing-source-theories/blob/421d8ffe00c880fb37aded0665bc8961088cc540/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#112-the-original-signed-deficit-and-a-physical-localization-example), Theorem 109.1 and its directed expansion (109.4), and Theorem 118.1 / Corollary 118.2. In the present conventions these give
+
+$$
+q\ge1/5\Longrightarrow\Delta>0,\qquad
+q\le1/5\Longrightarrow\Delta>\frac{71}{156}E_w-\frac{243}{64000},\qquad
+\frac{H_i}{4T}\ge\frac1{96}.
+\tag{124.2}
+$$
+
+The first implication combines the closed interval $[1/5,7/20]$ of Theorem 42.2 with $[7/20,1]$ of Theorem 40.1, including endpoints and nonnegative conditional warm deficits and signed gains. Their cold-first convention transports by the physical fermionic swap; the cold occupation and energy remain those in (124.1). The ordinary cold marginal is not replaced by a signed marginal. The one-qubit bound used below is Wu's Theorem 3.1 at warm odds $2$, with $\alpha(2)=9/(28\log2)>\alpha$.
+
+## 125. A literal complex CAR transition identity
+
+**Lemma 125.1 (three complex squares).** For arbitrary vectors $u,v\in\mathbb C^4$, define
+
+$$
+\mathcal S(u,v)=|\langle u,J_wv\rangle|^2+|\langle v,J_wu\rangle|^2+|\langle u,J_cv\rangle|^2+|\langle v,J_cu\rangle|^2.
+$$
+
+Then $\mathcal S(u,v)\le\|u\|^2\|v\|^2$. In particular, for any two orthonormal supported eigenvectors this sum is at most one, retaining every complex phase and the parity sign of $J_c$.
+
+Proof. Write $u=(a,b,c,d)$ and $v=(x,y,z,t)$. The four amplitudes in order are $\bar a z+\bar b t$, $\bar x c+\bar y d$, $\bar a y-\bar c t$, $\bar x b-\bar z d$. Direct complex expansion gives
+
+$$
+\|u\|^2\|v\|^2-\mathcal S(u,v)
+=|at-dx-bz+cy|^2+|\bar a x+\bar d t|^2+|\bar b y+\bar c z|^2\ge0.
+\tag{125.1}
+$$
+
+This identity is valid before orthogonality or normalization is imposed. The two minus signs in the cold amplitudes are exactly those of $Z\otimes e$. No unsigned replacement or independent Gram relaxation enters the proof. $\square$
+
+## 126. Exact thermal rank-two minimum at every cold occupation
+
+Put
+
+$$
+\begin{gathered}
+c_0=\gamma-\alpha\log(4097/4096),\quad\lambda=\frac{352}{91},\quad
+F(q)=c_0-\gamma\lambda q+272\gamma q^2,\quad B_0=\frac{62189}{1491308},\\
+q_* =\frac{11}{1547},\qquad
+m=c_0-\frac{\gamma\lambda^2}{1088}.
+\end{gathered}\tag{126.1}
+$$
+
+**Theorem 126.1 (thermal supported spectrum).** For every physical complex density with spectrum $(8/9,1/9,0,0)$,
+
+$$
+\Delta(\rho)\ge F(q)+B_0E_w,\qquad
+\Delta(\rho)\ge m+B_0E_w>\frac{19}{40000}+B_0E_w>0.
+\tag{126.2}
+$$
+
+At each $q\in[0,1]$ the exact minimum is $F(q)$, attained precisely by $\rho=d_2\otimes|\xi\rangle\langle\xi|$ with $\|\xi\|=1$ and $|\xi_0|^2=q$. The global minimum on this spectrum is exactly $m$, attained by those products at $q=q_*$, with arbitrary cold phase.
+
+Proof. Choose an orthonormal eigenframe $U$ with supported columns $u,v$ of masses $8/9,1/9$. Write $K=U^\ast J_wU$, $W_{ij}=|K_{ij}|^2$, $C_{ij}=\langle\psi_i,J_c\psi_j\rangle$, with indices target, source. From the actual CAR and directed expansion,
+
+$$
+\sum_j(W_{ij}+W_{ji})=1,\qquad
+36E_w=\sum_{ij}k_{ij}W_{ij},\qquad
+(k_{ij})=\begin{pmatrix}24&45&64&64\\0&3&8&8\\8&1&0&0\\8&1&0&0\end{pmatrix}.
+\tag{126.3}
+$$
+
+Subtracting the degree equations with prices $(8,1,0,0)$ gives
+
+$$
+36E_w-9(1-W_{12}-W_{21})
+=8W_{11}+45W_{12}+56(W_{13}+W_{14})+W_{22}+7(W_{23}+W_{24})\ge0.
+\tag{126.4}
+$$
+
+Also $9w=8\sum_jW_{1j}+\sum_jW_{2j}$. The degree equation at vertex two gives the independent identity
+
+$$
+36E_w-27(w-1/9)
+=24W_{12}+40(W_{13}+W_{14})+6W_{22}+8(W_{23}+W_{24})+8(W_{31}+W_{41})+4(W_{32}+W_{42})\ge0.
+\tag{126.5}
+$$
+
+Lemma 125.1 and (126.4) therefore imply $|C_{12}|^2+|C_{21}|^2\le4E_w$.
+
+Split the actual support vector into warm-coordinate columns $X_i,Y_i$ according to cold occupation. Then $C=X^\ast ZY$, $X^\ast X+Y^\ast Y=I_2$, $q_i=\|X_i\|^2$, $q=(8q_1+q_2)/9$ and $|C_{ii}|^2\le q_i(1-q_i)$. Inserting the supported roots in the two mixed traces gives, exactly,
+
+$$
+256\operatorname{Tr}(\rho^{2/3}J_c\rho^{1/3}J_c^\ast)+16\operatorname{Tr}(\rho^{1/3}J_c\rho^{2/3}J_c^\ast)
+=\frac{2176|C_{11}|^2+1056|C_{12}|^2+576|C_{21}|^2+272|C_{22}|^2}{9}.
+\tag{126.6}
+$$
+
+The diagonal part is at most $272q(1-q)$: the Jensen difference is $272\cdot8(q_1-q_2)^2/81$. The off-diagonal part is at most $(1408/3)E_w$. Thus
+
+$$
+E_c\ge\gamma[1+3823q+272q^2-(1408/3)E_w].
+\tag{126.7}
+$$
+
+The exact spectral entropy yields
+
+$$
+D_{\rm rel}(\rho\Vert D)=(w-1/9)\log8+\log(4097/4096)+12q\log2.
+\tag{126.8}
+$$
+
+Put $f=\alpha\log8=765/1456$. Equation (126.5) gives $E_w-f(w-1/9)\ge(109/364)E_w$. Since $12\alpha\log2/\gamma-3823=352/91$ and $109/364-(1408/3)\gamma=B_0>0$, (126.7) proves (126.2)'s first inequality. Completing the square gives $F(q)=m+272\gamma(q-q_*)^2$. The strict elementary inequalities $\log2>2/3$ and $\log(1+x)<x$ for $x>0$ give
+
+$$
+c_0>\frac{23702787}{48867180544},\qquad
+m>\frac{36097261857}{75597528301568}>\frac{19}{40000}.
+\tag{126.9}
+$$
+
+For each declared product, $E_w=0$, $w=1/9$ and $C$ is diagonal with opposite signed entries of common squared modulus $q(1-q)$. Hence $\Delta=F(q)$. Conversely, $\Delta=F(q)$ forces $E_w=0$ by $B_0>0$. The nonnegative cells in (126.3) vanish; (126.4) forces $W_{21}\ge1$, and $\|J_w\|=1$ forces equality. Therefore $|\langle v,J_wu\rangle|=1$. Equality in the norm and Cauchy–Schwarz bounds gives $u=|1\rangle\xi$, $v=e^{i\phi}|0\rangle\xi$ up to phases. Their weighted density is the asserted product. This proves both equality statements, including $q=0,1$. $\square$
+
+## 127. Exact fixed-occupation minimum for a full interval of support ratios
+
+**Theorem 127.1 (variable supported spectral ratio).** Let $7/4\le r\le7/3$, $T=r^3+1$ and $\operatorname{spec}(\rho)=(r^3,1,0,0)/T$. Define
+
+$$
+\omega_r=\frac{\operatorname{diag}(1,r^3)}T,\qquad
+m_r=\frac{k(1,r)}{4T},\qquad
+G_w(r)=m_r-\alpha D_{\rm rel}(\omega_r\Vert d_2).
+$$
+
+For every complex physical eigenframe and every actual $q\in[0,1]$,
+
+$$
+E_w\ge m_r,\qquad G_w(r)\ge0,\qquad
+\Delta(\rho)\ge F(q)+G_w(r)+\frac{E_w-m_r}{20}>\frac{19}{40000}.
+\tag{127.1}
+$$
+
+The exact minimum at each fixed $r,q$ is $F(q)+G_w(r)$, attained precisely by $\omega_r\otimes|\xi\rangle\langle\xi|$ with $|\xi_0|^2=q$, including both endpoints of the ratio interval and arbitrary cold phase.
+
+Proof. Use the actual eigenframe and $W,C$ as above, now with roots $(r,1,0,0)$. Put $S=W_{12}+W_{21}$. Lemma 125.1 gives $|C_{12}|^2+|C_{21}|^2\le1-S$. The supported mixed-trace coefficient matrix is
+
+$$
+\frac1T\begin{pmatrix}272r^3&256r^2+16r\\256r+16r^2&272\end{pmatrix}.
+\tag{127.2}
+$$
+
+Writing $q=(r^3q_1+q_2)/T$, the diagonal Jensen difference is $272r^3(q_1-q_2)^2/T^2\ge0$. Since $r\ge1$, the larger off-diagonal coefficient is $(256r^2+16r)/T$. Consequently the literal signed cold energy satisfies
+
+$$
+E_c\ge\gamma[1+3823q+272q^2]-\frac{\gamma(256r^2+16r)}T(1-S).
+\tag{127.3}
+$$
+
+Set $v=19/20$, $a_f=4f=765/364$, $D_c=4\gamma(256r^2+16r)$ and define the adjusted directed costs and degree prices
+
+$$
+\ell_{ij}=v k(r_i,r_j)-a_fr_i^3+D_c\mathbf1_{\{(i,j)=(1,2),(2,1)\}},\qquad
+\mu_1=v k(1,r)-a_f+D_c,\quad\mu_2=\mu_3=\mu_4=0.
+\tag{127.4}
+$$
+
+For $s_{ij}=\ell_{ij}-\mu_i-\mu_j$, the complete list is
+
+$$
+\begin{gathered}
+s_{11}=(3v-a_f)r^3-2\mu_1,\quad s_{22}=3v-a_f,\quad s_{21}=0,\\
+s_{12}=(r-1)[v(7r^2+5r+7)-a_f(r^2+r+1)],\\
+s_{1j}=(8v-a_f)r^3-\mu_1,\quad s_{2j}=8v-a_f\quad(j=3,4),\\
+s_{i1}=vr^3-\mu_1,\quad s_{i2}=v\quad(i=3,4),\qquad
+s_{ij}=0\quad(i,j\ge3).
+\end{gathered}\tag{127.5}
+$$
+
+Every listed nonzero slack is strictly positive throughout the closed ratio interval. Indeed $k(1,r)=(2-r)^2(2+r)\le13/27$ and $D_c\le12880/4097$, whence
+
+$$
+\mu_1\le\frac{150946897}{100663290}<\frac74,\qquad
+3v-a_f=\frac{681}{910}>\frac7{10},\qquad
+r^3\ge\frac{343}{64}>5,\qquad 5v>a_f.
+\tag{127.6}
+$$
+
+These inequalities prove $s_{11}>0$, $s_{22}>0$, $s_{12}>0$ and $s_{i1}>0$ directly. Also $8v-a_f>3v-a_f>0$; the remaining row-one cross slacks are greater than $(7/10)5-7/4>0$. Thus all cells in (127.5) are accounted for.
+
+Taking the four degree sums gives $\sum_{ij}\ell_{ij}W_{ij}\ge\mu_1$. Expanding the actual warm occupation $Tw=r^3\sum_jW_{1j}+\sum_jW_{2j}$ and dividing by $4T$ yields
+
+$$
+v(E_w-m_r)\ge f(w-1/T)+\frac{\gamma(256r^2+16r)}T(1-S).
+\tag{127.7}
+$$
+
+Equality forces every positive-slack cell to vanish. Vertex one's degree equation then forces $W_{21}=1$, hence the two supported vectors are $|1\rangle\xi$, $|0\rangle\xi$ up to phases, by the same physical partial-isometry equality used in Theorem 126.1.
+
+For completeness, Theorem 109.1 gives $E_w\ge m_r$ on this whole interval. Its two paired raw costs are $A=k(1,r)$ and $B=T$, and its four triangle-plus-loop raw costs are exactly
+
+$$
+(H_1,H_2,H_3,H_4)=\left(\frac{3r^3+2}{2},\frac{2r^3+3}{2},\frac{k(1,r)+T}{2},\frac{k(1,r)+T}{2}\right).
+\tag{127.8}
+$$
+
+Since $r^3>5$ and $A\le13/27<1/2$, all five other costs exceed $A$. The exact physical warm minimum is therefore $m_r$, attained by the product stated in the theorem. Applying Wu's one-mode bound to its actual warm factor gives $m_r\ge\alpha(2)D_{\rm rel}(\omega_r\Vert d_2)$, and hence $G_w(r)\ge0$. In fact $G_w(r)=0$ exactly at $r=2$, because $\alpha(2)-\alpha=213/(1456\log2)>0$.
+
+Let $\rho_q=\omega_r\otimes|\xi\rangle\langle\xi|$ have the same cold occupation $q$ as $\rho$. The two states have exactly the same joint spectral entropy. Their logarithmic Gibbs fields therefore differ by $\alpha[D_{\rm rel}(\rho\Vert D)-D_{\rm rel}(\rho_q\Vert D)]=f(w-1/T)$. Direct product evaluation gives $\Delta(\rho_q)=F(q)+G_w(r)$ and $E_w(\rho_q)=m_r$. Subtracting that product value in (127.3), then using (127.7), gives $\Delta(\rho)-\Delta(\rho_q)\ge(1-v)(E_w-m_r)$. This proves (127.1). More precisely the difference after this final lower bound is at least $\sum s_{ij}W_{ij}/(4T)$, so equality at the minimum forces equality in (127.7) and the asserted support product. Those products attain equality directly. This proves the complete equality characterization. $\square$
+
+## 128. Exhaustion of every physical rank-two ratio
+
+**Theorem 128.1 (original signed Wu inequality for all rank-two states).** With exactly (124.1)'s cubic root odds $(2,16)$, every physical complex density of rank two satisfies $\Delta(\rho)>0$, at every physical cold occupation and with arbitrary complex eigenframe. Equivalently the continuous positive-semidefinite extension of Wu v1 (3.54), at $s=3$ and cap $\beta=3\log16$, is strict for every nonzero positive observable whose weighted density $\rho=Y^3/\operatorname{Tr}Y^3$, $Y=D^{1/6}XD^{1/6}$, has rank two. This equivalence preserves rank and multiplies the deficit by the positive scalar $\operatorname{Tr}Y^3$.
+
+Proof. The inherited high-occupation results (124.2) cover $q\ge1/5$. Suppose $q\le1/5$ and $\Delta\le0$. The strict signed bound forces $E_w<h_*=9477/1136000$. The triangle costs obey $H_i/(4T)\ge1/96>h_*$ by Theorem 118.1. At any rank-two spectrum $(r,1,0,0)$ with $r\ge1$, the other paired cost is $B/(4T)=1/4>h_*$. The six-cost lower bound can therefore be below $h_*$ only if
+
+$$
+\frac{k(1,r)}{4(r^3+1)}<h_*.
+\tag{128.1}
+$$
+
+Put $x=1/r\in(0,1]$. The left side is $f_A(x)$, where
+
+$$
+f_A(x)=\frac{(2x-1)^2(2x+1)}{4(1+x^3)},\qquad
+f_A'(x)=\frac{(2x-1)(2x^3+3x^2+12x+2)}{4(1+x^3)^2}.
+\tag{128.2}
+$$
+
+It decreases on $[0,1/2]$ and increases on $[1/2,1]$. Both exact endpoint comparisons are strict:
+
+$$
+f_A(3/7)=\frac{13}{1480}=h_*+\frac{18551}{42032000},\qquad
+f_A(4/7)=\frac{15}{1628}=h_*+\frac{402861}{462352000}.
+\tag{128.3}
+$$
+
+Thus (128.1) forces $3/7<x<4/7$, or $7/4<r<7/3$. Theorem 127.1 then gives $\Delta>19/40000$, a contradiction. The argument includes equal supported eigenvalues ($r=1$), singular marginals, complex entries, and the boundary occupation $q=1/5$; no marginal eigenvalue cut is needed. $\square$
+
+Theorem 128.1 closes the entire rank-two portion of the original deficit at this odds pair. Wu’s printed Remark 3.15 quantifies over positive invertible observables, arbitrary finite signed-spin systems and $1<s<\infty$; a rank-two observable belongs to the continuous PSD boundary treated here. The formula, coefficient and physical CAR sign are unchanged. It asserts no common $19/40000$ floor outside the ratio interval: strict positivity there uses the inherited reductions. Ranks three and four, and the unrestricted unequal-odds/all-density Wu conclusion, are separate questions. The higher-rank proposal `thin-spectral-tail.txt` is under review and contributes no premise or conclusion here. The decision-transfer and filter-transfer lines likewise remain separate deliveries.
+
+## 129. Rank-two sources, exact rational replay and audit boundary
+
+The byte-preserved author sources are the [thermal rank-two proof](../../wu-phase-complete-orbit-20261205/all-rank-two/proof.txt), [all-ratio proof](../../wu-phase-complete-orbit-20261205/all-rank-two/all-rank-two.txt), [original thermal replay](../../wu-phase-complete-orbit-20261205/all-rank-two/thermal-replay-original.py) and its [recorded output](../../wu-phase-complete-orbit-20261205/all-rank-two/thermal-replay-original-output.txt). The original script's mutable-HEAD guard predates #448. The [pinned replay adapter](../../wu-phase-complete-orbit-20261205/all-rank-two/thermal-replay-pinned.py) reads the same three immutable blobs at `421d8ffe00c880fb37aded0665bc8961088cc540` while retaining every mathematical assertion; its [fresh output](../../wu-phase-complete-orbit-20261205/all-rank-two/thermal-replay-output.txt) passes. No repository reset is needed. The concise [all-ratio replay](../../wu-phase-complete-orbit-20261205/all-rank-two/replay.py) and [output](../../wu-phase-complete-orbit-20261205/all-rank-two/replay-output.txt) verify the degree residual identity, complete slack table, actual supported cold coefficients, Jensen square, six exact costs, rational floor and both endpoint computations. For each nonzero slack it computes positive exact Bernstein coefficients after substituting $r=7/4+(7/3-7/4)t$, $0le tle1$; this certifies the whole closed interval. These checks contain no floating-point acceptance criterion. The universal conclusions and equality cases are proved in §§125–128.
+
+The completed [independent CLI audit](../../wu-phase-complete-orbit-20261205/all-rank-two/independent-audit.txt) approves the full complex rank-two theorem and exact minimum. Its [replay](../../wu-phase-complete-orbit-20261205/all-rank-two/independent-replay.py), [recorded exact output](../../wu-phase-complete-orbit-20261205/all-rank-two/independent-replay-output.txt), [pinned source excerpts](../../wu-phase-complete-orbit-20261205/all-rank-two/pinned-sections.txt) and [original-equation excerpts](../../wu-phase-complete-orbit-20261205/all-rank-two/wu-v1-equations.txt) retain its normalization, fermionic-swap, inherited-cut and ratio checks. The archived independent script retains its original research-directory execution layout; its recorded run is not represented as a new run from this publication checkout. The report names the earlier input hash `f6012ed266988b84c3cdd89ac2a34b12e391f6487012618d9038400eae61bffc`, while its final replay records the current corrected author input. The [audited variant](../../wu-phase-complete-orbit-20261205/all-rank-two/audited-ratio-input.txt) is reconstructed exactly by that hash: it differs only by the two smaller triangle entries. Those entries remain valid lower bounds but were not the exact costs. Equation (127.8) and the publication replay derive the exact values directly from (109.2). The full [integration amendments](../../wu-phase-complete-orbit-20261205/all-rank-two/amendments.txt) preserve this qualification without rewriting the audit verdict. Its optional stronger global margin is not needed for Theorem 128.1.
+
+The supplied Pro broker completed task `3fb75504-40a3-42da-9b3f-8e1514bf521d`, observed model `gpt_6_pro`, effort `pro`, terminal `stop` and `[DONE]`. Its [scoped rank-two verdict](../../wu-phase-complete-orbit-20261205/all-rank-two/oracle-rank-two-audit.txt) accepts the central argument conditional on the inherited occupation, six-cost, triangle and one-mode inputs. It alleges that the author's auxiliary $L=bz-cy$ expansion is false, but substitutes $-ar d xar L$ for the author's literal $-dxar L$. Exact expansion in all sixteen real variables proves the original formula. At its example $u=(0,0,1,i)$, $v=(1,i,0,0)$ both the actual sum and the original expansion equal $4$; only the altered conjugation gives $0$. The replay checks both this distinction and the three-square identity (125.1), which alone supplies the manuscript proof. The allegation is retained and resolved, not silently treated as a confirmed source error. The [audit receipt](../../wu-phase-complete-orbit-20261205/all-rank-two/audit-receipt.json) pins the complete local stream and request hashes, terminal metadata and the precise excerpt boundaries. The shared request and stream also discuss the separately reserved thin-tail extension; that discussion is omitted from this public rank-two excerpt and supplies no premise here. No additional Pro verdict is asserted.
+
+Wu's [arXiv abstract page](https://arxiv.org/abs/2610.33686), checked 5 December 2026, still advertises v1. The physical model, coefficient and one-mode inequality are from [Wu v1, (3.54)–(3.55), Theorem 3.1 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54). The inherited Theory results and source licenses are pinned in §124. The complex transition certificate, thermal fixed-$q$ minimum, variable-ratio degree certificate and all-rank-two exclusion are repository-derived deductions from those exact inputs; no exhaustive literature-priority claim is made. The worker proof, independent CLI review and supplied Pro review retain their distinct scopes and attribution. The new formalization candidates for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are Lemma 125.1, Theorem 126.1, the supported coefficients and complete adjusted slack certificate of Theorem 127.1, and Theorem 128.1's exact all-ratio exclusion. Native intake retains these as outstanding claims. No main trureturing mutation, Lean proof, frozen membership or official all-density Wu acceptance is asserted; the unrestricted original conclusion remains open.
+
+## 追加锚（本行以下为增补区）

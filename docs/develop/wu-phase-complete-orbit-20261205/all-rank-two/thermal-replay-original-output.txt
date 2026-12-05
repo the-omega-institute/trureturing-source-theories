@@ -1,0 +1,17 @@
+Pinned source HEAD: 421d8ffe00c880fb37aded0665bc8961088cc540
+source sha256 WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md 4646f1cd059e640a57a81ec896d06fe0d385819c68e3d1a3263d0915241010af bytes match pinned Git object
+source sha256 WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md 63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6 bytes match pinned Git object
+source sha256 WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511 bytes match pinned Git object
+PASS: full complex 16-real-variable CAR transition identity = three squares
+PASS: both nonnegative warm identities, with exact degree-equation residuals
+PASS: exact supported cold weights and same-occupation Jensen square
+PASS: B = 62189/1491308 >0; qstar = 11/1547
+PASS: strict floor m > 36097261857/75597528301568 > 19/40000; excess = 117772446097/47248455188480000
+PASS: fixed-spectrum full entropy identity
+PASS exact physical fixture product {"Ew": "0", "T1_gap": "0", "cold_gap": "0", "q": "400/10201", "s_decimal": "0", "signed_minus_unsigned": "0", "transition_margin": "0"}
+PASS exact physical fixture high-null-open {"Ew": "1922/231361", "T1_gap": "8971931681276292566857/1437713378468864573198031", "cold_gap": "484838993381722156696/205387625495552081885433", "q": "905174488/21241022049", "s_decimal": "0.00369216169632", "signed_minus_unsigned": "-111108225761280000/1342402781016680273761", "transition_margin": "707549326327/24075518435761"}
+PASS exact physical fixture low-null-open {"Ew": "841/708964", "T1_gap": "58188188285778261247021/43875667386440181513280332", "cold_gap": "26299109314536901144/120537547764945553607913", "q": "645973841/16272318969", "s_decimal": "0.000527216865423", "signed_minus_unsigned": "-9305611983360000/787827109574807539921", "transition_margin": "6594112800/18443769533641"}
+PASS: complex signed fixture lies strictly inside requested q,s rectangle
+PASS exact physical fixture complex-physical {"Ew": "156896188797594310188642574887317709556288/44661886264543284765362421317800120406640625", "T1_gap": "45568576028343153487646325534494907486723205168/16651157070350879229215775452651465490846604296875", "cold_gap": "1728894942312474707605475840234761340540928/1811680673523107303798909308307198943623828125", "q": "577515508810673/14242538025831025", "s_decimal": "0.00154265060643", "signed_minus_unsigned": "-4484139841314198588795610844233728/92737606341336028098392992436690978125", "transition_margin": "499160316810303910382663399297819556785152/44661886264543284765362421317800120406640625"}
+PASS: product attainment for every q; unique equality follows from Ew=0
+ALL EXACT REPLAY CHECKS PASSED. Universal inequalities are the analytic proof in proof.txt.

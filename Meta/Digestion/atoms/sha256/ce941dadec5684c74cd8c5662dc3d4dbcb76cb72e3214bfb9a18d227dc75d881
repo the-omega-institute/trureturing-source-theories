@@ -1,0 +1,18 @@
+**Lemma 125.1 (three complex squares).** For arbitrary vectors $u,v\in\mathbb C^4$, define
+
+$$
+\mathcal S(u,v)=|\langle u,J_wv\rangle|^2+|\langle v,J_wu\rangle|^2+|\langle u,J_cv\rangle|^2+|\langle v,J_cu\rangle|^2.
+$$
+
+Then $\mathcal S(u,v)\le\|u\|^2\|v\|^2$. In particular, for any two orthonormal supported eigenvectors this sum is at most one, retaining every complex phase and the parity sign of $J_c$.
+
+Proof. Write $u=(a,b,c,d)$ and $v=(x,y,z,t)$. The four amplitudes in order are $\bar a z+\bar b t$, $\bar x c+\bar y d$, $\bar a y-\bar c t$, $\bar x b-\bar z d$. Direct complex expansion gives
+
+$$
+\|u\|^2\|v\|^2-\mathcal S(u,v)
+=|at-dx-bz+cy|^2+|\bar a x+\bar d t|^2+|\bar b y+\bar c z|^2\ge0.
+\tag{125.1}
+$$
+
+This identity is valid before orthogonality or normalization is imposed. The two minus signs in the cold amplitudes are exactly those of $Z\otimes e$. No unsigned replacement or independent Gram relaxation enters the proof. $\square$
+
