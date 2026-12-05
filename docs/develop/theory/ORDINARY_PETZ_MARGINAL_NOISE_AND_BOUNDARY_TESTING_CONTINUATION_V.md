@@ -3235,3 +3235,142 @@ The task brief reports independent approvals for the finite commuting-input and 
 The iteration reaches finite commuting-input recovery, its finite-relative-entropy separable type-I limit and conditional physical decision comparisons while retaining all returned coherences. It does not prove an $\infty-\infty$ extension, a type-III result, the stronger binary coefficient for general quantum CPTP input, or a quadratic lower bound for the actual mixed-source entropy problem. Uniformly bounded-output compression in the strict-excess class, a strict above-six seed and unrestricted $C(2)=6$ remain open. The new propositions remain outstanding ledger claims, without Lean/kernel verification, frozen coverage or official formal acceptance. The parent owns scope and integration; this worker owns this append and ingestion of this volume only.
 
 ## 追加锚（本行以下为增补区）
+
+## 431. Actual trace bounds and likelihood sufficiency
+
+Let $\rho,\sigma$ be finite-dimensional density matrices with $[\rho,\sigma]=0$ and $\operatorname{supp}\rho\subseteq p_\sigma=\operatorname{supp}\sigma$. Let $\Phi$ be any CPTP map, $X=\Phi(\rho)$, $S=\Phi(\sigma)$, and
+
+$$
+\mathcal R(Z)=\sqrt\sigma\,\Phi^*(S^{-1/2}ZS^{-1/2})\sqrt\sigma,
+\qquad a=D(\rho\Vert\sigma)-D(X\Vert S).
+$$
+
+As in §423, all maps are restricted to the entire positive supports, inverse powers are supported inverses, and an arbitrary fixed reset completes $\mathcal R$ to an ambient CPTP map. Thus singular references are allowed, $\mathcal R(S)=\sigma$, and $\mathcal R(X)$ is a normalized state. Logarithms are natural and every trace norm below is unhalved. Resolve the likelihood into its distinct values:
+
+$$
+\begin{aligned}
+A=\sigma^{-1}\rho&=\sum_i\lambda_iP_i,&
+\sigma_i&=\sigma P_i,&s_i&=\operatorname{Tr}\sigma_i>0,\\
+T_i&=\Phi(\sigma_i),&E_i&=S^{-1/2}T_iS^{-1/2},&
+J_{ij}&=\operatorname{Tr}T_iE_j,\\
+m&=\min_i\lambda_i,&M&=\max_i\lambda_i,&
+H_J&=\frac12\sum_{ij}J_{ij}(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2.
+\end{aligned}
+$$
+
+Here $\lambda_i\ge0$, $\sum_i s_i\lambda_i=1$, and $0\le m\le1\le M$. The $E_i$ form a POVM on $\operatorname{supp}S$; §424 gives $J_{ij}=J_{ji}\ge0$, $\sum_jJ_{ij}=s_i$, and $1-f(\rho,\mathcal R(X))\le H_J\le a$.
+
+**Lemma 431.1 (geometric contraction).** On the real space of supported Hermitian matrices define
+
+$$
+\langle F,G\rangle_\sigma=\operatorname{Tr}\sqrt\sigma F\sqrt\sigma G,
+\qquad
+K(F)=\Phi^*\!\left(S^{-1/2}\Phi(\sqrt\sigma F\sqrt\sigma)S^{-1/2}\right).
+$$
+
+Then $K$ is self-adjoint and $0\le K\le I$ for this inner product, and
+
+$$
+\|\rho-\mathcal R(X)\|_1^2
+\le\|(I-K)A\|_\sigma^2
+\le\langle A,(I-K)A\rangle_\sigma
+=\frac12\sum_{ij}J_{ij}(\lambda_i-\lambda_j)^2.
+\tag{431.1}
+$$
+
+Proof. For $U_F=S^{-1/4}\Phi(\sqrt\sigma F\sqrt\sigma)S^{-1/4}$, adjoint substitution gives $\langle F,KG\rangle_\sigma=\operatorname{Tr}U_FU_G$, proving self-adjointness and positivity. The map $K$ is completely positive and unital, hence contracts the operator norm on Hermitian matrices. Its real eigenvalues therefore lie in $[0,1]$, so $(I-K)^2\le I-K$. The actual residual is $\sqrt\sigma(I-K)A\sqrt\sigma$. A Hermitian trace-norm dual witness $\|F\|_\infty\le1$ satisfies $\|F\|_\sigma^2\le\operatorname{Tr}\sigma F^2\le1$, by scalar AM–GM in an eigenbasis of $\sigma$. Cauchy–Schwarz proves the first inequality. Finally $K(P_j)=\Phi^*(E_j)$, so expansion using $[A,\sigma]=0$, symmetry and the reference marginals of $J$ proves the last identity. $\square$
+
+**Theorem 431.2 (arbitrary likelihoods with a relative cap).** In the above setting,
+
+$$
+\|\rho-\mathcal R(X)\|_1^2\le\frac{6M^2}{2M+m}\,a.
+\tag{431.2}
+$$
+
+In particular $\rho\le2\sigma$ implies $\|\rho-\mathcal R(X)\|_1^2\le6a$. The coefficient in (431.2) tends to two when $m,M\to1$.
+
+Proof. First suppose all likelihoods are positive. In the actual BKM variational comparison (424.4)–(424.6), retain $\min_i r_i(t)=1-t+tm$ in place of $1-t$. The nonnegative variational losses then give
+
+$$
+\begin{aligned}
+a&\ge\frac12\sum_{ij}J_{ij}(\lambda_i-\lambda_j)^2 I_m(\lambda_i,\lambda_j),\\
+I_m(x,y)&=\int_0^\infty\frac{1+mu}{(1+xu)^2(1+yu)^2}\,du
+\ge\int_0^\infty\frac{1+mu}{(1+Mu)^4}\,du
+=\frac{2M+m}{6M^2}.
+\end{aligned}
+$$
+
+The substitution is $u=t/(1-t)$; the Bregman weight before substitution is $(1-t)(1-t+tm)$. Combining with (431.1) proves the claim. For zero likelihoods use $(1-\varepsilon)\rho+\varepsilon\sigma$: the supports and $J$ stay fixed, $m,M$ converge to their stated values, and both actual divergences and the recovered state are continuous. This also avoids assigning an integral to a coincident zero pair. $\square$
+
+**Theorem 431.3 (cap-free two-likelihood trace bound).** If $A$ has at most two values, then
+
+$$
+\|\rho-\mathcal R(X)\|_1^2
+\le C_*a,\qquad C_*=\frac83\left(1+\frac4{\sqrt{13}}\right)<6.
+\tag{431.3}
+$$
+
+Proof. A single likelihood, or a group of zero reference mass, gives $\rho=\sigma$ and exact recovery. Otherwise write $A=\beta I+(\alpha-\beta)P$ with $\alpha>\beta\ge0$, $s=\operatorname{Tr}\sigma P\in(0,1)$, $p=\alpha s$, $c=\sqrt{\beta/\alpha}$ and $J=\operatorname{Tr}\sigma P(I-K(P))$, the single cross weight between the groups. The actual two-likelihood BKM comparison (425.3), including its zero-likelihood limit, says
+
+$$
+a\ge\frac{J(\alpha-\beta)^2}{\alpha(1+c)}.
+$$
+
+Lemma 431.1 gives $\|\rho-\mathcal R(X)\|_1^2\le(\alpha-\beta)^2J$. For a second estimate put $\omega=\sigma P/s$ and $\Gamma=\mathcal R\Phi(\omega)$. These are densities, $P\Gamma P\le\omega$ because $\mathcal R\Phi(\sigma P)\le\sigma$, and
+
+$$
+\rho-\mathcal R(X)=(\alpha-\beta)s(\omega-\Gamma),
+\qquad r=\operatorname{Tr}(I-P)\Gamma=J/s\in[0,1].
+$$
+
+Thus $\|\omega-P\Gamma P\|_1=r$. For any density $\tau$ with $\operatorname{Tr}(I-P)\tau=r$, one has $\|\tau-P\tau P\|_1\le\sqrt{4r-3r^2}$. For a pure state the nonzero two-dimensional block of the difference is $\left(\begin{smallmatrix}0&\sqrt{r(1-r)}\\\sqrt{r(1-r)}&r\end{smallmatrix}\right)$, with that trace norm; convexity and concavity of $r\mapsto\sqrt{4r-3r^2}$ prove the mixed case. The triangle inequality and Cauchy–Schwarz on $(\sqrt{3r},\sqrt{4-3r})$ and $(1/\sqrt3,1)$ give
+
+$$
+\|\omega-\Gamma\|_1^2
+\le r\bigl(\sqrt r+\sqrt{4-3r}\bigr)^2
+\le\frac{16}{3}r.
+$$
+
+Consequently the squared residual is at most $(16/3)s(\alpha-\beta)^2J$. Combining the two estimates with the entropy comparison bounds it by $(1+c)\min\{\alpha,Lp\}a$, where $L=16/3$. If $c=0$, normalization gives $p=1$, and the coefficient is at most $L$. If $c>0$, normalization gives $\alpha=p+(1-p)/c^2$, so the increasing affine function $Lp$ and the decreasing one $p+(1-p)/c^2$ cross at $p=[1+(L-1)c^2]^{-1}$. Hence
+
+$$
+(1+c)\min\{\alpha,Lp\}
+\le\frac{16(1+c)}{3+13c^2}
+\le\frac83\left(1+\frac4{\sqrt{13}}\right).
+$$
+
+The last maximum on $[0,1]$ occurs at $c=4/\sqrt{13}-1$. Finally $4/\sqrt{13}<5/4$, since $256<325$, proves $C_*<6$. All estimates concern the full actual returned state. $\square$
+
+**Theorem 431.4 (exact and quantitative likelihood sufficiency).** For the distinct likelihood groups above, the following are equivalent: $a=0$; $\mathcal R(X)=\rho$; $H_J=0$; $J_{ij}=0$ for $i\ne j$; the supports of the $T_i$ are mutually orthogonal; and the same ordinary map exactly recovers every class mixture,
+
+$$
+\mathcal R\Phi\left(\sum_i w_i\frac{\sigma_i}{s_i}\right)
+=\sum_i w_i\frac{\sigma_i}{s_i}
+\qquad(w_i\ge0,\ \sum_iw_i=1).
+\tag{431.4}
+$$
+
+In this case the fixed output POVM $(E_i)$ perfectly distinguishes the class preparations $T_i/s_i$. For at least two groups define
+
+$$
+g=\min_{i\ne j}|\sqrt{\lambda_i}-\sqrt{\lambda_j}|>0,
+\qquad
+g_{\rm rel}^2=\min_{i<j}\frac{(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2}{\lambda_i+\lambda_j}>0.
+$$
+
+The same POVM, without an exactness assumption, has reference and source misclassification probabilities respectively bounded by
+
+$$
+\sum_{i\ne j}J_{ij}\le\frac{2a}{g^2},
+\qquad
+\sum_{i\ne j}\lambda_iJ_{ij}\le\frac{a}{g_{\rm rel}^2}.
+\tag{431.5}
+$$
+
+Proof. The sandwich $1-f\le H_J\le a$ shows that $a=0$ implies exact recovery and $H_J=0$. Conversely exact recovery, together with $\mathcal R(S)=\sigma$, gives $a=0$ by data processing in both directions. Distinct likelihoods make $H_J=0$ equivalent to all off-diagonal $J_{ij}$ vanishing. Write $U_i=S^{-1/4}T_iS^{-1/4}\ge0$. Since $J_{ij}=\operatorname{Tr}U_iU_j$, vanishing is equivalent to pairwise orthogonal supports of the $U_i$. Their support projections then commute with $\sum_iU_i=S^{1/2}$, so multiplication by $S^{1/4}$ preserves each support, giving orthogonal supports of the $T_i$. Conversely orthogonal $T_i$ reduce $S$ and give $J_{ij}=0$ directly.
+
+When these conditions hold, $\langle P_i,(I-K)P_i\rangle_\sigma=s_i-J_{ii}=0$ and $I-K\ge0$, hence $K(P_i)=P_i$. Thus $\mathcal R(T_i)=\sigma_i$, proving (431.4) by linearity; (431.4) in turn recovers $\rho$ by choosing $w_i=\lambda_i s_i$. Also $\operatorname{Tr}(T_i/s_i)E_j=J_{ij}/s_i=\delta_{ij}$. Finally $H_J=\sum_{i<j}J_{ij}(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2\le a$ and symmetry give both bounds in (431.5). The label priors are $s_i$ for the reference and $\lambda_i s_i$ for the source. A zero likelihood is included among the distinct groups; arbitrary mixtures in (431.4) use the fixed states $\sigma_i/s_i$. $\square$
+
+For the actual retained partial trace $\Phi=\operatorname{Tr}_E$, put $P_R=\operatorname{Tr}_E\rho$ and $Q_R=\operatorname{Tr}_E\sigma$. Then $a=\Delta=D(\rho\Vert\sigma)-D(P_R\Vert Q_R)$ and the returned state in (431.2)–(431.3) is exactly the ordinary benchmark $Y=\sqrt\sigma[I_E\otimes Q_R^{-1/2}P_RQ_R^{-1/2}]\sqrt\sigma$. Thus both trace bounds and the likelihood sufficiency statement apply to this physical experiment in every retained dimension under the stated commuting-input hypotheses.
+
+## 追加锚（本行以下为增补区）

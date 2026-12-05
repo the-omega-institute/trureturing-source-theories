@@ -1,0 +1,39 @@
+**Theorem 431.3 (cap-free two-likelihood trace bound).** If $A$ has at most two values, then
+
+$$
+\|\rho-\mathcal R(X)\|_1^2
+\le C_*a,\qquad C_*=\frac83\left(1+\frac4{\sqrt{13}}\right)<6.
+\tag{431.3}
+$$
+
+Proof. A single likelihood, or a group of zero reference mass, gives $\rho=\sigma$ and exact recovery. Otherwise write $A=\beta I+(\alpha-\beta)P$ with $\alpha>\beta\ge0$, $s=\operatorname{Tr}\sigma P\in(0,1)$, $p=\alpha s$, $c=\sqrt{\beta/\alpha}$ and $J=\operatorname{Tr}\sigma P(I-K(P))$, the single cross weight between the groups. The actual two-likelihood BKM comparison (425.3), including its zero-likelihood limit, says
+
+$$
+a\ge\frac{J(\alpha-\beta)^2}{\alpha(1+c)}.
+$$
+
+Lemma 431.1 gives $\|\rho-\mathcal R(X)\|_1^2\le(\alpha-\beta)^2J$. For a second estimate put $\omega=\sigma P/s$ and $\Gamma=\mathcal R\Phi(\omega)$. These are densities, $P\Gamma P\le\omega$ because $\mathcal R\Phi(\sigma P)\le\sigma$, and
+
+$$
+\rho-\mathcal R(X)=(\alpha-\beta)s(\omega-\Gamma),
+\qquad r=\operatorname{Tr}(I-P)\Gamma=J/s\in[0,1].
+$$
+
+Thus $\|\omega-P\Gamma P\|_1=r$. For any density $\tau$ with $\operatorname{Tr}(I-P)\tau=r$, one has $\|\tau-P\tau P\|_1\le\sqrt{4r-3r^2}$. For a pure state the nonzero two-dimensional block of the difference is $\left(\begin{smallmatrix}0&\sqrt{r(1-r)}\\\sqrt{r(1-r)}&r\end{smallmatrix}\right)$, with that trace norm; convexity and concavity of $r\mapsto\sqrt{4r-3r^2}$ prove the mixed case. The triangle inequality and Cauchy–Schwarz on $(\sqrt{3r},\sqrt{4-3r})$ and $(1/\sqrt3,1)$ give
+
+$$
+\|\omega-\Gamma\|_1^2
+\le r\bigl(\sqrt r+\sqrt{4-3r}\bigr)^2
+\le\frac{16}{3}r.
+$$
+
+Consequently the squared residual is at most $(16/3)s(\alpha-\beta)^2J$. Combining the two estimates with the entropy comparison bounds it by $(1+c)\min\{\alpha,Lp\}a$, where $L=16/3$. If $c=0$, normalization gives $p=1$, and the coefficient is at most $L$. If $c>0$, normalization gives $\alpha=p+(1-p)/c^2$, so the increasing affine function $Lp$ and the decreasing one $p+(1-p)/c^2$ cross at $p=[1+(L-1)c^2]^{-1}$. Hence
+
+$$
+(1+c)\min\{\alpha,Lp\}
+\le\frac{16(1+c)}{3+13c^2}
+\le\frac83\left(1+\frac4{\sqrt{13}}\right).
+$$
+
+The last maximum on $[0,1]$ occurs at $c=4/\sqrt{13}-1$. Finally $4/\sqrt{13}<5/4$, since $256<325$, proves $C_*<6$. All estimates concern the full actual returned state. $\square$
+

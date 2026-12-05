@@ -1,0 +1,22 @@
+**Theorem 431.2 (arbitrary likelihoods with a relative cap).** In the above setting,
+
+$$
+\|\rho-\mathcal R(X)\|_1^2\le\frac{6M^2}{2M+m}\,a.
+\tag{431.2}
+$$
+
+In particular $\rho\le2\sigma$ implies $\|\rho-\mathcal R(X)\|_1^2\le6a$. The coefficient in (431.2) tends to two when $m,M\to1$.
+
+Proof. First suppose all likelihoods are positive. In the actual BKM variational comparison (424.4)–(424.6), retain $\min_i r_i(t)=1-t+tm$ in place of $1-t$. The nonnegative variational losses then give
+
+$$
+\begin{aligned}
+a&\ge\frac12\sum_{ij}J_{ij}(\lambda_i-\lambda_j)^2 I_m(\lambda_i,\lambda_j),\\
+I_m(x,y)&=\int_0^\infty\frac{1+mu}{(1+xu)^2(1+yu)^2}\,du
+\ge\int_0^\infty\frac{1+mu}{(1+Mu)^4}\,du
+=\frac{2M+m}{6M^2}.
+\end{aligned}
+$$
+
+The substitution is $u=t/(1-t)$; the Bregman weight before substitution is $(1-t)(1-t+tm)$. Combining with (431.1) proves the claim. For zero likelihoods use $(1-\varepsilon)\rho+\varepsilon\sigma$: the supports and $J$ stay fixed, $m,M$ converge to their stated values, and both actual divergences and the recovered state are continuous. This also avoids assigning an integral to a coincident zero pair. $\square$
+

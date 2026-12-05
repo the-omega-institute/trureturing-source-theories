@@ -1,0 +1,20 @@
+**Lemma 431.1 (geometric contraction).** On the real space of supported Hermitian matrices define
+
+$$
+\langle F,G\rangle_\sigma=\operatorname{Tr}\sqrt\sigma F\sqrt\sigma G,
+\qquad
+K(F)=\Phi^*\!\left(S^{-1/2}\Phi(\sqrt\sigma F\sqrt\sigma)S^{-1/2}\right).
+$$
+
+Then $K$ is self-adjoint and $0\le K\le I$ for this inner product, and
+
+$$
+\|\rho-\mathcal R(X)\|_1^2
+\le\|(I-K)A\|_\sigma^2
+\le\langle A,(I-K)A\rangle_\sigma
+=\frac12\sum_{ij}J_{ij}(\lambda_i-\lambda_j)^2.
+\tag{431.1}
+$$
+
+Proof. For $U_F=S^{-1/4}\Phi(\sqrt\sigma F\sqrt\sigma)S^{-1/4}$, adjoint substitution gives $\langle F,KG\rangle_\sigma=\operatorname{Tr}U_FU_G$, proving self-adjointness and positivity. The map $K$ is completely positive and unital, hence contracts the operator norm on Hermitian matrices. Its real eigenvalues therefore lie in $[0,1]$, so $(I-K)^2\le I-K$. The actual residual is $\sqrt\sigma(I-K)A\sqrt\sigma$. A Hermitian trace-norm dual witness $\|F\|_\infty\le1$ satisfies $\|F\|_\sigma^2\le\operatorname{Tr}\sigma F^2\le1$, by scalar AM–GM in an eigenbasis of $\sigma$. Cauchy–Schwarz proves the first inequality. Finally $K(P_j)=\Phi^*(E_j)$, so expansion using $[A,\sigma]=0$, symmetry and the reference marginals of $J$ proves the last identity. $\square$
+

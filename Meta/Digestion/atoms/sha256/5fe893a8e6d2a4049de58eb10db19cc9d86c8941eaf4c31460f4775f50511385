@@ -1,0 +1,32 @@
+**Theorem 431.4 (exact and quantitative likelihood sufficiency).** For the distinct likelihood groups above, the following are equivalent: $a=0$; $\mathcal R(X)=\rho$; $H_J=0$; $J_{ij}=0$ for $i\ne j$; the supports of the $T_i$ are mutually orthogonal; and the same ordinary map exactly recovers every class mixture,
+
+$$
+\mathcal R\Phi\left(\sum_i w_i\frac{\sigma_i}{s_i}\right)
+=\sum_i w_i\frac{\sigma_i}{s_i}
+\qquad(w_i\ge0,\ \sum_iw_i=1).
+\tag{431.4}
+$$
+
+In this case the fixed output POVM $(E_i)$ perfectly distinguishes the class preparations $T_i/s_i$. For at least two groups define
+
+$$
+g=\min_{i\ne j}|\sqrt{\lambda_i}-\sqrt{\lambda_j}|>0,
+\qquad
+g_{\rm rel}^2=\min_{i<j}\frac{(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2}{\lambda_i+\lambda_j}>0.
+$$
+
+The same POVM, without an exactness assumption, has reference and source misclassification probabilities respectively bounded by
+
+$$
+\sum_{i\ne j}J_{ij}\le\frac{2a}{g^2},
+\qquad
+\sum_{i\ne j}\lambda_iJ_{ij}\le\frac{a}{g_{\rm rel}^2}.
+\tag{431.5}
+$$
+
+Proof. The sandwich $1-f\le H_J\le a$ shows that $a=0$ implies exact recovery and $H_J=0$. Conversely exact recovery, together with $\mathcal R(S)=\sigma$, gives $a=0$ by data processing in both directions. Distinct likelihoods make $H_J=0$ equivalent to all off-diagonal $J_{ij}$ vanishing. Write $U_i=S^{-1/4}T_iS^{-1/4}\ge0$. Since $J_{ij}=\operatorname{Tr}U_iU_j$, vanishing is equivalent to pairwise orthogonal supports of the $U_i$. Their support projections then commute with $\sum_iU_i=S^{1/2}$, so multiplication by $S^{1/4}$ preserves each support, giving orthogonal supports of the $T_i$. Conversely orthogonal $T_i$ reduce $S$ and give $J_{ij}=0$ directly.
+
+When these conditions hold, $\langle P_i,(I-K)P_i\rangle_\sigma=s_i-J_{ii}=0$ and $I-K\ge0$, hence $K(P_i)=P_i$. Thus $\mathcal R(T_i)=\sigma_i$, proving (431.4) by linearity; (431.4) in turn recovers $\rho$ by choosing $w_i=\lambda_i s_i$. Also $\operatorname{Tr}(T_i/s_i)E_j=J_{ij}/s_i=\delta_{ij}$. Finally $H_J=\sum_{i<j}J_{ij}(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2\le a$ and symmetry give both bounds in (431.5). The label priors are $s_i$ for the reference and $\lambda_i s_i$ for the source. A zero likelihood is included among the distinct groups; arbitrary mixtures in (431.4) use the fixed states $\sigma_i/s_i$. $\square$
+
+For the actual retained partial trace $\Phi=\operatorname{Tr}_E$, put $P_R=\operatorname{Tr}_E\rho$ and $Q_R=\operatorname{Tr}_E\sigma$. Then $a=\Delta=D(\rho\Vert\sigma)-D(P_R\Vert Q_R)$ and the returned state in (431.2)–(431.3) is exactly the ordinary benchmark $Y=\sqrt\sigma[I_E\otimes Q_R^{-1/2}P_RQ_R^{-1/2}]\sqrt\sigma$. Thus both trace bounds and the likelihood sufficiency statement apply to this physical experiment in every retained dimension under the stated commuting-input hypotheses.
+

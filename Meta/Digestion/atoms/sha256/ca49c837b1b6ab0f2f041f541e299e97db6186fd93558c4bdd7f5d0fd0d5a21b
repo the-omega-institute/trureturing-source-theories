@@ -1,0 +1,24 @@
+## 431. Actual trace bounds and likelihood sufficiency
+
+Let $\rho,\sigma$ be finite-dimensional density matrices with $[\rho,\sigma]=0$ and $\operatorname{supp}\rho\subseteq p_\sigma=\operatorname{supp}\sigma$. Let $\Phi$ be any CPTP map, $X=\Phi(\rho)$, $S=\Phi(\sigma)$, and
+
+$$
+\mathcal R(Z)=\sqrt\sigma\,\Phi^*(S^{-1/2}ZS^{-1/2})\sqrt\sigma,
+\qquad a=D(\rho\Vert\sigma)-D(X\Vert S).
+$$
+
+As in §423, all maps are restricted to the entire positive supports, inverse powers are supported inverses, and an arbitrary fixed reset completes $\mathcal R$ to an ambient CPTP map. Thus singular references are allowed, $\mathcal R(S)=\sigma$, and $\mathcal R(X)$ is a normalized state. Logarithms are natural and every trace norm below is unhalved. Resolve the likelihood into its distinct values:
+
+$$
+\begin{aligned}
+A=\sigma^{-1}\rho&=\sum_i\lambda_iP_i,&
+\sigma_i&=\sigma P_i,&s_i&=\operatorname{Tr}\sigma_i>0,\\
+T_i&=\Phi(\sigma_i),&E_i&=S^{-1/2}T_iS^{-1/2},&
+J_{ij}&=\operatorname{Tr}T_iE_j,\\
+m&=\min_i\lambda_i,&M&=\max_i\lambda_i,&
+H_J&=\frac12\sum_{ij}J_{ij}(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2.
+\end{aligned}
+$$
+
+Here $\lambda_i\ge0$, $\sum_i s_i\lambda_i=1$, and $0\le m\le1\le M$. The $E_i$ form a POVM on $\operatorname{supp}S$; §424 gives $J_{ij}=J_{ji}\ge0$, $\sum_jJ_{ij}=s_i$, and $1-f(\rho,\mathcal R(X))\le H_J\le a$.
+
