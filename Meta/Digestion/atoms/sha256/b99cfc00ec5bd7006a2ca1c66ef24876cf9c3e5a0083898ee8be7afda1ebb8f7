@@ -1,0 +1,44 @@
+**Theorem 94.2 (sharp positive block-product time infimum).** Fix (88.1), a partition $\mathcal P$, and $1<p<r<\infty$. Let $t_\mathcal P(p,r)$ be the maximum of the unique crossing times of
+
+$$
+\begin{aligned}
+e^{-4t}&\le\frac{p-1}{r-1},\\
+e^{-2|S|t}\prod_{j\in E_\Lambda(S)}
+\left[m_j^2+(1-m_j^2)e^{-4t}\right]
+&\le\frac{B_{\sum_{i\in S}\beta_i}(p)}
+{B_{\sum_{i\in S}\beta_i}(r)}
+\quad(\Lambda\in\mathcal P,\ \varnothing\ne S\subseteq\Lambda).
+\end{aligned} \tag{94.5}
+$$
+
+For every fixed $t>t_\mathcal P$, the norm inequality $\|P_tX\|_{r,D}\le\|X\|_{p,D}$ holds on a neighborhood of the scalar identity among positive physical block products, strictly away from scalars. For every $0\le t<t_\mathcal P$, faithful physical block products arbitrarily close to $I$ violate it. Thus (94.5) gives the exact local time infimum. A general endpoint assertion at $t=t_\mathcal P$ is not part of this theorem.
+
+Proof. A normalized block-product tangent is a sum of centered Hermitian observables supported within individual blocks. For a fixed nonempty flip set $S$, write $x\in\{0,1\}^S$ for target bits, $y=1-x$ for source bits, and $w\in\{0,1\}^{\Lambda\setminus S}$ for common unflipped bits. The oriented letter at $i\in S$ is $E_{x_i y_i}$. The sole entries of $K_{S,\Lambda}$ join $(y,w)$ to $(x,w)$ and equal
+
+$$
+(-1)^{\sum_{i\in S,\ i<j\in\Lambda,\ \varepsilon_{ij}=-1}v_j},
+\qquad v_j=\begin{cases}x_j,&j\in S,\\w_j,&j\notin S.\end{cases}
+\tag{94.6}
+$$
+
+Every earlier $Z_j$ multiplies the flipped matrix unit on its left in the increasing-order product, giving $(-1)^{x_j}$; at an unflipped site it evaluates on $w_j$. Choose one representative of each complementary pair $x,y$ and pair its actual matrix adjoint with it to obtain both real and imaginary Hermitian directions. Using the actual adjoint accounts for any fixed sign from reversing the ordered product. Distinct such pairs, or distinct flip sets, have disjoint unordered pairs of matrix entries. At a fixed unflipped occupation $x$, the two endpoint Gibbs masses are $A d(x)$ and $B d(x)$, where $A,B$ are products of the flipped-site masses and $d(x)$ is the product mass of the other sites. Lemma 89.1 and homogeneity of its divided difference give the entry coefficient
+
+$$
+d(x)\sqrt{AB}\,B_b(u),\qquad
+b=|\log(A/B)|=\left|\sum_{i\in S}\pm\beta_i\right|.
+\tag{94.7}
+$$
+
+This includes equal endpoint masses by the same continuous value. The internal parity on unflipped occupations has absolute value one. After removing this fixed parity, the centered occupation products indexed by $U\subseteq\Lambda\setminus S$ form an orthogonal basis of all entry amplitudes: two different products have a centered factor occurring exactly once under the product Gibbs expectation. Every off-diagonal Hermitian entry determines a unique nonempty flip set, an unordered complementary pair on that set, and the common unflipped bits. The occupation products span all complex amplitudes on those bits; real and imaginary Hermitian combinations give both real coordinates. Together with the centered diagonal occupation basis they therefore exhaust the full real centered Hermitian tangent of a block. Orthogonality follows from entry support and product Gibbs centering, so it persists for coincident Bohr frequencies and zero biases. By (94.2), the same basis is orthogonal at the output. For each orientation and $U$, the ratio of output to input quadratic weights is exactly
+
+$$
+\frac{B_b(r)}{B_b(p)}e^{-2(|S|+2|U|)t}
+\prod_{j\in E_\Lambda(S)}
+\left[m_j^2+(1-m_j^2)e^{-4t}\right].
+\tag{94.8}
+$$
+
+It is largest over $U$ at $U=\varnothing$. The ratio $B_b(r)/B_b(p)$ increases with $b\ge0$; Proposition 90.1 gives this order, or differentiate $\log B_b(u)$ in $b$ and then $u$, using the positive derivative of $x\coth(bx/2)$. The all-aligned orientation attains $b=\sum_{i\in S}\beta_i$. Thus the entire off-diagonal Hessian is nonnegative exactly under the second line of (94.5). The diagonal sector consists of nonempty centered occupation products within a block. Their eigenvalues are $2|U|$, and the largest ratio occurs at $|U|=1$, giving the first line. Different blocks have disjoint nonempty flip sets; their centered diagonal tangents are orthogonal.
+
+Every left side in (94.5) decreases strictly from one to zero, and its right side lies in $(0,1)$, so all crossings exist and are unique. Above their maximum the norm-difference Hessian is positive definite on normalized block coordinates. The full norm difference has zero gradient at $I$ by Gibbs stationarity, so curvature of the product parametrization adds no quadratic term. A normalized block is recovered from $X$ by the weighted conditional expectation over its complement, which is positive, unital and contractive on Hermitian inputs. Consequently $X\to I$ implies all normalized block factors tend to $I$, and Taylor's theorem supplies an actual product neighborhood. Below the maximum an attaining diagonal direction or the real or imaginary part of the all-aligned $H_{S,\varnothing}$ has negative norm-difference Hessian. Perturb just that block by $I+\eta H$; it is faithful for sufficiently small $\eta$ and gives strict violation. $\square$
+

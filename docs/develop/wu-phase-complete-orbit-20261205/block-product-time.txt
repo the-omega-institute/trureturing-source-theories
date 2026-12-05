@@ -1,0 +1,187 @@
+Exact local time infimum on arbitrary block products of Wu's signed spins
+
+Keep the conventions, normalized Gibbs state, forward gauge, semigroup,
+and real exponents 1<p<r<∞ of product-time.txt. Fix any partition
+℘ of the sites into nonempty blocks, including noncontiguous blocks.
+The physical domain is positive X=⊗_(Λ∈℘) X_Λ in that gauge, with an
+arbitrary positive matrix X_Λ within each block. Normalize factors by
+Tr(D_Λ X_Λ)=1. The exact product-neighborhood time infimum is the
+largest of the solution times for the diagonal inequality
+  exp(−4t) ≤ (p−1)/(r−1)
+and, for every Λ and nonempty S⊆Λ, the coherence inequalities
+  exp(−2|S|t) Π_(j∈E_Λ(S)) [m_j²+(1−m_j²)exp(−4t)]
+      ≤ B_(Σ_(i∈S)β_i)(p) / B_(Σ_(i∈S)β_i)(r),              (B1)
+where E_Λ(S) consists of sites j outside Λ incident to an odd number
+of pairs (i,j) with i∈S, i<j and ε_ij=−1. Thus only the parity of the
+number of relevant cross-block edges survives. Every time strictly
+above that maximum has strict contraction on a neighborhood of the
+identity up to scalars. Below it there are violating faithful
+physical block product inputs arbitrarily close to I.
+
+Proof of the signed propagation and diagonalization.
+For each i let ℓ_i and ℓ_i* be the phase-free forward-gauge degree-one
+letters E_01 and E_10 at i with parity on its later negative neighbors.
+Wu's scalar signs give eigenvectors with the same degree. A product
+in increasing order of one such letter at each site i∈S is denoted
+K_S, with the orientation part of the notation understood. For either
+A=J_k or A=J_k^*, let K_A(X)=(A^*AX+XA^*A)/2−A^*XA. If C and E
+commute with A and A^*, then
+  K_A(C X E)=C[(A^*AX+XA^*A)/2−A^*XA]E.
+The anticommutator follows because C and E commute with A^*A,
+and the same equality in the jump term uses A^* C=C A^*, E A=A E.
+Apply this to the two dissipators of each local generator L_k.
+
+For i≠k, the letter at i commutes with both jumps at k. If k<i,
+their supports are disjoint. If i<k and ε_ik=+1, all shared factors
+are diagonal. If i<k and ε_ik=−1, the letter and jump anticommute
+at site i (E_01 or E_10 against Z_i) and at site k (Z_k against
+E_01 or E_10). All other shared factors are diagonal, so the two
+signs multiply to +1 for both jump orientations. Every centered
+occupation at j≠k commutes with both jumps at k. At k itself the
+earlier jump parity squares to I and commutes with each bare local
+letter or occupation. A one-site calculation gives K_e(e)=K_(e^*)(e)=e/2
+and the same for e^*, while K_e(Q)=−(I−Q) and K_(e^*)(Q)=Q for
+Q=E_00. Hence L_k sends its own dressed letter to itself and sends
+Z_k−m_kI=2(Q_k−a_kI) to 2(Z_k−m_kI). All words lacking both have
+zero L_k by commutation. Applying the displayed bimodule identity
+to factors on the left and right of the sole active factor proves
+  L(K_S Π_(j∈U)(Z_j−m_jI))
+    = (|S|+2|U|) K_S Π_(j∈U)(Z_j−m_jI)
+for every U disjoint from S. This includes every internal negative
+edge and all external parity factors of K_S.
+
+The factors of K_S on external sites j are exactly the parity
+monomial Π_(j∈E_Λ(S)) Z_j. Define K_(S,Λ) by restricting all letters
+and strings to Λ. Then for U⊆Λ∖S the physical block observable
+  H_(S,U)=K_(S,Λ) Π_(j∈U)(Z_j−m_j I)
+has full realization K_S Π_(j∈U)(Z_j−m_j I) Π_(j∈E_Λ(S)) Z_j.
+Expanding the last external factors around their Gibbs means in the
+full eigenword basis gives
+  P_t H_(S,U)
+  = exp(−(|S|+2|U|)t) H_(S,U)
+      Π_(j∈E_Λ(S)) [exp(−2t) I+(1−exp(−2t))m_j Z_j].        (B2)
+The last brackets account for physical transport even if the block
+is interleaved with other blocks. In (B2), the phase-free strings at
+flipped sites may multiply an oriented matrix unit on its left or
+right. That multiplication contributes a fixed sign determined by
+the orientation, independent of the unflipped occupations.
+
+To use the sandwiched norm Hessian, choose x∈{0,1}^S as the target
+bits and y=1−x as the source bits. The letter at i∈S is E_(x_i y_i).
+Write w∈{0,1}^(Λ∖S) for the common unflipped bits. The sole supported
+matrix entries of K_(S,Λ) are from (y,w) to (x,w), with each entry
+equal to
+  (−1)^[Σ_(i∈S, i<j∈Λ, ε_ij=−1) v_j],
+where v_j=x_j if j∈S and v_j=w_j otherwise. Indeed at a flipped j,
+every earlier Z_j multiplies E_(x_j y_j) on the left in the ordered
+product, giving (−1)^x_j for each occurrence. At an unflipped j
+the string evaluates directly on w_j. Take one representative from
+each complementary pair x,y and insert its adjoint for Hermitian
+directions. Distinct choices of S and complementary pairs occupy
+disjoint unordered pairs of matrix entries.
+
+For a fixed orientation the endpoint masses are A d(w), B d(w)
+where A and B are products of a_i or b_i over i∈S, and d(w) is the
+product Gibbs mass of the unflipped occupations. The Hessian
+coefficient of an entry is thus d(w) sqrt(AB) B_b(u), with
+b=|log(A/B)|=|Σ_(i∈S) ±β_i|. This uses the norm Hessian in
+product-time.txt, including its continuous value at equal masses,
+and its homogeneity in both endpoints. The restriction of the parity
+factor of K_(S,Λ) to the unflipped sites is fixed by the orientation
+and has absolute value one. The centered occupation products over U
+then form an orthogonal basis for the entry amplitudes with respect
+to the same product Gibbs weights. Indeed two products indexed by
+different U have a centered factor at a site occurring just once.
+They span all functions of the unflipped occupations within Λ.
+Every off-diagonal entry of a Hermitian matrix determines its unique
+nonempty S, the unordered complementary pair on S, and the common w.
+Consequently these directions together with the ordinary centered
+occupation basis of the diagonal sector exhaust the entire real
+centered Hermitian tangent of the block. Orthogonality has used
+entry supports and product Gibbs centering, so it also holds when
+different orientations have the same Bohr frequency or β_i=0.
+
+By (B2) the same orthogonality holds at the output. The ratio between
+output and input Hessian weights is B_b(r)/B_b(p) times
+  exp(−2(|S|+2|U|)t)
+      Π_(j∈E_Λ(S)) [m_j²+(1−m_j²)exp(−4t)].
+At t≥0 this is largest over U at the empty subset. The ratio
+B_b(r)/B_b(p) is increasing in b and all-aligned orientation attains
+b=Σ_(i∈S) β_i. This proves (B1) exactly. The diagonal sector is
+spanned by ordinary nonempty centered occupation products within one
+block, all mutually orthogonal. Their largest output/input ratio
+comes from a single occupation and gives the displayed diagonal
+condition. Distinct blocks' centered diagonal terms stay orthogonal
+and their nondiagonal supports have disjoint flip sets. The gradient
+of the norm difference is zero at I. The same Taylor argument as in
+product-time.txt therefore gives strict contraction above the
+maximum. Below it an attaining negative Hessian direction is realized
+by a positive perturbation in its one block, proving sharpness. The
+block coordinates near I are recovered by normalized conditional
+expectation on their complement, exactly as for singleton factors.
+
+Comparison and attaining cases.
+Let β_* be the maximal actual bias and T_full the inherited sharp local
+time. For k=|S|≥2, its no-spectator crossing is strictly below T_full.
+In fact
+  (1/k) log(B_(Σ_(i∈S)β_i)(r)/B_(Σ_(i∈S)β_i)(p))
+    < log(B_(β_*)(r)/B_(β_*)(p)).
+To see this, use the integral of ∂_u log B_b(u)=1/[2(u−1)A_u(b)].
+For β_*>0 the strict increase of b A_u(b) from the inherited Gibbs
+analysis gives k A_u(kβ_*)>A_u(β_*). Since A_u(b) is decreasing
+in b, the pointwise inequality follows. At β_*=0 it follows from
+k>1 and A_u(0)=1/2. There are finitely many crossings, and an external
+parity factor strictly lowers each affected no-spectator crossing.
+Hence the block product time equals T_full exactly when some
+maximal-bias site has no later negative neighbor outside its block.
+This criterion is attained by its block-internal dressed single
+coherence. If all maximal-bias sites have such external neighbors,
+then the maximum is strictly below T_full. The full threshold
+endpoint theorem supplies contraction in the equality case.
+
+A cross-block parity cancellation in physical variables.
+For a block Λ with two sites i<i' and a later external site j,
+let ε_ij=ε_i'j=−1 and suppose j is the only external site. Each
+individual flip couples to the thermal spectator multiplier.
+Their joint oriented flip has E_Λ({i,i'}) empty, carries exact
+decay exp(−2t), and attains the Bohr bias β_i+β_i' with the
+all-aligned orientation. Thus joint coherences probe the block
+threshold even though neither singleton sees the same spectator
+penalty. This is a consequence of the physical multiplication
+of the strings in (B2), and it permits a matched witness by choosing
+the real or imaginary Hermitian part of that internal joint flip.
+
+For an exact separation take Λ={1,2}, ε_13=ε_23=−1, β_3=0,
+and β_1=β_2=β such that B_β(4)=8, with exponents p=2, r=4.
+Either choice of ε_12 is allowed. The cold singleton crossing times
+are (log 8)/6, since there is one unbiased external spectator. The
+unbiased third site crosses at (log 3)/2, and the diagonal crossing
+is (log 3)/4. For the joint flip, B_(2β)(4)=48 by the double-angle
+formula and its crossing is (log 48)/4, strictly larger than every
+singleton crossing and strictly below T_full=(log 8)/2. Thus on
+the same physical semigroup the optimal local infima for the three
+domains, singleton products, products with Λ, and all observables,
+are strictly ordered. The aligned joint coherence is an explicit
+attaining Hessian direction for the intermediate time.
+
+The slope relation also extends to blocks. Differentiating (B1)
+and the diagonal condition as in product-time.txt §6 yields
+ lim_(r↓p) t_℘(p,r)/(r−p) = 1/[4(p−1) C_(p,℘)],
+ C_(p,℘)=min{1, min_(Λ,S≠∅) A_p(Σ_(i∈S)β_i)
+           [|S|+2 Σ_(j∈E_Λ(S))(1−m_j²)]}.
+This extends the singleton formula and returns the original A_p(β_*)
+when the partition is one block. It is also the sharp Gibbs tangent
+energy–entropy ratio on normalized block products. Indeed for fixed X,
+M=D^(1/(2p)) X D^(1/(2p)), T=Tr M^p and R=M^p/T, direct differentiation
+gives ∂_p log||X||_(p,D)=D_rel(R||D)/p². The derivative of M contributes
+the anticommutator −(log(D) M+M log(D))/(2p²), which produces the
+reference field in the entropy. The time derivative is
+−∂_t log||P_t X||_(p,D)|_(t=0)=4 E(R)/(pp'), by the normalized Wu
+energy in proof.txt (2). In a centered Hermitian tangent these two
+derivatives have quadratic coefficients given by the derivative in
+u of the input norm Hessian, and the negative derivative in time of
+the output norm Hessian, respectively. The common eigenbasis proved
+above therefore gives the displayed minimum for the ratio of those
+energy and entropy coefficients. Its minimizing sector is attained
+by the same faithful single-block tangent paths. No nonlinear endpoint
+conclusion for strict intermediate block thresholds is used here.

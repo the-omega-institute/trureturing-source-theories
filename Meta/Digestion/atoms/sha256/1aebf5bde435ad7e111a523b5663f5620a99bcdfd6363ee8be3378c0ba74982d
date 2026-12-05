@@ -1,0 +1,22 @@
+**Definition 88.1 (normalized product-observable problem).** Fix $n\ge1$, symmetric signs $\varepsilon_{ij}\in\{-1,1\}$ for $i\ne j$, and finite $\beta_i\ge0$. Put
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,&Z&=\operatorname{diag}(1,-1),&Q_i&=(I+Z_i)/2,\\
+a_i&=(1+e^{\beta_i})^{-1},&b_i&=1-a_i,&d_i&=\operatorname{diag}(a_i,b_i),\\
+D&=\bigotimes_i d_i,&m_i&=a_i-b_i,&N_i^+&=\{j>i:\varepsilon_{ij}=-1\},\\
+J_k&=e_k\prod_{\ell<k,\ \varepsilon_{k\ell}=-1}Z_\ell,
+&K_C(X)&=\tfrac12(C^\ast CX+XC^\ast C)-C^\ast XC,\\
+L_k&=2a_kK_{J_k}+2b_kK_{J_k^\ast},&L&=\sum_kL_k,&P_t&=e^{-tL}.
+\end{aligned} \tag{88.1}
+$$
+
+These are the actual forward-gauge jumps of §80. In particular $\operatorname{Tr}D=1$ and $\beta_i=|\log(a_i/b_i)|$. For $u>1$ use ordinary trace and the source norm
+
+$$
+\|X\|_{u,D}=\left(\operatorname{Tr}\left|D^{1/(2u)}XD^{1/(2u)}\right|^u\right)^{1/u}.
+\tag{88.2}
+$$
+
+The product domain consists of $X=\bigotimes_iX_i$ with every $X_i>0$ in this gauge. Homogeneity permits $\operatorname{Tr}(DX)=1$ and then $\operatorname{Tr}(d_iX_i)=1$ at every site by rescaling the factors. The output $P_tX$ is evaluated in the full matrix algebra.
+

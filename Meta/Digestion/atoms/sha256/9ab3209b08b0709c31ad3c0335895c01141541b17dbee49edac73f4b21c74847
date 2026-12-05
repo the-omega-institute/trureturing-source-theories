@@ -1,0 +1,36 @@
+**Theorem 89.2 (sharp local infimum in the fixed product gauge).** Fix the data (88.1) and $1<p<r<\infty$. Let $t_{\rm prod}$ be the maximum of the unique scalar roots of
+
+$$
+e^{-4t}=\frac{p-1}{r-1},\qquad
+T_i(t)=\frac{B_{\beta_i}(p)}{B_{\beta_i}(r)}\quad(1\le i\le n).
+\tag{89.3}
+$$
+
+For every fixed $t>t_{\rm prod}$ there is $\rho_t>0$ such that every positive product observable with
+
+$$
+\left\|\frac{X}{\operatorname{Tr}(DX)}-I\right\|_{\rm op}<\rho_t
+$$
+
+satisfies $\|P_tX\|_{r,D}\le\|X\|_{p,D}$, strictly for nonscalar $X$. For every fixed $0\le t<t_{\rm prod}$, faithful positive product observables arbitrarily close to $I$ violate this inequality. Hence $t_{\rm prod}$ is the exact infimum of local product contraction times. At $t=t_{\rm prod}$ the quadratic conditions are necessary; an endpoint conclusion requires more than this Hessian.
+
+Proof. The left sides of (89.3) decrease strictly from one to zero. Each right side lies strictly between zero and one, since $B_\beta(u)$ increases strictly with $u>1$. All roots exist, are positive and are unique.
+
+Normalize each factor as in Definition 88.1. Its local coordinate is $X_i=I+A_i+C_i(z_i)$, with $A_i$ diagonal and $\operatorname{Tr}(d_iA_i)=0$. These coordinates describe a neighborhood of $I$ in the normalized positive product class. Conversely a normalized factor is recovered from $X$ by the weighted partial expectation over all other sites. That map is unital and contractive on Hermitian inputs, so $X\to I$ forces each $X_i\to I$.
+
+The product tangent is $H=\sum_i(A_i+C_i(z_i))$. Off-diagonal entries flipping different sites join disjoint pairs of computational eigenlines, and are Hessian orthogonal. They are also orthogonal to diagonal entries. Distinct centered diagonal site changes are orthogonal under the product Gibbs state. Lemma 88.2 preserves all these support facts and gives, by Lemma 89.1,
+
+$$
+\begin{aligned}
+Q_p(H)-Q_r(P_tH)
+&=\sum_i\frac{(p-1)-(r-1)e^{-4t}}2\operatorname{Tr}(d_iA_i^2)\\
+&\quad+\sum_i\sqrt{a_ib_i}|z_i|^2
+\left[B_{\beta_i}(p)-B_{\beta_i}(r)T_i(t)\right].
+\end{aligned} \tag{89.4}
+$$
+
+The semigroup is unital and Gibbs preserving: its one-site population rates preserve $d_i$, and all spectator jump parities commute with $D$ and square to $I$. Thus the full differential at $I$ of
+$\log\|X\|_{p,D}-\log\|P_tX\|_{r,D}$ is zero, namely $\operatorname{Tr}(DH)-\operatorname{Tr}(DP_tH)=0$. Second-order terms of the product parametrization therefore do not change (89.4).
+
+For $t>t_{\rm prod}$ this quadratic form is positive definite on the normalized product tangent. Taylor's theorem in its finite-dimensional coordinates proves strict positivity in a sufficiently small punctured neighborhood. For $t<t_{\rm prod}$ at least one coefficient is negative. A corresponding perturbation $I+\eta A_i$ or $I+\eta C_i(z_i)$, with identities at the other sites, is an actual faithful positive product for all sufficiently small real $\eta$. Its negative leading coefficient proves a strict violation. Homogeneity restores arbitrary mass and the scalar equality cases. $\square$
+

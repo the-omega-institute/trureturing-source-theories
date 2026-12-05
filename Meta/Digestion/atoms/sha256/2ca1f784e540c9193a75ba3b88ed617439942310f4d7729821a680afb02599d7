@@ -1,0 +1,4 @@
+## 94. Exact local time for arbitrary physical block products
+
+The singleton restriction can be replaced by any partition $\mathcal P$ of the sites into nonempty blocks, including noncontiguous blocks. Tensor factors retain their original site labels and order. A block product means $X=\bigotimes_{\Lambda\in\mathcal P}X_\Lambda>0$ in the forward gauge (88.1), with arbitrary complex Hermitian positive block factors. The output is evaluated in the full algebra, without a block-product restriction. Normalize $\operatorname{Tr}(D_\Lambda X_\Lambda)=1$, where $D_\Lambda=\bigotimes_{i\in\Lambda}d_i$.
+

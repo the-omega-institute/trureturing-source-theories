@@ -1,0 +1,44 @@
+**Proposition 91.1 (complete $(2,4)$ ray criterion).** Fix site $i$ and a Hermitian off-diagonal Pauli direction $\sigma_i$, so $\sigma_i^2=I$. Let $V_i$ denote the real conditional multiplier in (88.4), including $e^{-t}$, and write
+
+$$
+M_2=\mathbb E V_i^2=T_i(t),\qquad M_4=\mathbb E V_i^4,
+\qquad B=B_{\beta_i}(4),\qquad c=\sqrt{a_ib_i}.
+$$
+
+The expectation is over the actual product Gibbs state on the other sites. For $X=I+\delta\sigma_i$, $0<|\delta|\le1$, the exact polynomials are
+
+$$
+\begin{aligned}
+\|X\|_{2,D}^4&=1+4c\delta^2+4c^2\delta^4,\\
+\|P_tX\|_{4,D}^4&=1+4cBM_2\delta^2+2cM_4\delta^4,\\
+\|P_tX\|_{4,D}^4-\|X\|_{2,D}^4
+&=2c\delta^2\left[2(BM_2-1)+(M_4-2c)\delta^2\right].
+\end{aligned} \tag{91.1}
+$$
+
+Thus the whole positive ray segment contracts exactly when
+
+$$
+2(BM_2-1)+\max\{M_4-2c,0\}\le0.
+\tag{91.2}
+$$
+
+In particular at quadratic equality $BM_2=1$, every nonzero point contracts, is an equality, or violates according as $M_4<2c$, $M_4=2c$, or $M_4>2c$. The moments at any time are explicitly
+
+$$
+M_{2k}=e^{-2kt}\prod_{j\in N_i^+}
+\left[a_j\bigl(z+(1-z)m_j\bigr)^{2k}
++b_j\bigl(z-(1-z)m_j\bigr)^{2k}\right],
+\quad z=e^{-2t},\quad k=1,2.
+\tag{91.3}
+$$
+
+Proof. On a spectator eigenline the local sandwiched output has diagonal $x=a_i^{1/4}$, $y=b_i^{1/4}$ and an off-diagonal entry of modulus $|\delta V_i|(a_ib_i)^{1/8}$. Direct multiplication gives
+
+$$
+\operatorname{Tr}\begin{pmatrix}x&h\\\overline h&y\end{pmatrix}^{\!4}
+=x^4+y^4+4(x^2+xy+y^2)|h|^2+2|h|^4.
+$$
+
+Since $B=1+x/y+y/x$, Gibbs averaging gives the output polynomial. The input squared $2$-norm is $1+2c\delta^2$, which gives its fourth power. No higher terms remain. For $q=\delta^2\in(0,1]$, divide the last line of (91.1) by the positive factor $2cq$. Its sign is that of an affine function of $q$. Its supremum on $[0,1]$ is exactly the left side of (91.2), proving the complete ray test, including the rank-deficient endpoints by continuity. Equivalently the minimum divided input-minus-output deficit is $2(1-BM_2)+\min\{2c-M_4,0\}$. Independence of the spectator signs gives (91.3). $\square$
+

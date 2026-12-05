@@ -1,0 +1,77 @@
+**Lemma 88.2 (source identity, each physical jump, and propagated coherence).** For a local Hermitian coherence $C_i(z)=z e_i+\overline z e_i^\ast$ define
+
+$$
+U_i=\prod_{j\in N_i^+}Z_j,\qquad K_i=C_i(z)U_i,
+\qquad O_S=K_i\prod_{j\in S}(Z_j-m_jI)\quad(S\subseteq N_i^+).
+$$
+
+Then, for every physical jump summand separately,
+
+$$
+L_kO_S=\bigl(\mathbf1_{\{k=i\}}+2\mathbf1_{\{k\in S\}}\bigr)O_S,
+\qquad P_tO_S=e^{-(1+2|S|)t}O_S.
+\tag{88.3}
+$$
+
+Consequently
+
+$$
+\begin{aligned}
+P_tC_i(z)&=e^{-t}C_i(z)\prod_{j\in N_i^+}
+\left[e^{-2t}I+(1-e^{-2t})m_jZ_j\right],\\
+T_i(t)&=e^{-2t}\prod_{j\in N_i^+}
+\left[m_j^2+(1-m_j^2)e^{-4t}\right].
+\end{aligned} \tag{88.4}
+$$
+
+Here $T_i(t)$ is the Gibbs second moment of the full real conditional multiplier in the first line, including $e^{-t}$. A centered local diagonal observable has decay $e^{-2t}$.
+
+Proof. First identify the generator and the degree-one word with the source. Set $\mu_i=e^{\beta_i/4}$, $r_i=\#\{k<i:\varepsilon_{ik}=-1\}$ and $\widehat\gamma_i=\gamma_i/\sqrt{\mu_i^2+\mu_i^{-2}}$. The recursive identification in Wu (3.22), with increasing tensor order, gives
+
+$$
+\widehat\gamma_i=(-1)^{r_i}e_i^\ast
+\prod_{k<i,\ \varepsilon_{ik}=-1}Z_k.
+\tag{88.5}
+$$
+
+Indeed $\widehat\gamma_k^\ast\widehat\gamma_k=Q_k$, so the source recursion factor is $I-2Q_k=-Z_k$. The one-site negative derivative of (3.26) is $2a_kK_e+2b_kK_{e^\ast}$, with eigenvalues $0,1,1,2$ on $I,e,e^\ast,Q-a_kI$. To see the many-site jump orientation, write the controlled unitary in (3.24) as $I\otimes Q_n+u_n\otimes(I-Q_n)$ after moving its last site to the end. For an earlier backward-string jump $A_j^{(n-1)}=e_j\prod_{j<k<n,\ \varepsilon_{jk}=-1}Z_k$, the identity $u_nA_j^{(n-1)}u_n=\varepsilon_{jn}A_j^{(n-1)}$ makes its conjugate
+
+$$
+A_j^{(n-1)}\otimes\bigl(Q_n+\varepsilon_{jn}(I-Q_n)\bigr).
+$$
+
+Differentiating the source product $S_tT_t$ in (3.27) therefore adds $Z_n$ to exactly the earlier negative-neighbor jumps and adds the last jump $e_n$. This is $L_A$ of (80.2). The diagonal unitary
+
+$$
+W|x\rangle=(-1)^{\sum_{i<j,\ \varepsilon_{ij}=-1}x_ix_j}|x\rangle
+$$
+
+commutes with $D$ and gives $WA_jW=J_j$ and
+
+$$
+W\widehat\gamma_iW=(-1)^{r_i}e_i^\ast U_i,
+\qquad
+K_i=(-1)^{r_i}\left(\overline z\,W\widehat\gamma_iW
++z\,W\widehat\gamma_i^\ast W\right).
+\tag{88.6}
+$$
+
+Thus the degree-one coherence has a string over later negative neighbors, whereas the physical dissipative jump at $k$ has its string over earlier negative neighbors. Formula (88.6) retains the source scalar sign; it has no effect on a dissipator.
+
+We now verify the stronger identity (88.3) directly, without assuming that arbitrary products of eigenvectors are eigenvectors. For $k<i$, $J_k,J_k^\ast$ have support disjoint from $K_i$. For $k>i$ with $\varepsilon_{ik}=-1$, its letter at $k$ anticommutes with the $Z_k$ in $K_i$, and its $Z_i$ anticommutes with the coherence at $i$. These two signs cancel. For a positive pair all overlaps are diagonal. Hence both $J_k$ and $J_k^\ast$ commute with $K_i$ whenever $k\ne i$. They also commute with every $Z_j$ for $j\ne k$.
+
+A factor commuting with a jump and its adjoint can be pulled through its dissipator on its original side. At $k=i$, all spectator factors commute with both jumps, and the one-site off-diagonal action is the identity; the jump parity squares to $I$. At $k\in S$, pull out $K_i$ and all other spectators, and use
+
+$$
+Z_k-m_kI=2(Q_k-a_kI),\qquad L_k(Q_k-a_kI)=2(Q_k-a_kI).
+$$
+
+At every other $k$ the entire observable commutes with both jumps, so its summand vanishes. This proves each equality in (88.3) and then their sum and exponential. Expanding each $Z_j=m_jI+(Z_j-m_jI)$ in $C_i(z)=K_iU_i$ and applying (88.3) proves (88.4). Finally,
+
+$$
+\operatorname{Tr}d_j\left[e^{-2t}I+(1-e^{-2t})m_jZ_j\right]^2
+=m_j^2+(1-m_j^2)e^{-4t}.
+$$
+
+Product trace factorization gives $T_i$. The diagonal decay follows from the same centered occupation calculation. $\square$
+

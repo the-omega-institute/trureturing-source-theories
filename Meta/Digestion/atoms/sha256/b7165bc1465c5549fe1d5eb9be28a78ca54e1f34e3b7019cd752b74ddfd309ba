@@ -1,0 +1,54 @@
+**Theorem 96.1 (two modes are necessary and sufficient for endpoint failure).** In the forward gauge take two modes, $\varepsilon_{12}=-1$, $p=2$, $r=4$, $d_2=\operatorname{diag}(3/7,4/7)$ and finite $\beta_1$ such that $B=B_{\beta_1}(4)=224$. Then $t_{\rm prod}=t_0=\log8/2$. Put
+
+$$
+a=a_1,\quad b=b_1,\quad c=\sqrt{ab},\quad h=(a/b)^{1/4},\quad
+H=\operatorname{diag}(b,-a),\quad \sigma=e+e^\ast.
+$$
+
+For every $0<|\delta|\le1$, the actual normalized faithful product
+
+$$
+X(\delta)=(I+\delta\sigma+\delta^2H)\otimes I
+\tag{96.1}
+$$
+
+strictly violates $\|P_{t_0}X\|_{4,D}\le\|X\|_{2,D}$. One mode cannot have such local endpoint failure, so two is the minimum number of modes.
+
+Proof. Let $z=e^{-2t_0}=1/8$. The spectator bracket in (88.4) is zero on $Z_2=+1$ and $1/4$ on $Z_2=-1$, whose Gibbs probability is $4/7$. The complete coherence multiplier $V$ therefore has
+
+$$
+M_2=\mathbb EV^2=\frac1{224},\qquad M_4=\mathbb EV^4=\frac1{28672}.
+\tag{96.2}
+$$
+
+Thus site 1's quadratic condition is equality; site 2's is strict because $B_{\beta_2}(4)<10/3<8$, and the diagonal condition is strict since $z^2<1/3$. This proves the claimed time. Also $h+h^{-1}=223$, $0<h<1/2$, $a=h^4/(1+h^4)<1/16$, and $a/h<1/8$. Both diagonal entries of the first factor of (96.1) are positive and its determinant is $1-2a\delta^2-ab\delta^4>0$ for $|\delta|\le1$. Its Gibbs mean is one since $\operatorname{Tr}(d_1H)=0$.
+
+For the more general factor $I+\delta\sigma+xH$ the exact squared input norm is $1+c^2x^2+2c\delta^2$. The output fourth norm power is
+
+$$
+\begin{aligned}
+a(1+bzx)^4+b(1-azx)^4
++4cM_2\delta^2\left[h(1+bzx)^2+(1+bzx)(1-azx)+h^{-1}(1-azx)^2\right]
++2cM_4\delta^4.
+\end{aligned} \tag{96.3}
+$$
+
+This follows by taking the actual spectator Gibbs average of the two-by-two fourth-trace identity in Proposition 91.1; $H$ decays by $z$ and the coherence by $V$. Subtract the fourth power of the input norm and set $x=\delta^2$. The quadratic coefficient is $4c[M_2(1+h+h^{-1})-1]=0$. The only other nonzero coefficients are
+
+$$
+\begin{aligned}
+q_4&=2c^2(3z^2-1)+4cM_2z(2bh+b-a-2a/h)+2cM_4-4c^2,\\
+q_6&=4ab(b-a)z^3+4cM_2z^2(hb^2-ab+a^2/h)-4c^3,\\
+q_8&=(ab^4+ba^4)z^4-c^4.
+\end{aligned} \tag{96.4}
+$$
+
+The bounds on $h,a,a/h$ give $2bh+b-a-2a/h>1/2$, hence $q_4>c/896-6c^2$. The expression $hb^2-ab+a^2/h$ is nonnegative by $u^2-uv+v^2\ge0$, with $u=\sqrt h\,b$, $v=a/\sqrt h$; thus $q_6\ge-4c^3$ and $q_8\ge-c^4$. Finally
+
+$$
+c=\frac1{(B-1)^2-2}=\frac1{49727},\qquad
+4c^3+c^4<c^2,\qquad \frac1{896}>7c.
+$$
+
+For $0<|\delta|\le1$ the full output-minus-input fourth-power difference is strictly greater than $(c/896-7c^2)\delta^4>0$. This is an exact finite polynomial proof. In one mode the product domain is the whole positive cone and its time equals $T_{\rm full}$; the inherited all-real repeated-middle Theorem 16.1 proves contraction in a neighborhood at that endpoint for all finite biases and $1<p<r<\infty$. This proves minimality. The path (96.1) has a pure coherence tangent but a nonzero second-order diagonal term, consistently with Proposition 91.2. $\square$
+

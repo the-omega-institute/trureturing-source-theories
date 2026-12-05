@@ -1,0 +1,2 @@
+PASS 288 exact block propagation identities, including noncontiguous blocks and parity cancellation.
+PASS the exact strict singleton, block, and unrestricted time ordering in the three-mode example.

@@ -1,0 +1,24 @@
+**Theorem 95.3 (block time slope).** For fixed $p>1$,
+
+$$
+\begin{aligned}
+\lim_{r\downarrow p}\frac{t_\mathcal P(p,r)}{r-p}
+&=\frac1{4(p-1)C_{p,\mathcal P}},\\
+C_{p,\mathcal P}
+&=\min\left\{1,\ \min_{\Lambda\in\mathcal P,\ \varnothing\ne S\subseteq\Lambda}
+A_p\!\left(\sum_{i\in S}\beta_i\right)
+\left[|S|+2\sum_{j\in E_\Lambda(S)}(1-m_j^2)\right]\right\}.
+\end{aligned} \tag{95.3}
+$$
+
+Proof. Differentiate the logarithm of each equation in (94.5) at $r=p$, $t=0$. Its time derivative in absolute value is $2|S|+4\sum_{j\in E_\Lambda(S)}(1-m_j^2)$, and its exponent derivative is $[2(p-1)A_p(\sum_{i\in S}\beta_i)]^{-1}$. The diagonal root has derivative $[4(p-1)]^{-1}$. Take the maximum of finitely many root derivatives, as in Theorem 93.1. Singletons recover (93.2); one full block gives $C_{p,\mathcal P}=A_p(\beta_*)$ by (95.1) and the attained maximal-bias singleton. It also identifies $C_{p,\mathcal P}$ as the sharp Gibbs tangent energy-to-relative-entropy ratio on normalized physical block-product densities. To see the normalization directly, fix $X$ and put $M=D^{1/(2p)}XD^{1/(2p)}$, $T=\operatorname{Tr}M^p$, $R=M^p/T$. Differentiating the sandwiched norm and including the anticommutator $\partial_pM=-\{\log D,M\}/(2p^2)$ gives
+
+$$
+\partial_p\log\|X\|_{p,D}=\frac{D_{\rm rel}(R\Vert D)}{p^2},\qquad
+-\left.\partial_t\log\|P_tX\|_{p,D}\right|_{t=0}
+=\frac{4E_p(R)}{pp'},\quad p'=p/(p-1),
+\tag{95.4}
+$$
+
+where $E_p$ is the actual normalized Wu energy of (81.2) at $s=p$. For a centered tangent, (94.8) has decay exponent $\lambda=2|S|+4\sum_{j\in E_\Lambda(S)}(1-m_j^2)$ and coefficient $q_p$ with $\partial_pq_p=q_p/[2(p-1)A_p(\sum_{i\in S}\beta_i)]$ in the aligned orientation. Equations (95.4) give the energy-to-entropy quadratic ratio $\lambda q_p/[4(p-1)\partial_pq_p]=A_p(\sum_{i\in S}\beta_i)[|S|+2\sum_j(1-m_j^2)]$. Other orientations have no smaller ratio, and diagonal sectors give $|U|$, whose minimum is one. The common orthogonal basis makes the infimum the minimum in (95.3); its sector is attained by faithful single-block tangent paths. The smooth invertible map from block observables to normalized block densities used in Theorem 93.1 preserves block products. This proves the claimed Gibbs interpretation. This differentiation does not use nonlinear endpoint attainment. $\square$
+

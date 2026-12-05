@@ -1,0 +1,4 @@
+## 88. Physical source eigenwords and exact product-tangent propagation
+
+This addition follows §§80–87 and Theory revision `2e7b80a69c02fda6ab6e1e69238b9a70686ef997`. It proves the exact infimum of contraction times near the scalar identity for positive tensor products in a fixed occupation gauge, gives exact endpoint obstructions, extends the time formula to arbitrary physical block products, and identifies the slope with the Gibbs constant of Theorem 86.1. Existing manuscript statements retain their scope and numbering. Throughout, Wu means *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, arXiv:2610.33686v1, especially (3.20)–(3.27), (3.53)–(3.55) and Conjecture 3.14.
+

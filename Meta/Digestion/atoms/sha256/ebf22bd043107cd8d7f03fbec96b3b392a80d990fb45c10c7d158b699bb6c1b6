@@ -1,0 +1,44 @@
+**Lemma 94.1 (physical block transport and parity cancellation).** For nonempty $S\subseteq\Lambda$ define
+
+$$
+E_\Lambda(S)=\left\{j\notin\Lambda:
+\#\{i\in S:i<j,\ \varepsilon_{ij}=-1\}\text{ is odd}\right\}.
+\tag{94.1}
+$$
+
+Choose an orientation $e_i$ or $e_i^\ast$ at each $i\in S$. Let $K_S$ be the increasing-order product of the corresponding full forward-gauge degree-one letters $e_i\prod_{j\in N_i^+}Z_j$ or their adjoints. Let $K_{S,\Lambda}$ restrict each letter and its string to $\Lambda$. For $U\subseteq\Lambda\setminus S$ put
+
+$$
+H_{S,U}=K_{S,\Lambda}\prod_{j\in U}(Z_j-m_jI).
+$$
+
+Then the exact complex-observable identity is
+
+$$
+P_tH_{S,U}=e^{-(|S|+2|U|)t}H_{S,U}
+\prod_{j\in E_\Lambda(S)}
+\left[e^{-2t}I+(1-e^{-2t})m_jZ_j\right].
+\tag{94.2}
+$$
+
+Real and imaginary Hermitian parts satisfy the same identity.
+
+Proof. For either $A=J_k$ or $A=J_k^\ast$, the dissipator has the bimodule identity
+
+$$
+K_A(CYE)=C K_A(Y)E
+\quad\text{if }[C,A]=[C,A^\ast]=[E,A]=[E,A^\ast]=0.
+\tag{94.3}
+$$
+
+Indeed $C,E$ commute with $A^\ast A$, so both anticommutator terms factor on their original sides; $A^\ast C=C A^\ast$ and $EA=AE$ factor the jump term. This proves the identity separately for both physical jump orientations. Each full degree-one letter commutes with both jumps at every other site, by the two-sign cancellation proved in Lemma 88.2. More explicitly, for a letter at $i\ne k$, supports are disjoint if $k<i$. If $i<k$ and $\varepsilon_{ik}=+1$, shared factors are diagonal. If $i<k$ and $\varepsilon_{ik}=-1$, the local matrix unit anticommutes with the jump's $Z_i$, and its $Z_k$ anticommutes with the jump's matrix unit at $k$. These two signs cancel for $J_k$ and $J_k^\ast$. At the active site, direct multiplication gives $K_e(e)=K_{e^\ast}(e)=e/2$, and likewise for $e^\ast$, while $K_e(Q)=-(I-Q)$ and $K_{e^\ast}(Q)=Q$. The earlier jump parity commutes with the bare active letter and squares to $I$. For $k\in S$, pull the letters before $k$ outside the $k$-th dissipator on the left and those after $k$ on the right. Their commutation with both jumps allows this operation even when they do not commute with the letter at $k$. The remaining degree-one local action has eigenvalue one. For $k\notin S$, the whole $K_S$ commutes with both jumps. Centered occupations at sites outside $S$ commute with all letters and with jumps at other sites. Thus, for every $V\subseteq S^c$, each summand separately gives
+
+$$
+L_k\left(K_S\prod_{j\in V}(Z_j-m_jI)\right)
+=\left(\mathbf1_{\{k\in S\}}+2\mathbf1_{\{k\in V\}}\right)
+K_S\prod_{j\in V}(Z_j-m_jI).
+\tag{94.4}
+$$
+
+The external factors of $K_S$ are exactly $\prod_{j\in E_\Lambda(S)}Z_j$: pairs of strings at an external site square to $I$. Consequently the full realization of $H_{S,U}$ is $K_S\prod_{j\in U}(Z_j-m_jI)\prod_{j\in E_\Lambda(S)}Z_j$. Expand each last $Z_j$ around $m_jI$, use (94.4), and multiply the external parity factors back. This proves (94.2), for complex letters as well as their adjoints. Strings at flipped sites can multiply an oriented matrix unit on its left or right; this only contributes a fixed orientation sign, independent of unflipped occupations. The argument uses the labelled incidence $i<j$, so it also proves the formula for interleaved blocks. $\square$
+

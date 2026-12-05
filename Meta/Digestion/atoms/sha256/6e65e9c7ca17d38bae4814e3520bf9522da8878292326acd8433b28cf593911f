@@ -1,0 +1,26 @@
+**Theorem 97.1 (fixed-spectator cold persistence).** Fix any finite sign system and all biases except $\beta_i$, where site $i$ has at least one later negative neighbor. At $p=2$, $r=4$, every sufficiently large but finite $\beta_i$ gives failure of local product contraction at $t_{\rm prod}$. This includes arbitrary fixed finite biases at the other sites, including zero biases and ties among them.
+
+Proof. Write $B=B_{\beta_i}(4)\to\infty$, and let $z=e^{-2t}$ at the unique crossing for site $i$. Its second moment satisfies
+
+$$
+M_2=z\prod_{j\in N_i^+}[m_j^2+(1-m_j^2)z^2]=\frac1B.
+\tag{97.1}
+$$
+
+Therefore $z\to0$ and this site's crossing tends to infinity. Every other site's crossing is bounded above by its fixed no-spectator crossing, since each spectator factor is at most one, even when it involves the variable active bias. The diagonal crossing is fixed. Thus $t_{\rm prod}$ equals this site's crossing for large $B$.
+
+Use the same normalized faithful path $I+\delta\sigma+\delta^2\operatorname{diag}(b,-a)$ at site $i$, with identities elsewhere. Formula (96.3) holds with its actual finite spectator moments. Its quadratic coefficient vanishes, and its quartic coefficient is $q_4$ in (96.4). Now $cB^2\to1$ and $g=2bh+b-a-2a/h\to1$. After multiplication by $B^4$, the first and last $c^2$ contributions in $q_4$ tend to $-2$ and $-4$. Jensen gives
+
+$$
+2cM_4B^4\ge2cM_2^2B^4=2cB^2\longrightarrow2.
+$$
+
+The mixed contribution becomes $4(cB^2)gBz$, while
+
+$$
+Bz=\left(\prod_{j\in N_i^+}[m_j^2+(1-m_j^2)z^2]\right)^{-1}.
+\tag{97.2}
+$$
+
+If any spectator is unbiased, $Bz\to\infty$. Otherwise it tends to $(\prod_{j\in N_i^+}m_j^2)^{-1}>1$, since the set is nonempty and every fixed Gibbs state is faithful. Hence $\liminf B^4q_4>0$. For every sufficiently large finite bias, $q_4>0$ and the higher polynomial terms are dominated for sufficiently small nonzero $\delta$. The actual normalized product path then strictly violates at its exact infimum. This is a local endpoint counterexample, without an assertion about every intermediate-threshold model or the unrestricted endpoint. $\square$
+
