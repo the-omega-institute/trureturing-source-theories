@@ -1,0 +1,32 @@
+## 227. Unequal-temperature no-vacuum compression with physical attainment
+
+This append continues §§220–226 at shared Theory revision `9eec8dcdb5a15d714772ed846a6810514860648c`, without changing their statements or bytes. It extends the spectral-row reduction of §225 to unequal temperatures, proves sign on every repeated-spectrum orbit, and gives explicit positive margins and sufficient neighborhoods. Section 228 gives an exact obstruction to minimizing the deficit on a spectral boundary. Section 229 reduces the remaining sign to one quartic inequality.
+
+Retain Wu's original signed normalization from §§196, 203 and 220. In occupation order $00,01,10,11$, the actual jumps are $J_1=e\otimes I=E_{02}+E_{13}$ and $J_2=Z\otimes e=E_{01}-E_{23}$, where $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. Fix real $p>1$, $p'=p/(p-1)$, $r=1/p$, $b=1-r$, and finite $\beta_1,\beta_2\ge0$. Set
+
+$$
+\begin{gathered}
+X_j=e^{\beta_j},\qquad t_j=e^{\beta_j/p},\qquad
+\gamma_j=\frac{pp'}{2(1+X_j)},\qquad
+G_j=\frac{\operatorname{diag}(1,X_j)}{1+X_j},\qquad D=G_1\otimes G_2,\\
+\alpha=A_p(\max_j\beta_j),\qquad
+A_p(\beta)=\frac{pp'\sinh(r\beta/2)\sinh(b\beta/2)}{\beta\sinh(\beta/2)}\quad(\beta>0),\qquad A_p(0)=\tfrac12,\\
+A_j=\gamma_jt_j^{p-1},\qquad B_j=\gamma_jt_j,\qquad
+U_j=A_j+B_j,\qquad H_j=\gamma_j(X_j-1)-\alpha\beta_j.
+\end{gathered}
+$$
+
+All states below are trace-one PSD matrices supported on the fixed three-dimensional space $\mathcal H_{\rm nv}=\operatorname{span}\{u_1,u_2,g\}$, with $u_1=|01\rangle$, $u_2=|10\rangle$, $g=|11\rangle$. There is no vacuum row or column. All complex coherences and ranks one, two and three on this space are allowed unless a further condition is stated. With actual empty occupations $z_j=\operatorname{Tr}(\rho J_jJ_j^\ast)$, ordinary traces and natural logarithms, the deficit is exactly
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j[1+(X_j-1)z_j]
+-A_j\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)
+-B_j\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast),\\
+D_{\rm rel}(\rho\Vert D)&=-S(\rho)+\sum_j[\log(1+e^{-\beta_j})+\beta_jz_j],\\
+\Delta(\rho)&=E_1(\rho)+E_2(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+Use $0^a=0$ for $a>0$ and $0\log0=0$. The entropy in the deficit is the joint Gibbs relative entropy.
+

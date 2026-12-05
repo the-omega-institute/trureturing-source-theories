@@ -1,0 +1,15 @@
+**Corollary 229.4 (strictly positive trace and one quartic test).** At every physical parameter pair and fixed spectrum of Theorem 227.1,
+$$
+2F(x)+s(x)\ge2m>0
+$$
+on the entire simplex. The original sign on the fixed-spectrum orbit is equivalent to $F^2+Fs+d\ge0$ on that simplex. For distinct eigenvalues this is a quartic test on the triangle with vertices $(\lambda_i,\lambda_i^r)$ in the $(q,a)$ plane, for every real $p>1$.
+
+Proof. The exact fields and the normalization $\sum_i\lambda_i=1$ give
+$$
+2F+s=2C+(H_1+H_2)(1-q)
+-(A_1+A_2)a(S_b-c)-(B_1+B_2)c(S_r-a).
+$$
+The only quadratic term is $(U_1+U_2)ac$, with a positive coefficient. If the linear parts of $a,c$ are independent on the simplex tangent, choose a direction in which $a$ increases and $c$ decreases at unit rate. The second derivative is strictly negative, ruling out an interior minimum. If the linear parts are dependent, choose a common nonzero null direction. The trace is affine along that direction. At least one endpoint of the maximal segment through any interior point has trace no larger than its initial value. In all cases an edge attains the global minimum. Both eigenvalues of $F I_2+M_x$ on an edge are at least $m$ by physical attainment and Theorem 229.3. Their sum bounds the trace below by $2m$ throughout. A Hermitian two-dimensional matrix with positive trace has a positive larger eigenvalue, so the determinant decides the sign of the smaller eigenvalue.
+
+For the last assertion, strict concavity of $z^r$ makes the three vertices $(\lambda_i,\lambda_i^r)$ noncollinear, including when an eigenvalue is zero. Thus $x\mapsto(q,a)$ is an affine bijection onto their triangle. At the vertices, interpolate $\lambda_i^b$ by an affine function of $(\lambda_i,\lambda_i^r)$. Averaging with $x$ gives $c$ as the same affine function of $(q,a)$. The degree bound follows from Theorem 227.1 and the affine inverse. $\square$
+

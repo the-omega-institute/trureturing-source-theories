@@ -1,0 +1,26 @@
+**Lemma 229.1 (two-temperature occupation conditioning).** A state block diagonal in occupation of either mode $j$, with other mode $i$, satisfies
+
+$$
+\Delta(\rho)\ge q\delta_i(\tau_0)+(1-q)\delta_i(\tau_1)
++\delta_j(\operatorname{diag}(q,1-q)),
+$$
+
+where $q$ is its empty-block weight and $\tau_0,\tau_1$ are its conditional other-mode densities. In $\mathcal H_{\rm nv}$, $\tau_0=P_1$ whenever $q>0$.
+
+Proof. First condition on the second mode, writing $\rho=q\tau_0\otimes P_0+(1-q)\tau_1\otimes P_1$. Since $r+b=1$, the first-mode energy is the weighted sum of its conditional one-mode energies. Each second-mode mixed trace is bounded above by the corresponding diagonal marginal trace: for example it is
+
+$$
+q^b(1-q)^r\operatorname{Tr}(\tau_0^b Z\tau_1^r Z)
+\le q^b(1-q)^r.
+$$
+
+Schatten Hölder gives the bound since $\|\tau_0^b\|_{1/b}=\|Z\tau_1^rZ\|_{1/r}=1$; the other order exchanges $r,b$. The occupations are unchanged. The exact block entropy identity is
+
+$$
+D_{\rm rel}(\rho\Vert G_i\otimes G_j)
+=qD_{\rm rel}(\tau_0\Vert G_i)+(1-q)D_{\rm rel}(\tau_1\Vert G_i)
++D_{\rm rel}(\operatorname{diag}(q,1-q)\Vert G_j).
+$$
+
+Combining these facts proves the inequality. The fermionic swap $|ab\rangle\mapsto(-1)^{ab}|ba\rangle$ interchanges the two actual jumps and the two Gibbs factors, proving the other conditioning order. No-vacuum support forces the empty conditioned block onto the occupied projection of the other mode. Empty blocks are handled by continuity, without choosing a conditional density there. $\square$
+

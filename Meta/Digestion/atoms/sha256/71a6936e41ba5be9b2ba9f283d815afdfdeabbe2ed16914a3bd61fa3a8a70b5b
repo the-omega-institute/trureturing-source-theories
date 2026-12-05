@@ -1,0 +1,39 @@
+**Theorem 229.3 (explicit positive margin).** Put
+
+$$
+\begin{gathered}
+r_0=\min(r,b),\qquad d_j=\delta_j(P_1)=\gamma_j-\alpha\log(1+e^{-\beta_j}),\\
+q_j=\left(\frac{d_j}{2U_j}\right)^{1/r_0},\qquad
+m=\min\{d_1/2,d_2/2,q_1d_2,q_2d_1\}.
+\end{gathered}
+$$
+
+Then $m>0$. Every physical boundary row $x_k=0$, for every spectrum on $\mathcal H_{\rm nv}$, has $\Delta\ge m$. The same margin holds on every repeated-spectrum orbit of Theorem 229.2.
+
+Proof. Since $X_j\ge1$, $pp'\ge4$, $\alpha\le1/2$ and $\log(1+s)\le s$,
+
+$$
+d_j\ge(pp'/4-1/2)e^{-\beta_j}>0.
+$$
+
+Also $d_j\le\gamma_j$ and $U_j\ge2\gamma_j$, so $0<q_j\le1$. The combined occupation field is nonnegative. At the local sharp coefficient $\alpha_j=A_p(\beta_j)$, direct substitution gives, for $\beta_j>0$,
+
+$$
+\frac{\gamma_j(X_j-1)-\alpha_j\beta_j}{\gamma_j}
+=\frac{(X_j+1)(t_j^{p-1}+t_j)-4X_j}{X_j-1}\ge0.
+$$
+
+Indeed $t_j^{p-1}+t_j\ge2\sqrt{X_j}$ makes the numerator at least $2\sqrt{X_j}(\sqrt{X_j}-1)^2$. Lowering the coefficient to $\alpha$ increases this field. At $\beta_j=0$, $H_j=0$. Thus $H_j\ge0$ in all cases.
+
+Writing $h_2(q)=-q\log q-(1-q)\log(1-q)$, the exact diagonal one-mode formula is
+
+$$
+\delta_j(\operatorname{diag}(q,1-q))
+=d_j+H_jq+\alpha h_2(q)-A_jq^b(1-q)^r-B_jq^r(1-q)^b
+\ge d_j-U_jq^{r_0}.
+$$
+
+For a no-vacuum state conditioned in mode $j$, Lemma 229.1 therefore gives $\Delta\ge qd_i+\delta_j(\operatorname{diag}(q,1-q))$, after discarding only the nonnegative occupied-block conditional deficit. If $q\le q_j$, this is at least $d_j/2$. If $q\ge q_j$, use instead $\delta_j\ge0$ to obtain $q_jd_i$. Both conditioning orders consequently give the common lower bound $m$.
+
+The two attaining edge frames from §227 have exactly these conditioning forms. Every other physical orientation of the same boundary row has at least their minimum, so also has deficit at least $m$. The repeated-spectrum proof likewise minimizes over two states of precisely these forms; its affine interpolation gives the same margin on the full repeated orbit. Nothing in this argument imposes a rank-two restriction. $\square$
+

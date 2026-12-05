@@ -1,0 +1,177 @@
+{
+  "pin": "9eec8dcdb5a15d714772ed846a6810514860648c",
+  "source_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+  "source_sha256": "9e7b5f78316140f3c57f3ea1ff0486882343dbdfc50365d3a555918cee098713",
+  "additional_pinned_sources": [
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43"
+    },
+    {
+      "path": "docs/develop/wu-real-exponents-20261203/nontracial-ou-primary-source-check-20261117/source-evidence.json",
+      "sha256": "aaeddcbd76b23b7e3e11273fb01db578351bd57617675c1ecaa031f8e356e886"
+    }
+  ],
+  "one_mode_source_excerpt": "\\begin{theorem}[Sharp \\(p\\)-LSI on Qubits]\n\\label{qubit:main-theorem}\nFor every \\(1<p<\\infty\\), we have that\n\\begin{equation}\\label{qubit:alpha}\n \\alpha_p(\\cL_{h}^{(2)})=\\frac{pp'\\,\\sinh(h/p)\\sinh(h/p')}{2h\\sinh h}.\n\\end{equation} \nIn particular, $\\displaystyle \\alpha_2(\\cL_{h}^{(2)})=\\frac{\\tanh(h/2)}{h}$ and $\\displaystyle \\alpha_2(\\cL_{0}^{(2)})=\\frac{1}{2}$.\n\\end{theorem}",
+  "original_scope_excerpt": "\\begin{remark}\nThe conjecture is proved here when $p\\le2\\le r$, and in the tracial case by the sharp Gross curve.\nSuppose that for every finite signed-spin system with $1\\leq \\mu_j^4 \\leq e^\\beta$ as above, every choice of its commutation signs, every \\(1<s<\\infty\\), and every positive invertible \\(x\\in \\Gamma_{\\langle 1, \\ldots, n\\rangle}\\),\n\\begin{equation}\\label{same:spin-lsi}\n \\Energ_{s,\\tau_n^{\\varepsilon}}(x)\n \\geq \\alpha_s^*(\\beta)\\Ent_{s,\\tau_n^{\\varepsilon}}(x),\n\\end{equation}\nwhere\n\\begin{equation}\\label{same:alpha}\n \\alpha_s^*(\\beta)=\n \\frac{s s'\\sinh(\\beta/(2s))\\sinh(\\beta/(2s'))}\n      {\\beta\\sinh(\\beta/2)},\n \\qquad \\alpha_s^*(0)=\\frac12.\n\\end{equation} \nThen Conjecture \\ref{con:hyper} holds.\nHowever, a proof for one qubit is insufficient to establish~\\eqref{same:spin-lsi} for arbitrary signs.\n\\end{remark}",
+  "reviewed_proof_sha256": "a78a64a2c7bbc3c1c12d63742b3a823513cc3f1d016f748a612157911e0112d0",
+  "p": 6,
+  "t": [
+    "33/32",
+    "1089/1024"
+  ],
+  "alpha_beta": [
+    "730222341159285/7922584774555969",
+    "1460444682318570/7922584774555969"
+  ],
+  "gamma": [
+    "19327352832/11826048965",
+    "20752587082923245568/14104055097799159685"
+  ],
+  "H": [
+    "1895267307757941/7922584774555969",
+    "10567921332004316370162835871606784/22348114435464424167808787440181953"
+  ],
+  "x": [
+    "576/2401",
+    "144/2401",
+    "1681/2401"
+  ],
+  "y": [
+    "529/2401",
+    "1296/2401",
+    "576/2401"
+  ],
+  "physical_mixed_traces": [
+    [
+      "138179520/653069599",
+      "254936160/653069599"
+    ],
+    [
+      "50068752/653069599",
+      "138916602/653069599"
+    ]
+  ],
+  "interior": "-15043138756190306756089657377076229048247744/10424910094839187764311995373025617523390605",
+  "interior_decimal": "-1.44299937547061970242876057679",
+  "all_six_edges": [
+    {
+      "zero_index": 1,
+      "variable_index": 2,
+      "branch": "coordinate",
+      "coefficients_ascending": [
+        "-103066531388544266641795200662121283584/88610273736616441825361842200321443645",
+        "-9711444043495196192944855156806254592/12658610533802348832194548885760206235",
+        "10613290258198245758976/11184515692554733630205"
+      ],
+      "argmin": "241909807002494070303354507552/598437162704281517026534167829",
+      "minimum": "-13980274010780651142752606072022314139245742008271073977934940798976/10605536160278091387973665288012259826281741187505310657684799099341",
+      "minimum_decimal": "-1.318205303296431323499",
+      "exact_rational_enclosure": [
+        "-659103/500000",
+        "-263641/200000"
+      ],
+      "margin_above_claimed_bound": "2572790583879322820470970220142667761373648862285641427604655009050739/21211072320556182775947330576024519652563482375010621315369598198682000"
+    },
+    {
+      "zero_index": 1,
+      "variable_index": 2,
+      "branch": "in_plane",
+      "coefficients_ascending": [
+        "-39088870704940713408/31413048631114417085",
+        "-3875379741150890409/4487578375873488155",
+        "8961870303936/9378056829245"
+      ],
+      "argmin": "430597749016765601/952983381326477952",
+      "minimum": "-5745546460341937459544825655897980433/3991481773633667569956013700344614656",
+      "minimum_decimal": "-1.439452009600797293320",
+      "exact_rational_enclosure": [
+        "-1439453/1000000",
+        "-359863/250000"
+      ],
+      "margin_above_claimed_bound": "23944100465875925857008218511545539/498935221704208446244501712543076832000"
+    },
+    {
+      "zero_index": 2,
+      "variable_index": 1,
+      "branch": "coordinate",
+      "coefficients_ascending": [
+        "-39088870704940713408/31413048631114417085",
+        "-28003489218973504340194403285555742720/17722054747323288365072368440064288729",
+        "36668666342305787480064/11184515692554733630205"
+      ],
+      "argmin": "947304230244967259433189818575/3930966386294474799046333443654",
+      "minimum": "-2524025364594782847865131022373447843791300141814952748293477763008/1759212159287835064355821256305351156018298301244956744165724969085",
+      "minimum_decimal": "-1.434747566556474778044",
+      "exact_rational_enclosure": [
+        "-358687/250000",
+        "-1434747/1000000"
+      ],
+      "margin_above_claimed_bound": "3344215480022290910029470431242058118816105130864993973233331995943/703684863715134025742328502522140462407319320497982697666289987634000"
+    },
+    {
+      "zero_index": 2,
+      "variable_index": 1,
+      "branch": "in_plane",
+      "coefficients_ascending": [
+        "-103066531388544266641795200662121283584/88610273736616441825361842200321443645",
+        "-33324973349742804719977859215839531411/17722054747323288365072368440064288729",
+        "30963049533504/9378056829245"
+      ],
+      "argmin": "25396260745117211339717923499344255/89181526846075017205273716041666688",
+      "minimum": "-7538303278163113310558713307926783306552531507435031691686409998460856203/5268266337386743489965176199235303076760283305120678975039841274710531840",
+      "minimum_decimal": "-1.430888796313664121367",
+      "exact_rational_enclosure": [
+        "-1430889/1000000",
+        "-178861/125000"
+      ],
+      "margin_above_claimed_bound": "1134152862627598581153945771810886811097407757154642322086037912123859517/131706658434668587249129404980882576919007082628016974375996031867763296000"
+    },
+    {
+      "zero_index": 3,
+      "variable_index": 1,
+      "branch": "coordinate",
+      "coefficients_ascending": [
+        "-36197552381212890783/31413048631114417085",
+        "19894138764636617025475898263803484032/17722054747323288365072368440064288729",
+        "3219197045140700135424/11184515692554733630205"
+      ],
+      "argmin": "0",
+      "minimum": "-36197552381212890783/31413048631114417085",
+      "minimum_decimal": "-1.152309436956700036766",
+      "exact_rational_enclosure": [
+        "-115231/100000",
+        "-1152309/1000000"
+      ],
+      "margin_above_claimed_bound": "3608612449310525044343/12565219452445766834000"
+    },
+    {
+      "zero_index": 3,
+      "variable_index": 1,
+      "branch": "in_plane",
+      "coefficients_ascending": [
+        "-86961947885466029097275634831968937984/88610273736616441825361842200321443645",
+        "20301704499821477563117622335973481792/17722054747323288365072368440064288729",
+        "2718292414464/9378056829245"
+      ],
+      "argmin": "0",
+      "minimum": "-86961947885466029097275634831968937984/88610273736616441825361842200321443645",
+      "minimum_decimal": "-0.9813980277721535274508",
+      "exact_rational_enclosure": [
+        "-981399/1000000",
+        "-490699/500000"
+      ],
+      "margin_above_claimed_bound": "16237016463357335564133094806157512057191/35444109494646576730144736880128577458000"
+    }
+  ],
+  "boundary_minimum": "-5745546460341937459544825655897980433/3991481773633667569956013700344614656",
+  "boundary_minimum_decimal": "-1.43945200960079729331956739776",
+  "exact_separation": "10514596078135246346269266778097043266246781977394651/2964057405970824188314745340921125462978172116321893120",
+  "separation_decimal": "0.00354736586982240910919317902697",
+  "claimed_separation_lower_bound": "17/5000",
+  "fixture_polynomial_degrees": [
+    2,
+    4
+  ],
+  "checks": "All assertions passed; rational arithmetic only for certification."
+}

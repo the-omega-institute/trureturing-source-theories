@@ -1,0 +1,134 @@
+The no-vacuum orbit at unequal inverse temperatures
+
+Use the actual signed two-mode CAR jumps, joint Gibbs
+reference and coefficient α=A_p(max β_j) of Theory #463.
+Write u_1=|01〉, u_2=|10〉, g=|11〉. The densities are supported
+in span{u_1,u_2,g}. Both modes have finite β_j≥0 and p>1 is
+real. The signed jumps compressed to this space are
+|u_1〉〈g| and −|u_2〉〈g|. Let r=1/p, b=1−r, X_j=e^β_j,
+t_j=e^(β_j/p), γ_j=pp'/[2(1+X_j)], and define
+
+  A_j=γ_j t_j^(p−1), B_j=γ_j t_j,
+  H_j=γ_j(X_j−1)−αβ_j.
+
+1. An exact two-dimensional sign test.
+
+Fix the three eigenvalues λ_i on this space, with zeros
+and repetitions allowed. Let x_i be the squared overlaps
+of the eigenvectors with g, so x runs through the entire
+probability simplex. Write
+
+  a=Σ_i λ_i^r x_i, c=Σ_i λ_i^b x_i, q=Σ_i λ_i x_i,
+  S_r=Σ_i λ_i^r, S_b=Σ_i λ_i^b.
+
+The entropy depends only on the spectrum and the actual
+one-particle occupations. Its orientation-independent
+energy-and-entropy constant is
+
+  C=γ_1+γ_2+α S(ρ)−α Σ_j log(1+e^(−β_j)).
+
+Let y_i denote the squared overlaps with u_1. The u_2
+row has squares 1−x_i−y_i. The signed mixed trace of
+mode j is precisely a times the u_j diagonal of ρ^b,
+with c and ρ^r for the other power order. The sign of
+each compressed jump cancels against its adjoint.
+The exact deficit is thus F(x)+Σ_i D_i(x)y_i, where
+
+  F(x)=C+H_2(1−q)−A_2 a(S_b−c)−B_2 c(S_r−a),
+  D_i(x)=(H_1−H_2)λ_i−(A_1−A_2)a λ_i^b
+                             −(B_1−B_2)c λ_i^r.
+
+At fixed x choose the spectral phases so that the g row
+is √x. The u_1 row then runs through the entire unit sphere
+perpendicular to √x, since it can be completed to a unitary
+with the two chosen rows. The minimum over all complex
+orientations is therefore F(x)+λ_min(M_x), where M_x is the
+compression of diag(D_i(x)) to (√x)^⊥. This is attained, and
+includes every boundary row. The trace and determinant of M_x are
+
+  s(x)=Σ_i (1−x_i)D_i(x),
+  d(x)=Σ_i x_i D_j(x)D_k(x),  {i,j,k}={1,2,3}.
+
+The trace follows by subtracting the √x Rayleigh quotient.
+For the determinant, take an orthonormal two-column basis
+of the perpendicular plane. By Cauchy–Binet its two-row
+minors have squared moduli x_i at the complementary index,
+using the cofactor identities of the completed unitary.
+
+Thus nonnegativity on the entire fixed-spectrum orbit is
+equivalent to two polynomial inequalities on the closed simplex:
+
+  2F(x)+s(x) ≥ 0,    F(x)^2+F(x)s(x)+d(x) ≥ 0.
+
+They are precisely the trace and determinant of the 2×2
+Hermitian matrix F(x)I+M_x. Its eigenvalues are real and
+nonnegative if and only if both inequalities hold. Their
+degrees are at most two and four respectively. This reduction
+is necessary and sufficient for each spectrum, with no
+relaxation of physical orthogonality or phases.
+
+On an edge x_k=0, the compressed plane is the orthogonal
+sum of the k coordinate and the line perpendicular to √x
+inside the i,j coordinates. Its eigenvalues are exactly
+D_k and x_j D_i+x_i D_j. Each of the two resulting edge
+objectives is a quadratic in x_i∈[0,1].
+
+2. A strict obstruction to the boundary-minimum argument.
+
+At p=6 take t_1=33/32 and t_2=t_1², so β_j=6 log t_j are
+both positive and unequal. Assign eigenvalues (0,64,729)/793.
+The actual αβ_2=pp'(1+t_2^6−t_2^5−t_2)/[2(t_2^6−1)] is
+rational and αβ_1=(αβ_2)/2. The two power moments can use
+integer vectors (0,2,3) and (0,32,243) with the products
+divided by 793. Therefore every orientation-dependent
+coefficient of Δ−C is rational.
+
+Use the real orthogonal matrix with rows u_1,u_2,g and
+columns the three spectral coordinates
+
+  (1/49) [[23,−36,24],[36,31,12],[−24,12,41]].
+
+Its g row squares are strictly interior. The exact replay
+certifies Δ−C < −14429/10000 at this density. It certifies
+Δ−C ≥ −2879/2000 for every physical boundary row by minimizing
+the two quadratics on each of the three edges. The gap is
+strictly larger than 17/5000. The same offset C applies
+to all states in this comparison.
+
+The witness itself has positive original deficit. In this
+fixture γ_1+γ_2>3, 0≤α≤1/2, and log(1+e^(−β_j))≤log2<7/10.
+Thus C>23/10 and the replay gives Δ−C>−29/20. This
+obstruction concerns the spectral-boundary minimization
+that works at equal inverse temperatures, as in Theory #466.
+
+3. Full physical sign for spectra with a repeated eigenvalue.
+
+Take any unequal or equal finite β_1,β_2, any p>1, and any
+no-vacuum qutrit spectrum with a repeated eigenvalue.
+The original sign holds for the entire physical orbit.
+
+Proof. Write ρ=λ I_3+(μ−λ)|v〉〈v|. All the powers have
+the same one-dimensional form, replacing λ,μ by the
+appropriate powers. For fixed |〈g,v〉|², the g power
+moments are fixed and the deficit is affine in
+|〈u_1,v〉|² and |〈u_2,v〉|² with their sum fixed. The minimum
+is attained by sending all the one-particle mass of v to one
+of the two modes. The two possible physical realizations
+are block diagonal in the suitable spectator occupation.
+
+For the choice span{g,u_1} the state is block diagonal in
+cold occupation. Writing it as
+q τ_0⊗P_0+(1−q)τ_1⊗P_1, the warm energy is the average
+of the one-mode energies of τ_0,τ_1. Each signed cold mixed
+trace is at most that of the cold diagonal marginal by
+Schatten Hölder, using conjugation by Z on the warm factor.
+The joint Gibbs entropy splits exactly into the conditional
+and marginal terms. The one-mode theorem at each actual
+temperature applies since α≤A_p(β_j). For the other choice,
+the fermionic swap |ij〉↦(−1)^(ij)|ji〉 interchanges the
+two physical jumps, occupations and Gibbs temperatures.
+The same argument gives sign. Zero or identical eigenvalues
+are included, in particular the maximally mixed rank-two
+support, the rank-one stratum and all two-level rank-three
+spectra. The argument covers actual complex v because the
+linear optimization depends only on the three squared moduli.

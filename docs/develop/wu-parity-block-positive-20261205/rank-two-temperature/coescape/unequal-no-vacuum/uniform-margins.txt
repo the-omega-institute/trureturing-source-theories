@@ -1,0 +1,91 @@
+Explicit sign neighborhoods for the unequal-temperature no-vacuum problem
+
+Keep the actual signed jumps, entropy and coefficient of proof.txt.
+Let U_j=A_j+B_j and d_j=γ_j−α log(1+e^(−β_j)), the occupied-state
+one-mode deficit. For r_0=min(1/p,1/p') define
+
+  q_j=(d_j/(2U_j))^(1/r_0),
+  m=min(d_1/2,d_2/2,q_1 d_2,q_2 d_1).
+
+All these constants are positive at finite inverse temperatures.
+Indeed γ_j≥pp'e^(−β_j)/4, α≤1/2, and log(1+s)≤s, so
+d_j≥(pp'/4−1/2)e^(−β_j)>0. Also d_j≤γ_j and U_j≥2γ_j,
+so q_j≤1.
+
+1. The same strict margin for every spectrum on every boundary row.
+
+At fixed spectrum and a spectral row with x_k=0, the exact
+compression minimum is realized by putting the omitted eigenvector
+on u_1 or u_2 and the other two in the span of g and the remaining
+one-particle direction. The repeated-spectrum minimum of proof.txt
+is realized on the same two types of physical states. Consider the
+case block diagonal in cold occupation j, with the other mode i.
+Its empty cold block has weight q and consists of the warm occupied
+projection because the density has no vacuum component. The
+occupation conditioning proof gives a deficit at least
+
+  q d_i + δ_j(diag(q,1−q)).
+
+Here the discarded warm occupied-block term is nonnegative.
+The actual sharp coefficient common to both modes satisfies
+α≤A_p(β_j). At the local sharp coefficient,
+H_j/γ_j=[(X_j+1)(t_j^(p−1)+t_j)−4X_j]/(X_j−1)≥0 for β_j>0,
+by t_j^(p−1)+t_j≥2sqrt(X_j). Lowering α only increases H_j.
+The tracial case gives H_j=0. The diagonal one-mode formula then
+gives δ_j(diag(q,1−q))≥d_j−U_j q^r_0, since the intrinsic entropy
+term is nonnegative and both positive exponents are at least r_0.
+For q≤q_j that is at least d_j/2. For q≥q_j, use δ_j≥0 and
+q d_i≥q_j d_i. This proves Δ≥m in both orientations, and thus
+throughout every boundary row and every repeated-spectrum orbit.
+
+2. An explicit strip next to every spectral simplex face.
+
+Let x_k be a component of the actual g spectral row and set
+
+  K=H_1+H_2+2(U_1+U_2)(3^(1−r)+3^(1−b)).
+
+If sqrt(2 x_k) K≤m, the original deficit is nonnegative.
+Indeed align the phases of an eigenbasis so that the g row is
+sqrt(x). If x_k<1, project the row onto the plane with coordinate
+k zero and normalize. The real rotation between the two rows
+has operator distance from the identity
+sqrt(2−2sqrt(1−x_k))≤sqrt(2 x_k). If x_k=1, one may choose a
+right-angle rotation and the same bound holds. Apply this
+rotation on the spectral coordinates to the whole frame. It
+produces a boundary row at the same spectrum. Write d for the
+operator distance of that rotation from the identity.
+
+Conjugation changes each positive power ρ^a in trace norm by
+at most 2d S_a, and changes ρ by at most 2d. Thus each occupation
+changes by at most d, because the trace difference is zero and
+an occupation operator is a projection. The true combined
+occupation coefficient of each mode is H_j≥0. Each directed
+trace changes by at most 2d(S_r+S_b), from telescoping the product,
+the Schatten norm pairing and ||J_j||≤1. Both entropies at
+fixed spectrum differ only by the already counted occupations.
+Since S_a≤3^(1−a), the full deficit changes by at most d K.
+The boundary state's deficit is at least m, giving the result.
+
+3. An explicit strip next to every repeated spectrum.
+
+Average any two of the fixed eigenvalues in the actual
+eigenbasis, so the new density is in the repeated class of
+proof.txt. If their difference is ε, the trace distance in the
+norm convention is ε. The powers at exponent a change by at
+most 2^(1−a) ε^a in trace norm by the scalar power modulus.
+Occupations change by at most ε/2. For intrinsic entropy the
+classical coupling argument on three outcomes gives the bound
+h_2(ε/2)+(ε/2)log2. Consequently the initial physical deficit is
+nonnegative whenever
+
+  (ε/2)(H_1+H_2)
+  +(U_1+U_2)[2^(1−r) ε^r + 2^(1−b) ε^b]
+  +α[h_2(ε/2)+(ε/2)log2] ≤ m.
+
+This follows by telescoping each original mixed trace, using
+the positive margin m at the averaged spectrum. No smallest-
+eigenvalue bound is required. In particular the near-repeat
+and near-face sign neighborhoods apply at every fixed p>1
+and every finite temperature pair. For those fixed parameters
+all residual orientation and spectral variables can be confined
+to compact subsets separated from the stated faces and repeats.
