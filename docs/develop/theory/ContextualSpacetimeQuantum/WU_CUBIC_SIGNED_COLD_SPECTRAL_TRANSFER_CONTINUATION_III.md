@@ -4627,3 +4627,13 @@ Direct source inspection found `Matrix.IsHermitian.eigenvalues₀_antitone`, `Ma
 The outstanding formalization targets for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are Lemma 167.1, Theorems 168.1–171.1, Corollary 172.1, Theorems 173.1–174.1 and Corollary 175.1, including their literal hypotheses, attained extrema, and actual-marginal constraints. In particular the additive complex exterior lift, its Slater variance and equality condition require a proof; a multiplicative exterior map or real-only norm theorem does not cover that target. Native ingestion records these claims as outstanding. No Lean compilation, kernel acceptance, frozen membership or general thermal sign resolution is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 177. Correction of the Pro-response qualification
+
+The qualification in §176 and the accompanying archived Pro/resolution receipts incorrectly includes response equation (8) among the formulas needing a dropped-$L$ correction. Response (8) already states the correct maximum success, $(1+2\sqrt{(s-L)(1-s-L)})/k$. The incorrect rewrites are response (5), (6) and (10): their correct trace square and squared separation are $z(1-2L-z)$ and $z(\lambda_2-\lambda_3)$, respectively. This corrects the editorial attribution, while preserving the original response and all earlier manuscript bytes.
+
+There is a separate intermediate seed-scaling slip in the same response. If $B$ denotes the actual off-diagonal block of $M_0=\left(\begin{smallmatrix}I/k&B\\B^\ast&I/k\end{smallmatrix}\right)$, with $\|B\|_{\rm op}\le1/k$, then $\operatorname{Tr}(\rho M_0)=1/k+2\operatorname{Re}\operatorname{Tr}(B^\ast X)$. The response inserts an extra $1/k$ in this cross term. Equivalently, with an unscaled contraction $K$ and $M_0=k^{-1}\left(\begin{smallmatrix}I&K\\K^\ast&I\end{smallmatrix}\right)$, the cross term is $(2/k)\operatorname{Re}\operatorname{Tr}(K^\ast X)$. Equations (171.2)–(171.3) already use this latter convention correctly, and the response's final cyclic value (7) is also correct.
+
+These two editorial corrections change none of Lemma 167.1, Theorems 168.1–171.1, Corollary 172.1, Theorems 173.1–174.1 or Corollary 175.1, their physical attaining states, source-author bytes or formalization targets. The two independent terminal approvals concern their declared source inputs; neither was a certification of every subsequent expression in the Pro response.
+
+## 追加锚（本行以下为增补区）
