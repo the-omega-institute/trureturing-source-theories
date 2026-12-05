@@ -1,0 +1,79 @@
+{
+  "all_N_proof": "See review.txt; finite replay supplements the tensor-sector proof.",
+  "direct_projection_checks": [
+    {
+      "copies": 1,
+      "rank_Q": "3",
+      "risk": "1/2"
+    },
+    {
+      "copies": 2,
+      "rank_Q": "7",
+      "risk": "16/45"
+    },
+    {
+      "copies": 3,
+      "rank_Q": "15",
+      "risk": "4177/16380"
+    }
+  ],
+  "endpoint_integer_gap_3pow21_minus_4pow16": 6165385907,
+  "exact_assertions": 255,
+  "finite_risks": [
+    {
+      "copies": 1,
+      "risk": "1/2",
+      "unrestricted_lower_bound": "17/108",
+      "upper_bound": "5/6"
+    },
+    {
+      "copies": 2,
+      "risk": "16/45",
+      "unrestricted_lower_bound": "329/2916",
+      "upper_bound": "29/54"
+    },
+    {
+      "copies": 3,
+      "risk": "4177/16380",
+      "unrestricted_lower_bound": "6893/78732",
+      "upper_bound": "185/486"
+    },
+    {
+      "copies": 4,
+      "risk": "2293777/12088440",
+      "unrestricted_lower_bound": "149681/2125764",
+      "upper_bound": "1241/4374"
+    },
+    {
+      "copies": 5,
+      "risk": "5159572591/35689910256",
+      "unrestricted_lower_bound": "3201157/57395628",
+      "upper_bound": "8525/39366"
+    },
+    {
+      "copies": 6,
+      "risk": "26128329131137/234482710381920",
+      "unrestricted_lower_bound": "62912489/1549681956",
+      "upper_bound": "59189/354294"
+    },
+    {
+      "copies": 7,
+      "risk": "691614359094418471/8010880716499936704",
+      "unrestricted_lower_bound": "431603551/13947137604",
+      "upper_bound": "412865/3188646"
+    },
+    {
+      "copies": 8,
+      "risk": "9328510249207736811241/139148998045603900548480",
+      "unrestricted_lower_bound": "27520272481/1129718145924",
+      "upper_bound": "2885681/28697814"
+    }
+  ],
+  "local_theory_source_sha256": "88f73903b0c44a2b0fcdcd352e6ed98d8d2767da72c502c09f8b25492ac39caa",
+  "minimizer": "s=1 (support endpoint)",
+  "minimum_moment": "7/9",
+  "moment": "(4/9)*(4/3)^s+(5/9)*(1/3)^s",
+  "optimal_total_parity_exponent": "log(9/7)",
+  "status": "PASS",
+  "target_sha256": "77f9658415b7f437ccf3031375e8103bf6c2a350017707ae5b08fc6469db7376"
+}

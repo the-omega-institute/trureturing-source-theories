@@ -1,0 +1,10 @@
+**Theorem 233.1 (exact recovery from marginal and spectral readouts).** Both full qubit marginals, the purity $m_2=\operatorname{Tr}\rho^2$, and the determinant of $\rho$ on the fixed three-dimensional space $\mathcal H_{\rm nv}$ determine the original deficit of §227 for all its parameters. The two single-mode CAR restrictions supply the same data on this support. The determinant is determined by the expectation of a three-copy observable with the third moment $m_3=\operatorname{Tr}\rho^3$ together and the swap expectation $m_2$.
+
+Proof. In the basis $u_1,u_2,g$, the two empty probabilities give the first two diagonal entries, and trace one gives the third. The marginal off-diagonals give the $u_j,g$ coherences. In the CAR restrictions $J_1$ and $J_2$ read those same coherences with the known sign from §227. Purity supplies the remaining squared modulus $|\rho_{12}|^2$, by subtracting all diagonal squares and twice the two known coherence squares. This determines every diagonal of $\rho^2$. The trace, purity and determinant give the characteristic polynomial
+$$
+z^3-z^2+\tfrac12(1-m_2)z-\det\rho.
+$$
+For each power $a\in(0,1)$, interpolate $z^a$ on the distinct eigenvalues by a polynomial of degree at most two. Its three diagonals are computable from the identity, $\rho$ and $\rho^2$. This interpolation also covers zero and repeated eigenvalues. Each directed jump term in §227 is a product of two such diagonals, and the intrinsic entropy is determined by the spectrum. The occupation probabilities determine the rest of the Gibbs entropy. Equivalently, for $s>0$ the diagonal resolvent has numerator $(s+\rho_{ii})(s+\rho_{jj})-|\rho_{ij}|^2$ for the complementary indices, over the known $\det(sI+\rho)$.
+
+The swap $S$ on two copies satisfies $\operatorname{Tr}(S\rho^{\otimes2})=m_2$, and the Hermitian part $(C+C^\ast)/2$ of the three-cycle on three copies similarly has expectation $m_3$. Newton's identity gives $\det\rho=(1-3m_2+2m_3)/6$. These are bounded observables on full copies, and the formulas concern their expectations. $\square$
+

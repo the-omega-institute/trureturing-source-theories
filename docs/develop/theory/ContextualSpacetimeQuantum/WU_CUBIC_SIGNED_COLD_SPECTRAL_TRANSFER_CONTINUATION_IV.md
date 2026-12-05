@@ -2066,3 +2066,105 @@ The native independent Codex review returned APPROVE for the attained compressio
 The substantive proof targets are Theorem 227.1, Proposition 228.1, Lemma 229.1, Theorems 229.2–229.3 and Theorems 230.1–230.2. The exact reduction covers every spectrum on the fixed no-vacuum space; original sign is established for repeated spectra, all boundary rows and the two stated sufficient neighborhoods, as well as the inherited equal-temperature theorem. A general rank-three state with vacuum support is outside this family. The global distinct-spectrum unequal-temperature sign outside the proved subsets remains open, as do unrestricted signed multi-mode (3.54) and Conjecture 3.14. No Lean/kernel verification, frozen membership or official acceptance is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 232. A hot inverse-temperature sum with a uniform deficit margin
+
+Use the signed CAR jumps, density support, and joint Gibbs coefficient of §227 throughout. The estimates below retain both endpoint ranks and every real $p>1$.
+
+**Theorem 232.1 (uniform sign on the hot temperature simplex).** Every density supported on $\mathcal H_{\rm nv}$, with arbitrary complex entries, satisfies
+$$
+\Delta_p(\rho;\beta_1,\beta_2)\ \ge\ \frac{16387}{45000000}
+\qquad\text{if }\beta_1,\beta_2\ge0,\quad \beta_1+\beta_2\le\frac45 .
+$$
+For every fixed spectrum and spectral row in this sector, the smaller eigenvalue and the determinant of the shifted compression in Corollary 229.4 are therefore strictly positive.
+
+Proof. Write $r=1/p$, $b=1-r$ and $X=e^\beta$ for one mode. Expand the energy in a full eigenframe of $\rho$, using $\lambda_i$ for its eigenvalues and $J_{ik}$ for the signed jump entries. The diagonal terms use $JJ^\ast+J^\ast J=I$. For each $(i,k)$, their combined scalar and the two mixed traces give exactly
+$$
+\frac{|J_{ik}|^2}{2(1+X)}
+  \frac{(u^r-v^r)(u^b-v^b)}{rb},\qquad u=X\lambda_i,\quad v=\lambda_k .
+$$
+For $u\ge v$, apply Cauchy–Schwarz to the two integrals of $t^{r-1}$ and $t^{b-1}$ over $[v,u]$. The product bounds the square of the integral of $t^{-1/2}$, which is $4(\sqrt u-\sqrt v)^2$. Interchanging the endpoints and taking the integrable zero limit gives the bound for all $u,v$. Each original mode energy therefore bounds its $p=2$ energy at the same temperature. Relative entropy is nonnegative, and the actual coefficient is at most $1/2$ by §229. Thus $\Delta_p\ge E_2-D_\beta/2$, with $D_\beta=D_{\rm rel}(\rho\Vert G_1\otimes G_2)$ for the actual pair.
+
+At $\beta_1=\beta_2=0$ and $p=2$, the minimum for each spectrum is attained at a spectral boundary as in §225. Use the attaining occupation-conditioned density in Lemma 229.1. Its conditional state in the block of empty selected occupation is the occupied projection of the other mode. Its one-mode deficit is $d=1-\log(2)/2\ge13/20$, using $\exp(7/10)>2$ from the first four terms of its series. For its empty occupation $q$, the lemma gives
+$$
+\Delta_2\ \ge\ qd+1-2\sqrt{q(1-q)}-\frac{\log2-h_2(q)}2 .
+$$
+For $v=|1-2q|$, compare the binary relative entropy $\log2-h_2(q)$ to $1-\sqrt{1-v^2}$. Both vanish at zero. Their derivatives with respect to $v$ are $\operatorname{artanh}v$ and $v/\sqrt{1-v^2}$, respectively, with the first at most the second by integrating $1/(1-v^2)\le(1-v^2)^{-3/2}$. Continuity covers $v=1$. The tracial deficit is consequently at least $(13/20)q+(q-1/2)^2$, whose minimum on $[0,1]$ is $351/1600$.
+
+To control the thermal change at $p=2$, write $t=\beta/2$, $z=\operatorname{Tr}(\rho JJ^\ast)$ and $T=\operatorname{Tr}(\rho^{1/2}J\rho^{1/2}J^\ast)\ge0$ in one mode. Its energy is
+$$
+1+\tanh(t)(2z-1)-2\operatorname{sech}(t)T .
+$$
+The mode change of $D_\beta$ from its tracial value is $\log\cosh(t)+2t(z-1/2)$. Hence the change in $E_2-D_\beta/2$ from this mode is
+$$
+(2\tanh t-t)(z-1/2)+2(1-\operatorname{sech}t)T-\tfrac12\log\cosh t .
+$$
+On $[0,2/5]$, the differential identity for $\tanh$ gives $t-t^3/3\le\tanh t\le t$. Inserting the lower bound into $1-\tanh^2t$ gives $\tanh t\le t-t^3/3+2t^5/15$ after integration. This also gives an upper bound on $\log\cosh t$ by integrating once more. Since $2\tanh t-t\ge0$, the displayed change is at least $-L(t)$, where
+$$
+L(t)=\frac t2+\frac{t^2}4-\frac{t^3}3-\frac{t^4}{24}+\frac{2t^5}{15}+\frac{t^6}{90}.
+$$
+Here $L'(t)\ge1/2-t^2-t^3/6>0$. For $t_1+t_2\le2/5$, increase one argument to reach equality. Writing the arguments as $1/5+s,1/5-s$ gives
+$$
+L(t_1)+L(t_2)\le L(2/5)=\frac{153992}{703125},
+\qquad
+L(1/5+s)+L(1/5-s)=\frac{603619}{2812500}+\frac{191s^2}{1875}+\frac{59s^4}{300}+\frac{s^6}{45}.
+$$
+The positive margin is $351/1600-153992/703125=16387/45000000$. The attained fixed-row minimum in Theorem 227.1 transfers it to both compressed eigenvalues and hence to their product. $\square$
+
+## 233. Marginal and spectral readouts of the same physical deficit
+
+**Theorem 233.1 (exact recovery from marginal and spectral readouts).** Both full qubit marginals, the purity $m_2=\operatorname{Tr}\rho^2$, and the determinant of $\rho$ on the fixed three-dimensional space $\mathcal H_{\rm nv}$ determine the original deficit of §227 for all its parameters. The two single-mode CAR restrictions supply the same data on this support. The determinant is determined by the expectation of a three-copy observable with the third moment $m_3=\operatorname{Tr}\rho^3$ together and the swap expectation $m_2$.
+
+Proof. In the basis $u_1,u_2,g$, the two empty probabilities give the first two diagonal entries, and trace one gives the third. The marginal off-diagonals give the $u_j,g$ coherences. In the CAR restrictions $J_1$ and $J_2$ read those same coherences with the known sign from §227. Purity supplies the remaining squared modulus $|\rho_{12}|^2$, by subtracting all diagonal squares and twice the two known coherence squares. This determines every diagonal of $\rho^2$. The trace, purity and determinant give the characteristic polynomial
+$$
+z^3-z^2+\tfrac12(1-m_2)z-\det\rho.
+$$
+For each power $a\in(0,1)$, interpolate $z^a$ on the distinct eigenvalues by a polynomial of degree at most two. Its three diagonals are computable from the identity, $\rho$ and $\rho^2$. This interpolation also covers zero and repeated eigenvalues. Each directed jump term in §227 is a product of two such diagonals, and the intrinsic entropy is determined by the spectrum. The occupation probabilities determine the rest of the Gibbs entropy. Equivalently, for $s>0$ the diagonal resolvent has numerator $(s+\rho_{ii})(s+\rho_{jj})-|\rho_{ij}|^2$ for the complementary indices, over the known $\det(sI+\rho)$.
+
+The swap $S$ on two copies satisfies $\operatorname{Tr}(S\rho^{\otimes2})=m_2$, and the Hermitian part $(C+C^\ast)/2$ of the three-cycle on three copies similarly has expectation $m_3$. Newton's identity gives $\det\rho=(1-3m_2+2m_3)/6$. These are bounded observables on full copies, and the formulas concern their expectations. $\square$
+
+**Proposition 233.2 (missing readouts give distinct deficits).** The two occupations with the full spectrum can give distinct deficits. Each full marginal is necessary for a universal recovery rule even given the other full marginal and the spectrum. Both full marginals with only purity, or with only determinant, can also give distinct deficits.
+
+Proof. For occupations and spectrum, take $p=2$, $\beta=(0,\log4)$, all three diagonal entries $1/3$ and a single real coherence $1/3$ on $u_1,g$ or on $u_2,g$. Both spectra are $(0,1/3,2/3)$. The directed products for the paired mode and other mode are $1/6,\sqrt2/6$, respectively. The two coefficients $A_j+B_j$ are $2,8/5$. The first state's deficit exceeds the second by $(\sqrt2-1)/15$.
+
+To keep one full marginal, compare either of those two states to the same diagonal with its sole real coherence $1/3$ on $u_1,u_2$. The latter state has the same spectrum and both marginal off-diagonals vanish. Comparing it to the state paired on $u_j,g$ leaves the other mode's full marginal unchanged. At $p=2$, $eta=(0,0)$, the respective energies of the $u_1,u_2$ and $u_j,g$ states are $2-2\sqrt2/3$ and $5/3-\sqrt2/3$, so the second deficit exceeds the first by $(\sqrt2-1)/3$.
+
+For purity, set all diagonals to $1/3$, put each $u_j,g$ coherence at $1/6$, and choose $u_1,u_2$ coherence $+1/6$ or $-1/6$. Call the states $\rho_+$ and $\rho_-$, respectively. They have the same marginals and purity $1/2$, and their spectra are $(2/3,1/6,1/6)$ and $(0,1/2,1/2)$. Every diagonal of the square root equals one third of its trace in each state, since each exceptional spectral vector has constant modulus. At $p=2,\beta=(0,0)$ the energy difference in the order minus versus plus is $8/27$, and the entropy difference is $(4/3)\log2-\log3$. Thus the deficit difference is $8/27+(2/3)\log2-(1/2)\log3>0$, using $\log3<2\log2$ and $\log2<7/10$.
+
+For determinant, take the plane of $u_1,u_2$, with diagonal $(1/2,1/2)$ and either zero coherence or coherence $1/4$. Both states have equal marginals and zero determinant on $\mathcal H_{\rm nv}$. All mixed traces vanish as the $g$ power diagonals are zero. At $p=2,\beta=(0,0)$ the deficit difference is $(\log2-h_2(1/4))/2>0$ in the order incoherent versus coherent. $\square$
+
+## 234. The same marginal fiber in single-copy and collective testing
+
+**Theorem 234.1 (matched marginal testing and the collective parity exponent).** For the equal-purity pair $\rho_\pm$ in Proposition 233.2 with equal priors, adaptive classical selection and retention of either one-mode marginal per independent copy has error $1/2$. The optimal single-copy joint error is $1/3$ and is attained by a total-parity-preserving effect. The optimal equal-prior error on $N$ full independent copies is of order $(7/9)^N$ and its exponent is $\log(9/7)$, including under the requirement that the POVM commute with total parity.
+
+Proof. Each mode restriction agrees for both labels, so conditioning on any earlier outcome and on the chosen mode gives identical conditional transcript laws. The induction holds for randomized choices and for retaining the resulting one-mode registers for subsequent joint processing. The labels have the same purity and the same two-outcome swap law on fresh pairs measured separately. The full difference is $(|u_1\rangle\langle u_2|+|u_2\rangle\langle u_1|)/3$, with eigenvalues $\pm1/3$ and zero. Its positive and negative eigenspaces lie in one-particle parity, so the Helstrom effect yields the stated joint error. The third moments differ, giving outcome-one probabilities $29/54$ and $1/2$ for the Hermitian three-cycle observable, whose remaining eigenvalue is $-1/2$.
+
+For the collective exponent, set $v_+=(1,1,1)/\sqrt3$ and $v_-=(1,1,-1)/\sqrt3$ in the given basis. The states are $\rho_+=I/6+|v_+\rangle\langle v_+|/2$ and $\rho_-=(I-|v_-\rangle\langle v_-|)/2$. The squared overlap of the two special vectors is $1/9$, giving the quantum Chernoff moment
+$$
+M(s)=\operatorname{Tr}(\rho_+^s\rho_-^{1-s})
+  =\frac49(4/3)^s+\frac59(1/3)^s,\qquad 0\le s\le1 ,
+$$
+with exponent zero interpreted as the actual support projection. The moment is strictly convex and $M'(1)<0$ by $4^{16}<3^{21}$. Its minimum is $7/9$ at $s=1$. The quantum Chernoff theorem now bounds the error exponent above by $\log(9/7)$ even for unrestricted joint effects. [Achievability and theorem](https://arxiv.org/abs/quant-ph/0610027) · [Converse](https://arxiv.org/abs/quant-ph/0607216)
+
+Let $\Pi=\operatorname{diag}(-1,-1,1)$, $P_A=I-|v_-\rangle\langle v_-|$, and $P_B=\Pi P_A\Pi=I-|v_+\rangle\langle v_+|$. On $N$ copies, project onto the sum of the ranges of $P_A^{\otimes N}$ and $P_B^{\otimes N}$. Call this effect $Q_N$. It commutes with $\Pi^{\otimes N}$ because parity switches the two ranges. It is always accepted under $\rho_-^{\otimes N}$. The two single-copy planes share $w=(1,-1,0)/\sqrt2$. In $w^\perp$ their remaining unit generators are $(1,1,2)/\sqrt6$ and $(1,1,-2)/\sqrt6$, with overlap of modulus $1/3$. In the tensor sector where exactly $k$ specified positions lie in $w^\perp$, the ranges on that sector are lines with overlap $3^{-k}$ in modulus. For $k\ge1$, the sum of the two line projections has smallest eigenvalue $1-3^{-k}\ge2/3$ on the range of their join. For $k=0$ it is twice the common projection. This proves $Q_N\le\frac32(P_A^{\otimes N}+P_B^{\otimes N})$. Extension by zero on basis sectors with vacuum in any copy keeps the commutation and inequality.
+
+Finally $\operatorname{Tr}(\rho_+P_A)=7/9$ and $\operatorname{Tr}(\rho_+P_B)=1/3$. The parity-preserving test that assigns the minus label on $Q_N$ has error at most $\frac34[(7/9)^N+(1/3)^N]$. The collective audit also gives a direct lower bound on the finite-copy risk. For densities $A,B$ with eigenvalues $\lambda_i,\mu_j$ and eigenbases $e_i,f_j$, split $\langle e_i,f_j\rangle$ into the contributions from any minus effect $T$ and from $I-T$. Squaring and using $\min(\lambda_i,\mu_j)\le\lambda_i,\mu_j$, followed by $T^2\le T$ and $(I-T)^2\le I-T$, gives
+$$
+\sum_{i,j}\min(\lambda_i,\mu_j)|\langle e_i,f_j\rangle|^2
+  \le 2\operatorname{Tr}(AT)+2\operatorname{Tr}(B(I-T))=4R(T).
+$$
+For $A=\rho_+^{\otimes N}$ and $B=\rho_-^{\otimes N}$, the diagonal weights of $P_A$ in the eigenbasis of $\rho_+$ are $8/9,1,1/9$, in the order $v_+,w,(1,1,-2)/\sqrt6$. The nonzero eigenvalues of $B$ all equal $2^{-N}$. Counting the $k$ factors along $v_+$ shows that the sum on the left is
+$$
+\sum_{k=0}^N\binom Nk(8/9)^k(10/9)^{N-k}
+  \min\{(2/3)^k(1/6)^{N-k},2^{-N}\}
+  =(7/9)^N\,\mathbb E\min\{1,3^N/4^{K_N}\},
+$$
+where $K_N$ is binomial with parameters $N,16/21$. Since $16/21<\log3/\log4$, the expectation tends to one by the law of large numbers. This supplies the matching order of the risk for unrestricted and total-parity-preserving effects. The same sector projections give an exact finite attained risk, recorded in the collective review. The signed matrix inputs here allow coherence between different parity subspaces, and the displayed attaining effects commute with the total parity. $\square$
+
+## 235. Sources and scope of the new deductions
+
+Wu v1 supplies (3.54), its coefficient and the sharp one-mode inequality. The temperature-sum theorem uses the signed normalization in §227 and the attained tracial boundary conditioning in §§225 and 229. The thermal sector and the statistical transfer are repository-derived. General unequal-temperature interior positivity beyond the proved sectors remains open. Blueprint and Lean coverage are pending. [Wu v1](https://arxiv.org/html/2610.33686v1#S3.E54) · [Preceding Theory #467](https://github.com/the-omega-institute/trureturing-source-theories/pull/467)
+
+Three native Codex audits approved the thermal bound, the reconstruction and its strict witnesses, and the collective parity exponent, respectively. The first checked the signed spectral expansion and the rational temperature inequality. The second supplied the exact witnesses for omitting either marginal and checked the permutation readout and single-copy effect. The third independently checked the quantum Chernoff moment and the tensor support projection. [Thermal proof](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/hot-sum-and-readouts/hot-sum-proof.txt) · [Thermal audit](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/hot-sum-and-readouts/hot-sum/review.txt) · [Readout proof](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/hot-sum-and-readouts/marginal-readout.txt) · [Readout audit](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/hot-sum-and-readouts/readout/review.txt) · [Collective proof](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/hot-sum-and-readouts/marginal-collective-testing.txt) · [Collective audit](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/hot-sum-and-readouts/collective/review.txt)
+
+## 追加锚（本行以下为增补区）

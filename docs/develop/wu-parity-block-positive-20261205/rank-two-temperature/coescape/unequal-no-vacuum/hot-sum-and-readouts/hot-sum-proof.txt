@@ -1,0 +1,23 @@
+Uniform all-exponent sign for the actual no-vacuum CAR model when beta_1+beta_2 <= 4/5
+
+Let rho be any density on H_nv in Theory §§225 and 227, including all ranks and complex coherences. With the real exponent p>1 and the original coefficient alpha=A_p(max beta_i), if beta_1,beta_2>=0 and beta_1+beta_2<=4/5 then its original deficit satisfies Delta >= 16387/45000000 > 0.
+
+1. Compare each actual energy to its p=2 energy at the same temperature. In a full spectral frame of rho including all zero roots, expand the four-dimensional jump J entry by entry. Let r=1/p, b=1-r, X=exp beta. The exact contribution for row i and column k is |J_ik|^2 [(u^r-v^r)(u^b-v^b)]/[2rb(1+X)] with u=X lambda_i and v=lambda_k. The two occupation terms come from the diagonal of JJ* and J*J; exchanging r,b only exchanges the two negative terms. For u>=v, Cauchy–Schwarz gives
+ [(u^r-v^r)/r][(u^b-v^b)/b]
+ = (integral_v^u t^(r-1) dt)(integral_v^u t^(b-1) dt)
+ >= (integral_v^u t^(-1/2) dt)^2 = 4(sqrt u-sqrt v)^2.
+Interchanging u,v and the integrable zero endpoint cover every pair. Thus E_p(beta) >= E_2(beta). Since relative entropy is nonnegative and alpha <= 1/2, the original Delta is at least E_2(beta) - D_beta/2 with the full joint Gibbs relative entropy D_beta.
+
+2. At beta=(0,0), p=2, for each spectrum minimize on a physical spectral boundary row by §225. Use the attaining conditioned state in Lemma 229.1, with q the selected empty occupation. The warm-empty conditional state is occupied since the support has no vacuum. Its one-mode deficit is d=1-(log 2)/2 >= 13/20. Dropping only the nonnegative other conditional term gives the tracial two-mode lower bound
+ q d + [1-2 sqrt(q(1-q))] - [log 2-h_2(q)]/2.
+Put v=|1-2q|. The binary relative entropy log 2-h_2(q) is at most 1-sqrt(1-v^2): both vanish at v=0 and their derivatives satisfy artanh(v) <= v/sqrt(1-v^2), as follows from comparing the derivatives 1/(1-v^2) and 1/(1-v^2)^(3/2). Continuity covers v=1. Hence the bound is at least (13/20)q+(q-1/2)^2, since (1-sqrt(1-v^2))/2>=v^2/4. Its minimum over q in [0,1] is 351/1600. The bound holds on every tracial no-vacuum orbit at p=2. The scalar log 2<7/10 follows from the first four terms of exp(7/10).
+
+3. At p=2 let t=beta_j/2, z=Tr(rho J_j J_j*) and T=Tr(sqrt(rho) J_j sqrt(rho) J_j*)>=0. Directly from §227 the mode energy is
+ 1+tanh(t)(2z-1)-2 sech(t) T.
+The mode change of the Gibbs term D_beta-D_0 is log cosh(t)+2t(z-1/2), with intrinsic entropy unchanged. Thus the net mode change of E_2 - D_beta/2 from its tracial value equals
+ [2 tanh(t)-t](z-1/2) + 2[1-sech(t)]T - (log cosh(t))/2.
+For 0<=t<=2/5, the coefficient of z-1/2 is nonnegative. The loss is at most tanh(t)-t/2+(log cosh(t))/2. To bound it algebraically, 0<=tanh(t)<=t and its differential identity give tanh(t)>=t-t^3/3>=0. In particular 2 tanh(t)>=t on this interval. Substitute the lower bound in the differential identity and integrate to get tanh(t) <= t-t^3/3+2t^5/15. Integrating this upper bound from zero bounds log cosh(t). The resulting loss bound is
+ L(t)=t/2+t^2/4-t^3/3-t^4/24+2t^5/15+t^6/90.
+It is increasing on [0,2/5], as L'(t)>=1/2-t^2-t^3/6>0 there. If t_1+t_2<=2/5, increase one of them to reach equality, then use t_1=1/5+s, t_2=1/5-s. The exact polynomial sum is
+ L(t_1)+L(t_2)=603619/2812500+(191/1875)s^2+(59/300)s^4+s^6/45.
+Since |s|<=1/5 it is at most L(2/5)=153992/703125. Subtract from the tracial gap 351/1600 to obtain the stated 16387/45000000 uniform margin. The compact criterion of §229.4 therefore has a uniform positive smaller eigenvalue and positive determinant on every orbit over this budget, without assuming repeated spectra or restricting the orientation.

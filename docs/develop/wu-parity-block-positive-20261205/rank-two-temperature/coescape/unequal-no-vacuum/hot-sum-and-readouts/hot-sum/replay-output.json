@@ -1,0 +1,34 @@
+{
+  "pin": "35bb2b06a3847e1a424a004c90520fb8bb20ddb7",
+  "source_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+  "source_sha256": "88f73903b0c44a2b0fcdcd352e6ed98d8d2767da72c502c09f8b25492ac39caa",
+  "proof_sha256": "5e0a05bbcb64ad64fc71987aad4002c0c1c1f21113ecc99c191fdd7e5bf28ccc",
+  "exact": {
+    "q_min": "7/40",
+    "tracial_gap": "351/1600",
+    "loss_polynomial": "t**6/90 + 2*t**5/15 - t**4/24 - t**3/3 + t**2/4 + t/2",
+    "centered_sum": "h**6/45 + 59*h**4/300 + 191*h**2/1875 + 603619/2812500",
+    "loss_cap": "153992/703125",
+    "margin": "16387/45000000",
+    "determinant_lower_bound": "268533769/2025000000000000",
+    "exp_partial": "12013/6000",
+    "L_derivative_lower_bound": "247/750"
+  },
+  "diagnostics": {
+    "matrix_cases": 480,
+    "max_identity_errors": {
+      "signed_spectral": 1.7763568394002505e-14,
+      "thermal_energy": 6.661338147750939e-16,
+      "thermal_entropy": 1.1102230246251565e-16,
+      "thermal_net": 4.718447854656915e-16,
+      "compression_trace": 1.4210854715202004e-14,
+      "compression_determinant": 2.2737367544323206e-12,
+      "p2_tracial_row": 6.661338147750939e-16
+    },
+    "minimum_Ep_minus_E2": 0.0,
+    "minimum_original_deficit": 0.2801551944135569,
+    "minimum_E2_minus_D_half": 0.2787427619875108,
+    "scope": "Finite deterministic checks support identities only; continuum inequalities are proved in review.txt."
+  },
+  "status": "PASS"
+}
