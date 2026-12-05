@@ -1,0 +1,4 @@
+## 423. Appendix: spectrum-free ordinary recovery for commuting input
+
+This appendix continues §422 at Theory revision `28e8809eaabe93c33f220573cf679d8154d12de5`. It replaces spectral-count budgets by a dimension-free estimate when the actual source commutes with its reference. The encoder remains an arbitrary quantum CPTP map: neither a factorization through classical likelihood labels nor a pinching of its returned state is assumed. Sections 424–425 prove the finite estimates, §426 passes to finite-relative-entropy type I, and §427 applies the same physical channels to both actual decision labels. Section 428 isolates the stronger binary classical-input statement; §429 records two precise obstructions to extending its proof mechanism. All historical text and records remain unchanged.
+

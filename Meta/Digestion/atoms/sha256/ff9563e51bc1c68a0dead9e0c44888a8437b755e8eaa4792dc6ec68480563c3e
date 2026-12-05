@@ -1,0 +1,26 @@
+**Theorem 428.1 (binary classical-input ordinary inequality).** Let the input be the classical two-point algebra, with reference probabilities $(s,1-s)$, $0<s<1$, source $(p,1-p)$, $0\le p\le1$, and ordinary CQ preparation $\Phi(p)=p\tau_0+(1-p)\tau_1$ for arbitrary finite-dimensional quantum densities $\tau_0,\tau_1$. Set $S=\Phi(s)$, $X=\Phi(p)$ and $a=D(p\Vert s)-D(X\Vert S)$. If $q(t)$ is the first probability returned by the supported rotated Petz map of §391, then
+
+$$
+f(p,q(t))\le f(p,q(0))\quad(t\in\mathbb R),\qquad
+-2\log f(p,q(0))\le a,\qquad d_{\rm B}^2(p,q(0))\le a.
+\tag{428.1}
+$$
+
+The fixed ordinary decoder works for every $p$ simultaneously, with $N$-copy half-trace error at most $\min\{1,\sqrt{Na}\}$.
+
+Proof. On $\operatorname{supp}S$ put $E=sS^{-1/2}\tau_0S^{-1/2}$, $A=E-sI$ and $c=(p-s)/(s(1-s))$. Then $0\le E\le I$, $\operatorname{Tr}SE=s$, $X=S^{1/2}(I+cA)S^{1/2}$, and direct adjoint substitution gives
+
+$$
+\begin{aligned}
+q(t)&=s+cL(t),\\
+L(t)&=\operatorname{Tr}A S^{1/2}S^{-it/2}A S^{it/2}S^{1/2}\\
+ &=\sum_{ij}\sqrt{S_iS_j}|A_{ij}|^2
+        \cos\bigl(t(\log S_i-\log S_j)/2\bigr)\le L(0).
+\end{aligned}
+\tag{428.2}
+$$
+
+Moreover $L(0)\le\operatorname{Tr}SA^2\le s(1-s)$ by AM–GM and $E^2\le E$. If $p>s$, this implies $q(t)\le q(0)\le p$; if $p<s$, it implies $q(t)\ge q(0)\ge p$. Bernoulli root fidelity $\sqrt{pq}+\sqrt{(1-p)(1-q)}$ increases toward $p$ on each side, including endpoints; the case $p=s$ is exact. This proves the pointwise assertion. The true integrated logarithmic-fidelity inequality (415.3) then yields $-2\log f(p,q(0))\le\int\beta(t)[-2\log f(p,q(t))]dt\le a$. Use $2(1-f)\le-2\log f$ and product fidelity for the other claims. The logarithmic constant is sharp: if $\tau_0=\tau_1$ and $p=1$, both sides are $-\log s$; the Bures-square ratio tends to one as $s\uparrow1$. $\square$
+
+For orthogonally supported fixed densities $\sigma_0,\sigma_1$, the same statement concerns the actual ordinary Petz map of a quantum encoder if that encoder factors through their support labels: on that supported carrier it measures the two projections and prepares $\tau_0,\tau_1$. Direct substitution then returns $q(t)\sigma_0+(1-q(t))\sigma_1$; entropy and fidelity reduce exactly to the Bernoulli expressions. For a general quantum CPTP encoder on the same carrier, setting $\tau_i=\Phi(\sigma_i)$ still gives a common reverse that measures the effects $(E,I-E)$ and prepares $(\sigma_0,\sigma_1)$. It preserves $s\sigma_0+(1-s)\sigma_1$ and obeys (428.1) throughout this labelled simplex. Its equality to the given encoder's actual ordinary Petz map is not asserted without factorization. In that general case Theorem 425.1 applies directly to the full actual returned quantum state.
+

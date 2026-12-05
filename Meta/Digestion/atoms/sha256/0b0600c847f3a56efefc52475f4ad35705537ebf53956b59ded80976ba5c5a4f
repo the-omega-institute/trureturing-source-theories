@@ -1,0 +1,55 @@
+**Theorem 426.1 (separable normal extension).** Let $\rho,\sigma$ be commuting normal densities on a separable Hilbert space, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ and $D(\rho\Vert\sigma)<\infty$. Let $\Phi$ be CPTP on trace-class operators with normal unital adjoint and separable output. Then its actual normal supported ordinary Petz map satisfies
+
+$$
+d_{\rm B}^2(\rho,\mathcal R(\Phi\rho))
+ \le2\{D(\rho\Vert\sigma)-D(\Phi\rho\Vert\Phi\sigma)\}.
+\tag{426.1}
+$$
+
+The difference is finite by data processing. No bounded inverse of either reference is assumed.
+
+Proof. First define the normal decoder rigorously. For $A\ge0$ bounded on $p_\sigma$, set
+
+$$
+\mathcal R^*(A)=S^{-1/2}\Phi(\sqrt\sigma A\sqrt\sigma)S^{-1/2}
+\tag{426.2}
+$$
+
+as a quadratic form on $\operatorname{ran}\sqrt S$. For $0\le A\le cI$ its numerator lies between $0$ and $cS$, so the form extends uniquely to a bounded operator between $0$ and $cI$ on $q_S$. The same argument at every matrix size proves complete positivity, and $\mathcal R^*(I)=I$. If $A_k\uparrow A$ is bounded, then $\sqrt\sigma A_k\sqrt\sigma\to\sqrt\sigma A\sqrt\sigma$ in trace norm. Evaluating the forms on their dense domain proves $\mathcal R^*(A_k)\uparrow\mathcal R^*(A)$; thus the map is normal. Its predual is the required trace-norm contractive CPTP decoder. These form formulas also prove supported Petz composition by cancellation on dense ranges.
+
+First take finite input and separable output. Let $Q_n\uparrow q_S$ be finite spectral projections of $S$. Let $C_n$ keep the $Q_n$ corner and send its complementary trace to an orthogonal flag. Its ordinary reverse $J_n$ at reference $S$ keeps that corner and prepares the normalized reference tail from the flag. A zero tail has zero flag probability and requires no preparation. Then
+
+$$
+J_nC_nS=S,\qquad J_nC_nX\longrightarrow X\quad\hbox{in trace norm}.
+$$
+
+The second assertion follows from $Q_nXQ_n\to X$ and vanishing tail trace. Data processing and lower semicontinuity sandwich the entropies:
+
+$$
+D(J_nC_nX\Vert S)\le D(C_nX\Vert C_nS)\le D(X\Vert S),
+$$
+
+so $D(C_nX\Vert C_nS)\to D(X\Vert S)$. Apply Theorem 424.1 to the finite-output channel $C_n\Phi$. Its ordinary reverse is $\mathcal R J_n$. Fidelity continuity and contractivity give (426.1) for finite input and arbitrary separable output.
+
+For general input choose finite-rank joint spectral projections $P_m\uparrow p_\sigma$ of $\rho,\sigma$. Define $C_m^{\rm in}$ and $J_m^{\rm in}$ by the same corner/flag and reference-tail preparation construction. Set
+
+$$
+\rho_m=C_m^{\rm in}\rho,\quad\sigma_m=C_m^{\rm in}\sigma,\quad
+\Phi_m=\Phi J_m^{\rm in},\quad X_m=\Phi J_m^{\rm in}\rho_m.
+$$
+
+The reduced densities commute, $J_m^{\rm in}\sigma_m=\sigma$, $\Phi_m\sigma_m=S$, and $X_m\to X$ in trace norm. Direct block substitution shows that the ordinary reverse of $J_m^{\rm in}$ at reference $\sigma_m$ is $C_m^{\rm in}$ on the supported carrier. Hence the ordinary reverse of $\Phi_m$ is $C_m^{\rm in}\mathcal R$. The already proved finite-input bound, followed by contraction under $J_m^{\rm in}$, gives
+
+$$
+\begin{aligned}
+&d_{\rm B}^2(J_m^{\rm in}\rho_m,
+ J_m^{\rm in}C_m^{\rm in}\mathcal R(X_m))\\
+&\hspace{1cm}\le2\{D(\rho_m\Vert\sigma_m)-D(X_m\Vert S)\}.
+\end{aligned}
+\tag{426.3}
+$$
+
+The maps $J_m^{\rm in}C_m^{\rm in}$ converge pointwise in trace norm to the identity on the supported trace class, including nondiagonal operators. Contractivity therefore gives convergence of both left-hand states to $\rho,\mathcal R(X)$. The same entropy sandwich gives $D(\rho_m\Vert\sigma_m)\to D(\rho\Vert\sigma)$, while lower semicontinuity gives $D(X\Vert S)\le\liminf_mD(X_m\Vert S)$. Taking the limsup of the finite right-hand differences proves (426.1). This limit recovers the full returned state, rather than a pinched limit of it. $\square$
+
+The argument does not assign a value to an $\infty-\infty$ entropy difference and does not address general type-III algebras.
+

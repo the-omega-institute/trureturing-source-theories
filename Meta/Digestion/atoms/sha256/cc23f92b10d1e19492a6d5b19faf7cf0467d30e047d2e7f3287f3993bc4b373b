@@ -1,0 +1,14 @@
+**Definition 423.1 (supports, loss and actual return).** Let $\rho,\sigma$ be finite-dimensional densities with $[\rho,\sigma]=0$ and $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. For any CPTP $\Phi$, set
+
+$$
+\begin{aligned}
+p_\sigma&=\operatorname{supp}\sigma,&q_S&=\operatorname{supp}S,&
+S&=\Phi(\sigma),&X&=\Phi(\rho),\\
+a&=D(\rho\Vert\sigma)-D(X\Vert S),&
+\mathcal R(Z)&=\sqrt\sigma\,\Phi^*(S^{-1/2}ZS^{-1/2})\sqrt\sigma.
+\end{aligned}
+\tag{423.1}
+$$
+
+All inverse powers and logarithms are on the entire positive supports, with no spectral floor or discarded positive eigenvalues. Each Kraus operator satisfies $K_\ell p_\sigma=q_SK_\ell p_\sigma$, since $\sum_\ell\|(I-q_S)K_\ell\sqrt\sigma\|_{\rm HS}^2=0$. Thus $X$ is supported on $q_S$, and $\mathcal R$ is CPTP from that support to $p_\sigma$. On ambient carriers use the fixed completion $\mathcal R(q_SZq_S)+\operatorname{Tr}((I-q_S)Z)\omega$ for any fixed density $\omega$ on $p_\sigma$; it never acts on the states in (423.1). Use natural logarithms, root fidelity $f(U,V)=\|\sqrt U\sqrt V\|_1$, $d_{\rm B}^2=2(1-f)$ and half trace distance $d_1=\|U-V\|_1/2$. In finite dimension $0\le a<\infty$.
+
