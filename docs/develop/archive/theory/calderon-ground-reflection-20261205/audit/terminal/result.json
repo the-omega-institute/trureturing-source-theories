@@ -1,0 +1,70 @@
+{
+  "conclusion": {
+    "verdict": "comment",
+    "summary": "The sharp physical reflected multiplier orders 3,5,7, admissibility, uniform remainders, cap reduction and finite-band inequality are independently approved. One minor sampling-index overstatement has an exact repair. Physical (SC) and the original Q5(1) remain unresolved.",
+    "reviewed_input": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/calderon-ground-detuning-next-20261205/proof.txt",
+      "sha256": "f8a72ad1b38b14dd2526e30278b4c352e9c9700ec4eea1b990ee8d74b2b3bd63"
+    },
+    "approved_scope": [
+      "Theorem 2.1: uniform sharp reflected orders p=3 for n!=6, p=5 for n=6 away from k=3lambda/5, and p=7 at that ratio.",
+      "Exceptional six-dimensional ratio is admissible; zero first parameter is included; constants are fixed-instance constants.",
+      "Independent exact coefficients through seventh order, with a justified uniform eighth-order remainder.",
+      "Actual real physical mixed-residue channel, reduced-resolvent bounds, raw Laurent remainder and unit real probe realization.",
+      "Lemma 3.1: fixed-power propagation of actual centered cap data to approximate supported transforms without assuming Ah supported.",
+      "Exact physical sampling/reflection identities and qualitative Carlson injectivity.",
+      "Proposition 4.1 finite-band inequality and the conditional (SC) implication to exponent-r logarithmic stability and exponential sufficient detuning.",
+      "Generic analytic-envelope obstruction at the displayed late integer samples; all-positive-integer version follows with the explicit repair."
+    ],
+    "findings": [
+      {
+        "severity": "minor",
+        "location": "reviewed proof.txt line 386 and equations (5.1)--(5.2)",
+        "issue": "The phrase every positive integer includes 1, whereas the displayed exponential sample bound is only established at 2,3,... . In fact |f_N(1)|=2 exp(-1)/(N^2(N+1)(N+2)).",
+        "minimal_exact_repair": "Replace every positive integer by every integer 2,3,... (a fixed late integer tail).",
+        "alternative_exact_repair": "Use ftilde_N(z)=((z-1)/(z+2))f_N(z); uniform bound becomes 6e and reflected supremum has lower bound N^(-2), still defeating every fixed positive-power estimate.",
+        "effect": "No change to the main multiplier theorem, cap reduction, finite-band result or generic method obstruction."
+      }
+    ],
+    "first_unsettled_quantifier": {
+      "name": "physical (SC)",
+      "statement": "For the fixed physical instance, chi and V, do there exist a in (0,1], C>0 and L0 such that for every h in X and every integer L>=L0, sup_{v in V,L<=u<=2L}|F_v(iu)-F_v(-iu)| <= C exp(C L)||h||_2^(1-a)||(1-chi)(Ah-average_N(Ah))||_2^a, with g=chi(Ah-average_N(Ah)) and F_v=G_v-Acal H_v linked to the same h?",
+      "status": "Neither proved nor physically refuted; sufficient, not asserted necessary."
+    },
+    "scope_distinctions": {
+      "physical_result": "A polynomial reflection lower bound for the same actual ground mixed-residue Bessel multiplier, plus cap and finite-band reductions.",
+      "method_barrier": "Free meromorphic envelope functions obstruct a generic positive-power quantitative Carlson step; they are not shown to be admissible physical source pairs.",
+      "original_Q5_1": "Nonlinear metric uniqueness modulo stated gauges at one fixed nonresonant frequency on a connected manifold with connected boundary; not settled by this tangent statistical result."
+    },
+    "primary_source_checks": [
+      "Official current arXiv abstract: v2 (2017-06-26) remains latest listed version.",
+      "Official arXiv:1701.09056v2 PDF page 3 equations (1.4)--(1.5): outward unit normal, supported input and zero trace elsewhere.",
+      "Official PDF page 22: original Q5(1) quantifiers and gauges.",
+      "Official DLMF 14.12.E1: the Ferrers integral yielding the even entire zonal transform."
+    ],
+    "pins": {
+      "main": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "theory": "79d29999d346bd10620123527cfc1f872f3936d2",
+      "main_head_advanced_during_review": "7817522f3cea4425818416658f518f7cc237eeb6",
+      "advanced_main_used_for_mathematical_premises": false
+    },
+    "evidence": {
+      "audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/calderon-ground-reflection-audit-20261205/audit.txt",
+      "audit_sha256": "fd97265ab1c246b1b8bc7de8a6065d8246606f1abc0ba1ea590cdada06ae976b",
+      "independent_algebra": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/calderon-ground-reflection-audit-20261205/independent_check.py",
+      "independent_algebra_result": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/calderon-ground-reflection-audit-20261205/independent_coefficients.json",
+      "official_source_receipts": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/calderon-ground-reflection-audit-20261205/sources/source-receipts.json"
+    },
+    "constraints_and_cleanup": {
+      "shared_checkouts_read_only": true,
+      "lean_or_builds": false,
+      "git_mutations": false,
+      "messages_or_publication": false,
+      "extra_seats": false,
+      "new_worktrees": false,
+      "disposable_owned_staging_remaining": false,
+      "retained": "Durable audit, exact algebra evidence and primary-source evidence only."
+    }
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/calderon-ground-reflection-audit-20261205/audit.txt"
+}

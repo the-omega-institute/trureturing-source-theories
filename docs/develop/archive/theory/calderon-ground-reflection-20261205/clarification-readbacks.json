@@ -1,0 +1,57 @@
+{
+  "source_prefix_byte_exact": true,
+  "previous_source_sha256": "caef582a458e644da07f447985f8f440a85dc0eb01e703fff82b01c7900c1d57",
+  "source_sha256": "f5fd06f1fc170e2ac52cd1e717fa3ff6e182b08538c9ac2900c274be53e8c838",
+  "source_lines": 3124,
+  "context_files_extended": 108,
+  "old_context_versions_exact_bytes_preserved": 810,
+  "readbacks": [
+    {
+      "atom": "6e7d40c341c5c15bac2ce26b792b6973c0297cc07599d31f3d0af05f6b129893",
+      "command": "show-atom",
+      "sha256": "5deac1ce65563ef5f766ed82efe5d71d7d7760ae82304f8fed0ddd87de5bb5b5"
+    },
+    {
+      "atom": "6e7d40c341c5c15bac2ce26b792b6973c0297cc07599d31f3d0af05f6b129893",
+      "command": "atom-context",
+      "sha256": "0f403dc3b28eeff3222b571a17a3643fe2ee82b9b67f59a4b3fd781694e97222"
+    },
+    {
+      "atom": "3529dc3814eb11479fbae2945dd84c366703a459a290c2a0c0266c5b0ed3842f",
+      "command": "show-atom",
+      "sha256": "5f9f6e0ac9eddfab250a356c30281784eb474517efb3078816150b3732035858"
+    },
+    {
+      "atom": "3529dc3814eb11479fbae2945dd84c366703a459a290c2a0c0266c5b0ed3842f",
+      "command": "atom-context",
+      "sha256": "9a0aca592e75aeaed065e708903e1fd51851a5ae712f706b992bc417be97a10e"
+    },
+    {
+      "atom": "0bb7625732d362c1a5f4fcc760dda3b2a51117f7ed190d8fd98f6adbba53b09e",
+      "command": "show-atom",
+      "sha256": "1780a95cca762d100d7c926b5351b9f29e70afd704b212a09c7546156b6b9d0a"
+    },
+    {
+      "atom": "0bb7625732d362c1a5f4fcc760dda3b2a51117f7ed190d8fd98f6adbba53b09e",
+      "command": "atom-context",
+      "sha256": "a5c8803b80ff97c4906c00f504a384f2717cd58d11622a3ac4c7ccc37a104079"
+    },
+    {
+      "atom": "4ea3ce5ac45e55e93577cd2e512a0c54624d03d9fb3f8b4845c3cd6d71dc88d4",
+      "command": "show-atom",
+      "sha256": "14f8dc8664f284138765955f1aa4cbb9fe40383f4d8a03fffaf418f2e360a601"
+    },
+    {
+      "atom": "4ea3ce5ac45e55e93577cd2e512a0c54624d03d9fb3f8b4845c3cd6d71dc88d4",
+      "command": "atom-context",
+      "sha256": "81f4dbc35b8fe72b452c78fc5d5c35befa5f294e6a972551d0c277be7ef13bed"
+    }
+  ],
+  "new_atom_ids": [
+    "6e7d40c341c5c15bac2ce26b792b6973c0297cc07599d31f3d0af05f6b129893"
+  ],
+  "reviewed_author_sha256": "f8a72ad1b38b14dd2526e30278b4c352e9c9700ec4eea1b990ee8d74b2b3bd63",
+  "corrected_author_sha256": "1d0107da181924b68bb0b7631b17099b951517acd3c65c399c63cba328461ef7",
+  "native_terminal": "COMPLETE/comment/exit 0",
+  "native_ingest": "residual_open_added=1 skipped_existing=102 coarse_fallbacks=0 open_genres=0 cas_objects_written=2 ledger_changed=true"
+}
