@@ -3268,3 +3268,222 @@ The physical normalization, exact coefficient and one-mode inequality are from [
 The sign for unrestricted full-rank two-mode densities remains open. General higher-rank, other odds, regrouped multimode and filter results are outside this append. No main trureturing mutation, Lean job, frozen membership or official all-density Wu acceptance is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 136. Full-rank physical exterior at the original Wu odds
+
+This append follows the accepted rank-three [Theory #450](https://github.com/the-omega-institute/trureturing-source-theories/pull/450), merge `73722774e7aa582fce9d21b4cc21c357dccb5873`. It retains all previous manuscript bytes, atoms, dispositions and context history. Keep the ordinary physical coefficients and normalization (130.1)–(130.2), the literal complex jumps $J_w=e\otimes I$, $J_c=Z\otimes e$, the actual occupations $q,w$, and the actual cold marginal $\sigma=\operatorname{Tr}_w\rho$. In particular $s=\lambda_{\min}(\sigma)$ is not substituted for $q$. The source problem is [Wu, arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54), at exactly cube-root Gibbs odds $(2,16)$.
+
+For ordered positive eigenvalues, divide their cube roots by the second root and write
+
+$$
+\begin{gathered}
+(r_1,r_2,r_3,r_4)=(r,1,c,d),\quad r\ge1\ge c\ge d>0,\quad u=d/c,\\
+T=1+r^3+c^3+d^3,\quad\lambda_i=r_i^3/T,\quad L=\lambda_3+\lambda_4,\\
+\mathcal R=\{7/4\le r\le7/3,\ 0<d\le c\le31r/100\},\\
+\mathcal B=\{49/25<r<51/25,\ 7/100<c<1/5,\ 4/25<u<41/50\}.
+\end{gathered}\tag{136.1}
+$$
+
+The next three sections prove $\Delta>1/200000$ on $\mathcal R\setminus\mathcal B$, for every complex physical eigenframe and every actual $q$. The inherited all-rank cuts exclude every nonpositive state outside $\mathcal R$. Thus every physical full-rank state outside $\mathcal B$ has strict original signed positivity. The general sign inside $\mathcal B$ remains open. The low-root zero faces used in the certificates have their continuous values.
+
+## 137. Both low target rows share the physical cold budget
+
+**Lemma 137.1 (four-root cold allocation).** On $\mathcal R$, put $C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2$, $S_w=W_{12}+W_{21}$ as in §131, and
+
+$$
+b=256c+16c^2<272,\quad
+A=\frac{256c^2r+16cr^2+256d^2+16d}{T},\quad
+D_c=4\gamma(256r^2+16r).
+\tag{137.1}
+$$
+
+Then the actual mixed cold quantity of (132.2) satisfies
+
+$$
+\mathcal M_c\le272q-(272-b)q^2+A+\frac{D_c(1-S_w)}{4T\gamma}.
+\tag{137.2}
+$$
+
+Proof. Set $a=\sum_i\lambda_iC_{ii}$ and $x=\sum_{i=1}^2\lambda_i(C_{i3}+C_{i4})$. Exactly the same partial-isometry and weighted Jensen argument as (132.3) gives $a\le q-\max(q^2,x)$: on the two high rows the omitted diagonal row mass includes both low columns. The contribution with high target and low source is at most $bx$, since division by $\lambda_i$ gives $256r_j/r_i+16r_j^2/r_i^2\le b$ for $i\le2<j$. The high-high off contribution is at most $D_c(1-S_w)/(4T\gamma)$ by the literal complex CAR inequality (125.1).
+
+For the remaining off cells, with target $3$ or $4$, enlarge the sum by adding their two nonnegative loops. The resulting rectangular matrix has each row sum and column sum at most one, and total mass at most two. If $x_3\ge x_4\ge0$ and $y_1\ge y_2\ge y_3\ge y_4\ge0$, its weighted sum is at most $x_3y_1+x_4y_2$. Indeed its total column-weighted sum is at most $y_1+y_2$ and its row-$3$ sum is at most $y_1$; split the target weights into $x_4$ and $x_3-x_4$. Apply this separately to target weights $(c^2,d^2)$ and source roots, and target weights $(c,d)$ and squared source roots. The resulting bound is exactly $A$. Adding loops here only enlarges an upper bound on the off contribution; the true diagonal is still bounded by $272a$. Finally use (132.5). This proves (137.2) without spending independent row budgets for diagonal and off-diagonal entries. $\square$
+
+## 138. Warm prices with an arbitrary lower-root ratio
+
+**Lemma 138.1 (four-root warm and entropy comparison).** Keep $k,f,a_f,\theta,\lambda_{\rm field}$ from (130.2), set $\beta=(3-a_f)/2$, and use the true joint entropy
+
+$$
+S_{\rm vN}(\rho)=h(L)+(1-L)S_{\rm vN}(\omega_r)+Lh\left(\frac{d^3}{c^3+d^3}\right).
+\tag{138.1}
+$$
+
+On $\mathcal R$ the original signed deficit is bounded below by
+
+$$
+\begin{aligned}
+\Delta\ge{}&\gamma-\alpha\log(4097/4096)+\frac{\theta k(1,r)}{4T}
+-\gamma\left[A+\frac{\lambda_{\rm field}^2}{4(272-b)}\right]+B_l,\\
+B_l={}&\begin{cases}
+\alpha h(L)+\min\left\{\dfrac{\theta k(d,c)}{4T},\ [\beta/4-\alpha\log(9/8)]L\right\},&c\le7/20,\\
+\alpha\left[h(L)+Lh\left(\dfrac{d^3}{c^3+d^3}\right)-L\log9\right],&c\ge7/20.
+\end{cases}
+\end{aligned}\tag{138.2}
+$$
+
+Proof. Use the high degree prices $\mu_1=k(1,r)-a_f+D_c$, $\mu_2=0$. In the small branch subtract the warm field $a_fr_i^3$ on all four rows and put
+
+$$
+S_l=c^3+d^3,\quad M_l=\min\{k(d,c)-a_fd^3,\ \beta S_l\},\quad
+\mu_3=M_lc^3/S_l,\quad\mu_4=M_ld^3/S_l.
+\tag{138.3}
+$$
+
+At $S_l=0$ use zero low prices. These prices may be negative; only their upper bounds $\mu_i\le\beta r_i^3$ are needed. Every high-low slack of §131 remains nonnegative with either low root in place of $c$, using $0\le d\le c\le7/20$. Both low loops have slack $(3-a_f)r_i^3-2\mu_i\ge0$. Cell $43$ has adjusted cost at least $M_l=\mu_3+\mu_4$. The directed difference identity
+
+$$
+k(c,d)-k(d,c)=(c-d)(7c^2+5cd+7d^2)
+\ge a_f(c^3-d^3)
+\tag{138.4}
+$$
+
+also pays cell $34$. Thus the same summation as (131.4) gives the warm comparison (131.3), replacing $\mu_3$ by $M_l$, $T$ by the four-root total, and keeping $w_{\rm use}=w$. In the large branch use zero low prices and omit both low row fields. The same large-branch high-low estimates use $d/r\le c/r\le31/100$, and every raw low-low cost is nonnegative. Here $w_{\rm use}=w_h$ and $0\le w-w_h\le L$.
+
+Insert this comparison and (137.2) into the exact physical deficit and (133.1). The high-high loss cancels the price $D_c(1-S_w)/(4T)$. The upper qubit contributes $(1-L)G_w(r)\ge\theta k(1,r)/(4T)$. In the small branch the remaining low expression is
+
+$$
+\alpha Lh(d^3/S_l)-\alpha L\log(9/8)+\frac{M_l}{4T}.
+\tag{138.5}
+$$
+
+If the first term of (138.3) is selected, (138.5) is $L G_w(c/d)$, because the lower thermal qubit has warm empty probability $d^3/S_l$. Wu's original one-mode inequality gives the lower bound $\theta k(d,c)/(4T)$, including $d=0$ by continuity. If the second is selected, dropping its nonnegative binary entropy gives $[\beta/4-\alpha\log(9/8)]L$. In the large branch the omitted field costs at most $fL$, giving exactly the second branch of $B_l$. Complete the actual cold quadratic $\gamma[(272-b)q^2-\lambda_{\rm field}q]$ over all real $q$. This proves (138.2) for every actual occupation, with no condition on the complex eigenframe. $\square$
+
+## 139. Exact closed exterior cover and inherited exhaustion
+
+**Theorem 139.1 (strict original physical full-rank exterior).** Every complex physical full-rank two-mode state at root odds $(2,16)$ with $(r,c,d/c)\notin\mathcal B$ has $\Delta>0$. On $\mathcal R\setminus\mathcal B$ one has the uniform stronger floor $\Delta>1/200000$, including all boundary faces of $\mathcal B$. For a nonzero positive observable $H$, $Y=D^{1/6}HD^{1/6}$ and $\rho=Y^3/\operatorname{Tr}Y^3$ give the original Wu deficit $(\operatorname{Tr}Y^3)\Delta$ with the same strict sign and physical coefficients.
+
+Proof. For the localized floor use (138.2). In the small branch, bound $h(L)$ below by $g(L)=L(1-L+\log(1/L))$ as in (133.3). In the large branch use
+
+$$
+h(L)+Lh(d^3/S_l)\ge-\lambda_3\log\lambda_3-\lambda_4\log\lambda_4+L(1-L).
+\tag{139.1}
+$$
+
+This follows by expanding the joint entropy and using $-(1-L)\log(1-L)\ge L(1-L)$. On the covering domain $0\le c\le217/300$, $0\le u\le1$, both $L$ and the lower masses are less than $1/8$. Thus $L(1-L)$, $g(L)$ and $-x\log x$ are increasing on the required ranges.
+
+The archived [exact checker](../../wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-localization-replay.py), with the byte-preserved §133 arithmetic dependency, certifies these seven closed rectangles. Write $R=[7/4,7/3]$, $C=[7/100,1/5]$, $U=[0,1]$ and $R_0=[49/25,51/25]$:
+
+$$
+\begin{gathered}
+R\times[0,7/100]\times U,\quad
+R\times[1/5,7/20]\times U,\quad R\times[7/20,217/300]\times U,\\
+[7/4,49/25]\times C\times U,\quad[51/25,7/3]\times C\times U,\\
+R_0\times C\times[0,4/25],\quad R_0\times C\times[41/50,1].
+\end{gathered}\tag{139.2}
+$$
+
+Their union is the complement of the open box in the larger rectangular domain. For each box, put $d_-=c_-u_-$, $d_+=c_+u_+$. Use the endpoint bounds
+
+$$
+\begin{gathered}
+T_-=1+r_-^3+c_-^3+d_-^3,\quad T_+=1+r_+^3+c_+^3+d_+^3,\\
+L_-=\frac{c_-^3+d_-^3}{1+r_+^3+c_-^3+d_-^3},\quad
+L_+=\frac{c_+^3+d_+^3}{1+r_-^3+c_+^3+d_+^3},\\
+A_+=\frac{256c_+^2r_++16c_+r_+^2+256d_+^2+16d_+}{T_-},\quad
+272-b\ge272-256c_+-16c_+^2>0.
+\end{gathered}\tag{139.3}
+$$
+
+The high warm square is bounded with $\delta_r=\max(0,r_--2,2-r_+)$, giving $k(1,r)\ge\delta_r^2(2+r_-)$. The low square uses $\delta_u=\max(0,2u_--1,1-2u_+)$, giving $k(d,c)\ge c_-^3\delta_u^2(1+2u_-)$. In (139.1) use the lower mass endpoints $c_-^3/T_+$, $d_-^3/T_+$, with continuous zero convention. Constants, positive logarithm series and downward rounding are exactly those described in §133. A leaf is accepted only by the strict rational comparison with $1/200000$. Otherwise bisect its longest scaled side, with scales $(1,2,c_+)$, at its rational midpoint and check both closed children. The [fresh final-layout replay](../../wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-localization-replay-output.txt) terminates with leaf counts $31,629,17629,2023,3022,9076,5970$, at maximum depths $11,15,21,19,21,21,19$. This is a finite exact coverage certificate, not a numerical search. The physical warm lemmas are used on $\mathcal R$; evaluating the scalar lower bound on larger rectangles does not extend those lemmas beyond $c/r\le31/100$.
+
+For exhaustion, suppose $\Delta\le0$. The all-rank inputs (130.4) give $q<1/5$, $E_w<h_*=9477/1136000$, and $L\le s<23/1000$. The triangle costs are at least $1/96>h_*$. For the other pairing $B=k(c,r)+k(d,1)$, the exact identity used in (134.2), applied to both terms, and the reverse Euclidean triangle inequality give
+
+$$
+\frac B{4T}\ge\frac29\left(\sqrt{1-L}-\sqrt{8L}\right)^2>\frac{121}{1800}>h_*.
+\tag{139.4}
+$$
+
+The remaining pairing is $k(1,r)+k(d,c)\ge k(1,r)$. Hence (134.3), its endpoint comparisons with $h_*$, and $1-L>977/1000$ force $7/4<r<7/3$. Since $c^3/T\le L$, (134.4) still implies $c/r<31/100$. These are all-rank reductions and retain both low masses. Thus the state lies in $\mathcal R$, where the exact exterior floor forces it into $\mathcal B$. All larger-region exterior points were excluded by these inherited physical cuts; the common localized floor is not asserted there. The homogeneous normalization is (101.2) and §121. $\square$
+
+## 140. The same physical cold marginal is smaller still
+
+**Corollary 140.1 (necessary marginal and joint conditioning).** Every physical full-rank state with $\Delta\le0$ at these exact odds must satisfy, in addition to $\mathcal B$,
+
+$$
+s-L<\frac3{400},\qquad s<\frac9{1000},\qquad\lambda_4>\frac1{7000000}.
+\tag{140.1}
+$$
+
+Proof. The open root box implies, by monotonicity of the rational spectral fractions,
+
+$$
+\frac{22}{25}<\lambda_1<\frac{179}{200},\quad
+\frac{21}{200}<\lambda_2<\frac{59}{500},\quad
+L<\frac3{2000},\quad T<\frac{48}{5},\quad d>\frac7{625}.
+\tag{140.2}
+$$
+
+The last two give $\lambda_4=d^3/T>1/7000000$. For the marginal use the exact sourced Theorem 101.1, with $x_i=\sqrt{\lambda_i}$ decreasing and square-root warm weights $a_0=1/3$, $b_0=\sqrt8/3$. Its placements use the same overlap matrix for $\sqrt\rho$ and $\rho$, in an eigenbasis of this same cold marginal. At the smallest first coordinate $L$, both ordinates attain simultaneously
+
+$$
+u_0^*=b_0x_3+a_0x_4,\quad u_1^*=b_0x_1+a_0x_2,\quad
+(u_0^*)^2+(u_1^*)^2\le1,\quad
+u_0^*<39/1000,\quad u_1^*>99/100.
+\tag{140.3}
+$$
+
+Here $x_3<307/10000$, $x_4<252/10000$ prove the first ordinate bound with $b_0<943/1000$. For the second, write its square as
+$(1-L)[1-(r^{3/2}-\sqrt8)^2/(9(1+r^3))]$; the root box gives $|r^{3/2}-\sqrt8|<86/1000$ and (140.2) proves (140.3). These and the following strict rational comparisons are independently checked in the [marginal replay](../../wu-phase-complete-orbit-20261205/rank-four-exterior/marginal-replay.py).
+
+All other placement levels $v$ are at least $\lambda_2>s$, since $s<23/1000$ by the inherited marginal cut. Therefore the section vertices in Theorem 101.1 are the low-level points if $s=L$, or intersections of segments from level $L$ to a higher level. For $z=s-L$, every such segment obeys
+
+$$
+u_0\le u_0^*+\frac{16}{5}z,\qquad
+u_1\le u_1^*-\frac{37}{50}z.
+\tag{140.4}
+$$
+
+For the first slope, each higher ordinate is at most $\sqrt v$ by weighted Cauchy–Schwarz, and
+$\sqrt v/(v-L)\le(1/\sqrt{21/200})/(1-1/70)<16/5$.
+For the second, group the higher column's eigenvalues. If they are $\lambda_1,\lambda_2$, the other ordinate is at most $u_0^*$ and the level difference is at most one, giving a loss slope greater than $37/50$. If they are $\lambda_2$ and a low mass, the loss is at least $(x_2-39/1000)/3>95/1000$ and the level difference is at most $\lambda_2<118/1000$; their ratio exceeds $37/50$. Here each low square root is less than $39/1000$, as shown above. If they are $\lambda_1$ and a low mass, the loss is at least
+
+$$
+b_0\sqrt{\lambda_1}-(b_0-a_0)\sqrt{\lambda_2}-\frac{39}{3000}
+>\frac{37}{50}\lambda_1.
+\tag{140.5}
+$$
+
+Indeed $b_0>942/1000$, $b_0-a_0<610/1000$, and $\sqrt{\lambda_2}<344/1000$. The function $(942/1000)\sqrt v-(37/50)v$ decreases on $[22/25,179/200]$, and its endpoint is bounded below using $\sqrt{179/200}>946/1000$. The resulting rational strict inequality proves (140.5), and the level difference is at most $\lambda_1$. Replacing any level-$L$ base by its simultaneous coordinatewise maximum only enlarges these segment upper bounds. The section vertex description and convexity now prove (140.4) throughout the section. Both right sides are positive on $0\le z<23/1000$.
+
+For $d_B=1-M(x;s)$ in Theorem 101.1, (140.3)–(140.4) yield
+
+$$
+\begin{aligned}
+d_B&\ge\left[2\frac{37}{50}u_1^*-2\frac{16}{5}u_0^*\right]z
+-\left[(16/5)^2+(37/50)^2\right]z^2\\
+&\ge\frac65z-11z^2.
+\end{aligned}\tag{140.6}
+$$
+
+This lower polynomial increases on $[0,23/1000]$. If $z\ge3/400$, then $d_B\ge1341/160000$. Since $d_B\in[0,1]$ and $t-t^2/2$ is increasing there, the exact Theorem 101.1 gives
+
+$$
+E_w\ge d_B-d_B^2/2\ge\frac{1341}{160000}-\frac12\left(\frac{1341}{160000}\right)^2
+>\frac{9477}{1136000}=h_*.
+\tag{140.7}
+$$
+
+This contradicts the strict physical energy cap used in Theorem 139.1. Therefore $z<3/400$ and $s<L+3/400<9/1000$. No pinching or replacement marginal enters the argument. $\square$
+
+## 141. Exterior provenance, final-layout replay and remaining scope
+
+The author inputs [localization proof](../../wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-localization.txt), [exact exterior checker](../../wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-localization-replay.py), [supporting ratio proof](../../wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-ratio.txt), [ratio checker](../../wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-ratio-replay.py), and [same-marginal argument](../../wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-marginal-localization.txt) are preserved byte for byte. Their arithmetic dependency is the accepted #450 rank-three checker, duplicated without modification beside them solely to retain the scripts' original relative paths. The [ratio replay](../../wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-ratio-replay-output.txt) also checks the stronger $1/100000$ floor for $d\le c/7$ on $3633$ and $1400$ closed cells. These supporting calculations use the same physical warm and cold quantities; they do not settle the remaining interior box.
+
+The terminal [independent CLI audit](../../wu-phase-complete-orbit-20261205/rank-four-exterior/independent-audit.txt) has verdict `approve`, carrier exit $0$, no defects and no required repairs. Its separate implementation imports no author checker and uses independent 40-term logarithm brackets, a $10^{20}$ constant grid and 60-bit variable rounding. It verifies all seven closed-region volumes and boundaries and the same $38380$ exterior leaves and $5033$ ratio leaves. The [portable publication replay](../../wu-phase-complete-orbit-20261205/rank-four-exterior/independent-cover.py) changes only source-location plumbing in the preserved original implementation; its fresh output and statistics reproduce the independent rational results.
+
+The [Pro audit](../../wu-phase-complete-orbit-20261205/rank-four-exterior/oracle-audit.txt), task `87d9e691-0f93-47c3-960c-7d823420063f`, reached terminal `stop` and `[DONE]`, observed `gpt_6_pro`, effort `pro`. It supports the analytic route conditional on the inherited exact suppliers and common-section Theorem 101.1, and does not claim to have run the cover. The actual final-layout replays discharge that computational qualification. The source theorem was independently reread: its placements use the same Birkhoff matrix for both spectral powers, its section vertices have support at most two, and its conclusion is precisely $E_w\ge d_B-d_B^2/2$. The grouped slopes, simultaneous base bounds and strict threshold in §140 are independently derived above and rationally checked. One sentence in the Pro audit incorrectly asserts nonnegative low prices: at $d=c/2>0$, $k(d,c)-a_fd^3=-a_fd^3<0$. The valid argument uses only $\mu_i\le\beta r_i^3$, as §138 and the independent CLI audit explicitly establish. This correction leaves the original proof and checkers unchanged. The audit's final boxed conditioning uses a weaker inherited bound; (140.2) and the marginal replay independently prove the stronger $1/7000000$ bound stated here. The [audit receipt](../../wu-phase-complete-orbit-20261205/rank-four-exterior/audit-receipt.json) pins source bytes, terminal metadata and the final replay hashes.
+
+The exact original coefficient, physical normalization and one-mode inequality are from [Wu v1, Theorem 3.1, (3.54)–(3.55), Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54). The inherited repository inputs are Theorem 101.1, §§109 and 118, (130.4), §§131–134 and their cited all-rank occupation and marginal results, pinned above at accepted #450. The two-low-row allocation, arbitrary-ratio degree prices, exterior certificate and new same-marginal thresholds are repository-derived deductions; no exhaustive novelty claim is made. The integration expands the four-root exhaustion, entropy fields and grouped slopes rather than treating a replay or an audit as a replacement for those analytic arguments.
+
+The exact formalization candidates are Lemmas 137.1 and 138.1, Theorem 139.1 and Corollary 140.1, with the hypotheses, continuous boundary conventions and physical normalization displayed here. They remain outstanding in the native ledger. This delivery supplies no Lean or kernel acceptance, no unrestricted full-rank positivity, no cold-decision result, no Gibbs synchronization and no many-mode proof. The main rank-four sign inside $\mathcal B$ remains open even after (140.1). The Gibbs state $\rho=D$ lies inside it, with roots $(2,1,1/8,1/16)$ and $u=1/2$, and has $\Delta=0$; strict positivity throughout the interior is not asserted.
+
+## 追加锚（本行以下为增补区）

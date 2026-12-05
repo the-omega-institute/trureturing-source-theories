@@ -1,0 +1,57 @@
+{
+  "immutable_prefix_bytes": 256321,
+  "immutable_prefix_sha256": "72e651cbd94c568c26ab726dfe95e4b65b4ba6aa1389b621951bc40a63dc637c",
+  "source_sha256": "64b41bf1c8e80819754cdbeafcde142eb0deb7d976d168de70c11e1dd4233179",
+  "source_lines": 3489,
+  "old_context_files_extended_once": 96,
+  "old_context_versions_preserved": 654,
+  "old_atom_metadata_and_statuses_untouched": true,
+  "coarse_fallbacks": 0,
+  "native_exact_atom_readbacks": 6,
+  "native_exact_context_readbacks": 6,
+  "local_links_resolve": 13,
+  "atoms": [
+    {
+      "atom_id": "d61213c96ed708a047876210db7e1437ebb61b8c207c709362eb68e5b4b5059c",
+      "lead": "## 136. Full-rank physical exterior at the original Wu odds",
+      "start_byte": 256322,
+      "end_byte": 257946
+    },
+    {
+      "atom_id": "7365ca82f201c5b1f16c54332ac128005312c28b01dcbfcd82bd1292c6456f45",
+      "lead": "**Lemma 137.1 (four-root cold allocation).** On $\\mathcal R$, put $C_{ij}=|\\langle\\psi_i,J_c\\psi_j\\rangle|^2$, $S_w=W_{12}+W_{21}$ as in \u00a7131, and",
+      "start_byte": 258007,
+      "end_byte": 259803
+    },
+    {
+      "atom_id": "f0d6c619f3503b48d67190944f9c0a14db6fc70044e4418ef89abd2fc39e31ec",
+      "lead": "**Lemma 138.1 (four-root warm and entropy comparison).** Keep $k,f,a_f,\\theta,\\lambda_{\\rm field}$ from (130.2), set $\\beta=(3-a_f)/2$, and use the true joint entropy",
+      "start_byte": 259859,
+      "end_byte": 262688
+    },
+    {
+      "atom_id": "6fae53b476001fa550983ee62401bbae0dec0ee24e51bc9573ef8c7279433508",
+      "lead": "**Theorem 139.1 (strict original physical full-rank exterior).** Every complex physical full-rank two-mode state at root odds $(2,16)$ with $(r,c,d/c)\\notin\\mathcal B$ has $\\Delta>0$. On $\\mathcal R\\setminus\\mathcal B$ one has the uniform stronger floor $\\Delta>1/200000$, including all boundary faces of $\\mathcal B$. For a nonzero positive observable $H$, $Y=D^{1/6}HD^{1/6}$ and $\\rho=Y^3/\\operatorname{Tr}Y^3$ give the original Wu deficit $(\\operatorname{Tr}Y^3)\\Delta$ with the same strict sign and physical coefficients.",
+      "start_byte": 262750,
+      "end_byte": 266828
+    },
+    {
+      "atom_id": "33500bcd631484533ae546e382d684328a93682bf3cf84492a018ce14be882ce",
+      "lead": "**Corollary 140.1 (necessary marginal and joint conditioning).** Every physical full-rank state with $\\Delta\\le0$ at these exact odds must satisfy, in addition to $\\mathcal B$,",
+      "start_byte": 266886,
+      "end_byte": 270793
+    },
+    {
+      "atom_id": "34a03693e0e5023c50e02bb5ec1d1e0b542fbcb4345b7be21bd5295c628e8edb",
+      "lead": "## 141. Exterior provenance, final-layout replay and remaining scope",
+      "start_byte": 270793,
+      "end_byte": 275488
+    }
+  ],
+  "main_trureturing_mutated": false,
+  "lean_jobs_started": 0,
+  "native_build": "PASS; zero warnings/errors",
+  "reader_tests": "2 passed",
+  "capacity": "PASS; 3489 source lines",
+  "runtime_changes": false
+}

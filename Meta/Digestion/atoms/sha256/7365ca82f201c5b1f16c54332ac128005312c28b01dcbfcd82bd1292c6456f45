@@ -1,0 +1,20 @@
+**Lemma 137.1 (four-root cold allocation).** On $\mathcal R$, put $C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2$, $S_w=W_{12}+W_{21}$ as in §131, and
+
+$$
+b=256c+16c^2<272,\quad
+A=\frac{256c^2r+16cr^2+256d^2+16d}{T},\quad
+D_c=4\gamma(256r^2+16r).
+\tag{137.1}
+$$
+
+Then the actual mixed cold quantity of (132.2) satisfies
+
+$$
+\mathcal M_c\le272q-(272-b)q^2+A+\frac{D_c(1-S_w)}{4T\gamma}.
+\tag{137.2}
+$$
+
+Proof. Set $a=\sum_i\lambda_iC_{ii}$ and $x=\sum_{i=1}^2\lambda_i(C_{i3}+C_{i4})$. Exactly the same partial-isometry and weighted Jensen argument as (132.3) gives $a\le q-\max(q^2,x)$: on the two high rows the omitted diagonal row mass includes both low columns. The contribution with high target and low source is at most $bx$, since division by $\lambda_i$ gives $256r_j/r_i+16r_j^2/r_i^2\le b$ for $i\le2<j$. The high-high off contribution is at most $D_c(1-S_w)/(4T\gamma)$ by the literal complex CAR inequality (125.1).
+
+For the remaining off cells, with target $3$ or $4$, enlarge the sum by adding their two nonnegative loops. The resulting rectangular matrix has each row sum and column sum at most one, and total mass at most two. If $x_3\ge x_4\ge0$ and $y_1\ge y_2\ge y_3\ge y_4\ge0$, its weighted sum is at most $x_3y_1+x_4y_2$. Indeed its total column-weighted sum is at most $y_1+y_2$ and its row-$3$ sum is at most $y_1$; split the target weights into $x_4$ and $x_3-x_4$. Apply this separately to target weights $(c^2,d^2)$ and source roots, and target weights $(c,d)$ and squared source roots. The resulting bound is exactly $A$. Adding loops here only enlarges an upper bound on the off contribution; the true diagonal is still bounded by $272a$. Finally use (132.5). This proves (137.2) without spending independent row budgets for diagonal and off-diagonal entries. $\square$
+

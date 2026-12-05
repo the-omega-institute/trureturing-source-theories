@@ -1,0 +1,47 @@
+**Lemma 138.1 (four-root warm and entropy comparison).** Keep $k,f,a_f,\theta,\lambda_{\rm field}$ from (130.2), set $\beta=(3-a_f)/2$, and use the true joint entropy
+
+$$
+S_{\rm vN}(\rho)=h(L)+(1-L)S_{\rm vN}(\omega_r)+Lh\left(\frac{d^3}{c^3+d^3}\right).
+\tag{138.1}
+$$
+
+On $\mathcal R$ the original signed deficit is bounded below by
+
+$$
+\begin{aligned}
+\Delta\ge{}&\gamma-\alpha\log(4097/4096)+\frac{\theta k(1,r)}{4T}
+-\gamma\left[A+\frac{\lambda_{\rm field}^2}{4(272-b)}\right]+B_l,\\
+B_l={}&\begin{cases}
+\alpha h(L)+\min\left\{\dfrac{\theta k(d,c)}{4T},\ [\beta/4-\alpha\log(9/8)]L\right\},&c\le7/20,\\
+\alpha\left[h(L)+Lh\left(\dfrac{d^3}{c^3+d^3}\right)-L\log9\right],&c\ge7/20.
+\end{cases}
+\end{aligned}\tag{138.2}
+$$
+
+Proof. Use the high degree prices $\mu_1=k(1,r)-a_f+D_c$, $\mu_2=0$. In the small branch subtract the warm field $a_fr_i^3$ on all four rows and put
+
+$$
+S_l=c^3+d^3,\quad M_l=\min\{k(d,c)-a_fd^3,\ \beta S_l\},\quad
+\mu_3=M_lc^3/S_l,\quad\mu_4=M_ld^3/S_l.
+\tag{138.3}
+$$
+
+At $S_l=0$ use zero low prices. These prices may be negative; only their upper bounds $\mu_i\le\beta r_i^3$ are needed. Every high-low slack of §131 remains nonnegative with either low root in place of $c$, using $0\le d\le c\le7/20$. Both low loops have slack $(3-a_f)r_i^3-2\mu_i\ge0$. Cell $43$ has adjusted cost at least $M_l=\mu_3+\mu_4$. The directed difference identity
+
+$$
+k(c,d)-k(d,c)=(c-d)(7c^2+5cd+7d^2)
+\ge a_f(c^3-d^3)
+\tag{138.4}
+$$
+
+also pays cell $34$. Thus the same summation as (131.4) gives the warm comparison (131.3), replacing $\mu_3$ by $M_l$, $T$ by the four-root total, and keeping $w_{\rm use}=w$. In the large branch use zero low prices and omit both low row fields. The same large-branch high-low estimates use $d/r\le c/r\le31/100$, and every raw low-low cost is nonnegative. Here $w_{\rm use}=w_h$ and $0\le w-w_h\le L$.
+
+Insert this comparison and (137.2) into the exact physical deficit and (133.1). The high-high loss cancels the price $D_c(1-S_w)/(4T)$. The upper qubit contributes $(1-L)G_w(r)\ge\theta k(1,r)/(4T)$. In the small branch the remaining low expression is
+
+$$
+\alpha Lh(d^3/S_l)-\alpha L\log(9/8)+\frac{M_l}{4T}.
+\tag{138.5}
+$$
+
+If the first term of (138.3) is selected, (138.5) is $L G_w(c/d)$, because the lower thermal qubit has warm empty probability $d^3/S_l$. Wu's original one-mode inequality gives the lower bound $\theta k(d,c)/(4T)$, including $d=0$ by continuity. If the second is selected, dropping its nonnegative binary entropy gives $[\beta/4-\alpha\log(9/8)]L$. In the large branch the omitted field costs at most $fL$, giving exactly the second branch of $B_l$. Complete the actual cold quadratic $\gamma[(272-b)q^2-\lambda_{\rm field}q]$ over all real $q$. This proves (138.2) for every actual occupation, with no condition on the complex eigenframe. $\square$
+

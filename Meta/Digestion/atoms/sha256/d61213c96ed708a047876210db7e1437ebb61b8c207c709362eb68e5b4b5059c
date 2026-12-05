@@ -1,0 +1,17 @@
+## 136. Full-rank physical exterior at the original Wu odds
+
+This append follows the accepted rank-three [Theory #450](https://github.com/the-omega-institute/trureturing-source-theories/pull/450), merge `73722774e7aa582fce9d21b4cc21c357dccb5873`. It retains all previous manuscript bytes, atoms, dispositions and context history. Keep the ordinary physical coefficients and normalization (130.1)–(130.2), the literal complex jumps $J_w=e\otimes I$, $J_c=Z\otimes e$, the actual occupations $q,w$, and the actual cold marginal $\sigma=\operatorname{Tr}_w\rho$. In particular $s=\lambda_{\min}(\sigma)$ is not substituted for $q$. The source problem is [Wu, arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54), at exactly cube-root Gibbs odds $(2,16)$.
+
+For ordered positive eigenvalues, divide their cube roots by the second root and write
+
+$$
+\begin{gathered}
+(r_1,r_2,r_3,r_4)=(r,1,c,d),\quad r\ge1\ge c\ge d>0,\quad u=d/c,\\
+T=1+r^3+c^3+d^3,\quad\lambda_i=r_i^3/T,\quad L=\lambda_3+\lambda_4,\\
+\mathcal R=\{7/4\le r\le7/3,\ 0<d\le c\le31r/100\},\\
+\mathcal B=\{49/25<r<51/25,\ 7/100<c<1/5,\ 4/25<u<41/50\}.
+\end{gathered}\tag{136.1}
+$$
+
+The next three sections prove $\Delta>1/200000$ on $\mathcal R\setminus\mathcal B$, for every complex physical eigenframe and every actual $q$. The inherited all-rank cuts exclude every nonpositive state outside $\mathcal R$. Thus every physical full-rank state outside $\mathcal B$ has strict original signed positivity. The general sign inside $\mathcal B$ remains open. The low-root zero faces used in the certificates have their continuous values.
+

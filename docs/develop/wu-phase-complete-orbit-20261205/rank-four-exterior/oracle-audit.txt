@@ -1,0 +1,124 @@
+Audit verdictThe proposed argument is structurally consistent across the three main bridges:The two-low-row cold allocation admits a ratio-independent rectangular rearrangement bound.The low warm pricing can be extended to arbitrary  $d/c$  using proportional allocation of the available low-pair price.The cold marginal argument can use the actual marginal, rather than a pinched spectral marginal, to improve the conditioning of any hypothetical nonpositive state.I do not find a concrete counterexample to these displayed inequalities. There are, however, some important distinctions between what follows algebraically from the supplied argument and what is certified only by the inherited source files.I would classify the result as a conditional mathematical advance, not as an independently reproduced verification of the complete numerical certificate.1. Common cold two-low-row boundThe rectangular rearrangement argument is correct.Let  $w_{ij}\geq0$  be the off-diagonal weights from source columns  $j$  to the two low target rows  $3,4$ . The relevant assumptions are
+$$\sum_jw_{3j}\leq1,\qquad
+\sum_jw_{4j}\leq1,\qquad
+\sum_{i=3,4}w_{ij}\leq1.$$
+Write  $y_1\geq y_2\geq y_3\geq y_4\geq0$  and  $x_3\geq x_4\geq0$ .Then
+$$\begin{aligned}
+\sum_{i=3,4}\sum_jw_{ij}x_iy_j
+&\leq x_4\sum_j
+   \left(\sum_iw_{ij}\right)y_j\\
+&\quad +(x_3-x_4)\sum_jw_{3j}y_j\\
+&\leq x_4(y_1+y_2)+(x_3-x_4)y_1\\
+&=x_3y_1+x_4y_2.
+\end{aligned}$$
+This establishes the claimed matching-maxima bound without any assumption on  $d/c$ .Applying it separately to the quadratic and linear source-root coefficients gives
+$$A=
+\frac{256c^2r+16cr^2+256d^2+16d}{T}.$$
+There is an important detail here: adding back the low loops is legitimate for bounding the off-diagonal contribution because their coefficients are nonnegative. It must not be interpreted as replacing the exact diagonal contribution in the original signed expression. The supplied argument correctly keeps those two estimates separate.The subsequent cold quadratic minimization also has the right structure:
+$$272q-(272-b)q^2+A+
+\frac{D_c(1-S_w)}{4T\gamma}.$$
+The condition
+$$b=256c+16c^2<272$$
+is essential: it makes the quadratic concave in the relevant direction for the stated minimization and gives the positive denominator in the completed-square penalty.Verdict: the ratio-independent cold allocation is mathematically sound, subject to the inherited physical row-budget and CAR inequalities.2. Low warm pricing for arbitrary  $d/c$ The proportional price construction is a useful improvement.For  $S_l=c^3+d^3>0$ , define
+$$M_l=\min\{k(d,c)-a_fd^3,\ \beta S_l\},$$
+and
+$$\mu_3=M_l\frac{c^3}{S_l},
+\qquad
+\mu_4=M_l\frac{d^3}{S_l}.$$
+Immediately,
+$$\mu_3+\mu_4=M_l,$$
+and
+$$0\leq\mu_3\leq\beta c^3,\qquad
+0\leq\mu_4\leq\beta d^3.$$
+These are precisely the two properties needed for the low-loop and low-pair estimates.For the  $43$  cell,
+$$\mu_3+\mu_4
+\leq k(d,c)-a_fd^3.$$
+For the reverse  $34$  cell, the required comparison reduces to
+$$k(c,d)-a_fc^3
+\geq k(d,c)-a_fd^3.$$
+The directed difference identity and the strict coefficient comparison  $a_f<3<5$  establish this.The construction therefore does not require a positive lower bound on  $d/c$ . It also handles  $d=0$ , with  $\mu_4=0$ , and  $S_l=0$  by the stated zero-price convention.The  $c\geq7/20$  branch is logically separate. It is important not to extend the small- $c$  field subtraction into that branch without rechecking the high-low cell inequalities. The supplied construction does not do that.Verdict: no ratio-related flaw found in the proportional low-price construction.3. Entropy scalar floorThe entropy decomposition is consistent with the physical occupation variables:
+$$S(\rho)
+=h(L)+(1-L)S(\omega_r)
++Lh\left(\frac{d^3}{c^3+d^3}\right).$$
+For  $c\leq7/20$ , the proposed lower bound
+$$B_l=\alpha h(L)+
+\min\left\{
+\frac{\theta k(d,c)}{4T},
+\left(\frac{\beta}{4}
+-\alpha\log\frac98\right)L
+\right\}$$
+preserves both alternatives in the pricing argument.For  $c\geq7/20$ , the alternative
+$$B_l=\alpha\left[
+h(L)+Lh\left(\frac{d^3}{S_l}\right)-L\log9
+\right]$$
+does not silently discard the conditional entropy of the actual low block.The elementary entropy estimate used in the larger branch is also valid. In particular, for  $0\leq L\leq1$ ,
+$$h(L)\geq -L\log L+L(1-L),$$
+because
+$$-(1-L)\log(1-L)\geq L(1-L).$$
+The two low eigenvalue terms can then be bounded separately using
+$$-\lambda_i\log\lambda_i$$
+and the inherited positive logarithm bounds.One qualification: the exterior scalar formula must use the same normalization of  $\alpha,\gamma,\theta$  and the same physical Gibbs fields as the inherited rank-three argument. The supplied text asserts this inheritance, and I find no internal normalization contradiction in the new formulas, but the complete coefficient audit requires the actual inherited definitions.4. Exact rational exterior-cover schemeThe seven-region partition has the correct geometric coverage.The exterior of the open box is decomposed into:RegionCovered coordinates1 $c\leq7/100$ 2 $1/5\leq c\leq7/20$ 3 $7/20\leq c\leq217/300$ 4 $r\leq49/25$ 5 $r\geq51/25$ 6 $u\leq4/25$ 7 $u\geq41/50$ The omitted central intervals are exactly the proposed open box.The rational bounding directions in box_lower are appropriate: $L$  increases with  $c,d$  and decreases with  $r$ . $T$  increases with all three positive roots. $A$  increases with its numerator variables and decreases with  $T$ . $272-b$  decreases with  $c$ .The warm square factors are bounded using distances from their zeros.The entropy estimate also uses the asserted global fact  $L<1/8$ , which makes  $L(1-L)$  increasing on the relevant interval.The recursive bisection is an exact rational subdivision procedure. It does not rely on floating-point minimization. Its stopping rule is a rational comparison with  $1/200000$ .However, there is a precise verification limitation.The displayed program imports rank-three-replay.py and inherits lower_log and all scalar constants from it. Consequently, the excerpt alone does not establish that the logarithm routine supplies the claimed rigorous lower bound for every input used by the seven-region subdivision.The same applies to the inherited physical scalar formula. The subdivision algorithm is sound conditional on those suppliers, but the excerpt is not a self-contained certificate.I would therefore accept the architecture of the exact exterior-cover scheme, while retaining the inherited logarithm and coefficient suppliers as explicit proof dependencies.5. Same-marginal Birkhoff slopesThis is the most delicate new argument.The numerical inequalities used in the slope estimates are consistent.For example,
+$$\frac{\sqrt v}{v-L}
+=
+\frac{1}{\sqrt v(1-L/v)}$$
+is decreasing in  $v>0$ . Therefore, using
+$$v\geq\frac{21}{200},
+\qquad L<\frac3{2000},$$
+gives
+$$\frac{\sqrt v}{v-L}
+\leq
+\frac{1}{\sqrt{21/200}
+\left(1-\frac{3/2000}{21/200}\right)}
+<\frac{16}{5}.$$
+The three cases for the second ordinate also give the claimed  $37/50$  lower slope:high level using  $\lambda_1,\lambda_2$ ;high level using  $\lambda_2$  and a lower eigenvalue;high level using  $\lambda_1$  and a lower eigenvalue.The last case correctly uses the monotonicity of
+$$\frac{942}{1000}\sqrt v-\frac{37}{50}v$$
+on the specified interval.Assuming the stated section-vertex characterization from Theorem 101.1, the coordinatewise estimates yield
+$$u_0\leq u_0^*+\frac{16}{5}z,$$
+
+$$u_1\leq u_1^*-\frac{37}{50}z.$$
+Consequently,
+$$\begin{aligned}
+1-u_0^2-u_1^2
+&\geq
+1-(u_0^*)^2-(u_1^*)^2\\
+&\quad+
+2\left(\frac{37}{50}u_1^*
+-\frac{16}{5}u_0^*\right)z\\
+&\quad-
+\left[
+\left(\frac{16}{5}\right)^2+
+\left(\frac{37}{50}\right)^2
+\right]z^2.
+\end{aligned}$$
+Using the supplied bounds on  $u_0^*,u_1^*$  gives
+$$d_B\geq\frac65z-11z^2.$$
+This is increasing throughout  $0\leq z\leq23/1000$ .At  $z=3/400$ ,
+$$d_B\geq\frac{1341}{160000}.$$
+The final energy comparison is numerically consistent:
+$$\frac{1341}{160000}
+-\frac12\left(\frac{1341}{160000}\right)^2
+>
+\frac{9477}{1136000}.$$
+There is one essential logical dependency worth retaining explicitly:The vertex characterization must apply to the same-marginal section, not to a larger section in which the two ordinates can be optimized independently.The argument uses the common Birkhoff feasible set. If the two coordinates were bounded using two different sections, the simultaneous coordinatewise conclusion would not follow merely from their individual maxima.The supplied text explicitly invokes the same-overlap Birkhoff section and its section vertices, so this is not a demonstrated counterexample. It is the key theorem-level dependency that should remain visible in the proof.The use of the actual cold marginal is otherwise appropriate. No spectral pinching replacement is introduced in the displayed derivation.6. Consequences for the residual spectrumCombining the supplied strict root localization with the marginal argument gives
+$$s-L<\frac3{400},
+\qquad
+s<\frac9{1000}.$$
+The latter follows from
+$$L<\frac3{2000}.$$
+The root box also gives
+$$\lambda_4=\frac{d^3}{T}
+>
+\frac{(7/625)^3}{48/5}
+>\frac1{7\,000\,000}.$$
+Thus the improved conditioning claim is meaningful: it is not merely a bound on the sum of the two low eigenvalues, but also a positive lower bound on the smallest eigenvalue.The separate thin-tail and  $d\leq c/7$  results then give the additional exclusion
+$$\lambda_4>\frac{\lambda_3}{343}.$$
+These are compatible constraints, not competing replacements.Final mathematical statusNo concrete algebraic counterexample foundComponentAudit conclusionTwo-low-row cold allocationCorrect under inherited physical row budgetsArbitrary-ratio low warm pricingCorrectEntropy scalar lower boundCorrect in its stated branchesSeven-region exterior partitionGeometrically completeRational subdivisionCorrect conditional on inherited exact suppliersSame-marginal Birkhoff slopesNumerically consistent; depends on the stated common-section vertex theoremGeneral faithful positivityNot establishedThe principal distinction is between localization and positivity.The results establish strong necessary conditions on any hypothetical nonpositive full-rank state:
+$$\boxed{
+\begin{gathered}
+\frac{49}{25}<r<\frac{51}{25},\\
+\frac7{100}<c<\frac15,\\
+\frac4{25}<\frac dc<\frac{41}{50},\\
+s-L<\frac3{400},\\
+\lambda_4>\frac1{344\cdot10^6}.
+\end{gathered}}$$
+They do not establish that the signed Wu deficit is positive throughout the remaining box.General faithful positivity remains a separate open mathematical question. In particular, neither full-rank localization nor uniform spectral conditioning supplies the missing sign of the original four-root signed cubic expression inside the box.I would retain the localization and marginal-conditioning results as separate conditional advances, with the inherited exact logarithm certificate and the common-section Birkhoff theorem explicitly listed as dependencies. I would not promote them to a proof of general faithful positivity.

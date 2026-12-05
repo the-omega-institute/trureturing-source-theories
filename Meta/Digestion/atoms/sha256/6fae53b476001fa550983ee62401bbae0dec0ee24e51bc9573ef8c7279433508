@@ -1,0 +1,45 @@
+**Theorem 139.1 (strict original physical full-rank exterior).** Every complex physical full-rank two-mode state at root odds $(2,16)$ with $(r,c,d/c)\notin\mathcal B$ has $\Delta>0$. On $\mathcal R\setminus\mathcal B$ one has the uniform stronger floor $\Delta>1/200000$, including all boundary faces of $\mathcal B$. For a nonzero positive observable $H$, $Y=D^{1/6}HD^{1/6}$ and $\rho=Y^3/\operatorname{Tr}Y^3$ give the original Wu deficit $(\operatorname{Tr}Y^3)\Delta$ with the same strict sign and physical coefficients.
+
+Proof. For the localized floor use (138.2). In the small branch, bound $h(L)$ below by $g(L)=L(1-L+\log(1/L))$ as in (133.3). In the large branch use
+
+$$
+h(L)+Lh(d^3/S_l)\ge-\lambda_3\log\lambda_3-\lambda_4\log\lambda_4+L(1-L).
+\tag{139.1}
+$$
+
+This follows by expanding the joint entropy and using $-(1-L)\log(1-L)\ge L(1-L)$. On the covering domain $0\le c\le217/300$, $0\le u\le1$, both $L$ and the lower masses are less than $1/8$. Thus $L(1-L)$, $g(L)$ and $-x\log x$ are increasing on the required ranges.
+
+The archived [exact checker](../../wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-localization-replay.py), with the byte-preserved §133 arithmetic dependency, certifies these seven closed rectangles. Write $R=[7/4,7/3]$, $C=[7/100,1/5]$, $U=[0,1]$ and $R_0=[49/25,51/25]$:
+
+$$
+\begin{gathered}
+R\times[0,7/100]\times U,\quad
+R\times[1/5,7/20]\times U,\quad R\times[7/20,217/300]\times U,\\
+[7/4,49/25]\times C\times U,\quad[51/25,7/3]\times C\times U,\\
+R_0\times C\times[0,4/25],\quad R_0\times C\times[41/50,1].
+\end{gathered}\tag{139.2}
+$$
+
+Their union is the complement of the open box in the larger rectangular domain. For each box, put $d_-=c_-u_-$, $d_+=c_+u_+$. Use the endpoint bounds
+
+$$
+\begin{gathered}
+T_-=1+r_-^3+c_-^3+d_-^3,\quad T_+=1+r_+^3+c_+^3+d_+^3,\\
+L_-=\frac{c_-^3+d_-^3}{1+r_+^3+c_-^3+d_-^3},\quad
+L_+=\frac{c_+^3+d_+^3}{1+r_-^3+c_+^3+d_+^3},\\
+A_+=\frac{256c_+^2r_++16c_+r_+^2+256d_+^2+16d_+}{T_-},\quad
+272-b\ge272-256c_+-16c_+^2>0.
+\end{gathered}\tag{139.3}
+$$
+
+The high warm square is bounded with $\delta_r=\max(0,r_--2,2-r_+)$, giving $k(1,r)\ge\delta_r^2(2+r_-)$. The low square uses $\delta_u=\max(0,2u_--1,1-2u_+)$, giving $k(d,c)\ge c_-^3\delta_u^2(1+2u_-)$. In (139.1) use the lower mass endpoints $c_-^3/T_+$, $d_-^3/T_+$, with continuous zero convention. Constants, positive logarithm series and downward rounding are exactly those described in §133. A leaf is accepted only by the strict rational comparison with $1/200000$. Otherwise bisect its longest scaled side, with scales $(1,2,c_+)$, at its rational midpoint and check both closed children. The [fresh final-layout replay](../../wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-localization-replay-output.txt) terminates with leaf counts $31,629,17629,2023,3022,9076,5970$, at maximum depths $11,15,21,19,21,21,19$. This is a finite exact coverage certificate, not a numerical search. The physical warm lemmas are used on $\mathcal R$; evaluating the scalar lower bound on larger rectangles does not extend those lemmas beyond $c/r\le31/100$.
+
+For exhaustion, suppose $\Delta\le0$. The all-rank inputs (130.4) give $q<1/5$, $E_w<h_*=9477/1136000$, and $L\le s<23/1000$. The triangle costs are at least $1/96>h_*$. For the other pairing $B=k(c,r)+k(d,1)$, the exact identity used in (134.2), applied to both terms, and the reverse Euclidean triangle inequality give
+
+$$
+\frac B{4T}\ge\frac29\left(\sqrt{1-L}-\sqrt{8L}\right)^2>\frac{121}{1800}>h_*.
+\tag{139.4}
+$$
+
+The remaining pairing is $k(1,r)+k(d,c)\ge k(1,r)$. Hence (134.3), its endpoint comparisons with $h_*$, and $1-L>977/1000$ force $7/4<r<7/3$. Since $c^3/T\le L$, (134.4) still implies $c/r<31/100$. These are all-rank reductions and retain both low masses. Thus the state lies in $\mathcal R$, where the exact exterior floor forces it into $\mathcal B$. All larger-region exterior points were excluded by these inherited physical cuts; the common localized floor is not asserted there. The homogeneous normalization is (101.2) and §121. $\square$
+

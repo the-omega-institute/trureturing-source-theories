@@ -1,0 +1,16 @@
+{
+  "theory_pin": "73722774e7aa582fce9d21b4cc21c357dccb5873",
+  "sha256": {
+    "docs/develop/wu-phase-complete-orbit-20261205/rank-three/all-rank-three.txt": "79df203d3de6a978bb3ba6b1fac9714041d197b73c4aae4c4756920c6d90e248",
+    "docs/develop/wu-phase-complete-orbit-20261205/rank-three/rank-three-replay.py": "ac1423c00f3aa1a6320d58d550984382063170bec01f8134ea803a4f4fedfbd6",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md": "72e651cbd94c568c26ab726dfe95e4b65b4ba6aa1389b621951bc40a63dc637c",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": "e779164a504342ba004c6c1fbbb21c6d109b1fed8d4fd3bd47601b5f29d971b1",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511",
+    "/Users/macstudio/omega/trureturing-source-theories-wu-rank-four-exterior-20261205/docs/develop/wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-localization.txt": "34bbbe3e300eb5c48cef6c77c148d45643da9fefb2e091e466618936de3facd6",
+    "/Users/macstudio/omega/trureturing-source-theories-wu-rank-four-exterior-20261205/docs/develop/wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-localization-replay.py": "3d4312363d60d908dd850bcea63d851e97a447ac5cde5cd11c93d66200c3d631",
+    "/Users/macstudio/omega/trureturing-source-theories-wu-rank-four-exterior-20261205/docs/develop/wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-ratio.txt": "eaf3bc0c3f5a178b8da34f5e3d40cecc3e124ecab9f01967afefede0f59b206b",
+    "/Users/macstudio/omega/trureturing-source-theories-wu-rank-four-exterior-20261205/docs/develop/wu-phase-complete-orbit-20261205/rank-four-exterior/rank-four-ratio-replay.py": "745abb79f1a812442190765ff71049b12fe0a09fb50ed9b3bc15bfa76e8c3dc4",
+    "/Users/macstudio/omega/trureturing-source-theories-wu-rank-four-exterior-20261205/docs/develop/wu-phase-complete-orbit-20261205/rank-four-exterior/thin-spectral-tail.txt": "74b2dcd3ba094a08e62c97c730c10c4df8602f36437d59fff499e683cc655a31"
+  }
+}

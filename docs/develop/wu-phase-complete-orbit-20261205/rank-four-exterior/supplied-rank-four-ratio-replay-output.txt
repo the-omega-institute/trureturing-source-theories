@@ -1,0 +1,9 @@
+PASS exact warm slacks and exhaustive localization constants
+PASS c in [0,7/20] on 723 exact closed boxes, depth 16
+strict lower bound 1/100000 verified by rational comparison
+PASS c in [7/20,217/300] on 1036 exact closed boxes, depth 14
+strict lower bound 1/100000 verified by rational comparison
+PASS d <= c/7, c in [0,7/20]. 3633 exact closed boxes, depth 21.
+Strict lower bound 1/100000 verified.
+PASS d <= c/7, c in [7/20,217/300]. 1400 exact closed boxes, depth 16.
+Strict lower bound 1/100000 verified.

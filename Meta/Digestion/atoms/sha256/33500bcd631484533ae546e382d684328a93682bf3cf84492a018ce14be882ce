@@ -1,0 +1,68 @@
+**Corollary 140.1 (necessary marginal and joint conditioning).** Every physical full-rank state with $\Delta\le0$ at these exact odds must satisfy, in addition to $\mathcal B$,
+
+$$
+s-L<\frac3{400},\qquad s<\frac9{1000},\qquad\lambda_4>\frac1{7000000}.
+\tag{140.1}
+$$
+
+Proof. The open root box implies, by monotonicity of the rational spectral fractions,
+
+$$
+\frac{22}{25}<\lambda_1<\frac{179}{200},\quad
+\frac{21}{200}<\lambda_2<\frac{59}{500},\quad
+L<\frac3{2000},\quad T<\frac{48}{5},\quad d>\frac7{625}.
+\tag{140.2}
+$$
+
+The last two give $\lambda_4=d^3/T>1/7000000$. For the marginal use the exact sourced Theorem 101.1, with $x_i=\sqrt{\lambda_i}$ decreasing and square-root warm weights $a_0=1/3$, $b_0=\sqrt8/3$. Its placements use the same overlap matrix for $\sqrt\rho$ and $\rho$, in an eigenbasis of this same cold marginal. At the smallest first coordinate $L$, both ordinates attain simultaneously
+
+$$
+u_0^*=b_0x_3+a_0x_4,\quad u_1^*=b_0x_1+a_0x_2,\quad
+(u_0^*)^2+(u_1^*)^2\le1,\quad
+u_0^*<39/1000,\quad u_1^*>99/100.
+\tag{140.3}
+$$
+
+Here $x_3<307/10000$, $x_4<252/10000$ prove the first ordinate bound with $b_0<943/1000$. For the second, write its square as
+$(1-L)[1-(r^{3/2}-\sqrt8)^2/(9(1+r^3))]$; the root box gives $|r^{3/2}-\sqrt8|<86/1000$ and (140.2) proves (140.3). These and the following strict rational comparisons are independently checked in the [marginal replay](../../wu-phase-complete-orbit-20261205/rank-four-exterior/marginal-replay.py).
+
+All other placement levels $v$ are at least $\lambda_2>s$, since $s<23/1000$ by the inherited marginal cut. Therefore the section vertices in Theorem 101.1 are the low-level points if $s=L$, or intersections of segments from level $L$ to a higher level. For $z=s-L$, every such segment obeys
+
+$$
+u_0\le u_0^*+\frac{16}{5}z,\qquad
+u_1\le u_1^*-\frac{37}{50}z.
+\tag{140.4}
+$$
+
+For the first slope, each higher ordinate is at most $\sqrt v$ by weighted Cauchy–Schwarz, and
+$\sqrt v/(v-L)\le(1/\sqrt{21/200})/(1-1/70)<16/5$.
+For the second, group the higher column's eigenvalues. If they are $\lambda_1,\lambda_2$, the other ordinate is at most $u_0^*$ and the level difference is at most one, giving a loss slope greater than $37/50$. If they are $\lambda_2$ and a low mass, the loss is at least $(x_2-39/1000)/3>95/1000$ and the level difference is at most $\lambda_2<118/1000$; their ratio exceeds $37/50$. Here each low square root is less than $39/1000$, as shown above. If they are $\lambda_1$ and a low mass, the loss is at least
+
+$$
+b_0\sqrt{\lambda_1}-(b_0-a_0)\sqrt{\lambda_2}-\frac{39}{3000}
+>\frac{37}{50}\lambda_1.
+\tag{140.5}
+$$
+
+Indeed $b_0>942/1000$, $b_0-a_0<610/1000$, and $\sqrt{\lambda_2}<344/1000$. The function $(942/1000)\sqrt v-(37/50)v$ decreases on $[22/25,179/200]$, and its endpoint is bounded below using $\sqrt{179/200}>946/1000$. The resulting rational strict inequality proves (140.5), and the level difference is at most $\lambda_1$. Replacing any level-$L$ base by its simultaneous coordinatewise maximum only enlarges these segment upper bounds. The section vertex description and convexity now prove (140.4) throughout the section. Both right sides are positive on $0\le z<23/1000$.
+
+For $d_B=1-M(x;s)$ in Theorem 101.1, (140.3)–(140.4) yield
+
+$$
+\begin{aligned}
+d_B&\ge\left[2\frac{37}{50}u_1^*-2\frac{16}{5}u_0^*\right]z
+-\left[(16/5)^2+(37/50)^2\right]z^2\\
+&\ge\frac65z-11z^2.
+\end{aligned}\tag{140.6}
+$$
+
+This lower polynomial increases on $[0,23/1000]$. If $z\ge3/400$, then $d_B\ge1341/160000$. Since $d_B\in[0,1]$ and $t-t^2/2$ is increasing there, the exact Theorem 101.1 gives
+
+$$
+E_w\ge d_B-d_B^2/2\ge\frac{1341}{160000}-\frac12\left(\frac{1341}{160000}\right)^2
+>\frac{9477}{1136000}=h_*.
+\tag{140.7}
+$$
+
+This contradicts the strict physical energy cap used in Theorem 139.1. Therefore $z<3/400$ and $s<L+3/400<9/1000$. No pinching or replacement marginal enters the argument. $\square$
+
