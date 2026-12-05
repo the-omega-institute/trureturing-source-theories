@@ -1,0 +1,8 @@
+## 437. Sources and precise remaining scope
+
+The independently reviewed source inputs are in `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-difference-spectrum-20261206`. The affinity sector and four necessary conditions in §432 use `commuting-affinity-trace-sector.txt`, SHA-256 `fdc0872b1a4dee199a41e0336f8b8f557357fac09c50fad26eb0f10a8234a20e`.
+
+Sections 433–435 use `two-likelihood-small-loss-trace.txt`, SHA-256 `0b8c07ae53eda2db40f30946ee74c4816f31388e8e4b0d9f908ea197d053b3b0`, with the supported notation of §431 and normal definition (426.2). The separate input tail flags are essential to (434.2), which preserves both inputs, both encoded states and the exact discarded entropy.
+
+Section 436 uses the second, low-affinity construction in `quadratic-energy-small-loss-obstruction.txt`, SHA-256 `0c33065387985c778bcc82317db580af3134ca9aad689c4da12d48c2d96576df`. These sections integrate the supplied source arguments; no new external literature priority or formal verification is asserted. The bounds concern actual channels and full ordinary returns, and the two-level small-loss estimate imposes no order of limits on its physical parameters. The normal extension requires the stated separable type-I, supported and finite-relative-entropy setup; it assigns no meaning to an infinite-minus-infinite entropy difference. The unrestricted optimal trace coefficient and the existence of an unrestricted strict above-six counterexample remain outstanding.
+

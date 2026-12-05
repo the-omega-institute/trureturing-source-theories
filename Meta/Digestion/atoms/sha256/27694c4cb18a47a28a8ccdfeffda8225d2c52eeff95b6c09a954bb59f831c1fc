@@ -1,0 +1,30 @@
+**Theorem 432.1 (source-reference affinity sector).** If $t\ge1/\sqrt2$, then
+
+$$
+e^2\le C(t)a,\qquad C(t)=4\bigl(t+\sqrt{1-t^2}\bigr)^2.
+\tag{432.1}
+$$
+
+In particular $t\ge t_6$ gives $e^2\le6a$, with no bound on the number of distinct likelihoods or on $M=\max_i\lambda_i$.
+
+Proof. Write $B=\sqrt A$ and $h=\langle B,(I-K)B\rangle_\sigma=H_J\le a$. For a Kraus family $K_\ell$ of $\Phi$, use the supported matrices
+
+$$
+W_{\ell m}=\sqrt\sigma K_\ell^*S^{-1/2}K_m\sqrt\sigma.
+$$
+
+Direct substitution gives $W_{m\ell}=W_{\ell m}^*$, $\sum_{\ell m}W_{\ell m}W_{\ell m}^*=\sigma$ and $\sqrt\sigma K(F)\sqrt\sigma=\sum_{\ell m}W_{\ell m}FW_{\ell m}^*$. For $b\ge0$ let $U=B-bI$. The row amplitudes $V=(UW_{\ell m})_{\ell m}$ and $W=(W_{\ell m}U)_{\ell m}$ have marginals $\sigma U^2$ and $\sqrt\sigma K(U^2)\sqrt\sigma$, equal squared Hilbert–Schmidt norms
+
+$$
+m_b=\operatorname{Tr}\sigma U^2=1-2bt+b^2,
+\qquad \|V-W\|_2^2=2\langle U,(I-K)U\rangle_\sigma=2h.
+$$
+
+Here $K(I)=I$ and $[U,\sigma]=0$. The difference-of-products estimate $\|VV^*-WW^*\|_1\le(\|V\|_2+\|W\|_2)\|V-W\|_2$ bounds the residual of $U^2$ by $\sqrt{8m_bh}$. Lemma 431.1 applied to $B$ bounds its linear residual by $\sqrt h$. Since $A=U^2+2bB-b^2I$,
+
+$$
+e\le\bigl[2b+\sqrt{8(1-2bt+b^2)}\bigr]\sqrt h.
+$$
+
+Choose $b=t-\sqrt{1-t^2}\ge0$. Then $m_b=2(1-t^2)$ and (432.1) follows. At $t=1$, $\rho=\sigma$ and recovery is exact. On $[1/\sqrt2,1]$, $C(t)=4+8t\sqrt{1-t^2}\le6$ precisely when $t\ge t_6$. $\square$
+
