@@ -1,0 +1,4 @@
+## 178. Cold POVMs in the actual all-real Wu problem
+
+This batch follows complete [Theory #455](https://github.com/the-omega-institute/trureturing-source-theories/pull/455), baseline `e8b6a13f30565ab3808f57664a5ca8c1f51775ab`, and appends without changing earlier bytes, claims or numbering. It extends the actual cold-eigenbasis cut of occupation-transfer §§45.1 and 46.1 and this volume §154 to cold measurements. Those earlier cubic contributions retain priority for the actual cold marginal, signed partial-trace comparison, conditional entropy chain and retained energy gains. The new optimization does not invalidate their stronger bounds.
+

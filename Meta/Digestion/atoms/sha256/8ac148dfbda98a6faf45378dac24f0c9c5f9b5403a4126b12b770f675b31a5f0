@@ -1,0 +1,23 @@
+**Proposition 184.1 (the rational $(2,16)$ fixture).** Specialize to $p=3$, $\beta_w=3\log2$, $\beta_c=3\log16$, $V=Z$. Thus $d_w=\operatorname{diag}(1,8)/9$, $d_c=\operatorname{diag}(1,4096)/4097$, $\alpha=255/(1456\log2)$, $A_w=9/(28\log2)$ and $\vartheta=71/156$. Set $w=1/9$, $s=23/100000$, $c=3/2000$ and
+
+$$
+\rho=w|0\rangle\langle0|\otimes T_0+(1-w)|1\rangle\langle1|\otimes T_1,
+\quad T_0=\begin{pmatrix}s&8c\\8c&1-s\end{pmatrix},
+\quad T_1=\begin{pmatrix}s&-c\\-c&1-s\end{pmatrix}. \tag{184.1}
+$$
+
+This is faithful, with exact cold marginal $\sigma=\operatorname{diag}(s,1-s)$ and warm marginal $\tau=d_w$. Write $L_{\rm eig}=I(W:C)$ and $B_{\rm eig}=\delta_c+\vartheta E_w-\alpha L_{\rm eig}$. Then
+
+$$
+-2\cdot10^{-6}<B_{\rm eig}<-10^{-6},\qquad
+B_X:=B_{\rm eig}+16\alpha c^2>7\cdot10^{-6},\qquad \Delta\ge B_X>0. \tag{184.2}
+$$
+
+Proof. Both determinants $s(1-s)-(8c)^2$ and $s(1-s)-c^2$ are strictly positive rational numbers. Off-diagonals cancel exactly in $wT_0+(1-w)T_1$, so the stated marginal is actual. The cold eigenbasis outcome is independent of the warm label and gives $I(W:M_{\rm eig})=0$. The cold $X$-basis outcomes are equiprobable on average, with conditional probabilities $1/2\pm8c$ for warm label zero and $1/2\mp c$ for label one. Classical binary Pinsker gives
+
+$$
+I(W:M_X)\ge2[w(8c)^2+(1-w)c^2]=16c^2.
+$$
+
+The [exact author replay](../../wu-phase-complete-orbit-20261205/discord/replay.py) bounds the two-by-two joint eigenvalues by rational bisection, their cubic powers by spectral interpolation, and logs by the positive $\operatorname{arctanh}$ series with rational remainder. It evaluates the actual signed energy (178.1), not a proxy, and certifies both strict intervals in (184.2). The replay also verifies the strict faithful root box of §163 (from #451, §§136–140) and $17\cdot10^{-6}<z=s-(\lambda_3+\lambda_4)<19\cdot10^{-6}$, beyond the earlier sufficient parabolic strip at $q=s$. All logarithm bounds and every comparison use exact rational endpoints. The mathematical mechanism is the strictly positive measurement gain in the same simplified lower certificate. Neither the exact eigenbasis identity of §46.1 nor any other stronger earlier certificate is asserted to be negative. $\square$
+

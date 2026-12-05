@@ -1,0 +1,8 @@
+**Lemma 179.1 (power identities).** With a fixed active warm qubit and any finite spectator space, the energy (178.1) is convex, homogeneous of degree one and invariant under spectator unitaries and spectator isometries. For every spectator density $\omega$,
+
+$$
+E_w(Y\otimes\omega)=E_w(Y). \tag{179.1}
+$$
+
+Proof. Lieb joint concavity makes each mixed trace concave in $Y$, with the displayed negative coefficients; the other term is linear. Homogeneity follows because the two exponents add to one. Under an isometry $U$ on the spectator, $(UYU^\ast)^r=UY^rU^\ast$ for $r>0$, zero on the orthogonal complement; the jump and its adjoint intertwine, so every trace is preserved. Finally $(Y\otimes\omega)^r=Y^r\otimes\omega^r$, the active jump is $J\otimes I$, and $\operatorname{Tr}(\omega^a\omega^{1-a})=\operatorname{Tr}\omega=1$. The linear trace factors in the same way. Thus (179.1) is equality, including singular $\omega$, directly from the actual power formula. $\square$
+

@@ -1,0 +1,110 @@
+{
+  "source": "/Users/macstudio/omega/trureturing-source-theories-wu-discord-20261205/docs/develop/wu-phase-complete-orbit-20261205/discord/replay.py",
+  "source_sha256": "8496c895eb3e8f7c8adfa675e69d25b59d5a6fef483e6c8c30c55f00a019542b",
+  "execution": "runpy.run_path(exact_source, run_name=\"__main__\"), unmodified source",
+  "previous_direct_CLI_execution": "python3 -B ../wu-discord-frontier-20261205/replay.py; exit 0",
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "assertions_enabled": true,
+  "elapsed_seconds_display_only": 0.178905459,
+  "exit_code": 0,
+  "stdout": "PASS original strict faithful root box and actual surplus in (17,19)e-6\nPASS eigenbasis certificate in (-2,-1)e-6\nPASS equatorial certificate above 7e-6 with the exact Pinsker gain\ndiagnostics 8.3255042266e-05 3.13742392635e-07 -1.57879161727e-06 7.51732134658e-06\n",
+  "additional_actual_signed_deficit_check": "PASS",
+  "interval_note": "All endpoints are rational outward enclosures; display decimals do not decide assertions.",
+  "enclosures": {
+    "warm": {
+      "lower": "8325504226597/100000000000000000",
+      "upper": "83255042265971/1000000000000000000",
+      "midpoint_display_only": "8.325504226597021e-05"
+    },
+    "cold_delta": {
+      "lower": "62748478527/200000000000000000",
+      "upper": "78435598159/250000000000000000",
+      "midpoint_display_only": "3.137423926354781e-07"
+    },
+    "old": {
+      "lower": "-789395808633/500000000000000000",
+      "upper": "-315758323453/200000000000000000",
+      "midpoint_display_only": "-1.578791617265626e-06"
+    },
+    "new": {
+      "lower": "375866067329/50000000000000000",
+      "upper": "7517321346581/1000000000000000000",
+      "midpoint_display_only": "7.517321346580998e-06"
+    },
+    "z": {
+      "lower": "72023891147/4000000000000000",
+      "upper": "18005972786751/1000000000000000000",
+      "midpoint_display_only": "1.800597278675075e-05"
+    },
+    "r": {
+      "lower": "1999905457750726049/1000000000000000000",
+      "upper": "39998109155014521/20000000000000000",
+      "midpoint_display_only": "1.999905457750726"
+    },
+    "c_root": {
+      "lower": "15267617088434163/125000000000000000",
+      "upper": "24428187341494661/200000000000000000",
+      "midpoint_display_only": "0.1221409367074733"
+    },
+    "ratio": {
+      "lower": "361332797636191063/1000000000000000000",
+      "upper": "45166599704523883/125000000000000000",
+      "midpoint_display_only": "0.3613327976361911"
+    },
+    "low_a": {
+      "lower": "2387624671501/250000000000000000",
+      "upper": "1910099737201/200000000000000000",
+      "midpoint_display_only": "9.550498686004139e-06"
+    },
+    "high_a": {
+      "lower": "55550780306212553/500000000000000000",
+      "upper": "111101560612425107/1000000000000000000",
+      "midpoint_display_only": "0.1111015606124251"
+    },
+    "low_b": {
+      "lower": "40488705705449/200000000000000000",
+      "upper": "101221764263623/500000000000000000",
+      "midpoint_display_only": "0.0002024435285272451"
+    },
+    "high_b": {
+      "lower": "888686445360361643/1000000000000000000",
+      "upper": "222171611340090411/250000000000000000",
+      "midpoint_display_only": "0.8886864453603617"
+    },
+    "eig_loss": {
+      "lower": "157455506149363/1000000000000000000",
+      "upper": "39363876537341/250000000000000000",
+      "midpoint_display_only": "0.0001574555061493637"
+    },
+    "actual_signed_cold_energy": {
+      "lower": "47321600390477/1000000000000000000",
+      "upper": "23660800195239/500000000000000000",
+      "midpoint_display_only": "4.73216003904778e-05"
+    },
+    "actual_relative_entropy": {
+      "lower": "157869816770793/1000000000000000000",
+      "upper": "78934908385397/500000000000000000",
+      "midpoint_display_only": "0.000157869816770794"
+    },
+    "actual_signed_deficit": {
+      "lower": "45343853454211/500000000000000000",
+      "upper": "90687706908423/1000000000000000000",
+      "midpoint_display_only": "9.068770690842273e-05"
+    },
+    "middle_joint_gap": {
+      "lower": "110899117083897861/1000000000000000000",
+      "upper": "55449558541948931/500000000000000000",
+      "midpoint_display_only": "0.1108991170838979"
+    },
+    "classical_Pinsker_information_gain": {
+      "lower": "9/250000",
+      "upper": "9/250000",
+      "midpoint_display_only": "3.6e-05"
+    },
+    "old_parabolic_surplus_limit": {
+      "lower": "396551/200000000000000000",
+      "upper": "495689/250000000000000000",
+      "midpoint_display_only": "1.982755439560633e-12"
+    }
+  }
+}

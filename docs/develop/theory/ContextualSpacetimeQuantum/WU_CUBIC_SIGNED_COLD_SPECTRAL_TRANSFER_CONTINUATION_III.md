@@ -4637,3 +4637,235 @@ There is a separate intermediate seed-scaling slip in the same response. If $B$ 
 These two editorial corrections change none of Lemma 167.1, Theorems 168.1–171.1, Corollary 172.1, Theorems 173.1–174.1 or Corollary 175.1, their physical attaining states, source-author bytes or formalization targets. The two independent terminal approvals concern their declared source inputs; neither was a certification of every subsequent expression in the Pro response.
 
 ## 追加锚（本行以下为增补区）
+
+## 178. Cold POVMs in the actual all-real Wu problem
+
+This batch follows complete [Theory #455](https://github.com/the-omega-institute/trureturing-source-theories/pull/455), baseline `e8b6a13f30565ab3808f57664a5ca8c1f51775ab`, and appends without changing earlier bytes, claims or numbering. It extends the actual cold-eigenbasis cut of occupation-transfer §§45.1 and 46.1 and this volume §154 to cold measurements. Those earlier cubic contributions retain priority for the actual cold marginal, signed partial-trace comparison, conditional entropy chain and retained energy gains. The new optimization does not invalidate their stronger bounds.
+
+**Convention 178.1 (physical field and separate symbols).** Fix a real $p>1$ and finite $0\le\beta_w\le\beta_c$. Put $p'=p/(p-1)$, $a=1/p$, $t_j=e^{\beta_j/p}$, $\gamma_j=pp'/[2(1+t_j^p)]$, $d_j=\operatorname{diag}(1,e^{\beta_j})/(1+e^{\beta_j})$ and $D=d_w\otimes d_c$. Use ordinary traces, natural logarithms, warm-first order $00,01,10,11$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, and literal jumps $J_w=e\otimes I$, $J_c=V\otimes e$, $V=Z$ for CAR and $V=I$ for the commuting case. Define
+
+$$
+\begin{gathered}
+A_p(v)=\frac{pp'\sinh(v/(2p))\sinh(v/(2p'))}{v\sinh(v/2)}\ (v>0),\quad A_p(0)=\tfrac12,\\
+\alpha=A_p(\beta_c),\quad A_w=A_p(\beta_w),\quad \vartheta=1-\alpha/A_w\in[0,1),\\
+E_j(Y)=\gamma_j\left\{\operatorname{Tr}Y(t_j^pJ_jJ_j^\ast+J_j^\ast J_j)
+-t_j^{p-1}\operatorname{Tr}(Y^{1-a}J_jY^aJ_j^\ast)
+-t_j\operatorname{Tr}(Y^aJ_jY^{1-a}J_j^\ast)\right\}. \tag{178.1}
+\end{gathered}
+$$
+
+Here $Y\ge0$; positive powers use continuous functional calculus at zero. For a density $\rho$, put $\sigma=\operatorname{Tr}_W\rho$, $\tau=\operatorname{Tr}_C\rho$, $\Delta=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert D)$ and $\delta_c(\sigma)=E_c^{(1)}(\sigma)-\alpha D_{\rm rel}(\sigma\Vert d_c)$. The superscript $(1)$ means the same functional on one qubit with jump $e$. All-real Lemmas 3.1–3.2 and Wu v1 Theorem 3.1 give $E_j^{(1)}(R)\ge A_p(\beta_j)D_{\rm rel}(R\Vert d_j)$ and $\delta_c\ge0$. The letter $a$ here replaces §153's $\theta=1/p$; $\vartheta$ is the coefficient called $\theta$ in §§45–46 and 101. No parameter is silently identified with another.
+
+For a nonzero positive observable $H$, put $G=D^{1/(2p)}$, $T=\operatorname{Tr}(GHG)^p$ and $\rho=(GHG)^p/T$. The original (3.54) homogeneous deficit is exactly $T\Delta$; every density is obtained by $H=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)}$. The zero observable has zero deficit. This is the normalization of §101 and all-real §2, including the mass and true Gibbs terms. Wu's two-site backward-string jumps $e\otimes Z,I\otimes e$ are transported to the declared forward-string jumps by $F=\operatorname{diag}(1,1,1,-1)$, as in Theorem 80.2. Since $F$ commutes with $D$, simultaneous conjugation of state and generator preserves the complete energy and Gibbs/mass entropy. All partial traces here are computed in the declared gauge; they are not claimed invariant under that nonlocal change of representation.
+
+## 179. Spectator channels and the signed cold comparison
+
+**Lemma 179.1 (power identities).** With a fixed active warm qubit and any finite spectator space, the energy (178.1) is convex, homogeneous of degree one and invariant under spectator unitaries and spectator isometries. For every spectator density $\omega$,
+
+$$
+E_w(Y\otimes\omega)=E_w(Y). \tag{179.1}
+$$
+
+Proof. Lieb joint concavity makes each mixed trace concave in $Y$, with the displayed negative coefficients; the other term is linear. Homogeneity follows because the two exponents add to one. Under an isometry $U$ on the spectator, $(UYU^\ast)^r=UY^rU^\ast$ for $r>0$, zero on the orthogonal complement; the jump and its adjoint intertwine, so every trace is preserved. Finally $(Y\otimes\omega)^r=Y^r\otimes\omega^r$, the active jump is $J\otimes I$, and $\operatorname{Tr}(\omega^a\omega^{1-a})=\operatorname{Tr}\omega=1$. The linear trace factors in the same way. Thus (179.1) is equality, including singular $\omega$, directly from the actual power formula. $\square$
+
+**Theorem 179.2 (arbitrary spectator CPTP contraction).** For every finite-dimensional cold CPTP map $\Phi:C\to C'$ and density $\rho$,
+
+$$
+E_w((\operatorname{id}_W\otimes\Phi)(\rho))\le E_w(\rho). \tag{179.2}
+$$
+
+Proof. Implement $\Phi$ by a Stinespring isometry $U:C\to C'\otimes F$, followed by $\operatorname{Tr}_F$. Let $\widetilde\rho=(I\otimes U)\rho(I\otimes U^\ast)$. Lemma 179.1 preserves its energy. Haar twirling on $F$ produces $\eta\otimes I_F/\dim F$, where $\eta=(\operatorname{id}\otimes\Phi)(\rho)$. Every conjugate has energy $E_w(\widetilde\rho)$, so convexity bounds the twirled energy above by that number. Equation (179.1) identifies the twirled energy with $E_w(\eta)$, proving the direction claimed. The spectator formula is defined on every finite extension; no unitality or random-unitary representation of $\Phi$ is assumed. $\square$
+
+**Proposition 179.3 (signed true cold partial trace).** For the physical jumps of Convention 178.1,
+
+$$
+E_c(\rho)\ge E_c^{(1)}(\sigma). \tag{179.3}
+$$
+
+Proof. Pinch in the physical warm occupation basis, by averaging conjugation with $Z\otimes I$. This commutes with $J_c=V\otimes e$ and preserves the cold energy. Convexity lowers it under the pinch. Its warm blocks have masses $r_k$ and normalized cold states $S_k$; their jumps are $e$ or $-e$, whose signs cancel in both mixed traces. Thus the pinched energy is $\sum_k r_kE_c^{(1)}(S_k)\ge E_c^{(1)}(\sum_k r_kS_k)=E_c^{(1)}(\sigma)$. Zero blocks are omitted. This is the all-real proof in §154.1 of the earlier cubic argument in the proof of occupation-transfer Theorem 45.1; it is a separate mechanism from spectator contraction. $\square$
+
+## 180. The exact measurement cut with its warm drop
+
+**Theorem 180.1 (POVM identity and cut).** Let $M=(M_i)$ be any finite cold POVM. Put $p_i=\operatorname{Tr}(\sigma M_i)$ and $p_i\tau_i=\operatorname{Tr}_C[(I\otimes M_i)\rho]$, omitting zero masses. Define
+
+$$
+\begin{gathered}
+E_w^M=\sum_i p_iE_w^{(1)}(\tau_i),\quad
+R_M=E_w^M-A_w\sum_i p_iD_{\rm rel}(\tau_i\Vert d_w)\ge0,\\
+G_c=E_c(\rho)-E_c^{(1)}(\sigma)\ge0,\quad
+L_M=\sum_i p_iS(\tau_i)-S(\rho)+S(\sigma)\ge0.
+\end{gathered}
+$$
+
+Then $E_w^M\le E_w(\rho)$ and the following exact identity and lower bound hold:
+
+$$
+\begin{aligned}
+\Delta={}&\delta_c+G_c+\vartheta E_w
+ +(1-\vartheta)(E_w-E_w^M)+(1-\vartheta)R_M-\alpha L_M,\\
+\Delta\ge{}&\delta_c+\vartheta E_w
+ +(1-\vartheta)(E_w-E_w^M)-\alpha L_M. \tag{180.1}
+\end{aligned}
+$$
+
+Proof. Each unnormalized conditional is positive: its partial trace also equals that of $(I\otimes\sqrt{M_i})\rho(I\otimes\sqrt{M_i})$. The measurement channel produces the flagged density $\sum_i p_i\tau_i\otimes|i\rangle\langle i|$; direct-sum powers give exactly $E_w^M$, and Theorem 179.2 proves its contraction. The one-mode theorem gives $R_M\ge0$.
+
+The true warm field is retained in the linear chain. Positivity gives $\operatorname{supp}\rho\subseteq W\otimes\operatorname{supp}\sigma$, and $\sum_i p_i\tau_i=\tau$. Hence, on that support,
+
+$$
+\begin{aligned}
+D_{\rm rel}(\rho\Vert d_w\otimes\sigma)
+ &=-S(\rho)-\operatorname{Tr}(\tau\log d_w)+S(\sigma)\\
+ &=\sum_i p_iD_{\rm rel}(\tau_i\Vert d_w)+L_M,\\
+D_{\rm rel}(\rho\Vert D)
+ &=D_{\rm rel}(\sigma\Vert d_c)+D_{\rm rel}(\rho\Vert d_w\otimes\sigma).
+\end{aligned} \tag{180.2}
+$$
+
+Indeed a vector in $W\otimes\ker\sigma$ has zero quadratic form under the positive $\rho$ and is annihilated by it, proving the support assertion. With $I(W:C)=S(\tau)+S(\sigma)-S(\rho)$ and $I(W:M)=S(\tau)-\sum_i p_iS(\tau_i)$, one has $L_M=I(W:C)-I(W:M)\ge0$ by relative-entropy data processing. Substitution in the original deficit yields (180.1). At a cold eigenbasis measurement $L_M=S(P_\sigma)-S(\rho)$; the exact gains and conditional remainder of cubic §46.1 are recovered. $\square$
+
+## 181. Koashi–Winter loss and four rank-one effects
+
+**Theorem 181.1 (attained entropy optimum and dual).** Purify the same density on $WCR$, and let $\omega_{WR}=\operatorname{Tr}_C|\Psi\rangle\langle\Psi|$. The entanglement of formation is the convex roof of the warm reduced entropy of pure ensembles of $\omega_{WR}$. Then
+
+$$
+\begin{gathered}
+L_*:=\min_M L_M=E_F(\omega_{WR})-S(\rho)+S(\sigma),\\
+\Delta\ge\delta_c+\vartheta E_w-\alpha L_*. \tag{181.1}
+\end{gathered}
+$$
+
+For a qubit $C$, the minimum is attained with at most four rank-one effects. In any cold Pauli coordinates define
+
+$$
+B(n)=\operatorname{Tr}_C[(I\otimes(I+n\cdot\boldsymbol\sigma))\rho],\quad
+q(n)=\operatorname{Tr}B(n),\quad
+f(n)=q(n)S(B(n)/q(n)),\quad |n|=1,
+$$
+
+with value zero when $q(n)=0$. If $\operatorname{conv}_{S^2}f(0)$ denotes the least average of $f(n_i)$ over convex combinations with $\sum_iw_in_i=0$, then
+
+$$
+E_F(\omega_{WR})=\operatorname{conv}_{S^2}f(0)
+=\max_{b\in\mathbb R^3}\min_{|n|=1}\{f(n)-b\cdot n\}. \tag{181.2}
+$$
+
+The dual maximum is attained.
+
+Proof. Refining an effect into rank-one effects cannot increase average conditional entropy, by concavity. A rank-one measurement on the purifying system $C$ gives a pure ensemble of $\omega_{WR}$; conversely HJW realizes every pure ensemble by such a POVM on $\operatorname{supp}\sigma$, extended arbitrarily on its kernel. This is Koashi–Winter Theorem 1, equation (2), with $A=W$, $B=R$ and $B'=C$, rescaled to natural-log entropy; $C$ is the measured purifying factor. Dropping only the nonnegative warm drop in (180.1), and minimizing its loss, proves (181.1).
+
+Write each rank-one effect $w_i(I+n_i\cdot\boldsymbol\sigma)$, with $w_i\ge0$, $|n_i|=1$. Completeness is exactly $\sum_iw_i=1$, $\sum_iw_in_i=0$, and the cost is $\sum_iw_if(n_i)$. The perspective is continuous even when $q=0$, since $0\le f\le q\log2$. The convex hull of the compact graph $(n,f(n))$ is compact; its lower roof on the unit ball is finite and convex. At the interior point $0$ it has a finite subgradient $b$. A minimizing convex combination lies entirely on its supporting affine hyperplane: every graph point is above the plane, so an average on the plane uses contact points. Carathéodory on that hyperplane of dimension at most three gives at most four contact points. Their weights are the desired POVM. The supporting inequality also proves both equality in the dual formula and attainment at $b$. $\square$
+
+## 182. Four general effects retaining the warm drop
+
+**Theorem 182.1 (stronger optimized cut).** On the closed ball $|n|\le1$ use the same $B,q$ and put
+
+$$
+g(n)=q(n)\left[E_w^{(1)}(B(n)/q(n))/A_w+S(B(n)/q(n))\right],
+\quad g(n)=0\text{ if }q(n)=0.
+$$
+
+The exact supremum of the right side of the lower inequality in (180.1), over all finite POVMs, is
+
+$$
+\begin{aligned}
+\mathcal B_{\rm full}
+ &=\delta_c+E_w+\alpha[S(\rho)-S(\sigma)]
+ -\alpha\operatorname{conv}_{\overline B^3}g(0),\\
+\operatorname{conv}_{\overline B^3}g(0)
+ &=\max_{b\in\mathbb R^3}\min_{|n|\le1}[g(n)-b\cdot n]. \tag{182.1}
+\end{aligned}
+$$
+
+Both extrema are attained, and at most four general qubit effects suffice. One has $\Delta\ge\mathcal B_{\rm full}\ge\delta_c+\vartheta E_w-\alpha L_*$.
+
+Proof. Every nonzero positive qubit effect is uniquely $w(I+n\cdot\boldsymbol\sigma)$ with $w>0$, $|n|\le1$; completeness gives the same two moment constraints. Substituting $L_M$ and $E_w^M$ in (180.1) makes its right side $\delta_c+E_w+\alpha[S(\rho)-S(\sigma)]-\alpha\sum_iw_ig(n_i)$. The one-qubit energy and entropy are bounded and continuous on the compact state space, so $g$ is continuous, including $q=0$. The compact-graph supporting-plane argument of Theorem 181.1 applies verbatim to this ball domain and proves the four-point reduction and attained dual. Apply (180.1) at the entropy optimizer to obtain the last comparison. Rank-one refinement controls entropy, but has no asserted energy invariance; the ball domain here is essential to this proof. $\square$
+
+## 183. Warm information from a real three-dimensional matrix
+
+**Theorem 183.1 (projective information estimates).** In any cold Pauli coordinates put $b_j=\operatorname{Tr}(\sigma\sigma_j)$ and $K_j=\operatorname{Tr}_C[(I\otimes\sigma_j)\rho]-b_j\tau$. These are trace-zero Hermitian warm qubit matrices. Let $G_{jk}=\operatorname{Tr}(K_jK_k)$, a real symmetric positive semidefinite $3\times3$ matrix. If $\sigma$ is faithful, then
+
+$$
+\max_M I(W:M)\ge
+\lambda_{\max}\bigl((I-bb^T)^{-1/2}G(I-bb^T)^{-1/2}\bigr). \tag{183.1}
+$$
+
+In the actual cold eigenbasis let $X$ be the warm $2\times2$ off-block of $\rho$ between its two cold lines. Then
+
+$$
+\max_\phi I(W:M_\phi)\ge2\|X\|_{\rm HS}^2+2|\operatorname{Tr}X^2|. \tag{183.2}
+$$
+
+For $m=2$, $L=\lambda_3+\lambda_4$, $z=s-L$, $s=\lambda_{\min}\sigma$, and $g=\lambda_2-\lambda_3>0$, Theorem 170.1 of [#454](https://github.com/the-omega-institute/trureturing-source-theories/pull/454) gives the exact compatible minimum $\|X\|_{\rm HS}^2\ge z(g-z)$ on $0\le z\le g$, $s\le1/2$. Thus (183.2) is at least $2z(g-z)+2|\operatorname{Tr}X^2|$ on that interval. The joint spectrum and actual cold marginal are the ones of this density.
+
+Proof. Set $K(n)=\sum_jn_jK_j$ for a real unit vector $n$. Its projective measurement has masses $(1\pm b\cdot n)/2$ and conditional deviations from $\tau$ equal to $\pm K(n)/(1\pm b\cdot n)$. Quantum Pinsker with natural logs and unhalved trace norm, $D(R\Vert S)\ge\|R-S\|_1^2/2$, and the trace-zero qubit identity $\|K\|_1^2=2\|K\|_{\rm HS}^2$, give
+
+$$
+I(W:M_n)\ge\frac{\|K(n)\|_{\rm HS}^2}{1-(b\cdot n)^2}
+=\frac{n^TGn}{n^T(I-bb^T)n}.
+$$
+
+Faithfulness makes the denominator positive definite. Its largest generalized Rayleigh quotient proves (183.1), the exact optimum of this quadratic lower certificate. In the cold eigenbasis $\operatorname{Tr}X=0$. Equatorial projectors have masses $1/2$ and warm states $\tau\pm H_\phi$, with $H_\phi=e^{i\phi}X+e^{-i\phi}X^\ast$ (up to phase relabeling). Pinsker yields $I(W:M_\phi)\ge\|H_\phi\|_{\rm HS}^2$. Expanding and maximizing the phase gives $2\|X\|_{\rm HS}^2+2|\operatorname{Tr}X^2|$. The cited exact displacement theorem supplies the final substitution; no entropy-envelope bound is used to prove it here. If $\sigma$ is pure, positivity forces a product density and all $K_j$ vanish. $\square$
+
+**Theorem 183.2 (sharp universal coefficient).** For every two-qubit density,
+
+$$
+\max_M I(W:M)\ge\frac23\|\rho-\tau\otimes\sigma\|_{\rm HS}^2. \tag{183.3}
+$$
+
+The universal constant $2/3$ cannot be increased.
+
+Proof. The denominator of the Rayleigh quotient in Theorem 183.1 is at most one on unit vectors, so its maximum is at least $\operatorname{Tr}G/3$. The Pauli expansion $\rho-\tau\otimes\sigma=\tfrac12\sum_jK_j\otimes\sigma_j$ gives $\operatorname{Tr}G=2\|\rho-\tau\otimes\sigma\|_{\rm HS}^2$. The pure-marginal case is zero. For sharpness take $\rho_\epsilon=(I+\epsilon\sum_j\sigma_j\otimes\sigma_j)/4$, $0<\epsilon<1/3$. Its eigenvalues are $(1-3\epsilon)/4$ and $(1+\epsilon)/4$ three times, and both marginals are $I/2$. Every rank-one cold effect produces a warm state with Bloch length $\epsilon$. Entropy concavity under refinement shows the global optimum is exactly $\log2-h((1+\epsilon)/2)=\epsilon^2/2+O(\epsilon^4)$. The squared correlation norm is $3\epsilon^2/4$. Their ratio tends to $2/3$, proving sharpness, without asserting equality for a nonzero finite correlation. $\square$
+
+These gains can be inserted into $\Delta\ge\delta_c+\vartheta E_w-\alpha I(W:C)+\alpha I(W:M)$, or evaluated in the full cut with its own energy drop. The eigenbasis and equatorial experiments may be compared and the better certificate selected; their gains are not added as if obtained by one experiment.
+
+## 184. An exact faithful separation of two simplified certificates
+
+**Proposition 184.1 (the rational $(2,16)$ fixture).** Specialize to $p=3$, $\beta_w=3\log2$, $\beta_c=3\log16$, $V=Z$. Thus $d_w=\operatorname{diag}(1,8)/9$, $d_c=\operatorname{diag}(1,4096)/4097$, $\alpha=255/(1456\log2)$, $A_w=9/(28\log2)$ and $\vartheta=71/156$. Set $w=1/9$, $s=23/100000$, $c=3/2000$ and
+
+$$
+\rho=w|0\rangle\langle0|\otimes T_0+(1-w)|1\rangle\langle1|\otimes T_1,
+\quad T_0=\begin{pmatrix}s&8c\\8c&1-s\end{pmatrix},
+\quad T_1=\begin{pmatrix}s&-c\\-c&1-s\end{pmatrix}. \tag{184.1}
+$$
+
+This is faithful, with exact cold marginal $\sigma=\operatorname{diag}(s,1-s)$ and warm marginal $\tau=d_w$. Write $L_{\rm eig}=I(W:C)$ and $B_{\rm eig}=\delta_c+\vartheta E_w-\alpha L_{\rm eig}$. Then
+
+$$
+-2\cdot10^{-6}<B_{\rm eig}<-10^{-6},\qquad
+B_X:=B_{\rm eig}+16\alpha c^2>7\cdot10^{-6},\qquad \Delta\ge B_X>0. \tag{184.2}
+$$
+
+Proof. Both determinants $s(1-s)-(8c)^2$ and $s(1-s)-c^2$ are strictly positive rational numbers. Off-diagonals cancel exactly in $wT_0+(1-w)T_1$, so the stated marginal is actual. The cold eigenbasis outcome is independent of the warm label and gives $I(W:M_{\rm eig})=0$. The cold $X$-basis outcomes are equiprobable on average, with conditional probabilities $1/2\pm8c$ for warm label zero and $1/2\mp c$ for label one. Classical binary Pinsker gives
+
+$$
+I(W:M_X)\ge2[w(8c)^2+(1-w)c^2]=16c^2.
+$$
+
+The [exact author replay](../../wu-phase-complete-orbit-20261205/discord/replay.py) bounds the two-by-two joint eigenvalues by rational bisection, their cubic powers by spectral interpolation, and logs by the positive $\operatorname{arctanh}$ series with rational remainder. It evaluates the actual signed energy (178.1), not a proxy, and certifies both strict intervals in (184.2). The replay also verifies the strict faithful root box of §163 (from #451, §§136–140) and $17\cdot10^{-6}<z=s-(\lambda_3+\lambda_4)<19\cdot10^{-6}$, beyond the earlier sufficient parabolic strip at $q=s$. All logarithm bounds and every comparison use exact rational endpoints. The mathematical mechanism is the strictly positive measurement gain in the same simplified lower certificate. Neither the exact eigenbasis identity of §46.1 nor any other stronger earlier certificate is asserted to be negative. $\square$
+
+## 185. A complex same-marginal isospectral continuity class
+
+**Proposition 185.1 (physical complex extension).** The strict signs and original positivity in (184.2) persist on a nontrivial isospectral family with exactly the same cold marginal, classical in neither subsystem for every sufficiently small nonzero parameter.
+
+Proof. In cold-block order write the fixture as $\begin{pmatrix}A&X\\X^\ast&B\end{pmatrix}$, where $A=s\operatorname{diag}(w,1-w)$, $B=(1-s)\operatorname{diag}(w,1-w)$ and $X=\operatorname{diag}(8wc,-(1-w)c)$ is nonzero and trace zero. Conjugate by the physical block unitary $U_\eta=\operatorname{diag}(I,R_\eta)$, with
+
+$$
+R_\eta=\begin{pmatrix}\cos\eta&i\sin\eta\\i\sin\eta&\cos\eta\end{pmatrix}.
+$$
+
+The blocks become $A$, $XR_\eta^\ast$, $R_\eta X^\ast$, $R_\eta BR_\eta^\ast$. Their traces give the same diagonal cold masses; the off-block has trace $\cos\eta\operatorname{Tr}X=0$. The spectrum and faithfulness are preserved exactly by conjugation. The two eigenbasis conditional spectra, hence $L_{\rm eig}$, are unchanged. Define $B_X(\eta)$ using the actual fixed $X$-basis information, rather than keeping $16c^2$ as an unproved uniform bound. At zero it is at least the strict lower value in (184.2). Functional calculus, entropy, and the actual physical energies are continuous, so $B_{\rm eig}(\eta)<0$ and $B_X(\eta)>7\cdot10^{-6}$, and hence $\Delta(\rho_\eta)>0$, on some interval about zero. No numerical radius is asserted.
+
+A cold classical basis must diagonalize the simple unchanged cold marginal, but its cross block is nonzero. A warm classical basis must simultaneously diagonalize $A$ and $R_\eta BR_\eta^\ast$. These have simple spectra and do not commute when $\sin\eta\cos\eta\ne0$. Thus neither subsystem is classical for sufficiently small nonzero $\eta$. This is a physical continuity class, not a replacement density with a surrogate marginal. $\square$
+
+## 186. Sources, precise advisory corrections and remaining scope
+
+The physical model, one-mode inequality, exponent and finite-temperature quantifiers are [Wu, arXiv:2610.33686v1, Theorem 3.1 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3). The exact normalizations are pinned Theory §101, §154 and all-real Lemma 3.2 at the baseline above. The original cubic actual-eigenbasis contribution is occupation-transfer Theorems 45.1 and 46.1, not a new result of this batch. The exact displacement premise is this volume Theorem 170.1 from #454, with its stated interval, actual marginal and joint spectrum. These are literature-attested or repository-derived inputs within those exact ranges.
+
+The optimized conditional entropy identification is [Koashi–Winter, arXiv:quant-ph/0310037v1, Theorem 1](https://arxiv.org/abs/quant-ph/0310037v1), using the complementary purification and the HJW ensemble identity. Lieb concavity, Stinespring dilation, Haar twirling, Pinsker and convex-envelope duality are classical tools. The all-real physical POVM cuts, four-effect stronger objective, explicit information/displacement transfer and faithful certificate separation here are repository-derived deductions; no novelty claim against the whole literature is made.
+
+The [author text](../../wu-phase-complete-orbit-20261205/discord/proof.txt) and replay are archived byte for byte. The [Pro response](../../wu-phase-complete-orbit-20261205/discord/oracle-discord.txt), its terminal stream and request are preserved separately. It approves the variational direction, equatorial factor and Stinespring route within its stated scope; it did not independently verify the imported Ky Fan premise. Two precise corrections to that advisory are used here once: its intermediate substitution $d_2=I/2$ is inapplicable to this fixture, whose actual $d_2=d_w=\operatorname{diag}(1,8)/9$, and (180.2) retains the linear true warm field; its one-way mixed-product inequality cannot by itself imply contraction after discarding the ancilla, whereas the exact tensor equality (179.1) supplies the required implication. The optional Bloch-curvature refinement is not needed by these claims.
+
+The editorial implementation uses native `theory-volume-template` and `codex-theory-ingest`; supplied author, separate focused Codex review and Pro advisory have distinct roles. The [focused independent review](../../wu-phase-complete-orbit-20261205/discord/review/audit.txt) approved the submitted proof within this exact two-qubit certificate scope, with no required mathematical repair. Its source hashes, replay and terminal evidence are archived with this batch; the delivery checks independently rerun the supplied scripts. No new review seats or Lean jobs are used. The general faithful original-sign problem remains open: this manuscript proves lower certificates and an actual positive fixture, never a negative original deficit or global adviser consensus. The warm-classical fixture's positivity already follows from prior conditional one-mode and warm block mechanisms, including the pinned cubic Theory and main `WuCubicConditionalTensorization` context; no first positivity proof for that class is claimed. The review's extra rational evaluation also directly certifies $9\cdot10^{-5}<\Delta(\rho)<9.1\cdot10^{-5}$ for (184.1). The outstanding formalization targets are Lemma 179.1, Theorem 179.2, Proposition 179.3, Theorems 180.1, 181.1, 182.1 and 183.1–183.2 and Propositions 184.1–185.1, subject to these exact hypotheses. No Lean/kernel acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

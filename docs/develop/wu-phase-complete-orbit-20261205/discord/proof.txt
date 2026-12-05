@@ -1,0 +1,246 @@
+Cold measurements in the physical Wu conditional-energy bound
+
+Fix a two-mode state rho on W tensor C with genuine signed jumps
+J_w=e tensor I and J_c=Z tensor e in warm-first occupation order, where
+e=|0><1|. The commuting sign is included by replacing Z by I. Use
+Wu v1 (3.54)-(3.55), a real exponent p>1 and finite nonnegative
+inverse temperatures beta_w<=beta_c. Let d_w,d_c be the Gibbs
+one-mode densities and put alpha=A_p(beta_c), A_w=A_p(beta_w),
+theta=1-alpha/A_w. The physical trace-one deficit is
+  Delta=E_w(rho)+E_c(rho)-alpha D(rho||d_w tensor d_c).
+Write sigma=Tr_W rho, tau=Tr_C rho, and
+delta_c(sigma)=E_c^(1)(sigma)-alpha D(sigma||d_c).
+All logs are natural. In the cubic (2,16) application
+alpha=255/(1456 log 2), A_w=9/(28 log 2), theta=71/156.
+Use the actual normalized energies of Theory all-real Lemma 3.2 and
+(101.2). In particular their mixed traces are
+Tr(Y^a J Y^(1-a) J*) with a=1/p or 1-1/p and positive
+coefficients before subtraction; their other terms are affine in Y.
+
+1. A spectator channel contracts the actual warm energy
+
+For a cold CPTP map Phi, implement Phi as a Stinespring isometry on C
+followed by a trace over its environment. The energy is unchanged by
+this isometry: every positive power of the extended state is the
+isometric image of that power, with zero on the orthogonal
+complement, and the isometry intertwines e tensor I and its adjoint.
+A Haar unitary average on the discarded environment makes the
+extended state a product of the desired output and the environment's
+maximally mixed state. Each unitary conjugation preserves the energy.
+The energy is convex by Lieb joint concavity of both mixed traces
+and their signs, so the averaged energy does not exceed the initial
+one. Removing a maximally mixed product factor preserves the energy,
+since the two powers multiply to a trace-one factor and the affine
+term factors as well. This proves
+  E_w((id_W tensor Phi)(rho)) <= E_w(rho).
+The argument applies to any finite cold input and output dimensions,
+with the same one-mode warm Gibbs form and jump e on W.
+
+For the cold energy the true physical warm occupation pinch preserves
+the jump up to its block signs. It is an average of conjugations
+that preserve E_c, so the same convexity bounds E_c(rho) below by its
+pinched value. In each warm block the cold jump is ±e and this sign
+cancels inside the energy. Homogeneity and convexity on the resulting
+cold states give E_c(rho)>=E_c^(1)(sigma). This is the direct general-p
+version of the physical marginal comparison from §§45.1 and 154.
+
+2. Exact measured decomposition and the optimized conditional loss
+
+Let M=(M_i) be any finite cold POVM, p_i=Tr(sigma M_i), and set
+p_i tau_i=Tr_C[(I tensor M_i)rho], with zero-probability terms
+omitted. For example positivity of this conditional follows by using
+sqrt(M_i) on both sides before the partial trace. Its measurement
+channel produces the flagged state sum_i p_i tau_i tensor |i><i|.
+Its warm energy is exactly E_w^M=sum_i p_i E_w^(1)(tau_i).
+By Section 1, E_w^M<=E_w(rho). The one-mode Wu inequality gives
+A_w sum_i p_i D(tau_i||d_w)<=E_w^M.
+
+Define I(W:C)=S(tau)+S(sigma)-S(rho) and
+I(W:M)=S(tau)-sum_i p_i S(tau_i) for the actual measurement.
+Let L_M=I(W:C)-I(W:M)=sum_i p_i S(tau_i)-S(rho)+S(sigma).
+Marginal conservation sum_i p_i tau_i=tau gives the exact identity
+  D(rho||d_w tensor sigma)=sum_i p_i D(tau_i||d_w)+L_M.
+The divergence is finite because a positive rho is supported on
+W tensor supp(sigma), and the entropy calculation on that support
+is exact. The loss L_M is nonnegative by data processing. The
+Gibbs relative entropy similarly splits into this relative entropy
+plus D(sigma||d_c). Consequently
+  Delta >= delta_c(sigma)+theta E_w(rho)
+             +(1-theta)(E_w(rho)-E_w^M)-alpha L_M.       (1)
+Dropping only the nonnegative energy-difference term leaves a bound
+using the exact warm energy (or any valid lower bound for it) and the
+measurement-dependent entropy loss. For M projecting onto the
+eigenbasis of sigma, L_M=S(P_sigma)-S(rho) and the conditional analysis
+of Theory §§45.1, 46.1, 153-159 is recovered.
+
+Purify the same rho on W,C,R to a pure vector. The minimum of
+sum_i p_i S(tau_i) over cold POVMs equals E_F(omega_WR) for the actual
+marginal omega_WR of that purification. Rank-one refinement can only
+lower the average conditional entropy by concavity, and rank-one
+effects give pure ensembles of omega_WR. Conversely, the
+Hughston–Jozsa–Wootters ensemble identity realizes every pure
+decomposition of omega_WR by measurement on C. This is exactly
+the Koashi–Winter identity, Theorem 1 of arXiv:quant-ph/0310037v1,
+with C as the measured purifier of omega_WR. Therefore a measured
+lower bound valid for the actual signed two-mode problem is
+  Delta >= delta_c(sigma)+theta E_w(rho)
+        -alpha [E_F(omega_WR)-S(rho)+S(sigma)].          (2)
+This is an optimized lower certificate derived by discarding the
+measurement energy gap in (1). The corresponding stronger (1) can
+also be optimized. The energy has no general invariance under
+refinement of measurements, so the rank-one conclusion here applies
+directly to the entropy optimization in (2).
+
+For a qubit C with faithful sigma the entropy optimization admits
+a finite three-variable dual. Write each rank-one POVM effect as
+w_i(I+n_i dot Pauli), |n_i|=1, w_i>=0, sum w_i=1, sum w_i n_i=0,
+and set B(n)=Tr_C[(I tensor (I+n dot Pauli))rho], p(n)=Tr B(n).
+Then f(n)=p(n) S(B(n)/p(n)) is continuous on the unit sphere.
+Its lower convex envelope at 0 is the minimum conditional entropy.
+It is attained by at most four rank-one effects. To see this, the
+convex hull of (n,f(n)) is compact and the least point above n=0
+has a lower supporting affine hyperplane with finite slope,
+because 0 is an interior point of the ball and the lower convex
+roof is finite and bounded. On the contact set the graph lies in
+that hyperplane. Caratheodory in the dimension-three hyperplane
+then gives at most four points. Equivalently the exact dual is
+  max_{b in R^3} min_{|n|=1} [f(n)-b dot n],
+attained at a subgradient of the lower convex envelope at 0.
+If a cold eigenvalue is zero the same statement still holds by
+using f=0 whenever p=0, since 0<=f<=p log 2 gives continuity.
+
+The optimum retaining the energy gap in (1) has its own exact
+four-effect reduction. Every qubit POVM is represented by the
+same equations for (w_i,n_i) with |n_i|<=1. Set
+  g(n)=p(n)[E_w^(1)(B(n)/p(n))/A_w+S(B(n)/p(n))].
+Use value zero at p=0, which makes g continuous since the
+normalized single-site energy and entropy are bounded on the
+compact set of qubit states. The exact best right side in (1) is
+  delta_c+E_w+alpha[S(rho)-S(sigma)]-alpha conv_ball(g)(0).
+This follows by substituting E_w^M and L_M in (1), and the same
+supporting-hyperplane proof shows the infimum is attained with
+at most four effects in the ball. Its dual is
+max_b min_{|n|<=1}[g(n)-b dot n]. This keeps the competing
+energy term rather than assuming that the entropy-optimal
+rank-one refinement also optimizes the stronger bound.
+
+3. An equatorial estimator controlled by actual marginal displacement
+
+Choose the cold eigenbasis of sigma with its low eigenline first
+and let Q=I_W tensor |f_0><f_0|. Identify its two warm copies
+in the actual tensor product, and write X=Q rho(I-Q) as a warm
+2x2 matrix. Its trace is zero. An equatorial projective measurement
+has probabilities 1/2 and conditional warm states
+  tau_+=tau+H_phi, tau_-=tau-H_phi,
+where H_phi=exp(i phi)X+exp(-i phi)X*, up to relabeling phi.
+Quantum Pinsker for natural logs and unhalved trace norm yields
+  I(W:M_phi)=sum_± D(tau_±||tau)/2 >= ||H_phi||_1^2/2.
+Since H_phi is trace-zero Hermitian on a qubit,
+||H_phi||_1^2/2=||H_phi||_HS^2. Expanding and optimizing the
+real phase gives max ||H_phi||_HS^2 =
+2||X||_HS^2+2|Tr(X^2)|. Thus
+  max_phi I(W:M_phi) >= 2||X||_HS^2+2|Tr(X^2)|.          (3)
+Insert the best of the eigenbasis and equatorial measurement
+gains into (1) after dropping its channel gap. In the faithful
+box use z=s-L, g=lambda_2-lambda_3 and Theorem 170.1 from Theory
+#454, which gives ||X||_HS^2>=z(g-z). This lower bound links
+measurable warm information gained by cold measurements to
+the same actual spectral displacement and original Wu deficit.
+It is independent of the entropy-cost upper estimators.
+
+A real 3x3 spectral lower bound includes both equatorial and
+tilted axes. In any cold Pauli coordinates let b_j=Tr(sigma Pauli_j)
+and K_j=Tr_C[(I tensor Pauli_j)rho]-b_j tau. All K_j are
+trace-zero Hermitian warm matrices. With K(n)=sum n_j K_j, the
+projective measurement along a real unit n has probabilities
+(1±b dot n)/2 and conditional deviations ±K(n)/(1±b dot n)
+from tau. Applying quantum Pinsker to each gives
+  I(W:M_n) >= ||K(n)||_HS^2/[1-(b dot n)^2]
+for faithful sigma and a warm qubit. Hence the optimized
+measured information is at least the largest generalized
+eigenvalue of (G, I-b b^T), where G_ij=Tr(K_i K_j).
+The denominator is positive definite, so this is an exact
+optimum of the lower certificate. For pure sigma the state
+is a product and all K_j vanish.
+
+The same calculation gives a universal sharp consequence
+  max_M I(W:M) >= (2/3)||rho-tau tensor sigma||_HS^2.
+Indeed the largest eigenvalue of G is at least Tr G/3,
+the denominator is at most one, and the orthogonal Pauli
+expansion rho-tau tensor sigma=(1/2)sum K_j tensor Pauli_j
+gives Tr G=2||rho-tau tensor sigma||_HS^2. Sharpness is in the
+uniform small-correlation sense. For
+rho_e=(I+e sum_j Pauli_j tensor Pauli_j)/4 and e>0 tending
+to zero, the state is faithful (e<1/3 suffices) and both
+marginals are I/2. A rank-one cold effect produces the
+warm Bloch vector e n, so its entropy is the same binary
+entropy h((1+e)/2) for every n. Refinement establishes the
+global optimum log 2-h((1+e)/2)=e^2/2+O(e^4).
+The squared HS correlation norm is 3 e^2/4, giving ratio 2/3.
+This sharp coefficient applies to inference from arbitrary
+warm/cold states and combines with (1) on the actual signed system.
+
+4. Faithful sign separation between two lower certificates
+
+Take w=1/9, s=23/100000, c=3/2000, and
+  rho=w |0><0| tensor tau_0+(1-w)|1><1| tensor tau_1,
+  tau_0=[[s,8c],[8c,1-s]], tau_1=[[s,-c],[-c,1-s]].
+Both qubits are strictly positive. The actual sigma=diag(s,1-s)
+by trace conservation and exact cancellation of their off-diagonals.
+Thus the cold eigenbasis extracts no information about the warm
+label, and L_eig=I(W:C). In the cold X-basis measurement the mutual
+information is the classical one between the warm label and its
+two equiprobable averaged outcomes. The conditional outcome
+biases are 8c and -c, respectively. Binary Pinsker gives
+  I(W:X) >= 2[w(8c)^2+(1-w)c^2] = 16 c^2.
+The exact rational replay evaluates the actual signed warm energy
+by two-by-two spectral interpolation and logs by rational bounds.
+It proves
+  -2/10^6 < delta_c+theta E_w-alpha L_eig < -1/10^6,
+  delta_c+theta E_w-alpha [L_eig-16 c^2] > 7/10^6.
+Thus these two choices in the same simplified lower certificate
+have strictly different signs. The calculation keeps the actual
+physical Wu deficit and yields strict positivity for this fixture.
+
+The ordered joint roots normalized by the second root lie in the
+actual faithful residual box of #451, and the actual surplus
+s-L is between 17/10^6 and 19/10^6. The old parabolic strip,
+above s=L, does not reach this surplus at q=s. The result is a
+separation of the two stated lower certificates, and is not a
+claim that all other signed Wu proofs fail at the fixture.
+
+This sign separation and original positivity also hold on a
+nontrivial physical complex isospectral family with the exact
+same cold marginal. In cold-block order write the fixture
+as [[A,X],[X*,B]], where A=s diag(w,1-w), B=(1-s)diag(w,1-w),
+and X is diagonal trace-zero nonzero. Conjugate by I on the
+low cold copy and R_eta on the high copy with
+  R_eta=[[cos eta, i sin eta],[i sin eta,cos eta]].
+The new cold off-block X R_eta^* has trace zero because R_eta
+has equal diagonal entries, so sigma is exactly unchanged.
+The equality of the joint spectrum is exact. The eigenbasis
+measurement's conditional entropy is also unchanged because
+it sees two unchanged block spectra. The two strict signs
+persist for all sufficiently small |eta| by continuity of
+the physical energies and the two fixed experiments. For
+0<|eta| sufficiently small this family is classical in
+neither local subsystem. A cold classical basis would have to
+diagonalize the simple true sigma, whose cross block remains
+nonzero. A warm classical basis would need to diagonalize both
+A and R_eta B R_eta^*, which have simple eigenspaces and do not
+commute for those eta. The continuity claim supplies an open
+interval, with no numerical radius asserted.
+
+Sources and scope
+
+Wu arXiv:2610.33686v1 gives the physical equations (3.54)-(3.55)
+and the one-mode coefficient. Theory proof of Theorem 45.1 and
+Theorem 46.1 are precise antecedents for the fixed eigenbasis
+identity and gains. Theory #454 supplies the exact spectral
+displacement and phase discrimination bounds. The measurement
+optimization uses Koashi and Winter, arXiv:quant-ph/0310037v1
+(Theorem 1), and the HJW ensemble theorem. The new result here
+uses arbitrary spectator channels and an attainable POVM optimum
+in the actual Wu lower cut, together with an exact certificate
+separation on physical states. The full original sign in the
+remaining faithful box stays open.

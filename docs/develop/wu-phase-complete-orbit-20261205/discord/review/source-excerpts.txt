@@ -1,0 +1,652 @@
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md lines 30-149
+
+**Definition 2.1 (two-mode CAR system).** Fix finite $0\le\beta_w\le\beta_c$ and a real $1<s<\infty$. All logarithms are natural and all traces are ordinary, unnormalized matrix traces. Set
+
+$$
+\begin{gathered}
+s'=\frac{s}{s-1},\qquad
+a_j=\frac1{1+e^{\beta_j}},\quad b_j=1-a_j,\quad
+d_j=\operatorname{diag}(a_j,b_j),\\
+D=d_w\otimes d_c,\qquad G=D^{1/(2s)},\qquad
+M=GXG,\quad T=\operatorname{Tr}M^s,\qquad X\ge0.
+\end{gathered} \tag{2.1}
+$$
+
+In occupation order $00,01,10,11$, with matrix indices $0,1,2,3$, use the literal jumps
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\\
+J_w=e\otimes I=E_{02}+E_{13},\qquad
+J_c=Z\otimes e=E_{01}-E_{23},\qquad N_j=J_j^\ast J_j,\\
+K_J(X)=\tfrac12\{J^\ast J,X\}-J^\ast XJ,\qquad
+L(X)=\sum_{j=w,c}\bigl(2a_jK_{J_j}(X)+2b_jK_{J_j^\ast}(X)\bigr).
+\end{gathered} \tag{2.2}
+$$
+
+Thus $N_w=\operatorname{diag}(0,0,1,1)$ and $N_c=\operatorname{diag}(0,1,0,1)$. Each jump is an isometry from its occupied plane to its empty plane, zero on the latter. The jumps satisfy the CAR relations, including the relation with the adjoints. The minus sign in $J_c$ is part of the theorem.
+
+**Definition 2.2 (source deficit and coefficient).** Let $f(u)=u\log u$ for $u>0$, with $f(0)=0$, and use spectral functional calculus for matrices. Define
+
+$$
+\begin{aligned}
+H_D(M)&=\operatorname{Tr}f(M^s)-f(T)-\operatorname{Tr}(M^s\log D),\\
+E_j(M)&=\frac{ss'}4\operatorname{Tr}\bigl(M^{s-1}G L_j(G^{-1}MG^{-1})G\bigr),\\
+\alpha&=A_s(\beta_c),\\
+A_s(v)&=\frac{ss'\sinh(v/(2s))\sinh(v/(2s'))}{v\sinh(v/2)}\quad(v>0),
+\qquad A_s(0)=\tfrac12,\\
+\Delta_s(X)&=\sum_{j=w,c}E_j(M)-\alpha H_D(M).
+\end{aligned} \tag{2.3}
+$$
+
+Here $L_j$ denotes the corresponding summand of (2.2). We also write $\Phi_s(M)=\Delta_s(G^{-1}MG^{-1})$. In all statements the coefficient uses the actual colder parameter $\beta_c$, even when both caps vary independently.
+
+For $M\ne0$, writing $D_{\rm rel}$ for quantum relative entropy gives
+
+$$
+H_D(M)=T D_{\rm rel}(M^s/T\,\|\,D). \tag{2.4}
+$$
+
+In particular, the mass term $-f(T)$ and the Gibbs field $-\operatorname{Tr}(M^s\log D)$ are both present. Under $M\mapsto hM$, $h>0$, the terms involving $\log(h^s)$ cancel, so
+
+$$
+\Phi_s(hM)=h^s\Phi_s(M). \tag{2.5}
+$$
+
+At zero the deficit is zero. Matrix powers with positive exponent and $f$ extend continuously to zero roots. These facts also give joint continuity on compact exponent intervals contained in $(1,\infty)$, with finite caps.
+
+The conventions (2.1)–(2.3) are those of Wu v1 (2.1), (2.4), and (3.54)–(3.55), in the displayed occupation realization of the signed-spin generator. At $s=3$ the energy prefactor is $9/8$, and
+
+$$
+A_3(3\log R)=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\qquad A_3(0)=\tfrac12. \tag{2.6}
+$$
+
+## 3. Coefficient order and directed real-power energy
+
+**Lemma 3.1 (cold-cap ordering).** For every $s>1$, $A_s$ decreases strictly on $[0,\infty)$, with
+
+$$
+\frac1{2+v/2}\le A_s(v)\le\tfrac12\qquad(v\ge0). \tag{3.1}
+$$
+
+Proof. For $v>0$ the hyperbolic addition formula gives
+
+$$
+\frac1{A_s(v)}=
+\frac{v}{ss'}\left(\coth\frac{v}{2s}+\coth\frac{v}{2s'}\right).
+$$
+
+The derivative of $v\coth(v/k)$ is positive: after multiplication by $\sinh^2(v/k)$ its sign is that of $\sinh(v/k)\cosh(v/k)-v/k>0$. The limit of the displayed reciprocal at zero is $2$. Since $\coth z\le1+1/z$ for $z>0$,
+
+$$
+2\le\frac1{A_s(v)}\le2+\frac{2v}{ss'}\le2+\frac v2,
+$$
+
+using $ss'=s^2/(s-1)\ge4$. This proves the bounds and strict order. In particular $A_s(\beta_w)\ge A_s(\beta_c)=\alpha$. $\square$
+
+**Lemma 3.2 (directed cell identity).** Fix either of the literal jumps in (2.2). Set $t=e^{\beta_j/s}$ and $\gamma=ss'/[2(1+t^s)]$. For every complex unitary $U$ and roots $x_i\ge0$, let
+
+$$
+M=U\operatorname{diag}(x_i)U^\ast,\qquad
+w_{ik}=|(U^\ast J_jU)_{ik}|^2.
+$$
+
+Then
+
+$$
+\begin{aligned}
+E_j(M)&=\sum_{i,k}C_j(x_i,x_k)w_{ik},\\
+C_j(u,v)&=\gamma(tu-v)\bigl((tu)^{s-1}-v^{s-1}\bigr)\\
+&=\gamma\bigl(t^su^s+v^s-t^{s-1}u^{s-1}v-tu v^{s-1}\bigr).
+\end{aligned} \tag{3.2}
+$$
+
+The first slot is the target of the lowering jump and the second its source.
+
+Proof. Since $GJ_jG^{-1}=t^{-1/2}J_j$ and $b_j=a_jt^s$, direct sandwiching gives
+
+$$
+G L_j(G^{-1}MG^{-1})G
+=a_j\{N_j,M\}+b_j\{I-N_j,M\}
+-2a_jtJ_j^\ast MJ_j-2a_jt^{s-1}J_jMJ_j^\ast.
+$$
+
+Let $v_i$ be the columns of $U$ and $\nu_i=\langle v_i,N_jv_i\rangle$. The column sums of $w$ are $\nu_k$ and its row sums are $1-\nu_i$. Contracting with $(ss'/4)M^{s-1}$ therefore gives (3.2). This derivation uses no commutation of $M$ with $D$. It remains valid at zero roots because $s-1>0$. At $s=3$ the cell is $\gamma(tu-v)^2(tu+v)$. $\square$
+
+## 4. Exact repeated-middle decomposition
+
+**Definition 4.1 (auxiliary qubits and interaction coefficients).** Normalize the largest root to one and write
+
+$$
+M=nI+(m-n)P_-+(1-n)P_+,
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md lines 1231-1256
+### Proof of Theorem 45.1
+
+Write $G_R=E_R(\rho)-E_R(\sigma;e)$, where $E_R(\cdot;e)$ is the one-qubit energy with jump $e$. Lieb concavity of the mixed traces gives convexity of the energies. Pinching the warm occupation averages parity conjugations that preserve $E_R$. The two signed cold jumps on the resulting warm blocks have the same one-qubit energy, and convexity and homogeneity bound their sum below by $E_R(\sigma;e)$. Thus $G_R\ge0$. The entropy chain is
+
+$$
+\Delta=\delta_R(\sigma)+G_R+E_r(\rho)-\alpha D_{\rm rel}(\rho\Vert d_r\otimes\sigma),
+\qquad
+\delta_R(\sigma)=E_R(\sigma;e)-\alpha D_{\rm rel}(\sigma\Vert d_R).
+$$
+
+For singular $\sigma$, PSD gives $\operatorname{supp}\rho\subseteq\mathbb C^2\otimes\operatorname{supp}\sigma$. Pinch in a cold eigenbasis of $\sigma$ to obtain $P_\sigma$. The jump $J_r$ commutes with the cold basis conjugations, so $J_\sigma=E_r(\rho)-E_r(P_\sigma)\ge0$. The entropy chain for $P_\sigma$ splits the conditional entropy into the weighted relative entropies of the actual warm conditionals and the cost $K=S(P_\sigma)-S(\rho)$. An isometry copying the cold basis index gives marginal entropies $S(P_\sigma),h(s)$ and joint entropy $S(\rho)$. Araki–Lieb yields $K\le h(s)$. Applying Wu's one-qubit bound at $\alpha(r)$ to the two warm conditionals gives
+
+$$
+E_r(\rho)-\alpha D_{\rm rel}(\rho\Vert d_r\otimes\sigma)
+\ge \theta E_r(\rho)+(1-\theta)J_\sigma-\alpha h(s).
+$$
+
+This cancels the $+\alpha h(s)$ in $\delta_R(\sigma)$. Set $x=s^{1/3}$ and let $\xi=(q-s)/(1-2s)$ be the empty weight of the larger eigenvector of $\sigma$. Then $0\le\xi\le q$. The mixed traces $M_1=(\sigma^{2/3})_{00}(\sigma^{1/3})_{11}$ and $M_2=(\sigma^{1/3})_{00}(\sigma^{2/3})_{11}$ satisfy $M_1\le q-(1-x)q^2+x^2$ and $M_2\le q-(1-x^2)q^2+x$. These follow by bounding $(1-s)^{1/3}\le1$ in each product, expanding in $\xi$, and using monotonicity up to $q\le1/5$. The resulting lower bound for $\Delta-G_R-\theta E_r(\rho)-(1-\theta)J_\sigma$, divided by $\gamma_R$, is
+
+$$
+c_R-\lambda_R q+[R^2(1-x)+R(1-x^2)]q^2-R^2x^2-Rx ,
+$$
+
+where §44 gives $c_R>887/1000$ and $\lambda_R<4$. If $x\le 1/(2R)$, the subtracted constant is at most $3/4$ and the quadratic coefficient is at least $248$. Completing the square gives a floor strictly above $887/1000-3/4-1/62>1/10$. If $x\le3q/4$, after accounting for $R^2x^2$ and $Rx$ the quadratic coefficient is at least $(23/80)R^2$ and the magnitude of the negative linear coefficient is at most $R$. The floor is strictly above $887/1000-20/23>1/100$. Finally $E_r(\rho)\ge J_r^{\rm gain}$ since the pinched energy is nonnegative. [Theory #225][wu45-225] · [Proof, §§2–3](../../wu-interior-remaining-20261202/proof.txt)
+
+### 45.2. Joint bound with the physical warm gain
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md lines 1367-1410
+## 46. Warm energy and cold eigenbasis coherence
+
+Use the warm-first CAR order and physical signed normalization of §45. The warm and cold jumps are $e\otimes I$ and $Z\otimes e$. Write $\sigma=\operatorname{Tr}_{\rm warm}\rho$, $q=\sigma_{00}$ and $s=\lambda_{\min}(\sigma)$. Let $P_\sigma$ pinch $\rho$ in a cold eigenbasis of $\sigma$, let $K=S(P_\sigma)-S(\rho)$, and let $u$ be the squared Hilbert–Schmidt norm of the cold off-diagonal block of $\sqrt{\rho}$ in this basis. Use $\theta=1-\alpha(R)/\alpha(r)$. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+**Theorem 46.1 (Cold coherence bound from the warm energy).** For every complex two-mode CAR density and finite cube-root odds $1\le r\le R$, set $E=E_r(\rho)$ and use the warm square-root variables $T,W,C,v,z,p$ of §45.2. If $p\le1/3$, then $u\le p/2$. This coefficient is sharp in terms of $p$ at any faithful cold marginal with distinct eigenvalues. If $E\le1/3$ then $u\le E/2$. At $s>0$, the entropy obeys
+$$
+K\le H_s(u)=s\,h(u/s)+(1-s)h(u/(1-s))
+$$
+with binary entropy $h$. The deficit has the identity
+$$
+\Delta=\delta_R(\sigma)+G_R+\theta E
+ +(1-\theta)J_\sigma+(1-\theta)R_\sigma-\alpha(R)K,
+$$
+where $G_R=E_R(\rho)-E_R(\sigma;e)$, $J_\sigma=E_r(\rho)-E_r(P_\sigma)$, and $R_\sigma$ is the mass-weighted warm conditional deficit for $P_\sigma$ at $\alpha(r)$. These three terms are nonnegative.
+
+For the energy bound use $\sigma=T^2+N$, $N=W^2+CC^\ast+C^\ast C$. Section 45.2 gives $p=\operatorname{Tr}N\le E$. In the cold eigenbasis put $L=|W_{01}|^2+|C_{01}|^2+|C_{10}|^2$ and $D_0=p-2L$. The entries of $N$ satisfy $|N_{01}|\le\sqrt{2 D_0L}$. Indeed the $W^2$ term is bounded by $\sqrt{2(|W_{00}|^2+|W_{11}|^2)}|W_{01}|$, and the other terms by $(|C_{00}|+|C_{11}|)(|C_{01}|+|C_{10}|)$. Apply Cauchy–Schwarz to these two bounds. Since $(T^2)_{01}=(\operatorname{Tr}T)T_{01}=-N_{01}$ and $(\operatorname{Tr}T)^2\ge1-p$, one gets $u=L+|T_{01}|^2\le L+2D_0 L/(1-p)$. For $p\le1/3$, the last term is at most $D_0/2$. To attain $u=p/2$, take diagonal faithful $\sigma$, $C=0$, $W$ purely off-diagonal with real entries $w>0$, and $T=\sqrt{\sigma-w^2I}$. The inverse warm block transformation gives positive diagonal blocks of $\sqrt\rho$ for sufficiently small $w$. Squaring yields cold marginal $\sigma$, $u=w^2$, and $p=2w^2$.
+
+Vectorize $\sqrt{\rho}$ to purify $\rho$, and measure the cold basis on the first system and the conjugate cold basis on its purifying copy. Their probability table has diagonal $(s-u,1-s-u)$ and off-diagonal entries $u$. After the first measurement the conditional purification is pure. Its two reduced entropies coincide, so the Holevo information with the full purifying system is $S(\rho)-\sum_i s_i S(\tau_i)$. The conditional entropy before the second measurement is then $K$. Measuring the purifying cold basis decreases mutual information and increases this conditional entropy. The conditional entropy of the table is $H_s(u)$, hence $K\le H_s(u)$. For the deficit identity, combine the marginal chain of §45.1 with $D(\rho\Vert d_r\otimes\sigma)=K+\sum_i s_iD(\tau_i\Vert d_r)$, where $\tau_i$ are the actual normalized warm blocks of $P_\sigma$. Warm pinching, Lieb concavity and the signed cold jump give $G_R\ge0$. Cold basis pinching leaves the warm jump invariant and gives $J_\sigma\ge0$. The sharp one-mode inequality gives $R_\sigma\ge0$.
+
+**Corollary 46.2 (Strict deficit on an intermediate CAR region).** At $(r,R)=(2,16)$ every complex trace-one PSD density with $q\in[1/10,11/100]$, $s\in[1/600,1/500]$ and $E_2(\rho)\le1/1150$ has $\Delta>1/4000$. This conclusion transfers to all nonzero PSD observables in the region by the normalization of §45.
+
+For the cold marginal floor, set $x=s^{1/3}$, $y=(1-s)^{1/3}$ and $\xi=(q-s)/(1-2s)$ in the physical cold basis. The two mixed traces in the one-mode energy are
+$$
+M_1=(x^2+(y^2-x^2)\xi)(y-(y-x)\xi),\qquad
+M_2=(x+(y-x)\xi)(y^2-(y^2-x^2)\xi).
+$$
+For $x\le127/1000$ and $0\le\xi\le q\le11/100$, bounding $y$ by one gives $M_1\le q-(1-x)q^2+x^2$ and $M_2\le q-(1-x^2)q^2+x$. The bounds follow by expanding the products and using the monotonicity of the respective quadratics through $q=11/100$. With $\gamma=9/(4\cdot4097)$, $c=1-(\alpha/\gamma)\log(4097/4096)$ and $\lambda=16\cdot66/273$, the cold deficit is at least
+$$
+\gamma\big[c-\lambda q+(256(1-x)+16(1-x^2))q^2-256x^2-16x\big]+\alpha h(s).
+$$
+The field identity uses $(16^3-1)-3\alpha\log(16)/\gamma=256+16-\lambda$. From $842/1215<\log 2<7/10$ one gets $1/4<\alpha<253/1000$, $c>887/1000$ and $\lambda<4$. The logarithm bounds follow from the first three terms and the geometric remainder of the series for $2\operatorname{arctanh}(1/3)$. Substituting $x=127/1000$, $c=887/1000$ and $\lambda=4$ lowers the bracket. The resulting quadratic increases on $[1/10,11/100]$ by its derivative at $1/10$, giving the lower bound $-20510779/6250000$. Also $h(s)\ge h(1/600)>(6+599/600)/600$ by $\log 600>6$ and $-\log(1-1/600)>1/600$. The positive cold marginal floor is therefore strictly greater than $4106571979/3687300000000$.
+
+For the entropy, $h(a)\le a\log(1/a)+a$ and $u\le E/2$ give
+$$
+K\le (E/2)\,[2+\log(4/(500E^2))]
+$$
+with the continuous value at zero. Here $v[2+\log(s(1-s)/v^2)]$ increases through $E/2$ and $s\le1/500$. Use $\theta=71/156$ and $\alpha(16)<51/200$. The contribution $\theta E-(51/200)(E/2)[2+\log(4/(500E^2))]$ decreases through $1/1150$, since the logarithm is at least $\log(10580)>4$. The sum of terms 0 through 16 of the exponential series gives $\exp(93/10)>10580$. Thus the cold floor $4106571979/3687300000000$ yields
+$$
+\Delta>
+\frac{4106571979}{3687300000000}
++\frac{71}{156\cdot1150}
+-\frac{51}{200}\frac{113}{23000}
+>\frac1{4000}.
+$$
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md lines 298-362
+## 80. Signed Wick generator and the two occupation gauges
+
+This batch extends the fixed-phase cold circles of §§77–79 to every one-site phase, any chosen site, all finite signed-spin systems and every real exponent $s>1$. It also gives an exact block-product parity correction and the sharp local constant within a fixed singleton product class. The baseline is Theory revision `ab6067ec2666ebc7bdac3eaa59abc7b9e71044b6`. Existing statements and their ledger statuses are unchanged. All references to Wu below mean [arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), especially (3.20)–(3.27), (3.54)–(3.55), and Conjecture 3.14.
+
+**Definition 80.1 (finite signed occupation data).** Let $n\ge1$, let $\varepsilon_{jk}=\varepsilon_{kj}\in\{-1,1\}$ for distinct sites, and let $0\le\beta_j=\log(\mu_j^4)\le\beta<\infty$. Tensor factors are in increasing site order. Set
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,& Z&=\operatorname{diag}(1,-1),\\
+a_j&=(1+e^{\beta_j})^{-1},&b_j&=1-a_j,\\
+d_j&=\operatorname{diag}(a_j,b_j),&D&=\bigotimes_{j=1}^n d_j,\\
+A_j&=e_j\prod_{k>j,\ \varepsilon_{jk}=-1}Z_k,
+&J_j&=e_j\prod_{k<j,\ \varepsilon_{jk}=-1}Z_k,\\
+K_C(X)&=\tfrac12(C^\ast CX+XC^\ast C)-C^\ast XC.
+\end{aligned} \tag{80.1}
+$$
+
+Call $A_j$ the backward-string jumps and $J_j$ the forward-string jumps. These names refer to the opposite directions from which the strings enter a jump, as specified by the inequalities in (80.1).
+
+**Theorem 80.2 (source recursion, Wick identification and diagonal gauge).** In the occupation realization obtained recursively from Wu (3.22), the positive generator $L=-\left.\frac{d}{dt}\Phi_t^{(n)}\right|_{t=0}$ is
+
+$$
+L_A=\sum_j\bigl(2a_jK_{A_j}+2b_jK_{A_j^\ast}\bigr). \tag{80.2}
+$$
+
+Up to a scalar sign on each normalized generator, Wu's $\gamma_j$ is
+$\sqrt{\mu_j^2+\mu_j^{-2}}\,e_j^\ast\prod_{k<j,\ \varepsilon_{jk}=-1}Z_k$.
+Let
+
+$$
+W|x_1,\ldots,x_n\rangle
+=(-1)^{\sum_{j<k,\ \varepsilon_{jk}=-1}x_jx_k}|x_1,\ldots,x_n\rangle.
+\tag{80.3}
+$$
+
+Then $W=W^\ast=W^{-1}$, $WD=DW$, $WA_jW=J_j$, and conjugation by $W$ transports (80.2) to the same formula with jumps $J_j$. It preserves the physical deficit in Wu (3.54) with its original Gibbs reference. The results below hold separately in either gauge, with that gauge's parity supports and actual normalized density.
+
+Proof. For one site the negative derivative of Wu (3.26) is $2a_1K_e+2b_1K_{e^\ast}$. For the induction step, move Wu's last factor, written first in the source, to increasing order. The source's controlled unitary from (3.24) becomes
+
+$$
+W_n=I\otimes|0\rangle\langle0|+u_n\otimes|1\rangle\langle1|.
+$$
+
+In (3.22), $u_n$ is the product of $1-2(\mu_k^2+\mu_k^{-2})^{-1}\gamma_k^\ast\gamma_k$ over earlier negative neighbors. Here the normalized $\gamma_k^\ast\gamma_k$ is $Q_k=|0\rangle\langle0|_k$, so each factor is $1-2Q_k=-Z_k$. Thus $u_n$ is the product of the corresponding $Z_k$ times the scalar sign $(-1)^{\#\{k<n:\varepsilon_{kn}=-1\}}$. This scalar accounts for the harmless site sign in the displayed normalized $\gamma_n$; it cancels in conjugations and dissipators.
+
+An earlier $A_j^{(n-1)}$ has its only off-diagonal factor at $j$ and otherwise has factors $Z$ or $I$. Consequently $u_nA_j^{(n-1)}u_n=\varepsilon_{jn}A_j^{(n-1)}$. Conjugating its extension by $W_n$ gives
+
+$$
+W_n(A_j^{(n-1)}\otimes I)W_n
+=A_j^{(n-1)}\otimes\bigl(|0\rangle\langle0|+\varepsilon_{jn}|1\rangle\langle1|\bigr).
+$$
+
+Conjugation of a dissipator conjugates its jump. The negative derivative of $S_tT_t$ in (3.27) is the sum of the conjugated previous generator and the independent last-site generator from (3.26). This adds $Z_n$ to each earlier negative-neighbor jump and leaves the last jump $e_n$, proving (80.2) by induction.
+
+One can independently verify the identification on Wu's ordered Wick basis. For $k\ne j$, both $A_j$ and $A_j^\ast$ commute with $\gamma_k$ and $\gamma_k^\ast$: for $k<j$ their supports are disjoint, while a negative pair with $k>j$ supplies two anticommutation signs, at $j$ and $k$, which cancel. The $j$-th dissipator has eigenvalues $0,1,1,2$ on $I,e_j,e_j^\ast,Q_j-a_jI$, respectively, by direct two-by-two multiplication. All other factors of an ordered Wick word factor out of this dissipator. Hence (80.2) multiplies the word by its degree, which is Wu's positive Wick generator.
+
+Finally, changing $x_j$ from one to zero in (80.3) gives
+
+$$
+We_jW=e_j\prod_{k\ne j,\ \varepsilon_{jk}=-1}Z_k,
+\qquad WA_jW=J_j.
+$$
+
+The diagonal $W$ commutes with $D$, every occupation projection, all powers of $D$, and the reference logarithm. Functional calculus and trace invariance therefore transport the entire weighted energy and entropy, not merely the jumps. Ordinary reduced density matrices need not be preserved by this change of gauge; they must be computed from the density in the gauge being used. $\square$
+
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md lines 1422-1452
+## 101. Marginal-coupled scalar bounds for the physical cubic deficit
+
+This appendix follows [Theory #443](https://github.com/the-omega-institute/trureturing-source-theories/pull/443), revision `dec8be9f58a8731f6506329d1f9d3af944efc3f1`, and preserves §§1–100. It returns to the original two-mode cubic inequality of [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). Use warm-first occupation order $00,01,10,11$, ordinary traces and tensor partial traces, and
+
+$$
+\begin{gathered}
+a=1/9,\quad b=8/9,\quad d_w=\operatorname{diag}(a,b),\quad d_c=\operatorname{diag}(1,4096)/4097,\quad D=d_w\otimes d_c,\\
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+\alpha=\frac{255}{1456\log2},\quad \theta=\frac{71}{156}=1-\frac{\alpha(16)}{\alpha(2)},\quad \gamma=\frac9{4\cdot4097}.
+\end{gathered}\tag{101.1}
+$$
+
+For a complex trace-one PSD state $\rho$, let $E_w=E_2(\rho;J_w)$, $E_c=E_{16}(\rho;J_c)$ and
+
+$$
+\begin{aligned}
+E_t(\rho;J)&=\frac9{4(1+t^3)}\left[\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right],\\
+\Delta&=E_w+E_c-\alpha D_{\rm rel}(\rho\Vert D),\qquad
+\sigma=\operatorname{Tr}_{w}\rho,\quad s=\lambda_{\min}(\sigma),\quad q=\sigma_{00},\quad
+\tau=\operatorname{Tr}_{c}\rho,\quad w=\tau_{00}.
+\end{aligned}\tag{101.2}
+$$
+
+Here $q$ is the physical cold empty occupation; $s$ is a marginal eigenvalue and is not substituted for $q$. Logarithms are natural and spectral powers include zero eigenvalues. For a nonzero PSD observable $H$, $Y=D^{1/6}HD^{1/6}$ and $\rho=Y^3/T$, $T=\operatorname{Tr}Y^3$, identify the original homogeneous Wu deficit with $T\Delta$; conversely $H=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every state. At $H=0$ the homogeneous deficit is zero.
+
+The inherited square-root identities are those of [occupation-transfer §45.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#452-joint-bound-with-the-physical-warm-gain). In warm blocks put
+
+$$
+X=\sqrt\rho=\begin{pmatrix}A&C\\C^\ast&B\end{pmatrix},\quad
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md lines 3812-3900
+## 153. True cold marginals after the parity interpolation
+
+This append follows [Theory #452](https://github.com/the-omega-institute/trureturing-source-theories/pull/452), accepted revision `99886e73f04d3a8632ef2b42f9ba67cc85b964a0`, without changing any earlier manuscript or atom bytes. The source problem remains [Jinsong Wu, arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The cubic marginal/conditional comparison is inherited from the proof of occupation-transfer Theorem 45.1; its all-real extension and the new displacement refinements are written explicitly below. Sections 154–159 concern every real $p>1$, arbitrary finite $\beta_w,\beta_c\ge0$, both two-site exchange signs, and arbitrary complex density matrices, including singular and repeated spectra. The letters $w,c$ name the two tensor factors; their temperatures need not be ordered in these general results. Sections 160–164 specialize to the physically colder named site $c$ at cube-root odds $(t_w,t_c)=(2,16)$.
+
+Use the declared warm-first occupation gauge and ordinary tensor partial traces:
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+J_w=e\otimes I,\quad J_c=V\otimes e,\quad V\in\{I,Z\},\\
+d_j=\operatorname{diag}(a_j,1-a_j),\quad a_j=(1+e^{\beta_j})^{-1},\quad D=d_w\otimes d_c,\\
+\theta=1/p,\quad t_j=e^{\beta_j/p},\quad p'=p/(p-1),\quad
+\gamma_j=\frac{pp'}{2(1+t_j^p)},\quad
+\alpha=A_p(\max(\beta_w,\beta_c)),\\
+\Delta(\rho)=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert D),\quad
+D_{\rm rel}(R\Vert S)=\operatorname{Tr}R(\log R-\log S).
+\end{gathered}\tag{153.1}
+$$
+
+Here $V=Z$ is the CAR sign and $V=I$ the commuting sign. Zero eigenvalues have the continuous entropy convention. [All-real Lemma 3.2](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#3-coefficient-order-and-directed-real-power-energy) gives the original normalized energy, with the lowering target first:
+
+$$
+\begin{aligned}
+E_j(R)={}&\gamma_j\operatorname{Tr}R(t_j^pJ_jJ_j^\ast+J_j^\ast J_j)\\
+&-\gamma_j\left[t_j^{p-1}\operatorname{Tr}R^{1-\theta}J_jR^\theta J_j^\ast
++t_j\operatorname{Tr}R^\theta J_jR^{1-\theta}J_j^\ast\right].
+\end{aligned}\tag{153.2}
+$$
+
+Write $E_j^{(1)}$ for this same one-qubit functional with jump $e$, and $\delta_j(R)=E_j^{(1)}(R)-\alpha D_{\rm rel}(R\Vert d_j)$ for normalized qubits. Wu's one-mode theorem, coefficient ordering in all-real Lemma 3.1 and strict equality in [all-real Lemma 11.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#11-sharp-exceptional-margin-and-repeated-middle-equalities) imply
+
+$$
+\delta_j(R)\ge[A_p(\beta_j)-\alpha]D_{\rm rel}(R\Vert d_j)\ge0,
+\qquad \delta_j(R)=0\ \Longleftrightarrow\ R=d_j.
+\tag{153.3}
+$$
+
+For a trace-one $\rho\ge0$, let $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4\ge0$ be its joint eigenvalues. Put $\sigma=\operatorname{Tr}_w\rho$, $s=\lambda_{\min}(\sigma)$, $L=\lambda_3+\lambda_4$ and $z=s-L$. Choose any orthonormal eigenbasis $f_0,f_1$ of $\sigma$ with $f_0$ a low line, and define
+
+$$
+\begin{gathered}
+Q=I\otimes|f_0\rangle\langle f_0|,\quad
+P=Q\rho Q+(I-Q)\rho(I-Q),\\
+P=\sum_{i=0}^1 m_i\tau_i\otimes|f_i\rangle\langle f_i|,
+\qquad (m_0,m_1)=(s,1-s).
+\end{gathered}\tag{153.4}
+$$
+
+A zero-mass conditional is omitted. Both actual physical marginals of $P$ equal those of $\rho$. At $s=1/2$ any such basis can be chosen. No cold occupation is identified with $s$ and no joint eigenframe is identified with a marginal eigenbasis. For a nonzero positive observable $X$, $G=D^{1/(2p)}$, $T_X=\operatorname{Tr}(GXG)^p$ and $\rho=(GXG)^p/T_X$ recover exactly the original homogeneous deficit $T_X\Delta(\rho)$ in (3.54); singular densities describe its continuous PSD extension.
+
+## 154. Independent physical pinches and the entropy chain
+
+**Theorem 154.1 (global true-marginal energy and deficit comparison).** Under (153.1)–(153.4), at every rank,
+
+$$
+\begin{gathered}
+E_c(\rho)\ge E_c^{(1)}(\sigma),\qquad
+E_w(\rho)\ge E_w(P)=\sum_i m_iE_w^{(1)}(\tau_i),\\
+\Delta(\rho)\ge\delta_c(\sigma)+\sum_i m_i\delta_w(\tau_i)
+-\alpha\,[S(P)-S(\rho)],\qquad S(R)=-\operatorname{Tr}R\log R.
+\end{gathered}\tag{154.1}
+$$
+
+The first lower bound is attained at $d_w\otimes\sigma$ for every prescribed $\sigma$.
+
+Proof. For $0<a<1$, Lieb's joint trace concavity makes $R\mapsto\operatorname{Tr}R^aJR^{1-a}J^\ast$ concave. Both mixed traces in (153.2) have negative coefficients and the remaining term is affine. Thus each energy is convex and homogeneous of degree one, continuously also on the PSD boundary.
+
+Let $\mathcal P_w$ pinch in the physical warm occupation basis, that is, average conjugation by $Z\otimes I$. This conjugation commutes with $J_c=V\otimes e$, so it leaves the cold energy invariant. Convexity gives $E_c(\rho)\ge E_c(\mathcal P_w\rho)$. If the two warm blocks have masses $w_k$ and normalized cold states $S_k$, the sign $\pm e$ in each block cancels in both mixed traces. Hence
+
+$$
+E_c(\mathcal P_w\rho)=\sum_k w_kE_c^{(1)}(S_k)
+\ge E_c^{(1)}\left(\sum_k w_kS_k\right)=E_c^{(1)}(\sigma).
+\tag{154.2}
+$$
+
+This uses the unchanged true marginal, rather than an eigenvalue surrogate. At $d_w\otimes\sigma$, the identity $Vd_wV=d_w$ makes each warm affinity $\operatorname{Tr}d_w^aVd_w^{1-a}V$ equal one; equality follows directly in (153.2).
+
+Separately, conjugation by $I\otimes(|f_0\rangle\langle f_0|-|f_1\rangle\langle f_1|)$ commutes with $J_w$. Convexity gives the warm comparison, and its block identity follows by homogeneity. This reflection need not preserve the cold energy, and no such assertion is used.
+
+The Gibbs field $\operatorname{Tr}\rho\log D$ depends only on the two unchanged marginals. The direct-sum entropy formula for $P$ therefore gives the exact identity
+
+$$
+D_{\rm rel}(\rho\Vert D)=D_{\rm rel}(\sigma\Vert d_c)
++\sum_i m_iD_{\rm rel}(\tau_i\Vert d_w)+S(P)-S(\rho).
+\tag{154.3}
+$$
+
+Also $S(P)-S(\rho)=D_{\rm rel}(\rho\Vert P)\ge0$. Indeed $\ker P\subseteq\ker\rho$: a vector in $\ker P$ has both projected components of zero $\rho$ quadratic form, hence both are annihilated by $\rho$. The block diagonal $\log P$ then has the same trace against $P$ and $\rho$ on its support. This proves the identity also at singularity. Subtract (154.3) from the two energy bounds to prove (154.1). $\square$
+
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md lines 4180-4210
+## 163. Newly positive physical interior strips in the residual box
+
+**Theorem 163.1 (uniform and parabolic positive strips).** In the faithful CAR residual root box of [#451, §§136–140](#136-full-rank-physical-exterior-at-the-original-wu-odds), write the ordered roots and actual occupations as
+
+$$
+\begin{gathered}
+(r_1,r_2,r_3,r_4)=(r,1,c,d),\quad T=1+r^3+c^3+d^3,\quad\lambda_i=r_i^3/T,\\
+49/25<r<51/25,\quad7/100<c<1/5,\quad4/25<d/c<41/50,\\
+1/10240<q<2724999/50000000,\quad z=s-L\ge0.
+\end{gathered}\tag{163.1}
+$$
+
+Then the following strict normalized deficit bounds hold for arbitrary physical complex eigenframes:
+
+$$
+\begin{aligned}
+q\ge1/25,\quad z\le1/15000&\quad\Longrightarrow\quad\Delta(\rho)>1/100000,\\
+q\ge1/25,\quad z\le1/25000&\quad\Longrightarrow\quad\Delta(\rho)>1/25000.
+\end{aligned}\tag{163.2}
+$$
+
+Also, throughout (163.1), if $q\ne a$ and
+
+$$
+z\le\frac{(q-a)^2}{100},
+\tag{163.3}
+$$
+
+then $\Delta(\rho)>(q-a)^2/100>0$. In particular these statements include genuinely interior $s>L$ states, and use the physically colder site's named occupation $q$ rather than $s$.
+
+Proof. The inherited actual spectral fractions in (140.2) give $L<3/2000$, $\lambda_1<179/200$ and $d>7/625$. Hence
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md lines 4304-4321
+## 166. Fixed actual cold marginals and the scope of the two extremization problems
+
+This append continues [the Ky Fan positivity-strip delivery #453](https://github.com/the-omega-institute/trureturing-source-theories/pull/453), following [#452](https://github.com/the-omega-institute/trureturing-source-theories/pull/452), and preserves every earlier byte. The precise preceding merge is recorded in the accompanying acceptance manifest. We use the actual cold-marginal decomposition (153.4), the support-aware entropy identity (154.3), and the original normalized thermal deficit (153.1)–(153.2). The entropy formula in §§167–168 concerns the specified two-warm-line faithful box. The trace, exterior-variance and phase-decision results in §§169–172 concern general finite complex warm spaces; they do not assert the same entropy formula in higher dimension.
+
+For these general results let $\rho\ge0$, $\operatorname{Tr}\rho=1$, on $\mathbb C^m\otimes\mathbb C^2$, $m\ge2$. All traces are ordinary, unnormalized matrix traces. Fix the actual marginal $\sigma=\operatorname{Tr}_w\rho$ and a declared orthonormal eigenbasis $f_0,f_1$ with least eigenvalue $s\le1/2$ at $f_0$. At a tie choose either line. Write
+
+$$
+\begin{gathered}
+Q=I_m\otimes|f_0\rangle\langle f_0|,\quad Q^\perp=I-Q,\quad
+P=Q\rho Q+Q^\perp\rho Q^\perp,\quad X=Q\rho Q^\perp,\\
+R=2Q-I,\quad \lambda_1\ge\cdots\ge\lambda_{2m}\ge0,\quad
+L=\sum_{i=m+1}^{2m}\lambda_i,\quad z=s-L,\quad C=1-2L,\\
+b=\|X\|_1=\tfrac12\|\rho-P\|_1,\qquad h(t)=-t\log t,\quad h(0)=0.
+\end{gathered}\tag{166.1}
+$$
+
+The nonzero singular values of $\rho-P=\left(\begin{smallmatrix}0&X\\X^\ast&0\end{smallmatrix}\right)$ are those of $X$ twice, proving the identity for $b$, including kernels. Ky Fan gives $z\ge0$. The pinch has both original physical marginals. As in §154, $\operatorname{supp}\rho\subseteq\operatorname{supp}P$, and $S(P)-S(\rho)=D_{\rm rel}(\rho\Vert P)$ uses logarithms only on that support. The optimization fixes the entire joint spectrum and the full cold marginal matrix; different optimizing states can have different warm marginals. The exterior power below is a mathematical auxiliary space; the input state remains this physical bipartite density.
+
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md lines 4433-4475
+## 170. Sharp minimum from exterior-power Slater variance
+
+**Theorem 170.1 (middle-gap minimum and equality).** Let $g=\lambda_m-\lambda_{m+1}>0$ and $0\le z\le g$, with $s=L+z\le1/2$. At the same prescribed joint spectrum and prescribed actual cold marginal,
+
+$$
+\min\|X\|_1=\min\|X\|_{\rm HS}=\sqrt{z(g-z)}.
+\tag{170.1}
+$$
+
+The same physical state attains both minima. If $g=0$, the asserted interval is only $z=0$ and both minima are zero.
+
+Proof. On the complex Hilbert exterior power $\bigwedge^m\mathcal H$, let $H=d\Gamma(\rho)$ be the additive lift: on a decomposable wedge it replaces each slot in turn by $\rho$ applied to that slot, and sums. This is the additive lift, not the multiplicative operator $\bigwedge^m\rho$. In the orthonormal wedge basis of joint eigenvectors its eigenvalues are the sums over $m$ distinct joint lines. The least sum is $L$. Every other $m$-set exchanges a bottom line for a top line and increases the sum by at least $g$; exchanging the two middle lines realizes $L+g$. The bottom spectral plane is unique when $g>0$, even if there are ties within either group. Functional calculus therefore gives
+
+$$
+(H-LI)^2\ge g(H-LI).
+\tag{170.2}
+$$
+
+Choose an orthonormal basis $q_1,\ldots,q_m$ of $Q\mathcal H$ and its normalized determinant $\psi=q_1\wedge\cdots\wedge q_m$. In the expansion of $H\psi$, all off-diagonal replacements within $Q\mathcal H$ repeat an occupied basis vector and vanish; the diagonal replacements sum to $\operatorname{Tr}(Q\rho)\psi=s\psi$. Put $r_i=Q^\perp\rho q_i$. The remaining replacement wedges are orthogonal for distinct $i$: their sets of occupied $Q$ basis lines differ. Each has squared norm $\|r_i\|^2$, by the Gram determinant. Hence
+
+$$
+\langle\psi,H\psi\rangle=s,\qquad
+\|(H-sI)\psi\|^2=\sum_i\|r_i\|^2=\|X\|_{\rm HS}^2.
+\tag{170.3}
+$$
+
+Taking the expectation of (170.2) gives $\|X\|_{\rm HS}^2+z^2\ge gz$. Also $\|X\|_1\ge\|X\|_{\rm HS}$. Equality in the variance bound holds precisely when $\psi$ has spectral support only at $L$ and $L+g$ for $H$; equality of these two matrix norms holds precisely when $\operatorname{rank}X\le1$. These are necessary and sufficient equality conditions for the trace lower bound.
+
+For physical attainment initially place all bottom joint masses in the low cold block and all top masses in the high block, with the middle top mass $\lambda_m$ at $w_1f_1$ and the middle bottom mass $\lambda_{m+1}$ at $w_2f_0$. Fill the other slots with the remaining joint lines. Rotate just this middle pair by squared sine $z/g$. Its cross warm matrix unit has zero trace. Thus the exact marginal has low mass $L+z$, the spectrum is unchanged, and $X$ has one singular value $g\sqrt{(z/g)(1-z/g)}$. This proves simultaneous attainment, including $z=0$ and $z=g$. At $g=0,z=0$, the bottom-block diagonal placement suffices. $\square$
+
+For a concrete faithful equality point, put $T=36873$. In physical warm-first occupation order, the original Gibbs joint spectrum is $(32768,4096,8,1)/T$. The middle-pair state
+
+$$
+\rho_{\min}=\frac1T\begin{pmatrix}
+1&0&0&0\\0&4095&\sqrt{4087}&0\\
+0&\sqrt{4087}&9&0\\0&0&0&32768
+\end{pmatrix},\qquad
+\operatorname{Tr}_w\rho_{\min}=\frac1T\operatorname{diag}(10,36863)
+\tag{170.4}
+$$
+
+has $L=9/T$, $g=4088/T$, $z=1/T$ and $b=\sqrt{4087}/T$. The middle block has trace $4104/T$ and determinant $32768/T^2$, so its eigenvalues are exactly $4096/T$ and $8/T$. At this same spectrum and actual marginal, the maximum is instead $\sqrt{36854}/T$. Conjugating both attaining states by the same physical cold unitary conjugates their common marginal and declared reflection together, preserving these norm values without equating its occupation with $s$.
+
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md lines 4597-4611
+## 175. The exact thermal use and the remaining sign problem
+
+**Corollary 175.1 (exact-envelope substitution in the inherited Wu bound).** In the faithful cubic $(t_w,t_c)=(2,16)$ residual box, keep the literal jumps, normalization, conditionals $\tau_i$ and deficits of §§153–154. Then
+
+$$
+\Delta(\rho)\ge\delta_c(\sigma)+s\delta_w(\tau_0)+(1-s)\delta_w(\tau_1)
+-\alpha F_\lambda(s).
+\tag{175.1}
+$$
+
+In particular, a nonpositive deficit requires the sum of these three true-marginal/conditional deficits to be at most $\alpha F_\lambda(s)$; a strictly larger sum certifies a positive deficit. The exact trace and phase envelopes refer to these same actual spectral and marginal constraints, but optimizing them does not optimize the signed thermal deficit.
+
+Proof. Substitute the exact entropy upper bound (168.3) into the already proved comparison (154.1), with $\alpha>0$. The entropy identity (154.3) and its support justification apply to this same $P$; the warm conditionals have not been replaced by joint eigenvalue surrogates. If a certified optimal-success upper bound gives $z\le\bar z$ by Corollary 172.1 and $L+\bar z\le9/1000$, monotonicity in Theorem 168.1 also permits the safe upper replacement $F_\lambda(s)\le F_\lambda(L+\bar z)$. This is a sufficient test using the retained actual conditional deficits. The opposite inverse from one observed suboptimal success gives a lower displacement bound and cannot justify that upper replacement. $\square$
+
+The scalar entropy cost has now been optimized throughout this box; no proof that the right side of (175.1) is nonnegative throughout the box is supplied. Its three positive terms and its entropy cost remain coupled through the physical state. The full faithful-box sign, Wu's general (3.54), and Conjecture 3.14 remain open. No change of physical cold site, CAR convention, or actual marginal is implicit in the operational tests.
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md lines 4755-4780
+
+The mask is a convex combination of row masks or column masks, with quadratic form at $u$ at most $\|T\|_{\mathrm{op}}^2$. The absolute interval matrix margin is $1/64$ at mass $4097$. On the two closed occupation tails §37 gives $F_{2,16}>9/16000$ for $w\le1/32$ and $F_{2,16}>11/11200$ for $w\ge3/7$, including singular states.
+
+For general $r<R$ and block-diagonal $P$, the warm mixed traces in (38.5) are $\operatorname{Tr}(A^pB^{1-p})$ for $p=1/3,2/3$. For $0<w<1$, apply scalar weighted Young to the eigenvalues of $A/w$ and $B/(1-w)$, weighted by squared eigenvector overlaps. The traces are at most $w^p(1-w)^{1-p}$, so $E_r(P)$ is at least the binary diagonal qubit energy. The endpoints follow by continuity. Wu's Theorem 3.1 gives
+
+$$
+W_{r,R}(P):=E_r(P)-\alpha(R)k_r(w)\ge(\alpha(r)-\alpha(R))k_r(w)\ge0. \tag{38.7}
+$$
+
+Indeed $1/\alpha(t)=(2\beta/9)[\coth(\beta/6)+\coth(\beta/3)]$ at $\beta=3\log t$, strictly increasing by the monotonicity of $x\coth x$ on $x>0$.
+
+For benchmark middle occupations put $V=A/w-B/(1-w)$. If $x,y$ are normalized block eigenvalues and $a=x^{1/3}$, $b=y^{1/3}$, the $p=2/3$ Young gap is
+
+$$
+2x/3+y/3-x^{2/3}y^{1/3}=(a-b)^2(2a+b)/3\ge (x-y)^2/27.
+$$
+
+For a nonzero pair use $2a+b\ge\max(a,b)$ and $a^2+ab+b^2\le3\max(a,b)^2$ with $\max(a,b)\le1$. At zero the gap vanishes. Summing the squared differences with the overlaps gives $\|V\|_F^2$. Its gap coefficient before division by $27$ is $\gamma_2\,2^2 w^{2/3}(1-w)^{1/3}\ge1/32$. Also $\alpha(2)-\alpha(16)=213/(1456\log 2)>1/8$ and $k_2(w)\ge2(w-1/9)^2$ by the binary entropy curvature. Thus
+
+$$
+W\ge \|V\|_F^2/864+(w-1/9)^2/4\ge \|P-D_0\|_F^2/3456. \tag{38.8}
+$$
+
+Use $A-w\tau_0=w(1-w)V$, $B=\tau_0-A$ and $\|\tau_0\|_F\le1$ for the last inequality. The pure terms of $E_2(P)$ are bounded by $9/4$ and its mixed terms subtract nonnegative traces, so $W\le3$.
+
+With $b=\|T\|_{\mathrm{op}}^2$, (38.6) gives $F_{2,16}\ge(1-b)W+m\|T\|_F^2$. Since $\|T\|_F^2\ge b$, this is at least $\min(W,m)\ge mW/3$. Independently it is at least $m\|T\|_F^2\ge4m\|C\|_F^2$, using $\|A\|_{\mathrm{op}}\|B\|_{\mathrm{op}}\le w(1-w)\le1/4$. Average the two bounds. Since $m>2^{-19}$, $6\cdot3456<2^{15}$ and $\|\rho-D_0\|_F^2=\|P-D_0\|_F^2+2\|C\|_F^2$, we obtain
+
+THEORY e8b6a13f30565ab3808f57664a5ca8c1f51775ab:docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md lines 4860-4882
+$$
+F_{r,R}(\rho)\ge 2^{-35}\|\sigma-D_0\|_F^2\ge2^{-37}\|\rho-\rho_\ast\|_F^2. \tag{38.16}
+$$
+
+Equations (38.12) and (38.16) cover every distance and prove (38.4). The warm energy, coherence entropy and $k_r$ vanish at $\rho_\ast$, giving its exact zero family. For the version centered at the actual marginal use $\|d_R-d_{16}\|_{\mathrm{op}}\le3|R-16|$.
+
+The same argument also applies with $\delta\le1/8$, $s\le1$ outside the uniform box. By $\|\sigma-D_0\|_F\ge\max(d-2s,0)$, a sufficient condition for strict positivity is
+
+$$
+2^9 s^{1/3}+2^{16}\delta<2^{-34}\max(d-2s,0)^2. \tag{38.17}
+$$
+
+### 38.5. Gibbs equality and the exact kernel
+
+For every rank, $2P\ge\rho$ gives the support inclusion needed for $D_{\mathrm{rel}}(\rho\Vert P)=\phi(\rho)-\phi(P)$. Put $(A_0,A_1)=(A,B)$ and $w_i=\operatorname{Tr}A_i$. Expanding the Gibbs product field and tracing $\log P$ against the diagonal blocks yields
+
+$$
+\Delta_{r,R}(\rho)=F_{r,R}(\rho)+\sum_{i:w_i>0}w_i\big[E_R(A_i/w_i;e)-\alpha(R)D_{\mathrm{rel}}(A_i/w_i\Vert d_R)\big]. \tag{38.18}
+$$
+
+The cold jump is $e$ in one warm block and $-e$ in the other, with the sign cancelling in each block energy. Wu v1 Theorem 3.1 makes every conditional bracket nonnegative, including singular qubits by continuity. Strict cubic equality is supplied by Theory Lemma 35.3, equations (35.7)–(35.9), via the completed square and the strictly increasing scalar secant slope. Its equality condition is that the conditional density is $d_R$. When (38.4) vanishes both conditional states equal $\tau$ and both weights are positive. Hence $\Delta$ vanishes exactly at $D$. The inverse sandwich yields the claimed scalar ray. $\square$
+
+**Proposition 38.2 (Exact Hessian kernel).** For every odds pair of (38.3), the Hessian of $\Delta_{r,R}$ at $D$ on the trace-one Hermitian tangent space is positive semidefinite, with real two-dimensional kernel
+
+WU arXiv:2610.33686v1 S2.E1
+(2.1) Ent p , φ ⁡ ( X ) = Tr ⁡ ( 𝐣 φ 1 / p ​ ( X ) p ​ ( log ⁡ 𝐣 φ 1 / p ​ ( X ) p − log ⁡ D φ ) ) − ‖ 𝐣 φ 1 / p ​ ( X ) ‖ p p ​ log ​ ‖ 𝐣 φ 1 / p ​ ( X ) ‖ p p . \displaystyle\Ent_{p,\varphi}(X)=\Tr\!\left(\mathbf{j}_{\varphi}^{1/p}(X)^{p}(\log\mathbf{j}_{\varphi}^{1/p}(X)^{p}-\log D_{\varphi})\right)-\left\|\mathbf{j}_{\varphi}^{1/p}(X)\right\|_{p}^{p}\log\left\|\mathbf{j}_{\varphi}^{1/p}(X)\right\|_{p}^{p}.
+
+WU arXiv:2610.33686v1 S2.E4
+(2.4) ℰ p , φ ​ ( X ) \displaystyle\mathcal{E}_{p,\varphi}(X) = p ​ p ′ 4 ​ Tr ⁡ ( ( 𝐣 φ 1 / p ​ ( X ) ) p − 1 ​ 𝐣 φ 1 / p ​ ( ℒ ⁡ ( X ) ) ) . \displaystyle=\frac{pp^{\prime}}{4}\Tr\!\left((\mathbf{j}_{\varphi}^{1/p}(X))^{p-1}\mathbf{j}_{\varphi}^{1/p}(\mathcal{L}(X))\right).
+
+WU arXiv:2610.33686v1 S3.Thmtheorem1
+Theorem 3.1 (Sharp p p -LSI on Qubits) . For every 1 < p < ∞ 1<p<\infty , we have that (3.4) α p ​ ( ℒ h ( 2 ) ) = p ​ p ′ ​ sinh ⁡ ( h / p ) ​ sinh ⁡ ( h / p ′ ) 2 ​ h ​ sinh ⁡ h . \alpha_{p}(\mathcal{L}_{h}^{(2)})=\frac{pp^{\prime}\,\sinh(h/p)\sinh(h/p^{\prime})}{2h\sinh h}. In particular, α 2 ​ ( ℒ h ( 2 ) ) = tanh ⁡ ( h / 2 ) h \displaystyle\alpha_{2}(\mathcal{L}_{h}^{(2)})=\frac{\tanh(h/2)}{h} and α 2 ​ ( ℒ 0 ( 2 ) ) = 1 2 \displaystyle\alpha_{2}(\mathcal{L}_{0}^{(2)})=\frac{1}{2} .
+
+WU arXiv:2610.33686v1 S3.E22
+(3.22) u n = ∏ i < n ε i ​ n = − 1 ( 1 − 2 ​ ( μ i 2 + μ i − 2 ) − 1 ​ γ i ∗ ​ γ i ) ∈ Γ ⟨ 1 , … , n − 1 ⟩ u_{n}=\prod_{\begin{subarray}{c}i<n\\
+\varepsilon_{in}=-1\end{subarray}}\left(1-2(\mu_{i}^{2}+\mu_{i}^{-2})^{-1}\gamma_{i}^{*}\gamma_{i}\right)\in\Gamma_{\langle 1,\ldots,n-1\rangle}
+
+WU arXiv:2610.33686v1 S3.E23
+(3.23) Φ t ( n − 1 ) ​ ( u n ​ x ​ u n ) = u n ​ Φ t ( n − 1 ) ​ ( x ) ​ u n . \Phi_{t}^{(n-1)}(u_{n}xu_{n})=u_{n}\Phi_{t}^{(n-1)}(x)u_{n}.
+
+WU arXiv:2610.33686v1 S3.E24
+(3.24) S t = Ad W ∘ ( I ​ d M 2 ​ ( ℂ ) ⊗ Φ t ( n − 1 ) ) ∘ Ad W . S_{t}=\operatorname{Ad}_{W}\circ(\mathrm{I}d_{M_{2}(\mathbb{C})}\otimes\Phi_{t}^{(n-1)})\circ\operatorname{Ad}_{W}.
+
+WU arXiv:2610.33686v1 S3.E25
+(3.25) S t ​ ( X ) = ( Φ t ( n − 1 ) ​ ( X 0 ) Φ t ( n − 1 ) ​ ( B ​ u n ) ​ u n u n ​ Φ t ( n − 1 ) ​ ( u n ​ C ) Φ t ( n − 1 ) ​ ( D ) ) . S_{t}(X)=\begin{pmatrix}\Phi_{t}^{(n-1)}(X_{0})&\Phi_{t}^{(n-1)}(Bu_{n})u_{n}\\
+u_{n}\Phi_{t}^{(n-1)}(u_{n}C)&\Phi_{t}^{(n-1)}(D)\end{pmatrix}.
+
+WU arXiv:2610.33686v1 S3.E26
+(3.26) = \displaystyle= ( ( a n + e − 2 ​ t ​ b n ) ​ x 11 + b n ​ ( 1 − e − 2 ​ t ) ​ x 22 e − t ​ x 12 e − t ​ x 21 a n ​ ( 1 − e − 2 ​ t ) ​ x 11 + ( b n + e − 2 ​ t ​ a n ) ​ x 22 ) . \displaystyle\begin{pmatrix}(a_{n}+e^{-2t}b_{n})x_{11}+b_{n}(1-e^{-2t})x_{22}&e^{-t}x_{12}\\
+e^{-t}x_{21}&a_{n}(1-e^{-2t})x_{11}+(b_{n}+e^{-2t}a_{n})x_{22}\end{pmatrix}.
+
+WU arXiv:2610.33686v1 S3.E27
+(3.27) Φ t ( n ) = S t ​ T t . \Phi_{t}^{(n)}=S_{t}T_{t}.
+
+WU arXiv:2610.33686v1 S3.E54
+(3.54) ℰ s , τ n ε ​ ( x ) ≥ α s ∗ ​ ( β ) ​ Ent s , τ n ε ⁡ ( x ) , \mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x),
+
+WU arXiv:2610.33686v1 S3.E55
+(3.55) α s ∗ ​ ( β ) = s ​ s ′ ​ sinh ⁡ ( β / ( 2 ​ s ) ) ​ sinh ⁡ ( β / ( 2 ​ s ′ ) ) β ​ sinh ⁡ ( β / 2 ) , α s ∗ ​ ( 0 ) = 1 2 . \alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}.
+
+KOASHI-WINTER quant-ph/0310037v1 Theorem 1 and single-copy proof
+Theorem 1 When ρAB′ is B-complement to ρAB,
+Ef (ρAB) +I←(ρAB′) = S(ρA) (2)
+and
+EC (ρAB) +C←
+D (ρAB′) = S(ρA), (3)
+whereρA ≡ TrB(ρAB) = TrB′ (ρAB′ ).
+Proof . Let ρABB ′ be the pure state satisfying
+TrB(ρABB ′ ) = ρAB′ and TrB′(ρABB ′ ) = ρAB. Take
+an ensemble {pi, |ψi⟩} achieving the minimum in eq. (1).
+Since ∑
+ipi|ψi⟩⟨ψi| = ρAB, there exists a measurement
+{ ˜Mi} on system B′ such that, if applied on state ρABB ′,
+the outcomei occurs with probabilitypi, leaving the state
+of A and B in |ψi⟩. If we neglect system B, this im-
+plies that if we apply { ˜Mi} on state ρAB′ , the outcome
+i occurs with probability pi, leaving the state of A in
+TrA[|ψi⟩⟨ψi|]. From the deﬁnition of I←, we have
+I←(ρAB′ ) ≥ S(ρA) −
+∑
+i
+piS(TrA[|ψi⟩⟨ψi|])
+= S(ρA) −Ef (ρAB). (4)
+Conversely, take a measurement {Mi} on system B′
+achieving the maximum in the deﬁnition of I←, namely,
+I←(ρAB′ ) = S(ρA) − ∑
+ipiS(ρi). The rank of the op-
+erator Mi may be larger than one in general, so take
+a decomposition Mi = ∑
+jMij into rank-1 nonnega-
+tive operators Mij. This gives a new measurement
+{Mij} on system B′. Let pij ≡ Tr[(11A ⊗Mij)ρAB] and
+ρij ≡ TrB[(11A ⊗ Mij)ρAB]/pij. These are related to
+pi and ρi as pi = ∑
+jpij and piρi = ∑
+jpijρij. From
+the concavity of the von Neumann entropy, we have
+S(ρA)−∑
+ijpijS(ρij) ≥S(ρA)−∑
+ipiS(ρi) = I←(ρAB′ ).
+The deﬁnition of I← leads to the opposite inequality,
+and we thus have S(ρA) − ∑
+ijpijS(ρij) = I←(ρAB′ ).
+Suppose that the measurement {Mij} is applied to the
+pure state ρABB ′ . The probability of the outcome ij is
+given by pij deﬁned above. When the outcome is ij,
+the state of AB becomes a pure state |φij⟩, since Mij is
+rank-1. We thus obtain an ensemble {pij, |φij⟩} satisfy-
+ing ∑
+ijpij|φij⟩⟨φij | =ρAB. If we neglect system B, the
+situation is identical to the case where {Mij} is applied to
+ρAB′. This implies that Tr B[|φij⟩⟨φij|] = ρij. Therefore,
+Ef (ρAB) ≤
+∑
+ij
+pijS(TrB[|φij⟩⟨φij|])
+=
+∑
+ij
+pijS(ρij) = S(ρA) −I←(ρAB′). (5)
+Eq. (2) is proved by combining Eqs. (4) and (5). 

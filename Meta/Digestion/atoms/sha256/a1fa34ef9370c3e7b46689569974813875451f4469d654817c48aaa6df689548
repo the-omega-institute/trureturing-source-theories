@@ -1,0 +1,23 @@
+**Theorem 182.1 (stronger optimized cut).** On the closed ball $|n|\le1$ use the same $B,q$ and put
+
+$$
+g(n)=q(n)\left[E_w^{(1)}(B(n)/q(n))/A_w+S(B(n)/q(n))\right],
+\quad g(n)=0\text{ if }q(n)=0.
+$$
+
+The exact supremum of the right side of the lower inequality in (180.1), over all finite POVMs, is
+
+$$
+\begin{aligned}
+\mathcal B_{\rm full}
+ &=\delta_c+E_w+\alpha[S(\rho)-S(\sigma)]
+ -\alpha\operatorname{conv}_{\overline B^3}g(0),\\
+\operatorname{conv}_{\overline B^3}g(0)
+ &=\max_{b\in\mathbb R^3}\min_{|n|\le1}[g(n)-b\cdot n]. \tag{182.1}
+\end{aligned}
+$$
+
+Both extrema are attained, and at most four general qubit effects suffice. One has $\Delta\ge\mathcal B_{\rm full}\ge\delta_c+\vartheta E_w-\alpha L_*$.
+
+Proof. Every nonzero positive qubit effect is uniquely $w(I+n\cdot\boldsymbol\sigma)$ with $w>0$, $|n|\le1$; completeness gives the same two moment constraints. Substituting $L_M$ and $E_w^M$ in (180.1) makes its right side $\delta_c+E_w+\alpha[S(\rho)-S(\sigma)]-\alpha\sum_iw_ig(n_i)$. The one-qubit energy and entropy are bounded and continuous on the compact state space, so $g$ is continuous, including $q=0$. The compact-graph supporting-plane argument of Theorem 181.1 applies verbatim to this ball domain and proves the four-point reduction and attained dual. Apply (180.1) at the entropy optimizer to obtain the last comparison. Rank-one refinement controls entropy, but has no asserted energy invariance; the ball domain here is essential to this proof. $\square$
+
