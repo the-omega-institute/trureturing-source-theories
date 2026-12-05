@@ -1,0 +1,12 @@
+## 89. Sharp score resolution over every fixed real number field
+
+This append starts at `b51fe1cb45456a7ca9f3fadd9bc908df7627a990`, after §88. For §89 take the separate sharp-width witness of §79 with Bob complete on vertices $0,1$, including loops. Fix a number field $K$ of degree $d\ge2$ with a specified real embedding and rational basis $1,\theta_2,\ldots,\theta_d$, where $0<\theta_j<1$ in that embedding; total reality is not assumed. Write $\theta=(\theta_2,\ldots,\theta_d)$ and $\ell=(1,\theta)$. Alice has one vertex and the $2d+1$ distinct loops consisting of idle, both shifts for every $j\ge2$, and probes $p_0,p_1$. Explicitly, with $C_{ii}=0,C_{ik}=10$ for $i\ne k$, idle is $C$ and the two moves for $j$ are
+
+$$
+M_j^+(i,k)=C_{ik}+\theta_j\mathbf1_{k=1},\qquad
+M_j^-(i,k)=C_{ik}+(\theta_j-1)\mathbf1_{k=1}.
+\tag{89.1}
+$$
+
+Probe $p_i$ has its designated row $i$ constantly $-32$ and its other row constantly $1$. Both graphs are primitive. The physical recurrence starts at $A(\varepsilon)=(0,0)$ and is $A(we)_k=\min_i(A(w)_i+M_e(i,k))$; the actual offline score is $W(w)=\min_k A(w)_k$, with both Bob endpoints literally free. Its unique field coefficient vector is $X(w)\in\mathbb Z^d$, with $W(w)=\ell\cdot X(w)$. Every original Alice word is counted once. For a vector parameter $\mathbf b$, set $Z_n(\mathbf b)=\sum_{|w|=n}e^{\mathbf b\cdot X(w)}$: the physical minimum is taken before introducing this parameter. At $\mathbf b=\beta\ell$ this is exactly the scalar Gibbs partition $Z_n(\beta)$, and $\pi_{n,\beta}(w)=e^{\beta W(w)}/Z_n(\beta)$.
+

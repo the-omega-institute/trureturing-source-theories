@@ -1,0 +1,41 @@
+**引理 89.2 (Mahler compactness, the dual obstruction and uniform horizontal averaging).** For real $N\ge1$, the covolume-one lattices
+
+$$
+\mathcal L_N=\{(N^{d-1}(k_1+\theta\cdot k_\perp),\ k_\perp/N):k\in\mathbb Z^d\}
+\tag{89.8}
+$$
+
+are precompact. Their limit set $\mathcal O$ as $N\to\infty$ is invariant under $A_t=\operatorname{diag}(e^{(d-1)t},e^{-t}I_{d-1})$. Every lattice in $\mathcal O$ and its dual has no nonzero pure horizontal or pure vertical vector; its first projection is injective and dense. For every $f\in C_c^\infty(\mathbb R^{d-1})$,
+
+$$
+\sup_{a\in\mathbb R,\ v\in\mathbb R^d}
+\left|\frac1T\sum_{\substack{(s,y)\in\mathcal L_N+v\\a\le s<a+T}}f(y)
+-\int_{\mathbb R^{d-1}}f(y)\,dy\right|\longrightarrow0
+\quad(N,T\to\infty).
+\tag{89.9}
+$$
+
+There is no relative rate restriction on $N,T$. This convergence is also uniform for compact families of smooth functions supported in a fixed bounded vertical region, in particular the cutoff Gaussian weights with bounded score center used below.
+
+*Proof.* Clear the fixed basis denominators to make its elements algebraic integers. The norm of a nonzero scaled field element is a nonzero integer. Every other conjugate is bounded by $C\max(1,|k|)$; conjugate pairs cause no change to this product estimate. Thus, including fields with complex embeddings,
+
+$$
+|k_1+\theta\cdot k_\perp|\ge c\max(1,|k|)^{-(d-1)}\quad(0\ne k\in\mathbb Z^d).
+\tag{89.10}
+$$
+
+If a nonzero vector of $\mathcal L_N$ has norm at most $\delta<1$, then $|k_\perp|\le\delta N$ and $|k_1|\le C\delta N$. When $\delta N<1$, the perpendicular integer coordinates vanish, and the first coordinate has magnitude at least $N^{d-1}\ge1$, a contradiction. Otherwise $\max(1,|k|)\le C'\delta N$, and (89.10) makes the first scaled coordinate at least $c'\delta^{-(d-1)}$, again contradicting its bound by $\delta$ for a sufficiently small fixed $\delta$. The determinant in (89.8) is one. Mahler's criterion gives precompactness, a common positive primal systole, and, by continuity of duality on the compact closure, a common positive dual systole.
+
+Since $A_t\mathcal L_N=\mathcal L_{e^tN}$, the compact limit set $\mathcal O$ is invariant for every real $t$. A nonzero horizontal vector in a limiting lattice would shrink to zero as $t\to-\infty$; a vertical one would shrink as $t\to+\infty$. Both contradict the common systole. On dual lattices the action is $A_t^{-\mathsf T}$, so the same argument applies with the signs reversed. Absence of vertical primal vectors proves injectivity of the first projection. A nondense additive subgroup of $\mathbb R$ is discrete; a discrete first projection would have a nonzero annihilator, giving a pure horizontal dual vector. Thus the projection is dense as well.
+
+To prove (89.9), convolve the horizontal indicator $\mathbf1_{[a,a+T)}$ with a fixed smooth compactly supported kernel $\phi$ of integral one. The sharp and smoothed weighted sums differ by $O(1)$, uniformly in $a,v,N$, because their difference is confined to two bounded horizontal boundary boxes with bounded vertical support; the common systole gives a uniform packing bound. Poisson summation for the smoothed product gives $T\int f$ at the zero dual frequency. Using the convention $\widehat f(\xi)=\int e^{-2\pi i\xi\cdot y}f(y)\,dy$, the absolute value of a normalized nonzero Fourier term is at most
+
+$$
+\min\{1,(\pi T|\xi_1|)^{-1}\}\,
+|\widehat\phi(\xi_1)\widehat f(\xi_\perp)|,
+\qquad \xi\in\mathcal L_N^*\setminus\{0\},
+\tag{89.11}
+$$
+
+where the minimum is interpreted as $1$ at $\xi_1=0$. On every fixed bounded frequency region, $|\xi_1|$ is bounded away from zero for all sufficiently large $N$: a contrary sequence, by precompactness and the dual systole, would give a nonzero pure vertical dual vector in a member of $\mathcal O$. These finitely many terms therefore vanish as $T\to\infty$, uniformly in all translates and horizontal shifts, which contribute only unit phases. The product $\widehat\phi\widehat f$ decreases rapidly in all frequency directions; dual packing bounds its tail uniformly by an arbitrarily small quantity outside a sufficiently large ball. This proves the unrestricted joint limit. For a compact family, use either uniform smooth bounds for this argument or a finite uniform approximation on the common support: packing bounds the normalized error by a constant times the sup norm. $\square$
+

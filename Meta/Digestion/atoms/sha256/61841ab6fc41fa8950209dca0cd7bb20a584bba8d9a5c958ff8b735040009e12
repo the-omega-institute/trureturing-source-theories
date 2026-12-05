@@ -1,0 +1,50 @@
+**定理 89.3 (The sharp number-field observation scale and every critical-width obstruction).** In the physical ensemble of Theorem 89.1 let $h_n=n^{-(d-1)/2}$ and $g_J(z)=(2\pi J)^{-1/2}e^{-z^2/(2J)}$. If $0<w_n\le1$ and $n^{(d-1)/2}w_n\to\infty$, then for each fixed $M>0$,
+
+$$
+\sup_{|x-n\ell\cdot m|\le M\sqrt n}
+\left|\frac{\sqrt n}{w_n}\Pr\{W\in[x,x+w_n)\}
+-g_J\left(\frac{x-n\ell\cdot m}{\sqrt n}\right)\right|\longrightarrow0.
+\tag{89.12}
+$$
+
+This uniform law fails for every $w_n=ch_n$, $c>0$, and for every positive subcritical sequence with $w_n/h_n\to0$. More precisely, let $N=\sqrt n$, $k_n^0$ be nearest to $nm$, and $x_n=\ell\cdot k_n^0$. Along any subsequence with $\mathcal L_N\to\mathcal L\in\mathcal O$, for fixed $a<b$ outside the first projection of $\mathcal L$, and also for moving $a_n\to a,b_n\to b$,
+
+$$
+n^{d/2}\Pr\{W\in[x_n+a_nh_n,x_n+b_nh_n)\}
+\longrightarrow
+\sum_{\substack{(s,y)\in\mathcal L\\a\le s<b}}g_H(-\theta\cdot y,y).
+\tag{89.13}
+$$
+
+The sum converges absolutely. At every $c>0$ these limiting width-$c$ sums depend on the shift, preventing the constant Gaussian prediction.
+
+*Proof.* For a window starting at $x$, use the affine coordinates
+
+$$
+s=N^{d-1}(\ell\cdot k-x),\qquad
+y=(k_\perp-nm_\perp)/N,\qquad
+T=N^{d-1}w_n,\quad z=(x-n\ell\cdot m)/N.
+\tag{89.14}
+$$
+
+Their set is a translate of $\mathcal L_N$, and in the window $0\le s<T$,
+$(k-nm)/N=(z-\theta\cdot y+s/N^d,y)$. The residual $s/N^d$ is at most $w_n/N\to0$. Multiplying probabilities by $N/w_n=N^d/T$, (89.3) on a fixed vertical cutoff gives the normalized weighted sum $T^{-1}\sum g_H(z-\theta\cdot y,y)$ with error $o(1)$ uniformly for $|z|\le M$: packing bounds the number of points in the cutoff by $O(T+1)$, and $T\to\infty$. Lemma 89.2 applies uniformly to these cutoff weights.
+
+The same packing bound in each vertical unit cube, together with the second line of (89.3), bounds the normalized contribution from $|y|>D$, when $T\ge1$, by a constant times the tail of a summable $(d-1)$-dimensional Gaussian series. This tends to zero uniformly in $x,n$ as $D\to\infty$. Finally
+$\int g_H(z-\theta\cdot y,y)\,dy=g_J(z)$, because the linear change from the coefficient vector to its scalar score and perpendicular coordinates has determinant one and first marginal variance $J$. This proves (89.12).
+
+For (89.13), write $k=k_n^0+u$ and $(s_n,y_n)=(N^{d-1}\ell\cdot u,u_\perp/N)\in\mathcal L_N$. Convergence in lattice space allows convergent bases. In a bounded rectangle only a fixed finite set of integer labels occurs. For each label,
+$(k-nm)/N=(k_n^0-nm)/N+(s_n/N^d-\theta\cdot y_n,y_n)\to(-\theta\cdot y,y)$.
+The local limit (89.3) gives its stated Gaussian weight; endpoint avoidance makes membership stable, including moving endpoints. Choose a vertical cutoff whose boundary contains no limiting point. Finite summation proves convergence there. Outside it, the common systole bounds points per vertical unit cube in a bounded horizontal strip, and (89.3) bounds their $n^{d/2}$-scaled masses by a summable Gaussian tail. This removes the cutoff and also proves absolute convergence of the limiting sum.
+
+For width $c>0$ write $F_c(a)=\sum_{a\le s<a+c}g_H(-\theta\cdot y,y)$ on generic shifts. Its one-sided limits at zero exist: first truncate vertically, where only finitely many labels contribute, then remove the cutoff using the uniform Gaussian tail. Injectivity of the first projection shows the only point leaving between $a=0-$ and $a=0+$ is the origin, and at most one point $(c,y_c)$ enters. There is no nonzero pure horizontal vector, so $y_c\ne0$ if that point exists. Therefore
+
+$$
+F_c(0-)-F_c(0+)=g_H(0)-
+\begin{cases}g_H(-\theta\cdot y_c,y_c),&(c,y_c)\in\mathcal L,\\0,&\text{otherwise},\end{cases}
+\quad>0.
+\tag{89.15}
+$$
+
+Thus $F_c$ cannot equal $c\,g_J(0)$ for all generic shifts. Along the corresponding physical subsequence the Gaussian center tends to zero, and (89.13) contradicts any uniform prediction at width $ch_n$. Finally, the interval starting at $x_n$ always contains the central atom of asymptotic mass $N^{-d}g_H(0)$. If $N^{d-1}w_n\to0$, its normalized mass $N\Pr\{X=k_n^0\}/w_n\sim g_H(0)/(N^{d-1}w_n)$ diverges. This proves the subcritical failure, in the same central region. $\square$
+

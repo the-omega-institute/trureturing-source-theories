@@ -1,0 +1,22 @@
+## 90. Quadratic binning loss for fixed priors and arbitrary threshold phases
+
+For this section return to the fixed eight-letter physical game of Definition 66.1, with its three-state complete Bob graph, $\theta=\sqrt2-1$, and both Bob endpoints free. All laws are still on the original finite Alice words, using the actual offline minimum. Use the scalar pressure and partition functions of §§71–88. Fix $\beta_0<\beta_1$, let $b_*$ be their Chernoff tilt, and put
+
+$$
+\Delta=\beta_1-\beta_0,\quad u=b_*-\beta_0,\quad v=\beta_1-b_*,\quad
+\rho=u/\Delta,\quad a_*=P'(b_*),\quad
+C=(1-\rho)P(\beta_0)+\rho P(\beta_1)-P(b_*)>0.
+\tag{90.1}
+$$
+
+Let $m,H$ be the bivariate mean and positive Hessian of Theorem 86.1 at temperature $b_*$; thus $(1,\theta)\cdot m=a_*$. Write $N=\sqrt n$. For any interior prior $p_n$ on $\beta_0$, its exact likelihood threshold and equal tilted normalization are
+
+$$
+\begin{aligned}
+T_n&=\frac{\log Z_n(\beta_1)-\log Z_n(\beta_0)+\log(p_n/(1-p_n))}{\Delta},\\
+K_n&=p_n\frac{Z_n(b_*)}{Z_n(\beta_0)}e^{-uT_n}
+=(1-p_n)\frac{Z_n(b_*)}{Z_n(\beta_1)}e^{vT_n}.
+\end{aligned}
+\tag{90.2}
+$$
+

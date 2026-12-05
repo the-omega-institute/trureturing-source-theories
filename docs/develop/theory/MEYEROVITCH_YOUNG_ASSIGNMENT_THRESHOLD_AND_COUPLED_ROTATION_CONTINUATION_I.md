@@ -2572,3 +2572,284 @@ The proof inputs supplied for this append are `rare-score-renewal-conditioning.t
 The present append used the local Theory writing and intake skills, without additional agents, oracle calls or Lean. Its new formalizable claims remain outstanding in the intake ledger. Earlier manuscript and atom bytes, source authorship and licenses, and all earlier context versions are retained. Further corrections, checks, acceptance and publication belong to the owning session. The append makes no universal Q6.1 claim, no universal quadratic-field membership claim, and no Q6.2 claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 89. Sharp score resolution over every fixed real number field
+
+This append starts at `b51fe1cb45456a7ca9f3fadd9bc908df7627a990`, after §88. For §89 take the separate sharp-width witness of §79 with Bob complete on vertices $0,1$, including loops. Fix a number field $K$ of degree $d\ge2$ with a specified real embedding and rational basis $1,\theta_2,\ldots,\theta_d$, where $0<\theta_j<1$ in that embedding; total reality is not assumed. Write $\theta=(\theta_2,\ldots,\theta_d)$ and $\ell=(1,\theta)$. Alice has one vertex and the $2d+1$ distinct loops consisting of idle, both shifts for every $j\ge2$, and probes $p_0,p_1$. Explicitly, with $C_{ii}=0,C_{ik}=10$ for $i\ne k$, idle is $C$ and the two moves for $j$ are
+
+$$
+M_j^+(i,k)=C_{ik}+\theta_j\mathbf1_{k=1},\qquad
+M_j^-(i,k)=C_{ik}+(\theta_j-1)\mathbf1_{k=1}.
+\tag{89.1}
+$$
+
+Probe $p_i$ has its designated row $i$ constantly $-32$ and its other row constantly $1$. Both graphs are primitive. The physical recurrence starts at $A(\varepsilon)=(0,0)$ and is $A(we)_k=\min_i(A(w)_i+M_e(i,k))$; the actual offline score is $W(w)=\min_k A(w)_k$, with both Bob endpoints literally free. Its unique field coefficient vector is $X(w)\in\mathbb Z^d$, with $W(w)=\ell\cdot X(w)$. Every original Alice word is counted once. For a vector parameter $\mathbf b$, set $Z_n(\mathbf b)=\sum_{|w|=n}e^{\mathbf b\cdot X(w)}$: the physical minimum is taken before introducing this parameter. At $\mathbf b=\beta\ell$ this is exactly the scalar Gibbs partition $Z_n(\beta)$, and $\pi_{n,\beta}(w)=e^{\beta W(w)}/Z_n(\beta)$.
+
+**定理 89.1 (Physical renewal, uniform vector Fourier estimates and point masses).** For every fixed finite real $\beta$, put $\mathbf b=\beta\ell$. There are analytic vector pressure $\mathcal P$ and residue $c$ near $\mathbf b$, with $P(\beta)=\mathcal P(\beta\ell)$, and $s>r(\mathbf b)=e^{-\mathcal P(\mathbf b)}$, such that uniformly on a complex neighborhood of $\mathbf b$,
+
+$$
+Z_n(\mathbf b')=c(\mathbf b')e^{n\mathcal P(\mathbf b')}+O(s^{-n}).
+\tag{89.2}
+$$
+
+The relative error is exponentially small; $r,c$ are positive on a smaller real ball. Let $m=\nabla\mathcal P(\mathbf b)$, $H=\nabla^2\mathcal P(\mathbf b)$, and $J=\ell H\ell^{\mathsf T}=P''(\beta)$. Then $H$ is positive definite, and, writing $g_H(z)=(2\pi)^{-d/2}(\det H)^{-1/2}e^{-z^{\mathsf T}H^{-1}z/2}$,
+
+$$
+\begin{aligned}
+&\sup_{k\in\mathbb Z^d}\left|n^{d/2}\pi_{n,\beta}\{X=k\}-g_H\left(\frac{k-nm}{\sqrt n}\right)\right|\longrightarrow0,\\
+&n^{d/2}\pi_{n,\beta}\{X=k\}\le C\exp\left(-c_0\frac{|k-nm|^2}{n}\right).
+\end{aligned}
+\tag{89.3}
+$$
+
+On a small closed real ball about $\mathbf b$, the point bound $\sup_k\Pr_{\mathbf b'}\{X=k\}\le Cn^{-d/2}$ and the partition-ratio bounds from (89.2) are uniform. The centered characteristic functions on the coefficient torus have uniform bounds $Ce^{-cn|t|^2}+C\rho^n$ near zero and $C\rho^n$ outside any fixed neighborhood of zero, with $\rho<1$ (depending on the neighborhood). For $k_n^0$ nearest to $nm$, $\Pr\{X=k_n^0\}\sim n^{-d/2}g_H(0)$.
+
+*Proof.* For any real input row $x$, choose an origin $i$ minimizing output coordinate $j$ under a move. Using the same origin for coordinate $k$ gives $F_M(x)_k-F_M(x)_j\le M_{ik}-M_{ij}\le11$. Interchange $j,k$ to bound the spread by $11$, without assuming a unique minimizer. Probe columns are identical, so their output spread is zero. Every reachable row consequently has spread at most $11$. At a probe, the undesignated candidate exceeds the designated one by at least $33-11>0$. Monotonicity and $F_M(x+t\mathbf1)=F_M(x)+t\mathbf1$ therefore give the exact identities
+
+$$
+F_{p_i}(A(u))=(A_i(u)-32)\mathbf1,\qquad
+W(up_iv)=A_i(u)-32+W(v).
+\tag{89.4}
+$$
+
+Uniqueness of field coordinates gives vector additivity in (89.4). A minimizing physical path exists; each of its finitely many edge types has bounded integer coefficients. Hence $|X(w)|\le C|w|$, even at ties.
+
+For move-only $u,v$, the row after $u$ lies between $W(u)\mathbf1$ and $(W(u)+11)\mathbf1$. Thus $0\le W(uv)-W(u)-W(v)\le11$. If $D_n$ is the move-only scalar partition, $K_0=11|\beta|$ gives $|\log D_{n+m}-\log D_n-\log D_m|\le K_0$. Adding and subtracting $K_0$, Fekete's lemma, and iteration at a fixed block size yield a rate $P_{\rm move}$ with $e^{-K_0}e^{nP_{\rm move}}\le D_n\le e^{K_0}e^{nP_{\rm move}}$. For every length-$n$ move word, $A_i-W\in[0,11]$, so the total first-probe weight at length $n+1$ lies between $2e^{-32\beta-11|\beta|}D_n$ and $2e^{-32\beta+11|\beta|}D_n$.
+
+Let $R_{\mathbf b}(z)$ sum first-probe blocks $C=up_i$ with weights $e^{\mathbf b\cdot X(C)}z^{L(C)}$, and let $B_{\mathbf b}$ sum move-only terminal words, including the empty word. At $\mathbf b=\beta\ell$, $R$ increases from zero to infinity at the move radius $e^{-P_{\rm move}}$, and has a unique simple positive unit root $r$ strictly inside it. On $|z|=r$, equality in the positive majorant and a length-one block force any zero of $1-R$ to have $z=r$. Unique splitting at successive probes and (89.4) give the exact generating series $B/(1-R)$.
+
+Choose $s>r$ below the move radius with no other denominator zero on $|z|\le s$. The coefficient bound $|X|\le CL$ implies joint holomorphy in $z,\mathbf b'$ on a neighborhood of this disk. The implicit function theorem and Rouché on its boundary preserve the unique simple zero under a small complex parameter change. Subtract the simple pole and apply Cauchy's bound on $|z|=s$ to obtain (89.2), with $\mathcal P=-\log r$ on the branch from the real root and $c=B(r)/(r\partial_zR(r))>0$ at real parameters. Shrinking the neighborhood keeps $|r|<s$ and $c$ bounded away from zero, proving the relative and partition-ratio estimates.
+
+The first-probe probability $q(C)=e^{\mathbf b\cdot X(C)-\mathcal P(\mathbf b)L(C)}$ has an exponential length tail. Differentiating its normalization twice gives
+
+$$
+m=\frac{\mathbb E_qX}{\mathbb E_qL},\qquad
+H=\frac{\mathbb E_q[(X-mL)(X-mL)^{\mathsf T}]}{\mathbb E_qL}.
+\tag{89.5}
+$$
+
+From the physical zero row, the length-two blocks idle $p_1$, $M_j^+p_1$, $M_j^-p_1$ have respectively $X=-32e_1,-32e_1+e_j,-33e_1+e_j$. The first move gives endpoint coordinate $1$ equal to $0,\theta_j,\theta_j-1$ respectively, and (89.4) reads it exactly. Their equal-length differences $e_j,-e_1+e_j$ generate $\mathbb Z^d$. Any kernel vector of (89.5) annihilates $X(C)-mL(C)$ for every block, hence these differences, and is zero. Thus $H>0$ and $J>0$.
+
+For nearby real $\mathbf b'$ and $t\in\mathbb R^d/(2\pi\mathbb Z)^d$, absolute majorization by $R_{\mathbf b'}(|z|)$ excludes zeros of $1-R_{\mathbf b'+it}$ inside $r(\mathbf b')$. On the boundary, writing $z=r(\mathbf b')e^{i\phi}$, a zero requires $t\cdot X(C)+\phi L(C)=0$ modulo $2\pi$ for every block. The equal-length differences force $t=0$ on the torus; a length-one probe then forces $\phi=0$. Compactness of a small closed real parameter ball, the torus outside a zero neighborhood, and the closed normalized disk $|z/r(\mathbf b')|\le1$ extends this exclusion to one radius $1+\eta>1$. A common analytic majorant bounds the numerator there. Cauchy's estimate and (89.2) give the uniform exponential Fourier bound away from zero.
+
+Near zero, the pole formula and Taylor expansion give the centered characteristic function
+
+$$
+\varphi_n(t)=\frac{c(\mathbf b+it)}{c(\mathbf b)}
+e^{n[\mathcal P(\mathbf b+it)-\mathcal P(\mathbf b)-it\cdot m]}+O(\rho_0^n),\qquad
+|\varphi_n(t)|\le Ce^{-cn|t|^2}+C\rho_0^n.
+\tag{89.6}
+$$
+
+All constants are uniform on a smaller closed real ball because its Hessians stay positive definite. For $N=\sqrt n$, extend $\varphi_n(u/N)$ by zero from the rescaled torus to $\mathbb R^d$. It tends locally uniformly to $e^{-u^{\mathsf T}Hu/2}$. The Gaussian bound near zero and the two integrated exponential errors $O(N^d\rho_i^n)$ give convergence in $L^1(\mathbb R^d)$. In Fourier inversion the $k$-dependent phase has modulus one, so this $L^1$ convergence proves the first line of (89.3); the uniform integral bounds give the point bound throughout the real ball.
+
+For reachable $k$, put $a=k-nm$, so $|a|\le Cn$, and tilt to $\mathbf b'=\mathbf b+\epsilon a/n$ with a fixed sufficiently small $\epsilon>0$. Exact change of weights, the uniform point bound and partition ratios imply
+
+$$
+\Pr_{\mathbf b}\{X=k\}\le Cn^{-d/2}
+e^{n[\mathcal P(\mathbf b')-\mathcal P(\mathbf b)]-(\mathbf b'-\mathbf b)\cdot k}
+\le Cn^{-d/2}e^{(-\epsilon+O(\epsilon^2))|a|^2/n}.
+\tag{89.7}
+$$
+
+Choose $\epsilon$ small to get (89.3); unreachable $k$ have zero mass. The nearest integer vector has $(k_n^0-nm)/N\to0$, proving the final asymptotic and eventual reachability. $\square$
+
+**引理 89.2 (Mahler compactness, the dual obstruction and uniform horizontal averaging).** For real $N\ge1$, the covolume-one lattices
+
+$$
+\mathcal L_N=\{(N^{d-1}(k_1+\theta\cdot k_\perp),\ k_\perp/N):k\in\mathbb Z^d\}
+\tag{89.8}
+$$
+
+are precompact. Their limit set $\mathcal O$ as $N\to\infty$ is invariant under $A_t=\operatorname{diag}(e^{(d-1)t},e^{-t}I_{d-1})$. Every lattice in $\mathcal O$ and its dual has no nonzero pure horizontal or pure vertical vector; its first projection is injective and dense. For every $f\in C_c^\infty(\mathbb R^{d-1})$,
+
+$$
+\sup_{a\in\mathbb R,\ v\in\mathbb R^d}
+\left|\frac1T\sum_{\substack{(s,y)\in\mathcal L_N+v\\a\le s<a+T}}f(y)
+-\int_{\mathbb R^{d-1}}f(y)\,dy\right|\longrightarrow0
+\quad(N,T\to\infty).
+\tag{89.9}
+$$
+
+There is no relative rate restriction on $N,T$. This convergence is also uniform for compact families of smooth functions supported in a fixed bounded vertical region, in particular the cutoff Gaussian weights with bounded score center used below.
+
+*Proof.* Clear the fixed basis denominators to make its elements algebraic integers. The norm of a nonzero scaled field element is a nonzero integer. Every other conjugate is bounded by $C\max(1,|k|)$; conjugate pairs cause no change to this product estimate. Thus, including fields with complex embeddings,
+
+$$
+|k_1+\theta\cdot k_\perp|\ge c\max(1,|k|)^{-(d-1)}\quad(0\ne k\in\mathbb Z^d).
+\tag{89.10}
+$$
+
+If a nonzero vector of $\mathcal L_N$ has norm at most $\delta<1$, then $|k_\perp|\le\delta N$ and $|k_1|\le C\delta N$. When $\delta N<1$, the perpendicular integer coordinates vanish, and the first coordinate has magnitude at least $N^{d-1}\ge1$, a contradiction. Otherwise $\max(1,|k|)\le C'\delta N$, and (89.10) makes the first scaled coordinate at least $c'\delta^{-(d-1)}$, again contradicting its bound by $\delta$ for a sufficiently small fixed $\delta$. The determinant in (89.8) is one. Mahler's criterion gives precompactness, a common positive primal systole, and, by continuity of duality on the compact closure, a common positive dual systole.
+
+Since $A_t\mathcal L_N=\mathcal L_{e^tN}$, the compact limit set $\mathcal O$ is invariant for every real $t$. A nonzero horizontal vector in a limiting lattice would shrink to zero as $t\to-\infty$; a vertical one would shrink as $t\to+\infty$. Both contradict the common systole. On dual lattices the action is $A_t^{-\mathsf T}$, so the same argument applies with the signs reversed. Absence of vertical primal vectors proves injectivity of the first projection. A nondense additive subgroup of $\mathbb R$ is discrete; a discrete first projection would have a nonzero annihilator, giving a pure horizontal dual vector. Thus the projection is dense as well.
+
+To prove (89.9), convolve the horizontal indicator $\mathbf1_{[a,a+T)}$ with a fixed smooth compactly supported kernel $\phi$ of integral one. The sharp and smoothed weighted sums differ by $O(1)$, uniformly in $a,v,N$, because their difference is confined to two bounded horizontal boundary boxes with bounded vertical support; the common systole gives a uniform packing bound. Poisson summation for the smoothed product gives $T\int f$ at the zero dual frequency. Using the convention $\widehat f(\xi)=\int e^{-2\pi i\xi\cdot y}f(y)\,dy$, the absolute value of a normalized nonzero Fourier term is at most
+
+$$
+\min\{1,(\pi T|\xi_1|)^{-1}\}\,
+|\widehat\phi(\xi_1)\widehat f(\xi_\perp)|,
+\qquad \xi\in\mathcal L_N^*\setminus\{0\},
+\tag{89.11}
+$$
+
+where the minimum is interpreted as $1$ at $\xi_1=0$. On every fixed bounded frequency region, $|\xi_1|$ is bounded away from zero for all sufficiently large $N$: a contrary sequence, by precompactness and the dual systole, would give a nonzero pure vertical dual vector in a member of $\mathcal O$. These finitely many terms therefore vanish as $T\to\infty$, uniformly in all translates and horizontal shifts, which contribute only unit phases. The product $\widehat\phi\widehat f$ decreases rapidly in all frequency directions; dual packing bounds its tail uniformly by an arbitrarily small quantity outside a sufficiently large ball. This proves the unrestricted joint limit. For a compact family, use either uniform smooth bounds for this argument or a finite uniform approximation on the common support: packing bounds the normalized error by a constant times the sup norm. $\square$
+
+**定理 89.3 (The sharp number-field observation scale and every critical-width obstruction).** In the physical ensemble of Theorem 89.1 let $h_n=n^{-(d-1)/2}$ and $g_J(z)=(2\pi J)^{-1/2}e^{-z^2/(2J)}$. If $0<w_n\le1$ and $n^{(d-1)/2}w_n\to\infty$, then for each fixed $M>0$,
+
+$$
+\sup_{|x-n\ell\cdot m|\le M\sqrt n}
+\left|\frac{\sqrt n}{w_n}\Pr\{W\in[x,x+w_n)\}
+-g_J\left(\frac{x-n\ell\cdot m}{\sqrt n}\right)\right|\longrightarrow0.
+\tag{89.12}
+$$
+
+This uniform law fails for every $w_n=ch_n$, $c>0$, and for every positive subcritical sequence with $w_n/h_n\to0$. More precisely, let $N=\sqrt n$, $k_n^0$ be nearest to $nm$, and $x_n=\ell\cdot k_n^0$. Along any subsequence with $\mathcal L_N\to\mathcal L\in\mathcal O$, for fixed $a<b$ outside the first projection of $\mathcal L$, and also for moving $a_n\to a,b_n\to b$,
+
+$$
+n^{d/2}\Pr\{W\in[x_n+a_nh_n,x_n+b_nh_n)\}
+\longrightarrow
+\sum_{\substack{(s,y)\in\mathcal L\\a\le s<b}}g_H(-\theta\cdot y,y).
+\tag{89.13}
+$$
+
+The sum converges absolutely. At every $c>0$ these limiting width-$c$ sums depend on the shift, preventing the constant Gaussian prediction.
+
+*Proof.* For a window starting at $x$, use the affine coordinates
+
+$$
+s=N^{d-1}(\ell\cdot k-x),\qquad
+y=(k_\perp-nm_\perp)/N,\qquad
+T=N^{d-1}w_n,\quad z=(x-n\ell\cdot m)/N.
+\tag{89.14}
+$$
+
+Their set is a translate of $\mathcal L_N$, and in the window $0\le s<T$,
+$(k-nm)/N=(z-\theta\cdot y+s/N^d,y)$. The residual $s/N^d$ is at most $w_n/N\to0$. Multiplying probabilities by $N/w_n=N^d/T$, (89.3) on a fixed vertical cutoff gives the normalized weighted sum $T^{-1}\sum g_H(z-\theta\cdot y,y)$ with error $o(1)$ uniformly for $|z|\le M$: packing bounds the number of points in the cutoff by $O(T+1)$, and $T\to\infty$. Lemma 89.2 applies uniformly to these cutoff weights.
+
+The same packing bound in each vertical unit cube, together with the second line of (89.3), bounds the normalized contribution from $|y|>D$, when $T\ge1$, by a constant times the tail of a summable $(d-1)$-dimensional Gaussian series. This tends to zero uniformly in $x,n$ as $D\to\infty$. Finally
+$\int g_H(z-\theta\cdot y,y)\,dy=g_J(z)$, because the linear change from the coefficient vector to its scalar score and perpendicular coordinates has determinant one and first marginal variance $J$. This proves (89.12).
+
+For (89.13), write $k=k_n^0+u$ and $(s_n,y_n)=(N^{d-1}\ell\cdot u,u_\perp/N)\in\mathcal L_N$. Convergence in lattice space allows convergent bases. In a bounded rectangle only a fixed finite set of integer labels occurs. For each label,
+$(k-nm)/N=(k_n^0-nm)/N+(s_n/N^d-\theta\cdot y_n,y_n)\to(-\theta\cdot y,y)$.
+The local limit (89.3) gives its stated Gaussian weight; endpoint avoidance makes membership stable, including moving endpoints. Choose a vertical cutoff whose boundary contains no limiting point. Finite summation proves convergence there. Outside it, the common systole bounds points per vertical unit cube in a bounded horizontal strip, and (89.3) bounds their $n^{d/2}$-scaled masses by a summable Gaussian tail. This removes the cutoff and also proves absolute convergence of the limiting sum.
+
+For width $c>0$ write $F_c(a)=\sum_{a\le s<a+c}g_H(-\theta\cdot y,y)$ on generic shifts. Its one-sided limits at zero exist: first truncate vertically, where only finitely many labels contribute, then remove the cutoff using the uniform Gaussian tail. Injectivity of the first projection shows the only point leaving between $a=0-$ and $a=0+$ is the origin, and at most one point $(c,y_c)$ enters. There is no nonzero pure horizontal vector, so $y_c\ne0$ if that point exists. Therefore
+
+$$
+F_c(0-)-F_c(0+)=g_H(0)-
+\begin{cases}g_H(-\theta\cdot y_c,y_c),&(c,y_c)\in\mathcal L,\\0,&\text{otherwise},\end{cases}
+\quad>0.
+\tag{89.15}
+$$
+
+Thus $F_c$ cannot equal $c\,g_J(0)$ for all generic shifts. Along the corresponding physical subsequence the Gaussian center tends to zero, and (89.13) contradicts any uniform prediction at width $ch_n$. Finally, the interval starting at $x_n$ always contains the central atom of asymptotic mass $N^{-d}g_H(0)$. If $N^{d-1}w_n\to0$, its normalized mass $N\Pr\{X=k_n^0\}/w_n\sim g_H(0)/(N^{d-1}w_n)$ diverges. This proves the subcritical failure, in the same central region. $\square$
+
+## 90. Quadratic binning loss for fixed priors and arbitrary threshold phases
+
+For this section return to the fixed eight-letter physical game of Definition 66.1, with its three-state complete Bob graph, $\theta=\sqrt2-1$, and both Bob endpoints free. All laws are still on the original finite Alice words, using the actual offline minimum. Use the scalar pressure and partition functions of §§71–88. Fix $\beta_0<\beta_1$, let $b_*$ be their Chernoff tilt, and put
+
+$$
+\Delta=\beta_1-\beta_0,\quad u=b_*-\beta_0,\quad v=\beta_1-b_*,\quad
+\rho=u/\Delta,\quad a_*=P'(b_*),\quad
+C=(1-\rho)P(\beta_0)+\rho P(\beta_1)-P(b_*)>0.
+\tag{90.1}
+$$
+
+Let $m,H$ be the bivariate mean and positive Hessian of Theorem 86.1 at temperature $b_*$; thus $(1,\theta)\cdot m=a_*$. Write $N=\sqrt n$. For any interior prior $p_n$ on $\beta_0$, its exact likelihood threshold and equal tilted normalization are
+
+$$
+\begin{aligned}
+T_n&=\frac{\log Z_n(\beta_1)-\log Z_n(\beta_0)+\log(p_n/(1-p_n))}{\Delta},\\
+K_n&=p_n\frac{Z_n(b_*)}{Z_n(\beta_0)}e^{-uT_n}
+=(1-p_n)\frac{Z_n(b_*)}{Z_n(\beta_1)}e^{vT_n}.
+\end{aligned}
+\tag{90.2}
+$$
+
+**定理 90.1 (All large horizons, fixed priors and uniform affine-phase risk).** Fix $0<E\le B<\infty$ and $M>0$. There are $0<c<C_1<\infty$ and $n_0$, depending only on these constants and the fixed temperatures in this fixed game, such that the following holds for every $n\ge n_0$. Take any interior prior with $|T_n-na_*|\le MN$ and any uniform half-open score binning whose threshold bin is
+
+$$
+\mathcal B_n=[T_n-l_n/N,T_n+r_n/N),\qquad E\le l_n,r_n\le B.
+\tag{90.3}
+$$
+
+Then the optimal bin-index and full-word (equivalently full-score) Bayes risks satisfy
+
+$$
+cK_n n^{-3/2}\le R_{\rm bin}-R_{\rm full}\le C_1K_n n^{-3/2}.
+\tag{90.4}
+$$
+
+Thus every fixed interior prior, with bins offset from its actual threshold by positive bounded scaled margins on both sides, has loss of exact order $e^{-nC}n^{-3/2}$ for all sufficiently large $n$. This conclusion is uniform for priors in any compact subinterval of $(0,1)$ and for all bin phases satisfying the same margin bounds.
+
+There is also an exact affine subsequential constant. Use $j=j(n)$, $q_j\le N<q_{j+1}$, and the Pell bases $M_n$ of (87.4). Reduce the translate of the affine lattice
+
+$$
+\{(N[(1,\theta)\cdot k-T_n],(k_2-nm_2)/N):k\in\mathbb Z^2\}
+=M_n(\mathbb Z^2+h_n),\qquad h_n\in[0,1)^2.
+\tag{90.5}
+$$
+
+Along any subsequence on which the Pell parity is fixed, $N/q_j\to\sigma$, $h_n\to h$, $l_n\to l$, $r_n\to r$, and $z_n=(T_n-na_*)/N\to z$, put $\mathcal L=M_*(\mathbb Z^2+h)$ with $M_*$ from (87.2). If $-l,r$ avoid its first projection, then
+
+$$
+\begin{aligned}
+\frac{n^{3/2}}{K_n}(R_{\rm bin}-R_{\rm full})\longrightarrow\Delta\min\Bigg\{&
+\sum_{\substack{(s,y)\in\mathcal L\\-l\le s<r}}(-s)_+g_H(z-\theta y,y),\\
+&\sum_{\substack{(s,y)\in\mathcal L\\-l\le s<r}}s_+g_H(z-\theta y,y)\Bigg\}.
+\end{aligned}
+\tag{90.6}
+$$
+
+Both sums are finite in value and strictly positive. No boundary-avoidance condition is needed for the uniform inequalities (90.4).
+
+*Proof.* The two prior-weighted densities relative to $\mu_n=\pi_{n,b_*}$ are $K_ne^{-u(W-T_n)}$ and $K_ne^{v(W-T_n)}$. Their difference has the sign of $T_n-W$, and is zero at a tie. Every bin except the threshold bin has constant sign. On the threshold bin, minimizing before or after summing, or using $\min(A,B)=(A+B-|A-B|)/2$, gives the exact finite-volume identity
+
+$$
+\begin{aligned}
+R_{\rm bin}-R_{\rm full}
+&=K_n\min\left\{\int_{\mathcal B_n}(f_n)_+\,d\mu_n,
+                        \int_{\mathcal B_n}(-f_n)_+\,d\mu_n\right\},\\
+f_n(W)&=e^{-u(W-T_n)}-e^{v(W-T_n)}.
+\end{aligned}
+\tag{90.7}
+$$
+
+This is the identity of §88 for the present arbitrary prior and offset; it uses no rounding-dependent choice of prior. On writing $s_n=N(W-T_n)$, Taylor's formula and the Lipschitz property of positive part give uniformly for $|s_n|\le B$,
+
+$$
+Nf_n=-\Delta s_n+O(N^{-1}),\qquad
+N(f_n)_+=\Delta(-s_n)_++O(N^{-1}),\qquad
+N(-f_n)_+=\Delta(s_n)_++O(N^{-1}).
+\tag{90.8}
+$$
+
+Reduction of any translation modulo the basis $M_n$ proves (90.5), regardless of the size or phase of $T_n$. By §87 these bases and their inverses are uniformly bounded for all large $n$; every subsequence has a further one with fixed parity and convergent $N/q_j$, $h_n$, $l_n$, $r_n$, $z_n$. Its limit is an affine lattice as stated. For any fixed affine integer label with $(s_n,y_n)\to(s,y)$, the coefficient vector belonging to that label satisfies
+
+$$
+\frac{k-nm}{N}=(z_n+s_n/n-\theta y_n,y_n)\longrightarrow(z-\theta y,y).
+\tag{90.9}
+$$
+
+Theorem 86.1 yields $n\Pr_{b_*}\{X=k\}\to g_H(z-\theta y,y)>0$. The common systole is unaffected by translations, so packing bounds the number of points in each vertical unit band of any fixed bounded horizontal strip. The tilted point bound (86.5) gives $n\Pr\{X=k\}\le Ce^{-c_2y_n^2}$ there. This supplies a uniform summable Gaussian tail, including all phases and $|z_n|\le M$.
+
+On a fixed vertical truncation, only finitely many affine labels occur. Under the endpoint condition their crossing-bin memberships stabilize. Sum the point limits (90.9) with the weights (90.8), and then remove the truncation with the Gaussian tail. Since $nN=n^{3/2}$, (90.7) gives (90.6). The first projection of the affine lattice is a translate of the dense group $e\kappa\sigma(\mathbb Z-\lambda\mathbb Z)$ of §87. It meets each open half of $(-l,r)$, and the corresponding Gaussian weights and signed distances are positive. Both limiting sums are therefore positive, with convergence justified by the same tail bound.
+
+For the upper inequality in (90.4), (90.8) bounds $N|f_n|$ on the bin, and packing and the point estimate bound $n\mu_n(\mathcal B_n)$ uniformly. For the lower inequality suppose instead that the scaled loss $n^{3/2}(R_{\rm bin}-R_{\rm full})/K_n$ tends to zero along some sequence $n\to\infty$. Take a compact affine subsequence just described; no bin-boundary avoidance is imposed. Density of the limiting first projection gives one fixed label with $s\in(-3E/4,-E/4)$ and another with $s\in(E/4,3E/4)$. Both labels are inside every eventual crossing bin and a definite rescaled distance from the threshold. By (90.9) their $n$-scaled masses tend to strictly positive Gaussian values, and by (90.8) their signed $N$-scaled likelihood differences tend respectively to $\Delta(-s)>0$ and $\Delta s>0$. Thus each of the two sign integrals in (90.7), multiplied by $nN$, has a positive lower limit. Their minimum cannot tend to zero, a contradiction. The sequential contradiction proves a uniform positive lower constant and some $n_0$ over the whole stated class, including boundary-resonant bins.
+
+Finally, with $c_{b,n}=Z_n(b)e^{-nP(b)}$, direct substitution of the exact threshold gives
+
+$$
+K_n=e^{-nC}\frac{c_{b_*,n}}{c_{\beta_0,n}^{1-\rho}c_{\beta_1,n}^{\rho}}
+p_n^{1-\rho}(1-p_n)^\rho.
+\tag{90.10}
+$$
+
+Each $c_{b,n}$ tends to a positive residue. For priors in a compact interior interval, (90.2) and the pole estimate give $T_n-na_*=O(1)$ uniformly, so the centrality condition holds for all sufficiently large $n$ and $K_n\asymp e^{-nC}$ uniformly. A fixed interior prior is included, and its exact threshold can be used to set the offset of the uniform bins with any allowed margins. Equations (90.4) and (90.10) prove the claimed all-horizon order. Both decisions and all probabilities throughout are those of the original physical words. $\square$
+
+The exact supplied proof inputs are `number-field-score-resolution.txt` (SHA-256 `e12164e04ecbb67ab6cb9369bd6ba977c7c70214764be5a53c54b358310b8eb1`) for §89 and `affine-score-binning.txt` (SHA-256 `636fbf14028024a4d0fa58902b67f87a627d311809a49a6ca36220998539c297`) for §90, read only from the assigned `q61-finite-temperature-renewal-20261205` directory. Section 89 uses the separate §79 witness over $K$; §90 retains Definition 66.1 and §§86–88. These are repo-derived continuations. The field-norm bound, Mahler compactness, Poisson summation, Fourier inversion and Bayes minimization are the standard ingredients; their required estimates and applications are proved above.
+
+The present author used the local Theory writing and intake skills without additional agents, oracle calls or Lean, and consulted no neighboring research output. Earlier manuscript and atom bytes, source authorship, licenses and context versions are retained. The new formalizable claims remain outstanding in the source ledger; no Lean/kernel verification, main-repository change, universal Q6.1 conclusion, universal quadratic-field membership conclusion or Q6.2 conclusion is asserted.
+
+## 追加锚（本行以下为增补区）
