@@ -4672,3 +4672,307 @@ The supplied `replay.py` (SHA-256 `3b39fd16071dafa99858c66e648da88aeba5de506405b
 Sharpness here concerns explicit reachable-profile enumeration and, only after the explicitly optional probes, deterministic finite additive representations of all word scores. It does not rule out another exact algorithm for a single limiting value, prove universal quadratic-field membership, or resolve the unrestricted Q6.1 assertions or Q6.2. This append used the local Theory writing and intake skills as sole writer, without other agents, writes outside the assigned checkout and attempt, commits or Lean. Earlier manuscript bytes, atom identities, context versions, authorship and source licenses are retained; the new formalizable claims remain outstanding for the owner's review and subsequent formal work.
 
 ## 追加锚（本行以下为增补区）
+
+## 98. Exact finite-width two-speed relaxation and the irrational plateau
+
+Fix $K=\mathbb Q(\sqrt2)$, two positive loop speeds $p\le q$, width $L=2R>0$, and positive switch costs $c_A,c_B$ with $C=c_A+c_B$. Alice has a $+p$ loop at $A$, a $-q$ loop at $B$, and the two zero-displacement switches. Bob has the original complete two-vertex graph, with both endpoints free. The Alice start is a prescribed vertex $v_0\in\{A,B\}$ and the initial physical difference is $x=0$; the terminal Alice vertex and terminal Bob vertex remain free. A loop loses half its actual clipping, a switch loses its displayed cost, and the physical terminal correction is $|x|/2$. Write $V_R(v_0)$ for the limiting literal payoff per edge, and write $\mathcal L(w)$ for the negative of the literal payoff of a word $w$.
+
+Put
+
+$$
+M=\left\lfloor\frac Lq\right\rfloor,\qquad r=L-Mq,\qquad\epsilon=q-r,\qquad
+D_0=2+\left(1+\frac qp\right)M,\qquad D_1=2+\frac Lp+M+1,
+$$
+
+and
+
+$$
+v_0^*=\frac C{D_0},\qquad v_1^*=\frac{C+\epsilon/2}{D_1},\qquad
+v^*=\min\left(\frac p2,v_0^*,v_1^*\right).
+\tag{98.1}
+$$
+
+**Theorem 98.1 (All-words relaxation bound).** For every $n$ and every legal length-$n$ Alice word from the prescribed start, with the literal offline free-endpoint Bob minimum,
+
+$$
+\mathcal L(w)\ge v^*n-O_R(1).
+\tag{98.2}
+$$
+
+Consequently the limiting value exists in the usual primitive finite-width game and
+
+$$
+V_R(v_0)\le-v^*.
+\tag{98.3}
+$$
+
+The constant in (98.2) depends on $R,p,q,C$ and the prescribed finite connector, but not on $n$ or on the word.
+
+**Proof.** Discard a leading and a trailing loop-only piece and at most two switches, and parse the rest into complete rounds, each containing an $A$ run, both switches, and a $B$ run. Let $a,b$ be the two loop counts in a round, let $z_A,z_B\ge0$ be its actual clipping amounts, and let $x_i,x_o$ be its physical endpoints. Then
+
+$$
+x_o-x_i=pa-qb-z_A+z_B,
+$$
+
+and its loss minus $v^*$ times its duration is
+
+$$
+C-v^*\left[2+\left(1+\frac qp\right)b\right]
++\left(\frac12-\frac{v^*}p\right)z_A
++\left(\frac12+\frac{v^*}p\right)z_B
+-\frac{v^*}p(x_o-x_i).
+\tag{98.4}
+$$
+
+The last term telescopes. For $0\le b\le M$, the non-telescoping part is minimized at $b=M$ and is nonnegative because $v^*\le v_0^*$. For $b\ge M+1$, $z_B\ge qb-L$ and the slope in $b$ is $q/2-v^*\ge0$; at $b=M+1$ the expression is
+
+$$
+C+\frac\epsilon2-v^*D_1\ge0
+$$
+
+because $v^*\le v_1^*$. A loop-only piece of $a$ positive loops has clipping at least $pa-L$, hence loss at least $v^*a-L/2$; the same displacement estimate applies to a negative piece. The discarded switches and the terminal correction contribute only $O_R(1)$. Summing (98.4) proves (98.2). The literal finite-horizon maxima are almost additive up to a fixed connector cost, so their normalized limits exist; the same connector from $v_0$ to any maximizing entry word changes the total by $O_R(1)$, proving (98.3) for the prescribed start. $\square$
+
+**Theorem 98.2 (Both attained branches).** If $r\ge p$ and $v_0^*\le\min(p/2,v_1^*)$, then
+
+$$
+V_R(v_0)=-v_0^*.
+\tag{98.5}
+$$
+
+If $L/p$ is an integer, then the second branch is attained from every prescribed start whenever $v_1^*\le\min(p/2,v_0^*)$, and in the tie case $r\ge p$ and $L/p\in\mathbb Z$ one has $V_R(v_0)=-v^*$.
+
+**Proof.** A fixed finite connector reaches $A$ and changes the normalized payoff by $O_R(1)$. Staying on the positive loop gives rate $-p/2$, so it realizes the first candidate whenever that candidate is minimal. For the sharper realization, execute maximal uncut positive sweeps and maximal uncut negative sweeps. Just before each negative sweep put $u=R-x\in[0,p)$. Since $r\ge p$, exactly $M$ negative loops are uncut; the following positive sweep returns to the same band. Over $t$ rounds, the clipping is zero and the displacement telescopes, so the average duration is
+
+$$
+2+M+\frac{qM}{p}=D_0.
+$$
+
+Both switches cost $C$, giving rate $-C/D_0=-v_0^*$. The finite prefix from $x=0$ and any prescribed starting vertex is harmless.
+
+If $L/p\in\mathbb Z$, start a round at $A$ and $x=-R$. Take $L/p$ positive loops, both switches, and $M+1$ negative loops. The word returns to $x=-R$; its only clipping is the final amount $\epsilon$, so its loss is $C+\epsilon/2$ over $D_1$ edges and its rate is $-v_1^*$. A finite negative sweep and switch reaches this entry point from $x=0$ and from either prescribed vertex. Combine these lower bounds with (98.3). $\square$
+
+**Proposition 98.3 (Irrational periodic exclusion on the strict plateau).** Assume $M\ge1$, $p/q\notin\mathbb Q$, $r\ge p$, and
+
+$$
+v_0^*<\min(p/2,v_1^*).
+\tag{98.6}
+$$
+
+No ultimately periodic original Alice word, with either prescribed starting vertex and the literal free-endpoint Bob objective, has rate $-v_0^*$.
+
+**Proof.** A period without both switches is eventually one-directional and has loss rate at least $p/2>v_0^*$. For a period containing switches, remove the telescoping term in (98.4). Every round deficit is nonnegative and is zero only if $b=M$ and $z_A=z_B=0$: for $b<M$ its slack is at least $v_0^*(1+q/p)$, while for $b>M$ its minimum is at least $(v_1^*-v_0^*)D_1>0$. If one cyclic round has $b\ne M$, repetition has a fixed positive density of slack. Otherwise every round has $b=M$; then a period with no clipping has displacement $pa-qM$, which is nonzero by irrationality. Repeating it therefore forces clipping linearly, and the positive coefficient of clipping in (98.4) again gives a strict excess over $v_0^*$. A finite prefix and the terminal correction do not alter the rate. $\square$
+
+For the exact example $p=1$, $q=\sqrt2$, $L=4$, one has
+
+$$
+M=2,\quad r=4-2\sqrt2,\quad\epsilon=3\sqrt2-4,\quad
+D_0=4+2\sqrt2,\quad D_1=9.
+$$
+
+Thus $v_0^*=C/(4+2\sqrt2)$ and $v_1^*=(C+(3\sqrt2-4)/2)/9$. For $C=1/4$, $v_0^*<v_1^*$ and the strict plateau is aperiodic; for $C=1$, $v_1^*<v_0^*$ and the nine-edge clipped cycle is periodic and attains $-v_1^*$.
+
+**Theorem 98.4 (Strict positive gap just outside the uncut plateau).** Assume $M\ge1$, $p/q\notin\mathbb Q$, $r<p$, and (98.6). Then there is a computable $\Delta_R>0$ such that
+
+$$
+V_R(v_0)\le-v_0^*-\Delta_R.
+\tag{98.7}
+$$
+
+**Proof.** Choose $\eta>0$ with $r+3\eta<p$. Rotation by $Mq$ modulo $p$ is irrational. Uniform minimality on the circle gives a $k$ such that no $k$ consecutive exact rotation phases lie in the closed arc $[-\eta,r+2\eta]$ modulo $p$. Consider $k$ consecutive rounds whose negative runs each have $b=M$. If their total clipping were at most $\eta$, each high deficit would lie in $[0,r+\eta]$, while the recurrence differs from the exact rotation by errors whose total size is at most $\eta$; all $k$ exact phases would then lie in the forbidden arc, a contradiction. Hence every block of $k$ complete rounds has either $b\ne M$ or clipping at least $\eta$.
+
+Set
+
+$$
+\kappa_0=\frac12-\frac{v_0^*}{p}>0,\qquad
+\gamma=\min\left(v_0^*\left(1+\frac qp\right),(v_1^*-v_0^*)D_1\right)>0,\qquad
+\rho=\min(\gamma,\kappa_0\eta)>0.
+$$
+
+By (98.4), a complete block pays at least $\rho$ after the telescoping term, and all clipping pays at least $\kappa_0$ per unit. If $t$ is the number of complete rounds and $Z$ total clipping, then the displacement identity gives
+
+$$
+n\le D_0t+O_R(1)+KZ,\qquad K=\max\left(\frac1p,\frac q{p\epsilon}\right).
+\tag{98.8}
+$$
+
+Indeed $b\le M+z_B/\epsilon$ in each round and $pa\le2R+qb+z_A$ after summing displacements; the two loop-only pieces obey the same estimate. Also
+
+$$
+\mathcal L(w)-v_0^*n\ge \rho\left\lfloor\frac tk\right\rfloor+\kappa_0Z-O_R(1).
+\tag{98.9}
+$$
+
+For large $t$, replace the floor by $t/(2k)$. Equations (98.8)--(98.9) imply, for example, any
+
+$$
+0<\Delta_R<\frac12\min\left(\frac\rho{2kD_0},\frac{\kappa_0}{K}\right)
+$$
+
+is valid after enlarging the bounded term. Taking limiting rates proves (98.7), uniformly for every word from the prescribed start and with the original offline Bob minimum. $\square$
+
+### 98.5. Source, replay and scope
+
+The owner-approved source inputs are exact-width.txt (SHA-256 e8be335383c04125645ae765c7c344cd729873fa377b6433803f8a92869c0f43), replay.py (5948cd615e457894ce693f1bc311c7bd34765c21e080af608caabbdb7d98c7dd), and replay-output.txt (fd07f44b5ee5a5794172970cc60208f200e59467dd36a51fa7ac329fa0eb8143). The replay was executed with exact $a+b\sqrt2$ arithmetic and its stdout matched the supplied output byte for byte. It checks the 400-round uncut sector, the clipped nine-edge cycle, 231 literal physical words through horizon five, and 1,001 distinct mixed phases. Those finite checks corroborate the recurrence; (98.2), the periodic exclusion, and the strict gap are the all-word arguments above.
+
+This is an ordinary mathematics append. It preserves the earlier manuscript bytes, authorship, numbering, source metadata, and licenses. It does not assert Lean verification, universal quadratic-field membership, or a solution of unrestricted Q6.1/Q6.2. The new claims remain outstanding for owner review.
+
+## 追加锚（本行以下为增补区）
+
+## 99. Sharp physical-profile threshold for two constant-speed components
+
+We continue §98 in the two-component model of §97. Put
+$K=\mathbb Q(\sqrt2)$, $0<p\le q$, $R>0$, and $L=2R$, with all
+parameters in $K$. Alice has vertices $A,B$, loops $a,b$ with
+$(d,t)=(p,0),(-q,0)$, and switches $s_{AB},s_{BA}$ with
+$(d,t)=(0,-c_A),(0,-c_B)$, where $c_A,c_B>0$. Every edge has duration
+one. Her initial vertex $v_*$ is fixed and her terminal vertex is free.
+Bob has the complete two-state graph, including loops, and chooses
+his whole path offline with both endpoints free. An edge $(d,t)$ has
+physical payoff matrix
+
+$$
+M_{d,t,R}=\begin{pmatrix}
+t+d/2&t+d/2+R\\
+t-d/2+R&t-d/2
+\end{pmatrix}.
+$$
+
+Start Bob's min-plus row at $(A_0,A_1)=(0,0)$. With
+$x=A_0-A_1$ and $m=(A_0+A_1)/2$, the exact update and word score are
+
+$$
+x'=\operatorname{clip}_{[-R,R]}(x+d),\qquad
+ g_e(x)=m'-m=t-\frac{|x+d-x'|}{2},\qquad
+ F(w)=m-\frac{|x|}{2}.
+$$
+
+Thus $F(w)$ is the minimum over all Bob paths for that original Alice
+word. Write $V_R=\lim_{n\to\infty}n^{-1}\max_{|w|=n}F(w)$, taking the
+horizon limit at fixed $R$. A physical projective profile is $(v,x)$,
+including Alice's current vertex.
+
+**theorem 99.1 (Exact threshold, including equality).** If
+$p/q\notin\mathbb Q$, then
+
+$$
+\{(v,x):\text{reachable from }(v_*,0)\}\text{ is finite}
+\quad\Longleftrightarrow\quad L<p+q.
+$$
+
+In this finite regime, exact breadth-first search on the original
+physical transitions terminates, and
+
+$$
+V_R=\max_{\gamma\text{ reachable directed cycle}}
+\frac{1}{|\gamma|}\sum_{e\in\gamma}g_e(x_e)\in K.
+$$
+
+It decides every closed threshold comparison in $K$, including equality,
+and produces an eventually periodic attaining original Alice word.
+For $p/q\in\mathbb Q$, reachability is finite at every finite width,
+and the same exact computation and attainment conclusions hold.
+
+Proof. First assume $p/q$ irrational and $L<p+q$. Decompose any legal
+path into maximal stretches of uncut steps, separated by strict clips.
+Each uncut stretch starts at one of the three seeds
+
+$$
+(v_*,0),\qquad (A,R),\qquad (B,-R).
+$$
+
+Landing exactly on a guard endpoint is uncut. Switches preserve $x$
+and never clip. If $L<q$, an uncut segment contains no $b$ loop.
+Otherwise put $r=L-q\in[0,p)$. Immediately before any uncut $b$ loop,
+its upper deficit $u=R-x$ satisfies $0\le u\le r$. Between successive
+such loops only switches and some $a$ loops intervene, so
+
+$$
+u_{j+1}\equiv u_j+q\pmod p.
+$$
+
+Rotation by $q$ on $\mathbb R/p\mathbb Z$ is irrational. No orbit can
+remain forever in the proper closed arc $[0,r]$. More strongly, there
+is a uniform finite $k$ such that no $k$ consecutive phases all belong
+to that arc: inverse translates of its open complement cover the
+circle, and compactness supplies a finite initial subcover. This is
+effective in $K$: enumerate $k$ and test coverage by the first $k$
+open translates using their exact endpoints, including the circle cut
+and endpoint membership. Density guarantees termination. Hence every
+uncut segment has at most $b_{\max}=k-1$ negative loops; for $L<q$ set
+$b_{\max}=0$.
+
+At every prefix of such a segment, if $a,b$ count its positive and
+negative loops, then
+
+$$
+x=x_{\rm seed}+pa-qb,\qquad |pa-qb|\le L,\qquad
+0\le b\le b_{\max},\quad
+0\le a\le\left\lfloor\frac{L+qb_{\max}}p\right\rfloor.
+$$
+
+There are therefore only finitely many possible $x$ from these three
+seeds and two Alice vertices. Arbitrarily long switch-only stretches
+add no new profiles. The finitely many clipped outputs are already
+seeds. This proves finiteness without restricting legal words.
+
+Run BFS from $(v_*,0)$, retaining both outgoing duration-one edges at
+every reached profile, with the displayed exact update and gain.
+This explores precisely the reachable weighted graph, including strict
+clips, endpoint ties, empty loop runs, and every switch. Cycle deletion
+bounds any length-$n$ gain by $n$ times its maximum cycle mean plus a
+fixed graph-dependent error. A finite path to a maximizing cycle,
+followed by its repetition, attains that mean; incomplete traversals
+have bounded error. Bob's terminal correction has magnitude at most
+$R/2$. These errors vanish after division by $n$ at fixed $R$, proving
+the formula and eventual periodic attainment. All arithmetic and
+comparisons are exact in $K$.
+
+Conversely let $L\ge p+q$, put $H=(p+q)/2$, and work in the half-open
+band $[-H,H)\subseteq[-R,R]$, which contains $0$. At phase $x$ choose
+$a$ if $x<H-p$ and $b$ otherwise, first using the appropriate original
+switch if necessary. Switches cost one physical step and leave $x$
+unchanged. The chosen loop sends $x$ to $x+p$ or $x-q$, respectively,
+and remains uncut. At the branch tie $x=H-p$ the negative loop lands
+exactly at $-H$; the positive branch approaches but excludes $H$.
+The successive loop phases are addition of $p$ modulo $p+q$.
+Irrationality makes them all distinct. This gives infinitely many
+reachable physical profiles already at $L=p+q$, independently of the
+two switching costs.
+
+Finally, for rational $p/q$ choose $h>0$ in $K$ with
+$p,q\in h\mathbb Z$. Every uncut segment lies in one of
+$h\mathbb Z$, $R+h\mathbb Z$, or $-R+h\mathbb Z$. Each has finite
+intersection with $[-R,R]$. The same seeds, BFS, and cycle argument
+apply at every finite width. This completes the proof.
+
+**corollary 99.2 (A finite irrational example).** For
+$p=1$, $q=\sqrt2$, $R=1$ and $c_A=c_B=1/2$, the replay fixture has
+14 reachable profiles and 28 transitions. Exact cycle comparison in
+the real embedding of $K$ gives
+
+$$
+V_1=\frac{2\sqrt2-7}{18}.
+$$
+
+Starting at $A$, the prefix $a$ reaches $(A,1)$. The nine-edge period
+$(s_{AB}bs_{BA}a)^2a$ follows the profile cycle
+
+$$
+\begin{aligned}
+(A,1)&\to(B,1)\to(B,1-\sqrt2)\to(A,1-\sqrt2)\\
+&\to(A,2-\sqrt2)\to(B,2-\sqrt2)\to(B,2-2\sqrt2)\\
+&\to(A,2-2\sqrt2)\to(A,3-2\sqrt2)\to(A,1).
+\end{aligned}
+$$
+
+Its four switches lose $2$ in total, and its final $a$ loop is the
+only clip, losing $(3-2\sqrt2)/2$. Its mean gain is therefore
+$(2\sqrt2-7)/18$; exact computation on the reachable graph certifies
+that no cycle has larger mean. From a $B$ start a single initial
+switch suffices. Here $q\le L=2<p+q$: opposite shifts of rational rank
+two coexist with finite physical reachability.
+
+
+When $M=0$, the loop-free alternating switch word attains the candidate $-C/2$ of Theorem 98.2 for every $L<q$. This adds the switch-only endpoint to the range of that value formula.
+
+## 追加锚（本行以下为增补区）

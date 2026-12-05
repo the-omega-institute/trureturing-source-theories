@@ -1,0 +1,40 @@
+**Theorem 98.1 (All-words relaxation bound).** For every $n$ and every legal length-$n$ Alice word from the prescribed start, with the literal offline free-endpoint Bob minimum,
+
+$$
+\mathcal L(w)\ge v^*n-O_R(1).
+\tag{98.2}
+$$
+
+Consequently the limiting value exists in the usual primitive finite-width game and
+
+$$
+V_R(v_0)\le-v^*.
+\tag{98.3}
+$$
+
+The constant in (98.2) depends on $R,p,q,C$ and the prescribed finite connector, but not on $n$ or on the word.
+
+**Proof.** Discard a leading and a trailing loop-only piece and at most two switches, and parse the rest into complete rounds, each containing an $A$ run, both switches, and a $B$ run. Let $a,b$ be the two loop counts in a round, let $z_A,z_B\ge0$ be its actual clipping amounts, and let $x_i,x_o$ be its physical endpoints. Then
+
+$$
+x_o-x_i=pa-qb-z_A+z_B,
+$$
+
+and its loss minus $v^*$ times its duration is
+
+$$
+C-v^*\left[2+\left(1+\frac qp\right)b\right]
++\left(\frac12-\frac{v^*}p\right)z_A
++\left(\frac12+\frac{v^*}p\right)z_B
+-\frac{v^*}p(x_o-x_i).
+\tag{98.4}
+$$
+
+The last term telescopes. For $0\le b\le M$, the non-telescoping part is minimized at $b=M$ and is nonnegative because $v^*\le v_0^*$. For $b\ge M+1$, $z_B\ge qb-L$ and the slope in $b$ is $q/2-v^*\ge0$; at $b=M+1$ the expression is
+
+$$
+C+\frac\epsilon2-v^*D_1\ge0
+$$
+
+because $v^*\le v_1^*$. A loop-only piece of $a$ positive loops has clipping at least $pa-L$, hence loss at least $v^*a-L/2$; the same displacement estimate applies to a negative piece. The discarded switches and the terminal correction contribute only $O_R(1)$. Summing (98.4) proves (98.2). The literal finite-horizon maxima are almost additive up to a fixed connector cost, so their normalized limits exist; the same connector from $v_0$ to any maximizing entry word changes the total by $O_R(1)$, proving (98.3) for the prescribed start. $\square$
+

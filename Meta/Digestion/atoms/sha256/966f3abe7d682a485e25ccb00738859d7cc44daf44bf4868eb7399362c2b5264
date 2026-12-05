@@ -1,0 +1,45 @@
+**Theorem 98.4 (Strict positive gap just outside the uncut plateau).** Assume $M\ge1$, $p/q\notin\mathbb Q$, $r<p$, and (98.6). Then there is a computable $\Delta_R>0$ such that
+
+$$
+V_R(v_0)\le-v_0^*-\Delta_R.
+\tag{98.7}
+$$
+
+**Proof.** Choose $\eta>0$ with $r+3\eta<p$. Rotation by $Mq$ modulo $p$ is irrational. Uniform minimality on the circle gives a $k$ such that no $k$ consecutive exact rotation phases lie in the closed arc $[-\eta,r+2\eta]$ modulo $p$. Consider $k$ consecutive rounds whose negative runs each have $b=M$. If their total clipping were at most $\eta$, each high deficit would lie in $[0,r+\eta]$, while the recurrence differs from the exact rotation by errors whose total size is at most $\eta$; all $k$ exact phases would then lie in the forbidden arc, a contradiction. Hence every block of $k$ complete rounds has either $b\ne M$ or clipping at least $\eta$.
+
+Set
+
+$$
+\kappa_0=\frac12-\frac{v_0^*}{p}>0,\qquad
+\gamma=\min\left(v_0^*\left(1+\frac qp\right),(v_1^*-v_0^*)D_1\right)>0,\qquad
+\rho=\min(\gamma,\kappa_0\eta)>0.
+$$
+
+By (98.4), a complete block pays at least $\rho$ after the telescoping term, and all clipping pays at least $\kappa_0$ per unit. If $t$ is the number of complete rounds and $Z$ total clipping, then the displacement identity gives
+
+$$
+n\le D_0t+O_R(1)+KZ,\qquad K=\max\left(\frac1p,\frac q{p\epsilon}\right).
+\tag{98.8}
+$$
+
+Indeed $b\le M+z_B/\epsilon$ in each round and $pa\le2R+qb+z_A$ after summing displacements; the two loop-only pieces obey the same estimate. Also
+
+$$
+\mathcal L(w)-v_0^*n\ge \rho\left\lfloor\frac tk\right\rfloor+\kappa_0Z-O_R(1).
+\tag{98.9}
+$$
+
+For large $t$, replace the floor by $t/(2k)$. Equations (98.8)--(98.9) imply, for example, any
+
+$$
+0<\Delta_R<\frac12\min\left(\frac\rho{2kD_0},\frac{\kappa_0}{K}\right)
+$$
+
+is valid after enlarging the bounded term. Taking limiting rates proves (98.7), uniformly for every word from the prescribed start and with the original offline Bob minimum. $\square$
+
+### 98.5. Source, replay and scope
+
+The owner-approved source inputs are exact-width.txt (SHA-256 e8be335383c04125645ae765c7c344cd729873fa377b6433803f8a92869c0f43), replay.py (5948cd615e457894ce693f1bc311c7bd34765c21e080af608caabbdb7d98c7dd), and replay-output.txt (fd07f44b5ee5a5794172970cc60208f200e59467dd36a51fa7ac329fa0eb8143). The replay was executed with exact $a+b\sqrt2$ arithmetic and its stdout matched the supplied output byte for byte. It checks the 400-round uncut sector, the clipped nine-edge cycle, 231 literal physical words through horizon five, and 1,001 distinct mixed phases. Those finite checks corroborate the recurrence; (98.2), the periodic exclusion, and the strict gap are the all-word arguments above.
+
+This is an ordinary mathematics append. It preserves the earlier manuscript bytes, authorship, numbering, source metadata, and licenses. It does not assert Lean verification, universal quadratic-field membership, or a solution of unrestricted Q6.1/Q6.2. The new claims remain outstanding for owner review.
+

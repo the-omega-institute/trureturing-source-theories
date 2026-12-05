@@ -1,0 +1,94 @@
+**theorem 99.1 (Exact threshold, including equality).** If
+$p/q\notin\mathbb Q$, then
+
+$$
+\{(v,x):\text{reachable from }(v_*,0)\}\text{ is finite}
+\quad\Longleftrightarrow\quad L<p+q.
+$$
+
+In this finite regime, exact breadth-first search on the original
+physical transitions terminates, and
+
+$$
+V_R=\max_{\gamma\text{ reachable directed cycle}}
+\frac{1}{|\gamma|}\sum_{e\in\gamma}g_e(x_e)\in K.
+$$
+
+It decides every closed threshold comparison in $K$, including equality,
+and produces an eventually periodic attaining original Alice word.
+For $p/q\in\mathbb Q$, reachability is finite at every finite width,
+and the same exact computation and attainment conclusions hold.
+
+Proof. First assume $p/q$ irrational and $L<p+q$. Decompose any legal
+path into maximal stretches of uncut steps, separated by strict clips.
+Each uncut stretch starts at one of the three seeds
+
+$$
+(v_*,0),\qquad (A,R),\qquad (B,-R).
+$$
+
+Landing exactly on a guard endpoint is uncut. Switches preserve $x$
+and never clip. If $L<q$, an uncut segment contains no $b$ loop.
+Otherwise put $r=L-q\in[0,p)$. Immediately before any uncut $b$ loop,
+its upper deficit $u=R-x$ satisfies $0\le u\le r$. Between successive
+such loops only switches and some $a$ loops intervene, so
+
+$$
+u_{j+1}\equiv u_j+q\pmod p.
+$$
+
+Rotation by $q$ on $\mathbb R/p\mathbb Z$ is irrational. No orbit can
+remain forever in the proper closed arc $[0,r]$. More strongly, there
+is a uniform finite $k$ such that no $k$ consecutive phases all belong
+to that arc: inverse translates of its open complement cover the
+circle, and compactness supplies a finite initial subcover. This is
+effective in $K$: enumerate $k$ and test coverage by the first $k$
+open translates using their exact endpoints, including the circle cut
+and endpoint membership. Density guarantees termination. Hence every
+uncut segment has at most $b_{\max}=k-1$ negative loops; for $L<q$ set
+$b_{\max}=0$.
+
+At every prefix of such a segment, if $a,b$ count its positive and
+negative loops, then
+
+$$
+x=x_{\rm seed}+pa-qb,\qquad |pa-qb|\le L,\qquad
+0\le b\le b_{\max},\quad
+0\le a\le\left\lfloor\frac{L+qb_{\max}}p\right\rfloor.
+$$
+
+There are therefore only finitely many possible $x$ from these three
+seeds and two Alice vertices. Arbitrarily long switch-only stretches
+add no new profiles. The finitely many clipped outputs are already
+seeds. This proves finiteness without restricting legal words.
+
+Run BFS from $(v_*,0)$, retaining both outgoing duration-one edges at
+every reached profile, with the displayed exact update and gain.
+This explores precisely the reachable weighted graph, including strict
+clips, endpoint ties, empty loop runs, and every switch. Cycle deletion
+bounds any length-$n$ gain by $n$ times its maximum cycle mean plus a
+fixed graph-dependent error. A finite path to a maximizing cycle,
+followed by its repetition, attains that mean; incomplete traversals
+have bounded error. Bob's terminal correction has magnitude at most
+$R/2$. These errors vanish after division by $n$ at fixed $R$, proving
+the formula and eventual periodic attainment. All arithmetic and
+comparisons are exact in $K$.
+
+Conversely let $L\ge p+q$, put $H=(p+q)/2$, and work in the half-open
+band $[-H,H)\subseteq[-R,R]$, which contains $0$. At phase $x$ choose
+$a$ if $x<H-p$ and $b$ otherwise, first using the appropriate original
+switch if necessary. Switches cost one physical step and leave $x$
+unchanged. The chosen loop sends $x$ to $x+p$ or $x-q$, respectively,
+and remains uncut. At the branch tie $x=H-p$ the negative loop lands
+exactly at $-H$; the positive branch approaches but excludes $H$.
+The successive loop phases are addition of $p$ modulo $p+q$.
+Irrationality makes them all distinct. This gives infinitely many
+reachable physical profiles already at $L=p+q$, independently of the
+two switching costs.
+
+Finally, for rational $p/q$ choose $h>0$ in $K$ with
+$p,q\in h\mathbb Z$. Every uncut segment lies in one of
+$h\mathbb Z$, $R+h\mathbb Z$, or $-R+h\mathbb Z$. Each has finite
+intersection with $[-R,R]$. The same seeds, BFS, and cycle argument
+apply at every finite width. This completes the proof.
+

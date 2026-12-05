@@ -1,0 +1,30 @@
+**corollary 99.2 (A finite irrational example).** For
+$p=1$, $q=\sqrt2$, $R=1$ and $c_A=c_B=1/2$, the replay fixture has
+14 reachable profiles and 28 transitions. Exact cycle comparison in
+the real embedding of $K$ gives
+
+$$
+V_1=\frac{2\sqrt2-7}{18}.
+$$
+
+Starting at $A$, the prefix $a$ reaches $(A,1)$. The nine-edge period
+$(s_{AB}bs_{BA}a)^2a$ follows the profile cycle
+
+$$
+\begin{aligned}
+(A,1)&\to(B,1)\to(B,1-\sqrt2)\to(A,1-\sqrt2)\\
+&\to(A,2-\sqrt2)\to(B,2-\sqrt2)\to(B,2-2\sqrt2)\\
+&\to(A,2-2\sqrt2)\to(A,3-2\sqrt2)\to(A,1).
+\end{aligned}
+$$
+
+Its four switches lose $2$ in total, and its final $a$ loop is the
+only clip, losing $(3-2\sqrt2)/2$. Its mean gain is therefore
+$(2\sqrt2-7)/18$; exact computation on the reachable graph certifies
+that no cycle has larger mean. From a $B$ start a single initial
+switch suffices. Here $q\le L=2<p+q$: opposite shifts of rational rank
+two coexist with finite physical reachability.
+
+
+When $M=0$, the loop-free alternating switch word attains the candidate $-C/2$ of Theorem 98.2 for every $L<q$. This adds the switch-only endpoint to the range of that value formula.
+

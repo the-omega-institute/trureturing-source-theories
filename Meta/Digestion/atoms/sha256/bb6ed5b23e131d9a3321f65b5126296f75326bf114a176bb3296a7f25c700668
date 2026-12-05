@@ -1,0 +1,19 @@
+**Theorem 98.2 (Both attained branches).** If $r\ge p$ and $v_0^*\le\min(p/2,v_1^*)$, then
+
+$$
+V_R(v_0)=-v_0^*.
+\tag{98.5}
+$$
+
+If $L/p$ is an integer, then the second branch is attained from every prescribed start whenever $v_1^*\le\min(p/2,v_0^*)$, and in the tie case $r\ge p$ and $L/p\in\mathbb Z$ one has $V_R(v_0)=-v^*$.
+
+**Proof.** A fixed finite connector reaches $A$ and changes the normalized payoff by $O_R(1)$. Staying on the positive loop gives rate $-p/2$, so it realizes the first candidate whenever that candidate is minimal. For the sharper realization, execute maximal uncut positive sweeps and maximal uncut negative sweeps. Just before each negative sweep put $u=R-x\in[0,p)$. Since $r\ge p$, exactly $M$ negative loops are uncut; the following positive sweep returns to the same band. Over $t$ rounds, the clipping is zero and the displacement telescopes, so the average duration is
+
+$$
+2+M+\frac{qM}{p}=D_0.
+$$
+
+Both switches cost $C$, giving rate $-C/D_0=-v_0^*$. The finite prefix from $x=0$ and any prescribed starting vertex is harmless.
+
+If $L/p\in\mathbb Z$, start a round at $A$ and $x=-R$. Take $L/p$ positive loops, both switches, and $M+1$ negative loops. The word returns to $x=-R$; its only clipping is the final amount $\epsilon$, so its loss is $C+\epsilon/2$ over $D_1$ edges and its rate is $-v_1^*$. A finite negative sweep and switch reaches this entry point from $x=0$ and from either prescribed vertex. Combine these lower bounds with (98.3). $\square$
+

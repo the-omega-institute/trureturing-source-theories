@@ -1,0 +1,33 @@
+## 99. Sharp physical-profile threshold for two constant-speed components
+
+We continue §98 in the two-component model of §97. Put
+$K=\mathbb Q(\sqrt2)$, $0<p\le q$, $R>0$, and $L=2R$, with all
+parameters in $K$. Alice has vertices $A,B$, loops $a,b$ with
+$(d,t)=(p,0),(-q,0)$, and switches $s_{AB},s_{BA}$ with
+$(d,t)=(0,-c_A),(0,-c_B)$, where $c_A,c_B>0$. Every edge has duration
+one. Her initial vertex $v_*$ is fixed and her terminal vertex is free.
+Bob has the complete two-state graph, including loops, and chooses
+his whole path offline with both endpoints free. An edge $(d,t)$ has
+physical payoff matrix
+
+$$
+M_{d,t,R}=\begin{pmatrix}
+t+d/2&t+d/2+R\\
+t-d/2+R&t-d/2
+\end{pmatrix}.
+$$
+
+Start Bob's min-plus row at $(A_0,A_1)=(0,0)$. With
+$x=A_0-A_1$ and $m=(A_0+A_1)/2$, the exact update and word score are
+
+$$
+x'=\operatorname{clip}_{[-R,R]}(x+d),\qquad
+ g_e(x)=m'-m=t-\frac{|x+d-x'|}{2},\qquad
+ F(w)=m-\frac{|x|}{2}.
+$$
+
+Thus $F(w)$ is the minimum over all Bob paths for that original Alice
+word. Write $V_R=\lim_{n\to\infty}n^{-1}\max_{|w|=n}F(w)$, taking the
+horizon limit at fixed $R$. A physical projective profile is $(v,x)$,
+including Alice's current vertex.
+
