@@ -1,0 +1,36 @@
+**Theorem 101.1 (all-rank marginal-coupled finite bound).** Let $x_1,\ldots,x_4\ge0$ be the eigenvalues of $X$, with $\sum_i x_i^2=1$. For each of the 24 permutations $\pi$ placing them in slots $(w,c)\in\{0,1\}^2$, put
+
+$$
+s_\pi=x_{\pi(0,0)}^2+x_{\pi(1,0)}^2,\qquad
+u_{\pi,c}=\sqrt a\,x_{\pi(0,c)}+\sqrt b\,x_{\pi(1,c)}.
+$$
+
+In the convex hull of $(s_\pi,u_{\pi,0},u_{\pi,1})$, intersect the first coordinate with the actual $s$. Let $M(x;s)$ be the maximum of $u_0^2+u_1^2$ on this nonempty section and put $d=1-M(x;s)$. Then $0\le d\le1$ and every such state, including ranks 1–4, repeated eigenvalues and complex eigenframes, satisfies
+
+$$
+E_w\ge p\ge1+d-\sqrt{1+d^2}\ge d-d^2/2.\tag{101.4}
+$$
+
+The maximum is obtained among the input points with $s_\pi=s$ and all pair-segment intersections whose first coordinates bracket $s$. If the actual warm occupation is retained by adjoining $w_\pi=x_{\pi(0,0)}^2+x_{\pi(0,1)}^2$ and sectioning at $(s,w)$, the same bound holds with the resulting smaller maximum; at most three placements are needed for each candidate vertex.
+
+Proof. Choose a cold eigenbasis of the same $\sigma$, with $s$ first, and keep the original warm occupation basis. If $v_i$ is an orthonormal eigenbasis of $X$, the squared overlaps $B_{(w,c),i}=|\langle w,c|v_i\rangle|^2$ are doubly stochastic. The diagonals of $X$ and $\rho=X^2$ are respectively $Bx$ and $Bx^2$ with the same $B$. Birkhoff's theorem expresses $B$ as a convex combination of permutation matrices. With the same weights the actual point $(s,(T_0)_{00},(T_0)_{11})$ belongs to the stated section. This also proves nonemptiness at spectral ties and $s=1/2$, for any chosen marginal eigenbasis. Weighted Cauchy–Schwarz gives $u_{\pi,0}^2+u_{\pi,1}^2\le\sum_i x_i^2=1$; convexity gives the same on their hull, so $d\in[0,1]$.
+
+The simplex weights have constraints $\sum t_\pi=1$ and $\sum t_\pi s_\pi=s$. A vertex has support at most two: with three positive weights the corresponding two-row columns are linearly dependent, giving a nonzero feasible perturbation in both signs. The compact weight polytope is the convex hull of its vertices, and the objective is convex. Thus its maximum occurs at an image of a vertex. Equal first coordinates at $s$ need only their endpoints. With the extra warm constraint the same argument has three rows and support at most three.
+
+In this cold eigenbasis let $u_c=(T_0)_{cc}$ and $R=\sigma-T_0^2\succeq0$, $\operatorname{Tr}R=p$. Since $\sigma$ is diagonal,
+
+$$
+(u_0+u_1)|(T_0)_{01}|=|(T_0^2)_{01}|=|R_{01}|\le p/2,
+\qquad (u_0+u_1)^2\ge\operatorname{Tr}T_0^2=1-p.
+$$
+
+The second inequality follows from $u_0u_1\ge|(T_0)_{01}|^2$, by positivity of $T_0$. For $p<1$,
+
+$$
+1-p=u_0^2+u_1^2+2|(T_0)_{01}|^2\le1-d+\frac{p^2}{2(1-p)}.
+$$
+
+Hence $p^2-2(1+d)p+2d\le0$, yielding the lower root in (101.4). Finally $\sqrt{1+d^2}\le1+d^2/2$. The case $p=1$ is immediate. $\square$
+
+Birkhoff is an inherited result, already provided by Mathlib's `doublyStochastic_eq_convexHull_permMatrix` in [Mathlib/Analysis/Convex/Birkhoff.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Analysis/Convex/Birkhoff.lean). This appendix supplies the coupled use of the same overlap matrix and the subsequent bounds as analytic proofs; it supplies no new Lean declaration. The convex hull relaxes physical compatibility, so its exact scalar maximum is not an assertion that each maximizing point is physically realizable with the full marginal.
+

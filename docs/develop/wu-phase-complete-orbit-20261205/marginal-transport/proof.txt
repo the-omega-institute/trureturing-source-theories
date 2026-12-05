@@ -1,0 +1,185 @@
+Marginal-constrained spectral bounds for the physical Wu cubic deficit
+
+Use Wu arXiv:2610.33686v1, (3.54)–(3.55), at root odds (2,16) and
+exponent 3. Work in warm-first occupation order 00,01,10,11. Put
+a=1/9, b=8/9, d_w=diag(a,b), d_c=diag(1,4096)/4097,
+J_w=e⊗I, J_c=Z⊗e, e=|0><1|, Z=diag(1,−1).
+For the trace-one complex PSD state ρ write E_w,E_c for the original
+normalized signed energies. Put α=255/(1456 log 2), θ=71/156,
+γ=9/(4·4097), D=d_w⊗d_c and Δ=E_w+E_c−αD_rel(ρ||D).
+Write σ=Tr_w ρ, s=λ_min(σ), q=σ_00, and τ=Tr_c ρ.
+The source energies and constants agree with the pinned Theory
+WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER §§44–45. Let
+X=√ρ=[[A,C],[C*,B]] in warm blocks, T=√a A+√b B and
+W=√b A−√a B. Set p=1−Tr T². The inherited square-root bound is
+E_w≥2(||C||²_HS+||W||²_HS)≥p, and
+σ=T²+W²+CC*+C*C. These identities cover rank loss.
+
+1. A finite bound preserving the actual marginal and all spectral ties
+
+Let x_i≥0 be the eigenvalues of X and Σ_i x_i²=1. Use a cold eigenbasis
+of the same σ, ordered with s first, and the original warm occupation
+basis. For each of the 24 placements π of the x_i in the four slots
+(w,c), w,c∈{0,1}, form the real point (s_π,u_(π,0),u_(π,1)) by
+  s_π = x_(π(0,0))²+x_(π(1,0))²,
+  u_(π,c) = √a x_(π(0,c))+√b x_(π(1,c)).
+In the convex hull of these points intersect the plane of first
+coordinate s. Let M(x;s) be the largest u_0²+u_1² in this section.
+It can be computed exactly using the points with s_π=s and all
+segment intersections from pairs whose first coordinates bracket s.
+When two first coordinates coincide at s the two endpoints suffice.
+Indeed the section is the image of the simplex weights with two
+linear equations Σt_π=1 and Σt_π s_π=s. A vertex has support at most
+two, by affine dependence of three columns. Convexity then places a
+maximum of u_0²+u_1² on an image of one of these vertices.
+
+The actual diagonal entries u_0,u_1 of T and the actual s lie in
+this section. In fact the squared overlaps between an eigenbasis of
+X and the chosen product basis form one doubly stochastic matrix.
+Its multiplication by x and by x² gives respectively the diagonals
+of X and ρ in the SAME basis. Birkhoff–von Neumann decomposes this
+matrix into a mixture of permutations and produces the stated point
+with common weights. Repeated eigenvalues and choices of cold
+eigenbasis at s=1/2 cause no change in this argument. Each input
+point has u_0²+u_1²≤1 by the weighted Cauchy–Schwarz inequality.
+Thus d=1−M(x;s) lies in [0,1]. In this basis D_c'=σ−T² is PSD
+with trace p. Since σ is diagonal and T is PSD,
+  (u_0+u_1)|T_01|=|(T²)_01|=|(D_c')_01|≤p/2.
+Also (u_0+u_1)²≥Tr T²=1−p. If p<1, put these bounds into
+  1−p=u_0²+u_1²+2|T_01|²≤M(x;s)+p²/[2(1−p)].
+Solving the resulting quadratic gives the valid energy bound
+  E_w ≥ p ≥ 1+d−√(1+d²) ≥ d−d²/2.                     (1)
+The same conclusion is immediate at p=1. It stays valid at every
+rank and spectral tie. The formula defines a certified lower bound
+using the actual joint spectrum and cold marginal simultaneously.
+
+One can impose the actual warm occupation w=τ_00 in the same hull by
+adjoining the coordinate w_π=x_(π(0,0))²+x_(π(0,1))² and taking its
+section at (s,w). Now weights at a vertex have support at most three.
+All proofs of (1) carry over with that smaller maximum. These are
+finite scalar bounds. Birkhoff's theorem is already supplied by
+Mathlib's doublyStochastic_eq_convexHull_permMatrix in
+Mathlib/Analysis/Convex/Birkhoff.lean; no new Lean proof is claimed.
+For the thermal spectrum in section 2, the minimum warm energy on
+the whole isospectral orbit is exactly zero: d_w tensored with any
+pure cold state has that spectrum and E_w=0, while E_w is always
+nonnegative. Thus a lower bound using only this spectrum cannot
+force positive warm energy. Bound (1) retains the actual marginal.
+
+2. A sharp scalar section for one thermal rank-two spectrum
+
+Fix spec ρ=(b,a,0,0), the spectrum of warm Gibbs and a pure cold state.
+Put k=(9−√8)/8. For 0≤s≤23/1000 the exact hull maximum in §1 is
+  M=(s)²+(1−ks)²,
+  d=2ks−(1+k²)s².                                      (2)
+For a permutation, the first coordinate is one of 0,a,b,1.
+At these levels the coordinatewise maxima of the nonnegative
+pair (u_0,u_1) are respectively
+  (0,1), (√8/9,8/9), (8/9,√8/9), (1,0).
+Each is a permitted placement. For s<a, an optimizing vertex
+can use only level zero as its lower endpoint. Its upper endpoint
+is a,b,or 1. These three intersections yield respectively
+  (√8 s,1−s), (s,1−ks), (s,1−s).
+The middle point dominates the third since k<1. Its squared norm
+minus that of the first is 2(1−k)s−(8−k²)s²≥0 since
+3/4<k<4/5 and 8s≤184/1000<2/5. The case s=0 follows directly.
+This proves (2). The exact spectra-only residual for this spectrum
+is zero because d_w tensored with a rank-one cold state attains zero.
+
+As 77/100<k<4/5, (1)–(2) imply on this whole s range
+  E_w ≥ (77/50)s−3s².                                  (3)
+Indeed d≤2ks and d−d²/2≥2ks−(1+3k²)s². For any
+11/2000≤s≤23/1000, (3) is at least its value at 11/2000 and
+  θ[(77/50)(11/2000)−3(11/2000)²]>243/64000.
+At q≤1/5, the inherited signed bound of Theory §44 is
+Δ>θ E_w−243/64000, using the nonnegative physical warm gain.
+Hence Δ>0 for this sector at every physical eigenframe. For
+s≥23/1000 and q≤1/5 use Theorem 45.2. For q≥1/5 the established
+complete occupation sectors cover all ranks and frames. This
+proves positive deficit on the entire isospectral family with
+s≥11/2000.
+
+3. An entropy and rank estimate reaching the low near-diagonal sector
+
+For the same thermal rank-two spectrum there is also a direct
+certificate when s≤11/2000 and 0≤q−s≤1/400. The gap is strict
+including q=s=0. This proof uses the cold mixed traces on the
+actual rank-two support and handles arbitrary complex phases.
+
+Let x=λ_min(τ). In a cold eigenbasis, the warm block A_1 of ρ at
+the cold eigenvalue 1−s is a two-by-two compression. By min–max,
+λ_min(A_1)≤λ_2(ρ)=a. The other warm block A_0 has trace s, so
+x≤λ_min(A_1)+||A_0||≤a+s. By concavity of binary entropy, S(τ)−S(ρ)=h(x)−h(a)
+≤log(8)(x−a)≤log(8)s. Lieb's joint trace concavity for
+Tr(U^r J_w V^(1−r) J_w*) at r=1/3 and 2/3 implies that each
+mixed trace is concave in ρ on setting U=V=ρ. The other energy
+term is linear and both mixed traces have negative coefficients.
+Thus the actual E_w is convex, including singular matrices by
+continuity. Every cold conjugation commutes with J_w, so it fixes
+E_w. Averaging the four cold Pauli conjugations gives τ⊗I/2.
+For τ⊗I/2 the linear trace factors by Tr(I/2)=1. In each mixed
+trace the cold factors are (I/2)^r and (I/2)^(1−r), whose product
+again has trace one. Thus the energy there is exactly the one-mode
+E_w(τ), with the same γ for warm root odds 2. Jensen gives
+E_w(ρ)≥E_w(τ).
+Using Wu's exact one-mode inequality for τ and the reference d_w,
+α D_rel(τ||d_w)≤(1−θ) E_w(τ)≤(1−θ) E_w(ρ).
+Consequently, using S(ρ)=h(a),
+  E_w(ρ)−α(w−a)log 8 ≥ θ E_w(ρ)−α(log 8)s.
+The original relative entropy is exactly
+  D_rel(ρ||D)=(w−a)log 8+log(1+16^(−3))+3q log 16.
+
+For cold energies put P=J_c J_c*, the empty-site projector. In
+the actual support eigenbasis write u_i=<ψ_i,Pψ_i>, with positive
+masses λ_i∈{a,b}. Since the squared J_c row restricted to the
+support sums to at most u_i,
+  Tr(ρ^(2/3)J_c ρ^(1/3)J_c*)≤b^(1/3)Σ_i λ_i^(2/3)u_i≤2q,
+  Tr(ρ^(1/3)J_c ρ^(2/3)J_c*)≤b^(2/3)Σ_i λ_i^(1/3)u_i≤4q.
+Thus E_c≥γ[1+3519q]. Put c0=γ−α log(1+1/4096) and
+κ=α·12 log 2−3519γ. Combining gives
+  Δ≥c0−κ(q−s)+[θ(77/50)−α log 8−κ]s−3θ s².             (4)
+Here κ∈(0,17/100), the bracket is strictly positive by rational
+comparison, and c0>48/100000 follows from log 2>2/3 and
+log(1+x)<x. Hence for the claimed s and q−s,
+  Δ > 48/100000 − (17/100)(1/400) − 3θ(11/2000)² > 0.
+Together with §2 this gives a single all-frame rank-two slice
+result any time q−s≤1/400, plus all q if s≥11/2000. The proof
+uses thermal joint spectrum in both entropy and mixed traces.
+
+4. An exact coherent state in the original incomplete occupation range
+
+Take s=1/1000 and
+  ψ= i√(s/b)|00> + √(1−s/b)|11>,
+  ρ=b|ψ><ψ|+a|01><01|.
+It is a physical complex rank-two state with s=q, warm occupation
+w=a+s, and joint spectrum (b,a,0,0). For J_w the only nonzero
+within-support entry goes from ψ to |01>, with squared modulus
+1−s/b. The actual warm energy is exactly 9s/4.
+The threshold θ·E_w>243/64000 therefore fails for this state,
+whereas (4) certifies strict positivity. The spectra-only
+thermal distance is zero, and (1) gives a positive lower bound.
+It is within the unresolved occupation window but in the newly
+certified sector.
+
+The full residual occupation window still allows other joint spectra
+and s<11/2000 with q−s>1/400. The present result is an analytic
+physical slice of the original two-mode cubic problem.
+
+Publication references (5 December 2026)
+
+Jinsong Wu, arXiv:2610.33686v1, Theorem 3.1 and (3.54)–(3.55):
+https://arxiv.org/html/2610.33686v1#S3.E54
+The inherited conditional warm/θ bound is in §44, and the square-root
+energy and marginal identities are in §45.2, of the published volume
+WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md. Its §§40.1,42.2,44.3
+provide the complete q≥1/5 occupation sectors. The same-marginal
+entropy argument in section 3 above is supplied here in full.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/dec8be9f58a8731f6506329d1f9d3af944efc3f1/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md
+
+This publication replaces the draft's unpublished predecessor pointer
+by the direct zero-spectrum argument and spells out the compression
+step. The new hull, closed scalar slice and thermal rank-two bounds
+are repository-derived research proofs; Birkhoff, entropy concavity,
+min–max and Wu's one-mode inequality are inherited inputs. The exact
+replay is retained without modification. The unrestricted two-mode
+cubic problem and full Conjecture 3.14 remain open.

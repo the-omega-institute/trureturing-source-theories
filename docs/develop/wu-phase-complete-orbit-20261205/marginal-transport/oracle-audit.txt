@@ -1,0 +1,169 @@
+Independent audit: Wu cubic deficit at root odds  $(2,16)$ Verdict: the spectral-permutation argument in §1 is mathematically sound, including rank loss and repeated eigenvalues. The rank-two scalar reduction in §2 is also consistent with the stated formulas. There are, however, several important points in §3 that need additional justification before the claimed physical rank-two sector can be regarded as proved.The most consequential issue is the passage from the warm energy of  $\rho$  to that of its warm marginal  $\tau$ . Convexity and unitary averaging must be established for the actual cubic functional, not inferred merely from its notation or from convexity of relative entropy.I distinguish below between verified algebraic implications, arguments that need a lemma, and the precise coverage boundary.1. Shared spectral permutation bound (§1)ValidI find no gap in the central convex-hull construction.Let  $P_\pi=(s_\pi,u_{\pi,0},u_{\pi,1})$ . The relevant polytope is
+$$\mathcal P_s=
+\left\{t_\pi\geq0:
+\sum_\pi t_\pi=1,\quad
+\sum_\pi t_\pi s_\pi=s\right\}.$$
+It has two independent equality constraints. Every vertex therefore has support of size at most two. Since
+$$f(u_0,u_1)=u_0^2+u_1^2$$
+is convex, its maximum on the image of this polytope is attained at an image of a vertex. Thus enumerating the points at level  $s$  and the pairwise bracketing intersections is sufficient.There is no need for the maximizing point to be unique.The Birkhoff argument is also correct. If  $U$  is the unitary eigenframe of  $X$ , then
+$$P_{ij}=|U_{ij}|^2$$
+is doubly stochastic. In the common product basis,
+$$\operatorname{diag}(X)=P x,\qquad
+\operatorname{diag}(\rho)=P(x_i^2).$$
+The same  $P$  gives both sets of diagonal entries. This common-matrix requirement is important, and the proposed proof meets it. The argument does not require simple eigenvalues or a unique eigenbasis.Off-diagonal estimateWrite
+$$D_c'=\sigma-T^2.$$
+The supplied identity gives  $D_c'\geq0$ , and
+$$\operatorname{Tr}D_c'=p.$$
+For a positive  $2\times2$  matrix,
+$$|(D_c')_{01}|\leq \frac p2.$$
+Since  $\sigma$  is diagonal in the chosen cold basis,
+$$(T^2)_{01}=-(D_c')_{01}.$$
+Also,
+$$(T^2)_{01}=(T_{00}+T_{11})T_{01}.$$
+Consequently,
+$$(u_0+u_1)|T_{01}|\leq p/2.$$
+Using
+$$(u_0+u_1)^2\geq \operatorname{Tr}T^2=1-p$$
+gives exactly
+$$1-p\leq M(x;s)+\frac{p^2}{2(1-p)}.$$
+For  $d=1-M$ , this implies
+$$p\geq 1+d-\sqrt{1+d^2}
+\geq d-\frac{d^2}{2}.$$
+The quadratic-root choice is the smaller root, as required. The inequality remains valid at  $p=1$  by treating that case separately.Verdict on §1: the advertised bound
+$$\boxed{E_w\geq d-\frac{d^2}{2}}$$
+is justified under the inherited square-root estimate.The additional warm-coordinate constraint also has the correct support bound: three independent affine constraints imply vertex support at most three. The argument does not, however, establish that this stronger hull has a computational advantage without an actual enumeration.2. Rank-two scalar section (§2)Valid, subject to the stated spectrumFor the spectrum
+$$x=(\sqrt b,\sqrt a,0,0),$$
+the possible first coordinates are  $0,a,b,1$ .For  $0\leq s<a$ , the lower endpoint is necessarily the level-zero point. The three candidate upper levels give
+$$(\sqrt8s,1-s),\qquad
+(s,1-ks),\qquad
+(s,1-s).$$
+The middle candidate dominates the third because  $k<1$ .For the first candidate, the difference of squared norms is
+$$2(1-k)s-(8-k^2)s^2.$$
+The proposed bounds  $3/4<k<4/5$  and  $8s\leq184/1000$  make this nonnegative. Thus the exact maximum is indeed
+$$M=s^2+(1-ks)^2,$$
+and
+$$d=2ks-(1+k^2)s^2.$$
+I find no missing permutation or additional hull vertex in this calculation.The subsequent relaxation is also valid:
+$$d-\frac{d^2}{2}
+\geq 2ks-(1+3k^2)s^2
+\geq \frac{77}{50}s-3s^2.$$
+The function on the right is increasing throughout the stated interval, since its derivative is
+$$\frac{77}{50}-6s>0.$$
+The numerical threshold is deliberately tight, but its margin is positive:
+$$\frac{71}{156}
+\left[
+\frac{77}{50}\frac{11}{2000}
+-3\left(\frac{11}{2000}\right)^2
+\right]
+>
+\frac{243}{64000}.$$
+Therefore, assuming the inherited §44 estimate applies with the stated normalization, the sector
+$$\boxed{
+\operatorname{spec}(\rho)=(8/9,1/9,0,0),\
+s\geq11/2000,\
+q\leq1/5
+}$$
+is certified.The separate  $q\geq1/5$  and  $s\geq23/1000$  coverage is inherited from the stated Theory §45 results, not newly established by this calculation.3. Entropy and cold rank-two estimates (§3)This is the most important new argument. Its scalar estimates are sound, but the functional comparison needs a precise justification.3.1 The marginal entropy estimateLet  $A_1$  be the compression onto the warm subspace associated with cold eigenvalue  $1-s$ .Cauchy interlacing gives
+$$\lambda_{\min}(A_1)\leq\lambda_2(\rho)=a.$$
+The other cold block has trace  $s$ . Therefore
+$$x=\lambda_{\min}(\tau)\leq a+s.$$
+Binary entropy is concave, and its tangent at  $a=1/9$  gives
+$$h(x)-h(a)
+\leq h'(a)(x-a)
+=\log 8\,(x-a)
+\leq s\log8.$$
+This is valid even when  $x<a$ ; no assumption that  $x\geq a$  is needed.3.2 The cubic mixed-trace boundsThe two inequalities
+$$\operatorname{Tr}(\rho^{2/3}J_c\rho^{1/3}J_c^*)
+\leq 2q$$
+and
+$$\operatorname{Tr}(\rho^{1/3}J_c\rho^{2/3}J_c^*)
+\leq 4q$$
+have the correct orientation.Indeed, with the support eigenvectors  $\psi_i$ ,
+$$u_i=\langle\psi_i,J_cJ_c^*\psi_i\rangle,$$
+the restricted row sums obey
+$$\sum_{j:\lambda_j>0}
+|\langle\psi_i,J_c\psi_j\rangle|^2
+\leq u_i.$$
+The first estimate follows from
+$$b^{1/3}\lambda_i^{2/3}
+\leq 2\lambda_i,$$
+and the second from
+$$b^{2/3}\lambda_i^{1/3}
+\leq4\lambda_i,$$
+for both  $\lambda_i=a,b$ .Since
+$$q=\sum_i\lambda_i u_i,$$
+the two constants are exactly justified. In particular, the second estimate does not require replacing  $J_cJ_c^*$  by  $J_c^*J_c$ .3.3 The unresolved functional comparisonThe proposed implication is
+$$E_w(\rho)\geq E_w(\tau).
+\tag{5}$$
+The intended argument is cold-unitary averaging:
+$$\rho\longmapsto \tau\otimes I_c/2.$$
+This requires three precise facts: $E_w$  is convex on the entire complex PSD state space, including singular states. $E_w$  is invariant under conjugation by every cold unitary  $I_w\otimes U_c$ , since those unitaries commute with  $J_w$ .The normalization of the one-mode energy satisfies
+\[
+E_w(\tau\otimes I_c/2)=E_w(\tau).
+\]If these are proved for the actual Wu functional, Jensen's inequality establishes (5).The statement that  $E_w$  is convex is not, by itself, a proof of all three facts. In particular, one should not silently substitute a different normalized Wigner–Yanase–Dyson functional for the original signed energy.This is a repairable proof obligation, not a demonstrated counterexample. It is important because the subsequent entropy comparison depends on it.The exact relative entropy identity is correct:
+$$D_{\rm rel}(\rho\Vert D)
+=(w-a)\log8+
+\log(1+16^{-3})+3q\log16.$$
+Given (5) and the inherited one-mode inequality, the resulting estimate (4) follows with the displayed signs.3.4 Rational constants and strict positivityThe rational comparisons are consistent.In particular,
+$$\alpha\,12\log2=\frac{765}{364},$$
+so
+$$\kappa=
+\frac{765}{364}
+-\frac{31671}{16388}.$$
+This gives
+$$0<\kappa<\frac{17}{100}.$$
+Also,
+$$c_0=\gamma-\alpha\log(1+1/4096)
+>\frac{48}{100000}.$$
+The remaining coefficient satisfies
+$$\frac{71}{156}\frac{77}{50}
+-\alpha\log8-\kappa>0.$$
+The last comparison is close, but the stated bounds suffice.Thus, conditional on the functional comparison (5), the final estimate is rigorous:
+$$\begin{aligned}
+\Delta
+&>
+\frac{48}{100000}
+-\frac{17}{100}\frac1{400}
+-3\frac{71}{156}
+ \left(\frac{11}{2000}\right)^2\\
+&>0.
+\end{aligned}$$
+The strictness is not lost at  $s=0$  or  $q=s$ . The positive constant  $c_0$  survives there.3.5 Rank and zero-eigenvalue handlingThere is no apparent hidden faithfulness assumption in the mixed-trace calculation.For the rank-two spectrum, only the two positive eigenvalues enter the sums. The zero eigenspace contributes zero to the fractional powers, and the restricted row sums remain bounded by the full row sums.This is an appropriate way to handle the singular state rather than introducing an unjustified limiting argument.The entropy estimate also works at the boundary because  $h$  extends continuously to zero.One detail worth preserving in a formal proof: define  $0^r=0$  for  $r>0$  explicitly and state that all spectral sums are over positive eigenvalues.4. Exact coherent physical fixture (§4)The state is genuinely physical:
+$$\rho=b|\psi\rangle\langle\psi|
++a|01\rangle\langle01|,$$
+with orthogonal unit vectors  $\psi,|01\rangle$ . Its eigenvalues are exactly
+$$(b,a,0,0).$$
+Its cold marginal has diagonal entries
+$$(q,1-q)=(s,1-s),$$
+and its warm marginal has
+$$w=a+s.$$
+Thus the fixture is exactly on the diagonal  $q=s$ , not merely close to it.For the warm lowering operator,
+$$\langle01|J_w|\psi\rangle
+=\sqrt{1-s/b}.$$
+The only nonzero within-support transition is the one specified in the question. This verifies the coherent-frame geometry and rules out an accidental use of a diagonal occupation state.At  $s=1/1000$ , the threshold comparison is
+$$\theta E_w
+=\frac{71}{156}\frac{9}{4000}
+<\frac{243}{64000},$$
+using the claimed exact value  $E_w=9s/4$ .Consequently, this state really does demonstrate why the earlier §44 warm-energy threshold cannot alone settle the entire small- $s$  region.There is one qualification: the matrix-element calculation independently verifies the transition amplitude, but the exact signed-energy value  $9s/4$  should be recorded as an explicit substitution into the original Wu energy formula. The supplied excerpt does not reproduce that formula, so I would not treat the numerical equality as independently derived merely from the transition amplitude.The stronger certificate (4), if its functional comparison is supplied, does cover this fixture.5. Coverage auditThe actual proved-or-conditional regions should be recorded separately.Let
+$$\mathcal S_2=\{\rho:\operatorname{spec}(\rho)=(8/9,1/9,0,0)\}.$$
+The claimed coverage is:RegionResultStatus $s\geq23/1000,\ q\leq1/5$ Theory §45.2Inherited $s\geq11/2000,\ s\leq23/1000,\ q\leq1/5$ Spectral sectionEstablished $q\geq1/5$ Existing occupation sectorsInherited $s\leq11/2000,\ q-s\leq1/400$ Entropy and rank-two estimateConditional on (5) $s<11/2000,\ q-s>1/400$ No result hereOpenThe resulting proposed theorem is therefore a theorem about the particular rank-two isospectral family, not a theorem about arbitrary four-dimensional states.Even after completing (5), it does not cover
+$$\boxed{
+s<\frac{11}{2000},
+\qquad q-s>\frac1{400},
+\qquad
+\rho\notin\mathcal S_2
+}$$
+or the corresponding rank-two states outside the certified near-diagonal region.This distinction matters: the spectral hull construction is general, but its sharp scalar evaluation is specific to the thermal rank-two spectrum.6. Recommended repairI would prioritize one reusable theorem rather than further numerical optimization.Cold-unitary averaging theorem for the original warm cubic energy.Let  $\mathcal H_w=\mathbb C^2$ ,  $\mathcal H_c=\mathbb C^2$ , and let
+$$J_w=e\otimes I_c.$$
+Prove that the original normalized warm energy satisfies
+$$\boxed{
+E_w\left(
+\int_{U(2)}
+(I\otimes U)\rho(I\otimes U^*)\,dU
+\right)
+\leq E_w(\rho).
+}$$
+Then explicitly establish
+$$E_w(\tau\otimes I_c/2)=E_w(\tau).$$
+The first statement follows from convexity and invariance, if both hold for the exact functional. The second is a normalization identity and should be checked directly.A particularly useful proof would express the original energy as a sum of convex Wigner–Yanase–Dyson skew-information terms, with the correct coefficients and normalization, and extend the argument continuously to singular PSD matrices.That would close the principal logical gap without requiring a new state-dependent estimate.Final verdict§1: Joint spectral hullPass§2: Rank-two scalar maximumPass§3: Entropy and rank estimatesConditional§4: Physical fixtureGeometry verifiedOverall: substantive progress, but not yet a complete unconditional proof of the claimed rank-two slice.My assessment:The shared spectral permutation bound is a genuine improvement. It preserves the joint spectral information and the actual cold marginal, rather than optimizing them independently.The exact rank-two section calculation is particularly valuable: it converts the general hull into an explicit quadratic with a usable strict margin.The cold mixed-trace estimates are sound and correctly exploit the actual rank-two support.The averaging argument is the principal proof obligation. It should be discharged at the level of the original Wu energy before declaring the near-diagonal sector closed.No conclusion about the remaining low- $s$ , off-diagonal region or the full cubic deficit follows from this work.Recommended research disposition: retain §§1–2 as established lemmas, retain the mixed-trace and rational-margin calculations in §3, and mark the rank-two near-diagonal theorem conditional until the exact convexity/averaging lemma and fixture energy substitution have been independently established.The most productive next step is to formalize the cold-unitary averaging identity for the original signed cubic functional, including its singular boundary.
+{"task_id": "b7d332f0-e981-4783-9d20-ae96f2faef69", "observed_model_switcher": "gpt_6_pro", "observed_model_effort": "pro"}

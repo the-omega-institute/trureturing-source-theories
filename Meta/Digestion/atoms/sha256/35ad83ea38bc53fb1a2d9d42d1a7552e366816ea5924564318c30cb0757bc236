@@ -1,0 +1,37 @@
+**Proposition 104.1 (coherent fixture beyond the energy-only threshold).** Put $s=1/1000$ and
+
+$$
+|\psi\rangle=i\sqrt{s/b}|00\rangle+\sqrt{1-s/b}|11\rangle,\qquad
+\rho=b|\psi\rangle\langle\psi|+a|01\rangle\langle01|.
+$$
+
+This is a physical complex rank-two state with joint spectrum $(b,a,0,0)$, cold marginal $\operatorname{diag}(s,1-s)$, and warm occupation $w=a+s$. It obeys $E_w=9s/4$, $E_c=\gamma(1+3963s)$ and $\theta E_w<243/64000$, but (103.4) certifies $\Delta>0$. It lies inside the previously incomplete full occupation-fiber range $1/10240<q<271/4000$ of occupation-transfer §64.
+
+Proof. In support order $(|01\rangle,|\psi\rangle)$, the restricted physical jumps are
+
+$$
+J_w\big|_{\rm supp}=\begin{pmatrix}0&\sqrt{1-s/b}\\0&0\end{pmatrix},\qquad
+J_c\big|_{\rm supp}=\begin{pmatrix}0&0\\-i\sqrt{s/b}&0\end{pmatrix}.
+$$
+
+The orthogonal support vectors have masses $a,b$, respectively. Substitution in (101.2), with cube-root mass ratio two, gives
+
+$$
+\begin{aligned}
+E_w&=\tfrac14[1+7(a+s)-16a(1-s/b)]=9s/4,\\
+E_c&=\gamma[1+4095s-256(4a)(s/b)-16(2a)(s/b)]=\gamma(1+3963s).
+\end{aligned}
+$$
+
+The marginals follow directly from the displayed state, and the strict rational energy-threshold comparison is checked in the replay. Its $q=s$ meets Theorem 103.1, although (102.2) alone with the actual energy does not certify it. The spectrum-only zero bound follows from the direct thermal-product construction after Proposition 102.1; Theorem 101.1 instead gives a positive lower bound at this $s$. $\square$
+
+Wu, [arXiv:2610.33686v1, Theorem 3.1 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54), supplies the original coefficient, normalization and one-mode inequality. The published repository inputs are [occupation-transfer §44](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#44-cold-and-warm-occupation-cuts-for-wus-cubic-car-deficit), including the actual $\theta$ and conditional warm entropy estimate; [§45.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#452-joint-bound-with-the-physical-warm-gain), including the square-root energy and marginal identities; and its §§40.1,42.2,44.3 occupation sectors. Birkhoff, min–max and entropy concavity are inherited mathematical inputs. The new coupled scalar bound, exact scalar slice, same-marginal thermal entropy certificate and fixture are repository-derived research contributions, with no exhaustive literature novelty assertion.
+
+The retained [author proof](../../wu-phase-complete-orbit-20261205/marginal-transport/proof.txt) is self-contained for these new steps. Its publication version replaces an unpublished predecessor pointer by the explicit thermal-product zero argument and spells out the compression step. The author's [exact replay](../../wu-phase-complete-orbit-20261205/marginal-transport/replay.py) is retained byte for byte and a fresh Python 3/SymPy execution reproduces the [output](../../wu-phase-complete-orbit-20261205/marginal-transport/replay-output.txt). It verifies all 12 distinct permutation placements, the rational coefficient and strict-margin comparisons, the literal complex support jumps and both exact signed fixture energies. The general quantifiers rest on the analytic proofs above.
+
+An [independent ChatGPT Pro audit](../../wu-phase-complete-orbit-20261205/marginal-transport/oracle-audit.txt) checked the initial proof's common-overlap hull, exact scalar slice, entropy compression, signed cold traces and rational margins. It left the near-diagonal theorem conditional on explicit convexity, cold twirling and tensor normalization for the actual warm functional, and requested the literal fixture-energy substitution. The revised author proof and the proof of Theorem 103.1 supply all three averaging steps directly by Lieb concavity, the four Pauli conjugations and trace-one cold factors; Proposition 104.1 displays the exact energy substitutions. The research coordinator supplied the averaging repair, which was checked in this publication pass. The retained audit predates that repair; no later Pro approval is asserted.
+
+The existing formalization thread is [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256). A focused candidate starts with the same-overlap Birkhoff coupling and the two-/three-support section bound, reusing Mathlib's existing Birkhoff theorem, then formalizes (101.4), (102.1) and the same-marginal entropy/rank-two estimates (103.1)–(103.4). The author artifacts and new contributions are under the repository's [Apache-2.0 license](../../../../LICENSE); Wu's article retains its [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/). No new Lean/kernel proof or frozen membership is asserted; native intake leaves the new claims outstanding for formalization.
+
+This is an analytic physical slice of the original cubic problem. Other joint spectra and the remaining thermal sector with $s<11/2000$ and $q-s>1/400$ are not settled by these new estimates. Complete occupation fibers may remain incomplete even when this rank-two slice is certified. The unrestricted unequal-odds two-mode inequality (3.54) and full Conjecture 3.14 remain open. The independent reverse-deficiency problem and other searches are outside this appendix.
+
