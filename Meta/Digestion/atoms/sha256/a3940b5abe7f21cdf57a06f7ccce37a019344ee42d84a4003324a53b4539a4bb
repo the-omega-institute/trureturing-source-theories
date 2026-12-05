@@ -1,0 +1,74 @@
+**Proposition 483.2 (strict decoder-only fibre certificate outside the positive-$H$ sector).** Instead take
+
+$$
+\begin{aligned}
+r&=\frac1{1000}\begin{pmatrix}900&-299\\-299&100\end{pmatrix},
+&A&=\begin{pmatrix}36&1\\1&36\end{pmatrix},\\
+s&=\frac{A^2}{2594}
+=\frac1{2594}\begin{pmatrix}1297&72\\72&1297\end{pmatrix},
+&p&=\operatorname{diag}(9/10,1/10),\quad q=I_2/2,\\
+T&=\operatorname{diag}(9/5,1/5),&G&=A(T/2594)A.
+\end{aligned}
+\tag{483.8}
+$$
+
+For the fixed reference (483.2) and fixed retained source $X=p$, one has $K=0$ and the strictly positive rational margin
+
+$$
+\ell-K-\frac{3b^2}{16}>
+\frac{1378}{10^7}=0.0001378.
+\tag{483.9}
+$$
+
+Consequently every density $\omega$ on $E\otimes R$ with $\operatorname{Tr}_E\omega=p$, of any rank, obeys (481.7) for its actual ordinary return (483.3). For the particular source (483.8), $H$ is indefinite and $L=\operatorname{Tr}\rho B<0$, so both the earlier positive-$H$ hypothesis and the simpler source-sign test $L\ge0$ fail.
+
+Proof. Here $\det r=599/10^6>0$ and $\det A=1295>0$. The full reference spectrum is exactly
+
+$$
+\left\{\frac45\left(\frac12+\frac{36}{1297}\right),
+\frac45\left(\frac12-\frac{36}{1297}\right),\frac1{10},\frac1{10}\right\}.
+\tag{483.10}
+$$
+
+Its smallest eigenvalue is $1/10$. The actual likelihood spectrum is $\{9/5,1/5\}$ with both multiplicities two. Since $X,S$ commute, $K=0$. In the two parity blocks, the full $B$ is $B_0\oplus0$, where
+
+$$
+B_0=\log G-\log s-\log T.
+$$
+
+The identity $\det G=\det s\det T$ proves $\operatorname{Tr}B_0=0$ exactly. Its two eigenvalues have opposite signs, as also certified below, so the squared oscillation of the full $B$ is
+
+$$
+b^2=((B_0)_{00}-(B_0)_{11})^2+4(B_0)_{01}^2,
+\qquad \ell=\frac45\operatorname{Tr}GB_0.
+\tag{483.11}
+$$
+
+The rational certificate gives
+
+$$
+\begin{aligned}
+0.0004605&<\ell<0.0004607,\\
+0.0017212&<b^2<0.0017214,\\
+0.0001378471330773053877436
+&<\ell-\frac{3b^2}{16}
+<0.0001378471330773053877437,\\
+0.2838485&<\Delta<0.2838487,\\
+-0.010379&<L<-0.010378,\\
+\det H_{\rm seed}&<-0.00236.
+\end{aligned}
+\tag{483.12}
+$$
+
+Even the first two coarse intervals imply a strictly positive margin, since $0.0004605-(3/16)0.0017214=0.0001377375>0$; the sharper interval proves (483.9). Corollary 481.3 now applies on the entire fibre, without a parity-block restriction on $\omega$. The remaining sign and determinant assertions give the stated separation. All three pairwise commutators among $\rho,\sigma,C$ are nonzero by the same first-block check as in Proposition 483.1. $\square$
+
+All faithfulness, noncommutation and negative-determinant assertions in these examples are strict. The margins and the positive-matrix logarithms are continuous on fixed faithful supports. Therefore the strict properties persist on open neighborhoods of the displayed faithful pairs, with the physical channel unchanged. The decoder-only margin is continuous in the reference and retained marginal, so nearby fibres are certified as well. Noncommuting retained marginals occur in that neighborhood: keep the second source fixed and replace its reference by
+
+$$
+\sigma_\varepsilon=\sigma+\varepsilon\frac{I_E}{2}\otimes
+\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\tag{483.13}
+$$
+
+For sufficiently small nonzero real $\varepsilon$ it is a faithful density, its retained reference is $S_\varepsilon=I_2/2+\varepsilon\begin{pmatrix}0&1\\1&0\end{pmatrix}$, and $[X,S_\varepsilon]\ne0$. The strict fibre margin and indefinite $H$ persist. The exact floor $1/10$ in (483.10) is asserted for the displayed fixed reference, not for every perturbation.
+

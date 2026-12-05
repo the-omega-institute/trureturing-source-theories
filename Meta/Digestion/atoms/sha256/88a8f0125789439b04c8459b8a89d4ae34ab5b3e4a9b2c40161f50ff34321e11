@@ -1,0 +1,49 @@
+**Theorem 485.3 (equal-prior Gaussian risk for the same source/return pair).** Let $N\to\infty$ and $\eta=\eta_N\downarrow0$ satisfy $N\eta_N^2\to\tau\in(0,\infty)$. In the binary test between $\rho_{\eta_N}^{\otimes N}$ and its actual ordinary return $\Gamma^{\otimes N}$, with priors $1/2,1/2$, the optimal error converges to
+
+$$
+\Phi_{\rm G}\!\left(-\frac{\sqrt{\tau I}}2\right)
+=\Phi_{\rm G}\!\left(-\frac{3\sqrt{2\tau}}4\right),
+\qquad I=\frac92,
+\tag{485.6}
+$$
+
+where $\Phi_{\rm G}$ is the standard normal distribution function. Equivalently,
+
+$$
+h(\rho_{\eta_N}^{\otimes N},\Gamma^{\otimes N})
+\longrightarrow1-2\Phi_{\rm G}\!\left(-\frac{3\sqrt{2\tau}}4\right),
+\qquad N\Delta_{\eta_N}\longrightarrow\frac94\tau.
+\tag{485.7}
+$$
+
+Proof. Both hypotheses are diagonal in the product basis indexed by $(e,j)$. Under $\Gamma$, coordinate $(e,j)$ has probability $x_j/2$. Its source likelihood is $1+\eta U(e,j)$, with
+
+$$
+U(0,0)=1/x_0,\quad U(0,1)=-1/x_1,\quad
+U(1,0)=-1/x_0,\quad U(1,1)=1/x_1.
+$$
+
+Thus $\mathbb E_\Gamma U=0$ and $\mathbb E_\Gamma U^2=1/x_0+1/x_1=I=9/2$. The log likelihood ratio is
+
+$$
+L_N=\sum_{i=1}^N\log(1+\eta U_i)
+=\eta\sum_{i=1}^NU_i-\frac{\eta^2}{2}\sum_{i=1}^NU_i^2+O(N|\eta|^3),
+\tag{485.8}
+$$
+
+with a uniform deterministic remainder because $U$ is bounded. Since $N|\eta|^3\to0$, the central limit theorem and law of large numbers give under $\Gamma^{\otimes N}$
+
+$$
+L_N\ \Rightarrow\ \mathcal N(-\tau I/2,\tau I).
+$$
+
+Under the source, $\mathbb E_{\rho_\eta}U=\eta I$ and $\operatorname{Var}_{\rho_\eta}U\to I$. The bounded triangular-array central limit theorem and the corresponding law of large numbers applied to (485.8) give
+
+$$
+L_N\ \Rightarrow\ \mathcal N(+\tau I/2,\tau I).
+$$
+
+For equal priors the likelihood-ratio threshold is zero, so each limiting conditional error equals $\Phi_{\rm G}(-\sqrt{\tau I}/2)$. Ties have vanishing probability since the limiting laws are continuous. Dephasing in the common diagonal basis leaves both states unchanged; the diagonal part of every quantum effect has the same expectations. Hence the likelihood-ratio test is an optimal collective POVM among all quantum tests, which proves the converse as well as achievability. Finally the exact equal-prior formula $P_{\rm err}=(1-h)/2$ and (485.3) give (485.7). $\square$
+
+For this source/return pair, partial trace gives $x$ under both hypotheses, so the retained experiment has optimal error exactly $1/2$. The same ordinary decoder returns $\Gamma$ from this common output. The nondegenerate risk in (485.6) concerns precisely the signal lost on that compression. It coexists with bounded $N\Delta_\eta$ and the strictly positive source-dependent correction baseline. It neither refutes the ordinary-return estimate nor changes the separate decoder-only hypotheses of §481.
+

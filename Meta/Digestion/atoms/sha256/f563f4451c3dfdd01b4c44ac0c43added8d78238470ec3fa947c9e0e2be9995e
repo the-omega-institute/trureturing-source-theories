@@ -1,0 +1,25 @@
+**Proposition 480.2 (actual binary likelihood and spectral envelopes).** If $C=mF+M(I-F)$ with $0<m<M$, let $k=M/m$ and $w=\operatorname{Tr}\rho(I-F)$. Then
+
+$$
+J=g_k(w):=\log(1+(k-1)w)-w\log k.
+\tag{480.7}
+$$
+
+For a general spectrum in $[m,M]$, the same expression bounds $J$ from above with $w=(\operatorname{Tr}\rho C-m)/(M-m)$. In particular
+
+$$
+J\le\log\frac{k-1}{\log k}-1+\frac{\log k}{k-1},
+\qquad J\le\frac{(\log k)^2}{8}.
+\tag{480.8}
+$$
+
+The first bound is sharp over spectral weights. Thus, for example, $L\ge0$ together with $(\log k)^2\le16\Delta$ suffices for six in Theorem 480.1. For a physical partial trace with retained dimension two, $C=I_E\otimes W$ has at most two eigenvalues, so (480.7) is exact. A general CPTP map with qubit output need not have this property after applying its adjoint. If $C$ is scalar, normalization forces $C=I$ and Theorem 480.1 gives coefficient two.
+
+Proof. The binary formula is direct evaluation on the two spectral spaces. For the general case use the concavity chord
+
+$$
+\log C\ge(\log m)I+\frac{\log k}{M-m}(C-mI).
+$$
+
+The strictly concave function $g_k$ has its unique maximum at $w=1/\log k-1/(k-1)\in(0,1)$, which gives the first bound in (480.8), with equality for those binary weights. For the second bound let $Y$ have the spectral distribution of $\log C$ under $\rho$ and set $u(t)=\log\mathbb E e^{tY}-t\mathbb E Y$. Under exponential tilting, $u''(t)$ is a variance and is at most $(\log k)^2/4$. Indeed, for any variable in $[a,b]$, $\mathbb E[(Y-a)(b-Y)]\ge0$ implies $\operatorname{Var}Y\le(\mathbb EY-a)(b-\mathbb EY)\le(b-a)^2/4$. Integrate twice from $u(0)=u'(0)=0$. $\square$
+

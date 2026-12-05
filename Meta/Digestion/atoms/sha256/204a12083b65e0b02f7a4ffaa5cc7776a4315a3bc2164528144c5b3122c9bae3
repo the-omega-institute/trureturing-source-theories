@@ -1,0 +1,4 @@
+## 479. Logarithmic budgets and the supported ordinary decoder
+
+This append extends §§467–478 of *Ordinary Petz marginal noise and boundary testing, continuation VI*, at Theory revision `f52ca0fd47a76caac3a166927adf01453ddb9399`. It adds source-dependent logarithmic estimates, a decoder-only certificate valid on an entire marginal fibre, strict faithful physical examples, and a fixed-marginal obstruction to small source-dependent corrections. The coefficient-six conclusions below are sufficient-sector results. The original unrestricted retained-qubit problem $C(2)\le6$ remains open in this manuscript.
+

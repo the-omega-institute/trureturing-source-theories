@@ -1,0 +1,54 @@
+**Theorem 481.2 (variational self-bound at every source rank).** Every density $\rho$ supported on $P$ with $\Phi(\rho)=X$, including a singular density, satisfies $\ell\ge0$, $K\ge0$ and, for every $s>1$,
+
+$$
+\begin{aligned}
+D(\rho\Vert\Gamma)
+&\le E_s:=\frac{s(\Delta+K)+Q_s}{s-1}\\
+&\le\frac{s}{s-1}(\Delta+K-\ell)
++\frac{s^2b^2}{8(s-1)}.
+\end{aligned}
+\tag{481.2}
+$$
+
+In particular $E_s\ge0$ for an attainable fibre. No inverse of $\rho$ occurs in the assertion or proof.
+
+Proof. Unital operator Jensen for the logarithm gives
+
+$$
+q_\rho:=\operatorname{Tr}\rho\log C-\operatorname{Tr}X\log W\ge0.
+\tag{481.3}
+$$
+
+Expand the entropies using the finite convention (479.1). The source entropy term cancels, even for singular $\rho$, leaving the exact identity
+
+$$
+D:=D(\rho\Vert\Gamma)=\Delta+K-q_\rho-\operatorname{Tr}\rho B.
+\tag{481.4}
+$$
+
+The normalized Gibbs density $\omega_s=\exp(\log\Gamma-sB-Q_s)$ is faithful. Entropy nonnegativity $D(\rho\Vert\omega_s)\ge0$ gives
+
+$$
+D\ge-s\operatorname{Tr}\rho B-Q_s.
+$$
+
+Substitute (481.4) and rearrange:
+
+$$
+(s-1)D\le s(\Delta+K-q_\rho)+Q_s
+\le s(\Delta+K)+Q_s.
+\tag{481.5}
+$$
+
+Golden–Thompson and the scalar variance argument in Proposition 480.2, now applied to the spectral law of $B$ under $\Gamma$, give
+
+$$
+Q_s\le\log\operatorname{Tr}\Gamma e^{-sB}
+\le-s\ell+\frac{s^2b^2}{8}.
+\tag{481.6}
+$$
+
+This scalar use of the spectral law does not assume $[B,\Gamma]=0$.
+
+It remains to verify both signs with the unnormalized-reference convention. Set $A_0=e^{\log\sigma+\log C}$. Golden–Thompson gives $z_0=\operatorname{Tr}A_0\le\operatorname{Tr}\sigma C=1$. Since $D(\Gamma\Vert A_0)=\ell$, equation (479.2) yields $\ell\ge-\log z_0\ge0$. Similarly $A_1=e^{\log S+\log W}$ has trace $z_1\le\operatorname{Tr}SW=1$ and $D(X\Vert A_1)=K$, so $K\ge-\log z_1\ge0$. All second arguments and all logarithms used here are faithful on their fixed reference supports. This proves the theorem for every source rank. $\square$
+

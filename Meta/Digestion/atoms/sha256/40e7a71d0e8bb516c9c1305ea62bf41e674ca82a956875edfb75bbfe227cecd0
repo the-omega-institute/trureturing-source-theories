@@ -1,0 +1,38 @@
+**Theorem 482.1 (same ordinary decoder, both labels, all copy numbers).** In §479 suppose $D(\rho\Vert\Gamma)\le E$ for some finite $E\ge0$. This includes $E=E_s$ from Theorem 481.2 at every source rank; $E=3\Delta$ under Corollary 481.3; and $E=\Delta+\kappa$ or $\Delta+\overline\kappa$ under Theorem 480.1. For every integer $N\ge1$ let
+
+$$
+\epsilon_N(E)=\min\left\{\sqrt{\frac{NE}{2}},\sqrt{1-e^{-NE}}\right\}.
+\tag{482.1}
+$$
+
+The forward map $\Phi^{\otimes N}$ sends the two labels of
+
+$$
+\mathsf E_N=(\rho^{\otimes N},\sigma^{\otimes N})
+\quad\hbox{to}\quad
+\mathsf F_N=(X^{\otimes N},S^{\otimes N})
+\tag{482.2}
+$$
+
+exactly. One and the same reverse map $\mathcal R_\sigma^{\otimes N}$ satisfies
+
+$$
+\begin{aligned}
+h\bigl(\rho^{\otimes N},\mathcal R_\sigma^{\otimes N}(X^{\otimes N})\bigr)
+&=h(\rho^{\otimes N},\Gamma^{\otimes N})\le\epsilon_N(E),\\
+h\bigl(\sigma^{\otimes N},\mathcal R_\sigma^{\otimes N}(S^{\otimes N})\bigr)&=0.
+\end{aligned}
+\tag{482.3}
+$$
+
+Thus the maximum reverse label error, measured in half trace norm, is at most $\epsilon_N(E)$; the forward label error is zero. In particular the coefficient-six fibre certificate gives $\epsilon_N(3\Delta)$ without imposing a new oscillation test on the $N$-copy carrier.
+
+Proof. The Petz map for $\sigma^{\otimes N}$ and $\Phi^{\otimes N}$ factorizes as $\mathcal R_\sigma^{\otimes N}$, by the tensor-product formulas for square roots, inverse square roots and adjoints. It returns $\Gamma^{\otimes N}$ on the source output and $\sigma^{\otimes N}$ on the reference output. Entropy additivity gives
+
+$$
+D(\rho^{\otimes N}\Vert\Gamma^{\otimes N})
+=ND(\rho\Vert\Gamma)\le NE.
+$$
+
+Pinsker gives the first term in (482.1). The inequalities $f\ge e^{-D/2}$ and $h\le\sqrt{1-f^2}$ give the second. These standard inequalities have the conventions and proof boundary stated in Lemma 467.2. $\square$
+

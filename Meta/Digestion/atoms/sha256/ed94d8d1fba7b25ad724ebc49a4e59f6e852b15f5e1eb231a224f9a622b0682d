@@ -1,0 +1,27 @@
+**Lemma 485.1 (strict complementary negativity at a reversible qubit pair).** If $x,s$ are faithful noncommuting qubit densities and $T=\sqrt x s^{-1/2}\sqrt x$, then the identity channel has actual $Z=T^2$ and
+
+$$
+D(x\Vert s)+D(x\Vert T^2)
+=2\bigl[D(x\Vert\sqrt s)-\operatorname{Tr}x\log T\bigr]<0.
+\tag{485.1}
+$$
+
+Proof. Put $A=x^{-1/2}\sqrt s x^{-1/2}=\lambda_0P_0+\lambda_1P_1$. Noncommutation implies $\lambda_0\ne\lambda_1$, since otherwise $\sqrt s$ would be proportional to $x$. Let
+
+$$
+u_j=\operatorname{Tr}xP_j,\qquad
+v_j=\frac{\lambda_ju_j}{\operatorname{Tr}\sqrt s},\qquad
+\tau_j=\frac{\sqrt x P_j\sqrt x}{u_j}.
+$$
+
+Both $u,v$ are strictly positive probability vectors and are linearly independent. The preparation channel sends them to $x$ and $\sqrt s/\operatorname{Tr}\sqrt s$. If data processing were equality, the finite-dimensional Petz equality theorem would give a recovery channel recovering both classical distributions. Its composite with preparation, followed by diagonal readout, is a two-by-two stochastic map fixing the two independent vectors $u,v$, and therefore is the identity. It would perfectly distinguish the pure states $\tau_0,\tau_1$.
+
+These states are not orthogonal. Their overlap vanishes precisely if the off-diagonal matrix entry of $x$ in the eigenbasis of $A$ vanishes. That would give $[x,A]=0$ and then $[x,\sqrt s]=0$, contradicting the hypothesis. Thus data processing is strict. Undoing the common trace normalization gives
+
+$$
+D(x\Vert\sqrt s)<-\operatorname{Tr}x\log A
+=\operatorname{Tr}x\log T.
+$$
+
+Since $A=T^{-1}$, this proves (485.1) by expansion. $\square$
+
