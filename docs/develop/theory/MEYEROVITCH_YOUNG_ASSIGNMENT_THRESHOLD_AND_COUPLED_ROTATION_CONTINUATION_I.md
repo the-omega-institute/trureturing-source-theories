@@ -3523,3 +3523,333 @@ Its $t_*$ in (93.13) is exactly zero. If $q$ clears the coordinates of $x_0$, ev
 The exact supplied proof input for §93 is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-finite-temperature-renewal-20261205/number-field-binning-resonance.txt`, SHA-256 `9c846a6a77b94241dfb71d105841618934055a9fdcf71dd33af5d75f77951ed1`. Its part 1 supplies 93.1–93.2, part 2 supplies 93.3, and part 3 supplies 93.4–93.5. This repo-derived append uses the established physical identities and estimates of §§89–92 under the exact hypotheses above. The local Theory writing and intake skills were used directly, without surrounding research, other agents, oracle calls or Lean. Existing manuscript bytes, atom identities, authorship, source licenses and all old context versions are retained. The new formalizable claims remain outstanding; no frozen coverage, formal verification, universal Q6.1 conclusion or Q6.2 conclusion is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 94. A fixed-prior physical resonance with an explicit secondary pole
+
+This append starts at `badead4bf4f52d3fe5f8e3f5f091a8241c3847d9`, after §93. For every fixed degree-$d$ number field $K$, $d\ge2$, with the specified real embedding and rational basis $\ell=(1,\theta_2,\ldots,\theta_d)$ of §89, use precisely its two-state physical witness; total reality is not required. The following finite product changes Alice's graph, retains the original Bob graph and its free endpoints, and strengthens the nominal fixed-prior resonance of 93.5 by constructing a nonzero exponential threshold remainder and the resulting loss prefactor. The proof input is exactly `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-finite-temperature-renewal-20261205/fixed-prior-explicit-pole-resonance.txt`, SHA-256 `3862dc677282ee9957400595bb38f7cf796e8480c90c8934fc7d32b7c0a92684`. All notation with a tilde refers to this new physical product, rather than changing the original ensemble in §§89–93.
+
+**命题 94.1 (Primitive physical product, boundary conditions and both spectral coefficients).** Fix any compact interval $B\subset\mathbb R$ of finite temperatures with nonempty interior. Alice's original single vertex has the $2d+1$ distinct moves and probes of §89. Add an auxiliary vertex $i\in\{0,1\}$, with $M$ distinct zero-cost loops at $0$, $M+1$ distinct zero-cost loops at $1$, and one edge of cost $-1$ in each direction between them. An actual Alice edge is a pair of an original move or probe and an auxiliary edge, and its payoff against every original Bob edge is the sum of their two payoffs. Alice starts at the product vertex with auxiliary coordinate $0$ and has free terminal auxiliary vertex. Bob is still the complete directed graph on $\{0,1\}$, including both loops, with both initial and terminal Bob vertices free as in §89. Every legal Alice path is counted once, including the distinct auxiliary loop choices.
+
+For every positive integer $M$ both physical graphs are primitive and all payoffs are finite elements of $K$. If $j(a)$ is the number of auxiliary transitions in a length-$n$ auxiliary path $a$, the actual offline minimum and its unique coefficient vector are
+
+$$
+ \widetilde W(w,a)=W(w)-j(a),\qquad
+ \widetilde X(w,a)=X(w)-j(a)e_1\in\mathbb Z^d,
+ \qquad |\widetilde X(w,a)|\le Cn.
+\tag{94.1}
+$$
+
+Put $t_\beta=e^{-\beta}$, $s_\beta=\sqrt{1/4+t_\beta^2}$ and
+
+$$
+ \begin{aligned}
+ A_\beta&=\begin{pmatrix}M&t_\beta\\t_\beta&M+1\end{pmatrix},\qquad
+ \lambda_\pm(\beta)=M+\tfrac12\pm s_\beta,\\
+ a_+(\beta)&=v_0(v_0+v_1)=\frac{s_\beta-1/2+t_\beta}{2s_\beta}>0,\\
+ a_-(\beta)&=v_1(v_1-v_0)=\frac{s_\beta+1/2-t_\beta}{2s_\beta}>0,
+ \end{aligned}
+\tag{94.2}
+$$
+
+where $(v_0,v_1)$ is the positive unit Perron eigenvector. With the specified initial vertex and free terminal vertex, the exact auxiliary and product partitions are
+
+$$
+ \begin{aligned}
+ U_n(\beta)&=e_0^{\mathsf T}A_\beta^n\mathbf1
+       =a_+(\beta)\lambda_+(\beta)^n+a_-(\beta)\lambda_-(\beta)^n,\\
+ \widetilde Z_n(\beta)&=Z_n(\beta)U_n(\beta),\\
+ \widetilde P(\beta)&=P(\beta)+\log\lambda_+(\beta),\qquad
+ \widetilde c(\beta)=c(\beta)a_+(\beta).
+ \end{aligned}
+\tag{94.3}
+$$
+
+There are $\sigma<1$ and an integer $M_0$ such that, for every fixed integer $M\ge M_0$, uniformly for $\beta\in B$,
+
+$$
+ 0<\sigma<r_\beta:=\frac{\lambda_-(\beta)}{\lambda_+(\beta)}<1,
+ \qquad d_\beta:=\frac{a_-(\beta)}{a_+(\beta)}>0,
+\tag{94.4}
+$$
+
+$r_\beta$ is strictly increasing in $\beta$, and
+
+$$
+ \widetilde Z_n(\beta)
+ =\widetilde c(\beta)e^{n\widetilde P(\beta)}
+     \bigl[1+d_\beta r_\beta^n+O(\sigma^n)\bigr].
+\tag{94.5}
+$$
+
+*Proof.* Pairing an arbitrary original word with a legal auxiliary path from $0$ is a bijection onto legal product Alice paths. Its auxiliary cost is independent of the Bob walk, so it can be taken outside the literal minimum over the original free-endpoint Bob paths. This proves (94.1), including ties. The coefficient bound follows from $|X(w)|\le C_0n$ and $0\le j(a)\le n$. The Alice adjacency is $(2d+1)\left(\begin{smallmatrix}M&1\\1&M+1\end{smallmatrix}\right)$, whose entries are positive; Bob's adjacency is unchanged and positive. Thus both graphs are primitive. This is an actual finite physical graph product, with the minimum performed before introducing any Gibbs parameter.
+
+The symmetric matrix $A_\beta$ has eigenvalues (94.2). Its positive Perron vector satisfies $v_1/v_0=(s_\beta+1/2)/t_\beta>1$, and the other unit eigenvector is $(v_1,-v_0)$. Taking their two spectral projections between $e_0$ and $\mathbf1$ gives exactly the two positive coefficients in (94.2), hence (94.3). In particular the secondary coefficient is present with these boundary conditions.
+
+Theorem 89.1 supplies, on a complex neighborhood of every finite real $\beta$, the original partition with exponentially small relative error. A finite cover of $B$ gives a common $0<\sigma<1$ and the exact real remainders
+
+$$
+ \eta_n(\beta):=\frac{Z_n(\beta)}{c(\beta)e^{nP(\beta)}}-1,
+ \qquad \sup_{\beta\in B}|\eta_n(\beta)|=O(\sigma^n).
+\tag{94.6}
+$$
+
+Taking $M$ large makes $\lambda_->0$ and $r_\beta\to1$ uniformly on $B$, so (94.4) follows. For $A=M+1/2$ one has $s_\beta'=-t_\beta^2/s_\beta<0$ and $r_\beta'=-2A s_\beta'/(A+s_\beta)^2>0$. Finally the exact normalized product partition is $(1+\eta_n(\beta))(1+d_\beta r_\beta^n)$. Its extra term $\eta_n(\beta)(1+d_\beta r_\beta^n)$ is $O(\sigma^n)$ uniformly on $B$, proving (94.5). $\square$
+
+**定理 94.2 (One fixed prior and the exact secondary threshold remainder).** Fix $B,M$ as in 94.1 and any two fixed temperatures $\beta_0<\beta_1$ in $B$. Write $D=\beta_1-\beta_0$ and set, once and for all,
+
+$$
+ \frac p{1-p}=\frac{\widetilde c(\beta_0)}{\widetilde c(\beta_1)},
+ \qquad p=\frac{\widetilde c(\beta_0)}
+                  {\widetilde c(\beta_0)+\widetilde c(\beta_1)}\in(0,1),
+ \qquad
+ a_* =\frac{\widetilde P(\beta_1)-\widetilde P(\beta_0)}D.
+\tag{94.7}
+$$
+
+For this prior on $\beta_0$, the exact likelihood threshold is $T_n=na_*+e_n$, where, writing $r_i=r_{\beta_i}$ and $d_i=d_{\beta_i}$,
+
+$$
+ \begin{aligned}
+ e_n={1\over D}\bigl[&\log(1+d_1r_1^n)-\log(1+d_0r_0^n)\\
+                    &+\log(1+\eta_n(\beta_1))-\log(1+\eta_n(\beta_0))\bigr],\\
+ e_n&=\frac{d_1}{D}r_1^n
+        +O\bigl(r_1^{2n}+r_0^n+\sigma^n\bigr)
+      \sim\frac{d_1}{D}r_1^n>0.
+ \end{aligned}
+\tag{94.8}
+$$
+
+In particular $\tau=-\log r_1>0$ is the exact exponential threshold-distance rate; the temperatures, graph and prior in this statement are independent of $n$.
+
+*Proof.* Insert the exact product factorization following (94.6) into
+$DT_n=\log\widetilde Z_n(\beta_1)-\log\widetilde Z_n(\beta_0)+\log(p/(1-p))$. The leading coefficients cancel by (94.7), giving the exact first line of (94.8); all logarithms have positive real arguments. Expanding each logarithm gives the displayed error for this fixed pair, with constants allowed to depend on $D$. Strict monotonicity gives $0<\sigma<r_0<r_1<1$. Thus $r_0^n$, $\sigma^n$ and the log-square term $r_1^{2n}$ are all $o(r_1^n)$. The positive coefficient $d_1/D$ proves eventual strict positivity, not merely an unspecified exponentially small bound. $\square$
+
+**定理 94.3 (Full ambient coefficient lattice and direct product torus LLT).** For every $n\ge2$, differences of actual length-$n$ product coefficient vectors generate $\mathbb Z^d$. Consequently inversion uses the full torus $\mathbb R^d/(2\pi\mathbb Z^d)$ with lattice covolume one. At a vector parameter $\mathbf b$ near any scalar point $\beta\ell$, $\beta\in B$, the product vector pressure and leading coefficient are
+
+$$
+ G(\mathbf b)=\mathcal P(\mathbf b)+\log\lambda_+(b_1),\qquad
+ \widetilde c(\mathbf b)=c(\mathbf b)a_+(b_1),\qquad
+ \widetilde Z_n(\mathbf b)=Z_n(\mathbf b)e_0^{\mathsf T}A_{b_1}^n\mathbf1.
+\tag{94.9}
+$$
+
+Here $\widetilde c(\beta\ell)=\widetilde c(\beta)$, $G(\beta\ell)=\widetilde P(\beta)$, and $b_1=\beta$ on that scalar line. On a sufficiently small closed real ball $U$ about the scalar point, $G,\widetilde c$ are analytic, $\widetilde c>0$, and $H(\mathbf b')=\nabla^2G(\mathbf b')>0$. Uniformly for $\mathbf b'\in U$, with $m(\mathbf b')=\nabla G(\mathbf b')$ and the product tilted physical law $\widetilde\mu_{n,\mathbf b'}$,
+
+$$
+ \sup_{\mathbf b'\in U}\sup_{k\in\mathbb Z^d}
+ \left|n^{d/2}\widetilde\mu_{n,\mathbf b'}\{\widetilde X=k\}
+ -g_{H(\mathbf b')}\left(\frac{k-nm(\mathbf b')}{\sqrt n}\right)\right|
+ \longrightarrow0,
+ \qquad g_H(z)=\frac{e^{-z^{\mathsf T}H^{-1}z/2}}{(2\pi)^{d/2}\sqrt{\det H}}.
+\tag{94.10}
+$$
+
+Fix $\mathbf b$ in the interior of a suitably smaller such ball and put $m=\nabla G(\mathbf b)$. For every $x$ in a sufficiently small closed neighborhood $V$ of $m$, let $\mathbf b(x)$ be the unique nearby solution of $\nabla G(\mathbf b(x))=x$, and define
+
+$$
+ I_{\mathbf b}(x)=G(\mathbf b)-G(\mathbf b(x))
+                         +(\mathbf b(x)-\mathbf b)\cdot x,
+ \qquad 0\le I_{\mathbf b}(x)\le C|x-m|^2.
+\tag{94.11}
+$$
+
+Uniformly for every ambient integer vector $k$ with $k/n\in V$,
+
+$$
+ \begin{aligned}
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ &=C_{k/n}\,n^{-d/2}e^{-nI_{\mathbf b}(k/n)}(1+o(1)),\\
+ C_x&=\frac{\widetilde c(\mathbf b(x))}{\widetilde c(\mathbf b)}
+                      g_{H(\mathbf b(x))}(0)>0,\\
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ &\ge c\,n^{-d/2}e^{-nI_{\mathbf b}(k/n)}
+ \quad\hbox{for all sufficiently large }n.
+ \end{aligned}
+\tag{94.12}
+$$
+
+In particular every such integer vector is physically attained. For every fixed rational $x\in V$, the first line holds at $k=nx$ along all sufficiently large $n$ for which $nx\in\mathbb Z^d$, with the full constant $C_x$.
+
+*Proof.* Fix one auxiliary zero-cost loop at vertex $0$ and use its all-loop path for every compared word. The original length-two probe-ended blocks idle $p_1$, $M_j^+p_1$, $M_j^-p_1$ have coefficient vectors $-32e_1$, $-32e_1+e_j$, $-33e_1+e_j$. Append the same $n-2$ probes to each. The exact reset additivity (89.4) preserves their differences $e_j,-e_1+e_j$, which generate $\mathbb Z^d$. These are legal product paths from the required auxiliary start. This proves the ambient-lattice assertion at every $n\ge2$, without assuming attainability of any additional integer vector.
+
+Equation (94.1) factors the vector partition exactly as in (94.9). The two auxiliary eigenvalues are distinct and analytic on a sufficiently small complex neighborhood of each real parameter; the real dominant coefficient is positive, and the other eigenvalue has strictly smaller modulus there after shrinking. Multiplying the two local analytic partition expansions gives
+$\widetilde Z_n(\mathbf b')=\widetilde c(\mathbf b')e^{nG(\mathbf b')}(1+O(\zeta^n))$ uniformly on a complex neighborhood, for some $\zeta<1$. The function $\log\lambda_+(b_1)$ is convex on the real line: it is the limit of the convex functions $n^{-1}\log U_n(b_1)$. Its full vector Hessian is therefore positive semidefinite. The original Hessian is positive definite on a small real ball by 89.1, hence so is $H$; shrinking to $U$ makes its eigenvalues uniformly bounded away from zero.
+
+For completeness the coefficient local limit follows directly from torus inversion. The normalized characteristic function is the product of the original coefficient characteristic function and $U_n(b_1'+it_1)/U_n(b_1')$. The latter has modulus at most one, since its real path weights are positive. Thus the original uniform exponential Fourier decay from 89.1 persists everywhere outside a fixed neighborhood of zero on the full coefficient torus. Near zero the analytic product expansion gives the centered characteristic function
+
+$$
+ \widetilde\varphi_{n,\mathbf b'}(t)
+ =\frac{\widetilde c(\mathbf b'+it)}{\widetilde c(\mathbf b')}
+   e^{n[G(\mathbf b'+it)-G(\mathbf b')-it\cdot m(\mathbf b')]}
+       +O(\zeta_0^n),\qquad
+ |\widetilde\varphi_{n,\mathbf b'}(t)|\le Ce^{-cn|t|^2}+C\zeta_0^n
+\tag{94.13}
+$$
+
+uniformly on $U$, with $\zeta_0<1$. Taylor expansion has uniformly bounded cubic remainder and quadratic part $-t^{\mathsf T}H(\mathbf b')t/2$. Extend $\widetilde\varphi_{n,\mathbf b'}(z/\sqrt n)$ by zero from the rescaled torus. On bounded $z$-sets it converges uniformly in $\mathbf b'$ to $e^{-z^{\mathsf T}H(\mathbf b')z/2}$. The Gaussian bound controls the remaining near-zero tail; the integrated near-zero error and outside-neighborhood contribution are $O(n^{d/2}\zeta_i^n)$. Splitting the integral into a bounded set, its Gaussian tail and these exponential errors proves uniform $L^1$ convergence. In
+
+$$
+ \widetilde\mu_{n,\mathbf b'}\{\widetilde X=k\}
+  =(2\pi)^{-d}\int_{[-\pi,\pi]^d}
+       e^{-it\cdot(k-nm(\mathbf b'))}\widetilde\varphi_{n,\mathbf b'}(t)\,dt,
+\tag{94.14}
+$$
+
+the remaining phase has modulus one. Rescaling proves (94.10), including the exact-center constant $g_{H(\mathbf b')}(0)$ whenever $k=nm(\mathbf b')$ is integral. No proper sublattice, multiplicity or additional covolume factor enters this inversion.
+
+The inverse function theorem produces $\mathbf b(x)$ with $|\mathbf b(x)-\mathbf b|\le C|x-m|$. Positive definiteness and Taylor's theorem give (94.11): its expression is the convexity remainder of $G$ at $\mathbf b(x)$ evaluated at $\mathbf b$. For every integer $k$ with $k/n=x\in V$, apply the uniform exact-center consequence of (94.10) at $\mathbf b(x)$ and tilt back by the exact identity
+
+$$
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ =\frac{\widetilde Z_n(\mathbf b(x))}{\widetilde Z_n(\mathbf b)}
+      e^{-(\mathbf b(x)-\mathbf b)\cdot k}
+        \widetilde\mu_{n,\mathbf b(x)}\{\widetilde X=k\}.
+\tag{94.15}
+$$
+
+The analytic partition ratio supplies the residue ratio in $C_x$ and the exponent $-nI_{\mathbf b}(x)$. On the closed neighborhood $V$, all Gaussian constants and residues are uniformly positive, so the additive exact-center error becomes a uniform relative error and proves (94.12). Its strictly positive lower bound proves actual physical attainability, also for moving integer centers. $\square$
+
+**定理 94.4 (Fixed rational slope, actual finite-gap bins and full fixed-prior loss prefactor).** For every fixed field witness above and every $B$ as in 94.1, choose an integer $M\ge M_0$ once. There exist two fixed finite temperatures $\beta_0<b_*<\beta_1$ in $B$, a fixed rational coefficient slope $x_0\in\mathbb Q^d$, and the single fixed prior (94.7) such that
+
+$$
+ \widetilde P'(b_*)=a_* =\ell\cdot x_0
+   =\frac{\widetilde P(\beta_1)-\widetilde P(\beta_0)}D.
+\tag{94.16}
+$$
+
+Let $q$ clear all coordinates of $x_0$, put $\mathbf b=b_*\ell$, $I_0=I_{\mathbf b}(x_0)$, $u=b_*-\beta_0>0$, $v=\beta_1-b_*>0$, and $\tau=-\log r_{\beta_1}>0$. All sufficiently large multiples of $q$ physically attain $k_n^0=nx_0$ and its exact score $na_*$. There is $\Gamma<\infty$ such that for every fixed finite $\gamma>\Gamma$ there are an infinite subsequence of these multiples and one fixed $l\in(0,1)$ for which the following holds. Set
+
+$$
+ w_n=\gamma n^{-(d-1)},\qquad Q_n=w_n^{-1/(d-1)},\qquad
+ \rho=Q_n/n=\gamma^{-1/(d-1)}>0.
+\tag{94.17}
+$$
+
+Use the actual uniform half-open partition of the score line into bins
+
+$$
+ [\,T_n-lw_n+j(l+3)w_n,\ T_n-lw_n+(j+1)(l+3)w_n\,),
+ \qquad j\in\mathbb Z.
+\tag{94.18}
+$$
+
+Its crossing bin is $[T_n-lw_n,T_n+3w_n)$; all graph parameters, temperatures, prior, $\gamma,l$ and right margin $3$ are fixed along the subsequence. Only its offset follows the exact threshold. Write $\mathcal E_n=R_{\rm bin}-R_{\rm full}$ for this physical product experiment and define the exact normalization
+
+$$
+ K_n=p\frac{\widetilde Z_n(b_*)}{\widetilde Z_n(\beta_0)}e^{-uT_n}
+ =(1-p)\frac{\widetilde Z_n(b_*)}{\widetilde Z_n(\beta_1)}e^{vT_n}.
+\tag{94.19}
+$$
+
+Then $\mathcal E_n>0$ eventually and, along the subsequence,
+
+$$
+ \mathcal E_n\sim K_n C_{x_0}d_{\beta_1}\,n^{-d/2}
+                    e^{-n(I_0+\tau)}.
+\tag{94.20}
+$$
+
+Equivalently the full exponential normalization and prefactor are
+
+$$
+ \begin{aligned}
+ \mathcal E_n&\sim\mathcal A\,n^{-d/2}
+                         e^{-n(\mathcal C+I_0+\tau)},\\
+ \mathcal C&=\widetilde P(\beta_0)+u a_*-\widetilde P(b_*)
+            =\widetilde P(\beta_1)-v a_*-\widetilde P(b_*)>0,\\
+ \mathcal A&=\frac{d_{\beta_1}\widetilde c(\mathbf b(x_0))}
+                  {\widetilde c(\beta_0)+\widetilde c(\beta_1)}
+           \frac1{(2\pi)^{d/2}\sqrt{\det H(\mathbf b(x_0))}}>0.
+ \end{aligned}
+\tag{94.21}
+$$
+
+*Proof.* The order of the choices controls both the threshold tail and the covering candidate. First fix $B,M$ and hence
+
+$$
+ \tau_{\min}:=\min_{\beta\in B}(-\log r_\beta)>0.
+\tag{94.22}
+$$
+
+This lower bound is independent of the endpoint pair to be chosen. Select any $\beta\in\operatorname{int}B$. Positive definiteness in 94.3 gives $\widetilde P''(\beta)>0$ and the local uniform saddle estimates near $\beta\ell$. Choose $x_0\in\mathbb Q^d$ as close to $\nabla G(\beta\ell)$ as needed. The inverse function theorem for the strictly increasing scalar derivative gives a nearby $b_*$ with $\widetilde P'(b_*)=\ell\cdot x_0$. Both $b_*$ and $\nabla G(b_*\ell)$ tend to their values at $\beta$ as this approximation is tightened. Thus $x_0$ can be chosen so that a fixed closed neighborhood $V_0$ of $x_0$ lies in the saddle neighborhood of 94.3 at $\mathbf b=b_*\ell$ and
+
+$$
+ \sup_{x\in V_0}I_{\mathbf b}(x)<\tfrac12\tau_{\min}.
+\tag{94.23}
+$$
+
+Now $\widetilde P(t)-a_*t$ has a strict local minimum at $b_*$. Take a common level just above this minimum, within $\operatorname{int}B$, to obtain $\beta_0<b_*<\beta_1$ with equal values. This proves the secant identity (94.16). Fix this pair and then fix precisely the prior (94.7). Theorem 94.2 gives $T_n=na_*+e_n$, with $e_n\sim(d_{\beta_1}/D)e^{-n\tau}>0$ and $\tau\ge\tau_{\min}$. By 94.3, every sufficiently large multiple of $q$ physically attains $nx_0$. This fixes the slope, both temperatures and the one prior before any subsequence or binning choices.
+
+For such multiples introduce the ambient coordinates
+
+$$
+ (s_n,y_n)=\left(\frac{\ell\cdot k-T_n}{w_n},
+                   \frac{k_\perp-nx_{0,\perp}}{Q_n}\right),
+ \qquad k\in\mathbb Z^d.
+\tag{94.24}
+$$
+
+Since $nx_0$ is integral, this is exactly the full linear field lattice $\mathcal L_{Q_n}$ of 89.2 translated by $(-e_n/w_n,0)$, rather than a restricted physical subset. The translation tends to zero. Lemma 91.3, with the fixed interval $(1,2)$, gives $R_{12}<\infty$, independent of $\gamma$ and of the affine phase, and for every sufficiently large such $n$ an ambient integer candidate with
+
+$$
+ 1<s_n<2,\quad |y_n|<R_{12},\qquad
+ \frac{k}{n}=x_0+\rho(-\theta\cdot y_n,y_n)
+                    +\frac{e_n+w_ns_n}{n}e_1.
+\tag{94.25}
+$$
+
+Choose $\Gamma$ large enough that for every fixed $\gamma>\Gamma$ these displacements lie in $V_0$ for all sufficiently large $n$. This is possible because $\rho=\gamma^{-1/(d-1)}$, the vertical bound is fixed, and the last term tends to zero. The moving-center lower bound (94.12), applied to this very integer candidate, proves that it is physically attained and has
+
+$$
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+    \ge c n^{-d/2}e^{-n\tau/2}.
+\tag{94.26}
+$$
+
+Indeed (94.23) bounds its actual rate by $\tau_{\min}/2\le\tau/2$. The covering theorem alone supplied an ambient label; (94.12) is what supplies a positive number of actual product paths at that label.
+
+Fix any such finite $\gamma$. By 89.2 pass to an infinite subsequence of the allowed multiples with converging bases for $\mathcal L_{Q_n}$. Its limiting lattice $\mathcal L$ is linear and has no nonzero vertical vector, so its origin is its only point with first coordinate zero. The physical bound $|\widetilde X|\le Cn$ from (94.1) confines every reachable candidate with $s_n\in[-1,3]$ to a fixed vertical cutoff, since $Q_n=\rho n$ and $x_0$ is fixed. Choose a larger strict cutoff. Converging invertible bases make the integer labels in this bounded rectangle a single finite set; every candidate that can enter the physical bin is included. Enlarge the rectangle slightly if needed when taking limits. There are only finitely many nonzero limiting labels in it, and none has first coordinate zero. Choose $0<l<1$ smaller than the distance from zero of every negative first coordinate in that finite set. Thus no nonzero limiting label in the cutoff has first coordinate in $[-l,0]$. Along the subsequence, the sole physically attained score strictly below $T_n$ in the bin (94.18) is consequently the nominal coefficient vector $k_n^0=nx_0$, at
+
+$$
+ (s_n,y_n)=(-e_n/w_n,0),\qquad \widetilde W=na_*<T_n.
+\tag{94.27}
+$$
+
+It lies strictly inside the bin for all large $n$. The candidates (94.25) remain strictly in its positive side. No condition on a limiting positive label at the endpoint $3$ is needed, since these candidates stay in $(1,2)$.
+
+The exact sign-min identity is valid for the product because its two prior-weighted likelihoods relative to $\widetilde\mu_{n,\mathbf b}$ are $K_ne^{-u(W-T_n)}$ and $K_ne^{v(W-T_n)}$. Put $f_n(W)=e^{-u(W-T_n)}-e^{v(W-T_n)}$ and
+
+$$
+ S_- =\sum_{\substack{W\text{ in the crossing bin}\\W<T_n}}
+                 \widetilde\mu_{n,\mathbf b}\{\widetilde W=W\}f_n(W),\qquad
+ S_+ =\sum_{\substack{W\text{ in the crossing bin}\\W>T_n}}
+                 \widetilde\mu_{n,\mathbf b}\{\widetilde W=W\}(-f_n(W)).
+\tag{94.28}
+$$
+
+Then $\mathcal E_n/K_n=\min(S_-,S_+)$, exactly as in (91.2); all other bins have constant likelihood sign. At the sole negative score, (94.8), (94.12) and the relative mean value estimate give
+
+$$
+ \begin{aligned}
+ f_n(na_*)&=e^{ue_n}-e^{-ve_n}=De_n(1+o(1)),\\
+ S_-&\sim C_{x_0}d_{\beta_1}\,n^{-d/2}e^{-n(I_0+\tau)}.
+ \end{aligned}
+\tag{94.29}
+$$
+
+This estimate remains relative at the exponentially small distance $e_n$. At the attained positive candidate in (94.25), $W-T_n\in(w_n,2w_n)$, so $-f_n(W)\ge c w_n$. By (94.26),
+
+$$
+ S_+\ge c w_n n^{-d/2}e^{-n\tau/2},\qquad
+ \frac{S_-}{S_+}\le Cw_n^{-1}e^{-n(I_0+\tau/2)}(1+o(1))\longrightarrow0.
+\tag{94.30}
+$$
+
+Here $I_0\ge0$ and $w_n$ is polynomial. Thus both sides are positive and the minimum is eventually $S_-$, proving (94.20) with no $D$ factor left over: the $D$ in the likelihood cancels the $1/D$ in the explicit threshold remainder.
+
+Finally (94.5), $e_n\to0$, and (94.19) give
+$K_n\sim[\widetilde c(b_*)/(\widetilde c(\beta_0)+\widetilde c(\beta_1))]e^{-n\mathcal C}$. Strict scalar convexity makes the chord excess $\mathcal C$ in (94.21) positive. Substitution of $C_{x_0}$ from (94.12) cancels $\widetilde c(b_*)$ and yields exactly $\mathcal A$. All choices precede the horizon subsequence, except for the subsequence-dependent but then fixed left margin. This proves an actual fixed-prior finite-separation experiment with an explicit nonzero secondary-mode threshold penalty and its full prefactor. $\square$
+
+This repo-derived append expands the three parts of the exact proof input cited above: part 1 gives 94.1–94.2, part 2 gives the ambient lattice and direct torus/saddle argument in 94.3, and part 3 gives the fixed choices, physically attained covering candidate, bin construction and prefactor in 94.4. It uses only the stated physical renewal and field-lattice results already in this volume. The local Theory writing and intake skills were followed directly, without surrounding research, other agents, oracle calls or Lean. Existing manuscript bytes, atom bytes and identities, source metadata, authorship, licenses and all old context versions are preserved. These new formalizable claims remain outstanding; this append records no frozen coverage or formal verification and asserts no universal Q6.1 or Q6.2 conclusion.
+
+## 追加锚（本行以下为增补区）
