@@ -1,0 +1,32 @@
+**本批导航。** This append continues §66 at Theory reference `79d29999d346bd10620123527cfc1f872f3936d2`. It records the exact physical ground mixed-residue multiplier, its two-sided order-reflection bounds, the supported cap-to-transform identity, and the finite-band consequence. It does not change any preceding byte or claim. The late-tail sampling correction is built into the analytic example: its controlled samples are at the integers $2,3,\ldots$.
+
+Keep the fixed ball, physical radius $R$, disjoint caps
+$D=\{\omega_n>3/4\}$, $N=\{\omega_n<-3/4\}$, and the control cap
+$K=\{\omega_1\ge\sqrt3/2\}$ from §§35--39 and 55--66. Put
+$d=n-1$, $\nu=(n-2)/2$, $\Lambda=\lambda_1(B_R)$,
+$\kappa=4\lambda_0/(n-2)$, and assume
+$\Lambda>\max(\lambda_0,-\kappa,0)$, allowing $\lambda_0=0$.
+Let $\phi>0$ be the volume-unit ground state, $c_R=-\phi'(R)>0$,
+$\psi=\phi'(R)$, $b=\|\psi\|_{L^2(D)}$, and let $X$ be the real
+supported mean-zero $L^2$ space. For $h\in X$, write
+$$
+a=Ah=-\partial_\nu S_\Lambda[(E_\kappa h)\phi],\qquad
+Ch=bQ_N(a|_N),\qquad Q_Nv=v-|N|^{-1}\int_Nv\,dS.
+$$
+Thus the physical normal operator is still
+$C^*C=b^2P_XA R_N^*Q_NR_NA|_X$. No support condition is imposed on
+$Ah$; only $h$ is supported and mean zero.
+
+For positive physical degrees $l\ge1$, put $s=l+\nu$ and
+$$
+U_s(v,\rho)=\sum_{j\ge0}\frac{(-v\rho^2/4)^j}{j!(s+1)_j},qquad
+\mathcal A(s)=R\int_0^1\frac{\rho^{2s+1}\phi(R\rho)
+U_s(-R^2\kappa,\rho)U_s(R^2\Lambda,\rho)}
+{U_s(-R^2\kappa,1)U_s(R^2\Lambda,1)}\,d\rho.
+$$
+The degree-zero coefficient is set to zero on the supported mean-zero
+spaces. The positive-degree coefficients are positive and retain the
+$(1+l)^{-2}$ comparability of §55. This is the same physical Bessel
+multiplier, including its boundary denominators and the factor $R$;
+no complex measurement is introduced.
+

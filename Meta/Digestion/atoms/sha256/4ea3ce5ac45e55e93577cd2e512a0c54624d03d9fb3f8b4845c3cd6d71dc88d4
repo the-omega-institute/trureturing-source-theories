@@ -1,0 +1,56 @@
+**命题 67.3 (finite-band recovery and the remaining sampling assertion).** For
+large integers $L$, set
+$$
+D_L(h)=\sup_{v,\,L\le u\le2L}|F_v(iu)-F_v(-iu)|.
+$$
+There are fixed $\beta\in(0,1)$ and $C$ such that
+$$
+\|\Pi_Lh\|_2\le C e^{CL}H_0^{1-\beta}D_L(h)^\beta,
+$$
+and hence, for every smooth supported mean-zero $h$ and $r>0$,
+$$
+\|h\|_2\le CL^{-r}\|h\|_r
+ +Ce^{CL}\|h\|_r^{1-\beta}D_L(h)^\beta.                 \tag{67.4}
+$$
+A sufficient but currently unproved physical sampling assertion is that
+for some fixed $\alpha\in(0,1]$,
+$$
+D_L(h)\le Ce^{CL}H_0^{1-\alpha}\|e\|_2^\alpha
+\quad\text{for every }h\in X\text{ and all large }L.  \tag{SC}
+$$
+If (SC) held, (67.1) and (67.4), with $H_r=\|h\|_r$, would yield
+$$
+\|h\|_2\le CL^{-r}H_r+Ce^{C'L}H_r(\delta/H_r)^{q\alpha\beta}.
+$$
+Choosing $L$ proportional to $\log(H_r/\delta)$ gives the exponent-$r
+logarithmic physical inverse upper, with bounded ratios handled by
+$\|h\|_2\le H_r$. This implication is conditional on (SC).
+
+**证明。** By Theorem 67.1 and (67.3), $H_v$ is bounded by
+$CL^pD_L$ on the vertical slit $i[L,2L]$. On $|s|\le5L$, the type
+bound gives $CH_0e^{5\theta_*L}$. The two-constants principle on the
+fixed disk slit along $i[1,2]$ supplies a uniform harmonic-measure exponent
+$\beta>0$ at the real interval $[1,2]$, giving the first inequality in
+(67.4). The addition formula and Chebyshev continuation from the open axis
+cap bound each degree-$l$ spherical harmonic by $C^l$ times its sampled
+values; summing degrees and using the physical Sobolev tail gives the
+second inequality. END PROOF.
+
+The generic analytic envelope cannot prove (SC) by itself. For
+$N\ge1$, define
+$$
+f_N(z)=N^{-2}e^{-z}\prod_{j=0}^{N-1}\frac{z-(2+j)}{z+(2+j)}.
+$$
+It is holomorphic on $\Re z>-2$, uniformly bounded on $\Re z\ge-1$, of
+vertical type zero, and satisfies
+$|f_N(2+k)|\le N^{-2}e^{-N-2}$ for every $k\ge0$; the first $N$ samples
+vanish. On the imaginary axis $|f_N(iu)|=N^{-2}$ and its phase derivative
+is $-2\log N+O_I(1)$ on each fixed compact positive interval $I$, so
+$\sup_{u\in I}|f_N(iu)-f_N(-iu)|=2N^{-2}$ for large $N$. Hence no fixed
+positive-power sampling-to-reflection estimate follows from this envelope,
+even with the corrected late tail $2,3,\ldots$. This is a method
+obstruction only: $f_N$ is not represented as
+$G_v-\mathcal A H_v$ for an admissible physical $h$, and it is not a
+counterexample to (SC), the logarithmic inverse, or exponential
+sufficient detuning.
+

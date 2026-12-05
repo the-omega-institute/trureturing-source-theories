@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://arxiv.org/abs/1701.09056",
+    "resolved_url": "https://arxiv.org/abs/1701.09056",
+    "file": "arxiv-current.html",
+    "bytes": 42938,
+    "sha256": "200057846d49ac8741433e5bdd1940a11ed71916fb5208044ea439f418b00fca"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1701.09056v2",
+    "resolved_url": "https://arxiv.org/pdf/1701.09056v2",
+    "file": "dkn-v2.pdf",
+    "bytes": 398176,
+    "sha256": "4aafa000cdf095b69daa9137a71bdf0917d7591eaa1b19149f1e433c5a4ce075"
+  },
+  {
+    "url": "https://dlmf.nist.gov/14.12.E1.tex",
+    "resolved_url": "https://dlmf.nist.gov/14.12.E1.tex",
+    "file": "dlmf-14.12.E1.tex",
+    "bytes": 250,
+    "sha256": "2d3bd6ec587e5f5147e7357a07e36049c9c44a9b24e4bf931f0b0ec5c1f9aa34"
+  }
+]

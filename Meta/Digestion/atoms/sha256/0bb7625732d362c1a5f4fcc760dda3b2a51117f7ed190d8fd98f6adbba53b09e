@@ -1,0 +1,50 @@
+**命题 67.2 (supported cap data and the exact transform identity).** Fix a
+smooth cutoff $\chi$ equal to one near the $\omega_1$-axis and supported
+in a cap strictly larger than $K$. Set
+$$
+H_0=\|h\|_2,\quad \delta=\|Ch\|_2,\quad
+c_N=|N|^{-1}\int_Na\,dS,\quad
+g=\chi(a-c_N),\quad e=(1-\chi)(a-c_N).
+$$
+There are fixed $q\in(0,1)$ and $C$ such that
+$$
+\|g\|_2\le CH_0,\qquad
+\|e\|_2\le C H_0^{1-q}\delta^q.                         \tag{67.1}
+$$
+For every axis $v$ in a sufficiently small open cap, let $Z_s$ be the
+normalized zonal kernel of §37 and define
+$$
+H_v(s)=\int_\Sigma h(R\omega)Z_s(\arccos(v\!\cdot\!\omega))\,dS,
+\quad G_v(s)=\int_\Sigma g(R\omega)Z_s(\arccos(v\!\cdot\!\omega))\,dS,
+\quad F_v=G_v-\mathcal A H_v.
+$$
+The transforms $H_v,G_v$ are even entire of type $\theta_*<\pi$ and
+$|H_v(s)|+|G_v(s)|\le CH_0e^{\theta_*|\Im s|}$. At each physical sample
+$s_l=l+\nu$, $l\ge1$, the supported mean-zero normalization gives the
+exact identity
+$$
+F_v(s_l)=-\int_\Sigma e(R\omega)Z_{s_l}(\arccos(v\!\cdot\!\omega))\,dS,
+\qquad |F_v(s_l)|\le C\|e\|_2.                         \tag{67.2}
+$$
+On the common meromorphic strip,
+$$
+F_v(s)-F_v(-s)=-[\mathcal A(s)-\mathcal A(-s)]H_v(s).   \tag{67.3}
+$$
+Consequently Theorem 67.1 supplies the two-sided physical division scale
+and, in particular,
+$$
+|H_v(s)|\le C|s|^p|F_v(s)-F_v(-s)|
+$$
+for the same vertical bands. Formula (67.2) is conditional on the actual
+supported mean-zero datum and does not assert that $a=Ah$ is supported.
+
+**证明。** On the fixed exterior of $K$, separated analytic boundary
+collars for $E_\kappa h$ and the reduced resolvent give uniform analytic
+germs for $a-c_N$. A gradient bound and a peak-ball estimate on $N$ turn
+$\delta/b$ into a power-small real bound; slit-disk harmonic measure and
+three-circles along a finite fixed chain give (67.1). The Mehler integral
+for $Z_s$ gives the even entire type bound. At $s_l$, constants disappear
+from positive degrees and the physical addition formula with the actual
+surface measure gives (67.2). Evenness of $H_v,G_v$ gives (67.3). END
+PROOF.
+

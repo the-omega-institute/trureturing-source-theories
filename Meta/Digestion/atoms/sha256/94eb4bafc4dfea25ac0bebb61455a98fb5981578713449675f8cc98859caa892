@@ -1,0 +1,46 @@
+## 68. Sources, review scope, and unresolved physical questions
+
+**文献与来源。** The exact source author is
+`../calderon-ground-detuning-next-20261205/proof.txt`, SHA-256
+`1d0107da181924b68bb0b7631b17099b951517acd3c65c399c63cba328461ef7`,
+with the calculation aids `endpoint_coefficients.py`
+(`52a75c93549a8485a25dd9fa6c78c27592e1208080609f8a4454944c51f75413`)
+and `endpoint_coefficients.json`
+(`7e79a94e499851b64052ec7c13b466a94897930bfd206d3389f4bd242a324023`).
+The independent native review is
+`../calderon-ground-reflection-audit-20261205/audit.txt`, SHA-256
+`fd97265ab1c246b1b8bc7de8a6065d8246606f1abc0ba1ea590cdada06ae976b`,
+with exact check data in `independent_check.py`
+(`46bb7b6cfb396788ca2e5a7450161ac8fbebc0bc2a94433e206ebf401796df17`)
+and `independent_coefficients.json`
+(`a57ac6177ddabf14837e2089858c94b3461932116ce9c114ee3b45f20738ee5e`).
+The review approved the theorem, cap reduction, and finite-band bound; its
+required correction is reflected here: the generic envelope uses samples
+$2,3,\ldots$ only. The analytic premises retained from §§35--39, 45,
+51--52, and 55--66 are fixed physical collars, the actual Bessel
+normalization, the supported mean-zero space, and positive degrees.
+
+The physical source readback is Daudé--Kamran--Nicoleau,
+arXiv:1701.09056v2, current official page hash
+`200057846d49ac8741433e5bdd1940a11ed71916fb5208044ea439f418b00fca`,
+and saved PDF hash
+`4aafa000cdf095b69daa9137a71bdf0917d7591eaa1b19149f1e433c5a4ce075`.
+Its outward unit-normal convention, supported Dirichlet input, and Q5(1)
+quantifiers are retained. This append is a repo-derived tangent/residue
+result; it does not make a network-priority claim.
+
+**本批不主张的。** The original nonlinear DKN Q5(1) remains open. The
+exponent-$r$ logarithmic physical inverse upper, the upper regularization
+bias, aggregate exponential inverse-weight bound, and unconditional
+exponential-scale sufficient detuning remain open; (SC) is only a
+sufficient missing implication. The generic $f_N$ family is not a
+physical counterexample. No Lean/kernel certification or formal coverage
+is claimed.
+
+**Author and source hashes.** The Theory source before this append is
+`6fbbff3af185079df9b72a6ba2a3945ea48bd53a14f5b4d293d98d5573db351f` at
+pin `79d29999d346bd10620123527cfc1f872f3936d2`; the exact post-append
+source hash is recorded in the delivery receipt and native ingest result.
+The main repository reference is exact object
+`9421942dbd5dc6c552c260985ac3447ff267ed5b`.
+
