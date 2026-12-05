@@ -1,0 +1,86 @@
+dotnet build "src/TheoryDigestion/TheoryDigestion.csproj" -c Release -p:RestoreLockedMode=true --nologo
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  TheoryDigestion -> /Users/macstudio/omega/trureturing-source-theories-wu-povm-frontier-20261205/src/TheoryDigestion/bin/Release/net10.0/TheoryDigestion.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.50
+ATOM_CONTEXT atom_id=70cb940b4666a86ffa441fc2e55c99d6b3014ebabc5d6eb6914bb68f601d5ea4 source_id=wu-cubic-signed-cold-spectral-transfer-continuation-iv source_path=docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md atomizer=generic-v1
+PREVIOUS atom_id=af32dff9ef5b3b287f1fb930a83b3d6aa3f0c12322a9331314299759a01f4859 state=residual-open
+CURRENT atom_id=70cb940b4666a86ffa441fc2e55c99d6b3014ebabc5d6eb6914bb68f601d5ea4 state=residual-open
+NEXT atom_id=205503bc90c4e07cae4b1e9c5693c460aaed21a5a6e516e62517974fba9af94c state=residual-open
+BEGIN_PREVIOUS_TEXT
+**Theorem 193.1 (copywise adaptive reverse deficiency).** On $N$ independent copies of the phase family, allow finite local cold POVMs chosen from preceding cold classical records. Retain all warm systems untouched until a later arbitrary collective CPTP decoder common to the hypotheses; partial erasure of records is allowed. For each pair of labels,
+
+$$
+\mathsf F_{\rm enc}\ge(\sqrt{1-x})^N,\qquad
+\mathsf F_{\rm in}=(1-m_*+\sqrt{m_*^2-x})^N.
+$$
+
+If $e_\phi,e_\psi$ are the decoder's unhalved trace errors, then
+
+$$
+\max(e_\phi,e_\psi)\ge\frac14\left[(\sqrt{1-x})^N-(1-m_*+\sqrt{m_*^2-x})^N\right]^2.
+$$
+
+For the rotating faithful family of §191, use opposite phases and $\epsilon=u^3$. If $Nu\to\lambda\in(0,\infty)$, this lower bound tends to $(e^{-2b^2\lambda}-e^{-2b\lambda})^2/4>0$.
+
+Proof. Along each classical record, warm blocks tensorize. Fidelity is multiplicative for tensors and additive for direct sums. Apply the single-copy bound at each record-tree node and sum backward to get the encoded inequality; repeated equatorial measurements attain it. Erasing records increases fidelity. For any states $A,A',B,B'$, Powers–Størmer and Hilbert–Schmidt Hölder give $|\mathsf F(A,B)-\mathsf F(A',B')|\le\sqrt{\|A-A'\|_1}+\sqrt{\|B-B'\|_1}$. Decoder monotonicity then yields the error bound. In the rotating family the active block is $\operatorname{span}(10,01)$, $m_*=b(1-\epsilon)+a\epsilon\to b$, and $c_*^2=(b-\epsilon)^2u(1-u)\sim b^2u$. Substitution gives the stated exponential limits. $\square$
+
+END_PREVIOUS_TEXT
+BEGIN_CURRENT_TEXT
+**Proposition 193.2 (true ordinary Petz residual and entropy scales).** For the same physical phase states, use $\rho_\psi$ as reference and the retained channel $\operatorname{Tr}_C$. The actual ordinary Petz return of $\rho_\phi$ is $\rho_\psi$, and its unhalved residual is $2\sqrt x$. For the uncorrected equatorial encoded state on warm system and classical record, use the encoded reference and the channel that forgets that record; its Petz return is the encoded reference and its residual is again $2\sqrt x$. With the record kept, the pair's relative entropy is the encoded divergence below. On the rotating family, for small $u$ put $r_+=b(1-\epsilon)$, $r_-=a\epsilon$ and $g_T=\sqrt{(2w-1)^2+4c_*^2}$. The actual loss under cold partial trace and its equatorial encoded counterpart are
+
+$$
+\mathcal D=x\frac{\log(r_+/r_-)}{r_+-r_-},\qquad
+\mathcal D_T=x\frac{\log((1+g_T)/(1-g_T))}{g_T},
+$$
+
+where the latter ratio has continuous value $2$ at zero. For opposite phases and $\epsilon=u^3$,
+
+$$
+\mathcal D=12bu\log(1/u)+O(u),\qquad
+\frac{\mathcal D_T}{u}\longrightarrow4b^2\frac{\log((1+|a-b|)/(1-|a-b|))}{|a-b|},
+$$
+
+with continuous ratio $2$ at $a=b$. If $N\mathcal D$ stays bounded then $Nu\to0$ and the original product hypotheses coalesce in trace norm; in the nontrivial window $Nu\to\lambda>0$, $N\mathcal D\to\infty$ and Theorem 193.1 still gives positive reverse deficiency.
+
+Proof. Both phase states have exactly the same warm marginal. The ordinary Petz map with reference $R$ always returns $R$ on its own retained marginal, directly from $R^{1/2}\Phi^{\ast}(\Phi(R)^{-1/2}\Phi(R)\Phi(R)^{-1/2})R^{1/2}=R$; faithfulness avoids support ambiguity. Their difference has two active eigenvalues $\pm\sqrt x$, proving the residual. The uncorrected equatorial record has two fair warm blocks with opposite corners. Forgetting the record returns the same actual $\tau$ for both labels, and the sum of the unhalved block contrast norms is $2\sqrt x$. Thus the same Petz argument applies to that encoded experiment. The conditional warm $Z$ used to exhibit phase-decision attainment in §192 is an invertible change of the retained experiment, not part of this record-forgetting channel.
+
+On the active input block, $\log R$ is affine in $R$ with slope $\log(r_+/r_-)/(r_+-r_-)$. The trace of $\rho_\phi(\rho_\phi-\rho_\psi)$ on that block is $x$. The complement is unchanged, giving $D(\rho_\phi\Vert\rho_\psi)=\mathcal D$, since the retained marginals agree. Apply the same affine-log calculation to the normalized encoded warm states to get $\mathcal D_T$. The two record blocks have weights $1/2$ and are unitarily equivalent, so their divergence sums to that value. The asymptotic formulas follow from $x\sim4b^2u$, $r_+\to b$, $r_-=au^3$. Finally the exact input fidelity tends to one when $Nu\to0$, and the fidelity/trace-distance inequality gives coalescence. The measurement channel itself loses $\mathcal D-\mathcal D_T$; its loss is not $\mathcal D_T$. These are absolute residual and actual divergence statements, with no normalized-score substitution. $\square$
+
+END_CURRENT_TEXT
+BEGIN_NEXT_TEXT
+**Theorem 194.1 (arbitrary finite joint cold record and collective reverse).** Use the same rotating family, now $a=3/4$, $b=1/4$, $\epsilon=u$, $0<u<1/4$, and opposite phases when taking the limit. An encoder may measure all $N$ cold systems jointly with any finite classical output, retain every warm system, and later apply any collective CPTP decoder common to the hypotheses to warm systems and record. For every pair of phase labels, put $m_*=b+(a-b)u$ and $x=4(b-u)^2u(1-u)\sin^2((\phi-\psi)/2)$. Then
+
+$$
+\mathsf F_\Gamma=m_*+\sqrt{(1-m_*)^2-x}>\mathsf F_{\rm in}^{(1)}
+\quad(x>0),\qquad
+\max(e_\phi,e_\psi)\ge\frac14\left[\mathsf F_\Gamma^N-(\mathsf F_{\rm in}^{(1)})^N\right]^2.
+$$
+
+If $Nu\to\lambda\in(0,\infty)$ for opposite phases, the bound tends to
+
+$$
+\frac14\left[e^{-2b^2\lambda/(1-b)}-e^{-2b\lambda}\right]^2
+=\frac14\left[e^{-\lambda/6}-e^{-\lambda/2}\right]^2>0.
+$$
+
+Proof. Partial transpose $\Gamma$ on the physical cold occupation basis moves the corner to the complementary two levels. Their diagonal product is $ab u(1-u)$, strictly larger than $(b-u)^2u(1-u)$, so the partial transpose is faithful positive. Its active trace is $1-m_*$, whereas $m_*<1/2$. The two-dimensional fidelity identity gives $\mathsf F_\Gamma$; the strictly decreasing function $q-\sqrt{q^2-x}$ shows its strict gap from the untransposed fidelity.
+
+For a joint cold POVM $(M_i)$, any later finite warm-and-record measurement has pulled-back effects $\sum_i L_{y|i}\otimes M_i$. They are separable across $W^N:C^N$; partial transpose leaves them positive and summing to identity. Applied to $(\rho_\phi^\Gamma)^{\otimes N},(\rho_\psi^\Gamma)^{\otimes N}$ they give precisely the same distributions. Their classical affinity is therefore at least $\mathsf F_\Gamma^N$. The minimum-affinity characterization of root fidelity over final measurements proves $\mathsf F_{\rm enc}\ge\mathsf F_\Gamma^N$. The continuity and decoder argument of Theorem 193.1 proves the error bound, for every subsequent collective CPTP decoder, not just a measurement decoder. The same proof covers an encoder whenever every pulled-back final effect is PPT in this cut; it makes no claim for unrestricted joint quantum encoders.
+
+Here $c_*^2\sim b^2u$, giving exponents $2b^2/(1-b)=1/6$ and $2b=1/2$. The one-copy Helstrom attainment, ordinary residual and affine-log loss of §§192–193 still apply, with $\mathcal D=4bu\log(1/u)+O(u)$. The exact factorization in Theorem 191.1 also gives the equatorial entropy optimum on these same $\epsilon=u$ states. The collective PPT conclusion does not need that entropy optimum. $\square$
+
+END_NEXT_TEXT
+WORK_CONTEXT relation=heading transient=true
+BEGIN_WORK_CONTEXT_TEXT
+# Wu signed cold spectral transfer, continuation IV: measured information and phase experiments
+END_WORK_CONTEXT_TEXT
+WORK_CONTEXT relation=heading transient=true
+BEGIN_WORK_CONTEXT_TEXT
+## 193. Adaptive copywise encoders, actual Petz residual and the two windows
+END_WORK_CONTEXT_TEXT

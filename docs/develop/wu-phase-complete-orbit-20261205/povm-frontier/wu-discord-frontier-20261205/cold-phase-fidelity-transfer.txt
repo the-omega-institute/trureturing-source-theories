@@ -1,0 +1,205 @@
+Cold measurement preserves single-copy phase decisions and loses
+collective statistical information on the same faithful Wu states
+
+Let rho_phi be the one-corner family of x-state-all-povm.txt, with
+all diagonal entries fixed and corner k exp(i phi). Put c_* = |k|,
+m=a+d for the active two-level block, and s=a+c for the actual cold
+zero occupation. The states are faithful, so c_*^2<ad<=s(1-s).
+All retained warm and cold marginals are identical in phi.
+
+1. An actual cold POVM retains all optimal uniform phase decisions
+
+Use the same equatorial cold projective measurement for all phase
+labels. The two outcomes are fair. A conditional warm Pauli Z on one
+outcome makes their conditional states identical, with the original
+warm marginal on their diagonals and off-diagonal k exp(i phi).
+Thus the channel realizes a phase family on one warm qubit with
+coherence of unchanged magnitude.
+
+For ell >= 2 equally spaced phases, the global uniform-prior success
+probability is (1+2 c_*)/ell, as in Theory Continuation III §171.
+Indeed the common diagonal part contributes exactly 1/ell for any
+decoding POVM, and the sum of the absolute cross entries of its
+effects is at most one by the positive two-by-two minors and
+Cauchy-Schwarz. The canonical phase effects on the active plane
+attain this bound, together with uniform effects on its orthogonal
+complement. The same proof applies to the measured warm qubit.
+In particular the equal-prior opposite-phase Helstrom success is
+1/2+c_* both globally and after the same cold measurement.
+
+2. Exact optimal root fidelity with the cold record
+
+Use F(X,Y)=||sqrt(X)sqrt(Y)||_1, allowing unnormalized positive blocks,
+and write x=4 c_*^2 sin^2((phi-psi)/2). On a two-dimensional block of
+common diagonal and trace q, whose cross magnitudes are equal to r,
+the identity F^2=Tr(XY)+2 sqrt(det X det Y) gives
+F=sqrt(q^2-4r^2 sin^2((phi-psi)/2)). The commuting complement of
+the active input block contributes 1-m. Therefore
+
+  F_global = 1-m+sqrt(m^2-x).
+
+For an arbitrary cold POVM retained as a classical record with the
+warm qubit, write each effect w_i(I+n_i dot Pauli) with |n_i|<=1.
+Its trace in both hypotheses is p_i=w_i(1+(2s-1)n_iz) and its
+unnormalized warm cross magnitude is w_i c_* sqrt(n_ix^2+n_iy^2).
+The root fidelity is the sum of its block fidelities and is bounded
+below by
+
+  sum_i w_i f(n_iz),   f(z)=sqrt((1+(2s-1)z)^2-x(1-z^2)).
+
+The quadratic under the square root is positive throughout [-1,1]
+by faithfulness of the input and positivity of the rank-one
+measurement conditionals. Let B=2s-1. The sign of f'' is that of
+
+  (1-x)(B^2+x)-B^2 = x(4s(1-s)-x),
+
+which is strictly positive when x>0. POVM normalization gives
+sum_i w_i=1 and sum_i w_i n_iz=0. Jensen gives the exact optimum
+over all cold POVMs
+
+  min_M F_out = sqrt(1-x).
+
+The equatorial projective pair attains it simultaneously for every
+two phase labels. For x>0 the same strict inequalities force every
+nonzero optimal effect to be rank-one and equatorial. The difference
+F_out-F_global is strictly positive because 0<m<1 and
+m-sqrt(m^2-x)=x/(m+sqrt(m^2-x)) strictly decreases as m increases.
+This gives exact best SLD Fisher information for the phase as well.
+Expanding F at psi=phi recovers the coefficients I_global=4c_*^2/m
+and max_M I_out=4c_*^2 by the root-fidelity quadratic formula.
+
+3. Positive reverse deficiency in the finite-information window
+
+Apply possibly different local cold POVMs to N independent copies.
+Allow a finite classical choice of each POVM based on previous cold
+records, with all warm systems retained and untouched until a final
+collective decoder. At every conditional step the new copy and the
+chosen local channel obey the same one-copy bound. Along a record,
+the unnormalized warm blocks tensorize. Root fidelity is
+multiplicative on tensor products and additive on direct sums.
+Summing backward through the record tree proves
+
+  F_encoded >= (sqrt(1-x))^N;
+  F_input   = (1-m+sqrt(m^2-x))^N.
+
+The repeated equatorial measurement attains the encoded lower
+bound with no feedforward. Erasing part of the record can only
+increase fidelity by data processing. These statements cover all
+copywise cold POVMs with classical feedforward in the specified class.
+
+For any collective CPTP reverse, let e_phi,e_psi be its unhalved
+trace-norm errors on the two labels. The change in fidelity from
+the decoded states to the two original states is at most
+sqrt(e_phi)+sqrt(e_psi). This follows by the triangle inequality
+for ||sqrt(X)sqrt(Y)||_1, Hilbert-Schmidt Hölder, and the
+Powers-Stormer square-root estimate. Monotonicity under the decoder
+then bounds the maximum error below by
+
+  [(sqrt(1-x))^N-(1-m+sqrt(m^2-x))^N]^2/4.
+
+On the actual faithful collapsing family of
+collapsing-exact-faithful-optimum.txt, use epsilon=u^3 and the
+opposite phases. Here m=b(1-epsilon)+a epsilon tends to b,
+and c_*^2/u tends to b^2. For N u tending to lambda in (0,infinity),
+the lower bound tends to
+
+  (exp(-2 b^2 lambda)-exp(-2 b lambda))^2/4 > 0.
+
+Thus the same measurement that attains single-copy Helstrom and
+optimal measured warm entropy still entails a positive collective
+reverse deficiency in the critical window. The exact bound holds
+for every allowed cold measurement and every collective reverse.
+An unrestricted joint measurement on the N cold systems would
+be a different encoder class. This result transfers the actual
+collapsing state and its phase family to a quantitative statistical
+obstruction while keeping all fixed-marginal data.
+
+4. Ordinary Petz residual and the distinct entropy-loss window
+
+Use rho_psi as the actual reference and partial trace over cold as
+the retained channel. Both states have the same retained warm
+marginal, so the actual ordinary return of rho_phi is rho_psi,
+and its unhalved residual is 2 sqrt(x). After the prior-independent
+equatorial measurement, keeping the classical cold outcome, the
+same identities hold with the encoded reference and exactly the
+same numerical residual. Each of the two recorded outcomes has
+the same contrast, up to the opposite phase sign.
+
+For the rotating faithful family the active block has fixed
+eigenvalues r_+=b(1-epsilon) and r_-=a epsilon for small u.
+On that block log of the state is affine in the state, with
+slope log(r_+/r_-)/(r_+-r_-), independently of phi. The complement
+is equal in both labels. Since the trace of rho_phi times its
+difference from rho_psi is x, the actual uncompressed Umegaki
+loss is
+
+  Delta=x log(r_+/r_-)/(r_+-r_-).
+
+The equatorial encoded loss is
+
+  Delta_T=x log((1+g_T)/(1-g_T))/g_T,
+  g_T=sqrt((2w-1)^2+4c_*^2),
+
+with continuous ratio 2 at g_T=0. This is the same affine-log
+calculation in the two normalized, unitarily equivalent recorded
+warm blocks. For epsilon=u^3 and opposite phases,
+
+  Delta = 12 b u log(1/u) + O(u),
+  Delta_T/u tends to
+    4b^2 log((1+|a-b|)/(1-|a-b|))/|a-b|.
+
+At N Delta bounded, N u tends to zero, and the exact formula for
+F_input tends to one. The two original hypotheses then converge to
+one another in trace norm by the fidelity inequality. In the
+nontrivial window N u tending to lambda>0 the exact residual is
+preserved per copy by the equatorial encoder and N Delta diverges,
+while Section 3 proves a positive collective reverse deficiency
+even after optimizing across all allowed cold measurements. This
+separates the ordinary absolute residual, local SLD Fisher
+information and finite-information collective recovery on one
+physical family.
+
+5. A faithful PPT regime covers joint cold measurements
+
+On the same two-level rotating construction, now take fixed
+a=3/4, b=1/4 and set epsilon=u, with 0<u<1/4. Write Gamma for
+partial transpose on cold in its physical occupation basis.
+This transfers the phase corner to the other two levels. Their
+diagonal product is a b u(1-u), while the squared corner is
+(b-u)^2 u(1-u)<a b u(1-u). The partial transpose is therefore
+positive definite for every such u. The active trace is
+m=b+(a-b)u<1/2 before partial transpose and 1-m>m afterwards.
+The transposed state's root fidelity is
+
+  F_Gamma = m+sqrt((1-m)^2-x) > F_global.
+
+For a joint cold POVM on C^N with its classical record retained,
+followed by any collective POVM on the warm N-qubit space and
+that record, the final probabilities come from separable effects
+across W^N:C^N. Indeed the joint cold effect for record i is M_i,
+and each conditional warm effect L_(y|i) contributes
+L_(y|i) tensor M_i to the effect of y. The partially transposed
+effects remain positive and sum to identity. They produce exactly
+the same two distributions when applied to the transposed states
+(rho_phi^Gamma)^tensor N and (rho_psi^Gamma)^tensor N.
+Every such outcome pair has classical affinity at least
+F_Gamma^N by fidelity data processing. Taking the minimum over
+all final measurements, using the fidelity-as-minimum-affinity
+identity, yields F_encoded>=F_Gamma^N for this entire class.
+The same argument applies whenever every pulled-back measurement
+effect has positive partial transpose in the indicated cut.
+
+The fidelity continuity argument from Section 3 now gives
+max(e_phi,e_psi)>=(F_Gamma^N-F_global^N)^2/4 for any collective
+reverse after an arbitrary joint cold POVM. For opposite phases
+and N u tending to lambda>0 its right side tends to
+
+  (exp(-2 b^2 lambda/(1-b))-exp(-2 b lambda))^2/4 > 0.
+
+This family retains the exact Helstrom attainment and the
+one-copy Petz residual from Sections 1 and 4. It also satisfies
+Delta=4 b u log(1/u)+O(u) for opposite phases, by the same
+affine-log identity with epsilon=u. The partial-transpose
+argument is specific to this PPT regime of the physical
+rotating family and permits collective cold measurements across
+all copies with arbitrary finite classical records.

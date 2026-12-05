@@ -1,0 +1,70 @@
+dotnet build "src/TheoryDigestion/TheoryDigestion.csproj" -c Release -p:RestoreLockedMode=true --nologo
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  TheoryDigestion -> /Users/macstudio/omega/trureturing-source-theories-wu-povm-frontier-20261205/src/TheoryDigestion/bin/Release/net10.0/TheoryDigestion.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.49
+ATOM_CONTEXT atom_id=598afe218796325819dd9e71991918603dc65b969e2be2fbba175e673841dff1 source_id=wu-cubic-signed-cold-spectral-transfer-continuation-iv source_path=docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md atomizer=generic-v1
+PREVIOUS atom_id=191dff1f73fc6af02c1b8e17896b0a235a3ca8f415e584d8fa1bfbd12902b3da state=residual-open
+CURRENT atom_id=598afe218796325819dd9e71991918603dc65b969e2be2fbba175e673841dff1 state=residual-open
+NEXT atom_id=af32dff9ef5b3b287f1fb930a83b3d6aa3f0c12322a9331314299759a01f4859 state=residual-open
+BEGIN_PREVIOUS_TEXT
+## 192. Same-state phase decisions, all-POVM fidelity and SLD Fisher loss
+
+For the one-corner family of §188, vary only the corner to $ke^{i\phi}$. Put $c_*=|k|>0$, $m_*=a+d$, $s=a+c$ and $x=4c_*^2\sin^2((\phi-\psi)/2)$. All marginals are independent of $\phi$. Write $\mathsf F(X,Y)=\|\sqrt X\sqrt Y\|_1$ for root fidelity, also for unnormalized positive blocks.
+
+END_PREVIOUS_TEXT
+BEGIN_CURRENT_TEXT
+**Theorem 192.1 (decisions retained, fidelity and Fisher information lost).** One phase-independent equatorial cold projective measurement, keeping its record and warm qubit, retains optimal uniform-prior success $(1+2c_*)/\ell$ for every $\ell\ge2$ equally spaced phases, and uniform-circle cosine loss $1-c_*$. In particular it retains opposite-phase equal-prior Helstrom success $1/2+c_*$. However
+
+$$
+\mathsf F_{\rm in}=1-m_*+\sqrt{m_*^2-x},\qquad
+\min_{\text{all cold POVMs}}\mathsf F_{\rm enc}=\sqrt{1-x}.
+$$
+
+For distinct phases modulo $2\pi$ the latter is strictly larger; every nonzero optimal effect is rank-one and equatorial. The SLD Fisher information is $4c_*^2/m_*$ before encoding, with optimal encoded value $4c_*^2$.
+
+Proof. The equatorial outcomes are fair. An outcome-dependent warm $Z$ makes both conditional states identical, with warm diagonal $(a+b,c+d)$ and corner $ke^{i\phi}$. The common diagonal part contributes exactly $1/\ell$ to uniform decoding success. Positive two-by-two effect minors and Cauchy–Schwarz bound the sum of their cross moduli by one, giving the extra $2c_*/\ell$; the covariant phase effects attain it. The same calculation on the active input plane with uniform completion on its complement, or III Theorem 171.1 with $\|X\|_1=c_*$, gives the global value. The circle covariant seed gives mean cosine $c_*$. Thus the same cold encoder works for all these experiments.
+
+For two equal-diagonal blocks of trace $q$ and cross modulus $r$, the two-dimensional identity $\mathsf F^2=\operatorname{Tr}(XY)+2\sqrt{\det X\det Y}$ gives $\mathsf F=\sqrt{q^2-4r^2\sin^2((\phi-\psi)/2)}$. The unchanged complement contributes $1-m_*$ to the input formula.
+
+For any cold effect $w_i(I+n_i\cdot\boldsymbol\sigma)$, its unnormalized warm block has trace $w_i(1+(2s-1)n_{iz})$ and cross modulus $w_ic_*\sqrt{n_{ix}^2+n_{iy}^2}$. Fidelity adds across records, hence is at least $\sum_iw_if(n_{iz})$, where
+
+$$
+f(z)=\sqrt{(1+(2s-1)z)^2-x(1-z^2)}.
+$$
+
+Faithfulness makes the radicand positive. For $x>0$, the sign of $f''$ is that of $x(4s(1-s)-x)>0$, because $c_*^2<ad\le s(1-s)$. Completeness gives $\sum w_i=1$, $\sum w_in_{iz}=0$, so strict Jensen proves $\mathsf F_{\rm enc}\ge f(0)$ and forces equatorial support; the earlier transverse-modulus inequality forces rank-one effects. The equatorial pair attains equality for every phase pair. Finally $q-\sqrt{q^2-x}=x/(q+\sqrt{q^2-x})$ strictly decreases in $q$; $m_*<1$ proves the strict gap. Expanding root fidelity as $1-I_{\rm SLD}\,d\phi^2/8+o(d\phi^2)$ gives the Fisher values. $\square$
+
+END_CURRENT_TEXT
+BEGIN_NEXT_TEXT
+**Theorem 193.1 (copywise adaptive reverse deficiency).** On $N$ independent copies of the phase family, allow finite local cold POVMs chosen from preceding cold classical records. Retain all warm systems untouched until a later arbitrary collective CPTP decoder common to the hypotheses; partial erasure of records is allowed. For each pair of labels,
+
+$$
+\mathsf F_{\rm enc}\ge(\sqrt{1-x})^N,\qquad
+\mathsf F_{\rm in}=(1-m_*+\sqrt{m_*^2-x})^N.
+$$
+
+If $e_\phi,e_\psi$ are the decoder's unhalved trace errors, then
+
+$$
+\max(e_\phi,e_\psi)\ge\frac14\left[(\sqrt{1-x})^N-(1-m_*+\sqrt{m_*^2-x})^N\right]^2.
+$$
+
+For the rotating faithful family of §191, use opposite phases and $\epsilon=u^3$. If $Nu\to\lambda\in(0,\infty)$, this lower bound tends to $(e^{-2b^2\lambda}-e^{-2b\lambda})^2/4>0$.
+
+Proof. Along each classical record, warm blocks tensorize. Fidelity is multiplicative for tensors and additive for direct sums. Apply the single-copy bound at each record-tree node and sum backward to get the encoded inequality; repeated equatorial measurements attain it. Erasing records increases fidelity. For any states $A,A',B,B'$, Powers–Størmer and Hilbert–Schmidt Hölder give $|\mathsf F(A,B)-\mathsf F(A',B')|\le\sqrt{\|A-A'\|_1}+\sqrt{\|B-B'\|_1}$. Decoder monotonicity then yields the error bound. In the rotating family the active block is $\operatorname{span}(10,01)$, $m_*=b(1-\epsilon)+a\epsilon\to b$, and $c_*^2=(b-\epsilon)^2u(1-u)\sim b^2u$. Substitution gives the stated exponential limits. $\square$
+
+END_NEXT_TEXT
+WORK_CONTEXT relation=heading transient=true
+BEGIN_WORK_CONTEXT_TEXT
+# Wu signed cold spectral transfer, continuation IV: measured information and phase experiments
+END_WORK_CONTEXT_TEXT
+WORK_CONTEXT relation=heading transient=true
+BEGIN_WORK_CONTEXT_TEXT
+## 192. Same-state phase decisions, all-POVM fidelity and SLD Fisher loss
+END_WORK_CONTEXT_TEXT

@@ -1,0 +1,51 @@
+dotnet build "src/TheoryDigestion/TheoryDigestion.csproj" -c Release -p:RestoreLockedMode=true --nologo
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  TheoryDigestion -> /Users/macstudio/omega/trureturing-source-theories-wu-povm-frontier-20261205/src/TheoryDigestion/bin/Release/net10.0/TheoryDigestion.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.50
+SHOW_ATOM atom_id=af32dff9ef5b3b287f1fb930a83b3d6aa3f0c12322a9331314299759a01f4859 source_id=wu-cubic-signed-cold-spectral-transfer-continuation-iv source_path=docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md atomizer=generic-v1
+HASH_RECORD raw_sha256=sha256:af32dff9ef5b3b287f1fb930a83b3d6aa3f0c12322a9331314299759a01f4859 normalized_sha256=sha256:af32dff9ef5b3b287f1fb930a83b3d6aa3f0c12322a9331314299759a01f4859 cas_ref=sha256:af32dff9ef5b3b287f1fb930a83b3d6aa3f0c12322a9331314299759a01f4859 source=ledger
+COVERAGE coverage_gids=[] source=coverage
+BEGIN_RAW_TEXT
+**Theorem 193.1 (copywise adaptive reverse deficiency).** On $N$ independent copies of the phase family, allow finite local cold POVMs chosen from preceding cold classical records. Retain all warm systems untouched until a later arbitrary collective CPTP decoder common to the hypotheses; partial erasure of records is allowed. For each pair of labels,
+
+$$
+\mathsf F_{\rm enc}\ge(\sqrt{1-x})^N,\qquad
+\mathsf F_{\rm in}=(1-m_*+\sqrt{m_*^2-x})^N.
+$$
+
+If $e_\phi,e_\psi$ are the decoder's unhalved trace errors, then
+
+$$
+\max(e_\phi,e_\psi)\ge\frac14\left[(\sqrt{1-x})^N-(1-m_*+\sqrt{m_*^2-x})^N\right]^2.
+$$
+
+For the rotating faithful family of §191, use opposite phases and $\epsilon=u^3$. If $Nu\to\lambda\in(0,\infty)$, this lower bound tends to $(e^{-2b^2\lambda}-e^{-2b\lambda})^2/4>0$.
+
+Proof. Along each classical record, warm blocks tensorize. Fidelity is multiplicative for tensors and additive for direct sums. Apply the single-copy bound at each record-tree node and sum backward to get the encoded inequality; repeated equatorial measurements attain it. Erasing records increases fidelity. For any states $A,A',B,B'$, Powers–Størmer and Hilbert–Schmidt Hölder give $|\mathsf F(A,B)-\mathsf F(A',B')|\le\sqrt{\|A-A'\|_1}+\sqrt{\|B-B'\|_1}$. Decoder monotonicity then yields the error bound. In the rotating family the active block is $\operatorname{span}(10,01)$, $m_*=b(1-\epsilon)+a\epsilon\to b$, and $c_*^2=(b-\epsilon)^2u(1-u)\sim b^2u$. Substitution gives the stated exponential limits. $\square$
+
+END_RAW_TEXT
+BEGIN_NORMALIZED_TEXT
+**Theorem 193.1 (copywise adaptive reverse deficiency).** On $N$ independent copies of the phase family, allow finite local cold POVMs chosen from preceding cold classical records. Retain all warm systems untouched until a later arbitrary collective CPTP decoder common to the hypotheses; partial erasure of records is allowed. For each pair of labels,
+
+$$
+\mathsf F_{\rm enc}\ge(\sqrt{1-x})^N,\qquad
+\mathsf F_{\rm in}=(1-m_*+\sqrt{m_*^2-x})^N.
+$$
+
+If $e_\phi,e_\psi$ are the decoder's unhalved trace errors, then
+
+$$
+\max(e_\phi,e_\psi)\ge\frac14\left[(\sqrt{1-x})^N-(1-m_*+\sqrt{m_*^2-x})^N\right]^2.
+$$
+
+For the rotating faithful family of §191, use opposite phases and $\epsilon=u^3$. If $Nu\to\lambda\in(0,\infty)$, this lower bound tends to $(e^{-2b^2\lambda}-e^{-2b\lambda})^2/4>0$.
+
+Proof. Along each classical record, warm blocks tensorize. Fidelity is multiplicative for tensors and additive for direct sums. Apply the single-copy bound at each record-tree node and sum backward to get the encoded inequality; repeated equatorial measurements attain it. Erasing records increases fidelity. For any states $A,A',B,B'$, Powers–Størmer and Hilbert–Schmidt Hölder give $|\mathsf F(A,B)-\mathsf F(A',B')|\le\sqrt{\|A-A'\|_1}+\sqrt{\|B-B'\|_1}$. Decoder monotonicity then yields the error bound. In the rotating family the active block is $\operatorname{span}(10,01)$, $m_*=b(1-\epsilon)+a\epsilon\to b$, and $c_*^2=(b-\epsilon)^2u(1-u)\sim b^2u$. Substitution gives the stated exponential limits. $\square$
+
+END_NORMALIZED_TEXT

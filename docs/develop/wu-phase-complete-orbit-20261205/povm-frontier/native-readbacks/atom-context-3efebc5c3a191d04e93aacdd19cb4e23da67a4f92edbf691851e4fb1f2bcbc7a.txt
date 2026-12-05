@@ -1,0 +1,68 @@
+dotnet build "src/TheoryDigestion/TheoryDigestion.csproj" -c Release -p:RestoreLockedMode=true --nologo
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  TheoryDigestion -> /Users/macstudio/omega/trureturing-source-theories-wu-povm-frontier-20261205/src/TheoryDigestion/bin/Release/net10.0/TheoryDigestion.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.54
+ATOM_CONTEXT atom_id=3efebc5c3a191d04e93aacdd19cb4e23da67a4f92edbf691851e4fb1f2bcbc7a source_id=wu-cubic-signed-cold-spectral-transfer-continuation-iv source_path=docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md atomizer=generic-v1
+PREVIOUS atom_id=3e7b81575a192ffb98fbb3e65cdbed4a6c91bbda66c35b8efb882232820c4e29 state=residual-open
+CURRENT atom_id=3efebc5c3a191d04e93aacdd19cb4e23da67a4f92edbf691851e4fb1f2bcbc7a state=residual-open
+NEXT atom_id=b45ecfa07c34ad41e4e24e6345bdce57af5ecbeebb930ba97f4d4ccc578ab1f1 state=residual-open
+BEGIN_PREVIOUS_TEXT
+## 188. Known posterior reduction and a sufficient faithful curvature criterion
+
+Take a faithful two-qubit density with diagonal $(a,b,c,d)>0$ of sum one, corner $k$ at $(00,11)$, its adjoint corner and no other off-diagonal entries; $0<|k|^2<ad$. Set $s=a+c$. In its actual cold eigenbasis a rank-one cold effect is $w(I+n\cdot\boldsymbol\sigma)$, $|n|=1$, $z=n_z$. Its probability is $\pi=wp(z)$, $p(z)=1+(2s-1)z$, and its posterior zero-sector probability is $t=s(1+z)/p(z)$. Its warm squared Bloch length is
+
+$$
+q(t)=(A+Bt)^2+Kt(1-t),\qquad
+A=\frac{2b}{1-s}-1,\quad B=\frac{2a}{s}-1-A,\quad K=\frac{4|k|^2}{s(1-s)}.
+$$
+
+Let $F(x)=h((1-\sqrt x)/2)$. The all-finite-POVM conditional entropy minimum is the lower convex envelope of $F\circ q$ at $s$. Indeed refinement into rank-one effects lowers average conditional entropy. The exact moment is $\sum_i\pi_it_i=s$. Conversely any finite posterior law of mean $s$ is realized: solve the monotone bijection for $z$, use total weight $w=\pi/p(z)$ and split it into opposite azimuths. Since
+
+$$
+\frac1{p(z)}=\frac12\left(\frac ts+\frac{1-t}{1-s}\right),\qquad
+\frac z{p(z)}=\frac12\left(\frac ts-\frac{1-t}{1-s}\right),
+$$
+
+all POVM moments hold. Azimuth changes only the warm off-diagonal phase. A subsequent physical cold unitary conjugates the measurement and preserves this optimum. The covariant posterior/convex-envelope geometry is anteceded by Shi et al., arXiv:1110.6681v1, Proposition 2, and Sabapathy–Simon, arXiv:1311.0210v1, Theorem 1 and (5.2)–(5.3). Shi v1 Corollary 1 is a printed scalar assertion subject to the exact correction in §195; it is not a premise of the optimizer proof here. They are not claimed as new general discord theorems.
+
+END_PREVIOUS_TEXT
+BEGIN_CURRENT_TEXT
+**Lemma 188.1 (strict curvature criterion).** Suppose the quadratic coefficient of $q$ is $-\mu<0$, and its vertex value $V$ on the full real line satisfies $V\le1$. Then $F\circ q$ is strictly convex on $[0,1]$, the exact conditional entropy minimum is $F(q(s))$, and every optimal rank-one POVM has equatorial support.
+
+Proof. Faithfulness gives $0\le q(t)<1$. With $r=\sqrt x$,
+
+$$
+F'(x)=-\frac{\operatorname{atanh}r}{2r},\quad F''(x)<0,\qquad
+\frac{2|F''(x)|}{|F'(x)|}
+=\frac{r/[(1-x)\operatorname{atanh}r]-1}{x}<\frac1{1-x}.
+$$
+
+The inequality follows from $\operatorname{atanh}r>r$; its continuous limit at $x=0$ is $2/3<1$. Since $(q')^2=4\mu(V-q)$,
+
+$$
+(F\circ q)''=2\mu|F'(q)|\left[1-2(V-q)\frac{|F''(q)|}{|F'(q)|}\right]>0,
+$$
+
+using $0\le(V-q)/(1-q)\le1$. Jensen gives the minimum; the equatorial projective pair has $t=s$, probabilities $1/2$, and attains it. Equality in strict Jensen gives $t_i=s$, equivalently $z_i=0$. If instead $q$ has nonnegative quadratic coefficient, concavity and monotonic decrease of $F$ make $F\circ q$ concave; its endpoint chord gives the cold-eigenbasis optimum. No universal projective optimum is asserted outside these criteria. $\square$
+
+END_CURRENT_TEXT
+BEGIN_NEXT_TEXT
+## 189. Two signed certificates at one exact state and the whole complex orbit
+
+Use roots $r=(3/40,1,1/8,2)$ in base coordinate order, $T=\sum r_i^3=72019/8000$, and let $R$ act as $\left(\begin{smallmatrix}9999&-200\\200&9999\end{smallmatrix}\right)/10001$ on the ordered $(00,11)$ plane and as identity on $01,10$. Set $\rho_0=R\operatorname{diag}(r_i^3)R^{\ast}/T$ and $\rho_O=(I\otimes O)\rho_0(I\otimes O^{\ast})$. Its sole corner is real and negative before $O$. Write $(a,b,c,d)=\operatorname{diag}\rho_0$, $k=(\rho_0)_{03}$, $s=a+c$, $w=a+b$. The actual marginals are $\tau=\operatorname{diag}(w,1-w)$ and $\sigma_O=O\operatorname{diag}(s,1-s)O^{\ast}$.
+
+END_NEXT_TEXT
+WORK_CONTEXT relation=heading transient=true
+BEGIN_WORK_CONTEXT_TEXT
+# Wu signed cold spectral transfer, continuation IV: measured information and phase experiments
+END_WORK_CONTEXT_TEXT
+WORK_CONTEXT relation=heading transient=true
+BEGIN_WORK_CONTEXT_TEXT
+## 188. Known posterior reduction and a sufficient faithful curvature criterion
+END_WORK_CONTEXT_TEXT

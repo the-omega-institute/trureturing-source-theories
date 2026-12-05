@@ -1,0 +1,385 @@
+Independent mathematical audit: all-POVM Wu certificates and collapsing marginal
+Date: 2026-12-05. Stage: review. Overall verdict: COMMENT.
+
+TARGET VERDICTS
+
+1. x-state-all-povm.txt: APPROVE the mathematical optimizer and both signed
+certificate inequalities; COMMENT on the document because the assertion that
+Shi et al. v1's printed scalar condition is a valid sufficient criterion needs
+correction. This is an error in a cited v1 statement, not a failure of the
+independent posterior-curvature proof. An exact counterexample is below.
+
+2. collapsing-measurement.txt: APPROVE. The uniform 6s/m bound, exact
+generalized-eigenvalue formula for posterior Hilbert--Schmidt variation, and
+faithful-family coefficient, including a=b=1/2, are correct. They concern
+quadratic variation and measured information as separately specified; their
+optimizers must not be conflated for general states.
+
+No claim here resolves the full original Wu v1 (3.54), the remaining faithful
+root box, or exact optimization of the energy-retaining certificate.
+
+INPUT AND EXECUTION BOUNDARY
+
+I read the requested two target texts, both supplied replay programs, the
+worker and initial frontier proofs, the two literature extracts, and the
+fallible oracle-x-optimum.txt. There was no agent delegation, subprocess seat,
+external message, Lean run, repository edit, commit, or publication.
+
+The shared Theory checkout was at df7f18989f0cdb3aa7dbd904c2190ef3049b5d79
+when inspected, not the requested historical pin. I used exact local git show
+at e8b6a13f30565ab3808f57664a5ca8c1f51775ab for the authoritative Theory
+comparisons, with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. The three pinned
+source byte counts and SHA-256 values match the supplied sources.json:
+  WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md: 304582 bytes,
+  63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6;
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md: 377433 bytes,
+  4ba6e05e7a51ad67e2676b1d1251f6549a31c762c249e7c1c1a77b70e3806133;
+  WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md: 75867 bytes,
+  a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43.
+See input-identities.json. These are source comparisons, not kernel acceptance.
+
+Procedural deviation: I mistakenly invoked the worker replay.py as a script
+once, after the supplied X-state replay. Its main() rewrote the adjacent
+../wu-discord-worker-20261205/replay-output.json, outside my authorized write
+folder. I had not captured that file's original hash, so I do not claim its
+previous bytes were identical. No source was changed. All subsequent replay
+writes were confined to this audit folder. This breach of the write constraint
+is disclosed separately from the mathematical verdicts; it cannot be undone
+by pretending an uncaptured prior file is known.
+
+The supplied X-state replay passed. The direct worker replay also passed, but
+the mathematical signs below do not depend solely on either supplied program:
+independent-replay.py reimplements rational intervals and uses factored
+directed spectral cells, with no imported worker code. It exited 0. Its saved
+output is independent-replay-output.json. Logarithms are enclosed by the
+positive atanh series with an explicit geometric tail; roots are enclosed by
+rational integer bisection. Decimal strings are outward labels only.
+
+A. ALL-POVM X-STATE OPTIMIZATION
+
+A1. Posterior realization, including its converse
+
+Use warm-first order and rho with diagonal (a,b,c,d) and corner k at 00,11.
+Let s=a+c in (0,1). For a rank-one cold effect w(I+n.sigma), |n|=1, z=n_z,
+the outcome probability is pi=w p(z), p(z)=1+(2s-1)z. Direct partial trace gives
+  tau_00=[a(1+z)+b(1-z)]/p(z),
+  |tau_01|=|k|sqrt(1-z^2)/p(z).
+Set t=s(1+z)/p(z). Then
+  tau_00=(a/s)t+[b/(1-s)](1-t),
+  |tau_01|=|k|sqrt[t(1-t)/(s(1-s))].
+The phase changes with azimuth, but the entropy does not. Thus its entropy is
+g(t)=F(u(t)), F(u)=h((1-sqrt(u))/2),
+  u(t)=(A+Bt)^2+Kt(1-t),
+  A=2b/(1-s)-1, B=2a/s-1-A, K=4|k|^2/[s(1-s)].
+All entropies here and below use natural logarithms.
+
+Completeness implies sum pi=1 and sum pi t=s. Conversely,
+  z=(t-s)/[s(1-t)+t(1-s)],
+  1/p=[t/s+(1-t)/(1-s)]/2,
+  z/p=[t/s-(1-t)/(1-s)]/2.
+Given any finite law (pi,t) with mean s, choose each total w=pi/p and split it
+equally across opposite azimuths. The transverse moment vanishes and the two
+last identities give sum w=1 and sum wz=0. These positive effects sum to I,
+so they are a POVM. The endpoint cases are harmless coincident duplicates.
+This proves the exact convex-envelope reduction, rather than just a lower
+bound from an unrealizable posterior law. Rank-one refinement can only lower
+conditional entropy, so it also handles effects of rank two. The supporting
+inequalities apply to probability measures as well if continuous POVMs are
+allowed. The replay checks a nontrivial three-atom realization exactly.
+
+A2. Curvature proof
+
+For 0<u<1, r=sqrt(u),
+  F'(u)=-atanh(r)/(2r)<0,
+  2|F''(u)|/|F'(u)|
+    =[r/((1-u)atanh(r))-1]/u < 1/(1-u).
+The last inequality is equivalent to r<atanh(r). Its limit at u=0 is 2/3,
+strictly below 1, so there is no singular exception. If u has quadratic
+coefficient -A2<0 and real vertex value V<=1, then
+  (u')^2=4A2(V-u), u''=-2A2,
+  g''=2A2|F'|[1-2(V-u)|F''|/|F'|]>0.
+Here 0<=V-u<=1-u. Faithfulness ensures u<1 on the physical interval.
+Consequently Jensen gives min sum pi g(t)=g(s), and strictness forces t=s in
+every entropy-optimal rank-one effect, equivalently z=0. Two equatorial
+projectors realize this. There is no assertion of projective optimality for
+all X states. The separate claim for a nonnegative quadratic coefficient is
+also correct: u is convex and F is concave decreasing, hence F composed with
+u is concave and the endpoint law, namely the cold eigenbasis measurement,
+minimizes the mean at fixed mean t=s.
+
+A3. Exact fixture and distinct signed certificates
+
+The roots (3/40,1,1/8,2) have cube sum T=72019/8000. The 00,11 rotation has
+cosine 9999/10001 and sine 200/10001. With the resulting a,b,c,d,k,
+the independent replay verifies faithfulness a*d>|k|^2 and finds outward
+enclosures
+  quadratic coefficient: -0.8806726056050699891440883
+                         to -0.8806726056050699891440882,
+  vertex: 0.6427160038382917175113972
+          to 0.6427160038382917175113973.
+These are rationally within the stated (-89/100,-88/100) and (64/100,65/100).
+The exact minimum conditional entropy is 0.3487632514180340034412059...;
+the optimized discord/loss is 0.002655078369706109922845097... .
+
+I checked energies using pinned (153.2) and all-real Lemma 3.2. In the joint
+eigenframe, the cubic energy is
+  E_t=(9/[4(1+t^3)]T) sum_ij |(U*JU)_ij|^2
+                          (t r_i-r_j)^2(t r_i+r_j).
+This keeps the lowering target first. J_w=e tensor I and J_c=Z tensor e
+were used literally. The marginal cold energy was recomputed by the same
+spectral-cell formula on its actual rotated eigenbasis. No joint eigenvalue
+list was substituted for a marginal, and no unsigned cold jump was used.
+
+Write H=D(rho||d_w tensor sigma), R(v)=E_w^(1)(v)-A_w D(v||d_w),
+alpha=255/(1456 ln 2), A_w=9/(28 ln 2), theta=71/156.
+The distinct certificates are
+  B_simp(M)=delta_c+theta E_w-alpha L_M,
+  B_full(M)=delta_c+E_w-alpha H-(alpha/A_w)sum pi R(tau_i).
+To verify the second expression, use H=sum pi D(tau_i||d_w)+L_M and
+E_w^M=sum pi E_w^(1)(tau_i) in
+  delta_c+theta E_w+(alpha/A_w)(E_w-E_w^M)-alpha L_M.
+One-mode Wu gives R>=0. Thus for the optimized full certificate
+  U0-(85/156)R(tau) <= sup_M B_full(M) <= U0,
+  U0=delta_c+E_w-alpha H,
+where the lower bound is realized as a certificate by the one-effect POVM I.
+No claim that this POVM maximizes B_full is needed or proved.
+
+For the first cold rotation [[437,84],[-84,437]]/445 the replay gives
+  sup B_simp = 0.00002034718831284278224015976... >1/50000.
+For the second cold rotation [[60,11],[-11,60]]/61 it gives
+  E_w           = 0.0007780637556528151154284213...,
+  delta_c       = 0.0003044806305641491967604061...,
+  sup B_simp    =-0.00001225874159228872613059880... <-1/100000,
+  B_full(I)     = 0.0001981486465886636462840886...,
+  U0            = 0.0001983539812091898166516872...,
+  actual Delta  = 0.0007700156099911048160198628... .
+R(tau)=0.0000003768494212009714981808201... . All intervals are in the saved
+JSON; these shortened decimal lines are not the proof inputs. They prove
+  198/10^6 < sup B_full <199/10^6,
+with the entire simplified class strictly negative at this SAME second state.
+The cold rotation preserves E_w and the all-POVM entropy optimum, but changes
+the physical cold energy and deficit; those were actually recomputed.
+
+The positive full lower certificate transfers to the input's original signed
+deficit because E_c(rho)>=E_c^(1)(sigma), not by an unsupported monotonicity of
+the full signed deficit under the measurement. It is a statewise certificate
+separation, not a counterexample to Wu. The stronger actual-marginal chain
+Delta>=delta_c+E_w-alpha H was already available at the pinned Theory §45.1.
+The retained-energy certificate closely approaches it here. Therefore this
+does not establish a previously wholly uncertified state or a global theorem.
+
+A4. Literature overlap and REQUIRED CORRECTION X1
+
+The overlap with Shi--Sun--Jiang--Yan--Du, arXiv:1110.6681v1 Proposition 2,
+and Sabapathy--Simon, arXiv:1311.0210v1 Theorem 1 and (5.2)--(5.3), is real:
+the optimization is the convex envelope of entropy along an ellipse. The
+posterior t is an affine parameter of conditional warm longitudinal position
+when B!=0. The explicit posterior converse also handles its degenerate case.
+The cited papers already treat unrestricted POVMs, so the geometric reduction
+or fixture-specific horizontal optimizer cannot be advertised as new all-POVM
+discord theory. In the first paper the measured qubit is the first factor;
+swapping the factors changes b,c places and leaves ad-bc unchanged. In the
+second paper measurements are on B, matching warm-first/cold-second order.
+
+However, the criterion u+v>=|ad-bc| printed in Shi v1 is FALSE as a general
+sufficient condition for horizontal optimality. This is not merely PDF text
+extraction: I retrieved the official v1 source into memory and checked its
+literal TeX. primary-source-check.json preserves the exact source excerpt,
+member identity and hashes. OnOptMeasurementver3.tex, 26503 bytes, SHA-256
+c9671c5ccd8d3f636d6b128446c9df68303af497e0be77a628c19645737aeea5,
+contains this condition with >= in its Corollary 1.
+
+An exact faithful counterexample has diagonal (2/5,1/10,1/10,2/5), corner
+coherences u=4/25 and v=1/1000, both positive. Its eigenvalues are
+14/25,6/25,101/1000,99/1000, all positive; both marginals are I/2.
+Here u+v=161/1000>3/20=|ad-bc|. The vertical projective measurement gives
+conditional Bloch length 3/5; the best horizontal direction gives length
+2(u+v)=161/500<3/5. Binary entropy decreases strictly with Bloch length, so
+the vertical entropy is strictly smaller. Horizontal is not optimal.
+
+Required change to x-state-all-povm.txt lines 117--120: describe that the
+fixture satisfies the algebraic inequality printed in that v1, but do not
+treat that printed condition as a validated sufficient theorem. Retain the
+correct independent curvature proof and cite the geometric antecedents.
+No replacement scalar condition is needed to validate this fixture. This
+correction leaves its optimizer and both Wu signs intact. It warrants COMMENT
+on the document, rather than rejection of its mathematical main result.
+
+A5. Advisory errors verified independently
+
+For p affine and x=v/p, differentiating the entropy perspective gives
+  f''=-atanh(x)v''-(v'-xp')^2/[p(1-x^2)]
+in natural units. The oracle's displayed identity adds the erroneous positive
+term 2(p')^2 p/(p^2-v^2) (and divides by ln 2 for bits). A quick exact
+counterexample is v=x0 p with x0 fixed in (0,1), p nonconstant affine: f is
+affine and has zero curvature, but that extra term is positive. Thus the
+oracle's rational-polynomial lower bound is not a proof. The posterior proof
+above replaces it. Indeed f(z)=p(z)g(t(z)), t'=2s(1-s)/p^2, and direct
+differentiation cancels the mixed terms to give f''=p(t')^2g''>0 for this
+fixture, proving the optimizer by an actually correct route.
+
+The optimized measured information is S(tau)-min S(W|M)=h(a+b)-f(0), not
+h(a+c)-f(0); the latter is the cold entropy. Also the oracle's first displayed
+unrotated diagonal is misnormalized: inside its prefactor 1/72019, the two
+small entries should be 27/8 and 125/8, not 27/8000 and 125/8000. Its later
+explicit rotated rational entries do agree with the actual fixture. Its
+entropy discussion uses bits in places; the replay used natural units
+throughout with the stated alpha and A_w. It supplied no signed-energy check.
+
+B. COLLAPSING-MARGINAL MEASURED INFORMATION
+
+B1. Relative entropy control and exact quadratic variation
+
+Let tau>=m I, sigma have smaller eigenvalue s in (0,1/2], b its Bloch vector,
+and K_j=Tr_C[(I tensor sigma_j)rho]-b_j tau. Each K_j is Hermitian trace zero.
+The actual conditional deviation for effect w(I+n.sigma), |n|<=1, is
+K(n)/(1+b.n), with probability w(1+b.n). G_ij=Re Tr(K_i K_j) is real PSD.
+
+For densities A,T, diagonalize them separately, with squared overlaps u_ij.
+Then D(A||T)=sum a_i u_ij log(a_i/t_j). Applying log x<=x-1 gives
+  D(A||T)<=Tr(A^2 T^-1)-1
+          =Tr[(A-T)^2 T^-1]<=||A-T||_HS^2/m.
+This also holds at zero a_i by the continuous convention. No commutation
+assumption has entered. Quantum Pinsker gives the opposite estimate
+  D(A||T)>=1/2||A-T||_1^2>=||A-T||_HS^2.
+For the second step, a trace-zero Hermitian H has positive and negative parts
+of equal trace t, hence ||H||_HS^2<=2t^2=||H||_1^2/2 in ANY warm dimension.
+
+Set B0=I-b b^T>0 and kappa=lambda_max(B0^-1/2 G B0^-1/2).
+For every |n|<=1,
+  n^T G n <=kappa[|n|^2-(b.n)^2]<=kappa[1-(b.n)^2].
+Divide by 1+b.n>0 and sum with w. Completeness gives sum w=1, sum w n=0,
+so V_M=sum w n^T G n/(1+b.n)<=kappa. Choose a generalized top eigenvector
+and normalize it to a Euclidean unit axis n. The projectors at +/-n have
+w=1/2; both inequalities are equalities, and their variance is exactly
+n^T G n/[1-(b.n)^2]=kappa. Thus, exactly,
+  max_M V_M=kappa,  kappa<=max_M I(W:M)<=kappa/m.
+The equality of the variation optimum is not a claim that every information
+optimizer is a generalized eigenvector. The replay also checks a faithful
+classical-warm state with nonzero G_xz: its optimizing axis is (3/5,0,4/5)
+and its exact kappa is 21/1250, independently of a numerical eigensolver.
+
+B2. Uniform 6s/m, endpoint, and sharp order
+
+In the cold eigenbasis place the dominant block first. With rare block A_r
+of trace s, K_z=2(s tau-A_r), so ||K_z||_HS^2<=8s^2: the two positive
+matrices s tau,A_r have trace s and nonnegative cross trace. The transverse
+identity is G_xx+G_yy=4||X||_HS^2. Block positivity factors
+X=A_dom^(1/2) V A_r^(1/2) for a contraction V, hence
+  ||X||_HS^2<=||A_dom||_op Tr A_r<=s(1-s).
+It follows that
+  kappa<=Tr(B0^-1 G)
+         <=4s(1-s)+2s/(1-s)<=6s.
+For the last inequality divide by s and use convexity of 4r+2/r on
+r=1-s in [1/2,1], whose endpoint values are both 6. This proves the target
+6s/m upper bound. The earlier 24s/m argument is also valid but unnecessary
+once this stronger bound is available. No optimality of the constant 6 is
+claimed. At s=0 positivity forces X=0,A_r=0 and rho=tau tensor |0><0|;
+measured information vanishes. The eigenvalue formula is only used at s>0.
+
+For the stated rotating product family assume a+b=1 and fixed a,b>0. With
+epsilon=u^3, its actual marginals and coherence are exactly those in the
+target. For all small u, tau has a uniform positive lower spectral bound.
+The estimate above gives max J=O(u). Equatorial projectors and Pinsker give
+max J>=2(b-epsilon)^2u(1-u), so max J has exactly linear order. Since
+S(rho)=h(a)+h(epsilon), s=bu+O(u^3),
+I(W:C)=bu log(1/u)+O(u) and inf L_M=s log(1/s)+O(s).
+
+The warm-energy coefficient also checks without relying on the cited adjacent
+proof: in the input eigenframe the original two thermal transitions have
+weight 1-u and zero directed cost. The two new transitions have weight u.
+For p>1 their limiting unprefactored cell costs are b and b^2/a, since
+t^p=b/a. Multiplication by pp'a/2 yields
+  (pp'a/2)(b+b^2/a)=(pp'/2)b.
+All terms involving epsilon^(1/p) or epsilon^((p-1)/p) in these new cells
+vanish in the coefficient as u decreases. Thus E_w=(pp'/2)bu+o(u) at each
+fixed p>1, also for a=b. This is a passive ancillary obstruction; ignoring
+the actual cold energy cannot infer a counterexample in the active problem.
+
+B3. Exact rank-two optimization and faithful extension
+
+At epsilon=0 the displayed purification gives
+omega_WR=|v><v|+bu|01><01|, v=sqrt(a)|00>+sqrt(b(1-u))|11>.
+Every normalized vector in its support is A v/sqrt(1-bu)+B|01>, with
+concurrence c=2sqrt(ab(1-u))|A|^2/(1-bu). Every pure ensemble has
+average |A|^2=1-bu, so its average concurrence is c*=2sqrt(ab(1-u)).
+For pure two-qubit states the entropy is
+F(c)=h((1-sqrt(1-c^2))/2), and
+  F''(c)=[atanh(r)-r]/r^3>=0, r=sqrt(1-c^2).
+The limiting values follow continuously (in particular F'' tends to 1/3
+at c=1). Jensen therefore gives average entropy >=F(c*). The two unit
+vectors v+/-sqrt(bu)|01>, with probabilities 1/2, attain this bound and
+are exactly the equatorial cold outcomes. Rank-one refinement and the
+purification ensemble correspondence give the all-POVM, not just projective,
+minimum. Thus the stated exact formula
+  J0(u)=h(a+bu)-h((1-sqrt((b-a)^2+4ab u))/2)
+is correct, without invoking a general mixed-state concurrence formula.
+
+For epsilon=u^3 the half trace distance from the epsilon=0 state is exactly
+epsilon, since both are the same unitary conjugates of the two product
+inputs. Any qubit measurement entropy optimum has an optimizer with at most
+four outcomes: the supporting-hyperplane/Caratheodory argument for the
+compact sphere moment problem applies, also at the rank-two input. For each
+such fixed measurement, contraction and entropy continuity in dimensions
+2,4,8 give, for small epsilon, the explicit uniform estimate
+  |J_M(rho_epsilon)-J_M(rho_0)|
+      <=3h(epsilon)+epsilon log(21).
+Evaluate each of the two optimizers at the other state to obtain the same
+bound for |max J_epsilon-max J0|. It is O(u^3 log(1/u))=o(u^2).
+This justifies carrying the expansion to the actually faithful family; it
+does not assert that its exact optimizer must remain equatorial.
+
+For fixed 0<a<b, put L=log(b/a). Differentiating J0 at u=0 gives
+  J0'(0)=b L+ab L/(b-a)=b^2 L/(b-a).
+Also
+  I(W:C)=bu log(1/u)+[b(1-log b)+b L]u+O(u^2).
+Subtracting gives exactly the target expansion
+  inf L_M=bu log(1/u)
+       +[b(1-log b)-ab log(b/a)/(b-a)]u+O(u^2).
+At a=b=1/2, use the analytic entropy expansion in squared Bloch radius:
+  h((1-sqrt(u))/2)=log 2-u/2+O(u^2),
+  h((1+u)/2)=log 2+O(u^2).
+Thus max J=u/2+O(u^2), agreeing with the continuous coefficient 1/2.
+The residual's linear coefficient in u becomes (log 2)/2. The replay checks
+the exact J0/u against these coefficients at rational u=10^-4,10^-8 for
+a=1/3 and a=1/2. The proof of the asymptotic quantifiers is the calculation
+and uniform continuity estimate above, not those finite checks.
+
+C. WHAT IS SETTLED FOR THE ORIGINAL FRONTIER
+
+All cold POVMs fail to rescue the specified simplified Wu certificate at the
+second faithful X-state. Retaining the actual warm-energy drop gives an
+explicit positive certificate at that same physical input; the complete
+full-certificate supremum is bracketed, not exactly solved. This is an
+actual same-state transfer to positive signed Wu deficit, with all stated
+energies and marginals preserved in their proper roles.
+
+On the separate passive collapsing family, every cold measurement extracts
+only order s information while the full correlations have order s log(1/s).
+This also yields an exact statistical sufficiency separation: for all small
+positive u, L_M>0 uniformly over cold POVMs. The two actual states of the
+statistical experiment can be taken as rho and d_w tensor sigma (or rho and
+tau tensor sigma). Measurement lowers their relative entropy by L_M. If a
+CPTP recovery map recovered BOTH states after that measurement, data
+processing applied forward and backward would force equality, contradicting
+L_M>0. Thus there is no exact recovery of that pair from any such measurement.
+Recovering a single known state alone is a different, trivial requirement.
+No quantitative trace-distance recovery bound is asserted here.
+
+The geometric literature overlap is established; exhaustive novelty of the
+collapse estimates was not established by this targeted review. The two
+proved limitations and the positive fixture do not settle general Wu, general
+X-state discord, or the remaining quantitative state-coupled bound in the
+faithful box. Required correction X1 is independent of those open questions.
+
+ARTIFACTS AND CLEANUP
+
+audit.txt, independent-replay.py, independent-replay-output.json,
+independent-replay.stdout.txt, input-identities.json, and
+primary-source-check.json are retained here as the requested audit evidence.
+The official source archive was processed only in memory; no downloaded or
+extracted temporary tree remains. No worktree was created. The only known
+write outside this folder, apart from the authorized terminal envelope, is
+the disclosed worker replay-output.json rewrite. The upstream proof files
+were not edited. The result envelope and completion sentinel are published
+by temporary-file-plus-atomic-rename in the runner-owned attempt directory.

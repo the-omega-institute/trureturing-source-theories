@@ -1,0 +1,18 @@
+**Lemma 188.1 (strict curvature criterion).** Suppose the quadratic coefficient of $q$ is $-\mu<0$, and its vertex value $V$ on the full real line satisfies $V\le1$. Then $F\circ q$ is strictly convex on $[0,1]$, the exact conditional entropy minimum is $F(q(s))$, and every optimal rank-one POVM has equatorial support.
+
+Proof. Faithfulness gives $0\le q(t)<1$. With $r=\sqrt x$,
+
+$$
+F'(x)=-\frac{\operatorname{atanh}r}{2r},\quad F''(x)<0,\qquad
+\frac{2|F''(x)|}{|F'(x)|}
+=\frac{r/[(1-x)\operatorname{atanh}r]-1}{x}<\frac1{1-x}.
+$$
+
+The inequality follows from $\operatorname{atanh}r>r$; its continuous limit at $x=0$ is $2/3<1$. Since $(q')^2=4\mu(V-q)$,
+
+$$
+(F\circ q)''=2\mu|F'(q)|\left[1-2(V-q)\frac{|F''(q)|}{|F'(q)|}\right]>0,
+$$
+
+using $0\le(V-q)/(1-q)\le1$. Jensen gives the minimum; the equatorial projective pair has $t=s$, probabilities $1/2$, and attains it. Equality in strict Jensen gives $t_i=s$, equivalently $z_i=0$. If instead $q$ has nonnegative quadratic coefficient, concavity and monotonic decrease of $F$ make $F\circ q$ concave; its endpoint chord gives the cold-eigenbasis optimum. No universal projective optimum is asserted outside these criteria. $\square$
+

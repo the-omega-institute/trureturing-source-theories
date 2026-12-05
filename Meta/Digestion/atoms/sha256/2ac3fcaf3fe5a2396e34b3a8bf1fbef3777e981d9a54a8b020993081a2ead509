@@ -1,0 +1,23 @@
+## 187. Fixed predecessor, conventions and provenance
+
+This volume continues [continuation III](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md), specifically its [§171 phase experiment](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#171-exact-binary-cyclic-and-continuous-phase-decisions) and [§§178–186 physical POVM cut](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#178-cold-povms-in-the-actual-all-real-wu-problem), at exact Wu source pin `df7f18989f0cdb3aa7dbd904c2190ef3049b5d79`. Continuation III ended at 4,871 lines; this batch receives a new source identity rather than exceeding its 5,000-line capacity. The original sources, old numbering and old atom bytes remain intact. All statements below retain the actual physical marginals, and the full general signed Wu inequality remains outstanding.
+
+Use warm-first order $00,01,10,11$, ordinary matrix traces, natural logarithms, $S(\rho)=-\operatorname{Tr}\rho\log\rho$, $h(x)=-x\log x-(1-x)\log(1-x)$, and unhalved trace-norm error. Put $\tau=\operatorname{Tr}_C\rho$, $\sigma=\operatorname{Tr}_W\rho$. The physical energies $E_j$ and one-mode energies $E_j^{(1)}$ are exactly continuation III (178.1), with signed jumps $J_w=e\otimes I$, $J_c=Z\otimes e$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$. In the cubic applications $t_w=2,t_c=16$,
+
+$$
+d_w=\operatorname{diag}(1,8)/9,\quad d_c=\operatorname{diag}(1,4096)/4097,\quad
+\alpha=\frac{255}{1456\log2},\quad A_w=\frac9{28\log2},\quad \vartheta=1-\alpha/A_w=\frac{71}{156}.
+$$
+
+Here $\Delta_{\rm Wu}=E_w+E_c-\alpha D(\rho\Vert d_w\otimes d_c)$, $\delta_c=E_c^{(1)}(\sigma)-\alpha D(\sigma\Vert d_c)$ and $H=D(\rho\Vert d_w\otimes\sigma)$. For a finite cold POVM $M$, let $p_i\tau_i=\operatorname{Tr}_C[(I\otimes M_i)\rho]$, $J_M=S(\tau)-\sum_i p_iS(\tau_i)$ and $L_M=I(W:C)-J_M$. Continuation III §§179–182 prove contraction of the warm energy, the exact actual-marginal entropy chain and
+
+$$
+B_{\rm simp}(M)=\delta_c+\vartheta E_w-\alpha L_M\le\Delta_{\rm Wu},\qquad
+B_{\rm full}(M)=\delta_c+\vartheta E_w+\frac\alpha{A_w}(E_w-E_w^M)-\alpha L_M\le\Delta_{\rm Wu},
+\quad E_w^M=\sum_i p_iE_w^{(1)}(\tau_i).
+$$
+
+The warm role in the collapsing ancillary obstruction of §191 is passive; its warm energy alone is not the original two-mode deficit. The relative entropy losses $\mathcal D,\mathcal D_T$ of §193 compare phase hypotheses and are distinct from $\Delta_{\rm Wu}$.
+
+The native skills are `theory-volume-template` and `codex-theory-ingest`. The theorem labels continue III rather than restarting its mathematical sequence. The supplied frontier author developed the optimization/collapse/phase arguments; the independent signed-fixture author supplied the rational states and genuine energy replay. Two already running independent Codex CLI reviews cover the POVM/collapse and faithful-phase/collective claims respectively. The publishing Codex editor checks the active-plane signed argument and reruns finite arithmetic. The Pro response is advisory; its original terminal stream and answer are archived, with the qualifications in §195. No new review worker or Lean job is part of this delivery. Exact terminal verdicts, source hashes and repair resolutions accompany the final archive.
+

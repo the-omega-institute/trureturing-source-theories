@@ -1,0 +1,22 @@
+[
+  {
+    "path": "D5/S3/Quantum/Information/PartialTraceMutualInformation.lean",
+    "sha256": "11b72a8290ea23f821c747a81bee1a3860490ddbae7101cbe529259a4aace762",
+    "scope": "Read-only supplier; no new theorem coverage asserted."
+  },
+  {
+    "path": "D5/S3/Quantum/Foundation/FiniteTraceDistance.lean",
+    "sha256": "94185aeb4d22aefb167eda85b0492a17c5f4d8665166a7cb81d7a043784d2dbd",
+    "scope": "Read-only supplier; no new theorem coverage asserted."
+  },
+  {
+    "path": "D5/S3/Quantum/Semigroups/WuCubicConditionalTensorization.lean",
+    "sha256": "c8b9386d9add6dbeffa21af2b21e636b91e569580993cf2e21cd5a4a8b98747c",
+    "scope": "Read-only supplier; no new theorem coverage asserted."
+  },
+  {
+    "path": "D5/S3/Quantum/Information/NMLWMeasuredFidelitySeparation.lean",
+    "sha256": "d3df00dfd1dd56398cf5a2fd78202b63b3b73a624dd8a26b6c5054abf64a422f",
+    "scope": "Read-only supplier; no new theorem coverage asserted."
+  }
+]

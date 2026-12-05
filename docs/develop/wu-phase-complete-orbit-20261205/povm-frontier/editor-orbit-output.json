@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "exact_complex_frames": 27,
+  "signed_active_plane_scalar": true,
+  "D1": "6983036197056/383657115814983959",
+  "D2": "241632638896464/1736005048936579",
+  "independent_spectral_cell_matches_author": true
+}

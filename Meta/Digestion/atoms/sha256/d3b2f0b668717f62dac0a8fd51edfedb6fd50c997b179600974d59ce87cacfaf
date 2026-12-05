@@ -1,0 +1,4 @@
+## 191. Exact faithful collapsing optimum and stable logarithmic residual
+
+Fix $a,b>0$, $a+b=1$. Start with $\operatorname{diag}(a,b)\otimes\operatorname{diag}(1-\epsilon,\epsilon)$ and rotate only $|10\rangle,|01\rangle$, with squared sine $u$. Put $g=b-\epsilon$, $s=\epsilon+gu$, $w=a+gu$. Then $\sigma=\operatorname{diag}(1-s,s)$, $\tau=\operatorname{diag}(w,1-w)$, the corner between the rotated levels has modulus $|g|\sqrt{u(1-u)}$, and $S(\rho)=h(a)+h(\epsilon)$. Every positive $\epsilon<1$ gives a faithful state.
+

@@ -1,0 +1,49 @@
+prior-1110.6681v1.txt SHA256 b219d8afabab5f88d277315e1d077cd1dd5981398ee879e8e87201cfcc9e0734 lines 214-236
+
+
+z2 =zG (vertical).  Three-state decomposition corresponds to (iii) z2 =zG andz1∈ (zH,zB) (upper-triangle), or (iv)
+z1 = zH  and z2∈ (zB,zG) (lower-triangle).  If              S↔(z) is convex or concave, it is easy to see that case (iii) and (iv)
+cannot satisfy (2).  Then we have
+
+Proposition 2.  If  the  horizontal  average  entropy            S↔(z)  is  a  convex  (concave)  function  for z∈ [zH,zG],  then  the
+ellipsoid  is  the  type  of  E↔  (E↕):   for  all  X  states  associated  with  the  ellipsoid,  the  optimal  decomposition  is  the
+horizontal (vertical) one.
+
+  In proving the Lemma, we see that (i) ifu+v >|ad−bc|,                    S↔(z) is a convex function, (ii) if (u+v)2 ⩽ (a−b)(d−c),
+S↔(z) is a concave function, and (iii) if the center of the ellipse coincides with the origin (i.e., z0 = 0), then                          S↔(z)
+is either convex or concave.  Then from Proposition2we have two corollaries.
+
+Corollery 1.  If u +v >|ad−bc|, the horizontal decomposition is optimal.  If (u +v)2 ⩽ (a−b)(d−c), the vertical
+decomposition is optimal.
+
+Corollery 2.  If  the  center  of  the  ellipse  coincides  with  the  origin,  then  the  horizontal  decomposition  is  optimal  for
+oblate ellipse (i.e., 𝓁1 >𝓁3), and the vertical decomposition is optimal for prolate ellipse (i.e., 𝓁1 <𝓁3).
+
+  Note that the same conclusion as Corollary1has been obtained in [9], and that Corollary2is not restricted to the
+states with maximally mixed marginals.
+  Something interesting is going on here.  Let us consider the case that                      S↔(z) has a unique inﬂection point.  The
+
+
+prior-1311.0210v1.txt SHA256 a7990692215a89552e8169eda504f46c1f51380667510608f5fedce5d06623c5 lines 633-654
+   This preparation immediately leads to the following important result which forms the basis for our further analysis.
+
+Theorem  1  :   The  problem  of  computing  quantum  discord  for X-states  is  a  problem  of  convex  optimization  on  a
+plane, and optimization  over a single variable.
+
+Proof :  We have just proved that elements of the optimal POVM come, in view of the Zz × Z2 symmetry ofX-states,
+in pairs S0(1, ± sinθ, 0, cosθ)T  of Stokes vectors ωj,  ˜ωj  with 0 ≤θ ≤π.  The corresponding conditional states come
+in pairs  ˆρAj ,  ˜ˆρAj  = 1/2(11 ±xjσ1 +zjσ3).  The two states of such a pair of conditional states are at the same distance
+                                                                √
+                                                     r(zj) =       z2j  +a2x − (zj −zc)2a2x/a2z                                                               (5.2)
+
+from the origin of the Poincar´e sphere, and hence they have the same von Neumann entropy
+
+                                               f(zj) =S2(r(zj)),
+
+                                               S2(r) = − 1 +r2  ℓog2 1 +r2     − 1 −r2  ℓog2 1 −r2 .                                                      (5.3)
+
+   Further,  continuing  to  assume  without  loss  of  generality ax  ≥ ay,  our  convex optimization  is  not  over the  three-
+dimensional ellipsoid, but eﬀectively a planar problem over the x-z elliptic section of the correlation ellipsoid (Propo-
+sition  2),  and  hence  the  optimal  POVM  cannot  have  more  that  three  elements.   Thus,  the  (Stokes  vectors  of  the)
+optimal POVM elements on the B-side necessarily have the form,
+

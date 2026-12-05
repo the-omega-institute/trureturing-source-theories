@@ -1,0 +1,4 @@
+## 192. Same-state phase decisions, all-POVM fidelity and SLD Fisher loss
+
+For the one-corner family of §188, vary only the corner to $ke^{i\phi}$. Put $c_*=|k|>0$, $m_*=a+d$, $s=a+c$ and $x=4c_*^2\sin^2((\phi-\psi)/2)$. All marginals are independent of $\phi$. Write $\mathsf F(X,Y)=\|\sqrt X\sqrt Y\|_1$ for root fidelity, also for unnormalized positive blocks.
+

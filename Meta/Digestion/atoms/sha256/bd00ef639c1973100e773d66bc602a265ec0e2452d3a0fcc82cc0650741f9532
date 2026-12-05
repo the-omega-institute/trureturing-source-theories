@@ -1,0 +1,44 @@
+**Theorem 191.1 (faithful exact entropy optimum).** For fixed $a,b>0$, $a+b=1$, and $0<u,\epsilon<1$ with $\epsilon\ne b$, equatorial projective measurements minimize conditional warm entropy over every finite cold POVM. In particular this includes all sufficiently small positive $\epsilon/u$. At $\epsilon=b$ the state is a product and every measurement gives zero information. With $Q=(2w-1)^2+4g^2u(1-u)$,
+
+$$
+J_*(u,\epsilon)=h(w)-F(Q),\qquad
+L_*(u,\epsilon)=h(s)-h(\epsilon)+F(Q)-h(a).
+$$
+
+At $\epsilon=u^3$, uniformly as $u\downarrow0$ for these fixed $a,b$,
+
+$$
+\begin{aligned}
+J_*(u,u^3)&=b^2\frac{\log(b/a)}{b-a}\,u+O(u^2),\\
+L_*(u,u^3)&=bu\log(1/u)+\left[b(1-\log b)-ab\frac{\log(b/a)}{b-a}\right]u+O(u^2).
+\end{aligned}
+$$
+
+The quotient is continuously $2$ at $a=b=1/2$, giving measured coefficient $1/2$. More precisely, $J_*(u,\epsilon)-J_*(u,0)=O(\epsilon u)$, and at $\epsilon=u^3$,
+
+$$
+L_*(u,u^3)=h(bu)+F((b-a)^2+4ab u)-h(a)+O(u^3\log(1/u)).
+$$
+
+Proof. Permute the cold basis to make the rare sector first, and, if needed, permute the warm labels, turning the rotated middle block into the one-corner form of §188. For posterior rare probability $t$, the squared warm Bloch length is
+
+$$
+q(t)=[A+(D-A)t]^2+Kt(1-t),\quad
+A=\frac{2a(1-\epsilon)}{1-s}-1,\quad D=1-\frac{2b\epsilon}s,\quad
+K=\frac{4g^2u(1-u)}{s(1-s)}.
+$$
+
+An exact factorization supplied and independently verified by the faithful-phase reviewer makes the criterion explicit. Put $H_0=ab u+\epsilon(1-\epsilon)(1-u)>0$ and $\mu=K-(D-A)^2$. Direct rational simplification gives
+
+$$
+\mu=\frac{4u(1-u)g^2H_0}{s^2(1-s)^2}>0,\qquad
+q'(1)=-\frac{8b\epsilon u(1-u)g^2}{s^2(1-s)},\qquad
+V=D^2+\frac{q'(1)^2}{4\mu}=1-\frac{4ab\epsilon(1-\epsilon)}{H_0}<1.
+$$
+
+Lemma 188.1 therefore gives the claimed faithful optimum throughout this nondegenerate family, including the linear PPT rate of §194. The equatorial conditional warm states have diagonal $(w,1-w)$ and opposite corners of modulus $|g|\sqrt{u(1-u)}$, proving the exact formulas. At $g=0$ the initial active pair has equal eigenvalues, the rotation leaves the product unchanged and $J_*=0$ directly.
+
+At $\epsilon=0$ the squared argument is $(b-a)^2+4ab u$. The function $F$ is analytic in its squared argument near $(b-a)^2<1$, including zero when $a=b$. Both $w$ and that squared argument change by $O(\epsilon u)$, giving the sharper measured stability. Expanding the exact $\epsilon=0$ formula yields the displayed coefficients; no ordering $a\le b$ is needed. For the residual, $s-bu=\epsilon(1-u)$, so $h(s)-h(bu)=O(\epsilon\log(1/u))$, while $h(\epsilon)=O(\epsilon\log(1/\epsilon))$. This proves the stable remainder and the first two residual terms. $\square$
+
+For attribution, the rotating family and passive sparse logarithmic obstruction precede this optimization; see the byte-preserved [complete-conditional-obstruction source](../../wu-phase-complete-orbit-20261205/povm-frontier/inherited/complete-conditional-obstruction.txt) and the sparse-passive context of [Bardet–Rouzé, arXiv:1803.05379v3, Theorem 5.1](https://arxiv.org/abs/1803.05379v3), within their stated generator setting. At $\epsilon=0$ its complementary $WR$ state is $|v\rangle\langle v|+bu|01\rangle\langle01|$, $v=\sqrt a|00\rangle+\sqrt{b(1-u)}|11\rangle$. The standard rank-two concurrence/HJW argument gives average concurrence $2\sqrt{ab(1-u)}$ in every pure decomposition, and convexity of the pure entropy gives the same optimum, attained by equal superpositions $v\pm\sqrt{bu}|01\rangle$. This classical concurrence input is not claimed as new. The positive-$\epsilon$ curvature proof above proves the faithful optimum itself. When $a=1/(1+t^p)$, $b=t^p/(1+t^p)$, $t\ge1$, the inherited passive warm spectral energy has $E_w=(pp'/2)bu+o(u)$ for fixed real $p>1$, whereas $L_*=s\log(1/s)+O(s)$. Cold energy must be retained in actual signed Wu applications; this limit is not a negative original deficit.
+

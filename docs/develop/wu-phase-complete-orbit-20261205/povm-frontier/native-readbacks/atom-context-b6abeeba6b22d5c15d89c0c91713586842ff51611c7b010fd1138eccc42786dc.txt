@@ -1,0 +1,91 @@
+dotnet build "src/TheoryDigestion/TheoryDigestion.csproj" -c Release -p:RestoreLockedMode=true --nologo
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  TheoryDigestion -> /Users/macstudio/omega/trureturing-source-theories-wu-povm-frontier-20261205/src/TheoryDigestion/bin/Release/net10.0/TheoryDigestion.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.51
+ATOM_CONTEXT atom_id=b6abeeba6b22d5c15d89c0c91713586842ff51611c7b010fd1138eccc42786dc source_id=wu-cubic-signed-cold-spectral-transfer-continuation-iv source_path=docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md atomizer=generic-v1
+PREVIOUS atom_id=f1ea131cfcd506822b0d4e4f8246bd45bafbe3e73af38a3c53b9eae07af7af9a state=residual-open
+CURRENT atom_id=b6abeeba6b22d5c15d89c0c91713586842ff51611c7b010fd1138eccc42786dc state=residual-open
+NEXT atom_id=d3b2f0b668717f62dac0a8fd51edfedb6fd50c997b179600974d59ce87cacfaf state=residual-open
+BEGIN_PREVIOUS_TEXT
+**Theorem 189.2 (complete specified complex cold orbit).** For every $O\in U(2)$, at fixed $t_w=2,t_c=16$ and the roots and $R$ above,
+
+$$
+\Delta_{\rm Wu}(\rho_O)=D_0+D_1v+D_2v^2,\quad v=|O_{01}|^2,\qquad
+622\cdot10^{-6}<D_0<623\cdot10^{-6},\quad
+18\cdot10^{-6}<D_1<19\cdot10^{-6},\quad
+139/1000<D_2<140/1000.
+$$
+
+The true minimum on this entire complex orbit is $D_0$, attained exactly by diagonal $O$, and is greater than $622\cdot10^{-6}$.
+
+Proof. Pull the literal signed cold jump into the $\rho_0$ frame. It becomes $Z\otimes B$, $B=O^{\ast}eO$, $\operatorname{Tr}B=0$. Its compression to $\operatorname{span}(00,11)$ is $\operatorname{diag}(B_{00},-B_{11})=B_{00}I$. Conjugating by $R$ leaves that scalar active-plane compression unchanged; there is no off-diagonal jump between the two active eigenvectors. The inactive vectors $01,10$ have different warm labels, so their cross jump vanishes. A jump between an inactive vector and an active eigenvector has exactly one contributing warm component: its squared modulus is the fixed eigenvector weight times $|B_{01}|^2$ or $|B_{10}|^2$. Inactive diagonal elements have modulus $|B_{00}|$.
+
+For a general complex $O\in U(2)$, these three squared moduli are $v(1-v),(1-v)^2,v^2$. In the joint eigenbasis each mixed trace is a sum of fixed spectral powers times such squared moduli, hence a quadratic in $v$, with no remaining phase dependence. The affine cold energy and Gibbs field are affine in the actual occupation $q=s+(1-2s)v$. The warm energy is cold-unitary invariant; joint entropy and warm marginal are fixed. Thus the full physical deficit has the asserted quadratic form on all $U(2)$, before any real interpolation is used.
+
+The unchanged signed rational replay evaluates $E_c$ at $v=0,9/25,1$, using cosine/sine $(1,0),(4/5,3/5),(0,1)$. This determines the exact quadratic. The Gibbs slope contributes $-12(255/1456)(1-2s)$ because $\log4096=12\log2$. It verifies the rational bounds on $D_1,D_2$ and the outward enclosure
+
+$$
+0.00062224129430071021250<D_0<0.00062224129430071021251.
+$$
+
+Both coefficients are positive; $v\in[0,1]$, proving the exact minimum and equality set. The scalar compression specifically uses the physical $Z$ sign; a commuting-jump substitution is not part of this theorem. Both fixtures in Proposition 189.1 belong to this orbit. $\square$
+
+END_PREVIOUS_TEXT
+BEGIN_CURRENT_TEXT
+**Theorem 190.1 (three-dimensional maximum and $6s/m$ bound).** Let $\rho$ be any density on a finite warm space and a cold qubit, with actual $\tau\ge mI$, $m>0$. Write the cold Bloch vector as $b$, its least eigenvalue as $s\in(0,1/2]$, and
+
+$$
+K_j=\operatorname{Tr}_C[(I\otimes\sigma_j)\rho]-b_j\tau,\qquad
+G_{ij}=\operatorname{Re}\operatorname{Tr}(K_iK_j),\qquad
+\kappa=\lambda_{\max}(G,I-bb^{\mathsf T}).
+$$
+
+For every finite cold POVM, put $V_M=\sum_i p_i\|\tau_i-\tau\|_{\rm HS}^2$. Then
+
+$$
+\max_M V_M=\kappa,\qquad \kappa\le\max_M J_M\le\kappa/m\le6s/m.
+$$
+
+A two-outcome projective axis attains the quadratic maximum. At $s=0$ the state is a product and all these quantities vanish.
+
+Proof. Write arbitrary effects $w_i(I+n_i\cdot\boldsymbol\sigma)$, $|n_i|\le1$, with $\sum w_i=1$, $\sum w_in_i=0$. The actual conditional deviation is $K(n)/(1+b\cdot n)$ and
+
+$$
+V_M=\sum_i w_i\frac{n_i^{\mathsf T}Gn_i}{1+b\cdot n_i}.
+$$
+
+The generalized Rayleigh bound gives $n^{\mathsf T}Gn\le\kappa[|n|^2-(b\cdot n)^2]\le\kappa[1-(b\cdot n)^2]$. Divide and sum to get $V_M\le\kappa$. For a maximizing unit axis $n$, both signs attain the termwise bounds; weights $1/2$ give equality.
+
+The measured entropy optimum is also attained: rank-one refinement and the compact four-moment convex-hull argument of III §181 apply to a qubit cold system in any finite warm dimension. For densities $A,T$ with $T\ge mI$, expansion in their two eigenbases and $\log x\le x-1$ give $D(A\Vert T)\le\operatorname{Tr}[(A-T)^2T^{-1}]\le\|A-T\|_{\rm HS}^2/m$, including zero eigenvalues by continuity. Thus $J_M\le V_M/m$. A trace-zero Hermitian matrix has $\|H\|_1^2\ge2\|H\|_{\rm HS}^2$, since its positive and negative trace masses agree. Natural-log quantum Pinsker therefore gives $J_M\ge V_M$, proving the entropy sandwich.
+
+In the actual cold eigenbasis put the dominant sector first and write $\rho=\left(\begin{smallmatrix}A&X\\X^{\ast}&B\end{smallmatrix}\right)$, $\operatorname{Tr}B=s$. Then $K_z=2(s\tau-B)$, $\|K_z\|_{\rm HS}^2\le8s^2$, because $s\tau$ and $B$ are positive of trace $s$. Positivity factors $X=A^{1/2}VB^{1/2}$ with a contraction $V$, whence $\|X\|_{\rm HS}^2\le s(1-s)$. The transverse Gram trace is exactly $4\|X\|_{\rm HS}^2$, and so
+
+$$
+\kappa\le\operatorname{Tr}[(I-bb^{\mathsf T})^{-1}G]
+=4\|X\|_{\rm HS}^2+\frac{\|K_z\|_{\rm HS}^2}{4s(1-s)}
+\le4s(1-s)+\frac{2s}{1-s}\le6s.
+$$
+
+For the last inequality divide by $s$ and use convexity of $4r+2/r$ on $r=1-s\in[1/2,1]$, whose endpoint values are six. If $s=0$, positivity kills the rare block and offblock. This extends the earlier warm-qubit lower certificate of III §183 to the exact quadratic maximum and an arbitrary finite warm dimension; it does not identify the entropy maximum with $\kappa$. $\square$
+
+END_CURRENT_TEXT
+BEGIN_NEXT_TEXT
+## 191. Exact faithful collapsing optimum and stable logarithmic residual
+
+Fix $a,b>0$, $a+b=1$. Start with $\operatorname{diag}(a,b)\otimes\operatorname{diag}(1-\epsilon,\epsilon)$ and rotate only $|10\rangle,|01\rangle$, with squared sine $u$. Put $g=b-\epsilon$, $s=\epsilon+gu$, $w=a+gu$. Then $\sigma=\operatorname{diag}(1-s,s)$, $\tau=\operatorname{diag}(w,1-w)$, the corner between the rotated levels has modulus $|g|\sqrt{u(1-u)}$, and $S(\rho)=h(a)+h(\epsilon)$. Every positive $\epsilon<1$ gives a faithful state.
+
+END_NEXT_TEXT
+WORK_CONTEXT relation=heading transient=true
+BEGIN_WORK_CONTEXT_TEXT
+# Wu signed cold spectral transfer, continuation IV: measured information and phase experiments
+END_WORK_CONTEXT_TEXT
+WORK_CONTEXT relation=heading transient=true
+BEGIN_WORK_CONTEXT_TEXT
+## 190. Exact all-POVM quadratic posterior variation in arbitrary warm dimension
+END_WORK_CONTEXT_TEXT

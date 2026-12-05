@@ -1,0 +1,51 @@
+The original signed Wu deficit on a full complex cold rotation orbit
+
+Start with the normalized cubic roots (3/40,1,1/8,2) and the
+(00,11)-rotation [[9999,-200],[200,9999]]/10001 used by the
+independent proof in ../wu-discord-worker-20261205. Allow every
+cold O in U(2), acting by I_W tensor O after this fixed rotation.
+For the actual signed deficit at (t_w,t_c)=(2,16), every state of
+this full physical orbit has Delta>622/10^6. Its exact minimum
+is attained at O diagonal, and equals the literal energy and
+entropy expression there.
+
+Indeed conjugate the true cold jump back to the one-corner frame.
+It becomes Z tensor B with B=O* e O, and B has trace zero.
+The compression of Z tensor B to span(|00>,|11>) is B_00 times
+identity because -B_11=B_00. In the eigenbasis of the rotated
+state the active-plane matrix elements therefore consist of
+that scalar diagonal. The other two levels are each in a
+different warm sector. For a jump connecting one such level to
+an active eigenvector, exactly one warm-sector component can
+contribute, so its modulus squared is the corresponding fixed
+eigenvector weight times |B_01|^2 or |B_10|^2. The inactive
+diagonal elements have modulus |B_00|, and the cross term
+between the two inactive states vanishes. There is no phase
+dependence in the mixed power traces.
+
+Write v=|O_01|^2. The three squared moduli just described are
+v(1-v), (1-v)^2 and v^2, respectively for B_00, B_01, B_10,
+by unitarity. Thus each mixed signed energy trace is quadratic
+in v. The cold affine energy component and Gibbs entropy field
+are affine because the actual cold occupation is s+(1-2s)v.
+The warm energy is invariant under cold rotations and the joint
+entropy is invariant by conjugation. It follows that the full
+original signed deficit is exactly D0+D1 v+D2 v^2 throughout
+the complex orbit. In particular the physical sign is included
+before taking moduli and is what gives the scalar active-plane
+jump compression.
+
+Use the inherited rational spectral power code in
+../wu-discord-worker-20261205/replay.py to evaluate E_c(v)
+at v=0, 9/25, 1 with real rotations whose sine/cosine are
+(0,1), (3/5,4/5), (1,0). This interpolates the entire quadratic
+energy exactly. The Gibbs field slope evaluates exactly on
+multiplying by alpha, since log(4096)=12 log 2. The resulting
+rational coefficients satisfy 18/10^6<D1<19/10^6 and
+139/1000<D2<140/1000. The outward log evaluation gives
+622/10^6<D0<623/10^6. Because v is in [0,1], the minimum
+is D0 and occurs precisely at v=0.
+
+This orbit contains both fixtures of x-state-all-povm.txt.
+The simplified certificate can fail even inside an orbit whose
+true signed deficit has a strict minimum determined exactly.

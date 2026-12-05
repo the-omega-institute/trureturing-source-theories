@@ -1,0 +1,66 @@
+Exact all-POVM conditional entropy for the faithful collapsing family
+
+Fix a,b>0, a+b=1, and let u decrease to zero. Let the cold input be
+diag(1-epsilon,epsilon) with epsilon>0 and epsilon/u tending to zero.
+Rotate |10> and |01> of diag(a,b) tensor diag(1-epsilon,epsilon)
+as in collapsing-measurement.txt, with squared sine u. Each finite
+state is faithful. For all sufficiently small u every equatorial
+projective measurement in the actual cold eigenbasis is optimal
+over all cold POVMs for the measured warm entropy. The two-outcome
+entropies, and hence their optimum, are exact at positive epsilon.
+
+Write g=b-epsilon, s=epsilon+g u, and w=a+g u. The warm marginal is
+diag(w,1-w), the cold marginal is diag(1-s,s), and the coherence
+has magnitude g sqrt(u(1-u)). The conditional warm Bloch heights
+at the dominant and rare cold outcomes are respectively
+
+  A = 2a(1-epsilon)/(1-s)-1,  D = 1-2b epsilon/s.
+
+For posterior probability t of the rare cold label the squared
+warm Bloch length is the quadratic
+
+  q(t)=[A+(D-A)t]^2 + K t(1-t),
+  K=4g^2 u(1-u)/[s(1-s)].
+
+This is the one-corner reduction of x-state-all-povm.txt, after
+permuting the cold basis to make the rare outcome its zero label.
+At epsilon=0, set A_0=2a/(1-bu)-1. Then D_0=1 and
+K_0=2(1-A_0). Direct substitution gives
+
+  q_0(t)=1-(1-A_0^2)(1-t)^2.
+
+For sufficiently small u the numbers 1-A_0^2 are bounded below
+by a fixed positive constant, since they tend to 4ab.
+Write r=epsilon/u. Then A-A_0=O(epsilon), D-D_0=O(r), and
+K-K_0=O(r), with constants depending only on the fixed a,b.
+For the latter factor write K=4g^2(1-u)/[(s/u)(1-s)], with
+s/u=b+r-epsilon. The denominator stays bounded away from zero.
+It follows that q has strictly negative quadratic coefficient
+-mu with mu bounded below, and q'(1)=O(r).
+Its vertex value on the real line is
+
+  V=q(1)+q'(1)^2/(4mu)= D^2+O(r^2).
+
+Since 1-D^2=4b epsilon/s (1-b epsilon/s)=4r+O(r^2)
+as u tends to zero in this regime, V<1 for all sufficiently small u.
+The curvature criterion of x-state-all-povm.txt applies. This proof
+also gives positive constants u_0,r_0 depending only on a,b for
+all 0<u<u_0 and 0<epsilon<r_0 u.
+
+Thus the optimal measured mutual information is exactly
+
+  J(u,epsilon)=h(w)-F((2w-1)^2+4g^2 u(1-u)),
+  F(x)=h((1-sqrt(x))/2).
+
+Indeed the equatorial effects have probabilities 1/2 and equal
+warm spectra. Strict Jensen forces equatorial support in any
+optimal rank-one POVM. The formula at epsilon=0 agrees with
+the separate pure-ensemble concurrence proof. At fixed a,b,
+F is analytic in its squared argument near (a-b)^2, including
+a=b. The squared argument and w change by O(epsilon u) from
+their values at epsilon=0, so J(u,epsilon)-J(u,0)=O(epsilon u).
+For epsilon=u^3 this yields O(u^4) directly in the measured optimum.
+Subtracting from the actual mutual information gives the same
+s log(1/s) + O(s) conditional loss and the explicit coefficient
+in collapsing-measurement.txt. The new output is the exact
+all-POVM optimum for the faithful physical states themselves.

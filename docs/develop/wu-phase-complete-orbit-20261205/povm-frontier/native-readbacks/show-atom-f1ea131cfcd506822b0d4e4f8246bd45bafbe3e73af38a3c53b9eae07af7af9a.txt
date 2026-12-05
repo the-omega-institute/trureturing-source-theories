@@ -1,0 +1,63 @@
+dotnet build "src/TheoryDigestion/TheoryDigestion.csproj" -c Release -p:RestoreLockedMode=true --nologo
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  TheoryDigestion -> /Users/macstudio/omega/trureturing-source-theories-wu-povm-frontier-20261205/src/TheoryDigestion/bin/Release/net10.0/TheoryDigestion.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.51
+SHOW_ATOM atom_id=f1ea131cfcd506822b0d4e4f8246bd45bafbe3e73af38a3c53b9eae07af7af9a source_id=wu-cubic-signed-cold-spectral-transfer-continuation-iv source_path=docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md atomizer=generic-v1
+HASH_RECORD raw_sha256=sha256:f1ea131cfcd506822b0d4e4f8246bd45bafbe3e73af38a3c53b9eae07af7af9a normalized_sha256=sha256:f1ea131cfcd506822b0d4e4f8246bd45bafbe3e73af38a3c53b9eae07af7af9a cas_ref=sha256:f1ea131cfcd506822b0d4e4f8246bd45bafbe3e73af38a3c53b9eae07af7af9a source=ledger
+COVERAGE coverage_gids=[] source=coverage
+BEGIN_RAW_TEXT
+**Theorem 189.2 (complete specified complex cold orbit).** For every $O\in U(2)$, at fixed $t_w=2,t_c=16$ and the roots and $R$ above,
+
+$$
+\Delta_{\rm Wu}(\rho_O)=D_0+D_1v+D_2v^2,\quad v=|O_{01}|^2,\qquad
+622\cdot10^{-6}<D_0<623\cdot10^{-6},\quad
+18\cdot10^{-6}<D_1<19\cdot10^{-6},\quad
+139/1000<D_2<140/1000.
+$$
+
+The true minimum on this entire complex orbit is $D_0$, attained exactly by diagonal $O$, and is greater than $622\cdot10^{-6}$.
+
+Proof. Pull the literal signed cold jump into the $\rho_0$ frame. It becomes $Z\otimes B$, $B=O^{\ast}eO$, $\operatorname{Tr}B=0$. Its compression to $\operatorname{span}(00,11)$ is $\operatorname{diag}(B_{00},-B_{11})=B_{00}I$. Conjugating by $R$ leaves that scalar active-plane compression unchanged; there is no off-diagonal jump between the two active eigenvectors. The inactive vectors $01,10$ have different warm labels, so their cross jump vanishes. A jump between an inactive vector and an active eigenvector has exactly one contributing warm component: its squared modulus is the fixed eigenvector weight times $|B_{01}|^2$ or $|B_{10}|^2$. Inactive diagonal elements have modulus $|B_{00}|$.
+
+For a general complex $O\in U(2)$, these three squared moduli are $v(1-v),(1-v)^2,v^2$. In the joint eigenbasis each mixed trace is a sum of fixed spectral powers times such squared moduli, hence a quadratic in $v$, with no remaining phase dependence. The affine cold energy and Gibbs field are affine in the actual occupation $q=s+(1-2s)v$. The warm energy is cold-unitary invariant; joint entropy and warm marginal are fixed. Thus the full physical deficit has the asserted quadratic form on all $U(2)$, before any real interpolation is used.
+
+The unchanged signed rational replay evaluates $E_c$ at $v=0,9/25,1$, using cosine/sine $(1,0),(4/5,3/5),(0,1)$. This determines the exact quadratic. The Gibbs slope contributes $-12(255/1456)(1-2s)$ because $\log4096=12\log2$. It verifies the rational bounds on $D_1,D_2$ and the outward enclosure
+
+$$
+0.00062224129430071021250<D_0<0.00062224129430071021251.
+$$
+
+Both coefficients are positive; $v\in[0,1]$, proving the exact minimum and equality set. The scalar compression specifically uses the physical $Z$ sign; a commuting-jump substitution is not part of this theorem. Both fixtures in Proposition 189.1 belong to this orbit. $\square$
+
+END_RAW_TEXT
+BEGIN_NORMALIZED_TEXT
+**Theorem 189.2 (complete specified complex cold orbit).** For every $O\in U(2)$, at fixed $t_w=2,t_c=16$ and the roots and $R$ above,
+
+$$
+\Delta_{\rm Wu}(\rho_O)=D_0+D_1v+D_2v^2,\quad v=|O_{01}|^2,\qquad
+622\cdot10^{-6}<D_0<623\cdot10^{-6},\quad
+18\cdot10^{-6}<D_1<19\cdot10^{-6},\quad
+139/1000<D_2<140/1000.
+$$
+
+The true minimum on this entire complex orbit is $D_0$, attained exactly by diagonal $O$, and is greater than $622\cdot10^{-6}$.
+
+Proof. Pull the literal signed cold jump into the $\rho_0$ frame. It becomes $Z\otimes B$, $B=O^{\ast}eO$, $\operatorname{Tr}B=0$. Its compression to $\operatorname{span}(00,11)$ is $\operatorname{diag}(B_{00},-B_{11})=B_{00}I$. Conjugating by $R$ leaves that scalar active-plane compression unchanged; there is no off-diagonal jump between the two active eigenvectors. The inactive vectors $01,10$ have different warm labels, so their cross jump vanishes. A jump between an inactive vector and an active eigenvector has exactly one contributing warm component: its squared modulus is the fixed eigenvector weight times $|B_{01}|^2$ or $|B_{10}|^2$. Inactive diagonal elements have modulus $|B_{00}|$.
+
+For a general complex $O\in U(2)$, these three squared moduli are $v(1-v),(1-v)^2,v^2$. In the joint eigenbasis each mixed trace is a sum of fixed spectral powers times such squared moduli, hence a quadratic in $v$, with no remaining phase dependence. The affine cold energy and Gibbs field are affine in the actual occupation $q=s+(1-2s)v$. The warm energy is cold-unitary invariant; joint entropy and warm marginal are fixed. Thus the full physical deficit has the asserted quadratic form on all $U(2)$, before any real interpolation is used.
+
+The unchanged signed rational replay evaluates $E_c$ at $v=0,9/25,1$, using cosine/sine $(1,0),(4/5,3/5),(0,1)$. This determines the exact quadratic. The Gibbs slope contributes $-12(255/1456)(1-2s)$ because $\log4096=12\log2$. It verifies the rational bounds on $D_1,D_2$ and the outward enclosure
+
+$$
+0.00062224129430071021250<D_0<0.00062224129430071021251.
+$$
+
+Both coefficients are positive; $v\in[0,1]$, proving the exact minimum and equality set. The scalar compression specifically uses the physical $Z$ sign; a commuting-jump substitution is not part of this theorem. Both fixtures in Proposition 189.1 belong to this orbit. $\square$
+
+END_NORMALIZED_TEXT

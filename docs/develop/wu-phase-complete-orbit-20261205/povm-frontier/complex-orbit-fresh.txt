@@ -1,0 +1,2 @@
+PASS: Delta(v)=D0+D1*v+D2*v^2 has both coefficients positive.
+Exact outward enclosure of the attained minimum: {'lo': '0.00062224129430071021250', 'hi': '0.00062224129430071021251'}

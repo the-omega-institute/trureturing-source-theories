@@ -1,0 +1,45 @@
+KOASHI-WINTER PRIMARY SOURCE: https://arxiv.org/html/quant-ph/0310037v1
+Here the function I ← I^{\leftarrow} , which was proposed by
+Henderson and Vedral [ 12 ] , is defined by I ← ​ ( ρ A ​ B ) = max { M x } ⁡ [ S ⁡ ( ρ A ) − ∑ x p x ​ S ​ ( ρ x ) ] = : max ⁡ I ⁡ ( X , A ) , \begin{split}I^{\leftarrow}(\rho_{AB})&=\max_{\{M_{x}\}}\left[S(\rho_{A})-\sum_{x}p_{x}S(\rho_{x})\right]\\
+&=:\max I(X;A),\end{split} where the maximum is taken over all the measurements { M x } \{M_{x}\} applied on system B B , p x ≡ Tr ⁡ [ ( 𝟙 A ⊗ M x ) ​ ρ A ​ B ] p_{x}\equiv{\rm Tr}[({\openone}_{A}\otimes M_{x})\rho_{AB}] is the probability of the outcome x x , ρ x ≡ Tr B ​ [ ( 𝟙 A ⊗ M x ) ​ ρ A ​ B ] / p x \rho_{x}\equiv{\rm Tr}_{B}[({\openone}_{A}\otimes{M_{x}})\rho_{AB}]/p_{x} is the state
+of system A A when the outcome was x x , and ρ A ≡ Tr B ​ ( ρ A ​ B ) \rho_{A}\equiv{\rm Tr}_{B}(\rho_{AB}) . The right hand side in the first line is the Holevo
+quantity, for which the second line introduces a notation. This measure is asymmetric, and C D ← ​ ( ρ A ​ B ) ≠ C D → ​ ( ρ A ​ B ) C_{D}^{\leftarrow}(\rho_{AB})\neq C_{D}^{\rightarrow}(\rho_{AB}) in general; in the classical case however they coincide
+and are equal to the mutual information [ 13 ] . In order to connect the above two measures, let us introduce a duality
+relation among bipartite states. We say that the state ρ A ​ B ′ \rho_{AB^{\prime}} is B B -complement to ρ A ​ B \rho_{AB} when there exists a tripartite pure
+state ρ A ​ B ​ B ′ \rho_{ABB^{\prime}} such that Tr B ​ ( ρ A ​ B ​ B ′ ) = ρ A ​ B ′ {\rm Tr}_{B}(\rho_{ABB^{\prime}})=\rho_{AB^{\prime}} and Tr B ′ ​ ( ρ A ​ B ​ B ′ ) = ρ A ​ B {\rm Tr}_{B^{\prime}}(\rho_{ABB^{\prime}})=\rho_{AB} . As is obvious from the definition, ρ A ​ B ′ \rho_{AB^{\prime}} is B B -complement to ρ A ​ B \rho_{AB} if and only if ρ A ​ B \rho_{AB} is B ′ B^{\prime} -complement to ρ A ​ B ′ \rho_{AB^{\prime}} .
+The states B B -complement to ρ A ​ B \rho_{AB} is unique up to local unitary
+operations on system B ′ B^{\prime} , namely, any two states ρ A ​ B ′ \rho_{AB^{\prime}} and ρ A ​ B ′ ′ \rho^{\prime}_{AB^{\prime}} that are B B -complement to the same
+state ρ A ​ B \rho_{AB} are connected by a unitary operation U B ′ U_{B^{\prime}} on system B ′ B^{\prime} as ρ A ​ B ′ = ( 𝟙 A ⊗ U B ′ ) ​ ρ A ​ B ′ ′ ​ ( 𝟙 A ⊗ U B ′ † ) \rho_{AB^{\prime}}=({\openone}_{A}\otimes U_{B^{\prime}})\rho^{\prime}_{AB^{\prime}}({\openone}_{A}\otimes U_{B^{\prime}}^{\dagger}) .
+Now we can prove the following. Theorem 1 When ρ A ​ B ′ \rho_{AB^{\prime}} is B B -complement to ρ A ​ B \rho_{AB} , E f ​ ( ρ A ​ B ) + I ← ​ ( ρ A ​ B ′ ) = S ⁡ ( ρ A ) E_{f}(\rho_{AB})+I^{\leftarrow}(\rho_{AB^{\prime}})=S(\rho_{A}) (2) and E C ​ ( ρ A ​ B ) + C D ← ​ ( ρ A ​ B ′ ) = S ⁡ ( ρ A ) , E_{C}(\rho_{AB})+C_{D}^{\leftarrow}(\rho_{AB^{\prime}})=S(\rho_{A}), (3) where ρ A ≡ Tr B ​ ( ρ A ​ B ) = Tr B ′ ​ ( ρ A ​ B ′ ) \rho_{A}\equiv{\rm Tr}_{B}(\rho_{AB})={\rm Tr}_{B^{\prime}}(\rho_{AB^{\prime}}) . Proof . Let ρ A ​ B ​ B ′ \rho_{ABB^{\prime}} be the pure state satisfying Tr B ​ ( ρ A ​ B ​ B ′ ) = ρ A ​ B ′ {\rm Tr}_{B}(\rho_{ABB^{\prime}})=\rho_{AB^{\prime}} and Tr B ′ ​ ( ρ A ​ B ​ B ′ ) = ρ A ​ B {\rm Tr}_{B^{\prime}}(\rho_{ABB^{\prime}})=\rho_{AB} .
+Take an ensemble { p i , | ψ i ⟩ } \{p_{i},|\psi_{i}\rangle\} achieving the minimum in
+eq. ( 1 ). Since ∑ i p i ​ | ψ i ⟩ ​ ⟨ ψ i | = ρ A ​ B \sum_{i}p_{i}|\psi_{i}\rangle\langle\psi_{i}|=\rho_{AB} , there exists a measurement { M ~ i } \{\tilde{M}_{i}\} on system B ′ B^{\prime} such that, if applied on state ρ A ​ B ​ B ′ \rho_{ABB^{\prime}} ,
+the outcome i i occurs with probability p i p_{i} , leaving the
+state of A A and B B in | ψ i ⟩ |\psi_{i}\rangle .
+If we neglect system B B , this implies that if we apply { M ~ i } \{\tilde{M}_{i}\} on state ρ A ​ B ′ \rho_{AB^{\prime}} , the outcome i i occurs with probability p i p_{i} , leaving the
+state of A A in Tr A ​ [ | ψ i ⟩ ​ ⟨ ψ i | ] {\rm Tr}_{A}[|\psi_{i}\rangle\langle\psi_{i}|] .
+From the definition of I ← I^{\leftarrow} , we have I ← ​ ( ρ A ​ B ′ ) \displaystyle I^{\leftarrow}(\rho_{AB^{\prime}}) ≥ \displaystyle\geq S ⁡ ( ρ A ) − ∑ i p i ​ S ​ ( Tr A ​ [ | ψ i ⟩ ​ ⟨ ψ i | ] ) \displaystyle S(\rho_{A})-\sum_{i}p_{i}S({\rm Tr}_{A}[|\psi_{i}\rangle\langle\psi_{i}|]) (4) = \displaystyle= S ⁡ ( ρ A ) − E f ​ ( ρ A ​ B ) . \displaystyle S(\rho_{A})-E_{f}(\rho_{AB}). Conversely, take a measurement { M i } \{M_{i}\} on system B ′ B^{\prime} achieving the maximum in
+the definition of I ← I^{\leftarrow} , namely, I ← ​ ( ρ A ​ B ′ ) = S ⁡ ( ρ A ) − ∑ i p i ​ S ​ ( ρ i ) I^{\leftarrow}(\rho_{AB^{\prime}})=S(\rho_{A})-\sum_{i}p_{i}S(\rho_{i}) .
+The rank of the operator M i M_{i} may be larger than one in general,
+so take a decomposition M i = ∑ j M i ​ j M_{i}=\sum_{j}M_{ij} into rank-1 nonnegative
+operators M i ​ j M_{ij} . This gives a new measurement { M i ​ j } \{M_{ij}\} on system B ′ B^{\prime} . Let p i ​ j ≡ Tr ⁡ [ ( 𝟙 A ⊗ M i ​ j ) ​ ρ A ​ B ] p_{ij}\equiv{\rm Tr}[({\openone}_{A}\otimes M_{ij})\rho_{AB}] and ρ i ​ j ≡ Tr B ​ [ ( 𝟙 A ⊗ M i ​ j ) ​ ρ A ​ B ] / p i ​ j \rho_{ij}\equiv{\rm Tr}_{B}[({\openone}_{A}\otimes{M_{ij}})\rho_{AB}]/p_{ij} .
+These are related to p i p_{i} and ρ i \rho_{i} as p i = ∑ j p i ​ j p_{i}=\sum_{j}p_{ij} and p i ​ ρ i = ∑ j p i ​ j ​ ρ i ​ j p_{i}\rho_{i}=\sum_{j}p_{ij}\rho_{ij} . From the concavity of the von Neumann
+entropy, we have S ⁡ ( ρ A ) − ∑ i ​ j p i ​ j ​ S ​ ( ρ i ​ j ) ≥ S ⁡ ( ρ A ) − ∑ i p i ​ S ​ ( ρ i ) = I ← ​ ( ρ A ​ B ′ ) S(\rho_{A})-\sum_{ij}p_{ij}S(\rho_{ij})\geq S(\rho_{A})-\sum_{i}p_{i}S(\rho_{i})=I^{\leftarrow}(\rho_{AB^{\prime}}) . The definition of I ← I^{\leftarrow} leads to the opposite inequality, and we thus have S ⁡ ( ρ A ) − ∑ i ​ j p i ​ j ​ S ​ ( ρ i ​ j ) = I ← ​ ( ρ A ​ B ′ ) S(\rho_{A})-\sum_{ij}p_{ij}S(\rho_{ij})=I^{\leftarrow}(\rho_{AB^{\prime}}) .
+Suppose that the measurement { M i ​ j } \{M_{ij}\} is applied to the pure state ρ A ​ B ​ B ′ \rho_{ABB^{\prime}} . The probability of the outcome i ​ j ij is given by p i ​ j p_{ij} defined above. When the outcome is i ​ j ij ,
+the state of A ​ B AB becomes a pure state | ϕ i ​ j ⟩ |\phi_{ij}\rangle ,
+since M i ​ j M_{ij} is rank-1. We thus obtain an ensemble { p i ​ j , | ϕ i ​ j ⟩ } \{p_{ij},|\phi_{ij}\rangle\} satisfying ∑ i ​ j p i ​ j ​ | ϕ i ​ j ⟩ ​ ⟨ ϕ i ​ j | = ρ A ​ B \sum_{ij}p_{ij}|\phi_{ij}\rangle\langle\phi_{ij}|=\rho_{AB} .
+If we neglect system B B , the situation is identical to
+the case where { M i ​ j } \{M_{ij}\} is applied to ρ A ​ B ′ \rho_{AB^{\prime}} . This implies that Tr B ​ [ | ϕ i ​ j ⟩ ​ ⟨ ϕ i ​ j | ] = ρ i ​ j {\rm Tr}_{B}[|\phi_{ij}\rangle\langle\phi_{ij}|]=\rho_{ij} . Therefore, E f ​ ( ρ A ​ B ) \displaystyle E_{f}(\rho_{AB}) ≤ \displaystyle\leq ∑ i ​ j p i ​ j ​ S ​ ( Tr B ​ [ | ϕ i ​ j ⟩ ​ ⟨ ϕ i ​ j | ] ) \displaystyle\sum_{ij}p_{ij}S({\rm Tr}_{B}[|\phi_{ij}\rangle\langle\phi_{ij}|]) (5) = \displaystyle= ∑ i ​ j p i ​ j ​ S ​ ( ρ i ​ j ) = S ⁡ ( ρ A ) − I ← ​ ( ρ A ​ B ′ ) . \displaystyle\sum_{ij}p_{ij}S(\rho_{ij})=S(\rho_{A})-I^{\leftarrow}(\rho_{AB^{\prime}}). 
+
+PRIMARY BIBLIOGRAPHIC READBACK: https://api.crossref.org/works/10.1090/S0002-9939-1955-0069403-4
+{"title": ["Positive functions on 𝐶*-algebras"], "doi": "10.1090/s0002-9939-1955-0069403-4", "authors": [{"given": "W. Forrest", "family": "Stinespring", "sequence": "first", "affiliation": [], "role": [{"vocabulary": "crossref", "role": "author"}]}], "published": {"date-parts": [[1955, 4]]}}
+
+WU PRIMARY SOURCE S3.E54
+(3.54) ℰ s , τ n ε ​ ( x ) ≥ α s ∗ ​ ( β ) ​ Ent s , τ n ε ⁡ ( x ) , \mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x),
+
+WU PRIMARY SOURCE S3.E55
+(3.55) α s ∗ ​ ( β ) = s ​ s ′ ​ sinh ⁡ ( β / ( 2 ​ s ) ) ​ sinh ⁡ ( β / ( 2 ​ s ′ ) ) β ​ sinh ⁡ ( β / 2 ) , α s ∗ ​ ( 0 ) = 1 2 . \alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}.
+
+PRIMARY BIBLIOGRAPHIC READBACK: https://api.crossref.org/works/10.1016/0001-8708(73)90011-x
+{"url": "https://api.crossref.org/works/10.1016/0001-8708(73)90011-x", "retrieved_utc": "2026-12-05", "sha256": "26057af599bf5aee9c0250ae5d8dc82c61a18f659b09c6112379d90cd0d4e026", "bytes": 6803, "title": ["Convex trace functions and the Wigner-Yanase-Dyson conjecture"], "doi": "10.1016/0001-8708(73)90011-x", "authors": [{"given": "Elliott H", "family": "Lieb", "sequence": "first", "affiliation": [], "role": [{"vocabulary": "crossref", "role": "author"}]}], "published": {"date-parts": [[1973, 12]]}, "volume": "11", "page": "267-288"}
+WU PRIMARY SOURCE S3.Thmtheorem1
+Theorem 3.1 (Sharp p p -LSI on Qubits) . For every 1 < p < ∞ 1<p<\infty , we have that (3.4) α p ​ ( ℒ h ( 2 ) ) = p ​ p ′ ​ sinh ⁡ ( h / p ) ​ sinh ⁡ ( h / p ′ ) 2 ​ h ​ sinh ⁡ h . \alpha_{p}(\mathcal{L}_{h}^{(2)})=\frac{pp^{\prime}\,\sinh(h/p)\sinh(h/p^{\prime})}{2h\sinh h}. In particular, α 2 ​ ( ℒ h ( 2 ) ) = tanh ⁡ ( h / 2 ) h \displaystyle\alpha_{2}(\mathcal{L}_{h}^{(2)})=\frac{\tanh(h/2)}{h} and α 2 ​ ( ℒ 0 ( 2 ) ) = 1 2 \displaystyle\alpha_{2}(\mathcal{L}_{0}^{(2)})=\frac{1}{2} .

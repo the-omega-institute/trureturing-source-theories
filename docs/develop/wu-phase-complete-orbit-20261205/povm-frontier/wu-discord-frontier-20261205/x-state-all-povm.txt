@@ -1,0 +1,138 @@
+Exact all-POVM optimum and a limitation of the simplified Wu certificate
+
+Consider a faithful warm-first two-qubit state with diagonal (a,b,c,d)
+and a single complex corner k at (00,11), with the adjoint corner at
+(11,00). The diagonal entries are positive of sum one and |k|^2<ad.
+Put s=a+c and take the cold marginal eigenbasis as the working basis.
+An arbitrary final cold unitary changes the coordinates of the optimal
+POVM by conjugation and leaves the optimal measured entropy invariant.
+
+1. Posterior occupation and a one-variable convex envelope
+
+Refine any finite cold POVM into rank-one effects. Concavity of warm
+entropy shows that refinement can only lower the average conditional
+entropy. An effect has form w(I+n dot Pauli), |n|=1. Write z=n_z,
+p(z)=1+(2s-1)z and let pi=w p(z) be the actual probability. Set
+t=s(1+z)/p(z). It belongs to [0,1] and is the posterior occupancy
+of the cold zero sector. The exact moment identity is
+sum_i pi_i t_i=s, from the POVM normalization.
+
+The conditional warm zero occupation is
+(a/s)t + [b/(1-s)](1-t), and the off-diagonal magnitude is
+|k| sqrt(t(1-t)/(s(1-s))). The azimuth of n appears only as a phase.
+In particular its squared Bloch length is
+
+  u(t)=(A+B t)^2+K t(1-t),
+  A=2b/(1-s)-1,  B=2a/s-1-A,  K=4|k|^2/[s(1-s)].
+
+For F(u)=h((1-sqrt(u))/2) and natural-log binary entropy h, each
+conditional entropy equals F(u(t)). Conversely, any finite
+distribution of t with mean s is realized by a rank-one POVM.
+For an atom (pi,t), solve for z via the strictly increasing bijection
+t=s(1+z)/p(z). Allocate total weight w=pi/p(z) and take two azimuths
+opposite each other with half this weight. This cancels the transverse
+moment. In fact 1/p(z)=[t/s+(1-t)/(1-s)]/2 and
+z/p(z)=[t/s-(1-t)/(1-s)]/2, so the remaining moments are exactly
+sum w=1 and sum wz=0. It follows that the global optimum is the
+lower convex envelope of F composed with u at t=s.
+
+2. A rational sufficient condition for the equatorial optimum
+
+Suppose u(t) has strictly negative quadratic coefficient -A2
+and its vertex value V on the full real line is at most 1.
+The physical interval has 0<=u<1 by faithfulness of the joint state.
+On it F'<0, F''<0. For 0<u<1, set r=sqrt(u). From
+F'(u)=-atanh(r)/(2r) and atanh(r)>=r,
+
+  2|F''(u)|/|F'(u)|
+     =[r/((1-u)atanh(r))-1]/u <= 1/(1-u).
+
+The inequality holds at zero by continuity and is strict on the
+physical interval. Since (u')^2=4 A2(V-u) and u''=-2 A2,
+
+  (F composed with u)'' =
+    2 A2 |F'(u)| [1-2(V-u)|F''(u)|/|F'(u)|] > 0.
+
+Indeed 0<=(V-u)/(1-u)<=1, and the preceding ratio bound is strict.
+Therefore the exact optimum is F(u(s)). The two projective
+equatorial outcomes attain it with both posterior occupancies t=s
+and probabilities 1/2. Strict Jensen forces every optimal rank-one
+POVM to have equatorial support. The equation for the convex envelope
+also gives the optimal cold eigenbasis measurement whenever u has
+nonnegative quadratic coefficient, because F is decreasing and
+concave, hence its composition is concave in that case.
+
+3. Exact sign of the optimized simplified certificate
+
+Use the faithful physical fixtures of the independent
+../wu-discord-worker-20261205/proof.txt, Sections 5 and 6, with rational
+root tuple (3/40,1,1/8,2) and rotation in the (00,11) plane
+[[9999,-200],[200,9999]]/10001. In that basis there is the sole corner
+above. The replay x-state-all-povm-replay.py checks exactly that the
+quadratic coefficient lies in (-89/100,-88/100) and the vertex
+value lies in (64/100,65/100). Both fixtures therefore realize the
+exact all-cold-POVM minimum at the explicitly used equatorial
+measurement. The two subsequent physical cold rotations differ,
+but the conditional entropy optimum and actual warm energy agree.
+
+In the second fixture, after the physical cold rotation
+[[60,11],[-11,60]]/61, the exact simplified optimized Wu certificate
+is below -1/100000 by the independent rational signed Wu replay.
+In the first fixture the corresponding optimum exceeds 1/50000.
+The second state is a strict failure of the certificate that keeps
+the warm energy coefficient and optimizes only the discord term.
+The original signed Wu deficit includes other positive terms.
+
+4. The same negative fixture is certified by retaining the energy drop
+
+For the actual warm marginal tau let R(tau)=E_w^(1)(tau)-A_w D(tau||d_w),
+and let H=D(rho||d_w tensor sigma). The exact chain from the original
+POVM argument rewrites its lower bound with the retained energy drop as
+
+  B_full(M) = delta_c + E_w - alpha H
+                 - (alpha/A_w) sum_i p_i R(tau_i).
+
+Since R>=0 by the warm one-mode Wu theorem, every B_full(M) is at most
+delta_c+E_w-alpha H. Taking the one-effect POVM (I) gives the lower
+bound delta_c+E_w-alpha H-(alpha/A_w)R(tau) on the optimized B_full.
+These two bounds coincide at a Gibbs warm marginal. In the second
+rational fixture, tau=diag(a+b,c+d), so the bounds use only exact
+spectral powers and scalar entropy. Independent of whether the one-effect
+POVM attains the optimum, rational arithmetic in the replay gives
+
+  198/10^6 < sup_M B_full(M) < 199/10^6,
+  sup_M B_simplified(M) < -1/100000.
+
+This gives a strictly positive certificate for the original signed
+deficit at the same state where every simplified discord certificate
+is negative. It quantifies the contribution of the energy-drop term
+with the actual warm marginal and input state fixed.
+
+5. Attribution and independent check of the Pro response
+
+The one-variable convex optimization is the one-corner case of the
+steering-ellipsoid construction of Shi, Sun, Jiang, Yan and Du,
+arXiv:1110.6681v1, Proposition 2, and Sabapathy and Simon,
+arXiv:1311.0210v1, Theorem 1 and equations (5.2)-(5.3).
+The physical fixture also meets the sufficient horizontal-optimum
+condition in Shi et al., Corollary 1. Exchange cold/warm tensor order
+to match their measured first qubit. Their u+v>|ad-bc| condition is
+|k|>|ad-bc| here, which the exact replay checks. The new application
+is the strict two-sided separation between Wu certificates for the
+same physical state with the exact original signed normalization.
+The independent Codex proof cited above supplied both states.
+
+ChatGPT Pro on a fresh NyxID broker seat predicted the same optimizer
+and recovered the exact rational state. Its displayed curvature
+formula contains an extra positive term. With the weighted form
+f(z)=p(z)h((1-v(z)/p(z))/2), the actual natural-log second derivative is
+
+  f''(z)=-atanh(v/p) v''
+          -(v'-(v/p)p')^2/[p(1-(v/p)^2)].
+
+This follows by differentiating the perspective p times binary
+entropy, with p affine. Also the maximized measured information is
+S(tau)-f(0)=h(a+b)-f(0) in natural units. The Pro answer used the
+cold marginal in this subtraction and did not verify either signed
+energy. Sections 1-4 and the exact replay independently establish
+the optimizer and both signs.

@@ -1,0 +1,212 @@
+[
+  {
+    "path": "all-povm-fresh.txt",
+    "bytes": 269,
+    "sha256": "086695f5608c1c41c524c451f2b3c4cff35b8fe5ad1a4ea743a5c2339749bc49"
+  },
+  {
+    "path": "complex-orbit-fresh.txt",
+    "bytes": 182,
+    "sha256": "753ffd18e8c78e3b7f5c735709eeea161e5b1040ddbb6612fffd7f6e3cbcad72"
+  },
+  {
+    "path": "editor-orbit-output.json",
+    "bytes": 231,
+    "sha256": "999dc77c1c7004a601f391afb6a3042396dfa41bff328aa8f8202dd33a7d4430"
+  },
+  {
+    "path": "editor-orbit-replay.py",
+    "bytes": 3776,
+    "sha256": "c5fd8d1332a6ef33cc3bd448dffa1936ce50265f7a4eec3c4d0760039d28e81e"
+  },
+  {
+    "path": "inherited/complete-conditional-obstruction.txt",
+    "bytes": 8218,
+    "sha256": "e560d13a381352a5fd7fe8173c3da9051e151646df5e9baea4c604469d2156dd"
+  },
+  {
+    "path": "phase-review-fresh-output.json",
+    "bytes": 7297,
+    "sha256": "4276563b5fe49b70980122af0fcdacee470b9d26530a434cad5b4c834d5119b0"
+  },
+  {
+    "path": "povm-review-fresh-output.json",
+    "bytes": 4614,
+    "sha256": "a8cc8b5e329f9ff6c0007857e49477202b9b8be57edbece65ad192fc75678414"
+  },
+  {
+    "path": "published-antecedent-excerpts.txt",
+    "bytes": 3572,
+    "sha256": "e8c79af1a9e417bf0bc0c1c12e86cdd62c324cf96603b7c18cff63889bcebe5a"
+  },
+  {
+    "path": "review-resolution.json",
+    "bytes": 1061,
+    "sha256": "0469a1103e8cf2e1a1e378fc26926a23c1e3ca3dc3c752e9bf934a7b59717a16"
+  },
+  {
+    "path": "signed-fixture-fresh.txt",
+    "bytes": 2808,
+    "sha256": "37a6ada960fca29cc0af3b37428202ccb53ae5ff90f2c6d8e1ad077dd4e169cd"
+  },
+  {
+    "path": "supplier-evidence.json",
+    "bytes": 938,
+    "sha256": "80219fd4e19d2f57ea27064bd09c288ab563af19ab31678ef47ed3ca25742542"
+  },
+  {
+    "path": "wu-cold-phase-transfer-audit-20261205/audit.txt",
+    "bytes": 22713,
+    "sha256": "341686f35cbb0c3d399e0c713609ff2d5c42ad3f2fd5309f69a1c6ea25b429d7"
+  },
+  {
+    "path": "wu-cold-phase-transfer-audit-20261205/carrier.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "wu-cold-phase-transfer-audit-20261205/completion.sentinel",
+    "bytes": 9,
+    "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+  },
+  {
+    "path": "wu-cold-phase-transfer-audit-20261205/result.json",
+    "bytes": 5757,
+    "sha256": "6209f235080c2bd7a70723ceacca76c64343fb60803039b6f2c88b08fdeaa4b2"
+  },
+  {
+    "path": "wu-cold-phase-transfer-audit-20261205/status.json",
+    "bytes": 1656,
+    "sha256": "e6c1693090540486e7855b270523981161fe82fbe42dd95a2309b535d6862d94"
+  },
+  {
+    "path": "wu-cold-phase-transfer-audit-20261205/verification.json",
+    "bytes": 7150,
+    "sha256": "f2b08c0bd1e23f42ffecfbcf0d3f746095473bfd78cc0221cbc20bde0027d989"
+  },
+  {
+    "path": "wu-cold-phase-transfer-audit-20261205/verify.py",
+    "bytes": 10071,
+    "sha256": "380dfe4e1102a83a953731e99bbe671edfc0b027a7a08ae17f9214d3a047db59"
+  },
+  {
+    "path": "wu-discord-frontier-20261205/cold-phase-fidelity-transfer.txt",
+    "bytes": 9710,
+    "sha256": "247300c819e6825a7d67aaa56500e0b7e2ecf8bddd30d7b4d9b251be517cbe87"
+  },
+  {
+    "path": "wu-discord-frontier-20261205/collapsing-exact-faithful-optimum.txt",
+    "bytes": 3017,
+    "sha256": "ea1cdd9cd28369f3c42839395a6a281c2d5c915af1b2ad16aadf3e0e2bdf1917"
+  },
+  {
+    "path": "wu-discord-frontier-20261205/collapsing-measurement.txt",
+    "bytes": 9113,
+    "sha256": "610dca1292481aff155b43152bf2c0bc1eba18cfaceba6e0984370cda4a3532a"
+  },
+  {
+    "path": "wu-discord-frontier-20261205/oracle-x-optimum.request.json",
+    "bytes": 2144,
+    "sha256": "c530ec00296e2860a6a99967ac5d4cf7ce0cc1ff35316125f8d21f78293bc343"
+  },
+  {
+    "path": "wu-discord-frontier-20261205/oracle-x-optimum.sse",
+    "bytes": 12919,
+    "sha256": "d797f4cd73caf9621d333c4053cb51e69650013d366045879c134c228d310464"
+  },
+  {
+    "path": "wu-discord-frontier-20261205/oracle-x-optimum.txt",
+    "bytes": 10627,
+    "sha256": "8d96d13dc1ed8ab10346ba6ca3d3e937b94b6e70bdd876c6393c62c91d0241e0"
+  },
+  {
+    "path": "wu-discord-frontier-20261205/x-state-all-povm-replay.py",
+    "bytes": 3354,
+    "sha256": "b031f591f3a2e1a5b4c800afdebe407172429751843817ecdbbe4b56633e5bb2"
+  },
+  {
+    "path": "wu-discord-frontier-20261205/x-state-all-povm.txt",
+    "bytes": 6843,
+    "sha256": "9d7910da460ef8b8019584b21ee3d6ec2627a0a0759c5a0b340280b9f9a2d610"
+  },
+  {
+    "path": "wu-discord-frontier-20261205/x-state-complex-cold-orbit-replay.py",
+    "bytes": 2323,
+    "sha256": "f7400426130beb3ce59bb2ab8738b4aadd3ddd102c81ea40b304a3b8d4266a65"
+  },
+  {
+    "path": "wu-discord-frontier-20261205/x-state-complex-cold-orbit.txt",
+    "bytes": 2684,
+    "sha256": "7ff81981291d67eb1655cee36779b0ee408595c913bc67849d9d1da8cc3319d5"
+  },
+  {
+    "path": "wu-discord-worker-20261205/proof.txt",
+    "bytes": 23277,
+    "sha256": "c187eb0c6befbdda9423d9ccdfaa73c6f06f27112aae7371cfa78c6ab6fd0e6e"
+  },
+  {
+    "path": "wu-discord-worker-20261205/replay-output.json",
+    "bytes": 4649,
+    "sha256": "803c79f90a83d219a30376711cda49949eb638c0e37720b419c81612ef974be2"
+  },
+  {
+    "path": "wu-discord-worker-20261205/replay.py",
+    "bytes": 12528,
+    "sha256": "f4fd4468736e79cc0a96b5cbeb56c3a408da5de902932623a1b19565a88b1386"
+  },
+  {
+    "path": "wu-discord-worker-20261205/source-excerpts.txt",
+    "bytes": 9901,
+    "sha256": "9d55dc6d0201195abfe4b96188bc124c2c587206a73b19d59ef256013dcc1a1b"
+  },
+  {
+    "path": "wu-discord-worker-20261205/sources.json",
+    "bytes": 3603,
+    "sha256": "0967cfc3dda7a8b3cd87a7628fb8068434bdca3134e8419f2ef4926caf39ad09"
+  },
+  {
+    "path": "wu-povm-frontier-audit-20261205/audit.txt",
+    "bytes": 21541,
+    "sha256": "b97bc65baa7e0383d1d0eb8c03e0e325b1ab127ba7f6a1d1ca72cce3a94c4812"
+  },
+  {
+    "path": "wu-povm-frontier-audit-20261205/carrier.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "wu-povm-frontier-audit-20261205/completion.sentinel",
+    "bytes": 9,
+    "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+  },
+  {
+    "path": "wu-povm-frontier-audit-20261205/independent-replay-output.json",
+    "bytes": 4614,
+    "sha256": "a8cc8b5e329f9ff6c0007857e49477202b9b8be57edbece65ad192fc75678414"
+  },
+  {
+    "path": "wu-povm-frontier-audit-20261205/independent-replay.py",
+    "bytes": 12384,
+    "sha256": "9b403928ee248b21391fe411a2dc73766c32a171975cef2253e82d972624cbc1"
+  },
+  {
+    "path": "wu-povm-frontier-audit-20261205/input-identities.json",
+    "bytes": 2662,
+    "sha256": "fc9ed130513a4b1b46b725bd8c289192929b847d11340861229c39c3786520e1"
+  },
+  {
+    "path": "wu-povm-frontier-audit-20261205/primary-source-check.json",
+    "bytes": 1867,
+    "sha256": "4e31f12a73fd6ffb0dc727a835ab48dd095bb1c5e358b492575a781735c7e538"
+  },
+  {
+    "path": "wu-povm-frontier-audit-20261205/result.json",
+    "bytes": 6643,
+    "sha256": "ffd5c97f8984714d37010ae90d3b5d00c3f4a100e5c39123ea0e89de9bf6d549"
+  },
+  {
+    "path": "wu-povm-frontier-audit-20261205/status.json",
+    "bytes": 1603,
+    "sha256": "d49ff3f40c75a7e594b71d3d6bec0990cb7154b529ed09bb4ebc9ea16a4f821c"
+  }
+]

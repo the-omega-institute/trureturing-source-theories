@@ -1,0 +1,16 @@
+{
+  "X1": {
+    "resolved": true,
+    "counterexample_verified_exactly": true,
+    "source": "POVM review COMMENT with approved mathematical cores",
+    "repair": "Preserve author raw bytes; qualify false printed Shi v1 scalar condition in sections 188,189,195, give exact counterexample, rely on independently proved curvature."
+  },
+  "phase_review": {
+    "verdict": "approve",
+    "required_repairs": 0,
+    "added_with_attribution": "Exact positive-epsilon curvature factorization; same-state linear PPT rate entropy optimum."
+  },
+  "Petz_channel": "Source cold partial trace and encoded raw-record forgetting, using their respective references. Conditional Z used only for phase-decoding equivalence.",
+  "encoder_scope": "Cubic rate: copywise/classical feedback. Linear PPT rate: arbitrary joint cold POVM with finite classical output and any common collective CPTP reverse.",
+  "review_procedural_deviation": "POVM auditor disclosed one regenerated worker replay-output write; source untouched, uncaptured prior output bytes not asserted identical."
+}

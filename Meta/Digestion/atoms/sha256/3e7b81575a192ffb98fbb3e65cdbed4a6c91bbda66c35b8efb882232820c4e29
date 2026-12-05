@@ -1,0 +1,18 @@
+## 188. Known posterior reduction and a sufficient faithful curvature criterion
+
+Take a faithful two-qubit density with diagonal $(a,b,c,d)>0$ of sum one, corner $k$ at $(00,11)$, its adjoint corner and no other off-diagonal entries; $0<|k|^2<ad$. Set $s=a+c$. In its actual cold eigenbasis a rank-one cold effect is $w(I+n\cdot\boldsymbol\sigma)$, $|n|=1$, $z=n_z$. Its probability is $\pi=wp(z)$, $p(z)=1+(2s-1)z$, and its posterior zero-sector probability is $t=s(1+z)/p(z)$. Its warm squared Bloch length is
+
+$$
+q(t)=(A+Bt)^2+Kt(1-t),\qquad
+A=\frac{2b}{1-s}-1,\quad B=\frac{2a}{s}-1-A,\quad K=\frac{4|k|^2}{s(1-s)}.
+$$
+
+Let $F(x)=h((1-\sqrt x)/2)$. The all-finite-POVM conditional entropy minimum is the lower convex envelope of $F\circ q$ at $s$. Indeed refinement into rank-one effects lowers average conditional entropy. The exact moment is $\sum_i\pi_it_i=s$. Conversely any finite posterior law of mean $s$ is realized: solve the monotone bijection for $z$, use total weight $w=\pi/p(z)$ and split it into opposite azimuths. Since
+
+$$
+\frac1{p(z)}=\frac12\left(\frac ts+\frac{1-t}{1-s}\right),\qquad
+\frac z{p(z)}=\frac12\left(\frac ts-\frac{1-t}{1-s}\right),
+$$
+
+all POVM moments hold. Azimuth changes only the warm off-diagonal phase. A subsequent physical cold unitary conjugates the measurement and preserves this optimum. The covariant posterior/convex-envelope geometry is anteceded by Shi et al., arXiv:1110.6681v1, Proposition 2, and Sabapathy–Simon, arXiv:1311.0210v1, Theorem 1 and (5.2)–(5.3). Shi v1 Corollary 1 is a printed scalar assertion subject to the exact correction in §195; it is not a premise of the optimizer proof here. They are not claimed as new general discord theorems.
+

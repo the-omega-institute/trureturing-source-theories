@@ -1,0 +1,36 @@
+**Theorem 190.1 (three-dimensional maximum and $6s/m$ bound).** Let $\rho$ be any density on a finite warm space and a cold qubit, with actual $\tau\ge mI$, $m>0$. Write the cold Bloch vector as $b$, its least eigenvalue as $s\in(0,1/2]$, and
+
+$$
+K_j=\operatorname{Tr}_C[(I\otimes\sigma_j)\rho]-b_j\tau,\qquad
+G_{ij}=\operatorname{Re}\operatorname{Tr}(K_iK_j),\qquad
+\kappa=\lambda_{\max}(G,I-bb^{\mathsf T}).
+$$
+
+For every finite cold POVM, put $V_M=\sum_i p_i\|\tau_i-\tau\|_{\rm HS}^2$. Then
+
+$$
+\max_M V_M=\kappa,\qquad \kappa\le\max_M J_M\le\kappa/m\le6s/m.
+$$
+
+A two-outcome projective axis attains the quadratic maximum. At $s=0$ the state is a product and all these quantities vanish.
+
+Proof. Write arbitrary effects $w_i(I+n_i\cdot\boldsymbol\sigma)$, $|n_i|\le1$, with $\sum w_i=1$, $\sum w_in_i=0$. The actual conditional deviation is $K(n)/(1+b\cdot n)$ and
+
+$$
+V_M=\sum_i w_i\frac{n_i^{\mathsf T}Gn_i}{1+b\cdot n_i}.
+$$
+
+The generalized Rayleigh bound gives $n^{\mathsf T}Gn\le\kappa[|n|^2-(b\cdot n)^2]\le\kappa[1-(b\cdot n)^2]$. Divide and sum to get $V_M\le\kappa$. For a maximizing unit axis $n$, both signs attain the termwise bounds; weights $1/2$ give equality.
+
+The measured entropy optimum is also attained: rank-one refinement and the compact four-moment convex-hull argument of III §181 apply to a qubit cold system in any finite warm dimension. For densities $A,T$ with $T\ge mI$, expansion in their two eigenbases and $\log x\le x-1$ give $D(A\Vert T)\le\operatorname{Tr}[(A-T)^2T^{-1}]\le\|A-T\|_{\rm HS}^2/m$, including zero eigenvalues by continuity. Thus $J_M\le V_M/m$. A trace-zero Hermitian matrix has $\|H\|_1^2\ge2\|H\|_{\rm HS}^2$, since its positive and negative trace masses agree. Natural-log quantum Pinsker therefore gives $J_M\ge V_M$, proving the entropy sandwich.
+
+In the actual cold eigenbasis put the dominant sector first and write $\rho=\left(\begin{smallmatrix}A&X\\X^{\ast}&B\end{smallmatrix}\right)$, $\operatorname{Tr}B=s$. Then $K_z=2(s\tau-B)$, $\|K_z\|_{\rm HS}^2\le8s^2$, because $s\tau$ and $B$ are positive of trace $s$. Positivity factors $X=A^{1/2}VB^{1/2}$ with a contraction $V$, whence $\|X\|_{\rm HS}^2\le s(1-s)$. The transverse Gram trace is exactly $4\|X\|_{\rm HS}^2$, and so
+
+$$
+\kappa\le\operatorname{Tr}[(I-bb^{\mathsf T})^{-1}G]
+=4\|X\|_{\rm HS}^2+\frac{\|K_z\|_{\rm HS}^2}{4s(1-s)}
+\le4s(1-s)+\frac{2s}{1-s}\le6s.
+$$
+
+For the last inequality divide by $s$ and use convexity of $4r+2/r$ on $r=1-s\in[1/2,1]$, whose endpoint values are six. If $s=0$, positivity kills the rare block and offblock. This extends the earlier warm-qubit lower certificate of III §183 to the exact quadratic maximum and an arbitrary finite warm dimension; it does not identify the entropy maximum with $\kappa$. $\square$
+

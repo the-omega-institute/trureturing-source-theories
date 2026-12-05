@@ -1,0 +1,11 @@
+dotnet build "src/TheoryDigestion/TheoryDigestion.csproj" -c Release -p:RestoreLockedMode=true --nologo
+  正在确定要还原的项目…
+  已还原 /Users/macstudio/omega/trureturing-source-theories-wu-povm-frontier-20261205/src/TheoryDigestion/TheoryDigestion.csproj (用时 1.01 秒)。
+  TheoryDigestion -> /Users/macstudio/omega/trureturing-source-theories-wu-povm-frontier-20261205/src/TheoryDigestion/bin/Release/net10.0/TheoryDigestion.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:03.05
+INGEST residual_open_added=16 skipped_existing=0 coarse_fallbacks=0 open_genres=0 cas_objects_written=26 ledger_changed=true
