@@ -1,0 +1,41 @@
+**Exact equality of the two armwise means.** Let
+$E_j=\{|\Lambda_{j,n_j}|\le a\}$ and
+$\Delta_j=P_1(E_j)-P_0(E_j)\to0$. Define the prefix bands
+$B_{+,j}=\{a/2<\Lambda_{j,n_j}<a\}$ and
+$B_{-,j}=\{-a<\Lambda_{j,n_j}<-a/2\}$. Exact likelihood tilting
+and (12.5) imply
+
+$$
+\begin{split}
+D_{+,j}&=P_1(B_{+,j})-P_0(B_{+,j})\longrightarrow D_+>0,\\
+D_{-,j}&=P_0(B_{-,j})-P_1(B_{-,j})\longrightarrow D_->0.
+\end{split}
+$$
+
+If $\Delta_j\ge0$, suppress continuation on $B_{+,j}$ with
+independent probability $\Delta_j/D_{+,j}$; if $\Delta_j<0$, suppress
+it on $B_{-,j}$ with probability $-\Delta_j/D_{-,j}$. These are valid
+probabilities tending to zero for all large rows. The resulting common
+policy has continuation probability $p_j$ exactly equal in the two
+arms, with $p_j\to p(U-\delta,a)<1/2$. Suppression changes risk by
+$o(1)$, so the strict limiting gain remains.
+
+Its common expected run count is $n_j+m_jp_j$. Put
+$D_j=U/w_j-n_j-m_jp_j\ge0$. Independently choose an integer $K_j$
+supported on $\lfloor D_j\rfloor,\lceil D_j\rceil$ with expectation
+$D_j$, and, after this balanced stopping rule, acquire another $K_j$
+passive runs. The choice is in the revealed seed. The composite count
+is still a stopping time, and
+
+$$
+E_h[w_j(\tau_j+K_j)]=U\quad(h=0,1),\qquad
+w_j(\tau_j+K_j)
+\le U+m_jw_j(1-p_j)+w_j\le U+2\delta+w_j.
+\tag{12.14}
+$$
+
+The optimal decoder can ignore padding, so its risk cannot increase.
+All received observations may instead be used by their true likelihood
+test. This proves exact exposure matching without any finite-row
+arm-reflection assumption. $\square$
+

@@ -1,0 +1,67 @@
+**Attainment by actual likelihood exits and vanishing overshoot.** Fix
+$0<\ell<\ell_U$. Stop at
+
+$$
+\tau_{j,\ell}=\inf\{n\ge1:\ |\Lambda_{j,n}|\ge\ell\},
+\tag{12.19}
+$$
+
+and choose the sign of $\Lambda_{j,\tau_{j,\ell}}$. The likelihood
+increment bound in (12.3) implies both
+$|\Lambda_{j,\tau_{j,\ell}\wedge n}|\le\ell+\varepsilon_j$ and
+the exit overshoot bound
+$\ell\le|\Lambda_{j,\tau_{j,\ell}}|\le\ell+\varepsilon_j$
+when exit occurs. At each deterministic truncation, summation gives
+
+$$
+d_{h,j}E_h(\tau_{j,\ell}\wedge n)
+=E_h[(2h-1)\Lambda_{j,\tau_{j,\ell}\wedge n}]
+\le\ell+\varepsilon_j.
+\tag{12.20}
+$$
+
+Monotone convergence proves
+$E_h\tau_{j,\ell}\le(\ell+\varepsilon_j)/d_{h,j}<\infty$ in both
+arms, and hence almost-sure termination. Applying (12.6) therefore gives
+
+$$
+E_1e^{-\Lambda_{j,\tau_{j,\ell}}}=1,
+\qquad E_0e^{\Lambda_{j,\tau_{j,\ell}}}=1.
+\tag{12.21}
+$$
+
+Alternatively the reciprocal likelihood martingales stopped at
+$\tau_{j,\ell}\wedge n$ are uniformly bounded by
+$e^{\ell+\varepsilon_j}$, so bounded convergence proves (12.21).
+This supplies the missing condition that an unrestricted optional
+stopping assertion alone would not supply.
+
+If $e_{h,j}$ is the arm-$h$ error of (12.19), bounded overshoot in
+(12.21) yields
+
+$$
+1=(1-e_{h,j})e^{-\ell}+e_{h,j}e^{\ell}+O_\ell(A_j),
+\qquad e_{h,j}\longrightarrow q(\ell):=\frac1{1+e^{\ell}}.
+\tag{12.22}
+$$
+
+The signed stopped log likelihood has expectation
+$\ell(1-2e_{h,j})+O(A_j)$. Using (12.16) gives, in each physical arm,
+
+$$
+w_jE_h\tau_{j,\ell}
+=\frac{w_j}{d_{h,j}}
+  [\ell(1-2e_{h,j})+O(A_j)]
+\longrightarrow\frac2c\ell\tanh(\ell/2)<U.
+\tag{12.23}
+$$
+
+For each fixed $\ell<\ell_U$, the rule is therefore exactly feasible
+for both mean inequalities at every sufficiently large finite row.
+Its risk tends to $q(\ell)$. First take the row limsup and then let
+$\ell\uparrow\ell_U$ to obtain the upper bound in (12.15). No
+interchange of the row limit with a random-time Gaussian approximation
+is used. Theorem 12.2 supplies a feasible bounded-horizon policy with
+limiting risk strictly below $R_0(U)$, proving the final strict
+comparison as well. $\square$
+

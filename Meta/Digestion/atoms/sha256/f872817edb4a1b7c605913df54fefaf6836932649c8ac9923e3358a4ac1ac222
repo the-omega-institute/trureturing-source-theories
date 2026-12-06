@@ -1,0 +1,38 @@
+## 12. Endogenous passive acquisition and the sharp mean-exposure limit
+
+Retain the physical experiment of Definitions 1.1–1.2 and the exact-tie
+design of §§9 and 11. Write $\lambda=1+\sqrt2$, $\lambda'=1-\sqrt2$,
+$g=4\pi^2$, $\mu=2\sqrt2$, $r_j=\lambda$,
+$\kappa=(\lambda-\lambda')^2\log(2)/(g\lambda)$,
+$B=3.27$, $b=B^2/(\lambda\log(2))$,
+$A_j=e^{-g\mu j/2}$ and $w_j=A_j^2$. Retain the actual wrapped
+position records, fresh physical preparations conditional on the arm,
+equal prior, and revealed random seed independent of the arm and runs.
+The passive information rate is the full two-character quantity
+$c_j=F_j(0)\to c>0$ from (7.1). In this design
+
+$$
+c=2\left[\frac14+(1-2^{-\lambda^2})^2\right].
+\tag{12.1}
+$$
+
+This section explicitly changes the acquisition rule. Instead of giving
+the decoder all observations through a fixed deterministic cap, acquire
+only $\tau_j$ completed runs and give it exactly those physical records,
+the seed and the acquired length. Stopping occurs between completed
+runs. Every action is $x_i=0$, including on any acquired padding runs.
+Consequently actual impulse work is
+
+$$
+W=\sum_{i=1}^{\tau_j}(x_i^2+2x_iZ_i)=0
+\quad\hbox{pathwise},\qquad
+P_h(W>0)=0\le\alpha_j\quad(h=0,1).
+\tag{12.2}
+$$
+
+Momentum and realized work remain unobserved. Equation (12.2) satisfies
+the chance inequalities at every positive budget; it does not saturate
+positive work budgets. The first two constructions below have bounded
+scaled horizons. The sharp mean-exposure theorem allows finite-mean
+stopping without a prescribed deterministic cap.
+

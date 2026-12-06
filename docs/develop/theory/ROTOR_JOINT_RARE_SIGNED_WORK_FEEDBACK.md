@@ -2676,3 +2676,514 @@ strict finite-row separations established in §9 and the joint-depth
 proof.
 
 ## 追加锚（本行以下为增补区）
+
+## 12. Endogenous passive acquisition and the sharp mean-exposure limit
+
+Retain the physical experiment of Definitions 1.1–1.2 and the exact-tie
+design of §§9 and 11. Write $\lambda=1+\sqrt2$, $\lambda'=1-\sqrt2$,
+$g=4\pi^2$, $\mu=2\sqrt2$, $r_j=\lambda$,
+$\kappa=(\lambda-\lambda')^2\log(2)/(g\lambda)$,
+$B=3.27$, $b=B^2/(\lambda\log(2))$,
+$A_j=e^{-g\mu j/2}$ and $w_j=A_j^2$. Retain the actual wrapped
+position records, fresh physical preparations conditional on the arm,
+equal prior, and revealed random seed independent of the arm and runs.
+The passive information rate is the full two-character quantity
+$c_j=F_j(0)\to c>0$ from (7.1). In this design
+
+$$
+c=2\left[\frac14+(1-2^{-\lambda^2})^2\right].
+\tag{12.1}
+$$
+
+This section explicitly changes the acquisition rule. Instead of giving
+the decoder all observations through a fixed deterministic cap, acquire
+only $\tau_j$ completed runs and give it exactly those physical records,
+the seed and the acquired length. Stopping occurs between completed
+runs. Every action is $x_i=0$, including on any acquired padding runs.
+Consequently actual impulse work is
+
+$$
+W=\sum_{i=1}^{\tau_j}(x_i^2+2x_iZ_i)=0
+\quad\hbox{pathwise},\qquad
+P_h(W>0)=0\le\alpha_j\quad(h=0,1).
+\tag{12.2}
+$$
+
+Momentum and realized work remain unobserved. Equation (12.2) satisfies
+the chance inequalities at every positive budget; it does not saturate
+positive work budgets. The first two constructions below have bounded
+scaled horizons. The sharp mean-exposure theorem allows finite-mean
+stopping without a prescribed deterministic cap.
+
+### 12.1. Passive likelihoods at deterministic and stopped horizons
+
+Let $O_i$ be the full observed record of passive run $i$ and let
+
+$$
+X_{j,i}=\log\frac{p_{1,j}^0(Y_{2,i}\mid Y_{1,i})}
+                         {p_{0,j}^0(Y_{2,i}\mid Y_{1,i})},
+\qquad \Lambda_{j,n}=\sum_{i=1}^n X_{j,i},\qquad \Lambda_{j,0}=0.
+$$
+
+The initial Haar readout and first-window marginal are common to the
+arms. Hence this is the log likelihood of the full physical record, not
+a substitute observation. Under each arm its increments are independent
+and identically distributed within a row. Integrating the uniform
+physical identities (8.3), equivalently (11.10), gives
+
+$$
+\begin{gathered}
+|X_{j,i}|\le\varepsilon_j:=C_X A_j,\qquad
+E_h X_{j,i}=(2h-1)c_jw_j/2+O(w_j^2),\\
+E_h X_{j,i}^2=c_jw_j+O(w_j^2),\qquad
+E_h X_{j,i}^3=O(w_j^2),\qquad
+E_h|X_{j,i}|^4=O(w_j^2).
+\end{gathered}
+\tag{12.3}
+$$
+
+All constants are independent of the number of acquired runs. In
+particular, with $d_{h,j}=D(P_{h,j}^{\rm run}\Vert
+P_{1-h,j}^{\rm run})$, one has
+
+$$
+d_{h,j}=c_jw_j/2+O(w_j^2)>0
+\quad\hbox{for all sufficiently large }j.
+\tag{12.4}
+$$
+
+If $n_jw_j\to t>0$, the centered increments satisfy Lindeberg's
+condition because their maximum absolute size tends to zero. Their
+variance sum tends to $ct$, while their mean sum tends to
+$(2h-1)ct/2$. Thus, under the actual physical arm $h$,
+
+$$
+\Lambda_{j,n_j}\Longrightarrow N((2h-1)ct/2,ct),\qquad
+R_j^{\rm pass}(n_j)\longrightarrow
+R_0(t):=\Phi(-\sqrt{ct}/2).
+\tag{12.5}
+$$
+
+The risk conclusion follows from the equal-prior likelihood threshold
+at zero and continuity of the limiting laws there. Disjoint blocks give
+independent Gaussian limits jointly under each fixed arm. These claims
+only concern deterministic block lengths.
+
+For later use let $\mathcal F_n=\sigma(S,O_1,\ldots,O_n)$, where $S$
+contains all independent policy and decision randomization. For any
+common $\mathcal F_n$-stopping rule $\tau$ finite almost surely under
+both arms, its stopped transcript has exactly the likelihood
+
+$$
+\frac{dP_1^\tau}{dP_0^\tau}=e^{\Lambda_{j,\tau}}.
+\tag{12.6}
+$$
+
+Indeed, on each disjoint stratum $\{\tau=n\}$ the common policy
+indicator and seed law cancel, leaving the product of the $n$ physical
+run likelihoods. Summing these finite-prefix identities proves (12.6)
+on the stopped sigma algebra. There is no additional factor equal to
+the ratio of the marginal length probabilities: length is already a
+function of the stopped record and seed.
+
+### 12.2. A rare independent horizon defeats alpha-relative truncation
+
+**Theorem 12.1.** Fix $0<U<V<\infty$ and any $0<\alpha_j\to0$.
+There is a passive acquisition rule with $0\le w_j\tau_j\le V$ and
+$w_j\tau_j\to U$ in every finite $L^p$, whose improvement over
+$\lfloor U/w_j\rfloor$ passive runs divided by $\alpha_j$ tends to
+infinity.
+
+**Proof.** Put $n_j=\lfloor U/w_j\rfloor$,
+$m_j=\lfloor V/w_j\rfloor$, and $\beta_j=\sqrt{\alpha_j}$. Use the
+independent revealed seed to acquire $m_j$ runs with probability
+$\beta_j$ and $n_j$ otherwise. Choose the optimal actual passive
+likelihood test on each branch. The seed does not change the equal
+prior, so the exact finite-row risk is
+
+$$
+R_j^{\rm mix}=(1-\beta_j)R_j^{\rm pass}(n_j)
+                         +\beta_jR_j^{\rm pass}(m_j).
+\tag{12.7}
+$$
+
+For each finite $p\ge1$,
+$E|w_j\tau_j-U|^p\le w_j^p+\beta_j(V-U+w_j)^p\to0$.
+Equation (12.5) yields
+
+$$
+\frac{R_j^{\rm pass}(n_j)-R_j^{\rm mix}}{\beta_j}
+\longrightarrow R_0(U)-R_0(V)>0.
+\tag{12.8}
+$$
+
+Since $\beta_j/\alpha_j\to\infty$, the assertion follows. The
+finite-row subtraction in (12.7) is exact before taking limits, so no
+condition relating $\alpha_j$ to $A_j$ is needed. $\square$
+
+Thus even bounded scaled horizons and convergence in every finite
+$L^p$ do not imply a negligible risk change on the $\alpha_j$ scale.
+This example compares with a fixed-length baseline. It is no
+obstruction to comparison with the passive baseline allowed the same
+random horizon law, against which its work-control gain is zero.
+
+### 12.3. Strict adaptive acquisition gain at the same exposure budget
+
+**Theorem 12.2.** For every $U>0$ there is a passive two-stage physical
+acquisition rule, for all sufficiently large rows, such that
+
+$$
+E_h[w_j\tau_j]\le U\quad(h=0,1),\qquad
+w_j\tau_j\le U+\delta,
+\tag{12.9}
+$$
+
+for a sufficiently small fixed $\delta\in(0,U/2)$, and its Bayes risk
+has limit strictly below $R_0(U)$. If literal equality
+$E_0[w_j\tau_j]=E_1[w_j\tau_j]=U$ is required, a balanced version with
+additional passive padding retains the strict gain and has maximum
+exposure at most $U+2\delta+w_j$.
+
+**Proof of the inequality-budget assertion.** Choose a fixed $a>0$
+so small that
+
+$$
+p(U,a):=P\{|N(cU/2,cU)|\le a\}<1/2.
+$$
+
+Reflection gives the same probability for mean $-cU/2$. Continuity in
+the exposure implies $p(U-\delta,a)<1/2$ with a strict margin for all
+sufficiently small $\delta>0$. Start with
+$n_j=\lfloor(U-\delta)/w_j\rfloor$ passive runs. If the literal
+completed-prefix likelihood satisfies $|\Lambda_{j,n_j}|\le a$,
+acquire $m_j=\lfloor2\delta/w_j\rfloor$ additional passive runs;
+otherwise stop. Use the likelihood test on the full acquired record.
+The common selection rule contributes no extra likelihood by (12.6).
+By (12.5), in both arms and for all large rows,
+$P_h\{|\Lambda_{j,n_j}|\le a\}<1/2$. Therefore
+
+$$
+E_h[w_j\tau_j]
+=n_jw_j+m_jw_jP_h\{|\Lambda_{j,n_j}|\le a\}
+\le U-\delta+2\delta P_h\{|\Lambda_{j,n_j}|\le a\}<U.
+\tag{12.10}
+$$
+
+The maximum exposure is $w_j(n_j+m_j)\le U+\delta$.
+
+To compute the limiting risk, pre-generate an independent potential
+second block conditional on each arm; unacquired observations are not
+given to the policy or decoder. The actual two-block laws converge to
+independent Gaussian likelihood increments of exposures $U-\delta$
+and $2\delta$. The selection and decision maps are discontinuous only
+at prefix likelihood $\pm a$, prefix likelihood zero, and total
+likelihood zero. Each boundary has zero probability under the limiting
+law, so bounded error indicators converge in expectation.
+
+In that limiting experiment, acquiring the second block on every
+prefix would give risk $R_0(U+\delta)$. At each fixed prefix $l$,
+additional data cannot increase optimal posterior error. Its conditional
+improvement is at most the probability that the optimal final sign
+differs from the prefix sign. On $|l|>a$, that requires $|Y|\ge a$,
+where under either conditional arm the fresh log likelihood is
+$Y\sim N(\pm c\delta,2c\delta)$. When $c\delta<a/2$,
+
+$$
+P_h\{|Y|\ge a\}\le
+2\exp[-a^2/(16c\delta)].
+\tag{12.11}
+$$
+
+The same bound holds for every posterior mixture of the two arms.
+Removing the second block only on $|l|>a$ consequently gives limiting
+risk at most
+
+$$
+R_0(U+\delta)+2e^{-a^2/(16c\delta)}<R_0(U)
+\tag{12.12}
+$$
+
+for sufficiently small fixed $\delta$, since
+
+$$
+-R_0'(U)=\frac{\sqrt c}{4\sqrt U}\,
+\phi(\sqrt{cU}/2)>0.
+\tag{12.13}
+$$
+
+The limiting gain is at least
+$\delta\sqrt c\,\phi(\sqrt{cU}/2)/(4\sqrt U)
+-O(\delta^2)-2e^{-a^2/(16c\delta)}$, and hence the actual physical
+rows have a positive limiting separation. This is convergence of
+physical testing risks, not a Gaussian sensor assumption at finite $j$.
+
+**Exact equality of the two armwise means.** Let
+$E_j=\{|\Lambda_{j,n_j}|\le a\}$ and
+$\Delta_j=P_1(E_j)-P_0(E_j)\to0$. Define the prefix bands
+$B_{+,j}=\{a/2<\Lambda_{j,n_j}<a\}$ and
+$B_{-,j}=\{-a<\Lambda_{j,n_j}<-a/2\}$. Exact likelihood tilting
+and (12.5) imply
+
+$$
+\begin{split}
+D_{+,j}&=P_1(B_{+,j})-P_0(B_{+,j})\longrightarrow D_+>0,\\
+D_{-,j}&=P_0(B_{-,j})-P_1(B_{-,j})\longrightarrow D_->0.
+\end{split}
+$$
+
+If $\Delta_j\ge0$, suppress continuation on $B_{+,j}$ with
+independent probability $\Delta_j/D_{+,j}$; if $\Delta_j<0$, suppress
+it on $B_{-,j}$ with probability $-\Delta_j/D_{-,j}$. These are valid
+probabilities tending to zero for all large rows. The resulting common
+policy has continuation probability $p_j$ exactly equal in the two
+arms, with $p_j\to p(U-\delta,a)<1/2$. Suppression changes risk by
+$o(1)$, so the strict limiting gain remains.
+
+Its common expected run count is $n_j+m_jp_j$. Put
+$D_j=U/w_j-n_j-m_jp_j\ge0$. Independently choose an integer $K_j$
+supported on $\lfloor D_j\rfloor,\lceil D_j\rceil$ with expectation
+$D_j$, and, after this balanced stopping rule, acquire another $K_j$
+passive runs. The choice is in the revealed seed. The composite count
+is still a stopping time, and
+
+$$
+E_h[w_j(\tau_j+K_j)]=U\quad(h=0,1),\qquad
+w_j(\tau_j+K_j)
+\le U+m_jw_j(1-p_j)+w_j\le U+2\delta+w_j.
+\tag{12.14}
+$$
+
+The optimal decoder can ignore padding, so its risk cannot increase.
+All received observations may instead be used by their true likelihood
+test. This proves exact exposure matching without any finite-row
+arm-reflection assumption. $\square$
+
+### 12.4. Sharp passive sequential risk under armwise mean exposure
+
+Let $\mathcal R_j(U)$ be the infimum equal-prior risk over all common
+randomized stopping times $\tau\in\mathbb N_0$ for the completed-run
+filtration, with $E_h\tau<\infty$ and $E_h[w_j\tau]\le U$ for both
+arms, using only the acquired passive physical records and seed. There
+is no deterministic horizon bound in this class.
+
+**Theorem 12.3.** For every $U>0$,
+
+$$
+\lim_{j\to\infty}\mathcal R_j(U)
+=q_U:=\frac1{1+e^{\ell_U}},\qquad
+\ell_U\tanh(\ell_U/2)=cU/2.
+\tag{12.15}
+$$
+
+The positive root is unique because
+$\ell\mapsto\ell\tanh(\ell/2)$ increases continuously from zero to
+infinity. The same limit holds if both mean-exposure constraints are
+required to be exact equalities. Moreover $q_U<R_0(U)$ for every $U>0$.
+
+**Converse by stopped KL.** For any feasible stopping policy, (12.6)
+and the exact summation identity give
+
+$$
+D(P_h^\tau\Vert P_{1-h}^\tau)
+=E_h[(2h-1)\Lambda_{j,\tau}]
+=d_{h,j}E_h\tau.
+\tag{12.16}
+$$
+
+To justify the summation, the event $\{\tau\ge i\}$ is
+$\mathcal F_{i-1}$-measurable and independent of the fresh $i$th run
+under arm $h$. Also
+$\sum_i E_h[|X_{j,i}|\mathbf1_{\{\tau\ge i\}}]
+\le\varepsilon_jE_h\tau<\infty$. Thus Fubini applies without an
+unproved uniform-integrability assertion. The seed may be revealed
+initially and $\tau=0$ is permitted. From (12.4) the two divergences
+are at most
+
+$$
+\frac{d_{h,j}}{w_j}U=cU/2+o(1),
+\tag{12.17}
+$$
+
+uniformly over the feasible policies.
+
+Write $e_0=P_0(\widehat h=1)$, $e_1=P_1(\widehat h=0)$ and
+$q=(e_0+e_1)/2$. An optimal decision has $q\le1/2$; a decision with
+larger risk already satisfies the claimed lower bound. Data processing
+to the binary decision, with its labels reversed for the second arm,
+gives
+
+$$
+\begin{split}
+D(\operatorname{Ber}(e_0)\Vert\operatorname{Ber}(1-e_1))
+&\le d_{0,j}E_0\tau,\\
+D(\operatorname{Ber}(e_1)\Vert\operatorname{Ber}(1-e_0))
+&\le d_{1,j}E_1\tau.
+\end{split}
+$$
+
+Joint convexity, averaging these two inequalities, yields
+
+$$
+D(\operatorname{Ber}(q)\Vert\operatorname{Ber}(1-q))
+=(1-2q)\log\frac{1-q}{q}\le cU/2+o(1).
+\tag{12.18}
+$$
+
+The left side is strictly decreasing from infinity to zero on
+$(0,1/2]$. Writing $\ell=\log((1-q)/q)$ gives
+$1-2q=\tanh(\ell/2)$. Equations (12.18)–(12.15) prove
+$\liminf_j\mathcal R_j(U)\ge q_U$.
+
+**Attainment by actual likelihood exits and vanishing overshoot.** Fix
+$0<\ell<\ell_U$. Stop at
+
+$$
+\tau_{j,\ell}=\inf\{n\ge1:\ |\Lambda_{j,n}|\ge\ell\},
+\tag{12.19}
+$$
+
+and choose the sign of $\Lambda_{j,\tau_{j,\ell}}$. The likelihood
+increment bound in (12.3) implies both
+$|\Lambda_{j,\tau_{j,\ell}\wedge n}|\le\ell+\varepsilon_j$ and
+the exit overshoot bound
+$\ell\le|\Lambda_{j,\tau_{j,\ell}}|\le\ell+\varepsilon_j$
+when exit occurs. At each deterministic truncation, summation gives
+
+$$
+d_{h,j}E_h(\tau_{j,\ell}\wedge n)
+=E_h[(2h-1)\Lambda_{j,\tau_{j,\ell}\wedge n}]
+\le\ell+\varepsilon_j.
+\tag{12.20}
+$$
+
+Monotone convergence proves
+$E_h\tau_{j,\ell}\le(\ell+\varepsilon_j)/d_{h,j}<\infty$ in both
+arms, and hence almost-sure termination. Applying (12.6) therefore gives
+
+$$
+E_1e^{-\Lambda_{j,\tau_{j,\ell}}}=1,
+\qquad E_0e^{\Lambda_{j,\tau_{j,\ell}}}=1.
+\tag{12.21}
+$$
+
+Alternatively the reciprocal likelihood martingales stopped at
+$\tau_{j,\ell}\wedge n$ are uniformly bounded by
+$e^{\ell+\varepsilon_j}$, so bounded convergence proves (12.21).
+This supplies the missing condition that an unrestricted optional
+stopping assertion alone would not supply.
+
+If $e_{h,j}$ is the arm-$h$ error of (12.19), bounded overshoot in
+(12.21) yields
+
+$$
+1=(1-e_{h,j})e^{-\ell}+e_{h,j}e^{\ell}+O_\ell(A_j),
+\qquad e_{h,j}\longrightarrow q(\ell):=\frac1{1+e^{\ell}}.
+\tag{12.22}
+$$
+
+The signed stopped log likelihood has expectation
+$\ell(1-2e_{h,j})+O(A_j)$. Using (12.16) gives, in each physical arm,
+
+$$
+w_jE_h\tau_{j,\ell}
+=\frac{w_j}{d_{h,j}}
+  [\ell(1-2e_{h,j})+O(A_j)]
+\longrightarrow\frac2c\ell\tanh(\ell/2)<U.
+\tag{12.23}
+$$
+
+For each fixed $\ell<\ell_U$, the rule is therefore exactly feasible
+for both mean inequalities at every sufficiently large finite row.
+Its risk tends to $q(\ell)$. First take the row limsup and then let
+$\ell\uparrow\ell_U$ to obtain the upper bound in (12.15). No
+interchange of the row limit with a random-time Gaussian approximation
+is used. Theorem 12.2 supplies a feasible bounded-horizon policy with
+limiting risk strictly below $R_0(U)$, proving the final strict
+comparison as well. $\square$
+
+**Exact mean-exposure equalities.** For a fixed $\ell<\ell_U$, let
+$s_{h,j}=U-w_jE_h\tau_{j,\ell}$; both converge to the same strictly
+positive slack by (12.23). On the stopped transcript put
+$H_j=\{\Lambda_{j,\tau_{j,\ell}}>0\}$ and
+$a_{h,j}=P_h(H_j)$. Equation (12.22) gives
+$a_{1,j}-a_{0,j}\to1-2q(\ell)>0$. Set
+
+$$
+v_j=\frac{s_{1,j}-s_{0,j}}{a_{1,j}-a_{0,j}},\qquad
+u_j=s_{0,j}-v_ja_{0,j}.
+$$
+
+Then $v_j\to0$ and both $u_j$ and $u_j+v_j$ are positive for large
+rows. After the likelihood exit, use an independent seed uniform to
+acquire a further nonnegative integer count $K_j$ with conditional mean
+$(u_j+v_j\mathbf1_{H_j})/w_j$, using the two adjacent integers. This
+is a common stopping policy with finite armwise means, and
+
+$$
+E_h[w_jK_j]=u_j+v_ja_{h,j}=s_{h,j}.
+$$
+
+Thus the total exposure has mean exactly $U$ in both arms, and optimal
+decoding after padding cannot increase the exit test's risk. The same
+limsup argument proves (12.15) for equalities; the converse follows
+from their inclusion in the inequality class.
+
+### 12.5. Attribution, source correspondence and scope
+
+Sequential likelihood-ratio exit tests and the mean-sample-size method
+are classical: Abraham Wald, *Sequential Analysis*, John Wiley & Sons,
+1947; and Abraham Wald and Jacob Wolfowitz, “Optimum character of the
+sequential probability ratio test,” *Annals of Mathematical Statistics*
+19 (1948), 326–339. Stopped likelihoods, Wald's summation identity, KL
+data processing and convexity, and overshoot control are prior methods.
+Theorem 12.3 does not assert their invention or require invoking a
+finite-row optimality theorem for a general experiment.
+
+The additions here are the precise physical triangular-array claims:
+the rare-horizon obstruction (12.8) for arbitrary $\alpha_j\to0$;
+strict zero-impulse adaptive acquisition gain with both physical
+armwise exposure budgets, including exact mean matching if requested;
+and the sharp limit (12.15) for the actual wrapped-window passive
+likelihoods. The constants and scaling come from this rotor's physical
+two-character rate and the bounded likelihood increments. This is a
+new continuation relative to the pinned manuscript, not a claim of
+priority over all sequential-testing literature.
+
+The source correspondence is as follows.
+
+* Theory fixed pin `444aee2651634abe445811f9c7ef23bff1e2ff99`,
+  `docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md`:
+  Definitions 1.1–1.2 supply the actual preparations, records, work and
+  fixed-cap policy class; (7.1) supplies $c_j$; §8.1, (8.3), and §11.1,
+  (11.10), supply (12.3). Section 11 explicitly continues acquisition
+  to its deterministic cap even after kicks stop.
+* The supplied original
+  `next-rotor-positive-mesoscopic-feedback-20261204/proof.txt`:
+  its (11) gives these physical likelihood moments and its (21) gives
+  the deterministic passive-prefix Gaussian limit. Its fixed-cap
+  theorems are not extended by a change of notation.
+* Main fixed pin `7b158d30298b7d438733499abd5f8163f45beabb`,
+  `Library/Observer/liptser2001sequential.md`: classical stochastic
+  likelihood and localization context. Its stated finite-alphabet
+  formalization is not a theorem about this continuous rotor record.
+* At the same main pin,
+  `D5/S3/Estimation/SequentialDecisionRisk/SeededBernoulliStoppedMoment.lean`,
+  `bernoulli_stopped_output_identity`, gives the corresponding exact
+  stopped-law identity for a seeded Bernoulli stream, by the disjoint
+  strata $\{\tau=n\}$ argument. The present (12.6) proves that argument
+  for the actual physical kernels. The related
+  `StoppedLikelihoodAbsorption.lean`, `stopped_likelihood_bounds`, and
+  `BernoulliStoppedCoefficientBudget.lean` concern bounded local
+  likelihood or coefficient budgets; their hypotheses and conclusions
+  do not supply (12.15), and they are not cited as a rotor formalization.
+
+The new results concern changing observation acquisition. They neither
+change nor contradict §11's fixed-cap chance-work coefficient. Against
+a passive baseline allowed the same acquisition policy, the examples
+have no work-control advantage. Under a mean-exposure constraint the
+appropriate unrestricted passive comparison is (12.15), whereas a
+prescribed deterministic cap defines a different optimization problem.
+No equality in positive chance-work budgets, deterministic cap for the
+sharp sequential optimizer, or Lean/kernel verification is asserted.
+
+## 追加锚（本行以下为增补区）
