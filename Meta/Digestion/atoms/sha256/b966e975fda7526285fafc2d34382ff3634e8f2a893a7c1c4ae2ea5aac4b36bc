@@ -1,0 +1,60 @@
+**Theorem 55.1 (Quantitative interval).** For the actual endpoint families,
+
+    202612/27733640625 < c₃ ≤ J_* ≤ 1/43200
+                      < 2/49375 ≤ E_pair(1),
+    E_pair(1)-J_* ≥ 1481/85320000.                     (55.1)
+
+**Proof.** For a null M put S=(M+Mᵀ)/2 and A_sk=(M-Mᵀ)/2. The trial
+flow q=(S+A_sk/2)/3 is balanced, q^s=S/3 and π=(1/3,1/3,1/3).
+Both reference arrays M/3 and S/3, as well as q, have entries at least
+a/9. For probability arrays p,z with this lower bound, Taylor's formula
+along the line segment, whose first derivative of D at z is zero, gives
+
+    D(p‖z)≤9||p-z||_F²/(2a).
+
+Each of the differences q-M/3 and q-S/3 has Frobenius norm
+||A_sk||_F/6. Since ||A_sk||_F²=r²/2, their two relative entropies sum
+to at most r²/(8a)=1/43200. This bounds J(M), uniformly on both null
+orientation circles.
+
+Equations (52.3), (54.2) on long single blocks give
+J(M)≥-log(1-d(W))/3≥c₃. Equation (49.3) gives the strict rational lower
+bound. The physical pair estimate (15.5), with the full-family minimum
+Frobenius distance r at h=1 as in (41.5), gives
+E_pair(1)≥ar²/(4b)=2/49375. Finally
+
+    2/49375-1/43200=1481/85320000>0.
+
+This proves (55.1). □
+
+For orientation, d_min=0.00002192666340170286253… and
+c₃=0.000007308967931500280906…. The guaranteed rational rate
+202612/27733640625=0.000007305640205684319528… exceeds 25 times
+the upper bound 599907147856/2124305340444886883 for the particular
+canonical count-tilt certificate C₂(1) in (42.1). This compares the
+specified certificates, without a claim about all previous endpoint
+methods.
+
+Combining (54.6) with the existing physical trace and rank bounds gives,
+for q=e^{-sT}, B=o(T),
+
+    F(q)≤exp[-T max{E_pair(1),J_*+s,2s}+o(T)],         (55.2)
+
+uniformly in priors and s in any fixed bounded interval of [0,∞). The
+trace term is Tr(AB₁)≤4^{-B}e^{-E_pair(1)T}; the rank term is
+F(q)≤D_Tq²/4 with D_T=9^B binom(T+8,8), so log D_T=o(T).
+For both physical Haar priors, the endpoint-mass and attaining-pair arc
+argument of §47 independently gives
+F(e^{-sT})≥exp[-(E_pair(1)+2s)T-O(B+log(T+1))]. This lower bound uses
+no small-h reconstruction.
+
+The matching exponent J_* belongs to the explicit projection receiver
+(52.1). It accepts every symmetric transition, whereas the actual h=1
+alternative is a fixed-radius symmetric circle. Equation (55.1) proves
+a strict shortfall for this receiver. It does not prove a shortfall for
+the unrestricted minimax exponent, or impossibility of the full
+E_pair(1)+s denominator band. Exploiting the fixed-radius constraints
+while retaining the original denominators remains unresolved by this
+continuation. The small fixed positive contrast result in §§45–48 is
+preserved with its original scope.
+

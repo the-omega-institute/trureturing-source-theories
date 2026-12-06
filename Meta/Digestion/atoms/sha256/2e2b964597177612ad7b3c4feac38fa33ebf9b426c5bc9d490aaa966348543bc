@@ -1,0 +1,26 @@
+**Proposition 51.1 (All-prior bounds).** For every finite supply,
+
+    K≤R₃(S),  F(q)≤qK/4,  W(q)≤qK.                    (51.1)
+
+**Proof.** Let P_B be the support projection of B₁. Pointwise darkness
+gives P_B≤P_good, independently of the prior. In the original spectral
+bases,
+
+    K=Σ λ_i[μ_j/(λ_i+μ_j)]|⟨a_i,b_j⟩|²
+      ≤Tr(AP_B)≤Tr(AP_good)≤R₃(S).
+
+The scalar inequality q²x/(x+q)²≤q/4 gives F(q)≤qK/4. On x≤q,
+w≤q w/x, proving the other bound. □
+
+These assertions include atomic, singular and supply-dependent priors.
+Proposition 14.1's grouped real square-root effects formed from A,B₁
+are a second genuine binary POVM on the original supplied edges, with
+equal-weight Bayes error at most 4K. For the physical Haar priors, its
+worst conditional error is at most C(T+1)K by the existing Haar Loewner
+comparison. The explicit projection test of §50 already supplies (50.1)
+without this comparison. In particular, on B=o(T) supplies, uniformly in
+s≥0,
+
+    K≤exp[-c₃T+O(B)],
+    F(e^{-sT})≤exp[-(c₃+s)T+O(B)].                    (51.2)
+

@@ -1,0 +1,60 @@
+**Theorem 49.1 (Exact physical click probability).** For a Jordan null
+matrix M=M(W,0), write its symmetric off-diagonal entries as x,y,z and
+the magnitude of its cyclic skew entries as c=r/(2√3). With the two
+circulation products labelled in decreasing order, put
+
+    F₊=(x+c)(y+c)(z+c),  F₋=(x-c)(y-c)(z-c).
+
+The null click probability on the trace-one stationary three-edge state is
+
+    d(W)=(√F₊-√F₋)²/2.
+
+Its exact minimum over all physical null frames is
+
+    d_min=(U-√(U²-Δ²))/2,
+    U=180149/2531250,
+    Δ²=29986576/4805419921875.                         (49.2)
+
+The minimum is attained by actual null frames. Moreover
+
+    d_min ≥ d₀ := 202612/9244546875,
+    c₃ := -log(1-d_min)/3 > d₀/3.
+                                                               (49.3)
+
+**Proof.** In endpoint sector (j,j), the squared norm removed by (49.1)
+is (√F₊-√F₋)²/6. The factor 1/3 is the original stationary factor.
+Summing the three sectors proves the click formula.
+
+An angular coordinate on the symmetric part of the null circle gives
+
+    x_k=(1-r)/3+(r/3)cos(t+φ_k),
+    {φ_k}={0,2π/3,-2π/3}.
+
+Hence
+
+    x+y+z=1-r,
+    xy+yz+zx=(1-r)²/3-r²/12,
+    F₊-F₋=2c(xy+yz+zx+c²)=r(1-r)²/(3√3)=Δ.
+
+Changing orientation exchanges the actual circulation products, leaving
+d unchanged. Put U(W)=F₊+F₋. Then
+d(W)=[U(W)-√(U(W)²-Δ²)]/2, which decreases strictly with U(W). The identity
+
+    xyz=(1-r)³/27-(1-r)r²/36+r³cos(3t)/108
+
+gives
+
+    max_W U(W)=2[(1-r)³/27+(1-r)r²/18+r³/108]=U.
+
+The maximum occurs at cos(3t)=1 on the physical circle, proving (49.2)
+and attainment. Finally,
+
+    d(W)=Δ²/[2(√F₊+√F₋)²] ≥ Δ²/[4(F₊+F₋)].
+
+Use xyz≤((1-r)/3)³ and c²=r²/12 in F₊+F₋=2xyz+2c²(x+y+z).
+This yields
+
+    d(W) ≥ r²(1-r)³/[8((1-r)²+9r²/4)]=d₀.
+
+Since d_min>0, -log(1-d_min)>d_min. This proves (49.3). □
+

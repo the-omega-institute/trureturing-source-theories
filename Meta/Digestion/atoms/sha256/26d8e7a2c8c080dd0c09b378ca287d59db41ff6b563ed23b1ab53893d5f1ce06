@@ -1,0 +1,26 @@
+## 49. Exact alternative-dark detection at the symmetric endpoint
+
+Retain the physical model, column-transition convention, original sector
+masses and common scalar floor of §§1, 13–15 and 45. Throughout this
+continuation the contrast is the fixed endpoint h=1. Thus
+
+    r=1/75,  a=24/25,  b=79/75,
+    M(W,δ)=P+rQ+r(uvᵀ+δvuᵀ),
+
+where W=(u,v) ranges over both complete O(2) orientation circles. The
+alternative M(W,1) is symmetric; its orientation labels have their single
+physical image. Each hypothesis uses one frame throughout all supplied
+blocks. Its frame is independent of the other hypothesis's frame. The
+physical tensors, length-one injectivity and parent-gap lower bound 41/81
+are unchanged. All logarithms below are natural.
+
+Let c_j and a_j be the two oriented triangle words starting and ending
+at vertex j. On three consecutive edges of one true stationary block put
+
+    D₃ = (1/2) Σ_j |c_j-a_j⟩⟨c_j-a_j|.                 (49.1)
+
+The six words are distinct, so D₃ is an orthogonal projection. A symmetric
+transition has equal amplitudes on each triangle and its reverse.
+Consequently (49.1) annihilates every alternative bridge vector, pointwise
+in its frame and endpoints.
+

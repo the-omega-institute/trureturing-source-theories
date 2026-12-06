@@ -3733,3 +3733,519 @@ The unresolved scope remains arbitrary larger fixed $h$, including
 $h=1$, and supplies outside the stated sublinear-boundary consequence.
 
 ## 追加锚（本行以下为增补区）
+
+## 49. Exact alternative-dark detection at the symmetric endpoint
+
+Retain the physical model, column-transition convention, original sector
+masses and common scalar floor of §§1, 13–15 and 45. Throughout this
+continuation the contrast is the fixed endpoint h=1. Thus
+
+    r=1/75,  a=24/25,  b=79/75,
+    M(W,δ)=P+rQ+r(uvᵀ+δvuᵀ),
+
+where W=(u,v) ranges over both complete O(2) orientation circles. The
+alternative M(W,1) is symmetric; its orientation labels have their single
+physical image. Each hypothesis uses one frame throughout all supplied
+blocks. Its frame is independent of the other hypothesis's frame. The
+physical tensors, length-one injectivity and parent-gap lower bound 41/81
+are unchanged. All logarithms below are natural.
+
+Let c_j and a_j be the two oriented triangle words starting and ending
+at vertex j. On three consecutive edges of one true stationary block put
+
+    D₃ = (1/2) Σ_j |c_j-a_j⟩⟨c_j-a_j|.                 (49.1)
+
+The six words are distinct, so D₃ is an orthogonal projection. A symmetric
+transition has equal amplitudes on each triangle and its reverse.
+Consequently (49.1) annihilates every alternative bridge vector, pointwise
+in its frame and endpoints.
+
+**Theorem 49.1 (Exact physical click probability).** For a Jordan null
+matrix M=M(W,0), write its symmetric off-diagonal entries as x,y,z and
+the magnitude of its cyclic skew entries as c=r/(2√3). With the two
+circulation products labelled in decreasing order, put
+
+    F₊=(x+c)(y+c)(z+c),  F₋=(x-c)(y-c)(z-c).
+
+The null click probability on the trace-one stationary three-edge state is
+
+    d(W)=(√F₊-√F₋)²/2.
+
+Its exact minimum over all physical null frames is
+
+    d_min=(U-√(U²-Δ²))/2,
+    U=180149/2531250,
+    Δ²=29986576/4805419921875.                         (49.2)
+
+The minimum is attained by actual null frames. Moreover
+
+    d_min ≥ d₀ := 202612/9244546875,
+    c₃ := -log(1-d_min)/3 > d₀/3.
+                                                               (49.3)
+
+**Proof.** In endpoint sector (j,j), the squared norm removed by (49.1)
+is (√F₊-√F₋)²/6. The factor 1/3 is the original stationary factor.
+Summing the three sectors proves the click formula.
+
+An angular coordinate on the symmetric part of the null circle gives
+
+    x_k=(1-r)/3+(r/3)cos(t+φ_k),
+    {φ_k}={0,2π/3,-2π/3}.
+
+Hence
+
+    x+y+z=1-r,
+    xy+yz+zx=(1-r)²/3-r²/12,
+    F₊-F₋=2c(xy+yz+zx+c²)=r(1-r)²/(3√3)=Δ.
+
+Changing orientation exchanges the actual circulation products, leaving
+d unchanged. Put U(W)=F₊+F₋. Then
+d(W)=[U(W)-√(U(W)²-Δ²)]/2, which decreases strictly with U(W). The identity
+
+    xyz=(1-r)³/27-(1-r)r²/36+r³cos(3t)/108
+
+gives
+
+    max_W U(W)=2[(1-r)³/27+(1-r)r²/18+r³/108]=U.
+
+The maximum occurs at cos(3t)=1 on the physical circle, proving (49.2)
+and attainment. Finally,
+
+    d(W)=Δ²/[2(√F₊+√F₋)²] ≥ Δ²/[4(F₊+F₋)].
+
+Use xyz≤((1-r)/3)³ and c²=r²/12 in F₊+F₋=2xyz+2c²(x+y+z).
+This yields
+
+    d(W) ≥ r²(1-r)³/[8((1-r)²+9r²/4)]=d₀.
+
+Since d_min>0, -log(1-d_min)>d_min. This proves (49.3). □
+
+**Proposition 49.2 (Minimal length in the alternative-dark direction).**
+On one or two consecutive edges of a true block, no positive effect can
+annihilate every actual h=1 alternative and have positive probability on
+a null frame. Thus three is the minimum block length for this direction
+of exact darkness.
+
+**Proof.** The one-edge alternative has positive mass in every one-edge
+endpoint sector. For two edges, consider the three middle-vertex
+coordinates in each fixed endpoint sector. In a diagonal sector (i,i)
+the alternative amplitude functions, apart from the common stationary
+factor, are N_ii,N_ij,N_ik. Their harmonic coefficient vectors have three
+equally spaced phases and equal nonzero amplitude. The kernel of these
+harmonic coefficients consists of equal coefficients. Their constants
+sum to [(1+2r)+2(1-r)]/3=1, so no nonzero linear relation remains.
+
+For unequal endpoints i,j, the coordinate functions are
+
+    √(N_ii N_ij),  √(N_jj N_ij),  √(N_ik N_kj),
+
+where k is the third vertex. The six effective symmetric entry functions
+are three diagonal and three off-diagonal functions. At each of three
+equally spaced phases, their constants are (1+2r)/3 and (1-r)/3;
+their cosine amplitude is 2r/3. Both constants exceed that amplitude.
+As Laurent functions of z=e^{it}, their zeros are simple: the two zeros
+of C+Acos(t+φ) lie on the ray -e^{-iφ} with reciprocal positive radii.
+Different phases give different rays. On a fixed ray, the two different
+constants give different radii. Thus all twelve zeros are distinct.
+Analytic continuation around one zero changes just the associated
+square-root sign. The three displayed products have different sign
+characters. Applying these sign changes to an alleged linear relation
+isolates each coefficient, which must vanish.
+
+The actual alternative bridge vectors therefore span each of the nine
+three-dimensional endpoint sectors, hence the entire 27-dimensional
+legal two-edge path space. Zero expectation of a positive effect implies
+that the effect annihilates each supported vector, and therefore this
+whole span, even if the effect mixes endpoint sectors. Null states are
+supported there as well. Equation (49.1) completes minimality. □
+
+## 50. Exact transfer on an arbitrary physical segmentation
+
+Let S=(ℓ₁,…,ℓ_B) be any supply of independently stationary true blocks,
+with positive integer lengths and T=Σ_bℓ_b. In each block apply (49.1)
+on successive disjoint triples, retaining its final zero, one or two
+edges. Let P_good be the product of the no-click projections. The binary
+POVM accepts the alternative on P_good and the null on I-P_good.
+
+**Theorem 50.1 (Finite segmentation formula).** With
+
+    V₃(S)=Σ_b floor(ℓ_b/3),
+
+the alternative conditional error is identically zero, and the exact
+worst null conditional error is
+
+    R₃(S)=(1-d_min)^{V₃(S)}.                            (50.1)
+
+**Proof.** For fixed null M, the conditional transfer for passing a triple
+is
+
+    H_M=M³-d(W)I.                                      (50.2)
+
+Only the three closed-triangle sectors lose mass. For each starting
+vertex that loss is d(W), as follows by removing the stationary factor
+from Theorem 49.1. All entries of H_M are nonnegative, and every column
+sum is 1-d(W). The untouched remainder has transfer M^s, s∈{0,1,2},
+whose column sums are one. Contract these genuine transfers against the
+initial uniform column and final all-ones row. Each true block has
+no-click probability (1-d(W))^{floor(ℓ_b/3)}. Multiplication over true
+blocks proves the formula at fixed W. Attainment in Theorem 49.1 proves
+the exact supremum. Every symmetric alternative is in the range of every
+no-click projection. No independently stationary preparation at an
+internal cut is used. □
+
+For B=o(T), V₃=T/3+O(B) and the rate is c₃. Equation (50.1), including
+R₃=1 when V₃=0, remains the finite statement for arbitrary supplies.
+
+## 51. Original denominators and genuine collective measurements
+
+For arbitrary independent Borel frame priors, let A and B₁ be the actual
+trace-one mixtures on the supplied edges. Retain their original positive
+sector eigenpairs, including sector masses, and write
+
+    x=λ_i+μ_j,  w=λ_iμ_j|⟨a_i,b_j⟩|²,
+    K=Σ w/x,  F(q)=Σ w q²/(x+q)²,  W(q)=Σ_{x≤q}w.
+
+Here q>0 is common to the whole physical experiment. In particular W(q)
+uses the cutoff on λ_i+μ_j. No normalized endpoint spectrum is substituted.
+
+**Proposition 51.1 (All-prior bounds).** For every finite supply,
+
+    K≤R₃(S),  F(q)≤qK/4,  W(q)≤qK.                    (51.1)
+
+**Proof.** Let P_B be the support projection of B₁. Pointwise darkness
+gives P_B≤P_good, independently of the prior. In the original spectral
+bases,
+
+    K=Σ λ_i[μ_j/(λ_i+μ_j)]|⟨a_i,b_j⟩|²
+      ≤Tr(AP_B)≤Tr(AP_good)≤R₃(S).
+
+The scalar inequality q²x/(x+q)²≤q/4 gives F(q)≤qK/4. On x≤q,
+w≤q w/x, proving the other bound. □
+
+These assertions include atomic, singular and supply-dependent priors.
+Proposition 14.1's grouped real square-root effects formed from A,B₁
+are a second genuine binary POVM on the original supplied edges, with
+equal-weight Bayes error at most 4K. For the physical Haar priors, its
+worst conditional error is at most C(T+1)K by the existing Haar Loewner
+comparison. The explicit projection test of §50 already supplies (50.1)
+without this comparison. In particular, on B=o(T) supplies, uniformly in
+s≥0,
+
+    K≤exp[-c₃T+O(B)],
+    F(e^{-sT})≤exp[-(c₃+s)T+O(B)].                    (51.2)
+
+## 52. A coherent receiver retaining complete undirected count cells
+
+For one true block, let C_{i,j,m} be the nonempty cells of legal paths
+from j to i with fixed three loop counts and fixed three undirected
+off-diagonal counts. Define
+
+    |Ω_{i,j,m}⟩=|C_{i,j,m}|^{-1/2}Σ_{w∈C_{i,j,m}}|w⟩,
+    P_ℓ=Σ_{i,j,m}|Ω_{i,j,m}⟩⟨Ω_{i,j,m}|.             (52.1)
+
+The vectors are orthonormal. Every symmetric alternative bridge lies in
+their span because its amplitude is constant on each cell. On the true
+supply use P_S=⊗_bP_{ℓ_b}, accepting alternative on P_S. For fixed null M,
+its conditional error is exactly
+
+    R_U(S;M)=∏_b s_{ℓ_b}(M),
+    s_ℓ(M)=(1/3)Σ_{i,j,m}
+      [Σ_{w∈C_{i,j,m}}∏_{a,b}M_{ab}^{n_{ab}(w)/2}]²/|C_{i,j,m}|.
+                                                               (52.2)
+
+The factor 1/3 occurs once per true block. Off-diagonal matrix elements
+between paths in a cell are retained. This measurement is a coherent
+rank-one projection per cell; directed counts are not first measured.
+
+A local triangle reversal preserves the true endpoints and undirected
+counts. The uniform vector in each cell is orthogonal to every local
+triangle difference. Consequently P_S≤P_good, and
+
+    R_U(S;M)≤(1-d(W))^{V₃(S)}.                         (52.3)
+
+## 53. Endpoint path counts and complete flow realizability
+
+Use column counts n_{ab}, so an edge goes from b to a. For a realized
+length-ℓ array and true endpoints j→i, let N_{ij}(n) count its vertex
+words and d_v=Σ_a n_{av} count exits. For a probability array q, including
+one with unequal row and column marginals, define
+
+    H(q)=-Σ_{a,b}q_{ab}log(q_{ab}/π_b),  π_b=Σ_aq_{ab},
+    q^s=(q+qᵀ)/2.
+
+Zero columns contribute zero. Uniformly over all realized counts and
+endpoints,
+
+    (ℓ+1)^{-11}exp[ℓH(n/ℓ)]≤N_{ij}(n)≤exp[ℓH(n/ℓ)].  (53.1)
+
+Indeed, recording the ordered destination list on successive exits from
+each vertex injects paths into ∏_v d_v!/∏_{a,v}n_{av}! lists. Choose an
+in-arborescence toward i on the active vertices, using only positive
+count edges. It exists because every active vertex reaches i along a
+suffix of a realizing path. Require each non-root list to end with its
+tree parent. The proportion of lists satisfying this is
+
+    ∏_{v≠i, active} n_{parent(v),v}/d_v ≥ ℓ^{-2}.
+
+Every such collection gives a complete Euler traversal from j. Degree
+balance permits premature termination only at i. If unused edges then
+remain, their residual counts are balanced. Starting at a vertex with
+unused exits, follow unused last-exit tree edges toward i. The first
+exhausted vertex on this route would have an unused entering edge; residual
+balance gives it an unused exit, a contradiction. Destination lists and
+complete words recover one another. The standard multinomial bounds,
+with at most three columns and three destinations per column, contribute
+at most (ℓ+1)^9. This proves (53.1), including inactive vertices.
+
+For a nonempty undirected cell with endpoints i,j, set
+N_{ij}(m)=Σ_{n→m}N_{ij}(n). Its q^s is independent of the orientation n.
+Then, uniformly in every cell and both endpoints,
+
+    log N_{ij}(m)=ℓH(q^s)+O(log(ℓ+1)).                 (53.2)
+
+For the upper bound there are at most (ℓ+1)^9 directed arrays. For each
+one, its row and column marginals differ by (e_i-e_j)/ℓ. Therefore
+H(qᵀ)-H(q)=O(log(ℓ+1)/ℓ). Concavity of conditional entropy gives
+H(q)≤H(q^s)+O(log(ℓ+1)/ℓ), and (53.1) gives the upper bound.
+
+For the lower bound, split each off-diagonal undirected multiplicity
+into opposite directed pairs, leaving one simple edge exactly when the
+multiplicity is odd. The leftover graph has odd-degree vertices i,j if
+these differ, and none otherwise. On three vertices it can be oriented
+as a trail from j to i and any remaining cycle; when i=j it is empty
+or a triangle. Add the paired edges back in both directions and retain
+the given loops. The resulting array ñ has exactly the original m and
+endpoints, with |ñ_{ab}-ℓq^s_{ab}|≤1/2 off diagonal. Its underlying graph
+is the same connected active graph as that of a realizing path. Directed
+degree balance and weak connectivity give an Euler trail: for distinct
+endpoints, add the edge i→j; a balanced weakly connected directed graph
+has a circuit obtained by splicing successive circuits, and deletion of
+the added edge gives the required trail. Apply (53.1) to ñ.
+
+All entropy errors here are uniform at zero counts. Write H as joint
+entropy minus column entropy and apply, entrywise, the bound
+
+    |(-x log x)-(-y log y)|≤|x-y|log(e/|x-y|)
+
+on [0,1], with its continuous interpretation at x=y. There are only nine
+entries and three marginal entries. This proves (53.2).
+
+Finally every balanced nonnegative three-vertex probability flow is a
+nonnegative sum of the eight simple directed cycles: three loops, three
+two-cycles and two oriented triangles. Repeated subtraction on a positive
+cycle proves this decomposition. Write q=Σ_Cα_C1_C, so Σ_C|C|α_C=1;
+the sum of the eight possible cycle lengths is 15. For ℓ≥13 take
+floor((ℓ-12)α_C) copies of each cycle. Their total length is at most ℓ-12
+and greater than ℓ-27. Add one oriented triangle, then, for prescribed
+distinct endpoints j→i, one edge j→i. Fill the remaining length with
+loops at j. The result has length exactly ℓ, the correct degree imbalance,
+and connected support. It therefore has an actual Euler word with those
+endpoints, and its counts differ entrywise from ℓq by an absolute
+constant. For equal endpoints omit the extra edge. Thus every balanced
+flow, including flows on the boundary and with disconnected limiting
+support, is approximated within O(1/ℓ) by actual words for any prescribed
+pair of true endpoints.
+
+## 54. Matching variational exponent and all sublinear boundaries
+
+Let F₃ be the compact set of nonnegative 3×3 arrays of total mass one
+whose row and column marginals agree. For q∈F₃ denote that marginal by π.
+Define
+
+    J(M)=min_{q∈F₃}{D(q‖(M_{ab}π_b)_{ab})+D(q‖q^s)},
+    J_*=min_{W∈O(2)}J(M(W,0)).                        (54.1)
+
+Here D is classical relative entropy between probability arrays. Zero
+terms use their continuous extensions. In particular q^s_{ab}≥q_{ab}/2.
+
+**Theorem 54.1 (Exact receiver exponent).** There is a constant C,
+depending only on the fixed entry band and dimension, such that for
+every null frame and every integer ℓ≥1,
+
+    |log s_ℓ(M)+ℓJ(M)|≤C log(ℓ+1).                    (54.2)
+
+The same estimate holds, with a possibly larger uniform C, for the
+individual unnormalized endpoint contribution s_{ℓ;i,j}(M) to (52.2),
+for every i,j. Thus the endpoint estimate does not require a lower bound
+on an empirical stationary marginal. The genuine endpoint mass satisfies
+a/9≤(M^ℓ)_{ij}/3≤b/9 for all ℓ≥1, by stochasticity and the entry band.
+Dividing by that mass changes its logarithm by a bounded constant, so the
+same estimate holds for the actual conditional endpoint error.
+
+**Proof.** In one cell the numerator amplitude sum in (52.2) is
+
+    Σ_{n→m}N_{ij}(n)exp[(1/2)Σ_{a,b}n_{ab}log M_{ab}].
+
+All terms are positive. The number of directed arrays, and also the
+number of endpoint/count cells, is polynomial in ℓ. Equations (53.1)
+and (53.2) therefore give, up to O(log(ℓ+1)), the maximum over actual
+arrays with their actual endpoints of
+
+    ℓΨ_M(q),  Ψ_M(q)=2H(q)-H(q^s)+Σ_{a,b}q_{ab}log M_{ab}. (54.3)
+
+This comparison applies separately to each endpoint contribution too.
+For an open word, add the single closing edge i→j and normalize by ℓ+1.
+The resulting q' is balanced and ||q'-q||₁≤2/(ℓ+1). For a closed word
+q is already balanced. The entropy modulus from §53 and the uniformly
+bounded log M give the upper bound by ℓ max_{F₃}Ψ_M+O(log(ℓ+1)). Adding
+an edge here is a count comparison, not a change to the supplied state.
+
+For the lower bound choose any maximizer q of Ψ_M on F₃ and apply the
+cycle rounding construction in §53 for the desired endpoints. Its legal
+counts satisfy ||n/ℓ-q||₁=O(1/ℓ). Keep this one directed term in its
+actual numerator, use the lower bound (53.1) there and the upper bound
+(53.2) for that cell's denominator. This yields
+ℓ max_{F₃}Ψ_M-O(log(ℓ+1)). The estimates are uniform in M. The finitely
+many ℓ<13 are absorbed by enlarging C: positive entry bounds give a
+uniformly positive contribution from at least one path at each endpoint.
+
+For balanced q, q and q^s have the same marginal, and
+
+    D(q‖Mπ)=-H(q)-Σq log M,
+    D(q‖q^s)=H(q^s)-H(q).
+
+The second identity uses the symmetry of log q^s. Thus -Ψ_M equals the
+objective in (54.1), proving (54.2). This entropy representation proves
+continuity even at boundary flows. It also gives
+
+    |J(M)-J(N)|≤max_{a,b}|log M_{ab}-log N_{ab}|,
+
+so both minima in (54.1) exist. □
+
+Put Λ(S)=Σ_b log(ℓ_b+1). For every finite segmentation, Theorem 54.1 gives
+
+    exp[-TJ(M)-CΛ(S)]≤R_U(S;M)≤exp[-TJ(M)+CΛ(S)],
+    |log sup_W R_U(S;M(W,0))+TJ_*|≤CΛ(S).              (54.4)
+
+The lower bound chooses an actual minimizing frame. For the Haar null
+average the same bounds hold with an enlarged C: integrate (54.4) on
+an arc of radius 1/(T+1) around a minimizing frame. The Lipschitz bound
+changes TJ by O(1), and the arc mass is at least c/(T+1). Its logarithmic
+cost is absorbed by Λ(S), since ∏_b(ℓ_b+1)≥T+1. Both full orientation
+circles are retained; transposition identifies their corresponding
+values of J.
+
+Concavity gives Λ(S)≤B log(1+T/B). Hence for every B=o(T) sequence,
+without restrictions on its smallest or largest block,
+
+    lim -T^{-1}log sup_W R_U(S;M(W,0))=J_*.             (54.5)
+
+The Haar null average has the same limit. The alternative error is
+exactly zero. This is a matching statement about this specified receiver.
+
+Since the actual alternative support is contained in P_S, Proposition
+51.1 strengthens, for every finite supply and all allowed priors, to
+
+    K≤min{(1-d_min)^{V₃(S)},exp[-TJ_*+CΛ(S)]},
+    F(q)≤(q/4)min{(1-d_min)^{V₃(S)},exp[-TJ_*+CΛ(S)]},
+    W(q)≤q min{(1-d_min)^{V₃(S)},exp[-TJ_*+CΛ(S)]}.     (54.6)
+
+No matching lower bound for K or F is asserted by (54.5).
+
+## 55. Explicit rates and a strict receiver gap below the pair benchmark
+
+**Theorem 55.1 (Quantitative interval).** For the actual endpoint families,
+
+    202612/27733640625 < c₃ ≤ J_* ≤ 1/43200
+                      < 2/49375 ≤ E_pair(1),
+    E_pair(1)-J_* ≥ 1481/85320000.                     (55.1)
+
+**Proof.** For a null M put S=(M+Mᵀ)/2 and A_sk=(M-Mᵀ)/2. The trial
+flow q=(S+A_sk/2)/3 is balanced, q^s=S/3 and π=(1/3,1/3,1/3).
+Both reference arrays M/3 and S/3, as well as q, have entries at least
+a/9. For probability arrays p,z with this lower bound, Taylor's formula
+along the line segment, whose first derivative of D at z is zero, gives
+
+    D(p‖z)≤9||p-z||_F²/(2a).
+
+Each of the differences q-M/3 and q-S/3 has Frobenius norm
+||A_sk||_F/6. Since ||A_sk||_F²=r²/2, their two relative entropies sum
+to at most r²/(8a)=1/43200. This bounds J(M), uniformly on both null
+orientation circles.
+
+Equations (52.3), (54.2) on long single blocks give
+J(M)≥-log(1-d(W))/3≥c₃. Equation (49.3) gives the strict rational lower
+bound. The physical pair estimate (15.5), with the full-family minimum
+Frobenius distance r at h=1 as in (41.5), gives
+E_pair(1)≥ar²/(4b)=2/49375. Finally
+
+    2/49375-1/43200=1481/85320000>0.
+
+This proves (55.1). □
+
+For orientation, d_min=0.00002192666340170286253… and
+c₃=0.000007308967931500280906…. The guaranteed rational rate
+202612/27733640625=0.000007305640205684319528… exceeds 25 times
+the upper bound 599907147856/2124305340444886883 for the particular
+canonical count-tilt certificate C₂(1) in (42.1). This compares the
+specified certificates, without a claim about all previous endpoint
+methods.
+
+Combining (54.6) with the existing physical trace and rank bounds gives,
+for q=e^{-sT}, B=o(T),
+
+    F(q)≤exp[-T max{E_pair(1),J_*+s,2s}+o(T)],         (55.2)
+
+uniformly in priors and s in any fixed bounded interval of [0,∞). The
+trace term is Tr(AB₁)≤4^{-B}e^{-E_pair(1)T}; the rank term is
+F(q)≤D_Tq²/4 with D_T=9^B binom(T+8,8), so log D_T=o(T).
+For both physical Haar priors, the endpoint-mass and attaining-pair arc
+argument of §47 independently gives
+F(e^{-sT})≥exp[-(E_pair(1)+2s)T-O(B+log(T+1))]. This lower bound uses
+no small-h reconstruction.
+
+The matching exponent J_* belongs to the explicit projection receiver
+(52.1). It accepts every symmetric transition, whereas the actual h=1
+alternative is a fixed-radius symmetric circle. Equation (55.1) proves
+a strict shortfall for this receiver. It does not prove a shortfall for
+the unrestricted minimax exponent, or impossibility of the full
+E_pair(1)+s denominator band. Exploiting the fixed-radius constraints
+while retaining the original denominators remains unresolved by this
+continuation. The small fixed positive contrast result in §§45–48 is
+preserved with its original scope.
+
+## 56. Provenance and verification scope
+
+This continuation derives from the 6 December 2026 author proof
+“A quantitative h=1 endpoint theorem for the actual stationary-edge
+O(2) MPS”, crossdomain-dec06-round9/mps/proof.txt, SHA-256
+0e9a628ed82a789c4043054efc813e20bc680f52b0449ad4ff32880c753b8961.
+The independent audit in crossdomain-dec06-round9/mps-review directly
+checks Theory d7a48df80784cf71d816318ab25a4ad7bf816ed2, this volume
+through §48, and main c920f4f2289d2a880b40a23cd9d50e5419afa61e.
+The endpoint-uniform formulation in Theorem 54.1 makes the same cycle
+construction explicit for every prescribed endpoint pair.
+
+The physical amplitudes, coherent kernels, pair exponent, original
+spectral quantities, grouped POVM and Haar comparison are prior results
+of §§1, 13–15 and 45–48. The canonical certificate comparison uses
+§42, and the physical pair lower bound uses §41. The exact three-edge
+alternative-dark receiver and the evaluated undirected-cell coherent
+receiver are the present endpoint contribution. Multinomial entropy,
+last-exit lists and directed Euler constructions are standard counting
+methods, supplied here with the particular endpoint constraints.
+
+The pinned main files ChernoffInformationZeroCriterion.lean,
+MarkovAdditiveGlobal.lean and InwardArborescence.lean respectively
+provide finite classical Chernoff information, Perron/Doob rebasing and
+rooted directed-tree counting. Main's Mathlib pin is
+56a005855ea17e0b0958f73ec801ae140b0a1679. Its simple-graph Trails.lean
+does not provide the directed multigraph count theorem used here. None
+of these formal files is presented as a formalization of this continuum
+result.
+
+The independent lightweight replay uses exact fractions and a certified
+outward enclosure of the radical. It reproduces (49.2)–(49.3), (55.1)
+and the >25 comparison. Exhaustive vertex words through eight edges
+check 5,913 directed endpoint/count cases, including the same-endpoint
+near-symmetric orientation and the last-exit polynomial bounds. At an
+actual physical frame it reproduces (52.2) and exact alternative
+acceptance numerically; ten actual frame/orientation samples check the passing
+transfer contraction. Another 540 finite fixtures exercise cycle
+rounding with all endpoint pairs and boundary flows. These finite
+checks corroborate the analytic proof, rather than prove its continuum
+or asymptotic claims. No exhaustive literature priority, fresh external
+source certification, Lean/kernel verification, official acceptance or
+external publication is claimed by this audit.
+
+## 追加锚（本行以下为增补区）

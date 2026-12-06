@@ -1,0 +1,39 @@
+**Proposition 49.2 (Minimal length in the alternative-dark direction).**
+On one or two consecutive edges of a true block, no positive effect can
+annihilate every actual h=1 alternative and have positive probability on
+a null frame. Thus three is the minimum block length for this direction
+of exact darkness.
+
+**Proof.** The one-edge alternative has positive mass in every one-edge
+endpoint sector. For two edges, consider the three middle-vertex
+coordinates in each fixed endpoint sector. In a diagonal sector (i,i)
+the alternative amplitude functions, apart from the common stationary
+factor, are N_ii,N_ij,N_ik. Their harmonic coefficient vectors have three
+equally spaced phases and equal nonzero amplitude. The kernel of these
+harmonic coefficients consists of equal coefficients. Their constants
+sum to [(1+2r)+2(1-r)]/3=1, so no nonzero linear relation remains.
+
+For unequal endpoints i,j, the coordinate functions are
+
+    √(N_ii N_ij),  √(N_jj N_ij),  √(N_ik N_kj),
+
+where k is the third vertex. The six effective symmetric entry functions
+are three diagonal and three off-diagonal functions. At each of three
+equally spaced phases, their constants are (1+2r)/3 and (1-r)/3;
+their cosine amplitude is 2r/3. Both constants exceed that amplitude.
+As Laurent functions of z=e^{it}, their zeros are simple: the two zeros
+of C+Acos(t+φ) lie on the ray -e^{-iφ} with reciprocal positive radii.
+Different phases give different rays. On a fixed ray, the two different
+constants give different radii. Thus all twelve zeros are distinct.
+Analytic continuation around one zero changes just the associated
+square-root sign. The three displayed products have different sign
+characters. Applying these sign changes to an alleged linear relation
+isolates each coefficient, which must vanish.
+
+The actual alternative bridge vectors therefore span each of the nine
+three-dimensional endpoint sectors, hence the entire 27-dimensional
+legal two-edge path space. Zero expectation of a positive effect implies
+that the effect annihilates each supported vector, and therefore this
+whole span, even if the effect mixes endpoint sectors. Null states are
+supported there as well. Equation (49.1) completes minimality. □
+
