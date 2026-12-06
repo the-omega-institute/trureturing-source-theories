@@ -1,0 +1,6 @@
+## 10. What remains open
+
+The supplied proof §E correctly identifies that tangent suppression alone leaves a quadratic nonlinear remainder. The real rotational construction avoids that inference and now supplies its previously missing hard pair (E.4). Its even and zero angular terms cancel between exact rotates. It does not establish the pairwise nonlinear inverse estimate (E.2). A matching exponent-$s$ nonlinear upper, hence a complete matching infinite-class minimax law, remains open.
+
+This volume also leaves moving-family energy conditioning, uniform detuning sufficiency as mode blocks move, arbitrary unknown traces on the measured patches, and the unrestricted nonlinear disjoint-data classification open. The class here is normalized to trace one on both measured patches. Its nonzero-frequency divergence equation has the tied mass in (2.4). The first-frequency gauge is the published antecedent; adding a second frequency is not being claimed as a new nonuniqueness theorem. The fixed-input efficient theorem makes no lower-bound claim against additional first-factor probes or additional informative frequencies.
+

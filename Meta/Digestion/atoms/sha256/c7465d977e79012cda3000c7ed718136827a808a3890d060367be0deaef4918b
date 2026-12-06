@@ -1,0 +1,59 @@
+**Theorem 9.1 (fixed-input local efficiency with an adaptive lower bound).** Observe
+
+$$
+Y_i=c_i\langle F(\theta),g_i\rangle_H+\sigma\xi_i,
+\qquad \|g_i\|_H\leq1,\qquad\sum_i c_i^2\leq E
+\quad\hbox{pathwise}.
+\tag{9.1}
+$$
+
+Policies may be predictable, privately randomized, and stop after finitely many observations almost surely. Put $T=E/\sigma^2$ and $S=\operatorname{tr}D^{-1/2}$. If $\rho\to0$ and $T\rho^2\to\infty$, the minimax coefficient squared risk on $\|\theta\|\leq\rho$ is
+
+$$
+R(E,\rho)=\frac{S^2}{T}(1+o(1)).
+\tag{9.2}
+$$
+
+This is the physical weighted source loss fixed in §8. Its lower bound concerns this fixed input and second frequency experiment. It is not a lower bound for a richer finite-family experiment with arbitrary first input directions.
+
+Proof. Write $\varepsilon_\rho=\sup_{\|\theta\|\leq\rho}\|(DF(\theta)-A)D^{-1/2}\|=O(\rho)$. For every unit output test its derivative row $z=DF(\theta)^*g$ obeys $z^TD^{-1}z\leq(1+\varepsilon_\rho)^2$, because $AD^{-1/2}$ is an isometry. The conditional Gaussian score at a fixed history has row $c_iz_i/\sigma$; the predictable policy contributes no parameter derivative. Martingale orthogonality and the pathwise budget give
+
+$$
+\operatorname{tr}(D^{-1}\mathbb E_\pi I(\theta))
+\leq(1+\varepsilon_\rho)^2T.
+\tag{9.3}
+$$
+
+Use the product prior on $|\theta_j|\leq a=\rho/\sqrt m$ with density $a^{-1}\cos^2(\pi\theta_j/(2a))$. It is normalized, vanishes at endpoints, is supported in the physical parameter ball, and is chosen independently of the policy seed. Its information matrix is $I_\pi=(\pi^2m/\rho^2)I$. Put $J=\mathbb E_\pi I(\theta)+I_\pi$. Integration by parts in the joint prior/transcript law gives $\mathbb E[(\widehat\theta-\theta)\,\mathrm{score}^T]=I$. The covariance Cauchy–Schwarz inequality yields Bayes squared risk at least $\operatorname{tr}J^{-1}$. These identities extend from finite transcripts to finite stopping by the bounded score quadratic variation supplied by the energy budget, or by conditional expectations on increasing finite transcripts. Parameter-independent seeds have zero score. Finite-risk estimators follow by truncation.
+
+Hilbert–Schmidt Cauchy–Schwarz gives $S^2\leq\operatorname{tr}J^{-1}\operatorname{tr}(D^{-1}J)$, without a commutation assumption. Consequently
+
+$$
+R(E,\rho)\geq
+\frac{S^2}{(1+\varepsilon_\rho)^2T+
+(\pi^2m/\rho^2)\operatorname{tr}D^{-1}}.
+\tag{9.4}
+$$
+
+This proves the lower in (9.2).
+
+For attainment diagonalize $D e_j=s_j^2e_j$, with a real orthonormal basis and $s_j>0$. The actual output tests $v_j=Ae_j/s_j$ are orthonormal in $H$. Use exactly $m$ queries with $g_j=v_j$ and $c_j^2=E/(Ss_j)$. Their total energy is $E$. The transformed readings $x_j=Y_j/(c_js_j)$ have exact mean
+
+$$
+G_j(\theta)=\langle F(\theta),v_j\rangle_H/s_j,
+\qquad DG(0)=I,qquad
+\operatorname{Cov}(x-G(\theta))=
+\operatorname{diag}\{S/(Ts_j)\}.
+\tag{9.5}
+$$
+
+In particular the noise $\zeta$ has $\mathbb E\|\zeta\|^2=S^2/T$. On $B_{2\rho}$, $\|DG-I\|\leq C\rho$, so $G$ is injective there with inverse Lipschitz constant at most $(1-C\rho)^{-1}$. If $\|\theta\|\leq\rho$ and $\|\zeta\|\leq\rho/4$, contraction on a ball around $\theta$ solves $G(\theta')=G(\theta)+\zeta$ inside $B_{2\rho}$. Estimate by that inverse on $G(B_{2\rho})$ and zero outside. It is measurable; inverse function regularity makes the image open. On the good event the squared error is bounded by $(1-C\rho)^{-2}\|\zeta\|^2$. On its complement both the selected inverse, when selected, and the truth have norm at most $2\rho$ and $\rho$, so squared error is at most $9\rho^2$. Fixed-dimensional Gaussian tails give
+
+$$
+\sup_{\|\theta\|\leq\rho}\mathbb E\|\widehat\theta-\theta\|^2
+\leq(1-C\rho)^{-2}S^2/T+C\rho^2e^{-cT\rho^2}.
+\tag{9.6}
+$$
+
+The final term is $o(T^{-1})$. This proves attainment. The inversion uses the exact nonlinear mean; no additional condition $T\rho^4\to0$ is needed. If smooth output traces are required, approximate the fixed $v_j$ in $H$ by smooth supported mean-zero traces, normalize them, and let the approximation improve with $T$; the derivative matrices, constants, and local inverses converge, preserving (9.2). ∎
+

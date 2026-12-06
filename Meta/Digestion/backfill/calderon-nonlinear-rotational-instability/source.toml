@@ -1,0 +1,5 @@
+source_id = "calderon-nonlinear-rotational-instability"
+path = "docs/develop/theory/CALDERON_NONLINEAR_ROTATIONAL_INSTABILITY.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

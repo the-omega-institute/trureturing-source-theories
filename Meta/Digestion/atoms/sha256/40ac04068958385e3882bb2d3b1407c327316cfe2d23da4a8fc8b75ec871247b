@@ -1,0 +1,27 @@
+**Lemma 4.1 (the pullback coefficient and semilinear factor).** The maps (4.1) are volume-preserving diffeomorphisms of the ball, inverse to $F_{-z}$, preserving $x_1$ and $\Sigma$, and fixing $K$ pointwise. Put $J_z=DF_z$ at the point $x$, not at $F_z^{-1}x$. With $T$ the generator of $R_t$, $e=e_1$, and $b_z=z\chi'(x_1)Tx$, one has
+
+$$
+\begin{aligned}
+J_z&=R_{z\chi(x_1)}(I+b_ze^T),& e^Tb_z&=0,& \det J_z&=1,\\
+A_z&=J_z^{-1}J_z^{-T}
+=I-b_ze^T-eb_z^T+b_zb_z^T.
+\end{aligned}
+\tag{4.2}
+$$
+
+For a common complex disk $|z|<r_0$ and all small physical $h$, the fixed-boundary problem
+
+$$
+-\operatorname{div}(A_z\nabla W_z)+\lambda_0(W_z^p-W_z)=0,
+\qquad W_z|_\Sigma=\eta_h
+\tag{4.3}
+$$
+
+has a uniformly bounded holomorphic solution in $H^{t_s}(B)$ near one. At real $z$ it is $w_h\circ F_z$. The disk and its bound are independent of $k$ in (3.1).
+
+Proof. At fixed $x_1$ the transverse map is an orthogonal rotation; the $x_1$ coordinate is unchanged. Differentiation gives (4.2). The rank-one inverse formula uses $e^Tb_z=0$, and the complex rotation remains orthogonal with transpose, giving the displayed expression for $A_z$. In particular it is polynomial in $z$, uniformly analytic in every required spatial $C^j$ norm. No complex evaluation of $\chi$ at a spatial argument is used. The group inverse and norm preservation follow directly because $x_1$ is fixed. These facts prove the real diffeomorphism and determinant assertions.
+
+Take a fixed complexified trace extension $E:H^s(\Sigma)\to H^{t_s}(B)$, let $b=E(\eta_h-1)$, and write $W_z=1+b+v_z$ with zero trace $v_z$. The linearization of (4.3) at $(z,W)=(0,1)$ is the same isomorphism $L_0$ used in Lemma 2.1. The perturbation $-\operatorname{div}((A_z-I)\nabla)$ has norm $O(|z|)$ from $H^{t_s}$ to $H^{t_s-2}$. In the complex Sobolev algebra, define powers by their convergent series near one. The nonlinear remainder after the linear term is quadratic and has arbitrarily small Lipschitz constant on a sufficiently small ball. Applying $L_0^{-1}$ makes the equation for $v_z$ a uniform contraction, first choosing the ball and disk small and then choosing the boundary radius small. Its iterates converge uniformly on smaller complex disks and are holomorphic. This proves the uniform analytic solution and bound.
+
+For real $z$, the usual change of variables, with determinant one, pulls the actual semilinear equation back to (4.3). Its boundary value remains $\eta_h$: the map fixes $K$ pointwise and preserves its complement, where $\eta_h=1$. Uniform composition bounds for this fixed Sobolev order show that $w_h\circ F_z$ is in the local uniqueness ball after shrinking $M_0$. Hence it equals $W_z$. The physical volume is unchanged under every real $F_z$. In fact the holomorphic function $\int_BW_z^\ell dx$ is identically $|B|$ by its real values and the identity theorem. No parameter-dependent volume correction is required. ∎
+

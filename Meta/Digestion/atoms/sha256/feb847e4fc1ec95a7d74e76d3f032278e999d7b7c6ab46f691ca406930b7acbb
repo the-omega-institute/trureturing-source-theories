@@ -1,0 +1,25 @@
+**Lemma 4.2 (the weak Dirichlet operators).** For each $\nu\in\mathcal V$, put $Q_z=(\lambda_0-\nu)(W_z^r-1)$ and use the complex bilinear form
+
+$$
+a_z(v,g)=\int_B\{A_z\nabla v\cdot\nabla g+(Q_z-\nu)vg\}\,dx.
+\tag{4.4}
+$$
+
+On one smaller common disk, its zero-boundary operator $H^1_0\to H^{-1}$ has a uniformly bounded holomorphic inverse. The solution $P_zf$ for trace $f\in H^{1/2}$ and the pairing $\mathcal B_z(f,g)=a_z(P_zf,Eg)$ are holomorphic, independent of the extension of $g$, and satisfy
+
+$$
+|\mathcal B_z(f,g)|\leq C\|f\|_{H^{1/2}}\|g\|_{H^{1/2}}.
+\tag{4.5}
+$$
+
+If the supports of $f,g$ lie in $|x_1|<Rq$, then, for real $z$,
+
+$$
+\mathcal B_z(f,g)=\langle\Lambda_{q_{\nu,h}}(\nu)U_zf,U_zg\rangle.
+\tag{4.6}
+$$
+
+Proof. The reference zero-boundary operator is $-\Delta-\nu$. Nonresonance makes it an isomorphism $H^1_0\to H^{-1}$; coercivity at this frequency is unnecessary. Both $A_z-I$ and $Q_z$ are small in the norms required for a form perturbation. The Neumann inverse series, uniformly over the finite list, proves invertibility and holomorphy. Subtracting a fixed bounded trace extension, solving in $H^1_0$, and adding the extension back gives $P_z$. The equation on $H^1_0$ proves independence of the test extension and (4.5).
+
+For real $z$, the change of variables $y=F_z(x)$ transforms the actual Schrödinger equation into (4.4), since $Q_z=q_{\nu,h}\circ F_z$ and $\det J_z=1$. The physical boundary traces become $f\circ F_z^{-1},g\circ F_z^{-1}$. They are exactly $U_zf,U_zg$: $F_z=R_z$ on the entire invariant support band. This establishes (4.6) without substituting a unitary change of variables on the rest of the boundary or treating complex $F_z$ as a physical diffeomorphism. ∎
+

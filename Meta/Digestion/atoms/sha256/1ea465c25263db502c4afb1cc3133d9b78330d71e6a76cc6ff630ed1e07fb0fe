@@ -1,0 +1,9 @@
+## 4. A holomorphic parameter without analytic spatial cutoffs
+
+Let $D_+,N_+$ be fixed smooth enlargements of the measured caps with disjoint closures, both contained in $|x_1|<Rq$ for some $q<\sqrt3/2$. Choose a real smooth scalar $\chi(x_1)$ equal to one on that band and zero on a neighborhood of $x_1\geq R\sqrt3/2$. For real $z$ define
+
+$$
+F_z(x)=R_{z\chi(x_1)}x.
+\tag{4.1}
+$$
+

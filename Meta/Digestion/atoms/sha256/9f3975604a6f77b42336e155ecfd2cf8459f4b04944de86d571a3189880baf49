@@ -1,0 +1,31 @@
+**Theorem 5.1 (uniform nonlinear weak exponential bound).** There are $c,C>0$, independent of $k$, such that the two physical metrics in Lemma 3.1 satisfy, for every $\nu\in\mathcal V$,
+
+$$
+|\langle(\Lambda_{\nu,h_k}-\Lambda_{\nu,-h_k})f,g\rangle|
+\leq Ce^{-ck}\|f\|_{H^{1/2}}\|g\|_{H^{1/2}},
+\qquad f\in H_D,\quad g\in H_N,
+\tag{5.1}
+$$
+
+where $H_D,H_N$ are the ambient $H^{1/2}(\Sigma)$ closures of real smooth compactly supported traces in the respective patches. The same estimate holds on $D_+,N_+$, with fixed constants, and for both physical output conventions.
+
+Proof. First take smooth traces on the enlarged patches and write
+
+$$
+\mathcal F(t)=\langle\Lambda_{q_{\nu,h_k}}(\nu)U_tf,U_tg\rangle.
+\tag{5.2}
+$$
+
+For every real center $t_0$, Lemma 4.2 gives its holomorphic extension on $t_0+\{|z|<r_0\}$ by $\mathcal B_z(U_{t_0}f,U_{t_0}g)$. The supports stay in the same $x_1$ band and rotation preserves their Sobolev norms. Thus the disk radius and (4.5) are common to all centers. Extensions agree on overlaps by their values on real intervals and the identity theorem. They give a bounded holomorphic function on a common strip $|\operatorname{Im}t|<\rho$ with bound $C\|f\|\|g\|$. This argument does not assert holomorphic dependence of arbitrary smooth traces under spatial complex rotation.
+
+The whole Schrödinger problem is rotation equivariant: $\Lambda_{q_{\nu,U_th}}=U_t\Lambda_{q_{\nu,h}}U_t^{-1}$. It follows from Lemma 3.1 that $\mathcal F$ has period $2\pi/k$, and the difference in (5.1) is $\mathcal F(0)-\mathcal F(-\pi/k)$. The period identities extend to the strip. Contour shifting at any $0<\rho'<\rho$ gives $|\widehat{\mathcal F}(m)|\leq C\|f\|\|g\|e^{-\rho'|m|}$. Only $m\in k\mathbb Z$ survive. The zero mode cancels in the phase difference, so
+
+$$
+|\mathcal F(0)-\mathcal F(-\pi/k)|
+\leq 2C\|f\|\|g\|\sum_{j\neq0}e^{-\rho'|j|k}
+\leq C' e^{-\rho'k}\|f\|\|g\|.
+\tag{5.3}
+$$
+
+Local uniqueness included every nonlinear harmonic and the exact-volume term in the rotation identities. No linearization or discarded remainder enters (5.3). Density proves (5.1), and Lemma 2.2 supplies the physical interpretation. ∎
+

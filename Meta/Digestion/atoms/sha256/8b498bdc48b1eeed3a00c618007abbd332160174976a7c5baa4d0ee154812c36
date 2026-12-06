@@ -1,0 +1,18 @@
+## 2. The physical family and exact volume
+
+Fix $n\geq3$, $d=n-1$, $B=B_R^n$, $\Sigma=\partial B$, $x=R\omega$, and the Euclidean measures $dx,dS$. Put
+
+$$
+\begin{gathered}
+r=\frac4{n-2},\qquad p=1+r,\qquad \ell=\frac{2n}{n-2}=2+r,\\
+D=\{R\omega:\omega_n>3/4\},\quad
+N=\{R\omega:\omega_n<-3/4\},\quad
+K=\{R\omega:\omega_1\geq\sqrt3/2\},\\
+\chi_R(R\omega)=\beta(\omega_1-\sqrt3/2),\quad
+\beta(t)=e^{-1/t}\ (t>0),\quad \beta(t)=0\ (t\leq0).
+\end{gathered}
+\tag{2.1}
+$$
+
+Fix $\lambda_0>0$ below the first Euclidean Dirichlet eigenvalue and a finite list $\mathcal V$ of real Euclidean nonresonant frequencies, including $\lambda_0$ and at least one different frequency. Two distinct positive frequencies below the first eigenvalue are permitted. All constants may depend on this fixed list and its spectral distances. Put $\kappa=r\lambda_0$. Fix real $s>d/2+3$ and use rotation invariant Sobolev norms on the physical sphere. Controls are real smooth functions supported in $K$ with zero $dS$ integral and small $H^s$ norm.
+

@@ -1,0 +1,13 @@
+**Theorem 7.1 (nonlinear exponent-$s$ instability).** For every fixed $0<M\leq M_0$ and all sufficiently small $\delta>0$ there are two real smooth exact-volume metrics in the same radius-$M$ control class with identical first-frequency maps and
+
+$$
+\max_{\nu\in\mathcal V}\|K_{\nu,h_+}-K_{\nu,h_-}\|_2\leq\delta,
+\qquad
+\|h_+-h_-\|_2\geq cM[\log(C/\delta)]^{-s}.
+\tag{7.1}
+$$
+
+The same separation holds up to fixed constants for the actual boundary trace and its conformal metric scalar. The discrepancy can instead be measured in the finite-energy cross-operator norm.
+
+Proof. Choose $k\asymp\log(C/\delta)$ in Lemma 3.1 and Theorem 6.2, or Theorem 5.1 for the operator discrepancy. The physical trace difference is exactly $2h_k$; its conformal power has a uniformly positive divided difference. All other assertions follow from §2. A midpoint data report lies within error $\delta/2$ of both means, so every deterministic reconstruction makes error at least half the parameter separation in one environment. The parallelogram identity gives the corresponding randomized squared-loss conclusion. ∎
+

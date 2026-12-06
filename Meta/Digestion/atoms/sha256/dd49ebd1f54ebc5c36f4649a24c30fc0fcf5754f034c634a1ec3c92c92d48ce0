@@ -1,0 +1,36 @@
+**Theorem 7.2 (all predictable finite-energy bilinear protocols).** A protocol may select $\nu_i\in\mathcal V$, $f_i\in H_D$, $g_i\in H_N$ predictably from previous data and an independent private seed, and observe
+
+$$
+Y_i=\langle\Lambda_{\nu_i,h}f_i,g_i\rangle+\sigma\xi_i,
+\qquad \sum_i\|f_i\|_{H_D}^2\|g_i\|_{H_N}^2\leq E
+\quad\hbox{pathwise},
+\tag{7.2}
+$$
+
+where $\xi_i$ are independent standard real Gaussians and $\sigma>0$. Finite almost surely stopping is permitted. For $E>0$, uniformly over these protocols and estimators,
+
+$$
+\sup_{\substack{h\ {
+m smooth,real,mean\ zero}\\
+\operatorname{supp}h\subset K,\ \|h\|_{H^s}\leq M}}
+\mathbb E_h\|\widehat h-h\|_2^2
+\geq cM^2[\log(2+\sqrt E/\sigma)]^{-2s}.
+\tag{7.3}
+$$
+
+The constant is not an exact leading infinite-class risk coefficient. The same lower order holds for boundary trace or metric loss.
+
+Proof. Use the two deterministic environments $\pm h_k$ before generating the private seed. At any common history the policy selects the same probes under either environment. By (5.1), the conditional mean difference is at most $Ce^{-ck}\|f_i\|\|g_i\|$. Gaussian conditional relative entropy and the chain rule give
+
+$$
+\operatorname{KL}(P_+,P_-)
+\leq \frac{C^2e^{-2ck}}{2\sigma^2}
+\mathbb E_+\sum_i\|f_i\|^2\|g_i\|^2
+\leq \frac{C^2E}{2\sigma^2}e^{-2ck}.
+\tag{7.4}
+$$
+
+The seed has zero relative entropy. For unbounded finite stopping, pad a stopped run by parameter-independent observations, apply the formula to the first $j$ terms, and pass to the increasing transcript sigma fields. Relative entropy is the limit of these finite restrictions, and the energy sum is bounded pathwise. Choose $k=\lceil C_0\log(2+\sqrt E/\sigma)\rceil$ with a sufficiently large fixed $C_0$, making (7.4) at most $1/8$. Pinsker gives total variation at most $1/4$. Nearest-parameter testing then bounds maximum squared risk below by $\|2h_k\|_2^2(1-\operatorname{TV})/8$. Equation (3.2) proves (7.3). The chosen pair does not depend on the policy, seed, or observations.
+
+If instead unit output tests are charged and $E$ is actual positive interior Dirichlet energy, the same conclusion holds with changed constants. At fixed spectral gap, trace norms bound solution $H^1$ norms. Conversely, zero boundary values on a fixed complementary open patch imply a uniform Poincaré inequality; together with the trace theorem and uniform metric ellipticity, this bounds $\|f_i\|_{H^{1/2}}^2$ by physical gradient energy. Uncharged amplification of both factors is excluded by (7.2). ∎
+

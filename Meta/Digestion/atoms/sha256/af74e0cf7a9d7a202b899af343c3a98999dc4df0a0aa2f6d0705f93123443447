@@ -1,0 +1,23 @@
+**Lemma 2.1 (the local exact-volume branch).** There are $M_0>0$, a unique local scalar correction $u(h)$, and a local solution $w_h$ near one such that
+
+$$
+\begin{aligned}
+\Delta w_h&=\lambda_0(w_h^p-w_h),&
+w_h|_\Sigma&=\eta_h:=1+h+u(h)\chi_R,\\
+\int_Bw_h^\ell dx&=|B|,&
+|u(h)|&\leq C\|h\|_{H^s}^2,\qquad \tfrac12<w_h<\tfrac32.
+\end{aligned}
+\tag{2.2}
+$$
+
+The map has uniformly bounded derivatives of each fixed order on a sufficiently small ball. Smooth controls give smooth factors. For rotations $R_t$ in the $(e_2,e_3)$ plane, acting by $U_tf(x)=f(R_{-t}x)$, one has
+
+$$
+u(U_th)=u(h),\qquad w_{U_th}=U_tw_h.
+\tag{2.3}
+$$
+
+Proof. Set $t_s=s+1/2>n/2+3$. The zero-Dirichlet linearization at one is $L_0=-\Delta+\kappa$, an isomorphism from $H^{t_s}(B)\cap H^1_0(B)$ to $H^{t_s-2}(B)$. The trace space is $H^s(\Sigma)$. The Sobolev algebra property and the analytic power series near one give the local analytic solution $W(h,u)$ for boundary value $1+h+u\chi_R$. In particular its first derivative in a boundary direction $a$ is the extension $E_\kappa a$ for $L_0$.
+
+Let $T$ solve $L_0T=1$, $T|_\Sigma=0$. Positivity and the Hopf lemma imply $\vartheta=-\partial_\nu T>0$; radial symmetry makes it constant on $\Sigma$. Green's identity gives $\int_BE_\kappa a\,dx=\vartheta\int_\Sigma a\,dS$. Thus the derivative in mean-zero $h$ of $\int_BW(h,u)^\ell dx$ vanishes at zero, whereas its $u$ derivative is $\ell\vartheta\int_\Sigma\chi_RdS>0$. The scalar implicit function theorem gives $u(0)=Du(0)=0$, (2.2), and the asserted regularity. Shrinking $M_0$ supplies the pointwise interval and all fixed spectral gaps. Every $R_t$ fixes $\omega_1$, hence $K$ and $\chi_R$, and preserves the PDE and volume. Apply it to both equations, then use local uniqueness. This proves (2.3), including the scalar correction. The argument uses only Sobolev elliptic estimates and works for the stated fractional orders as well as integer $s$. ∎
+
