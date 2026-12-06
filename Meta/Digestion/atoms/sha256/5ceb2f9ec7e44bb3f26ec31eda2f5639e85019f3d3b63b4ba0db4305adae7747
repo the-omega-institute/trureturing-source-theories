@@ -1,0 +1,25 @@
+## 266. Dependencies, independent replay, and the retained frontier
+
+These conclusions continue the fixed physical family of §§252–254 and
+the shared-transition identity of §255. The exact leading entropy price
+uses the positive-resolvent path Hessian and pinching trace identity;
+the pinned main sources are UmegakiBKMPath.lean and
+WuPinchingEntropyResolvent.lean at a5ec62f4bd0fe9710315c168f871a11c80b401c5.
+The antecedent manuscript was read at Theory merge
+25080e2a6ee62e37a24fc8512005a82223e394f8 (Theory #512). Wu retains
+attribution for the original model and open inequality (arXiv:2610.33686v1,
+Remark 3.15 and (3.54)–(3.55)); the physical normalization remains §246.
+
+The [exact replay](../wu-warm-coherence-evidence/transfer/replay.py) checks CAR, partial traces, the SLD equation, the Fisher values, the common-basis nonnormal block, the entropy curvature, the divided-difference gradient on six real traceless directions, the BKM projection, and the relaxed witness. Run it with Python and SymPy. Its exact finite arithmetic accompanies the analytic proofs above.
+
+For the original positive-invertible observable use
+Y=D_R^(1/6)X D_R^(1/6), T_X=tr Y^3, rho=Y^3/T_X. Its homogeneous deficit
+is T_X Delta_R(rho); conversely X=D_R^(-1/6)rho^(1/3)D_R^(-1/6)
+realizes every faithful density here with T_X=1. Thus the local price,
+testing experiment and physical cuts refer to the original same-object
+CAR problem. The family still has positive original deficit at R=16.
+The new negative value is explicitly nonphysical. The results certify
+the sharp local entropy price, a separable single-copy Fisher gap, and
+a missing compatibility constraint; they do not decide the remaining
+arbitrary-coherent lower region or Wu's unrestricted conjecture.
+

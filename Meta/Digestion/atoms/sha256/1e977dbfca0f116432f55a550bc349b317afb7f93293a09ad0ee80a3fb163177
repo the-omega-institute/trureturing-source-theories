@@ -1,0 +1,68 @@
+## 262. Entropy curvature and actual experiments on the same affine line
+
+To distinguish the decreasing branch from the signed parameter in §252,
+write rho_u=P-u B T(Q)B*/T=rho_{-u}^{(252)}, u>=0. Here
+
+```text
+  T=36873/4096,  N_0=36873,
+  f=128/4097, d=4095/4097, V=[[d,if],[if,d]],
+  a=(1,4096)/N_0, b=(8,32768)/N_0,
+  S_ij=|(QV)_ij|^2,
+  S=[[1-8df/5,1+8df/5],[f^2,d^2]],
+  L_0=[[3/7,15/32767],[9/4088,3/28672]].                          (262.1)
+```
+
+The blocks have separate eigenbases I,V. Thus (261.2) has multipliers
+N_0(log 2)(L_0)_ij, and the exact leading entropy curvature is
+
+```text
+  D(rho_u||P)=chi u^2+O(u^4),
+  chi=(N_0 log 2/T^2) sum_ij S_ij (L_0)_ij,
+  chi/log 2=30518165965909897216/164496792121429943.                (262.2)
+```
+
+The even remainder follows from the same block-sign symmetry as (261.3).
+In particular chi is approximately 128.595703431806478.
+
+Measure U sigma_x U* on the warm factor and Z on the cold factor, in the
+physical tensor product, retaining the product of their two signs. The
+mean is zero at P and exactly -4u/T at rho_u, because tr ZQ=tr ZQ*=2.
+The two-outcome parity information at u=0 is
+
+```text
+  I_par=16/T^2=268435456/1359618129<1/4.                          (262.3)
+```
+
+If both local outcomes are retained, the four probabilities at zero are
+q_c/2 for each warm sign, with q_0=q and q_1=1-q. Their derivatives are
+-s/T for c=0 and s/T for c=1, where s is the warm sign. Consequently
+
+```text
+  q=76423169/68769820673,
+  I_res=(4/T^2)(1/q+1/(1-q))
+       =4616191267590651904/103816195619438961<100.                (262.4)
+```
+
+Here 1/1000<q<1/2 and T>8 prove the displayed bound without rounding.
+Also I_res>I_par, since q!=1/2. Numerically I_par is approximately
+0.197434448890024 and I_res approximately 44.4650397758006.
+
+For u_N=kappa/sqrt(N), kappa>0, the midpoint test using independent parity
+readouts has equal-prior risk tending to Phi(-2 kappa/T). This follows
+from the bounded triangular-array CLT. Hoeffding gives vanishing risk when
+N u_N^2 tends to infinity, for 0<u_N<=2^(-52). Conversely the entropy bound
+D(rho_u||P)<=2^13 u^2 from §254, tensor additivity, and quantum Pinsker give
+risk tending to 1/2 for every collective POVM when N u_N^2 tends to zero.
+More generally when N u_N^2<=C, root fidelity and trace distance give the
+strictly positive universal floor
+
+```text
+  risk >= [1-sqrt(1-exp(-2^13 C))]/2.                            (262.5)
+```
+
+Indeed D>=-2 log F_root and (1/2)||rho-sigma||_1<=sqrt(1-F_root^2).
+Thus this physical product experiment attains the scale separating
+vanishing from nonvanishing collective risk. Both actual marginals are
+identical throughout the family: any experiment confined to one factor,
+even jointly across arbitrarily many copies of that factor, has risk 1/2.
+

@@ -1,0 +1,10 @@
+## 264. Common two-mode occupations do not close the lower relaxation
+
+Fix actual odds (2,16) and retain the exact costs a^w,a^c and entropy term
+H from (255.1), with target index first. Write a_i=sum_j W_ij and
+b_i=sum_j C_ij. A physical common eigenframe also gives
+p_i=<psi_i,P_w P_c psi_i>, where P_j=J_j J_j*. Hence the four occupation
+columns p,a-p,b-p,1-a-b+p are nonnegative, each row sums to one, and each
+column sums to one. This condition is a necessary strengthening of the
+coupled-CAR relaxation in (255.2).
+

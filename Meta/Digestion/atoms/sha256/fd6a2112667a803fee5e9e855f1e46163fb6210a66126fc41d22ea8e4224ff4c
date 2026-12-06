@@ -1,0 +1,52 @@
+**proposition 264.1 (explicit feasible negative relaxation value).** At
+(r,c,u)=(2,2/25,49/100), the strengthened relaxation admits
+
+```text
+  W=[[0,0,0,0],[1,0,0,0],[0,0,1/12,0],[0,0,5/6,1/12]],
+  C=[[1/4,0,0,0],[0,1/12,0,0],[1/2,1/3,0,0],
+     [0,1/2,1/6,1/6]],
+  p=(0,1/12,1/12,5/6).                                         (264.1)
+```
+
+It has normalized relaxed original deficit below -17/100000.
+
+Proof. All entries are nonnegative. Direct row-plus-column sums give one
+for each of the eight CAR equations. The four loop budgets and six pair
+budgets in (255.2) hold. The common occupation matrix is explicitly
+
+```text
+  [[0,0,1/4,3/4], [1/12,11/12,0,0],
+   [1/12,0,3/4,1/6], [5/6,1/12,0,1/12]],                       (264.2)
+```
+
+which has all required row and column sums. Substitution of x=(2,1,2/25,
+49/1250) into the exact cubic costs gives
+
+```text
+  T=17579242649/1953125000,
+  sum_ij(a^w_ij W_ij+a^c_ij C_ij)
+       =-24604953647139209/46603375000000000.                    (264.3)
+```
+
+For explicit rational logarithm certification, reduce z>0 by inversion
+and powers of two to 1<=y<2, and set q=(y-1)/(y+1). Use
+
+```text
+  l(y)=2 sum_{j=0}^{47} q^(2j+1)/(2j+1),
+  l(y)<=log y<=l(y)+2 q^97/[97(1-q^2)].                         (264.4)
+```
+
+Enclose log 2 by the same series with q=1/3, add the power-of-two multiple,
+and negate reversed endpoints for inversion. Bound the entropy numerator
+H=T log T-sum m_i log m_i-T log((9/8)(4097/4096)) from both sides with
+these rational intervals. Its lower bound is positive. Multiplying by
+the corresponding bounds for 255/(1456 log 2), and using (264.3), gives
+
+```text
+  -170515571587/10^15 < [sum(a^w W+a^c C)+alpha H]/T
+                     < -170515571586/10^15 < -17/100000.         (264.5)
+```
+
+Every comparison uses rational arithmetic. This is a negative feasible
+relaxation value, rather than a negative physical deficit. □
+
