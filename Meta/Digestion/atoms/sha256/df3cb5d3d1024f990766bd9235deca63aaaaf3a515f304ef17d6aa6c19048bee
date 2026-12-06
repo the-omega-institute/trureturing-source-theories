@@ -1,0 +1,20 @@
+## 115. Attribution, recorded replay and remaining scope
+
+The physical inverse chart, calibration, rounded sequence, full Fock decomposition, four offsets, thermal tails, geometric rectangle and window (101.1) are inherited from the pinned sources cited above, particularly §§91, 98–108 and companion §§36–40, 51, 54, 74 and 77. Symmetric-power coefficient extraction, finite Abel summation, Schur complements, parallel sums and inverse compression are standard. Relative to those inspected sources, the additions here are the exact matrix kernel (109.9)–(110.2), its resolved-amplitude envelope and both-window normalization bounds (111.1)–(111.8), the physical supported-window decay theorem (112.4), and the inverse-normalized replay estimates (113.4)–(113.7). No worldwide priority claim is made for the underlying algebra.
+
+The numerical replay checked finite matrix identities, the original separate costs, and illustrative kernel scalings. Its normalized generating-kernel error against independent spin matrix exponentials is $1.6407138470327512\times10^{-16}$, and its finite Abel reconstruction error is $4.197818465216307\times10^{-16}$. The illustrative signed ground kernel is $0.00022982391907381877$, while replacing its alternating summands by their moduli gives $0.3697918707490014$.
+
+The generic and genuine-prefix signed-Schur identity errors are, respectively, $3.800278432378284\times10^{-16}$ and $1.0453791600235122\times10^{-13}$; the corresponding raw matrix-kernel errors are $3.619875447648461\times10^{-18}$ and $4.694473970343702\times10^{-16}$. The replay also checks inverse-compression order, supported coefficient bounds, both complete thermal probes, finite envelopes, and cutoff amplitude stability. The finite matrix experiments retain only each null's ground level in their auxiliary $Q$ and report the actual omitted masses. In the genuine degree-$12$ spin example the full probes sum all $13$ levels, and the two omitted masses are approximately $0.8427851539169151$ and $0.8414649726872012$. Those masses are substantial: this finite example checks the identities and explicit thermal-error comparisons, rather than the asymptotic logarithmic-window small-tail assertion.
+
+The genuine six-site common-deletion Gibbs/Petz prefix experiment retains every scalar Fock sector and its pattern/Schur normalization. Its common whole-model projection has the two original costs
+$$
+0.012620170305604118,\qquad 0.012619776160490380,
+$$
+below the respective separate bounds
+$$
+0.022008576528948973,\qquad 0.032216649923458500.
+$$
+Its four pattern/Schur trace sums equal one to displayed floating precision. This prefix experiment is genuine finite Gibbs/Petz physics; it is not a numerical certificate for the calibrated inverse branch. The high-precision signed-ground replay uses illustrative finite spins, up to $n=192$ and $d=11796$, with $288$ price-relative levels retained at its largest size. Its physical-coordinate scaling checks are likewise illustrative, and are not substituted for actual inverse-chart parameters. All floating and high-precision results are rounded checks, without interval certification. The decay theorem and its limiting quantifiers are analytic.
+
+The entire signed amplitude now has an exact kernel and a controlled $O(n)$ spectral replay, and the specified supported midpoint correction has a sufficient decay estimate on the existing physical positive-price rectangle. An exact signed edge rate, an upper estimate for the full $J_Q$, a new certificate in $E_i(\delta)<\alpha_{i1}<U_i(\delta)$, equality on $U_i$, and the complete central spectral law remain unresolved. Theorems 112.1 and 114.1 concern the full uncut alternatives in this particular supported window, rather than the sublinear alternative cuts of §§103–108. The remaining task is to control the rest of the parallel-sum tail metric or the baseline $H_1+H_2$, while preserving the normalization matrices in (109.9). Increasing the coefficient for the existing window alone cannot reverse its decay on this rectangle.
+

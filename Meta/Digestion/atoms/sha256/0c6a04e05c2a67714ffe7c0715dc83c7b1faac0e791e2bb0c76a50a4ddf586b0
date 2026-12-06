@@ -1,0 +1,56 @@
+**Theorem 113.2 (Inverse-normalized amplitude stability).** Keep the exact $Q,U,R$ fixed and, for a single arm, write
+$$
+\mathcal S=(I+\mathcal B)^{-1},\quad
+\mathcal S^c=(I+\mathcal B^c)^{-1},\quad
+E=U^*\mathcal SU,\quad E^c=U^*\mathcal S^cU,\quad
+\mathcal A=-R\mathcal SUE^{-1},\quad
+\mathcal A^c=-R\mathcal S^cU(E^c)^{-1}.
+$$
+Then, at every finite degree where the frames are defined,
+$$
+E\le E^c\le(1+\delta)E,\qquad
+\|(\mathcal A^c-\mathcal A)E^{1/2}\|\le2\delta,\qquad
+\|\mathcal A^c-\mathcal A\|\le2\delta\sqrt{\|E^{-1}\|}.
+\tag{113.4}
+$$
+Proof. The spectral tail $T_{\rm tail}=\mathcal B-\mathcal B^c$ commutes with both resolvents, satisfies $0\le T_{\rm tail}\le\delta I$, and obeys $\mathcal S^c-\mathcal S=\mathcal S T_{\rm tail}\mathcal S^c$. The sharp spectral cutoff has $\mathcal B^c T_{\rm tail}=0$, so $\mathcal S^cT_{\rm tail}=T_{\rm tail}$ for this cutoff. Since $0\le T_{\rm tail}\mathcal S^c\le\delta I$, the compression order follows. Put
+$$
+Z=\mathcal SUE^{-1/2},\qquad
+H=E^{-1/2}(E^c-E)E^{-1/2}.
+$$
+Since $\mathcal S^2\le\mathcal S$, $\|Z\|\le1$; also $0\le H\le\delta I$. Direct algebra, preserving the order of all matrices, gives
+$$
+(\mathcal A^c-\mathcal A)E^{1/2}
+=-R[\,\mathcal S^cT_{\rm tail}Z-ZH\,](I+H)^{-1}.
+$$
+Its norm is at most $2\delta$, proving (113.4).
+
+For both arms keep the same $Q,W,V$ and let $Y^c$, $\kappa^c$ and $J_W^c$ be defined from the cut arms. Then
+$$
+\|Y^c-Y\|\le2\sum_{j=1}^2\delta_j\sqrt{\|E_j^{-1}\|},
+\qquad \kappa^c\le\kappa\le(1+\delta_{\max})\kappa^c.
+\tag{113.5}
+$$
+For the coefficient comparison, $M_j^c\le M_j\le(1+\delta_{\max})M_j^c$; compress to $R$, invert, add, and compress by $V$. This proves relative stability of the supported coefficient even when absolute amplitude control needs finer accuracy. A universal finite bound, independent of limiting geometry, is $\|E_j^{-1}\|\le1+b_j$. It can be inserted in (113.5) to give a completely explicit finite error using the exact prices.
+
+Using (111.5), a common collar $\delta_j=e^{-\rho n}$ with
+$$
+\rho>\tfrac12\max_j\beta_j^{\rm inv}
+\tag{113.6}
+$$
+is sufficient for absolute signed-amplitude error $\|Y^c-Y\|\to0$. If $D_*>0$, the stronger sufficient condition
+$$
+2\rho>a_*+\max_j\beta_j^{\rm inv}
+\tag{113.7}
+$$
+preserves vanishing of the supported correction: $\|J_W^c\|\to0$ and $\|J_W^c-J_W\|\to0$. Indeed (113.5) bounds the amplitude error by $\exp[-n(\rho-\max_j\beta_j^{\rm inv}/2)+o(n)]$; its square beats the coefficient growth bound (111.8), and $\|Y^c\|\le\|Y\|+\|Y^c-Y\|$. On the closed physical rectangle the exponents are bounded and the margin is strict, so one fixed $\rho$ exceeding their supremum in (113.7) works uniformly. It still retains $O(n)$ levels by (113.3).
+
+The choice $\delta=n^{-8}$ controls absolute soft probes by (113.2). By itself that polynomial error does not give amplitude convergence through (113.4) when $E^{-1}$ is exponentially large. These are sufficient error estimates, with no claim that every cutoff realizes their worst-case errors or that the exponential collar is necessary.
+
+For exact Abel replay of a cut arm, use
+$$
+h_k^c=\begin{cases}(1+be^{-g'k})^{-1},&k<L,\\1,&k\ge L.\end{cases}
+\tag{113.8}
+$$
+Insert these coefficients into (110.1). If $0<L\le d$, the boundary difference $h_{L-1}^c-h_L^c=h_{L-1}-1$ must be retained; all differences above it vanish. The endpoint cases $L=0$ and $L=d+1$ give, respectively, the identity resolvent and the original full resolvent. This reconstructs the cut matrices exactly, and (113.4)–(113.7) bound their error relative to the original uncut signed amplitude after inverse normalization.
+

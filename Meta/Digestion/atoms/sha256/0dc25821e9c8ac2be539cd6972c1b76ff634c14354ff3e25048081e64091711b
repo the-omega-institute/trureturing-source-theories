@@ -1,0 +1,96 @@
+## 109. Exact physical scope and the two null-window frames
+
+This append continues §§98–108 at Theory `9d9fd3af08229436e7dd1f978dc4870832b8a458`. It gives an exact signed Abel kernel for the full resolved amplitudes, a sufficient exponential-decay theorem for the particular supported midpoint window (101.1), and controlled price-relative spectral replay of those amplitudes. The physical construction and earlier testing results remain those of §§91, 98, 103 and 107 and [companion §§36–40, 51, 54 and 73–85](JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md). The fixed accompanying revisions are main `8ec9d308d732c0a05e77de302dd3a39139443d17` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+
+Retain the following source hypotheses. The inverse temperature is one. The reference is the connected real, zero-onsite half-line Jacobi reference with hopping $t>0$ except for $0<s<t$ at $(4,5)$; observation is on sites $1,2$, and retention starts at site $2$. The input chart has four onsite fields and changes to the first two bonds. Use the positive-bond analytic inverse branch and its uniform faithful collar, with
+$$
+12t<1,\qquad (12t)^3<y^2,\qquad
+y=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi},\qquad
+p_-+p_+=1,\quad d_+(t,s)<p_+<\tfrac12.
+$$
+The positive displacement $p_+-d_+(t,s)$ is sufficiently small for the inherited inverse, gap and strict signed-slope conditions $K_R<K_G<0$. Both inputs and the reference delete the same bond $(N,N+1)$. Recovery is ordinary Petz using that cut reference and its actual retained compression. In particular, the four observed states are the actual two-mode Fock densities with nonzero site hopping covariance.
+
+Keep the transverse tie of companion §38 exactly. With $u_p=\log(p_-/p_+)>0$, $D=K_G-K_R>0$, and the original second-derivative constants $T_A,T_B$ of companion (120), put
+$$
+K_0=(u_p\coth u_p-1)D>0,\qquad
+J_*=(\sinh u_p\cosh u_p-u_p)/2>0.
+$$
+Choose $\tau_{\rm tie}=K_0/(2J_*)$ when $(K_G/K_R)(\tau_{\rm tie}-T_B)+T_A\ne0$ there, and $\tau_{\rm tie}=K_0/(3J_*)$ otherwise. Thus $0<\tau_{\rm tie}<K_0/J_*$ and that transverse coefficient is nonzero. Set $k=(\tau_{\rm tie}-T_B)/K_R-(p_--p_+)/3$. The logit shifts are $(a,0)$ and $(ka^2,b(a))$, with the positive analytic branch $b(a)=a+(p_--p_+)a^2/3+O(a^3)$ solving the exact entropy tie of companion (121), of value $I>0$. Here $\tau_{\rm tie}$ denotes the source tie constant, not a block threshold. Fix $t,s,p,\gamma>0$ first. Choose $a>0$ sufficiently small for that tie, the inverse collar, positive gaps, strict tilt separation and, for the rectangle theorem below, the curvature and margin conditions of Proposition 96.1. Freeze this $a$. Choose one finite $M$ before finite-row calibration, with
+$$
+M>1+\max_jL_{1j}+|C_2^{\rm mid}-C_1^{\rm mid}|,
+\qquad M>\eta_*+1,
+$$
+where $C_i^{\rm mid}$ and $\eta_*$ are precisely companion (130) and §41. Use every sufficiently large even $N-4$, the rounded counts $m=m_N=\operatorname{round}(\gamma^2/h_N^4)$ of companion (127), and its exact calibration
+$$
+\mu_{1j}=I,\qquad \mu_{2j}=I+M/n,\qquad
+n=\sqrt{m_N},\qquad h=m_N^{-1/4}=n^{-1/2}.
+$$
+Here $h_N$ is the maximum absolute orbital off-diagonal of the four frozen cut symbols used in that calibration. All copy limits below are along these actual rounded counts. A subsequent $a\downarrow0$ is taken only after the fixed-$a$ copy limit; no arbitrary joint $a,m$ limit is asserted.
+
+On an actual common pattern/Schur block with carrier $\mathcal H=\operatorname{Sym}^d(\mathbb C^2)$, write
+$$
+\begin{aligned}
+\rho_i^{\otimes m}|_B&=R_i e^{-s_{i,m}K_{\theta_i}}\otimes I_{v_B},&
+\sigma_j^{\otimes m}|_B&=S_j e^{-g_{j,m}K_{\phi_j}}\otimes I_{v_B},\\
+\xi_i&=Z_i^{-1}e^{-s_{i,m}K_{\theta_i}},&
+Z_i&=\sum_{k=0}^d e^{-s_{i,m}k},\qquad w_i(B)=v_BR_iZ_i,\quad\sum_Bw_i(B)=1.
+\end{aligned}
+\tag{109.1}
+$$
+Every $K_\vartheta$ counts the actual low orbital at angle $\vartheta$. The scalar factors $R_i,S_j$ include vacuum, double occupations and all determinant factors. More explicitly, for any of the four one-particle covariances $K$, the Fock blocks are $\det(I-K)$, $K-\det(K)I_2$ and $\det K$. With $N_0$ vacuum slots, $l$ single slots, $N_2$ double slots and spin index $r$, the degree is $d=l-2r$, the spin multiplicity is $\binom lr-\binom l{r-1}$, and the top scalar is
+$$
+w_0^{N_0}w_2^{N_2}(\lambda_H\lambda_L)^r\lambda_H^d.
+$$
+The label $B$ includes the original patterns. Thus the normalized weights in (109.1) are the original whole-Fock weights, without a change of block law.
+
+Fix finite real $x,c_1,c_2$. For any common threshold $\tau_B>0$, define the unhalved prices and actual resolvents
+$$
+b_j=\frac{e^{nc_j}S_j}{\tau_B},\qquad
+\mathcal B_j=b_j e^{-g_{j,m}K_{\phi_j}},\qquad
+X=\frac{\mathcal B_1+\mathcal B_2}{2},\qquad
+\mathcal S_j=(I+\mathcal B_j)^{-1},\qquad
+M_j=\frac{I+\mathcal B_j}{2}.
+\tag{109.2}
+$$
+The scalar $S_j$ and resolvent $\mathcal S_j$ are different objects. The factor $1/2$ is in $X$ and $M_j$, and is absent from $b_j$ and $\mathcal S_j$.
+
+Work first on a deterministic actual block sequence satisfying the inherited limits
+$$
+\frac d{n^2}\to\Delta>0,\quad
+\sqrt n\,\theta_i\to A_i,\quad \sqrt n\,\phi_j\to B_j,\quad
+A_1\ne A_2,\quad B_1<B_2<\min_iA_i,
+\quad s_{i,m}\to g>0,\quad g_{j,m}\to g_j>0.
+\tag{109.3}
+$$
+For the actual family, $\Delta=p_-^2-p_+^2=p_--p_+$ and $g=2\log(p_-/p_+)$. Let $g_0>0$ be a common lower bound on the actual null and alternative gaps for sufficiently large cuts. Put
+$$
+H_i=\min\{d,\lceil8\log n/s_{i,m}\rceil\},\qquad
+F=[\,|\theta_1,l\rangle_{0\le l\le H_1},\ |\theta_2,l\rangle_{0\le l\le H_2}\,],
+\qquad G=F^*F,\quad U=FG^{-1/2},\quad Q=UU^*,\quad R=I-Q.
+\tag{109.4}
+$$
+For large $n$ the columns of $F$ are independent, $q=\operatorname{rank}Q=H_1+H_2+2=O(\log n)$, and $U^*U=I_q$. This is the span of both true retained null windows. Each subnormalized retained null $\xi_i^K$ has the original normalization $Z_i$ and obeys
+$$
+0\le\xi_i-\xi_i^K,\qquad Q\xi_i^KQ=\xi_i^K,\qquad
+\epsilon_i:=\operatorname{Tr}(\xi_i-\xi_i^K)
+\le\frac{n^{-8}}{1-e^{-g_0}}.
+\tag{109.5}
+$$
+For every effect $0\le E\le I$, the error in replacing $\operatorname{Tr}\xi_iE$ by $\operatorname{Tr}\xi_i^KQEQ$ lies in $[0,\epsilon_i]$. No commutation with the omitted thermal tail is required.
+
+Fix once and for all $0<u<1$. Set
+$$
+v=(1-u)\phi_1+u\phi_2,\qquad C=(1-u)B_1+uB_2,
+\qquad V_0=[\,|v,r\rangle\,]_{0\le r<q},
+\quad T=V_0^*RV_0,\quad V=RV_0T^{-1/2},\quad W=VV^*.
+\tag{109.6}
+$$
+This is exactly window (101.1); it changes an auxiliary comparison subspace, with no rotation of the physical states. By (101.2),
+$$
+\|P_1^\rho P_2^\rho\|\le
+e^{-n\Delta(A_1-A_2)^2/2+o(n)},\qquad
+T=I+O(e^{-nr_0+o(n)}),\quad r_0=\min_i\Delta(A_i-C)^2>0.
+\tag{109.7}
+$$
+Consequently $G,T$ are positive and tend to $I$ at fixed $a$; all their inverse square roots are well defined for sufficiently large $n$.
+

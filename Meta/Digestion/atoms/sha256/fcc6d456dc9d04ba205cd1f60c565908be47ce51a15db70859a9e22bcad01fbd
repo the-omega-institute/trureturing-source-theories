@@ -1,0 +1,53 @@
+**Lemma 111.1 (Full-spectrum envelope).** Suppose $b,g'>0$, $|x'|,|y'|<\pi/2$, and $x',y'\ne0$. Put
+$$
+\mathfrak C_r(d,x')=\sqrt{\binom dr}
+\max\{|\tan x'|,|\cot x'|\}^{r},\qquad \mathfrak C_0=1.
+$$
+For every $0\le r,l\le d$ and every $0\le t_0\le1$,
+$$
+\left|\langle x,r|(I+be^{-g'K_\phi})^{-1}|y,l\rangle\right|
+\le\mathfrak C_r(d,x')\mathfrak C_l(d,y')b^{-t_0}
+\left[\cos x'\cos y'+e^{t_0g'}|\sin x'\sin y'|\right]^d.
+\tag{111.1}
+$$
+Proof. The normalized Wigner coefficient expansion of §101 gives, uniformly in every spectral level $k$,
+$$
+|\langle\phi,k|x,r\rangle|
+\le\mathfrak C_r(d,x')|\langle\phi,k|x,0\rangle|.
+$$
+Indeed, after dividing by the coherent coefficient, the absolute binomial coefficients sum to $\binom dr$, and each power of $\tan x'$ is bounded by the displayed maximum to power $r$. Also $(1+be^{-g'k})^{-1}\le b^{-t_0}e^{t_0g'k}$ for $0\le t_0\le1$. Taking absolute values for this upper bound and summing the coherent binomial terms proves (111.1). It estimates the full uncut resolvent.
+
+Assume additionally that $\log b_j/n\to\alpha_j\in\mathbb R$ in (109.3), with the threshold still common to both arms. Define
+$$
+\begin{gathered}
+x_j=C-B_j,\qquad y_{ij}=A_i-B_j,\qquad
+\nu_{ij}=\Delta|x_jy_{ij}|,\qquad
+\sigma_{ij}=\frac\Delta2(|x_j|-|y_{ij}|)^2,\\
+\Lambda_{ij}=\sigma_{ij}+
+\max_{0\le t_0\le1}\{t_0\alpha_j-\nu_{ij}(e^{t_0g_j}-1)\},
+\qquad \Psi_j=\min_i\Lambda_{ij}.
+\end{gathered}
+\tag{111.2}
+$$
+At each fixed admissible $a$, the scaled nonzero angle differences are bounded away from zero and infinity on compact parameter neighborhoods. For $r,l=O(\log n)$ and $d=O(n^2)$, $\log(\mathfrak C_r\mathfrak C_l)=O(\log^2n)=o(n)$. Expanding the bracket in (111.1) therefore gives
+$$
+\limsup_{n\to\infty}\frac1n\log\|K_j^{\rm ker}\|\le-\Psi_j.
+\tag{111.3}
+$$
+In detail its logarithmic rate at a fixed $t_0$ is
+$-\sigma_{ij}+\nu_{ij}(e^{t_0g_j}-1)-t_0\alpha_j$.
+The fourth-order angle remainder contributes $o(n)$ before division by $n$, and the logarithmic matrix dimensions cost only $o(n)$. One may optimize over fixed $t_0$ after taking the copy limit, or minimize the finite bound first. Uniformity here and below is on compact strict-separation parameter sets at fixed $a$.
+
+For $\nu>0$ the maximum in (111.2) has the explicit value
+$$
+J_+(\alpha;g',\nu)=
+\begin{cases}
+0,&\alpha\le g'\nu,\\
+I_\nu(\alpha/g'),&g'\nu<\alpha<g'\nu e^{g'},\\
+\alpha-\nu(e^{g'}-1),&\alpha\ge g'\nu e^{g'},
+\end{cases}
+\qquad I_\nu(z)=z\log(z/\nu)-z+\nu.
+\tag{111.4}
+$$
+At $\nu=0$ its value is $\max(\alpha,0)$. Concavity in $t_0$ and clipping the stationary point to $[0,1]$ prove this formula. The resulting $\Lambda_{ij}$ is a sufficient upper-bound exponent for a modulus, with no assertion that it is the exact signed amplitude rate.
+

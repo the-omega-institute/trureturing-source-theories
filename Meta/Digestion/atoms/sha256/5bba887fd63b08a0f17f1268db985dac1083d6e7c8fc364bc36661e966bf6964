@@ -1,0 +1,29 @@
+**Lemma 113.1 (Exact cutoff and full-null soft-probe error).** Fix any finite actual $b,g'>0$, degree $d$, and $0<\delta<1$. Retain $0\le k<L$, where
+$$
+L=\min\left\{d+1,\max\left\{0,
+\left\lceil\frac{\log b-\log\delta}{g'}\right\rceil\right\}\right\},
+\qquad
+\mathcal B^c=be^{-g'K}1_{\{k<L\}}.
+\tag{113.1}
+$$
+Then $0\le\mathcal B-\mathcal B^c\le\delta I$, including a level at equality with the cutoff threshold. For two arms and $\delta_{\max}=\max_j\delta_j$, the arithmetic operators satisfy
+$$
+0\le X-X^c\le\delta_{\max}I,\qquad
+0\le f(X)-f(X^c)\le\delta_{\max}I.
+\tag{113.2}
+$$
+Both complete normalized thermal null probes, and also both subnormalized retained probes, have absolute error at most $\delta_{\max}$.
+
+Proof. Every discarded level has $be^{-g'k}\le\delta$; if $L=d+1$ nothing is discarded, and if $L=0$ all levels have that bound. Average the two arm errors, retaining the factor $1/2$. Operator monotonicity of $f$ proves positivity of the soft difference, and the resolvent identity bounds its norm by $\|X-X^c\|$ because both resolvents are contractions.
+
+The convention in (113.1) cuts the unhalved $\mathcal B_j$. Companion Lemma 74.1 instead cuts $(\mathcal B_j/2)$; its threshold $\epsilon$ corresponds to $\delta=2\epsilon$ here. No factor of two is absorbed into a price. Under (109.3) and $\log b_j/n\to\alpha_j$, one has
+$$
+\begin{array}{ll}
+\delta_j=n^{-8}:&L_j/n\longrightarrow (\alpha_j)_+/g_j,\\[2pt]
+\delta_j=e^{-\rho n},\ \rho>0\text{ fixed}:&
+L_j/n\longrightarrow (\alpha_j+\rho)_+/g_j.
+\end{array}
+\tag{113.3}
+$$
+These limits hold for every finite real price, with the stated positive-part convention at zero and negative prices. Since $d/n^2\to\Delta>0$, saturation at $d+1$ does not affect these limits. Bounded-price sets, a fixed $\rho$ and a positive gap lower bound retain $O(n)$ spectral levels. The claim concerns the number of retained spectral levels, without an assertion of linear total computational cost.
+

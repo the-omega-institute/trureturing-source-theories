@@ -1,0 +1,41 @@
+**Theorem 112.1 (Physical midpoint-window decay).** Define the positive number
+$$
+\mathcal R=\frac{\gamma(K_G-K_R)^2}{\Delta K_R^2}>0,
+\qquad c_0=(3-2e^{-g}-g)\mathcal R.
+\tag{112.3}
+$$
+For each fixed $0<u<1$ there exists an admissible $a_0>0$ such that, for every frozen $0<a<a_0$, every deterministic actual block sequence satisfying (109.3) with its common-threshold price pair in the closed rectangle (112.1) obeys
+$$
+\boxed{\displaystyle
+\limsup_{n\to\infty}\frac1n\log\|J_W\|\le-\frac{c_0}{2}<0.}
+\tag{112.4}
+$$
+One may use the sharper exponent $D_*$ of (111.6) for convergent prices. Uniformly over this rectangle that sufficient exponent tends to $c_0$ as $a\downarrow0$, after the fixed-$a$ copy limit. As usual $\log0=-\infty$.
+
+Proof. The actual calibration jets (108.1) give, after taking the copy limit,
+$$
+r_{ij}=\mathcal R+O(a),\qquad x_j=C-B_j=O(a),\qquad
+\nu_{ij}=O(a),\qquad \sigma_{ij}=\mathcal R/2+O(a).
+$$
+Indeed $D_{\max}=\Delta|K_R|a+O(a^2)$, $\chi=\sqrt\gamma/D_{\max}$, $A_i-B_j=\chi[(K_G-K_R)a+O(a^2)]$, and $B_2-B_1=\chi[\tau_{\rm tie}a^2+O(a^3)]$. On (112.1), $c_r=O(a^2)$, $\delta_0=O(a)$ and $\eta\le c_r/16$. Its center and width therefore give, uniformly,
+$$
+\alpha_j=g\mathcal R+O(a),\qquad g_j=g+O(a).
+$$
+For small $a$ the inequality $\alpha_j>g_j\nu_{ij}e^{g_j}$ is strict for every $i,j$, so (111.4) uses $t_0=1$. Consequently
+$$
+\begin{aligned}
+\Psi_j&=(g+\tfrac12)\mathcal R+O(a),\\
+\beta_j^{\rm inv}&=(g-1+e^{-g})\mathcal R+O(a),\\
+\eta_Y&=(\tfrac32-e^{-g})\mathcal R+O(a),\\
+D_*&=(3-2e^{-g}-g)\mathcal R+O(a).
+\end{aligned}
+\tag{112.5}
+$$
+The positivity here follows from the existing physical domain, without an additional gap restriction. The zero-onsite reference Hamiltonian has norm at most $2t$ by the row-sum bound. Its covariance is therefore at least $(1+e^{2t})^{-1}I$, so $d_+(t,s)\ge(1+e^{2t})^{-1}$. Since $p_+>d_+(t,s)$,
+$$
+0<g=2\log\frac{1-p_+}{p_+}<4t<\frac13,
+\qquad 3-2e^{-g}-g\ge1-g>\frac23.
+\tag{112.6}
+$$
+Thus $c_0>0$. Choose $a_0$ small enough for all inherited admissibility and rectangle conditions and for the uniform $O(a)$ error in (112.5) to leave $D_*\ge c_0/2$. Proposition 111.3 proves (112.4). If the finite common prices have no limit, compactness of the closed rectangle lets every subsequence have a further convergent subsequence, to which the same uniform bound applies. All coefficient and Gram estimates are taken after freezing $a$; their $O(\log^2n)$ constants may depend on $a$. This argument supplies neither a joint $a,n$ theorem nor an exact signed edge asymptotic.
+

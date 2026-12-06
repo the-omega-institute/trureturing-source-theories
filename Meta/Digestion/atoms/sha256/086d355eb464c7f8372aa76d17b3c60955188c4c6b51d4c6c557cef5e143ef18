@@ -1,0 +1,30 @@
+**Lemma 111.2 (Both-window inverse normalization).** Set
+$$
+r_{ij}=\Delta(A_i-B_j)^2,\qquad
+h_j^{\rm heat}=(1-e^{-g_j})\min_i r_{ij},\qquad
+\beta_j^{\rm inv}=(\alpha_j-h_j^{\rm heat})_+.
+$$
+Then
+$$
+\limsup_{n\to\infty}\frac1n\log\|E_j^{-1}\|
+\le\beta_j^{\rm inv}.
+\tag{111.5}
+$$
+Proof. Inverse compression, or the positive Schur complement of $I+\mathcal B_j$, gives
+$$
+E_j^{-1}\le U^*(I+\mathcal B_j)U
+=I_q+b_jU^*e^{-g_{j,m}K_{\phi_j}}U.
+$$
+Let $\eta_n=\|P_1^\rho P_2^\rho\|$. The two-window Gram matrix obeys $G\ge(1-\eta_n)I$, and positivity yields
+$$
+\operatorname{Tr}(Qe^{-g_{j,m}K_{\phi_j}})
+\le\frac1{1-\eta_n}
+\sum_{i=1}^2\sum_{l=0}^{H_i}
+\langle\theta_i,l|e^{-g_{j,m}K_{\phi_j}}|\theta_i,l\rangle.
+$$
+The same normalized coefficient bound estimates each diagonal by $e^{o(n)}$ times
+$$
+[\cos^2(\theta_i-\phi_j)+e^{-g_{j,m}}\sin^2(\theta_i-\phi_j)]^d,
+$$
+whose rate is $-(1-e^{-g_j})r_{ij}$. The trace bounds the positive compression norm; (109.7) and the logarithmic number of terms cost $o(n)$. This proves (111.5). This is a matrix bound on the specified union of both null windows, with its actual Gram normalization; it does not scalarize either arm's $E_j$.
+

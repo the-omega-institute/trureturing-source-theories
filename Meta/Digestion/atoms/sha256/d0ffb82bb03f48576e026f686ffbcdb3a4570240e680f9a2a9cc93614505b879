@@ -1,0 +1,16 @@
+**Corollary 112.2 (Consequences for the two true nulls).** Extend $J_W$ by zero off $Q$, with the coordinate identification by $U$ understood, and let $f(z)=z/(1+z)$. The retained probe has trace at most one. For $i=1,2$,
+$$
+0\le\operatorname{Tr}\xi_i^K f(J_W)\le\|J_W\|,
+\qquad
+0\le\operatorname{Tr}\xi_i f(J_W)\le\epsilon_i+\|J_W\|.
+\tag{112.7}
+$$
+For any positive baseline $H$ on $Q$, the resolvent identity also gives
+$$
+\|f(H+J_W)-f(H)\|\le\|J_W\|.
+\tag{112.8}
+$$
+Thus this supported correction changes either retained inverse trace by an exponentially small amount, and either full-null comparison has the additional explicit error (109.5). In particular this applies to $H=H_1+H_2$, where $H_j=(E_j^{-1}-I_q)/2$. It gives no limiting value for the baseline inverse traces: the baseline matrices can still mix directions within $Q$.
+
+The exact identity remains $H_Q=H_1+H_2+J_Q$ with the entire parallel-sum metric $P=(D_1^{-1}+D_2^{-1})^{-1}$. The inequality $P\ge\kappa W$ makes $J_W$ a supported lower contribution to $J_Q$. Theorem 112.1 estimates that contribution from above; it does not estimate $J_Q$ from above. The full arithmetic probe on this rectangle still tends to one by §§94, 96 and 107. Thus a large coefficient for the particular midpoint low-mode window does not supply its missing signed amplitude, and the rest of the tail metric and $H_1+H_2$ remain material.
+

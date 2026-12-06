@@ -1,0 +1,18 @@
+**Theorem 114.1 (Averaged vanishing on the same sector).** For each frozen $0<a<a_0$ in Theorem 112.1 and for $i=1,2$,
+$$
+\sum_{B\subset C_m}w_i(B)\operatorname{Tr}\xi_{i,B} f(J_{W,B})\longrightarrow0.
+\tag{114.2}
+$$
+The same sector-weighted difference between the inverse traces with baselines $H_{1,B}+H_{2,B}$ and $H_{1,B}+H_{2,B}+J_{W,B}$ tends to zero. For retained nulls these are traces on $Q$; for full nulls use the extension $I_R+U(I_q+H)^{-1}U^*$ of a baseline inverse and the thermal comparison (109.5).
+
+Proof. First restrict to compact typical geometry at fixed $a$ and the closed rectangle (112.1). The coefficient envelopes, the lower eigenvalue bounds for $G,T$, and a strictly positive decay margin are uniform there. Thus (112.7)–(112.8), multiplied by the original $w_i(B)$ and summed, tend to zero, with thermal error at most $n^{-8}/(1-e^{-g_0})$. The inherited geometry and row/common price cancellation leave only vanishing atypical null mass. Every soft probe and every difference of the two ordered inverse traces is bounded in absolute value by one. Exhausting the typical geometry therefore proves the limits with $\sum_Bw_i(B)=1$. If the frames fail to be defined on exceptional finite blocks, extend the auxiliary supported term there by zero; any bounded extension has the same limiting statement. This averaging proves vanishing, without an exponential rate for the unquantified atypical mass. It neither changes the physical block weights nor introduces a new Gaussian law.
+
+For every copy count the original testing requirements remain the two separate inequalities
+$$
+\boxed{\quad 0\le T_m\le I,\qquad
+\operatorname{Tr}\sigma_1^{\otimes m}T_m\le e^{-mI-n(x+c_1)},\qquad
+\operatorname{Tr}\sigma_2^{\otimes m}T_m\le e^{-mI-n(x+c_2)}.\quad}
+\tag{114.3}
+$$
+They imply $\operatorname{Tr}\Omega_{m,c}T_m\le e^{-mI-nx}$ for $\Omega_{m,c}=\tfrac12\sum_je^{nc_j}\sigma_j^{\otimes m}$, but that single weighted inequality does not replace either constraint. The $Q,W$, supported correction and price-relative cuts above are auxiliary comparison and replay objects; no feasible testing effect for (114.3) is asserted for them. In particular an absolute soft-probe error or an unpriced trace-tail estimate does not itself transfer feasibility at either exponentially small full budget. The inherited exact, unnormalized sector risk remains $\max(p_1,p_2)$ by (96.6); no full-experiment risk law follows from (114.2).
+

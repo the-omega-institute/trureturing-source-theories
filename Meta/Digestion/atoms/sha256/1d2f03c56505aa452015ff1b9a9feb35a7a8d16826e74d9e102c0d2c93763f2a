@@ -1,0 +1,29 @@
+**Lemma 109.1 (Exact signed amplitude in both null frames).** Define coordinate matrices and tail maps by
+$$
+\begin{aligned}
+E_j&=U^*\mathcal S_jU,&
+\mathcal A_j&=-R\mathcal S_jUE_j^{-1},&
+D_j&=R(I+\mathcal B_j)R/2\big|_{R\mathcal H},\\
+\kappa&=\|V^*(D_1^{-1}+D_2^{-1})V\|^{-1},&
+Y&=V^*(\mathcal A_1-\mathcal A_2),&
+J_W&=\kappa Y^*Y.
+\end{aligned}
+\tag{109.8}
+$$
+Here $\mathcal A_j:\mathbb C^q\to R\mathcal H$ are the coordinates of (99.2); inverses of $D_j$ act on $R\mathcal H$, and inverses of $E_j$ act on $\mathbb C^q$. With $K_j^{\rm ker}=V_0^*\mathcal S_jF$, one has exactly
+$$
+\boxed{
+Y=-T^{-1/2}\left[
+K_1^{\rm ker}G^{-1/2}E_1^{-1}
+-K_2^{\rm ker}G^{-1/2}E_2^{-1}\right],\qquad
+E_j=G^{-1/2}(F^*\mathcal S_jF)G^{-1/2}.}
+\tag{109.9}
+$$
+All retained levels from both nulls occur in these matrices.
+
+Proof. Since $R\mathcal S_jU=\mathcal S_jU-UE_j$ and $\mathcal A_j$ takes values in $R\mathcal H$, expanding $V^*\mathcal A_j$ gives
+$$
+-T^{-1/2}\big[V_0^*\mathcal S_jUE_j^{-1}-V_0^*U\big].
+$$
+The common $V_0^*U$ term cancels when the second arm is subtracted from the first. Substitute $U=FG^{-1/2}$ to obtain (109.9). This fixes both the leading minus sign and the subtraction between the resolved arms; replacing an arm by its modulus before subtraction does not preserve the identity.
+
