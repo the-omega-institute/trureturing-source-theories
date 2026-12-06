@@ -1,0 +1,24 @@
+## 60. Uniform arbitrary-threshold law and exact sector coefficient
+
+Fix any finite $A\ge0$ before choosing thresholds. The following is one common central projection, fixed throughout the window $|x_1-x_2|\le A$:
+
+$$
+F_m^+=\{J_m>b_{+,m}+A\},\quad
+F_m^-=\{J_m<b_{-,m}-A\},\quad F_m=F_m^+\cup F_m^-.
+\tag{60.1}
+$$
+
+It depends on the known four-state experiment, not the true label. Its pieces are disjoint eventually. Under null $i$ the limiting events are
+
+$$
+F_i^+=\{J_i>b_++A\},\quad F_i^-=\{J_i<b_--A\},\quad
+F_i=F_i^+\cup F_i^-,\qquad J_i=W_{i2}-W_{i1}-h_{i2}+h_{i1}.
+$$
+
+Set $p_i^F=\Pr(F_i)$ and
+
+$$
+\Gamma_i^F(x_1,x_2)=\Pr(F_i^+,W_{i1}\le x_1)+\Pr(F_i^-,W_{i2}\le x_2).
+\tag{60.2}
+$$
+

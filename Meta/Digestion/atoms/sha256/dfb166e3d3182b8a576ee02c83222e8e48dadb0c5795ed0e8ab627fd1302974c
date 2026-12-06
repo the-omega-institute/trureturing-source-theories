@@ -1,0 +1,43 @@
+## 58. Sharp two-sided shell compression at the actual moving angles
+
+This append extends the endpoint sector of §§51 and 54–55. It retains the transverse construction of §§36–40, rather than the different angle ordering of §§29–35. All original hypotheses remain: the real zero-onsite half-line Jacobi reference at inverse temperature 1, hopping $t$ except $0<s<t$ at $(4,5)$, observation on sites 1–2, retention from site 2, and input perturbations in the four onsite fields and first two bonds. Keep the positive-bond analytic inverse branch, faithful collar, $12t<1$, $(12t)^3<y^2$, complementary occupations with $p_+<1/2$, and the original small positive reference displacement. Keep the frozen $a,	au,k,b(a),gamma$ and finite $M$ satisfying both §39 conditions. No new smallness of the frozen $a$ is imposed by §§58–61.
+
+Both inputs and the reference undergo the same deletion $(N,N+1)$. Ordinary Petz recovery uses that cut geometry's reference, exactly as in (115). In particular, with $f(z)=(1+e^z)^{-1}$ and $g_0(x)=\sqrt{x(1-x)}$, its covariance is $D+T(C-D)T^*$, where $T=g_0(D)Eg_0(E^*DE)^{-1}E^*$. The even-cut calibration is unchanged:
+
+$$
+\begin{gathered}
+y=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi},\quad q_N=y^{2(N-4)},\quad
+c=s^2(y/t)(1+y^2),\\
+D_{\max}=\max\{|\Delta A_1^0|,|\Delta A_2^0|,|\Delta_1B_1^0|,|\Delta_2B_2^0|\},\\
+h_N=cq_ND_{\max}+o(q_N),\quad m=m_N=\operatorname{round}(\gamma^2/h_N^4),\quad
+n=\sqrt m,\quad h=m^{-1/4},\\
+\mu_{1j}=I,\quad\mu_{2j}=I+M/n,\quad n\kappa_m^2\to\gamma,\quad
+\theta_i/h\to A_i,\quad\phi_j/h\to B_j,\quad B_1<B_2<\min_iA_i<0.
+\end{gathered}
+$$
+
+Here $nq_N\sim\sqrt{\gamma n}/(cD_{\max})\to\infty$, so this remains outside the five-label identity window (52.5). An additive local-asymptotic-normality error is not used to transport exponentially small costs.
+
+Use every sufficiently large even $N-4$. Retain the actual nonzero physical-site hopping covariances, both nulls, both recovered alternatives, and the complete offsets (54.1), including its eigenvalue and determinant terms. The exact common pattern/Schur blocks, multiplicities, weights, scores, moment bound and CLT are those of (54.2)–(54.3):
+
+$$
+\begin{gathered}
+\rho_i^{\otimes m}|_B=R_i e^{-g_{i,m}^{\rho}K_i^{\rho}}\otimes I_{v_B},\quad
+\sigma_j^{\otimes m}|_B=S_je^{-g_{j,m}K_j}\otimes I_{v_B},\\
+\xi_{i,B}=e^{-g_{i,m}^{\rho}K_i^{\rho}}/Z_{i,d},\quad
+w_i(B)=v_BR_iZ_{i,d},\quad\sum_Bw_i(B)=1,\quad\sum_Bv_BR_i\le1,\\
+\operatorname{Tr}\xi_{i,B}[g_{j,m}(K_j-dt_{ij,m})]^2\le C(1+n).
+\end{gathered}
+\tag{58.1}
+$$
+
+The last bound is uniform in all blocks, including atypical ones; $d\le m$. No spin pinching or replacement of the physical experiment is made.
+
+For $g,r,v>0$ define
+
+$$
+c_g(z)=\frac{(e^z-1)(1-e^{-g})}{1-e^{z-g}},\qquad
+\Psi_g(r,v)=\sup_{z<g}\{zr^2-v^2c_g(z)\}.
+\tag{58.2}
+$$
+

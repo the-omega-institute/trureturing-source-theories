@@ -1,0 +1,71 @@
+## 62. Size of the solved sector within the original analytic family
+
+The result above holds at the original frozen parameters. The following comparison first takes each family's copy limit, then varies $a\downarrow0$ within the already constructed analytic family. It imposes no joint $a,m$ limit and does not retune a frozen experiment.
+
+Keep $t,s,p,\gamma$ fixed and put
+
+$$
+L=K_G-K_R>0,\quad c_0=\frac{\sqrt\gamma}{\Delta|K_R|},\quad
+S=c_0L,\quad T_0=c_0\tau,\quad A_0=c_0K_G,\quad B_0=c_0K_R,\quad u=g/2.
+$$
+
+The physical calibration and §38 give
+
+$$
+D_{\max}=\Delta|K_R|a+O(a^2),\quad A_i=A_0+O(a),\quad B_j=B_0+O(a),\quad
+s_i=S+O(a),\quad v=T_0a+O(a^2),\quad g_1=g-a,\quad g_2=g+a+O(a^2).
+$$
+
+From (58.6), for fixed $r>0$ and nearby positive $g$,
+
+$$
+x=e^{g/2}[1-\sinh(g/2)v/r+O(v^2/r^2)],\qquad
+\Psi_g(r,v)=gr^2-4rv\sinh(g/2)+O(v^2).
+$$
+
+Both rows therefore have the same leading boundary terms:
+
+$$
+\begin{aligned}
+b_+&=\Delta[-2S^2+4ST_0\sinh u]a+O(a^2),\\
+b_-&=\Delta[-2S^2-4ST_0\sinh u]a+O(a^2),\qquad
+p,q\to\Delta gS^2>0.
+\end{aligned}
+\tag{62.1}
+$$
+
+For either original choice $\tau=(u\coth u-1)L/(\kappa J_*)$, $\kappa\in\{2,3\}$, define
+
+$$
+J_*=(\sinh u\cosh u-u)/2,\quad
+R(u)=\frac{u\cosh u-\sinh u}{J_*},\quad
+C=\Delta S^2[1-(2/\kappa)R(u)].
+$$
+
+One has $0<R(u)<1$: the numerator increases from zero; twice the denominator-minus-numerator is
+
+$$
+F(u)=(\cosh u+2)\sinh u-(2\cosh u+1)u,\quad
+F(0)=0,\quad F'(u)=2\sinh u(\sinh u-u)>0.
+$$
+
+Thus $C>0$ and $b_+=-2Ca+O(a^2)<0$ for sufficiently small fixed family members. At $A=0$, the sector contains the entire band $|J_i|<Ca$. For an arbitrary already frozen member, central inclusion uses its exact $b_+$; the theorem does not assume this asymptotic sign at a specified finite $a$.
+
+The complete offset (54.1), with $E_1=-\Delta a+O(a^2)$ and $E_2=\Delta a+O(a^2)$ from (56.5), yields
+
+$$
+\mathbb EJ_i=2\Delta(B_0^2-A_0^2)a+O(a^2),\qquad
+\operatorname{Var}J_i=2Va^2+O(a^3).
+$$
+
+The row-2 common $M$ cancels. For $\nu_0=2\Delta(B_0^2-A_0^2)$,
+
+$$
+\Pr(|J_i|<Ca)\longrightarrow
+\Phi\!\left(\frac{C-\nu_0}{\sqrt{2V}}\right)
+-\Phi\!\left(\frac{-C-\nu_0}{\sqrt{2V}}\right)>0.
+\tag{62.2}
+$$
+
+In contrast, the earlier $A=0$ tails and band adjacent to $p$ have mass tending to zero in this family, since their distances from zero stay positive and $\beta_0\le p/64$. This explains the physical fluctuation scale of the enlargement without changing the actual calibration.
+

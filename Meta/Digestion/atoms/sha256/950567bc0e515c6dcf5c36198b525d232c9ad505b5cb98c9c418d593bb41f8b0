@@ -1,0 +1,17 @@
+## 63. Attribution, independent checks and the unresolved interior
+
+The new input is the two-sided finite norm certificate (58.3), its exact saddle (58.6) and sharp physical shell exponent, the resulting boundaries (59.1)–(59.5), and the uniform exact sector solution (60.3) with its unnormalized coefficient and strict improvements. The physical inverse, common cut-reference calibration, complete entropy offsets, block CLT, reversible quantum reduction, binary phase switch, leakage estimate and spectral-testing reduction are inherited from §§23–28, 36–41 and 50–57. The reversible channel still retains the noncommuting spin carrier. The finite-spin proof of (59.4) is auxiliary and does not introduce freely chosen physical angles.
+
+The authored source is the round-10 jacobi/proof.txt, 28,353 bytes, SHA-256 991da4a5854085397f3f54d4d7bb979f2f778f9d19e22456c253c488edd2f4f6. This appendix was independently checked against main 7f65599f032474631ce2be7d0be76cbc9612afd3 and Theory af0f748319efb0e7acfca23c447b906b0bf96233. The pinned manuscript has 3,468 lines, 319,954 bytes and SHA-256 c8c3efbb7fd0b089af941193fe87e80ea81932b2b19b2ac845e679d611c7c289. Main's physical-Petz-variation and operator-geometric-mean files are structural precedents, not a formal verification of this spin asymptotic.
+
+The submitted deterministic checker and an independent native checker reproduce characteristic and saddle algebra, positive/negative/zero tilt finite tensor compression certificates, boundary separation, the complete-offset cancellation and original small-$a$ sign identities. Independent small-matrix and conditional-Gaussian computations supplement these exact identities. They are not numerical realizations of the physical Jacobi inverse, growing-spin evidence, Lean/kernel verification or official acceptance. No new external research or exhaustive literature-novelty claim is made by this audit.
+
+For every fixed $A$, the remaining interval $b_--A\le J_i\le b_++A$ has strictly positive null mass
+
+$$
+\Phi\!\left(\frac{b_++A-\nu_i}{\sqrt{v_D}}\right)
+-\Phi\!\left(\frac{b_--A-\nu_i}{\sqrt{v_D}}\right)>0.
+$$
+
+Its actual arithmetic-mixture spectrum and the unrestricted full critical coefficient remain unresolved. The lower norm certificate identifies failure of exponential domination by these shrinking shells, not necessity of the sector for any endpoint law. No equality with the continuum weighted-geometric envelope is assumed in the remaining strip. Full-loss consequences here are (61.3)–(61.4); the exact coefficient (60.6) is only for unnormalized sector loss.
+

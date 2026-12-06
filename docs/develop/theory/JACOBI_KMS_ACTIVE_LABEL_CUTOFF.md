@@ -3466,3 +3466,451 @@ This independent audit used exact local commit-object reads, checked the full cu
 The remaining central strip, its unrestricted arithmetic-mixture spectrum, and the exact full critical compound coefficient are not evaluated. The sector losses remain unnormalized throughout, and the full-risk claim is the strict upper-bound improvement (55.3). No new Lean/kernel acceptance, numerical physical realization, full-sequence convergence of the unrestricted critical optimum, or global classical Gaussian replacement is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 58. Sharp two-sided shell compression at the actual moving angles
+
+This append extends the endpoint sector of §§51 and 54–55. It retains the transverse construction of §§36–40, rather than the different angle ordering of §§29–35. All original hypotheses remain: the real zero-onsite half-line Jacobi reference at inverse temperature 1, hopping $t$ except $0<s<t$ at $(4,5)$, observation on sites 1–2, retention from site 2, and input perturbations in the four onsite fields and first two bonds. Keep the positive-bond analytic inverse branch, faithful collar, $12t<1$, $(12t)^3<y^2$, complementary occupations with $p_+<1/2$, and the original small positive reference displacement. Keep the frozen $a,	au,k,b(a),gamma$ and finite $M$ satisfying both §39 conditions. No new smallness of the frozen $a$ is imposed by §§58–61.
+
+Both inputs and the reference undergo the same deletion $(N,N+1)$. Ordinary Petz recovery uses that cut geometry's reference, exactly as in (115). In particular, with $f(z)=(1+e^z)^{-1}$ and $g_0(x)=\sqrt{x(1-x)}$, its covariance is $D+T(C-D)T^*$, where $T=g_0(D)Eg_0(E^*DE)^{-1}E^*$. The even-cut calibration is unchanged:
+
+$$
+\begin{gathered}
+y=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi},\quad q_N=y^{2(N-4)},\quad
+c=s^2(y/t)(1+y^2),\\
+D_{\max}=\max\{|\Delta A_1^0|,|\Delta A_2^0|,|\Delta_1B_1^0|,|\Delta_2B_2^0|\},\\
+h_N=cq_ND_{\max}+o(q_N),\quad m=m_N=\operatorname{round}(\gamma^2/h_N^4),\quad
+n=\sqrt m,\quad h=m^{-1/4},\\
+\mu_{1j}=I,\quad\mu_{2j}=I+M/n,\quad n\kappa_m^2\to\gamma,\quad
+\theta_i/h\to A_i,\quad\phi_j/h\to B_j,\quad B_1<B_2<\min_iA_i<0.
+\end{gathered}
+$$
+
+Here $nq_N\sim\sqrt{\gamma n}/(cD_{\max})\to\infty$, so this remains outside the five-label identity window (52.5). An additive local-asymptotic-normality error is not used to transport exponentially small costs.
+
+Use every sufficiently large even $N-4$. Retain the actual nonzero physical-site hopping covariances, both nulls, both recovered alternatives, and the complete offsets (54.1), including its eigenvalue and determinant terms. The exact common pattern/Schur blocks, multiplicities, weights, scores, moment bound and CLT are those of (54.2)–(54.3):
+
+$$
+\begin{gathered}
+\rho_i^{\otimes m}|_B=R_i e^{-g_{i,m}^{\rho}K_i^{\rho}}\otimes I_{v_B},\quad
+\sigma_j^{\otimes m}|_B=S_je^{-g_{j,m}K_j}\otimes I_{v_B},\\
+\xi_{i,B}=e^{-g_{i,m}^{\rho}K_i^{\rho}}/Z_{i,d},\quad
+w_i(B)=v_BR_iZ_{i,d},\quad\sum_Bw_i(B)=1,\quad\sum_Bv_BR_i\le1,\\
+\operatorname{Tr}\xi_{i,B}[g_{j,m}(K_j-dt_{ij,m})]^2\le C(1+n).
+\end{gathered}
+\tag{58.1}
+$$
+
+The last bound is uniform in all blocks, including atypical ones; $d\le m$. No spin pinching or replacement of the physical experiment is made.
+
+For $g,r,v>0$ define
+
+$$
+c_g(z)=\frac{(e^z-1)(1-e^{-g})}{1-e^{z-g}},\qquad
+\Psi_g(r,v)=\sup_{z<g}\{zr^2-v^2c_g(z)\}.
+\tag{58.2}
+$$
+
+**lemma 58.1 (Finite shell norm certificate and its sharp rate).** Let $P,P'$ be rank-one projections on $\mathbb C^2$ with $0<\operatorname{Tr}(P(I-P'))<1$, and let $K,K'$ be their sums on $\operatorname{Sym}^d(\mathbb C^2)$. Put
+
+$$
+T_z=e^{zP/2}e^{-gP'}e^{zP/2},\quad\nu_z=\lambda_{\max}(T_z).
+$$
+
+For each $t\in(0,1)$ there is a unique real $z$ whose normalized top eigenvector $\psi_z$ satisfies $\langle\psi_z,P\psi_z\rangle=t$. For that $z$, every $w>0$, and $Q=1_{\{|K-dt|\le w\}}$,
+
+$$
+\nu_z^d e^{-zdt-|z|w}\Pr\{|\operatorname{Bin}(d,t)-dt|\le w\}
+\le\|Qe^{-gK'}Q\|\le\nu_z^de^{-zdt+|z|w}.
+\tag{58.3}
+$$
+
+For the actual moving projections, let $u_m=\sin^2(\phi_{2,m}-\phi_{1,m})$, $n u_m\to v^2$, and $n t_m\to r^2$. With the exact finite saddle $z_m$, moving gap $g_m\to g>0$, and $w=n^{3/4}$,
+
+$$
+\log\|Qe^{-g_mK'}Q\|
+=d\log\nu_{z_m}-z_mdt_m+O(n^{3/4})+O(n^{-1/2}),
+\tag{58.4}
+$$
+
+uniformly for $0\le d\le m$. Along every sequence with $d/m\to\Delta$,
+
+$$
+\frac1n\log\|Qe^{-g_mK'}Q\|\longrightarrow-\Delta\Psi_g(r,v).
+\tag{58.5}
+$$
+
+Proof. Symmetric tensor multiplicativity gives
+
+$$
+e^{zK/2}e^{-gK'}e^{zK/2}=\operatorname{Sym}^dT_z,\qquad
+\nu_z^d|\psi_z^{\otimes d}\rangle\langle\psi_z^{\otimes d}|
+\le\operatorname{Sym}^dT_z\le\nu_z^dI.
+$$
+
+Congruence by $e^{-zK/2}$ and compression by $Q$ give the upper bound and a rank-one lower bound. The latter's norm is exactly
+
+$$
+\nu_z^d\mathbb E[e^{-z\operatorname{Bin}(d,t)}1_{\{|\operatorname{Bin}(d,t)-dt|\le w\}}].
+$$
+
+Bounding this exponential on the shell proves (58.3), with either sign of $z$. This is a certificate for the compression's operator norm, rather than one pinched diagonal entry.
+
+In a phase-adjusted basis $P=\operatorname{diag}(0,1)$, write $e^{-gP'}=\begin{pmatrix}a&b\\b&c\end{pmatrix}$ with $b\ne0$. The top vector's low probability is
+
+$$
+t(z)=\frac12\left(1-\frac{a-e^zc}{\sqrt{(a-e^zc)^2+4e^zb^2}}\right),\quad
+t'(z)=\frac{e^zb^2(a+e^zc)}{[(a-e^zc)^2+4e^zb^2]^{3/2}}>0.
+$$
+
+It increases from 0 to 1, and differentiating the congruence gives $(\log\nu_z)'=t(z)$. This proves existence and uniqueness. The stated nonorthogonality condition holds eventually for the actual moving projections.
+
+Direct two-dimensional multiplication gives
+
+$$
+\operatorname{tr}T_z=1+e^{z-g}+u(e^z-1)(1-e^{-g}),\qquad\det T_z=e^{z-g}.
+$$
+
+On compact subsets of $z<g$, the simple top eigenvalue at $u=0$ is 1. Therefore $\log\nu_z=c_g(z)u+O(u^2)$, with the needed $z$ derivatives uniformly controlled. Since
+
+$$
+c_g'(z)=\frac{e^z(1-q)^2}{(1-qe^z)^2},\qquad
+c_g''(z)=\frac{e^z(1-q)^2(1+qe^z)}{(1-qe^z)^3}>0,\quad q=e^{-g},
+$$
+
+the exact saddle converges to the unique solution $c_g'(z)=r^2/v^2$. For $k=r/v$, it is
+
+$$
+x=\frac{2k}{1-q+\sqrt{(1-q)^2+4qk^2}},\quad z_*=2\log x<g,\qquad
+\Psi_g(r,v)=2r^2\log x-rv(x-x^{-1}).
+\tag{58.6}
+$$
+
+Indeed $k=x(1-q)/(1-qx^2)$, so $c_g(z_*)=k(x-x^{-1})$. The strict convexity and the derivative range $(0,\infty)$ prove uniqueness. The saddle is positive, zero or negative according as $r>v$, $r=v$ or $r<v$. Thus $\Psi_g\ge0$, with equality exactly at $r=v$. The implicit-function argument also applies at zero tilt; it uses the actual $t_m,u_m,g_m$.
+
+Because $t_m=O(1/n)$, the binomial variance is at most $Cn$ for every $d\le n^2$. Chebyshev gives shell mass at least $1-Cn^{-1/2}$. Inserting it into (58.3) proves (58.4). Finally $du_m/n\to\Delta v^2$ and $dt_m/n\to\Delta r^2$, which prove (58.5). $\square$
+
+## 59. Exact finite compression boundaries and their separation
+
+Write $s_i=A_i-B_1$ and $v=B_2-B_1$, so $s_i>v>0$. For endpoint 1 use the exact saddle for $(P_{1,m},P_{2,m},g_{2,m},t_{i1,m})$; for endpoint 2 use that for $(P_{2,m},P_{1,m},g_{1,m},t_{i2,m})$. Denote them by $z_{ij,m}$ and their top eigenvalues by $\nu_{ij,m}$. Define actual functions of each block by
+
+$$
+\begin{aligned}
+D^*_{ij,m}&=\frac dn(z_{ij,m}t_{ij,m}-\log\nu_{ij,m}),\\
+b_{+,m}&=\max_i(H_{i1,m}-D^*_{i1,m}),&
+b_{-,m}&=\min_i(D^*_{i2,m}-H_{i2,m}).
+\end{aligned}
+\tag{59.1}
+$$
+
+Under either true null these converge in probability to
+
+$$
+\begin{aligned}
+b_+&=\max_i b_{i,+},&b_{i,+}&=h_{i1}-\Delta\Psi_{g_2}(s_i,v),\\
+b_-&=\min_i b_{i,-},&b_{i,-}&=\Delta\Psi_{g_1}(s_i-v,v)-h_{i2}.
+\end{aligned}
+\tag{59.2}
+$$
+
+For budgets $x_1=x+r/2$, $x_2=x-r/2$, set $c_1=r/2$, $c_2=-r/2$ and use the actual whole-power sum $\Omega_{m,c}$ of (54.7). If $a_{ij}=e^{nc_j}S_je^{-dg_{j,m}t_{ij,m}}$, the competing summands' sharp shell ratios are
+
+$$
+\begin{aligned}
+\frac1n\log\frac{\|Q_{i1}e^{nc_2}X_2Q_{i1}\|}{a_{i1}}
+&=H_{i1,m}-D^*_{i1,m}-J_m-r+o(1),\\
+\frac1n\log\frac{\|Q_{i2}e^{nc_1}X_1Q_{i2}\|}{a_{i2}}
+&=H_{i2,m}-D^*_{i2,m}+J_m+r+o(1).
+\end{aligned}
+\tag{59.3}
+$$
+
+The errors are uniform in blocks and bounded $r$. A strictly negative limiting exponent gives exponential suppression; a strictly positive one gives exponential growth of that compression norm. This is sharpness of the shell criterion. Growth of the shell norm alone does not establish failure of a null spectral law.
+
+**lemma 59.1 (Separated common boundaries).** For $g,r,v>0$,
+
+$$
+0\le\Psi_g(r,v)\le g(r-v)^2.
+\tag{59.4}
+$$
+
+Consequently, with $p=\max_i h_{i1}$ and $q=\max_i h_{i2}$,
+
+$$
+\begin{gathered}
+b_{i,+}\ge h_{i1}-h_{i2},\qquad
+b_{i,-}\le\Delta g_1(s_i-2v)^2-h_{i2}<h_{i1}-h_{i2},\\
+b_{i,+}-b_{i,-}\ge4\Delta g_1v(s_i-v)>0,\qquad
+-q\le b_-<b_+<p.
+\end{gathered}
+\tag{59.5}
+$$
+
+Proof. For the upper bound in (59.4) take an auxiliary finite spin with angles $0,v/\sqrt n$ and a coherent vector at $r/\sqrt n$, with $d=\lfloor\Delta n^2\rfloor$. Its $K$ distribution is binomial. The shell $|K-d\sin^2(r/\sqrt n)|\le n^{3/4}$ discards squared norm at most $2e^{-c\sqrt n}$ by the elementary binomial exponential-moment bound. Indeed the centered log moment is at most $Cdt\lambda^2$ for $|\lambda|\le1$; take $\lambda$ of order $n^{-1/4}$. Projection and normalization change the $K'$ expectation by $o(1)$ since $\|K'\|\le d$. The normalized expectation divided by $n$ tends to $\Delta(r-v)^2$. Scalar Jensen on the spectral distribution of $K'$ gives a Rayleigh lower bound $e^{-g\langle K'\rangle}$. Comparing with (58.5) proves (59.4). This auxiliary proof of a universal inequality changes no physical label.
+
+Apply (59.4) at $r=s_i$ and $r=s_i-v$. Subtraction uses $s_i^2-(s_i-2v)^2=4v(s_i-v)>0$. Nonnegativity of the rates gives $b_-\ge-q$; $s_i>v$ gives strictly positive $\Psi_{g_2}(s_i,v)$, hence $b_+<p$. The finite boundaries are ordered eventually for every $d>0$: their differences factor as $d/n$ times one-copy quantities, whose products with $n$ have the strict limits just proved. When $d=0$ both boundaries are zero. $\square$
+
+## 60. Uniform arbitrary-threshold law and exact sector coefficient
+
+Fix any finite $A\ge0$ before choosing thresholds. The following is one common central projection, fixed throughout the window $|x_1-x_2|\le A$:
+
+$$
+F_m^+=\{J_m>b_{+,m}+A\},\quad
+F_m^-=\{J_m<b_{-,m}-A\},\quad F_m=F_m^+\cup F_m^-.
+\tag{60.1}
+$$
+
+It depends on the known four-state experiment, not the true label. Its pieces are disjoint eventually. Under null $i$ the limiting events are
+
+$$
+F_i^+=\{J_i>b_++A\},\quad F_i^-=\{J_i<b_--A\},\quad
+F_i=F_i^+\cup F_i^-,\qquad J_i=W_{i2}-W_{i1}-h_{i2}+h_{i1}.
+$$
+
+Set $p_i^F=\Pr(F_i)$ and
+
+$$
+\Gamma_i^F(x_1,x_2)=\Pr(F_i^+,W_{i1}\le x_1)+\Pr(F_i^-,W_{i2}\le x_2).
+\tag{60.2}
+$$
+
+**theorem 60.1 (Exact common-effect sector solution).** For the original two separate costs and the unnormalized sector risk
+
+$$
+\Pi_m^F(x_1,x_2)=
+\inf_{\substack{0\le T\le I\\\operatorname{Tr}(\sigma_j^{\otimes m}T)\le e^{-mI-nx_j},\ j=1,2}}
+\max_i\operatorname{Tr}\rho_i^{\otimes m}F_m(I-T),
+$$
+
+one has
+
+$$
+\sup_{|x_1-x_2|\le A}\left|\Pi_m^F(x_1,x_2)-\max_i\Gamma_i^F(x_1,x_2)\right|\longrightarrow0.
+\tag{60.3}
+$$
+
+The common offset ranges over all of $\mathbb R$. At each pair one common projection satisfies both costs and attains the upper limit; the converse holds for arbitrary collective effects.
+
+Proof. Keep $r=x_1-x_2$, $x=(x_1+x_2)/2$, $c=(r/2,-r/2)$ and $L=mI+nx$. On $F_m^+$ first discard the boundary slab $0<J_m-b_{+,m}-A\le\delta$. For null $i$ put $U=g_{1,m}(K_1-dt_{i1,m})$ and $Q=1_{\{|U|\le zn/2\}}$. The upper bound underlying (58.3), now with shell width $zn/(2g_{1,m})$, gives
+
+$$
+\frac{\|Qe^{nc_2}X_2Q\|}{a_{i1}}
+\le\exp\!\left(n[H_{i1,m}-D^*_{i1,m}-J_m-r+|z_{i1,m}|z/(2g_{1,m})]\right)
+\le e^{-n\delta/2}
+$$
+
+for sufficiently small fixed $z>0$, uniformly over blocks and $|r|\le A$. The exact saddles stay bounded and gaps stay bounded away from zero. On $F_m^-$ the analogous estimate uses endpoint 2 and $z_{i2,m}$, including negative saddles.
+
+For $\Omega=(ae^{-U}+B)/2$, $B\ge0$, $Q=1_{\{|U|\le w/2\}}$, and $QBQ\le aQ$, the leakage bound (54.10) is
+
+$$
+\operatorname{Tr}\xi\,1_{\{|\log a-\log\Omega|>w\}}
+\le16\operatorname{Tr}(\xi U^2)/w^2+6e^{-w/2}.
+\tag{60.4}
+$$
+
+For precision, the lower spectral tail's squared overlap with $Q$ is at most $2e^{-w/2}$ from $\Omega\ge ae^{-w/2}Q/2$. For the upper tail, compress $\Omega\ge ae^w1_{\{\Omega>ae^w\}}$ and use $Q\Omega Q\le a(e^{w/2}+1)Q/2$ to obtain overlap at most $e^{-w/2}$. Split each tail times $\sqrt\xi$ through $Q$ and $I-Q$, and use $\operatorname{Tr}\xi(I-Q)\le4\operatorname{Tr}(\xi U^2)/w^2$. No ordering of spectral projections of different operators is used.
+
+By (58.1) and $w=zn$, the actual score $(\log R_i-\log\Omega_{m,c,B}-mI)/n$ lies within $z$ of $Q_{i1,m}-c_1$ on the positive sector and $Q_{i2,m}-c_2$ on the negative sector, except for conditional null mass $O(1/(z^2n))+6e^{-zn/2}$. Average with the true weights $w_i(B)$; no block-count multiplier appears.
+
+The discarded slabs have limiting upper mass $O(\delta)$ because $J_i$ is a nondegenerate Gaussian. Joint convergence (54.3), convergence of (59.1), and zero boundary masses give convergence of the endpoint sub-CDFs and their total masses. A finite threshold grid on a compact interval, monotonicity, and the converging tail masses give uniform convergence on the entire real threshold line. Each limiting threshold increment $z$ changes such a sub-CDF by at most $z/\sqrt{2\pi\Sigma_{jj}}$. Substitution of $x+c_j$ therefore preserves uniformity over all real $x$ and $|r|\le A$. Take $m\to\infty$, then $z\downarrow0$ at fixed $\delta$, then $\delta\downarrow0$. This proves the uniform weighted-mixture spectral sub-CDF limit (60.2) on all of $F_m$.
+
+For the testing step use, on every retained block, the union over $i=1,2$ of
+
+$$
+1_{\{\log R_i(B)-\log\Omega_{m,c,B}\ge L+\log(4(m+1))\}}.
+\tag{60.5}
+$$
+
+These projections commute: they are spectral projections of one matrix with scalar thresholds. The mixture cost of each branch is at most $e^{-L}/4$, using spin rank $d+1\le m+1$ and $\sum_Bv_BR_i\le1$. Their union costs at most $e^{-L}/2$. Since $e^{nc_j}\sigma_j^{\otimes m}\le2\Omega_{m,c}$, the common projection satisfies each original cost separately. Its rowwise rejection is at most its own branch sub-CDF.
+
+Conversely, common central pinching preserves all costs and sector losses. For row $i$ let $P\le F_m$ be the blockwise projection onto $\log R_i-\log\Omega_{m,c,B}\le L-u$. On $P$, $\Omega_{m,c,B}\ge R_ie^{-L+u}P$ and $\rho_i|_B\le R_iI$, so the total compressed accepted null mass is at most $e^{-u}$. Split the accepted sector mass through $P$ and $F_m-P$ using Hilbert–Schmidt Cauchy–Schwarz. It is at most $\operatorname{Tr}\rho_i^{\otimes m}(F_m-P)+2e^{-u/2}+e^{-u}$. Thus, writing the actual weighted-mixture sector sub-CDF as $F_{i,m}^{c,F}$,
+
+$$
+\begin{aligned}
+\max_iF_{i,m}^{c,F}(x-u/n)-2e^{-u/2}-e^{-u}
+&\le\Pi_m^F(x+c_1,x+c_2)\\
+&\le\max_iF_{i,m}^{c,F}(x+\log(4(m+1))/n).
+\end{aligned}
+$$
+
+Take $1\ll u\ll n$ and use the uniform spectral limit. This proves (60.3). $\square$
+
+For fixed $c=(c_1,c_2)$, $|c_1-c_2|\le A$, define the actual sector exponent
+
+$$
+H_m^F(c,\epsilon)=-\log
+\min_{\substack{0\le T\le I\\\max_i\operatorname{Tr}\rho_i^{\otimes m}F_m(I-T)\le\epsilon}}
+\max_j e^{nc_j}\operatorname{Tr}\sigma_j^{\otimes m}T.
+$$
+
+For $0<\epsilon<\max_i p_i^F$, its exact coefficient is the unique finite $y$ with
+
+$$
+\max_i\Gamma_i^F(y+c_1,y+c_2)=\epsilon,\qquad
+H_m^F(c,\epsilon)=mI+ny+o(n).
+\tag{60.6}
+$$
+
+A common component of $c$ merely translates $x$. The strict crossing used here follows from the Gaussian formula below. This is a sector coefficient, with unnormalized loss.
+
+## 61. Gaussian evaluation, strict label activity and improvement of §55
+
+Keep $\mu_i,v_D,s_0,b_i(t),f_i(t)$ from (54.11) and put
+
+$$
+t_i^+=b_++A+h_{i2}-h_{i1},\qquad t_i^-=b_--A+h_{i2}-h_{i1},\qquad
+\nu_i=\mu_i-h_{i2}+h_{i1}.
+$$
+
+Conditioning on $W_{i2}-W_{i1}=t$ gives
+
+$$
+\begin{aligned}
+\Gamma_i^F(x_1,x_2)
+&=\int_{t_i^+}^{\infty}\Phi\!\left(\frac{x_1-b_i(t)}{s_0}\right)f_i(t)\,dt
++\int_{-\infty}^{t_i^-}\Phi\!\left(\frac{x_2-t-b_i(t)}{s_0}\right)f_i(t)\,dt,\\
+p_i^F&=\Phi\!\left(\frac{b_--A-\nu_i}{\sqrt{v_D}}\right)
++1-\Phi\!\left(\frac{b_++A-\nu_i}{\sqrt{v_D}}\right).
+\end{aligned}
+\tag{61.1}
+$$
+
+Both tail integration masses are positive and $0<p_i^F<1$. Each threshold derivative is strictly positive, with integrable domination $f_i(t)/(\sqrt{2\pi}s_0)$. Along a common offset, the continuous strictly increasing maximum ranges from 0 to $\max_i p_i^F$, proving the unique crossing in (60.6). In particular its positive infinite-threshold limit is sector mass, rather than 1.
+
+**proposition 61.1 (Both actual costs are strictly active).** With only actual alternative $j$, the common-two-null sector risk limit is $B_j^F(t)=\max_i\Pr(F_i,W_{ij}\le t)$. For every finite pair with $|x_1-x_2|\le A$,
+
+$$
+\max_i\Gamma_i^F(x_1,x_2)>\max\{B_1^F(x_1),B_2^F(x_2)\}.
+\tag{61.2}
+$$
+
+Proof. The one-endpoint moment and common spectral-union argument prove the binary sector limit without any endpoint selection. By (59.5), $W_{i2}-W_{i1}>A$ on $F_i^+$ and $W_{i2}-W_{i1}<-A$ on $F_i^-$. Rowwise subtraction therefore gives precisely the positive events
+
+$$
+\begin{aligned}
+\Gamma_i^F-\Pr(F_i,W_{i1}\le x_1)&=\Pr(F_i^-,W_{i2}\le x_2,W_{i1}>x_1)>0,\\
+\Gamma_i^F-\Pr(F_i,W_{i2}\le x_2)&=\Pr(F_i^+,W_{i1}\le x_1,W_{i2}>x_2)>0.
+\end{aligned}
+$$
+
+Each contains a nonempty open set, and $\Sigma>0$ gives positive Gaussian density. Choose a row maximizing the corresponding binary risk to obtain (61.2). The strict crossing then makes (60.6) strictly smaller than both binary sector coefficients after subtracting their respective offsets. No gap uniform in divergent thresholds is claimed. $\square$
+
+For full loss, reject the complement of $F_m$ and use (60.5). The exact rowwise added loss is $1-\operatorname{Tr}\rho_i^{\otimes m}F_m$, so
+
+$$
+\limsup_m\Pi_m^{\rm full}(x_1,x_2)
+\le U_{\rm opt}(x_1,x_2):=\max_i[1-p_i^F+\Gamma_i^F(x_1,x_2)].
+\tag{61.3}
+$$
+
+This bound strictly improves the full upper bound in (55.3) at every finite pair in its original window. Indeed retain its $0\le A\le4\beta_0$ and $\eta>0$. The fixed tilt of §51 obeys
+
+$$
+\Delta[\zeta s_i^2-c_{g_2}(\zeta)v^2]>\kappa_0\ge64\beta_0.
+$$
+
+Optimization in (58.2) gives $b_+<p-64\beta_0$ and $b_-\ge-q$. The old limiting sectors $\{J_i>p+A+\eta\}$, $\{J_i<-q-A-\eta\}$ and $\{p-2\beta_0<J_i<p-\beta_0\}$ all lie in $F_i$, with the same endpoint selection. The additional band
+
+$$
+\mathcal H_i=\{p-3\beta_0<J_i<p-2\beta_0\}
+$$
+
+lies in $F_i^+$ outside the old sector and inside $(-q,p)$. Its mass is positive. With $U_{55}$ denoting exactly the first upper bound of (55.3), rowwise subtraction yields
+
+$$
+U_{\rm opt}(x_1,x_2)
+\le U_{55}(x_1,x_2)-\min_i\Pr(\mathcal H_i,W_{i1}>x_1)<U_{55}(x_1,x_2).
+\tag{61.4}
+$$
+
+Conditional on $J_i$, the first score has residual variance $s_0^2>0$, so both row gains are positive for finite $x_1$. Taking the minimum before the maximum proves the strict improvement for both nulls. This does not replace the binary phase boundary of §56 or remove either compound cost.
+
+## 62. Size of the solved sector within the original analytic family
+
+The result above holds at the original frozen parameters. The following comparison first takes each family's copy limit, then varies $a\downarrow0$ within the already constructed analytic family. It imposes no joint $a,m$ limit and does not retune a frozen experiment.
+
+Keep $t,s,p,\gamma$ fixed and put
+
+$$
+L=K_G-K_R>0,\quad c_0=\frac{\sqrt\gamma}{\Delta|K_R|},\quad
+S=c_0L,\quad T_0=c_0\tau,\quad A_0=c_0K_G,\quad B_0=c_0K_R,\quad u=g/2.
+$$
+
+The physical calibration and §38 give
+
+$$
+D_{\max}=\Delta|K_R|a+O(a^2),\quad A_i=A_0+O(a),\quad B_j=B_0+O(a),\quad
+s_i=S+O(a),\quad v=T_0a+O(a^2),\quad g_1=g-a,\quad g_2=g+a+O(a^2).
+$$
+
+From (58.6), for fixed $r>0$ and nearby positive $g$,
+
+$$
+x=e^{g/2}[1-\sinh(g/2)v/r+O(v^2/r^2)],\qquad
+\Psi_g(r,v)=gr^2-4rv\sinh(g/2)+O(v^2).
+$$
+
+Both rows therefore have the same leading boundary terms:
+
+$$
+\begin{aligned}
+b_+&=\Delta[-2S^2+4ST_0\sinh u]a+O(a^2),\\
+b_-&=\Delta[-2S^2-4ST_0\sinh u]a+O(a^2),\qquad
+p,q\to\Delta gS^2>0.
+\end{aligned}
+\tag{62.1}
+$$
+
+For either original choice $\tau=(u\coth u-1)L/(\kappa J_*)$, $\kappa\in\{2,3\}$, define
+
+$$
+J_*=(\sinh u\cosh u-u)/2,\quad
+R(u)=\frac{u\cosh u-\sinh u}{J_*},\quad
+C=\Delta S^2[1-(2/\kappa)R(u)].
+$$
+
+One has $0<R(u)<1$: the numerator increases from zero; twice the denominator-minus-numerator is
+
+$$
+F(u)=(\cosh u+2)\sinh u-(2\cosh u+1)u,\quad
+F(0)=0,\quad F'(u)=2\sinh u(\sinh u-u)>0.
+$$
+
+Thus $C>0$ and $b_+=-2Ca+O(a^2)<0$ for sufficiently small fixed family members. At $A=0$, the sector contains the entire band $|J_i|<Ca$. For an arbitrary already frozen member, central inclusion uses its exact $b_+$; the theorem does not assume this asymptotic sign at a specified finite $a$.
+
+The complete offset (54.1), with $E_1=-\Delta a+O(a^2)$ and $E_2=\Delta a+O(a^2)$ from (56.5), yields
+
+$$
+\mathbb EJ_i=2\Delta(B_0^2-A_0^2)a+O(a^2),\qquad
+\operatorname{Var}J_i=2Va^2+O(a^3).
+$$
+
+The row-2 common $M$ cancels. For $\nu_0=2\Delta(B_0^2-A_0^2)$,
+
+$$
+\Pr(|J_i|<Ca)\longrightarrow
+\Phi\!\left(\frac{C-\nu_0}{\sqrt{2V}}\right)
+-\Phi\!\left(\frac{-C-\nu_0}{\sqrt{2V}}\right)>0.
+\tag{62.2}
+$$
+
+In contrast, the earlier $A=0$ tails and band adjacent to $p$ have mass tending to zero in this family, since their distances from zero stay positive and $\beta_0\le p/64$. This explains the physical fluctuation scale of the enlargement without changing the actual calibration.
+
+## 63. Attribution, independent checks and the unresolved interior
+
+The new input is the two-sided finite norm certificate (58.3), its exact saddle (58.6) and sharp physical shell exponent, the resulting boundaries (59.1)–(59.5), and the uniform exact sector solution (60.3) with its unnormalized coefficient and strict improvements. The physical inverse, common cut-reference calibration, complete entropy offsets, block CLT, reversible quantum reduction, binary phase switch, leakage estimate and spectral-testing reduction are inherited from §§23–28, 36–41 and 50–57. The reversible channel still retains the noncommuting spin carrier. The finite-spin proof of (59.4) is auxiliary and does not introduce freely chosen physical angles.
+
+The authored source is the round-10 jacobi/proof.txt, 28,353 bytes, SHA-256 991da4a5854085397f3f54d4d7bb979f2f778f9d19e22456c253c488edd2f4f6. This appendix was independently checked against main 7f65599f032474631ce2be7d0be76cbc9612afd3 and Theory af0f748319efb0e7acfca23c447b906b0bf96233. The pinned manuscript has 3,468 lines, 319,954 bytes and SHA-256 c8c3efbb7fd0b089af941193fe87e80ea81932b2b19b2ac845e679d611c7c289. Main's physical-Petz-variation and operator-geometric-mean files are structural precedents, not a formal verification of this spin asymptotic.
+
+The submitted deterministic checker and an independent native checker reproduce characteristic and saddle algebra, positive/negative/zero tilt finite tensor compression certificates, boundary separation, the complete-offset cancellation and original small-$a$ sign identities. Independent small-matrix and conditional-Gaussian computations supplement these exact identities. They are not numerical realizations of the physical Jacobi inverse, growing-spin evidence, Lean/kernel verification or official acceptance. No new external research or exhaustive literature-novelty claim is made by this audit.
+
+For every fixed $A$, the remaining interval $b_--A\le J_i\le b_++A$ has strictly positive null mass
+
+$$
+\Phi\!\left(\frac{b_++A-\nu_i}{\sqrt{v_D}}\right)
+-\Phi\!\left(\frac{b_--A-\nu_i}{\sqrt{v_D}}\right)>0.
+$$
+
+Its actual arithmetic-mixture spectrum and the unrestricted full critical coefficient remain unresolved. The lower norm certificate identifies failure of exponential domination by these shrinking shells, not necessity of the sector for any endpoint law. No equality with the continuum weighted-geometric envelope is assumed in the remaining strip. Full-loss consequences here are (61.3)–(61.4); the exact coefficient (60.6) is only for unnormalized sector loss.
+
+## 追加锚（本行以下为增补区）
