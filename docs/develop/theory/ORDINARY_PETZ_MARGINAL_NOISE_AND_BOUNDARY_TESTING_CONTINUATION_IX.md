@@ -2852,3 +2852,163 @@ using $k(\log n)=\sqrt n\log n/(n-1)$, $\log 2>69/100$, $\sqrt{512}>22$, and $\l
 The proof applies the same actual logistic integral as Theorem 736.1. It uses the spectral correlation between two centered phases and the shared endpoint energy budget of the two source columns. A single GPT Pro review checked the polynomial comparison and the spectral split. The unrestricted coefficient-six question remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 740. A spectral refinement of the centered selected-column bound
+
+Keep the opposite-pair coordinates of §§735 and 738. Thus the selected block lies in the larger-source-eigenvalue column, its centered endpoint is $N=(1-x)A_0+(1-y)B_0$, and the centered energy of the full pair is
+
+$$
+E_c=2(1-x^2)a^2+(1-y^2)(h^2+h'^2)b^2+2(z-xy)(h+h')R,
+\qquad |R|\le ab.
+$$
+
+**Lemma 740.1 (Spectrally refined centered column estimate).** If $0\le x,y\le1/3$, then
+
+$$
+\|N\|_2^2\le\frac{3-x}{2}E_c.
+$$
+
+Put $\lambda=(3-x)/2$ and set
+
+$$
+\begin{aligned}
+A&=2\lambda(1-x^2)-(1-x)^2,
+&B&=\lambda(1-y^2)-(1-y)^2,\\
+C&=\lambda(1-y^2),
+&r&=2\lambda(z-xy),\\
+l&=r-2(1-x)(1-y).
+\end{aligned}
+$$
+
+The exact expansion is
+
+$$
+\lambda E_c-\|N\|_2^2
+=Aa^2+(Bh^2+Ch'^2)b^2+(lh+rh')R.
+$$
+
+The factorizations
+
+$$
+A=(1-x)(2+3x-x^2),\qquad
+B=\frac{1-y}{2}\bigl[(1-x)+(5-x)y\bigr],\qquad
+C=\frac{3-x}{2}(1-y^2)
+$$
+
+show that $A,B,C>0$ on the stated square. The rank-one projection geometry in §738 gives
+
+$$
+0\le z\le Z:=1-(x-y)^2.
+$$
+
+For $F(z)=4ABC-l^2C-r^2B$ one has $F''(z)=-8\lambda^2(B+C)<0$. Its exact endpoint identities are
+
+$$
+\begin{aligned}
+F(0)&=(3-x)^2(1-y)P,\\
+F(Z)&=(x-y)^2F(0),\\
+P&=x\bigl((1-x)^2-y^2\bigr)
+ +(4-x)y(1-x^2-y^2).
+\end{aligned}
+$$
+
+Here $(1-x)^2-y^2\ge1/3$ and $1-x^2-y^2\ge7/9$, so $P\ge0$. Concavity therefore gives $F(z)\ge0$ throughout the physical interval. Since $B,C>0$, weighted Cauchy–Schwarz gives
+
+$$
+|lh+rh'|^2
+\le\left(\frac{l^2}{B}+\frac{r^2}{C}\right)(Bh^2+Ch'^2)
+\le4A(Bh^2+Ch'^2).
+$$
+
+Using $|R|\le ab$ in the expansion yields
+
+$$
+\lambda E_c-\|N\|_2^2
+\ge\left(\sqrt A\,a-\sqrt{Bh^2+Ch'^2}\,b\right)^2\ge0.
+$$
+
+No division by $E_c$ occurs. Vanishing cells and coincident phases, including $z=1$ and $x=y$, are included. $\square$
+
+## 741. A uniform upper coefficient of ten
+
+**Theorem 741.1 (Uniform rank-two ordinary Petz bound with coefficient ten).** Let $\Phi$ be a finite-dimensional CPTP map and let $\rho,\sigma$ be densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ and $\operatorname{rank}\Phi(\sigma)\le2$. Put $P=\Phi(\rho)$, $Q=\Phi(\sigma)$ and use the actual ordinary Petz return
+
+$$
+\widehat\rho=\sigma^{1/2}\Phi^*(Q^{-1/2}PQ^{-1/2})\sigma^{1/2},
+$$
+
+where the inverse is taken on $\operatorname{supp}Q$. For the full trace error $e=\|\rho-\widehat\rho\|_1$ and Umegaki loss $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$,
+
+$$
+e^2\le10\Delta.
+$$
+
+The estimate allows arbitrary source and environment dimensions and singular joint roots.
+
+First suppose both retained marginals have rank two and $\Delta>0$. Use $p_0\ge p_1>0$, $q_0\ge q_1>0$ and the column difference $D=S-T$ of §735. Set
+
+$$
+u=\log(p_0/p_1),\qquad x=k(u),\qquad
+y=k(\log(q_0/q_1)),\qquad c=\max(x,y).
+$$
+
+The full squared endpoint budget of §739 is
+
+$$
+\|D_0\|_2^2+\|D_1\|_2^2\le K\Delta,
+\qquad K\le2+1/\sqrt2,\qquad K\le\frac{3+c}{1+c}.
+$$
+
+If $c\ge1/3$, the full trace comparison gives $e^2\le4K\Delta\le10\Delta$.
+
+Suppose $c<1/3$. In each opposite pair let $M$ be its constant mean and $M_0$ its selected component. Lemma 740.1 and Cauchy–Schwarz give
+
+$$
+\|M_0+N\|_2^2
+\le\bigl(\|M\|_2+\sqrt\lambda\sqrt{E_c}\bigr)^2
+\le(1+\lambda)(\|M\|_2^2+E_c).
+$$
+
+Summing the two selected cells and applying the supported Fourier integral therefore gives
+
+$$
+\|D_0\|_2^2\le A_*\Delta,
+\qquad A_*=1+\lambda=\frac{5-x}{2}\ge\frac73.
+$$
+
+Take $L=2/5$. Since
+
+$$
+K\le2+\frac1{\sqrt2}<\frac73+\frac25\le A_*+L,
+$$
+
+the shared-budget scalar argument of §739, with the actual smaller population $p_1$, gives
+
+$$
+\frac{e}{2\sqrt\Delta}
+\le\sqrt{A_*}+\sqrt{p_1L}.
+$$
+
+The kernel $k$ strictly decreases on the positive half-line. Also $k(4)=4/(\exp(2)-\exp(-2))>4/9>1/3$, using $\exp(1)<3$. Thus $x<1/3$ implies $u>4$. The exact logistic formula gives
+
+$$
+x=\frac{u\exp(-u/2)}{1-\exp(-u)},\qquad
+p_1=\frac1{1+\exp(u)}\le\exp(-u)
+\le\frac{x^2}{u^2}<\frac{x^2}{16}.
+$$
+
+Finally $A_*\le5/2$ and
+
+$$
+\sqrt{p_1L}<\frac{x}{\sqrt{40}}
+\le\frac{x}{2(\sqrt{5/2}+\sqrt{A_*})}
+=\sqrt{5/2}-\sqrt{A_*}.
+$$
+
+Substitution gives $e/(2\sqrt\Delta)\le\sqrt{5/2}$ and hence $e^2\le10\Delta$.
+
+If the retained source has rank one, the supported rank-one endpoint bound used in §739 is $\|S-T\|_2^2\le2\Delta$. Together with $e\le2\|S-T\|_2$ it gives $e^2\le8\Delta$. Support inclusion forces this case when the retained reference has rank one. For $\Delta=0$, the applicable supported endpoint bound forces $S=T$ and therefore $e=0$. $\square$
+
+These are repo-derived refinements of §§735 and 738–739 at Theory revision `fd2b9512d8ca51461b0de77028f425d2d278c5bc`, using the owner-supplied derivation. Following the theory-volume-template append convention, the single Codex CLI implementation seat prepared the manuscript and replayed the polynomial identities and scalar reductions by local exact arithmetic. The optimal uniform coefficient and the coefficient-six question remain open.
+
+## 追加锚（本行以下为增补区）

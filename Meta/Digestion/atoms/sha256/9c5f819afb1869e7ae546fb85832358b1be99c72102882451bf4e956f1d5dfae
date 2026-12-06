@@ -1,0 +1,67 @@
+**Lemma 740.1 (Spectrally refined centered column estimate).** If $0\le x,y\le1/3$, then
+
+$$
+\|N\|_2^2\le\frac{3-x}{2}E_c.
+$$
+
+Put $\lambda=(3-x)/2$ and set
+
+$$
+\begin{aligned}
+A&=2\lambda(1-x^2)-(1-x)^2,
+&B&=\lambda(1-y^2)-(1-y)^2,\\
+C&=\lambda(1-y^2),
+&r&=2\lambda(z-xy),\\
+l&=r-2(1-x)(1-y).
+\end{aligned}
+$$
+
+The exact expansion is
+
+$$
+\lambda E_c-\|N\|_2^2
+=Aa^2+(Bh^2+Ch'^2)b^2+(lh+rh')R.
+$$
+
+The factorizations
+
+$$
+A=(1-x)(2+3x-x^2),\qquad
+B=\frac{1-y}{2}\bigl[(1-x)+(5-x)y\bigr],\qquad
+C=\frac{3-x}{2}(1-y^2)
+$$
+
+show that $A,B,C>0$ on the stated square. The rank-one projection geometry in §738 gives
+
+$$
+0\le z\le Z:=1-(x-y)^2.
+$$
+
+For $F(z)=4ABC-l^2C-r^2B$ one has $F''(z)=-8\lambda^2(B+C)<0$. Its exact endpoint identities are
+
+$$
+\begin{aligned}
+F(0)&=(3-x)^2(1-y)P,\\
+F(Z)&=(x-y)^2F(0),\\
+P&=x\bigl((1-x)^2-y^2\bigr)
+ +(4-x)y(1-x^2-y^2).
+\end{aligned}
+$$
+
+Here $(1-x)^2-y^2\ge1/3$ and $1-x^2-y^2\ge7/9$, so $P\ge0$. Concavity therefore gives $F(z)\ge0$ throughout the physical interval. Since $B,C>0$, weighted Cauchy–Schwarz gives
+
+$$
+|lh+rh'|^2
+\le\left(\frac{l^2}{B}+\frac{r^2}{C}\right)(Bh^2+Ch'^2)
+\le4A(Bh^2+Ch'^2).
+$$
+
+Using $|R|\le ab$ in the expansion yields
+
+$$
+\lambda E_c-\|N\|_2^2
+\ge\left(\sqrt A\,a-\sqrt{Bh^2+Ch'^2}\,b\right)^2\ge0.
+$$
+
+No division by $E_c$ occurs. Vanishing cells and coincident phases, including $z=1$ and $x=y$, are included. $\square$
+
