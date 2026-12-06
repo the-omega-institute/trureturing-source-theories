@@ -1,0 +1,56 @@
+## 369. Rational lower interpolation in the spectral masses
+
+Writing $u=h^3$, $v=s^3$, the function
+$$
+                 (1+u+v)\log(1+u+v)-u\log u-v\log v
+$$
+is concave jointly in $(u,v)$. Its interior Hessian has quadratic form
+$$
+ \frac{(a+b)^2}{1+u+v}-\frac{a^2}{u}-\frac{b^2}{v}\le0
+$$
+by Cauchy--Schwarz; continuity includes $v=0$. Thus $C$ of (368.1)
+is separately concave in the two masses. For any closed root rectangle
+$R=[h_0,h_1]\times[s_0,s_1]$, define nonnegative weights
+$$
+\begin{gathered}
+ w_0(h)=\frac{h_1^3-h^3}{h_1^3-h_0^3},\quad
+ w_1(h)=\frac{h^3-h_0^3}{h_1^3-h_0^3},\\
+ v_0(s)=\frac{s_1^3-s^3}{s_1^3-s_0^3},\quad
+ v_1(s)=\frac{s^3-s_0^3}{s_1^3-s_0^3}.
+\end{gathered}
+$$
+If $C^-_{ij}\le C(h_i,s_j)$ are rational corner bounds, successive
+one-coordinate concavity gives
+$$
+ C(h,s)\ge C_-(h,s):=\sum_{i,j=0}^1w_i(h)v_j(s)C^-_{ij}. \tag{369.1}
+$$
+This is interpolation in the masses, not interpolation in the roots.
+The polynomial $C_-$ has degree at most three in each root variable.
+
+Here is the exact corner calculation. For $1\le y\le2$ set
+$z=(y-1)/(y+1)$ and
+$$
+ L_{50}(y)=2\sum_{j=0}^{49}\frac{z^{2j+1}}{2j+1},\qquad
+ L_{50}(y)\le\log y\le
+ L_{50}(y)+\frac{2z^{101}}{101(1-z^2)}.                  \tag{369.2}
+$$
+The series is the positive atanh series; replacing all tail denominators
+by $101$ proves the upper bound. Binary range reduction writes any
+positive rational $x=2^k y$ with $1\le y<2$. Compute $\log2$ by (369.2)
+at $y=2$ and combine with $k\log2$, reversing endpoints of that product
+when $k<0$. If $[l_2,u_2]$ is the resulting interval for $\log2$, use
+$[\kappa/u_2,\kappa/l_2]$ for $\alpha$.
+
+At each corner, bound
+$T\log T-h^3\log(h^3)-s^3\log(s^3)-T\log Z_0$
+by interval addition and positive-mass multiplication. Its $s=0$ term is
+exactly zero. Multiply its interval by the interval for $\alpha$ using
+all four endpoint products, then add the exact $(\gamma_w+\gamma_c)T$.
+If $L$ is the resulting lower endpoint, take
+$$
+                    C^-_{ij}=2^{-72}\lfloor2^{72}L\rfloor.\tag{369.3}
+$$
+Every step is rational arithmetic, including the downward rounding for
+negative numbers. The executable calculation in §370 implements exactly
+these choices, so corner constants need not be separately tabulated.
+

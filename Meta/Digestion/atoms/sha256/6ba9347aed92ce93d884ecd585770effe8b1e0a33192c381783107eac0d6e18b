@@ -1,0 +1,75 @@
+## 368. Exact complex compression and the two Hermitian signs
+
+We reuse the attained no-vacuum compression of Continuation IV,
+Theorem 227.1, giving its required formulas here. Set
+$z=(s,1,h)$, $m_i=z_i^3$ for $i=0,1,2$, and choose an arbitrary
+orthonormal spectral frame $v_i$ on $H_{\rm nv}$. Write
+$$
+\begin{gathered}
+ x_i=|\langle g,v_i\rangle|^2,\qquad
+ y_i=|\langle u_1,v_i\rangle|^2,\qquad
+ |\langle u_2,v_i\rangle|^2=1-x_i-y_i,\\
+ a=\sum_i z_ix_i,\quad c=\sum_i z_i^2x_i,\quad q=\sum_i m_ix_i,
+ \qquad S_1=s+1+h,\quad S_2=s^2+1+h^2.
+\end{gathered}
+$$
+Let $\kappa=\alpha\log2=255/1456$ and, for $j=w,c$, put
+$$
+ A_j=\gamma_jt_j^2,\qquad B_j=\gamma_jt_j,\qquad
+ H_j=\gamma_j(t_j^3-1)-3\alpha\log t_j.
+$$
+All these constants are rational. Explicitly,
+$$
+\begin{gathered}
+ A_w=1,\quad B_w=1/2,\quad
+ A_c=576/4097,\quad B_c=36/4097,\\
+ H_w=7/4-3\kappa,\qquad H_c=36855/16388-12\kappa,\qquad
+ Z_0=\frac98\frac{4097}{4096}=\frac{36873}{32768}.
+\end{gathered}
+$$
+Define
+$$
+\begin{split}
+ C(h,s)&=(\gamma_w+\gamma_c)T+\alpha\big[T\log T
+                 -s^3\log(s^3)-h^3\log(h^3)-T\log Z_0\big],\\
+ F&=C+H_c(T-q)-A_ca(S_2-c)-B_cc(S_1-a),\\
+ d_i&=(H_w-H_c)m_i-(A_w-A_c)a z_i^2-(B_w-B_c)c z_i.
+\end{split}                                                    \tag{368.1}
+$$
+Direct substitution into the full physical deficit gives the exact identity
+$$
+                      T\Delta(\rho)=F+\sum_i d_iy_i.     \tag{368.2}
+$$
+The compressed jumps are $|u_1\rangle\langle g|$ and
+$-|u_2\rangle\langle g|$. Each mixed trace is a $g$ diagonal of one
+power times a $u_j$ diagonal of the other power; the cold minus sign
+cancels with its adjoint. The affine terms are computed before compression
+using $JJ^*+J^*J=I$ in the four-dimensional algebra. The zero vacuum
+contributes no density or powers. Also
+$D_{u_1u_1}=D_{gg}/8$, $D_{u_2u_2}=D_{gg}/4096$ and $D_{gg}=1/Z_0$,
+which give exactly the fields $H_w,H_c$ and the constant in (368.1).
+Replacing the original generator by a compressed Lindblad generator
+without these full affine terms would not yield (368.2).
+
+Rephase the spectral columns so that the $g$ row is $\sqrt{x}$.
+For every $x$ in the full closed simplex $x_i\ge0$, $\sum_i x_i=1$,
+every unit vector in $\sqrt{x}^{\perp}\subset\mathbb C^3$ can be the
+$u_1$ row, and extends to a unitary frame. Let $M_x$ be the compression
+of $\operatorname{diag}(d_i)$ to this two-dimensional plane. Then
+$$
+ b_x=\operatorname{Tr}M_x=\sum_i(1-x_i)d_i,\qquad
+ e_x=\det M_x=\sum_i x_id_jd_k,\quad\{i,j,k\}=\{0,1,2\}. \tag{368.3}
+$$
+The trace removes the $\sqrt{x}$ Rayleigh quotient. The determinant
+follows from Cauchy--Binet: the squared complementary minors of an
+orthonormal basis of $\sqrt{x}^{\perp}$ are precisely $x_i$.
+In particular the minimum over all complex frames with this $g$ row is
+exactly $F+\lambda_{\min}(M_x)$. This argument applies also when some
+$x_i$ vanish and when the spectrum repeats.
+
+Set $\delta=1/10000$. It therefore suffices to show that
+$(F-\delta T)I+M_x$ is positive definite everywhere. For a two-dimensional
+Hermitian matrix this is equivalent to its trace and determinant both
+being strictly positive. The following certificate checks both signs;
+it imposes no presumed location or reality condition on a minimizer.
+

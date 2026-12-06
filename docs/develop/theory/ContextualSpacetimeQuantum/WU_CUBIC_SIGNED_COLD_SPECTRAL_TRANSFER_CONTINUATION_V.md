@@ -3610,3 +3610,609 @@ endpoint over a spectral interval for every complex frame at the
 same reference.
 
 ## 追加锚（本行以下为增补区）
+
+## 367. A closed unequal-temperature no-vacuum spectral strip
+
+This appendix continues the immutable text through §366 of
+`docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_V.md`
+at Theory commit `3a44535509d3b7ad2d0be56b0c04f4940c7d7b47`.
+The complete pinned file has SHA-256
+`3c15255d19cf6c5537c93fb6defe6ebb936298c97313bbcad2a0d38d4858c948`.
+The numbering below begins after its actual last numbered section,
+“366. Rational arithmetic and physical scope,” and its final append anchor.
+
+Use warm-first occupation order $00,01,10,11$, ordinary unnormalized
+trace, natural logarithms and the physical CAR jumps
+$$
+ J_w=e\otimes I,\qquad J_c=Z\otimes e,\qquad
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1).
+$$
+Fix $p=3$ and the genuinely unequal inverse temperatures
+$$
+ \beta_w=3\log2,\qquad \beta_c=12\log2,
+$$
+whose cube-root Gibbs odds are $t_w=2$ and $t_c=16$. Throughout,
+$$
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+       \frac{\operatorname{diag}(1,4096)}{4097},\qquad
+ \alpha=\alpha_3^*(12\log2)=\frac{255}{1456\log2},\qquad
+ \gamma_w=\frac14,\quad \gamma_c=\frac9{16388}.
+$$
+For the specified jump at odds $t$, put
+$$
+\begin{split}
+ E_t(\rho)=\gamma_t\big[&\operatorname{Tr}\rho(t^3JJ^*+J^*J)\\
+ &-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\big],\\
+ D_{\rm rel}(\rho\Vert D)&=\operatorname{Tr}\rho\log\rho-
+                                 \operatorname{Tr}\rho\log D,\\
+ \Delta(\rho)&=E_2(\rho)+E_{16}(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{split}                                                    \tag{367.1}
+$$
+Zero eigenvalues use continuous positive powers and $0\log0=0$.
+This is the full Gibbs entropy in the original four-dimensional algebra.
+
+**Theorem 367.1 (Closed spectral strip, every complex eigenframe).**
+Let $\rho$ be any trace-one complex positive semidefinite density supported
+on
+$$
+ H_{\rm nv}=\operatorname{span}\{u_1=|01\rangle,u_2=|10\rangle,g=|11\rangle\}.
+$$
+Suppose its three eigenvalues on this space, in the indicated spectral
+labeling, are
+$$
+ \frac{(s^3,1,h^3)}{T},\qquad T=1+s^3+h^3,\qquad
+ (h,s)\in[49/25,51/25]\times[0,1].                         \tag{367.2}
+$$
+Then
+$$
+                         \Delta(\rho)>\frac1{10000}.     \tag{367.3}
+$$
+Every $U(3)$ eigenframe on $H_{\rm nv}$ is allowed: phases, occupations
+and all positivity-allowed coherences are unrestricted. The theorem
+includes rank two at $s=0$, rank three for $s>0$, the repeated wall $s=1$
+and the entire distinct-spectrum interior $0<s<1$. The parameter $h$ is
+a spectral root ratio; the physical temperatures remain fixed above.
+
+To state the same result in the original observable normalization, set
+$G=D^{1/6}$, $Y=GXG$, $T_X=\operatorname{Tr}Y^3$, and define
+$$
+ K_V(X)=\tfrac12\{V^*V,X\}-V^*XV,\qquad
+ L=\sum_{t=2,16}\left[\frac2{1+t^3}K_J+
+                          \frac{2t^3}{1+t^3}K_{J^*}\right].
+$$
+For every nonzero $X\ge0$ such that $\ker Y$ contains $|00\rangle$ and
+its three roots on $H_{\rm nv}$, up to common positive scale, are $(s,1,h)$
+in (367.2), the unhalved homogeneous original deficit is
+$$
+\begin{split}
+ &\frac98\operatorname{Tr}(Y^2G L(X)G)\\
+ &\quad-\alpha\left[\operatorname{Tr}(Y^3\log Y^3)
+       -T_X\log T_X-\operatorname{Tr}(Y^3\log D)\right]\\
+ &=T_X\Delta(Y^3/T_X)>\frac{T_X}{10000}.                  \tag{367.4}
+\end{split}
+$$
+Indeed the per-mode Gibbs sandwich identity gives
+$(9/8)\operatorname{Tr}(Y^2GL_t(X)G)=T_XE_t(Y^3/T_X)$;
+scaling the logarithm gives the displayed entropy identity. These are
+the existing physical normalization identities, extended to singular
+inputs by continuity. Conversely
+$X=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every state in Theorem 367.1 with
+$T_X=1$. The zero observable has deficit zero. An explicit faithful
+extension, including positive definite original observables, is proved
+in §371.
+
+## 368. Exact complex compression and the two Hermitian signs
+
+We reuse the attained no-vacuum compression of Continuation IV,
+Theorem 227.1, giving its required formulas here. Set
+$z=(s,1,h)$, $m_i=z_i^3$ for $i=0,1,2$, and choose an arbitrary
+orthonormal spectral frame $v_i$ on $H_{\rm nv}$. Write
+$$
+\begin{gathered}
+ x_i=|\langle g,v_i\rangle|^2,\qquad
+ y_i=|\langle u_1,v_i\rangle|^2,\qquad
+ |\langle u_2,v_i\rangle|^2=1-x_i-y_i,\\
+ a=\sum_i z_ix_i,\quad c=\sum_i z_i^2x_i,\quad q=\sum_i m_ix_i,
+ \qquad S_1=s+1+h,\quad S_2=s^2+1+h^2.
+\end{gathered}
+$$
+Let $\kappa=\alpha\log2=255/1456$ and, for $j=w,c$, put
+$$
+ A_j=\gamma_jt_j^2,\qquad B_j=\gamma_jt_j,\qquad
+ H_j=\gamma_j(t_j^3-1)-3\alpha\log t_j.
+$$
+All these constants are rational. Explicitly,
+$$
+\begin{gathered}
+ A_w=1,\quad B_w=1/2,\quad
+ A_c=576/4097,\quad B_c=36/4097,\\
+ H_w=7/4-3\kappa,\qquad H_c=36855/16388-12\kappa,\qquad
+ Z_0=\frac98\frac{4097}{4096}=\frac{36873}{32768}.
+\end{gathered}
+$$
+Define
+$$
+\begin{split}
+ C(h,s)&=(\gamma_w+\gamma_c)T+\alpha\big[T\log T
+                 -s^3\log(s^3)-h^3\log(h^3)-T\log Z_0\big],\\
+ F&=C+H_c(T-q)-A_ca(S_2-c)-B_cc(S_1-a),\\
+ d_i&=(H_w-H_c)m_i-(A_w-A_c)a z_i^2-(B_w-B_c)c z_i.
+\end{split}                                                    \tag{368.1}
+$$
+Direct substitution into the full physical deficit gives the exact identity
+$$
+                      T\Delta(\rho)=F+\sum_i d_iy_i.     \tag{368.2}
+$$
+The compressed jumps are $|u_1\rangle\langle g|$ and
+$-|u_2\rangle\langle g|$. Each mixed trace is a $g$ diagonal of one
+power times a $u_j$ diagonal of the other power; the cold minus sign
+cancels with its adjoint. The affine terms are computed before compression
+using $JJ^*+J^*J=I$ in the four-dimensional algebra. The zero vacuum
+contributes no density or powers. Also
+$D_{u_1u_1}=D_{gg}/8$, $D_{u_2u_2}=D_{gg}/4096$ and $D_{gg}=1/Z_0$,
+which give exactly the fields $H_w,H_c$ and the constant in (368.1).
+Replacing the original generator by a compressed Lindblad generator
+without these full affine terms would not yield (368.2).
+
+Rephase the spectral columns so that the $g$ row is $\sqrt{x}$.
+For every $x$ in the full closed simplex $x_i\ge0$, $\sum_i x_i=1$,
+every unit vector in $\sqrt{x}^{\perp}\subset\mathbb C^3$ can be the
+$u_1$ row, and extends to a unitary frame. Let $M_x$ be the compression
+of $\operatorname{diag}(d_i)$ to this two-dimensional plane. Then
+$$
+ b_x=\operatorname{Tr}M_x=\sum_i(1-x_i)d_i,\qquad
+ e_x=\det M_x=\sum_i x_id_jd_k,\quad\{i,j,k\}=\{0,1,2\}. \tag{368.3}
+$$
+The trace removes the $\sqrt{x}$ Rayleigh quotient. The determinant
+follows from Cauchy--Binet: the squared complementary minors of an
+orthonormal basis of $\sqrt{x}^{\perp}$ are precisely $x_i$.
+In particular the minimum over all complex frames with this $g$ row is
+exactly $F+\lambda_{\min}(M_x)$. This argument applies also when some
+$x_i$ vanish and when the spectrum repeats.
+
+Set $\delta=1/10000$. It therefore suffices to show that
+$(F-\delta T)I+M_x$ is positive definite everywhere. For a two-dimensional
+Hermitian matrix this is equivalent to its trace and determinant both
+being strictly positive. The following certificate checks both signs;
+it imposes no presumed location or reality condition on a minimizer.
+
+## 369. Rational lower interpolation in the spectral masses
+
+Writing $u=h^3$, $v=s^3$, the function
+$$
+                 (1+u+v)\log(1+u+v)-u\log u-v\log v
+$$
+is concave jointly in $(u,v)$. Its interior Hessian has quadratic form
+$$
+ \frac{(a+b)^2}{1+u+v}-\frac{a^2}{u}-\frac{b^2}{v}\le0
+$$
+by Cauchy--Schwarz; continuity includes $v=0$. Thus $C$ of (368.1)
+is separately concave in the two masses. For any closed root rectangle
+$R=[h_0,h_1]\times[s_0,s_1]$, define nonnegative weights
+$$
+\begin{gathered}
+ w_0(h)=\frac{h_1^3-h^3}{h_1^3-h_0^3},\quad
+ w_1(h)=\frac{h^3-h_0^3}{h_1^3-h_0^3},\\
+ v_0(s)=\frac{s_1^3-s^3}{s_1^3-s_0^3},\quad
+ v_1(s)=\frac{s^3-s_0^3}{s_1^3-s_0^3}.
+\end{gathered}
+$$
+If $C^-_{ij}\le C(h_i,s_j)$ are rational corner bounds, successive
+one-coordinate concavity gives
+$$
+ C(h,s)\ge C_-(h,s):=\sum_{i,j=0}^1w_i(h)v_j(s)C^-_{ij}. \tag{369.1}
+$$
+This is interpolation in the masses, not interpolation in the roots.
+The polynomial $C_-$ has degree at most three in each root variable.
+
+Here is the exact corner calculation. For $1\le y\le2$ set
+$z=(y-1)/(y+1)$ and
+$$
+ L_{50}(y)=2\sum_{j=0}^{49}\frac{z^{2j+1}}{2j+1},\qquad
+ L_{50}(y)\le\log y\le
+ L_{50}(y)+\frac{2z^{101}}{101(1-z^2)}.                  \tag{369.2}
+$$
+The series is the positive atanh series; replacing all tail denominators
+by $101$ proves the upper bound. Binary range reduction writes any
+positive rational $x=2^k y$ with $1\le y<2$. Compute $\log2$ by (369.2)
+at $y=2$ and combine with $k\log2$, reversing endpoints of that product
+when $k<0$. If $[l_2,u_2]$ is the resulting interval for $\log2$, use
+$[\kappa/u_2,\kappa/l_2]$ for $\alpha$.
+
+At each corner, bound
+$T\log T-h^3\log(h^3)-s^3\log(s^3)-T\log Z_0$
+by interval addition and positive-mass multiplication. Its $s=0$ term is
+exactly zero. Multiply its interval by the interval for $\alpha$ using
+all four endpoint products, then add the exact $(\gamma_w+\gamma_c)T$.
+If $L$ is the resulting lower endpoint, take
+$$
+                    C^-_{ij}=2^{-72}\lfloor2^{72}L\rfloor.\tag{369.3}
+$$
+Every step is rational arithmetic, including the downward rounding for
+negative numbers. The executable calculation in §370 implements exactly
+these choices, so corner constants need not be separately tabulated.
+
+## 370. The complete 22-leaf closed cover and replay calculation
+
+Use formal simplex coordinates $x_0,x_1,x_2$, set $S=x_0+x_1+x_2$,
+and homogenize $a,c,q$ as their linear moment polynomials. For each
+rectangle use its own $C_-$ and put
+$$
+\begin{split}
+ F_h&=(C_--\delta T)S^2+H_c(TS-q)S
+                  -A_ca(S_2S-c)-B_cc(S_1S-a),\\
+ D_i&=(H_w-H_c)m_iS-(A_w-A_c)a z_i^2-(B_w-B_c)c z_i,\\
+ B_h&=\sum_i(S-x_i)D_i,\\
+ P_{\rm tr}&=2F_h+B_h,\\
+ P_{\rm det}&=F_h^2+F_hB_h+S\sum_i x_iD_jD_k,
+                          \qquad\{i,j,k\}=\{0,1,2\}.
+\end{split}                                                    \tag{370.1}
+$$
+On $S=1$ these are the trace and determinant of the comparison matrix
+formed with $C_-$ instead of $C$. Its simplex degrees are two and four;
+its degrees in each of $h,s$ are at most three and six, respectively.
+The true comparison matrix is this lower matrix plus the nonnegative
+scalar $(C-C_-)I$.
+
+For completeness the full coefficient calculation is as follows.
+For any monomial coefficient $p_{ijkef}$ of
+$x_0^ix_1^jx_2^kh^es^f$, substitute
+$h=h_0+(h_1-h_0)t$, $s=s_0+(s_1-s_0)v$. Its contribution to the
+coefficient $c_{ab}$ at $x_0^ix_1^jx_2^kt^av^b$ is
+$$
+ p_{ijkef}\binom ea h_0^{e-a}(h_1-h_0)^a
+                \binom fb s_0^{f-b}(s_1-s_0)^b,
+ \qquad a\le e,\ b\le f,                                \tag{370.2}
+$$
+with contributions summed over $e,f$. For fixed $(i,j,k)$ with
+$i+j+k=n$, the tensor Bernstein coefficient at $(A,B)$ is
+$$
+ \frac1{\binom n{i,j,k}}
+ \sum_{a\le A,\ b\le B} c_{ab}
+       \frac{\binom Aa}{\binom ma}
+       \frac{\binom Bb}{\binom mb}.                     \tag{370.3}
+$$
+Use $(n,m)=(2,3)$ for the trace and $(4,6)$ for the determinant.
+The simplex basis is $\binom n{i,j,k}x_0^ix_1^jx_2^k$;
+the interval bases are $\binom mA t^A(1-t)^{m-A}$ and its $v$ analogue.
+Each basis is nonnegative and sums to one on its closed domain.
+Thus every polynomial value is a convex combination of its coefficients.
+
+The following single Python block is the complete executable certificate.
+It has no file, package, repository, network or external-certificate
+inputs. Save the block as a Python script, or execute it directly, using
+Python 3; standard-library rational arithmetic suffices. The code's
+internal variable `r` denotes the manuscript's spectral variable $h$.
+The `LEAVES` rows give, in order,
+`h0 h1 s0 s1 depth trace_min determinant_min`.
+All endpoints and per-leaf minima are exact; depth records the source
+bisection depth and is not needed for the closed-cover argument.
+The 22 rows constitute the complete cover data, without listing the
+18,282 individual coefficients.
+
+```python
+from fractions import Fraction as Q
+from math import comb, factorial
+from functools import lru_cache
+ZERO=(0,0,0,0,0)
+def const(v):return {ZERO:Q(v)} if v else {}
+def add(*ps):
+ d={}
+ for p in ps:
+  for k,v in p.items():d[k]=d.get(k,Q(0))+v
+ return {k:v for k,v in d.items() if v}
+def scale(p,c):return {k:v*c for k,v in p.items() if v*c}
+def mul(p,q):
+ d={}
+ for k,v in p.items():
+  for l,w in q.items():
+   m=tuple(a+b for a,b in zip(k,l));d[m]=d.get(m,Q(0))+v*w
+ return {k:v for k,v in d.items() if v}
+def sub(p,q):return add(p,scale(q,-1))
+def power(p,n):
+ r=const(1)
+ for _ in range(n):r=mul(r,p)
+ return r
+vs=[{tuple(int(i==j) for i in range(5)):Q(1)} for j in range(5)]
+xs=vs[:3];r,s=vs[3:];S=add(*xs)
+v=[s,const(1),r];l=[power(t,3) for t in v]
+T=add(*l);a=add(*(mul(v[i],xs[i]) for i in range(3)))
+c=add(*(mul(power(v[i],2),xs[i]) for i in range(3)))
+q=add(*(mul(l[i],xs[i]) for i in range(3)))
+SR=add(*v);SB=add(*(power(t,2) for t in v))
+g=[Q(1,4),Q(9,16388)];al=Q(255,1456)
+A=[g[0]*4,g[1]*256];B=[g[0]*2,g[1]*16]
+H=[g[0]*7-3*al,g[1]*4095-12*al]
+Z=Q(36873,32768);MARGIN=Q(1,10**4)
+@lru_cache(None)
+def log_bounds(x,n=50):
+ x=Q(x);assert x>0;k=0
+ while x>=2:x/=2;k+=1
+ while x<1:x*=2;k-=1
+ def unit(y):
+  z=(y-1)/(y+1);z2=z*z;sm=Q(0);term=z
+  for j in range(n):sm+=2*term/Q(2*j+1);term*=z2
+  err=2*z**(2*n+1)/(Q(2*n+1)*(1-z2))
+  return sm,sm+err
+ lo,hi=unit(x);l2,h2=unit(Q(2))
+ return (lo+k*l2,hi+k*h2) if k>=0 else (lo+k*h2,hi+k*l2)
+L2,U2=log_bounds(Q(2))
+def imul(a,b):
+ v=[x*y for x in a for y in b];return min(v),max(v)
+@lru_cache(None)
+def endpoint_C(rr,ss):
+ u=ss**3;v=rr**3;tt=1+u+v
+ lt,ut=log_bounds(tt);lz,uz=log_bounds(Z);le,ue=log_bounds(v)
+ lo=tt*lt-v*ue-tt*uz;hi=tt*ut-v*le-tt*lz
+ if u:
+  lu,uu=log_bounds(u);lo-=u*uu;hi-=u*lu
+ zl,zu=imul((lo,hi),(al/U2,al/L2))
+ exact_lower=sum(g)*tt+zl;den=2**72
+ rounded=Q(exact_lower.numerator*den//exact_lower.denominator,den)
+ assert rounded<=exact_lower
+ return rounded
+
+def polys(rl,rh,sl,sh):
+ rw=[scale(sub(const(rh**3),power(r,3)),1/(rh**3-rl**3)),scale(sub(power(r,3),const(rl**3)),1/(rh**3-rl**3))]
+ sw=[scale(sub(const(sh**3),power(s,3)),1/(sh**3-sl**3)),scale(sub(power(s,3),const(sl**3)),1/(sh**3-sl**3))]
+ C=add(*(scale(mul(rw[i],sw[j]),endpoint_C(rr,ss)) for i,rr in enumerate([rl,rh]) for j,ss in enumerate([sl,sh])))
+ C=sub(C,scale(T,MARGIN))
+ F=add(mul(C,power(S,2)),scale(mul(sub(mul(T,S),q),S),H[1]),
+       scale(mul(a,sub(mul(SB,S),c)),-A[1]),scale(mul(c,sub(mul(SR,S),a)),-B[1]))
+ D=[add(scale(mul(l[i],S),H[0]-H[1]),scale(mul(a,power(v[i],2)),-(A[0]-A[1])),
+        scale(mul(c,v[i]),-(B[0]-B[1]))) for i in range(3)]
+ st=add(*(mul(sub(S,xs[i]),D[i]) for i in range(3)))
+ trace=add(scale(F,2),st)
+ det=add(power(F,2),mul(F,st),mul(S,add(*(mul(xs[i],mul(D[(i+1)%3],D[(i+2)%3])) for i in range(3)))))
+ return trace,det
+
+def bernstein(poly,rl,rh,sl,sh,n,m):
+ groups={}
+ for (i,j,k,e,f),co in poly.items():
+  assert i+j+k==n and e<=m and f<=m
+  groups.setdefault((i,j,k),{})[(e,f)]=co
+ vals=[]
+ rm=[[Q(comb(e,h))*rl**(e-h)*(rh-rl)**h for h in range(e+1)] for e in range(m+1)]
+ sm=[[Q(comb(f,h))*sl**(f-h)*(sh-sl)**h for h in range(f+1)] for f in range(m+1)]
+ weights=[[Q(comb(h,e),comb(m,e)) for e in range(h+1)] for h in range(m+1)]
+ for i in range(n+1):
+  for j in range(n+1-i):
+   k=n-i-j;mon=[[Q(0) for _ in range(m+1)] for _ in range(m+1)]
+   for (e,f),co in groups.get((i,j,k),{}).items():
+    for h in range(e+1):
+     cc=co*rm[e][h]
+     for t in range(f+1):mon[h][t]+=cc*sm[f][t]
+   multi=Q(factorial(n),factorial(i)*factorial(j)*factorial(k))
+   intermediate=[[sum((mon[e][t]*weights[h][e] for e in range(h+1)),Q(0)) for t in range(m+1)] for h in range(m+1)]
+   for h in range(m+1):
+    for t in range(m+1):vals.append(sum((intermediate[h][f]*weights[t][f] for f in range(t+1)),Q(0))/multi)
+ return vals
+
+# Complete closed-cover data: h0 h1 s0 s1 depth trace_min determinant_min.
+LEAVES = """
+49/25 51/25 0 1/16 4 20409570656429765507732402772877487/8596805315961138750423040000000000 63653557865689101954261255717809482929449038847976799170915972409451/96113821355166305258433795789694904399654126249574400000000000000000000
+49/25 2 1/16 3/32 6 708006867737768232135738378440379/307028761284326383943680000000000 51349485342797878631495313434543973757789196688784140235010227/222525893885785126281672252943591918120980134235587215360000000000
+49/25 99/50 3/32 1/8 7 9614127943122365034063211616243431/4298402657980569375211520000000000 17521518278987310516135647193478585786886468952557191250633261636741/28907436967398886854976579568994019724943828608614400000000000000000000
+99/50 199/100 3/32 7/64 9 2494266061638994477449568522301583/1074600664495142343802880000000000 15906322654625982097340167125482882775564348277340098417956144841/73905061640537694662102285238479962773778962841600000000000000000000
+199/100 2 3/32 7/64 9 10086264878951038802122472125311779/4298402657980569375211520000000000 79002666968860332060539719706015716238873020645617121774354761/3614448953320178188431226863517591975998251803545551503360000000000
+99/50 199/100 7/64 1/8 9 9824610738797967094807762446409457/4298402657980569375211520000000000 8879818423012990253910475383719392572604296501512891600442253071891/49959821669003481591581144821212454835074578880921600000000000000000000
+199/100 399/200 7/64 15/128 11 769952004177527314122314822867733/330646358306197644247040000000000 1056158047500517697082588000747567393789436457144622752783845130764669/18108377383297310181142958764823643358751141922445721600000000000000000000
+399/200 2 7/64 15/128 11 774170407626023568264504052128101/330646358306197644247040000000000 24959493540144095276350711235832587053935258678629245027611863908031/4439198310144069330965212057372838535072463617847774181274419200000000000
+199/100 2 15/128 1/8 10 19864587968380620145696700503889183/8596805315961138750423040000000000 1588785196465107642871960517467702286703393975066643266745961/56475764895627784194237919742462374624972684430399242240000000000
+2 51/25 1/16 3/32 6 189286839299173146857372461507/78599362888787554289582080000 8443183698915809832370868166326309945099153539319248513442389/33086763980024914028821625964813762278088870455651860480000000000
+2 201/100 3/32 7/64 9 1305230920535713322200933423453/550195540221512880027074560000 5227418490579566415431372118099908303848058035758699717418653/280828828401364252008580259904462280561601510720111902720000000000
+201/100 101/50 3/32 7/64 9 10309631502264979948611321423829671/4298402657980569375211520000000000 14799126066988758208513156406948880095395361901912242372019968241/73905061640537694662102285238479962773778962841600000000000000000000
+2 401/200 7/64 15/128 11 12454729809756849337725974873/5290341732899162307952640000 282381338993843506915250121422719873657720375259579416330353270031/91049997638217654402363276022511302612891775939634193550540800000000000
+401/200 201/100 7/64 15/128 11 1565405475719058484372705357302123/661292716612395288494080000000000 99041972538476535946893976577952967411168520267668250586838953987843/2263547172912163772642869845602955419843892740305715200000000000000000000
+2 201/100 15/128 1/8 10 75607502218225752692542662623/32364443542441934119239680000 94863073139541011390458979458974395753751735611282891740453/4387950443771316437634066561007223133775023605001748480000000000
+201/100 101/50 7/64 1/8 9 74651508411074308735616639354561/31605901896915951288320000000000 686407583565427311745159826617456227491561824426907746359454851/4619066352533605916381392827404997673361185177600000000000000000000
+101/50 51/25 3/32 1/8 7 10265257441052428370502445360125093/4298402657980569375211520000000000 175800234498561084853479443585688732292785550321848760101924628596443/303528088157688311977254085474437207111910200390451200000000000000000000
+49/25 2 1/8 3/16 5 1287803439098808564453117615240133/614057522568652767887360000000000 1363573389190573946127462255629333717264680313999224104536537/39269275391609139932059809342986809080172964865103626240000000000
+2 51/25 1/8 3/16 5 43049951840063842019200592191/19649840722196888572395520000 17371089226585597901942750643275428017310425199254200376259/5838840702357337769792051640849487460839212433350328320000000000
+49/25 51/25 3/16 1/4 4 1296635275746204951095915168161249/661292716612395288494080000000000 504858203057258942332685226818615235635516483844706694254913828659451/96113821355166305258433795789694904399654126249574400000000000000000000
+49/25 51/25 1/4 1/2 2 13101323847735350601348914776252487/8596805315961138750423040000000000 42101082239701279126769051249307132014313816487244987059836616314359/1847891572965026878666119804146515876631040072089600000000000000000000
+49/25 51/25 1/2 1 1 7558707260631185928058264756029209/6447603986970854062817280000000000 53532112711560356900188818056846242975750537066379737066159573685169/295620246562150778648409140953919851095115851366400000000000000000000
+"""
+
+def verify():
+    rows = [row.split() for row in LEAVES.splitlines() if row.strip()]
+    assert len(rows) == 22 and max(int(row[4]) for row in rows) == 11
+    bounds = []
+    area = Q(0)
+    trace_min = det_min = None
+    nt = nd = 0
+    for row in rows:
+        rl, rh, sl, sh = map(Q, row[:4])
+        assert Q(49,25) <= rl < rh <= Q(51,25)
+        assert Q(0) <= sl < sh <= Q(1)
+        tr, de = polys(rl, rh, sl, sh)
+        bt = bernstein(tr, rl, rh, sl, sh, 2, 3)
+        bd = bernstein(de, rl, rh, sl, sh, 4, 6)
+        assert len(bt) == 96 and len(bd) == 735
+        mt, md = min(bt), min(bd)
+        assert mt == Q(row[5]) and md == Q(row[6])
+        assert mt > 1 and md > Q(1,400000)
+        trace_min = mt if trace_min is None else min(trace_min,mt)
+        det_min = md if det_min is None else min(det_min,md)
+        nt += len(bt)
+        nd += len(bd)
+        area += (rh-rl)*(sh-sl)
+        bounds.append((rl,rh,sl,sh))
+    assert area == Q(2,25)
+    for i, (rl,rh,sl,sh) in enumerate(bounds):
+        for al,ah,bl,bh in bounds[:i]:
+            assert min(rh,ah) <= max(rl,al) or min(sh,bh) <= max(sl,bl)
+    assert nt == 2112 and nd == 16170
+    assert trace_min == Q(
+        7558707260631185928058264756029209,
+        6447603986970854062817280000000000)
+    assert det_min == Q(
+        17371089226585597901942750643275428017310425199254200376259,
+        5838840702357337769792051640849487460839212433350328320000000000)
+    eta = Q(1,10**18)
+    assert 12*eta+8*(Q(1,10**6)+Q(1,10**12))+2*Q(1,10**9) < Q(1,10**5)
+    print('PASS: 22 closed leaves; 2112 trace and 16170 determinant coefficients')
+    print('trace coefficients > 1; determinant coefficients > 1/400000')
+    print('Delta > 1/10000; trace-radius 1/10^18 extension > 9/100000')
+
+verify()
+```
+
+The sparse polynomial dictionaries in this code have keys
+$(i,j,k,e,f)$ for the powers of $(x_0,x_1,x_2,h,s)$; missing terms are
+zero. Thus the script specifies both the polynomial arithmetic and the
+conversion (370.2)–(370.3), rather than relying on an unavailable
+coefficient file. There are $6\cdot4^2=96$ trace coefficients and
+$15\cdot7^2=735$ determinant coefficients per rectangle. All 2,112 trace
+coefficients exceed $1$, and all 16,170 determinant coefficients exceed
+$1/400000$. The exact global minima are
+$$
+ \frac{7558707260631185928058264756029209}
+ {6447603986970854062817280000000000},
+ \qquad
+ \frac{17371089226585597901942750643275428017310425199254200376259}
+ {5838840702357337769792051640849487460839212433350328320000000000},
+                                                               \tag{370.4}
+$$
+respectively. These are coefficient minima; they are not asserted to be
+the optimal statewise deficit.
+
+The checker verifies containment of every closed rectangle in (367.2),
+pairwise disjoint interiors, and exact total area $2/25$, the area of
+the root domain. Their finite union is closed. An uncovered point of
+the root rectangle would have a relative open neighborhood of positive
+area, including when it lies on a domain edge or corner, contradicting
+the area equality. Hence the rectangles cover every boundary point as
+well as the interior; this is a closed-cover proof, not node sampling.
+
+Positivity of the Bernstein coefficients gives positive trace and
+determinant of the lower comparison matrix throughout each closed
+rectangle and the entire closed simplex. This two-dimensional Hermitian
+matrix is positive definite. Adding $(C-C_-)I$ preserves positive
+definiteness. Equation (368.2), minimized over the complete complex
+row plane, therefore gives $T\Delta>\delta T$. Since $T>0$, this proves
+Theorem 367.1. $\square$
+
+## 371. An explicit full-density and faithful extension
+
+**Corollary 371.1.** If $\sigma$ is any complex $4\times4$ density and
+$\rho$ is a density in Theorem 367.1 with
+$$
+                    \|\sigma-\rho\|_1\le10^{-18},
+$$
+then
+$$
+                         \Delta(\sigma)>\frac9{100000}. \tag{371.1}
+$$
+There is no vacuum-kernel or phase restriction on $\sigma$.
+In particular every $0<\epsilon\le10^{-18}/2$ gives the actual faithful
+state $\sigma=(1-\epsilon)\rho+\epsilon D$ in this neighborhood.
+Its original observable $X=D^{-1/6}\sigma^{1/3}D^{-1/6}$ is positive
+definite. More generally each positive multiple of this $X$ has original
+unhalved homogeneous deficit greater than
+$9\operatorname{Tr}((GXG)^3)/100000$.
+
+Proof. Set $\eta=\|\sigma-\rho\|_1$. For positive contractions $A,B$
+and $0<a<1$,
+$$
+                \|A^a-B^a\|_{\rm op}\le\|A-B\|_{\rm op}^a.\tag{371.2}
+$$
+Indeed, with $d=\|A-B\|_{\rm op}$ one has $A\le B+dI$.
+Operator monotonicity and scalar subadditivity in the spectral resolution
+of $B$ give $A^a\le(B+dI)^a\le B^a+d^aI$; interchange $A,B$.
+Here both states are contractions and $d\le\eta$.
+
+Telescope the two power factors in each mixed trace in (367.1).
+Every other factor has operator norm at most one, and for a $4\times4$
+product $|\operatorname{Tr}C|\le4\|C\|_{\rm op}$. Each directed mixed
+trace therefore changes by at most
+$4(\eta^{1/3}+\eta^{2/3})$. The sum of the mixed coefficients is
+$$
+       (A_w+B_w)+(A_c+B_c)=\frac32+\frac{612}{4097}<2.
+$$
+The CAR identity $J^*J=I-JJ^*$ gives $t^3JJ^*+J^*J=I+(t^3-1)JJ^*$. Since the difference of the two densities has trace zero, the identity term drops out. The sum of the two affine variations is at most
+$(2+9216/4097)\eta<(9/2)\eta$. Thus
+$$
+ |E_2(\sigma)+E_{16}(\sigma)-E_2(\rho)-E_{16}(\rho)|
+ \le\tfrac92\eta+8(\eta^{1/3}+\eta^{2/3}).               \tag{371.3}
+$$
+
+The ordered eigenvalue distributions have total variation
+$q\le\eta/2$ by the Hermitian eigenvalue trace-norm inequality. Maximal
+coupling on four outcomes gives, for $S(A)=-\operatorname{Tr}A\log A$,
+$$
+ |S(\sigma)-S(\rho)|\le h_2(q)+q\log3\le4\sqrt\eta.    \tag{371.4}
+$$
+For an elementary last bound, $-q\log q\le\sqrt q$, since the maximum
+of $-2x\log x$ is $2/e<1$, and
+$-(1-q)\log(1-q)\le q\le\sqrt q$. Hence $h_2(q)\le2\sqrt q$;
+use also $\log3<2$, $q\le\eta/2$ and $\eta\le1$.
+The case $q=0$ follows by continuity.
+
+The least eigenvalue of $D$ is $1/36873$, so
+$\|\log D\|_{\rm op}<12$: indeed $36873<2^{16}$ and $\log2<3/4$,
+the latter following from $1+3/4+(3/4)^2/2>2$. Also $\alpha<1/2$,
+for example from the first term $\log2\ge2/3$ of (369.2).
+Combining (371.3)–(371.4) and the Gibbs linear term yields
+$$
+\begin{split}
+ |\Delta(\sigma)-\Delta(\rho)|
+ &\le12\eta+8(\eta^{1/3}+\eta^{2/3})+2\sqrt\eta\\
+ &\le\frac{12}{10^{18}}+\frac8{10^6}+\frac8{10^{12}}
+                                     +\frac2{10^9}
+ <\frac1{100000}.                                      \tag{371.5}
+\end{split}
+$$
+The last comparison is exact rational arithmetic and is included in the
+checker. Subtracting it from the strict margin of Theorem 367.1 proves
+(371.1). Finally $\|\sigma-\rho\|_1\le2\epsilon$ and
+$\sigma\ge\epsilon D>0$ for the indicated mixture. Applying (367.4)
+to the faithful density and its inverse observable proves the homogeneous
+claim with the original full entropy and unhalved normalization. $\square$
+
+## 372. Attribution, relation to the pinned library and remaining scope
+
+Wu's original functional, sharp one-qubit coefficient and motivating
+finite signed-spin question are those of Jinsong Wu, *Sharp Logarithmic
+Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Theorem 3.1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54).
+The strip certificate above is a repository-derived restricted extension.
+
+At the stated Theory pin, the equal-odds complex cubic result is already
+proved in `WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md`, Theorem 33.1;
+its §34.7 gives finite-band near-diagonal continuation. Here the odds
+are the fixed separated pair $(2,16)$. Continuation IV, Theorem 227.1,
+Corollary 229.4 and §§229–232 supply the attained no-vacuum compression,
+repeated-spectrum and boundary margins, local neighborhoods, and the hot
+inverse-temperature-sum sector. Proposition 228.1 already obstructs
+extending boundary-only minimization to unequal temperatures; no such
+minimization is used here.
+
+The most recent spectral-strip theorem before this appendix is Theorem
+365.1, following Theorem 362.1: it controls faithful four-root boxes with
+roots $(h,1,c,cu)$, $u\in[4/25,41/50]$, and small extensions below
+$c=69/500$. The fixed vacuum kernel and roots $(h,1,s,0)$ of Theorem
+367.1 are outside those faithful boxes. The present theorem supplies an
+entire two-parameter distinct-spectrum no-vacuum region, every interior
+spectral row, and an explicit full-density neighborhood. Some individual
+states can satisfy older occupation or conditioning hypotheses as well;
+there is no claim of disjointness from every prior sufficient sector or
+of literature-wide priority.
+
+The main normalization antecedents are
+`WuTwoTemperatureCubicPhysicalBridge.energy_eq_operator` and
+`WuTwoTemperatureCubicDeficit.deficit_eq_operator`, at main commit
+`54f3b48baa40b152267bc3b98a2394c79a16af90`, with Mathlib pin
+`56a005855ea17e0b0958f73ec801ae140b0a1679`. Their formal status is inherited;
+this appendix claims no new Lean/kernel verification or official acceptance.
+
+The result resolves the no-vacuum trace/determinant signs on (367.2).
+It does not settle all no-vacuum spectra, the unrestricted unequal-
+temperature two-mode inequality, arbitrary exponents or signed-spin
+systems, or Wu's Conjecture 3.14 and its positive-temperature same-side
+sufficiency. No negative original deficit or general time equivalence
+is claimed. The self-contained rational certificate proves the stated
+closed continuum domain and its quantitative faithful extension.
+
+## 追加锚（本行以下为增补区）

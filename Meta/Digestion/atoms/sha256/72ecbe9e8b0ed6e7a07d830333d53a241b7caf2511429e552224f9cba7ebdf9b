@@ -1,0 +1,50 @@
+**Theorem 367.1 (Closed spectral strip, every complex eigenframe).**
+Let $\rho$ be any trace-one complex positive semidefinite density supported
+on
+$$
+ H_{\rm nv}=\operatorname{span}\{u_1=|01\rangle,u_2=|10\rangle,g=|11\rangle\}.
+$$
+Suppose its three eigenvalues on this space, in the indicated spectral
+labeling, are
+$$
+ \frac{(s^3,1,h^3)}{T},\qquad T=1+s^3+h^3,\qquad
+ (h,s)\in[49/25,51/25]\times[0,1].                         \tag{367.2}
+$$
+Then
+$$
+                         \Delta(\rho)>\frac1{10000}.     \tag{367.3}
+$$
+Every $U(3)$ eigenframe on $H_{\rm nv}$ is allowed: phases, occupations
+and all positivity-allowed coherences are unrestricted. The theorem
+includes rank two at $s=0$, rank three for $s>0$, the repeated wall $s=1$
+and the entire distinct-spectrum interior $0<s<1$. The parameter $h$ is
+a spectral root ratio; the physical temperatures remain fixed above.
+
+To state the same result in the original observable normalization, set
+$G=D^{1/6}$, $Y=GXG$, $T_X=\operatorname{Tr}Y^3$, and define
+$$
+ K_V(X)=\tfrac12\{V^*V,X\}-V^*XV,\qquad
+ L=\sum_{t=2,16}\left[\frac2{1+t^3}K_J+
+                          \frac{2t^3}{1+t^3}K_{J^*}\right].
+$$
+For every nonzero $X\ge0$ such that $\ker Y$ contains $|00\rangle$ and
+its three roots on $H_{\rm nv}$, up to common positive scale, are $(s,1,h)$
+in (367.2), the unhalved homogeneous original deficit is
+$$
+\begin{split}
+ &\frac98\operatorname{Tr}(Y^2G L(X)G)\\
+ &\quad-\alpha\left[\operatorname{Tr}(Y^3\log Y^3)
+       -T_X\log T_X-\operatorname{Tr}(Y^3\log D)\right]\\
+ &=T_X\Delta(Y^3/T_X)>\frac{T_X}{10000}.                  \tag{367.4}
+\end{split}
+$$
+Indeed the per-mode Gibbs sandwich identity gives
+$(9/8)\operatorname{Tr}(Y^2GL_t(X)G)=T_XE_t(Y^3/T_X)$;
+scaling the logarithm gives the displayed entropy identity. These are
+the existing physical normalization identities, extended to singular
+inputs by continuity. Conversely
+$X=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every state in Theorem 367.1 with
+$T_X=1$. The zero observable has deficit zero. An explicit faithful
+extension, including positive definite original observables, is proved
+in §371.
+
