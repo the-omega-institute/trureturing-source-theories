@@ -1,0 +1,38 @@
+## 569. Positive-reference estimates at a disappearing upper pivot
+
+Suppose $r\to1$. Exact positivity (566.5) implies $\beta\ge cp$ for a constant depending only on $k_*,u$, and $0<F_0\le C$. Also $e\sim a$ and $\tau/p\to0$. Write the actual rare reference eigenvalues as $\lambda_H,\lambda_L$, with projections $\Pi_H,\Pi_L$ and weights $w_H=\operatorname{Tr}X(-r)\Pi_H$, $w_L=\operatorname{Tr}X(-r)\Pi_L$.
+
+The two diagonal entries of $S_\tau(-r)$ are $(1-\tau)\beta$ and $\tau A_u$, with gap comparable to $\beta$. The off-diagonal is $O(\sqrt\tau\,t)$. The quadratic formula and exact determinant give, uniformly for every $F_0>0$,
+
+$$
+\begin{gathered}
+\lambda_H=(1-\tau)\beta(1+O(\tau/p)),\qquad
+\lambda_L=\tau F_0(1+O(\tau/p)),\\
+\text{eigenline angle}=O(\sqrt\tau/t),\qquad
+|w_H-\alpha(-r)|\le C\sqrt\tau/t.
+\tag{569.1}
+\end{gathered}
+$$
+
+Indeed $\lambda_H-(1-\tau)\beta=O(\tau p/\beta)$, whose relative error is $O(\tau p/\beta^2)=O(\tau/p)$. Dividing the exact determinant by $\lambda_H$ proves the **relative** low-root estimate with no inverse $F_0$. Projection rotation and boundedness of $X$ give the weight bound. No lower source eigenvalue bound is needed.
+
+If $F_0\ge f_*>0$, then
+
+$$
+|N-N_0|\le C\frac{\sqrt\tau}{t},\qquad
+|\Delta-\Delta_0|\le C\frac{\sqrt\tau}{t}
+                 (1+|\log\tau|+|\log t|).
+\tag{569.2}
+$$
+
+For the root estimate, divide $T_\tau$ in (566.6) by $B$. Relative to $1-\tau$, its change is $O(\sqrt{\tau/B}+\tau/B)$, bounded by $O(\sqrt\tau/t)$. The entries of $K_0$ are uniformly bounded, since $(ktx/\sqrt B)^2=A_u-F\le C$. The added numerator entries after division by $\sqrt B$ are at most $C\sqrt\tau/t$. For the loss, expand the reference logarithms using (569.1). The bounds $|\log\beta|=O(1+|\log t|)$ and $|\log F_0|\le C$ control the projection rotation. Relative eigenvalue errors cost $O(\tau/p)$, dominated by the displayed bound. The common flag uses (568.6). This proves (569.2) uniformly in $q$.
+
+Since $\sqrt\tau/t=O(t^5a^6)$, the norm error divided by $at$ and the loss error divided by $ap$ are bounded by
+
+$$
+Ct^4a^5,\qquad Ct^3a^5(1+|\log t|+|\log a|),
+\tag{569.3}
+$$
+
+and vanish at every relative rate. Estimate (569.2) is used only with a positive floor on $F_0$. The Schur edge instead uses (569.1) and retains its exact spectral multiplier.
+

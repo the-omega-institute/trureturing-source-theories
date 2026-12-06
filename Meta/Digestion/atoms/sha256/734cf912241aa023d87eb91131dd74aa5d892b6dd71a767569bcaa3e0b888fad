@@ -1,0 +1,4 @@
+## 565. Appendix · Uniform collapse with moving source coherence
+
+This appendix extends Theorem 558.1 and §§558–564 ([Theory #529](https://github.com/the-omega-institute/trureturing-source-theories/pull/529)), read at Theory revision `60ba15962911c678ef2b6df018524d27dba88bdc`. The main-repository context is fixed at `1869731339c566e740ccccea03dabd1da4419389`. The physical family, ordinary Petz convention and fixed-coherence analysis are inherited from IV §§360–362, V §§372–377 and VII §§558–564. All logarithms are natural and trace norms are unhalved.
+

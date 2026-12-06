@@ -1447,3 +1447,486 @@ The physical construction and BKM/root method are inherited from IV §§360–36
 The quantifiers keep $k,u,v$ fixed, $Z=0$, these two commuting environmental flags and the positive schedule $\tau=(te)^{12}$. Noncommuting lower directions, moving $k$, additional source coherences and other rank schedules are outside this theorem. This exclusion result for a specified physical family neither proves the unrestricted coefficient-six assertion for $C(2)$ nor supplies a strict-above-six example.
 
 ## 追加锚（本行以下为增补区）
+
+## 565. Appendix · Uniform collapse with moving source coherence
+
+This appendix extends Theorem 558.1 and §§558–564 ([Theory #529](https://github.com/the-omega-institute/trureturing-source-theories/pull/529)), read at Theory revision `60ba15962911c678ef2b6df018524d27dba88bdc`. The main-repository context is fixed at `1869731339c566e740ccccea03dabd1da4419389`. The physical family, ordinary Petz convention and fixed-coherence analysis are inherited from IV §§360–362, V §§372–377 and VII §§558–564. All logarithms are natural and trace norms are unhalved.
+
+**Theorem 565.1 (uniform moving-coherence exclusion).** Fix $k_*\in(0,1)$ and $u,v\in\mathbb R$. In exactly the two-flag family (558.1)–(558.3), allow $k$ to vary over $[k_*,1)$, keep $Z=0$ and $\tau=(te)^{12}$, and impose the actual positivity conditions $A_v(x_j)>0$ and $F(x_j)>0$. Uniformly over all such parameters and $0<r=e/a<1$, as $a,t\to0$,
+
+$$
+\Delta>0\quad\hbox{eventually},\qquad
+\frac{N^2}{\Delta}\longrightarrow0.
+\tag{565.1}
+$$
+
+Explicitly, for every $\epsilon>0$ there is $\delta>0$, depending only on $\epsilon,k_*,u,v$, such that every admissible tuple with $0<a,t<\delta$ and $k_*\le k<1$ has $\Delta>0$ and $N^2/\Delta<\epsilon$. This includes every path $k\to1$ with $q=1-k^2>0$ at each point, arbitrarily small $r$, and arbitrary correlations among $q,a,t,r$ and the exact Schur complement. No condition such as $p|\log q|\to0$ is imposed.
+
+The proof below establishes the missing uniform source-entropy estimates at $q=0$ and checks the positive-reference estimates uniformly. It does not substitute a moving parameter into a fixed-$k$ little-$o$ term. Constants may depend on $k_*,u,v$ and an explicitly stated compact amplitude bound; they do not depend on $q$ or a positive Schur complement unless a floor for that complement is stated.
+
+## 566. Exact physical objects and the two auxiliary limits
+
+Retain the notation of §§558–559:
+
+$$
+\begin{gathered}
+p=t^2,\quad s=\sqrt{1-p},\quad q=1-k^2,\quad h=kts,\quad
+b=1-a,\quad e=ar,\quad\tau=(te)^{12},\\
+0<a\le\tfrac12,\quad0<t<1,\quad0<r<1,\quad k_*\le k<1,\\
+(a_0,a_1)=(a,b),\qquad(x_0,x_1)=(-r,ar/b),\\
+B=1+x,\quad A_v=1+tvx,\quad A_u=1+tux,\quad
+F=A_u-\frac{k^2p x^2}{B},\quad m=BF.
+\tag{566.1}
+\end{gathered}
+$$
+
+The matrices are
+
+$$
+\begin{gathered}
+P=\begin{pmatrix}p&h\\h&s^2\end{pmatrix},\qquad
+Q=\operatorname{diag}(1-\tau,\tau),\\
+X(x)=\begin{pmatrix}p(k^2A_v+qB)&hA_v\\hA_v&s^2A_v\end{pmatrix},\qquad
+M(x)=\begin{pmatrix}B&ktx\\ktx&A_u\end{pmatrix},\qquad
+S_\tau(x)=\sqrt Q\,M(x)\sqrt Q,\\
+\rho=\bigoplus_j a_jX(x_j),\qquad
+\sigma=\bigoplus_j a_jS_\tau(x_j),\\
+Y=\sqrt\sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\qquad
+N=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{566.2}
+\end{gathered}
+$$
+
+The direct sums display environmental flag order on $R\otimes E$, with $R=E=\mathbb C^2$. Since $\sum_j a_jx_j=0$,
+
+$$
+\operatorname{Tr}_E\rho=P,\qquad\operatorname{Tr}_E\sigma=Q,\qquad
+\sum_j a_jM(x_j)=I.
+\tag{566.3}
+$$
+
+Both traces are one. The positive pivots and the exact determinants
+
+$$
+\det P=qp s^2,\quad\det X=qp s^2BA_v,\quad
+\det M=BF,\quad\det S_\tau=\tau(1-\tau)BF
+\tag{566.4}
+$$
+
+prove faithfulness of both joint states and their actual retained marginals. Their environmental marginals are faithful by partial tracing positive definite states. The value $q=0$ is never a physical point. For small $t$, both $A_u,A_v$ are uniformly close to one and the common flag is automatically positive. The only nonautomatic condition is
+
+$$
+\beta=1-r>0,\qquad z_t=\frac{k^2p r^2}{\beta},\qquad
+F_0=F(-r)=1-tu r-z_t>0.
+\tag{566.5}
+$$
+
+The actual positive-root factor is exactly
+
+$$
+\begin{gathered}
+K_\tau(x)=\sqrt{S_\tau(x)}Q^{-1/2}
+=\frac1{\sqrt{T_\tau}}
+\begin{pmatrix}
+\sqrt{1-\tau}B+\sqrt\tau\sqrt m&\sqrt{1-\tau}ktx\\
+\sqrt\tau ktx&\sqrt\tau A_u+\sqrt{1-\tau}\sqrt m
+\end{pmatrix},\\
+T_\tau=(1-\tau)B+\tau A_u+2\sqrt{\tau(1-\tau)m}.
+\tag{566.6}
+\end{gathered}
+$$
+
+Thus $K_\tau^*K_\tau=M$, $Y=\bigoplus_j a_jK_\tau P K_\tau^*$ and $\operatorname{Tr}Y=1$. Put $H_t(x)=\operatorname{Tr}X(x)\log X(x)$, $\alpha=X_{00}$ and $\gamma=X_{11}=s^2A_v$. The exact loss is
+
+$$
+\begin{aligned}
+\Psi_\tau(x)&=H_t(x)-H_t(0)-\operatorname{Tr}X(x)\log S_\tau(x)
+                   +\alpha\log(1-\tau)+\gamma\log\tau,\\
+\Delta&=\sum_j a_j\Psi_\tau(x_j).
+\tag{566.7}
+\end{aligned}
+$$
+
+The scalar $\log a_j$ cancels within each joint relative-entropy block. Define only auxiliary expressions
+
+$$
+\begin{gathered}
+K_0(x)=\begin{pmatrix}\sqrt B&ktx/\sqrt B\\0&\sqrt F\end{pmatrix},\qquad
+E_0=X-K_0PK_0^*,\\
+\Phi_t(x)=H_t(x)-H_t(0)-\alpha\log B-\gamma\log F,\qquad
+\Delta_0=\sum_j a_j\Phi_t(x_j),\qquad N_0=\sum_j a_j\|E_0(x_j)\|_1.
+\tag{566.8}
+\end{gathered}
+$$
+
+Here $\Phi_t(0)=0$ and $E_0(0)=0$, and multiplication gives
+
+$$
+\begin{aligned}
+(E_0)_{00}&=\alpha-pB-2hktx-s^2k^2p x^2/B,\\
+(E_0)_{11}&=s^2(A_v-F),\\
+(E_0)_{01}&=hA_v-\sqrt F\bigl(\sqrt B\,h+s^2ktx/\sqrt B\bigr).
+\tag{566.9}
+\end{aligned}
+$$
+
+No rank-deficient physical reference, entropy loss or Petz map at $\tau=0$ is used.
+
+## 567. Uniform source entropy: the exact low root and its Hessian
+
+Fix $0<r_0<1$ and first consider the entire interval $-1\le x\le r_0$. The source trace and determinant are
+
+$$
+T=A_v+qp(B-A_v),\qquad d=qp(1-p)BA_v.
+\tag{567.1}
+$$
+
+Temporarily allow $0\le q\le1-k_*^2$ in these algebraic coefficients. For small $p,t$, uniformly on that closed interval, the high quadratic root
+
+$$
+\Lambda=\frac{T+\sqrt{T^2-4d}}2
+$$
+
+has a positive floor and a fixed gap from the other root. To justify derivative bounds without dividing by $q$, treat $p,t$ as independent variables: at $p=0$ the discriminant is $A_v^2$, bounded away from zero on a compact neighborhood, and $\Lambda=A_v$. Smoothness of the quadratic formula on that neighborhood gives
+
+$$
+\Lambda=A_v+O_{C_x^2}(p),\qquad
+\theta=\frac{(1-p)A_v}{\Lambda}=1+O_{C_x^2}(p).
+\tag{567.2}
+$$
+
+The notation controls the function and its first two $x$ derivatives, with constants independent of $q$. Set $p=t^2$ again. For physical $q>0$ and $B>0$, the low eigenvalue factors **exactly** as
+
+$$
+\ell=qpB\theta.
+\tag{567.3}
+$$
+
+There is no additive eigenvalue error to divide by $q$. We will repeatedly use
+
+$$
+q|\log q|\le e^{-1},\qquad
+qp|\log(qp)|\le p|\log p|+p/e.
+\tag{567.4}
+$$
+
+**Lemma 567.1 (compact Hessian uniform in $q$).** On $|x|\le r_0$,
+
+$$
+\frac{H_t''(x)}p=\frac qB+v^2+O(\varepsilon_t),\qquad
+\varepsilon_t=t+p(1+|\log p|)\longrightarrow0,
+\tag{567.5}
+$$
+
+uniformly for $k_*\le k<1$.
+
+Proof. Write $J=B\theta$. Then $J=B+O_{C_x^2}(p)$, $J$ has a positive floor and $J''=O(p)$. Exact differentiation gives
+
+$$
+\frac{(\ell\log\ell)''}p
+=qJ''[\log(qp)+\log J+1]+q\frac{(J')^2}{J}
+=\frac qB+O\bigl(p(1+|\log p|)\bigr).
+\tag{567.6}
+$$
+
+Every $\log q$ retains its factor $q$ in this estimate. Since $T$ is affine in $x$, $\Lambda''=-\ell''=O(qp^2)$. Also $\Lambda'=tv+O(p)$ and $\Lambda=1+O(t+p)$; hence
+
+$$
+\frac{(\Lambda\log\Lambda)''}p
+=\frac{\Lambda''(\log\Lambda+1)}p+
+  \frac{(\Lambda')^2}{p\Lambda}
+=v^2+O(t+p).
+$$
+
+This proves (567.5), even when, for example, $q=\exp[-\exp(1/(at))]$. $\square$
+
+**Lemma 567.2 (centered entropy at a disappearing $B$).** Define
+
+$$
+\mathcal C\varphi(x)=\varphi(x)-\varphi(0)-x\varphi'(0).
+$$
+
+Uniformly on $-1<x\le0$ and in $q$,
+
+$$
+\begin{gathered}
+H_t(x)=A_v\log A_v+qpB\log(qp)+R_t(x),\\
+\sup_{-1<x\le0}|R_t(x)|+|R_t'(0)|\le Cp,\qquad
+|\mathcal C H_t(x)|\le Cp.
+\tag{567.7}
+\end{gathered}
+$$
+
+Proof. By (567.2), the high-root entropy differs from $A_v\log A_v$ by $O(p)$, including its derivative at zero. After subtracting $qpB\log(qp)$, the low-root entropy is
+
+$$
+qpB(\theta-1)\log(qp)+qpB\theta(\log B+\log\theta).
+$$
+
+The first term and its derivative at zero are $O(p)$ by (567.2)–(567.4). The second is $O(p)$ because $B|\log B|$ is bounded, $\theta$ stays close to one and $\log\theta=O(p)$; its derivative at zero is also $O(p)$. This proves the remainder bound. The term $qpB\log(qp)$ is exactly affine in $x$ and vanishes under $\mathcal C$, while $\mathcal C(A_v\log A_v)=O(t^2)$. The centered estimate follows. $\square$
+
+The same decomposition gives, uniformly in $q$,
+
+$$
+|H_t(-r)-H_t(0)|\le C[t+p(1+|\log p|)]=o(1),\qquad
+c_t:=\Phi_t'(0)=O(t+p(1+|\log p|))=o(1).
+\tag{567.8}
+$$
+
+For the last statement, $H_t'(0)$ has this bound, and the two reference derivatives in $\Phi_t'(0)$ are $-\alpha(0)$ and $-\gamma(0)tu$, of orders $p$ and $t$. No unweighted $\log q$ occurs.
+
+## 568. Compact amplitudes, including arbitrarily fast vanishing of $r$
+
+Fix $0<r_0<1$ and take $0<r\le r_0$. Both flags and their segments from zero lie in $|x|\le r_0$. Put
+
+$$
+\begin{gathered}
+d_0=v-u,\qquad f(x)=x-\log(1+x)+\frac{x^2}{1+x},\qquad
+g(x)=\frac{1+2x}{\sqrt{1+x}}-1,\\
+L_k(x)=\sqrt{4k^2g(x)^2+d_0^2x^2},\qquad
+V_*:=\sum_j a_jx_j^2=\frac{e^2}{ab},\\
+F_*:=\sum_j a_jf(x_j),\qquad H_*:=\sum_j a_jL_k(x_j).
+\tag{568.1}
+\end{gathered}
+$$
+
+The reference pivots have fixed floors on this compact interval. Exactly,
+
+$$
+\frac{(-\alpha\log B)''}p
+=-\frac{2(q+k^2tv)}B+\frac{k^2A_v+qB}{B^2}.
+$$
+
+In $C_x^2$ norm, uniformly in $k$,
+
+$$
+\log F=tux-p\left(\frac{k^2x^2}{B}+\frac{u^2x^2}2\right)+O(t^3),
+\qquad
+\frac{(-\gamma\log F)''}p
+=u^2-2uv+k^2\left(\frac{x^2}{B}\right)''+O(t).
+$$
+
+Adding Lemma 567.1 proves the required uniform Hessian identity
+
+$$
+\frac{\Phi_t''(x)}p=k^2f''(x)+d_0^2+O(\varepsilon_t),\qquad
+f''(x)=\frac{x+3}{(1+x)^3}.
+\tag{568.2}
+$$
+
+For any twice differentiable scalar function,
+
+$$
+\mathcal C\varphi(x)=x^2\int_0^1(1-y)\varphi''(yx)\,dy.
+\tag{568.3}
+$$
+
+The identity $\sum_j a_jx_j=0$ therefore preserves the full variance factor in the loss error:
+
+$$
+\Delta_0=p\left[k^2F_*+\frac{d_0^2}2V_*+O(\varepsilon_t V_*)\right].
+\tag{568.4}
+$$
+
+This remains a relative error when $r$ tends to zero faster than every other parameter. Differentiating (566.9) on the same compact interval and using $E_0(0)=0$ yields
+
+$$
+\frac{E_0(x)}t=
+\begin{pmatrix}0&-kg(x)\\-kg(x)&d_0x\end{pmatrix}+O(t|x|),\qquad
+N_0=t\left[H_*+O\left(t\sum_j a_j|x_j|\right)\right].
+\tag{568.5}
+$$
+
+The leading matrix has nonpositive determinant, so its trace norm is $L_k(x)$, and $\sum_j a_j|x_j|=2e$.
+
+We transfer these estimates to the actual positive reference without using source logarithms. Formula (566.6) gives $K_\tau-K_0=O(\sqrt\tau)$. The reference eigenvalues are $(1-\tau)B(1+O(\tau))$ and $\tau F(1+O(\tau))$, and their eigenlines rotate by $O(\sqrt\tau)$. The source matrices are uniformly bounded. Expanding the reference logarithm in (566.7), with the scalar retained logarithms canceled, gives
+
+$$
+|N-N_0|\le C\sqrt\tau,\qquad
+|\Delta-\Delta_0|\le C\sqrt\tau(1+|\log\tau|).
+\tag{568.6}
+$$
+
+Only reference logarithms enter these differences; neither bound contains $\log q$. Their ratios to $te$ and $pV_*$ are bounded by $C(te)^5$ and $Cab(te)^4(1+|\log(te)|)$, respectively, and tend to zero along every joint path. Since $f(x)\asymp x^2$ and $L_k(x)\asymp|x|$ uniformly for $k\ge k_*$ on this interval, (568.4)–(568.6) give
+
+$$
+\Delta\ge cpV_*>0,\qquad N\le Cte,\qquad N^2/\Delta\le Cab.
+$$
+
+More precisely, uniformly in $0<r\le r_0$ and $k_*\le k<1$,
+
+$$
+\frac{N^2}{\Delta}
+=\frac{H_*^2}{k^2F_*+d_0^2V_*/2}(1+o(1))
+=a\,\frac{[L_k(-r)+r\sqrt{9k^2+d_0^2}]^2}
+             {k^2f(-r)+d_0^2r^2/2}(1+o(1)).
+\tag{568.7}
+$$
+
+For the last equality, $bL_k(x_1)=ar\sqrt{9k^2+d_0^2}+O(a^2r^2)$, while $bf(x_1)=O(a^2r^2)$ and $bx_1^2=O(a^2r^2)$. The rare denominator is at least $car^2$ and the leading numerator amplitude at least $car$, so all these relative errors are uniform even as $r\to0$. In that limit,
+
+$$
+\Delta\sim\frac{3k^2+d_0^2}2\frac{t^2e^2}{a(1-a)},\qquad
+N\sim2te\sqrt{9k^2+d_0^2},\qquad
+\frac{N^2}{\Delta}\sim8a(1-a)\frac{9k^2+d_0^2}{3k^2+d_0^2}.
+\tag{568.8}
+$$
+
+For $u=v$, the last expression is $24a(1-a)$, including arbitrarily fast $k\to1$. For general fixed $u,v$ and $k\to1$, its coefficient divided by $a$ tends to $8(9+d_0^2)/(3+d_0^2)$.
+
+## 569. Positive-reference estimates at a disappearing upper pivot
+
+Suppose $r\to1$. Exact positivity (566.5) implies $\beta\ge cp$ for a constant depending only on $k_*,u$, and $0<F_0\le C$. Also $e\sim a$ and $\tau/p\to0$. Write the actual rare reference eigenvalues as $\lambda_H,\lambda_L$, with projections $\Pi_H,\Pi_L$ and weights $w_H=\operatorname{Tr}X(-r)\Pi_H$, $w_L=\operatorname{Tr}X(-r)\Pi_L$.
+
+The two diagonal entries of $S_\tau(-r)$ are $(1-\tau)\beta$ and $\tau A_u$, with gap comparable to $\beta$. The off-diagonal is $O(\sqrt\tau\,t)$. The quadratic formula and exact determinant give, uniformly for every $F_0>0$,
+
+$$
+\begin{gathered}
+\lambda_H=(1-\tau)\beta(1+O(\tau/p)),\qquad
+\lambda_L=\tau F_0(1+O(\tau/p)),\\
+\text{eigenline angle}=O(\sqrt\tau/t),\qquad
+|w_H-\alpha(-r)|\le C\sqrt\tau/t.
+\tag{569.1}
+\end{gathered}
+$$
+
+Indeed $\lambda_H-(1-\tau)\beta=O(\tau p/\beta)$, whose relative error is $O(\tau p/\beta^2)=O(\tau/p)$. Dividing the exact determinant by $\lambda_H$ proves the **relative** low-root estimate with no inverse $F_0$. Projection rotation and boundedness of $X$ give the weight bound. No lower source eigenvalue bound is needed.
+
+If $F_0\ge f_*>0$, then
+
+$$
+|N-N_0|\le C\frac{\sqrt\tau}{t},\qquad
+|\Delta-\Delta_0|\le C\frac{\sqrt\tau}{t}
+                 (1+|\log\tau|+|\log t|).
+\tag{569.2}
+$$
+
+For the root estimate, divide $T_\tau$ in (566.6) by $B$. Relative to $1-\tau$, its change is $O(\sqrt{\tau/B}+\tau/B)$, bounded by $O(\sqrt\tau/t)$. The entries of $K_0$ are uniformly bounded, since $(ktx/\sqrt B)^2=A_u-F\le C$. The added numerator entries after division by $\sqrt B$ are at most $C\sqrt\tau/t$. For the loss, expand the reference logarithms using (569.1). The bounds $|\log\beta|=O(1+|\log t|)$ and $|\log F_0|\le C$ control the projection rotation. Relative eigenvalue errors cost $O(\tau/p)$, dominated by the displayed bound. The common flag uses (568.6). This proves (569.2) uniformly in $q$.
+
+Since $\sqrt\tau/t=O(t^5a^6)$, the norm error divided by $at$ and the loss error divided by $ap$ are bounded by
+
+$$
+Ct^4a^5,\qquad Ct^3a^5(1+|\log t|+|\log a|),
+\tag{569.3}
+$$
+
+and vanish at every relative rate. Estimate (569.2) is used only with a positive floor on $F_0$. The Schur edge instead uses (569.1) and retains its exact spectral multiplier.
+
+## 570. The intermediate window uniformly in source coherence
+
+**Proposition 570.1.** If $r\to1$ and $\beta/p\to\infty$, then
+
+$$
+\frac{\Delta}{az_t}\longrightarrow1,\qquad
+\frac{N}{2a\sqrt{z_t}}\longrightarrow1,\qquad
+\frac{N^2}{a\Delta}\longrightarrow4.
+\tag{570.1}
+$$
+
+Proof. Here $z_t\to0$, $F_0\to1$ and $p=o(z_t)$, uniformly for $k\ge k_*$. Lemma 567.2 bounds the rare centered source contribution by $Cp$. The rare centered upper reference term is $O(p(1+|\log\beta|))=o(z_t)$, since $p/z_t=\beta/(k^2r^2)$ and $\beta(1+|\log\beta|)\to0$. The exact centered lower reference contribution is
+
+$$
+\mathcal C(-\gamma\log F)(-r)
+=-s^2(1-tv r)\log(1-tu r-z_t)-s^2tu r
+=z_t+O(p+tz_t+z_t^2).
+\tag{570.2}
+$$
+
+Thus $\mathcal C\Phi_t(-r)\sim z_t$. By (568.2), the weighted common centered contribution is $O(pa^2)=o(az_t)$. The linear terms cancel exactly, giving $\Delta_0\sim az_t$.
+
+In (566.9), the rare diagonal entries are $O(t+z_t)$, while the off-diagonal is $\sqrt{z_t}(1+o(1))$. This follows from $ktr/\sqrt\beta=\sqrt{z_t}$, $F_0\to1$ and $t/\sqrt{z_t}=\sqrt\beta/(kr)\to0$. Both diagonal entries are $o(\sqrt{z_t})$, so the rare norm is $2\sqrt{z_t}(1+o(1))$. The common norm contribution is $O(at)=o(a\sqrt{z_t})$. Finally (569.2) transfers both limits to the actual quantities, since $z_t\ge cp$ eventually. $\square$
+
+## 571. The critical window with a moving limit of $k$
+
+**Proposition 571.1.** Suppose $k\to\kappa\in[k_*,1]$ and $\beta/p\to c$ with $\kappa^2<c<\infty$. Set $z=\kappa^2/c\in(0,1)$. Then
+
+$$
+\frac{\Delta}{a}\longrightarrow-\log(1-z),\qquad
+\frac{N}{a}\longrightarrow2\sqrt z,\qquad
+\frac{N^2}{a\Delta}\longrightarrow\frac{4z}{-\log(1-z)}<4.
+\tag{571.1}
+$$
+
+Proof. Now $F_0\to1-z>0$. The rare centered source is $O(p)$ by Lemma 567.2, the centered upper reference term is $O(p(1+|\log p|))$, and the exact lower expression in (570.2), before its Taylor expansion, tends to $-\log(1-z)$. The weighted common centered contribution divided by $a$ is $O(pa)$, proving the collapsed loss limit. Exactly from (566.8),
+
+$$
+K_0(-r)\longrightarrow
+\begin{pmatrix}0&-\sqrt z\\0&\sqrt{1-z}\end{pmatrix},\qquad
+E_0(-r)\longrightarrow
+\begin{pmatrix}-z&\sqrt{z(1-z)}\\\sqrt{z(1-z)}&z\end{pmatrix}.
+\tag{571.2}
+$$
+
+The latter matrix squares to $zI$ and has trace norm $2\sqrt z$. The common norm divided by $a$ is $O(t)$. Equation (569.2) transfers the limits to the actual positive reference. Finally $-\log(1-z)=\int_0^z(1-y)^{-1}\,dy>z$. $\square$
+
+For $k\to1$, the admissible interior window is $c>1$ and $z=1/c$. These limits are uniform as $c$ ranges over a compact subset of $(1,\infty)$ and $k\to1$, with no restriction on the rate of $q$. The analogous compact-uniform statement holds at every $\kappa\in[k_*,1]$.
+
+## 572. The exact Schur edge with an unrestricted logarithm
+
+**Proposition 572.1.** Suppose $k\to\kappa\in[k_*,1]$, $r\to1$, $\beta/p\to\kappa^2$, and retain the exact inequality $F_0>0$. Then $z_t\to1$, $F_0\to0$ and, with $L=\log(1/F_0)\to\infty$,
+
+$$
+\frac{\Delta}{aL}\longrightarrow1,\qquad
+\frac Na\longrightarrow2,\qquad
+\frac{N^2}{\Delta}\sim\frac{4a}{L}.
+\tag{572.1}
+$$
+
+There is no upper bound on $L$, including in relation to $q$.
+
+Proof. Formula (566.6) gives directly, for every positive $F_0$,
+
+$$
+\frac{T_\tau(-r)}\beta
+=1+O\left(\frac\tau\beta+\sqrt{\frac{\tau F_0}\beta}\right)\longrightarrow1,
+\qquad K_\tau(-r)\longrightarrow\begin{pmatrix}0&-1\\0&0\end{pmatrix}.
+\tag{572.2}
+$$
+
+Here $\beta\asymp p$, $\tau/\beta\to0$ and $F_0$ is bounded; no inverse $F_0$ occurs. Since $X(-r),P\to\operatorname{diag}(0,1)$, the actual rare return tends to $\operatorname{diag}(1,0)$ and its residual norm tends to two. The common contribution is $O(at)+O(\sqrt\tau)=o(a)$, proving the norm limit.
+
+For the loss keep the actual weights of (569.1). The rare reference contribution is exactly
+
+$$
+\begin{aligned}
+&-\operatorname{Tr}X(-r)\log S_\tau(-r)
+  +\alpha\log(1-\tau)+\gamma\log\tau\\
+&\quad=-w_H\log\frac{\lambda_H}{1-\tau}
+        -w_L\log\frac{\lambda_L}\tau
+        +(\alpha-w_H)[\log(1-\tau)-\log\tau].
+\tag{572.3}
+\end{aligned}
+$$
+
+The upper term has magnitude at most $C[(p+\sqrt\tau/t)|\log p|+\tau/p]=o(1)$ because $\alpha(-r)=O(p)$. The lower term equals $w_LL+O(\tau/p)$ by the relative low-root estimate. The last term is at most $C(\sqrt\tau/t)(1+|\log\tau|)=o(1)$. All constants are independent of $F_0$ and $q$. Moreover $w_L\to1$, since $\operatorname{Tr}X(-r)\to1$ and $w_H=O(p)+O(\sqrt\tau/t)$. Thus (567.8) and (572.3) give
+
+$$
+\Psi_\tau(-r)+r c_t=w_LL+o(1).
+\tag{572.4}
+$$
+
+Center the common block with this same $c_t=\Phi_t'(0)$. Its collapsed centered value after weighting by $b$ is $O(pa^2)$ by (568.2), while its actual-to-collapsed error is $O(\sqrt\tau(1+|\log\tau|))=o(a)$. Since $bx_1=ar$, these linear centerings cancel exactly in (566.7), giving
+
+$$
+\Delta=a w_L\log(1/F_0)+o(a),\qquad w_L\longrightarrow1.
+\tag{572.5}
+$$
+
+Divide only now by $aL$. This proves the loss limit and (572.1). In particular, no assertion $\Delta=aL+o(a)$ is made: the product $(w_L-1)L$ can be arbitrarily large. The exact multiplier in (572.5) handles those paths. The reference remainder contains no $\log q$, and the source part is uniform by (567.7)–(567.8). Consequently arbitrary simultaneous correlations among $q,t,a,F_0$ are covered, including $L$ larger than every inverse power of $q$. $\square$
+
+For $k\to1$ the edge condition is $\beta/p\to1$. The exact $F_0$ in (566.5), with its actual moving $k$, must still be used. Replacing $k$ by one before forming $F_0$ would invalidate finely tuned paths.
+
+## 573. Exhaustion, source attribution and scope
+
+Take any sequence $a,t\to0$ with admissible $k\in[k_*,1)$ and $r\in(0,1)$. From every subsequence extract $k\to\kappa\in[k_*,1]$ and a limit for $r$. If that limit is below one, some fixed compact interval of §568 contains the extracted tail, giving eventual positivity and score tending to zero. Otherwise $r\to1$; extract an extended limit $c$ of $\beta/p$. Positivity (566.5) forces $c\ge\kappa^2>0$. The cases $c=\infty$, $\kappa^2<c<\infty$ and $c=\kappa^2$ are §§570, 571 and 572. Each gives eventual $\Delta>0$ and $N^2/\Delta\to0$.
+
+The subsequence criterion proves (565.1), including oscillating $k,r,\beta/p$. It also proves its stated uniform formulation: failure would give admissible tuples with $a,t<1/n$ violating positivity or a fixed positive score bound; the preceding extraction would give a contradiction. This completes Theorem 565.1.
+
+The supplied source is `round4/petz-moving/proof.txt` (SHA-256 `9333df0a1d74227a06a34537ac24970b59d7981b53375ab1506105a31b2a110c`), relative to the research directory `wu-warm-coherence-20261206`. Its original fixed-$k$ reference, `round3/petz-collapsing-manuscript.txt` (SHA-256 `3f0b850d2bfef6d66c854f9c152d3f679e291203d660760c8f19b17a574a6a3c`), is exactly the published suffix §§558–564 and final anchor at the pinned Theory revision. That revision is the merged proof #529. Section 564 explicitly excludes moving $k$; the addition here is the uniform extension, with the exact source factor and compact Hessian estimates (567.2)–(568.4), uniform positive-reference control and the unrestricted Schur logarithm.
+
+The existing `petz-variable-coherence-20261205/author/variable-coherence-proof.txt` and `strict-physical-proof.txt` concern variation of the extra matrix $Z$ with fixed $k$ and fixed faithful environment, rather than this simultaneous collapse. At the stated main pin, `PetzTwoFlagContraction.lean`, `PetzPhysicalQubitRoot.lean` and `PetzQubitBoundaryEstimates.lean` supply algebraic contraction, normalized-root and mixed spectral estimates, respectively; they do not establish the simultaneous limit proved here. This is a comparison with inspected repository coverage, without an external priority claim.
+
+The result keeps fixed $u,v$, $Z=0$, $C=D=\operatorname{diag}(-1,1)$, $W=kD$, the two commuting environmental flags and $\tau=(te)^{12}$. Both actual marginals, the actual ordinary Petz return and the actual entropy loss are retained throughout. Every admissible collapsing path in this family eventually has score below six, even with moving source coherence. The result does not settle unrestricted $C(2)$, other directions, additional coherences, other reference schedules or finite points outside this limit. Its status is an ordinary analytic proof, without a Lean, kernel or official-acceptance claim.
+
+## 追加锚（本行以下为增补区）

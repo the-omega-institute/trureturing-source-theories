@@ -1,0 +1,35 @@
+**Lemma 567.2 (centered entropy at a disappearing $B$).** Define
+
+$$
+\mathcal C\varphi(x)=\varphi(x)-\varphi(0)-x\varphi'(0).
+$$
+
+Uniformly on $-1<x\le0$ and in $q$,
+
+$$
+\begin{gathered}
+H_t(x)=A_v\log A_v+qpB\log(qp)+R_t(x),\\
+\sup_{-1<x\le0}|R_t(x)|+|R_t'(0)|\le Cp,\qquad
+|\mathcal C H_t(x)|\le Cp.
+\tag{567.7}
+\end{gathered}
+$$
+
+Proof. By (567.2), the high-root entropy differs from $A_v\log A_v$ by $O(p)$, including its derivative at zero. After subtracting $qpB\log(qp)$, the low-root entropy is
+
+$$
+qpB(\theta-1)\log(qp)+qpB\theta(\log B+\log\theta).
+$$
+
+The first term and its derivative at zero are $O(p)$ by (567.2)–(567.4). The second is $O(p)$ because $B|\log B|$ is bounded, $\theta$ stays close to one and $\log\theta=O(p)$; its derivative at zero is also $O(p)$. This proves the remainder bound. The term $qpB\log(qp)$ is exactly affine in $x$ and vanishes under $\mathcal C$, while $\mathcal C(A_v\log A_v)=O(t^2)$. The centered estimate follows. $\square$
+
+The same decomposition gives, uniformly in $q$,
+
+$$
+|H_t(-r)-H_t(0)|\le C[t+p(1+|\log p|)]=o(1),\qquad
+c_t:=\Phi_t'(0)=O(t+p(1+|\log p|))=o(1).
+\tag{567.8}
+$$
+
+For the last statement, $H_t'(0)$ has this bound, and the two reference derivatives in $\Phi_t'(0)$ are $-\alpha(0)$ and $-\gamma(0)tu$, of orders $p$ and $t$. No unweighted $\log q$ occurs.
+

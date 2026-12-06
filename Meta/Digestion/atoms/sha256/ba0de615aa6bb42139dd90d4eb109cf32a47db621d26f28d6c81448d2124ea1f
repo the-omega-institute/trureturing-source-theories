@@ -1,0 +1,30 @@
+**Lemma 567.1 (compact Hessian uniform in $q$).** On $|x|\le r_0$,
+
+$$
+\frac{H_t''(x)}p=\frac qB+v^2+O(\varepsilon_t),\qquad
+\varepsilon_t=t+p(1+|\log p|)\longrightarrow0,
+\tag{567.5}
+$$
+
+uniformly for $k_*\le k<1$.
+
+Proof. Write $J=B\theta$. Then $J=B+O_{C_x^2}(p)$, $J$ has a positive floor and $J''=O(p)$. Exact differentiation gives
+
+$$
+\frac{(\ell\log\ell)''}p
+=qJ''[\log(qp)+\log J+1]+q\frac{(J')^2}{J}
+=\frac qB+O\bigl(p(1+|\log p|)\bigr).
+\tag{567.6}
+$$
+
+Every $\log q$ retains its factor $q$ in this estimate. Since $T$ is affine in $x$, $\Lambda''=-\ell''=O(qp^2)$. Also $\Lambda'=tv+O(p)$ and $\Lambda=1+O(t+p)$; hence
+
+$$
+\frac{(\Lambda\log\Lambda)''}p
+=\frac{\Lambda''(\log\Lambda+1)}p+
+  \frac{(\Lambda')^2}{p\Lambda}
+=v^2+O(t+p).
+$$
+
+This proves (567.5), even when, for example, $q=\exp[-\exp(1/(at))]$. $\square$
+

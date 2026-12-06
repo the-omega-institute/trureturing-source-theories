@@ -1,0 +1,109 @@
+## 566. Exact physical objects and the two auxiliary limits
+
+Retain the notation of §§558–559:
+
+$$
+\begin{gathered}
+p=t^2,\quad s=\sqrt{1-p},\quad q=1-k^2,\quad h=kts,\quad
+b=1-a,\quad e=ar,\quad\tau=(te)^{12},\\
+0<a\le\tfrac12,\quad0<t<1,\quad0<r<1,\quad k_*\le k<1,\\
+(a_0,a_1)=(a,b),\qquad(x_0,x_1)=(-r,ar/b),\\
+B=1+x,\quad A_v=1+tvx,\quad A_u=1+tux,\quad
+F=A_u-\frac{k^2p x^2}{B},\quad m=BF.
+\tag{566.1}
+\end{gathered}
+$$
+
+The matrices are
+
+$$
+\begin{gathered}
+P=\begin{pmatrix}p&h\\h&s^2\end{pmatrix},\qquad
+Q=\operatorname{diag}(1-\tau,\tau),\\
+X(x)=\begin{pmatrix}p(k^2A_v+qB)&hA_v\\hA_v&s^2A_v\end{pmatrix},\qquad
+M(x)=\begin{pmatrix}B&ktx\\ktx&A_u\end{pmatrix},\qquad
+S_\tau(x)=\sqrt Q\,M(x)\sqrt Q,\\
+\rho=\bigoplus_j a_jX(x_j),\qquad
+\sigma=\bigoplus_j a_jS_\tau(x_j),\\
+Y=\sqrt\sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\qquad
+N=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{566.2}
+\end{gathered}
+$$
+
+The direct sums display environmental flag order on $R\otimes E$, with $R=E=\mathbb C^2$. Since $\sum_j a_jx_j=0$,
+
+$$
+\operatorname{Tr}_E\rho=P,\qquad\operatorname{Tr}_E\sigma=Q,\qquad
+\sum_j a_jM(x_j)=I.
+\tag{566.3}
+$$
+
+Both traces are one. The positive pivots and the exact determinants
+
+$$
+\det P=qp s^2,\quad\det X=qp s^2BA_v,\quad
+\det M=BF,\quad\det S_\tau=\tau(1-\tau)BF
+\tag{566.4}
+$$
+
+prove faithfulness of both joint states and their actual retained marginals. Their environmental marginals are faithful by partial tracing positive definite states. The value $q=0$ is never a physical point. For small $t$, both $A_u,A_v$ are uniformly close to one and the common flag is automatically positive. The only nonautomatic condition is
+
+$$
+\beta=1-r>0,\qquad z_t=\frac{k^2p r^2}{\beta},\qquad
+F_0=F(-r)=1-tu r-z_t>0.
+\tag{566.5}
+$$
+
+The actual positive-root factor is exactly
+
+$$
+\begin{gathered}
+K_\tau(x)=\sqrt{S_\tau(x)}Q^{-1/2}
+=\frac1{\sqrt{T_\tau}}
+\begin{pmatrix}
+\sqrt{1-\tau}B+\sqrt\tau\sqrt m&\sqrt{1-\tau}ktx\\
+\sqrt\tau ktx&\sqrt\tau A_u+\sqrt{1-\tau}\sqrt m
+\end{pmatrix},\\
+T_\tau=(1-\tau)B+\tau A_u+2\sqrt{\tau(1-\tau)m}.
+\tag{566.6}
+\end{gathered}
+$$
+
+Thus $K_\tau^*K_\tau=M$, $Y=\bigoplus_j a_jK_\tau P K_\tau^*$ and $\operatorname{Tr}Y=1$. Put $H_t(x)=\operatorname{Tr}X(x)\log X(x)$, $\alpha=X_{00}$ and $\gamma=X_{11}=s^2A_v$. The exact loss is
+
+$$
+\begin{aligned}
+\Psi_\tau(x)&=H_t(x)-H_t(0)-\operatorname{Tr}X(x)\log S_\tau(x)
+                   +\alpha\log(1-\tau)+\gamma\log\tau,\\
+\Delta&=\sum_j a_j\Psi_\tau(x_j).
+\tag{566.7}
+\end{aligned}
+$$
+
+The scalar $\log a_j$ cancels within each joint relative-entropy block. Define only auxiliary expressions
+
+$$
+\begin{gathered}
+K_0(x)=\begin{pmatrix}\sqrt B&ktx/\sqrt B\\0&\sqrt F\end{pmatrix},\qquad
+E_0=X-K_0PK_0^*,\\
+\Phi_t(x)=H_t(x)-H_t(0)-\alpha\log B-\gamma\log F,\qquad
+\Delta_0=\sum_j a_j\Phi_t(x_j),\qquad N_0=\sum_j a_j\|E_0(x_j)\|_1.
+\tag{566.8}
+\end{gathered}
+$$
+
+Here $\Phi_t(0)=0$ and $E_0(0)=0$, and multiplication gives
+
+$$
+\begin{aligned}
+(E_0)_{00}&=\alpha-pB-2hktx-s^2k^2p x^2/B,\\
+(E_0)_{11}&=s^2(A_v-F),\\
+(E_0)_{01}&=hA_v-\sqrt F\bigl(\sqrt B\,h+s^2ktx/\sqrt B\bigr).
+\tag{566.9}
+\end{aligned}
+$$
+
+No rank-deficient physical reference, entropy loss or Petz map at $\tau=0$ is used.
+
