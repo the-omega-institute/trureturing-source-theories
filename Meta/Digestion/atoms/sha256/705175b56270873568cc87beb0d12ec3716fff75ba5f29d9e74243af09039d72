@@ -1,0 +1,42 @@
+**Proposition 398.1 (Positive coefficients after wall division).**
+The coefficients from (397.2) satisfy $C_{00}=0$.
+For $(i,j)=(0,5),(5,5)$ one has $C_{ij}=(c-a)q_{ij}$,
+where
+$$
+ \begin{aligned}
+ q_{05}&=(3967a^2+1055ac-401c^2)/2912
+          +(d-b)[18(d+b)+288(a+c)]/4097,\\
+ q_{55}&=[1783(a^2+c^2)+1055ac]/1456
+          +(d-b)[36(d+b)+576(a+c)]/4097 .
+ \end{aligned}
+$$
+On the closed unit cube with coordinates $(x,u,v,w)$ given
+by $a=cx$, $b=(159+2u)/10$, $c=(19+2v)/10$, $d=(319+2w)/10$,
+the two quotients and the other eighteen coefficients
+have 3,522 strictly positive tensor Bernstein coefficients.
+The minima for the quotients and the other coefficients are
+$1179957787/238609280>4$ and
+$27078988003017/5965232000>42/5$, respectively.
+
+Proof. At $a=c$ the identity and the transposition of rows
+0 and 2 assign the same roots. This gives the exact polynomial
+factors shown, by direct substitution in (397.2) and the
+polarization (393.4). The formulas evaluate the quotients
+on the wall without division by zero. For a transformed
+power polynomial $\sum_e p_e t^e$ of coordinate degrees $n_j$,
+the coefficient at $I$ in the tensor Bernstein basis is
+$$
+ \sum_{e\le I}p_e\prod_{j=0}^3
+    \frac{\binom{I_j}{e_j}}{\binom{n_j}{e_j}} .
+$$
+The two quotients have degree vector $(2,2,2,2)$.
+For $C_{01},C_{11}$ it is $(2,3,3,2)$ and for the other
+sixteen polynomials it is $(3,3,3,2)$. Exact arithmetic
+gives the claimed counts and minima. The accompanying
+replay independently expands every Bernstein polynomial
+back into powers and checks the polarized identity.
+The basis is nonnegative and sums to one on the closed
+cube. The other coefficients exceed $4(c-a)$ because
+$c-a\le21/10$. The two factored ones are bounded below
+by $4(c-a)$ on the entire box.
+

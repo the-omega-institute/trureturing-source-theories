@@ -1,0 +1,61 @@
+**Theorem 397.1 (Closed spectral box with arbitrary complex orientation).**
+Use the original signed $(2,16)$ cubic deficit $\Delta$ from §§389 and 392.
+Let
+$$
+ b\in[159/10,161/10],\qquad c\in[19/10,21/10],\qquad
+ d\in[319/10,321/10],\qquad 0\le a\le c .
+$$
+For arbitrary $U\in U(3)$ let
+$A=U\operatorname{diag}(a,b,c)U^*$, $Y=A\oplus[d]$,
+$T=a^3+b^3+c^3+d^3$, $\rho=Y^3/T$, and
+$\rho_0=\operatorname{diag}(a^3,b^3,c^3,d^3)/T$.
+With $d_U=3-\sum_{i=0}^2|U_{ii}|^2$,
+$$
+ T[\Delta(\rho)-\Delta(\rho_0)]
+    \ge \frac43(c-a)d_U,\qquad \Delta(\rho)\ge0 .
+\tag{397.1}
+$$
+Equality in the last bound holds exactly at the Gibbs state.
+In the stated parameterization this means diagonal $U$ and
+$(a,b,c,d)=s(1,16,2,32)$ with $319/320\le s\le321/320$.
+The endpoints $a=0$ and $a=c$ are included.
+
+Proof. With the first three diagonal moments
+$r_i=A_{ii}$, $s_i=(A^2)_{ii}$ and $m_i=(A^3)_{ii}$, let
+$W=m_0+m_1$, $Q=m_0+m_2$. Write
+$g_w=1/4$, $g_c=9/16388$, $f_w=765/1456$ and $f_c=765/364$.
+The directed mixed-power traces of the warm jump are
+$s_0r_2+ds_1$ and $r_0s_2+d^2r_1$, and those of the
+literal signed cold jump are $s_0r_1+ds_2$ and $r_0s_1+d^2r_2$.
+For each jump the cross terms contain a zero entry connecting
+the first three occupations with the scalar last block.
+Consequently the two energy numerators are
+$$
+ \begin{aligned}
+ T E_2 &= g_w[T+7W-4(s_0r_2+ds_1)-2(r_0s_2+d^2r_1)],\\
+ T E_{16} &= g_c[T+4095Q-256(s_0r_1+ds_2)-16(r_0s_1+d^2r_2)] .
+ \end{aligned}
+\tag{397.2}
+$$
+The exact isospectral comparison in (393.2) then applies
+with these moments, since $\log D$ has the same Gibbs fields
+and $\rho,\rho_0$ have the same full intrinsic entropy.
+Let $H(U)=T[\Delta(\rho)-\Delta(\rho_0)]$.
+As in Lemma 393.2 the bistochastic matrix $|U_{ij}|^2$
+decomposes over the same six permutations and $H$ is the
+homogenized quadratic with coefficients $C_{ij}$ determined
+by (393.4) and (397.2).
+
+By Proposition 398.1, all $C_{ij}\ge4(c-a)$ except $C_{00}=0$.
+If $z_0$ is the probability of the identity permutation,
+$H(U)\ge4(c-a)(1-z_0^2)$ and $d_U\le3(1-z_0^2)$.
+Continuation III, Lemma 143.1, gives the strict signed
+diagonal inequality at the original odds, including zero
+masses. Its equality is Gibbs. Thus the isotropic comparison
+is nonnegative and equality requires $\rho_0=D$. There
+the roots are proportional to the strictly ordered Gibbs
+roots and $c-a>0$. Then $d_U=0$, so $U$ is diagonal.
+The box bounds yield exactly the stated interval for $s$.
+At $a=c$ the strictly positive diagonal deficit gives
+strict positivity of $\Delta(\rho)$.
+

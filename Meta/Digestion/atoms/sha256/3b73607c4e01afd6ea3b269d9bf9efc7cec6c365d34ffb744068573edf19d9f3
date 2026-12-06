@@ -1,0 +1,16 @@
+## 401. Provenance and replay
+
+The signed functional is from Wu, arXiv:2610.33686v1.
+Sections 397–398 extend §§392–396 to varying roots across
+the closed repeated-root wall. Section 399 removes the
+fixed double-occupation eigenline on the specified compact
+subregion. Section 400 preserves the literal signs when
+the spectators are Gibbs factors. General correlated
+inputs and unrestricted complex orientation over the
+remaining spectra remain open.
+
+The standard-library replay uses the exact rational
+polynomial formulas, tests the original CAR energies on
+independent Gaussian-rational matrices, and generates the
+rational certificate and witness. [Replay](../../wu-vacuum-box-20261207/replay.py) · [Certificate](../../wu-vacuum-box-20261207/certificate.json)
+

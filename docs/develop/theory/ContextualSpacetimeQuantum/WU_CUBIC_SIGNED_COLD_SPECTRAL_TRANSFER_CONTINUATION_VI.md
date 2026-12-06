@@ -849,3 +849,192 @@ Run the replay with Python 3.12 to regenerate it using only the
 standard library. [Replay](../../wu-vacuum-orientation-20261207/replay.py) · [Certificate](../../wu-vacuum-orientation-20261207/certificate.json)
 
 ## 追加锚（本行以下为增补区）
+
+## 397. Opening the full-rank vacuum family in three spectral directions
+
+**Theorem 397.1 (Closed spectral box with arbitrary complex orientation).**
+Use the original signed $(2,16)$ cubic deficit $\Delta$ from §§389 and 392.
+Let
+$$
+ b\in[159/10,161/10],\qquad c\in[19/10,21/10],\qquad
+ d\in[319/10,321/10],\qquad 0\le a\le c .
+$$
+For arbitrary $U\in U(3)$ let
+$A=U\operatorname{diag}(a,b,c)U^*$, $Y=A\oplus[d]$,
+$T=a^3+b^3+c^3+d^3$, $\rho=Y^3/T$, and
+$\rho_0=\operatorname{diag}(a^3,b^3,c^3,d^3)/T$.
+With $d_U=3-\sum_{i=0}^2|U_{ii}|^2$,
+$$
+ T[\Delta(\rho)-\Delta(\rho_0)]
+    \ge \frac43(c-a)d_U,\qquad \Delta(\rho)\ge0 .
+\tag{397.1}
+$$
+Equality in the last bound holds exactly at the Gibbs state.
+In the stated parameterization this means diagonal $U$ and
+$(a,b,c,d)=s(1,16,2,32)$ with $319/320\le s\le321/320$.
+The endpoints $a=0$ and $a=c$ are included.
+
+Proof. With the first three diagonal moments
+$r_i=A_{ii}$, $s_i=(A^2)_{ii}$ and $m_i=(A^3)_{ii}$, let
+$W=m_0+m_1$, $Q=m_0+m_2$. Write
+$g_w=1/4$, $g_c=9/16388$, $f_w=765/1456$ and $f_c=765/364$.
+The directed mixed-power traces of the warm jump are
+$s_0r_2+ds_1$ and $r_0s_2+d^2r_1$, and those of the
+literal signed cold jump are $s_0r_1+ds_2$ and $r_0s_1+d^2r_2$.
+For each jump the cross terms contain a zero entry connecting
+the first three occupations with the scalar last block.
+Consequently the two energy numerators are
+$$
+ \begin{aligned}
+ T E_2 &= g_w[T+7W-4(s_0r_2+ds_1)-2(r_0s_2+d^2r_1)],\\
+ T E_{16} &= g_c[T+4095Q-256(s_0r_1+ds_2)-16(r_0s_1+d^2r_2)] .
+ \end{aligned}
+\tag{397.2}
+$$
+The exact isospectral comparison in (393.2) then applies
+with these moments, since $\log D$ has the same Gibbs fields
+and $\rho,\rho_0$ have the same full intrinsic entropy.
+Let $H(U)=T[\Delta(\rho)-\Delta(\rho_0)]$.
+As in Lemma 393.2 the bistochastic matrix $|U_{ij}|^2$
+decomposes over the same six permutations and $H$ is the
+homogenized quadratic with coefficients $C_{ij}$ determined
+by (393.4) and (397.2).
+
+By Proposition 398.1, all $C_{ij}\ge4(c-a)$ except $C_{00}=0$.
+If $z_0$ is the probability of the identity permutation,
+$H(U)\ge4(c-a)(1-z_0^2)$ and $d_U\le3(1-z_0^2)$.
+Continuation III, Lemma 143.1, gives the strict signed
+diagonal inequality at the original odds, including zero
+masses. Its equality is Gibbs. Thus the isotropic comparison
+is nonnegative and equality requires $\rho_0=D$. There
+the roots are proportional to the strictly ordered Gibbs
+roots and $c-a>0$. Then $d_U=0$, so $U$ is diagonal.
+The box bounds yield exactly the stated interval for $s$.
+At $a=c$ the strictly positive diagonal deficit gives
+strict positivity of $\Delta(\rho)$.
+
+## 398. Exact Bernstein certificate through the repeated-root wall
+
+**Proposition 398.1 (Positive coefficients after wall division).**
+The coefficients from (397.2) satisfy $C_{00}=0$.
+For $(i,j)=(0,5),(5,5)$ one has $C_{ij}=(c-a)q_{ij}$,
+where
+$$
+ \begin{aligned}
+ q_{05}&=(3967a^2+1055ac-401c^2)/2912
+          +(d-b)[18(d+b)+288(a+c)]/4097,\\
+ q_{55}&=[1783(a^2+c^2)+1055ac]/1456
+          +(d-b)[36(d+b)+576(a+c)]/4097 .
+ \end{aligned}
+$$
+On the closed unit cube with coordinates $(x,u,v,w)$ given
+by $a=cx$, $b=(159+2u)/10$, $c=(19+2v)/10$, $d=(319+2w)/10$,
+the two quotients and the other eighteen coefficients
+have 3,522 strictly positive tensor Bernstein coefficients.
+The minima for the quotients and the other coefficients are
+$1179957787/238609280>4$ and
+$27078988003017/5965232000>42/5$, respectively.
+
+Proof. At $a=c$ the identity and the transposition of rows
+0 and 2 assign the same roots. This gives the exact polynomial
+factors shown, by direct substitution in (397.2) and the
+polarization (393.4). The formulas evaluate the quotients
+on the wall without division by zero. For a transformed
+power polynomial $\sum_e p_e t^e$ of coordinate degrees $n_j$,
+the coefficient at $I$ in the tensor Bernstein basis is
+$$
+ \sum_{e\le I}p_e\prod_{j=0}^3
+    \frac{\binom{I_j}{e_j}}{\binom{n_j}{e_j}} .
+$$
+The two quotients have degree vector $(2,2,2,2)$.
+For $C_{01},C_{11}$ it is $(2,3,3,2)$ and for the other
+sixteen polynomials it is $(3,3,3,2)$. Exact arithmetic
+gives the claimed counts and minima. The accompanying
+replay independently expands every Bernstein polynomial
+back into powers and checks the polarized identity.
+The basis is nonnegative and sums to one on the closed
+cube. The other coefficients exceed $4(c-a)$ because
+$c-a\le21/10$. The two factored ones are bounded below
+by $4(c-a)$ on the entire box.
+
+## 399. Opening the double-occupation eigenline
+
+**Theorem 399.1 (A physical neighborhood with all four occupations coupled).**
+In Theorem 397.1 restrict $a\in[1/2,3/2]$ and $d_U\ge1/4$.
+For every $V\in U(4)$ with $\|V-I\|_{\infty}\le2/10^8$,
+the state $V\rho V^*$ satisfies $\Delta(V\rho V^*)>10^{-6}$.
+
+Proof. Write $\varepsilon=\|V-I\|_\infty$ and $M=321/10$.
+For $k=1,2,3$ telescoping the two factors of the conjugation
+gives $\|VY^kV^*-Y^k\|_\infty\le2\varepsilon M^k$.
+In a rank-two occupation, the cubic trace varies by at most
+$4\varepsilon M^3$. For each literal jump $J$ its squared
+Hilbert–Schmidt norm is two. Thus
+$|\operatorname{Tr}(BJCJ^*)|\le2\|B\|_\infty\|C\|_\infty$,
+and each directed mixed trace varies by at most
+$8\varepsilon M^3$. The intrinsic entropy and $T$ are
+constant on the orbit. The remaining Gibbs fields contribute
+at most $4(f_w+f_c)\varepsilon M^3$. Combining the bounds gives
+a deficit change at most $L\varepsilon$, with
+$$
+ L=\frac{[4(7g_w+4095g_c)+8(6g_w+272g_c)+4(f_w+f_c)]M^3}
+    {(319/10)^3+(159/10)^3+(19/10)^3}<40 .
+$$
+Here $c-a\ge2/5$ and $T\le18631039/500$. The bound (397.1)
+therefore gives $\Delta(\rho)\ge200/55893117$. Subtracting
+$80/10^8$ leaves a strict lower bound greater than $10^{-6}$.
+
+For a witness take the roots $(1,16,2,32)$ and the
+Gaussian-rational $U$ of Proposition 395.1 followed by
+$V=R_{03}(10^{-8},i)$ with its stated two-coordinate rotation
+formula. Exact replay verifies all six off-diagonal
+entries, a nonreal triangle product, and a nonzero cold
+energy change under replacing the negative CAR edge by
+a positive one. Its least eigenvalue is $1/36873$.
+As it is isospectral with Gibbs, the entire relative
+entropy penalty times $\alpha$ is the exact rational
+Gibbs-field difference.
+
+## 400. Transfer to Gibbs spectator modes
+
+**Corollary 400.1 (Literal signed spectator energy).** Append finitely
+many Gibbs modes of root odds $t_j\in[1,16]$ to the two active modes
+of Theorem 397.1 or 399.1. On the physical product of the active
+density with these spectator Gibbs states, the original signed
+deficit is at least the active deficit.
+
+Proof. Order the spectator modes after the two active ones.
+The active energy and the relative entropy factor exactly
+and the common coefficient stays the same. Each spectator
+jump has active prefix parity
+$\Pi=\operatorname{diag}(1,-1,-1,1)$. The two active mixed
+traces are equal by cyclicity, and their value
+$k=\operatorname{Tr}(\rho^{2/3}\Pi\rho^{1/3}\Pi)$ lies in
+$[0,1]$ by positivity and Schatten Hölder. Any additional
+Gibbs prefix commutes with its parity and contributes one.
+For root odds $t$ the spectator occupations have weights
+$(1,t^3)/(1+t^3)$. Its two weighted mixed terms would sum
+to $2t^3/(1+t^3)$ without the prefix. With the prefix both
+terms acquire the factor $k$. Their original energy is
+$2g_t t^3(1-k)/(1+t^3)$ for $g_t=9/[4(1+t^3)]$, which is
+nonnegative. The added entropy relative to Gibbs is zero.
+The comparison returns to the original observables through
+the homogeneous identity (389.2).
+
+## 401. Provenance and replay
+
+The signed functional is from Wu, arXiv:2610.33686v1.
+Sections 397–398 extend §§392–396 to varying roots across
+the closed repeated-root wall. Section 399 removes the
+fixed double-occupation eigenline on the specified compact
+subregion. Section 400 preserves the literal signs when
+the spectators are Gibbs factors. General correlated
+inputs and unrestricted complex orientation over the
+remaining spectra remain open.
+
+The standard-library replay uses the exact rational
+polynomial formulas, tests the original CAR energies on
+independent Gaussian-rational matrices, and generates the
+rational certificate and witness. [Replay](../../wu-vacuum-box-20261207/replay.py) · [Certificate](../../wu-vacuum-box-20261207/certificate.json)
+
+## 追加锚（本行以下为增补区）
