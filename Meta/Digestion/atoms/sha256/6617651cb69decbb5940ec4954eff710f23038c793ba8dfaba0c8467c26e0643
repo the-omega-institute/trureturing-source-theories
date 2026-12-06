@@ -1,0 +1,41 @@
+**Proposition 653.1.** For the physical partial trace onto a qubit
+there are faithful sources and faithful retained-diagonal references
+$\sigma=\rho^d$ with $D(\rho\Vert Y_s)>d$.
+
+Use two classical environmental flags and take the actual source
+as their direct sum of retained blocks
+$$
+\begin{pmatrix}1/8&2t\\2t&1/4\end{pmatrix},\qquad
+\begin{pmatrix}3/8&-t\\-t&1/4\end{pmatrix}.
+$$
+They are positive for $0<t<1/(8\sqrt2)$ and have total trace
+one. Their sum is the actual retained density with diagonal $1/2,1/2$
+and cross entry $t$. Take $\sigma=\rho(0)$. The ordinary return has
+unchanged diagonal and cross entries $t\sqrt2/4,t\sqrt6/4$ on its
+two flags by the physical formula in §651.
+
+The Hessian of $\operatorname{Tr}(A\log A)$ gives a coefficient
+$L(x,y)|z-z'|^2$ for the relative entropy of two blocks at
+common diagonal $(x,y)$ and cross entries $tz,tz'$. Here
+$L(x,y)=(\log x-\log y)/(x-y)$ and $L(x,x)=1/x$. This follows
+from the Bregman identity and the log resolvent. The remainder
+after the quadratic term is $O(t^4)$ because conjugation by the
+retained sign changes $t$ to $-t$ simultaneously in both blocks.
+Thus
+$$
+\lim_{t\downarrow0}\frac{D(\rho(t)\Vert Y_s(t))-d(t)}{t^2}
+=2+(1-8\sqrt2)\log2+(3+4\sqrt6)\log(3/2).
+$$
+It exceeds $203/10000$ using
+$\sqrt2<1.415$, $\sqrt6>2.449$, $\log2<0.694$ and
+$\log(3/2)>0.405$. For $z=(x-1)/(x+1)$ and $x>1$, the first $n$ terms of
+$2\sum_{j\ge0}z^{2j+1}/(2j+1)$ give a lower bound on $\log x$
+with remainder at most $2z^{2n+1}/((2n+1)(1-z^2))$. Three terms
+at $x=2$ give the upper bound $23581/34020<347/500$. Two terms at
+$x=3/2$ give the lower bound $152/375>81/200$. Squaring the radical
+brackets and using the signs of the two coefficients gives the strict
+rational lower bound $203/10000$. The source conditionals have
+unequal eigenvalues on overlapping flag directions, with nonzero
+retained coherence. This proves the strict intermediate
+relative-entropy obstruction on a physical faithful pair.
+

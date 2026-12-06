@@ -1,0 +1,13 @@
+## 654. Sources and verification
+
+The conditional entropy chain rule and the trace-norm comparison
+extend §632. The new intermediate entropy bound uses log Jensen on
+the actual active carrier and the exact support condition of
+Proposition 652.1. The faithful flag example evaluates the
+intermediate entropy on the same recovery channel outside that
+condition. Its logarithm and square-root inequalities have a direct
+rational replay. The physical bound in Theorem 651.1 is an estimate
+for this spectrally compatible class. The unrestricted ordinary
+Petz constant $C(2)$ remains open.
+[Petz, sufficiency of channels](https://doi.org/10.1093/qmath/39.1.97) · [Yang v2](https://arxiv.org/abs/2609.33815v2)
+
