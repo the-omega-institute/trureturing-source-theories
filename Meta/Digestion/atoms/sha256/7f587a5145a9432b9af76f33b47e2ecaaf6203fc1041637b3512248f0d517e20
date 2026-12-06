@@ -1,0 +1,62 @@
+**Theorem 75.1 (Unrestricted two-cost comparison).** Put $L=mI+nx$,
+$v=8\log n$, and $b=\log(8(m+1))$. On each sector block let
+$\tau_B=\max_i R_i(B)e^{-L}/[8(m+1)]$. Use Lemma 74.1 with
+$t=\tau_B$ to construct $U_B,G_B$, and define the common
+acceptance projection by
+$$
+ T_B=I-U_B h_>(G_B)U_B^*,\qquad
+ h_>(z)=1_{\{z>1\}}/z,\quad h_>(0)=0.
+$$
+Include the original identity multiplicity, and use $T=0$ off the
+sector. This projection is feasible for both original costs at every finite $m$.
+Writing $\mathcal L_i(T)=\operatorname{Tr}\rho_i^{\otimes m}F_m(I-T)$,
+one has
+$$
+\begin{aligned}
+ \max_i A_{i,m}^F(x-2v/n)-2e^{-v/2}-2e^{-v}
+ &\le \Pi_m^F(x+c_1,x+c_2)\\
+ &\le \max_i \mathcal L_i(T)\\
+ &\le \max_i A_{i,m}^F(x+(b+v)/n)+E_n+e^{-v}.
+\end{aligned}
+\tag{75.1}
+$$
+The bounds hold uniformly over all real thresholds for the specified
+sector and any $n\ge2$ with the stated gap bound.
+
+For feasibility, singular value decomposition identifies
+$U_Bh_>(G_B)U_B^*=1_{\{U_BU_B^*>1\}}$. The retained weighted mixture
+restricted to acceptance has norm at most $\tau_B$, and the tail is
+bounded by $2\epsilon\tau_B I$. Therefore the total mixture cost is
+at most $(1+2\epsilon)e^{-L}/4\le e^{-L}/2$, using
+$d+1\le m+1$ and $\sum_B v_B\max_i R_i(B)\le2$.
+Each weighted cost is bounded by twice the mixture cost.
+
+The scalar inequality $1_{\{z>1\}}\le(1+e^{-v})f(e^vz)$ for $z\ge0$
+applies to $U_BU_B^*$. The order comparison
+$e^v U_BU_B^*\le\Omega_B/t_{iB}(x+(b+v)/n)$ follows from
+$R_*\ge R_i$ and Lemma 74.1. Inverse order makes $f$ operator
+monotone. Tracing against each actual null, summing its block weights,
+and applying (74.1) proves the upper bound.
+
+For the converse, every feasible $T$ has mixture cost at most $e^{-L}$.
+For a given row compress accepted mass to the block spectral event
+$\Omega_B\ge R_i e^{-L+v}$. There the alternative dominates
+$R_i e^{-L+v}$ times that projection, and the null is bounded by
+$R_i I$. Thus the total compressed accepted null mass is at most
+$e^{-v}$. Indeed, if $P$ is the direct sum of these spectral
+projections with multiplicities on the sector, then
+$\operatorname{Tr}\rho_i^{\otimes m}PTP\le
+e^{L-v}\operatorname{Tr}\Omega_{m,c}Tle e^{-v}$.
+Write $\rho_i^F=F_m\rho_i^{\otimes m}F_m$. The Hilbert–Schmidt
+triangle inequality after splitting
+$\sqrt{T}\sqrt{\rho_i^F}$ through $P$ and $F_m-P$ bounds the square
+root of the accepted sector mass by
+$$
+ e^{-v/2}+\sqrt{\operatorname{Tr}\rho_i^F(F_m-P)}.
+$$
+Squaring and using $\operatorname{Tr}\rho_i^F\le1$ gives row loss
+at least $F_{i,m}(x-v/n)-2e^{-v/2}-e^{-v}$.
+The scalar soft indicator inequality gives
+$S_{i,m}(x-2v/n)\le F_{i,m}(x-v/n)+e^{-v}$.
+Since $A_{i,m}^F\le S_{i,m}$, this proves (75.1).
+
