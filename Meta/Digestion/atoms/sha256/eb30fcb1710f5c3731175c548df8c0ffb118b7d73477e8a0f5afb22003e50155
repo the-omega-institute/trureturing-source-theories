@@ -1,0 +1,54 @@
+**Converse by stopped KL.** For any feasible stopping policy, (12.6)
+and the exact summation identity give
+
+$$
+D(P_h^\tau\Vert P_{1-h}^\tau)
+=E_h[(2h-1)\Lambda_{j,\tau}]
+=d_{h,j}E_h\tau.
+\tag{12.16}
+$$
+
+To justify the summation, the event $\{\tau\ge i\}$ is
+$\mathcal F_{i-1}$-measurable and independent of the fresh $i$th run
+under arm $h$. Also
+$\sum_i E_h[|X_{j,i}|\mathbf1_{\{\tau\ge i\}}]
+\le\varepsilon_jE_h\tau<\infty$. Thus Fubini applies without an
+unproved uniform-integrability assertion. The seed may be revealed
+initially and $\tau=0$ is permitted. From (12.4) the two divergences
+are at most
+
+$$
+\frac{d_{h,j}}{w_j}U=cU/2+o(1),
+\tag{12.17}
+$$
+
+uniformly over the feasible policies.
+
+Write $e_0=P_0(\widehat h=1)$, $e_1=P_1(\widehat h=0)$ and
+$q=(e_0+e_1)/2$. An optimal decision has $q\le1/2$; a decision with
+larger risk already satisfies the claimed lower bound. Data processing
+to the binary decision, with its labels reversed for the second arm,
+gives
+
+$$
+\begin{split}
+D(\operatorname{Ber}(e_0)\Vert\operatorname{Ber}(1-e_1))
+&\le d_{0,j}E_0\tau,\\
+D(\operatorname{Ber}(e_1)\Vert\operatorname{Ber}(1-e_0))
+&\le d_{1,j}E_1\tau.
+\end{split}
+$$
+
+Joint convexity, averaging these two inequalities, yields
+
+$$
+D(\operatorname{Ber}(q)\Vert\operatorname{Ber}(1-q))
+=(1-2q)\log\frac{1-q}{q}\le cU/2+o(1).
+\tag{12.18}
+$$
+
+The left side is strictly decreasing from infinity to zero on
+$(0,1/2]$. Writing $\ell=\log((1-q)/q)$ gives
+$1-2q=\tanh(\ell/2)$. Equations (12.18)–(12.15) prove
+$\liminf_j\mathcal R_j(U)\ge q_U$.
+

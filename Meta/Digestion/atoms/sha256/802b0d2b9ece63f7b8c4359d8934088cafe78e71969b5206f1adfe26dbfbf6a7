@@ -1,0 +1,131 @@
+### 12.3. Strict adaptive acquisition gain at the same exposure budget
+
+**Theorem 12.2.** For every $U>0$ there is a passive two-stage physical
+acquisition rule, for all sufficiently large rows, such that
+
+$$
+E_h[w_j\tau_j]\le U\quad(h=0,1),\qquad
+w_j\tau_j\le U+\delta,
+\tag{12.9}
+$$
+
+for a sufficiently small fixed $\delta\in(0,U/2)$, and its Bayes risk
+has limit strictly below $R_0(U)$. If literal equality
+$E_0[w_j\tau_j]=E_1[w_j\tau_j]=U$ is required, a balanced version with
+additional passive padding retains the strict gain and has maximum
+exposure at most $U+2\delta+w_j$.
+
+**Proof of the inequality-budget assertion.** Choose a fixed $a>0$
+so small that
+
+$$
+p(U,a):=P\{|N(cU/2,cU)|\le a\}<1/2.
+$$
+
+Reflection gives the same probability for mean $-cU/2$. Continuity in
+the exposure implies $p(U-\delta,a)<1/2$ with a strict margin for all
+sufficiently small $\delta>0$. Start with
+$n_j=\lfloor(U-\delta)/w_j\rfloor$ passive runs. If the literal
+completed-prefix likelihood satisfies $|\Lambda_{j,n_j}|\le a$,
+acquire $m_j=\lfloor2\delta/w_j\rfloor$ additional passive runs;
+otherwise stop. Use the likelihood test on the full acquired record.
+The common selection rule contributes no extra likelihood by (12.6).
+By (12.5), in both arms and for all large rows,
+$P_h\{|\Lambda_{j,n_j}|\le a\}<1/2$. Therefore
+
+$$
+E_h[w_j\tau_j]
+=n_jw_j+m_jw_jP_h\{|\Lambda_{j,n_j}|\le a\}
+\le U-\delta+2\delta P_h\{|\Lambda_{j,n_j}|\le a\}<U.
+\tag{12.10}
+$$
+
+The maximum exposure is $w_j(n_j+m_j)\le U+\delta$.
+
+To compute the limiting risk, pre-generate an independent potential
+second block conditional on each arm; unacquired observations are not
+given to the policy or decoder. The actual two-block laws converge to
+independent Gaussian likelihood increments of exposures $U-\delta$
+and $2\delta$. The selection and decision maps are discontinuous only
+at prefix likelihood $\pm a$, prefix likelihood zero, and total
+likelihood zero. Each boundary has zero probability under the limiting
+law, so bounded error indicators converge in expectation.
+
+In that limiting experiment, acquiring the second block on every
+prefix would give risk $R_0(U+\delta)$. At each fixed prefix $l$,
+additional data cannot increase optimal posterior error. Its conditional
+improvement is at most the probability that the optimal final sign
+differs from the prefix sign. On $|l|>a$, that requires $|Y|\ge a$,
+where under either conditional arm the fresh log likelihood is
+$Y\sim N(\pm c\delta,2c\delta)$. When $c\delta<a/2$,
+
+$$
+P_h\{|Y|\ge a\}\le
+2\exp[-a^2/(16c\delta)].
+\tag{12.11}
+$$
+
+The same bound holds for every posterior mixture of the two arms.
+Removing the second block only on $|l|>a$ consequently gives limiting
+risk at most
+
+$$
+R_0(U+\delta)+2e^{-a^2/(16c\delta)}<R_0(U)
+\tag{12.12}
+$$
+
+for sufficiently small fixed $\delta$, since
+
+$$
+-R_0'(U)=\frac{\sqrt c}{4\sqrt U}\,
+\phi(\sqrt{cU}/2)>0.
+\tag{12.13}
+$$
+
+The limiting gain is at least
+$\delta\sqrt c\,\phi(\sqrt{cU}/2)/(4\sqrt U)
+-O(\delta^2)-2e^{-a^2/(16c\delta)}$, and hence the actual physical
+rows have a positive limiting separation. This is convergence of
+physical testing risks, not a Gaussian sensor assumption at finite $j$.
+
+**Exact equality of the two armwise means.** Let
+$E_j=\{|\Lambda_{j,n_j}|\le a\}$ and
+$\Delta_j=P_1(E_j)-P_0(E_j)\to0$. Define the prefix bands
+$B_{+,j}=\{a/2<\Lambda_{j,n_j}<a\}$ and
+$B_{-,j}=\{-a<\Lambda_{j,n_j}<-a/2\}$. Exact likelihood tilting
+and (12.5) imply
+
+$$
+\begin{split}
+D_{+,j}&=P_1(B_{+,j})-P_0(B_{+,j})\longrightarrow D_+>0,\\
+D_{-,j}&=P_0(B_{-,j})-P_1(B_{-,j})\longrightarrow D_->0.
+\end{split}
+$$
+
+If $\Delta_j\ge0$, suppress continuation on $B_{+,j}$ with
+independent probability $\Delta_j/D_{+,j}$; if $\Delta_j<0$, suppress
+it on $B_{-,j}$ with probability $-\Delta_j/D_{-,j}$. These are valid
+probabilities tending to zero for all large rows. The resulting common
+policy has continuation probability $p_j$ exactly equal in the two
+arms, with $p_j\to p(U-\delta,a)<1/2$. Suppression changes risk by
+$o(1)$, so the strict limiting gain remains.
+
+Its common expected run count is $n_j+m_jp_j$. Put
+$D_j=U/w_j-n_j-m_jp_j\ge0$. Independently choose an integer $K_j$
+supported on $\lfloor D_j\rfloor,\lceil D_j\rceil$ with expectation
+$D_j$, and, after this balanced stopping rule, acquire another $K_j$
+passive runs. The choice is in the revealed seed. The composite count
+is still a stopping time, and
+
+$$
+E_h[w_j(\tau_j+K_j)]=U\quad(h=0,1),\qquad
+w_j(\tau_j+K_j)
+\le U+m_jw_j(1-p_j)+w_j\le U+2\delta+w_j.
+\tag{12.14}
+$$
+
+The optimal decoder can ignore padding, so its risk cannot increase.
+All received observations may instead be used by their true likelihood
+test. This proves exact exposure matching without any finite-row
+arm-reflection assumption. $\square$
+

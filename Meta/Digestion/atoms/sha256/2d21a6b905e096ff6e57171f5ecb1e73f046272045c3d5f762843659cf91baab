@@ -1,0 +1,39 @@
+**Theorem 12.1.** Fix $0<U<V<\infty$ and any $0<\alpha_j\to0$.
+There is a passive acquisition rule with $0\le w_j\tau_j\le V$ and
+$w_j\tau_j\to U$ in every finite $L^p$, whose improvement over
+$\lfloor U/w_j\rfloor$ passive runs divided by $\alpha_j$ tends to
+infinity.
+
+**Proof.** Put $n_j=\lfloor U/w_j\rfloor$,
+$m_j=\lfloor V/w_j\rfloor$, and $\beta_j=\sqrt{\alpha_j}$. Use the
+independent revealed seed to acquire $m_j$ runs with probability
+$\beta_j$ and $n_j$ otherwise. Choose the optimal actual passive
+likelihood test on each branch. The seed does not change the equal
+prior, so the exact finite-row risk is
+
+$$
+R_j^{\rm mix}=(1-\beta_j)R_j^{\rm pass}(n_j)
+                         +\beta_jR_j^{\rm pass}(m_j).
+\tag{12.7}
+$$
+
+For each finite $p\ge1$,
+$E|w_j\tau_j-U|^p\le w_j^p+\beta_j(V-U+w_j)^p\to0$.
+Equation (12.5) yields
+
+$$
+\frac{R_j^{\rm pass}(n_j)-R_j^{\rm mix}}{\beta_j}
+\longrightarrow R_0(U)-R_0(V)>0.
+\tag{12.8}
+$$
+
+Since $\beta_j/\alpha_j\to\infty$, the assertion follows. The
+finite-row subtraction in (12.7) is exact before taking limits, so no
+condition relating $\alpha_j$ to $A_j$ is needed. $\square$
+
+Thus even bounded scaled horizons and convergence in every finite
+$L^p$ do not imply a negligible risk change on the $\alpha_j$ scale.
+This example compares with a fixed-length baseline. It is no
+obstruction to comparison with the passive baseline allowed the same
+random horizon law, against which its work-control gain is zero.
+

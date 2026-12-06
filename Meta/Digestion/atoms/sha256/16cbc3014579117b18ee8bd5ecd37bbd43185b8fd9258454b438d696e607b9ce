@@ -1,0 +1,8 @@
+### 12.4. Sharp passive sequential risk under armwise mean exposure
+
+Let $\mathcal R_j(U)$ be the infimum equal-prior risk over all common
+randomized stopping times $\tau\in\mathbb N_0$ for the completed-run
+filtration, with $E_h\tau<\infty$ and $E_h[w_j\tau]\le U$ for both
+arms, using only the acquired passive physical records and seed. There
+is no deterministic horizon bound in this class.
+

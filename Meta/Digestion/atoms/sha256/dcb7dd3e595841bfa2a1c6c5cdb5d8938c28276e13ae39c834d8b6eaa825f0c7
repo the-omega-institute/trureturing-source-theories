@@ -1,0 +1,28 @@
+The source correspondence is as follows.
+
+* Theory fixed pin `444aee2651634abe445811f9c7ef23bff1e2ff99`,
+  `docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md`:
+  Definitions 1.1–1.2 supply the actual preparations, records, work and
+  fixed-cap policy class; (7.1) supplies $c_j$; §8.1, (8.3), and §11.1,
+  (11.10), supply (12.3). Section 11 explicitly continues acquisition
+  to its deterministic cap even after kicks stop.
+* The supplied original
+  `next-rotor-positive-mesoscopic-feedback-20261204/proof.txt`:
+  its (11) gives these physical likelihood moments and its (21) gives
+  the deterministic passive-prefix Gaussian limit. Its fixed-cap
+  theorems are not extended by a change of notation.
+* Main fixed pin `7b158d30298b7d438733499abd5f8163f45beabb`,
+  `Library/Observer/liptser2001sequential.md`: classical stochastic
+  likelihood and localization context. Its stated finite-alphabet
+  formalization is not a theorem about this continuous rotor record.
+* At the same main pin,
+  `D5/S3/Estimation/SequentialDecisionRisk/SeededBernoulliStoppedMoment.lean`,
+  `bernoulli_stopped_output_identity`, gives the corresponding exact
+  stopped-law identity for a seeded Bernoulli stream, by the disjoint
+  strata $\{\tau=n\}$ argument. The present (12.6) proves that argument
+  for the actual physical kernels. The related
+  `StoppedLikelihoodAbsorption.lean`, `stopped_likelihood_bounds`, and
+  `BernoulliStoppedCoefficientBudget.lean` concern bounded local
+  likelihood or coefficient budgets; their hypotheses and conclusions
+  do not supply (12.15), and they are not cited as a rotor formalization.
+

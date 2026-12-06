@@ -1,0 +1,14 @@
+**Theorem 12.3.** For every $U>0$,
+
+$$
+\lim_{j\to\infty}\mathcal R_j(U)
+=q_U:=\frac1{1+e^{\ell_U}},\qquad
+\ell_U\tanh(\ell_U/2)=cU/2.
+\tag{12.15}
+$$
+
+The positive root is unique because
+$\ell\mapsto\ell\tanh(\ell/2)$ increases continuously from zero to
+infinity. The same limit holds if both mean-exposure constraints are
+required to be exact equalities. Moreover $q_U<R_0(U)$ for every $U>0$.
+

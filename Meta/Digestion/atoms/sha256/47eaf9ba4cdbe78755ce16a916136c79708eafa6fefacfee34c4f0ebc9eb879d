@@ -1,0 +1,71 @@
+### 12.1. Passive likelihoods at deterministic and stopped horizons
+
+Let $O_i$ be the full observed record of passive run $i$ and let
+
+$$
+X_{j,i}=\log\frac{p_{1,j}^0(Y_{2,i}\mid Y_{1,i})}
+                         {p_{0,j}^0(Y_{2,i}\mid Y_{1,i})},
+\qquad \Lambda_{j,n}=\sum_{i=1}^n X_{j,i},\qquad \Lambda_{j,0}=0.
+$$
+
+The initial Haar readout and first-window marginal are common to the
+arms. Hence this is the log likelihood of the full physical record, not
+a substitute observation. Under each arm its increments are independent
+and identically distributed within a row. Integrating the uniform
+physical identities (8.3), equivalently (11.10), gives
+
+$$
+\begin{gathered}
+|X_{j,i}|\le\varepsilon_j:=C_X A_j,\qquad
+E_h X_{j,i}=(2h-1)c_jw_j/2+O(w_j^2),\\
+E_h X_{j,i}^2=c_jw_j+O(w_j^2),\qquad
+E_h X_{j,i}^3=O(w_j^2),\qquad
+E_h|X_{j,i}|^4=O(w_j^2).
+\end{gathered}
+\tag{12.3}
+$$
+
+All constants are independent of the number of acquired runs. In
+particular, with $d_{h,j}=D(P_{h,j}^{\rm run}\Vert
+P_{1-h,j}^{\rm run})$, one has
+
+$$
+d_{h,j}=c_jw_j/2+O(w_j^2)>0
+\quad\hbox{for all sufficiently large }j.
+\tag{12.4}
+$$
+
+If $n_jw_j\to t>0$, the centered increments satisfy Lindeberg's
+condition because their maximum absolute size tends to zero. Their
+variance sum tends to $ct$, while their mean sum tends to
+$(2h-1)ct/2$. Thus, under the actual physical arm $h$,
+
+$$
+\Lambda_{j,n_j}\Longrightarrow N((2h-1)ct/2,ct),\qquad
+R_j^{\rm pass}(n_j)\longrightarrow
+R_0(t):=\Phi(-\sqrt{ct}/2).
+\tag{12.5}
+$$
+
+The risk conclusion follows from the equal-prior likelihood threshold
+at zero and continuity of the limiting laws there. Disjoint blocks give
+independent Gaussian limits jointly under each fixed arm. These claims
+only concern deterministic block lengths.
+
+For later use let $\mathcal F_n=\sigma(S,O_1,\ldots,O_n)$, where $S$
+contains all independent policy and decision randomization. For any
+common $\mathcal F_n$-stopping rule $\tau$ finite almost surely under
+both arms, its stopped transcript has exactly the likelihood
+
+$$
+\frac{dP_1^\tau}{dP_0^\tau}=e^{\Lambda_{j,\tau}}.
+\tag{12.6}
+$$
+
+Indeed, on each disjoint stratum $\{\tau=n\}$ the common policy
+indicator and seed law cancel, leaving the product of the $n$ physical
+run likelihoods. Summing these finite-prefix identities proves (12.6)
+on the stopped sigma algebra. There is no additional factor equal to
+the ratio of the marginal length probabilities: length is already a
+function of the stopped record and seed.
+

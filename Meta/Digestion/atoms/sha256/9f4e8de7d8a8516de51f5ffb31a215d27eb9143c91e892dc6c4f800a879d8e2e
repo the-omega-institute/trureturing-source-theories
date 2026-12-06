@@ -1,0 +1,27 @@
+**Exact mean-exposure equalities.** For a fixed $\ell<\ell_U$, let
+$s_{h,j}=U-w_jE_h\tau_{j,\ell}$; both converge to the same strictly
+positive slack by (12.23). On the stopped transcript put
+$H_j=\{\Lambda_{j,\tau_{j,\ell}}>0\}$ and
+$a_{h,j}=P_h(H_j)$. Equation (12.22) gives
+$a_{1,j}-a_{0,j}\to1-2q(\ell)>0$. Set
+
+$$
+v_j=\frac{s_{1,j}-s_{0,j}}{a_{1,j}-a_{0,j}},\qquad
+u_j=s_{0,j}-v_ja_{0,j}.
+$$
+
+Then $v_j\to0$ and both $u_j$ and $u_j+v_j$ are positive for large
+rows. After the likelihood exit, use an independent seed uniform to
+acquire a further nonnegative integer count $K_j$ with conditional mean
+$(u_j+v_j\mathbf1_{H_j})/w_j$, using the two adjacent integers. This
+is a common stopping policy with finite armwise means, and
+
+$$
+E_h[w_jK_j]=u_j+v_ja_{h,j}=s_{h,j}.
+$$
+
+Thus the total exposure has mean exactly $U$ in both arms, and optimal
+decoding after padding cannot increase the exit test's risk. The same
+limsup argument proves (12.15) for equalities; the converse follows
+from their inclusion in the inequality class.
+
