@@ -1,0 +1,14 @@
+## 522. One flag erases a balanced tracial tail
+
+Let $R=\mathbb C^2$, $E=E_0\oplus E_n$, $\dim E_0=r$, $\dim E_n=n$, and $0<\theta<1$. Let $\rho_0,\sigma_0\ge0$ on $R\otimes E_0$ have trace $1-\theta$ and supported source. For a Hermitian involution $S_n$ with $\operatorname{Tr}_{E_n}S_n=0$ and $0<\epsilon<1$, set
+
+$$
+\begin{gathered}
+ H_n=\frac{I+\epsilon S_n}{2n},\qquad K_n=\frac{I}{2n},\qquad
+ \rho=\rho_0\oplus\theta H_n,\qquad \sigma=\sigma_0\oplus\theta K_n,\\
+ d(\epsilon)=\frac{(1+\epsilon)\log(1+\epsilon)+(1-\epsilon)\log(1-\epsilon)}2.
+\end{gathered}
+$$
+
+The inherited expander involutions are examples; their block gap is not needed for the following erasure.
+

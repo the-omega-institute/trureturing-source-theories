@@ -1,0 +1,12 @@
+**lemma 521.1 (signed threshold surplus).** For $c>0$, put $F_c=e^2-c\Delta$, $F_{c,C}=e_C^2-c\Delta_C$ and $\ell=e-e_C$, which may have either sign. Then
+
+$$
+ F_{c,C}-F_c=c\delta-2e\ell+\ell^2
+             =c\delta-(e+e_C)\ell.
+ \tag{521.1}
+$$
+
+If an actual channel satisfies $0\le\ell\le q$, its gain is at least $c\delta-4q$. In particular $\delta\ge4q/c$ suffices for nondecrease. A strictly positive output surplus implies $\Delta_C>0$ and $S_C>c$.
+
+Proof. Substitute $e_C=e-\ell$ and $\Delta_C=\Delta-\delta$. The bound uses $e+e_C\le4$. If $\Delta_C=0$, supported equality forces $e_C=0$, excluding positive surplus. $\square$
+

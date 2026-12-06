@@ -1,0 +1,19 @@
+**proposition 521.2 (a large-loss branch for an exact reference quotient).** Let $C,J$ be the environmental multiplicity quotient and spectator reset of §504, with $JC\sigma=\sigma$ exactly, and put $\rho^\#=JC\rho$. If $\Delta>0$ and $S>c>2$, then $t=\delta/\Delta<1$ and
+
+$$
+ S_C\ge\frac{(\sqrt S-\sqrt{2t})^2}{1-t}.
+ \tag{521.2}
+$$
+
+Thus $t\ge8c/(c+2)^2$ implies $S_C>c$. At $c=6$, removing at least three quarters of the true loss preserves a strictly above-six score.
+
+Proof. The exact product form and §504's Pythagoras identity give
+
+$$
+ \delta=D(\rho\Vert\rho^\#),\qquad
+ \|\rho-\rho^\#\|_1\le\sqrt{2\delta},\qquad
+ JY_C=Y,\qquad e_C=\|\rho^\#-Y\|_1\ge e-\sqrt{2\delta}.
+$$
+
+Here $J$ is trace-norm isometric on the direct-sum output, and the product form also gives $CY=Y_C$. The last lower bound is positive because $S>2$ and $0\le t\le1$. Consequently $t=1$ would contradict $\Delta_C=0\Rightarrow e_C=0$. Squaring and dividing by $\Delta_C=\Delta(1-t)>0$ proves (521.2). At $S=c$ the difference between its numerator and $c(1-t)$ is $(c+2)t-2\sqrt{2ct}$, nonnegative for the stated range; increasing $S$ makes it strict. This preserves the threshold, and need not preserve the original numerical score. It supplies no existence theorem for a bounded-output exact quotient. $\square$
+
