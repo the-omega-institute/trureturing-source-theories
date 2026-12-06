@@ -1,0 +1,33 @@
+**Theorem 732.1 (Coherence-dependent endpoint bound).** Use the logistic Fourier kernel $k$ of §727 and put $L_p=\log(p_0/p)$, $L_q=\log(q_0/q)$, $x=k(L_p)$, $y=k(L_q)$. Suppose $x,y\le1/5$. For the pairs of opposite blocks $(00,11)$ and $(01,10)$, indexed by $+$ and $-$, set
+$$
+\begin{aligned}
+z_\pm&=k(L_p\pm L_q),&
+H_+&=p_0/q+p/q_0,& H_-&=p/q+p_0/q_0,\\
+\theta_+&=\frac{\sqrt{p_0/q}+\sqrt{p/q_0}}{\sqrt{2H_+}},&
+\theta_-&=\frac{\sqrt{p/q}+\sqrt{p_0/q_0}}{\sqrt{2H_-}},&
+\kappa_\nu&=\frac{2\sqrt{2s_AH_\nu s_B}}{2s_A+H_\nu s_B}.
+\end{aligned}
+$$
+Use $\kappa_\nu=0$ if its denominator is zero. Define
+$$
+\chi_\nu=\frac{1+\theta_\nu\kappa_\nu}{1+z_\nu\theta_\nu\kappa_\nu},\qquad
+\eta_\nu=\frac{(x+y)^2}{2(1+z_\nu)}+\frac{(x-y)^2}{2(1-z_\nu)},
+$$
+with $\eta_\nu=x^2$ at $z_\nu=1$, where $x=y$. Then $0\le\eta_\nu\le15\max(x,y)^2<1$ and the actual error satisfies
+$$
+e^2\le 4\min(K_{\rm phys},K)\Delta,\qquad
+K_{\rm phys}=1+\max_{\nu\in\{+,-\}}
+\frac{(\sqrt{\chi_\nu}+\sqrt{\eta_\nu})^2}{1-\eta_\nu},
+$$
+where $K$ is the bound in (727.1).
+
+In the physical coordinates of §728 concatenate the two opposite $A$ blocks into $v_A$ and the two opposite $B$ blocks into $v_B$. If the common unitary modulus of the off-diagonal terms is $m$, then $u^2=\|v_A\|_2^2=2m^2s_A$ and $v^2=\|v_B\|_2^2=m^2H_\nu s_B$. The opposite-block estimate of §728 gives $|r|\le\theta_\nu uv$ for $r=\Re\langle v_A,v_B\rangle$. Put $E_0=u^2+v^2+2z_\nu r$. The quotient $(1+\omega)/(1+z_\nu\omega)$ is increasing in $\omega$ on its domain and $2r/(u^2+v^2)\le\theta_\nu\kappa_\nu$. The undivided inequality therefore gives $\|v_A+v_B\|_2^2\le\chi_\nu E_0$, also for zero energy.
+
+Put $L=xv_A+yv_B$. The identity
+$$
+E_0=\tfrac{1+z_\nu}{2}\|v_A+v_B\|_2^2+\tfrac{1-z_\nu}{2}\|v_A-v_B\|_2^2
+$$
+and weighted Cauchy–Schwarz give $\|L\|_2^2\le\eta_\nu E_0$, including $z_\nu=1$ where $L=x(v_A+v_B)$. To bound $\eta_\nu$, write $s$ for the gap between the two nonconstant frequencies and $c=\max(x,y)$. The logistic estimate $s^2\le(24+s^2)(1-k(s))$ gives $(x-y)^2/(1-z_\nu)\le25c^2$ when $|s|>1$. For $|s|\le1$ the nonconstant frequencies have the same sign because each has modulus greater than $\log 4>1$. The derivative bound $|k'|\le k/2$ on the interval between their moduli gives $(x-y)^2/(1-z_\nu)\le25c^2/4$ when $s\ne0$. The other summand in $\eta_\nu$ is at most $2c^2$.
+
+The constant mean of the pair is $M=v_C+L$ and the centered energy is $E_0-\|L\|_2^2$. The centered endpoint is $v_A+v_B-L$, of norm at most $(\sqrt{\chi_\nu}+\sqrt{\eta_\nu})\sqrt{E_0}$. Combining the two endpoint terms by weighted Cauchy–Schwarz gives the factor $1+(\sqrt{\chi_\nu}+\sqrt{\eta_\nu})^2/(1-\eta_\nu)$ against the full pair energy. Sum over both pairs and use the supported physical energy estimate and trace comparison of §727. $\square$
+

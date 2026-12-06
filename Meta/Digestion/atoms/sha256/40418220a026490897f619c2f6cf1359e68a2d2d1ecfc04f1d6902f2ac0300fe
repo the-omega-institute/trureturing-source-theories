@@ -1,0 +1,17 @@
+**Proposition 734.1 (Centered saturation with vanishing ordinary score).** In the retained-qubit partial trace there are supported pairs with $p,q\to0$ and with exact balance $u=v$ and $r=\theta_-uv$ in the minus pair, for which the centered endpoint-to-energy ratio tends to $1+1/\sqrt2$. Their true ordinary Petz score tends to zero.
+
+For $0<t<1$ set $p=t^4/(1+t^4)$, $q=t^2/(1+t^2)$ and $s_B=2t^4/[(1+t^4)(1+t^2)^2]$. On the span of $|00\rangle,|11\rangle$ use source projection on $\psi=\sqrt{p_0}|00\rangle+\sqrt p|11\rangle$ and reference root
+$$
+Y=\begin{pmatrix}\sqrt{q_0-s_B}&-\sqrt{s_B}\\-\sqrt{s_B}&\sqrt{q-s_B}\end{pmatrix}.
+$$
+Its determinant is positive because $s_B/(q_0q)=2t^2/(1+t^4)<1$. The reference is $Y^2$ on this span and both marginals are the stated diagonal matrices. Thus $a=1$, $b\to0$ and the source support is contained in the reference support. The opposite signs of the root off-diagonals give $r=\theta_-uv$ and $H_-s_B=2p_0p$ gives $u=v$. Since $z_-=k(2\log(1/t))\to0$ and $\theta_-\to1/\sqrt2$, the centered quotient tends to $1+1/\sqrt2$ using the energy and endpoint in Theorem 732.1. The constant blocks in this pair vanish.
+
+The actual return on the same span is $Y\operatorname{diag}(p_0/q_0,p/q)Y$, whose second diagonal is $p+s_B(p_0/q_0-p/q)\le(7/2)p$ for $t\le1/2$. Its trace distance from the source is bounded by the sum of both distances to $|00\rangle\langle00|$, giving $e<6\sqrt p$. The positive divided difference of $\log$ on the two eigenvalues of $Y^2$ makes its off-diagonal negative. Jensen's inequality bounds each diagonal of $\log(Y^2)$ above by the log of the corresponding marginal value. It follows that
+$$
+\Delta=-\langle\psi,\log(Y^2)\psi\rangle-D(\operatorname{diag}(p_0,p)\Vert\operatorname{diag}(q_0,q))
+\ge H_{\rm bin}(p).
+$$
+Hence $e^2/\Delta\le36/\log(1/p)\to0$. Tensoring the two states with an arbitrary common density preserves the losses and the trace distance, and gives arbitrary source rank. $\square$
+
+The supported energy and retained-qubit geometry are those of Continuation I §90 and §§727–730 of this volume. A Codex CLI worker derived the coherence-dependent estimate, collapse obstruction and attaining physical family. The exact replay checks rational and algebraic identities for that family. The universal coefficient-six question remains open. [Replay](../petz-positive-root-collapse-20261207/replay.py)
+
