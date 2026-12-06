@@ -1,0 +1,8 @@
+**theorem 534.1 (local product algebras bound the exact collective dimension).** The inclusions
+$$
+ \mathcal B^{\otimes N}\ \subseteq\ \mathcal A_N\ \subseteq\ \mathcal A^{\otimes N}
+$$
+hold for every integer $N\ge1$. The minimum total environmental dimension and flagged quantum width are each bounded below by the $N$th power of the corresponding minimal representation dimension and largest simple block size of $\mathcal B$. They are bounded above by the corresponding powers for $\mathcal A$. If $\mathcal B=\mathcal A$, these bounds coincide.
+
+Proof. The modular unitary of the product pair is $U_t^{\otimes N}$, whose retained matrix blocks are tensor products of the single-copy blocks at the same $t$. This gives the upper inclusion. For the lower inclusion, fix a site and a product $U_{ab}(t)U_{cd}(t)^*$ on that site. On every other site choose a fixed row $i$ of $U_t$ and form the sum of products of the two tensor blocks using the same varying column $j$ there. The sum factors and each other site gives $\sum_j U_{ij}(t)U_{ij}(t)^*=I_E$. Thus the one-site desired product tensored with identities belongs to $\mathcal A_N$. Column unitarity gives the products in the reversed adjoint order. All sites generate the tensor algebra. A faithful representation of a finite algebra restricts faithfully to its subalgebra, proving the dimension comparisons by Theorem 530.1. $\square$
+

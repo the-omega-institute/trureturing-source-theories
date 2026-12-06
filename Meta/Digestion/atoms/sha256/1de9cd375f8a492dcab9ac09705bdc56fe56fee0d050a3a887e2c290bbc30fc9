@@ -1,0 +1,11 @@
+**corollary 534.2 (exact coherent memory on the original expander).** For the original qubit expander experiment of §518 at every $0<\epsilon<1$, the minimum exact total environmental dimension and the minimum exact flagged quantum width after $N$ copies are both $n^N$.
+
+Proof. Here $\sigma=I/(2n)$ and $U_t=(I+\epsilon S_n)^{it}$. Since $S_n^2=I$,
+$$
+ U_t=\exp\big(i t\log(1-\epsilon^2)/2\big)
+ \big(\cos(b t)I+i\sin(b t)S_n\big),\qquad b=\operatorname{arctanh}\epsilon>0.
+$$
+Differentiate $U_{ab}(t)U_{ii}(t)^*$ at zero for $a\ne b$, and $U_{11}(t)U_{22}(t)^*$ at zero. Their derivatives are respectively $ib(S_n)_{ab}$ and $ib((S_n)_{11}-(S_n)_{22})$, which belong to the finite-dimensional closed algebra $\mathcal B$. These are the retained-traceless block generators of §516. Their commutant is scalar by (516.1), so $\mathcal B=\mathcal B(E)$ by the finite-dimensional double commutant theorem. Theorem 534.1 gives the lower bound and the identity encoder attains it. This uses the same physical pairs as the critical approximate-width theorem in §519. $\square$
+
+For comparison, if $R$ is one-dimensional and the two faithful diagonal densities have just two distinct likelihood values with unequal ratio, the $N$-copy likelihood has exactly $N+1$ values. Its algebra is commutative and the sufficient statistic is the count of one likelihood value. Theorem 530.1 gives total dimension $N+1$ and flagged width one. This verifies that the upper tensor bound in Theorem 534.1 can be strict.
+

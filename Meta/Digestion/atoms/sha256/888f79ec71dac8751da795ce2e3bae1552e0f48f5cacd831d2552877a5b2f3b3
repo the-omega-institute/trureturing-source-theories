@@ -1,0 +1,4 @@
+## 530. A closed formula on faithful joint support
+
+Suppose $\sigma$ is faithful on $R\otimes E$, and let $\mathcal A$ be the unital star algebra generated in $\mathcal B(E)$ by all retained matrix blocks of the modular unitaries $\lambda^{it}\sigma^{-it}$. Equivalently take the retained blocks of the finite list of powers in Lemma 527.1. Write $\mathcal A=\bigoplus_b\mathcal B(K_b)\otimes I_{Z_b}$ under an environmental unitary identification.
+
