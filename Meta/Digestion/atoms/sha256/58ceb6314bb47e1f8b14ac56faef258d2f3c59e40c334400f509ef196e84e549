@@ -1,0 +1,21 @@
+## 74. Exact finite mixed interpolation and its minimum source cost
+
+Let $g_1,\ldots,g_m$ be any finite physical real orthonormal family in
+$Y$. Set
+$$
+\begin{aligned}
+r_j&=\mathcal B g_j,\qquad
+d_j=\int_\Sigma wpr_j\,dS,\qquad
+\widetilde r_j=r_j-p^TS_L^{-1}d_j,\\
+K_{L,m}&=\left(\int_\Sigma w\widetilde r_i\widetilde r_j\,dS\right)_{i,j}.
+\tag{74.1}
+\end{aligned}
+$$
+The rows are analytic near $\operatorname{supp}w$, and
+$\widetilde r_j$ is $H_w$-orthogonal to every $p_i$. If
+$D_{ij}=\int wr_ir_j\,dS$ and $D_\times=(d_1,\ldots,d_m)$, then
+$$
+K_{L,m}=D-D_\times^TS_L^{-1}D_\times.
+\tag{74.2}
+$$
+

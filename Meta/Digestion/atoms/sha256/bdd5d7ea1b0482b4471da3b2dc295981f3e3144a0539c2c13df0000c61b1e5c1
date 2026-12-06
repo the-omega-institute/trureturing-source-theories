@@ -1,0 +1,90 @@
+## 75. Full centered-cap approximation with the source moments exact
+
+Let $P_L^w$ be the orthogonal projection in $H_w$ onto the span of
+$p_0,\ldots,p_q$, and restrict $\mathcal B$ to the fixed source
+window. Define
+$$
+\widetilde{\mathcal B}_L=(I-P_L^w)\mathcal B:Y\longrightarrow H_w,
+\qquad K_L=\widetilde{\mathcal B}_L^*\widetilde{\mathcal B}_L:Y\longrightarrow Y.
+\tag{75.1}
+$$
+The adjoint uses $w\,dS$ on $H_w$ and physical $L^2(N,dS)$ on $Y$.
+Thus $K_{L,m}$ in (74.1) is precisely the compression of $K_L$ to
+$g_1,\ldots,g_m$. Uniform local $C^k$ bounds on a neighborhood of
+$\operatorname{supp}w$ and compact embedding into weighted $L^2$ show
+that $\widetilde{\mathcal B}_L$ is compact. If it annihilates $g$,
+then $\mathcal B g$ equals a finite harmonic sum on $U$; Lemma 72.1
+gives $g=0$. Hence $K_L$ is positive, compact and injective.
+
+**Theorem 75.1.** Fix $L$, $u_0=0$, and any $y\in Y$. With $h_0$ as
+in (73.5), put
+$$
+v=y-Ch_0,\quad q_\alpha=(K_L+\alpha I)^{-1}v,\quad
+h_\alpha=h_0+w\widetilde{\mathcal B}_Lq_\alpha.
+\tag{75.2}
+$$
+Every $h_\alpha$ is real, smooth, supported in the same
+$\operatorname{supp}w\Subset K^\circ$, and has exactly the source
+moments $u$. Moreover
+$$
+Ch_\alpha-y=-\alpha(K_L+\alpha I)^{-1}v\longrightarrow0
+\quad\text{in }L^2(N,dS),
+\tag{75.3}
+$$
+and
+$$
+\begin{aligned}
+\int_{w>0}\frac{|h_\alpha|^2}{w}\,dS
+ &=u^TS_L^{-1}u+\langle K_Lq_\alpha,q_\alpha\rangle_Y,\\
+\|h_\alpha\|_2^2
+ &\le\|w\|_\infty\left[u^TS_L^{-1}u+\frac{\|v\|_Y^2}{4\alpha}\right],\\
+\|h_\alpha\|_r
+ &\le C_r(1+L)^re^{CL}\left[|u|+\alpha^{-1}\|v\|_Y\right]
+ \qquad(r\ge0).
+\tag{75.4}
+\end{aligned}
+$$
+
+*Proof.* For $f\perp\operatorname{span}\{p_i\}$ in $H_w$, (71.2)
+gives
+$$
+\langle C(wf),g\rangle_Y
+ =\langle f,\mathcal B g\rangle_w
+ =\langle f,\widetilde{\mathcal B}_Lg\rangle_w.
+$$
+Therefore $C(w\widetilde{\mathcal B}_Lq)=K_Lq$, proving the residual
+identity. Weighted orthogonality proves the exact moments, mean zero,
+and energy identity. The analytic row estimate applies to every
+$q\in Y$, so multiplication by $w$ gives a genuinely smooth compactly
+supported source. Injectivity of $K_L$ means its spectral mass at zero
+is zero. The factors $\alpha/(\lambda+\alpha)$ are bounded by one
+and tend to zero at every $\lambda>0$; the spectral theorem and
+dominated convergence give (75.3) in the full physical cap norm.
+
+For the Sobolev bound, the analytic collars give
+$\|w\mathcal Bq\|_r\le C_r\|q\|_Y$ and
+$\|\mathcal Bq\|_w\le C\|q\|_Y$. The coefficients of
+$P_L^w\mathcal Bq$ are $S_L^{-1}d$, where
+$d_i=\langle p_i,\mathcal Bq\rangle_w$. The map
+$c\mapsto p^Tc$ has $H_w$ norm at most
+$\|w\|_\infty^{1/2}|c|$, because the $p_i$ are physically
+orthonormal. Its adjoint thus gives $|d|\le C\|q\|_Y$ with no
+dimension factor. Equations (73.3), (70.3), and bounded smooth
+multiplication imply
+$\|wP_L^w\mathcal Bq\|_r\le C_r(1+L)^re^{CL}\|q\|_Y$.
+Combine this with (73.6), $\|q_\alpha\|_Y\le\alpha^{-1}\|v\|_Y$,
+and the same scalar energy bound as in (74.6). ∎
+
+In particular, in the product of the finite-dimensional physical
+harmonic norm and the physical cap norm,
+$$
+\overline{\{(\Pi_{1:L}h,Ch):h\in C_c^\infty(K^\circ;\mathbb R),
+ \ \operatorname{supp}h\subset\operatorname{supp}w,\ \int_\Sigma h\,dS=0\}}
+ =V_L\times Y,
+\tag{75.5}
+$$
+where $V_L$ consists of degrees $1,\ldots,L$. The first coordinate can
+be held exact along the approximating sequence. For a finite low output
+projection instead of source moments, divide by the exact $a_l$ as in
+(73.7).
+

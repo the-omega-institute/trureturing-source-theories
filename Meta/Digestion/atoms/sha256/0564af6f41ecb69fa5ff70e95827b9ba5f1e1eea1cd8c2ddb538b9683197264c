@@ -1,0 +1,77 @@
+## 73. A fixed source window and an exponential harmonic lift
+
+Fix once and for all $w\in C_c^\infty(K^\circ;\mathbb R)$,
+$w\ge0$, supported in a fixed strict ball, and positive on a smaller
+nonempty ball $U$. Write
+$$
+H_w=L^2(\{w>0\},w\,dS),\qquad
+\|wf\|_2^2\le\|w\|_\infty\|f\|_w^2.
+\tag{73.1}
+$$
+For $L\ge0$, let $p_0,\ldots,p_q$ be a physical real orthonormal
+basis of all harmonics through degree $L$, with
+$p_0=|\Sigma|^{-1/2}$, and put $p=(p_0,\ldots,p_q)^T$. Define
+$$
+S_L=\int_\Sigma wpp^T\,dS.
+\tag{73.2}
+$$
+This is positive definite, since a harmonic polynomial vanishing on
+$U$ vanishes everywhere. In fact
+$$
+\lambda_{\min}(S_L)\ge c e^{-CL}.
+\tag{73.3}
+$$
+
+Here is a direct proof of the exponential rate. A spherical polynomial
+$P$ of degrees at most $L$ restricts on each great circle to a
+trigonometric polynomial of degree at most $L$. On any fixed arc of
+length $2a<\pi$, interpolate $z^LP(z)$ at $2L+1$ equally spaced nodes.
+Each Lagrange numerator on the unit circle is at most $2^{2L}$; the
+denominator at node $j$ is bounded below by
+$(ca/L)^{2L}j!(2L-j)!$. Since
+$\sum_{j=0}^{2L}1/[j!(2L-j)!]=2^{2L}/(2L)!$, the factorial bound
+gives
+$$
+\sup_{\text{circle}}|P|\le C_a^{L+1}\sup_{\text{arc}}|P|.
+\tag{73.4}
+$$
+Choose concentric balls $U_1\Subset U_2$ inside $\{w\ge w_0>0\}$.
+Every point on the sphere lies on a great circle through their center,
+whose central fixed arc lies in $U_1$. Thus
+$M:=\sup_\Sigma|P|\le Ce^{CL}m$, where $m:=\sup_{U_1}|P|$.
+The elementary Fourier coefficient bound along great circles gives
+$|\nabla P|\le C(1+L)^2M$ in physical coordinates. If $m>0$, a
+maximum point in $\overline U_1$ has a ball inside $U_2$ of radius
+$ce^{-CL}(1+L)^{-2}$ on which $|P|\ge m/2$. Integrating on this ball,
+using its physical $d$-dimensional volume and then the bound for $M$,
+gives $\|P\|_2\le Ce^{CL}\|P\|_{L^2(U_2)}$. Fixed polynomial
+factors are absorbed into the exponential. The cases $m=0$ and $L=0$
+are immediate. Since $w\ge w_0$ on $U_2$, this proves (73.3).
+
+For prescribed real moments $u=(u_0,\ldots,u_q)^T$ define
+$$
+h_0=wp^TS_L^{-1}u.
+\tag{73.5}
+$$
+Then $\langle h_0,p_i\rangle=u_i$ exactly. If $u_0=0$, $h_0$ is a
+real smooth mean-zero source supported in the same fixed
+$\operatorname{supp}w\Subset K^\circ$. Boundedness of multiplication
+by the fixed smooth $w$ on physical $H^r$, (73.3), and the harmonic
+spectral norm yield, for every fixed real $r\ge0$,
+$$
+\|h_0\|_r\le C_r(1+L)^r e^{CL}|u|.
+\tag{73.6}
+$$
+For any prescribed mean-zero harmonic sum $z$ of degrees at most $L$,
+choose the positive-degree moments $u_{lj}=z_{lj}/a_l$ and $u_0=0$.
+Then
+$$
+\Pi_{1:L}(Ah_0)=z,\qquad
+\|h_0\|_r\le C_r(1+L)^{r+2}e^{CL}\|z\|_2.
+\tag{73.7}
+$$
+This realizes a finite output projection through the exact physical
+$a_l$. It does not identify $z$ with the supported source or the entire
+output, and it does not bound the cost of suppressing the remaining
+cap output.
+

@@ -1,0 +1,90 @@
+## 74. Exact finite mixed interpolation and its minimum source cost
+
+Let $g_1,\ldots,g_m$ be any finite physical real orthonormal family in
+$Y$. Set
+$$
+\begin{aligned}
+r_j&=\mathcal B g_j,\qquad
+d_j=\int_\Sigma wpr_j\,dS,\qquad
+\widetilde r_j=r_j-p^TS_L^{-1}d_j,\\
+K_{L,m}&=\left(\int_\Sigma w\widetilde r_i\widetilde r_j\,dS\right)_{i,j}.
+\tag{74.1}
+\end{aligned}
+$$
+The rows are analytic near $\operatorname{supp}w$, and
+$\widetilde r_j$ is $H_w$-orthogonal to every $p_i$. If
+$D_{ij}=\int wr_ir_j\,dS$ and $D_\times=(d_1,\ldots,d_m)$, then
+$$
+K_{L,m}=D-D_\times^TS_L^{-1}D_\times.
+\tag{74.2}
+$$
+
+**Theorem 74.1.** $K_{L,m}$ is positive definite. Given any $u$ with
+$u_0=0$ and any $z\in\mathbb R^m$, define
+$$
+\begin{gathered}
+\beta_j=\langle Ch_0,g_j\rangle=d_j^TS_L^{-1}u,\quad
+v=z-\beta,\quad c=K_{L,m}^{-1}v,\\
+h=h_0+w\sum_{j=1}^mc_j\widetilde r_j.
+\tag{74.3}
+\end{gathered}
+$$
+Then $h\in C_c^\infty(K^\circ;\mathbb R)$ has support contained in
+$\operatorname{supp}w$ and satisfies
+$$
+\langle h,p_i\rangle=u_i\quad(0\le i\le q),\qquad
+\langle Ch,g_j\rangle=z_j\quad(1\le j\le m).
+\tag{74.4}
+$$
+Its exact weighted source energy and physical norm bound are
+$$
+\begin{aligned}
+\int_{w>0}\frac{|h|^2}{w}\,dS
+ &=u^TS_L^{-1}u+v^TK_{L,m}^{-1}v,\\
+\|h\|_2^2&\le\|w\|_\infty
+       \left[u^TS_L^{-1}u+v^TK_{L,m}^{-1}v\right].
+\tag{74.5}
+\end{aligned}
+$$
+
+*Proof.* A zero quadratic form in (74.1) gives
+$\mathcal B(\sum_jc_jg_j)=p$ on $U$ for a finite harmonic sum $p$.
+Lemma 72.1 forces $\sum_jc_jg_j=0$; orthonormality gives $c=0$.
+Thus positivity is proved for this physical Gramian. Orthogonality of
+$\widetilde r_j$ makes all correction moments zero, including the
+constant moment. Equation (71.2) makes the vector of correction
+readings equal to $K_{L,m}c=v$, proving (74.4). The two summands of
+$h/w$ in (74.3) are orthogonal in $H_w$, which gives (74.5).
+Analyticity near the fixed source support and multiplication by $w$
+prove smoothness and strict support. ∎
+
+The energy in (74.5) is the minimum among all sources $h=wf$ with
+$f\in H_w$ satisfying these constraints. Indeed, the constructed $f$
+is in the span of $p_i$ and $\widetilde r_j$; every other feasible
+$f$ differs by a vector orthogonal to that row span. The Pythagorean
+identity proves minimality. The minimum is attained by a smooth source,
+although the minimization allowed nonsmooth ones.
+
+In particular, $u=0$ allows arbitrary finite centered residue readings
+while killing every source harmonic through $L$. Conversely, $z=0$
+allows arbitrary finite low source moments with those finitely many
+readings zero. Neither assertion makes the whole datum zero; $C$
+remains injective.
+
+There is also an exact regularized formula. Replace $c$ by
+$c_\alpha=(K_{L,m}+\alpha I)^{-1}v$, $\alpha>0$, in (74.3).
+All source moments stay exact and
+$$
+\begin{aligned}
+z-(\langle Ch_\alpha,g_j\rangle)_j
+ &=\alpha(K_{L,m}+\alpha I)^{-1}v,\\
+\|z-(\langle Ch_\alpha,g_j\rangle)_j\|
+ &\le\frac{\alpha}{\lambda_{\min}(K_{L,m})+\alpha}|v|,\\
+\|h_\alpha\|_2^2
+ &\le\|w\|_\infty\left[u^TS_L^{-1}u+\frac{|v|^2}{4\alpha}\right].
+\tag{74.6}
+\end{aligned}
+$$
+The last inequality is $\lambda/(\lambda+\alpha)^2\le1/(4\alpha)$
+applied to the actual Gram eigenvalues, not to a surrogate norm.
+

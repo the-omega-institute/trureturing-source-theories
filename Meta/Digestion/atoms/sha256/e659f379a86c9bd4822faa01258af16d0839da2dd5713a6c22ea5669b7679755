@@ -1,0 +1,42 @@
+## 77. Original physical probes, absolute noise, and the truth budget
+
+For every real unit $g_j\in Y$ used above, the probe is the actual real
+unit product $f_D\otimes g_j$, with $f_D=\psi/b$ on the original
+$D$. At the common physical frequency $\mu=\Lambda+t$, the raw return
+of (55.4) satisfies
+$$
+\begin{aligned}
+\frac{tZ_t(g_j)}{\gamma(\Lambda+t)}
+ &=\langle Ch,g_j\rangle+e_t(h,g_j)
+             +\frac{t\sigma\xi_j}{\gamma(\Lambda+t)},\\
+|e_t(h,g_j)|&\le C|t|\|h\|_2,\qquad
+\gamma(\mu)=\frac{4(\lambda_0-\mu)}{n-2},\quad
+\xi_j\stackrel{\rm iid}{\sim}N(0,1).
+\tag{77.1}
+\end{aligned}
+$$
+The ground double residue vanishes for mean-zero sources, and the other
+simple term is killed by $\int_Ng_j\,dS=0$. Thus the interpolated
+$z_j$ is the centered mixed-residue mean of these genuine readings.
+The exact finite-$t$ mean also retains the displayed remainder; a
+Laurent coefficient is not supplied as a separate observation.
+
+Raw noise variance is still $\sigma^2$ per fresh reading. Known
+postprocessing alone changes its variance. Across $m$ readings, the
+rescaled deterministic-error vector is bounded by
+$C\sqrt m|t|\|h\|_2$, and the sum of noise variances is
+$$
+\frac{mt^2\sigma^2}{|\gamma(\Lambda+t)|^2}.
+\tag{77.2}
+$$
+The costs in (74.5)–(74.6) can be inserted into these bounds. They give
+instance-dependent finite-source detuning choices; they do not give
+uniform exponential sufficient detuning over a Sobolev ball.
+
+All constructed sources have finite physical $H^r$ norm. To enter the
+original radius-$M$ smooth truth class, replace a nonzero source by
+$sh$, $s=\min\{1,M/\|h\|_r\}$. Source moments, centered data, mixed
+residues, and residuals relative to the correspondingly scaled targets
+all scale by $s$. Absolute raw noise $\sigma$ does not. Fixed nonzero
+targets at a fixed uniformly bounded source cost are not asserted.
+
