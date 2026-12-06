@@ -1,0 +1,27 @@
+**Theorem 669.1 (Sharp large-rectangle Choi law).** Define
+
+$$
+ \gamma_L=\max_{C\ge0,\ \operatorname{Tr}_{\rm in}C=I_2}\operatorname{Tr}(GC)
+ =\min_{Y=Y^*,\ Y\otimes I_2\ge G}\operatorname{Tr}Y,
+ \qquad
+ \gamma_R=\max_{C\ge0,\ \operatorname{Tr}_{\rm out}C=I_2}\operatorname{Tr}(GC).
+\tag{669.3}
+$$
+
+For $m\le n$, $F_{m,n}\le m\gamma_L$, with equality whenever $n\ge2m$. For $m\ge n$, $F_{m,n}\le n\gamma_R$, with equality whenever $m\ge2n$. Moreover $F_{m,m}=m\gamma_U$, and for $m\le n\le2m$, putting $k_0=n-m$ gives
+
+$$
+ F_{m,n}\ge(m-k_0)\gamma_U+k_0\gamma_L.
+\tag{669.4}
+$$
+
+Proof. The feasible Choi sets are compact: positivity and either marginal identity give trace two. The left primal has the strictly positive point $I_4/2$ and its dual has a strictly feasible large scalar $Y$, so finite-dimensional SDP duality gives (669.3). For $m\le n$, singular-value sign averaging expresses every $2m\times2n$ contraction as a convex combination of coisometries. Since $G\ge0$, the objective is convex, so its maximum is attained at $HH^*=I_{2m}$. Summing the diagonal environmental blocks of this identity gives
+
+$$
+ \sum_{ij}H_{ij}H_{ij}^*=mI_2,\qquad
+ C_H=\frac1m\sum_{ij}|H_{ij}\rangle\!\rangle\langle\!\langle H_{ij}|,
+ \qquad \operatorname{Tr}_{\rm in}C_H=I_2.
+$$
+
+This proves the upper bound. A maximizing extreme Choi matrix has rank at most two: supported Hermitian variations at rank $r$ have real dimension $r^2$, whereas the partial trace has four real coordinates. If $r^2>4$, a nonzero supported variation with zero partial trace exists. The Choi matrix is positive definite on its support, so both sufficiently small positive and negative variations remain positive, contradicting extremality. Factor an optimal rank-at-most-two matrix as $\sum_{\nu=1}^2|K_\nu\rangle\!\rangle\langle\!\langle K_\nu|$, padding by zero if needed. Then $K_1K_1^*+K_2K_2^*=I_2$. Put $K_1,K_2$ in columns $2i-1,2i$ of environmental row $i$ and zeros elsewhere. For $n\ge2m$ this is a coisometry and gives $m\gamma_L$. The transposed construction proves the right-marginal statement; its constraint implies $\sum K_\nu^*K_\nu=I_2$ by (669.2). The square identity is Theorem 668.1. Finally, take $k_0$ disjoint $1\times2$ optimal Choi rows and $m-k_0$ disjoint $1\times1$ optimal unitary rows, using exactly $n$ columns, to obtain (669.4). Every maximizing contraction has the physical Riesz realization of Theorem 667.1, with positive energy and faithful small-$t$ states along $\tau=t^6$.
+

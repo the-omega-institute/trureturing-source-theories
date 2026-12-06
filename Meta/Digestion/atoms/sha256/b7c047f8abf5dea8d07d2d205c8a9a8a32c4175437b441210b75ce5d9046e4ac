@@ -1,0 +1,74 @@
+**Proposition 670.1 (Explicit noncentral matching separation).** Let
+
+$$
+ a=\frac14,\quad b=\frac15,\quad m=1,\quad n=2,\quad
+ \omega=\operatorname{diag}\left(\frac14,\frac15,\frac15,\frac7{20}\right),
+ \quad P=\begin{pmatrix}181/200&9\sqrt{19}/200\\9\sqrt{19}/200&19/200\end{pmatrix}.
+\tag{670.1}
+$$
+
+For perturbations between the $a$- and $b$-eigenspaces, leaving the spectator untouched, $\mathsf S_{1,2}>237/125$, whereas the supremum on every disjoint matching between those same spaces is $<9/5$. Their strict physical score gap is $>12/125$.
+
+Proof. Put $\epsilon=1/20$, $r=1-2\epsilon=9/10$, and
+
+$$
+ R_\epsilon=\begin{pmatrix}\sqrt{1-\epsilon}&-\sqrt\epsilon\\\sqrt\epsilon&\sqrt{1-\epsilon}\end{pmatrix},
+ \quad P=R_\epsilon\operatorname{diag}(1-\epsilon,\epsilon)R_\epsilon^T,
+ \quad q=\frac{19}{200},\quad \frac{h^2}{q}=\frac{81}{200},\quad h<\frac15.
+$$
+
+Use the coisometry $H=[E_{00}\ E_{10}]$ in the retained collapse basis. Set $\ell=M(a,b)$, $k_1=M(a(1-\epsilon),b\epsilon)$, $k_2=M(a\epsilon,b(1-\epsilon))$. The $\mathcal K$ contributions sum, by rotating the two matrix units, to $\ell((1-\epsilon)^2+\epsilon^2)+k_1\epsilon+k_2(1-\epsilon)$. The two independent $W$ terms sum to $(a+b)h^2/q+aq$, and the $J$ term is nonnegative. Hence
+
+$$
+ F_{1,2}\ge\Gamma(E_{00})+\Gamma(E_{10})
+ \ge\ell\frac{181}{200}+\frac{k_1}{20}+\frac{19k_2}{20}
+       +\frac9{20}\frac{81}{200}+\frac14\frac{19}{200}.
+\tag{670.2}
+$$
+
+Here is a wholly rational logarithmic certificate. For $x>1$, $z=(x-1)/(x+1)$ and $N=96$, use
+
+$$
+ L_N(x)=2\sum_{j=0}^{N-1}\frac{z^{2j+1}}{2j+1},\qquad
+ L_N(x)<\log x<L_N(x)+\frac{2z^{2N+1}}{(2N+1)(1-z^2)}.
+\tag{670.3}
+$$
+
+Dividing $u-v$ by these bounds for $x=u/v$, with $u>v$, gives
+
+$$
+ \frac{224}{1000}<\ell<\frac{225}{1000},\qquad
+ \frac{71}{1000}<k_1<\frac{72}{1000},\qquad
+ \frac{65}{1000}<k_2<\frac{66}{1000},\qquad
+ \frac{55}{1000}<\zeta=\frac{\sqrt a-\sqrt b}{\sqrt a+\sqrt b}<\frac{57}{1000}.
+\tag{670.4}
+$$
+
+The last comparison follows by squaring $(1+\zeta)/(1-\zeta)$ against $a/b=5/4$. With $k=k_1+k_2$ and $g=k+(\ell r\zeta-k_1+k_2)^2/(\ell-k)$, the displayed bounds give
+
+$$
+ \ell-k>\frac{86}{1000},\quad
+ 0<\frac{4088}{10^6}<\ell r\zeta-k_1+k_2<\frac{65425}{10^7},\quad
+ g<\frac{138}{1000}+\frac{(65425/10^7)^2}{86/1000}<\frac{139}{1000}.
+$$
+
+The unnormalized two branches of Theorem 664.1 therefore obey
+
+$$
+ \gamma_U=\max\left\{\ell+(a+b)(q+h^2/q),\
+ \lambda_{\max}\begin{pmatrix}\ell+(a+b)h^2/q&h(b-a)\\h(b-a)&(a+b)q+g\end{pmatrix}\right\}<\frac9{20}.
+\tag{670.5}
+$$
+
+Indeed the first branch is $\ell+9/40<9/20$. The second is at most its largest diagonal plus $h|b-a|$, hence $<1669/4000<9/20$. The lower bounds in (670.4) make (670.2) strictly greater than $23701/50000>237/500$. Multiply by four. A matching between a one-dimensional and a two-dimensional eigenspace has at most one link, whose basis-independent optimum is $4\gamma_U$. The Riesz direction for this $H$ has positive loss, and (667.7) makes its physical score at least $4\sum\Gamma(H_{ij})$; Theorem 667.1 checks all marginal and positivity constraints. Thus these are actual faithful fixed-data directions. The comparison uses the same $a,b$ on both sides, including the unused faithful spectator, and is a separation from matching rather than a violation of the $C_P$ ceiling.
+
+For the equal-weight mechanism behind this fixture, put $a=b=A>0$ and keep $P_\epsilon$ above. If $X'=R_\epsilon^TXR_\epsilon$ and $\lambda=M(1-\epsilon,\epsilon)$, the $\mathcal K,J$ part satisfies exactly
+
+$$
+ \frac{\Gamma_0(X)}A=(1-\epsilon)|X'_{++}|^2+\epsilon|X'_{--}|^2
+ +\lambda(|X'_{+-}|^2+|X'_{-+}|^2)
+ +\frac{1-2\lambda}{4}|X'_{+-}+X'_{-+}|^2.
+$$
+
+Summing at $E_{00},E_{10}$ gives $A(5/4-q+\lambda/2)$. Adding the $W$ terms and subtracting $\gamma_U=A+2A(q+h^2/q)$ leaves $A(1/4-2q+\lambda/2)$. At $\epsilon=1/20$ this exceeds $3A/50$. The noncentral rational certificate above supplies distinct fixed environmental eigenvalues directly.
+

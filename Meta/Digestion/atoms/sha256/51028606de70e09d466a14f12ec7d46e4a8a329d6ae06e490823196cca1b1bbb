@@ -1,0 +1,24 @@
+**Theorem 671.2 (All-support diagonal retained bound).** For faithful diagonal retained $P=\operatorname{diag}(p,q)$ and any finite faithful environmental state $\omega$, every admissible direction of Lemma 660.1, allowing all environmental entries, satisfies
+
+$$
+ \frac{2\|E\|_1^2}{\mathcal Q}\le2+4q=C_P\qquad(\mathcal Q>0).
+\tag{671.3}
+$$
+
+Proof. Put $R=P\otimes\omega$, $A=\operatorname{diag}(L_\omega U,L_\omega V)$, $Z=D-\operatorname{diag}(pU,qV)$ and $Y=\omega^{-1/2}W$. In a common eigenbasis, $K_R(A)=\operatorname{diag}(pU,qV)$, so the source-reference completion cancels exactly, and
+
+$$
+ \mathcal Q=\langle Z,L_RZ\rangle+2q\|Y\|_2^2,\qquad
+ E=Z-q\begin{pmatrix}0&Y\sqrt\omega\\\sqrt\omega Y^*&0\end{pmatrix}.
+\tag{671.4}
+$$
+
+The identity in the first assertion follows entrywise from $M(p\omega_i,p\omega_j)=pM(\omega_i,\omega_j)$ and the analogous $q$ identity; also $\langle A,K_RA\rangle$ equals the reference quadratic cost. Pair (671.4) with a Hermitian contraction $H$. The squared dual energy norm, after dropping constraints only to enlarge it, is
+
+$$
+ \langle H,K_RH\rangle+2q\|H_{01}\sqrt\omega\|_2^2
+ \le\operatorname{Tr}(RH^2)+2q\operatorname{Tr}\omega\le1+2q.
+$$
+
+Here $M(s,t)\le(s+t)/2$ bounds the first term in the $R$ eigenbasis, $H^2\le I$, and $H_{01}$ is a contraction. Hermitian trace-norm duality gives (671.3). No spectral partition or disjoint-support assumption was used, and no sharpness at each fixed $\omega$ is asserted.
+

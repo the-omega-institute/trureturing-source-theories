@@ -3681,3 +3681,381 @@ Source and scope of this append. The block energy, ordered square-root derivativ
 For unequal $m,n$, (667.5) remains an exact physical rectangular dual, not a proved sharp $C_P$ bound. A rectangular singular-value sign decomposition reduces its convex objective to maximal partial isometries. For $m<n$ a coisometry gives $\sum H_{ij}H_{ij}^*=mI_2$, whereas $\sum H_{ij}^*H_{ij}=\operatorname{Tr}_{E_b}(H^*H)$ need not equal $mI_2$; the normalized qubit map is unital but need not preserve trace. For $m>n$ an isometry gives the trace-preserving identity but need not give unitality. The square mixed-unitary step consequently does not prove the rectangular sharp bound. Arbitrary multieigenvalue overlaps, within-eigenspace directions coupled to those overlaps, and the unrestricted finite-displacement ordinary Petz score remain outside this result. These are fixed-faithful-base collapsed limits, in the ordinary recovery setting of [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2); no uniform moving-base extension or resolution of the unrestricted coefficient-six question is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 669. Sharp one-marginal Choi bounds for large rectangles
+
+Continue Theorem 667.1 at the fixed faithful physical data of Lemma 660.1. The environmental weights $a,b$ are the actual eigenvalues, with multiplicities $m,n$; their active mass is $ma+nb$, and faithful spectators are allowed. Write
+
+$$
+ F_{m,n}(G)=\max_{\|H\|\le1}\sum_{i=1}^m\sum_{j=1}^n\Gamma_{a,b}(H_{ij}),
+ \qquad \mathsf S_{m,n}=4F_{m,n}(G),\qquad
+ \gamma_U=\max_{U\in U(2)}\Gamma_{a,b}(U).
+\tag{669.1}
+$$
+
+Here $H:\mathbb C^2\otimes\mathbb C^n\to\mathbb C^2\otimes\mathbb C^m$, and $H_{ij}\in M_2(\mathbb C)$ are its environmental blocks. The positive complex form $\Gamma$ is exactly (667.3), or the separate diagonal form (667.4).
+
+Convention correction for the Choi formula (668.3): use output-first vectorization, explicitly
+
+$$
+ |X\rangle\!\rangle=\sum_{r,s=0}^1X_{rs}|r\rangle_{\rm out}\otimes|s\rangle_{\rm in}
+ =(X_{00},X_{01},X_{10},X_{11})^T,\quad
+ \Gamma(X)=\langle\!\langle X|G|X\rangle\!\rangle.
+\tag{669.2}
+$$
+
+Thus $\operatorname{Tr}_{\rm in}|X\rangle\!\rangle\langle\!\langle X|=XX^*$ and $\operatorname{Tr}_{\rm out}|X\rangle\!\rangle\langle\!\langle X|=(X^*X)^T$. Conventional column stacking has the tensor factors reversed: it requires conjugating both $G$ and the Choi matrix by the tensor flip and exchanging the marginal labels. The earlier square argument is unchanged, since both marginals there equal the identity. All coordinates and certificates below use (669.2).
+
+**Theorem 669.1 (Sharp large-rectangle Choi law).** Define
+
+$$
+ \gamma_L=\max_{C\ge0,\ \operatorname{Tr}_{\rm in}C=I_2}\operatorname{Tr}(GC)
+ =\min_{Y=Y^*,\ Y\otimes I_2\ge G}\operatorname{Tr}Y,
+ \qquad
+ \gamma_R=\max_{C\ge0,\ \operatorname{Tr}_{\rm out}C=I_2}\operatorname{Tr}(GC).
+\tag{669.3}
+$$
+
+For $m\le n$, $F_{m,n}\le m\gamma_L$, with equality whenever $n\ge2m$. For $m\ge n$, $F_{m,n}\le n\gamma_R$, with equality whenever $m\ge2n$. Moreover $F_{m,m}=m\gamma_U$, and for $m\le n\le2m$, putting $k_0=n-m$ gives
+
+$$
+ F_{m,n}\ge(m-k_0)\gamma_U+k_0\gamma_L.
+\tag{669.4}
+$$
+
+Proof. The feasible Choi sets are compact: positivity and either marginal identity give trace two. The left primal has the strictly positive point $I_4/2$ and its dual has a strictly feasible large scalar $Y$, so finite-dimensional SDP duality gives (669.3). For $m\le n$, singular-value sign averaging expresses every $2m\times2n$ contraction as a convex combination of coisometries. Since $G\ge0$, the objective is convex, so its maximum is attained at $HH^*=I_{2m}$. Summing the diagonal environmental blocks of this identity gives
+
+$$
+ \sum_{ij}H_{ij}H_{ij}^*=mI_2,\qquad
+ C_H=\frac1m\sum_{ij}|H_{ij}\rangle\!\rangle\langle\!\langle H_{ij}|,
+ \qquad \operatorname{Tr}_{\rm in}C_H=I_2.
+$$
+
+This proves the upper bound. A maximizing extreme Choi matrix has rank at most two: supported Hermitian variations at rank $r$ have real dimension $r^2$, whereas the partial trace has four real coordinates. If $r^2>4$, a nonzero supported variation with zero partial trace exists. The Choi matrix is positive definite on its support, so both sufficiently small positive and negative variations remain positive, contradicting extremality. Factor an optimal rank-at-most-two matrix as $\sum_{\nu=1}^2|K_\nu\rangle\!\rangle\langle\!\langle K_\nu|$, padding by zero if needed. Then $K_1K_1^*+K_2K_2^*=I_2$. Put $K_1,K_2$ in columns $2i-1,2i$ of environmental row $i$ and zeros elsewhere. For $n\ge2m$ this is a coisometry and gives $m\gamma_L$. The transposed construction proves the right-marginal statement; its constraint implies $\sum K_\nu^*K_\nu=I_2$ by (669.2). The square identity is Theorem 668.1. Finally, take $k_0$ disjoint $1\times2$ optimal Choi rows and $m-k_0$ disjoint $1\times1$ optimal unitary rows, using exactly $n$ columns, to obtain (669.4). Every maximizing contraction has the physical Riesz realization of Theorem 667.1, with positive energy and faithful small-$t$ states along $\tau=t^6$.
+
+## 670. A fixed faithful physical separation from disjoint matching
+
+**Proposition 670.1 (Explicit noncentral matching separation).** Let
+
+$$
+ a=\frac14,\quad b=\frac15,\quad m=1,\quad n=2,\quad
+ \omega=\operatorname{diag}\left(\frac14,\frac15,\frac15,\frac7{20}\right),
+ \quad P=\begin{pmatrix}181/200&9\sqrt{19}/200\\9\sqrt{19}/200&19/200\end{pmatrix}.
+\tag{670.1}
+$$
+
+For perturbations between the $a$- and $b$-eigenspaces, leaving the spectator untouched, $\mathsf S_{1,2}>237/125$, whereas the supremum on every disjoint matching between those same spaces is $<9/5$. Their strict physical score gap is $>12/125$.
+
+Proof. Put $\epsilon=1/20$, $r=1-2\epsilon=9/10$, and
+
+$$
+ R_\epsilon=\begin{pmatrix}\sqrt{1-\epsilon}&-\sqrt\epsilon\\\sqrt\epsilon&\sqrt{1-\epsilon}\end{pmatrix},
+ \quad P=R_\epsilon\operatorname{diag}(1-\epsilon,\epsilon)R_\epsilon^T,
+ \quad q=\frac{19}{200},\quad \frac{h^2}{q}=\frac{81}{200},\quad h<\frac15.
+$$
+
+Use the coisometry $H=[E_{00}\ E_{10}]$ in the retained collapse basis. Set $\ell=M(a,b)$, $k_1=M(a(1-\epsilon),b\epsilon)$, $k_2=M(a\epsilon,b(1-\epsilon))$. The $\mathcal K$ contributions sum, by rotating the two matrix units, to $\ell((1-\epsilon)^2+\epsilon^2)+k_1\epsilon+k_2(1-\epsilon)$. The two independent $W$ terms sum to $(a+b)h^2/q+aq$, and the $J$ term is nonnegative. Hence
+
+$$
+ F_{1,2}\ge\Gamma(E_{00})+\Gamma(E_{10})
+ \ge\ell\frac{181}{200}+\frac{k_1}{20}+\frac{19k_2}{20}
+       +\frac9{20}\frac{81}{200}+\frac14\frac{19}{200}.
+\tag{670.2}
+$$
+
+Here is a wholly rational logarithmic certificate. For $x>1$, $z=(x-1)/(x+1)$ and $N=96$, use
+
+$$
+ L_N(x)=2\sum_{j=0}^{N-1}\frac{z^{2j+1}}{2j+1},\qquad
+ L_N(x)<\log x<L_N(x)+\frac{2z^{2N+1}}{(2N+1)(1-z^2)}.
+\tag{670.3}
+$$
+
+Dividing $u-v$ by these bounds for $x=u/v$, with $u>v$, gives
+
+$$
+ \frac{224}{1000}<\ell<\frac{225}{1000},\qquad
+ \frac{71}{1000}<k_1<\frac{72}{1000},\qquad
+ \frac{65}{1000}<k_2<\frac{66}{1000},\qquad
+ \frac{55}{1000}<\zeta=\frac{\sqrt a-\sqrt b}{\sqrt a+\sqrt b}<\frac{57}{1000}.
+\tag{670.4}
+$$
+
+The last comparison follows by squaring $(1+\zeta)/(1-\zeta)$ against $a/b=5/4$. With $k=k_1+k_2$ and $g=k+(\ell r\zeta-k_1+k_2)^2/(\ell-k)$, the displayed bounds give
+
+$$
+ \ell-k>\frac{86}{1000},\quad
+ 0<\frac{4088}{10^6}<\ell r\zeta-k_1+k_2<\frac{65425}{10^7},\quad
+ g<\frac{138}{1000}+\frac{(65425/10^7)^2}{86/1000}<\frac{139}{1000}.
+$$
+
+The unnormalized two branches of Theorem 664.1 therefore obey
+
+$$
+ \gamma_U=\max\left\{\ell+(a+b)(q+h^2/q),\
+ \lambda_{\max}\begin{pmatrix}\ell+(a+b)h^2/q&h(b-a)\\h(b-a)&(a+b)q+g\end{pmatrix}\right\}<\frac9{20}.
+\tag{670.5}
+$$
+
+Indeed the first branch is $\ell+9/40<9/20$. The second is at most its largest diagonal plus $h|b-a|$, hence $<1669/4000<9/20$. The lower bounds in (670.4) make (670.2) strictly greater than $23701/50000>237/500$. Multiply by four. A matching between a one-dimensional and a two-dimensional eigenspace has at most one link, whose basis-independent optimum is $4\gamma_U$. The Riesz direction for this $H$ has positive loss, and (667.7) makes its physical score at least $4\sum\Gamma(H_{ij})$; Theorem 667.1 checks all marginal and positivity constraints. Thus these are actual faithful fixed-data directions. The comparison uses the same $a,b$ on both sides, including the unused faithful spectator, and is a separation from matching rather than a violation of the $C_P$ ceiling.
+
+For the equal-weight mechanism behind this fixture, put $a=b=A>0$ and keep $P_\epsilon$ above. If $X'=R_\epsilon^TXR_\epsilon$ and $\lambda=M(1-\epsilon,\epsilon)$, the $\mathcal K,J$ part satisfies exactly
+
+$$
+ \frac{\Gamma_0(X)}A=(1-\epsilon)|X'_{++}|^2+\epsilon|X'_{--}|^2
+ +\lambda(|X'_{+-}|^2+|X'_{-+}|^2)
+ +\frac{1-2\lambda}{4}|X'_{+-}+X'_{-+}|^2.
+$$
+
+Summing at $E_{00},E_{10}$ gives $A(5/4-q+\lambda/2)$. Adding the $W$ terms and subtracting $\gamma_U=A+2A(q+h^2/q)$ leaves $A(1/4-2q+\lambda/2)$. At $\epsilon=1/20$ this exceeds $3A/50$. The noncentral rational certificate above supplies distinct fixed environmental eigenvalues directly.
+
+## 671. Every diagonal rectangle and an all-support diagonal bound
+
+**Theorem 671.1 (Integral transportation formula).** Let $P=\operatorname{diag}(p,q)>0$, $p+q=1$. For actual $a,b>0$, set
+
+$$
+ \ell=M(a,b),\quad
+ w_{00}=p\ell,\quad w_{01}=M(ap,bq)+bq,\quad
+ w_{10}=M(aq,bp)+aq,\quad w_{11}=q\ell.
+\tag{671.1}
+$$
+
+If $m\le n$, put $k_0=\min(n-m,m)$, $\alpha=w_{01}-w_{00}$, $\beta=w_{10}-w_{11}$. The exact physical score is $4F_{m,n}$, where
+
+$$
+ \begin{aligned}
+ F_{m,n}=m(w_{00}+w_{11})+\max\{&0,\ m(\alpha+\beta),\ k_0\alpha,\ k_0\beta,\\
+ &(m-k_0)\alpha+m\beta,\ m\alpha+(m-k_0)\beta\}.
+ \end{aligned}
+\tag{671.2}
+$$
+
+For $m>n$, transpose the coefficient array and exchange $m,n$; equivalently exchange $(m,a)$ with $(n,b)$. This is a separate diagonal theorem, including $P=I_2/2$, with no $J^2/\kappa$ quotient.
+
+Proof. Square completion in (667.4) gives $\Gamma(X)=\sum_{r,s}w_{rs}|X_{rs}|^2$. For a coisometry let $x_{rs}=\sum_{ij}|(H_{ij})_{rs}|^2$. Its two row sums equal $m$ and its two column sums are at most $n$. The resulting two-color transportation polytope is an upper relaxation of the contraction problem. Writing $x=x_{01}$ and $y=x_{10}$ gives
+
+$$
+ 0\le x,y\le m,\quad |x-y|\le n-m,\qquad
+ \sum w_{rs}x_{rs}=m(w_{00}+w_{11})+\alpha x+\beta y.
+$$
+
+Its vertices are $(0,0),(m,m),(k_0,0),(0,k_0),(m-k_0,m),(m,m-k_0)$, with repetitions allowed when $k_0=0$ or $m$. They are integral, proving integrality here directly. Every integral feasible mass table is realized: label the $m$ scalar rows of each retained color by their destination column color, with the prescribed counts, and assign distinct column labels within each destination color. Each such color has $n$ columns and receives at most $n$ rows. Put one entry $1$ in each assigned row and zeros elsewhere. This coordinate coisometry has exactly the specified masses. Thus the relaxation is sharp, and the six vertex values are (671.2). Equivalently, integral bipartite transportation realizes the optimum. At $m=n$ the answer is $m\max\{\ell,M(ap,bq)+M(aq,bp)+q(a+b)\}$; at $n\ge2m$ it is $m[\max(w_{00},w_{01})+\max(w_{10},w_{11})]$. Physical realization follows from the diagonal completion with $u=v=0$, $Z=\mathcal K H$ and the two $W$ Riesz variables from §667; the absent $s_0/\kappa$ equation is omitted.
+
+**Theorem 671.2 (All-support diagonal retained bound).** For faithful diagonal retained $P=\operatorname{diag}(p,q)$ and any finite faithful environmental state $\omega$, every admissible direction of Lemma 660.1, allowing all environmental entries, satisfies
+
+$$
+ \frac{2\|E\|_1^2}{\mathcal Q}\le2+4q=C_P\qquad(\mathcal Q>0).
+\tag{671.3}
+$$
+
+Proof. Put $R=P\otimes\omega$, $A=\operatorname{diag}(L_\omega U,L_\omega V)$, $Z=D-\operatorname{diag}(pU,qV)$ and $Y=\omega^{-1/2}W$. In a common eigenbasis, $K_R(A)=\operatorname{diag}(pU,qV)$, so the source-reference completion cancels exactly, and
+
+$$
+ \mathcal Q=\langle Z,L_RZ\rangle+2q\|Y\|_2^2,\qquad
+ E=Z-q\begin{pmatrix}0&Y\sqrt\omega\\\sqrt\omega Y^*&0\end{pmatrix}.
+\tag{671.4}
+$$
+
+The identity in the first assertion follows entrywise from $M(p\omega_i,p\omega_j)=pM(\omega_i,\omega_j)$ and the analogous $q$ identity; also $\langle A,K_RA\rangle$ equals the reference quadratic cost. Pair (671.4) with a Hermitian contraction $H$. The squared dual energy norm, after dropping constraints only to enlarge it, is
+
+$$
+ \langle H,K_RH\rangle+2q\|H_{01}\sqrt\omega\|_2^2
+ \le\operatorname{Tr}(RH^2)+2q\operatorname{Tr}\omega\le1+2q.
+$$
+
+Here $M(s,t)\le(s+t)/2$ bounds the first term in the $R$ eigenbasis, $H^2\le I$, and $H_{01}$ is a contraction. Hermitian trace-norm duality gives (671.3). No spectral partition or disjoint-support assumption was used, and no sharpness at each fixed $\omega$ is asserted.
+
+## 672. An exact coherent rectangular value with isolated certificates
+
+Fix $P_0=\bigl(\begin{smallmatrix}1/2&3/10\\3/10&1/2\end{smallmatrix}\bigr)$ and first compute $\Gamma$ at $a_0=1/5,b_0=4/5$. These are template weights; normalization for multiplicities will be imposed below. Put
+
+$$
+ \begin{gathered}
+ L=\log4,\quad \ell=\frac3{5L},\quad k=\frac4{25}+\frac3{10L},\quad
+ e=\frac9{50L}-\frac4{25},\quad g=k+\frac{e^2}{\ell-k},\\
+ d_0=\ell/2+9/50,\quad d_3=\ell/2,\quad
+ d_1=(\ell+g)/4+2/5,\quad d_2=(\ell+g)/4+1/10,\\
+ A=\ell/5+6/25,\quad B=\ell/10,\quad C=\ell/10+3/50,\quad
+ D=\ell/5,\quad t_0=(\ell-g)/4,\\
+ G=\begin{pmatrix}d_0&A&C&0\\A&d_1&t_0&B\\C&t_0&d_2&D\\0&B&D&d_3\end{pmatrix}.
+ \end{gathered}
+\tag{672.1}
+$$
+
+This is the actual physical $G$ in (669.2). To reproduce its sixteen coefficients, the retained eigenvalues are $4/5,1/5$, the basis change is $R_0=2^{-1/2}\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$, and the multiplier matrix of $\mathcal K$ in that eigenbasis is
+
+$$
+ \begin{pmatrix}4\ell/5&4/25\\3/(10L)&\ell/5\end{pmatrix}.
+$$
+
+Apply it entrywise to $R_0^TXR_0$ and conjugate back. In (667.3), $c=2/3$, $d=1/3$, $\kappa=(\ell-k)/(4\ell^2)$ and $J=\mathcal K(F_0)/\ell-\bigl(\begin{smallmatrix}1/2&1/5\\1/10&0\end{smallmatrix}\bigr)$. Add $|J\rangle\!\rangle\langle\!\langle J|/\kappa$, $(8/5)|A_\alpha\rangle\!\rangle\langle\!\langle A_\alpha|$ and $(2/5)|A_\beta\rangle\!\rangle\langle\!\langle A_\beta|$ to the matrix of $\mathcal K$, where $A_\alpha=\bigl(\begin{smallmatrix}3/10&1/2\\0&0\end{smallmatrix}\bigr)$ and $A_\beta=\bigl(\begin{smallmatrix}3/10&0\\1/2&0\end{smallmatrix}\bigr)$. The result is (672.1) identically over $\mathbb Q(L)$.
+
+Specify $(x,z,v)$ exactly as the zero in the closed box $\mathcal B$ of radius $10^{-35}$ in each coordinate about these rational decimal centers:
+
+$$
+ \begin{aligned}
+ x_c&=0.455383913095259077684771130234126234839017269913822479048059,\\
+ z_c&=0.143140333506840573247157732867814773832288123626930425586244,\\
+ v_c&=0.083449521637898724427630061953999632497127404829295939675603.
+ \end{aligned}
+$$
+
+The explicit isolating equations over $\mathbb Q(L)$ are
+
+$$
+ \begin{aligned}
+ f_1&=xz(x+d_0-d_1)-A^2z-(v-B)^2x,\\
+ f_2&=xz(z+d_3-d_2)-(v-C)^2z-D^2x,\\
+ f_3&=t_0xz-A(v-C)z-D(v-B)x,\qquad f_1=f_2=f_3=0.
+ \end{aligned}
+\tag{672.2}
+$$
+
+In particular the explicit real polynomial $\mathscr P(x,z,v)=f_1(x,z,v)^2+f_2(x,z,v)^2+f_3(x,z,v)^2$ has exactly this one real zero in $\mathcal B$. This multivariable isolating polynomial and its rational box specify the certificate without an optimization oracle.
+
+**Theorem 672.1 (Evaluated coherent Choi optimum).** For (672.1),
+
+$$
+ \gamma_L=V_*:=x+z+\ell+9/50,\qquad
+ 1.211332758868788673139906267402<V_*<1.211332758868788673139906267403.
+\tag{672.3}
+$$
+
+For all $n\ge2m$, the normalized faithful density with $a=1/(m+4n)$ on $E_a$ and $b=4/(m+4n)$ on $E_b$ has the exact sharp score
+
+$$
+ \mathsf S_{m,n}=\frac{20mV_*}{m+4n}.
+\tag{672.4}
+$$
+
+At $m=1,n=2$, this lies strictly between $2.691850575263974829199791705338$ and $2.691850575263974829199791705339$.
+
+Proof. The principal dual certificate is
+
+$$
+ Y=\begin{pmatrix}x+d_0&v\\v&z+d_3\end{pmatrix},\quad S=Y\otimes I_2-G,\quad
+ N=\begin{pmatrix}A/x&(C-v)/x\\1&0\\0&1\\(B-v)/z&D/z\end{pmatrix}.
+\tag{672.5}
+$$
+
+After permuting coordinates to $(0,3;1,2)$, the leading block of $S$ is $\operatorname{diag}(x,z)>0$. Its three zero Schur-complement entries are precisely (672.2), divided by $xz$. Hence $S\ge0$, $\operatorname{rank}S=2$ and $SN=0$.
+
+For the principal primal certificate write $a_1=A/x$, $b_1=(C-v)/x$, $c_1=(B-v)/z$, $d'_1=D/z$ and solve the following linear system for a real symmetric $M=(s_{ij})$:
+
+$$
+ \begin{pmatrix}a_1^2+1&2a_1b_1&b_1^2\\c_1^2&2c_1d'_1&(d'_1)^2+1\\c_1&a_1+d'_1&b_1\end{pmatrix}
+ \begin{pmatrix}s_{11}\\s_{12}\\s_{22}\end{pmatrix}
+ =\begin{pmatrix}1\\1\\0\end{pmatrix},\qquad C_*=NMN^T.
+\tag{672.6}
+$$
+
+The coefficient matrix has determinant strictly between $-2.780114862444443250475631082236$ and $-2.780114862444443250475631082235$, so is nonsingular. The exact rational enclosures are
+
+$$
+ \begin{aligned}
+ 0.654736195788273647104152671314&<s_{11}<0.654736195788273647104152671315,\\
+ 0.115176214159475496235684881088&<s_{12}<0.115176214159475496235684881089,\\
+ 0.723093939886284401306028837335&<s_{22}<0.723093939886284401306028837336,\\
+ 0.460170215090591115002207380763&<\det M<0.460170215090591115002207380764.
+ \end{aligned}
+\tag{672.7}
+$$
+
+Thus $M$ is positive definite by its leading principal minors; $N$ has full column rank, so $C_*\ge0$ has rank two. Equations (672.6) say exactly $\operatorname{Tr}_{\rm in}C_*=I_2$. Since $SC_*=0$,
+
+$$
+ \operatorname{Tr}(GC_*)=\operatorname{Tr}((Y\otimes I_2)C_*)=\operatorname{Tr}Y=V_*.
+$$
+
+Dual feasibility bounds every complex feasible Choi matrix by this value, proving equality. A concrete Kraus pair is obtained by reshaping the columns of $NT$, in order (669.2), where
+
+$$
+ T=\begin{pmatrix}\sqrt{s_{11}}&0\\s_{12}/\sqrt{s_{11}}&\sqrt{s_{22}-s_{12}^2/s_{11}}\end{pmatrix}.
+\tag{672.8}
+$$
+
+The positive definiteness just proved makes $T$ invertible. Use these two Kraus blocks in Theorem 669.1, then the physical Riesz variables of §667. Homogeneity under $(a_0,b_0)\mapsto5(a_0,b_0)/(m+4n)$ proves (672.4).
+
+For reproducibility, the root enclosure and (672.7) use only rational interval arithmetic, as follows. With $N_L=110$, let
+
+$$
+ l=4\sum_{j=0}^{109}\frac1{3^{2j+1}(2j+1)},\qquad
+ 0<L-l<\frac{4}{3^{221}\,221}\frac98.
+\tag{672.9}
+$$
+
+Round interval operations outwards to multiples of $10^{-85}$. Enclose the coefficients by (672.9). Let $f=(f_1,f_2,f_3)$ and use its explicit Jacobian
+
+$$
+ J_f=\begin{pmatrix}
+ z(2x+d_0-d_1)-(v-B)^2&x(x+d_0-d_1)-A^2&-2x(v-B)\\
+ z(z+d_3-d_2)-D^2&x(2z+d_3-d_2)-(v-C)^2&-2z(v-C)\\
+ t_0z-D(v-B)&t_0x-A(v-C)&-Az-Dx
+ \end{pmatrix}.
+\tag{672.10}
+$$
+
+Set $c=(x_c,z_c,v_c)$ and let $R$ be the exact rational inverse of the entrywise midpoint of the interval matrix $J_f(c)$. Direct interval multiplication verifies
+
+$$
+ c-Rf(c)+(I-RJ_f(\mathcal B))(\mathcal B-c)\subset\operatorname{int}\mathcal B,
+ \qquad\|I-RJ_f(\mathcal B)\|_\infty<4\cdot10^{-34}.
+\tag{672.11}
+$$
+
+In fact the first interval in (672.11) lies within $4\cdot10^{-61}$ of $c$ in infinity norm. For the actual $L$, the map $u\mapsto u-Rf(u)$ maps the box into itself and is a strict contraction there. Its unique fixed point proves existence and uniqueness of the zero, including $x,z>0$. Interval inversion of (672.6), by cofactors and determinant, verifies nonsingularity and (672.7). This supplies both the isolation proof and a finite exact arithmetic replay; no numerical SDP solver or root solve is part of verification.
+
+For comparison, the same arithmetic applied to the two principal minors proves
+
+$$
+ \gamma_U=\ell+17/25,\qquad
+ (\ell+17/25)I_2-\begin{pmatrix}\ell+9/50&9/50\\9/50&1/2+g\end{pmatrix}>0,
+ \qquad V_*-\gamma_U>0.098524246602099650931928863101.
+\tag{672.12}
+$$
+
+The displayed matrix is the real branch; its slack has first principal minor $1/2$ and determinant strictly between $0.077740045248017506813610045262$ and $0.077740045248017506813610045263$. The imaginary branch is $\ell+17/25$. In particular $\gamma_U$ lies strictly between $1.112808512266689022207977404300$ and $1.112808512266689022207977404301$. At normalized $m=1,n=2$, repeating the single-pair law would predict only $20\gamma_U/9$, between $2.472907805037086716017727565112$ and $2.472907805037086716017727565113$. This is strictly smaller than (672.4), at the same physical weights. Both remain below $C_{P_0}=118/25$.
+
+## 673. A strict coherent obstruction below the Choi threshold
+
+**Theorem 673.1 (Strict intermediate-dimension obstruction).** For the template matrix (672.1), every $m\le n<2m$ satisfies $F_{m,n}<mV_*$. Consequently the normalized physical score at $a=1/(m+4n),b=4/(m+4n)$ is strictly less than $20mV_* /(m+4n)$. The lower bound (669.4) remains valid. For instance at $m=2,n=3$,
+
+$$
+ 3.320201815907825279068405245290<\mathsf S_{2,3}
+ <3.460950739625110494685446478293.
+\tag{673.1}
+$$
+
+Proof. Reshape the two columns of $N$ as
+
+$$
+ E_1=\begin{pmatrix}a_1&1\\0&c_1\end{pmatrix},\qquad
+ E_2=\begin{pmatrix}b_1&0\\1&d'_1\end{pmatrix}.
+$$
+
+Using (672.9)–(672.11), the determinant with four columns $|E_1E_1^*\rangle\!\rangle$, $|E_1E_2^*\rangle\!\rangle$, $|E_2E_1^*\rangle\!\rangle$, $|E_2E_2^*\rangle\!\rangle$ obeys
+
+$$
+ 3.674883950435737179875178813369<\det\mathcal D
+ <3.674883950435737179875178813370.
+\tag{673.2}
+$$
+
+Thus these four products are linearly independent over $\mathbb C$. Every optimal Choi matrix $C$ has $\operatorname{Tr}(SC)=0$, hence its range is contained in $\ker S=\operatorname{ran}N$: positivity gives $S^{1/2}CS^{1/2}=0$. Write $C=NM'N^*$. Its partial trace is $\sum_{r,s}M'_{rs}E_rE_s^*$. Independence makes this map injective, so (672.6) gives the unique complex optimum $C=C_*$. The Kraus pair $K_1,K_2$ from (672.8) spans the same space as $E_1,E_2$, and its four products are still independent: the change of product coordinates is the invertible map induced by $T$ and $\overline T$.
+
+If $F_{m,n}=mV_*$, choose a maximizing coisometry $H$, as in Theorem 669.1. Its aggregate $C_H$ must equal $C_*$. Each summand $|H_{ij}\rangle\!\rangle\langle\!\langle H_{ij}|$ therefore has range in $\operatorname{span}\{|K_1\rangle\!\rangle,|K_2\rangle\!\rangle\}$. Write $H_{ij}=A_{ij}K_1+B_{ij}K_2$ with scalar $m\times n$ matrices $A,B$. Comparing the four independent products in each block of $HH^*=I_{2m}$, using $I_2=K_1K_1^*+K_2K_2^*$, yields
+
+$$
+ AA^*=BB^*=I_m,\qquad AB^*=BA^*=0.
+\tag{673.3}
+$$
+
+The $2m$ rows of $\bigl(\begin{smallmatrix}A\\B\end{smallmatrix}\bigr)$ would be orthonormal in $\mathbb C^n$, forcing $n\ge2m$. This contradicts the hypothesis. The contraction ball is compact and its continuous objective attains its maximum; hence nonattainment of $mV_*$ proves a strict inequality. For (673.1), combine one unitary row and one Choi row to get the lower value $10(\gamma_U+V_*)/7$, while the strictly unattainable upper value is $20V_*/7$, and use their rational enclosures. This argument does not evaluate the coherent intermediate optimum or assert optimality of the block-sum lower bound.
+
+## 674. Provenance and scope of the rectangular append
+
+The large-rectangle, matching, transportation and all-support diagonal arguments integrate the supplied owner proof. The explicit coherent optimum, source identity and intermediate obstruction integrate the independently derived research proof and its exact replays. The owner proof's general Choi and matching argument received an independent GPT Pro audit; the coherent claims here rest on the displayed source identity, exact isolation, primal/dual feasibility and independence certificates. These are repository-derived extensions of §§660, 664–668, in the ordinary Petz setting of [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2), rather than results attributed to that paper. The three retained replays are `matching_rational_replay.py`, `source_identity_replay.py` and `certificate_replay.py`; their arithmetic is specified in (670.3)–(670.5) and (672.1)–(673.2).
+
+All physical realizations use the ordered square-root derivative, independent reverse $W$ links, squared-dual factor four and exact marginals already proved in Theorem 667.1. They concern the fixed-faithful-base iterated limit or its qualified joint limit, including $\tau=t^6$. The new diagonal all-support bound is also a leading-score statement. The append establishes neither a uniform moving-spectral-floor extension nor an unrestricted finite-displacement coefficient-six theorem. General coherent intermediate optima and arbitrary coherent multieigenvalue overlaps remain outstanding. No Lean formalization or kernel verification is claimed.
+
+## 追加锚（本行以下为增补区）

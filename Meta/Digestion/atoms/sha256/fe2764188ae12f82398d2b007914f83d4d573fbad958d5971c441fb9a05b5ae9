@@ -1,0 +1,30 @@
+**Theorem 671.1 (Integral transportation formula).** Let $P=\operatorname{diag}(p,q)>0$, $p+q=1$. For actual $a,b>0$, set
+
+$$
+ \ell=M(a,b),\quad
+ w_{00}=p\ell,\quad w_{01}=M(ap,bq)+bq,\quad
+ w_{10}=M(aq,bp)+aq,\quad w_{11}=q\ell.
+\tag{671.1}
+$$
+
+If $m\le n$, put $k_0=\min(n-m,m)$, $\alpha=w_{01}-w_{00}$, $\beta=w_{10}-w_{11}$. The exact physical score is $4F_{m,n}$, where
+
+$$
+ \begin{aligned}
+ F_{m,n}=m(w_{00}+w_{11})+\max\{&0,\ m(\alpha+\beta),\ k_0\alpha,\ k_0\beta,\\
+ &(m-k_0)\alpha+m\beta,\ m\alpha+(m-k_0)\beta\}.
+ \end{aligned}
+\tag{671.2}
+$$
+
+For $m>n$, transpose the coefficient array and exchange $m,n$; equivalently exchange $(m,a)$ with $(n,b)$. This is a separate diagonal theorem, including $P=I_2/2$, with no $J^2/\kappa$ quotient.
+
+Proof. Square completion in (667.4) gives $\Gamma(X)=\sum_{r,s}w_{rs}|X_{rs}|^2$. For a coisometry let $x_{rs}=\sum_{ij}|(H_{ij})_{rs}|^2$. Its two row sums equal $m$ and its two column sums are at most $n$. The resulting two-color transportation polytope is an upper relaxation of the contraction problem. Writing $x=x_{01}$ and $y=x_{10}$ gives
+
+$$
+ 0\le x,y\le m,\quad |x-y|\le n-m,\qquad
+ \sum w_{rs}x_{rs}=m(w_{00}+w_{11})+\alpha x+\beta y.
+$$
+
+Its vertices are $(0,0),(m,m),(k_0,0),(0,k_0),(m-k_0,m),(m,m-k_0)$, with repetitions allowed when $k_0=0$ or $m$. They are integral, proving integrality here directly. Every integral feasible mass table is realized: label the $m$ scalar rows of each retained color by their destination column color, with the prescribed counts, and assign distinct column labels within each destination color. Each such color has $n$ columns and receives at most $n$ rows. Put one entry $1$ in each assigned row and zeros elsewhere. This coordinate coisometry has exactly the specified masses. Thus the relaxation is sharp, and the six vertex values are (671.2). Equivalently, integral bipartite transportation realizes the optimum. At $m=n$ the answer is $m\max\{\ell,M(ap,bq)+M(aq,bp)+q(a+b)\}$; at $n\ge2m$ it is $m[\max(w_{00},w_{01})+\max(w_{10},w_{11})]$. Physical realization follows from the diagonal completion with $u=v=0$, $Z=\mathcal K H$ and the two $W$ Riesz variables from §667; the absent $s_0/\kappa$ equation is omitted.
+
