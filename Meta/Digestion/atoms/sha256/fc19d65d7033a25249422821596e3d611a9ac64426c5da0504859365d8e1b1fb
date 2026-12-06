@@ -1,0 +1,66 @@
+### 13.5. Attribution, source correspondence and limits
+
+The sequential likelihood exit method and mean-sample-size reasoning
+used in §12 are classical: Abraham Wald, *Sequential Analysis*,
+1947; and Abraham Wald and Jacob Wolfowitz, “Optimum character of
+the sequential probability ratio test,” *Annals of Mathematical
+Statistics* 19 (1948), 326–339. Conditioning, finite product
+densities, Cauchy–Schwarz, Markov's inequality, and first-trigger
+coupling are also prior methods. The continuation here is the
+uniform physical comparison (13.15)–(13.17) for unbounded integrable
+completed-run acquisition and its exact chance-budget attainment,
+with the passive physical sharp limit supplied by §12. It does not
+assert priority over the full sequential-control literature.
+
+At Theory fixed pin `444aee2651634abe445811f9c7ef23bff1e2ff99`,
+`docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md`,
+Definitions 1.1–1.2 and (4) specify the actual stationary momentum,
+fresh preparations, wrapped observations, action timing and
+pre-reset work. Section 8.1 supplies the uniform conditional
+wrapped-density bounds; the proof immediately before (8.5)
+supplies the normalized Gaussian-relative product factors and
+their reciprocal moments. The proof of the independent-schedule
+chance in §3, and the fixed-schedule construction after (8.6),
+give the exact common physical work probability used in (13.19).
+The entropy-erasure identity (8.6) is consistent with the shared
+first-trigger construction; its fixed-cap entropy estimate is
+not needed to obtain (13.17).
+
+The supplied original
+`next-rotor-positive-mesoscopic-feedback-20261204/proof.txt`,
+(11), (13)–(15), and (21), records the same likelihood inputs,
+fixed-cap product work estimate, exact independent-schedule chance,
+and deterministic passive likelihood limit. Here (13.10) retains
+the dependence on the actual acquired length instead of importing
+a constant valid only when $M_jw_j$ is bounded.
+
+At main fixed pin `7b158d30298b7d438733499abd5f8163f45beabb`,
+`Library/Observer/liptser2001sequential.md` supplies classical
+likelihood/localization context, with an explicitly finite-alphabet
+formalization boundary. The seeded Bernoulli identity
+`bernoulli_stopped_output_identity` in
+`D5/S3/Estimation/SequentialDecisionRisk/SeededBernoulliStoppedMoment.lean`
+likewise concerns Bernoulli sources. Neither is a formal theorem
+about the present continuous physical rotor kernels. Equations
+(13.7)–(13.12) supply the actual finite-stratum argument here.
+
+The independent audit of this continuation checked the physical
+factor normalization, reciprocal direction, stopping strata,
+actual signed-work event, exposure-preserving trigger policy, and
+the common unconditional exceptional-branch work law against the
+pinned source before reading the supplied oracle response
+`rotor-mean-oracle-answer.txt`. That response independently supports
+the argument but conditions its conclusion on precisely the two
+physical inputs made explicit in (13.6) and (13.19).
+
+These are ordinary analytic conclusions relative to the stated
+physical model and §12, not a Lean/kernel verification. The result
+identifies the order-one optimum for a mean-exposure experiment.
+It neither gives an order-$\alpha_j$ comparison nor changes the
+fixed deterministic-cap coefficient results. A passive sequential
+baseline is allowed the same acquisition freedom as feedback;
+it can improve on a deterministic-exposure baseline without any
+work. No equality of expected exposures, observation of latent
+work, deterministic cap for the sequential optimizer, or sharp
+convergence rate is asserted here.
+

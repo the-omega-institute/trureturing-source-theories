@@ -1,0 +1,134 @@
+### 13.1. Physical product densities on the stopped record
+
+The density input here is the one proved before (8.5), rather than
+an independent Gaussian model for the observed record. Write
+$k_{h,j}(t,y\mid z,x)$ for the actual wrapped two-window density
+given the fresh pre-impulse momentum $Z=z$ and frozen action $x$.
+By (4) and §8.1, its real lift has mean and covariance
+
+$$
+v_hz+h\sqrt{K_j}x e_2,\qquad C_h-v_hv_h^{\mathsf T},\qquad
+C_h=\Sigma_j+hK_jJ,\quad v_h=\sqrt{K_j}(1,h)^{\mathsf T}.
+$$
+
+Let $\nu$ be standard Gaussian measure and define the frozen-action
+joint marginal
+
+$$
+m_{h,j}(t,y;x)=\int k_{h,j}(t,y\mid z,x)\,\nu(dz).
+\tag{13.5}
+$$
+
+The initial Haar readout is independent and has density one. The
+first-window marginal of $m_{h,j}$ is common to both arms and
+independent of $x$, as shown in Definition 1.1. Thus a causal choice
+of $x$ after seeing $t$ gives exactly this joint kernel evaluated
+at that chosen action; it introduces no extra action likelihood.
+The uniform Fourier estimate of §8.1 gives
+$k_{h,j}=1+O(A_j)$ and $m_{h,j}=1+O(A_j)$, uniformly in the
+windows, $z$, $|x|\le\sqrt b$ and $h$. In particular, for each
+fixed tuple $(h,j,t,y,x)$,
+
+$$
+f_{h,j}(z;t,y,x):=
+\frac{k_{h,j}(t,y\mid z,x)}{m_{h,j}(t,y;x)}>0,
+\qquad
+\int f_{h,j}\,d\nu=1,\qquad
+|f_{h,j}-1|\le C_0A_j.
+\tag{13.6}
+$$
+
+Normalization in (13.6) is pointwise in the actual conditioned
+windows and frozen action. It is stronger than normalization only
+after averaging over histories.
+
+Fix the entire revealed seed and a finite acquired transcript
+$r$ of length $n$. Its first and second windows, actions, and all
+continue/stop decisions are then fixed. On the stratum $\{\tau=n\}$,
+the joint density of that record and its momenta has, up to the
+common seed law and Haar densities, the form
+
+$$
+\mathbf1_{\{\text{policy stops at }n\}}(r)
+\prod_{i=1}^n k_{h,j}(t_i,y_i\mid z_i,x_i)\,
+\nu^{\otimes n}(d\mathbf z).
+\tag{13.7}
+$$
+
+All action and stopping indicators depend only on the conditioned
+variables. Fresh physical preparations are independent conditional
+on the arm. Integrating (13.7) over the momenta replaces each $k$
+by its corresponding $m$. Consequently, for almost every actual
+stopped record, the conditional momentum density relative to
+$\nu^{\otimes n}$ is exactly
+
+$$
+F_{h,r}(\mathbf z)=\prod_{i=1}^n
+ f_{h,j}(z_i;t_i,y_i,x_i),\qquad
+\int F_{h,r}\,d\nu^{\otimes n}=1.
+\tag{13.8}
+$$
+
+This proves the product formula for arbitrary adaptive completed-run
+stopping by disjoint finite strata. Finite armwise mean implies that
+these strata have total probability one under both arms. There is no
+additional hidden-momentum factor for the chosen length. At $n=0$
+the product is empty and equals one.
+
+For large rows each factor in (13.6) is at least $1/2$. Its reciprocal
+has the exact normalization-based expansion
+
+$$
+\begin{aligned}
+\int f^{-1}\,d\nu
+&=1+\int\frac{(f-1)^2}{f}\,d\nu\\
+&\le1+2C_0^2w_j.
+\end{aligned}
+\tag{13.9}
+$$
+
+Indeed $f^{-1}=1-(f-1)+(f-1)^2/f$ and $\int(f-1)d\nu=0$.
+Taking the finite product gives, with some fixed $C>0$,
+
+$$
+\int F_{h,r}^{-1}\,d\nu^{\otimes n}
+\le(1+Cw_j)^n\le e^{Cw_jn}.
+\tag{13.10}
+$$
+
+The moment in (13.10) is under the reference Gaussian product,
+and its integrand is the reciprocal of the physical conditional
+density. For unbounded $\tau$ it cannot be replaced by the
+fixed-cap constant used in (8.5).
+
+There is also a distinct exact reciprocal normalization for the
+inter-arm likelihood. On each stopping stratum the common policy
+indicator cancels from the two observed densities. Hence the full
+stopped-transcript log likelihood is
+
+$$
+\Lambda_\tau=\sum_{i=1}^{\tau}
+\log\frac{m_{1,j}(t_i,y_i;x_i)}{m_{0,j}(t_i,y_i;x_i)}
+=\sum_{i=1}^{\tau}
+\log\frac{p_{1,j}^{x_i}(y_i\mid t_i)}
+              {p_{0,j}^{x_i}(y_i\mid t_i)}.
+\tag{13.11}
+$$
+
+The positive kernels and almost-sure finite stopping under both arms
+make the two stopped laws mutually absolutely continuous. Summing
+their finite-stratum density identities gives
+
+$$
+\frac{dP_1^\tau}{dP_0^\tau}=e^{\Lambda_\tau},\qquad
+E_0e^{\Lambda_\tau}=E_1e^{-\Lambda_\tau}=1.
+\tag{13.12}
+$$
+
+The length is already part of the stopped record; no marginal
+length-probability ratio is multiplied into (13.11). Formula (13.12)
+comes from probability mass one of both stopped laws, without an
+unsupported optional-stopping assertion. For a passive likelihood
+exit it also follows from the bounded stopped likelihoods in §12.4.
+It must not be confused with the reciprocal moment bound (13.10).
+

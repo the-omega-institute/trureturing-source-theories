@@ -1,0 +1,34 @@
+## 13. Rare signed work under adaptive completed-run mean exposure
+
+Retain the actual rotor experiment, exact-tie design, scaling
+$w_j=A_j^2$, passive rate $c_j\to c>0$, and independent revealed
+seed of §12. In particular $b>0$ is fixed. This section permits
+feedback as well as endogenous acquisition. Whether to purchase run
+$i$ is decided from the seed and completed runs $1,\ldots,i-1$.
+After its actual first window the controller chooses
+$|x_i|\le\sqrt b$, receives the actual second window, and can stop
+at that completed run. It receives exactly the acquired position
+records and its seed. Neither momentum nor realized work is observed.
+Stopping at $\tau=0$ is allowed. There is no deterministic cap.
+
+For either physical arm $h$, require finite mean stopping and the two
+separate armwise constraints
+
+$$
+E_h[w_j\tau]\le U,\qquad P_h(W>0)\le\alpha_j,
+\qquad
+W=\sum_{i=1}^{\tau}(x_i^2+2x_iZ_i),\quad
+Q=\sum_{i=1}^{\tau}x_i^2,
+\tag{13.1}
+$$
+
+where $U>0$ is fixed and $\alpha_j>0$ tends to zero at any rate.
+Work is the same actual normalized pre-reset impulse work as in (1),
+including every acquired run and any later signed cancellation.
+Let $\mathcal R_j(U)$ be the passive sequential infimum of §12.4,
+let $\mathcal F_j(U,\alpha_j)$ be the feedback infimum under (13.1),
+and let $\mathcal E_j(U,\alpha_j)$ be the feedback infimum when
+both chance inequalities are replaced by the exact equalities
+$P_0(W>0)=P_1(W>0)=\alpha_j$. The exposure constraints remain
+inequalities in all three classes.
+

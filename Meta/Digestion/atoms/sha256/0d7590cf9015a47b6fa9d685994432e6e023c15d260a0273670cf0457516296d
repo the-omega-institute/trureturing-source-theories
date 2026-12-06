@@ -1,0 +1,74 @@
+### 13.4. Exact equality of both chance budgets
+
+Fix $0<\ell<\ell_U$ and use the actual passive likelihood exit test
+of (12.19). Its risk $r_{j,\ell}$ and armwise expected exposures
+satisfy
+
+$$
+r_{j,\ell}\longrightarrow q(\ell)=\frac1{1+e^\ell},\qquad
+E_h[w_j\tau_{j,\ell}]
+\longrightarrow u(\ell):=\frac2c\ell\tanh(\ell/2)<U.
+\tag{13.18}
+$$
+
+Consequently there is an $\varepsilon>0$ such that both means are
+at most $U-\varepsilon$ for every sufficiently large row. This is
+strict finite-row slack, obtained from the physical passive test.
+
+Choose a fixed $x_\star$ with $0<|x_\star|\le\sqrt b$. On an
+independent exceptional seed branch, purchase exactly one run,
+choose $x_\star$ regardless of its first window, receive both
+physical windows, and stop. Definition 1.1 starts each run with
+Gibbs momentum and evolves stationarily to its first boundary,
+before either arm's reset or continuation rule. Thus the actual
+unconditional $Z$ on this branch is $N(0,1)$ under both arms,
+independently of the seed branch. Since the action ignores the
+first window, the unconditional physical work chance is exactly
+
+$$
+p_\star=P_h(x_\star^2+2x_\star Z>0)
+=\Phi(|x_\star|/2)>\tfrac12\qquad(h=0,1).
+\tag{13.19}
+$$
+
+This is the same fixed-schedule armwise work law used in §3 and
+after (8.6). It follows from the actual stationary pre-impulse
+momentum marginal, not from the conditional reference calculation
+(13.13). Arm 0 resets only after the work counted here.
+
+Use this exceptional branch with independent seed probability
+$p_j=\alpha_j/p_\star$, and use the passive test of (13.18)
+otherwise. For large rows $0<p_j<1$, and the resulting common
+physical policy obeys the exact equalities
+
+$$
+P_0(W>0)=P_1(W>0)=p_jp_\star=\alpha_j.
+\tag{13.20}
+$$
+
+Its mean exposure is, in either arm,
+
+$$
+E_h[w_j\tau]
+=(1-p_j)E_h[w_j\tau_{j,\ell}]+p_jw_j
+\le(1-p_j)(U-\varepsilon)+p_jw_j\le U
+\tag{13.21}
+$$
+
+for every sufficiently large row, since $w_j\to0$ and $p_j\to0$.
+Its means are finite. On the exceptional branch choose any binary
+decision. Revealing the seed preserves the equal prior on both
+branches, and the resulting risk differs from $r_{j,\ell}$ by at
+most $p_j$. Hence
+
+$$
+\limsup_j\mathcal E_j(U,\alpha_j)\le q(\ell).
+\tag{13.22}
+$$
+
+First take this row limsup at a fixed $\ell<\ell_U$, then let
+$\ell\uparrow\ell_U$. Together with (13.17), (13.4), and Theorem
+12.3, this proves the equality-class limit in (13.2) and completes
+the proof of Theorem 13.1. No uniform estimate for a threshold
+moving with $j$ is needed. $\square$
+

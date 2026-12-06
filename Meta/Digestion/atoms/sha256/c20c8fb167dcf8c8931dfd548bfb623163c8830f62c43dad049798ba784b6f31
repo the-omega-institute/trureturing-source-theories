@@ -1,0 +1,53 @@
+### 13.3. A passive policy that stops at the first proposed kick
+
+Fix any feasible feedback policy, including its decision rule.
+Construct a passive controller using the same revealed seed. Until
+a nonzero kick is proposed, it follows that policy on its acquired
+history. If the original policy stops without a nonzero proposal,
+the passive controller stops at the same completed run and uses
+the same decision. Otherwise, upon the first nonzero proposal on
+run $T$, it sets the kick to zero, acquires that run's passive
+second window, and stops at the completed run $T$. It may ignore
+this second window and use any binary decision on this branch.
+If the original rule stops at zero runs, so does this controller.
+
+Under either arm the histories can be coupled identically through
+the triggering first window: all earlier kicks were zero, and each
+new preparation is fresh. Thus the first-proposal event has the
+same probability in the passive and original procedures. In the
+original procedure this event is exactly $\{Q>0\}$, since the
+triggering kick belongs to an acquired run. On this coupling,
+
+$$
+\tau_{\rm passive}\le\tau_{\rm original}
+\quad\hbox{pathwise},\qquad
+E_h[w_j\tau_{\rm passive}]\le U.
+\tag{13.16}
+$$
+
+The choice to stop at $T$ is measurable at its completed run, so
+the constructed controller is admissible for $\mathcal R_j(U)$.
+Its received second window on the trigger run need not coincide
+with the original kicked second window. Any decision discrepancy
+on that entire branch is already covered by the trigger event.
+Off that event the two decisions agree. If $r_{\rm original}$ and
+$r_{\rm passive}$ denote their equal-prior risks, it follows that
+
+$$
+\begin{aligned}
+r_{\rm original}
+&\ge r_{\rm passive}
+ -\tfrac12\bigl[P_0(Q>0)+P_1(Q>0)\bigr]\\
+&\ge\mathcal R_j(U)-4e^{CV}\alpha_j-U/V.
+\end{aligned}
+\tag{13.17}
+$$
+
+Taking the infimum over feedback policies proves the lower bound
+in (13.3), and proves the same lower bound for the equality class.
+Every passive sequential policy has actual $W=0$, so it belongs
+to the feedback inequality class. This proves the upper bound
+$\mathcal F_j\le\mathcal R_j$ and the inequality-class limit in
+(13.2), by Theorem 12.3. A zero-work policy does not itself satisfy
+positive chance equalities; their upper limit is established next.
+

@@ -1,0 +1,418 @@
+**Theorem 13.1 (Sharp limit with rare actual signed work).** In this
+physical experiment,
+
+$$
+\lim_{j\to\infty}\mathcal F_j(U,\alpha_j)
+=\lim_{j\to\infty}\mathcal E_j(U,\alpha_j)
+=q_U=\frac1{1+e^{\ell_U}},\qquad
+\ell_U\tanh(\ell_U/2)=cU/2.
+\tag{13.2}
+$$
+
+The equality class is nonempty for every sufficiently large row.
+There is a constant $C>0$, independent of the row, policy, budget
+and stopping length, such that for all sufficiently large rows and
+every deterministic $V>0$,
+
+$$
+\mathcal R_j(U)-\left(4e^{CV}\alpha_j+\frac UV\right)
+\le\mathcal F_j(U,\alpha_j)\le\mathcal R_j(U).
+\tag{13.3}
+$$
+
+The same lower bound holds for $\mathcal E_j(U,\alpha_j)$.
+In particular, for $0<\alpha_j<1$, the choice
+$V=\log(1/\alpha_j)/(2C)$ gives the uniform comparison error
+
+$$
+B_j=4\sqrt{\alpha_j}+\frac{2CU}{\log(1/\alpha_j)}\longrightarrow0.
+\tag{13.4}
+$$
+
+This is a sufficient convergence bound, without a claim of a sharp
+rate or an order-$\alpha_j$ coefficient. The proof follows below.
+
+### 13.1. Physical product densities on the stopped record
+
+The density input here is the one proved before (8.5), rather than
+an independent Gaussian model for the observed record. Write
+$k_{h,j}(t,y\mid z,x)$ for the actual wrapped two-window density
+given the fresh pre-impulse momentum $Z=z$ and frozen action $x$.
+By (4) and §8.1, its real lift has mean and covariance
+
+$$
+v_hz+h\sqrt{K_j}x e_2,\qquad C_h-v_hv_h^{\mathsf T},\qquad
+C_h=\Sigma_j+hK_jJ,\quad v_h=\sqrt{K_j}(1,h)^{\mathsf T}.
+$$
+
+Let $\nu$ be standard Gaussian measure and define the frozen-action
+joint marginal
+
+$$
+m_{h,j}(t,y;x)=\int k_{h,j}(t,y\mid z,x)\,\nu(dz).
+\tag{13.5}
+$$
+
+The initial Haar readout is independent and has density one. The
+first-window marginal of $m_{h,j}$ is common to both arms and
+independent of $x$, as shown in Definition 1.1. Thus a causal choice
+of $x$ after seeing $t$ gives exactly this joint kernel evaluated
+at that chosen action; it introduces no extra action likelihood.
+The uniform Fourier estimate of §8.1 gives
+$k_{h,j}=1+O(A_j)$ and $m_{h,j}=1+O(A_j)$, uniformly in the
+windows, $z$, $|x|\le\sqrt b$ and $h$. In particular, for each
+fixed tuple $(h,j,t,y,x)$,
+
+$$
+f_{h,j}(z;t,y,x):=
+\frac{k_{h,j}(t,y\mid z,x)}{m_{h,j}(t,y;x)}>0,
+\qquad
+\int f_{h,j}\,d\nu=1,\qquad
+|f_{h,j}-1|\le C_0A_j.
+\tag{13.6}
+$$
+
+Normalization in (13.6) is pointwise in the actual conditioned
+windows and frozen action. It is stronger than normalization only
+after averaging over histories.
+
+Fix the entire revealed seed and a finite acquired transcript
+$r$ of length $n$. Its first and second windows, actions, and all
+continue/stop decisions are then fixed. On the stratum $\{\tau=n\}$,
+the joint density of that record and its momenta has, up to the
+common seed law and Haar densities, the form
+
+$$
+\mathbf1_{\{\text{policy stops at }n\}}(r)
+\prod_{i=1}^n k_{h,j}(t_i,y_i\mid z_i,x_i)\,
+\nu^{\otimes n}(d\mathbf z).
+\tag{13.7}
+$$
+
+All action and stopping indicators depend only on the conditioned
+variables. Fresh physical preparations are independent conditional
+on the arm. Integrating (13.7) over the momenta replaces each $k$
+by its corresponding $m$. Consequently, for almost every actual
+stopped record, the conditional momentum density relative to
+$\nu^{\otimes n}$ is exactly
+
+$$
+F_{h,r}(\mathbf z)=\prod_{i=1}^n
+ f_{h,j}(z_i;t_i,y_i,x_i),\qquad
+\int F_{h,r}\,d\nu^{\otimes n}=1.
+\tag{13.8}
+$$
+
+This proves the product formula for arbitrary adaptive completed-run
+stopping by disjoint finite strata. Finite armwise mean implies that
+these strata have total probability one under both arms. There is no
+additional hidden-momentum factor for the chosen length. At $n=0$
+the product is empty and equals one.
+
+For large rows each factor in (13.6) is at least $1/2$. Its reciprocal
+has the exact normalization-based expansion
+
+$$
+\begin{aligned}
+\int f^{-1}\,d\nu
+&=1+\int\frac{(f-1)^2}{f}\,d\nu\\
+&\le1+2C_0^2w_j.
+\end{aligned}
+\tag{13.9}
+$$
+
+Indeed $f^{-1}=1-(f-1)+(f-1)^2/f$ and $\int(f-1)d\nu=0$.
+Taking the finite product gives, with some fixed $C>0$,
+
+$$
+\int F_{h,r}^{-1}\,d\nu^{\otimes n}
+\le(1+Cw_j)^n\le e^{Cw_jn}.
+\tag{13.10}
+$$
+
+The moment in (13.10) is under the reference Gaussian product,
+and its integrand is the reciprocal of the physical conditional
+density. For unbounded $\tau$ it cannot be replaced by the
+fixed-cap constant used in (8.5).
+
+There is also a distinct exact reciprocal normalization for the
+inter-arm likelihood. On each stopping stratum the common policy
+indicator cancels from the two observed densities. Hence the full
+stopped-transcript log likelihood is
+
+$$
+\Lambda_\tau=\sum_{i=1}^{\tau}
+\log\frac{m_{1,j}(t_i,y_i;x_i)}{m_{0,j}(t_i,y_i;x_i)}
+=\sum_{i=1}^{\tau}
+\log\frac{p_{1,j}^{x_i}(y_i\mid t_i)}
+              {p_{0,j}^{x_i}(y_i\mid t_i)}.
+\tag{13.11}
+$$
+
+The positive kernels and almost-sure finite stopping under both arms
+make the two stopped laws mutually absolutely continuous. Summing
+their finite-stratum density identities gives
+
+$$
+\frac{dP_1^\tau}{dP_0^\tau}=e^{\Lambda_\tau},\qquad
+E_0e^{\Lambda_\tau}=E_1e^{-\Lambda_\tau}=1.
+\tag{13.12}
+$$
+
+The length is already part of the stopped record; no marginal
+length-probability ratio is multiplied into (13.11). Formula (13.12)
+comes from probability mass one of both stopped laws, without an
+unsupported optional-stopping assertion. For a passive likelihood
+exit it also follows from the bounded stopped likelihoods in §12.4.
+It must not be confused with the reciprocal moment bound (13.10).
+
+### 13.2. A chance estimate for actual work at integrable stopping
+
+On a fixed stopped record $r$ the actions and length $n$ are fixed.
+For $Q(r)>0$, work under the reference product in (13.8) has law
+
+$$
+W\sim N(Q(r),4Q(r)),\qquad
+\nu^{\otimes n}\{W>0\}=\Phi(\sqrt{Q(r)}/2)\ge\tfrac12.
+\tag{13.13}
+$$
+
+This is a conditional reference calculation, not an assertion that
+feedback-selected physical momenta are independent unconditional
+Gaussians. Cauchy–Schwarz and (13.10), with $D=\{W>0\}$, give
+
+$$
+\begin{aligned}
+\bigl[\nu^{\otimes n}(D)\bigr]^2
+&=\left[\int_D F_{h,r}^{1/2}F_{h,r}^{-1/2}
+                      d\nu^{\otimes n}\right]^2\\
+&\le\left[\int_D F_{h,r}\,d\nu^{\otimes n}\right]
+       \left[\int_D F_{h,r}^{-1}\,d\nu^{\otimes n}\right].
+\end{aligned}
+$$
+
+Therefore each actual arm satisfies
+
+$$
+P_h(W>0\mid r)\ge\tfrac14e^{-Cw_j\tau(r)}
+\quad\hbox{on }\{Q>0\}.
+\tag{13.14}
+$$
+
+If $Q=0$, all acquired actions are zero and actual work is zero.
+Integrating (13.14) on $\{Q>0,w_j\tau\le V\}$ and using the
+two original constraints (13.1) yields, separately for $h=0,1$,
+
+$$
+\begin{aligned}
+P_h(Q>0,w_j\tau\le V)&\le4e^{CV}\alpha_j,\\
+P_h(w_j\tau>V)&\le U/V,\\
+P_h(Q>0)&\le4e^{CV}\alpha_j+U/V.
+\end{aligned}
+\tag{13.15}
+$$
+
+All constants are uniform over the permitted policies. Taking $V$
+as in (13.4) proves that the probability of any nonzero kick tends
+to zero under each arm, without a tail assumption at the
+$\alpha_j$ scale and without any relation between $\alpha_j$ and
+$A_j$. Later negative work and cancellation remain included in
+$D$ throughout this argument. Charge and positive signed work
+have not been identified as events. At an exactly zero budget,
+(13.14) instead implies $P_h(Q>0)=0$ directly, since its lower
+bound is strictly positive at every finite stopped record with
+$Q>0$.
+
+### 13.3. A passive policy that stops at the first proposed kick
+
+Fix any feasible feedback policy, including its decision rule.
+Construct a passive controller using the same revealed seed. Until
+a nonzero kick is proposed, it follows that policy on its acquired
+history. If the original policy stops without a nonzero proposal,
+the passive controller stops at the same completed run and uses
+the same decision. Otherwise, upon the first nonzero proposal on
+run $T$, it sets the kick to zero, acquires that run's passive
+second window, and stops at the completed run $T$. It may ignore
+this second window and use any binary decision on this branch.
+If the original rule stops at zero runs, so does this controller.
+
+Under either arm the histories can be coupled identically through
+the triggering first window: all earlier kicks were zero, and each
+new preparation is fresh. Thus the first-proposal event has the
+same probability in the passive and original procedures. In the
+original procedure this event is exactly $\{Q>0\}$, since the
+triggering kick belongs to an acquired run. On this coupling,
+
+$$
+\tau_{\rm passive}\le\tau_{\rm original}
+\quad\hbox{pathwise},\qquad
+E_h[w_j\tau_{\rm passive}]\le U.
+\tag{13.16}
+$$
+
+The choice to stop at $T$ is measurable at its completed run, so
+the constructed controller is admissible for $\mathcal R_j(U)$.
+Its received second window on the trigger run need not coincide
+with the original kicked second window. Any decision discrepancy
+on that entire branch is already covered by the trigger event.
+Off that event the two decisions agree. If $r_{\rm original}$ and
+$r_{\rm passive}$ denote their equal-prior risks, it follows that
+
+$$
+\begin{aligned}
+r_{\rm original}
+&\ge r_{\rm passive}
+ -\tfrac12\bigl[P_0(Q>0)+P_1(Q>0)\bigr]\\
+&\ge\mathcal R_j(U)-4e^{CV}\alpha_j-U/V.
+\end{aligned}
+\tag{13.17}
+$$
+
+Taking the infimum over feedback policies proves the lower bound
+in (13.3), and proves the same lower bound for the equality class.
+Every passive sequential policy has actual $W=0$, so it belongs
+to the feedback inequality class. This proves the upper bound
+$\mathcal F_j\le\mathcal R_j$ and the inequality-class limit in
+(13.2), by Theorem 12.3. A zero-work policy does not itself satisfy
+positive chance equalities; their upper limit is established next.
+
+### 13.4. Exact equality of both chance budgets
+
+Fix $0<\ell<\ell_U$ and use the actual passive likelihood exit test
+of (12.19). Its risk $r_{j,\ell}$ and armwise expected exposures
+satisfy
+
+$$
+r_{j,\ell}\longrightarrow q(\ell)=\frac1{1+e^\ell},\qquad
+E_h[w_j\tau_{j,\ell}]
+\longrightarrow u(\ell):=\frac2c\ell\tanh(\ell/2)<U.
+\tag{13.18}
+$$
+
+Consequently there is an $\varepsilon>0$ such that both means are
+at most $U-\varepsilon$ for every sufficiently large row. This is
+strict finite-row slack, obtained from the physical passive test.
+
+Choose a fixed $x_\star$ with $0<|x_\star|\le\sqrt b$. On an
+independent exceptional seed branch, purchase exactly one run,
+choose $x_\star$ regardless of its first window, receive both
+physical windows, and stop. Definition 1.1 starts each run with
+Gibbs momentum and evolves stationarily to its first boundary,
+before either arm's reset or continuation rule. Thus the actual
+unconditional $Z$ on this branch is $N(0,1)$ under both arms,
+independently of the seed branch. Since the action ignores the
+first window, the unconditional physical work chance is exactly
+
+$$
+p_\star=P_h(x_\star^2+2x_\star Z>0)
+=\Phi(|x_\star|/2)>\tfrac12\qquad(h=0,1).
+\tag{13.19}
+$$
+
+This is the same fixed-schedule armwise work law used in §3 and
+after (8.6). It follows from the actual stationary pre-impulse
+momentum marginal, not from the conditional reference calculation
+(13.13). Arm 0 resets only after the work counted here.
+
+Use this exceptional branch with independent seed probability
+$p_j=\alpha_j/p_\star$, and use the passive test of (13.18)
+otherwise. For large rows $0<p_j<1$, and the resulting common
+physical policy obeys the exact equalities
+
+$$
+P_0(W>0)=P_1(W>0)=p_jp_\star=\alpha_j.
+\tag{13.20}
+$$
+
+Its mean exposure is, in either arm,
+
+$$
+E_h[w_j\tau]
+=(1-p_j)E_h[w_j\tau_{j,\ell}]+p_jw_j
+\le(1-p_j)(U-\varepsilon)+p_jw_j\le U
+\tag{13.21}
+$$
+
+for every sufficiently large row, since $w_j\to0$ and $p_j\to0$.
+Its means are finite. On the exceptional branch choose any binary
+decision. Revealing the seed preserves the equal prior on both
+branches, and the resulting risk differs from $r_{j,\ell}$ by at
+most $p_j$. Hence
+
+$$
+\limsup_j\mathcal E_j(U,\alpha_j)\le q(\ell).
+\tag{13.22}
+$$
+
+First take this row limsup at a fixed $\ell<\ell_U$, then let
+$\ell\uparrow\ell_U$. Together with (13.17), (13.4), and Theorem
+12.3, this proves the equality-class limit in (13.2) and completes
+the proof of Theorem 13.1. No uniform estimate for a threshold
+moving with $j$ is needed. $\square$
+
+### 13.5. Attribution, source correspondence and limits
+
+The sequential likelihood exit method and mean-sample-size reasoning
+used in §12 are classical: Abraham Wald, *Sequential Analysis*,
+1947; and Abraham Wald and Jacob Wolfowitz, “Optimum character of
+the sequential probability ratio test,” *Annals of Mathematical
+Statistics* 19 (1948), 326–339. Conditioning, finite product
+densities, Cauchy–Schwarz, Markov's inequality, and first-trigger
+coupling are also prior methods. The continuation here is the
+uniform physical comparison (13.15)–(13.17) for unbounded integrable
+completed-run acquisition and its exact chance-budget attainment,
+with the passive physical sharp limit supplied by §12. It does not
+assert priority over the full sequential-control literature.
+
+At Theory fixed pin `444aee2651634abe445811f9c7ef23bff1e2ff99`,
+`docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md`,
+Definitions 1.1–1.2 and (4) specify the actual stationary momentum,
+fresh preparations, wrapped observations, action timing and
+pre-reset work. Section 8.1 supplies the uniform conditional
+wrapped-density bounds; the proof immediately before (8.5)
+supplies the normalized Gaussian-relative product factors and
+their reciprocal moments. The proof of the independent-schedule
+chance in §3, and the fixed-schedule construction after (8.6),
+give the exact common physical work probability used in (13.19).
+The entropy-erasure identity (8.6) is consistent with the shared
+first-trigger construction; its fixed-cap entropy estimate is
+not needed to obtain (13.17).
+
+The supplied original
+`next-rotor-positive-mesoscopic-feedback-20261204/proof.txt`,
+(11), (13)–(15), and (21), records the same likelihood inputs,
+fixed-cap product work estimate, exact independent-schedule chance,
+and deterministic passive likelihood limit. Here (13.10) retains
+the dependence on the actual acquired length instead of importing
+a constant valid only when $M_jw_j$ is bounded.
+
+At main fixed pin `7b158d30298b7d438733499abd5f8163f45beabb`,
+`Library/Observer/liptser2001sequential.md` supplies classical
+likelihood/localization context, with an explicitly finite-alphabet
+formalization boundary. The seeded Bernoulli identity
+`bernoulli_stopped_output_identity` in
+`D5/S3/Estimation/SequentialDecisionRisk/SeededBernoulliStoppedMoment.lean`
+likewise concerns Bernoulli sources. Neither is a formal theorem
+about the present continuous physical rotor kernels. Equations
+(13.7)–(13.12) supply the actual finite-stratum argument here.
+
+The independent audit of this continuation checked the physical
+factor normalization, reciprocal direction, stopping strata,
+actual signed-work event, exposure-preserving trigger policy, and
+the common unconditional exceptional-branch work law against the
+pinned source before reading the supplied oracle response
+`rotor-mean-oracle-answer.txt`. That response independently supports
+the argument but conditions its conclusion on precisely the two
+physical inputs made explicit in (13.6) and (13.19).
+
+These are ordinary analytic conclusions relative to the stated
+physical model and §12, not a Lean/kernel verification. The result
+identifies the order-one optimum for a mean-exposure experiment.
+It neither gives an order-$\alpha_j$ comparison nor changes the
+fixed deterministic-cap coefficient results. A passive sequential
+baseline is allowed the same acquisition freedom as feedback;
+it can improve on a deterministic-exposure baseline without any
+work. No equality of expected exposures, observation of latent
+work, deterministic cap for the sequential optimizer, or sharp
+convergence rate is asserted here.
+

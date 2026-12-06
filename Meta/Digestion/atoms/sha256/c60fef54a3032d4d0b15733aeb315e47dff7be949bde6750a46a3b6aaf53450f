@@ -1,0 +1,34 @@
+**Theorem 13.1 (Sharp limit with rare actual signed work).** In this
+physical experiment,
+
+$$
+\lim_{j\to\infty}\mathcal F_j(U,\alpha_j)
+=\lim_{j\to\infty}\mathcal E_j(U,\alpha_j)
+=q_U=\frac1{1+e^{\ell_U}},\qquad
+\ell_U\tanh(\ell_U/2)=cU/2.
+\tag{13.2}
+$$
+
+The equality class is nonempty for every sufficiently large row.
+There is a constant $C>0$, independent of the row, policy, budget
+and stopping length, such that for all sufficiently large rows and
+every deterministic $V>0$,
+
+$$
+\mathcal R_j(U)-\left(4e^{CV}\alpha_j+\frac UV\right)
+\le\mathcal F_j(U,\alpha_j)\le\mathcal R_j(U).
+\tag{13.3}
+$$
+
+The same lower bound holds for $\mathcal E_j(U,\alpha_j)$.
+In particular, for $0<\alpha_j<1$, the choice
+$V=\log(1/\alpha_j)/(2C)$ gives the uniform comparison error
+
+$$
+B_j=4\sqrt{\alpha_j}+\frac{2CU}{\log(1/\alpha_j)}\longrightarrow0.
+\tag{13.4}
+$$
+
+This is a sufficient convergence bound, without a claim of a sharp
+rate or an order-$\alpha_j$ coefficient. The proof follows below.
+
