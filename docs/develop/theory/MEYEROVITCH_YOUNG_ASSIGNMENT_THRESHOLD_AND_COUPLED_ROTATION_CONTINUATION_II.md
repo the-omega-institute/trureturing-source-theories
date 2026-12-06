@@ -2972,3 +2972,208 @@ asymptotic rate computation and failure of a finite pointwise Boolean
 recoding coexist on the same common-reset primitive example.
 
 ## 追加锚（本行以下为增补区）
+
+## 152. Reversible guarded assignments on two dense coordinates
+
+**Theorem 152.1 (Physical closed-threshold assignment game).** There is
+a primitive one-state Alice graph with nine labelled loops and a
+complete three-state primitive Bob graph with weights in
+$K=\mathbb Q(\sqrt2)$. For the actual offline game, starting with
+all three Bob endpoint costs zero and minimizing over both free
+endpoints, the exact horizon maxima and limiting value are zero.
+Its mean-preserving dynamics from the specified start reach two
+independent dense projective coordinates in the closed unit square.
+
+Proof. Put $\theta=\sqrt2-1$ and
+$\mathcal D=\{\theta,\theta-1,-\theta,1-\theta\}$. Alice has the
+letters $I,X_\delta,Y_\delta$ for $\delta\in\mathcal D$.
+For $a=\max(0,-\delta)$ and $b=\min(1,1-\delta)$ the cost matrix
+of $X_\delta$ is
+$$
+ \begin{pmatrix}0&b&1\\-a&0&1\\0&1&0\end{pmatrix}
+ + \mathbf1(-\delta,2\delta,-\delta)/3 .
+$$
+The $Y_\delta$ matrix swaps indices 1 and 2 in rows and columns.
+The matrix for $I$ is
+$\left(\begin{smallmatrix}0&1&1\\0&0&1\\0&1&0\end{smallmatrix}\right)$.
+Every pair of Bob states supplies one legal edge. Both graphs
+have positive adjacency matrices. Write $M_e$ for the matrix
+of $e$. The actual endpoint vector satisfies
+$$
+ A(\varnothing)=0,\qquad A(we)_j=\min_i(A(w)_i+M_e(i,j)),
+ \qquad W(w)=\min_j A(w)_j .
+\tag{152.1}
+$$
+Splitting the competing Bob paths at their last edge gives
+the recurrence for the full offline response.
+
+Define $\mu(A)=(A_0+A_1+A_2)/3$,
+$x=A_1-A_0$, and $y=A_2-A_0$. The three diagonal candidates
+sum to $3\mu(A)$, so $\mu$ is nonincreasing at every step.
+Equality holds exactly when all diagonal candidates minimize
+their respective columns. Direct comparisons give the closed
+guards
+$$
+\begin{array}{c|c|c}
+ &\text{guard}&\text{next coordinates}\\ \hline
+ I &[0,1]^2 &(x,y)\\
+ X_\delta &(x,y),(x+\delta,y)\in[0,1]^2 &(x+\delta,y)\\
+ Y_\delta &(x,y),(x,y+\delta)\in[0,1]^2 &(x,y+\delta).
+\end{array}
+\tag{152.2}
+$$
+For $X_\delta$ the first column imposes $x\ge a$ and $y\ge0$,
+the second imposes $x\le b$ and $x-y\le1$, and the third
+imposes $y\le1$ and $y-x\le1$. The last difference constraints
+hold throughout the indicated rectangle. Each letter has
+zero diagonal sum and every permutation sum is nonnegative,
+as can be seen by applying the minimizing diagonal at a guard
+point. In particular the assignment bound is exactly zero.
+
+From zero, $W(w)\le\mu(A(w))\le0$, and $I^n$ gives zero.
+Moreover $W(w)\ge0$ requires every step to preserve the mean
+and the final coordinates to be zero. These conditions also
+suffice. Forward rotations by $\theta$ modulo one, implemented
+with $\delta=\theta$ or $\theta-1$, generate a dense orbit
+in each coordinate independently. The nonuniformity of the
+switching costs is witnessed already by $I$. Its three pair
+sums $M(i,j)+M(j,i)-M(i,i)-M(j,j)$ are $1,1,2$. They are
+invariant under a Bob state potential and, as a multiset,
+under relabelling, whereas a common pair toll gives equal sums.
+
+## 153. Sharp state complexity of the closed zero test
+
+**Theorem 153.1 (Quadratic finite-observer state complexity).**
+On the game of Theorem 152.1, any deterministic observer for
+the predicate $W(w)\ge0$ on words of length at most $N$ needs
+at least $(\lfloor N/4\rfloor+1)^2$ states at a single time,
+even with a free clock and time-dependent transitions.
+There is an observer with at most $(2N+2)^2+1$ states.
+An exact implementation uses $2\log_2 N+O(1)$ bits of
+working state and polynomial time in $\log(N+2)$ per step.
+
+Proof. For $0\le a,b\le k$, form a length $2k$ word with
+$a$ forward $X$ rotations and $k-a$ idle steps, followed by
+$b$ forward $Y$ rotations and $k-b$ idle steps. The terminal
+coordinates are $(\{a\theta\},\{b\theta\})$ and are distinct.
+Reverse the word and invert each letter by negating its
+increment. The same guards hold in reverse, so the inverse
+suffix of length $2k$ brings that prefix to score zero.
+With any other prefix from the family the same suffix either
+causes strict mean loss or leaves a nonzero displacement.
+Equation (152.2) then rules out $W\ge0$. Taking $k=\lfloor
+N/4\rfloor$ gives the bound at one common clock time.
+
+The upper bound records the two coordinates and an absorbing
+failure state. At horizon $N$ each coordinate is either
+$\{j\theta\}$ for $|j|\le N$ or the literal endpoint 1.
+One can use a net rotation count and a boundary bit, with
+$O(\log(N+2))$ bits for the integer arithmetic on each
+coordinate. Alternatively, store the two integer coefficients
+of each element of $K$ for the sign comparisons. To attain
+the stated working-memory count, keep the count and endpoint bit
+as the persistent state, and compute each transition from those
+states and the letter using exact quadratic arithmetic. This
+gives the claimed finite observer bound and per-step
+bit complexity. In particular the language of closed zero
+words is nonregular.
+
+## 154. Pressure contributed by the literal closed endpoints
+
+**Theorem 154.1 (Exact pressure intercept on the same graph).**
+Let $Z_n(t)=\sum_{|w|=n}\exp(tW(w))$ and
+$P(t)=\lim_{n\to\infty}n^{-1}\log Z_n(t)$ for $t>0$.
+The limit defining $P$ exists, and
+$$
+ \lim_{t\to\infty}P(t)=\log(1+8/\sqrt3).
+\tag{154.1}
+$$
+Restricting (152.2) to half-open phase representatives
+$[0,1)$ prunes the closed tie lifts and gives tight-word
+entropy $\log5$.
+
+Proof. In one coordinate the orbit of zero under tight moves
+is an integer line with the vertex at index zero duplicated
+as the two literal phases 0 and 1. Each of the two zero
+vertices joins $-1$ and 1, and the other line edges are
+unchanged. Call its adjacency $A_D$. To verify the duplication,
+the phase $\theta$ can take $-\theta$ to zero or $1-\theta$
+to one. At either zero vertex the two neighbors are the
+phases $\theta$ and $1-\theta$. All other orbit points have
+the unique forward and backward choices. The two-coordinate
+tight graph from the physical start is the Cartesian square
+of this graph with one $I$ loop at every vertex.
+
+Let $r=1/\sqrt3$ and $\lambda=4/\sqrt3$. Set $f=1$ on the
+two zero vertices and $f(j)=2r^{|j|}$ elsewhere. Direct
+substitution gives $A_Df=\lambda f$. This is a strictly
+positive square-summable eigenfunction. The weighted
+inequality $2uv\le t u^2+t^{-1}v^2$, with $t=f(v)/f(u)$
+on an edge from $u$ to $v$, bounds the quadratic form in
+absolute value by $\lambda$ times the squared norm.
+Therefore the two-coordinate adjacency
+$B=I+A_D\otimes I+I\otimes A_D$ has norm
+$\Lambda=1+2\lambda$, attained by $f\otimes f$.
+The ordinary unduplicated line has norm at most 2 by the
+same edge inequality with constant weights.
+
+Let $C_n$ count actual length-$n$ tight words from zero.
+Their endpoint support has at most $(2n+3)^2$ vertices.
+Weighted path summation against $f\otimes f$ gives
+$C_n\ge(3/4)\Lambda^n$ since the weight at the start is
+one and its supremum is $4/3$. Applying Cauchy–Schwarz
+to $B^n$ of the starting vector gives $C_n\le(2n+3)\Lambda^n$.
+For arbitrary starts in the square, partition each phase
+interval by 0, 1 and the at most $2n+3$ points
+$\{-j\theta\}$ with $|j|\le n+1$. Each open interval
+and each singleton fixes the length-$n$ guard menu,
+because wrap tests use only these cuts. Every starting
+orbit has the same duplicated line or the ordinary
+line in each coordinate. Hence the number $T_n$ of
+words tight from some start obeys
+$$
+ C_n\le T_n\le(4n+7)^2(2n+3)\Lambda^n.
+\tag{154.2}
+$$
+
+For positive $t$ let $B_0$ be the largest absolute difference
+between entries of one row of any letter matrix. Comparing
+columns using a minimizing row shows that endpoint spread
+after any nonempty step is at most $B_0$. The compact centered
+set of rows of that spread is invariant under the maps
+followed by centering. It contains the centered square,
+since $I$ fixes every row there. Let $\ell(w)$ be minimum
+total mean loss over this compact set and put
+$Q_n(t)=\sum_{|w|=n}e^{-t\ell(w)}$. The minimum is
+attained and $\ell(uv)\ge\ell(u)+\ell(v)$,
+so $Q_{n+m}\le Q_nQ_m$. The recurrence is nonexpansive
+in the sup norm because it is monotone and commutes with
+addition of a common constant. A centered initial vector
+has sup norm at most $B_0$, so its accumulated mean
+loss differs from the physical zero-start loss by at
+most $B_0$. The terminal minimum lies within $B_0$ of
+the mean. Thus $e^{-2tB_0}Q_n(t)\le Z_n(t)\le Q_n(t)$,
+and by subadditivity $P(t)=\inf_n n^{-1}\log Q_n(t)$.
+For fixed $n$, $\ell(w)=0$ exactly for tight words from
+some start, so $Q_n(t)\to T_n$ as $t\to\infty$.
+Equation (154.2) gives $\limsup_{t\to\infty}P(t)\le\log\Lambda$.
+Physical tight words have $W(w)\ge-2/3$, giving
+$Z_n(t)\ge e^{-2t/3}C_n$ and the matching lower bound.
+With half-open guards there are two tight moves in
+each coordinate and one idle at every phase, for
+exactly $5^n$ words. The two entropies differ because
+the literal endpoints contribute the extra paths
+in (154.2).
+
+## 155. Provenance of the reversible assignment example
+
+The physical score is the offline score in Meyerovitch–Young,
+arXiv:2603.21449v1, §4 (6) and Question 6.1. The construction
+uses the guard-matrix synthesis and assignment bound of the
+first volume. The new example relates the same closed guards
+to exact observer state complexity and a pressure intercept.
+The horizon optimum for this example is zero. The decision
+problem for arbitrary primitive graph pairs remains open
+in the senses specified in the preceding sections.
+
+## 追加锚（本行以下为增补区）

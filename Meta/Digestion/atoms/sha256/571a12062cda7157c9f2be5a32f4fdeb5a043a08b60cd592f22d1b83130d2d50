@@ -1,0 +1,66 @@
+**Theorem 152.1 (Physical closed-threshold assignment game).** There is
+a primitive one-state Alice graph with nine labelled loops and a
+complete three-state primitive Bob graph with weights in
+$K=\mathbb Q(\sqrt2)$. For the actual offline game, starting with
+all three Bob endpoint costs zero and minimizing over both free
+endpoints, the exact horizon maxima and limiting value are zero.
+Its mean-preserving dynamics from the specified start reach two
+independent dense projective coordinates in the closed unit square.
+
+Proof. Put $\theta=\sqrt2-1$ and
+$\mathcal D=\{\theta,\theta-1,-\theta,1-\theta\}$. Alice has the
+letters $I,X_\delta,Y_\delta$ for $\delta\in\mathcal D$.
+For $a=\max(0,-\delta)$ and $b=\min(1,1-\delta)$ the cost matrix
+of $X_\delta$ is
+$$
+ \begin{pmatrix}0&b&1\\-a&0&1\\0&1&0\end{pmatrix}
+ + \mathbf1(-\delta,2\delta,-\delta)/3 .
+$$
+The $Y_\delta$ matrix swaps indices 1 and 2 in rows and columns.
+The matrix for $I$ is
+$\left(\begin{smallmatrix}0&1&1\\0&0&1\\0&1&0\end{smallmatrix}\right)$.
+Every pair of Bob states supplies one legal edge. Both graphs
+have positive adjacency matrices. Write $M_e$ for the matrix
+of $e$. The actual endpoint vector satisfies
+$$
+ A(\varnothing)=0,\qquad A(we)_j=\min_i(A(w)_i+M_e(i,j)),
+ \qquad W(w)=\min_j A(w)_j .
+\tag{152.1}
+$$
+Splitting the competing Bob paths at their last edge gives
+the recurrence for the full offline response.
+
+Define $\mu(A)=(A_0+A_1+A_2)/3$,
+$x=A_1-A_0$, and $y=A_2-A_0$. The three diagonal candidates
+sum to $3\mu(A)$, so $\mu$ is nonincreasing at every step.
+Equality holds exactly when all diagonal candidates minimize
+their respective columns. Direct comparisons give the closed
+guards
+$$
+\begin{array}{c|c|c}
+ &\text{guard}&\text{next coordinates}\\ \hline
+ I &[0,1]^2 &(x,y)\\
+ X_\delta &(x,y),(x+\delta,y)\in[0,1]^2 &(x+\delta,y)\\
+ Y_\delta &(x,y),(x,y+\delta)\in[0,1]^2 &(x,y+\delta).
+\end{array}
+\tag{152.2}
+$$
+For $X_\delta$ the first column imposes $x\ge a$ and $y\ge0$,
+the second imposes $x\le b$ and $x-y\le1$, and the third
+imposes $y\le1$ and $y-x\le1$. The last difference constraints
+hold throughout the indicated rectangle. Each letter has
+zero diagonal sum and every permutation sum is nonnegative,
+as can be seen by applying the minimizing diagonal at a guard
+point. In particular the assignment bound is exactly zero.
+
+From zero, $W(w)\le\mu(A(w))\le0$, and $I^n$ gives zero.
+Moreover $W(w)\ge0$ requires every step to preserve the mean
+and the final coordinates to be zero. These conditions also
+suffice. Forward rotations by $\theta$ modulo one, implemented
+with $\delta=\theta$ or $\theta-1$, generate a dense orbit
+in each coordinate independently. The nonuniformity of the
+switching costs is witnessed already by $I$. Its three pair
+sums $M(i,j)+M(j,i)-M(i,i)-M(j,j)$ are $1,1,2$. They are
+invariant under a Bob state potential and, as a multiset,
+under relabelling, whereas a common pair toll gives equal sums.
+
