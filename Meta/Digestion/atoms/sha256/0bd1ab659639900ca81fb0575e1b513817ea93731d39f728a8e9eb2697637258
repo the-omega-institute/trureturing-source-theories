@@ -1,0 +1,45 @@
+## 54. Actual iid random-conductance return and averaged Hodge heat
+
+Use the actual weighted Hodge incidence and resistance estimates of
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md §§41–53, at
+Theory ab20f90d4ef108b472aa33502a7eba8a4bab6218.
+In particular the spanning-forest resistance bound (Theorem 50.1)
+controls the positive counting function using the sum of retained
+physical resistances. Here we transfer it to a genuine stochastic
+process and prove matching lower rates without prescribing an
+empirical deterministic block pattern.
+
+On $\mathbb Z$ let $(c_j)_{j\in\mathbb Z}$ be iid random
+conductances of the edges $\{j,j+1\}$, with
+$0<c_j\le1$ almost surely, and assume for some $a,A>0$,
+$0<s_0<1$ and $\gamma>0$,
+
+$$
+a s^\gamma\le \mathbb P(c_j<s)\le A s^\gamma
+\qquad(0<s\le s_0).
+$$
+
+Increasing $A$ extends the upper bound to $0<s\le1$.
+All vertex capacities are one. The actual continuous-time
+random walk has rates $c_j$ from $j$ to $j+1$ and $c_{j-1}$
+to $j-1$. Its nonnegative Laplacian acts by
+
+$$
+(Lf)(j)=c_j(f(j)-f(j+1))+c_{j-1}(f(j)-f(j-1)).
+$$
+
+For each environment it is a bounded selfadjoint positive
+operator on $\ell^2(\mathbb Z)$, with norm at most four,
+by the physical energy form and degree bound.
+The associated Markov semigroup is $e^{-tL}$ and
+$p_t^\omega(x,y)$ is its actual transition kernel.
+For example, uniformization writes the walk as the
+discrete Markov kernel $I-L/2$ driven by a rate-two
+Poisson clock, with holding steps when the probabilities
+of the two real moves sum to less than one.
+This gives a nonexplosive process even on the degenerate
+lower-conductance distribution.
+
+Define the annealed return
+$h(t)=\mathbb E[p_t^\omega(0,0)]$.
+
