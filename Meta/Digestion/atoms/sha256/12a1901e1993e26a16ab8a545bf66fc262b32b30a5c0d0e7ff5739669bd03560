@@ -1,0 +1,72 @@
+**Theorem 330.1.** Keep $t,\kappa,\phi$ fixed. Along every joint path $\epsilon\downarrow0$, $p\downarrow1$, put $s=1/p'$ and $T=\log(1/\epsilon)$. Without requiring $sT$ to converge,
+$$
+\frac{E_1}{\mathcal D_\epsilon}
+\sim\frac{E_2}{\mathcal D_\epsilon}
+\sim\alpha_p(\beta)
+\sim\frac{1-e^{-sT}}{2sT},
+\qquad
+\Delta_p\sim\alpha_p(\beta)\mathcal D_\epsilon.
+\tag{330.1}
+$$
+Every equivalence is relative, including paths with $sT\to\infty$ where the ratios tend to zero. If $sT\to L\in[0,\infty]$, each individual energy ratio and $\alpha_p(\beta)$ converge to
+$$
+A_L=\frac{1-e^{-L}}{2L},\qquad A_0=\tfrac12,\quad A_\infty=0.
+\tag{330.2}
+$$
+
+Proof. Fixed-$p$ remainders in §328 are insufficient at this endpoint. Instead use the exact spectral expressions (328.6), for $0<s\le1/2$, and write $h=1-e^{-sT}$. The eigenvalue estimates give
+$$
+\log(\lambda_+/A)=O(\epsilon),\quad
+\log(A/\lambda_-)=T+O(1),\quad
+\log(\lambda_+/B)=T+O(1),\quad
+\log(\lambda_-/B)=O(1),\quad
+m\lambda_+/B=\kappa+O(\epsilon).
+$$
+In $1-f_s$, separate the high term, bounded by $O(\epsilon s)$, and the low term $m[1-(\lambda_-/A)^s]$. This gives
+$$
+A(1-f_s)=\kappa B h+O(\epsilon s+\epsilon^2h).
+\tag{330.3}
+$$
+To estimate $g_{1-s}$, use the exact identity $g_1=1$ and extract the eigenvalue factors at exponent one:
+$$
+1-g_{1-s}=\frac{m\lambda_+}{B}
+[1-(\lambda_+/B)^{-s}]
++\frac{(1-m)\lambda_-}{B}
+[1-(\lambda_-/B)^{-s}]
+=\kappa h+O(s+\epsilon h).
+\tag{330.4}
+$$
+The other two terms satisfy $1-f_{1-s}=O(\epsilon s)$ and $1-g_s=O(s)$. For the first bound differentiate $f_u$ on $1/2\le u\le1$: its high derivative is $O(\epsilon)$ and its low derivative is $O(\epsilon^{3/2}T)=O(\epsilon)$. For the second differentiate $g_u$ on $0\le u\le1/2$: its high derivative is $O(\sqrt\epsilon T)$ and its low derivative is bounded. Compare with $f_1=g_0=1$. All constants depend only on the fixed $t,\kappa$ once $\epsilon$ is small.
+
+It follows that
+$$
+\begin{aligned}
+AU+DV&=\kappa(B+D)h+O(\epsilon s+\epsilon^2h),\\
+DU+BV&=\kappa B h+O(\epsilon s+\epsilon^2h).
+\end{aligned}
+\tag{330.5}
+$$
+Here $B+D=\epsilon$. Thus both energies are asymptotic to $c_p\kappa b\epsilon h$. The relative error is $O(s/h+\epsilon)$, which tends to zero on every joint path: for $sT\le1$, $h\ge sT/2$, while for $sT\ge1$, $h\ge1-e^{-1}$. Dividing by (328.8) and using $c_p=1/(2s(1-s))$ proves the two energy equivalences, with relative error
+$$
+O\left(s+\frac{s}{h}+\epsilon+\frac1T\right)=o(1).
+$$
+Finally $\beta=T+\log(1-\epsilon)=T+O(\epsilon)$. In (329.1), $1-e^{-(1-s)\beta}\to1$, $1-e^{-\beta}\to1$, and
+$1-e^{-s\beta}=h+O(s\epsilon)\sim h$. This proves the coefficient equivalence. Each energy is therefore asymptotic to $\alpha_p(\beta)\mathcal D_\epsilon$, so their sum minus that entropy cost has the last equivalent in (330.1). $\square$
+
+At fixed $\epsilon>0$ all temperatures are finite, and (329.1) tends to $1/2$ as $p\downarrow1$. In these conventions the limiting energy is one quarter of the physical entropy production, and §§307–308 give $E_{1,t}\ge\tfrac12D(\rho\Vert\mathsf R_1\rho)$. There is also an exact endpoint check on this family. Each positive Schrödinger generator satisfies $\mathcal L_i^*\rho_\epsilon=\rho_\epsilon-\Sigma_\epsilon$, because the diagonal is at equilibrium and the crossed coherence has decay rate one. Functional calculus on its two-by-two block therefore gives
+$$
+E_{1,t}(\rho_\epsilon;J_1)
+=E_{1,\beta}(\rho_\epsilon;J_2)
+=\frac{\kappa AB}{2(\lambda_+-\lambda_-)}
+\log\frac{\lambda_+}{\lambda_-}
+\sim\frac{\kappa b\epsilon T}{2}.
+$$
+Thus this family approaches the sharp modified constant. In particular
+$$
+\lim_{p\downarrow1}\lim_{\epsilon\downarrow0}\frac{E_1}{\mathcal D_\epsilon}=0,
+\qquad
+\lim_{\epsilon\downarrow0}\lim_{p\downarrow1}\frac{E_1}{\mathcal D_\epsilon}=\tfrac12.
+\tag{330.6}
+$$
+There is no conflict between the zero finite-$p$ conditional constant and complete modified entropy decay at rate two. Symmetry under $p\leftrightarrow p'$ also gives the analogous $p\to\infty$ crossover, with $1/p$ replacing $1/p'$.
+

@@ -1,0 +1,42 @@
+## 329. The second physical mode pays the entropy cost
+
+For $\epsilon\downarrow0$, $\beta=\log((1-\epsilon)/\epsilon)\ge t$ eventually. Thus $\Sigma_\epsilon=d_t\otimes d_\beta$ is the actual two-mode Gibbs state and $\beta$ is the actual cap. Wu's exact coefficient is
+$$
+\alpha_p(\beta)=\frac{c_p}{\beta}
+\frac{(1-e^{-r\beta})(1-e^{-s\beta})}{1-e^{-\beta}},
+\qquad \alpha_p(0)=\tfrac12.
+\tag{329.1}
+$$
+In particular $\beta\alpha_p(\beta)/c_p\to1$ for fixed $p$. Equations (328.7)–(328.8) give
+$$
+\begin{aligned}
+E_2&=c_pbG_p(\kappa)\epsilon+o(\epsilon),\\
+\alpha_p(\beta)\mathcal D_\epsilon
+&=c_p\kappa b\epsilon+o(\epsilon),\\
+\Delta_p&:=E_1+E_2-\alpha_p(\beta)\mathcal D_\epsilon\\
+&=c_pb[(1+a)G_p(\kappa)-a\kappa]\epsilon+o(\epsilon).
+\end{aligned}
+\tag{329.2}
+$$
+For $x=1-\kappa\in(0,1)$, strict concavity gives $x^r<1-r\kappa$ and $x^s<1-s\kappa$. Hence $G_p(\kappa)>\kappa$. The cold energy alone therefore exceeds the leading full entropy cost by $c_pb(G_p(\kappa)-\kappa)\epsilon$, and the total leading deficit in (329.2) is strictly positive. This holds for both exchange signs and both gauges, on the very states proving (328.3).
+
+For clarity, the energy payment is different from the remainder in §312. Let
+$$
+H_W=\operatorname{Tr}\rho_\epsilon\log\rho_\epsilon
+-\operatorname{Tr}d_t\log d_t
+=\mathcal D_\epsilon-S(\tau_\epsilon).
+$$
+The exact entropy and remainder identities are
+$$
+\begin{gathered}
+\mathcal D_\epsilon=H_W+\beta\epsilon+\log(1+e^{-\beta}),\qquad
+\beta\epsilon+\log(1+e^{-\beta})=S(\tau_\epsilon),\\
+\mathcal R_2=E_2-\alpha_p(\beta)
+[\beta\epsilon+\log(1+e^{-\beta})],\qquad
+\Delta_p=E_1-\alpha_p(\beta)H_W+\mathcal R_2.
+\tag{329.3}
+\end{gathered}
+$$
+Indeed these are precisely (312.4)–(312.6), with zero cold offset. At fixed $p$,
+$\mathcal R_2/\epsilon\to c_p[bG_p(\kappa)-1]$, which can be negative. No positivity of this differently subtracted remainder is asserted; the full Gibbs and normalization terms are retained.
+

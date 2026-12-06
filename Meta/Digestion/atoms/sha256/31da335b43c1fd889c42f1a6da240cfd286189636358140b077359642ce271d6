@@ -1,0 +1,22 @@
+## 331. Scope, norm conventions and checked literature status
+
+This disproves a uniform positive comparison between the full conditional Umegaki entropy and just one site's finite-$p$ Wu energy, even with a qubit auxiliary system and an equilibrium system marginal. It invalidates an unrestricted one-site conditional peeling inequality. Estimates retaining the other sites' energies, or allowing dependence on the auxiliary spectrum, remain possible. No claim is made that every possible tensorization argument must use this comparison.
+
+The conclusion is distinct from Wu's original signed-spin problem, where every physical site's energy is present. For this same physical two-mode family the total deficit is eventually strictly positive, by (329.2) and (330.1). Consequently the family neither refutes nor proves Remark 3.15's unrestricted (3.54), or Conjecture 3.14's exact hypercontractive curve. The auxiliary marginal becomes singular as $\epsilon\downarrow0$, so these quantifiers also differ from uniform statements on a fixed faithful compactum.
+
+The [current arXiv record](https://arxiv.org/abs/2610.33686), checked on 6 December 2026, lists v1 only. That text proves the sharp one-qubit finite-$p$ inequality in Theorem 3.1, the sharp crossing-$2$ hypercontractive range and the tracial curve, and complete modified inequalities in §4 and the signed finite models of §5. Its introduction and Remark 3.15 explicitly retain the same-side-of-$2$ exact-time problem as Conjecture 3.14. The modified endpoint is therefore established prior literature, not a new consequence claimed here. This is a checked statement about those sources, without an exhaustive claim about all later literature or priority.
+
+The rotating ancillary family in [Continuation IV §191](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md#191-exact-faithful-collapsing-optimum-and-stable-logarithmic-residual) gives a prior passive logarithmic obstruction and cites the sparse-passive generator setting in [Bardet–Rouzé, Theorem 5.1](https://arxiv.org/abs/1803.05379v3). The crossed family here keeps the exact thermal diagonal throughout the variation.
+
+There are also inherited repository counterexamples: at the pinned main revision, [WuCompleteCubicRefutation](https://github.com/the-omega-institute/trureturing/blob/1869731339c566e740ccccea03dabd1da4419389/Blueprint/D5/S3/Quantum/Semigroups/WuCompleteCubicRefutation.md) treats a fixed-marginal tracial cubic extension, and [WuConditionalPowerRefutation](https://github.com/the-omega-institute/trureturing/blob/1869731339c566e740ccccea03dabd1da4419389/Blueprint/D5/S3/Quantum/Semigroups/WuConditionalPowerRefutation.md) treats a two-physical-mode conditional extension at exponent two. The present calculation supplies the zero-constant family for every fixed real $p>1$ and finite $t$, its actual second-mode energy, and its uniform endpoint crossover. It does not claim to be the first ancillary obstruction. The inherited cubic physical bridge `WuTwoTemperatureCubicPhysicalBridge.energy_eq_operator` agrees with the normalization used here; it does not constitute a formal proof of these all-real asymptotics.
+
+Throughout, Wu's symmetric weighted norm is
+$$
+\|X\|_{p,\Sigma}
+=\|\Sigma^{1/(2p)}X\Sigma^{1/(2p)}\|_{S_p},
+\qquad \operatorname{Tr}\Sigma=1,
+$$
+with ordinary unnormalized matrix trace. The conditional comparison uses $\Sigma=d_t\otimes\rho_K$ and the same density $\rho=(\Sigma^{1/(2p)}X\Sigma^{1/(2p)})^p/T$ in both energy and entropy. No completely bounded hypercontractive norm, amalgamated auxiliary norm, right embedding, or dimension-normalized trace is substituted. Those notions require their own definitions and cannot be identified with (328.3) merely by calling an inequality complete.
+
+Wu supplies the problem, physical functional, sharp one-mode coefficient and established modified endpoint. The supplied `wu-complete-gross-obstruction.txt` proposes the family and both asymptotic regimes; §§328–330 independently derive the physical traces, gauge identities and uniform errors. No sign, factor or endpoint error was found in that proof. The distinction between cold energy and cold remainder is made explicit in (329.3). This append is an analytic verification, with no new Lean proof or acceptance claim.
+

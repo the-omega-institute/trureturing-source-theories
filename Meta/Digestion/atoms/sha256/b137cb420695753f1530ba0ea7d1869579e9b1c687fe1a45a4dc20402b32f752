@@ -1,0 +1,111 @@
+## 328. Zero finite-p conditional constant with a qubit auxiliary system
+
+We use Wu's physical time, ordinary trace, natural logarithms and unhalved energy: [arXiv:2610.33686v1, (2.1), (2.4), (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The normalization is that of §§299,312, and the modified endpoint is that of §§307–308. These sections and III §80 were read at Theory revision `60ba15962911c678ef2b6df018524d27dba88bdc`; the main-repository comparisons below use `1869731339c566e740ccccea03dabd1da4419389`.
+
+Write $p'=p/(p-1)$, $r=1/p$, $s=1/p'=1-r$ and $c_p=pp'/2=1/(2rs)$. For a normalized density and a physical jump $J$, put $Q=JJ^*$ and $q=e^{-t}$. The exact energy is
+$$
+E_{p,t}(\rho;J)=\frac{c_p}{1+q}\left[
+\operatorname{Tr}\rho\{Q+q(I-Q)\}
+-q^r\operatorname{Tr}(\rho^sJ\rho^rJ^*)
+-q^s\operatorname{Tr}(\rho^rJ\rho^sJ^*)\right].
+\tag{328.1}
+$$
+In particular the coefficient $q^r$ multiplies the trace with $\rho^s$ first. To check the connection with Wu directly, let $\Sigma$ be the faithful reference, $\Sigma J=qJ\Sigma$, $F=\Sigma^{1/(2p)}$, and $X=F^{-1}\rho^{1/p}F^{-1}$. With $K_J(X)=\{J^*J,X\}/2-J^*XJ$, the positive generator is
+$$
+\mathcal L_J=\frac{2q}{1+q}K_J+\frac{2}{1+q}K_{J^*}.
+$$
+Substitution into $(pp'/4)\operatorname{Tr}(\rho^sF\mathcal L_J(X)F)$ gives (328.1), while Wu's entropy is $D(\rho\Vert\Sigma)$. Thus no factor of two or Gibbs logarithm has been removed. More generally the original homogeneous deficit is $T$ times the normalized deficit when $T=\operatorname{Tr}(FXF)^p$ and $\rho=(FXF)^p/T$.
+
+Every energy in (328.1) is nonnegative. Indeed, in an eigenbasis of $\rho$ it equals
+$$
+\frac{c_p}{1+q}\sum_{i,\ell}
+(\lambda_i^r-q^r\lambda_\ell^r)
+(\lambda_i^s-q^s\lambda_\ell^s)
+|\langle i|J|\ell\rangle|^2\ge0.
+\tag{328.2}
+$$
+The two scalar differences always have the same sign.
+
+**Theorem 328.1.** Fix any $0\le t<\infty$, any $1<p<\infty$, and any $0<\kappa<1$. A two-dimensional ordinary auxiliary system already gives
+$$
+\inf_{\substack{\rho>0,\ \operatorname{Tr}\rho=1\\
+ D(\rho\Vert d_t\otimes\rho_K)>0}}
+\frac{E_{p,t}(\rho;e\otimes I_K)}
+{D(\rho\Vert d_t\otimes\rho_K)}=0,
+\qquad e=|0\rangle\langle1|.
+\tag{328.3}
+$$
+The infimum remains zero if the system marginal is required to equal $d_t$. Here the auxiliary marginal is allowed to vary; no uniform positive lower spectral bound is imposed on it.
+
+Proof. Put $a=q/(1+q)$, $b=1/(1+q)$, $d_t=\operatorname{diag}(a,b)$, and
+$$
+\begin{gathered}
+\tau_\epsilon=\operatorname{diag}(\epsilon,1-\epsilon),\qquad
+\Sigma_\epsilon=d_t\otimes\tau_\epsilon,\qquad
+A=a(1-\epsilon),\quad B=b\epsilon,\quad
+C=b(1-\epsilon),\quad D=a\epsilon,\\
+\rho_\epsilon=
+\begin{pmatrix}
+D&0&0&0\\
+0&A&\sqrt{\kappa AB}\,e^{i\phi}&0\\
+0&\sqrt{\kappa AB}\,e^{-i\phi}&B&0\\
+0&0&0&C
+\end{pmatrix},\qquad 0<\epsilon<1.
+\tag{328.4}
+\end{gathered}
+$$
+The basis is $00,01,10,11$, with empty before occupied. The coupled determinant is $(1-\kappa)AB>0$, so the state is faithful. Its actual marginals are $d_t$ and $\tau_\epsilon$; the phase $\phi$ is arbitrary.
+
+Both exchange signs and both occupation gauges can be checked on this same state. For $\eta\in\{0,1\}$ the forward jumps are $J_1=e\otimes I$, $J_2=Z^\eta\otimes e$, and the backward jumps are $\widehat J_1=e\otimes Z^\eta$, $\widehat J_2=I\otimes e$, where $Z=\operatorname{diag}(1,-1)$. The gauge unitary is $W_\eta=\operatorname{diag}(1,1,1,(-1)^\eta)$. It conjugates the two pairs and fixes both $\rho_\epsilon$ and $\Sigma_\epsilon$. For a jump at equilibrium empty mass $h$, its actual reset is
+$$
+\mathsf R(\omega)=hQ\omega Q+(1-h)(I-Q)\omega(I-Q)
++hJ\omega J^*+(1-h)J^*\omega J.
+\tag{328.5}
+$$
+At the first site take $h=a$; at the second take $h=\epsilon$. Direct substitution gives $\mathsf R_1\rho_\epsilon=\mathsf R_2\rho_\epsilon=\Sigma_\epsilon$ in either gauge. All same-site compressions of powers of (328.4) are diagonal on the other site, so the sign strings cancel in the mixed traces. These are properties of this family; general partial traces need not be invariant under a signed gauge change.
+
+Let $\lambda_+>\lambda_->0$ be the eigenvalues of the $A,B$ block, and let $m$ be the squared projection of its upper eigenline onto $|10\rangle$. Define
+$$
+f_u=\frac{[\rho_\epsilon^u]_{01,01}}{A^u}
+=(1-m)(\lambda_+/A)^u+m(\lambda_-/A)^u,
+\quad
+g_u=\frac{[\rho_\epsilon^u]_{10,10}}{B^u}
+=m(\lambda_+/B)^u+(1-m)(\lambda_-/B)^u.
+\tag{328.6}
+$$
+In particular $f_0=f_1=g_0=g_1=1$. If $U=2-f_r-f_s$ and $V=2-g_r-g_s$, (328.1) gives the exact identities
+$$
+E_1=c_pb(AU+DV),\qquad
+E_2=c_p(1-\epsilon)(DU+BV).
+\tag{328.7}
+$$
+Here $E_1=E_{p,t}(\rho_\epsilon;J_1)$ and $E_2=E_{p,\beta}(\rho_\epsilon;J_2)$ with $\beta=\log((1-\epsilon)/\epsilon)$. For example $q^rA^sC^r=A$ and $q^rD^sB^r=D$ give the two first-site baseline products. At the second site the corresponding products are $D$ and $B$. This verifies all temperature weights in (328.7).
+
+Set $T=\log(1/\epsilon)$ and $G_p(\kappa)=2-(1-\kappa)^r-(1-\kappa)^s$. Elementary diagonalization gives
+$$
+\lambda_+=A+\kappa B+O(B^2/A),\quad
+\lambda_-=(1-\kappa)B+O(B^2/A),\quad
+m=\kappa B/A+O(B^2/A^2).
+$$
+Consequently $f_u=1-(1-u)\kappa B/A+o(\epsilon)$ and $g_u=(1-\kappa)^u+o(1)$, uniformly for $u$ in a compact subset of $(0,1)$. The reference is diagonal and the diagonals agree, so its full relative entropy is exactly
+$$
+\begin{aligned}
+\mathcal D_\epsilon
+&:=D(\rho_\epsilon\Vert\Sigma_\epsilon)
+=\lambda_+\log\lambda_++\lambda_-\log\lambda_-
+-A\log A-B\log B\\
+&=\kappa b\epsilon T+O(\epsilon).
+\end{aligned}
+\tag{328.8}
+$$
+Indeed the high-mass shift is $\kappa B+O(\epsilon^2)$, while the low-mass change contributes $-\kappa B\log B+O(\epsilon)$. Substituting the power expansions into (328.7) proves
+$$
+\begin{aligned}
+E_1&=c_pb[\kappa b+aG_p(\kappa)]\epsilon+o(\epsilon),\\
+\frac{E_1}{\mathcal D_\epsilon}
+&=\frac{c_p}{T}\left[b+\frac{aG_p(\kappa)}\kappa\right](1+o(1)).
+\end{aligned}
+\tag{328.9}
+$$
+The entropy is positive since $\rho_\epsilon\ne\Sigma_\epsilon$. Equations (328.2) and (328.9) prove the infimum assertion. All fixed-$p$ errors above are uniform on compact subsets of $(1,\infty)$, with $t,\kappa$ fixed. A scalar auxiliary system instead has Wu's strictly positive sharp one-qubit coefficient $\alpha_p(t)$. $\square$
+
