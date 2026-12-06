@@ -2165,3 +2165,71 @@ The physical loop conormal calculation also appears in [*Finite data and static 
 The fixed references checked for this continuation are Theory `ce715f744f469326e01f7426e0b5ab824f28a81f` and main repository `b7e2e8f22ff7b502289e8498361ce77b7ff98afd`. This preparation contains ordinary analytic proofs, with separate native exact-algebra and numerical diagnostics. It does not claim Lean/kernel verification, graph-isomorphism recovery, reconstruction of individual physical coefficients, an effective noise margin, or completed source publication.
 
 ## 追加锚（本行以下为增补区）
+
+## 49. Splitting the isospectral parallel-edge fiber by a local flux
+
+Keep the exact physical family of Proposition 47.2. The two labelled edges have common length $A$, diffusivity one and conductivity equal to density, with positive values $C_1,C_2$ and known total $C=C_1+C_2$. Both dynamic vertex masses are one.
+
+**Theorem 49.1 (One edge conormal value recovers the split).** At positive Laplace shift $x^2$, apply the balanced vertex current $J=(1,-1)^\top$. Read the conormal flux $q_1(x)$ into the named edge $e_1$ at the first endpoint, with sign convention $-C_1u'_1(0)$. Then
+$$
+q_1(x)=\frac{C_1 k_A(x)}{x+Ck_A(x)},\qquad k_A(x)=\coth(Ax)+\operatorname{csch}(Ax).
+$$
+One such scalar recovers both endpoint incidences on each edge. The exact inverse Lipschitz constant is $C+x/k_A(x)$. The full vertex heat and resolvent matrices are constant on this fiber.
+
+Given endpoint values $U_1,U_2$, the interval solution is
+$$
+u_i(r)=\frac{U_1\sinh(x(A-r))+U_2\sinh(xr)}{\sinh(Ax)} .
+$$
+Therefore the two edge conormal matrices are $C_i xK_A(x)$ with $K_A(x)$ as in (47.4). They enter the vertex equation through their sum. The vector $J$ is an eigenvector of this matrix pencil, and its endpoint temperature is $U=J/(x^2+Cxk_A(x))$. Evaluating the first conormal of $e_1$ now gives the stated formula. Inverting its positive scalar multiplier gives the constant and $C_2=C-C_1$. At $x=1/A$, $k_A(x)=\coth(1/2)$. On $A\ge A_{\min}>0$ and $C\le C_{\max}$ the inverse constant is bounded above by $C_{\max}+1/(A_{\min}\coth(1/2))$. All vertex resolvent data use the same matrix (47.4), so their heat data agree by the Laplace correspondence.
+
+The scalar is necessary in the sense that the original complete spectrum together with any vertex-only data has a continuum of positive splits. With a known interval $C_1\in[l,u]\subset(0,C)$ and one deterministic error of modulus at most $\delta$, the exact minimax absolute estimation error for the flux readout is
+$$
+\min\bigl((u-l)/2,\ \delta(C+x/k_A(x))\bigr).
+$$
+Compatible values form an interval of length at most twice the displayed quantity, and two attaining values have flux gap at most $2\delta$ and share a reading after choosing opposite bounded errors. The midpoint attains the bound. $\square$
+
+## 50. The relative Dirichlet heat sector is visible to a local temperature source and readout
+
+**Theorem 50.1 (Point-source heat and resolvent inverse).** In the same family, fix a point $a\in(0,A)$ on the named edge $e_1$. Let $G_{11}(s;a,a)$ be the diagonal thermal Green response to a unit point heat source at that point at shift $s>0$, and $K_{11}(t;a,a)$ the corresponding heat kernel value at age $t>0$. Define $G_{\rm av},K_{\rm av}$ using the single edge with conductivity and density $C$, the same length and the two original vertex masses. Then
+$$
+\begin{aligned}
+G_{11}(x^2;a,a)&=G_{\rm av}(x^2;a,a)+(C_1^{-1}-C^{-1})g_D(x^2;a,a),\\
+K_{11}(t;a,a)&=K_{\rm av}(t;a,a)+(C_1^{-1}-C^{-1})k_D(t;a,a),
+\end{aligned}
+$$
+where the unweighted interval Dirichlet kernels are
+$$
+\begin{aligned}
+g_D(x^2;a,a)&=\frac{\sinh(xa)\sinh(x(A-a))}{x\sinh(xA)},\\
+k_D(t;a,a)&=\frac{2}{A}\sum_{n=1}^{\infty}e^{-(n\pi/A)^2t}\sin^2(n\pi a/A).
+\end{aligned}
+$$
+Each multiplier is strictly positive. Any one of these local values recovers the labelled split, with exact difference law $|F(C_1)-F(C'_1)|=d|C_1-C'_1|/(C_1C'_1)$, where $d=g_D$ or $k_D$. For any pure vertex forcing, the interior temperature response at every edge point is independent of the split.
+
+For the proof write
+$$
+v=(C_1u_1+C_2u_2)/C,\qquad r=u_1-u_2 .
+$$
+Both edges meet the same dynamic vertices, so $v$ shares the vertex values and $r$ vanishes at the endpoints. Both the heat-capacity inner product on edge functions and the energy form split. For the derivative part the identity is
+$$
+C_1|u'_1|^2+C_2|u'_2|^2=C|v'|^2+(C_1C_2/C)|r'|^2 ,
+$$
+and the identical weighted identity holds for the bulk inner product. The vertex coordinates are coupled only to $v$, with their original masses. The form domain therefore gives exactly the orthogonal sum of the single-edge dynamic-vertex problem and the Dirichlet interval. This proves invariance under vertex forcing, whose functional vanishes on the second summand.
+
+Since $u_1(a)=v(a)+(C_2/C)r(a)$, the point source and the same point evaluation have coefficients $1,C_2/C$ in the two summands. The inverse or heat kernel for $r$ carries $(C_1C_2/C)^{-1}$ from its inner product. The resulting relative coefficient is $(C_2/C)^2(C_1C_2/C)^{-1}=C_1^{-1}-C^{-1}$. The Dirichlet Green formula follows from the two homogeneous solutions and the unit derivative jump. Expanding in the sine eigenfunctions gives the heat formula. Point evaluation is continuous on the interval form domain. For the positive-age kernel the spectral smoothing yields the displayed ordinary convergent expansion. In particular the first sine term is strictly positive at $a$. This proves both formulas. $\square$
+
+**Corollary 50.2 (Sharp deterministic noise loss).** For $C_1\in[l,u]\subset(0,C)$, one observation of either scalar of Theorem 50.1 with absolute error at most $\delta$ has minimax absolute error
+$$
+\frac12\left[u-\max\left(l,(u^{-1}+2\delta/d)^{-1}\right)\right].
+$$
+For an interval of width $h$ the signal difference is smallest for the pair $u-h,u$, since the denominator $C_1C'_1$ is largest there. The largest compatible width thus has endpoint $u$ and is given by the displayed relation. Two extreme compatible values attain the lower bound and the compatible-range midpoint attains the upper bound. At large heat age the multiplier satisfies
+$$
+k_D(t;a,a)\sim (2/A)\sin^2(\pi a/A)e^{-(\pi/A)^2t},
+$$
+by the positive first term and exponential decay of the higher sine modes. The same deterministic noise budget therefore yields an exponentially deteriorating local sensitivity until the interval-width bound is reached. $\square$
+
+## 51. Source and scope of the local measurements
+
+A Codex CLI worker derived the edge conormal recovery on the actual Proposition 47.2 family. The orthogonal form splitting identifies the additional local heat inverse and the complete Dirichlet sector that the aggregate vertex experiment cannot excite. The geometry, dynamic masses and diffusivity are those of the original physical alias. General incidence recovery on arbitrary topologies remains open.
+
+## 追加锚（本行以下为增补区）
