@@ -1,0 +1,32 @@
+## 53. Source provenance and exact resistance replay
+
+This append extends the independently audited physical weak-cut
+and Hodge estimates of §§41–48. The new author proof is
+../hodge/tail-spectrum.txt, SHA256 5efeb9132e8bb4fb6c640f40b2425ac6db8a8a42fe62dac5961e924215814404.
+The independent Pro task 06bac959-9bd6-492f-84ec-40c684c1969e returned
+observed gpt_6_pro, effort pro and terminal stop. It verified
+mass and resistance threshold segmentation including arbitrary
+individual jumps, the weighted path lift and minmax direction,
+all three resistance tail estimates, and the actual matching
+critical and subcritical paths. The explicit grid-crossing and
+strict count integration clarifications are included above.
+
+The exact replay ../hodge/tail-check.py (SHA256
+b3d150bfbda3f3b1cf5a0fd8f77a45acb4d6ea33273950c7293e61eccdc570f7) checked six critical path
+sizes, their actual edge-count tail, harmonic sum resistance,
+and cumulative-resistance interpolation energy in rational
+arithmetic. The unbounded quantifiers follow from the proofs.
+
+Related primary-source context includes arXiv:1702.02860v3,
+*Homogenization theory for the random conductance model with
+degenerate ergodic weights and unbounded-range jumps*, whose
+abstract concerns ergodic homogenization and low-spectrum
+integrability conditions, and arXiv:2303.08382v4,
+*Homogenization theory of random walks among deterministic
+conductances*, whose abstract concerns deterministic reversible
+environments and invariance principles. Their official current
+abstract pages were read on 6 December 2026. The present theorem
+is an elementary deterministic finite-graph bound and its exact
+worst-case path scale. Exhaustive literature priority remains
+unverified. Kernel formalization is queued.
+

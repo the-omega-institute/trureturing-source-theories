@@ -1,0 +1,83 @@
+**Lemma 49.1 (Weighted path low-spectrum bound).**
+Let a finite physical path have positive masses on its vertices,
+total mass $M$, positive conductance on each edge, and total
+edge resistance $R=\sum_e 1/c_e$. For a path with at least
+one edge,
+
+$$
+N^+(\epsilon)\le 5\sqrt{MR\epsilon},\qquad \epsilon>0 .
+$$
+
+Here zero modes are excluded. A one-vertex path has zero positive
+count.
+
+Proof. Write its vertices in path order $1,\ldots,L$. For an integer
+$k\ge1$, choose a finite set of vertices $S$ as follows.
+Include both endpoints. For every interior level $jM/k$,
+$1\le j\le k-1$, of the cumulative mass
+$M_i=\sum_{a\le i}m_a$, include the first vertex at which the
+level is reached or passed. For every interior level $jR/k$ of the
+cumulative resistance $R_i=\sum_{a<i}1/c_{a,a+1}$, include both
+vertices of the edge whose left cumulative value is strictly
+below the level and whose right value reaches or passes it.
+This gives at most $3(k-1)+2=3k-1$ vertices, including
+coincidences only once.
+
+Between consecutive selected vertices $a<b$, any nonempty unsensed
+interior has total mass at most $M/k$. Otherwise $(M_a,M_{b-1}]$
+would contain an interior grid mass level and its first reached
+vertex would be unsensed, which contradicts the construction.
+Its full path segment, including the adjacent edges to the
+two selected endpoints, has total resistance at most $R/k$:
+otherwise an interior grid level lies strictly inside $(R_a,R_b)$.
+The crossing edge and both its endpoints would force an additional
+selected vertex inside the nonempty interior. If a segment consists of a single
+edge it has no unsensed mass and needs no estimate.
+
+Let a function $x$ vanish on every vertex of $S$. By telescoping
+from the left selected endpoint and Cauchy–Schwarz with the
+actual resistance/conductance factors, for every unsensed
+vertex of a segment $I$,
+
+$$
+|x_v|^2\le (R/k)\mathcal E_I(x).
+$$
+
+Multiplying by its physical mass and summing first within each
+segment and then across the disjoint edge segments gives
+
+$$
+\sum_v m_v|x_v|^2\le (MR/k^2)\mathcal E(x).
+$$
+
+Thus if $\epsilon<k^2/(MR)$, the spectral subspace of eigenvalues
+at most $\epsilon$, including zero, has dimension at most
+$|S|$. Otherwise its intersection with the $|S|$ zero-coordinate
+conditions would contain a nonzero vector contradicting this
+Rayleigh bound.
+
+For a connected path the weighted variance identity also gives
+the elementary gap
+
+$$
+\begin{aligned}
+\sum_i m_i|x_i-\bar x|^2
+&=\frac{1}{2M}\sum_{i,j}m_i m_j |x_i-x_j|^2\\
+&\le \frac{MR}{2}\mathcal E(x),\qquad
+\bar x=M^{-1}\sum_i m_i x_i .
+\end{aligned}
+$$
+
+Indeed the resistance of the path between $i,j$ is at most $R$,
+and weighted Cauchy–Schwarz bounds their squared difference
+by $R\mathcal E(x)$. This gives no positive eigenvalues
+at $\epsilon<2/(MR)$ and in particular when
+$\sqrt{MR\epsilon}<1$.
+
+For the other values choose
+$k=\lfloor\sqrt{MR\epsilon}\rfloor+1$.
+The previous dimension bound gives the positive count at most
+$3k-2\le 3\sqrt{MR\epsilon}+1\le 4\sqrt{MR\epsilon}$
+when the square root is at least one. The stated bound with
+constant five follows uniformly.
+

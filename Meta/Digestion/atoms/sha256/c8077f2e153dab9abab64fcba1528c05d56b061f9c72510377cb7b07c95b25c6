@@ -1,0 +1,50 @@
+## 50. Graph spanning-forest resistance bound
+
+**Theorem 50.1.**
+Let each vertex mass of an arbitrary finite weighted graph
+be at most $m_*$. Select a spanning tree in each component
+with at least two vertices, and let $R_{\rm tree}$ be the sum
+of all physical edge resistances on this forest. Then
+
+$$
+N_G^+(\epsilon)\le 5\sqrt{8m_* n R_{\rm tree}\epsilon}.
+$$
+
+Proof. For a component of $N$ vertices use the actual
+depth-first tree walk of §41, repeating every tree edge twice.
+The comparison path is built from the physical spanning walk.
+This time give the walk path copy of vertex $v$ the original
+mass $m_v$ and give every traversed edge its original
+conductance. The total path mass is at most $(2N-1)m_*$
+and its total resistance is twice the component tree resistance.
+The lift of a physical vertex function by copying all visits
+is injective, and its energy is twice the tree energy, at most
+twice the original graph energy. Its mass norm is at least
+the physical mass norm because every vertex occurs.
+Thus lifting the first $k$ physical eigenspace gives
+$\lambda_k(P)\le 2\lambda_k(G)$ for every allowed $k$.
+Both path and original component have one zero mode.
+
+If the component has $q$ positive eigenvalues at most
+$\epsilon$, the path therefore has at least $q$ positive
+eigenvalues at most $2\epsilon$. Lemma 49.1 with the stated
+mass and resistance bound gives
+$q\le5\sqrt{8m_* N R_{\rm tree,comp}\epsilon}$.
+Summing over components and applying Cauchy–Schwarz to
+$\sum\sqrt{N R_{\rm tree,comp}}$ proves the bound.
+Isolated vertices contribute no positive spectrum.
+
+For any conductance cutoff $c>0$, apply this bound to
+$G_{\ge c}$, choosing its spanning forest. Min-max for
+deleting edges and subtracting the original zero modes, as
+in Theorem 45.1, gives
+
+$$
+N_G^+(\epsilon)
+\le f_G(c)+5\sqrt{8m_* n\epsilon
+                       \sum_{e:c_e\ge c,\ e\text{ non-loop}}1/c_e}.
+$$
+
+The forest lies among the retained actual positive edges.
+No bounded degree is needed for this general resistance bound.
+
