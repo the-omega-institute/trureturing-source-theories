@@ -1,0 +1,25 @@
+**theorem 295.1 (sharp box asymptotic, for both signs).** On the whole box (295.1),
+
+$$
+ \lim_{R\to\infty}(\log R)\min_\rho\Delta_R(\rho)
+ =\frac34h\!\left(\frac{343}{8000343}\right),\qquad
+ h(s)=-s\log s-(1-s)\log(1-s).
+ \tag{295.2}
+$$
+
+This coefficient is approximately $0.0003555442291434343$ and is attained at leading order by every
+
+$$
+ \rho_*=d_2\otimes U\operatorname{diag}(s_0,1-s_0)U^\ast,\qquad
+ U\in U(2),\qquad s_0=\frac{343}{8000343}.
+ \tag{295.3}
+$$
+
+Proof. At a warm zero, the product roots are the union of two pairs, each with ratio $2$. In (295.1) the largest root divided by either of the two small roots exceeds $2$, so its partner must be the second root. Thus $r=2$, and pairing the remaining two roots forces $u=1/2$. Conversely the spectrum $(2,1,c,c/2)$ is realized by a warm product for every $c\in[7/100,1/5]$. The smaller-to-larger cold root ratio is $c/2$, giving smaller cold eigenvalue
+
+$$
+ s(c)=\frac{(c/2)^3}{1+(c/2)^3}.
+$$
+
+This increases with $c$, and $h$ strictly increases on $(0,1/2)$. The minimum is therefore at $c=7/100$, with $s(c)=(7/200)^3/[1+(7/200)^3]=343/8000343$. Theorem 294.1 proves (295.2) and the claimed attaining families. $\square$
+

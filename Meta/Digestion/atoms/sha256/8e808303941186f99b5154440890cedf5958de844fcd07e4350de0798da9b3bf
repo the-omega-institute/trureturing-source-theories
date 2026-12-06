@@ -1,0 +1,4 @@
+**corollary 294.2 (necessary singular escape).** In a fixed signed system with a fixed finite warm tuple, if $R_k\to\infty$ and $\Delta_{R_k}(\rho_k)\le0$, then $\lambda_{\min}(\rho_k)\to0$.
+
+Proof. Otherwise a subsequence lies in the compact faithful sector $\{\rho:\rho\ge\delta I,\ \operatorname{Tr}\rho=1\}$ for some $\delta>0$, contradicting Theorem 294.1. $\square$
+

@@ -1,0 +1,14 @@
+**corollary 297.1 (one width for every $R\ge16$, CAR box).** In (295.1), take the negative sign $J_c=Z\otimes e$ and target-first warm transition $W_{10}=|\langle\psi_1,J_w\psi_0\rangle|^2$. There exists $\epsilon>0$ such that, simultaneously for every $R\ge16$, every root triple in $\mathcal B$ and every complex frame with $W_{10}\ge1-\epsilon$,
+
+$$
+ \Delta_R(\rho)\ge0,\qquad
+ \Delta_R(\rho)=0\ \Longleftrightarrow\ \rho=d_2\otimes d_R.
+ \tag{297.1}
+$$
+
+In particular the part with $1-\epsilon\le W_{10}<1$ has strictly positive deficit.
+
+Proof. Theorem 294.1 applies to the full box, so choose its tail threshold $R_0>200/7$. The exact Gibbs state belongs to this box only when $16\le R\le200/7$, since its root coordinates are $(2,2/R,1/2)$. The full box therefore has strict sign for $R\ge R_0$. On $[16,R_0]$, use precisely the compact-interval near-saturation conclusion of [Theory #520, Theorem 289.1](https://github.com/the-omega-institute/trureturing-source-theories/pull/520), at the pinned revision of §290. That theorem supplies one positive width on this entire compact interval and the stated Gibbs equality. The same width works on the tail, where no frame restriction is needed. At the actual Gibbs state $W_{10}=1$, so the asserted interior strictness follows. $\square$
+
+This corollary inherits #520's compact-interval sign and local Gibbs input; the cold-tail argument alone does not establish that interval. No explicit numerical width is asserted.
+
