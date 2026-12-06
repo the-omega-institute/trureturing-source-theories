@@ -1,0 +1,86 @@
+**theorem 55.1 (Enlarged-sector law and strict improvement).** With both original separate costs and both actual nulls, define $\Pi_m^F$ as in (54.5), replacing $S_m$ by $F_m$. Then
+
+$$
+\boxed{
+\sup_{|x_1-x_2|\le A}
+\left|\Pi_m^F(x_1,x_2)
+-\max_i[G_i(x_1,x_2)+T_i(x_1)]\right|\longrightarrow0.}
+\tag{55.2}
+$$
+
+The full risk with these same costs satisfies, at each finite threshold pair in the strip,
+
+$$
+\begin{aligned}
+\limsup_m\Pi_m^{\rm full}(x_1,x_2)
+&\le U_{\rm new}(x_1,x_2)
+=\max_i[1-e_i-s_i^S+G_i(x_1,x_2)+T_i(x_1)],\\
+U_{\rm new}(x_1,x_2)
+&\le U_{\rm old}(x_1,x_2)
+-\min_i[s_i^S-T_i(x_1)]<U_{\rm old}(x_1,x_2),\\
+U_{\rm old}(x_1,x_2)
+&=\max_i[1-e_i+G_i(x_1,x_2)].
+\end{aligned}
+\tag{55.3}
+$$
+
+Both alternatives are strictly active for this enlarged sector at every finite pair in the strip.
+
+Proof. On $E_m^+$ the second weighted summand is globally norm-dominated by the first null-typical endpoint scale, uniformly over the strip; on $E_m^-$ the reverse holds. The exact ratios are
+
+$$
+e^{n(H_{i1,m}-J_m-r)}\le e^{-n\eta},
+\qquad
+e^{n(H_{i2,m}+J_m+r)}\le e^{-n\eta},
+$$
+
+respectively. The §50 spectral sandwich and (54.9) therefore apply on the three disjoint sectors. A single union in the same weighted-mixture spectral resolution satisfies both actual costs with the same $\log(4(m+1))$ shift. The rowwise converse also adds over their union. Uniform sub-CDF convergence proves (55.2). Rejecting the complement adds its actual null mass, tending to $1-e_i-s_i^S$, in each row before taking the maximum. Formula (54.11) gives $0<T_i(x_1)<s_i^S$ at every finite $x_1$, proving (55.3).
+
+For an explicit Gaussian evaluation of the tail terms, retain $b_i,f_i,s_0$ from (54.11) and put
+$t_i^+=p+A+\eta+h_{i2}-h_{i1}$,
+$t_i^-=-q-A-\eta+h_{i2}-h_{i1}$. Then
+
+$$
+G_i(x_1,x_2)=
+\int_{t_i^+}^{\infty}\Phi\!\left(\frac{x_1-b_i(t)}{s_0}\right)f_i(t)\,dt
++\int_{-\infty}^{t_i^-}\Phi\!\left(\frac{x_2-t-b_i(t)}{s_0}\right)f_i(t)\,dt .
+\tag{55.4}
+$$
+
+These are conditional Gaussian integrals, with no independence premise.
+
+To prove activity without a maximum-over-rows shortcut, first compare each row. With only actual alternative $j$, its exact binary sector sub-CDF on $F_m$ is
+$B_{ij}^F(t)=\Pr(F_i,W_{ij}\le t)$, by the one-score moment and testing argument. On $E_i^-$,
+$W_{i2}-W_{i1}<-A-\eta$, and on $E_i^+$,
+$W_{i2}-W_{i1}>A+\eta$. Hence deleting alternative 2 loses the strictly positive open event
+$\{E_i^-,W_{i2}\le x_2,W_{i1}>x_1\}$; deleting alternative 1 loses the strictly positive open event
+$\{E_i^+,W_{i1}\le x_1,W_{i2}>x_2\}$.
+
+On $S_i$, deletion of alternative 2 makes no change. For deletion of alternative 1 the needed nonnegativity is
+
+$$
+T_i(x_1)\ge\Pr(S_i,W_{i2}\le x_2),\qquad |x_1-x_2|\le A.
+\tag{55.5}
+$$
+
+Indeed run the proof of Theorem 54.1 with only null $i$. It yields a common-cost test with rejection limit $T_i(x_1)$. The binary alternative-2 optimum is no larger at each finite $m$ and has limit $\Pr(S_i,W_{i2}\le x_2)$ by the one-score proof. This proves (55.5) separately in each row. Thus the band cannot cancel either strict tail surplus. Choosing a row maximizing the corresponding binary sector risk now gives
+
+$$
+\max_i[G_i(x_1,x_2)+T_i(x_1)]
+>
+\max_i B_{ij}^F(x_j),\qquad j=1,2 .
+\tag{55.6}
+$$
+
+Positive Gaussian density makes both tail surpluses strictly positive at every finite pair. No uniform positive gap is claimed at divergent thresholds. $\square$
+
+For fixed offsets $c_1,c_2$ with $|c_1-c_2|\le A$, the sector coefficient at $0<\epsilon<\max_i\Pr(F_i)$ is the unique $y$ satisfying
+
+$$
+\max_i[G_i(y+c_1,y+c_2)+T_i(y+c_1)]=\epsilon .
+$$
+
+The binary sector coefficient for either label, after subtracting its own cost offset, strictly exceeds $y$ by (55.6). This is an exponent statement for the unnormalized $F_m$ loss. Its asserted full-problem consequence is the bound (55.3), rather than equality of sector and full optima.
+
+The common exactly reversible quantum channel of §50 still applies. In the block coordinates it drops the multiplicity factor by partial trace; recovery tensors each output block with $I_{v_B}/v_B$. It reverses all four tensor powers exactly and transports every central sector loss and tested cost. It retains the noncommuting spin carrier. No classical sufficiency claim or sector trace normalization is introduced.
+

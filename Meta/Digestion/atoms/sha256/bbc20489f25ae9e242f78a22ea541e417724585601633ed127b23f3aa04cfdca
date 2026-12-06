@@ -1,0 +1,71 @@
+**proposition 53.1 (Complete physical drift array and coefficient preservation).** The full matrix coefficients of (52.6), followed by the differential of (52.2), give traceless Hermitian density coefficients $X_i,Y_j$ such that
+
+$$
+\rho_i^{\rm cut}-\rho_i^{\rm uncut}
+=(-1)^\ell q_NX_i+o(q_N),\qquad
+\sigma_j^{\rm cut}-\sigma_j^{\rm uncut}
+=(-1)^\ell q_NY_j+o(q_N).
+\tag{53.1}
+$$
+
+Define
+
+$$
+\begin{aligned}
+e_{ij}
+&=\operatorname{Tr}X_i(\log\rho_i^0-\log\sigma_j^0)
+-\operatorname{Tr}\rho_i^0\,D\log(\sigma_j^0)[Y_j],\\
+D\log(S)[Y]
+&=\int_0^\infty(S+tI)^{-1}Y(S+tI)^{-1}\,dt .
+\end{aligned}
+\tag{53.2}
+$$
+
+If $\sqrt m q_N\to\lambda<\infty$ and $(-1)^\ell\to\varepsilon_p\in\{-1,1\}$, then the actual cut centers obey
+
+$$
+n(U_{ij}^{\rm cut}-I)\longrightarrow
+d_{ij}=h_{ij}+\varepsilon_p\lambda e_{ij}.
+\tag{53.3}
+$$
+
+For $F_d(x)=\max_i\Pr\{\min_j(Z_j+d_{ij})<x\}$, $Z\sim N(0,\Sigma)$, and fixed $0<\epsilon<1$, preservation of a specified finite coefficient $x_*$ is exactly
+
+$$
+\boxed{
+H_m^{\rm cut}(\epsilon)=mI+n x_*+o(n)
+\quad\Longleftrightarrow\quad
+F_{h+\varepsilon_p\lambda e}(x_*)=\epsilon.}
+\tag{53.4}
+$$
+
+For bounded, nonconvergent $\sqrt m q_N$ and finite bounded uncut drift arrays, the condition is required at every subsequential limit; equivalently $F_{\,n(U^{\rm cut}-I)}(x_*)\to\epsilon$.
+
+Proof. If $K$ is a limiting covariance and $L$ its full covariance coefficient, put $\dot d=\operatorname{Tr}(\operatorname{adj}(K)L)$. The density differential is explicitly
+
+$$
+D\mathcal D(K)[L]
+=(-\operatorname{Tr}L+\dot d)\oplus(L-\dot d I_2)\oplus\dot d,
+\qquad
+\operatorname{Tr}D\mathcal D(K)[L]=0.
+\tag{53.5}
+$$
+
+Thus (53.1) retains scalar sectors and determinant variations. Uniformity of the first-pole expansion allows moving calibration parameters.
+
+Differentiating $\operatorname{Tr}\rho(\log\rho-\log\sigma)$ gives (53.2), since $\operatorname{Tr}X_i=0$. In the common limiting diagonal basis it is the finite formula
+
+$$
+e_{ij}=\sum_l(X_i)_{ll}\log\frac{r_{il}}{s_{jl}}
+-\sum_l\frac{r_{il}}{s_{jl}}(Y_j)_{ll}.
+\tag{53.6}
+$$
+
+Off-diagonal coefficients are therefore not counted as first-order entropy drift. Smoothness on the faithful collar controls the Taylor remainder by $O(q_N^2)+o(q_N)$ and proves (53.3).
+
+All uncut targets remain diagonal on the chart, so the actual coherences are $O(q_N)$. On the finite boundary, $n\kappa_m^2=O(nq_N^2)\to0$. The measured/Umegaki center difference is likewise $O(q_N^2)$. The hard-cutoff proof of §4, with the limiting joint covariance of this tie, therefore applies at the actual array (53.3). Its continuous strict Gaussian crossing proves (53.4). Subsequence compactness proves the final assertion. $\square$
+
+At $\lambda=0$ every finite uncut drift array is preserved. At $\lambda>0$, the actual array (53.2) must be evaluated: cancellation, a change of binding null, or preservation of a particular crossing is possible. Failure of uniform identity transport alone does not prove failure of one specified exponent coefficient.
+
+The critical testing family below has $\kappa_m\sim c_*q_N$ and $\sqrt m\kappa_m^2\to\gamma>0$. Hence $\sqrt m q_N$ is of order $m^{1/4}$ and its reference product trace distance tends to one. Its critical testing law is outside the identity window and is not obtained by discarding the physical cutoff.
+

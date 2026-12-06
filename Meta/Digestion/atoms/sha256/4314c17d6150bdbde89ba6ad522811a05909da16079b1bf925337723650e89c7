@@ -1,0 +1,136 @@
+**theorem 54.1 (Uniform weighted central-band law).** Fix $0\le A\le4\beta_0$. Retain the two separate actual constraints $\operatorname{Tr}(\sigma_j^{\otimes m}T)\le e^{-mI-nx_j}$ and define the unnormalized sector risk
+
+$$
+\Pi_m^S(x_1,x_2)=
+\inf_{\substack{0\le T\le I\\
+\operatorname{Tr}(\sigma_j^{\otimes m}T)\le e^{-mI-nx_j},\ j=1,2}}
+\max_i\operatorname{Tr}\rho_i^{\otimes m}S_m(I-T).
+\tag{54.5}
+$$
+
+Then, with $T_i(t)=\Pr(S_i,W_{i1}\le t)$,
+
+$$
+\boxed{
+\sup_{|x_1-x_2|\le A}
+\left|\Pi_m^S(x_1,x_2)-\max_iT_i(x_1)\right|\longrightarrow0.}
+\tag{54.6}
+$$
+
+The supremum includes every real common offset. The same $S_m$ works throughout the strip. Alternative 1 alone gives the same sector-risk limit, including the corresponding rowwise statement.
+
+Proof. Write $r=x_1-x_2$, $x=(x_1+x_2)/2$, $c_1=r/2$, $c_2=-r/2$, $L=mI+nx$, and use the positive unnormalized whole-power sum
+
+$$
+\Omega_{m,c}=
+\tfrac12(e^{nc_1}\sigma_1^{\otimes m}
++e^{nc_2}\sigma_2^{\otimes m}).
+\tag{54.7}
+$$
+
+Feasibility gives $\operatorname{Tr}(\Omega_{m,c}T)\le e^{-L}$ and, separately, $e^{nc_j}\sigma_j^{\otimes m}\le2\Omega_{m,c}$. This is neither a one-copy mixture raised to a power nor a normalization of a physical alternative.
+
+For any projection $Q$ supported in $K_1\ge b$, symmetric tensor multiplicativity gives the exact compression
+
+$$
+Qe^{-g_{2,m}K_2}Q\le e^{-\zeta b}\nu_m^dQ.
+\tag{54.8}
+$$
+
+Indeed factor $e^{-g_{2,m}K_2/2}Q$ through $e^{\zeta K_1/2}e^{-\zeta K_1/2}Q$. The first factor has squared norm $\nu_m^d$ and the last has squared norm at most $e^{-\zeta b}$. Direct multiplication of the two-dimensional tilted matrix gives trace
+$1+e^{\zeta-g_{2,m}}+u(e^\zeta-1)(1-e^{-g_{2,m}})$ and determinant $e^{\zeta-g_{2,m}}$, where $u=\sin^2(\phi_{2,m}-\phi_{1,m})$. Thus
+$\log\nu_m=c(\zeta,g_{2,m})u+O(u^2)$. As in §51,
+
+$$
+D_{i,m}^{\rm tilt}\longrightarrow
+\Delta[\zeta s_i^2-c(\zeta,g_2)v^2]>\kappa_0,
+\qquad p_m\to p\ge64\beta_0.
+$$
+
+The Gaussian interval in (54.4) therefore has positive mass in each null law.
+
+Fix small $z>0$. In null row $i$ set
+
+$$
+U=g_{1,m}(K_1-dt_{i1,m}),\quad
+Q=1_{\{|U|\le zn/2\}},\quad
+a=e^{nc_1}S_1e^{-dg_{1,m}t_{i1,m}},\quad B=e^{nc_2}X_2 .
+$$
+
+The block mixture is $(ae^{-U}+B)/2$. Applying (54.8) with $b=dt_{i1,m}-zn/(2g_{1,m})$ gives, on every block of $S_m$,
+
+$$
+\begin{aligned}
+QBQ/a
+&\le \exp\!\left(n[H_{i1,m}-J_m-r-D_{i,m}^{\rm tilt}
++\zeta z/(2g_{1,m})]\right)Q\\
+&\le e^{-n\beta_0}Q
+\end{aligned}
+\tag{54.9}
+$$
+
+uniformly in both rows and $|r|\le A$. Here $H_{i1,m}-J_m<2\beta_0$, $-r\le4\beta_0$, $D_{i,m}^{\rm tilt}\ge8\beta_0$, and $\zeta z/(2g_{1,m})\le\beta_0$ eventually if $z\le\beta_0g_1/\zeta$.
+
+The finite leakage estimate of §51 only requires $QBQ\le aQ$:
+
+$$
+\operatorname{Tr}\xi\,1_{\{|\log a-\log((ae^{-U}+B)/2)|>w\}}
+\le\frac{16\operatorname{Tr}(\xi U^2)}{w^2}+6e^{-w/2},
+\quad Q=1_{\{|U|\le w/2\}} .
+\tag{54.10}
+$$
+
+For clarity, the lower spectral tail has squared overlap with $Q$ at most $2e^{-w/2}$ because the mixture is at least $ae^{-w/2}Q/2$. For the upper tail, functional calculus in the mixture followed by compression gives overlap at most $e^{-w/2}$ from
+$Q\Omega Q\le a(e^{w/2}+1)Q/2$. Split each tail times $\sqrt\xi$ through $Q$ and $I-Q$ and use
+$\operatorname{Tr}\xi(I-Q)\le4\operatorname{Tr}(\xi U^2)/w^2$.
+This proves (54.10) without ordering spectral projections of different matrices.
+
+The true null's excitation has a truncated geometric distribution with uniformly bounded first two moments. The rotated spin entries therefore give
+$\operatorname{Tr}(\xi_{i,B}U^2)\le C(1+n)$ uniformly in all blocks. With $w=zn$, the operator score
+
+$$
+\frac{\log R_i-\log\Omega_{m,c,B}-mI}{n}
+$$
+
+concentrates at $Q_{i1,m}-c_1$, outside null mass at most
+$16C(1+n)/(z^2n^2)+6e^{-zn/2}$. Averaging uses $w_i(B)$ and introduces no block-count factor.
+
+Here the limiting sub-CDF is explicitly correlated Gaussian. Put
+
+$$
+\begin{aligned}
+\mu_i&=D_{i2}-D_{i1},&
+v_D&=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12}>0,&
+s_0^2&=\det\Sigma/v_D>0,\\
+b_i(t)&=D_{i1}+\frac{\Sigma_{12}-\Sigma_{11}}{v_D}(t-\mu_i),&
+\ell_i&=p-2\beta_0+h_{i2}-h_{i1},&
+u_i&=p-\beta_0+h_{i2}-h_{i1},
+\end{aligned}
+$$
+
+and let $f_i$ be the $N(\mu_i,v_D)$ density. Conditioning on $W_{i2}-W_{i1}=t$ gives
+
+$$
+T_i(x_1)=\int_{\ell_i}^{u_i}
+\Phi\!\left(\frac{x_1-b_i(t)}{s_0}\right)f_i(t)\,dt .
+\tag{54.11}
+$$
+
+Its derivative is positive and bounded by $1/(\sqrt{2\pi}s_0)$. Joint block convergence, zero Gaussian boundary masses, and convergence of sector masses give uniform scalar sub-CDF convergence on the entire real threshold line. The spectral sandwich with fixed $z$, followed by $z\downarrow0$, gives the same convergence for the weighted operator sub-CDFs, uniformly in $|r|\le A$.
+
+For the testing step, in each block of $S_m$ take the union of the two null branches
+
+$$
+1_{\{\log R_i-\log\Omega_{m,c,B}
+\ge L+\log(4(m+1))\}},\qquad i=1,2 .
+$$
+
+They commute because they are spectral projections of the same matrix. Each branch has mixture cost at most $e^{-L}/4$, using $d+1\le m+1$ and $\sum_Bv_BR_i\le1$. The common union has mixture cost at most $e^{-L}/2$, and (54.7) gives each required actual cost at most $e^{-L-nc_j}$. Its rejection under row $i$ is bounded by that row's own branch sub-CDF.
+
+Conversely let $T$ satisfy both costs. In each retained block let $P$ be the spectral projection of $\log R_i-\log\Omega_{m,c,B}\le L-u$. Since $\rho_i|_B\le R_i I$ and $\Omega_{m,c,B}\ge R_i e^{-L+u}P$, the total compressed accepted mass $\operatorname{Tr}\rho_i PTP$ is at most $e^{-u}$. A Hilbert–Schmidt split through $P$ and $S_m-P$ bounds total accepted sector mass by
+$\operatorname{Tr}\rho_i(S_m-P)+2e^{-u/2}+e^{-u}$. Thus sector rejection is at least the bad-score sub-CDF minus this error. Taking $u\to\infty$, $u/n\to0$, proves (54.6), including uniformity and both nulls. Central pinching may be applied to arbitrary effects without changing these costs or sector losses.
+
+For a single actual alternative the same moment bound and one-score sandwich give, row by row, the limit $\Pr(S_i,W_{ij}\le x_j)$. For $j=1$ the common spectral union proves the stated two-null single-alternative result. $\square$
+
+At equal budgets the central-band law was already proved in §51. The extension here is the full shared unequal-budget strip $|x_1-x_2|\le4\beta_0$, with its physical weights and one unchanged band.
+

@@ -1,0 +1,24 @@
+## 55. An enlarged shared sector and a strict full-risk bound
+
+Fix the same $A\le4\beta_0$ and any fixed $\eta>0$. Use the §50 tails
+
+$$
+E_m^+=\{J_m>p_m+A+\eta\},\quad
+E_m^-=\{J_m<-q_m-A-\eta\},\quad
+F_m=E_m^+\cup E_m^-\cup S_m .
+\tag{55.1}
+$$
+
+These three events of whole blocks are disjoint and independent of the thresholds. Put $q=\max_i h_{i2}$ and
+
+$$
+\begin{aligned}
+E_i^+&=\{J_i>p+A+\eta\},&
+E_i^-&=\{J_i<-q-A-\eta\},&
+F_i&=E_i^+\cup E_i^-\cup S_i,\\
+e_i&=\Pr(E_i^+\cup E_i^-),&
+G_i(x_1,x_2)&=\Pr(E_i^+,W_{i1}\le x_1)
++\Pr(E_i^-,W_{i2}\le x_2).
+\end{aligned}
+$$
+

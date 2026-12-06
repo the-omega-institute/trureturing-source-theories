@@ -1,0 +1,70 @@
+**proposition 56.1 (Physical binary phase boundary).** Under the original choice of sufficiently small fixed $a$ and the original finite-$M$ conditions, the actual two-null single-alternative coefficients are
+
+$$
+x_j^{\rm bin}(\epsilon,\gamma)
+=\gamma\ell_j+s_j\Phi^{-1}(\epsilon),
+\quad
+s_2>s_1,\qquad
+\delta_\ell:=\ell_2-\ell_1>0 .
+\tag{56.2}
+$$
+
+Thus for every fixed $\epsilon\in(0,1/2)$,
+
+$$
+\begin{aligned}
+\gamma_c(\epsilon)
+&=-\frac{(s_2-s_1)\Phi^{-1}(\epsilon)}{\delta_\ell}>0,\\
+0<\gamma<\gamma_c(\epsilon)&:
+\quad x_2^{\rm bin}<x_1^{\rm bin},\\
+\gamma>\gamma_c(\epsilon)&:
+\quad x_1^{\rm bin}<x_2^{\rm bin}.
+\end{aligned}
+\tag{56.3}
+$$
+
+For $\epsilon\ge1/2$, label 1 has the smaller binary coefficient for every $\gamma>0$. Equality at $\gamma_c$ concerns the second-order coefficients; it does not assert an exact finite-copy tie.
+
+For any actual calibrated even-cut sequence with $\sqrt m\,\kappa_m^2\to\gamma\in(0,\infty)$ and
+
+$$
+d_m=N_m-4-\frac{\log m}{8\log(1/y)}\longrightarrow d,
+$$
+
+the physical relation and crossover offset are
+
+$$
+\gamma=c_*^2e^{-4\log(1/y)d},\qquad
+d_c(\epsilon)=\frac{\log(c_*^2/\gamma_c(\epsilon))}
+{4\log(1/y)} .
+\tag{56.4}
+$$
+
+For $\epsilon<1/2$, shallower offsets $d<d_c$ make label 1 binary least favorable, and deeper offsets $d>d_c$ make label 2 binary least favorable.
+
+Proof. Homogeneity of the complete actual offset (54.1) gives $L_{1j}(\gamma)=\gamma\ell_j$. The exact binary laws with row 1 binding were proved in §41 and §47. Their physical sign calculation gives
+
+$$
+\begin{aligned}
+s_2^2-s_1^2&=\tfrac23V\Delta a^3+O(a^4)>0,\\
+E_1&=-\Delta a+O(a^2),\qquad E_2=\Delta a+O(a^2),\\
+D_*^2(\ell_2-\ell_1)
+&=\Delta(K_R-K_G)(4K_R+2g\tau)a^3+O(a^4)>0 .
+\end{aligned}
+\tag{56.5}
+$$
+
+Here $K_R<K_G<0$ are the actual first-pole inverse-chart slopes. If $K_0=K_G-K_R>0$ and $u=g/2$, the allowed $\tau$ satisfies
+$g\tau<2K_0<2|K_R|$: the nontrivial inequality reduces to $u^2<\sinh^2u$. Both factors in the final leading coefficient of (56.5) are negative. These are the already-established physical signs of §47, not freely chosen covariances.
+
+Subtracting the two coefficients in (56.2) gives
+$\gamma\delta_\ell+(s_2-s_1)\Phi^{-1}(\epsilon)$, proving (56.3).
+Equivalently the established error-level crossing is
+$\epsilon_c(\gamma)=\Phi(-\gamma\delta_\ell/(s_2-s_1))<1/2$.
+Finally $\sqrt m\,q_N^2=\exp[-4\log(1/y)d_m]$ and
+$\kappa_m\sim c_*q_N$ prove (56.4). $\square$
+
+Cut positions are integers. These offset statements concern actual sequences with the stated limits; the original rounded construction realizes each prescribed positive $\gamma$. On any fixed compact interval of positive $\gamma$, one sufficiently large finite $M$ can be chosen before calibration for all original binary and compound conditions, since their angular offsets and mean corrections are linear in $\gamma$ and bounded there. There is no assertion of a fixed $M$ working for unbounded $\gamma$.
+
+Only the cut/copy calibration and diagonal occupations vary. The uncut orbital axes stay fixed. The smaller single-alternative coefficient defines the binary least-favorable label here; it does not permit removal of the other label from the compound problem. The strict full-problem deletion gains and activity of both costs remain those proved in §§40–47.
+

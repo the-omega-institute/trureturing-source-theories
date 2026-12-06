@@ -1,0 +1,70 @@
+**theorem 52.1 (Physical identity-transport iff).** Let $m\to\infty$ and $N_m\to\infty$, with arbitrary row parameters in the fixed compact inverse collar. Compare each cut label with its uncut label at the same row parameters, and include both Gibbs inputs, both ordinary Petz returns, and the reference. If $B_m$ is the maximum operator-norm difference of their observed covariances, then, eventually,
+
+$$
+c_0q_{N_m}\le B_m\le C_0q_{N_m}
+\tag{52.4}
+$$
+
+for fixed $c_0,C_0>0$. Consequently uniform identity transport of all decision rules, losses in $[0,1]$, and priors on these five labels holds if and only if
+
+$$
+\boxed{\sqrt m\,y^{2(N_m-4)}\longrightarrow0
+\quad\Longleftrightarrow\quad
+N_m-4-\frac{\log m}{4\log(1/y)}\longrightarrow+\infty.}
+\tag{52.5}
+$$
+
+Equivalently, the maximum five-label product trace distance tends to zero. If $\sqrt m\,q_{N_m}\to\infty$, that maximum tends to one. No parity or monotonicity hypothesis on the cuts is needed.
+
+Proof. Proposition 30.1 gives the full physical-site matrix expansion, uniformly on the compact collar,
+
+$$
+K_G^N-K_G=(-1)^\ell q_N\,2\operatorname{Re}(ic\,ww^{\mathsf T})+o(q_N),
+\quad
+K_R^N-K_R=(-1)^\ell q_N\,2\operatorname{Re}(ic\,vv^{\mathsf T})+o(q_N),
+\tag{52.6}
+$$
+
+where, at $z=i\pi$,
+
+$$
+\begin{aligned}
+G&=J^{\mathsf T}(z-H_0)^{-1}J,&U&=Ge_4,&M_W&=W(I-GW)^{-1},\\
+L&=O^{\mathsf T}T(z-H_0)^{-1}J,&
+w&=O^{\mathsf T}J(I+GM_W)U,&
+v&=O^{\mathsf T}JU+LM_WU .
+\end{aligned}
+$$
+
+The recovered coefficient retains the direct reference contribution and both transfer variations. It is the coefficient of the actual cut-reference Petz formula. This proves the upper bound in (52.4), with the reference covered by $W=0$.
+
+For the lower bound, §6 supplies
+
+$$
+(D_N-D)_{12}=(-1)^{\ell+1}C_{\rm ref}q_N(1+o(1)),
+\quad
+C_{\rm ref}=
+\frac{2s^2\pi t^4y(1+y^2)}
+     {[\det\mathcal K(i\pi)]^2}>0,
+\tag{52.7}
+$$
+
+where $\mathcal K(z)=zI_4-H_4-s^2m_\infty(z)E_{44}$. Both reference site diagonals are exactly $1/2$. This fixed reference coefficient cannot be cancelled by changing input row parameters, so it proves the lower bound.
+
+On a fixed faithful density set, root fidelity satisfies
+$c\|\rho-\sigma\|_2^2\le1-F(\rho,\sigma)\le C\|\rho-\sigma\|_2^2$.
+For the upper bound use smoothness of square root and
+$F\ge\operatorname{Tr}\sqrt\rho\sqrt\sigma$; for the lower bound use
+$D_{\rm tr}\le\sqrt{1-F^2}$. The map (52.2) is Lipschitz on this set and has a Lipschitz inverse by bounded occupation expectations. Root fidelity is multiplicative, and
+
+$$
+1-F(\rho,\sigma)^m
+\le D_{\rm tr}(\rho^{\otimes m},\sigma^{\otimes m})
+\le\sqrt{1-F(\rho,\sigma)^{2m}},
+\qquad D_{\rm tr}=\tfrac12\|\rho-\sigma\|_1.
+$$
+
+These bounds and (52.4) prove the vanishing criterion and the divergence assertion. If $\sqrt m q_{N_m}$ fails to vanish, a subsequence bounded below already excludes convergence of the reference distance to zero. Integrating any bounded decision loss against a POVM gives an effect for each label; conversely two-outcome decisions and singleton priors recover the effect supremum. This establishes the asserted equivalence with identity transport. Taking logarithms gives (52.5). $\square$
+
+The improvement over §6 is sufficiency at the exact physical rate, obtained from the complete Petz first-pole expansion. The larger walk-bound expression $(12t)^{2(N-4)}$ is not substituted for $q_N$.
+

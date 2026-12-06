@@ -1,0 +1,19 @@
+## 57. Attribution, independent audit and remaining scope
+
+The original logit directions $(1,0),(1,1)$ have, on even cuts,
+
+$$
+B_2<A_2<B_1<A_1<0,
+$$
+
+with binding null row 2. This is the deletion-only angle theorem of §§29–35, already established before this append. The transverse tie used in §§54–56 instead has
+$B_1<B_2<\min_iA_i<0$ and binding row 1. These are different tied physical constructions, both with diagonal uncut targets. Their different orderings are compatible. The rescaled inverse and signed slopes in §§30–31 and §§37–38 already account for the original deletion-angle question. They are not new results of this append.
+
+The new deductions are the exact physical sufficiency and boundary transition in §52, the complete actual-entropy drift criterion in §53, the unequal-budget central-band extension in §54, the corresponding enlarged-sector law and strict bound in §55, and the cutoff/coherence form of the established error-level switch in §56. The equal-budget central-band operator reverse and strict bound were already in §51. The finite first-pole, calibration, block CLT and binary testing results are inherited analytic inputs.
+
+The authored source note is ../jacobi/proof.txt in the research delivery, 30,757 bytes, SHA-256 4ca9112c0c0af8f2467638a85ab6c3c6cdd9e22ef680af3d3deceb2e4b3f0e23. The pinned Theory manuscript has 287,253 bytes, SHA-256 98b7064c5cccaf24c96432307576f4b2f77f1ed42651a3489a9da227765b4c08. Main-library endpoint-transfer, operator-mean, reversibility and physical-Petz-variation sources were inspected as structural precedents; they do not provide a kernel verification of these asymptotic claims.
+
+This independent audit used exact local commit-object reads, checked the full cut-reference formula and entropy differential, the physical scale conversions, the weighted compression margin, spectral overlap bounds, uniform Gaussian sub-CDF and common-effect testing arguments, and rowwise sector activity. Native lightweight algebra and finite count-space checks are recorded in the accompanying terminal result. They support the displayed finite identities and transitions; they do not instantiate the small-hopping physical inverse or replace the analytic proofs. There was no new external research or literature-novelty claim in this audit.
+
+The remaining central strip, its unrestricted arithmetic-mixture spectrum, and the exact full critical compound coefficient are not evaluated. The sector losses remain unnormalized throughout, and the full-risk claim is the strict upper-bound improvement (55.3). No new Lean/kernel acceptance, numerical physical realization, full-sequence convergence of the unrestricted critical optimum, or global classical Gaussian replacement is asserted.
+
