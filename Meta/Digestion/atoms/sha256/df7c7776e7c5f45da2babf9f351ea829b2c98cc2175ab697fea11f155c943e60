@@ -1,0 +1,17 @@
+**Theorem 392.1 (A quantitative full-rank orientation bound).**
+For every such parameter and complex frame, the actual deficit satisfies
+$$
+ T[\Delta(\rho)-\Delta(\rho_0)]
+ \ge\frac{15130223}{8947848}(2-a)d(U)\ge0,
+ \qquad
+ \Delta(\rho)\ge0 .
+\tag{392.1}
+$$
+Equality in $\Delta(\rho)\ge0$ holds exactly at $\rho=D$. At $a=1$,
+$$
+ \Delta(\rho)\ge\frac{14119551}{5113056\cdot36873}\,d(U).
+\tag{392.2}
+$$
+Every member with $a>0$ has full rank. The orbit allows all three
+complex coherences in the $00,01,10$ block.
+

@@ -1,0 +1,40 @@
+**Proposition 395.1 (A coherent opening in the residual spectral box).**
+For a real $x$ and a unit phase $h$, let $R_{ij}(x,h)$ act as the
+identity off coordinates $i,j$ and there use the matrix
+$$
+\begin{pmatrix}
+ (1-x^2)/(1+x^2)&-2x\overline h/(1+x^2)\\
+ 2xh/(1+x^2)&(1-x^2)/(1+x^2)
+\end{pmatrix}.
+$$
+The path $U(a)=R_{01}(a/200,1)R_{02}(a/4,1)R_{12}(a/200,i)$
+opens the vacuum from the no-vacuum state at $a=0$ and satisfies
+(392.1) on the entire interval. At $a=1$ the state is faithful
+with normalized ordered root ratios $(2,1,1/8,1/16)$. Its
+distance in full trace norm from every no-vacuum state exceeds
+$1654/10^7$, and a nonzero imaginary product of its three
+coherences prevents a real form by diagonal rephasing.
+
+Proof. At zero the rotations are identities. At $a=1$ the first
+and third rotations have cosine and sine
+$(39999/40001,400/40001)$ and the second has $(15/17,8/17)$.
+Direct Gaussian-rational multiplication gives
+$$
+ \rho_{00}=\frac{2256717812247260160737}{27282848434334156218176297},
+ \qquad
+ \Im(\rho_{01}\rho_{12}\rho_{20})
+ =-\frac{5697478670938880000000}{66540291317437980610800858523573}.
+$$
+The two-outcome vacuum measurement gives distance at least
+$2\rho_{00}>1654/10^7$. These ordered roots lie in the residual
+box of Continuation III, §136, with small-root ratio $1/2$.
+They lie below the lower slab endpoint of Continuation V, §365.
+Since $a=1$ is isospectral with $D$, the Gibbs field difference
+in (393.2) gives the exact entropy penalty of this witness.
+
+For every $a>0$, $X=D^{-1/6}\rho^{1/3}D^{-1/6}$ is a positive
+invertible observable. Proposition 389.1 gives
+$\mathcal D(X)=\Delta(\rho)$ for this normalization, with the
+unhalved original energy. Positive rescaling multiplies that
+deficit by the cube of the scale.
+

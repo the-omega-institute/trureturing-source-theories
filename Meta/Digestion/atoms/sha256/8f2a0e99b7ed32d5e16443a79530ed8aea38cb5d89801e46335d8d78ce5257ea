@@ -1,0 +1,54 @@
+**Proposition 394.1 (Bernstein bounds on the twenty orientation terms).**
+The exceptional entries of (393.4) are
+$$
+\begin{aligned}
+ C_{00}&=0,\\
+ C_{05}&=(2-a)(16252799a^2+22063166a+60520892)/11930464,\\
+ C_{55}&=(2-a)(7304951a^2+22063166a+96312284)/5965232 .
+\end{aligned}
+$$
+For the other eighteen, the minimum of the four degree-three
+Bernstein coefficients in $a/2$ is given below. Each listed pair
+uses the same value.
+$$
+\begin{array}{c|l}
+\text{minimum}&(i,j)\\ \hline
+987721545/213044 &(0,1),(0,4),(1,5),(4,5)\\
+391892286/53261 &(0,2),(0,3),(2,5),(3,5)\\
+987721545/106522 &(1,1),(1,4),(4,4)\\
+120453753/12532 &(1,2),(1,3),(2,4),(3,4)\\
+811853340/53261 &(2,2),(2,3),(3,3)
+\end{array}
+\tag{394.1}
+$$
+At $a=1$ the minimum of the twenty entries other than $C_{00}$
+equals $14119551/1704352$.
+
+Proof. These are rational substitutions of the six triples
+$(a,16,2),(a,2,16),(16,a,2),(16,2,a),(2,a,16),(2,16,a)$ in
+(393.1) and (393.4). For a power vector $(p_0,p_1,p_2,p_3)$ in
+$a$ the four coefficients, in increasing order, are
+$$
+ p_0,\quad p_0+\tfrac23 p_1,\quad
+ p_0+\tfrac43p_1+\tfrac43p_2,\quad
+ p_0+2p_1+4p_2+8p_3 .
+$$
+Expansion in the Bernstein basis reconstructs each polynomial.
+Evaluation of the same power vectors at one gives the stated
+minimum, attained by $C_{05}$. The exact replay verifies the
+polarization identities, all 84 coefficients and the backward
+reconstruction.
+
+Proof of Theorem 392.1. Put $k=15130223/2982616$. The exceptional
+factorizations and (394.1) give $C_{ij}\ge k(2-a)$ for
+$(i,j)\ne(0,0)$. The nonnegative Bernstein basis sums to
+one on $[0,1]$. Equation (393.3) is thus at least
+$k(2-a)(1-z_0^2)$, and $d(U)\le3(1-z_0)\le3(1-z_0^2)$.
+At $a=1$ use the stated minimum in place of $k(2-a)$ to
+obtain (392.2). Continuation III, Lemma 143.1, supplies the
+strict tensorized diagonal inequality for $\rho_0$, including
+boundary laws. Its coefficient exceeds $\alpha$, so the
+diagonal deficit is positive when $a\ne1$. At $a=1$,
+$d(U)=0$ implies $P=I$ and $\rho=D$. This proves equality and
+includes the endpoint $a=2$.
+

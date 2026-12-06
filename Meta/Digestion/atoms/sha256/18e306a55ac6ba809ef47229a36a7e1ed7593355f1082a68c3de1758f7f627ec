@@ -1,0 +1,37 @@
+**Lemma 393.1 (Exact CAR moment reduction).** Let
+$b_i=A_{ii}$, $c_i=(A^2)_{ii}$ and $m_i=(A^3)_{ii}$ for $i=0,1,2$,
+and put $W=m_0+m_1$, $Q=m_0+m_2$. The unnormalized mode energies are
+$$
+\begin{aligned}
+ T E_w(\rho)
+ &=\frac14\bigl[T+7W-4(c_0 b_2+32c_1)-2(b_0c_2+1024 b_1)\bigr],\\
+ T E_c(\rho)
+ &=\frac9{16388}\bigl[T+4095Q-256(c_0b_1+32 c_2)
+                          -16(b_0c_1+1024 b_2)\bigr].
+\end{aligned}
+\tag{393.1}
+$$
+Write $F(U,a)=T[E_w(\rho)+E_c(\rho)]
+-(765/1456)W-(765/364)Q$. Then
+$$
+ T[\Delta(\rho)-\Delta(\rho_0)]=F(U,a)-F(I,a).
+\tag{393.2}
+$$
+
+Proof. In the literal signed formula the two directed mixed terms
+of mode $t$ are
+$\operatorname{Tr}(Y^2 JYJ^*)$ and
+$\operatorname{Tr}(YJY^2J^*)$, with coefficients
+$-t^2$ and $-t$. Every cross term between the two matrix units of
+either jump contains an entry joining the scalar $11$ block to
+the other block, so it vanishes. The two occupation moments and
+the diagonal mixed terms give (393.1). For example, the cold
+mixed terms are $c_0b_1+32c_2$ and $b_0c_1+1024b_2$.
+The states are isospectral and
+$$
+ \operatorname{Tr}(Y^3\log D)
+   =(15T-3W-12Q)\log2-T\log36873 .
+$$
+In the difference of full relative entropies only these field
+pairings remain. At $\alpha=255/(1456\log2)$ they give (393.2).
+
