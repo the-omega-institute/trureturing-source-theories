@@ -2784,3 +2784,71 @@ The off-diagonal entry of $\log(Y^2)$ is negative. The diagonal Jensen bound of 
 The supported integral and the earlier uniform coefficient are available in the main repository's PetzSupportedLinearRank and PetzRetainedQubitPairing. An independent GPT Pro audit verified the mixed-basis pairing and the passage from the column estimate to a uniform improvement. The sharper centering bound above gives the displayed rational decrement. The general coefficient-six question remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 738. A centered opposite-pair inequality
+
+Keep the actual finite supported channel of §§727 and 735, with both retained marginals of rank two. Use the mixed bases, the two opposite pairs and the convention that the selected block in each pair lies in the larger-source-eigenvalue column. Write $a,b,h,h',R$ for the pair quantities of §735. In particular the two real cross terms are $hR,h'R$ and $|R|\le ab$. Let $x,y$ be the kernel correlations of the two nonconstant frequencies with zero and let $z$ be their mutual correlation. All three are evaluated with $k(u)=(u/2)/\sinh(u/2)$ and $k(0)=1$.
+
+**Lemma 738.1 (Centered selected-column estimate).** Suppose $x,y\le1/2$. The squared norm of the selected centered endpoint is bounded by $3/2$ times the centered energy of the entire pair.
+
+In the weighted Fourier Hilbert space the centered energy is
+$$
+E_c=2(1-x^2)a^2+(1-y^2)(h^2+h'^2)b^2+2(z-xy)(h+h')R.
+$$
+The selected centered endpoint is $N=(1-x)A_0+(1-y)B_0$. By the logistic Gram factorization of Continuation I §93, $x,y,z$ are Hilbert–Schmidt inner products of three unit rank-one orthogonal projections. If these are $P_0,P_1,P_2$ with $P_0$ for frequency zero, then
+$$
+(x-y)^2\le\|P_1-P_2\|_{\mathrm{op}}^2=1-z.
+$$
+Indeed $x-y$ is the expectation of $P_1-P_2$ on the line of $P_0$. On the span of the last two lines this difference is traceless, and its squared Hilbert–Schmidt norm is $2(1-z)$. Its two possible nonzero eigenvalues are opposite, proving the operator-norm formula. Coincident lines give zero on both sides.
+
+Set
+$$
+\begin{aligned}
+A&=2(1-x)(1+2x),&
+B&=(1-y)(1+5y)/2,&
+C&=3(1-y^2)/2,\\
+r&=3(z-xy),&
+l&=r-2(1-x)(1-y).
+\end{aligned}
+$$
+Expanding the difference gives
+$$
+\tfrac32 E_c-\|N\|_2^2=Aa^2+(Bh^2+Ch'^2)b^2+(lh+rh')R.
+$$
+Here $A,B,C>0$. The exact polynomial identity
+$$
+\begin{aligned}
+4ABC-l^2C-r^2B
+ &= (1-z)F_0+18(1-y)(1+2y)z[1-z-(x-y)^2],\\
+F_0&=18(1-y)[x-(1+2y)x^2-xy^2+2y-2y^3]
+\end{aligned}
+$$
+follows by expanding by powers of $z$. The bracket defining $F_0$ is concave in $x$ on $[0,1/2]$. At zero it is $2y(1-y^2)\ge0$. At $x=1/2$ it equals $1/4+3y/2-y^2/2-2y^3\ge1/4+3y/4$ since $0\le y\le1/2$. The Gram inequality thus gives $l^2/B+r^2/C\le4A$. Weighted Cauchy–Schwarz shows $|lh+rh'|\le 2\sqrt{A(Bh^2+Ch'^2)}$. Using $|R|\le ab$ proves the claim by completing the square. All comparisons are undivided in the energies, so vanishing and coincident cells are included. $\square$
+
+## 739. A uniform upper coefficient of 41/4
+
+**Theorem 739.1 (Uniform rank-two ordinary Petz bound).** For every finite CPTP map with retained reference rank at most two and supported input pair, the actual ordinary Petz full trace error $e$ and Umegaki loss $\Delta$ satisfy
+$$
+e^2\le \frac{41}{4}\Delta.
+$$
+For both retained marginals of rank two the estimate applies in arbitrary source and environment dimensions with no positive joint spectral floor.
+
+Write $c=\max(x,y)$. For $c\le1/2$ let $M$ be the constant mean of the pair in §732. Its selected component has norm at most $\|M\|_2$. Lemma 738.1 and Cauchy–Schwarz give the squared norm of the full selected endpoint at most $(5/2)(\|M\|_2^2+E_c)$. Both full paired energies sum to the supported Fourier integral, bounded by $\Delta$. Hence $\|D_0\|_2^2\le(5/2)\Delta$ for the larger-source column. Also $\|D_0\|_2^2+\|D_1\|_2^2\le K\Delta$, where Theorem 727.1 gives both $K\le K_0=2+1/\sqrt2$ and $K\le(3+c)/(1+c)$.
+
+To use both bounds, put $A_*=5/2$. Suppose $K\le A_*+L$ with $L\ge0$ and $p_1\le P_*$ on a sector where $c\le1/2$. For $\Delta>0$ apply the weighted trace estimate of Lemma 735.1 and let $d=\|D_0\|_2^2/\Delta$. It gives
+$$
+\frac{e}{2\sqrt\Delta}
+\le \sqrt{(1-p_1)d}+\sqrt{p_1(A_*+L-d)}
+\le \sqrt{A_*}+\sqrt{P_*L}.
+$$
+For the second inequality maximize over $0\le d\le A_*$. If $(1-p_1)(A_*+L)\ge A_*$, the maximum is at $A_*$, by the derivative or the monotonicity of the scalar product up to its unconstrained maximizing direction. Otherwise the unconstrained maximum is $\sqrt{A_*+L}$ and $P_*\ge p_1>L/(A_*+L)$. Thus $\sqrt{P_*L}\ge L/\sqrt{A_*+L}\ge\sqrt{A_*+L}-\sqrt{A_*}$. The case $L=0$ follows directly from Cauchy–Schwarz.
+
+For $c\le1/5$, choose $(P_*,L)=(1/1024,21/100)$ since $K_0<271/100$. For $1/5<c\le1/4$ choose $(1/512,1/6)$ from the close-pair coefficient $K\le8/3$. For $1/4<c\le7/25$ choose $(1/400,1/10)$ from $K\le13/5$. The population bounds follow from strict decrease of $k$ on the positive half-line and the comparisons
+$$
+k(\log1024)>1/5,\quad k(\log512)>1/4,\quad k(\log400)>7/25,
+$$
+using $k(\log n)=\sqrt n\log n/(n-1)$, $\log 2>69/100$, $\sqrt{512}>22$, and $\log400>8\log2+1/5$ from $\log(5/4)>1/5$. For example $\log 2>69/100$ follows by retaining the first two positive terms of $2\operatorname{atanh}(1/3)$. Each choice gives $P_*L\le1/3072$. The resulting squared bound is at most $4(791/500+1/55)^2<41/4$, using $\sqrt{5/2}<791/500$ and $\sqrt{1/3072}<1/55$. For $c\ge7/25$, use $4(3+c)/(1+c)\le41/4$ directly. The rank-one source case on the reference support has bound $8\Delta$ by the supported rank-one endpoint estimate used in §736. A rank-one reference forces this case. The supported endpoint bound also handles $\Delta=0$. $\square$
+
+The proof applies the same actual logistic integral as Theorem 736.1. It uses the spectral correlation between two centered phases and the shared endpoint energy budget of the two source columns. A single GPT Pro review checked the polynomial comparison and the spectral split. The unrestricted coefficient-six question remains open.
+
+## 追加锚（本行以下为增补区）

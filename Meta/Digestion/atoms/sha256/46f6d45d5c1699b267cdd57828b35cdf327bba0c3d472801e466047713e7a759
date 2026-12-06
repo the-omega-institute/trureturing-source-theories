@@ -1,0 +1,4 @@
+## 738. A centered opposite-pair inequality
+
+Keep the actual finite supported channel of §§727 and 735, with both retained marginals of rank two. Use the mixed bases, the two opposite pairs and the convention that the selected block in each pair lies in the larger-source-eigenvalue column. Write $a,b,h,h',R$ for the pair quantities of §735. In particular the two real cross terms are $hR,h'R$ and $|R|\le ab$. Let $x,y$ be the kernel correlations of the two nonconstant frequencies with zero and let $z$ be their mutual correlation. All three are evaluated with $k(u)=(u/2)/\sinh(u/2)$ and $k(0)=1$.
+

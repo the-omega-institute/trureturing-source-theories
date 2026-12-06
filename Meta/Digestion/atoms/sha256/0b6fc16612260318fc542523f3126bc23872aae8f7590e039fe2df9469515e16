@@ -1,0 +1,24 @@
+**Theorem 739.1 (Uniform rank-two ordinary Petz bound).** For every finite CPTP map with retained reference rank at most two and supported input pair, the actual ordinary Petz full trace error $e$ and Umegaki loss $\Delta$ satisfy
+$$
+e^2\le \frac{41}{4}\Delta.
+$$
+For both retained marginals of rank two the estimate applies in arbitrary source and environment dimensions with no positive joint spectral floor.
+
+Write $c=\max(x,y)$. For $c\le1/2$ let $M$ be the constant mean of the pair in §732. Its selected component has norm at most $\|M\|_2$. Lemma 738.1 and Cauchy–Schwarz give the squared norm of the full selected endpoint at most $(5/2)(\|M\|_2^2+E_c)$. Both full paired energies sum to the supported Fourier integral, bounded by $\Delta$. Hence $\|D_0\|_2^2\le(5/2)\Delta$ for the larger-source column. Also $\|D_0\|_2^2+\|D_1\|_2^2\le K\Delta$, where Theorem 727.1 gives both $K\le K_0=2+1/\sqrt2$ and $K\le(3+c)/(1+c)$.
+
+To use both bounds, put $A_*=5/2$. Suppose $K\le A_*+L$ with $L\ge0$ and $p_1\le P_*$ on a sector where $c\le1/2$. For $\Delta>0$ apply the weighted trace estimate of Lemma 735.1 and let $d=\|D_0\|_2^2/\Delta$. It gives
+$$
+\frac{e}{2\sqrt\Delta}
+\le \sqrt{(1-p_1)d}+\sqrt{p_1(A_*+L-d)}
+\le \sqrt{A_*}+\sqrt{P_*L}.
+$$
+For the second inequality maximize over $0\le d\le A_*$. If $(1-p_1)(A_*+L)\ge A_*$, the maximum is at $A_*$, by the derivative or the monotonicity of the scalar product up to its unconstrained maximizing direction. Otherwise the unconstrained maximum is $\sqrt{A_*+L}$ and $P_*\ge p_1>L/(A_*+L)$. Thus $\sqrt{P_*L}\ge L/\sqrt{A_*+L}\ge\sqrt{A_*+L}-\sqrt{A_*}$. The case $L=0$ follows directly from Cauchy–Schwarz.
+
+For $c\le1/5$, choose $(P_*,L)=(1/1024,21/100)$ since $K_0<271/100$. For $1/5<c\le1/4$ choose $(1/512,1/6)$ from the close-pair coefficient $K\le8/3$. For $1/4<c\le7/25$ choose $(1/400,1/10)$ from $K\le13/5$. The population bounds follow from strict decrease of $k$ on the positive half-line and the comparisons
+$$
+k(\log1024)>1/5,\quad k(\log512)>1/4,\quad k(\log400)>7/25,
+$$
+using $k(\log n)=\sqrt n\log n/(n-1)$, $\log 2>69/100$, $\sqrt{512}>22$, and $\log400>8\log2+1/5$ from $\log(5/4)>1/5$. For example $\log 2>69/100$ follows by retaining the first two positive terms of $2\operatorname{atanh}(1/3)$. Each choice gives $P_*L\le1/3072$. The resulting squared bound is at most $4(791/500+1/55)^2<41/4$, using $\sqrt{5/2}<791/500$ and $\sqrt{1/3072}<1/55$. For $c\ge7/25$, use $4(3+c)/(1+c)\le41/4$ directly. The rank-one source case on the reference support has bound $8\Delta$ by the supported rank-one endpoint estimate used in §736. A rank-one reference forces this case. The supported endpoint bound also handles $\Delta=0$. $\square$
+
+The proof applies the same actual logistic integral as Theorem 736.1. It uses the spectral correlation between two centered phases and the shared endpoint energy budget of the two source columns. A single GPT Pro review checked the polynomial comparison and the spectral split. The unrestricted coefficient-six question remains open.
+
