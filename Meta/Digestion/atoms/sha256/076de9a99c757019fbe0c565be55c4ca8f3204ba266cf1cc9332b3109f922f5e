@@ -1,0 +1,91 @@
+## 52. Physical paths attaining each power and the critical logarithm
+
+**Theorem 52.1.**
+All three rates of Theorem 51.1 have matching lower orders
+along some joint volume/time sequences on actual simple
+connected paths of unit masses and maximal degree two,
+satisfying the displayed weak-tail condition with a fixed
+constant $A$ in their respective exponent ranges.
+
+For $0<\gamma<1$, pick $\eta_j\downarrow0$ with $0<\eta_j<1$,
+set $L_j=\lceil\eta_j^{-\gamma}\rceil$, select integers
+$K_j\to\infty$ with $K_j\ge2$, and use a path formed by
+$K_j$ blocks of $L_j$ vertices joined by one conductance
+$\eta_j$ edge between consecutive blocks. Every internal
+edge of a block has conductance one. The graph has
+$n_j=K_jL_j$ vertices. For every $0<u\le1$ the non-loop
+weak edge count is zero when $u\le\eta_j$ and otherwise
+at most $K_j$, so its density is at most
+$1/L_j\le\eta_j^\gamma\le u^\gamma$.
+
+On the $K_j$-dimensional space of vertex functions constant
+on each block, the original energy is
+$\eta_j\sum_{a=1}^{K_j-1}|x_{a+1}-x_a|^2
+\le4\eta_j\sum_a|x_a|^2$ and the mass norm square is
+$L_j\sum_a|x_a|^2$. Hence at least $K_j-1$ positive
+eigenvalues are at most $\epsilon_j=4\eta_j/L_j$.
+With $t_j=L_j/(4\eta_j)$, the heat excess per vertex
+is at least $e^{-1}(K_j-1)/(K_jL_j)$.
+Since $L_j\asymp\eta_j^{-\gamma}$, these are respectively
+$\gtrsim\epsilon_j^{\gamma/(1+\gamma)}$ and
+$\gtrsim t_j^{-\gamma/(1+\gamma)}$.
+
+For $\gamma=1$, take integers $L_j\to\infty$ with $L_j\ge2$
+and $K_j\to\infty$ with $K_j\ge2$. Form a simple path
+with $K_j$ disjoint consecutive plateau paths of exactly
+$L_j$ vertices each, all plateau internal edges of
+conductance one. Join successive plateaus by a connector
+path with exactly $L_j$ edges of weights
+$1/L_j,2/L_j,\ldots,L_j/L_j$ in that order, using
+$L_j-1$ new interior vertices per connector. Each vertex
+has mass one. Thus
+
+$$
+n_j=K_j L_j+(K_j-1)(L_j-1)\le 2K_j L_j .
+$$
+
+For $0<u\le1$, each connector has at most $uL_j$
+edges strictly below $u$, and plateau edges do not
+contribute. The total count is at most
+$(K_j-1)uL_j\le u n_j$, proving the same tail bound
+with $\gamma=1,A=1$. Each connector's actual resistance
+is $R_j=L_j H_{L_j}$, $H_L=\sum_{m=1}^L1/m$.
+
+For arbitrary coarse values $x_1,\ldots,x_{K_j}$ give
+the plateau vertices their respective constants, and
+interpolate on every connector linearly with cumulative
+physical resistance between its two endpoint values.
+The edge increments are proportional to the edge
+resistances, so the energy on the connector is exactly
+$|x_{a+1}-x_a|^2/R_j$. The original full mass norm square
+is at least $L_j\sum_a|x_a|^2$ from the plateau vertices
+alone. The resulting linear subspace is injective of
+dimension $K_j$, with every quotient at most
+$4/(L_j^2 H_{L_j})$. By min-max at least $K_j-1$
+positive eigenvalues are below or equal to
+$\epsilon_j=4/(L_j^2H_{L_j})$. Their normalized count
+is at least $(K_j-1)/(2K_jL_j)\ge1/(4L_j)$.
+Since $H_L\asymp\log L$ and
+$\log(e/\epsilon_j)\asymp\log L_j$, this is
+$\gtrsim\sqrt{\epsilon_j\log(e/\epsilon_j)}$.
+Set $t_j=1/\epsilon_j$. The heat excess is at least
+$e^{-1}/(4L_j)\gtrsim\sqrt{\log(et_j)/t_j}$.
+
+For $\gamma>1$ the ordinary unit-weight path of §42 has
+no edges strictly below any $u\le1$, so it satisfies the
+tail condition for every $\gamma$. Its explicit path
+eigenvalues give the matching count at joint volumes
+large compared to $\epsilon^{-1/2}$ and the matching
+heat lower bound at volumes large compared to $\sqrt t$,
+as in the proof of Theorem 42.1. This completes the
+matching examples. The positive Hodge heat excess in
+degree one is identical on every example.
+
+The theorem controls the separate Hodge positive heat mass
+from the actual distribution of small edge conductances.
+For $0<\gamma<1$ and at the critical $\gamma=1$ it
+exhibits the obstruction on simple positive paths with no
+artificial edges, grounds or added components. It also
+strengthens the generic weak-cut optimization of §45
+by retaining total physical resistance.
+

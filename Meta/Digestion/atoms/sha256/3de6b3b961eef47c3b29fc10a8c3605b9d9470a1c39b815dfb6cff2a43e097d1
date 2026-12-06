@@ -1,0 +1,9 @@
+## 49. Weighted physical resistance and low-spectrum counting
+
+Use the actual weighted graph, degree-zero and degree-one positive
+spectrum conventions of §§41–48 of
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md, especially the
+weak-fragmentation bounds just published at Theory #559.
+We strengthen the uniform heat rate using the sum of physical
+edge resistances, then derive sharp bounds for conductance tails.
+

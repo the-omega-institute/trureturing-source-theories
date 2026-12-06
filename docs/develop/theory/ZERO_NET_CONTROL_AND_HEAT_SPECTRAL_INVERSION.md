@@ -3750,3 +3750,353 @@ ordinary proofs for the physical graph complex, awaiting kernel
 formalization.
 
 ## 追加锚（本行以下为增补区）
+
+## 49. Weighted physical resistance and low-spectrum counting
+
+Use the actual weighted graph, degree-zero and degree-one positive
+spectrum conventions of §§41–48 of
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md, especially the
+weak-fragmentation bounds just published at Theory #559.
+We strengthen the uniform heat rate using the sum of physical
+edge resistances, then derive sharp bounds for conductance tails.
+
+**Lemma 49.1 (Weighted path low-spectrum bound).**
+Let a finite physical path have positive masses on its vertices,
+total mass $M$, positive conductance on each edge, and total
+edge resistance $R=\sum_e 1/c_e$. For a path with at least
+one edge,
+
+$$
+N^+(\epsilon)\le 5\sqrt{MR\epsilon},\qquad \epsilon>0 .
+$$
+
+Here zero modes are excluded. A one-vertex path has zero positive
+count.
+
+Proof. Write its vertices in path order $1,\ldots,L$. For an integer
+$k\ge1$, choose a finite set of vertices $S$ as follows.
+Include both endpoints. For every interior level $jM/k$,
+$1\le j\le k-1$, of the cumulative mass
+$M_i=\sum_{a\le i}m_a$, include the first vertex at which the
+level is reached or passed. For every interior level $jR/k$ of the
+cumulative resistance $R_i=\sum_{a<i}1/c_{a,a+1}$, include both
+vertices of the edge whose left cumulative value is strictly
+below the level and whose right value reaches or passes it.
+This gives at most $3(k-1)+2=3k-1$ vertices, including
+coincidences only once.
+
+Between consecutive selected vertices $a<b$, any nonempty unsensed
+interior has total mass at most $M/k$. Otherwise $(M_a,M_{b-1}]$
+would contain an interior grid mass level and its first reached
+vertex would be unsensed, which contradicts the construction.
+Its full path segment, including the adjacent edges to the
+two selected endpoints, has total resistance at most $R/k$:
+otherwise an interior grid level lies strictly inside $(R_a,R_b)$.
+The crossing edge and both its endpoints would force an additional
+selected vertex inside the nonempty interior. If a segment consists of a single
+edge it has no unsensed mass and needs no estimate.
+
+Let a function $x$ vanish on every vertex of $S$. By telescoping
+from the left selected endpoint and Cauchy–Schwarz with the
+actual resistance/conductance factors, for every unsensed
+vertex of a segment $I$,
+
+$$
+|x_v|^2\le (R/k)\mathcal E_I(x).
+$$
+
+Multiplying by its physical mass and summing first within each
+segment and then across the disjoint edge segments gives
+
+$$
+\sum_v m_v|x_v|^2\le (MR/k^2)\mathcal E(x).
+$$
+
+Thus if $\epsilon<k^2/(MR)$, the spectral subspace of eigenvalues
+at most $\epsilon$, including zero, has dimension at most
+$|S|$. Otherwise its intersection with the $|S|$ zero-coordinate
+conditions would contain a nonzero vector contradicting this
+Rayleigh bound.
+
+For a connected path the weighted variance identity also gives
+the elementary gap
+
+$$
+\begin{aligned}
+\sum_i m_i|x_i-\bar x|^2
+&=\frac{1}{2M}\sum_{i,j}m_i m_j |x_i-x_j|^2\\
+&\le \frac{MR}{2}\mathcal E(x),\qquad
+\bar x=M^{-1}\sum_i m_i x_i .
+\end{aligned}
+$$
+
+Indeed the resistance of the path between $i,j$ is at most $R$,
+and weighted Cauchy–Schwarz bounds their squared difference
+by $R\mathcal E(x)$. This gives no positive eigenvalues
+at $\epsilon<2/(MR)$ and in particular when
+$\sqrt{MR\epsilon}<1$.
+
+For the other values choose
+$k=\lfloor\sqrt{MR\epsilon}\rfloor+1$.
+The previous dimension bound gives the positive count at most
+$3k-2\le 3\sqrt{MR\epsilon}+1\le 4\sqrt{MR\epsilon}$
+when the square root is at least one. The stated bound with
+constant five follows uniformly.
+
+## 50. Graph spanning-forest resistance bound
+
+**Theorem 50.1.**
+Let each vertex mass of an arbitrary finite weighted graph
+be at most $m_*$. Select a spanning tree in each component
+with at least two vertices, and let $R_{\rm tree}$ be the sum
+of all physical edge resistances on this forest. Then
+
+$$
+N_G^+(\epsilon)\le 5\sqrt{8m_* n R_{\rm tree}\epsilon}.
+$$
+
+Proof. For a component of $N$ vertices use the actual
+depth-first tree walk of §41, repeating every tree edge twice.
+The comparison path is built from the physical spanning walk.
+This time give the walk path copy of vertex $v$ the original
+mass $m_v$ and give every traversed edge its original
+conductance. The total path mass is at most $(2N-1)m_*$
+and its total resistance is twice the component tree resistance.
+The lift of a physical vertex function by copying all visits
+is injective, and its energy is twice the tree energy, at most
+twice the original graph energy. Its mass norm is at least
+the physical mass norm because every vertex occurs.
+Thus lifting the first $k$ physical eigenspace gives
+$\lambda_k(P)\le 2\lambda_k(G)$ for every allowed $k$.
+Both path and original component have one zero mode.
+
+If the component has $q$ positive eigenvalues at most
+$\epsilon$, the path therefore has at least $q$ positive
+eigenvalues at most $2\epsilon$. Lemma 49.1 with the stated
+mass and resistance bound gives
+$q\le5\sqrt{8m_* N R_{\rm tree,comp}\epsilon}$.
+Summing over components and applying Cauchy–Schwarz to
+$\sum\sqrt{N R_{\rm tree,comp}}$ proves the bound.
+Isolated vertices contribute no positive spectrum.
+
+For any conductance cutoff $c>0$, apply this bound to
+$G_{\ge c}$, choosing its spanning forest. Min-max for
+deleting edges and subtracting the original zero modes, as
+in Theorem 45.1, gives
+
+$$
+N_G^+(\epsilon)
+\le f_G(c)+5\sqrt{8m_* n\epsilon
+                       \sum_{e:c_e\ge c,\ e\text{ non-loop}}1/c_e}.
+$$
+
+The forest lies among the retained actual positive edges.
+No bounded degree is needed for this general resistance bound.
+
+## 51. Sharp rates from the physical weak-conductance tail
+
+**Theorem 51.1.**
+Assume a common upper mass bound $m_*$, common bound
+$d_*$ on the physical non-loop degree counting parallel
+edges, and the following quantitative lower-conductance
+tail for every graph in the family:
+
+$$
+\frac1n\#\{e\text{ non-loop}:0<c_e<u\}
+\le A u^\gamma,\qquad 0<u\le1,\quad \gamma>0 .
+$$
+
+There are constants depending only on $m_*,d_*,A,\gamma$
+such that uniformly in the graph size and all its
+other conductances, for $0<\epsilon\le1/2$,
+
+$$
+\frac{N_G^+(\epsilon)}{n}
+\le C
+\begin{cases}
+\epsilon^{\gamma/(1+\gamma)},&0<\gamma<1,\\
+\sqrt{\epsilon\log(e/\epsilon)},&\gamma=1,\\
+\sqrt{\epsilon},&\gamma>1.
+\end{cases}
+$$
+
+For $t\ge2$ the corresponding uniform positive heat
+excess in either physical Hodge degree obeys
+
+$$
+\frac{\operatorname{Tr}e^{-t\Delta_i}-b_i}{n}
+\le C'
+\begin{cases}
+t^{-\gamma/(1+\gamma)},&0<\gamma<1,\\
+\sqrt{\log(et)/t},&\gamma=1,\\
+t^{-1/2},&\gamma>1.
+\end{cases}
+$$
+
+Proof. Deleting one edge increases the component count by at
+most one, so $f_G(c)/n\le A c^\gamma$ for $0<c\le1$.
+The retained resistance sum satisfies
+
+$$
+\frac1n\sum_{e:c_e\ge c,\ e\text{ non-loop}}\frac1{c_e}
+\le d_*/2+A\int_c^1 u^{\gamma-2}\,du .
+$$
+
+To see this, for each edge weight between $c$ and $1$ use
+$1/c_e=1+\int_{c_e}^1u^{-2}du$, and for all larger weights
+use $1/c_e\le1$. Sum over the finite edge set and integrate
+its actual count of edges with $c_e\le u$. The strict tail convention changes only
+a finite set of integration endpoints.
+
+For $0<\gamma<1$ this sum per vertex is at most
+$C c^{\gamma-1}$ (including the degree term). In Theorem 50.1
+choose $c=\epsilon^{1/(1+\gamma)}$. Its first contribution
+is $O(\epsilon^{\gamma/(1+\gamma)})$, and the second is
+$O(\sqrt{\epsilon c^{\gamma-1}})$ of the same order.
+For $\gamma=1$, choose $c=\sqrt\epsilon$ and use
+the logarithm of $1/c$. For $\gamma>1$ the resistance
+integral remains bounded as $c\downarrow0$, and the
+fragmentation term tends to zero. This yields all three
+positive count bounds, with arbitrary graph size retained.
+
+Integrate against $t e^{-t\epsilon}$ as in §45.
+The portion $\epsilon>1/2$ contributes at most $e^{-t/2}$,
+since the total normalized positive count is at most one.
+For the powers use the elementary Gamma integrals.
+At $\gamma=1$ put $v=t\epsilon$ and bound
+
+$$
+\sqrt{\epsilon\log(e/\epsilon)}
+\le t^{-1/2}\sqrt v\,
+  \bigl(\sqrt{\log(et)}+\sqrt{|\log v|}\bigr)
+$$
+
+for $0<\epsilon\le1/2$. The integrals against $e^{-v}$ of
+both $\sqrt v$ and $\sqrt{v|\log v|}$ are finite.
+This proves the critical heat rate. The degree-one
+positive spectrum agrees exactly with degree zero.
+
+## 52. Physical paths attaining each power and the critical logarithm
+
+**Theorem 52.1.**
+All three rates of Theorem 51.1 have matching lower orders
+along some joint volume/time sequences on actual simple
+connected paths of unit masses and maximal degree two,
+satisfying the displayed weak-tail condition with a fixed
+constant $A$ in their respective exponent ranges.
+
+For $0<\gamma<1$, pick $\eta_j\downarrow0$ with $0<\eta_j<1$,
+set $L_j=\lceil\eta_j^{-\gamma}\rceil$, select integers
+$K_j\to\infty$ with $K_j\ge2$, and use a path formed by
+$K_j$ blocks of $L_j$ vertices joined by one conductance
+$\eta_j$ edge between consecutive blocks. Every internal
+edge of a block has conductance one. The graph has
+$n_j=K_jL_j$ vertices. For every $0<u\le1$ the non-loop
+weak edge count is zero when $u\le\eta_j$ and otherwise
+at most $K_j$, so its density is at most
+$1/L_j\le\eta_j^\gamma\le u^\gamma$.
+
+On the $K_j$-dimensional space of vertex functions constant
+on each block, the original energy is
+$\eta_j\sum_{a=1}^{K_j-1}|x_{a+1}-x_a|^2
+\le4\eta_j\sum_a|x_a|^2$ and the mass norm square is
+$L_j\sum_a|x_a|^2$. Hence at least $K_j-1$ positive
+eigenvalues are at most $\epsilon_j=4\eta_j/L_j$.
+With $t_j=L_j/(4\eta_j)$, the heat excess per vertex
+is at least $e^{-1}(K_j-1)/(K_jL_j)$.
+Since $L_j\asymp\eta_j^{-\gamma}$, these are respectively
+$\gtrsim\epsilon_j^{\gamma/(1+\gamma)}$ and
+$\gtrsim t_j^{-\gamma/(1+\gamma)}$.
+
+For $\gamma=1$, take integers $L_j\to\infty$ with $L_j\ge2$
+and $K_j\to\infty$ with $K_j\ge2$. Form a simple path
+with $K_j$ disjoint consecutive plateau paths of exactly
+$L_j$ vertices each, all plateau internal edges of
+conductance one. Join successive plateaus by a connector
+path with exactly $L_j$ edges of weights
+$1/L_j,2/L_j,\ldots,L_j/L_j$ in that order, using
+$L_j-1$ new interior vertices per connector. Each vertex
+has mass one. Thus
+
+$$
+n_j=K_j L_j+(K_j-1)(L_j-1)\le 2K_j L_j .
+$$
+
+For $0<u\le1$, each connector has at most $uL_j$
+edges strictly below $u$, and plateau edges do not
+contribute. The total count is at most
+$(K_j-1)uL_j\le u n_j$, proving the same tail bound
+with $\gamma=1,A=1$. Each connector's actual resistance
+is $R_j=L_j H_{L_j}$, $H_L=\sum_{m=1}^L1/m$.
+
+For arbitrary coarse values $x_1,\ldots,x_{K_j}$ give
+the plateau vertices their respective constants, and
+interpolate on every connector linearly with cumulative
+physical resistance between its two endpoint values.
+The edge increments are proportional to the edge
+resistances, so the energy on the connector is exactly
+$|x_{a+1}-x_a|^2/R_j$. The original full mass norm square
+is at least $L_j\sum_a|x_a|^2$ from the plateau vertices
+alone. The resulting linear subspace is injective of
+dimension $K_j$, with every quotient at most
+$4/(L_j^2 H_{L_j})$. By min-max at least $K_j-1$
+positive eigenvalues are below or equal to
+$\epsilon_j=4/(L_j^2H_{L_j})$. Their normalized count
+is at least $(K_j-1)/(2K_jL_j)\ge1/(4L_j)$.
+Since $H_L\asymp\log L$ and
+$\log(e/\epsilon_j)\asymp\log L_j$, this is
+$\gtrsim\sqrt{\epsilon_j\log(e/\epsilon_j)}$.
+Set $t_j=1/\epsilon_j$. The heat excess is at least
+$e^{-1}/(4L_j)\gtrsim\sqrt{\log(et_j)/t_j}$.
+
+For $\gamma>1$ the ordinary unit-weight path of §42 has
+no edges strictly below any $u\le1$, so it satisfies the
+tail condition for every $\gamma$. Its explicit path
+eigenvalues give the matching count at joint volumes
+large compared to $\epsilon^{-1/2}$ and the matching
+heat lower bound at volumes large compared to $\sqrt t$,
+as in the proof of Theorem 42.1. This completes the
+matching examples. The positive Hodge heat excess in
+degree one is identical on every example.
+
+The theorem controls the separate Hodge positive heat mass
+from the actual distribution of small edge conductances.
+For $0<\gamma<1$ and at the critical $\gamma=1$ it
+exhibits the obstruction on simple positive paths with no
+artificial edges, grounds or added components. It also
+strengthens the generic weak-cut optimization of §45
+by retaining total physical resistance.
+
+## 53. Source provenance and exact resistance replay
+
+This append extends the independently audited physical weak-cut
+and Hodge estimates of §§41–48. The new author proof is
+../hodge/tail-spectrum.txt, SHA256 5efeb9132e8bb4fb6c640f40b2425ac6db8a8a42fe62dac5961e924215814404.
+The independent Pro task 06bac959-9bd6-492f-84ec-40c684c1969e returned
+observed gpt_6_pro, effort pro and terminal stop. It verified
+mass and resistance threshold segmentation including arbitrary
+individual jumps, the weighted path lift and minmax direction,
+all three resistance tail estimates, and the actual matching
+critical and subcritical paths. The explicit grid-crossing and
+strict count integration clarifications are included above.
+
+The exact replay ../hodge/tail-check.py (SHA256
+b3d150bfbda3f3b1cf5a0fd8f77a45acb4d6ea33273950c7293e61eccdc570f7) checked six critical path
+sizes, their actual edge-count tail, harmonic sum resistance,
+and cumulative-resistance interpolation energy in rational
+arithmetic. The unbounded quantifiers follow from the proofs.
+
+Related primary-source context includes arXiv:1702.02860v3,
+*Homogenization theory for the random conductance model with
+degenerate ergodic weights and unbounded-range jumps*, whose
+abstract concerns ergodic homogenization and low-spectrum
+integrability conditions, and arXiv:2303.08382v4,
+*Homogenization theory of random walks among deterministic
+conductances*, whose abstract concerns deterministic reversible
+environments and invariance principles. Their official current
+abstract pages were read on 6 December 2026. The present theorem
+is an elementary deterministic finite-graph bound and its exact
+worst-case path scale. Exhaustive literature priority remains
+unverified. Kernel formalization is queued.
+
+## 追加锚（本行以下为增补区）

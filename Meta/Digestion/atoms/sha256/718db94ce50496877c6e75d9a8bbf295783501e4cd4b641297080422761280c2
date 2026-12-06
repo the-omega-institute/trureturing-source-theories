@@ -1,0 +1,83 @@
+## 51. Sharp rates from the physical weak-conductance tail
+
+**Theorem 51.1.**
+Assume a common upper mass bound $m_*$, common bound
+$d_*$ on the physical non-loop degree counting parallel
+edges, and the following quantitative lower-conductance
+tail for every graph in the family:
+
+$$
+\frac1n\#\{e\text{ non-loop}:0<c_e<u\}
+\le A u^\gamma,\qquad 0<u\le1,\quad \gamma>0 .
+$$
+
+There are constants depending only on $m_*,d_*,A,\gamma$
+such that uniformly in the graph size and all its
+other conductances, for $0<\epsilon\le1/2$,
+
+$$
+\frac{N_G^+(\epsilon)}{n}
+\le C
+\begin{cases}
+\epsilon^{\gamma/(1+\gamma)},&0<\gamma<1,\\
+\sqrt{\epsilon\log(e/\epsilon)},&\gamma=1,\\
+\sqrt{\epsilon},&\gamma>1.
+\end{cases}
+$$
+
+For $t\ge2$ the corresponding uniform positive heat
+excess in either physical Hodge degree obeys
+
+$$
+\frac{\operatorname{Tr}e^{-t\Delta_i}-b_i}{n}
+\le C'
+\begin{cases}
+t^{-\gamma/(1+\gamma)},&0<\gamma<1,\\
+\sqrt{\log(et)/t},&\gamma=1,\\
+t^{-1/2},&\gamma>1.
+\end{cases}
+$$
+
+Proof. Deleting one edge increases the component count by at
+most one, so $f_G(c)/n\le A c^\gamma$ for $0<c\le1$.
+The retained resistance sum satisfies
+
+$$
+\frac1n\sum_{e:c_e\ge c,\ e\text{ non-loop}}\frac1{c_e}
+\le d_*/2+A\int_c^1 u^{\gamma-2}\,du .
+$$
+
+To see this, for each edge weight between $c$ and $1$ use
+$1/c_e=1+\int_{c_e}^1u^{-2}du$, and for all larger weights
+use $1/c_e\le1$. Sum over the finite edge set and integrate
+its actual count of edges with $c_e\le u$. The strict tail convention changes only
+a finite set of integration endpoints.
+
+For $0<\gamma<1$ this sum per vertex is at most
+$C c^{\gamma-1}$ (including the degree term). In Theorem 50.1
+choose $c=\epsilon^{1/(1+\gamma)}$. Its first contribution
+is $O(\epsilon^{\gamma/(1+\gamma)})$, and the second is
+$O(\sqrt{\epsilon c^{\gamma-1}})$ of the same order.
+For $\gamma=1$, choose $c=\sqrt\epsilon$ and use
+the logarithm of $1/c$. For $\gamma>1$ the resistance
+integral remains bounded as $c\downarrow0$, and the
+fragmentation term tends to zero. This yields all three
+positive count bounds, with arbitrary graph size retained.
+
+Integrate against $t e^{-t\epsilon}$ as in §45.
+The portion $\epsilon>1/2$ contributes at most $e^{-t/2}$,
+since the total normalized positive count is at most one.
+For the powers use the elementary Gamma integrals.
+At $\gamma=1$ put $v=t\epsilon$ and bound
+
+$$
+\sqrt{\epsilon\log(e/\epsilon)}
+\le t^{-1/2}\sqrt v\,
+  \bigl(\sqrt{\log(et)}+\sqrt{|\log v|}\bigr)
+$$
+
+for $0<\epsilon\le1/2$. The integrals against $e^{-v}$ of
+both $\sqrt v$ and $\sqrt{v|\log v|}$ are finite.
+This proves the critical heat rate. The degree-one
+positive spectrum agrees exactly with degree zero.
+
