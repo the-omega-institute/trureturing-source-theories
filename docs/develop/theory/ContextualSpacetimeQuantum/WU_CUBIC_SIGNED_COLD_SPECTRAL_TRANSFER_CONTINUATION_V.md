@@ -3435,3 +3435,59 @@ this restricted asymptotic continuation. Main-library ancillary and
 conditional refutations do not refute these original quantifiers.
 
 ## 追加锚（本行以下为增补区）
+
+## 362. Exact Bloch certificate on a lower closed two-mode slab
+
+**theorem 362.1 (Strict cubic deficit for every complex eigenframe).**
+Let $\Delta$ denote the normalized two-mode cubic Wu deficit of
+Continuation IV, Theorem 273.1. Every faithful trace-one two-mode density
+whose ordered cubic roots, divided by its second root, are $(r,1,c,cu)$ with
+$$
+(r,c,u)\in[49/25,51/25]\times[69/500,71/500]\times[4/25,41/50]
+$$
+satisfies $\Delta(\rho)>10^{-6}$. Its actual complex joint eigenframe,
+marginals, occupations and coherences are unrestricted.
+
+Use the $170$ upper rows in Continuation IV §271 and all $51$ of the
+published rational spectator Bloch cuts from that section. The latter are
+valid on every such frame by Theorem 270.1 and (271.1), with no reality
+condition on its vectors or amplitudes. Apply the balance shift (272.1)
+and the two repaired column inequalities of (272.3)–(272.6). Each of the
+$82,989$ families has eight equality multipliers and $221$ upper
+multipliers. The exact integer Bernstein checker verifies the repaired
+strict inequality on each of the $95,131$ leaf boxes, whose maximal
+depth is $25$. Its verification includes binary paths, distinct leaves,
+prefix freedom and Kraft sum one. Bisection by relative width gives a
+closed cover by the argument in §272. Thus $T\Delta>T/10^6$ on the
+entire slab, where $T=r^3+1+c^3+(cu)^3>0$. Division proves the theorem.
+
+The minimum of the recomputed second expression in (272.6) is
+$$
+\frac{118137896508607456764007496867369445364390347624259976862731}
+{739948372863383731132996550744535879786025747218432000000000000000000}>0.
+$$
+It measures the certified excess above $T/10^6$ in the checker.
+
+## 363. Actual observable, adjacent slabs and reproducibility
+
+For the original observable use $Y=D^{1/6}XD^{1/6}$ and
+$\rho=Y^3/\operatorname{Tr}Y^3$ as in Continuation IV §274. The normalized
+result gives homogeneous deficit greater than $\operatorname{Tr}Y^3/10^6$.
+Conversely $X=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes each faithful density
+of Theorem 362.1 with $\operatorname{Tr}Y^3=1$. Together with Continuation
+IV Theorems 269.1 and 273.1 this certifies the contiguous interval
+$69/500\le c\le73/500$ with margin $10^{-6}$ on the stated $r,u$ rectangle.
+The general coherent sign below $69/500$ and the original unrestricted
+time equivalence remain open. The cubic functional and proposed coefficient
+are Wu's. [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+The compressed certificate has 7,826,346 bytes and SHA-256
+`5983024669533eac3bcaf1b0978907bb479ddb1a1d8ed7b1b1032056f998ab7a`.
+Its decoded 98,075,348 bytes have SHA-256
+`c4f704adcff349b8eb3ec9f36bb300f34c1b0d8d0a9d02f9ed5ee2c1294a5d8f`.
+The recorded exact replay completed every leaf and returned `PASS`.
+Run `python3 -B replay_bloch_slab.py` from the evidence directory to
+check the same decoded certificate with the existing cuts and exact checker.
+[Compressed certificate](../wu-warm-coherence-evidence/sharp/bloch-certificate.json.gz) · [Exact replay entry point](../wu-warm-coherence-evidence/sharp/replay_bloch_slab.py)
+
+## 追加锚（本行以下为增补区）
