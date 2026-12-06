@@ -1,0 +1,51 @@
+**Theorem 605.1 (exact unrestricted radius).** For the physical family
+(602.3), at every $N\ge1$ and $0<q<1$,
+$$
+ \boxed{\quad
+ \delta_N(q)=\max_{1/3\le c\le1/2}H_N(c),\qquad
+ H_N(c)=\sum_{k=0}^Nw_kf_k(c)-c.
+ \quad}
+ \tag{605.7}
+$$
+The common physical CPTP reverses attaining it are given in §606.
+
+Here is the lower bound, with no structural restriction on a
+competitor $\Gamma$. For $k\ge2$, use a maximizing $z$ from
+(605.1); for $k=1$ use its two coordinates $z_r=\sqrt c$, and
+for $k=0$ use the scalar $z=\sqrt c$. Set
+$$
+ z_{j,k}=\sum_rz_r\omega^{jr}e_{kr},\qquad
+ F_j=\bigoplus_k|z_{j,k}\rangle\langle z_{j,k}|.
+ \tag{605.8}
+$$
+Since $\sum z_r^2\le1$ in each block, these are effects.
+Character averaging gives
+$$
+ \overline F:=\tfrac13\sum_jF_j
+     =\bigoplus_{k,r}z_{kr}^2\le cI,\qquad
+ \operatorname{Tr}F_jR_j=\sum_kw_kf_k(c).
+ \tag{605.9}
+$$
+For EVERY density $\Gamma$, including one with inter-block
+coherences,
+$$
+ \max_jd(R_j,\Gamma)
+ \ge\tfrac13\sum_j\operatorname{Tr}F_j(R_j-\Gamma)
+ \ge\sum_kw_kf_k(c)-c=H_N(c).
+ \tag{605.10}
+$$
+On the original physical output space take $C_N^*(F_j)$. The
+adjoint of a CPTP channel is positive and unital, so these are literal
+collective effects obeying the same bound for every physical output
+density. In particular the proof covers arbitrary common quantum
+reverse channels, not just diagonal preparations.
+
+At $c=1/3$ these effects are exactly the POVM (604.1), and
+$H_N(1/3)=G_N$. At $c=1/2$, $f_k=1$ for every $k\ge1$, so
+$$
+ H_N(1/2)=(1-w_0)/2,
+ \tag{605.11}
+$$
+proving (604.5). The effects at $c>1/3$ generally do not sum to the
+identity and are not being presented as one classical POVM.
+

@@ -1,0 +1,97 @@
+## 607. Quantum-action witness and exact finite examples
+
+At a maximizing $c$, let $F_j$ be (605.8) and $\Gamma$ an
+attaining center from §606. Every positive coordinate of $\Gamma$
+has $z_{kr}^2=c$. This is immediate at $c=1/3$, follows from the
+support of the low center at $c=1/2$, and follows from (606.9) in
+the intermediate case. Hence
+$$
+ \operatorname{Tr}\overline F\Gamma=c,\qquad
+ \operatorname{Tr}F_jR_j=c+\delta_N.
+ \tag{607.1}
+$$
+Consider the precise quantum-action decision game: the label is
+uniform, an action is a density $A$ on the reduced output space,
+and the referee accepts it with probability $\operatorname{Tr}F_jA$.
+Procedures are arbitrary common CPTP maps from the observed experiment
+to this action space. The constant experiment's optimal acceptance is
+exactly $c$, by $\overline F\le cI$ and (607.1). Identity on $R_j$
+attains $c+\delta_N$.
+
+To prove optimality even among all full-experiment procedures
+$\Lambda$, compare $\Lambda(R_j)$ with the common action
+$\Lambda(\Gamma)$. Contractivity and the effect variational formula
+give
+$$
+ \tfrac13\sum_j\operatorname{Tr}F_j\Lambda(R_j)
+ \le \operatorname{Tr}\overline F\Lambda(\Gamma)
+           +\tfrac13\sum_jd(R_j,\Gamma)
+ \le c+\delta_N.
+ \tag{607.2}
+$$
+Composing with $C_N,I_N$ makes these procedures physical on
+$(B\otimes E)^{\otimes N}$. Thus the optimal quantum-action risk
+gap equals $\delta_N$ for EVERY $N,q$. The effects need not form
+a single POVM; the game specifies a quantum output and a
+label-dependent referee effect. In contrast, the ordinary classical
+identification gap is $G_N$, and equals $\delta_N$ precisely in
+(606.12). These are distinct decision assertions.
+
+For an exact physical example take $N=2,q=17/20$. Then
+$$
+ (w_0,w_1,w_2)=(9,102,289)/400,\quad
+ w_0+3w_1=315/400<1,
+$$
+$$
+ \delta_2=G_2=\frac{493+578\sqrt2}{2400},\qquad
+ \beta_2=\frac{204\sqrt3+289\sqrt{15}}{3200}.
+ \tag{607.3}
+$$
+An attaining reduced center has entries
+$$
+ y_0=\frac9{400},\quad
+ y_1=(102/400,102/400),\quad
+ y_2=\left(\frac{748-289\sqrt2}{4800},
+           \frac{374+289\sqrt2}{2400},
+           \frac{748-289\sqrt2}{4800}\right).
+ \tag{607.4}
+$$
+The physical density $I_2(\Gamma)$ on the 36-dimensional joint
+carrier has $B$-word masses
+$$
+ (9,102,102,187)/400,
+ \quad\hbox{whereas the targets have }(9,51,51,289)/400.
+ \tag{607.5}
+$$
+This is an explicit illustration of valid unrestricted count-mass
+redistribution, not a claim of retained-marginal preservation.
+Independent 80-digit arithmetic reproduces
+$\delta_2=0.5460064329381870575864067010805\ldots$ and
+$\beta_2=0.4601970474368732649051271106888\ldots$.
+
+The full $N=2$ phase diagram can be written without a root:
+$$
+ q_{\rm low}=2/3,\qquad q_{\rm high}=\frac8{12-\sqrt2}.
+ \tag{607.6}
+$$
+For $q\le q_{\rm low}$ use (606.7), and for $q\ge q_{\rm high}$
+use $G_2$. Between them set $A=q(3q-2)>0$, $b=A/q^2$. Since
+$a_2=(1/4,1/2,1/4)$,
+$$
+ f_2(c)=\frac12+\sqrt{c(1-c)},\quad
+ c_*=\frac12\left(1-\frac b{\sqrt{1+b^2}}\right),\quad
+ \delta_2=\frac{q^2-A+\sqrt{q^4+A^2}}2.
+ \tag{607.7}
+$$
+These follow by differentiating the explicit concave objective.
+At $q=7/10$,
+$$
+ c_*=\frac12-\frac{\sqrt2}{20},\qquad
+ \delta_2=\frac{42+35\sqrt2}{200}
+          =0.45748737341529163354\ldots>G_2.
+ \tag{607.8}
+$$
+The exact two-copy thresholds and both endpoint formulas agree at
+their ties. This provides a separate algebraic check of the
+intermediate range.
+

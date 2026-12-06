@@ -1,0 +1,74 @@
+## 603. Exact quantum count-and-span equivalence
+
+Define
+$$
+ w_k=\binom Nkq^k(1-q)^{N-k},\qquad
+ a_{kr}=2^{-k}\!\!\sum_{\substack{0\le m\le k\\m\equiv r\ (3)}}\binom km .
+ \tag{603.1}
+$$
+For $k\ge1$, let $e_{kr}$ be the normalized sum of all binary
+words of length $k$ with number of ones congruent to $r$ modulo
+three, omitting empty classes. These vectors are orthonormal and
+$$
+ \psi_j^{\otimes k}
+   =\sum_r\sqrt{a_{kr}}\,\omega^{jr}e_{kr}
+   =:\phi_{j,k}.
+ \tag{603.2}
+$$
+For $k=0$ take a common unit vector $\phi_{j,0}=e_0$. On the
+direct sum of these spans set
+$$
+ R_j=\bigoplus_{k=0}^N w_k
+              |\phi_{j,k}\rangle\langle\phi_{j,k}|.
+ \tag{603.3}
+$$
+There are common CPTP channels $C_N,I_N$ such that
+$$
+ C_N(\rho_j^{\otimes N})=R_j,\qquad
+ I_N(R_j)=\rho_j^{\otimes N}\quad(j=0,1,2).
+ \tag{603.4}
+$$
+Indeed, $C_N$ reads the already classical $B$-word, records its
+count $k$, discards its unmarked environmental factors, orders the
+marked factors, and compresses to the span in (603.2). For a literal
+channel on arbitrary inputs, the span compression is
+$$
+ X\longmapsto V_k^*X V_k+
+       \operatorname{Tr}((I-V_kV_k^*)X)\,\zeta_k ,
+ \tag{603.5}
+$$
+where $V_k$ is the span isometry and $\zeta_k$ is any fixed
+density in the compressed space. This is CPTP. The reverse reads
+$k$, samples a uniform $k$-subset of the $N$ positions, inserts
+the quantum block through $V_k$, and prepares $\tau$ on every
+unmarked environmental factor. The conditional subset law is uniform
+and label independent, proving (603.4). Both channels pinch the count
+register on arbitrary inputs. On block-diagonal reduced inputs,
+$C_NI_N$ is the identity.
+
+Contractivity in both directions proves
+$$
+ \delta_N=\min_\Gamma\max_j d(R_j,\Gamma),
+ \tag{603.6}
+$$
+and preserves optimal risks for all decision problems with common
+procedures. The reduced mark has not been measured in the $e_{kr}$
+basis: doing so would erase the phases and would make all labels
+identical. Thus this is a quantum equivalence, not a classicalization
+of the source experiment.
+
+The dimensions are $d_0=1,d_1=2,d_k=3$ for $k\ge2$. For $k\ge2$,
+$$
+ \frac14\le a_{kr}\le\frac12,\qquad S_k:=\sum_r\sqrt{a_{kr}}\le\sqrt3.
+ \tag{603.7}
+$$
+At $k=2$ the weights are $(1/4,1/2,1/4)$; averaging consecutive
+residue weights gives
+$a_{k+1,r}=(a_{kr}+a_{k,r-1})/2$, proving the bounds inductively.
+Also $S_0=1,S_1=\sqrt2$.
+
+Count mass is FREE in (603.6). A block-diagonal density
+$\Gamma=\bigoplus_k\operatorname{diag}(y_{kr})$ has only the
+constraint $\sum_{k,r}y_{kr}=1$; it is not required that
+$\sum_r y_{kr}=w_k$. Such a constraint would change the problem.
+

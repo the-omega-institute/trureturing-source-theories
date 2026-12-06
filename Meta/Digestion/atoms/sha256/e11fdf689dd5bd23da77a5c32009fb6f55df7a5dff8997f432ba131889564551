@@ -1,0 +1,141 @@
+## 606. Attaining centers, count redistribution and all regime boundaries
+
+Write
+$$
+ M_N=w_0+2w_1+
+   \sum_{k\ge2}w_kS_k(S_k-3\sqrt{a_{k,\min}}).
+ \tag{606.1}
+$$
+Concavity and (605.6) give
+$$
+ H'_N(1/3+)=M_N-1,\qquad
+ H'_N(1/2-)=w_0+2w_1-1.
+ \tag{606.2}
+$$
+We construct a diagonal reduced density
+$\Gamma=\bigoplus_k\operatorname{diag}_r y_{kr}$. In each case the
+literal physical reverse is
+$$
+ \mathcal D_N(X)=\operatorname{Tr}(X)\,I_N(\Gamma).
+ \tag{606.3}
+$$
+It is one CPTP map on all inputs and works equally for the retained
+and ordinary recovered constant experiments.
+
+We repeatedly use two elementary facts. First, a rank-one positive
+matrix minus a positive matrix has at most one strictly positive
+eigenvalue. Second, for a TOTAL traceless Hermitian matrix,
+half its trace norm is the sum of its positive eigenvalues.
+The differences in individual count blocks need not be traceless.
+Using their positive eigenvalues and normalizing the total center
+is essential when the count masses move.
+
+**High range: $M_N\le1$.** Here $c=1/3$ is maximizing and
+$\delta_N=G_N$. This case has $N\ge2$. Set
+$$
+ B_N=\sum_{k\ge2}w_kS_k\sqrt{a_{k,\min}},\qquad
+ \theta=G_N/B_N,
+$$
+$$
+ y_0=w_0,\quad y_{1r}=w_1,\quad
+ y_{kr}=w_kS_k
+      (\sqrt{a_{kr}}-\theta\sqrt{a_{k,\min}})\quad(k\ge2).
+ \tag{606.4}
+$$
+The identity $M_N=\sum_kw_kS_k^2-3B_N$ shows $0<\theta\le1$.
+Thus all entries are nonnegative and
+$$
+ \sum_{k,r}y_{kr}=\sum_kw_kS_k^2-3\theta B_N=1.
+$$
+For $k\ge2$ let $t_k=w_k\theta S_k\sqrt{a_{k,\min}}>0$.
+Then $y_{kr}+t_k=w_kS_k\sqrt{a_{kr}}$, whence
+$$
+ \sum_r\frac{w_ka_{kr}}{y_{kr}+t_k}=1.
+ \tag{606.5}
+$$
+The diagonal rank-one criterion proves that
+$w_k|\phi_{j,k}\rangle\langle\phi_{j,k}|-\operatorname{diag}y_k$
+has largest eigenvalue exactly $t_k$: the majorant is positive
+and singular. There is at most one positive eigenvalue, so its
+positive trace is $t_k$. The count-zero difference is zero. The
+count-one difference has eigenvalues $0,-w_1$. The total difference
+has trace zero, so its half norm is
+$\sum_{k\ge2}t_k=\theta B_N=G_N$, proving exact attainment.
+
+A convenient sufficient, but not necessary, condition is
+$$
+ w_0+3w_1\le1.
+ \tag{606.6}
+$$
+Indeed $0\le S_k(S_k-3\sqrt{a_{k,\min}})
+\le3-3\sqrt3/2<1/2$, by (603.7); the upper bound follows by
+maximizing the increasing function $S(S-3/2)$ for
+$3/2\le S\le\sqrt3$. Consequently
+$$
+ M_N\le w_0+2w_1+\tfrac12(1-w_0-w_1)
+       =\tfrac12(1+w_0+3w_1)\le1.
+$$
+
+**Low range: $w_0+2w_1\ge1$.** Here $c=1/2$ is maximizing and
+$$
+ \delta_N=(1-w_0)/2.
+ \tag{606.7}
+$$
+Put $r=1-w_0$, prepare $y_0=w_0$, the two count-one entries
+$y_{1r}=r/2$, and all later entries zero. The total trace is one.
+The count-one difference has positive trace $w_1-r/2\ge0$.
+Later blocks have positive traces $w_k$. Summing gives
+$w_1-r/2+(r-w_1)=r/2$, which matches (605.11). This includes
+$N=1$, for which the value is $q/2$.
+
+**Intermediate range: $w_0+2w_1<1<M_N$.** By continuity of the
+derivative, there is a maximizing $c\in(1/3,1/2)$ with
+$$
+ w_0+2w_1+\sum_{k\ge2}w_kf'_k(c)=1.
+ \tag{606.8}
+$$
+Uniqueness of $c$ is not needed. Use (605.2), and in an uncapped
+block use $z=\sqrt a,\kappa=L=1$. Set
+$$
+ y_0=w_0,\quad y_{1r}=w_1,\quad
+ y_{kr}=w_kL_k
+       \left(\frac{\sqrt{a_{kr}}}{\sqrt c}-\kappa_k\right)_+
+       \quad(k\ge2).
+ \tag{606.9}
+$$
+Equation (606.8) and (605.5) show that these nonnegative entries
+sum to one. Put $t_k=w_kL_k\kappa_k>0$. For every coordinate,
+$$
+ y_{kr}+t_k=w_kL_k\frac{\sqrt{a_{kr}}}{z_{kr}},\qquad
+ \sum_r\frac{w_ka_{kr}}{y_{kr}+t_k}=1.
+ \tag{606.10}
+$$
+Thus $t_k$ is the sole positive eigenvalue in that block. Its unit
+eigenvector is $z_{j,k}$; its norm is one because the ball
+constraint is active, also in an uncapped block. For $y_{kr}>0$
+the cap is active, $z_{kr}^2=c$. Taking its Rayleigh quotient gives
+$$
+ t_k=w_kf_k(c)-c\sum_ry_{kr}.
+ \tag{606.11}
+$$
+In count-zero and count-one the same right side is zero and there
+is no positive eigenvalue. Summing (606.11) and using total trace
+one gives half trace distance $\sum_{k\ge2}t_k=H_N(c)$, matching
+(605.10).
+
+These cases exhaust all parameters. When $M_N=1$, use the high
+center, including $\theta=1$. When $w_0+2w_1=1$, use the low
+center. If a cap changes, $z,L,f'$ and (606.9) agree at the tie.
+The cases cannot conflict at $N\ge2$, because the $k=2$
+contribution makes $M_N>w_0+2w_1$. For $N=1$ the low inequality
+is strict. The converse plus these constructions proves (605.7)
+without an assumption of numerical optimization or SDP duality.
+
+It also proves the exact equality criterion
+$$
+ \delta_N=G_N\quad\Longleftrightarrow\quad M_N\le1.
+ \tag{606.12}
+$$
+If $M_N>1$, the positive right derivative at $1/3$ makes the
+maximum strictly larger than $G_N$.
+

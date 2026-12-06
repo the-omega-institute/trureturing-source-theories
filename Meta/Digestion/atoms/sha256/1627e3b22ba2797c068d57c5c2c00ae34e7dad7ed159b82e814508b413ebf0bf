@@ -1,0 +1,135 @@
+## 609. Exact Poisson window, all limiting regimes and the actual loss scale
+
+Let $q\to0$ and $Nq\to\lambda\in(0,\infty)$. Put
+$p_k(\lambda)=e^{-\lambda}\lambda^k/k!$. With total variation
+defined as half the $\ell^1$ distance,
+$$
+ \operatorname{TV}(\operatorname{Bin}(N,q),\operatorname{Pois}(\lambda))
+       \le Nq^2+|Nq-\lambda|.
+ \tag{609.1}
+$$
+Indeed a Bernoulli($q$) law and a Poisson($q$) law differ by
+$q(1-e^{-q})\le q^2$ in total variation. Couple $N$ independent
+pairs, sum them, and then couple two Poisson laws by adding a
+Poisson variable with the difference of their means.
+
+Because $0\le f_k(c)\le1$, (609.1) gives UNIFORM convergence of
+the objectives on the entire compact cap interval. Maximizing
+therefore commutes with the limit:
+$$
+ \delta(\lambda)=\max_{1/3\le c\le1/2}
+       \left\{\sum_{k\ge0}p_k(\lambda)f_k(c)-c\right\},
+ \qquad
+ G(\lambda)=\frac13\sum_{k\ge0}p_k(\lambda)(S_k^2-1).
+ \tag{609.2}
+$$
+In particular $\delta_N\to\delta(\lambda)$ and $G_N\to G(\lambda)$.
+Truncating the objective after count $K$ has error at most
+$\mathbb P(\operatorname{Pois}(\lambda)>K)$, uniformly in $c$,
+and the same bound holds for $G$.
+
+For a complete specification of all limiting regimes define
+$$
+ M(\lambda)=p_0+2p_1+
+ \sum_{k\ge2}p_kS_k(S_k-3\sqrt{a_{k,\min}}).
+ \tag{609.3}
+$$
+The low range is $p_0+2p_1\ge1$, the high range is
+$M(\lambda)\le1$, and otherwise the maximizing interior cap
+satisfies
+$$
+ p_0+2p_1+\sum_{k\ge2}p_kf'_k(c)=1.
+ \tag{609.4}
+$$
+There are no missing boundary cases: use the corresponding endpoint
+cap at equality. The derivative assertions follow by dominated
+convergence from $0\le f'_k(c)\le3$, which follows from (605.5),
+$L_k\le1$, $S_k\le\sqrt3$, and $c\ge1/3$.
+The same center formulas in §606, with $p_k$ in place of $w_k$,
+have summable nonnegative entries of total trace one and attain the
+infinite direct-sum Poisson experiment. Alternatively the values
+already follow from uniform convergence, without asserting an
+uncontrolled limit of finite-dimensional optimizers.
+
+In the low range,
+$$
+ e^\lambda\le1+2\lambda,\qquad
+ \delta(\lambda)=(1-e^{-\lambda})/2.
+ \tag{609.5}
+$$
+For $\lambda>0$ this holds precisely up to the unique positive
+root $\lambda_0$ of $e^\lambda=1+2\lambda$.
+Strict convexity, derivative $-1$ at zero, and divergence at
+infinity prove the existence and uniqueness of this positive root.
+For $\lambda>\lambda_0$ the left derivative of the objective at
+$1/2$ is negative, so the value is strictly above the right side
+of (609.5).
+
+For every $\lambda\ge2$,
+$$
+ e^{-\lambda}(1+3\lambda)<1,
+$$
+because $e^2>7$ and the left side is decreasing for
+$\lambda\ge2$. Thus (606.6) holds eventually along EVERY physical
+sequence with this limiting intensity. We obtain the matched exact
+finite-copy identity $\delta_N=G_N$ eventually, and
+$$
+ \boxed{\quad
+ \delta(\lambda)=G(\lambda)
+     =\frac13\left(e^{-\lambda}
+             \sum_{k\ge0}\frac{\lambda^kS_k^2}{k!}-1\right),
+                 \qquad\lambda\ge2.
+ \quad}
+ \tag{609.6}
+$$
+The exact high-range condition is $M(\lambda)\le1$;
+$\lambda\ge2$ is a sufficient range, not its claimed sharp
+threshold. In particular, no uniqueness claim for a numerical
+high-boundary root is needed.
+
+Both the constrained radius and every binary radius converge:
+$$
+ \delta^{\rm fix}(\lambda)=G(\lambda)+\lambda e^{-\lambda}/6,\qquad
+ \beta(\lambda)=\frac12\sum_{k\ge1}p_k(\lambda)\sqrt{1-4^{-k}},
+$$
+$$
+ \delta(\lambda)\ge(1-e^{-\lambda})/2>\beta(\lambda)
+       \quad(\lambda>0).
+ \tag{609.7}
+$$
+Thus strict ternary separation remains in the Poisson window.
+
+For all finite $N,q$,
+$$
+ \frac{1-w_0}{2}\le\delta_N
+       \le\delta_N^{\rm fix}\le\frac{2(1-w_0)}3,\qquad
+ \frac{1-w_0}{3}\le G_N\le\frac{2(1-w_0)}3.
+ \tag{609.8}
+$$
+For the lower bound on $G_N$, $\max_r a_{kr}\le1/2$ implies
+$\sum_r\sqrt{a_{kr}}\ge\sqrt2$ for $k\ge1$, since
+$\sqrt a\ge\sqrt2\,a$ on $[0,1/2]$. The upper bounds follow
+from $S_k^2\le d_k$, with the count-one contribution treated as
+in (608.2). Along $Nq\to0$, the exact low condition holds
+eventually: $w_1=(Nq)(1+O(Nq))$,
+$1-w_0=Nq+O((Nq)^2)$. Counts at least two have total mass
+$O((Nq)^2)$. Hence
+$$
+ G_N=Nq/3+O((Nq)^2),\qquad
+ \delta_N=Nq/2+O((Nq)^2).
+ \tag{609.9}
+$$
+Finally the roots-of-unity identity
+$$
+ a_{kr}=\frac13\left(1+2^{1-k}
+             \cos(k\pi/3-2\pi r/3)\right)
+ \tag{609.10}
+$$
+shows $S_k^2\to3$. As $\lambda\to\infty$ the Poisson count
+escapes every finite set, so $G(\lambda)\to2/3$, and (609.8)
+squeezes $\delta(\lambda)\to2/3$.
+
+At every physical point $N\Delta_j=(\log3)Nq$ exactly by
+(602.6). These are statements on the actual entropy-loss scale,
+not on a surrogate recovered-reference loss.
+

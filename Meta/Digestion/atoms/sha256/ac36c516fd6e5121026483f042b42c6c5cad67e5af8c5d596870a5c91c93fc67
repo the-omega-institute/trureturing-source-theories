@@ -1,0 +1,69 @@
+## 610. Faithful noncommuting transfer with the exact same marginal
+
+For $0<\eta<1$, replace the marked projector by
+$$
+ P_{j,\eta}=(1-\eta)P_j+\eta\tau,\qquad
+ \rho_{j,\eta}=(1-q)|0\rangle\langle0|\otimes\tau
+                       +q|1\rangle\langle1|\otimes P_{j,\eta}.
+ \tag{610.1}
+$$
+All three joint labels are now faithful and distinct, and their
+commutators equal $(1-\eta)^2$ times (602.4). Their physical
+retained states and ordinary Petz returns remain EXACTLY (602.5).
+Since $d(P_j,\tau)=2/3$, there is the slightly stronger bound
+$$
+ d(\rho_{j,\eta},\rho_j)=2q\eta/3,\qquad
+ d(\rho_{j,\eta}^{\otimes N},\rho_j^{\otimes N})
+                  \le\epsilon_{N,\eta}:=2Nq\eta/3.
+ \tag{610.2}
+$$
+The tensor bound follows by telescoping and multiplicativity of the
+trace norm with a density tensor factor.
+
+The observed constant experiments and the feasible constraint set
+in (608.1) do not change. The triangle inequality for every common
+output and the effect variational formula for every fixed decision
+procedure, followed by infima or suprema in both directions, give
+$$
+ |\delta_{N,\eta}-\delta_N|\le\epsilon_{N,\eta},\qquad
+ |\delta_{N,\eta}^{\rm fix}-\delta_N^{\rm fix}|
+               \le\epsilon_{N,\eta},\qquad
+ |G_{N,\eta}-G_N|\le\epsilon_{N,\eta}.
+ \tag{610.3}
+$$
+The same radius bound holds for every binary restriction.
+Here $G_{N,\eta}$ is defined using the actual optimal uniform-prior
+identification risk for the faithful labels; its exact finite-$\eta$
+value has not been asserted. The pure-mark preparation gives a common
+physical reverse with error at most $\delta_N+\epsilon_{N,\eta}$;
+the pure-mark optimal collective POVM has faithful success within
+$\epsilon_{N,\eta}$ of (604.3). The converse lower witnesses transfer
+with the same tolerance.
+
+For fixed $N,q$, a sufficient explicit condition for faithful
+strict ternary separation is
+$$
+ 2\epsilon_{N,\eta}<\delta_N-\beta_N.
+ \tag{610.4}
+$$
+In particular, along $q\to0$, $Nq\to\lambda\in(0,\infty)$,
+$\eta\to0$, (609.7) makes this true eventually. These faithful
+sequences have exactly the same limiting radius and risk gap as in
+(609.2). In the high range,
+$$
+ |\delta_{N,\eta}-G_{N,\eta}|\le2\epsilon_{N,\eta}.
+ \tag{610.5}
+$$
+An exact equality at fixed positive $\eta$ is not claimed.
+
+The eigenvalues of $P_{j,\eta}$ are
+$1-2\eta/3,\eta/3,\eta/3$. The ACTUAL faithful loss is exactly
+$$
+ \Delta_{j,\eta}
+       =q\,[\log3-H(P_{j,\eta})].
+ \tag{610.6}
+$$
+Thus $N\Delta_{j,\eta}\to\lambda\log3$ on the stated paths.
+The reference, partial trace, physical dimensions, common-label
+quantifier and exact retained marginal have all been preserved.
+

@@ -1,0 +1,118 @@
+## 611. Source attribution, independent audit and remaining scope
+
+The source of the new trine-radius construction is
+crossdomain-dec06-round8/decision/proof.txt, titled
+“Noncommuting ternary rare marks: exact common reverse deficiency,
+an attaining CPTP channel, and matched collective risk,”
+6 December 2026, SHA-256
+5a0f345da2ffd3a1101177d69351b6f6cd3270750522caf70e788588243755e1.
+The independent read-only decision-review audit confirms its
+mathematical assertions under their stated physical quantifiers,
+with no material gap found. Sections 602–610 give the complete
+proof, spell out all endpoint choices, display the actual count
+redistribution, and make the quantum-action and classical-risk
+claims separate. Formula (607.7) is an additional independent
+two-copy algebraic check; (610.2) sharpens the source's conservative
+$Nq\eta$ transfer tolerance.
+
+The physical rare-support predecessor is
+petz-rare-support-asymmetric-multilabel-deficiency-proof.txt,
+SHA-256
+1228e36ccbe046df2255587d856eaa728e626ff7f4875f50b0de9481643f4552.
+It supplies the fixed $B=\mathbb C^2,E=\mathbb C^3$ apparatus
+when $n=2$, product reference, exact constant retained law and
+rare scale; its environmental marks are commuting. The present
+optimization replaces those marks by noncommuting pure trine
+conditionals and retains their quantum span.
+
+The DIFFERENT recovered-reference physical experiment is recorded
+in petz-recovered-reference-collective-deficiency.txt, SHA-256
+758cc1a8b5b8c4625d958b7e813af0d960cddb725173683cfb1ebc3ad11934cb.
+At the pinned Theory revision, Theorem 28.4 states its ternary
+floor threshold, and Continuation I, §§121–125, studies support
+opening and lists its above-floor value as outstanding. The older
+LOCAL note petz-three-state-sharp-collective/proof.txt, SHA-256
+ffe956dc2d073ee9f181f3e42f3a5b9307dcfbc7e82e763041a86d43578be93a,
+separately gives a scalar/quartic solution for that pure-endpoint
+problem with faithful transfer. That note uses full trace norm;
+its retained source law is $(1,0)$, while its two retained
+alternative laws are $(q,1-q)$. Its result is credited as prior
+local work, and is neither attributed to the pinned Theory text
+nor claimed as a new consequence of this appendix. The present
+three retained laws are ALL $P_q^{\otimes N}$. These are different
+optimization problems, and no older opening statement has silently
+been replaced.
+
+Pinned repository-first inspection read the exact definition of
+partialTracePetz, the declaration partialTracePetz_joint, the
+traceNorm_joint identity and entropy-block interface in
+D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean, at the main
+revision stated in §602. Related inspected modules
+DiagonalRecordCapacity.lean,
+LocalCompression/SignedTestRecordDimension.lean and
+PetzTwoFlagContraction.lean concern different statements.
+A search of the pinned ordinary-Petz manuscript and all seven
+continuations found the trine POVM/Jensen example in Continuation I,
+§42; it does not give the radius (605.7). This is a bounded source
+comparison, not an exhaustive library or worldwide-priority claim.
+Live checkout HEADs moved during the audit; every repository
+mathematical citation above was read from the specified commit blob.
+
+For background the supplied proof cites Jenčová–Petz,
+“Sufficiency in quantum statistical inference,”
+arXiv:math-ph/0412093; Jenčová, “Recoverability of quantum channels
+via hypothesis testing,” DOI 10.1007/s11005-024-01775-2; and
+Eldar–Forney, “On Quantum Detection and the Square-Root Measurement,”
+arXiv:quant-ph/0005132. The decision convention, lower effects,
+measurement optimality and attaining radius are all proved directly
+here, so no exact conclusion relies on an uninspected external
+theorem.
+
+The independent native terminal command was
+/opt/homebrew/bin/python3.12 -B audit.py in decision-review.
+It exited zero. The accompanying native-terminal.txt and
+verification.json record exact pins and hashes, ten finite block
+checks covering all three regimes, nine separate direct convex
+primal eigenvalue optimizations, 80 capped-ball optimizations using
+a spherical parametrization independently of (605.2), finite
+derivative checks, and literal physical insertions up to dimension
+36. All three physical labels, the physical marginal, actual
+ordinary Petz map, entropy difference, constrained center and
+faithful regularization were checked. Independent 80-digit
+arithmetic reproduced (607.3), (607.8), the two-copy high threshold
+and the positive low-intensity root
+$$
+ \lambda_0=1.256431208626169676982737616609\ldots.
+$$
+Poisson summation used count 120 and explicit tail bounds; at
+$\lambda=2$ it gave
+$$
+ G(2)=0.4767698831078446664749107593390\ldots,
+ \quad \hbox{omitted-tail bound }<4.6\cdot10^{-166}.
+$$
+The 80-digit arithmetic precision remains distinct from the much
+smaller truncation bound. The diagnostics also locate a root of
+$M(\lambda)=1$ near $1.59904399942808767$; they do not certify
+uniqueness of such a high-boundary root, and the exact theorems use
+(609.3) rather than that diagnostic. Initial Cartesian constrained
+optimizations reported a numerical line-search tolerance failure
+near the unit sphere. Their actual logs are retained; switching
+the independent checker to exact spherical normalization resolved
+that numerical boundary, with no alteration of the mathematical
+problem. These diagnostics support the algebra and do not replace
+the proofs in §§602–610.
+
+This package is an ordinary finite-dimensional analytic proof and
+its countable Poisson limit. It makes no Lean, kernel, freezing,
+official-acceptance or worldwide-priority claim. The full exact
+fixed-positive-$\eta$ mixed-mark radius, a reverse uniform over
+unknown $q$ or $\lambda$, the different older recovered-reference
+experiment beyond its credited local result, and unrestricted
+ordinary finite-loss questions are outside this theorem. No
+inference about an unrestricted Petz conjecture is drawn.
+
+The author and independent audit used read-only pinned repository
+inputs. The independent native audit and analytic proof are preserved
+as research evidence. The publication renumbers the audited assertions
+and retains their mathematical content.
+

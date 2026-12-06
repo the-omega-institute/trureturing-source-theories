@@ -1,0 +1,46 @@
+**High range: $M_N\le1$.** Here $c=1/3$ is maximizing and
+$\delta_N=G_N$. This case has $N\ge2$. Set
+$$
+ B_N=\sum_{k\ge2}w_kS_k\sqrt{a_{k,\min}},\qquad
+ \theta=G_N/B_N,
+$$
+$$
+ y_0=w_0,\quad y_{1r}=w_1,\quad
+ y_{kr}=w_kS_k
+      (\sqrt{a_{kr}}-\theta\sqrt{a_{k,\min}})\quad(k\ge2).
+ \tag{606.4}
+$$
+The identity $M_N=\sum_kw_kS_k^2-3B_N$ shows $0<\theta\le1$.
+Thus all entries are nonnegative and
+$$
+ \sum_{k,r}y_{kr}=\sum_kw_kS_k^2-3\theta B_N=1.
+$$
+For $k\ge2$ let $t_k=w_k\theta S_k\sqrt{a_{k,\min}}>0$.
+Then $y_{kr}+t_k=w_kS_k\sqrt{a_{kr}}$, whence
+$$
+ \sum_r\frac{w_ka_{kr}}{y_{kr}+t_k}=1.
+ \tag{606.5}
+$$
+The diagonal rank-one criterion proves that
+$w_k|\phi_{j,k}\rangle\langle\phi_{j,k}|-\operatorname{diag}y_k$
+has largest eigenvalue exactly $t_k$: the majorant is positive
+and singular. There is at most one positive eigenvalue, so its
+positive trace is $t_k$. The count-zero difference is zero. The
+count-one difference has eigenvalues $0,-w_1$. The total difference
+has trace zero, so its half norm is
+$\sum_{k\ge2}t_k=\theta B_N=G_N$, proving exact attainment.
+
+A convenient sufficient, but not necessary, condition is
+$$
+ w_0+3w_1\le1.
+ \tag{606.6}
+$$
+Indeed $0\le S_k(S_k-3\sqrt{a_{k,\min}})
+\le3-3\sqrt3/2<1/2$, by (603.7); the upper bound follows by
+maximizing the increasing function $S(S-3/2)$ for
+$3/2\le S\le\sqrt3$. Consequently
+$$
+ M_N\le w_0+2w_1+\tfrac12(1-w_0-w_1)
+       =\tfrac12(1+w_0+3w_1)\le1.
+$$
+
