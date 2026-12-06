@@ -1,0 +1,61 @@
+## 339. Initial occupation, square-root and spectral budgets
+
+Put $q_j=e^{-t_j}$, $b_j=\beta-t_j$, $d_j=b_j/\beta$, and
+$H(\rho)=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho(\log D_W\otimes I)$.
+The exact identities are
+$$
+\begin{split}
+D(\rho\Vert D_{\boldsymbol t})&=H(\rho)+\sum_j[t_jw_j+\log(1+q_j)],\\
+\Delta&=E_W-\alpha H(\rho)+\sum_jR_j,\\
+\frac{R_j}{c_p}&=\frac{w_j+q_j(1-w_j)-q_j^\theta M_j-q_j^{1-\theta}M'_j}{1+q_j}
+-g(t_j/\beta)w_j-\frac g\beta\log(1+q_j).
+\end{split}
+\tag{339.1}
+$$
+At every rank, compression, Hansen's inequality and Schatten Hölder give
+$$
+0\le M_j\le w_j^{1-\theta}(1-w_j)^\theta,\qquad
+0\le M'_j\le w_j^\theta(1-w_j)^{1-\theta}.
+$$
+Retaining half the positive offset field and applying scalar Young twice yields, for $b_j\ge1$,
+$$
+R_j\ge c d_jw_j-Cq_j(1+d_j^{-N}),
+\tag{339.2}
+$$
+with $c,C>0$ and finite $N$ uniform on $I$. In detail, absorption of $q_j^\theta w^{1-\theta}$ against a constant multiple of $d_jw$ costs $Cq_jd_j^{-(1-\theta)/\theta}$; absorption of $q_j^{1-\theta}w^\theta$ costs $Cq_jd_j^{-\theta/(1-\theta)}$. Choose $N$ to dominate both exponents. The remaining normalization and logarithmic errors are bounded by $Cq_j$. For $b_j\le1$, the exact formula gives
+$$
+R_j=c_pgd_jw_j+O(a).
+\tag{339.3}
+$$
+The total error is $O(A)$. Under (338.3), $a/A\le2e^{-\eta\beta}$. If $1\le b_j\le\beta/4$, the error in (339.2) is at most $Ce^{-3\beta/4}(1+\beta^N)=o(A)$, since $\tau/\beta<1/2$. If $b_j\ge\beta/4$, $d_j^{-N}$ is bounded and $q_j\le A$. Under (338.6), the same estimates apply with $a/A\to0$; indeed
+$e^{\tau-\mu_p\beta}\le a/A\le2e^{\tau-\mu_p\beta}$.
+
+The inherited singular-rank projection and entropy bounds are
+$$
+h\le K E_W,\qquad
+H(\rho)\le b\log b-bS(\sigma)+C_Wh.
+\tag{339.4}
+$$
+Inserting them in (339.1), the coefficient of $E_W$ is eventually at least $1/2$. The retained fields have a positive uniform coefficient times $d_jw_j$, and $\alpha\asymp1/\beta$. Nonpositivity gives
+$$
+E_W=O(A),\qquad h=O(A),\qquad S(\sigma)=O(\beta A),\qquad
+\sum_jd_jw_j=O(A).
+\tag{339.5}
+$$
+First $S(\sigma)\ge-\log\lambda_{\max}(\sigma)$ shows $z=1-\lambda_{\max}(\sigma)\to0$. Then
+$S(\sigma)\ge z\log(1/z)$, together with $\tau\ge s_0\beta$, gives $z=O(A)$: for sufficiently large fixed $L$, $LA\log(1/(LA))$ exceeds the bound $C\beta A$, and the scalar function is increasing near zero. Thus the top line is eventually unique. Moreover
+$$
+\|\sqrt\rho-G\otimes|\xi_\beta\rangle\langle\xi_\beta|\|_2=O(\sqrt A),
+\tag{339.6}
+$$
+because $B=\sqrt b\sqrt\sigma$ and
+$\|\sqrt\sigma-|\xi_\beta\rangle\langle\xi_\beta|\|_2^2\le2z$.
+This proves the claimed cluster form. Also $b_jw_j\le C\beta A\to0$, forcing occupation at every strictly positive limiting offset.
+
+The minimum squared Hilbert–Schmidt rank-$d_W$ approximation error to $\sqrt\rho$ is $\operatorname{Tr}\rho_L$, so (339.6) gives
+$$
+\ell=O(A).
+\tag{339.7}
+$$
+The top $d_W$ eigenvalues stay above a fixed positive floor, since their limits are the faithful eigenvalues of $D_W$; all remaining eigenvalues tend to zero. Hence this spectral cut is unambiguous eventually and $\rho_L/A$ ranges over a compact set in fixed dimension.
+

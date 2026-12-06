@@ -1,0 +1,20 @@
+## 342. Fast jump coefficients are safe multipliers; unweighted slow errors remain
+
+Put $Q=e^{-\beta}$. In the subcritical regime $A/a\to\infty$, so a bare $o(A)$ is not an $o(a)$. For a bounded-offset fast site $t_j=\beta-O(1)$, however, low-power terms contribute at most
+$$
+C Q^\theta A^{1-\theta}+C Q^{1-\theta}A^\theta=o(a).
+\tag{342.1}
+$$
+Each $Q$ power is at most $a$, and both powers of $A$ tend to zero uniformly for compact interior $p$. If a trace-norm tail replacement has error $o(A)$, Hölder continuity of positive powers in fixed dimension gives errors $o(A^{1-\theta})$ and $o(A^\theta)$; their products with the corresponding fast coefficients are again $o(a)$. Replacing a high part by its limiting warm-pure product costs $Q^\theta o(1)+Q^{1-\theta}o(1)=o(a)$.
+
+At a zero-offset site, the field-subtracted bracket has the limit
+$$
+\frac{R_j-c_pgd_jw_j}{c_pa}
+\longrightarrow w_j^\infty-|\langle\xi,L_j\xi\rangle|^2
+\ge(w_j^\infty)^2.
+\tag{342.2}
+$$
+Indeed the scalar logarithmic and $Q$ terms vanish at this scale, the two mixed traces have the same pure-cold limit, and their normalized coefficients sum to one asymptotically. The overlap inequality is Cauchy–Schwarz between the two occupation sectors.
+
+The unresolved comparison is with the unweighted slow compensation error in (340.5). Its entropy error $O(A)/\beta$, its scalar slow remainders and possible multiple-flip masses carry no fast coefficient. Even $A^2$ can exceed $a$ by an unbounded factor when $2\tau/\beta<\mu_p$. With two slow sites, the exact Gibbs product itself has a two-empty probability of order $A^2$. Its first-order truncation is insufficient at scale $a$. Thus (342.1) does not justify replacing the full deficit by its fast-mode part.
+

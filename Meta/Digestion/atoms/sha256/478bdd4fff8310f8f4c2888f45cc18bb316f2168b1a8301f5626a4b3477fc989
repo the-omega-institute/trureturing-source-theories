@@ -1,0 +1,36 @@
+## 341. Equality identifies the actual low matrices and their Gibbs masses
+
+Refine again so that $q_j/A\to r_j$ and $\rho_L/A\to T$ in trace norm. All $r_j\in[0,1]$; at least one is one, because some site attains the minimum temperature. Outside $C$ they vanish. Set $x_j=\operatorname{Tr}TS_j$. Dividing $F_j(\ell_j)=o(A)$ by $A$ gives
+$$
+(x_j^{\theta_*}-r_j^{\theta_*})
+(x_j^{1-\theta_*}-r_j^{1-\theta_*})=0,
+\qquad \theta_*=1/p_*.
+$$
+Both powers are strictly increasing, so $x_j=r_j$, also when $r_j=0$. For $r_j>0$, the normalized coefficients of $G_j/A$ have positive limits; hence its vanishing forces equality in
+$$
+\operatorname{Tr}(S_jT^rS_jD_W^{1-r})
+\le\operatorname{Tr}((S_jTS_j)^rD_W^{1-r})
+\le(\operatorname{Tr}TS_j)^r,
+\qquad r\in\{\theta_*,1-\theta_*\}.
+\tag{341.1}
+$$
+The first compression defect is positive. Faithfulness of $D_W^{1-r}$ makes zero weighted trace imply zero matrix defect. The resolvent representation of $x^r$ expresses that defect as a positive integral, with weight a positive constant times $\lambda^r$, of
+$$
+S_j(T+\lambda I)^{-1}S_j-(S_jTS_j+\lambda I)^{-1}
+$$
+on the range of $S_j$. The gap is positive by the Schur complement formula. A zero integral and continuity make the gap vanish at every $\lambda>0$; the Schur complement then forces the off-diagonal block of $T$ to be zero. Thus $S_j$ reduces $T$. Equality in positive Schatten Hölder in the second step gives
+$S_jTS_j=r_jD_W$ on its range. If $r_j=0$, positivity and zero compressed trace give $TS_j=0$ directly. Finally $\ell-\sum_C\ell_j=o(A)$ leaves no mass on the complementary space. Therefore
+$$
+T=D_W\otimes\sum_{j\in C}r_j|\zeta_j\rangle\langle\zeta_j|.
+\tag{341.2}
+$$
+Equivalently, along this subsequence,
+$$
+\left\|\rho_L-D_W\otimes\sum_{j\in C}q_j
+ |\zeta_j\rangle\langle\zeta_j|\right\|_1=o(A),\qquad
+\ell=\sum_jq_j+o(A).
+$$
+Since $\xi_\beta\to\xi$, replacing $\zeta_j$ by $L_j\xi_\beta$ changes its rank-one matrix by $o(1)$. Multiplication by $q_j\le A$ and summation over finitely many sites costs $o(A)$. Outside $C$, $q_j=o(A)$. This proves (338.4). On $C$, $w_j-\ell_j=o(A)$ and $x_j=r_j$; outside $C$ at limiting ratio less than one, both $w_j$ and $q_j$ are $o(A)$. This proves (338.5).
+
+A sequence violating the uniform conclusions under (338.3) would admit the refinements just used and hence (341.2), a contradiction. Under (338.6), take any positive eventual lower bound for $\tau/\beta$, use $a/A\to0$, and allow $s\le\mu_{p_*}$ in the same argument. Nothing requires an exponential rate for $a/A\to0$. This proves the sequential extension and completes Theorem 338.1. $\square$
+

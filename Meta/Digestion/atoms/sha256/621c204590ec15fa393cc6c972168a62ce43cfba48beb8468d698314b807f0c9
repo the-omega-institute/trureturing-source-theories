@@ -1,0 +1,56 @@
+## 344. A physical two-mode counterfamily to nonnegative exact signed-reset peeling
+
+Take the slow mode first at $t=s\beta$, with $0<s<\mu_p$, and the fast mode at $\beta$. Either exchange sign is allowed. Put
+$$
+\begin{gathered}
+A=e^{-s\beta},\quad Q=e^{-\beta},\quad b=(1+A)^{-1},\quad a_s=A/(1+A),\\
+r=1-s/2,\quad z=e^{-r\beta},\quad \epsilon=z/b,\\
+|\psi\rangle=\sqrt\epsilon\,|00\rangle+\sqrt{1-\epsilon}\,|11\rangle,\qquad
+\rho=b|\psi\rangle\langle\psi|+a_s|01\rangle\langle01|.
+\end{gathered}
+\tag{344.1}
+$$
+Eventually $0<\epsilon<1$. This is an actual rank-two density with orthogonal eigenvectors $\psi,|01\rangle$, eigenvalues $b,a_s$, and fast marginal $\rho_F=\operatorname{diag}(z,1-z)$. Its actual low spectral part is $a_s|01\rangle\langle01|$, so it has the leading order-$A$ Gibbs tail and its high eigenvector tends to $|11\rangle$.
+
+Remove the slow prefix $S=\{s\}$. This physical replacement is also its genuine equilibrium reset. Direct evaluation gives the exact identities
+$$
+E_s(\rho)=c_pz,\qquad K_S(\rho)=tz+h_2(z),
+\qquad h_2(z)=-z\log z-(1-z)\log(1-z).
+\tag{344.2}
+$$
+For the entropy identity, $S(\rho)=h_2(a_s)$, the slow empty occupation is $a_s+z$, and $S(\rho_F)=h_2(z)$. Thus
+$-h_2(a_s)+t(a_s+z)+\log(1+A)+h_2(z)=tz+h_2(z)$.
+For the energy identity, the actual mixed traces are
+$$
+M_s=a_s^{1-\theta}b^\theta(1-\epsilon),\qquad
+M'_s=a_s^\theta b^{1-\theta}(1-\epsilon).
+$$
+Their Gibbs background cancels in (338.2); the remaining numerator is $\epsilon$, and division by $1+A$ gives $z$.
+
+The fast jump is $I\otimes e$ or $Z\otimes e$. Both yield the same actual mixed traces and hence
+$$
+\begin{split}
+E_f(\rho)&=\frac{c_p}{1+Q}
+\left[z+Q(1-z)-z\big((AQ)^\theta+(AQ)^{1-\theta}\big)\right],\\
+E_f^R(\rho_F)&=\frac{c_p}{1+Q}
+\left[z+Q(1-z)-Q^\theta z^{1-\theta}(1-z)^\theta
+-Q^{1-\theta}z^\theta(1-z)^{1-\theta}\right].
+\end{split}
+\tag{344.3}
+$$
+Thus $H_{f,S}\ge0$, but $H_{f,S}=o(z)$: after division by $z$, its positive terms are powers of $Q/z\to0$, and the subtracted $(AQ)$ powers also vanish. Since $h_2(z)/z=r\beta+1+o(1)$, (343.4) gives
+$$
+\mathfrak R_S(\rho)=c_p(1-s-r)z+o(z)
+=-\frac{c_ps}{2}z+o(z)<0.
+\tag{344.4}
+$$
+This refutes pointwise nonnegativity of the **full exact** reset remainder, including the nonnegative remaining-mode energy contraction defect, for either exchange sign and every fixed interior exponent. The asymptotic calculation is uniform on compact exponent sets for an admissible fixed $s$.
+
+It does not refute (343.5): $r=1-s/2>\mu_p$, so $z=o(a)$. Nor is it a counterexample to Wu's inequality, or itself a nonpositive family. In fact
+$$
+D(\rho\Vert d_t\otimes d_\beta)=(t+\beta)z+\log(1+Q),\qquad
+\Delta(\rho)=c_p(1-s)z+o(z)>0.
+\tag{344.5}
+$$
+Equivalently $\Delta_R=c_prz+o(z)$, which combines with (344.4) to give the same answer. The exact entropy and energies, rather than a surrogate or unphysical ancilla, establish all these signs.
+
