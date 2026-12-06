@@ -3893,3 +3893,178 @@ a missing compatibility constraint; they do not decide the remaining
 arbitrary-coherent lower region or Wu's unrestricted conjecture.
 
 ## 追加锚（本行以下为增补区）
+
+## 267. Sharp full rank-two projection coupling for the literal CAR jumps
+
+This append continues §§261–266 at immutable Theory pin `673324704a0e18d59c465c26ac6a7b177ffde7e4`, after its final append anchor. Keep ordinary trace, natural logarithms, warm-first order $00,01,10,11$, and the anticommuting two-mode model of §§255 and 258:
+
+$$
+\begin{gathered}
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+ J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+       \frac{\operatorname{diag}(1,4096)}{4097},\qquad
+ \gamma_t=\frac9{4(1+t^3)},\quad \alpha_0=\frac{255}{1456\log2},\\
+ E_t(\rho;J)=\gamma_t\left\{\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right\},\\
+ \Delta(\rho)=E_2(\rho;J_w)+E_{16}(\rho;J_c)
+ -\alpha_0\operatorname{Tr}\rho(\log\rho-\log D).
+ \tag{267.1}
+\end{gathered}
+$$
+
+Thus the exponent is $3$, the actual temperatures are $(3\log2,12\log2)$ and the common cap is $12\log2$. Both mixed powers and both actual Gibbs fields are retained. The projection statement below itself has no temperature or density hypothesis.
+
+**theorem 267.1 (sharp four-transition projection inequality).** For every complex rank-two orthogonal projection $R$ on $\mathbb C^4$, put
+
+$$
+ S=\|RJ_w(I-R)\|_{\rm HS}^2,\qquad
+ L=\|[J_c,R]\|_{\rm HS}^2.
+ \quad\text{Then}\quad 2S+L\le4.
+ \tag{267.2}
+$$
+
+Proof. Write $d_i=R_{ii}$. Projection and trace identities, followed by the literal signed jump expansion, give
+
+$$
+\begin{aligned}
+ q_w&=\|RJ_wR\|_{\rm HS}^2
+     =d_0d_2+d_1d_3+2\operatorname{Re}(R_{01}\overline{R_{23}}),\\
+ q_c&=\|RJ_cR\|_{\rm HS}^2
+     =d_0d_1+d_2d_3-2\operatorname{Re}(R_{02}\overline{R_{13}}),\\
+ S&=d_0+d_1-q_w,\qquad L=2-2q_c.
+ \tag{267.3}
+\end{aligned}
+$$
+
+For the last identity the two off-diagonal blocks of $[J_c,R]$ have orthogonal Hilbert–Schmidt supports; their squared norms sum to $\operatorname{Tr}R(J_c^\ast J_c+J_cJ_c^\ast)-2q_c$. The CAR anticommutator and $\operatorname{Tr}R=2$ give the assertion.
+
+Let $E$ be the principal block on the even coordinates $0,3$, and $O$ the block on the odd coordinates $1,2$. If $\alpha\ge\beta$ are the eigenvalues of $E$, then
+
+$$
+ 0\le\beta\le\alpha\le1,\qquad
+ \operatorname{spec}O=\{1-\beta,1-\alpha\}.
+ \tag{267.4}
+$$
+
+Indeed, write $R=VV^\ast$ with $V^\ast V=I_2$, and split its rows into $V_E,V_O$. Then $V_E^\ast V_E+V_O^\ast V_O=I_2$. Each square row block has the same eigenvalues as its Gram matrix, including zero eigenvalues. This proves (267.4) also at rank-deficient boundaries, without assuming that $R$ commutes with parity.
+
+Put $s=d_0+d_3=\alpha+\beta$. From $R^2=R$, the squared norm of its cross-parity block is $\operatorname{Tr}(E-E^2)$. Also $d_1+d_2=2-s$, and (267.3) gives $q_w+q_c=s(2-s)+2\operatorname{Re}(R_{01}\overline{R_{23}}-R_{02}\overline{R_{13}})$. Consequently
+
+$$
+\begin{aligned}
+ 2-S-L/2={}&|R_{01}+R_{23}|^2+|R_{02}-R_{13}|^2\\
+ &+(\alpha-d_0)+(1-\beta-d_1)+2\beta(1-\alpha).
+ \tag{267.5}
+\end{aligned}
+$$
+
+To check the subtraction, use $s(2-s)-\operatorname{Tr}(E-E^2)=\alpha+\beta-2\alpha\beta$. Rayleigh's principle gives $d_0\le\alpha$ and $d_1\le1-\beta$, so every term in (267.5) is nonnegative. This proves (267.2) over the complex field. The even-parity projection $R=\operatorname{diag}(1,0,0,1)$ has $S=1,L=2$, attaining the bound with nonzero leakage. $\square$
+
+## 268. Every spectral two-element target set, both modes, and the sharp physical slope
+
+For any actual common orthonormal complex eigenframe $\psi_0,\ldots,\psi_3$, use target-first transitions $W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2$ and $C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2$. For each two-element set $A\subset\{0,1,2,3\}$ put
+
+$$
+ S_W(A)=\sum_{i\in A,j\notin A}W_{ij},\qquad
+ L_C(A)=\sum_{i\in A,j\notin A}(C_{ij}+C_{ji}),
+ \tag{268.1}
+$$
+
+and define $S_C,L_W$ by exchanging the transition letters. Applying Theorem 267.1 to $R_A=\sum_{i\in A}|\psi_i\rangle\langle\psi_i|$ proves the first inequality below for each target set, giving twelve inequalities in total:
+
+$$
+ 2S_W(A)+L_C(A)\le4,\qquad
+ 2S_C(A)+L_W(A)\le4\qquad(|A|=2).
+ \tag{268.2}
+$$
+
+For the second use the literal fermionic swap
+
+$$
+ F|00\rangle=|00\rangle,\quad F|01\rangle=|10\rangle,\quad
+ F|10\rangle=|01\rangle,\quad F|11\rangle=-|11\rangle.
+$$
+
+Direct multiplication gives $F=F^\ast=F^{-1}$, $FJ_wF^\ast=J_c$ and $FJ_cF^\ast=J_w$. Apply (267.2) to $FR_AF^\ast$. The fixed physical energy coefficients in (267.1) retain their stated values. Every complex frame, including every choice within a degenerate spectral subspace, is allowed.
+
+In particular, for $A=\{1,3\}$ the full warm mass is $S=W_{10}+W_{12}+W_{30}+W_{32}$. Thus (267.2) also gives $2M+L\le4$ for $M=W_{10}+W_{32}\le S$, strengthening the earlier projection cut (258.4).
+
+The coefficient $2$ in $L\le2(2-M)$, and likewise in $L\le2(2-S)$, is the sharp physical slope at maximal warm mass. Let
+
+$$
+ U_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\otimes I,
+ \quad (\psi_0,\psi_1,\psi_2,\psi_3)
+ =U_\theta(|10\rangle,|00\rangle,|11\rangle,|01\rangle).
+$$
+
+With $p=\sin^2\theta$, exact multiplication of the same two jumps gives
+
+$$
+ M=S=2(1-p)^2,\qquad L=8p(1-p),\qquad
+ \frac{L}{2-M}=\frac{4(1-p)}{2-p}\longrightarrow2
+ \quad(p\downarrow0).
+ \tag{268.3}
+$$
+
+These are physical eigenframes for every prescribed faithful ordered spectrum. Hence even arbitrarily near $M=2$ the slope cannot be decreased. Applying $F$ supplies the same sharpness with the modes exchanged.
+
+## 269. Exact lower slab and the original-observable scope
+
+**theorem 269.1 (all-complex-eigenframe sharp-cut slab).** Every faithful complex trace-one two-mode density whose ordered cubic roots, divided by the second root, are $x=(r,1,c,cu)$ with
+
+$$
+ (r,c,u)\in\Omega_\sharp=
+ [49/25,51/25]\times[29/200,73/500]\times[4/25,41/50]
+ \tag{269.1}
+$$
+
+satisfies the full original deficit bound $\Delta(\rho)>10^{-6}$. Its common eigenframe, both actual marginals, occupations and coherences are unrestricted.
+
+Proof. Use exactly the costs and entropy numerator in (255.1): $m_i=x_i^3$, $T=\sum_i m_i$, $T\Delta=a\cdot v+\alpha_0\mathcal H$. Retain the eight equality rows $Av=\mathbf1$ and ten upper rows in (256.2). Append all twelve rows (268.2), ordered first by mode $w,c$, then by target sets $(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)$. This gives $B^\sharp v\le b^\sharp$ with twenty-two nonnegative rows. Each new row has coefficient $2$ on its four directed transitions of the selected mode, coefficient $1$ on the eight cross transitions of the other mode, and right side $4$. Every physical frame satisfies these constraints by §§255 and 267–268.
+
+The finite data are [sharp-certificate.json](../wu-warm-coherence-evidence/sharp/sharp-certificate.json). The [sharp_cover.py checker](../wu-warm-coherence-evidence/sharp/sharp_cover.py) uses the adjacent [cuts.py](../wu-warm-coherence-evidence/sharp/cuts.py) and the existing [exact_replay.py backend](../wu-warm-coherence-evidence/lower/exact_replay.py). Run `python3 -B sharp_cover.py` from its directory. The no-option verification path uses exact fractions and the standard library; its separate numerical generation branch selects candidate families.
+
+Each family has eight `eq` and twenty-two `ub` rational polynomials, with the monomial encoding of §256. Use Bernstein bounds $\operatorname{lo}_Q,\operatorname{hi}_Q$ from (256.3), with each polynomial's actual coordinate degrees in place of $3$, as in §259. For a closed leaf $Q$ define
+
+$$
+\begin{gathered}
+ s_k=a_k-\sum_i A_{ik}y_i-\sum_l B^\sharp_{lk}z_l,
+ \qquad \delta_l=\max(0,\operatorname{hi}_Q(z_l)),\\
+ \epsilon_m=\max\bigl(0,\max_{k\text{ in mode }m}[-\operatorname{lo}_Q(s_k)]\bigr),\\
+ O_Q=\sum_i y_i+\sum_l b^\sharp_lz_l,\qquad
+ R_Q=\sum_l b^\sharp_l\delta_l+2\epsilon_w+2\epsilon_c.
+ \tag{269.2}
+\end{gathered}
+$$
+
+Replace $z_l$ by $z_l-\delta_l$ and each of the four equality multipliers of mode $m$ by $y_i-\epsilon_m/2$. Every equality-column sum within its mode is two, including loops. The corrected slacks are therefore $s_k+\epsilon_m+\sum_l\delta_lB^\sharp_{lk}\ge0$, and the corrected upper multipliers are nonpositive. This proves $a\cdot v\ge O_Q-R_Q$ throughout $Q$.
+
+Construct the entropy polynomial $Q_Q\le\mathcal H$ by the mass ranges, lowered chords and tangent in (256.7). Use exactly the forty-term logarithm brackets (256.6), reducing to $1\le y\le2$ by powers of two and inversion, with outward rounding to $10^{-36}\mathbb Z$, as in §259. Set $\alpha_-=255/(1456h(2))$. The two exact leaf tests are
+
+$$
+ \operatorname{lo}_Q(Q_Q)>0,\qquad
+ \operatorname{lo}_Q\left(O_Q-R_Q+\alpha_-Q_Q-\frac{T}{10^6}\right)>0.
+ \tag{269.3}
+$$
+
+The first allows $\alpha_0\mathcal H\ge\alpha_-Q_Q$; the second then gives $T\Delta>T/10^6$. All bounds and repairs are recomputed from rational coefficients.
+
+Starting at (269.1), reconstruct each binary leaf by bisecting the longest relative side, with $(r,c,u)$ tie order and lower/upper closed halves selected by bits $0/1$. Check the exact domain and margin, valid family indices, distinct binary paths, prefix freedom and Kraft sum one. Extending the paths to their common maximum depth shows that they exhaust that depth; the corresponding closed boxes therefore cover the whole slab, including shared faces.
+
+The saved certificate is $9923$ bytes, SHA-256 `45f0c5f9419c213f513717020db7b4a4d0de6b7e6695442d56e7e9e2259fd1ab`. It contains exactly (269.1), margin $1/1000000$, three families and $309$ leaves, with maximum depth $15$ and exact Kraft sum $1$. The checker is $6997$ bytes, SHA-256 `576e1badc109d2f07cff49415fb7652a2b2318a6a687f25095e99f46690b00c0`; `cuts.py` is $562$ bytes, SHA-256 `0ddec1b0d6bdbff54dd5535d7ce193726232256849c97c2d12abd80ebc519356`; the inherited backend is $9810$ bytes, SHA-256 `db2bae8a54cc6176a0a09ad55f9a7f2244ab88e3a4086416f17f96edfea23e8f`. A fresh read-only no-option replay of these saved bytes reached terminal `PASS`, with minimum recomputed left side of (269.3)
+
+$$
+ \frac{1424426475900339228742256033894905997221418361140960480474047362762571}
+ {982402085712617421692077190438445929759758759167400647168000000000000000000}>0.
+ \tag{269.4}
+$$
+
+This is an unnormalized certified excess above $T/10^6$, not an attained physical minimum. Every leaf passes, so division by $T>0$ proves the theorem. $\square$
+
+For the original positive-invertible observable $X$, put $Y=D^{1/6}XD^{1/6}$, $T_X=\operatorname{Tr}Y^3$ and $\rho=Y^3/T_X$. The homogeneous original Wu deficit is $T_X\Delta(\rho)$, so Theorem 269.1 gives a strict bound $T_X/10^6$ on these observables. Conversely $X=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every density in (269.1) with $T_X=1$.
+
+Wu retains attribution for the original functional and coefficient, [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The supplied rank-two projection identity gives the argument of §267; its complex expansions, complementary parity spectra and physical sharpness were checked directly. The finite-dual method is inherited from §§255–259. This slab extends the lower endpoint from $73/500$ to $29/200$ at the fixed physical parameters. The remaining arbitrary-coherent region and Wu's unrestricted signed-system inequality remain open; the known equality $\Delta(D)=0$ at $(r,c,u)=(2,1/8,1/2)$ is preserved. These ordinary proofs and exact finite replays assert no inferred review approval or Lean/kernel verification.
+
+## 追加锚（本行以下为增补区）
