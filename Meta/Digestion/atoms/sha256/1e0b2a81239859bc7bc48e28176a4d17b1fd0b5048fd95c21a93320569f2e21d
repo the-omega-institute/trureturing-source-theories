@@ -1,0 +1,181 @@
+**Proposition 25.3 (Exact target cosets for a vertical defect).** Let a
+cyclic integral target $\lambda H$ have order $r\ge1$, identify its
+values with $\mathbb Z/r$, and put $a_r=\gcd(r,d)$. For the same center
+and the same current list as (25.1), write
+
+$$
+h=H(w)\bmod a_r,\quad \bar\alpha=\alpha\bmod a_r,\quad
+\Sigma_v=\{-\epsilon_eD[v,e]:e\ni v\}\subseteq\{1,-1\}.
+$$
+
+The complete compatible integral-input target set is exactly
+
+$$
+\mathcal C_9(\rho)=\pi_{a_r}^{-1}\bigl(\{h\}\cup
+\{h+\sigma\bar\alpha:\sigma\in\Sigma_v\}\bigr)
+\subseteq\mathbb Z/r,
+\qquad \pi_{a_r}:\mathbb Z/r\longrightarrow\mathbb Z/a_r.
+\tag{25.4}
+$$
+
+Every source vertex has positive degree, so its cardinality is
+
+$$
+|\mathcal C_9(\rho)|=\frac r{a_r}
+\begin{cases}
+1,&\bar\alpha=0,\\
+2,&\bar\alpha\ne0\text{ and }
+       (2\bar\alpha=0\text{ or }|\Sigma_v|=1),\\
+3,&\bar\alpha\ne0,\ 2\bar\alpha\ne0,\ |\Sigma_v|=2.
+\end{cases}
+\tag{25.5}
+$$
+
+The sign set is computed before reduction; coincident signs in
+characteristic two are handled by the displayed $2\bar\alpha=0$ case.
+In particular the number of distinct cosets, unlike the current count,
+is at most three regardless of degree. If $a_r=1$, only the first case
+occurs and the set is the whole target group, of size $r$.
+
+*Proof.* Apply the complete integral-lift coset formula of §§21.2,
+23.2 and 24.2 to the exact list (25.1). On $A_{e,v}(\alpha)$ the gain
+increment is $\epsilon_ex_e=-\epsilon_eD[v,e]\alpha$. Each residue
+current contributes precisely one fiber of $\pi_{a_r}$, of size
+$r/a_r$: two lifts differ in gain by a multiple of $d$, and adding
+$djW$ for an integral gain-one connector $W$ realizes every such
+multiple without changing any physical residue coordinate. Thus
+(25.4) holds with all lifts included. The possible offsets are
+$0,\bar\alpha,-\bar\alpha$. A nonzero offset never equals zero;
+the two signed offsets coincide exactly when $2\bar\alpha=0$.
+This proves the exhaustive cases (25.5). $\square$
+
+For the native simplicial complex $X$ of Theorem 15.1, retain exactly
+its cylinder, private word discs, unit-pivot digit relations,
+unimodular mixed block, and off-mask survivor $u$. Its already proved
+inclusion is
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/n[u],\qquad i_*[z]=cH(z)[u],
+\qquad n\ge2,\quad1\le c<n.
+$$
+
+For $q$-level qudits on its actual edges, $q\ge2$, set
+
+$$
+g=\gcd(n,q),\qquad
+r_{\rm int}=\frac n{\gcd(n,c)},\qquad
+r_{\rm CSS}=\frac g{\gcd(g,c)}.
+\tag{25.6}
+$$
+
+Substitute $r=r_{\rm int}$ or $r=r_{\rm CSS}$ into (25.4)–(25.5).
+This gives the exact integral mark set or supported logical-$Z$ label
+set for the **same** physical received word and the **same** compatible
+integral inputs. It does not count distinct lifts as distinct residue
+currents. When $r\mid d$ each residue current has one label; otherwise
+each has $r/\gcd(r,d)>1$ possible labels, even before substitutions.
+The case $r=1$ is a constant target with one label.
+
+For completeness the physical-support bridge from §15 is as follows.
+Reducing that same integer presentation gives
+$H_1(X;\mathbb Z/q)=\mathbb Z/g[u]$. Every graph cycle over
+$\mathbb Z/q$ supported on $G_t$ lifts integrally, for example by a
+graph fundamental-cycle basis; its ambient class is $cH[u]$.
+A unit-gain connector realizes $c[u]$. Thus the supported centralizing
+$Z$ Paulis, modulo all ambient triangle-boundary stabilizers, have
+exactly the image $\langle c[u]\rangle$ of order $r_{\rm CSS}$.
+The stabilizer used to certify triviality need not itself be supported
+inside the mask.
+
+A mask-supported ambient cocycle evaluates to zero on the off-mask
+$u$. Since $H_0(X;\mathbb Z)$ is free, universal coefficients identify
+$H^1(X;\mathbb Z/q)$ with
+$\operatorname{Hom}(H_1(X;\mathbb Z),\mathbb Z/q)$. Its class is zero,
+so it is a vertex coboundary. Therefore the supported logical-$X$
+quotient is trivial. This concerns centralizers **modulo stabilizers**,
+not the vanishing of the centralizers themselves.
+
+In the cycle basis, triangle stabilizers identify precisely homology
+classes, giving codespace dimension $g$ over composite $q$ as well.
+A supported Pauli with a nontrivial check commutator has zero code
+compression, and a stabilizer compresses to a scalar. If
+$r_{\rm CSS}>1$, the valid character $u\mapsto q/g$ in $\mathbb Z/q$
+is represented by an ambient cocycle and detects the connector with
+phase $\exp(2\pi i c/g)$ of exact order $r_{\rm CSS}$. Hence the
+connector acts nonscalarly. Weyl operators span the full operator
+algebra on the erased edges, so the scalar-compression erasure
+criterion gives the previously established equivalence
+
+$$
+\text{erasure of the whole physical mask is correctable}
+\quad\Longleftrightarrow\quad r_{\rm CSS}=1
+\quad\Longleftrightarrow\quad g\mid c.
+\tag{25.7}
+$$
+
+This also includes $g=1$, when the codespace is one dimensional.
+Using $u\mapsto1$ in place of $q/g$ would fail when $g<q$; no such
+character is assumed. No new complex, independent row qudits,
+duplicated shared vertical or additional error budget is introduced.
+The quantum erasure property is a property of $X,G_t,n,c,q$; classical
+list size or substitution radius does not change it.
+
+If full ambient words are included, every honest off-mask coordinate
+is zero. If $f$ such replies are nonzero, the exact list on the mask
+has radius $9-f$, or is empty when $f>9$. For $f\ge1$ it is a subset
+of a radius-eight list, whose localization in §22 gives a uniform
+bound; the same $K_9(d)$ bound also follows by the marked-set counting
+above at budget at most eight. Thus (25.3) remains valid for nonhonest
+full ambient words. The exact formulas (25.1) and (25.4) concern the
+specified mask center with zero off-mask replies; if that mask center
+has any nonzero ambient reply, its list is just $\{w\}$ for $1\le f\le8$
+and is empty for $f\ge9$, by the distances in Proposition 25.1.
+
+*Sources, correction and verification boundary.* The starting additional
+claims are the December 6, 2026 research packet `smith/proof.txt`,
+§4, Theorem 4.2(B)–(C), its bounded-degree consequence after
+Corollary 4.3, and §5, especially (5.6)–(5.9), with proof SHA-256
+`cd078d5f054644a35e5d8f068c420bcb95434eab13da800ced82a6c4a2eac1e9`.
+Theorem 4.2(B)–(C) survives this audit with its two exclusions intact.
+The exact signed
+coset cases (25.5) make its at-most-three observation exhaustive.
+The single-vertical family must be retained as an exception to any
+degree-free assertion that all nonhonest centers are uniformly bounded;
+an unconditional bounded-degree statement is (25.3). The complete
+cosets, order-two coincidences, constant target and $g=1$ cases above
+prevent the corresponding missing-case target assertions.
+
+The physical equations and integral lifts are from
+`docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md`, §§11 and 14;
+the actual composite CSS realization and support argument are
+Theorem 15.1 and the proof of Theorem 21.2; the retained-row argument
+extends Theorem 22.1. All were read at Theory commit
+`795f143dcc623e0721939e549b125e29e6f0efd4`. The same pin's
+`docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md`,
+Theorem 24.1, supplies the earlier composite-coefficient,
+original-support and detecting-character distinctions. Earlier
+mathematical attribution in this volume's *Provenance and replay* and
+§§13 and 16 is retained.
+
+The companion main snapshot is
+`bed19e64f554fd32d45b8407987b9e17534ffb4e`.
+Its `Library/Quantum/knilllaflamme1997correction.md` records the
+scalar error-product criterion, attributed to E. Knill and R. Laflamme,
+*Theory of quantum error-correcting codes*, Phys. Rev. A **55**, 900
+(1997), DOI `10.1103/PhysRevA.55.900`; its
+`Library/Quantum/choijohnstonkribs2009multiplicative.md` records the
+related exact-correction anchor of M.-D. Choi, N. Johnston and D. W.
+Kribs, J. Phys. A **42**, 245303 (2009), DOI
+`10.1088/1751-8113/42/24/245303`. Neither library entry is a proof of
+this particular physical-mask classification.
+
+The separate source packets `smith-radius9-sharp.txt` and
+`smith-fixed-budget-growth.txt`, and their appends §§23 and 24, are
+antecedents, not new results republished here. The independent finite
+replay accompanying this append checks actual physical graph cycles,
+single-vertical lists and signed lift-coset degeneracies, including
+binary and composite coefficients. It corroborates the mathematical
+proofs; it is not a Lean/kernel certificate or a fresh simplicial-CSS
+build. No exact small-mask global maximum, new growth exponent,
+minimum adaptive list-query count or literature-wide novelty is claimed.
+

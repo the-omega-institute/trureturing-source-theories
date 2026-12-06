@@ -1,0 +1,30 @@
+## 25. Single-vertical defects and the same-mask logical target
+
+This section follows the separate radius-nine and fixed-budget appends
+§§23–24. It adds the exact single-vertical-defect list, the resulting
+bound for nonhonest centers at bounded source degree, and its exact
+integral/CSS target image. The honest-center theorem, eventual global
+maximum, fixed-budget growth exponent and honest-center label saturation
+remain the results of those preceding sections.
+
+Retain their literal mask: the five source rows $ab,ac,cb,ad,db$ and
+finite rooted trees meeting the core only at their roots. Let $t$ count
+attached source rows and $m=5+t$. The four private paths on each row
+are $(U,P,L,Q)$ with lengths $(4,5,4,5)$; every source vertex has one
+actual lower-to-upper vertical. Over $R=\mathbb Z/d$, $d\ge2$, use
+head-positive incidence $D$ and the physical equations of §§11 and 14:
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad
+V=-DS,\qquad H=\sum_e\epsilon_e(U_e+Q_e),
+\quad\epsilon_e\in\{1,-1\}.
+$$
+
+Write $C_G(d)=Z_1(G_t;R)$ and
+$\mathcal L_9(\rho)=\{z\in C_G(d):\operatorname{dist}(z,\rho)\le9\}$.
+The center is the entire $N=94+19t$ coordinate word, and distances count
+individual segments and the single actual vertical at each vertex.
+Every residue current has the integral lift in §§11 and 14. No totals,
+path values or separate endpoint readouts are additional observations.
+All inputs and words are fixed before any private seed.
+

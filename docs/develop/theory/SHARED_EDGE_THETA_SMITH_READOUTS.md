@@ -2044,3 +2044,370 @@ or a kernel certificate for this result. The proof above uses the
 literal mask, arbitrary-degree forest paths and disjoint physical
 charges. No Lean/kernel verification, evaluated radius-eight maximum,
 or literature-wide novelty claim is made.
+
+## 25. Single-vertical defects and the same-mask logical target
+
+This section follows the separate radius-nine and fixed-budget appends
+§§23–24. It adds the exact single-vertical-defect list, the resulting
+bound for nonhonest centers at bounded source degree, and its exact
+integral/CSS target image. The honest-center theorem, eventual global
+maximum, fixed-budget growth exponent and honest-center label saturation
+remain the results of those preceding sections.
+
+Retain their literal mask: the five source rows $ab,ac,cb,ad,db$ and
+finite rooted trees meeting the core only at their roots. Let $t$ count
+attached source rows and $m=5+t$. The four private paths on each row
+are $(U,P,L,Q)$ with lengths $(4,5,4,5)$; every source vertex has one
+actual lower-to-upper vertical. Over $R=\mathbb Z/d$, $d\ge2$, use
+head-positive incidence $D$ and the physical equations of §§11 and 14:
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad
+V=-DS,\qquad H=\sum_e\epsilon_e(U_e+Q_e),
+\quad\epsilon_e\in\{1,-1\}.
+$$
+
+Write $C_G(d)=Z_1(G_t;R)$ and
+$\mathcal L_9(\rho)=\{z\in C_G(d):\operatorname{dist}(z,\rho)\le9\}$.
+The center is the entire $N=94+19t$ coordinate word, and distances count
+individual segments and the single actual vertical at each vertex.
+Every residue current has the integral lift in §§11 and 14. No totals,
+path values or separate endpoint readouts are additional observations.
+All inputs and words are fixed before any private seed.
+
+**Proposition 25.1 (Exact single-vertical-defect list).** Let $w\in C_G(d)$,
+let $v$ be a source vertex, and let $0\ne\alpha\in R$. Let $\delta_v$
+be the word supported with value one on its actual vertical. Then
+$\rho=w+\alpha\delta_v$ is not a codeword, and
+
+$$
+\begin{aligned}
+\mathcal L_9(\rho)
+ &=\{w\}\ \cup\ \{w+A_{e,v}(\alpha):e\ni v\},\\
+(U_e,P_e,L_e,Q_e)(A_{e,v}(\alpha))
+ &=(x_e,0,-x_e,0),\qquad x_e=-D[v,e]\alpha,\\
+|\mathcal L_9(\rho)|&=1+\deg_J(v).
+\end{aligned}
+\tag{25.1}
+$$
+
+All other row paths in $A_{e,v}(\alpha)$ vanish; its verticals are
+forced by $V=-DS$. The candidate $w$ has distance one, and every
+other displayed candidate has distance exactly nine. The representation
+$w+\alpha\delta_v$ with $\alpha\ne0$ is unique.
+
+*Proof.* Translate by $w$. Any candidate has physical weight at most
+ten. If its source total vector were nonzero, the nonzero-total support
+could have no degree-one vertex. The source is simple, so at least
+three rows would be occupied, costing at least twelve horizontal
+coordinates. Thus all row totals vanish. Two active rows cost at least
+sixteen horizontal coordinates, and three nonzero paths on one row cost
+at least thirteen. A nonzero candidate of weight at most ten must
+therefore use two opposite nonzero coefficients on a single row.
+
+The physical pair costs from §23 are $9,9,10,11,11,12$ for
+$UP,LQ,UL,UQ,PL,PQ$, respectively, including their actual endpoint
+verticals. Only $UP,LQ,UL$ need consideration. The first two have no
+verticals and are at distance ten from $\alpha\delta_v$. The $UL$
+rectangle has eight nonzero horizontals and two nonzero endpoint
+verticals. Its distance is at most nine exactly when $v$ is an endpoint
+and its value there equals $\alpha$. The equation
+$-D[v,e]x_e=\alpha$ gives precisely (25.1); the other endpoint then has
+value $-\alpha$ and is the ninth discrepancy. Different rows give
+different private horizontal supports. A lone nonzero vertical is not
+a circulation, so the center is nonhonest. Finally two representations
+would give a nonzero circulation supported on at most two verticals,
+which is impossible, proving uniqueness. Only multiplication by unit
+signs was used; nonunits and increments of order two are included.
+$\square$
+
+**Theorem 25.2 (All other nonhonest centers are uniformly localized).**
+Put
+
+$$
+K_9(d)=d^{17}+18d^{20}+153d^{23}.
+$$
+
+For every allowed forest and every center $\rho$ which is neither a
+codeword nor of the form in Proposition 25.1,
+
+$$
+|\mathcal L_9(\rho)|\le K_9(d).
+\tag{25.2}
+$$
+
+Consequently, on every source with maximum degree at most $\Delta$,
+**every nonhonest center** satisfies
+
+$$
+|\mathcal L_9(\rho)|\le\max\{1+\Delta,K_9(d)\}.
+\tag{25.3}
+$$
+
+For fixed $d$ and $\Delta$ this is independent of the number, depth and
+shape of the attached trees.
+
+*Proof.* An empty list needs no argument. Otherwise choose an anchor
+$a\in\mathcal L_9(\rho)$ and translate to $\rho^0=\rho-a$ and
+$z^0=z-a$. Then $\operatorname{wt}(\rho^0)\le9$ and every translated
+candidate has weight at most eighteen. Let $B$ contain the four core
+vertices, all vertices with nonzero received vertical, and both
+endpoints of every row containing a nonzero received horizontal
+coordinate. There are at most eighteen noncore vertices in $B$.
+Retain the five core rows and the forest rows with both endpoints in
+$B$. There are at most eighteen retained forest rows: orient each
+host tree away from its core root and assign every retained forest
+edge to its distinct noncore child in $B$.
+
+Suppose a candidate is active on an omitted forest row $e$. Its
+received horizontals are zero. Its total is zero by the tree-cut
+equation, so it has at least two nonzero paths, costing at least eight
+discrepancies. Three paths cost at least thirteen. At an endpoint
+$s\notin B$, no other incident row has marked received horizontals;
+any other active incident row would add at least eight discrepancies,
+since $s$ is noncore and every such row is a forest row. Thus all its
+other incident contributions vanish. If $S_e\ne0$, the one actual
+vertical at $s$ is a nonzero discrepancy.
+
+For $UP$ or $LQ$, the nine horizontal discrepancies exhaust the budget
+and $S_e=0$. Subtracting that same-layer connector from $z^0$ gives
+exactly $\rho^0$ on every coordinate. Hence $\rho$ is a codeword,
+one of the excluded cases. For $UQ$ or $PL$, nine horizontals and the
+outside endpoint vertical already cost ten; $PQ$ costs ten horizontals.
+These cases are impossible.
+
+The remaining case is $U_e=x,L_e=-x$, $P_e=Q_e=0$, with $x\ne0$.
+It has eight horizontal discrepancies. There can be only one endpoint
+$s\notin B$, whose vertical is the ninth discrepancy; write $v\in B$
+for the other endpoint. Every coordinate outside these nine agrees
+with $\rho^0$. Subtract the complete $UL$ rectangle, including both
+of its actual verticals, from $z^0$ to get a codeword $b$. At $s$ this
+removes the whole vertical value, leaving received zero. At $v$ it
+changes the previously matching vertical by $D[v,e]x$. Consequently
+
+$$
+\rho^0=b+\alpha\delta_v,\qquad \alpha=-D[v,e]x\ne0.
+$$
+
+Adding back $a$ puts the original center in Proposition 25.1, the
+second excluded case. Thus no candidate under the theorem's hypotheses
+is active on an omitted forest row. This is the required additional
+exception to a blanket localization assertion for nonhonest centers.
+
+Each translated active forest row uses at least eight nonzero
+horizontals, so weight at most eighteen permits at most two such rows.
+Among at most eighteen retained forest rows, choose $j=0,1,2$ active
+rows. For any chosen support the ambient current space, allowing zero
+coefficients on the chosen rows, has exactly $d^{17+3j}$ elements:
+choose the two core total parameters and the first three path
+coefficients on the five core rows and those $j$ forest rows. The
+fourth coefficients and all verticals are forced. This is a count over
+$\mathbb Z/d$, without field ranks or division. Summing the upper
+counts gives
+
+$$
+\sum_{j=0}^2\binom{18}{j}d^{17+3j}=K_9(d).
+$$
+
+Translation preserves list sizes. Applying Proposition 25.1 to the
+excluded nonhonest centers proves (25.3). $\square$
+
+The degree restriction in (25.3) is necessary. Attach an outward star
+at a core root $v$ and use the fixed nonhonest word $\alpha\delta_v$.
+Its list has exactly $1+\deg_J(v)$ elements. Thus nonhonesty alone
+does not give a bound independent of mask size at unrestricted degree.
+Together with the honest-center result in §23, Theorem 25.2 says that,
+at fixed $d$, every family of centers outside these two exceptional
+types has bounded lists. Within a fixed degree class, only the honest
+type can have lists unbounded in mask size.
+
+Fixing $d$ also matters. On a fixed mask take $\rho$ to have a single
+nonzero reply $\beta$ on one horizontal segment of an upper $UP$
+connector and zero elsewhere. Zero is within distance one, and all
+$d-1$ nonzero currents on that connector are within distance nine:
+eight other segments differ, and the marked segment adds at most one.
+This nonhonest center has at least $d$ candidates even on a degree-three
+source. No bound independent of both $d$ and mask size is asserted.
+
+**Proposition 25.3 (Exact target cosets for a vertical defect).** Let a
+cyclic integral target $\lambda H$ have order $r\ge1$, identify its
+values with $\mathbb Z/r$, and put $a_r=\gcd(r,d)$. For the same center
+and the same current list as (25.1), write
+
+$$
+h=H(w)\bmod a_r,\quad \bar\alpha=\alpha\bmod a_r,\quad
+\Sigma_v=\{-\epsilon_eD[v,e]:e\ni v\}\subseteq\{1,-1\}.
+$$
+
+The complete compatible integral-input target set is exactly
+
+$$
+\mathcal C_9(\rho)=\pi_{a_r}^{-1}\bigl(\{h\}\cup
+\{h+\sigma\bar\alpha:\sigma\in\Sigma_v\}\bigr)
+\subseteq\mathbb Z/r,
+\qquad \pi_{a_r}:\mathbb Z/r\longrightarrow\mathbb Z/a_r.
+\tag{25.4}
+$$
+
+Every source vertex has positive degree, so its cardinality is
+
+$$
+|\mathcal C_9(\rho)|=\frac r{a_r}
+\begin{cases}
+1,&\bar\alpha=0,\\
+2,&\bar\alpha\ne0\text{ and }
+       (2\bar\alpha=0\text{ or }|\Sigma_v|=1),\\
+3,&\bar\alpha\ne0,\ 2\bar\alpha\ne0,\ |\Sigma_v|=2.
+\end{cases}
+\tag{25.5}
+$$
+
+The sign set is computed before reduction; coincident signs in
+characteristic two are handled by the displayed $2\bar\alpha=0$ case.
+In particular the number of distinct cosets, unlike the current count,
+is at most three regardless of degree. If $a_r=1$, only the first case
+occurs and the set is the whole target group, of size $r$.
+
+*Proof.* Apply the complete integral-lift coset formula of §§21.2,
+23.2 and 24.2 to the exact list (25.1). On $A_{e,v}(\alpha)$ the gain
+increment is $\epsilon_ex_e=-\epsilon_eD[v,e]\alpha$. Each residue
+current contributes precisely one fiber of $\pi_{a_r}$, of size
+$r/a_r$: two lifts differ in gain by a multiple of $d$, and adding
+$djW$ for an integral gain-one connector $W$ realizes every such
+multiple without changing any physical residue coordinate. Thus
+(25.4) holds with all lifts included. The possible offsets are
+$0,\bar\alpha,-\bar\alpha$. A nonzero offset never equals zero;
+the two signed offsets coincide exactly when $2\bar\alpha=0$.
+This proves the exhaustive cases (25.5). $\square$
+
+For the native simplicial complex $X$ of Theorem 15.1, retain exactly
+its cylinder, private word discs, unit-pivot digit relations,
+unimodular mixed block, and off-mask survivor $u$. Its already proved
+inclusion is
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/n[u],\qquad i_*[z]=cH(z)[u],
+\qquad n\ge2,\quad1\le c<n.
+$$
+
+For $q$-level qudits on its actual edges, $q\ge2$, set
+
+$$
+g=\gcd(n,q),\qquad
+r_{\rm int}=\frac n{\gcd(n,c)},\qquad
+r_{\rm CSS}=\frac g{\gcd(g,c)}.
+\tag{25.6}
+$$
+
+Substitute $r=r_{\rm int}$ or $r=r_{\rm CSS}$ into (25.4)–(25.5).
+This gives the exact integral mark set or supported logical-$Z$ label
+set for the **same** physical received word and the **same** compatible
+integral inputs. It does not count distinct lifts as distinct residue
+currents. When $r\mid d$ each residue current has one label; otherwise
+each has $r/\gcd(r,d)>1$ possible labels, even before substitutions.
+The case $r=1$ is a constant target with one label.
+
+For completeness the physical-support bridge from §15 is as follows.
+Reducing that same integer presentation gives
+$H_1(X;\mathbb Z/q)=\mathbb Z/g[u]$. Every graph cycle over
+$\mathbb Z/q$ supported on $G_t$ lifts integrally, for example by a
+graph fundamental-cycle basis; its ambient class is $cH[u]$.
+A unit-gain connector realizes $c[u]$. Thus the supported centralizing
+$Z$ Paulis, modulo all ambient triangle-boundary stabilizers, have
+exactly the image $\langle c[u]\rangle$ of order $r_{\rm CSS}$.
+The stabilizer used to certify triviality need not itself be supported
+inside the mask.
+
+A mask-supported ambient cocycle evaluates to zero on the off-mask
+$u$. Since $H_0(X;\mathbb Z)$ is free, universal coefficients identify
+$H^1(X;\mathbb Z/q)$ with
+$\operatorname{Hom}(H_1(X;\mathbb Z),\mathbb Z/q)$. Its class is zero,
+so it is a vertex coboundary. Therefore the supported logical-$X$
+quotient is trivial. This concerns centralizers **modulo stabilizers**,
+not the vanishing of the centralizers themselves.
+
+In the cycle basis, triangle stabilizers identify precisely homology
+classes, giving codespace dimension $g$ over composite $q$ as well.
+A supported Pauli with a nontrivial check commutator has zero code
+compression, and a stabilizer compresses to a scalar. If
+$r_{\rm CSS}>1$, the valid character $u\mapsto q/g$ in $\mathbb Z/q$
+is represented by an ambient cocycle and detects the connector with
+phase $\exp(2\pi i c/g)$ of exact order $r_{\rm CSS}$. Hence the
+connector acts nonscalarly. Weyl operators span the full operator
+algebra on the erased edges, so the scalar-compression erasure
+criterion gives the previously established equivalence
+
+$$
+\text{erasure of the whole physical mask is correctable}
+\quad\Longleftrightarrow\quad r_{\rm CSS}=1
+\quad\Longleftrightarrow\quad g\mid c.
+\tag{25.7}
+$$
+
+This also includes $g=1$, when the codespace is one dimensional.
+Using $u\mapsto1$ in place of $q/g$ would fail when $g<q$; no such
+character is assumed. No new complex, independent row qudits,
+duplicated shared vertical or additional error budget is introduced.
+The quantum erasure property is a property of $X,G_t,n,c,q$; classical
+list size or substitution radius does not change it.
+
+If full ambient words are included, every honest off-mask coordinate
+is zero. If $f$ such replies are nonzero, the exact list on the mask
+has radius $9-f$, or is empty when $f>9$. For $f\ge1$ it is a subset
+of a radius-eight list, whose localization in §22 gives a uniform
+bound; the same $K_9(d)$ bound also follows by the marked-set counting
+above at budget at most eight. Thus (25.3) remains valid for nonhonest
+full ambient words. The exact formulas (25.1) and (25.4) concern the
+specified mask center with zero off-mask replies; if that mask center
+has any nonzero ambient reply, its list is just $\{w\}$ for $1\le f\le8$
+and is empty for $f\ge9$, by the distances in Proposition 25.1.
+
+*Sources, correction and verification boundary.* The starting additional
+claims are the December 6, 2026 research packet `smith/proof.txt`,
+§4, Theorem 4.2(B)–(C), its bounded-degree consequence after
+Corollary 4.3, and §5, especially (5.6)–(5.9), with proof SHA-256
+`cd078d5f054644a35e5d8f068c420bcb95434eab13da800ced82a6c4a2eac1e9`.
+Theorem 4.2(B)–(C) survives this audit with its two exclusions intact.
+The exact signed
+coset cases (25.5) make its at-most-three observation exhaustive.
+The single-vertical family must be retained as an exception to any
+degree-free assertion that all nonhonest centers are uniformly bounded;
+an unconditional bounded-degree statement is (25.3). The complete
+cosets, order-two coincidences, constant target and $g=1$ cases above
+prevent the corresponding missing-case target assertions.
+
+The physical equations and integral lifts are from
+`docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md`, §§11 and 14;
+the actual composite CSS realization and support argument are
+Theorem 15.1 and the proof of Theorem 21.2; the retained-row argument
+extends Theorem 22.1. All were read at Theory commit
+`795f143dcc623e0721939e549b125e29e6f0efd4`. The same pin's
+`docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md`,
+Theorem 24.1, supplies the earlier composite-coefficient,
+original-support and detecting-character distinctions. Earlier
+mathematical attribution in this volume's *Provenance and replay* and
+§§13 and 16 is retained.
+
+The companion main snapshot is
+`bed19e64f554fd32d45b8407987b9e17534ffb4e`.
+Its `Library/Quantum/knilllaflamme1997correction.md` records the
+scalar error-product criterion, attributed to E. Knill and R. Laflamme,
+*Theory of quantum error-correcting codes*, Phys. Rev. A **55**, 900
+(1997), DOI `10.1103/PhysRevA.55.900`; its
+`Library/Quantum/choijohnstonkribs2009multiplicative.md` records the
+related exact-correction anchor of M.-D. Choi, N. Johnston and D. W.
+Kribs, J. Phys. A **42**, 245303 (2009), DOI
+`10.1088/1751-8113/42/24/245303`. Neither library entry is a proof of
+this particular physical-mask classification.
+
+The separate source packets `smith-radius9-sharp.txt` and
+`smith-fixed-budget-growth.txt`, and their appends §§23 and 24, are
+antecedents, not new results republished here. The independent finite
+replay accompanying this append checks actual physical graph cycles,
+single-vertical lists and signed lift-coset degeneracies, including
+binary and composite coefficients. It corroborates the mathematical
+proofs; it is not a Lean/kernel certificate or a fresh simplicial-CSS
+build. No exact small-mask global maximum, new growth exponent,
+minimum adaptive list-query count or literature-wide novelty is claimed.
+
+## 追加锚（本行以下为增补区）
