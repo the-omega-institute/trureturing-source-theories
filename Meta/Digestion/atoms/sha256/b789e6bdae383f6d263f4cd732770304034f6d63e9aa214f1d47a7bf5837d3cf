@@ -1,0 +1,31 @@
+### 14.5. Matching observation-independent actuation
+
+Choose a maximizer q_j^dagger of F_j and x_j=sqrt(q_j^dagger).
+Since d_j-c_j stays positive, (14.17) ensures q_j^dagger>=q0>0.
+For example q0=(d-c)/(2K_F) works after increasing j0.
+
+With independent seed probability alpha_j, prescribe x_j on every
+run and stop at the actual likelihood exit ell_dj. On the other
+branch prescribe all zero actions and use the passive likelihood
+exit of nominal exposure
+
+    u_pj=(U-alpha_j u_dj)/(1-alpha_j)-K_0 A.                     (14.22)
+
+For sufficiently large fixed K_0, both actual armwise mean exposures
+are <=U by (14.20); u_pj remains positive and near U. Only the rare
+branch can have positive work, so its actual chance in either arm
+is at most its seed probability alpha_j. These are exact finite-row
+chance INEQUALITIES; no equality of the two rare-branch chances is
+assumed. The controller uses no momentum or work observations.
+
+The seed prescribes an entire infinite action sequence. Only the
+completed-run acquisition rule and final decision use physical
+observations, as permitted in Ical. Its risk is
+
+    (1-alpha_j)[q_cj(u_pj)+O(A)]+alpha_j[q(ell_dj)+O(A)]
+       =q_cj(U)-alpha_j C_j+O(A+alpha_j^2),                      (14.23)
+
+using q_cj'(U)=-lambda_j. The fast threshold ell_dj is in general
+different from ell_j. Its mean exposure u_dj need not be <=U;
+the mixture (14.22) pays its actual cost in each arm.
+

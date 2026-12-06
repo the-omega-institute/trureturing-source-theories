@@ -1,0 +1,35 @@
+### 14.7. Relative errors and numerical reproduction
+
+In (14.19) take H=16log(1/alpha_j). Then exp(-H/8)=alpha_j^2.
+Under (14.2),
+
+    sqrt(A), A, alpha_j^2, w log(1/alpha_j), delta_j/w
+                         are all o(alpha_j).
+
+For the logarithmic term, alpha_j>=sqrt(A) eventually bounds
+log(1/alpha_j) by log(1/A)/2. The last term follows from (14.5)
+and s_j of order jL^(2j). Combining (14.19), (14.21), (14.23),
+the equality construction, and C_j->C(U) proves (14.3). The
+inclusions Fcal_j<=Ical_j and Fcal_j^=<=Ical_j^= supply the
+nonnegative differences in its third line. This completes the proof.
+
+For reproduction, c=2.4302265361459763 and d approximately
+6.488875759608874. The limiting rate has a unique maximum on
+[0,3.27]. Its derivative is 2[sin(theta)+2eta L sin(L theta)].
+It is positive on [0,pi]: on [pi/L,2pi/L], sin(theta)>=1/2>
+2eta L; on the other subintervals the sine terms are nonnegative.
+On [pi,3.27] its derivative is strictly decreasing since
+cos(theta)+2eta L^2 cos(L theta)<=cos(3.27)+2eta L^2<0,
+and it changes sign. The root is approximately 3.22648934507755,
+giving maximizing charge approximately 6.22098743467468<b.
+
+At U=1/2 the values are
+
+    ell=1.161338967382564, lambda=0.23350415675125227,
+    ell_d=2.2510540489113833, u_d=0.5616349197932373,
+    C(1/2)=0.1287734793942812.
+
+These decimals are deterministic consistency checks, not interval
+certificates for physical rows. In particular the exact finite-row
+balancing probabilities in (14.26) are not replaced by CLT values.
+

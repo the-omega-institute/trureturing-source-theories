@@ -1,0 +1,27 @@
+## 14. First rare signed-work correction under completed-run mean exposure
+
+Retain the physical experiment, exact-tie design, revealed independent
+seed, finite-mean completed-run acquisition, and separate armwise
+constraints of §13. Write A=A_j, w=A^2, K=K_j, and retain the FULL
+two-character finite-row rate F_j in (7.1). Set
+
+    c_j=F_j(0), d_j=max_{0<=q<=b} F_j(q), c_j->c, d_j->d>c>0.
+
+The two modes use the SAME charge q=x^2. In the design of §12,
+with L=1+sqrt(2), eta=2^(-L^2), and theta=sqrt(L log(2) q),
+
+    c=2[1/4+(1-eta)^2],
+    d=max_{0<=theta<=3.27}
+        2[5/4-cos(theta)+1+eta^2-2eta cos(L theta)].             (14.1)
+
+Let R_j(U) and Fcal_j(U,alpha) denote the passive and unrestricted
+feedback infima of §13, respectively. Define Ical_j(U,alpha) using
+the same acquisition freedom and the same two mean-exposure bounds:
+the independent seed prescribes an infinite action sequence before
+any physical observations, while acquisition and the terminal decision
+may use every acquired physical record. Thus an unacquired action is
+never executed. This is an actuation restriction, and differs from
+the deterministic-cap comparison in §§3–11. Use superscript '=' when
+both physical work chances must equal alpha exactly; the exposure
+constraints remain inequalities.
+

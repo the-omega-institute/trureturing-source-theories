@@ -3641,3 +3641,483 @@ work, deterministic cap for the sequential optimizer, or sharp
 convergence rate is asserted here.
 
 ## 追加锚（本行以下为增补区）
+
+## 14. First rare signed-work correction under completed-run mean exposure
+
+Retain the physical experiment, exact-tie design, revealed independent
+seed, finite-mean completed-run acquisition, and separate armwise
+constraints of §13. Write A=A_j, w=A^2, K=K_j, and retain the FULL
+two-character finite-row rate F_j in (7.1). Set
+
+    c_j=F_j(0), d_j=max_{0<=q<=b} F_j(q), c_j->c, d_j->d>c>0.
+
+The two modes use the SAME charge q=x^2. In the design of §12,
+with L=1+sqrt(2), eta=2^(-L^2), and theta=sqrt(L log(2) q),
+
+    c=2[1/4+(1-eta)^2],
+    d=max_{0<=theta<=3.27}
+        2[5/4-cos(theta)+1+eta^2-2eta cos(L theta)].             (14.1)
+
+Let R_j(U) and Fcal_j(U,alpha) denote the passive and unrestricted
+feedback infima of §13, respectively. Define Ical_j(U,alpha) using
+the same acquisition freedom and the same two mean-exposure bounds:
+the independent seed prescribes an infinite action sequence before
+any physical observations, while acquisition and the terminal decision
+may use every acquired physical record. Thus an unacquired action is
+never executed. This is an actuation restriction, and differs from
+the deterministic-cap comparison in §§3–11. Use superscript '=' when
+both physical work chances must equal alpha exactly; the exposure
+constraints remain inequalities.
+
+**Theorem 14.1.** Fix U>0 and suppose
+
+                  alpha_j->0, sqrt(A_j)=o(alpha_j).              (14.2)
+
+Then
+
+    R_j(U)-Fcal_j(U,alpha_j)=alpha_j C(U)+o(alpha_j),
+    R_j(U)-Ical_j(U,alpha_j)=alpha_j C(U)+o(alpha_j),
+    Ical_j(U,alpha_j)-Fcal_j(U,alpha_j)=o(alpha_j).                (14.3)
+
+The same three statements hold with Fcal_j^= and Ical_j^=.
+The positive coefficient C(U) is given in (14.12) below. The centering
+is the EXACT finite-row passive sequential optimum, not its limit.
+There is no assertion here for alpha_j comparable to or below sqrt(A_j).
+
+### 14.1. A stopped comparison preserving latent physical impulse work
+
+The first-window variance at the exact tie is, by (3),
+
+    s_j=(Sigma_j)11=j[L^(2j+3)+L^(-2j-3)].
+
+By (4), the conditional first-window density given the pre-impulse
+stationary momentum Z=z is
+
+    k1_j(t|z)=wrapped N(sqrt(K)z,s_j-K),
+    f1_j(t)=wrapped N(0,s_j).                                   (14.4)
+
+These laws are common to the arms, independent of x, and independent
+of the earlier runs. A circle Gaussian of variance v and arbitrary
+mean has |density-1|<=2a/(1-a), a=exp(-g v/2), g=4pi^2. Indeed its
+nonconstant Fourier sum is bounded using n^2>=n for n>=1.
+With a=exp[-g(s_j-K)/2]<=1/4, this proves
+
+    |k1_j(t|z)/f1_j(t)-1|<=4a/(1-3a)<=delta_j,
+    delta_j=16 exp[-g(s_j-K)/2].                                (14.5)
+
+The estimate is uniform in t,z. In particular delta_j is smaller
+than every fixed power of A_j for sufficiently large j.
+
+Here is the precise auxiliary kernel; it is used only to bound work.
+For fixed arm h, let k_h(t,y|z,x) be the ORIGINAL physical joint
+wrapped density conditional on Z, as in §13.1. Its first marginal is
+k1_j(t|z). Define the normalized conditional kernel
+
+    K2_h(dy|t,z,x)=[k_h(t,y|z,x)/k1_j(t|z)] dy.                  (14.6)
+
+It is positive and integrates to one for every t,z,x. On an auxiliary
+run draw U as before, draw t with density f1_j and independently draw
+Z~N(0,1). Choose x by precisely the original causal function of the
+seed, earlier observed records, U,t; then draw Y2 from (14.6).
+The physical and auxiliary augmented one-run densities, excluding
+the common U, are respectively
+
+    nu(dz) k1_j(t|z) dt K2_h(dy|t,z,x(t)),
+    nu(dz) f1_j(t)    dt K2_h(dy|t,z,x(t)).
+
+Consequently their total variation distance is at most delta_j/2,
+and in particular at most delta_j, uniformly in the incoming history.
+This changes only the dependence between Z and the first readout.
+It retains the physical second-window kernel conditional on both,
+including its arm and action dependence. It does not declare physical
+Z independent of either actual window.
+
+Couple these augmented kernels until their first mismatch. The run
+purchase decision precedes that fresh run. Histories, latent momenta,
+actions, and work agree on every matched run. If tau is the physical
+stop, a union bound on the matching histories gives, separately in h,
+
+    P_h(mismatch on or before the last acquired physical run)
+       <=delta_j sum_i P_h(tau>=i)=delta_j E_h tau.               (14.7)
+
+This follows first for tau wedge n and then by monotone convergence.
+The physical marginal is preserved in the coupling. On no mismatch
+through its finite stop, the auxiliary policy stops there too. The
+auxiliary stop may otherwise be infinite; it requires no finite-mean
+or exponential-moment assumption.
+
+In the auxiliary law enlarge a PROOF filtration to include earlier
+latent momenta. Never disclose them to the controller. The current
+Z is fresh standard normal independently of the past and the current
+interim observation, so after x is selected
+
+    E exp[-x Z/2-x^2/8]=1.
+
+For Q_n=sum_{i<=n}x_i^2 and W_n=sum_{i<=n}(x_i^2+2x_i Z_i),
+
+    M_n=exp[-W_n/4+Q_n/8]
+       =exp[-sum_{i<=n}x_i Z_i/2-Q_n/8]                         (14.8)
+
+is a nonnegative martingale at completed runs, even though each
+second-window record can depend on its Z and influence later actions.
+Optional sampling at the auxiliary tau wedge n and Fatou give
+E[M_tau; tau<infinity]<=1. On a finite stopped path with W<=0 and
+Q>H, one has M_tau>=exp(H/8). Transferring only that event through
+(14.7) gives the following horizon-free PHYSICAL bounds for any
+feasible feedback controller, separately in h:
+
+    P_h(W<=0,Q>H)<=exp(-H/8)+delta_j U/w,
+    P_h(Q>H)<=alpha_j+exp(-H/8)+delta_j U/w.                     (14.9)
+
+The chance constraint used here is the original physical constraint,
+not an auxiliary constraint. Work includes every later cancellation.
+No momentum or work observation, deterministic horizon, exponential
+stopping-time moment, or identification of {Q>0} with {W>0} is used.
+
+### 14.2. Two explicit posterior potentials
+
+Put h(l)=l tanh(l/2) and q(l)=1/(1+exp(l)) for l>=0. Let ell>0,
+lambda>0, ell_d>ell, and u_d be determined by
+
+    h(ell)=cU/2,             lambda=c/[4(ell+sinh ell)],
+    ell_d+sinh ell_d=(d/c)(ell+sinh ell),
+    u_d=2h(ell_d)/d.                                           (14.10)
+
+For a>0 define ell_a by ell_a+sinh ell_a=a/(4lambda). For log odds
+l, or posterior p=logistic(l), define the even potential
+
+    v_a(l)=q(ell_a)+(2lambda/a)[h(ell_a)-h(|l|)], |l|<=ell_a,
+    v_a(l)=q(|l|),                                  |l|>=ell_a,
+    J_a(lambda)=v_a(0).                                        (14.11)
+
+The coefficient in the theorem is
+
+    C(U)=J_c(lambda)-J_d(lambda)
+        =q(ell)+lambda U-q(ell_d)-lambda u_d>0.                  (14.12)
+
+For verification, h''(l)+tanh(l/2)h'(l)=1. Smooth fit follows from
+-q'(l)/h'(l)=1/[2(l+sinh l)] for l>0, yielding exactly the factor
+4 in (14.10). In the p coordinate put z(p)=p^2(1-p)^2 and
+g0(p)=min(p,1-p). Direct differentiation gives
+
+    v_a<=g0, v_a concave and C^1,
+    v_a''=-2lambda/[a z(p)] in the continuation interval,
+    v_a''=0 outside that interval,
+    lambda+(a/2)z(p)v_a''(p)>=0 almost everywhere.                (14.13)
+
+There are only two jumps of v_a''; it is bounded. Also
+
+    0<=v_c(p)-v_d(p)<=v_c(1/2)-v_d(1/2)=C(U).                   (14.14)
+
+For 0<=l<=ell the difference is C(U)-2lambda(1/c-1/d)h(l).
+For ell<=l<=ell_d its derivative is q'(l)+(2lambda/d)h'(l)<0.
+Beyond ell_d it vanishes; evenness finishes the proof. Positivity
+also follows by using the c-threshold at rate d:
+J_d<=q(ell)+(2lambda/d)h(ell)<J_c.
+
+In every finite row use c_j,d_j in these definitions. Write ell_j,
+lambda_j,ell_dj,u_dj,C_j for their values. They converge to the
+corresponding positive limiting values, and C_j->C(U). Define
+
+    q_cj(u)=q(h^(-1)(c_j u/2)).
+
+Its derivative at U is -lambda_j, and
+J_cj(lambda_j)=q_cj(U)+lambda_j U. No rate of convergence of c_j
+to c relative to alpha_j is assumed.
+
+### 14.3. Verification on the actual stopped physical posterior
+
+The finite-stratum likelihood identity (13.11)–(13.12) shows that
+the actual posterior after run n is p_n=logistic(sum_{i<=n}X_i).
+It starts at 1/2 and does not change at a new first window, whose
+marginal is common to the arms and independent of the past. With
+p the interim posterior and the actual chosen action x,
+
+    p'=logistic(logit(p)+X),
+    E_mix[p'-p|interim]=0,
+    E_mix[(p'-p)^2|interim]=z(p)w F_j(x^2)+O(wA),
+    E_mix[|p'-p|^3|interim]<=CwA.                               (14.15)
+
+These bounds follow directly from (8.3), bounded derivatives of
+logistic, and |X|<=C_X A. They are uniform over p and causal actions.
+The conditional expectation uses arm probabilities p and 1-p.
+
+The nonsmooth continuation boundaries can be handled quantitatively.
+Extend each potential affinely beyond [0,1], by p on the left and
+1-p on the right. Convolve with any nonnegative even smooth density
+supported on [-rho,rho], rho=sqrt(A), obtaining v_a,rho. For all
+large rows the extensions are globally concave and C^(1,1), with
+
+    ||v_a,rho-v_a||_infinity<=C rho^2,
+    ||v_a,rho''||_infinity<=C,
+    ||v_a,rho'''||_infinity<=C/rho,
+    v_a,rho<=v_a<=g0 on [0,1].                                  (14.16)
+
+Constants may depend on the fixed U and design, but not on policy,
+alpha_j, stopping length, or sufficiently large j. The final
+inequality follows from concavity and the centered convolution.
+Commuting the locally Lipschitz z through this convolution in
+(14.13) gives lambda_j+(a/2)z v_a,rho''>=-C rho.
+
+The positive finite-row cosine coefficients yield
+
+    0<=F_j(q)-c_j<=K_F q, c_j<=F_j(q)<=d_j,                     (14.17)
+
+where one can take K_F=sup_{j>=j0}2 sum_k a_{j,k}^2
+eta_{j,k} omega_{j,k}^2<infinity. Concavity and Taylor expansion
+using (14.15)–(14.17) now prove the actual one-run inequalities
+
+    lambda_j w+E[Delta v_dj,rho|interim]>=-Cw(rho+A/rho),
+    lambda_j w+E[Delta v_cj,rho|interim]
+                                   >=-Cw(rho+A/rho+x^2).       (14.18)
+
+Fix any feasible unrestricted physical policy. Use v_cj,rho until
+the first interim proposal that would make cumulative charge exceed
+H; switch to v_dj,rho BEFORE that impulse, and keep it thereafter.
+This switch is measurable at that first window, at which the
+posterior is still the previous completed-run posterior. Its event
+is exactly {Q>H}. Before it, the sum of charged x^2 is at most H.
+There is only one switch, and (14.14), preserved by convolution,
+bounds its potential loss by C_j.
+
+Sum (14.18) through tau wedge n. Bounded potentials, finite armwise
+mean stopping, and sum_i P(tau>=i)=E tau justify passage to tau.
+The terminal posterior Bayes error dominates either terminal
+potential. Any decoder has at least that posterior Bayes risk.
+Thus, under the equal-prior mixture,
+
+    risk+lambda_j E_mix[w tau]
+       >=J_cj(lambda_j)-C_j P_mix(Q>H)-CwH-C_U sqrt(A).
+
+The two physical armwise estimates (14.9) and E_mix[w tau]<=U imply
+
+    Fcal_j(U,alpha_j)>=q_cj(U)-alpha_j C_j
+       -C_U[sqrt(A)+wH+exp(-H/8)+delta_j/w].                    (14.19)
+
+This lower bound also applies to the exact-chance class. It covers
+all the feedback and randomization of §13, without a tail condition
+on tau beyond the two stated means.
+
+### 14.4. Physical likelihood exits and the exact passive benchmark
+
+For a fixed observation-independent x, put a_j=F_j(x^2) and use
+the true full-record likelihood exit
+
+    tau_{j,t}=inf{n>=1: |sum_{i<=n} X_i|>=t}.
+
+Let t lie in a fixed compact subinterval of (0,infinity). The
+increments are iid under either physical arm, and their signed
+mean d_h=a_j w/2+O(w^2)>0. For the signed likelihood process under
+arm h, stopped at tau wedge n, its expectation equals d_h E[tau
+wedge n] and is at most t+C_X A. Hence E_h tau<=C/w and tau is
+almost surely finite. Overshoot is at most C_X A. Summing the
+finite stopping strata gives both reciprocal likelihood
+normalizations. If e_h is that arm's wrong-exit probability, they
+give
+
+    1=(1-e_h)exp(-t)+e_h exp(t)+O(A),
+    E_h[(2h-1)sum_{i<=tau}X_i]=t(1-2e_h)+O(A).
+
+Wald's identity here follows by summing bounded increments over
+the integrable stop. Therefore, separately under each arm,
+
+    e_h=q(t)+O(A), E_h[w tau_{j,t}]=2h(t)/a_j+O(A).              (14.20)
+
+These estimates are uniform for the fixed and moving thresholds
+used below. They use physical wrapped likelihoods, not Gaussian
+surrogate observations.
+
+The exact passive infimum obeys
+
+                     R_j(U)=q_cj(U)+O(A).                       (14.21)
+
+For its upper bound take the passive exit with nominal exposure
+U-K_0 A, choosing a fixed K_0 large enough that the O(A) errors
+in BOTH means in (14.20) fit within the slack. For the lower bound,
+the exact stopped KL identity under each arm is d_h E_h tau,
+where now d_h=c_j w/2+O(w^2). Binary data processing and joint
+convexity, applied to the two error probabilities and averaged
+over the arms, give for risk r<=1/2
+
+    (1-2r)log((1-r)/r)<=c_j U/2+O(w).
+
+The inverse is smooth at fixed U>0, so r>=q_cj(U)-O(w). For
+r>=1/2 the required lower bound is immediate. This proves (14.21).
+
+### 14.5. Matching observation-independent actuation
+
+Choose a maximizer q_j^dagger of F_j and x_j=sqrt(q_j^dagger).
+Since d_j-c_j stays positive, (14.17) ensures q_j^dagger>=q0>0.
+For example q0=(d-c)/(2K_F) works after increasing j0.
+
+With independent seed probability alpha_j, prescribe x_j on every
+run and stop at the actual likelihood exit ell_dj. On the other
+branch prescribe all zero actions and use the passive likelihood
+exit of nominal exposure
+
+    u_pj=(U-alpha_j u_dj)/(1-alpha_j)-K_0 A.                     (14.22)
+
+For sufficiently large fixed K_0, both actual armwise mean exposures
+are <=U by (14.20); u_pj remains positive and near U. Only the rare
+branch can have positive work, so its actual chance in either arm
+is at most its seed probability alpha_j. These are exact finite-row
+chance INEQUALITIES; no equality of the two rare-branch chances is
+assumed. The controller uses no momentum or work observations.
+
+The seed prescribes an entire infinite action sequence. Only the
+completed-run acquisition rule and final decision use physical
+observations, as permitted in Ical. Its risk is
+
+    (1-alpha_j)[q_cj(u_pj)+O(A)]+alpha_j[q(ell_dj)+O(A)]
+       =q_cj(U)-alpha_j C_j+O(A+alpha_j^2),                      (14.23)
+
+using q_cj'(U)=-lambda_j. The fast threshold ell_dj is in general
+different from ell_j. Its mean exposure u_dj need not be <=U;
+the mixture (14.22) pays its actual cost in each arm.
+
+### 14.6. Exact simultaneous chance equality at negligible added cost
+
+Let p_hj be the physical positive-work chance on that fixed-kick
+exit branch. There is a constant c_*>0 such that
+
+             1-exp[-c_*/(8A)]<=p_hj<=1, h=0,1.                 (14.24)
+
+Indeed |X|<=C_X A and ell_dj>=ell_d/2 imply tau>=ell_d/(2C_X A).
+Thus Q>=c_*/A with c_*=q0 ell_d/(2C_X). Since x_j ignores the
+current first window, its physical pre-run Z_i are independent
+standard normals under each arm. Therefore (14.8) is now an exact
+PHYSICAL martingale at completed runs, with the earlier latent
+momenta in the proof filtration. Optional sampling at the integrable
+physical exit and Fatou bound P_h(W<=0) by exp[-c_*/(8A)]. This
+does not claim that work at a data-dependent exit is N(Q,4Q).
+
+To balance the arms exactly, fix any V>0, a>0 and fixed nonzero
+|x_star|<=sqrt(b). Acquire N_j=floor(V/w) passive runs, with exact
+physical log likelihood Lambda_N. Put
+
+    B_+={a<Lambda_N<2a}, B_-={-2a<Lambda_N<-a}.
+
+For correction policy '+' or '-', stop at N_j off B_+ or B_-;
+on that event acquire one more fresh run, apply x_star ignoring
+its first window, and stop. The prescribed infinite action sequence
+is zero for indices 1,...,N_j, x_star at N_j+1, and zero thereafter.
+Only acquisition depends on the observed prefix. Its EXACT chance
+vector and mean bounds are
+
+    v_+,j=p_star(P_0(B_+),P_1(B_+)),
+    v_-,j=p_star(P_0(B_-),P_1(B_-)),
+    p_star=Phi(|x_star|/2),
+    E_h[w tau_+]=w[N_j+P_h(B_+)]<=V+w,
+    E_h[w tau_-]=w[N_j+P_h(B_-)]<=V+w.                          (14.25)
+
+Fresh preparation of the possible last run makes the work factor
+p_star exact under BOTH arms and independent of the prefix. By
+likelihood tilting, P_1(B_+)>P_0(B_+)>0 and
+P_0(B_-)>P_1(B_-)>0 for all sufficiently large rows. The
+deterministic-prefix physical CLT (12.5) ensures positive limits.
+Thus the two vectors have a uniformly nondegenerate cone whose
+interior contains (1,1).
+
+Use the fast exit branch with seed mass beta=alpha_j(1-A), and
+define the exact positive deficits
+
+    D_h=alpha_j-beta p_hj, h=0,1.
+
+By (14.24), D/(alpha_j A)->(1,1). For clarity write
+v_+=(a_+,b_+), v_-=(a_-,b_-), where b_+>a_+>0 and
+a_->b_->0. The following explicit exact weights are nonnegative
+for all sufficiently large rows:
+
+    Delta_j=b_+ a_- - a_+ b_->0,
+    r_+=(a_- D_1-b_- D_0)/Delta_j,
+    r_-=(b_+ D_0-a_+ D_1)/Delta_j.                              (14.26)
+
+They are O(alpha_j A) and satisfy r_+ v_++r_- v_-=D exactly.
+All probabilities defining them are probabilities under the known
+two physical hypothesis laws; the controller does not learn or use
+the true arm. Draw these common seed weights, and use a passive
+exit on the remaining mass s=1-beta-r_+-r_->0. Then
+
+                    P_0(W>0)=P_1(W>0)=alpha_j                  (14.27)
+
+holds literally at each sufficiently large finite row.
+
+To enforce the mean bound in each arm, let m_f=max_h E_h[w tau_f]
+and m_+=max_h E_h[w tau_+], m_-=max_h E_h[w tau_-]. These are
+the actual finite-row means, with m_f=u_dj+O(A) and m_+,m_-<=V+w.
+Choose the passive nominal exposure
+
+    u_pj=[U-beta m_f-r_+ m_+-r_- m_-]/s-K_0 A.                  (14.28)
+
+By (14.20), its actual passive mean in each arm is at most
+u_pj+K_1 A. A fixed K_0>=K_1 therefore makes each total mixture
+mean at most U, using the branch maxima in (14.28). For large j,
+u_pj>0 and
+
+    u_pj=U+alpha_j(U-u_dj)+O(A+alpha_j^2).
+
+The correction branches have total mass O(alpha_j A), so even
+arbitrary decisions there alter (14.23) only by O(A+alpha_j^2).
+Every branch prescribes observation-independent actions and uses
+admissible acquisition. This proves the matching upper bound for
+Ical_j^= and hence for Fcal_j^=.
+
+### 14.7. Relative errors and numerical reproduction
+
+In (14.19) take H=16log(1/alpha_j). Then exp(-H/8)=alpha_j^2.
+Under (14.2),
+
+    sqrt(A), A, alpha_j^2, w log(1/alpha_j), delta_j/w
+                         are all o(alpha_j).
+
+For the logarithmic term, alpha_j>=sqrt(A) eventually bounds
+log(1/alpha_j) by log(1/A)/2. The last term follows from (14.5)
+and s_j of order jL^(2j). Combining (14.19), (14.21), (14.23),
+the equality construction, and C_j->C(U) proves (14.3). The
+inclusions Fcal_j<=Ical_j and Fcal_j^=<=Ical_j^= supply the
+nonnegative differences in its third line. This completes the proof.
+
+For reproduction, c=2.4302265361459763 and d approximately
+6.488875759608874. The limiting rate has a unique maximum on
+[0,3.27]. Its derivative is 2[sin(theta)+2eta L sin(L theta)].
+It is positive on [0,pi]: on [pi/L,2pi/L], sin(theta)>=1/2>
+2eta L; on the other subintervals the sine terms are nonnegative.
+On [pi,3.27] its derivative is strictly decreasing since
+cos(theta)+2eta L^2 cos(L theta)<=cos(3.27)+2eta L^2<0,
+and it changes sign. The root is approximately 3.22648934507755,
+giving maximizing charge approximately 6.22098743467468<b.
+
+At U=1/2 the values are
+
+    ell=1.161338967382564, lambda=0.23350415675125227,
+    ell_d=2.2510540489113833, u_d=0.5616349197932373,
+    C(1/2)=0.1287734793942812.
+
+These decimals are deterministic consistency checks, not interval
+certificates for physical rows. In particular the exact finite-row
+balancing probabilities in (14.26) are not replaced by CLT values.
+
+### 14.8. Attribution, verification and scope
+
+This continuation develops the proposed analytic argument in
+crossdomain-dec06-round10/rotor/proof.txt, independently audited
+against Theory af0f748319efb0e7acfca23c447b906b0bf96233. That exact
+file ends with §13 and an append anchor. Definitions 1.1–1.2,
+(3)–(4), (7.1), (8.3), §12 and the stopped-stratum identities of
+§13 are the physical inputs. Main pin
+7f65599f032474631ce2be7d0be76cbc9612afd3 is retained as the supplied
+main source boundary. No absent §14 or later source result is used.
+
+Likelihood exits and mean-sample verification are classical Wald
+and Wald–Wolfowitz methods; posterior verification, centered
+mollification, causal coupling, and nonnegative exponential
+martingales are standard tools. No global literature-priority or
+Lean/kernel claim is made. The checked finite-row source remains
+the actual rotor, with its stationary momentum, position-error law,
+wrapped readouts, action timing, and physical signed pre-reset work.
+
+The theorem identifies the first correction only in (14.2), for
+the explicitly defined actuation-independent comparison with equal
+adaptive acquisition freedom. It asserts neither a smaller-order
+feedback gap nor equal expected exposures. The sqrt(A_j) scale is
+a sufficient verification error bound, not a sharp physical barrier.

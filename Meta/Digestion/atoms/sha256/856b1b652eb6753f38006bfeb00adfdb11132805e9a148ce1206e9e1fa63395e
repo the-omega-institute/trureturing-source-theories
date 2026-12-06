@@ -1,0 +1,46 @@
+### 14.4. Physical likelihood exits and the exact passive benchmark
+
+For a fixed observation-independent x, put a_j=F_j(x^2) and use
+the true full-record likelihood exit
+
+    tau_{j,t}=inf{n>=1: |sum_{i<=n} X_i|>=t}.
+
+Let t lie in a fixed compact subinterval of (0,infinity). The
+increments are iid under either physical arm, and their signed
+mean d_h=a_j w/2+O(w^2)>0. For the signed likelihood process under
+arm h, stopped at tau wedge n, its expectation equals d_h E[tau
+wedge n] and is at most t+C_X A. Hence E_h tau<=C/w and tau is
+almost surely finite. Overshoot is at most C_X A. Summing the
+finite stopping strata gives both reciprocal likelihood
+normalizations. If e_h is that arm's wrong-exit probability, they
+give
+
+    1=(1-e_h)exp(-t)+e_h exp(t)+O(A),
+    E_h[(2h-1)sum_{i<=tau}X_i]=t(1-2e_h)+O(A).
+
+Wald's identity here follows by summing bounded increments over
+the integrable stop. Therefore, separately under each arm,
+
+    e_h=q(t)+O(A), E_h[w tau_{j,t}]=2h(t)/a_j+O(A).              (14.20)
+
+These estimates are uniform for the fixed and moving thresholds
+used below. They use physical wrapped likelihoods, not Gaussian
+surrogate observations.
+
+The exact passive infimum obeys
+
+                     R_j(U)=q_cj(U)+O(A).                       (14.21)
+
+For its upper bound take the passive exit with nominal exposure
+U-K_0 A, choosing a fixed K_0 large enough that the O(A) errors
+in BOTH means in (14.20) fit within the slack. For the lower bound,
+the exact stopped KL identity under each arm is d_h E_h tau,
+where now d_h=c_j w/2+O(w^2). Binary data processing and joint
+convexity, applied to the two error probabilities and averaged
+over the arms, give for risk r<=1/2
+
+    (1-2r)log((1-r)/r)<=c_j U/2+O(w).
+
+The inverse is smooth at fixed U>0, so r>=q_cj(U)-O(w). For
+r>=1/2 the required lower bound is immediate. This proves (14.21).
+
