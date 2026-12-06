@@ -1,0 +1,33 @@
+**Proposition 509.1 (small actual entropy cost, large raw weighted tail).** Fix a supported physical base pair $\rho_0,\sigma_0$ on $R\otimes E_0$, and choose a nonzero traceless Hermitian $H=\sqrt{\sigma_0}U\sqrt{\sigma_0}$ with $U=U^\dagger$, $\|U\|\le1$ on $\operatorname{supp}\sigma_0$. For $0<\epsilon<1$ and even $M$, choose half the signs $s_i=+1$ and half $s_i=-1$, and set
+
+$$
+\rho=\bigoplus_{i=1}^M\rho_0/M,\qquad
+\sigma=\bigoplus_{i=1}^M(\sigma_0+s_i\epsilon H)/M,\qquad
+C=\operatorname{Tr}_{\mathrm{flag}},\quad J(X)=X\otimes I_M/M.
+$$
+
+These are physical supported densities with $C\rho=\rho_0$, $C\sigma=\sigma_0$, $A=JC\sigma=\sigma_0\otimes I_M/M$, and the relative-order hypothesis. Their actual retained marginals equal those of the base pair. Each flag has probability $1/M$, but the reference is correlated with the flag because $H\ne0$ is traceless and hence not proportional to $\sigma_0$.
+Writing $Y$ for the actual ordinary return, every rank-$r$ reducing spectral projection $H_0$ of the raw reference, including choices across degenerate eigenspaces, obeys
+
+$$
+\operatorname{Tr}(H_0Y)\le\frac{r(1+\epsilon)}M,\qquad
+\tau=1-\operatorname{Tr}(H_0Y)\ge1-\frac{r(1+\epsilon)}M,\qquad
+0\le\delta\le\frac{\epsilon^2}{1-\epsilon^2}.
+$$
+
+Proof. Put $W_0=(Q_0^{-1/2}P_0Q_0^{-1/2})\otimes I_{E_0}$. The $i$th block of $Y$ has trace $M^{-1}\operatorname{Tr}[W_0(\sigma_0+s_i\epsilon H)]\le(1+\epsilon)/M$, since $\operatorname{Tr}(W_0\sigma_0)=1$.
+Positivity bounds the norm of each block by its trace, hence $\|Y\|_\infty\le(1+\epsilon)/M$. This proves the projection bound even without reduction; in particular fixed raw rank forces $\tau\to1$.
+On $\operatorname{supp}\sigma_0$ write $R_t=(\sigma_0+tI)^{-1}$ and $K_t=\epsilon R_t^{1/2}HR_t^{1/2}$. The centered logarithmic resolvent identity is exactly
+
+$$
+\log\sigma_0-\tfrac12\{\log(\sigma_0+\epsilon H)+\log(\sigma_0-\epsilon H)\}
+=\int_0^\infty R_t^{1/2}K_t^2(I-K_t^2)^{-1}R_t^{1/2}\,dt.
+$$
+
+Indeed the average of $(I+K_t)^{-1}$ and $(I-K_t)^{-1}$ is $(I-K_t^2)^{-1}$. Writing $K_t=\epsilon D_tUD_t$, $D_t=(\sigma_0/(\sigma_0+tI))^{1/2}$, gives $K_t^2\le\epsilon^2D_t^2$ and $\|K_t\|\le\epsilon$.
+Thus the integrand is positive and bounded above by $\epsilon^2R_t\sigma_0R_t/(1-\epsilon^2)$. The latter integrates to $\epsilon^2I/(1-\epsilon^2)$ on the support. Taking the $\rho_0$ expectation is exactly $\delta$, by the direct-sum logarithms and cancellation of the source and $\log M$ terms. This proves the actual entropy bound, uniformly in ranks and spectra. $\square$
+
+Tracelessness ensures matched flag probabilities and genuine correlation; balanced signs alone already normalize the total reference and give the tail and entropy estimates. The construction presupposes the stated nonzero $H$ exists.
+If $\Delta_0>0$ is the base loss, then $\Delta=\Delta_0+\delta$. Along any sequence with bounded base width $b=\operatorname{rank}\sigma_0$ and $\epsilon=o(\sqrt{\Delta_0})$, one has $\delta=o(\Delta_0)$ and vanishing quotient simulation errors on bounded $N\Delta$ windows, uniformly in $M$.
+Here $JC\rho=\rho$ exactly and the reverse map is the single physical environment-only $J$ above. No raw fixed-rank tail condition or exact common reference spectator factorization is required.
+

@@ -1,0 +1,6 @@
+**Lemma 508.2 (rectangular staircase).** For an arbitrary finite row set and $q\ge1$ ordered columns, the Schur mask retaining the first $k_i\in\{0,\ldots,q\}$ columns in row $i$ has operator norm at most $\ell(q)=1+\lceil\log_2q\rceil$, independently of the number of rows.
+
+Proof. The one-column mask is a row projection, of norm at most one. Split the columns into adjacent intervals of sizes $m=\lfloor q/2\rfloor$ and $q-m$, and split rows according to $k_i\le m$ or $k_i>m$.
+The upper-right rectangle is zero and the lower-left is an unchanged compression of the input matrix. The other two rectangles form a block diagonal operator, each block a staircase with at most $\lceil q/2\rceil$ columns.
+Consequently its multiplier bound satisfies $L(q)\le1+\max\{L(m),L(q-m)\}$ for $q>1$. Induction gives $L(q)\le\ell(q)$; empty row sets cause no change. $\square$
+

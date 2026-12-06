@@ -1,0 +1,15 @@
+**Theorem 510.1 (sequential physical compression).** Under Convention 508.1, let $H_C$ be a rank-$r$ orthogonal projection reducing $C\sigma$, $r\ge1$, and let $\tau_C=\operatorname{Tr}((I-H_C)Y_C)$. Theorem 496.3 applied to the actual compressed pair gives an environment-only CPTP map $T$ such that
+
+$$
+\begin{gathered}
+\dim E_{TC}\le2(\dim R)r+1,\quad P_{TC}=P,\quad Q_{TC}=Q,\\
+Y_{TC}=\sqrt{TC\sigma}(B\otimes I_{E_{TC}})\sqrt{TC\sigma},\qquad
+0\le\Delta_{TC}\le\Delta-\delta,\\
+e_{TC}\ge e-x_*-2\sqrt v-2\sqrt{\tau_C(4-3\tau_C)}.
+\end{gathered}
+$$
+
+Proof. Explicitly let $F_C=\mathbf1_{(0,\infty)}(H_CY_CH_C-C\rho)$ and let $K$ span the environmental coefficients of $\operatorname{ran}H_C$ and $\operatorname{ran}F_C$. Since $\operatorname{rank}F_C\le r$, $\dim K\le2(\dim R)r$.
+With $\Pi=\Pi_K$, the physical cut is $T(X)=\Pi X\Pi|_K\oplus\operatorname{Tr}((I-\Pi)X)|\perp\rangle\langle\perp|$, omitting the flag when unnecessary. It preserves every retained marginal. Theorem 496.3 yields $e_{TC}\ge e_C-2\sqrt{\tau_C(4-3\tau_C)}$ and $0\le\Delta_{TC}\le\Delta_C$; Theorem 508.3 and the quotient source estimate finish the proof.
+In particular the last benchmark uses the square root of the actual $TC\sigma$ and the unchanged actual $P,Q$; it is not replaced by $T(Y_C)$. $\square$
+

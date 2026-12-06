@@ -3128,3 +3128,141 @@ Koashi and Imoto's decomposition of a sufficient quantum experiment supplies the
 The general strict-excess problem still requires a uniform construction of suitable quotients for arbitrary sources. Theorem 506.1 gives the finite-margin conditions on the actual relative-order error and lost entropy. Corollary 506.2 gives the small-loss regime. Lean verification and Blueprint coverage are outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 508. Logarithmic kept-block width and a matching prescribed-quotient obstruction
+
+This batch follows §§501–507 and uses the weighted-reference predecessor §§496–500 at Theory pin `fe7da05315`. It improves the width dependence, gives correlated disposable flags, and then applies Theorem 496.3 after the quotient.
+
+**Convention 508.1 (supported physical quotient).** Let $\rho,\sigma$ be densities on $R\otimes E$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $P=\operatorname{Tr}_E\rho$, $Q=\operatorname{Tr}_E\sigma$, $B=Q^{-1/2}PQ^{-1/2}$, $W=B\otimes I_E$, $Y=\sqrt\sigma W\sqrt\sigma$, $e=\|\rho-Y\|_1$, and $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. Logs are natural, trace norms unhalved, and inverses and logs act on their supports; restrict $R$ to $\operatorname{supp}Q$.
+Fix $E=\bigoplus_j L_j\otimes M_j$ and spectator densities $\tau_j$. The environment-only CPTP map $C$ pinches sectors and traces $M_j$; its physical decoder $J$ pinches the compressed sectors and appends $\tau_j$. Maps on joint states include $\mathrm{id}_R$.
+Put $A=JC\sigma=\bigoplus_j A_j\otimes\tau_j$, $\rho^\#=JC\rho$, $b=\max_j\operatorname{rank}A_j\ge1$, and assume $0\le\epsilon<1$ and $(1-\epsilon)A\le\sigma\le(1+\epsilon)A$.
+Thus $\operatorname{supp}A=\operatorname{supp}\sigma$ and $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho^\#$. With the actual removed entropy $\delta=D(\rho\Vert\sigma)-D(C\rho\Vert C\sigma)\ge0$, set $c=\tfrac12\log((1+\epsilon)/(1-\epsilon))$ and $x_*=c+\sqrt{c^2+2\delta}$.
+The recomputed quotient return is $Y_C=\sqrt{C\sigma}(B\otimes I)\sqrt{C\sigma}$, with $J(Y_C)=\sqrt A W\sqrt A=:Y(A)$ and $\operatorname{Tr}(WA)=\operatorname{Tr}(W\sigma)=1$.
+
+**Lemma 508.2 (rectangular staircase).** For an arbitrary finite row set and $q\ge1$ ordered columns, the Schur mask retaining the first $k_i\in\{0,\ldots,q\}$ columns in row $i$ has operator norm at most $\ell(q)=1+\lceil\log_2q\rceil$, independently of the number of rows.
+
+Proof. The one-column mask is a row projection, of norm at most one. Split the columns into adjacent intervals of sizes $m=\lfloor q/2\rfloor$ and $q-m$, and split rows according to $k_i\le m$ or $k_i>m$.
+The upper-right rectangle is zero and the lower-left is an unchanged compression of the input matrix. The other two rectangles form a block diagonal operator, each block a staircase with at most $\lceil q/2\rceil$ columns.
+Consequently its multiplier bound satisfies $L(q)\le1+\max\{L(m),L(q-m)\}$ for $q>1$. Induction gives $L(q)\le\ell(q)$; empty row sets cause no change. $\square$
+
+**Theorem 508.3 (logarithmic benchmark modulus).** Under Convention 508.1, put
+
+$$
+v=\min\{b,\ell(b)^2\}\frac{\epsilon^2}{1-\epsilon}.
+\qquad
+\|(\sqrt\sigma-\sqrt A)\sqrt W\|_2^2\le v,
+\qquad \|Y-J(Y_C)\|_1\le2\sqrt v.
+$$
+
+Proof. On the common support let $D_0=\sqrt\sigma-\sqrt A$ and $T_0=\sigma^{-1/2}(\sigma-A)A^{-1/2}$. Writing $S=A^{-1/2}(\sigma-A)A^{-1/2}$ gives $\|S\|\le\epsilon$ and $\|\sigma^{-1/2}\sqrt A\|\le(1-\epsilon)^{-1/2}$, hence $\|T_0\|\le\epsilon/\sqrt{1-\epsilon}$.
+In the left eigenbasis of $\sqrt\sigma$ and right eigenbasis of $\sqrt A$, with eigenvalues $x_i,y_j>0$, the Sylvester equation $\sqrt\sigma D_0+D_0\sqrt A=\sigma-A$ gives
+
+$$
+(D_0A^{-1/2})_{ij}=\frac{x_i}{x_i+y_j}(T_0)_{ij},\qquad
+\frac{e^u}{1+e^u}=\int_{\mathbb R}\mathbf1_{\{u\ge t\}}\frac{e^t}{(1+e^t)^2}\,dt.
+$$
+
+For any $q$-column eigen-coordinate projection $\Pi$, sort its $y_j$ increasingly. Each threshold mask for $u=\log x_i-\log y_j$ is a rectangular staircase. The integral is against a probability measure, so Lemma 508.2 gives $\|D_0A^{-1/2}\Pi\|\le\ell(q)\epsilon/\sqrt{1-\epsilon}$.
+In the product eigenbasis of $A_j$ and $\tau_j$, each supported sector/spectator cell has at most $b$ columns. The positive weight $Z_W=\sqrt A W\sqrt A$ is block diagonal in these cells and has trace one. Taking its expectation against $A^{-1/2}D_0^2A^{-1/2}$ proves the $\ell(b)^2$ bound.
+The preceding eigenvector estimate $\langle u,D_0^2u\rangle\le a\epsilon^2/(1-\epsilon)$ for $Au=au$, $\|u\|=1$, bounds each cell's positive compression by $b\epsilon^2/(1-\epsilon)$, giving the minimum. Both roots vanish on $\ker A$.
+Finally the amplitudes $\sqrt\sigma\sqrt W,\sqrt A\sqrt W$ have Hilbert–Schmidt norm one; expanding their Gram difference proves the trace bound. Their root fidelity is at least $(1-v/2)_+$. $\square$
+
+In particular the earlier physical score and simulation estimates hold with this $v$: $e_C\ge e-x_*-2\sqrt v$ and $\Delta_C=\Delta-\delta\ge0$.
+For $N$ copies, the same environment-only $C,J$ have benchmark errors at most $\min\{1,\sqrt{Nv}\}$ in half trace norm in both directions; $C$ is exact on the source and $J$ has source error at most $\sqrt{N(\delta+cx_*)}$, capped at one. These statements concern the actual recomputed ordinary returns and arbitrary collective tests.
+
+**Proposition 508.4 (retained-qubit logarithmic lower example).** There are faithful references with $\dim R=2$, kept joint width $b=4n-2$ and one discarded classical bit such that, for the prescribed quotient and actual retained likelihood,
+
+$$
+\lim_{\epsilon\downarrow0}\frac{\|Y-J(Y_C)\|_1}{\epsilon}
+\ge\frac{[\log(n/2)-2]_+}{4\sqrt2}\qquad(n\ge2).
+$$
+
+Proof. On a core of dimension $4n-2$, take mutually orthogonal $U,V,F$ of dimensions $n,n,2n-2$. On $U,V$ give $A_0$ eigenvalues $a_i=4^i$, $1\le i\le n$.
+Let $v_0=n^{-1/2}\sum_i e_i^V$, $w=A_0^{-1/2}v_0/\|A_0^{-1/2}v_0\|$, $\alpha=\langle w,A_0w\rangle$, and give $A_0$ eigenvalue $\lambda=\alpha/(2n-2)$ on $F$. Define $A_c=A_0/\operatorname{Tr}A_0$.
+Identify the retained-zero sector with $\mathbb Cw\oplus F$ and its environmental basis with $w$ and eigenvectors of $F$. In the retained-one sector pair $w$ with a unit vector in $U$, and complete arbitrarily in its orthogonal complement. Thus $L$ has dimension $2n-1$ and $Q=\operatorname{Tr}_L A_c$ is diagonal: the paired $w,U$ entry and every paired $F$ entry of $A_c$ vanish.
+Use $P=|0\rangle\langle0|$ and source $\rho=P\otimes I_L/(2n-1)\otimes I_2/2$. Its actual likelihood on the core is $W_c=\Pi_{\mathbb Cw\oplus F}/Q_{00}$, with $Q_{00}=2\alpha/\operatorname{Tr}A_0$. The $w$ column has $A_c$-weighted mass $1/2$, and all $F$ columns together have mass $1/2$.
+Let $H_{ij}=1/[4(i-j)]$ for $i\ne j$ and $H_{ii}=0$. Its norm is at most $\pi/4$: the bilateral convolution with coefficients $1/k$ has bounded sawtooth symbol $i(\pi-\theta)$, up to Fourier sign; integration by parts gives these coefficients and Parseval bounds its finite sections.
+Let $S$ have $U,V$ block $H$, $V,U$ block $H^\dagger$, and vanish elsewhere. Set $\sigma_\pm=A_c\pm\epsilon\sqrt{A_c}S\sqrt{A_c}$ and $\sigma=(\sigma_+\oplus\sigma_-)/2$, meaning two classical environmental blocks $\sigma_+/2,\sigma_-/2$.
+Each $\sigma_\pm$ is a faithful density for $0<\epsilon<1$, since $\|S\|\le\pi/4<1$ and its perturbation has trace zero. Here $C$ discards the sign, $J$ attaches its balanced law, and $A=JC\sigma=A_c\otimes I_2/2$ satisfies the relative-order hypothesis. The actual retained marginal is the displayed $Q$, since the two perturbations cancel.
+Let $G=\left.\frac{d}{d\epsilon}\sqrt{\sigma_+}A_c^{-1/2}\right|_{\epsilon=0}$. The Sylvester equation gives $G_{ij}=H_{ij}/(1+2^{j-i})$ on $U,V$, and $G$ vanishes on $F$.
+For $i\ge\lfloor n/2\rfloor+1$, the below-diagonal loss and the above-diagonal negative tail are each bounded by $\sum_{k\ge1}2^{-k}/k\le1$. Therefore
+
+$$
+(Gv_0)_i\ge\frac{H_{i-1}-2}{4\sqrt n},\qquad
+H_{i-1}=\sum_{k=1}^{i-1}\frac1k\ge\log i,\qquad
+\|Gv_0\|\ge\frac{[\log(n/2)-2]_+}{4\sqrt2}.
+$$
+
+There are at least $n/2$ such rows; when the right-hand side is positive, sum their squared bounds. The normalized $w$ amplitude is $v_0/\sqrt2$, so the derivative of $\sqrt{\sigma_+}W_c\sqrt{\sigma_+}$ is $(|Gv_0\rangle\langle v_0|+|v_0\rangle\langle Gv_0|)/2$; $F$ contributes zero.
+The vector $v_0$ lies in $V$. The Sylvester derivative sends $V$ into the orthogonal sector $U$, so $Gv_0\perp v_0$ in the joint space. This gives two nonzero eigenvalues $\pm\|Gv_0\|/2$ whenever $Gv_0$ is nonzero. The unhalved trace norm is $\|Gv_0\|$. The two equally weighted signs give opposite derivatives and the same total norm. At each fixed $n$, analytic differentiability of the positive square root proves the displayed limit, in fact equal to $\|Gv_0\|$. $\square$
+
+This lower bound is for this prescribed quotient and its actual benchmark drift; the limit is taken at fixed $n$. It gives logarithmic sharpness of the width modulus, not a lower bound over alternative quotients or a high-score source.
+
+## 509. Correlated even flags with raw tail tending to one
+
+**Proposition 509.1 (small actual entropy cost, large raw weighted tail).** Fix a supported physical base pair $\rho_0,\sigma_0$ on $R\otimes E_0$, and choose a nonzero traceless Hermitian $H=\sqrt{\sigma_0}U\sqrt{\sigma_0}$ with $U=U^\dagger$, $\|U\|\le1$ on $\operatorname{supp}\sigma_0$. For $0<\epsilon<1$ and even $M$, choose half the signs $s_i=+1$ and half $s_i=-1$, and set
+
+$$
+\rho=\bigoplus_{i=1}^M\rho_0/M,\qquad
+\sigma=\bigoplus_{i=1}^M(\sigma_0+s_i\epsilon H)/M,\qquad
+C=\operatorname{Tr}_{\mathrm{flag}},\quad J(X)=X\otimes I_M/M.
+$$
+
+These are physical supported densities with $C\rho=\rho_0$, $C\sigma=\sigma_0$, $A=JC\sigma=\sigma_0\otimes I_M/M$, and the relative-order hypothesis. Their actual retained marginals equal those of the base pair. Each flag has probability $1/M$, but the reference is correlated with the flag because $H\ne0$ is traceless and hence not proportional to $\sigma_0$.
+Writing $Y$ for the actual ordinary return, every rank-$r$ reducing spectral projection $H_0$ of the raw reference, including choices across degenerate eigenspaces, obeys
+
+$$
+\operatorname{Tr}(H_0Y)\le\frac{r(1+\epsilon)}M,\qquad
+\tau=1-\operatorname{Tr}(H_0Y)\ge1-\frac{r(1+\epsilon)}M,\qquad
+0\le\delta\le\frac{\epsilon^2}{1-\epsilon^2}.
+$$
+
+Proof. Put $W_0=(Q_0^{-1/2}P_0Q_0^{-1/2})\otimes I_{E_0}$. The $i$th block of $Y$ has trace $M^{-1}\operatorname{Tr}[W_0(\sigma_0+s_i\epsilon H)]\le(1+\epsilon)/M$, since $\operatorname{Tr}(W_0\sigma_0)=1$.
+Positivity bounds the norm of each block by its trace, hence $\|Y\|_\infty\le(1+\epsilon)/M$. This proves the projection bound even without reduction; in particular fixed raw rank forces $\tau\to1$.
+On $\operatorname{supp}\sigma_0$ write $R_t=(\sigma_0+tI)^{-1}$ and $K_t=\epsilon R_t^{1/2}HR_t^{1/2}$. The centered logarithmic resolvent identity is exactly
+
+$$
+\log\sigma_0-\tfrac12\{\log(\sigma_0+\epsilon H)+\log(\sigma_0-\epsilon H)\}
+=\int_0^\infty R_t^{1/2}K_t^2(I-K_t^2)^{-1}R_t^{1/2}\,dt.
+$$
+
+Indeed the average of $(I+K_t)^{-1}$ and $(I-K_t)^{-1}$ is $(I-K_t^2)^{-1}$. Writing $K_t=\epsilon D_tUD_t$, $D_t=(\sigma_0/(\sigma_0+tI))^{1/2}$, gives $K_t^2\le\epsilon^2D_t^2$ and $\|K_t\|\le\epsilon$.
+Thus the integrand is positive and bounded above by $\epsilon^2R_t\sigma_0R_t/(1-\epsilon^2)$. The latter integrates to $\epsilon^2I/(1-\epsilon^2)$ on the support. Taking the $\rho_0$ expectation is exactly $\delta$, by the direct-sum logarithms and cancellation of the source and $\log M$ terms. This proves the actual entropy bound, uniformly in ranks and spectra. $\square$
+
+Tracelessness ensures matched flag probabilities and genuine correlation; balanced signs alone already normalize the total reference and give the tail and entropy estimates. The construction presupposes the stated nonzero $H$ exists.
+If $\Delta_0>0$ is the base loss, then $\Delta=\Delta_0+\delta$. Along any sequence with bounded base width $b=\operatorname{rank}\sigma_0$ and $\epsilon=o(\sqrt{\Delta_0})$, one has $\delta=o(\Delta_0)$ and vanishing quotient simulation errors on bounded $N\Delta$ windows, uniformly in $M$.
+Here $JC\rho=\rho$ exactly and the reverse map is the single physical environment-only $J$ above. No raw fixed-rank tail condition or exact common reference spectator factorization is required.
+
+## 510. Quotient first, then a weighted reference cut
+
+**Theorem 510.1 (sequential physical compression).** Under Convention 508.1, let $H_C$ be a rank-$r$ orthogonal projection reducing $C\sigma$, $r\ge1$, and let $\tau_C=\operatorname{Tr}((I-H_C)Y_C)$. Theorem 496.3 applied to the actual compressed pair gives an environment-only CPTP map $T$ such that
+
+$$
+\begin{gathered}
+\dim E_{TC}\le2(\dim R)r+1,\quad P_{TC}=P,\quad Q_{TC}=Q,\\
+Y_{TC}=\sqrt{TC\sigma}(B\otimes I_{E_{TC}})\sqrt{TC\sigma},\qquad
+0\le\Delta_{TC}\le\Delta-\delta,\\
+e_{TC}\ge e-x_*-2\sqrt v-2\sqrt{\tau_C(4-3\tau_C)}.
+\end{gathered}
+$$
+
+Proof. Explicitly let $F_C=\mathbf1_{(0,\infty)}(H_CY_CH_C-C\rho)$ and let $K$ span the environmental coefficients of $\operatorname{ran}H_C$ and $\operatorname{ran}F_C$. Since $\operatorname{rank}F_C\le r$, $\dim K\le2(\dim R)r$.
+With $\Pi=\Pi_K$, the physical cut is $T(X)=\Pi X\Pi|_K\oplus\operatorname{Tr}((I-\Pi)X)|\perp\rangle\langle\perp|$, omitting the flag when unnecessary. It preserves every retained marginal. Theorem 496.3 yields $e_{TC}\ge e_C-2\sqrt{\tau_C(4-3\tau_C)}$ and $0\le\Delta_{TC}\le\Delta_C$; Theorem 508.3 and the quotient source estimate finish the proof.
+In particular the last benchmark uses the square root of the actual $TC\sigma$ and the unchanged actual $P,Q$; it is not replaced by $T(Y_C)$. $\square$
+
+**Corollary 510.2 (conditional strict-score transfer).** If $\Delta>0$, $e^2>(6+\eta)\Delta$, $\eta>0$, and
+
+$$
+x_*+2\sqrt v+2\sqrt{\tau_C(4-3\tau_C)}
+\le\bigl(\sqrt{6+\eta}-\sqrt{6+\eta/2}\bigr)\sqrt\Delta,
+$$
+
+then $\Delta_{TC}>0$ and $e_{TC}^2/\Delta_{TC}>6+\eta/2$.
+
+Proof. Theorem 510.1 gives $e_{TC}>\sqrt{(6+\eta/2)\Delta}$. Zero final loss would force $e_{TC}=0$ by supported Petz equality. Divide by $0<\Delta_{TC}\le\Delta$. $\square$
+
+The number of quotient sectors may be unbounded: only $b=\max_j\operatorname{rank}A_j$ enters $v$, while the final dimension uses the rank chosen after quotienting. The first-stage decoder is the physical $J$ of Convention 508.1; Theorem 510.1 asserts no reverse recovery theorem for the subsequent hard cut.
+
+The proof uses the entropy and amplitude bounds of §§504–506 and the weighted reference cut of Theorem 496.3. Pro review `83497e16-c8c2-41a2-8fe0-cf9bc7eb200b` checked the rectangular multiplier and the normalization of the physical example. Its reading of the derivative placed $v_0$ and $Gv_0$ in the same coordinate space. The actual Sylvester derivative places them in $V$ and $U$ respectively, as shown above. Exact rational replay verifies the derivative row inequalities at $n=8,32,128$ and the full joint rank-two norm calculation at $n=4$. Lean verification and Blueprint coverage are outstanding.
+
+## 追加锚（本行以下为增补区）
