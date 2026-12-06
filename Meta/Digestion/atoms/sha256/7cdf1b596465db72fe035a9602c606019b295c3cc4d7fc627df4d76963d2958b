@@ -1,0 +1,87 @@
+### 14.6. Exact simultaneous chance equality at negligible added cost
+
+Let p_hj be the physical positive-work chance on that fixed-kick
+exit branch. There is a constant c_*>0 such that
+
+             1-exp[-c_*/(8A)]<=p_hj<=1, h=0,1.                 (14.24)
+
+Indeed |X|<=C_X A and ell_dj>=ell_d/2 imply tau>=ell_d/(2C_X A).
+Thus Q>=c_*/A with c_*=q0 ell_d/(2C_X). Since x_j ignores the
+current first window, its physical pre-run Z_i are independent
+standard normals under each arm. Therefore (14.8) is now an exact
+PHYSICAL martingale at completed runs, with the earlier latent
+momenta in the proof filtration. Optional sampling at the integrable
+physical exit and Fatou bound P_h(W<=0) by exp[-c_*/(8A)]. This
+does not claim that work at a data-dependent exit is N(Q,4Q).
+
+To balance the arms exactly, fix any V>0, a>0 and fixed nonzero
+|x_star|<=sqrt(b). Acquire N_j=floor(V/w) passive runs, with exact
+physical log likelihood Lambda_N. Put
+
+    B_+={a<Lambda_N<2a}, B_-={-2a<Lambda_N<-a}.
+
+For correction policy '+' or '-', stop at N_j off B_+ or B_-;
+on that event acquire one more fresh run, apply x_star ignoring
+its first window, and stop. The prescribed infinite action sequence
+is zero for indices 1,...,N_j, x_star at N_j+1, and zero thereafter.
+Only acquisition depends on the observed prefix. Its EXACT chance
+vector and mean bounds are
+
+    v_+,j=p_star(P_0(B_+),P_1(B_+)),
+    v_-,j=p_star(P_0(B_-),P_1(B_-)),
+    p_star=Phi(|x_star|/2),
+    E_h[w tau_+]=w[N_j+P_h(B_+)]<=V+w,
+    E_h[w tau_-]=w[N_j+P_h(B_-)]<=V+w.                          (14.25)
+
+Fresh preparation of the possible last run makes the work factor
+p_star exact under BOTH arms and independent of the prefix. By
+likelihood tilting, P_1(B_+)>P_0(B_+)>0 and
+P_0(B_-)>P_1(B_-)>0 for all sufficiently large rows. The
+deterministic-prefix physical CLT (12.5) ensures positive limits.
+Thus the two vectors have a uniformly nondegenerate cone whose
+interior contains (1,1).
+
+Use the fast exit branch with seed mass beta=alpha_j(1-A), and
+define the exact positive deficits
+
+    D_h=alpha_j-beta p_hj, h=0,1.
+
+By (14.24), D/(alpha_j A)->(1,1). For clarity write
+v_+=(a_+,b_+), v_-=(a_-,b_-), where b_+>a_+>0 and
+a_->b_->0. The following explicit exact weights are nonnegative
+for all sufficiently large rows:
+
+    Delta_j=b_+ a_- - a_+ b_->0,
+    r_+=(a_- D_1-b_- D_0)/Delta_j,
+    r_-=(b_+ D_0-a_+ D_1)/Delta_j.                              (14.26)
+
+They are O(alpha_j A) and satisfy r_+ v_++r_- v_-=D exactly.
+All probabilities defining them are probabilities under the known
+two physical hypothesis laws; the controller does not learn or use
+the true arm. Draw these common seed weights, and use a passive
+exit on the remaining mass s=1-beta-r_+-r_->0. Then
+
+                    P_0(W>0)=P_1(W>0)=alpha_j                  (14.27)
+
+holds literally at each sufficiently large finite row.
+
+To enforce the mean bound in each arm, let m_f=max_h E_h[w tau_f]
+and m_+=max_h E_h[w tau_+], m_-=max_h E_h[w tau_-]. These are
+the actual finite-row means, with m_f=u_dj+O(A) and m_+,m_-<=V+w.
+Choose the passive nominal exposure
+
+    u_pj=[U-beta m_f-r_+ m_+-r_- m_-]/s-K_0 A.                  (14.28)
+
+By (14.20), its actual passive mean in each arm is at most
+u_pj+K_1 A. A fixed K_0>=K_1 therefore makes each total mixture
+mean at most U, using the branch maxima in (14.28). For large j,
+u_pj>0 and
+
+    u_pj=U+alpha_j(U-u_dj)+O(A+alpha_j^2).
+
+The correction branches have total mass O(alpha_j A), so even
+arbitrary decisions there alter (14.23) only by O(A+alpha_j^2).
+Every branch prescribes observation-independent actions and uses
+admissible acquisition. This proves the matching upper bound for
+Ical_j^= and hence for Fcal_j^=.
+

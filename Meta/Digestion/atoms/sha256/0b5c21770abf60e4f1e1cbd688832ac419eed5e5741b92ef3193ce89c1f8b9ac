@@ -1,0 +1,24 @@
+### 14.8. Attribution, verification and scope
+
+This continuation develops the proposed analytic argument in
+crossdomain-dec06-round10/rotor/proof.txt, independently audited
+against Theory af0f748319efb0e7acfca23c447b906b0bf96233. That exact
+file ends with §13 and an append anchor. Definitions 1.1–1.2,
+(3)–(4), (7.1), (8.3), §12 and the stopped-stratum identities of
+§13 are the physical inputs. Main pin
+7f65599f032474631ce2be7d0be76cbc9612afd3 is retained as the supplied
+main source boundary. No absent §14 or later source result is used.
+
+Likelihood exits and mean-sample verification are classical Wald
+and Wald–Wolfowitz methods; posterior verification, centered
+mollification, causal coupling, and nonnegative exponential
+martingales are standard tools. No global literature-priority or
+Lean/kernel claim is made. The checked finite-row source remains
+the actual rotor, with its stationary momentum, position-error law,
+wrapped readouts, action timing, and physical signed pre-reset work.
+
+The theorem identifies the first correction only in (14.2), for
+the explicitly defined actuation-independent comparison with equal
+adaptive acquisition freedom. It asserts neither a smaller-order
+feedback gap nor equal expected exposures. The sqrt(A_j) scale is
+a sufficient verification error bound, not a sharp physical barrier.

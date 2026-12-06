@@ -1,0 +1,90 @@
+### 14.1. A stopped comparison preserving latent physical impulse work
+
+The first-window variance at the exact tie is, by (3),
+
+    s_j=(Sigma_j)11=j[L^(2j+3)+L^(-2j-3)].
+
+By (4), the conditional first-window density given the pre-impulse
+stationary momentum Z=z is
+
+    k1_j(t|z)=wrapped N(sqrt(K)z,s_j-K),
+    f1_j(t)=wrapped N(0,s_j).                                   (14.4)
+
+These laws are common to the arms, independent of x, and independent
+of the earlier runs. A circle Gaussian of variance v and arbitrary
+mean has |density-1|<=2a/(1-a), a=exp(-g v/2), g=4pi^2. Indeed its
+nonconstant Fourier sum is bounded using n^2>=n for n>=1.
+With a=exp[-g(s_j-K)/2]<=1/4, this proves
+
+    |k1_j(t|z)/f1_j(t)-1|<=4a/(1-3a)<=delta_j,
+    delta_j=16 exp[-g(s_j-K)/2].                                (14.5)
+
+The estimate is uniform in t,z. In particular delta_j is smaller
+than every fixed power of A_j for sufficiently large j.
+
+Here is the precise auxiliary kernel; it is used only to bound work.
+For fixed arm h, let k_h(t,y|z,x) be the ORIGINAL physical joint
+wrapped density conditional on Z, as in §13.1. Its first marginal is
+k1_j(t|z). Define the normalized conditional kernel
+
+    K2_h(dy|t,z,x)=[k_h(t,y|z,x)/k1_j(t|z)] dy.                  (14.6)
+
+It is positive and integrates to one for every t,z,x. On an auxiliary
+run draw U as before, draw t with density f1_j and independently draw
+Z~N(0,1). Choose x by precisely the original causal function of the
+seed, earlier observed records, U,t; then draw Y2 from (14.6).
+The physical and auxiliary augmented one-run densities, excluding
+the common U, are respectively
+
+    nu(dz) k1_j(t|z) dt K2_h(dy|t,z,x(t)),
+    nu(dz) f1_j(t)    dt K2_h(dy|t,z,x(t)).
+
+Consequently their total variation distance is at most delta_j/2,
+and in particular at most delta_j, uniformly in the incoming history.
+This changes only the dependence between Z and the first readout.
+It retains the physical second-window kernel conditional on both,
+including its arm and action dependence. It does not declare physical
+Z independent of either actual window.
+
+Couple these augmented kernels until their first mismatch. The run
+purchase decision precedes that fresh run. Histories, latent momenta,
+actions, and work agree on every matched run. If tau is the physical
+stop, a union bound on the matching histories gives, separately in h,
+
+    P_h(mismatch on or before the last acquired physical run)
+       <=delta_j sum_i P_h(tau>=i)=delta_j E_h tau.               (14.7)
+
+This follows first for tau wedge n and then by monotone convergence.
+The physical marginal is preserved in the coupling. On no mismatch
+through its finite stop, the auxiliary policy stops there too. The
+auxiliary stop may otherwise be infinite; it requires no finite-mean
+or exponential-moment assumption.
+
+In the auxiliary law enlarge a PROOF filtration to include earlier
+latent momenta. Never disclose them to the controller. The current
+Z is fresh standard normal independently of the past and the current
+interim observation, so after x is selected
+
+    E exp[-x Z/2-x^2/8]=1.
+
+For Q_n=sum_{i<=n}x_i^2 and W_n=sum_{i<=n}(x_i^2+2x_i Z_i),
+
+    M_n=exp[-W_n/4+Q_n/8]
+       =exp[-sum_{i<=n}x_i Z_i/2-Q_n/8]                         (14.8)
+
+is a nonnegative martingale at completed runs, even though each
+second-window record can depend on its Z and influence later actions.
+Optional sampling at the auxiliary tau wedge n and Fatou give
+E[M_tau; tau<infinity]<=1. On a finite stopped path with W<=0 and
+Q>H, one has M_tau>=exp(H/8). Transferring only that event through
+(14.7) gives the following horizon-free PHYSICAL bounds for any
+feasible feedback controller, separately in h:
+
+    P_h(W<=0,Q>H)<=exp(-H/8)+delta_j U/w,
+    P_h(Q>H)<=alpha_j+exp(-H/8)+delta_j U/w.                     (14.9)
+
+The chance constraint used here is the original physical constraint,
+not an auxiliary constraint. Work includes every later cancellation.
+No momentum or work observation, deterministic horizon, exponential
+stopping-time moment, or identification of {Q>0} with {W>0} is used.
+

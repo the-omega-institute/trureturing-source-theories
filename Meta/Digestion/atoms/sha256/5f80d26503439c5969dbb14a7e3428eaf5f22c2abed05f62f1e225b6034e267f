@@ -1,0 +1,15 @@
+**Theorem 14.1.** Fix U>0 and suppose
+
+                  alpha_j->0, sqrt(A_j)=o(alpha_j).              (14.2)
+
+Then
+
+    R_j(U)-Fcal_j(U,alpha_j)=alpha_j C(U)+o(alpha_j),
+    R_j(U)-Ical_j(U,alpha_j)=alpha_j C(U)+o(alpha_j),
+    Ical_j(U,alpha_j)-Fcal_j(U,alpha_j)=o(alpha_j).                (14.3)
+
+The same three statements hold with Fcal_j^= and Ical_j^=.
+The positive coefficient C(U) is given in (14.12) below. The centering
+is the EXACT finite-row passive sequential optimum, not its limit.
+There is no assertion here for alpha_j comparable to or below sqrt(A_j).
+

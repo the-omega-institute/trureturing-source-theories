@@ -1,0 +1,51 @@
+### 14.2. Two explicit posterior potentials
+
+Put h(l)=l tanh(l/2) and q(l)=1/(1+exp(l)) for l>=0. Let ell>0,
+lambda>0, ell_d>ell, and u_d be determined by
+
+    h(ell)=cU/2,             lambda=c/[4(ell+sinh ell)],
+    ell_d+sinh ell_d=(d/c)(ell+sinh ell),
+    u_d=2h(ell_d)/d.                                           (14.10)
+
+For a>0 define ell_a by ell_a+sinh ell_a=a/(4lambda). For log odds
+l, or posterior p=logistic(l), define the even potential
+
+    v_a(l)=q(ell_a)+(2lambda/a)[h(ell_a)-h(|l|)], |l|<=ell_a,
+    v_a(l)=q(|l|),                                  |l|>=ell_a,
+    J_a(lambda)=v_a(0).                                        (14.11)
+
+The coefficient in the theorem is
+
+    C(U)=J_c(lambda)-J_d(lambda)
+        =q(ell)+lambda U-q(ell_d)-lambda u_d>0.                  (14.12)
+
+For verification, h''(l)+tanh(l/2)h'(l)=1. Smooth fit follows from
+-q'(l)/h'(l)=1/[2(l+sinh l)] for l>0, yielding exactly the factor
+4 in (14.10). In the p coordinate put z(p)=p^2(1-p)^2 and
+g0(p)=min(p,1-p). Direct differentiation gives
+
+    v_a<=g0, v_a concave and C^1,
+    v_a''=-2lambda/[a z(p)] in the continuation interval,
+    v_a''=0 outside that interval,
+    lambda+(a/2)z(p)v_a''(p)>=0 almost everywhere.                (14.13)
+
+There are only two jumps of v_a''; it is bounded. Also
+
+    0<=v_c(p)-v_d(p)<=v_c(1/2)-v_d(1/2)=C(U).                   (14.14)
+
+For 0<=l<=ell the difference is C(U)-2lambda(1/c-1/d)h(l).
+For ell<=l<=ell_d its derivative is q'(l)+(2lambda/d)h'(l)<0.
+Beyond ell_d it vanishes; evenness finishes the proof. Positivity
+also follows by using the c-threshold at rate d:
+J_d<=q(ell)+(2lambda/d)h(ell)<J_c.
+
+In every finite row use c_j,d_j in these definitions. Write ell_j,
+lambda_j,ell_dj,u_dj,C_j for their values. They converge to the
+corresponding positive limiting values, and C_j->C(U). Define
+
+    q_cj(u)=q(h^(-1)(c_j u/2)).
+
+Its derivative at U is -lambda_j, and
+J_cj(lambda_j)=q_cj(U)+lambda_j U. No rate of convergence of c_j
+to c relative to alpha_j is assumed.
+

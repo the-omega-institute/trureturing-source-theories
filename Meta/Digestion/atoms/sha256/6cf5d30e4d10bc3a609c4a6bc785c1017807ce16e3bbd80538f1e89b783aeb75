@@ -1,0 +1,73 @@
+### 14.3. Verification on the actual stopped physical posterior
+
+The finite-stratum likelihood identity (13.11)–(13.12) shows that
+the actual posterior after run n is p_n=logistic(sum_{i<=n}X_i).
+It starts at 1/2 and does not change at a new first window, whose
+marginal is common to the arms and independent of the past. With
+p the interim posterior and the actual chosen action x,
+
+    p'=logistic(logit(p)+X),
+    E_mix[p'-p|interim]=0,
+    E_mix[(p'-p)^2|interim]=z(p)w F_j(x^2)+O(wA),
+    E_mix[|p'-p|^3|interim]<=CwA.                               (14.15)
+
+These bounds follow directly from (8.3), bounded derivatives of
+logistic, and |X|<=C_X A. They are uniform over p and causal actions.
+The conditional expectation uses arm probabilities p and 1-p.
+
+The nonsmooth continuation boundaries can be handled quantitatively.
+Extend each potential affinely beyond [0,1], by p on the left and
+1-p on the right. Convolve with any nonnegative even smooth density
+supported on [-rho,rho], rho=sqrt(A), obtaining v_a,rho. For all
+large rows the extensions are globally concave and C^(1,1), with
+
+    ||v_a,rho-v_a||_infinity<=C rho^2,
+    ||v_a,rho''||_infinity<=C,
+    ||v_a,rho'''||_infinity<=C/rho,
+    v_a,rho<=v_a<=g0 on [0,1].                                  (14.16)
+
+Constants may depend on the fixed U and design, but not on policy,
+alpha_j, stopping length, or sufficiently large j. The final
+inequality follows from concavity and the centered convolution.
+Commuting the locally Lipschitz z through this convolution in
+(14.13) gives lambda_j+(a/2)z v_a,rho''>=-C rho.
+
+The positive finite-row cosine coefficients yield
+
+    0<=F_j(q)-c_j<=K_F q, c_j<=F_j(q)<=d_j,                     (14.17)
+
+where one can take K_F=sup_{j>=j0}2 sum_k a_{j,k}^2
+eta_{j,k} omega_{j,k}^2<infinity. Concavity and Taylor expansion
+using (14.15)–(14.17) now prove the actual one-run inequalities
+
+    lambda_j w+E[Delta v_dj,rho|interim]>=-Cw(rho+A/rho),
+    lambda_j w+E[Delta v_cj,rho|interim]
+                                   >=-Cw(rho+A/rho+x^2).       (14.18)
+
+Fix any feasible unrestricted physical policy. Use v_cj,rho until
+the first interim proposal that would make cumulative charge exceed
+H; switch to v_dj,rho BEFORE that impulse, and keep it thereafter.
+This switch is measurable at that first window, at which the
+posterior is still the previous completed-run posterior. Its event
+is exactly {Q>H}. Before it, the sum of charged x^2 is at most H.
+There is only one switch, and (14.14), preserved by convolution,
+bounds its potential loss by C_j.
+
+Sum (14.18) through tau wedge n. Bounded potentials, finite armwise
+mean stopping, and sum_i P(tau>=i)=E tau justify passage to tau.
+The terminal posterior Bayes error dominates either terminal
+potential. Any decoder has at least that posterior Bayes risk.
+Thus, under the equal-prior mixture,
+
+    risk+lambda_j E_mix[w tau]
+       >=J_cj(lambda_j)-C_j P_mix(Q>H)-CwH-C_U sqrt(A).
+
+The two physical armwise estimates (14.9) and E_mix[w tau]<=U imply
+
+    Fcal_j(U,alpha_j)>=q_cj(U)-alpha_j C_j
+       -C_U[sqrt(A)+wH+exp(-H/8)+delta_j/w].                    (14.19)
+
+This lower bound also applies to the exact-chance class. It covers
+all the feedback and randomization of §13, without a tail condition
+on tau beyond the two stated means.
+
