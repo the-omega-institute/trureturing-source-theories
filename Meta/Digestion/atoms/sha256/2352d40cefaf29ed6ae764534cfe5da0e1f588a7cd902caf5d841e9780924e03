@@ -1,0 +1,17 @@
+**Definition 496.1 (supported physical data and weighted tail).** Let $\rho,\sigma$ be densities on $R\otimes E$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and restrict $R$ to $\operatorname{supp}Q$. Put
+
+$$
+\begin{aligned}
+P&=\operatorname{Tr}_E\rho,&Q&=\operatorname{Tr}_E\sigma,&B&=Q^{-1/2}PQ^{-1/2},&W&=B\otimes I_E,\\
+Y&=\sqrt\sigma W\sqrt\sigma,&e&=\|\rho-Y\|_1,&\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),&d&=\dim R.
+\end{aligned}
+$$
+
+Inverse powers are support inverses, logarithms are natural, and trace norms are unhalved. Neither $\rho,\sigma$ nor $P$ need be faithful; positivity puts both joint states on the displayed physical carrier. Let $H$ be a rank-$r$ orthogonal projection commuting with $\sigma$, allowing subprojections in degenerate eigenspaces. Define
+
+$$
+Y_h=HYH,\qquad \tau=\operatorname{Tr}(W\sigma(I-H))=1-\operatorname{Tr}Y_h\in[0,1],\qquad g(t)=\sqrt{t(4-3t)}.
+$$
+
+The corner has trace $1-\tau$ and remains unnormalized throughout the signed argument. The tail is weighted by the actual retained likelihood $B$, rather than just by reference mass.
+

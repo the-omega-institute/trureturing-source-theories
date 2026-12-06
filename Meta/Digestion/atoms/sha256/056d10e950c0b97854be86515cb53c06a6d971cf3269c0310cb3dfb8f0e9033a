@@ -1,0 +1,9 @@
+**Proposition 497.2 (one record for finitely many priors).** For priors $p_1,\ldots,p_q\in[0,1]$, include the coefficients of $F_j=\mathbf1_{(0,\infty)}((1-p_j)Y_h-p_j\rho)$ along with those of $H$. One map of dimension at most $dr(q+1)+1$ satisfies, for every $j$,
+
+$$
+\|p_j\rho_T-(1-p_j)Y_T\|_1\ge
+\|p_j\rho-(1-p_j)Y\|_1-2(1-p_j)g(\tau).
+$$
+
+Proof. Each $F_j$ has rank at most $r$. Apply the exact signed-corner preservation argument with its actual trace $(1-p_j)(1-\tau)-p_j$, then the two benchmark triangle inequalities. Thus optimal Bayes error increases by at most $(1-p_j)g(\tau)$. Include $1/2$ among the priors to retain the original sign without an additional span. A prior grid of mesh $\delta$ gives all-prior norm loss at most $2g(\tau)+4\delta$, since both testing norms are $2$-Lipschitz; this is approximate, rather than exact all-prior preservation at fixed dimension. $\square$
+

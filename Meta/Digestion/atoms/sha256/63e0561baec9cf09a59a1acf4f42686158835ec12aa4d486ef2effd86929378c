@@ -1,0 +1,37 @@
+**Theorem 496.3 (hard reference-tail record).** There is an environment-only CPTP map $T$ with $\dim E_T\le2dr+1$ such that, writing $\mathcal C=\mathrm{id}_R\otimes T$,
+
+$$
+\begin{gathered}
+\rho_T=\mathcal C(\rho),\quad\sigma_T=\mathcal C(\sigma),\quad P_T=P,\quad Q_T=Q,\quad W_T=B\otimes I_{E_T},\\
+Y_T=\sqrt{\sigma_T}W_T\sqrt{\sigma_T},\quad
+\operatorname{Tr}Y_T=\operatorname{Tr}Y=1,\quad 0\le\Delta_T\le\Delta,\\
+e_T:=\|\rho_T-Y_T\|_1\ge e-2g(\tau),\qquad
+\Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q).
+\end{gathered}
+$$
+
+Proof. Let $F=\mathbf1_{(0,\infty)}(Y_h-\rho)$. Its rank is at most $r$: a larger positive subspace would meet $\ker Y_h$, where the quadratic form is nonpositive. Let $K\subseteq E$ span all environmental coefficients of bases of $\operatorname{ran}H$ and $\operatorname{ran}F$. Thus $\dim K\le d(r+\operatorname{rank}F)\le2dr$. With $\Pi=\Pi_K$, use literally
+
+$$
+T(X)=\Pi X\Pi|_K\ \oplus\ \operatorname{Tr}((I-\Pi)X)|\perp\rangle\langle\perp|.
+$$
+
+The Kraus operators are the kept projection and $|\perp\rangle\langle u|$ for an orthonormal basis of $K^\perp$; their adjoint squares sum to $I_E$. Hence $\operatorname{Tr}_{E_T}\mathcal C(X)=\operatorname{Tr}_E X$ for every joint operator $X$, preserving both actual marginals, including off-diagonal entries. Omit the flag if $K=E$.
+
+Put $J=I_R\otimes\Pi$. Since $H,F\le J$ and $[H,\sigma]=0$, the kept reference $A=J\sigma J|_{R\otimes K}$ satisfies $AH=HA=\sigma H$. Spectral calculus and $[J,W]=0$ give, under the kept identification,
+
+$$
+HY_TH=HYH=\mathcal C(Y_h),\qquad \operatorname{Tr}((I-H)Y_T)=\tau.
+$$
+
+This uses the square root of the actual output reference; no identity $Y_T=\mathcal C(Y)$ is presumed. Lemma 496.2 bounds both $\|Y-Y_h\|_1$ and $\|Y_T-\mathcal C(Y_h)\|_1$ by $g(\tau)$.
+
+For $Z=Y_h-\rho$, $\operatorname{Tr}Z=-\tau$. The kept copy $F_T$ satisfies $\mathcal C^*(F_T)=F$. The Hermitian variational formula, with the trace term retained, gives
+
+$$
+\|\mathcal C(Z)\|_1\ge2\operatorname{Tr}(F_T\mathcal C(Z))-\operatorname{Tr}\mathcal C(Z)
+=2\operatorname{Tr}(FZ)-\operatorname{Tr}Z=\|Z\|_1.
+$$
+
+CPTP contraction gives equality. Two triangle inequalities now prove $e_T\ge e-2g(\tau)$, without an extra $\tau$ penalty. Support containment survives $\mathcal C$; data processing through $\mathcal C$ and then retained partial trace gives $0\le\Delta_T\le\Delta$. Equality $\Delta_T=0$ implies $\rho_T=Y_T$ by the ordinary Petz equality theorem, as in Proposition 486.2. $\square$
+

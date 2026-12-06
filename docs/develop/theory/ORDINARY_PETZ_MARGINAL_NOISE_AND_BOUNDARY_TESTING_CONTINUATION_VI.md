@@ -2678,3 +2678,243 @@ then $\operatorname{TV}(b,b_T)\le\epsilon$ and $\operatorname{TV}(b^{\otimes N},
 **Proof.** Include in the span of Theorem 489.1 the environmental coefficients of a basis of each $\operatorname{ran} F_i$ and of its specified resolvent vectors. On the output keep the same effects on the retained block and complete them with their complement. The adjoint pulls back each effect exactly, including the complement, so all source probabilities agree. In the approximation argument replace the right factor by $\sqrt{F_i}$. It has Hilbert–Schmidt norm at most $\sqrt{r_i}$ and lies in the span on which the rational approximants agree. Thus $|b_i-b_{T,i}|\le 24\sqrt{s Lr_i}e^{-\pi\sqrt m}$. The change in outcome zero is the negative of the sum of the other changes. This proves the one-copy total variation bound. Classical root fidelity is at least $1-\epsilon$ and multiplies on products, so total variation on products is at most $\sqrt{1-(1-\epsilon)^{2N}}\le\sqrt{2N\epsilon}$. The source probabilities still agree exactly. The comparison uses the measured experiments, and for a prior $\pi$ on the benchmark label the optimal Bayes risks differ by at most $\pi\sqrt{2N\epsilon}$. In particular the error vanishes along bounded $N\Delta$ windows whenever $\epsilon=o(\Delta)$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 496. Weighted reference corners and a direct signed compression
+
+This batch continues §495 at Theory pin `bb001b7bd06e074b114c507721edf26358339bd0`. It gives a reference-tail alternative to the source-cut resolvent records of §§489–490, an analytic limitation of the chosen hard record, and a smooth record for collective experiments.
+
+**Definition 496.1 (supported physical data and weighted tail).** Let $\rho,\sigma$ be densities on $R\otimes E$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and restrict $R$ to $\operatorname{supp}Q$. Put
+
+$$
+\begin{aligned}
+P&=\operatorname{Tr}_E\rho,&Q&=\operatorname{Tr}_E\sigma,&B&=Q^{-1/2}PQ^{-1/2},&W&=B\otimes I_E,\\
+Y&=\sqrt\sigma W\sqrt\sigma,&e&=\|\rho-Y\|_1,&\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),&d&=\dim R.
+\end{aligned}
+$$
+
+Inverse powers are support inverses, logarithms are natural, and trace norms are unhalved. Neither $\rho,\sigma$ nor $P$ need be faithful; positivity puts both joint states on the displayed physical carrier. Let $H$ be a rank-$r$ orthogonal projection commuting with $\sigma$, allowing subprojections in degenerate eigenspaces. Define
+
+$$
+Y_h=HYH,\qquad \tau=\operatorname{Tr}(W\sigma(I-H))=1-\operatorname{Tr}Y_h\in[0,1],\qquad g(t)=\sqrt{t(4-3t)}.
+$$
+
+The corner has trace $1-\tau$ and remains unnormalized throughout the signed argument. The tail is weighted by the actual retained likelihood $B$, rather than just by reference mass.
+
+**Lemma 496.2 (sharp corner estimate).** For any density $Z$ and projection $H$, if $t=\operatorname{Tr}((I-H)Z)$, then $\|Z-HZH\|_1\le g(t)$.
+
+Proof. Purify $Z$ by a unit vector $v=h+\ell$ whose two components are the projections by $H\otimes I$ and its complement. Their squared norms are $1-t,t$. In their normalized span, $|v\rangle\langle v|-|h\rangle\langle h|$ has matrix
+
+$$
+\begin{pmatrix}0&\sqrt{t(1-t)}\\ \sqrt{t(1-t)}&t\end{pmatrix},
+$$
+
+of trace norm $g(t)$. Partial trace contracts the Hermitian trace norm; the endpoints follow directly. Sharpness already occurs for actual Petz data: $E=\mathbb C$, $\sigma=Q=\operatorname{diag}(1/3,2/3)$, $\rho=P=|v\rangle\langle v|$, $v=(3/5,4/5)$, and $H=|0\rangle\langle0|$. Here $Y=\rho$, $t=16/25$, and the corner error is $8\sqrt{13}/25$. This proves sharpness of the corner estimate, not of a compression constant or a positive-loss score. $\square$
+
+**Theorem 496.3 (hard reference-tail record).** There is an environment-only CPTP map $T$ with $\dim E_T\le2dr+1$ such that, writing $\mathcal C=\mathrm{id}_R\otimes T$,
+
+$$
+\begin{gathered}
+\rho_T=\mathcal C(\rho),\quad\sigma_T=\mathcal C(\sigma),\quad P_T=P,\quad Q_T=Q,\quad W_T=B\otimes I_{E_T},\\
+Y_T=\sqrt{\sigma_T}W_T\sqrt{\sigma_T},\quad
+\operatorname{Tr}Y_T=\operatorname{Tr}Y=1,\quad 0\le\Delta_T\le\Delta,\\
+e_T:=\|\rho_T-Y_T\|_1\ge e-2g(\tau),\qquad
+\Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q).
+\end{gathered}
+$$
+
+Proof. Let $F=\mathbf1_{(0,\infty)}(Y_h-\rho)$. Its rank is at most $r$: a larger positive subspace would meet $\ker Y_h$, where the quadratic form is nonpositive. Let $K\subseteq E$ span all environmental coefficients of bases of $\operatorname{ran}H$ and $\operatorname{ran}F$. Thus $\dim K\le d(r+\operatorname{rank}F)\le2dr$. With $\Pi=\Pi_K$, use literally
+
+$$
+T(X)=\Pi X\Pi|_K\ \oplus\ \operatorname{Tr}((I-\Pi)X)|\perp\rangle\langle\perp|.
+$$
+
+The Kraus operators are the kept projection and $|\perp\rangle\langle u|$ for an orthonormal basis of $K^\perp$; their adjoint squares sum to $I_E$. Hence $\operatorname{Tr}_{E_T}\mathcal C(X)=\operatorname{Tr}_E X$ for every joint operator $X$, preserving both actual marginals, including off-diagonal entries. Omit the flag if $K=E$.
+
+Put $J=I_R\otimes\Pi$. Since $H,F\le J$ and $[H,\sigma]=0$, the kept reference $A=J\sigma J|_{R\otimes K}$ satisfies $AH=HA=\sigma H$. Spectral calculus and $[J,W]=0$ give, under the kept identification,
+
+$$
+HY_TH=HYH=\mathcal C(Y_h),\qquad \operatorname{Tr}((I-H)Y_T)=\tau.
+$$
+
+This uses the square root of the actual output reference; no identity $Y_T=\mathcal C(Y)$ is presumed. Lemma 496.2 bounds both $\|Y-Y_h\|_1$ and $\|Y_T-\mathcal C(Y_h)\|_1$ by $g(\tau)$.
+
+For $Z=Y_h-\rho$, $\operatorname{Tr}Z=-\tau$. The kept copy $F_T$ satisfies $\mathcal C^*(F_T)=F$. The Hermitian variational formula, with the trace term retained, gives
+
+$$
+\|\mathcal C(Z)\|_1\ge2\operatorname{Tr}(F_T\mathcal C(Z))-\operatorname{Tr}\mathcal C(Z)
+=2\operatorname{Tr}(FZ)-\operatorname{Tr}Z=\|Z\|_1.
+$$
+
+CPTP contraction gives equality. Two triangle inequalities now prove $e_T\ge e-2g(\tau)$, without an extra $\tau$ penalty. Support containment survives $\mathcal C$; data processing through $\mathcal C$ and then retained partial trace gives $0\le\Delta_T\le\Delta$. Equality $\Delta_T=0$ implies $\rho_T=Y_T$ by the ordinary Petz equality theorem, as in Proposition 486.2. $\square$
+
+## 497. Strict scores, prior transfer and genuinely growing ranks
+
+**Corollary 497.1 (explicit strict-score budget).** Suppose $\Delta>0$, $e^2>(6+\eta)\Delta$, and $\eta>0$. Set $\gamma=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. Either of the following conditions suffices:
+
+$$
+4\tau(4-3\tau)\le\gamma^2\Delta,\qquad\text{or, more simply,}\qquad
+\tau\le\gamma^2\Delta/16.
+$$
+
+Then the record of Theorem 496.3 satisfies $0<\Delta_T\le\Delta$ and $e_T^2/\Delta_T>6+\eta/2$.
+
+Proof. The budget implies $2g(\tau)\le\gamma\sqrt\Delta$, so $e_T>\sqrt{(6+\eta/2)\Delta}$. Zero output loss would force $e_T=0$; dividing by the actual positive $\Delta_T\le\Delta$ proves the claim. The dimension estimate uses the reference-corner rank and the displayed weighted-tail budget, with arbitrary source rank and supported retained likelihood. $\square$
+
+**Proposition 497.2 (one record for finitely many priors).** For priors $p_1,\ldots,p_q\in[0,1]$, include the coefficients of $F_j=\mathbf1_{(0,\infty)}((1-p_j)Y_h-p_j\rho)$ along with those of $H$. One map of dimension at most $dr(q+1)+1$ satisfies, for every $j$,
+
+$$
+\|p_j\rho_T-(1-p_j)Y_T\|_1\ge
+\|p_j\rho-(1-p_j)Y\|_1-2(1-p_j)g(\tau).
+$$
+
+Proof. Each $F_j$ has rank at most $r$. Apply the exact signed-corner preservation argument with its actual trace $(1-p_j)(1-\tau)-p_j$, then the two benchmark triangle inequalities. Thus optimal Bayes error increases by at most $(1-p_j)g(\tau)$. Include $1/2$ among the priors to retain the original sign without an additional span. A prior grid of mesh $\delta$ gives all-prior norm loss at most $2g(\tau)+4\delta$, since both testing norms are $2$-Lipschitz; this is approximate, rather than exact all-prior preservation at fixed dimension. $\square$
+
+**Proposition 497.3 (non-spectator rational family).** For $m\ge1$, let $E=\bigoplus_{j=0}^m\mathbb C^2$ and define
+
+$$
+\begin{gathered}
+P=\operatorname{diag}(3/5,2/5),\quad Q=I_2/2,\quad B=2P,\quad k=1000(m+1),\\
+a=(k^2-3)/(k^2+3),\quad b=2k/(k^2+3),\quad a^2+3b^2=1,\\
+G=|\Phi^+\rangle\langle\Phi^+|,\quad \Phi^+=(|00\rangle+|11\rangle)/\sqrt2,\quad S=bI_4+(a-b)G,\\
+\sigma_0=S^2,\quad Y_0=S(B\otimes I_2)S,\quad \rho(p)=P\otimes\operatorname{diag}(p,1-p),\\
+\epsilon=[10^6(m+1)^2]^{-1},\quad w_0=1-\epsilon,\quad w_j=\epsilon/m,\\
+p_0=1/2,\quad p_j=1/3+j/[3(m+1)]\ (1\le j\le m),\\
+\rho_m=\bigoplus_{j=0}^m w_j\rho(p_j),\qquad \sigma_m=\bigoplus_{j=0}^m w_j\sigma_0.
+\end{gathered}
+$$
+
+Both joint states are rational and faithful of rank $4(m+1)$, with actual retained marginals $P,Q$. For the rank-one $H=G$ in the first summand, $\tau=1-w_0a^2\to0$, whereas the positive rank of $\rho_m-Y_m$ is $3(m+1)$. The hard record has environment dimension three for every $m$ and actual outputs
+
+$$
+\rho_T=w_0\rho(1/2)\oplus\epsilon P,\quad
+\sigma_T=w_0\sigma_0\oplus\epsilon Q,\quad Y_T=w_0Y_0\oplus\epsilon P.
+$$
+
+Proof. $S$ is the positive root with eigenvalues $a,b,b,b$, and $\operatorname{Tr}_E\sigma_0=Q$. The head even block of $Y_h-\rho_m$ has determinant $w_0^2(3/50-a^2/4)<0$, while all other directions are negative. Its positive vector and $H$ therefore have coefficient span exactly the head environmental $\mathbb C^2$. In each full block of $\rho_m-Y_m$, both odd entries are positive; the expectations in $\Phi^+$ and $\Phi^-$ have opposite signs, using $a^2>2/5$ and $b^2<2/15$. Thus that block has positive rank three. Taking actual partial traces of the discarded blocks gives the displayed outputs. In contrast, $\mathcal C(Y_m)=w_0Y_0\oplus\epsilon\operatorname{Tr}_E Y_0$, and $\operatorname{Tr}_E Y_0\ne P$. The high/low coherence is nonzero. The source conditionals $p_j$ vary across the displayed environment blocks, so the sector label is correlated with its source block state. $\square$
+
+The exact true losses, rather than Hessian substitutes, are
+
+$$
+\begin{aligned}
+c(p)&=(2+p)/10,\quad d(p)=p\log p+(1-p)\log(1-p)-\log2-c(p)\log a^2-(1-c(p))\log b^2,\\
+\Delta_m&=w_0d(1/2)+(\epsilon/m)\sum_{j=1}^m d(p_j),\quad
+\Delta_T=w_0d(1/2),\quad e_T=w_0\|\rho(1/2)-Y_0\|_1.
+\end{aligned}
+$$
+
+These follow by diagonalizing $\sigma_0$ and cancelling $D(P\Vert Q)$. They give positive-loss coverage, not an above-six seed: $b<10^{-3}$ and $c(p)\le4/15$ imply $d(p)\ge(11/15)\log10^6-2\log2>2/3$, while $e\le2$.
+
+An exactly disposable spectator limits the hypothesis: tensor any fixed pair with $I_s/s$ on an extra environment. Its marginals, $e,\Delta$ are unchanged and partial trace disposes of it exactly, but every rank-$r$ projection obeys $\operatorname{Tr}(HY_s)\le r\|Y\|_\infty/s$. Thus $\tau\ge1-r\|Y\|_\infty/s$, even when $H$ reduces the new reference. This obstructs fixed-rank weighted tails, not compression itself; its application to a strict class is conditional on a strict seed existing.
+
+## 498. Analytic square-root obstruction for the chosen hard map
+
+**Proposition 498.1 (physical loss of order $\sqrt\tau$).** The hard high-plus-sign record in Theorem 496.3 need not have an $O(\tau)$ residual loss, even for $d=2$ and $r=1$.
+
+Proof. Take $E=\mathbb C^3$, $h=|0\rangle e_0$, $v=|1\rangle e_1$, $\xi=1/10$, and
+
+$$
+C_0=\begin{pmatrix}3&1&1\\1&3&-1\\1&-1&3\end{pmatrix},\qquad
+A=C_0^2/66,\qquad \operatorname{spec}C_0=\{1,4,4\},\qquad\operatorname{Tr}A=1/2.
+$$
+
+For $0<t<1$ let $\rho_t$ be the pure state of $\sqrt{1-t^2}h+tv$. Set $\sigma_t=(|h\rangle\langle h|/2+\sigma_\ell(t))/(1+t^2)$, where on $\mathbb C|0\rangle e_2\oplus(|1\rangle\otimes E)$,
+
+$$
+\sigma_\ell(t)=\begin{pmatrix}t^2&\xi t e_2^\dagger\\\xi t e_2&A\end{pmatrix},\qquad
+P_t=\begin{pmatrix}1-t^2&0\\0&t^2\end{pmatrix},\qquad
+Q_t=\frac1{1+t^2}\begin{pmatrix}1/2+t^2&\xi t\\\xi t&1/2\end{pmatrix}.
+$$
+
+Put zero on the unused $|0\rangle e_1$. The Schur margin is exactly $1-\xi^2(A^{-1})_{22}=301/400>0$, so this is a supported physical pair with the displayed actual marginals. $H=|h\rangle\langle h|$ reduces $\sigma_t$. Taylor expansion of $Q_t^{-1/2}$ at $I/2$ yields
+
+$$
+(B_t)_{01}=-2\xi t+O(t^2),\quad (B_t)_{00}=2+O(t^2),\quad (B_t)_{11}=O(t^2),\quad \tau_t=O(t^2).
+$$
+
+For $\alpha_t=1-\tau_t>0$, the $h,v$ block of $Y_h-\rho_t$ has determinant $-\alpha_t t^2<0$ and nonzero off-diagonal entry $-t\sqrt{1-t^2}$. Thus its positive vector has both coordinates nonzero and the specified hard kept space is exactly $K=\operatorname{span}(e_0,e_1)$, with a literal flag for $e_2$.
+
+The low reference root tends to $0\oplus A^{1/2}$. The low-to-high column of the actual return is $-\sqrt2\xi t(|1\rangle\otimes A^{1/2}e_0)+o(t)$: the $|0\rangle$ part of $W_th$ stays wholly in $H$, while its $|1\rangle$ coefficient is $-2\xi t+O(t^2)$. Both diagonal residual blocks have trace norm $O(t^2)$. Consequently, with $A_K$ the principal $e_0,e_1$ block,
+
+$$
+e(t)=2t\|e_1+\sqrt2\xi A^{1/2}e_0\|+o(t),\qquad
+e_T(t)=2t\|e_1+\sqrt2\xi A_K^{1/2}e_0\|+o(t).
+$$
+
+The second expansion uses the actual compressed reference, whose kept low block is $A_K/(1+t^2)$, and the unchanged $B_t$. Exactly,
+
+$$
+\begin{gathered}
+\operatorname{spec}A_K=\{16/66,6/66\},\quad
+\|A^{1/2}e_0\|^2=\|A_K^{1/2}e_0\|^2=1/6,\\
+\langle e_1,A^{1/2}e_0\rangle=1/\sqrt{66},\qquad
+\langle e_1,A_K^{1/2}e_0\rangle=(4-\sqrt6)/(2\sqrt{66}),\\
+e(t)-e_T(t)=c_0t+o(t),\qquad
+c_0=2\left[\sqrt{\frac{301}{300}+\frac1{5\sqrt{33}}}
+-\sqrt{\frac{301}{300}+\frac{4-\sqrt6}{10\sqrt{33}}}\right]>0.
+\end{gathered}
+$$
+
+The strict sign follows from $\sqrt6>2$. Together with Theorem 496.3, $c_0t+o(t)\le4\sqrt{\tau_t}$ implies $\tau_t=\Theta(t^2)$; hence the loss is $\Theta(\sqrt{\tau_t})$. This is an analytic asymptotic proof. The symbolic replay checks the exact physical marginal, Schur positivity, determinant and root-overlap signs; finite replay values do not establish the asymptotic order. The example concerns this chosen hard map, whose input environment already has dimension three. It is neither a lower bound over all comparable environment channels nor an above-six seed. $\square$
+
+## 499. Smooth shells and a common collective statistical experiment
+
+**Theorem 499.1 (smooth achievability).** Assume $r\ge1$, $\tau<1$, and let $L\ge1$ be an integer. There is an environment-only forward channel $\mathcal C=\mathrm{id}_R\otimes T$ of environment dimension at most $2dr(1+d^2)^{L-1}+1$, preserving both actual marginals, the high corner, and Theorem 496.3's one-copy bound. A common joint CPTP decoder $\mathcal D$ gives the following comparison of the experiments $\{\rho^{\otimes N},Y^{\otimes N}\}$ and $\{\rho_T^{\otimes N},Y_T^{\otimes N}\}$ for every $N\ge1$.
+
+Proof. Choose $K_0$ from $H,F$ as before and $S=\sqrt\rho$. Enlarge $K_j$ to $K_{j+1}$ by all environmental coefficients of $S(R\otimes K_j)$, retaining $K_j$. Then $\dim K_{j+1}\le(1+d^2)\dim K_j$. Put $J_j=I_R\otimes\Pi_{K_j}$ and use shells $G_0=J_0$, $G_j=J_j-J_{j-1}$ for $1\le j<L$, $G_L=I-J_{L-1}$. Self-adjointness gives $G_iSG_j=0$ for $|i-j|>1$. Set
+
+$$
+U=\sum_{j=0}^L\cos(\pi j/(2L))G_j,\qquad
+V=\sum_{j=0}^L\sin(\pi j/(2L))G_j,\qquad U^2+V^2=I.
+$$
+
+Both are environment-only; $U$ is supported on $R\otimes K_{L-1}$, equals identity on $H,F$, and $V$ vanishes there. The forward map sends $X$ to the kept block $UXU$ and the flag block $\operatorname{Tr}_E(VXV)$ on $R$. Its environmental Kraus squares sum to identity. Therefore $P_T=P$, $Q_T=Q$, $0\le\Delta_T\le\Delta$, and the output likelihood is exactly $W_T=B\otimes I_{E_T}$. Since $UH=HU=H$ and $[H,\sigma]=0$, $H$ still reduces $\sigma_T$ and $HY_TH=Y_h$. Also $\mathcal C^*(F_T)=F$, so the same direct signed-corner proof gives the one-copy bound.
+
+The decoder first dephases kept/flag sectors, embeds the kept block, and sends a flag input $X_R$ to $\operatorname{Tr}(X_R)\omega_V$, where $\omega_V=V\rho V/\operatorname{Tr}(V\rho V)$ if the denominator is positive, and is any fixed joint density otherwise. Thus it discards the flag's retained system and prepares a joint state; it is a joint statistical decoder, with no environment-only claim. It satisfies
+
+$$
+\mathcal D\mathcal C(Y_h)=Y_h,\qquad
+\rho_{\rm out}:=\mathcal D\mathcal C(\rho)=U\rho U+V\rho V.
+$$
+
+Use root fidelity $F_{\rm rt}$. The amplitudes $[SU,SV]$ and $[US,VS]$ purify $\rho,\rho_{\rm out}$ on a common auxiliary space. Their Hilbert–Schmidt overlap is
+
+$$
+\sum_{i,j}\cos(\pi(i-j)/(2L))\|G_iSG_j\|_2^2\ge\cos(\pi/(2L)),
+$$
+
+because only adjacent shells contribute and the squared norms sum to one. For $Y_*=Y_h/(1-\tau)$ use the amplitude $M=\sqrt\sigma\sqrt W$, so $MM^\dagger=Y$. Its overlap with $HM/\sqrt{1-\tau}$ is $\sqrt{1-\tau}$. The same calculation for the actual output yields
+
+$$
+F_{\rm rt}(Y,Y_*)\ge\sqrt{1-\tau},\qquad
+F_{\rm rt}(Y_T,\mathcal C(Y_*))\ge\sqrt{1-\tau}.
+$$
+
+Fidelity monotonicity, multiplicativity, and the fidelity-to-trace-distance inequality now give, with $h_N(\tau)=\sqrt{1-(1-\tau)^N}$,
+
+$$
+\begin{aligned}
+\mathcal C^{\otimes N}(\rho^{\otimes N})&=\rho_T^{\otimes N},\\
+\tfrac12\|\mathcal C^{\otimes N}(Y^{\otimes N})-Y_T^{\otimes N}\|_1&\le2h_N(\tau),\\
+\tfrac12\|\mathcal D^{\otimes N}(Y_T^{\otimes N})-Y^{\otimes N}\|_1&\le2h_N(\tau),\\
+\tfrac12\|\mathcal D^{\otimes N}(\rho_T^{\otimes N})-\rho^{\otimes N}\|_1
+&\le\sqrt{1-\cos^{2N}(\pi/(2L))}\le\sqrt N\sin(\pi/(2L)).
+\end{aligned}
+$$
+
+For each benchmark direction, compare through the common normalized high state, transported by the corresponding channel. Pullback of effects proves the statements for arbitrary collective POVMs. For source prior $p$, the forward and reverse risk errors are bounded respectively by $2(1-p)h_N(\tau)$ and $p\sqrt N\sin(\pi/(2L))+2(1-p)h_N(\tau)$; cap each label error by one. $\square$
+
+In a small-loss sequence, $N\Delta=O(1)$, $\tau=o(\Delta)$ and $L\sqrt\Delta\to\infty$ imply vanishing errors, since $h_N\le\sqrt{N\tau}$ and $\sqrt N/L\to0$. The dimension bound can grow exponentially in $L$; no fixed-dimension collective theorem is inferred. The hard one-copy record is $L=1$. At $\tau=0$ the benchmark comparisons are exact. At $\tau=1$, $Y_*$ is undefined and only trivial unit bounds apply; $r=0$ likewise supplies only the trivial one-copy/benchmark assertions. Singular ranks require no inverse of $\rho$ or $Y_h$.
+
+## 500. Sources, concrete coverage and the open queue
+
+The source packet is `petz-reference-tail-20261206` in the persistent research directory. The first proof, `codex/proof.txt`, supplies §§496–497: the direct unnormalized norm identity, strict-score budget, finite-prior transfer, rational rank-growing family and spectator limitation. `collective-transfer.txt` supplies §499's smooth shells, joint replacement decoder and collective bounds. `physical-square-root-obstruction.txt` supplies §498's analytic asymptotic proof; `replay-obstruction.py` checks exact algebraic signs. These scopes do not require copying every experiment or replay fixture into the volume.
+
+The independent Pro audit `oracle/followup.txt` supports the corner estimate and smooth transfer, subject to its flag-domain clarification and endpoint exclusions. Its high-state amplitude is transposed in one passage: the convention used here is $M=\sqrt\sigma\sqrt W$, not $\sqrt W\sqrt\sigma$. The first proof and smooth-transfer source use the correct ordering. The direct norm proof is the established first argument, rather than a result attributed to that audit.
+
+At the pinned Theory revision, Proposition 486.2 supplies the supported equality-at-zero-loss and ordinary-decoder identities; §§489–490 supply the source-sign resolvent alternative, with effective source-cut rank and likelihood dependence. Here the opposite cut $Y_h-\rho$ has rank bounded by the reference corner, and exact high-root agreement replaces rational approximation. Neither mechanism subsumes the other without its own hypotheses. The earlier supplier `docs/develop/petz-sharp-head-root-compression-20261204/proof.txt` pays source and weighted reference environmental tails and already warns about disposable spectators; the present argument has a different, reference-only tail premise. No blanket first-solution or literature-priority claim is made.
+
+Concrete coverage consists of the conditional strict-score theorem, simultaneous finite-prior tests, non-spectator rank growth in a three-dimensional output, the sharp order for the specified hard map, and smooth collective simulation on the displayed $N\Delta$ window. The general strict-excess localization problem remains open: no above-six seed, automatic uniform tail bound, unconditional dimension bound for all strict sources, or conclusion $C(2)=6$ is supplied. The joint statistical decoder is not an environment-only recovery guarantee, nor a source-error assertion for the ordinary decoder of Proposition 486.2.
+
+The formalization queue is the supported physical setup, rank/sign geometry and exact corner norm identity, purification corner estimate, shell fidelity and tensor-product transfer, and exact fixture certificates. The supplied first proof records native suppliers at pin `fe355ed3f0818167b170fc9b7c6d2343f6c1c07e`, including `PetzBenchmarkDecoder.lean`, `SignedTestRecordDimension.lean` and `SpectralTestLeakage.lean`; their existence is not a formalization of this batch. Lean verification and Blueprint coverage are outstanding.
+
+## 追加锚（本行以下为增补区）

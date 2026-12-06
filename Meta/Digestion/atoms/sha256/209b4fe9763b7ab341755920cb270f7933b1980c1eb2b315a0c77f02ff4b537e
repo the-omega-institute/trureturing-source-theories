@@ -1,0 +1,11 @@
+**Corollary 497.1 (explicit strict-score budget).** Suppose $\Delta>0$, $e^2>(6+\eta)\Delta$, and $\eta>0$. Set $\gamma=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. Either of the following conditions suffices:
+
+$$
+4\tau(4-3\tau)\le\gamma^2\Delta,\qquad\text{or, more simply,}\qquad
+\tau\le\gamma^2\Delta/16.
+$$
+
+Then the record of Theorem 496.3 satisfies $0<\Delta_T\le\Delta$ and $e_T^2/\Delta_T>6+\eta/2$.
+
+Proof. The budget implies $2g(\tau)\le\gamma\sqrt\Delta$, so $e_T>\sqrt{(6+\eta/2)\Delta}$. Zero output loss would force $e_T=0$; dividing by the actual positive $\Delta_T\le\Delta$ proves the claim. The dimension estimate uses the reference-corner rank and the displayed weighted-tail budget, with arbitrary source rank and supported retained likelihood. $\square$
+

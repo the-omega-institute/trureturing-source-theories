@@ -1,0 +1,37 @@
+**Proposition 497.3 (non-spectator rational family).** For $m\ge1$, let $E=\bigoplus_{j=0}^m\mathbb C^2$ and define
+
+$$
+\begin{gathered}
+P=\operatorname{diag}(3/5,2/5),\quad Q=I_2/2,\quad B=2P,\quad k=1000(m+1),\\
+a=(k^2-3)/(k^2+3),\quad b=2k/(k^2+3),\quad a^2+3b^2=1,\\
+G=|\Phi^+\rangle\langle\Phi^+|,\quad \Phi^+=(|00\rangle+|11\rangle)/\sqrt2,\quad S=bI_4+(a-b)G,\\
+\sigma_0=S^2,\quad Y_0=S(B\otimes I_2)S,\quad \rho(p)=P\otimes\operatorname{diag}(p,1-p),\\
+\epsilon=[10^6(m+1)^2]^{-1},\quad w_0=1-\epsilon,\quad w_j=\epsilon/m,\\
+p_0=1/2,\quad p_j=1/3+j/[3(m+1)]\ (1\le j\le m),\\
+\rho_m=\bigoplus_{j=0}^m w_j\rho(p_j),\qquad \sigma_m=\bigoplus_{j=0}^m w_j\sigma_0.
+\end{gathered}
+$$
+
+Both joint states are rational and faithful of rank $4(m+1)$, with actual retained marginals $P,Q$. For the rank-one $H=G$ in the first summand, $\tau=1-w_0a^2\to0$, whereas the positive rank of $\rho_m-Y_m$ is $3(m+1)$. The hard record has environment dimension three for every $m$ and actual outputs
+
+$$
+\rho_T=w_0\rho(1/2)\oplus\epsilon P,\quad
+\sigma_T=w_0\sigma_0\oplus\epsilon Q,\quad Y_T=w_0Y_0\oplus\epsilon P.
+$$
+
+Proof. $S$ is the positive root with eigenvalues $a,b,b,b$, and $\operatorname{Tr}_E\sigma_0=Q$. The head even block of $Y_h-\rho_m$ has determinant $w_0^2(3/50-a^2/4)<0$, while all other directions are negative. Its positive vector and $H$ therefore have coefficient span exactly the head environmental $\mathbb C^2$. In each full block of $\rho_m-Y_m$, both odd entries are positive; the expectations in $\Phi^+$ and $\Phi^-$ have opposite signs, using $a^2>2/5$ and $b^2<2/15$. Thus that block has positive rank three. Taking actual partial traces of the discarded blocks gives the displayed outputs. In contrast, $\mathcal C(Y_m)=w_0Y_0\oplus\epsilon\operatorname{Tr}_E Y_0$, and $\operatorname{Tr}_E Y_0\ne P$. The high/low coherence is nonzero. The source conditionals $p_j$ vary across the displayed environment blocks, so the sector label is correlated with its source block state. $\square$
+
+The exact true losses, rather than Hessian substitutes, are
+
+$$
+\begin{aligned}
+c(p)&=(2+p)/10,\quad d(p)=p\log p+(1-p)\log(1-p)-\log2-c(p)\log a^2-(1-c(p))\log b^2,\\
+\Delta_m&=w_0d(1/2)+(\epsilon/m)\sum_{j=1}^m d(p_j),\quad
+\Delta_T=w_0d(1/2),\quad e_T=w_0\|\rho(1/2)-Y_0\|_1.
+\end{aligned}
+$$
+
+These follow by diagonalizing $\sigma_0$ and cancelling $D(P\Vert Q)$. They give positive-loss coverage, not an above-six seed: $b<10^{-3}$ and $c(p)\le4/15$ imply $d(p)\ge(11/15)\log10^6-2\log2>2/3$, while $e\le2$.
+
+An exactly disposable spectator limits the hypothesis: tensor any fixed pair with $I_s/s$ on an extra environment. Its marginals, $e,\Delta$ are unchanged and partial trace disposes of it exactly, but every rank-$r$ projection obeys $\operatorname{Tr}(HY_s)\le r\|Y\|_\infty/s$. Thus $\tau\ge1-r\|Y\|_\infty/s$, even when $H$ reduces the new reference. This obstructs fixed-rank weighted tails, not compression itself; its application to a strict class is conditional on a strict seed existing.
+
