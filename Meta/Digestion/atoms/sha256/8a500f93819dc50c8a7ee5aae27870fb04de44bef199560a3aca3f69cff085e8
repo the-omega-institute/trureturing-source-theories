@@ -1,0 +1,85 @@
+**Theorem 154.1 (Exact pressure intercept on the same graph).**
+Let $Z_n(t)=\sum_{|w|=n}\exp(tW(w))$ and
+$P(t)=\lim_{n\to\infty}n^{-1}\log Z_n(t)$ for $t>0$.
+The limit defining $P$ exists, and
+$$
+ \lim_{t\to\infty}P(t)=\log(1+8/\sqrt3).
+\tag{154.1}
+$$
+Restricting (152.2) to half-open phase representatives
+$[0,1)$ prunes the closed tie lifts and gives tight-word
+entropy $\log5$.
+
+Proof. In one coordinate the orbit of zero under tight moves
+is an integer line with the vertex at index zero duplicated
+as the two literal phases 0 and 1. Each of the two zero
+vertices joins $-1$ and 1, and the other line edges are
+unchanged. Call its adjacency $A_D$. To verify the duplication,
+the phase $\theta$ can take $-\theta$ to zero or $1-\theta$
+to one. At either zero vertex the two neighbors are the
+phases $\theta$ and $1-\theta$. All other orbit points have
+the unique forward and backward choices. The two-coordinate
+tight graph from the physical start is the Cartesian square
+of this graph with one $I$ loop at every vertex.
+
+Let $r=1/\sqrt3$ and $\lambda=4/\sqrt3$. Set $f=1$ on the
+two zero vertices and $f(j)=2r^{|j|}$ elsewhere. Direct
+substitution gives $A_Df=\lambda f$. This is a strictly
+positive square-summable eigenfunction. The weighted
+inequality $2uv\le t u^2+t^{-1}v^2$, with $t=f(v)/f(u)$
+on an edge from $u$ to $v$, bounds the quadratic form in
+absolute value by $\lambda$ times the squared norm.
+Therefore the two-coordinate adjacency
+$B=I+A_D\otimes I+I\otimes A_D$ has norm
+$\Lambda=1+2\lambda$, attained by $f\otimes f$.
+The ordinary unduplicated line has norm at most 2 by the
+same edge inequality with constant weights.
+
+Let $C_n$ count actual length-$n$ tight words from zero.
+Their endpoint support has at most $(2n+3)^2$ vertices.
+Weighted path summation against $f\otimes f$ gives
+$C_n\ge(3/4)\Lambda^n$ since the weight at the start is
+one and its supremum is $4/3$. Applying Cauchy–Schwarz
+to $B^n$ of the starting vector gives $C_n\le(2n+3)\Lambda^n$.
+For arbitrary starts in the square, partition each phase
+interval by 0, 1 and the at most $2n+3$ points
+$\{-j\theta\}$ with $|j|\le n+1$. Each open interval
+and each singleton fixes the length-$n$ guard menu,
+because wrap tests use only these cuts. Every starting
+orbit has the same duplicated line or the ordinary
+line in each coordinate. Hence the number $T_n$ of
+words tight from some start obeys
+$$
+ C_n\le T_n\le(4n+7)^2(2n+3)\Lambda^n.
+\tag{154.2}
+$$
+
+For positive $t$ let $B_0$ be the largest absolute difference
+between entries of one row of any letter matrix. Comparing
+columns using a minimizing row shows that endpoint spread
+after any nonempty step is at most $B_0$. The compact centered
+set of rows of that spread is invariant under the maps
+followed by centering. It contains the centered square,
+since $I$ fixes every row there. Let $\ell(w)$ be minimum
+total mean loss over this compact set and put
+$Q_n(t)=\sum_{|w|=n}e^{-t\ell(w)}$. The minimum is
+attained and $\ell(uv)\ge\ell(u)+\ell(v)$,
+so $Q_{n+m}\le Q_nQ_m$. The recurrence is nonexpansive
+in the sup norm because it is monotone and commutes with
+addition of a common constant. A centered initial vector
+has sup norm at most $B_0$, so its accumulated mean
+loss differs from the physical zero-start loss by at
+most $B_0$. The terminal minimum lies within $B_0$ of
+the mean. Thus $e^{-2tB_0}Q_n(t)\le Z_n(t)\le Q_n(t)$,
+and by subadditivity $P(t)=\inf_n n^{-1}\log Q_n(t)$.
+For fixed $n$, $\ell(w)=0$ exactly for tight words from
+some start, so $Q_n(t)\to T_n$ as $t\to\infty$.
+Equation (154.2) gives $\limsup_{t\to\infty}P(t)\le\log\Lambda$.
+Physical tight words have $W(w)\ge-2/3$, giving
+$Z_n(t)\ge e^{-2t/3}C_n$ and the matching lower bound.
+With half-open guards there are two tight moves in
+each coordinate and one idle at every phase, for
+exactly $5^n$ words. The two entropies differ because
+the literal endpoints contribute the extra paths
+in (154.2).
+

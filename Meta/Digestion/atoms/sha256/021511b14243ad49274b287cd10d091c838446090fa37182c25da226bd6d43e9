@@ -1,0 +1,35 @@
+**Theorem 153.1 (Quadratic finite-observer state complexity).**
+On the game of Theorem 152.1, any deterministic observer for
+the predicate $W(w)\ge0$ on words of length at most $N$ needs
+at least $(\lfloor N/4\rfloor+1)^2$ states at a single time,
+even with a free clock and time-dependent transitions.
+There is an observer with at most $(2N+2)^2+1$ states.
+An exact implementation uses $2\log_2 N+O(1)$ bits of
+working state and polynomial time in $\log(N+2)$ per step.
+
+Proof. For $0\le a,b\le k$, form a length $2k$ word with
+$a$ forward $X$ rotations and $k-a$ idle steps, followed by
+$b$ forward $Y$ rotations and $k-b$ idle steps. The terminal
+coordinates are $(\{a\theta\},\{b\theta\})$ and are distinct.
+Reverse the word and invert each letter by negating its
+increment. The same guards hold in reverse, so the inverse
+suffix of length $2k$ brings that prefix to score zero.
+With any other prefix from the family the same suffix either
+causes strict mean loss or leaves a nonzero displacement.
+Equation (152.2) then rules out $W\ge0$. Taking $k=\lfloor
+N/4\rfloor$ gives the bound at one common clock time.
+
+The upper bound records the two coordinates and an absorbing
+failure state. At horizon $N$ each coordinate is either
+$\{j\theta\}$ for $|j|\le N$ or the literal endpoint 1.
+One can use a net rotation count and a boundary bit, with
+$O(\log(N+2))$ bits for the integer arithmetic on each
+coordinate. Alternatively, store the two integer coefficients
+of each element of $K$ for the sign comparisons. To attain
+the stated working-memory count, keep the count and endpoint bit
+as the persistent state, and compute each transition from those
+states and the letter using exact quadratic arithmetic. This
+gives the claimed finite observer bound and per-step
+bit complexity. In particular the language of closed zero
+words is nonregular.
+

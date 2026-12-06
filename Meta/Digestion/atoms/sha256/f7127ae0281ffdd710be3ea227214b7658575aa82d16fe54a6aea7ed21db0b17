@@ -1,0 +1,11 @@
+## 155. Provenance of the reversible assignment example
+
+The physical score is the offline score in Meyerovitch–Young,
+arXiv:2603.21449v1, §4 (6) and Question 6.1. The construction
+uses the guard-matrix synthesis and assignment bound of the
+first volume. The new example relates the same closed guards
+to exact observer state complexity and a pressure intercept.
+The horizon optimum for this example is zero. The decision
+problem for arbitrary primitive graph pairs remains open
+in the senses specified in the preceding sections.
+
