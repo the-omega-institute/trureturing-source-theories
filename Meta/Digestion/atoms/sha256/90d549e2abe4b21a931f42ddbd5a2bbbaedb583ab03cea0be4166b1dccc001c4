@@ -1,0 +1,22 @@
+**Theorem 729.1 (Finite-loss curvature and spectral escape).**
+For every rank-at-most-two output datum, if its endpoint bound is
+$\|S-T\|_2^2\le K\Delta$ and $u=\min(K\Delta,2)$, then
+$$ e^2\le u(4-u). $$
+In particular any strict score $e^2>(6+\eta)\Delta$ with $\Delta>0$
+requires $\Delta<(C_0-6-\eta)/K_0^2$. Along every sequence whose
+scores approach $C_0$, both smaller marginal eigenvalues and
+the loss tend to zero.
+
+Proof. With $a=\|S-T\|_2^2$, the exact symmetric product
+identity for $SS^*-TT^*$ and $\|S+T\|_2^2=4-a$ give
+$e^2\le a(4-a)$ by Schatten Hölder. This quadratic is increasing
+up to $a=2$, and for larger endpoint budgets the unit-state
+bound is four. If $K_0\Delta\ge2$ this bounds the score by
+$2K_0<6$. Otherwise the score is at most $C_0-K_0^2\Delta$.
+The supported rank-one endpoint coefficient is at most two,
+so on any sequence approaching $C_0$ both ranks are eventually
+two. By Theorem 727.1 a score above $32/3$ forces $c<1/5$ and
+$x+y\le(C_0-e^2/\Delta)/3$. A logistic correlation tends to zero
+only as its absolute frequency tends to infinity. The loss
+tends to zero by the finite-loss bound.
+

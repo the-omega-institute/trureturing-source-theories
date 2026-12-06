@@ -2463,3 +2463,159 @@ still requires verified cuts for that class. The two separating
 families above have scores strictly below six.
 
 ## 追加锚（本行以下为增补区）
+
+## 727. Spectral escape for the rank-two output bound
+
+Let $\Phi$ be any finite-dimensional CPTP map, $\rho,\sigma$ supported
+densities, $P=\Phi(\rho)$, $Q=\Phi(\sigma)$, and
+$\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. Write $e$ for the full trace
+distance of $\rho$ from its actual ordinary Petz return. Put
+$K_0=2+1/\sqrt2$ and $C_0=4K_0=8+2\sqrt2$.
+
+**Theorem 727.1 (Explicit dependence on both retained spectra).**
+If $P,Q$ both have rank two, let
+$$
+ k(t)=\frac{t/2}{\sinh(t/2)},\qquad
+ x=k(\log(p_0/p_1)),\quad y=k(\log(q_0/q_1)),\quad c=\max(x,y),
+$$
+where $k(0)=1$ and $p_i,q_i$ are the actual eigenvalues. Then
+$e^2\le4K\Delta$, where
+$$
+ K=\min\{K_0,(3+c)/(1+c),K_0-3(x+y)/4\}
+     \quad\text{if }c\le1/5.
+\tag{727.1}
+$$
+For $c>1/5$ omit the last term. In particular if $c\ge\epsilon$
+for $0<\epsilon\le1/5$, the coefficient of $\Delta$ is at most
+$\max(C_0-3\epsilon,32/3)<C_0$. If either marginal has condition
+number at most four, it is at most $140/17$.
+
+To prove this, choose a Stinespring isometry and use the actual
+dilated densities $A,B$ on the retained space and environment.
+Let $S=\sqrt A$ and $T=\sqrt B(Q^{-1/2}\sqrt P\otimes I)$, both
+Hilbert–Schmidt unit vectors. The ordinary return is $TT^*$ in
+the isometric coordinates. In the eigenbases of $P,Q$ write
+$X,Y$ for the respective roots and $U$ for the change from the
+$P$ basis to the $Q$ basis. The supported physical integral
+in Continuation I, Theorem 90.1, bounds the energy of
+$$
+ F(t)=q^{-it}Up^{it}X-Yq^{-1/2-it}Up^{1/2+it}
+$$
+by $\Delta$ for weight $w(t)=\pi/(\cosh(2\pi t)+1)$. Its
+Fourier transform is $k$, and $\|F(0)\|_2=\|S-T\|_2$.
+Here $p,q$ are the diagonal retained matrices, lifted by $I$
+on the environment. We bound $\|F(0)\|_2^2$ by $K$ times
+the physical energy.
+
+## 728. Centered opposite blocks and a close-pair estimate
+
+**Lemma 728.1 (Improved centered coefficient).** Put $d=1/\sqrt2$.
+Suppose $0\le x,y\le1/5$, $0\le z\le1$, $1/2\le\theta\le1$,
+$\theta(1-z/2)\le d$ and $(x-y)^2\le(7/25)(1-z)$.
+With $\lambda=1+d-3(x+y)/4$, for $u,v\ge0$ and
+$|r|\le\theta uv$ one has
+$$
+ (1-x)^2u^2+(1-y)^2v^2+2(1-x)(1-y)r
+ \le\lambda[(1-x^2)u^2+(1-y^2)v^2+2(z-xy)r].
+\tag{728.1}
+$$
+
+Proof. Write $s=x+y$, $d'=\lambda-1$, and denote the two
+square coefficients of the difference by
+$a=d'+2x-(2+d')x^2$, $b=d'+2y-(2+d')y^2$.
+Its mixed coefficient is
+$h=\lambda z-1+s-(2+d')xy$. We have
+$a\ge d'+7x/5$, $b\ge d'+7y/5$ and
+$\sqrt{ab}\ge d'+s/2=d-s/4$, by expanding the products
+and using $d'>2/5$, $s\le2/5$. Also $xy\le s/10$.
+If $h\le0$, then $-h\le1-z/2-7s/10$ and
+$\theta|h|\le d-7s/20\le\sqrt{ab}$.
+If $h\ge0$, let $h_1$ be its value at $z=1$. The identity
+$ab-h_1^2=-\lambda^2(x-y)^2$ and
+$h_1+h\ge d'\ge7\lambda/25$ give $ab\ge h^2$.
+Completing the square proves the inequality.
+
+For the physical application, let $i',j'$ be the opposite indices.
+In block $(i,j)$ remove the global phase $\exp(it\log(p_j/q_i))$.
+The remaining terms are $C_{ij}+e^{it\alpha}A_{ij}
++e^{it\beta}B_{ij}$, where
+$$
+ \begin{aligned}
+ C_{ij}&=U_{ij}(X_{jj}-\sqrt{p_j/q_i}Y_{ii}),\\
+ A_{ij}&=U_{i,j'}X_{j',j},
+ &B_{ij}&=-\sqrt{p_j/q_{i'}}U_{i',j}Y_{i,i'},\\
+ \alpha&=\log(p_{j'}/p_j),&\beta&=\log(q_i/q_{i'}).
+ \end{aligned}
+$$
+The constant mean is $C_{ij}+xA_{ij}+yB_{ij}$. For a pair of
+opposite blocks the centered energy is the bracket in
+(728.1) with $z=k(\alpha-\beta)$, where $u^2,v^2$ are the summed
+squared norms of $A,B$ and $r$ their summed real inner product.
+Hermiticity and opposite unitary moduli give
+$\theta=(h_0+h_1)/\sqrt{2(h_0^2+h_1^2)}$ with
+$h_0=\sqrt{p_j/q_{i'}}$, $h_1=\sqrt{p_{j'}/q_i}$.
+The logistic pairing inequalities apply to these physical weights.
+Indeed $4h_0h_1/(h_0+h_1)^2=\operatorname{sech}^2((\alpha-\beta)/4)
+\le z$ gives the first condition on $\theta$. For the other use
+$-k(t)/2\le k'(t)\le0$ on the positive half-line and
+$t^2\le(24+t^2)(1-k(t))$. When $x,y\le1/5$ this gives
+$|x-y|\le\min(|\alpha-\beta|/10,1/5)$.
+Separating $|\alpha-\beta|\le2$ and $|\alpha-\beta|>2$
+gives the asserted bound by $7(1-z)/25$.
+Restoring the means by
+$\lambda\|M+N\|^2\le(1+\lambda)(\lambda\|M\|^2+\|N\|^2)$
+gives the last endpoint coefficient in (727.1).
+
+For the other coefficient, the exact logistic Gram is the entrywise
+modulus square of a correlation Gram. For a block's three frequencies
+take unit vectors $z_0,z_1,z_2$ for the latter Gram, so the energy
+is the squared Hilbert–Schmidt norm of a sum of their rank-one
+projectors with the three coefficients. If one of the two logistic
+correlations with $z_0$ is at least $c$, choose a unit vector
+$u$ orthogonal to $z_1,z_2$ and put
+$v=u-z_0\langle z_0,u\rangle$, $t=\|v\|^2$. Then $t\ge c$.
+The matrix $W=(uv^*+vu^*)/2$ has zero pairing with all three
+projectors, trace $t$, and squared norm $(t+t^2)/2$.
+Thus $I-2W/(1+t)$ pairs to one with each and has squared
+norm $(3+t)/(1+t)\le(3+c)/(1+c)$ in the three-dimensional
+Gram space. Cauchy–Schwarz and summation give this endpoint
+coefficient, including coincident frequencies. The known
+uniform coefficient is $K_0$. Finally the full trace norm
+is at most $2\|S-T\|_2$. This proves (727.1) and its first
+consequence. For the second use $k(\log4)=4\log2/3>8/9$.
+
+## 729. Finite loss and necessary degeneracy
+
+**Theorem 729.1 (Finite-loss curvature and spectral escape).**
+For every rank-at-most-two output datum, if its endpoint bound is
+$\|S-T\|_2^2\le K\Delta$ and $u=\min(K\Delta,2)$, then
+$$ e^2\le u(4-u). $$
+In particular any strict score $e^2>(6+\eta)\Delta$ with $\Delta>0$
+requires $\Delta<(C_0-6-\eta)/K_0^2$. Along every sequence whose
+scores approach $C_0$, both smaller marginal eigenvalues and
+the loss tend to zero.
+
+Proof. With $a=\|S-T\|_2^2$, the exact symmetric product
+identity for $SS^*-TT^*$ and $\|S+T\|_2^2=4-a$ give
+$e^2\le a(4-a)$ by Schatten Hölder. This quadratic is increasing
+up to $a=2$, and for larger endpoint budgets the unit-state
+bound is four. If $K_0\Delta\ge2$ this bounds the score by
+$2K_0<6$. Otherwise the score is at most $C_0-K_0^2\Delta$.
+The supported rank-one endpoint coefficient is at most two,
+so on any sequence approaching $C_0$ both ranks are eventually
+two. By Theorem 727.1 a score above $32/3$ forces $c<1/5$ and
+$x+y\le(C_0-e^2/\Delta)/3$. A logistic correlation tends to zero
+only as its absolute frequency tends to infinity. The loss
+tends to zero by the finite-loss bound.
+
+## 730. Source and scope
+
+The supported integral and exact physical coordinates are those
+of Continuation I, Theorem 90.1, and the retained-qubit pairing
+and logistic evaluation in the main library. The new conclusions
+restrict high-score data and sequences approaching the established
+universal bound. The exact coefficient-six question remains open.
+The finite replay checks the centered polynomial identities and
+a physical Gram fixture.
+
+## 追加锚（本行以下为增补区）
