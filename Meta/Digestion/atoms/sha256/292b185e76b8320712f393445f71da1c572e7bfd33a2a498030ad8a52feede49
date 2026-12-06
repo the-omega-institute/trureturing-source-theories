@@ -1,0 +1,15 @@
+**Corollary 510.2 (conditional strict-score transfer).** If $\Delta>0$, $e^2>(6+\eta)\Delta$, $\eta>0$, and
+
+$$
+x_*+2\sqrt v+2\sqrt{\tau_C(4-3\tau_C)}
+\le\bigl(\sqrt{6+\eta}-\sqrt{6+\eta/2}\bigr)\sqrt\Delta,
+$$
+
+then $\Delta_{TC}>0$ and $e_{TC}^2/\Delta_{TC}>6+\eta/2$.
+
+Proof. Theorem 510.1 gives $e_{TC}>\sqrt{(6+\eta/2)\Delta}$. Zero final loss would force $e_{TC}=0$ by supported Petz equality. Divide by $0<\Delta_{TC}\le\Delta$. $\square$
+
+The number of quotient sectors may be unbounded: only $b=\max_j\operatorname{rank}A_j$ enters $v$, while the final dimension uses the rank chosen after quotienting. The first-stage decoder is the physical $J$ of Convention 508.1; Theorem 510.1 asserts no reverse recovery theorem for the subsequent hard cut.
+
+The proof uses the entropy and amplitude bounds of §§504–506 and the weighted reference cut of Theorem 496.3. Pro review `83497e16-c8c2-41a2-8fe0-cf9bc7eb200b` checked the rectangular multiplier and the normalization of the physical example. Its reading of the derivative placed $v_0$ and $Gv_0$ in the same coordinate space. The actual Sylvester derivative places them in $V$ and $U$ respectively, as shown above. Exact rational replay verifies the derivative row inequalities at $n=8,32,128$ and the full joint rank-two norm calculation at $n=4$. Lean verification and Blueprint coverage are outstanding.
+

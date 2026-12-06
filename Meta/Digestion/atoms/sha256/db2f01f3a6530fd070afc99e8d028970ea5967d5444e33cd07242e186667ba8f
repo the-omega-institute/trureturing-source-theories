@@ -1,0 +1,25 @@
+**Theorem 508.3 (logarithmic benchmark modulus).** Under Convention 508.1, put
+
+$$
+v=\min\{b,\ell(b)^2\}\frac{\epsilon^2}{1-\epsilon}.
+\qquad
+\|(\sqrt\sigma-\sqrt A)\sqrt W\|_2^2\le v,
+\qquad \|Y-J(Y_C)\|_1\le2\sqrt v.
+$$
+
+Proof. On the common support let $D_0=\sqrt\sigma-\sqrt A$ and $T_0=\sigma^{-1/2}(\sigma-A)A^{-1/2}$. Writing $S=A^{-1/2}(\sigma-A)A^{-1/2}$ gives $\|S\|\le\epsilon$ and $\|\sigma^{-1/2}\sqrt A\|\le(1-\epsilon)^{-1/2}$, hence $\|T_0\|\le\epsilon/\sqrt{1-\epsilon}$.
+In the left eigenbasis of $\sqrt\sigma$ and right eigenbasis of $\sqrt A$, with eigenvalues $x_i,y_j>0$, the Sylvester equation $\sqrt\sigma D_0+D_0\sqrt A=\sigma-A$ gives
+
+$$
+(D_0A^{-1/2})_{ij}=\frac{x_i}{x_i+y_j}(T_0)_{ij},\qquad
+\frac{e^u}{1+e^u}=\int_{\mathbb R}\mathbf1_{\{u\ge t\}}\frac{e^t}{(1+e^t)^2}\,dt.
+$$
+
+For any $q$-column eigen-coordinate projection $\Pi$, sort its $y_j$ increasingly. Each threshold mask for $u=\log x_i-\log y_j$ is a rectangular staircase. The integral is against a probability measure, so Lemma 508.2 gives $\|D_0A^{-1/2}\Pi\|\le\ell(q)\epsilon/\sqrt{1-\epsilon}$.
+In the product eigenbasis of $A_j$ and $\tau_j$, each supported sector/spectator cell has at most $b$ columns. The positive weight $Z_W=\sqrt A W\sqrt A$ is block diagonal in these cells and has trace one. Taking its expectation against $A^{-1/2}D_0^2A^{-1/2}$ proves the $\ell(b)^2$ bound.
+The preceding eigenvector estimate $\langle u,D_0^2u\rangle\le a\epsilon^2/(1-\epsilon)$ for $Au=au$, $\|u\|=1$, bounds each cell's positive compression by $b\epsilon^2/(1-\epsilon)$, giving the minimum. Both roots vanish on $\ker A$.
+Finally the amplitudes $\sqrt\sigma\sqrt W,\sqrt A\sqrt W$ have Hilbert–Schmidt norm one; expanding their Gram difference proves the trace bound. Their root fidelity is at least $(1-v/2)_+$. $\square$
+
+In particular the earlier physical score and simulation estimates hold with this $v$: $e_C\ge e-x_*-2\sqrt v$ and $\Delta_C=\Delta-\delta\ge0$.
+For $N$ copies, the same environment-only $C,J$ have benchmark errors at most $\min\{1,\sqrt{Nv}\}$ in half trace norm in both directions; $C$ is exact on the source and $J$ has source error at most $\sqrt{N(\delta+cx_*)}$, capped at one. These statements concern the actual recomputed ordinary returns and arbitrary collective tests.
+

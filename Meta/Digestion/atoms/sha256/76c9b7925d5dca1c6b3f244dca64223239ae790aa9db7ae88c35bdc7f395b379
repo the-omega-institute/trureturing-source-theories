@@ -1,0 +1,28 @@
+**Proposition 508.4 (retained-qubit logarithmic lower example).** There are faithful references with $\dim R=2$, kept joint width $b=4n-2$ and one discarded classical bit such that, for the prescribed quotient and actual retained likelihood,
+
+$$
+\lim_{\epsilon\downarrow0}\frac{\|Y-J(Y_C)\|_1}{\epsilon}
+\ge\frac{[\log(n/2)-2]_+}{4\sqrt2}\qquad(n\ge2).
+$$
+
+Proof. On a core of dimension $4n-2$, take mutually orthogonal $U,V,F$ of dimensions $n,n,2n-2$. On $U,V$ give $A_0$ eigenvalues $a_i=4^i$, $1\le i\le n$.
+Let $v_0=n^{-1/2}\sum_i e_i^V$, $w=A_0^{-1/2}v_0/\|A_0^{-1/2}v_0\|$, $\alpha=\langle w,A_0w\rangle$, and give $A_0$ eigenvalue $\lambda=\alpha/(2n-2)$ on $F$. Define $A_c=A_0/\operatorname{Tr}A_0$.
+Identify the retained-zero sector with $\mathbb Cw\oplus F$ and its environmental basis with $w$ and eigenvectors of $F$. In the retained-one sector pair $w$ with a unit vector in $U$, and complete arbitrarily in its orthogonal complement. Thus $L$ has dimension $2n-1$ and $Q=\operatorname{Tr}_L A_c$ is diagonal: the paired $w,U$ entry and every paired $F$ entry of $A_c$ vanish.
+Use $P=|0\rangle\langle0|$ and source $\rho=P\otimes I_L/(2n-1)\otimes I_2/2$. Its actual likelihood on the core is $W_c=\Pi_{\mathbb Cw\oplus F}/Q_{00}$, with $Q_{00}=2\alpha/\operatorname{Tr}A_0$. The $w$ column has $A_c$-weighted mass $1/2$, and all $F$ columns together have mass $1/2$.
+Let $H_{ij}=1/[4(i-j)]$ for $i\ne j$ and $H_{ii}=0$. Its norm is at most $\pi/4$: the bilateral convolution with coefficients $1/k$ has bounded sawtooth symbol $i(\pi-\theta)$, up to Fourier sign; integration by parts gives these coefficients and Parseval bounds its finite sections.
+Let $S$ have $U,V$ block $H$, $V,U$ block $H^\dagger$, and vanish elsewhere. Set $\sigma_\pm=A_c\pm\epsilon\sqrt{A_c}S\sqrt{A_c}$ and $\sigma=(\sigma_+\oplus\sigma_-)/2$, meaning two classical environmental blocks $\sigma_+/2,\sigma_-/2$.
+Each $\sigma_\pm$ is a faithful density for $0<\epsilon<1$, since $\|S\|\le\pi/4<1$ and its perturbation has trace zero. Here $C$ discards the sign, $J$ attaches its balanced law, and $A=JC\sigma=A_c\otimes I_2/2$ satisfies the relative-order hypothesis. The actual retained marginal is the displayed $Q$, since the two perturbations cancel.
+Let $G=\left.\frac{d}{d\epsilon}\sqrt{\sigma_+}A_c^{-1/2}\right|_{\epsilon=0}$. The Sylvester equation gives $G_{ij}=H_{ij}/(1+2^{j-i})$ on $U,V$, and $G$ vanishes on $F$.
+For $i\ge\lfloor n/2\rfloor+1$, the below-diagonal loss and the above-diagonal negative tail are each bounded by $\sum_{k\ge1}2^{-k}/k\le1$. Therefore
+
+$$
+(Gv_0)_i\ge\frac{H_{i-1}-2}{4\sqrt n},\qquad
+H_{i-1}=\sum_{k=1}^{i-1}\frac1k\ge\log i,\qquad
+\|Gv_0\|\ge\frac{[\log(n/2)-2]_+}{4\sqrt2}.
+$$
+
+There are at least $n/2$ such rows; when the right-hand side is positive, sum their squared bounds. The normalized $w$ amplitude is $v_0/\sqrt2$, so the derivative of $\sqrt{\sigma_+}W_c\sqrt{\sigma_+}$ is $(|Gv_0\rangle\langle v_0|+|v_0\rangle\langle Gv_0|)/2$; $F$ contributes zero.
+The vector $v_0$ lies in $V$. The Sylvester derivative sends $V$ into the orthogonal sector $U$, so $Gv_0\perp v_0$ in the joint space. This gives two nonzero eigenvalues $\pm\|Gv_0\|/2$ whenever $Gv_0$ is nonzero. The unhalved trace norm is $\|Gv_0\|$. The two equally weighted signs give opposite derivatives and the same total norm. At each fixed $n$, analytic differentiability of the positive square root proves the displayed limit, in fact equal to $\|Gv_0\|$. $\square$
+
+This lower bound is for this prescribed quotient and its actual benchmark drift; the limit is taken at fixed $n$. It gives logarithmic sharpness of the width modulus, not a lower bound over alternative quotients or a high-score source.
+

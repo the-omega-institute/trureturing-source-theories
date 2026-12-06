@@ -1,0 +1,4 @@
+## 508. Logarithmic kept-block width and a matching prescribed-quotient obstruction
+
+This batch follows §§501–507 and uses the weighted-reference predecessor §§496–500 at Theory pin `fe7da05315`. It improves the width dependence, gives correlated disposable flags, and then applies Theorem 496.3 after the quotient.
+
