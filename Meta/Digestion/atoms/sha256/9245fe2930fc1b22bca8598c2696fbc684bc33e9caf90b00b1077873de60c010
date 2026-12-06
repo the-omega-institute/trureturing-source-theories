@@ -1,0 +1,4 @@
+**Corollary 668.2 (Orthogonal sums of square bipartite classes).** Suppose finitely many mutually orthogonal environmental classes have equal multiplicities on each of their two sides, and the perturbations have only cross links inside individual classes. If their masses are $s_\nu$, the physical leading score is at most $(\sum_\nu s_\nu)C_P\le C_P$.
+
+Proof. The spectral log derivative makes $\mathcal Q=\sum_\nu\mathcal Q_\nu$, with no cross-class terms, and the residual itself is an orthogonal direct sum, so $\|E\|_1=\sum_\nu\|E_\nu\|_1$. Theorem 668.1 bounds this sum by $\sum_\nu\sqrt{s_\nu C_P\mathcal Q_\nu/2}$. Direct-sum Cauchy–Schwarz gives $2\|E\|_1^2/\mathcal Q\le(\sum_\nu s_\nu)C_P$. Zero-cost classes have zero residual by Theorem 667.1.
+

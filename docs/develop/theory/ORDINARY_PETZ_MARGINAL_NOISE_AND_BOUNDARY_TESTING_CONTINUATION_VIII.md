@@ -3434,3 +3434,250 @@ The quadratic loss is a sum of the pair quadratic losses $\mathcal Q_\nu$ by the
 The finite replay checks both complex dual blocks by an exact symbolic calculation and evaluates physical paths and interval bounds at specific pairs. Independent GPT Pro checked the two-branch reduction and the integral proof. Lemma 665.1 supplies the full positive-weight range, including resonance. These are local statements at fixed faithful environmental density; the unrestricted finite-displacement score remains open. [Yang, arXiv v2](https://arxiv.org/abs/2609.33815v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 667. One physical block dual for arbitrary positive multiplicities
+
+This append extends the single-pair calculation of §§664–665 to a shared complete bipartite support. It resolves the equal-multiplicity part of the overlapping-pair question in §666; it does not change that section's disjoint-pair result. Keep the actual states, full trace norm, natural logarithms and collapsed limit of Lemma 660.1. A retained diagonal unitary makes the coherent entry of $P$ real and positive; the case $h=0$ is included separately below.
+
+Let $m,n\ge1$ and fix a faithful environmental density
+
+$$
+ \omega=aI_{E_a}\oplus bI_{E_b}\oplus\omega_s,
+ \qquad \dim E_a=m,\quad\dim E_b=n,\quad a,b>0,
+ \qquad ma+nb+\operatorname{Tr}\omega_s=1.
+$$
+
+Here $\omega_s$ is any faithful spectator block, or is absent; it need not be tracial. The orthogonal spaces $E_a,E_b$ may also be chosen inside one eigenspace when $a=b$. All perturbations vanish except between $E_a$ and $E_b$. Fix orthonormal bases $e_i,f_j$. Orient every link from $E_b$ to $E_a$, and write
+
+$$
+\begin{gathered}
+ T_{ij}=(I_2\otimes\langle e_i|)D(I_2\otimes|f_j\rangle)\in M_2(\mathbb C),
+ \quad u_{ij}=U_{e_i f_j},\quad v_{ij}=V_{e_i f_j},\\
+ \alpha_{ij}=\sqrt{b/a}\,W_{e_i f_j},\qquad
+ \beta_{ij}=\sqrt{a/b}\,\overline{W_{f_j e_i}}.
+\end{gathered}
+$$
+
+The reverse $D$ link is $`T_{ij}^*`$, and the reverse $U,V$ entries are the complex conjugates. In contrast $W$ is arbitrary in Lemma 660.1: its two environmental orientations are independent complex variables. The lower retained block is $`W^*`$, which makes the full reference Hermitian without imposing $W_{f_j e_i}=\overline{W_{e_i f_j}}$. Thus all $T_{ij},u_{ij},v_{ij},\alpha_{ij},\beta_{ij}$ are independent complex link data, subject only to the stated adjoint completions.
+
+Use the unnormalized logarithmic mean $\mu=M(a,b)$ and $c=\sqrt b/(\sqrt a+\sqrt b)$, $d_0=1-c$. In a retained eigenbasis of $P$, let $\mathcal K_{a,b}$ multiply entry $kl$ by $M(a\lambda_k,b\lambda_l)$, and put $\mathcal F_{a,b}=\mathcal K_{a,b}^{-1}$. The complex Hilbert–Schmidt pairing is $`\langle X,Y\rangle=\operatorname{Tr}(X^*Y)`$. For each link suppress its indices and define
+
+$$
+\begin{aligned}
+ \mathcal E(T,u,v,\alpha,\beta)
+ &=\langle T,\mathcal F_{a,b}T\rangle
+ -\frac2\mu\operatorname{Re}(\overline{T_{00}}u+\overline{T_{11}}v)
+ +\frac{p|u|^2+q|v|^2}{\mu}
+ +q\left(\frac{|\alpha|^2}{b}+\frac{|\beta|^2}{a}\right),\\
+ R_1(u,v,\alpha,\beta)
+ &=\begin{pmatrix}
+ pu+h(\alpha+\beta)&h(cu+d_0v)+q\alpha\\
+ h(d_0u+cv)+q\beta&qv
+ \end{pmatrix},\qquad F_{ij}=T_{ij}-R_1(u_{ij},v_{ij},\alpha_{ij},\beta_{ij}).
+\end{aligned}
+\tag{667.1}
+$$
+
+Regard $F=(F_{ij})$ as a map $\mathbb C^2\otimes E_b\to\mathbb C^2\otimes E_a$. No common singular-vector bases for these physical directions are assumed.
+
+**Theorem 667.1 (Shared physical rectangular dual).** For the actual tangent of Lemma 660.1 on this support, every link datum above satisfies the physical marginal constraints and is realized by faithful states for sufficiently small $|t|$. One has
+
+$$
+ \mathcal Q=2\sum_{i,j}\mathcal E_{ij},\qquad
+ E=\begin{pmatrix}0&F&0\\F^*&0&0\\0&0&0\end{pmatrix},\qquad
+ \|E\|_1=2\|F\|_* .
+\tag{667.2}
+$$
+
+For $h>0$ define $r,\lambda_\pm$ as in §664 and set
+
+$$
+\begin{gathered}
+ k=M(a\lambda_+,b\lambda_-)+M(a\lambda_-,b\lambda_+),\quad
+ \kappa=\frac{h^2(\mu-k)}{r^2\mu^2}>0,\quad F_0=|0\rangle\langle0|,\\
+ J=\mathcal K_{a,b}(F_0)/\mu-\begin{pmatrix}p&hc\\hd_0&0\end{pmatrix},\quad
+ A_\alpha=\begin{pmatrix}h&q\\0&0\end{pmatrix},\quad
+ A_\beta=\begin{pmatrix}h&0\\q&0\end{pmatrix},\\
+ \Gamma_{a,b}(H)=\langle H,\mathcal K_{a,b}H\rangle
+ +\frac{|\langle H,J\rangle|^2}{\kappa}
+ +\frac bq|\langle H,A_\alpha\rangle|^2
+ +\frac aq|\langle H,A_\beta\rangle|^2 .
+\end{gathered}
+\tag{667.3}
+$$
+
+For diagonal faithful $P=\operatorname{diag}(p,q)$ instead use the separate positive quadratic form
+
+$$
+ \Gamma^{(0)}_{a,b}(H)=\langle H,\mathcal K_{a,b}H\rangle
+                         +bq|H_{01}|^2+aq|H_{10}|^2 .
+\tag{667.4}
+$$
+
+With $\Gamma$ denoting the applicable form, the exact optimal leading physical score is
+
+$$
+ \mathsf S_{m,n}(a,b;P)
+ :=\sup_{\mathcal Q>0}\frac{2\|E\|_1^2}{\mathcal Q}
+ =4\max_{\substack{H:\mathbb C^2\otimes E_b\to\mathbb C^2\otimes E_a\\\|H\|\le1}}
+       \sum_{i=1}^m\sum_{j=1}^n\Gamma_{a,b}(H_{ij}).
+\tag{667.5}
+$$
+
+The maximum is finite and is attained by physical directions at fixed finite $m,n,P,\omega$. Spectators contribute neither loss nor residual.
+
+Proof. First check the constraints in §660 rather than introducing independent abstract links. Each retained entry of $D$ has only environmental cross entries, so $\operatorname{Tr}_E D=0$; likewise $\operatorname{Tr}U=\operatorname{Tr}V=\operatorname{Tr}W=0$. Thus the actual marginals are exactly $P,Q_\tau$, and the states have trace one. Put $B_1=\bigl(\begin{smallmatrix}U&W\\W^*&V\end{smallmatrix}\bigr)$. The bounds
+
+$$
+ P\otimes\omega+tD\ \ge\bigl(\lambda_{\min}(P\otimes\omega)-|t|\|D\|\bigr)I,
+ \qquad
+ I_2\otimes\omega+tB_1\ \ge\bigl(\lambda_{\min}(\omega)-|t|\|B_1\|\bigr)I
+$$
+
+are positive for sufficiently small $|t|$. Congruence by $Q_\tau^{1/2}\otimes I$ preserves faithfulness for every $0<\tau<1$. This works with every fixed faithful spectator block. The ordinary return also has trace one: cyclicity gives $\operatorname{Tr}Y=\operatorname{Tr}[Q_\tau(Q_\tau^{-1/2}P Q_\tau^{-1/2})]=1$.
+
+In the product eigenbasis of $R=P\otimes\omega$, the logarithmic derivative $L_R$ multiplies an $a$-to-$b$ entry by $1/M(a\lambda_k,b\lambda_l)$. Its reverse entry contributes the same real energy, so $\langle D,L_RD\rangle=2\sum\langle T_{ij},\mathcal F_{a,b}T_{ij}\rangle$. Also $(L_\omega U)_{e_i f_j}=u_{ij}/\mu$, and similarly for $V$. Consequently $-2\operatorname{Tr}(DA)=-4\sum\operatorname{Re}(\overline{T_{ij,00}}u_{ij}+\overline{T_{ij,11}}v_{ij})/\mu$, while the two diagonal-reference costs are $2\sum(p|u_{ij}|^2+q|v_{ij}|^2)/\mu$. Finally, the actual ordered $W$ cost is
+
+$$
+ 2q\|\omega^{-1/2}W\|_2^2
+ =2q\sum_{i,j}\left(\frac{|W_{e_i f_j}|^2}{a}+\frac{|W_{f_j e_i}|^2}{b}\right)
+ =2q\sum_{i,j}\left(\frac{|\alpha_{ij}|^2}{b}+\frac{|\beta_{ij}|^2}{a}\right).
+$$
+
+These are precisely $\mathcal Q=2\sum\mathcal E_{ij}$, with no cross terms between distinct links, even when they share an endpoint.
+
+For the residual, the Sylvester derivative in §660 has $(S_\omega U)_{e_i f_j}=u_{ij}/(\sqrt a+\sqrt b)$. Hence the oriented retained matrix of $L_1$ is
+
+$$
+ (L_1)_{e_i f_j}=\begin{pmatrix}
+ u_{ij}/(\sqrt a+\sqrt b)&a^{-1/2}W_{e_i f_j}\\
+ 0&v_{ij}/(\sqrt a+\sqrt b)
+ \end{pmatrix}.
+$$
+
+Multiplication by $P\otimes\sqrt\omega$ on the right supplies the factor $\sqrt b$; the adjoint reverse term multiplied on the left supplies $\sqrt a$. Their sum is exactly $R_1$ in (667.1), including both independent $W$ entries. All derivatives preserve the environmental cross support, which proves the displayed block form of $E$. A singular-value decomposition of $F$ gives eigenvalues $\pm s_l(F)$ and possible zeros for this Hermitian matrix, proving the nuclear-norm factor two in (667.2).
+
+For $h>0$, the square completion in §664 is entrywise valid at these unnormalized $a,b$: $\mathcal K_{a,b}(I)=\mu P$, and the same logarithmic-mean integral gives $k<\mu$. For each link put $Z=T-\mathcal K_{a,b}(\operatorname{diag}(u,v))/\mu$ and $s_0=u-v$. Direct substitution into (667.1) gives
+
+$$
+ \mathcal E=\langle Z,\mathcal F_{a,b}Z\rangle+\kappa|s_0|^2
+                 +q(|\alpha|^2/b+|\beta|^2/a),\qquad
+ F_{ij}=Z+Js_0-A_\alpha\alpha-A_\beta\beta.
+\tag{667.6}
+$$
+
+The common $u=v$ direction is the entire quadratic kernel and has zero residual. At $h=0$, $\mathcal K_{a,b}(F_0)=\mu p F_0$ and $J=0$ as in §665. Both $u,v$ directions disappear after square completion, leaving $\mathcal E=\langle Z,\mathcal F_{a,b}Z\rangle+q(|\alpha|^2/b+|\beta|^2/a)$ and $F_{ij}=Z-qe_{01}\alpha-qe_{10}\beta$. Its dual is exactly (667.4), without dividing by $\kappa=0$. In either case every quadratic kernel has zero residual.
+
+Nuclear duality uses one shared rectangular contraction $H$, with pairing $\operatorname{Re}\operatorname{Tr}(H^*F)=\sum_{ij}\operatorname{Re}\langle H_{ij},F_{ij}\rangle$. The squared support functional of each completed link energy is (667.3), or (667.4). Cauchy–Schwarz in the direct sum of all completed energy spaces therefore gives
+
+$$
+ \left|\operatorname{Re}\operatorname{Tr}(H^*F)\right|^2
+ \le\left(\sum_{ij}\mathcal E_{ij}\right)
+       \left(\sum_{ij}\Gamma_{a,b}(H_{ij})\right).
+\tag{667.7}
+$$
+
+This support value is exact. For example at $h>0$ its Riesz directions are $Z_{ij}=\mathcal K_{a,b}H_{ij}$, $s_{0,ij}=\langle J,H_{ij}\rangle/\kappa$, $\alpha_{ij}=-(b/q)\langle A_\alpha,H_{ij}\rangle$ and $\beta_{ij}=-(a/q)\langle A_\beta,H_{ij}\rangle$. Choose $u_{ij}=s_{0,ij},v_{ij}=0$ and recover $T_{ij}$ from $Z_{ij}$. The same construction omitting $s_0$ works at $h=0$. Thus all link optima can be realized simultaneously with equality in the direct-sum inequality; there is no independent choice of singular bases in the norm dual. Taking the maximum over the compact contraction ball, and using the Riesz directions of a maximizing $H$, gives
+
+$$
+ \sup\frac{\|F\|_*^2}{\sum\mathcal E_{ij}}
+ =\max_{\|H\|\le1}\sum\Gamma_{a,b}(H_{ij}).
+$$
+
+The score in Lemma 660.1 equals $2(2\|F\|_*)^2/(2\sum\mathcal E_{ij})$, proving the squared-dual factor four in (667.5). All these directions are finite and obey the already checked physical constraints. Lemma 660.1 then realizes the score as an iterated limit, or along $\tau=t^6$, since $\sqrt\tau(1+|\log\tau|)=o(|t|)$. This uses a single fixed faithful $\omega$, not a uniform interchange over changing spectral floors or maximizing directions.
+
+## 668. Sharp equal multiplicities with arbitrary complex cross links
+
+**Theorem 668.1 (Exact square multiplicity law).** In Theorem 667.1 let $m=n=d\ge1$. For every faithful retained qubit $P$, including diagonal $P$, the complete bipartite physical optimum satisfies
+
+$$
+ \mathsf S_{d,d}(a,b;P)
+ =4d\max_{U\in U(2)}\Gamma_{a,b}(U)
+ =d\,\mathsf S_{1,1}(a,b;P)
+ =s\,C_{\rm pair}(\bar a,\bar b;P),
+ \quad s=d(a+b),\quad \bar a=\frac a{a+b},\quad\bar b=\frac b{a+b}.
+\tag{668.1}
+$$
+
+Here $C_{\rm pair}$ is the normalized value (664.1) when $h>0$. When $h=0$ it is the separate value from §665,
+
+$$
+ C_{\rm pair}(\bar a,\bar b;\operatorname{diag}(p,q))
+ =4\max\{M(\bar a,\bar b),\ M(\bar a p,\bar b q)+M(\bar a q,\bar b p)+q\}.
+\tag{668.2}
+$$
+
+Thus $\mathsf S_{d,d}\le sC_P$, where $C_P=6-4\det(P)/q<6$ (equal to $2+4q$ at $h=0$), strictly for $a\ne b$. At $h>0$ and $a=b$ this ceiling is attained. For diagonal $P$ the exact value is (668.2); equality in the ceiling is not asserted for every such $P$. In all cases the exact value (668.1) is physically attained in the collapsed limit on $d$ matched links, although the upper bound permits every one of the $d^2$ complex cross links.
+
+Proof. Both (667.3) and (667.4) are positive complex quadratic forms on $M_2(\mathbb C)$. With a fixed column vectorization write $\Gamma(X)=\operatorname{vec}(X)^*G\operatorname{vec}(X)$, $G\ge0$. Then $\mathcal G(H)=\sum_{ij}\Gamma(H_{ij})$ is convex in the full square matrix $H$. Every square contraction is a convex combination of unitaries: in its singular-value decomposition, express the diagonal singular values in $[0,1]$ as the means of independent signs $\pm1$, and multiply the resulting diagonal sign unitaries by the two singular-vector unitaries. Convexity therefore reduces the maximum of $\mathcal G$ to unitary $H$.
+
+For such $H$, put $K_{ij}=H_{ij}/\sqrt d$. The two unitary identities, summed over environmental indices, give separately
+
+$$
+ \sum_{ij}H_{ij}H_{ij}^*=dI_2,\qquad
+ \sum_{ij}H_{ij}^*H_{ij}=dI_2.
+$$
+
+Consequently $\Phi(X)=\sum_{ij}K_{ij}XK_{ij}^*$ is a completely positive, unital, trace-preserving qubit map. Equivalently it is $(\operatorname{id}_2\otimes\operatorname{Tr}_E)[H(X\otimes I_d/d)H^*]$. Its unnormalized Choi matrix in the same vectorization convention is
+
+$$
+ J(\Phi)=\sum_{ij}|K_{ij}\rangle\!\rangle\langle\!\langle K_{ij}|,
+ \qquad \sum_{ij}\Gamma(H_{ij})=d\operatorname{Tr}(GJ(\Phi)).
+\tag{668.3}
+$$
+
+This is a linear functional of the channel's Choi matrix, independent of its Kraus representation.
+
+For completeness, every unital trace-preserving qubit map is a convex combination of unitary conjugations. On the traceless Pauli coordinates it acts by a real $3\times3$ matrix $M$. A signed singular-value decomposition uses rotations in $SO(3)$ on both sides, allowing signs in the three diagonal entries $\lambda_1,\lambda_2,\lambda_3$. Each rotation is implemented by a qubit unitary conjugation: an axis-angle rotation lifts to $\exp(-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2)$. After these two conjugations the channel is Pauli diagonal. It equals $\sum_{\mu=0}^3 p_\mu\sigma_\mu X\sigma_\mu$, where $\sigma_0=I$ and
+
+$$
+\begin{aligned}
+ p_0&=(1+\lambda_1+\lambda_2+\lambda_3)/4,&
+ p_1&=(1+\lambda_1-\lambda_2-\lambda_3)/4,\\
+ p_2&=(1-\lambda_1+\lambda_2-\lambda_3)/4,&
+ p_3&=(1-\lambda_1-\lambda_2+\lambda_3)/4.
+\end{aligned}
+$$
+
+Indeed these coefficients give exactly its action on $I,\sigma_1,\sigma_2,\sigma_3$. The four orthogonal Bell vectors $|\sigma_\mu\rangle\!\rangle/\sqrt2$ diagonalize its Choi matrix with eigenvalues $2p_\mu$. Complete positivity forces $p_\mu\ge0$ and their sum is one. Undoing the conjugations proves $\Phi(X)=\sum_\mu p_\mu U_\mu XU_\mu^*$ with at most four unitaries. This proves the needed mixed-unitary statement directly.
+
+Use this Kraus representation in (668.3). Choi linearity gives
+
+$$
+ \sum_{ij}\Gamma(H_{ij})=d\sum_\mu p_\mu\Gamma(U_\mu)
+ \le d\max_{U\in U(2)}\Gamma(U).
+$$
+
+Equality holds for $H_{ij}=\delta_{ij}U$, that is $H=U\otimes I_d$ in retained-first tensor ordering, with a maximizing $U$. This proves the first two equalities of (668.1), using the physical dual (667.5), for both retained cases. For $h=0$, substitution of $U=\bigl(\begin{smallmatrix}x&y\\-\bar y&\bar x\end{smallmatrix}\bigr)$ into (667.4) gives $\mu|x|^2+(k+q(a+b))|y|^2$, where $k=M(ap,bq)+M(aq,bp)$. Normalizing $a+b$ gives exactly (668.2), including $P=I/2$ without any division by a vanished diagonal-direction cost.
+
+The logarithmic mean and $\mathcal K_{a,b}$ scale linearly under $(a,b)\mapsto\eta(a,b)$. In (667.3), $J$ is unchanged and $\kappa$ scales by $1/\eta$, so $\Gamma$ also scales linearly; (667.4) has the same property. This proves the mass equality in (668.1). Corollary 665.2 supplies $C_{\rm pair}\le C_P$ and strictness for unequal weights at $h>0$. At $h=0$, $k\le\mu\le1/2$ for normalized weights, strictly $\mu<1/2$ when they differ, giving the same strict comparison. For actual attainment choose a scalar-pair maximizing physical direction and repeat it on $d$ matching links, with all other entries zero. Then the residual norm and quadratic cost are both multiplied by $d$, so the squared-norm-to-cost score is multiplied by $d$. The positivity and limit checks in Theorem 667.1 apply to this fixed finite family with any allowed faithful spectators. No claim of uniformity in dimension, spectral floor, or a moving sequence of optimizers is needed.
+
+**Corollary 668.2 (Orthogonal sums of square bipartite classes).** Suppose finitely many mutually orthogonal environmental classes have equal multiplicities on each of their two sides, and the perturbations have only cross links inside individual classes. If their masses are $s_\nu$, the physical leading score is at most $(\sum_\nu s_\nu)C_P\le C_P$.
+
+Proof. The spectral log derivative makes $\mathcal Q=\sum_\nu\mathcal Q_\nu$, with no cross-class terms, and the residual itself is an orthogonal direct sum, so $\|E\|_1=\sum_\nu\|E_\nu\|_1$. Theorem 668.1 bounds this sum by $\sum_\nu\sqrt{s_\nu C_P\mathcal Q_\nu/2}$. Direct-sum Cauchy–Schwarz gives $2\|E\|_1^2/\mathcal Q\le(\sum_\nu s_\nu)C_P$. Zero-cost classes have zero residual by Theorem 667.1.
+
+**Proposition 668.3 (A physical nonmatching fixture already in D).** The complete bipartite family of Theorem 668.1 contains directions that no common pair bases reduce to disjoint matching links, even for $d=2$, $U=V=W=0$.
+
+Proof. Take $a=1/6,b=1/3$, no spectators, and any faithful retained $P$ as above. On the two environmental sides define the retained diagonal cross matrices of $D$ by
+
+$$
+ X=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ Y=\begin{pmatrix}1&0\\1&0\end{pmatrix},\qquad
+ T_{ij}=\begin{pmatrix}X_{ij}&0\\0&Y_{ij}\end{pmatrix}.
+$$
+
+Complete $D$ by the reverse adjoint links and set all its other entries to zero. This is Hermitian, has $\operatorname{Tr}_E D=0$, and has strictly positive cost $\langle D,L_R D\rangle$, since $D\ne0$ and $L_R$ is positive definite. The states of §660 are normalized and faithful for small $|t|$; the reference bracket here is simply $I_2\otimes\omega$. If common environmental bases realized every link of $D$ on a disjoint matching, the same left and right basis changes would make both $X$ and $Y$ diagonal (after one common permutation). Their row Gramians would therefore be simultaneously diagonalizable and commute. But
+
+$$
+ XX^*=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+ YY^*=\begin{pmatrix}1&1\\1&1\end{pmatrix},\quad
+ [XX^*,YY^*]=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\ne0.
+$$
+
+Thus there are no such common pair bases. This is an admissible physical overlapping direction, not a saturation claim; sharpness of the whole family uses the finitely many matched links in Theorem 668.1.
+
+Source and scope of this append. The block energy, ordered square-root derivative, kernel and two retained cases are derived here from the actual formulas of §§660, 664 and 665. The supplied author proof proposed the square-channel reduction, and the completed independent GPT Pro audit approved that finite-dimensional argument conditional on the physical-source identifications; the explicit substitutions and direct-sum support calculation in §667 discharge those conditions. The qubit mixed-unitary fact is standard and is proved above; the resulting physical multiplicity theorem is a repository-derived extension, not a theorem attributed to Yang. No Lean verification is claimed.
+
+For unequal $m,n$, (667.5) remains an exact physical rectangular dual, not a proved sharp $C_P$ bound. A rectangular singular-value sign decomposition reduces its convex objective to maximal partial isometries. For $m<n$ a coisometry gives $\sum H_{ij}H_{ij}^*=mI_2$, whereas $\sum H_{ij}^*H_{ij}=\operatorname{Tr}_{E_b}(H^*H)$ need not equal $mI_2$; the normalized qubit map is unital but need not preserve trace. For $m>n$ an isometry gives the trace-preserving identity but need not give unitality. The square mixed-unitary step consequently does not prove the rectangular sharp bound. Arbitrary multieigenvalue overlaps, within-eigenspace directions coupled to those overlaps, and the unrestricted finite-displacement ordinary Petz score remain outside this result. These are fixed-faithful-base collapsed limits, in the ordinary recovery setting of [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2); no uniform moving-base extension or resolution of the unrestricted coefficient-six question is asserted.
+
+## 追加锚（本行以下为增补区）
