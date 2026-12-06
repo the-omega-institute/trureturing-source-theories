@@ -1,0 +1,59 @@
+**Lemma 684.1 (Uniformly coercive energy).** After (683.8) cancels every affine contribution, the block expansion is
+$$
+ \Delta_\tau={1\over2}\sum_js_jQ_j
+ +O_P\!\left((\varepsilon+\delta_\tau)\sum_js_j\eta_j^2\right),
+\tag{684.1}
+$$
+where
+$$
+ \begin{aligned}
+ Q_j={}&\langle X_j,L_RX_j\rangle
+ -2\operatorname{Re}\operatorname{tr}\bigl(X_j\operatorname{diag}(L_{A_j}U_j,0)\bigr)\\
+ &+p\operatorname{tr}_{A_j}(U_jL_{A_j}U_j)
+ +2q\operatorname{tr}_{A_j}(W_j^*A_j^{-1}W_j),
+ \end{aligned}
+\tag{684.2}
+$$
+and $L_R,L_A$ are the logarithmic-resolvent Hessians at $P\otimes A_j$ and
+$A_j$, respectively.  Equation (684.2) is exactly the §660.1 physical quadratic
+energy with $V=0$, now valid for blocks with arbitrary local marginals.
+Explicitly, $L_A(Y)=\int_0^\infty(A_j+z)^{-1}Y(A_j+z)^{-1}\,dz$, and
+$L_R$ is the same resolvent differential with $A_j$ replaced by $P\otimes A_j$.
+
+For completeness, diagonalize $A_j$ and apply the completion (667.6) to every
+environmental entry, including real constrained diagonal entries.  Recenter at the
+actual environmental base by setting
+$$
+ Z_j=X_j-K_{R_j}\!\left(\operatorname{diag}(L_{A_j}U_j,0)\right).
+$$
+The eigenvalues of $P\otimes A_j$ lie in a compact positive interval depending only
+on $P$, so the change from $X_j$ to $Z_j$ and its inverse are uniformly bounded
+in normalized Hilbert--Schmidt norm.  For an entry with environmental eigenvalues
+$a,b\in[1/3,3]$, write
+$$
+ \mu=M(a,b),\qquad
+ k=M(a\lambda_+,b\lambda_-)+M(a\lambda_-,b\lambda_+),
+\tag{684.3}
+$$
+where $\lambda_\pm=(1\pm r)/2$ and $M$ is the logarithmic mean.  For
+$0<t<1$, strict weighted arithmetic--geometric mean gives
+$$
+ \lambda_+^t\lambda_-^{1-t}+\lambda_-^t\lambda_+^{1-t}<1
+ \quad(h>0).
+$$
+After multiplication by $a^tb^{1-t}$ and integration, this proves $k<\mu$,
+including $a=b$.  Hence the completed $U$-coefficient
+$$
+ {h^2(\mu-k)\over r^2\mu^2}
+\tag{684.4}
+$$
+has a strictly positive minimum on $[1/3,3]^2$.  The $W$-coefficient is uniformly
+positive because $2q/A_j$ is.  The completed quadratic form therefore obeys
+$$
+ Q_j\geq c_P\eta_j^2,qquad c_P>0,
+\tag{684.5}
+$$
+uniformly in dimension, block mass, scale, and the full environmental floor.  This
+recentring at the actual $F_j$, rather than at a common product reference, removes
+the apparent null directions caused by a moving floor.
+

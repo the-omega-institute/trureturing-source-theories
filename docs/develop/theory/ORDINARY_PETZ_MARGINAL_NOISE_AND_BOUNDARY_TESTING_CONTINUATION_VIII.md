@@ -4563,3 +4563,410 @@ $$
 The universal inequalities are proved above; this replay uses no optimizer. The ordinary-Petz setting and external source attribution remain those of §667 and [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2). No literature-novelty or Lean/kernel-verification claim is made. The obstruction concerns only shared half-trace $\Gamma_0$ endpoint potentials: it neither rules out a full-$\Gamma$ certificate using $W$ slack, as in §676, nor changes the bounded-contrast all-support bound or half-mass equality result of §§677–678. General coherent all-support contrasts are not resolved by this append.
 
 ## 追加锚（本行以下为增补区）
+
+## 682. Uniform finite-displacement ordinary Petz theorem
+
+**Theorem 682.1 (Common bounded-contrast moving-floor bound).** Let
+$$
+ P=\begin{pmatrix}p&h\\h&q\end{pmatrix}>0,
+ \qquad p+q=1,\qquad h>0,
+$$
+and put
+$$
+ r=\sqrt{(p-q)^2+4h^2},\qquad L=h^2/q,
+ \qquad C_P=2+4q+4L.
+$$
+For $0<\tau\leq1/4$, let $Q_\tau=\operatorname{diag}(1-\tau,\tau)$.  Write the
+actual faithful reference in retained-block form
+$$
+ \sigma_\tau=(Q_\tau^{1/2}\otimes I_E)
+ \begin{pmatrix}B&C\\ C^*&F\end{pmatrix}
+ (Q_\tau^{1/2}\otimes I_E)>0,
+\tag{682.1}
+$$
+where the environmental coefficients of both $\rho$ and the middle matrix in
+(682.1) are block diagonal for one common orthogonal decomposition
+$$
+ E=\bigoplus_jE_j.
+$$
+Assume
+$$
+ \operatorname{Tr}_E\rho=P,\qquad \operatorname{Tr}B=\operatorname{Tr}F=1,
+ \qquad \operatorname{Tr}C=0.
+\tag{682.2}
+$$
+In particular, $\sum_js_j=1$.  The operator norm below is the ordinary operator norm;
+only the Hilbert--Schmidt norms carrying the subscript $j$ use the normalized trace.
+No block is required to have the marginal in (682.2).  Set
+$$
+ n_j=\dim E_j,\qquad s_j=\operatorname{Tr}F_j>0,
+ \qquad A_j={n_jF_j\over s_j},
+$$
+and use the normalized environmental trace $\operatorname{tr}_j=n_j^{-1}\operatorname{Tr}_{E_j}$, so
+$\operatorname{tr}_jA_j=1$.  Suppose only that
+$$
+ {\lambda_{\max}(A_j)\over\lambda_{\min}(A_j)}\leq3
+\tag{682.3}
+$$
+for every $j$, and define the local, normalized deviations
+$$
+ X_j={n_j\rho_j\over s_j}-P\otimes A_j,
+ \quad U_j={n_j(B_j-F_j)\over s_j},
+ \quad W_j={n_jC_j\over s_j}.
+\tag{682.4}
+$$
+Let
+$$
+ \eta_j^2=\|X_j\|_{2,j}^2+\|U_j\|_{2,j}^2+\|W_j\|_{2,j}^2,
+ \qquad \varepsilon=\max_j(\|X_j\|+\|U_j\|+\|W_j\|),
+$$
+where $\|\cdot\|_{2,j}^2=\operatorname{tr}_j(\cdot^*\cdot)$.  Put
+$\delta_\tau=\sqrt\tau(1+|\log\tau|)$.  There is $\varepsilon_0(P)>0$ such that, if
+$\varepsilon<\varepsilon_0(P)$ and $\varepsilon+\delta_\tau$ is sufficiently small depending only on $P$, then the actual ordinary Petz map for the exact partial trace is
+$$
+ \mathcal R_{\sigma_\tau,T}(A)=
+ \sigma_\tau^{1/2}\bigl(Q_\tau^{-1/2}AQ_\tau^{-1/2}\otimes I_E\bigr)\sigma_\tau^{1/2},
+ \qquad T=\operatorname{Tr}_E,
+\tag{682.5}
+$$
+because $\operatorname{Tr}_E\sigma_\tau=Q_\tau$.  With
+$$
+ \Delta_\tau=D(\rho\|\sigma_\tau)-D(P\|Q_\tau),
+ \qquad
+ e_\tau=\|\rho-\mathcal R_{\sigma_\tau,T}(P)\|_1,
+\tag{682.6}
+$$
+if $L\geq r^2/2$, one has, whenever $\Delta_\tau>0$,
+$$
+ {e_\tau^2\over\Delta_\tau}
+ \leq C_P+O_P(\varepsilon+\delta_\tau).
+\tag{682.7}
+$$
+If $L<r^2/2$, the same assertion holds with the padded coefficient
+$$
+ C_P^{\rm pad}=C_P+4\bigl(r^2/2-L\bigr)=2+4q+2r^2,
+\tag{682.8}
+$$
+using the padded tangent inequality of Theorem 677.1.  Constants are independent of
+the number and dimensions of blocks, all masses $s_j$, the smallest eigenvalue of
+the full $F$, and the value of the positive loss.  In particular, no relative rate
+between $\tau$ and $\varepsilon$, and no positive floor for the quadratic loss,
+is part of the admissible domain.
+
+The block hypothesis is genuinely spectral: (682.3) is imposed inside each common
+block, while the masses $s_j$ are arbitrary.  It permits noncommuting $\rho_j,B_j,C_j,F_j$
+within a block.  Leakage between distinct decompositions is outside this theorem.
+
+## 683. Resolvents, affine cancellation, and the finite collapse loss
+
+Fix one block and suppress its index.  Write $A=A_j$, $R=P\otimes A$,
+$T_\tau=Q_\tau^{1/2}\otimes I$, and
+$$
+ E=\begin{pmatrix}U&W\\W^*&0\end{pmatrix},
+ \qquad S_0=T_\tau(I\otimes A)T_\tau,
+ \qquad \sigma'=S_0+T_\tau ET_\tau.
+$$
+The contrast assumption gives $(1/3)I\leq A\leq3I$.  For $z>0$ set
+$$
+ G_z=(I\otimes A+zT_\tau^{-2})^{-1},\qquad V_z=T_\tau^{-1}G_z.
+\tag{683.1}
+$$
+The two retained diagonal blocks of $G_z$ are $(A+z/q_i)^{-1}$, and those of
+$V_z$ are $\sqrt{q_i}(q_iA+z)^{-1}$, with $q_0=1-\tau$, $q_1=\tau$.
+The resolvent Neumann expansion of $(\sigma'+z)^{-1}$ has degree-$k$ term
+$$
+ (-1)^kV_zE(G_zE)^{k-1}V_z.
+\tag{683.2}
+$$
+Since $\|G_z\|\leq(c+z)^{-1}$, $c=1/3$, and $\varepsilon<c/2$, normalized
+Schatten Hölder estimates and
+$$
+ \|V_z\|^2\leq\sum_{i=0}^1{q_i\over(cq_i+z)^2},
+ \qquad \int_0^\infty{dz\over(c+z)^2}={1\over c},
+$$
+give a convergent expansion uniformly in $\tau$.  Consequently
+$$
+ \log\sigma'-\log S_0=\Lambda_\tau(E)-M_\tau(E)+\operatorname{Rem}_\tau(E),
+\tag{683.3}
+$$
+where
+$$
+ \Lambda_\tau(E)=\int_0^\infty V_zEV_z\,dz,qquad
+ M_\tau(E)=\int_0^\infty V_zEG_zEV_z\,dz,
+\tag{683.4}
+$$
+and, with constants independent of $\tau$,
+$$
+ \|\operatorname{Rem}_\tau(E)\|_1\leq C\varepsilon\|E\|_2^2,
+ \qquad
+ \|M_\tau(E)\|_2\leq C\varepsilon\|E\|_2.
+\tag{683.5}
+$$
+The two factors of $E$ in the first estimate are taken in normalized Hilbert--Schmidt
+norm and all remaining factors in operator norm; the second estimate uses one
+Hilbert--Schmidt factor.  This also records why no environmental spectral floor enters
+the constants.
+
+The first variation has
+$$
+ \Lambda_\tau(E)_{00}=L_AU,\qquad \Lambda_\tau(E)_{11}=0,
+$$
+and every off-diagonal map has norm at most
+$$
+ \int_0^\infty {\sqrt{q_0q_1}\,dz\over(cq_0+z)(cq_1+z)}
+ \leq C\delta_\tau.
+\tag{683.6}
+$$
+Tracing against $R$, in an eigenbasis of $A$, gives the exact coefficient
+$$
+ \operatorname{tr}(R\Lambda_\tau(E))
+ =p\operatorname{tr}_A U+2h\kappa_\tau\operatorname{Re}\operatorname{tr}_A W,
+\qquad
+ \kappa_\tau={\sqrt{q_0q_1}(\log q_0-\log q_1)\over q_0-q_1}.
+\tag{683.7}
+$$
+The substitution $z=a_i u$ on each environmental eigenvalue shows that (683.7)
+is independent of the scale and of the eigenvalue of $A$.  The source entropy
+expansion supplies $\operatorname{tr}X$ as its affine term after the retained and
+environmental logarithms cancel.
+
+The cancellation is global and exact.  From (682.2) and (682.4), with no blockwise
+marginal assumption,
+$$
+ \sum_js_j(\operatorname{id}\otimes\operatorname{tr}_j)X_j=0,qquad
+ \sum_js_j\operatorname{tr}_jU_j=0,qquad
+ \sum_js_j\operatorname{tr}_jW_j=0.
+\tag{683.8}
+$$
+Thus the weighted sum of $\operatorname{tr}X_j$, and the weighted sum of the reference
+affine expression
+$$
+ p\operatorname{tr}_{j}U_j+2h\kappa_\tau\operatorname{Re}\operatorname{tr}_{j}W_j,
+\tag{683.9}
+$$
+vanish exactly before division by $\Delta_\tau$.  This is the point at which the
+actual global marginals replace the stronger and unnecessary local marginal equalities.
+
+The $00$ term of $M_\tau$ with two $U$'s is, after rescaling, the usual
+$$
+ J_A(U)=\int_0^\infty(A+z)^{-1}U(A+z)^{-1}U(A+z)^{-1}\,dz.
+$$
+The terms with one $U$ and one $W$ are $O(\delta_\tau\|U\|_2\|W\|_2)$.  The extra
+$00$ term with $W,W^*$ is
+$O(\tau(1+|\log\tau|)\|W\|_2^2)$.  In the $11$ term, substitute $z=q_1u$ and replace
+$(A+q_1u/q_0)^{-1}$ by $A^{-1}$; the difference is bounded by
+$C\min(\tau u,1)$, and its envelope $(c+u)^{-2}$ integrates to
+$O(\tau(1+|\log\tau|))$.  The exact identities
+$$
+ \operatorname{tr}_A(AJ_A(U))={1\over2}\operatorname{tr}_A(UL_AU),
+ \qquad \operatorname{tr}_A(AL_AZ)=\operatorname{tr}_AZ
+\tag{683.10}
+$$
+follow respectively from the homogeneous entropy Hessian and the resolvent trace
+identity.
+The $11$ term with $W^*,W$ is
+$L_A(W^*A^{-1}W)+O(\tau(1+|\log\tau|)\|W\|_2^2)$ in trace norm.
+
+## 684. The recentered quadratic energy and uniform coercivity
+
+**Lemma 684.1 (Uniformly coercive energy).** After (683.8) cancels every affine contribution, the block expansion is
+$$
+ \Delta_\tau={1\over2}\sum_js_jQ_j
+ +O_P\!\left((\varepsilon+\delta_\tau)\sum_js_j\eta_j^2\right),
+\tag{684.1}
+$$
+where
+$$
+ \begin{aligned}
+ Q_j={}&\langle X_j,L_RX_j\rangle
+ -2\operatorname{Re}\operatorname{tr}\bigl(X_j\operatorname{diag}(L_{A_j}U_j,0)\bigr)\\
+ &+p\operatorname{tr}_{A_j}(U_jL_{A_j}U_j)
+ +2q\operatorname{tr}_{A_j}(W_j^*A_j^{-1}W_j),
+ \end{aligned}
+\tag{684.2}
+$$
+and $L_R,L_A$ are the logarithmic-resolvent Hessians at $P\otimes A_j$ and
+$A_j$, respectively.  Equation (684.2) is exactly the §660.1 physical quadratic
+energy with $V=0$, now valid for blocks with arbitrary local marginals.
+Explicitly, $L_A(Y)=\int_0^\infty(A_j+z)^{-1}Y(A_j+z)^{-1}\,dz$, and
+$L_R$ is the same resolvent differential with $A_j$ replaced by $P\otimes A_j$.
+
+For completeness, diagonalize $A_j$ and apply the completion (667.6) to every
+environmental entry, including real constrained diagonal entries.  Recenter at the
+actual environmental base by setting
+$$
+ Z_j=X_j-K_{R_j}\!\left(\operatorname{diag}(L_{A_j}U_j,0)\right).
+$$
+The eigenvalues of $P\otimes A_j$ lie in a compact positive interval depending only
+on $P$, so the change from $X_j$ to $Z_j$ and its inverse are uniformly bounded
+in normalized Hilbert--Schmidt norm.  For an entry with environmental eigenvalues
+$a,b\in[1/3,3]$, write
+$$
+ \mu=M(a,b),\qquad
+ k=M(a\lambda_+,b\lambda_-)+M(a\lambda_-,b\lambda_+),
+\tag{684.3}
+$$
+where $\lambda_\pm=(1\pm r)/2$ and $M$ is the logarithmic mean.  For
+$0<t<1$, strict weighted arithmetic--geometric mean gives
+$$
+ \lambda_+^t\lambda_-^{1-t}+\lambda_-^t\lambda_+^{1-t}<1
+ \quad(h>0).
+$$
+After multiplication by $a^tb^{1-t}$ and integration, this proves $k<\mu$,
+including $a=b$.  Hence the completed $U$-coefficient
+$$
+ {h^2(\mu-k)\over r^2\mu^2}
+\tag{684.4}
+$$
+has a strictly positive minimum on $[1/3,3]^2$.  The $W$-coefficient is uniformly
+positive because $2q/A_j$ is.  The completed quadratic form therefore obeys
+$$
+ Q_j\geq c_P\eta_j^2,qquad c_P>0,
+\tag{684.5}
+$$
+uniformly in dimension, block mass, scale, and the full environmental floor.  This
+recentring at the actual $F_j$, rather than at a common product reference, removes
+the apparent null directions caused by a moving floor.
+
+## 685. Uniform ordinary-return expansion and the full trace norm
+
+**Lemma 685.1 (Uniform square-root quotient).** Set
+$$
+ K_\tau=\sigma'^{1/2}T_\tau^{-1},\qquad K_0=I\otimes\sqrt A.
+$$
+The square-root integral and the same Neumann expansion give
+$$
+ K_\tau=K_0+\Psi_\tau(E)+O_2(\varepsilon\|E\|_2),
+ \qquad \|K_\tau-K_0\|\leq C\varepsilon.
+\tag{685.1}
+$$
+For every retained block pair $(i,k)$, the endpoint integral is exactly
+$$
+ {1\over\pi}\int_0^\infty
+ {z^{1/2}\sqrt{q_i}\,dz\over(cq_i+z)(cq_k+z)}
+ ={\sqrt{q_i}\over\sqrt{cq_i}+\sqrt{cq_k}}
+ \leq {1\over\sqrt c}.
+\tag{685.2}
+$$
+After $z=v^2$, this is a partial-fractions identity, with the repeated-parameter
+case obtained by continuity.  The degree-$m$ term in a retained block has normalized
+Hilbert--Schmidt norm at most
+$$
+ 4c^{-1/2}\|E\|_2(\|E\|/c)^{m-1},
+\tag{685.3}
+$$
+and the analogous operator estimate uses $\|E\|$.  Summing the geometric series
+gives (685.1) uniformly, including when $q_1=\tau$ tends to zero.
+
+In an eigenbasis of $A$, the Sylvester multiplier for the first derivative is
+$$
+ {\sqrt{q_i}\over\sqrt{q_i a}+\sqrt{q_k b}}.
+\tag{685.4}
+$$
+It follows, uniformly for $a,b\in[1/3,3]$, that $\Psi_\tau(E)$ differs in normalized
+Hilbert--Schmidt norm by $O(\sqrt\tau\|E\|_2)$ from
+$$
+ L_1=\begin{pmatrix}D\sqrt A(U)&A^{-1/2}W\\0&0\end{pmatrix}.
+\tag{685.5}
+$$
+Here $D\sqrt A(U)$ denotes the Fréchet derivative of the positive square root.
+The upper retained derivative remains bounded away from zero, while the lower one is
+$O(\sqrt\tau)$.  Therefore the ordinary return, in each physical block, satisfies
+$$
+ e_\tau\leq\sum_js_j\|E_j^{\rm lin}\|_1
+ +C(P)(\varepsilon+\delta_\tau)\sum_js_j\eta_j,
+\tag{685.6}
+$$
+where
+$$
+ E_j^{\rm lin}=X_j-L_1(P\otimes\sqrt{A_j})
+ -(P\otimes\sqrt{A_j})L_1^*.
+\tag{685.7}
+$$
+The estimate uses operator times Hilbert--Schmidt products and
+$\|Y\|_1\leq\sqrt2\|Y\|_2$ on the two retained levels.
+
+Theorem 677.1, applied to each normalized block, gives the tangent inequality
+$$
+ \|E_j^{\rm lin}\|_1^2\leq {C_P\over2}Q_j
+\tag{685.8}
+$$
+when $L\geq r^2/2$, and the same formula with $C_P^{\rm pad}$ in the padded case.
+Its proof already drops local partial-trace restrictions on the direction, so (685.8)
+does not add a hidden blockwise marginal premise.
+
+## 686. Division at vanishing loss, sharpness, and scope
+
+Let $Q_{\rm tot}=\sum_js_jQ_j$.  Since $\sum_js_j=1$, (684.5), (685.6), and
+mass-weighted Cauchy--Schwarz give
+$$
+ \Delta_\tau\geq\bigl(\tfrac12-C(P)(\varepsilon+\delta_\tau)\bigr)Q_{\rm tot},
+\tag{686.1}
+$$
+and
+$$
+ e_\tau\leq
+ \left(\sqrt{C_P/2}+C(P)(\varepsilon+\delta_\tau)\right)\sqrt{Q_{\rm tot}}.
+\tag{686.2}
+$$
+If $Q_{\rm tot}=0$, coercivity forces $X_j=U_j=W_j=0$ for every positive-mass
+block, and the exact score has both zero loss and zero return error.  Otherwise divide
+(686.2) squared by (686.1).  This proves (682.7) without dividing by a local loss,
+without a lower bound on $Q_{\rm tot}$, and without imposing any order relation
+between $\tau$ and $\varepsilon$.  The same argument with $C_P^{\rm pad}$ proves
+(682.8).
+
+The coefficient is jointly sharp as $\varepsilon,\tau\to0$.  Choose the ordinary
+faithful tangent attaining $C_P$ at the tracial two-level environment from
+Corollary 677.2, shrink its directions, and let $\tau\downarrow0$.  Equivalently,
+use any collection of tracial blocks with equal source and reference block masses.
+The weighted quadratic energy and weighted trace norm then reproduce that fixture;
+extra blocks may be assigned arbitrarily small masses, so the full environmental
+spectral floor tends to zero.  The path $\tau=t^6$ is admissible, but no such path
+condition is required by the finite-displacement theorem.  Sharpness here is a joint
+limiting uniform statement in the retained coherence class, not equality at each
+finite displacement.
+
+The proof concerns the actual finite-$\tau$ ordinary Petz expression (682.5), the
+exact environmental partial trace, and full trace norm.  It allows arbitrary block
+masses and local normalized operator deviations, while requiring one common bounded-
+contrast decomposition.  It makes no assertion for spectral-tail leakage between
+blocks, for a noncommon decomposition, or for a relative-rate regime beyond the
+smallness condition on $\varepsilon+\delta_\tau$.  The source proof is
+`../petz-uniform-moving-floor-proof.txt`; the refinement audit is retained with the
+owner.  No Lean or kernel verification is claimed here.
+
+## 687. A uniform comparison of repeated physical experiments
+
+**Theorem 687.1 (One decoder for all labels and all copy counts).** Fix a common reference $\sigma_\tau$ and common environment decomposition as in the finite-loss theorem above. Let $\rho_i$ be the states of an experiment with exact retained states $P_i$ and let $\Delta_i$ be their data-processing losses against this reference. Suppose all $P_i$ lie in a compact faithful retained family in the stated domain with $\inf_i |(P_i)_{01}|>0$, and that the normalized perturbation bounds hold uniformly for the same decomposition. Write $\widehat\rho_i=\mathcal R_{\sigma_\tau}(P_i)$ for the ordinary Petz return, $d_0=\sup_i\Delta_i$, and $F(\rho,\eta)=\|\sqrt\rho\sqrt\eta\|_1$ for root fidelity. There are finite constants $K_1,K_2$ depending only on the retained bounds, such that
+
+$$
+ D(\rho_i\Vert\widehat\rho_i)\le K_1\Delta_i,\qquad
+ 1-F(\rho_i,\widehat\rho_i)\le K_2\Delta_i.
+$$
+
+For each positive integer $N$, the environmental partial trace compares the full experiment to the retained experiment exactly. The ordinary Petz channel for the common reference gives the reverse error bound
+
+$$
+ \sup_i\tfrac12\|\rho_i^{\otimes N}-\mathcal R_{\sigma_\tau}^{\otimes N}(P_i^{\otimes N})\|_1
+ \le \sqrt{1-e^{-K_1Nd_0}}.
+$$
+
+This is also a bound on the gap between their optimized risks for decision losses in $[0,1]$, by applying the same channel to every label and composing with a full-experiment measurement. In a limit with $d_0\to0$ and $Nd_0\to s<\infty$, the comparison bound tends to $\sqrt{1-e^{-K_1s}}$, allowing arbitrary motion of the environmental spectral floor in the theorem's domain.
+
+Proof. Let $U$ be a diagonal phase on the retained qubit and write $\widetilde U=U\otimes I$. In the ordinary recovery formula, substitution of $\sqrt{\widetilde U\sigma_\tau\widetilde U^*}=\widetilde U\sqrt{\sigma_\tau}\widetilde U^*$ and $UQ_\tau=Q_\tau U$ gives
+
+$$
+ \mathcal R_{\widetilde U\sigma_\tau\widetilde U^*}(UP_iU^*)
+ =\widetilde U\mathcal R_{\sigma_\tau}(P_i)\widetilde U^*.
+$$
+
+Thus using a phase to make each coherent entry real is a change of coordinates in the estimate. Undoing it yields the common decoder $\mathcal R_{\sigma_\tau}$ for every label. The environmental block and relative operator norm hypotheses are invariant under the same conjugation.
+
+In each normalized block both the source $\rho'_i$ and the return $\widehat\rho'_i$ have spectra in a common interval $[c_*,C_*]\subset(0,\infty)$. The source has this property by proximity to $P_i\otimes A_j$. The return has it by the uniform operator norm bound on the square-root quotient and its proximity to $I\otimes\sqrt{A_j}$. Their normalized Hilbert–Schmidt difference is bounded by a constant times the local energy norm $\eta_j$. All these constants can be uniform on the retained family by the compactness used in the coercivity estimate.
+
+The second-order Bregman difference of $\operatorname{tr}X\log X$ between the two normalized blocks bounds the relative entropy contribution after subtracting $\operatorname{tr}(\rho'_i-\widehat\rho'_i)$. On the entire segment the logarithmic differential has Hilbert–Schmidt operator norm at most $1/c_*$. Therefore this Bregman difference is bounded by $\|\rho'_i-\widehat\rho'_i\|_2^2/(2c_*)$. Local scalar log factors cancel, and the subtracted affine traces cancel after summation with block masses since both actual states have trace one. The bound on the mass-weighted energy norm by $\Delta_i$ gives the relative entropy claim.
+
+For the fidelity claim, $D_0=\sqrt{\rho'_i}-\sqrt{\widehat\rho'_i}$ solves $\sqrt{\rho'_i}D_0+D_0\sqrt{\widehat\rho'_i}=\rho'_i-\widehat\rho'_i$. The left and right eigenbases give $\|D_0\|_2\le\|\rho'_i-\widehat\rho'_i\|_2/(2\sqrt{c_*})$. The mass-weighted sum of these squares is the actual squared Hilbert–Schmidt distance of the square roots. Its half is $1-\operatorname{Re}\operatorname{Tr}\sqrt{\rho_i}\sqrt{\widehat\rho_i}$, which bounds $1-F(\rho_i,\widehat\rho_i)$. This gives $K_2\Delta_i$. We also have $F(\rho,\eta)\ge e^{-D(\rho\Vert\eta)/2}$. Indeed, in eigenbases of $\rho$ and $\eta$, set $p_{uv}=\lambda_u(\rho)|\langle u,v\rangle|^2$ and $q_{uv}=\lambda_v(\eta)|\langle u,v\rangle|^2$. Their classical relative entropy equals $D(\rho\Vert\eta)$, and Jensen's inequality gives $\sum_{uv}\sqrt{p_{uv}q_{uv}}\ge e^{-D(\rho\Vert\eta)/2}$. The sum equals $\operatorname{Tr}\sqrt\rho\sqrt\eta$, which is at most root fidelity. Multiplicativity of root fidelity and the trace distance–fidelity inequality yield the bound for every $N$.
+
+## 追加锚（本行以下为增补区）

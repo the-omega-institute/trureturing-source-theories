@@ -1,0 +1,41 @@
+## 686. Division at vanishing loss, sharpness, and scope
+
+Let $Q_{\rm tot}=\sum_js_jQ_j$.  Since $\sum_js_j=1$, (684.5), (685.6), and
+mass-weighted Cauchy--Schwarz give
+$$
+ \Delta_\tau\geq\bigl(\tfrac12-C(P)(\varepsilon+\delta_\tau)\bigr)Q_{\rm tot},
+\tag{686.1}
+$$
+and
+$$
+ e_\tau\leq
+ \left(\sqrt{C_P/2}+C(P)(\varepsilon+\delta_\tau)\right)\sqrt{Q_{\rm tot}}.
+\tag{686.2}
+$$
+If $Q_{\rm tot}=0$, coercivity forces $X_j=U_j=W_j=0$ for every positive-mass
+block, and the exact score has both zero loss and zero return error.  Otherwise divide
+(686.2) squared by (686.1).  This proves (682.7) without dividing by a local loss,
+without a lower bound on $Q_{\rm tot}$, and without imposing any order relation
+between $\tau$ and $\varepsilon$.  The same argument with $C_P^{\rm pad}$ proves
+(682.8).
+
+The coefficient is jointly sharp as $\varepsilon,\tau\to0$.  Choose the ordinary
+faithful tangent attaining $C_P$ at the tracial two-level environment from
+Corollary 677.2, shrink its directions, and let $\tau\downarrow0$.  Equivalently,
+use any collection of tracial blocks with equal source and reference block masses.
+The weighted quadratic energy and weighted trace norm then reproduce that fixture;
+extra blocks may be assigned arbitrarily small masses, so the full environmental
+spectral floor tends to zero.  The path $\tau=t^6$ is admissible, but no such path
+condition is required by the finite-displacement theorem.  Sharpness here is a joint
+limiting uniform statement in the retained coherence class, not equality at each
+finite displacement.
+
+The proof concerns the actual finite-$\tau$ ordinary Petz expression (682.5), the
+exact environmental partial trace, and full trace norm.  It allows arbitrary block
+masses and local normalized operator deviations, while requiring one common bounded-
+contrast decomposition.  It makes no assertion for spectral-tail leakage between
+blocks, for a noncommon decomposition, or for a relative-rate regime beyond the
+smallness condition on $\varepsilon+\delta_\tau$.  The source proof is
+`../petz-uniform-moving-floor-proof.txt`; the refinement audit is retained with the
+owner.  No Lean or kernel verification is claimed here.
+

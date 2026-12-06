@@ -1,0 +1,91 @@
+**Theorem 682.1 (Common bounded-contrast moving-floor bound).** Let
+$$
+ P=\begin{pmatrix}p&h\\h&q\end{pmatrix}>0,
+ \qquad p+q=1,\qquad h>0,
+$$
+and put
+$$
+ r=\sqrt{(p-q)^2+4h^2},\qquad L=h^2/q,
+ \qquad C_P=2+4q+4L.
+$$
+For $0<\tau\leq1/4$, let $Q_\tau=\operatorname{diag}(1-\tau,\tau)$.  Write the
+actual faithful reference in retained-block form
+$$
+ \sigma_\tau=(Q_\tau^{1/2}\otimes I_E)
+ \begin{pmatrix}B&C\\ C^*&F\end{pmatrix}
+ (Q_\tau^{1/2}\otimes I_E)>0,
+\tag{682.1}
+$$
+where the environmental coefficients of both $\rho$ and the middle matrix in
+(682.1) are block diagonal for one common orthogonal decomposition
+$$
+ E=\bigoplus_jE_j.
+$$
+Assume
+$$
+ \operatorname{Tr}_E\rho=P,\qquad \operatorname{Tr}B=\operatorname{Tr}F=1,
+ \qquad \operatorname{Tr}C=0.
+\tag{682.2}
+$$
+In particular, $\sum_js_j=1$.  The operator norm below is the ordinary operator norm;
+only the Hilbert--Schmidt norms carrying the subscript $j$ use the normalized trace.
+No block is required to have the marginal in (682.2).  Set
+$$
+ n_j=\dim E_j,\qquad s_j=\operatorname{Tr}F_j>0,
+ \qquad A_j={n_jF_j\over s_j},
+$$
+and use the normalized environmental trace $\operatorname{tr}_j=n_j^{-1}\operatorname{Tr}_{E_j}$, so
+$\operatorname{tr}_jA_j=1$.  Suppose only that
+$$
+ {\lambda_{\max}(A_j)\over\lambda_{\min}(A_j)}\leq3
+\tag{682.3}
+$$
+for every $j$, and define the local, normalized deviations
+$$
+ X_j={n_j\rho_j\over s_j}-P\otimes A_j,
+ \quad U_j={n_j(B_j-F_j)\over s_j},
+ \quad W_j={n_jC_j\over s_j}.
+\tag{682.4}
+$$
+Let
+$$
+ \eta_j^2=\|X_j\|_{2,j}^2+\|U_j\|_{2,j}^2+\|W_j\|_{2,j}^2,
+ \qquad \varepsilon=\max_j(\|X_j\|+\|U_j\|+\|W_j\|),
+$$
+where $\|\cdot\|_{2,j}^2=\operatorname{tr}_j(\cdot^*\cdot)$.  Put
+$\delta_\tau=\sqrt\tau(1+|\log\tau|)$.  There is $\varepsilon_0(P)>0$ such that, if
+$\varepsilon<\varepsilon_0(P)$ and $\varepsilon+\delta_\tau$ is sufficiently small depending only on $P$, then the actual ordinary Petz map for the exact partial trace is
+$$
+ \mathcal R_{\sigma_\tau,T}(A)=
+ \sigma_\tau^{1/2}\bigl(Q_\tau^{-1/2}AQ_\tau^{-1/2}\otimes I_E\bigr)\sigma_\tau^{1/2},
+ \qquad T=\operatorname{Tr}_E,
+\tag{682.5}
+$$
+because $\operatorname{Tr}_E\sigma_\tau=Q_\tau$.  With
+$$
+ \Delta_\tau=D(\rho\|\sigma_\tau)-D(P\|Q_\tau),
+ \qquad
+ e_\tau=\|\rho-\mathcal R_{\sigma_\tau,T}(P)\|_1,
+\tag{682.6}
+$$
+if $L\geq r^2/2$, one has, whenever $\Delta_\tau>0$,
+$$
+ {e_\tau^2\over\Delta_\tau}
+ \leq C_P+O_P(\varepsilon+\delta_\tau).
+\tag{682.7}
+$$
+If $L<r^2/2$, the same assertion holds with the padded coefficient
+$$
+ C_P^{\rm pad}=C_P+4\bigl(r^2/2-L\bigr)=2+4q+2r^2,
+\tag{682.8}
+$$
+using the padded tangent inequality of Theorem 677.1.  Constants are independent of
+the number and dimensions of blocks, all masses $s_j$, the smallest eigenvalue of
+the full $F$, and the value of the positive loss.  In particular, no relative rate
+between $\tau$ and $\varepsilon$, and no positive floor for the quadratic loss,
+is part of the admissible domain.
+
+The block hypothesis is genuinely spectral: (682.3) is imposed inside each common
+block, while the masses $s_j$ are arbitrary.  It permits noncommuting $\rho_j,B_j,C_j,F_j$
+within a block.  Leakage between distinct decompositions is outside this theorem.
+

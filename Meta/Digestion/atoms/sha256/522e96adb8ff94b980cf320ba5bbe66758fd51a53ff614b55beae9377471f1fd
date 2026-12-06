@@ -1,0 +1,31 @@
+**Theorem 687.1 (One decoder for all labels and all copy counts).** Fix a common reference $\sigma_\tau$ and common environment decomposition as in the finite-loss theorem above. Let $\rho_i$ be the states of an experiment with exact retained states $P_i$ and let $\Delta_i$ be their data-processing losses against this reference. Suppose all $P_i$ lie in a compact faithful retained family in the stated domain with $\inf_i |(P_i)_{01}|>0$, and that the normalized perturbation bounds hold uniformly for the same decomposition. Write $\widehat\rho_i=\mathcal R_{\sigma_\tau}(P_i)$ for the ordinary Petz return, $d_0=\sup_i\Delta_i$, and $F(\rho,\eta)=\|\sqrt\rho\sqrt\eta\|_1$ for root fidelity. There are finite constants $K_1,K_2$ depending only on the retained bounds, such that
+
+$$
+ D(\rho_i\Vert\widehat\rho_i)\le K_1\Delta_i,\qquad
+ 1-F(\rho_i,\widehat\rho_i)\le K_2\Delta_i.
+$$
+
+For each positive integer $N$, the environmental partial trace compares the full experiment to the retained experiment exactly. The ordinary Petz channel for the common reference gives the reverse error bound
+
+$$
+ \sup_i\tfrac12\|\rho_i^{\otimes N}-\mathcal R_{\sigma_\tau}^{\otimes N}(P_i^{\otimes N})\|_1
+ \le \sqrt{1-e^{-K_1Nd_0}}.
+$$
+
+This is also a bound on the gap between their optimized risks for decision losses in $[0,1]$, by applying the same channel to every label and composing with a full-experiment measurement. In a limit with $d_0\to0$ and $Nd_0\to s<\infty$, the comparison bound tends to $\sqrt{1-e^{-K_1s}}$, allowing arbitrary motion of the environmental spectral floor in the theorem's domain.
+
+Proof. Let $U$ be a diagonal phase on the retained qubit and write $\widetilde U=U\otimes I$. In the ordinary recovery formula, substitution of $\sqrt{\widetilde U\sigma_\tau\widetilde U^*}=\widetilde U\sqrt{\sigma_\tau}\widetilde U^*$ and $UQ_\tau=Q_\tau U$ gives
+
+$$
+ \mathcal R_{\widetilde U\sigma_\tau\widetilde U^*}(UP_iU^*)
+ =\widetilde U\mathcal R_{\sigma_\tau}(P_i)\widetilde U^*.
+$$
+
+Thus using a phase to make each coherent entry real is a change of coordinates in the estimate. Undoing it yields the common decoder $\mathcal R_{\sigma_\tau}$ for every label. The environmental block and relative operator norm hypotheses are invariant under the same conjugation.
+
+In each normalized block both the source $\rho'_i$ and the return $\widehat\rho'_i$ have spectra in a common interval $[c_*,C_*]\subset(0,\infty)$. The source has this property by proximity to $P_i\otimes A_j$. The return has it by the uniform operator norm bound on the square-root quotient and its proximity to $I\otimes\sqrt{A_j}$. Their normalized Hilbert–Schmidt difference is bounded by a constant times the local energy norm $\eta_j$. All these constants can be uniform on the retained family by the compactness used in the coercivity estimate.
+
+The second-order Bregman difference of $\operatorname{tr}X\log X$ between the two normalized blocks bounds the relative entropy contribution after subtracting $\operatorname{tr}(\rho'_i-\widehat\rho'_i)$. On the entire segment the logarithmic differential has Hilbert–Schmidt operator norm at most $1/c_*$. Therefore this Bregman difference is bounded by $\|\rho'_i-\widehat\rho'_i\|_2^2/(2c_*)$. Local scalar log factors cancel, and the subtracted affine traces cancel after summation with block masses since both actual states have trace one. The bound on the mass-weighted energy norm by $\Delta_i$ gives the relative entropy claim.
+
+For the fidelity claim, $D_0=\sqrt{\rho'_i}-\sqrt{\widehat\rho'_i}$ solves $\sqrt{\rho'_i}D_0+D_0\sqrt{\widehat\rho'_i}=\rho'_i-\widehat\rho'_i$. The left and right eigenbases give $\|D_0\|_2\le\|\rho'_i-\widehat\rho'_i\|_2/(2\sqrt{c_*})$. The mass-weighted sum of these squares is the actual squared Hilbert–Schmidt distance of the square roots. Its half is $1-\operatorname{Re}\operatorname{Tr}\sqrt{\rho_i}\sqrt{\widehat\rho_i}$, which bounds $1-F(\rho_i,\widehat\rho_i)$. This gives $K_2\Delta_i$. We also have $F(\rho,\eta)\ge e^{-D(\rho\Vert\eta)/2}$. Indeed, in eigenbases of $\rho$ and $\eta$, set $p_{uv}=\lambda_u(\rho)|\langle u,v\rangle|^2$ and $q_{uv}=\lambda_v(\eta)|\langle u,v\rangle|^2$. Their classical relative entropy equals $D(\rho\Vert\eta)$, and Jensen's inequality gives $\sum_{uv}\sqrt{p_{uv}q_{uv}}\ge e^{-D(\rho\Vert\eta)/2}$. The sum equals $\operatorname{Tr}\sqrt\rho\sqrt\eta$, which is at most root fidelity. Multiplicativity of root fidelity and the trace distance–fidelity inequality yield the bound for every $N$.
+
