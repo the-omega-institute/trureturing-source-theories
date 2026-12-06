@@ -1,0 +1,68 @@
+## 574. Appendix · Positive-reference pivot crossover as source coherence vanishes
+
+This appendix continues §§558–573, including the moving-coherence result [Theory #532](https://github.com/the-omega-institute/trureturing-source-theories/pull/532), at the exact Theory revision `2e412136a3a6307e32f8c57dbf3d55cfecd72139`. Sections 558–564 establish fixed-$k$ collapse; §§565–573 extend it uniformly to $k\ge k_*>0$, including $k\to1$. Neither result asserts uniformity as $k\to0$. Here the two rare reference pivots are comparable and positive, and $k$ necessarily tends to zero. We establish the fixed-positive-$z$ window for arbitrary fixed $u,v$, and a relative small-$z$ endpoint for $u=v$.
+
+Retain precisely the physical family of IV §§360–362, V §§372–377 and VII (558.1)–(559.6), equivalently (566.1)–(566.7): $C=D=\operatorname{diag}(-1,1)$, $W=kD$, $U=uD$, $V=vD$, $Z=0$, two commuting environmental flags, natural logarithms and unhalved trace norm. To distinguish a flag pivot from the rare pivot, write
+
+$$
+\begin{gathered}
+p=t^2,\quad s=\sqrt{1-p},\quad b=1-a,\quad e=ar,\quad
+\tau=(te)^{12}=(tar)^{12},\\
+0<a\le\tfrac12,\quad0<t<1,\quad0<r<1,\quad0<k<1,\\
+(a_0,a_1)=(a,b),\quad(x_0,x_1)=(-r,ar/b),\\
+B_x=1+x,\quad A_u(x)=1+tux,\quad A_v(x)=1+tvx,\quad
+c=kt,\quad\xi=c^2=k^2p,\\
+B=\beta=1-r,\quad \ell=B/\tau,\quad z=\xi r^2/B,\quad
+F(x)=A_u(x)-\xi x^2/B_x.
+\tag{574.1}
+\end{gathered}
+$$
+
+Thus $z$ is the earlier $z_t$, with its actual moving $k$. The source blocks, reference blocks and ordinary Petz return are
+
+$$
+\begin{gathered}
+P_c=\begin{pmatrix}p&cs\\cs&s^2\end{pmatrix},\qquad Q=\operatorname{diag}(1-\tau,\tau),\\
+X_c(x)=\begin{pmatrix}pB_x+\xi(A_v-B_x)&csA_v\\csA_v&s^2A_v\end{pmatrix},\qquad
+M_c(x)=\begin{pmatrix}B_x&cx\\cx&A_u\end{pmatrix},\\
+S_c(x)=\sqrt Q\,M_c(x)\sqrt Q,\quad K_c(x)=\sqrt{S_c(x)}Q^{-1/2},\\
+\rho=\bigoplus_j a_jX_c(x_j),\quad\sigma=\bigoplus_j a_jS_c(x_j),\quad
+Y=\bigoplus_j a_jK_c(x_j)P_cK_c(x_j)^*,\\
+E_c(x)=X_c(x)-K_c(x)P_cK_c(x)^*,\quad
+N=\sum_j a_j\|E_c(x_j)\|_1,\quad
+\Delta=D(\rho\Vert\sigma)-D(P_c\Vert Q).
+\tag{574.2}
+\end{gathered}
+$$
+
+The exact identities $\sum_j a_jx_j=0$, $\sum_j a_jM_c(x_j)=I$ and $K_c^*K_c=M_c$ retain $\operatorname{Tr}_E\rho=P_c$, $\operatorname{Tr}_E\sigma=Q$ and $\operatorname{Tr}Y=1$. With $A_E=\operatorname{diag}(a,b)$, the actual environmental marginals are still
+
+$$
+\rho_E=A_E+te\bigl(1-(1-k^2)p\bigr)vD+(1-k^2)peD,\qquad
+\sigma_E=A_E+(1-\tau)eD+\tau te uD.
+\tag{574.3}
+$$
+
+Require the exact conditions $A_v(x_j)>0$ and $F(x_j)>0$, as in §§558 and 566. For fixed $u,v$ and small $t$, all except the rare reference Schur condition are automatic. Faithfulness follows from the positive diagonal pivots and
+
+$$
+\begin{gathered}
+\det P_c=(p-\xi)s^2,\quad
+\det X_c=(p-\xi)s^2B_xA_v,\\
+\det S_c=\tau(1-\tau)B_xF(x),\qquad
+F(-r)=1-tu r-z>0.
+\tag{574.4}
+\end{gathered}
+$$
+
+All statements below concern these faithful matrices with $\tau>0$ at every point. The exact loss representation (559.6)/(566.7) will be used throughout, with $H_c(x)=\operatorname{Tr}X_c(x)\log X_c(x)$:
+
+$$
+\begin{aligned}
+\Psi_c(x)&=H_c(x)-H_c(0)-\operatorname{Tr}X_c(x)\log S_c(x)
+ +(X_c)_{00}\log(1-\tau)+(X_c)_{11}\log\tau,\\
+\Delta&=a\Psi_c(-r)+b\Psi_c(ar/b).
+\tag{574.5}
+\end{aligned}
+$$
+

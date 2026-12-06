@@ -1,0 +1,6 @@
+The new results close the comparable-positive-pivot interior for fixed $z_0\in(0,1)$ with arbitrary fixed $u,v$, and its entire relative $z\to0$ endpoint when $u=v$. They complement the fixed-$k$ theorem in §§558–564 and the $k\ge k_*>0$ exhaustion in §§565–573. They do not provide an exhaustion of all moving-$k\to0$ paths. In particular the following remain outside the proved relative estimates:
+
+- $z\to0$ with $u\ne v$, where the exact diagonal contribution (577.1) can compete with coherence and must be retained;
+- $B/\tau\to0$ or $B/\tau\to\infty$ while $k\to0$, including simultaneous degeneracy of other parameters; the uniform compact spectral floors used here do not cover these pivot endpoints;
+- the moving-$k\to0$ Schur edge $F_0=1-tu r-z\to0^+$, including $z\to1$ at comparable pivots and an arbitrarily large $\log(1/F_0)$. The exact $F_0$, its eigenvalue and its actual source spectral multiplier must be retained, as in §§563 and 572; replacing $F_0$ by $1-z$ or absorbing that unbounded logarithm into an additive little-$o$ is unjustified.
+

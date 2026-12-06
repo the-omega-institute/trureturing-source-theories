@@ -1930,3 +1930,496 @@ The existing `petz-variable-coherence-20261205/author/variable-coherence-proof.t
 The result keeps fixed $u,v$, $Z=0$, $C=D=\operatorname{diag}(-1,1)$, $W=kD$, the two commuting environmental flags and $\tau=(te)^{12}$. Both actual marginals, the actual ordinary Petz return and the actual entropy loss are retained throughout. Every admissible collapsing path in this family eventually has score below six, even with moving source coherence. The result does not settle unrestricted $C(2)$, other directions, additional coherences, other reference schedules or finite points outside this limit. Its status is an ordinary analytic proof, without a Lean, kernel or official-acceptance claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 574. Appendix · Positive-reference pivot crossover as source coherence vanishes
+
+This appendix continues §§558–573, including the moving-coherence result [Theory #532](https://github.com/the-omega-institute/trureturing-source-theories/pull/532), at the exact Theory revision `2e412136a3a6307e32f8c57dbf3d55cfecd72139`. Sections 558–564 establish fixed-$k$ collapse; §§565–573 extend it uniformly to $k\ge k_*>0$, including $k\to1$. Neither result asserts uniformity as $k\to0$. Here the two rare reference pivots are comparable and positive, and $k$ necessarily tends to zero. We establish the fixed-positive-$z$ window for arbitrary fixed $u,v$, and a relative small-$z$ endpoint for $u=v$.
+
+Retain precisely the physical family of IV §§360–362, V §§372–377 and VII (558.1)–(559.6), equivalently (566.1)–(566.7): $C=D=\operatorname{diag}(-1,1)$, $W=kD$, $U=uD$, $V=vD$, $Z=0$, two commuting environmental flags, natural logarithms and unhalved trace norm. To distinguish a flag pivot from the rare pivot, write
+
+$$
+\begin{gathered}
+p=t^2,\quad s=\sqrt{1-p},\quad b=1-a,\quad e=ar,\quad
+\tau=(te)^{12}=(tar)^{12},\\
+0<a\le\tfrac12,\quad0<t<1,\quad0<r<1,\quad0<k<1,\\
+(a_0,a_1)=(a,b),\quad(x_0,x_1)=(-r,ar/b),\\
+B_x=1+x,\quad A_u(x)=1+tux,\quad A_v(x)=1+tvx,\quad
+c=kt,\quad\xi=c^2=k^2p,\\
+B=\beta=1-r,\quad \ell=B/\tau,\quad z=\xi r^2/B,\quad
+F(x)=A_u(x)-\xi x^2/B_x.
+\tag{574.1}
+\end{gathered}
+$$
+
+Thus $z$ is the earlier $z_t$, with its actual moving $k$. The source blocks, reference blocks and ordinary Petz return are
+
+$$
+\begin{gathered}
+P_c=\begin{pmatrix}p&cs\\cs&s^2\end{pmatrix},\qquad Q=\operatorname{diag}(1-\tau,\tau),\\
+X_c(x)=\begin{pmatrix}pB_x+\xi(A_v-B_x)&csA_v\\csA_v&s^2A_v\end{pmatrix},\qquad
+M_c(x)=\begin{pmatrix}B_x&cx\\cx&A_u\end{pmatrix},\\
+S_c(x)=\sqrt Q\,M_c(x)\sqrt Q,\quad K_c(x)=\sqrt{S_c(x)}Q^{-1/2},\\
+\rho=\bigoplus_j a_jX_c(x_j),\quad\sigma=\bigoplus_j a_jS_c(x_j),\quad
+Y=\bigoplus_j a_jK_c(x_j)P_cK_c(x_j)^*,\\
+E_c(x)=X_c(x)-K_c(x)P_cK_c(x)^*,\quad
+N=\sum_j a_j\|E_c(x_j)\|_1,\quad
+\Delta=D(\rho\Vert\sigma)-D(P_c\Vert Q).
+\tag{574.2}
+\end{gathered}
+$$
+
+The exact identities $\sum_j a_jx_j=0$, $\sum_j a_jM_c(x_j)=I$ and $K_c^*K_c=M_c$ retain $\operatorname{Tr}_E\rho=P_c$, $\operatorname{Tr}_E\sigma=Q$ and $\operatorname{Tr}Y=1$. With $A_E=\operatorname{diag}(a,b)$, the actual environmental marginals are still
+
+$$
+\rho_E=A_E+te\bigl(1-(1-k^2)p\bigr)vD+(1-k^2)peD,\qquad
+\sigma_E=A_E+(1-\tau)eD+\tau te uD.
+\tag{574.3}
+$$
+
+Require the exact conditions $A_v(x_j)>0$ and $F(x_j)>0$, as in §§558 and 566. For fixed $u,v$ and small $t$, all except the rare reference Schur condition are automatic. Faithfulness follows from the positive diagonal pivots and
+
+$$
+\begin{gathered}
+\det P_c=(p-\xi)s^2,\quad
+\det X_c=(p-\xi)s^2B_xA_v,\\
+\det S_c=\tau(1-\tau)B_xF(x),\qquad
+F(-r)=1-tu r-z>0.
+\tag{574.4}
+\end{gathered}
+$$
+
+All statements below concern these faithful matrices with $\tau>0$ at every point. The exact loss representation (559.6)/(566.7) will be used throughout, with $H_c(x)=\operatorname{Tr}X_c(x)\log X_c(x)$:
+
+$$
+\begin{aligned}
+\Psi_c(x)&=H_c(x)-H_c(0)-\operatorname{Tr}X_c(x)\log S_c(x)
+ +(X_c)_{00}\log(1-\tau)+(X_c)_{11}\log\tau,\\
+\Delta&=a\Psi_c(-r)+b\Psi_c(ar/b).
+\tag{574.5}
+\end{aligned}
+$$
+
+## 575. Comparable pivots with a fixed positive coherence scale
+
+**Theorem 575.1.** Fix $u,v\in\mathbb R$. Suppose $a,t\to0$, $\ell\to\ell_0\in(0,\infty)$ and $z\to z_0\in(0,1)$. Define
+
+$$
+\begin{gathered}
+\mathcal M(\ell,z)=\begin{pmatrix}\ell&-\sqrt{\ell z}\\-\sqrt{\ell z}&1\end{pmatrix},\qquad
+\mathcal U(\ell,z)=\sqrt{\mathcal M(\ell,z)},\\
+\mathcal D(\ell,z)=-(\log\mathcal M(\ell,z))_{11},\qquad
+\nu(\ell,z)=2|\mathcal U(\ell,z)_{01}|.
+\tag{575.1}
+\end{gathered}
+$$
+
+Indices $0,1$ refer to the first and second coordinates. Then
+
+$$
+\frac\Delta a\longrightarrow\mathcal D(\ell_0,z_0)>0,\qquad
+\frac Na\longrightarrow\nu(\ell_0,z_0)>0,\qquad
+\frac{N^2}{a\Delta}\longrightarrow
+\frac{4|\mathcal U(\ell_0,z_0)_{01}|^2}{\mathcal D(\ell_0,z_0)}\in(0,4).
+\tag{575.2}
+$$
+
+In particular $N^2/\Delta\to0$. More quantitatively, uniformly for $\ell$ in a fixed positive compact interval and $z$ in a fixed compact subinterval of $(0,1)$,
+
+$$
+\begin{gathered}
+\frac\Delta a=\mathcal D(\ell,z)+O(\varepsilon_D^+),\qquad
+\frac Na=\nu(\ell,z)+O(\varepsilon_N^+),\\
+\varepsilon_D^+=t+p(1+|\log p|)+\frac{\sqrt\tau}{a}(1+|\log\tau|),\qquad
+\varepsilon_N^+=t+p+\frac{\sqrt\tau}{a}.
+\tag{575.3}
+\end{gathered}
+$$
+
+Constants depend only on those compact intervals and the fixed $u,v$. These estimates are absolute on this positive-$z$ window; they are not divided by a vanishing $z$. Such division would not justify the endpoint of §578.
+
+For the strict bound in (575.2), put $h=|\mathcal U_{01}|$. Since $\mathcal M_{11}=1$, $\|\mathcal U e_1\|^2=1$ and $\mathcal U_{11}^2=1-h^2$. Also $h>0$. Scalar log Jensen on the spectral distribution of $\mathcal U$ in $e_1$ gives
+
+$$
+\mathcal D=-2\langle e_1,\log\mathcal U\,e_1\rangle
+\ge-2\log\mathcal U_{11}=-\log(1-h^2)>h^2.
+\tag{575.4}
+$$
+
+This proves both positivity and the strict coefficient bound without invoking an unrestricted recovery inequality.
+
+## 576. Fixed-positive-scale proof with the finite reference retained
+
+The conditions imply $r\to1$ and
+
+$$
+k^2=\ell z\,t^{10}a^{12}r^{10}\longrightarrow0.
+\tag{576.1}
+$$
+
+Thus $q=1-k^2\ge1/2$ eventually. Put $A_u^0=1-tu r$ and $A_v^0=1-tv r$. The exact scaled rare reference, with $d=(1-\tau)\ell$, is
+
+$$
+S_c(-r)=\tau T_z,\qquad
+T_z=\begin{pmatrix}d&-\sqrt{dz}\\-\sqrt{dz}&A_u^0\end{pmatrix}.
+\tag{576.2}
+$$
+
+Its determinant is $d(A_u^0-z)>0$. On the stated compact windows its spectrum has a uniform positive floor, $T_z-\mathcal M(\ell,z)=O(t+\tau)$ and both its root and logarithm vary by $O(t+\tau)$. The source entries satisfy
+
+$$
+\alpha=(X_c(-r))_{00}=pB+\xi(A_v^0-B)=O(\tau),\quad
+(X_c(-r))_{01}=O(\sqrt\tau),\quad
+\gamma=s^2A_v^0=1+O(t+p).
+\tag{576.3}
+$$
+
+The exact scalar-log cancellation in (574.5) is
+
+$$
+\Psi_c(-r)=H_c(-r)-H_c(0)-\operatorname{Tr}X_c(-r)\log T_z
+ +\alpha\log\frac{1-\tau}{\tau}.
+\tag{576.4}
+$$
+
+The high source root stays near $A_v$, while the low root is exactly $qpB_x\theta(x)$ with $\theta=1+O(p)$, as in §§561 and 567. With $q\ge1/2$ these formulas give $|H_c(-r)-H_c(0)|\le C[t+p(1+|\log p|)]$, uniformly in the present small $k$. Consequently
+
+$$
+\Psi_c(-r)=\mathcal D(\ell,z)
+ +O\bigl(t+p(1+|\log p|)+\sqrt\tau+\tau|\log\tau|\bigr).
+\tag{576.5}
+$$
+
+For completeness the common flag requires no lower bound on $k$. On $|x|\le1/2$, the low source root is comparable to $pB_x$ for $q\ge1/2$, so the compact BKM/root calculation of (560.1) is uniform on this $q$ interval. Equivalently, the high-root smooth factorization in (567.2)–(567.6) extends to $1/2\le q\le1$. For the auxiliary $\Phi_t$ of (566.8), it gives
+
+$$
+\Phi_t''(x)=O(p),\qquad
+c_t:=\Phi_t'(0)=O\bigl(t+p(1+|\log p|)\bigr),\qquad
+\|E_0(x)\|_1\le Ct|x|.
+\tag{576.6}
+$$
+
+Indeed the same differentiation gives $\Phi_t''/p=k^2f''+(v-u)^2+O(t+p(1+|\log p|))$, and all denominators have fixed compact-pivot floors. The finite-reference estimates, directly from (566.6) and its two eigenvalues, are uniformly $O(\sqrt\tau)$ for the return and $O(\sqrt\tau(1+|\log\tau|))$ for the loss. Hence
+
+$$
+\begin{aligned}
+b\Psi_c(ar/b)&=ar c_t+O(pa^2)+O\bigl(\sqrt\tau(1+|\log\tau|)\bigr),\\
+b\|E_c(ar/b)\|_1&=O(at)+O(\sqrt\tau).
+\tag{576.7}
+\end{aligned}
+$$
+
+The first line divided by $a$ tends to zero. This explicitly retains the common affine term rather than applying a centered estimate to an uncentered block.
+
+For the rare return put $U_z=\sqrt{T_z}$ and $\delta=\sqrt{\tau/(1-\tau)}$. Exactly,
+
+$$
+K_c(-r)=U_z\operatorname{diag}(\delta,1)
+ \longrightarrow [\,0,\mathcal U(\ell_0,z_0)e_1\,].
+\tag{576.8}
+$$
+
+Both the limiting source $e_1e_1^*$ and the limiting return $\mathcal U e_1e_1^*\mathcal U$ have trace one. Their norm difference is $2|\mathcal U_{01}|$. Uniform root bounds give
+
+$$
+\|E_c(-r)\|_1=\nu(\ell,z)+O(t+p+\sqrt\tau).
+\tag{576.9}
+$$
+
+Combining (576.5), (576.7) and (576.9) proves (575.3), and then (575.2). The prescribed schedule makes every displayed normalized remainder vanish, since $\sqrt\tau/a=t^6a^5r^6$ and $r\to1$.
+
+## 577. The exact commuting family and its subtraction
+
+At $k=0$ the physical reference remains positive. For arbitrary fixed $u,v$, blockwise diagonal evaluation gives the exact identities
+
+$$
+\begin{gathered}
+\Delta_{\rm cl}=s^2\sum_j a_jA_v(x_j)\log\frac{A_v(x_j)}{A_u(x_j)},\qquad
+N_{\rm cl}=2s^2te|v-u|.
+\tag{577.1}
+\end{gathered}
+$$
+
+In particular, for $u=v=w$,
+
+$$
+Y_{\rm cl}=\rho_{\rm cl},\qquad N_{\rm cl}=0,\qquad\Delta_{\rm cl}=0
+\tag{577.2}
+$$
+
+exactly, at every faithful point, not just asymptotically. No ratio is assigned to this $0/0$ point. Equation (577.1) also records the nonzero diagonal contribution that a general $u\ne v$ small-$z$ analysis would have to retain.
+
+From now through §581 assume $u=v=w$ and write $A_x=1+twx$. A superscript ${\rm cl}$ means $c=0$ at the same $a,t,r,\tau,w$. Then
+
+$$
+\begin{gathered}
+X_{\rm cl}(x)=\operatorname{diag}(pB_x,s^2A_x),\quad
+S_{\rm cl}(x)=\operatorname{diag}((1-\tau)B_x,\tau A_x),\\
+K_{\rm cl}(x)=\operatorname{diag}(\sqrt{B_x},\sqrt{A_x}),\quad E_{\rm cl}(x)=0,\\
+\Psi_{\rm cl}(x)=x\bigl[p\log p+s^2tw\log(s^2)\bigr].
+\tag{577.3}
+\end{gathered}
+$$
+
+The last expression sums to zero by the exact mean-zero identity. Set $\delta H(x)=H_c(x)-H_{\rm cl}(x)$ and $L_x=\log S_c(x)-\log S_{\rm cl}(x)$. Subtraction of (574.5), including the retained-marginal logarithms, gives exactly
+
+$$
+\begin{aligned}
+G(x)&:=\Psi_c(x)-\Psi_{\rm cl}(x)\\
+ &=\delta H(x)-\delta H(0)-\xi(A_x-B_x)\log B_x-\operatorname{Tr}X_c(x)L_x,\\
+\Delta&=aG(-r)+bG(ar/b).
+\tag{577.4}
+\end{aligned}
+$$
+
+All subsequent errors vanish with coherence. In particular an additive finite-reference error independent of $k$ is not divided by $z$.
+
+## 578. Uniform relative estimates at arbitrarily small positive coherence
+
+**Theorem 578.1.** Fix $w\in\mathbb R$ and $0<L_-\le L_+<\infty$. In (574.1)–(574.5) take $u=v=w$, $L_-\le\ell\le L_+$ and $z>0$ with $z\to0$, while $a,t\to0$ at arbitrary relative rates. No rate condition relates $z$ or $k$ to $a,t$, and $\ell$ need not converge. Define the continuous functions
+
+$$
+\begin{gathered}
+C(\ell)=\frac{\sqrt\ell}{1+\sqrt\ell},\qquad
+J(\ell)=\frac{\ell(\ell-1-\log\ell)}{(\ell-1)^2},\quad J(1)=\tfrac12,\\
+R(\ell)=\frac{4(\sqrt\ell-1)^2}{\ell-1-\log\ell},\quad R(1)=2.
+\tag{578.1}
+\end{gathered}
+$$
+
+Then, with constants depending only on $w,L_-,L_+$,
+
+$$
+\begin{gathered}
+\frac{\Delta}{az}=J(\ell)+O(\eta_D),\qquad
+\frac{N}{a\sqrt z}=2C(\ell)+O(\eta_N),\\
+\eta_D=t+p+z+\sqrt\tau+\frac\tau a(1+|\log(p\tau)|),\qquad
+\eta_N=t+p+\sqrt z+\frac{\sqrt\tau}{a}.
+\tag{578.2}
+\end{gathered}
+$$
+
+Both remainders tend to zero for every such path, including arbitrarily fast decay of $z$ relative to $a,t$. Consequently
+
+$$
+\frac{N^2}{a\Delta}=R(\ell)+O(\eta_D+\eta_N),\qquad
+\frac{N^2}{\Delta}=aR(\ell)+O\bigl(a(\eta_D+\eta_N)\bigr)\longrightarrow0.
+\tag{578.3}
+$$
+
+There are constants $d_\pm,n_\pm>0$ independent of vanishing $k,z$ such that eventually
+
+$$
+d_-a\frac{k^2pr^2}{B}\le\Delta\le d_+a\frac{k^2pr^2}{B},\qquad
+n_-a\frac{ktr}{\sqrt B}\le N\le n_+a\frac{ktr}{\sqrt B}.
+\tag{578.4}
+$$
+
+The coefficient $R$ is uniformly bounded strictly between zero and four on the fixed $\ell$ interval; at equal scaled pivots $\ell=1$ it is two.
+
+## 579. Rare loss: uniform source derivative and positive-pivot logarithm
+
+First, for the rare and common flags and at $x=0$,
+
+$$
+|\delta H(x)|\le C\xi\bigl(1+|\log(pB_x)|\bigr).
+\tag{579.1}
+$$
+
+To prove this, interpolate $\xi$ by $h\in[0,\xi]$ in the source, replacing its off-diagonal by $sA_x\sqrt h$. The trace and determinant become
+
+$$
+T_h=pB_x+h(A_x-B_x)+s^2A_x,\qquad
+D_h=(p-h)s^2B_xA_x.
+\tag{579.2}
+$$
+
+For $h\le\xi\le p/2$, the high root has a fixed positive floor and a uniform gap, and its derivative in $h$ is bounded by differentiation of its quadratic equation. The low root $D_h/\lambda_H$ is comparable to $pB_x$, with derivative $O(B_x)$. Thus the derivative of spectral entropy is at most $C(1+|\log(pB_x)|)$, including at $h=0$. Integration proves (579.1). In particular no $\log k$ or inverse coherence enters this estimate.
+
+For the rare reference set $A=1-twr$ and $d=(1-\tau)\ell$. Equation (576.2) becomes
+
+$$
+T_z=\begin{pmatrix}d&-\sqrt{dz}\\-\sqrt{dz}&A\end{pmatrix},\qquad
+L_{-r}=\log T_z-\operatorname{diag}(\log d,\log A).
+\tag{579.3}
+$$
+
+The scalar $\log\tau$ cancels exactly. Here $d$ lies in a fixed positive compact interval and $A-z\ge1/4$ eventually. Resolvent expansion, or matrix Taylor expansion with parity in $\sqrt z$, gives uniformly
+
+$$
+\begin{gathered}
+(L_{-r})_{11}=-zJ_*(d,A)+O(z^2),\qquad
+(L_{-r})_{00}=O(z),\qquad (L_{-r})_{01}=O(\sqrt z),\\
+J_*(d,A)=d\int_0^\infty\frac{dy}{(d+y)(A+y)^2}
+=\frac{d[(d-A)/A-\log(d/A)]}{(d-A)^2},\qquad
+J_*(A,A)=\frac1{2A}.
+\tag{579.4}
+\end{gathered}
+$$
+
+Indeed in $\log T=\int_0^\infty[(1+y)^{-1}I-(T+yI)^{-1}]dy$, the second-diagonal resolvent correction is $dz/[(d+y)(A+y)^2]$. The sign in (579.4) follows from the preceding minus sign. Uniform positive spectral floors control the Taylor remainders without an eigenvalue-gap hypothesis, including $d=A$. Also $J_*(d,A)=J(\ell)+O(t+\tau)$.
+
+The rare source entries are exactly
+
+$$
+\alpha=pB+\xi(A-B),\quad\gamma=s^2A,\quad(X_c)_{01}=csA,\qquad
+\xi=zB/r^2,\quad c=\sqrt{zB}/r.
+\tag{579.5}
+$$
+
+Thus
+
+$$
+-\operatorname{Tr}X_c(-r)L_{-r}
+=\gamma zJ_*(d,A)+O(z^2+\alpha z+c\sqrt z).
+\tag{579.6}
+$$
+
+Equations (577.4), (579.1) and (579.4)–(579.6) prove the relative estimate
+
+$$
+\left|\frac{G(-r)}z-J(\ell)\right|
+\le C\bigl[t+p+\tau+z+\sqrt B+B(1+|\log(pB)|)\bigr].
+\tag{579.7}
+$$
+
+Specifically, the source entropies cost at most $CzB(1+|\log(pB)|)$, the exactly subtracted upper logarithm costs $CzB|\log B|$, and the off-diagonal term costs $Cz\sqrt B$. All are proportional to $z$ before normalization.
+
+## 580. Common loss and the ordinary residual relative to coherence
+
+For $|x|\le1/2$ and $\xi\le p/2$ the following coarse bounds suffice:
+
+$$
+|G(x)|\le C\xi(1+|\log(p\tau)|),\qquad
+\|E_c(x)\|_1\le Cc.
+\tag{580.1}
+$$
+
+To check the small reference eigenvalue, write $\beta_x=(1-\tau)B_x$, $\epsilon_x=\tau A_x$ and $v_x=\sqrt{\tau(1-\tau)}cx$. The high reference eigenvalue is $\beta_x+O(\tau\xi)$, the low one is $\epsilon_x(1+O(\xi))$ by the exact determinant, and the eigenline angle is $O(\sqrt\tau c)$. Consequently
+
+$$
+\begin{gathered}
+|(L_x)_{00}|\le C\tau\xi(1+|\log\tau|),\quad
+|(L_x)_{11}|\le C\xi(1+|\log\tau|),\\
+|(L_x)_{01}|\le C\sqrt\tau c(1+|\log\tau|).
+\tag{580.2}
+\end{gathered}
+$$
+
+Multiplication by $X_c$, together with (577.4) and (579.1), proves the loss bound in (580.1). No inverse $\tau$ is introduced. For the root bound use the exact formula (566.6), now with $m=B_xA_x-\xi x^2$ and $T=(1-\tau)B_x+\tau A_x+2\sqrt{\tau(1-\tau)m}$:
+
+$$
+K_c(x)=\frac1{\sqrt T}
+\begin{pmatrix}
+\sqrt{1-\tau}B_x+\sqrt\tau\sqrt m&\sqrt{1-\tau}cx\\
+\sqrt\tau cx&\sqrt\tau A_x+\sqrt{1-\tau}\sqrt m
+\end{pmatrix}.
+\tag{580.3}
+$$
+
+Its denominator has a fixed positive floor here. Diagonal differences from $K_{\rm cl}$ are $O(\xi)$ and off-diagonal entries are $O(c)$, $O(\sqrt\tau c)$. Hence $K_c-K_{\rm cl}=O(c)$; likewise $X_c-X_{\rm cl}=O(c)$ and $P_c-P_{\rm cl}=O(c)$. Since $E_{\rm cl}=0$ and all factors are bounded, the norm bound in (580.1) follows. At the common flag,
+
+$$
+\frac{|bG(ar/b)|}{az}\le C\frac Ba(1+|\log(p\tau)|),\qquad
+\frac{b\|E_c(ar/b)\|_1}{a\sqrt z}\le C\frac{\sqrt B}{a}.
+\tag{580.4}
+$$
+
+These vanish with $B\asymp\tau$ even without exploiting the extra factor $x_1=O(a)$.
+
+For the rare norm, $U_z=\sqrt{T_z}$ and $\delta=\sqrt{\tau/(1-\tau)}$ give exactly
+
+$$
+\begin{aligned}
+K_cP_cK_c^*={}&p\delta^2U_ze_0e_0^*U_z
+ +cs\delta U_z(e_0e_1^*+e_1e_0^*)U_z
+ +s^2U_ze_1e_1^*U_z.
+\tag{580.5}
+\end{aligned}
+$$
+
+Compact positive functional calculus gives
+
+$$
+(U_z)_{01}=-\frac{\sqrt{dz}}{\sqrt d+\sqrt A}+O(z^{3/2}),\quad
+(U_z)_{00}=\sqrt d+O(z),\quad(U_z)_{11}=\sqrt A+O(z).
+\tag{580.6}
+$$
+
+At $z=0$ the returned diagonal in (580.5) is exactly $(pB,s^2A)$, equal to the source. Subtract this identity before estimating. Then
+
+$$
+\begin{gathered}
+\frac{(E_c(-r))_{01}}{\sqrt z}
+=\frac{s^2\sqrt{dA}}{\sqrt d+\sqrt A}+O(z+\sqrt B+\tau),\\
+|(E_c(-r))_{00}|+|(E_c(-r))_{11}|\le Cz.
+\tag{580.7}
+\end{gathered}
+$$
+
+For example the first term of (580.5) has off-diagonal $O(p\tau\sqrt z)$; the cross term contributes $O(c\sqrt\tau)$ and the source off-diagonal is $O(c)$. Every diagonal difference vanishes at $z=0$, including in these terms; there is no additive $O(p\tau)$ remainder. Since the matrix with off-diagonal $q$ and zero diagonal has trace norm $2|q|$, norm Lipschitz continuity proves
+
+$$
+\frac{\|E_c(-r)\|_1}{\sqrt z}
+=2C(\ell)+O(t+p+\sqrt z+\sqrt\tau).
+\tag{580.8}
+$$
+
+Combining (579.7), (580.4) and (580.8), with $B=\ell\tau$, proves exactly the quantitative errors in (578.2).
+
+## 581. Uniform limits, strict coefficient and physical attainability
+
+The prescribed schedule implies $1-r\le L_+(ta)^{12}$, so $r\to1$ and
+
+$$
+\frac{\sqrt\tau}{a}=t^6a^5r^6\longrightarrow0,\qquad
+\frac\tau a(1+|\log(p\tau)|)
+=t^{12}a^{11}r^{12}\bigl[1+|\log(t^{14}a^{12}r^{12})|\bigr]\longrightarrow0.
+\tag{581.1}
+$$
+
+These limits hold at arbitrary relative rates of $a,t$. The positive continuous functions $C,J$ have positive floors on $[L_-,L_+]$. Thus (578.2) yields eventual $\Delta>0$, (578.4) and (578.3). Algebra gives $R=4C^2/J$. For $\ell\ne1$, setting $y=\sqrt\ell$ gives
+
+$$
+\ell-1-\log\ell-(\sqrt\ell-1)^2=2(y-1-\log y)>0.
+\tag{581.2}
+$$
+
+Hence $0<R(\ell)<4$, including the continuous value $R(1)=2$. Compactness makes both endpoint separations uniform.
+
+The fixed-positive-$z$ matrix has the expansions
+
+$$
+\mathcal D(\ell,z)=zJ(\ell)+O(z^2),\qquad
+\mathcal U(\ell,z)_{01}=-\sqrt z\,C(\ell)+O(z^{3/2}),
+\tag{581.3}
+$$
+
+uniformly on the same positive compact $\ell$ interval. Thus Theorem 578.1 realizes its continuous small-$z$ coefficient in the physical family. The relative error analysis in §§577–580 is essential: the absolute common error $O(pa^2)$ from the fixed-positive-scale argument could otherwise exceed $az$.
+
+Both windows are nonempty. Given small $a,t$, any positive compact $\ell$ and any desired $z\in(0,1)$ (bounded below one in the fixed-positive-scale case), solve
+
+$$
+1-r=\ell(ta r)^{12},\qquad
+k^2=\frac{z(1-r)}{pr^2}=\ell z\,t^{10}a^{12}r^{10}.
+\tag{581.4}
+$$
+
+The first equation has a unique solution in $(0,1)$ by strict monotonicity. The second gives $0<k<1$ eventually, and all exact determinants in (574.4) are positive. At $z\to0$ with $u=v$, this holds for arbitrarily fast positive approaches to zero. A fixed positive $k$ cannot reach $B\asymp\tau$ because (576.1) would force $k\to0$. Finally, the actual scale identity is $\tau/(k^2p)=t^{10}e^{12}/k^2$; $t^{22}e^{24}/k^2$ would instead equal $\tau^2/(k^2p)$.
+
+## 582. Remaining endpoints, source attribution and acceptance scope
+
+The new results close the comparable-positive-pivot interior for fixed $z_0\in(0,1)$ with arbitrary fixed $u,v$, and its entire relative $z\to0$ endpoint when $u=v$. They complement the fixed-$k$ theorem in §§558–564 and the $k\ge k_*>0$ exhaustion in §§565–573. They do not provide an exhaustion of all moving-$k\to0$ paths. In particular the following remain outside the proved relative estimates:
+
+- $z\to0$ with $u\ne v$, where the exact diagonal contribution (577.1) can compete with coherence and must be retained;
+- $B/\tau\to0$ or $B/\tau\to\infty$ while $k\to0$, including simultaneous degeneracy of other parameters; the uniform compact spectral floors used here do not cover these pivot endpoints;
+- the moving-$k\to0$ Schur edge $F_0=1-tu r-z\to0^+$, including $z\to1$ at comparable pivots and an arbitrarily large $\log(1/F_0)$. The exact $F_0$, its eigenvalue and its actual source spectral multiplier must be retained, as in §§563 and 572; replacing $F_0$ by $1-z$ or absorbing that unbounded logarithm into an additive little-$o$ is unjustified.
+
+Other simultaneous small-coherence regimes, including compact $r$ without a positive lower bound for $k$, are not certified by substituting a moving $k$ into §§560 or 568. Nor do these results treat noncommuting environmental directions, $Z\ne0$, other reference schedules or finite points outside the stated limits. Every proved positive-loss path here eventually has $N^2/\Delta<6$; the exactly commuting equality point has zero loss and zero residual. This supplies neither an unrestricted coefficient-six theorem for $C(2)$ nor a strict-above-six physical example.
+
+The supplied fixed-positive-scale source is `round4/petz-zero-coherence-pivot-crossover.txt` (SHA-256 `d8dbd3f20b03f6bfcfbc5c1dd991a2c12762f89375e0e3c4ffc96ec483a24b3a`). The relative endpoint source is `round4/petz-small-coherence/proof.txt` (SHA-256 `58243bb64fe05d22e6bf8ba2466c6ff088ac9075eff2448558b44c0ca9e06191`), relative to `wu-warm-coherence-20261206`. That source records its independent analytic derivation before oracle comparison. The present audit checked its algebra independently, including the exact commuting subtraction, the logarithm coefficient at coinciding pivots and the absence of a coherence-independent residual error. It also made explicit the fixed-positive-scale quantitative bounds (575.3) and the common affine contribution (576.7).
+
+The original fixed-$k$ manuscript `round3/petz-collapsing-manuscript.txt` (SHA-256 `3f0b850d2bfef6d66c854f9c152d3f679e291203d660760c8f19b17a574a6a3c`) agrees with §§558–564 and their original anchor at the current exact Theory pin. The supplied `round4/petz-moving-delivery/append.txt` agrees with the current suffix §§565–573 and its final anchor. Its underlying `round4/petz-moving/proof.txt` has SHA-256 `9333df0a1d74227a06a34537ac24970b59d7981b53375ab1506105a31b2a110c`. The small-coherence source used Theory pin `51e79ee1eb3b215c55f3b0fad17786fe36e9952f` and main-repository context `1869731339c566e740ccccea03dabd1da4419389`; the append here is anchored to the later explicit Theory revision containing #532, not to an assumed live branch tip. Source-family attribution in §573 remains in force. No external priority or exhaustive literature-search claim is made.
+
+Supplementary direct arithmetic at 500 decimal digits checked 27 actual physical fixed-positive-$z$ cases with $u\ne v$, 15 positive small-$z$ cases down to $10^{-160}$ with equal and unequal rates of $a,t$, nine exact commuting cases, and the integral and root/log coefficients. Both retained marginals, $K_c^*K_c=M_c$, $\operatorname{Tr}Y=1$, the true entropy difference and exact subtraction identities were checked; the largest absolute identity error was below $4\times10^{-499}$. These finite diagnostics support the algebra and sampled convergence; the uniform assertions rest on the estimates proved above. This is an ordinary finite-matrix analytic proof, without a Lean, kernel or official-acceptance claim.
+
+## 追加锚（本行以下为增补区）

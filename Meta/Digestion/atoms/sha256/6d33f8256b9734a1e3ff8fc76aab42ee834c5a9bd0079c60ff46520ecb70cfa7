@@ -1,0 +1,82 @@
+## 580. Common loss and the ordinary residual relative to coherence
+
+For $|x|\le1/2$ and $\xi\le p/2$ the following coarse bounds suffice:
+
+$$
+|G(x)|\le C\xi(1+|\log(p\tau)|),\qquad
+\|E_c(x)\|_1\le Cc.
+\tag{580.1}
+$$
+
+To check the small reference eigenvalue, write $\beta_x=(1-\tau)B_x$, $\epsilon_x=\tau A_x$ and $v_x=\sqrt{\tau(1-\tau)}cx$. The high reference eigenvalue is $\beta_x+O(\tau\xi)$, the low one is $\epsilon_x(1+O(\xi))$ by the exact determinant, and the eigenline angle is $O(\sqrt\tau c)$. Consequently
+
+$$
+\begin{gathered}
+|(L_x)_{00}|\le C\tau\xi(1+|\log\tau|),\quad
+|(L_x)_{11}|\le C\xi(1+|\log\tau|),\\
+|(L_x)_{01}|\le C\sqrt\tau c(1+|\log\tau|).
+\tag{580.2}
+\end{gathered}
+$$
+
+Multiplication by $X_c$, together with (577.4) and (579.1), proves the loss bound in (580.1). No inverse $\tau$ is introduced. For the root bound use the exact formula (566.6), now with $m=B_xA_x-\xi x^2$ and $T=(1-\tau)B_x+\tau A_x+2\sqrt{\tau(1-\tau)m}$:
+
+$$
+K_c(x)=\frac1{\sqrt T}
+\begin{pmatrix}
+\sqrt{1-\tau}B_x+\sqrt\tau\sqrt m&\sqrt{1-\tau}cx\\
+\sqrt\tau cx&\sqrt\tau A_x+\sqrt{1-\tau}\sqrt m
+\end{pmatrix}.
+\tag{580.3}
+$$
+
+Its denominator has a fixed positive floor here. Diagonal differences from $K_{\rm cl}$ are $O(\xi)$ and off-diagonal entries are $O(c)$, $O(\sqrt\tau c)$. Hence $K_c-K_{\rm cl}=O(c)$; likewise $X_c-X_{\rm cl}=O(c)$ and $P_c-P_{\rm cl}=O(c)$. Since $E_{\rm cl}=0$ and all factors are bounded, the norm bound in (580.1) follows. At the common flag,
+
+$$
+\frac{|bG(ar/b)|}{az}\le C\frac Ba(1+|\log(p\tau)|),\qquad
+\frac{b\|E_c(ar/b)\|_1}{a\sqrt z}\le C\frac{\sqrt B}{a}.
+\tag{580.4}
+$$
+
+These vanish with $B\asymp\tau$ even without exploiting the extra factor $x_1=O(a)$.
+
+For the rare norm, $U_z=\sqrt{T_z}$ and $\delta=\sqrt{\tau/(1-\tau)}$ give exactly
+
+$$
+\begin{aligned}
+K_cP_cK_c^*={}&p\delta^2U_ze_0e_0^*U_z
+ +cs\delta U_z(e_0e_1^*+e_1e_0^*)U_z
+ +s^2U_ze_1e_1^*U_z.
+\tag{580.5}
+\end{aligned}
+$$
+
+Compact positive functional calculus gives
+
+$$
+(U_z)_{01}=-\frac{\sqrt{dz}}{\sqrt d+\sqrt A}+O(z^{3/2}),\quad
+(U_z)_{00}=\sqrt d+O(z),\quad(U_z)_{11}=\sqrt A+O(z).
+\tag{580.6}
+$$
+
+At $z=0$ the returned diagonal in (580.5) is exactly $(pB,s^2A)$, equal to the source. Subtract this identity before estimating. Then
+
+$$
+\begin{gathered}
+\frac{(E_c(-r))_{01}}{\sqrt z}
+=\frac{s^2\sqrt{dA}}{\sqrt d+\sqrt A}+O(z+\sqrt B+\tau),\\
+|(E_c(-r))_{00}|+|(E_c(-r))_{11}|\le Cz.
+\tag{580.7}
+\end{gathered}
+$$
+
+For example the first term of (580.5) has off-diagonal $O(p\tau\sqrt z)$; the cross term contributes $O(c\sqrt\tau)$ and the source off-diagonal is $O(c)$. Every diagonal difference vanishes at $z=0$, including in these terms; there is no additive $O(p\tau)$ remainder. Since the matrix with off-diagonal $q$ and zero diagonal has trace norm $2|q|$, norm Lipschitz continuity proves
+
+$$
+\frac{\|E_c(-r)\|_1}{\sqrt z}
+=2C(\ell)+O(t+p+\sqrt z+\sqrt\tau).
+\tag{580.8}
+$$
+
+Combining (579.7), (580.4) and (580.8), with $B=\ell\tau$, proves exactly the quantitative errors in (578.2).
+

@@ -1,0 +1,68 @@
+## 579. Rare loss: uniform source derivative and positive-pivot logarithm
+
+First, for the rare and common flags and at $x=0$,
+
+$$
+|\delta H(x)|\le C\xi\bigl(1+|\log(pB_x)|\bigr).
+\tag{579.1}
+$$
+
+To prove this, interpolate $\xi$ by $h\in[0,\xi]$ in the source, replacing its off-diagonal by $sA_x\sqrt h$. The trace and determinant become
+
+$$
+T_h=pB_x+h(A_x-B_x)+s^2A_x,\qquad
+D_h=(p-h)s^2B_xA_x.
+\tag{579.2}
+$$
+
+For $h\le\xi\le p/2$, the high root has a fixed positive floor and a uniform gap, and its derivative in $h$ is bounded by differentiation of its quadratic equation. The low root $D_h/\lambda_H$ is comparable to $pB_x$, with derivative $O(B_x)$. Thus the derivative of spectral entropy is at most $C(1+|\log(pB_x)|)$, including at $h=0$. Integration proves (579.1). In particular no $\log k$ or inverse coherence enters this estimate.
+
+For the rare reference set $A=1-twr$ and $d=(1-\tau)\ell$. Equation (576.2) becomes
+
+$$
+T_z=\begin{pmatrix}d&-\sqrt{dz}\\-\sqrt{dz}&A\end{pmatrix},\qquad
+L_{-r}=\log T_z-\operatorname{diag}(\log d,\log A).
+\tag{579.3}
+$$
+
+The scalar $\log\tau$ cancels exactly. Here $d$ lies in a fixed positive compact interval and $A-z\ge1/4$ eventually. Resolvent expansion, or matrix Taylor expansion with parity in $\sqrt z$, gives uniformly
+
+$$
+\begin{gathered}
+(L_{-r})_{11}=-zJ_*(d,A)+O(z^2),\qquad
+(L_{-r})_{00}=O(z),\qquad (L_{-r})_{01}=O(\sqrt z),\\
+J_*(d,A)=d\int_0^\infty\frac{dy}{(d+y)(A+y)^2}
+=\frac{d[(d-A)/A-\log(d/A)]}{(d-A)^2},\qquad
+J_*(A,A)=\frac1{2A}.
+\tag{579.4}
+\end{gathered}
+$$
+
+Indeed in $\log T=\int_0^\infty[(1+y)^{-1}I-(T+yI)^{-1}]dy$, the second-diagonal resolvent correction is $dz/[(d+y)(A+y)^2]$. The sign in (579.4) follows from the preceding minus sign. Uniform positive spectral floors control the Taylor remainders without an eigenvalue-gap hypothesis, including $d=A$. Also $J_*(d,A)=J(\ell)+O(t+\tau)$.
+
+The rare source entries are exactly
+
+$$
+\alpha=pB+\xi(A-B),\quad\gamma=s^2A,\quad(X_c)_{01}=csA,\qquad
+\xi=zB/r^2,\quad c=\sqrt{zB}/r.
+\tag{579.5}
+$$
+
+Thus
+
+$$
+-\operatorname{Tr}X_c(-r)L_{-r}
+=\gamma zJ_*(d,A)+O(z^2+\alpha z+c\sqrt z).
+\tag{579.6}
+$$
+
+Equations (577.4), (579.1) and (579.4)–(579.6) prove the relative estimate
+
+$$
+\left|\frac{G(-r)}z-J(\ell)\right|
+\le C\bigl[t+p+\tau+z+\sqrt B+B(1+|\log(pB)|)\bigr].
+\tag{579.7}
+$$
+
+Specifically, the source entropies cost at most $CzB(1+|\log(pB)|)$, the exactly subtracted upper logarithm costs $CzB|\log B|$, and the off-diagonal term costs $Cz\sqrt B$. All are proportional to $z$ before normalization.
+
