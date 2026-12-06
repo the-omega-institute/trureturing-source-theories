@@ -1,0 +1,93 @@
+**Proposition 632.1 (proportional source diagonals).** Let $A,B$ be densities
+with the same environmental support, and work on that support. Let
+$0<\tau<1$, $P=\begin{pmatrix}p&h\\\bar h&1-p\end{pmatrix}>0$,
+and let $\rho$ be any joint density satisfying
+
+$$
+ \operatorname{Tr}_E\rho=P,\qquad
+ \rho_{00}=pA,\qquad \rho_{11}=(1-p)A,
+ \qquad \sigma=\operatorname{diag}((1-\tau)B,\tau A).
+\tag{632.1}
+$$
+
+The off-diagonal source block may be arbitrary complex subject to these
+conditions and positivity. Put
+
+$$
+ d=D(\rho\Vert P\otimes A),\quad\delta=pD(A\Vert B),\quad
+ \alpha=\|\sqrt B-\sqrt A\|_2^2,\quad\beta=p\alpha.
+$$
+
+Then, with the actual return and loss (626.1),
+
+$$
+\begin{gathered}
+ Y=\begin{pmatrix}pB&h\sqrt B\sqrt A\\
+ \bar h\sqrt A\sqrt B&(1-p)A\end{pmatrix},\qquad \Delta=d+\delta,\\
+ N\le\sqrt{2d}+2\sqrt\beta,\\
+ \Delta-\frac{N^2}{6}\ge
+ \delta-\beta+\frac{(2\sqrt d-\sqrt{2\beta})^2}{6}.
+\tag{632.2}
+\end{gathered}
+$$
+
+Every datum with $\Delta>0$ has $N^2/\Delta<6$. If $A\ne B$, the slack is
+at least $p[D(A\Vert B)-\alpha]>0$. If $A=B$, then $N^2\le2\Delta$.
+There is no dimension, spectral-floor or $\tau$ coefficient in these bounds.
+
+*Proof.* The reference root calculation and entropy subtraction in §628
+apply word for word, since the source environmental marginal is $A$ and
+its diagonal blocks are proportional to $A$. The amplitudes in §631 also
+apply in every dimension, with $h$ in place of $kts$. Thus
+$\|P\otimes A-Y\|_1\le2\sqrt\beta$.
+Quantum Pinsker with natural logs and full trace norm gives
+$\|\rho-P\otimes A\|_1\le\sqrt{2d}$.
+For completeness, measurement of the positive spectral projection of the
+difference has probability difference half its trace norm. Relative-entropy
+data processing and the binary inequality
+$D_{\rm Ber}(u\Vert v)\ge2(u-v)^2$ give the claim. The binary inequality
+follows by twice integrating the second derivative
+$1/[u(1-u)]\ge4$ about $u=v$; endpoint cases follow by limits.
+The triangle inequality now proves the norm bound. The exact identity
+
+$$
+ 6(d+\delta)-(\sqrt{2d}+2\sqrt\beta)^2
+ =(2\sqrt d-\sqrt{2\beta})^2+6(\delta-\beta)
+$$
+
+gives the last line of (632.2).
+
+To prove strictness, let $h_0=\operatorname{Tr}\sqrt A\sqrt B$.
+In eigenbases of $A,B$, $q_{ij}=a_i|\langle i|j\rangle|^2$ is a
+probability distribution and Jensen gives
+
+$$
+\begin{aligned}
+ D(A\Vert B)
+ &=-2\sum_{ij}q_{ij}\log\sqrt{b_j/a_i}\\
+ &\ge-2\log\sum_{ij}q_{ij}\sqrt{b_j/a_i}
+ =-2\log h_0.
+\end{aligned}
+$$
+
+HS Cauchy–Schwarz gives $h_0\le1$, with equality precisely when $A=B$.
+If $A\ne B$, then $0<h_0<1$, so
+
+$$
+ D(A\Vert B)\ge-2\log h_0>2(1-h_0)=\alpha.
+\tag{632.3}
+$$
+
+Since $p>0$, $\delta>\beta$, proving strictness. If $A=B$, then
+$Y=P\otimes A$ and Pinsker gives $N^2\le2\Delta$, strictly below
+$6\Delta$ whenever $\Delta>0$. If $\Delta=0$, both nonnegative costs
+vanish, giving $N=0$; no score is assigned there. Singular source densities
+are allowed: $P\otimes A$ is faithful on the stated common finite support,
+and the trace-entropy formulas use the usual supported convention. $\square$
+
+Theorem 626.1's strict assertion follows by applying this proposition.
+The proposition also rules out an above-six example with arbitrary complex
+extra source coherence whenever its diagonal hypotheses hold. Its proof
+alone does not provide the sharper logarithmic corner collapse for arbitrary
+complex directions.
+

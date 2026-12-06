@@ -1418,3 +1418,585 @@ also exited zero on its 111 cases. These numerical counts describe
 diagnostics, not the scope of the analytic theorem.
 
 ## 追加锚（本行以下为增补区）
+
+## 626. A noncommuting moving environmental corner with extra source coherence
+
+This append returns to the physical ordinary-Petz family of Continuation V,
+§372. It is separate from the rare-trine common-reverse-radius experiment in
+§§612–625. All logarithms in §§626–633 are natural and all trace norms are
+FULL, unhalved trace norms. All spaces are finite dimensional. “Arbitrary
+dimension” below means every finite environmental dimension with the same
+constants. The read-only comparison pins are main
+`514281e6789cd3fdd62b2ba50ec8ce36bafc8cf3` and Theory
+`ce9c160be937eb57b6c55a15d1bed1418ff2aa1d`.
+
+The retained system is a qubit, ordered before the environment. For actual
+joint densities let
+
+$$
+\begin{gathered}
+ P=\operatorname{Tr}_E\rho,\qquad Q=\operatorname{Tr}_E\sigma,\\
+ Y=\sqrt\sigma(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\qquad
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+ N=\|\rho-Y\|_1.
+\tag{626.1}
+\end{gathered}
+$$
+
+In V §372, $Z$ means the extra SOURCE coherence in $ktsA_t+teZ$.
+It is not an environmental reference or a retained likelihood ratio.
+Here take $E=\mathbb C^2$ and define
+
+$$
+\begin{gathered}
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ A=\operatorname{diag}(a,b),\quad b=1-a,\quad
+ 0<a\le\tfrac14,\quad 0<p=t^2\le\tfrac14,\quad s=\sqrt{1-p},\\
+ 0\le k<1,\quad 0<r<1,\quad e=r\sqrt{ab},\quad
+ z\in\mathbb R,\quad w=rz/s,\quad |w|<1-k,\quad 0<\tau<1,\\
+ B=A+eX,\quad P=\begin{pmatrix}p&kts\\kts&s^2\end{pmatrix},\quad
+ Q=\operatorname{diag}(1-\tau,\tau),\\
+ \rho=\begin{pmatrix}pA&ktsA+tezX\\ktsA+tezX&s^2A\end{pmatrix},\qquad
+ \sigma=\operatorname{diag}((1-\tau)B,\tau A).
+\tag{626.2}
+\end{gathered}
+$$
+
+Thus $C=U=V=W=0$, $D=X$, and $Z=zX$ in the physical block formulas
+of V §372. The positive scalar $\tau$ is now arbitrary, and $k=0$ is
+also allowed. These are explicit extensions of that definition's prescribed
+$\tau=(te)^{12}$ and $0<k<1$. The ratio $r=e/\sqrt{ab}$ here is different
+from the ratio $e/a$ in the commuting flag family of VII §§558–601.
+
+**Theorem 626.1 (uniform noncommuting moving-corner collapse).** The two
+states in (626.2) are faithful densities with exactly the retained marginals
+$P,Q$. Set
+
+$$
+ L_p=\log(1/p),\qquad L_a=\frac{\log b-\log a}{b-a}.
+$$
+
+For every parameter in (626.2),
+
+$$
+\begin{gathered}
+ \Delta\ge pe^2\left(\frac{z^2L_p}{4}+\frac{L_a}{2}\right)>0,
+ \qquad N\le4te(|z|+1),\\
+ \frac{N^2}{\Delta}\le\frac{64}{L_p}+\frac{32}{L_a},
+ \qquad \frac{N^2}{\Delta}<6.
+\tag{626.3}
+\end{gathered}
+$$
+
+In particular the score tends to zero uniformly as $a,p\to0$ over ALL
+remaining admissible parameters. No positive floor is imposed on $1-r$,
+$1-k$, $1-k-|w|$, $|z|$, $\tau$ or $1-\tau$. The scalar $z$ may even be
+unbounded as $r\to0$. The uniform assertion is equivalently that the
+supremum of scores with $0<a,p\le\varepsilon$ and all the other allowed
+parameters tends to zero as $\varepsilon\downarrow0$.
+
+This is a noncommuting $W=0$ family. It makes no assertion about the harder
+noncommuting $W=kD$ family, which has reference coherence.
+
+## 627. Exact positivity and both physical marginals
+
+The determinants
+
+$$
+ \det B=ab(1-r^2)>0,\qquad \det P=(1-k^2)ps^2>0
+\tag{627.1}
+$$
+
+prove positivity of $B,P$. Let $G=\operatorname{diag}(t,s)\otimes\sqrt A$.
+Then
+
+$$
+ \rho=GHG,\qquad \rho_0=P\otimes A=GH_0G,\qquad
+ H=\begin{pmatrix}I&kI+wX\\kI+wX&I\end{pmatrix},\quad
+ H_0=\begin{pmatrix}I&kI\\kI&I\end{pmatrix}.
+\tag{627.2}
+$$
+
+The eigenvalues of $H$ are $1+uk+uvw$, $u,v\in\{1,-1\}$.
+Consequently $\rho>0$ precisely when $|w|<1-k$. Directly, its Schur
+complement at $s^2A$, divided by $p$, equals
+
+$$
+ (1-k^2)A-\frac{2kez}{s}X-\frac{e^2z^2}{s^2}XA^{-1}X
+ =\sqrt A\bigl[(1-k^2-w^2)I-2kwX\bigr]\sqrt A.
+\tag{627.3}
+$$
+
+The middle factor has eigenvalues $1-(k+w)^2$ and $1-(k-w)^2$.
+This verifies the true source edge without replacing it by an asymptotic
+positivity condition. Positivity of $B,A$ and $0<\tau<1$ proves
+$\sigma>0$.
+
+Since $\operatorname{Tr}A=\operatorname{Tr}B=1$ and
+$\operatorname{Tr}X=0$, both states have trace one and
+
+$$
+\begin{gathered}
+ \operatorname{Tr}_E\rho=P,\qquad \operatorname{Tr}_E\sigma=Q,\\
+ \rho_E=\operatorname{Tr}_R\rho=A,\qquad
+ \sigma_E=\operatorname{Tr}_R\sigma=A+(1-\tau)eX.
+\tag{627.4}
+\end{gathered}
+$$
+
+In particular $[A,B]=e[A,X]\ne0$ and
+$[\rho_E,\sigma_E]=(1-\tau)e[A,X]\ne0$. Thus the two conditional reference
+blocks have no common diagonalizing unitary. For $z\ne0$ also $[A,Z]\ne0$.
+When $k>0$ and $\tau\ne1/2$, the actual retained marginals do not commute.
+This is not a rotation of a commuting environmental flag construction.
+
+## 628. The actual return and exact entropy-log cancellation
+
+At every allowed positive $\tau$ the literal square root is
+$\sqrt\sigma=\operatorname{diag}(\sqrt{1-\tau}\sqrt B,
+\sqrt\tau\sqrt A)$. Multiplying by the actual middle factor in (626.1)
+gives
+
+$$
+ Y=\begin{pmatrix}
+ pB&kts\sqrt B\sqrt A\\
+ kts\sqrt A\sqrt B&s^2A
+ \end{pmatrix},\qquad \operatorname{Tr}Y=1.
+\tag{628.1}
+$$
+
+The order of the noncommuting roots is retained. No singular reference at
+$\tau=0$ is substituted for this state.
+
+Put $d=D(\rho\Vert\rho_0)$ and $\delta=pD(A\Vert B)$. The exact identity is
+
+$$
+ \Delta=d+\delta.
+\tag{628.2}
+$$
+
+Indeed, the retained and environmental marginals of $\rho$ imply
+
+$$
+ \operatorname{Tr}\rho\log\rho_0
+ =\operatorname{Tr}P\log P+\operatorname{Tr}A\log A.
+$$
+
+On the other hand,
+
+$$
+\begin{aligned}
+ \operatorname{Tr}\rho\log\sigma
+ &=p\log(1-\tau)+s^2\log\tau
+   +p\operatorname{Tr}A\log B+s^2\operatorname{Tr}A\log A,\\
+ \operatorname{Tr}P\log Q&=p\log(1-\tau)+s^2\log\tau.
+\end{aligned}
+$$
+
+Substitution proves (628.2). It cancels both reference scalar logarithms
+and the moving $\log A$ baseline before any estimate. Since $A\ne B$,
+$\delta>0$, and therefore $\Delta>0$ throughout the domain.
+
+## 629. Moving-base entropy Hessian without a terminal spectral floor
+
+For a positive matrix $T$ and a Hermitian direction $K$, write
+
+$$
+ g_T(K)=\operatorname{Tr}K\,D\log_T[K]
+ =\int_0^\infty\operatorname{Tr}K(T+xI)^{-1}K(T+xI)^{-1}\,dx.
+\tag{629.1}
+$$
+
+If $0<T\le cS$, then
+
+$$
+ g_T(K)\ge c^{-1}g_S(K).
+\tag{629.2}
+$$
+
+To justify this also for indefinite $K$, put $R=(T+xI)^{-1}$ and
+$R_0=(cS+xI)^{-1}$. Inverse order gives $R\ge R_0\ge0$. Under column
+vectorization the integrand is the quadratic form of $R^T\otimes R$.
+The difference
+
+$$
+ R^T\otimes R-R_0^T\otimes R_0
+ =(R^T-R_0^T)\otimes R+R_0^T\otimes(R-R_0)
+$$
+
+is positive semidefinite. Integration and $x=cy$ give
+$g_{cS}=c^{-1}g_S$, proving (629.2).
+
+For equal-trace positive $S,T$ and $K=T-S$, twice integrating the Hessian
+of $\operatorname{Tr}T\log T$ gives both Bregman identities
+
+$$
+\begin{aligned}
+ D(T\Vert S)&=\int_0^1(1-u)g_{S+uK}(K)\,du,\\
+ D(S\Vert T)&=\int_0^1u\,g_{S+uK}(K)\,du.
+\end{aligned}
+\tag{629.3}
+$$
+
+The gradient is $\log T+I$; the linear trace terms vanish because
+$\operatorname{Tr}K=0$.
+
+The factors $H,H_0$ in (627.2) commute, and their eigenvalue ratios are
+$1+uvw/(1+uk)$. They are positive and at most
+$1+|w|/(1-k)<2$. Hence $\rho\le2\rho_0$, and the entire segment from
+$\rho_0$ to $\rho$ lies below $2\rho_0$. Equations (629.2)–(629.3) imply
+
+$$
+ d\ge\tfrac14g_{\rho_0}(\rho-\rho_0).
+\tag{629.4}
+$$
+
+This uses no lower comparison uniform in the parameters. The terminal
+source Schur gap may vanish at any rate.
+
+## 630. Relative logarithmic costs through simultaneous spectral collisions
+
+Let $\lambda_-<\lambda_+$ be the eigenvalues of $P$ and set
+
+$$
+ D_P=\lambda_+-\lambda_-=
+ \sqrt{(1-2p)^2+4k^2ps^2}.
+$$
+
+A real eigenbasis for $P$ makes the retained $X$ off-diagonal coefficient
+have modulus
+
+$$
+ c=\frac{1-2p}{D_P}\ge\tfrac12,
+\tag{630.1}
+$$
+
+because $p\le1/4$ and $D_P\le1$. In that basis the retained low-high block
+of $\rho-\rho_0$ is $tez cX$, up to a sign.
+
+For positive $x,y$ put
+
+$$
+ \ell(x,y)=\frac{\log x-\log y}{x-y},\quad
+ \ell(x,x)=1/x,\qquad
+ \ell(x,y)=\int_0^\infty\frac{du}{(x+u)(y+u)}.
+$$
+
+It is positive and decreasing separately in both arguments. In an
+eigenbasis of $\rho_0$,
+$g_{\rho_0}(K)=\sum_{ij}|K_{ij}|^2\ell(\mu_i,\mu_j)$.
+Keeping just the two environmental cross entries in the retained
+low-high block and their adjoints gives
+
+$$
+\begin{aligned}
+ g_{\rho_0}(\rho-\rho_0)
+ &\ge2pe^2z^2c^2\{
+ \ell(\lambda_-a,\lambda_+b)+\ell(\lambda_-b,\lambda_+a)\}\\
+ &\ge4pe^2z^2c^2\ell(p,1)
+ \ge pe^2z^2 L_p.
+\end{aligned}
+\tag{630.2}
+$$
+
+Here $\lambda_-\le p$, $\lambda_+\le1$ and $a,b\le1$; also
+$\ell(p,1)=L_p/(1-p)\ge L_p$. The integral definition treats the possible
+collision $\lambda_-b=\lambda_+a$ with the same inequality. No ordering of
+$a$ and $p$ is needed. Consequently
+
+$$
+ d\ge pe^2z^2L_p/4.
+\tag{630.3}
+$$
+
+This is relative to $z^2$; it has no additive remainder as $z\to0$.
+
+For the reference cost,
+$A^{-1/2}eXA^{-1/2}=rX$ implies $A+ueX\le(1+r)A$ on $0\le u\le1$.
+Use the reverse identity in (629.3), (629.2), and $g_A(X)=2L_a$:
+
+$$
+ D(A\Vert B)\ge\frac{e^2g_A(X)}{2(1+r)}
+ =\frac{e^2L_a}{1+r}\ge\frac{e^2L_a}{2}.
+\tag{630.4}
+$$
+
+Combining (628.2), (630.3) and (630.4) proves the loss bound in (626.3).
+The comparison remains valid as $r\to1$ without a lower bound on $\det B$.
+
+## 631. The trace-norm bound and uniform moving-corner conclusion
+
+Write $d_0=\sqrt{ab}$ and $d_B=\sqrt{ab-e^2}$. The positive qubit root is
+
+$$
+ \sqrt B=\frac{B+d_BI}{\sqrt{1+2d_B}}.
+\tag{631.1}
+$$
+
+For $j=a,b$ the derivative of $(j+x)/\sqrt{1+2x}$ is
+$(1+x-j)/(1+2x)^{3/2}\in[0,1]$ on $0\le x\le d_0$. Also
+$d_0-d_B=d_0(1-\sqrt{1-r^2})\le d_0r=e$. Thus each diagonal entry of
+$\sqrt B-\sqrt A$ has modulus at most $e$, and its off-diagonal entries
+are $e/\sqrt{1+2d_B}$, also at most $e$. Therefore
+
+$$
+ \alpha=\|\sqrt B-\sqrt A\|_2^2\le4e^2.
+\tag{631.2}
+$$
+
+Take the two amplitudes
+
+$$
+ U_0=\operatorname{diag}(\sqrt A,\sqrt A)(\sqrt P\otimes I),\qquad
+ U_1=\operatorname{diag}(\sqrt B,\sqrt A)(\sqrt P\otimes I).
+$$
+
+They satisfy $U_0U_0^*=\rho_0$, $U_1U_1^*=Y$,
+$\|U_0\|_2=\|U_1\|_2=1$ and $\|U_1-U_0\|_2^2=p\alpha$.
+Factoring the difference of their products and using Schatten Holder yields
+
+$$
+ \|\rho_0-Y\|_1\le2\sqrt{p\alpha}\le4te.
+\tag{631.3}
+$$
+
+Exactly $\rho-\rho_0=tezX\otimes X$, so
+$\|\rho-\rho_0\|_1=4te|z|$. The triangle inequality gives
+$N\le4te(|z|+1)$. Finally
+
+$$
+ (|z|+1)^2\le
+ (z^2L_p/4+L_a/2)(4/L_p+2/L_a)
+$$
+
+by weighted Cauchy–Schwarz. This proves the score bound in (626.3).
+Both $L_p$ and $L_a$ tend to infinity as $p,a\to0$, uniformly over all
+remaining allowed parameters. The proof uses exact physical identities
+and comparisons at the moving base, including arbitrarily vanishing
+source and reference Schur gaps.
+
+## 632. A strict coefficient-six exclusion in every finite dimension
+
+The following larger class explains the strict finite-state assertion and
+its behavior under environment channels.
+
+**Proposition 632.1 (proportional source diagonals).** Let $A,B$ be densities
+with the same environmental support, and work on that support. Let
+$0<\tau<1$, $P=\begin{pmatrix}p&h\\\bar h&1-p\end{pmatrix}>0$,
+and let $\rho$ be any joint density satisfying
+
+$$
+ \operatorname{Tr}_E\rho=P,\qquad
+ \rho_{00}=pA,\qquad \rho_{11}=(1-p)A,
+ \qquad \sigma=\operatorname{diag}((1-\tau)B,\tau A).
+\tag{632.1}
+$$
+
+The off-diagonal source block may be arbitrary complex subject to these
+conditions and positivity. Put
+
+$$
+ d=D(\rho\Vert P\otimes A),\quad\delta=pD(A\Vert B),\quad
+ \alpha=\|\sqrt B-\sqrt A\|_2^2,\quad\beta=p\alpha.
+$$
+
+Then, with the actual return and loss (626.1),
+
+$$
+\begin{gathered}
+ Y=\begin{pmatrix}pB&h\sqrt B\sqrt A\\
+ \bar h\sqrt A\sqrt B&(1-p)A\end{pmatrix},\qquad \Delta=d+\delta,\\
+ N\le\sqrt{2d}+2\sqrt\beta,\\
+ \Delta-\frac{N^2}{6}\ge
+ \delta-\beta+\frac{(2\sqrt d-\sqrt{2\beta})^2}{6}.
+\tag{632.2}
+\end{gathered}
+$$
+
+Every datum with $\Delta>0$ has $N^2/\Delta<6$. If $A\ne B$, the slack is
+at least $p[D(A\Vert B)-\alpha]>0$. If $A=B$, then $N^2\le2\Delta$.
+There is no dimension, spectral-floor or $\tau$ coefficient in these bounds.
+
+*Proof.* The reference root calculation and entropy subtraction in §628
+apply word for word, since the source environmental marginal is $A$ and
+its diagonal blocks are proportional to $A$. The amplitudes in §631 also
+apply in every dimension, with $h$ in place of $kts$. Thus
+$\|P\otimes A-Y\|_1\le2\sqrt\beta$.
+Quantum Pinsker with natural logs and full trace norm gives
+$\|\rho-P\otimes A\|_1\le\sqrt{2d}$.
+For completeness, measurement of the positive spectral projection of the
+difference has probability difference half its trace norm. Relative-entropy
+data processing and the binary inequality
+$D_{\rm Ber}(u\Vert v)\ge2(u-v)^2$ give the claim. The binary inequality
+follows by twice integrating the second derivative
+$1/[u(1-u)]\ge4$ about $u=v$; endpoint cases follow by limits.
+The triangle inequality now proves the norm bound. The exact identity
+
+$$
+ 6(d+\delta)-(\sqrt{2d}+2\sqrt\beta)^2
+ =(2\sqrt d-\sqrt{2\beta})^2+6(\delta-\beta)
+$$
+
+gives the last line of (632.2).
+
+To prove strictness, let $h_0=\operatorname{Tr}\sqrt A\sqrt B$.
+In eigenbases of $A,B$, $q_{ij}=a_i|\langle i|j\rangle|^2$ is a
+probability distribution and Jensen gives
+
+$$
+\begin{aligned}
+ D(A\Vert B)
+ &=-2\sum_{ij}q_{ij}\log\sqrt{b_j/a_i}\\
+ &\ge-2\log\sum_{ij}q_{ij}\sqrt{b_j/a_i}
+ =-2\log h_0.
+\end{aligned}
+$$
+
+HS Cauchy–Schwarz gives $h_0\le1$, with equality precisely when $A=B$.
+If $A\ne B$, then $0<h_0<1$, so
+
+$$
+ D(A\Vert B)\ge-2\log h_0>2(1-h_0)=\alpha.
+\tag{632.3}
+$$
+
+Since $p>0$, $\delta>\beta$, proving strictness. If $A=B$, then
+$Y=P\otimes A$ and Pinsker gives $N^2\le2\Delta$, strictly below
+$6\Delta$ whenever $\Delta>0$. If $\Delta=0$, both nonnegative costs
+vanish, giving $N=0$; no score is assigned there. Singular source densities
+are allowed: $P\otimes A$ is faithful on the stated common finite support,
+and the trace-entropy formulas use the usual supported convention. $\square$
+
+Theorem 626.1's strict assertion follows by applying this proposition.
+The proposition also rules out an above-six example with arbitrary complex
+extra source coherence whenever its diagonal hypotheses hold. Its proof
+alone does not provide the sharper logarithmic corner collapse for arbitrary
+complex directions.
+
+## 633. Actual CPTP compression, precise remaining case and evidence boundary
+
+Apply any environment CPTP map $\mathcal C$ to (626.2), with arbitrary finite
+output dimension. Write $A'=\mathcal C(A)$, $B'=\mathcal C(B)$ and
+$H'=\mathcal C(X)$, and let $\rho',\sigma'$ be the actual channel outputs.
+Linearity and trace preservation give, exactly,
+
+$$
+\begin{gathered}
+ \operatorname{Tr}_{E'}\rho'=P,\qquad
+ \operatorname{Tr}_{E'}\sigma'=Q,\\
+ \rho'_{00}=pA',\quad \rho'_{11}=s^2A',\quad
+ \rho'_{01}=ktsA'+tezH',\quad
+ \sigma'=\operatorname{diag}((1-\tau)B',\tau A').
+\tag{633.1}
+\end{gathered}
+$$
+
+Moreover $(1-r)A\le B\le(1+r)A$, hence
+$(1-r)A'\le B'\le(1+r)A'$. Thus $A',B'$ have exactly the same support.
+On that actual support Proposition 632.1 applies to these very output
+objects. In particular the recomputed ordinary return is
+
+$$
+ Y'=\begin{pmatrix}pB'&kts\sqrt{B'}\sqrt{A'}\\
+ kts\sqrt{A'}\sqrt{B'}&s^2A'\end{pmatrix}.
+\tag{633.2}
+$$
+
+This is generally different from $(\operatorname{id}_R\otimes\mathcal C)Y$.
+The dimension-independent slack (632.2) holds at the output, and every
+positive-loss output score is strictly below six. This is an exclusion of
+strict excess in the stated class, not a compressor preserving strict excess
+for general inputs.
+
+The Pauli parametrization and its logarithmic output collapse need not
+survive an arbitrary environment map. Dephasing in the $A$ eigenbasis sends
+$B$ to $A$ and $X$ to zero. The actual output pair is then
+$P\otimes A,Q\otimes A$, with $\Delta'=N'=0$ even though the input has
+$\Delta,N>0$. Resetting the environment to dimension one has the same effect.
+
+Even a positive output loss need not have a collapsing score. To see the
+precise distinction, take $z=0$, fixed $0<k=k_0<1$, fixed $0<r<1$,
+$a=p\downarrow0$, and the fixed depolarizing channel
+$\mathcal C(T)=T/2+\operatorname{Tr}(T)I_2/4$. Put $\epsilon=e/2$.
+Then $A'\to\operatorname{diag}(1/4,3/4)$,
+$B'=A'+\epsilon X$ and $\rho'=P\otimes A'$, so $d'=0$.
+At this faithful environmental limit the root derivative $L$ solves
+$\sqrt{A'}L+L\sqrt{A'}=X$. Its off-diagonal entries are
+$1/(\sqrt{a'}+\sqrt{b'})$, whence $\|L\sqrt{A'}\|_1=1$.
+The exact return (633.2) and the entropy Hessian give
+
+$$
+ N'\sim2k_0\sqrt p\,\epsilon,\qquad
+ \Delta'\sim2(\log3)p\epsilon^2,\qquad
+ \frac{N'^2}{\Delta'}\longrightarrow\frac{2k_0^2}{\log3}>0.
+\tag{633.3}
+$$
+
+The top diagonal residual $-p\epsilon X$ is smaller on this norm scale;
+the remaining root error is $O(\sqrt p\,\epsilon^2)$ because the output
+base stays faithful. Thus these are ordinary fixed-faithful expansions at
+the OUTPUT, not substitutions at a moving singular base. Input scores
+collapse by Theorem 626.1, while output scores have the positive limit
+(633.3). This does not contradict the strict bound in Proposition 632.1.
+
+There is an exact, limited dimension reduction for common spectators.
+Append any common finite faithful density $\omega$ to both inputs and
+include it in the environment. The actual benchmark is $Y\otimes\omega$,
+the loss is $\Delta$, and the norm is $N$. Tracing out that spectator is
+an environment-only CPTP map to the original two-dimensional environment;
+appending $\omega$ is an inverse on the source, reference and recomputed
+benchmark. This proves no bounded-output compression theorem for arbitrary
+strict-excess seeds.
+
+The first nearby unresolved branch already has nonzero reference coherence
+$W=kD$ with $D=X$ and $A=\operatorname{diag}(a,1-a)$, under its true moving
+Schur positivity. Even $C=U=V=0,W=kX,Z=zX$ makes $\log\sigma$ cease to be
+retained-block diagonal and invalidates the derivation of (628.2).
+The sharp noncommuting continuation $C=D=X,U=uX,V=vX,W=kX$ is also outside
+this proof. Nonproportional source diagonal blocks supply another first
+boundary. The unrestricted finite-displacement $C(2)$ question, an actual
+strict-above-six seed, a dimension-uniform bounded-output environment
+compressor preserving strict excess, and its general vanishing relative
+residual budget remain unsettled here.
+
+The source of (626.2)–(632.3) and the compression exclusion is
+`crossdomain-dec06-round11/petz/proof.txt`, 6 December 2026, SHA-256
+`5db7963f7a2ddc9cee32f155884604c9edfd65c8ece0d5effcf8b8380d38d2d0`.
+Its native diagnostic `check.py` has SHA-256
+`3583468812ca4576ba75d42b8bc20157878fa6186cdd0c09116923f89ec0e333`.
+This append supplies a separate analytic audit and a connected edition in
+`crossdomain-dec06-round11/petz-review`; (633.3) is an additional independent
+scope check. It preserves the inherited physical convention and credits the
+commuting flag results of VII §§558–601 without extending their original
+claims by assertion. It does not rely on the trine-radius results of
+§§602–625.
+
+At the specified main pin, `BKMFlagRefinementPetz.lean` supplies the actual
+ordinary-Petz convention; `ReferencePetzChannel.lean` supplies its supported
+completion. The inspected `PetzTangentTraceNorm.lean`,
+`PetzFixedMarginalNoise.lean` and `PetzProductSourceOverlap.lean` contain
+related tangent, noise-continuity and product-overlap results. No inspected
+statement is claimed to formally establish the new correlated finite theorem.
+The author's saved Yang, arXiv:2609.33815v2, Theorem IV.5, gives pointwise
+bounds with spectral coefficients; averaged universal recovery results
+must not be substituted for the ordinary return. No external priority or
+exhaustive literature-absence claim is made.
+
+The unchanged supplied checker was independently rerun and exited zero on
+its eight 210-digit cases. A separately written native replay exited zero
+with `ALL_INDEPENDENT_CHECKS_PASSED`, checking 44 exact symbolic identities
+and bounded small-matrix spectral diagnostics at 260 decimal digits. These
+include true retained/environment marginals, tau cancellation at both
+ends, exact spectral collision, moving source/reference Schur edges,
+unbounded coherence, complex higher-dimensional coherence, a genuine
+3-to-2 CPTP compression, common singular output support, the root metric
+comparison, both trace-norm bounds, dephasing, spectators and (633.3).
+The real command results are in `native-terminal.log`, exact source hashes
+in `source-manifest.json`, and independent replay details in
+`independent-replay.py` and `independent-replay.json`. Finite diagnostic
+arithmetic is distinct from the analytic universal proof. No Lean, kernel,
+freezing, official acceptance or blind multi-model consensus is claimed.
+Only the assigned audit target and required runner artifacts were written;
+no Git mutation, worktree, build, external post or other dispatch occurred.
+
+## 追加锚（本行以下为增补区）

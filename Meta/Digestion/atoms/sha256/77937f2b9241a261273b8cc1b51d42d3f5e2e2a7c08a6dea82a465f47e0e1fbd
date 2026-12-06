@@ -1,0 +1,47 @@
+## 628. The actual return and exact entropy-log cancellation
+
+At every allowed positive $\tau$ the literal square root is
+$\sqrt\sigma=\operatorname{diag}(\sqrt{1-\tau}\sqrt B,
+\sqrt\tau\sqrt A)$. Multiplying by the actual middle factor in (626.1)
+gives
+
+$$
+ Y=\begin{pmatrix}
+ pB&kts\sqrt B\sqrt A\\
+ kts\sqrt A\sqrt B&s^2A
+ \end{pmatrix},\qquad \operatorname{Tr}Y=1.
+\tag{628.1}
+$$
+
+The order of the noncommuting roots is retained. No singular reference at
+$\tau=0$ is substituted for this state.
+
+Put $d=D(\rho\Vert\rho_0)$ and $\delta=pD(A\Vert B)$. The exact identity is
+
+$$
+ \Delta=d+\delta.
+\tag{628.2}
+$$
+
+Indeed, the retained and environmental marginals of $\rho$ imply
+
+$$
+ \operatorname{Tr}\rho\log\rho_0
+ =\operatorname{Tr}P\log P+\operatorname{Tr}A\log A.
+$$
+
+On the other hand,
+
+$$
+\begin{aligned}
+ \operatorname{Tr}\rho\log\sigma
+ &=p\log(1-\tau)+s^2\log\tau
+   +p\operatorname{Tr}A\log B+s^2\operatorname{Tr}A\log A,\\
+ \operatorname{Tr}P\log Q&=p\log(1-\tau)+s^2\log\tau.
+\end{aligned}
+$$
+
+Substitution proves (628.2). It cancels both reference scalar logarithms
+and the moving $\log A$ baseline before any estimate. Since $A\ne B$,
+$\delta>0$, and therefore $\Delta>0$ throughout the domain.
+

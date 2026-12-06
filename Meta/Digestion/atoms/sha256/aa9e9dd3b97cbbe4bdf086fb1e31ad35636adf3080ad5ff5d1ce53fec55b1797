@@ -1,0 +1,52 @@
+## 627. Exact positivity and both physical marginals
+
+The determinants
+
+$$
+ \det B=ab(1-r^2)>0,\qquad \det P=(1-k^2)ps^2>0
+\tag{627.1}
+$$
+
+prove positivity of $B,P$. Let $G=\operatorname{diag}(t,s)\otimes\sqrt A$.
+Then
+
+$$
+ \rho=GHG,\qquad \rho_0=P\otimes A=GH_0G,\qquad
+ H=\begin{pmatrix}I&kI+wX\\kI+wX&I\end{pmatrix},\quad
+ H_0=\begin{pmatrix}I&kI\\kI&I\end{pmatrix}.
+\tag{627.2}
+$$
+
+The eigenvalues of $H$ are $1+uk+uvw$, $u,v\in\{1,-1\}$.
+Consequently $\rho>0$ precisely when $|w|<1-k$. Directly, its Schur
+complement at $s^2A$, divided by $p$, equals
+
+$$
+ (1-k^2)A-\frac{2kez}{s}X-\frac{e^2z^2}{s^2}XA^{-1}X
+ =\sqrt A\bigl[(1-k^2-w^2)I-2kwX\bigr]\sqrt A.
+\tag{627.3}
+$$
+
+The middle factor has eigenvalues $1-(k+w)^2$ and $1-(k-w)^2$.
+This verifies the true source edge without replacing it by an asymptotic
+positivity condition. Positivity of $B,A$ and $0<\tau<1$ proves
+$\sigma>0$.
+
+Since $\operatorname{Tr}A=\operatorname{Tr}B=1$ and
+$\operatorname{Tr}X=0$, both states have trace one and
+
+$$
+\begin{gathered}
+ \operatorname{Tr}_E\rho=P,\qquad \operatorname{Tr}_E\sigma=Q,\\
+ \rho_E=\operatorname{Tr}_R\rho=A,\qquad
+ \sigma_E=\operatorname{Tr}_R\sigma=A+(1-\tau)eX.
+\tag{627.4}
+\end{gathered}
+$$
+
+In particular $[A,B]=e[A,X]\ne0$ and
+$[\rho_E,\sigma_E]=(1-\tau)e[A,X]\ne0$. Thus the two conditional reference
+blocks have no common diagonalizing unitary. For $z\ne0$ also $[A,Z]\ne0$.
+When $k>0$ and $\tau\ne1/2$, the actual retained marginals do not commute.
+This is not a rotation of a commuting environmental flag construction.
+

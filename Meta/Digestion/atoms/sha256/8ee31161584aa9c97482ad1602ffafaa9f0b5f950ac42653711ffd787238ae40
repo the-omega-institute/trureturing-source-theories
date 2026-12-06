@@ -1,0 +1,49 @@
+## 626. A noncommuting moving environmental corner with extra source coherence
+
+This append returns to the physical ordinary-Petz family of Continuation V,
+§372. It is separate from the rare-trine common-reverse-radius experiment in
+§§612–625. All logarithms in §§626–633 are natural and all trace norms are
+FULL, unhalved trace norms. All spaces are finite dimensional. “Arbitrary
+dimension” below means every finite environmental dimension with the same
+constants. The read-only comparison pins are main
+`514281e6789cd3fdd62b2ba50ec8ce36bafc8cf3` and Theory
+`ce9c160be937eb57b6c55a15d1bed1418ff2aa1d`.
+
+The retained system is a qubit, ordered before the environment. For actual
+joint densities let
+
+$$
+\begin{gathered}
+ P=\operatorname{Tr}_E\rho,\qquad Q=\operatorname{Tr}_E\sigma,\\
+ Y=\sqrt\sigma(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\qquad
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+ N=\|\rho-Y\|_1.
+\tag{626.1}
+\end{gathered}
+$$
+
+In V §372, $Z$ means the extra SOURCE coherence in $ktsA_t+teZ$.
+It is not an environmental reference or a retained likelihood ratio.
+Here take $E=\mathbb C^2$ and define
+
+$$
+\begin{gathered}
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ A=\operatorname{diag}(a,b),\quad b=1-a,\quad
+ 0<a\le\tfrac14,\quad 0<p=t^2\le\tfrac14,\quad s=\sqrt{1-p},\\
+ 0\le k<1,\quad 0<r<1,\quad e=r\sqrt{ab},\quad
+ z\in\mathbb R,\quad w=rz/s,\quad |w|<1-k,\quad 0<\tau<1,\\
+ B=A+eX,\quad P=\begin{pmatrix}p&kts\\kts&s^2\end{pmatrix},\quad
+ Q=\operatorname{diag}(1-\tau,\tau),\\
+ \rho=\begin{pmatrix}pA&ktsA+tezX\\ktsA+tezX&s^2A\end{pmatrix},\qquad
+ \sigma=\operatorname{diag}((1-\tau)B,\tau A).
+\tag{626.2}
+\end{gathered}
+$$
+
+Thus $C=U=V=W=0$, $D=X$, and $Z=zX$ in the physical block formulas
+of V §372. The positive scalar $\tau$ is now arbitrary, and $k=0$ is
+also allowed. These are explicit extensions of that definition's prescribed
+$\tau=(te)^{12}$ and $0<k<1$. The ratio $r=e/\sqrt{ab}$ here is different
+from the ratio $e/a$ in the commuting flag family of VII §§558–601.
+

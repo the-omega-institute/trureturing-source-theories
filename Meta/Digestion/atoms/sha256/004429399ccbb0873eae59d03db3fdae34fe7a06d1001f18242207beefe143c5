@@ -1,0 +1,126 @@
+## 633. Actual CPTP compression, precise remaining case and evidence boundary
+
+Apply any environment CPTP map $\mathcal C$ to (626.2), with arbitrary finite
+output dimension. Write $A'=\mathcal C(A)$, $B'=\mathcal C(B)$ and
+$H'=\mathcal C(X)$, and let $\rho',\sigma'$ be the actual channel outputs.
+Linearity and trace preservation give, exactly,
+
+$$
+\begin{gathered}
+ \operatorname{Tr}_{E'}\rho'=P,\qquad
+ \operatorname{Tr}_{E'}\sigma'=Q,\\
+ \rho'_{00}=pA',\quad \rho'_{11}=s^2A',\quad
+ \rho'_{01}=ktsA'+tezH',\quad
+ \sigma'=\operatorname{diag}((1-\tau)B',\tau A').
+\tag{633.1}
+\end{gathered}
+$$
+
+Moreover $(1-r)A\le B\le(1+r)A$, hence
+$(1-r)A'\le B'\le(1+r)A'$. Thus $A',B'$ have exactly the same support.
+On that actual support Proposition 632.1 applies to these very output
+objects. In particular the recomputed ordinary return is
+
+$$
+ Y'=\begin{pmatrix}pB'&kts\sqrt{B'}\sqrt{A'}\\
+ kts\sqrt{A'}\sqrt{B'}&s^2A'\end{pmatrix}.
+\tag{633.2}
+$$
+
+This is generally different from $(\operatorname{id}_R\otimes\mathcal C)Y$.
+The dimension-independent slack (632.2) holds at the output, and every
+positive-loss output score is strictly below six. This is an exclusion of
+strict excess in the stated class, not a compressor preserving strict excess
+for general inputs.
+
+The Pauli parametrization and its logarithmic output collapse need not
+survive an arbitrary environment map. Dephasing in the $A$ eigenbasis sends
+$B$ to $A$ and $X$ to zero. The actual output pair is then
+$P\otimes A,Q\otimes A$, with $\Delta'=N'=0$ even though the input has
+$\Delta,N>0$. Resetting the environment to dimension one has the same effect.
+
+Even a positive output loss need not have a collapsing score. To see the
+precise distinction, take $z=0$, fixed $0<k=k_0<1$, fixed $0<r<1$,
+$a=p\downarrow0$, and the fixed depolarizing channel
+$\mathcal C(T)=T/2+\operatorname{Tr}(T)I_2/4$. Put $\epsilon=e/2$.
+Then $A'\to\operatorname{diag}(1/4,3/4)$,
+$B'=A'+\epsilon X$ and $\rho'=P\otimes A'$, so $d'=0$.
+At this faithful environmental limit the root derivative $L$ solves
+$\sqrt{A'}L+L\sqrt{A'}=X$. Its off-diagonal entries are
+$1/(\sqrt{a'}+\sqrt{b'})$, whence $\|L\sqrt{A'}\|_1=1$.
+The exact return (633.2) and the entropy Hessian give
+
+$$
+ N'\sim2k_0\sqrt p\,\epsilon,\qquad
+ \Delta'\sim2(\log3)p\epsilon^2,\qquad
+ \frac{N'^2}{\Delta'}\longrightarrow\frac{2k_0^2}{\log3}>0.
+\tag{633.3}
+$$
+
+The top diagonal residual $-p\epsilon X$ is smaller on this norm scale;
+the remaining root error is $O(\sqrt p\,\epsilon^2)$ because the output
+base stays faithful. Thus these are ordinary fixed-faithful expansions at
+the OUTPUT, not substitutions at a moving singular base. Input scores
+collapse by Theorem 626.1, while output scores have the positive limit
+(633.3). This does not contradict the strict bound in Proposition 632.1.
+
+There is an exact, limited dimension reduction for common spectators.
+Append any common finite faithful density $\omega$ to both inputs and
+include it in the environment. The actual benchmark is $Y\otimes\omega$,
+the loss is $\Delta$, and the norm is $N$. Tracing out that spectator is
+an environment-only CPTP map to the original two-dimensional environment;
+appending $\omega$ is an inverse on the source, reference and recomputed
+benchmark. This proves no bounded-output compression theorem for arbitrary
+strict-excess seeds.
+
+The first nearby unresolved branch already has nonzero reference coherence
+$W=kD$ with $D=X$ and $A=\operatorname{diag}(a,1-a)$, under its true moving
+Schur positivity. Even $C=U=V=0,W=kX,Z=zX$ makes $\log\sigma$ cease to be
+retained-block diagonal and invalidates the derivation of (628.2).
+The sharp noncommuting continuation $C=D=X,U=uX,V=vX,W=kX$ is also outside
+this proof. Nonproportional source diagonal blocks supply another first
+boundary. The unrestricted finite-displacement $C(2)$ question, an actual
+strict-above-six seed, a dimension-uniform bounded-output environment
+compressor preserving strict excess, and its general vanishing relative
+residual budget remain unsettled here.
+
+The source of (626.2)–(632.3) and the compression exclusion is
+`crossdomain-dec06-round11/petz/proof.txt`, 6 December 2026, SHA-256
+`5db7963f7a2ddc9cee32f155884604c9edfd65c8ece0d5effcf8b8380d38d2d0`.
+Its native diagnostic `check.py` has SHA-256
+`3583468812ca4576ba75d42b8bc20157878fa6186cdd0c09116923f89ec0e333`.
+This append supplies a separate analytic audit and a connected edition in
+`crossdomain-dec06-round11/petz-review`; (633.3) is an additional independent
+scope check. It preserves the inherited physical convention and credits the
+commuting flag results of VII §§558–601 without extending their original
+claims by assertion. It does not rely on the trine-radius results of
+§§602–625.
+
+At the specified main pin, `BKMFlagRefinementPetz.lean` supplies the actual
+ordinary-Petz convention; `ReferencePetzChannel.lean` supplies its supported
+completion. The inspected `PetzTangentTraceNorm.lean`,
+`PetzFixedMarginalNoise.lean` and `PetzProductSourceOverlap.lean` contain
+related tangent, noise-continuity and product-overlap results. No inspected
+statement is claimed to formally establish the new correlated finite theorem.
+The author's saved Yang, arXiv:2609.33815v2, Theorem IV.5, gives pointwise
+bounds with spectral coefficients; averaged universal recovery results
+must not be substituted for the ordinary return. No external priority or
+exhaustive literature-absence claim is made.
+
+The unchanged supplied checker was independently rerun and exited zero on
+its eight 210-digit cases. A separately written native replay exited zero
+with `ALL_INDEPENDENT_CHECKS_PASSED`, checking 44 exact symbolic identities
+and bounded small-matrix spectral diagnostics at 260 decimal digits. These
+include true retained/environment marginals, tau cancellation at both
+ends, exact spectral collision, moving source/reference Schur edges,
+unbounded coherence, complex higher-dimensional coherence, a genuine
+3-to-2 CPTP compression, common singular output support, the root metric
+comparison, both trace-norm bounds, dephasing, spectators and (633.3).
+The real command results are in `native-terminal.log`, exact source hashes
+in `source-manifest.json`, and independent replay details in
+`independent-replay.py` and `independent-replay.json`. Finite diagnostic
+arithmetic is distinct from the analytic universal proof. No Lean, kernel,
+freezing, official acceptance or blind multi-model consensus is claimed.
+Only the assigned audit target and required runner artifacts were written;
+no Git mutation, worktree, build, external post or other dispatch occurred.
+

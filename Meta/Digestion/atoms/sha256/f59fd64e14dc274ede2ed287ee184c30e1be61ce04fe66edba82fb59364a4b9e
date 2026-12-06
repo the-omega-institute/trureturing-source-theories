@@ -1,0 +1,57 @@
+## 629. Moving-base entropy Hessian without a terminal spectral floor
+
+For a positive matrix $T$ and a Hermitian direction $K$, write
+
+$$
+ g_T(K)=\operatorname{Tr}K\,D\log_T[K]
+ =\int_0^\infty\operatorname{Tr}K(T+xI)^{-1}K(T+xI)^{-1}\,dx.
+\tag{629.1}
+$$
+
+If $0<T\le cS$, then
+
+$$
+ g_T(K)\ge c^{-1}g_S(K).
+\tag{629.2}
+$$
+
+To justify this also for indefinite $K$, put $R=(T+xI)^{-1}$ and
+$R_0=(cS+xI)^{-1}$. Inverse order gives $R\ge R_0\ge0$. Under column
+vectorization the integrand is the quadratic form of $R^T\otimes R$.
+The difference
+
+$$
+ R^T\otimes R-R_0^T\otimes R_0
+ =(R^T-R_0^T)\otimes R+R_0^T\otimes(R-R_0)
+$$
+
+is positive semidefinite. Integration and $x=cy$ give
+$g_{cS}=c^{-1}g_S$, proving (629.2).
+
+For equal-trace positive $S,T$ and $K=T-S$, twice integrating the Hessian
+of $\operatorname{Tr}T\log T$ gives both Bregman identities
+
+$$
+\begin{aligned}
+ D(T\Vert S)&=\int_0^1(1-u)g_{S+uK}(K)\,du,\\
+ D(S\Vert T)&=\int_0^1u\,g_{S+uK}(K)\,du.
+\end{aligned}
+\tag{629.3}
+$$
+
+The gradient is $\log T+I$; the linear trace terms vanish because
+$\operatorname{Tr}K=0$.
+
+The factors $H,H_0$ in (627.2) commute, and their eigenvalue ratios are
+$1+uvw/(1+uk)$. They are positive and at most
+$1+|w|/(1-k)<2$. Hence $\rho\le2\rho_0$, and the entire segment from
+$\rho_0$ to $\rho$ lies below $2\rho_0$. Equations (629.2)–(629.3) imply
+
+$$
+ d\ge\tfrac14g_{\rho_0}(\rho-\rho_0).
+\tag{629.4}
+$$
+
+This uses no lower comparison uniform in the parameters. The terminal
+source Schur gap may vanish at any rate.
+

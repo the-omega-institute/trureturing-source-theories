@@ -1,0 +1,51 @@
+## 631. The trace-norm bound and uniform moving-corner conclusion
+
+Write $d_0=\sqrt{ab}$ and $d_B=\sqrt{ab-e^2}$. The positive qubit root is
+
+$$
+ \sqrt B=\frac{B+d_BI}{\sqrt{1+2d_B}}.
+\tag{631.1}
+$$
+
+For $j=a,b$ the derivative of $(j+x)/\sqrt{1+2x}$ is
+$(1+x-j)/(1+2x)^{3/2}\in[0,1]$ on $0\le x\le d_0$. Also
+$d_0-d_B=d_0(1-\sqrt{1-r^2})\le d_0r=e$. Thus each diagonal entry of
+$\sqrt B-\sqrt A$ has modulus at most $e$, and its off-diagonal entries
+are $e/\sqrt{1+2d_B}$, also at most $e$. Therefore
+
+$$
+ \alpha=\|\sqrt B-\sqrt A\|_2^2\le4e^2.
+\tag{631.2}
+$$
+
+Take the two amplitudes
+
+$$
+ U_0=\operatorname{diag}(\sqrt A,\sqrt A)(\sqrt P\otimes I),\qquad
+ U_1=\operatorname{diag}(\sqrt B,\sqrt A)(\sqrt P\otimes I).
+$$
+
+They satisfy $U_0U_0^*=\rho_0$, $U_1U_1^*=Y$,
+$\|U_0\|_2=\|U_1\|_2=1$ and $\|U_1-U_0\|_2^2=p\alpha$.
+Factoring the difference of their products and using Schatten Holder yields
+
+$$
+ \|\rho_0-Y\|_1\le2\sqrt{p\alpha}\le4te.
+\tag{631.3}
+$$
+
+Exactly $\rho-\rho_0=tezX\otimes X$, so
+$\|\rho-\rho_0\|_1=4te|z|$. The triangle inequality gives
+$N\le4te(|z|+1)$. Finally
+
+$$
+ (|z|+1)^2\le
+ (z^2L_p/4+L_a/2)(4/L_p+2/L_a)
+$$
+
+by weighted Cauchy–Schwarz. This proves the score bound in (626.3).
+Both $L_p$ and $L_a$ tend to infinity as $p,a\to0$, uniformly over all
+remaining allowed parameters. The proof uses exact physical identities
+and comparisons at the moving base, including arbitrarily vanishing
+source and reference Schur gaps.
+
