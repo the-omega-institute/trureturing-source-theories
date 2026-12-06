@@ -1,0 +1,52 @@
+**Theorem 335.1 (exact finite window).** If $NB\to\lambda\in[0,\infty)$, then
+$$
+R_N\longrightarrow\frac{1-\sqrt{1-e^{-4\kappa\lambda}}}{2}.
+\tag{335.1}
+$$
+This includes $\lambda=0$ without a condition on $NA$, and includes the singular endpoint $\kappa=1$.
+
+Proof. Put $H=A+B$. Measuring whether each copy lies in the active plane $\operatorname{span}\{01,10\}$ preserves both states exactly when the outcomes and conditional states are retained: both densities are already block diagonal, and forgetting the flags recovers the original densities. The inactive conditional state is common to both labels. The number $M$ of active copies is therefore $\operatorname{Bin}(N,H)$ under either label; conditional on the full flags, the only label information lies in $R_\pm^{\otimes M}$, where $R_\pm=X_\pm/H$.
+
+The common active eigenvalues are $u=1-v\ge v\ge0$, with $v=O(x)$. In the qubit Schur–Weyl decomposition, the block indexed by $0\le j\le\lfloor M/2\rfloor$ is
+$$
+(\det R_\pm)^j\operatorname{Sym}^{M-2j}(R_\pm)
+\otimes I_{m_{M,j}},\qquad
+m_{M,j}=\binom Mj-\binom M{j-1}.
+\tag{335.2}
+$$
+The convention is $\binom M{-1}=0$. To see the form of the block, the $GL_2$ representation with highest weight $(M-j,j)$ is $(\det)^j\operatorname{Sym}^{M-2j}$, while the permutation multiplicity space carries the identity. Evaluation on eigenvalues $u,v$ gives unnormalized eigenvalues
+$$
+(uv)^j u^{d-k}v^k,\qquad d=M-2j,\quad 0\le k\le d.
+$$
+Thus both labels have exactly the same block weights; their normalized block spectra are proportional to $1,\zeta,\ldots,\zeta^d$, where $\zeta=v/u=O(x)$. The multiplicity density is maximally mixed and common. These conclusions extend to $v=0$ by continuity, in which case only $j=0$ has positive weight.
+
+Replacing each normalized representation block by its top eigenline changes the trace norm of either label by at most
+$$
+2\left(1-\frac1{1+\zeta+\cdots+\zeta^d}\right)
+\le\frac{2\zeta}{1-\zeta}.
+\tag{335.3}
+$$
+This bound is uniform in $M,j$. The replacement is only a comparison of states in the Helstrom formula; it does not prescribe a label-dependent physical operation. The actual optimal test can first read the common flags and representation blocks, and then use the Helstrom test of the original two block densities.
+
+The upper eigenvectors of $X_+,X_-$ have squared overlap
+$$
+w=1-\frac{4\kappa AB}{(A-B)^2+4\kappa AB}
+=1-4\kappa x+O(x^2).
+\tag{335.4}
+$$
+For example their spectral Bloch unit vectors have equal longitudinal and opposite transverse components, which gives this identity. The two top representation lines in (335.2) are their $d$-fold symmetric tensors, with squared overlap $w^d$. If $J$ denotes the random block index under the common block law, (335.3) gives the quantitative risk comparison
+$$
+\left|R_N-\mathbb E\,\frac{1-\sqrt{1-w^{M-2J}}}{2}\right|
+\le\frac{\zeta}{1-\zeta}=O(x).
+\tag{335.5}
+$$
+The empty active product has risk $1/2$, in agreement with this formula at $M=J=0$.
+
+For completeness the required control of $J$ is independent of the size of $M$. In the plus eigenbasis, count occurrences of its small eigenvector. This count $K$ has law $\operatorname{Bin}(M,v)$ and commutes with the representation projections. Its value on the $k$th line of (335.2) is $j+k$: $j$ comes from the determinant factor and $k$ from the symmetric power. Consequently $J\le K$ in this joint spectral law and $\mathbb E[J\mid M]\le Mv$. Also
+$$
+\mathbb E[Mx]=NB(1+x),\qquad
+\operatorname{Var}(Mx)\le NB(1+x)x,\qquad
+\mathbb E[Jx]\le NB(1+x)v.
+$$
+When $NB\to\lambda<\infty$, these estimates imply $Mx\to\lambda$ in mean square and $Jx\to0$ in probability. Since $\log w/x\to-4\kappa$, $w^{M-2J}\to e^{-4\kappa\lambda}$ in probability. The pure-state risk is a bounded continuous function of this squared overlap. Taking expectations in (335.5) proves (335.1). At $\kappa=1$, $v=\zeta=0$ and $J=0$ exactly, so the same argument applies directly. $\square$
+

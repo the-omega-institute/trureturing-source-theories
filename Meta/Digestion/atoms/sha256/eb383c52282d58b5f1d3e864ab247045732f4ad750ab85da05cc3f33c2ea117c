@@ -1,0 +1,27 @@
+## 332. Two physical occupation scales and the exact coherence debit
+
+We continue §§328–330 with their ordinary trace, natural logarithms, exact signed states and unhalved physical energy. In this section the first temperature may also vary. Set
+$$
+0\le t\le\beta<\infty,\quad
+a=\frac1{1+e^t},\quad b=1-a,\quad
+\epsilon=\frac1{1+e^\beta},\quad
+\Sigma=d_t\otimes d_\beta,
+\qquad r=\frac1p,\quad s=1-r,\quad c_p=\frac1{2rs}.
+$$
+Thus the four diagonal masses in §328 are still $D=a\epsilon$, $A=a(1-\epsilon)$, $B=b\epsilon$, $C=b(1-\epsilon)$. The sole corner is $\sqrt{\kappa AB}\,e^{i\phi}$ between $01$ and $10$, with its conjugate in the reverse position; $\phi$ is arbitrary. Write $\mathcal D=D(\rho\Vert\Sigma)$, $E_1=E_{p,t}(\rho;J_1)$, $E_2=E_{p,\beta}(\rho;J_2)$ and $\Delta=E_1+E_2-\alpha_p(\beta)\mathcal D$. The actual cap is $\beta$. In particular we retain, exactly,
+$$
+\alpha_p(\beta)=\frac{c_p}{\beta}g_p(\beta),\qquad
+g_p(v)=\frac{(1-e^{-rv})(1-e^{-sv})}{1-e^{-v}},
+\qquad \alpha_p(0)=\frac12.
+\tag{332.1}
+$$
+This is Wu's (3.55), including its finite-$p$ normalization, and agrees with §§299,312. Put $f_u=[\rho^u]_{01,01}/A^u$, $g_u=[\rho^u]_{10,10}/B^u$, $U=2-f_r-f_s$, $V=2-g_r-g_s$. The exact identities from §328 become
+$$
+\begin{aligned}
+E_1&=c_pb(AU+DV),& E_2&=c_p(1-\epsilon)(DU+BV),\\
+\frac{E_1+E_2}{c_p}&=(b+\epsilon)AU+(1+a-\epsilon)BV.
+\end{aligned}
+\tag{332.2}
+$$
+Indeed $(1-\epsilon)D=\epsilon A$ and $bD=aB$. All these formulas retain the actual signed jumps: $J_1=e\otimes I$, $J_2=Z^\eta\otimes e$, $\eta\in\{0,1\}$. The backward pair is $e\otimes Z^\eta,I\otimes e$. The diagonal gauge $\operatorname{diag}(1,1,1,(-1)^\eta)$ fixes the state and reference and exchanges the pairs. The compressions of every positive power onto a fixed occupation of either site are diagonal, so every sign string cancels in each mixed trace. No unsigned replacement of a general input is being used.
+
