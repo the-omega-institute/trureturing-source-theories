@@ -1,0 +1,100 @@
+**Theorem 8.1.** The exact full-record leading minimax absolute risk
+in the quartic window, for either known label or the unknown pair, is
+
+$$G(c,w)=\frac{K V(w,256c)+256 C c}{\sqrt{14}}.$$
+
+Five fixed shifted Chebyshev extrema attain it. The full-record risk,
+any causal cap at least five, and the best five deterministic ages
+all lie between $G(c,w)-O(T/c)$ and $G(c,w)+O(T)$, uniformly in the
+stated parameters. The two switches occur at
+
+$$c_0=\frac{e-Ae}{256B},\qquad
+ c_1(w)=\frac{e-Ae+(1/4+Ae)w}{256B}.$$
+
+Proof of the physical optimum. Fix $u\le U$ with the first four jets
+zero and retain the two displayed gain inequalities and the mass
+window. For $r<0$ the relaxed masses $m=n=1$ improve both right-hand
+sides at fixed $v,u$. For $r\in[0,w]$ the best relaxed masses are
+$m=1,n=1-r$. Maximize the smaller of $e(1-r)$ and
+$(e+r/4-Bu)/A$. The two lines decrease and increase in $r$,
+respectively. Clipping their intersection to $[0,w]$ gives $V(w,u)$.
+The slopes of $KV(w,u)+Cu$ in $u$ are
+$C$, $C-KeB/(1/4+Ae)$, and $C-KB/A$. All are positive by rational
+calculation. Therefore $u=U$ is optimal. Every ordered native label
+pair obeys the relaxation.
+
+For attainment choose $r$ to be the clipped intersection, and put
+$m=1,n=1-r,v=V(w,U),u=U$. The formulas imply $0<v\le en$,
+$-e\le d_0\le en$. In the first branch $r=0$ and $d_0\le0$,
+and in the other branches $d_0=-e$. The first column of $R^{-1}$
+is $\mathbf1/4$. Write $h=d-r\mathbf1/4$ and let $R^{-1}_j$ denote
+column $j$ with one-based indices. The exact rational certificates are
+
+$$
+\begin{aligned}
+&0<e-B(256/6000),\\
+&\sum_{i=1}^4\bigl(e|(R^{-1})_{i2}|+(256/6000)|(R^{-1})_{i4}|\bigr)^2
+ <1/25,\\
+&e|b^TL^2R^{-1}_2/2|+(256/6000)|b^TL^2R^{-1}_4/2|<1/1000.
+\end{aligned}
+$$
+
+They imply $\|h\|_2<1/5$ and $|b^TL^2d/2|<1/1000$.
+The same-label native endpoints $m\mathbf1/4+Q_i^{-1}h/2$
+and $n\mathbf1/4-Q_i^{-1}h/2$ are therefore positive in both
+charts, since $Q_i$ is orthogonal and fixes $\mathbf1$.
+They have exactly the desired masses. The first two gain differences
+lie in $[-en,em]$ and can be realized by splitting their positive and
+negative parts between the corresponding endpoint gains. Split the
+quadratic difference $D_2$ as $mD_2/(m+n)$ and $-nD_2/(m+n)$.
+The third bound above implies $|D_2|<\rho(m+n)$.
+This lifts all gains to the original physical intervals independently.
+Both known-label classes achieve the upper, and hence so does their
+unknown-label union.
+
+Proof of the finite-horizon upper. At the five shifted quartic
+Chebyshev extrema, the leading coefficient functional has norm $128$.
+Its interpolation weights alternate in sign, and $T_4(2s-1)$ takes
+these signs and has leading coefficient $128$. An indistinguishable
+physical chord at the five sample ages therefore satisfies
+$|\ell_j|=O(T^{4-j})$ for $j\le3$ and
+$|\ell_4|\le256c+O(T)$, by uniform Taylor remainder through degree
+four. Correct the first four jets to zero at $O(T)$ parameter cost.
+For the correction, first mix each native endpoint with a common
+mass-one uniform state and strictly interior gains by a sufficiently
+large multiple of $T$. The baseline has the same signal in both
+labels and supplies positive slack while preserving the mass window.
+Use the fixed six-jet right inverse of §4, with the centered
+physical temperature input restricted to $\mathbf1^\perp$. In that
+space the three rows $-b^TL^3/6$, $b^TL^4/24$, and $-b^TL^5/120$
+are linearly independent. They come from the cyclic positive port
+rows by composition with the invertible $L^3$ on $\mathbf1^\perp$.
+They determine the three centered temperature coordinates from
+jets three through five. The three independent gain variations then
+set the lower jets. This gives a bounded linear right inverse in
+each fixed native label. Apply it to the requested changes in jets
+zero through three and zero changes in jets four and five. It has
+norm independent of age, mass window and chord, and changes neither
+endpoint mass.
+Apply the relaxed bound at $u\le256c+O(T)$. It is uniformly Lipschitz,
+and the modified quartic and target differ by $O(T)$. The compatible
+target midpoint on the five readings proves the asserted upper.
+
+Proof of the full-record lower. Start with the attained physical
+maximizing chord. Mix both endpoints with the same baseline by
+$\eta=A_0T/c$, where $A_0$ is a sufficiently large fixed constant.
+The first four jets stay zero and the quartic shrinks by $1-\eta$.
+Adjust the lower jets with the same zero-mass right inverse to give
+the normalized coefficients of the shrunken quartic times
+$T_4(2s-1)/128$. The absolute adjustment in the $j$th lower jet is
+$O(T^{4-j})$, so all adjustments cost $O(T)$ and the introduced
+physical slack absorbs them, including at $w=0$. The inverse keeps the quartic jet fixed and the physical Taylor
+remainder is $O(T^5)$. The whole real contrast is at most
+$2(1-\eta)cT^4+O(T^5)\le2\delta$ in sup norm.
+Assign opposite halves of the complete analytic contrast as the
+actual error curves. The two physical records are then identical
+at every age before the independent private seed. Their half-target
+is $G(c,w)-O(T/c)$ from below. This lower holds for the full record
+and every causal policy. The same actual metric-graph boundary
+observation and smooth balanced flux in §6 realize these instances.
+

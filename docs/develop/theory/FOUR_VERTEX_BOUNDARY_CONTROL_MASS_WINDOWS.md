@@ -364,3 +364,201 @@ parameters are fixed, no degenerating-coupling uniformity is asserted, and
 there is no new Lean/kernel acceptance or global novelty certification.
 
 ## 追加锚（本行以下为增补区）
+
+## 8. Exact quartic-window risk with physical mass and intercept constraints
+
+Retain the same two positive physical graph labels, native mass window
+$0\le w\le 10^{-4}$, $e=10^{-6}$, $\rho=1/20$, and the fixed-before-seed
+static error curve as in §§2–6. Write $c=\delta/T^4$, with
+$0<c\le 1/6000$ and $T/c\to0$. All constants below are uniform over
+this rectangle. The proof uses the five-jet comparison of the original
+volume §28 and evaluates the physical optimum explicitly.
+
+For a native ordered chord write $d=Q_i p-Q_jp'$, $r=m-n$,
+$v=-b^TLd$, $u=-\ell_4$ whenever its first four jets vanish. Define
+
+$$
+\begin{aligned}
+R&=\begin{pmatrix}\mathbf1^T\\ b^TL\\-b^TL^3/6\\b^TL^4/24\end{pmatrix},&
+\det R&=-\frac{215533215852945417}{35184372088832},\\
+A&=\frac{143959172584701955}{2299020969098084448},&
+B&=\frac{52776558133248}{2299020969098084448},\\
+K&=\frac{17912045413029134855707}{10345594360941380016},&
+C&=\frac{561913117177544704}{215533215852945417}.
+\end{aligned}
+$$
+
+Direct inversion of $R$ gives $d=R^{-1}(r,-v,0,-u)^T$ and
+$d_0=r/4-Av-Bu$. The unnormalized half-target is $Kv+Cu$.
+The physical offset and slope bounds give $v\le en$ and
+$Av+Bu\le em+r/4$.
+
+Set $U=256c$ and define
+
+$$
+r_*(U)=\frac{Ae+BU-e}{1/4+Ae},\qquad
+V(w,U)=
+\begin{cases}
+e,&r_*\le0,\\
+e(1-r_*),&0\le r_*\le w,\\
+(e+w/4-BU)/A,&r_*\ge w.
+\end{cases}
+$$
+
+**Theorem 8.1.** The exact full-record leading minimax absolute risk
+in the quartic window, for either known label or the unknown pair, is
+
+$$G(c,w)=\frac{K V(w,256c)+256 C c}{\sqrt{14}}.$$
+
+Five fixed shifted Chebyshev extrema attain it. The full-record risk,
+any causal cap at least five, and the best five deterministic ages
+all lie between $G(c,w)-O(T/c)$ and $G(c,w)+O(T)$, uniformly in the
+stated parameters. The two switches occur at
+
+$$c_0=\frac{e-Ae}{256B},\qquad
+ c_1(w)=\frac{e-Ae+(1/4+Ae)w}{256B}.$$
+
+Proof of the physical optimum. Fix $u\le U$ with the first four jets
+zero and retain the two displayed gain inequalities and the mass
+window. For $r<0$ the relaxed masses $m=n=1$ improve both right-hand
+sides at fixed $v,u$. For $r\in[0,w]$ the best relaxed masses are
+$m=1,n=1-r$. Maximize the smaller of $e(1-r)$ and
+$(e+r/4-Bu)/A$. The two lines decrease and increase in $r$,
+respectively. Clipping their intersection to $[0,w]$ gives $V(w,u)$.
+The slopes of $KV(w,u)+Cu$ in $u$ are
+$C$, $C-KeB/(1/4+Ae)$, and $C-KB/A$. All are positive by rational
+calculation. Therefore $u=U$ is optimal. Every ordered native label
+pair obeys the relaxation.
+
+For attainment choose $r$ to be the clipped intersection, and put
+$m=1,n=1-r,v=V(w,U),u=U$. The formulas imply $0<v\le en$,
+$-e\le d_0\le en$. In the first branch $r=0$ and $d_0\le0$,
+and in the other branches $d_0=-e$. The first column of $R^{-1}$
+is $\mathbf1/4$. Write $h=d-r\mathbf1/4$ and let $R^{-1}_j$ denote
+column $j$ with one-based indices. The exact rational certificates are
+
+$$
+\begin{aligned}
+&0<e-B(256/6000),\\
+&\sum_{i=1}^4\bigl(e|(R^{-1})_{i2}|+(256/6000)|(R^{-1})_{i4}|\bigr)^2
+ <1/25,\\
+&e|b^TL^2R^{-1}_2/2|+(256/6000)|b^TL^2R^{-1}_4/2|<1/1000.
+\end{aligned}
+$$
+
+They imply $\|h\|_2<1/5$ and $|b^TL^2d/2|<1/1000$.
+The same-label native endpoints $m\mathbf1/4+Q_i^{-1}h/2$
+and $n\mathbf1/4-Q_i^{-1}h/2$ are therefore positive in both
+charts, since $Q_i$ is orthogonal and fixes $\mathbf1$.
+They have exactly the desired masses. The first two gain differences
+lie in $[-en,em]$ and can be realized by splitting their positive and
+negative parts between the corresponding endpoint gains. Split the
+quadratic difference $D_2$ as $mD_2/(m+n)$ and $-nD_2/(m+n)$.
+The third bound above implies $|D_2|<\rho(m+n)$.
+This lifts all gains to the original physical intervals independently.
+Both known-label classes achieve the upper, and hence so does their
+unknown-label union.
+
+Proof of the finite-horizon upper. At the five shifted quartic
+Chebyshev extrema, the leading coefficient functional has norm $128$.
+Its interpolation weights alternate in sign, and $T_4(2s-1)$ takes
+these signs and has leading coefficient $128$. An indistinguishable
+physical chord at the five sample ages therefore satisfies
+$|\ell_j|=O(T^{4-j})$ for $j\le3$ and
+$|\ell_4|\le256c+O(T)$, by uniform Taylor remainder through degree
+four. Correct the first four jets to zero at $O(T)$ parameter cost.
+For the correction, first mix each native endpoint with a common
+mass-one uniform state and strictly interior gains by a sufficiently
+large multiple of $T$. The baseline has the same signal in both
+labels and supplies positive slack while preserving the mass window.
+Use the fixed six-jet right inverse of §4, with the centered
+physical temperature input restricted to $\mathbf1^\perp$. In that
+space the three rows $-b^TL^3/6$, $b^TL^4/24$, and $-b^TL^5/120$
+are linearly independent. They come from the cyclic positive port
+rows by composition with the invertible $L^3$ on $\mathbf1^\perp$.
+They determine the three centered temperature coordinates from
+jets three through five. The three independent gain variations then
+set the lower jets. This gives a bounded linear right inverse in
+each fixed native label. Apply it to the requested changes in jets
+zero through three and zero changes in jets four and five. It has
+norm independent of age, mass window and chord, and changes neither
+endpoint mass.
+Apply the relaxed bound at $u\le256c+O(T)$. It is uniformly Lipschitz,
+and the modified quartic and target differ by $O(T)$. The compatible
+target midpoint on the five readings proves the asserted upper.
+
+Proof of the full-record lower. Start with the attained physical
+maximizing chord. Mix both endpoints with the same baseline by
+$\eta=A_0T/c$, where $A_0$ is a sufficiently large fixed constant.
+The first four jets stay zero and the quartic shrinks by $1-\eta$.
+Adjust the lower jets with the same zero-mass right inverse to give
+the normalized coefficients of the shrunken quartic times
+$T_4(2s-1)/128$. The absolute adjustment in the $j$th lower jet is
+$O(T^{4-j})$, so all adjustments cost $O(T)$ and the introduced
+physical slack absorbs them, including at $w=0$. The inverse keeps the quartic jet fixed and the physical Taylor
+remainder is $O(T^5)$. The whole real contrast is at most
+$2(1-\eta)cT^4+O(T^5)\le2\delta$ in sup norm.
+Assign opposite halves of the complete analytic contrast as the
+actual error curves. The two physical records are then identical
+at every age before the independent private seed. Their half-target
+is $G(c,w)-O(T/c)$ from below. This lower holds for the full record
+and every causal policy. The same actual metric-graph boundary
+observation and smooth balanced flux in §6 realize these instances.
+
+## 9. Exact four-query cost in the quartic window
+
+**Theorem 9.1.** In the same quartic rectangle, the four-query causal
+risk and the best four deterministic ages both equal
+$F(0,w)/\sqrt{14}+O(\sqrt T)$, where $F$ is the appropriate explicit
+unnormalized cubic two-affine expression of §3. The error is uniform
+for $0\le\delta\le T^4/6000$. In the quartic window of Theorem 8.1 the
+limiting gap to five ages exceeds $1/(200\sqrt{14})$.
+
+Proof. The four-node upper in §4 applies for $\delta/T^3=O(T)$,
+and $F$ is uniformly Lipschitz in its noise argument. For the lower
+choose the actual maximizing same-label chord at $c_3=0$ in §3,
+with its own masses and physical gains. Its first four jets vanish,
+and its half-target is $F(0,w)/\sqrt{14}$. The adaptive four-query lemma in §5 applies uniformly to this pair.
+For clarity, the four mass-zero nuisance features use the first four
+columns of the same fixed six-jet inverse. Their normalized responses
+are $s^j+O(T^{6-j})$ in $C^3$ for $0\le j<4$. The base contrast
+is $O(T^4)$ in scaled $C^3$, since its first four jets vanish and the
+endpoints lie in the same fixed compact set. Newton divided differences
+through order three give the uniform interpolation shift of size
+$O(T)$ even at coalescing ages. Each turned-on normalized conditional
+Gaussian innovation is one of an orthonormal sequence of at most
+four. The common shift for each completed transcript bounds the sum
+of squared projected shifts by $O(T^2)$. Thus the conditional Gaussian
+KL bound is $O(T^2/\eta^2)$, for prior radius proportional to $\eta$.
+The posterior-reconstruction and radial-shell argument in §5 retains
+$O(T/\eta)$ total variation after restricting each prior to its feasible
+ball. These bounds hold on each fixed private seed, with the same
+constants, and hence after averaging. Mixing by $\eta=\sqrt T$ and
+using the identically zero admissible error curves gives the uniform
+Bayes lower $F(0,w)/\sqrt{14}-O(\sqrt T)$.
+
+
+Finally the unnormalized four-age leading value is at least
+$3507925831/29491200000$. The largest possible unnormalized five-age
+value in this rectangle is at most $Ke+256C/6000$. Their difference
+exceeds $1/200$ by exact rational comparison. The quintic window and
+the finite-$T$ optimum of an arbitrary fixed finite age set remain
+separate from these quartic asymptotic statements.
+
+## 10. Quartic certificate and audit
+
+The author derived §§8–9 from the independently audited physical
+cubic model in §§2–7. The native `control-quartic-check.py` computes
+$R^{-1}$, multiplies the raw target and the quadratic port row, and
+checks the slope and slack certificates exactly in rational arithmetic.
+The isolated Pro audit `6def19c4-27dc-4e15-bf8d-c9ffafe6898f` returned observed
+`gpt_6_pro`, effort `pro` and terminal `stop`. It verified the exact
+chart and norm estimates, the three affine pieces, the Chebyshev
+coefficient norm and the quartic shrink. Its remaining dependencies
+are the fixed six-jet mass-zero inverse and the policy-uniform
+adaptive lemma in §§4–5. The proofs above identify and use both
+explicitly. The earlier independent Codex audit of §§2–7 checked
+those two source arguments, including coalescing ages. Formal coverage
+is tracked separately.
+
+## 追加锚（本行以下为增补区）
