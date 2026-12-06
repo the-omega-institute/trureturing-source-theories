@@ -1,0 +1,57 @@
+### 13.2. A chance estimate for actual work at integrable stopping
+
+On a fixed stopped record $r$ the actions and length $n$ are fixed.
+For $Q(r)>0$, work under the reference product in (13.8) has law
+
+$$
+W\sim N(Q(r),4Q(r)),\qquad
+\nu^{\otimes n}\{W>0\}=\Phi(\sqrt{Q(r)}/2)\ge\tfrac12.
+\tag{13.13}
+$$
+
+This is a conditional reference calculation, not an assertion that
+feedback-selected physical momenta are independent unconditional
+Gaussians. Cauchy–Schwarz and (13.10), with $D=\{W>0\}$, give
+
+$$
+\begin{aligned}
+\bigl[\nu^{\otimes n}(D)\bigr]^2
+&=\left[\int_D F_{h,r}^{1/2}F_{h,r}^{-1/2}
+                      d\nu^{\otimes n}\right]^2\\
+&\le\left[\int_D F_{h,r}\,d\nu^{\otimes n}\right]
+       \left[\int_D F_{h,r}^{-1}\,d\nu^{\otimes n}\right].
+\end{aligned}
+$$
+
+Therefore each actual arm satisfies
+
+$$
+P_h(W>0\mid r)\ge\tfrac14e^{-Cw_j\tau(r)}
+\quad\hbox{on }\{Q>0\}.
+\tag{13.14}
+$$
+
+If $Q=0$, all acquired actions are zero and actual work is zero.
+Integrating (13.14) on $\{Q>0,w_j\tau\le V\}$ and using the
+two original constraints (13.1) yields, separately for $h=0,1$,
+
+$$
+\begin{aligned}
+P_h(Q>0,w_j\tau\le V)&\le4e^{CV}\alpha_j,\\
+P_h(w_j\tau>V)&\le U/V,\\
+P_h(Q>0)&\le4e^{CV}\alpha_j+U/V.
+\end{aligned}
+\tag{13.15}
+$$
+
+All constants are uniform over the permitted policies. Taking $V$
+as in (13.4) proves that the probability of any nonzero kick tends
+to zero under each arm, without a tail assumption at the
+$\alpha_j$ scale and without any relation between $\alpha_j$ and
+$A_j$. Later negative work and cancellation remain included in
+$D$ throughout this argument. Charge and positive signed work
+have not been identified as events. At an exactly zero budget,
+(13.14) instead implies $P_h(Q>0)=0$ directly, since its lower
+bound is strictly positive at every finite stopped record with
+$Q>0$.
+
