@@ -1,0 +1,31 @@
+**Theorem 697.1 (Common decoder at the $N\Delta$ scale).** Let
+$\rho_i$ share $\sigma,T,\Pi$ and satisfy the compact retained-family
+and uniform local hypotheses of Theorem 690.1 for reference $\sigma_0$.
+Use their actual marginals $P_i=T\rho_i$, true losses $\Delta_i$, and the constant $K_*$ from (690.1).
+For $b_i=b(\Delta_i,\kappa)$ and
+$a_i^2=c d_B\|P_i\|_\infty\kappa^2/(1-\kappa)$, one has
+$$
+ d\bigl(\rho_i^{\otimes N},\mathcal R_{\sigma,T}^{\otimes N}(P_i^{\otimes N})\bigr)
+ \le\min\left(1,\sqrt{1-e^{-K_* N b_i^2}}+\min(1,\sqrt N\,a_i)\right),
+ \qquad d(\omega,\nu)=\tfrac12\|\omega-\nu\|_1.
+ \tag{697.1}
+$$
+
+Proof. Lemma 695.1 bounds the Hilbert–Schmidt distance between the
+unit purifications $\sqrt\sigma M_i$ and $\sqrt{\sigma_0}M_i$ by $a_i$.
+Their real inner product is at least $1-a_i^2/2$, so the two returns have
+root fidelity at least $\max(0,1-a_i^2/2)$. Multiplicativity of root
+fidelity and the trace distance–fidelity inequality give the error
+$\min(1,\sqrt N\,a_i)$ between their product states. For $Na_i^2<1$ use
+$(1-a_i^2/2)^{2N}\ge1-Na_i^2$. For $Na_i^2\ge1$ use the unit upper
+bound on trace distance. Apply Theorem 690.1 and (695.3) to the pinched
+reference, then apply the triangle inequality.
+
+The original full states map exactly to the retained states under
+$T^{\otimes N}$. The map $\mathcal R_{\sigma,T}^{\otimes N}$ is a
+common reverse channel. If $\sup_i\Delta_i=O(1/N)$ and
+$\kappa=o(N^{-1/2})$, then uniformly over $i$, $\sqrt N\,a_i=o(1)$ and
+$N(b_i^2-\Delta_i)=o(1)$. This follows by squaring (695.3).
+The reverse bound and the corresponding risk comparison for losses in
+$[0,1]$ therefore keep the same asymptotic $N\Delta$ window.
+

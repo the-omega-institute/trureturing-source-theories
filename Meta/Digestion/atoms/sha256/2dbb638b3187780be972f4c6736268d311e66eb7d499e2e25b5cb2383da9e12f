@@ -1,0 +1,37 @@
+**Lemma 695.1 (Weighted Sylvester bound).** Suppose the restriction of
+$\sigma_0$ to $B\otimes E_j$ obeys
+$$
+ \sigma_{0,j}\le c a_j(Q\otimes I_{E_j}),\qquad
+ a_j>0,\qquad\sum_j a_j\dim E_j=1.
+ \tag{695.2}
+$$
+Then $\|R-R_0\|_1\le 2a$, where
+$a^2=c d_B\|P\|_\infty\kappa^2/(1-\kappa)$. The same $a$ bounds the
+Hilbert–Schmidt distance between the square-root factors of $R$ and $R_0$.
+
+Proof. Set $M=(Q^{-1/2}\sqrt P)\otimes I_E$, $A=\sqrt\sigma-\sqrt{\sigma_0}$,
+and $H=\bigoplus_j c\|P\|_\infty a_j\sigma_{0,j}^{-1}$. Inverting (695.2)
+gives $MM^*\le H$. The normalized weights give
+$\operatorname{Tr}\sigma_0 H=c d_B\|P\|_\infty$, and $H$ commutes with
+$\sigma_0$. The exact equation
+$$
+ \sqrt{\sigma}A+A\sqrt{\sigma_0}=K
+$$
+gives $A_{uv}=K_{uv}/(\sqrt u+\sqrt v)$ in a left eigenbasis of $\sigma$
+and a right common eigenbasis of $\sigma_0,H$. The letters $u,v$ denote
+the positive reference eigenvalues, with multiplicities. If $h_v$ is
+the corresponding right eigenvalue of $H$, then
+$$
+ \|AM\|_2^2
+ \le\operatorname{Tr} A^2H
+ =\sum_{u,v}\frac{h_v|K_{uv}|^2}{(\sqrt u+\sqrt v)^2}
+ \le\operatorname{Tr}(K\sigma^{-1}K H).
+$$
+The relative order from (695.1) gives
+$K\sigma^{-1}K\le K\sigma_0^{-1}K/(1-\kappa)
+ \le\kappa^2\sigma_0/(1-\kappa)$. Thus $\|AM\|_2\le a$.
+Both factors $\sqrt\sigma M$ and $\sqrt{\sigma_0}M$ have Hilbert–Schmidt
+norm one because the retained marginal is $Q$ in both cases.
+Expanding the difference of their products with their adjoints and applying
+the Schatten product bound proves the trace-norm estimate.
+

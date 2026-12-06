@@ -1,0 +1,33 @@
+**Proposition 698.1 (A common potential at every ratio).** For a coherent
+faithful retained qubit and the physical all-support tangent form of
+VIII, Lemma 660.1, every finite faithful environment satisfies
+$$
+ \frac{2\|E^{\rm lin}\|_1^2}{\mathcal Q}\le
+ K_P=2+2r+4q+4h^2/q,\qquad
+ r=\sqrt{(p-q)^2+4h^2},\qquad\mathcal Q>0.
+ \tag{698.1}
+$$
+
+Proof. Diagonalize the environment. On a link with eigenvalues $a,b>0$
+write $\mu=M(a,b)$ for the logarithmic mean and $A_0=(a+b)/2$.
+The off-diagonal retained coordinates of the two-term dual
+$\Gamma_0$ have the matrix in VIII (676.3) before its contrast
+estimate, namely $\frac12\left(\begin{smallmatrix}
+\mu&\mu r\zeta\\ \mu r\zeta&g
+\end{smallmatrix}\right)$, where
+$\zeta=(\sqrt a-\sqrt b)/(\sqrt a+\sqrt b)$. By homogeneity of
+VIII, Lemma 665.1, $\mu,g\le A_0$, and $|\zeta|\le1$. Thus this matrix
+is bounded by $A_0\lambda_{\max}(P)I$. The retained diagonal coefficients
+$\mu\lambda_i$ obey the same bound. In (676.1), the two remaining
+squares are bounded by $(b/q)\|Hw_P\|^2$ and $(a/q)\|H^*w_P\|^2$.
+Consequently, with $X=\lambda_{\max}(P)I_2/2+w_Pw_P^*/q$, the full pair
+dual obeys
+$$
+ \Gamma_{a,b}(H)\le a\operatorname{Tr}(XHH^*)+b\operatorname{Tr}(XH^*H).
+$$
+The same $X$ applies to all ordered environmental pairs. Summing as in
+(677.3)–(677.4) with the full sign contraction gives
+$2\|E^{\rm lin}\|_1^2/\mathcal Q\le4\operatorname{Tr}X=K_P$.
+For balanced $P$ with $0<h<(\sqrt5-1)/4$, this bound is strictly below
+six for every contrast. At $p=q=1/2$ and $h=1/4$ it is $11/2$.
+

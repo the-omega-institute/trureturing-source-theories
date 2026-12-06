@@ -1,0 +1,22 @@
+**Lemma 695.2 (Loss against the pinched reference).** Under (695.1),
+$$
+ \sqrt{\Delta'}\le b(\Delta,\kappa)
+ :=\frac{\alpha}{\sqrt2}+\sqrt{\Delta+\frac{\alpha^2}{2}}.
+ \tag{695.3}
+$$
+
+Proof. Set $L=\log\sigma-\log\sigma_0$ and $d=D(\rho\Vert\Pi\rho)$.
+Operator Jensen for $\log$ gives $\Pi L\le0$. Operator monotonicity gives
+$\log(1-\kappa)I\le L\le\log(1+\kappa)I$. Subtract the midpoint of
+these bounds in the trace pairing with $\rho-\Pi\rho$. The exact entropy
+difference and Pinsker's inequality give
+$$
+ \Delta'-\Delta=\operatorname{Tr}\rho L
+ \le\alpha\|\rho-\Pi\rho\|_1\le\alpha\sqrt{2d}.
+$$
+The pinching entropy identity gives
+$\Delta'=D(\Pi\rho\Vert\sigma_0)-D(P\Vert Q)+d\ge d$ by data processing.
+This identity includes singular $\rho$ since
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\Pi\rho$.
+The resulting quadratic inequality in $\sqrt{\Delta'}$ proves (695.3).
+

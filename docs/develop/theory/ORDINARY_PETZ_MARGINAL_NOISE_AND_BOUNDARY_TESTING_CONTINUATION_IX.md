@@ -419,3 +419,221 @@ problem. The reference remains block diagonal, and the contrast bound applies
 inside each reference block. [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 695. Relative perturbations of the reference
+
+Let $B$ have dimension $d_B$, let $E=\bigoplus_j E_j$, and let $\Pi$ be
+environmental block pinching on $B\otimes E$. Put $T=\operatorname{Tr}_E$.
+For a faithful reference $\sigma$ and any density $\rho$, define
+$$
+ \sigma_0=\Pi\sigma,\quad K=\sigma-\sigma_0,\quad
+ Q=T\sigma=T\sigma_0,\quad P=T\rho.
+$$
+Write $R=\mathcal R_{\sigma,T}(P)$ and $R_0=\mathcal R_{\sigma_0,T}(P)$ for
+the ordinary Petz returns in (688.4), using the actual common marginal $Q$.
+Let $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and
+$\Delta'=D(\rho\Vert\sigma_0)-D(P\Vert Q)$. Assume
+$$
+ \kappa=\|\sigma_0^{-1/2}K\sigma_0^{-1/2}\|<1,\qquad
+ \alpha=\operatorname{atanh}\kappa.
+ \tag{695.1}
+$$
+
+**Lemma 695.1 (Weighted Sylvester bound).** Suppose the restriction of
+$\sigma_0$ to $B\otimes E_j$ obeys
+$$
+ \sigma_{0,j}\le c a_j(Q\otimes I_{E_j}),\qquad
+ a_j>0,\qquad\sum_j a_j\dim E_j=1.
+ \tag{695.2}
+$$
+Then $\|R-R_0\|_1\le 2a$, where
+$a^2=c d_B\|P\|_\infty\kappa^2/(1-\kappa)$. The same $a$ bounds the
+Hilbert–Schmidt distance between the square-root factors of $R$ and $R_0$.
+
+Proof. Set $M=(Q^{-1/2}\sqrt P)\otimes I_E$, $A=\sqrt\sigma-\sqrt{\sigma_0}$,
+and $H=\bigoplus_j c\|P\|_\infty a_j\sigma_{0,j}^{-1}$. Inverting (695.2)
+gives $MM^*\le H$. The normalized weights give
+$\operatorname{Tr}\sigma_0 H=c d_B\|P\|_\infty$, and $H$ commutes with
+$\sigma_0$. The exact equation
+$$
+ \sqrt{\sigma}A+A\sqrt{\sigma_0}=K
+$$
+gives $A_{uv}=K_{uv}/(\sqrt u+\sqrt v)$ in a left eigenbasis of $\sigma$
+and a right common eigenbasis of $\sigma_0,H$. The letters $u,v$ denote
+the positive reference eigenvalues, with multiplicities. If $h_v$ is
+the corresponding right eigenvalue of $H$, then
+$$
+ \|AM\|_2^2
+ \le\operatorname{Tr} A^2H
+ =\sum_{u,v}\frac{h_v|K_{uv}|^2}{(\sqrt u+\sqrt v)^2}
+ \le\operatorname{Tr}(K\sigma^{-1}K H).
+$$
+The relative order from (695.1) gives
+$K\sigma^{-1}K\le K\sigma_0^{-1}K/(1-\kappa)
+ \le\kappa^2\sigma_0/(1-\kappa)$. Thus $\|AM\|_2\le a$.
+Both factors $\sqrt\sigma M$ and $\sqrt{\sigma_0}M$ have Hilbert–Schmidt
+norm one because the retained marginal is $Q$ in both cases.
+Expanding the difference of their products with their adjoints and applying
+the Schatten product bound proves the trace-norm estimate.
+
+**Lemma 695.2 (Loss against the pinched reference).** Under (695.1),
+$$
+ \sqrt{\Delta'}\le b(\Delta,\kappa)
+ :=\frac{\alpha}{\sqrt2}+\sqrt{\Delta+\frac{\alpha^2}{2}}.
+ \tag{695.3}
+$$
+
+Proof. Set $L=\log\sigma-\log\sigma_0$ and $d=D(\rho\Vert\Pi\rho)$.
+Operator Jensen for $\log$ gives $\Pi L\le0$. Operator monotonicity gives
+$\log(1-\kappa)I\le L\le\log(1+\kappa)I$. Subtract the midpoint of
+these bounds in the trace pairing with $\rho-\Pi\rho$. The exact entropy
+difference and Pinsker's inequality give
+$$
+ \Delta'-\Delta=\operatorname{Tr}\rho L
+ \le\alpha\|\rho-\Pi\rho\|_1\le\alpha\sqrt{2d}.
+$$
+The pinching entropy identity gives
+$\Delta'=D(\Pi\rho\Vert\sigma_0)-D(P\Vert Q)+d\ge d$ by data processing.
+This identity includes singular $\rho$ since
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\Pi\rho$.
+The resulting quadratic inequality in $\sqrt{\Delta'}$ proves (695.3).
+
+## 696. Ordinary Petz recovery with both sources of coherence
+
+**Theorem 696.1 (Finite transfer through a coherent reference).** Let
+$B$ be a qubit. Assume that $\sigma_0$ and $\Pi\rho$ satisfy
+(688.1)–(688.3) at the actual retained state $P$. Use
+$\eta$ from (688.2) and set $C_P^{\rm pad}=4\operatorname{Tr}X_P$
+from (689.1). Then, for sufficiently small $b=b(\Delta,\kappa)$,
+$$
+ \|\rho-R\|_1
+ \le\bigl[\sqrt{C_P^{\rm pad}}+O_P(\eta+b)\bigr]b
+ +2\kappa\sqrt{\frac{2c\|P\|_\infty}{1-\kappa}},
+ \qquad c=3+\varepsilon .
+ \tag{696.1}
+$$
+The estimate is uniform on compact faithful retained families with
+coherence bounded away from zero. Both the reference perturbation and
+the coherent source may couple every pair of environmental blocks.
+
+Proof. In (688.2) take $a_j=s_j/n_j$. The normalized reference bracket
+is $I_2\otimes A_j$ plus a matrix of norm at most
+$\|U_j\|+\|W_j\|\le\varepsilon$, so (695.2) holds with the stated $c$.
+Apply (689.6) to the full source $\rho$ and the pinched reference
+$\sigma_0$ at loss $\Delta'$. Lemma 695.2 bounds $\sqrt{\Delta'}$ by
+$b$, and Lemma 695.1 bounds $\|R-R_0\|_1$. The triangle inequality yields
+(696.1).
+
+For fixed $P$, if $\Delta\downarrow0$, $\eta\to0$, and
+$\kappa/\sqrt\Delta\to v\in[0,\infty)$, then the squared score satisfies
+$$
+ \limsup\frac{\|\rho-R\|_1^2}{\Delta}\le
+ \left[
+ \sqrt{C_P^{\rm pad}}\Bigl(\frac v{\sqrt2}+\sqrt{1+\frac{v^2}{2}}\Bigr)
+ +2v\sqrt{6\|P\|_\infty}
+ \right]^2 .
+ \tag{696.2}
+$$
+This follows from $\alpha=\kappa+O(\kappa^3)$ and $c\to3$.
+For $v=0$ this preserves the sharp coefficient $C_P$ on $L\ge r^2/2$.
+The tracial within-block examples of Theorem 689.2 attain that coefficient
+in the enlarged class by taking $\kappa=0$.
+
+## 697. Repeated physical experiments with a common reference
+
+**Theorem 697.1 (Common decoder at the $N\Delta$ scale).** Let
+$\rho_i$ share $\sigma,T,\Pi$ and satisfy the compact retained-family
+and uniform local hypotheses of Theorem 690.1 for reference $\sigma_0$.
+Use their actual marginals $P_i=T\rho_i$, true losses $\Delta_i$, and the constant $K_*$ from (690.1).
+For $b_i=b(\Delta_i,\kappa)$ and
+$a_i^2=c d_B\|P_i\|_\infty\kappa^2/(1-\kappa)$, one has
+$$
+ d\bigl(\rho_i^{\otimes N},\mathcal R_{\sigma,T}^{\otimes N}(P_i^{\otimes N})\bigr)
+ \le\min\left(1,\sqrt{1-e^{-K_* N b_i^2}}+\min(1,\sqrt N\,a_i)\right),
+ \qquad d(\omega,\nu)=\tfrac12\|\omega-\nu\|_1.
+ \tag{697.1}
+$$
+
+Proof. Lemma 695.1 bounds the Hilbert–Schmidt distance between the
+unit purifications $\sqrt\sigma M_i$ and $\sqrt{\sigma_0}M_i$ by $a_i$.
+Their real inner product is at least $1-a_i^2/2$, so the two returns have
+root fidelity at least $\max(0,1-a_i^2/2)$. Multiplicativity of root
+fidelity and the trace distance–fidelity inequality give the error
+$\min(1,\sqrt N\,a_i)$ between their product states. For $Na_i^2<1$ use
+$(1-a_i^2/2)^{2N}\ge1-Na_i^2$. For $Na_i^2\ge1$ use the unit upper
+bound on trace distance. Apply Theorem 690.1 and (695.3) to the pinched
+reference, then apply the triangle inequality.
+
+The original full states map exactly to the retained states under
+$T^{\otimes N}$. The map $\mathcal R_{\sigma,T}^{\otimes N}$ is a
+common reverse channel. If $\sup_i\Delta_i=O(1/N)$ and
+$\kappa=o(N^{-1/2})$, then uniformly over $i$, $\sqrt N\,a_i=o(1)$ and
+$N(b_i^2-\Delta_i)=o(1)$. This follows by squaring (695.3).
+The reverse bound and the corresponding risk comparison for losses in
+$[0,1]$ therefore keep the same asymptotic $N\Delta$ window.
+
+## 698. A tangent bound for every environmental contrast
+
+**Proposition 698.1 (A common potential at every ratio).** For a coherent
+faithful retained qubit and the physical all-support tangent form of
+VIII, Lemma 660.1, every finite faithful environment satisfies
+$$
+ \frac{2\|E^{\rm lin}\|_1^2}{\mathcal Q}\le
+ K_P=2+2r+4q+4h^2/q,\qquad
+ r=\sqrt{(p-q)^2+4h^2},\qquad\mathcal Q>0.
+ \tag{698.1}
+$$
+
+Proof. Diagonalize the environment. On a link with eigenvalues $a,b>0$
+write $\mu=M(a,b)$ for the logarithmic mean and $A_0=(a+b)/2$.
+The off-diagonal retained coordinates of the two-term dual
+$\Gamma_0$ have the matrix in VIII (676.3) before its contrast
+estimate, namely $\frac12\left(\begin{smallmatrix}
+\mu&\mu r\zeta\\ \mu r\zeta&g
+\end{smallmatrix}\right)$, where
+$\zeta=(\sqrt a-\sqrt b)/(\sqrt a+\sqrt b)$. By homogeneity of
+VIII, Lemma 665.1, $\mu,g\le A_0$, and $|\zeta|\le1$. Thus this matrix
+is bounded by $A_0\lambda_{\max}(P)I$. The retained diagonal coefficients
+$\mu\lambda_i$ obey the same bound. In (676.1), the two remaining
+squares are bounded by $(b/q)\|Hw_P\|^2$ and $(a/q)\|H^*w_P\|^2$.
+Consequently, with $X=\lambda_{\max}(P)I_2/2+w_Pw_P^*/q$, the full pair
+dual obeys
+$$
+ \Gamma_{a,b}(H)\le a\operatorname{Tr}(XHH^*)+b\operatorname{Tr}(XH^*H).
+$$
+The same $X$ applies to all ordered environmental pairs. Summing as in
+(677.3)–(677.4) with the full sign contraction gives
+$2\|E^{\rm lin}\|_1^2/\mathcal Q\le4\operatorname{Tr}X=K_P$.
+For balanced $P$ with $0<h<(\sqrt5-1)/4$, this bound is strictly below
+six for every contrast. At $p=q=1/2$ and $h=1/4$ it is $11/2$.
+
+**Corollary 698.2 (Finite displacement at fixed contrast).** Use the
+block-diagonal source and reference setting of VIII, Theorem 682.1,
+with $\operatorname{cond}(A_j)\le H<\infty$ for one fixed $H$.
+Then $e_\tau^2/\Delta_\tau\le K_P+O_{P,H}(\varepsilon+\delta_\tau)$
+when $\Delta_\tau>0$ and the perturbations are sufficiently small.
+
+Proof. Since $H^{-1}I\le A_j\le HI$, the logarithmic and square-root
+resolvent estimates in VIII, §§683–685 use the same endpoint integrals
+with $H^{-1}$ in place of $1/3$. For instance
+$\int_0^\infty q_i/(H^{-1}q_i+z)^2\,dz=H$.
+The omitted log terms remain bounded by
+$O_{P,H}((\varepsilon+\delta_\tau)\eta_j^2)$, and the return residual
+after subtracting its linear part is $O_{P,H}((\varepsilon+\delta_\tau)\eta_j)$.
+The same exact global affine cancellation applies. The completed
+$U$ coefficient (684.4) has positive minimum $\gamma(P,H)$ on
+$[H^{-1},H]^2$ by strict weighted arithmetic–geometric mean.
+With $B_U=\lambda_{\max}(P)H^2$, the recentering satisfies
+$\|X_j-Z_j\|_2\le B_U\|U_j\|_2$. The coefficients of $Z_j,U_j,W_j$ in
+the completed energy are bounded below by
+$1/(\lambda_{\max}(P)H)$, $\gamma(P,H)$ and $2q/H$, respectively.
+Hence $Q_j\ge c(P,H)\eta_j^2$ for a positive $c(P,H)$. Apply the
+common potential of Proposition 698.1 in each block and sum with
+the physical masses as in §686. This yields the ratio after division
+by the actual loss.
+
+The squared score in (696.2) concerns reference perturbations measured
+relative to their pinched reference. Arbitrary reference coherence and the
+general coefficient-six question remain open. [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2)
+
+## 追加锚（本行以下为增补区）
