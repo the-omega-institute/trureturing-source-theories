@@ -1,0 +1,32 @@
+## 351. Finite Gibbs variational bound for the full reset remainder
+
+For a retained mode $j\in R=W\cup F$, its literal jump factors on $S$ as a diagonal sign unitary times $J_j^R$. As in (343.3), every tensor Pauli conjugation on $S$ preserves its energy: it changes that sign unitary by at most a scalar sign and fixes the occupation field. Lieb joint concavity of the two mixed traces makes $E_j$ convex. Pauli averaging gives
+$$
+E_j(\rho)\ge E_j(I_S/\dim\mathcal H_S\otimes\rho_R)
+=E_j^R(\rho_R)=E_j(D_S\otimes\rho_R).
+\tag{351.1}
+$$
+The last equalities follow because the $S$-factor of each mixed trace is one. Let $H_R=\sum_{j\in R}(E_j(\rho)-E_j^R(\rho_R))\ge0$, and set
+$$
+\lambda_\ell=\sum_{i\in B_\ell}\left[\frac\beta g v_i-t_i\right],
+\qquad L=1+\sum_{\ell=1}^N e^{-\lambda_\ell}.
+\tag{351.2}
+$$
+Combining (343.4), (349.2) and (350.3), without discarding any term, yields
+$$
+\begin{split}
+\mathfrak R_S(\rho)&=\delta_\pi
+ +\sum_{i\in S}\frac{c_p}{1+q_i}
+   \bigl(q_i^\theta B_i+q_i^{1-\theta}B_i'\bigr)+H_R\\
+&\quad+\alpha\left[\sum_\ell\lambda_\ell z_\ell-H(\boldsymbol z)\right].
+\end{split}
+\tag{351.3}
+$$
+Define the strictly positive finite probability vector $r_0=L^{-1}$, $r_\ell=e^{-\lambda_\ell}/L$. The exact Gibbs variational identity is
+$$
+\sum_\ell\lambda_\ell z_\ell-H(\boldsymbol z)
+=D(\boldsymbol z\Vert\boldsymbol r)-\log L\ge-\log L.
+\tag{351.4}
+$$
+The constraints $Z_x\le\pi_x$ only shrink the admissible simplex, so this unrestricted minimum is a valid lower bound.
+

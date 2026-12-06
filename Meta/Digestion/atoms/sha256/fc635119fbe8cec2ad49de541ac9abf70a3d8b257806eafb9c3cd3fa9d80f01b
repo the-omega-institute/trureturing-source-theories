@@ -1,0 +1,21 @@
+## 349. Exact conditional entropy, including all flip subsets
+
+For one source, the anchor and all branch targets are different occupation vectors. Tracing out $S$ therefore removes every within-source cross term. Different sources already occur as a spectral mixture. Thus
+$$
+\rho_F=z_0|\phi_0\rangle\langle\phi_0|
+ +\sum_\ell z_\ell|\phi_\ell\rangle\langle\phi_\ell|,
+\qquad S(\rho_{SF})=H(\pi),\quad S(\rho_F)=H(\boldsymbol z).
+\tag{349.1}
+$$
+The empty occupation at $i$ increases by exactly $W_i$. The full Gibbs field, including every normalization constant, then gives
+$$
+\begin{split}
+K_S(\rho)&=D\bigl(\rho\Vert D_W\otimes D_S\otimes\rho_F\bigr)\\
+&=-H(\pi)+H(\boldsymbol z)
+ +\sum_{i\in S}\bigl[t_i(w_i(\pi)+W_i)+\log(1+e^{-t_i})\bigr]\\
+&=D(\pi\Vert D_S)+\sum_{i\in S}t_iW_i+H(\boldsymbol z).
+\end{split}
+\tag{349.2}
+$$
+The warm entropy cancels exactly. The support inclusion used in (343.1) legitimizes the marginal logarithm even when $z_0$ or branch weights vanish. No tail expansion or first-order Gibbs truncation occurs in this identity.
+

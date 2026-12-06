@@ -1,0 +1,34 @@
+## 348. The arbitrary diagonal spectral cloud pays its relative entropy
+
+Let $E_i(\pi)$ be the literal $S$-mode energy of $\operatorname{diag}\pi$ in (338.2), and put
+$$
+\delta_\pi=\sum_{i\in S}E_i(\pi)-\alpha D(\pi\Vert D_S).
+$$
+The finite-parameter scalar condition used below is
+$$
+\alpha\le\min_{i\in S}\frac{c_pg_p(t_i)}{t_i}.
+\tag{348.1}
+$$
+It implies $\delta_\pi\ge0$ for every $\pi$.
+
+Indeed signs disappear as squared moduli on each diagonal occupation edge. Conditioning on all bits except $i$ gives the scalar two-point energy, multiplied by the conditioning mass. Wu's proved one-qubit inequality yields
+$$
+E_i(\pi)\ge\frac{c_pg_p(t_i)}{t_i}
+\sum_{x_{-i}}\pi_{-i}(x_{-i})
+D\bigl(\pi_{i|-i}(\cdot\mid x_{-i})\Vert d_{t_i}\bigr).
+\tag{348.2}
+$$
+This coefficient has the original normalization: substituting $h=t_i/2$ in Wu's formula and using
+$g_p(t_i)=2\sinh(\theta t_i/2)\sinh((1-\theta)t_i/2)/\sinh(t_i/2)$
+gives exactly $c_pg_p(t_i)/t_i$. Interchange the qubit basis vectors to put its smaller Gibbs weight first. The positive Gibbs embedding and continuity extend the input to singular conditional distributions; zero conditioning masses contribute zero.
+
+Classical entropy tensorization follows directly from
+$\sum_iH(X_i\mid X_{-i})\le\sum_iH(X_i\mid X_1,\ldots,X_{i-1})=H(X)$.
+Adding the product-reference field gives
+$$
+D(\pi\Vert D_S)\le\sum_i\sum_{x_{-i}}\pi_{-i}(x_{-i})
+D\bigl(\pi_{i|-i}(\cdot\mid x_{-i})\Vert d_{t_i}\bigr).
+\tag{348.3}
+$$
+Equations (348.1)–(348.3) prove the claim. This step uses scalar conditional distributions; it invokes no quantum ancillary logarithmic Sobolev inequality.
+

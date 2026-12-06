@@ -1,0 +1,51 @@
+**Corollary 353.1.** Fix $I\Subset(1,\infty)$, $s_0>0$ and the finite physical dimensions. Suppose
+$$
+p\in I,\qquad s_0\beta\le t_i\le\mu_p\beta
+\quad\text{for every removed mode }i,\qquad \beta\longrightarrow\infty.
+\tag{353.1}
+$$
+All spectral weights, branch amplitudes, phases and retained vectors may vary at arbitrary relative rates. Uniformly over these data and all signs,
+$$
+\mathfrak R_S(\rho)\ge-\epsilon_\beta,\qquad
+\epsilon_\beta=\alpha\log L
+=O\!\left(\frac{e^{-(\beta-t_{\max})}}\beta\right)=o(a).
+\tag{353.2}
+$$
+For the mixtures of §352 take $\epsilon_\beta=\alpha\sum_r\omega_r\log L_r$; the same estimate holds. If the original full physical density actually satisfies $\Delta(\rho)\le0$, its actual retained marginal satisfies
+$$
+\Delta_R(\rho_R)=\Delta(\rho)-\mathfrak R_S(\rho)
+\le\epsilon_\beta=o(a).
+\tag{353.3}
+$$
+
+Proof. Uniformly on $I$, $g_p(t_i)\to1$ and $g_p(\beta)\to1$. Eventually $g_p(t_i)\ge1/2$ and $t_i\le\beta/2$, giving
+$g_p(t_i)/t_i\ge1/\beta\ge g_p(\beta)/\beta$.
+Thus (348.1) holds. Also $0<g\le1$: for $u=e^{-\theta\beta}$ and $v=e^{-(1-\theta)\beta}$, the difference $(1-uv)-(1-u)(1-v)=u+v-2uv$ is nonnegative. Hence
+$$
+\lambda_\ell\ge |B_\ell|
+\bigl[(1-\mu_p)\beta-2\beta e^{-s_0\beta}\bigr]
+\ge(1-\mu_p)\beta-o(1).
+\tag{353.4}
+$$
+Here $B_\ell$ is nonempty and has bounded size; the bracket is eventually positive. Hence
+$$
+\epsilon_\beta\le\frac{c_pgN}\beta
+e^{-(1-\mu_p)\beta+o(1)},\qquad
+\frac{\epsilon_\beta}{a}\le\frac{C_I N}\beta
+e^{-(1-2\mu_p)\beta+o(1)}\longrightarrow0.
+\tag{353.5}
+$$
+Since $\mu_p\le1/2$, the convergence is uniform when $p$ approaches or crosses $2$ at any rate, including $t_i=\mu_p\beta$.
+
+More precisely,
+$$
+d_*:=\min_i\left[\frac\beta g\tanh(t_i/2)-t_i\right]
+=\beta-t_{\max}+o(1)
+\tag{353.6}
+$$
+uniformly under (353.1). This follows from $\beta(1/g-1)\to0$ and $\beta e^{-s_0\beta}\to0$. Eventually $d_*>0$, so $\log L\le N e^{-d_*}$. This proves the first order bound in (353.2); (351.5) and (352.2) prove the remainder bounds and (353.3). $\square$
+
+Finite successive removals of the same $S$ sites telescope (343.4), using their actual intermediate marginals and the same $\alpha(\beta)$. Their total remainder is exactly $\mathfrak R_S$, so no representation or separate nonpositive hypothesis for each intermediate marginal is required. Thus (353.2) proves the total estimate in (343.5) for this class. If all retained cold temperatures additionally satisfy $t_j\ge\mu_p\beta-C_0$, the existing proof in §§320–322, with upper bound $o(a)$ as explained in §343, selects the occupied limiting retained cold line.
+
+For this class the successive genuine signed equilibrium resets also equal physical thermal replacement when $S$ is reset in physical order. Before the first removed site, the state is exactly $D_W$; before later sites, the previously reset sites are diagonal Gibbs factors. All preceding sign conjugations fix those factors. The signed Kraus reset of §308 therefore reduces to ordinary qubit thermal replacement at each step. This identification uses the ordering and exact product structure stated in §347. The estimate above is not a theorem for arbitrary interspersed signed resets.
+

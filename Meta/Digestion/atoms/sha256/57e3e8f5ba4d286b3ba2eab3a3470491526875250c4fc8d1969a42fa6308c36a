@@ -1,0 +1,78 @@
+## 354. Sharp optimized rank-two negative remainder and its positive full deficit
+
+Take no warm sites, one removed mode at $t=s\beta$ and one retained mode at $\beta$, where $s_0\le s\le\mu_p-\eta$ for fixed $s_0,\eta>0$. Either exchange sign is allowed. Set
+$$
+A=e^{-t},\quad Q=e^{-\beta},\quad b=(1+A)^{-1},\quad
+L_0=\beta/g-t.
+$$
+For the entire feasible amplitude interval $0\le z\le b$, put
+$$
+|\psi_z\rangle=\sqrt{z/b}\,|00\rangle+
+\sqrt{1-z/b}\,|11\rangle,\qquad
+\rho_z=b|\psi_z\rangle\langle\psi_z|+(1-b)|01\rangle\langle01|.
+\tag{354.1}
+$$
+This is the physical family of §344 and a lift of the exact thermal cloud $\pi=(1-b,b)$, with $\phi_0=|1\rangle$, $\phi_1=|0\rangle$, source $1$ and target $0$. Its retained marginal is $\operatorname{diag}(z,1-z)$. Exact spectral evaluation gives, for both signs,
+$$
+\begin{split}
+E_s(\rho_z)&=c_pz,\qquad K_S(\rho_z)=tz+h_2(z),\\
+H_f(z)&=\frac{c_p}{1+Q}\left[
+Q^\theta z^{1-\theta}(1-z)^\theta
++Q^{1-\theta}z^\theta(1-z)^{1-\theta}
+-z\bigl((AQ)^\theta+(AQ)^{1-\theta}\bigr)\right]\ge0.
+\end{split}
+\tag{354.2}
+$$
+In particular the conditional difference on this whole interval is
+$\alpha[L_0z-h_2(z)]$. Its unique unconstrained minimum occurs at
+$$
+z_*=\frac1{1+e^{L_0}},\qquad
+E_s(\rho_{z_*})-\alpha K_S(\rho_{z_*})
+=-\alpha\log(1+e^{-L_0}).
+\tag{354.3}
+$$
+Eventually $z_*<b$, so this is also the constrained conditional minimum. The logistic amplitude exactly optimizes this conditional difference. The full reset remainder includes $H_f(z)$ and is only asymptotically minimized by this choice.
+
+To see the latter assertion precisely, let $\mu_I=\min_{p\in I}\mu_p>0$. At $z=z_*$,
+$Q/z_*=e^{-t+o(1)}$ uniformly on the stated schedules. From (354.2),
+$$
+0\le H_f(z_*)/z_*\le C_I e^{-\mu_I t+o(1)},\qquad
+\frac{H_f(z_*)}{\alpha e^{-L_0}}
+\le C_I\beta e^{-\mu_I s_0\beta+o(1)}\longrightarrow0.
+\tag{354.4}
+$$
+Thus the full exact remainder is strictly negative eventually and satisfies
+$$
+\mathfrak R_S(\rho_{z_*})
+=-\alpha e^{t-\beta/g}(1+o(1)).
+\tag{354.5}
+$$
+Since $H_f(z)\ge0$ for every feasible $z$, one also has
+$$
+-\alpha\log(1+e^{-L_0})
+\le\inf_{0\le z\le b}\mathfrak R_S(\rho_z)
+\le\mathfrak R_S(\rho_{z_*})
+=-\alpha e^{-L_0}(1+o(1)).
+\tag{354.6}
+$$
+This proves the sharp asymptotic minimum within the whole rank-two amplitude family. For its one branch,
+$\lambda=(\beta/g)\tanh(t/2)-t=L_0-O(\beta e^{-t})=L_0+o(1)$.
+Consequently the general lower bound (351.5) is attained to relative leading order here, including its $1/\beta$ prefactor. Pointwise nonnegativity of the full physical remainder is unavailable even in this class.
+
+The full deficit has the opposite sign. The exact full relative entropy and retained-mode energy are
+$$
+\begin{split}
+D(\rho_z\Vert d_t\otimes d_\beta)
+&=(t+\beta)z+\log(1+Q),\\
+E_f(\rho_z)&=\frac{c_p}{1+Q}
+\left[z+Q(1-z)-z\bigl((AQ)^\theta+(AQ)^{1-\theta}\bigr)\right].
+\end{split}
+\tag{354.7}
+$$
+Since $Q/z_*=e^{-t+o(1)}$, these formulas imply
+$$
+\frac{\Delta(\rho_{z_*})}{c_pz_*}=1-s+o(1)>0.
+\tag{354.8}
+$$
+The example proves sharpness on the stated physical class and retains a positive full deficit. Its negative reset remainder is $o(a)$; it gives no nonpositive counterfamily to (343.5).
+

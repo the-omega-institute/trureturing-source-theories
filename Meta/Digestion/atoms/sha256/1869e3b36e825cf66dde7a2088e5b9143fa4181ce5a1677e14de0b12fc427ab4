@@ -1,0 +1,20 @@
+## 352. Orthogonal physical block mixtures
+
+Let $\mathcal H_{F_r}$ be mutually orthogonal subspaces of the actual retained physical Hilbert space. For each $r$ take a normalized lift $\sigma_r$ on $S\otimes F_r$ of the form $\rho_{SF}$ in (347.3), and write $\widehat\rho_r=D_W\otimes\sigma_r$. For probabilities $\omega_r$ consider
+$\rho=D_W\otimes\sum_r\omega_r\sigma_r=\sum_r\omega_r\widehat\rho_r$.
+The actual retained jumps may mix the subspaces $F_r$.
+
+The removed jumps act trivially on $F$ and preserve these blocks. Exact powers of the direct sum show
+$$
+E_i(\rho)=\sum_r\omega_r E_i(\widehat\rho_r),\qquad
+K_S(\rho)=\sum_r\omega_r K_S(\widehat\rho_r).
+\tag{352.1}
+$$
+For the second equality, the $H(\boldsymbol\omega)$ entropy terms in the state and its retained marginal cancel. For the first, mixed-power factors have total exponent one. The retained contraction (351.1) applies directly to the mixture; no block-preservation assumption for retained jumps is needed. Therefore
+$$
+\mathfrak R_S(\rho)\ge
+\sum_r\omega_r\delta_{\pi_r}-\alpha\sum_r\omega_r\log L_r.
+\tag{352.2}
+$$
+Finite physical dimension bounds the number and size of nonempty blocks. Rank-one blocks with no branches allow faithful examples. Taking $\pi_r=D_S$ and the eigenvectors and weights of the actual $D_F$ gives the exact physical Gibbs density $D_W\otimes D_S\otimes D_F$, with $\Delta=0$ and $\mathfrak R_S=0$. Thus the nonpositive corollary below has an actual equality family. No non-Gibbs nonpositive witness is supplied by this observation.
+
