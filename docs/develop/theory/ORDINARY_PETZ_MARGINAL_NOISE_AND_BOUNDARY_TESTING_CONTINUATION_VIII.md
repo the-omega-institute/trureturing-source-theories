@@ -4318,3 +4318,248 @@ These are the Riesz expressions from the completed real diagonal-link form. The 
 A projection commuting with the environment splits each eigenspace in an integer rank, so a subset of the eigenvalue multiset is a certificate and its exact rational mass is computable in polynomial time. For hardness take positive integers $b_1,\ldots,b_n$ from PARTITION, write $B_0=\sum_i b_i$, and set $M=B_0+1$. Normalize the multiset with entries $M+b_i$ and $n$ copies of $M$ by its sum $2nM+B_0$. This spectrum is faithful and has ratio strictly below two. A subset of exact half mass with $k$ terms satisfies $(k-n)M=B_0/2-\sum_{i\text{ selected}}b_i$. The right side has absolute value at most $B_0/2$, forcing $k=n$ and an original partition. Any original partition fills its remaining places from the $M$ entries. The reduction has polynomial bit length and the exact equality theorem gives both implications.
 
 ## 追加锚（本行以下为增补区）
+
+## 679. Strict half-trace potentials at spectral resonance
+
+This append supplements §§675–678 with a certificate for arbitrary resonant rectangular multiplicities and an obstruction specific to sharing half-trace potentials for the source part $\Gamma_0$. The bounded-contrast theorem for the full $\Gamma$, and its half-mass equality criterion under the hypotheses of §678, retain their stated scope.
+
+Keep the physical maps of (667.3) and the coherent faithful retained state
+
+$$
+ P=\begin{pmatrix}p&h\\h&q\end{pmatrix}>0,\qquad p+q=1,\quad h>0,
+ \qquad x=\lambda_+>y=\lambda_->0,\quad x+y=1.
+$$
+
+A retained diagonal phase permits this choice of $h$. Matrices with a prime are in a real retained eigenbasis of $P$; potential matrices below are displayed in that basis. For unnormalized environmental weights $a,b>0$, put
+
+$$
+ \begin{gathered}
+ \mu_{a,b}=M(a,b),\qquad
+ k_1=M(ax,by),\quad k_2=M(ay,bx),\quad
+ c=\frac{\sqrt b}{\sqrt a+\sqrt b},\quad d=1-c,\\
+ F_0=|0\rangle\langle0|,\qquad
+ J=\mathcal K_{a,b}(F_0)/\mu_{a,b}-cF_0P-dPF_0,\qquad
+ \kappa=\frac{h^2(\mu_{a,b}-k_1-k_2)}{(x-y)^2\mu_{a,b}^2}>0,\\
+ \Gamma_{a,b,0}(H)=\langle H,\mathcal K_{a,b}H\rangle
+                         +\frac{|\langle H,J\rangle|^2}{\kappa}.
+ \end{gathered}
+\tag{679.1}
+$$
+
+Here $M(u,v)=(u-v)/(\log u-\log v)$, with $M(u,u)=u$, and pairings are complex Hilbert–Schmidt pairings. Thus $J$ is the actual ordered ordinary-Petz derivative, rather than an independently chosen quadratic correction.
+
+**Theorem 679.1 (Explicit resonant potentials and strict SOS).** Suppose $a=\eta x$, $b=\eta y$, $\eta>0$. Define the scalars
+
+$$
+ \mu=M(x,y),\quad s=\sqrt{xy},\quad D_*=\mu/2-s^2,\quad
+ t_*=s(\mu-s),\quad \Delta=t_*^2/D_*,\quad
+ C_*=t_*-\Delta,\quad L_*=1/2-\mu.
+$$
+
+The positive definite potentials
+
+$$
+ X=\eta\operatorname{diag}(x^2/2-t_*,\,xy/2+t_*),\qquad
+ Y=\eta\operatorname{diag}(xy/2,\,y^2/2)
+\tag{679.2}
+$$
+
+have traces $a/2,b/2$. For every complex retained block $H'=\left(\begin{smallmatrix}u&v\\w&z\end{smallmatrix}\right)$, their exact slack is
+
+$$
+ \begin{aligned}
+ &\operatorname{Tr}(XH'H'^*)+\operatorname{Tr}(YH'^*H')
+                          -\Gamma_{a,b,0}(H)\\
+ &\qquad=\eta\bigl[(xL_*-t_*)|u|^2+(yL_*+t_*)|z|^2
+                         +L_*|v|^2+C_*|v-w|^2\bigr].
+ \end{aligned}
+\tag{679.3}
+$$
+
+All four coefficients on the right are strictly positive. Reversing $a,b$ exchanges $X,Y$ and replaces $H$ by its adjoint.
+
+Proof. Let $f=(F_0)'_{+-}$, so $|f|=h/(x-y)$. The diagonal entries of $J'$ vanish, and its off-diagonal entries are
+
+$$
+ f[k_1/\mu_{a,b}-(cy+dx)],\qquad
+ f[k_2/\mu_{a,b}-(cx+dy)].
+$$
+
+For $\eta=1$, resonance gives $k_1=\mu/2$, $k_2=s^2$, $cy+dx=1-s$, $cx+dy=s$. The normalized correction vector on $(v,w)$ is therefore, up to a common sign, $(-(D_*-t_*),-t_*)/\sqrt{D_*}$. Consequently
+
+$$
+ \Gamma_{x,y,0}(H)=\mu x|u|^2+\mu y|z|^2
+ +(\mu-s^2-2t_*+\Delta)|v|^2+(s^2+\Delta)|w|^2
+                         +2C_*\operatorname{Re}(\overline v w).
+\tag{679.4}
+$$
+
+Substitution proves (679.3). To check strictness, the logarithmic-mean inequalities and a sharper comparison give
+
+$$
+ s<\mu<1/2,\qquad \mu<\frac{1+2s}{4},\qquad
+ 0<t_*<sL_*,\qquad D_*-t_*=\mu(1/2-s)>0.
+$$
+
+Indeed write $x=s e^v$, $y=s e^{-v}$, $v>0$. The sharper comparison is $2\tanh(v/2)<v$, following from $(\tanh u)'<1$ for $u>0$; the other mean inequalities follow from $\sinh v>v$ and $\tanh v<v$. Thus $D_*>t_*>0$, $C_*=t_*(1-t_*/D_*)>0$, and $xL_*-t_*>0$ since $x>s$. Also $t_*<s(1/2-s)\le1/16$, whereas $x^2/2>1/8$, proving positivity of the only potentially problematic entry of $X$. The remaining entries and $yL_*+t_*$ are positive. Finally $\mathcal K$ scales by $\eta$, $J$ is unchanged and $\kappa$ scales by $1/\eta$, proving the stated homogeneity.
+
+## 680. Full physical bound on every resonant rectangle
+
+**Theorem 680.1 (Arbitrary resonant multiplicities).** In the physical support of Theorem 667.1 let
+
+$$
+ \omega=aI_m\oplus bI_n\oplus\omega_s,\qquad
+ a=\eta x,\quad b=\eta y,\quad m,n\ge1,\qquad
+ M_{\rm act}=ma+nb\le1.
+$$
+
+The spectator is any fixed faithful block, or is absent. Allow arbitrary simultaneous complex cross links between these two subspaces, with the adjoint completions and both independent $W$ orientations of §667; all other perturbations vanish. Every direction with $\mathcal Q>0$ satisfies
+
+$$
+ \frac{2\|E\|_1^2}{\mathcal Q}
+ \le M_{\rm act}\left(2+4q+\frac{4h^2}{q}\right)
+ =M_{\rm act}\left(6-\frac{4\det P}{q}\right)<6.
+\tag{680.1}
+$$
+
+There is no bound on the resonant ratio $x/y$, and no equality of the multiplicities is required.
+
+Proof. Use the one shared rectangular contraction $H=(H_{ij})$ of (667.5). Its block marginals satisfy
+
+$$
+ \sum_jH_{ij}H_{ij}^*\le I_2,\qquad
+ \sum_iH_{ij}^*H_{ij}\le I_2.
+$$
+
+Use the same conjugated-back potentials (679.2) on every link. Positivity and their half traces give
+
+$$
+ \sum_{i,j}\Gamma_{a,b,0}(H_{ij})
+ \le m\operatorname{Tr}X+n\operatorname{Tr}Y=M_{\rm act}/2.
+\tag{680.2}
+$$
+
+For the full physical $W$ term, work in the collapse basis and put $w_P=(h,q)^{\mathsf T}$. The actual matrices are $`A_\alpha=e_0w_P^*`$ and $`A_\beta=w_Pe_0^*`$. Hence
+
+$$
+ \begin{aligned}
+ \sum_{i,j}\Gamma_W(H_{ij})
+ &=\frac1q\sum_{i,j}\bigl[b|e_0^*H_{ij}w_P|^2
+                              +a|w_P^*H_{ij}e_0|^2\bigr]\\
+ &\le\frac1q\sum_{i,j}\bigl[b\,w_P^*H_{ij}^*H_{ij}w_P
+                              +a\,w_P^*H_{ij}H_{ij}^*w_P\bigr]\\
+ &\le M_{\rm act}(q+h^2/q).
+ \end{aligned}
+\tag{680.3}
+$$
+
+Thus the $b$-weighted term charges column marginals and the $a$-weighted term charges row marginals. The squared-dual factor four in (667.5) proves (680.1). This sums one shared norm dual over the complete rectangle, including unequal multiplicities, without choosing separate maximizing tests for its links.
+
+The physical realization and positivity are those proved in (667.1)–(667.7). These are bounds for the full trace norm with natural logarithms and exact retained marginals, in the fixed-faithful iterated collapsed limit, or the qualified joint limit $\sqrt\tau(1+|\log\tau|)=o(|t|)$, including $\tau=t^6$. They are not uniform assertions for a moving spectral floor or finite displacement. For $h=0$, use the separate all-support Theorem 671.2 rather than dividing by $\kappa=0$.
+
+## 681. Equal-weight necessity and a physical shared-endpoint obstruction
+
+**Proposition 681.1 (Unique equal-weight half-trace potentials).** If $a=b=A>0$, the only Hermitian $X,Y$ of traces $A/2,A/2$ satisfying
+
+$$
+ \Gamma_{A,A,0}(H)\le\operatorname{Tr}(XHH^*)+
+                              \operatorname{Tr}(YH^*H)
+ \quad\text{for every }H\in M_2(\mathbb C)
+\tag{681.1}
+$$
+
+are $X=Y=AP/2$, which are positive definite.
+
+Proof. Set $\ell=M(x,y)$. In the retained eigenbasis the actual source gives
+
+$$
+ \Gamma_{A,A,0}(H)/A=x|u|^2+y|z|^2
+       +\ell(|v|^2+|w|^2)+(1-2\ell)|v+w|^2/4.
+\tag{681.2}
+$$
+
+For $X=Y=AP/2$ the slack is $A(1-2\ell)|v-w|^2/4\ge0$, proving sufficiency. For necessity let $\mathcal T\ge0$ be the self-adjoint slack operator on $M_2(\mathbb C)$. Each of $I$, $Z_0=\operatorname{diag}(1,-1)$ and $S_0=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ has both sides of (681.1) equal to $A$. A zero of a positive quadratic form lies in its operator kernel. Thus $\mathcal T I=0$ gives $X+Y=AP$; $\mathcal T Z_0=0$ gives $XZ_0+Z_0Y=APZ_0$, forcing $X,Y$ diagonal; and $\mathcal T S_0=0$ gives $XS_0+S_0Y=(A/2)S_0$. These equations and the two traces force $X=Y=AP/2$, excluding complex off-diagonal alternatives as well.
+
+**Theorem 681.2 (Failure of shared half-trace source potentials).** For every coherent faithful $P$, take the faithful environmental density
+
+$$
+ \omega=\operatorname{diag}(x/2,x/2,y/2,y/2).
+$$
+
+There are no positive semidefinite matrices $L_i,R_i$, with $\operatorname{Tr}L_i=\operatorname{Tr}R_i=\omega_i/2$, such that every oriented link $i<j$ obeys
+
+$$
+ \Gamma_{\omega_i,\omega_j,0}(H)
+ \le\operatorname{Tr}(L_iHH^*)+\operatorname{Tr}(R_jH^*H)
+ \quad\text{for all }H.
+\tag{681.3}
+$$
+
+Indeed, at resonance $a=\eta x,b=\eta y$, the test $H'=E_{-+}$ satisfies
+
+$$
+ \operatorname{Tr}((aP/2)HH^*)+\operatorname{Tr}((bP/2)H^*H)=\eta xy,
+ \qquad \Gamma_{a,b,0}(H)=\eta(xy+\Delta)>\eta xy.
+\tag{681.4}
+$$
+
+The equal-weight link $(1,2)$ forces $L_1=xP/4$, and $(3,4)$ forces $R_4=yP/4$, by Proposition 681.1. Link $(1,4)$ contradicts (681.4) with $\eta=1/2$. This permits different left and right potentials and dependence on each individual environmental eigenvector; neither freedom avoids the obstruction.
+
+An exact physical fixture makes the source restriction explicit. Choose
+
+$$
+ P=\begin{pmatrix}1/2&3/10\\3/10&1/2\end{pmatrix},\quad
+ x=4/5,\quad y=1/5,\quad
+ \omega=\operatorname{diag}(2/5,2/5,1/10,1/10),\quad L_4=\log4.
+$$
+
+Then $\mu=3/(5L_4)$, $D_*=3/(10L_4)-4/25$, $t_*=6/(25L_4)-4/25$, and
+
+$$
+ \Delta=\frac{8(3-2L_4)^2}{25L_4(15-8L_4)},\qquad
+ 0.003053382282666855<\Delta<0.003053382282666857.
+\tag{681.5}
+$$
+
+For link $(1,4)$ the common-potential cost is $2/25$, and the actual source excess is $\Delta/2>0.0015266911413334275$. With the real eigenvectors $|\pm\rangle=(1,\pm1)^{\mathsf T}/\sqrt2$, the test is the collapse-basis matrix
+
+$$
+ H=|{-}\rangle\langle{+}|=\frac12\begin{pmatrix}1&1\\-1&-1\end{pmatrix}.
+$$
+
+Use the actual maps at $a=2/5,b=1/10$, writing $\widehat\mu=\mu/2$. They have $J'_{-+}=-t_*/(2\mu)$ and $\widehat\kappa=D_*/(2\mu^2)$. The source Riesz representative, with $W=0$, is
+
+$$
+ \begin{gathered}
+ Z=\mathcal K_{a,b}H,\qquad
+ s_0=\langle J,H\rangle/\widehat\kappa=-\mu t_*/D_*,\qquad
+ u=s_0,\quad v=0,\qquad
+ T=Z+\mathcal K_{a,b}(\operatorname{diag}(s_0,0))/\widehat\mu,\\
+ F=Z+Js_0,\qquad
+ \mathcal E=\langle Z,\mathcal K_{a,b}^{-1}Z\rangle
+                    +\widehat\kappa|s_0|^2
+       =\operatorname{Re}\langle H,F\rangle
+       =\frac12(xy+\Delta)>0.
+ \end{gathered}
+\tag{681.6}
+$$
+
+Explicitly set $D=T\otimes|1\rangle\langle4|+T^*\otimes|4\rangle\langle1|$, $U=s_0(|1\rangle\langle4|+|4\rangle\langle1|)$ and $V=W=0$. These are Hermitian where required, with $\operatorname{Tr}_E D=0$ and all reference means zero. For $B_1=\operatorname{diag}(U,0)$,
+
+$$
+ P\otimes\omega+tD\ge(1/50-|t|\|D\|)I,\qquad
+ I_2\otimes\omega+tB_1\ge(1/10-|t|\|B_1\|)I.
+$$
+
+Both are positive for sufficiently small $|t|$; the reference congruence of §667 preserves faithfulness and the exact marginals. Its physical loss is $\mathcal Q=2\mathcal E>0$. Thus (681.4) is witnessed by the genuine physical source Riesz direction, not an arbitrary positive correction.
+
+The supplied `petz/proof.txt` is the derivation of this batch (repo-derived), using the physical source (667.1)–(667.7) at Theory revision `e9313f8bc8eba08440ab251a57fcb161a2955015`. Its adjacent exact `replay.py`, rerun with Python 3.12 and SymPy, verifies the source coefficients, resonant SOS, traces, uniqueness equations and physical Riesz identities. The numerical enclosure in (681.5) follows by rational interval arithmetic from
+
+$$
+ l_N=4\sum_{j=0}^{N-1}\frac1{3^{2j+1}(2j+1)},\qquad
+ 0<\log4-l_N<\frac{4}{3^{2N+1}(2N+1)}\frac98,\qquad N=64.
+$$
+
+The universal inequalities are proved above; this replay uses no optimizer. The ordinary-Petz setting and external source attribution remain those of §667 and [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2). No literature-novelty or Lean/kernel-verification claim is made. The obstruction concerns only shared half-trace $\Gamma_0$ endpoint potentials: it neither rules out a full-$\Gamma$ certificate using $W$ slack, as in §676, nor changes the bounded-contrast all-support bound or half-mass equality result of §§677–678. General coherent all-support contrasts are not resolved by this append.
+
+## 追加锚（本行以下为增补区）

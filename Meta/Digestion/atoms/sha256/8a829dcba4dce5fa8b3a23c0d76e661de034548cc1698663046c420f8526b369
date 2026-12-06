@@ -1,0 +1,29 @@
+## 679. Strict half-trace potentials at spectral resonance
+
+This append supplements §§675–678 with a certificate for arbitrary resonant rectangular multiplicities and an obstruction specific to sharing half-trace potentials for the source part $\Gamma_0$. The bounded-contrast theorem for the full $\Gamma$, and its half-mass equality criterion under the hypotheses of §678, retain their stated scope.
+
+Keep the physical maps of (667.3) and the coherent faithful retained state
+
+$$
+ P=\begin{pmatrix}p&h\\h&q\end{pmatrix}>0,\qquad p+q=1,\quad h>0,
+ \qquad x=\lambda_+>y=\lambda_->0,\quad x+y=1.
+$$
+
+A retained diagonal phase permits this choice of $h$. Matrices with a prime are in a real retained eigenbasis of $P$; potential matrices below are displayed in that basis. For unnormalized environmental weights $a,b>0$, put
+
+$$
+ \begin{gathered}
+ \mu_{a,b}=M(a,b),\qquad
+ k_1=M(ax,by),\quad k_2=M(ay,bx),\quad
+ c=\frac{\sqrt b}{\sqrt a+\sqrt b},\quad d=1-c,\\
+ F_0=|0\rangle\langle0|,\qquad
+ J=\mathcal K_{a,b}(F_0)/\mu_{a,b}-cF_0P-dPF_0,\qquad
+ \kappa=\frac{h^2(\mu_{a,b}-k_1-k_2)}{(x-y)^2\mu_{a,b}^2}>0,\\
+ \Gamma_{a,b,0}(H)=\langle H,\mathcal K_{a,b}H\rangle
+                         +\frac{|\langle H,J\rangle|^2}{\kappa}.
+ \end{gathered}
+\tag{679.1}
+$$
+
+Here $M(u,v)=(u-v)/(\log u-\log v)$, with $M(u,u)=u$, and pairings are complex Hilbert–Schmidt pairings. Thus $J$ is the actual ordered ordinary-Petz derivative, rather than an independently chosen quadratic correction.
+

@@ -1,0 +1,52 @@
+**Theorem 680.1 (Arbitrary resonant multiplicities).** In the physical support of Theorem 667.1 let
+
+$$
+ \omega=aI_m\oplus bI_n\oplus\omega_s,\qquad
+ a=\eta x,\quad b=\eta y,\quad m,n\ge1,\qquad
+ M_{\rm act}=ma+nb\le1.
+$$
+
+The spectator is any fixed faithful block, or is absent. Allow arbitrary simultaneous complex cross links between these two subspaces, with the adjoint completions and both independent $W$ orientations of §667; all other perturbations vanish. Every direction with $\mathcal Q>0$ satisfies
+
+$$
+ \frac{2\|E\|_1^2}{\mathcal Q}
+ \le M_{\rm act}\left(2+4q+\frac{4h^2}{q}\right)
+ =M_{\rm act}\left(6-\frac{4\det P}{q}\right)<6.
+\tag{680.1}
+$$
+
+There is no bound on the resonant ratio $x/y$, and no equality of the multiplicities is required.
+
+Proof. Use the one shared rectangular contraction $H=(H_{ij})$ of (667.5). Its block marginals satisfy
+
+$$
+ \sum_jH_{ij}H_{ij}^*\le I_2,\qquad
+ \sum_iH_{ij}^*H_{ij}\le I_2.
+$$
+
+Use the same conjugated-back potentials (679.2) on every link. Positivity and their half traces give
+
+$$
+ \sum_{i,j}\Gamma_{a,b,0}(H_{ij})
+ \le m\operatorname{Tr}X+n\operatorname{Tr}Y=M_{\rm act}/2.
+\tag{680.2}
+$$
+
+For the full physical $W$ term, work in the collapse basis and put $w_P=(h,q)^{\mathsf T}$. The actual matrices are $`A_\alpha=e_0w_P^*`$ and $`A_\beta=w_Pe_0^*`$. Hence
+
+$$
+ \begin{aligned}
+ \sum_{i,j}\Gamma_W(H_{ij})
+ &=\frac1q\sum_{i,j}\bigl[b|e_0^*H_{ij}w_P|^2
+                              +a|w_P^*H_{ij}e_0|^2\bigr]\\
+ &\le\frac1q\sum_{i,j}\bigl[b\,w_P^*H_{ij}^*H_{ij}w_P
+                              +a\,w_P^*H_{ij}H_{ij}^*w_P\bigr]\\
+ &\le M_{\rm act}(q+h^2/q).
+ \end{aligned}
+\tag{680.3}
+$$
+
+Thus the $b$-weighted term charges column marginals and the $a$-weighted term charges row marginals. The squared-dual factor four in (667.5) proves (680.1). This sums one shared norm dual over the complete rectangle, including unequal multiplicities, without choosing separate maximizing tests for its links.
+
+The physical realization and positivity are those proved in (667.1)–(667.7). These are bounds for the full trace norm with natural logarithms and exact retained marginals, in the fixed-faithful iterated collapsed limit, or the qualified joint limit $\sqrt\tau(1+|\log\tau|)=o(|t|)$, including $\tau=t^6$. They are not uniform assertions for a moving spectral floor or finite displacement. For $h=0$, use the separate all-support Theorem 671.2 rather than dividing by $\kappa=0$.
+

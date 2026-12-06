@@ -1,0 +1,21 @@
+**Proposition 681.1 (Unique equal-weight half-trace potentials).** If $a=b=A>0$, the only Hermitian $X,Y$ of traces $A/2,A/2$ satisfying
+
+$$
+ \Gamma_{A,A,0}(H)\le\operatorname{Tr}(XHH^*)+
+                              \operatorname{Tr}(YH^*H)
+ \quad\text{for every }H\in M_2(\mathbb C)
+\tag{681.1}
+$$
+
+are $X=Y=AP/2$, which are positive definite.
+
+Proof. Set $\ell=M(x,y)$. In the retained eigenbasis the actual source gives
+
+$$
+ \Gamma_{A,A,0}(H)/A=x|u|^2+y|z|^2
+       +\ell(|v|^2+|w|^2)+(1-2\ell)|v+w|^2/4.
+\tag{681.2}
+$$
+
+For $X=Y=AP/2$ the slack is $A(1-2\ell)|v-w|^2/4\ge0$, proving sufficiency. For necessity let $\mathcal T\ge0$ be the self-adjoint slack operator on $M_2(\mathbb C)$. Each of $I$, $Z_0=\operatorname{diag}(1,-1)$ and $S_0=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ has both sides of (681.1) equal to $A$. A zero of a positive quadratic form lies in its operator kernel. Thus $\mathcal T I=0$ gives $X+Y=AP$; $\mathcal T Z_0=0$ gives $XZ_0+Z_0Y=APZ_0$, forcing $X,Y$ diagonal; and $\mathcal T S_0=0$ gives $XS_0+S_0Y=(A/2)S_0$. These equations and the two traces force $X=Y=AP/2$, excluding complex off-diagonal alternatives as well.
+
