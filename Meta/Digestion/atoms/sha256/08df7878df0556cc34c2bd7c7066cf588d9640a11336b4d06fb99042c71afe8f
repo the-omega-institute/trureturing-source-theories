@@ -1,0 +1,80 @@
+## 608. The stronger output-marginal constraint has a different exact value
+
+Define
+$$
+ \delta_N^{\rm fix}
+    =\min_{\substack{W\ {\rm density}\\
+                 T^{\otimes N}W=P_q^{\otimes N}}}
+                          \max_jd(\rho_j^{\otimes N},W).
+ \tag{608.1}
+$$
+This condition is additional to the fixed physical forward channel
+and the equality of the target marginals. It was not imposed in
+(602.7). Its exact value is
+$$
+ \boxed{\quad
+ \delta_N^{\rm fix}
+      =\frac{w_1}{2}+\sum_{k\ge2}
+                     w_k\frac{S_k^2-1}{3}
+      =G_N+\frac{w_1}{6}.
+ \quad}
+ \tag{608.2}
+$$
+
+To prove this, pinch the $B$-word of any feasible $W$.
+This fixes all targets and preserves its stipulated marginal.
+Every word must then have its exact target word mass. Within each
+word discard the common unmarked environmental factors and apply
+the trace-preserving compression (603.5) to the marked span. The
+reverse inserts those factors and fixes all targets. Thus only a
+normalized center for the trine orbit in that word remains to be
+chosen, with the word mass fixed. Average the center by the cyclic
+unitary $e_{kr}\mapsto\omega^re_{kr}$, globally for all words.
+The averaged center is diagonal, and the three label errors are
+equal within every word. This averaging cannot increase the maximum
+total error. Consequently independent per-word center minima add;
+this additivity would be unjustified without the averaging and
+fixed word masses.
+
+Here is the per-word calculation. For positive weights $a_i$ in
+a span of dimension $d$, $S=\sum_i\sqrt{a_i}$, and a diagonal
+density $x$, let $t$ be half trace distance from the pure orbit
+state. The difference is traceless and has at most one positive
+eigenvalue, so that eigenvalue is $t$. The majorant
+$\operatorname{diag}x+tI\succeq|\phi\rangle\langle\phi|$ and
+Cauchy–Schwarz give
+$$
+ S^2\le
+ \left(\sum_i\frac{a_i}{t+x_i}\right)
+ \left(\sum_i(t+x_i)\right)
+ \le1+dt,\quad
+ t\ge\frac{S^2-1}{d}.
+ \tag{608.3}
+$$
+If necessary the singular case is obtained by continuity; $d=1$
+is trivial. Equality is attained, when the entries are nonnegative,
+by
+$$
+ x_i=S\sqrt{a_i}-\frac{S^2-1}{d}.
+ \tag{608.4}
+$$
+They sum to one, and the diagonal rank-one criterion is saturated
+because $x_i+t=S\sqrt{a_i}$. In count one this gives
+$x=(1/2,1/2)$, $t=1/2$. In counts $k\ge2$ positivity follows
+from (603.7): $S\ge3/2$, $\sqrt{a_i}\ge1/2$, $S^2\le3$, so
+every entry in (608.4) is at least $3/4-2/3>0$. Count zero has
+error zero. Summing with the fixed word weights proves (608.2).
+
+An explicit CPTP reverse reads the retained $B$-word, keeps that
+word, prepares (608.4) on the corresponding marked span, and prepares
+$\tau$ on the unmarked factors. Pinching first defines it on all
+inputs, and in fact its output marginal is the pinched input
+marginal for every input. On $P_q^{\otimes N}$ it has exactly the
+constraint in (608.1). From the ordinary recovered experiment,
+discard its old environments and use the same channel.
+
+For example (607.3) has
+$\delta_2^{\rm fix}=\delta_2+17/400
+ =0.5885064329381870575864\ldots$, which strictly exceeds the
+unrestricted value on that same physical experiment.
+

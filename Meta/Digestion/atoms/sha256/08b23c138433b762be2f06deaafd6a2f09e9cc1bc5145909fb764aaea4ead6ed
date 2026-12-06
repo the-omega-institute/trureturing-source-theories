@@ -1,0 +1,56 @@
+## 604. Exact collective identification risk and every binary restriction
+
+In each block let
+$$
+ v_{j,k}=\sum_r\omega^{jr}e_{kr},\qquad
+ M_{j,k}=\tfrac13|v_{j,k}\rangle\langle v_{j,k}|.
+ \tag{604.1}
+$$
+Character orthogonality gives $\sum_jM_{j,k}=I$, also when
+$k=0,1$. Its uniform-prior success is $S_k^2/3$. This is optimal,
+as follows directly from the positive diagonal majorant
+$$
+ D_k=\tfrac{S_k}{3}\operatorname{diag}_r\sqrt{a_{kr}}
+       \succeq\tfrac13|\phi_{j,k}\rangle\langle\phi_{j,k}|,
+ \qquad \operatorname{Tr}D_k=S_k^2/3.
+ \tag{604.2}
+$$
+For a positive diagonal $D$, $D\succeq uu^*$ if and only if
+$u^*D^{-1}u\le1$, by conjugating with $D^{-1/2}$. That test equals
+one in (604.2). Any POVM's average success is consequently at most
+$\operatorname{Tr}D_k$, attained by (604.1).
+
+The physical collective POVM is the pullback of (604.1) through $C_N$.
+The exact uniform-prior errors and their gap are
+$$
+ e_{\rm joint}=1-\tfrac13\sum_kw_kS_k^2,\qquad
+ e_{\rm retained}=e_{\rm recovered}=\tfrac23,\qquad
+ G_N=\tfrac13\sum_kw_k(S_k^2-1).
+ \tag{604.3}
+$$
+Every constant experiment has success $1/3$ for this prior and any
+three-outcome POVM. Applying the physical optimal POVM to any common
+reverse output, and using the variational formula
+$d(A,B)=\max_{0\le F\le I}\operatorname{Tr}F(A-B)$, proves
+$\delta_N\ge G_N$.
+
+For distinct $j,\ell$,
+$$
+ d(R_j,R_\ell)=\sum_{k\ge1}w_k\sqrt{1-4^{-k}},
+ \qquad
+ \beta_N:=\delta_N|_{\{j,\ell\}}
+       =\tfrac12\sum_{k\ge1}w_k\sqrt{1-4^{-k}}.
+ \tag{604.4}
+$$
+The first formula is the pure-state trace-distance identity in each
+block. The second follows from the triangle-inequality lower bound
+for a two-point radius and its attaining midpoint. Thus all three
+binary restrictions have this same exact value. Below we prove
+$$
+ \delta_N\ge(1-w_0)/2>\beta_N
+ \quad(N\ge1,\ 0<q<1).
+ \tag{604.5}
+$$
+The strict inequality follows because some $w_k$, $k\ge1$, is
+positive and every factor $\sqrt{1-4^{-k}}$ is strictly below one.
+

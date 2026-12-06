@@ -1,0 +1,92 @@
+## 602. Appendix · Exact common reverse radius of noncommuting ternary rare marks
+
+This appendix continues the same physical Petz volume after §601,
+with the underlying source and audit pinned at Theory revision
+4a3f1f5480b61f40770372ee1027321aa82c5a7e. The main-library
+reference revision is 0da862f062a83cd7423caea6c1e6420b45310b97.
+Sections were renumbered after the independent moving-coherence
+append merged in Theory #550. All errors in §§602–611 are HALF trace distance
+$$
+ d(A,B)=\tfrac12\|A-B\|_1.
+ \tag{602.1}
+$$
+The unhalved normalization of the older recovered-reference theorem
+must be converted before numerical comparison.
+
+Fix $B=\mathbb C^2$, $E=\mathbb C^3$, the physical partial trace
+$T=\operatorname{Tr}_E$, and the faithful, parameter-independent reference
+$$
+ \tau=I_3/3,\qquad \sigma_B=\operatorname{diag}(2/3,1/3),
+ \qquad \sigma=\sigma_B\otimes\tau.
+ \tag{602.2}
+$$
+The order $B\otimes E$ used here is related to an $E\otimes B$
+convention by the fixed tensor-swap unitary. In the first two
+environmental basis directions put
+$$
+ \omega=e^{2\pi i/3},\quad
+ \psi_j=(|0\rangle+\omega^j|1\rangle)/\sqrt2,\quad
+ P_j=|\psi_j\rangle\langle\psi_j|,\quad j=0,1,2,
+$$
+and for every $0<q<1$ define the actual joint states
+$$
+ \rho_j(q)=(1-q)|0\rangle\langle0|_B\otimes\tau
+                   +q|1\rangle\langle1|_B\otimes P_j.
+ \tag{602.3}
+$$
+These joint states are mixed, distinct and noncommuting:
+$|\langle\psi_j,\psi_\ell\rangle|=1/2$ for $j\ne\ell$, and
+$$
+ [\rho_j,\rho_\ell]=q^2|1\rangle\langle1|_B
+                          \otimes[P_j,P_\ell]\ne0.
+ \tag{602.4}
+$$
+They have EXACTLY the same retained state. Substitution into the
+ordinary Petz formula, with $T\sigma=\sigma_B$, gives
+$$
+ T\rho_j=P_q=\operatorname{diag}(1-q,q),\quad
+ \mathcal R_{\sigma,T}(A)=A\otimes\tau,\quad
+ \mathcal R_{\sigma,T}T\rho_j=P_q\otimes\tau.
+ \tag{602.5}
+$$
+Block additivity of Umegaki relative entropy, with natural logarithms,
+also gives the actual entropy loss
+$$
+ \Delta_j=D(\rho_j\Vert\sigma)-D(P_q\Vert\sigma_B)
+          =qD(P_j\Vert\tau)=q\log3.
+ \tag{602.6}
+$$
+The reference is faithful, so these quantities are finite even though
+the marked block of (602.3) is singular. Faithful physical labels are
+treated separately in §610.
+
+Throughout, $N\ge1$ is an integer and ONE unknown label $j$ is held
+fixed across all $N$ copies. A reverse is an arbitrary single CPTP
+channel on the full observed $N$-copy space, independent of $j$;
+its definition may depend on the known $N,q$. It need not be a
+product channel, measure its input, or preserve any output marginal.
+The reverse deficiencies from either the retained experiment or the
+ordinary recovered experiment to the joint experiment are identical:
+$$
+ \delta_N(q)=
+ \inf_{\mathcal D\ {\rm CPTP}}\max_j
+       d(\rho_j(q)^{\otimes N},\mathcal D(P_q^{\otimes N}))
+ =\min_{W\ {\rm density}}\max_j d(\rho_j(q)^{\otimes N},W).
+ \tag{602.7}
+$$
+For the recovered experiment replace the input in the infimum by
+$(P_q\otimes\tau)^{\otimes N}$. To prove (602.7), every common
+channel on a constant experiment has one common output $W$, while
+every density $W$ is attained by the CPTP preparation
+$X\mapsto\operatorname{Tr}(X)W$. Finite-dimensional compactness gives
+the minimum. The forward deficiencies are zero, using $T^{\otimes N}$
+or $(\mathcal R_{\sigma,T}T)^{\otimes N}$, respectively.
+
+This uses the same physical carrier, reference, unmarked conditional,
+and retained rare-bit law as the older asymmetric rare-support note.
+Only its environmental marked conditionals have been replaced by
+the three nonorthogonal trine projectors. In particular, this
+appendix does not identify these labels with a source and two
+different ordinary Petz recoveries. Their ordinary Petz returns here
+are all identical.
+

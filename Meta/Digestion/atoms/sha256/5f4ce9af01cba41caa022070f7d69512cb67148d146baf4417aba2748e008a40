@@ -1,0 +1,32 @@
+## 606. Attaining centers, count redistribution and all regime boundaries
+
+Write
+$$
+ M_N=w_0+2w_1+
+   \sum_{k\ge2}w_kS_k(S_k-3\sqrt{a_{k,\min}}).
+ \tag{606.1}
+$$
+Concavity and (605.6) give
+$$
+ H'_N(1/3+)=M_N-1,\qquad
+ H'_N(1/2-)=w_0+2w_1-1.
+ \tag{606.2}
+$$
+We construct a diagonal reduced density
+$\Gamma=\bigoplus_k\operatorname{diag}_r y_{kr}$. In each case the
+literal physical reverse is
+$$
+ \mathcal D_N(X)=\operatorname{Tr}(X)\,I_N(\Gamma).
+ \tag{606.3}
+$$
+It is one CPTP map on all inputs and works equally for the retained
+and ordinary recovered constant experiments.
+
+We repeatedly use two elementary facts. First, a rank-one positive
+matrix minus a positive matrix has at most one strictly positive
+eigenvalue. Second, for a TOTAL traceless Hermitian matrix,
+half its trace norm is the sum of its positive eigenvalues.
+The differences in individual count blocks need not be traceless.
+Using their positive eigenvalues and normalizing the total center
+is essential when the count masses move.
+

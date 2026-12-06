@@ -4017,3 +4017,981 @@ retained as an exact byte prefix; its detached append, native terminal
 and structured evidence accompany it. Publication has not occurred.
 
 ## 追加锚（本行以下为增补区）
+
+## 602. Appendix · Exact common reverse radius of noncommuting ternary rare marks
+
+This appendix continues the same physical Petz volume after §601,
+with the underlying source and audit pinned at Theory revision
+4a3f1f5480b61f40770372ee1027321aa82c5a7e. The main-library
+reference revision is 0da862f062a83cd7423caea6c1e6420b45310b97.
+Sections were renumbered after the independent moving-coherence
+append merged in Theory #550. All errors in §§602–611 are HALF trace distance
+$$
+ d(A,B)=\tfrac12\|A-B\|_1.
+ \tag{602.1}
+$$
+The unhalved normalization of the older recovered-reference theorem
+must be converted before numerical comparison.
+
+Fix $B=\mathbb C^2$, $E=\mathbb C^3$, the physical partial trace
+$T=\operatorname{Tr}_E$, and the faithful, parameter-independent reference
+$$
+ \tau=I_3/3,\qquad \sigma_B=\operatorname{diag}(2/3,1/3),
+ \qquad \sigma=\sigma_B\otimes\tau.
+ \tag{602.2}
+$$
+The order $B\otimes E$ used here is related to an $E\otimes B$
+convention by the fixed tensor-swap unitary. In the first two
+environmental basis directions put
+$$
+ \omega=e^{2\pi i/3},\quad
+ \psi_j=(|0\rangle+\omega^j|1\rangle)/\sqrt2,\quad
+ P_j=|\psi_j\rangle\langle\psi_j|,\quad j=0,1,2,
+$$
+and for every $0<q<1$ define the actual joint states
+$$
+ \rho_j(q)=(1-q)|0\rangle\langle0|_B\otimes\tau
+                   +q|1\rangle\langle1|_B\otimes P_j.
+ \tag{602.3}
+$$
+These joint states are mixed, distinct and noncommuting:
+$|\langle\psi_j,\psi_\ell\rangle|=1/2$ for $j\ne\ell$, and
+$$
+ [\rho_j,\rho_\ell]=q^2|1\rangle\langle1|_B
+                          \otimes[P_j,P_\ell]\ne0.
+ \tag{602.4}
+$$
+They have EXACTLY the same retained state. Substitution into the
+ordinary Petz formula, with $T\sigma=\sigma_B$, gives
+$$
+ T\rho_j=P_q=\operatorname{diag}(1-q,q),\quad
+ \mathcal R_{\sigma,T}(A)=A\otimes\tau,\quad
+ \mathcal R_{\sigma,T}T\rho_j=P_q\otimes\tau.
+ \tag{602.5}
+$$
+Block additivity of Umegaki relative entropy, with natural logarithms,
+also gives the actual entropy loss
+$$
+ \Delta_j=D(\rho_j\Vert\sigma)-D(P_q\Vert\sigma_B)
+          =qD(P_j\Vert\tau)=q\log3.
+ \tag{602.6}
+$$
+The reference is faithful, so these quantities are finite even though
+the marked block of (602.3) is singular. Faithful physical labels are
+treated separately in §610.
+
+Throughout, $N\ge1$ is an integer and ONE unknown label $j$ is held
+fixed across all $N$ copies. A reverse is an arbitrary single CPTP
+channel on the full observed $N$-copy space, independent of $j$;
+its definition may depend on the known $N,q$. It need not be a
+product channel, measure its input, or preserve any output marginal.
+The reverse deficiencies from either the retained experiment or the
+ordinary recovered experiment to the joint experiment are identical:
+$$
+ \delta_N(q)=
+ \inf_{\mathcal D\ {\rm CPTP}}\max_j
+       d(\rho_j(q)^{\otimes N},\mathcal D(P_q^{\otimes N}))
+ =\min_{W\ {\rm density}}\max_j d(\rho_j(q)^{\otimes N},W).
+ \tag{602.7}
+$$
+For the recovered experiment replace the input in the infimum by
+$(P_q\otimes\tau)^{\otimes N}$. To prove (602.7), every common
+channel on a constant experiment has one common output $W$, while
+every density $W$ is attained by the CPTP preparation
+$X\mapsto\operatorname{Tr}(X)W$. Finite-dimensional compactness gives
+the minimum. The forward deficiencies are zero, using $T^{\otimes N}$
+or $(\mathcal R_{\sigma,T}T)^{\otimes N}$, respectively.
+
+This uses the same physical carrier, reference, unmarked conditional,
+and retained rare-bit law as the older asymmetric rare-support note.
+Only its environmental marked conditionals have been replaced by
+the three nonorthogonal trine projectors. In particular, this
+appendix does not identify these labels with a source and two
+different ordinary Petz recoveries. Their ordinary Petz returns here
+are all identical.
+
+## 603. Exact quantum count-and-span equivalence
+
+Define
+$$
+ w_k=\binom Nkq^k(1-q)^{N-k},\qquad
+ a_{kr}=2^{-k}\!\!\sum_{\substack{0\le m\le k\\m\equiv r\ (3)}}\binom km .
+ \tag{603.1}
+$$
+For $k\ge1$, let $e_{kr}$ be the normalized sum of all binary
+words of length $k$ with number of ones congruent to $r$ modulo
+three, omitting empty classes. These vectors are orthonormal and
+$$
+ \psi_j^{\otimes k}
+   =\sum_r\sqrt{a_{kr}}\,\omega^{jr}e_{kr}
+   =:\phi_{j,k}.
+ \tag{603.2}
+$$
+For $k=0$ take a common unit vector $\phi_{j,0}=e_0$. On the
+direct sum of these spans set
+$$
+ R_j=\bigoplus_{k=0}^N w_k
+              |\phi_{j,k}\rangle\langle\phi_{j,k}|.
+ \tag{603.3}
+$$
+There are common CPTP channels $C_N,I_N$ such that
+$$
+ C_N(\rho_j^{\otimes N})=R_j,\qquad
+ I_N(R_j)=\rho_j^{\otimes N}\quad(j=0,1,2).
+ \tag{603.4}
+$$
+Indeed, $C_N$ reads the already classical $B$-word, records its
+count $k$, discards its unmarked environmental factors, orders the
+marked factors, and compresses to the span in (603.2). For a literal
+channel on arbitrary inputs, the span compression is
+$$
+ X\longmapsto V_k^*X V_k+
+       \operatorname{Tr}((I-V_kV_k^*)X)\,\zeta_k ,
+ \tag{603.5}
+$$
+where $V_k$ is the span isometry and $\zeta_k$ is any fixed
+density in the compressed space. This is CPTP. The reverse reads
+$k$, samples a uniform $k$-subset of the $N$ positions, inserts
+the quantum block through $V_k$, and prepares $\tau$ on every
+unmarked environmental factor. The conditional subset law is uniform
+and label independent, proving (603.4). Both channels pinch the count
+register on arbitrary inputs. On block-diagonal reduced inputs,
+$C_NI_N$ is the identity.
+
+Contractivity in both directions proves
+$$
+ \delta_N=\min_\Gamma\max_j d(R_j,\Gamma),
+ \tag{603.6}
+$$
+and preserves optimal risks for all decision problems with common
+procedures. The reduced mark has not been measured in the $e_{kr}$
+basis: doing so would erase the phases and would make all labels
+identical. Thus this is a quantum equivalence, not a classicalization
+of the source experiment.
+
+The dimensions are $d_0=1,d_1=2,d_k=3$ for $k\ge2$. For $k\ge2$,
+$$
+ \frac14\le a_{kr}\le\frac12,\qquad S_k:=\sum_r\sqrt{a_{kr}}\le\sqrt3.
+ \tag{603.7}
+$$
+At $k=2$ the weights are $(1/4,1/2,1/4)$; averaging consecutive
+residue weights gives
+$a_{k+1,r}=(a_{kr}+a_{k,r-1})/2$, proving the bounds inductively.
+Also $S_0=1,S_1=\sqrt2$.
+
+Count mass is FREE in (603.6). A block-diagonal density
+$\Gamma=\bigoplus_k\operatorname{diag}(y_{kr})$ has only the
+constraint $\sum_{k,r}y_{kr}=1$; it is not required that
+$\sum_r y_{kr}=w_k$. Such a constraint would change the problem.
+
+## 604. Exact collective identification risk and every binary restriction
+
+In each block let
+$$
+ v_{j,k}=\sum_r\omega^{jr}e_{kr},\qquad
+ M_{j,k}=\tfrac13|v_{j,k}\rangle\langle v_{j,k}|.
+ \tag{604.1}
+$$
+Character orthogonality gives $\sum_jM_{j,k}=I$, also when
+$k=0,1$. Its uniform-prior success is $S_k^2/3$. This is optimal,
+as follows directly from the positive diagonal majorant
+$$
+ D_k=\tfrac{S_k}{3}\operatorname{diag}_r\sqrt{a_{kr}}
+       \succeq\tfrac13|\phi_{j,k}\rangle\langle\phi_{j,k}|,
+ \qquad \operatorname{Tr}D_k=S_k^2/3.
+ \tag{604.2}
+$$
+For a positive diagonal $D$, $D\succeq uu^*$ if and only if
+$u^*D^{-1}u\le1$, by conjugating with $D^{-1/2}$. That test equals
+one in (604.2). Any POVM's average success is consequently at most
+$\operatorname{Tr}D_k$, attained by (604.1).
+
+The physical collective POVM is the pullback of (604.1) through $C_N$.
+The exact uniform-prior errors and their gap are
+$$
+ e_{\rm joint}=1-\tfrac13\sum_kw_kS_k^2,\qquad
+ e_{\rm retained}=e_{\rm recovered}=\tfrac23,\qquad
+ G_N=\tfrac13\sum_kw_k(S_k^2-1).
+ \tag{604.3}
+$$
+Every constant experiment has success $1/3$ for this prior and any
+three-outcome POVM. Applying the physical optimal POVM to any common
+reverse output, and using the variational formula
+$d(A,B)=\max_{0\le F\le I}\operatorname{Tr}F(A-B)$, proves
+$\delta_N\ge G_N$.
+
+For distinct $j,\ell$,
+$$
+ d(R_j,R_\ell)=\sum_{k\ge1}w_k\sqrt{1-4^{-k}},
+ \qquad
+ \beta_N:=\delta_N|_{\{j,\ell\}}
+       =\tfrac12\sum_{k\ge1}w_k\sqrt{1-4^{-k}}.
+ \tag{604.4}
+$$
+The first formula is the pure-state trace-distance identity in each
+block. The second follows from the triangle-inequality lower bound
+for a two-point radius and its attaining midpoint. Thus all three
+binary restrictions have this same exact value. Below we prove
+$$
+ \delta_N\ge(1-w_0)/2>\beta_N
+ \quad(N\ge1,\ 0<q<1).
+ \tag{604.5}
+$$
+The strict inequality follows because some $w_k$, $k\ge1$, is
+positive and every factor $\sqrt{1-4^{-k}}$ is strictly below one.
+
+## 605. Capped-vector formula and effects against an arbitrary quantum output
+
+For $1/3\le c\le1/2$ put $f_0(c)=c,f_1(c)=2c$, and for $k\ge2$
+put
+$$
+ f_k(c)=\max_{\substack{0\le z_r\le\sqrt c\\\sum_rz_r^2\le1}}
+                    \left(\sum_r\sqrt{a_{kr}}z_r\right)^2.
+ \tag{605.1}
+$$
+If $c\ge\max_ra_{kr}$, then $z_r=\sqrt{a_{kr}}$ and $f_k=1$.
+For $1/3<c<\max_ra_{kr}$, there is a unique positive $\kappa_k$
+with
+$$
+ \sum_r\min(c,a_{kr}/\kappa_k^2)=1,\quad
+ z_r=\min(\sqrt c,\sqrt{a_{kr}}/\kappa_k),\quad
+ L_k=\sum_r\sqrt{a_{kr}}z_r,\quad f_k=L_k^2.
+ \tag{605.2}
+$$
+Existence and uniqueness follow from monotonicity of the left side
+in $\kappa_k$, which is strictly decreasing at its level one since
+$3c>1$. The multiplier equations for maximizing the positive linear
+form $\sum_r\sqrt{a_{kr}}z_r$ on the capped ball give (605.2).
+Equivalently, for a proposed capped set $C$, $m=|C|$,
+$A=\sum_{r\notin C}a_{kr}$, the exact active-set expression is
+$$
+ L_k=\sqrt c\sum_{r\in C}\sqrt{a_{kr}}
+                 +\sqrt{A(1-mc)},\qquad
+ \kappa_k=\sqrt{A/(1-mc)}.
+ \tag{605.3}
+$$
+The cap inequalities select the feasible set(s); descriptions
+coincide at ties. At $c=1/3$, all $z_r=1/\sqrt3$ and
+$f_k=S_k^2/3$. In an uncapped block use $\kappa_k=L_k=1$.
+
+These functions are continuous and concave. One direct proof is the
+equivalent expression
+$$
+ f_k(c)=\max\{\langle\phi_{0,k},F\phi_{0,k}\rangle:
+     F\succeq0,\ \operatorname{Tr}F\le1,\ F_{rr}\le c\}.
+ \tag{605.4}
+$$
+Positivity bounds $|F_{rs}|\le\sqrt{F_{rr}F_{ss}}$, and a rank-one
+$F=zz^*$ attains the resulting bound, proving equivalence. Mixing
+feasible matrices proves concavity. On the interior the derivative is
+$$
+ f'_k(c)=L_k\sum_r
+       \left(\frac{\sqrt{a_{kr}}}{\sqrt c}-\kappa_k\right)_+
+ \tag{605.5}
+$$
+in a capped block and zero in an uncapped one. This follows by
+differentiating (605.3), and it agrees at every cap change. The
+one-sided endpoint derivatives are
+$$
+ f'_k(1/3+)=S_k(S_k-3\sqrt{a_{k,\min}}),\qquad
+ f'_k(1/2-)=0 \quad(k\ge2).
+ \tag{605.6}
+$$
+For example, just to the right of $1/3$, the uncapped coordinates
+are precisely the minimum-weight ones, including all ties; putting
+$\kappa_k=\sqrt{3a_{k,\min}}$ in (605.5) gives the first formula.
+The bound $\max a_{kr}\le1/2$ gives the second, including a tie
+at $1/2$.
+
+**Theorem 605.1 (exact unrestricted radius).** For the physical family
+(602.3), at every $N\ge1$ and $0<q<1$,
+$$
+ \boxed{\quad
+ \delta_N(q)=\max_{1/3\le c\le1/2}H_N(c),\qquad
+ H_N(c)=\sum_{k=0}^Nw_kf_k(c)-c.
+ \quad}
+ \tag{605.7}
+$$
+The common physical CPTP reverses attaining it are given in §606.
+
+Here is the lower bound, with no structural restriction on a
+competitor $\Gamma$. For $k\ge2$, use a maximizing $z$ from
+(605.1); for $k=1$ use its two coordinates $z_r=\sqrt c$, and
+for $k=0$ use the scalar $z=\sqrt c$. Set
+$$
+ z_{j,k}=\sum_rz_r\omega^{jr}e_{kr},\qquad
+ F_j=\bigoplus_k|z_{j,k}\rangle\langle z_{j,k}|.
+ \tag{605.8}
+$$
+Since $\sum z_r^2\le1$ in each block, these are effects.
+Character averaging gives
+$$
+ \overline F:=\tfrac13\sum_jF_j
+     =\bigoplus_{k,r}z_{kr}^2\le cI,\qquad
+ \operatorname{Tr}F_jR_j=\sum_kw_kf_k(c).
+ \tag{605.9}
+$$
+For EVERY density $\Gamma$, including one with inter-block
+coherences,
+$$
+ \max_jd(R_j,\Gamma)
+ \ge\tfrac13\sum_j\operatorname{Tr}F_j(R_j-\Gamma)
+ \ge\sum_kw_kf_k(c)-c=H_N(c).
+ \tag{605.10}
+$$
+On the original physical output space take $C_N^*(F_j)$. The
+adjoint of a CPTP channel is positive and unital, so these are literal
+collective effects obeying the same bound for every physical output
+density. In particular the proof covers arbitrary common quantum
+reverse channels, not just diagonal preparations.
+
+At $c=1/3$ these effects are exactly the POVM (604.1), and
+$H_N(1/3)=G_N$. At $c=1/2$, $f_k=1$ for every $k\ge1$, so
+$$
+ H_N(1/2)=(1-w_0)/2,
+ \tag{605.11}
+$$
+proving (604.5). The effects at $c>1/3$ generally do not sum to the
+identity and are not being presented as one classical POVM.
+
+## 606. Attaining centers, count redistribution and all regime boundaries
+
+Write
+$$
+ M_N=w_0+2w_1+
+   \sum_{k\ge2}w_kS_k(S_k-3\sqrt{a_{k,\min}}).
+ \tag{606.1}
+$$
+Concavity and (605.6) give
+$$
+ H'_N(1/3+)=M_N-1,\qquad
+ H'_N(1/2-)=w_0+2w_1-1.
+ \tag{606.2}
+$$
+We construct a diagonal reduced density
+$\Gamma=\bigoplus_k\operatorname{diag}_r y_{kr}$. In each case the
+literal physical reverse is
+$$
+ \mathcal D_N(X)=\operatorname{Tr}(X)\,I_N(\Gamma).
+ \tag{606.3}
+$$
+It is one CPTP map on all inputs and works equally for the retained
+and ordinary recovered constant experiments.
+
+We repeatedly use two elementary facts. First, a rank-one positive
+matrix minus a positive matrix has at most one strictly positive
+eigenvalue. Second, for a TOTAL traceless Hermitian matrix,
+half its trace norm is the sum of its positive eigenvalues.
+The differences in individual count blocks need not be traceless.
+Using their positive eigenvalues and normalizing the total center
+is essential when the count masses move.
+
+**High range: $M_N\le1$.** Here $c=1/3$ is maximizing and
+$\delta_N=G_N$. This case has $N\ge2$. Set
+$$
+ B_N=\sum_{k\ge2}w_kS_k\sqrt{a_{k,\min}},\qquad
+ \theta=G_N/B_N,
+$$
+$$
+ y_0=w_0,\quad y_{1r}=w_1,\quad
+ y_{kr}=w_kS_k
+      (\sqrt{a_{kr}}-\theta\sqrt{a_{k,\min}})\quad(k\ge2).
+ \tag{606.4}
+$$
+The identity $M_N=\sum_kw_kS_k^2-3B_N$ shows $0<\theta\le1$.
+Thus all entries are nonnegative and
+$$
+ \sum_{k,r}y_{kr}=\sum_kw_kS_k^2-3\theta B_N=1.
+$$
+For $k\ge2$ let $t_k=w_k\theta S_k\sqrt{a_{k,\min}}>0$.
+Then $y_{kr}+t_k=w_kS_k\sqrt{a_{kr}}$, whence
+$$
+ \sum_r\frac{w_ka_{kr}}{y_{kr}+t_k}=1.
+ \tag{606.5}
+$$
+The diagonal rank-one criterion proves that
+$w_k|\phi_{j,k}\rangle\langle\phi_{j,k}|-\operatorname{diag}y_k$
+has largest eigenvalue exactly $t_k$: the majorant is positive
+and singular. There is at most one positive eigenvalue, so its
+positive trace is $t_k$. The count-zero difference is zero. The
+count-one difference has eigenvalues $0,-w_1$. The total difference
+has trace zero, so its half norm is
+$\sum_{k\ge2}t_k=\theta B_N=G_N$, proving exact attainment.
+
+A convenient sufficient, but not necessary, condition is
+$$
+ w_0+3w_1\le1.
+ \tag{606.6}
+$$
+Indeed $0\le S_k(S_k-3\sqrt{a_{k,\min}})
+\le3-3\sqrt3/2<1/2$, by (603.7); the upper bound follows by
+maximizing the increasing function $S(S-3/2)$ for
+$3/2\le S\le\sqrt3$. Consequently
+$$
+ M_N\le w_0+2w_1+\tfrac12(1-w_0-w_1)
+       =\tfrac12(1+w_0+3w_1)\le1.
+$$
+
+**Low range: $w_0+2w_1\ge1$.** Here $c=1/2$ is maximizing and
+$$
+ \delta_N=(1-w_0)/2.
+ \tag{606.7}
+$$
+Put $r=1-w_0$, prepare $y_0=w_0$, the two count-one entries
+$y_{1r}=r/2$, and all later entries zero. The total trace is one.
+The count-one difference has positive trace $w_1-r/2\ge0$.
+Later blocks have positive traces $w_k$. Summing gives
+$w_1-r/2+(r-w_1)=r/2$, which matches (605.11). This includes
+$N=1$, for which the value is $q/2$.
+
+**Intermediate range: $w_0+2w_1<1<M_N$.** By continuity of the
+derivative, there is a maximizing $c\in(1/3,1/2)$ with
+$$
+ w_0+2w_1+\sum_{k\ge2}w_kf'_k(c)=1.
+ \tag{606.8}
+$$
+Uniqueness of $c$ is not needed. Use (605.2), and in an uncapped
+block use $z=\sqrt a,\kappa=L=1$. Set
+$$
+ y_0=w_0,\quad y_{1r}=w_1,\quad
+ y_{kr}=w_kL_k
+       \left(\frac{\sqrt{a_{kr}}}{\sqrt c}-\kappa_k\right)_+
+       \quad(k\ge2).
+ \tag{606.9}
+$$
+Equation (606.8) and (605.5) show that these nonnegative entries
+sum to one. Put $t_k=w_kL_k\kappa_k>0$. For every coordinate,
+$$
+ y_{kr}+t_k=w_kL_k\frac{\sqrt{a_{kr}}}{z_{kr}},\qquad
+ \sum_r\frac{w_ka_{kr}}{y_{kr}+t_k}=1.
+ \tag{606.10}
+$$
+Thus $t_k$ is the sole positive eigenvalue in that block. Its unit
+eigenvector is $z_{j,k}$; its norm is one because the ball
+constraint is active, also in an uncapped block. For $y_{kr}>0$
+the cap is active, $z_{kr}^2=c$. Taking its Rayleigh quotient gives
+$$
+ t_k=w_kf_k(c)-c\sum_ry_{kr}.
+ \tag{606.11}
+$$
+In count-zero and count-one the same right side is zero and there
+is no positive eigenvalue. Summing (606.11) and using total trace
+one gives half trace distance $\sum_{k\ge2}t_k=H_N(c)$, matching
+(605.10).
+
+These cases exhaust all parameters. When $M_N=1$, use the high
+center, including $\theta=1$. When $w_0+2w_1=1$, use the low
+center. If a cap changes, $z,L,f'$ and (606.9) agree at the tie.
+The cases cannot conflict at $N\ge2$, because the $k=2$
+contribution makes $M_N>w_0+2w_1$. For $N=1$ the low inequality
+is strict. The converse plus these constructions proves (605.7)
+without an assumption of numerical optimization or SDP duality.
+
+It also proves the exact equality criterion
+$$
+ \delta_N=G_N\quad\Longleftrightarrow\quad M_N\le1.
+ \tag{606.12}
+$$
+If $M_N>1$, the positive right derivative at $1/3$ makes the
+maximum strictly larger than $G_N$.
+
+## 607. Quantum-action witness and exact finite examples
+
+At a maximizing $c$, let $F_j$ be (605.8) and $\Gamma$ an
+attaining center from §606. Every positive coordinate of $\Gamma$
+has $z_{kr}^2=c$. This is immediate at $c=1/3$, follows from the
+support of the low center at $c=1/2$, and follows from (606.9) in
+the intermediate case. Hence
+$$
+ \operatorname{Tr}\overline F\Gamma=c,\qquad
+ \operatorname{Tr}F_jR_j=c+\delta_N.
+ \tag{607.1}
+$$
+Consider the precise quantum-action decision game: the label is
+uniform, an action is a density $A$ on the reduced output space,
+and the referee accepts it with probability $\operatorname{Tr}F_jA$.
+Procedures are arbitrary common CPTP maps from the observed experiment
+to this action space. The constant experiment's optimal acceptance is
+exactly $c$, by $\overline F\le cI$ and (607.1). Identity on $R_j$
+attains $c+\delta_N$.
+
+To prove optimality even among all full-experiment procedures
+$\Lambda$, compare $\Lambda(R_j)$ with the common action
+$\Lambda(\Gamma)$. Contractivity and the effect variational formula
+give
+$$
+ \tfrac13\sum_j\operatorname{Tr}F_j\Lambda(R_j)
+ \le \operatorname{Tr}\overline F\Lambda(\Gamma)
+           +\tfrac13\sum_jd(R_j,\Gamma)
+ \le c+\delta_N.
+ \tag{607.2}
+$$
+Composing with $C_N,I_N$ makes these procedures physical on
+$(B\otimes E)^{\otimes N}$. Thus the optimal quantum-action risk
+gap equals $\delta_N$ for EVERY $N,q$. The effects need not form
+a single POVM; the game specifies a quantum output and a
+label-dependent referee effect. In contrast, the ordinary classical
+identification gap is $G_N$, and equals $\delta_N$ precisely in
+(606.12). These are distinct decision assertions.
+
+For an exact physical example take $N=2,q=17/20$. Then
+$$
+ (w_0,w_1,w_2)=(9,102,289)/400,\quad
+ w_0+3w_1=315/400<1,
+$$
+$$
+ \delta_2=G_2=\frac{493+578\sqrt2}{2400},\qquad
+ \beta_2=\frac{204\sqrt3+289\sqrt{15}}{3200}.
+ \tag{607.3}
+$$
+An attaining reduced center has entries
+$$
+ y_0=\frac9{400},\quad
+ y_1=(102/400,102/400),\quad
+ y_2=\left(\frac{748-289\sqrt2}{4800},
+           \frac{374+289\sqrt2}{2400},
+           \frac{748-289\sqrt2}{4800}\right).
+ \tag{607.4}
+$$
+The physical density $I_2(\Gamma)$ on the 36-dimensional joint
+carrier has $B$-word masses
+$$
+ (9,102,102,187)/400,
+ \quad\hbox{whereas the targets have }(9,51,51,289)/400.
+ \tag{607.5}
+$$
+This is an explicit illustration of valid unrestricted count-mass
+redistribution, not a claim of retained-marginal preservation.
+Independent 80-digit arithmetic reproduces
+$\delta_2=0.5460064329381870575864067010805\ldots$ and
+$\beta_2=0.4601970474368732649051271106888\ldots$.
+
+The full $N=2$ phase diagram can be written without a root:
+$$
+ q_{\rm low}=2/3,\qquad q_{\rm high}=\frac8{12-\sqrt2}.
+ \tag{607.6}
+$$
+For $q\le q_{\rm low}$ use (606.7), and for $q\ge q_{\rm high}$
+use $G_2$. Between them set $A=q(3q-2)>0$, $b=A/q^2$. Since
+$a_2=(1/4,1/2,1/4)$,
+$$
+ f_2(c)=\frac12+\sqrt{c(1-c)},\quad
+ c_*=\frac12\left(1-\frac b{\sqrt{1+b^2}}\right),\quad
+ \delta_2=\frac{q^2-A+\sqrt{q^4+A^2}}2.
+ \tag{607.7}
+$$
+These follow by differentiating the explicit concave objective.
+At $q=7/10$,
+$$
+ c_*=\frac12-\frac{\sqrt2}{20},\qquad
+ \delta_2=\frac{42+35\sqrt2}{200}
+          =0.45748737341529163354\ldots>G_2.
+ \tag{607.8}
+$$
+The exact two-copy thresholds and both endpoint formulas agree at
+their ties. This provides a separate algebraic check of the
+intermediate range.
+
+## 608. The stronger output-marginal constraint has a different exact value
+
+Define
+$$
+ \delta_N^{\rm fix}
+    =\min_{\substack{W\ {\rm density}\\
+                 T^{\otimes N}W=P_q^{\otimes N}}}
+                          \max_jd(\rho_j^{\otimes N},W).
+ \tag{608.1}
+$$
+This condition is additional to the fixed physical forward channel
+and the equality of the target marginals. It was not imposed in
+(602.7). Its exact value is
+$$
+ \boxed{\quad
+ \delta_N^{\rm fix}
+      =\frac{w_1}{2}+\sum_{k\ge2}
+                     w_k\frac{S_k^2-1}{3}
+      =G_N+\frac{w_1}{6}.
+ \quad}
+ \tag{608.2}
+$$
+
+To prove this, pinch the $B$-word of any feasible $W$.
+This fixes all targets and preserves its stipulated marginal.
+Every word must then have its exact target word mass. Within each
+word discard the common unmarked environmental factors and apply
+the trace-preserving compression (603.5) to the marked span. The
+reverse inserts those factors and fixes all targets. Thus only a
+normalized center for the trine orbit in that word remains to be
+chosen, with the word mass fixed. Average the center by the cyclic
+unitary $e_{kr}\mapsto\omega^re_{kr}$, globally for all words.
+The averaged center is diagonal, and the three label errors are
+equal within every word. This averaging cannot increase the maximum
+total error. Consequently independent per-word center minima add;
+this additivity would be unjustified without the averaging and
+fixed word masses.
+
+Here is the per-word calculation. For positive weights $a_i$ in
+a span of dimension $d$, $S=\sum_i\sqrt{a_i}$, and a diagonal
+density $x$, let $t$ be half trace distance from the pure orbit
+state. The difference is traceless and has at most one positive
+eigenvalue, so that eigenvalue is $t$. The majorant
+$\operatorname{diag}x+tI\succeq|\phi\rangle\langle\phi|$ and
+Cauchy–Schwarz give
+$$
+ S^2\le
+ \left(\sum_i\frac{a_i}{t+x_i}\right)
+ \left(\sum_i(t+x_i)\right)
+ \le1+dt,\quad
+ t\ge\frac{S^2-1}{d}.
+ \tag{608.3}
+$$
+If necessary the singular case is obtained by continuity; $d=1$
+is trivial. Equality is attained, when the entries are nonnegative,
+by
+$$
+ x_i=S\sqrt{a_i}-\frac{S^2-1}{d}.
+ \tag{608.4}
+$$
+They sum to one, and the diagonal rank-one criterion is saturated
+because $x_i+t=S\sqrt{a_i}$. In count one this gives
+$x=(1/2,1/2)$, $t=1/2$. In counts $k\ge2$ positivity follows
+from (603.7): $S\ge3/2$, $\sqrt{a_i}\ge1/2$, $S^2\le3$, so
+every entry in (608.4) is at least $3/4-2/3>0$. Count zero has
+error zero. Summing with the fixed word weights proves (608.2).
+
+An explicit CPTP reverse reads the retained $B$-word, keeps that
+word, prepares (608.4) on the corresponding marked span, and prepares
+$\tau$ on the unmarked factors. Pinching first defines it on all
+inputs, and in fact its output marginal is the pinched input
+marginal for every input. On $P_q^{\otimes N}$ it has exactly the
+constraint in (608.1). From the ordinary recovered experiment,
+discard its old environments and use the same channel.
+
+For example (607.3) has
+$\delta_2^{\rm fix}=\delta_2+17/400
+ =0.5885064329381870575864\ldots$, which strictly exceeds the
+unrestricted value on that same physical experiment.
+
+## 609. Exact Poisson window, all limiting regimes and the actual loss scale
+
+Let $q\to0$ and $Nq\to\lambda\in(0,\infty)$. Put
+$p_k(\lambda)=e^{-\lambda}\lambda^k/k!$. With total variation
+defined as half the $\ell^1$ distance,
+$$
+ \operatorname{TV}(\operatorname{Bin}(N,q),\operatorname{Pois}(\lambda))
+       \le Nq^2+|Nq-\lambda|.
+ \tag{609.1}
+$$
+Indeed a Bernoulli($q$) law and a Poisson($q$) law differ by
+$q(1-e^{-q})\le q^2$ in total variation. Couple $N$ independent
+pairs, sum them, and then couple two Poisson laws by adding a
+Poisson variable with the difference of their means.
+
+Because $0\le f_k(c)\le1$, (609.1) gives UNIFORM convergence of
+the objectives on the entire compact cap interval. Maximizing
+therefore commutes with the limit:
+$$
+ \delta(\lambda)=\max_{1/3\le c\le1/2}
+       \left\{\sum_{k\ge0}p_k(\lambda)f_k(c)-c\right\},
+ \qquad
+ G(\lambda)=\frac13\sum_{k\ge0}p_k(\lambda)(S_k^2-1).
+ \tag{609.2}
+$$
+In particular $\delta_N\to\delta(\lambda)$ and $G_N\to G(\lambda)$.
+Truncating the objective after count $K$ has error at most
+$\mathbb P(\operatorname{Pois}(\lambda)>K)$, uniformly in $c$,
+and the same bound holds for $G$.
+
+For a complete specification of all limiting regimes define
+$$
+ M(\lambda)=p_0+2p_1+
+ \sum_{k\ge2}p_kS_k(S_k-3\sqrt{a_{k,\min}}).
+ \tag{609.3}
+$$
+The low range is $p_0+2p_1\ge1$, the high range is
+$M(\lambda)\le1$, and otherwise the maximizing interior cap
+satisfies
+$$
+ p_0+2p_1+\sum_{k\ge2}p_kf'_k(c)=1.
+ \tag{609.4}
+$$
+There are no missing boundary cases: use the corresponding endpoint
+cap at equality. The derivative assertions follow by dominated
+convergence from $0\le f'_k(c)\le3$, which follows from (605.5),
+$L_k\le1$, $S_k\le\sqrt3$, and $c\ge1/3$.
+The same center formulas in §606, with $p_k$ in place of $w_k$,
+have summable nonnegative entries of total trace one and attain the
+infinite direct-sum Poisson experiment. Alternatively the values
+already follow from uniform convergence, without asserting an
+uncontrolled limit of finite-dimensional optimizers.
+
+In the low range,
+$$
+ e^\lambda\le1+2\lambda,\qquad
+ \delta(\lambda)=(1-e^{-\lambda})/2.
+ \tag{609.5}
+$$
+For $\lambda>0$ this holds precisely up to the unique positive
+root $\lambda_0$ of $e^\lambda=1+2\lambda$.
+Strict convexity, derivative $-1$ at zero, and divergence at
+infinity prove the existence and uniqueness of this positive root.
+For $\lambda>\lambda_0$ the left derivative of the objective at
+$1/2$ is negative, so the value is strictly above the right side
+of (609.5).
+
+For every $\lambda\ge2$,
+$$
+ e^{-\lambda}(1+3\lambda)<1,
+$$
+because $e^2>7$ and the left side is decreasing for
+$\lambda\ge2$. Thus (606.6) holds eventually along EVERY physical
+sequence with this limiting intensity. We obtain the matched exact
+finite-copy identity $\delta_N=G_N$ eventually, and
+$$
+ \boxed{\quad
+ \delta(\lambda)=G(\lambda)
+     =\frac13\left(e^{-\lambda}
+             \sum_{k\ge0}\frac{\lambda^kS_k^2}{k!}-1\right),
+                 \qquad\lambda\ge2.
+ \quad}
+ \tag{609.6}
+$$
+The exact high-range condition is $M(\lambda)\le1$;
+$\lambda\ge2$ is a sufficient range, not its claimed sharp
+threshold. In particular, no uniqueness claim for a numerical
+high-boundary root is needed.
+
+Both the constrained radius and every binary radius converge:
+$$
+ \delta^{\rm fix}(\lambda)=G(\lambda)+\lambda e^{-\lambda}/6,\qquad
+ \beta(\lambda)=\frac12\sum_{k\ge1}p_k(\lambda)\sqrt{1-4^{-k}},
+$$
+$$
+ \delta(\lambda)\ge(1-e^{-\lambda})/2>\beta(\lambda)
+       \quad(\lambda>0).
+ \tag{609.7}
+$$
+Thus strict ternary separation remains in the Poisson window.
+
+For all finite $N,q$,
+$$
+ \frac{1-w_0}{2}\le\delta_N
+       \le\delta_N^{\rm fix}\le\frac{2(1-w_0)}3,\qquad
+ \frac{1-w_0}{3}\le G_N\le\frac{2(1-w_0)}3.
+ \tag{609.8}
+$$
+For the lower bound on $G_N$, $\max_r a_{kr}\le1/2$ implies
+$\sum_r\sqrt{a_{kr}}\ge\sqrt2$ for $k\ge1$, since
+$\sqrt a\ge\sqrt2\,a$ on $[0,1/2]$. The upper bounds follow
+from $S_k^2\le d_k$, with the count-one contribution treated as
+in (608.2). Along $Nq\to0$, the exact low condition holds
+eventually: $w_1=(Nq)(1+O(Nq))$,
+$1-w_0=Nq+O((Nq)^2)$. Counts at least two have total mass
+$O((Nq)^2)$. Hence
+$$
+ G_N=Nq/3+O((Nq)^2),\qquad
+ \delta_N=Nq/2+O((Nq)^2).
+ \tag{609.9}
+$$
+Finally the roots-of-unity identity
+$$
+ a_{kr}=\frac13\left(1+2^{1-k}
+             \cos(k\pi/3-2\pi r/3)\right)
+ \tag{609.10}
+$$
+shows $S_k^2\to3$. As $\lambda\to\infty$ the Poisson count
+escapes every finite set, so $G(\lambda)\to2/3$, and (609.8)
+squeezes $\delta(\lambda)\to2/3$.
+
+At every physical point $N\Delta_j=(\log3)Nq$ exactly by
+(602.6). These are statements on the actual entropy-loss scale,
+not on a surrogate recovered-reference loss.
+
+## 610. Faithful noncommuting transfer with the exact same marginal
+
+For $0<\eta<1$, replace the marked projector by
+$$
+ P_{j,\eta}=(1-\eta)P_j+\eta\tau,\qquad
+ \rho_{j,\eta}=(1-q)|0\rangle\langle0|\otimes\tau
+                       +q|1\rangle\langle1|\otimes P_{j,\eta}.
+ \tag{610.1}
+$$
+All three joint labels are now faithful and distinct, and their
+commutators equal $(1-\eta)^2$ times (602.4). Their physical
+retained states and ordinary Petz returns remain EXACTLY (602.5).
+Since $d(P_j,\tau)=2/3$, there is the slightly stronger bound
+$$
+ d(\rho_{j,\eta},\rho_j)=2q\eta/3,\qquad
+ d(\rho_{j,\eta}^{\otimes N},\rho_j^{\otimes N})
+                  \le\epsilon_{N,\eta}:=2Nq\eta/3.
+ \tag{610.2}
+$$
+The tensor bound follows by telescoping and multiplicativity of the
+trace norm with a density tensor factor.
+
+The observed constant experiments and the feasible constraint set
+in (608.1) do not change. The triangle inequality for every common
+output and the effect variational formula for every fixed decision
+procedure, followed by infima or suprema in both directions, give
+$$
+ |\delta_{N,\eta}-\delta_N|\le\epsilon_{N,\eta},\qquad
+ |\delta_{N,\eta}^{\rm fix}-\delta_N^{\rm fix}|
+               \le\epsilon_{N,\eta},\qquad
+ |G_{N,\eta}-G_N|\le\epsilon_{N,\eta}.
+ \tag{610.3}
+$$
+The same radius bound holds for every binary restriction.
+Here $G_{N,\eta}$ is defined using the actual optimal uniform-prior
+identification risk for the faithful labels; its exact finite-$\eta$
+value has not been asserted. The pure-mark preparation gives a common
+physical reverse with error at most $\delta_N+\epsilon_{N,\eta}$;
+the pure-mark optimal collective POVM has faithful success within
+$\epsilon_{N,\eta}$ of (604.3). The converse lower witnesses transfer
+with the same tolerance.
+
+For fixed $N,q$, a sufficient explicit condition for faithful
+strict ternary separation is
+$$
+ 2\epsilon_{N,\eta}<\delta_N-\beta_N.
+ \tag{610.4}
+$$
+In particular, along $q\to0$, $Nq\to\lambda\in(0,\infty)$,
+$\eta\to0$, (609.7) makes this true eventually. These faithful
+sequences have exactly the same limiting radius and risk gap as in
+(609.2). In the high range,
+$$
+ |\delta_{N,\eta}-G_{N,\eta}|\le2\epsilon_{N,\eta}.
+ \tag{610.5}
+$$
+An exact equality at fixed positive $\eta$ is not claimed.
+
+The eigenvalues of $P_{j,\eta}$ are
+$1-2\eta/3,\eta/3,\eta/3$. The ACTUAL faithful loss is exactly
+$$
+ \Delta_{j,\eta}
+       =q\,[\log3-H(P_{j,\eta})].
+ \tag{610.6}
+$$
+Thus $N\Delta_{j,\eta}\to\lambda\log3$ on the stated paths.
+The reference, partial trace, physical dimensions, common-label
+quantifier and exact retained marginal have all been preserved.
+
+## 611. Source attribution, independent audit and remaining scope
+
+The source of the new trine-radius construction is
+crossdomain-dec06-round8/decision/proof.txt, titled
+“Noncommuting ternary rare marks: exact common reverse deficiency,
+an attaining CPTP channel, and matched collective risk,”
+6 December 2026, SHA-256
+5a0f345da2ffd3a1101177d69351b6f6cd3270750522caf70e788588243755e1.
+The independent read-only decision-review audit confirms its
+mathematical assertions under their stated physical quantifiers,
+with no material gap found. Sections 602–610 give the complete
+proof, spell out all endpoint choices, display the actual count
+redistribution, and make the quantum-action and classical-risk
+claims separate. Formula (607.7) is an additional independent
+two-copy algebraic check; (610.2) sharpens the source's conservative
+$Nq\eta$ transfer tolerance.
+
+The physical rare-support predecessor is
+petz-rare-support-asymmetric-multilabel-deficiency-proof.txt,
+SHA-256
+1228e36ccbe046df2255587d856eaa728e626ff7f4875f50b0de9481643f4552.
+It supplies the fixed $B=\mathbb C^2,E=\mathbb C^3$ apparatus
+when $n=2$, product reference, exact constant retained law and
+rare scale; its environmental marks are commuting. The present
+optimization replaces those marks by noncommuting pure trine
+conditionals and retains their quantum span.
+
+The DIFFERENT recovered-reference physical experiment is recorded
+in petz-recovered-reference-collective-deficiency.txt, SHA-256
+758cc1a8b5b8c4625d958b7e813af0d960cddb725173683cfb1ebc3ad11934cb.
+At the pinned Theory revision, Theorem 28.4 states its ternary
+floor threshold, and Continuation I, §§121–125, studies support
+opening and lists its above-floor value as outstanding. The older
+LOCAL note petz-three-state-sharp-collective/proof.txt, SHA-256
+ffe956dc2d073ee9f181f3e42f3a5b9307dcfbc7e82e763041a86d43578be93a,
+separately gives a scalar/quartic solution for that pure-endpoint
+problem with faithful transfer. That note uses full trace norm;
+its retained source law is $(1,0)$, while its two retained
+alternative laws are $(q,1-q)$. Its result is credited as prior
+local work, and is neither attributed to the pinned Theory text
+nor claimed as a new consequence of this appendix. The present
+three retained laws are ALL $P_q^{\otimes N}$. These are different
+optimization problems, and no older opening statement has silently
+been replaced.
+
+Pinned repository-first inspection read the exact definition of
+partialTracePetz, the declaration partialTracePetz_joint, the
+traceNorm_joint identity and entropy-block interface in
+D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean, at the main
+revision stated in §602. Related inspected modules
+DiagonalRecordCapacity.lean,
+LocalCompression/SignedTestRecordDimension.lean and
+PetzTwoFlagContraction.lean concern different statements.
+A search of the pinned ordinary-Petz manuscript and all seven
+continuations found the trine POVM/Jensen example in Continuation I,
+§42; it does not give the radius (605.7). This is a bounded source
+comparison, not an exhaustive library or worldwide-priority claim.
+Live checkout HEADs moved during the audit; every repository
+mathematical citation above was read from the specified commit blob.
+
+For background the supplied proof cites Jenčová–Petz,
+“Sufficiency in quantum statistical inference,”
+arXiv:math-ph/0412093; Jenčová, “Recoverability of quantum channels
+via hypothesis testing,” DOI 10.1007/s11005-024-01775-2; and
+Eldar–Forney, “On Quantum Detection and the Square-Root Measurement,”
+arXiv:quant-ph/0005132. The decision convention, lower effects,
+measurement optimality and attaining radius are all proved directly
+here, so no exact conclusion relies on an uninspected external
+theorem.
+
+The independent native terminal command was
+/opt/homebrew/bin/python3.12 -B audit.py in decision-review.
+It exited zero. The accompanying native-terminal.txt and
+verification.json record exact pins and hashes, ten finite block
+checks covering all three regimes, nine separate direct convex
+primal eigenvalue optimizations, 80 capped-ball optimizations using
+a spherical parametrization independently of (605.2), finite
+derivative checks, and literal physical insertions up to dimension
+36. All three physical labels, the physical marginal, actual
+ordinary Petz map, entropy difference, constrained center and
+faithful regularization were checked. Independent 80-digit
+arithmetic reproduced (607.3), (607.8), the two-copy high threshold
+and the positive low-intensity root
+$$
+ \lambda_0=1.256431208626169676982737616609\ldots.
+$$
+Poisson summation used count 120 and explicit tail bounds; at
+$\lambda=2$ it gave
+$$
+ G(2)=0.4767698831078446664749107593390\ldots,
+ \quad \hbox{omitted-tail bound }<4.6\cdot10^{-166}.
+$$
+The 80-digit arithmetic precision remains distinct from the much
+smaller truncation bound. The diagnostics also locate a root of
+$M(\lambda)=1$ near $1.59904399942808767$; they do not certify
+uniqueness of such a high-boundary root, and the exact theorems use
+(609.3) rather than that diagnostic. Initial Cartesian constrained
+optimizations reported a numerical line-search tolerance failure
+near the unit sphere. Their actual logs are retained; switching
+the independent checker to exact spherical normalization resolved
+that numerical boundary, with no alteration of the mathematical
+problem. These diagnostics support the algebra and do not replace
+the proofs in §§602–610.
+
+This package is an ordinary finite-dimensional analytic proof and
+its countable Poisson limit. It makes no Lean, kernel, freezing,
+official-acceptance or worldwide-priority claim. The full exact
+fixed-positive-$\eta$ mixed-mark radius, a reverse uniform over
+unknown $q$ or $\lambda$, the different older recovered-reference
+experiment beyond its credited local result, and unrestricted
+ordinary finite-loss questions are outside this theorem. No
+inference about an unrestricted Petz conjecture is drawn.
+
+The author and independent audit used read-only pinned repository
+inputs. The independent native audit and analytic proof are preserved
+as research evidence. The publication renumbers the audited assertions
+and retains their mathematical content.
+
+## 追加锚（本行以下为增补区）
