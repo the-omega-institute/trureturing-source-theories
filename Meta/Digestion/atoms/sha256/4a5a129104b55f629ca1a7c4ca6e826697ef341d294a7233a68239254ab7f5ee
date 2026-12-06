@@ -1,0 +1,48 @@
+**Theorem 655.1 (Sharp quantum amplification at the collapsed ordinary return).** One has $\mathcal Q\ge0$ and
+$$
+ \bigl(\varphi\operatorname{Tr}_R|E_1|\bigr)^2\le (C_P/2)\mathcal Q.
+\tag{655.1}
+$$
+For $\mathcal Q>0$, the iterated limit as $\tau\downarrow0$ and then $t\to0$ of $e^2/\Delta$ equals $2(\varphi\operatorname{Tr}_R|E_1|)^2/\mathcal Q$. The same conclusion holds on joint paths with $\sqrt{\tau}(1+|\log\tau|)=o(|t|)$. At fixed $P$ the error tends to zero uniformly for bounded coefficient norms and $\mathcal Q$ bounded below by a positive constant, including varying environmental dimensions and faithful $\omega$ without a common spectral floor. The upper value $C_P$ is attained in the limit by the physical family in §658.
+
+To obtain the expansion, use $S_t=F_t-C^*B^{-1}C$ and the triangular factor
+$$
+ K_t=\begin{pmatrix}\sqrt B&B^{-1/2}C\\0&\sqrt{S_t}\end{pmatrix},
+ \qquad K_t^*K_t=M_t .
+$$
+For fixed $t$, the square-root quotient $\sqrt{\sigma_{t,\tau}}(Q_\tau^{-1/2}\otimes I)$ tends to $(I\otimes\sqrt\omega)K_t$. In the entropy difference the terms from $\log\omega$ cancel by the block factorization, and the terms from $\log Q_\tau$ cancel using the actual marginals. The limiting loss is
+$$
+ \Delta_0(t)=\varphi\operatorname{Tr}_R[(P+tD)\log(P+tD)]
+ -\operatorname{Tr}_R(P\log P)
+ -\varphi[(pI+tD_{00})\log B+(qI+tD_{11})\log S_t].
+$$
+
+Here are uniform error bounds for these limits. Put $a=\sqrt{\tau/(1-\tau)}$ and factor out $1-\tau$ and $\omega$ from the reference matrix. In the remaining bracket $\begin{pmatrix}B&aC\\aC^*&a^2F_t\end{pmatrix}$ the low invariant graph $[aG;I]$ solves
+$$
+ BG+C=a^2G(C^*G+F_t).
+$$
+For fixed coefficient norm bounds, take a common sufficiently small range $|t|\le t_0$ and $0<a\le a_0$. The map $G\mapsto -B^{-1}C+a^2B^{-1}G(C^*G+F_t)$ is a contraction of Lipschitz constant $O(a^2)$ on an invariant operator ball of radius a fixed multiple of $|t|$. This gives $G=O(|t|)$ and $G=-B^{-1}C+O(a^2|t|)$. Set $H=(I+a^2GG^*)^{-1/2}$ and $N=(I+a^2G^*G)^{-1/2}$. Both equal $I+O(a^2t^2)$. The unitary graph rotation is
+$$
+ \mathcal U=\begin{pmatrix}H&aGN\\-aG^*H&N\end{pmatrix}.
+$$
+After rotation the reference bracket is $\operatorname{diag}(B_h,a^2 S_l)$. Compression against the first column gives $B_h=B+O(a^2t^2)$. The low compression gives
+$$
+\begin{aligned}
+ S_l&=N(G^*BG+G^*C+C^*G+F_t)N\\
+    &=N\bigl(S_t+(G+B^{-1}C)^*B(G+B^{-1}C)\bigr)N
+     =S_t+O(a^2t^2).
+\end{aligned}
+$$
+Both positive brackets stay in one fixed positive spectral interval. For matrices bounded below by $b_0I>0$, the resolvent formula gives a logarithm Lipschitz bound $1/b_0$. For the square root, the difference $Z=X^{1/2}-Y^{1/2}$ solves $X^{1/2}Z+ZY^{1/2}=X-Y$. The exponential-integral solution bounds its norm by $\|X-Y\|/(2\sqrt{b_0})$.
+
+Write $A_h=HB_h^{1/2}H$ and $A_l=NS_l^{1/2}N$. These equal $B^{1/2}+O(a^2t^2)$ and $S_t^{1/2}+O(a^2t^2)$. Conjugating the diagonal square roots by $\mathcal U$ and dividing the low column by $a$ gives the quotient
+$$
+ \begin{pmatrix}
+ A_h+a^3GA_lG^*&-A_hG+aGA_l\\
+ -aG^*A_h+a^2A_lG^*& A_l+aG^*A_hG
+ \end{pmatrix}.
+$$
+Inserting the estimate for $G$ proves the quotient error $O(a|t|)$ relative to $K_t$. For the logarithm, the positive-interval estimates compare the unrotated brackets to $\log B$ and $2\log a+\log S_t$ up to $O(a^2t^2)$. Since $\|\mathcal U-I\|=O(a|t|)$, conjugating the block logarithm incurs $O(a|t|(1+|\log a|))$. The unrotated scalar contributions $\log(1-\tau)$ on both coordinates and $2\log a$ on the low coordinate are exactly $\log Q_\tau$, using $(1-\tau)a^2=\tau$. Their expectation is $\operatorname{Tr}_R(P\log Q_\tau)$ and cancels the corresponding marginal term. Commutation with $\omega$ and the trace-one normalization give $|\Delta-\Delta_0(t)|=O(a|t|(1+|\log a|))$. The quotient bound gives $O(a|t|)$ error in the return norm by multiplication on the two sides of $P$. The operator estimates and these trace estimates are uniform in the environmental dimension and base density at fixed $P$ and fixed bounds on the four coefficient norms.
+
+The expansions $K_t=I+tL+O(t^2)$, $\log B=tU-t^2U^2/2+O(|t|^3)$, and $\log S_t=tV-t^2(V^2/2+W^*W)+O(|t|^3)$ give $\Delta_0(t)=t^2\mathcal Q/2+O(|t|^3)$ by the entropy Hessian $\mathcal T_P$. The return norm at the collapsed endpoint is $|t|\varphi\operatorname{Tr}_R|E_1|+O(t^2)$. These errors prove the claimed passage to the positive-loss ratios once (655.1) holds.
+

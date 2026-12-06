@@ -1,0 +1,20 @@
+**Proposition 658.1 (A sharp faithful nonclassical path).** Let $d=pq-h^2$, $R^2=q^2+h^2$, $S=1+2R^2/q$, $u_0=q(p-q)-2h^2$, and $w_0=-hR^2/q$. On a two-dimensional environment with $\omega=I/2$, take Pauli $X_E,Z_E$ and set
+$$
+\begin{aligned}
+ U&=u_0Z_E+v_0X_E,& V&=v_0X_E,& W&=w_0Z_E,\\
+ D&=d\begin{pmatrix}p-q&h\\h&0\end{pmatrix}\otimes Z_E
+       +P\otimes v_0X_E,\qquad v_0\ne0 .
+\end{aligned}
+$$
+Then the limit in Theorem 655.1 attains $C_P$. The reference has noncommuting environmental blocks and a nonzero cross block in the eigenbasis of its retained marginal. For $P=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix}$, $v_0=1/10$, and $\tau=t^6$, one has
+$$
+ \Delta=(45/2048)t^2+o(t^2),\qquad
+ e=(9\sqrt5/64)|t|+o(|t|),\qquad e^2/\Delta\longrightarrow9/2 .
+$$
+
+The common direction $v_0X_E$ cancels in the completed square. The active retained direction $D_Z=d\begin{pmatrix}p-q&h\\h&0\end{pmatrix}$ commutes with $P$, so $\mathcal T_P(D_Z)=P^{-1}D_Z$. Substitution gives $\mathcal Q=h^2R^2S$ and
+$$
+ E_1=\begin{pmatrix}h^2S&hqS/2\\hqS/2&0\end{pmatrix}\otimes Z_E.
+$$
+The retained matrix has negative determinant and its full norm is $hRS$. This gives the exact score $2S=C_P$. The environmental commutator of $I+tV$ with $tW$ is $t^2v_0w_0[X_E,Z_E]\ne0$ for $t\ne0$. The faithful marginal $Q_\tau$ has distinct eigenvalues for small $\tau$, and the cross block in that basis is nonzero. The stated path meets the joint rate condition and stays faithful by the positivity of the two perturbed physical brackets.
+
