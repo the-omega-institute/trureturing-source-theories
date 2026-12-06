@@ -1,0 +1,12 @@
+## 366. Rational arithmetic and physical scope
+
+The small exact replay checks the four derivative cases for all
+$32$ costs, the logarithmic brackets, the one-sided derivative
+constant and the strict rational excesses. It also checks the actual
+complex CAR transition balances in a Gaussian-rational frame. The
+endpoint uses the exact published $95,131$-leaf certificate of
+Theorem 362.1. Main's existing cubic occupation bounds use specified
+occupation hypotheses. Here the balance argument transports the
+endpoint over a spectral interval for every complex frame at the
+same reference.
+
