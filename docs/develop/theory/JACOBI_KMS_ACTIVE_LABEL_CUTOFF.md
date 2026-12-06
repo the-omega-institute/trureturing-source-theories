@@ -4902,3 +4902,21 @@ With probability tending to one on the sector under each null, the first actual 
 The calibration and eigenoccupation coupling are those of §§38–39 and 66. Independent GPT Pro checked the signs of both boundaries, the obstruction to disjoint cutoffs, the negative-price limit and the calibration inversion. The estimates use the two original cut references, signed angle limits, exact block prices, and the full joint Gaussian score. The central sector depends on the fixed announced thresholds through a common observable block score. The remaining central risk includes the complementary blocks with two positive prices and overlapping columns, including the physical contracting angular separation.
 
 ## 追加锚（本行以下为增补区）
+
+## 85. Corrected formulas for the physical cutoff comparison
+
+This correction supplies the two formulas whose TeX escapes were lost in the published text of §§78 and 80. In the last paragraph of Proposition 78.2, the spin dimension condition is $d/n^2\to\Delta>0$. The sufficient threshold
+$$
+ x>\max_j\{K-c_j+g_j\mu_j e^{g_j}\}
+$$
+ensures $\alpha_j/g_j>\mu_j e^{g_j}$ along convergent sequences in the stated compact score range and with $d/n^2\to\Delta$.
+
+For the last paragraph of Theorem 80.1, write $s_t(\lambda)=\lambda/(\lambda+t)$. For $t>0$, $\varepsilon>0$ and $\lambda\ge0$ the scalar bounds are
+$$
+ s_{t e^{\varepsilon n}}(\lambda)-e^{-\varepsilon n}
+ \le 1_{\{\lambda\ge t\}}
+ \le (1+e^{-\varepsilon n})s_{t e^{-\varepsilon n}}(\lambda).
+$$
+Below $t$ the soft term on the left is at most $e^{-\varepsilon n}$. At or above $t$ the soft term on the right is at least $(1+e^{-\varepsilon n})^{-1}$. Integrate against the actual null spectral measure of $\Omega_B$. For sufficiently small fixed $\varepsilon>0$, the two shifted thresholds preserve the strict separation and price inequalities, so both soft probabilities have the limit in (80.2).
+
+## 追加锚（本行以下为增补区）
