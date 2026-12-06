@@ -1,0 +1,6 @@
+**theorem 519.1 (coherent acquisition threshold).** Suppose $\epsilon\to0$ and $0<\liminf N\epsilon^2\le\limsup N\epsilon^2<\infty$, along any sequence of available $n=4d$ from IV §367, including fixed $n$. For caps $K\ge1$ on any joint environmental encoder of §518, the following are equivalent.
+
+1. The rate $\min(1,\log K/(N\log n))$ tends to one.
+2. There are admissible encoders and common CPTP decoders, with access to all retained systems and the encoder output, whose maximum half-trace reconstruction error on the actual pair tends to zero.
+3. The infimum over admissible encoders of the actual removed Umegaki entropy tends to zero.
+

@@ -1,0 +1,37 @@
+**lemma 516.1 (gap after taking the retained-traceless part).** With the inherited $\gamma$ of IV (367.2), every complex environment matrix $X$ satisfies
+
+$$
+ \sum_{a,b=1}^2\|[X,(S_n^\circ)_{ab}]\|_2^2
+ \ \ge\ g_0\left(\|X\|_2^2-\frac{|\operatorname{Tr}X|^2}{n}\right),
+ \qquad g_0=\frac{\gamma}{40000}.
+ \tag{516.1}
+$$
+
+Proof. Put $e^2=\|[X,A]\|_2^2+\|[X,C_0]\|_2^2+\|[X,C_0^*]\|_2^2$. Let $P_o$ select the outer indices $(1,4)$ and $P_i=I-P_o$ select $(2,3)$. The two values of $R_0^2=C_0C_0^*$ differ by $1/2$. Thus $\|[X,P_o]\|_2\le 2\sqrt2\, e\le3e$. The pinching $X^{\rm b}=P_oXP_o+P_iXP_i$ has $\|X-X^{\rm b}\|_2\le3e$. The two values of $R_0^{-1}$ differ by less than one and $\|R_0^{-1}\|<2$. Therefore $U=R_0^{-1}C_0$ satisfies $\|[X,U]\|_2\le5e$, and
+
+$$
+ \|[X^{\rm b},U]\|_2\le11e,\qquad
+ \|[X^{\rm b},A]\|_2\le6e
+ \tag{516.2}
+$$
+
+by $\|A\|\le3/4$. With block identities on $\mathbb C^d$ implicit, the outer-to-outer and outer-to-inner blocks of $U$ and the outer block of $A$ are
+
+$$
+ U_{oo}=J/\sqrt3,\quad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad
+ U_{io}=-\sqrt{2/3}\,H,\quad H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+ \qquad
+ A_{oo}=\begin{pmatrix}-1/4&-1/12\\-1/12&1/4\end{pmatrix}.
+$$
+
+These are obtained by matrix multiplication in IV (367.1), using the identity column multipliers on indices $1,4$. Write $X_o,X_i$ for the diagonal blocks of $X^{\rm b}$. By (516.2), $\|[X_o,J]\|_2\le20e$ and $\|X_i-HX_oH^*\|_2\le14e$. Averaging $X_o$ with $JX_oJ^*$ moves it at most $10e$ to $X_o^{\rm c}=I_2\otimes Y+J\otimes Z$ for matrices $Y,Z$. The matrix $A_{oo}$ anticommutes with $J$ and has both singular values $\sqrt{10}/12>1/4$. Consequently
+
+$$
+ 2(\sqrt{10}/12)\|J\otimes Z\|_2
+ =\|[X_o^{\rm c},A_{oo}]\|_2
+ \le 6e+20e\|A_{oo}\|\le12e.
+$$
+
+It follows that $\|X_o-I_2\otimes Y\|_2\le34e$, $\|X_i-I_2\otimes Y\|_2\le48e$ and $\|X-I_4\otimes Y\|_2\le85e$. Since $I_4\otimes Y$ commutes with $D$, we obtain $\|[X,D]\|_2\le128e$. The product rule with (516.2)'s pre-pinching bound gives $\|[X,U^*DU]\|_2\le136e$. The squared sum of the four original block commutators is therefore at most $(128^2+136^2+1)e^2<40000e^2$. Apply IV (367.2) and use that the sum on the left of (516.1) is at least $e^2$. This also proves the estimate with an arbitrary matrix spectator by expansion in a Hilbert–Schmidt orthonormal basis of the spectator matrices. $\square$
+

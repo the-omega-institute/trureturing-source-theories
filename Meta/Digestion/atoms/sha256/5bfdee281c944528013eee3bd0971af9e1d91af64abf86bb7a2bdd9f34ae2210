@@ -1,0 +1,36 @@
+**proposition 518.1 (uniform measured loss of variance).** There is a $\bar p\in[0,1]$ obeying (517.2) for which every output POVM satisfies
+
+$$
+ \mathbb E\operatorname{Var}(Z_N\mid j)\ \ge\ \frac{g_0}{4}\,N\epsilon^2(1-\bar p).
+ \tag{518.2}
+$$
+
+The law here is obtained by taking the joint spectral outcomes of the commuting signs in (518.1) under $\tau$, then the classical outcome $j$ given those signs through the lifted POVM.
+
+Proof. Put $G=T(I)$ and $G_{\mathrm{all}}=I_{2^N}\otimes G$. All inverses below act on the supports, including each sector. For the output POVM effects $F_j$ put $r_j=\operatorname{Tr}(F_j G_{\mathrm{all}})/(2n)^N$ and $a_j=\operatorname{Tr}(F_j\Phi(Z_N))/(2n)^N$. These give the outcome probability and the unnormalized conditional mean. The distribution has joint weights $\tau(\Pi_\omega\Phi^*(F_j))$, with $\Pi_\omega$ the input sign projections. They are nonnegative and sum to one. The estimate for measured Fisher in §513 applies to any Hermitian tangent and gives
+
+$$
+ \sum_{r_j>0}\frac{a_j^2}{r_j}
+ \le\frac{\operatorname{Tr}(\Phi(Z_N)G_{\mathrm{all}}^{-1/2}
+                              \Phi(Z_N)G_{\mathrm{all}}^{-1/2})}{(2n)^N}.
+$$
+
+Indeed the symmetric logarithmic derivative bound follows by Hilbert–Schmidt Cauchy–Schwarz on each effect, and its weight $2/(u+v)$ is at most $1/\sqrt{uv}$.
+
+Let $\mathcal U=T^*(G^{-1/2}T(\cdot)G^{-1/2})$. It is unital and trace preserving on the environmental input algebra, by $G=T(I)$ and support restriction. In a Kraus representation obtained by composing sectorwise Kraus families, each Kraus matrix $M_\ell$ of $\mathcal U$ has rank at most $K$. Their Hilbert–Schmidt squared norms sum to $n^N$. The preceding upper bound equals $\tau(Z_N({\rm id}\otimes\mathcal U)Z_N)$. Expanding the commutator square and using bistochasticity gives
+
+$$
+ \tau(Z_N^2)-\tau(Z_N({\rm id}\otimes\mathcal U)Z_N)
+  =\frac{1}{2(2n)^N}\sum_\ell\|[Z_N,I\otimes M_\ell]\|_2^2.
+ \tag{518.3}
+$$
+
+In each commutator inside the sum, the terms from $S_{n,j}^\circ$ at different sites are Hilbert–Schmidt orthogonal, since they are traceless on distinct retained factors. They are orthogonal to the sum of the identity-on-retained terms from $B$. Apply (516.1) at every site with the other environmental factors as spectators. The retained identities at the other sites multiply the squared norm by $2^{N-1}$. This bounds the right side of (518.3) below by
+
+$$
+ \frac{g_0\epsilon^2}{4n^N}
+ \sum_{\ell,j}\big(\|M_\ell\|_2^2-\|P_jM_\ell\|_2^2\big).
+$$
+
+Use the mixture of normalized $M_\ell$ with weights $\|M_\ell\|_2^2/n^N$, dropping zero terms. The result follows from (517.2) and the conditional variance identity. $\square$
+
