@@ -1,0 +1,42 @@
+## 645. Uniform conclusion and attained sharpness
+
+Put $K=\sqrt S\operatorname{diag}(I,b_h^{-1}I)$ and
+$K_d=\operatorname{diag}(\sqrt B,\sqrt A)$. Since
+$K^*K=\begin{pmatrix} B&C\\ C^*&A\end{pmatrix}$,
+$\operatorname{Tr}[(P\otimes I)K^*K]=1$ by
+$\operatorname{Tr}A=\operatorname{Tr}B=1$ and $\operatorname{Tr}C=0$.
+The same holds for $K_d$. The two matrices
+$K\sqrt{P\otimes I}$ and $K_d\sqrt{P\otimes I}$ are unit
+Hilbert–Schmidt amplitudes with row states $Y,Y_d$.
+The column differences $E_0,E_1$ of $K-K_d$ are multiplied
+with Hilbert–Schmidt factors $\sqrt p,s$ by the two row blocks of
+$\sqrt{P\otimes I}$. The full trace-norm distance of the row states is
+at most twice their amplitude distance. Thus
+$$
+N\le N_d+2\sqrt p\,\|E_0\|_{\rm HS}+2s\,\|E_1\|_{\rm HS}
+\le2\sqrt H+o(\sqrt{\Delta_d}).
+$$
+
+The last inequality uses (626.3), the upper-column root bound
+$p\|E_0\|_{\rm HS}^2/\Delta_d\le Cb_h t/e$ and the actual
+lower-column spectral Jensen bound $s^2\|E_1\|_{\rm HS}^2\le H$
+from §639. The former uses only the norm of the cross block. The
+latter uses the two unit Hilbert–Schmidt columns and the lower diagonal
+of $S$. Both are uniform in the relative reference Schur gap.
+Weighted Cauchy–Schwarz and Lemma 644.1 give the upper bound $4$ in
+the limit when $r\ge1/2$ and $k/b_h\to\infty$.
+
+Every sequence has a subsequence with $r\le1/2$, with $k/b_h$ bounded,
+or with $r\ge1/2$ and $k/b_h\to\infty$. Applying this to any sequence
+of putative violations proves the uniform bound. The same selection
+proves eventual strict positivity of the loss from the positive
+bounds in Theorem 638.1 and Lemmas 643.1 and 644.1. The actual sequence
+of Theorem 640.1 attains $4$. This proves Theorem 642.1.
+
+The finite native replay checks the actual four-dimensional matrices
+at 700 decimal digits, including coherent corners with positive
+relative Schur eigenvalues as small as $10^{-65}$, with $k/b_h$
+running from $1$ to $10^{45}$. The analytic estimates establish the
+uniform conclusion. The unrestricted ordinary-Petz coefficient-six
+question remains open.
+

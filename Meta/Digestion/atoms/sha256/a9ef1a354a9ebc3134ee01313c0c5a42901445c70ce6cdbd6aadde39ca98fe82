@@ -1,0 +1,34 @@
+## 646. A lower-logarithm obstruction in the same physical family
+
+**Proposition 646.1.** There are faithful paths in Theorem 642.1 along
+which $\Delta/H\to0$ and $N^2/\Delta\to0$.
+
+Fix small $a,p$ first and put $k=b_h(r)/(rs)$ and
+$w=rz/s=1-2k$. The function $1-r-p b_h(r)^2/s^2$ decreases strictly
+and has one root $r_*$ in $(0,1)$. With $r$ just below that root both
+states are faithful. At the root the reference has a simple zero
+eigenvalue with normalized physical eigenvector
+$$
+v=\frac{(s A^{-1/2}u_-,t A^{-1/2}u_-)^T}{\sqrt M},
+\qquad Xu_-=-u_-,\qquad M=\langle u_-,A^{-1}u_-\rangle ,
+$$
+where $\|u_-\|=1$. This follows from the negative-$X$ block after
+the congruence of §642. The whitened source cross entry on that channel
+is $ts(k-w)=ts(3k-1)$. Consequently the physical source mass on $v$
+is $6k_*ps^2/M$, while the weighted lower-block mass of $v$ for $H$
+is $ps^2/M$. The other reference eigenvalues stay positive at fixed
+$a,p$. Dividing both logarithmic expressions by
+$-\log\lambda_{\min}(S)$ gives $\Delta/H\to6k_*$ as
+$r\uparrow r_*$. For $a=p\downarrow0$, one has $r_*\to1$ and
+$k_*\to0$. Choose $r<r_*$ in each row sufficiently close to realize
+the ratio limit along the diagonal sequence. The resulting
+$k/b_h=1/(rs)\to1$, so Lemma 643.1 gives the second limit.
+
+Independent GPT Pro reviewed the two physical spectral channels,
+moving-scale comparison and bounded-$k/b_h$ proof. An independent
+Codex replay checked the loss and actual return estimates in the
+bounded-$k/b_h$ region against the pinned source. The present proof
+retains the exact dependent statements (626.3), (628.2),
+(629.4)–(630.2), Theorems 638.1 and 640.1, and the unit-amplitude
+estimates in §639.
+

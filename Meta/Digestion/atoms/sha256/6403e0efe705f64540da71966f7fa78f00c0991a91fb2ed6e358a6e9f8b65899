@@ -1,0 +1,77 @@
+**Lemma 644.1.** Along every faithful sequence with $r\ge1/2$ and
+$L=k/b_h\to\infty$, as $a,p\downarrow0$,
+$$
+\Delta\ge(1-o(1))H+(1-o(1))\Delta_d ,
+$$
+where $H$ and $\Delta_d$ are as in §639. The errors are uniform in
+the two Schur gaps.
+
+Write $J=b_hC$, $D_0(u)=b_h^2 A+uI$,
+$K_u=J^*(B+uI)^{-1}J$, $D(u)=D_0(u)-K_u$,
+$T_u=(B+uI)^{-1}J$ and $R_u=D(u)^{-1}-D_0(u)^{-1}$. Then
+$H=s^2\int_0^\infty\operatorname{Tr}(A R_u)\,du$. The upper
+diagonal inverse correction is positive and the cross inverse is
+$-T_uD(u)^{-1}$. The physical loss is consequently bounded below by
+$\Delta_d+H$ minus the integral of
+$2|\operatorname{Tr}(\rho_{10}T_uD(u)^{-1})|$.
+
+Split the cross inverse into $T_uR_u+T_uD_0(u)^{-1}$. The norm bounds
+$$
+\|A^{-1/2}\rho_{10}A^{-1/2}\|\le ts,\qquad
+A^{1/2}(B+uI)^{-1}A^{1/2}\le I/g,qquad
+A^{-1/2} J A^{-1/2}=b_h t r k X
+$$
+give
+$$
+2|\operatorname{Tr}(\rho_{10}T_uR_u)|
+\le\frac{2p b_h r k}{s g}\,s^2\operatorname{Tr}(A R_u).
+$$
+
+Reference positivity and $r\ge1/2$ bound the prefactor by $C/L$.
+
+For the second term expand in $v_i$ for $B$ and $u_j$ for $A$.
+Put $y_j=b_h^2 a_j$ and write $J_{ij}=\langle v_i,J u_j\rangle$,
+$\rho_{ji}=\langle u_j,\rho_{10}v_i\rangle$. Let
+$$
+I_\nu(x,y)=\int_0^\infty\frac{du}{(x+u)(y+u)^\nu}
+\qquad(\nu=1,2).
+$$
+
+The linear cross integral is bounded by
+$2\sum_{i,j}|\rho_{ji}J_{ij}|I_1(x_i,y_j)$. Since
+$R_u\ge D_0(u)^{-1}K_u D_0(u)^{-1}$ by the positive inverse
+expansion, independently
+$$
+H\ge s^2\sum_{i,j} a_j |J_{ij}|^2 I_2(x_i,y_j).
+$$
+
+The high top eigenvalue $x_h\ge3/4$. Its two cross terms cost
+$O(b_h pe k(1+|\log b_h|+|\log a|))=o(pe^2)$, by the logarithmic
+divided difference, $\|\rho_{10}\|_1\le3t$, and $e\asymp\sqrt a$
+on this domain. For the low top eigenvector its coordinate moduli are
+comparable to $1,e$ by the eigenvector equation. Also $|z|\le2$.
+Thus for $j=0,1$,
+$$
+\frac{2|\rho_{jl}|y_j}{s^2 a_j|J_{lj}|}\le C/L,
+\qquad \frac{2|\rho_{jl}J_{lj}|}{y_j}\le CpaL.
+$$
+
+These follow from $|J_{l0}|\asymp b_htak$,
+$|J_{l1}|\asymp b_ht\sqrt a k$, $|\rho_{0l}|\le Cta$ and
+$|\rho_{1l}|\le Ct\sqrt a$.
+
+Write $q=x/y$, $I_1=y^{-1}A_1(q)$, $I_2=y^{-2}A_2(q)$.
+Here $A_1(q)=\log(q)/(q-1)$ with its continuous value at one, and
+$A_2(q)=\int_0^\infty [(q+v)(1+v)^2]^{-1}dv$. For $q\le1$ the
+$[0,1]$ part of $A_1$ is at most $2 A_2$, its tail is at most
+one, and $A_2\ge\log(2)/4$. For $q\ge1$ the bound
+$A_2\ge1/[4(q+1)]$ gives $A_1/A_2\le C(1+\log q)$.
+
+For each low pair with $q\le\exp(\sqrt L)$, its cross term is at
+most $C(1+\sqrt L)/L$ times its nonnegative lower contribution to
+$H$. When $q>\exp(\sqrt L)$, use
+$A_1(q)\le2\sqrt L\exp(-\sqrt L)$ for large $L$. The absolute
+cost is then at most $Cpa L^{3/2}\exp(-\sqrt L)=o(pe^2)$.
+Together the estimates bound the cross integral by
+$o(H)+o(pe^2)$. The lower bound in (626.3) proves the lemma.
+

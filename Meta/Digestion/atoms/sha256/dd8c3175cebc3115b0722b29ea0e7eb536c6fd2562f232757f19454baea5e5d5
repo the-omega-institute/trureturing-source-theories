@@ -1,0 +1,17 @@
+## 642. The sharp limit over the full faithful reference-coherence family
+
+Keep the original physical matrices and the schedule of (638.1). Write
+$b_h=\sqrt{\tau/(1-\tau)}$, $g=1-r$, and $S=\sigma/(1-\tau)$.
+In this section, replace $g\ge 2p$ by the exact reference positivity
+condition
+$$
+g>pk^2r^2.
+$$
+
+Indeed, conjugating $S$ by $\operatorname{diag}(A^{-1/2},A^{-1/2})$
+gives diagonal blocks $I+rX,b_h^2I$ and cross block $b_h t r kX$.
+On the two eigenspaces of $X$ the relative lower Schur eigenvalues are
+$1-pk^2r^2/(1+r)$ and $1-pk^2r^2/g$. The source still has the exact
+condition $k+|rz/s|<1$, and the retained marginals are still the physical
+$P,Q$ of (626.2). All loss and distance conventions are those of §638.
+
