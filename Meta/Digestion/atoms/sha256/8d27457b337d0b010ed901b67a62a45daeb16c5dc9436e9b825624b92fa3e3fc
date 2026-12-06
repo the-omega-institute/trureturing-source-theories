@@ -1,0 +1,51 @@
+**Theorem 316.2 (localization and retained budget).** Under (316.1), every nonpositive state $\Delta_{p,\boldsymbol t}(\rho)\le0$ satisfies, uniformly for $p\in I$ and all admissible temperature tuples,
+$$
+ E_{W,p}(\rho)=O(a_\star),\qquad
+ h=O(a_\star),\qquad S(\sigma)=O(\beta a_\star),\qquad
+ 1-\lambda_{\max}(\sigma)=O(a_\star),
+ \tag{316.4}
+$$
+$$
+ \sum_j b_jw_j=O(\beta a_\star),\qquad
+ \|\rho-D_W\otimes|\xi\rangle\langle\xi|\|_1=O(\sqrt{a_\star}).
+ \tag{316.5}
+$$
+The definitions of $h,\sigma,\xi$ are the square-root projection below. Constants do not require a bound on the offsets.
+
+Proof. Let $X=\sqrt\rho$, $G=\sqrt{D_W}$, and let
+$$
+ T=\operatorname{Tr}_W[(G\otimes I)X]\ge0,\quad Y=G\otimes T,\quad
+ h=\|X-Y\|_2^2,\quad \nu=\operatorname{Tr}T^2=1-h>0,
+ \quad \sigma=T^2/\nu.
+$$
+This is the Hilbert–Schmidt orthogonal projection onto the warm kernel. By (313.2), $h\le K_WE_{W,p}$, with $K_W$ independent of $p$. The positivity of $T$ follows by writing the weighted partial trace as the partial trace of
+$(G^{1/2}\otimes I)X(G^{1/2}\otimes I)$. The entropy estimate of §303 is
+$$
+ H(\rho)\le\nu\log\nu-\nu S(\sigma)+C_Wh,
+ \qquad C_W=3+\|\log D_W\|.
+ \tag{316.6}
+$$
+Recall its boundary-rank justification: for $f(x)=x^2\log x^2$, $f(0)=f'(0)=0$, the function $3x^2-f(x)$ is convex on $[0,1]$. Its trace tangent inequality at the positive contraction $Y$, followed by expansion of the warm field, leaves a quadratic error $C_Wh$. The linear gradient is
+$2G\otimes\kappa(T)$, where $\kappa(x)=x(\log x^2+1)$ and $\kappa(0)=0$. It lies in the warm kernel and pairs to zero with $X-Y$. The remaining value is $\nu\log\nu-\nu S(\sigma)$. Thus (316.6) uses the valid square-root entropy bound, independently of the reset identity corrected in §311.
+
+Partition the sites at each temperature into $\mathcal S=\{j:b_j\le1\}$ and $\mathcal L=\{j:b_j>1\}$. For $\mathcal S$, (312.8) yields $|\mathcal B_j|\le C_Ia_\star$. For $\mathcal L$, use (316.2)–(316.3). Substitution of (316.6) into (312.4), and dropping $-\alpha\nu\log\nu\ge0$, gives
+$$
+ \Delta\ge(1-\alpha C_WK_W)E_{W,p}+\alpha\nu S(\sigma)
+       +\alpha\sum_{\mathcal S}b_jw_j
+       +\frac\alpha2\sum_{\mathcal L}b_jw_j
+       +\sum_{\mathcal S}\mathcal B_j-\varepsilon_\beta.
+ \tag{316.7}
+$$
+For large $\beta$, the first coefficient is at least $1/2$. Nonpositivity, nonnegativity of every retained field, and $\varepsilon_\beta=o(a_\star)$ prove
+$E_{W,p}=O(a_\star)$, $h=O(a_\star)$, $\nu\ge1/2$, and the entropy and budget bounds in (316.4)–(316.5).
+
+For the last spectral assertion in (316.4), put $z=1-\lambda_{\max}(\sigma)$. First $S(\sigma)\ge-\log\lambda_{\max}(\sigma)$ gives $z\to0$. Then
+$S(\sigma)\ge h_2(z)\ge z\log(1/z)$, and
+$\log(1/a_\star)\ge\delta\beta-\log2$, invert this increasing function near zero to obtain $z=O(a_\star)$, exactly as in §304. For a unit largest-eigenvalue vector $\xi$ of $\sigma$,
+$$
+ \|\rho-D_W\otimes|\xi\rangle\langle\xi|\|_1
+   \le2\sqrt h+h+2z=O(\sqrt{a_\star}).
+$$
+The estimate follows from
+$\|X^2-Y^2\|_1\le(\|X\|_2+\|Y\|_2)\|X-Y\|_2$, normalization of $Y^2$, and the trace distance $2z$ to the largest eigenline. The proof includes an empty warm tuple, with $h=0$. $\square$
+

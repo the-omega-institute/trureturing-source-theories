@@ -1,0 +1,42 @@
+## 312. Asynchronous cold temperatures and the exact occupation budget
+
+We retain the ordinary trace, complete relative entropy, literal forward signed jumps and unhalved energy of §§299–305. Jinsong Wu supplies the original functional and problem: [Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The equal-temperature warm-kernel and square-root arguments are those of §§301,303–305. The bounded-offset case below reuses the owner's supplied `cold-temperature-offsets.txt`; we give its exact normalization and proof together with the larger offset regimes. Theory was read at revision `24128d5cd50dddc39e0b7507890bd1aef336feed`.
+
+Fix a finite warm tuple with physical inverse temperatures $\beta_i^W\ge0$, a nonempty cold tuple of size $k$, and arbitrary fixed exchange signs. All cold physical inverse temperatures $t_j$ tend to infinity. Set
+$$
+ \beta=\max_{1\le j\le k}t_j,\qquad b_j=\beta-t_j\ge0,
+ \qquad \min_j b_j=0,\qquad
+ D_{\boldsymbol t}=D_W\otimes\bigotimes_{j=1}^k d_{t_j}.
+ \tag{312.1}
+$$
+For large $\beta$, this is also the cap of the whole physical tuple. It is the actual cap, not an independently chosen upper bound. A site attaining it may vary. Here $d_t=\operatorname{diag}(e^{-t},1)/(1+e^{-t})$. Use the same forward-string gauge as (299.1): $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, and each jump is $e_i$ times its diagonal sign string on earlier sites. Warm jumps act only on warm factors. Write the actual cold jumps as
+$$
+ J_{m+j}=P_j\otimes L_j,\qquad [P_j,D_W]=0,\qquad
+ L_jL_j^*=Q_j^C,quad L_j^*L_j=I-Q_j^C,
+ \quad Q_j^C=|0\rangle\langle0|_j.
+ \tag{312.2}
+$$
+The cold operator $L_j$ retains all its earlier cold sign factors. It is not replaced by an unsigned commuting jump.
+
+Throughout, $p$ belongs to a fixed compact interval $I=[p_-,p_+]\subset(1,\infty)$, unless a single $p>1$ is explicitly fixed. Put
+$$
+ r=1/p,\quad s=1/p'=1-r,\quad c_p=pp'/2,\quad
+ u=e^{-r\beta},\quad v=e^{-s\beta},\quad a_\star=u+v,
+ \quad g=\frac{(1-u)(1-v)}{1-uv},\quad
+ \alpha=\alpha_p(\beta)=\frac{c_pg}{\beta}.
+ \tag{312.3}
+$$
+Thus $0<g<1$, $g\to1$ uniformly on $I$, and $\alpha\asymp\beta^{-1}$. For each site put
+$$
+ q_j=e^{-t_j},\quad u_j=e^{-rt_j}=u e^{rb_j},\quad
+ v_j=e^{-st_j}=v e^{sb_j},\quad
+ w_j=\operatorname{Tr}\rho(I_W\otimes Q_j^C),
+$$
+$$
+ M_j=\operatorname{Tr}(\rho^sJ_{m+j}\rho^rJ_{m+j}^*),\qquad
+ M'_j=\operatorname{Tr}(\rho^rJ_{m+j}\rho^sJ_{m+j}^*),
+ \qquad H=\operatorname{Tr}\rho\log\rho-
+       \operatorname{Tr}\rho_W\log D_W.
+$$
+All formulas include singular densities, using $0\log0=0$. The deficit is exactly the physical one in (299.2), with each cold energy evaluated at its own $t_j$ and with reference $D_{\boldsymbol t}$ and coefficient at the actual cap $\beta$.
+

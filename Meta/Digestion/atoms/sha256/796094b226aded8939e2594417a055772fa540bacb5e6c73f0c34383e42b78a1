@@ -1,0 +1,53 @@
+**Theorem 317.1.** Under (316.1), every family of nonpositive deficits converges to the single physical state
+$$
+ \rho_\infty=D_W\otimes|1\cdots1\rangle\langle1\cdots1|.
+ \tag{317.1}
+$$
+The conclusion is uniform for $p\in I$ and all admissible temperature tuples as $\beta\to\infty$. It allows different cold temperature ratios, offsets growing linearly, offsets tending to zero at arbitrary rates, and a varying set of exactly zero offsets.
+
+Proof. Consider any such sequence. Extract a subsequence on which $p\to p_*$, $\omega\to\omega_*$, and every $b_j$ converges in $[0,\infty]$. Denote by $\mathcal F$ the finite-limit sites, with limits $b_j^*$, and by $\mathcal D$ the divergent sites. Since $\min_j b_j=0$ at each step and there are finitely many sites, at least one finite-limit site has limit zero. No site need have offset identically zero along the original sequence.
+
+Theorem 316.2 and compactness of the largest cold eigenlines give a further subsequence with
+$\rho\to D_W\otimes|\xi\rangle\langle\xi|$.
+The retained budget gives $b_jw_j\le C\beta a_\star\to0$. Thus the limiting $w_j$ vanishes at every divergent site and every site with $b_j^*>0$. This uses the actual positive half-field for the divergent sites; their signed remainders have not been discarded without cost.
+
+For the remaining selection step, keep the exact remainders on $\mathcal F$ and apply (316.2) only on $\mathcal D$. The entropy lower bound gives
+$$
+ \Delta\ge(1-\alpha C_WK_W)E_{W,p}+\alpha\nu S(\sigma)
+       +\alpha\sum_{\mathcal F}b_jw_j
+       +\frac\alpha2\sum_{\mathcal D}b_jw_j
+       +\sum_{\mathcal F}\mathcal B_j-o(a_\star).
+$$
+Consequently nonpositivity implies
+$$
+ \sum_{\mathcal F}\mathcal B_j\le o(a_\star).
+ \tag{317.2}
+$$
+Every offset in $\mathcal F$ is bounded on this subsequence. At its pure cold product limit the actual mixed traces are both
+$$
+ M_j=M'_j=
+ \operatorname{Tr}(D_W^{s_*}P_jD_W^{r_*}P_j^*)
+           |\langle\xi,L_j\xi\rangle|^2
+           =|\langle\xi,L_j\xi\rangle|^2=:m_j.
+ \tag{317.3}
+$$
+Here the first equality uses powers of a rank-one projection, the second uses $[P_j,D_W]=0$. The signed partial isometry and Cauchy–Schwarz imply
+$$
+ m_j\le w_j(1-w_j),\qquad
+ w_j=\langle\xi,Q_j^C\xi\rangle.
+ \tag{317.4}
+$$
+This allows entanglement and arbitrary phases in $\xi$. In particular $w_j=0$ implies $m_j=0$.
+
+Divide (317.2) by $c_pa_\star$ and use (312.8), joint continuity at singular rank, and (317.3). The finite-limit sites with positive limiting offset have $w_j=m_j=0$, so their limits contribute zero even though their exponential coefficients need not equal one. At every other finite-limit site $b_j^*=0$, so both exponential coefficients tend to one. We obtain
+$$
+ 0\ge\sum_{j\in\mathcal F:\,b_j^*=0}
+      [w_j-\omega_*m_j-(1-\omega_*)m_j]
+    =\sum_{j\in\mathcal F:\,b_j^*=0}(w_j-m_j)
+    \ge\sum_{j\in\mathcal F:\,b_j^*=0}w_j^2\ge0.
+ \tag{317.5}
+$$
+All these $w_j$ therefore vanish as well. Together with the retained-budget conclusion, every cold-empty projection kills $\xi$. Their joint kernel is exactly the occupied line $\mathbb C|1\cdots1\rangle$, proving (317.1) for every cluster state. The argument includes $p_*=2$, $\omega_*=0$ or $1$, and varying $p$. If the stated uniform convergence failed, a violating sequence would have just such a subsequence and the same unique cluster state, a contradiction. $\square$
+
+Bounded offsets and sublinear offsets automatically satisfy (316.1), eventually and uniformly on $I$, for any fixed $0<\eta<1/2$. Thus Theorem 317.1 also proves singular selection in regimes (i) and (ii). In regime (iii) it proves selection whenever the actual temperatures satisfy (316.1); in particular, for a fixed $p$, limiting temperature ratios all strictly above $d(p)$ suffice. No selection assertion for all possible ratios $\vartheta_j$ is inferred from the faithful compact theorem alone.
+

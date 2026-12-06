@@ -1,0 +1,24 @@
+## 318. Exact Gibbs cancellation, the entropy-free error obstruction, and scope
+
+The moving physical product Gibbs state $D_{\boldsymbol t}$ has every mode energy and its full relative entropy equal to zero, for every sign pattern. Its deficit is exactly zero and it converges to (317.1). This proves attainment of the selected escape limit.
+
+There is also an exact obstruction to extending an entropy-free remainder estimate to arbitrary slower temperatures. At the physical product Gibbs state, a site's empty mass is $w_j=q_j/(1+q_j)$, and direct substitution or (312.6) gives
+$$
+ R_j(D_{\boldsymbol t})
+   =-\alpha\left[t_j\frac{e^{-t_j}}{1+e^{-t_j}}
+                         +\log(1+e^{-t_j})\right]
+   =-\alpha S(d_{t_j}).
+ \tag{318.1}
+$$
+In particular, as $t_j\to\infty$,
+$$
+ R_j(D_{\boldsymbol t})
+       =-c_p(1+o(1))\frac{t_j}{\beta}e^{-t_j}.
+ \tag{318.2}
+$$
+Take one slow mode at $t_j=\vartheta\beta$, $0<\vartheta<1$, and another cold mode at $\beta$ to ensure the actual cap; keep the other modes at their own Gibbs states. For a fixed $p$, if $\vartheta<d(p)$, the magnitude in (318.2) is much larger than $a_\star$; at $\vartheta=d(p)$ it is of the same order. Thus a uniform lower bound $R_j\ge-o(a_\star)$ cannot hold in those regimes even on exact Gibbs products. The term $-\alpha H=\alpha\sum_jS(d_{t_j})$ restores entropy and cancels these negative remainders exactly. This is an obstruction to improving the entropy-free Young-error argument, not a counterexample to the signed inequality or to a possible stronger selection theorem using entropy. The margin in (316.1) is a sufficient condition proved here, not a claimed necessary threshold for the original problem.
+
+All signs used above have specific sources: $\alpha b_jw_j\ge0$ comes from subtraction at the actual cap; the two mixed traces are subtracted with their distinct positive coefficients; half of each divergent site's offset field is retained after the two Young estimates; $-\alpha\nu\log\nu\ge0$ is dropped only in a lower bound; and the bounded-site limiting remainder is nonnegative by (317.4). The argument never uses the incorrect plus sign in (309.2). The correction in §311 was inspected; the warm projection estimate (303.3), used here, is independent of that reset comparison.
+
+These deductions extend the supplied bounded-offset proof and reuse the warm-kernel, faithful-minimum, projection-entropy and pure-limit inputs with their attribution retained. They do not prove positivity in an arbitrary shrinking neighborhood of the singular occupied state, or the unrestricted finite-temperature signed-spin inequality or Wu's Conjecture 3.14. The original finite problem remains open outside the established regions. The proof is an analytic append: no build, Git mutation, worktree creation, new Lean/kernel verification or official acceptance is asserted. [Jinsong Wu, arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+

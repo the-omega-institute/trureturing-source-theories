@@ -1,0 +1,31 @@
+## 314. Explicit minima on a faithful spectral floor
+
+For completeness, the faithful-floor calculation used in the bounded-offset draft gives exact coefficients in both small-field regimes. Let $d_W=2^m$, $d_C=2^k$, and
+$$
+ \mathcal K_\lambda=\{\rho:\operatorname{Tr}\rho=1,\ \rho\ge\lambda I\},
+ \quad 0<\lambda\le(d_Wd_C)^{-1},\qquad
+ l=\frac{\lambda}{\lambda_{\min}(D_W)}.
+$$
+Its warm zero set is nonempty exactly when $l\le1/d_C$. In that case a product is feasible precisely when $\sigma\ge lI_C$, so every feasible cold factor is
+$$
+ \sigma=lI_C+(1-d_Cl)\tau,\qquad \tau\text{ a density}.
+$$
+For any of the fields $F_b,F_\ell$, the occupied vector is in its kernel. Decompose $\tau$ into pure states. Concavity of entropy plus linearity of the field shows that the minimum of $S(\sigma)+\operatorname{Tr}\sigma F_b$ is achieved by a pure $\tau$. All resulting $\sigma$ have the same eigenvalues
+$$
+ 1-(d_C-1)l,\ l,\ldots,l.
+$$
+Taking its distinguished eigenvector in $\ker F_b$ minimizes the field. Thus the coefficient in (313.3) is exactly
+$$
+ c_p\left[
+  S\bigl(\operatorname{diag}(1-(d_C-1)l,l,\ldots,l)\bigr)
+       +l\operatorname{Tr}F_b\right].
+ \tag{314.1}
+$$
+The coefficient in (313.4) is exactly
+$$
+ c_p l\operatorname{Tr}F_\ell
+       =c_p l\frac{d_C}{2}\sum_j\ell_j.
+ \tag{314.2}
+$$
+The formulas also hold when $l=1/d_C$, where the cold density is uniquely $I_C/d_C$. If $l>1/d_C$, the empty-zero-set alternative applies. Formula (313.5) remains the exact variational description for a linear-size offset field; (314.1) is not asserted for that different problem.
+
