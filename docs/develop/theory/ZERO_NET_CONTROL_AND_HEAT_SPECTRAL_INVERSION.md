@@ -4100,3 +4100,292 @@ worst-case path scale. Exhaustive literature priority remains
 unverified. Kernel formalization is queued.
 
 ## 追加锚（本行以下为增补区）
+
+## 54. Actual iid random-conductance return and averaged Hodge heat
+
+Use the actual weighted Hodge incidence and resistance estimates of
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md §§41–53, at
+Theory ab20f90d4ef108b472aa33502a7eba8a4bab6218.
+In particular the spanning-forest resistance bound (Theorem 50.1)
+controls the positive counting function using the sum of retained
+physical resistances. Here we transfer it to a genuine stochastic
+process and prove matching lower rates without prescribing an
+empirical deterministic block pattern.
+
+On $\mathbb Z$ let $(c_j)_{j\in\mathbb Z}$ be iid random
+conductances of the edges $\{j,j+1\}$, with
+$0<c_j\le1$ almost surely, and assume for some $a,A>0$,
+$0<s_0<1$ and $\gamma>0$,
+
+$$
+a s^\gamma\le \mathbb P(c_j<s)\le A s^\gamma
+\qquad(0<s\le s_0).
+$$
+
+Increasing $A$ extends the upper bound to $0<s\le1$.
+All vertex capacities are one. The actual continuous-time
+random walk has rates $c_j$ from $j$ to $j+1$ and $c_{j-1}$
+to $j-1$. Its nonnegative Laplacian acts by
+
+$$
+(Lf)(j)=c_j(f(j)-f(j+1))+c_{j-1}(f(j)-f(j-1)).
+$$
+
+For each environment it is a bounded selfadjoint positive
+operator on $\ell^2(\mathbb Z)$, with norm at most four,
+by the physical energy form and degree bound.
+The associated Markov semigroup is $e^{-tL}$ and
+$p_t^\omega(x,y)$ is its actual transition kernel.
+For example, uniformization writes the walk as the
+discrete Markov kernel $I-L/2$ driven by a rate-two
+Poisson clock, with holding steps when the probabilities
+of the two real moves sum to less than one.
+This gives a nonexplosive process even on the degenerate
+lower-conductance distribution.
+
+Define the annealed return
+$h(t)=\mathbb E[p_t^\omega(0,0)]$.
+
+**Theorem 54.1.** For sufficiently large $t$, with positive
+constants depending only on the conductance law through
+the bounds stated above and on $\gamma$, the exact annealed
+return has matching bounds
+
+$$
+c\,r_\gamma(t)\le h(t)\le C\,r_\gamma(t),
+\qquad
+r_\gamma(t)=
+\begin{cases}
+t^{-\gamma/(1+\gamma)},&0<\gamma<1,\\
+\sqrt{\log(et)/t},&\gamma=1,\\
+t^{-1/2},&\gamma>1.
+\end{cases}
+$$
+
+The same asymptotic order holds for the thermodynamic
+per-vertex positive heat trace in both physical Hodge
+degrees on the finite induced interval paths. More
+precisely for any fixed $t>0$ their expected normalized
+positive Hodge heat traces tend to $h(t)$ as the number
+of vertices tends to infinity.
+
+Proof of the thermodynamic identification. On the finite
+path $I_N=\{1,\ldots,N\}$ use the actual internal conductances
+and no extra boundary edges (Neumann convention). Its
+Laplacian $L_N$ is the degree-zero Hodge operator with
+unit masses. For the uniformized random walk, couple the
+same rate-two clocks and transition marks in the finite
+and infinite versions until the path attempts to leave
+$I_N$. Every vertex at integer distance at least $R$
+from the boundary requires at least $R$ clock events
+before the two versions can disagree. Thus their diagonal
+transition probabilities differ by at most
+$\mathbb P(\operatorname{Pois}(2t)\ge R)$ there, uniformly
+in the environment. The boundary fraction is at most
+$2R/N$. By stationarity of the infinite environment,
+
+$$
+\left|\frac1N\mathbb E\operatorname{Tr} e^{-tL_N}-h(t)\right|
+\le 2R/N+\mathbb P(\operatorname{Pois}(2t)\ge R).
+$$
+
+First $N\to\infty$ at fixed $R,t$, then $R\to\infty$,
+to obtain the equality. Every finite interval is connected
+and has exactly one degree-zero zero mode. Its positive
+heat trace is therefore the full trace minus one.
+Degree-one positive trace is exactly the same by the
+physical incidence identity, with no kernel contribution
+on a path. Both normalized positive traces have the
+claimed thermodynamic limit in expectation.
+
+Proof of the upper rate. The finitary resistance bound
+after a conductance cutoff, with masses one, gives
+
+$$
+\frac{N_{I_N}^+(\epsilon)}{N}
+\le \frac{f_{I_N}(c)}N
++5\sqrt{\frac{8\epsilon}N
+       \sum_{e:c_e\ge c}\frac1{c_e}} .
+$$
+
+The expected fragmentation term is at most
+$A c^\gamma$, since it is at most the count of deleted
+actual edges. For the second term use concavity of the
+square root, so its expectation is at most the square
+root evaluated at the expected truncated resistance.
+The physical iid tail (the upper bound alone suffices)
+gives
+
+$$
+\frac1N\mathbb E\sum_{e:c_e\ge c}\frac1{c_e}
+\le 1+A\int_c^1 u^{\gamma-2}\,du .
+$$
+
+This is the same resistor layer-cake as in §51, now
+averaged in the actual law. The cutoff choices of §51
+give the three expected normalized positive count upper
+rates uniformly in $N$. Integrating the counts against
+$t e^{-t\epsilon}$ yields exactly the corresponding heat
+upper rates, including the critical logarithm. Pass to
+the thermodynamic limit established above.
+
+Proof of the lower rate for $0<\gamma<1$. Put $r_j=1/c_j$.
+The lower conductance tail yields
+$\mathbb P(r_j>u)\ge a u^{-\gamma}$ for all large $u$.
+Choose an integer $L$ large enough and partition a long
+finite path into disjoint cell intervals of $3L+1$
+vertices (using successive such intervals and discarding
+the remainder). Within each cell, there are $3L$
+actual internal edges. Its first and last groups of
+exactly $L$ edges are two disjoint ramps, and the
+middle group of $L$ edges is a plateau. Declare the
+cell good if each ramp has actual total resistance
+at least $L^{1/\gamma}$.
+
+For a single ramp, the probability that one of its $L$
+edges has resistance greater than $L^{1/\gamma}$ is
+at least
+
+$$
+1-(1-a/L)^L\ge1-e^{-a}
+$$
+
+for sufficiently large $L$. The two ramps use disjoint
+iid edge sets, so the good-cell probability is bounded
+below by $\delta=(1-e^{-a})^2>0$, independently of $L$.
+
+For every good cell form a real physical vertex function
+which is zero at the cell's endpoints, is one on the
+entire middle plateau, and interpolates linearly in
+cumulative resistance on the two ramps. Its exact
+physical energy is the sum of the reciprocals of the
+two ramp resistances, at most $2L^{-1/\gamma}$.
+Its squared counting-mass norm is at least $L$.
+Therefore its quotient is at most
+$\epsilon_L=2L^{-1-1/\gamma}$.
+
+Extend each vector by zero outside its cell. Different
+cells have disjoint nonzero supports, disjoint active
+edge increments and zero at both cell endpoints, so
+energy and mass forms have zero cross terms. The span
+of the functions from all good cells is injective with
+dimension equal to their number and every quotient at
+most $\epsilon_L$. By min-max, the total number of
+finite-interval eigenvalues at most $\epsilon_L$ is
+at least this dimension. At most one is a zero mode.
+After expectation, dividing by $N$ and letting
+$N\to\infty$ gives
+
+$$
+\liminf_{N\to\infty}
+\frac{\mathbb E N_{I_N}^+(\epsilon_L)}N
+\ge\frac{\delta}{3L+1}.
+$$
+
+For any large $t$, choose
+$L=\lceil t^{\gamma/(1+\gamma)}\rceil$ so
+$t\epsilon_L\le2$. The actual finite positive heat trace
+is at least $e^{-t\epsilon_L}$ times that count.
+The thermodynamic identification then gives
+$h(t)\ge e^{-2}\delta/(3L+1)\gtrsim
+t^{-\gamma/(1+\gamma)}$.
+
+Proof at $\gamma=1$. Again let $r_j=1/c_j$, and choose
+a large integer $L$. For one ramp of $L$ iid edges use
+the capped resistances $Y_j=\min(r_j,L)$.
+The tail assumptions and elementary integration give
+constants $c_1,C_1>0$, uniform for large $L$, such that
+
+$$
+\begin{aligned}
+\mathbb E Y_j
+&=\int_0^L\mathbb P(r_j>u)\,du\ge c_1\log L,\\
+\mathbb E Y_j^2
+&=\int_0^L2u\mathbb P(r_j>u)\,du\le C_1 L.
+\end{aligned}
+$$
+
+The first integral uses the lower tail $a/u$ above
+$1/s_0$. The second uses the upper $A/u$ there and
+the trivial bound one below. By independence,
+$\operatorname{Var}(\sum_{j=1}^L Y_j)\le C_1 L^2$,
+whereas its expectation is at least $c_1 L\log L$.
+Chebyshev's inequality shows that the actual ramp
+resistance $\sum r_j\ge\sum Y_j$ is at least
+$(c_1/2)L\log L$ with probability tending to one.
+In particular the two disjoint ramp conditions hold
+jointly with probability at least a positive fixed
+$\delta$ for all sufficiently large $L$.
+
+Use the same disjoint physical cells and exact
+resistance-linear trial functions as before.
+Their energy is at most $4/(c_1 L\log L)$, their
+norm square is at least $L$, and min-max yields
+
+$$
+\liminf_{N\to\infty}
+\frac{\mathbb E N_{I_N}^+(\epsilon_L)}N
+\ge\frac{\delta}{3L+1},\qquad
+\epsilon_L=\frac4{c_1 L^2\log L}.
+$$
+
+For every large $t$ take
+$L=\lceil\sqrt{t/\log t}\rceil$.
+Then $L^2\log L\ge c_2 t$ for a fixed $c_2>0$ and
+all sufficiently large $t$, since
+$\log L\sim\frac12\log t$.
+Thus $t\epsilon_L$ stays bounded and the thermodynamic
+heat bound gives $h(t)\gtrsim \sqrt{\log t/t}$.
+This realizes the critical logarithm using actual iid
+physical weights, not a deterministic substitute for the
+random conductance distribution.
+
+Proof for $\gamma>1$. The upper rate has already been
+proved. For a lower bound every finite-interval physical
+energy is at most that of the unit-weight path because
+$c_j\le1$. The mass norm is unchanged. Hence every
+ordered physical eigenvalue is at most the corresponding
+unit-path eigenvalue by min-max, so the heat trace is
+at least the unit-path trace. The sharp lower bound in
+Theorem 42.1 (or the explicit path eigenvalues) gives in
+the thermodynamic limit $h(t)\gtrsim t^{-1/2}$.
+This uses no lower-tail estimate.
+
+This theorem concerns the actual annealed stochastic
+return and normalized expected thermodynamic Hodge heat
+trace. It does not assert a pointwise quenched return
+bound, a local limit theorem, or Brownian invariance for
+$\gamma\le1$. The lower rates rely on actual independent
+edge resistance events and the same physical path
+incidence as the deterministic theorem. In particular
+for the critical tail the logarithm is the concentration
+scale of capped physical resistance sums on length-$L$
+ramps.
+
+## 55. Source and physical normalization audit
+
+The author proof is ../hodge/random-chain.txt, SHA256 e50d3c1ecaf820fac631577eddfef0d1718bd5604c0ee254f26ea1b4ba477236.
+The independent Pro broker task 2f0ea93b-23c5-42b8-99a3-ead0493f3883
+returned observed gpt_6_pro, effort pro and terminal stop.
+It verified the unit-mass variable-speed walk, Poissonization,
+fixed-time volume trace, actual iid ramp lower, critical capped
+resistance concentration and all matching time scales.
+The review was conditional on the deterministic counting theorem
+because its remote file retrieval was unavailable. The owner
+read the exact published Theorem 50.1 and its cutoff inequality
+at Theory ab20f90d4ef108b472aa33502a7eba8a4bab6218.
+That inequality counts positive eigenvalues, includes the
+exact fragmented zero multiplicity and uses retained edge
+resistances with the physical mass cap. Its application here
+to the induced path with cap one meets all its hypotheses.
+
+The related random and deterministic conductance homogenization
+literature in §53 is source context. Exhaustive literature priority
+for this particular matching annealed rate remains unverified.
+The theorem is about the actual variable-speed Markov process
+with counting speed measure, with an expected thermodynamic
+positive Hodge heat trace limit. The stronger quenched and
+invariance-principle questions remain open in this proof.
+Formal kernel verification is queued.
+
+## 追加锚（本行以下为增补区）
