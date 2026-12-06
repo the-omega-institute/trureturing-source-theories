@@ -3723,3 +3723,750 @@ moduli, and verifies the achieving readouts on representative
 stretched masks.
 
 ## 追加锚（本行以下为增补区）
+
+## 36. Nearest integral lifts on the unchanged physical mask
+
+This batch continues §§32–35 of this manuscript at Theory commit
+`fd2b9512d8ca51461b0de77028f425d2d278c5bc`. It adds a weighted
+nearest-lift certificate, an exact energy separation inside one nonzero
+CSS class, and a local modular Hodge response with exact fixed readout
+costs. The principal example has minimum energy $288$ in one complete
+residue-current fiber and minimum energy $9$ among all mask currents
+in the same CSS class. The gap is $279$ and the ratio is $32$.
+The full-current readout theorem below extends Theorem 2 to smaller
+substitution radii while keeping the subdivision fixed. The CSS
+readout counts remain those of Theorems 33.1 and 34.1.
+
+The source graph has vertices $a,b,c,d$ and directed rows, in order,
+$ab,ac,cb,ad,db$. Its three directed $a$-to-$b$ branches are
+$B_0=ab$, $B_1=ac+cb$ and $B_2=ad+db$. Each source vertex has upper
+and lower copies and exactly one vertical, directed from lower to
+upper. Each row has upper paths $U,P$ and lower paths $L,Q$, of
+lengths $(4,5,4,5)$, with private internal vertices. Thus the mask
+$G$ has $90$ horizontal segments, four verticals and $78$ vertices.
+Every one of its $94$ physical edges remains a separate coordinate.
+The theta circuits $B_1-B_0$ and $B_2-B_0$ share the actual row $ab$;
+no copy of that row or of a source vertical is introduced.
+
+Conservation at private vertices makes a circulation constant on each
+path. For the head-positive source incidence $D$, write
+
+$$
+\begin{aligned}
+T_e&=U_e+P_e+L_e+Q_e,& S_e&=U_e+P_e,\\
+DT&=0,& V&=-DS,& H&=\sum_e(U_e+Q_e).
+\end{aligned}
+\tag{36.1}
+$$
+
+The gain is one on one actual segment of each $U$ and $Q$ path and
+zero elsewhere. Equations (36.1) hold over the integers and over
+every residue ring. In particular the vertical current is determined
+by all rows incident to its source vertex, rather than by separate
+row-wise vertical variables.
+
+Keep the scalar simplicial realization $X$ of Theorems 5 and 15.1,
+specialized to $n=9,c=3$. Its integral inclusion is
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/9[u],\qquad
+i_*[z]=3H(z)[u].
+\tag{36.2}
+$$
+
+The cylinder, private word discs, mixed integer block of determinant
+$-1$, off-mask survivor $u$ and all actual simplicial boundaries are
+retained. For nine-level edge qudits, Proposition 30.2 identifies the
+mask-supported logical-$Z$ labels with $\langle3[u]\rangle$ in
+$H_1(X;\mathbb Z/9)=\mathbb Z/9[u]$; their order is three. The
+mask-supported logical-$X$ quotient is trivial. These are properties
+of the previously constructed complex, used here as premises. At
+three-level qudits on this same $X$, the mask label is instead zero:
+$\gcd(9,3)=3$ divides $c=3$. The nontrivial-class comparison below
+uses both replies and edge qudits modulo nine.
+
+## 37. A weighted certificate for every nearest lift and every tie
+
+Let $G'$ be a finite oriented graph with incidence $D_{G'}$, let
+$q=p^k$ for a prime $p$ and $k\ge1$, and let
+$y\in\ker(D_{G'}\bmod q)$. Give each physical edge a real weight
+$\rho_e>0$, put $R=\operatorname{diag}(\rho_e)$, and fix a real
+edge vector $b$. Define
+
+$$
+\begin{aligned}
+\mathcal L_q(y)&=\{z\in\mathbb Z^{E(G')}:D_{G'}z=0,
+                                      \ z\bmod q=y\},\\
+\langle v,w\rangle_R&=\sum_e\rho_ev_ew_e,\qquad
+E_b(z)=\|z-b\|_R^2.
+\end{aligned}
+\tag{37.1}
+$$
+
+Here and below a signed simple circuit denotes its integer unit
+circulation $C$, with coordinates $0,1,-1$. Write
+$\ell_R(C)=\sum_{e\in C}\rho_e$.
+
+**Lemma 37.1 (Integral fibers and conformal circuits).** The set
+$\mathcal L_q(y)$ is nonempty, and for any $z\in\mathcal L_q(y)$ it
+equals $z+q\ker(D_{G'}:\mathbb Z^{E(G')}\to\mathbb Z^{V(G')})$.
+Every integer circulation is a finite conformal sum of signed simple
+unit circuits: on each edge the nonzero summands have the sign of
+the original circulation.
+
+Proof. Choose a spanning forest. For each nonforest edge subtract
+its residue coefficient times the fundamental circuit oriented to
+have coefficient one there. The remainder is a forest circulation
+and vanishes by successive leaf deletion, over $\mathbb Z/q$ as
+well as over $\mathbb Z$. Lift the fundamental-circuit coefficients
+to integers and sum the corresponding integer circuits. This lifts
+$y$. If two lifts differ by $qw$ coordinatewise, their boundaries
+give $qD_{G'}w=0$ in the torsion-free integer vertex group, so
+$D_{G'}w=0$. The converse is immediate.
+
+For the last assertion, orient each nonzero edge according to the
+sign of the integer circulation and give it multiplicity equal to
+the absolute coefficient. Incoming and outgoing multiplicities
+balance at each vertex. Following edges produces a directed circuit;
+extract a simple one and subtract its unit multiplicities. The
+remaining flow is balanced, and its total multiplicity has decreased.
+Iteration terminates and gives the asserted conformal decomposition.
+
+**Theorem 37.2 (Exact weighted nearest-lift certificate).** A lift
+$z\in\mathcal L_q(y)$ minimizes $E_b$ if and only if every signed
+simple circuit satisfies
+
+$$
+\bigl|2\langle z-b,C\rangle_R\bigr|\le q\ell_R(C).
+\tag{37.2}
+$$
+
+The minimum is unique exactly when all these inequalities are strict.
+For two distinct minima $z,z'$, the circulation $(z'-z)/q$ has every
+coordinate in $\{0,1,-1\}$ and is a conformal sum of edge-disjoint
+simple circuits. Each circuit, oriented toward $z'$, satisfies
+$2\langle z-b,C\rangle_R=-q\ell_R(C)$. Conversely, adding $q$
+times any nonempty edge-disjoint collection of signed simple circuits
+with this equality produces a distinct minimum.
+
+Proof. The lift set is nonempty by Lemma 37.1. Positive weights make
+each bounded energy sublevel contain only finitely many integer
+vectors, so a minimum exists. Comparing $z$ with $z+qC$ gives
+
+$$
+E_b(z+qC)-E_b(z)
+ =2q\langle z-b,C\rangle_R+q^2\ell_R(C).
+\tag{37.3}
+$$
+
+Comparison with both signs of $C$ proves necessity of (37.2).
+For sufficiency, write an arbitrary integer circulation as a
+conformal sum $w=\sum_{j=1}^h C_j$. On each edge,
+$\sum_j(C_j)_e^2=|w_e|\le w_e^2$. Therefore
+
+$$
+\begin{aligned}
+E_b(z+qw)-E_b(z)
+ &=2q\langle z-b,w\rangle_R+q^2\sum_e\rho_ew_e^2\\
+ &\ge\sum_{j=1}^h
+   \left(2q\langle z-b,C_j\rangle_R+q^2\ell_R(C_j)\right)
+ \ge0.
+\end{aligned}
+\tag{37.4}
+$$
+
+If all inequalities are strict, every nonzero $w$ has at least one
+circuit and gives a strictly positive last sum. If one inequality
+is an equality at a minimum, one sign of $qC$ gives a distinct lift
+of the same energy by (37.3). Finally, equality in (37.4) forces
+$w_e^2=|w_e|$ on every edge, since every $\rho_e$ is positive, and
+forces every circuit summand to have zero energy increment. Thus
+the coefficients of $w$ are $0,1,-1$ and its conformal circuits
+are edge-disjoint. For an edge-disjoint collection the first
+inequality in (37.4) is itself an equality, proving the converse
+description of all ties.
+
+**Proposition 37.3 (Graph Hodge dependence and the fixed CSS class).**
+Let $P_R$ be the real $R$-orthogonal projection onto
+$\ker D_{G'}$. For every real circulation $z$,
+
+$$
+E_b(z)=\|z-P_Rb\|_R^2+\|b-P_Rb\|_R^2.
+\tag{37.5}
+$$
+
+Replacing $b$ by $P_Rb$ leaves (37.2) unchanged. On the native
+complex $X$, all integral lifts of a single complete residue word
+have the same ambient mod-$q$ CSS class.
+
+Proof. The vector $b-P_Rb$ is orthogonal to every real circulation,
+so expansion of the square proves (37.5), and pairing it with $C$
+proves the certificate assertion. More explicitly,
+
+$$
+(\ker D_{G'})^{\perp_R}=R^{-1}\operatorname{im}D_{G'}^{\mathsf T}.
+\tag{37.6}
+$$
+
+Inclusion follows by pairing $R^{-1}D_{G'}^{\mathsf T}v$ with a
+cycle; equality follows by comparing dimensions using rank-nullity.
+For the CSS assertion, two integral lifts differ by $qw$ by Lemma
+37.1. Their extensions to $X$ are identical as mod-$q$ chains and
+hence represent the same homology class, which is the logical-$Z$
+label in Proposition 30.2.
+
+Thus (37.5) is the weighted cycle/gradient decomposition of the mask
+graph, with its literal edge weights. The nearest-lift problem
+optimizes within one CSS class subject to the stronger constraint
+of a full residue word. The circuit proof is an application of
+integer flow optimality; it asserts neither a new general lattice
+theorem nor a polynomial bit-complexity bound for this optimization.
+
+## 38. The exact minimum separation: 288 versus 9
+
+Return to the unchanged five-row mask of §36 and use unit physical
+edge weights and $b=0$. Define an integer edge vector $f$ by its
+$U$ path coefficients in row order:
+
+$$
+(f_{U_{ab}},f_{U_{ac}},f_{U_{cb}},f_{U_{ad}},f_{U_{db}})
+ =(2,3,3,4,4).
+\tag{38.1}
+$$
+
+All $P,L,Q$ coefficients and all vertical coefficients are zero.
+Each displayed coefficient occurs on four distinct segments.
+The boundary is $-9$ at $a^+$ and $+9$ at $b^+$, and is zero
+elsewhere. Hence $y=f\bmod9$ is a residue circulation. The vector
+$f$ uses the unique centered representative in $[-4,4]$ at every
+coordinate, but is not an integer circulation. Its energy is
+
+$$
+\|f\|^2=4\cdot2^2+8\cdot3^2+8\cdot4^2=216.
+\tag{38.2}
+$$
+
+Let $z_*$ have $U$ coefficients $(2,3,3,-5,-5)$ in the same order
+and all other coefficients zero. The branch totals $2,3,-5$ sum
+to zero. Since $S=T$ here, both $DT$ and $DS$ vanish and the actual
+verticals have coefficient zero. Directly,
+
+$$
+\begin{aligned}
+z_*\bmod9&=y,& H(z_*)&=2+2\cdot3-2\cdot5=-2,\\
+3H(z_*)&\equiv3\pmod9,&
+\|z_*\|^2&=4\cdot2^2+8\cdot3^2+8\cdot5^2=288.
+\end{aligned}
+\tag{38.3}
+$$
+
+**Theorem 38.1 (A unique nearest fiber inside a cheaper nonzero class).**
+For this complete residue circulation $y$,
+
+$$
+\begin{aligned}
+\min_{z\in\mathcal L_9(y)}\|z\|^2&=288,
+       &&\text{with unique minimizer }z_*,\\
+\min_{\substack{z\in\mathbb Z^{E(G)},\ D_Gz=0\\
+                  [i(z)\bmod9]=3[u]}}\|z\|^2&=9.
+\end{aligned}
+\tag{38.4}
+$$
+
+Both minima concern integer currents supported on the original mask.
+The class $3[u]$ is nonzero of order three. The difference of the
+minima is exactly $279$, and their ratio is exactly $32$.
+
+Proof. Every lift of $y$ can be written $f+9w$, where $w$ is an
+integer edge vector whose boundary is $+1$ at $a^+$ and $-1$ at
+$b^+$. For a coordinate with centered value $h\in\{0,2,3,4\}$,
+
+$$
+\begin{aligned}
+(h+9w_e)^2-h^2
+ &=18hw_e+81w_e^2\\
+ &\ge(81+18h)\max(w_e,0)
+       +(81-18h)\max(-w_e,0).
+\end{aligned}
+\tag{38.5}
+$$
+
+Equality holds exactly for $|w_e|\le1$. Interpret the last line as
+a directed cost: a positive correction follows the edge at cost
+$81+18h$, and a negative correction reverses it at cost $81-18h$.
+All costs are strictly positive. The per-segment reverse-$U$ costs
+on $B_0,B_1,B_2$ are respectively $45,27,9$. A segment on which
+$f$ is zero costs $81$ in either direction; a forward-$U$ segment
+costs at least $117$.
+
+Orient the support of $w$ by its sign, with multiplicities $|w_e|$.
+It contains a directed path from $b^+$ to $a^+$. Indeed, otherwise
+the set reachable from $b^+$ has no outgoing positive-multiplicity
+edge and excludes $a^+$, contradicting its net outflow of one.
+Subtract a simple such path. The remaining multiplicities balance
+at every vertex and decompose into directed circuits by Lemma 37.1.
+Their costs are positive. The total cost is therefore at least the
+least directed $b^+$-to-$a^+$ path cost, with equality requiring a
+least path alone and no circuits.
+
+The reverse $U$ path along $B_2$ has eight segments of cost nine,
+for total $72$. Any competitor using a zero-$f$ segment already
+costs at least $81$, and one using a forward-$U$ segment costs at
+least $117$. A path using only reverse-$U$ segments must follow one
+complete branch, since the interiors are private and the detours
+meet only at the branch endpoints. The three costs are
+$4\cdot45=180$, $8\cdot27=216$ and $8\cdot9=72$.
+Thus the least path is unique. Setting $w=-1$ on precisely the
+eight $U$ segments of $B_2$ and zero elsewhere gives $z_*$ and
+attains equality in every instance of (38.5). Its energy is
+$216+72=288$. Any other correction has strictly greater energy.
+
+For the second minimum, first note that the mask girth is nine.
+A simple circuit without verticals lies in one layer. After private
+paths are suppressed, it either uses the two parallel paths of one
+row, costing $4+5=9$, or uses a source circuit, costing at least
+three rows of four segments, hence at least twelve. A circuit using
+verticals uses at least two. Between successive verticals it joins
+distinct source vertices within a layer, so there are at least two
+horizontal portions of length at least four. Its length is at least
+ten. By Lemma 37.1 a nonzero integer circulation contains a simple
+circuit in its support. Every nonzero integer edge contributes at
+least one to the squared norm, giving energy at least nine.
+
+A current in class $3[u]$ is nonzero. Conversely, on any single
+row take $U_e=1,P_e=-1$ and every other coefficient zero. It has
+$T=S=0$, no vertical component, gain one and class $3[u]$ by
+(36.2). Its energy is $4+5=9$, attaining the bound.
+
+Finally, every lift of $y$ has $H\equiv7\pmod9$, so its class is
+$3H[u]=3[u]$. The unit connector attaining energy nine has this
+same class but does not reduce to the full word $y$. This proves
+both minima and the asserted exact separation.
+
+The length-eight correction is cheaper than the length-four shared
+route because the residue marginal costs differ. The infeasible
+energy $216$ is the coordinatewise rounding value, not a competing
+circulation minimum. Equation (38.4) does not minimize over arbitrary
+ambient representatives or assert a largest ratio over other fibers,
+weights, primes or precisions.
+
+## 39. A local modular Hodge response preserving the actual CSS class
+
+Use the actual integer simplicial boundary matrices of the same $X$:
+
+$$
+B_1:C_1(X;\mathbb Z)\longrightarrow C_0(X;\mathbb Z),\qquad
+B_2:C_2(X;\mathbb Z)\longrightarrow C_1(X;\mathbb Z),\qquad
+B_1B_2=0.
+\tag{39.1}
+$$
+
+With unit simplex metrics, for any prime $p$ and $k\ge1$ put
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1\quad\text{over }\mathbb Z/p^k.
+\tag{39.2}
+$$
+
+For a residue mask current $z$, the specified target is the full
+ambient edge vector $A_p i(z)$, where $i$ extends $z$ by zero.
+The probes still read physical coordinates of $z$ on $G$; they do
+not directly probe response coordinates. The response is permitted
+to have nonzero coordinates outside the mask.
+
+**Theorem 39.1 (Local invertible response and transcript equivalence).**
+The modular operator $A_p$ is invertible, with
+
+$$
+A_p^{-1}=\sum_{j=0}^{k-1}(-p\Delta_1)^j.
+\tag{39.3}
+$$
+
+It preserves cycles and induces the identity on
+$H_1(X;\mathbb Z/p^k)$. Its forward edge output depends only on
+input edges sharing a vertex or a triangle with that edge. The
+inverse uses at most $k-1$ such adjacency steps. Exact recovery
+of $A_p i(z)$ from a physical-coordinate transcript is equivalent
+to exact recovery of $z$, with no additional probes. This
+equivalence holds for each static substituted word and private seed.
+
+Proof. Multiplying the series in (39.3) by $I+p\Delta_1$ gives
+$I-(-p\Delta_1)^k=I$ modulo $p^k$, in both orders. This includes
+$p=2$ and $k=1$ and uses no division or spectral hypothesis.
+The chain identity gives
+
+$$
+B_1\Delta_1=B_1B_1^{\mathsf T}B_1.
+\tag{39.4}
+$$
+
+Hence $\Delta_1$ preserves cycles. For a cycle $x$,
+
+$$
+A_px-x=pB_2B_2^{\mathsf T}x
+       =B_2(pB_2^{\mathsf T}x),
+\tag{39.5}
+$$
+
+an actual boundary over the residue ring. In particular $A_p$ maps
+boundaries to boundaries and acts as the identity on homology. The
+inverse polynomial also preserves cycles; applying the identity
+$[A_px]=[x]$ to $x=A_p^{-1}y$ shows that the inverse preserves their
+classes as well.
+
+An entry of $B_1^{\mathsf T}B_1$ can couple only edges meeting a
+common vertex. An entry of $B_2B_2^{\mathsf T}$ can couple only
+edges contained in a common triangle. Matrix powers expand into
+walks in this adjacency relation, which proves both locality claims.
+All matrices use the existing simplices. The bounded simplex
+incidence supplied by Theorems 5 and 15.1 is retained; no check,
+long edge or new face is added. The inverse radius is allowed to
+depend on $k$.
+
+Knowing $z$, compute $A_pi(z)$ by (39.2). Knowing the full response,
+apply (39.3) and restrict to the mask to recover $z$. Both operations
+are deterministic postprocessing. Thus distinct mask residue currents
+give distinct response targets, and the same transcript determines
+one target exactly when it determines the other. Applying these
+operations after a successful readout preserves its query set,
+static-error guarantee and seed-by-seed success.
+
+**Corollary 39.2 (Different local responses in one nonzero class).**
+On the nine-level specialization, the residue of $z_*$ and the unit
+connector from Theorem 38.1 have different $A_3i(z)$ responses and
+the same response class $3[u]$. Here
+$A_3^{-1}=I-3\Delta_1$ modulo nine.
+
+Proof. The two residue mask currents differ, and $i$ is injective
+on edge chains. Invertibility of $A_3$ preserves this difference.
+Their classes are both $3[u]$ by Theorem 38.1 and remain so by
+(39.5). The inverse formula is (39.3) at $p=3,k=2$.
+
+This observable is a full, current-dependent modular vector. It is
+not a scalar heat return, an ambient harmonic projection or a real
+heat-semigroup observation. Indeed (36.2) gives
+$H_1(X;\mathbb R)=0$: tensoring the finite cyclic integral homology
+with $\mathbb R$ gives zero, and $H_0(X;\mathbb Z)$ is free. If a
+real cycle $x$ is ambient harmonic, write $x=B_2v$; then
+$B_2^{\mathsf T}x=0$ implies
+$\|x\|^2=\langle v,B_2^{\mathsf T}x\rangle=0$. Thus no nonzero
+ambient real harmonic cycle is supplied by the torsion class.
+The graph projection in (37.5) and the modular response in (39.2)
+are different operations. Keeping a connection and conductances
+fixed also keeps their transport and connection-heat data fixed
+across these current witnesses, as already noted in §30.2.
+
+## 40. Exact fixed full-current readout at a fixed stretch
+
+For this section let $J$ be any finite simple source graph with
+$m\ge1$ edges and minimum vertex-cover size $\nu(J)$. Orient its
+edges arbitrarily. Construct the physical mask with path lengths
+$(s,s+1,s,s+1)$, $s\ge1$, and the single actual vertical at every
+source vertex. The reply ring is $\mathbb Z/q$, $q\ge2$; it need
+not be a field. A fixed query set contains distinct physical edges.
+The input and full word, differing on at most $\tau$ coordinates,
+are fixed before any private seed, as in the physical model.
+
+**Lemma 40.1 (All-circuit distance for the full current).** For a
+fixed physical set $S$, the minimum projected distance between
+distinct residue currents is
+
+$$
+\delta_{\rm cur}(S)=\min_{C\text{ simple mask circuit}}|C\cap S|.
+\tag{40.1}
+$$
+
+The set $S$ recovers the full residue current under $\tau$ static
+substitutions exactly when $\delta_{\rm cur}(S)\ge2\tau+1$.
+
+Proof. A nonzero residue circulation cannot have forest support:
+leaf deletion would make every coefficient zero over any ring.
+Thus its nonzero support contains a simple circuit, whose queried
+edges are contained in the support of the projected current.
+Conversely, a signed unit circuit is an integral circulation and
+remains nonzero modulo every $q\ge2$. Comparing it with zero gives
+the reverse inequality in (40.1). Lemma 37.1 ensures that every
+residue current considered here is an allowed integral input modulo
+$q$; its proof does not require $q$ to be a prime power.
+
+If the distance is at least $2\tau+1$, the Hamming triangle
+inequality prevents two different currents from being compatible
+with the same queried word within $\tau$ substitutions. The true
+current is compatible, so this defines an exact decoder, with no
+efficiency assertion. If two projected words differ on at most
+$2\tau$ positions, split those positions into two sets of size at
+most $\tau$ and choose a common queried word agreeing with one or
+the other input on the two parts. Complete it honestly outside $S$
+for each input. Both full substituted words are static and valid,
+and their queried transcripts coincide. This proves necessity.
+
+**Theorem 40.2 (The exact fixed full-current count).** With geometry
+held fixed and $1\le\tau\le s$, the minimum fixed number of
+physical queries for the full residue current is
+
+$$
+F_\tau=2m(2\tau+1)+\nu(J).
+\tag{40.2}
+$$
+
+For $q=p^k$, this is also the minimum for the full response
+$A_pi(z)$ of §39 on a retained native simplicial realization.
+For $\tau>s$ neither target is recoverable even from the complete
+physical word. The same minima apply to zero-error randomized fixed
+readouts with uniform almost-sure hard caps.
+
+Proof. Put $K=2\tau+1$. In each row, the upper connector $U-P$
+and lower connector $Q-L$ are disjoint unit circuits. Lemma 40.1
+requires at least $K$ queried segments on each, hence at least
+$2mK$ horizontal queries. Let $W$ be the set of source vertices
+whose actual vertical is queried, and let $u(W)$ count the source
+edges with neither endpoint in $W$.
+
+For an uncovered row, each of its four upper/lower path-pair
+rectangles must have at least $K$ horizontal hits, since neither
+endpoint vertical is queried. That row requires at least $2K+1$
+horizontal hits. Otherwise its two connector sums must each equal
+$K$; in each layer one path then has at most $\tau$ hits because
+$K$ is odd. The rectangle using those two paths has at most
+$2\tau$ hits, contradicting Lemma 40.1. Consequently every valid
+set has size at least
+
+$$
+2mK+|W|+u(W)\ \ge\ 2mK+\nu(J).
+\tag{40.3}
+$$
+
+To obtain the last inequality, add to $W$ one endpoint of every
+uncovered edge; the resulting vertex cover has size at most
+$|W|+u(W)$.
+
+For an achieving set, on every row query respectively
+$\tau,\tau+1,\tau,\tau+1$ actual segments of $U,P,L,Q$, and query
+the verticals of a minimum vertex cover. These counts fit the
+unchanged paths because $\tau\le s$. Consider a nonzero residue
+circulation difference and use (36.1). If its source total $T$ is
+nonzero, its nonzero source support has no degree-one vertex by
+conservation, so it contains a source circuit. Simplicity forces
+at least three active rows. Each contributes at least $\tau$
+horizontal hits, giving $3\tau\ge2\tau+1$.
+
+If $T=0$, every active row has at least two nonzero paths. Three
+or more paths give at least $3\tau+1$ hits. Two give at least
+$2\tau+1$, except for the pair $U,L$, which gives $2\tau$.
+Two active rows already give $4\tau\ge2\tau+1$. The only remaining
+case is a single active row with opposite nonzero $U,L$ values.
+Here $S=U$ on that row, so (36.1) makes both endpoint vertical
+coefficients nonzero. The vertex cover queries at least one of
+them and supplies the final hit. Lemma 40.1 proves sufficiency and
+(40.2). Isolated source vertices carry zero vertical current and
+affect none of the arguments.
+
+If $\tau>s$, a single-layer unit connector has complete support
+$2s+1\le2\tau$. Its honest full word and that of zero admit a
+common full substituted word by the same split construction.
+Theorem 39.1 transfers all these statements to the full response.
+
+For a randomized fixed scheme, there are finitely many residue
+currents and full static substituted words. Intersect their
+probability-one correctness and hard-cap events. A seed in that
+intersection gives a deterministic fixed query set correct on all
+these inputs with the same cap, and hence obeys (40.3). The
+deterministic construction attains the bound. This seed argument
+does not turn (40.2) into a lower bound for adaptive policies.
+
+## 41. Exact comparison with the supported CSS label
+
+Suppose the nontrivial supported logical-$Z$ label is
+$cH[u]\in\mathbb Z/g[u]$, with
+$r=g/\gcd(g,c)>1$, and $r\mid q$. These are precisely the
+conditions of Proposition 30.2 and Theorems 33.1–34.1 when
+the physical reply modulus is $q$. Two gains give the same label
+exactly when their difference is divisible by $r$: writing
+$g=d_0r,c=d_0c_0$ with $\gcd(c_0,r)=1$ reduces
+$g\mid c(H-H')$ to $r\mid H-H'$. Thus recovering the label is
+equivalent to recovering $H\bmod r$. In the example,
+$g=q=9,c=3,r=3$.
+
+**Proposition 41.1 (The existing CSS counts in the same query model).**
+On the fixed stretched geometry of §40, the supported CSS label
+has exact minimum fixed readout size
+
+$$
+C_\tau=
+\begin{cases}
+2m(2\tau+1),&0\le\tau<s,\\
+2m(2s+1)+\nu(J),&\tau=s.
+\end{cases}
+\tag{41.1}
+$$
+
+For $\tau>s$ it is not recoverable. These are the label counts of
+Theorem 33.1, and Theorem 34.1 gives the same numerical retained
+coordinate counts in its separate mixed quantum error/erasure model.
+
+Proof. To spell out the reduction, take a residue current difference
+whose gain modulo $r$ is nonzero. Use a spanning forest of its
+nonzero support and eliminate its nonforest coefficients by
+fundamental circuits, as in Lemma 37.1. This expresses the difference
+as a residue linear combination of simple circuits within that
+support. Since $r\mid q$, reduction of coefficients to $\mathbb Z/r$
+is well-defined. At least one circuit has nonzero gain modulo $r$.
+Conversely every such unit circuit is an allowed difference against
+zero with a different label. The label distance is therefore the
+minimum of $|C\cap S|$ over nonzero-gain simple circuits, and the
+static distance threshold is $2\tau+1$ by the split argument in
+Lemma 40.1. This is exactly Theorem 32.1 in the present notation.
+
+Both single-layer connectors on every row have gain $1$ up to sign,
+so each needs $K=2\tau+1$ hits. This gives the lower bound $2mK$.
+At $\tau=s$, these connector constraints require every horizontal
+segment. The rectangle using $U,L$ and the actual endpoint
+verticals has gain one and $2s$ horizontals; at least one endpoint
+vertical must be queried. Thus the queried verticals form a vertex
+cover, giving the second lower bound. A unit connector also proves
+impossibility for $\tau>s$.
+
+At $\tau=0$, query one segment of every $U$ and $Q$, whose replies
+sum to $H\bmod r$. For $1\le\tau<s$, query respectively
+$\tau,\tau+1,\tau+1,\tau$ segments of $U,P,L,Q$, without verticals.
+The counts fit since $\tau+1\le s$. If a residue difference has
+nonzero $T$, at least three rows are active and give at least
+$3\tau\ge2\tau+1$ hits. If $T=0$ and the gain is nonzero, some
+row has nonzero gain modulo $r$ and at least two nonzero paths.
+For exactly two, the coefficients are opposite; nonzero row gain
+forces one path in $\{U,Q\}$ and the other in $\{P,L\}$.
+Their query counts sum to $2\tau+1$. Three or more paths cost at
+least $3\tau+1$. Hence this set has the required label distance.
+At $\tau=s$, the set of Theorem 40.2 recovers the entire current
+and therefore the label. This proves both upper bounds. The finite
+seed intersection from Theorem 40.2 proves the same lower bounds
+for zero-error randomized fixed readouts.
+
+The quantum statement quoted here is the already established
+Theorem 34.1: its distance applies to the nontrivial supported
+logical-$Z$ quotient, with the supported logical-$X$ quotient
+trivial, and to Knill–Laflamme products supported on the erased
+part plus at most $2\tau$ retained coordinates. The classical
+full-current target and the vector $A_pi(z)$ introduce no additional
+quantum recovery requirement.
+
+**Corollary 41.2 (Exact numbers on the native stretch-four core).**
+For $q=9$, nine-level qudits and the unchanged $94$-edge mask,
+the exact fixed query minima are as follows.
+
+| Static substitutions $\tau$ | Full residue current | Full modular Hodge response | Supported CSS label |
+| --- | --- | --- | --- |
+| $0$ | $17$ | $17$ | $10$ |
+| $1$ | $32$ | $32$ | $30$ |
+| $2$ | $52$ | $52$ | $50$ |
+| $3$ | $72$ | $72$ | $70$ |
+| $4$ | $92$ | $92$ | $92$ |
+
+For $\tau>4$ all three targets are unrecoverable even from the full
+word. For $\tau=1,2,3$ the extra cost for the full current or its
+class-preserving response is exactly two queries.
+
+Proof. Here $m=5$ and $\nu(J)=2$. The pair $\{a,b\}$ covers all
+five source edges, and no single vertex does. Equations (40.2)
+and (41.1) give the positive-radius entries and the CSS entry at
+zero. For the full current at zero errors, the unqueried graph must
+be a forest: an unqueried unit circuit would be indistinguishable
+from zero. Conversely, if the unqueried graph is a forest, the
+difference of two currents agreeing on the queried edges vanishes
+by leaf deletion. A forest on the $78$ physical vertices has at
+most $77$ edges, and a spanning tree attains this because the mask
+is connected. The minimum is therefore $94-77=17$. Theorem 39.1
+gives the response column, including the zero-error entry.
+
+The gain-zero rectangles explain why the first three positive-radius
+gaps do not contradict optimal CSS readout. In the CSS-achieving
+set, $U,Q$ each have $\tau$ hits. Their rectangle on a single row,
+with no verticals queried, has $2\tau$ hits and gain $1-1=0$.
+It changes the full current and hence the modular response while
+preserving the label. The analogous $P,L$ rectangle also has gain
+zero. In contrast, for the full-current set the low-count pair is
+$U,L$ and its missing hit is supplied by the source vertex cover.
+All these witnesses use existing segments and the shared physical
+verticals. No repeated probe or replicated vertical is used.
+
+## 42. Sources, exact replay and remaining scope
+
+The mathematical source for §§36–41 is the supplied English
+`proof.txt`, SHA-256
+`8c550069d624978d750c48f3d88dece6aaa73a968b2f0c00c5c446d631e01620`.
+This append reorganizes its ordinary proofs without changing the
+mask or the comparison targets. The canonical baseline is
+[SHARED_EDGE_THETA_SMITH_READOUTS.md at the pinned Theory commit](https://github.com/the-omega-institute/trureturing-source-theories/blob/fd2b9512d8ca51461b0de77028f425d2d278c5bc/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md),
+whose exact blob ends in §35 and the append anchor. Its SHA-256 is
+`a1e3c84bc61fc395f56a3a5b2d24a1b7b244b1fc244e44a6494c71f708f55e7c`.
+The related comparison source is
+[SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md at the same commit](https://github.com/the-omega-institute/trureturing-source-theories/blob/fd2b9512d8ca51461b0de77028f425d2d278c5bc/docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md).
+Its SHA-256 is
+`f8a82c24760bfd2ee920f3d3aeda2f1df17e6a20bd4544916a2f64571e28172e`.
+
+Theorem 5, Theorem 15.1 and Proposition 30.2 supply the same-complex
+integral inclusion and CSS interpretation. Theorem 32.1 and
+Proposition 32.2 already supply the nonzero-gain circuit distance,
+its shortest-path computation and a compatible-current decoder for
+fixed error radius. Theorems 33.1 and 34.1 supply the label and
+mixed quantum counts. They are antecedents, not new results of this
+append. Theorem 40.2 extends the full-current assertion of Theorem 2
+below maximal radius; its maximal-radius vertex-cover formula
+deliberately agrees with that theorem.
+
+The weighted certificate is elementary graphical integer-flow
+optimality, proved here in the precise integral fiber used by the
+example. The concrete separation is the unique energy-$288$ fiber
+inside a nonzero native CSS class with energy minimum nine. The
+additional transfer is the explicit local prime-power response on
+the actual simplicial chain complex. This is an assessment against
+the cited pinned sources, not a literature-wide novelty claim.
+
+In the comparison manuscript, Proposition 24.2 concerns compatible
+lifts of flat additive characters and a different permutation lift;
+it is not an obstruction to lifting graph currents or to optimizing
+their integer energy. Its Theorem 24.1 concerns a one-face variant,
+and Theorem 25.1 treats unchanged flat $A_5$ transport sets across
+that addition and a faithful transitive product-action supplement.
+Here the face list is fixed and no face is added. Those transport
+statements are not a full-current Hodge-readout theorem, and the
+present argument adds no permutation-cocycle stability or detector
+sheet-count conclusion.
+
+The existing `verify.py`, SHA-256
+`3751632a9a126ea40c9b5a283485db9fee11d2a39a0852f682efe011ede5048e`,
+is replayed by `python3 -I -B verify.py` in the companion research
+directory. It reads exact local pinned Git blobs using
+`GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`. Besides the Theory pin,
+it checks the main manifest at
+`742ddded4d3a421f428407c0f2f931f562c81429`, which records Mathlib
+`56a005855ea17e0b0958f73ec801ae140b0a1679`. No Mathlib theorem or
+build is used in these proofs.
+
+The exact replay constructs the $94$-edge, $78$-vertex graph and
+checks integer and mod-nine boundaries, gains, energies and the
+unique directed correction of cost $72$. It enumerates all $1,566$
+unoriented simple mask circuits, verifies girth nine and nonzero-class
+girth nine, and finds
+
+$$
+\min_C\left(9|C|-2|\langle z_*,C\rangle|\right)=12>0.
+\tag{42.1}
+$$
+
+This is finite corroboration of the strict certificate at $z_*$.
+For radii one through four the displayed full-current and CSS sets
+have distances respectively $3,5,7,9$ for their intended targets.
+The CSS-achieving sets have all-current distances $2,4,6,9$.
+The universal lower bounds, weighted certificate and modular Hodge
+identities follow from the ordinary proofs above, not from sampling
+these finite cases. The replay does not assemble the full ambient
+Hodge matrix or reconstruct $X$ numerically; (39.1)–(39.5) use the
+actual simplicial chain identity of the retained realization.
+
+The exact adaptive hard cap for the full current or this response at
+$s=4$ and $\tau=1,2,3$ remains open in this append. The fixed gap of
+two does not settle it. The largest possible nearest-fiber/class
+energy ratio as primes and precisions vary, and general weighted
+nearest-lift bit complexity, also remain unsettled. ## 追加锚（本行以下为增补区）

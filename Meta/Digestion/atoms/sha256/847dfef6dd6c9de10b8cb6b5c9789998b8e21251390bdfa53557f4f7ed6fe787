@@ -1,0 +1,33 @@
+**Lemma 40.1 (All-circuit distance for the full current).** For a
+fixed physical set $S$, the minimum projected distance between
+distinct residue currents is
+
+$$
+\delta_{\rm cur}(S)=\min_{C\text{ simple mask circuit}}|C\cap S|.
+\tag{40.1}
+$$
+
+The set $S$ recovers the full residue current under $\tau$ static
+substitutions exactly when $\delta_{\rm cur}(S)\ge2\tau+1$.
+
+Proof. A nonzero residue circulation cannot have forest support:
+leaf deletion would make every coefficient zero over any ring.
+Thus its nonzero support contains a simple circuit, whose queried
+edges are contained in the support of the projected current.
+Conversely, a signed unit circuit is an integral circulation and
+remains nonzero modulo every $q\ge2$. Comparing it with zero gives
+the reverse inequality in (40.1). Lemma 37.1 ensures that every
+residue current considered here is an allowed integral input modulo
+$q$; its proof does not require $q$ to be a prime power.
+
+If the distance is at least $2\tau+1$, the Hamming triangle
+inequality prevents two different currents from being compatible
+with the same queried word within $\tau$ substitutions. The true
+current is compatible, so this defines an exact decoder, with no
+efficiency assertion. If two projected words differ on at most
+$2\tau$ positions, split those positions into two sets of size at
+most $\tau$ and choose a common queried word agreeing with one or
+the other input on the two parts. Complete it honestly outside $S$
+for each input. Both full substituted words are static and valid,
+and their queried transcripts coincide. This proves necessity.
+

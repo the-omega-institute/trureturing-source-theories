@@ -1,0 +1,22 @@
+## 37. A weighted certificate for every nearest lift and every tie
+
+Let $G'$ be a finite oriented graph with incidence $D_{G'}$, let
+$q=p^k$ for a prime $p$ and $k\ge1$, and let
+$y\in\ker(D_{G'}\bmod q)$. Give each physical edge a real weight
+$\rho_e>0$, put $R=\operatorname{diag}(\rho_e)$, and fix a real
+edge vector $b$. Define
+
+$$
+\begin{aligned}
+\mathcal L_q(y)&=\{z\in\mathbb Z^{E(G')}:D_{G'}z=0,
+                                      \ z\bmod q=y\},\\
+\langle v,w\rangle_R&=\sum_e\rho_ev_ew_e,\qquad
+E_b(z)=\|z-b\|_R^2.
+\end{aligned}
+\tag{37.1}
+$$
+
+Here and below a signed simple circuit denotes its integer unit
+circulation $C$, with coordinates $0,1,-1$. Write
+$\ell_R(C)=\sum_{e\in C}\rho_e$.
+

@@ -1,0 +1,38 @@
+## 38. The exact minimum separation: 288 versus 9
+
+Return to the unchanged five-row mask of §36 and use unit physical
+edge weights and $b=0$. Define an integer edge vector $f$ by its
+$U$ path coefficients in row order:
+
+$$
+(f_{U_{ab}},f_{U_{ac}},f_{U_{cb}},f_{U_{ad}},f_{U_{db}})
+ =(2,3,3,4,4).
+\tag{38.1}
+$$
+
+All $P,L,Q$ coefficients and all vertical coefficients are zero.
+Each displayed coefficient occurs on four distinct segments.
+The boundary is $-9$ at $a^+$ and $+9$ at $b^+$, and is zero
+elsewhere. Hence $y=f\bmod9$ is a residue circulation. The vector
+$f$ uses the unique centered representative in $[-4,4]$ at every
+coordinate, but is not an integer circulation. Its energy is
+
+$$
+\|f\|^2=4\cdot2^2+8\cdot3^2+8\cdot4^2=216.
+\tag{38.2}
+$$
+
+Let $z_*$ have $U$ coefficients $(2,3,3,-5,-5)$ in the same order
+and all other coefficients zero. The branch totals $2,3,-5$ sum
+to zero. Since $S=T$ here, both $DT$ and $DS$ vanish and the actual
+verticals have coefficient zero. Directly,
+
+$$
+\begin{aligned}
+z_*\bmod9&=y,& H(z_*)&=2+2\cdot3-2\cdot5=-2,\\
+3H(z_*)&\equiv3\pmod9,&
+\|z_*\|^2&=4\cdot2^2+8\cdot3^2+8\cdot5^2=288.
+\end{aligned}
+\tag{38.3}
+$$
+

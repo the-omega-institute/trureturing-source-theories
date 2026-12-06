@@ -1,0 +1,11 @@
+## 40. Exact fixed full-current readout at a fixed stretch
+
+For this section let $J$ be any finite simple source graph with
+$m\ge1$ edges and minimum vertex-cover size $\nu(J)$. Orient its
+edges arbitrarily. Construct the physical mask with path lengths
+$(s,s+1,s,s+1)$, $s\ge1$, and the single actual vertical at every
+source vertex. The reply ring is $\mathbb Z/q$, $q\ge2$; it need
+not be a field. A fixed query set contains distinct physical edges.
+The input and full word, differing on at most $\tau$ coordinates,
+are fixed before any private seed, as in the physical model.
+

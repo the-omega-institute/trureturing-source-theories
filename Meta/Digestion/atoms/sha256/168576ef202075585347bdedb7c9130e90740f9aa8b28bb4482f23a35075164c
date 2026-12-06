@@ -1,0 +1,25 @@
+**Corollary 39.2 (Different local responses in one nonzero class).**
+On the nine-level specialization, the residue of $z_*$ and the unit
+connector from Theorem 38.1 have different $A_3i(z)$ responses and
+the same response class $3[u]$. Here
+$A_3^{-1}=I-3\Delta_1$ modulo nine.
+
+Proof. The two residue mask currents differ, and $i$ is injective
+on edge chains. Invertibility of $A_3$ preserves this difference.
+Their classes are both $3[u]$ by Theorem 38.1 and remain so by
+(39.5). The inverse formula is (39.3) at $p=3,k=2$.
+
+This observable is a full, current-dependent modular vector. It is
+not a scalar heat return, an ambient harmonic projection or a real
+heat-semigroup observation. Indeed (36.2) gives
+$H_1(X;\mathbb R)=0$: tensoring the finite cyclic integral homology
+with $\mathbb R$ gives zero, and $H_0(X;\mathbb Z)$ is free. If a
+real cycle $x$ is ambient harmonic, write $x=B_2v$; then
+$B_2^{\mathsf T}x=0$ implies
+$\|x\|^2=\langle v,B_2^{\mathsf T}x\rangle=0$. Thus no nonzero
+ambient real harmonic cycle is supplied by the torsion class.
+The graph projection in (37.5) and the modular response in (39.2)
+are different operations. Keeping a connection and conductances
+fixed also keeps their transport and connection-heat data fixed
+across these current witnesses, as already noted in §30.2.
+

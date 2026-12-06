@@ -1,0 +1,25 @@
+## 39. A local modular Hodge response preserving the actual CSS class
+
+Use the actual integer simplicial boundary matrices of the same $X$:
+
+$$
+B_1:C_1(X;\mathbb Z)\longrightarrow C_0(X;\mathbb Z),\qquad
+B_2:C_2(X;\mathbb Z)\longrightarrow C_1(X;\mathbb Z),\qquad
+B_1B_2=0.
+\tag{39.1}
+$$
+
+With unit simplex metrics, for any prime $p$ and $k\ge1$ put
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1\quad\text{over }\mathbb Z/p^k.
+\tag{39.2}
+$$
+
+For a residue mask current $z$, the specified target is the full
+ambient edge vector $A_p i(z)$, where $i$ extends $z$ by zero.
+The probes still read physical coordinates of $z$ on $G$; they do
+not directly probe response coordinates. The response is permitted
+to have nonzero coordinates outside the mask.
+

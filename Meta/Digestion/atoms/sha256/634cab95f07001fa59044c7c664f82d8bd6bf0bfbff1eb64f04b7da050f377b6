@@ -1,0 +1,63 @@
+**Proposition 41.1 (The existing CSS counts in the same query model).**
+On the fixed stretched geometry of §40, the supported CSS label
+has exact minimum fixed readout size
+
+$$
+C_\tau=
+\begin{cases}
+2m(2\tau+1),&0\le\tau<s,\\
+2m(2s+1)+\nu(J),&\tau=s.
+\end{cases}
+\tag{41.1}
+$$
+
+For $\tau>s$ it is not recoverable. These are the label counts of
+Theorem 33.1, and Theorem 34.1 gives the same numerical retained
+coordinate counts in its separate mixed quantum error/erasure model.
+
+Proof. To spell out the reduction, take a residue current difference
+whose gain modulo $r$ is nonzero. Use a spanning forest of its
+nonzero support and eliminate its nonforest coefficients by
+fundamental circuits, as in Lemma 37.1. This expresses the difference
+as a residue linear combination of simple circuits within that
+support. Since $r\mid q$, reduction of coefficients to $\mathbb Z/r$
+is well-defined. At least one circuit has nonzero gain modulo $r$.
+Conversely every such unit circuit is an allowed difference against
+zero with a different label. The label distance is therefore the
+minimum of $|C\cap S|$ over nonzero-gain simple circuits, and the
+static distance threshold is $2\tau+1$ by the split argument in
+Lemma 40.1. This is exactly Theorem 32.1 in the present notation.
+
+Both single-layer connectors on every row have gain $1$ up to sign,
+so each needs $K=2\tau+1$ hits. This gives the lower bound $2mK$.
+At $\tau=s$, these connector constraints require every horizontal
+segment. The rectangle using $U,L$ and the actual endpoint
+verticals has gain one and $2s$ horizontals; at least one endpoint
+vertical must be queried. Thus the queried verticals form a vertex
+cover, giving the second lower bound. A unit connector also proves
+impossibility for $\tau>s$.
+
+At $\tau=0$, query one segment of every $U$ and $Q$, whose replies
+sum to $H\bmod r$. For $1\le\tau<s$, query respectively
+$\tau,\tau+1,\tau+1,\tau$ segments of $U,P,L,Q$, without verticals.
+The counts fit since $\tau+1\le s$. If a residue difference has
+nonzero $T$, at least three rows are active and give at least
+$3\tau\ge2\tau+1$ hits. If $T=0$ and the gain is nonzero, some
+row has nonzero gain modulo $r$ and at least two nonzero paths.
+For exactly two, the coefficients are opposite; nonzero row gain
+forces one path in $\{U,Q\}$ and the other in $\{P,L\}$.
+Their query counts sum to $2\tau+1$. Three or more paths cost at
+least $3\tau+1$. Hence this set has the required label distance.
+At $\tau=s$, the set of Theorem 40.2 recovers the entire current
+and therefore the label. This proves both upper bounds. The finite
+seed intersection from Theorem 40.2 proves the same lower bounds
+for zero-error randomized fixed readouts.
+
+The quantum statement quoted here is the already established
+Theorem 34.1: its distance applies to the nontrivial supported
+logical-$Z$ quotient, with the supported logical-$X$ quotient
+trivial, and to Knill–Laflamme products supported on the erased
+part plus at most $2\tau$ retained coordinates. The classical
+full-current target and the vector $A_pi(z)$ introduce no additional
+quantum recovery requirement.
+

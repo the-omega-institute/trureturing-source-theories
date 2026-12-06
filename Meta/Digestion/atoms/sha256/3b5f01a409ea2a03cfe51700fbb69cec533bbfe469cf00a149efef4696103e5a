@@ -1,0 +1,90 @@
+**Theorem 38.1 (A unique nearest fiber inside a cheaper nonzero class).**
+For this complete residue circulation $y$,
+
+$$
+\begin{aligned}
+\min_{z\in\mathcal L_9(y)}\|z\|^2&=288,
+       &&\text{with unique minimizer }z_*,\\
+\min_{\substack{z\in\mathbb Z^{E(G)},\ D_Gz=0\\
+                  [i(z)\bmod9]=3[u]}}\|z\|^2&=9.
+\end{aligned}
+\tag{38.4}
+$$
+
+Both minima concern integer currents supported on the original mask.
+The class $3[u]$ is nonzero of order three. The difference of the
+minima is exactly $279$, and their ratio is exactly $32$.
+
+Proof. Every lift of $y$ can be written $f+9w$, where $w$ is an
+integer edge vector whose boundary is $+1$ at $a^+$ and $-1$ at
+$b^+$. For a coordinate with centered value $h\in\{0,2,3,4\}$,
+
+$$
+\begin{aligned}
+(h+9w_e)^2-h^2
+ &=18hw_e+81w_e^2\\
+ &\ge(81+18h)\max(w_e,0)
+       +(81-18h)\max(-w_e,0).
+\end{aligned}
+\tag{38.5}
+$$
+
+Equality holds exactly for $|w_e|\le1$. Interpret the last line as
+a directed cost: a positive correction follows the edge at cost
+$81+18h$, and a negative correction reverses it at cost $81-18h$.
+All costs are strictly positive. The per-segment reverse-$U$ costs
+on $B_0,B_1,B_2$ are respectively $45,27,9$. A segment on which
+$f$ is zero costs $81$ in either direction; a forward-$U$ segment
+costs at least $117$.
+
+Orient the support of $w$ by its sign, with multiplicities $|w_e|$.
+It contains a directed path from $b^+$ to $a^+$. Indeed, otherwise
+the set reachable from $b^+$ has no outgoing positive-multiplicity
+edge and excludes $a^+$, contradicting its net outflow of one.
+Subtract a simple such path. The remaining multiplicities balance
+at every vertex and decompose into directed circuits by Lemma 37.1.
+Their costs are positive. The total cost is therefore at least the
+least directed $b^+$-to-$a^+$ path cost, with equality requiring a
+least path alone and no circuits.
+
+The reverse $U$ path along $B_2$ has eight segments of cost nine,
+for total $72$. Any competitor using a zero-$f$ segment already
+costs at least $81$, and one using a forward-$U$ segment costs at
+least $117$. A path using only reverse-$U$ segments must follow one
+complete branch, since the interiors are private and the detours
+meet only at the branch endpoints. The three costs are
+$4\cdot45=180$, $8\cdot27=216$ and $8\cdot9=72$.
+Thus the least path is unique. Setting $w=-1$ on precisely the
+eight $U$ segments of $B_2$ and zero elsewhere gives $z_*$ and
+attains equality in every instance of (38.5). Its energy is
+$216+72=288$. Any other correction has strictly greater energy.
+
+For the second minimum, first note that the mask girth is nine.
+A simple circuit without verticals lies in one layer. After private
+paths are suppressed, it either uses the two parallel paths of one
+row, costing $4+5=9$, or uses a source circuit, costing at least
+three rows of four segments, hence at least twelve. A circuit using
+verticals uses at least two. Between successive verticals it joins
+distinct source vertices within a layer, so there are at least two
+horizontal portions of length at least four. Its length is at least
+ten. By Lemma 37.1 a nonzero integer circulation contains a simple
+circuit in its support. Every nonzero integer edge contributes at
+least one to the squared norm, giving energy at least nine.
+
+A current in class $3[u]$ is nonzero. Conversely, on any single
+row take $U_e=1,P_e=-1$ and every other coefficient zero. It has
+$T=S=0$, no vertical component, gain one and class $3[u]$ by
+(36.2). Its energy is $4+5=9$, attaining the bound.
+
+Finally, every lift of $y$ has $H\equiv7\pmod9$, so its class is
+$3H[u]=3[u]$. The unit connector attaining energy nine has this
+same class but does not reduce to the full word $y$. This proves
+both minima and the asserted exact separation.
+
+The length-eight correction is cheaper than the length-four shared
+route because the residue marginal costs differ. The infeasible
+energy $216$ is the coordinatewise rounding value, not a competing
+circulation minimum. Equation (38.4) does not minimize over arbitrary
+ambient representatives or assert a largest ratio over other fibers,
+weights, primes or precisions.
+

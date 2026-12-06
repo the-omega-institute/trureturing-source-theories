@@ -1,0 +1,25 @@
+**Lemma 37.1 (Integral fibers and conformal circuits).** The set
+$\mathcal L_q(y)$ is nonempty, and for any $z\in\mathcal L_q(y)$ it
+equals $z+q\ker(D_{G'}:\mathbb Z^{E(G')}\to\mathbb Z^{V(G')})$.
+Every integer circulation is a finite conformal sum of signed simple
+unit circuits: on each edge the nonzero summands have the sign of
+the original circulation.
+
+Proof. Choose a spanning forest. For each nonforest edge subtract
+its residue coefficient times the fundamental circuit oriented to
+have coefficient one there. The remainder is a forest circulation
+and vanishes by successive leaf deletion, over $\mathbb Z/q$ as
+well as over $\mathbb Z$. Lift the fundamental-circuit coefficients
+to integers and sum the corresponding integer circuits. This lifts
+$y$. If two lifts differ by $qw$ coordinatewise, their boundaries
+give $qD_{G'}w=0$ in the torsion-free integer vertex group, so
+$D_{G'}w=0$. The converse is immediate.
+
+For the last assertion, orient each nonzero edge according to the
+sign of the integer circulation and give it multiplicity equal to
+the absolute coefficient. Incoming and outgoing multiplicities
+balance at each vertex. Following edges produces a directed circuit;
+extract a simple one and subtract its unit multiplicities. The
+remaining flow is balanced, and its total multiplicity has decreased.
+Iteration terminates and gives the asserted conformal decomposition.
+
