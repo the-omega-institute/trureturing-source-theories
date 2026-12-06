@@ -1,0 +1,45 @@
+## 135. Actual non-discrete projective rows
+
+**Corollary 135.1.** In the example of Theorem 134.1 take the prescribed
+Bob start to be state zero. For the same computable optimal
+event word, the actual reachable min-plus rows have a
+non-discrete joint limit set in their state-three and state-four
+coordinates relative to state zero.
+
+Indeed, let $A_j(n)$ be the exact minimum cost of a Bob path
+from zero ending at $j$ at prefix length $n$. All destination
+means vanish. Define $F_j(n)=A_j(n)-E_j(n)$, with $+\infty$
+for states unreachable at the initial empty prefix. The
+literal min-plus recurrence is
+
+$$
+F_j(n)=\min_i\bigl[
+ F_i(n-1)+c_{a_n}(i,j)+E_i(n-1)-E_j(n-1)
+\bigr].
+$$
+
+Every adjusted entry is nonnegative by Theorem 134.1 and every
+diagonal entry is zero. Thus $F_0(n)=0$, and every $F_j$
+is nonnegative and nonincreasing after the first event,
+when all states are reachable in the actual complete graph.
+It follows that $F_j(n)$ has a finite limit $\ell_j$.
+
+Immediately after the $k$-th $B$ event, the event time is
+$k/p_B$. The $A$ event numbered $3k$ has been processed,
+the $B$ count is $k$, and the $C$ count equals
+$\lfloor\alpha k\rfloor$ since $\alpha=\sqrt2$ is irrational.
+Therefore $E_3(n)=-\{\alpha k\}$ and
+$E_4(n)=\{\alpha k\}$. The actual state-zero row value is
+$A_0(n)=0$. Both projective coordinates therefore have the
+joint subsequential limits
+
+$$
+(\ell_3-x,\ell_4+x),\qquad 0\le x\le1 ,
+$$
+
+by density of the irrational rotation and $F_j(n)\to\ell_j$.
+Every point on this segment is a limit of the actual
+fixed-start min-plus rows of the single optimal word.
+This supplies two non-discrete physical projective coordinates
+despite the absence of a static nonnegative-toll potential.
+

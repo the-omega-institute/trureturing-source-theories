@@ -1,0 +1,77 @@
+## 134. Signed physical example with no periodic attainment
+
+**Theorem 134.1.**
+There is a complete five-state Bob (all loops), three-loop
+Alice, and a payoff alphabet in $K$ with the conclusion of
+Theorem 133.1 such that the graph of minimum raw off-diagonal
+$c_a(i,j)$ has a strictly negative cycle. Hence no static
+potential makes all the original tolls nonnegative.
+
+Proof. Use letters $A,B,C$ ordered $A<B<C$. Let $\alpha=\sqrt2$
+and use the five destination rows, with $r_a=0$,
+
+$$
+q_0=(0,0,0),\quad
+q_1=(-1,3,0),\quad q_2=-q_1,\quad
+q_3=(0,-\alpha,1),\quad q_4=-q_3 .
+$$
+
+Set every diagonal $c_a(i,i)=0$ and all off-diagonal entries
+equal to $10$ except
+
+$$
+c_B(0,1)=-3,\qquad c_A(1,0)=2 .
+$$
+
+The maximum minimum LP value is zero, which is attained if
+and only if both $-p_A+3p_B=0$ and $-\alpha p_B+p_C=0$.
+Its unique optimizer is
+
+$$
+p_A=\frac3{4+\alpha},\quad
+p_B=\frac1{4+\alpha},\quad
+p_C=\frac{\alpha}{4+\alpha}.
+$$
+
+All destination means are zero. The raw cycle using switch
+$0\to1$ on $B$ and $1\to0$ on $A$ has cost $-3+2=-1$.
+Thus the minimum raw toll graph has a negative cycle.
+
+Nevertheless on the actual optimal event word
+$E_0(n)-E_1(n)=N_A(n)-3N_B(n)$. Just before a $B$ event
+of number $k$, the $A$ event numbered $3k$ has already
+been processed by the tie order. Hence $N_A=3k$ and
+$N_B=k-1$, so that $E_0-E_1=3$. The adjusted cost of
+$0\to1$ on $B$ is zero. Just before an $A$ event of
+number $k$, the value $N_A-3N_B$ is in $\{0,1,2\}$:
+if $k$ is a multiple of three, the tied $B$ is later,
+giving two; otherwise it is the corresponding remainder
+of $k-1$. Consequently the adjusted cost of $1\to0$
+on $A$ is $2-(N_A-3N_B)\ge0$.
+Interspersing $C$ events does not affect either of these
+two counts. All other adjusted off-diagonal costs are
+nonnegative, since (1) gives
+$|E_i(n)|\le\sum_b|q_i(b)|\le4$ for all states.
+Theorem 133.1 therefore applies with $h_i=0$.
+
+The physical optimal value is zero, every eventual periodic
+Alice word has rational limiting letter frequencies, and the
+empirical-loop upper gives its limiting payoff at most
+$\min_j\mu_j(p)<0$. Strictness follows from uniqueness of
+the irrational optimizing vector. Thus this actual primitive
+game has one computable aperiodic optimal word and no
+eventually periodic optimal word. Adding a common constant
+to all payoffs preserves the negative adjusted toll cycle
+and shifts the value and these strict comparisons.
+
+This signed class uses genuine min-plus matrices without
+assuming the original fees are nonnegative. The exact
+phase algorithm is specific to the quadratic field, where
+every ratio is rational-affine in one irrational generator.
+The class, including its explicit graph, solves the original
+offline fixed-start/free-terminal value for those cases.
+The general Q6.1 field-membership question and arbitrary
+reachable projective dynamics remain outstanding. The
+pre-existing CM2 reduction and prior uniform toll theorem
+remain separately attributed.
+

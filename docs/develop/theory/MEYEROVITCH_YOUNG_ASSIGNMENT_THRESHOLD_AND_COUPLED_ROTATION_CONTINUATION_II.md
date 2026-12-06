@@ -1707,3 +1707,398 @@ Separate fixtures test Theorem 125.1 at the inclusive boundary $\kappa=2D$, with
 `verification.json` records exact source and append fingerprints, check counts and actual observed checkout heads. The immutable source objects are Theory `ce715f744f469326e01f7426e0b5ab824f28a81f` and main `b7e2e8f22ff7b502289e8498361ce77b7ff98afd`, even if a shared checkout head moves. The independently retrieved primary HTML has 676,204 bytes and SHA-256 `584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543`. `native-terminal-result.txt` retains native stdout/stderr and `native-terminal.json` the actual process exit status. The delivered `append.txt` begins at §125, numbers every new section consecutively through §131, and ends with the exact appendix anchor below. All repository access for this delivery was read-only. No build, worktree, Git write, ingestion or publication was performed.
 
 ## 追加锚（本行以下为增补区）
+
+## 132. Exact event-phase compensation with signed physical switching costs
+
+Use the actual Meyerovitch–Young finite primitive graph, offline
+min-over-legal-walks objective and ordered field
+$K=\mathbb Q(\sqrt2)$ of arXiv:2603.21449v1, §2.2 and Question 6.1,
+and the pinned Theory d7a48df80784cf71d816318ab25a4ad7bf816ed2
+MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II,
+especially §§125–131. We develop a recognizable class of genuine
+min-plus payoff matrices on complete Bob graphs with a fixed start
+and free terminal. The Pro broker produced the directed-cycle
+extension of the previous uniform toll hypothesis. The construction below is a stronger
+schedule-dependent refinement.
+
+Alice has one vertex and finitely many distinct loops $a$ in
+an alphabet $\mathcal A$. Bob has $d$ vertices and all directed
+edges, including loops. Both graphs are primitive. Payoffs of
+the actual edge pair are arbitrary field elements $P_a(i,j)$.
+For each input define $r_a,q_j(a),c_a(i,j)\in K$ with
+
+$$
+P_a(i,j)=r_a+q_j(a)+c_a(i,j),\qquad c_a(i,i)=0 .
+$$
+
+One can always take $r_a=0$, $q_j(a)=P_a(j,j)$ and define
+$c_a(i,j)$ by difference. In particular the off-diagonal
+$c_a(i,j)$ are allowed to be signed. Any required nonnegative
+payoff convention can be met by adding a sufficiently large
+common field constant to every payoff; this shifts every
+finite-horizon average and the value by that constant.
+
+Set
+
+$$
+L=\max_{p\in\Delta_{\mathcal A}}
+\left(\sum_a p_ar_a+\min_j \mu_j(p)\right),
+\qquad \mu_j(p)=\sum_a p_aq_j(a).
+$$
+
+This is a finite LP with optimum and an optimizing vector in
+$K$. For any word of length $n$ its empirical distribution $p$
+makes the staying path in state $j$ have cost
+$n(\sum_a p_a r_a+\mu_j(p))$, up to its single first
+transition from the prescribed Bob start to $j$ in the
+complete graph. Consequently $W_n(w)\le nL+C_*$ for a fixed
+constant $C_*=\max_{a,i,j}|c_a(i,j)|$, for every word.
+This bound uses exactly its empirical distribution and requires
+no discrepancy approximation.
+
+Choose any optimizing $p\in K^{\mathcal A}$ and a total order on
+the letters with $p_a>0$. The event word lists all events
+$(a,k)$ with $k\in\mathbb N_{>0}$ in increasing order of
+$k/p_a$, breaking ties by that total order. Let $N_b(n)$ be
+the prefix count and put
+
+$$
+E_j(n)=\sum_b(q_j(b)-\mu_j(p))\,N_b(n),\qquad E_j(0)=0 .
+$$
+
+For the next event $(a,k)$ at time $t=k/p_a$, put
+$u_b(a,k)=p_bt-N_b(n)$ for all active $b$, and $u_b=0$ for
+inactive letters. The exact earlier-event count gives
+
+$$
+u_b(a,k)=
+\begin{cases}
+\{k p_b/p_a\},&kp_b/p_a\notin\mathbb Z,\\
+0,&kp_b/p_a\in\mathbb Z,\ b<a\text{ in the tie order},\\
+1,&kp_b/p_a\in\mathbb Z,\ b\ge a\text{ in the tie order}.
+\end{cases}
+$$
+
+Thus $0\le u_b\le1$ and $u_a=1$. Centering in the definition
+of $E_j$ cancels the event time, giving the exact identity
+
+$$
+E_j(n)=-\sum_b(q_j(b)-\mu_j(p))u_b(a,k).
+\tag{1}
+$$
+
+In particular $E_j(n)$ is uniformly bounded, as is the analogous
+centered discrepancy $E_r(n)$ for the scalar reward $r$.
+
+For each actual off-diagonal transition and active letter set
+
+$$
+\begin{aligned}
+d_{ij,b}&=q_i(b)-q_j(b)-(\mu_i(p)-\mu_j(p)),\\
+L_{ij,a}(p)&=\sup_{k\ge1}\sum_{b:p_b>0}d_{ij,b}u_b(a,k),\\
+b_p(i,j)&=\min_{a:p_a>0}\bigl(c_a(i,j)-L_{ij,a}(p)\bigr).
+\end{aligned}
+\tag{2}
+$$
+
+The letter-indexed supremum depends on the actual event schedule
+including the tie order.
+
+**Theorem 132.1 (Exact finite computation of the phase compensation).**
+All $L_{ij,a}(p)$ belong to $K$ and are computable by finitely
+many exact field operations and comparisons.
+
+Proof. Fix active $a$ and write every ratio
+$r_b=p_b/p_a=\alpha_b+\beta_b\sqrt2$, $\alpha_b,\beta_b\in\mathbb Q$.
+Choose a common positive integer $D$ clearing the denominators
+of every $\alpha_b,\beta_b$. Partition $k=Dn+r$ with
+$r\in\{0,\ldots,D-1\}$ and $k\ge1$. Set $B_b=D\beta_b\in\mathbb Z$.
+If $\beta_b=0$, the fractional part and possible integer tie
+are fixed by $r$ and the stipulated letter order. If $\beta_b\ne0$,
+the actual ratio $kr_b$ is irrational for every positive integer
+$k$. Its phase is exactly
+
+$$
+\{k r_b\}=\{r r_b+B_b\theta_n\},\qquad
+\theta_n=\{n\sqrt2\}.
+$$
+
+The sequence $\theta_n$ for the admissible nonnegative integers
+$n$ is dense on the unit circle (a finite number of exclusions
+does not affect density). The finitely many affine functions
+$\theta\mapsto r r_b+B_b\theta$ for irrational ratios have only
+finitely many integer crossings on $[0,1]$, all with coordinates
+in $K$. Between consecutive crossings, all the fractional
+parts are affine continuous functions of $\theta$.
+For actual admissible $n$ no irrational ratio crosses exactly
+an integer, by the preceding irrationality argument. Therefore
+the supremum of the linear functional in (2), on this residue
+class, is the maximum of its one-sided endpoint values on the
+finitely many open phase intervals, including each side of an
+interior crossing and the inward sides of $0$ and $1$. Density makes each endpoint
+value a limit along actual indices. The rational ratios and
+their ties remain constant on the residue class.
+
+For each affine piece, its endpoints and one-sided values
+are obtained with exact ordered-field arithmetic. Enumerate
+the finitely many residues and maximize these values. This
+computes the exact supremum, including possible unattained
+phase endpoints, and proves the theorem.
+
+## 133. Exact occupation value under the phase-adjusted cycle certificate
+
+The literal original paper's equations (6)–(7) leave Bob's initial
+vertex free. The fixed-start and free-start minima for each
+physical Alice word satisfy
+
+$$
+0\le W_n^{\rm fix}(w)-W_n^{\rm free}(w)
+  \le \max_{a,i,i',j}|P_a(i,j)-P_a(i',j)|
+$$
+
+for $n\ge1$. The first inequality follows from containment of
+path classes. For the second take an attaining free-start path
+and replace its first edge by one from the prescribed start
+to the same first destination. Completeness makes this edge
+legal and bounds the cost difference. Both have the same
+asymptotic value, including signed payoffs and a free terminal.
+
+**Theorem 133.1 (Exact same physical occupation optimum).** Suppose
+the directed graph weights $b_p(i,j)$ of (2) have no negative
+directed cycle, for at least one LP optimum $p$ and selected
+tie order. Then
+
+$$
+V=L\in K
+$$
+
+in the actual fixed-start, free-terminal game. The event word for that $p$ has $W_n=nV+O(1)$, uniformly in $n$. Equality
+and both closed comparisons with any supplied threshold in $K$
+are decidable on this certified class. A finite exact witness
+consists of an optimal LP pair, the phase computations of
+Theorem 132.1, and a no-negative-cycle potential on the Bob graph.
+
+Proof. No negative cycle is equivalent to the existence of
+field potentials $h_i$ with
+
+$$
+b_p(i,j)\ge h_j-h_i.
+$$
+
+This follows from shortest-path difference constraints over
+the ordered field. In particular at every event $a_t$ and
+every off-diagonal transition $(i,j)$, (1)–(2) give
+
+$$
+c_{a_t}(i,j)+E_i(t-1)-E_j(t-1)
+\ge h_j-h_i .
+$$
+
+Here $t$ in $a_t,E_j(t)$ denotes the integer event index.
+For any actual Bob path $i_0=i_*,i_1,\ldots,i_n$, the exact
+telescoping sum is
+
+$$
+\begin{aligned}
+\sum_{t=1}^n(q_{i_t}(a_t)-\mu_{i_t})
+&=\sum_{t=1}^n(E_{i_t}(t)-E_{i_t}(t-1))\\
+&=E_{i_n}(n)+\sum_{t=1}^n
+       (E_{i_{t-1}}(t-1)-E_{i_t}(t-1)).
+\end{aligned}
+$$
+
+The initial term is zero. Diagonal transitions contribute
+zero to the sum on the second line, and also have zero $c$.
+Combining with the actual switching costs and the reward
+discrepancy yields the simultaneous pathwise lower bound
+
+$$
+\operatorname{cost}\ge
+n\left(\sum_a p_ar_a+\min_j\mu_j(p)\right)
+-\|E_r\|_\infty-\max_j\|E_j\|_\infty-\operatorname{osc}(h).
+$$
+
+This applies to every legal offline path at each finite prefix
+and uses its actual costs, including signed costs. Taking the
+minimum and the universal empirical LP upper proves the exact
+value and attainment. The LP, phase computation and shortest
+paths use only finite operations in $K$. To obtain an algorithm
+for the directly recognizable vertex-certified subclass, enumerate the finitely
+many LP vertices attaining $L$ and all total tie orders on
+their supports, and check (2) via Theorem 132.1. Every accepted
+certificate gives the exact value and both closed threshold
+comparisons. The mathematical sufficient condition also applies to other optimizing
+vectors supplied with a certificate. Vertex enumeration need not find a
+certificate lying in the interior of an optimal face.
+
+The earlier uniform condition $c_a(i,j)\ge2D_0$ from §125,
+or the potential-corrected directed-cycle condition from Pro,
+implies a sufficient condition here whenever its discrepancy
+bound controls all $E_i-E_j$. The phase formula uses the
+particular letter and attainable event arithmetic, and can
+cover matrices with no static nonnegative-toll gauge.
+
+## 134. Signed physical example with no periodic attainment
+
+**Theorem 134.1.**
+There is a complete five-state Bob (all loops), three-loop
+Alice, and a payoff alphabet in $K$ with the conclusion of
+Theorem 133.1 such that the graph of minimum raw off-diagonal
+$c_a(i,j)$ has a strictly negative cycle. Hence no static
+potential makes all the original tolls nonnegative.
+
+Proof. Use letters $A,B,C$ ordered $A<B<C$. Let $\alpha=\sqrt2$
+and use the five destination rows, with $r_a=0$,
+
+$$
+q_0=(0,0,0),\quad
+q_1=(-1,3,0),\quad q_2=-q_1,\quad
+q_3=(0,-\alpha,1),\quad q_4=-q_3 .
+$$
+
+Set every diagonal $c_a(i,i)=0$ and all off-diagonal entries
+equal to $10$ except
+
+$$
+c_B(0,1)=-3,\qquad c_A(1,0)=2 .
+$$
+
+The maximum minimum LP value is zero, which is attained if
+and only if both $-p_A+3p_B=0$ and $-\alpha p_B+p_C=0$.
+Its unique optimizer is
+
+$$
+p_A=\frac3{4+\alpha},\quad
+p_B=\frac1{4+\alpha},\quad
+p_C=\frac{\alpha}{4+\alpha}.
+$$
+
+All destination means are zero. The raw cycle using switch
+$0\to1$ on $B$ and $1\to0$ on $A$ has cost $-3+2=-1$.
+Thus the minimum raw toll graph has a negative cycle.
+
+Nevertheless on the actual optimal event word
+$E_0(n)-E_1(n)=N_A(n)-3N_B(n)$. Just before a $B$ event
+of number $k$, the $A$ event numbered $3k$ has already
+been processed by the tie order. Hence $N_A=3k$ and
+$N_B=k-1$, so that $E_0-E_1=3$. The adjusted cost of
+$0\to1$ on $B$ is zero. Just before an $A$ event of
+number $k$, the value $N_A-3N_B$ is in $\{0,1,2\}$:
+if $k$ is a multiple of three, the tied $B$ is later,
+giving two; otherwise it is the corresponding remainder
+of $k-1$. Consequently the adjusted cost of $1\to0$
+on $A$ is $2-(N_A-3N_B)\ge0$.
+Interspersing $C$ events does not affect either of these
+two counts. All other adjusted off-diagonal costs are
+nonnegative, since (1) gives
+$|E_i(n)|\le\sum_b|q_i(b)|\le4$ for all states.
+Theorem 133.1 therefore applies with $h_i=0$.
+
+The physical optimal value is zero, every eventual periodic
+Alice word has rational limiting letter frequencies, and the
+empirical-loop upper gives its limiting payoff at most
+$\min_j\mu_j(p)<0$. Strictness follows from uniqueness of
+the irrational optimizing vector. Thus this actual primitive
+game has one computable aperiodic optimal word and no
+eventually periodic optimal word. Adding a common constant
+to all payoffs preserves the negative adjusted toll cycle
+and shifts the value and these strict comparisons.
+
+This signed class uses genuine min-plus matrices without
+assuming the original fees are nonnegative. The exact
+phase algorithm is specific to the quadratic field, where
+every ratio is rational-affine in one irrational generator.
+The class, including its explicit graph, solves the original
+offline fixed-start/free-terminal value for those cases.
+The general Q6.1 field-membership question and arbitrary
+reachable projective dynamics remain outstanding. The
+pre-existing CM2 reduction and prior uniform toll theorem
+remain separately attributed.
+
+## 135. Actual non-discrete projective rows
+
+**Corollary 135.1.** In the example of Theorem 134.1 take the prescribed
+Bob start to be state zero. For the same computable optimal
+event word, the actual reachable min-plus rows have a
+non-discrete joint limit set in their state-three and state-four
+coordinates relative to state zero.
+
+Indeed, let $A_j(n)$ be the exact minimum cost of a Bob path
+from zero ending at $j$ at prefix length $n$. All destination
+means vanish. Define $F_j(n)=A_j(n)-E_j(n)$, with $+\infty$
+for states unreachable at the initial empty prefix. The
+literal min-plus recurrence is
+
+$$
+F_j(n)=\min_i\bigl[
+ F_i(n-1)+c_{a_n}(i,j)+E_i(n-1)-E_j(n-1)
+\bigr].
+$$
+
+Every adjusted entry is nonnegative by Theorem 134.1 and every
+diagonal entry is zero. Thus $F_0(n)=0$, and every $F_j$
+is nonnegative and nonincreasing after the first event,
+when all states are reachable in the actual complete graph.
+It follows that $F_j(n)$ has a finite limit $\ell_j$.
+
+Immediately after the $k$-th $B$ event, the event time is
+$k/p_B$. The $A$ event numbered $3k$ has been processed,
+the $B$ count is $k$, and the $C$ count equals
+$\lfloor\alpha k\rfloor$ since $\alpha=\sqrt2$ is irrational.
+Therefore $E_3(n)=-\{\alpha k\}$ and
+$E_4(n)=\{\alpha k\}$. The actual state-zero row value is
+$A_0(n)=0$. Both projective coordinates therefore have the
+joint subsequential limits
+
+$$
+(\ell_3-x,\ell_4+x),\qquad 0\le x\le1 ,
+$$
+
+by density of the irrational rotation and $F_j(n)\to\ell_j$.
+Every point on this segment is a limit of the actual
+fixed-start min-plus rows of the single optimal word.
+This supplies two non-discrete physical projective coordinates
+despite the absence of a static nonnegative-toll potential.
+
+## 136. Original source, proof provenance, and exact replay
+
+The primary source is Tom Meyerovitch and Aidan Young,
+*Rationality and computability of the covering radius for sofic
+shifts*, arXiv:2603.21449v1 (22 March 2026). The current official
+abstract page was read again on 6 December 2026, SHA256
+4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0. Sections 2.2 and 4 give the primitive graph and
+original free-endpoint offline objective. Question 6.1 is in §6.
+The fixed-start comparison in §133 explicitly relates it to that
+objective on complete Bob graphs.
+
+The independent Pro task 32a86960-228c-49c4-a1f1-3acf6145265d supplied the
+directed-cycle compensated sufficient condition. The new
+author proof is ../q61/proof.txt, SHA256
+1da55431b55bdbef4298bcee3d276ea5fbd583a37cc71de67b478f1a6fd035b0.
+The independent subsequent Pro task a510bd1a-849a-4716-87ee-b443e6bc8fc4
+verified the exact rational and irrational phase computation,
+signed graph compensation, unique optimizer and actual projective
+row limit. Both recorded observed-model gpt_6_pro, effort pro,
+and terminal stop. The second reviewed input (before the
+fixed/free start lemma and scope clarifications) has SHA256
+a52967c6272b14bc16542be3c58633f39e6ef2ee17f8fc269f690bf22d0fa29f. The requested endpoint and
+recognition qualifications and the fixed/free lemma have
+been incorporated above.
+
+The exact native replay uses the existing quadratic-field
+arithmetic from the independent audit of §§125–131 and checks
+600 literal fixed-start min-plus updates, including the raw
+negative cycle, all adjusted nonnegative transition costs,
+and 111 actual B-event phases in the signed physical example.
+The later checker also includes the return-walk extension
+separately. Finite replay corroborates the algebra and physical
+recurrence; the analytic proof establishes the infinite
+quantifiers.
+
+The general quadratic-field membership and full arbitrary
+primitive graph problem remain open within this theorem's
+scope. The previously credited independent CM2 reduction is
+unchanged. The results are independently reviewed mathematical
+proofs awaiting Lean kernel formalization.
+
+## 追加锚（本行以下为增补区）

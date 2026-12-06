@@ -1,0 +1,41 @@
+**Theorem 132.1 (Exact finite computation of the phase compensation).**
+All $L_{ij,a}(p)$ belong to $K$ and are computable by finitely
+many exact field operations and comparisons.
+
+Proof. Fix active $a$ and write every ratio
+$r_b=p_b/p_a=\alpha_b+\beta_b\sqrt2$, $\alpha_b,\beta_b\in\mathbb Q$.
+Choose a common positive integer $D$ clearing the denominators
+of every $\alpha_b,\beta_b$. Partition $k=Dn+r$ with
+$r\in\{0,\ldots,D-1\}$ and $k\ge1$. Set $B_b=D\beta_b\in\mathbb Z$.
+If $\beta_b=0$, the fractional part and possible integer tie
+are fixed by $r$ and the stipulated letter order. If $\beta_b\ne0$,
+the actual ratio $kr_b$ is irrational for every positive integer
+$k$. Its phase is exactly
+
+$$
+\{k r_b\}=\{r r_b+B_b\theta_n\},\qquad
+\theta_n=\{n\sqrt2\}.
+$$
+
+The sequence $\theta_n$ for the admissible nonnegative integers
+$n$ is dense on the unit circle (a finite number of exclusions
+does not affect density). The finitely many affine functions
+$\theta\mapsto r r_b+B_b\theta$ for irrational ratios have only
+finitely many integer crossings on $[0,1]$, all with coordinates
+in $K$. Between consecutive crossings, all the fractional
+parts are affine continuous functions of $\theta$.
+For actual admissible $n$ no irrational ratio crosses exactly
+an integer, by the preceding irrationality argument. Therefore
+the supremum of the linear functional in (2), on this residue
+class, is the maximum of its one-sided endpoint values on the
+finitely many open phase intervals, including each side of an
+interior crossing and the inward sides of $0$ and $1$. Density makes each endpoint
+value a limit along actual indices. The rational ratios and
+their ties remain constant on the residue class.
+
+For each affine piece, its endpoints and one-sided values
+are obtained with exact ordered-field arithmetic. Enumerate
+the finitely many residues and maximize these values. This
+computes the exact supremum, including possible unattained
+phase endpoints, and proves the theorem.
+

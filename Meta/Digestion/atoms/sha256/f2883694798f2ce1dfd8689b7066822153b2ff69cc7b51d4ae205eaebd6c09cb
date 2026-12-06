@@ -1,0 +1,18 @@
+## 133. Exact occupation value under the phase-adjusted cycle certificate
+
+The literal original paper's equations (6)–(7) leave Bob's initial
+vertex free. The fixed-start and free-start minima for each
+physical Alice word satisfy
+
+$$
+0\le W_n^{\rm fix}(w)-W_n^{\rm free}(w)
+  \le \max_{a,i,i',j}|P_a(i,j)-P_a(i',j)|
+$$
+
+for $n\ge1$. The first inequality follows from containment of
+path classes. For the second take an attaining free-start path
+and replace its first edge by one from the prescribed start
+to the same first destination. Completeness makes this edge
+legal and bounds the cost difference. Both have the same
+asymptotic value, including signed payoffs and a free terminal.
+
