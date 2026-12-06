@@ -2917,3 +2917,195 @@ Petz coefficient-six question remains open.
 [Yang v2](https://arxiv.org/abs/2609.33815v2) · [Guţă–Kahn](https://arxiv.org/abs/quant-ph/0512075) · [Tsang v5](https://arxiv.org/abs/2103.08532v5)
 
 ## 追加锚（本行以下为增补区）
+
+## 651. A strict coefficient-six bound with spectrally compatible supports
+
+Let $T=\operatorname{Tr}_E$ be the actual partial trace. Fix a basis of
+the retained space and use the physical density matrices
+$$
+P=T\rho,\qquad \rho_{ii}=p_i A_i,\qquad
+\sigma=\operatorname{diag}_i(q_i B_i),\qquad Q=T\sigma=\operatorname{diag}_i(q_i).
+$$
+Use natural logarithms. The $A_i,B_i$ are normalized environmental
+densities, $q_i>0$, and
+$\operatorname{supp}A_i\subseteq\operatorname{supp}B_i$ for $p_i>0$.
+A zero $p_i$ forces the corresponding source and return rows and columns
+to vanish, so active coordinates suffice. Write $\rho^d,P^d$ for the two
+retained dephasings and set
+$$
+\begin{aligned}
+d&=D(\rho\Vert\rho^d)-D(P\Vert P^d),&
+a&=\sum_i p_iD(A_i\Vert B_i),\
+b&=\sum_i p_i\|\sqrt{A_i}-\sqrt{B_i}\|_2^2,&
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{aligned}
+$$
+The block entropy chain rule gives $\Delta=d+a$, and data processing
+gives $d\ge0$.
+
+Let $S=\bigoplus_i |i\rangle\otimes\operatorname{supp}A_i$ on the active
+coordinates, $J$ its inclusion, $Z=\operatorname{diag}_i(A_i)|_S$,
+and $M=J^*(P\otimes I)J$. The operator $Z$ is strictly positive on
+$S$. Denote the actual ordinary return by $Y$ and the intermediate
+ordinary return with reference $\operatorname{diag}_i(q_i A_i)$ by $Y_s$.
+
+**Theorem 651.1 (Entropy and recovery under a support commutation
+condition).** If $[Z,M]=0$, then
+$$
+D(\rho\Vert Y_s)\le d,qquad
+\|\rho-Y\|_1\le\sqrt{2d}+\sqrt{b(4-b)}.
+$$
+In particular
+$$
+\Delta-\frac{\|\rho-Y\|_1^2}{6}
+\ge a-b+\frac{(2\sqrt d-\sqrt{2b})^2}{6}.
+$$
+For $\Delta>0$ the score is strictly below six. These statements hold
+in arbitrary finite retained and environmental dimensions, with no
+spectral-floor assumption.
+
+Positive semidefiniteness of $\rho$ implies that any vector in the
+kernel of a diagonal block has zero quadratic form and is killed by
+$\rho$. Thus $\rho$ is supported on $S$. The retained $q_i$ cancel in the
+ordinary Petz formula, giving $(Y_s)_{ij}=P_{ij}\sqrt{A_i}\sqrt{A_j}$.
+On $S$ this is $Z^{1/2}MZ^{1/2}$. Let
+$P_\epsilon=(1-\epsilon)P+\epsilon I/m$ on the $m$ active retained
+coordinates. Put $M_\epsilon=J^*(P_\epsilon\otimes I)J$ and
+$Y_{s,\epsilon}=Z^{1/2}M_\epsilon Z^{1/2}$. The latter has trace one
+by normalization of all $A_i$. The compression is unital and
+$M_\epsilon=(1-\epsilon)M+\epsilon I_S/m$ commutes with $Z$.
+Operator concavity of log under that compression gives
+$$
+\log Y_{s,\epsilon}=\log Z+\log M_\epsilon
+\ge\log Z+J^*(\log P_\epsilon\otimes I)J.
+$$
+Taking the trace against $\rho$ bounds $D(\rho\Vert Y_{s,\epsilon})$
+above by
+$$-S(\rho)+\sum_i p_i S(A_i)-\operatorname{Tr}(P\log P_\epsilon).$$
+Lower semicontinuity as $\epsilon\downarrow0$ gives the claimed
+bound because $S(\rho^d)=H(p)+\sum_i p_i S(A_i)$ and $S(P^d)=H(p)$.
+The limit $\operatorname{Tr}(P\log P_\epsilon)=-S(P)$ holds on the
+support of $P$, including singular $P$.
+
+The two unit Hilbert–Schmidt amplitudes
+$U_A=\operatorname{diag}_i(\sqrt{A_i})\sqrt{P\otimes I}$
+and $U_B=\operatorname{diag}_i(\sqrt{B_i})\sqrt{P\otimes I}$ have row
+states $Y_s,Y$ and satisfy $\|U_A-U_B\|_2^2=b$. The identity
+$$
+U_AU_A^*-U_BU_B^*=
+\tfrac12\bigl[(U_A-U_B)(U_A+U_B)^*+
+(U_A+U_B)(U_A-U_B)^*\bigr]
+$$
+and Schatten Hölder give $\|Y_s-Y\|_1\le\sqrt{b(4-b)}$. The entropy
+bound and Pinsker give $\|\rho-Y_s\|_1\le\sqrt{2d}$. Relaxing the second
+term to $2\sqrt b$ and completing the square as in (632.2) proves
+the slack. If $b>0$, then $a>b$ by the strict spectral affinity bound
+(632.3) for some occupied $i$. If $b=0$, Pinsker gives
+$\|\rho-Y\|_1^2\le 2\Delta$. In both cases the score is strict on
+positive loss.
+
+## 652. Exact support criterion and unequal-rank coherent inputs
+
+**Proposition 652.1.** Let $E_i(s)$ be the environmental spectral
+projection of $A_i$ at $s>0$. The condition in Theorem 651.1 holds
+exactly when
+$$
+E_i(s)E_j(t)=0
+\quad\text{whenever }P_{ij}\ne0\text{ and }s,t>0\text{ are unequal}.
+$$
+If each off-diagonal $P_{ij}$ is nonzero on the occupied coordinates,
+it is also equivalent to a common positive environmental operator
+$W$ on the span of the supports, with each support reducing $W$ and
+$A_i$ equal to its compression of $W$.
+
+Indeed the $(i,j)$ block of the commutator, restricted to the two
+spectral spaces, is $P_{ij}(s-t)E_i(s)E_j(t)$. For the complete
+coherence graph, the spans of the ranges at distinct eigenvalues
+are therefore mutually orthogonal. Let $W$ act by $s$ on each span
+at eigenvalue $s$. The reverse follows from orthogonality of the
+spectral projections of $W$. On a noncomplete graph, the condition
+constrains only edges and the global $W$ need not exist.
+
+An original special case uses common weights $w_l$ and mutually
+orthogonal environmental sectors $E_l$. In sector $l$ each $A_i$
+is $w_l|v_{il}\rangle\langle v_{il}|$. The vectors across retained
+coordinates may have nonzero overlap in the same sector. The
+condition is also possible with different conditional ranks. For
+instance, on $\mathbb C^5$ put $v=(e_0+e_2)/\sqrt2$ and take
+$$
+ A_0=\tfrac12(|e_0\rangle\langle e_0|+|e_1\rangle\langle e_1|),
+ \qquad
+ A_1=\tfrac12|v\rangle\langle v|+
+       \tfrac14(|e_3\rangle\langle e_3|+|e_4\rangle\langle e_4|).
+$$
+The rank-two and rank-three conditionals are noncommuting. Their
+unequal positive spectral spaces are orthogonal. With $p_0=p_1=1/2$,
+choose the source cross block
+$$
+\rho_{01}=\sqrt{p_0p_1}\sqrt{A_0}L\sqrt{A_1},\qquad
+L=\epsilon|e_0\rangle\langle v|+\eta|e_1\rangle\langle e_3|,
+\quad 0<\epsilon,\eta<1.
+$$
+The Schur test for positivity uses $\|L\|=\max(\epsilon,\eta)<1$.
+The first term gives $P_{01}=\epsilon/(4\sqrt2)$, and the second
+couples orthogonal directions at distinct positive eigenvalues in the source. Any
+faithful conditional reference $B_i$ gives the stated supported
+physical class.
+
+## 653. A faithful failure of the intermediate entropy inequality
+
+**Proposition 653.1.** For the physical partial trace onto a qubit
+there are faithful sources and faithful retained-diagonal references
+$\sigma=\rho^d$ with $D(\rho\Vert Y_s)>d$.
+
+Use two classical environmental flags and take the actual source
+as their direct sum of retained blocks
+$$
+\begin{pmatrix}1/8&2t\\2t&1/4\end{pmatrix},\qquad
+\begin{pmatrix}3/8&-t\\-t&1/4\end{pmatrix}.
+$$
+They are positive for $0<t<1/(8\sqrt2)$ and have total trace
+one. Their sum is the actual retained density with diagonal $1/2,1/2$
+and cross entry $t$. Take $\sigma=\rho(0)$. The ordinary return has
+unchanged diagonal and cross entries $t\sqrt2/4,t\sqrt6/4$ on its
+two flags by the physical formula in §651.
+
+The Hessian of $\operatorname{Tr}(A\log A)$ gives a coefficient
+$L(x,y)|z-z'|^2$ for the relative entropy of two blocks at
+common diagonal $(x,y)$ and cross entries $tz,tz'$. Here
+$L(x,y)=(\log x-\log y)/(x-y)$ and $L(x,x)=1/x$. This follows
+from the Bregman identity and the log resolvent. The remainder
+after the quadratic term is $O(t^4)$ because conjugation by the
+retained sign changes $t$ to $-t$ simultaneously in both blocks.
+Thus
+$$
+\lim_{t\downarrow0}\frac{D(\rho(t)\Vert Y_s(t))-d(t)}{t^2}
+=2+(1-8\sqrt2)\log2+(3+4\sqrt6)\log(3/2).
+$$
+It exceeds $203/10000$ using
+$\sqrt2<1.415$, $\sqrt6>2.449$, $\log2<0.694$ and
+$\log(3/2)>0.405$. For $z=(x-1)/(x+1)$ and $x>1$, the first $n$ terms of
+$2\sum_{j\ge0}z^{2j+1}/(2j+1)$ give a lower bound on $\log x$
+with remainder at most $2z^{2n+1}/((2n+1)(1-z^2))$. Three terms
+at $x=2$ give the upper bound $23581/34020<347/500$. Two terms at
+$x=3/2$ give the lower bound $152/375>81/200$. Squaring the radical
+brackets and using the signs of the two coefficients gives the strict
+rational lower bound $203/10000$. The source conditionals have
+unequal eigenvalues on overlapping flag directions, with nonzero
+retained coherence. This proves the strict intermediate
+relative-entropy obstruction on a physical faithful pair.
+
+## 654. Sources and verification
+
+The conditional entropy chain rule and the trace-norm comparison
+extend §632. The new intermediate entropy bound uses log Jensen on
+the actual active carrier and the exact support condition of
+Proposition 652.1. The faithful flag example evaluates the
+intermediate entropy on the same recovery channel outside that
+condition. Its logarithm and square-root inequalities have a direct
+rational replay. The physical bound in Theorem 651.1 is an estimate
+for this spectrally compatible class. The unrestricted ordinary
+Petz constant $C(2)$ remains open.
+[Petz, sufficiency of channels](https://doi.org/10.1093/qmath/39.1.97) · [Yang v2](https://arxiv.org/abs/2609.33815v2)
+
+## 追加锚（本行以下为增补区）

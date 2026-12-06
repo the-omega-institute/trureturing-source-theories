@@ -1,0 +1,46 @@
+**Proposition 652.1.** Let $E_i(s)$ be the environmental spectral
+projection of $A_i$ at $s>0$. The condition in Theorem 651.1 holds
+exactly when
+$$
+E_i(s)E_j(t)=0
+\quad\text{whenever }P_{ij}\ne0\text{ and }s,t>0\text{ are unequal}.
+$$
+If each off-diagonal $P_{ij}$ is nonzero on the occupied coordinates,
+it is also equivalent to a common positive environmental operator
+$W$ on the span of the supports, with each support reducing $W$ and
+$A_i$ equal to its compression of $W$.
+
+Indeed the $(i,j)$ block of the commutator, restricted to the two
+spectral spaces, is $P_{ij}(s-t)E_i(s)E_j(t)$. For the complete
+coherence graph, the spans of the ranges at distinct eigenvalues
+are therefore mutually orthogonal. Let $W$ act by $s$ on each span
+at eigenvalue $s$. The reverse follows from orthogonality of the
+spectral projections of $W$. On a noncomplete graph, the condition
+constrains only edges and the global $W$ need not exist.
+
+An original special case uses common weights $w_l$ and mutually
+orthogonal environmental sectors $E_l$. In sector $l$ each $A_i$
+is $w_l|v_{il}\rangle\langle v_{il}|$. The vectors across retained
+coordinates may have nonzero overlap in the same sector. The
+condition is also possible with different conditional ranks. For
+instance, on $\mathbb C^5$ put $v=(e_0+e_2)/\sqrt2$ and take
+$$
+ A_0=\tfrac12(|e_0\rangle\langle e_0|+|e_1\rangle\langle e_1|),
+ \qquad
+ A_1=\tfrac12|v\rangle\langle v|+
+       \tfrac14(|e_3\rangle\langle e_3|+|e_4\rangle\langle e_4|).
+$$
+The rank-two and rank-three conditionals are noncommuting. Their
+unequal positive spectral spaces are orthogonal. With $p_0=p_1=1/2$,
+choose the source cross block
+$$
+\rho_{01}=\sqrt{p_0p_1}\sqrt{A_0}L\sqrt{A_1},\qquad
+L=\epsilon|e_0\rangle\langle v|+\eta|e_1\rangle\langle e_3|,
+\quad 0<\epsilon,\eta<1.
+$$
+The Schur test for positivity uses $\|L\|=\max(\epsilon,\eta)<1$.
+The first term gives $P_{01}=\epsilon/(4\sqrt2)$, and the second
+couples orthogonal directions at distinct positive eigenvalues in the source. Any
+faithful conditional reference $B_i$ gives the stated supported
+physical class.
+

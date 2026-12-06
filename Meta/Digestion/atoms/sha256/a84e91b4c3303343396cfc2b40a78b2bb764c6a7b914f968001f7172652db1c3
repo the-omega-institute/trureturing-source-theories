@@ -1,0 +1,31 @@
+## 651. A strict coefficient-six bound with spectrally compatible supports
+
+Let $T=\operatorname{Tr}_E$ be the actual partial trace. Fix a basis of
+the retained space and use the physical density matrices
+$$
+P=T\rho,\qquad \rho_{ii}=p_i A_i,\qquad
+\sigma=\operatorname{diag}_i(q_i B_i),\qquad Q=T\sigma=\operatorname{diag}_i(q_i).
+$$
+Use natural logarithms. The $A_i,B_i$ are normalized environmental
+densities, $q_i>0$, and
+$\operatorname{supp}A_i\subseteq\operatorname{supp}B_i$ for $p_i>0$.
+A zero $p_i$ forces the corresponding source and return rows and columns
+to vanish, so active coordinates suffice. Write $\rho^d,P^d$ for the two
+retained dephasings and set
+$$
+\begin{aligned}
+d&=D(\rho\Vert\rho^d)-D(P\Vert P^d),&
+a&=\sum_i p_iD(A_i\Vert B_i),\
+b&=\sum_i p_i\|\sqrt{A_i}-\sqrt{B_i}\|_2^2,&
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{aligned}
+$$
+The block entropy chain rule gives $\Delta=d+a$, and data processing
+gives $d\ge0$.
+
+Let $S=\bigoplus_i |i\rangle\otimes\operatorname{supp}A_i$ on the active
+coordinates, $J$ its inclusion, $Z=\operatorname{diag}_i(A_i)|_S$,
+and $M=J^*(P\otimes I)J$. The operator $Z$ is strictly positive on
+$S$. Denote the actual ordinary return by $Y$ and the intermediate
+ordinary return with reference $\operatorname{diag}_i(q_i A_i)$ by $Y_s$.
+
