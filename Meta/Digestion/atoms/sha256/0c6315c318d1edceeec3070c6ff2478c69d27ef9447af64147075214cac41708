@@ -1,0 +1,51 @@
+## 649. Sharp small and large intensity laws for the same comparison
+
+**theorem 649.1.** As $\xi\downarrow0$ the exact reverse deficiency satisfies
+$$
+\delta(\xi)=\tfrac12\sqrt{d\xi}-\tfrac14d\xi+O(\xi^{3/2}).
+$$
+Its large-intensity exponent after the finite-intensity limit is
+$$
+\lim_{\xi\to\infty}-\xi^{-1}\log\delta(\xi)=
+C_P:=\max_{0\le s\le1}
+\{s\lambda_0+(1-s)\lambda_1-\lambda_0^s\lambda_1^{1-s}\}.
+$$
+
+Put $D=\sqrt{1-e^{-d\xi}}$ and $b=e^{-d\xi/2}$. Choose Bloch
+coordinates so that the pure targets are $(b,-D)$ and $(b,D)$.
+A midpoint preparation gives error $D/2$. For a minimizing
+preparation with error at most that bound, its count-zero vertical component is
+$O(\sqrt\xi)$, since the probability of a nonzero count is $O(\xi)$
+under either label and the vertical errors are bounded by $D$.
+The difference between its output vertical means is at most
+$d\xi+O(\xi^{3/2})$. To see this, subtract the common count-zero
+vertical component from every term in the output difference, using
+zero total probability difference. The count-one probability
+difference is $d\xi+O(\xi^2)$ and the two count tails from two onward
+have combined mass $O(\xi^2)$. At least one vertical absolute error is
+then at least $D-d\xi/2-O(\xi^{3/2})$, giving the lower bound.
+
+For the upper bound use $q_i=1-P_i(0)$, $\bar q=(q_0+q_1)/2$.
+Prepare $(0,1)$ on each nonzero count and
+$(\sqrt{1-y^2},y)$ at zero, with $y=-\bar q/(1-\bar q)$.
+The two mean vertical components are $(q_i-\bar q)/(1-\bar q)$.
+The vertical errors have common magnitude
+$D-(q_1-q_0)/(2(1-\bar q))=D-d\xi/2+O(\xi^2)$.
+The horizontal errors are $O(\xi)$. Consequently the Euclidean error
+is its vertical magnitude plus $O(\xi^{3/2})$, by rationalizing
+the square root. This proves the matching coefficient after division
+by two.
+
+For the upper tail of intensity, the equal-prior Poisson error has
+exponent $C_P$. The Chernoff bound is attained at exponential scale by
+a single count nearest $\xi d/\log(\lambda_1/\lambda_0)$, where the two
+Poisson rate functions agree by Stirling's formula. This crossing
+equals the stationary tilted mean
+$\lambda_0^s\lambda_1^{1-s}$ of the Chernoff expression.
+The latter expression is bounded by $(1-s)d$ and is zero at $s=0$,
+so $C_P<d$. The full equal-prior error has exponent $d$ by
+Theorem 648.1. The equal-prior risk gap lower bounds $\delta$.
+The retained likelihood test followed by preparing the inferred
+pure target gives $\delta\le2R_C(1/2)$. These two bounds give the
+claimed iterated intensity exponent.
+

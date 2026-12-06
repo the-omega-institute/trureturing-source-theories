@@ -1,0 +1,22 @@
+## 650. Sources and verification
+
+This application starts with the physical attaining sequence and
+gap-dependent triangular estimate of Theorem 640.1. Continuation III
+§§245–251 uses a different physical flagged family and already gives
+Poisson times pure-state experiments and a reverse deficiency
+characterization there. The present joint experiment drops its common
+rare flags by an explicit common channel, while the actual retained
+pair has only informative counts. The binomial point probabilities
+used in §647 are supplied by Mathlib's
+`ProbabilityTheory.binomial_tendsto_poissonPMFReal_atTop`.
+The main library's physical Helstrom gap and compact threshold laws
+supply related finite-matrix infrastructure. The direct check uses
+700-decimal physical square roots of the original $4\times4$ matrices,
+six parameter points and the small-intensity preparation. The displayed
+estimates prove the stated continuum limits. Independent GPT Pro
+checked the Cholesky, retained marginal, simulations and the two
+intensity asymptotics. The source square-root and entropy inputs are
+those of (638.1), §639 and Theorem 640.1. The unrestricted ordinary
+Petz coefficient-six question remains open.
+[Yang v2](https://arxiv.org/abs/2609.33815v2) · [Guţă–Kahn](https://arxiv.org/abs/quant-ph/0512075) · [Tsang v5](https://arxiv.org/abs/2103.08532v5)
+

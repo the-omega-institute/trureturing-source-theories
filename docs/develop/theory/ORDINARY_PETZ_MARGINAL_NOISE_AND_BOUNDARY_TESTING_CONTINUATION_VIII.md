@@ -2657,3 +2657,263 @@ retains the exact dependent statements (626.3), (628.2),
 estimates in §639.
 
 ## 追加锚（本行以下为增补区）
+
+## 647. The finite-copy experiment of the physical attaining family
+
+Use exactly the attaining path of Theorem 640.1. Both $r$ and $k$ are
+fixed in $(0,1)$, $a=p=t^2$, $z=0$, and the physical source and its
+ordinary Petz return are $\rho=P\otimes A$ and $Y$. Set
+$$
+d=\frac{k^2r^2}{1-r^2},\qquad
+\lambda_0=1-k^2,\qquad \lambda_1=1-k^2+d.
+$$
+Each block acts on the environment, ordered $(|0\rangle,|1\rangle)$.
+In (638.1) the flip $X=|0\rangle\langle1|+|1\rangle\langle0|$
+acts in that basis. The first tensor factor is retained by the
+physical channel $\Phi=\operatorname{Tr}_E$, with
+$\Phi(\rho)=P$ and $\Phi(\sigma)=Q$. The physical entropy loss is
+$\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. Both inputs are faithful
+for sufficiently small positive $p$ by the exact source conditions
+in §642. Use half the trace norm for state distance and maximum
+per-label state distance for channel simulation error. Deficiency
+is the infimum of this error over one common CPTP map.
+
+**theorem 647.1 (Pure and Poisson limits under the actual partial trace).**
+For any sequence $t\downarrow0$ and positive integers $N$ with
+$Np\to\xi\in[0,\infty)$, the two-label experiment
+$(\rho^{\otimes N},Y^{\otimes N})$ admits common CPTP simulations in
+both directions with vanishing error to a pair of pure qubit states with
+overlap $e^{-d\xi/2}$. Its physical retained experiment
+$(P^{\otimes N},\Phi(Y)^{\otimes N})$ likewise admits simulations in
+both directions to $\operatorname{Pois}(\xi\lambda_0)$ and
+$\operatorname{Pois}(\xi\lambda_1)$. The entropy scale of the original
+partial trace satisfies $N\Delta\to d\xi$.
+
+Use the actual triangular amplitude from §640,
+$$
+K_{\rm tri}=\begin{pmatrix}\sqrt B&L\\0&\sqrt F\end{pmatrix},
+\qquad L=B^{-1/2}C,\qquad F=A-C^*B^{-1}C .
+$$
+Theorem 640.1 and its square-root estimate give $K=K_{\rm tri}+o(p)$
+and $L/t\to\sqrt d\, |0\rangle\langle1|$. The trace of the
+triangular return is one because its amplitude Gram matrix has
+diagonal blocks $B,A$, both of trace one, and cross block $C$ of trace
+zero. The triangular replacement costs $o(p)$ in single-copy trace
+norm, hence $o(1)$ on the tensor power by telescoping.
+
+The Cholesky factor of $P$ has columns $(t\sqrt{\lambda_0},0)^T$ and
+$(kt,s)^T$. Thus the triangular return is
+$$
+\lambda_0p\operatorname{diag}(B,0)+\Gamma\Gamma^*,
+\qquad
+\Gamma=\begin{pmatrix}kt\sqrt B+sL\\s\sqrt F\end{pmatrix}.
+$$
+Write $u_0,u_1$ for the environmental coordinate vectors and
+$e_{ij}=|i\rangle\otimes u_j$. By the entries of $F$ in §640, its
+eigenvalues are $p+O(p^2)$ and $1-(1+d)p+O(p^2)$. Its eigenvectors
+rotate from the coordinate basis by $O(pe)=O(t^3)$, since its
+off-diagonal has magnitude $pde$ and its diagonal gap tends to one.
+Hence $\sqrt F u_0/t\to u_0$ and $\sqrt F u_1=u_1+O(p)$.
+Also $\|\sqrt B u_0\|=t$ and $\sqrt B u_1\to u_1$. It follows that
+$$
+\Gamma u_0/t\to e_{10},\qquad
+\Gamma u_1=e_{11}+t(k e_{01}+\sqrt d\,e_{00})+o(t).
+$$
+Replace the first rare component by $\lambda_0p\,|e_{01}\rangle
+\langle e_{01}|$, the second by $p\,|e_{10}\rangle\langle e_{10}|$.
+Each replacement costs $o(p)$ in trace norm. The dominant component
+has weight $1-(1+\lambda_0)p+o(p)$ by trace one. The same two rare
+components approximate $\rho$, by using $\sqrt A$ for both diagonal
+blocks of its amplitude and zero cross block. Its dominant vector
+is proportional to $s e_{11}+kt e_{01}$.
+
+Apply the same unitary under both labels that rotates this last vector
+to $e_{11}$ in the $e_{11},e_{01}$ plane. Replace the two rare
+projectors by their unrotated coordinate projectors. Their total
+weighted error remains $o(p)$. The transformed dominant vectors
+are within $o(t)$ of $e_{11}$ and
+$\psi_t=\cos(\sqrt d\,t)e_{11}+\sin(\sqrt d\,t)e_{00}$,
+respectively. The squared angular infidelity is $o(p)$, so the
+tensor-power trace-norm error on any $m\le N$ active sites is
+$2\sqrt{m\,o(p)}=o(1)$. This follows by applying
+$1-x^m\le m(1-x)$ to the squared inner product. Expand each mixture
+over its common flag patterns to obtain the same unconditional bound.
+
+The resulting two outputs use common independent orthogonal flags of
+total probability $(1+\lambda_0)p$ per site and pure active vectors
+$e_{11},\psi_t$. Starting from $N$ pure sites, one common channel
+samples those flags independently and replaces the flagged sites.
+In the reverse direction, project each site onto the active space or
+its flags and replace each flag by $e_{11}$. The label-zero error is zero,
+and the label-one half trace error is at most
+$|\sin(\sqrt d\,t)|\sqrt{N(1+\lambda_0)p}$ by convexity and the same
+angular estimate. The remaining pure tensor pair has overlap
+$\cos(\sqrt d\,t)^N\to e^{-d\xi/2}$. Its span is isometric to the
+qubit pair of the same Gram matrix, with an arbitrary output on the
+orthogonal complement. Convergence of the two qubit pairs closes both
+simulations, including the coincident limiting pair at $\xi=0$.
+
+For the retained return, the upper population of
+$\operatorname{Tr}_E Y$ is $p(1+d)+o(p)$. Indeed, the upper block of
+the triangular return contributes $p\operatorname{Tr}B$ and
+$s^2\operatorname{Tr}(LL^*)$, while its cross term has
+$\operatorname{Tr}(\sqrt B L^*)=\operatorname{Tr}C^*=0$ by cyclicity.
+The retained off-diagonal is
+$kts\operatorname{Tr}(\sqrt B\sqrt F)+s^2\operatorname{Tr}(L\sqrt F)
+=kt+o(t)$. Here $\operatorname{Tr}(L\sqrt F)/t\to0$ by the limit of $L/t$.
+The same off-diagonal expansion holds for $P$, whose upper population
+is $p$. Taking each determinant shows that the small eigenvalues are
+$p\lambda_i+o(p)$, and the dominant eigenvectors both have expansion
+$|1\rangle+kt|0\rangle+o(t)$. Compare both eigenbases to that of $P$.
+Each corresponding eigenvector has squared angular infidelity $o(p)$.
+Expanding products over the two eigenvalue labels and applying the
+pure-state estimate just used gives trace error $o(1)$ on $N$ sites.
+Replacing the small weights by $p\lambda_i$ costs at most $No(p)$.
+Measurement in that common basis followed by counting is exactly
+reversible on the diagonal product pair by uniform placement of the
+successes given the count. The laws $\operatorname{Bin}(N,p\lambda_i)$
+converge in total variation to the stated Poisson laws by pointwise
+probability convergence and normalization. At $\xi=0$ the mean bound
+suffices, even if $N$ remains bounded. The inverse channel clips the
+Poisson counts beyond $N$, whose limiting mass is zero. This proves
+the two retained simulations. The loss statement follows from §640.
+
+## 648. All-prior testing and exact reverse deficiency
+
+**theorem 648.1.** Let $P_i(j)$ denote the two Poisson masses in
+Theorem 647.1. Uniformly for prior $\pi\in[0,1]$ on label zero, the
+limiting full and retained optimal binary errors are respectively
+$$
+R_Q(\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)e^{-d\xi}}}{2},
+\qquad
+R_C(\pi)=\sum_{j\ge0}\min\{\pi P_0(j),(1-\pi)P_1(j)\}.
+$$
+For every $\xi>0$ the limiting reverse deficiency of the actual
+retained experiment is strictly positive. With the pure target Bloch
+vectors $u_i$ of the limiting experiment, its attained value is
+$$
+\delta(\xi)=\frac12
+\max_{\|w_0\|+\|w_1\|\le1}
+\left[\sum_i w_i\cdot u_i-
+\sum_{j\ge0}\|P_0(j)w_0+P_1(j)w_1\|\right].
+$$
+
+The spectral effect of the prior-weighted pure difference gives the
+first error formula. Pointwise likelihood comparison gives the second.
+Simulations alter each conditional effect probability by at most their
+half trace error, proving the prior-uniform limit. At
+$\pi=(1+e^{d\xi})^{-1}$ one has
+$P_1(j)/P_0(j)=e^{-d\xi}(\lambda_1/\lambda_0)^j\ge\pi/(1-\pi)$.
+Hence $R_C(\pi)=\pi>R_Q(\pi)$. Pulling the pure test back through a
+candidate reverse channel proves
+$\delta(\xi)\ge\pi-R_Q(\pi)>0$.
+
+A preparation from the count register chooses a Bloch vector $v_j$ in
+the closed unit ball for each count. Its means under the two labels
+are $\sum_j P_i(j)v_j$. The set of these pairs is compact and convex
+by countwise compactness and uniform control of the two probability
+tails. The objective is half the minimum maximum Euclidean mismatch
+from $u_0,u_1$. Its dual norm is the sum of the two vector norms.
+Finite-dimensional minimax yields the displayed dual by optimizing
+its support pointwise over each $v_j$. The minimum and the dual
+maximum are attained. By composing with the common CPTP simulations
+of Theorem 647.1 and using contraction and the triangle inequality,
+the finite physical reverse deficiencies converge to this value.
+The physical forward deficiency is zero at every finite copy number.
+
+The limiting root fidelities are $e^{-d\xi/2}$ on the full pair and
+$\exp[-\xi(\sqrt{\lambda_1}-\sqrt{\lambda_0})^2/2]$ on the retained pair,
+by the pure overlap and the series for the Poisson root fidelity.
+They are also limits for the actual pairs by the two-direction
+simulations and continuity in trace distance. The Poisson root
+fidelity $H$ strictly exceeds $c=e^{-d\xi/2}$ at $\xi>0$ since
+$(\sqrt{\lambda_1}-\sqrt{\lambda_0})^2<d$. An exact forward channel
+between the limit experiments follows by using two auxiliary unit
+vectors $a_i$ with overlap $c/H$. The vectors
+$\sum_j\sqrt{P_i(j)}\,|j\rangle\otimes a_i$ have the target Gram
+matrix. Embed the pure pair by its span isometry and measure the
+count. Each count effect compressed to the two-dimensional pure
+span is positive definite, because $P_i(j)>0$ and the auxiliary
+vectors are linearly independent. If the count likelihood test
+assigns at least one count to each decision, its effect and
+complement are both positive definite on this span. The unique
+pure Helstrom effect for $0<\pi<1$ is a projection, since the
+prior-weighted pure difference has two nonzero eigenvalues of
+opposite signs. A constant count decision also has strictly higher
+risk than the pure test. Thus $R_C(\pi)>R_Q(\pi)$ holds for every
+interior prior when $\xi>0$.
+
+## 649. Sharp small and large intensity laws for the same comparison
+
+**theorem 649.1.** As $\xi\downarrow0$ the exact reverse deficiency satisfies
+$$
+\delta(\xi)=\tfrac12\sqrt{d\xi}-\tfrac14d\xi+O(\xi^{3/2}).
+$$
+Its large-intensity exponent after the finite-intensity limit is
+$$
+\lim_{\xi\to\infty}-\xi^{-1}\log\delta(\xi)=
+C_P:=\max_{0\le s\le1}
+\{s\lambda_0+(1-s)\lambda_1-\lambda_0^s\lambda_1^{1-s}\}.
+$$
+
+Put $D=\sqrt{1-e^{-d\xi}}$ and $b=e^{-d\xi/2}$. Choose Bloch
+coordinates so that the pure targets are $(b,-D)$ and $(b,D)$.
+A midpoint preparation gives error $D/2$. For a minimizing
+preparation with error at most that bound, its count-zero vertical component is
+$O(\sqrt\xi)$, since the probability of a nonzero count is $O(\xi)$
+under either label and the vertical errors are bounded by $D$.
+The difference between its output vertical means is at most
+$d\xi+O(\xi^{3/2})$. To see this, subtract the common count-zero
+vertical component from every term in the output difference, using
+zero total probability difference. The count-one probability
+difference is $d\xi+O(\xi^2)$ and the two count tails from two onward
+have combined mass $O(\xi^2)$. At least one vertical absolute error is
+then at least $D-d\xi/2-O(\xi^{3/2})$, giving the lower bound.
+
+For the upper bound use $q_i=1-P_i(0)$, $\bar q=(q_0+q_1)/2$.
+Prepare $(0,1)$ on each nonzero count and
+$(\sqrt{1-y^2},y)$ at zero, with $y=-\bar q/(1-\bar q)$.
+The two mean vertical components are $(q_i-\bar q)/(1-\bar q)$.
+The vertical errors have common magnitude
+$D-(q_1-q_0)/(2(1-\bar q))=D-d\xi/2+O(\xi^2)$.
+The horizontal errors are $O(\xi)$. Consequently the Euclidean error
+is its vertical magnitude plus $O(\xi^{3/2})$, by rationalizing
+the square root. This proves the matching coefficient after division
+by two.
+
+For the upper tail of intensity, the equal-prior Poisson error has
+exponent $C_P$. The Chernoff bound is attained at exponential scale by
+a single count nearest $\xi d/\log(\lambda_1/\lambda_0)$, where the two
+Poisson rate functions agree by Stirling's formula. This crossing
+equals the stationary tilted mean
+$\lambda_0^s\lambda_1^{1-s}$ of the Chernoff expression.
+The latter expression is bounded by $(1-s)d$ and is zero at $s=0$,
+so $C_P<d$. The full equal-prior error has exponent $d$ by
+Theorem 648.1. The equal-prior risk gap lower bounds $\delta$.
+The retained likelihood test followed by preparing the inferred
+pure target gives $\delta\le2R_C(1/2)$. These two bounds give the
+claimed iterated intensity exponent.
+
+## 650. Sources and verification
+
+This application starts with the physical attaining sequence and
+gap-dependent triangular estimate of Theorem 640.1. Continuation III
+§§245–251 uses a different physical flagged family and already gives
+Poisson times pure-state experiments and a reverse deficiency
+characterization there. The present joint experiment drops its common
+rare flags by an explicit common channel, while the actual retained
+pair has only informative counts. The binomial point probabilities
+used in §647 are supplied by Mathlib's
+`ProbabilityTheory.binomial_tendsto_poissonPMFReal_atTop`.
+The main library's physical Helstrom gap and compact threshold laws
+supply related finite-matrix infrastructure. The direct check uses
+700-decimal physical square roots of the original $4\times4$ matrices,
+six parameter points and the small-intensity preparation. The displayed
+estimates prove the stated continuum limits. Independent GPT Pro
+checked the Cholesky, retained marginal, simulations and the two
+intensity asymptotics. The source square-root and entropy inputs are
+those of (638.1), §639 and Theorem 640.1. The unrestricted ordinary
+Petz coefficient-six question remains open.
+[Yang v2](https://arxiv.org/abs/2609.33815v2) · [Guţă–Kahn](https://arxiv.org/abs/quant-ph/0512075) · [Tsang v5](https://arxiv.org/abs/2103.08532v5)
+
+## 追加锚（本行以下为增补区）
