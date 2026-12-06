@@ -4595,3 +4595,43 @@ certification of the balancing integrals and formalization also
 remain unclaimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 16. A one-sided rare-work law at every positive joint scale
+
+Use the physical completed-run experiment of §15, with independent revealed seeds, the two armwise mean exposure bounds and the actual signed-work chance bounds. Write $\mathcal R_j(u)$ for the exact passive infimum at exposure $u$ and use $C(U)$ from (15.4). The superscript $=$ denotes equality of both chance bounds. Acquisition and stopping retain the conventions of §15.
+
+**Theorem 16.1 (Attainable first-order gain at arbitrary positive scales).** Fix $U>0$. For every sequence $\alpha_j>0$ with $\alpha_j\to0$,
+$$
+\liminf_{j\to\infty}\frac{\mathcal R_j(U)-\mathcal V_j(U,\alpha_j)}{\alpha_j}\ge C(U)
+$$
+for each of $\mathcal V=\mathcal I,\mathcal I^{=},\mathcal F,\mathcal F^{=}$. In particular this holds when $\alpha_j$ is of order $A_j$ or is $o(A_j)$. At $\alpha=0$ the four risks equal $\mathcal R_j(U)$ by the zero-budget implication of (13.14).
+
+First, for each row the exact function $u\mapsto\mathcal R_j(u)$ is finite, convex and nonincreasing on $u>0$. Seed mixing at probabilities fixed before observing either arm mixes the two mean exposures separately and mixes the risk. Apply this to policies arbitrarily close to the two passive infima to get convexity. The zero-run policy gives finiteness. By (15.17), $\mathcal R_j(u)\to q_c(u)$ at every $u>0$, where $q_c(u)=q(H^{-1}(cu/2))$. This limit is differentiable at $U$, with derivative $-\lambda=\lim_j(-\lambda_j)$ by (15.6).
+
+If $u_j\to U$, the secant of $\mathcal R_j$ between $U$ and $u_j\ne U$ is bounded between its secants from $U-\epsilon$ to $U$ and from $U$ to $U+\epsilon$, for any fixed $0<\epsilon<U$ and all sufficiently large $j$. Take the limits of these fixed secants and then let $\epsilon\downarrow0$. Thus for every such sequence,
+$$
+\mathcal R_j(u_j)=\mathcal R_j(U)-\lambda(u_j-U)+o(|u_j-U|),
+$$
+with exact equality at zero displacement.
+
+For exact chance equality use the physical fast branch, the two correction branches and their exact common-seed weights of (15.20)–(15.22), with $\alpha=\alpha_j$. The fast mass is $\beta_j=\alpha_j(1-A_j)$ and the correction masses $r_{+,j},r_{-,j}$ are nonnegative and $O(\alpha_j A_j)$ uniformly. Let $s_j=1-\beta_j-r_{+,j}-r_{-,j}$. Let $m_{f,j},m_{+,j},m_{-,j}$ be the maxima over arms of the exact scaled mean exposures of those branches. In the notation of §15.4, $m_{f,j}=u_{d,j}+O(A_j)$, with $u_{d,j}\to u_d$, and both correction means are bounded. The Bayes risk of the fast exit is $q(\ell_{d,j})+O(A_j)$ with $\ell_{d,j}\to\ell_d$.
+
+Use a passive policy on the remaining seed mass, at the exact exposure bound
+$$
+u_j=\frac{U-\beta_j m_{f,j}-r_{+,j}m_{+,j}-r_{-,j}m_{-,j}}{s_j}.
+$$
+It is positive for all sufficiently large $j$ and satisfies $u_j-U=\alpha_j(U-u_d)+o(\alpha_j)$. This choice meets both armwise budgets by the defining maxima. A passive policy with risk at most $\mathcal R_j(u_j)+\alpha_j^2$ exists by the definition of the infimum. Choosing this policy uses the known experiment and revealed seed. Its actuation is zero, so the two exact chance equalities supplied by the three nonpassive branch weights still hold. All four branch action schedules are prescribed by the seed.
+
+The equal-prior risk of the resulting feasible exact-chance policy satisfies
+$$
+\begin{aligned}
+r_j
+&=s_j\mathcal R_j(u_j)+\alpha_j q(\ell_d)+o(\alpha_j)\\
+&=\mathcal R_j(U)-\alpha_j\bigl[q_c(U)+\lambda(U-u_d)-q(\ell_d)\bigr]+o(\alpha_j).
+\end{aligned}
+$$
+The correction branches contribute at most their total mass. The secant estimate applies since $u_j-U=O(\alpha_j)$. The bracket is $C(U)$ by (15.4) and (15.6). The exact-chance actuation-independent class is contained in the other three classes, which proves the four estimates. $\square$
+
+The limiting fixed-exposure passive risk sets the slope at $U$. All baseline risks in the comparison are finite-row optima, and the chance equalities use the same actual work laws as §15.5. The matching upper bound on the gain for positive $\alpha_j=O(A_j)$ remains open.
+
+## 追加锚（本行以下为增补区）
