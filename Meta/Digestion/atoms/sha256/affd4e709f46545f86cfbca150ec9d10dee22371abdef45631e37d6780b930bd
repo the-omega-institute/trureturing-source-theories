@@ -1,0 +1,66 @@
+## 59. Stable resistance coordinates and expected physical heat traces
+
+Retain the actual iid walk and boundary conditions of §§54–57. Suppose
+now that $\mathbb P(r_j>u)\sim Au^{-\gamma}$ with $A>0$ and
+$0<\gamma<1$. Set $a_N=(AN)^{1/\gamma}$. Let $S$ be the subordinator
+with intensity $dx\,\gamma v^{-1-\gamma}dv$, equivalently
+
+$$\mathbb E\exp(-z S(x))=\exp[-x\Gamma(1-\gamma)z^\gamma].$$
+
+On $[0,1]$ set $S_N(x)=a_N^{-1}\sum_{j=1}^{\min(\lfloor Nx\rfloor,N-1)}r_j$.
+For any $0<v<w<\infty$, the probability for a single mark $r_j/a_N$
+to belong to $(v,w]$, multiplied by $N$, tends to $v^{-\gamma}-w^{-\gamma}$.
+On finitely many disjoint rectangles in time and mark coordinates the
+independent edge probabilities thus give convergence of the joint
+generating functions to independent Poisson generating functions. The
+largest individual cell probability tends to zero and the missing
+edge at time one makes a vanishing contribution. For any fixed lower
+mark cutoff $\varepsilon>0$, the count above it has bounded mean and
+the probability of a mark exceeding $K$ is at most $C K^{-\gamma}$.
+This gives tight finite point processes above $\varepsilon$ and hence
+Poisson point process convergence there. The limit has distinct
+interior jump times almost surely. The cumulative sum of the marked
+points is continuous in the Skorokhod $J_1$ topology at these finite
+configurations, by linearly matching jump times between adjacent jumps.
+The expected uniform difference caused by discarded small jumps is at
+most
+
+$$\frac{N}{a_N}\,\mathbb E[r\mathbf 1_{r\le\varepsilon a_N}]
+\le C\varepsilon^{1-\gamma}$$
+
+for sufficiently large $N$, by the tail integral. The limiting Poisson
+process has the same bound on the sum of small marks. Markov's
+inequality and then $\varepsilon\downarrow0$ give $S_N\Rightarrow S$
+in $J_1$. The claimed Laplace exponent follows by integrating
+$\gamma (1-e^{-zv})v^{-1-\gamma}$.
+
+Put $\ell=S(1)$ and $\nu=S_\# dx$. Almost surely $0<\ell<\infty$,
+$S$ has no fixed-time jumps, and it is strictly increasing. Indeed each
+nonempty rational time interval has infinitely many positive jumps by
+the infinite intensity near zero. Thus $\nu$ is nonatomic, with
+infinite closed support containing $0$ and $\ell$.
+
+Use the following string definition on $L^2(\nu)$. Its form domain is
+the image of $H^1([0,\ell])$ for Neumann, and of $H_0^1([0,\ell])$
+for Dirichlet. Assign each mass-equivalence class the energy
+
+$$\inf\left\{\int_0^\ell |g'|^2 : g\text{ is an admissible representative}\right\}.$$
+
+A continuous representative's values are determined on the support
+of $\nu$. The minimizing extension is affine on each complementary
+interval, by Cauchy–Schwarz on that interval. It belongs to the same
+$H^1$ domain, since replacing a representative by these affine
+segments reduces energy. For infinitely many gaps this follows by
+uniform and weak $H^1$ compactness of the extensions on finite sets
+of gaps. The endpoint conditions are preserved. This makes the
+minimum unique. The mass and energy bound controls the $H^1$ norm
+of the minimizing representative, by choosing a point of the support
+with squared value at most the mass norm squared and bounding
+oscillation by Cauchy–Schwarz. The form is closed by the same uniform
+compactness and lower semicontinuity argument, and its image in
+$L^2(\nu)$ is dense, using continuous approximations and the absence
+of endpoint atoms for Dirichlet. Compactness gives the ordered discrete
+variational spectrum $\lambda_k^B(S)$. Constants give the single
+Neumann zero mode. The Dirichlet first mode is strictly positive by
+the endpoint Poincaré bound and finite $\ell$.
+

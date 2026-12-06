@@ -1,0 +1,75 @@
+**Theorem 59.1.** For every $\theta_N\to\theta>0$, the true finite heat
+traces have the convergence in law and in expectation
+
+$$\operatorname{Tr}\exp(-\theta_N N a_N L_N^B)
+\ \Rightarrow\ H^B(\theta,S)=\sum_k e^{-\theta\lambda_k^B(S)},
+\qquad B\in\{\mathrm N,\mathrm D\}.\tag{59.1}$$
+
+The Neumann sum includes its single zero. Subtracting that term gives
+the limit for both actual positive Hodge degrees.
+
+Proof of the spectral limit. On a Skorokhod representation of the
+resistance-process convergence let $\ell_N=S_N(1)$, so $\ell_N\to\ell$.
+The physical resistance mesh is
+$x_i=S_N((i-1)/N)/\ell_N$ for $1\le i\le N$. The empirical probability
+measure on these $N$ nodes is exactly the pushforward of Lebesgue by
+$S_N/\ell_N$, ignoring the single time endpoint. Convergence holds
+pointwise for almost every time, since $J_1$ convergence implies it at
+every continuity time of $S$. Hence the node measures converge weakly
+to $(S/\ell)_\#dx$ by bounded convergence. As in Theorem 56.1, the
+energy quotient for the rescaled finite eigenvalues is exactly
+$\ell_N^{-1}\int_0^1|g'|^2/\int |g|^2d\mu_N$ on the piecewise affine
+interpolants. The corresponding limiting energy on $[0,1]$ has
+factor $\ell^{-1}$ and the limiting mass is $(S/\ell)_\#dx$.
+
+For the upper eigenvalue bound sample at the nodes a fixed
+eigenfunction subspace of the limiting problem and interpolate.
+Its mass Gram matrix converges by weak measure convergence. For every
+$f$ in that subspace, interval Cauchy–Schwarz applied to its nodal
+increments bounds the interpolant's energy by $\int_0^1|f'|^2$.
+This holds as a quadratic-form bound on the whole trial subspace,
+including all linear combinations. The length converges, so min-max
+gives the upper bound without requiring a vanishing maximal mesh gap.
+For the lower bound, choose empirical-mass orthonormal eigenfunctions
+spanning the first finitely many indices. The upper bounds give a
+uniform $H^1$ bound on their interpolants as in §56. A subsequence
+converges uniformly with weakly converging derivatives. The limiting
+functions are mass orthonormal and satisfy any Dirichlet conditions.
+For their linear combinations the quotient form is at most the
+energy of the limit representative, which is bounded by weak lower
+semicontinuity. The limiting min-max principle gives the lower bound.
+All fixed indices thus converge on this representation and in law for
+the actual walk.
+
+Proof of trace convergence. Use the physical edge cutoff $r>a_N$,
+with $B_N$ the number removed and $U_N$ the sum of the retained
+resistances. The binomial moment identity yields
+$\sup_N\mathbb E B_N^2<\infty$ because $N\mathbb P(r>a_N)=O(1)$.
+The tail integral gives $\sup_N\mathbb E U_N/a_N<\infty$ and
+$\mathbb E[r^2\mathbf 1_{r\le a_N}]=O(a_N^{2-\gamma})$. Independence
+therefore also gives
+
+$$\mathbb E(U_N/a_N)^2
+\le \frac{N\mathbb E[r^2\mathbf 1_{r\le a_N}]}{a_N^2}
+  +\left(\frac{N\mathbb E[r\mathbf 1_{r\le a_N}]}{a_N}\right)^2=O(1).$$
+
+The full physical count at scaled energy $x$ is at most
+$1+B_N+5\sqrt{8xU_N/a_N}$ by the proven fragmentation inequality
+in §56, with $b_N$ replaced by $a_N$. Dirichlet counts obey the same
+bound by restriction. Thus its $L^2$ norm is $O(1+\sqrt x)$, uniformly
+in $N$. Heat-trace $L^2$ bounds and expected tails follow by integration
+against $\theta_N e^{-\theta_N x}$ as in (56.2). To pass to the limit,
+first retain the first $K$ eigenvalues with a continuous spectral
+cutoff supported in $[0,M+1]$. Their contributions converge on the
+Skorokhod representation. The probability that a finite count below
+$M+1$ exceeds $K$ is uniformly $O((1+\sqrt{M+1})/K)$. The limiting
+count is finite almost surely by the compact form realization. The
+finite cutoff trace therefore converges in probability to the limiting
+cutoff trace on that representation, first letting $K\to\infty$.
+The uniform $L^2$ bound yields convergence in expectation. Fatou
+applied first to each finite partial sum of the heat contribution from
+scaled eigenvalues strictly above $M$ bounds the expected limiting
+spectral tail by the corresponding uniform finite tail bound. Letting
+$M\to\infty$ proves convergence in probability on the representation
+and convergence of expectations, proving (59.1).
+
