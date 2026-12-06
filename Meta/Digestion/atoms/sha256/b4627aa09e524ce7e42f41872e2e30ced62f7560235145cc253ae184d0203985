@@ -1,0 +1,17 @@
+## 124. Sources, attribution and finite verification
+
+**Sources and scope.** Meyerovitch and Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, equation (6) and Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1), supplies the offline objective and primitive-graph conventions (`literature-attested`).
+The block construction, asymptotic value transfer and odd-horizon example are credited to the completed colleague worker's `../q61/proof.txt` and `../q61/replay.py` (`repo-derived`).
+The present writer adds the full finite-horizon theorem, both-copy proof, quantitative poison gap and explicit periodic-tail converse (`repo-derived`); no literature novelty claim is made.
+Continuation I §§63–65 supplies the exact two-matrix base solver; §§66–68 concerns a broader three-state register construction, not an unrestricted field-membership solution.
+The weighted synchronized quadratic-strip theorem and §§114–115 concern their respective physical subclasses; no common-switching-toll restriction is imposed on the base $Q_e$ here.
+This is an exact block-lift subclass of complete three-state arbitrary-toll games, not an exact solver for all complete three-state inputs.
+The original volume's Theorem 22.1 already answers the general exact-output part of Q6.1 negatively, even under a field-membership promise; universal $K$-membership remains a separate unresolved question, as in Remark 120.1.
+
+**Provenance and checks.** Context: `consensus-rnd:sshx`, implementation stage, using the local Theory volume template.
+The completed colleague supplied the construction; one Codex writer sequentially checked and strengthened it here. No independent review vote or reviewer identity is asserted.
+The exact research replay checks both prescribed copies of a primitive two-vertex controller, every horizon through seven, the strict poison-loop bound and the $\sqrt2$ gap on two matrix fixtures. [Q6.1 research and formalization queue](https://github.com/the-omega-institute/trureturing-requests/issues/1255)
+Short words are also checked by independent enumeration of all free-endpoint Bob walks; longer ones use the literal recurrence.
+The local run passed 64 horizon maxima, 5,150 word checks (3,110 containing poison), and 166 independent Bob enumerations.
+The finite replay corroborates the identities; the proofs establish the universal statements. Lean verification and Blueprint coverage are outstanding.
+

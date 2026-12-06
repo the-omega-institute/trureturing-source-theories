@@ -1,0 +1,16 @@
+**Corollary 122.1 (Value, thresholds and all periodic optimizers).** The lift has $V_3=V_2/2$ from every prescribed copy, and $V_3\ge z$ iff $V_2\ge2z$ for $z\in K$.
+An eventually periodic lifted optimizer exists iff an eventually periodic base optimizer exists.
+Every eventually periodic lifted optimizer has poison frequency zero, hence a poison-free tail projecting to an eventually periodic base word attaining $V_2$.
+When at most two physical base matrices occur, exact coordinate output, closed $K$-threshold decisions and periodic-attainment decisions terminate by Continuation I, Theorem 65.1.
+
+**Proof.** The base limit exists and is independent of the start by the primitive-connector argument; alternatively Theorem 116.1 applies directly.
+Divide (121.3) by $t$ to get the value identity and the threshold equivalence.
+More generally (121.7) shows that any infinite lifted word whose prefix rates tend to $V_3$ must have $p(t)/t\to0$, since $T-|q_{\min}|>0$.
+For an eventually periodic edge word this excludes poison in its repeating tail, but permits finitely many prefix poisons.
+Choose a boundary after that prefix. The alternating tail has an even physical period; reading its $b_e$ edges gives a legal eventually periodic base word.
+Its initial active row is fixed and finite. Min-plus monotonicity and homogeneity bound its payoff difference from the base zero row uniformly by the sup norm of that initial row.
+Equation (121.4) then identifies its limiting lifted rate with half its base rate, so that projection attains $V_2$.
+Conversely lift an attaining base word, choosing the corresponding $a_e$ before each $b_e$; from $B_v$ omit the initial $a_e$.
+Both constructions preserve eventual periodicity and halve the limiting rate.
+Zero-density poison alone does not impose periodicity on an arbitrary nonperiodic word. $\square$
+

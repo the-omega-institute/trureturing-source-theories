@@ -1,0 +1,18 @@
+**Proposition 123.1 (Exact $\sqrt2$ terminal separation).** Put $r=\sqrt2$, $c=1+r$, and take the one-vertex, two-loop base
+
+$$
+Q_+=\begin{pmatrix}3/2&3/2+c\\1/2+c&1/2\end{pmatrix},\qquad
+Q_-=\begin{pmatrix}-r/2&c-r/2\\c+r/2&r/2\end{pmatrix}.
+\tag{123.1}
+$$
+
+For $T=100$, deleting target state $2$ after the legal three-edge word $a_-b_-a_-$ raises its offline payoff by exactly $\sqrt2$.
+The lifted value is $1-\sqrt2/2$, with no eventually periodic optimizer from either copy.
+
+**Proof.** Direct recurrence gives $F_{D_-}F_C\mathbf0=(-r/2,r/2,100)$ and
+$F_CF_{D_-}F_C\mathbf0=(r/2,100-r/2,-r/2)$.
+The literal minimum is $-r/2$; the minimum over retained coordinates $0,1$ is $r/2$.
+Thus the gap is exactly $r$, with the same prescribed Alice start and free Bob endpoints.
+Continuation I, §63 proves that this base has value $2-r$ and no eventually periodic optimizer.
+Corollary 122.1 transfers both assertions, including the exclusion of arbitrary eventually periodic lifted words containing poison. $\square$
+

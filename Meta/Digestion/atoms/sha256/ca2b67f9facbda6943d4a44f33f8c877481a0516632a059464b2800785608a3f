@@ -1,0 +1,8 @@
+**Sources and scope.** Meyerovitch and Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, equation (6) and Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1), supplies the offline objective and primitive-graph conventions (`literature-attested`).
+The block construction, asymptotic value transfer and odd-horizon example are credited to the completed colleague worker's `../q61/proof.txt` and `../q61/replay.py` (`repo-derived`).
+The present writer adds the full finite-horizon theorem, both-copy proof, quantitative poison gap and explicit periodic-tail converse (`repo-derived`); no literature novelty claim is made.
+Continuation I §§63–65 supplies the exact two-matrix base solver; §§66–68 concerns a broader three-state register construction, not an unrestricted field-membership solution.
+The weighted synchronized quadratic-strip theorem and §§114–115 concern their respective physical subclasses; no common-switching-toll restriction is imposed on the base $Q_e$ here.
+This is an exact block-lift subclass of complete three-state arbitrary-toll games, not an exact solver for all complete three-state inputs.
+The original volume's Theorem 22.1 already answers the general exact-output part of Q6.1 negatively, even under a field-membership promise; universal $K$-membership remains a separate unresolved question, as in Remark 120.1.
+
