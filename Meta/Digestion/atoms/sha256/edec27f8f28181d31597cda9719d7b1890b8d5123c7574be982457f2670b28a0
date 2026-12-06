@@ -1,0 +1,78 @@
+## 272. Balance-equivalent row shifts and the inherited exact acceptance rules
+
+Some of the displayed necessary inequalities have signed coefficients. Their installed representatives are nonnegative rows, as follows. For a raw row $dv\le\beta$ set
+
+$$
+ h_w=\max(0,-\min_{k<16}d_k),\qquad
+ h_c=\max(0,-\min_{k\ge16}d_k),\qquad
+ \widehat d_k=d_k+h_m\quad(k\text{ in mode }m),\qquad
+ \widehat\beta=\beta+2h_w+2h_c.
+ \tag{272.1}
+$$
+
+Summing the four balance equalities of either mode gives twice that mode's total transition mass, so $\sum_{ij}W_{ij}=\sum_{ij}C_{ij}=2$, including the diagonal terms. Thus (272.1) adds only known equalities. The raw and shifted rows define identical feasible sets on $Av=\mathbf1$. The concrete shifted coefficients and right sides used here are nonnegative.
+
+This equivalence also preserves the exact rational dual proof. More generally, if $\widehat B=B+GA$ and $\widehat b=b+G\mathbf1$, set $\widehat y=y-G^{\mathsf T}z$ and retain $z$. Then
+
+$$
+ a-A^{\mathsf T}\widehat y-\widehat B^{\mathsf T}z
+ =a-A^{\mathsf T}y-B^{\mathsf T}z,\qquad
+ \mathbf1^{\mathsf T}\widehat y+\widehat b^{\mathsf T}z
+ =\mathbf1^{\mathsf T}y+b^{\mathsf T}z.
+ \tag{272.2}
+$$
+
+For (272.1), the row of $G$ has entries $h_w/2$ in the four warm balance positions and $h_c/2$ in the four cold positions. Formula (272.2) is a polynomial identity over $\mathbb Q$, also for polynomial multipliers. It applies to the already corrected multipliers as well: every accepted rational slack, its Bernstein bounds, the upper-multiplier signs and the corrected objective are preserved exactly under this transport. The repair below is evaluated on the specified installed nonnegative representatives. This does not require the numerical active basis to remain the same under a row change. Direct rational readback of the nine supplied joint families verifies (272.2) for all $288$ slack polynomials and all nine objective polynomials.
+
+Let $B_*v\le b_*$ denote the installed joint system of $170$ rows. Keep exactly the costs of (255.1), with $x=(r,1,c,cu)$, $m_i=x_i^3$, $T=\sum_i m_i$:
+
+$$
+ T\Delta(\rho)=a\cdot v+\alpha_0\mathcal H,\qquad
+ \mathcal H=T\log T-\sum_i m_i\log m_i
+       -T[\log(9/8)+\log(4097/4096)].
+ \tag{272.3}
+$$
+
+In particular the warm and cold field coefficients in the costs remain $765/1456$ and $765/364$.
+
+Each stored dual family has eight `eq` and the appropriate number of `ub` polynomials, encoded by the rational monomial rows of §256. On a closed leaf $Q$ use the exact tensor Bernstein bounds $\operatorname{lo}_Q,\operatorname{hi}_Q$ of (256.3), with each polynomial's actual coordinate degrees as in §§259 and 269; for zero both bounds are zero. For its proposed multipliers $y,z$ compute
+
+$$
+\begin{gathered}
+ s_k=a_k-\sum_iA_{ik}y_i-\sum_l(B_*)_{lk}z_l,\qquad
+ \delta_l=\max(0,\operatorname{hi}_Q(z_l)),\\
+ \epsilon_m=\max\bigl(0,\max_{k\text{ in mode }m}[-\operatorname{lo}_Q(s_k)]\bigr),\\
+ O_Q=\sum_i y_i+\sum_l(b_*)_lz_l,\qquad
+ R_Q=\sum_l(b_*)_l\delta_l+2\epsilon_w+2\epsilon_c.
+ \tag{272.4}
+\end{gathered}
+$$
+
+Subtract $\delta_l$ from the upper multiplier $z_l$, and $\epsilon_m/2$ from each of that mode's four equality multipliers. The corrected upper multipliers are nonpositive; the corrected column slacks are
+
+$$
+ s_k+\epsilon_m+\sum_l\delta_l(B_*)_{lk}\ge0.
+$$
+
+Here the equality-column sum is two even for a loop column, and all installed upper coefficients are nonnegative. Multiplying the constraints by these corrected multipliers proves $a\cdot v\ge O_Q-R_Q$ throughout the leaf.
+
+For completeness the entropy polynomial is unchanged. The mass ranges on $Q=[r_-,r_+]\times[c_-,c_+]\times[u_-,u_+]$ are $[r_-^3,r_+^3]$, $[1,1]$, $[c_-^3,c_+^3]$, $[(c_-u_-)^3,(c_+u_+)^3]$. Write these as $[a_i,b_i]$ and put $T_0=\tfrac12\sum_i(a_i+b_i)$. Let $L_i(m)$ be the affine chord through $-a_i h(a_i)$ and $-b_i h(b_i)$, or the corresponding constant when the endpoints coincide. Use exactly the forty-term logarithm brackets $\ell,h$ of (256.6), powers-of-two reduction to $1\le y\le2$, inversion for arguments below one, and outward rounding to $10^{-36}\mathbb Z$. Concavity of $-m\log m$ and the tangent bound for $T\log T$ give
+
+$$
+ Q_Q=T[\ell(T_0)+1-h(9/8)-h(4097/4096)]-T_0+\sum_iL_i(m_i)
+ \le\mathcal H.
+ \tag{272.5}
+$$
+
+Set $\alpha_-=255/(1456h(2))$. Both exact leaf tests must hold:
+
+$$
+ \operatorname{lo}_Q(Q_Q)>0,\qquad
+ \operatorname{lo}_Q\left(O_Q-R_Q+\alpha_-Q_Q-\frac{T}{10^6}\right)>0.
+ \tag{272.6}
+$$
+
+The first justifies $\alpha_0\mathcal H\ge\alpha_-Q_Q$; the second proves $T\Delta>T/10^6$. These are rational inequalities, recomputed from the saved families. The floating-point discovery and generation branches only propose data.
+
+For each slab start from its exact closed domain. Decode a leaf path by bisecting the longest side relative to its original side length, breaking ties in $(r,c,u)$ order; bits $0,1$ select the lower and upper closed halves. Check the exact domain and margin $1/1000000$, family lengths and indices, distinct binary paths, prefix freedom, and Kraft sum $\sum_p2^{-|p|}=1$. Extending the paths to their common maximum depth gives disjoint word sets whose cardinalities sum to every word of that depth. Thus the closed leaves cover the entire original domain, including shared faces and all outer boundaries. Passing (272.6) on every leaf proves the strict margin on the whole slab for every physical complex eigenframe.
+
