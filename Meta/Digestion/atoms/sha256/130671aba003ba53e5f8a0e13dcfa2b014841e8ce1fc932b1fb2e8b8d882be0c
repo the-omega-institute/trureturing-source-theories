@@ -1,0 +1,16 @@
+**Theorem 25.2 (All other nonhonest centers are uniformly localized).**
+Put
+
+$$
+K_9(d)=d^{17}+18d^{20}+153d^{23}.
+$$
+
+For every allowed forest and every center $\rho$ which is neither a
+codeword nor of the form in Proposition 25.1,
+
+$$
+|\mathcal L_9(\rho)|\le K_9(d).
+\tag{25.2}
+$$
+
+Consequently, on every source with maximum degree at most $\Delta$,

@@ -1,0 +1,46 @@
+**Proposition 25.1 (Exact single-vertical-defect list).** Let $w\in C_G(d)$,
+let $v$ be a source vertex, and let $0\ne\alpha\in R$. Let $\delta_v$
+be the word supported with value one on its actual vertical. Then
+$\rho=w+\alpha\delta_v$ is not a codeword, and
+
+$$
+\begin{aligned}
+\mathcal L_9(\rho)
+ &=\{w\}\ \cup\ \{w+A_{e,v}(\alpha):e\ni v\},\\
+(U_e,P_e,L_e,Q_e)(A_{e,v}(\alpha))
+ &=(x_e,0,-x_e,0),\qquad x_e=-D[v,e]\alpha,\\
+|\mathcal L_9(\rho)|&=1+\deg_J(v).
+\end{aligned}
+\tag{25.1}
+$$
+
+All other row paths in $A_{e,v}(\alpha)$ vanish; its verticals are
+forced by $V=-DS$. The candidate $w$ has distance one, and every
+other displayed candidate has distance exactly nine. The representation
+$w+\alpha\delta_v$ with $\alpha\ne0$ is unique.
+
+*Proof.* Translate by $w$. Any candidate has physical weight at most
+ten. If its source total vector were nonzero, the nonzero-total support
+could have no degree-one vertex. The source is simple, so at least
+three rows would be occupied, costing at least twelve horizontal
+coordinates. Thus all row totals vanish. Two active rows cost at least
+sixteen horizontal coordinates, and three nonzero paths on one row cost
+at least thirteen. A nonzero candidate of weight at most ten must
+therefore use two opposite nonzero coefficients on a single row.
+
+The physical pair costs from §23 are $9,9,10,11,11,12$ for
+$UP,LQ,UL,UQ,PL,PQ$, respectively, including their actual endpoint
+verticals. Only $UP,LQ,UL$ need consideration. The first two have no
+verticals and are at distance ten from $\alpha\delta_v$. The $UL$
+rectangle has eight nonzero horizontals and two nonzero endpoint
+verticals. Its distance is at most nine exactly when $v$ is an endpoint
+and its value there equals $\alpha$. The equation
+$-D[v,e]x_e=\alpha$ gives precisely (25.1); the other endpoint then has
+value $-\alpha$ and is the ninth discrepancy. Different rows give
+different private horizontal supports. A lone nonzero vertical is not
+a circulation, so the center is nonhonest. Finally two representations
+would give a nonzero circulation supported on at most two verticals,
+which is impossible, proving uniqueness. Only multiplication by unit
+signs was used; nonunits and increments of order two are included.
+$\square$
+

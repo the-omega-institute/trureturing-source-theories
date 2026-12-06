@@ -1,0 +1,92 @@
+**every nonhonest center** satisfies
+
+$$
+|\mathcal L_9(\rho)|\le\max\{1+\Delta,K_9(d)\}.
+\tag{25.3}
+$$
+
+For fixed $d$ and $\Delta$ this is independent of the number, depth and
+shape of the attached trees.
+
+*Proof.* An empty list needs no argument. Otherwise choose an anchor
+$a\in\mathcal L_9(\rho)$ and translate to $\rho^0=\rho-a$ and
+$z^0=z-a$. Then $\operatorname{wt}(\rho^0)\le9$ and every translated
+candidate has weight at most eighteen. Let $B$ contain the four core
+vertices, all vertices with nonzero received vertical, and both
+endpoints of every row containing a nonzero received horizontal
+coordinate. There are at most eighteen noncore vertices in $B$.
+Retain the five core rows and the forest rows with both endpoints in
+$B$. There are at most eighteen retained forest rows: orient each
+host tree away from its core root and assign every retained forest
+edge to its distinct noncore child in $B$.
+
+Suppose a candidate is active on an omitted forest row $e$. Its
+received horizontals are zero. Its total is zero by the tree-cut
+equation, so it has at least two nonzero paths, costing at least eight
+discrepancies. Three paths cost at least thirteen. At an endpoint
+$s\notin B$, no other incident row has marked received horizontals;
+any other active incident row would add at least eight discrepancies,
+since $s$ is noncore and every such row is a forest row. Thus all its
+other incident contributions vanish. If $S_e\ne0$, the one actual
+vertical at $s$ is a nonzero discrepancy.
+
+For $UP$ or $LQ$, the nine horizontal discrepancies exhaust the budget
+and $S_e=0$. Subtracting that same-layer connector from $z^0$ gives
+exactly $\rho^0$ on every coordinate. Hence $\rho$ is a codeword,
+one of the excluded cases. For $UQ$ or $PL$, nine horizontals and the
+outside endpoint vertical already cost ten; $PQ$ costs ten horizontals.
+These cases are impossible.
+
+The remaining case is $U_e=x,L_e=-x$, $P_e=Q_e=0$, with $x\ne0$.
+It has eight horizontal discrepancies. There can be only one endpoint
+$s\notin B$, whose vertical is the ninth discrepancy; write $v\in B$
+for the other endpoint. Every coordinate outside these nine agrees
+with $\rho^0$. Subtract the complete $UL$ rectangle, including both
+of its actual verticals, from $z^0$ to get a codeword $b$. At $s$ this
+removes the whole vertical value, leaving received zero. At $v$ it
+changes the previously matching vertical by $D[v,e]x$. Consequently
+
+$$
+\rho^0=b+\alpha\delta_v,\qquad \alpha=-D[v,e]x\ne0.
+$$
+
+Adding back $a$ puts the original center in Proposition 25.1, the
+second excluded case. Thus no candidate under the theorem's hypotheses
+is active on an omitted forest row. This is the required additional
+exception to a blanket localization assertion for nonhonest centers.
+
+Each translated active forest row uses at least eight nonzero
+horizontals, so weight at most eighteen permits at most two such rows.
+Among at most eighteen retained forest rows, choose $j=0,1,2$ active
+rows. For any chosen support the ambient current space, allowing zero
+coefficients on the chosen rows, has exactly $d^{17+3j}$ elements:
+choose the two core total parameters and the first three path
+coefficients on the five core rows and those $j$ forest rows. The
+fourth coefficients and all verticals are forced. This is a count over
+$\mathbb Z/d$, without field ranks or division. Summing the upper
+counts gives
+
+$$
+\sum_{j=0}^2\binom{18}{j}d^{17+3j}=K_9(d).
+$$
+
+Translation preserves list sizes. Applying Proposition 25.1 to the
+excluded nonhonest centers proves (25.3). $\square$
+
+The degree restriction in (25.3) is necessary. Attach an outward star
+at a core root $v$ and use the fixed nonhonest word $\alpha\delta_v$.
+Its list has exactly $1+\deg_J(v)$ elements. Thus nonhonesty alone
+does not give a bound independent of mask size at unrestricted degree.
+Together with the honest-center result in §23, Theorem 25.2 says that,
+at fixed $d$, every family of centers outside these two exceptional
+types has bounded lists. Within a fixed degree class, only the honest
+type can have lists unbounded in mask size.
+
+Fixing $d$ also matters. On a fixed mask take $\rho$ to have a single
+nonzero reply $\beta$ on one horizontal segment of an upper $UP$
+connector and zero elsewhere. Zero is within distance one, and all
+$d-1$ nonzero currents on that connector are within distance nine:
+eight other segments differ, and the marked segment adds at most one.
+This nonhonest center has at least $d$ candidates even on a degree-three
+source. No bound independent of both $d$ and mask size is asserted.
+
