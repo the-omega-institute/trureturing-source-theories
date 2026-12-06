@@ -1,0 +1,8 @@
+## 284. Verified antecedents and the original Wu sign
+
+At read-only main pin `490229878638df6830fa07b4d9715cd88927c930`, the squared-amplitude transition law and double stochasticity are supplied by `D5/S3/Quantum/Decoherence/ProjectedUnistochasticDynamics.lean`, theorem `projected_dynamics_is_unistochastic`, using `RHLinalg.normSqMatrix_mem_doublyStochastic_of_unitary`. The polygon closure and orthogonal-amplitude lift already occur as the private lemmas `polygon` and `amplitudes` in `D5/S3/Quantum/Matrix/Unistochastic/BraceletMonoid.lean`; they are inherited ingredients here. The classical Birkhoff–von Neumann theorem is used as `exists_eq_sum_perm_of_mem_doublyStochastic` and `doublyStochastic_eq_convexHull_permMatrix` in `Mathlib/Analysis/Convex/Birkhoff.lean`, whose file credits Bhavik Mehta, at the manifest-pinned Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The former is also used in `D5/S3/Weil/ZetaLinear/VonNeumann.lean`.
+
+The supplied higher-CAR saturation argument gives the fixed-plane reduction, its exact two-column projection, and the convex-hull application above. These are ordinary mathematical proofs; no new Lean/kernel verification or literature-wide novelty is asserted. The criterion in Theorem 280.1 concerns the two outgoing columns of one other mode. Proposition 283.1 concerns the joint incoming and outgoing columns in a fixed three-mode example. Assigning a positive trace-one spectrum to an actual completed frame gives a faithful physical state, but the nonphysical pair (281.3) supplies none.
+
+Wu retains attribution for the original functional and coefficient, [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The general signed Wu inequality remains open.
+

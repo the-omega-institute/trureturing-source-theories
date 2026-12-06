@@ -1,0 +1,34 @@
+**lemma 279.1 (CAR block and saturated columns).** The other jump has exactly the form
+
+$$
+J_b=Z\otimes K,\qquad K^2=0,\qquad K^\ast K+KK^\ast=I_H.
+\tag{279.1}
+$$
+
+If an orthonormal frame satisfies $W^a_{10}=|\langle\psi_1,J_a\psi_0\rangle|^2=1$, phases can be chosen so that
+
+$$
+\psi_0=|1\rangle\otimes v,\qquad \psi_1=|0\rangle\otimes v,\qquad \|v\|=1.
+\tag{279.2}
+$$
+
+Fix these vectors pointwise. Put $S=\operatorname{span}(\psi_0,\psi_1)$, $E=S^\perp=\mathbb C^2\otimes v^\perp$, $m=\dim E=2(d-1)$ and $\mathcal I=\{2,\ldots,2d-1\}$. Define
+
+$$
+\zeta=\langle v,Kv\rangle,\qquad x=Kv-\zeta v,\qquad h=\|x\|^2.
+\tag{279.3}
+$$
+
+For $C_{ij}=|\langle\psi_i,J_b\psi_j\rangle|^2$, the fixed source rows and the two projected outgoing vectors are
+
+$$
+C_{00}=C_{11}=|\zeta|^2,\quad C_{10}=C_{01}=0,\qquad
+P_EJ_b\psi_0=-|1\rangle\otimes x,\quad
+P_EJ_b\psi_1=|0\rangle\otimes x.
+\tag{279.4}
+$$
+
+Proof. If $J_b=\left(\begin{smallmatrix}A&B\\D&F\end{smallmatrix}\right)$ in the first-mode tensor decomposition, anticommutation with $e\otimes I_H$ gives $D=0$ and $F=-A$; anticommutation with $e^\ast\otimes I_H$ also gives $B=0$. Thus $K=A$ and the remaining CAR relations give (279.1). The equality chain $1=|\langle\psi_1,J_a\psi_0\rangle|\le\|J_a\psi_0\|\le1$ forces (279.2). Applying $Z\otimes K$ now gives (279.4), including its minus sign. $\square$
+
+Only the common orthonormal completion $(\psi_k)_{k\in\mathcal I}$ in $E$ will vary below; $J_a,J_b,v,S,\zeta,h$ remain fixed. This specifies a projection of actual common-frame data onto two outgoing columns of one other mode.
+

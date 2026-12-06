@@ -1,0 +1,4 @@
+## 279. A fixed saturated CAR plane and the exact other-mode block
+
+This append continues §§275–278 at Theory pin `62783a8eedb59d9e74f5ee7cae7cd5f89264ef76`. Work in the literal $n$-mode CAR representation, $n\ge2$, with target-first transition entries. Write $\mathcal H=\mathbb C^2\otimes H$, $d=\dim H=2^{n-1}$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$ and $J_a=e\otimes I_H$. Fix one other mode $b$.
+

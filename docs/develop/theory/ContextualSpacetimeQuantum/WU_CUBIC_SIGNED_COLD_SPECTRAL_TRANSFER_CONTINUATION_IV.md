@@ -4521,3 +4521,155 @@ Wu retains attribution for the original functional and coefficient, [arXiv:2610.
 The original sign for arbitrary coherent physical states remains open. The negative number (275.3) is attained by a nonphysical transition table, so it gives no negative state on the physical orbit with this spectrum. The actual Gibbs state $D$ of (270.1) has these ordered roots and $\Delta(D)=0$. The original-observable transformation in §274 and all previously certified slabs retain their stated scope; this append adds no positive slab and no physical counterexample. These are ordinary mathematical proofs and exact finite arithmetic, without a Lean/kernel verification claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 279. A fixed saturated CAR plane and the exact other-mode block
+
+This append continues §§275–278 at Theory pin `62783a8eedb59d9e74f5ee7cae7cd5f89264ef76`. Work in the literal $n$-mode CAR representation, $n\ge2$, with target-first transition entries. Write $\mathcal H=\mathbb C^2\otimes H$, $d=\dim H=2^{n-1}$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$ and $J_a=e\otimes I_H$. Fix one other mode $b$.
+
+**lemma 279.1 (CAR block and saturated columns).** The other jump has exactly the form
+
+$$
+J_b=Z\otimes K,\qquad K^2=0,\qquad K^\ast K+KK^\ast=I_H.
+\tag{279.1}
+$$
+
+If an orthonormal frame satisfies $W^a_{10}=|\langle\psi_1,J_a\psi_0\rangle|^2=1$, phases can be chosen so that
+
+$$
+\psi_0=|1\rangle\otimes v,\qquad \psi_1=|0\rangle\otimes v,\qquad \|v\|=1.
+\tag{279.2}
+$$
+
+Fix these vectors pointwise. Put $S=\operatorname{span}(\psi_0,\psi_1)$, $E=S^\perp=\mathbb C^2\otimes v^\perp$, $m=\dim E=2(d-1)$ and $\mathcal I=\{2,\ldots,2d-1\}$. Define
+
+$$
+\zeta=\langle v,Kv\rangle,\qquad x=Kv-\zeta v,\qquad h=\|x\|^2.
+\tag{279.3}
+$$
+
+For $C_{ij}=|\langle\psi_i,J_b\psi_j\rangle|^2$, the fixed source rows and the two projected outgoing vectors are
+
+$$
+C_{00}=C_{11}=|\zeta|^2,\quad C_{10}=C_{01}=0,\qquad
+P_EJ_b\psi_0=-|1\rangle\otimes x,\quad
+P_EJ_b\psi_1=|0\rangle\otimes x.
+\tag{279.4}
+$$
+
+Proof. If $J_b=\left(\begin{smallmatrix}A&B\\D&F\end{smallmatrix}\right)$ in the first-mode tensor decomposition, anticommutation with $e\otimes I_H$ gives $D=0$ and $F=-A$; anticommutation with $e^\ast\otimes I_H$ also gives $B=0$. Thus $K=A$ and the remaining CAR relations give (279.1). The equality chain $1=|\langle\psi_1,J_a\psi_0\rangle|\le\|J_a\psi_0\|\le1$ forces (279.2). Applying $Z\otimes K$ now gives (279.4), including its minus sign. $\square$
+
+Only the common orthonormal completion $(\psi_k)_{k\in\mathcal I}$ in $E$ will vary below; $J_a,J_b,v,S,\zeta,h$ remain fixed. This specifies a projection of actual common-frame data onto two outgoing columns of one other mode.
+
+## 280. Exact joint outgoing compatibility by a polygon condition
+
+**theorem 280.1 (two-vector unistochastic completion).** If $h=0$, both outgoing columns on $\mathcal I$ vanish. If $h>0$, a prescribed pair $A_k=C_{k0}$, $B_k=C_{k1}$ on $\mathcal I$ is realized by a common orthonormal completion of (279.2) if and only if $p=A/h$, $q=B/h$ satisfy
+
+$$
+p_k,q_k\ge0,\qquad \sum_kp_k=\sum_kq_k=1,\qquad
+2\max_k\sqrt{p_kq_k}\le\sum_k\sqrt{p_kq_k}.
+\tag{280.1}
+$$
+
+Equivalently, $p,q$ are the first two columns of the entrywise squared moduli of some $m\times m$ unitary. This equivalence concerns the two columns jointly.
+
+Proof. For $h>0$, the vectors $u=-|1\rangle\otimes x/\sqrt h$ and $w=|0\rangle\otimes x/\sqrt h$ are orthonormal in $E$. Their coordinates $\alpha_k,\beta_k$ in any common completion satisfy $|\alpha_k|^2=p_k$, $|\beta_k|^2=q_k$ and $\sum_k\overline{\alpha_k}\beta_k=0$. The triangle inequality gives the last condition in (280.1).
+
+Conversely, nonnegative lengths $\ell_k$ admit complex segments of those lengths summing to zero precisely when $2\max_k\ell_k\le\sum_k\ell_k$. For completeness, the attainable magnitudes of their sum form
+
+$$
+\left[\max\left(0,2\max_k\ell_k-\sum_k\ell_k\right),\ \sum_k\ell_k\right].
+\tag{280.2}
+$$
+
+Starting with one segment, adding a segment of length $a$ changes an attainable interval $[L,U]$ into $[\max(0,L-a,a-U),U+a]$: at magnitude $r\in[L,U]$, rotation of the new segment gives $[|r-a|,r+a]$, and continuity fills the resulting interval. Induction gives (280.2), including zero lengths.
+
+Apply this with $\ell_k=\sqrt{p_kq_k}$ and choose phases $\theta_k$ with $\sum_k\ell_ke^{i\theta_k}=0$. Then $\alpha_k=\sqrt{p_k}$ and $\beta_k=\sqrt{q_k}e^{i\theta_k}$ form an orthonormal pair. The isometry $u\mapsto\alpha$, $w\mapsto\beta$ extends to a unitary $E\to\mathbb C^m$; its inverse coordinate basis is the required completion. Thus the fixed source vectors are unaffected. The case $h=0$ follows directly from (279.4). $\square$
+
+For two physical modes, $m=2$. The polygon condition is $p_2q_2=p_3q_3$; normalization turns this into $p_2+q_2=1$, hence $p_2=q_3$ and $p_3=q_2$. Therefore $C_{20}=C_{31}$ and $C_{30}=C_{21}$, exactly the two outgoing identities of Theorem 276.1. Applying the same argument separately to $K^\ast$ gives its incoming companions $C_{02}=C_{13}$ and $C_{03}=C_{12}$. If the corresponding projected norm vanishes, those identities are automatic. Separate outgoing and incoming realizability does not assert that arbitrary prescribed pairs of both kinds share one completion.
+
+## 281. A three-mode obstruction inside the exact convex hull
+
+Let $\mathcal F_v$ be the set of normalized pairs $(p,q)$ physically realized in Theorem 280.1 for the fixed $v$ and $h>0$.
+
+**theorem 281.1 (precise convex hull and nonlinear obstruction).** For these same physical data,
+
+$$
+\begin{aligned}
+\operatorname{conv}\mathcal F_v
+&=\left\{(p,q):p,q\ge0,\ \sum_kp_k=\sum_kq_k=1,\ p_k+q_k\le1\ \text{for every }k\right\}\\
+&=\operatorname{conv}\{(\delta_r,\delta_s):r,s\in\mathcal I,\ r\ne s\},
+\end{aligned}
+\tag{281.1}
+$$
+
+where $\delta_r$ is the coordinate probability vector. In unnormalized coordinates the hull is exactly
+
+$$
+A,B\ge0,\qquad \sum_kA_k=\sum_kB_k=h,\qquad A_k+B_k\le h\quad(k\in\mathcal I),
+\tag{281.2}
+$$
+
+with the fixed source rows (279.4) adjoined. For $h=0$ it is the singleton with $A=B=0$.
+
+Proof. For an orthonormal pair $\alpha,\beta$, the diagonal entries of its rank-two orthogonal projection give $p_k+q_k\le1$. This proves necessity for the hull. Conversely, when $m>2$, append $m-2$ identical columns with entries $(1-p_k-q_k)/(m-2)$. Each new column sums to one, and every row of the completed nonnegative $m\times m$ matrix sums to one. Birkhoff–von Neumann decomposes it into a convex combination of permutation matrices. Their first two columns are $(\delta_r,\delta_s)$ with $r\ne s$, each realized by a completion of the fixed orthonormal pair $u,w$. When $m=2$, the two row bounds and total sum force both row sums to equal one, so the same decomposition applies directly. Scaling by $h$ proves (281.2). $\square$
+
+For a concrete three-mode instance, take $J_a=e\otimes I\otimes I$, $J_b=Z\otimes e\otimes I$ and $v=|10\rangle$. Then $\psi_0=|110\rangle$, $\psi_1=|010\rangle$, $\zeta=0$, $h=1$, and $m=6$. Prescribe, in the complementary spectral-label order $2,3,4,5,6,7$,
+
+$$
+p=(1/2,1/2,0,0,0,0),\qquad
+q=(1/2,0,1/2,0,0,0).
+\tag{281.3}
+$$
+
+Both sums equal one and all row bounds hold. Yet the overlap lengths are $(1/2,0,0,0,0,0)$, so (280.1) would require $1\le1/2$. Thus (281.3) has no common physical completion. Zero padding gives the same obstruction for more modes, choosing mode $b$ occupied and all other occupations fixed in $v$.
+
+Nevertheless the exact pair has the decomposition
+
+$$
+(p,q)=\tfrac12(\delta_2,\delta_4)+\tfrac12(\delta_3,\delta_2).
+\tag{281.4}
+$$
+
+Both summands are physical for the very same fixed source vectors: put the two orthogonal projected jump vectors at the indicated distinct complementary labels and complete the basis. Any affine linear inequality valid for all physical two-column data is valid on their convex hull, hence on (281.4), including the fixed source rows. Consequently no valid linear inequality on just these two outgoing probability columns separates this exact nonphysical pair. The polygon obstruction detects nonconvex compatibility that their complete family of linear inequalities cannot detect. A linear separation using further common-frame observables is a different question; (281.1) assumes no independence of the omitted data.
+
+## 282. Approximate completion of the same two-column data
+
+**proposition 282.1 (physical correction of noisy columns).** Let $d=(2\max_k\sqrt{p_kq_k}-\sum_k\sqrt{p_kq_k})_+$. The interval of attainable polygon moduli gives $d$ as the exact least inner-product modulus of two unit vectors with probability columns $p,q$. A physical completion exists with its first column still $p$ and with a second column $q'$ satisfying $\|q-q'\|_1\le2d$. Conversely, for every physically completed pair $(p',q')$,
+$$
+\|p-p'\|_1+\|q-q'\|_1\ge d^2/2.
+$$
+
+For the upper bound, choose unit amplitudes $a,b$ attaining $d$. If $d<1$, project $b$ orthogonally to $a$ and normalize. The resulting $b'$ has overlap $\sqrt{1-d^2}$ with $b$. The pure-state trace-distance formula and the same coordinate measurement give the bound $2d$. At $d=1$ any orthogonal unit vector gives the bound $2$. Complete the resulting orthonormal pair in the fixed physical complement. For the lower bound, use the phases of a realizing pair of $(p',q')$ to construct amplitudes for $(p,q)$. Their overlap is at most $\|\sqrt{p}-\sqrt{p'}\|_2+\|\sqrt{q}-\sqrt{q'}\|_2$, since the starting amplitudes are orthogonal. Apply $(\sqrt{x}-\sqrt{y})^2\le |x-y|$ and Cauchy–Schwarz.
+
+For the separated pair $p=(1/2,1/2,0,\ldots)$ and $q=(1/2,0,1/2,\ldots)$, the exact minimum at fixed $p$ is $\|q-q'\|_1=1/2$. Orthogonality forces the first two entries of $q'$ to agree. The pair with $q'=(1/4,1/4,1/2,\ldots)$ realizes equality by opposite relative phases in its first two entries.
+
+## 283. Simultaneous incoming and outgoing columns in the same three-mode frame
+
+**proposition 283.1 (pairwise completion fails for four actual jump observables).** In the literal three-mode CAR model there is a fixed saturated source pair and a rational list of the four normalized incoming and outgoing probability columns of a second mode such that each choice of two columns is physically realizable. The entire list is in the convex hull of physical lists and has no common orthonormal realization.
+
+Proof. Write $J_a=e\otimes I$ and $J_b=Z\otimes K$, with $K=e\otimes I$ on the remaining two qubits. For $0<q<1$ set $v=\sqrt q|00\rangle+\sqrt{1-q}|11\rangle$. The projections of the two $J_b$ images and the two $J_b^*$ images of the saturated pair onto its six-dimensional orthogonal complement are $-|1\rangle\otimes Kv$, $|0\rangle\otimes Kv$, $-|1\rangle\otimes K^*v$, and $|0\rangle\otimes K^*v$. Here $Kv=\sqrt{1-q}|01\rangle$ and $K^*v=\sqrt q|10\rangle$ are orthogonal to one another and to $v$. The four normalized images are orthonormal. A common completion therefore realizes exactly the squared moduli of a six-by-four isometry. Each such isometry is attained by extending its columns and rotating the complement while fixing the saturated source pair.
+
+The list is
+$$
+B=\frac13\begin{pmatrix}
+1&1&1&0\\
+1&1&1&0\\
+1&0&0&0\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&3
+\end{pmatrix}.
+$$
+Any two of the first three columns overlap in exactly the first two rows, at equal lengths $1/3$. Opposite relative phases attain pairwise orthogonality there. The last column is disjoint from the first three. A common realization would require the first three columns to have mutually orthogonal, nonzero restrictions to the first two rows. The private rows have disjoint supports, so they contribute zero to those inner products. Three orthogonal nonzero vectors in $\mathbb C^2$ are impossible.
+
+Number the rows from one to six. The lists that assign the four columns to $(3,1,2,6)$, $(2,4,1,6)$, and $(1,2,5,6)$ are physical isometries. Their average gives $B$. For the unnormalized jump probabilities the outgoing columns have common factor $1-q$ and the incoming columns have common factor $q$. Thus the same physical model separates simultaneous realizability from every test using one pair of columns. $\square$
+
+## 284. Verified antecedents and the original Wu sign
+
+At read-only main pin `490229878638df6830fa07b4d9715cd88927c930`, the squared-amplitude transition law and double stochasticity are supplied by `D5/S3/Quantum/Decoherence/ProjectedUnistochasticDynamics.lean`, theorem `projected_dynamics_is_unistochastic`, using `RHLinalg.normSqMatrix_mem_doublyStochastic_of_unitary`. The polygon closure and orthogonal-amplitude lift already occur as the private lemmas `polygon` and `amplitudes` in `D5/S3/Quantum/Matrix/Unistochastic/BraceletMonoid.lean`; they are inherited ingredients here. The classical Birkhoff–von Neumann theorem is used as `exists_eq_sum_perm_of_mem_doublyStochastic` and `doublyStochastic_eq_convexHull_permMatrix` in `Mathlib/Analysis/Convex/Birkhoff.lean`, whose file credits Bhavik Mehta, at the manifest-pinned Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The former is also used in `D5/S3/Weil/ZetaLinear/VonNeumann.lean`.
+
+The supplied higher-CAR saturation argument gives the fixed-plane reduction, its exact two-column projection, and the convex-hull application above. These are ordinary mathematical proofs; no new Lean/kernel verification or literature-wide novelty is asserted. The criterion in Theorem 280.1 concerns the two outgoing columns of one other mode. Proposition 283.1 concerns the joint incoming and outgoing columns in a fixed three-mode example. Assigning a positive trace-one spectrum to an actual completed frame gives a faithful physical state, but the nonphysical pair (281.3) supplies none.
+
+Wu retains attribution for the original functional and coefficient, [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The general signed Wu inequality remains open.
+
+## 追加锚（本行以下为增补区）

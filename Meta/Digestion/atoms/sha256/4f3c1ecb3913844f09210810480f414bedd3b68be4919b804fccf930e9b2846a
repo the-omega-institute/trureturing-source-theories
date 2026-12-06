@@ -1,0 +1,9 @@
+**proposition 282.1 (physical correction of noisy columns).** Let $d=(2\max_k\sqrt{p_kq_k}-\sum_k\sqrt{p_kq_k})_+$. The interval of attainable polygon moduli gives $d$ as the exact least inner-product modulus of two unit vectors with probability columns $p,q$. A physical completion exists with its first column still $p$ and with a second column $q'$ satisfying $\|q-q'\|_1\le2d$. Conversely, for every physically completed pair $(p',q')$,
+$$
+\|p-p'\|_1+\|q-q'\|_1\ge d^2/2.
+$$
+
+For the upper bound, choose unit amplitudes $a,b$ attaining $d$. If $d<1$, project $b$ orthogonally to $a$ and normalize. The resulting $b'$ has overlap $\sqrt{1-d^2}$ with $b$. The pure-state trace-distance formula and the same coordinate measurement give the bound $2d$. At $d=1$ any orthogonal unit vector gives the bound $2$. Complete the resulting orthonormal pair in the fixed physical complement. For the lower bound, use the phases of a realizing pair of $(p',q')$ to construct amplitudes for $(p,q)$. Their overlap is at most $\|\sqrt{p}-\sqrt{p'}\|_2+\|\sqrt{q}-\sqrt{q'}\|_2$, since the starting amplitudes are orthogonal. Apply $(\sqrt{x}-\sqrt{y})^2\le |x-y|$ and Cauchy–Schwarz.
+
+For the separated pair $p=(1/2,1/2,0,\ldots)$ and $q=(1/2,0,1/2,\ldots)$, the exact minimum at fixed $p$ is $\|q-q'\|_1=1/2$. Orthogonality forces the first two entries of $q'$ to agree. The pair with $q'=(1/4,1/4,1/2,\ldots)$ realizes equality by opposite relative phases in its first two entries.
+
