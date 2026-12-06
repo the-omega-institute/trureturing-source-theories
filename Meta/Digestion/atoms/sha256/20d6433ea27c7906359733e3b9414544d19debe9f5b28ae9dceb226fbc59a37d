@@ -1,0 +1,38 @@
+## 699. Weighted reference defects without a relative norm bound
+
+Keep the finite-dimensional setting and ordinary Petz convention of §§688–690.
+Let $T=\operatorname{Tr}_E$, let $\Pi$ be environmental block pinching for
+$E=\bigoplus_jE_j$, and set
+$$
+ \sigma_0=\Pi\sigma,\quad Q=T\sigma=T\sigma_0,\quad
+ P=T\rho,\quad \rho_0=\Pi\rho,\quad L=\log\sigma-\log\sigma_0,
+$$
+$$
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+ \Delta'=D(\rho\Vert\sigma_0)-D(P\Vert Q).
+$$
+The reference $\sigma$ is faithful; the source $\rho$ may be singular.
+The operational statements use the retained-qubit setting of §§689–690;
+the weighted lemmas below use $d_B=\dim B$.
+Assume the local hypotheses of Theorems 689.2 and 690.1 for
+$(\rho,\sigma_0)$: the final coefficient $F$ has normalized within-block
+contrast at most three, and relative source smallness is imposed on
+$\rho_0$ only. In their normalization, put
+$$
+ \Theta=P\otimes F,\qquad
+ \rho_0\le A\Theta,\qquad
+ A=1+\frac{3\varepsilon}{\lambda_{\min}(P)}.
+ \tag{699.1}
+$$
+In particular, $\rho_0$ is faithful and $A$ is uniform on compact faithful
+retained families. Write $n_j=\dim E_j$, $s_j=\operatorname{Tr}F_j$,
+$a_j=s_j/n_j$, and $c=3+\varepsilon$. The normalized reference bracket is
+$$
+ \sigma_{0,j}\le c a_j(Q\otimes I_{E_j}),\qquad
+ \sum_j n_ja_j=1.
+ \tag{699.2}
+$$
+All traces below are ordinary matrix traces, logarithms are natural, and
+$\|\cdot\|_1$ is the full trace norm. Put
+$R=\mathcal R_{\sigma,T}(P)$ and $R_0=\mathcal R_{\sigma_0,T}(P)$.
+

@@ -1,0 +1,44 @@
+**Lemma 699.2 (Exponential-moment loss transfer).** For every $t>1$, put
+$$
+ \psi(t)=\operatorname{Tr}\Theta(e^{tL}-I-tL)\ge0,\qquad
+ b_t^2=\frac{t\Delta+A\psi(t)}{t-1}.
+$$
+Then
+$$
+ \Delta'\le b_t^2.
+ \tag{699.7}
+$$
+
+Proof. The exact pinching identity and data processing give
+$$
+ d_0:=D(\rho\Vert\rho_0)\le\Delta'
+ =d_0+D(\rho_0\Vert\sigma_0)-D(P\Vert Q).
+$$
+Operator Jensen for $\log$ gives $\Pi L\le0$, hence
+$\operatorname{Tr}\rho_0L\le0$. Gibbs variation and Golden–Thompson yield
+$$
+ \begin{aligned}
+ t(\Delta'-\Delta)=t\operatorname{Tr}\rho L
+ &\le d_0+\log\operatorname{Tr}e^{\log\rho_0+tL}\\
+ &\le d_0+\log\operatorname{Tr}\rho_0e^{tL}\\
+ &\le d_0+\operatorname{Tr}\rho_0(e^{tL}-I-tL)\\
+ &\le d_0+A\psi(t)\le\Delta'+A\psi(t).
+ \end{aligned}
+$$
+Here $\log u\le u-1$ and $e^{tL}-I-tL\ge0$ justify the last steps.
+Rearrangement proves (699.7). More generally this loss comparison holds
+whenever a pinched density $\Theta$ satisfies $\rho_0\le A\Theta$,
+including singular $\rho_0$. For $0<\delta<1$ replace $\rho_0$ in the Gibbs
+calculation by $\rho_{0,\delta}=(1-\delta)\rho_0+\delta\sigma_0$. It is
+faithful and pinched. Positivity gives
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0$, so logarithm
+monotonicity gives $D(\rho\Vert\rho_{0,\delta})\le d_0-\log(1-\delta)$.
+For this inequality one can add a positive scalar multiple of the
+identity to both compared matrices and then let the scalar tend to zero.
+The sign of $\operatorname{Tr}\rho_{0,\delta}L$ still follows from
+pinching. The expectation of the fixed positive remainder
+$e^{tL}-I-tL$ tends to its expectation under $\rho_0$, bounded by
+$A\psi(t)$. Taking $\delta$ to zero gives (699.7) on the same scale.
+The sharp-score applications below use the local faithful retained
+hypotheses of §§688–690.
+

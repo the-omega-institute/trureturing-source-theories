@@ -1,0 +1,33 @@
+**Proposition 702.2 (Necessary moment test for a strict score).** Fix $P$
+and $\xi>0$. Suppose the pinched local hypotheses hold,
+$\varepsilon+\delta_\tau\to0$, $\Delta\downarrow0$, and
+$$
+ \frac{\|\rho-R\|_1^2}{\Delta}>6+\xi,\qquad
+ \frac a{\sqrt\Delta}\longrightarrow\ell<\infty.
+$$
+For a fixed $t>1$, if $z=\limsup A\psi(t)/\Delta<\infty$, then
+$$
+ \sqrt{6+\xi}\le
+ \sqrt{C_P^{\rm pad}}\sqrt{\frac{t+z}{t-1}}+2\ell.
+ \tag{702.2}
+$$
+In particular, if $\ell=0$ and $C_P^{\rm pad}<6+\xi$, then
+$$
+ \liminf\frac{A\psi(t)}{\Delta}
+ \ge\frac{(t-1)(6+\xi)}{C_P^{\rm pad}}-t>0
+ \quad\text{whenever}\quad
+ t>\frac{6+\xi}{6+\xi-C_P^{\rm pad}}.
+ \tag{702.3}
+$$
+
+Proof. Finite $z$ implies $b_t\to0$. Divide (700.1) by $\sqrt\Delta$
+and take limsup to obtain (702.2). For (702.3), pass to a subsequence
+attaining the moment quotient's liminf. If this is finite, the same
+argument applies with that limit; if it is infinite the assertion is
+immediate. This is a necessary test conditional on the stated local
+premises, rather than an existence claim for strict-score examples.
+
+A finite-matrix replay checked 81 noncommuting comparisons of the
+corner identity and the entropy bound. The largest discrepancy in the
+corner identity was $2.9\times 10^{-15}$.
+

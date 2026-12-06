@@ -1,0 +1,51 @@
+**Theorem 700.1 (Finite ordinary return and both operational windows).**
+Under the preceding local hypotheses, for sufficiently small $b_t$,
+$$
+ \|\rho-R\|_1\le
+ \left[\sqrt{C_P^{\rm pad}}
+       +O_P(\varepsilon+\delta_\tau+b_t)\right]b_t+2a.
+ \tag{700.1}
+$$
+The constants are uniform on the compact retained families of Theorem
+689.2. Consequently, along a sequence with positive true loss
+$\Delta\to0$, $\varepsilon+\delta_\tau\to0$, and
+$$
+ t\to\infty,\qquad A\psi(t)=o(t\Delta),\qquad a^2=o(\Delta),
+ \tag{700.2}
+$$
+the squared-score limsup is at most $C_P^{\rm pad}$ for fixed $P$.
+In the sharp retained class of Theorem 689.2 this is its sharp coefficient
+$C_P$.
+
+For a label family sharing one $\sigma,T,\Pi$ and satisfying the uniform
+local hypotheses of Theorem 690.1 for $\sigma_0$, use the corresponding
+$a_i,b_{t,i}$ and its constant $K_*$. One common ordinary Petz decoder obeys
+$$
+ d\left(\rho_i^{\otimes N},
+    \mathcal R_{\sigma,T}^{\otimes N}(P_i^{\otimes N})\right)
+ \le\min\left(1,
+    \sqrt{1-e^{-K_*Nb_{t,i}^2}}+\min(1,\sqrt N\,a_i)\right).
+ \tag{700.3}
+$$
+The forward channel is exactly $T^{\otimes N}$. If
+$$
+ \sup_i\Delta_i=O(N^{-1}),\qquad t_N\to\infty,\qquad
+ \sup_i A_i\psi_i(t_N)=o(t_N/N),\qquad
+ \sup_i a_i^2=o(N^{-1}),
+ \tag{700.4}
+$$
+then the original $N\Delta$ comparison, including its risk comparison for
+losses in $[0,1]$, is stable uniformly in the labels.
+
+Proof. Apply Theorem 689.2 at loss $\Delta'$, use (699.7), and add (699.4).
+Under (700.2), $b_t^2/\Delta\to1$ and $a/\sqrt\Delta\to0$, proving the
+score assertion. For (700.3), apply Theorem 690.1 to $R_{0,i}$ and add
+the product displacement (699.4). The decoder depends only on the common
+reference and channel. Finally,
+$$
+ b_{t,i}^2-\Delta_i=\frac{\Delta_i+A_i\psi_i(t)}{t-1},
+$$
+so (700.4) gives $\sup_iN(b_{t_N,i}^2-\Delta_i)=o(1)$ and
+$\sup_i\sqrt N\,a_i=o(1)$, as required. Positive loss is needed only
+for the score quotient; the finite inequalities also hold at zero loss.
+
