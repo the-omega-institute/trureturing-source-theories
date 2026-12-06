@@ -1,0 +1,45 @@
+## 138. Matching a full primitive Alice graph
+
+**Theorem 138.1.** Define the
+global edge occupation LP using one variable $f_e$ per actual
+directed Alice edge, including parallel edges:
+
+$$
+\begin{aligned}
+L_{\rm edge}=\max_{f,z}\quad &z\\
+f_e&\ge0,\qquad \sum_e f_e=1,\\
+\sum_{e:\operatorname{out}(e)=u}f_e
+ &=\sum_{e:\operatorname{in}(e)=u}f_e
+ \quad\text{for each Alice vertex }u,\\
+z&\le\sum_e f_e\,P_e(j,j)
+\quad\text{for every Bob state }j .
+\end{aligned}
+$$
+
+Every physical finite word of length $n$ satisfies
+$W_n(w)\le nL_{\rm edge}+O(1)$ uniformly in the word.
+Consequently, if the certified menu in Theorem 137.1 has
+$L_{\rm ret}=L_{\rm edge}$, then the original arbitrary legal
+Alice/Bob game has exact value $V=L_{\rm edge}\in K$, and the
+constructed infinite path attains it at every horizon.
+A finite exact certificate consists of the actual finite return
+menu, exact min-plus block products, both LP primal/dual
+certificates, the phase computations and a difference-constraint
+potential. Equality and closed threshold comparisons follow
+by field arithmetic on inputs with such a certificate.
+
+Proof. Strong connectivity of the finite Alice graph permits any
+finite legal path to be closed with a return connector from its
+endpoint to its starting vertex of length bounded by a fixed
+constant, independent of the path. The empirical edge frequencies
+of the closed walk satisfy the full LP flow conservation. For the
+original word of length $n$, Bob can use a path that moves on its
+first transition to any selected $j$, then stays at $j$.
+Its cost differs from the sum of the original diagonal edge
+payoffs at that $j$ by at most a fixed constant. The closed
+connector changes each state's summed diagonal payoff by a
+uniform constant. Taking the minimum over $j$ and applying the
+global LP yields the claimed upper with $O(1)$ error, including
+the prescribed Bob start. Theorem 137.1 supplies the lower on one
+legal path. Equality of the two LP values closes the claim.
+
