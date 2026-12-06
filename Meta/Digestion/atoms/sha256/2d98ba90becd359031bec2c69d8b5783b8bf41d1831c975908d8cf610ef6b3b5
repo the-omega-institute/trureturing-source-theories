@@ -1,0 +1,22 @@
+## 285. The full complex frame at a saturated warm transition
+
+This append continues §§279–284 at Theory pin `b175cae8c4fa99d94b2a6bd1fcf5148f894c50cc`. Retain the original deficit $\Delta=\Delta_{16}$ of (246.1), ordinary trace, natural logarithms, warm-first occupation order $00,01,10,11$, and the literal CAR jumps
+
+$$
+ J_w=e\otimes I,\qquad J_c=Z\otimes e,\qquad
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1).
+$$
+
+The physical root odds remain $(2,16)$ throughout. The variable roots are the ordered cubic roots of a trace-one density, divided by their second root:
+
+$$
+\begin{gathered}
+ x=(r,1,c,cu),\qquad m_i=x_i^3,\quad T=\sum_i m_i,\qquad
+ \rho=T^{-1}\sum_i m_i|\psi_i\rangle\langle\psi_i|,\\
+ \mathcal B=[49/25,51/25]\times[7/100,1/5]\times[4/25,41/50].
+ \tag{285.1}
+\end{gathered}
+$$
+
+Every frame here is an actual orthonormal complex frame, and $W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2$, $C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2$ have target index first.
+

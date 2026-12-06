@@ -1,0 +1,14 @@
+## 286. An exact positive rotation price on the entire original closed root box
+
+For fixed roots and the same cold lines $v,w$, replace only the residual warm basis by $p=0$. The resulting density is
+
+$$
+ \rho_0=\frac1T\left[
+ |0\rangle\langle0|\otimes(m_1|v\rangle\langle v|+m_3|w\rangle\langle w|)
+ +|1\rangle\langle1|\otimes(m_0|v\rangle\langle v|+m_2|w\rangle\langle w|)
+ \right].
+ \tag{286.1}
+$$
+
+It is classical in the actual warm occupation basis. The full complex warm-classical Theorem 247.1 therefore gives $\Delta(\rho_0)\ge0$, with equality exactly at the true Gibbs density $D=d_w\otimes d_c$.
+

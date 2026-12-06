@@ -1,0 +1,14 @@
+## 288. Exact replay, inherited inputs, and the remaining frontier
+
+The finite arithmetic in §286 has a portable exact replay, [saturated_warm_sector.py](../wu-warm-coherence-evidence/sharp/saturated_warm_sector.py), with the adjacent [integer_bernstein.py](../wu-warm-coherence-evidence/sharp/integer_bernstein.py). From their directory run
+
+```sh
+python3 -B saturated_warm_sector.py
+```
+
+It uses only Python's standard library, constructs the original rational costs, forms exactly the six polynomials (286.4), and recomputes the $224$ root-box coefficients by an integer-scaled version of (286.5). It checks the six displayed minima and their strict comparison with $1/20000$. Its completed replay returns `PASS` on the exact full domain (285.1). No floating-point predicate, optimizer, logarithm enclosure, external certificate, or private path is needed. The supplied symbolic replay and its independent power-substitution Bernstein transform were also checked against these same six polynomials and minima. The replay verifies the finite arithmetic; the all-complex table proof, warm-classical equality, and compactness argument supply the continuum conclusions.
+
+The supplied `saturated-warm-sector.txt` and `saturated_warm_sector.py` provide the saturated-sector argument and exact costs application. The full complex warm-classical input is the published Theorem 247.1, not a scalar or fixed-conditional substitute. The neighborhood input is the published all-real Theorem 15.1 and its literal-generator transport (15.2). At read-only main pin `0da1b39ca35429c3fc870afa4b4a848ad0a7095f`, the physical normalization and operator/spectral bridge are already present in `WuTwoTemperatureCubicPhysicalBridge` and `WuTwoTemperatureCubicDeficit.deficit_eq_operator`; they are compatible inherited context, not a formalization of the new claims. These are ordinary mathematical proofs with exact finite replay, without a new Lean/kernel acceptance claim.
+
+Wu retains attribution for the original functional and coefficient, [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). This append proves the entire saturated sector and a uniform neighborhood of it over the full original closed root box. It uses no result from the separate pending Bloch-slab calculation. Physical sectors outside the established neighborhoods and earlier certified regions, and the general signed Wu inequality, remain open.
+

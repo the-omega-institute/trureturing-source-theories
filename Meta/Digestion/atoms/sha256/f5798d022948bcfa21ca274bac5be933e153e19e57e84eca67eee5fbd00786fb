@@ -1,0 +1,58 @@
+**lemma 285.1 (both transition tables, with all phases retained).** If $W_{10}=1$, rephase the first two vectors as in Theorem 276.1 to obtain
+
+$$
+\begin{gathered}
+ \psi_0=|1\rangle\otimes v,\qquad \psi_1=|0\rangle\otimes v,\qquad
+ \psi_k=a_k|0\rangle\otimes w+b_k|1\rangle\otimes w\quad(k=2,3),\\
+ \|v\|=\|w\|=1,\quad w\perp v,\qquad
+ U=\begin{pmatrix}a_2&a_3\\b_2&b_3\end{pmatrix}\in U(2).
+ \tag{285.2}
+\end{gathered}
+$$
+
+Set $q=|\langle0,v\rangle|^2$, $p=|a_2|^2$, $d=q(1-q)$ and $z=p(1-p)$. Then $0\le p,q\le1$ and
+
+$$
+ W=\begin{pmatrix}
+ 0&0&0&0\\
+ 1&0&0&0\\
+ 0&0&z&p^2\\
+ 0&0&(1-p)^2&z
+ \end{pmatrix},
+ \tag{285.3}
+$$
+
+$$
+ C=\begin{pmatrix}
+ d&0&(1-p)q^2&pq^2\\
+ 0&d&pq^2&(1-p)q^2\\
+ (1-p)(1-q)^2&p(1-q)^2&d(1-2p)^2&4dz\\
+ p(1-q)^2&(1-p)(1-q)^2&4dz&d(1-2p)^2
+ \end{pmatrix}.
+ \tag{285.4}
+$$
+
+Proof. The equality chain $1=|\langle\psi_1,J_w\psi_0\rangle|\le\|J_w\psi_0\|\le1$ gives (285.2). The warm jump preserves the cold line, so its cross blocks vanish and its residual block is $U^*eU$. Unitarity gives
+
+$$
+ |a_2|^2=|b_3|^2=p,\qquad |b_2|^2=|a_3|^2=1-p,
+$$
+
+which proves (285.3). For the cold jump put $A=\langle w,ev\rangle$, $B=\langle v,ew\rangle$. Its cross amplitudes are exactly
+
+$$
+ \langle\psi_k,J_c\psi_0\rangle=-\overline b_k A,\quad
+ \langle\psi_k,J_c\psi_1\rangle=\overline a_k A,\quad
+ \langle\psi_0,J_c\psi_k\rangle=-b_kB,\quad
+ \langle\psi_1,J_c\psi_k\rangle=a_kB.
+$$
+
+Since $v,w$ are an orthonormal cold basis,
+
+$$
+ |A|^2=(1-q)^2,\quad |B|^2=q^2,\quad
+ |\langle v,ev\rangle|^2=|\langle w,ew\rangle|^2=d.
+$$
+
+The cold block on the residual plane is $\langle w,ew\rangle U^*ZU$. Its diagonal squared moduli are $(1-2p)^2$ and its off-diagonal squared moduli are $4p(1-p)$: indeed $\overline a_2a_3+\overline b_2b_3=0$, so the off-diagonal entry of $U^*ZU$ is $2\overline a_2a_3$. The first block is $\operatorname{diag}(-\langle v,ev\rangle,\langle v,ev\rangle)$. This proves every entry of (285.4), including the loops. All phase cancellation follows from these identities for arbitrary complex vectors; no real-frame restriction has been imposed. $\square$
+

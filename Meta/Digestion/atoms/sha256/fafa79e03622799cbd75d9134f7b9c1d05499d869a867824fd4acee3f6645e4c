@@ -1,0 +1,25 @@
+**theorem 289.1 (uniform saturated rotation price at all cold root odds at least sixteen).** Retain the original closed root box and the exactly saturated frame above. At warm root odds $2$ and every actual cold root odds $R\ge16$, one has
+$$
+T\bigl[\Delta_R(p,q)-\Delta_R(0,q)\bigr]\ge p/250000.
+$$
+Consequently $\Delta_R\ge0$ at exact saturation, with equality exactly at the actual Gibbs state. On every compact interval $R\in[16,R_*]$ there is also one positive neighborhood width in $1-W_{10}$ with that same sign and equality characterization.
+
+Proof. The cold marginal is constant along the warm rotation. The cold Gibbs field and both affine cold energy terms cancel in the difference. For each of the two cold mixed traces, the cross terms at $p=0$ pair the two higher roots in the first cold line with the two higher roots in the second cold line. The difference of the $p=0$ trace and the $p$ trace on either directed cross block is $p$ times an ordering product $(x_0^a-x_1^a)(x_2^b-x_3^b)$ or its transpose, times $q^2$ or $(1-q)^2$. Here $(a,b)=(1,2)$ or $(2,1)$, according to the powers and the direction. On the block corresponding to the second cold line, the trace difference is $4p(1-p)q(1-q)(x_2^a-x_3^a)(x_2^b-x_3^b)$. The first cold line is fixed. Thus both cold mixed-trace contributions to the energy difference are nonnegative for all physical $p,q$.
+
+The warm Gibbs field contributes $-p c^3(1-u^3)k_R$ to the unnormalized difference, where
+$$
+k_R=\frac94\frac{R^2-1}{R^2+R+1}\frac{\log 2}{\log R}.
+$$
+It decreases on $[16,\infty)$. In fact for $g(R)=(R^2-1)/(R^2+R+1)$ one has $Rg'(R)/g(R)<2/R$ since the difference after cross multiplication factors as $(R^2+1)(R^2-2R-2)>0$. Also $2\log(R)/R<1$ there. Both cold coefficients $\gamma_R R$ and $\gamma_R R^2$, with $\gamma_R=9/[4(1+R^3)]$, decrease there. For a closed interval $[a,b]$, a polynomial lower bound on the difference divided by $p$ uses an outward rational upper bound for $k_a$ and the two exact cold coefficients at $b$. The signs shown above justify each endpoint substitution.
+
+On $[16,28]$, $[28,40]$, and $[40,64]$, apply the same six Bernstein coefficients in $p,q$ and the same root-box bounds to those lower polynomials. The [exact replay](../wu-warm-coherence-evidence/sharp/saturated_cold_extension.py) gives a minimum coefficient strictly greater than $1/100000$. It uses the rational logarithm enclosures from the earlier spectral certificates. For $R\ge64$ one has $k_R\le3/8$. Directly evaluating the warm terms from the saturated transition table gives the warm part of the difference divided by $p$ as
+$$
+c^3(1-u)\left[
+\frac{13u^2}{4}+\frac{5u}{4}+\frac14-k_R(1+u+u^2)
++\frac32 p(1-u^2)
+\right].
+$$
+The bracket is bounded below by $(23/8)u^2+(7/8)u-1/8$. This polynomial increases on the required $u$ interval and its value at $4/25$ exceeds $2/25$. Hence the warm part exceeds $(7/100)^3(1-41/50)(2/25)>1/250000$. The cold part is nonnegative. Theorem 247.1 applies to the $p=0$ state at each $R$ and gives the equality characterization.
+
+For a compact cold interval, the normalized-observable Gibbs neighborhood of the inherited local theorem can be taken uniformly over the temperature range. Its preimage in the product of the root box, the complex unitary group and the temperature interval is relatively open. Its complement is compact. The exact saturated sign is strict on this complement. The same sequence argument at fixed temperature therefore gives one near-saturation width for all $R$ in the interval. $\square$
+
