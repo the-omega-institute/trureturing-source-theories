@@ -1,0 +1,18 @@
+### Sources, authorship context, and validation boundary
+
+**Source and status.** This manuscript is a `repo-derived` continuation of the pinned base, prepared from the complete ordinary proof *Collapsing pairs in the actual stationary edge-MPS floor*, dated 7 December 2026, in `proof.txt` (SHA-256 `692eb07c3fe77c4091864930a0eb226fce6c4439a2f76008e9906275b2961991`). It preserves that proof's source attribution and makes no literature-priority claim. The scoped prior library search reported there found no stationary-edge MPS/secant theorem; it is not an exhaustive literature search. No external literature result is needed without a proof here.
+
+| Pinned reference | Exact use in this continuation |
+| --- | --- |
+| [Base §13](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#13-a-quadratic-gain-for-the-floored-cross-gram-energy) | Physical circles, entry band, independent frame variables, and pair Perron rate. |
+| [Base §14, Proposition 14.1](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#14-physical-risk-and-the-scope-of-the-floor-estimate) | Any-effect Bayes/energy comparison, reproved in (70.10); no Haar prior assumption is used here. |
+| [Base §45, equations (45.1)–(45.2)](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#45-the-full-common-floor-band-at-sufficiently-small-fixed-contrast) | Original physical path vectors, stationary factors, trace-one mixtures, sector masses, and common-floor denominators. |
+| [Base §64, Theorem 64.1](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#64-the-loss-persists-at-a-fixed-interior-regularization) | Fixed-pair lower-bound benchmark, made uniform and explicit in (70.5). |
+| [Base §67, Theorem 67.1](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#67-the-unpinched-floor-for-separated-frame-supports) | Separated-support Gram estimate; the needed positive-matrix estimate is reproved in (69.3). |
+
+The base path is `docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md` at Theory SHA `fd2b9512d8ca51461b0de77028f425d2d278c5bc`; a fixed revision is available through the [pinned base reference](https://github.com/the-omega-institute/trureturing-source-theories/blob/fd2b9512d8ca51461b0de77028f425d2d278c5bc/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md). The intended path for this new volume is `docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md`. A brief old-volume navigation append links here without moving or copying any existing atom.
+
+The original source search also identified `D5.S3.Combinatorics.Graph.Pressure.MarkovAdditive.harmonic_constant` in `D5/S3/Combinatorics/Graph/Pressure/MarkovAdditiveCurvature.lean` at main SHA `742ddded4d3a421f428407c0f2f931f562c81429`. The strictly positive maximum-principle case needed here is proved directly above; no compiled reuse is claimed. The recorded Mathlib pin is `56a005855ea17e0b0958f73ec801ae140b0a1679`, verified in that main revision's `lake-manifest.json`; no Lean execution is part of this manuscript preparation.
+
+A Codex CLI worker developed the three-edge bridge and tangent-secant proof. The rational replay checks all nine endpoint log-constraint ranks, the augmented stochastic rank at four band matrices, and the secant Gram identities, chart norms and Perron constants. The pin and verification hashes are recorded with the persistent proof.
+

@@ -1,0 +1,323 @@
+**Theorem 68.1 (Uniform pair bound and a collective support test).** Fix $h\in(0,1]$. There is a constant $C_h<\infty$ such that, for every supply having at least one true block with $\ell_b\ge3$, and every pair of independent priors each supported on one or two physical matrices, the following conclusions hold. Put
+
+$$
+D=\frac{3b}{a^2}=\frac{1975}{576},\qquad
+\Lambda=9D^2=\frac{81b^2}{a^4}=\frac{3900625}{36864},\qquad
+\mathcal P_T=C_h(T+1)^4\Lambda^B e^{-ET}.
+\tag{68.4}
+$$
+
+For every $q>0$,
+
+$$
+F_{\mathcal S}(q)\le\frac{q^2}{4}\mathcal P_T.
+\tag{68.5}
+$$
+
+In each true endpoint sector let $\Pi_{0,z},\Pi_{1,z}$ be the range projections of the actual null and alternative mixtures. The single real collective binary POVM whose null effect is $\Pi_0=\bigoplus_z\Pi_{0,z}$, extended on unused physical words, has zero error on every supported null matrix and alternative error at most $\min(1,\mathcal P_T)$ on every supported alternative matrix. It also gives $K_{\mathcal S}\le\mathcal P_T$.
+
+The constants are uniform over all supports, all positive weights, and all pair gaps. Both orientation circles are allowed, including a pair taking one atom from each circle; at $h=1$ use the physical alternative circle. There is no lower bound on the angular or matrix separation within a pair.
+
+Consequently, along every sequence with $B=o(T)$, for each fixed $s\ge0$,
+
+$$
+F_{\mathcal S}(e^{-sT})\le\exp[-(E+2s)T+o(T)].
+\tag{68.6}
+$$
+
+The block hypothesis is then automatic eventually: if all $\ell_b\le2$, then $T\le2B$. No restriction is imposed on the other block lengths. In particular, pair gaps of size $\kappa T^{-1/2}$ for any fixed $\kappa>0$, $o(T^{-1/2})$, or $e^{-T^2}$ are allowed, as are exact repetitions after merging their masses.
+
+**Proof.** We first obtain a quantitative chart on the physical conditional path laws, and then use exact divided differences to control the support without dividing by a vanishing ordinary Gram eigenvalue.
+
+*Three-edge bridge injectivity, including the differential.* Let $\mathcal K$ be the compact convex set of doubly stochastic $3\times3$ matrices with entries in $[a/3,b/3]$. Fix initial and final vertices $j,k$. On the nine choices of two interior vertices $u,v$, define the positive unit vector
+
+$$
+\Phi_{kj}(M)_{uv}
+=\sqrt{\frac{M_{uj}M_{vu}M_{kv}}{(M^3)_{kj}}}.
+\tag{68.7}
+$$
+
+We claim that there is $\beta>0$, depending only on $a,b$, such that simultaneously for all $j,k$ and $M,N\in\mathcal K$,
+
+$$
+1-\langle\Phi_{kj}(M),\Phi_{kj}(N)\rangle
+\ge\beta\|M-N\|_F^2.
+\tag{68.8}
+$$
+
+First prove injectivity. If $\Phi_{kj}(M)=\Phi_{kj}(N)$, write $L_{vu}=\log(N_{vu}/M_{vu})$. Equality of all squared coordinates in (68.7) gives
+
+$$
+L_{uj}+L_{vu}+L_{kv}=C\qquad\text{for every }u,v.
+\tag{68.9}
+$$
+
+Rearranging shows $L_{vu}=A_v+B_u$. Substitution in (68.9) shows $A_u+B_u=d$ independent of $u$. Hence
+
+$$
+L_{vu}=d+A_v-A_u,\qquad
+N=e^d\operatorname{diag}(e^A)\,M\operatorname{diag}(e^{-A}).
+$$
+
+Both stochastic matrices have spectral radius one, so $d=0$. Their column sums imply $(e^A)^{\mathsf T}M=(e^A)^{\mathsf T}$. At a largest coordinate, the row-stochastic matrix $M^{\mathsf T}$ expresses that coordinate as a strictly positive weighted average of all coordinates. Equality forces every coordinate of $e^A$ to be the same. Thus $N=M$.
+
+For the differential, let $X$ belong to the entire doubly stochastic tangent space, so that every row and column sum of $X$ is zero. If $d\Phi_{kj,M}(X)=0$, logarithmic differentiation of (68.7), now with $L_{vu}=X_{vu}/M_{vu}$, again gives (68.9) for a constant $C$. The same algebra yields
+
+$$
+X_{vu}=M_{vu}(d+A_v-A_u),\qquad
+0=d+\sum_vM_{vu}A_v-A_u.
+$$
+
+Summing the second identity over $u$ and using both stochasticity conditions gives $3d=0$. The positive maximum principle for $M^{\mathsf T}$ then makes $A$ constant, and $X=0$. This proves differential injectivity on the whole affine tangent space, also when $M$ is a relative boundary point of $\mathcal K$.
+
+Here is the needed uniform consequence, rather than just a pointwise inverse assertion. If there were no $L_{kj}>0$ with
+
+$$
+\|\Phi_{kj}(M)-\Phi_{kj}(N)\|\ge L_{kj}\|M-N\|_F,
+$$
+
+there would be distinct $M_n,N_n\in\mathcal K$ for which the ratio of the two sides without $L_{kj}$ tends to zero. Pass to convergent subsequences. If the limits differ, continuity and injectivity contradict this. Otherwise both limits are $M_*$. After a further subsequence, $(N_n-M_n)/\|N_n-M_n\|_F$ converges to a unit tangent $X$. The map is smooth on a positive affine neighborhood of $M_*$, so its uniformly continuous derivative, integrated along the segment from $M_n$ to $N_n$, gives
+
+$$
+\frac{\Phi_{kj}(N_n)-\Phi_{kj}(M_n)}{\|N_n-M_n\|_F}
+\longrightarrow d\Phi_{kj,M_*}(X).
+$$
+
+This has nonzero norm by differential injectivity, another contradiction. Take the minimum over the nine endpoint choices and use the identity $1-\langle x,y\rangle=\|x-y\|^2/2$ for unit real vectors. This proves (68.8).
+
+*Lifting the bridge estimate to every true endpoint sector.* Define
+
+$$
+u_z(M)=\frac{v_{M,z}}{\|v_{M,z}\|},\qquad
+R_z(M,N)=\langle u_z(M),u_z(N)\rangle
+=\prod_b\frac{(G(M,N)^{\ell_b})_{i_bj_b}}
+ {\sqrt{(M^{\ell_b})_{i_bj_b}(N^{\ell_b})_{i_bj_b}}}.
+\tag{68.10}
+$$
+
+The squared coordinates of $u_z(M)$ are the original path law conditioned on the true endpoints. Choose three consecutive edges in a true block of length at least three. Algebraically condition on all vertices outside the two interior vertices of these three edges, including vertices in the other blocks. For each exterior record $x$, the two remaining conditional square-root laws are $\Phi_{k(x)j(x)}(M)$ and $\Phi_{k(x)j(x)}(N)$. The chain rule for Hellinger affinity is the exact identity
+
+$$
+R_z(M,N)=\sum_x\sqrt{P_M^{\rm out}(x)P_N^{\rm out}(x)}
+\langle\Phi_{k(x)j(x)}(M),\Phi_{k(x)j(x)}(N)\rangle.
+$$
+
+The exterior affinity is at most one by Cauchy–Schwarz. Equation (68.8) therefore gives, uniformly in $z$ and the supply,
+
+$$
+1-R_z(M,N)\ge\beta\|M-N\|_F^2.
+\tag{68.11}
+$$
+
+The conditional decomposition is an identity for estimating the original columns. It introduces no physical conditioning operation, new preparation, or change in endpoint masses.
+
+*Exact pair Gram and its retained tangent direction.* To cover all physical circles explicitly, take $e=(1,-1,0)/\sqrt2$, $f=(1,1,-2)/\sqrt6$, and
+
+$$
+S=ef^{\mathsf T}+fe^{\mathsf T},\qquad
+L=ff^{\mathsf T}-ee^{\mathsf T},\qquad
+K_0=ef^{\mathsf T}-fe^{\mathsf T}.
+$$
+
+These matrices are mutually Frobenius-orthogonal and have squared norm two. The full chart from base §13 is
+
+$$
+M_\delta(t,\sigma)=P+rQ+\frac r2\big[(1+\delta)(S\cos t+L\sin t)
+ +\sigma(1-\delta)K_0\big],\qquad\sigma\in\{+1,-1\}.
+\tag{68.12}
+$$
+
+For a same-circle pair choose a shortest oriented angular lift $t,t+\epsilon$, with $0<|\epsilon|\le\pi$. Suppress the fixed $z,\delta,\sigma$ and write
+
+$$
+u=u_z(M_\delta(t,\sigma)),\quad
+u_+=u_z(M_\delta(t+\epsilon,\sigma)),\quad
+k=\langle u,u_+\rangle,\quad
+s_k=\sqrt{1-k^2},\quad d=\frac{u_+-u}{\epsilon}.
+$$
+
+The exact Gram matrix of the physical columns $[u,d]$ is
+
+$$
+H=\begin{pmatrix}
+1&(k-1)/\epsilon\\
+(k-1)/\epsilon&2(1-k)/\epsilon^2
+\end{pmatrix},\qquad
+\det H=\frac{1-k^2}{\epsilon^2}.
+\tag{68.13}
+$$
+
+The angular chord satisfies
+
+$$
+\begin{aligned}
+\|M_\delta(t+\epsilon,\sigma)-M_\delta(t,\sigma)\|_F^2
+&=2r^2(1+\delta)^2\sin^2(\epsilon/2)\\
+&\ge\frac{2r^2}{\pi^2}\epsilon^2.
+\end{aligned}
+$$
+
+Since $1-k^2\ge1-k$, (68.11) gives
+
+$$
+s_k^2\ge\eta\epsilon^2,\qquad
+\eta=\frac{2\beta r^2}{\pi^2}>0.
+\tag{68.14}
+$$
+
+An exact orthonormal basis of the two-column support is
+
+$$
+\begin{aligned}
+e_0&=u,\\
+e_1&=\frac{u_+-ku}{s_k}
+ =\frac{\epsilon}{s_k}d+\frac{1-k}{s_k}u,\\
+\left|\frac{\epsilon}{s_k}\right|&\le\eta^{-1/2},\qquad
+0\le\frac{1-k}{s_k}\le1.
+\end{aligned}
+\tag{68.15}
+$$
+
+These coefficients remain bounded for arbitrarily fast collapse. At fixed supply, differentiating $\|u(t)\|^2=1$ gives $\langle u,u'\rangle=0$ and
+
+$$
+1-k=\frac{\epsilon^2}{2}\|u'(t)\|^2+o(\epsilon^2),\qquad
+e_1\longrightarrow\operatorname{sign}(\epsilon)\frac{u'(t)}{\|u'(t)\|}.
+$$
+
+The derivative is nonzero by (68.11) and the nonzero angular chord derivative. This tangent limit describes the geometry; the finite-supply bounds use the exact identity (68.15), with no Taylor remainder. At an exactly repeated physical atom the support is one-dimensional after merging, so only $u$ is used.
+
+For a pair from opposite orientation circles at $\delta<1$, the orthogonal skew parts alone give
+
+$$
+\|M_\delta(t,+)-M_\delta(t',-)\|_F^2\ge2r^2(1-\delta)^2.
+$$
+
+Thus (68.11) bounds $s_k$ below by $\sqrt{2\beta}\,r(1-\delta)$. The expression $(u_+-ku)/s_k$ is then a point-column combination with coefficients bounded at fixed $h$. This covers $\delta=0$ and, when $h<1$, $\delta=h$. When $h=1$ the alternative labels have already been identified and the same-circle argument applies. These exhaust the orientation cases.
+
+For later use, the cross Gram of two same-circle pairs is completely explicit. Set $f(t,u)=R_z(M_0(t,\sigma),M_h(u,\tau))$ and use gaps $\epsilon,\nu$ and within-class overlaps $k_0,k_1$, with $s_i=\sqrt{1-k_i^2}$. In the exact bases (68.15), its entries are
+
+$$
+\begin{aligned}
+Q_{00}&=f(t,u),\\
+Q_{10}&=\frac{f(t+\epsilon,u)-k_0f(t,u)}{s_0},\\
+Q_{01}&=\frac{f(t,u+\nu)-k_1f(t,u)}{s_1},\\
+Q_{11}&=\frac{f(t+\epsilon,u+\nu)-k_0f(t,u+\nu)
+ -k_1f(t+\epsilon,u)+k_0k_1f(t,u)}{s_0s_1}.
+\end{aligned}
+\tag{68.16}
+$$
+
+Here every $f$ and $k_i$ is the endpoint-power product (68.10). In particular, for one pair in each class, $\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})=\sum_{a,b=0}^1|Q_{ab}|^2$ exactly.
+
+*Physical derivative and divided-difference domination.* Positivity and compactness give a finite bound $K_h$ on $|\partial_t\log M_\delta(t,\sigma)_{ij}|$ over both classes and all circles. On a legal path the logarithmic derivative of the unnormalized amplitude is a sum of $T$ terms, each at most $K_h/2$ in absolute value. The logarithmic derivative of its normalizing norm is the expectation of this sum under the conditioned path law. Consequently, coordinate by coordinate,
+
+$$
+|\partial_t u_z(M_\delta(t,\sigma))_x|
+\le K_hT\,u_z(M_\delta(t,\sigma))_x.
+\tag{68.17}
+$$
+
+This calculation includes the derivatives of the true endpoint-power normalization. Illegal path coordinates and their derivatives are zero. For overlaps $f$ between any two circles, also within the same class when the variables are independent, positivity therefore gives
+
+$$
+|\partial_t f|,\ |\partial_u f|\le K_hT f,\qquad
+|\partial_t\partial_u f|\le(K_hT)^2 f.
+\tag{68.18}
+$$
+
+For completeness, the positive endpoint-power estimate retaining the Perron exponent is uniform. The entries of $G$ lie in $[a/3,b/3]$. A positive left Perron vector $w$ satisfies
+
+$$
+\rho(G)w_j=\sum_iw_iG_{ij},\qquad
+\frac{\max_jw_j}{\min_jw_j}\le\frac ba.
+$$
+
+It follows from $w^{\mathsf T}G^\ell=\rho(G)^\ell w^{\mathsf T}$ that every column sum of $G^\ell$ is at most $(b/a)\rho(G)^\ell$. Each entry of $M^\ell,N^\ell$ is at least $a/3$ for $\ell\ge1$, by column stochasticity and the entry band. Equation (68.10) implies
+
+$$
+R_z(M,N)\le D^B\rho(G(M,N))^T.
+\tag{68.19}
+$$
+
+Associate a carrier to each support of size at most two: for a same-circle pair, take a shortest closed angular arc between its atoms, of length at most $\pi$; for an opposite-orientation pair take its two points; for a singleton take its point. All carriers consist of actual physical matrices. Let $\mathcal C_0,\mathcal C_1$ be the two carriers and define
+
+$$
+E_{\mathcal C}=\min_{M\in\mathcal C_0,\,N\in\mathcal C_1}e(M,N)\ge E.
+\tag{68.20}
+$$
+
+On their whole product, (68.19) is at most $D^B e^{-E_{\mathcal C}T/2}$. The fundamental theorem of calculus gives the physical divided difference
+
+$$
+d_0=\int_0^1\partial_tu_z(M_0(t+\theta\epsilon,\sigma))\,d\theta,
+$$
+
+with the same formula for $d_1$ and gap $\nu$. Thus (68.18), integrated once or once in each independent variable, proves
+
+$$
+\begin{aligned}
+|\langle d_0,u_1\rangle|,\ |\langle u_0,d_1\rangle|
+&\le K_hT D^B e^{-E_{\mathcal C}T/2},\\
+|\langle d_0,d_1\rangle|
+&\le(K_hT)^2D^B e^{-E_{\mathcal C}T/2}.
+\end{aligned}
+\tag{68.21}
+$$
+
+Negative oriented gaps obey the same identities on $[0,1]$. All integrations remain on the specified carriers. Combining (68.15), (68.19), and (68.21), or using the bounded point combinations for opposite orientations, shows that every cross entry in exact orthonormal cluster bases satisfies
+
+$$
+|Q_{ab}|\le C_h(T+1)^2D^B e^{-E_{\mathcal C}T/2}.
+\tag{68.22}
+$$
+
+For a singleton or an $e_0$ column the required polynomial degree is smaller. There are at most four entries per sector and $9^B$ true endpoint tuples. Squaring and summing gives, after enlarging $C_h$ once,
+
+$$
+\sum_z\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})
+\le C_h(T+1)^4\Lambda^B e^{-E_{\mathcal C}T}
+\le\mathcal P_T.
+\tag{68.23}
+$$
+
+*Transfer to the unchanged floor and an achievable physical test.* Every positive eigenvector of $A_z$ or $\mathsf B_z$ lies in the corresponding support just estimated. For any positive $\lambda,\mu$ and any $q>0$,
+
+$$
+\frac{\lambda\mu}{(\lambda+\mu+q)^2}\le\frac14.
+$$
+
+Using the actual eigenvalues in (68.3) therefore gives
+
+$$
+F_{\mathcal S}(q)
+\le\frac{q^2}{4}\sum_z\sum_{i,j}|\langle a_{z,i},b_{z,j}\rangle|^2
+=\frac{q^2}{4}\sum_z\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z}).
+\tag{68.24}
+$$
+
+For the test, choose the null effect $\Pi_0=\bigoplus_z\Pi_{0,z}$ on the legal-path subspace and, for example, zero on its orthogonal complement. Its complementary effect decides the alternative. This is a single real orthogonal projection and hence an allowed collective binary measurement on the original supplied edges. Every supported null state lies in its range. For each supported alternative $N$, the actual sector operator $R_{N,z}=|v_{N,z}\rangle\langle v_{N,z}|$ satisfies
+
+$$
+0\le R_{N,z}\le\Pi_{1,z},
+$$
+
+because its range is contained there and $\|R_{N,z}\|=p_z(N)\le1$. Thus its erroneous-null probability is
+
+$$
+\operatorname{Tr}(\rho_{N,\mathcal S}\Pi_0)
+\le\sum_z\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})\le\mathcal P_T.
+\tag{68.25}
+$$
+
+The same bound holds for the alternative mixture. Moreover,
+
+$$
+K_{\mathcal S}
+\le\sum_{z,i,j}\mu_{z,j}|\langle a_{z,i},b_{z,j}\rangle|^2
+=\operatorname{Tr}(\mathsf B\Pi_0)\le\mathcal P_T.
+\tag{68.26}
+$$
+
+No cluster Gram eigenvalue has replaced a physical mixture eigenvalue. The support test uses the true orthogonal endpoint decomposition in one effect; no additional state pinching or physical unitary covariance is assumed. Finally, $\log\mathcal P_T=-ET+O_h(B+\log(T+1))$, proving (68.6). Every conclusion also holds with $E$ replaced by $E_{\mathcal C}$ in the bound. $\square$
+

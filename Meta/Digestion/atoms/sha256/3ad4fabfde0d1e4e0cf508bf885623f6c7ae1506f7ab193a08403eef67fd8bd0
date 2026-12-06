@@ -1,0 +1,71 @@
+### Physical preparations, priors, and the common floor
+
+Use column transitions, with $M_{ij}$ the probability of moving from $j$ to $i$. Put
+
+$$
+P=\frac{\mathbf1\mathbf1^{\mathsf T}}3,\qquad Q=I-P,\qquad
+r=\frac1{75},\qquad a=\frac{24}{25},\qquad b=\frac{79}{75}.
+$$
+
+Fix $h\in(0,1]$, independently of the supply size. For an ordered real orthonormal frame $W=(u,v)$ of $\mathbf1^\perp$, including both orientations, set
+
+$$
+M(W,\delta)=P+rQ+r(uv^{\mathsf T}+\delta vu^{\mathsf T}),\qquad
+\delta\in\{0,h\}.
+\tag{68.1}
+$$
+
+Write $\mathcal M_0,\mathcal M_h$ for these two compact sets of distinct physical matrices. They are doubly stochastic because the perturbations annihilate $\mathbf1$ on both sides. On $\mathbf1^\perp$, the operator $uv^{\mathsf T}+\delta vu^{\mathsf T}$ has norm one. Since $\|Qe_i\|=\sqrt{2/3}$, its physical entries have absolute value at most $2/3$. Combining this with $Q_{ij}\in[-1/3,2/3]$ gives the entry band $[1/3-r,\,1/3+4r/3]=[a/3,b/3]$. At $h=1$ the alternative orientation labels describe the same physical circle; push their measures forward to that circle and merge repeated physical atoms.
+
+A deterministic supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ consists of $B\ge1$ independently stationary blocks of positive integer lengths, with $T=\sum_b\ell_b$. Under each hypothesis one frame is used throughout all true blocks. The null and alternative frame priors $\pi_0,\pi_1$ are independent probability measures; neither frame is coupled to the frame in the other hypothesis. Supports and weights may depend on $\mathcal S$.
+
+The physical tensor at edge label $(i,j)$ is $\sqrt{M_{ij}}\,|i\rangle\langle j|$. In one true block, the vector $v_{M,i,j}^{(\ell)}$ has coordinate
+
+$$
+3^{-1/2}\prod_{t=1}^{\ell}\sqrt{M_{x_tx_{t-1}}}
+$$
+
+on the legal path $x_0=j,\ldots,x_\ell=i$, and zero on other physical words. Endpoint sectors are orthogonal. For $z=((i_b,j_b))_{b=1}^B$, put
+
+$$
+\begin{aligned}
+v_{M,z}&=\bigotimes_{b=1}^B v_{M,i_b,j_b}^{(\ell_b)},&
+p_z(M)&=\|v_{M,z}\|^2=3^{-B}\prod_b(M^{\ell_b})_{i_bj_b},\\
+\rho_{M,\mathcal S}&=\bigoplus_z|v_{M,z}\rangle\langle v_{M,z}|,&
+G(M,N)_{ij}&=\sqrt{M_{ij}N_{ij}},\\
+\langle v_{M,z},v_{N,z}\rangle
+&=3^{-B}\prod_b(G(M,N)^{\ell_b})_{i_bj_b}.&&
+\end{aligned}
+\tag{68.2}
+$$
+
+Thus each true block has its original stationary factor $1/3$, and every $\rho_{M,\mathcal S}$ has trace one. Define the actual mixtures
+
+$$
+A=\bigoplus_z A_z=\int\rho_{M,\mathcal S}\,d\pi_0(M),\qquad
+\mathsf B=\bigoplus_z\mathsf B_z=\int\rho_{N,\mathcal S}\,d\pi_1(N).
+$$
+
+If $(\lambda_{z,i},a_{z,i})$ and $(\mu_{z,j},b_{z,j})$ are their positive sector eigenpairs, retain exactly the original definitions
+
+$$
+\begin{aligned}
+F_{\mathcal S}(q)
+&=\sum_{z,i,j}\frac{q^2\lambda_{z,i}\mu_{z,j}
+ |\langle a_{z,i},b_{z,j}\rangle|^2}
+ {(\lambda_{z,i}+\mu_{z,j}+q)^2},\qquad q>0,\\
+K_{\mathcal S}
+&=\sum_{z,i,j}\frac{\lambda_{z,i}\mu_{z,j}
+ |\langle a_{z,i},b_{z,j}\rangle|^2}
+ {\lambda_{z,i}+\mu_{z,j}}
+ =\int_0^\infty F_{\mathcal S}(q)\,\frac{dq}{q^2},\\
+e(M,N)&=-2\log\rho(G(M,N)),\qquad
+E=E_{\rm pair}(h)=\min_{M\in\mathcal M_0,\,N\in\mathcal M_h}e(M,N).
+\end{aligned}
+\tag{68.3}
+$$
+
+All logarithms are natural. The eigenvalues include the actual endpoint masses and the atom weights. The scalar $q$ is common to all sectors. Normalizing columns below is only a method for estimating support projections; it does not renormalize these mixtures, their measures, or their denominators.
+
+For finite priors, support always means the distinct physical matrices of positive mass. Zero-weight labels are discarded, and identical matrices are merged. There is no lower bound on the remaining positive weights.
+
