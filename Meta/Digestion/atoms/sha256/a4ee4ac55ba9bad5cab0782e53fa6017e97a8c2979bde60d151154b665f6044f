@@ -1,0 +1,23 @@
+## 141. Independent review and physical replay
+
+The return-walk source is ../q61/return-walks.txt, SHA256
+1f4906c35cd2704a1df8655f425e9032f5ba93dd10a0620ce8f305e0edf11733. The independent Pro review, task
+989eee27-2787-42af-844f-8f1e6df42700, returned observed gpt_6_pro, effort pro
+and terminal stop. It accepted the duration LP, actual internal
+min-plus concatenation, full graph circulation upper, finite return
+menu theorem, and non-discrete projective boundary limit. It required
+explicit matrix ranges and diagonal entries for the strict example.
+Section 140 supplies those exact entries and the range bound.
+The independently reviewed phase proof is the preceding §§132–136.
+
+The native checker ../q61/check.py, SHA256 e4ceb010773ba2f0fc3d1447fd19bab945bf7f5f2bda09cb25cfe7ddd160f998,
+reuses ordered quadratic arithmetic and checks all 25 actual
+min-plus entries of the two-edge return, uniqueness of each internal
+minimizer, the exact strict edge-LP inequality, and 250 physical
+return boundaries over 296 real edges. It exits successfully. This
+finite replay corroborates the explicit realization and its algebra.
+The previous phase certificate and the proofs above establish the
+unbounded horizon statements. Both fixed and free initial endpoints
+retain the original asymptotic objective. The broader arbitrary
+primitive Bob graph and field-membership question remain open.
+

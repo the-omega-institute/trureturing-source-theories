@@ -1,0 +1,37 @@
+## 139. Exact first-return occupation when the hub meets every directed cycle
+
+**Theorem 139.1.**
+Suppose deleting the hub vertex $v$ leaves an acyclic directed
+graph. Then the menu of all first-return walks from $v$ to $v$
+is finite and effectively enumerable, with lengths at most
+$|V(G_A)|$. Every arbitrary infinite legal Alice path reaches
+$v$ within a bounded number of steps and has a suffix which
+decomposes into this finite menu. Every finite path likewise
+has bounded initial and terminal segments around its full
+return decomposition. If the return LP has a certified phase
+optimum as in Theorem 137.1 for this full menu, the original game
+has exact value $L_{\rm ret}$, whether or not it equals the
+coarser edge LP bound.
+
+Proof. Any directed walk avoiding $v$ cannot repeat a vertex
+because a repetition would supply a directed cycle in the
+deleted graph. This bounds the initial access and each
+first-return length, and proves finiteness. For an arbitrary
+finite path discard its bounded initial segment before the hub
+and final segment after the last full return (if it never
+reaches the hub, the entire path length is bounded). Bob can
+extend a path across these bounded segments with uniform
+cost because the graph is complete. Apply the empirical return
+LP upper in Theorem 137.1 to the intervening complete returns.
+The matching event-word lower already holds for the original
+graph. No choice of Alice path or of legal Bob internal edges
+has been excluded.
+
+These results provide finite sufficient certificates for
+multivertex primitive Alice inputs using actual return
+walks, variable durations and complete Bob. The finite-menu
+min-plus products use literal physical payoffs, not a
+restriction of Bob's internal paths. The arbitrary primitive
+Alice/Bob field-membership question remains open beyond the
+stated class and matching certificate.
+

@@ -1,0 +1,55 @@
+## 137. Physical return-walk extension to multivertex Alice graphs
+
+The event-phase theorem in §§132–136 applies with any finite alphabet
+of real payoff matrices over $K=\mathbb Q(\sqrt2)$ and complete Bob
+graph. The following extension uses the actual edge-pair payoffs and
+the physical duration of Alice walks.
+
+Fix a finite primitive Alice graph $G_A$, a complete finite Bob graph
+with loops, arbitrary field edge-pair payoffs, a prescribed Bob start
+and a prescribed Alice start vertex $v_0$. Use the free terminal convention for both paths. A free initial
+Alice vertex is included in the uniform upper bounds and contains the
+constructed fixed-start word. The comparison in §133 also applies to
+all actual edge matrices, so fixing Bob's start has bounded cost. A finite Alice walk $w$ determines the
+actual min-plus matrix $P_w$, with entry $(i,j)$ equal to the minimum
+cost over all legal Bob paths of the same length from $i$ to $j$.
+Every entry is finite because Bob's graph is complete. The exact
+decomposition law is
+
+$$
+P_{uv}=P_u\otimes_{\min,+}P_v,\qquad
+(P_u\otimes_{\min,+}P_v)(i,j)=\min_k(P_u(i,k)+P_v(k,j)).
+$$
+
+This follows by splitting every physical Bob path at the concatenation
+boundary, and concatenating attaining finite paths. The product
+therefore includes all actual internal Bob switches.
+
+Select a reachable hub vertex $v$ in Alice's graph and a finite
+nonempty menu of nonempty legal return walks $w_a:v\to v$.
+Let $\ell_a=|w_a|>0$ be the physical length and $M_a=P_{w_a}$ the
+actual min-plus product. Use any decomposition
+$M_a(i,j)=r_a+q_j(a)+c_a(i,j)$ with $c_a(i,i)=0$.
+The block-duration occupation LP is
+
+$$
+\begin{aligned}
+L_{\rm ret}=\max_{x,z}\quad &\sum_a r_ax_a+z\\
+x_a&\ge0,\qquad \sum_a\ell_a x_a=1,\\
+z&\le\sum_a q_j(a)x_a\qquad\text{for every }j .
+\end{aligned}
+$$
+
+Its optimum is attained in $K$. For nonzero $x$ satisfying the
+normalization, put $p_a=x_a/\sum_bx_b$,
+$d(p)=\sum_a p_a\ell_a$ and $\mu_j(p)=\sum_a p_a q_j(a)$.
+The objective at maximal $z$ is exactly
+
+$$
+L(p)=\frac{\sum_a p_ar_a+\min_j\mu_j(p)}{d(p)}.
+$$
+
+This is the block occupation formula with actual integer durations.
+It need not coincide with the occupation formula treating all
+returns as equal length.
+

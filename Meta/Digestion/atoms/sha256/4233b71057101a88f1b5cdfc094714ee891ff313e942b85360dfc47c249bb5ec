@@ -1,0 +1,44 @@
+**Theorem 137.1 (Real duration and arbitrary internal Bob choices).**
+Suppose an optimal $x$ of the return LP gives a frequency $p$ for
+which the exact phase-adjusted weights $b_p(i,j)$ in (2) of §132 are
+cycle-nonnegative, computed from the actual matrices $M_a$.
+Then the infinite legal Alice path obtained by following a fixed
+access walk $v_0\to v$ and concatenating the $p$-event schedule of
+the actual return walks has asymptotic value $L_{\rm ret}$ at every
+physical prefix. Among legal words that consist of these returns
+after the fixed access, no asymptotic value exceeds $L_{\rm ret}$.
+
+Proof. By the exact block min-plus concatenation identity the off-line
+physical Bob optimum at every full return boundary is exactly the
+one for the event sequence of matrices $M_a$, given the initial
+Bob row. The proof of Theorem 133.1 gives a linear
+lower bound in the block count $m$: for every Bob path,
+
+$$
+\operatorname{cost}\ge
+m\left(\sum_a p_ar_a+\min_j\mu_j(p)\right)-C
+$$
+
+with a constant independent of $m$ and of the endpoint. It is uniform
+over the starting Bob vertex, since only the bounded oscillation
+of the difference-constraint potential enters. The fixed access
+walk changes this constant by at most its length times the greatest
+absolute edge payoff. The event counts satisfy uniform discrepancy,
+so the physical elapsed length is
+$\sum_a\ell_aN_a(m)=m d(p)+O(1)$. Thus the lower rate at return
+boundaries is $L_{\rm ret}$.
+
+Conversely for any sequence of full returns, Bob can move to a fixed
+boundary state $j$ in the first block and then follow an attaining
+internal path from $j$ to $j$ in each subsequent block.
+The first block costs a uniformly bounded correction since the menu
+is finite. The empirical counts of complete returns divided by
+their actual total length satisfy the return LP normalization.
+Thus the total minimum cost is at most the total length times
+$L_{\rm ret}$ plus a constant. A partial final block has length at
+most $\ell_{\max}$, so its additional cost lies between
+$-\ell_{\max}C_0$ and $\ell_{\max}C_0$ for the maximum absolute
+physical edge payoff $C_0$. These two bounds hold for every
+partial prefix, by restricting or extending a legal Bob path.
+They preserve both asymptotic bounds at all physical horizons.
+

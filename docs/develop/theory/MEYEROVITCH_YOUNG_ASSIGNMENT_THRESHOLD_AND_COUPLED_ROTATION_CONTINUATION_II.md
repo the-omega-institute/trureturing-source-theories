@@ -2102,3 +2102,282 @@ unchanged. The results are independently reviewed mathematical
 proofs awaiting Lean kernel formalization.
 
 ## 追加锚（本行以下为增补区）
+
+## 137. Physical return-walk extension to multivertex Alice graphs
+
+The event-phase theorem in §§132–136 applies with any finite alphabet
+of real payoff matrices over $K=\mathbb Q(\sqrt2)$ and complete Bob
+graph. The following extension uses the actual edge-pair payoffs and
+the physical duration of Alice walks.
+
+Fix a finite primitive Alice graph $G_A$, a complete finite Bob graph
+with loops, arbitrary field edge-pair payoffs, a prescribed Bob start
+and a prescribed Alice start vertex $v_0$. Use the free terminal convention for both paths. A free initial
+Alice vertex is included in the uniform upper bounds and contains the
+constructed fixed-start word. The comparison in §133 also applies to
+all actual edge matrices, so fixing Bob's start has bounded cost. A finite Alice walk $w$ determines the
+actual min-plus matrix $P_w$, with entry $(i,j)$ equal to the minimum
+cost over all legal Bob paths of the same length from $i$ to $j$.
+Every entry is finite because Bob's graph is complete. The exact
+decomposition law is
+
+$$
+P_{uv}=P_u\otimes_{\min,+}P_v,\qquad
+(P_u\otimes_{\min,+}P_v)(i,j)=\min_k(P_u(i,k)+P_v(k,j)).
+$$
+
+This follows by splitting every physical Bob path at the concatenation
+boundary, and concatenating attaining finite paths. The product
+therefore includes all actual internal Bob switches.
+
+Select a reachable hub vertex $v$ in Alice's graph and a finite
+nonempty menu of nonempty legal return walks $w_a:v\to v$.
+Let $\ell_a=|w_a|>0$ be the physical length and $M_a=P_{w_a}$ the
+actual min-plus product. Use any decomposition
+$M_a(i,j)=r_a+q_j(a)+c_a(i,j)$ with $c_a(i,i)=0$.
+The block-duration occupation LP is
+
+$$
+\begin{aligned}
+L_{\rm ret}=\max_{x,z}\quad &\sum_a r_ax_a+z\\
+x_a&\ge0,\qquad \sum_a\ell_a x_a=1,\\
+z&\le\sum_a q_j(a)x_a\qquad\text{for every }j .
+\end{aligned}
+$$
+
+Its optimum is attained in $K$. For nonzero $x$ satisfying the
+normalization, put $p_a=x_a/\sum_bx_b$,
+$d(p)=\sum_a p_a\ell_a$ and $\mu_j(p)=\sum_a p_a q_j(a)$.
+The objective at maximal $z$ is exactly
+
+$$
+L(p)=\frac{\sum_a p_ar_a+\min_j\mu_j(p)}{d(p)}.
+$$
+
+This is the block occupation formula with actual integer durations.
+It need not coincide with the occupation formula treating all
+returns as equal length.
+
+**Theorem 137.1 (Real duration and arbitrary internal Bob choices).**
+Suppose an optimal $x$ of the return LP gives a frequency $p$ for
+which the exact phase-adjusted weights $b_p(i,j)$ in (2) of §132 are
+cycle-nonnegative, computed from the actual matrices $M_a$.
+Then the infinite legal Alice path obtained by following a fixed
+access walk $v_0\to v$ and concatenating the $p$-event schedule of
+the actual return walks has asymptotic value $L_{\rm ret}$ at every
+physical prefix. Among legal words that consist of these returns
+after the fixed access, no asymptotic value exceeds $L_{\rm ret}$.
+
+Proof. By the exact block min-plus concatenation identity the off-line
+physical Bob optimum at every full return boundary is exactly the
+one for the event sequence of matrices $M_a$, given the initial
+Bob row. The proof of Theorem 133.1 gives a linear
+lower bound in the block count $m$: for every Bob path,
+
+$$
+\operatorname{cost}\ge
+m\left(\sum_a p_ar_a+\min_j\mu_j(p)\right)-C
+$$
+
+with a constant independent of $m$ and of the endpoint. It is uniform
+over the starting Bob vertex, since only the bounded oscillation
+of the difference-constraint potential enters. The fixed access
+walk changes this constant by at most its length times the greatest
+absolute edge payoff. The event counts satisfy uniform discrepancy,
+so the physical elapsed length is
+$\sum_a\ell_aN_a(m)=m d(p)+O(1)$. Thus the lower rate at return
+boundaries is $L_{\rm ret}$.
+
+Conversely for any sequence of full returns, Bob can move to a fixed
+boundary state $j$ in the first block and then follow an attaining
+internal path from $j$ to $j$ in each subsequent block.
+The first block costs a uniformly bounded correction since the menu
+is finite. The empirical counts of complete returns divided by
+their actual total length satisfy the return LP normalization.
+Thus the total minimum cost is at most the total length times
+$L_{\rm ret}$ plus a constant. A partial final block has length at
+most $\ell_{\max}$, so its additional cost lies between
+$-\ell_{\max}C_0$ and $\ell_{\max}C_0$ for the maximum absolute
+physical edge payoff $C_0$. These two bounds hold for every
+partial prefix, by restricting or extending a legal Bob path.
+They preserve both asymptotic bounds at all physical horizons.
+
+## 138. Matching a full primitive Alice graph
+
+**Theorem 138.1.** Define the
+global edge occupation LP using one variable $f_e$ per actual
+directed Alice edge, including parallel edges:
+
+$$
+\begin{aligned}
+L_{\rm edge}=\max_{f,z}\quad &z\\
+f_e&\ge0,\qquad \sum_e f_e=1,\\
+\sum_{e:\operatorname{out}(e)=u}f_e
+ &=\sum_{e:\operatorname{in}(e)=u}f_e
+ \quad\text{for each Alice vertex }u,\\
+z&\le\sum_e f_e\,P_e(j,j)
+\quad\text{for every Bob state }j .
+\end{aligned}
+$$
+
+Every physical finite word of length $n$ satisfies
+$W_n(w)\le nL_{\rm edge}+O(1)$ uniformly in the word.
+Consequently, if the certified menu in Theorem 137.1 has
+$L_{\rm ret}=L_{\rm edge}$, then the original arbitrary legal
+Alice/Bob game has exact value $V=L_{\rm edge}\in K$, and the
+constructed infinite path attains it at every horizon.
+A finite exact certificate consists of the actual finite return
+menu, exact min-plus block products, both LP primal/dual
+certificates, the phase computations and a difference-constraint
+potential. Equality and closed threshold comparisons follow
+by field arithmetic on inputs with such a certificate.
+
+Proof. Strong connectivity of the finite Alice graph permits any
+finite legal path to be closed with a return connector from its
+endpoint to its starting vertex of length bounded by a fixed
+constant, independent of the path. The empirical edge frequencies
+of the closed walk satisfy the full LP flow conservation. For the
+original word of length $n$, Bob can use a path that moves on its
+first transition to any selected $j$, then stays at $j$.
+Its cost differs from the sum of the original diagonal edge
+payoffs at that $j$ by at most a fixed constant. The closed
+connector changes each state's summed diagonal payoff by a
+uniform constant. Taking the minimum over $j$ and applying the
+global LP yields the claimed upper with $O(1)$ error, including
+the prescribed Bob start. Theorem 137.1 supplies the lower on one
+legal path. Equality of the two LP values closes the claim.
+
+## 139. Exact first-return occupation when the hub meets every directed cycle
+
+**Theorem 139.1.**
+Suppose deleting the hub vertex $v$ leaves an acyclic directed
+graph. Then the menu of all first-return walks from $v$ to $v$
+is finite and effectively enumerable, with lengths at most
+$|V(G_A)|$. Every arbitrary infinite legal Alice path reaches
+$v$ within a bounded number of steps and has a suffix which
+decomposes into this finite menu. Every finite path likewise
+has bounded initial and terminal segments around its full
+return decomposition. If the return LP has a certified phase
+optimum as in Theorem 137.1 for this full menu, the original game
+has exact value $L_{\rm ret}$, whether or not it equals the
+coarser edge LP bound.
+
+Proof. Any directed walk avoiding $v$ cannot repeat a vertex
+because a repetition would supply a directed cycle in the
+deleted graph. This bounds the initial access and each
+first-return length, and proves finiteness. For an arbitrary
+finite path discard its bounded initial segment before the hub
+and final segment after the last full return (if it never
+reaches the hub, the entire path length is bounded). Bob can
+extend a path across these bounded segments with uniform
+cost because the graph is complete. Apply the empirical return
+LP upper in Theorem 137.1 to the intervening complete returns.
+The matching event-word lower already holds for the original
+graph. No choice of Alice path or of legal Bob internal edges
+has been excluded.
+
+These results provide finite sufficient certificates for
+multivertex primitive Alice inputs using actual return
+walks, variable durations and complete Bob. The finite-menu
+min-plus products use literal physical payoffs, not a
+restriction of Bob's internal paths. The arbitrary primitive
+Alice/Bob field-membership question remains open beyond the
+stated class and matching certificate.
+
+## 140. A strict multivertex physical occupation gap
+
+**Theorem 140.1.** There is a
+primitive two-vertex Alice graph with variable return lengths,
+a complete five-state Bob graph, signed actual return costs,
+and an irrational attaining event word such that
+$L_{\rm ret}=0<L_{\rm edge}$ and no eventually periodic
+legal Alice word is optimal.
+
+Proof. Take the signed matrices $M_A,M_B,M_C$ of Theorem 134.1. Alice has two distinct self-loops $A,C$ at
+hub $v$ and a two-edge return $B=B_1B_2$ through the other
+vertex $u$. These are all graph edges. The graph is strongly
+connected and has self-loops, hence primitive. Take actual
+single-edge payoff matrices $P_A=M_A$, $P_C=M_C$.
+Let $\pi$ be the cyclic permutation $i\mapsto i+1$ modulo five
+of Bob states. Set the actual matrices for the two edges
+of the return to
+
+$$
+P_{B_1}(i,j)=M_B(i,\pi(j)),\qquad
+P_{B_2}(i,j)=
+ \begin{cases}0,&j=\pi(i),\\40,&j\ne\pi(i).\end{cases}
+$$
+
+All entries are physical edge-pair costs in $K$.
+For every $i,j$ the intermediate state $k=\pi^{-1}(j)$
+in the actual two-edge Bob minimization has cost $M_B(i,j)$.
+Every other intermediate state adds $40$ and has total
+cost strictly greater than $M_B(i,j)$: the explicit destination row on $B$ is $(0,3,-3,-\sqrt2,\sqrt2)$,
+and its off-diagonal costs are $10$ except $c_B(0,1)=-3$.
+Thus every entry of $M_B$ is between $-3$ and $13$, a range at
+most $16<40$. Consequently the
+true min-plus product is exactly $M_B$. The second edge
+forces a nontrivial Bob permutation in every attaining
+two-edge path, with all other physical edges still legal
+and included in the minimization.
+
+The physical return duration vector is $(1,2,1)$.
+The return LP is the maximum of the same nonpositive
+minimum destination mean divided by the positive average
+duration. It is zero exactly at the unique irrational
+block frequency $p$ of Theorem 134.1. The exact
+event-phase compensation is unchanged because it uses
+these true block matrices. Theorem 139.1 applies since
+the graph away from the hub is acyclic. It proves the exact
+original graph value zero and the attaining path at every
+physical horizon.
+
+In contrast, the global edge-occupation LP can choose the
+closed two-edge $B$ return repeatedly, with mass $1/2$
+on each edge. Every diagonal of $P_{B_2}$ equals $40$,
+while the five diagonals of $P_{B_1}$ are exactly
+$0,7,10-\sqrt2,10+\sqrt2,10$ in state order. Therefore
+$L_{\rm edge}\ge20$.
+This is a strict gap between two actual occupation
+optimization problems on the same physical graph.
+For an eventually periodic legal Alice edge word, the
+relative counts of completed return types converge to a
+rational distribution: counts of loops and of the first
+edge $B_1$ per eventual edge period are integers. The
+unique optimum block frequency above is irrational, so
+the empirical return LP upper is strictly negative
+on every eventual periodic word. Thus none attains zero.
+
+With both prescribed starts at the hub and Bob state zero, at the
+complete return boundaries the actual Bob rows
+are exactly those of the signed example of §134, so
+the two non-discrete projective coordinates persist for
+the multivertex graph. Physical time now includes the
+extra second edge on every $B$ return. The strict graph
+and occupation gap is established with genuine internal
+switches and actual variable durations.
+
+## 141. Independent review and physical replay
+
+The return-walk source is ../q61/return-walks.txt, SHA256
+1f4906c35cd2704a1df8655f425e9032f5ba93dd10a0620ce8f305e0edf11733. The independent Pro review, task
+989eee27-2787-42af-844f-8f1e6df42700, returned observed gpt_6_pro, effort pro
+and terminal stop. It accepted the duration LP, actual internal
+min-plus concatenation, full graph circulation upper, finite return
+menu theorem, and non-discrete projective boundary limit. It required
+explicit matrix ranges and diagonal entries for the strict example.
+Section 140 supplies those exact entries and the range bound.
+The independently reviewed phase proof is the preceding §§132–136.
+
+The native checker ../q61/check.py, SHA256 e4ceb010773ba2f0fc3d1447fd19bab945bf7f5f2bda09cb25cfe7ddd160f998,
+reuses ordered quadratic arithmetic and checks all 25 actual
+min-plus entries of the two-edge return, uniqueness of each internal
+minimizer, the exact strict edge-LP inequality, and 250 physical
+return boundaries over 296 real edges. It exits successfully. This
+finite replay corroborates the explicit realization and its algebra.
+The previous phase certificate and the proofs above establish the
+unbounded horizon statements. Both fixed and free initial endpoints
+retain the original asymptotic objective. The broader arbitrary
+primitive Bob graph and field-membership question remain open.
+
+## 追加锚（本行以下为增补区）

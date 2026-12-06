@@ -1,0 +1,71 @@
+**Theorem 140.1.** There is a
+primitive two-vertex Alice graph with variable return lengths,
+a complete five-state Bob graph, signed actual return costs,
+and an irrational attaining event word such that
+$L_{\rm ret}=0<L_{\rm edge}$ and no eventually periodic
+legal Alice word is optimal.
+
+Proof. Take the signed matrices $M_A,M_B,M_C$ of Theorem 134.1. Alice has two distinct self-loops $A,C$ at
+hub $v$ and a two-edge return $B=B_1B_2$ through the other
+vertex $u$. These are all graph edges. The graph is strongly
+connected and has self-loops, hence primitive. Take actual
+single-edge payoff matrices $P_A=M_A$, $P_C=M_C$.
+Let $\pi$ be the cyclic permutation $i\mapsto i+1$ modulo five
+of Bob states. Set the actual matrices for the two edges
+of the return to
+
+$$
+P_{B_1}(i,j)=M_B(i,\pi(j)),\qquad
+P_{B_2}(i,j)=
+ \begin{cases}0,&j=\pi(i),\\40,&j\ne\pi(i).\end{cases}
+$$
+
+All entries are physical edge-pair costs in $K$.
+For every $i,j$ the intermediate state $k=\pi^{-1}(j)$
+in the actual two-edge Bob minimization has cost $M_B(i,j)$.
+Every other intermediate state adds $40$ and has total
+cost strictly greater than $M_B(i,j)$: the explicit destination row on $B$ is $(0,3,-3,-\sqrt2,\sqrt2)$,
+and its off-diagonal costs are $10$ except $c_B(0,1)=-3$.
+Thus every entry of $M_B$ is between $-3$ and $13$, a range at
+most $16<40$. Consequently the
+true min-plus product is exactly $M_B$. The second edge
+forces a nontrivial Bob permutation in every attaining
+two-edge path, with all other physical edges still legal
+and included in the minimization.
+
+The physical return duration vector is $(1,2,1)$.
+The return LP is the maximum of the same nonpositive
+minimum destination mean divided by the positive average
+duration. It is zero exactly at the unique irrational
+block frequency $p$ of Theorem 134.1. The exact
+event-phase compensation is unchanged because it uses
+these true block matrices. Theorem 139.1 applies since
+the graph away from the hub is acyclic. It proves the exact
+original graph value zero and the attaining path at every
+physical horizon.
+
+In contrast, the global edge-occupation LP can choose the
+closed two-edge $B$ return repeatedly, with mass $1/2$
+on each edge. Every diagonal of $P_{B_2}$ equals $40$,
+while the five diagonals of $P_{B_1}$ are exactly
+$0,7,10-\sqrt2,10+\sqrt2,10$ in state order. Therefore
+$L_{\rm edge}\ge20$.
+This is a strict gap between two actual occupation
+optimization problems on the same physical graph.
+For an eventually periodic legal Alice edge word, the
+relative counts of completed return types converge to a
+rational distribution: counts of loops and of the first
+edge $B_1$ per eventual edge period are integers. The
+unique optimum block frequency above is irrational, so
+the empirical return LP upper is strictly negative
+on every eventual periodic word. Thus none attains zero.
+
+With both prescribed starts at the hub and Bob state zero, at the
+complete return boundaries the actual Bob rows
+are exactly those of the signed example of §134, so
+the two non-discrete projective coordinates persist for
+the multivertex graph. Physical time now includes the
+extra second edge on every $B$ return. The strict graph
+and occupation gap is established with genuine internal
+switches and actual variable durations.
+
