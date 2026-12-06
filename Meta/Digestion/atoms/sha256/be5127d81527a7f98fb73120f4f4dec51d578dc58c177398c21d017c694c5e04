@@ -1,0 +1,22 @@
+**Proposition 82.1 (Physical central cutoff obstruction).** For all sufficiently small fixed admissible $a>0$,
+$$
+ b_+<-g_2\mu,\qquad
+ b_->-\min_{i,j}h_{ij}.
+\tag{82.1}
+$$
+If the two limiting relative log prices $\alpha_j$ of Lemma 74.1 are positive on a central block sequence, the two scaled cutoff radii strictly overlap. If either limiting price is strictly negative, the original conditional null probability of the arithmetic spectral event tends to zero in that row.
+
+By (123) the common rescaling in (127) cancels from $k_i=D/(\tau a)+O(1)$. Equation (124) gives $g_2-g_1=2a+O(a^2)$. For $K\to\infty$ and $g$ in a positive compact interval, the exact solution $x$ in (58.6) is $e^{g/2}(1-\sinh(g/2)/K+O(K^{-2}))$ at $r=Kv$. Consequently
+$$
+ \Psi_g(Kv,v)/v^2=gK^2-4K\sinh(g/2)+O(1).
+$$
+Inserting the two arguments $K=k_i,k_i-1$ into (59.2) gives
+$$
+ \frac{b_{i,+}}{\mu k_i}\to 4\sinh u-2D/\tau,\qquad
+ \frac{b_{i,-}}{\mu k_i}\to-4\sinh u-2D/\tau
+ \qquad(a\downarrow0).
+$$
+The function $\sinh u(\cosh u+2)-u(2\cosh u+1)$ vanishes at zero and has derivative $2\sinh u(\sinh u-u)>0$. It implies $(\sinh u\cosh u-u)/(u\coth u-1)>2\sinh u$. Since $r_0\ge2$, the first displayed limit is strictly negative. Both boundaries are $O(\mu/a)$, whereas each $h_{ij}$ has positive order $\mu/a^2$. This proves (82.1).
+
+The exact finite price difference, divided by $n$, is $J_m+c_1-c_2$, because both prices share the same null threshold. If positive cutoffs with $\ell_j=\alpha_j/g_j$ were disjoint or tangent, $\ell_2\le\mu$ would give $\alpha_1-\alpha_2>-g_2\mu$, contradicting (82.1). If the first price is negative, the second is below $-b_-<h_{i2}$. If the second price is negative, the first is below $b_+<0$. The negative arm has vanishing norm relative to the block threshold. The remaining arm has a vanishing null logistic expectation by (58.1) and its strict price gap. The resolvent identity and the scalar spectral bound in §80 transfer this conclusion to the arithmetic spectral probability.
+

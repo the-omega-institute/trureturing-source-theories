@@ -4836,3 +4836,69 @@ The physical block calibration, scalar score identities, and relative columns ar
 [Johansson, discrete orthogonal polynomial ensembles, arXiv v3](https://arxiv.org/abs/math/9906120v3)
 
 ## 追加锚（本行以下为增补区）
+
+## 82. The positive cutoffs in the physical central strip overlap
+
+Fix the physical $t,s,p$ of §§37–38 first. Use the same transverse family and take its fixed admissible parameter $a>0$ sufficiently small. Every limit in the copy number keeps this $a$ fixed. Use the exact budget-specific central region $b_{-,m}\le J_m+c_1-c_2\le b_{+,m}$, with the common boundaries in (59.1). Write $u=g/2$, $D=K_G-K_R>0$, and
+$$
+ \tau=\frac{(u\coth u-1)D}{r_0J_*},\qquad
+ r_0\in\{2,3\},\qquad J_*=(\sinh u\cosh u-u)/2.
+$$
+With the actual limiting angles write $v=B_2-B_1>0$, $k_i=(A_i-B_1)/v$, and $\mu=\Delta v^2$.
+
+**Proposition 82.1 (Physical central cutoff obstruction).** For all sufficiently small fixed admissible $a>0$,
+$$
+ b_+<-g_2\mu,\qquad
+ b_->-\min_{i,j}h_{ij}.
+\tag{82.1}
+$$
+If the two limiting relative log prices $\alpha_j$ of Lemma 74.1 are positive on a central block sequence, the two scaled cutoff radii strictly overlap. If either limiting price is strictly negative, the original conditional null probability of the arithmetic spectral event tends to zero in that row.
+
+By (123) the common rescaling in (127) cancels from $k_i=D/(\tau a)+O(1)$. Equation (124) gives $g_2-g_1=2a+O(a^2)$. For $K\to\infty$ and $g$ in a positive compact interval, the exact solution $x$ in (58.6) is $e^{g/2}(1-\sinh(g/2)/K+O(K^{-2}))$ at $r=Kv$. Consequently
+$$
+ \Psi_g(Kv,v)/v^2=gK^2-4K\sinh(g/2)+O(1).
+$$
+Inserting the two arguments $K=k_i,k_i-1$ into (59.2) gives
+$$
+ \frac{b_{i,+}}{\mu k_i}\to 4\sinh u-2D/\tau,\qquad
+ \frac{b_{i,-}}{\mu k_i}\to-4\sinh u-2D/\tau
+ \qquad(a\downarrow0).
+$$
+The function $\sinh u(\cosh u+2)-u(2\cosh u+1)$ vanishes at zero and has derivative $2\sinh u(\sinh u-u)>0$. It implies $(\sinh u\cosh u-u)/(u\coth u-1)>2\sinh u$. Since $r_0\ge2$, the first displayed limit is strictly negative. Both boundaries are $O(\mu/a)$, whereas each $h_{ij}$ has positive order $\mu/a^2$. This proves (82.1).
+
+The exact finite price difference, divided by $n$, is $J_m+c_1-c_2$, because both prices share the same null threshold. If positive cutoffs with $\ell_j=\alpha_j/g_j$ were disjoint or tangent, $\ell_2\le\mu$ would give $\alpha_1-\alpha_2>-g_2\mu$, contradicting (82.1). If the first price is negative, the second is below $-b_-<h_{i2}$. If the second price is negative, the first is below $b_+<0$. The negative arm has vanishing norm relative to the block threshold. The remaining arm has a vanishing null logistic expectation by (58.1) and its strict price gap. The resolvent identity and the scalar spectral bound in §80 transfer this conclusion to the arithmetic spectral probability.
+
+## 83. A positive-mass central sector of vanishing unrestricted risk
+
+**Lemma 83.1 (Common normalization of the original nulls).** Under either original row in the exact calibration, $\log(R_2/R_1)=O_{\Pr}(1)$.
+
+Let $p_i$ be the two cut null diagonal occupation vectors in the fixed orbital chart, and $q_j$ the cut alternative vectors. For any covariance in this chart, the pinched Fock mass list differs from its product Bernoulli list by entries of absolute size the squared orbital coherence. This follows by expanding its determinant and using the actual one-particle block $K-\det(K)I$. The coherence is $O(n^{-1/2})$ and every distribution stays in a faithful compact collar. Thus all four pinched relative entropies differ from their product Bernoulli relative entropies by $O(n^{-1})$. From (128) the row difference in the latter entropy is $O(n^{-1})$ for each column. The two gradient rows at the common limiting input are $\operatorname{logit}(p)-\operatorname{logit}(q_j)$, equal to $-\xi_j$ for $\xi_1=(a,0)$ and $\xi_2=(ka^2,b(a))$ in (121). Their determinant is $ab(a)>0$. Integrating along the chord from $p_1$ to $p_2$ gives a uniformly invertible matrix for large $n$. Hence $p_2-p_1=O(n^{-1})$. The one-particle gap is bounded below, so passage from diagonal entries to ordered one-particle eigenvalues has quadratic error in the coherence. Both complete ordered Fock eigenvalue lists then differ by $O(n^{-1})$, including the two determinant sectors.
+
+With $m=n^2$, in the eigenoccupation coupling of §66 the actual counts differ from the top counts for $R_i$ only by a tight geometric excitation. The log ratio of the two eigenvalue lists evaluated at the actual counts has mean $-mD(u_i\Vert u_{i'})=O(1)$ and variance $O(m/n^2)=O(1)$ under row $i$. The correction from the top counts is tight as well. This proves the lemma.
+
+**Theorem 83.2 (Exact zero restricted risk on a common central sector).** For a fixed finite threshold pair $x+c_j$ and margin $\varepsilon>0$, set $R_*=\max_iR_i$ in each block and define
+$$
+ \alpha_{j,*m}=x+c_j+(mI-\log(R_*/S_j))/n,\qquad
+ F_m^0=\{b_{-,m}\le J_m+c_1-c_2\le b_{+,m},\
+             \alpha_{1,*m}\le-\varepsilon\}.
+$$
+Use the unrestricted two-cost risk of §73 on this whole-block sector. Then
+$$
+ \Pi_m^{F^0}(x+c_1,x+c_2)\longrightarrow0.
+$$
+Under each true null the sector has a strictly positive limiting probability
+$$
+ \Pr_i\{b_-\le W_{i2}-W_{i1}-h_{i2}+h_{i1}+c_1-c_2\le b_+,\
+ x+c_1+h_{i1}-W_{i1}\le-\varepsilon\}.
+\tag{83.1}
+$$
+
+By Lemma 83.1 the difference between the common and row prices is $o_{\Pr}(1)$. The joint score law (54.3) gives (83.1) because the affine map from $W_i$ to the strip and price coordinates is invertible, and the Gaussian covariance is positive definite. The strip has nonzero width, the price upper half-line has interior, and neither boundary carries Gaussian mass.
+
+With probability tending to one on the sector under each null, the first actual row price is at most $-\varepsilon/2$. By (82.1) and the price difference, the second has a uniform strictly positive gap below $h_{i2}$. Both statements persist under the vanishing threshold shifts of (75.1). On those blocks the first alternative has relative norm at most $\tfrac12e^{-\varepsilon n/2}$. The resolvent identity bounds its effect on the logistic test by that norm. For the second alternative, the uniform bound (58.1), restricted to $d/m$ near $\Delta$, bounds its null excitation outside a smaller fixed score gap by $O(n^{-1})$. Inside the gap the logistic test is exponentially small. The total omitted null mass tends to zero. Averaging the original logistic test and using (74.1) and the common feasible projection of (75.1) gives vanishing upper risk for both costs. Nonnegativity gives the exact sector limit.
+
+## 84. Sources and scope
+
+The calibration and eigenoccupation coupling are those of §§38–39 and 66. Independent GPT Pro checked the signs of both boundaries, the obstruction to disjoint cutoffs, the negative-price limit and the calibration inversion. The estimates use the two original cut references, signed angle limits, exact block prices, and the full joint Gaussian score. The central sector depends on the fixed announced thresholds through a common observable block score. The remaining central risk includes the complementary blocks with two positive prices and overlapping columns, including the physical contracting angular separation.
+
+## 追加锚（本行以下为增补区）

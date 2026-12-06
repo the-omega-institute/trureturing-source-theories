@@ -1,0 +1,9 @@
+## 82. The positive cutoffs in the physical central strip overlap
+
+Fix the physical $t,s,p$ of §§37–38 first. Use the same transverse family and take its fixed admissible parameter $a>0$ sufficiently small. Every limit in the copy number keeps this $a$ fixed. Use the exact budget-specific central region $b_{-,m}\le J_m+c_1-c_2\le b_{+,m}$, with the common boundaries in (59.1). Write $u=g/2$, $D=K_G-K_R>0$, and
+$$
+ \tau=\frac{(u\coth u-1)D}{r_0J_*},\qquad
+ r_0\in\{2,3\},\qquad J_*=(\sinh u\cosh u-u)/2.
+$$
+With the actual limiting angles write $v=B_2-B_1>0$, $k_i=(A_i-B_1)/v$, and $\mu=\Delta v^2$.
+
