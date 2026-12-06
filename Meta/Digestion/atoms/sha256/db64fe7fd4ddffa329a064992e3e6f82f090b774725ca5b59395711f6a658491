@@ -1,0 +1,49 @@
+**Theorem 63.1 (Optimal local testing and static estimation).** On the
+known pair of Theorem 61.1, choose each heat age in
+$[1-\rho,1+\rho]$ for $0<\rho\le1/2$. Each reply is the whole
+symmetric heat matrix with fresh independent Gaussian noise of
+variance $\sigma^2>0$ per Frobenius-orthonormal coordinate.
+The fixed unknown label is chosen before the independent private
+seed. With a hard cap $N$, allow arbitrary Borel causal age
+choices, stopping and randomized decisions. Put
+$$
+A=\max\{|h(1-\rho)|,|h(1+\rho)|\}.
+$$
+The minimax testing error and the equally weighted Bayes error
+both equal $e_N=\Phi(-\sqrt N A/(2\sigma))$, where $\Phi$ is the
+standard Gaussian distribution function. The minimax expected
+absolute error for $Q$ is $|\Delta Q|e_N$.
+
+Proof. For $t\ne1$ in the window the logarithmic derivative of
+$|h(t)|$ is
+$$
+-a+\frac{\epsilon}{e^{\epsilon t}-1}
+   +\frac{m\epsilon}{e^{\epsilon(t-1)}-1}.
+$$
+On the left it is less than $-a+1/t-m/(1-t)<0$. On the right use
+$e^x-1<2x$ for $0<x\le1/2$. This gives a positive derivative
+since $m/[2(t-1)]\ge1\ge a$. Thus $A$ is the maximum absolute
+signal in the window.
+
+Let $X_i$ be independent scalars with distribution
+$N(\ell A/2,\sigma^2)$ under label $\ell\in\{-1,1\}$. Simulate a
+causal policy using its private seed. After it chooses age $t_i$,
+write $v_i=h(t_i)/A$ and return
+$$
+\frac{H_\tau(t_i)+H_{-\tau}(t_i)}2+
+ V\bigl(v_iX_i+\sigma\sqrt{1-v_i^2}G_i\bigr)+\sigma Z_i^\perp .
+$$
+Here $G_i$ and $Z_i^\perp$ are independent standard Gaussians on
+the scalar line and the Frobenius orthogonal complement of $V$.
+Since $\|V\|_F=1$, the conditional mean and covariance equal the
+physical reply. Induction on the transcript, including the seed
+and stopping time, proves equality in law. The scalar experiment
+therefore gives a lower bound for all the permitted policies.
+Its threshold test on $\sum_iX_i$ has both errors $e_N$.
+Repeating an endpoint attaining $A$ supplies that scalar experiment
+by projection, with known centering and sign. For absolute loss,
+clip estimates to the interval between the two targets. The
+posterior loss is affine there, so a Bayes estimate is the target
+selected by the same threshold test. Its two risks coincide,
+proving the minimax equality.
+

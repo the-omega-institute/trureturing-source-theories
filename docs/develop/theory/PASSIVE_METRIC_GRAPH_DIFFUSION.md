@@ -3340,3 +3340,205 @@ Finally, Theorem 51.2 recovers the full centered law and static response from an
 This extends the general-$q$ all-late risk theorem of §59 to all strictly positive finite causal ages on one fixed physical prior, while retaining the exact-recovery threshold of §51. An independent analytic audit verified the mixed-block determinant estimates, anchored continuation, and local conditional-mass inequality. Lean formalization remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 61. Positive networks with fixed calibration and fixed spectral gap
+
+**Theorem 61.1 (Arbitrary contact at a fixed physical calibration).** Fix
+an integer $m\ge1$, and put $d=m+1$, $q=m+2$, $n=m+4$, and
+$\gamma=1-1/(4n)$. There is a two-port family of complete $n$-vertex
+networks with unit mass at each vertex and conductances at least
+$3/(4n)$. The family has exact spectral gap $\gamma$. Its full heat
+matrix at age one has the same strictly positive entries for all
+$0<\epsilon\le1/(8nd)$ and all fibre parameters
+$|\theta|\le1/(2q)$. At fixed $\epsilon$, the difference between the
+heat matrices with parameters $\pm\tau$, $0<\tau\le1/(2q)$, vanishes to
+exact order $m$ at age one.
+
+Proof. Set
+$$
+r=e^{-\epsilon},\quad \phi=q^{-1}\sum_{j=0}^d r^j,\quad
+a=1+\log\phi,\quad \lambda_j=a+j\epsilon,\quad
+p(x)=(x-1)(x-r)^m=\sum_{j=0}^d c_jx^j .
+$$
+With $S=2(1+r)^m$ the coefficients have
+$\sum_j|c_j|=S$, by alternating signs, and $\sum_jc_j=0$. Thus
+$w_j(\theta)=1/q+\theta c_j/S$ are positive weights summing to one.
+On the $n$ vertices let $z$ be the normalized constant vector and $e$
+the balanced port vector $(1,-1,0,\ldots,0)/\sqrt2$. Let $E$ be an
+orthonormal frame with first column $e$ for the span of $e$ and the
+hidden zero-sum subspace. The last centered unit vector $s$ has port
+entries $\sqrt{q/(2n)}$ and hidden entries $-\sqrt{2/(qn)}$. Choose the
+orthogonal Householder matrix $U_\theta$ taking the first coordinate
+vector to the unit vector with entries $\sqrt{w_j(\theta)}$.
+The conductance Laplacian is
+$$
+L_\theta=\gamma ss^T+
+ E U_\theta\operatorname{diag}(\lambda_0,\ldots,\lambda_d)U_\theta^T E^T .
+$$
+Since $e^{-d\epsilon}\le\phi\le1$, all $\lambda_j$ are within
+$d\epsilon$ of one and strictly greater than $\gamma$. The matrix has
+zero row sums and differs from $I-zz^T$ in operator norm by
+$1/(4n)$. Its off-diagonal entries are at most $-3/(4n)$, as required.
+
+Write $J$ for physical insertion at the two ports, $O$ for the
+two-by-two all-ones matrix, and $V$ for the orthogonal projector onto
+the balanced port line. The spectral formula gives
+$$
+H_\theta(t)=J^Te^{-tL_\theta}J
+ =\frac On+\frac q{2n}e^{-\gamma t}O+
+ e^{-at}\sum_{j=0}^dw_j(\theta)e^{-j\epsilon t}V .
+\tag{61.1}
+$$
+Its value at age one is $O/n+(q/(2n))e^{-\gamma}O+e^{-1}V$,
+using $p(r)=0$ and $e^{-a}\phi=e^{-1}$. Its off-diagonal entries
+are greater than $(1-e^{-1})/n$. The difference at $\pm\tau$ is
+$h(t)V$, where
+$$
+h(t)=\frac{2\tau}{S}e^{-at}
+ (e^{-\epsilon t}-1)(e^{-\epsilon t}-r)^m .
+\tag{61.2}
+$$
+The first factor in parentheses is nonzero at age one and the second
+has a simple zero there. This proves the stated contact order.
+
+## 62. Static separation on the same positive fibre
+
+**Theorem 62.1 (DC and static Kron separation).** For a balanced unit
+port current, the static dissipation is
+$Q_\theta=\sum_j w_j(\theta)/\lambda_j$. The static Kron matrix
+is $V/Q_\theta$. With
+$$
+I_m=\int_0^\infty e^{-t}t(t-1)^m\,dt
+    =\sum_{k=0}^m\binom mk(-1)^{m-k}(k+1)!>0 ,
+$$
+the dissipation gap is
+$$
+\Delta Q=Q_\tau-Q_{-\tau}
+ =(-1)^{m+1}\tau 2^{-m}I_m\,\epsilon^{m+1}
+    \bigl(1+O_m(\epsilon)\bigr).
+\tag{62.1}
+$$
+The Kron difference is $-\Delta Q\,V/(Q_\tau Q_{-\tau})$.
+
+Proof. Integrate the balanced component of (61.1) in $t$ to obtain
+the pseudoinverse response on that line. Schur complementation of
+the positive definite hidden block gives a symmetric two-port
+matrix with kernel the constants and inverse eigenvalue $Q_\theta$
+on the balanced line. Consequently the dissipation gap is
+$\int_0^\infty h(t)\,dt$. The integral for $I_m$ is positive for
+even $m$. For odd $m$, its positive part on $[1,\infty)$ is
+$(m+2)m!/e$ and the absolute negative part is at most
+$1/((m+1)(m+2))$.
+
+For $b=0,1$ factor the exponential difference in (61.2) as
+$-\epsilon(t-b)J_b(t)$, where
+$$
+J_b(t)=\int_0^1e^{-\epsilon[b+u(t-b)]}\,du .
+$$
+Then $h(t)=(-1)^{m+1}\tau 2^{-m}\epsilon^{m+1}
+e^{-t} t(t-1)^m R_\epsilon(t)$, where
+$R_\epsilon=(2^d/S)e^{(1-a)t}J_0J_1^m$.
+For $t\ge0$ the $J_b$ lie in $(0,1]$,
+$|J_0-1|\le\epsilon t$ and $|J_1-1|\le\epsilon(t+1)$.
+Also $1\le2^d/S\le e^{m\epsilon}$ and $0\le1-a\le d\epsilon$.
+A telescoping product bound gives
+$$
+|R_\epsilon-1|\le
+ \epsilon e^{m\epsilon+d\epsilon t}(2dt+m+d).
+$$
+In the allowed range of $\epsilon$, the resulting integrated error
+in (62.1) before division by $I_m$ is bounded by $\epsilon C_m'$,
+where $C_m'=2\int_0^\infty e^{-t/2}t(t+1)^m(2dt+m+d)\,dt$.
+In particular the sign in (62.1) holds when
+$\epsilon\le\min(1/(8nd), I_m/(2C_m'))$.
+
+## 63. Exact local causal Gaussian risk
+
+**Theorem 63.1 (Optimal local testing and static estimation).** On the
+known pair of Theorem 61.1, choose each heat age in
+$[1-\rho,1+\rho]$ for $0<\rho\le1/2$. Each reply is the whole
+symmetric heat matrix with fresh independent Gaussian noise of
+variance $\sigma^2>0$ per Frobenius-orthonormal coordinate.
+The fixed unknown label is chosen before the independent private
+seed. With a hard cap $N$, allow arbitrary Borel causal age
+choices, stopping and randomized decisions. Put
+$$
+A=\max\{|h(1-\rho)|,|h(1+\rho)|\}.
+$$
+The minimax testing error and the equally weighted Bayes error
+both equal $e_N=\Phi(-\sqrt N A/(2\sigma))$, where $\Phi$ is the
+standard Gaussian distribution function. The minimax expected
+absolute error for $Q$ is $|\Delta Q|e_N$.
+
+Proof. For $t\ne1$ in the window the logarithmic derivative of
+$|h(t)|$ is
+$$
+-a+\frac{\epsilon}{e^{\epsilon t}-1}
+   +\frac{m\epsilon}{e^{\epsilon(t-1)}-1}.
+$$
+On the left it is less than $-a+1/t-m/(1-t)<0$. On the right use
+$e^x-1<2x$ for $0<x\le1/2$. This gives a positive derivative
+since $m/[2(t-1)]\ge1\ge a$. Thus $A$ is the maximum absolute
+signal in the window.
+
+Let $X_i$ be independent scalars with distribution
+$N(\ell A/2,\sigma^2)$ under label $\ell\in\{-1,1\}$. Simulate a
+causal policy using its private seed. After it chooses age $t_i$,
+write $v_i=h(t_i)/A$ and return
+$$
+\frac{H_\tau(t_i)+H_{-\tau}(t_i)}2+
+ V\bigl(v_iX_i+\sigma\sqrt{1-v_i^2}G_i\bigr)+\sigma Z_i^\perp .
+$$
+Here $G_i$ and $Z_i^\perp$ are independent standard Gaussians on
+the scalar line and the Frobenius orthogonal complement of $V$.
+Since $\|V\|_F=1$, the conditional mean and covariance equal the
+physical reply. Induction on the transcript, including the seed
+and stopping time, proves equality in law. The scalar experiment
+therefore gives a lower bound for all the permitted policies.
+Its threshold test on $\sum_iX_i$ has both errors $e_N$.
+Repeating an endpoint attaining $A$ supplies that scalar experiment
+by projection, with known centering and sign. For absolute loss,
+clip estimates to the interval between the two targets. The
+posterior loss is affine there, so a Bayes estimate is the target
+selected by the same threshold test. Its two risks coincide,
+proving the minimax equality.
+
+**Corollary 63.2 (Joint local and coalescent order).** Uniformly as
+$\epsilon,\rho\to0$ with $m$ fixed,
+$$
+A=\frac{\tau}{2^m e}\epsilon^{m+1}\rho^m
+  \bigl(1+O_m(\epsilon+\rho)\bigr).
+$$
+For $0<\alpha<1/2$, put $z_\alpha=\Phi^{-1}(1-\alpha)$. The minimal
+query cap at error $\alpha$ is $\lceil4\sigma^2z_\alpha^2/A^2\rceil$.
+When the quantity inside this ceiling diverges, the cap is
+asymptotic to
+$$
+\frac{4e^2I_m^2\sigma^2 z_\alpha^2}{|\Delta Q|^2\rho^{2m}}.
+$$
+
+Proof. At both endpoints the expression for $R_\epsilon$ in
+Theorem 62.1 gives $1+O_m(\epsilon)$ uniformly in the window, and
+$e^{-t}t=e^{-1}(1+O(\rho))$. Apply Theorem 63.1 and (62.1).
+
+## 64. Provenance and scope of the fixed-calibration family
+
+The positive realization uses the coalescent fibre in
+Zero-Net Control and Heat Spectral Inversion, §§19–20, and the
+physical port readout and causal experiments in §§50–60 here.
+The fixed age-one calibration, exact gap and local Gaussian
+risk calculation use the same network pair. Theorem 63.1 is a
+binary known-pair experiment. It gives a lower bound for larger
+classes containing the pair. Its Gaussian covariance convention
+is the identity in Frobenius-orthonormal coordinates.
+
+The native Codex CLI proof used Theory
+a4c448de386881d528d820b7f3c774fec2ceb82b, main
+09fc31286a7ac791a9777f02bca7f1c99af95abd and Mathlib
+56a005855ea17e0b0958f73ec801ae140b0a1679. The replay checks the
+finite coefficient identities and physical matrices, together
+with high-precision diagnostics for the DC and Kron limits.
+The estimates and causal simulation above establish the stated
+continuum and policy quantifiers.
+
+## 追加锚（本行以下为增补区）

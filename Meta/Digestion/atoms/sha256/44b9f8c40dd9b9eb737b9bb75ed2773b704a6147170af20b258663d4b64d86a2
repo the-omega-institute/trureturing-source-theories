@@ -1,0 +1,58 @@
+**Theorem 61.1 (Arbitrary contact at a fixed physical calibration).** Fix
+an integer $m\ge1$, and put $d=m+1$, $q=m+2$, $n=m+4$, and
+$\gamma=1-1/(4n)$. There is a two-port family of complete $n$-vertex
+networks with unit mass at each vertex and conductances at least
+$3/(4n)$. The family has exact spectral gap $\gamma$. Its full heat
+matrix at age one has the same strictly positive entries for all
+$0<\epsilon\le1/(8nd)$ and all fibre parameters
+$|\theta|\le1/(2q)$. At fixed $\epsilon$, the difference between the
+heat matrices with parameters $\pm\tau$, $0<\tau\le1/(2q)$, vanishes to
+exact order $m$ at age one.
+
+Proof. Set
+$$
+r=e^{-\epsilon},\quad \phi=q^{-1}\sum_{j=0}^d r^j,\quad
+a=1+\log\phi,\quad \lambda_j=a+j\epsilon,\quad
+p(x)=(x-1)(x-r)^m=\sum_{j=0}^d c_jx^j .
+$$
+With $S=2(1+r)^m$ the coefficients have
+$\sum_j|c_j|=S$, by alternating signs, and $\sum_jc_j=0$. Thus
+$w_j(\theta)=1/q+\theta c_j/S$ are positive weights summing to one.
+On the $n$ vertices let $z$ be the normalized constant vector and $e$
+the balanced port vector $(1,-1,0,\ldots,0)/\sqrt2$. Let $E$ be an
+orthonormal frame with first column $e$ for the span of $e$ and the
+hidden zero-sum subspace. The last centered unit vector $s$ has port
+entries $\sqrt{q/(2n)}$ and hidden entries $-\sqrt{2/(qn)}$. Choose the
+orthogonal Householder matrix $U_\theta$ taking the first coordinate
+vector to the unit vector with entries $\sqrt{w_j(\theta)}$.
+The conductance Laplacian is
+$$
+L_\theta=\gamma ss^T+
+ E U_\theta\operatorname{diag}(\lambda_0,\ldots,\lambda_d)U_\theta^T E^T .
+$$
+Since $e^{-d\epsilon}\le\phi\le1$, all $\lambda_j$ are within
+$d\epsilon$ of one and strictly greater than $\gamma$. The matrix has
+zero row sums and differs from $I-zz^T$ in operator norm by
+$1/(4n)$. Its off-diagonal entries are at most $-3/(4n)$, as required.
+
+Write $J$ for physical insertion at the two ports, $O$ for the
+two-by-two all-ones matrix, and $V$ for the orthogonal projector onto
+the balanced port line. The spectral formula gives
+$$
+H_\theta(t)=J^Te^{-tL_\theta}J
+ =\frac On+\frac q{2n}e^{-\gamma t}O+
+ e^{-at}\sum_{j=0}^dw_j(\theta)e^{-j\epsilon t}V .
+\tag{61.1}
+$$
+Its value at age one is $O/n+(q/(2n))e^{-\gamma}O+e^{-1}V$,
+using $p(r)=0$ and $e^{-a}\phi=e^{-1}$. Its off-diagonal entries
+are greater than $(1-e^{-1})/n$. The difference at $\pm\tau$ is
+$h(t)V$, where
+$$
+h(t)=\frac{2\tau}{S}e^{-at}
+ (e^{-\epsilon t}-1)(e^{-\epsilon t}-r)^m .
+\tag{61.2}
+$$
+The first factor in parentheses is nonzero at age one and the second
+has a simple zero there. This proves the stated contact order.
+

@@ -1,0 +1,20 @@
+## 64. Provenance and scope of the fixed-calibration family
+
+The positive realization uses the coalescent fibre in
+Zero-Net Control and Heat Spectral Inversion, §§19–20, and the
+physical port readout and causal experiments in §§50–60 here.
+The fixed age-one calibration, exact gap and local Gaussian
+risk calculation use the same network pair. Theorem 63.1 is a
+binary known-pair experiment. It gives a lower bound for larger
+classes containing the pair. Its Gaussian covariance convention
+is the identity in Frobenius-orthonormal coordinates.
+
+The native Codex CLI proof used Theory
+a4c448de386881d528d820b7f3c774fec2ceb82b, main
+09fc31286a7ac791a9777f02bca7f1c99af95abd and Mathlib
+56a005855ea17e0b0958f73ec801ae140b0a1679. The replay checks the
+finite coefficient identities and physical matrices, together
+with high-precision diagnostics for the DC and Kron limits.
+The estimates and causal simulation above establish the stated
+continuum and policy quantifiers.
+

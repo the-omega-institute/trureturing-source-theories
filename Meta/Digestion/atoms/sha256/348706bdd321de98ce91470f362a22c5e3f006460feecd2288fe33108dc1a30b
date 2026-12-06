@@ -1,0 +1,49 @@
+**Theorem 62.1 (DC and static Kron separation).** For a balanced unit
+port current, the static dissipation is
+$Q_\theta=\sum_j w_j(\theta)/\lambda_j$. The static Kron matrix
+is $V/Q_\theta$. With
+$$
+I_m=\int_0^\infty e^{-t}t(t-1)^m\,dt
+    =\sum_{k=0}^m\binom mk(-1)^{m-k}(k+1)!>0 ,
+$$
+the dissipation gap is
+$$
+\Delta Q=Q_\tau-Q_{-\tau}
+ =(-1)^{m+1}\tau 2^{-m}I_m\,\epsilon^{m+1}
+    \bigl(1+O_m(\epsilon)\bigr).
+\tag{62.1}
+$$
+The Kron difference is $-\Delta Q\,V/(Q_\tau Q_{-\tau})$.
+
+Proof. Integrate the balanced component of (61.1) in $t$ to obtain
+the pseudoinverse response on that line. Schur complementation of
+the positive definite hidden block gives a symmetric two-port
+matrix with kernel the constants and inverse eigenvalue $Q_\theta$
+on the balanced line. Consequently the dissipation gap is
+$\int_0^\infty h(t)\,dt$. The integral for $I_m$ is positive for
+even $m$. For odd $m$, its positive part on $[1,\infty)$ is
+$(m+2)m!/e$ and the absolute negative part is at most
+$1/((m+1)(m+2))$.
+
+For $b=0,1$ factor the exponential difference in (61.2) as
+$-\epsilon(t-b)J_b(t)$, where
+$$
+J_b(t)=\int_0^1e^{-\epsilon[b+u(t-b)]}\,du .
+$$
+Then $h(t)=(-1)^{m+1}\tau 2^{-m}\epsilon^{m+1}
+e^{-t} t(t-1)^m R_\epsilon(t)$, where
+$R_\epsilon=(2^d/S)e^{(1-a)t}J_0J_1^m$.
+For $t\ge0$ the $J_b$ lie in $(0,1]$,
+$|J_0-1|\le\epsilon t$ and $|J_1-1|\le\epsilon(t+1)$.
+Also $1\le2^d/S\le e^{m\epsilon}$ and $0\le1-a\le d\epsilon$.
+A telescoping product bound gives
+$$
+|R_\epsilon-1|\le
+ \epsilon e^{m\epsilon+d\epsilon t}(2dt+m+d).
+$$
+In the allowed range of $\epsilon$, the resulting integrated error
+in (62.1) before division by $I_m$ is bounded by $\epsilon C_m'$,
+where $C_m'=2\int_0^\infty e^{-t/2}t(t+1)^m(2dt+m+d)\,dt$.
+In particular the sign in (62.1) holds when
+$\epsilon\le\min(1/(8nd), I_m/(2C_m'))$.
+
