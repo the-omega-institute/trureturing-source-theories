@@ -1913,3 +1913,302 @@ with ordinary unnormalized matrix trace. The conditional comparison uses $\Sigma
 Wu supplies the problem, physical functional, sharp one-mode coefficient and established modified endpoint. The supplied `wu-complete-gross-obstruction.txt` proposes the family and both asymptotic regimes; §§328–330 independently derive the physical traces, gauge identities and uniform errors. No sign, factor or endpoint error was found in that proof. The distinction between cold energy and cold remainder is made explicit in (329.3). This append is an analytic verification, with no new Lean proof or acceptance claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 332. Two physical occupation scales and the exact coherence debit
+
+We continue §§328–330 with their ordinary trace, natural logarithms, exact signed states and unhalved physical energy. In this section the first temperature may also vary. Set
+$$
+0\le t\le\beta<\infty,\quad
+a=\frac1{1+e^t},\quad b=1-a,\quad
+\epsilon=\frac1{1+e^\beta},\quad
+\Sigma=d_t\otimes d_\beta,
+\qquad r=\frac1p,\quad s=1-r,\quad c_p=\frac1{2rs}.
+$$
+Thus the four diagonal masses in §328 are still $D=a\epsilon$, $A=a(1-\epsilon)$, $B=b\epsilon$, $C=b(1-\epsilon)$. The sole corner is $\sqrt{\kappa AB}\,e^{i\phi}$ between $01$ and $10$, with its conjugate in the reverse position; $\phi$ is arbitrary. Write $\mathcal D=D(\rho\Vert\Sigma)$, $E_1=E_{p,t}(\rho;J_1)$, $E_2=E_{p,\beta}(\rho;J_2)$ and $\Delta=E_1+E_2-\alpha_p(\beta)\mathcal D$. The actual cap is $\beta$. In particular we retain, exactly,
+$$
+\alpha_p(\beta)=\frac{c_p}{\beta}g_p(\beta),\qquad
+g_p(v)=\frac{(1-e^{-rv})(1-e^{-sv})}{1-e^{-v}},
+\qquad \alpha_p(0)=\frac12.
+\tag{332.1}
+$$
+This is Wu's (3.55), including its finite-$p$ normalization, and agrees with §§299,312. Put $f_u=[\rho^u]_{01,01}/A^u$, $g_u=[\rho^u]_{10,10}/B^u$, $U=2-f_r-f_s$, $V=2-g_r-g_s$. The exact identities from §328 become
+$$
+\begin{aligned}
+E_1&=c_pb(AU+DV),& E_2&=c_p(1-\epsilon)(DU+BV),\\
+\frac{E_1+E_2}{c_p}&=(b+\epsilon)AU+(1+a-\epsilon)BV.
+\end{aligned}
+\tag{332.2}
+$$
+Indeed $(1-\epsilon)D=\epsilon A$ and $bD=aB$. All these formulas retain the actual signed jumps: $J_1=e\otimes I$, $J_2=Z^\eta\otimes e$, $\eta\in\{0,1\}$. The backward pair is $e\otimes Z^\eta,I\otimes e$. The diagonal gauge $\operatorname{diag}(1,1,1,(-1)^\eta)$ fixes the state and reference and exchanges the pairs. The compressions of every positive power onto a fixed occupation of either site are diagonal, so every sign string cancels in each mixed trace. No unsigned replacement of a general input is being used.
+
+**Theorem 332.1 (separated Gibbs scales).** Fix $0<\kappa<1$, and let
+$$
+T=\beta-t\longrightarrow\infty,\qquad x=\frac BA=e^{-T}.
+$$
+Uniformly for arbitrary $t\ge0$, including $A\to0$,
+$$
+\mathcal D=\kappa BT+O(B)+O(BxT),\qquad
+\|\rho-\Sigma\|_1=2\sqrt{\kappa AB}.
+\tag{332.3}
+$$
+For $p$ in a compact subset of $(1,\infty)$, put $G_p(\kappa)=2-(1-\kappa)^r-(1-\kappa)^s$. Then
+$$
+\begin{aligned}
+\frac{E_1}{c_pB}&=b\kappa+aG_p(\kappa)+o(1),&
+\frac{E_2}{c_pB}&=G_p(\kappa)+o(1),\\
+\frac{\Delta}{c_pB}
+&=(1+a)G_p(\kappa)-a\kappa+\kappa\frac t\beta+o(1).
+\end{aligned}
+\tag{332.4}
+$$
+Consequently, when $t\to\infty$ this last expression is $G_p(\kappa)+\kappa t/\beta+o(1)$, with a strictly positive lower limit even if $t=o(\beta)$. The longer expression in (332.4) also covers bounded $t$; its $a$-terms must then be retained.
+
+Proof. After division by $A$, the coupled block is exactly
+$$
+Y=\begin{pmatrix}1&\sqrt{\kappa x}\,e^{i\phi}\\
+\sqrt{\kappa x}\,e^{-i\phi}&x\end{pmatrix}.
+$$
+Its eigenvalues are $\ell_+=1+\kappa x+O(x^2)$ and $\ell_-=(1-\kappa)x+O(x^2)$; the upper eigenline's weight on the second basis vector is $m=\kappa x+O(x^2)$. All constants depend on $\kappa$, not $A$. Conservation of the block trace cancels the entire affine $\log A$ contribution, giving the exact formula
+$$
+\mathcal D=A[\ell_+\log\ell_++\ell_-\log\ell_--x\log x].
+$$
+Expansion proves (332.3); the trace norm follows by diagonalizing the off-diagonal difference. In particular this difference is $o(A)$ and is not $O(B)$, whereas its entropy debit is of order $BT$.
+
+The spectral formulas (328.6), now expressed through $Y$, give $U=\kappa x+o(x)$ and $V=G_p(\kappa)+o(1)$ uniformly on the stated exponent compacta. Substitution in (332.2), using $D/B=a/b$ and $D/A=\epsilon/(1-\epsilon)\le x$, gives the first two limits in (332.4). Also $\beta\to\infty$, $0\le T/\beta\le1$ and $g_p(\beta)\to1$ uniformly, so
+$$
+\frac{\alpha_p(\beta)\mathcal D}{c_pB}
+=\kappa\frac T\beta+o(1).
+$$
+This proves the deficit formula. Strict concavity gives $G_p(\kappa)>\kappa$, as in §329, hence the displayed coefficient is positive throughout these regimes. $\square$
+
+## 333. Endpoint transfer with two unrelated temperature products
+
+**Theorem 333.1 (uniform two-rate crossover).** Keep $0<\kappa<1$ fixed. Along every path $T=\beta-t\to\infty$, $t\ge0$, $p\downarrow1$, put
+$$
+s=1/p',\qquad h=1-e^{-sT},\qquad h_\beta=1-e^{-s\beta}.
+$$
+Without assuming any limits or comparability for $sT$ and $s\beta$,
+$$
+\begin{gathered}
+E_1\sim c_p\kappa Bh,\qquad E_2\sim c_p\kappa Bh,\\
+\alpha_p(\beta)\mathcal D\sim c_p\kappa B\frac T\beta h_\beta,\\
+\Delta\sim c_p\kappa B\left[2h-\frac T\beta h_\beta\right],
+\qquad h\le 2h-\frac T\beta h_\beta\le2h.
+\tag{333.1}
+\end{gathered}
+$$
+Every equivalence is relative, including when either exponent-temperature product tends to zero or infinity. The symmetry $p\leftrightarrow p'$ gives the corresponding $p\to\infty$ assertion with $1/p$ in place of $1/p'$.
+
+Proof. The normalized spectral formulas give, for $0<s\le1/2$ and sufficiently small $x=e^{-T}$,
+$$
+\begin{aligned}
+1-f_s&=\kappa xh+O(xs+x^2h),&
+1-f_{1-s}&=O(xs),\\
+1-g_{1-s}&=\kappa h+O(s+xh),&
+1-g_s&=O(s).
+\end{aligned}
+\tag{333.2}
+$$
+Here the constants depend only on the fixed $\kappa$. To verify uniformity, write
+$$
+f_u=(1-m)\ell_+^u+m\ell_-^u,\qquad
+g_u=m(\ell_+/x)^u+(1-m)(\ell_-/x)^u.
+$$
+In $1-f_s$, $\log\ell_+=O(x)$, $\log\ell_-=-T+O(1)$ and $m=\kappa x+O(x^2)$ give the first estimate. In $1-g_{1-s}$, extract the eigenvalue factors at exponent one and use $g_1=1$, $m\ell_+/x=\kappa+O(x)$ and $\log(\ell_-/x)=O(1)$; the second low-eigenvalue contribution is $O(s)$. For the remaining estimates differentiate $f_u$ on $[1/2,1]$ and $g_u$ on $[0,1/2]$. Their derivatives are respectively $O(x)+O(x^{3/2}T)=O(x)$ and $O(\sqrt x\,T)+O(1)=O(1)$, and $f_1=g_0=1$.
+
+Thus $U=\kappa xh+O(xs+x^2h)$ and $V=\kappa h+O(s+xh)$. In (332.2) the leading first-site coefficient simplifies by the exact identity $b(B+D)=B$. At the second site $D/A\le x$ and $1-\epsilon=1+O(x)$. Each energy divided by $c_p\kappa Bh$ is therefore $1+O(s/h+x)$. This error tends to zero: if $sT\le1$ then $h\ge sT/2$, and otherwise $h\ge1-e^{-1}$.
+
+Equation (332.3) gives $\mathcal D\sim\kappa BT$. In (332.1), $r=1-s\to1$, $\beta\to\infty$ and
+$$
+g_p(\beta)=h_\beta\frac{1-e^{-(1-s)\beta}}{1-e^{-\beta}}
+\sim h_\beta.
+$$
+This proves the entropy-cost equivalent with its exact cap. Concavity of $v\mapsto1-e^{-sv}$, which vanishes at zero, gives $(T/\beta)h_\beta\le h$ because $0<T\le\beta$. The errors in the two energies are $o(c_pBh)$, and the error in the entropy cost is also of that order. The bracket in (333.1) is at least $h$, so subtraction preserves a relative equivalent. $\square$
+
+## 334. Strict positivity at every finite parameter
+
+**Theorem 334.1 (the full crossed Gibbs coherence family).** For every real $p>1$, $0\le t\le\beta<\infty$, $0\le\kappa\le1$ and every phase $\phi$, the state of §332 satisfies
+$$
+E_1+E_2\ge\alpha_p(\beta)D(\rho\Vert d_t\otimes d_\beta),
+\tag{334.1}
+$$
+with equality exactly when $\kappa=0$. In particular the inequality is strict for the rank-three endpoint $\kappa=1$, as well as for every faithful member with $0<\kappa<1$. It holds for both exchange signs and both occupation gauges.
+
+Proof. Let $\mu_A,\mu_B$ be the spectral probability measures of the coupled block $X$ on its two coordinate vectors. For the respective reference mass $M=A,B$, set $z=\lambda/M$. Its mean is one. Define
+$$
+F(z)=z+1-z^r-z^s,\qquad G(z)=z\log z-z+1.
+$$
+Use $0^u=0$ for $u>0$ and $0\log0=0$. Then exactly
+$$
+U=\mathbb E_A F,\qquad V=\mathbb E_B F,\qquad
+\mathcal D=A\mathbb E_A G+B\mathbb E_B G.
+\tag{334.2}
+$$
+The supports of $z$ lie in $[0,1+x]$ and $[0,1+1/x]$, respectively, since $\lambda\le A+B$.
+
+For $z>0$,
+$$
+\frac{F''(z)}{G''(z)}=rs(z^{-r}+z^{-s})\ge\frac{2rs}{\sqrt z}.
+\tag{334.3}
+$$
+Both functions and their first derivatives vanish at one. Integrating twice, in the appropriate direction from one, proves $F\ge2rsG$ on $[0,1]$ and $F\ge(2rs/\sqrt L)G$ on $[1,L]$. Moreover $F/G$ is nonincreasing on $(1,\infty)$: $F'/G'$ is a weighted average of the decreasing function $F''/G''$ with positive weights $G''$ on $[1,z]$, and $F/G$ is the corresponding weighted average of $F'/G'$ with positive weights $G'$.
+
+For $\beta>0$, the exact cap satisfies
+$$
+\frac1{g_p(\beta)}
+=\frac12\left[\coth\frac{r\beta}{2}+\coth\frac{s\beta}{2}\right]
+>\frac1{rs\beta},
+\qquad \frac{g_p(\beta)}\beta<rs.
+\tag{334.4}
+$$
+Also $g_p$ is strictly increasing. At $\beta=0$, interpret $g_p(\beta)/\beta$ as $rs$, so $c_prs=1/2$.
+
+For the $A$-measure put $y=e^{-t}\in(0,1]$, so $\epsilon=xy/(1+xy)$. At fixed $x\in(0,1]$ the function
+$$
+b+\epsilon=\frac1{1+y}+\frac{xy}{1+xy}
+$$
+decreases in $y$: the derivative has the required sign precisely because $\sqrt x(1+y)\le1+xy$, or $(1-\sqrt x)(1-y\sqrt x)\ge0$. Hence
+$$
+b+\epsilon\ge\frac12+\frac{x}{1+x}>\frac{\sqrt{1+x}}2.
+$$
+Together with (334.3) on $[0,1+x]$, this proves $(b+\epsilon)F(z)>rsG(z)$ for every $z\ne1$ in this support.
+
+For the $B$-measure the multiplier is $1+a-\epsilon\ge1$. If $0\le\beta\le1$, its upper support is at most $1+e^\beta\le1+e<4$, so (334.3) gives $F(z)>rsG(z)$ for $z\ne1$. If $\beta\ge1$, put $\xi=\log(1+e^\beta)>\beta$. Monotonicity of $F/G$ on $[1,1+e^\beta]$ and direct substitution give
+$$
+\frac{F(1+e^\beta)}{G(1+e^\beta)}
+=\frac{g_p(\xi)}{\xi/(1-e^{-\xi})-1}
+>\frac{g_p(\beta)}\beta.
+\tag{334.5}
+$$
+Indeed the denominator is positive and smaller than $\beta$, since
+$$
+\beta e^{-\beta}+(1+e^{-\beta})\log(1+e^{-\beta})
+\le\frac2e+\frac1{e^2}<1.
+$$
+Here $\beta e^{-\beta}\le1/e$ for $\beta\ge1$ and $\log(1+u)\le u$ were used. The part $z\le1$ is already covered by (334.3)–(334.4). Thus, on both spectral measures, the corresponding multiplier times $F$ strictly dominates $[g_p(\beta)/\beta]G$ away from one, including the continuous value at zero.
+
+Integrate and use (332.2) and (334.2) to obtain (334.1). When $\kappa>0$, the variance of each spectral variable is positive, since $\langle e_A,X^2e_A\rangle-A^2=\kappa AB>0$ and likewise for $B$; the strict comparison therefore has positive measure. When $\kappa=0$, $\rho=\Sigma$ and both energies and entropy vanish. This also proves the asserted rank-drop case without a faithful approximation. $\square$
+
+The same result holds after adjoining any fixed finite tuple of modes, at temperatures at most $\beta$, in their actual product Gibbs state. Order these spectator modes before the two active modes in the forward gauge, with arbitrary exchange signs. Their energies vanish. The active jumps acquire diagonal spectator parity strings commuting with the spectator Gibbs state, and every mixed trace factors with $\operatorname{Tr}(\tau^r\tau^s)=\operatorname{Tr}\tau=1$. The entropy likewise factors. Other occupation gauges follow by transporting this exact state with the physical diagonal gauge unitary; an arbitrary unchanged tensor representation is not asserted.
+
+## 335. The collective binary phase window
+
+Let $\rho_+$ and $\rho_-$ be the exact states of §332 with corners $z=\sqrt{\kappa AB}\,e^{i\phi}$ and $-z$, respectively. Their diagonals, actual marginals, spectra and both physical mode energies coincide. Fix $0<\kappa\le1$, let $x=B/A\to0$, and allow the common scale $A$ to vary, with $A+B\le1$. No lower bound on $A$ is required. For $N=N(x)$ independent copies define their optimal equal-prior risk
+$$
+R_N=\frac{1-\|\rho_+^{\otimes N}-\rho_-^{\otimes N}\|_1/2}{2}.
+$$
+
+**Theorem 335.1 (exact finite window).** If $NB\to\lambda\in[0,\infty)$, then
+$$
+R_N\longrightarrow\frac{1-\sqrt{1-e^{-4\kappa\lambda}}}{2}.
+\tag{335.1}
+$$
+This includes $\lambda=0$ without a condition on $NA$, and includes the singular endpoint $\kappa=1$.
+
+Proof. Put $H=A+B$. Measuring whether each copy lies in the active plane $\operatorname{span}\{01,10\}$ preserves both states exactly when the outcomes and conditional states are retained: both densities are already block diagonal, and forgetting the flags recovers the original densities. The inactive conditional state is common to both labels. The number $M$ of active copies is therefore $\operatorname{Bin}(N,H)$ under either label; conditional on the full flags, the only label information lies in $R_\pm^{\otimes M}$, where $R_\pm=X_\pm/H$.
+
+The common active eigenvalues are $u=1-v\ge v\ge0$, with $v=O(x)$. In the qubit Schur–Weyl decomposition, the block indexed by $0\le j\le\lfloor M/2\rfloor$ is
+$$
+(\det R_\pm)^j\operatorname{Sym}^{M-2j}(R_\pm)
+\otimes I_{m_{M,j}},\qquad
+m_{M,j}=\binom Mj-\binom M{j-1}.
+\tag{335.2}
+$$
+The convention is $\binom M{-1}=0$. To see the form of the block, the $GL_2$ representation with highest weight $(M-j,j)$ is $(\det)^j\operatorname{Sym}^{M-2j}$, while the permutation multiplicity space carries the identity. Evaluation on eigenvalues $u,v$ gives unnormalized eigenvalues
+$$
+(uv)^j u^{d-k}v^k,\qquad d=M-2j,\quad 0\le k\le d.
+$$
+Thus both labels have exactly the same block weights; their normalized block spectra are proportional to $1,\zeta,\ldots,\zeta^d$, where $\zeta=v/u=O(x)$. The multiplicity density is maximally mixed and common. These conclusions extend to $v=0$ by continuity, in which case only $j=0$ has positive weight.
+
+Replacing each normalized representation block by its top eigenline changes the trace norm of either label by at most
+$$
+2\left(1-\frac1{1+\zeta+\cdots+\zeta^d}\right)
+\le\frac{2\zeta}{1-\zeta}.
+\tag{335.3}
+$$
+This bound is uniform in $M,j$. The replacement is only a comparison of states in the Helstrom formula; it does not prescribe a label-dependent physical operation. The actual optimal test can first read the common flags and representation blocks, and then use the Helstrom test of the original two block densities.
+
+The upper eigenvectors of $X_+,X_-$ have squared overlap
+$$
+w=1-\frac{4\kappa AB}{(A-B)^2+4\kappa AB}
+=1-4\kappa x+O(x^2).
+\tag{335.4}
+$$
+For example their spectral Bloch unit vectors have equal longitudinal and opposite transverse components, which gives this identity. The two top representation lines in (335.2) are their $d$-fold symmetric tensors, with squared overlap $w^d$. If $J$ denotes the random block index under the common block law, (335.3) gives the quantitative risk comparison
+$$
+\left|R_N-\mathbb E\,\frac{1-\sqrt{1-w^{M-2J}}}{2}\right|
+\le\frac{\zeta}{1-\zeta}=O(x).
+\tag{335.5}
+$$
+The empty active product has risk $1/2$, in agreement with this formula at $M=J=0$.
+
+For completeness the required control of $J$ is independent of the size of $M$. In the plus eigenbasis, count occurrences of its small eigenvector. This count $K$ has law $\operatorname{Bin}(M,v)$ and commutes with the representation projections. Its value on the $k$th line of (335.2) is $j+k$: $j$ comes from the determinant factor and $k$ from the symmetric power. Consequently $J\le K$ in this joint spectral law and $\mathbb E[J\mid M]\le Mv$. Also
+$$
+\mathbb E[Mx]=NB(1+x),\qquad
+\operatorname{Var}(Mx)\le NB(1+x)x,\qquad
+\mathbb E[Jx]\le NB(1+x)v.
+$$
+When $NB\to\lambda<\infty$, these estimates imply $Mx\to\lambda$ in mean square and $Jx\to0$ in probability. Since $\log w/x\to-4\kappa$, $w^{M-2J}\to e^{-4\kappa\lambda}$ in probability. The pure-state risk is a bounded continuous function of this squared overlap. Taking expectations in (335.5) proves (335.1). At $\kappa=1$, $v=\zeta=0$ and $J=0$ exactly, so the same argument applies directly. $\square$
+
+## 336. The divergent window, phase information and relative entropy
+
+**Theorem 336.1 (simultaneous exponent and one-copy phase statistics).** For the same fixed $0<\kappa\le1$ and $x\to0$, if $NB\to\infty$, then
+$$
+\frac{-\log R_N}{NB}\longrightarrow4\kappa.
+\tag{336.1}
+$$
+The SLD Fisher information for the continuously varying corner phase is exactly
+$$
+I_\phi=\frac{4\kappa AB}{A+B}.
+\tag{336.2}
+$$
+For fixed $0<\kappa<1$, the opposite-phase relative entropy is
+$$
+D(\rho_+\Vert\rho_-)
+=\frac{4\kappa AB}{\lambda_+-\lambda_-}
+\log\frac{\lambda_+}{\lambda_-}
+\sim4\kappa B\log(A/B),
+\tag{336.3}
+$$
+where $\lambda_\pm$ are the eigenvalues of $X_+$. At $\kappa=1$ this relative entropy is infinite because the distinct active rank-one supports are not contained in each other.
+
+Proof. The full-state root fidelity and ordinary affinity are exactly
+$$
+\begin{aligned}
+f&=\|\sqrt{\rho_+}\sqrt{\rho_-}\|_1
+=1-H+\sqrt{H^2-4\kappa AB}
+=1-2\kappa B+o(B),\\
+Q&=\operatorname{Tr}(\sqrt{\rho_+}\sqrt{\rho_-})
+=1-\frac{4\kappa AB}{H+2\sqrt{(1-\kappa)AB}}
+=1-4\kappa B+o(B).
+\end{aligned}
+\tag{336.4}
+$$
+The inactive blocks contribute $1-H$. On the active plane the square-root identity $\sqrt X=(X+\sqrt{\det X}\,I)/\sqrt{H+2\sqrt{\det X}}$ gives the affinity. For fidelity use $(\operatorname{Tr}\sqrt Y)^2=\operatorname{Tr}Y+2\sqrt{\det Y}$ for a positive two-dimensional matrix. Both calculations remain valid at rank drop. The remainders in (336.4) are relative to $B$, even if $H\to0$, by division by $H$ and expansion in $x$.
+
+The finite-copy Chernoff bound at exponent $1/2$, fidelity multiplicativity and Fuchs–van de Graaf give
+$$
+\frac{f^{2N}}4
+\le\frac{1-\sqrt{1-f^{2N}}}{2}
+\le R_N\le\frac{Q^N}{2}.
+\tag{336.5}
+$$
+Now $-\log Q/B\to4\kappa$ and $-2\log f/B\to4\kappa$. Dividing the logarithms of (336.5) by $NB\to\infty$ proves (336.1), without interchanging any fixed-state large-copy limit with a moving-state limit.
+
+For (336.2), the phase derivative on the active plane has corners $iz,-i\overline z$. The Hermitian matrix with zero diagonal and corners $2iz/H,-2i\overline z/H$, extended by zero on the inactive plane, satisfies $(\rho L+L\rho)/2=\partial_\phi\rho$. Its squared expectation is $4|z|^2/H$, including at rank drop.
+
+For (336.3), the off-diagonal entry of $\log X_-$ is $-z[\log\lambda_+-\log\lambda_-]/(\lambda_+-\lambda_-)$. The two logarithms have equal diagonals, so their diagonal contributions cancel and the two corner contributions give exactly (336.3). Finally $\lambda_+-\lambda_-=A(1+O(x))$ and $\log(\lambda_+/\lambda_-)=\log(1/x)+O(1)$ for fixed $\kappa<1$. $\square$
+
+All phase origins $\phi$ are allowed. More generally, for a fixed phase separation $\delta\notin2\pi\mathbb Z$, the same proofs replace $\kappa$ in the binary limits (335.1), (336.1) by $\kappa\sin^2(\delta/2)$. In the exact fidelity, affinity, overlap and relative-entropy numerators, $4\kappa AB$ acquires the factor $\sin^2(\delta/2)$; the common eigenvalues and their determinants remain those at $\kappa$. This follows from the corresponding Bloch-vector overlap and the same logarithmic divided difference. The one-copy phase Fisher information remains (336.2).
+
+## 337. Antecedents and boundary of the conclusions
+
+Wu supplies the physical signed-spin problem, time convention, energy and sharp one-mode coefficient: [arXiv:2610.33686v1, (2.4), Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The cap in every comparison above is the actual physical $\beta$; neither a half-energy convention nor a dimension-normalized trace has been substituted. The $p\downarrow1$ claims in §333 concern faithful $\kappa<1$ and do not assert a uniform endpoint extension through $\kappa=1$.
+
+The sparse passive logarithmic obstruction has antecedents in [IV §191](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md#191-exact-faithful-collapsing-optimum-and-stable-logarithmic-residual) and [Bardet–Rouzé, arXiv:1803.05379v3, Theorem 5.1](https://arxiv.org/abs/1803.05379v3). The latter proves vanishing strong decoherence-free LSI constant in its specified nontrivial conditional-expectation setting; its amalgamated and completely bounded norm conventions are not identified here with an ordinary weighted Schatten comparison. IV §191 treats a passively rotated product spectrum and its measurement entropy optimum. We do not reassert either result as new. The additions here are the exact Gibbs-diagonal coherence family at two possibly moving scales, its all-finite-parameter physical energy payment, and its exact moving-state collective phase window and exponent. The Schur–Weyl decomposition, Helstrom formula, Chernoff bound, fidelity inequalities and SLD construction are standard inputs, with the needed uniform estimates supplied in §§335–336.
+
+The fixed read-only Theory reference is `60ba15962911c678ef2b6df018524d27dba88bdc`; §§299,307–308,312,327 and IV §191 were checked there. The main reference is `1869731339c566e740ccccea03dabd1da4419389`, whose `WuCompleteCubicRefutation` and `WuConditionalPowerRefutation` already supply ancillary counterexamples, and whose `WuTwoTemperatureCubicPhysicalBridge` supplies a cubic physical normalization bridge. Those results are antecedents, not formal certificates of the all-real or moving-state theorems here. The three supplied notes `wu-two-cold-coherence-transfer.txt`, `wu-crossed-gibbs-finite-positivity.txt` and `wu-crossed-gibbs-collective-phase.txt` supply the proposed extensions; the proofs above independently check their cap, signed traces, scalar comparison and uniform representation-block argument.
+
+For each faithful member the physical diagonal and both marginals are exactly Gibbs, not merely first-order approximations. Yet the scale $B\log(A/B)$ in (336.3) differs from the actual collective testing scale $B$ in §§335–336. At every finite temperature the total original deficit on this family is strictly positive. These statements do not settle the unrestricted arbitrary-state, arbitrary-mode signed-spin inequality (3.54), Conjecture 3.14, or any universal peeling method. The present verification is analytic; no new Lean/kernel verification or official acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

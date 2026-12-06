@@ -1,0 +1,7 @@
+## 335. The collective binary phase window
+
+Let $\rho_+$ and $\rho_-$ be the exact states of §332 with corners $z=\sqrt{\kappa AB}\,e^{i\phi}$ and $-z$, respectively. Their diagonals, actual marginals, spectra and both physical mode energies coincide. Fix $0<\kappa\le1$, let $x=B/A\to0$, and allow the common scale $A$ to vary, with $A+B\le1$. No lower bound on $A$ is required. For $N=N(x)$ independent copies define their optimal equal-prior risk
+$$
+R_N=\frac{1-\|\rho_+^{\otimes N}-\rho_-^{\otimes N}\|_1/2}{2}.
+$$
+

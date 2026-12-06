@@ -1,0 +1,42 @@
+**Theorem 333.1 (uniform two-rate crossover).** Keep $0<\kappa<1$ fixed. Along every path $T=\beta-t\to\infty$, $t\ge0$, $p\downarrow1$, put
+$$
+s=1/p',\qquad h=1-e^{-sT},\qquad h_\beta=1-e^{-s\beta}.
+$$
+Without assuming any limits or comparability for $sT$ and $s\beta$,
+$$
+\begin{gathered}
+E_1\sim c_p\kappa Bh,\qquad E_2\sim c_p\kappa Bh,\\
+\alpha_p(\beta)\mathcal D\sim c_p\kappa B\frac T\beta h_\beta,\\
+\Delta\sim c_p\kappa B\left[2h-\frac T\beta h_\beta\right],
+\qquad h\le 2h-\frac T\beta h_\beta\le2h.
+\tag{333.1}
+\end{gathered}
+$$
+Every equivalence is relative, including when either exponent-temperature product tends to zero or infinity. The symmetry $p\leftrightarrow p'$ gives the corresponding $p\to\infty$ assertion with $1/p$ in place of $1/p'$.
+
+Proof. The normalized spectral formulas give, for $0<s\le1/2$ and sufficiently small $x=e^{-T}$,
+$$
+\begin{aligned}
+1-f_s&=\kappa xh+O(xs+x^2h),&
+1-f_{1-s}&=O(xs),\\
+1-g_{1-s}&=\kappa h+O(s+xh),&
+1-g_s&=O(s).
+\end{aligned}
+\tag{333.2}
+$$
+Here the constants depend only on the fixed $\kappa$. To verify uniformity, write
+$$
+f_u=(1-m)\ell_+^u+m\ell_-^u,\qquad
+g_u=m(\ell_+/x)^u+(1-m)(\ell_-/x)^u.
+$$
+In $1-f_s$, $\log\ell_+=O(x)$, $\log\ell_-=-T+O(1)$ and $m=\kappa x+O(x^2)$ give the first estimate. In $1-g_{1-s}$, extract the eigenvalue factors at exponent one and use $g_1=1$, $m\ell_+/x=\kappa+O(x)$ and $\log(\ell_-/x)=O(1)$; the second low-eigenvalue contribution is $O(s)$. For the remaining estimates differentiate $f_u$ on $[1/2,1]$ and $g_u$ on $[0,1/2]$. Their derivatives are respectively $O(x)+O(x^{3/2}T)=O(x)$ and $O(\sqrt x\,T)+O(1)=O(1)$, and $f_1=g_0=1$.
+
+Thus $U=\kappa xh+O(xs+x^2h)$ and $V=\kappa h+O(s+xh)$. In (332.2) the leading first-site coefficient simplifies by the exact identity $b(B+D)=B$. At the second site $D/A\le x$ and $1-\epsilon=1+O(x)$. Each energy divided by $c_p\kappa Bh$ is therefore $1+O(s/h+x)$. This error tends to zero: if $sT\le1$ then $h\ge sT/2$, and otherwise $h\ge1-e^{-1}$.
+
+Equation (332.3) gives $\mathcal D\sim\kappa BT$. In (332.1), $r=1-s\to1$, $\beta\to\infty$ and
+$$
+g_p(\beta)=h_\beta\frac{1-e^{-(1-s)\beta}}{1-e^{-\beta}}
+\sim h_\beta.
+$$
+This proves the entropy-cost equivalent with its exact cap. Concavity of $v\mapsto1-e^{-sv}$, which vanishes at zero, gives $(T/\beta)h_\beta\le h$ because $0<T\le\beta$. The errors in the two energies are $o(c_pBh)$, and the error in the entropy cost is also of that order. The bracket in (333.1) is at least $h$, so subtraction preserves a relative equivalent. $\square$
+

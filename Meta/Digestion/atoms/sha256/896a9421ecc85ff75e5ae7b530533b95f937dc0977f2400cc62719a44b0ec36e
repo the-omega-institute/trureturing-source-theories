@@ -1,0 +1,64 @@
+**Theorem 334.1 (the full crossed Gibbs coherence family).** For every real $p>1$, $0\le t\le\beta<\infty$, $0\le\kappa\le1$ and every phase $\phi$, the state of §332 satisfies
+$$
+E_1+E_2\ge\alpha_p(\beta)D(\rho\Vert d_t\otimes d_\beta),
+\tag{334.1}
+$$
+with equality exactly when $\kappa=0$. In particular the inequality is strict for the rank-three endpoint $\kappa=1$, as well as for every faithful member with $0<\kappa<1$. It holds for both exchange signs and both occupation gauges.
+
+Proof. Let $\mu_A,\mu_B$ be the spectral probability measures of the coupled block $X$ on its two coordinate vectors. For the respective reference mass $M=A,B$, set $z=\lambda/M$. Its mean is one. Define
+$$
+F(z)=z+1-z^r-z^s,\qquad G(z)=z\log z-z+1.
+$$
+Use $0^u=0$ for $u>0$ and $0\log0=0$. Then exactly
+$$
+U=\mathbb E_A F,\qquad V=\mathbb E_B F,\qquad
+\mathcal D=A\mathbb E_A G+B\mathbb E_B G.
+\tag{334.2}
+$$
+The supports of $z$ lie in $[0,1+x]$ and $[0,1+1/x]$, respectively, since $\lambda\le A+B$.
+
+For $z>0$,
+$$
+\frac{F''(z)}{G''(z)}=rs(z^{-r}+z^{-s})\ge\frac{2rs}{\sqrt z}.
+\tag{334.3}
+$$
+Both functions and their first derivatives vanish at one. Integrating twice, in the appropriate direction from one, proves $F\ge2rsG$ on $[0,1]$ and $F\ge(2rs/\sqrt L)G$ on $[1,L]$. Moreover $F/G$ is nonincreasing on $(1,\infty)$: $F'/G'$ is a weighted average of the decreasing function $F''/G''$ with positive weights $G''$ on $[1,z]$, and $F/G$ is the corresponding weighted average of $F'/G'$ with positive weights $G'$.
+
+For $\beta>0$, the exact cap satisfies
+$$
+\frac1{g_p(\beta)}
+=\frac12\left[\coth\frac{r\beta}{2}+\coth\frac{s\beta}{2}\right]
+>\frac1{rs\beta},
+\qquad \frac{g_p(\beta)}\beta<rs.
+\tag{334.4}
+$$
+Also $g_p$ is strictly increasing. At $\beta=0$, interpret $g_p(\beta)/\beta$ as $rs$, so $c_prs=1/2$.
+
+For the $A$-measure put $y=e^{-t}\in(0,1]$, so $\epsilon=xy/(1+xy)$. At fixed $x\in(0,1]$ the function
+$$
+b+\epsilon=\frac1{1+y}+\frac{xy}{1+xy}
+$$
+decreases in $y$: the derivative has the required sign precisely because $\sqrt x(1+y)\le1+xy$, or $(1-\sqrt x)(1-y\sqrt x)\ge0$. Hence
+$$
+b+\epsilon\ge\frac12+\frac{x}{1+x}>\frac{\sqrt{1+x}}2.
+$$
+Together with (334.3) on $[0,1+x]$, this proves $(b+\epsilon)F(z)>rsG(z)$ for every $z\ne1$ in this support.
+
+For the $B$-measure the multiplier is $1+a-\epsilon\ge1$. If $0\le\beta\le1$, its upper support is at most $1+e^\beta\le1+e<4$, so (334.3) gives $F(z)>rsG(z)$ for $z\ne1$. If $\beta\ge1$, put $\xi=\log(1+e^\beta)>\beta$. Monotonicity of $F/G$ on $[1,1+e^\beta]$ and direct substitution give
+$$
+\frac{F(1+e^\beta)}{G(1+e^\beta)}
+=\frac{g_p(\xi)}{\xi/(1-e^{-\xi})-1}
+>\frac{g_p(\beta)}\beta.
+\tag{334.5}
+$$
+Indeed the denominator is positive and smaller than $\beta$, since
+$$
+\beta e^{-\beta}+(1+e^{-\beta})\log(1+e^{-\beta})
+\le\frac2e+\frac1{e^2}<1.
+$$
+Here $\beta e^{-\beta}\le1/e$ for $\beta\ge1$ and $\log(1+u)\le u$ were used. The part $z\le1$ is already covered by (334.3)–(334.4). Thus, on both spectral measures, the corresponding multiplier times $F$ strictly dominates $[g_p(\beta)/\beta]G$ away from one, including the continuous value at zero.
+
+Integrate and use (332.2) and (334.2) to obtain (334.1). When $\kappa>0$, the variance of each spectral variable is positive, since $\langle e_A,X^2e_A\rangle-A^2=\kappa AB>0$ and likewise for $B$; the strict comparison therefore has positive measure. When $\kappa=0$, $\rho=\Sigma$ and both energies and entropy vanish. This also proves the asserted rank-drop case without a faithful approximation. $\square$
+
+The same result holds after adjoining any fixed finite tuple of modes, at temperatures at most $\beta$, in their actual product Gibbs state. Order these spectator modes before the two active modes in the forward gauge, with arbitrary exchange signs. Their energies vanish. The active jumps acquire diagonal spectator parity strings commuting with the spectator Gibbs state, and every mixed trace factors with $\operatorname{Tr}(\tau^r\tau^s)=\operatorname{Tr}\tau=1$. The entropy likewise factors. Other occupation gauges follow by transporting this exact state with the physical diagonal gauge unitary; an arbitrary unchanged tensor representation is not asserted.
+

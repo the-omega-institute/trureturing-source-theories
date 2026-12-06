@@ -1,0 +1,40 @@
+**Theorem 332.1 (separated Gibbs scales).** Fix $0<\kappa<1$, and let
+$$
+T=\beta-t\longrightarrow\infty,\qquad x=\frac BA=e^{-T}.
+$$
+Uniformly for arbitrary $t\ge0$, including $A\to0$,
+$$
+\mathcal D=\kappa BT+O(B)+O(BxT),\qquad
+\|\rho-\Sigma\|_1=2\sqrt{\kappa AB}.
+\tag{332.3}
+$$
+For $p$ in a compact subset of $(1,\infty)$, put $G_p(\kappa)=2-(1-\kappa)^r-(1-\kappa)^s$. Then
+$$
+\begin{aligned}
+\frac{E_1}{c_pB}&=b\kappa+aG_p(\kappa)+o(1),&
+\frac{E_2}{c_pB}&=G_p(\kappa)+o(1),\\
+\frac{\Delta}{c_pB}
+&=(1+a)G_p(\kappa)-a\kappa+\kappa\frac t\beta+o(1).
+\end{aligned}
+\tag{332.4}
+$$
+Consequently, when $t\to\infty$ this last expression is $G_p(\kappa)+\kappa t/\beta+o(1)$, with a strictly positive lower limit even if $t=o(\beta)$. The longer expression in (332.4) also covers bounded $t$; its $a$-terms must then be retained.
+
+Proof. After division by $A$, the coupled block is exactly
+$$
+Y=\begin{pmatrix}1&\sqrt{\kappa x}\,e^{i\phi}\\
+\sqrt{\kappa x}\,e^{-i\phi}&x\end{pmatrix}.
+$$
+Its eigenvalues are $\ell_+=1+\kappa x+O(x^2)$ and $\ell_-=(1-\kappa)x+O(x^2)$; the upper eigenline's weight on the second basis vector is $m=\kappa x+O(x^2)$. All constants depend on $\kappa$, not $A$. Conservation of the block trace cancels the entire affine $\log A$ contribution, giving the exact formula
+$$
+\mathcal D=A[\ell_+\log\ell_++\ell_-\log\ell_--x\log x].
+$$
+Expansion proves (332.3); the trace norm follows by diagonalizing the off-diagonal difference. In particular this difference is $o(A)$ and is not $O(B)$, whereas its entropy debit is of order $BT$.
+
+The spectral formulas (328.6), now expressed through $Y$, give $U=\kappa x+o(x)$ and $V=G_p(\kappa)+o(1)$ uniformly on the stated exponent compacta. Substitution in (332.2), using $D/B=a/b$ and $D/A=\epsilon/(1-\epsilon)\le x$, gives the first two limits in (332.4). Also $\beta\to\infty$, $0\le T/\beta\le1$ and $g_p(\beta)\to1$ uniformly, so
+$$
+\frac{\alpha_p(\beta)\mathcal D}{c_pB}
+=\kappa\frac T\beta+o(1).
+$$
+This proves the deficit formula. Strict concavity gives $G_p(\kappa)>\kappa$, as in §329, hence the displayed coefficient is positive throughout these regimes. $\square$
+

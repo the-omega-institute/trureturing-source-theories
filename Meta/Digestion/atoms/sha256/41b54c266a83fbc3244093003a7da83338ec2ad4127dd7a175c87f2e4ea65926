@@ -1,0 +1,49 @@
+**Theorem 336.1 (simultaneous exponent and one-copy phase statistics).** For the same fixed $0<\kappa\le1$ and $x\to0$, if $NB\to\infty$, then
+$$
+\frac{-\log R_N}{NB}\longrightarrow4\kappa.
+\tag{336.1}
+$$
+The SLD Fisher information for the continuously varying corner phase is exactly
+$$
+I_\phi=\frac{4\kappa AB}{A+B}.
+\tag{336.2}
+$$
+For fixed $0<\kappa<1$, the opposite-phase relative entropy is
+$$
+D(\rho_+\Vert\rho_-)
+=\frac{4\kappa AB}{\lambda_+-\lambda_-}
+\log\frac{\lambda_+}{\lambda_-}
+\sim4\kappa B\log(A/B),
+\tag{336.3}
+$$
+where $\lambda_\pm$ are the eigenvalues of $X_+$. At $\kappa=1$ this relative entropy is infinite because the distinct active rank-one supports are not contained in each other.
+
+Proof. The full-state root fidelity and ordinary affinity are exactly
+$$
+\begin{aligned}
+f&=\|\sqrt{\rho_+}\sqrt{\rho_-}\|_1
+=1-H+\sqrt{H^2-4\kappa AB}
+=1-2\kappa B+o(B),\\
+Q&=\operatorname{Tr}(\sqrt{\rho_+}\sqrt{\rho_-})
+=1-\frac{4\kappa AB}{H+2\sqrt{(1-\kappa)AB}}
+=1-4\kappa B+o(B).
+\end{aligned}
+\tag{336.4}
+$$
+The inactive blocks contribute $1-H$. On the active plane the square-root identity $\sqrt X=(X+\sqrt{\det X}\,I)/\sqrt{H+2\sqrt{\det X}}$ gives the affinity. For fidelity use $(\operatorname{Tr}\sqrt Y)^2=\operatorname{Tr}Y+2\sqrt{\det Y}$ for a positive two-dimensional matrix. Both calculations remain valid at rank drop. The remainders in (336.4) are relative to $B$, even if $H\to0$, by division by $H$ and expansion in $x$.
+
+The finite-copy Chernoff bound at exponent $1/2$, fidelity multiplicativity and Fuchs–van de Graaf give
+$$
+\frac{f^{2N}}4
+\le\frac{1-\sqrt{1-f^{2N}}}{2}
+\le R_N\le\frac{Q^N}{2}.
+\tag{336.5}
+$$
+Now $-\log Q/B\to4\kappa$ and $-2\log f/B\to4\kappa$. Dividing the logarithms of (336.5) by $NB\to\infty$ proves (336.1), without interchanging any fixed-state large-copy limit with a moving-state limit.
+
+For (336.2), the phase derivative on the active plane has corners $iz,-i\overline z$. The Hermitian matrix with zero diagonal and corners $2iz/H,-2i\overline z/H$, extended by zero on the inactive plane, satisfies $(\rho L+L\rho)/2=\partial_\phi\rho$. Its squared expectation is $4|z|^2/H$, including at rank drop.
+
+For (336.3), the off-diagonal entry of $\log X_-$ is $-z[\log\lambda_+-\log\lambda_-]/(\lambda_+-\lambda_-)$. The two logarithms have equal diagonals, so their diagonal contributions cancel and the two corner contributions give exactly (336.3). Finally $\lambda_+-\lambda_-=A(1+O(x))$ and $\log(\lambda_+/\lambda_-)=\log(1/x)+O(1)$ for fixed $\kappa<1$. $\square$
+
+All phase origins $\phi$ are allowed. More generally, for a fixed phase separation $\delta\notin2\pi\mathbb Z$, the same proofs replace $\kappa$ in the binary limits (335.1), (336.1) by $\kappa\sin^2(\delta/2)$. In the exact fidelity, affinity, overlap and relative-entropy numerators, $4\kappa AB$ acquires the factor $\sin^2(\delta/2)$; the common eigenvalues and their determinants remain those at $\kappa$. This follows from the corresponding Bloch-vector overlap and the same logarithmic divided difference. The one-copy phase Fisher information remains (336.2).
+
