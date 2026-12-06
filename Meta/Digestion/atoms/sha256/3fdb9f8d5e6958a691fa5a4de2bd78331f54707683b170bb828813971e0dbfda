@@ -1,0 +1,37 @@
+**Theorem 338.1 (positive-ratio subcritical physical spectral tail).** Let $I\Subset(1,\infty)$, $s_0>0$ and $\eta>0$ be fixed. Suppose
+$$
+p\in I,\qquad s_0\le\tau/\beta\le\mu_p-\eta,\qquad \Delta(\rho)\le0.
+\tag{338.3}
+$$
+Let $\rho_H$ be the top $d_W=\dim W$ spectral part of $\rho$, let $\rho_L=\rho-\rho_H$, and let $\ell=\operatorname{Tr}\rho_L$. Write
+$$
+X=\sqrt\rho,\quad G=\sqrt{D_W},\quad
+B=\operatorname{Tr}_W[(G\otimes I)X],\quad
+h=\|X-G\otimes B\|_2^2,\quad b=\operatorname{Tr}B^2=1-h,\quad
+\sigma=B^2/b.
+$$
+Eventually $\sigma$ has a unique largest eigenline; choose a unit vector $\xi_\beta$ on it. Uniformly over the nonpositive states, compact interior exponents and schedules in (338.3),
+$$
+\begin{gathered}
+E_W=o(A),\qquad h=o(A),\\
+\left\|\rho_L-D_W\otimes\sum_j e^{-t_j}
+ |L_j\xi_\beta\rangle\langle L_j\xi_\beta|\right\|_1=o(A),\qquad
+\ell=\sum_j e^{-t_j}+o(A).
+\end{gathered}
+\tag{338.4}
+$$
+The literal vectors $L_j\xi_\beta$ need not be normalized; their relevant slow-mode limits have norm one. For every fixed $\kappa>0$,
+$$
+t_j/\beta\le1-\kappa\quad\Longrightarrow\quad w_j=e^{-t_j}+o(A).
+\tag{338.5}
+$$
+Every cluster state is $D_W\otimes|\xi\rangle\langle\xi|$. Along a subsequence on which each offset $\beta-t_j$ has a limit in $[0,\infty]$, the bit of $\xi$ is occupied whenever this limit is strictly positive, including infinity. Only sites whose offsets tend to zero can retain nonoccupied limiting bits.
+
+The same conclusions hold sequentially under the more general assumptions
+$$
+p\in I,\qquad \liminf\tau/\beta>0,\qquad
+\mu_p\beta-\tau\longrightarrow+\infty,\qquad \Delta(\rho)\le0.
+\tag{338.6}
+$$
+Thus sublinear downward separation from criticality is allowed. These are sequential conclusions for every such schedule; a fixed-gap uniform rate is not asserted under (338.6). No result at $\tau/\beta\to0$ is claimed. The high cold line is not identified on the fastest sites by this theorem.
+

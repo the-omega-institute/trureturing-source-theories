@@ -1,0 +1,72 @@
+## 340. The actual low spectral entropy pays for the slowest signed flips
+
+Analyze any converging subsequence, refined so that
+$p\to p_*$, $\tau/\beta\to s>0$, every $t_j/\beta$ converges, every $b_j$ converges in $[0,\infty]$, and $\xi_\beta\to\xi$. Under (338.3), $s\le\mu_{p_*}-\eta$; under (338.6), $s\le\mu_{p_*}$. Put
+$$
+C=\{j:t_j/\beta\to s\},\qquad
+\zeta_j=L_j\xi,\qquad S_j=I_W\otimes|\zeta_j\rangle\langle\zeta_j|,
+\qquad \ell_j=\operatorname{Tr}\rho_LS_j.
+$$
+Every bit in $C$ is occupied in $\xi$. Thus $\zeta_j$ is a unit vector. The $\zeta_j$ are pairwise orthogonal: $\zeta_j$ is empty at $j$, while $\zeta_l$, $l\ne j$, is occupied there. All literal sign strings are diagonal and preserve these bits, including when they act on a coherent fastest factor. Consequently
+$$
+\sum_{j\in C}\ell_j\le\ell,\qquad \ell_j\le w_j,\qquad w_j=O(A)\quad(j\in C).
+\tag{340.1}
+$$
+
+Extend $H$ to subnormalized positive matrices by its trace formula. Actual spectral orthogonality gives the exact additive identity
+$H(\rho)=H(\rho_H)+H(\rho_L)$.
+The square root of $\rho_H/(1-\ell)$ is at distance $O(\sqrt A)$ from the same normalized warm-product square-root subspace: remove $\sqrt{\rho_L}$ in (339.6), then normalize. Apply (339.4) to this normalized high part, dropping its nonpositive projection entropy. Rescaling back gives $H(\rho_H)\le O(A)$; the additional $(1-\ell)\log(1-\ell)$ term is nonpositive. Since every low eigenvalue is at most $\ell=O(A)$,
+$$
+H(\rho_L)\le\ell\log A+O(A),\qquad
+-\alpha H(\rho)\ge c_ps\ell-o(A).
+\tag{340.2}
+$$
+This uses the actual spectral entropy. The entropy error $O(A)$ is multiplied by $O(1/\beta)$; replacing $g$ by one costs $O(aA)$; replacing $\tau/\beta$ by $s$ costs $o(A)$. These errors are legitimate at scale $A$, without being claimed small at scale $a$.
+
+For $j\in C$, expand both powers over the orthogonal spectral parts. The actual leading mixed traces are
+$$
+\begin{split}
+M_j&=\operatorname{Tr}(\rho_L^{1-\theta}J_{m+j}\rho_H^\theta J_{m+j}^*)+o(A^{1-\theta}),\\
+M'_j&=\operatorname{Tr}(\rho_L^\theta J_{m+j}\rho_H^{1-\theta}J_{m+j}^*)+o(A^\theta).
+\end{split}
+\tag{340.3}
+$$
+Terms with a high spectral power on the empty side are $O(w_j)=O(A)$, since the high spectral floor implies $\rho_H^r\le C\rho_H$, uniformly for the powers here. The low-low term is $O(\ell)=O(A)$ by Hölder. These errors are smaller than both fractional powers of $A$, uniformly on the compact exponent interval. Continuity of the high powers gives
+$$
+J_{m+j}\rho_H^rJ_{m+j}^*\longrightarrow D_W^r\otimes|\zeta_j\rangle\langle\zeta_j|
+$$
+in operator norm. The replacement error times $\operatorname{Tr}\rho_L^{1-r}=O(A^{1-r})$ is $o(A^{1-r})$.
+
+On the range of $S_j$, identify the warm matrix $D_W$ in the usual way. Compression and Hölder imply
+$$
+T_{j,r}:=\operatorname{Tr}(S_j\rho_L^rS_jD_W^{1-r})\le\ell_j^r,
+\qquad r\in\{\theta,1-\theta\}.
+$$
+Retain the nonnegative gaps
+$$
+\begin{split}
+G_j={}&q_j^\theta[\ell_j^{1-\theta}-T_{j,1-\theta}]
++q_j^{1-\theta}[\ell_j^\theta-T_{j,\theta}]\ge0,\\
+F_j(x)={}&(x^\theta-q_j^\theta)(x^{1-\theta}-q_j^{1-\theta})\ge0.
+\end{split}
+\tag{340.4}
+$$
+Since $q_j,w_j=O(A)$ on $C$, (339.1) and (340.3) give
+$$
+R_j/c_p\ge(1-s)w_j+q_j-q_j^\theta\ell_j^{1-\theta}
+-q_j^{1-\theta}\ell_j^\theta+G_j-o(A).
+$$
+For example $q_j^\theta o(A^{1-\theta})=o(A)$ because $q_j\le A$; the other power is identical. Denominator and logarithmic errors are also $o(A)$. Distribute the entropy payment (340.2) only once, using (340.1):
+$$
+\begin{split}
+\Delta\ge {}& E_W+c_ps\left(\ell-\sum_{j\in C}\ell_j\right)\\
+&+c_p\sum_{j\in C}\left[(1-s)(w_j-\ell_j)+F_j(\ell_j)+G_j\right]
++\text{nonnegative retained fields outside }C-o(A).
+\end{split}
+\tag{340.5}
+$$
+Outside $C$, the error is $o(A)$, not merely $O(A)$. A limiting ratio below one but greater than $s$ gives a positive limiting $d_j$ and exponentially vanishing $q_j/A$. At limiting ratio one with $b_j\ge1$, use $t_j\ge3\beta/4$ and the polynomial bound (339.2). If $b_j\le1$, use (339.3) and $a=o(A)$. These cases exhaust the finite set.
+
+Every retained term in (340.5) is nonnegative. Thus $\Delta\le0$ forces each to be $o(A)$: in particular
+$E_W=o(A)$, $h=o(A)$, $\ell-\sum_C\ell_j=o(A)$, and $w_j-\ell_j=o(A)$ on $C$. The retained fields outside $C$ also give $w_j=o(A)$ whenever their limiting ratio is less than one.
+

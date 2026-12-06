@@ -1,0 +1,49 @@
+## 338. Subcritical cold temperatures: scope, normalization and actual spectral-tail theorem
+
+Jinsong Wu supplies the original signed-spin problem, physical functional and coefficient: [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). We use the ordinary, unhalved energy of §§299–305. The independent audit read Theory at `60ba15962911c678ef2b6df018524d27dba88bdc` and main at `1869731339c566e740ccccea03dabd1da4419389`, without checkout or ref mutation. The library was searched before completing the proof. At these exact revisions the relevant published predecessor is §§312–327: §318 gives the entropy-free slow-error obstruction, §§320–322 prove critical-separation selection, and §327 gives its actual spectral tail. No duplicate of the subcritical theorem or the reset counterfamily below was found in the pinned published sources. This is a bounded source comparison, not a literature-wide novelty claim or an audit of later unpublished appends.
+
+The supplied `wu-async-critical-rank-proof.txt` and `wu-async-critical-tail-refinement.txt` are inherited arguments, not new work claimed here. In particular, the latter already announces a fixed positive subcritical-ratio slow-tail extension in its final paragraph. The supplied `../wu-slowest/proof.txt` develops that extension. The present append independently checks it, supplies the full proof and records the precise reset terminology and estimate boundaries. The warm square-root gap and entropy control are §§301,303; the occupation and Young estimates are §§315–316,320; the actual spectral-entropy compensation and compression-equality arguments are §§321,327.
+
+The pinned main-library entry `Library/SpinModels/wu2026sharp.md` and the blueprints `WuUnequalTemperatureCoherence`, `WuConditionalPowerRefutation`, `WuCompleteCubicRefutation` and `WuCubicConditionalTensorization` were also inspected. A sharp conditional or ancillary extension is not an available general theorem, and single-mode gain domination is false. These refutations do not refute the original unrestricted physical finite problem. Below, Lieb concavity means only the standard joint concavity of
+$(X,Y)\mapsto\operatorname{Tr}(X^{1-\theta}K Y^\theta K^*)$
+for fixed $K$, positive $X,Y$, and $0<\theta<1$.
+
+Fix a finite warm tuple at inverse temperatures $\beta_i^W\ge0$, followed by $k\ge1$ cold sites with $t_j\to\infty$. The warm tuple may be empty; the physical dimension is fixed. Fix arbitrary exchange signs and retain the forward-string gauge
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_i=\left(\prod_{\ell<i:\,\varepsilon_{\ell i}=-1}Z_\ell\right)e_i,
+\qquad Q_i=J_iJ_i^*=|0\rangle\langle0|_i.
+$$
+Set
+$$
+\begin{gathered}
+d_t=\frac{\operatorname{diag}(e^{-t},1)}{1+e^{-t}},\qquad
+D_W=\bigotimes_i d_{\beta_i^W},\qquad
+D_{\boldsymbol t}=D_W\otimes\bigotimes_jd_{t_j},\\
+\beta=\max_jt_j,\quad \tau=\min_jt_j,\quad A=e^{-\tau},\quad
+\theta=1/p,\quad \mu_p=\min(\theta,1-\theta),\\
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta},\qquad
+c_p=\frac1{2\theta(1-\theta)},\qquad
+g=\frac{(1-e^{-\theta\beta})(1-e^{-(1-\theta)\beta})}{1-e^{-\beta}},
+\qquad \alpha=\frac{c_pg}{\beta}.
+\end{gathered}
+\tag{338.1}
+$$
+Here $\beta$ is the actual cap, eventually also that of the full tuple. Each cold jump factors as $J_{m+j}=P_j^W\otimes L_j$, where the diagonal warm sign unitary $P_j^W$ commutes with $D_W$, and $L_j$ retains every cold sign factor.
+
+For any density $\rho\ge0$ of ordinary trace one, define
+$$
+\begin{gathered}
+E_{p,t}(\rho;J)=\frac{c_p}{1+q}
+\left[w+q(1-w)-q^\theta M-q^{1-\theta}M'\right],\qquad q=e^{-t},\\
+w=\operatorname{Tr}\rho JJ^*,\quad
+M=\operatorname{Tr}(\rho^{1-\theta}J\rho^\theta J^*),\quad
+M'=\operatorname{Tr}(\rho^\theta J\rho^{1-\theta}J^*),\\
+E_W=\sum_{i\ {
+m warm}}E_{p,\beta_i^W}(\rho;J_i),\qquad
+\Delta=E_W+\sum_jE_{p,t_j}(\rho;J_{m+j})-\alpha D(\rho\Vert D_{\boldsymbol t}).
+\end{gathered}
+\tag{338.2}
+$$
+This is exactly the homogeneous physical deficit divided by the positive normalization $T$ in (299.3); every density is obtained by the Gibbs embedding there. All powers and entropies include singular densities, with $0^r=0$ for $r>0$ and $0\log0=0$.
+

@@ -1,0 +1,57 @@
+## 343. Exact physical thermal replacement and the signed energy deficit remainder
+
+Let $S$ be a subset of the cold sites whose complement $R$ retains at least one cap-attaining site. The warm sites belong to $R$. Regroup tensor factors for notation only, preserving every literal sign string. Set
+$$
+D_S=\bigotimes_{i\in S}d_{t_i},\quad D_R=\text{remaining reference product},\quad
+\rho_R=\operatorname{Tr}_S\rho,\quad T_S\rho=D_S\otimes\rho_R,\quad
+K_S(\rho)=D(\rho\Vert D_S\otimes\rho_R).
+$$
+Here $T_S$ is ordinary physical tensor thermal replacement. For interspersed sites it need not equal the signed generator's equilibrium reset from §308, which can transport sign conjugations into the remaining marginal. If the removed sites form an initial segment of the full physical ordering, their jumps act on the removed subsystem alone and their joint equilibrium reset does equal $T_S$. The counterfamily in §344 has no warm sites and removes the first physical mode, so it also tests the genuine signed reset, for either exchange sign. This distinction is necessary when interpreting the following identities.
+
+At every rank, the exact chain rule is
+$$
+D(\rho\Vert D_S\otimes D_R)=K_S(\rho)+D(\rho_R\Vert D_R).
+\tag{343.1}
+$$
+The support inclusion $\operatorname{supp}\rho\subseteq\mathcal H_S\otimes\operatorname{supp}\rho_R$ makes each logarithm legitimate on the needed support. Expanding the tensor logarithm and taking partial traces cancels the $\rho_R\log\rho_R$ terms exactly. For $S_1\subseteq S_2$,
+$$
+K_{S_2}(\rho)=K_{S_1}(\rho)
++D\!\left(\rho_{S_1^c}\middle\Vert
+ D_{S_2\setminus S_1}\otimes\rho_{S_2^c}\right).
+\tag{343.2}
+$$
+These are physical marginals and full relative entropies; there is no $o(A)$ error, including at singular rank.
+
+For $j\in R$, factor its literal jump as $P_j^S\otimes J_j^R$, with $P_j^S$ a diagonal sign unitary. It commutes with $D_S$, so
+$$
+E_j(T_S\rho)=E_j^R(\rho_R),\qquad
+H_{j,S}:=E_j(\rho)-E_j(T_S\rho)\ge0.
+\tag{343.3}
+$$
+For the inequality, average $\rho$ over the finite tensor Pauli conjugations on $S$. Each sends $P_j^S$ to $\pm P_j^S$; hence $E_j$ is invariant under it and its occupation field is fixed. Lieb joint concavity makes both mixed traces concave in $\rho$, so $E_j$ is convex. Averaging decreases the energy and produces $I_S/\dim\mathcal H_S\otimes\rho_R$. Its energy is exactly $E_j^R(\rho_R)$: the $S$-factor of each mixed trace is one, both for $I_S/\dim\mathcal H_S$ and for $D_S$. This proves (343.3) for arbitrary signs and ranks, without a complete logarithmic Sobolev inequality.
+
+Use the same $\alpha=c_pg/\beta$, at the retained actual cap, in
+$$
+\Delta_R(\rho_R)=\sum_{j\in R}E_j^R(\rho_R)-\alpha D(\rho_R\Vert D_R).
+$$
+The exact deficit identity is
+$$
+\begin{split}
+\Delta(\rho)&=\Delta_R(\rho_R)+\mathfrak R_S(\rho),\\
+\mathfrak R_S(\rho)&=\sum_{i\in S}E_i(\rho)-\alpha K_S(\rho)
++\sum_{j\in R}H_{j,S}.
+\end{split}
+\tag{343.4}
+$$
+Only the last sum has the proved nonnegative sign. The conditional difference
+$\sum_{i\in S}E_i(\rho)-\alpha K_S(\rho)$
+has no established nonnegative sign. For interspersed removed sites, $E_i(T_S\rho)$ for $i\in S$ need not vanish: an earlier remaining sign string can act on coherent $\rho_R$. For an initial segment of the full physical ordering it does vanish, but nonnegativity of the full remainder is still false, as §344 shows.
+
+Successive removals telescope (343.4), using the actual marginal at each step and the same $\alpha(\beta)$. To deduce fastest-mode singular selection this way, the remaining estimate is
+$$
+\sum_{\text{successive removals}}\mathfrak R_S\ge-o(a)
+\quad\text{along the pertinent nonpositive families}.
+\tag{343.5}
+$$
+Stepwise bounds suffice, since there are finitely many sites. If the final retained subsystem satisfies the critical lower-temperature bound (320.1), then (343.5) and $\Delta\le0$ imply $\Delta_{\rm final}\le o(a)$. The proofs in §§320–322 still apply with this approximate upper bound: the initial budgets remain $O(a)$, and division by $a$ again forces their nonnegative limiting terms to vanish. The estimates of §§339–341 close at scale $A$; they do not establish (343.5). This is the precise unproved fast-scale remainder estimate.
+

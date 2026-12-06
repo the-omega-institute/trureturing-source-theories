@@ -1,0 +1,45 @@
+## 345. Explicit obstructions to replacing the deficit from bare first-order tail data
+
+First, take one slow mode at $t=s\beta<\mu_p\beta$, one fast mode at $\beta$, and any fixed pure fast vector $\phi$ with empty probability $w>0$. Set
+$\rho=d_t\otimes|\phi\rangle\langle\phi|$.
+The slow energy and its marginal relative entropy vanish. The actual low spectrum is exactly
+$[A/(1+A)]|0,\phi\rangle\langle0,\phi|$.
+Either sign gives the same fast energy, since the slow Gibbs factor commutes with its possible sign string. Direct evaluation yields
+$$
+\frac{\Delta}{c_pa}\longrightarrow
+w-|\langle\phi,e\phi\rangle|^2=w^2>0,\qquad \Delta=o(A).
+\tag{345.1}
+$$
+Thus even the correct leading slow tail together with $\Delta/A\to0$ allows arbitrary pure fast vectors. Exact nonpositivity is stronger; this example does not refute possible fast selection under $\Delta\le0$.
+
+Second, fix $p$, put $x=1+\epsilon$, and use the rank-full diagonal physical density
+$$
+\rho=d_{t-\log x}\otimes d_\beta,\qquad
+ d_{t-\log x}=\frac{\operatorname{diag}(Ax,1)}{1+Ax}.
+$$
+The slow reference remains $d_t$. Its exact energy and relative entropy are
+$$
+\begin{split}
+E_s&=\frac{c_pA(x^\theta-1)(x^{1-\theta}-1)}{(1+A)(1+Ax)},\\
+D_s&=\frac{Ax}{1+Ax}\log x+\log\frac{1+A}{1+Ax}.
+\end{split}
+\tag{345.2}
+$$
+The fast energy and entropy contribution vanish. Taylor expansion at $\epsilon=0$, uniformly for small $A$, gives the relative asymptotic
+$$
+\Delta=c_pA\epsilon^2[\theta(1-\theta)+o(1)]
+\quad(\beta\to\infty,\ \epsilon\to0).
+\tag{345.3}
+$$
+For clarity, the quadratic coefficient of $D_s$ is $A/[2(1+A)^2]$, while that of $E_s/c_p$ is $A\theta(1-\theta)/(1+A)^2$. Higher Taylor terms are $O(A|\epsilon|^3)$ for fixed compact interior exponents. Multiplication by $\alpha=O(1/\beta)$ makes the entropy correction $O(A\epsilon^2/\beta)$. Thus the error in (345.3) is relative; it requires no comparison between $\epsilon$ and $A$.
+
+Choose $\epsilon=(a/A)^{1/4}$. Then
+$$
+\Delta\sim c_p\theta(1-\theta)\sqrt{Aa},\qquad
+\Delta/A\longrightarrow0,\qquad \Delta/a\longrightarrow+\infty.
+\tag{345.4}
+$$
+The low spectral tail differs from the leading slow Gibbs block by at most
+$O(A\epsilon+A^2+Q)=o(A)$.
+This is a physical, faithful, diagonal family with first-order spectral agreement, but no unweighted $o(a)$ deficit replacement. Its positive deficit obstructs that approximation argument, without refuting the original inequality. Fixed faithful warm Gibbs factors may be added to both product examples, with arbitrary fixed signs, without changing the energy or entropy calculations.
+

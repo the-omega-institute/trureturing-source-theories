@@ -2212,3 +2212,448 @@ The fixed read-only Theory reference is `60ba15962911c678ef2b6df018524d27dba88bd
 For each faithful member the physical diagonal and both marginals are exactly Gibbs, not merely first-order approximations. Yet the scale $B\log(A/B)$ in (336.3) differs from the actual collective testing scale $B$ in §§335–336. At every finite temperature the total original deficit on this family is strictly positive. These statements do not settle the unrestricted arbitrary-state, arbitrary-mode signed-spin inequality (3.54), Conjecture 3.14, or any universal peeling method. The present verification is analytic; no new Lean/kernel verification or official acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 338. Subcritical cold temperatures: scope, normalization and actual spectral-tail theorem
+
+Jinsong Wu supplies the original signed-spin problem, physical functional and coefficient: [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). We use the ordinary, unhalved energy of §§299–305. The independent audit read Theory at `60ba15962911c678ef2b6df018524d27dba88bdc` and main at `1869731339c566e740ccccea03dabd1da4419389`, without checkout or ref mutation. The library was searched before completing the proof. At these exact revisions the relevant published predecessor is §§312–327: §318 gives the entropy-free slow-error obstruction, §§320–322 prove critical-separation selection, and §327 gives its actual spectral tail. No duplicate of the subcritical theorem or the reset counterfamily below was found in the pinned published sources. This is a bounded source comparison, not a literature-wide novelty claim or an audit of later unpublished appends.
+
+The supplied `wu-async-critical-rank-proof.txt` and `wu-async-critical-tail-refinement.txt` are inherited arguments, not new work claimed here. In particular, the latter already announces a fixed positive subcritical-ratio slow-tail extension in its final paragraph. The supplied `../wu-slowest/proof.txt` develops that extension. The present append independently checks it, supplies the full proof and records the precise reset terminology and estimate boundaries. The warm square-root gap and entropy control are §§301,303; the occupation and Young estimates are §§315–316,320; the actual spectral-entropy compensation and compression-equality arguments are §§321,327.
+
+The pinned main-library entry `Library/SpinModels/wu2026sharp.md` and the blueprints `WuUnequalTemperatureCoherence`, `WuConditionalPowerRefutation`, `WuCompleteCubicRefutation` and `WuCubicConditionalTensorization` were also inspected. A sharp conditional or ancillary extension is not an available general theorem, and single-mode gain domination is false. These refutations do not refute the original unrestricted physical finite problem. Below, Lieb concavity means only the standard joint concavity of
+$(X,Y)\mapsto\operatorname{Tr}(X^{1-\theta}K Y^\theta K^*)$
+for fixed $K$, positive $X,Y$, and $0<\theta<1$.
+
+Fix a finite warm tuple at inverse temperatures $\beta_i^W\ge0$, followed by $k\ge1$ cold sites with $t_j\to\infty$. The warm tuple may be empty; the physical dimension is fixed. Fix arbitrary exchange signs and retain the forward-string gauge
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_i=\left(\prod_{\ell<i:\,\varepsilon_{\ell i}=-1}Z_\ell\right)e_i,
+\qquad Q_i=J_iJ_i^*=|0\rangle\langle0|_i.
+$$
+Set
+$$
+\begin{gathered}
+d_t=\frac{\operatorname{diag}(e^{-t},1)}{1+e^{-t}},\qquad
+D_W=\bigotimes_i d_{\beta_i^W},\qquad
+D_{\boldsymbol t}=D_W\otimes\bigotimes_jd_{t_j},\\
+\beta=\max_jt_j,\quad \tau=\min_jt_j,\quad A=e^{-\tau},\quad
+\theta=1/p,\quad \mu_p=\min(\theta,1-\theta),\\
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta},\qquad
+c_p=\frac1{2\theta(1-\theta)},\qquad
+g=\frac{(1-e^{-\theta\beta})(1-e^{-(1-\theta)\beta})}{1-e^{-\beta}},
+\qquad \alpha=\frac{c_pg}{\beta}.
+\end{gathered}
+\tag{338.1}
+$$
+Here $\beta$ is the actual cap, eventually also that of the full tuple. Each cold jump factors as $J_{m+j}=P_j^W\otimes L_j$, where the diagonal warm sign unitary $P_j^W$ commutes with $D_W$, and $L_j$ retains every cold sign factor.
+
+For any density $\rho\ge0$ of ordinary trace one, define
+$$
+\begin{gathered}
+E_{p,t}(\rho;J)=\frac{c_p}{1+q}
+\left[w+q(1-w)-q^\theta M-q^{1-\theta}M'\right],\qquad q=e^{-t},\\
+w=\operatorname{Tr}\rho JJ^*,\quad
+M=\operatorname{Tr}(\rho^{1-\theta}J\rho^\theta J^*),\quad
+M'=\operatorname{Tr}(\rho^\theta J\rho^{1-\theta}J^*),\\
+E_W=\sum_{i\ {
+m warm}}E_{p,\beta_i^W}(\rho;J_i),\qquad
+\Delta=E_W+\sum_jE_{p,t_j}(\rho;J_{m+j})-\alpha D(\rho\Vert D_{\boldsymbol t}).
+\end{gathered}
+\tag{338.2}
+$$
+This is exactly the homogeneous physical deficit divided by the positive normalization $T$ in (299.3); every density is obtained by the Gibbs embedding there. All powers and entropies include singular densities, with $0^r=0$ for $r>0$ and $0\log0=0$.
+
+**Theorem 338.1 (positive-ratio subcritical physical spectral tail).** Let $I\Subset(1,\infty)$, $s_0>0$ and $\eta>0$ be fixed. Suppose
+$$
+p\in I,\qquad s_0\le\tau/\beta\le\mu_p-\eta,\qquad \Delta(\rho)\le0.
+\tag{338.3}
+$$
+Let $\rho_H$ be the top $d_W=\dim W$ spectral part of $\rho$, let $\rho_L=\rho-\rho_H$, and let $\ell=\operatorname{Tr}\rho_L$. Write
+$$
+X=\sqrt\rho,\quad G=\sqrt{D_W},\quad
+B=\operatorname{Tr}_W[(G\otimes I)X],\quad
+h=\|X-G\otimes B\|_2^2,\quad b=\operatorname{Tr}B^2=1-h,\quad
+\sigma=B^2/b.
+$$
+Eventually $\sigma$ has a unique largest eigenline; choose a unit vector $\xi_\beta$ on it. Uniformly over the nonpositive states, compact interior exponents and schedules in (338.3),
+$$
+\begin{gathered}
+E_W=o(A),\qquad h=o(A),\\
+\left\|\rho_L-D_W\otimes\sum_j e^{-t_j}
+ |L_j\xi_\beta\rangle\langle L_j\xi_\beta|\right\|_1=o(A),\qquad
+\ell=\sum_j e^{-t_j}+o(A).
+\end{gathered}
+\tag{338.4}
+$$
+The literal vectors $L_j\xi_\beta$ need not be normalized; their relevant slow-mode limits have norm one. For every fixed $\kappa>0$,
+$$
+t_j/\beta\le1-\kappa\quad\Longrightarrow\quad w_j=e^{-t_j}+o(A).
+\tag{338.5}
+$$
+Every cluster state is $D_W\otimes|\xi\rangle\langle\xi|$. Along a subsequence on which each offset $\beta-t_j$ has a limit in $[0,\infty]$, the bit of $\xi$ is occupied whenever this limit is strictly positive, including infinity. Only sites whose offsets tend to zero can retain nonoccupied limiting bits.
+
+The same conclusions hold sequentially under the more general assumptions
+$$
+p\in I,\qquad \liminf\tau/\beta>0,\qquad
+\mu_p\beta-\tau\longrightarrow+\infty,\qquad \Delta(\rho)\le0.
+\tag{338.6}
+$$
+Thus sublinear downward separation from criticality is allowed. These are sequential conclusions for every such schedule; a fixed-gap uniform rate is not asserted under (338.6). No result at $\tau/\beta\to0$ is claimed. The high cold line is not identified on the fastest sites by this theorem.
+
+## 339. Initial occupation, square-root and spectral budgets
+
+Put $q_j=e^{-t_j}$, $b_j=\beta-t_j$, $d_j=b_j/\beta$, and
+$H(\rho)=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho(\log D_W\otimes I)$.
+The exact identities are
+$$
+\begin{split}
+D(\rho\Vert D_{\boldsymbol t})&=H(\rho)+\sum_j[t_jw_j+\log(1+q_j)],\\
+\Delta&=E_W-\alpha H(\rho)+\sum_jR_j,\\
+\frac{R_j}{c_p}&=\frac{w_j+q_j(1-w_j)-q_j^\theta M_j-q_j^{1-\theta}M'_j}{1+q_j}
+-g(t_j/\beta)w_j-\frac g\beta\log(1+q_j).
+\end{split}
+\tag{339.1}
+$$
+At every rank, compression, Hansen's inequality and Schatten Hölder give
+$$
+0\le M_j\le w_j^{1-\theta}(1-w_j)^\theta,\qquad
+0\le M'_j\le w_j^\theta(1-w_j)^{1-\theta}.
+$$
+Retaining half the positive offset field and applying scalar Young twice yields, for $b_j\ge1$,
+$$
+R_j\ge c d_jw_j-Cq_j(1+d_j^{-N}),
+\tag{339.2}
+$$
+with $c,C>0$ and finite $N$ uniform on $I$. In detail, absorption of $q_j^\theta w^{1-\theta}$ against a constant multiple of $d_jw$ costs $Cq_jd_j^{-(1-\theta)/\theta}$; absorption of $q_j^{1-\theta}w^\theta$ costs $Cq_jd_j^{-\theta/(1-\theta)}$. Choose $N$ to dominate both exponents. The remaining normalization and logarithmic errors are bounded by $Cq_j$. For $b_j\le1$, the exact formula gives
+$$
+R_j=c_pgd_jw_j+O(a).
+\tag{339.3}
+$$
+The total error is $O(A)$. Under (338.3), $a/A\le2e^{-\eta\beta}$. If $1\le b_j\le\beta/4$, the error in (339.2) is at most $Ce^{-3\beta/4}(1+\beta^N)=o(A)$, since $\tau/\beta<1/2$. If $b_j\ge\beta/4$, $d_j^{-N}$ is bounded and $q_j\le A$. Under (338.6), the same estimates apply with $a/A\to0$; indeed
+$e^{\tau-\mu_p\beta}\le a/A\le2e^{\tau-\mu_p\beta}$.
+
+The inherited singular-rank projection and entropy bounds are
+$$
+h\le K E_W,\qquad
+H(\rho)\le b\log b-bS(\sigma)+C_Wh.
+\tag{339.4}
+$$
+Inserting them in (339.1), the coefficient of $E_W$ is eventually at least $1/2$. The retained fields have a positive uniform coefficient times $d_jw_j$, and $\alpha\asymp1/\beta$. Nonpositivity gives
+$$
+E_W=O(A),\qquad h=O(A),\qquad S(\sigma)=O(\beta A),\qquad
+\sum_jd_jw_j=O(A).
+\tag{339.5}
+$$
+First $S(\sigma)\ge-\log\lambda_{\max}(\sigma)$ shows $z=1-\lambda_{\max}(\sigma)\to0$. Then
+$S(\sigma)\ge z\log(1/z)$, together with $\tau\ge s_0\beta$, gives $z=O(A)$: for sufficiently large fixed $L$, $LA\log(1/(LA))$ exceeds the bound $C\beta A$, and the scalar function is increasing near zero. Thus the top line is eventually unique. Moreover
+$$
+\|\sqrt\rho-G\otimes|\xi_\beta\rangle\langle\xi_\beta|\|_2=O(\sqrt A),
+\tag{339.6}
+$$
+because $B=\sqrt b\sqrt\sigma$ and
+$\|\sqrt\sigma-|\xi_\beta\rangle\langle\xi_\beta|\|_2^2\le2z$.
+This proves the claimed cluster form. Also $b_jw_j\le C\beta A\to0$, forcing occupation at every strictly positive limiting offset.
+
+The minimum squared Hilbert–Schmidt rank-$d_W$ approximation error to $\sqrt\rho$ is $\operatorname{Tr}\rho_L$, so (339.6) gives
+$$
+\ell=O(A).
+\tag{339.7}
+$$
+The top $d_W$ eigenvalues stay above a fixed positive floor, since their limits are the faithful eigenvalues of $D_W$; all remaining eigenvalues tend to zero. Hence this spectral cut is unambiguous eventually and $\rho_L/A$ ranges over a compact set in fixed dimension.
+
+## 340. The actual low spectral entropy pays for the slowest signed flips
+
+Analyze any converging subsequence, refined so that
+$p\to p_*$, $\tau/\beta\to s>0$, every $t_j/\beta$ converges, every $b_j$ converges in $[0,\infty]$, and $\xi_\beta\to\xi$. Under (338.3), $s\le\mu_{p_*}-\eta$; under (338.6), $s\le\mu_{p_*}$. Put
+$$
+C=\{j:t_j/\beta\to s\},\qquad
+\zeta_j=L_j\xi,\qquad S_j=I_W\otimes|\zeta_j\rangle\langle\zeta_j|,
+\qquad \ell_j=\operatorname{Tr}\rho_LS_j.
+$$
+Every bit in $C$ is occupied in $\xi$. Thus $\zeta_j$ is a unit vector. The $\zeta_j$ are pairwise orthogonal: $\zeta_j$ is empty at $j$, while $\zeta_l$, $l\ne j$, is occupied there. All literal sign strings are diagonal and preserve these bits, including when they act on a coherent fastest factor. Consequently
+$$
+\sum_{j\in C}\ell_j\le\ell,\qquad \ell_j\le w_j,\qquad w_j=O(A)\quad(j\in C).
+\tag{340.1}
+$$
+
+Extend $H$ to subnormalized positive matrices by its trace formula. Actual spectral orthogonality gives the exact additive identity
+$H(\rho)=H(\rho_H)+H(\rho_L)$.
+The square root of $\rho_H/(1-\ell)$ is at distance $O(\sqrt A)$ from the same normalized warm-product square-root subspace: remove $\sqrt{\rho_L}$ in (339.6), then normalize. Apply (339.4) to this normalized high part, dropping its nonpositive projection entropy. Rescaling back gives $H(\rho_H)\le O(A)$; the additional $(1-\ell)\log(1-\ell)$ term is nonpositive. Since every low eigenvalue is at most $\ell=O(A)$,
+$$
+H(\rho_L)\le\ell\log A+O(A),\qquad
+-\alpha H(\rho)\ge c_ps\ell-o(A).
+\tag{340.2}
+$$
+This uses the actual spectral entropy. The entropy error $O(A)$ is multiplied by $O(1/\beta)$; replacing $g$ by one costs $O(aA)$; replacing $\tau/\beta$ by $s$ costs $o(A)$. These errors are legitimate at scale $A$, without being claimed small at scale $a$.
+
+For $j\in C$, expand both powers over the orthogonal spectral parts. The actual leading mixed traces are
+$$
+\begin{split}
+M_j&=\operatorname{Tr}(\rho_L^{1-\theta}J_{m+j}\rho_H^\theta J_{m+j}^*)+o(A^{1-\theta}),\\
+M'_j&=\operatorname{Tr}(\rho_L^\theta J_{m+j}\rho_H^{1-\theta}J_{m+j}^*)+o(A^\theta).
+\end{split}
+\tag{340.3}
+$$
+Terms with a high spectral power on the empty side are $O(w_j)=O(A)$, since the high spectral floor implies $\rho_H^r\le C\rho_H$, uniformly for the powers here. The low-low term is $O(\ell)=O(A)$ by Hölder. These errors are smaller than both fractional powers of $A$, uniformly on the compact exponent interval. Continuity of the high powers gives
+$$
+J_{m+j}\rho_H^rJ_{m+j}^*\longrightarrow D_W^r\otimes|\zeta_j\rangle\langle\zeta_j|
+$$
+in operator norm. The replacement error times $\operatorname{Tr}\rho_L^{1-r}=O(A^{1-r})$ is $o(A^{1-r})$.
+
+On the range of $S_j$, identify the warm matrix $D_W$ in the usual way. Compression and Hölder imply
+$$
+T_{j,r}:=\operatorname{Tr}(S_j\rho_L^rS_jD_W^{1-r})\le\ell_j^r,
+\qquad r\in\{\theta,1-\theta\}.
+$$
+Retain the nonnegative gaps
+$$
+\begin{split}
+G_j={}&q_j^\theta[\ell_j^{1-\theta}-T_{j,1-\theta}]
++q_j^{1-\theta}[\ell_j^\theta-T_{j,\theta}]\ge0,\\
+F_j(x)={}&(x^\theta-q_j^\theta)(x^{1-\theta}-q_j^{1-\theta})\ge0.
+\end{split}
+\tag{340.4}
+$$
+Since $q_j,w_j=O(A)$ on $C$, (339.1) and (340.3) give
+$$
+R_j/c_p\ge(1-s)w_j+q_j-q_j^\theta\ell_j^{1-\theta}
+-q_j^{1-\theta}\ell_j^\theta+G_j-o(A).
+$$
+For example $q_j^\theta o(A^{1-\theta})=o(A)$ because $q_j\le A$; the other power is identical. Denominator and logarithmic errors are also $o(A)$. Distribute the entropy payment (340.2) only once, using (340.1):
+$$
+\begin{split}
+\Delta\ge {}& E_W+c_ps\left(\ell-\sum_{j\in C}\ell_j\right)\\
+&+c_p\sum_{j\in C}\left[(1-s)(w_j-\ell_j)+F_j(\ell_j)+G_j\right]
++\text{nonnegative retained fields outside }C-o(A).
+\end{split}
+\tag{340.5}
+$$
+Outside $C$, the error is $o(A)$, not merely $O(A)$. A limiting ratio below one but greater than $s$ gives a positive limiting $d_j$ and exponentially vanishing $q_j/A$. At limiting ratio one with $b_j\ge1$, use $t_j\ge3\beta/4$ and the polynomial bound (339.2). If $b_j\le1$, use (339.3) and $a=o(A)$. These cases exhaust the finite set.
+
+Every retained term in (340.5) is nonnegative. Thus $\Delta\le0$ forces each to be $o(A)$: in particular
+$E_W=o(A)$, $h=o(A)$, $\ell-\sum_C\ell_j=o(A)$, and $w_j-\ell_j=o(A)$ on $C$. The retained fields outside $C$ also give $w_j=o(A)$ whenever their limiting ratio is less than one.
+
+## 341. Equality identifies the actual low matrices and their Gibbs masses
+
+Refine again so that $q_j/A\to r_j$ and $\rho_L/A\to T$ in trace norm. All $r_j\in[0,1]$; at least one is one, because some site attains the minimum temperature. Outside $C$ they vanish. Set $x_j=\operatorname{Tr}TS_j$. Dividing $F_j(\ell_j)=o(A)$ by $A$ gives
+$$
+(x_j^{\theta_*}-r_j^{\theta_*})
+(x_j^{1-\theta_*}-r_j^{1-\theta_*})=0,
+\qquad \theta_*=1/p_*.
+$$
+Both powers are strictly increasing, so $x_j=r_j$, also when $r_j=0$. For $r_j>0$, the normalized coefficients of $G_j/A$ have positive limits; hence its vanishing forces equality in
+$$
+\operatorname{Tr}(S_jT^rS_jD_W^{1-r})
+\le\operatorname{Tr}((S_jTS_j)^rD_W^{1-r})
+\le(\operatorname{Tr}TS_j)^r,
+\qquad r\in\{\theta_*,1-\theta_*\}.
+\tag{341.1}
+$$
+The first compression defect is positive. Faithfulness of $D_W^{1-r}$ makes zero weighted trace imply zero matrix defect. The resolvent representation of $x^r$ expresses that defect as a positive integral, with weight a positive constant times $\lambda^r$, of
+$$
+S_j(T+\lambda I)^{-1}S_j-(S_jTS_j+\lambda I)^{-1}
+$$
+on the range of $S_j$. The gap is positive by the Schur complement formula. A zero integral and continuity make the gap vanish at every $\lambda>0$; the Schur complement then forces the off-diagonal block of $T$ to be zero. Thus $S_j$ reduces $T$. Equality in positive Schatten Hölder in the second step gives
+$S_jTS_j=r_jD_W$ on its range. If $r_j=0$, positivity and zero compressed trace give $TS_j=0$ directly. Finally $\ell-\sum_C\ell_j=o(A)$ leaves no mass on the complementary space. Therefore
+$$
+T=D_W\otimes\sum_{j\in C}r_j|\zeta_j\rangle\langle\zeta_j|.
+\tag{341.2}
+$$
+Equivalently, along this subsequence,
+$$
+\left\|\rho_L-D_W\otimes\sum_{j\in C}q_j
+ |\zeta_j\rangle\langle\zeta_j|\right\|_1=o(A),\qquad
+\ell=\sum_jq_j+o(A).
+$$
+Since $\xi_\beta\to\xi$, replacing $\zeta_j$ by $L_j\xi_\beta$ changes its rank-one matrix by $o(1)$. Multiplication by $q_j\le A$ and summation over finitely many sites costs $o(A)$. Outside $C$, $q_j=o(A)$. This proves (338.4). On $C$, $w_j-\ell_j=o(A)$ and $x_j=r_j$; outside $C$ at limiting ratio less than one, both $w_j$ and $q_j$ are $o(A)$. This proves (338.5).
+
+A sequence violating the uniform conclusions under (338.3) would admit the refinements just used and hence (341.2), a contradiction. Under (338.6), take any positive eventual lower bound for $\tau/\beta$, use $a/A\to0$, and allow $s\le\mu_{p_*}$ in the same argument. Nothing requires an exponential rate for $a/A\to0$. This proves the sequential extension and completes Theorem 338.1. $\square$
+
+## 342. Fast jump coefficients are safe multipliers; unweighted slow errors remain
+
+Put $Q=e^{-\beta}$. In the subcritical regime $A/a\to\infty$, so a bare $o(A)$ is not an $o(a)$. For a bounded-offset fast site $t_j=\beta-O(1)$, however, low-power terms contribute at most
+$$
+C Q^\theta A^{1-\theta}+C Q^{1-\theta}A^\theta=o(a).
+\tag{342.1}
+$$
+Each $Q$ power is at most $a$, and both powers of $A$ tend to zero uniformly for compact interior $p$. If a trace-norm tail replacement has error $o(A)$, Hölder continuity of positive powers in fixed dimension gives errors $o(A^{1-\theta})$ and $o(A^\theta)$; their products with the corresponding fast coefficients are again $o(a)$. Replacing a high part by its limiting warm-pure product costs $Q^\theta o(1)+Q^{1-\theta}o(1)=o(a)$.
+
+At a zero-offset site, the field-subtracted bracket has the limit
+$$
+\frac{R_j-c_pgd_jw_j}{c_pa}
+\longrightarrow w_j^\infty-|\langle\xi,L_j\xi\rangle|^2
+\ge(w_j^\infty)^2.
+\tag{342.2}
+$$
+Indeed the scalar logarithmic and $Q$ terms vanish at this scale, the two mixed traces have the same pure-cold limit, and their normalized coefficients sum to one asymptotically. The overlap inequality is Cauchy–Schwarz between the two occupation sectors.
+
+The unresolved comparison is with the unweighted slow compensation error in (340.5). Its entropy error $O(A)/\beta$, its scalar slow remainders and possible multiple-flip masses carry no fast coefficient. Even $A^2$ can exceed $a$ by an unbounded factor when $2\tau/\beta<\mu_p$. With two slow sites, the exact Gibbs product itself has a two-empty probability of order $A^2$. Its first-order truncation is insufficient at scale $a$. Thus (342.1) does not justify replacing the full deficit by its fast-mode part.
+
+## 343. Exact physical thermal replacement and the signed energy deficit remainder
+
+Let $S$ be a subset of the cold sites whose complement $R$ retains at least one cap-attaining site. The warm sites belong to $R$. Regroup tensor factors for notation only, preserving every literal sign string. Set
+$$
+D_S=\bigotimes_{i\in S}d_{t_i},\quad D_R=\text{remaining reference product},\quad
+\rho_R=\operatorname{Tr}_S\rho,\quad T_S\rho=D_S\otimes\rho_R,\quad
+K_S(\rho)=D(\rho\Vert D_S\otimes\rho_R).
+$$
+Here $T_S$ is ordinary physical tensor thermal replacement. For interspersed sites it need not equal the signed generator's equilibrium reset from §308, which can transport sign conjugations into the remaining marginal. If the removed sites form an initial segment of the full physical ordering, their jumps act on the removed subsystem alone and their joint equilibrium reset does equal $T_S$. The counterfamily in §344 has no warm sites and removes the first physical mode, so it also tests the genuine signed reset, for either exchange sign. This distinction is necessary when interpreting the following identities.
+
+At every rank, the exact chain rule is
+$$
+D(\rho\Vert D_S\otimes D_R)=K_S(\rho)+D(\rho_R\Vert D_R).
+\tag{343.1}
+$$
+The support inclusion $\operatorname{supp}\rho\subseteq\mathcal H_S\otimes\operatorname{supp}\rho_R$ makes each logarithm legitimate on the needed support. Expanding the tensor logarithm and taking partial traces cancels the $\rho_R\log\rho_R$ terms exactly. For $S_1\subseteq S_2$,
+$$
+K_{S_2}(\rho)=K_{S_1}(\rho)
++D\!\left(\rho_{S_1^c}\middle\Vert
+ D_{S_2\setminus S_1}\otimes\rho_{S_2^c}\right).
+\tag{343.2}
+$$
+These are physical marginals and full relative entropies; there is no $o(A)$ error, including at singular rank.
+
+For $j\in R$, factor its literal jump as $P_j^S\otimes J_j^R$, with $P_j^S$ a diagonal sign unitary. It commutes with $D_S$, so
+$$
+E_j(T_S\rho)=E_j^R(\rho_R),\qquad
+H_{j,S}:=E_j(\rho)-E_j(T_S\rho)\ge0.
+\tag{343.3}
+$$
+For the inequality, average $\rho$ over the finite tensor Pauli conjugations on $S$. Each sends $P_j^S$ to $\pm P_j^S$; hence $E_j$ is invariant under it and its occupation field is fixed. Lieb joint concavity makes both mixed traces concave in $\rho$, so $E_j$ is convex. Averaging decreases the energy and produces $I_S/\dim\mathcal H_S\otimes\rho_R$. Its energy is exactly $E_j^R(\rho_R)$: the $S$-factor of each mixed trace is one, both for $I_S/\dim\mathcal H_S$ and for $D_S$. This proves (343.3) for arbitrary signs and ranks, without a complete logarithmic Sobolev inequality.
+
+Use the same $\alpha=c_pg/\beta$, at the retained actual cap, in
+$$
+\Delta_R(\rho_R)=\sum_{j\in R}E_j^R(\rho_R)-\alpha D(\rho_R\Vert D_R).
+$$
+The exact deficit identity is
+$$
+\begin{split}
+\Delta(\rho)&=\Delta_R(\rho_R)+\mathfrak R_S(\rho),\\
+\mathfrak R_S(\rho)&=\sum_{i\in S}E_i(\rho)-\alpha K_S(\rho)
++\sum_{j\in R}H_{j,S}.
+\end{split}
+\tag{343.4}
+$$
+Only the last sum has the proved nonnegative sign. The conditional difference
+$\sum_{i\in S}E_i(\rho)-\alpha K_S(\rho)$
+has no established nonnegative sign. For interspersed removed sites, $E_i(T_S\rho)$ for $i\in S$ need not vanish: an earlier remaining sign string can act on coherent $\rho_R$. For an initial segment of the full physical ordering it does vanish, but nonnegativity of the full remainder is still false, as §344 shows.
+
+Successive removals telescope (343.4), using the actual marginal at each step and the same $\alpha(\beta)$. To deduce fastest-mode singular selection this way, the remaining estimate is
+$$
+\sum_{\text{successive removals}}\mathfrak R_S\ge-o(a)
+\quad\text{along the pertinent nonpositive families}.
+\tag{343.5}
+$$
+Stepwise bounds suffice, since there are finitely many sites. If the final retained subsystem satisfies the critical lower-temperature bound (320.1), then (343.5) and $\Delta\le0$ imply $\Delta_{\rm final}\le o(a)$. The proofs in §§320–322 still apply with this approximate upper bound: the initial budgets remain $O(a)$, and division by $a$ again forces their nonnegative limiting terms to vanish. The estimates of §§339–341 close at scale $A$; they do not establish (343.5). This is the precise unproved fast-scale remainder estimate.
+
+## 344. A physical two-mode counterfamily to nonnegative exact signed-reset peeling
+
+Take the slow mode first at $t=s\beta$, with $0<s<\mu_p$, and the fast mode at $\beta$. Either exchange sign is allowed. Put
+$$
+\begin{gathered}
+A=e^{-s\beta},\quad Q=e^{-\beta},\quad b=(1+A)^{-1},\quad a_s=A/(1+A),\\
+r=1-s/2,\quad z=e^{-r\beta},\quad \epsilon=z/b,\\
+|\psi\rangle=\sqrt\epsilon\,|00\rangle+\sqrt{1-\epsilon}\,|11\rangle,\qquad
+\rho=b|\psi\rangle\langle\psi|+a_s|01\rangle\langle01|.
+\end{gathered}
+\tag{344.1}
+$$
+Eventually $0<\epsilon<1$. This is an actual rank-two density with orthogonal eigenvectors $\psi,|01\rangle$, eigenvalues $b,a_s$, and fast marginal $\rho_F=\operatorname{diag}(z,1-z)$. Its actual low spectral part is $a_s|01\rangle\langle01|$, so it has the leading order-$A$ Gibbs tail and its high eigenvector tends to $|11\rangle$.
+
+Remove the slow prefix $S=\{s\}$. This physical replacement is also its genuine equilibrium reset. Direct evaluation gives the exact identities
+$$
+E_s(\rho)=c_pz,\qquad K_S(\rho)=tz+h_2(z),
+\qquad h_2(z)=-z\log z-(1-z)\log(1-z).
+\tag{344.2}
+$$
+For the entropy identity, $S(\rho)=h_2(a_s)$, the slow empty occupation is $a_s+z$, and $S(\rho_F)=h_2(z)$. Thus
+$-h_2(a_s)+t(a_s+z)+\log(1+A)+h_2(z)=tz+h_2(z)$.
+For the energy identity, the actual mixed traces are
+$$
+M_s=a_s^{1-\theta}b^\theta(1-\epsilon),\qquad
+M'_s=a_s^\theta b^{1-\theta}(1-\epsilon).
+$$
+Their Gibbs background cancels in (338.2); the remaining numerator is $\epsilon$, and division by $1+A$ gives $z$.
+
+The fast jump is $I\otimes e$ or $Z\otimes e$. Both yield the same actual mixed traces and hence
+$$
+\begin{split}
+E_f(\rho)&=\frac{c_p}{1+Q}
+\left[z+Q(1-z)-z\big((AQ)^\theta+(AQ)^{1-\theta}\big)\right],\\
+E_f^R(\rho_F)&=\frac{c_p}{1+Q}
+\left[z+Q(1-z)-Q^\theta z^{1-\theta}(1-z)^\theta
+-Q^{1-\theta}z^\theta(1-z)^{1-\theta}\right].
+\end{split}
+\tag{344.3}
+$$
+Thus $H_{f,S}\ge0$, but $H_{f,S}=o(z)$: after division by $z$, its positive terms are powers of $Q/z\to0$, and the subtracted $(AQ)$ powers also vanish. Since $h_2(z)/z=r\beta+1+o(1)$, (343.4) gives
+$$
+\mathfrak R_S(\rho)=c_p(1-s-r)z+o(z)
+=-\frac{c_ps}{2}z+o(z)<0.
+\tag{344.4}
+$$
+This refutes pointwise nonnegativity of the **full exact** reset remainder, including the nonnegative remaining-mode energy contraction defect, for either exchange sign and every fixed interior exponent. The asymptotic calculation is uniform on compact exponent sets for an admissible fixed $s$.
+
+It does not refute (343.5): $r=1-s/2>\mu_p$, so $z=o(a)$. Nor is it a counterexample to Wu's inequality, or itself a nonpositive family. In fact
+$$
+D(\rho\Vert d_t\otimes d_\beta)=(t+\beta)z+\log(1+Q),\qquad
+\Delta(\rho)=c_p(1-s)z+o(z)>0.
+\tag{344.5}
+$$
+Equivalently $\Delta_R=c_prz+o(z)$, which combines with (344.4) to give the same answer. The exact entropy and energies, rather than a surrogate or unphysical ancilla, establish all these signs.
+
+## 345. Explicit obstructions to replacing the deficit from bare first-order tail data
+
+First, take one slow mode at $t=s\beta<\mu_p\beta$, one fast mode at $\beta$, and any fixed pure fast vector $\phi$ with empty probability $w>0$. Set
+$\rho=d_t\otimes|\phi\rangle\langle\phi|$.
+The slow energy and its marginal relative entropy vanish. The actual low spectrum is exactly
+$[A/(1+A)]|0,\phi\rangle\langle0,\phi|$.
+Either sign gives the same fast energy, since the slow Gibbs factor commutes with its possible sign string. Direct evaluation yields
+$$
+\frac{\Delta}{c_pa}\longrightarrow
+w-|\langle\phi,e\phi\rangle|^2=w^2>0,\qquad \Delta=o(A).
+\tag{345.1}
+$$
+Thus even the correct leading slow tail together with $\Delta/A\to0$ allows arbitrary pure fast vectors. Exact nonpositivity is stronger; this example does not refute possible fast selection under $\Delta\le0$.
+
+Second, fix $p$, put $x=1+\epsilon$, and use the rank-full diagonal physical density
+$$
+\rho=d_{t-\log x}\otimes d_\beta,\qquad
+ d_{t-\log x}=\frac{\operatorname{diag}(Ax,1)}{1+Ax}.
+$$
+The slow reference remains $d_t$. Its exact energy and relative entropy are
+$$
+\begin{split}
+E_s&=\frac{c_pA(x^\theta-1)(x^{1-\theta}-1)}{(1+A)(1+Ax)},\\
+D_s&=\frac{Ax}{1+Ax}\log x+\log\frac{1+A}{1+Ax}.
+\end{split}
+\tag{345.2}
+$$
+The fast energy and entropy contribution vanish. Taylor expansion at $\epsilon=0$, uniformly for small $A$, gives the relative asymptotic
+$$
+\Delta=c_pA\epsilon^2[\theta(1-\theta)+o(1)]
+\quad(\beta\to\infty,\ \epsilon\to0).
+\tag{345.3}
+$$
+For clarity, the quadratic coefficient of $D_s$ is $A/[2(1+A)^2]$, while that of $E_s/c_p$ is $A\theta(1-\theta)/(1+A)^2$. Higher Taylor terms are $O(A|\epsilon|^3)$ for fixed compact interior exponents. Multiplication by $\alpha=O(1/\beta)$ makes the entropy correction $O(A\epsilon^2/\beta)$. Thus the error in (345.3) is relative; it requires no comparison between $\epsilon$ and $A$.
+
+Choose $\epsilon=(a/A)^{1/4}$. Then
+$$
+\Delta\sim c_p\theta(1-\theta)\sqrt{Aa},\qquad
+\Delta/A\longrightarrow0,\qquad \Delta/a\longrightarrow+\infty.
+\tag{345.4}
+$$
+The low spectral tail differs from the leading slow Gibbs block by at most
+$O(A\epsilon+A^2+Q)=o(A)$.
+This is a physical, faithful, diagonal family with first-order spectral agreement, but no unweighted $o(a)$ deficit replacement. Its positive deficit obstructs that approximation argument, without refuting the original inequality. Fixed faithful warm Gibbs factors may be added to both product examples, with arbitrary fixed signs, without changing the energy or entropy calculations.
+
+## 346. Independent audit, proof clarifications and remaining boundary
+
+The positive-ratio subcritical theorem, its sequential extension (338.6), the safe fast-coefficient products, exact physical entropy/energy decomposition, negative prefix signed-reset remainder, and diagonal deficit-error obstruction survive independent analytic verification. In addition to the proofs, the explicit rank-two density was evaluated directly through its two spectral projectors at 450 decimal digits, with $\beta=600$, $s=1/5$, $p=3/2,2,3$, and both exchange signs. The relative residuals in the exact energy and entropy formulas were below $4\times10^{-267}$. The observed values of $\mathfrak R_S/(c_pz)$ were approximately $-0.1016666646,-0.1016666667,-0.1016666646$; the full deficit ratios $\Delta/(c_pz)$ were $0.8$. The diagonal perturbation ratios to (345.4)'s leading expression were approximately $0.99625,0.9966667,0.99625$, consistent with the retained $O(1/\beta)$ entropy correction. These checks support the explicit calculations; the proofs above establish the asymptotic statements.
+
+The supplied proof needs no retraction of its displayed theorem or counterfamily formulas. The substantive terminology clarification is that $T_S$ is a physical tensor thermal replacement, not in general an interspersed signed generator reset. The counterfamily uses a prefix where they coincide, so its signed-reset conclusion is intact. The entropy inversion now explicitly proves $z\to0$ before using monotonicity near zero. The sequential hypothesis (338.6) is distinguished from the fixed-gap uniform theorem. We also avoid inferring an unproved general reset-remainder bound at scale $A$ from first-order tail data: the proved compensation closes at scale $A$, while the exact fast-scale estimate (343.5) remains open. The pre-existing slow-scale observation in the supplied round-3 tail draft is expressly attributed.
+
+The comparison with the pinned published library found related predecessor estimates, not a published duplicate: §318's negative single-site field-subtracted remainder already shows an entropy-free obstruction, but it is a different object from the full exact reset remainder (343.4); §327 assumes critical separation, whereas (338.3) is subcritical and leaves the fastest line undetermined.
+
+Still needed for fastest-mode singular selection by exact entropy peeling is (343.5), on the actual nonpositive families. Neither pointwise reset-remainder nonnegativity nor an unweighted conversion of $o(A)$ to $o(a)$ is available. No full finite-parameter positivity, resolution of Wu's unrestricted inequality, result at the zero-ratio endpoint, Lean/kernel verification, build, official acceptance or referee consensus is claimed.
+
+## 追加锚（本行以下为增补区）
