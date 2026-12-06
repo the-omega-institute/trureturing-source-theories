@@ -1,9 +1,0 @@
-**Theorem 657.1 (Tracial amplification of a qubit trace-norm inequality).** Let $Q$ be a positive semidefinite quadratic form on a finite real vector space, let $L$ map that space real linearly to Hermitian $2\times2$ matrices, and assume $L$ vanishes on $\ker Q$. The optimal scalar constant in $\|L(v)\|_1^2\le c Q(v)$ is also the optimal constant over finite normalized tracial amplifications of the variables. In real coordinates these are Hermitian $X_a$ in a finite tracial algebra, with
-$$
- Q_\varphi(X)=\sum_{a,b}Q_{ab}\varphi(X_aX_b),\qquad
- L_\varphi(X)=\sum_aL(e_a)\otimes X_a.
-$$
-Use the norm $\varphi\operatorname{Tr}_R|L_\varphi(X)|$. The same optimal constant holds with every $\varphi(X_a)=0$, allowing the algebra $M_2$ with normalized trace.
-
-To prove this, quotient by the quadratic kernel in real coordinates. For a retained Hermitian test (H), let (ell_H(v)=operatorname{Tr}_R(HL(v))). The dual quadratic form is (g(H)=ell_H^TQ^{-1}ell_H) on the quotient. Its maximum over Hermitian contractions is the scalar optimal constant by full trace-norm duality. The extreme points are $\pm I$ and the unit Pauli directions. In Pauli coordinates with dual matrix $\mathsf G$, the scalar constant is $\max(\mathsf G_{00},\lambda_{\max}(\mathsf G_{xyz}))$. For the amplified norm take an involutive sign. Quadratic Cauchy–Schwarz bounds its dual value by $\sum_{\alpha,\beta}\mathsf G_{\alpha\beta}\varphi(H_\alpha H_\beta)$. The involution identities just proved eliminate the mixed scalar–Pauli terms and give $\sum_\alpha\varphi(H_\alpha^2)=1$. Diagonalizing the real symmetric three-dimensional block bounds the remaining sum by $c$. For sharpness choose $X_a=v_aZ_E$ with $Z_E$ a normalized traceless Pauli involution. The quadratic form and full norm reproduce the scalar values exactly.
-
