@@ -1,0 +1,50 @@
+## 592. Exact commuting subtraction and the chemical baseline
+
+Every subscript ${\rm cl}$ below means $c=0$ with the same positive
+$a,t,r,\tau,u,v$. It never means $\tau=0$. Direct diagonal evaluation gives
+
+$$
+\begin{gathered}
+E_{\rm cl}(x)=\operatorname{diag}(0,s^2t(v-u)x),\\
+\Delta_{\rm cl}=s^2\sum_j a_j V_{x_j}\log(V_{x_j}/U_{x_j}),\qquad
+N_{\rm cl}=2s^2te|v-u|.
+\tag{592.1}
+\end{gathered}
+$$
+
+In particular both vanish exactly when $u=v$. Put $d_{\rm chem}=v-u$ and
+$V_*=\sum a_jx_j^2=ar^2/b=e^2/(ab)$. The exact identity
+
+$$
+[V_x\log(V_x/U_x)]''=\frac{p d_{\rm chem}^2}{V_xU_x^2}
+\tag{592.2}
+$$
+
+follows by two derivatives and $vU_x-uV_x=v-u$. Taylor's formula and
+$\sum a_jx_j=0$ therefore imply, uniformly for the two flags,
+
+$$
+\Delta_{\rm cl}=\frac{s^2p d_{\rm chem}^2}{2}V_*[1+O(t)].
+\tag{592.3}
+$$
+
+For $d_{\rm chem}=0$ this is an exact zero, rather than division by a
+vanishing baseline.
+
+Define $H_c(x)=\operatorname{Tr}X_c(x)\log X_c(x)$,
+$\delta H=H_c-H_{\rm cl}$ and
+$J_x=\log S_c(x)-\operatorname{diag}(\log((1-\tau)B_x),\log(\tau U_x))$.
+The exact retained-logarithm cancellation (585.1) reads
+
+$$
+G(x)=\delta H(x)-\delta H(0)-\xi(V_x-B_x)\log B_x
+                       -\operatorname{Tr}X_c(x)J_x,\qquad
+\Delta-\Delta_{\rm cl}=\sum_j a_jG(x_j).
+\tag{592.4}
+$$
+
+For $\mathcal C f(x)=f(x)-f(0)-xf'(0)$, the weighted sum of $G$
+equals that of $\mathcal C G$. All $x$ derivatives in this appendix
+hold $a,t,c,\tau$ fixed, so this centering uses the same positive
+reference at both flags.
+

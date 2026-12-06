@@ -1,0 +1,78 @@
+## 599. Escaping non-Schur pivots with arbitrarily small positive $z$
+
+The estimates also identify both escaping-pivot endpoints, uniformly
+for $0<z\le A-f_*$.
+
+If $d\to0$, then
+
+$$
+\begin{gathered}
+\mathcal D=\frac{dz}{A^2}[\log(A/d)+O(1)],\qquad
+h^2=\frac{dz}{A}[1+O(\sqrt d)],\\
+\frac{4h^2}{\mathcal D}
+ =\frac{4A}{\log(A/d)}
+       [1+O(\sqrt d+1/\log(A/d))].
+\tag{599.1}
+\end{gathered}
+$$
+
+For the first line compare (596.6) with $zJ_*(d,A)$. The difference is
+
+$$
+(dz)^2\int_0^\infty
+\frac{dy}{(d+y)^2(A+y)^3[1-dz/((d+y)(A+y))]}=O(dz^2),
+$$
+
+using (596.5) and $\int_0^\infty(d+y)^{-2}\,dy=1/d$.
+The explicit formula for $J_*$ is
+$(d/A^2)[\log(A/d)-1+O(d|\log d|)]$. This proves the entropy
+expansion with its $dz$ factor before division; the root formula gives
+the other assertions. Since $A\to1$, for $u=v$,
+
+$$
+\frac{N^2}{\Delta}\sim\frac{4a}{\log(1/d)}.
+\tag{599.2}
+$$
+
+If $d\to\infty$, then
+
+$$
+\mathcal D=\log\frac{A}{A-z}
+                   +O\!\left(\frac{z(1+\log d)}d\right),\qquad
+h^2=z[1+O(d^{-1/2})].
+\tag{599.3}
+$$
+
+For an explicit relative justification, if $H,l$ are the high and low
+roots of $T$, then for large $d$, $H=d+O(z)$,
+$l=F[1+O(z/d)]$, and the high spectral projection has $11$ entry
+$O(z/d)$. These follow from
+$(H-d)(H-A)=dz$, $Hl=dF$, and $H-l\ge d-A\ge d/2$.
+Substitute them into $(\log T)_{11}$, using the fixed floor for $F$,
+to obtain the error in (599.3). It vanishes with $z$ before division.
+Since $\log(A/(A-z))\ge z/A$, this is a relative estimate even for
+arbitrarily fast $z\to0$. Consequently, when $u=v$,
+
+$$
+\frac{N^2}{a\Delta}
+ =\frac{4z}{\log(A/(A-z))}[1+o(1)].
+\tag{599.4}
+$$
+
+Its limit is $4z_0/[-\log(1-z_0)]$ for $z\to z_0\in(0,1)$, and
+is four for $z\to0$.
+
+For any fixed positive $d$, as $z\to0$, resolvent comparison and the
+root formula give
+
+$$
+\mathcal D=zJ_*(d,A)[1+O(z)],\qquad
+h^2=\frac{dz}{(\sqrt d+\sqrt A)^2}[1+O(z)].
+\tag{599.5}
+$$
+
+Together with $A\to1$ and $d=(1-\tau)\ell$, this recovers the
+coefficient $R(\ell)$ of §§578–581 on compact positive pivots; (599.1)
+and (599.3) provide the two noncompact endpoints. The unequal-direction
+chemical contribution is retained throughout in Theorem 596.1.
+

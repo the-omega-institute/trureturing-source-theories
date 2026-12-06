@@ -1,0 +1,23 @@
+## 596. All positive rare pivots away from the actual Schur edge
+
+Now take $r\to1$, $a,t,k\to0$, and assume the actual rare complement
+has a fixed positive floor $f_*$. Define
+
+$$
+\begin{gathered}
+B=1-r,\quad A=1-tu r,\quad V=1-tv r,\quad
+z=\xi r^2/B>0,\quad F=A-z\ge f_*>0,\\
+d=(1-\tau)B/\tau>0,\quad
+T=S_c(-r)/\tau=\begin{pmatrix}d&-\sqrt{dz}\\-\sqrt{dz}&A\end{pmatrix},\\
+\mathcal D=\log A-(\log T)_{11},\quad
+h^2=\frac{dz}{d+A+2\sqrt{dF}},\quad h>0,\quad
+D_0=s^2t\,r|v-u|,\\
+\omega_D=B(1+|\log B|)+\sqrt\tau(1+|\log\tau|).
+\tag{596.1}
+\end{gathered}
+$$
+
+The scalar $\mathcal D$ is distinguished from the environmental direction $D$.
+There is no compactness assumption on $d$, and $z$ may tend to zero
+at any positive rate. Constants in §§596–599 depend only on $f_*,u,v$.
+

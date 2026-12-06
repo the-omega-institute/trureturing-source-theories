@@ -1,0 +1,61 @@
+**Proposition 594.1.** Uniformly for $0<k\le1/\sqrt2$, small $a,t$ and
+$0<r\le r_0$,
+
+$$
+|\Delta-\Delta_{\rm cl}-\xi F_*|
+                         \le C\xi\epsilon_D V_*.
+\tag{594.2}
+$$
+
+Here and through §595 constants depend only on $r_0,u,v$.
+
+Proof. All unscaled compact pivots have fixed positive floors. The high
+reference root is $(1-\tau)B_x+O(\tau\xi x^2)$; the low root, by the
+exact determinant, is $\tau F_x[1+O(\tau\xi x^2)]$. The eigenline
+angle is $O(\sqrt\tau cx)$. These estimates hold through two $x$
+derivatives. Indeed the large diagonal pivot is separated from the
+small one, and the high-root shift is the off-diagonal square times a
+smooth bounded function of the trace and gap. The determinant then
+factors the low root without an inverse $\tau$ loss. Spectral
+interpolation gives
+
+$$
+\begin{aligned}
+(J_x)_{00}&=O_{C^2}(\tau\xi(1+|\log\tau|)),\\
+(J_x)_{11}&=\log(F_x/U_x)+O_{C^2}(\tau\xi(1+|\log\tau|)),\\
+(J_x)_{01}&=O_{C^2}(\sqrt\tau c(1+|\log\tau|)).
+\tag{594.3}
+\end{aligned}
+$$
+
+The diagonal eigenvalue changes are even in $cx$, and the off-diagonal
+logarithm is odd. Multiplication of the last line by $X_{01}=csV_x$
+supplies a second factor $c$. Therefore
+
+$$
+-\operatorname{Tr}X_cJ_x=-s^2V_x\log(F_x/U_x)
+                +O_{C^2}(\xi\sqrt\tau(1+|\log\tau|)).
+\tag{594.4}
+$$
+
+Since $F_x/U_x=1-\xi x^2/(B_xU_x)$ and $\xi\le p/2$,
+
+$$
+-s^2V_x\log(F_x/U_x)=\xi x^2/B_x+O_{C^2}(\xi(t+p)),\quad
+-\xi(V_x-B_x)\log B_x=\xi x\log B_x+O_{C^2}(\xi t).
+$$
+
+Combining these with (593.6) and (592.4) yields
+
+$$
+G''(x)=\xi[f''(x)+O(\epsilon_D)],\qquad
+f''(x)=\frac{x+3}{(1+x)^3}.
+\tag{594.5}
+$$
+
+The second derivatives of $-B_x\log B_x+x\log B_x+x^2/B_x$
+and $f$ agree. Now $f(0)=f'(0)=0$, $G(0)=0$ and
+$\mathcal C G(x)=x^2\int_0^1(1-y)G''(yx)\,dy$.
+Center and sum, using $\sum a_jx_j=0$, to obtain (594.2) with the
+factor $\xi V_*$ intact. $\square$
+

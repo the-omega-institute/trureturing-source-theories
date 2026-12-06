@@ -1,0 +1,14 @@
+**Theorem 591.1 (complete moving-coherence collapse in this family).**
+Fix $u,v$. Along every faithful path (591.1)–(591.2) with $a,t,k\to0$
+at arbitrary rates, one has eventually $\Delta>0$ and
+$N^2/\Delta\to0$. No lower bound on $r,k$, rare pivot ratio or positive
+coherence scale is required. Combining this assertion with Theorem 565.1
+gives the same conclusion uniformly over all admissible $0<k<1$ as
+$a,t\to0$.
+
+The proof is given in §§592–600. It supplies relative compact-amplitude
+and non-Schur estimates before invoking Theorem 583.1 on its exact
+Schur-edge domain. It does not substitute moving parameters into
+fixed-parameter errors. The exactly commuting point $k=0,u=v$ has
+$\Delta=N=0$ and is not assigned a score.
+

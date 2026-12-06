@@ -1,0 +1,67 @@
+## 601. Independent audit, exact sources and acceptance scope
+
+The source of the new relative compact estimates, centered source
+entropy argument, non-Schur resolvent comparisons, zero-coherence
+column subtraction and exhaustion strategy is
+`crossdomain-dec06-round8/petz/proof.txt`, relative to the research
+workspace `crossdomain-open-anchor-01a1da1d`, SHA-256
+`d9e9d30303aa5190bf3e8835ce7a18e11003434df4b86c64966630791be375f8`.
+Its diagnostic `check.py` has SHA-256
+`a6247a9c1adef76fea4d9c539262f0a77f7a3ea4cbce64b79075a9f91a1e443e`.
+This append independently checked its identities, relative error
+arguments and exact seam with §§583–590, and supplies the connected
+proof in the continuation's notation. The explicit non-Schur
+attainment path in §598 is an additional consequence of these estimates.
+No mathematical repair or weakening of the source conclusion was needed.
+
+The physical family and chemical directions are inherited from V
+§§372–377. The exact two-flag formulas, positive reference, commuting
+subtraction and earlier endpoints are inherited from VII §§558–590.
+Theorem 583.1 and Theorem 565.1 are used on their stated domains;
+their proofs are not claimed as new. All Theory references here were
+read as exact blobs at the pin in §591, independently of the current
+shared-checkout tip.
+
+At the stated main pin, the independent repository comparison read
+`PetzPhysicalQubitRoot.lean`, `PetzPhysicalMarginalMismatch.lean`,
+`PetzPhysicalWeightedCoordinates.lean`, `PetzQubitBoundaryEstimates.lean`
+and `PetzTwoFlagContraction.lean` in `D5/S3/Quantum/Recovery`.
+These supply related exact-root, variation, marginal, spectral and
+contraction machinery; the inspected declarations do not state the
+uniform relative theorem or the exhaustion proved here. This is a
+scoped comparison, without an exhaustive library or external priority claim.
+
+An unmodified native rerun of the source `check.py` passed all 31 cases
+at 360 decimal digits, with largest checked absolute identity error
+`7.87997676852e-359`. A separate direct spectral implementation,
+`crossdomain-dec06-round8/petz-review/independent_check.py`, passed 36
+further physical cases at 600–1900 decimal digits. It used eigensystem
+functional calculus independently of the source's rational root
+implementation. It checked retained and environmental marginals,
+normalization, source and reference determinants, $K_c^*K_c=M_c$,
+$\operatorname{Tr}Y=1$, the actual entropy difference, exact equal and
+unequal commuting subtraction, scaled relative remainder expressions,
+resolvent comparisons, Jensen's bound and the exact-weight Schur seam.
+The largest checked identity discrepancy, including relative determinant
+and coherence-subtraction discrepancies, was below $3.04\times10^{-550}$.
+The cases include $r=10^{-80}$, $k=10^{-140}$, $z=10^{-600}$, pivots
+near $10^{-1000}$ and $10^{30}$, paths with increasing $B|\log p|$,
+and exact Schur complements $\exp(-600)$.
+
+Both final diagnostic commands exited with code zero. An earlier run
+of the independent checker used only 600 digits for a compact point
+whose positive reference pivot was below $10^{-1000}$; the generic
+determinant routine treated that unresolved pivot as zero. The native
+log preserves that failed diagnostic attempt. Raising that case's
+precision to 1800 digits resolved the numerical boundary without
+changing the physical formulas, proof or source diagnostic.
+
+These finite checks support algebra and sampled behavior; arbitrary
+rates follow from §§593–600, not from sampling. This is an ordinary
+analytic proof, without a Lean, kernel or official-acceptance claim.
+The preparation made no repository mutation, build, worktree, external
+post or new dispatch. The publication candidate is a local file at the
+actual Continuation VII relative path, with the entire pinned blob
+retained as an exact byte prefix; its detached append, native terminal
+and structured evidence accompany it. Publication has not occurred.
+

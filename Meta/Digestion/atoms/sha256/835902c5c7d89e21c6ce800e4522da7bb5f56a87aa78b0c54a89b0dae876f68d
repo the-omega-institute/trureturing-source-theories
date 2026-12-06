@@ -1,0 +1,69 @@
+## 600. Exact seam with Theorem 583.1 and subsequence exhaustion
+
+First consider a path with $a,t,k\to0$ as in Theorem 591.1. To prove
+eventual positive loss and convergence of the score, suppose there is
+a bad sequence, meaning infinitely many nonpositive losses or a fixed
+positive lower bound for the score on positive-loss points. Extract
+a subsequence on which $r$ converges in $[0,1]$.
+
+If its limit is below one, some fixed $r_0<1$ contains the tail.
+Propositions 594.1 and 595.1 apply because $k\le1/\sqrt2$ eventually;
+(595.5) gives eventual positivity and score $O(ab)\to0$. This includes
+$r\to0$, $u=v$ and arbitrarily small positive $k$.
+
+Otherwise $r\to1$. The actual rare complement $F=A-z$ is positive
+and bounded, since $A=1+O(t)$ and $z>0$. Extract a further subsequence
+on which $F$ converges in $[0,1]$. If its limit is positive, it has a
+fixed positive floor, and Theorem 596.1 applies without extracting any
+limit for $d$ or $z$.
+
+If the limit is zero, every hypothesis of the pinned Theorem 583.1
+is satisfied: it is the same faithful family, $a,t,k\to0$, $r\to1$,
+the same strictly positive $\tau=(tar)^{12}$ and the same exact
+$F=1-tu r-z\to0^+$. In particular that theorem has no lower or upper
+bound on the pivot ratio. Write
+
+$$
+L=\log(1/F),\quad j=\log_+(1/d),\quad
+w=\operatorname{Tr}(X_c(-r)\Pi_L),
+$$
+
+where $\Pi_L$ is the exact low spectral projection of $T$. Its proved
+loss formula is
+
+$$
+\Delta=\Delta_{\rm cl}
+       +a\{wL+(w-pB)j+O(w)\}
+       =\Delta_{\rm cl}+aw(L+j)[1+o(1)],
+\tag{600.1}
+$$
+
+with its exact multiplier $w$ on the unrestricted logarithm, and its
+proved score bound is $(8+o(1))a$. The hypotheses imply
+$z\to1$, as required there. No replacement of $F$ by $1-z$ or of
+$wL$ by a surrogate plus an additive small error is made.
+
+Each case contradicts the bad sequence. This proves the first assertion
+of Theorem 591.1, including eventual positivity, which follows by
+applying the same contradiction to any hypothetical sequence of
+nonpositive losses. No estimate with constants uniform in a shrinking
+floor $f_*$ was needed: a positive limiting $F$ selects a fixed floor,
+and a zero limiting $F$ selects exactly Theorem 583.1.
+
+For the full $0<k<1$ assertion, take any bad sequence with $a,t\to0$
+and extract $k\to\kappa\in[0,1]$. If $\kappa=0$, use the result just
+proved. If $\kappa>0$, choose $k_*\in(0,\kappa)$ and apply the pinned
+Theorem 565.1, which includes $k\to1$ with $1-k^2>0$ at every point.
+Both cases contradict badness. Equivalently, for every $\epsilon>0$
+there is $\delta>0$ depending only on $\epsilon,u,v$ such that all
+faithful tuples in (591.1) with $0<a,t<\delta$ and $0<k,r<1$ have
+$\Delta>0$ and $N^2/\Delta<\epsilon$. This completes the theorem.
+$\square$
+
+The conclusion concerns this specified two-flag physical family and
+its ordinary decoder. It does not concern noncommuting environmental
+directions, $Z\ne0$, additional flags, other reference schedules,
+finite-point optimal constants, unrestricted $C(2)$ or an above-six
+example. The Schur edge and the endpoint $k\to1$ are inherited from
+the cited published theorems, with their original attribution intact.
+

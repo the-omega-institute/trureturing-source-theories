@@ -1,0 +1,119 @@
+## 595. Compact residuals and simultaneous $r,k\to0$
+
+Define
+
+$$
+g(x)=\frac{1+2x}{\sqrt{1+x}}-1,\quad
+L_d(x)=\sqrt{4k^2g(x)^2+d_{\rm chem}^2x^2},\quad
+H_*=\sum_j a_jL_d(x_j).
+\tag{595.1}
+$$
+
+**Proposition 595.1.** On the domain of Proposition 594.1,
+
+$$
+\left\|E_c(x)-E_{\rm cl}(x)
+       -c\begin{pmatrix}0&-g(x)\\-g(x)&0\end{pmatrix}\right\|_1
+                     \le Cc\epsilon_N|x|\qquad(|x|\le r_0).
+\tag{595.2}
+$$
+
+Proof. With $m=B_xU_x-\xi x^2$ and
+$T=(1-\tau)B_x+\tau U_x+2\sqrt{\tau(1-\tau)m}$, the exact root is
+
+$$
+K_c(x)=\frac1{\sqrt T}
+\begin{pmatrix}
+\sqrt{1-\tau}B_x+\sqrt\tau\sqrt m&\sqrt{1-\tau}cx\\
+\sqrt\tau cx&\sqrt\tau U_x+\sqrt{1-\tau}\sqrt m
+\end{pmatrix}.
+\tag{595.3}
+$$
+
+Its denominator and $m$ have fixed positive floors here. It is smooth
+in $x,c,t,h_\tau=\sqrt\tau$ through $h_\tau=0$. Subtract $c=0$ first.
+Diagonal root differences are $O(c^2x^2)$ and off-diagonal differences
+are $O(c|x|)$, with the corresponding derivative bounds. Multiplication
+shows that the diagonal differences in $E_c-E_{\rm cl}$ are
+$O(c^2|x|)\le O(ct|x|)$. After factoring $c$ from the off-diagonal,
+the limit at $c=t=h_\tau=0$ is
+
+$$
+\frac{(E_c-E_{\rm cl})_{01}}c
+   =1-\frac{1+2x}{\sqrt{1+x}}=-g(x)
+\quad\hbox{at the limiting parameters}.
+$$
+
+The factored expression has uniformly bounded mixed derivatives on
+the compact domain. It and $-g$ vanish at $x=0$ for every parameter;
+their difference is consequently $O((t+h_\tau)|x|)$, since $c\le t$.
+This proves (595.2). Only the rational root formula is evaluated at
+$h_\tau=0$ to calculate a coefficient; physical entropy and recovery
+throughout retain $\tau>0$. $\square$
+
+The matrix with diagonal $(0,s^2t d_{\rm chem}x)$ and off-diagonal
+$-cg(x)$ has trace norm
+$\sqrt{s^4p d_{\rm chem}^2x^2+4c^2g(x)^2}$.
+Replacing $s^2$ by one costs at most $pt|d_{\rm chem}x|$.
+Thus (592.3), (594.2), norm Lipschitz continuity and (595.2) give
+
+$$
+\begin{aligned}
+\Delta&=p\{k^2F_*+d_{\rm chem}^2V_*/2
+            +O(\epsilon_D(k^2+d_{\rm chem}^2)V_*)\},\\
+N&=t\{H_*+O(\epsilon_N\sqrt{k^2+d_{\rm chem}^2}
+                                  \sum_j a_j|x_j|)\}.
+\tag{595.4}
+\end{aligned}
+$$
+
+On $[-r_0,r_0]$, $f(x)\asymp x^2$ and $|g(x)|\asymp|x|$.
+For $f$ this follows from (594.5). For $g$, its only zero is $0$,
+$g'(0)=3/2$, and its sign agrees with $x$. Also $\sum a_j|x_j|=2e$.
+Hence the displayed leading terms have uniform positive floors relative
+to $(k^2+d_{\rm chem}^2)V_*$ and
+$\sqrt{k^2+d_{\rm chem}^2}e$. Since $\epsilon_N\le\epsilon_D$
+eventually, the errors are relative even for arbitrarily fast $k,r\to0$:
+
+$$
+\Delta>0,\qquad
+\frac{N^2}{\Delta}
+ =\frac{H_*^2}{k^2F_*+d_{\rm chem}^2V_*/2}
+       [1+O(\epsilon_D)]=O(ab).
+\tag{595.5}
+$$
+
+Expanding only the common flag at zero further yields, uniformly in
+$0<r\le r_0$ and positive $k$ in this domain,
+
+$$
+\frac{N^2}{\Delta}
+ =a\frac{[L_d(-r)+r\sqrt{9k^2+d_{\rm chem}^2}]^2}
+             {k^2f(-r)+d_{\rm chem}^2r^2/2}
+                 [1+O(a+\epsilon_D)].
+\tag{595.6}
+$$
+
+The common loss dropped from the denominator is
+$O(a^2(k^2+d_{\rm chem}^2)r^2)$, relative $O(a)$ to the retained rare
+term; the common norm is
+$ar\sqrt{9k^2+d_{\rm chem}^2}[1+O(a)]$. These facts justify (595.6)
+even when both denominator scales tend to zero.
+
+At $r\to0$, $f(x)=3x^2/2+O(|x|^3)$ and
+$g(x)=3x/2+O(x^2)$ sharpen the result to
+
+$$
+\begin{gathered}
+\Delta=\tfrac p2(3k^2+d_{\rm chem}^2)V_*[1+O(r+\epsilon_D)],\\
+N=2te\sqrt{9k^2+d_{\rm chem}^2}[1+O(r+\epsilon_N)],\\
+\frac{N^2}{\Delta}
+ =8ab\frac{9k^2+d_{\rm chem}^2}{3k^2+d_{\rm chem}^2}
+                          [1+O(r+\epsilon_D)].
+\tag{595.7}
+\end{gathered}
+$$
+
+For $u=v$ this is $24ab[1+o(1)]$, uniformly as positive $k$ and $r$
+vanish together. No coherence-independent error is divided by $k$.
+

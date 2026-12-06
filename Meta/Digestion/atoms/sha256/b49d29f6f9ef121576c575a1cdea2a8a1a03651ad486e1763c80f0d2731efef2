@@ -1,0 +1,11 @@
+## 595. Compact residuals and simultaneous $r,k\to0$
+
+Define
+
+$$
+g(x)=\frac{1+2x}{\sqrt{1+x}}-1,\quad
+L_d(x)=\sqrt{4k^2g(x)^2+d_{\rm chem}^2x^2},\quad
+H_*=\sum_j a_jL_d(x_j).
+\tag{595.1}
+$$
+

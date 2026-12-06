@@ -1,0 +1,78 @@
+## 591. Appendix · Relative coherence estimates and exhaustion of the sharp two-flag family
+
+This appendix continues §§574–590 at the exact Theory revision
+`4a3f1f5480b61f40770372ee1027321aa82c5a7e`, with main-repository
+context `0da862f062a83cd7423caea6c1e6420b45310b97`. It closes the
+moving-$k\to0$ regimes left open in §582 outside the Schur edge already
+proved in Theorem 583.1. The supplied source and the independent audit
+are identified in §601. All logarithms are natural and trace norms
+are unhalved.
+
+Retain exactly the physical family (574.1)–(574.5), equivalently
+(583.3): $C=D=\operatorname{diag}(-1,1)$, $W=kD$, $U=uD$,
+$V=vD$, $Z=0$, and two environmental flags. In the notation below
+$V_x$ denotes the scalar $1+tvx$, rather than the environmental matrix.
+Fix real $u,v$. Set
+
+$$
+\begin{gathered}
+b=1-a,\quad e=ar,\quad p=t^2,\quad s=\sqrt{1-p},\quad
+c=kt,\quad\xi=c^2,\quad\tau=(tar)^{12}>0,\\
+0<a\le\tfrac12,\quad0<t,k<1,\quad0<r<1,\qquad
+(a_0,a_1)=(a,b),\quad(x_0,x_1)=(-r,ar/b),\\
+B_x=1+x,\quad U_x=1+tux,\quad V_x=1+tvx,\quad
+F_x=U_x-\xi x^2/B_x.
+\tag{591.1}
+\end{gathered}
+$$
+
+The exact matrices, displayed to fix the ordinary recovery convention, are
+
+$$
+\begin{gathered}
+P_c=\begin{pmatrix}p&cs\\cs&s^2\end{pmatrix},\quad
+Q=\operatorname{diag}(1-\tau,\tau),\\
+X_c(x)=\begin{pmatrix}pB_x+\xi(V_x-B_x)&csV_x\\csV_x&s^2V_x\end{pmatrix},
+\quad M_c(x)=\begin{pmatrix}B_x&cx\\cx&U_x\end{pmatrix},\\
+S_c(x)=\sqrt Q M_c(x)\sqrt Q,\quad K_c(x)=\sqrt{S_c(x)}Q^{-1/2},\\
+\rho=\bigoplus_j a_jX_c(x_j),\quad\sigma=\bigoplus_j a_jS_c(x_j),
+\quad Y=\bigoplus_j a_jK_c(x_j)P_cK_c(x_j)^*,\\
+E_c(x)=X_c(x)-K_c(x)P_cK_c(x)^*,\quad
+N=\sum_j a_j\|E_c(x_j)\|_1,\quad
+\Delta=D(\rho\Vert\sigma)-D(P_c\Vert Q).
+\tag{591.2}
+\end{gathered}
+$$
+
+Impose $V_{x_j}>0$ and $F_{x_j}>0$. Since $B_{x_j}>0$,
+the determinants
+
+$$
+\det P_c=(p-\xi)s^2,\quad
+\det X_c(x)=(p-\xi)s^2B_xV_x,\quad
+\det S_c(x)=\tau(1-\tau)B_xF_x
+\tag{591.3}
+$$
+
+and the positive lower source pivot prove faithfulness. The reference
+condition also implies $U_x>0$. The identity $\sum a_jx_j=0$ gives
+
+$$
+\sum a_jX_c(x_j)=P_c,\quad\sum a_jS_c(x_j)=Q,\quad
+\sum a_jM_c(x_j)=I,\quad K_c^*K_c=M_c,\quad\operatorname{Tr}Y=1.
+\tag{591.4}
+$$
+
+Thus $\rho,\sigma$ are normalized and their retained marginals are exactly
+$P_c,Q$. Their environmental marginals are, with $A_E=\operatorname{diag}(a,b)$,
+
+$$
+\rho_E=A_E+te[1-(1-k^2)p]vD+(1-k^2)peD,\qquad
+\sigma_E=A_E+(1-\tau)eD+\tau te uD.
+\tag{591.5}
+$$
+
+Indeed $\operatorname{Tr}X_c=(p-\xi)B_x+(s^2+\xi)V_x$ and
+$\operatorname{Tr}S_c=(1-\tau)B_x+\tau U_x$, proving both formulas
+without changing any physical marginal.
+
