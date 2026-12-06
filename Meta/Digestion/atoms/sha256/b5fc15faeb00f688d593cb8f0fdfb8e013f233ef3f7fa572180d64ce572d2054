@@ -1,0 +1,89 @@
+## 586. Rare loss with unrestricted Schur and pivot logarithms
+
+The scalar $\log\tau$ cancels in $J_{-r}$, leaving
+$J_{-r}=\log T-\operatorname{diag}(\log d,\log A)$. From
+$l=dF_0/h$, the exact spectral decomposition gives
+
+$$
+\begin{aligned}
+-\operatorname{Tr}X_c(-r)\log T+\alpha\log d+\gamma\log A
+ &=wL+R,\\
+R&=w\log(h^2/d)+\alpha\log d+\gamma\log A
+                 -(\alpha+\gamma)\log h,\\
+G(-r)&=wL+R-\xi(V-B)\log B+\delta H(-r)-\delta H(0).
+\tag{586.1}
+\end{aligned}
+$$
+
+These formulas keep the exact multiplier of $L$, for every
+positive $F_0$.
+
+If $d\le1$, then $h=A+d-l$,
+$\log h-\log A=O(d)$, $d=O(w)$ and $\alpha=O(w)$.
+Rearrange, without changing $w$, as
+
+$$
+\begin{aligned}
+R&=(w-\alpha)\log(1/d)+(2w-\alpha)\log A\\
+ &\hspace{12mm}+(2w-\alpha-\gamma)(\log h-\log A)\\
+ &=(w-\alpha)j+O(w).
+\tag{586.2}
+\end{aligned}
+$$
+
+Because $\xi(V-B)=\alpha-pB$ and
+$B=\tau d/(1-\tau)$, substituting in (586.1) yields
+
+$$
+\begin{aligned}
+G(-r)={}&wL+(w-pB)j+O(w)\\
+ &+(\alpha-pB)\log((1-\tau)/\tau)
+                  +\delta H(-r)-\delta H(0).
+\tag{586.3}
+\end{aligned}
+$$
+
+For $d\le1$, (584.4) bounds the second line, divided by $w$,
+by
+
+$$
+C\tau(1+|\log\tau|)+C\tau(1+|\log p|)=o(1).
+\tag{586.4}
+$$
+
+The prescribed $\tau=(tar)^{12}$, with $r\to1$, justifies
+both limits at arbitrary relative rates of $a,t$.
+There is no assumption comparing $j$ with $L$.
+
+If $d\ge1$, instead write
+
+$$
+R=(w-\gamma)\log d
+ +(2w-\alpha-\gamma)\log(h/d)+\gamma\log A.
+\tag{586.5}
+$$
+
+Here $w$ has a positive lower bound,
+$|w-\gamma|\le C/(1+d)+C\sqrt\tau$, and
+$\log(h/d)=O(1/d)$. Since $d<(1-\tau)/\tau$,
+$\sqrt\tau\log d\le\sqrt\tau\log(1/\tau)=o(1)$.
+Thus $R=O(w)$. The other terms in (586.1) satisfy
+
+$$
+\xi|V-B||\log B|=O(B|\log B|)=o(w),\qquad
+|\delta H(-r)-\delta H(0)|
+ \le CB(1+|\log p|)=o(w),
+\tag{586.6}
+$$
+
+using $B=o(p)$. Combining the two cases proves
+
+$$
+G(-r)=wL+(w-pB)j+O(w)
+\tag{586.7}
+$$
+
+uniformly over every $d>0$ and unrestricted positive $F_0\to0$.
+In particular neither $F_0$ is replaced by $1-z$, nor is an
+unbounded logarithm absorbed into an additive little-$o$.
+

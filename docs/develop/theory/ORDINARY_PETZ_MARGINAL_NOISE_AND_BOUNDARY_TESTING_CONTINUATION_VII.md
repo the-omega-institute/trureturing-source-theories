@@ -2423,3 +2423,645 @@ The original fixed-$k$ manuscript `round3/petz-collapsing-manuscript.txt` (SHA-2
 Supplementary direct arithmetic at 500 decimal digits checked 27 actual physical fixed-positive-$z$ cases with $u\ne v$, 15 positive small-$z$ cases down to $10^{-160}$ with equal and unequal rates of $a,t$, nine exact commuting cases, and the integral and root/log coefficients. Both retained marginals, $K_c^*K_c=M_c$, $\operatorname{Tr}Y=1$, the true entropy difference and exact subtraction identities were checked; the largest absolute identity error was below $4\times10^{-499}$. These finite diagnostics support the algebra and sampled convergence; the uniform assertions rest on the estimates proved above. This is an ordinary finite-matrix analytic proof, without a Lean, kernel or official-acceptance claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 583. Appendix · The moving-coherence Schur edge at unrestricted positive pivots
+
+This appendix continues §§574–582 at the exact Theory revision
+ce715f744f469326e01f7426e0b5ab824f28a81f, with main-repository context
+b7e2e8f22ff7b502289e8498361ce77b7ff98afd. It closes the moving-$k$
+Schur edge left open in §582, including both escaping-pivot limits.
+It independently audits the supplied crossdomain-dec06-round5/petz-schur/proof.txt;
+source attribution and acceptance scope are recorded in §590.
+Logarithms are natural and trace norms are unhalved.
+
+Retain exactly the physical family (574.1)–(574.5), including
+$C=D=\operatorname{diag}(-1,1)$, $W=kD$, $U=uD$, $V=vD$ and
+$Z=0$. Fix real $u,v$, and suppose
+
+$$
+\begin{gathered}
+a,t,k\longrightarrow0,\quad 0<a\le\tfrac12,\quad 0<t,k<1,\quad
+0<r<1,\quad r\longrightarrow1,\\
+b=1-a,\quad p=t^2,\quad s=\sqrt{1-p},\quad e=ar,\quad
+\tau=(te)^{12},\quad B=1-r,\quad \ell=B/\tau,\\
+c=kt,\quad \xi=c^2,\quad z=\xi r^2/B,\quad
+A=1-tu r,\quad V=1-tv r,\quad
+F_0=A-z>0,\quad F_0\longrightarrow0.
+\tag{583.1}
+\end{gathered}
+$$
+
+Here $z\to1$ is equivalent to $F_0\to0$. There is no rate
+restriction on $F_0$, no compactness restriction on $\ell>0$, and
+no relation between the rates of $a,t$. Write
+
+$$
+d=(1-\tau)\ell,\quad L=\log(1/F_0),\quad
+j=\log_+(1/d),\quad H=L+j,\quad
+D_0=s^2 t r|v-u|.
+\tag{583.2}
+$$
+
+For precision, the matrices being evaluated are
+
+$$
+\begin{gathered}
+(a_0,a_1)=(a,b),\qquad (x_0,x_1)=(-r,ar/b),\\
+B_x=1+x,\quad A_u(x)=1+tux,\quad A_v(x)=1+tvx,\\
+P_c=\begin{pmatrix}p&cs\\cs&s^2\end{pmatrix},
+\quad Q=\operatorname{diag}(1-\tau,\tau),\\
+X_c(x)=\begin{pmatrix}
+pB_x+\xi(A_v(x)-B_x)&csA_v(x)\\
+csA_v(x)&s^2A_v(x)
+\end{pmatrix},\\
+M_c(x)=\begin{pmatrix}B_x&cx\\cx&A_u(x)\end{pmatrix},\quad
+S_c(x)=\sqrt Q M_c(x)\sqrt Q,\quad
+K_c(x)=\sqrt{S_c(x)}Q^{-1/2},\\
+\rho=\bigoplus_j a_jX_c(x_j),\quad
+\sigma=\bigoplus_j a_jS_c(x_j),\quad
+Y=\bigoplus_j a_jK_c(x_j)P_cK_c(x_j)^*,\\
+N=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P_c\Vert Q).
+\tag{583.3}
+\end{gathered}
+$$
+
+All blocks are faithful eventually: the only nonautomatic reference
+condition is precisely $F_0>0$. The identities (574.3)–(574.4) apply
+unchanged. In particular,
+$\sum a_jX_c(x_j)=P_c$, $\sum a_jS_c(x_j)=Q$,
+$K_c^*K_c=M_c$, $\sum a_jM_c(x_j)=I$ and
+$\operatorname{Tr}Y=1$. With $A_E=\operatorname{diag}(a,b)$ the
+actual environmental marginals are still
+
+$$
+\rho_E=A_E+te(1-(1-k^2)p)vD+(1-k^2)peD,\qquad
+\sigma_E=A_E+(1-\tau)eD+\tau te uD.
+\tag{583.4}
+$$
+
+Thus no physical marginal is replaced by a limiting model.
+
+Let $\Pi_L$ be the low spectral projection of the exact scaled rare
+reference
+
+$$
+T=S_c(-r)/\tau=
+\begin{pmatrix}d&-\sqrt{dz}\\-\sqrt{dz}&A\end{pmatrix},
+\qquad w=\operatorname{Tr}(X_c(-r)\Pi_L).
+\tag{583.5}
+$$
+
+This $w$ is the actual source spectral weight, not merely the
+second-coordinate weight of $\Pi_L$. Define the commuting chemical
+baseline using the same $a,t,r,\tau,u,v$ at $c=0$:
+
+$$
+\Delta_{\rm cl}=s^2\sum_j a_j A_v(x_j)
+                  \log\frac{A_v(x_j)}{A_u(x_j)},\qquad
+N_{\rm cl}=2aD_0.
+\tag{583.6}
+$$
+
+**Theorem 583.1 (uniform Schur-edge expansion).** Along every path
+(583.1), with constants depending only on fixed $u,v$,
+
+$$
+\begin{aligned}
+\Delta&=\Delta_{\rm cl}
+ +a\{wL+(w-pB)j+O(w)\},\\
+w&=\frac{d}{1+d}(1+o(1)),\qquad \frac{pB}{w}=o(1),\\
+N&=a\{\sqrt{D_0^2+4w}+D_0\}
+          +o\bigl(a(D_0+\sqrt w)\bigr).
+\tag{583.7}
+\end{aligned}
+$$
+
+The $O(w)$ constant is independent of $d,F_0$. In particular the
+coefficient of the potentially arbitrarily large $L$ is the exact
+$w$. Equivalently,
+
+$$
+\begin{gathered}
+\Delta=\Delta_{\rm cl}+awH(1+o(1)),\\
+\Delta_{\rm cl}=\tfrac a2D_0^2(1+o(1))\quad(u\ne v),
+\qquad \Delta_{\rm cl}=0\quad(u=v),\\
+\Delta>0,\qquad 0<\frac{N^2}{\Delta}\le(8+o(1))a\longrightarrow0.
+\tag{583.8}
+\end{gathered}
+$$
+
+All little-$o$ statements hold along arbitrary allowed joint
+limits, including nonconvergent $\ell$. The constant eight is
+attained asymptotically in this physical family when $u\ne v$.
+
+## 584. Uniform spectrum and the actual rare eigenweight
+
+Since $\xi=k^2p=o(p)$ and $z\to1$, one has $\xi\sim B=o(p)$.
+Let $h>l>0$ be the eigenvalues of $T$. Exactly,
+
+$$
+h+l=d+A,\qquad hl=dF_0,\qquad l=dF_0/h,\qquad
+\Pi_L=(hI-T)/(h-l).
+\tag{584.1}
+$$
+
+The bounds $h\ge\max(d,A)$, $A=1+O(t)$ imply
+$l/d=O(F_0)$, $l/(d+A)=O(F_0)$ and
+$h-l\asymp d+A$, uniformly for all $d>0$. Consequently
+
+$$
+\theta:=(\Pi_L)_{11}
+ =\frac{d-l}{d+A-2l}
+ =\frac d{d+A}(1+O(F_0)),\qquad
+(\Pi_L)_{01}=\frac{\sqrt{dz}}{h-l}>0.
+\tag{584.2}
+$$
+
+Put $\alpha=(X_c(-r))_{00}=pB+\xi(V-B)$,
+$\gamma=(X_c(-r))_{11}=s^2V$, and
+$\eta=(X_c(-r))_{01}=csV$. Then
+$\alpha=O(B)$, $\eta=O(\sqrt B)>0$ and
+$\gamma=1+O(t+p)$, while
+
+$$
+\begin{gathered}
+w=\alpha(1-\theta)+\gamma\theta+2\eta(\Pi_L)_{01},\\
+\frac{\alpha}{\theta}\le C(\tau+B),\qquad
+\frac{\eta(\Pi_L)_{01}}{\theta}\le C\sqrt\tau.
+\tag{584.3}
+\end{gathered}
+$$
+
+For example $B/d=\tau/(1-\tau)$, so the first estimate follows
+by dividing $O(B)$ by $d/(d+A)$; the second follows by dividing
+$O(\sqrt B\sqrt d/(d+A))$ by the same quantity. Thus
+
+$$
+w=\frac d{1+d}
+ \{1+O(t+p+F_0+B+\sqrt\tau)\},\qquad
+\frac{\alpha}{w}+\frac{\xi}{w}\le C(\tau+B).
+\tag{584.4}
+$$
+
+This proves the weight assertions in (583.7). It does not replace
+$w$ in the additive term $wL$ by an asymptotic surrogate.
+
+## 585. Exact chemical subtraction and a stronger source-entropy estimate
+
+At $c=0$,
+$X_{\rm cl}(x)=\operatorname{diag}(pB_x,s^2A_v(x))$,
+$S_{\rm cl}(x)=\operatorname{diag}((1-\tau)B_x,\tau A_u(x))$
+and $K_{\rm cl}(x)=\operatorname{diag}(\sqrt{B_x},\sqrt{A_u(x)})$.
+Diagonal evaluation and $\sum a_jx_j=0$ give (583.6), including
+the factor two in the unhalved norm.
+
+Let $H_c(x)=\operatorname{Tr}X_c(x)\log X_c(x)$,
+$\delta H(x)=H_c(x)-H_{\rm cl}(x)$,
+$J_x=\log S_c(x)-\log S_{\rm cl}(x)$, and use the exact block
+loss $\Psi_c$ of (574.5). The identity (577.4) extends to unequal
+$u,v$ without changing its form except for $A_v$:
+
+$$
+\begin{aligned}
+G(x)&:=\Psi_c(x)-\Psi_{\rm cl}(x)\\
+ &=\delta H(x)-\delta H(0)
+   -\xi(A_v(x)-B_x)\log B_x-\operatorname{Tr}X_c(x)J_x,\\
+\Delta-\Delta_{\rm cl}&=aG(-r)+bG(ar/b).
+\tag{585.1}
+\end{aligned}
+$$
+
+This is an exact subtraction, with the retained-marginal logarithms
+included; it does not impose $u=v$.
+
+Uniformly for $-r\le x\le1/2$,
+
+$$
+|\delta H(x)|\le C\xi(1+|\log p|).
+\tag{585.2}
+$$
+
+On $|x|\le1/2$ one also has the difference bound
+
+$$
+|\delta H(x)-\delta H(0)|
+ \le C\xi|x|(1+|\log p|).
+\tag{585.3}
+$$
+
+To prove them, interpolate $\xi$ by $y\in[0,\xi]$, replacing
+the source off-diagonal by $sA_v(x)\sqrt y$. The trace and
+determinant are
+
+$$
+pB_x+s^2A_v(x)+y(A_v(x)-B_x),\qquad
+(p-y)s^2B_xA_v(x).
+\tag{585.4}
+$$
+
+Eventually $\xi\le p/2$. The high root has a fixed positive floor
+and gap, and its $y$ derivative is $O(1)$. The low root is
+comparable to $pB_x$, and its $y$ derivative is $O(B_x)$, by
+dividing the determinant by the high root. Thus the entropy
+derivative is bounded by
+$C[1+B_x|\log(pB_x)|]\le C(1+|\log p|)$.
+Integration proves (585.2), retaining the small factor $B_x$
+that removes an otherwise unnecessary $|\log B_x|$.
+
+On the compact $x$ interval, the low-root $x$ derivative is
+$O(p)$, its mixed $x,y$ derivative is $O(1)$, and all pivots
+are bounded below before the factor $p$. Differentiating the
+entropy derivative therefore gives the same
+$C(1+|\log p|)$ bound. Integrating first in $y$, then from
+zero to $x$, proves (585.3). Trace and determinant make these
+derivatives regular at $y=0$; no differentiation of $\sqrt y$
+at zero is required.
+
+For later use set $g(q)=q\log q-q+1$. Since
+$\sum a_j(A_v(x_j)-A_u(x_j))=0$,
+
+$$
+\begin{aligned}
+\Delta_{\rm cl}
+ &=s^2\sum_j a_jA_u(x_j)
+            g\!\left(\frac{A_v(x_j)}{A_u(x_j)}\right)\\
+ &=\frac{s^2p(v-u)^2ar^2}{2b}(1+O(t))
+  =\tfrac a2D_0^2(1+o(1))\quad(u\ne v).
+\tag{585.5}
+\end{aligned}
+$$
+
+Here $g(1+h)=h^2(1+O(h))/2$ and
+$\sum a_jx_j^2=ar^2/b$. If $u=v$, both the chemical loss and
+the commuting residual vanish exactly.
+
+## 586. Rare loss with unrestricted Schur and pivot logarithms
+
+The scalar $\log\tau$ cancels in $J_{-r}$, leaving
+$J_{-r}=\log T-\operatorname{diag}(\log d,\log A)$. From
+$l=dF_0/h$, the exact spectral decomposition gives
+
+$$
+\begin{aligned}
+-\operatorname{Tr}X_c(-r)\log T+\alpha\log d+\gamma\log A
+ &=wL+R,\\
+R&=w\log(h^2/d)+\alpha\log d+\gamma\log A
+                 -(\alpha+\gamma)\log h,\\
+G(-r)&=wL+R-\xi(V-B)\log B+\delta H(-r)-\delta H(0).
+\tag{586.1}
+\end{aligned}
+$$
+
+These formulas keep the exact multiplier of $L$, for every
+positive $F_0$.
+
+If $d\le1$, then $h=A+d-l$,
+$\log h-\log A=O(d)$, $d=O(w)$ and $\alpha=O(w)$.
+Rearrange, without changing $w$, as
+
+$$
+\begin{aligned}
+R&=(w-\alpha)\log(1/d)+(2w-\alpha)\log A\\
+ &\hspace{12mm}+(2w-\alpha-\gamma)(\log h-\log A)\\
+ &=(w-\alpha)j+O(w).
+\tag{586.2}
+\end{aligned}
+$$
+
+Because $\xi(V-B)=\alpha-pB$ and
+$B=\tau d/(1-\tau)$, substituting in (586.1) yields
+
+$$
+\begin{aligned}
+G(-r)={}&wL+(w-pB)j+O(w)\\
+ &+(\alpha-pB)\log((1-\tau)/\tau)
+                  +\delta H(-r)-\delta H(0).
+\tag{586.3}
+\end{aligned}
+$$
+
+For $d\le1$, (584.4) bounds the second line, divided by $w$,
+by
+
+$$
+C\tau(1+|\log\tau|)+C\tau(1+|\log p|)=o(1).
+\tag{586.4}
+$$
+
+The prescribed $\tau=(tar)^{12}$, with $r\to1$, justifies
+both limits at arbitrary relative rates of $a,t$.
+There is no assumption comparing $j$ with $L$.
+
+If $d\ge1$, instead write
+
+$$
+R=(w-\gamma)\log d
+ +(2w-\alpha-\gamma)\log(h/d)+\gamma\log A.
+\tag{586.5}
+$$
+
+Here $w$ has a positive lower bound,
+$|w-\gamma|\le C/(1+d)+C\sqrt\tau$, and
+$\log(h/d)=O(1/d)$. Since $d<(1-\tau)/\tau$,
+$\sqrt\tau\log d\le\sqrt\tau\log(1/\tau)=o(1)$.
+Thus $R=O(w)$. The other terms in (586.1) satisfy
+
+$$
+\xi|V-B||\log B|=O(B|\log B|)=o(w),\qquad
+|\delta H(-r)-\delta H(0)|
+ \le CB(1+|\log p|)=o(w),
+\tag{586.6}
+$$
+
+using $B=o(p)$. Combining the two cases proves
+
+$$
+G(-r)=wL+(w-pB)j+O(w)
+\tag{586.7}
+$$
+
+uniformly over every $d>0$ and unrestricted positive $F_0\to0$.
+In particular neither $F_0$ is replaced by $1-z$, nor is an
+unbounded logarithm absorbed into an additive little-$o$.
+
+## 587. Common flag estimates relative to the rare weight
+
+On $|x|\le1/2$, the unscaled diagonal pivots have fixed floors.
+The high reference eigenvalue is
+$(1-\tau)B_x+O(\tau\xi x^2)$; the low one divided by $\tau$
+is $A_u(x)+O(\xi x^2)$, by the determinant; and its eigenline
+angle is $O(\sqrt\tau c|x|)$. Spectral interpolation of the
+logarithm gives
+
+$$
+\begin{aligned}
+|(J_x)_{00}|&\le C\tau\xi x^2(1+|\log\tau|),\\
+|(J_x)_{11}|&\le C\xi x^2+C\tau\xi x^2(1+|\log\tau|),\\
+|(J_x)_{01}|&\le C\sqrt\tau c|x|(1+|\log\tau|).
+\tag{587.1}
+\end{aligned}
+$$
+
+In the second line the low-eigenvalue logarithm changes by
+$O(\xi x^2)$; a factor $|\log\tau|$ occurs only with the
+small eigenline rotation. This distinction avoids a spurious
+large unweighted logarithm.
+
+Multiply by $X_{00}=O(p)$, $X_{11}=O(1)$,
+$X_{01}=O(c)$ and use (585.3) and
+$|(A_v(x)-B_x)\log B_x|\le Cx^2$. Since
+$\sqrt\tau(1+|\log\tau|)$ is bounded, (585.1) gives
+
+$$
+|G(x)|\le C\xi|x|(1+|\log p|),\qquad
+|bG(ar/b)|\le Ca\xi(1+|\log p|)=o(aw).
+\tag{587.2}
+$$
+
+The final step uses $\xi/w\le C(\tau+B)$,
+$B=o(p)$ and $\tau|\log p|\to0$.
+Thus the common error is relative to the possibly arbitrarily
+small $w$. An absolute $O(\sqrt\tau)$ estimate would not
+justify division by $w$ when $d\to0$.
+
+For the norm, let $E_c=X_c-K_cP_cK_c^*$. The exact root formula
+(580.3) has denominator uniformly bounded below on this compact
+interval. Its diagonal differences from $K_{\rm cl}$ are
+$O(\xi x^2)$, with $x$ derivatives $O(\xi|x|)$;
+its off-diagonal entries and their derivatives are respectively
+$O(c|x|)$ and $O(c)$, uniformly in $\tau$. The same entrywise
+calculation gives
+$\|\partial_x(E_c-E_{\rm cl})\|_1\le Cc$.
+Both residuals vanish at $x=0$, including when $u\ne v$.
+Integration and norm Lipschitz continuity therefore give
+
+$$
+\begin{gathered}
+\|E_c(x)-E_{\rm cl}(x)\|_1\le Cc|x|,\\
+b\|E_c(ar/b)\|_1=aD_0+O(ac)
+                     =aD_0+o(a\sqrt w).
+\tag{587.3}
+\end{gathered}
+$$
+
+Here $E_{\rm cl}(x)=\operatorname{diag}(0,s^2t(v-u)x)$, and
+$c/\sqrt w\le C\sqrt{\tau+B}\to0$.
+Equations (586.7) and (587.2) already prove the loss expansion
+in (583.7).
+
+## 588. Rare ordinary norm without an absolute small-pivot error
+
+Put $U_T=\sqrt T$. The positive two-dimensional root identity gives
+
+$$
+\begin{gathered}
+K_c(-r)=U_T\operatorname{diag}
+       \bigl(\sqrt{\tau/(1-\tau)},1\bigr),\\
+|(U_T)_{01}|^2=\frac{dz}{d+A+2\sqrt{dF_0}}
+            =\frac d{1+d}(1+o(1))=w(1+o(1)),\\
+\|U_Te_1\|^2=A.
+\tag{588.1}
+\end{gathered}
+$$
+
+The relative error is uniform in $d$, since
+$2\sqrt{dF_0}/(d+A)=O(\sqrt{F_0})$.
+Write the columns of $K_c(-r)$ as $f_0,f_1$.
+Exactly $\|f_0\|^2=B$, $f_1=U_Te_1$ and
+$\|f_1\|^2=A$. The $f_0f_0^*$ term in $K_cP_cK_c^*$
+has norm $pB$, and the cross term has norm at most
+$2cs\sqrt{BA}=O(B)$. Also
+
+$$
+\|X_c(-r)-s^2Ve_1e_1^*\|_1\le C(c+pB).
+\tag{588.2}
+$$
+
+All these errors are $o(\sqrt w)$:
+$c/\sqrt w\le C\sqrt{\tau+B}\to0$ and
+$pB/\sqrt w\to0$.
+The remaining matrix $Ve_1e_1^*-f_1f_1^*$ has trace $V-A$
+and determinant $-V|(U_T)_{01}|^2<0$, so its trace norm is
+exactly
+
+$$
+\sqrt{(V-A)^2+4V|(U_T)_{01}|^2}.
+\tag{588.3}
+$$
+
+Multiplying by $s^2$, applying (588.1) and recalling
+$D_0=s^2|V-A|$ proves
+
+$$
+\|E_c(-r)\|_1
+ =\sqrt{D_0^2+4w}+o(D_0+\sqrt w).
+\tag{588.4}
+$$
+
+Together with (587.3) this proves the norm expansion in (583.7).
+No absolute error independent of $w$ has been divided by a
+vanishing rare weight.
+
+## 589. Uniform collapse, the necessary extra logarithm and attained eight
+
+Since $pB/w=o(1)$, $j\le H$ and $L\to\infty$, the loss formula
+(583.7) implies
+$\Delta=\Delta_{\rm cl}+awH(1+o(1))$. In conjunction with
+(585.5), for equal as well as unequal $u,v$ this gives
+
+$$
+\Delta=a(D_0^2/2+wH)(1+o(1))>0.
+\tag{589.1}
+$$
+
+From the norm expansion,
+$N\le2a(D_0+\sqrt w)(1+o(1))$. Weighted Cauchy–Schwarz yields
+
+$$
+(D_0+\sqrt w)^2
+ \le(D_0^2/2+wH)(2+1/H),
+\tag{589.2}
+$$
+
+which proves $N^2/\Delta\le(8+o(1))a\to0$.
+The rare norm is eventually positive by (588.4), so the score is
+strictly positive too.
+
+If $D_0=o(\sqrt w)$, in particular if $u=v$, the sharper result is
+
+$$
+\frac{N^2}{\Delta}\sim\frac{4a}{H},\qquad
+H=\log(1/F_0)+\log_+(1/\ell)+o(1).
+\tag{589.3}
+$$
+
+The replacement of $j$ by $\log_+(1/\ell)$ costs $o(1)$,
+because $d=(1-\tau)\ell$ and the positive-part function is
+Lipschitz. If $\ell$ stays in a fixed positive compact interval,
+then
+
+$$
+\Delta=awL+O(a),\qquad
+\frac Na=2\sqrt{\frac{\ell}{1+\ell}}+o(1),\qquad
+\frac{N^2}{\Delta}\sim\frac{4a}{L}.
+\tag{589.4}
+$$
+
+If $\ell\to\infty$, the same loss and score conclusions hold and
+$w\to1$, $N/a\to2$. More generally (589.3) holds whenever
+$\ell$ is bounded away from zero, since $D_0\to0$.
+
+The extra small-pivot logarithm is necessary. Take $u=v=0$,
+$a=t\to0$, $\tau_0=(ta)^{12}$, and prescribe
+
+$$
+B=\tau_0e^{-1/a},\quad r=1-B,\quad \tau=(tar)^{12},\quad
+F_0=e^{-1/\sqrt a},\quad z=1-F_0,\quad
+k^2=\frac{Bz}{pr^2}.
+\tag{589.5}
+$$
+
+These are faithful physical points with $0<k<1$ eventually.
+Here $\ell\sim e^{-1/a}$, $j=a^{-1}+o(1)$ and $L=a^{-1/2}$.
+Consequently
+
+$$
+\frac{N^2/\Delta}{4a/L}\sim\frac{L}{L+j}\longrightarrow0.
+\tag{589.6}
+$$
+
+Thus the compact-pivot equivalent $4a/L$ cannot be asserted at
+arbitrary small pivots, even for equal $u,v$.
+
+For attained eight, fix any unequal $u,v$, put $a=t\to0$,
+$\tau_0=(ta)^{12}$, and take
+
+$$
+\begin{gathered}
+B=\tau_0e^{-1/t^4},\quad r=1-B,\quad \tau=(tar)^{12},\\
+F_0=e^{-1/t},\quad z=1-tu r-F_0,\quad
+k^2=\frac{Bz}{pr^2}.
+\tag{589.7}
+\end{gathered}
+$$
+
+Eventually $z>0$, $0<k<1$, and the actual rare Schur
+complement is exactly the displayed $F_0>0$; all other
+determinants are positive. Further,
+$w\sim e^{-1/t^4}$, $H=t^{-4}+t^{-1}+o(1)$, so
+$wH=o(p)$, whereas $D_0^2\sim p(v-u)^2$. Hence
+
+$$
+N\sim2aD_0,\qquad
+\Delta\sim\tfrac a2D_0^2,\qquad
+\frac{N^2}{\Delta}\sim8a.
+\tag{589.8}
+$$
+
+This is asymptotic attainment of the coefficient eight in the
+vanishing score bound, not a finite-point score of eight or an
+above-six example. It also shows why a bound of order $a/L$
+cannot cover all unequal-$u,v$ small-pivot paths: on (589.7) the
+ratio to $a/L$ diverges.
+
+## 590. Independent audit, provenance and acceptance scope
+
+The audited source is crossdomain-dec06-round5/petz-schur/proof.txt,
+SHA-256 e1b7cb8ea197b5cf7e0a1578f1443c5be48502809a9384c26e0b0be19f053402,
+relative to the research workspace crossdomain-open-anchor-01a1da1d.
+Its comparable-pivot predecessor is
+wu-warm-coherence-20261206/round4/petz-comparable-pivot-schur-edge.txt,
+SHA-256 3d62beb4308defeba478b037d6f20303c3e9d5ab7085a218be4e77573a7cc47c;
+the companion positive-pivot crossover note has SHA-256
+d8dbd3f20b03f6bfcfbc5c1dd991a2c12762f89375e0e3c4ffc96ec483a24b3a.
+The supplied proof is the source of the unrestricted-pivot extension,
+the additional logarithm, the chemical-baseline comparison and both
+example paths. This append independently checked their algebra and
+uniform errors, and provides their complete analytic justification
+in the continuation's notation. It confirms the source conclusions
+under exactly (583.1).
+
+At the exact main pin stated in §583, repository-first inspection
+read PetzPhysicalQubitRoot.lean, PetzPhysicalFirstVariation.lean,
+PetzTwoFlagContraction.lean and PetzQubitBoundaryEstimates.lean in
+D5/S3/Quantum/Recovery. The positive two-dimensional root identity
+underlying normalizedRoot_formula and the physical_firstVariation
+declaration provide existing related machinery; the inspected
+declarations do not state Theorem 583.1. The physical family,
+marginal identities, finite-reference loss and chemical subtraction
+are reused from Theory §§558–559 and §§574–582. All source claims
+refer to the specified exact revision blobs, independently of later
+shared-checkout HEADs. This is not an exhaustive library or external
+literature priority claim.
+
+Fresh independent direct arithmetic checked 26 actual physical
+two-by-two cases: 18 cases across small, comparable and large pivots
+with three unequal rate pairs for $a,t$ and equal or unequal
+$u,v$; two cases with opposite orderings of the pivot and Schur
+logarithms; three points on (589.5); and three on the exact
+exponential path (589.7). Precision ranged from 420 to 2005 decimal
+digits. Checks included both retained and environmental marginals,
+determinants, $K_c^*K_c=M_c$, $\operatorname{Tr}Y=1$, the true
+relative-entropy difference, the unequal-$u,v$ subtraction,
+the actual eigenweight, the exact rare logarithm identity and the
+rank-one residual norm formula. The largest checked normalized
+identity error was below $4.1\times10^{-203}$. The native
+diagnostic command exited with code zero; its actual terminal log
+and structured result accompany the append package.
+
+These finite diagnostics support the algebra and sampled behavior;
+the unrestricted limits and asymptotic attainment rely on
+§§584–589, not sampling. This is an ordinary analytic proof, without
+a Lean, kernel or official-acceptance claim. The package was
+prepared read-only against both repositories, without a build,
+Git mutation, worktree creation or publication.
+
+The result closes the full Schur edge (583.1), including its
+escaping-pivot limits. It does not close $z\to0$ with arbitrary
+unequal $u,v$, other moving-$k$ regimes away from this edge,
+noncommuting environmental directions, $Z\ne0$, other reference
+schedules, finite-point optimal constants, or unrestricted $C(2)$.
+Earlier source-family attribution remains in force.
+
+## 追加锚（本行以下为增补区）

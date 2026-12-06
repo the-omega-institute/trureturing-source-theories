@@ -1,0 +1,102 @@
+## 589. Uniform collapse, the necessary extra logarithm and attained eight
+
+Since $pB/w=o(1)$, $j\le H$ and $L\to\infty$, the loss formula
+(583.7) implies
+$\Delta=\Delta_{\rm cl}+awH(1+o(1))$. In conjunction with
+(585.5), for equal as well as unequal $u,v$ this gives
+
+$$
+\Delta=a(D_0^2/2+wH)(1+o(1))>0.
+\tag{589.1}
+$$
+
+From the norm expansion,
+$N\le2a(D_0+\sqrt w)(1+o(1))$. Weighted Cauchy–Schwarz yields
+
+$$
+(D_0+\sqrt w)^2
+ \le(D_0^2/2+wH)(2+1/H),
+\tag{589.2}
+$$
+
+which proves $N^2/\Delta\le(8+o(1))a\to0$.
+The rare norm is eventually positive by (588.4), so the score is
+strictly positive too.
+
+If $D_0=o(\sqrt w)$, in particular if $u=v$, the sharper result is
+
+$$
+\frac{N^2}{\Delta}\sim\frac{4a}{H},\qquad
+H=\log(1/F_0)+\log_+(1/\ell)+o(1).
+\tag{589.3}
+$$
+
+The replacement of $j$ by $\log_+(1/\ell)$ costs $o(1)$,
+because $d=(1-\tau)\ell$ and the positive-part function is
+Lipschitz. If $\ell$ stays in a fixed positive compact interval,
+then
+
+$$
+\Delta=awL+O(a),\qquad
+\frac Na=2\sqrt{\frac{\ell}{1+\ell}}+o(1),\qquad
+\frac{N^2}{\Delta}\sim\frac{4a}{L}.
+\tag{589.4}
+$$
+
+If $\ell\to\infty$, the same loss and score conclusions hold and
+$w\to1$, $N/a\to2$. More generally (589.3) holds whenever
+$\ell$ is bounded away from zero, since $D_0\to0$.
+
+The extra small-pivot logarithm is necessary. Take $u=v=0$,
+$a=t\to0$, $\tau_0=(ta)^{12}$, and prescribe
+
+$$
+B=\tau_0e^{-1/a},\quad r=1-B,\quad \tau=(tar)^{12},\quad
+F_0=e^{-1/\sqrt a},\quad z=1-F_0,\quad
+k^2=\frac{Bz}{pr^2}.
+\tag{589.5}
+$$
+
+These are faithful physical points with $0<k<1$ eventually.
+Here $\ell\sim e^{-1/a}$, $j=a^{-1}+o(1)$ and $L=a^{-1/2}$.
+Consequently
+
+$$
+\frac{N^2/\Delta}{4a/L}\sim\frac{L}{L+j}\longrightarrow0.
+\tag{589.6}
+$$
+
+Thus the compact-pivot equivalent $4a/L$ cannot be asserted at
+arbitrary small pivots, even for equal $u,v$.
+
+For attained eight, fix any unequal $u,v$, put $a=t\to0$,
+$\tau_0=(ta)^{12}$, and take
+
+$$
+\begin{gathered}
+B=\tau_0e^{-1/t^4},\quad r=1-B,\quad \tau=(tar)^{12},\\
+F_0=e^{-1/t},\quad z=1-tu r-F_0,\quad
+k^2=\frac{Bz}{pr^2}.
+\tag{589.7}
+\end{gathered}
+$$
+
+Eventually $z>0$, $0<k<1$, and the actual rare Schur
+complement is exactly the displayed $F_0>0$; all other
+determinants are positive. Further,
+$w\sim e^{-1/t^4}$, $H=t^{-4}+t^{-1}+o(1)$, so
+$wH=o(p)$, whereas $D_0^2\sim p(v-u)^2$. Hence
+
+$$
+N\sim2aD_0,\qquad
+\Delta\sim\tfrac a2D_0^2,\qquad
+\frac{N^2}{\Delta}\sim8a.
+\tag{589.8}
+$$
+
+This is asymptotic attainment of the coefficient eight in the
+vanishing score bound, not a finite-point score of eight or an
+above-six example. It also shows why a bound of order $a/L$
+cannot cover all unequal-$u,v$ small-pivot paths: on (589.7) the
+ratio to $a/L$ diverges.
+

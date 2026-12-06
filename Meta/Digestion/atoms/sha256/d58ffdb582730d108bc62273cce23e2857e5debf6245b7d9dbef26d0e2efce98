@@ -1,0 +1,89 @@
+## 585. Exact chemical subtraction and a stronger source-entropy estimate
+
+At $c=0$,
+$X_{\rm cl}(x)=\operatorname{diag}(pB_x,s^2A_v(x))$,
+$S_{\rm cl}(x)=\operatorname{diag}((1-\tau)B_x,\tau A_u(x))$
+and $K_{\rm cl}(x)=\operatorname{diag}(\sqrt{B_x},\sqrt{A_u(x)})$.
+Diagonal evaluation and $\sum a_jx_j=0$ give (583.6), including
+the factor two in the unhalved norm.
+
+Let $H_c(x)=\operatorname{Tr}X_c(x)\log X_c(x)$,
+$\delta H(x)=H_c(x)-H_{\rm cl}(x)$,
+$J_x=\log S_c(x)-\log S_{\rm cl}(x)$, and use the exact block
+loss $\Psi_c$ of (574.5). The identity (577.4) extends to unequal
+$u,v$ without changing its form except for $A_v$:
+
+$$
+\begin{aligned}
+G(x)&:=\Psi_c(x)-\Psi_{\rm cl}(x)\\
+ &=\delta H(x)-\delta H(0)
+   -\xi(A_v(x)-B_x)\log B_x-\operatorname{Tr}X_c(x)J_x,\\
+\Delta-\Delta_{\rm cl}&=aG(-r)+bG(ar/b).
+\tag{585.1}
+\end{aligned}
+$$
+
+This is an exact subtraction, with the retained-marginal logarithms
+included; it does not impose $u=v$.
+
+Uniformly for $-r\le x\le1/2$,
+
+$$
+|\delta H(x)|\le C\xi(1+|\log p|).
+\tag{585.2}
+$$
+
+On $|x|\le1/2$ one also has the difference bound
+
+$$
+|\delta H(x)-\delta H(0)|
+ \le C\xi|x|(1+|\log p|).
+\tag{585.3}
+$$
+
+To prove them, interpolate $\xi$ by $y\in[0,\xi]$, replacing
+the source off-diagonal by $sA_v(x)\sqrt y$. The trace and
+determinant are
+
+$$
+pB_x+s^2A_v(x)+y(A_v(x)-B_x),\qquad
+(p-y)s^2B_xA_v(x).
+\tag{585.4}
+$$
+
+Eventually $\xi\le p/2$. The high root has a fixed positive floor
+and gap, and its $y$ derivative is $O(1)$. The low root is
+comparable to $pB_x$, and its $y$ derivative is $O(B_x)$, by
+dividing the determinant by the high root. Thus the entropy
+derivative is bounded by
+$C[1+B_x|\log(pB_x)|]\le C(1+|\log p|)$.
+Integration proves (585.2), retaining the small factor $B_x$
+that removes an otherwise unnecessary $|\log B_x|$.
+
+On the compact $x$ interval, the low-root $x$ derivative is
+$O(p)$, its mixed $x,y$ derivative is $O(1)$, and all pivots
+are bounded below before the factor $p$. Differentiating the
+entropy derivative therefore gives the same
+$C(1+|\log p|)$ bound. Integrating first in $y$, then from
+zero to $x$, proves (585.3). Trace and determinant make these
+derivatives regular at $y=0$; no differentiation of $\sqrt y$
+at zero is required.
+
+For later use set $g(q)=q\log q-q+1$. Since
+$\sum a_j(A_v(x_j)-A_u(x_j))=0$,
+
+$$
+\begin{aligned}
+\Delta_{\rm cl}
+ &=s^2\sum_j a_jA_u(x_j)
+            g\!\left(\frac{A_v(x_j)}{A_u(x_j)}\right)\\
+ &=\frac{s^2p(v-u)^2ar^2}{2b}(1+O(t))
+  =\tfrac a2D_0^2(1+o(1))\quad(u\ne v).
+\tag{585.5}
+\end{aligned}
+$$
+
+Here $g(1+h)=h^2(1+O(h))/2$ and
+$\sum a_jx_j^2=ar^2/b$. If $u=v$, both the chemical loss and
+the commuting residual vanish exactly.
+
