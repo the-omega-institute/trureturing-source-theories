@@ -1,0 +1,21 @@
+**Lemma 126.2 (Probe domination at every horizon).** Every reachable row has spread less than $17$. On these rows,
+
+$$
+F_{p_i}(A)=(A_i-32+u_i)\mathbf1\le F_I(A)
+\tag{126.4}
+$$
+
+coordinatewise. Consequently the eight-letter and five-move horizon maxima agree at every $n$.
+
+*Proof.* For any move and any input row, the difference of two column minima is bounded by the largest rowwise difference of the corresponding entries. Here the fees lie in $[0,15]$ and each shift magnitude is less than one, so this bound is less than $17$. Common rewards cancel. A probe has identical columns. Every competing source $k\ne i$ for probe $p_i$ exceeds the designated source by $A_k-A_i+33>16$, proving its exact readout. Since
+
+$$
+A_i-32+u_i\le\min A+17-32+u_i\le\min A+r_I
+\le F_I(A)_j,
+\tag{126.5}
+$$
+
+the domination follows. Replacing a probe by the actual idle edge raises every endpoint score, and min-plus monotonicity propagates this through the common suffix. Repeating the replacement proves equality of the two horizon maxima. All intermediate words are legal and all Bob terminal states remain present. $\square$
+
+For the five moves, $D_0=0$ and $D_1=D_2=5\beta+1<4$. Thus the sufficient switching threshold is less than $8$, whereas every physical fee is at least $10$. Theorem 125.1 applies with the uniform discrepancy bound $4$, independently of the five rewards. The fixed unequal matrix of Continuation I §66 is one specialization; independent per-letter fees are also allowed here.
+

@@ -1,0 +1,12 @@
+**Corollary 125.2 (A finite exact upper certificate).** The dual LP is
+
+$$
+\min\lambda,\qquad \alpha_j\ge0,\quad \sum_j\alpha_j=1,\qquad
+\lambda\ge r_a+\sum_j\alpha_jq_j(a)\quad\text{for every }a.
+\tag{125.9}
+$$
+
+Its optimum is $L$ and has a solution in $K$. Every feasible pair gives $W(w)\le |w|\lambda$ for every original word.
+
+*Proof.* Finite LP duality gives equality of the optima and an optimal field-valued solution. Directly, the minimum of Bob's constant-state path costs is at most their $\alpha$-weighted average, which is at most $|w|\lambda$. The matching lower certificate is the event schedule and (125.8), rather than an assumed finite exact quotient of all projective rows. $\square$
+

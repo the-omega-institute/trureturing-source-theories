@@ -1389,3 +1389,321 @@ The local run passed 64 horizon maxima, 5,150 word checks (3,110 containing pois
 The finite replay corroborates the identities; the proofs establish the universal statements. Lean verification and Blueprint coverage are outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 125. Exact occupation values when every physical switch is expensive
+
+This batch continues §124 of this volume at Theory revision `ce715f744f469326e01f7426e0b5ab824f28a81f`; its native-library reference is main revision `b7e2e8f22ff7b502289e8498361ce77b7ff98afd`. Sections 125–128 extend the supplied-structure exact classes, and §129 draws consequences of the original volume's existing Theorem 22.1. No earlier manuscript bytes or claims are changed. The objective remains Meyerovitch–Young's offline maximum over an entire Alice word, followed by the minimum over an entire Bob walk with both Bob endpoints free. Throughout, $K=\mathbb Q(\sqrt2)$ has its positive real embedding.
+
+**Theorem 125.1 (Large-fee occupation LP, including the boundary).** Alice has one vertex with $m\ge1$ distinguished loops; Bob has $d\ge1$ vertices and every directed edge, including loops. Suppose the actual payoff matrices are
+
+$$
+P_a(i,j)=r_a+c_a(i,j)+q_j(a),\qquad
+c_a(i,i)=0,\qquad c_a(i,j)\ge\kappa\quad(i\ne j),
+\tag{125.1}
+$$
+
+with all displayed data in $K$. Define
+
+$$
+D_j=m\max_a|q_j(a)|+\sum_a|q_j(a)|,\qquad
+D=\max_jD_j,\qquad
+D_r=m\max_a|r_a|+\sum_a|r_a|.
+\tag{125.2}
+$$
+
+If $\kappa\ge2D$, the original value is exactly
+
+$$
+L=\max_{p\in\Delta_m}\left(\sum_a p_ar_a+\min_j\sum_a p_aq_j(a)\right).
+\tag{125.3}
+$$
+
+It belongs to $K$ and is computable by a finite LP over $K$. If $A_n=\max_{|w|=n}W(w)$, then
+
+$$
+nL-D_r-2D\le A_n\le nL\qquad(n\ge0).
+\tag{125.4}
+$$
+
+An optimal infinite original Alice word is computable. If an optimal distribution $p$ is rational, one can choose this word periodic. Equality and both closed comparisons to every supplied $z\in K$ terminate. The off-diagonal fees may vary independently with the letter, source and destination.
+
+*Proof.* Bob may stay at any fixed state $j$. For a word of empirical distribution $p$, this legal path gives
+
+$$
+W(w)\le |w|\left(\sum_a p_ar_a+\min_j\sum_a p_aq_j(a)\right)\le |w|L.
+\tag{125.5}
+$$
+
+Introduce $z$ with $z\le\sum_a p_aq_j(a)$ for every $j$ and maximize $\sum_a p_ar_a+z$. Restricting $z$ between the smallest and largest of the finitely many $q_j(a)$ retains an optimum and makes a compact polytope over $K$. A maximizing vertex has coordinates in $K$, by exact linear algebra. Thus a maximizing $p\in K^m$ is computable without exchanging the two players' quantifiers.
+
+For each $a$ with $p_a>0$, merge the event times $k/p_a$, $k=1,2,\ldots$, breaking equal times by a fixed order of the physical letters. Emit the corresponding letter. At the $n$th event time $t_n$, let $N_a(n)$ count its emitted occurrences. Partly processed ties are included in
+
+$$
+e_a(n)=p_at_n-N_a(n)\in[0,1],\qquad
+t_n-n=\sum_a e_a(n)\in[0,m].
+\tag{125.6}
+$$
+
+For $p_a=0$ set $e_a=0$, and at $n=0$ set $t_0=0$. A processed stream has count $\lfloor p_at_n\rfloor$; an unprocessed stream tied at that time has count $p_at_n-1$. These facts prove (125.6), also when several events coincide.
+
+Put $\mu_j=\sum_a p_aq_j(a)$ and $S_j(n)=\sum_a N_a(n)q_j(a)$. Then
+
+$$
+S_j(n)-n\mu_j=(t_n-n)\mu_j-\sum_a e_a(n)q_j(a),\qquad
+|S_j(n)-n\mu_j|\le D_j.
+\tag{125.7}
+$$
+
+Subtracting two prefix estimates bounds the $q_j$-sum on every interval of length $\ell$ below by $\ell\mu_j-2D$. For any actual Bob walk, let $s$ count its off-diagonal transitions. Its destination-state sequence has at most $s+1$ constant intervals, including the possibility that its first transition switches. Summing their bounds and its actual fees gives
+
+$$
+\begin{aligned}
+\operatorname{cost}(w,q)
+&\ge\sum_{t=1}^n r_{a_t}+n\min_j\mu_j-2D(s+1)+\kappa s\\
+&\ge\sum_{t=1}^n r_{a_t}+n\min_j\mu_j-2D.
+\end{aligned}
+\tag{125.8}
+$$
+
+This holds for every starting state, terminal state and complete Bob path against this single fixed Alice word, hence for their offline minimum. The same event-count calculation for $r_a$ bounds $|\sum_t r_{a_t}-n\sum_a p_ar_a|$ by $D_r$. This proves (125.4), the limit $V=L$, and attainment by this event word. Event order is decidable in $K$. If $Np_a$ are integers, translation of event time by $N$ repeats the same ordered list of $N$ events, including the tie rule; the emitted word is periodic. Exact field arithmetic and order decide the stated comparisons. $\square$
+
+**Corollary 125.2 (A finite exact upper certificate).** The dual LP is
+
+$$
+\min\lambda,\qquad \alpha_j\ge0,\quad \sum_j\alpha_j=1,\qquad
+\lambda\ge r_a+\sum_j\alpha_jq_j(a)\quad\text{for every }a.
+\tag{125.9}
+$$
+
+Its optimum is $L$ and has a solution in $K$. Every feasible pair gives $W(w)\le |w|\lambda$ for every original word.
+
+*Proof.* Finite LP duality gives equality of the optima and an optimal field-valued solution. Directly, the minimum of Bob's constant-state path costs is at most their $\alpha$-weighted average, which is at most $|w|\lambda$. The matching lower certificate is the event schedule and (125.8), rather than an assumed finite exact quotient of all projective rows. $\square$
+
+## 126. A complete three-state class with five independent rewards and three probes
+
+**Definition 126.1 (Physical matrices).** Put $\theta=\sqrt2-1$ and $\beta=1-\theta=2-\sqrt2$. The five move letters $I,X^+,X^-,Y^+,Y^-$ have destination shifts
+
+$$
+\begin{array}{c|ccccc}
+a&I&X^+&X^-&Y^+&Y^-\\\hline
+q(a)&(0,0,0)&(0,\theta,0)&(0,-\beta,0)&(0,0,\theta)&(0,0,-\beta).
+\end{array}
+\tag{126.1}
+$$
+
+For each letter independently choose all six off-diagonal fees $c_a(i,j)\in K\cap[10,15]$, with $c_a(i,i)=0$, and choose arbitrary common rewards $r_a\in K$. Define all nine physical entries by $M_a(i,j)=r_a+c_a(i,j)+q_j(a)$. Add three probe letters with rewards $u_i\in K$ satisfying $u_i\le r_I+15$ and matrices
+
+$$
+M_{p_i}(k,j)=
+\begin{cases}u_i-32,&k=i,\\u_i+1,&k\ne i.\end{cases}
+\tag{126.2}
+$$
+
+Alice has these eight distinct loops on one vertex. Bob is the complete three-state graph with loops. Both physical graphs are primitive. Starting from $A(\varepsilon)=(0,0,0)$, use
+
+$$
+F_a(A)_j=\min_i(A_i+M_a(i,j)),\qquad
+A(wa)=F_a(A(w)),\qquad W(w)=\min_jA_j(w).
+\tag{126.3}
+$$
+
+Splitting actual Bob paths at the last edge proves this recurrence, with both endpoints free.
+
+**Lemma 126.2 (Probe domination at every horizon).** Every reachable row has spread less than $17$. On these rows,
+
+$$
+F_{p_i}(A)=(A_i-32+u_i)\mathbf1\le F_I(A)
+\tag{126.4}
+$$
+
+coordinatewise. Consequently the eight-letter and five-move horizon maxima agree at every $n$.
+
+*Proof.* For any move and any input row, the difference of two column minima is bounded by the largest rowwise difference of the corresponding entries. Here the fees lie in $[0,15]$ and each shift magnitude is less than one, so this bound is less than $17$. Common rewards cancel. A probe has identical columns. Every competing source $k\ne i$ for probe $p_i$ exceeds the designated source by $A_k-A_i+33>16$, proving its exact readout. Since
+
+$$
+A_i-32+u_i\le\min A+17-32+u_i\le\min A+r_I
+\le F_I(A)_j,
+\tag{126.5}
+$$
+
+the domination follows. Replacing a probe by the actual idle edge raises every endpoint score, and min-plus monotonicity propagates this through the common suffix. Repeating the replacement proves equality of the two horizon maxima. All intermediate words are legal and all Bob terminal states remain present. $\square$
+
+For the five moves, $D_0=0$ and $D_1=D_2=5\beta+1<4$. Thus the sufficient switching threshold is less than $8$, whereas every physical fee is at least $10$. Theorem 125.1 applies with the uniform discrepancy bound $4$, independently of the five rewards. The fixed unequal matrix of Continuation I §66 is one specialization; independent per-letter fees are also allowed here.
+
+## 127. Eight exact expressions and a complete test for periodic attainment
+
+Write $(r_0,r_+,r_-,s_+,s_-)$ for the five move rewards. Define
+
+$$
+\begin{aligned}
+L_0&=r_0,& L_{X+}&=r_+,&L_{X-}&=r_--\beta,\\
+L_{Y+}&=s_+,&L_{Y-}&=s_--\beta,\\
+L_{Xb}&=\beta r_++\theta r_-,&
+L_{Yb}&=\beta s_++\theta s_-,&
+L_{--}&=(r_-+s_--\beta)/2.
+\end{aligned}
+\tag{127.1}
+$$
+
+**Theorem 127.1 (All rewards, all ties).** For every game of Definition 126.1,
+
+$$
+V=\max(L_0,L_{X+},L_{X-},L_{Y+},L_{Y-},L_{Xb},L_{Yb},L_{--}).
+\tag{127.2}
+$$
+
+An eventually periodic optimizer exists if and only if
+
+$$
+V=\max(L_0,L_{X+},L_{X-},L_{Y+},L_{Y-},L_{--}).
+\tag{127.3}
+$$
+
+When it exists, a purely periodic move word of period at most two suffices. Exact output, equality, either closed threshold, and periodic attainment are finite exact tests, including all boundary ties.
+
+*Proof.* The preceding sections reduce the value to the LP
+
+$$
+\max(p\cdot r+z),\qquad p\in\Delta_5,\qquad
+z\le0,\quad z\le\mu_X:=\theta p_{X+}-\beta p_{X-},\quad
+z\le\mu_Y:=\theta p_{Y+}-\beta p_{Y-}.
+\tag{127.4}
+$$
+
+Partition the simplex according to which of $0,\mu_X,\mu_Y$ is least. The objective on each resulting polytope is affine. Its possible maximizing vertices are precisely the five pure distributions and
+
+$$
+(0,\beta,\theta,0,0),\qquad
+(0,0,0,\beta,\theta),\qquad
+(0,0,1/2,0,1/2).
+\tag{127.5}
+$$
+
+To check completeness, a point supported on two letters can be a new vertex only at a least-drift equality. On edges between opposite signs in the same coordinate this gives its balanced pair. On the $X^-,Y^-$ edge it gives equal weights. A positive-coordinate letter paired with a letter of the other coordinate has no additional interior equality that is least; idle has zero shift and yields none. A vertex with at least three positive coordinates needs both independent equalities $\mu_X=\mu_Y=0$. With three supported letters, this is impossible: nonzero balanced mass in either coordinate needs both of its signs, and with only one coordinate present the second equality is identically zero on the support. With four or more supported letters the support face has dimension at least three, so two equalities cannot isolate a vertex. This gives the list. Their least drifts are respectively $0,0,-\beta,0,-\beta,0,0,-\beta/2$, proving (127.2).
+
+The five pure distributions and the half-minus distribution are rational. Their periodic event words are the corresponding constant letter and the alternating $X^-,Y^-$ word. If any is optimal, Theorem 125.1 proves attainment.
+
+Conversely an eventually periodic move word has a rational tail distribution $p$. The constant-state bound (125.5) bounds its asymptotic rate by the objective in (127.4) at $p$. A finite prefix does not affect this rate: if two finite input rows differ by at most $C$ in sup norm, monotonicity and additive homogeneity keep every later terminal minimum within $C$.
+
+If (127.3) fails, the only optimal vertices are one or both balanced vertices in (127.5). A maximizer, on its affine partition piece, is a convex combination of its optimal vertices. Hence every optimal $p$ is a convex combination of those balanced pairs. At least one coordinate has nonzero mass and obeys
+
+$$
+p_{X-}/p_{X+}=\theta/\beta\notin\mathbb Q
+\quad\text{or}\quad
+p_{Y-}/p_{Y+}=\theta/\beta\notin\mathbb Q.
+\tag{127.6}
+$$
+
+Such a distribution is not rational, excluding a periodic tail. Replacing all probes of an eventually periodic eight-letter optimizer by idle preserves eventual periodicity and can only improve its rate; the global bound $V$ then forces equality. Thus probes cannot evade the converse. $\square$
+
+There are a constant number of field operations in these tests. In the usual rational-pair representation of $K$, exact zero tests and rational square comparisons decide order, so the bit complexity is polynomial in the supplied parameters. This is an algorithm for the displayed structural class; it does not recognize every possible reduction of an arbitrary input to that class.
+
+## 128. Two physical dense registers, aperiodic equality, and dense optimal trajectories
+
+**Proposition 128.1 (Exact accessibility and observation dimension).** For all the rewards and fees of Definition 126.1, at each length $2k$ there are $(k+1)^2$ actual prefixes with rows
+
+$$
+A(w_{k,a,b})=(R,R+\{a\theta\},R+\{b\theta\}),\qquad
+0\le a,b\le k,
+\tag{128.1}
+$$
+
+where $R$ is the sum of that word's common move rewards. Their projective union is dense in $[0,1]^2$, and their literal probe residuals are
+
+$$
+W(w_{k,a,b}p_i)-W(w_{k,a,b})=x_i-32+u_i,
+\qquad(x_1,x_2)=(\{a\theta\},\{b\theta\}).
+\tag{128.2}
+$$
+
+Exactly two real projective registers suffice and are necessary in the uniformly semialgebraic residual model of Continuation I, Theorem 66.3, with arbitrary finite control and the exact clock free. This assertion does not restrict arbitrary nonsemialgebraic encodings into one real.
+
+*Proof.* Common rewards cancel projectively. From $(R,R+x,R+y)$ in the half-open square, choose $X^+$ if $x+\theta<1$, otherwise $X^-$. The proposed diagonal output rotates $x$ modulo one; use the analogous rule for $y$. Every proposed score lies in the same interval of length one, while all off-diagonal alternatives cost at least ten before their shift. Thus these are literal column minima for arbitrary admissible fees. Take $a$ such $X$ rotations, $k-a$ idle edges, $b$ $Y$ rotations and $k-b$ idles. This proves (128.1); $W(w)=R$ and (126.4) prove (128.2). Irrational rotation gives distinct $x_0,\ldots,x_k$ and density of their union; independent choices give the square.
+
+For necessity, subtract the fixed constants $u_i-32$ from the two residual readouts. At time $2k$ their joint image must contain the Cartesian grid $S_k^2$, $|S_k|=k+1$. The proof of Theorem 66.3 gives a uniform degree $D$ such that the joint image of finitely many one-register uniformly semialgebraic readouts, at any fixed clock value, lies in the zero set of a nonzero polynomial of degree at most $D$. Such a zero set contains at most $D(k+1)$ points of $S_k^2$, whereas this grid has $(k+1)^2$. Large $k$ is a contradiction. For sufficiency, keep $z_i=A_i-A_0$ and $s=A_0$. With $v=(0,z_1,z_2)$ put $h_j=\min_i(v_i+M_a(i,j))$ and update $s'=s+h_0$, $z_i'=h_i-h_0$. Output $s+\min(0,z_1,z_2)$. These are fixed finite piecewise-affine maps on all words. $\square$
+
+The four physical coordinate increments generate $\mathbb Z[\theta]^2$: the difference of the plus and minus increment in either coordinate is one, and its plus increment is $\theta$. Every nonzero $K$-linear form has a nonzero coefficient on some coordinate, so its image of this group contains a nonzero multiple of $\mathbb Z+\theta\mathbb Z$, which is dense in $\mathbb R$. This directly proves nondiscreteness of the group image; density of its rational span alone would not imply that conclusion.
+
+For a concrete aperiodic optimizer, set $r_0=r_+=s_+=0$, $r_-=s_-=t\ge0$, and $u_i=0$. The full phase diagram is
+
+$$
+V=\max(\theta t,t-\beta/2).
+\tag{128.3}
+$$
+
+For $0<t<1/2$, both balanced vertices are optimal and all six rational candidates are strictly smaller, so no eventually periodic optimizer exists. At $t=1/2$ the alternating minus word ties and becomes optimal; for $t>1/2$ it is optimal. At $t=1/4$ the exact value is $(\sqrt2-1)/4$, and the optimal distribution $(0,\beta/2,\theta/2,\beta/2,\theta/2)$ uses both physical coordinate pairs with positive frequency.
+
+**Proposition 128.2 (An optimal word with the square in its recurrent projective closure).** Every game of Definition 126.1 has a computable optimal infinite word whose recurrent projective closure contains $[0,1]^2$. In particular, this is possible in the aperiodic regime above.
+
+*Proof.* Enumerate all pairs $(a,b)\in\mathbb N^2$ without repetitions. Let $E_j$ be probe $p_0$, followed by the preparation in (128.1), choosing $k=\max(a,b)$. Its first edge resets the incoming row to a constant, so its final projective point is the prescribed pair, regardless of its earlier history. Let $e_j=|E_j|$.
+
+Concatenate fresh prefixes $B_j$ of the optimal event word of Theorem 125.1, each followed by $E_j$. Choose their lengths $b_j$ effectively with
+
+$$
+b_j\ge j^2\left(j+1+\sum_{i=1}^{j+1}e_i\right).
+\tag{128.4}
+$$
+
+The number of event blocks, the total excursion length, and the length of the current excursion, divided by the elapsed time, all tend to zero. For times within an event block this follows from the preceding block bound; for times within $E_j$ it follows from $b_j$ and the one-step lookahead in $b_{j-1}$. Thus the assertion holds at all prefixes, rather than only excursion endpoints.
+
+For free-endpoint Bob minima, splitting any path gives $W(uv)\ge W(u)+W(v)$. Every event-block prefix of length $n$ has payoff at least $nV-C$ for one constant $C$, by (125.4). Every excursion prefix has payoff at least its length times the least physical edge cost. Superadditivity and the vanishing proportions therefore give $W(w_{[1,n]})\ge nV-o(n)$. The universal upper bound $A_n\le nV$ follows from (125.5) and probe domination. Hence this single word attains $V$ at every asymptotic horizon. Every relatively open rectangle in the square contains infinitely many of the enumerated phase pairs, by irrational rotation density, so the recurrent closure contains the full closed square. This is an existence assertion; it does not say that every optimal word has this closure. $\square$
+
+## 129. Nonrecursive precision, output-size, period, and zero-certificate barriers
+
+The input to this section is the original volume's **pre-existing Theorem 22.1**, at the pinned Theory revision. Its computable reduction from deterministic two-counter-machine halting produces primitive Alice graphs, complete nine-state Bob with loops, and a single fixed finite payoff alphabet in $K$. On this reduction image $V\in K$, $V=0$ for nonhalting and $V>0$ for halting. In the positive case the proof attains the value by a repeated legal segment, allowing a finite access prefix for a prescribed start. Positivity is r.e.-complete and zero equality is co-r.e.-complete. These are credited repository theorem inputs here, not deductions from the dense three-state example.
+
+**Corollary 129.1 (Four absence-of-computable-bound consequences).** For the fixed-alphabet reduction image just specified, with input description length $s$ in a fixed effective finite encoding, there is no:
+
+1. Total computable $B(s)$ such that every positive value of an input of length at most $s$ satisfies $V\ge2^{-B(s)}$.
+2. Total computable bound in $s$ on the coefficient bit length of the unique exact representation $V=a+b\sqrt2$, $a,b\in\mathbb Q$, using reduced rational coefficients.
+3. Total computable bound in $s$ on the shortest period of a positive-rate legal eventually periodic Alice word on positive instances, even though each positive instance has an optimal periodic tail.
+4. Sound and complete recursively enumerable finite certificate system for $V=0$ with computable verification on this promise family.
+
+*Proof.* For (1), suppose such $B$ exists and put $\delta=2^{-B(s)}$. Theorem 116.1 computes an interval $[\ell,\ell+h]$ containing $V$, with $0<h<\delta/3$. If $V=0$, its upper endpoint is at most $h$; if $V>0$, its upper endpoint is at least $\delta$. Comparing it to $\delta/2$ decides halting. The accuracy algorithm may be very expensive, but it terminates, which suffices for the contradiction.
+
+For (2), a computable coefficient-size bound yields a computably enumerable finite list of all possible coefficient pairs up to that size. Exact field comparisons find its least positive absolute represented value, and a sufficiently small positive dyadic lower bound for that number gives the forbidden bound in (1). Zero pairs are discarded. For each fixed size there really are only finitely many inputs and a positive minimum over their positive values when that set is nonempty; the obstruction is to computing a uniform bound.
+
+For (3), enumerate all positive-length legal closed Alice words up to the proposed period bound. For each period $u$, form its original min-plus product $M_u$. Every entry is finite because Bob is complete. The exact rate of its repetition is
+
+$$
+\rho(u)=\frac{1}{|u|}\min_C\frac{\operatorname{weight}_{M_u}(C)}{|C|},
+\tag{129.1}
+$$
+
+where $C$ ranges over the finitely many simple directed cycles, including loops, of the period matrix graph. Cycle deletion gives the lower bound up to a bounded simple-path remainder; following a minimum-mean cycle gives the reverse bound, with bounded unfinished-period error. All rates are in $K$. Finite access prefixes do not affect rates by sup-norm input-row comparison, and primitive Alice makes the required period reachable from a prescribed start. A positive hard instance has such a positive-rate period by Theorem 22.1. A zero instance cannot have one, since its repetition would force $V>0$. The finite search would decide halting, a contradiction. This rules out a bound on a positive witness period, hence also a bound on an optimal witness period.
+
+For (4), enumerate the proposed certificates and run their verifier. Completeness semidecides zero equality, hence nonhalting, on the reduction image. Halting is already semidecidable; dovetailing the two procedures would decide it. The same argument applies if verification is merely semidecidable, by dovetailing verifications. In particular there cannot always be a finite exact upper Bellman certificate at rate zero with computable verification on this family: there $V\le0$ is equivalent to $V=0$. $\square$
+
+For $d=9$ the accuracy graph of Theorem 116.1 still has an explicit bound polynomial in $1/h$ at fixed spread. Corollary 129.1 shows that this does not supply a computable input-size precision cutoff for all zero cases. Likewise, field membership on this promise family does not imply a recursive output-size or period bound.
+
+The comparator direction matters. This reduction has $V\ge0$ on every output, so it proves hardness of $V=0$ and $V\le0$, not undecidability of $V\ge0$. Negating all payoffs does not generally negate an offline max-min value. For lower closed thresholds, Continuation I, Corollary 62.2 already proves PSPACE completeness for binary integer payoffs and complete Bob; that is a credited lower bound for the unrestricted $K$ problem. No general lower-closed-threshold undecidability theorem is asserted here.
+
+## 130. Literature, predecessor results, and the exact scope of the additions
+
+**Sources and attribution.** Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1), give the graph conventions, the original offline objective in [equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6), the integer-payoff Theorem C, and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). The two parts of that question concern terminating exact output and universal field membership. Integer-payoff results are not extended to irrational payoffs by rational scaling. These source identifications are `literature-attested`; the new structural formulas are not attributed to that paper.
+
+Finite LP duality and vertex solutions over an ordered subfield are standard linear programming facts; see Alexander Schrijver, *Theory of Linear and Integer Programming*, Wiley, 1986. The periodic min-plus rate calculation is the standard minimum-cycle-mean principle; see Richard M. Karp, [*A characterization of the minimum cycle mean in a digraph*](https://doi.org/10.1016/0012-365X(78)90011-0), *Discrete Mathematics* 23 (1978), 309–311. Equation (129.1) also has the direct cycle-deletion proof above. Irrational rotation density is classical, and the event-time bounded-discrepancy scheduler is explicitly reused from the repository; none of these ingredients is claimed as new.
+
+Andrej Dudenhefner, [*Certified Decision Procedures for Two-Counter Machines*](https://doi.org/10.4230/LIPIcs.FSCD.2022.16), FSCD 2022, supplies the CM2 semantics and undecidability used by the repository's Theorem 22.1. The specific primitive-game compiler, fixed alphabet, nine Bob states, field-membership promise and periodic positive case are from **that repository theorem**, not from Dudenhefner. Corollary 129.1 derives new stopping and representation consequences from this credited theorem together with this volume's finite-precision theorem. It is not a new proof or formal verification of the compiler.
+
+**Repository predecessors.** Continuation I §§66–68 already contains the zero-reward three-state physical matrices, dense same-time grids, two-register observation lower bound, fixed word-threshold obstructions, and zero-reward maximizing frequency polytope. The scheduler already appears in [*Closed skew phase control*, Proposition 5.1](MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md#5-rank-four-equality-and-the-six-step-obstruction), where it is also proved insufficient for every guarded skew trajectory. Sections 125–128 use it only in a freely chosen letter schedule, with the displayed fee estimate controlling all actual Bob switches. The scheduler does not solve arbitrary guarded controllers.
+
+The existing frequency polytope of §68 concerns zero-reward ground states. It alone does not optimize five arbitrary common rewards: negative-drift pure and half-minus candidates in (127.1) are then necessary. Sections 121–124 transfer solved two-state values through a block lift; they do not give the eight-expression formula for independently rewarded five-move matrices. Sections 116–120 provide general finite precision and finite approximate upper certificates; the exact matching estimate (125.8) supplies the extra stopping argument for the present class.
+
+The pinned main sources `Q61ExactMarkedTwoState.lean`, `Q61ClosedCircleTransfer.lean`, `Q61CompactAssignmentSlack.lean`, `Q61ApproximateReturnStability.lean`, and `MeyerovitchYoungQ61DFAIntersection.lean`, under `D5/S3/Combinatorics/Graph/Walks/`, were consulted for their existing exact recurrence, transfer, stability and special-class results. Reading them is not a Lean proof of Theorem 125.1, Theorem 127.1 or Corollary 129.1. In particular, the existing raw-score stability and append inequalities agree with the elementary arguments used here; no new compiled application is claimed.
+
+**Contribution status.** The large-fee occupation theorem, all-reward eight-term evaluation, exact periodic-attainment criterion, and precision-barrier consequences are developed in the supplied research note `crossdomain-dec06-round5/q61/proof.txt` and audited here (`repo-derived`). This writer makes the group-image argument direct, gives an explicit all-prefix dense-excursion schedule, and spells out the affine-piece and comparator boundaries. The two-register necessity argument reuses Theorem 66.3 with the new residual constants removed; the old fixed word-threshold obstruction is credited at its original zero-reward specialization, not asserted for every new reward choice. No exhaustive literature novelty claim is made.
+
+The class here has complete physical three-state Bob matrices, two accessible observable dense projective coordinates, and exact equality even when optimal schedules are aperiodic. This is neither an unrestricted complete-three-state equality solver nor a proof that all primitive $K$-payoff values lie in $K$. Those broader questions, a general lower-closed-threshold undecidability result, and Lean/kernel verification of these additions remain outside the established results.
+
+## 131. Independent audit and native finite evidence
+
+**Audit provenance.** Context: `consensus-rnd:sshx`, implementation stage, 6 December 2026. A completed colleague's `../q61/proof.txt` is the mathematical source; this writer independently read the proofs, the exact pinned Theory blobs, the relevant exact pinned main sources, and Meyerovitch–Young v1. No additional worker, oracle, review vote or external dispatch was used. The mathematical audit accepts the claims with the clarifications and direct proofs supplied in §§127–130. The coefficient-group shortcut in the source note is not used as a proof. The CM2-to-game reduction remains an explicitly inherited repository theorem input.
+
+The independent checker `crossdomain-dec06-round5/q61-delivery/audit.py` uses exact rational pairs for $K$ and integer/rational square comparisons, without floating point, solver packages or build tools. It eliminates the idle variable before independently enumerating LP active sets; checks the complete eight-vertex list and arbitrary independent reward fixtures; computes actual periodic rates by min-plus period products and simple-cycle enumeration; and compares the literal recurrence to exhaustive enumeration of all Bob paths on eight-letter words through length three. It also checks extremal allowed probe rewards, coordinatewise idle domination, complete probe replacement, and the physical same-time grids with rewards and per-letter unequal fees.
+
+Separate fixtures test Theorem 125.1 at the inclusive boundary $\kappa=2D$, with two Bob states, nonzero rewards, positive and negative destination shifts, rational and irrational event frequencies, partly processed event ties, zero-frequency letters, interval discrepancies, and exhaustive short Bob paths. The example's periods through length three have strictly smaller rate than $\theta/4$, while its boundary $t=1/2$ has the asserted optimal period two. These finite checks corroborate the proofs; short-period enumeration does not prove the infinite nonattainment assertion, and no finite enumeration verifies the undecidability theorem.
+
+`verification.json` records exact source and append fingerprints, check counts and actual observed checkout heads. The immutable source objects are Theory `ce715f744f469326e01f7426e0b5ab824f28a81f` and main `b7e2e8f22ff7b502289e8498361ce77b7ff98afd`, even if a shared checkout head moves. The independently retrieved primary HTML has 676,204 bytes and SHA-256 `584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543`. `native-terminal-result.txt` retains native stdout/stderr and `native-terminal.json` the actual process exit status. The delivered `append.txt` begins at §125, numbers every new section consecutively through §131, and ends with the exact appendix anchor below. All repository access for this delivery was read-only. No build, worktree, Git write, ingestion or publication was performed.
+
+## 追加锚（本行以下为增补区）

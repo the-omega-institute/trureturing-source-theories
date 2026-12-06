@@ -1,0 +1,4 @@
+## 125. Exact occupation values when every physical switch is expensive
+
+This batch continues §124 of this volume at Theory revision `ce715f744f469326e01f7426e0b5ab824f28a81f`; its native-library reference is main revision `b7e2e8f22ff7b502289e8498361ce77b7ff98afd`. Sections 125–128 extend the supplied-structure exact classes, and §129 draws consequences of the original volume's existing Theorem 22.1. No earlier manuscript bytes or claims are changed. The objective remains Meyerovitch–Young's offline maximum over an entire Alice word, followed by the minimum over an entire Bob walk with both Bob endpoints free. Throughout, $K=\mathbb Q(\sqrt2)$ has its positive real embedding.
+

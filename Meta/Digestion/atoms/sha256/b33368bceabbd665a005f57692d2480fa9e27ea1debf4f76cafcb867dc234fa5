@@ -1,0 +1,73 @@
+**Theorem 125.1 (Large-fee occupation LP, including the boundary).** Alice has one vertex with $m\ge1$ distinguished loops; Bob has $d\ge1$ vertices and every directed edge, including loops. Suppose the actual payoff matrices are
+
+$$
+P_a(i,j)=r_a+c_a(i,j)+q_j(a),\qquad
+c_a(i,i)=0,\qquad c_a(i,j)\ge\kappa\quad(i\ne j),
+\tag{125.1}
+$$
+
+with all displayed data in $K$. Define
+
+$$
+D_j=m\max_a|q_j(a)|+\sum_a|q_j(a)|,\qquad
+D=\max_jD_j,\qquad
+D_r=m\max_a|r_a|+\sum_a|r_a|.
+\tag{125.2}
+$$
+
+If $\kappa\ge2D$, the original value is exactly
+
+$$
+L=\max_{p\in\Delta_m}\left(\sum_a p_ar_a+\min_j\sum_a p_aq_j(a)\right).
+\tag{125.3}
+$$
+
+It belongs to $K$ and is computable by a finite LP over $K$. If $A_n=\max_{|w|=n}W(w)$, then
+
+$$
+nL-D_r-2D\le A_n\le nL\qquad(n\ge0).
+\tag{125.4}
+$$
+
+An optimal infinite original Alice word is computable. If an optimal distribution $p$ is rational, one can choose this word periodic. Equality and both closed comparisons to every supplied $z\in K$ terminate. The off-diagonal fees may vary independently with the letter, source and destination.
+
+*Proof.* Bob may stay at any fixed state $j$. For a word of empirical distribution $p$, this legal path gives
+
+$$
+W(w)\le |w|\left(\sum_a p_ar_a+\min_j\sum_a p_aq_j(a)\right)\le |w|L.
+\tag{125.5}
+$$
+
+Introduce $z$ with $z\le\sum_a p_aq_j(a)$ for every $j$ and maximize $\sum_a p_ar_a+z$. Restricting $z$ between the smallest and largest of the finitely many $q_j(a)$ retains an optimum and makes a compact polytope over $K$. A maximizing vertex has coordinates in $K$, by exact linear algebra. Thus a maximizing $p\in K^m$ is computable without exchanging the two players' quantifiers.
+
+For each $a$ with $p_a>0$, merge the event times $k/p_a$, $k=1,2,\ldots$, breaking equal times by a fixed order of the physical letters. Emit the corresponding letter. At the $n$th event time $t_n$, let $N_a(n)$ count its emitted occurrences. Partly processed ties are included in
+
+$$
+e_a(n)=p_at_n-N_a(n)\in[0,1],\qquad
+t_n-n=\sum_a e_a(n)\in[0,m].
+\tag{125.6}
+$$
+
+For $p_a=0$ set $e_a=0$, and at $n=0$ set $t_0=0$. A processed stream has count $\lfloor p_at_n\rfloor$; an unprocessed stream tied at that time has count $p_at_n-1$. These facts prove (125.6), also when several events coincide.
+
+Put $\mu_j=\sum_a p_aq_j(a)$ and $S_j(n)=\sum_a N_a(n)q_j(a)$. Then
+
+$$
+S_j(n)-n\mu_j=(t_n-n)\mu_j-\sum_a e_a(n)q_j(a),\qquad
+|S_j(n)-n\mu_j|\le D_j.
+\tag{125.7}
+$$
+
+Subtracting two prefix estimates bounds the $q_j$-sum on every interval of length $\ell$ below by $\ell\mu_j-2D$. For any actual Bob walk, let $s$ count its off-diagonal transitions. Its destination-state sequence has at most $s+1$ constant intervals, including the possibility that its first transition switches. Summing their bounds and its actual fees gives
+
+$$
+\begin{aligned}
+\operatorname{cost}(w,q)
+&\ge\sum_{t=1}^n r_{a_t}+n\min_j\mu_j-2D(s+1)+\kappa s\\
+&\ge\sum_{t=1}^n r_{a_t}+n\min_j\mu_j-2D.
+\end{aligned}
+\tag{125.8}
+$$
+
+This holds for every starting state, terminal state and complete Bob path against this single fixed Alice word, hence for their offline minimum. The same event-count calculation for $r_a$ bounds $|\sum_t r_{a_t}-n\sum_a p_ar_a|$ by $D_r$. This proves (125.4), the limit $V=L$, and attainment by this event word. Event order is decidable in $K$. If $Np_a$ are integers, translation of event time by $N$ repeats the same ordered list of $N$ events, including the tie rule; the emitted word is periodic. Exact field arithmetic and order decide the stated comparisons. $\square$
+

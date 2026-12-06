@@ -1,0 +1,15 @@
+**Proposition 128.2 (An optimal word with the square in its recurrent projective closure).** Every game of Definition 126.1 has a computable optimal infinite word whose recurrent projective closure contains $[0,1]^2$. In particular, this is possible in the aperiodic regime above.
+
+*Proof.* Enumerate all pairs $(a,b)\in\mathbb N^2$ without repetitions. Let $E_j$ be probe $p_0$, followed by the preparation in (128.1), choosing $k=\max(a,b)$. Its first edge resets the incoming row to a constant, so its final projective point is the prescribed pair, regardless of its earlier history. Let $e_j=|E_j|$.
+
+Concatenate fresh prefixes $B_j$ of the optimal event word of Theorem 125.1, each followed by $E_j$. Choose their lengths $b_j$ effectively with
+
+$$
+b_j\ge j^2\left(j+1+\sum_{i=1}^{j+1}e_i\right).
+\tag{128.4}
+$$
+
+The number of event blocks, the total excursion length, and the length of the current excursion, divided by the elapsed time, all tend to zero. For times within an event block this follows from the preceding block bound; for times within $E_j$ it follows from $b_j$ and the one-step lookahead in $b_{j-1}$. Thus the assertion holds at all prefixes, rather than only excursion endpoints.
+
+For free-endpoint Bob minima, splitting any path gives $W(uv)\ge W(u)+W(v)$. Every event-block prefix of length $n$ has payoff at least $nV-C$ for one constant $C$, by (125.4). Every excursion prefix has payoff at least its length times the least physical edge cost. Superadditivity and the vanishing proportions therefore give $W(w_{[1,n]})\ge nV-o(n)$. The universal upper bound $A_n\le nV$ follows from (125.5) and probe domination. Hence this single word attains $V$ at every asymptotic horizon. Every relatively open rectangle in the square contains infinitely many of the enumerated phase pairs, by irrational rotation density, so the recurrent closure contains the full closed square. This is an existence assertion; it does not say that every optimal word has this closure. $\square$
+

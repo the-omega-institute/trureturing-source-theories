@@ -1,0 +1,4 @@
+## 129. Nonrecursive precision, output-size, period, and zero-certificate barriers
+
+The input to this section is the original volume's **pre-existing Theorem 22.1**, at the pinned Theory revision. Its computable reduction from deterministic two-counter-machine halting produces primitive Alice graphs, complete nine-state Bob with loops, and a single fixed finite payoff alphabet in $K$. On this reduction image $V\in K$, $V=0$ for nonhalting and $V>0$ for halting. In the positive case the proof attains the value by a repeated legal segment, allowing a finite access prefix for a prescribed start. Positivity is r.e.-complete and zero equality is co-r.e.-complete. These are credited repository theorem inputs here, not deductions from the dense three-state example.
+

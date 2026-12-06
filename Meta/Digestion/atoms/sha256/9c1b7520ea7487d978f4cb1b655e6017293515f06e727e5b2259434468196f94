@@ -1,0 +1,28 @@
+**Definition 126.1 (Physical matrices).** Put $\theta=\sqrt2-1$ and $\beta=1-\theta=2-\sqrt2$. The five move letters $I,X^+,X^-,Y^+,Y^-$ have destination shifts
+
+$$
+\begin{array}{c|ccccc}
+a&I&X^+&X^-&Y^+&Y^-\\\hline
+q(a)&(0,0,0)&(0,\theta,0)&(0,-\beta,0)&(0,0,\theta)&(0,0,-\beta).
+\end{array}
+\tag{126.1}
+$$
+
+For each letter independently choose all six off-diagonal fees $c_a(i,j)\in K\cap[10,15]$, with $c_a(i,i)=0$, and choose arbitrary common rewards $r_a\in K$. Define all nine physical entries by $M_a(i,j)=r_a+c_a(i,j)+q_j(a)$. Add three probe letters with rewards $u_i\in K$ satisfying $u_i\le r_I+15$ and matrices
+
+$$
+M_{p_i}(k,j)=
+\begin{cases}u_i-32,&k=i,\\u_i+1,&k\ne i.\end{cases}
+\tag{126.2}
+$$
+
+Alice has these eight distinct loops on one vertex. Bob is the complete three-state graph with loops. Both physical graphs are primitive. Starting from $A(\varepsilon)=(0,0,0)$, use
+
+$$
+F_a(A)_j=\min_i(A_i+M_a(i,j)),\qquad
+A(wa)=F_a(A(w)),\qquad W(w)=\min_jA_j(w).
+\tag{126.3}
+$$
+
+Splitting actual Bob paths at the last edge proves this recurrence, with both endpoints free.
+
