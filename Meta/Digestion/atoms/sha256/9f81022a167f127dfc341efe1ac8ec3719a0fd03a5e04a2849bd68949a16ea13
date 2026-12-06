@@ -1,0 +1,63 @@
+## 358. Uniform fast scale and the thermal refinement
+
+Fix $I\Subset(1,\infty)$, $s_0>0$ and physical dimensions. Suppose
+$$
+p\in I,\qquad s_0\beta\le t\le\mu_p\beta,\qquad\beta\longrightarrow\infty.
+\tag{358.1}
+$$
+All spectral odds, branch amplitudes, vector overlaps, phases and retained
+temperatures may vary at arbitrary relative rates, including zero
+weights. No fixed gap below $\mu_p$ is required. With
+$\mu_I=\min_{p\in I}\mu_p>0$, we have
+$q\le e^{-s_0\beta}$, $b_t\le2e^{-\mu_I s_0\beta}$,
+$\beta(1-g)\to0$. Consequently
+$$
+\lambda=\beta-t+o(1),\quad \nu\ge3\beta/4,\quad
+\alpha\le C_I/\beta.
+\tag{358.2}
+$$
+For example $1-\kappa_t=(2q+b_t)/(1+q)$ and
+$1-g=(a-2e^{-\beta})/(1-e^{-\beta})$ prove uniformity explicitly.
+Eventually the finite hypotheses hold. Also $g_p(t)\ge1/2$ and
+$t\le\beta/2$, hence $g_p(t)/t\ge1/\beta\ge g/\beta$.
+Theorem 357.1 therefore yields
+$$
+\mathfrak R_S\ge-\epsilon,\quad
+\epsilon\le\frac{C_I}{\beta}
+[e^{-(\beta-t)+o(1)}+e^{-3\beta/4}]=o(a).
+\tag{358.3}
+$$
+Indeed $a\ge e^{-\mu_p\beta}$ bounds $\epsilon/a$ by
+$$
+\frac{C_I}{\beta}
+[e^{-(1-2\mu_p)\beta+o(1)}+e^{-(3/4-\mu_p)\beta}]
+\longrightarrow0.
+\tag{358.4}
+$$
+This remains uniform for $p$ approaching or crossing $2$ at any rate.
+At $p=2$, the first exponential is not required to decay; $1/\beta$
+supplies convergence. No slow unweighted error is upgraded to $o(a)$.
+
+For the exact thermal pair $\pi=d_t$, $C_\pi=2\pi_0\pi_1$ and
+$E_t(\pi)=D(\pi\Vert d_t)=0$. Keeping the positive $C_\pi z/\pi_1$
+term in (357.4) gives the sharper estimate
+$$
+E_S\ge c_p[1-b_t/(1+q)]z+2c_p(\pi_1-z)x.
+\tag{358.5}
+$$
+If $q\le1/3$, $z\le1/4$ implies $2(\pi_1-z)\ge1$. The same proof
+therefore gives, when $\lambda_{\rm th}\ge4\log3$,
+$$
+\begin{gathered}
+\lambda_{\rm th}=\frac\beta g[1-b_t/(1+q)]-t,\quad
+\epsilon_{\rm th}=\alpha\log(1+e^{-\lambda_{\rm th}}+e^{-\beta/g}),\\
+E_S-\alpha K_S\ge-\epsilon_{\rm th},\quad
+\mathfrak R_S\ge-\epsilon_{\rm th},\qquad
+\epsilon_{\rm th}=O(e^{-(\beta-t)}/\beta)=o(a)
+\quad\text{under (358.1).}
+\end{gathered}\tag{358.6}
+$$
+For large $z$ use (358.5) without its nonnegative $x$ term and the same
+rank-three entropy bound. This improved exponential order is asserted
+for the thermal pair, not for all bounded spectral odds.
+

@@ -1,0 +1,123 @@
+## 356. A nonorthogonal spectral-pair class beyond the single-mode thermal lifts
+
+The source problem, physical functional, and coefficient remain Jinsong
+Wu's [arXiv:2610.33686v1, Theorem 3.1 and Remark 3.15,
+(3.54)--(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54).
+We use the original ordinary, unhalved energy and complete entropy.
+The exact signed generator and its two occupation gauges are continuation
+III §§80--81; the physical replacement decomposition is §343; the
+orthogonal labelled predecessor is §§347--355. These inputs were read at
+Theory `ce9c160be937eb57b6c55a15d1bed1418ff2aa1d` and main
+`514281e6789cd3fdd62b2ba50ec8ce36bafc8cf3`. The independently retrieved
+current arXiv abstract lists only v1. This is a bounded source comparison,
+not a claim of literature-wide priority or a settlement of the original
+conjecture. The supplied round-11 proof is the source of the extension;
+the independent audit rederives the estimates below.
+
+Fix the physical order $W,S,F$, with $W$ an exactly independent warm Gibbs
+tuple, $S$ one removed mode at $t>0$, and $F$ actual retained physical
+qubits at their actual temperatures in $[0,\beta]$. At least one retained
+mode attains the actual cap $\beta>0$. In the forward gauge retain every
+sign string:
+$$
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+J_i=\left(\prod_{h<i:\varepsilon_{hi}=-1}Z_h\right)e_i,\quad
+d_u=\frac{\operatorname{diag}(e^{-u},1)}{1+e^{-u}}.
+\tag{356.1}
+$$
+The full reference is $D=D_W\otimes d_t\otimes D_F$, where $D_F$ is
+the product of the actual retained Gibbs densities.
+All commutation signs, including CAR, are allowed. The diagonal gauge of
+III (80.3) commutes with $D$ and transports the backward source jumps,
+state and generator simultaneously. Partial traces throughout are those
+in the declared gauge; their gauge invariance is not asserted.
+
+For $p>1$ use $\theta=1/p$, $\mu_p=\min(\theta,1-\theta)$,
+$$
+c_p=\frac1{2\theta(1-\theta)},\quad
+g_p(u)=\frac{(1-e^{-\theta u})(1-e^{-(1-\theta)u})}{1-e^{-u}},\quad
+g=g_p(\beta),\quad \alpha=\frac{c_pg}{\beta},\quad
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta}.
+\tag{356.2}
+$$
+For $q_i=e^{-t_i}$ the literal mode energy is
+$$
+\begin{split}
+E_i(\rho)&=\frac{c_p}{1+q_i}
+ [w_i+q_i(1-w_i)-q_i^\theta M_i-q_i^{1-\theta}M_i'],\\
+w_i&=\operatorname{Tr}\rho J_iJ_i^*,\quad
+M_i=\operatorname{Tr}(\rho^{1-\theta}J_i\rho^\theta J_i^*),\quad
+M_i'=\operatorname{Tr}(\rho^\theta J_i\rho^{1-\theta}J_i^*).
+\end{split}\tag{356.3}
+$$
+Indeed $L=\sum_i[2q_iK_{J_i}+2K_{J_i^*}]/(1+q_i)$ and
+$K_C(X)=\{C^*C,X\}/2-C^*XC$. With $G=D^{\theta/2}$,
+$T=\operatorname{Tr}(GXG)^p$, and $\rho=(GXG)^p/T$, the original
+homogeneous deficit is exactly
+$T\Delta(\rho)$, where $\Delta=\sum_iE_i-\alpha D(\rho\Vert D)$.
+The modular relation $DJ_i=q_iJ_iD$ and $pp'/2=c_p$ give (356.3).
+Conversely $X=D^{-\theta/2}\rho^\theta D^{-\theta/2}$ realizes every
+density at $T=1$, with singular densities interpreted continuously.
+
+Let $R=W,F$, $\rho_R=\operatorname{Tr}_S\rho$, and define the general
+chain-rule quantity with its actual retained marginal:
+$$
+K_S=D(\rho\Vert d_t\otimes\rho_R),\quad
+H_R=\sum_{j\in R}(E_j(\rho)-E_j^R(\rho_R))\ge0,\quad
+\mathfrak R_S=E_S-\alpha K_S+H_R,\quad
+\Delta=\Delta_R+\mathfrak R_S.
+\tag{356.4}
+$$
+Here $\Delta_R$ uses the same $\alpha$ at the retained actual cap.
+Tensor factors in the first expression are regrouped only for notation.
+For $\rho=D_W\otimes\sigma$, it equals
+$D(\rho\Vert D_W\otimes d_t\otimes\sigma_F)$.
+The warm product assumption, not merely a Gibbs warm marginal, justifies
+this specialization. The entropy chain rule holds on the appropriate
+supports at every rank. The inequality $H_R\ge0$ follows by Pauli
+averaging on $S$: each retained jump has removed factor $I$ or $Z$,
+its energy is invariant under these conjugations, and Lieb concavity
+makes its energy convex. The averaged energy equals the retained energy
+because its removed mixed-trace factor is one. No ancillary LSI is used.
+
+For the states considered here this replacement is also the genuine
+signed equilibrium reset. In density (Schrödinger) convention its exact
+projection, with $J=P_W\otimes e_S\otimes I_F$, $Q_0=JJ^*$,
+$Q_1=J^*J$, and $q=e^{-t}$, is
+$$
+\Gamma_S(\rho)=\frac{q(Q_0\rho Q_0+J\rho J^*)
+ +J^*\rho J+Q_1\rho Q_1}{1+q}.
+$$
+For $\rho=D_W\otimes\sigma$, $P_WD_WP_W=D_W$ makes this exactly
+$D_W\otimes d_t\otimes B$, with $B=\operatorname{Tr}_S\sigma$.
+The off-diagonal removed blocks decay at
+rate one and the diagonal differences at rate two. This identification
+uses the exact warm product and ordering; general interspersed signed
+resets need not be physical tensor replacement.
+
+Choose a probability pair $\pi=(\pi_0,\pi_1)$ and actual retained vectors
+$u,v,w$ satisfying
+$$
+0\le\pi_0\le2q\pi_1,\quad q=e^{-t},\quad
+\|u\|=1,\quad \langle u,w\rangle=0,\quad
+\|v\|^2+\|w\|^2=1.
+\tag{356.5}
+$$
+There is no restriction on $\langle u,v\rangle$ or $\langle w,v\rangle$.
+Put
+$$
+\begin{split}
+\psi_0&=|0\rangle u,\qquad \psi_1=|0\rangle w+|1\rangle v,\\
+\sigma&=\pi_0|\psi_0\rangle\langle\psi_0|
+       +\pi_1|\psi_1\rangle\langle\psi_1|,\qquad
+\rho=D_W\otimes\sigma,\\
+B&=\operatorname{Tr}_S\sigma
+ =\pi_0uu^*+\pi_1(ww^*+vv^*),\qquad z=\pi_1\|w\|^2.
+\end{split}\tag{356.6}
+$$
+The spectral vectors are exactly orthonormal. Thus these are exact
+positive trace-one physical densities with spectrum $d_w\pi_i$ on their
+support. Zero low eigenvalue and exhausted high anchor $v=0$ are allowed.
+Both retained anchors and the decreasing branch may overlap, and
+$(\sigma_S)_{01}=\pi_1\langle v,w\rangle$ may be nonzero.
+
