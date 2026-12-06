@@ -1,0 +1,48 @@
+**Theorem 402.1 (Exact angular Hessian and kernel).** For a zero-diagonal
+Hermitian $W$, the coefficient of $s^2$ in $F(R+sW)$ is
+$$
+\begin{aligned}
+ Q(W)={}&17|2W_{01}-W_{23}|^2
+  +\frac{639}{208}(|W_{02}|^2+16|W_{13}|^2)
+  +\frac{216}{4097}|16W_{02}+W_{13}|^2\\
+ &+\frac{379953}{6448}|W_{03}|^2+\frac{245241}{5096}|W_{12}|^2 .
+\end{aligned}
+$$
+The angular Hessian has rank ten over the reals. Its kernel $K$
+consists of $W_{01}=z$, $W_{23}=2z$, with all other upper
+entries zero. On $K^\perp$ inside the zero-diagonal space one has
+$D^2F(R)[W,W]\ge16\|W\|_2^2$, where $\|\cdot\|_2$ is the
+Hilbert–Schmidt norm.
+
+Proof. For a literal jump $J$ at odds $t$ put
+$M_t=tYJ-JY$ and $\gamma_t=9/[4(1+t^3)]$. Expanding the
+directed trace terms in the energy gives
+$$
+ E_t(Y)=\gamma_t[t\operatorname{Tr}(Y M_t M_t^*)+
+                             \operatorname{Tr}(Y M_t^* M_t)] .
+$$
+Since $tRJ=JR$, the energy and first derivative vanish at
+$R$. Its quadratic coefficient is
+$\gamma_t\sum_{ij}(tR_{ii}+R_{jj})|(tWJ-JW)_{ij}|^2$.
+For the entropy, apply the matrix logarithm derivative to
+$A=Y^3$ in $\operatorname{Tr}A(\log A-\log D)-T\log T$.
+Its gradient at $A=36873D$ is zero. For zero-diagonal
+$W$, putting $x_i=R_{ii}$, the first cube variation is
+$(x_i^2+x_ix_j+x_j^2)W_{ij}$ and has trace zero.
+The coefficient of $|W_{ij}|^2$ in the entropy for $i<j$ is
+$$
+ 3(x_i^2+x_ix_j+x_j^2)\frac{\log(x_i/x_j)}{x_i-x_j}.
+$$
+Multiplying by $\alpha$ cancels $\log 2$. Combining these
+rational coefficients gives the stated form, including
+the cross term between $02$ and $13$ from the signed cold
+jump. The certificate checks all twelve real basis
+directions and sixty-six pair polarizations. The nonzero
+eigenvalue of the cold pair block is 85. For the warm pair
+block after subtracting $16I$, the diagonal entries are
+$484735/852176$ and $1768615/53261$, and the determinant
+is $201370073/11078288$. Both remaining scalars exceed 16.
+This proves the bound. Every zero-diagonal Hermitian
+direction is an orbit tangent because the roots are distinct,
+and $DF(R)=0$ identifies the linear and orbit Hessians.
+

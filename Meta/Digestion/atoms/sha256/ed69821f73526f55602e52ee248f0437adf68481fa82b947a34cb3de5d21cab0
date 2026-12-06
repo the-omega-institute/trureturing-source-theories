@@ -1,0 +1,70 @@
+**Theorem 403.1 (Positive deficit on a full complex neighborhood).**
+Let $Z_w=\operatorname{diag}(1,1,-1,-1)$ and
+$\mathcal P(Y)=(Y+Z_wYZ_w)/2$. For any $c>0$ and
+$\|Y-cR\|_\infty\le c/10^6$ with $Y=Y^*$,
+$$
+ F(Y)\ge F(\mathcal P(Y))+6c\|Y-\mathcal P(Y)\|_2^2\ge0 .
+\tag{403.1}
+$$
+Equality holds precisely on the positive Gibbs ray in this ball.
+In particular any labelled roots within $1/(2\cdot10^6)$ of
+$(1,16,2,32)$ and any $U\in U(4)$ with
+$\|U-I\|_\infty\le1/132000000$ give nonnegative deficit.
+
+Proof. First set $c=1$. On the larger operator-norm ball of
+radius $1/2$, the roots are between $m=1/2$ and $M=33$, and
+$30000<T<2^{18}$. Bounds for the mixed third derivative
+$|D^3F(Y)[A,W,W]|$ are expressed in units
+$\|A\|_\infty\|W\|_2^2$. The energy contributes at most
+$6\sum_{t=2,16}\gamma_t(t^3+t^2+t)<36$ by trace Hölder
+on the six ordered products. The Gibbs-field term contributes
+less than 36 since $\alpha<1/2$ and $\|\log D\|_\infty<12$.
+For $k=1,2,3$ the differentiated logarithm resolvent has
+operator norm at most $(k-1)!m^{-k}$ times the product
+of direction norms. With the cube product rule this bounds
+the contribution from $\operatorname{Tr}(3Y^3\log Y)$
+before multiplication by $\alpha$ by
+$$
+ 12[24+18M/m+9M^2/m^2+2M^3/m^3]=7384896.
+$$
+The derivatives of $T$ have bounds $12M^2,24M,24$ and
+$|1+\log T|<14$. The chain rule for $T\log T$ therefore
+gives the bound
+$24\cdot14+3(12M^2)(24M)/30000+(12M^2)^3/30000^2<4000$.
+The sum, with the two entropy bounds multiplied by
+$\alpha<1/2$, is below $4\cdot10^6$. Integrating from
+$R$ to $Y$ shows that on the smaller ball the Hessian
+is at least $12\|W\|_2^2$ for every $W\in K^\perp$.
+
+Set $W=Y-\mathcal P(Y)$. Its entries are all across the
+warm split and hence in $K^\perp$. Along the segment
+$\mathcal P(Y)+sW$ the norm bound is preserved. The
+deficit is even in $s$, since conjugation by $Z_w$ fixes
+$D$, fixes the cold jump and changes the warm jump's sign.
+The first derivative at zero vanishes. Integrating the
+Hessian twice gives the first inequality of (403.1).
+
+For the pinched state write the cold root blocks as
+$A_0,A_1$, with cubic masses $a^3,b^3$. The cold energies
+are the sum of the two one-qubit energies. The warm
+energy is
+$$
+ \tfrac14[8a^3+b^3-4\operatorname{Tr}A_0^2A_1
+                       -2\operatorname{Tr}A_0A_1^2].
+$$
+Hölder bounds the mixed terms by $a^2b,ab^2$, giving the
+one-qubit warm energy at root $\operatorname{diag}(a,b)$.
+The complete entropy splits into the two cold relative
+entropies with their cubic masses and the binary warm
+relative entropy of the masses. This follows by expanding
+the log of $D=d_2\otimes d_{16}$ and the conditional mass
+logs. The single-mode strict inequality of Lemma 35.3
+bounds each cold term with equality precisely on its
+Gibbs ray. The warm coefficient $9/(28\log2)$ strictly
+exceeds $\alpha$, giving equality only when $b=2a$.
+Thus $F(\mathcal P(Y))\ge0$, and equality in (403.1)
+forces $Y$ to be a positive multiple of $R$.
+Homogeneity of $F$ gives the factor $c$ in the general
+ball. For the stated roots and $U$, the change from $R$
+is bounded by the root deviation plus $2(33)\|U-I\|_\infty$.
+

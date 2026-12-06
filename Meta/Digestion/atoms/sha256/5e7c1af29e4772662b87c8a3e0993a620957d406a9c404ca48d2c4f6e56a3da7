@@ -1,0 +1,10 @@
+## 405. Source and exact replay
+
+The signed functional is Wu's original cubic expression
+in arXiv:2610.33686v1. The Hessian calculation keeps the two
+literal jumps and the full mass-normalized entropy. The
+standard-library certificate checks the rational Gram form,
+derivative constants and a full complex four-occupation fixture.
+The unrestricted all-orientation spectral box remains open.
+[Replay](../../wu-complex-gibbs-hessian-20261207/replay.py) · [Certificate](../../wu-complex-gibbs-hessian-20261207/certificate.json)
+
