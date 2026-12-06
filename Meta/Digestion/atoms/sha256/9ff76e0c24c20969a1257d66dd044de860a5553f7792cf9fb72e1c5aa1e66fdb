@@ -1,0 +1,19 @@
+## 56. Critical physical resistance coordinates and exact finite-volume heat
+
+We retain the actual variable-speed walk on $\mathbb Z$, unit masses,
+independent conductances $0<c_j\le1$, and the two positive Hodge spectra
+from §§49–55. Strengthen the critical tail to the exact asymptotic
+
+$$\mathbb P(c_j\le s)\sim A s,\qquad s\downarrow0,\qquad A>0.$$
+
+Write $r_j=1/c_j$, $b_N=A N\log N$, and for the actual $N$-vertex path
+write $z_i=b_N^{-1}\sum_{j<i}r_j$ for $1\le i\le N$. We use finite
+Neumann boundary conditions (all vertices, internal edges only) and
+Dirichlet boundary conditions (first and last vertices fixed to zero,
+with the internal edges retained). The respective operators are
+$L_N^{\mathrm N}$ and $L_N^{\mathrm D}$. For each $\theta>0$ and every
+$\theta_N\to\theta$, define their scaled physical heat traces by
+
+$$H_N^B(\theta_N)=\operatorname{Tr}\exp(-\theta_N A N^2\log N L_N^B),
+\qquad B\in\{\mathrm N,\mathrm D\}.$$
+

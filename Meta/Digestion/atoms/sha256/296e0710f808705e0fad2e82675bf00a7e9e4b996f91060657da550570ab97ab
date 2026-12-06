@@ -1,0 +1,98 @@
+**Theorem 56.1.** In probability and in $L^1$ over the environments,
+
+$$
+\begin{aligned}
+H_N^{\mathrm N}(\theta_N)&\longrightarrow
+        \sum_{k=0}^{\infty}e^{-\theta\pi^2 k^2},\\
+H_N^{\mathrm D}(\theta_N)&\longrightarrow
+        \sum_{k=1}^{\infty}e^{-\theta\pi^2 k^2}.
+\end{aligned}
+\tag{56.1}
+$$
+
+The positive degree-zero Neumann trace removes exactly the $k=0$ term.
+The physical degree-one Hodge trace equals that positive trace by the
+weighted incidence correspondence of §§41–55.
+
+Proof of the resistance law. Set $T=N\log N$ and replace $r_j$ by
+$r_j\wedge T$. The probability that any edge of the path changes is
+$O(1/\log N)$ by the exact tail. The truncated variable has mean
+$\sim A\log N$ and second moment $O(T)$ by integrating the tail.
+Kolmogorov's maximal inequality gives, for each fixed $\delta>0$,
+
+$$\mathbb P\left(\max_{i\le N}\left|
+\sum_{j<i}(r_j\wedge T-\mathbb E(r_j\wedge T))\right|>\delta b_N\right)
+\le \frac{C}{\delta^2\log N}.$$
+
+It follows that $\max_{1\le i\le N}|z_i-(i-1)/N|\to0$ in probability.
+In particular the length $\ell_N=z_N$ tends to one.
+
+Proof of fixed eigenvalue convergence. For any deterministic sequence
+of meshes satisfying this convergence, set $x_i=z_i/\ell_N$ and represent
+vertex values $f_i$ by their continuous piecewise affine interpolant
+$g(x_i)=f_i$. The normalized mass and energy are exactly
+
+$$\frac1N\sum_i|f_i|^2=\int|g|^2\,d\mu_N,\qquad
+b_N\sum_{i<N}c_i|f_{i+1}-f_i|^2
+=\ell_N^{-1}\int_0^1|g'|^2\,dx,
+\qquad \mu_N=\frac1N\sum_i\delta_{x_i}.$$
+
+The empirical measure tends weakly to Lebesgue measure and the mesh
+size tends to zero. The ratio of these forms scales the actual path
+eigenvalues by $Nb_N=A N^2\log N$. In the Dirichlet case the
+interpolant vanishes at both endpoints.
+
+For a fixed index, interpolate the span of the first continuum cosine
+or sine eigenfunctions. The mass and energy Gram matrices converge.
+The slopes are averages of continuous derivatives over intervals with
+mesh size tending to zero. Min-max gives the upper eigenvalue bound.
+For the lower bound, take empirical-mass orthonormal eigenfunctions for
+the first finitely many indices. Their energies are bounded by the
+upper bound just proved. Some node of each interpolant has absolute
+value at most one. Cauchy–Schwarz controls its oscillation and yields a
+uniform $H^1$ bound. On a subsequence the interpolants converge uniformly
+and their derivatives converge weakly in $L^2$. Weak convergence of
+$\mu_N$ and uniform convergence preserve their mass Gram matrix, so the
+limiting functions are orthonormal. Dirichlet endpoints are preserved.
+For every linear combination, weak lower semicontinuity of the energy
+bounds its limiting Rayleigh quotient by the subsequential limiting
+largest finite eigenvalue in the selected space. Continuum min-max
+proves the lower bound. Thus the ordered eigenvalues converge to
+$\pi^2k^2$ for $k\ge0$ in Neumann and $k\ge1$ in Dirichlet. The
+subsequence characterization of convergence in probability proves the
+same statement for the original random meshes.
+
+Proof of uniform spectral-tail control. Put $B_N=\#\{j<N:r_j>T\}$ and
+$U_N=\sum_{j<N}r_j\mathbf 1_{r_j\le T}$. The physical cutoff estimate
+of Theorem 50.1 at threshold $x/(Nb_N)$ and conductance cutoff $1/T$
+gives the full scaled Neumann counting function
+
+$$n_N(x)\le 1+B_N+5\sqrt{8x U_N/b_N}.\tag{56.2}$$
+
+For clarity, deleting the $B_N$ flagged edges makes exactly $B_N+1$
+components, including isolated vertices. By min-max the original full
+count is at most the fragmented full count. Lemma 49.1 gives positive
+count at most $5\sqrt{M_I R_I x/(Nb_N)}$ in each retained component
+$I$. Summing by Cauchy–Schwarz, using $\sum M_I=N$ and
+$\sum R_I=U_N$, proves even the bound with $5$ in place of $5\sqrt8$.
+Thus the precise physical positive-count and zero-mode conventions
+of Theorem 50.1 give (56.2) on every environment.
+Dirichlet counts obey the same bound by subspace min-max. Here $B_N$
+is binomial with mean $O(1/\log N)$ and bounded second moment, and
+$\mathbb EU_N/b_N$ is bounded by the truncated-tail integral. Thus
+$\|n_N(x)\|_{L^2}\le C(1+\sqrt x)$ uniformly in $N$. Integrating the
+count against $\theta_N e^{-\theta_N x}$ gives a uniform $L^2$ bound
+for the heat traces. The contribution from scaled eigenvalues larger
+than $M$ has expectation at most
+
+$$C\int_M^\infty\theta_N e^{-\theta_N x}(1+\sqrt x)\,dx,$$
+
+uniformly tending to zero as $M\to\infty$ for $\theta_N$ in a compact
+positive interval. With a continuous spectral cutoff supported in
+$[0,M+1]$, choose a fixed index whose limiting eigenvalue exceeds
+$M+1$. With probability tending to one that and all higher indices
+contribute zero. Fixed eigenvalue convergence proves convergence in
+probability of the cutoff trace, and the $L^2$ bound implies $L^1$
+convergence. Removing the cutoff by the uniform expected tail bound
+proves (56.1).
+
