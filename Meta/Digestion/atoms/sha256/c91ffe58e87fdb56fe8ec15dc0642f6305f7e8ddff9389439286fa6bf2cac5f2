@@ -1,0 +1,89 @@
+## 559. Physical marginals and exact positive-reference formulas
+
+The identity $\sum_j a_jx_j=0$ gives, exactly,
+
+$$
+\operatorname{Tr}_E\rho=P,\qquad \operatorname{Tr}_E\sigma=Q,
+\qquad \sum_j a_jM(x_j)=I.
+\tag{559.1}
+$$
+
+Thus both states are normalized with both physical retained marginals intact. Their environmental marginals, with $A=\operatorname{diag}(a,b)$, are also explicit:
+
+$$
+\rho_E=A+te(1-qp)vD+qp eD,\qquad
+\sigma_E=A+(1-\tau)eD+\tau te uD.
+\tag{559.2}
+$$
+
+The source Schur complement at its bottom pivot is $qpB$, and
+
+$$
+\det X=qp s^2BA_v,\quad \det P=qp s^2,\quad
+\det M=BF,\quad \det S_\tau=\tau(1-\tau)BF.
+\tag{559.3}
+$$
+
+These prove faithfulness under the stated conditions. For small $a,t$, all conditions except the rare reference Schur complement are automatic; that remaining condition is the exact inequality
+
+$$
+F_0=1-tu r-\frac{k^2p r^2}{1-r}>0.
+\tag{559.4}
+$$
+
+The positive two-dimensional root formula gives the actual factor
+
+$$
+\begin{gathered}
+K_\tau(x)=\sqrt{S_\tau(x)}Q^{-1/2}
+=\frac1{\sqrt{T_\tau}}
+\begin{pmatrix}
+\sqrt{1-\tau}B+\sqrt\tau\sqrt m&\sqrt{1-\tau}ktx\\
+\sqrt\tau ktx&\sqrt\tau A_u+\sqrt{1-\tau}\sqrt m
+\end{pmatrix},\\
+T_\tau=(1-\tau)B+\tau A_u+2\sqrt{\tau(1-\tau)m},\\
+Y=\bigoplus_j a_jK_\tau(x_j)P K_\tau(x_j)^\ast,\qquad
+N=\sum_j a_j\|X(x_j)-K_\tau(x_j)P K_\tau(x_j)^\ast\|_1.
+\tag{559.5}
+\end{gathered}
+$$
+
+In particular $K_\tau^\ast K_\tau=M$ and $\operatorname{Tr}Y=1$. Put $H_t(x)=\operatorname{Tr}X(x)\log X(x)$, $\alpha=X_{00}$ and $\gamma=X_{11}=s^2A_v$. A useful exact block loss is
+
+$$
+\begin{aligned}
+\Psi_\tau(x)&=H_t(x)-H_t(0)-\operatorname{Tr}X(x)\log S_\tau(x)
+                   +\alpha\log(1-\tau)+\gamma\log\tau,\\
+\Delta&=\sum_j a_j\Psi_\tau(x_j).
+\tag{559.6}
+\end{aligned}
+$$
+
+The scalar $\log a_j$ cancels inside each joint relative-entropy block. Consequently no $|\log a|$ enters the block estimates through this normalization.
+
+Use only as auxiliary calculational limits
+
+$$
+\begin{gathered}
+K_0(x)=\begin{pmatrix}\sqrt B&ktx/\sqrt B\\0&\sqrt F\end{pmatrix},\quad
+E_0(x)=X(x)-K_0(x)P K_0(x)^\ast,\\
+\Phi_t(x)=H_t(x)-H_t(0)-\alpha\log B-\gamma\log F,\quad
+\Delta_0=\sum_j a_j\Phi_t(x_j),\quad
+N_0=\sum_j a_j\|E_0(x_j)\|_1.
+\tag{559.7}
+\end{gathered}
+$$
+
+Here $\Phi_t(0)=0$ and $E_0(0)=0$. Direct multiplication yields
+
+$$
+\begin{aligned}
+(E_0)_{00}&=\alpha-pB-2hktx-s^2k^2p x^2/B,\\
+(E_0)_{11}&=s^2(A_v-F),\\
+(E_0)_{01}&=hA_v-\sqrt F\bigl(\sqrt B\,h+s^2ktx/\sqrt B\bigr).
+\tag{559.8}
+\end{aligned}
+$$
+
+No relative entropy or physical Petz map at $\tau=0$ is being substituted for (558.3).
+

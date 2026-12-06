@@ -1,0 +1,23 @@
+**Proposition 562.2 (critical window).** If $\beta/p\to c\in(k^2,\infty)$ and $z=k^2/c$, then
+
+$$
+\frac{\Delta}{a}\longrightarrow-\log(1-z),\qquad
+\frac{N}{a}\longrightarrow2\sqrt z,\qquad
+\frac{N^2}{a\Delta}\longrightarrow\frac{4z}{-\log(1-z)}<4.
+\tag{562.3}
+$$
+
+In particular these are the exact limits on $e=a(1-ct^2)$; convergence there is uniform for $c$ in every compact subset of $(k^2,\infty)$.
+
+Proof. Now $F_0\to1-z>0$. Lemma 561.1 makes the rare centered source contribution $O(p)$, and the centered upper reference contribution is $O(p(1+|\log p|))$. The lower one tends to $-\log(1-z)$. The common centered contribution divided by $a$ is $O(pa)$, so $\Delta_0/a$ has the asserted limit. Also
+
+$$
+K_0(-r)\longrightarrow
+\begin{pmatrix}0&-\sqrt z\\0&\sqrt{1-z}\end{pmatrix},\qquad
+E_0(-r)\longrightarrow
+\begin{pmatrix}-z&\sqrt{z(1-z)}\\\sqrt{z(1-z)}&z\end{pmatrix}.
+\tag{562.4}
+$$
+
+The latter squares to $zI$ and has norm $2\sqrt z$. The common norm divided by $a$ is $O(t)$, and (561.4) transfers the limits. All estimates have uniform floors on the stated compact sets of $c$. Finally $-\log(1-z)=\int_0^z(1-y)^{-1}\,dy>z$. $\square$
+

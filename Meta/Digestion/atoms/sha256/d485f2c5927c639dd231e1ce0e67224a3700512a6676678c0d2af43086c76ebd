@@ -1,0 +1,51 @@
+**Proposition 563.1 (Schur edge).** Suppose $r\to1$, $\beta/p\to k^2$, and retain the exact condition $F_0>0$. Then $F_0\to0$ and
+
+$$
+\frac{\Delta}{a\log(1/F_0)}\longrightarrow1,\qquad
+\frac{N}{a}\longrightarrow2,\qquad
+\frac{N^2}{\Delta}\sim\frac{4a}{\log(1/F_0)}.
+\tag{563.1}
+$$
+
+Proof. The root formula (559.5) gives, uniformly down to arbitrarily small positive $F_0$,
+
+$$
+K_\tau(-r)\longrightarrow\begin{pmatrix}0&-1\\0&0\end{pmatrix}.
+$$
+
+For example $\tau/\beta\to0$ and $\sqrt{\tau F_0/\beta}\to0$ in its denominator. Since $X(-r),P\to|1\rangle\langle1|$, the rare return tends to $|0\rangle\langle0|$, giving norm two. The common contribution is $O(at)+O(\sqrt\tau)=o(a)$.
+
+For the loss, keep the actual rare reference eigenvalues $\lambda_H,\lambda_L$ and spectral weights $w_H=\operatorname{Tr}(X(-r)\Pi_H)$, $w_L=\operatorname{Tr}(X(-r)\Pi_L)$. The gap between its two diagonal entries is comparable to $\beta\asymp p$. Its off-diagonal entry is $O(\sqrt\tau\,t)$; hence its eigenline angle is $O(\sqrt\tau/t)$. The high eigenvalue and exact determinant give
+
+$$
+\begin{gathered}
+\lambda_H=(1-\tau)\beta(1+O(\tau/p)),\qquad
+\lambda_L=\tau F_0(1+O(\tau/p)),\\
+|w_H-\alpha(-r)|\le C\sqrt\tau/t,\qquad w_L\longrightarrow1.
+\tag{563.2}
+\end{gathered}
+$$
+
+All constants are independent of $F_0>0$. Write $L=\log(1/F_0)\to\infty$. The reference part of the exact block loss (559.6) is precisely
+
+$$
+\begin{aligned}
+&-w_H\log\frac{\lambda_H}{1-\tau}
+ -w_L\log\frac{\lambda_L}{\tau}
+ +(\alpha-w_H)\{\log(1-\tau)-\log\tau\}\\
+&\hspace{2em}=w_L L+o(1).
+\tag{563.3}
+\end{aligned}
+$$
+
+Indeed the upper term is $O((p+\sqrt\tau/t)|\log p|+\tau/p)=o(1)$, the lower term equals $w_LL+O(\tau/p)$, and the last term is bounded by $C(\sqrt\tau/t)(1+|\log\tau|)=o(1)$. These estimates hold for arbitrary relative rates of $a,t$ since $\sqrt\tau/t=O(t^5a^6)$. Crucially, the multiplier $w_L$ has not been replaced by one inside an additive error involving the unbounded $L$.
+
+The source entropy $H_t(-r)-H_t(0)=o(1)$. Also $c_t:=\Phi_t'(0)=O(t+p(1+|\log p|))=o(1)$: differentiate (559.7), using the low source weight $O(p)$ and high source weight $O(t)$ in $\operatorname{Tr}J_t(\log P+I)$. Thus $\Psi_\tau(-r)+r c_t=w_L L+o(1)$. Center the common flag using this same $c_t$. Its centered collapsed cost is $O(pa^2)$ after weighting, and its exact-to-collapsed error is $O(\sqrt\tau(1+|\log\tau|))=o(a)$. The mean-zero identity therefore gives the stronger useful formula
+
+$$
+\Delta=a w_L\log(1/F_0)+o(a),\qquad w_L\longrightarrow1.
+\tag{563.4}
+$$
+
+Divide only now by $aL$. This proves the loss limit irrespective of how large $L$ is, and completes (563.1). $\square$
+

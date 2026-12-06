@@ -1,0 +1,11 @@
+## 561. Uniform centered entropy at the disappearing upper pivot
+
+The next regimes have $r\to1$. Write
+
+$$
+\beta=1-r,\qquad z_t=\frac{k^2p r^2}{\beta},\qquad F_0=1-tu r-z_t>0.
+\tag{561.1}
+$$
+
+Positivity implies $\beta\ge cp$ eventually, with $c>0$ depending only on $k,u$. The following estimate prevents a spurious $p|\log p|$ error in the intermediate window.
+

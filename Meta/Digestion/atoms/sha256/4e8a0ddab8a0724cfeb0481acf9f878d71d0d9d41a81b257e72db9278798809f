@@ -1,0 +1,14 @@
+## 560. Compact relative amplitudes and the exact small limit
+
+Let $d=v-u$, and define
+
+$$
+\begin{gathered}
+f(x)=x-\log(1+x)+\frac{x^2}{1+x},\qquad
+g(x)=\frac{1+2x}{\sqrt{1+x}}-1,\qquad
+L_d(x)=\sqrt{4k^2g(x)^2+d^2x^2},\\
+V_*:=\sum_j a_jx_j^2=\frac{e^2}{ab},\qquad
+F_*:=\sum_j a_j f(x_j),\qquad H_*:=\sum_j a_j L_d(x_j).
+\end{gathered}
+$$
+
