@@ -1,0 +1,630 @@
+# Wu cubic signed cold spectral transfer, continuation VI
+
+The atomizer is generic-v1. This volume continues the original unequal-temperature
+cubic problem from Continuation V. Existing text and numbering remain fixed, and
+new sections extend the manuscript at the terminal anchor.
+[Continuation V](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_V.md)
+
+## 380. Closing the no-vacuum root band at the original odds
+
+**Theorem 380.1 (The upper no-vacuum spectral range).** Use ordinary matrix
+trace, natural logarithms, $p=3$, and occupation order $00,01,10,11$.
+Put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, and retain
+the original signed CAR jumps and parity
+$$
+ J_w=e\otimes I,\qquad J_c=Z\otimes e,\qquad \Pi=Z\otimes Z.
+ \tag{380.1}
+$$
+The cube-root Gibbs odds are the fixed physical numbers $t_w=2$ and
+$t_c=16$. Thus
+$$
+ \begin{gathered}
+ \beta_w=3\log2,\quad \beta_c=12\log2,\quad
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+       \frac{\operatorname{diag}(1,4096)}{4097},\\
+ \alpha=\alpha_3^*(12\log2)=\frac{255}{1456\log2},\qquad
+ \gamma_w=\frac14,\quad \gamma_c=\frac9{16388}.
+ \end{gathered}
+ \tag{380.2}
+$$
+For a four-dimensional density $\rho$ define the original deficit
+$$
+ \begin{aligned}
+ E_t(\rho)&=\gamma_t\bigl[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\bigr],\\
+ \Delta(\rho)&=E_2(\rho)+E_{16}(\rho)
+ -\alpha\bigl[\operatorname{Tr}\rho\log\rho
+                 -\operatorname{Tr}\rho\log D\bigr].
+ \end{aligned}
+ \tag{380.3}
+$$
+Here $(J,\gamma_t)=(J_w,\gamma_w)$ or $(J_c,\gamma_c)$ as appropriate;
+continuous powers and $0\log0=0$ include every rank. Let
+$H_{\rm nv}=\operatorname{span}\{u_1=|01\rangle,u_2=|10\rangle,
+g=|11\rangle\}$. Every density supported on this subspace, with every
+complex eigenframe and normalized ordered spectrum satisfying
+$$
+ 0\le\lambda_0\le\lambda_1\le\lambda_2,\qquad
+ \lambda_0+\lambda_1+\lambda_2=1,\qquad
+ \lambda_2\ge\frac{117649}{15625}\lambda_1,
+ \tag{380.4}
+$$
+obeys $\Delta(\rho)>1/10000$.
+
+For $\lambda_1>0$ write, throughout this append,
+$$
+ (\lambda_0,\lambda_1,\lambda_2)=\frac{(s^3,1,h^3)}{T},
+ \qquad T=1+s^3+h^3,\qquad 0\le s\le1.
+ \tag{380.5}
+$$
+The new result is the entire closed band
+$$
+ \frac{51}{25}\le h\le\frac{19}{6},\quad 0\le s\le1,
+ \qquad
+ \frac{132651}{15625}\lambda_1\le\lambda_2
+                       \le\frac{6859}{216}\lambda_1.
+ \tag{380.6}
+$$
+It includes the rank-two edge $s=0$, the repeated-small-root wall $s=1$,
+all complex phases, and all eigenframes at degeneracies. Joined to the
+previous strip $49/25\le h\le51/25$ and the previous unbounded tail
+$h\ge19/6$ of §§367–379, it proves (380.4), including rank one.
+The proof and replay below recheck those prior pieces as well.
+
+## 381. Exact attained reduction over every complex frame
+
+**Lemma 381.1 (A two-dimensional compression gives the exact minimum).**
+Set $z=(s,1,h)$, $m_i=z_i^3$, $S_1=\sum_i z_i$, $S_2=\sum_i z_i^2$.
+For an orthonormal eigenframe $v_i$ define
+$$
+ x_i=|\langle g,v_i\rangle|^2,\quad
+ y_i=|\langle u_1,v_i\rangle|^2,\quad
+ a=\sum_i z_ix_i,\quad c=\sum_i z_i^2x_i,\quad q=\sum_i m_ix_i.
+$$
+The constants needed below are exact rationals:
+$$
+ \begin{gathered}
+ \kappa=\alpha\log2=\frac{255}{1456},\quad
+ (A_w,B_w,A_c,B_c)=\left(1,\frac12,\frac{576}{4097},\frac{36}{4097}\right),\\
+ H_w=\frac74-3\kappa,\qquad
+ H_c=\frac{36855}{16388}-12\kappa,\qquad Z_0=\frac{36873}{32768}.
+ \end{gathered}
+$$
+Put
+$$
+ \begin{aligned}
+ C&=(\gamma_w+\gamma_c)T+
+ \alpha[T\log T-s^3\log(s^3)-h^3\log(h^3)-T\log Z_0],\\
+ F&=C+H_c(T-q)-A_ca(S_2-c)-B_cc(S_1-a),\\
+ d_i&=(H_w-H_c)m_i-(A_w-A_c)az_i^2-(B_w-B_c)cz_i.
+ \end{aligned}
+ \tag{381.1}
+$$
+Then the literal physical identity is
+$$
+ T\Delta(\rho)=F+\sum_i d_i y_i.
+ \tag{381.2}
+$$
+Indeed the compressed signed jumps are $|u_1\rangle\langle g|$ and
+$-|u_2\rangle\langle g|$. The cold sign cancels with its adjoint in
+each directed mixed trace. The affine terms must still be evaluated
+in four dimensions: $J^*J=I-JJ^*$, and the constant for each mode is
+$\gamma_tT$, including physical jumps out of $H_{\rm nv}$. Also
+$D_{gg}=1/Z_0$, $D_{u_1u_1}=D_{gg}/8$,
+$D_{u_2u_2}=D_{gg}/4096$, so the full relative entropy is
+$$
+ -S(\rho)+\log Z_0+
+ \beta_w\langle u_1,\rho u_1\rangle+
+ \beta_c\langle u_2,\rho u_2\rangle.
+$$
+This proves (381.2) with both Gibbs fields and the intrinsic spectral
+entropy intact.
+
+Every $x$ in the closed probability simplex occurs. Rephase the columns
+so the $g$ row is $\sqrt{x}$; the $u_1$ row ranges over all complex
+unit vectors in $\sqrt{x}^{\perp}$, each extendible to a unitary frame.
+Let $M_x$ be the Hermitian compression of $\operatorname{diag}(d_i)$
+to that two-dimensional orthogonal complement. Its trace and determinant
+are
+$$
+ b=\sum_i(1-x_i)d_i,\qquad
+ e=\sum_i x_i d_jd_k,\quad\{i,j,k\}=\{0,1,2\}.
+ \tag{381.3}
+$$
+The trace subtracts the $\sqrt{x}$ Rayleigh quotient; Cauchy–Binet
+gives the determinant from complementary minors with squared moduli
+$x_i$. Consequently
+$$
+ \min_{\text{complex frames at fixed }x}T\Delta
+                  =F+\lambda_{\min}(M_x).
+ \tag{381.4}
+$$
+The minimum is attained, including simplex faces and repeated roots.
+No parity-even restriction or assumption about a boundary minimizer is
+used. The actual parity remains (380.1).
+
+## 382. An exact rational envelope for the original entropy
+
+**Lemma 382.1 (Mass interpolation is a rigorous entropy lower envelope).**
+For masses $u=h^3$, $v=s^3$, the function
+$$
+ f(u,v)=(1+u+v)\log(1+u+v)-u\log u-v\log v
+$$
+is concave. Its Hessian quadratic form is
+$(a+b)^2/(1+u+v)-a^2/u-b^2/v\le0$ by Cauchy–Schwarz;
+continuity includes $v=0$. Thus $C$ in (381.1) is separately concave
+in the masses. On a root rectangle $[h_0,h_1]\times[s_0,s_1]$ put
+$$
+ w_0=\frac{h_1^3-h^3}{h_1^3-h_0^3},\quad w_1=1-w_0,\qquad
+ v_0=\frac{s_1^3-s^3}{s_1^3-s_0^3},\quad v_1=1-v_0.
+$$
+If $C^-_{ij}\le C(h_i,s_j)$ are rational corner lower bounds, then
+$$
+ C\ge C_-:=\sum_{i,j=0}^1w_iv_jC^-_{ij}.
+ \tag{382.1}
+$$
+This interpolates in the masses, not the roots.
+
+Here is a reproducible exact specification of every corner. For
+$1\le y\le2$ set $z=(y-1)/(y+1)$ and
+$$
+ L_{50}(y)=2\sum_{j=0}^{49}\frac{z^{2j+1}}{2j+1},\qquad
+ L_{50}(y)\le\log y\le
+ L_{50}(y)+\frac{2z^{101}}{101(1-z^2)}.
+ \tag{382.2}
+$$
+The positive atanh series proves the bounds by replacing every tail
+denominator by $101$. For any positive rational $x$, find the integer
+$k$ and rational $y$ with $x=2^ky$, $1\le y<2$. Apply (382.2) to
+$y$ and $2$, add $k[\log2]$, and reverse that product's endpoints when
+$k<0$. If $[L_2,U_2]$ bounds $\log2$, use
+$[\kappa/U_2,\kappa/L_2]$ for $\alpha$.
+
+Form a rational interval for
+$T\log T-h^3\log(h^3)-s^3\log(s^3)-T\log Z_0$,
+setting the zero-mass term exactly to zero. Multiply by the interval
+for $\alpha$ using the minimum and maximum of all four endpoint
+products, then add $(\gamma_w+\gamma_c)T$. If $L$ is the resulting
+lower endpoint, define
+$$
+ C^-_{ij}=2^{-72}\lfloor2^{72}L\rfloor.
+ \tag{382.3}
+$$
+All operations, including downward rounding of negative numbers, are
+rational. Equations (382.1)–(382.3) specify the entropy envelope with
+no floating-point logarithms and no omitted spectral entropy term.
+
+## 383. The exact sixteen closed rectangles
+
+**Proposition 383.1 (The new cover has no missing boundary or seam).** Take
+the adjacent intervals from the knot lists
+$$
+ h:\quad\frac{51}{25},\frac{13}{6},\frac73,\frac83,\frac{19}{6};
+ \qquad s:\quad0,\frac18,\frac14,\frac12,1.
+ \tag{383.1}
+$$
+Their Cartesian products are exactly the following sixteen rectangles;
+every bracket is closed:
+
+| Leaf | $h$ interval | $s$ interval |
+|---|---|---|
+| 1 | $[51/25,13/6]$ | $[0,1/8]$ |
+| 2 | $[51/25,13/6]$ | $[1/8,1/4]$ |
+| 3 | $[51/25,13/6]$ | $[1/4,1/2]$ |
+| 4 | $[51/25,13/6]$ | $[1/2,1]$ |
+| 5 | $[13/6,7/3]$ | $[0,1/8]$ |
+| 6 | $[13/6,7/3]$ | $[1/8,1/4]$ |
+| 7 | $[13/6,7/3]$ | $[1/4,1/2]$ |
+| 8 | $[13/6,7/3]$ | $[1/2,1]$ |
+| 9 | $[7/3,8/3]$ | $[0,1/8]$ |
+| 10 | $[7/3,8/3]$ | $[1/8,1/4]$ |
+| 11 | $[7/3,8/3]$ | $[1/4,1/2]$ |
+| 12 | $[7/3,8/3]$ | $[1/2,1]$ |
+| 13 | $[8/3,19/6]$ | $[0,1/8]$ |
+| 14 | $[8/3,19/6]$ | $[1/8,1/4]$ |
+| 15 | $[8/3,19/6]$ | $[1/4,1/2]$ |
+| 16 | $[8/3,19/6]$ | $[1/2,1]$ |
+
+Containment and adjacent knots already prove that their union is
+(380.6). The replay also checks each rectangle's containment, every
+pair's disjoint interiors, and the exact area sum
+$$
+ \sum_R(h_1-h_0)(s_1-s_0)=\frac{19}{6}-\frac{51}{25}
+                         =\frac{169}{150}.
+ \tag{383.2}
+$$
+These checks are sufficient independently: a finite union of closed
+contained rectangles is closed; a missing point of the domain would
+have a relative open neighborhood of positive area, contradicting
+area equality and disjoint interiors. All four outer edges, all seams,
+and the full closed simplex are therefore included.
+
+## 384. Polynomial comparison on the full simplex
+
+**Lemma 384.1 (Positive rational coefficients imply the physical gap).**
+Let $\delta=1/10000$ and introduce homogeneous simplex variables
+$x_0,x_1,x_2$, $S=x_0+x_1+x_2$. Keep $a,c,q$ as their linear moment
+polynomials from §381. On each rectangle use its own $C_-$ and form
+$$
+ \begin{aligned}
+ F_h={}&(C_--\delta T)S^2+H_c(TS-q)S
+       -A_ca(S_2S-c)-B_cc(S_1S-a),\\
+ D_i={}&(H_w-H_c)m_iS-(A_w-A_c)az_i^2-(B_w-B_c)cz_i,\\
+ B_h={}&\sum_i(S-x_i)D_i,\qquad
+ E_h=S\sum_i x_iD_jD_k,\quad\{i,j,k\}=\{0,1,2\},\\
+ P_{\rm tr}={}&2F_h+B_h,\qquad
+ P_{\rm det}=F_h^2+F_hB_h+E_h.
+ \end{aligned}
+ \tag{384.1}
+$$
+On $S=1$, these are the trace and determinant of
+$(F_{\rm lower}-\delta T)I+M_x$, where $F_{\rm lower}$ replaces
+$C$ by $C_-$ in (381.1). The true comparison matrix adds
+$(C-C_-)I\ge0$. The simplex degrees of the two polynomials are $2,4$,
+and their respective degrees in each root are at most $3,6$.
+
+Write $p_{ijkef}$ for a coefficient of $x_0^ix_1^jx_2^kh^es^f$.
+After $h=h_0+(h_1-h_0)t$, $s=s_0+(s_1-s_0)v$, the coefficient of
+$x_0^ix_1^jx_2^kt^av^b$ is
+$$
+ c_{ijkab}=\sum_{e\ge a,f\ge b}p_{ijkef}
+ \binom ea h_0^{e-a}(h_1-h_0)^a
+ \binom fb s_0^{f-b}(s_1-s_0)^b.
+ \tag{384.2}
+$$
+For $i+j+k=n$ convert to the simplex–Bernstein product basis with
+coefficients
+$$
+ \beta_{ijkAB}=\frac1{\binom n{i,j,k}}
+ \sum_{a\le A,b\le B}c_{ijkab}
+       \frac{\binom Aa}{\binom ma}\frac{\binom Bb}{\binom mb}.
+ \tag{384.3}
+$$
+The basis functions are
+$\binom n{i,j,k}x_0^ix_1^jx_2^kB_A^m(t)B_B^m(v)$, where
+$B_A^m(t)=\binom mA t^A(1-t)^{m-A}$.
+Use $(n,m)=(2,3)$ for trace and $(4,6)$ for determinant.
+Every basis factor is nonnegative on the closed domain, and the sum
+of the product basis is one. Hence strict positivity of every
+$\beta$ gives $P_{\rm tr}>0$, $P_{\rm det}>0$ everywhere, including
+every face. A Hermitian $2\times2$ matrix with positive trace and
+determinant has two positive eigenvalues. By (381.4) this gives
+$\Delta(\rho)>\delta$.
+
+## 385. Reproducible rational certificate and its exact signs
+
+**Theorem 385.1 (All 13,296 new-band coefficients are positive).** For
+each leaf the coefficient counts in (384.3) are
+$\binom42(3+1)^2=96$ for trace and
+$\binom62(6+1)^2=735$ for determinant. Over the sixteen leaves there
+are $1,536$ trace and $11,760$ determinant coefficients. Their exact
+global minima are
+$$
+ \min\beta_{\rm tr}=
+ \frac{82495371174291078867672187191471}
+      {67162541530946396487680000000000}>1,
+ \tag{385.1}
+$$
+$$
+ \min\beta_{\rm det}=
+ \frac{147436780529147344005828214979652698779611474346875564558041625861}
+      {73905061640537694662102285238479962773778962841600000000000000000000}
+ >\frac1{1000}.
+ \tag{385.2}
+$$
+Thus §§381–384 prove the complete new closed band (380.6).
+
+The following is the complete algorithm implemented by the supplied
+standard-library Python replay; it uses `fractions.Fraction` throughout.
+
+1. Store a polynomial as a sparse map from the five nonnegative
+   exponents $(i,j,k,e,f)$ to a rational. Add by collecting equal
+   exponents, multiply by convolution, and remove zero coefficients.
+2. Enumerate the sixteen boxes in §383 in $h$-major, then $s$-major
+   order. Compute the four corners by (382.2)–(382.3), assemble $C_-$
+   by (382.1), and construct both polynomials (384.1).
+3. Apply the exact affine substitution (384.2). Assert every monomial
+   has the specified simplex degree and no root degree exceeds $m$.
+   Enumerate every $i,j,k\ge0$ with $i+j+k=n$, and every
+   $0\le A,B\le m$, treating absent monomials as zero. Compute
+   (384.3); assert the full count and strict positivity of every entry.
+4. Independently reverse-expand every basis factor. The coefficient
+   of $t^{A+r}$ in $B_A^m(t)$ is
+   $\binom mA\binom{m-A}r(-1)^r$; use the same formula in $v$ and
+   restore the simplex multinomial. Collect every resulting monomial,
+   remove zeros, and assert exact dictionary equality with the entire
+   substituted original polynomial. This is done for every leaf and
+   both polynomials.
+5. Record each box, all four rational corner lower bounds, coefficient
+   counts, exact minima and their indices, and reconstruction success.
+   Fingerprint the sorted rows $[i,j,k,A,B,\operatorname{str}(\beta)]$
+   using SHA-256 of compact JSON with separators `(',',':')`.
+   Check containment, all pairs of interiors, and the exact area as
+   in §383. Aggregate the minima and counts in (385.1)–(385.2).
+
+These steps specify finite exact operations, not a sampled numerical
+test. All simplex points and complex phases are covered through §381.
+The input `../wu/replay.py` is self-contained: it reads no input files,
+repositories or external packages, and makes no subprocess or network
+calls. From this publication's persistent directory, reproduce with
+`python3 -B ../wu/replay.py > replay-output.json`. In the runner artifact
+directory, the identical attached script is `replay.py`, so use
+`python3 -B replay.py > replay-output.json` there instead.
+
+## 386. Rechecking the prior strip and the unbounded tail
+
+**Proposition 386.1 (The prior pieces join to the new band without a gap).**
+The replay embeds the twenty-two closed boxes for
+$[49/25,51/25]\times[0,1]$ from the prior certificate. It checks their
+containment, pairwise disjoint interiors, and total area $2/25$, as
+well as all $18,282$ strictly positive coefficients and full reverse
+reconstruction by the algorithm in §385. The same closed-cover
+argument proves that whole strip.
+
+For clarity, the unbounded-tail certificate is rederived here. If
+$S_\rho=-\sum_i\lambda_i\log\lambda_i$, Jensen's inequality for
+$-\log$ gives
+$$
+ S_\rho\ge-\log\sum_i\lambda_i^2\ge1-\sum_i\lambda_i^2.
+$$
+The first two atanh terms give $\log2\ge56/81$. With $u=Z_0-1>0$,
+integration of $1/(1+t)=1-t+t^2-t^3/(1+t)$ gives
+$\log Z_0\le u-u^2/2+u^3/3$. Consequently
+$$
+ \begin{gathered}
+ C\ge\left(\frac{11}{50}+\epsilon_0\right)T
+                         +\alpha S_\rho T,\\
+ \epsilon_0=\frac{186858749995084240683}
+                  {293836119197890484633600}>0.
+ \end{gathered}
+ \tag{386.1}
+$$
+The atanh tail also gives
+$$
+ \log2\le\frac23+\frac2{81}
+              +\frac2{5\cdot3^5}\frac98<\frac{25}{36}.
+$$
+Thus $\alpha\ge a_*=(36/25)\kappa$, and
+$$
+ C\ge\left(\frac{11}{50}+\epsilon_0\right)T
+          +a_*\frac{T^2-\sum_i m_i^2}{T}.
+ \tag{386.2}
+$$
+In (384.1) replace $C_-$ by $(11/50)T$ and $\delta$ by $1/50$;
+call the resulting first polynomial $F_0$, retaining $D_i,B_h,E_h$.
+After multiplying the improved comparison matrix by $T>0$, form
+$$
+ \begin{aligned}
+ F_+&=TF_0+a_*(T^2-\sum_i m_i^2)S^2,\qquad B_+=TB_h,\\
+ P_{+,\rm tr}&=2F_++B_+,\qquad
+ P_{+,\rm det}=F_+^2+F_+B_++T^2E_h.
+ \end{aligned}
+ \tag{386.3}
+$$
+Substitute $h=19/6+t$, $t\ge0$. Keep the power basis $t^a$, the
+degree-$n$ simplex basis, and the degree-$12$ Bernstein basis in $s$.
+For substituted monomial coefficients $c_{ijkaf}$ the conversion is
+$$
+ \beta_{ijkab}=\frac1{\binom n{i,j,k}}
+               \sum_{f\le b}c_{ijkaf}\frac{\binom bf}{\binom{12}f}.
+ \tag{386.4}
+$$
+Every coefficient is included, with missing monomials zero. Exact
+arithmetic and full reverse reconstruction give
+
+| Polynomial | Simplex degree | $t$ degree | Count | Minimum |
+|---|---|---|---|---|
+| Trace | 2 | 6 | 546 | $15583083/59652320$ |
+| Determinant | 4 | 12 | 2,535 | $15583083/596523200$ |
+
+All coefficients are strictly positive. The $t^0$ terms are positive
+on the whole closed simplex and $s\in[0,1]$, while the terms of higher
+$t$ power are nonnegative. This certifies every $h\ge19/6$, with no
+upper cutoff. Keeping the reserve $\epsilon_0T$ in the unscaled
+matrix yields the stronger tail estimate
+$\Delta>1/50+\epsilon_0$ for $\lambda_1>0$.
+
+## 387. Completion of the closed-cone argument
+
+**Corollary 387.1 (Rank one and both joining walls are included).** The
+three closed domains
+$$
+ [49/25,51/25]\times[0,1],\quad
+ [51/25,19/6]\times[0,1],\quad
+ [19/6,\infty)\times[0,1]
+$$
+cover every $h\ge49/25$, $0\le s\le1$, including both common walls.
+Since $(49/25)^3=117649/15625$, this is exactly (380.4) when
+$\lambda_1>0$.
+
+If $\lambda_1=0$, the density is rank one. In any chosen eigenframe,
+approximate it by normalized spectra
+$(\varepsilon,\varepsilon,1-2\varepsilon)$ with
+$\varepsilon\downarrow0$. For sufficiently small $\varepsilon$
+these belong to the tail. Finite-dimensional continuity of the
+powers and entropy gives
+$\Delta\ge1/50+\epsilon_0>1/10000$ at rank one.
+This completes the proof of Theorem 380.1. The single replay rechecks
+$13,296+18,282+3,081=34,659$ positive coefficients, all thirty-eight
+finite leaves, and both unbounded-tail polynomials.
+
+## 388. A full-density neighborhood and faithful states
+
+**Corollary 388.1 (The original deficit stays strictly positive nearby).**
+Let $\rho$ satisfy Theorem 380.1, and let $\sigma$ be any complex
+four-dimensional density, with
+$$
+ \eta=\|\sigma-\rho\|_1\le10^{-18}.
+$$
+Then
+$$
+ \Delta(\sigma)>\frac9{100000}.
+ \tag{388.1}
+$$
+Here $\|\cdot\|_1$ is the full trace norm, without a factor $1/2$.
+For positive contractions $A,B$ and $0<a<1$, operator monotonicity
+and the scalar bound $(b+d)^a\le b^a+d^a$ give
+$$
+ \|A^a-B^a\|_{\rm op}\le\|A-B\|_{\rm op}^a\le\eta^a.
+$$
+Indeed use $A\le B+dI$ and functional calculus for $B+dI$, then
+interchange $A,B$. Telescoping each directed mixed trace bounds its
+variation by $4(\eta^{1/3}+\eta^{2/3})$. The sum of their coefficients
+is $A_w+B_w+A_c+B_c=3/2+612/4097<2$. The affine energy variation is
+at most $(9/2)\eta$, since the identity term cancels between states.
+
+The ordered eigenvalue laws have total variation $q\le\eta/2$.
+Maximal coupling gives
+$|S(\sigma)-S(\rho)|\le h_2(q)+q\log3\le4\sqrt\eta$:
+use $-q\log q\le\sqrt q$,
+$-(1-q)\log(1-q)\le q$, and $\log3<2$.
+As $\|\log D\|_{\rm op}<12$ and $\alpha<1/2$, a uniform bound is
+$$
+ |\Delta(\sigma)-\Delta(\rho)|
+ \le12\eta+8(\eta^{1/3}+\eta^{2/3})+2\sqrt\eta.
+ \tag{388.2}
+$$
+At the stated radius this is at most the exact rational
+$$
+ \frac{12}{10^{18}}+\frac8{10^6}+\frac8{10^{12}}+
+ \frac2{10^9}<\frac1{100000}.
+$$
+Subtracting from Theorem 380.1 proves (388.1). In particular
+$$
+ \sigma_\varepsilon=(1-\varepsilon)\rho+\varepsilon D,
+ \qquad 0<\varepsilon\le\frac1{2\cdot10^{18}},
+ \tag{388.3}
+$$
+is faithful, satisfies $\sigma_\varepsilon\ge\varepsilon D>0$,
+and has $\|\sigma_\varepsilon-\rho\|_1\le2\varepsilon$.
+The neighborhood allows arbitrary vacuum occupation, coherences and
+complex frames; only its center is required to be in the stated cone.
+
+## 389. The unhalved homogeneous original physical deficit
+
+**Proposition 389.1 (Exact return to Wu's original observable).** For $X\ge0$
+put $G=D^{1/6}$, $Y=GXG$, and $T_X=\operatorname{Tr}Y^3$. Define
+$$
+ K_V(X)=\tfrac12\{V^*V,X\}-V^*XV,\qquad
+ \mathcal L=\sum_{t=2,16}\left[
+ \frac2{1+t^3}K_J+\frac{2t^3}{1+t^3}K_{J^*}\right],
+ \tag{389.1}
+$$
+with the original $J_w,J_c$. For $X\ne0$, the full homogeneous cubic
+deficit is exactly
+$$
+ \begin{aligned}
+ \mathcal D(X)={}&\frac98\operatorname{Tr}(Y^2G\mathcal L(X)G)\\
+ &-\alpha\left[\operatorname{Tr}(Y^3\log Y^3)-T_X\log T_X
+                         -\operatorname{Tr}(Y^3\log D)\right]\\
+ ={}&T_X\Delta(Y^3/T_X).
+ \end{aligned}
+ \tag{389.2}
+$$
+To check the coefficients, $GJG^{-1}=t^{-1/2}J$ gives
+$$
+ G\mathcal L_t(X)G=\frac2{1+t^3}\left[
+ \tfrac12\{J^*J,Y\}+\tfrac{t^3}2\{JJ^*,Y\}
+                 -tJ^*YJ-t^2JYJ^*\right].
+$$
+Multiply by $Y^2$, take the trace and use cyclicity. The factor $9/8$
+then gives $T_XE_t$, since $\gamma_t=9/[4(1+t^3)]$.
+Scaling the logarithm gives precisely the entropy in (389.2).
+Hence the cone implies $\mathcal D(X)>T_X/10000$, and its full-density
+neighborhood implies $\mathcal D(X)>9T_X/100000$.
+For every faithful $\sigma$ in §388,
+$$
+ X=D^{-1/6}\sigma^{1/3}D^{-1/6}>0
+$$
+is a positive invertible original observable with $T_X=1$ and the
+stated strict deficit. All positive scalar multiples retain the sign,
+as $\mathcal D(cX)=c^3\mathcal D(X)$. The zero observable has deficit
+zero. No normalization factor or halving of the physical deficit is
+suppressed.
+
+## 390. A new interior complex example, reproducibility and attribution
+
+**Proposition 390.1 (The new band contains spectra outside both adjacent pieces).**
+Take $s=1/2$, $h=5/2$, so the normalized spectrum is
+$(1,8,125)/134$. Let $U_{jk}=\omega^{jk}/\sqrt3$ for $j,k=0,1,2$,
+$\omega=e^{2\pi i/3}$, with rows $(u_1,u_2,g)$.
+This complex Fourier frame has $x=(1/3,1/3,1/3)$. Its distinct spectrum
+lies strictly inside the newly filled band, outside the prior
+$[49/25,51/25]$ strip and $h\ge19/6$ tail. Its mixtures (388.3)
+give faithful original observables by §389. Disjointness from every
+other prior sufficient sector is not asserted.
+
+The replay additionally checks the signed four-dimensional CAR and
+parity identities and the physical reduction, compression trace and
+compression determinant on fifteen rational or Gaussian-rational
+fixtures, including five complex frames. Those fixture checks verify
+the formulas; the complete rational polynomial certificates prove
+continuum positivity. Its JSON output records `PASS`, all corner
+envelopes, leaf minima and indices, fingerprints, full reconstruction,
+both covering checks, the tail reserve and the full-density modulus.
+
+Jinsong Wu retains attribution for Conjecture 3.14, Remark 3.15 and the
+original coefficient, generator and entropy in arXiv:2610.33686v1,
+especially (2.1), (2.4), (3.20)–(3.22) and (3.54)–(3.55).
+The attained compression, rational logarithm intervals, polynomial
+methods and prior strip/tail are reused from Wu V §§367–379 and the
+round-21 certificate. The new contribution is the exact sixteen-leaf
+full-band bridge, its signs and full reconstruction, and the resulting
+continuous connection of the old strip to the old tail.
+
+## 391. The entire no-vacuum spectrum at the original unequal temperatures
+
+**Theorem 391.1 (All complex no-vacuum densities).** Fix the original signed
+two-mode cubic functional of §380 at Gibbs root odds $2,16$.
+For every positive semidefinite density supported on
+$\operatorname{span}\{|01\rangle,|10\rangle,|11\rangle\}$, the true deficit
+satisfies $\Delta>1/10000$. The conclusion holds for every complex eigenframe.
+All densities within trace norm $10^{-18}$ of this set have
+$\Delta>9/100000$ in the original physical model.
+
+Proof. For $\lambda_1>0$, the ordered spectral roots satisfy $h\ge1$ and
+$0\le s\le1$ in the notation of §380. §§383–387 already give the bound for
+$h\ge49/25$. For $1\le h\le49/25$, use the mass interpolation,
+rational corner enclosures, and polynomials of §§382–385, with the same
+margin $\delta=1/10000$. Use the Cartesian product of consecutive
+intervals from the knot lists
+$$
+\begin{aligned}
+ h&\in\{1,5/4,3/2,7/4,19/10,48/25,97/50,39/20,49/25\},\\
+ s&\in\{0,1/16,3/32,7/64,1/8,5/32,3/16,1/4,1/2,1\}.
+\end{aligned}
+$$
+The 72 closed rectangles have pairwise disjoint interiors and total
+area $24/25$. On every rectangle expand the trace polynomial in the
+degree-2 simplex basis and degree-3 Bernstein bases in the two rescaled
+roots. Expand the determinant in the degree-4 simplex basis and
+degree-6 Bernstein bases in the roots. Use the same coefficient
+conversion and exact backward reconstruction as in §385.
+
+The 6,912 trace coefficients have exact minimum
+$$
+ \frac{641363565963880981723151814971467}
+      {628873502473189221870946222080000}.
+$$
+The 52,920 determinant coefficients have exact minimum
+$$
+ \frac{34010242186580012048888571816380248652326809252706720746511325510109}
+      {12489955417250870397895286205303113708768644720230400000000000000000}.
+$$
+Both minima are strictly positive. These numbers use the lower endpoint
+rounded down on the denominator $2^{72}$ at each corner as in §382.
+Backward expansion reconstructs every ordinary coefficient on each
+rectangle. Positivity implies the shifted lower comparison matrix is
+positive definite, giving $\Delta>1/10000$ on the entire added closed band.
+The result includes $h=1$, $s=0$, and $s=1$. Rank one follows from the
+tail argument of §387. The neighborhood follows from the same uniform
+modulus in §388. The normalized and homogeneous forms are related by the
+exact identity of §389.
+
+The two finite bands, inherited strip and unbounded tail give 94,491
+positive rational coefficients in total. The stated temperature pair,
+cubic exponent, and no-vacuum subspace specify this result.
+[Wu, arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/abs/2610.33686v1)
+
+## 追加锚（本行以下为增补区）

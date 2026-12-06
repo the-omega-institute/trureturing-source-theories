@@ -1,0 +1,65 @@
+**Theorem 380.1 (The upper no-vacuum spectral range).** Use ordinary matrix
+trace, natural logarithms, $p=3$, and occupation order $00,01,10,11$.
+Put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, and retain
+the original signed CAR jumps and parity
+$$
+ J_w=e\otimes I,\qquad J_c=Z\otimes e,\qquad \Pi=Z\otimes Z.
+ \tag{380.1}
+$$
+The cube-root Gibbs odds are the fixed physical numbers $t_w=2$ and
+$t_c=16$. Thus
+$$
+ \begin{gathered}
+ \beta_w=3\log2,\quad \beta_c=12\log2,\quad
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+       \frac{\operatorname{diag}(1,4096)}{4097},\\
+ \alpha=\alpha_3^*(12\log2)=\frac{255}{1456\log2},\qquad
+ \gamma_w=\frac14,\quad \gamma_c=\frac9{16388}.
+ \end{gathered}
+ \tag{380.2}
+$$
+For a four-dimensional density $\rho$ define the original deficit
+$$
+ \begin{aligned}
+ E_t(\rho)&=\gamma_t\bigl[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\bigr],\\
+ \Delta(\rho)&=E_2(\rho)+E_{16}(\rho)
+ -\alpha\bigl[\operatorname{Tr}\rho\log\rho
+                 -\operatorname{Tr}\rho\log D\bigr].
+ \end{aligned}
+ \tag{380.3}
+$$
+Here $(J,\gamma_t)=(J_w,\gamma_w)$ or $(J_c,\gamma_c)$ as appropriate;
+continuous powers and $0\log0=0$ include every rank. Let
+$H_{\rm nv}=\operatorname{span}\{u_1=|01\rangle,u_2=|10\rangle,
+g=|11\rangle\}$. Every density supported on this subspace, with every
+complex eigenframe and normalized ordered spectrum satisfying
+$$
+ 0\le\lambda_0\le\lambda_1\le\lambda_2,\qquad
+ \lambda_0+\lambda_1+\lambda_2=1,\qquad
+ \lambda_2\ge\frac{117649}{15625}\lambda_1,
+ \tag{380.4}
+$$
+obeys $\Delta(\rho)>1/10000$.
+
+For $\lambda_1>0$ write, throughout this append,
+$$
+ (\lambda_0,\lambda_1,\lambda_2)=\frac{(s^3,1,h^3)}{T},
+ \qquad T=1+s^3+h^3,\qquad 0\le s\le1.
+ \tag{380.5}
+$$
+The new result is the entire closed band
+$$
+ \frac{51}{25}\le h\le\frac{19}{6},\quad 0\le s\le1,
+ \qquad
+ \frac{132651}{15625}\lambda_1\le\lambda_2
+                       \le\frac{6859}{216}\lambda_1.
+ \tag{380.6}
+$$
+It includes the rank-two edge $s=0$, the repeated-small-root wall $s=1$,
+all complex phases, and all eigenframes at degeneracies. Joined to the
+previous strip $49/25\le h\le51/25$ and the previous unbounded tail
+$h\ge19/6$ of §§367–379, it proves (380.4), including rank one.
+The proof and replay below recheck those prior pieces as well.
+

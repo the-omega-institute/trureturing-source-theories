@@ -1,0 +1,22 @@
+**Corollary 387.1 (Rank one and both joining walls are included).** The
+three closed domains
+$$
+ [49/25,51/25]\times[0,1],\quad
+ [51/25,19/6]\times[0,1],\quad
+ [19/6,\infty)\times[0,1]
+$$
+cover every $h\ge49/25$, $0\le s\le1$, including both common walls.
+Since $(49/25)^3=117649/15625$, this is exactly (380.4) when
+$\lambda_1>0$.
+
+If $\lambda_1=0$, the density is rank one. In any chosen eigenframe,
+approximate it by normalized spectra
+$(\varepsilon,\varepsilon,1-2\varepsilon)$ with
+$\varepsilon\downarrow0$. For sufficiently small $\varepsilon$
+these belong to the tail. Finite-dimensional continuity of the
+powers and entropy gives
+$\Delta\ge1/50+\epsilon_0>1/10000$ at rank one.
+This completes the proof of Theorem 380.1. The single replay rechecks
+$13,296+18,282+3,081=34,659$ positive coefficients, all thirty-eight
+finite leaves, and both unbounded-tail polynomials.
+

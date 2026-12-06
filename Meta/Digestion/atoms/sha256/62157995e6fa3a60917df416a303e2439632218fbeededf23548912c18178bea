@@ -1,0 +1,52 @@
+**Theorem 391.1 (All complex no-vacuum densities).** Fix the original signed
+two-mode cubic functional of §380 at Gibbs root odds $2,16$.
+For every positive semidefinite density supported on
+$\operatorname{span}\{|01\rangle,|10\rangle,|11\rangle\}$, the true deficit
+satisfies $\Delta>1/10000$. The conclusion holds for every complex eigenframe.
+All densities within trace norm $10^{-18}$ of this set have
+$\Delta>9/100000$ in the original physical model.
+
+Proof. For $\lambda_1>0$, the ordered spectral roots satisfy $h\ge1$ and
+$0\le s\le1$ in the notation of §380. §§383–387 already give the bound for
+$h\ge49/25$. For $1\le h\le49/25$, use the mass interpolation,
+rational corner enclosures, and polynomials of §§382–385, with the same
+margin $\delta=1/10000$. Use the Cartesian product of consecutive
+intervals from the knot lists
+$$
+\begin{aligned}
+ h&\in\{1,5/4,3/2,7/4,19/10,48/25,97/50,39/20,49/25\},\\
+ s&\in\{0,1/16,3/32,7/64,1/8,5/32,3/16,1/4,1/2,1\}.
+\end{aligned}
+$$
+The 72 closed rectangles have pairwise disjoint interiors and total
+area $24/25$. On every rectangle expand the trace polynomial in the
+degree-2 simplex basis and degree-3 Bernstein bases in the two rescaled
+roots. Expand the determinant in the degree-4 simplex basis and
+degree-6 Bernstein bases in the roots. Use the same coefficient
+conversion and exact backward reconstruction as in §385.
+
+The 6,912 trace coefficients have exact minimum
+$$
+ \frac{641363565963880981723151814971467}
+      {628873502473189221870946222080000}.
+$$
+The 52,920 determinant coefficients have exact minimum
+$$
+ \frac{34010242186580012048888571816380248652326809252706720746511325510109}
+      {12489955417250870397895286205303113708768644720230400000000000000000}.
+$$
+Both minima are strictly positive. These numbers use the lower endpoint
+rounded down on the denominator $2^{72}$ at each corner as in §382.
+Backward expansion reconstructs every ordinary coefficient on each
+rectangle. Positivity implies the shifted lower comparison matrix is
+positive definite, giving $\Delta>1/10000$ on the entire added closed band.
+The result includes $h=1$, $s=0$, and $s=1$. Rank one follows from the
+tail argument of §387. The neighborhood follows from the same uniform
+modulus in §388. The normalized and homogeneous forms are related by the
+exact identity of §389.
+
+The two finite bands, inherited strip and unbounded tail give 94,491
+positive rational coefficients in total. The stated temperature pair,
+cubic exponent, and no-vacuum subspace specify this result.
+[Wu, arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/abs/2610.33686v1)
+
