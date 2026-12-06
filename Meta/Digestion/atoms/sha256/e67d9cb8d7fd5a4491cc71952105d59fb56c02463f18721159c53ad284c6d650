@@ -1,0 +1,12 @@
+## 51. Original denominators and genuine collective measurements
+
+For arbitrary independent Borel frame priors, let A and B₁ be the actual
+trace-one mixtures on the supplied edges. Retain their original positive
+sector eigenpairs, including sector masses, and write
+
+    x=λ_i+μ_j,  w=λ_iμ_j|⟨a_i,b_j⟩|²,
+    K=Σ w/x,  F(q)=Σ w q²/(x+q)²,  W(q)=Σ_{x≤q}w.
+
+Here q>0 is common to the whole physical experiment. In particular W(q)
+uses the cutoff on λ_i+μ_j. No normalized endpoint spectrum is substituted.
+

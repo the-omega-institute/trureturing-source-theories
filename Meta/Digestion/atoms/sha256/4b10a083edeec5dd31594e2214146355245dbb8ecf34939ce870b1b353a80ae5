@@ -1,0 +1,84 @@
+**Theorem 54.1 (Exact receiver exponent).** There is a constant C,
+depending only on the fixed entry band and dimension, such that for
+every null frame and every integer ℓ≥1,
+
+    |log s_ℓ(M)+ℓJ(M)|≤C log(ℓ+1).                    (54.2)
+
+The same estimate holds, with a possibly larger uniform C, for the
+individual unnormalized endpoint contribution s_{ℓ;i,j}(M) to (52.2),
+for every i,j. Thus the endpoint estimate does not require a lower bound
+on an empirical stationary marginal. The genuine endpoint mass satisfies
+a/9≤(M^ℓ)_{ij}/3≤b/9 for all ℓ≥1, by stochasticity and the entry band.
+Dividing by that mass changes its logarithm by a bounded constant, so the
+same estimate holds for the actual conditional endpoint error.
+
+**Proof.** In one cell the numerator amplitude sum in (52.2) is
+
+    Σ_{n→m}N_{ij}(n)exp[(1/2)Σ_{a,b}n_{ab}log M_{ab}].
+
+All terms are positive. The number of directed arrays, and also the
+number of endpoint/count cells, is polynomial in ℓ. Equations (53.1)
+and (53.2) therefore give, up to O(log(ℓ+1)), the maximum over actual
+arrays with their actual endpoints of
+
+    ℓΨ_M(q),  Ψ_M(q)=2H(q)-H(q^s)+Σ_{a,b}q_{ab}log M_{ab}. (54.3)
+
+This comparison applies separately to each endpoint contribution too.
+For an open word, add the single closing edge i→j and normalize by ℓ+1.
+The resulting q' is balanced and ||q'-q||₁≤2/(ℓ+1). For a closed word
+q is already balanced. The entropy modulus from §53 and the uniformly
+bounded log M give the upper bound by ℓ max_{F₃}Ψ_M+O(log(ℓ+1)). Adding
+an edge here is a count comparison, not a change to the supplied state.
+
+For the lower bound choose any maximizer q of Ψ_M on F₃ and apply the
+cycle rounding construction in §53 for the desired endpoints. Its legal
+counts satisfy ||n/ℓ-q||₁=O(1/ℓ). Keep this one directed term in its
+actual numerator, use the lower bound (53.1) there and the upper bound
+(53.2) for that cell's denominator. This yields
+ℓ max_{F₃}Ψ_M-O(log(ℓ+1)). The estimates are uniform in M. The finitely
+many ℓ<13 are absorbed by enlarging C: positive entry bounds give a
+uniformly positive contribution from at least one path at each endpoint.
+
+For balanced q, q and q^s have the same marginal, and
+
+    D(q‖Mπ)=-H(q)-Σq log M,
+    D(q‖q^s)=H(q^s)-H(q).
+
+The second identity uses the symmetry of log q^s. Thus -Ψ_M equals the
+objective in (54.1), proving (54.2). This entropy representation proves
+continuity even at boundary flows. It also gives
+
+    |J(M)-J(N)|≤max_{a,b}|log M_{ab}-log N_{ab}|,
+
+so both minima in (54.1) exist. □
+
+Put Λ(S)=Σ_b log(ℓ_b+1). For every finite segmentation, Theorem 54.1 gives
+
+    exp[-TJ(M)-CΛ(S)]≤R_U(S;M)≤exp[-TJ(M)+CΛ(S)],
+    |log sup_W R_U(S;M(W,0))+TJ_*|≤CΛ(S).              (54.4)
+
+The lower bound chooses an actual minimizing frame. For the Haar null
+average the same bounds hold with an enlarged C: integrate (54.4) on
+an arc of radius 1/(T+1) around a minimizing frame. The Lipschitz bound
+changes TJ by O(1), and the arc mass is at least c/(T+1). Its logarithmic
+cost is absorbed by Λ(S), since ∏_b(ℓ_b+1)≥T+1. Both full orientation
+circles are retained; transposition identifies their corresponding
+values of J.
+
+Concavity gives Λ(S)≤B log(1+T/B). Hence for every B=o(T) sequence,
+without restrictions on its smallest or largest block,
+
+    lim -T^{-1}log sup_W R_U(S;M(W,0))=J_*.             (54.5)
+
+The Haar null average has the same limit. The alternative error is
+exactly zero. This is a matching statement about this specified receiver.
+
+Since the actual alternative support is contained in P_S, Proposition
+51.1 strengthens, for every finite supply and all allowed priors, to
+
+    K≤min{(1-d_min)^{V₃(S)},exp[-TJ_*+CΛ(S)]},
+    F(q)≤(q/4)min{(1-d_min)^{V₃(S)},exp[-TJ_*+CΛ(S)]},
+    W(q)≤q min{(1-d_min)^{V₃(S)},exp[-TJ_*+CΛ(S)]}.     (54.6)
+
+No matching lower bound for K or F is asserted by (54.5).
+

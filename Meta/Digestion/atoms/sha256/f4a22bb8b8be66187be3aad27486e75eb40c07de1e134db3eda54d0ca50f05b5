@@ -1,0 +1,29 @@
+**Theorem 50.1 (Finite segmentation formula).** With
+
+    V₃(S)=Σ_b floor(ℓ_b/3),
+
+the alternative conditional error is identically zero, and the exact
+worst null conditional error is
+
+    R₃(S)=(1-d_min)^{V₃(S)}.                            (50.1)
+
+**Proof.** For fixed null M, the conditional transfer for passing a triple
+is
+
+    H_M=M³-d(W)I.                                      (50.2)
+
+Only the three closed-triangle sectors lose mass. For each starting
+vertex that loss is d(W), as follows by removing the stationary factor
+from Theorem 49.1. All entries of H_M are nonnegative, and every column
+sum is 1-d(W). The untouched remainder has transfer M^s, s∈{0,1,2},
+whose column sums are one. Contract these genuine transfers against the
+initial uniform column and final all-ones row. Each true block has
+no-click probability (1-d(W))^{floor(ℓ_b/3)}. Multiplication over true
+blocks proves the formula at fixed W. Attainment in Theorem 49.1 proves
+the exact supremum. Every symmetric alternative is in the range of every
+no-click projection. No independently stationary preparation at an
+internal cut is used. □
+
+For B=o(T), V₃=T/3+O(B) and the rate is c₃. Equation (50.1), including
+R₃=1 when V₃=0, remains the finite statement for arbitrary supplies.
+

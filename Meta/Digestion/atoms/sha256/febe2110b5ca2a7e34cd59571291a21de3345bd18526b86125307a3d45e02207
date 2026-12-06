@@ -1,0 +1,44 @@
+## 56. Provenance and verification scope
+
+This continuation derives from the 6 December 2026 author proof
+“A quantitative h=1 endpoint theorem for the actual stationary-edge
+O(2) MPS”, crossdomain-dec06-round9/mps/proof.txt, SHA-256
+0e9a628ed82a789c4043054efc813e20bc680f52b0449ad4ff32880c753b8961.
+The independent audit in crossdomain-dec06-round9/mps-review directly
+checks Theory d7a48df80784cf71d816318ab25a4ad7bf816ed2, this volume
+through §48, and main c920f4f2289d2a880b40a23cd9d50e5419afa61e.
+The endpoint-uniform formulation in Theorem 54.1 makes the same cycle
+construction explicit for every prescribed endpoint pair.
+
+The physical amplitudes, coherent kernels, pair exponent, original
+spectral quantities, grouped POVM and Haar comparison are prior results
+of §§1, 13–15 and 45–48. The canonical certificate comparison uses
+§42, and the physical pair lower bound uses §41. The exact three-edge
+alternative-dark receiver and the evaluated undirected-cell coherent
+receiver are the present endpoint contribution. Multinomial entropy,
+last-exit lists and directed Euler constructions are standard counting
+methods, supplied here with the particular endpoint constraints.
+
+The pinned main files ChernoffInformationZeroCriterion.lean,
+MarkovAdditiveGlobal.lean and InwardArborescence.lean respectively
+provide finite classical Chernoff information, Perron/Doob rebasing and
+rooted directed-tree counting. Main's Mathlib pin is
+56a005855ea17e0b0958f73ec801ae140b0a1679. Its simple-graph Trails.lean
+does not provide the directed multigraph count theorem used here. None
+of these formal files is presented as a formalization of this continuum
+result.
+
+The independent lightweight replay uses exact fractions and a certified
+outward enclosure of the radical. It reproduces (49.2)–(49.3), (55.1)
+and the >25 comparison. Exhaustive vertex words through eight edges
+check 5,913 directed endpoint/count cases, including the same-endpoint
+near-symmetric orientation and the last-exit polynomial bounds. At an
+actual physical frame it reproduces (52.2) and exact alternative
+acceptance numerically; ten actual frame/orientation samples check the passing
+transfer contraction. Another 540 finite fixtures exercise cycle
+rounding with all endpoint pairs and boundary flows. These finite
+checks corroborate the analytic proof, rather than prove its continuum
+or asymptotic claims. No exhaustive literature priority, fresh external
+source certification, Lean/kernel verification, official acceptance or
+external publication is claimed by this audit.
+

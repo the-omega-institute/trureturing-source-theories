@@ -1,0 +1,8 @@
+## 50. Exact transfer on an arbitrary physical segmentation
+
+Let S=(ℓ₁,…,ℓ_B) be any supply of independently stationary true blocks,
+with positive integer lengths and T=Σ_bℓ_b. In each block apply (49.1)
+on successive disjoint triples, retaining its final zero, one or two
+edges. Let P_good be the product of the no-click projections. The binary
+POVM accepts the alternative on P_good and the null on I-P_good.
+

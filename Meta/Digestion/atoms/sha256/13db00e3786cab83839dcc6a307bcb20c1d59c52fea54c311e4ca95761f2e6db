@@ -1,0 +1,12 @@
+## 54. Matching variational exponent and all sublinear boundaries
+
+Let F₃ be the compact set of nonnegative 3×3 arrays of total mass one
+whose row and column marginals agree. For q∈F₃ denote that marginal by π.
+Define
+
+    J(M)=min_{q∈F₃}{D(q‖(M_{ab}π_b)_{ab})+D(q‖q^s)},
+    J_*=min_{W∈O(2)}J(M(W,0)).                        (54.1)
+
+Here D is classical relative entropy between probability arrays. Zero
+terms use their continuous extensions. In particular q^s_{ab}≥q_{ab}/2.
+

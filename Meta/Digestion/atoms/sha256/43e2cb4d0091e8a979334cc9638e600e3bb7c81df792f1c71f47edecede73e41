@@ -1,0 +1,83 @@
+## 53. Endpoint path counts and complete flow realizability
+
+Use column counts n_{ab}, so an edge goes from b to a. For a realized
+length-ℓ array and true endpoints j→i, let N_{ij}(n) count its vertex
+words and d_v=Σ_a n_{av} count exits. For a probability array q, including
+one with unequal row and column marginals, define
+
+    H(q)=-Σ_{a,b}q_{ab}log(q_{ab}/π_b),  π_b=Σ_aq_{ab},
+    q^s=(q+qᵀ)/2.
+
+Zero columns contribute zero. Uniformly over all realized counts and
+endpoints,
+
+    (ℓ+1)^{-11}exp[ℓH(n/ℓ)]≤N_{ij}(n)≤exp[ℓH(n/ℓ)].  (53.1)
+
+Indeed, recording the ordered destination list on successive exits from
+each vertex injects paths into ∏_v d_v!/∏_{a,v}n_{av}! lists. Choose an
+in-arborescence toward i on the active vertices, using only positive
+count edges. It exists because every active vertex reaches i along a
+suffix of a realizing path. Require each non-root list to end with its
+tree parent. The proportion of lists satisfying this is
+
+    ∏_{v≠i, active} n_{parent(v),v}/d_v ≥ ℓ^{-2}.
+
+Every such collection gives a complete Euler traversal from j. Degree
+balance permits premature termination only at i. If unused edges then
+remain, their residual counts are balanced. Starting at a vertex with
+unused exits, follow unused last-exit tree edges toward i. The first
+exhausted vertex on this route would have an unused entering edge; residual
+balance gives it an unused exit, a contradiction. Destination lists and
+complete words recover one another. The standard multinomial bounds,
+with at most three columns and three destinations per column, contribute
+at most (ℓ+1)^9. This proves (53.1), including inactive vertices.
+
+For a nonempty undirected cell with endpoints i,j, set
+N_{ij}(m)=Σ_{n→m}N_{ij}(n). Its q^s is independent of the orientation n.
+Then, uniformly in every cell and both endpoints,
+
+    log N_{ij}(m)=ℓH(q^s)+O(log(ℓ+1)).                 (53.2)
+
+For the upper bound there are at most (ℓ+1)^9 directed arrays. For each
+one, its row and column marginals differ by (e_i-e_j)/ℓ. Therefore
+H(qᵀ)-H(q)=O(log(ℓ+1)/ℓ). Concavity of conditional entropy gives
+H(q)≤H(q^s)+O(log(ℓ+1)/ℓ), and (53.1) gives the upper bound.
+
+For the lower bound, split each off-diagonal undirected multiplicity
+into opposite directed pairs, leaving one simple edge exactly when the
+multiplicity is odd. The leftover graph has odd-degree vertices i,j if
+these differ, and none otherwise. On three vertices it can be oriented
+as a trail from j to i and any remaining cycle; when i=j it is empty
+or a triangle. Add the paired edges back in both directions and retain
+the given loops. The resulting array ñ has exactly the original m and
+endpoints, with |ñ_{ab}-ℓq^s_{ab}|≤1/2 off diagonal. Its underlying graph
+is the same connected active graph as that of a realizing path. Directed
+degree balance and weak connectivity give an Euler trail: for distinct
+endpoints, add the edge i→j; a balanced weakly connected directed graph
+has a circuit obtained by splicing successive circuits, and deletion of
+the added edge gives the required trail. Apply (53.1) to ñ.
+
+All entropy errors here are uniform at zero counts. Write H as joint
+entropy minus column entropy and apply, entrywise, the bound
+
+    |(-x log x)-(-y log y)|≤|x-y|log(e/|x-y|)
+
+on [0,1], with its continuous interpretation at x=y. There are only nine
+entries and three marginal entries. This proves (53.2).
+
+Finally every balanced nonnegative three-vertex probability flow is a
+nonnegative sum of the eight simple directed cycles: three loops, three
+two-cycles and two oriented triangles. Repeated subtraction on a positive
+cycle proves this decomposition. Write q=Σ_Cα_C1_C, so Σ_C|C|α_C=1;
+the sum of the eight possible cycle lengths is 15. For ℓ≥13 take
+floor((ℓ-12)α_C) copies of each cycle. Their total length is at most ℓ-12
+and greater than ℓ-27. Add one oriented triangle, then, for prescribed
+distinct endpoints j→i, one edge j→i. Fill the remaining length with
+loops at j. The result has length exactly ℓ, the correct degree imbalance,
+and connected support. It therefore has an actual Euler word with those
+endpoints, and its counts differ entrywise from ℓq by an absolute
+constant. For equal endpoints omit the extra edge. Thus every balanced
+flow, including flows on the boundary and with disconnected limiting
+support, is approximated within O(1/ℓ) by actual words for any prescribed
+pair of true endpoints.
+

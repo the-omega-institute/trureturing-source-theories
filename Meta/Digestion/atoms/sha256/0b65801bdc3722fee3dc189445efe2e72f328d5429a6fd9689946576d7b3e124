@@ -1,0 +1,29 @@
+## 52. A coherent receiver retaining complete undirected count cells
+
+For one true block, let C_{i,j,m} be the nonempty cells of legal paths
+from j to i with fixed three loop counts and fixed three undirected
+off-diagonal counts. Define
+
+    |Ω_{i,j,m}⟩=|C_{i,j,m}|^{-1/2}Σ_{w∈C_{i,j,m}}|w⟩,
+    P_ℓ=Σ_{i,j,m}|Ω_{i,j,m}⟩⟨Ω_{i,j,m}|.             (52.1)
+
+The vectors are orthonormal. Every symmetric alternative bridge lies in
+their span because its amplitude is constant on each cell. On the true
+supply use P_S=⊗_bP_{ℓ_b}, accepting alternative on P_S. For fixed null M,
+its conditional error is exactly
+
+    R_U(S;M)=∏_b s_{ℓ_b}(M),
+    s_ℓ(M)=(1/3)Σ_{i,j,m}
+      [Σ_{w∈C_{i,j,m}}∏_{a,b}M_{ab}^{n_{ab}(w)/2}]²/|C_{i,j,m}|.
+                                                               (52.2)
+
+The factor 1/3 occurs once per true block. Off-diagonal matrix elements
+between paths in a cell are retained. This measurement is a coherent
+rank-one projection per cell; directed counts are not first measured.
+
+A local triangle reversal preserves the true endpoints and undirected
+counts. The uniform vector in each cell is orthogonal to every local
+triangle difference. Consequently P_S≤P_good, and
+
+    R_U(S;M)≤(1-d(W))^{V₃(S)}.                         (52.3)
+
