@@ -1,0 +1,26 @@
+## 550. An exact rare environmental flag preserving both retained marginals
+
+Introduce an environmental flag $F$ with orthonormal labels $h,c$. It is retained by $C$. In the hard sector use (548.1). In the common sector use
+
+$$
+r_c=y=P\otimes I_L/2,\qquad s_c=s=I_4/4,\qquad
+\rho_c=Jy,\qquad \sigma_c=Js=I_8/8.
+\tag{550.1}
+$$
+
+The common retained source and reference marginals are again $P,Q$. Its quotient benchmark is $y$, and its native benchmark is $Jy=\rho_c$. Since $D(y\Vert s)=D(P\Vert Q)$, both its actual total loss and its removed entropy vanish.
+
+For $0<t<1$ define, in flag order,
+
+$$
+\begin{aligned}
+\rho_t&=t\rho_h\oplus(1-t)Jy,&
+\sigma_t&=t\sigma_h\oplus(1-t)Js,\\
+r_t=C\rho_t&=tr\oplus(1-t)y,&
+s_t=C\sigma_t&=ts\oplus(1-t)s.
+\end{aligned}
+\tag{550.2}
+$$
+
+This is a state construction on the fixed physical space $R\otimes L\otimes F\otimes G$, with $R$ still a qubit. The direct sums describe states diagonal in $F$; they do not replace $R$ by a selected subspace. The quotient traces only $G$, and $J$ resets only $G$ to its fair law. On general operators $C$ keeps all coherences in $F$.
+

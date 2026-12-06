@@ -1,0 +1,37 @@
+**Lemma 552.1 (exact linear source-reset log identity).** For any normalized density $x$ on $R\otimes L$, define the hard removed entropy for the same reference by
+
+$$
+\delta_h(x)=D(Jx\Vert\sigma_h)-D(x\Vert s).
+$$
+
+Then
+
+$$
+\begin{aligned}
+\delta_h(x)
+&=\operatorname{Tr}Jx(\log Js-\log\sigma_h)\\
+&=-\frac12\operatorname{Tr}x\{\log(I_4+hH)+\log(I_4-hH)\}\\
+&=-\frac12\log(1-h^2)\operatorname{Tr}(xH^2).
+\end{aligned}
+\tag{552.3}
+$$
+
+In particular
+
+$$
+\operatorname{Tr}(yH^2)=\frac9{16},\qquad
+c_0:=\delta_h(y)=\frac9{32}\log(4/3)>0,\qquad
+\delta_{t,\varepsilon}=t\varepsilon c_0.
+\tag{552.4}
+$$
+
+Proof. As in VI Lemma 535.1, $D(Jx\Vert Js)=D(x\Vert s)$ because the fair-sign logarithms cancel. Subtracting relative entropies proves the first line of (552.3). This makes the removed entropy linear in the reset source, even though neither individual relative entropy is linear. Here $Js=I_8/8$ and the sign blocks of $\sigma_h$ are $(I_4\pm hH)/8$, proving the second line. The two logarithms commute as functions of $H$; their sum is $\log(I_4-h^2H^2)$. Since $H^2$ is the projection onto $\operatorname{span}\{\psi',01\}$, the last line follows. Finally
+
+$$
+\langle\psi',y\psi'\rangle=\frac3{16},\qquad
+\langle01,y01\rangle=\frac38,\qquad
+\operatorname{Tr}(rH^2)=0.
+$$
+
+These give (552.4), including the hard flag weight $t$. This calculation does not assume that $x_\varepsilon$ commutes with $r$ or with $\sigma_h$. $\square$
+

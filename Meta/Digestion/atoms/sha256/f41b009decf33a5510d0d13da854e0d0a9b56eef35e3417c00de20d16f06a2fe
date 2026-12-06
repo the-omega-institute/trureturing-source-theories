@@ -1,0 +1,42 @@
+**Theorem 553.1 (faithful forward lower bound and the same Poisson limit).** With the benchmarks fixed as in (550.3),
+
+$$
+\begin{aligned}
+\|r_{t,\varepsilon}^{\otimes N}-r_t^{\otimes N}\|_1
+&\le Nt\varepsilon e_{C,h}\le2Nt\varepsilon,\\
+\|\rho_{t,\varepsilon}^{\otimes N}-\rho_t^{\otimes N}\|_1
+&\le Nt\varepsilon e_{C,h}\le2Nt\varepsilon.
+\end{aligned}
+\tag{553.1}
+$$
+
+If $G_{N,t,\varepsilon}$ denotes the faithful testing contrast, then
+
+$$
+\begin{gathered}
+|G_{N,t,\varepsilon}-G_{N,t}|
+\le2Nt\varepsilon e_{C,h}\le4Nt\varepsilon,\\
+\alpha_{N,t,\varepsilon}^\to
+\ge\frac14\left[
+Nt(1-t)^{N-1}g-2Nt\varepsilon e_{C,h}
+\right]_+.
+\end{gathered}
+\tag{553.2}
+$$
+
+In particular, for $\varepsilon=t^3$ and $Nt\to\lambda>0$,
+
+$$
+G_{N,t,t^3}\longrightarrow\mathcal G(\lambda),\qquad
+\liminf\alpha_{N,t,t^3}^\to
+\ge\mathcal G(\lambda)/4
+\ge\lambda e^{-\lambda}g/4>0.
+\tag{553.3}
+$$
+
+Proof. The one-copy quotient perturbation is exactly
+$t\varepsilon\|y-r\|_1=t\varepsilon e_{C,h}$.
+The reset $J$ preserves the trace norm of a Hermitian operator, so the native perturbation has the same norm. Telescope the difference of the two $N$-fold products into $N$ terms. Each remaining tensor factor is a density with trace norm one, proving (553.1). Apply the reverse triangle inequality separately to the two source–benchmark norms; the benchmarks did not change. This proves the first line of (553.2), and Lemma 547.2 proves its second line. Finally $Nt\varepsilon=(Nt)t^3\to0$, so the exact ideal limit in Theorem 551.1 also holds after regularization. $\square$
+
+This perturbative proof is needed: the faithful hard decoder no longer maps the hard source exactly, so nonnegativity of every faithful conditional $d_k$ has not been assumed.
+

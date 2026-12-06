@@ -1,0 +1,20 @@
+**Definition 547.1 (arbitrary common forward deficiency).** For $N\ge1$ put
+
+$$
+\begin{aligned}
+\alpha_N^\to
+&=\inf_{\Phi\ {\rm CPTP}}\max\left\{
+\frac12\|\Phi(\rho^{\otimes N})-r^{\otimes N}\|_1,\
+\frac12\|\Phi(Y^{\otimes N})-Y_C^{\otimes N}\|_1
+\right\},\\
+\alpha_N^\leftarrow
+&=\inf_{\Psi\ {\rm CPTP}}\max\left\{
+\frac12\|\Psi(r^{\otimes N})-\rho^{\otimes N}\|_1,\
+\frac12\|\Psi(Y_C^{\otimes N})-Y^{\otimes N}\|_1
+\right\}.
+\end{aligned}
+\tag{547.3}
+$$
+
+A channel in each infimum is the same for the two labels. It may act jointly on all available systems, change the retained registers, randomize flags, and couple copies. Thus a lower bound on $\alpha_N^\to$ also holds for any more restrictive class of physical comparison channels. The construction of the experiments themselves always uses one fixed physical retained qubit $R$ per copy. In products the retained register is $R^{\otimes N}$.
+

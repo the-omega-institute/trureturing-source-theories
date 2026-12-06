@@ -1,0 +1,40 @@
+**Proposition 550.1 (flag laws and exact losses).** The actual retained marginals of (550.2) are exactly $P,Q$, independently of $t$. The native and recomputed benchmarks are
+
+$$
+Y_t=tY_h\oplus(1-t)Jy,\qquad
+Y_{C,t}=ty\oplus(1-t)y.
+\tag{550.3}
+$$
+
+All four experiment labels $\rho_t,Y_t,r_t,Y_{C,t}$ have the same retained flag law $(t,1-t)$. Moreover
+
+$$
+\rho_t=Jr_t,\qquad [r_t,s_t]=0,\qquad
+\delta_t=0,\qquad \Delta_t=\Delta_{C,t}=t\Delta_h.
+\tag{550.4}
+$$
+
+The actual reference-Petz decoder $\mathcal D_t$ acts as $\mathcal D_h$ in the hard flag block and $J$ in the common flag block, and maps both labels exactly.
+
+Proof. Both conditional source marginals equal $P$ and both conditional reference marginals equal $Q$, so mixing does not change them or $W$. Square roots of a flagged reference show that its native benchmark has exactly the weights in (550.3); each conditional benchmark has trace one. The same calculation applies after $C$.
+
+For equal flag laws, relative entropy of flagged densities is the weighted sum of the conditional relative entropies: the $\log t$ and $\log(1-t)$ terms cancel. In particular
+
+$$
+D(\rho_t\Vert\sigma_t)
+=t\log4+(1-t)D(P\Vert Q)
+=D(r_t\Vert s_t).
+$$
+
+Subtracting the same $D(P\Vert Q)$ proves (550.4). For the decoder, cancellation of the reference flag weights gives, on the entire quotient matrix algebra and in sign-ordered output coordinates,
+
+$$
+\widehat K_\pm=K_\pm\oplus I_4,\qquad
+\mathcal D_t(Z)=
+\frac12\widehat K_+Z\widehat K_+
+\ \oplus\ \frac12\widehat K_-Z\widehat K_-.
+\tag{550.5}
+$$
+
+Here the inner direct sums index the hard/common flag. This formula is CPTP because the averaged squared Kraus factors sum to identity. It is the actual reference-Petz decoder and needs no flag dephasing. Its restriction to the prepared flag-diagonal labels is the asserted blockwise map. $\square$
+

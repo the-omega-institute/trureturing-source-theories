@@ -1,0 +1,23 @@
+## 552. Faithful regularization with unchanged marginals and unchanged benchmarks
+
+Keep the references, channels, flag law and $y$ fixed. In the hard block replace $r$ by
+
+$$
+x_\varepsilon=(1-\varepsilon)r+\varepsilon y,\qquad
+0<\varepsilon<1.
+\tag{552.1}
+$$
+
+Set
+
+$$
+\begin{aligned}
+\rho_{t,\varepsilon}&=tJx_\varepsilon\oplus(1-t)Jy,&
+r_{t,\varepsilon}&=tx_\varepsilon\oplus(1-t)y,\\
+\sigma_{t,\varepsilon}&=\sigma_t,&s_{t,\varepsilon}&=s_t.
+\end{aligned}
+\tag{552.2}
+$$
+
+Since $y\ge I_4/8$, $x_\varepsilon\ge\varepsilon I_4/8$. Hence $\rho_{t,\varepsilon}$ is faithful, as are $\sigma_t,r_{t,\varepsilon},s_t$. Every conditional source still has retained marginal $P$. Thus the actual $P,Q,W$ and both benchmarks (550.3) are exactly unchanged. Also $\rho_{t,\varepsilon}=Jr_{t,\varepsilon}$ and $[r_{t,\varepsilon},s_t]=0$.
+

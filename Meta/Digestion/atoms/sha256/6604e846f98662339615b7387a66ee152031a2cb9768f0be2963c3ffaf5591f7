@@ -1,0 +1,49 @@
+**Theorem 551.1 (exact flagged contrast and Poisson limit).** For the experiments (550.2)–(550.3),
+
+$$
+\begin{aligned}
+G_{N,t}
+&=\sum_{k=0}^N {N\choose k}t^k(1-t)^{N-k}d_k\\
+&\ge Nt(1-t)^{N-1}g,\qquad
+\alpha_{N,t}^\to\ge\frac{Nt(1-t)^{N-1}g}{4},\qquad
+\alpha_{N,t}^\leftarrow=0.
+\end{aligned}
+\tag{551.2}
+$$
+
+If $t\downarrow0$ and integers $N=N(t)$ satisfy $Nt\to\lambda\in(0,\infty)$, then
+
+$$
+\begin{gathered}
+N\Delta_t\longrightarrow\lambda\Delta_h,\qquad
+G_{N,t}\longrightarrow
+\mathcal G(\lambda):=e^{-\lambda}\sum_{k=0}^\infty\frac{\lambda^k}{k!}d_k,\\
+\mathcal G(\lambda)\ge\lambda e^{-\lambda}g>0,\qquad
+\liminf\alpha_{N,t}^\to\ge\frac{\mathcal G(\lambda)}4
+\ge\frac{\lambda e^{-\lambda}g}{4}.
+\end{gathered}
+\tag{551.3}
+$$
+
+The equal-prior optimal Bayes risk difference converges exactly to $\mathcal G(\lambda)/4$. This series specifies the exact testing limit; it is not asserted to equal the optimal channel deficiency.
+
+Proof. Read the retained environmental flag word. Its probability under either label is $t^k(1-t)^{N-k}$ if it contains $k$ hard positions. After permuting tensor factors into hard and common groups, the quotient conditional labels are
+
+$$
+r^{\otimes k}\otimes y^{\otimes(N-k)},\qquad
+y^{\otimes k}\otimes y^{\otimes(N-k)}.
+$$
+
+The native conditional labels are
+
+$$
+\rho_h^{\otimes k}\otimes(Jy)^{\otimes(N-k)},\qquad
+Y_h^{\otimes k}\otimes(Jy)^{\otimes(N-k)}.
+$$
+
+Tensoring a Hermitian difference with a density preserves its trace norm. Norms add over the orthogonal flag blocks. There are $\binom{N}{k}$ words with hard count $k$, proving the exact sum in (551.2). Every summand is nonnegative by the exact reverse decoder; the $k=1$ term alone gives the lower bound. Lemma 547.2 applies even to channels that do not preserve the flags.
+
+The binomial hard count converges in distribution to a Poisson variable of mean $\lambda$. For each fixed $k$ its mass converges to $e^{-\lambda}\lambda^k/k!$. Tightness of the counts, together with $0\le d_k\le2$, permits truncation of the sum uniformly and proves (551.3). For example, the tail beyond $M$ contributes at most twice the count-tail probability, which is uniformly small by the bounded mean and then $M\to\infty$. The $k=1$ Poisson term gives strict positivity.
+
+The optimal effects are physical collective effects conditional on the kept flag word. In each quotient word use the positive spectral projection of $r^{\otimes k}-y^{\otimes k}$ on the hard positions, tensored with identity on the common positions, then undo the permutation. In each native word use the positive spectral projection of $\rho_h^{\otimes k}-Y_h^{\otimes k}$, again tensored with the common identity. Choose any effect on zero contrast blocks. Their direct sums over words attain the two global Helstrom norms. The native effects can also be chosen block diagonal in the sign labels. Off-diagonal effects between distinct flag words cannot improve either risk because both labels are block diagonal. $\square$
+

@@ -1,0 +1,52 @@
+**Theorem 549.1 (single-copy obstruction to every forward channel).** For (548.1),
+
+$$
+\begin{gathered}
+e_{C,h}:=\|r-y\|_1=\frac12+\frac{\sqrt{13}}4,\qquad
+e_h:=\|\rho_h-Y_h\|_1
+       =\frac12+\frac{\sqrt{649}+\sqrt{1033}}{64},\\
+g:=e_{C,h}-e_h
+=\frac{4\sqrt{13}-(\sqrt{649}+\sqrt{1033})/4}{16}>0,\\
+\alpha_1^\to\ge g/4,\qquad \alpha_1^\leftarrow=0.
+\end{gathered}
+\tag{549.1}
+$$
+
+Numerically $g=0.0011410100270849988\ldots$ and $g/4=0.0002852525067712497\ldots$.
+
+Proof. In the orthonormal basis $\psi,\psi',01,10$, the difference $D=r-y$ has its first block
+
+$$
+D_{\rm even}=\frac1{16}
+\begin{pmatrix}11&-\sqrt3\\-\sqrt3&-3\end{pmatrix},
+\tag{549.2}
+$$
+
+and its remaining entries are $-3/8,-1/8$. On the even block $K_\pm=\operatorname{diag}(1,\sqrt{1\pm h})$. At a scalar $u>0$ the congruence of (549.2) is
+
+$$
+D(u)=\frac1{16}
+\begin{pmatrix}11&-\sqrt{3u}\\-\sqrt{3u}&-3u\end{pmatrix}.
+$$
+
+Its determinant is $-36u/256<0$, so its two eigenvalues have opposite signs. Consequently
+
+$$
+\|D(u)\|_1=\frac{f(u)}{16},\qquad
+f(u)=\sqrt{9u^2+78u+121},\qquad
+f''(u)=-\frac{432}{f(u)^3}<0.
+\tag{549.3}
+$$
+
+The two native sign blocks of $\rho_h-Y_h$ are $K_\pm D K_\pm/2$. Their even-block norm contributions sum to $[f(1+h)+f(1-h)]/32$. On $01$ the negative contributions are $-(3/8)(1\mp h)$ before the factor one half; their averaged absolute contribution is $3/8$. On $10$ the total absolute contribution is $1/8$. Thus all off-block contributions sum to $1/2$ in both experiments.
+
+Finally
+
+$$
+f(1)=4\sqrt{13},\qquad
+f(1/2)=\sqrt{649}/2,\qquad
+f(3/2)=\sqrt{1033}/2.
+$$
+
+Strict concavity at the two distinct points $1-h,1+h$ proves $g>0$ and all norm formulas. Lemma 547.2 yields the forward lower bound; (548.4) yields the zero reverse deficiency. The forward argument imposes no requirement that the channel be the prescribed $C$. $\square$
+

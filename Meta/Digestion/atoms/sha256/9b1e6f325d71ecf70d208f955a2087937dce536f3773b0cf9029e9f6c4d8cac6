@@ -1,0 +1,20 @@
+**Lemma 547.2 (testing obstruction).** Define
+
+$$
+G_N=\|r^{\otimes N}-Y_C^{\otimes N}\|_1
+       -\|\rho^{\otimes N}-Y^{\otimes N}\|_1.
+\tag{547.4}
+$$
+
+Then $\alpha_N^\to\ge(G_N)_+/4$. The equal-prior optimal Bayes error in the native experiment minus that in the quotient experiment is exactly $G_N/4$.
+
+Proof. If a common forward channel has both half-trace errors at most $a$, the triangle inequality and trace contraction on Hermitian operators give
+
+$$
+\|r^{\otimes N}-Y_C^{\otimes N}\|_1
+\le 2a+\|\Phi(\rho^{\otimes N}-Y^{\otimes N})\|_1+2a
+\le 4a+\|\rho^{\otimes N}-Y^{\otimes N}\|_1.
+$$
+
+Take the infimum. For normalized densities $u,v$, the equal-prior optimal error is $1/2-\|u-v\|_1/4$, attained by the positive spectral projection of $u-v$. Subtraction gives the risk identity. $\square$
+

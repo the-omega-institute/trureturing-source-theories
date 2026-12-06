@@ -403,3 +403,665 @@ In the faithful family of §545 along $z=t$ and $N\Delta_\zeta\to\Lambda\in[0,\i
 Proof. The sign-word flags have the same probabilities under the two hypotheses. After reading them, the conditional states are pure and their squared overlap is $(1-p)^N$. On their span the difference of the two prior-weighted projections has determinant $-\pi(1-\pi)[1-(1-p)^N]$ and trace $2\pi-1$. Its trace norm gives the displayed risk, attained by measuring its positive and negative spectral projections with arbitrary completion on the orthogonal complement. Allowing joint measurements across flags cannot lower the risk because the hypotheses are block diagonal in those flags. After faithful mixing, the trace perturbation of each hypothesis is $O(N\zeta)$, so the optimal risk changes by at most $O(N\zeta)$ uniformly in the prior. Section 545 gives $(1-p)^N\to e^{-\Lambda}$ and $N\zeta\to0$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 547. Native and recomputed ordinary-Petz experiments: the comparison being obstructed
+
+This append continues §§542–546. Its fixed Theory reference is ccaaf0f412b0353fadb90bb08b6f2fca4f0f09b4 in /Users/macstudio/omega/trureturing-source-theories. The specific antecedents are continuation VI, §§504–506 and §§535–541, and continuation VII, §§542–546. All logarithms are natural; all displayed trace norms are unhalved unless a factor one half is written.
+
+For physical densities $\rho,\sigma$ on $R\otimes E$, let
+
+$$
+\begin{gathered}
+P=\operatorname{Tr}_E\rho,\qquad Q=\operatorname{Tr}_E\sigma,\qquad
+B=Q^{-1/2}PQ^{-1/2},\qquad W=B\otimes I_E,\\
+Y=\sqrt{\sigma}W\sqrt{\sigma},\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{gathered}
+\tag{547.1}
+$$
+
+All inverses are supported inverses; the examples below have faithful $Q$ and faithful references. The native binary experiment has labels $(\rho,Y)$. An environment-only quotient $C$ leaves $R$ untouched. Write $r=C\rho$, $s=C\sigma$, and recompute the ordinary benchmark
+
+$$
+Y_C=\sqrt{s}(B\otimes I_{E'})\sqrt{s},\quad
+\Delta_C=D(r\Vert s)-D(P\Vert Q),\quad
+\delta=\Delta-\Delta_C.
+\tag{547.2}
+$$
+
+The quotient experiment has labels $(r,Y_C)$. Marginal preservation by $C$ explains the same $P,Q,B$ in both definitions. These are normalized experiments: for example $\operatorname{Tr}Y=\operatorname{Tr}(W\sigma)=\operatorname{Tr}(BQ)=1$.
+
+**Definition 547.1 (arbitrary common forward deficiency).** For $N\ge1$ put
+
+$$
+\begin{aligned}
+\alpha_N^\to
+&=\inf_{\Phi\ {\rm CPTP}}\max\left\{
+\frac12\|\Phi(\rho^{\otimes N})-r^{\otimes N}\|_1,\
+\frac12\|\Phi(Y^{\otimes N})-Y_C^{\otimes N}\|_1
+\right\},\\
+\alpha_N^\leftarrow
+&=\inf_{\Psi\ {\rm CPTP}}\max\left\{
+\frac12\|\Psi(r^{\otimes N})-\rho^{\otimes N}\|_1,\
+\frac12\|\Psi(Y_C^{\otimes N})-Y^{\otimes N}\|_1
+\right\}.
+\end{aligned}
+\tag{547.3}
+$$
+
+A channel in each infimum is the same for the two labels. It may act jointly on all available systems, change the retained registers, randomize flags, and couple copies. Thus a lower bound on $\alpha_N^\to$ also holds for any more restrictive class of physical comparison channels. The construction of the experiments themselves always uses one fixed physical retained qubit $R$ per copy. In products the retained register is $R^{\otimes N}$.
+
+**Lemma 547.2 (testing obstruction).** Define
+
+$$
+G_N=\|r^{\otimes N}-Y_C^{\otimes N}\|_1
+       -\|\rho^{\otimes N}-Y^{\otimes N}\|_1.
+\tag{547.4}
+$$
+
+Then $\alpha_N^\to\ge(G_N)_+/4$. The equal-prior optimal Bayes error in the native experiment minus that in the quotient experiment is exactly $G_N/4$.
+
+Proof. If a common forward channel has both half-trace errors at most $a$, the triangle inequality and trace contraction on Hermitian operators give
+
+$$
+\|r^{\otimes N}-Y_C^{\otimes N}\|_1
+\le 2a+\|\Phi(\rho^{\otimes N}-Y^{\otimes N})\|_1+2a
+\le 4a+\|\rho^{\otimes N}-Y^{\otimes N}\|_1.
+$$
+
+Take the infimum. For normalized densities $u,v$, the equal-prior optimal error is $1/2-\|u-v\|_1/4$, attained by the positive spectral projection of $u-v$. Subtraction gives the risk identity. $\square$
+
+## 548. A physical hard block with zero removed entropy and an exact ordinary reverse decoder
+
+Let $R,L$ be qubits, in retained-first order $00,01,10,11$, and let $G$ be an environmental classical sign bit with orthonormal labels $+,-$. Set
+
+$$
+\begin{gathered}
+p=\frac34,\quad
+\psi=\sqrt{p}\,|00\rangle+\sqrt{1-p}\,|11\rangle,\quad
+\psi'=\sqrt{1-p}\,|00\rangle-\sqrt{p}\,|11\rangle,\\
+r=|\psi\rangle\langle\psi|,\qquad s=I_4/4,\qquad
+H=|\psi'\rangle\langle\psi'|-|01\rangle\langle01|,\qquad h=\frac12,\\
+K_\pm=\sqrt{I_4\pm hH},\qquad
+T_\pm=(I_4\pm hH)/4,\qquad
+\sigma_h=(T_+/2)\oplus(T_-/2),\\
+Jx=(x/2)\oplus(x/2),\qquad \rho_h=Jr.
+\end{gathered}
+\tag{548.1}
+$$
+
+The direct sums are the sign-basis representation on $R\otimes L\otimes G$. Here $C=\operatorname{id}_{RL}\otimes\operatorname{Tr}_G$ traces only $G$, and $J$ appends $I_G/2$. In particular $CJ=\operatorname{id}$, $C\sigma_h=s$ and $C\rho_h=r$. Since $H$ has eigenvalues $0,1,-1,0$ in the basis $\psi,\psi',01,10$, both $T_\pm$ are faithful densities. The reference $\sigma_h$ has smallest eigenvalue $1/16$.
+
+**Proposition 548.1 (true marginals, benchmarks and reverse map).** The actual retained marginals are
+
+$$
+P=\begin{pmatrix}3/4&0\\0&1/4\end{pmatrix},\qquad
+Q=I_2/2,\qquad
+W_C=(2P)\otimes I_L=\operatorname{diag}(3/2,3/2,1/2,1/2).
+\tag{548.2}
+$$
+
+Thus $[P,Q]=0$ and $[r,s]=0$. Write
+
+$$
+y=Y_{C,h}=sW_C=P\otimes I_L/2
+       =\operatorname{diag}(3/8,3/8,1/8,1/8).
+\tag{548.3}
+$$
+
+The actual ordinary reference-Petz decoder for $C,\sigma_h$ is the CPTP instrument
+
+$$
+\mathcal D_h(x)=\frac12 K_+xK_+\ \oplus\ \frac12 K_-xK_-,
+\qquad
+\mathcal D_h(r)=\rho_h,\qquad
+\mathcal D_h(y)=Y_h,
+\tag{548.4}
+$$
+
+where $Y_h=\sqrt{\sigma_h}(W_C\oplus W_C)\sqrt{\sigma_h}$. Consequently it maps both quotient labels to the native labels exactly.
+
+Proof. Tracing $r$ over $L$ gives (548.2); tracing $s$ gives $Q$. These are also the original marginals because $C$ traces only an environmental bit. In each sign block $\sqrt{\sigma_h}=K_\pm/(2\sqrt2)$, whereas $s^{-1/2}=2I_4$. Substitution into
+
+$$
+\mathcal D_h(x)=\sqrt{\sigma_h}\,
+C^*(s^{-1/2}xs^{-1/2})\sqrt{\sigma_h}
+$$
+
+gives (548.4) on every operator, with no support completion needed. The map is CP and trace preserving because $(K_+^2+K_-^2)/2=I_4$. Since $H\psi=0$, both $K_\pm$ fix $\psi$, so $\mathcal D_h(r)=Jr$. Formula (548.3) gives the benchmark identity by direct multiplication. The decoder is generally a joint reference-dependent channel; the quotient and reset, rather than this decoder, are asserted to act only on the environment. $\square$
+
+**Proposition 548.2 (actual entropy losses).** With $H_2(p)=-p\log p-(1-p)\log(1-p)$,
+
+$$
+\begin{gathered}
+D(\rho_h\Vert\sigma_h)=D(r\Vert s)=\log4,\qquad \delta_h=0,\\
+D(P\Vert Q)=\log2-H_2(p),\\
+\Delta_h=\Delta_{C,h}=\log2+H_2(3/4)
+       =\frac34\log(16/3)>0.
+\end{gathered}
+\tag{548.5}
+$$
+
+Proof. In each sign block $\psi$ is an eigenvector of $\sigma_h$ with eigenvalue $1/8$, while the corresponding nonzero source eigenvalue is $1/2$. Their ratio is four. The quotient calculation uses the eigenvalue $1/4$ of $s$ on $\psi$. The retained relative entropy is the displayed binary formula. Subtraction proves (548.5), using the actual total loss rather than an auxiliary parameter. $\square$
+
+## 549. Exact strict contraction of the source–benchmark contrast
+
+**Theorem 549.1 (single-copy obstruction to every forward channel).** For (548.1),
+
+$$
+\begin{gathered}
+e_{C,h}:=\|r-y\|_1=\frac12+\frac{\sqrt{13}}4,\qquad
+e_h:=\|\rho_h-Y_h\|_1
+       =\frac12+\frac{\sqrt{649}+\sqrt{1033}}{64},\\
+g:=e_{C,h}-e_h
+=\frac{4\sqrt{13}-(\sqrt{649}+\sqrt{1033})/4}{16}>0,\\
+\alpha_1^\to\ge g/4,\qquad \alpha_1^\leftarrow=0.
+\end{gathered}
+\tag{549.1}
+$$
+
+Numerically $g=0.0011410100270849988\ldots$ and $g/4=0.0002852525067712497\ldots$.
+
+Proof. In the orthonormal basis $\psi,\psi',01,10$, the difference $D=r-y$ has its first block
+
+$$
+D_{\rm even}=\frac1{16}
+\begin{pmatrix}11&-\sqrt3\\-\sqrt3&-3\end{pmatrix},
+\tag{549.2}
+$$
+
+and its remaining entries are $-3/8,-1/8$. On the even block $K_\pm=\operatorname{diag}(1,\sqrt{1\pm h})$. At a scalar $u>0$ the congruence of (549.2) is
+
+$$
+D(u)=\frac1{16}
+\begin{pmatrix}11&-\sqrt{3u}\\-\sqrt{3u}&-3u\end{pmatrix}.
+$$
+
+Its determinant is $-36u/256<0$, so its two eigenvalues have opposite signs. Consequently
+
+$$
+\|D(u)\|_1=\frac{f(u)}{16},\qquad
+f(u)=\sqrt{9u^2+78u+121},\qquad
+f''(u)=-\frac{432}{f(u)^3}<0.
+\tag{549.3}
+$$
+
+The two native sign blocks of $\rho_h-Y_h$ are $K_\pm D K_\pm/2$. Their even-block norm contributions sum to $[f(1+h)+f(1-h)]/32$. On $01$ the negative contributions are $-(3/8)(1\mp h)$ before the factor one half; their averaged absolute contribution is $3/8$. On $10$ the total absolute contribution is $1/8$. Thus all off-block contributions sum to $1/2$ in both experiments.
+
+Finally
+
+$$
+f(1)=4\sqrt{13},\qquad
+f(1/2)=\sqrt{649}/2,\qquad
+f(3/2)=\sqrt{1033}/2.
+$$
+
+Strict concavity at the two distinct points $1-h,1+h$ proves $g>0$ and all norm formulas. Lemma 547.2 yields the forward lower bound; (548.4) yields the zero reverse deficiency. The forward argument imposes no requirement that the channel be the prescribed $C$. $\square$
+
+## 550. An exact rare environmental flag preserving both retained marginals
+
+Introduce an environmental flag $F$ with orthonormal labels $h,c$. It is retained by $C$. In the hard sector use (548.1). In the common sector use
+
+$$
+r_c=y=P\otimes I_L/2,\qquad s_c=s=I_4/4,\qquad
+\rho_c=Jy,\qquad \sigma_c=Js=I_8/8.
+\tag{550.1}
+$$
+
+The common retained source and reference marginals are again $P,Q$. Its quotient benchmark is $y$, and its native benchmark is $Jy=\rho_c$. Since $D(y\Vert s)=D(P\Vert Q)$, both its actual total loss and its removed entropy vanish.
+
+For $0<t<1$ define, in flag order,
+
+$$
+\begin{aligned}
+\rho_t&=t\rho_h\oplus(1-t)Jy,&
+\sigma_t&=t\sigma_h\oplus(1-t)Js,\\
+r_t=C\rho_t&=tr\oplus(1-t)y,&
+s_t=C\sigma_t&=ts\oplus(1-t)s.
+\end{aligned}
+\tag{550.2}
+$$
+
+This is a state construction on the fixed physical space $R\otimes L\otimes F\otimes G$, with $R$ still a qubit. The direct sums describe states diagonal in $F$; they do not replace $R$ by a selected subspace. The quotient traces only $G$, and $J$ resets only $G$ to its fair law. On general operators $C$ keeps all coherences in $F$.
+
+**Proposition 550.1 (flag laws and exact losses).** The actual retained marginals of (550.2) are exactly $P,Q$, independently of $t$. The native and recomputed benchmarks are
+
+$$
+Y_t=tY_h\oplus(1-t)Jy,\qquad
+Y_{C,t}=ty\oplus(1-t)y.
+\tag{550.3}
+$$
+
+All four experiment labels $\rho_t,Y_t,r_t,Y_{C,t}$ have the same retained flag law $(t,1-t)$. Moreover
+
+$$
+\rho_t=Jr_t,\qquad [r_t,s_t]=0,\qquad
+\delta_t=0,\qquad \Delta_t=\Delta_{C,t}=t\Delta_h.
+\tag{550.4}
+$$
+
+The actual reference-Petz decoder $\mathcal D_t$ acts as $\mathcal D_h$ in the hard flag block and $J$ in the common flag block, and maps both labels exactly.
+
+Proof. Both conditional source marginals equal $P$ and both conditional reference marginals equal $Q$, so mixing does not change them or $W$. Square roots of a flagged reference show that its native benchmark has exactly the weights in (550.3); each conditional benchmark has trace one. The same calculation applies after $C$.
+
+For equal flag laws, relative entropy of flagged densities is the weighted sum of the conditional relative entropies: the $\log t$ and $\log(1-t)$ terms cancel. In particular
+
+$$
+D(\rho_t\Vert\sigma_t)
+=t\log4+(1-t)D(P\Vert Q)
+=D(r_t\Vert s_t).
+$$
+
+Subtracting the same $D(P\Vert Q)$ proves (550.4). For the decoder, cancellation of the reference flag weights gives, on the entire quotient matrix algebra and in sign-ordered output coordinates,
+
+$$
+\widehat K_\pm=K_\pm\oplus I_4,\qquad
+\mathcal D_t(Z)=
+\frac12\widehat K_+Z\widehat K_+
+\ \oplus\ \frac12\widehat K_-Z\widehat K_-.
+\tag{550.5}
+$$
+
+Here the inner direct sums index the hard/common flag. This formula is CPTP because the averaged squared Kraus factors sum to identity. It is the actual reference-Petz decoder and needs no flag dephasing. Its restriction to the prepared flag-diagonal labels is the asserted blockwise map. $\square$
+
+## 551. Arbitrary collective forward obstruction and its exact Poisson testing limit
+
+For $k\ge1$ define the hard conditional contrast gap
+
+$$
+d_k=\|r^{\otimes k}-y^{\otimes k}\|_1
+       -\|\rho_h^{\otimes k}-Y_h^{\otimes k}\|_1,
+\qquad d_0=0.
+\tag{551.1}
+$$
+
+The exact reverse channel $\mathcal D_h^{\otimes k}$ implies $0\le d_k\le2$ for every $k$, and $d_1=g$.
+
+**Theorem 551.1 (exact flagged contrast and Poisson limit).** For the experiments (550.2)–(550.3),
+
+$$
+\begin{aligned}
+G_{N,t}
+&=\sum_{k=0}^N {N\choose k}t^k(1-t)^{N-k}d_k\\
+&\ge Nt(1-t)^{N-1}g,\qquad
+\alpha_{N,t}^\to\ge\frac{Nt(1-t)^{N-1}g}{4},\qquad
+\alpha_{N,t}^\leftarrow=0.
+\end{aligned}
+\tag{551.2}
+$$
+
+If $t\downarrow0$ and integers $N=N(t)$ satisfy $Nt\to\lambda\in(0,\infty)$, then
+
+$$
+\begin{gathered}
+N\Delta_t\longrightarrow\lambda\Delta_h,\qquad
+G_{N,t}\longrightarrow
+\mathcal G(\lambda):=e^{-\lambda}\sum_{k=0}^\infty\frac{\lambda^k}{k!}d_k,\\
+\mathcal G(\lambda)\ge\lambda e^{-\lambda}g>0,\qquad
+\liminf\alpha_{N,t}^\to\ge\frac{\mathcal G(\lambda)}4
+\ge\frac{\lambda e^{-\lambda}g}{4}.
+\end{gathered}
+\tag{551.3}
+$$
+
+The equal-prior optimal Bayes risk difference converges exactly to $\mathcal G(\lambda)/4$. This series specifies the exact testing limit; it is not asserted to equal the optimal channel deficiency.
+
+Proof. Read the retained environmental flag word. Its probability under either label is $t^k(1-t)^{N-k}$ if it contains $k$ hard positions. After permuting tensor factors into hard and common groups, the quotient conditional labels are
+
+$$
+r^{\otimes k}\otimes y^{\otimes(N-k)},\qquad
+y^{\otimes k}\otimes y^{\otimes(N-k)}.
+$$
+
+The native conditional labels are
+
+$$
+\rho_h^{\otimes k}\otimes(Jy)^{\otimes(N-k)},\qquad
+Y_h^{\otimes k}\otimes(Jy)^{\otimes(N-k)}.
+$$
+
+Tensoring a Hermitian difference with a density preserves its trace norm. Norms add over the orthogonal flag blocks. There are $\binom{N}{k}$ words with hard count $k$, proving the exact sum in (551.2). Every summand is nonnegative by the exact reverse decoder; the $k=1$ term alone gives the lower bound. Lemma 547.2 applies even to channels that do not preserve the flags.
+
+The binomial hard count converges in distribution to a Poisson variable of mean $\lambda$. For each fixed $k$ its mass converges to $e^{-\lambda}\lambda^k/k!$. Tightness of the counts, together with $0\le d_k\le2$, permits truncation of the sum uniformly and proves (551.3). For example, the tail beyond $M$ contributes at most twice the count-tail probability, which is uniformly small by the bounded mean and then $M\to\infty$. The $k=1$ Poisson term gives strict positivity.
+
+The optimal effects are physical collective effects conditional on the kept flag word. In each quotient word use the positive spectral projection of $r^{\otimes k}-y^{\otimes k}$ on the hard positions, tensored with identity on the common positions, then undo the permutation. In each native word use the positive spectral projection of $\rho_h^{\otimes k}-Y_h^{\otimes k}$, again tensored with the common identity. Choose any effect on zero contrast blocks. Their direct sums over words attain the two global Helstrom norms. The native effects can also be chosen block diagonal in the sign labels. Off-diagonal effects between distinct flag words cannot improve either risk because both labels are block diagonal. $\square$
+
+## 552. Faithful regularization with unchanged marginals and unchanged benchmarks
+
+Keep the references, channels, flag law and $y$ fixed. In the hard block replace $r$ by
+
+$$
+x_\varepsilon=(1-\varepsilon)r+\varepsilon y,\qquad
+0<\varepsilon<1.
+\tag{552.1}
+$$
+
+Set
+
+$$
+\begin{aligned}
+\rho_{t,\varepsilon}&=tJx_\varepsilon\oplus(1-t)Jy,&
+r_{t,\varepsilon}&=tx_\varepsilon\oplus(1-t)y,\\
+\sigma_{t,\varepsilon}&=\sigma_t,&s_{t,\varepsilon}&=s_t.
+\end{aligned}
+\tag{552.2}
+$$
+
+Since $y\ge I_4/8$, $x_\varepsilon\ge\varepsilon I_4/8$. Hence $\rho_{t,\varepsilon}$ is faithful, as are $\sigma_t,r_{t,\varepsilon},s_t$. Every conditional source still has retained marginal $P$. Thus the actual $P,Q,W$ and both benchmarks (550.3) are exactly unchanged. Also $\rho_{t,\varepsilon}=Jr_{t,\varepsilon}$ and $[r_{t,\varepsilon},s_t]=0$.
+
+**Lemma 552.1 (exact linear source-reset log identity).** For any normalized density $x$ on $R\otimes L$, define the hard removed entropy for the same reference by
+
+$$
+\delta_h(x)=D(Jx\Vert\sigma_h)-D(x\Vert s).
+$$
+
+Then
+
+$$
+\begin{aligned}
+\delta_h(x)
+&=\operatorname{Tr}Jx(\log Js-\log\sigma_h)\\
+&=-\frac12\operatorname{Tr}x\{\log(I_4+hH)+\log(I_4-hH)\}\\
+&=-\frac12\log(1-h^2)\operatorname{Tr}(xH^2).
+\end{aligned}
+\tag{552.3}
+$$
+
+In particular
+
+$$
+\operatorname{Tr}(yH^2)=\frac9{16},\qquad
+c_0:=\delta_h(y)=\frac9{32}\log(4/3)>0,\qquad
+\delta_{t,\varepsilon}=t\varepsilon c_0.
+\tag{552.4}
+$$
+
+Proof. As in VI Lemma 535.1, $D(Jx\Vert Js)=D(x\Vert s)$ because the fair-sign logarithms cancel. Subtracting relative entropies proves the first line of (552.3). This makes the removed entropy linear in the reset source, even though neither individual relative entropy is linear. Here $Js=I_8/8$ and the sign blocks of $\sigma_h$ are $(I_4\pm hH)/8$, proving the second line. The two logarithms commute as functions of $H$; their sum is $\log(I_4-h^2H^2)$. Since $H^2$ is the projection onto $\operatorname{span}\{\psi',01\}$, the last line follows. Finally
+
+$$
+\langle\psi',y\psi'\rangle=\frac3{16},\qquad
+\langle01,y01\rangle=\frac38,\qquad
+\operatorname{Tr}(rH^2)=0.
+$$
+
+These give (552.4), including the hard flag weight $t$. This calculation does not assume that $x_\varepsilon$ commutes with $r$ or with $\sigma_h$. $\square$
+
+**Proposition 552.2 (exact actual total and quotient losses).** With $S(x)=-\operatorname{Tr}x\log x$,
+
+$$
+\begin{aligned}
+\Delta_{C,t,\varepsilon}
+ &=t\{\Delta_h-S(x_\varepsilon)\},\\
+\Delta_{t,\varepsilon}
+ &=t\{\Delta_h-S(x_\varepsilon)+\varepsilon c_0\}.
+\end{aligned}
+\tag{552.5}
+$$
+
+Consequently, for $\varepsilon=t^3$,
+
+$$
+\frac{\Delta_{t,t^3}}t\longrightarrow\Delta_h>0,\qquad
+\delta_{t,t^3}=c_0t^4=o(\Delta_{t,t^3}).
+\tag{552.6}
+$$
+
+Both losses in (552.5) are positive for all sufficiently small $t$.
+
+Proof. The scalar quotient reference gives $D(x_\varepsilon\Vert s)=\log4-S(x_\varepsilon)$. The retained relative entropy remains exactly $D(P\Vert Q)$, and the common block contributes precisely that value before subtraction. The hard entropy identity (552.3) proves both formulas. No flag-entropy term survives, since source and reference have identical flag laws.
+
+The elementary entropy-of-mixture bound gives
+
+$$
+0\le S(x_\varepsilon)
+\le H_2(\varepsilon)+\varepsilon S(y)
+=H_2(\varepsilon)+\varepsilon\Delta_h
+=O(\varepsilon\log(1/\varepsilon)).
+\tag{552.7}
+$$
+
+Thus $S(x_\varepsilon)\to0$, proving positivity and (552.6).
+
+For a fully explicit spectral evaluation, the four eigenvalues of $x_\varepsilon$ are $3\varepsilon/8,\varepsilon/8$ and
+
+$$
+\ell_\pm(\varepsilon)
+=\frac{1-\varepsilon/2
+\pm\sqrt{1-7\varepsilon/4+13\varepsilon^2/16}}2.
+\tag{552.8}
+$$
+
+Indeed its even block in the $\psi,\psi'$ basis is
+$\left(\begin{smallmatrix}1-11\varepsilon/16&\sqrt3\,\varepsilon/16\\
+\sqrt3\,\varepsilon/16&3\varepsilon/16\end{smallmatrix}\right)$.
+Formula (552.8), with $S=-\sum\ell\log\ell$, also makes (552.5) an explicit scalar expression. $\square$
+
+## 553. Stability of the collective testing obstruction under faithful mixing
+
+**Theorem 553.1 (faithful forward lower bound and the same Poisson limit).** With the benchmarks fixed as in (550.3),
+
+$$
+\begin{aligned}
+\|r_{t,\varepsilon}^{\otimes N}-r_t^{\otimes N}\|_1
+&\le Nt\varepsilon e_{C,h}\le2Nt\varepsilon,\\
+\|\rho_{t,\varepsilon}^{\otimes N}-\rho_t^{\otimes N}\|_1
+&\le Nt\varepsilon e_{C,h}\le2Nt\varepsilon.
+\end{aligned}
+\tag{553.1}
+$$
+
+If $G_{N,t,\varepsilon}$ denotes the faithful testing contrast, then
+
+$$
+\begin{gathered}
+|G_{N,t,\varepsilon}-G_{N,t}|
+\le2Nt\varepsilon e_{C,h}\le4Nt\varepsilon,\\
+\alpha_{N,t,\varepsilon}^\to
+\ge\frac14\left[
+Nt(1-t)^{N-1}g-2Nt\varepsilon e_{C,h}
+\right]_+.
+\end{gathered}
+\tag{553.2}
+$$
+
+In particular, for $\varepsilon=t^3$ and $Nt\to\lambda>0$,
+
+$$
+G_{N,t,t^3}\longrightarrow\mathcal G(\lambda),\qquad
+\liminf\alpha_{N,t,t^3}^\to
+\ge\mathcal G(\lambda)/4
+\ge\lambda e^{-\lambda}g/4>0.
+\tag{553.3}
+$$
+
+Proof. The one-copy quotient perturbation is exactly
+$t\varepsilon\|y-r\|_1=t\varepsilon e_{C,h}$.
+The reset $J$ preserves the trace norm of a Hermitian operator, so the native perturbation has the same norm. Telescope the difference of the two $N$-fold products into $N$ terms. Each remaining tensor factor is a density with trace norm one, proving (553.1). Apply the reverse triangle inequality separately to the two source–benchmark norms; the benchmarks did not change. This proves the first line of (553.2), and Lemma 547.2 proves its second line. Finally $Nt\varepsilon=(Nt)t^3\to0$, so the exact ideal limit in Theorem 551.1 also holds after regularization. $\square$
+
+This perturbative proof is needed: the faithful hard decoder no longer maps the hard source exactly, so nonnegativity of every faithful conditional $d_k$ has not been assumed.
+
+## 554. Vanishing ordinary reverse error on the same faithful loss window
+
+**Theorem 554.1 (faithful directional asymmetry).** Use the actual ordinary reference-Petz decoder $\mathcal D_t$ for $C,\sigma_t$, and its $N$-fold product. It maps $Y_{C,t}^{\otimes N}$ to $Y_t^{\otimes N}$ exactly. Its source half-trace error satisfies
+
+$$
+\begin{aligned}
+\frac12\|\mathcal D_t^{\otimes N}
+ (r_{t,\varepsilon}^{\otimes N})-\rho_{t,\varepsilon}^{\otimes N}\|_1
+&\le\sqrt{1-e^{-N\delta_{t,\varepsilon}}}\\
+&\le\min\{1,\sqrt{N\delta_{t,\varepsilon}}\}.
+\end{aligned}
+\tag{554.1}
+$$
+
+For $\varepsilon=t^3$ and $Nt\to\lambda\in(0,\infty)$,
+
+$$
+\begin{gathered}
+\Delta_{t,t^3}\to0,\quad
+N\Delta_{t,t^3}\to\lambda\Delta_h,\quad
+N\delta_{t,t^3}=c_0(Nt)t^3\to0,\\
+\alpha_{N,t,t^3}^\leftarrow\to0,\qquad
+\liminf\alpha_{N,t,t^3}^\to
+\ge\lambda e^{-\lambda}g/4>0.
+\end{gathered}
+\tag{554.2}
+$$
+
+Every source and reference in this sequence is faithful, and every actual retained source/reference marginal equals the fixed $P,Q$ in (548.2).
+
+Proof. The decoder still consists of $\mathcal D_h$ in the hard block and $J$ in the common block; it depends on the unchanged reference, not the regularized source. Benchmark transitivity is exact as in (548.4).
+
+For completeness, its product source estimate can be proved by an explicit overlap. Choose unit Hilbert–Schmidt amplitudes, with columns allowed to carry a sign label, whose hard-block components for the original and decoded states are respectively
+
+$$
+N_\pm=\sqrt{t/2}\sqrt{x_\varepsilon},\qquad
+M_\pm=\sqrt{t/2}K_\pm\sqrt{x_\varepsilon}.
+$$
+
+Their common-block components coincide and have squared norm $1-t$. Thus their Gram states are respectively $\rho_{t,\varepsilon}$ and $\mathcal D_t(r_{t,\varepsilon})$, and both total amplitudes have norm one. Their real overlap is exactly
+
+$$
+\begin{gathered}
+z_{t,\varepsilon}
+=1-t\varepsilon\frac9{16}(1-a_h),\qquad
+a_h=\frac{\sqrt{1+h}+\sqrt{1-h}}2,\\
+z_{t,\varepsilon}\ge e^{-\delta_{t,\varepsilon}/2}>0.
+\end{gathered}
+\tag{554.3}
+$$
+
+Indeed $(K_++K_-)/2=I_4-(1-a_h)H^2$ and
+$\operatorname{Tr}(x_\varepsilon H^2)=9\varepsilon/16$.
+If $b_h=-\frac12\log(1-h^2)$, the arithmetic–geometric mean inequality gives $a_h\ge e^{-b_h/2}$. For $\eta=t\varepsilon(9/16)\in[0,1]$, scalar convexity of the exponential gives
+
+$$
+z_{t,\varepsilon}=1-\eta+\eta a_h
+\ge1-\eta+\eta e^{-b_h/2}
+\ge e^{-\eta b_h/2}
+=e^{-\delta_{t,\varepsilon}/2}.
+$$
+
+Vectorizing the amplitudes provides unit purifications. The $N$-copy overlap is $z_{t,\varepsilon}^N$. Pure-state half-trace distance is $\sqrt{1-z_{t,\varepsilon}^{2N}}$; partial trace contracts it. This proves (554.1), and also verifies directly the overlap-product mechanism of VI Theorem 536.1 and VII Proposition 544.1 in the present faithful family. Equations (552.6), (553.3) and (552.4) now imply (554.2). $\square$
+
+Thus source exactness, commuting quotient source/reference, $\delta=o(\Delta)$, and vanishing ordinary reverse error do not imply two-direction comparison of the native and recomputed benchmark experiments on bounded actual $N\Delta$ windows. The failure persists for arbitrary collective forward channels.
+
+## 555. A complementary dimension-free sufficient condition from benchmark domination
+
+Here return to the general source-exact setting of VI §§535–536: $\rho=Jr$, $s=C\sigma$, $A=Js$, and the real spectral weights for $\rho,A,\sigma$ are nonnegative. In particular $[r,s]=0$ is sufficient. The joint source/reference need not have a spectral floor.
+
+**Proposition 555.1 (dominated benchmark).** Suppose in addition that, for a finite $\kappa\ge1$,
+
+$$
+Y_C\le\kappa r.
+\tag{555.1}
+$$
+
+Let
+
+$$
+v_\kappa=2\kappa(1-e^{-\delta/2})\le\kappa\delta,\qquad
+Y_A=JY_C.
+$$
+
+For every $N\ge1$, the environment-only common channels $C^{\otimes N}$ and $J^{\otimes N}$ map the source labels exactly and satisfy
+
+$$
+\begin{aligned}
+\frac12\|C^{\otimes N}(Y^{\otimes N})-Y_C^{\otimes N}\|_1
+&\le\min\{1,\sqrt{Nv_\kappa}\},\\
+\frac12\|J^{\otimes N}(Y_C^{\otimes N})-Y^{\otimes N}\|_1
+&\le\min\{1,\sqrt{Nv_\kappa}\}.
+\end{aligned}
+\tag{555.2}
+$$
+
+Consequently $N\kappa\delta\to0$ is a dimension-free sufficient condition for vanishing two-direction errors in this class.
+
+Proof. On $\operatorname{supp}A$ put $K=A^{-1/2}\rho A^{-1/2}$ and $D_0=\sqrt{\sigma}-\sqrt A$. The source-reset identities give $\operatorname{Tr}(KA)=\operatorname{Tr}(K\sigma)=1$, so the source amplitudes $\sqrt A\sqrt K,\sqrt{\sigma}\sqrt K$ have norm one. To recall the nonnegative-weight argument in full, let $E_a,\Pi_\lambda$ be the full positive spectral projections of $A,\sigma$ and put $w_{\lambda,a}=\operatorname{Re}\operatorname{Tr}(\rho\Pi_\lambda E_a)$. The supported source-reset log identity gives
+
+$$
+\sum w_{\lambda,a}=1,\qquad
+\sum w_{\lambda,a}\log\sqrt{\lambda/a}=-\delta/2,\qquad
+\operatorname{Re}\operatorname{Tr}(K\sqrt A\sqrt{\sigma})
+=\sum w_{\lambda,a}\sqrt{\lambda/a}.
+$$
+
+For nonnegative $w_{\lambda,a}$, scalar Jensen gives real overlap at least $e^{-\delta/2}$. If $[r,s]=0$ then $[\rho,A]=0$, and $w_{\lambda,a}=\operatorname{Tr}(\Pi_\lambda E_a\rho)\ge0$, proving the stated sufficient case. Hence
+
+$$
+\operatorname{Tr}(KD_0^2)
+=2-2\operatorname{Re}\operatorname{Tr}(K\sqrt A\sqrt{\sigma})
+\le2(1-e^{-\delta/2}).
+\tag{555.3}
+$$
+
+Let $H_s$ be the quotient reference support and $H_A$ the support of $A$. Congruencing (555.1) by $s^{-1/2}$ gives
+$H_sW_CH_s\le\kappa s^{-1/2}rs^{-1/2}$.
+Lifting blockwise by $C^*$ and restricting to $H_A$ yields
+$H_AWH_A\le\kappa K$.
+Both roots in $D_0$ vanish on the complement of $H_A$, by the support lemma in VI §535. Positivity therefore gives
+
+$$
+\|D_0\sqrt W\|_2^2
+=\operatorname{Tr}(WD_0^2)
+\le\kappa\operatorname{Tr}(KD_0^2)
+\le v_\kappa.
+\tag{555.4}
+$$
+
+The benchmark amplitudes $\sqrt{\sigma}\sqrt W,\sqrt A\sqrt W$ have norm one and Gram states $Y,Y_A$. Their real overlap is at least $1-v_\kappa/2$. Thus their Gram-state root fidelity is at least $(1-v_\kappa/2)_+$, and their product half-trace distance is at most
+
+$$
+\sqrt{1-(1-v_\kappa/2)_+^{2N}}
+\le\min\{1,\sqrt{Nv_\kappa}\}.
+$$
+
+The block product root gives $Y_A=JY_C$, as in VI Theorem 505.2. Apply trace contraction by $C^{\otimes N}$ and $CY_A=Y_C$ for the forward bound; use $JY_C=Y_A$ for the reverse bound. Both source bounds are zero because $C\rho=r$ and $Jr=\rho$. No dimension or likelihood norm enters. $\square$
+
+The singular hard source admits no finite $\kappa$ in (555.1), because $y$ has support outside $r$. For the faithful flagged family, the smallest possible domination constant is exactly $\kappa=1/\varepsilon$: the inequality follows from $x_\varepsilon\ge\varepsilon y$, and equality of the ratio on $|01\rangle$ proves necessity in the hard block. Therefore
+
+$$
+N\kappa\delta_{t,\varepsilon}=c_0Nt\longrightarrow c_0\lambda>0.
+$$
+
+The sufficient smallness condition in Proposition 555.1 fails on the window where the obstruction persists. This is consistent with, and complementary to, the bounded-core relative-order sufficient bounds of VI §§504–506.
+
+## 556. Scope, provenance and audit boundary
+
+The result is an obstruction to comparison of the native ordinary benchmark experiment $(\rho,Y)$ with the physically quotiented experiment $(C\rho,Y_C)$ whose benchmark is recomputed from the actual quotient reference and unchanged physical retained marginals. It is not an obstruction for the reference-pair experiments $(\rho,\sigma)$ and $(C\rho,C\sigma)$: the prescribed $C$ maps that pair forward exactly, and the ordinary reverse decoder maps the reference exactly and the source with error tending to zero here.
+
+The forward lower bound holds over all common joint CPTP channels, including collective channels and channels that alter the kept flags. Exact reverse recovery in the singular model and asymptotically exact reverse recovery in the faithful model are supplied by the specified ordinary reference-Petz decoder.
+
+The retained-qubit strict-excess problem and the unrestricted coefficient-six question $C(2)\le6$ remain unresolved by this append. The hard scores are approximately $e_h^2/\Delta_h=1.56170348745$ and $e_{C,h}^2/\Delta_h=1.56424967479$. In the ideal flagged model the one-copy scores are these values multiplied by $t$. In the faithful flagged model, both one-copy errors are $O(t)$ and $\Delta_{t,t^3}\sim t\Delta_h$, so both scores tend to zero. Thus the exhibited family does not belong to a strict-above-six class and does not settle bidirectional comparison restricted to that class. It supplies no universal selection of environmental quotients.
+
+The proof ingredients inherited from the fixed Theory reference are the physical source-reset entropy identity and supported ordinary decoder in VI §535, the nonnegative spectral-weight overlap bound in VI §536, reverse benchmark transitivity in VI §538, the benchmark amplitude method in VI §§505–506, and the product overlap mechanism and distinction between prescribed-decoder error and optimized deficiency in VII §§542–546. The hard fixture, proposed gap and rare-flag strategy were supplied in the task brief. This append independently derives the physical matrices, entropy identities, strict contraction, arbitrary-channel deficiency bound, exact flagged product/Poisson testing limit, fixed-marginal faithful regularization and complementary domination criterion.
+
+A direct finite-matrix diagnostic checked the hard source decoder, the independently formed ordinary benchmark, both physical marginals, the zero removed entropy and the actual total loss. The largest absolute residual among those identities was $2.96\times10^{-16}$ in double precision. The conditional contrast gaps for $k=1,2,3$ were respectively approximately $0.001141010027085$, $0.000083715864106$, and $0.000005112160096$. Direct faithful-matrix entropy calculations at $t=0.2,0.1,0.03$ with $\varepsilon=t^3$ agreed with (552.4)–(552.5) within $10^{-14}$. These diagnostics are supplementary; the equalities, strict positivity, product bounds and limits are proved above analytically. No Git mutation, worktree creation, build, ingestion, Lean verification or kernel verification was performed.
+
+The deliverable consists of this manuscript and the required runner result envelope and completion sentinel. No additional manuscript report, copied source tree or generated test file was created.
+
+## 557. A strict collective testing gap at every interior prior
+
+For the hard block above, write $R_k=|\psi\rangle\langle\psi|^{\otimes k}$ and $Y_k=y^{\otimes k}$. For a source prior $\pi\in[0,1]$, let $D_k(\pi)=\pi R_k-(1-\pi)Y_k$. Set
+$$
+g_k(\pi)=\|D_k(\pi)\|_1-
+\|\mathcal D_h^{\otimes k}(D_k(\pi))\|_1
+$$
+for the hard-block reverse instrument and put $g_0(\pi)=0$.
+
+**Proposition 557.1 (exact prior threshold).** For $k\ge1$, one has $g_k(\pi)>0$ exactly when $1/(1+4^k)<\pi<1$. For the rare-flag family with $Nt\to\lambda>0$, the optimal native Bayes error minus the optimal quotient Bayes error converges uniformly over priors to
+$$
+\frac{e^{-\lambda}}2\sum_{k\ge1}\frac{\lambda^k}{k!}\,g_k(\pi).
+$$
+The limit is strictly positive for every $0<\pi<1$ and applies also to the faithful family.
+
+Proof. For $\pi<1$ the rank-one update has one strictly positive eigenvalue precisely when $\pi\langle\psi^{\otimes k},Y_k^{-1}\psi^{\otimes k}\rangle>1-\pi$. The one-copy inverse expectation is $p/(p/2)+(1-p)/((1-p)/2)=4$. Below the threshold and at equality the contrast is nonpositive, so every trace-preserving positive map preserves its trace norm. At $\pi=1$ the same holds by positivity.
+
+Above the threshold, the strictly positive eigenline has a strictly negative orthogonal complement. Let $K_{\mathbf s}$ be the product of the positive, invertible $K_+$ and $K_-$ matrices in a sign word $\mathbf s$. Equality of the total trace contrast under the instrument would require equality in each sign word's trace-norm triangle inequality for the positive and negative parts. Their images have orthogonal support exactly when $K_{\mathbf s}^*K_{\mathbf s}$ leaves the positive line invariant. Averaging over the other signs and taking the difference at the chosen sign shows that each local $H$ must preserve that line.
+
+If $b>0$ is the positive eigenvalue, its eigenvector is proportional to $(bI+(1-\pi)Y_k)^{-1}\psi^{\otimes k}$. It has strictly positive coefficients in every computational word made of $|00\rangle,|11\rangle$. Within this plane in each factor, the local $H$ has simple eigenvectors $\psi,\psi'$. A joint eigenline is a product of these choices. A $\psi'$ factor has opposite signs in its two coordinates, excluding every such product except $\psi^{\otimes k}$. But $\psi^{\otimes k}$ fails to be an eigenvector of $Y_k$ because $p\ne1/2$ and $\pi<1$. This proves strictness.
+
+For the collective risk, measure the kept flag word and then use the conditional Helstrom effect in each flag block. Since both hypotheses are block diagonal with the same flag law, this attains the optimal risks. The binomial hard-count law converges in total variation to Poisson, and all $g_k(\pi)$ are bounded by one. This gives uniform convergence in $\pi$. Each interior prior exceeds the threshold for some $k$ with positive Poisson mass. Faithful source mixing changes the risks by $O(Nt\epsilon)$ uniformly in $\pi$, which proves the assertion for the faithful family. Any collective forward simulator with maximal per-label half-trace error $e$ can increase the quotient risk by at most $e$ when its optimal effect is pulled back. Hence the displayed risk difference is also a lower bound on the asymptotic forward deficiency. $\square$
+
+## 追加锚（本行以下为增补区）

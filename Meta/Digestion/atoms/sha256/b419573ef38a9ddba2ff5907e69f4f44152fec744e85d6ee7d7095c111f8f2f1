@@ -1,0 +1,13 @@
+## 551. Arbitrary collective forward obstruction and its exact Poisson testing limit
+
+For $k\ge1$ define the hard conditional contrast gap
+
+$$
+d_k=\|r^{\otimes k}-y^{\otimes k}\|_1
+       -\|\rho_h^{\otimes k}-Y_h^{\otimes k}\|_1,
+\qquad d_0=0.
+\tag{551.1}
+$$
+
+The exact reverse channel $\mathcal D_h^{\otimes k}$ implies $0\le d_k\le2$ for every $k$, and $d_1=g$.
+
