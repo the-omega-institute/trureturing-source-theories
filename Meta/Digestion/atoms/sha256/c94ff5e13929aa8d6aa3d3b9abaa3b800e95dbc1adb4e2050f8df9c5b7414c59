@@ -1,0 +1,45 @@
+## 667. One physical block dual for arbitrary positive multiplicities
+
+This append extends the single-pair calculation of §§664–665 to a shared complete bipartite support. It resolves the equal-multiplicity part of the overlapping-pair question in §666; it does not change that section's disjoint-pair result. Keep the actual states, full trace norm, natural logarithms and collapsed limit of Lemma 660.1. A retained diagonal unitary makes the coherent entry of $P$ real and positive; the case $h=0$ is included separately below.
+
+Let $m,n\ge1$ and fix a faithful environmental density
+
+$$
+ \omega=aI_{E_a}\oplus bI_{E_b}\oplus\omega_s,
+ \qquad \dim E_a=m,\quad\dim E_b=n,\quad a,b>0,
+ \qquad ma+nb+\operatorname{Tr}\omega_s=1.
+$$
+
+Here $\omega_s$ is any faithful spectator block, or is absent; it need not be tracial. The orthogonal spaces $E_a,E_b$ may also be chosen inside one eigenspace when $a=b$. All perturbations vanish except between $E_a$ and $E_b$. Fix orthonormal bases $e_i,f_j$. Orient every link from $E_b$ to $E_a$, and write
+
+$$
+\begin{gathered}
+ T_{ij}=(I_2\otimes\langle e_i|)D(I_2\otimes|f_j\rangle)\in M_2(\mathbb C),
+ \quad u_{ij}=U_{e_i f_j},\quad v_{ij}=V_{e_i f_j},\\
+ \alpha_{ij}=\sqrt{b/a}\,W_{e_i f_j},\qquad
+ \beta_{ij}=\sqrt{a/b}\,\overline{W_{f_j e_i}}.
+\end{gathered}
+$$
+
+The reverse $D$ link is $`T_{ij}^*`$, and the reverse $U,V$ entries are the complex conjugates. In contrast $W$ is arbitrary in Lemma 660.1: its two environmental orientations are independent complex variables. The lower retained block is $`W^*`$, which makes the full reference Hermitian without imposing $W_{f_j e_i}=\overline{W_{e_i f_j}}$. Thus all $T_{ij},u_{ij},v_{ij},\alpha_{ij},\beta_{ij}$ are independent complex link data, subject only to the stated adjoint completions.
+
+Use the unnormalized logarithmic mean $\mu=M(a,b)$ and $c=\sqrt b/(\sqrt a+\sqrt b)$, $d_0=1-c$. In a retained eigenbasis of $P$, let $\mathcal K_{a,b}$ multiply entry $kl$ by $M(a\lambda_k,b\lambda_l)$, and put $\mathcal F_{a,b}=\mathcal K_{a,b}^{-1}$. The complex Hilbert–Schmidt pairing is $`\langle X,Y\rangle=\operatorname{Tr}(X^*Y)`$. For each link suppress its indices and define
+
+$$
+\begin{aligned}
+ \mathcal E(T,u,v,\alpha,\beta)
+ &=\langle T,\mathcal F_{a,b}T\rangle
+ -\frac2\mu\operatorname{Re}(\overline{T_{00}}u+\overline{T_{11}}v)
+ +\frac{p|u|^2+q|v|^2}{\mu}
+ +q\left(\frac{|\alpha|^2}{b}+\frac{|\beta|^2}{a}\right),\\
+ R_1(u,v,\alpha,\beta)
+ &=\begin{pmatrix}
+ pu+h(\alpha+\beta)&h(cu+d_0v)+q\alpha\\
+ h(d_0u+cv)+q\beta&qv
+ \end{pmatrix},\qquad F_{ij}=T_{ij}-R_1(u_{ij},v_{ij},\alpha_{ij},\beta_{ij}).
+\end{aligned}
+\tag{667.1}
+$$
+
+Regard $F=(F_{ij})$ as a map $\mathbb C^2\otimes E_b\to\mathbb C^2\otimes E_a$. No common singular-vector bases for these physical directions are assumed.
+

@@ -1,0 +1,64 @@
+**Theorem 668.1 (Exact square multiplicity law).** In Theorem 667.1 let $m=n=d\ge1$. For every faithful retained qubit $P$, including diagonal $P$, the complete bipartite physical optimum satisfies
+
+$$
+ \mathsf S_{d,d}(a,b;P)
+ =4d\max_{U\in U(2)}\Gamma_{a,b}(U)
+ =d\,\mathsf S_{1,1}(a,b;P)
+ =s\,C_{\rm pair}(\bar a,\bar b;P),
+ \quad s=d(a+b),\quad \bar a=\frac a{a+b},\quad\bar b=\frac b{a+b}.
+\tag{668.1}
+$$
+
+Here $C_{\rm pair}$ is the normalized value (664.1) when $h>0$. When $h=0$ it is the separate value from §665,
+
+$$
+ C_{\rm pair}(\bar a,\bar b;\operatorname{diag}(p,q))
+ =4\max\{M(\bar a,\bar b),\ M(\bar a p,\bar b q)+M(\bar a q,\bar b p)+q\}.
+\tag{668.2}
+$$
+
+Thus $\mathsf S_{d,d}\le sC_P$, where $C_P=6-4\det(P)/q<6$ (equal to $2+4q$ at $h=0$), strictly for $a\ne b$. At $h>0$ and $a=b$ this ceiling is attained. For diagonal $P$ the exact value is (668.2); equality in the ceiling is not asserted for every such $P$. In all cases the exact value (668.1) is physically attained in the collapsed limit on $d$ matched links, although the upper bound permits every one of the $d^2$ complex cross links.
+
+Proof. Both (667.3) and (667.4) are positive complex quadratic forms on $M_2(\mathbb C)$. With a fixed column vectorization write $\Gamma(X)=\operatorname{vec}(X)^*G\operatorname{vec}(X)$, $G\ge0$. Then $\mathcal G(H)=\sum_{ij}\Gamma(H_{ij})$ is convex in the full square matrix $H$. Every square contraction is a convex combination of unitaries: in its singular-value decomposition, express the diagonal singular values in $[0,1]$ as the means of independent signs $\pm1$, and multiply the resulting diagonal sign unitaries by the two singular-vector unitaries. Convexity therefore reduces the maximum of $\mathcal G$ to unitary $H$.
+
+For such $H$, put $K_{ij}=H_{ij}/\sqrt d$. The two unitary identities, summed over environmental indices, give separately
+
+$$
+ \sum_{ij}H_{ij}H_{ij}^*=dI_2,\qquad
+ \sum_{ij}H_{ij}^*H_{ij}=dI_2.
+$$
+
+Consequently $\Phi(X)=\sum_{ij}K_{ij}XK_{ij}^*$ is a completely positive, unital, trace-preserving qubit map. Equivalently it is $(\operatorname{id}_2\otimes\operatorname{Tr}_E)[H(X\otimes I_d/d)H^*]$. Its unnormalized Choi matrix in the same vectorization convention is
+
+$$
+ J(\Phi)=\sum_{ij}|K_{ij}\rangle\!\rangle\langle\!\langle K_{ij}|,
+ \qquad \sum_{ij}\Gamma(H_{ij})=d\operatorname{Tr}(GJ(\Phi)).
+\tag{668.3}
+$$
+
+This is a linear functional of the channel's Choi matrix, independent of its Kraus representation.
+
+For completeness, every unital trace-preserving qubit map is a convex combination of unitary conjugations. On the traceless Pauli coordinates it acts by a real $3\times3$ matrix $M$. A signed singular-value decomposition uses rotations in $SO(3)$ on both sides, allowing signs in the three diagonal entries $\lambda_1,\lambda_2,\lambda_3$. Each rotation is implemented by a qubit unitary conjugation: an axis-angle rotation lifts to $\exp(-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2)$. After these two conjugations the channel is Pauli diagonal. It equals $\sum_{\mu=0}^3 p_\mu\sigma_\mu X\sigma_\mu$, where $\sigma_0=I$ and
+
+$$
+\begin{aligned}
+ p_0&=(1+\lambda_1+\lambda_2+\lambda_3)/4,&
+ p_1&=(1+\lambda_1-\lambda_2-\lambda_3)/4,\\
+ p_2&=(1-\lambda_1+\lambda_2-\lambda_3)/4,&
+ p_3&=(1-\lambda_1-\lambda_2+\lambda_3)/4.
+\end{aligned}
+$$
+
+Indeed these coefficients give exactly its action on $I,\sigma_1,\sigma_2,\sigma_3$. The four orthogonal Bell vectors $|\sigma_\mu\rangle\!\rangle/\sqrt2$ diagonalize its Choi matrix with eigenvalues $2p_\mu$. Complete positivity forces $p_\mu\ge0$ and their sum is one. Undoing the conjugations proves $\Phi(X)=\sum_\mu p_\mu U_\mu XU_\mu^*$ with at most four unitaries. This proves the needed mixed-unitary statement directly.
+
+Use this Kraus representation in (668.3). Choi linearity gives
+
+$$
+ \sum_{ij}\Gamma(H_{ij})=d\sum_\mu p_\mu\Gamma(U_\mu)
+ \le d\max_{U\in U(2)}\Gamma(U).
+$$
+
+Equality holds for $H_{ij}=\delta_{ij}U$, that is $H=U\otimes I_d$ in retained-first tensor ordering, with a maximizing $U$. This proves the first two equalities of (668.1), using the physical dual (667.5), for both retained cases. For $h=0$, substitution of $U=\bigl(\begin{smallmatrix}x&y\\-\bar y&\bar x\end{smallmatrix}\bigr)$ into (667.4) gives $\mu|x|^2+(k+q(a+b))|y|^2$, where $k=M(ap,bq)+M(aq,bp)$. Normalizing $a+b$ gives exactly (668.2), including $P=I/2$ without any division by a vanished diagonal-direction cost.
+
+The logarithmic mean and $\mathcal K_{a,b}$ scale linearly under $(a,b)\mapsto\eta(a,b)$. In (667.3), $J$ is unchanged and $\kappa$ scales by $1/\eta$, so $\Gamma$ also scales linearly; (667.4) has the same property. This proves the mass equality in (668.1). Corollary 665.2 supplies $C_{\rm pair}\le C_P$ and strictness for unequal weights at $h>0$. At $h=0$, $k\le\mu\le1/2$ for normalized weights, strictly $\mu<1/2$ when they differ, giving the same strict comparison. For actual attainment choose a scalar-pair maximizing physical direction and repeat it on $d$ matching links, with all other entries zero. Then the residual norm and quadratic cost are both multiplied by $d$, so the squared-norm-to-cost score is multiplied by $d$. The positivity and limit checks in Theorem 667.1 apply to this fixed finite family with any allowed faithful spectators. No claim of uniformity in dimension, spectral floor, or a moving sequence of optimizers is needed.
+
