@@ -1,0 +1,35 @@
+## 24. Sharp growth exponent at every fixed substitution budget
+
+Retain the literal physical mask of §§19–23: the five source rows
+$ab,ac,cb,ad,db$, with finite rooted trees attached only at their roots,
+$t\ge0$ attached source rows, and $m=5+t$. Each row has four private
+paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$. There is exactly one actual
+lower-to-upper vertical at each source vertex, including every shared
+root and branch vertex. Thus there are $N=94+19t$ physical coordinates.
+In working orientations, with head-positive source incidence $D$,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad
+V=-DS,\qquad H=\sum_e\epsilon_e(U_e+Q_e),
+\quad\epsilon_e\in\{\pm1\}.
+$$
+
+For $R=\mathbb Z/d$, $d\ge2$, and an integer $E\ge0$, put
+
+$$
+\mathcal L_E^G(\rho)=
+\{z\in Z_1(G;R):\operatorname{dist}(z,\rho)\le E\},
+\qquad L_E(G,d)=\max_{\rho\in R^N}|\mathcal L_E^G(\rho)|.
+$$
+
+Distance counts individual horizontal segments and the single physical
+vertical at each vertex. The integral input and entire received word
+are fixed before any private seed. Tree totals are zero, and the core
+totals are $(-x-y,x,x,y,y)$. As in §§11, 14 and 21, every residue
+candidate has an integral lift: lift $x,y$ and the first three path
+coefficients on each row, impose the exact integer totals, and set
+$Q=T-U-P-L$ and $V=-D(U+P)$ over $\mathbb Z$. This uses only addition
+and unit signs and applies to every $d$, including composite moduli.
+Independent restoration of the physical segment orientations preserves
+all distances.
+
