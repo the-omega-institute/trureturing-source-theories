@@ -1,0 +1,15 @@
+**proposition 545.1 (sharp ordinary-decoder curve in total-loss normalization for this family).** In the same source-exact quotient construction take $a=t^4$, $d=at^4$, $b=(1-a-d)/2$ and use the rotation with rational parameter $a^2$ in place of $a$. Keep the environmental perturbation at $\epsilon=az^2$, with its two reference eigenvalues $\lambda=a-\epsilon$ and $\mu=b+\epsilon$. For a fixed $z\in(0,1)$ the total loss $\Delta_\zeta$ after faithful regularization converges to $-\log(1-z^2)$ and the squared decoder error converges to $4z^2$. For $z=t$, the retained loss is strictly positive and asymptotic to $t^4$, while $\delta_\zeta\sim\Delta_\zeta\sim t^2$ and $q_{\rm dec}^2/\Delta_\zeta\to4$. On any bounded $N\Delta_\zeta$ window, the actual product decoder satisfies
+$$
+q_{{\rm dec},N}^2=4(1-e^{-N\Delta_\zeta})(1+o(1)),
+$$
+with the relative error uniform over positive integers $N$ in the window.
+
+Proof. The environmental block calculation depends on $d$ and the rotation only through $b\to1/2$. In particular the exact formulas in §542 hold with the new parameters, and on $z=t$ one has $\delta=t^2+O(t^4)$, $p=t^2+O(t^4)$ as before. The actual qubit marginal is $Q=\operatorname{diag}(a,b)+U\operatorname{diag}(d,b)U^*$. Its diagonal shift from $\operatorname{diag}(a+d,2b)$ is $O(a^4)$, the off-diagonal is nonzero of order $a^2$, and the diagonal gap tends to one. The two-dimensional eigenvalue formula therefore gives $\lambda_{\min}Q=a+d+O(a^4)$ and mass $O(a^4)$ of $|0\rangle$ in the upper eigenline. Thus the pure-source retained loss satisfies
+$$
+\Delta_C=\log(1+t^4+O(a^3))+O(a^4|\log t|)=t^4+o(t^4).
+$$
+The smallest reference and compressed eigenvalues remain bounded below by a fixed power of $t$ on both regimes, so the same faithful regularization $\zeta=t^8$ changes each relative-entropy loss by $O(t^8|\log t|)$ and preserves the displayed limits. It also preserves the noncommuting retained marginals and diverging retained likelihood. At fixed $z$ this yields the total-loss limit. On $z=t$, $\Delta_\zeta=t^2+O(t^4)$ and $-\log(1-p)=t^2+O(t^4)$. The product squared-error perturbation is $O(Nt^8)$. On bounded $N\Delta_\zeta$, the exponential difference is $O(Nt^4)$ while $1-e^{-N\Delta_\zeta}$ is bounded below by a window-dependent positive multiple of $Nt^2$. Division proves the uniform relative approximation, including the regime $Nt^2\to0$. $\square$
+
+The decoder still acts on the physical quotient output $R\otimes L$, and $\Delta_C$ comes from the further physical trace to $R$. The total-loss equality scale here concerns the same prescribed decoder and supplies a second regime alongside §544.
+
+

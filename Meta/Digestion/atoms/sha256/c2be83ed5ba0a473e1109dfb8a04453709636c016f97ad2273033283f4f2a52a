@@ -1,0 +1,8 @@
+**corollary 546.1 (all priors).** Test the physical source against its return under the specified ordinary decoder, with source prior $\pi\in[0,1]$. Before faithful mixing, for $N$ copies the least Bayes error is
+$$
+\frac{1-\sqrt{1-4\pi(1-\pi)(1-p)^N}}2 .
+$$
+In the faithful family of §545 along $z=t$ and $N\Delta_\zeta\to\Lambda\in[0,\infty)$, this converges uniformly in $\pi$ to the same expression with $(1-p)^N$ replaced by $e^{-\Lambda}$.
+
+Proof. The sign-word flags have the same probabilities under the two hypotheses. After reading them, the conditional states are pure and their squared overlap is $(1-p)^N$. On their span the difference of the two prior-weighted projections has determinant $-\pi(1-\pi)[1-(1-p)^N]$ and trace $2\pi-1$. Its trace norm gives the displayed risk, attained by measuring its positive and negative spectral projections with arbitrary completion on the orthogonal complement. Allowing joint measurements across flags cannot lower the risk because the hypotheses are block diagonal in those flags. After faithful mixing, the trace perturbation of each hypothesis is $O(N\zeta)$, so the optimal risk changes by at most $O(N\zeta)$ uniformly in the prior. Section 545 gives $(1-p)^N\to e^{-\Lambda}$ and $N\zeta\to0$. $\square$
+

@@ -1,0 +1,145 @@
+## 543. Actual marginal loss, noncommutativity and faithful sources
+
+The original physical retained marginals of (542.2) are exactly
+
+$$
+P=|0\rangle\langle0|,\qquad
+Q=\operatorname{diag}(a,b)+U\operatorname{diag}(d,b)U^*,\qquad
+[P,Q]_{01}=(d-b)c s_u\ne0.
+\tag{543.1}
+$$
+
+Here is an exact eigenvalue calculation that controls the diverging
+logarithms without assuming continuity at a singular reference. Set
+$A_0=a+d$, $h=2b-a-d=1-2A_0$, $k=b-d$, and
+$g=\sqrt{h^2-4k(b-a)s_u^2}$. The small eigenvalue $q$ of $Q$ and
+the mass $\eta$ of $|0\rangle$ on its high eigenline obey
+
+$$
+\begin{gathered}
+q=(1-g)/2
+ =A_0+\frac{2k(b-a)s_u^2}{h+g}>A_0>a,\\
+\eta=\frac{Q_{00}-q}{1-2q}=O(a^2),\qquad
+q=a(1+z^2)+O(a^2),\qquad q<1/2.
+\tag{543.2}
+\end{gathered}
+$$
+
+For example $\det Q=2bA_0+k(b-a)s_u^2$, which proves the expression
+for $g$. The diagonal gap is $h+O(a^2)$ and the off-diagonal is $O(a)$,
+so the high-line mass is $O(a^2)$; all these estimates are uniform in
+$0<z<1$ for sufficiently small $t$. The actual output loss and
+likelihood norm therefore satisfy
+
+$$
+\begin{aligned}
+\Delta_{C,0}
+ &=-\log a-D(P\Vert Q)
+ =\log(q/a)+\eta\log((1-q)/q)>0,\\
+\|Q^{-1/2}PQ^{-1/2}\|
+ &=\langle0|Q^{-1}|0\rangle
+ =\frac{1-\eta}{q}+\frac{\eta}{1-q}
+ \sim\frac1{a(1+z^2)}.
+\tag{543.3}
+\end{aligned}
+$$
+
+In particular, at fixed $z$,
+$\Delta_{C,0}=\log(1+z^2)+O_z(t^4)$ and
+$\Delta_0=\log((1+z^2)/(1-z^2))+O_z(t^4|\log t|)$.
+Along $z=t$ the sharper small-loss information needed below is
+
+$$
+\begin{gathered}
+\delta_0=t^2+\tfrac12t^4+O(t^6|\log t|),\qquad
+p=t^2-2\sqrt2\,t^4+O(t^6),\\
+\Delta_{C,0}=t^2+O(t^4),\qquad
+\Delta_0=2t^2+O(t^4).
+\tag{543.4}
+\end{gathered}
+$$
+
+For example $\kappa=O(t^6)$ in this regime, whereas $q/a=1+t^2+O(t^4)$.
+
+For faithful physical sources keep the SAME reference, quotient and
+decoder and set
+
+$$
+\zeta=t^8,\qquad r_\zeta=(1-\zeta)r_0+\zeta I_4/4,\qquad
+\rho_\zeta=(r_\zeta/2)\oplus(r_\zeta/2).
+\tag{543.5}
+$$
+
+Then $\rho_\zeta,\sigma$ are faithful, $\rho_\zeta=Jr_\zeta$ and
+$[r_\zeta,s_{\rm ref}]=0$. The actual retained source is
+$P_\zeta=(1-\zeta)P+\zeta I_2/2$, so
+$[P_\zeta,Q]=(1-\zeta)[P,Q]\ne0$. Positivity and the triangle inequality
+for the positive likelihood matrices show that the likelihood
+asymptotic in (543.3) is unchanged.
+
+For completeness, the removed entropy is affine in this source:
+
+$$
+\begin{gathered}
+\delta_\zeta=(1-\zeta)\delta_0+\zeta\delta_{\rm mix},\qquad
+\delta_{\rm mix}=\frac14\log\frac{ab}{\lambda\mu}
+ =\frac14\{D_z-\log(1+az^2/b)\}.
+\tag{543.6}
+\end{gathered}
+$$
+
+This follows either from (535.5) or from the determinants of $T_\pm$.
+Thus $\delta_\zeta-\delta_0=O_z(\zeta)$ at fixed $z$, and it is
+$O(\zeta t^2)$ for $z=t$. To bound the output-loss change directly,
+let $h_2$ be binary entropy. The source entropies are
+$S(r_\zeta)=h_2(3\zeta/4)+(3\zeta/4)\log3$ and
+$S(P_\zeta)=h_2(\zeta/2)$. Therefore
+
+$$
+\begin{aligned}
+|\Delta_{C,\zeta}-\Delta_{C,0}|
+\le{}&S(r_\zeta)+S(P_\zeta)
+  +\tfrac32\zeta\|\log s_{\rm ref}\|
+  +\zeta\|\log Q\|\\
+={}&O_z\big(\zeta|\log t|+\zeta\log(1/\zeta)\big).
+\tag{543.7}
+\end{aligned}
+$$
+
+The same estimate holds along $z=t$, with an absolute constant.
+Indeed all relevant reference log norms are $O_z(|\log t|)$ at fixed
+$z$, and $O(|\log t|)$ along $z=t$: the reference eigenvalues are
+$\lambda,\mu,d,b$ (halved for $\sigma$), with $d=t^6$ in the latter
+regime, while $q\asymp t^4$. The positive source eigenvalues in (543.5)
+also have logarithms $O(|\log t|)$. No logarithm of a zero source
+eigenvalue is needed in the rank-one calculation.
+
+Finally $\|r_\zeta-r_0\|_1=3\zeta/2$, and $J$ preserves this norm.
+For each fixed reference $\mathcal D_\sigma$ is a linear CPTP map;
+contractivity gives
+
+$$
+|q_{{\rm dec},\zeta}-q_{{\rm dec},0}|\le3\zeta.
+\tag{543.8}
+$$
+
+At fixed $z$ the faithful quantities thus obey
+$\delta_\zeta=D_z+O_z(t^4|\log t|)$,
+$\Delta_{C,\zeta}=\log(1+z^2)+O_z(t^4)$ and
+$q_{{\rm dec},\zeta}^2=4z^2+O_z(t^2)$.
+Along $z=t$, (543.4) holds for the faithful losses too, and
+$q_{{\rm dec},\zeta}^2=4t^2+O(t^4)$.
+Both regimes have positive actual output loss for sufficiently small
+$t$ and diverging likelihood; the latter regime proves the coefficient
+four is sharp.
+
+If an exactly prescribed removed entropy $D_*>0$ is desired, put
+$z_*^2=1-e^{-D_*}$ and choose $z_-<z_*<z_+$ in $(0,1)$. For small $t$,
+continuity and the uniform convergence
+$\delta_\zeta(t,z)\to D_z$ on $[z_-,z_+]$ give, by the intermediate
+value theorem, a $z(t)$ with $\delta_\zeta(t,z(t))=D_*$. Uniform
+convergence and strict monotonicity of $D_z$ imply $z(t)\to z_*$.
+Equations (542.6), (543.7) and (543.8), uniformly on this interval,
+give all the asserted faithful full-curve limits. This completes
+Theorem 542.1. $\square$
+
