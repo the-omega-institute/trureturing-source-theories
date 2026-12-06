@@ -1,0 +1,50 @@
+### 26.5. Integral and actual CSS target images
+
+For any exact transcript list and any cyclic integral target of order
+r, put a_r=gcd(r,d). Its complete compatible integral-input target
+set is
+
+ C_Q(y)=union_{z in L_Q(y)}(H(z_tilde)+<d>) in Z/r,
+ |C_Q(y)|=(r/a_r)*|{H(z) mod a_r: z in L_Q(y)}|.           (26.14)
+
+Every current lifts integrally. Two lifts differ in gain by a
+multiple of d, and adding djW for an original integral unit-gain
+connector W realizes every such value while preserving all physical
+residue coordinates. Each displayed coset therefore has r/a_r
+elements. This includes r not dividing d and the constant target r=1.
+
+Keep the native X of Theorem 15.1, including its original integral
+boundary, cylinder, private word discs, unit-pivot digit relations,
+unimodular mixed block, and off-mask survivor u. Its inclusion is
+H_1(X;Z)=Z/n[u], i_*[z]=cH(z)[u]. For its actual q-level edge-qudit
+CSS code put
+
+ g=gcd(n,q),  r_int=n/gcd(n,c),
+ r_CSS=g/gcd(g,c).                                       (26.15)
+
+Use r_int or r_CSS in (26.14) for the respective target. The codespace
+dimension remains g; the mask-supported logical-Z quotient has order
+r_CSS and the supported logical-X quotient is trivial. Whole-mask
+erasure is correctable exactly when g divides c. These are reused
+same-complex results, not consequences of a classical list count.
+Centralizers are quotiented by all ambient stabilizers, whose
+witnessing boundaries need not be supported in the mask. The valid
+detecting character is u -> q/g, with phase exp(2 pi i c/g).
+
+For n=p^k,c=p^(k-1), the integral target order is p and the q=p^b CSS
+target is constant for b<k and has order p for b>=k. These moduli and
+targets are distinct from the readout alphabet Z/(p^h). For example
+n=16,c=8 gives r_int=2, q=4 gives r_CSS=1, and q=16 gives r_CSS=2,
+even when the current readout is modulo four. Increment two can
+change the current while leaving its order-two target label fixed.
+
+The query separation is for a current-list cap M. Full radius-nine
+label sets already attain all r labels by §23, and the cap-r label
+task has zero-query solution. At a projected distance-one center,
+one shortened connector, together with w, already supplies every
+gain residue and hence every target label. A smaller label-cap task
+must use (26.14), not (26.6), as its criterion. In particular a constant
+CSS target has one value and zero query cost. Keeping the flat A5
+connection, root frames and conductances fixed preserves the antecedent
+heat observations without adding information about these currents.
+

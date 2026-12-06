@@ -1,0 +1,111 @@
+**Theorem 26.1 (Projected classification).** For every allowed forest
+and every d>=2 the following hold.
+
+(i) Each projected honest center has exactly M compatible currents;
+the minimum nonzero projected weight is at least eight.
+
+(ii) A center at distance one from the projected code has a unique
+representation y=w|Q+beta delta_i, beta!=0. Its exact list is w plus
+all nonzero parameters on every shortened same-layer connector, all
+nonzero parameters on the unshortened same-layer connector containing
+i if there is one, and one parameter on each projected weight-ten
+rectangle containing i, namely the parameter matching beta there.
+In particular its exact size is
+
+ 1+s(d-1)+(d-1)I_i+kappa_i.                              (26.6)
+
+(iii) Every other nonhonest center, namely every center at distance at
+least two from the projected code, has at most K(d) compatible currents.
+Empty lists are included.
+
+Under M>=K(d), the exact maximum over all projected centers is
+
+ max{M,1+s(d-1)+F(eta,theta)}.                           (26.7)
+
+This readout attains uniform cap M exactly when
+
+ F(eta,theta)<=ell(d-1).                                (26.8)
+
+At an individual transcript in this class, stop at an honest center
+or one at distance at least two. At a distance-one center, stop
+exactly when (26.6)<=M. These are necessary and sufficient conditions
+for a cap-M output at that transcript.
+
+*Proof.* A nonzero source total cannot have support with a degree-one
+vertex. The source is simple, so a nonzero core total occupies at
+least three rows and costs at least twelve queried horizontals.
+Forest totals vanish by tree cuts. A zero-total active row uses at
+least two nonzero paths and costs at least eight queried horizontals;
+two active rows cost at least sixteen and three paths on one row cost
+at least twelve. A current of projected weight at most ten therefore
+has opposite nonzero coefficients x,-x on two paths of one row. Its
+complete projected weight, including the actual endpoint verticals,
+is
+
+ UP:9-eta, LQ:9-theta, UL:10,
+ UQ:11-theta, PL:11-eta, PQ:12-eta-theta.                 (26.9)
+
+The first two families have S=0; every other family has S=+/-x and
+two nonzero endpoint verticals. Multiplication by a sign cannot kill
+a nonzero zero divisor. Thus the only words of weight at most nine
+are zero and the two connector families, proving (i). Minimum weight
+eight also proves uniqueness in (ii).
+
+Translate a distance-one center by w. Every candidate has weight at
+most ten. A weight-eight connector fits irrespective of i. A
+weight-nine connector fits precisely when it contains i, for every
+nonzero parameter, whether its value there matches beta or not.
+A weight-ten rectangle fits precisely when it contains i and matches
+beta. Its direction entry is a unit sign, giving exactly one nonzero
+parameter. The weight-ten rectangle types are UL always, PL when
+eta=1, UQ when theta=1, and PQ when eta=theta=1. Their actual incidence
+counts give (26.4), without counting any shared vertical twice as an
+observation. Distinct types and rows have different horizontal
+supports, even for order-two parameters. This proves the exact list
+and count (ii).
+
+For (iii), choose an anchor in a nonempty list and translate it to
+zero. The received word now has weight at most nine, and all candidate
+weights are at most eighteen. Mark the four core vertices, every
+nonzero received vertical, and both endpoints of every row containing
+a nonzero received horizontal. At most eighteen noncore vertices are
+marked. Retain the core and precisely those forest rows with two
+marked endpoints. There are at most eighteen retained forest rows,
+assigning each to its distinct noncore child in the original forest.
+No physical row is moved or contracted.
+
+If a candidate is active on an omitted row e, its received horizontals
+are zero and its own horizontals spend at least eight discrepancies.
+An unmarked endpoint is noncore; every other incident row is a forest
+row without marked horizontals. An active such row would add at least
+eight discrepancies, so all its contributions vanish. If S_e!=0, the
+single actual vertical at that endpoint is therefore a mismatch.
+
+A same-layer pair costs eight or nine. Subtracting that whole
+zero-vertical connector leaves a codeword within distance at most one
+of the center. Three active paths are too costly. A cross-layer pair
+with at least nine horizontal discrepancies is impossible because
+its unmarked-endpoint vertical costs one more. A cross-layer pair with
+eight horizontal discrepancies uses the remaining budget at that
+endpoint. Its other endpoint must be marked, and its actual vertical
+there agrees with the center. Subtracting the whole rectangle now
+leaves a codeword differing from the center only at that marked
+vertical, by a nonzero sign times x. Both possible escapes contradict
+distance at least two. Thus every candidate vanishes on omitted rows.
+
+Weight at most eighteen permits at most two active forest rows.
+For any chosen j=0,1,2 of the at most eighteen retained rows, the two
+core total parameters and U,P,L on the five core and j forest rows
+give d^(17+3j) currents before imposing distance or nonzero activity.
+Q and every vertical are forced. Summing gives
+sum_{j=0}^2 binom(18,j)d^(17+3j)=K(d). This works over Z/d without
+a field-rank argument. The three center types exhaust all cases;
+(26.7), (26.8), and the stopping criterion follow. QED.
+
+In particular distance-one projected centers must all be retained as
+exceptions. With shortened connectors their lists can grow with m
+even at bounded degree. Applying §25's full-word bounded-degree
+nonhonest bound indiscriminately to these projected centers would be
+incorrect. Setting eta=theta=0 recovers the full single-vertical
+list 1+deg(w) from Proposition 25.1.
+

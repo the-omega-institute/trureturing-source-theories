@@ -1,0 +1,24 @@
+### 26.2. All projected center types and their exact stopping criterion
+
+Read every U,L segment and every vertical. On each P and Q path read
+either all five segments or four prescribed segments. Let eta_e=1
+when the P path is shortened and theta_e=1 when Q is shortened; let
+s=sum_e(eta_e+theta_e) and ell=2m-s. This readout has
+16m+v+ell queries. Its path lengths are 4,5-eta_e,4,5-theta_e;
+projection is injective on currents because each path is still read.
+
+For a queried horizontal coordinate i on row e define kappa_i by
+
+ U: 1+theta_e;  P: eta_e(1+theta_e);
+ L: 1+eta_e;    Q: theta_e(1+eta_e).
+
+For the actual vertical at w define
+
+ kappa_w=sum_{e incident w}(1+eta_e)(1+theta_e).           (26.4)
+
+Let I_i=1 precisely when i is on an unshortened same-layer connector
+(UP if eta_e=0, LQ if theta_e=0); otherwise I_i=0, including at every
+vertical. Write
+
+ F(eta,theta)=max_{queried i}((d-1)I_i+kappa_i).           (26.5)
+

@@ -1,0 +1,47 @@
+### 26.1. Physical inputs and the current-list objective
+
+Keep the five source rows ab,ac,cb,ad,db, with finite trees attached
+only at their roots. Write m=5+t, v=m-1, and let Delta be the maximum
+source degree. Each row has the original four private paths U,P,L,Q
+of lengths 4,5,4,5, and every source vertex has its single actual
+lower-to-upper vertical. Thus N=18m+v=19m-1. Over R=Z/d, d>=2,
+including composite moduli, the working-orientation equations remain
+
+ T=U+P+L+Q,  DT=0,  S=U+P,  V=-DS,
+ H=sum_e epsilon_e(U_e+Q_e),  epsilon_e in {1,-1}.          (26.1)
+
+Here D is head-positive incidence. Restoring physical orientation
+signs is an invertible coordinatewise symbol change. Every residue
+current has an integral lift: lift the two core total parameters and
+U,P,L independently, and set Q and V by the integer equations (26.1).
+This uses no division by a nonunit.
+
+The integral input and full substituted word are fixed before any
+private seed. At most nine individual physical coordinates are changed;
+all replacement symbols are allowed and every coordinate is queried
+at most once. No path sum, total, normalized endpoint value, duplicated
+vertical or altered chain complex is an observation. For a queried
+subset Q and its replies y define the exact transcript list
+
+ L_Q(y)={z in C_G(d): dist_Q(z,y)<=9}.                    (26.2)
+
+Every member has a full static extension: keep y on Q and use that
+candidate's honest word elsewhere. For a deterministic adaptive path
+this extension reproduces the same path. Consequently a correct output
+must include all of (26.2); unread coordinates cannot be treated as
+known zero. The output cap below counts distinct residue currents,
+not distinct integral lifts or target labels. It need not reproduce
+the exact list for an unobserved full corrupted word.
+
+Put
+
+ M=1+2m(d-1),  K(d)=d^17+18d^20+153d^23.                 (26.3)
+
+The sharp-cap optimum statements assume M>=K(d). This is a sufficient,
+unevaluated-as-optimal size threshold. By §§23 and 25 the full-word
+maximum is then exactly M: honest centers have M currents and all
+nonhonest full centers have at most max{K(d),1+Delta}<=M. The full
+zero-word family also makes M necessary for every zero-error adaptive
+policy, with or without private randomization. No huge finite mask is
+allocated in the corroborating computations below.
+

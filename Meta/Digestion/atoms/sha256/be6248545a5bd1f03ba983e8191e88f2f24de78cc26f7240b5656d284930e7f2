@@ -1,0 +1,27 @@
+**Theorem 26.2 (All fixed readouts).** Under M>=K(d), the minimum number
+of queries over all fixed physical readouts attaining current cap M is
+
+ 16m+v+min{ell: eta,theta in {0,1}^m,
+                  F(eta,theta)<=ell(d-1),
+                  ell=2m-sum_e(eta_e+theta_e)}.           (26.10)
+
+*Proof.* On a zero transcript all M full honest-center currents must
+be included, so any additional compatible current violates the cap.
+A unit UL rectangle has exactly ten physical coordinates: all eight
+U,L segments and the two endpoint verticals. Missing even one admits
+this additional current within nine queried discrepancies. Hence
+every U,L segment and every vertical are mandatory. A PL rectangle
+has eleven coordinates, six already mandatory, and forces at least
+four P segments. Similarly UQ forces at least four Q segments.
+Consequently the on-mask part of every admissible fixed readout has
+the form of §26.2. Off-mask queries cannot defeat these witnesses,
+whose off-mask replies are zero, and cannot improve the minimum.
+Theorem 26.1 now supplies both necessity and sufficiency. An attaining
+decoder enumerates (26.2). If (26.8) fails, a distance-one center
+attaining F gives more than M indistinguishable currents, each with
+its own valid full static integral-input extension. QED.
+
+The same zero-transcript witnesses give the unrestricted adaptive
+lower bound B0=16m+v. They do not force an adaptive policy to complete
+this entire base readout before reacting to a nonzero reply.
+
