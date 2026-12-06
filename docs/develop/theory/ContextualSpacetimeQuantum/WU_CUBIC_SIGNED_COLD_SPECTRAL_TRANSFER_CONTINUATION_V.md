@@ -268,3 +268,327 @@ The checker independently verified the exact symbolic cancellation in (292.1), a
 The tail expansion, simultaneous zero set, compact minimum and box coefficient are repository-derived deductions from these explicit inputs, with attribution retained for the supplied cold-tail proof. No literature-wide novelty assertion, independent referee consensus, Lean/kernel acceptance or official solution of Wu's conjecture is claimed. The arbitrary signed inequality outside the established regions, including possible singular escape as the cold odds grow, remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 299. All real exponents and a finite group of equally cold sites
+
+We extend [Theorem 294.1](#294-compact-full-frame-positivity-and-the-attained-sharp-minimum) from the cubic, one-cold-site case to every real $p>1$ and every fixed finite number of cold sites, and prove quantitative singular escape with a unique limiting state. The supplied author draft `cold-tail-publish/manuscript.txt` contains §§290–298, based on the supplied `cold-limit-full-frames.txt`; the square-root projection and entropy-gradient argument is inherited from the owner's retained `cold-square-root-localization.txt`. The arguments below independently rederive these inputs and prove the stated extensions. This is one sequential CLI checking and writing flight, not multicandidate consensus.
+
+Jinsong Wu retains authorship of the signed-spin problem, physical functional and coefficient in [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The occupation realization and real-power normalization are [continuation III, §§80–81,142](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#80-signed-wick-generator-and-the-two-occupation-gauges); its directed-cell formula is also [the all-real repeated-middle volume, Lemma 3.2](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#3-coefficient-order-and-directed-real-power-energy). Theory inputs are read at `e5a079936c402e9bc5a6bb1a949848ee81435ec3`.
+
+Fix $m\ge0$ warm sites with physical inverse temperatures $0\le\beta_j<\infty$, followed by $k\ge1$ cold sites, all at inverse temperature $\beta\to\infty$. Take $\beta>0$ at least as large as every warm $\beta_j$, so it is the actual physical cap. Fix arbitrary exchange signs $\varepsilon_{ij}\in\{-1,1\}$. Use the forward-string gauge
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\qquad
+J_i=\left(\prod_{\ell<i:\,\varepsilon_{\ell i}=-1}Z_\ell\right)e_i,
+\quad Q_i=J_iJ_i^*=|0\rangle\langle0|_i,\\
+d_t=\frac{\operatorname{diag}(e^{-t},1)}{1+e^{-t}},\qquad
+D_W=\bigotimes_{j=1}^m d_{\beta_j},\qquad
+D_\beta=D_W\otimes d_\beta^{\otimes k},\qquad
+p'=\frac p{p-1},\quad\theta=\frac1p,\quad c_p=\frac{pp'}2.
+\tag{299.1}
+\end{gathered}
+$$
+
+The empty warm product is $D_W=1$. States, compacta and partial traces below are in this gauge; another source gauge requires transporting the state and compactum with III §80's diagonal unitary. Warm jumps act on the warm factors alone. Each cold jump factors as $J_{m+j}=P_j\otimes L_j$, where $P_j$ is a diagonal warm sign unitary commuting with $D_W$, and $L_j$ is the actual signed cold lowering partial isometry.
+
+For any density $\rho\ge0$, with ordinary trace one, define
+
+$$
+\begin{aligned}
+M_{r,s}(\rho;J)&=\operatorname{Tr}(\rho^rJ\rho^sJ^*),\qquad r,s>0,\quad r+s=1,\\
+E_{p,t}(\rho;J)&=\frac{c_p}{1+e^t}\left[\operatorname{Tr}\rho(e^tJJ^*+J^*J)
+-e^{t/p'}M_{1-\theta,\theta}(\rho;J)
+-e^{t/p}M_{\theta,1-\theta}(\rho;J)\right],\\
+E_{W,p}(\rho)&=\sum_{j=1}^m E_{p,\beta_j}(\rho;J_j),\\
+\alpha_p(\beta)&=\frac{pp'\sinh(\beta/(2p))\sinh(\beta/(2p'))}
+{\beta\sinh(\beta/2)},\\
+\Delta_{p,\beta}(\rho)&=E_{W,p}(\rho)+\sum_{j=1}^k E_{p,\beta}(\rho;J_{m+j})
+-\alpha_p(\beta)D_{\rm rel}(\rho\Vert D_\beta).
+\tag{299.2}
+\end{aligned}
+$$
+
+These are exactly Wu's unhalved energy and complete entropy. Explicitly, let $K_J(A)=\tfrac12\{J^*J,A\}-J^*AJ$, and let $\mathcal L$ be the sum of $2(1+e^t)^{-1}K_J+2e^t(1+e^t)^{-1}K_{J^*}$ over all sites at their physical $t$. For $A\ge0$, put $F=D_\beta^{1/(2p)}$, $M=FAF$, $T=\operatorname{Tr}M^p>0$, $\rho=M^p/T$. The actual homogeneous deficit in (3.54) is
+
+$$
+\frac{pp'}4\operatorname{Tr}(M^{p-1}F\mathcal L(A)F)
+-\alpha_p(\beta)\left[\operatorname{Tr}(M^p\log M^p)-T\log T
+-\operatorname{Tr}(M^p\log D_\beta)\right]
+=T\Delta_{p,\beta}(\rho).
+\tag{299.3}
+$$
+
+Every density occurs at $T=1$ with $A=D_\beta^{-1/(2p)}\rho^{1/p}D_\beta^{-1/(2p)}$. We use natural logarithms and $0\log0=0$. All subsequent estimates are uniform for $p$ in any fixed compact interval $I\subset(1,\infty)$, with the warm physical temperatures, dimensions and signs fixed. In particular the warm root odds $e^{\beta_j/p}$ vary with $p$.
+
+## 300. Exact cold-field cancellation, with both mixed traces
+
+Set
+
+$$
+u=e^{-\beta/p},\quad v=e^{-\beta/p'},\quad q=uv=e^{-\beta},\quad
+a=u+v,\quad g=\frac{(1-u)(1-v)}{1-uv},\quad \omega=\frac u a.
+\tag{300.1}
+$$
+
+Expanding the three hyperbolic sines in (299.2) gives exactly
+
+$$
+\beta\alpha_p(\beta)=c_pg,\qquad 0<g<1.
+\tag{300.2}
+$$
+
+Put $\rho_W=\operatorname{Tr}_C\rho$, $H(\rho)=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho_W\log D_W$, $w_j=\operatorname{Tr}\rho Q_{m+j}$, and abbreviate $M_j=M_{1-\theta,\theta}(\rho;J_{m+j})$, $M'_j=M_{\theta,1-\theta}(\rho;J_{m+j})$. The exact Gibbs field is
+
+$$
+D_{\rm rel}(\rho\Vert D_\beta)=H(\rho)+\beta\sum_{j=1}^k w_j+k\log(1+q).
+$$
+
+Consequently
+
+$$
+\begin{aligned}
+\Delta_{p,\beta}(\rho)&=E_{W,p}(\rho)-\alpha_p(\beta)H(\rho)+\mathcal B_{p,\beta}(\rho),\\
+\mathcal B_{p,\beta}(\rho)
+&=\sum_{j=1}^k\left\{
+c_p\left[\left(\frac1{1+uv}-g\right)w_j
++\frac{uv}{1+uv}(1-w_j)
+-\frac{u}{1+uv}M_j-\frac{v}{1+uv}M'_j\right]
+-\alpha_p(\beta)\log(1+uv)\right\}.
+\tag{300.3}
+\end{aligned}
+$$
+
+This identity holds at every rank. Both mixed traces are nonnegative squared Hilbert–Schmidt norms and are at most one by Schatten Hölder, since $\|J_i\|\le1$ and $\operatorname{Tr}\rho=1$. Since $q\le a^2/4$,
+
+$$
+\frac1{1+q}-g=\frac{a(1+q)-3q-q^2}{1-q^2}=a+O(a^2),\qquad
+\mathcal B_{p,\beta}=O(a),\qquad
+\frac{\mathcal B_{p,\beta}}{c_pa}
+=\sum_{j=1}^k\bigl[w_j-\omega M_j-(1-\omega)M'_j\bigr]+O(a).
+\tag{300.4}
+$$
+
+The errors are uniform over all densities and $p\in I$: the logarithmic term divided by $c_pa$ is at most $q/(\beta a)=O(a/\beta)$, and $c_p$ is bounded on $I$. If $\delta=\min_{p\in I}\min(1/p,1/p')>0$, then $a\le2e^{-\delta\beta}$, $g\to1$ uniformly, and $\beta\mathcal B_{p,\beta}\to0$ uniformly. On the compact exponent domain $\theta,1-\theta\in[\delta,1-\delta]$, the scalar functions $x^\theta$ are jointly continuous even at $x=0$. Finite-dimensional continuous functional calculus therefore gives joint continuity of the mixed traces in $(p,\rho)$ at singular densities. No eigenframe or spectral lower bound enters these assertions.
+
+## 301. A common square-root gap and the exact signed warm kernel
+
+**Lemma 301.1.** Let $X=\sqrt\rho$ and $G=\sqrt{D_W}$. There is a fixed $K<\infty$ such that
+
+$$
+\operatorname{dist}_{\rm HS}\bigl(X,\mathcal N\bigr)^2\le K E_{W,p}(\rho),
+\qquad \mathcal N=\{G\otimes B:B=B^*\}.
+\tag{301.1}
+$$
+
+Moreover, at every rank and for every $p>1$,
+
+$$
+E_{W,p}(\rho)=0\quad\Longleftrightarrow\quad
+\rho=D_W\otimes\sigma\quad\text{for a cold density }\sigma.
+\tag{301.2}
+$$
+
+Proof. For scalar $x\ge y\ge0$, Cauchy–Schwarz applied to $\frac p2\int_y^x t^{(p-2)/2}\,dt$ gives
+
+$$
+(x^{p/2}-y^{p/2})^2
+\le\frac{p^2}{4(p-1)}(x-y)(x^{p-1}-y^{p-1}).
+\tag{301.3}
+$$
+
+The integral is valid also at $y=0$ because $p>1$; symmetry gives the inequality for all $x,y\ge0$. In a complex eigenbasis of $\rho$, with eigenvalues $\lambda_r$, the actual directed energy is
+
+$$
+E_{p,t}(\rho;J)=\frac{c_p}{1+e^t}\sum_{r,s}|J_{rs}|^2
+(e^{t/p}\lambda_r^{1/p}-\lambda_s^{1/p})
+\bigl((e^{t/p}\lambda_r^{1/p})^{p-1}-\lambda_s^{(p-1)/p}\bigr).
+$$
+
+Applying (301.3) cell by cell yields
+
+$$
+E_{W,p}(\rho)\ge\mathcal Q(X):=
+\sum_{j=1}^m\frac2{1+e^{\beta_j}}
+\|e^{\beta_j/2}XJ_j-J_jX\|_{\rm HS}^2.
+\tag{301.4}
+$$
+
+The entire finite quadratic form $\mathcal Q$, not just its kernel, is independent of $p$. If it vanishes on a Hermitian $X$, the intertwining equations and their adjoints, together with the same equations for $G\otimes I$, show that $(G^{-1}\otimes I)X$ commutes with all warm $J_j,J_j^*$. These generate the full warm matrix algebra: $J_j^*J_j$ supplies each occupation projection, hence all warm sign strings, and multiplying by the string recovers $e_j$. Their commutant is $I_W\otimes M_{2^k}(\mathbb C)$. Thus the real Hermitian kernel is exactly $\mathcal N$. The least positive eigenvalue on $\mathcal N^\perp$ gives (301.1). For $m=0$, $\mathcal N$ is the full Hermitian space and we take $K=0$.
+
+If $E_{W,p}=0$, (301.4) and positivity give $X=G\otimes B$ with $B\ge0$ and $\operatorname{Tr}B^2=1$, proving necessity in (301.2). Conversely, at any displayed product, $\rho^{1/p}=D_W^{1/p}\otimes\sigma^{1/p}$ satisfies every warm intertwining equation, so every directed warm cell vanishes. This also proves sufficiency for singular $\sigma$. $\square$
+
+## 302. Compact positivity and the attained sharp entropy coefficient
+
+**Theorem 302.1.** Fix any nonempty compact set $\mathcal K$ of faithful densities on the fixed system. For all sufficiently large $\beta$,
+$\Delta_{p,\beta}>0$ throughout $\mathcal K$, uniformly for $p\in I$. Define the common warm zero set
+
+$$
+\mathcal Z=\mathcal K\cap\{D_W\otimes\sigma:\operatorname{Tr}\sigma=1,\ \sigma\ge0\}.
+$$
+
+If $\mathcal Z\ne\varnothing$, its cold factors are faithful and
+
+$$
+s_{\mathcal K}:=\min_{D_W\otimes\sigma\in\mathcal Z}S(\sigma)>0,
+\qquad
+\sup_{p\in I}\left|\beta\min_{\rho\in\mathcal K}\Delta_{p,\beta}(\rho)
+-c_p s_{\mathcal K}\right|\longrightarrow0.
+\tag{302.1}
+$$
+
+The entropy minimum is attained. Every minimizing product, held fixed as $\beta$ varies, attains this leading coefficient. If $\mathcal Z=\varnothing$, then
+
+$$
+\sup_{p\in I}\left|\min_{\mathcal K}\Delta_{p,\beta}-\min_{\mathcal K}E_{W,p}\right|\longrightarrow0,
+\qquad \min_{p\in I,\,\rho\in\mathcal K}E_{W,p}(\rho)>0.
+\tag{302.2}
+$$
+
+Proof. All relevant functions are continuous on $I\times\mathcal K$, and (300.3) gives uniform convergence $\Delta_{p,\beta}\to E_{W,p}$. Lemma 301.1 identifies the same zero set for every $p$. This proves (302.2). If $\mathcal Z$ is nonempty, compactness and faithfulness give its attained positive entropy minimum, since the cold dimension is $2^k\ge2$. At a minimizing product $\rho_*$, $E_{W,p}=0$ and $H(\rho_*)=-s_{\mathcal K}$. Hence
+$\beta\Delta_{p,\beta}(\rho_*)=c_p g s_{\mathcal K}+o(1)$ uniformly, proving the upper bound.
+
+For the lower bound, choose actual minimizers along any sequence $\beta_n\to\infty$, $p_n\in I$. The upper bound and (300.3) give $E_{W,p_n}(\rho_n)=O(1/\beta_n)$. Pass to a subsequence with $p_n\to p_*$ and $\rho_n\to\rho_\infty\in\mathcal Z$. Then
+
+$$
+\beta_n\Delta_{p_n,\beta_n}(\rho_n)
+=\beta_n E_{W,p_n}(\rho_n)-c_{p_n}g_n H(\rho_n)+o(1),
+$$
+
+whose first term is nonnegative and whose remaining limit is at least $c_{p_*}s_{\mathcal K}$. A hypothetical failure of uniform convergence would supply just such a subsequence, so (302.1) follows. The positive limits in both cases give the claimed uniform sign. Attainment is at leading order; no exact finite-$\beta$ minimizing product is asserted. At $p=3$, $k=1$, $\beta=3\log R$, (302.1) reduces precisely to Theorem 294.1's coefficient $3s_{\mathcal K}/4$ in the $\log R$ scale. $\square$
+
+## 303. Projection entropy control, including singular cold factors
+
+Keep $X=\sqrt\rho$, and let
+
+$$
+B=\operatorname{Tr}_W[(G\otimes I)X],\quad Y=G\otimes B,\quad
+Z_0=X-Y,\quad h=\|Z_0\|_{\rm HS}^2,\quad b=\operatorname{Tr}B^2=1-h.
+\tag{303.1}
+$$
+
+Here $B$ is a cold matrix, distinct from the scalar remainder $\mathcal B_{p,\beta}$. The weighted partial trace equals the partial trace of $(G^{1/2}\otimes I)X(G^{1/2}\otimes I)$, so $B\ge0$. Since $G>0$ and $X\ge0$ is nonzero, $b>0$. As $\operatorname{Tr}G^2=1$, $Y$ is the real Hilbert–Schmidt orthogonal projection onto $\mathcal N$; thus $h\le K E_{W,p}$ and $\sigma=B^2/b$ is a cold density. Partial-trace cyclicity on warm factors and $\operatorname{Tr}_W[(G\otimes I)Z_0]=0$ also give the exact identity
+
+$$
+\rho_C=B^2+\operatorname{Tr}_W Z_0^2.
+\tag{303.2}
+$$
+
+**Lemma 303.1 (entropy bound).** With $C_W=3+\|\log D_W\|$,
+
+$$
+H(\rho)\le b\log b-bS(\sigma)+C_Wh.
+\tag{303.3}
+$$
+
+Proof. Write $L=(\log D_W)\otimes I$ and $f(x)=x^2\log x^2$, with $f(0)=f'(0)=0$. Both $X,Y$ are positive contractions. The scalar function $3x^2-f(x)$ is convex on $[0,1]$, since $f''(x)=2\log x^2+6\le6$. Applying its scalar tangent inequality in the two spectral bases, weighted by squared overlaps, gives
+
+$$
+\operatorname{Tr}f(X)\le\operatorname{Tr}f(Y)
++\operatorname{Tr}(f'(Y)Z_0)+3h.
+$$
+
+Expanding the field $\operatorname{Tr}X^2L$ exactly and bounding $-\operatorname{Tr}Z_0^2L$ by $\|L\|h$ yields
+
+$$
+H(\rho)\le\operatorname{Tr}f(Y)-\operatorname{Tr}Y^2L
++\operatorname{Tr}[(f'(Y)-YL-LY)Z_0]+C_Wh.
+$$
+
+The gradient cancellation is explicit. In a product eigenbasis of $G$ and $B$,
+
+$$
+f'(Y)-YL-LY=2G\otimes\kappa(B),\qquad
+\kappa(x)=x(\log x^2+1),\quad\kappa(0)=0.
+$$
+
+Indeed $\log Y^2=\log D_W\otimes I+I\otimes\log B^2$ on the positive support, and the two field terms cancel its warm summand. The displayed continuous formula remains valid on the kernel of $B$. The resulting gradient lies in $\mathcal N$, so its pairing with $Z_0\perp\mathcal N$ vanishes. Finally
+$\operatorname{Tr}f(Y)-\operatorname{Tr}Y^2L=\operatorname{Tr}B^2\log B^2=b\log b-bS(\sigma)$, proving (303.3) at every rank. $\square$
+
+## 304. Quantitative singular escape, uniformly on compact exponent intervals
+
+**Theorem 304.1.** For any family $\beta\to\infty$, $p=p_\beta\in I$, $\Delta_{p,\beta}(\rho_\beta)\le0$, the projection above satisfies
+
+$$
+E_{W,p}(\rho_\beta)=O(a),\quad h=O(a),\quad
+S(\sigma)=O(\beta a),\quad 1-\lambda_{\max}(\sigma)=O(a).
+\tag{304.1}
+$$
+
+For a unit eigenvector $\xi_\beta$ belonging to $\lambda_{\max}(\sigma)$,
+
+$$
+\|\rho_\beta-D_W\otimes|\xi_\beta\rangle\langle\xi_\beta|\|_1=O(\sqrt a).
+\tag{304.2}
+$$
+
+These constants are uniform in the family and in $p\in I$; no relation between rank loss and temperature is imposed.
+
+Proof. Substituting (303.3) into (300.3), dropping $-\alpha_p b\log b\ge0$, gives
+
+$$
+\Delta_{p,\beta}\ge
+(1-\alpha_p C_WK)E_{W,p}+\alpha_p bS(\sigma)+\mathcal B_{p,\beta}.
+\tag{304.3}
+$$
+
+For large $\beta$, uniformly on $I$, the first coefficient is at least $1/2$ and $\alpha_p\asymp1/\beta$. Nonpositivity and (300.4) give $E_{W,p}=O(a)$, hence $h=O(a)$, $b\ge1/2$ and $S(\sigma)=O(\beta a)$. They also imply
+
+$$
+\mathcal B_{p,\beta}(\rho_\beta)\le0.
+\tag{304.4}
+$$
+
+For completeness, the entropy inversion works in any fixed cold dimension. Put $s=1-\lambda_{\max}(\sigma)$. Since $S(\sigma)\ge-\log\lambda_{\max}(\sigma)$, first $s\to0$. Grouping the largest eigenvalue against the remainder gives $S(\sigma)\ge h_2(s)\ge s\log(1/s)$. Also $\log(1/a)\ge\delta\beta-\log2$. On $(0,e^{-1})$, $s\log(1/s)$ is increasing, and for a sufficiently large fixed $A$, $Aa\log(1/(Aa))$ exceeds the bound $C\beta a$. Thus $s\le Aa$ eventually, uniformly. Finally Schatten Cauchy–Schwarz gives
+
+$$
+\|X^2-Y^2\|_1\le(\|X\|_{\rm HS}+\|Y\|_{\rm HS})\|Z_0\|_{\rm HS}
+\le2\sqrt h.
+$$
+
+Normalizing $Y^2=bD_W\otimes\sigma$ costs $h$ in trace norm, and replacing $\sigma$ by its largest eigenline costs $2s$. Therefore the left side of (304.2) is at most $2\sqrt h+h+2s=O(\sqrt a)$. In particular every such family approaches a singular density and $\lambda_{\min}(\rho_\beta)\to0$. $\square$
+
+## 305. The unique simultaneous cold ground state
+
+**Theorem 305.1.** Every nonpositive family in Theorem 304.1 converges to
+
+$$
+\rho_\infty=D_W\otimes|1\cdots1\rangle\langle1\cdots1|.
+\tag{305.1}
+$$
+
+This conclusion is uniform for $p\in I$: the supremum of the distance to $\rho_\infty$ over all nonpositive states and $p\in I$ tends to zero as $\beta\to\infty$.
+
+Proof. Along any sequence, use compactness of $I$, the state space and $[0,1]$ to pass to a subsequence with $p\to p_*$, $\omega\to\omega_*$ and, by (304.2), $\rho\to D_W\otimes|\xi\rangle\langle\xi|$. No product assumption is made on the cold vector $\xi$. For the actual $J_{m+j}=P_j\otimes L_j$, the commutation of $P_j$ with $D_W$ gives, for either mixed trace at this limiting state,
+
+$$
+M_j=M'_j=\operatorname{Tr}(D_W^{1-\theta_*}P_jD_W^{\theta_*}P_j^*)
+\,|\langle\xi,L_j\xi\rangle|^2
+=|\langle\xi,L_j\xi\rangle|^2.
+\tag{305.2}
+$$
+
+Let $Q_j^C=|0\rangle\langle0|_j$ on the cold group and $w_j=\langle\xi,Q_j^C\xi\rangle$. The signed partial isometry has $L_jL_j^*=Q_j^C$, $L_j^*L_j=I-Q_j^C$. Cauchy–Schwarz applied to $Q_j^C\xi$ and $L_j(I-Q_j^C)\xi$ proves
+
+$$
+|\langle\xi,L_j\xi\rangle|^2\le w_j(1-w_j).
+\tag{305.3}
+$$
+
+This is valid for entangled cold vectors and complex phases. Use the joint continuity at boundary rank proved in §300, divide (304.4) by $c_pa>0$, and pass to the limit in (300.4). Both weights now multiply the same quantity, so
+
+$$
+0\ge\sum_{j=1}^k\left[w_j-\omega_*|\langle\xi,L_j\xi\rangle|^2
+-(1-\omega_*)|\langle\xi,L_j\xi\rangle|^2\right]
+\ge\sum_{j=1}^k w_j^2\ge0.
+$$
+
+Thus every $w_j=0$, so all $Q_j^C$ kill $\xi$. Their common kernel is exactly the line $\mathbb C|1\cdots1\rangle$. This argument includes $p=2$, $\omega_*=0$ or $1$, and varying $p$ without choosing a dominant mixed trace. Every cluster state is (305.1), which proves convergence. Failure of the stated uniform conclusion would yield a sequence with a different cluster state, already excluded. $\square$
+
+The moving Gibbs family $\rho=D_\beta$ has every mode energy and relative entropy equal to zero, so $\Delta_{p,\beta}(D_\beta)=0$ for every $p>1$ and finite $\beta$. It converges to (305.1), proving attainment of the escape limit. This fixed limit is unchanged by the diagonal gauge of III §80. Neither (304.2) nor (305.1) asserts positivity throughout any shrinking neighborhood of that limit; the unrestricted signed inequality there remains open.
+
+## 306. Verification and attribution boundary
+
+The compact theorem links directly to the earlier cubic Theorem 294.1, and §§303–305 explicitly extend the supplied retained cubic square-root proof. Wu v1 supplies (3.54)–(3.55), not the compact-tail and singular-escape conclusions proved here. At the specified read-only main revision `450f36a1b729d372818198480fa763c56077ce92`, `WuTwoTemperatureCubicPhysicalBridge.energy_eq_operator` and `WuTwoTemperatureCubicDeficit.deficit_eq_operator` remain the inherited two-mode cubic normalization bridges; they do not formalize this all-real, multiple-cold-site extension. No compilation, new Lean/kernel verification, official acceptance or additional independent referee verdict is claimed. The present contribution is the independently checked mathematical derivation above, with supplied proof attribution retained; Git, publication and ingestion belong to the owner.
+
+## 追加锚（本行以下为增补区）

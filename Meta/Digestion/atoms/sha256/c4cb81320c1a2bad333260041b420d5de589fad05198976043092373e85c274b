@@ -1,0 +1,37 @@
+**Theorem 305.1.** Every nonpositive family in Theorem 304.1 converges to
+
+$$
+\rho_\infty=D_W\otimes|1\cdots1\rangle\langle1\cdots1|.
+\tag{305.1}
+$$
+
+This conclusion is uniform for $p\in I$: the supremum of the distance to $\rho_\infty$ over all nonpositive states and $p\in I$ tends to zero as $\beta\to\infty$.
+
+Proof. Along any sequence, use compactness of $I$, the state space and $[0,1]$ to pass to a subsequence with $p\to p_*$, $\omega\to\omega_*$ and, by (304.2), $\rho\to D_W\otimes|\xi\rangle\langle\xi|$. No product assumption is made on the cold vector $\xi$. For the actual $J_{m+j}=P_j\otimes L_j$, the commutation of $P_j$ with $D_W$ gives, for either mixed trace at this limiting state,
+
+$$
+M_j=M'_j=\operatorname{Tr}(D_W^{1-\theta_*}P_jD_W^{\theta_*}P_j^*)
+\,|\langle\xi,L_j\xi\rangle|^2
+=|\langle\xi,L_j\xi\rangle|^2.
+\tag{305.2}
+$$
+
+Let $Q_j^C=|0\rangle\langle0|_j$ on the cold group and $w_j=\langle\xi,Q_j^C\xi\rangle$. The signed partial isometry has $L_jL_j^*=Q_j^C$, $L_j^*L_j=I-Q_j^C$. Cauchy–Schwarz applied to $Q_j^C\xi$ and $L_j(I-Q_j^C)\xi$ proves
+
+$$
+|\langle\xi,L_j\xi\rangle|^2\le w_j(1-w_j).
+\tag{305.3}
+$$
+
+This is valid for entangled cold vectors and complex phases. Use the joint continuity at boundary rank proved in §300, divide (304.4) by $c_pa>0$, and pass to the limit in (300.4). Both weights now multiply the same quantity, so
+
+$$
+0\ge\sum_{j=1}^k\left[w_j-\omega_*|\langle\xi,L_j\xi\rangle|^2
+-(1-\omega_*)|\langle\xi,L_j\xi\rangle|^2\right]
+\ge\sum_{j=1}^k w_j^2\ge0.
+$$
+
+Thus every $w_j=0$, so all $Q_j^C$ kill $\xi$. Their common kernel is exactly the line $\mathbb C|1\cdots1\rangle$. This argument includes $p=2$, $\omega_*=0$ or $1$, and varying $p$ without choosing a dominant mixed trace. Every cluster state is (305.1), which proves convergence. Failure of the stated uniform conclusion would yield a sequence with a different cluster state, already excluded. $\square$
+
+The moving Gibbs family $\rho=D_\beta$ has every mode energy and relative entropy equal to zero, so $\Delta_{p,\beta}(D_\beta)=0$ for every $p>1$ and finite $\beta$. It converges to (305.1), proving attainment of the escape limit. This fixed limit is unchanged by the diagonal gauge of III §80. Neither (304.2) nor (305.1) asserts positivity throughout any shrinking neighborhood of that limit; the unrestricted signed inequality there remains open.
+

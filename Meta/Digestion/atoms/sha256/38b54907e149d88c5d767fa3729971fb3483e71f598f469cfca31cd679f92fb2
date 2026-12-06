@@ -1,0 +1,52 @@
+## 299. All real exponents and a finite group of equally cold sites
+
+We extend [Theorem 294.1](#294-compact-full-frame-positivity-and-the-attained-sharp-minimum) from the cubic, one-cold-site case to every real $p>1$ and every fixed finite number of cold sites, and prove quantitative singular escape with a unique limiting state. The supplied author draft `cold-tail-publish/manuscript.txt` contains §§290–298, based on the supplied `cold-limit-full-frames.txt`; the square-root projection and entropy-gradient argument is inherited from the owner's retained `cold-square-root-localization.txt`. The arguments below independently rederive these inputs and prove the stated extensions. This is one sequential CLI checking and writing flight, not multicandidate consensus.
+
+Jinsong Wu retains authorship of the signed-spin problem, physical functional and coefficient in [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The occupation realization and real-power normalization are [continuation III, §§80–81,142](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#80-signed-wick-generator-and-the-two-occupation-gauges); its directed-cell formula is also [the all-real repeated-middle volume, Lemma 3.2](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#3-coefficient-order-and-directed-real-power-energy). Theory inputs are read at `e5a079936c402e9bc5a6bb1a949848ee81435ec3`.
+
+Fix $m\ge0$ warm sites with physical inverse temperatures $0\le\beta_j<\infty$, followed by $k\ge1$ cold sites, all at inverse temperature $\beta\to\infty$. Take $\beta>0$ at least as large as every warm $\beta_j$, so it is the actual physical cap. Fix arbitrary exchange signs $\varepsilon_{ij}\in\{-1,1\}$. Use the forward-string gauge
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\qquad
+J_i=\left(\prod_{\ell<i:\,\varepsilon_{\ell i}=-1}Z_\ell\right)e_i,
+\quad Q_i=J_iJ_i^*=|0\rangle\langle0|_i,\\
+d_t=\frac{\operatorname{diag}(e^{-t},1)}{1+e^{-t}},\qquad
+D_W=\bigotimes_{j=1}^m d_{\beta_j},\qquad
+D_\beta=D_W\otimes d_\beta^{\otimes k},\qquad
+p'=\frac p{p-1},\quad\theta=\frac1p,\quad c_p=\frac{pp'}2.
+\tag{299.1}
+\end{gathered}
+$$
+
+The empty warm product is $D_W=1$. States, compacta and partial traces below are in this gauge; another source gauge requires transporting the state and compactum with III §80's diagonal unitary. Warm jumps act on the warm factors alone. Each cold jump factors as $J_{m+j}=P_j\otimes L_j$, where $P_j$ is a diagonal warm sign unitary commuting with $D_W$, and $L_j$ is the actual signed cold lowering partial isometry.
+
+For any density $\rho\ge0$, with ordinary trace one, define
+
+$$
+\begin{aligned}
+M_{r,s}(\rho;J)&=\operatorname{Tr}(\rho^rJ\rho^sJ^*),\qquad r,s>0,\quad r+s=1,\\
+E_{p,t}(\rho;J)&=\frac{c_p}{1+e^t}\left[\operatorname{Tr}\rho(e^tJJ^*+J^*J)
+-e^{t/p'}M_{1-\theta,\theta}(\rho;J)
+-e^{t/p}M_{\theta,1-\theta}(\rho;J)\right],\\
+E_{W,p}(\rho)&=\sum_{j=1}^m E_{p,\beta_j}(\rho;J_j),\\
+\alpha_p(\beta)&=\frac{pp'\sinh(\beta/(2p))\sinh(\beta/(2p'))}
+{\beta\sinh(\beta/2)},\\
+\Delta_{p,\beta}(\rho)&=E_{W,p}(\rho)+\sum_{j=1}^k E_{p,\beta}(\rho;J_{m+j})
+-\alpha_p(\beta)D_{\rm rel}(\rho\Vert D_\beta).
+\tag{299.2}
+\end{aligned}
+$$
+
+These are exactly Wu's unhalved energy and complete entropy. Explicitly, let $K_J(A)=\tfrac12\{J^*J,A\}-J^*AJ$, and let $\mathcal L$ be the sum of $2(1+e^t)^{-1}K_J+2e^t(1+e^t)^{-1}K_{J^*}$ over all sites at their physical $t$. For $A\ge0$, put $F=D_\beta^{1/(2p)}$, $M=FAF$, $T=\operatorname{Tr}M^p>0$, $\rho=M^p/T$. The actual homogeneous deficit in (3.54) is
+
+$$
+\frac{pp'}4\operatorname{Tr}(M^{p-1}F\mathcal L(A)F)
+-\alpha_p(\beta)\left[\operatorname{Tr}(M^p\log M^p)-T\log T
+-\operatorname{Tr}(M^p\log D_\beta)\right]
+=T\Delta_{p,\beta}(\rho).
+\tag{299.3}
+$$
+
+Every density occurs at $T=1$ with $A=D_\beta^{-1/(2p)}\rho^{1/p}D_\beta^{-1/(2p)}$. We use natural logarithms and $0\log0=0$. All subsequent estimates are uniform for $p$ in any fixed compact interval $I\subset(1,\infty)$, with the warm physical temperatures, dimensions and signs fixed. In particular the warm root odds $e^{\beta_j/p}$ vary with $p$.
+

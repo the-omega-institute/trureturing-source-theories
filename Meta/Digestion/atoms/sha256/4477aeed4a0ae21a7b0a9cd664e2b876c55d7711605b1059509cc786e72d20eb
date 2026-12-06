@@ -1,0 +1,17 @@
+## 303. Projection entropy control, including singular cold factors
+
+Keep $X=\sqrt\rho$, and let
+
+$$
+B=\operatorname{Tr}_W[(G\otimes I)X],\quad Y=G\otimes B,\quad
+Z_0=X-Y,\quad h=\|Z_0\|_{\rm HS}^2,\quad b=\operatorname{Tr}B^2=1-h.
+\tag{303.1}
+$$
+
+Here $B$ is a cold matrix, distinct from the scalar remainder $\mathcal B_{p,\beta}$. The weighted partial trace equals the partial trace of $(G^{1/2}\otimes I)X(G^{1/2}\otimes I)$, so $B\ge0$. Since $G>0$ and $X\ge0$ is nonzero, $b>0$. As $\operatorname{Tr}G^2=1$, $Y$ is the real Hilbert–Schmidt orthogonal projection onto $\mathcal N$; thus $h\le K E_{W,p}$ and $\sigma=B^2/b$ is a cold density. Partial-trace cyclicity on warm factors and $\operatorname{Tr}_W[(G\otimes I)Z_0]=0$ also give the exact identity
+
+$$
+\rho_C=B^2+\operatorname{Tr}_W Z_0^2.
+\tag{303.2}
+$$
+

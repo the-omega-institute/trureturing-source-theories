@@ -1,0 +1,50 @@
+## 300. Exact cold-field cancellation, with both mixed traces
+
+Set
+
+$$
+u=e^{-\beta/p},\quad v=e^{-\beta/p'},\quad q=uv=e^{-\beta},\quad
+a=u+v,\quad g=\frac{(1-u)(1-v)}{1-uv},\quad \omega=\frac u a.
+\tag{300.1}
+$$
+
+Expanding the three hyperbolic sines in (299.2) gives exactly
+
+$$
+\beta\alpha_p(\beta)=c_pg,\qquad 0<g<1.
+\tag{300.2}
+$$
+
+Put $\rho_W=\operatorname{Tr}_C\rho$, $H(\rho)=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho_W\log D_W$, $w_j=\operatorname{Tr}\rho Q_{m+j}$, and abbreviate $M_j=M_{1-\theta,\theta}(\rho;J_{m+j})$, $M'_j=M_{\theta,1-\theta}(\rho;J_{m+j})$. The exact Gibbs field is
+
+$$
+D_{\rm rel}(\rho\Vert D_\beta)=H(\rho)+\beta\sum_{j=1}^k w_j+k\log(1+q).
+$$
+
+Consequently
+
+$$
+\begin{aligned}
+\Delta_{p,\beta}(\rho)&=E_{W,p}(\rho)-\alpha_p(\beta)H(\rho)+\mathcal B_{p,\beta}(\rho),\\
+\mathcal B_{p,\beta}(\rho)
+&=\sum_{j=1}^k\left\{
+c_p\left[\left(\frac1{1+uv}-g\right)w_j
++\frac{uv}{1+uv}(1-w_j)
+-\frac{u}{1+uv}M_j-\frac{v}{1+uv}M'_j\right]
+-\alpha_p(\beta)\log(1+uv)\right\}.
+\tag{300.3}
+\end{aligned}
+$$
+
+This identity holds at every rank. Both mixed traces are nonnegative squared Hilbert–Schmidt norms and are at most one by Schatten Hölder, since $\|J_i\|\le1$ and $\operatorname{Tr}\rho=1$. Since $q\le a^2/4$,
+
+$$
+\frac1{1+q}-g=\frac{a(1+q)-3q-q^2}{1-q^2}=a+O(a^2),\qquad
+\mathcal B_{p,\beta}=O(a),\qquad
+\frac{\mathcal B_{p,\beta}}{c_pa}
+=\sum_{j=1}^k\bigl[w_j-\omega M_j-(1-\omega)M'_j\bigr]+O(a).
+\tag{300.4}
+$$
+
+The errors are uniform over all densities and $p\in I$: the logarithmic term divided by $c_pa$ is at most $q/(\beta a)=O(a/\beta)$, and $c_p$ is bounded on $I$. If $\delta=\min_{p\in I}\min(1/p,1/p')>0$, then $a\le2e^{-\delta\beta}$, $g\to1$ uniformly, and $\beta\mathcal B_{p,\beta}\to0$ uniformly. On the compact exponent domain $\theta,1-\theta\in[\delta,1-\delta]$, the scalar functions $x^\theta$ are jointly continuous even at $x=0$. Finite-dimensional continuous functional calculus therefore gives joint continuity of the mixed traces in $(p,\rho)$ at singular densities. No eigenframe or spectral lower bound enters these assertions.
+

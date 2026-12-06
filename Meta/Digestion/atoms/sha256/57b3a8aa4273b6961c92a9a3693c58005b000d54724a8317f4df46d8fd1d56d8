@@ -1,0 +1,31 @@
+**Lemma 303.1 (entropy bound).** With $C_W=3+\|\log D_W\|$,
+
+$$
+H(\rho)\le b\log b-bS(\sigma)+C_Wh.
+\tag{303.3}
+$$
+
+Proof. Write $L=(\log D_W)\otimes I$ and $f(x)=x^2\log x^2$, with $f(0)=f'(0)=0$. Both $X,Y$ are positive contractions. The scalar function $3x^2-f(x)$ is convex on $[0,1]$, since $f''(x)=2\log x^2+6\le6$. Applying its scalar tangent inequality in the two spectral bases, weighted by squared overlaps, gives
+
+$$
+\operatorname{Tr}f(X)\le\operatorname{Tr}f(Y)
++\operatorname{Tr}(f'(Y)Z_0)+3h.
+$$
+
+Expanding the field $\operatorname{Tr}X^2L$ exactly and bounding $-\operatorname{Tr}Z_0^2L$ by $\|L\|h$ yields
+
+$$
+H(\rho)\le\operatorname{Tr}f(Y)-\operatorname{Tr}Y^2L
++\operatorname{Tr}[(f'(Y)-YL-LY)Z_0]+C_Wh.
+$$
+
+The gradient cancellation is explicit. In a product eigenbasis of $G$ and $B$,
+
+$$
+f'(Y)-YL-LY=2G\otimes\kappa(B),\qquad
+\kappa(x)=x(\log x^2+1),\quad\kappa(0)=0.
+$$
+
+Indeed $\log Y^2=\log D_W\otimes I+I\otimes\log B^2$ on the positive support, and the two field terms cancel its warm summand. The displayed continuous formula remains valid on the kernel of $B$. The resulting gradient lies in $\mathcal N$, so its pairing with $Z_0\perp\mathcal N$ vanishes. Finally
+$\operatorname{Tr}f(Y)-\operatorname{Tr}Y^2L=\operatorname{Tr}B^2\log B^2=b\log b-bS(\sigma)$, proving (303.3) at every rank. $\square$
+

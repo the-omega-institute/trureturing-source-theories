@@ -1,0 +1,41 @@
+**Theorem 304.1.** For any family $\beta\to\infty$, $p=p_\beta\in I$, $\Delta_{p,\beta}(\rho_\beta)\le0$, the projection above satisfies
+
+$$
+E_{W,p}(\rho_\beta)=O(a),\quad h=O(a),\quad
+S(\sigma)=O(\beta a),\quad 1-\lambda_{\max}(\sigma)=O(a).
+\tag{304.1}
+$$
+
+For a unit eigenvector $\xi_\beta$ belonging to $\lambda_{\max}(\sigma)$,
+
+$$
+\|\rho_\beta-D_W\otimes|\xi_\beta\rangle\langle\xi_\beta|\|_1=O(\sqrt a).
+\tag{304.2}
+$$
+
+These constants are uniform in the family and in $p\in I$; no relation between rank loss and temperature is imposed.
+
+Proof. Substituting (303.3) into (300.3), dropping $-\alpha_p b\log b\ge0$, gives
+
+$$
+\Delta_{p,\beta}\ge
+(1-\alpha_p C_WK)E_{W,p}+\alpha_p bS(\sigma)+\mathcal B_{p,\beta}.
+\tag{304.3}
+$$
+
+For large $\beta$, uniformly on $I$, the first coefficient is at least $1/2$ and $\alpha_p\asymp1/\beta$. Nonpositivity and (300.4) give $E_{W,p}=O(a)$, hence $h=O(a)$, $b\ge1/2$ and $S(\sigma)=O(\beta a)$. They also imply
+
+$$
+\mathcal B_{p,\beta}(\rho_\beta)\le0.
+\tag{304.4}
+$$
+
+For completeness, the entropy inversion works in any fixed cold dimension. Put $s=1-\lambda_{\max}(\sigma)$. Since $S(\sigma)\ge-\log\lambda_{\max}(\sigma)$, first $s\to0$. Grouping the largest eigenvalue against the remainder gives $S(\sigma)\ge h_2(s)\ge s\log(1/s)$. Also $\log(1/a)\ge\delta\beta-\log2$. On $(0,e^{-1})$, $s\log(1/s)$ is increasing, and for a sufficiently large fixed $A$, $Aa\log(1/(Aa))$ exceeds the bound $C\beta a$. Thus $s\le Aa$ eventually, uniformly. Finally Schatten Cauchy–Schwarz gives
+
+$$
+\|X^2-Y^2\|_1\le(\|X\|_{\rm HS}+\|Y\|_{\rm HS})\|Z_0\|_{\rm HS}
+\le2\sqrt h.
+$$
+
+Normalizing $Y^2=bD_W\otimes\sigma$ costs $h$ in trace norm, and replacing $\sigma$ by its largest eigenline costs $2s$. Therefore the left side of (304.2) is at most $2\sqrt h+h+2s=O(\sqrt a)$. In particular every such family approaches a singular density and $\lambda_{\min}(\rho_\beta)\to0$. $\square$
+
