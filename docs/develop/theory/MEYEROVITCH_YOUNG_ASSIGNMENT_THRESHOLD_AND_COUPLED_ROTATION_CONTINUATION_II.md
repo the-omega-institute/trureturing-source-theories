@@ -1234,3 +1234,158 @@ The recorded original period rate equals this $\lambda$; the recorded gap certif
 The general state bound follows from the sparse normalization argument of Theorem 116.1.
 
 ## 追加锚（本行以下为增补区）
+
+## 121. A primitive three-state lift with exact finite horizons
+
+**Batch navigation.** On read-only Theory `bb001b7bd06e074b114c507721edf26358339bd0`, this batch follows §120 without revising existing claims.
+It strengthens the supplied colleague's asymptotic block-lift theorem to exact optima at every physical horizon, from both prescribed copies.
+All Bob endpoints and Alice's terminal vertex remain free; the extra Bob state remains observable at odd horizons.
+
+**Theorem 121.1 (Exact finite-horizon block lift).** Let $H$ be a finite primitive directed multigraph, with arbitrary matrices $Q_e\in K^{2\times2}$, $K=\mathbb Q(\sqrt2)$.
+For $F_Q(s)_j=\min_i(s_i+Q(i,j))$, let $W_2(w)=\min F_{Q_{e_n}}\cdots F_{Q_{e_1}}(0,0)$ and $A_n^v=\max_{w:v,\ |w|=n}W_2(w)$, including $A_0^v=0$.
+Set
+
+$$
+q_{\min}=\min_{e,i,j}Q_e(i,j),\quad q_{\max}=\max_{e,i,j}Q_e(i,j),\quad
+B=\max_{e,i}|Q_e(i,0)-Q_e(i,1)|,\quad
+\Delta=\max(1,|q_{\min}|,|q_{\max}|,B),\quad T\in K,\ T\ge4\Delta+4.
+\tag{121.1}
+$$
+
+Replace each Alice vertex by $A_v,B_v$. For every $e:v\to u$, insert $a_e:A_v\to B_v$ and $b_e:B_v\to A_u$.
+At one chosen $A_{v_*}$ add a poison loop $p$. Bob is complete on $0,1,2$, including loops.
+With $\sigma(0)=2,\sigma(1)=0,\sigma(2)=1$, assign the physical matrices
+
+$$
+C(i,k)=\begin{cases}0&k=\sigma(i),\\T&\text{otherwise},\end{cases}\qquad
+D_e(k,j)=\begin{cases}Q_e(i,j)&k=\sigma(i),\ i,j\in\{0,1\},\\T&\text{otherwise},\end{cases}\qquad P(i,j)=-T
+\tag{121.2}
+$$
+
+to $a_e,b_e,p$, respectively. Write $\widetilde A_t^{X_v}$ for the maximum literal three-state offline payoff from $X_v$, starting Bob's row at $(0,0,0)$.
+The lifted Alice graph is primitive, and
+
+$$
+\widetilde A_t^{A_v}=A_{\lfloor t/2\rfloor}^v\quad(t\ge0),\qquad
+\widetilde A_t^{B_v}=A_{\lceil t/2\rceil}^v\quad(t\ge1),\qquad
+\widetilde A_0^{B_v}=0.
+\tag{121.3}
+$$
+
+Every finite-horizon maximizing word avoids poison. These identities require no bound on the number of distinct base matrices.
+
+**Proof.** Strong connectivity follows by realizing base walks in two edges; the poison loop makes the period one.
+For a boundary row $S=(s_0,s_1,s_2)$ with $s_2\ge m=\min(s_0,s_1)$, direct min-plus multiplication gives
+
+$$
+(F_{D_e}F_C S)_{0,1}=F_{Q_e}(s_0,s_1),\qquad
+(F_{D_e}F_C S)_2=m+T,\qquad
+\min F_CS=m,\qquad F_PS=(m-T)\mathbf1.
+\tag{121.4}
+$$
+
+Indeed the designated source-$i$ path costs $s_i+Q_e(i,j)$ for $i,j\in\{0,1\}$.
+A path using an undesignated $C$ entry costs at least $m+T+q_{\min}$; the designated source-$2$ path costs at least $m+T$.
+Both exceed an available designated active cost, at most $m+q_{\max}$, by (121.1).
+Every entry of column $2$ of $D_e$ is $T$, while the permutation zeros of $C$ preserve the whole-row minimum.
+The new active minimum is at most $m+q_{\max}<m+T$, so the boundary cone is invariant; it contains zero and every poison output.
+The active spread after a block is at most $B$ by comparison of the two columns using the same minimizing source.
+
+For legal base concatenations, splitting any Bob walk gives the free-endpoint superadditivity
+
+$$
+W_2(uv)\ge W_2(u)+W_2(v),\qquad A_{n+j}^v\ge A_n^v+jq_{\min}\quad(n,j\ge0).
+\tag{121.5}
+$$
+
+For the second inequality, extend a best length-$n$ word by any legal $j$-edge continuation; one exists because $H$ has no sinks, and every such continuation has payoff at least $jq_{\min}$.
+No superadditivity of the prescribed-start maxima themselves is assumed.
+
+From $A_v$, a word has $n$ complete blocks, $p$ poison loops and a possible final first half, of length $t=2n+p+\delta$, $\delta\in\{0,1\}$.
+Each $a$ edge has the same matrix, and $B_v$ is shared: $a_e$ may be followed by any $b_f$ with source $v$.
+Project blocks using their $b_f$ labels, not their irrelevant first-half labels.
+Cut this legal base word into pieces $u_0,\ldots,u_p$ at poison occurrences, allowing empty pieces.
+Homogeneity and (121.4) yield
+
+$$
+W_3(w)=\sum_{r=0}^pW_2(u_r)-pT\le W_2(u_0\cdots u_p)-pT\le A_n^v-pT.
+\tag{121.6}
+$$
+
+Let $N=\lfloor t/2\rfloor=n+j$, where $j=\lfloor(p+\delta)/2\rfloor$ satisfies $0\le j\le p$.
+A best legal base word of length $N$ lifts without poison to exactly $t$ edges, adding a legal first half if $t$ is odd, with payoff $A_N^v$.
+By (121.5),
+
+$$
+W_3(w)\le A_N^v-pT-jq_{\min}\le A_N^v-p\bigl(T-|q_{\min}|\bigr).
+\tag{121.7}
+$$
+
+The gap is strictly positive for $p>0$. This proves the first identity, including $t=0$.
+
+From shared $B_v$, fix the first actual edge $b_e$, $e:v\to u$.
+Its output from $(0,0,0)$ is exactly $(F_{Q_e}(0,0)_0,F_{Q_e}(0,0)_1,T)$, since every active column has minimum below $T$.
+Thus it enters the same cone with the exact one-edge base row, rather than only a bounded prefix error.
+After $n$ further complete blocks, $p$ poisons and a possible final first half, $t=1+2n+p+\delta$.
+The segment calculation (121.6) applies with $u_0$ containing this fixed first $e$; all subsequent base blocks concatenate legally to it.
+It gives $W_3(w)\le A_{n+1}^v-pT$ after maximizing over $e$.
+Now $N=\lceil t/2\rceil=n+1+j$, $j=\lfloor(p+\delta)/2\rfloor\le p$, so (121.5) gives the same strict bound (121.7).
+Conversely, a best length-$N$ base word starts with some $e$: use its initial $b_e$, then lift the remaining edges in full, appending a first half exactly when $t$ is even.
+This realizes $A_N^v$ in $t$ edges. At $t=0$ the empty word has value zero. $\square$
+
+## 122. Exact values and eventual periodic attainment
+
+**Corollary 122.1 (Value, thresholds and all periodic optimizers).** The lift has $V_3=V_2/2$ from every prescribed copy, and $V_3\ge z$ iff $V_2\ge2z$ for $z\in K$.
+An eventually periodic lifted optimizer exists iff an eventually periodic base optimizer exists.
+Every eventually periodic lifted optimizer has poison frequency zero, hence a poison-free tail projecting to an eventually periodic base word attaining $V_2$.
+When at most two physical base matrices occur, exact coordinate output, closed $K$-threshold decisions and periodic-attainment decisions terminate by Continuation I, Theorem 65.1.
+
+**Proof.** The base limit exists and is independent of the start by the primitive-connector argument; alternatively Theorem 116.1 applies directly.
+Divide (121.3) by $t$ to get the value identity and the threshold equivalence.
+More generally (121.7) shows that any infinite lifted word whose prefix rates tend to $V_3$ must have $p(t)/t\to0$, since $T-|q_{\min}|>0$.
+For an eventually periodic edge word this excludes poison in its repeating tail, but permits finitely many prefix poisons.
+Choose a boundary after that prefix. The alternating tail has an even physical period; reading its $b_e$ edges gives a legal eventually periodic base word.
+Its initial active row is fixed and finite. Min-plus monotonicity and homogeneity bound its payoff difference from the base zero row uniformly by the sup norm of that initial row.
+Equation (121.4) then identifies its limiting lifted rate with half its base rate, so that projection attains $V_2$.
+Conversely lift an attaining base word, choosing the corresponding $a_e$ before each $b_e$; from $B_v$ omit the initial $a_e$.
+Both constructions preserve eventual periodicity and halve the limiting rate.
+Zero-density poison alone does not impose periodicity on an arbitrary nonperiodic word. $\square$
+
+## 123. An observable third state at an odd horizon
+
+**Proposition 123.1 (Exact $\sqrt2$ terminal separation).** Put $r=\sqrt2$, $c=1+r$, and take the one-vertex, two-loop base
+
+$$
+Q_+=\begin{pmatrix}3/2&3/2+c\\1/2+c&1/2\end{pmatrix},\qquad
+Q_-=\begin{pmatrix}-r/2&c-r/2\\c+r/2&r/2\end{pmatrix}.
+\tag{123.1}
+$$
+
+For $T=100$, deleting target state $2$ after the legal three-edge word $a_-b_-a_-$ raises its offline payoff by exactly $\sqrt2$.
+The lifted value is $1-\sqrt2/2$, with no eventually periodic optimizer from either copy.
+
+**Proof.** Direct recurrence gives $F_{D_-}F_C\mathbf0=(-r/2,r/2,100)$ and
+$F_CF_{D_-}F_C\mathbf0=(r/2,100-r/2,-r/2)$.
+The literal minimum is $-r/2$; the minimum over retained coordinates $0,1$ is $r/2$.
+Thus the gap is exactly $r$, with the same prescribed Alice start and free Bob endpoints.
+Continuation I, §63 proves that this base has value $2-r$ and no eventually periodic optimizer.
+Corollary 122.1 transfers both assertions, including the exclusion of arbitrary eventually periodic lifted words containing poison. $\square$
+
+## 124. Sources, attribution and finite verification
+
+**Sources and scope.** Meyerovitch and Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, equation (6) and Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1), supplies the offline objective and primitive-graph conventions (`literature-attested`).
+The block construction, asymptotic value transfer and odd-horizon example are credited to the completed colleague worker's `../q61/proof.txt` and `../q61/replay.py` (`repo-derived`).
+The present writer adds the full finite-horizon theorem, both-copy proof, quantitative poison gap and explicit periodic-tail converse (`repo-derived`); no literature novelty claim is made.
+Continuation I §§63–65 supplies the exact two-matrix base solver; §§66–68 concerns a broader three-state register construction, not an unrestricted field-membership solution.
+The weighted synchronized quadratic-strip theorem and §§114–115 concern their respective physical subclasses; no common-switching-toll restriction is imposed on the base $Q_e$ here.
+This is an exact block-lift subclass of complete three-state arbitrary-toll games, not an exact solver for all complete three-state inputs.
+The original volume's Theorem 22.1 already answers the general exact-output part of Q6.1 negatively, even under a field-membership promise; universal $K$-membership remains a separate unresolved question, as in Remark 120.1.
+
+**Provenance and checks.** Context: `consensus-rnd:sshx`, implementation stage, using the local Theory volume template.
+The completed colleague supplied the construction; one Codex writer sequentially checked and strengthened it here. No independent review vote or reviewer identity is asserted.
+The exact research replay checks both prescribed copies of a primitive two-vertex controller, every horizon through seven, the strict poison-loop bound and the $\sqrt2$ gap on two matrix fixtures. [Q6.1 research and formalization queue](https://github.com/the-omega-institute/trureturing-requests/issues/1255)
+Short words are also checked by independent enumeration of all free-endpoint Bob walks; longer ones use the literal recurrence.
+The local run passed 64 horizon maxima, 5,150 word checks (3,110 containing poison), and 166 independent Bob enumerations.
+The finite replay corroborates the identities; the proofs establish the universal statements. Lean verification and Blueprint coverage are outstanding.
+
+## 追加锚（本行以下为增补区）
