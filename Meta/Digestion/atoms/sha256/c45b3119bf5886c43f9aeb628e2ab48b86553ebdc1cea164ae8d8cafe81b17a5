@@ -1,0 +1,58 @@
+## 71. Analytic physical adjoint rows and distributional support rigidity
+
+On whole-sphere mean-zero functions, $A$ is the real selfadjoint,
+rotation-equivariant multiplier of Proposition 55.1. Its degree-zero
+coefficient is set to zero. At each positive degree $l\ge1$, its exact
+coefficient is
+$$
+\begin{aligned}
+a_l=\mathcal A(l+\nu)
+ &=R\int_0^1\rho^{2(l+\nu)+1}\phi(R\rho)
+ \frac{U_{l+\nu}(-R^2\kappa,\rho)U_{l+\nu}(R^2\Lambda,\rho)}
+ {U_{l+\nu}(-R^2\kappa,1)U_{l+\nu}(R^2\Lambda,1)}\,d\rho,\\
+U_s(v,\rho)&=\sum_{j\ge0}\frac{(-v\rho^2/4)^j}{j!(s+1)_j}.
+\tag{71.1}
+\end{aligned}
+$$
+Both boundary denominators and the physical factor $R$ are retained.
+Proposition 55.1 gives $a_l>0$ and $a_l\asymp(1+l)^{-2}$, for either
+admissible sign of $\kappa$ and for zero. Hence $A:H^q\to H^{q+2}$ is
+bounded for every real $q$ on mean-zero functions, and its spectral
+definition acts continuously on distributions. It commutes with
+$T=-\Delta_\Sigma$, whose eigenvalues are $\tau_l$ in (70.3).
+
+For $g\in Y$, let $E_Ng$ be zero extension to $\Sigma$ and define
+$$
+\mathcal B g=bA(E_Ng),\qquad
+\langle Ch,g\rangle_{L^2(N)}=\langle h,\mathcal B g\rangle_{L^2(\Sigma)}
+\quad(h\in X).
+\tag{71.2}
+$$
+The symbol $\mathcal B$ here denotes this adjoint row map, not the full
+two-variable residue denoted $B$ in §58. Zero extension is mean zero
+because $g\in Y$. Selfadjointness of $A$ proves (71.2), with the original
+$Q_N$ subtraction present. Uncentered test functions would not give this
+identity in the stated form.
+
+These rows are real analytic on $\Sigma\setminus\overline N$, with
+uniform factorial bounds on every fixed compact subset there for
+$\|g\|_Y\le1$. To check the precise elliptic input, put
+$z_g=E_\kappa(E_Ng)$ and $u_g=S_\Lambda[z_g\phi]$. The $L^2$ boundary
+Poisson map is bounded into $L^2(B_R)$ by the fixed positive gap. On a
+boundary collar separated from $\overline N$, $z_g$ has zero Dirichlet
+trace and solves an analytic homogeneous elliptic equation. Local
+analytic boundary estimates therefore give common factorial derivative
+bounds controlled by $\|g\|_Y$. Multiplication by the analytic radial
+$\phi$ preserves them. The reduced resolvent is bounded into
+$H^2\cap H_0^1$, and
+$$
+(-\Delta-\Lambda)u_g=(I-\Pi_\Lambda)(z_g\phi),\qquad u_g|_\Sigma=0.
+$$
+The finite projection term is analytic with coefficients bounded by
+$C\|g\|_Y$ (in this mean-zero ground case it also vanishes). The
+inhomogeneous analytic boundary estimate applied on smaller collars
+gives common factorial bounds for $-b\partial_\nu u_g=\mathcal B g$.
+Thus analyticity is proved for the actual normal trace; it is not
+inferred from order-two smoothing alone. The same reasoning applies to
+$Ah$ away from the support of $h$.
+

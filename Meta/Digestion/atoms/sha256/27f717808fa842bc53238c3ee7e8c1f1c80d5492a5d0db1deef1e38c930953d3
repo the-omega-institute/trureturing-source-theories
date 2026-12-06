@@ -1,0 +1,69 @@
+## 78. Independent audit, source attribution, and remaining claims
+
+The source proof is `../calderon/proof.txt`, SHA256
+`6e9d787a3f92227416c397b18431b53a9d14878c88e92157876f4093057cfbf2`,
+dated 2026-12-06. This packaging independently checked its analytic
+adjoint-row construction, support-rigidity extension to distributions,
+finite-harmonic obstruction removal, Gram positivity and minimum
+energy, full-cap spectral approximation, source norm divergence, and
+the physical probe/noise identities. Sections 71–72 expand the exact
+sampling and elliptic arguments; (76.2) states the additional
+arbitrary-probe conditioning limitation explicitly. No unresolved
+mathematical gap was found in the stated source-range conclusions
+relative to the pinned analytic inputs. This audit is mathematical
+prose and exact-source comparison, without Lean/kernel certification.
+
+The exact Theory input is
+`docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md` at
+`60ba15962911c678ef2b6df018524d27dba88bdc`, whole-file SHA256
+`f5fd06f1fc170e2ac52cd1e717fa3ff6e182b08538c9ac2900c274be53e8c838`.
+Its newest preceding section is §69. The physical coefficient,
+analytic collars and reflection identities are reused from §§36–39,
+51–52,55,57,67–69, not claimed as new results here. The generic
+analytic-envelope example in §67 remains a method obstruction only.
+The preceding volume's warning at (19.40) about deriving uncontrolled
+global product approximation from local Runge is respected: (75.3)
+keeps the entire actual centered cap norm and (76.1) keeps the cost.
+
+The main repository was read at exact commit
+`1869731339c566e740ccccea03dabd1da4419389`, including
+`D5/S3/Observer/Dynamics/ControllabilityGramianReachableRange.lean` and
+`D5/S3/Observer/Hilbert/FiniteMoorePenroseInverse.lean`. Their general
+range/kernel duality and finite Gram/pseudoinverse mechanisms are
+reused as mathematics. They do not formalize the new physical Bessel
+obstruction removal or certify this append. The finite Moore–Penrose
+file retains its Kitware/upstream proof-source attribution; no new
+local ownership of that general mechanism is claimed.
+
+The original external problem is Daudé–Kamran–Nicoleau, *On the hidden
+mechanism behind non-uniqueness for the anisotropic Calderón problem
+with data on disjoint sets*,
+[arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2),
+definitions (1.4)–(1.5) and §5, p.22, Q5(1). The saved original TeX
+`next-calderon-two-frequency-20261204/sources/dkn-source.tex`, SHA256
+`4badf253383db106011915b01b67c14d95444d7555d7b264c6547abda417da3d`,
+was checked against those conventions. Its partial DN map uses the
+outward unit-normal derivative, with input supported in the Dirichlet
+patch and zero elsewhere. The nonzero-frequency weak Green identity
+retains its mass term as in §1. Q5(1) concerns nonlinear metric
+uniqueness at one fixed nonresonant frequency on a smooth compact
+connected manifold with connected boundary and disjoint measured
+patches, modulo its stated gauges. It does not impose exact volume,
+a second frequency, a prescribed collar, or this statistical tangent
+experiment. The source-range theorem here is derived in the repo's
+physical tangent model; it is not attributed to DKN and does not solve
+their unrestricted nonlinear question. No live latest-version or
+external-priority determination is asserted.
+
+The proved advance is fixed-support physical synthesis: a quantitative
+finite harmonic lift, exact simultaneous finite source/data
+interpolation, and full centered-cap approximation with exact moments
+and explicit energy/residual formulas. Useful conditioning or
+target-tail estimates for a specified mixed family remain to be
+proved. The physical (SC), exponent-$r$ logarithmic inverse upper,
+its corresponding upper regularization bias and aggregate exponential
+inverse-weight bound, and unconditional exponential-scale sufficient
+detuning remain open. Existing exponential necessary detuning and
+arbitrary-detuning existence results are unchanged. No nonlinear
+finite-amplitude or nonlinear likelihood theorem is claimed.
+

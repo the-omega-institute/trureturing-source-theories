@@ -1,0 +1,79 @@
+## 76. Exact conditioning boundary and a physical near-null family
+
+Let $E_L$ be the spectral resolution of the actual $K_L$ and set
+$\mu_v(S)=\|E_L(S)v\|_Y^2$. The construction gives the exact tradeoff
+$$
+\begin{aligned}
+\|Ch_\alpha-y\|_Y^2
+ &=\int\left(\frac{\alpha}{\lambda+\alpha}\right)^2\,d\mu_v(\lambda),\\
+\int_{w>0}\frac{|h_\alpha|^2}{w}\,dS
+ &=u^TS_L^{-1}u+
+   \int\frac{\lambda}{(\lambda+\alpha)^2}\,d\mu_v(\lambda).
+\tag{76.1}
+\end{aligned}
+$$
+For each fixed target residual, every desired accuracy is attained for
+some $\alpha$ with the source cost in (75.4). Without information on
+$\mu_v$ near zero this is no accuracy-only or $L$-only rate. The finite
+cost (74.5) likewise does not establish exponential conditioning for a
+chosen growing probe family.
+
+There is a further precise limitation on a possible uniform statement.
+For fixed $L$, $Y$ is infinite dimensional and
+$\widetilde{\mathcal B}_L$ is compact. Any orthonormal sequence
+$g_j\in Y$ is weakly null, so
+$\|\widetilde{\mathcal B}_Lg_j\|_w^2\to0$. Each scalar Gramian is
+positive by Lemma 72.1, but
+$$
+\inf_{\|g\|_Y=1}K_{L,1}[g]
+ =\inf_{\|g\|_Y=1}\|\widetilde{\mathcal B}_Lg\|_w^2=0.
+\tag{76.2}
+$$
+Thus a positive conditioning bound depending only on $L,m$ cannot hold
+uniformly over all admissible orthonormal probe families, even at
+$m=1$. A useful rate must specify a probe family or additional target
+spectral information. Similarly the nonzero eigenvalues of the compact
+injective $K_L$ tend to zero, so
+$\|\alpha(K_L+\alpha I)^{-1}\|_{Y\to Y}=1$ for every $\alpha>0$.
+The convergence in (75.3) is strong for each fixed residual, not uniform
+over its unit ball. These facts delimit the result; they do not decide
+the structured physical inverse estimate (SC).
+
+For an actual physical near-null family, fix $L\ge1$ and nonzero $u$
+with $u_0=0$, and take $y=0$ in Theorem 75.1. Then
+$$
+\Pi_{1:L}h_\alpha=u_{1:q},\quad
+\|Ch_\alpha\|_Y\to0,\quad
+\operatorname{supp}h_\alpha\subset\operatorname{supp}w,\quad
+\int_\Sigma h_\alpha\,dS=0,\quad
+\|h_\alpha\|_2\to\infty.
+\tag{76.3}
+$$
+Indeed, a bounded subsequence as $\alpha\downarrow0$ would have a
+weak $L^2$ limit in the closed space $X$. Boundedness of $C$ and strong
+convergence of the data imply $Ch=0$. Published injectivity of $C$
+gives $h=0$, contradicting the nonzero fixed moments, which pass to the
+weak limit. This proves the asserted norm divergence, rather than just
+the existence of an unbounded subsequence. After normalization to unit
+$L^2$ norm the fixed low moments tend to zero. It supplies no
+bounded-source counterexample to (SC) or logarithmic stability.
+
+The cutoff variables of §§67,69 must still be formed from that same
+physical source:
+$$
+c_N=|N|^{-1}\int_NAh\,dS,\qquad
+g=\chi(Ah-c_N),\qquad e=(1-\chi)(Ah-c_N).
+\tag{76.4}
+$$
+Here $\chi=1$ for $\arccos\omega_1\le\pi/4$ and
+$\operatorname{supp}\chi\subset\{\arccos\omega_1<\pi/3\}$,
+exactly as in §69. No freely prescribed entire pair $(H_v,G_v)$ is
+realized by the interpolation theorem, and no extra support condition
+on $Ah$ is imposed. The estimate
+$$
+D_L(h)\le Ce^{CL}\|h\|_2^{1-a}\|e\|_2^a
+\quad(h\in X,\ L\text{ large},\ a>0\text{ fixed})
+$$
+remains the unproved physical assertion (SC). The results above neither
+prove it nor give a physical counterexample to it.
+

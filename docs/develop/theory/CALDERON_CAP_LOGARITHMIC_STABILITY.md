@@ -3122,3 +3122,684 @@ nonlinear Q5(1), physical (SC), and exponent-$r$ inverse-log upper remain
 open.
 
 ## 追加锚（本行以下为增补区）
+
+## 70. Supported physical source synthesis and the fixed ground channel
+
+This append continues §§67–69 at the read-only Theory revision
+`60ba15962911c678ef2b6df018524d27dba88bdc`. It proves simultaneous
+interpolation of finite source moments and finite actual centered mixed
+residues, and approximation of an entire centered cap datum while keeping
+the source moments exact. Every source is real, smooth, mean zero, and
+supported in one fixed compact subset of the original control cap. The
+physical multiplier removes the dual obstruction needed for these
+constructions. Their costs are retained explicitly; no inverse-log upper
+or physical sampling assertion (SC) is inferred from dense range.
+
+Keep the fixed admissible instance of §55:
+$$
+\begin{gathered}
+B_R^n,\quad n\ge3,\quad \Sigma=\partial B_R,\quad d=n-1,
+\quad \nu=(n-2)/2,\\
+D=\{R\omega:\omega_n>3/4\},\quad
+N=\{R\omega:\omega_n<-3/4\},\quad
+K=\{R\omega:\omega_1\ge\sqrt3/2\},\\
+\Lambda=\lambda_1(B_R),\quad \kappa=4\lambda_0/(n-2),\qquad
+\Lambda>\max\{\lambda_0,-\kappa,0\}.
+\tag{70.1}
+\end{gathered}
+$$
+The case $\lambda_0=0$ is included. All boundary integrals use physical
+$dS$; all interior integrals use physical volume. Constants may depend on
+this fixed instance, the fixed source window below, and the indicated
+Sobolev order. No uniformity over changing instances is asserted.
+
+Let $\phi>0$ be the volume-unit ground state, $\psi=\phi'(R)<0$,
+$b=\|\psi\|_{L^2(D)}$, and $f_D=\psi/b$ on $D$. Set
+$$
+\begin{aligned}
+X&=\{h\in L^2(\Sigma;\mathbb R):\operatorname{supp}h\subset K,
+                    \ \int_\Sigma h\,dS=0\},\\
+Y&=\{g\in L^2(N;\mathbb R):\int_Ng\,dS=0\},\qquad
+Q_Nv=v-|N|^{-1}\int_Nv\,dS,\\
+Ah&=-\partial_\nu S_\Lambda[(E_\kappa h)\phi],\qquad
+Ch=bQ_N((Ah)|_N).
+\tag{70.2}
+\end{aligned}
+$$
+Here $E_\kappa$ is the boundary Poisson extension for $-\Delta+\kappa$,
+and $S_\Lambda$ is the reduced Dirichlet resolvent of §55. The original
+measured cutoffs equal one on $D,N$. Only $h$ is required to be supported;
+$Ah$ is not. The exact centered normal operator remains
+$C^*C=b^2P_XAR_N^*Q_NR_NA|_X$, rather than the whole-sphere multiplier
+$A^2$.
+
+Use physical orthonormal spherical harmonics $p_{lj}$, so the physical
+spectral Sobolev norm is
+$$
+\|h\|_r^2=\sum_{l,j}(1+\tau_l)^r|\langle h,p_{lj}\rangle|^2,
+\qquad \tau_l=l(l+n-2)/R^2.
+\tag{70.3}
+$$
+Equivalently, with unit-sphere orthonormal harmonics this is the norm
+$R^{n-1}\sum_{l,j}(1+\tau_l)^r|h_{lj}|^2$ of (9.2). In particular,
+$\|h\|_0=\|h\|_{L^2(\Sigma,dS)}$. The truth class remains the original
+real $C_c^\infty(K^\circ)$ mean-zero radius-$M$ class in this norm; no
+new assertion about supported Sobolev closures at critical orders is
+used.
+
+## 71. Analytic physical adjoint rows and distributional support rigidity
+
+On whole-sphere mean-zero functions, $A$ is the real selfadjoint,
+rotation-equivariant multiplier of Proposition 55.1. Its degree-zero
+coefficient is set to zero. At each positive degree $l\ge1$, its exact
+coefficient is
+$$
+\begin{aligned}
+a_l=\mathcal A(l+\nu)
+ &=R\int_0^1\rho^{2(l+\nu)+1}\phi(R\rho)
+ \frac{U_{l+\nu}(-R^2\kappa,\rho)U_{l+\nu}(R^2\Lambda,\rho)}
+ {U_{l+\nu}(-R^2\kappa,1)U_{l+\nu}(R^2\Lambda,1)}\,d\rho,\\
+U_s(v,\rho)&=\sum_{j\ge0}\frac{(-v\rho^2/4)^j}{j!(s+1)_j}.
+\tag{71.1}
+\end{aligned}
+$$
+Both boundary denominators and the physical factor $R$ are retained.
+Proposition 55.1 gives $a_l>0$ and $a_l\asymp(1+l)^{-2}$, for either
+admissible sign of $\kappa$ and for zero. Hence $A:H^q\to H^{q+2}$ is
+bounded for every real $q$ on mean-zero functions, and its spectral
+definition acts continuously on distributions. It commutes with
+$T=-\Delta_\Sigma$, whose eigenvalues are $\tau_l$ in (70.3).
+
+For $g\in Y$, let $E_Ng$ be zero extension to $\Sigma$ and define
+$$
+\mathcal B g=bA(E_Ng),\qquad
+\langle Ch,g\rangle_{L^2(N)}=\langle h,\mathcal B g\rangle_{L^2(\Sigma)}
+\quad(h\in X).
+\tag{71.2}
+$$
+The symbol $\mathcal B$ here denotes this adjoint row map, not the full
+two-variable residue denoted $B$ in §58. Zero extension is mean zero
+because $g\in Y$. Selfadjointness of $A$ proves (71.2), with the original
+$Q_N$ subtraction present. Uncentered test functions would not give this
+identity in the stated form.
+
+These rows are real analytic on $\Sigma\setminus\overline N$, with
+uniform factorial bounds on every fixed compact subset there for
+$\|g\|_Y\le1$. To check the precise elliptic input, put
+$z_g=E_\kappa(E_Ng)$ and $u_g=S_\Lambda[z_g\phi]$. The $L^2$ boundary
+Poisson map is bounded into $L^2(B_R)$ by the fixed positive gap. On a
+boundary collar separated from $\overline N$, $z_g$ has zero Dirichlet
+trace and solves an analytic homogeneous elliptic equation. Local
+analytic boundary estimates therefore give common factorial derivative
+bounds controlled by $\|g\|_Y$. Multiplication by the analytic radial
+$\phi$ preserves them. The reduced resolvent is bounded into
+$H^2\cap H_0^1$, and
+$$
+(-\Delta-\Lambda)u_g=(I-\Pi_\Lambda)(z_g\phi),\qquad u_g|_\Sigma=0.
+$$
+The finite projection term is analytic with coefficients bounded by
+$C\|g\|_Y$ (in this mean-zero ground case it also vanishes). The
+inhomogeneous analytic boundary estimate applied on smaller collars
+gives common factorial bounds for $-b\partial_\nu u_g=\mathcal B g$.
+Thus analyticity is proved for the actual normal trace; it is not
+inferred from order-two smoothing alone. The same reasoning applies to
+$Ah$ away from the support of $h$.
+
+**Lemma 71.1 (support rigidity, including distributions).** Let $P$ be a
+closed spherical cap of angular radius strictly less than $\pi$. If a
+mean-zero distribution $u$ satisfies
+$\operatorname{supp}u\subset P$ and $\operatorname{supp}(Au)\subset P$,
+then $u=0$.
+
+*Proof for smooth $u$.* Choose axes $v$ in a small open neighborhood of
+the center of $P$ so both supports lie at angles at most a fixed
+$\theta_*<\pi$ about each such axis. Integrate $u$ and $Au$ against the
+normalized zonal kernel $Z_s$ of (37.2), using physical $dS$, to obtain
+$H_v(s),G_v(s)$. The Mehler integral proves that these are even entire
+functions and
+$$
+|H_v(s)|+|G_v(s)|\le C_u e^{\theta_*|\operatorname{Im}s|}.
+\tag{71.3}
+$$
+At positive-degree samples $s=l+\nu$, the physical addition formula and
+(71.1) give $G_v(s)=\mathcal A(s)H_v(s)$. No degree-zero sample is used.
+The radial series proves that $\mathcal A$ is meromorphic on
+$\operatorname{Re}s>-1$ and bounded holomorphic on a sufficiently far
+right half-plane, as in §36.
+
+For clarity, the exact sampling step needs no quantitative version of
+(SC). Choose $s_*=l_*+\nu$ sufficiently far right and set
+$F(z)=G_v(s_*+z)-\mathcal A(s_*+z)H_v(s_*+z)$. It is holomorphic on a
+neighborhood of $\operatorname{Re}z\ge0$, vanishes at all nonnegative
+integers, and is bounded by $Ce^{\theta_*|\operatorname{Im}z|}$. The
+quotient $F(z)/\sin\pi z$ has removable integer singularities and is
+bounded on $\operatorname{Re}z>1/2$: use the sine lower bound off small
+integer disks and the maximum principle within those disks. On the
+boundary line its modulus is at most
+$Ce^{-(\pi-\theta_*)|\operatorname{Im}z|}$. A nonzero bounded
+holomorphic function on a half-plane has finite negative boundary-log
+integral with harmonic-measure weight comparable to $(1+y^2)^{-1}$;
+this follows by mapping a nonzero interior point to the disk center,
+applying Jensen's inequality, and then Fatou's lemma. The displayed
+exponential decay makes that integral infinite. Thus $F=0$.
+Meromorphic continuation yields $G_v=\mathcal A H_v$ on
+$\operatorname{Re}s>-1$.
+
+Evenness now gives, on the common strip,
+$$
+[\mathcal A(s)-\mathcal A(-s)]H_v(s)=0.
+\tag{71.4}
+$$
+The exact physical reflection theorem 67.1 proves that the bracket is
+not the zero meromorphic function. It supplies order $3$ outside
+$n=6$, order $5$ in dimension six except at $\kappa=3\Lambda/5$, and
+order $7$ at that admissible exceptional ratio. It also covers
+$\kappa=0$. Therefore $H_v$ vanishes on an open set and hence
+identically. The addition formula
+$H_v(l+\nu)=|\Sigma|(\Pi_lu)(Rv)/\dim\mathcal Y_l$ makes each
+positive-degree harmonic projection vanish on the open axis cap, hence
+globally by analyticity. The constant mode is already zero. Harmonic
+completeness gives $u=0$.
+
+For distributions, choose normalized smooth zonal approximate-identity
+kernels supported within geodesic distance $\epsilon$ of the diagonal,
+and denote their convolution operators by $M_\epsilon$. They preserve
+integral, map distributions to smooth functions, converge to the
+identity in distributions, and enlarge support by at most $\epsilon$.
+Their spherical harmonic multipliers commute with $A$. For sufficiently
+small $\epsilon$, both $M_\epsilon u$ and
+$AM_\epsilon u=M_\epsilon Au$ are supported in a single enlarged cap
+still of angular radius less than $\pi$. The smooth result gives
+$M_\epsilon u=0$; convergence gives $u=0$. This proves the distributional
+claim without assuming unproved Carlson bounds for distributions. ∎
+
+## 72. No finite-harmonic dual obstruction
+
+**Lemma 72.1.** Let $U$ be a nonempty open ball compactly contained in
+$K^\circ$. If $g\in Y$ and a finite real spherical harmonic sum $p$,
+possibly including a constant, satisfy $\mathcal B g=p$ on $U$, then
+$g=0$ and $p=0$.
+
+*Proof.* Analyticity from §71 and connectedness of
+$\Sigma\setminus\overline N$ extend the identity throughout that
+exterior. Consequently $\mathcal B g-p$ is a distribution supported in
+$\overline N$. Take $L$ containing all degrees of $p$ and put
+$$
+P_L(t)=\prod_{l=0}^L(t-\tau_l),\quad
+u=P_L(T)E_Ng,\quad
+v=P_L(T)(\mathcal B g-p)=bAu.
+\tag{72.1}
+$$
+$P_L(T)$ is a local differential operator, so both $u$ and $v$ are
+supported in $\overline N$. Commutation with $A$ justifies the last
+identity on distributions. Their constant modes vanish because
+$P_L(0)=0$. Lemma 71.1 gives $u=0$. The spectral zeros of $P_L(T)$
+are exactly degrees $0,\ldots,L$; hence $E_Ng$ is a finite harmonic
+sum. It is analytic and vanishes on the nonempty exterior of
+$\overline N$, so it vanishes globally. Now $g=0$, and $p=0$ follows
+from its vanishing on $U$. ∎
+
+This is the physical obstruction removal. An abstract Gram inverse
+does not prove it. For a reciprocal polynomial multiplier, a supported
+function can have supported image, so the same conclusion would fail
+in general. Here it follows from the actual Bessel coefficient and its
+non-even order reflection, with both support and the constant mode
+accounted for.
+
+The same lemma also verifies injectivity of the centered $C$ used
+below. If $Ch=0$ for $h\in X$, then $Ah=c$ on $N$ and analyticity
+extends that constant to the connected exterior of $K$. Thus
+$Ah-c$ is supported in $K$. The distributions $u=Th$ and
+$Au=T(Ah-c)$ are both supported in $K$ and have zero constant mode.
+Lemma 71.1 gives $Th=0$, so $h$ is constant on the sphere; its physical
+mean zero gives $h=0$. This argument handles the measured constant
+subtraction without assuming that $Ah$ itself is supported.
+
+## 73. A fixed source window and an exponential harmonic lift
+
+Fix once and for all $w\in C_c^\infty(K^\circ;\mathbb R)$,
+$w\ge0$, supported in a fixed strict ball, and positive on a smaller
+nonempty ball $U$. Write
+$$
+H_w=L^2(\{w>0\},w\,dS),\qquad
+\|wf\|_2^2\le\|w\|_\infty\|f\|_w^2.
+\tag{73.1}
+$$
+For $L\ge0$, let $p_0,\ldots,p_q$ be a physical real orthonormal
+basis of all harmonics through degree $L$, with
+$p_0=|\Sigma|^{-1/2}$, and put $p=(p_0,\ldots,p_q)^T$. Define
+$$
+S_L=\int_\Sigma wpp^T\,dS.
+\tag{73.2}
+$$
+This is positive definite, since a harmonic polynomial vanishing on
+$U$ vanishes everywhere. In fact
+$$
+\lambda_{\min}(S_L)\ge c e^{-CL}.
+\tag{73.3}
+$$
+
+Here is a direct proof of the exponential rate. A spherical polynomial
+$P$ of degrees at most $L$ restricts on each great circle to a
+trigonometric polynomial of degree at most $L$. On any fixed arc of
+length $2a<\pi$, interpolate $z^LP(z)$ at $2L+1$ equally spaced nodes.
+Each Lagrange numerator on the unit circle is at most $2^{2L}$; the
+denominator at node $j$ is bounded below by
+$(ca/L)^{2L}j!(2L-j)!$. Since
+$\sum_{j=0}^{2L}1/[j!(2L-j)!]=2^{2L}/(2L)!$, the factorial bound
+gives
+$$
+\sup_{\text{circle}}|P|\le C_a^{L+1}\sup_{\text{arc}}|P|.
+\tag{73.4}
+$$
+Choose concentric balls $U_1\Subset U_2$ inside $\{w\ge w_0>0\}$.
+Every point on the sphere lies on a great circle through their center,
+whose central fixed arc lies in $U_1$. Thus
+$M:=\sup_\Sigma|P|\le Ce^{CL}m$, where $m:=\sup_{U_1}|P|$.
+The elementary Fourier coefficient bound along great circles gives
+$|\nabla P|\le C(1+L)^2M$ in physical coordinates. If $m>0$, a
+maximum point in $\overline U_1$ has a ball inside $U_2$ of radius
+$ce^{-CL}(1+L)^{-2}$ on which $|P|\ge m/2$. Integrating on this ball,
+using its physical $d$-dimensional volume and then the bound for $M$,
+gives $\|P\|_2\le Ce^{CL}\|P\|_{L^2(U_2)}$. Fixed polynomial
+factors are absorbed into the exponential. The cases $m=0$ and $L=0$
+are immediate. Since $w\ge w_0$ on $U_2$, this proves (73.3).
+
+For prescribed real moments $u=(u_0,\ldots,u_q)^T$ define
+$$
+h_0=wp^TS_L^{-1}u.
+\tag{73.5}
+$$
+Then $\langle h_0,p_i\rangle=u_i$ exactly. If $u_0=0$, $h_0$ is a
+real smooth mean-zero source supported in the same fixed
+$\operatorname{supp}w\Subset K^\circ$. Boundedness of multiplication
+by the fixed smooth $w$ on physical $H^r$, (73.3), and the harmonic
+spectral norm yield, for every fixed real $r\ge0$,
+$$
+\|h_0\|_r\le C_r(1+L)^r e^{CL}|u|.
+\tag{73.6}
+$$
+For any prescribed mean-zero harmonic sum $z$ of degrees at most $L$,
+choose the positive-degree moments $u_{lj}=z_{lj}/a_l$ and $u_0=0$.
+Then
+$$
+\Pi_{1:L}(Ah_0)=z,\qquad
+\|h_0\|_r\le C_r(1+L)^{r+2}e^{CL}\|z\|_2.
+\tag{73.7}
+$$
+This realizes a finite output projection through the exact physical
+$a_l$. It does not identify $z$ with the supported source or the entire
+output, and it does not bound the cost of suppressing the remaining
+cap output.
+
+## 74. Exact finite mixed interpolation and its minimum source cost
+
+Let $g_1,\ldots,g_m$ be any finite physical real orthonormal family in
+$Y$. Set
+$$
+\begin{aligned}
+r_j&=\mathcal B g_j,\qquad
+d_j=\int_\Sigma wpr_j\,dS,\qquad
+\widetilde r_j=r_j-p^TS_L^{-1}d_j,\\
+K_{L,m}&=\left(\int_\Sigma w\widetilde r_i\widetilde r_j\,dS\right)_{i,j}.
+\tag{74.1}
+\end{aligned}
+$$
+The rows are analytic near $\operatorname{supp}w$, and
+$\widetilde r_j$ is $H_w$-orthogonal to every $p_i$. If
+$D_{ij}=\int wr_ir_j\,dS$ and $D_\times=(d_1,\ldots,d_m)$, then
+$$
+K_{L,m}=D-D_\times^TS_L^{-1}D_\times.
+\tag{74.2}
+$$
+
+**Theorem 74.1.** $K_{L,m}$ is positive definite. Given any $u$ with
+$u_0=0$ and any $z\in\mathbb R^m$, define
+$$
+\begin{gathered}
+\beta_j=\langle Ch_0,g_j\rangle=d_j^TS_L^{-1}u,\quad
+v=z-\beta,\quad c=K_{L,m}^{-1}v,\\
+h=h_0+w\sum_{j=1}^mc_j\widetilde r_j.
+\tag{74.3}
+\end{gathered}
+$$
+Then $h\in C_c^\infty(K^\circ;\mathbb R)$ has support contained in
+$\operatorname{supp}w$ and satisfies
+$$
+\langle h,p_i\rangle=u_i\quad(0\le i\le q),\qquad
+\langle Ch,g_j\rangle=z_j\quad(1\le j\le m).
+\tag{74.4}
+$$
+Its exact weighted source energy and physical norm bound are
+$$
+\begin{aligned}
+\int_{w>0}\frac{|h|^2}{w}\,dS
+ &=u^TS_L^{-1}u+v^TK_{L,m}^{-1}v,\\
+\|h\|_2^2&\le\|w\|_\infty
+       \left[u^TS_L^{-1}u+v^TK_{L,m}^{-1}v\right].
+\tag{74.5}
+\end{aligned}
+$$
+
+*Proof.* A zero quadratic form in (74.1) gives
+$\mathcal B(\sum_jc_jg_j)=p$ on $U$ for a finite harmonic sum $p$.
+Lemma 72.1 forces $\sum_jc_jg_j=0$; orthonormality gives $c=0$.
+Thus positivity is proved for this physical Gramian. Orthogonality of
+$\widetilde r_j$ makes all correction moments zero, including the
+constant moment. Equation (71.2) makes the vector of correction
+readings equal to $K_{L,m}c=v$, proving (74.4). The two summands of
+$h/w$ in (74.3) are orthogonal in $H_w$, which gives (74.5).
+Analyticity near the fixed source support and multiplication by $w$
+prove smoothness and strict support. ∎
+
+The energy in (74.5) is the minimum among all sources $h=wf$ with
+$f\in H_w$ satisfying these constraints. Indeed, the constructed $f$
+is in the span of $p_i$ and $\widetilde r_j$; every other feasible
+$f$ differs by a vector orthogonal to that row span. The Pythagorean
+identity proves minimality. The minimum is attained by a smooth source,
+although the minimization allowed nonsmooth ones.
+
+In particular, $u=0$ allows arbitrary finite centered residue readings
+while killing every source harmonic through $L$. Conversely, $z=0$
+allows arbitrary finite low source moments with those finitely many
+readings zero. Neither assertion makes the whole datum zero; $C$
+remains injective.
+
+There is also an exact regularized formula. Replace $c$ by
+$c_\alpha=(K_{L,m}+\alpha I)^{-1}v$, $\alpha>0$, in (74.3).
+All source moments stay exact and
+$$
+\begin{aligned}
+z-(\langle Ch_\alpha,g_j\rangle)_j
+ &=\alpha(K_{L,m}+\alpha I)^{-1}v,\\
+\|z-(\langle Ch_\alpha,g_j\rangle)_j\|
+ &\le\frac{\alpha}{\lambda_{\min}(K_{L,m})+\alpha}|v|,\\
+\|h_\alpha\|_2^2
+ &\le\|w\|_\infty\left[u^TS_L^{-1}u+\frac{|v|^2}{4\alpha}\right].
+\tag{74.6}
+\end{aligned}
+$$
+The last inequality is $\lambda/(\lambda+\alpha)^2\le1/(4\alpha)$
+applied to the actual Gram eigenvalues, not to a surrogate norm.
+
+## 75. Full centered-cap approximation with the source moments exact
+
+Let $P_L^w$ be the orthogonal projection in $H_w$ onto the span of
+$p_0,\ldots,p_q$, and restrict $\mathcal B$ to the fixed source
+window. Define
+$$
+\widetilde{\mathcal B}_L=(I-P_L^w)\mathcal B:Y\longrightarrow H_w,
+\qquad K_L=\widetilde{\mathcal B}_L^*\widetilde{\mathcal B}_L:Y\longrightarrow Y.
+\tag{75.1}
+$$
+The adjoint uses $w\,dS$ on $H_w$ and physical $L^2(N,dS)$ on $Y$.
+Thus $K_{L,m}$ in (74.1) is precisely the compression of $K_L$ to
+$g_1,\ldots,g_m$. Uniform local $C^k$ bounds on a neighborhood of
+$\operatorname{supp}w$ and compact embedding into weighted $L^2$ show
+that $\widetilde{\mathcal B}_L$ is compact. If it annihilates $g$,
+then $\mathcal B g$ equals a finite harmonic sum on $U$; Lemma 72.1
+gives $g=0$. Hence $K_L$ is positive, compact and injective.
+
+**Theorem 75.1.** Fix $L$, $u_0=0$, and any $y\in Y$. With $h_0$ as
+in (73.5), put
+$$
+v=y-Ch_0,\quad q_\alpha=(K_L+\alpha I)^{-1}v,\quad
+h_\alpha=h_0+w\widetilde{\mathcal B}_Lq_\alpha.
+\tag{75.2}
+$$
+Every $h_\alpha$ is real, smooth, supported in the same
+$\operatorname{supp}w\Subset K^\circ$, and has exactly the source
+moments $u$. Moreover
+$$
+Ch_\alpha-y=-\alpha(K_L+\alpha I)^{-1}v\longrightarrow0
+\quad\text{in }L^2(N,dS),
+\tag{75.3}
+$$
+and
+$$
+\begin{aligned}
+\int_{w>0}\frac{|h_\alpha|^2}{w}\,dS
+ &=u^TS_L^{-1}u+\langle K_Lq_\alpha,q_\alpha\rangle_Y,\\
+\|h_\alpha\|_2^2
+ &\le\|w\|_\infty\left[u^TS_L^{-1}u+\frac{\|v\|_Y^2}{4\alpha}\right],\\
+\|h_\alpha\|_r
+ &\le C_r(1+L)^re^{CL}\left[|u|+\alpha^{-1}\|v\|_Y\right]
+ \qquad(r\ge0).
+\tag{75.4}
+\end{aligned}
+$$
+
+*Proof.* For $f\perp\operatorname{span}\{p_i\}$ in $H_w$, (71.2)
+gives
+$$
+\langle C(wf),g\rangle_Y
+ =\langle f,\mathcal B g\rangle_w
+ =\langle f,\widetilde{\mathcal B}_Lg\rangle_w.
+$$
+Therefore $C(w\widetilde{\mathcal B}_Lq)=K_Lq$, proving the residual
+identity. Weighted orthogonality proves the exact moments, mean zero,
+and energy identity. The analytic row estimate applies to every
+$q\in Y$, so multiplication by $w$ gives a genuinely smooth compactly
+supported source. Injectivity of $K_L$ means its spectral mass at zero
+is zero. The factors $\alpha/(\lambda+\alpha)$ are bounded by one
+and tend to zero at every $\lambda>0$; the spectral theorem and
+dominated convergence give (75.3) in the full physical cap norm.
+
+For the Sobolev bound, the analytic collars give
+$\|w\mathcal Bq\|_r\le C_r\|q\|_Y$ and
+$\|\mathcal Bq\|_w\le C\|q\|_Y$. The coefficients of
+$P_L^w\mathcal Bq$ are $S_L^{-1}d$, where
+$d_i=\langle p_i,\mathcal Bq\rangle_w$. The map
+$c\mapsto p^Tc$ has $H_w$ norm at most
+$\|w\|_\infty^{1/2}|c|$, because the $p_i$ are physically
+orthonormal. Its adjoint thus gives $|d|\le C\|q\|_Y$ with no
+dimension factor. Equations (73.3), (70.3), and bounded smooth
+multiplication imply
+$\|wP_L^w\mathcal Bq\|_r\le C_r(1+L)^re^{CL}\|q\|_Y$.
+Combine this with (73.6), $\|q_\alpha\|_Y\le\alpha^{-1}\|v\|_Y$,
+and the same scalar energy bound as in (74.6). ∎
+
+In particular, in the product of the finite-dimensional physical
+harmonic norm and the physical cap norm,
+$$
+\overline{\{(\Pi_{1:L}h,Ch):h\in C_c^\infty(K^\circ;\mathbb R),
+ \ \operatorname{supp}h\subset\operatorname{supp}w,\ \int_\Sigma h\,dS=0\}}
+ =V_L\times Y,
+\tag{75.5}
+$$
+where $V_L$ consists of degrees $1,\ldots,L$. The first coordinate can
+be held exact along the approximating sequence. For a finite low output
+projection instead of source moments, divide by the exact $a_l$ as in
+(73.7).
+
+## 76. Exact conditioning boundary and a physical near-null family
+
+Let $E_L$ be the spectral resolution of the actual $K_L$ and set
+$\mu_v(S)=\|E_L(S)v\|_Y^2$. The construction gives the exact tradeoff
+$$
+\begin{aligned}
+\|Ch_\alpha-y\|_Y^2
+ &=\int\left(\frac{\alpha}{\lambda+\alpha}\right)^2\,d\mu_v(\lambda),\\
+\int_{w>0}\frac{|h_\alpha|^2}{w}\,dS
+ &=u^TS_L^{-1}u+
+   \int\frac{\lambda}{(\lambda+\alpha)^2}\,d\mu_v(\lambda).
+\tag{76.1}
+\end{aligned}
+$$
+For each fixed target residual, every desired accuracy is attained for
+some $\alpha$ with the source cost in (75.4). Without information on
+$\mu_v$ near zero this is no accuracy-only or $L$-only rate. The finite
+cost (74.5) likewise does not establish exponential conditioning for a
+chosen growing probe family.
+
+There is a further precise limitation on a possible uniform statement.
+For fixed $L$, $Y$ is infinite dimensional and
+$\widetilde{\mathcal B}_L$ is compact. Any orthonormal sequence
+$g_j\in Y$ is weakly null, so
+$\|\widetilde{\mathcal B}_Lg_j\|_w^2\to0$. Each scalar Gramian is
+positive by Lemma 72.1, but
+$$
+\inf_{\|g\|_Y=1}K_{L,1}[g]
+ =\inf_{\|g\|_Y=1}\|\widetilde{\mathcal B}_Lg\|_w^2=0.
+\tag{76.2}
+$$
+Thus a positive conditioning bound depending only on $L,m$ cannot hold
+uniformly over all admissible orthonormal probe families, even at
+$m=1$. A useful rate must specify a probe family or additional target
+spectral information. Similarly the nonzero eigenvalues of the compact
+injective $K_L$ tend to zero, so
+$\|\alpha(K_L+\alpha I)^{-1}\|_{Y\to Y}=1$ for every $\alpha>0$.
+The convergence in (75.3) is strong for each fixed residual, not uniform
+over its unit ball. These facts delimit the result; they do not decide
+the structured physical inverse estimate (SC).
+
+For an actual physical near-null family, fix $L\ge1$ and nonzero $u$
+with $u_0=0$, and take $y=0$ in Theorem 75.1. Then
+$$
+\Pi_{1:L}h_\alpha=u_{1:q},\quad
+\|Ch_\alpha\|_Y\to0,\quad
+\operatorname{supp}h_\alpha\subset\operatorname{supp}w,\quad
+\int_\Sigma h_\alpha\,dS=0,\quad
+\|h_\alpha\|_2\to\infty.
+\tag{76.3}
+$$
+Indeed, a bounded subsequence as $\alpha\downarrow0$ would have a
+weak $L^2$ limit in the closed space $X$. Boundedness of $C$ and strong
+convergence of the data imply $Ch=0$. Published injectivity of $C$
+gives $h=0$, contradicting the nonzero fixed moments, which pass to the
+weak limit. This proves the asserted norm divergence, rather than just
+the existence of an unbounded subsequence. After normalization to unit
+$L^2$ norm the fixed low moments tend to zero. It supplies no
+bounded-source counterexample to (SC) or logarithmic stability.
+
+The cutoff variables of §§67,69 must still be formed from that same
+physical source:
+$$
+c_N=|N|^{-1}\int_NAh\,dS,\qquad
+g=\chi(Ah-c_N),\qquad e=(1-\chi)(Ah-c_N).
+\tag{76.4}
+$$
+Here $\chi=1$ for $\arccos\omega_1\le\pi/4$ and
+$\operatorname{supp}\chi\subset\{\arccos\omega_1<\pi/3\}$,
+exactly as in §69. No freely prescribed entire pair $(H_v,G_v)$ is
+realized by the interpolation theorem, and no extra support condition
+on $Ah$ is imposed. The estimate
+$$
+D_L(h)\le Ce^{CL}\|h\|_2^{1-a}\|e\|_2^a
+\quad(h\in X,\ L\text{ large},\ a>0\text{ fixed})
+$$
+remains the unproved physical assertion (SC). The results above neither
+prove it nor give a physical counterexample to it.
+
+## 77. Original physical probes, absolute noise, and the truth budget
+
+For every real unit $g_j\in Y$ used above, the probe is the actual real
+unit product $f_D\otimes g_j$, with $f_D=\psi/b$ on the original
+$D$. At the common physical frequency $\mu=\Lambda+t$, the raw return
+of (55.4) satisfies
+$$
+\begin{aligned}
+\frac{tZ_t(g_j)}{\gamma(\Lambda+t)}
+ &=\langle Ch,g_j\rangle+e_t(h,g_j)
+             +\frac{t\sigma\xi_j}{\gamma(\Lambda+t)},\\
+|e_t(h,g_j)|&\le C|t|\|h\|_2,\qquad
+\gamma(\mu)=\frac{4(\lambda_0-\mu)}{n-2},\quad
+\xi_j\stackrel{\rm iid}{\sim}N(0,1).
+\tag{77.1}
+\end{aligned}
+$$
+The ground double residue vanishes for mean-zero sources, and the other
+simple term is killed by $\int_Ng_j\,dS=0$. Thus the interpolated
+$z_j$ is the centered mixed-residue mean of these genuine readings.
+The exact finite-$t$ mean also retains the displayed remainder; a
+Laurent coefficient is not supplied as a separate observation.
+
+Raw noise variance is still $\sigma^2$ per fresh reading. Known
+postprocessing alone changes its variance. Across $m$ readings, the
+rescaled deterministic-error vector is bounded by
+$C\sqrt m|t|\|h\|_2$, and the sum of noise variances is
+$$
+\frac{mt^2\sigma^2}{|\gamma(\Lambda+t)|^2}.
+\tag{77.2}
+$$
+The costs in (74.5)–(74.6) can be inserted into these bounds. They give
+instance-dependent finite-source detuning choices; they do not give
+uniform exponential sufficient detuning over a Sobolev ball.
+
+All constructed sources have finite physical $H^r$ norm. To enter the
+original radius-$M$ smooth truth class, replace a nonzero source by
+$sh$, $s=\min\{1,M/\|h\|_r\}$. Source moments, centered data, mixed
+residues, and residuals relative to the correspondingly scaled targets
+all scale by $s$. Absolute raw noise $\sigma$ does not. Fixed nonzero
+targets at a fixed uniformly bounded source cost are not asserted.
+
+## 78. Independent audit, source attribution, and remaining claims
+
+The source proof is `../calderon/proof.txt`, SHA256
+`6e9d787a3f92227416c397b18431b53a9d14878c88e92157876f4093057cfbf2`,
+dated 2026-12-06. This packaging independently checked its analytic
+adjoint-row construction, support-rigidity extension to distributions,
+finite-harmonic obstruction removal, Gram positivity and minimum
+energy, full-cap spectral approximation, source norm divergence, and
+the physical probe/noise identities. Sections 71–72 expand the exact
+sampling and elliptic arguments; (76.2) states the additional
+arbitrary-probe conditioning limitation explicitly. No unresolved
+mathematical gap was found in the stated source-range conclusions
+relative to the pinned analytic inputs. This audit is mathematical
+prose and exact-source comparison, without Lean/kernel certification.
+
+The exact Theory input is
+`docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md` at
+`60ba15962911c678ef2b6df018524d27dba88bdc`, whole-file SHA256
+`f5fd06f1fc170e2ac52cd1e717fa3ff6e182b08538c9ac2900c274be53e8c838`.
+Its newest preceding section is §69. The physical coefficient,
+analytic collars and reflection identities are reused from §§36–39,
+51–52,55,57,67–69, not claimed as new results here. The generic
+analytic-envelope example in §67 remains a method obstruction only.
+The preceding volume's warning at (19.40) about deriving uncontrolled
+global product approximation from local Runge is respected: (75.3)
+keeps the entire actual centered cap norm and (76.1) keeps the cost.
+
+The main repository was read at exact commit
+`1869731339c566e740ccccea03dabd1da4419389`, including
+`D5/S3/Observer/Dynamics/ControllabilityGramianReachableRange.lean` and
+`D5/S3/Observer/Hilbert/FiniteMoorePenroseInverse.lean`. Their general
+range/kernel duality and finite Gram/pseudoinverse mechanisms are
+reused as mathematics. They do not formalize the new physical Bessel
+obstruction removal or certify this append. The finite Moore–Penrose
+file retains its Kitware/upstream proof-source attribution; no new
+local ownership of that general mechanism is claimed.
+
+The original external problem is Daudé–Kamran–Nicoleau, *On the hidden
+mechanism behind non-uniqueness for the anisotropic Calderón problem
+with data on disjoint sets*,
+[arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2),
+definitions (1.4)–(1.5) and §5, p.22, Q5(1). The saved original TeX
+`next-calderon-two-frequency-20261204/sources/dkn-source.tex`, SHA256
+`4badf253383db106011915b01b67c14d95444d7555d7b264c6547abda417da3d`,
+was checked against those conventions. Its partial DN map uses the
+outward unit-normal derivative, with input supported in the Dirichlet
+patch and zero elsewhere. The nonzero-frequency weak Green identity
+retains its mass term as in §1. Q5(1) concerns nonlinear metric
+uniqueness at one fixed nonresonant frequency on a smooth compact
+connected manifold with connected boundary and disjoint measured
+patches, modulo its stated gauges. It does not impose exact volume,
+a second frequency, a prescribed collar, or this statistical tangent
+experiment. The source-range theorem here is derived in the repo's
+physical tangent model; it is not attributed to DKN and does not solve
+their unrestricted nonlinear question. No live latest-version or
+external-priority determination is asserted.
+
+The proved advance is fixed-support physical synthesis: a quantitative
+finite harmonic lift, exact simultaneous finite source/data
+interpolation, and full centered-cap approximation with exact moments
+and explicit energy/residual formulas. Useful conditioning or
+target-tail estimates for a specified mixed family remain to be
+proved. The physical (SC), exponent-$r$ logarithmic inverse upper,
+its corresponding upper regularization bias and aggregate exponential
+inverse-weight bound, and unconditional exponential-scale sufficient
+detuning remain open. Existing exponential necessary detuning and
+arbitrary-detuning existence results are unchanged. No nonlinear
+finite-amplitude or nonlinear likelihood theorem is claimed.
+
+## 追加锚（本行以下为增补区）

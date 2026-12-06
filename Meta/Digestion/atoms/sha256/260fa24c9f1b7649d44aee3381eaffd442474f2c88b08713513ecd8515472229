@@ -1,0 +1,64 @@
+## 70. Supported physical source synthesis and the fixed ground channel
+
+This append continues §§67–69 at the read-only Theory revision
+`60ba15962911c678ef2b6df018524d27dba88bdc`. It proves simultaneous
+interpolation of finite source moments and finite actual centered mixed
+residues, and approximation of an entire centered cap datum while keeping
+the source moments exact. Every source is real, smooth, mean zero, and
+supported in one fixed compact subset of the original control cap. The
+physical multiplier removes the dual obstruction needed for these
+constructions. Their costs are retained explicitly; no inverse-log upper
+or physical sampling assertion (SC) is inferred from dense range.
+
+Keep the fixed admissible instance of §55:
+$$
+\begin{gathered}
+B_R^n,\quad n\ge3,\quad \Sigma=\partial B_R,\quad d=n-1,
+\quad \nu=(n-2)/2,\\
+D=\{R\omega:\omega_n>3/4\},\quad
+N=\{R\omega:\omega_n<-3/4\},\quad
+K=\{R\omega:\omega_1\ge\sqrt3/2\},\\
+\Lambda=\lambda_1(B_R),\quad \kappa=4\lambda_0/(n-2),\qquad
+\Lambda>\max\{\lambda_0,-\kappa,0\}.
+\tag{70.1}
+\end{gathered}
+$$
+The case $\lambda_0=0$ is included. All boundary integrals use physical
+$dS$; all interior integrals use physical volume. Constants may depend on
+this fixed instance, the fixed source window below, and the indicated
+Sobolev order. No uniformity over changing instances is asserted.
+
+Let $\phi>0$ be the volume-unit ground state, $\psi=\phi'(R)<0$,
+$b=\|\psi\|_{L^2(D)}$, and $f_D=\psi/b$ on $D$. Set
+$$
+\begin{aligned}
+X&=\{h\in L^2(\Sigma;\mathbb R):\operatorname{supp}h\subset K,
+                    \ \int_\Sigma h\,dS=0\},\\
+Y&=\{g\in L^2(N;\mathbb R):\int_Ng\,dS=0\},\qquad
+Q_Nv=v-|N|^{-1}\int_Nv\,dS,\\
+Ah&=-\partial_\nu S_\Lambda[(E_\kappa h)\phi],\qquad
+Ch=bQ_N((Ah)|_N).
+\tag{70.2}
+\end{aligned}
+$$
+Here $E_\kappa$ is the boundary Poisson extension for $-\Delta+\kappa$,
+and $S_\Lambda$ is the reduced Dirichlet resolvent of §55. The original
+measured cutoffs equal one on $D,N$. Only $h$ is required to be supported;
+$Ah$ is not. The exact centered normal operator remains
+$C^*C=b^2P_XAR_N^*Q_NR_NA|_X$, rather than the whole-sphere multiplier
+$A^2$.
+
+Use physical orthonormal spherical harmonics $p_{lj}$, so the physical
+spectral Sobolev norm is
+$$
+\|h\|_r^2=\sum_{l,j}(1+\tau_l)^r|\langle h,p_{lj}\rangle|^2,
+\qquad \tau_l=l(l+n-2)/R^2.
+\tag{70.3}
+$$
+Equivalently, with unit-sphere orthonormal harmonics this is the norm
+$R^{n-1}\sum_{l,j}(1+\tau_l)^r|h_{lj}|^2$ of (9.2). In particular,
+$\|h\|_0=\|h\|_{L^2(\Sigma,dS)}$. The truth class remains the original
+real $C_c^\infty(K^\circ)$ mean-zero radius-$M$ class in this norm; no
+new assertion about supported Sobolev closures at critical orders is
+used.
+

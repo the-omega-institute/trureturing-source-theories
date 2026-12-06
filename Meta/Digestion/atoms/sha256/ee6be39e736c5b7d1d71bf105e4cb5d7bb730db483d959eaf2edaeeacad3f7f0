@@ -1,0 +1,40 @@
+**Lemma 72.1.** Let $U$ be a nonempty open ball compactly contained in
+$K^\circ$. If $g\in Y$ and a finite real spherical harmonic sum $p$,
+possibly including a constant, satisfy $\mathcal B g=p$ on $U$, then
+$g=0$ and $p=0$.
+
+*Proof.* Analyticity from §71 and connectedness of
+$\Sigma\setminus\overline N$ extend the identity throughout that
+exterior. Consequently $\mathcal B g-p$ is a distribution supported in
+$\overline N$. Take $L$ containing all degrees of $p$ and put
+$$
+P_L(t)=\prod_{l=0}^L(t-\tau_l),\quad
+u=P_L(T)E_Ng,\quad
+v=P_L(T)(\mathcal B g-p)=bAu.
+\tag{72.1}
+$$
+$P_L(T)$ is a local differential operator, so both $u$ and $v$ are
+supported in $\overline N$. Commutation with $A$ justifies the last
+identity on distributions. Their constant modes vanish because
+$P_L(0)=0$. Lemma 71.1 gives $u=0$. The spectral zeros of $P_L(T)$
+are exactly degrees $0,\ldots,L$; hence $E_Ng$ is a finite harmonic
+sum. It is analytic and vanishes on the nonempty exterior of
+$\overline N$, so it vanishes globally. Now $g=0$, and $p=0$ follows
+from its vanishing on $U$. ∎
+
+This is the physical obstruction removal. An abstract Gram inverse
+does not prove it. For a reciprocal polynomial multiplier, a supported
+function can have supported image, so the same conclusion would fail
+in general. Here it follows from the actual Bessel coefficient and its
+non-even order reflection, with both support and the constant mode
+accounted for.
+
+The same lemma also verifies injectivity of the centered $C$ used
+below. If $Ch=0$ for $h\in X$, then $Ah=c$ on $N$ and analyticity
+extends that constant to the connected exterior of $K$. Thus
+$Ah-c$ is supported in $K$. The distributions $u=Th$ and
+$Au=T(Ah-c)$ are both supported in $K$ and have zero constant mode.
+Lemma 71.1 gives $Th=0$, so $h$ is constant on the sphere; its physical
+mean zero gives $h=0$. This argument handles the measured constant
+subtraction without assuming that $Ah$ itself is supported.
+

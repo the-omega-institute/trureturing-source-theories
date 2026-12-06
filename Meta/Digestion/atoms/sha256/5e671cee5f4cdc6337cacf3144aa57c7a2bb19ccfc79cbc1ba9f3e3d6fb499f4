@@ -1,0 +1,68 @@
+**Lemma 71.1 (support rigidity, including distributions).** Let $P$ be a
+closed spherical cap of angular radius strictly less than $\pi$. If a
+mean-zero distribution $u$ satisfies
+$\operatorname{supp}u\subset P$ and $\operatorname{supp}(Au)\subset P$,
+then $u=0$.
+
+*Proof for smooth $u$.* Choose axes $v$ in a small open neighborhood of
+the center of $P$ so both supports lie at angles at most a fixed
+$\theta_*<\pi$ about each such axis. Integrate $u$ and $Au$ against the
+normalized zonal kernel $Z_s$ of (37.2), using physical $dS$, to obtain
+$H_v(s),G_v(s)$. The Mehler integral proves that these are even entire
+functions and
+$$
+|H_v(s)|+|G_v(s)|\le C_u e^{\theta_*|\operatorname{Im}s|}.
+\tag{71.3}
+$$
+At positive-degree samples $s=l+\nu$, the physical addition formula and
+(71.1) give $G_v(s)=\mathcal A(s)H_v(s)$. No degree-zero sample is used.
+The radial series proves that $\mathcal A$ is meromorphic on
+$\operatorname{Re}s>-1$ and bounded holomorphic on a sufficiently far
+right half-plane, as in §36.
+
+For clarity, the exact sampling step needs no quantitative version of
+(SC). Choose $s_*=l_*+\nu$ sufficiently far right and set
+$F(z)=G_v(s_*+z)-\mathcal A(s_*+z)H_v(s_*+z)$. It is holomorphic on a
+neighborhood of $\operatorname{Re}z\ge0$, vanishes at all nonnegative
+integers, and is bounded by $Ce^{\theta_*|\operatorname{Im}z|}$. The
+quotient $F(z)/\sin\pi z$ has removable integer singularities and is
+bounded on $\operatorname{Re}z>1/2$: use the sine lower bound off small
+integer disks and the maximum principle within those disks. On the
+boundary line its modulus is at most
+$Ce^{-(\pi-\theta_*)|\operatorname{Im}z|}$. A nonzero bounded
+holomorphic function on a half-plane has finite negative boundary-log
+integral with harmonic-measure weight comparable to $(1+y^2)^{-1}$;
+this follows by mapping a nonzero interior point to the disk center,
+applying Jensen's inequality, and then Fatou's lemma. The displayed
+exponential decay makes that integral infinite. Thus $F=0$.
+Meromorphic continuation yields $G_v=\mathcal A H_v$ on
+$\operatorname{Re}s>-1$.
+
+Evenness now gives, on the common strip,
+$$
+[\mathcal A(s)-\mathcal A(-s)]H_v(s)=0.
+\tag{71.4}
+$$
+The exact physical reflection theorem 67.1 proves that the bracket is
+not the zero meromorphic function. It supplies order $3$ outside
+$n=6$, order $5$ in dimension six except at $\kappa=3\Lambda/5$, and
+order $7$ at that admissible exceptional ratio. It also covers
+$\kappa=0$. Therefore $H_v$ vanishes on an open set and hence
+identically. The addition formula
+$H_v(l+\nu)=|\Sigma|(\Pi_lu)(Rv)/\dim\mathcal Y_l$ makes each
+positive-degree harmonic projection vanish on the open axis cap, hence
+globally by analyticity. The constant mode is already zero. Harmonic
+completeness gives $u=0$.
+
+For distributions, choose normalized smooth zonal approximate-identity
+kernels supported within geodesic distance $\epsilon$ of the diagonal,
+and denote their convolution operators by $M_\epsilon$. They preserve
+integral, map distributions to smooth functions, converge to the
+identity in distributions, and enlarge support by at most $\epsilon$.
+Their spherical harmonic multipliers commute with $A$. For sufficiently
+small $\epsilon$, both $M_\epsilon u$ and
+$AM_\epsilon u=M_\epsilon Au$ are supported in a single enlarged cap
+still of angular radius less than $\pi$. The smooth result gives
+$M_\epsilon u=0$; convergence gives $u=0$. This proves the distributional
+claim without assuming unproved Carlson bounds for distributions. ∎
+
