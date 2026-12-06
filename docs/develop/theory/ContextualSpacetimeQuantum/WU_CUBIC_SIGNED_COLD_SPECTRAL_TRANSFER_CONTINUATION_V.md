@@ -752,3 +752,46 @@ Proof. The same expansion gives $(\beta\varepsilon)\mathcal B_{p,\beta}\to0$ uni
 The source convention is Wu's arXiv v1, equations (3.54)–(3.55), and the same finite signed realization as §§299–306. The proof uses entropy data processing for finite matrix algebras, passive CAR rotations, and the trace orthogonality of Majorana words. The endpoint analysis concerns the joint limits specified above and fixed faithful compacta. Control on shrinking neighborhoods of the singular occupied limit remains open. [Jinsong Wu, arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1)
 
 ## 追加锚（本行以下为增补区）
+
+## 311. Correction to the cold-reset entropy identity and the crossover lower bound
+
+The sign of the warm relative entropy in (309.2) is reversed. The last paragraph of that proof must use $S(\widetilde\rho_W)-S(\rho)=H(\rho)-D(\widetilde\rho_W\Vert D_W)$. The same correction is required in the derivation of the displayed lower bound in Theorem 310.1. The complete thermal entropy concavity and finite-temperature modified log-Sobolev theorem have their original proofs. The strict one-mode cold entropy comparison also retains its proof. This section gives the corrected many-mode comparison and proves the strict positivity asserted in Theorem 310.1.
+
+The sign is visible already with one warm qubit at inverse temperature zero and one cold qubit. For $\rho=\operatorname{diag}(9/10,1/10)\otimes I/2$, both signs give $Q_1=0$. The right side of (309.2) would be $\log 2+\tfrac95\log 9-2\log 10>0$, as follows from $9^9>50^5$. This state satisfies all faithfulness hypotheses.
+
+**Lemma 311.1 (corrected signed cold comparison).** For faithful $\rho$ let
+$$
+\eta_j(\rho)=Q_j(\rho)-[S(R_j^0\rho)-S(\rho)]>0,
+\qquad
+D_W^{\,C}(\rho)=D(\rho\Vert D_W\otimes\rho_C)=H(\rho)+S(\rho_C).
+$$
+Then
+$$
+\sum_{j\in C}Q_j(\rho)\ge
+H(\rho)-D(\widetilde\rho_W\Vert D_W)+\sum_{j\in C}\eta_j(\rho),
+\qquad
+\sum_{j\in C}Q_j(\rho)+S(\rho_C)\ge\sum_{j\in C}\eta_j(\rho).
+\tag{311.1}
+$$
+
+Proof. The proof of §309 before the final entropy substitution gives the lower bound $S(\widetilde\rho_W)-S(\rho)+\sum_j\eta_j(\rho)$. The signed reset preserves the warm Gibbs field. Therefore direct substitution gives
+$$
+S(\widetilde\rho_W)-S(\rho)
+=H(\rho)-D(\widetilde\rho_W\Vert D_W).
+$$
+The actual joint reset $R_C^0$ maps the reference $D_W\otimes\rho_C$ to $D_W\otimes|1\cdots1\rangle\langle1\cdots1|$. In fact the cold occupation blocks of the reference are scalar multiples of $D_W$, and the warm sign conjugations fix $D_W$. Applying relative entropy data processing to $R_C^0$ yields $D(\widetilde\rho_W\Vert D_W)\le D_W^{\,C}(\rho)$. This proves both inequalities. $\square$
+
+**Theorem 311.2 (the corrected positive crossover bound).** With the same $F_L$, $A_L$ and $b_L$ of Theorem 310.1, for every finite $L\ge0$ and faithful $\rho$ one has
+$$
+F_L(\rho)\ge
+\left(\tfrac12-A_L\right)D_W^{\,C}(\rho)
++b_L S(\rho_C)+\tfrac12 e^{-L}\sum_{j\in C}\eta_j(\rho)>0.
+\tag{311.2}
+$$
+In particular the conclusions of Theorem 310.1 about the uniformly convergent deficit and its positive attained minimum follow with lower bound (311.2).
+
+Proof. Use (308.4) for the warm term, write $H=D_W^{\,C}(\rho)-S(\rho_C)$, and use the second bound in (311.1) for the cold term. The result is (311.2). The coefficients $\tfrac12-A_L$ and $b_L$ are nonnegative. The strictly positive last term applies also at $L=0$ since there is at least one cold site. The exact expansion in Theorem 310.1 is independent of the entropy comparison and its uniform error bound applies as stated. Compactness gives the positive minimum. $\square$
+
+The sign correction was found in the independent Codex CLI audit of the thermal derivation. The occupied-line entropy identity, data processing under the actual signed reset and the resulting positivity bound give the corrected proof.
+
+## 追加锚（本行以下为增补区）

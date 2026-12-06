@@ -1,0 +1,13 @@
+**Theorem 311.2 (the corrected positive crossover bound).** With the same $F_L$, $A_L$ and $b_L$ of Theorem 310.1, for every finite $L\ge0$ and faithful $\rho$ one has
+$$
+F_L(\rho)\ge
+\left(\tfrac12-A_L\right)D_W^{\,C}(\rho)
++b_L S(\rho_C)+\tfrac12 e^{-L}\sum_{j\in C}\eta_j(\rho)>0.
+\tag{311.2}
+$$
+In particular the conclusions of Theorem 310.1 about the uniformly convergent deficit and its positive attained minimum follow with lower bound (311.2).
+
+Proof. Use (308.4) for the warm term, write $H=D_W^{\,C}(\rho)-S(\rho_C)$, and use the second bound in (311.1) for the cold term. The result is (311.2). The coefficients $\tfrac12-A_L$ and $b_L$ are nonnegative. The strictly positive last term applies also at $L=0$ since there is at least one cold site. The exact expansion in Theorem 310.1 is independent of the entropy comparison and its uniform error bound applies as stated. Compactness gives the positive minimum. $\square$
+
+The sign correction was found in the independent Codex CLI audit of the thermal derivation. The occupied-line entropy identity, data processing under the actual signed reset and the resulting positivity bound give the corrected proof.
+
