@@ -1,0 +1,55 @@
+**theorem 269.1 (all-complex-eigenframe sharp-cut slab).** Every faithful complex trace-one two-mode density whose ordered cubic roots, divided by the second root, are $x=(r,1,c,cu)$ with
+
+$$
+ (r,c,u)\in\Omega_\sharp=
+ [49/25,51/25]\times[29/200,73/500]\times[4/25,41/50]
+ \tag{269.1}
+$$
+
+satisfies the full original deficit bound $\Delta(\rho)>10^{-6}$. Its common eigenframe, both actual marginals, occupations and coherences are unrestricted.
+
+Proof. Use exactly the costs and entropy numerator in (255.1): $m_i=x_i^3$, $T=\sum_i m_i$, $T\Delta=a\cdot v+\alpha_0\mathcal H$. Retain the eight equality rows $Av=\mathbf1$ and ten upper rows in (256.2). Append all twelve rows (268.2), ordered first by mode $w,c$, then by target sets $(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)$. This gives $B^\sharp v\le b^\sharp$ with twenty-two nonnegative rows. Each new row has coefficient $2$ on its four directed transitions of the selected mode, coefficient $1$ on the eight cross transitions of the other mode, and right side $4$. Every physical frame satisfies these constraints by §§255 and 267–268.
+
+The finite data are [sharp-certificate.json](../wu-warm-coherence-evidence/sharp/sharp-certificate.json). The [sharp_cover.py checker](../wu-warm-coherence-evidence/sharp/sharp_cover.py) uses the adjacent [cuts.py](../wu-warm-coherence-evidence/sharp/cuts.py) and the existing [exact_replay.py backend](../wu-warm-coherence-evidence/lower/exact_replay.py). Run `python3 -B sharp_cover.py` from its directory. The no-option verification path uses exact fractions and the standard library; its separate numerical generation branch selects candidate families.
+
+Each family has eight `eq` and twenty-two `ub` rational polynomials, with the monomial encoding of §256. Use Bernstein bounds $\operatorname{lo}_Q,\operatorname{hi}_Q$ from (256.3), with each polynomial's actual coordinate degrees in place of $3$, as in §259. For a closed leaf $Q$ define
+
+$$
+\begin{gathered}
+ s_k=a_k-\sum_i A_{ik}y_i-\sum_l B^\sharp_{lk}z_l,
+ \qquad \delta_l=\max(0,\operatorname{hi}_Q(z_l)),\\
+ \epsilon_m=\max\bigl(0,\max_{k\text{ in mode }m}[-\operatorname{lo}_Q(s_k)]\bigr),\\
+ O_Q=\sum_i y_i+\sum_l b^\sharp_lz_l,\qquad
+ R_Q=\sum_l b^\sharp_l\delta_l+2\epsilon_w+2\epsilon_c.
+ \tag{269.2}
+\end{gathered}
+$$
+
+Replace $z_l$ by $z_l-\delta_l$ and each of the four equality multipliers of mode $m$ by $y_i-\epsilon_m/2$. Every equality-column sum within its mode is two, including loops. The corrected slacks are therefore $s_k+\epsilon_m+\sum_l\delta_lB^\sharp_{lk}\ge0$, and the corrected upper multipliers are nonpositive. This proves $a\cdot v\ge O_Q-R_Q$ throughout $Q$.
+
+Construct the entropy polynomial $Q_Q\le\mathcal H$ by the mass ranges, lowered chords and tangent in (256.7). Use exactly the forty-term logarithm brackets (256.6), reducing to $1\le y\le2$ by powers of two and inversion, with outward rounding to $10^{-36}\mathbb Z$, as in §259. Set $\alpha_-=255/(1456h(2))$. The two exact leaf tests are
+
+$$
+ \operatorname{lo}_Q(Q_Q)>0,\qquad
+ \operatorname{lo}_Q\left(O_Q-R_Q+\alpha_-Q_Q-\frac{T}{10^6}\right)>0.
+ \tag{269.3}
+$$
+
+The first allows $\alpha_0\mathcal H\ge\alpha_-Q_Q$; the second then gives $T\Delta>T/10^6$. All bounds and repairs are recomputed from rational coefficients.
+
+Starting at (269.1), reconstruct each binary leaf by bisecting the longest relative side, with $(r,c,u)$ tie order and lower/upper closed halves selected by bits $0/1$. Check the exact domain and margin, valid family indices, distinct binary paths, prefix freedom and Kraft sum one. Extending the paths to their common maximum depth shows that they exhaust that depth; the corresponding closed boxes therefore cover the whole slab, including shared faces.
+
+The saved certificate is $9923$ bytes, SHA-256 `45f0c5f9419c213f513717020db7b4a4d0de6b7e6695442d56e7e9e2259fd1ab`. It contains exactly (269.1), margin $1/1000000$, three families and $309$ leaves, with maximum depth $15$ and exact Kraft sum $1$. The checker is $6997$ bytes, SHA-256 `576e1badc109d2f07cff49415fb7652a2b2318a6a687f25095e99f46690b00c0`; `cuts.py` is $562$ bytes, SHA-256 `0ddec1b0d6bdbff54dd5535d7ce193726232256849c97c2d12abd80ebc519356`; the inherited backend is $9810$ bytes, SHA-256 `db2bae8a54cc6176a0a09ad55f9a7f2244ab88e3a4086416f17f96edfea23e8f`. A fresh read-only no-option replay of these saved bytes reached terminal `PASS`, with minimum recomputed left side of (269.3)
+
+$$
+ \frac{1424426475900339228742256033894905997221418361140960480474047362762571}
+ {982402085712617421692077190438445929759758759167400647168000000000000000000}>0.
+ \tag{269.4}
+$$
+
+This is an unnormalized certified excess above $T/10^6$, not an attained physical minimum. Every leaf passes, so division by $T>0$ proves the theorem. $\square$
+
+For the original positive-invertible observable $X$, put $Y=D^{1/6}XD^{1/6}$, $T_X=\operatorname{Tr}Y^3$ and $\rho=Y^3/T_X$. The homogeneous original Wu deficit is $T_X\Delta(\rho)$, so Theorem 269.1 gives a strict bound $T_X/10^6$ on these observables. Conversely $X=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every density in (269.1) with $T_X=1$.
+
+Wu retains attribution for the original functional and coefficient, [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The supplied rank-two projection identity gives the argument of §267; its complex expansions, complementary parity spectra and physical sharpness were checked directly. The finite-dual method is inherited from §§255–259. This slab extends the lower endpoint from $73/500$ to $29/200$ at the fixed physical parameters. The remaining arbitrary-coherent region and Wu's unrestricted signed-system inequality remain open; the known equality $\Delta(D)=0$ at $(r,c,u)=(2,1/8,1/2)$ is preserved. These ordinary proofs and exact finite replays assert no inferred review approval or Lean/kernel verification.
+

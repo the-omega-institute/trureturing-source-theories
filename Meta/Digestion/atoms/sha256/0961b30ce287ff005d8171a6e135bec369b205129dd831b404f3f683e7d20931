@@ -1,0 +1,48 @@
+## 268. Every spectral two-element target set, both modes, and the sharp physical slope
+
+For any actual common orthonormal complex eigenframe $\psi_0,\ldots,\psi_3$, use target-first transitions $W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2$ and $C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2$. For each two-element set $A\subset\{0,1,2,3\}$ put
+
+$$
+ S_W(A)=\sum_{i\in A,j\notin A}W_{ij},\qquad
+ L_C(A)=\sum_{i\in A,j\notin A}(C_{ij}+C_{ji}),
+ \tag{268.1}
+$$
+
+and define $S_C,L_W$ by exchanging the transition letters. Applying Theorem 267.1 to $R_A=\sum_{i\in A}|\psi_i\rangle\langle\psi_i|$ proves the first inequality below for each target set, giving twelve inequalities in total:
+
+$$
+ 2S_W(A)+L_C(A)\le4,\qquad
+ 2S_C(A)+L_W(A)\le4\qquad(|A|=2).
+ \tag{268.2}
+$$
+
+For the second use the literal fermionic swap
+
+$$
+ F|00\rangle=|00\rangle,\quad F|01\rangle=|10\rangle,\quad
+ F|10\rangle=|01\rangle,\quad F|11\rangle=-|11\rangle.
+$$
+
+Direct multiplication gives $F=F^\ast=F^{-1}$, $FJ_wF^\ast=J_c$ and $FJ_cF^\ast=J_w$. Apply (267.2) to $FR_AF^\ast$. The fixed physical energy coefficients in (267.1) retain their stated values. Every complex frame, including every choice within a degenerate spectral subspace, is allowed.
+
+In particular, for $A=\{1,3\}$ the full warm mass is $S=W_{10}+W_{12}+W_{30}+W_{32}$. Thus (267.2) also gives $2M+L\le4$ for $M=W_{10}+W_{32}\le S$, strengthening the earlier projection cut (258.4).
+
+The coefficient $2$ in $L\le2(2-M)$, and likewise in $L\le2(2-S)$, is the sharp physical slope at maximal warm mass. Let
+
+$$
+ U_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\otimes I,
+ \quad (\psi_0,\psi_1,\psi_2,\psi_3)
+ =U_\theta(|10\rangle,|00\rangle,|11\rangle,|01\rangle).
+$$
+
+With $p=\sin^2\theta$, exact multiplication of the same two jumps gives
+
+$$
+ M=S=2(1-p)^2,\qquad L=8p(1-p),\qquad
+ \frac{L}{2-M}=\frac{4(1-p)}{2-p}\longrightarrow2
+ \quad(p\downarrow0).
+ \tag{268.3}
+$$
+
+These are physical eigenframes for every prescribed faithful ordered spectrum. Hence even arbitrarily near $M=2$ the slope cannot be decreased. Applying $F$ supplies the same sharpness with the modes exchanged.
+

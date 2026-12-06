@@ -1,0 +1,22 @@
+## 267. Sharp full rank-two projection coupling for the literal CAR jumps
+
+This append continues §§261–266 at immutable Theory pin `673324704a0e18d59c465c26ac6a7b177ffde7e4`, after its final append anchor. Keep ordinary trace, natural logarithms, warm-first order $00,01,10,11$, and the anticommuting two-mode model of §§255 and 258:
+
+$$
+\begin{gathered}
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+ J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+       \frac{\operatorname{diag}(1,4096)}{4097},\qquad
+ \gamma_t=\frac9{4(1+t^3)},\quad \alpha_0=\frac{255}{1456\log2},\\
+ E_t(\rho;J)=\gamma_t\left\{\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right\},\\
+ \Delta(\rho)=E_2(\rho;J_w)+E_{16}(\rho;J_c)
+ -\alpha_0\operatorname{Tr}\rho(\log\rho-\log D).
+ \tag{267.1}
+\end{gathered}
+$$
+
+Thus the exponent is $3$, the actual temperatures are $(3\log2,12\log2)$ and the common cap is $12\log2$. Both mixed powers and both actual Gibbs fields are retained. The projection statement below itself has no temperature or density hypothesis.
+
