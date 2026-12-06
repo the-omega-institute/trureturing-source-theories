@@ -1,0 +1,124 @@
+**theorem 256.1 (closed upper slab with a strict original deficit margin).** Every faithful complex two-mode density whose ordered cubic roots, divided by the second root, are $(r,1,c,cu)$ with
+
+$$
+ (r,c,u)\in\Omega=
+ [49/25,51/25]\times[3/20,1/5]\times[4/25,41/50]
+ \tag{256.1}
+$$
+
+satisfies $\Delta_{16}(\rho)>1/100000$. There is no restriction on its joint eigenframe, either actual marginal, either occupation, or either coherence.
+
+Proof. The analytic reduction and all finite acceptance rules are specified here. The finite rational data are the six polynomial dual families and 517 leaves in [coupled-dual-certificate.json](../wu-warm-coherence-evidence/dual/coupled-dual-certificate.json); the standard-library [audit_certificate.py](../wu-warm-coherence-evidence/dual/audit_certificate.py) implements the recurrence below without an optimizer or imports from the proposer.
+
+Put the sixteen entries of $W$ in row-major order, followed by the sixteen entries of $C$, in a vector $v\ge0$. Let $Av=\mathbf1$ be the eight equalities in (255.2), with warm rows $0,1,2,3$ first and cold rows second. Let $Bv\le b$ contain the ten shared inequalities in the exact order
+
+$$
+ (\mathrm{loop}\ 0),\ (\mathrm{loop}\ 1),\ (\mathrm{pair}\ 1,0),\
+ (\mathrm{loop}\ 2),\ (\mathrm{pair}\ 2,0),\ (\mathrm{pair}\ 2,1),\
+ (\mathrm{loop}\ 3),\ (\mathrm{pair}\ 3,0),\ (\mathrm{pair}\ 3,1),\ (\mathrm{pair}\ 3,2).
+ \tag{256.2}
+$$
+
+Each loop row has right side $1/4$ and each pair row has right side $1$. All entries of $B$ are nonnegative. Each column belonging to one jump has column sum two in that jump's four rows of $A$, including a diagonal column, whose single row entry is two. The cost vector $a$ is the corresponding ordering of (255.1).
+
+Each JSON polynomial is a list of rows $[n_1,n_2,n_3,q]$ representing $q r^{n_1}c^{n_2}u^{n_3}$; $q$ is an exact rational string and an empty list is zero. Each family contains eight `eq` polynomials $y_i$ and ten `ub` polynomials $z_l$. Their coordinate degrees, as well as those of all polynomials bounded below, are at most $(3,3,3)$.
+
+Here is an exact polynomial bounding operation. On a closed cell $Q=\prod_j[l_j,l_j+h_j]$, write $p(x)=\sum_n p_nx^n$ and form
+
+$$
+ q_a=\sum_{n\ge a}p_n\prod_{j=1}^3\binom{n_j}{a_j}l_j^{n_j-a_j}h_j^{a_j},\qquad
+ \beta_k=\sum_{a\le k}q_a\prod_{j=1}^3\frac{\binom{k_j}{a_j}}{\binom3{a_j}}
+ \quad(0\le k_j\le3).
+ \tag{256.3}
+$$
+
+The first formula substitutes $x_j=l_j+h_jt_j$ in the power basis; the second converts that basis to tensor Bernstein degree $(3,3,3)$. Define $\operatorname{lo}_Q(p)=\min_k\beta_k$, $\operatorname{hi}_Q(p)=\max_k\beta_k$. The Bernstein basis is nonnegative and sums to one on $[0,1]^3$, so these are rigorous pointwise bounds on $p$, obtained by rational arithmetic.
+
+For a leaf $Q$ using one stored family, compute
+
+$$
+\begin{gathered}
+ \delta_l=\max(0,\operatorname{hi}_Q(z_l)),\qquad
+ s_k=a_k-\sum_i y_iA_{ik}-\sum_l z_lB_{lk},\\
+ \epsilon_m=\max\bigl(0,\max_{k\text{ in jump }m}[-\operatorname{lo}_Q(s_k)]\bigr),\\
+ O_Q=\sum_i y_i+\sum_l b_lz_l,\qquad
+ R_Q=\sum_l b_l\delta_l+2\epsilon_w+2\epsilon_c.
+ \tag{256.4}
+\end{gathered}
+$$
+
+These corrections turn the proposed dual into an exact feasible dual at every point of the cell: replace $z_l$ by $z_l-\delta_l\le0$ and each of the four equality multipliers of jump $m$ by $y_i-\epsilon_m/2$. The corrected slack in column $k$ is
+
+$$
+ s_k+\epsilon_m+\sum_l\delta_lB_{lk}\ge0.
+$$
+
+Multiply $Av=\mathbf1$, $Bv\le b$, $v\ge0$ by these corrected multipliers and slacks. Negative upper multipliers reverse the upper inequalities, giving the rigorous lower bound
+
+$$
+ a\cdot v\ge O_Q-R_Q.
+ \tag{256.5}
+$$
+
+No physical realizability of an arbitrary feasible $v$ is assumed: enlarging the physical set is valid for this lower bound.
+
+The entropy term is enclosed as follows, using only rational logarithm brackets. For $1\le y\le2$, put $z=(y-1)/(y+1)$ and iterate $w_0=z$, $S_0=0$,
+
+$$
+ S_{j+1}=S_j+\frac{2w_j}{2j+1},\qquad w_{j+1}=w_jz^2\quad(0\le j<40).
+$$
+
+The positive atanh series gives
+
+$$
+ S_{40}\le\log y\le S_{40}+\frac{2w_{40}}{81(1-z^2)}.
+ \tag{256.6}
+$$
+
+First enclose $\log2$ by this formula at $y=2$. For any rational $x\ge1$, write exactly $x=2^ey$ with integer $e\ge0$ and $1\le y<2$, and add $e$ times the respective bounds for $\log2$. For $0<x<1$ negate and reverse the bounds for $1/x$. Round lower bounds down and upper bounds up to the grid $10^{-36}\mathbb Z$, by integer floor and ceiling. Denote the resulting brackets by $\ell(x),h(x)$. These operations and (256.6) are a complete finite logarithm recurrence; no floating-point predicate is involved.
+
+If $Q=[r_-,r_+]\times[c_-,c_+]\times[u_-,u_+]$, the exact mass ranges $[a_i,b_i]$ are
+
+$$
+ [r_-^3,r_+^3],\quad[1,1],\quad[c_-^3,c_+^3],\quad[(c_-u_-)^3,(c_+u_+)^3].
+$$
+
+Set $T_0=\tfrac12\sum_i(a_i+b_i)$. For $a_i<b_i$ let $L_i(m)$ be the affine chord with endpoint values $-a_ih(a_i)$ and $-b_ih(b_i)$; for equal endpoints use that constant value. Concavity of $-m\log m$ gives $-m_i\log m_i\ge L_i(m_i)$. Convexity of $T\log T$ gives its tangent lower bound at $T_0$. Consequently the rational polynomial
+
+$$
+ Q_Q=T\left[\ell(T_0)+1-h(9/8)-h(4097/4096)\right]-T_0+\sum_i L_i(m_i)
+ \tag{256.7}
+$$
+
+satisfies $Q_Q\le\mathcal H$ throughout the cell. This estimate keeps the mass dependence coupled to the transition costs. The checker requires $\operatorname{lo}_Q(Q_Q)>0$. Thus $\mathcal H\ge Q_Q>0$ and, with $\alpha_-=255/(1456h(2))\le\alpha$, (255.1) and (256.5) give
+
+$$
+ T\Delta\ge O_Q-R_Q+\alpha_-Q_Q.
+$$
+
+The final acceptance test on each leaf is exactly
+
+$$
+ \operatorname{lo}_Q\left(O_Q-R_Q+\alpha_-Q_Q-\frac{T}{100000}\right)>0.
+ \tag{256.8}
+$$
+
+For completeness the leaf boxes themselves are reconstructed by an exact recurrence. Start at $\Omega$. At each path bit choose the coordinate maximizing current side length divided by its original side length, breaking ties by the first coordinate in $(r,c,u)$ order. Bisect that side at its rational midpoint; bit `0` takes the lower closed half and bit `1` the upper closed half. Check that all paths are distinct binary words, no leaf is a prefix of another, and every internal prefix has both children among the prefixes or leaves. The empty path must be present as a prefix or leaf. Induction up this finite tree proves that the closed leaves cover $\Omega$, including every shared boundary.
+
+The complete finite checker is therefore: parse the rational families; check this tree; for each leaf reconstruct its box, compute (256.3)–(256.4), check $R_Q$ against its stored `correction`, construct (256.7), and require its positive lower bound and (256.8). Stored `lower` fields are not premises: the audit recomputes the bounds using (256.6). On the linked certificate this computation has six families, 517 leaves, maximum depth 18, exact Kraft sum $\sum_Q2^{-\mathrm{depth}(Q)}=1$, and minimum value in (256.8)
+
+$$
+ \frac{126148308991845679005730498344864863486520889562679931}
+ {168401031208150762174204155797649423935067352596480000000000}>0.
+ \tag{256.9}
+$$
+
+The JSON bytes have SHA-256 `fa24be37bff04af6919c741ece7f586c61039b9250952714adbaad77fce1b0aa`. From the directory containing this manuscript the finite replay is
+
+```sh
+cd ../wu-warm-coherence-evidence/dual
+python3 audit_certificate.py
+```
+
+It reads the certificate in its current directory and uses Python's standard-library exact fractions. The recurrence and the data, rather than the floating-point process that proposed the families, constitute the finite proof. Every point of $\Omega$ belongs to a passing leaf, so $T\Delta>T/100000$ there. Since $T>0$, the theorem follows for every physical complex eigenframe. $\square$
+

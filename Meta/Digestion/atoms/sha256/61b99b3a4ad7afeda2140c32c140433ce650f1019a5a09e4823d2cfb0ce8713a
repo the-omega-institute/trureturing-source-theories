@@ -1,0 +1,76 @@
+**theorem 254.1 (two-sided oscillation at the same physical eigenpinch).** For every actual $R\ge16$ and every $0<u\le2^{-52}$, the fixed-marginal family (252.2) satisfies
+
+$$
+ \Delta_R(\rho_{-u})<\Delta_R(P)-2^{-16}u,
+ \qquad
+ \Delta_R(\rho_u)>\Delta_R(P)+2^{-16}u.
+ \tag{254.1}
+$$
+
+In particular $S_n=\rho_{(-1)^n2^{-n}}$, $n\ge52$, converges to $P$ with the same two actual marginals and the same warm eigenpinch, and $\Delta_R(S_n)-\Delta_R(P)$ alternates in sign with magnitude greater than $2^{-n-16}$. At $R=16$ all these states have $\Delta_{16}(S_n)>541/10^6$.
+
+Proof. On the whole segment $|v|\le2^{-15}$, Lemma 252.1 gives $\rho_v\ge mI$, $m=2^{-16}$, $\|\rho_v\|_{\rm op}\le1$ and $\|L\|_{\rm op}<1/4$. For $0<q<1$ the positive-resolvent integral for $S^q$ gives
+
+$$
+\begin{aligned}
+ \|D(S^q)[L]\|_{\rm op}&\le q m^{q-1}\|L\|_{\rm op},\\
+ \|D^2(S^q)[L,L]\|_{\rm op}&\le q(1-q)m^{q-2}\|L\|_{\rm op}^2.
+ \tag{254.2}
+\end{aligned}
+$$
+
+Indeed differentiation of $S(S+tI)^{-1}=I-t(S+tI)^{-1}$ gives integrands bounded by $t^q\|L\|/(m+t)^2$ and $2t^q\|L\|^2/(m+t)^3$ after multiplication by $\sin(\pi q)/\pi$. Their scalar integrals are $qm^{q-1}$ and $q(1-q)m^{q-2}$, respectively. This proves the bounds without any commutation assumption. At $q=1/3,2/3$ they are less than $2^{14}$ and $2^{28}$. The second derivative of each mixed trace has terms with coefficients $1,2,1$. Since the dimension is four and $\|J\|_{\rm op}=1$, its absolute value is at most
+
+$$
+ 4(2^{28}+2\cdot2^{28}+2^{28})=2^{32}.
+$$
+
+The total magnitude of the four mixed-trace coefficients is at most $1+1/2+9/4+9/4=6$ for $R\ge16$. The log-resolvent formula also gives
+
+$$
+ 0\le\frac{d^2}{dv^2}\operatorname{Tr}(\rho_v\log\rho_v)
+ =\operatorname{Tr}L\,D\log(\rho_v)[L]
+ \le\frac{4\|L\|_{\rm op}^2}{m}<2^{14}.
+ \tag{254.3}
+$$
+
+For example, the integrand is $\operatorname{Tr}L(\rho_v+tI)^{-1}L(\rho_v+tI)^{-1}$, nonnegative after a symmetric conjugation and at most $4\|L\|^2/(m+t)^2$. All other field and energy terms are affine. Since $0<\alpha_R<3/(4\log R)<1$, these estimates imply
+
+$$
+ \left|\frac{d^2}{dv^2}\Delta_R(\rho_v)\right|<6\cdot2^{32}+2^{14}<2^{37}.
+$$
+
+Taylor's integral remainder and Lemma 253.1 therefore give
+
+$$
+ \big|\Delta_R(\rho_v)-\Delta_R(P)-k_Rv\big|<2^{36}v^2
+ \le2^{-16}|v|\quad(0<|v|\le2^{-52}).
+ \tag{254.4}
+$$
+
+Together with $k_R>2^{-15}$ this proves both signs in (254.1), and hence the alternating sequence.
+
+For the positivity assertion let $a=1/4097$ and $q=\sigma_{00}=76423169/68769820673$. The spectrum of $P$ is exactly that of $D_{16}$, so
+
+$$
+ D_{\rm rel}(P\Vert D_{16})=3\log2\,\frac{7p}{9}+12\log2\,(q-a).
+$$
+
+In the root basis, direct expansion of (252.1) gives the exact rational energy formula
+
+$$
+ E_t(P;J)=\frac{\gamma_t}{T}\sum_{i,j}(ts_i-s_j)^2(ts_i+s_j)|j_{ij}|^2.
+ \tag{254.5}
+$$
+
+Use (253.4) in this finite sum and $\alpha_{16}\log2=255/1456$ to obtain
+
+$$
+ \Delta_{16}(P)=
+ \frac{1153683150190435093811713404183900}{2128212562216966477516350649313630893}
+ >\frac{542}{10^6}.
+ \tag{254.6}
+$$
+
+Formula (253.1) also gives $k_{16}=2601165271148144935393604564680704000/7144082154045092316333540460415195272279<1/1000$. Thus (254.4) bounds either signed change by less than $10^{-6}$ on the stated segment, proving $\Delta_{16}(S_n)>541/10^6$. The oscillation is about a strictly positive original deficit. $\square$
+

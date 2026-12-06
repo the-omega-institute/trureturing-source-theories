@@ -1,0 +1,41 @@
+## 252. A fixed-marginal coherent line through a warm-classical state
+
+This append continues §§246–251 at Theory pin `4cb19158a404a096394670f5011e9605fe941cb5`, with main-repository context pinned at `a5ec62f4bd0fe9710315c168f871a11c80b401c5`. It supplies two different conclusions: a signed oscillation about a fixed warm eigenpinch, and an all-eigenframe positive upper slab of the residual four-root box. The original problem and coefficient are those of Jinsong Wu, [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). No earlier statement or atom is replaced.
+
+Keep ordinary trace, natural logarithms, warm-first order $00,01,10,11$, and the literal CAR jumps
+
+$$
+\begin{gathered}
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+ J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+ d_w=\operatorname{diag}(1,8)/9,\quad
+ d_{c,R}=\operatorname{diag}(1,R^3)/(1+R^3),\quad D_R=d_w\otimes d_{c,R},\\
+ \gamma_t=\frac9{4(1+t^3)},\qquad
+ \alpha_R=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\\
+ E_t(S;J)=\gamma_t\left\{\operatorname{Tr}S(t^3JJ^\ast+J^\ast J)
+ -t^2\operatorname{Tr}(S^{2/3}JS^{1/3}J^\ast)
+ -t\operatorname{Tr}(S^{1/3}JS^{2/3}J^\ast)\right\},\\
+ \Delta_R(S)=E_2(S;J_w)+E_R(S;J_c)-\alpha_R D_{\rm rel}(S\Vert D_R).
+ \tag{252.1}
+\end{gathered}
+$$
+
+These are exactly (246.1), with actual root odds $(2,R)$, actual temperatures $(3\log2,3\log R)$ and common cap $3\log R$. In particular both mixed powers and both Gibbs fields are retained. Set
+
+$$
+\begin{gathered}
+ b=\frac{200}{10001},\quad c=\frac{9999}{10001},\quad
+ f=\frac{128}{4097},\quad d=\frac{4095}{4097},\quad
+ p=b^2,\quad h=f^2,\\
+ U=\begin{pmatrix}c&ib\\ib&c\end{pmatrix},\quad
+ V=\begin{pmatrix}d&if\\if&d\end{pmatrix},\quad
+ \zeta=\frac{3+4i}{5},\quad X=Z+\zeta e,\\
+ s=(1/16,1,1/8,2),\quad F_k=\operatorname{diag}(s_i^k),\quad
+ T=\operatorname{Tr}F_3=\frac{36873}{4096},\\
+ B=U\otimes I,\quad C=\operatorname{diag}(I,V),\quad K=BC,\\
+ P_0=KF_3K^\ast,\quad H_0=B\begin{pmatrix}0&X\\X^\ast&0\end{pmatrix}B^\ast,
+ \quad P=P_0/T,\quad L=H_0/T,\quad \rho_v=P+vL.
+ \tag{252.2}
+\end{gathered}
+$$
+

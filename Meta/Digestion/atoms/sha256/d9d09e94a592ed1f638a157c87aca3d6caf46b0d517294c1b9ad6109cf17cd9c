@@ -1,0 +1,84 @@
+**lemma 253.1 (nonzero linear term, uniformly in the cold half-line).** For the line (252.2),
+
+$$
+ \left.\frac{d}{dv}\Delta_R(\rho_v)\right|_{v=0}=k_R
+ =\frac35 A\left[(8-19p)
+ +(1-2p)\frac{42(8-15h)R^2+90(64-85h)R}{1+R^3}\right],
+ \quad A=\frac{81920bcdf}{4330529}.
+ \tag{253.1}
+$$
+
+For every $R\ge16$, $k_R>2^{-15}$.
+
+Proof. Work first at the unnormalized $P_0$. In its root eigenbasis put $H=K^\ast H_0K$, $j=K^\ast JK$ and $F=F_1$. Differentiating the identity $(P_0^{1/3})^3=P_0$ gives the unique solution of
+
+$$
+ F^2L_1+FL_1F+L_1F^2=H,\qquad
+ (L_1)_{ij}=\frac{H_{ij}}{s_i^2+s_is_j+s_j^2},\qquad
+ (L_2)_{ij}=\frac{(s_i+s_j)H_{ij}}{s_i^2+s_is_j+s_j^2}.
+ \tag{253.2}
+$$
+
+Thus $L_1=D(P_0^{1/3})[H_0]$ and $L_2=D(P_0^{2/3})[H_0]$ in that basis. This is the cubic specialization of continuation III (164.1), including its equal-root limit. Differentiating each of the two original mixed traces, homogeneity gives the density derivatives
+
+$$
+\begin{aligned}
+ M'_{21}(J)&=T^{-1}\operatorname{Tr}(L_2jFj^\ast+F^2jL_1j^\ast),\\
+ M'_{12}(J)&=T^{-1}\operatorname{Tr}(L_1jF^2j^\ast+FjL_2j^\ast).
+ \tag{253.3}
+\end{aligned}
+$$
+
+For clarity, the following supplies the complete finite multiplication yielding (253.1). Put $\ell=c^2-b^2$. Direct conjugation of the literal jumps gives
+
+$$
+ j_w=\begin{pmatrix}ibcI&c^2V\\b^2V^\ast&-ibcI\end{pmatrix},\qquad
+ j_c=\begin{pmatrix}\ell e&2ibc\,eV\\-2ibc\,V^\ast e&-\ell V^\ast eV\end{pmatrix},\qquad
+ H=\begin{pmatrix}0&XV\\V^\ast X^\ast&0\end{pmatrix}.
+ \tag{253.4}
+$$
+
+One may perform (253.3) by the explicit sums
+
+$$
+\begin{aligned}
+ TM'_{21}(J)&=\sum_{a,b,q}\big[(L_2)_{ab}j_{bq}s_q\bar j_{aq}
+                         +s_a^2j_{ab}(L_1)_{bq}\bar j_{aq}\big],\\
+ TM'_{12}(J)&=\sum_{a,b,q}\big[(L_1)_{ab}j_{bq}s_q^2\bar j_{aq}
+                         +s_aj_{ab}(L_2)_{bq}\bar j_{aq}\big].
+ \tag{253.5}
+\end{aligned}
+$$
+
+These sums run over $0\le a,b,q\le3$ and involve rational complex arithmetic only. For the off-block direction $X=e$, the only nonzero upper-triangle entries of $H$ are $H_{02}=if$, $H_{03}=d$. Consequently
+
+$$
+ (L_1)_{02}=256if/7,\quad (L_1)_{03}=256d/1057,\quad
+ (L_2)_{02}=48if/7,\quad (L_2)_{03}=528d/1057,
+$$
+
+with their adjoints as the other nonzero entries. Substitution in (253.5), collecting with $c^2=1-b^2$, $d^2=1-f^2$, gives
+
+$$
+\begin{array}{c|ccc}
+ X&-M'_{21}(J_w)-\tfrac12M'_{12}(J_w)&-\tfrac94M'_{21}(J_c)&-\tfrac94M'_{12}(J_c)\\ \hline
+ e&A(8-19p)&42A(1-2p)(8-15h)&90A(1-2p)(64-85h)\\
+ Z&0&0&0\\
+ ie&0&0&0
+\end{array}
+ \tag{253.6}
+$$
+
+For the second row use $XV=\left(\begin{smallmatrix}d&if\\-if&-d\end{smallmatrix}\right)$ in (253.2); for the third use $XV=\left(\begin{smallmatrix}-f&id\\0&0\end{smallmatrix}\right)$. Equations (253.2), (253.4), (253.5) specify every entry and summand of this table; the denominator in $A$ is $4330529=7\cdot151\cdot4097$. The three columns are respectively the warm derivative and the coefficients of $R^2/(1+R^3)$ and $R/(1+R^3)$ in the cold derivative. In particular the two cold mixed powers have not been merged or discarded.
+
+All diagonal entries of $H$ vanish, so $\operatorname{Tr}L=\operatorname{Tr}(L\log P)=0$. The entropy first variation is therefore zero. Lemma 252.1 makes both Gibbs-field variations zero. Each affine energy term also depends only on the corresponding actual occupation and has zero variation. Apply real linearity to $X=Z+(3/5)e+(4/5)ie$ in (253.6) to obtain (253.1). All its cold coefficients are positive, because $p<1/2$, $8-19p>0$, $8-15h>0$, $64-85h>0$. Finally its warm term alone is
+
+$$
+ k_\infty=\frac35 A(8-19p)
+ =\frac{5883797834148750557184000}{103883972418877625074907841623}
+ >2^{-15}.
+ \tag{253.7}
+$$
+
+This proves the asserted uniform strict bound by an exact rational comparison. $\square$
+

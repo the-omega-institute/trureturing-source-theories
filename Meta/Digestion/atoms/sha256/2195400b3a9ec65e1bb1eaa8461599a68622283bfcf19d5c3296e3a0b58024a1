@@ -1,0 +1,4 @@
+## 255. A coupled physical-transition lower bound
+
+For the rest of this append fix actual odds $(2,16)$, so $\gamma_w=1/4$, $\gamma_c=9/16388$, $\alpha=255/(1456\log2)$ and $\Delta=\Delta_{16}$. Independently of the letters used in (252.2), write an ordered root list as $x=(r,1,c,cu)$, put $m_i=x_i^3$, $T=\sum_i m_i$, and $\lambda_i=m_i/T$.
+

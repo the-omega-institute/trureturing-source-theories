@@ -1,0 +1,46 @@
+**lemma 252.1 (one faithful fixed-marginal fiber).** For every real $|v|\le2^{-15}$, (252.2) is a faithful density with $\lambda_{\min}(\rho_v)>2^{-16}$. Both actual marginals are independent of $v$:
+
+$$
+ \tau=U\operatorname{diag}(1/9,8/9)U^\ast,\qquad
+ \sigma=\tfrac19d_{c,16}+\tfrac89 Vd_{c,16}V^\ast.
+ \tag{252.3}
+$$
+
+The pinch in the nondegenerate warm marginal's eigenbasis is always $\Pi_\tau(\rho_v)=P$. For $v\ne0$ these states are classical in neither factor.
+
+Proof. The identities $b^2+c^2=f^2+d^2=1$ make $U,V$ unitary, and the explicit matrix in that warm basis is
+
+$$
+ B^\ast\rho_vB=\frac1T
+ \begin{pmatrix}
+  \operatorname{diag}(1/4096,1)&vX\\
+  vX^\ast&V\operatorname{diag}(1/512,8)V^\ast
+ \end{pmatrix}.
+ \tag{252.4}
+$$
+
+The two diagonal block traces are $T/9$ and $8T/9$. Since $\operatorname{Tr}X=0$, the cold partial trace of the off-block vanishes. Its warm partial trace also vanishes, and that partial trace is invariant under conjugation by $B$. This proves (252.3), trace one and the pinch assertion. The $d_{c,16}$ in this state formula stays fixed as $R$ varies; the physical jump coefficient and reference in (252.1) still use the actual $R$.
+
+The eigenvalues of $P$ in the displayed root order are $(1,4096,8,32768)/36873$. Moreover
+
+$$
+ 4I-X^\ast X=\begin{pmatrix}3&-\zeta\\-\bar\zeta&2\end{pmatrix}>0
+$$
+
+by its first minor and determinant $5$. Hence $\|H_0\|_{\rm op}=\|X\|_{\rm op}<2$, and $T>8$ gives $\|L\|_{\rm op}<1/4$. Weyl's inequality now gives
+
+$$
+ \lambda_{\min}(\rho_v)>\frac1{36873}-2^{-17}>2^{-16}.
+ \tag{252.5}
+$$
+
+For $v\ne0$ the commutator with $\tau\otimes I$ has a nonzero off-block, since the two warm eigenvalues differ by $7/9$. A state classical in a factor commutes with its own marginal on that factor. The upper-left block of the cold commutator in (252.4) is $[\operatorname{diag}(1/4096,1)/T,\sigma]$, which is nonzero for every $v$: indeed $\sigma_{01}=i(8/9)(4095/4097)df\ne0$. This proves the two nonclassicality assertions. The complex entries are not merely removable coordinate phases: writing $\rho'_v=B^\ast\rho_vB$ gives the rephasing invariant
+
+$$
+ \operatorname{Im}\big[(\rho'_v)_{02}(\rho'_v)_{23}(\rho'_v)_{30}\big]
+ =\frac{3v^2df}{5T^3}\frac{4095}{512}>0\quad(v\ne0).
+ \tag{252.6}
+$$
+
+Here and below matrix indices in explicit four-by-four calculations are $0,1,2,3$. $\square$
+
