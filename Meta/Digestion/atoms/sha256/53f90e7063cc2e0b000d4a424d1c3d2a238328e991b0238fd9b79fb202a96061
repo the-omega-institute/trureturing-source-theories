@@ -1,0 +1,11 @@
+**Theorem 157.2 (Approach to the closed-endpoint pressure).** For the pressure $P(\beta)$ of the literal offline score in §154, there is a constant $K$ as in Lemma 156.1 such that, for $\beta\ge0$ and $n\ge1$,
+$$
+0\le P(\beta)-\log\Lambda
+\le\frac1n\log\left[K+\left(\frac9\Lambda\right)^n e^{-\beta/(2100n)}\right].
+$$
+In particular $P(\beta)-\log\Lambda=O(\beta^{-1/2})$ as $\beta\to\infty$.
+
+For any word, $\ell(w)=0$ precisely when it is tight from a start in the guard square. Indeed individual step losses are nonnegative, and equality for the first letter requires the start to be in that square. The spread body is invariant, so $\ell(uv)\ge\ell(u)+\ell(v)$. The partition function $Q_n(\beta)=\sum_{|w|=n}e^{-\beta\ell(w)}$ is submultiplicative. Nonexpansiveness in the sup norm and the bounded difference between mean and terminal minimum compare $Q_n$ and the actual zero-start partition function within a factor $e^{8\beta}$, as in §154. Their pressures agree, so $P(\beta)\le n^{-1}\log Q_n(\beta)$. By Lemmas 156.1 and 157.1, $Q_n(\beta)\le K\Lambda^n+9^n e^{-\beta/(2100n)}$. The lower bound $P(\beta)\ge\log\Lambda$ follows from the tight physical zero start words of §154, with terminal scores at least $-2/3$. Taking $n=\lfloor\sqrt{\beta/(4200\log(9/\Lambda))}\rfloor$ for sufficiently large $\beta$ makes the second term in brackets at most $e^{-n\log(9/\Lambda)}$. This proves the modulus. $\square$
+
+These estimates concern the graph constructed for the offline objective of Meyerovitch and Young, arXiv:2603.21449v1, §4 (6) and Question 6.1. An independent Codex CLI proof supplied the finite-cell number-field gap and its pressure application. The unimodular cell calculation gives the displayed coefficient, while summing the decaying positive eigenfunction over all effective starts yields the uniform prefactor. A matching finite-temperature lower rate and the general Q6.1 questions remain open.
+

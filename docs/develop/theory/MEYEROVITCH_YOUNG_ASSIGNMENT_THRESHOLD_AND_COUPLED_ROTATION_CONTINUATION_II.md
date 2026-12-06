@@ -3177,3 +3177,53 @@ problem for arbitrary primitive graph pairs remains open
 in the senses specified in the preceding sections.
 
 ## 追加锚（本行以下为增补区）
+
+## 156. Tight word counts with a uniform exponential prefactor
+
+Keep the literal nine-letter reversible assignment game of Theorem 152.1, including the closed guards, all legal Bob edges and the free terminal minimum. Write $T_n$ for the number of words preserving the mean from some starting point and $\Lambda=1+8/\sqrt3$ for the closed-endpoint growth factor of §154.
+
+**Lemma 156.1 (Uniform tight word count).** There is a constant $K<\infty$ such that $T_n\le K\Lambda^n$ for every $n\ge1$.
+
+For the one-coordinate orbit with the duplicated zero endpoint, let $D$ be its adjacency and $s_m(j)$ its number of walks of length $m$ from state $j$. The constant function obeys $D\mathbf1=2\mathbf1+d$, where $d$ is one on the two neighbors of the duplicated zero and zero elsewhere. Use the positive summable function $f$ in §154, with value one at each copy of zero and $2(1/\sqrt3)^{|j|}$ at index $j\ne0$. It satisfies $Df=\lambda f$ with $\lambda=4/\sqrt3$ and $d\le f$. Iterating the identity for the constant function gives
+$$
+s_m(j)\le 2^m+f(j)\frac{\lambda^m-2^m}{\lambda-2}
+\le 2^m+(\lambda-2)^{-1}f(j)\lambda^m.
+$$
+For an ordinary orbit each step has two choices, so the same bound holds there with $f=0$.
+
+For words of length at most $n$, choose one representative of each open interval and every singleton cut from the one-coordinate partition in §154. The representatives of open intervals may be taken outside the countable orbit of zero. Those intervals have the same guard menu for each prefix of length at most $n$ because such a prefix moves by a multiple of $\theta$ modulo one with index between $-n$ and $n$. The singletons are indexed by distinct integer translates of zero, with two literal endpoints at index zero. Hence the number $M_n$ of representatives is $O(n)$, while the sum of their assigned values of $f$ is at most the finite sum over the whole duplicated line.
+
+For a pair of representative coordinates, a tight word is an interleaving of one-coordinate moves and idle letters. With $c=(\lambda-2)^{-1}$, the multinomial sum of the two bounds for the coordinate walk counts is at most
+$$
+5^n+c(f(j)+f(k))(3+\lambda)^n+c^2 f(j)f(k)\Lambda^n.
+$$
+Sum over the pairs of representatives. The first two terms give $O(n^2 5^n+n(3+\lambda)^n)$ and the third gives $O(\Lambda^n)$. Since $\lambda>2$, both exponential rates in the first two terms are strictly below $\Lambda$, and all three are bounded by a constant times $\Lambda^n$. This bounds the union of tight languages and proves the claim. $\square$
+
+## 157. A quantitative finite-temperature bound on the same graph
+
+**Lemma 157.1 (An algebraic lower bound on positive word loss).** In the notation of §154 let $\ell(w)$ be the smallest loss of the row mean over centered initial rows with spread at most $4$. For the literal matrices of §152 and any word $w$ of length $n\ge1$, either $\ell(w)=0$ or $\ell(w)\ge1/(2100n)$.
+
+Use uncentered representatives $(0,x,y)$ with $|x|,|y|,|x-y|\le4$. Every literal matrix entry has modulus less than $2$, and three times that entry has integer coefficients in $1,\sqrt2$ of magnitudes at most $7,2$. These bounds follow by inserting each of $\theta,\theta-1,-\theta,1-\theta$ in the matrices of Theorem 152.1. Applying any letter and centering preserves the spread body, since in any two columns one can compare with a minimizing row in either column. The row mean is nonincreasing because the diagonal candidates already sum to the old mean times three.
+
+For a fixed word, let $m_{ij}$ be its min-plus matrix. Each $m_{ij}$ is a minimizing path sum, hence $3m_{ij}$ has integer coefficients bounded by $7n,2n$. The mean loss is the piecewise affine function
+$$
+L_w(x,y)=\frac{x+y-\sum_j\min(m_{0j},x+m_{1j},y+m_{2j})}{3}.
+$$
+For a choice of minimizing entry in each column, its cell in the spread body is a closed bounded polygon, possibly of lower dimension. Its boundary normals, up to sign, are $(1,0),(0,1),(1,-1)$. The boundary constants multiplied by three have coefficient bounds $14n,4n$, including the fixed spread lines. At a vertex take two independent active normals. Their determinant is $\pm1$, so the coordinates $3x,3y$ have integer coefficient bounds $28n,8n$. Every nonempty cell has a vertex, and at one of these vertices the global minimum of $L_w$ is attained. The coefficients of $9L_w$ there have magnitudes at most
+$$
+56n+3(7n+28n)=161n,\qquad 16n+3(2n+8n)=46n .
+$$
+If $L_w>0$, the nonzero integer field norm of $9L_w$ has modulus at least one. Its conjugate has modulus at most $(161+46\sqrt2)n<230n$, using $\sqrt2<3/2$. Thus $L_w>1/(2070n)\ge1/(2100n)$. Closed cells retain the ties throughout. $\square$
+
+**Theorem 157.2 (Approach to the closed-endpoint pressure).** For the pressure $P(\beta)$ of the literal offline score in §154, there is a constant $K$ as in Lemma 156.1 such that, for $\beta\ge0$ and $n\ge1$,
+$$
+0\le P(\beta)-\log\Lambda
+\le\frac1n\log\left[K+\left(\frac9\Lambda\right)^n e^{-\beta/(2100n)}\right].
+$$
+In particular $P(\beta)-\log\Lambda=O(\beta^{-1/2})$ as $\beta\to\infty$.
+
+For any word, $\ell(w)=0$ precisely when it is tight from a start in the guard square. Indeed individual step losses are nonnegative, and equality for the first letter requires the start to be in that square. The spread body is invariant, so $\ell(uv)\ge\ell(u)+\ell(v)$. The partition function $Q_n(\beta)=\sum_{|w|=n}e^{-\beta\ell(w)}$ is submultiplicative. Nonexpansiveness in the sup norm and the bounded difference between mean and terminal minimum compare $Q_n$ and the actual zero-start partition function within a factor $e^{8\beta}$, as in §154. Their pressures agree, so $P(\beta)\le n^{-1}\log Q_n(\beta)$. By Lemmas 156.1 and 157.1, $Q_n(\beta)\le K\Lambda^n+9^n e^{-\beta/(2100n)}$. The lower bound $P(\beta)\ge\log\Lambda$ follows from the tight physical zero start words of §154, with terminal scores at least $-2/3$. Taking $n=\lfloor\sqrt{\beta/(4200\log(9/\Lambda))}\rfloor$ for sufficiently large $\beta$ makes the second term in brackets at most $e^{-n\log(9/\Lambda)}$. This proves the modulus. $\square$
+
+These estimates concern the graph constructed for the offline objective of Meyerovitch and Young, arXiv:2603.21449v1, §4 (6) and Question 6.1. An independent Codex CLI proof supplied the finite-cell number-field gap and its pressure application. The unimodular cell calculation gives the displayed coefficient, while summing the decaying positive eigenfunction over all effective starts yields the uniform prefactor. A matching finite-temperature lower rate and the general Q6.1 questions remain open.
+
+## 追加锚（本行以下为增补区）

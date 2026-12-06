@@ -1,0 +1,14 @@
+**Lemma 157.1 (An algebraic lower bound on positive word loss).** In the notation of §154 let $\ell(w)$ be the smallest loss of the row mean over centered initial rows with spread at most $4$. For the literal matrices of §152 and any word $w$ of length $n\ge1$, either $\ell(w)=0$ or $\ell(w)\ge1/(2100n)$.
+
+Use uncentered representatives $(0,x,y)$ with $|x|,|y|,|x-y|\le4$. Every literal matrix entry has modulus less than $2$, and three times that entry has integer coefficients in $1,\sqrt2$ of magnitudes at most $7,2$. These bounds follow by inserting each of $\theta,\theta-1,-\theta,1-\theta$ in the matrices of Theorem 152.1. Applying any letter and centering preserves the spread body, since in any two columns one can compare with a minimizing row in either column. The row mean is nonincreasing because the diagonal candidates already sum to the old mean times three.
+
+For a fixed word, let $m_{ij}$ be its min-plus matrix. Each $m_{ij}$ is a minimizing path sum, hence $3m_{ij}$ has integer coefficients bounded by $7n,2n$. The mean loss is the piecewise affine function
+$$
+L_w(x,y)=\frac{x+y-\sum_j\min(m_{0j},x+m_{1j},y+m_{2j})}{3}.
+$$
+For a choice of minimizing entry in each column, its cell in the spread body is a closed bounded polygon, possibly of lower dimension. Its boundary normals, up to sign, are $(1,0),(0,1),(1,-1)$. The boundary constants multiplied by three have coefficient bounds $14n,4n$, including the fixed spread lines. At a vertex take two independent active normals. Their determinant is $\pm1$, so the coordinates $3x,3y$ have integer coefficient bounds $28n,8n$. Every nonempty cell has a vertex, and at one of these vertices the global minimum of $L_w$ is attained. The coefficients of $9L_w$ there have magnitudes at most
+$$
+56n+3(7n+28n)=161n,\qquad 16n+3(2n+8n)=46n .
+$$
+If $L_w>0$, the nonzero integer field norm of $9L_w$ has modulus at least one. Its conjugate has modulus at most $(161+46\sqrt2)n<230n$, using $\sqrt2<3/2$. Thus $L_w>1/(2070n)\ge1/(2100n)$. Closed cells retain the ties throughout. $\square$
+

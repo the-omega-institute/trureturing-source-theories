@@ -1,0 +1,4 @@
+## 156. Tight word counts with a uniform exponential prefactor
+
+Keep the literal nine-letter reversible assignment game of Theorem 152.1, including the closed guards, all legal Bob edges and the free terminal minimum. Write $T_n$ for the number of words preserving the mean from some starting point and $\Lambda=1+8/\sqrt3$ for the closed-endpoint growth factor of §154.
+

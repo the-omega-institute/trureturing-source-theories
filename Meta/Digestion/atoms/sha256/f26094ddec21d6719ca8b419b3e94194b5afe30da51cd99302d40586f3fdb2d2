@@ -1,0 +1,17 @@
+**Lemma 156.1 (Uniform tight word count).** There is a constant $K<\infty$ such that $T_n\le K\Lambda^n$ for every $n\ge1$.
+
+For the one-coordinate orbit with the duplicated zero endpoint, let $D$ be its adjacency and $s_m(j)$ its number of walks of length $m$ from state $j$. The constant function obeys $D\mathbf1=2\mathbf1+d$, where $d$ is one on the two neighbors of the duplicated zero and zero elsewhere. Use the positive summable function $f$ in §154, with value one at each copy of zero and $2(1/\sqrt3)^{|j|}$ at index $j\ne0$. It satisfies $Df=\lambda f$ with $\lambda=4/\sqrt3$ and $d\le f$. Iterating the identity for the constant function gives
+$$
+s_m(j)\le 2^m+f(j)\frac{\lambda^m-2^m}{\lambda-2}
+\le 2^m+(\lambda-2)^{-1}f(j)\lambda^m.
+$$
+For an ordinary orbit each step has two choices, so the same bound holds there with $f=0$.
+
+For words of length at most $n$, choose one representative of each open interval and every singleton cut from the one-coordinate partition in §154. The representatives of open intervals may be taken outside the countable orbit of zero. Those intervals have the same guard menu for each prefix of length at most $n$ because such a prefix moves by a multiple of $\theta$ modulo one with index between $-n$ and $n$. The singletons are indexed by distinct integer translates of zero, with two literal endpoints at index zero. Hence the number $M_n$ of representatives is $O(n)$, while the sum of their assigned values of $f$ is at most the finite sum over the whole duplicated line.
+
+For a pair of representative coordinates, a tight word is an interleaving of one-coordinate moves and idle letters. With $c=(\lambda-2)^{-1}$, the multinomial sum of the two bounds for the coordinate walk counts is at most
+$$
+5^n+c(f(j)+f(k))(3+\lambda)^n+c^2 f(j)f(k)\Lambda^n.
+$$
+Sum over the pairs of representatives. The first two terms give $O(n^2 5^n+n(3+\lambda)^n)$ and the third gives $O(\Lambda^n)$. Since $\lambda>2$, both exponential rates in the first two terms are strictly below $\Lambda$, and all three are bounded by a constant times $\Lambda^n$. This bounds the union of tight languages and proves the claim. $\square$
+
