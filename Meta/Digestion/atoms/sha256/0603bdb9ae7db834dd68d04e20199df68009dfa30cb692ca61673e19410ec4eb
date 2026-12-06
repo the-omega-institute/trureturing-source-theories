@@ -1,0 +1,8 @@
+## 290. Scope, predecessor and attribution
+
+This volume continues [continuation IV, §289](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md#289-the-saturated-comparison-at-every-colder-bias), at exact Theory revision `e5a079936c402e9bc5a6bb1a949848ee81435ec3`. IV has 4,928 lines, so this contribution starts a linked volume without changing its source identity or existing atoms. We prove a cold-tail sign on every fixed compact set of faithful densities, for any fixed finite tuple of warm temperatures and any exchange signs, and determine the attained leading coefficient of its minimum. The two-mode root-box specialization and the whole-half-line near-saturation corollary are separate consequences.
+
+The original functional, coefficient and problem are Jinsong Wu's, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). We retain the original ordinary trace, complete entropy and cubic energy. This does not settle the general signed-spin inequality or Conjecture 3.14.
+
+The research input is the supplied `cold-limit-full-frames.txt` proof. This runner's `consensus-rnd:sshx` implementation worker independently checked its algebra and arguments and prepared this manuscript using `theory-volume-template`. This is a sequential supplied-proof/checker contribution; no additional reviewer seats or Pro verdict are asserted. Publication and ingestion belong to the owner.
+

@@ -1,0 +1,54 @@
+## 291. The literal signed generator and the unhalved physical functional
+
+Fix $m\ge0$ warm qubits, a last cold qubit, and arbitrary fixed symmetric exchange signs $\varepsilon_{ij}\in\{-1,1\}$. Fix finite warm root odds $t_1,\ldots,t_m\ge1$, and let
+
+$$
+ R\ge\max(16,t_1,\ldots,t_m),\qquad
+ d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\quad
+ D_W=\bigotimes_{j=1}^m d_{t_j},\quad D_R=D_W\otimes d_R.
+ \tag{291.1}
+$$
+
+The empty tuple has $D_W=1$. Use increasing occupation order and the forward-string gauge
+
+$$
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\qquad
+ J_j=\left(\prod_{k<j:\,\varepsilon_{kj}=-1}Z_k\right)e_j.
+ \tag{291.2}
+$$
+
+Here the first $m$ jumps act on the warm factors alone. The last is $J_c=P_W\otimes e$ for a diagonal warm sign product $P_W$. In particular $J_cJ_c^\ast=I_W\otimes|0\rangle\langle0|$ and $\|J_j\|=1$.
+
+The identification of these literal normalized jumps with Wu's generator is inherited from [continuation III, Theorem 80.2 and §§81,142](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#80-signed-wick-generator-and-the-two-occupation-gauges). Its diagonal gauge commutes with $D_R$ and transports the state and generator together. The two-mode physical normalization is also [occupation-transfer §45](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#45-cold-marginal-spectral-sectors-for-wus-cubic-car-deficit); the arbitrary-mode directed-cell convention is the one used in [IV §249](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md#249-exact-interpolation-on-partitions-of-the-occupation-cube). Neither a commuting replacement for a signed jump nor invariance of partial traces under the gauge change is assumed.
+
+For a trace-one density $\rho$, define
+
+$$
+\begin{aligned}
+ \gamma_t&=\frac9{4(1+t^3)},\\
+ E_t(\rho;J)&=\gamma_t\left[\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right],\\
+ E_W(\rho)&=\sum_{j=1}^m E_{t_j}(\rho;J_j),\qquad
+ g(R)=\frac{R^2-1}{R^2+R+1},\qquad
+ \alpha_R=\frac{3g(R)}{4\log R},\\
+ \Delta_R(\rho)&=E_W(\rho)+E_R(\rho;J_c)
+ -\alpha_R\left[\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho\log D_R\right].
+ \tag{291.3}
+\end{aligned}
+$$
+
+All logarithms are natural; $S(\sigma)=-\operatorname{Tr}\sigma\log\sigma$, with $0\log0=0$. The coefficient is precisely $\alpha_3^\ast(3\log R)$ at the actual cap. To specify the original scale, put $K_J(X)=\tfrac12\{J^\ast J,X\}-J^\ast XJ$ and $L=\sum_j[2(1+t_j^3)^{-1}K_{J_j}+2t_j^3(1+t_j^3)^{-1}K_{J_j^\ast}]$, including $t_c=R$. For $G=D_R^{1/6}$, $Y=GXG$, $T=\operatorname{Tr}Y^3>0$, and $\rho=Y^3/T$, the inherited sandwich calculation gives
+
+$$
+\begin{aligned}
+ &\frac98\operatorname{Tr}(Y^2G L(X)G)\\
+ &\quad-\alpha_R\left[\operatorname{Tr}(Y^3\log Y^3)-T\log T
+                    -\operatorname{Tr}(Y^3\log D_R)\right]
+ =T\Delta_R(\rho).
+ \tag{291.4}
+\end{aligned}
+$$
+
+Thus neither the energy nor entropy is halved. Every faithful density occurs at $T=1$ with $X=D_R^{-1/6}\rho^{1/3}D_R^{-1/6}$.
+

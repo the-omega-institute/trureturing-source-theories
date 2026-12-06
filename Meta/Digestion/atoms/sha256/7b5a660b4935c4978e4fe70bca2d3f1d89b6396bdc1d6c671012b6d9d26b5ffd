@@ -1,0 +1,6 @@
+## 296. Exact comparison with the earlier warm-tracial theorem
+
+[Theorem 21.1 of the cubic rank-two and unequal-temperature volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#21-the-full-physical-inequality-at-sufficiently-large-finite-ratios) concerns the negative-sign two-mode system with one exactly tracial mode, root odds $(R,1)$ in its ordering, and actual cap $3\log R$. It proves the original inequality for every complex positive definite observable at every sufficiently large finite $R$, with equality exactly for positive scalars; it extends to all positive semidefinite observables and is strict on the nonzero singular face. Either placement of the tracial mode is allowed. Its Corollary 23.2 supplies the sufficient bound $\log R\ge10^{21}$.
+
+For one tracial warm mode and the negative sign, that theorem is stronger than our compact sign statement: it allows spectra, rank and scale to vary with $R$, including approach to the moving Gibbs state. Theorem 294.1 fixes a faithful compactum, while permitting any fixed finite warm tuple and all signs, and additionally identifies its sharp logarithmic minimum. It supplies no cutoff uniform over all densities or over varying warm tuples. There is no conflict with Gibbs equality: $D_R$ approaches a singular density and eventually leaves every fixed faithful compactum.
+

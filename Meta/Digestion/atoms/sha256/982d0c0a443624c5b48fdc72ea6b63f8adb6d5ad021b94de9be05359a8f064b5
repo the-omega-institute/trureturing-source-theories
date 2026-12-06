@@ -1,0 +1,35 @@
+**theorem 294.1 (fixed finite warm tuple, arbitrary complex frames).** Fix the data of §291 and any nonempty compact set $\mathcal K$ of faithful trace-one densities. There exists a finite $R_0$ such that $\Delta_R(\rho)>0$ for all $\rho\in\mathcal K$ and all $R\ge R_0$. Define
+
+$$
+ \mathcal Z=\mathcal K\cap\{D_W\otimes\sigma:\ \sigma>0,\ \operatorname{Tr}\sigma=1\}.
+$$
+
+If $\mathcal Z\ne\varnothing$, then
+
+$$
+ \lim_{R\to\infty}(\log R)\min_{\rho\in\mathcal K}\Delta_R(\rho)
+ =\frac34\min_{D_W\otimes\sigma\in\mathcal Z}S(\sigma)>0.
+ \tag{294.1}
+$$
+
+The entropy minimum is attained, and each minimizing product state, held fixed as $R$ varies, attains this leading coefficient. If $\mathcal Z=\varnothing$, then
+
+$$
+ \min_{\rho\in\mathcal K}\Delta_R(\rho)\longrightarrow
+ \min_{\rho\in\mathcal K}E_W(\rho)>0.
+ \tag{294.2}
+$$
+
+Proof. The functions $E_W,H$ are continuous on $\mathcal K$, and $H$ is bounded. Lemma 292.1 gives uniform convergence $\Delta_R\to E_W$. Lemma 293.1 identifies its zero set, which is closed and compact. If it is empty, uniform convergence proves (294.2).
+
+Otherwise compactness and faithfulness give an attained positive minimum of $S(\sigma)$ on $\mathcal Z$. Evaluate $\Delta_R$ at a minimizing product $\rho_*$: its warm energy is zero and its $H$ equals the negative minimizing entropy. Since $(\log R)B_R\to0$ uniformly, this gives the required limsup in (294.1).
+
+Choose actual minimizers $\rho_R\in\mathcal K$. The preceding comparison and (292.1) force $E_W(\rho_R)\to0$. Along a sequence realizing the liminf, extract a convergent subsequence with limit $\rho_\infty\in\mathcal Z$. On it,
+
+$$
+ (\log R)\Delta_R(\rho_R)
+ =(\log R)E_W(\rho_R)-\tfrac34g(R)H(\rho_R)+o(1).
+$$
+
+The first term is nonnegative. The remaining limit is $\tfrac34S(\sigma_\infty)$, at least the displayed entropy minimum. This proves the liminf and the limit. In either case the minimum is eventually strictly positive, proving the uniform sign. The constant family $\rho_*$ proves attainment at the leading order; no exact finite-$R$ minimizer is asserted. In the original observable, it is realized by $X_R=D_R^{-1/6}\rho_*^{1/3}D_R^{-1/6}$ with $T=1$. $\square$
+

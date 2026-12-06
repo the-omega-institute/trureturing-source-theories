@@ -1,0 +1,47 @@
+**lemma 292.1 (uniform tail expansion).** Let $\rho_W=\operatorname{Tr}_c\rho$, and set
+
+$$
+\begin{aligned}
+ w&=\operatorname{Tr}\rho(I_W\otimes|0\rangle\langle0|),\qquad
+ H(\rho)=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho_W\log D_W,\\
+ M_{23}&=\operatorname{Tr}(\rho^{2/3}J_c\rho^{1/3}J_c^\ast),\qquad
+ M_{13}=\operatorname{Tr}(\rho^{1/3}J_c\rho^{2/3}J_c^\ast).
+\end{aligned}
+$$
+
+For every density, including singular ones, the exact identity is
+
+$$
+\begin{aligned}
+ \Delta_R(\rho)&=E_W(\rho)-\alpha_R H(\rho)+B_R(\rho),\\
+ B_R(\rho)&=\frac94\left[\frac{R^3}{1+R^3}-g(R)\right]w
+       +\frac94\frac{1-w}{1+R^3}
+       -\gamma_R(R^2M_{23}+RM_{13})
+       -\alpha_R\log(1+R^{-3}),\\
+ \sup_\rho|B_R(\rho)|&\le\frac{12}{R},\qquad
+ \sup_\rho\frac{|B_R(\rho)|}{\alpha_R}\longrightarrow0.
+ \tag{292.1}
+\end{aligned}
+$$
+
+Proof. The actual cold Gibbs field gives
+
+$$
+ D_{\rm rel}(\rho\Vert D_R)=H(\rho)+3(\log R)w+\log(1+R^{-3}).
+$$
+
+Subtracting $3\alpha_R(\log R)w=\tfrac94g(R)w$ from the affine cold energy proves the identity. Each mixed trace is a squared Hilbert–Schmidt norm. Schatten Hölder and $\|J_c\|\le1$ bound it above by one: for example use exponents $3/2,3$ on $\rho^{2/3}$ and $J_c\rho^{1/3}J_c^\ast$. Hence $0\le M_{23},M_{13}\le1$. Direct algebra gives
+
+$$
+ 0\le\frac{R^3}{1+R^3}-g(R)\le1-g(R)=\frac{R+2}{R^2+R+1}<\frac2R.
+$$
+
+Using $\alpha_R\le1/2$ and $\log(1+R^{-3})\le R^{-3}$, we obtain
+
+$$
+ |B_R|\le\frac94\left(\frac3R+\frac1{R^2}+\frac1{R^3}\right)+\frac1{2R^3}<\frac{12}{R}
+ \quad(R\ge16).
+$$
+
+Finally $\alpha_R\log R\to3/4$, so $R^{-1}=o(\alpha_R)$. No spectral lower bound or restriction on complex frames was used for this remainder. $\square$
+

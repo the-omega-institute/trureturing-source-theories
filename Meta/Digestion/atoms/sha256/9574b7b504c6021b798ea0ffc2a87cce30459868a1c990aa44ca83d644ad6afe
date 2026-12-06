@@ -1,0 +1,2 @@
+**Permanent source contract.** This volume uses `generic-v1`. Once published, its header and existing chapters are append-only: revisions and corrections begin after the final append anchor and retain the earlier numbering and bytes. This is ordinary mathematical reference material; the results below have not been verified by the Lean kernel, and formal status belongs to the main repository's ledger.
+
