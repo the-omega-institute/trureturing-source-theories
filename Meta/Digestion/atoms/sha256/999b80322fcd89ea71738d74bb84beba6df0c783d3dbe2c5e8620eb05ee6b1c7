@@ -1,0 +1,45 @@
+**Theorem 491.1 (signed drift of the actual binary record).** In Definition 486.1 let $\Pi$ be any environmental orthogonal projection, put $F=I_R\otimes\Pi$, $S=\sqrt\sigma$, and set
+
+$$
+t=\operatorname{Tr}F(\rho-Y),\qquad
+\delta=e/2-t\ge0,\qquad
+K=FS(I-F),\qquad \gamma=\|K\|_2^2.
+\tag{491.1}
+$$
+
+Let $T_\Pi$ make the actual binary record
+
+$$
+T_\Pi(X)=\operatorname{Tr}(\Pi X)|+\rangle\langle+|
++\operatorname{Tr}((I-\Pi)X)|-\rangle\langle-|,
+\tag{491.2}
+$$
+
+and let $F_T=I_R\otimes|+\rangle\langle+|$. With the actual $Y_T$ from (486.2),
+
+$$
+\begin{aligned}
+\operatorname{Tr}F_T(\rho_T-Y_T)&=t-j,\\
+j&=\operatorname{Tr}WKK^\dagger-\operatorname{Tr}WK^\dagger K,
+\qquad |j|\le\operatorname{osc}(B)\gamma.
+\end{aligned}
+\tag{491.3}
+$$
+
+In addition to $0\le\Delta_T\le\Delta$ and exact retained marginals,
+
+$$
+\begin{aligned}
+e_T&\ge2|t-j|,\\
+e_T&\ge e-2\delta-2\max\{j,0\}
+\ge e-2\delta-2\operatorname{osc}(B)\gamma.
+\end{aligned}
+\tag{491.4}
+$$
+
+**Proof.** The two measurement effects sum to the identity, so (491.2) is CPTP and Proposition 486.2 applies. The first reference block is $Q_+=\operatorname{Tr}_E(F\sigma F)$, and its recomputed benchmark trace is $\operatorname{Tr}BQ_+=\operatorname{Tr}WF\sigma F$. The source trace is $\operatorname{Tr}F\rho$. Meanwhile $\operatorname{Tr}FY=\operatorname{Tr}WSFS$.
+
+In the decomposition $F\oplus(I-F)$ write $S=\begin{pmatrix}A&K\\K^\dagger&D\end{pmatrix}$. The diagonal blocks of $F\sigma F$ are $A^2+KK^\dagger,0$, and those of $SFS$ are $A^2,K^\dagger K$. Since $W$ commutes with $F$, it is block diagonal in this decomposition. Their $W$-weighted trace difference is precisely $j$, proving the signed equality. The two positive operators $KK^\dagger,K^\dagger K$ have equal trace $\gamma$, so both $W$ expectations lie in $[\lambda_{\min}(B)\gamma,\lambda_{\max}(B)\gamma]$. Subtracting gives the oscillation bound.
+
+Both residuals have trace zero. The Helstrom variational formula gives $\delta\ge0$ and $e_T/2\ge|t-j|$, hence also $e_T\ge e-2\delta-2j$. Replacing $j$ by its positive part and then by its oscillation upper bound proves (491.4). $\square$
+

@@ -1,0 +1,58 @@
+**Corollary 490.1 (explicit conditional dimension bounds).** Suppose the actual source has $\Delta>0$ and
+
+$$
+e^2>(6+\eta)\Delta,\qquad \eta>0,
+\qquad a_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}>0.
+\tag{490.1}
+$$
+
+Choose $b\ge0$, $a>0$ with $b+a<a_\eta$. Define the effective cut rank by
+
+$$
+r_b=\min\left\{\operatorname{rank}F:
+F\le\mathbf1_{(0,\infty)}(\rho-Y),\quad
+2\operatorname{Tr}F(\rho-Y)\ge e-b\sqrt\Delta\right\}.
+\tag{490.2}
+$$
+
+The minimum is over orthogonal projections; it exists and satisfies $1\le r_b\le r_0\le\operatorname{rank}\rho$. Put
+
+$$
+\begin{aligned}
+n_a&=\max\left\{0,
+\left\lceil\frac{8\sqrt{sLr_b}}{\pi a\sqrt\Delta}-\frac12\right\rceil\right\},\\
+m_a&=\max\left\{1,
+\left\lceil\frac1{\pi^2}
+\left[\log_+\!\left(\frac{48\sqrt{sLr_b}}{a\sqrt\Delta}\right)\right]^2\right\rceil\right\},
+\qquad \log_+x=\max\{0,\log x\}.
+\end{aligned}
+\tag{490.3}
+$$
+
+There is a polynomial record of dimension at most $d_Rr_b(n_a+1)+1$, and there is a resolvent record of dimension at most $d_Rr_b(2m_a+2)+1$, each satisfying
+
+$$
+0<\Delta_T\le\Delta,
+\qquad e_T>\sqrt{(6+\eta/2)\Delta},
+\qquad e_T^2/\Delta_T>6+\eta/2.
+\tag{490.4}
+$$
+
+**Proof.** For a trace-zero Hermitian matrix, its positive spectral projection measures half the unhalved trace norm. Its positive subspace has dimension at most $\operatorname{rank}\rho$: otherwise that subspace meets $\ker\rho$ nontrivially, where $\rho-Y$ has nonpositive quadratic form. The full positive projection is admissible in (490.2). The lower bound $e-b\sqrt\Delta>0$ follows from (490.1) and $b<a_\eta<\sqrt{6+\eta}$, so a minimizing projection has positive rank.
+
+For such a projection put $\delta_F=e/2-\operatorname{Tr}F(\rho-Y)$, so $2\delta_F\le b\sqrt\Delta$. The same proofs as (487.6) and (489.3) give respectively
+
+$$
+\begin{aligned}
+e_T&\ge e-2\delta_F-\frac{8\sqrt{sLr_b}}{\pi(n+1/2)},\\
+e_T&\ge e-2\delta_F-48\sqrt{sLr_b}\,e^{-\pi\sqrt m}.
+\end{aligned}
+\tag{490.5}
+$$
+
+The integer choices (490.3) make the respective final term at most $a\sqrt\Delta$. Thus $e_T\ge e-(b+a)\sqrt\Delta>\sqrt{6+\eta/2}\sqrt\Delta$. Proposition 486.2 gives $\Delta_T\le\Delta$; its equality statement rules out $\Delta_T=0$ because $e_T>0$. This proves (490.4) with the actual denominator. $\square$
+
+For $b=0$ this uses the full positive rank. One may instead choose an effective cut carrying all but $b\sqrt\Delta/2$ of its positive mass. At a fixed loss scale the degree depends on $\sqrt{sLr_b/\Delta}$, while the number of resolvent scales depends on $1+\log_+^2(48\sqrt{sLr_b/\Delta}/a)$. The environmental dimension still multiplies that count by $d_Rr_b$; control of the ratio $sLr_b/\Delta$ alone does not give a uniform dimension bound if $d_Rr_b$ diverges.
+
+There is no quantitative floor assumption on $\sigma$, $P$ or $Q$. This does not remove the displayed likelihood dependence: on the physical retained carrier $L\le\|P\|_\infty/\lambda_{\min}(Q)\le1/\lambda_{\min}(Q)$. A retained floor is a sufficient way to bound $L$, not a hidden hypothesis eliminating it. Also $s\le1$ may be used for a weaker bound. A uniform dimension conclusion follows, for example, if $d_Rr_b$ and $sLr_b/\Delta$ are uniformly bounded with fixed $a,b,\eta$. Simultaneous small loss, growing effective rank and uncontrolled likelihood remain outside that conclusion. For the original retained-qubit question take $d_R=2$. The corollary is conditional on a strict source; it produces no strict above-six seed and supplies no quantitative source-recovery guarantee for the decoder (486.4).
+

@@ -1,0 +1,92 @@
+**Proposition 494.1 (favorable drift under genuine recomputation).** Order coordinates as $(R0E0,R0E1,R1E0,R1E1)$ and let
+
+$$
+S_0=\begin{pmatrix}2&0&0&1\\0&2&0&0\\0&0&2&0\\1&0&0&2\end{pmatrix},
+\quad \sigma=S_0^2/18,\quad B=\operatorname{diag}(1/2,3/2),
+\quad W=B\otimes I_E,
+$$
+
+$$
+Y=S_0WS_0/18,\qquad
+\rho=Y+\frac{|R1E0\rangle\langle R1E0|-|R0E1\rangle\langle R0E1|}{18}.
+\tag{494.1}
+$$
+
+These are faithful densities with the actual marginals $Q=I_R/2$ and $P=\operatorname{diag}(1/4,3/4)$, so $B$ really is $Q^{-1/2}PQ^{-1/2}$. For $F=I_R\otimes|E0\rangle\langle E0|$,
+
+$$
+e=1/9,\quad t=1/18,\quad\delta=0,
+\quad\gamma=1/18,\quad j=-1/18,
+\quad [\sigma,W]\ne0,\quad[\sigma,F]\ne0.
+\tag{494.2}
+$$
+
+After the actual binary environment record, using the same coordinate order with $E$ replaced by its flag,
+
+$$
+\begin{aligned}
+\sigma_T&=\frac1{36}\operatorname{diag}(10,8,8,10),\\
+\rho_T&=\frac1{36}\operatorname{diag}(7,2,14,13),\\
+Y_T&=\frac1{36}\operatorname{diag}(5,4,12,15),\\
+\rho_T-Y_T&=\frac1{18}\operatorname{diag}(1,-1,1,-1),
+\qquad e_T=2/9=2e.
+\end{aligned}
+\tag{494.3}
+$$
+
+Both actual losses are strictly positive, $\Delta_T\le\Delta$, and the actual squared score increases by at least a factor four. This example lies below strict above-six and has no such seed implication.
+
+**Proof.** Independent multiplication gives
+
+$$
+S_0^2=\begin{pmatrix}5&0&0&4\\0&4&0&0\\0&0&4&0\\4&0&0&5\end{pmatrix},
+\quad
+Y=\frac1{36}\begin{pmatrix}7&0&0&8\\0&4&0&0\\0&0&12&0\\8&0&0&13\end{pmatrix},
+\quad
+\rho=\frac1{36}\begin{pmatrix}7&0&0&8\\0&2&0&0\\0&0&14&0\\8&0&0&13\end{pmatrix}.
+\tag{494.4}
+$$
+
+In particular $\operatorname{Tr}S_0^2=18$, which fixes the denominator. All three densities have trace one. The eigenvalues of $S_0$ are $1,2,2,3$, so its positive square root relation is $\sqrt\sigma=S_0/\sqrt{18}$ and $\lambda_{\min}(\sigma)=1/18$. The nontrivial block of $\rho$ has determinant $27/36^2>0$ and eigenvalues $(10\pm\sqrt{73})/36$; its other eigenvalues are $1/18,7/18$. Hence $\rho$ is faithful, with minimum eigenvalue $(10-\sqrt{73})/36>0$. Partial traces of (494.4) give exactly the stated $P,Q$. The uncorrected retained diagonal of $Y$ is $(11/36,25/36)$; it is not the source marginal.
+
+The residual before recording is $\operatorname{diag}(0,-1,1,0)/18$. Thus $F$ measures all its positive mass, even though it also includes a zero residual coordinate. Since $FS(I-F)$ has its single nonzero matrix entry $1/\sqrt{18}$ from coordinate $4$ to coordinate $1$, $\gamma=1/18$ and $j=(1/2-3/2)/18=-1/18$. The reference entry $\sigma_{14}=2/9$ links distinct $W$ eigenvalues and opposite $F$ sectors, proving both noncommutations.
+
+Recording the environment erases this off-diagonal entry and gives the first two matrices in (494.3). Each reference block is diagonal on $R$, so the actual benchmark diagonal is exactly $W_T\sigma_T$, yielding its displayed four entries. The first-flag signed expectation is $1/9=t-j=e_T/2$, so the flag test attains the output trace norm. For completeness the effective pair is
+
+$$
+\rho_E=\operatorname{diag}(7/12,5/12),\qquad
+\tau_E=\operatorname{diag}(17/36,19/36),
+\quad \|\rho_E-\tau_E\|_1=2/9.
+\tag{494.5}
+$$
+
+The diagonal output also permits an exact expression for the true denominator:
+
+$$
+\Delta_T=D(\rho_T\Vert Y_T)
+=\frac{7\log(7/5)+2\log(1/2)+14\log(7/6)+13\log(13/15)}{36}>0.
+\tag{494.6}
+$$
+
+The identity follows either by expanding the three diagonal entropies or from Proposition 493.1 applied to the recorded reference; strict positivity follows because the two faithful densities differ. Data processing gives $\Delta\ge\Delta_T>0$. With $\lambda_\pm=(10\pm\sqrt{73})/36$, the original true denominator is independently
+
+$$
+\begin{aligned}
+\Delta={}&\lambda_+\log\lambda_++\lambda_-\log\lambda_-
++\frac7{18}\log\frac7{18}
+-\frac12\log\frac12-\frac49\log\frac29\\
+&-\frac14\log\frac12-\frac34\log\frac32.
+\end{aligned}
+\tag{494.7}
+$$
+
+To check this expression, the two eigenvectors of the reference's $(1,4)$ block are $(|1\rangle\pm|4\rangle)/\sqrt2$, with eigenvalues $1/2,1/18$. Their source expectations are respectively $1/2,1/18$; the other reference eigenvalues are both $2/9$. Insert these expectations and the source eigenvalues into $D(\rho\Vert\sigma)$, then subtract $D(P\Vert Q)=\tfrac14\log(1/2)+\tfrac34\log(3/2)$.
+
+It follows exactly that
+
+$$
+\frac{e_T^2/\Delta_T}{e^2/\Delta}=4\frac\Delta{\Delta_T}\ge4.
+$$
+
+Moreover Proposition 493.1 on the output gives $e_T^2\le2\Delta_T$, so $e^2/\Delta\le1/2$ and $e_T^2/\Delta_T\le2$. These rigorous upper bounds already place both scores below six without numerical entropy estimates. $\square$
+

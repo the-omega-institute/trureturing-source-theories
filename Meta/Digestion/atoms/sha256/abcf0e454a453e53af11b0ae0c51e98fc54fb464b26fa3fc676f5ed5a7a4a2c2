@@ -1,0 +1,10 @@
+**Proposition 486.3 (actual Stinespring lift).** The following compression theorems also apply to an arbitrary finite-dimensional channel $\Phi_0:\mathcal B(H)\to\mathcal B(R)$ by first taking its actual Stinespring isometry $V:H\to R\otimes E$ and lifting both input states by $V$.
+
+**Proof.** The lifted partial traces are $P=\Phi_0(\rho)$ and $Q=\Phi_0(\sigma)$. Functional calculus gives $\sqrt{V\sigma V^\dagger}=V\sqrt\sigma V^\dagger$ on the image, zero off it. Hence the lifted return is
+
+$$
+V\sqrt\sigma\,\Phi_0^*(B)\sqrt\sigma V^\dagger,
+$$
+
+the isometric image of the actual original ordinary return. Isometries preserve trace norm, relative entropy, positive spectral rank and $\|\sigma\|_\infty$. Thus $e,\Delta,s$ and the positive-cut ranks used below are the actual lifted values. $\square$
+

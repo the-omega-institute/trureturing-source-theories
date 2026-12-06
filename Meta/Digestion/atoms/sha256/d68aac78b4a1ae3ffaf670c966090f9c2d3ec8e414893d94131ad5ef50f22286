@@ -1,0 +1,4 @@
+**Corollary 492.3 (Commuting retained marginals with singular source).** If $P,Q$ commute, $D(\rho_E\Vert\tau_E)\le\Delta$ and $\|\rho_E-\tau_E\|_1^2\le 2\Delta$, including singular $P$.
+
+**Proof.** Mix $\rho$ with $\varepsilon\sigma$ at fixed $\sigma$. The actual likelihood becomes $(1-\varepsilon)B+\varepsilon I$ on the reference support and the mixed retained marginals still commute. Apply Theorem 492.2 with zero correction. The losses converge by continuity on the two fixed reference supports. The environmental pairs converge, so lower semicontinuity of relative entropy gives the claimed bound. Pinsker gives the norm estimate. $\square$
+

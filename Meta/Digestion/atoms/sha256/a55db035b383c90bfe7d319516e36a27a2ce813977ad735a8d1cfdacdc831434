@@ -1,0 +1,82 @@
+**Theorem 487.2 (polynomial compression of an arbitrary signed cut).** In Definition 486.1 let $F$ be any orthogonal projection of rank $r\ge1$ on $R\otimes E$ and let $n\ge0$ be an integer. There is an environmental CPTP map $T$ with
+
+$$
+\dim E_T\le d_Rr(n+1)+1
+\tag{487.3}
+$$
+
+and an output projection $F_T$ such that (486.3)–(486.4) hold and
+
+$$
+\operatorname{Tr}F_T(\rho_T-Y_T)
+\ge\operatorname{Tr}F(\rho-Y)-E_n(F),
+\tag{487.4}
+$$
+
+where one can take the smaller of
+
+$$
+E_n(F)=\min\left\{
+\frac{4\sqrt{sLr}}{\pi(n+1/2)},\quad
+\frac{2\operatorname{osc}(B)\sqrt{sr\,\operatorname{Tr}(F\sigma)}}
+{\pi(n+1/2)}\right\}.
+\tag{487.5}
+$$
+
+In particular, if $F$ is the positive spectral projection of $\rho-Y$,
+
+$$
+e_T\ge e-\frac{8\sqrt{sLr}}{\pi(n+1/2)}.
+\tag{487.6}
+$$
+
+**Proof.** Choose an orthonormal basis $f_1,\ldots,f_r$ of $\operatorname{ran}F$. In a fixed orthonormal retained basis write each $\sigma^jf_i$, $0\le j\le n$, as a sum of $d_R$ retained basis vectors tensored with environmental coefficients. Let $K\subseteq E$ be the span of all these coefficients. Then $\dim K\le d_Rr(n+1)$. Let $H$ be its orthogonal projection and $J=I_R\otimes H$. Every $f_i$ belongs to $R\otimes K$, so $F\le J$.
+
+Take $E_T=K\oplus\mathbb C|\perp\rangle$ and
+
+$$
+T(X)=HXH\big|_K\ \oplus\
+\operatorname{Tr}((I-H)X)|\perp\rangle\langle\perp|.
+\tag{487.7}
+$$
+
+An inclusion of $K$ into the kept output and the Kraus operators $|\perp\rangle\langle u|$, for an orthonormal basis $u$ of $K^\perp$, exhibit complete positivity and completeness. Thus this is literally an environment-only CPTP record. The flag can be omitted if $K=E$. Proposition 486.2 gives the exact retained marginals and entropy statements; no reference block-diagonality before this record was assumed.
+
+The kept reference block is $A=J\sigma J|_{R\otimes K}$. The discarded reference block is $\operatorname{Tr}_E((I-J)\sigma(I-J))$ on $R$, tensored with the flag. Consequently the kept block of the actual recomputed $Y_T$ is
+
+$$
+\sqrt A(B\otimes I_K)\sqrt A.
+\tag{487.8}
+$$
+
+Let $F_T$ be $F$ embedded in this block, zero on the flag. Its source expectation is exactly $\operatorname{Tr}F\rho$.
+
+For $0\le j\le n$, induction gives $A^jf_i=\sigma^jf_i$: at each induction step $\sigma^{j+1}f_i$ is still in $R\otimes K$. Thus $p(A)F=p(\sigma)F$ for every polynomial of degree at most $n$. Both positive spectra lie in $[0,s]$. Apply Lemma 487.1 to $p(t)=\sqrt s\,p_n(t/s)$ and embed the kept operators back into $R\otimes E$. With $U=\sqrt A F$, $V=\sqrt\sigma F$, one obtains
+
+$$
+\|U-V\|_2\le2\varepsilon_n\sqrt{sr},
+\qquad \|U\|_2^2=\|V\|_2^2
+=\omega:=\operatorname{Tr}(F\sigma).
+\tag{487.9}
+$$
+
+For the equality use $F\le J$ and $\operatorname{Tr}FA=\operatorname{Tr}F\sigma$. The squared norms of $W^{1/2}U,W^{1/2}V$ are respectively $\operatorname{Tr}F_TY_T$ and $\operatorname{Tr}FY$, each at most one by actual normalization. Therefore
+
+$$
+\left|\operatorname{Tr}F_TY_T-\operatorname{Tr}FY\right|
+\le(\|W^{1/2}U\|_2+\|W^{1/2}V\|_2)
+\|W^{1/2}(U-V)\|_2
+\le4\varepsilon_n\sqrt{sLr}.
+\tag{487.10}
+$$
+
+For the second bound subtract the scalar $cI$ from $W$, where $c$ is the midpoint of the extreme eigenvalues of $B$. The scalar quadratic terms cancel by (487.9), while $\|W-cI\|_\infty=\operatorname{osc}(B)/2$. Expanding the difference of quadratic forms and applying Hilbert–Schmidt Cauchy–Schwarz bounds its absolute value by
+
+$$
+\frac{\operatorname{osc}(B)}2(\|U\|_2+\|V\|_2)\|U-V\|_2
+\le2\varepsilon_n\operatorname{osc}(B)\sqrt{sr\omega}.
+\tag{487.11}
+$$
+
+This proves (487.4)–(487.5). The Hermitian difference $\rho-Y$ has trace zero, so its positive spectral projection measures $e/2$. For the output difference, the variational formula gives $e_T/2\ge\operatorname{Tr}F_T(\rho_T-Y_T)$. Multiply (487.4) by two to obtain (487.6). $\square$
+

@@ -1,0 +1,19 @@
+**Proposition 492.1 (the exact effective environmental pair).** For any $B\ge0$ of Definition 486.1 define
+
+$$
+\rho_E=\operatorname{Tr}_R\rho,\qquad
+\tau_E=\operatorname{Tr}_R(W^{1/2}\sigma W^{1/2}).
+\tag{492.1}
+$$
+
+Then $\tau_E$ is a density, and also equals $\operatorname{Tr}_R(W\sigma)$; the latter expression is interpreted by the partial-trace cyclic identity, not as positivity of $W\sigma$. For every environmental effect $0\le\Pi\le I$, its actual binary-record flag test has expectation
+
+$$
+\operatorname{Tr}\Pi(\rho_E-\tau_E).
+\tag{492.2}
+$$
+
+For (491.1) the original sign deficit is $e/2-\operatorname{Tr}\Pi(\rho_E-Y_E)$ with $Y_E=\operatorname{Tr}_R Y$. Optimizing the flag probability can leave a positive original sign deficit. Its maximum over all such effects and binary records is $\|\rho_E-\tau_E\|_1/2$, attained by the positive spectral projection. The full compressed trace norm may be larger than twice this particular flag expectation.
+
+**Proof.** Positivity follows from the first expression, and its trace is $\operatorname{Tr}QB=1$. Testing the partial trace against an arbitrary environmental operator and cycling the two $W^{1/2}$ factors proves the second expression. For an effect $\Pi$, the first output reference block is $Q_+=\operatorname{Tr}_E((I_R\otimes\sqrt\Pi)\sigma(I_R\otimes\sqrt\Pi))$. Its recomputed return trace is $\operatorname{Tr}BQ_+=\operatorname{Tr}\Pi\tau_E$. Subtract the source flag probability and use the trace-zero Hermitian variational formula. The projection maximizer is among these admissible effects. This test reads the flag alone and discards retained-system information, which explains the final limitation. $\square$
+

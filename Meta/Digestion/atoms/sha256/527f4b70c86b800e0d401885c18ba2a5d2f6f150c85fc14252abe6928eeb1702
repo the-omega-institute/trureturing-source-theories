@@ -1,0 +1,100 @@
+**Theorem 492.2 (flag entropy, including singular joint references).** Assume $B>0$ on $R=\operatorname{supp}Q$, with no uniform lower eigenvalue bound. Put
+
+$$
+\kappa_{\rm out}=D(P\Vert Q)-\operatorname{Tr}P\log B\ge0.
+\tag{492.3}
+$$
+
+Then, on the actual effective environmental support,
+
+$$
+\begin{aligned}
+\operatorname{supp}\rho_E&\subseteq\operatorname{supp}\tau_E,
+\\
+D(\rho_E\Vert\tau_E)&\le\Delta+\kappa_{\rm out},
+\\
+\|\rho_E-\tau_E\|_1^2&\le2(\Delta+\kappa_{\rm out}).
+\end{aligned}
+\tag{492.4}
+$$
+
+If $P,Q$ commute and are faithful on this common retained support, $\kappa_{\rm out}=0$. Thus four times the square of the optimized flag expectation in Proposition 492.1 is at most $2\Delta$. This bounds that flag test; it does not bound the full $e_T$ of a quantum retained-system-plus-flag record.
+
+**Proof.** First verify the supports. If $b_-,b_+>0$ are the extreme eigenvalues of $B$, partial-trace cyclicity and positivity imply
+
+$$
+b_-\sigma_E\le\tau_E\le b_+\sigma_E,
+\qquad \sigma_E=\operatorname{Tr}_R\sigma.
+\tag{492.5}
+$$
+
+For example, each environmental vector tests $B$ against the positive retained matrix obtained from $\sigma$ by that vector. Thus $\operatorname{supp}\tau_E=\operatorname{supp}\sigma_E$. Also $\rho\le c\sigma$ for finite $c$, so $\rho_E\le c\sigma_E$. Restrict $E$ to $E_{\rm eff}=\operatorname{supp}\sigma_E$, of dimension $q\ge1$. Both joint states are supported on $R\otimes E_{\rm eff}$; $\tau_E$ is strictly positive there. The joint reference can still be singular.
+
+For any Hermitian $H$ on $E_{\rm eff}$ the Gibbs variational inequality and Golden–Thompson give
+
+$$
+D(\rho\Vert\sigma)-\operatorname{Tr}P\log B
+\ge\operatorname{Tr}\rho_EH-\log\operatorname{Tr}\tau_Ee^H.
+\tag{492.6}
+$$
+
+To justify this even when the joint reference is singular, let $D_0=\dim(R\otimes E_{\rm eff})$ and $\sigma_\varepsilon=(\sigma+\varepsilon I)/(1+\varepsilon D_0)>0$. Apply Gibbs with the Hermitian perturbation $A=\log B\otimes I+I\otimes H$. The two summands of $A$ commute, so
+
+$$
+\operatorname{Tr}e^{\log\sigma_\varepsilon+A}
+\le\operatorname{Tr}\sigma_\varepsilon e^A
+=\operatorname{Tr}\sigma_\varepsilon(B\otimes e^H).
+$$
+
+Insert this upper bound in the Gibbs inequality and let $\varepsilon\downarrow0$. Supported $\rho$ has $D(\rho\Vert\sigma_\varepsilon)\to D(\rho\Vert\sigma)$, and the last partition trace tends to the positive number $\operatorname{Tr}\tau_Ee^H$. This proves (492.6) without taking a logarithm of $\sigma$ outside its support.
+
+A single-copy supremum of the right side of (492.6) is not, in general, the quantum relative entropy of a noncommuting pair. The following tensor-power argument supplies the missing step. Apply (492.6) to $\rho^{\otimes n},\sigma^{\otimes n},B^{\otimes n}$, allowing an arbitrary Hermitian $H$ on $E_{\rm eff}^{\otimes n}$. Its left side is
+
+$$
+nC,\qquad C=D(\rho\Vert\sigma)-\operatorname{Tr}P\log B
+=\Delta+\kappa_{\rm out}.
+$$
+
+Let $\alpha=\rho_E$, $\beta=\tau_E$, and pinch $\alpha^{\otimes n}$ by the spectral projections of $\beta^{\otimes n}$, obtaining $\bar\alpha_n$. If $v_n$ is their number, then $v_n\le(n+1)^{q-1}$: the $q$ eigenvalue multiplicities are determined by the first $q-1$ counts. The pinching inequality is
+
+$$
+\alpha^{\otimes n}\le v_n\bar\alpha_n.
+\tag{492.7}
+$$
+
+Indeed for orthogonal projections $P_j$ summing to the identity, Cauchy–Schwarz gives $\|\sqrt\omega\sum_jP_jz\|^2\le v_n\sum_j\|\sqrt\omega P_jz\|^2$ for every vector $z$. Operator monotonicity of the logarithm, with restriction or positive regularization on zero eigenvalues, now gives
+
+$$
+\begin{aligned}
+nD(\alpha\Vert\beta)-D(\bar\alpha_n\Vert\beta^{\otimes n})
+&=D(\alpha^{\otimes n}\Vert\bar\alpha_n)\\
+&\le\log v_n.
+\end{aligned}
+\tag{492.8}
+$$
+
+The identity uses that $\log\bar\alpha_n$ and $\log\beta^{\otimes n}$ are block diagonal for the pinching, so their expectations are unchanged by it. For $u>0$ take
+
+$$
+H_u=\log(\bar\alpha_n+uI)-\log\beta^{\otimes n}.
+$$
+
+The two matrices in this expression commute. Consequently $\operatorname{Tr}\beta^{\otimes n}e^{H_u}=1+u q^n$, and $\operatorname{Tr}\alpha^{\otimes n}H_u\to D(\bar\alpha_n\Vert\beta^{\otimes n})$ as $u\downarrow0$. Substitute in the $n$-copy version of (492.6) and then use (492.8). It follows that
+
+$$
+nC\ge nD(\alpha\Vert\beta)-\log v_n.
+$$
+
+Divide by $n$ and let $n\to\infty$, using $\log v_n/n\le(q-1)\log(n+1)/n\to0$. This proves the entropy inequality in (492.4). Pinsker in the unhalved convention proves its norm consequence.
+
+Finally, apply Gibbs and Golden–Thompson on the retained carrier with perturbation $\log B$. Since $\operatorname{Tr}QB=1$, one has
+
+$$
+D(P\Vert Q)\ge\operatorname{Tr}P\log B
+-\log\operatorname{Tr}e^{\log Q+\log B}
+\ge\operatorname{Tr}P\log B.
+$$
+
+This proves (492.3). If $P,Q$ commute then $B=PQ^{-1}$ and $\log B=\log P-\log Q$, so the correction is zero. The support and logarithm argument above requires $B>0$ on the retained reference support; no finite entropy assertion of this form for arbitrary singular $B$ is being inferred from $\log B$ on a smaller, possibly non-invariant support. $\square$
+
+

@@ -1,0 +1,52 @@
+**Theorem 489.1 (finite physical record at rational scales).** In Theorem 487.2 replace $n$ by an integer $m\ge1$. There is an environmental CPTP record and a kept projection $F_T$ with
+
+$$
+\dim E_T\le d_Rr(2m+2)+1,
+\qquad
+\operatorname{Tr}F_T(\rho_T-Y_T)
+\ge\operatorname{Tr}F(\rho-Y)-E_m^{\rm rat}(F),
+\tag{489.1}
+$$
+
+where
+
+$$
+E_m^{\rm rat}(F)=\min\left\{
+24\sqrt{sLr}\,e^{-\pi\sqrt m},\quad
+12\operatorname{osc}(B)\sqrt{sr\,\operatorname{Tr}(F\sigma)}
+\,e^{-\pi\sqrt m}\right\}.
+\tag{489.2}
+$$
+
+All exact identities (486.3)–(486.4) hold. For the full positive spectral projection,
+
+$$
+e_T\ge e-48\sqrt{sLr}\,e^{-\pi\sqrt m}.
+\tag{489.3}
+$$
+
+**Proof.** Set $h=\pi/\sqrt m$ and $c_k=s e^{2kh}>0$. Take the environmental span of the coefficient vectors in $f_i$ and in
+
+$$
+u_{ik}=(\sigma+c_kI)^{-1}f_i,
+\qquad 1\le i\le r,\quad -m\le k\le m.
+\tag{489.4}
+$$
+
+These inverses are on the entire physical product carrier; they are well-defined even for singular $\sigma$. There are $2m+2$ vectors per $i$, so its environmental dimension is at most $d_Rr(2m+2)$. Use exactly the CPTP kept-space-plus-flag map (487.7), and again write $A=J\sigma J|_{R\otimes K}$.
+
+Both $f_i$ and $u_{ik}$ belong to $R\otimes K$, and
+
+$$
+(A+c_kI_K)u_{ik}=J(\sigma+c_kI)u_{ik}=f_i.
+$$
+
+Here $I_K$ denotes the identity of the kept joint carrier $R\otimes K$. Positivity makes $A+c_kI_K$ invertible, so the original and compressed resolvents agree on every $f_i$. Since $A(A+c_kI_K)^{-1}=I_K-c_k(A+c_kI_K)^{-1}$, the two scaled approximants $\sqrt s\,r_m(A/s)F$ and $\sqrt s\,r_m(\sigma/s)F$ agree exactly. Lemma 488.1 and the triangle inequality give
+
+$$
+\|(\sqrt A-\sqrt\sigma)F\|_2
+\le12\sqrt{sr}\,e^{-\pi\sqrt m}.
+$$
+
+The equal-norm identity in (487.9), actual normalization of both benchmarks, and the scalar cancellation in (487.11) continue to hold. Repeating their two quadratic-form estimates gives (489.2). The source term is still exact, and the trace-norm variational formula doubles the signed-test error, giving the constant $48$ in (489.3). $\square$
+

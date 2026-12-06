@@ -1983,3 +1983,698 @@ For equal priors the likelihood-ratio threshold is zero, so each limiting condit
 For this source/return pair, partial trace gives $x$ under both hypotheses, so the retained experiment has optimal error exactly $1/2$. The same ordinary decoder returns $\Gamma$ from this common output. The nondegenerate risk in (485.6) concerns precisely the signal lost on that compression. It coexists with bounded $N\Delta_\eta$ and the strictly positive source-dependent correction baseline. It neither refutes the ordinary-return estimate nor changes the separate decoder-only hypotheses of §481.
 
 ## 追加锚（本行以下为增补区）
+
+## 486. Appendix: signed physical compression with the actual ordinary return
+
+This append continues §485 of *Ordinary Petz marginal noise and boundary testing, continuation VI* at Theory revision `340f8ed506f2bdfe5c55952575c5016e26096714`. Sections 487–490 construct polynomial and resolvent environment records for a signed ordinary-return test, including their exact dimension and entropy-loss budgets. Sections 491–492 compute the binary-record drift and prove a supported entropy bound for its optimized flag test. Section 493 separates the exact reference-commutation sector, where coefficient two already holds. Section 494 gives a faithful rational example with favorable drift. No earlier statement or byte is amended.
+
+**Definition 486.1 (physical pair, norms, loss and recomputed label).** Use Definition 391.1 and Proposition 474.2, with the tensor factors displayed in the order $R\otimes E$ instead of $E\otimes R$. Let $\rho,\sigma$ be finite-dimensional densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Restrict $R$ to $\operatorname{supp}Q$, where
+
+$$
+\begin{aligned}
+P&=\operatorname{Tr}_E\rho,& Q&=\operatorname{Tr}_E\sigma,
+&B&=Q^{-1/2}PQ^{-1/2},\\
+W&=B\otimes I_E,&Y&=\sqrt\sigma W\sqrt\sigma,
+&\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),\\
+e&=\|\rho-Y\|_1,&s&=\|\sigma\|_\infty>0,
+&d_R&=\dim R.
+\end{aligned}
+\tag{486.1}
+$$
+
+These states are supported on this physical product carrier: positivity and the zero marginal on $\ker Q$ imply that both joint states vanish there. All logarithms are natural, all inverse powers are support inverses, and $\|\cdot\|_1$ is unhalved. Thus the testing distance of §§467 and 479 is $h(U,V)=\|U-V\|_1/2$, and the actual squared trace score is $e^2/\Delta$ only when $\Delta>0$. Write $L=\|B\|_\infty$ and $\operatorname{osc}(B)=\lambda_{\max}(B)-\lambda_{\min}(B)$ on this retained carrier, including zero eigenvalues if $P$ is singular. In particular $L>0$.
+
+For an environmental CPTP map $T:E\to E_T$, put $\mathcal C=\mathrm{id}_R\otimes T$ and define
+
+$$
+\begin{aligned}
+\rho_T&=\mathcal C(\rho),&\sigma_T&=\mathcal C(\sigma),
+&W_T&=B\otimes I_{E_T},\\
+Y_T&=\sqrt{\sigma_T}W_T\sqrt{\sigma_T},
+&e_T&=\|\rho_T-Y_T\|_1,
+&\Delta_T&=D(\rho_T\Vert\sigma_T)-D(P\Vert Q).
+\end{aligned}
+\tag{486.2}
+$$
+
+Here $P,Q,B$ are the actual retained data after compression as well. The benchmark is the recomputation $Y_T$, which can differ from $\mathcal C(Y)$. No positive definiteness of $B$ is assumed until Theorem 492.2.
+
+**Proposition 486.2 (exact physical and ordinary-decoder identities).** For every such $T$ and every joint input operator $X$,
+
+$$
+\operatorname{Tr}_{E_T}\mathcal C(X)=\operatorname{Tr}_E X,
+\quad \operatorname{Tr}Y=\operatorname{Tr}Y_T=1,
+\quad 0\le\Delta_T\le\Delta,
+\quad a:=\Delta-\Delta_T
+=D(\rho\Vert\sigma)-D(\rho_T\Vert\sigma_T).
+\tag{486.3}
+$$
+
+The same supported ordinary decoder as in Proposition 474.2 satisfies
+
+$$
+\begin{aligned}
+\mathcal R_{\sigma,\mathcal C}(X)
+&=\sqrt\sigma\,\mathcal C^*
+   (\sigma_T^{-1/2}X\sigma_T^{-1/2})\sqrt\sigma,\\
+\mathcal R_{\sigma,\mathcal C}(\sigma_T)&=\sigma,
+\qquad \mathcal R_{\sigma,\mathcal C}(Y_T)=Y.
+\end{aligned}
+\tag{486.4}
+$$
+
+It is CPTP on $\operatorname{supp}\sigma_T$, with a CPTP completion on its orthogonal complement. Also, $\Delta_T=0$ implies $\rho_T=Y_T$.
+
+**Proof.** If $V_\ell:E\to E_T$ are Kraus operators of $T$, then $\sum_\ell V_\ell^\dagger V_\ell=I_E$. Taking partial traces, or testing against every operator on $R$, proves the first identity for all $X$. The two benchmark traces are $\operatorname{Tr}QB=\operatorname{Tr}P=1$. Support containment survives a CP map, since $\rho\le c\sigma$ for some finite $c$. Apply relative-entropy data processing first to $\mathcal C$, then to the output retained partial trace. This gives all entropy assertions in (486.3).
+
+Let $\Pi_\sigma,\Pi_T$ be the reference support projections. Every Kraus operator $A_\ell=I_R\otimes V_\ell$ satisfies $A_\ell\Pi_\sigma=\Pi_TA_\ell\Pi_\sigma$: this follows from positivity of the sum defining $\mathcal C(\sigma)$. The decoder is CP, and for $X$ supported on $\Pi_T$ its trace is
+
+$$
+\operatorname{Tr}\sigma_T\sigma_T^{-1/2}X\sigma_T^{-1/2}
+=\operatorname{Tr}X.
+$$
+
+Its ambient completion adds $\operatorname{Tr}((I-\Pi_T)X)\omega$ for a fixed input density $\omega$. Substitution of $Y_T$ into the supported formula inserts $\Pi_TW_T\Pi_T$. The Kraus support identity removes both projections between the outside $\sqrt\sigma$ factors. Since $\mathcal C^*(W_T)=W$, this gives the second identity of (486.4); the same calculation with identities instead of $B$ gives the first. Finally equality in relative-entropy data processing for the actual retained partial trace is the finite-dimensional Petz equality theorem, so $\Delta_T=0$ gives its ordinary recovery $\rho_T=Y_T$. This uses exactly the equality theorem already invoked in Proposition 421.2. $\square$
+
+**Proposition 486.3 (actual Stinespring lift).** The following compression theorems also apply to an arbitrary finite-dimensional channel $\Phi_0:\mathcal B(H)\to\mathcal B(R)$ by first taking its actual Stinespring isometry $V:H\to R\otimes E$ and lifting both input states by $V$.
+
+**Proof.** The lifted partial traces are $P=\Phi_0(\rho)$ and $Q=\Phi_0(\sigma)$. Functional calculus gives $\sqrt{V\sigma V^\dagger}=V\sqrt\sigma V^\dagger$ on the image, zero off it. Hence the lifted return is
+
+$$
+V\sqrt\sigma\,\Phi_0^*(B)\sqrt\sigma V^\dagger,
+$$
+
+the isometric image of the actual original ordinary return. Isometries preserve trace norm, relative entropy, positive spectral rank and $\|\sigma\|_\infty$. Thus $e,\Delta,s$ and the positive-cut ranks used below are the actual lifted values. $\square$
+
+## 487. Polynomial approximation and a signed compression theorem
+
+**Lemma 487.1 (uniform square-root polynomial with its constant).** For every integer $n\ge0$ there is a real polynomial $p_n$ of degree at most $n$ with
+
+$$
+\sup_{0\le t\le1}|\sqrt t-p_n(t)|
+\le\varepsilon_n:=\frac1{\pi(n+1/2)}.
+\tag{487.1}
+$$
+
+**Proof.** With $T_j(\cos\theta)=\cos(j\theta)$, direct cosine integration of $\cos(\theta/2)$ on $[0,\pi]$ gives
+
+$$
+\sqrt t=\frac2\pi+
+\sum_{j=1}^\infty
+\frac{(-1)^{j+1}}{\pi(j^2-1/4)}T_j(2t-1).
+\tag{487.2}
+$$
+
+Indeed $\sqrt{(1+\cos\theta)/2}=\cos(\theta/2)$ there. The constant coefficient is $\pi^{-1}\int_0^\pi\cos(\theta/2)d\theta=2/\pi$; for $j\ge1$, the coefficient is $(2/\pi)\int_0^\pi\cos(\theta/2)\cos(j\theta)d\theta$, the displayed value. The coefficients are absolutely summable, so their series is uniformly convergent. Fourier uniqueness for the continuous even periodic extension identifies it with the function, including its endpoints. Truncate after $n$. Since $|T_j|\le1$ on $[-1,1]$ and
+
+$$
+\sum_{j=n+1}^\infty\frac1{j^2-1/4}
+=\sum_{j=n+1}^\infty
+\left(\frac1{j-1/2}-\frac1{j+1/2}\right)
+=\frac1{n+1/2},
+$$
+
+the tail has the claimed bound. $\square$
+
+**Theorem 487.2 (polynomial compression of an arbitrary signed cut).** In Definition 486.1 let $F$ be any orthogonal projection of rank $r\ge1$ on $R\otimes E$ and let $n\ge0$ be an integer. There is an environmental CPTP map $T$ with
+
+$$
+\dim E_T\le d_Rr(n+1)+1
+\tag{487.3}
+$$
+
+and an output projection $F_T$ such that (486.3)–(486.4) hold and
+
+$$
+\operatorname{Tr}F_T(\rho_T-Y_T)
+\ge\operatorname{Tr}F(\rho-Y)-E_n(F),
+\tag{487.4}
+$$
+
+where one can take the smaller of
+
+$$
+E_n(F)=\min\left\{
+\frac{4\sqrt{sLr}}{\pi(n+1/2)},\quad
+\frac{2\operatorname{osc}(B)\sqrt{sr\,\operatorname{Tr}(F\sigma)}}
+{\pi(n+1/2)}\right\}.
+\tag{487.5}
+$$
+
+In particular, if $F$ is the positive spectral projection of $\rho-Y$,
+
+$$
+e_T\ge e-\frac{8\sqrt{sLr}}{\pi(n+1/2)}.
+\tag{487.6}
+$$
+
+**Proof.** Choose an orthonormal basis $f_1,\ldots,f_r$ of $\operatorname{ran}F$. In a fixed orthonormal retained basis write each $\sigma^jf_i$, $0\le j\le n$, as a sum of $d_R$ retained basis vectors tensored with environmental coefficients. Let $K\subseteq E$ be the span of all these coefficients. Then $\dim K\le d_Rr(n+1)$. Let $H$ be its orthogonal projection and $J=I_R\otimes H$. Every $f_i$ belongs to $R\otimes K$, so $F\le J$.
+
+Take $E_T=K\oplus\mathbb C|\perp\rangle$ and
+
+$$
+T(X)=HXH\big|_K\ \oplus\
+\operatorname{Tr}((I-H)X)|\perp\rangle\langle\perp|.
+\tag{487.7}
+$$
+
+An inclusion of $K$ into the kept output and the Kraus operators $|\perp\rangle\langle u|$, for an orthonormal basis $u$ of $K^\perp$, exhibit complete positivity and completeness. Thus this is literally an environment-only CPTP record. The flag can be omitted if $K=E$. Proposition 486.2 gives the exact retained marginals and entropy statements; no reference block-diagonality before this record was assumed.
+
+The kept reference block is $A=J\sigma J|_{R\otimes K}$. The discarded reference block is $\operatorname{Tr}_E((I-J)\sigma(I-J))$ on $R$, tensored with the flag. Consequently the kept block of the actual recomputed $Y_T$ is
+
+$$
+\sqrt A(B\otimes I_K)\sqrt A.
+\tag{487.8}
+$$
+
+Let $F_T$ be $F$ embedded in this block, zero on the flag. Its source expectation is exactly $\operatorname{Tr}F\rho$.
+
+For $0\le j\le n$, induction gives $A^jf_i=\sigma^jf_i$: at each induction step $\sigma^{j+1}f_i$ is still in $R\otimes K$. Thus $p(A)F=p(\sigma)F$ for every polynomial of degree at most $n$. Both positive spectra lie in $[0,s]$. Apply Lemma 487.1 to $p(t)=\sqrt s\,p_n(t/s)$ and embed the kept operators back into $R\otimes E$. With $U=\sqrt A F$, $V=\sqrt\sigma F$, one obtains
+
+$$
+\|U-V\|_2\le2\varepsilon_n\sqrt{sr},
+\qquad \|U\|_2^2=\|V\|_2^2
+=\omega:=\operatorname{Tr}(F\sigma).
+\tag{487.9}
+$$
+
+For the equality use $F\le J$ and $\operatorname{Tr}FA=\operatorname{Tr}F\sigma$. The squared norms of $W^{1/2}U,W^{1/2}V$ are respectively $\operatorname{Tr}F_TY_T$ and $\operatorname{Tr}FY$, each at most one by actual normalization. Therefore
+
+$$
+\left|\operatorname{Tr}F_TY_T-\operatorname{Tr}FY\right|
+\le(\|W^{1/2}U\|_2+\|W^{1/2}V\|_2)
+\|W^{1/2}(U-V)\|_2
+\le4\varepsilon_n\sqrt{sLr}.
+\tag{487.10}
+$$
+
+For the second bound subtract the scalar $cI$ from $W$, where $c$ is the midpoint of the extreme eigenvalues of $B$. The scalar quadratic terms cancel by (487.9), while $\|W-cI\|_\infty=\operatorname{osc}(B)/2$. Expanding the difference of quadratic forms and applying Hilbert–Schmidt Cauchy–Schwarz bounds its absolute value by
+
+$$
+\frac{\operatorname{osc}(B)}2(\|U\|_2+\|V\|_2)\|U-V\|_2
+\le2\varepsilon_n\operatorname{osc}(B)\sqrt{sr\omega}.
+\tag{487.11}
+$$
+
+This proves (487.4)–(487.5). The Hermitian difference $\rho-Y$ has trace zero, so its positive spectral projection measures $e/2$. For the output difference, the variational formula gives $e_T/2\ge\operatorname{Tr}F_T(\rho_T-Y_T)$. Multiply (487.4) by two to obtain (487.6). $\square$
+
+## 488. A root-exponential rational square-root quadrature
+
+**Lemma 488.1 (uniform rational estimate with explicit constants).** For an integer $m\ge1$ set $h=\pi/\sqrt m$ and
+
+$$
+r_m(t)=\frac{2h}{\pi}\sum_{k=-m}^m
+\frac{t e^{kh}}{t+e^{2kh}}.
+\tag{488.1}
+$$
+
+Then
+
+$$
+\sup_{0\le t\le1}|\sqrt t-r_m(t)|
+\le6e^{-\pi\sqrt m}.
+\tag{488.2}
+$$
+
+**Proof.** The value at $t=0$ is exact. For $t>0$, put $\theta=\tfrac12\log t$ and
+
+$$
+g_t(x)=\frac{t e^x}{t+e^{2x}}
+=\frac{\sqrt t}{2}\operatorname{sech}(x-\theta).
+$$
+
+Substitution $u=e^x/\sqrt t$ gives
+
+$$
+\frac2\pi\int_{\mathbb R}g_t(x)\,dx
+=\frac{2\sqrt t}{\pi}\int_0^\infty\frac{du}{1+u^2}
+=\sqrt t.
+\tag{488.3}
+$$
+
+In the Fourier convention $\widehat f(\xi)=\int f(x)e^{-i\xi x}dx$,
+
+$$
+\widehat{\operatorname{sech}}(\xi)
+=\pi\operatorname{sech}(\pi\xi/2).
+\tag{488.4}
+$$
+
+Here is a direct derivation of its constant. For $\xi\ge0$ integrate $e^{-i\xi z}/\cosh z$ clockwise around a rectangle between imaginary parts $0$ and $-\pi$, then send the vertical sides to infinity. The lower horizontal integral is $e^{-\pi\xi}$ times the upper one; the vertical integrals vanish exponentially. The only pole is $-i\pi/2$, with residue $i e^{-\pi\xi/2}$. Thus $(1+e^{-\pi\xi})\widehat{\operatorname{sech}}(\xi)=2\pi e^{-\pi\xi/2}$. Evenness proves the remaining $\xi$ and gives (488.4).
+
+The periodization of $g_t$ is smooth and absolutely convergent with its derivatives, and its Fourier coefficients decay exponentially by (488.4). Expanding that periodization in its Fourier series and evaluating at zero gives Poisson summation. Consequently the infinite quadrature error is at most
+
+$$
+\begin{aligned}
+\left|\frac{2h}{\pi}\sum_{k\in\mathbb Z}g_t(kh)-\sqrt t\right|
+&\le2\sqrt t\sum_{\ell\ge1}\operatorname{sech}(\pi^2\ell/h)\\
+&\le\frac4{e^{\pi^2/h}-1}.
+\end{aligned}
+\tag{488.5}
+$$
+
+The shift by $\theta$ affects only unit-modulus Fourier factors, so this bound is uniform even as $t\downarrow0$. For $0\le t\le1$, $g_t(kh)\le e^{-|k|h}$: for $k\ge0$ use the denominator $e^{2kh}$, and for $k\le0$ use the denominator $t$ when $t>0$. The two omitted tails therefore satisfy
+
+$$
+\frac{2h}{\pi}\sum_{|k|>m}g_t(kh)
+\le\frac{4h}{\pi}\frac{e^{-mh}}{e^h-1}
+\le\frac4\pi e^{-mh}.
+\tag{488.6}
+$$
+
+With $a=\pi\sqrt m=mh=\pi^2/h\ge\pi$, the sum of (488.5) and (488.6) is bounded by
+
+$$
+\left(\frac4{1-e^{-\pi}}+\frac4\pi\right)e^{-a}
+<6e^{-a}.
+$$
+
+For example $\pi>3$ and $e^3>20$ bound the parenthesis by $80/19+4/3<6$. This proves the uniform estimate, with no positive lower cutoff on $t$. $\square$
+
+## 489. Resolvent compression of the same signed cut
+
+**Theorem 489.1 (finite physical record at rational scales).** In Theorem 487.2 replace $n$ by an integer $m\ge1$. There is an environmental CPTP record and a kept projection $F_T$ with
+
+$$
+\dim E_T\le d_Rr(2m+2)+1,
+\qquad
+\operatorname{Tr}F_T(\rho_T-Y_T)
+\ge\operatorname{Tr}F(\rho-Y)-E_m^{\rm rat}(F),
+\tag{489.1}
+$$
+
+where
+
+$$
+E_m^{\rm rat}(F)=\min\left\{
+24\sqrt{sLr}\,e^{-\pi\sqrt m},\quad
+12\operatorname{osc}(B)\sqrt{sr\,\operatorname{Tr}(F\sigma)}
+\,e^{-\pi\sqrt m}\right\}.
+\tag{489.2}
+$$
+
+All exact identities (486.3)–(486.4) hold. For the full positive spectral projection,
+
+$$
+e_T\ge e-48\sqrt{sLr}\,e^{-\pi\sqrt m}.
+\tag{489.3}
+$$
+
+**Proof.** Set $h=\pi/\sqrt m$ and $c_k=s e^{2kh}>0$. Take the environmental span of the coefficient vectors in $f_i$ and in
+
+$$
+u_{ik}=(\sigma+c_kI)^{-1}f_i,
+\qquad 1\le i\le r,\quad -m\le k\le m.
+\tag{489.4}
+$$
+
+These inverses are on the entire physical product carrier; they are well-defined even for singular $\sigma$. There are $2m+2$ vectors per $i$, so its environmental dimension is at most $d_Rr(2m+2)$. Use exactly the CPTP kept-space-plus-flag map (487.7), and again write $A=J\sigma J|_{R\otimes K}$.
+
+Both $f_i$ and $u_{ik}$ belong to $R\otimes K$, and
+
+$$
+(A+c_kI_K)u_{ik}=J(\sigma+c_kI)u_{ik}=f_i.
+$$
+
+Here $I_K$ denotes the identity of the kept joint carrier $R\otimes K$. Positivity makes $A+c_kI_K$ invertible, so the original and compressed resolvents agree on every $f_i$. Since $A(A+c_kI_K)^{-1}=I_K-c_k(A+c_kI_K)^{-1}$, the two scaled approximants $\sqrt s\,r_m(A/s)F$ and $\sqrt s\,r_m(\sigma/s)F$ agree exactly. Lemma 488.1 and the triangle inequality give
+
+$$
+\|(\sqrt A-\sqrt\sigma)F\|_2
+\le12\sqrt{sr}\,e^{-\pi\sqrt m}.
+$$
+
+The equal-norm identity in (487.9), actual normalization of both benchmarks, and the scalar cancellation in (487.11) continue to hold. Repeating their two quadratic-form estimates gives (489.2). The source term is still exact, and the trace-norm variational formula doubles the signed-test error, giving the constant $48$ in (489.3). $\square$
+
+## 490. Effective positive-cut rank and dimension at a strict score
+
+**Corollary 490.1 (explicit conditional dimension bounds).** Suppose the actual source has $\Delta>0$ and
+
+$$
+e^2>(6+\eta)\Delta,\qquad \eta>0,
+\qquad a_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}>0.
+\tag{490.1}
+$$
+
+Choose $b\ge0$, $a>0$ with $b+a<a_\eta$. Define the effective cut rank by
+
+$$
+r_b=\min\left\{\operatorname{rank}F:
+F\le\mathbf1_{(0,\infty)}(\rho-Y),\quad
+2\operatorname{Tr}F(\rho-Y)\ge e-b\sqrt\Delta\right\}.
+\tag{490.2}
+$$
+
+The minimum is over orthogonal projections; it exists and satisfies $1\le r_b\le r_0\le\operatorname{rank}\rho$. Put
+
+$$
+\begin{aligned}
+n_a&=\max\left\{0,
+\left\lceil\frac{8\sqrt{sLr_b}}{\pi a\sqrt\Delta}-\frac12\right\rceil\right\},\\
+m_a&=\max\left\{1,
+\left\lceil\frac1{\pi^2}
+\left[\log_+\!\left(\frac{48\sqrt{sLr_b}}{a\sqrt\Delta}\right)\right]^2\right\rceil\right\},
+\qquad \log_+x=\max\{0,\log x\}.
+\end{aligned}
+\tag{490.3}
+$$
+
+There is a polynomial record of dimension at most $d_Rr_b(n_a+1)+1$, and there is a resolvent record of dimension at most $d_Rr_b(2m_a+2)+1$, each satisfying
+
+$$
+0<\Delta_T\le\Delta,
+\qquad e_T>\sqrt{(6+\eta/2)\Delta},
+\qquad e_T^2/\Delta_T>6+\eta/2.
+\tag{490.4}
+$$
+
+**Proof.** For a trace-zero Hermitian matrix, its positive spectral projection measures half the unhalved trace norm. Its positive subspace has dimension at most $\operatorname{rank}\rho$: otherwise that subspace meets $\ker\rho$ nontrivially, where $\rho-Y$ has nonpositive quadratic form. The full positive projection is admissible in (490.2). The lower bound $e-b\sqrt\Delta>0$ follows from (490.1) and $b<a_\eta<\sqrt{6+\eta}$, so a minimizing projection has positive rank.
+
+For such a projection put $\delta_F=e/2-\operatorname{Tr}F(\rho-Y)$, so $2\delta_F\le b\sqrt\Delta$. The same proofs as (487.6) and (489.3) give respectively
+
+$$
+\begin{aligned}
+e_T&\ge e-2\delta_F-\frac{8\sqrt{sLr_b}}{\pi(n+1/2)},\\
+e_T&\ge e-2\delta_F-48\sqrt{sLr_b}\,e^{-\pi\sqrt m}.
+\end{aligned}
+\tag{490.5}
+$$
+
+The integer choices (490.3) make the respective final term at most $a\sqrt\Delta$. Thus $e_T\ge e-(b+a)\sqrt\Delta>\sqrt{6+\eta/2}\sqrt\Delta$. Proposition 486.2 gives $\Delta_T\le\Delta$; its equality statement rules out $\Delta_T=0$ because $e_T>0$. This proves (490.4) with the actual denominator. $\square$
+
+For $b=0$ this uses the full positive rank. One may instead choose an effective cut carrying all but $b\sqrt\Delta/2$ of its positive mass. At a fixed loss scale the degree depends on $\sqrt{sLr_b/\Delta}$, while the number of resolvent scales depends on $1+\log_+^2(48\sqrt{sLr_b/\Delta}/a)$. The environmental dimension still multiplies that count by $d_Rr_b$; control of the ratio $sLr_b/\Delta$ alone does not give a uniform dimension bound if $d_Rr_b$ diverges.
+
+There is no quantitative floor assumption on $\sigma$, $P$ or $Q$. This does not remove the displayed likelihood dependence: on the physical retained carrier $L\le\|P\|_\infty/\lambda_{\min}(Q)\le1/\lambda_{\min}(Q)$. A retained floor is a sufficient way to bound $L$, not a hidden hypothesis eliminating it. Also $s\le1$ may be used for a weaker bound. A uniform dimension conclusion follows, for example, if $d_Rr_b$ and $sLr_b/\Delta$ are uniformly bounded with fixed $a,b,\eta$. Simultaneous small loss, growing effective rank and uncontrolled likelihood remain outside that conclusion. For the original retained-qubit question take $d_R=2$. The corollary is conditional on a strict source; it produces no strict above-six seed and supplies no quantitative source-recovery guarantee for the decoder (486.4).
+
+## 491. Exact binary environment drift without reference commutation
+
+**Theorem 491.1 (signed drift of the actual binary record).** In Definition 486.1 let $\Pi$ be any environmental orthogonal projection, put $F=I_R\otimes\Pi$, $S=\sqrt\sigma$, and set
+
+$$
+t=\operatorname{Tr}F(\rho-Y),\qquad
+\delta=e/2-t\ge0,\qquad
+K=FS(I-F),\qquad \gamma=\|K\|_2^2.
+\tag{491.1}
+$$
+
+Let $T_\Pi$ make the actual binary record
+
+$$
+T_\Pi(X)=\operatorname{Tr}(\Pi X)|+\rangle\langle+|
++\operatorname{Tr}((I-\Pi)X)|-\rangle\langle-|,
+\tag{491.2}
+$$
+
+and let $F_T=I_R\otimes|+\rangle\langle+|$. With the actual $Y_T$ from (486.2),
+
+$$
+\begin{aligned}
+\operatorname{Tr}F_T(\rho_T-Y_T)&=t-j,\\
+j&=\operatorname{Tr}WKK^\dagger-\operatorname{Tr}WK^\dagger K,
+\qquad |j|\le\operatorname{osc}(B)\gamma.
+\end{aligned}
+\tag{491.3}
+$$
+
+In addition to $0\le\Delta_T\le\Delta$ and exact retained marginals,
+
+$$
+\begin{aligned}
+e_T&\ge2|t-j|,\\
+e_T&\ge e-2\delta-2\max\{j,0\}
+\ge e-2\delta-2\operatorname{osc}(B)\gamma.
+\end{aligned}
+\tag{491.4}
+$$
+
+**Proof.** The two measurement effects sum to the identity, so (491.2) is CPTP and Proposition 486.2 applies. The first reference block is $Q_+=\operatorname{Tr}_E(F\sigma F)$, and its recomputed benchmark trace is $\operatorname{Tr}BQ_+=\operatorname{Tr}WF\sigma F$. The source trace is $\operatorname{Tr}F\rho$. Meanwhile $\operatorname{Tr}FY=\operatorname{Tr}WSFS$.
+
+In the decomposition $F\oplus(I-F)$ write $S=\begin{pmatrix}A&K\\K^\dagger&D\end{pmatrix}$. The diagonal blocks of $F\sigma F$ are $A^2+KK^\dagger,0$, and those of $SFS$ are $A^2,K^\dagger K$. Since $W$ commutes with $F$, it is block diagonal in this decomposition. Their $W$-weighted trace difference is precisely $j$, proving the signed equality. The two positive operators $KK^\dagger,K^\dagger K$ have equal trace $\gamma$, so both $W$ expectations lie in $[\lambda_{\min}(B)\gamma,\lambda_{\max}(B)\gamma]$. Subtracting gives the oscillation bound.
+
+Both residuals have trace zero. The Helstrom variational formula gives $\delta\ge0$ and $e_T/2\ge|t-j|$, hence also $e_T\ge e-2\delta-2j$. Replacing $j$ by its positive part and then by its oscillation upper bound proves (491.4). $\square$
+
+**Corollary 491.2 (conditional strict-score transfer by two flags).** Under (490.1), if for some projection $\Pi$ and some $0<a<a_\eta$,
+
+$$
+2\delta+2\max\{j,0\}\le a\sqrt\Delta,
+\tag{491.5}
+$$
+
+then the dimension-two environment record has $\Delta_T>0$ and $e_T^2/\Delta_T>6+\eta/2$. In particular a projection $F=I_R\otimes\Pi$ attaining the global Helstrom maximum $\operatorname{Tr}F(\rho-Y)=e/2$, with $j\le0$, preserves at least the original score, provided the original loss is positive and $e>0$.
+
+**Proof.** Inequality (491.4) gives $e_T\ge e-a\sqrt\Delta>\sqrt{6+\eta/2}\sqrt\Delta$. Apply the actual entropy comparison and equality clause of Proposition 486.2 exactly as in Corollary 490.1. In the final case the stronger equality (491.3) gives $e_T\ge e$, so $0<\Delta_T\le\Delta$ proves the score comparison. Existence of such a projection for an arbitrary strict source is not asserted. $\square$
+
+## 492. Optimizing the flag test and its supported entropy bound
+
+**Proposition 492.1 (the exact effective environmental pair).** For any $B\ge0$ of Definition 486.1 define
+
+$$
+\rho_E=\operatorname{Tr}_R\rho,\qquad
+\tau_E=\operatorname{Tr}_R(W^{1/2}\sigma W^{1/2}).
+\tag{492.1}
+$$
+
+Then $\tau_E$ is a density, and also equals $\operatorname{Tr}_R(W\sigma)$; the latter expression is interpreted by the partial-trace cyclic identity, not as positivity of $W\sigma$. For every environmental effect $0\le\Pi\le I$, its actual binary-record flag test has expectation
+
+$$
+\operatorname{Tr}\Pi(\rho_E-\tau_E).
+\tag{492.2}
+$$
+
+For (491.1) the original sign deficit is $e/2-\operatorname{Tr}\Pi(\rho_E-Y_E)$ with $Y_E=\operatorname{Tr}_R Y$. Optimizing the flag probability can leave a positive original sign deficit. Its maximum over all such effects and binary records is $\|\rho_E-\tau_E\|_1/2$, attained by the positive spectral projection. The full compressed trace norm may be larger than twice this particular flag expectation.
+
+**Proof.** Positivity follows from the first expression, and its trace is $\operatorname{Tr}QB=1$. Testing the partial trace against an arbitrary environmental operator and cycling the two $W^{1/2}$ factors proves the second expression. For an effect $\Pi$, the first output reference block is $Q_+=\operatorname{Tr}_E((I_R\otimes\sqrt\Pi)\sigma(I_R\otimes\sqrt\Pi))$. Its recomputed return trace is $\operatorname{Tr}BQ_+=\operatorname{Tr}\Pi\tau_E$. Subtract the source flag probability and use the trace-zero Hermitian variational formula. The projection maximizer is among these admissible effects. This test reads the flag alone and discards retained-system information, which explains the final limitation. $\square$
+
+**Theorem 492.2 (flag entropy, including singular joint references).** Assume $B>0$ on $R=\operatorname{supp}Q$, with no uniform lower eigenvalue bound. Put
+
+$$
+\kappa_{\rm out}=D(P\Vert Q)-\operatorname{Tr}P\log B\ge0.
+\tag{492.3}
+$$
+
+Then, on the actual effective environmental support,
+
+$$
+\begin{aligned}
+\operatorname{supp}\rho_E&\subseteq\operatorname{supp}\tau_E,
+\\
+D(\rho_E\Vert\tau_E)&\le\Delta+\kappa_{\rm out},
+\\
+\|\rho_E-\tau_E\|_1^2&\le2(\Delta+\kappa_{\rm out}).
+\end{aligned}
+\tag{492.4}
+$$
+
+If $P,Q$ commute and are faithful on this common retained support, $\kappa_{\rm out}=0$. Thus four times the square of the optimized flag expectation in Proposition 492.1 is at most $2\Delta$. This bounds that flag test; it does not bound the full $e_T$ of a quantum retained-system-plus-flag record.
+
+**Proof.** First verify the supports. If $b_-,b_+>0$ are the extreme eigenvalues of $B$, partial-trace cyclicity and positivity imply
+
+$$
+b_-\sigma_E\le\tau_E\le b_+\sigma_E,
+\qquad \sigma_E=\operatorname{Tr}_R\sigma.
+\tag{492.5}
+$$
+
+For example, each environmental vector tests $B$ against the positive retained matrix obtained from $\sigma$ by that vector. Thus $\operatorname{supp}\tau_E=\operatorname{supp}\sigma_E$. Also $\rho\le c\sigma$ for finite $c$, so $\rho_E\le c\sigma_E$. Restrict $E$ to $E_{\rm eff}=\operatorname{supp}\sigma_E$, of dimension $q\ge1$. Both joint states are supported on $R\otimes E_{\rm eff}$; $\tau_E$ is strictly positive there. The joint reference can still be singular.
+
+For any Hermitian $H$ on $E_{\rm eff}$ the Gibbs variational inequality and Golden–Thompson give
+
+$$
+D(\rho\Vert\sigma)-\operatorname{Tr}P\log B
+\ge\operatorname{Tr}\rho_EH-\log\operatorname{Tr}\tau_Ee^H.
+\tag{492.6}
+$$
+
+To justify this even when the joint reference is singular, let $D_0=\dim(R\otimes E_{\rm eff})$ and $\sigma_\varepsilon=(\sigma+\varepsilon I)/(1+\varepsilon D_0)>0$. Apply Gibbs with the Hermitian perturbation $A=\log B\otimes I+I\otimes H$. The two summands of $A$ commute, so
+
+$$
+\operatorname{Tr}e^{\log\sigma_\varepsilon+A}
+\le\operatorname{Tr}\sigma_\varepsilon e^A
+=\operatorname{Tr}\sigma_\varepsilon(B\otimes e^H).
+$$
+
+Insert this upper bound in the Gibbs inequality and let $\varepsilon\downarrow0$. Supported $\rho$ has $D(\rho\Vert\sigma_\varepsilon)\to D(\rho\Vert\sigma)$, and the last partition trace tends to the positive number $\operatorname{Tr}\tau_Ee^H$. This proves (492.6) without taking a logarithm of $\sigma$ outside its support.
+
+A single-copy supremum of the right side of (492.6) is not, in general, the quantum relative entropy of a noncommuting pair. The following tensor-power argument supplies the missing step. Apply (492.6) to $\rho^{\otimes n},\sigma^{\otimes n},B^{\otimes n}$, allowing an arbitrary Hermitian $H$ on $E_{\rm eff}^{\otimes n}$. Its left side is
+
+$$
+nC,\qquad C=D(\rho\Vert\sigma)-\operatorname{Tr}P\log B
+=\Delta+\kappa_{\rm out}.
+$$
+
+Let $\alpha=\rho_E$, $\beta=\tau_E$, and pinch $\alpha^{\otimes n}$ by the spectral projections of $\beta^{\otimes n}$, obtaining $\bar\alpha_n$. If $v_n$ is their number, then $v_n\le(n+1)^{q-1}$: the $q$ eigenvalue multiplicities are determined by the first $q-1$ counts. The pinching inequality is
+
+$$
+\alpha^{\otimes n}\le v_n\bar\alpha_n.
+\tag{492.7}
+$$
+
+Indeed for orthogonal projections $P_j$ summing to the identity, Cauchy–Schwarz gives $\|\sqrt\omega\sum_jP_jz\|^2\le v_n\sum_j\|\sqrt\omega P_jz\|^2$ for every vector $z$. Operator monotonicity of the logarithm, with restriction or positive regularization on zero eigenvalues, now gives
+
+$$
+\begin{aligned}
+nD(\alpha\Vert\beta)-D(\bar\alpha_n\Vert\beta^{\otimes n})
+&=D(\alpha^{\otimes n}\Vert\bar\alpha_n)\\
+&\le\log v_n.
+\end{aligned}
+\tag{492.8}
+$$
+
+The identity uses that $\log\bar\alpha_n$ and $\log\beta^{\otimes n}$ are block diagonal for the pinching, so their expectations are unchanged by it. For $u>0$ take
+
+$$
+H_u=\log(\bar\alpha_n+uI)-\log\beta^{\otimes n}.
+$$
+
+The two matrices in this expression commute. Consequently $\operatorname{Tr}\beta^{\otimes n}e^{H_u}=1+u q^n$, and $\operatorname{Tr}\alpha^{\otimes n}H_u\to D(\bar\alpha_n\Vert\beta^{\otimes n})$ as $u\downarrow0$. Substitute in the $n$-copy version of (492.6) and then use (492.8). It follows that
+
+$$
+nC\ge nD(\alpha\Vert\beta)-\log v_n.
+$$
+
+Divide by $n$ and let $n\to\infty$, using $\log v_n/n\le(q-1)\log(n+1)/n\to0$. This proves the entropy inequality in (492.4). Pinsker in the unhalved convention proves its norm consequence.
+
+Finally, apply Gibbs and Golden–Thompson on the retained carrier with perturbation $\log B$. Since $\operatorname{Tr}QB=1$, one has
+
+$$
+D(P\Vert Q)\ge\operatorname{Tr}P\log B
+-\log\operatorname{Tr}e^{\log Q+\log B}
+\ge\operatorname{Tr}P\log B.
+$$
+
+This proves (492.3). If $P,Q$ commute then $B=PQ^{-1}$ and $\log B=\log P-\log Q$, so the correction is zero. The support and logarithm argument above requires $B>0$ on the retained reference support; no finite entropy assertion of this form for arbitrary singular $B$ is being inferred from $\log B$ on a smaller, possibly non-invariant support. $\square$
+
+
+**Corollary 492.3 (Commuting retained marginals with singular source).** If $P,Q$ commute, $D(\rho_E\Vert\tau_E)\le\Delta$ and $\|\rho_E-\tau_E\|_1^2\le 2\Delta$, including singular $P$.
+
+**Proof.** Mix $\rho$ with $\varepsilon\sigma$ at fixed $\sigma$. The actual likelihood becomes $(1-\varepsilon)B+\varepsilon I$ on the reference support and the mixed retained marginals still commute. Apply Theorem 492.2 with zero correction. The losses converge by continuity on the two fixed reference supports. The environmental pairs converge, so lower semicontinuity of relative entropy gives the claimed bound. Pinsker gives the norm estimate. $\square$
+
+## 493. The exact reference-commutation sector already has coefficient two
+
+**Proposition 493.1 (commutation gives the actual entropy identity).** In Definition 486.1, allow singular $B$ and assume $[\sigma,W]=0$. Then $[Q,B]=0$, $[P,Q]=0$ and
+
+$$
+D(\rho\Vert Y)=\Delta,\qquad e^2\le2\Delta.
+\tag{493.1}
+$$
+
+Thus this exact commutation sector contains no positive-loss source with actual squared trace score greater than two, in particular no strict above-six source.
+
+**Proof.** Partial trace of $\sigma W=W\sigma$ gives $QB=BQ$. Since $P=\sqrt Q B\sqrt Q$, it follows that $P=QB$ and $P,Q$ commute. Let $G=\operatorname{supp}B=\operatorname{supp}P$ on the retained carrier. Positivity and the source marginal imply $\rho$ is supported on $G\otimes E$. The joint reference commutes with this projection and with $W$. Therefore on $\operatorname{supp}\sigma\cap(G\otimes E)$ the product $Y=\sigma W$ is strictly positive and
+
+$$
+\log Y=\log\sigma+\log W.
+$$
+
+This space contains $\operatorname{supp}\rho$, so every entropy in (493.1) is well-defined and finite. The simultaneous retained logarithms give $\operatorname{Tr}\rho\log W=\operatorname{Tr}P\log B=D(P\Vert Q)$. Substitution proves the identity; Pinsker gives the bound. No logarithm is evaluated on $\ker B$. $\square$
+
+The hypotheses of Theorems 487.2, 489.1 and 491.1 do not impose this commutation. A score-preserving statement restricted to $[\sigma,W]=0$ would be vacuous as a localization mechanism for a strict above-six seed. Commuting retained marginals alone only give the flag-test statement in Theorem 492.2 and are not identified with this full commutation hypothesis.
+
+## 494. An independently recomputed faithful rational drift example
+
+**Proposition 494.1 (favorable drift under genuine recomputation).** Order coordinates as $(R0E0,R0E1,R1E0,R1E1)$ and let
+
+$$
+S_0=\begin{pmatrix}2&0&0&1\\0&2&0&0\\0&0&2&0\\1&0&0&2\end{pmatrix},
+\quad \sigma=S_0^2/18,\quad B=\operatorname{diag}(1/2,3/2),
+\quad W=B\otimes I_E,
+$$
+
+$$
+Y=S_0WS_0/18,\qquad
+\rho=Y+\frac{|R1E0\rangle\langle R1E0|-|R0E1\rangle\langle R0E1|}{18}.
+\tag{494.1}
+$$
+
+These are faithful densities with the actual marginals $Q=I_R/2$ and $P=\operatorname{diag}(1/4,3/4)$, so $B$ really is $Q^{-1/2}PQ^{-1/2}$. For $F=I_R\otimes|E0\rangle\langle E0|$,
+
+$$
+e=1/9,\quad t=1/18,\quad\delta=0,
+\quad\gamma=1/18,\quad j=-1/18,
+\quad [\sigma,W]\ne0,\quad[\sigma,F]\ne0.
+\tag{494.2}
+$$
+
+After the actual binary environment record, using the same coordinate order with $E$ replaced by its flag,
+
+$$
+\begin{aligned}
+\sigma_T&=\frac1{36}\operatorname{diag}(10,8,8,10),\\
+\rho_T&=\frac1{36}\operatorname{diag}(7,2,14,13),\\
+Y_T&=\frac1{36}\operatorname{diag}(5,4,12,15),\\
+\rho_T-Y_T&=\frac1{18}\operatorname{diag}(1,-1,1,-1),
+\qquad e_T=2/9=2e.
+\end{aligned}
+\tag{494.3}
+$$
+
+Both actual losses are strictly positive, $\Delta_T\le\Delta$, and the actual squared score increases by at least a factor four. This example lies below strict above-six and has no such seed implication.
+
+**Proof.** Independent multiplication gives
+
+$$
+S_0^2=\begin{pmatrix}5&0&0&4\\0&4&0&0\\0&0&4&0\\4&0&0&5\end{pmatrix},
+\quad
+Y=\frac1{36}\begin{pmatrix}7&0&0&8\\0&4&0&0\\0&0&12&0\\8&0&0&13\end{pmatrix},
+\quad
+\rho=\frac1{36}\begin{pmatrix}7&0&0&8\\0&2&0&0\\0&0&14&0\\8&0&0&13\end{pmatrix}.
+\tag{494.4}
+$$
+
+In particular $\operatorname{Tr}S_0^2=18$, which fixes the denominator. All three densities have trace one. The eigenvalues of $S_0$ are $1,2,2,3$, so its positive square root relation is $\sqrt\sigma=S_0/\sqrt{18}$ and $\lambda_{\min}(\sigma)=1/18$. The nontrivial block of $\rho$ has determinant $27/36^2>0$ and eigenvalues $(10\pm\sqrt{73})/36$; its other eigenvalues are $1/18,7/18$. Hence $\rho$ is faithful, with minimum eigenvalue $(10-\sqrt{73})/36>0$. Partial traces of (494.4) give exactly the stated $P,Q$. The uncorrected retained diagonal of $Y$ is $(11/36,25/36)$; it is not the source marginal.
+
+The residual before recording is $\operatorname{diag}(0,-1,1,0)/18$. Thus $F$ measures all its positive mass, even though it also includes a zero residual coordinate. Since $FS(I-F)$ has its single nonzero matrix entry $1/\sqrt{18}$ from coordinate $4$ to coordinate $1$, $\gamma=1/18$ and $j=(1/2-3/2)/18=-1/18$. The reference entry $\sigma_{14}=2/9$ links distinct $W$ eigenvalues and opposite $F$ sectors, proving both noncommutations.
+
+Recording the environment erases this off-diagonal entry and gives the first two matrices in (494.3). Each reference block is diagonal on $R$, so the actual benchmark diagonal is exactly $W_T\sigma_T$, yielding its displayed four entries. The first-flag signed expectation is $1/9=t-j=e_T/2$, so the flag test attains the output trace norm. For completeness the effective pair is
+
+$$
+\rho_E=\operatorname{diag}(7/12,5/12),\qquad
+\tau_E=\operatorname{diag}(17/36,19/36),
+\quad \|\rho_E-\tau_E\|_1=2/9.
+\tag{494.5}
+$$
+
+The diagonal output also permits an exact expression for the true denominator:
+
+$$
+\Delta_T=D(\rho_T\Vert Y_T)
+=\frac{7\log(7/5)+2\log(1/2)+14\log(7/6)+13\log(13/15)}{36}>0.
+\tag{494.6}
+$$
+
+The identity follows either by expanding the three diagonal entropies or from Proposition 493.1 applied to the recorded reference; strict positivity follows because the two faithful densities differ. Data processing gives $\Delta\ge\Delta_T>0$. With $\lambda_\pm=(10\pm\sqrt{73})/36$, the original true denominator is independently
+
+$$
+\begin{aligned}
+\Delta={}&\lambda_+\log\lambda_++\lambda_-\log\lambda_-
++\frac7{18}\log\frac7{18}
+-\frac12\log\frac12-\frac49\log\frac29\\
+&-\frac14\log\frac12-\frac34\log\frac32.
+\end{aligned}
+\tag{494.7}
+$$
+
+To check this expression, the two eigenvectors of the reference's $(1,4)$ block are $(|1\rangle\pm|4\rangle)/\sqrt2$, with eigenvalues $1/2,1/18$. Their source expectations are respectively $1/2,1/18$; the other reference eigenvalues are both $2/9$. Insert these expectations and the source eigenvalues into $D(\rho\Vert\sigma)$, then subtract $D(P\Vert Q)=\tfrac14\log(1/2)+\tfrac34\log(3/2)$.
+
+It follows exactly that
+
+$$
+\frac{e_T^2/\Delta_T}{e^2/\Delta}=4\frac\Delta{\Delta_T}\ge4.
+$$
+
+Moreover Proposition 493.1 on the output gives $e_T^2\le2\Delta_T$, so $e^2/\Delta\le1/2$ and $e_T^2/\Delta_T\le2$. These rigorous upper bounds already place both scores below six without numerical entropy estimates. $\square$
+
+**Corollary 494.2 (arbitrary faithful spectator size, with its floor dependence).** Tensor both states in Proposition 494.1 with any faithful density $\omega$ on an arbitrary finite environment $A$, and use the record $T_\Pi\circ\operatorname{Tr}_A$ on $E\otimes A$. All quantities in (494.2)–(494.7), both retained marginals and the recorded states stay the same. The source and reference remain faithful on the full enlarged product.
+
+**Proof.** The actual likelihood is still $B$, the ordinary return is $Y\otimes\omega$, and the residual is $(\rho-Y)\otimes\omega$. Trace norms multiply by $\operatorname{Tr}\omega=1$, and the common spectator entropy cancels in the loss. With the sign $F\otimes I_A$, the root off-block is $K\otimes\sqrt\omega$, so its Hilbert–Schmidt square and the drift remain unchanged. Tracing out $A$ before recording recovers (494.3). Faithfulness follows by tensoring positive definite matrices. There is no uniform full joint floor in unbounded spectator dimension: the reference floor is $\lambda_{\min}(\omega)/18$, which is at most $1/(18\dim A)$. The retained reference floor stays $1/2$. $\square$
+
+## 495. The same measured experiment on products
+
+**Corollary 495.1 (Finite measured source/return experiment).** Let $F_1,\ldots,F_l$ be effects with sum at most identity, let $r_i=\operatorname{rank}F_i$, and use the complementary effect $F_0=I-\sum_{i=1}^lF_i$. For any $m\ge1$ there is one physical compression of environment dimension at most $d_R(2m+2)\sum_i r_i+1$, and a corresponding output POVM with the same outcome labels. It preserves the source probabilities exactly. If $b,b_T$ are the original and recomputed benchmark probabilities and
+$$
+\epsilon=\min\left\{1,\ 24\sqrt{sL}\,e^{-\pi\sqrt m}\sum_{i=1}^l\sqrt{r_i}\right\},
+$$
+then $\operatorname{TV}(b,b_T)\le\epsilon$ and $\operatorname{TV}(b^{\otimes N},b_T^{\otimes N})\le\sqrt{2N\epsilon}$ for all $N\ge1$. The two measured binary experiments on $N$ copies admit the identity comparison on the common classical labels with this maximum label error in both directions.
+
+**Proof.** Include in the span of Theorem 489.1 the environmental coefficients of a basis of each $\operatorname{ran} F_i$ and of its specified resolvent vectors. On the output keep the same effects on the retained block and complete them with their complement. The adjoint pulls back each effect exactly, including the complement, so all source probabilities agree. In the approximation argument replace the right factor by $\sqrt{F_i}$. It has Hilbert–Schmidt norm at most $\sqrt{r_i}$ and lies in the span on which the rational approximants agree. Thus $|b_i-b_{T,i}|\le 24\sqrt{s Lr_i}e^{-\pi\sqrt m}$. The change in outcome zero is the negative of the sum of the other changes. This proves the one-copy total variation bound. Classical root fidelity is at least $1-\epsilon$ and multiplies on products, so total variation on products is at most $\sqrt{1-(1-\epsilon)^{2N}}\le\sqrt{2N\epsilon}$. The source probabilities still agree exactly. The comparison uses the measured experiments, and for a prior $\pi$ on the benchmark label the optimal Bayes risks differ by at most $\pi\sqrt{2N\epsilon}$. In particular the error vanishes along bounded $N\Delta$ windows whenever $\epsilon=o(\Delta)$. $\square$
+
+## 追加锚（本行以下为增补区）
