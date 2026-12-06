@@ -1,0 +1,33 @@
+## 655. A coherent collapsed reference over a tracial environmental algebra
+
+Fix a faithful retained qubit $P=\begin{pmatrix}p&h\\h&q\end{pmatrix}$ with $p+q=1$ and $0<h<\sqrt{pq}$. A retained diagonal unitary covers any phase of the off-diagonal entry. Use natural logs and the full trace norm. Let $\omega$ be a faithful environmental density and $\mathcal A$ a unital finite-dimensional matrix algebra commuting with it. Then $\varphi(X)=\operatorname{Tr}\omega X$ is a normalized trace on $\mathcal A$. Use Hermitian $U,V$, arbitrary $W$ in $\mathcal A$, and Hermitian $D\in M_2(\mathcal A)$, with $\varphi(U)=\varphi(V)=\varphi(W)=0$ and $\varphi(D_{ij})=0$ for all entries. Tensor identities in retained matrices are suppressed. Put
+$$
+\begin{gathered}
+ B=I+tU,\quad C=tW,\quad F_t=I+tV,\quad
+ M_t=\begin{pmatrix}B&C\\C^*&F_t\end{pmatrix},\quad
+ Q_\tau=\operatorname{diag}(1-\tau,\tau),\\
+ \rho_t=(I_2\otimes\omega)(P+tD),\qquad
+ \sigma_{t,\tau}=(Q_\tau^{1/2}\otimes\omega^{1/2})M_t
+                  (Q_\tau^{1/2}\otimes\omega^{1/2}).
+\end{gathered}
+$$
+For sufficiently small $t$ and $0<\tau<1$ these states are faithful and their actual partial traces are $P,Q_\tau$. The channel is the partial trace over the environment, with Stinespring map $|i,j\rangle\mapsto |i\rangle\otimes|j\rangle$. The ordinary return is
+$$
+ Y_{t,	au}=sqrt{sigma_{t,	au}}igl((Q_	au^{-1/2}P Q_	au^{-1/2})otimes Iigr)sqrt{sigma_{t,	au}}.
+$$
+Cyclicity and (operatorname{Tr}_E sigma_{t,	au}=Q_	au) give (operatorname{Tr}Y_{t,	au}=1). Use (e=|
+ho_t-Y_{t,	au}|_1) and (Delta=D(
+ho_tVertsigma_{t,	au})-D(PVert Q_	au)).
+
+Write $K_P(X)=\int_0^1P^s X P^{1-s}\,ds$ and $\mathcal T_P=K_P^{-1}$, acting on the retained indices. Use $\langle X,Z\rangle=\operatorname{Re}\varphi\operatorname{Tr}_R(X^*Z)$. Define
+$$
+\begin{aligned}
+ A_0&=\operatorname{diag}(U,V),&
+ L&=\begin{pmatrix}U/2&W\\0&V/2\end{pmatrix},&
+ E_1&=D-LP-PL^*,\\
+ \mathcal Q&=\langle D,\mathcal T_P D\rangle-2\langle D,A_0\rangle+
+  \varphi\operatorname{Tr}_R(PA_0^2)+2q\varphi(W^*W),&
+ C_P&=2+4q+4h^2/q=6-4\det(P)/q.
+\end{aligned}
+$$
+

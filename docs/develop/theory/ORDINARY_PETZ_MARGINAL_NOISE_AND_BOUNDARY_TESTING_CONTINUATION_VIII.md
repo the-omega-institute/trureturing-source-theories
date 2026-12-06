@@ -3109,3 +3109,162 @@ Petz constant $C(2)$ remains open.
 [Petz, sufficiency of channels](https://doi.org/10.1093/qmath/39.1.97) · [Yang v2](https://arxiv.org/abs/2609.33815v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 655. A coherent collapsed reference over a tracial environmental algebra
+
+Fix a faithful retained qubit $P=\begin{pmatrix}p&h\\h&q\end{pmatrix}$ with $p+q=1$ and $0<h<\sqrt{pq}$. A retained diagonal unitary covers any phase of the off-diagonal entry. Use natural logs and the full trace norm. Let $\omega$ be a faithful environmental density and $\mathcal A$ a unital finite-dimensional matrix algebra commuting with it. Then $\varphi(X)=\operatorname{Tr}\omega X$ is a normalized trace on $\mathcal A$. Use Hermitian $U,V$, arbitrary $W$ in $\mathcal A$, and Hermitian $D\in M_2(\mathcal A)$, with $\varphi(U)=\varphi(V)=\varphi(W)=0$ and $\varphi(D_{ij})=0$ for all entries. Tensor identities in retained matrices are suppressed. Put
+$$
+\begin{gathered}
+ B=I+tU,\quad C=tW,\quad F_t=I+tV,\quad
+ M_t=\begin{pmatrix}B&C\\C^*&F_t\end{pmatrix},\quad
+ Q_\tau=\operatorname{diag}(1-\tau,\tau),\\
+ \rho_t=(I_2\otimes\omega)(P+tD),\qquad
+ \sigma_{t,\tau}=(Q_\tau^{1/2}\otimes\omega^{1/2})M_t
+                  (Q_\tau^{1/2}\otimes\omega^{1/2}).
+\end{gathered}
+$$
+For sufficiently small $t$ and $0<\tau<1$ these states are faithful and their actual partial traces are $P,Q_\tau$. The channel is the partial trace over the environment, with Stinespring map $|i,j\rangle\mapsto |i\rangle\otimes|j\rangle$. The ordinary return is
+$$
+ Y_{t,	au}=sqrt{sigma_{t,	au}}igl((Q_	au^{-1/2}P Q_	au^{-1/2})otimes Iigr)sqrt{sigma_{t,	au}}.
+$$
+Cyclicity and (operatorname{Tr}_E sigma_{t,	au}=Q_	au) give (operatorname{Tr}Y_{t,	au}=1). Use (e=|
+ho_t-Y_{t,	au}|_1) and (Delta=D(
+ho_tVertsigma_{t,	au})-D(PVert Q_	au)).
+
+Write $K_P(X)=\int_0^1P^s X P^{1-s}\,ds$ and $\mathcal T_P=K_P^{-1}$, acting on the retained indices. Use $\langle X,Z\rangle=\operatorname{Re}\varphi\operatorname{Tr}_R(X^*Z)$. Define
+$$
+\begin{aligned}
+ A_0&=\operatorname{diag}(U,V),&
+ L&=\begin{pmatrix}U/2&W\\0&V/2\end{pmatrix},&
+ E_1&=D-LP-PL^*,\\
+ \mathcal Q&=\langle D,\mathcal T_P D\rangle-2\langle D,A_0\rangle+
+  \varphi\operatorname{Tr}_R(PA_0^2)+2q\varphi(W^*W),&
+ C_P&=2+4q+4h^2/q=6-4\det(P)/q.
+\end{aligned}
+$$
+
+**Theorem 655.1 (Sharp quantum amplification at the collapsed ordinary return).** One has $\mathcal Q\ge0$ and
+$$
+ \bigl(\varphi\operatorname{Tr}_R|E_1|\bigr)^2\le (C_P/2)\mathcal Q.
+\tag{655.1}
+$$
+For $\mathcal Q>0$, the iterated limit as $\tau\downarrow0$ and then $t\to0$ of $e^2/\Delta$ equals $2(\varphi\operatorname{Tr}_R|E_1|)^2/\mathcal Q$. The same conclusion holds on joint paths with $\sqrt{\tau}(1+|\log\tau|)=o(|t|)$. At fixed $P$ the error tends to zero uniformly for bounded coefficient norms and $\mathcal Q$ bounded below by a positive constant, including varying environmental dimensions and faithful $\omega$ without a common spectral floor. The upper value $C_P$ is attained in the limit by the physical family in §658.
+
+To obtain the expansion, use $S_t=F_t-C^*B^{-1}C$ and the triangular factor
+$$
+ K_t=\begin{pmatrix}\sqrt B&B^{-1/2}C\\0&\sqrt{S_t}\end{pmatrix},
+ \qquad K_t^*K_t=M_t .
+$$
+For fixed $t$, the square-root quotient $\sqrt{\sigma_{t,\tau}}(Q_\tau^{-1/2}\otimes I)$ tends to $(I\otimes\sqrt\omega)K_t$. In the entropy difference the terms from $\log\omega$ cancel by the block factorization, and the terms from $\log Q_\tau$ cancel using the actual marginals. The limiting loss is
+$$
+ \Delta_0(t)=\varphi\operatorname{Tr}_R[(P+tD)\log(P+tD)]
+ -\operatorname{Tr}_R(P\log P)
+ -\varphi[(pI+tD_{00})\log B+(qI+tD_{11})\log S_t].
+$$
+
+Here are uniform error bounds for these limits. Put $a=\sqrt{\tau/(1-\tau)}$ and factor out $1-\tau$ and $\omega$ from the reference matrix. In the remaining bracket $\begin{pmatrix}B&aC\\aC^*&a^2F_t\end{pmatrix}$ the low invariant graph $[aG;I]$ solves
+$$
+ BG+C=a^2G(C^*G+F_t).
+$$
+For bounded coefficients, (Gmapsto -B^{-1}C+a^2B^{-1}G(C^*G+F_t)) maps an operator ball of radius a fixed multiple of (|t|) into itself and is a contraction of Lipschitz constant (O(a^2)). The constants depend only on the coefficient norm bounds. Thus (G=O(|t|)) and (G=-B^{-1}C+O(a^2|t|)). Set (H=(I+a^2GG^*)^{-1/2}), (N=(I+a^2G^*G)^{-1/2}). Both are (I+O(a^2t^2)). The unitary graph rotation is
+$$
+ mathcal U=egin{pmatrix}H&aGN\-aG^*H&Nend{pmatrix}.
+$$
+After this rotation the reference bracket is (operatorname{diag}(B_h,a^2S_l)). One obtains (B_h=B+O(a^2t^2)) by compressing against the first column, and
+$$
+ S_l=N(G^*BG+G^*C+C^*G+F_t)N
+    =Nigl(S_t+(G+B^{-1}C)^*B(G+B^{-1}C)igr)N
+    =S_t+O(a^2t^2).
+$$
+Both positive brackets stay in one fixed positive spectral interval. For two matrices bounded below by (b_0 I>0), the resolvent formula for the logarithm gives an operator Lipschitz bound with constant (1/b_0). For the square root, solve (X^{1/2}Z+ZY^{1/2}=X-Y) for (Z=X^{1/2}-Y^{1/2}) using the exponential integral. Its operator norm is at most (|X-Y|/(2sqrt{b_0})).
+
+Write (A_h=HB_h^{1/2}H) and (A_l=NS_l^{1/2}N). These are (B^{1/2}+O(a^2t^2)) and (S_t^{1/2}+O(a^2t^2)). Conjugating the diagonal square roots and dividing the low column by (a), the quotient of the bracket is exactly
+$$
+ egin{pmatrix}
+ A_h+a^3GA_lG^*&-A_hG+aGA_l\
+ -aG^*A_h+a^2A_lG^*& A_l+aG^*A_hG
+ end{pmatrix}.
+$$
+Inserting (G=-B^{-1}C+O(a^2|t|)) proves quotient error (O(a|t|)) relative to (K_t). For the logarithm, the positive interval estimates compare the unrotated brackets with (log B) and (2log a+log S_t) up to (O(a^2t^2)). Also (|mathcal U-I|=O(a|t|)). Conjugating the block logarithm thus incurs (O(a|t|(1+|log a|))). The cancelled scalar (1-	au) contributes only its exact scalar logarithm. Since (omega) commutes with every term, the weighted joint trace of the identity is two, and (
+ho_t) has trace one, these operator bounds give (|Delta-Delta_0(t)|=O(a|t|(1+|log a|))). By multiplying the quotient on the two sides of (P) and using the uniform norm bounds, the collapsed return norm differs from (e) by (O(a|t|)). All constants here can depend on (P) and the four coefficient norm bounds, uniformly over the environmental dimension and base density.
+
+The expansions $K_t=I+tL+O(t^2)$, $\log B=tU-t^2U^2/2+O(|t|^3)$, and $\log S_t=tV-t^2(V^2/2+W^*W)+O(|t|^3)$ give $\Delta_0(t)=t^2\mathcal Q/2+O(|t|^3)$ by the entropy Hessian $\mathcal T_P$. The return norm at the collapsed endpoint is $|t|\varphi\operatorname{Tr}_R|E_1|+O(t^2)$. These errors prove the claimed passage to the positive-loss ratios once (655.1) holds.
+
+## 656. Exact deficit of the joint sign test
+
+**Proposition 656.1 (Noncommuting sign-test deficit).** Put $F=|0\rangle\langle0|$, $\nu=p-\operatorname{Tr}_R(FK_P(F))$, $J=K_P(F)-(FP+PF)/2$, and $Z=D-K_P(A_0)$. Then
+$$
+\begin{aligned}
+ \mathcal Q&=\langle Z,\mathcal T_P Z\rangle+\nu\varphi((U-V)^2)+2q\varphi(W^*W),\\
+ E_1&=Z+J\otimes(U-V)-(|0\rangle\langle1|\otimes W)P
+                         -P(|1\rangle\langle0|\otimes W^*).
+\end{aligned}
+$$
+For a Hermitian $H$, define $C_H=\operatorname{Tr}_R(JH)$, $B_H=(PH)_{10}$, and
+$$
+ \Gamma(H)=\langle H,K_P(H)\rangle+\varphi(C_H^2)/\nu
+                           +(2/q)\varphi(B_H^*B_H).
+$$
+Write $H=I\otimes H_0+X\otimes H_x+Y\otimes H_y+Z_R\otimes H_z$ in the retained Pauli matrices. Set $r=\sqrt{(p-q)^2+4h^2}$, $\theta=r/\operatorname{atanh}r$, and $S=C_P/2$. For every Hermitian involution $H\in M_2(\mathcal A)$,
+$$
+ S-\Gamma(H)=2q\varphi(H_0^2)
+ +(1-\theta+2h^2/q)\varphi(H_y^2)
+ +(2/q)\varphi((hH_x-qH_z)^2).
+\tag{656.1}
+$$
+
+For the completed square use (K_P(I)=P) and self-adjointness to obtain (langle Z,mathcal T_P Z
+angle=langle D,mathcal T_P D
+angle-2langle D,A_0
+angle+langle A_0,K_P(A_0)
+angle). Write (A_0=Iotimes V+Fotimes(U-V)). In (arphioperatorname{Tr}_R(PA_0^2)-langle A_0,K_P(A_0)
+angle) the (V^2) and mixed terms cancel, using (operatorname{Tr}_R K_P(F)=p) and environmental traciality. The remaining coefficient is (p-operatorname{Tr}_R(FK_P(F))=
+u) on (arphi((U-V)^2)). Likewise (K_P(A_0)-(A_0P+PA_0)/2=Jotimes(U-V)), giving the claimed residual. In the eigenbasis of $P$, $K_P$ acts on off-diagonal entries by the logarithmic mean of the two eigenvalues. Thus with $\mathbf n=(2h,0,p-q)/r$ one obtains $\nu=(1-\theta)n_x^2/4>0$ and $J=-(1-\theta)(Z_R-n_z\,\mathbf n\cdot\boldsymbol{\sigma})/4$. This shows $\mathcal Q\ge0$. The three quadratic Cauchy–Schwarz inequalities give $|\varphi\operatorname{Tr}_R(HE_1)|^2\le\mathcal Q\Gamma(H)$, using the functional $-2\operatorname{Re}\varphi(B_HW)$ in the $W$ term.
+
+The first two terms of $\Gamma(H)$ are
+$$
+ \varphi\!\left[H_0^2+2H_0(2hH_x+(p-q)H_z)+H_x^2+H_z^2+\theta H_y^2\right].
+$$
+Also $B_H=h(H_0+H_z)+q(H_x+iH_y)$. The retained identities $X_i^2=I$ and $X_iX_j=iX_k$ for cyclic $(i,j,k)$ give $\sum_\alpha H_\alpha^2=I$ and $\{H_0,H_i\}+i[H_j,H_k]=0$ for cyclic $i,j,k$. Taking the environmental trace eliminates the commutators and gives $\varphi(H_0H_i)=0$. Substituting these identities into $\Gamma(H)$ gives (656.1). Choose the Helstrom sign of $E_1$ and extend by $+I$ on the kernel. It is a Hermitian involution in the same algebra and attains the full trace norm, proving (655.1).
+
+At equality in (655.1) with $\mathcal Q>0$, faithfulness and the deficit force $H=((qX+hZ_R)/\sqrt{q^2+h^2})\otimes J_E$ for an environmental Hermitian involution $J_E$. Each nonnegative term in (656.1) is bounded by half the score deficit $C_P-2(\varphi\operatorname{Tr}_R|E_1|)^2/\mathcal Q$. This conclusion concerns the signed test on the joint carrier.
+
+## 657. The same constant for general tracial qubit quadratic estimates
+
+**Theorem 657.1 (Tracial amplification of a qubit trace-norm inequality).** Let $Q$ be a positive semidefinite quadratic form on a finite real vector space, let $L$ map that space real linearly to Hermitian $2\times2$ matrices, and assume $L$ vanishes on $\ker Q$. The optimal scalar constant in $\|L(v)\|_1^2\le c Q(v)$ is also the optimal constant over finite normalized tracial amplifications of the variables. In real coordinates these are Hermitian $X_a$ in a finite tracial algebra, with
+$$
+ Q_\varphi(X)=\sum_{a,b}Q_{ab}\varphi(X_aX_b),\qquad
+ L_\varphi(X)=\sum_aL(e_a)\otimes X_a.
+$$
+Use the norm $\varphi\operatorname{Tr}_R|L_\varphi(X)|$. The same optimal constant holds with every $\varphi(X_a)=0$, allowing the algebra $M_2$ with normalized trace.
+
+To prove this, quotient by the quadratic kernel in real coordinates. For a retained Hermitian test (H), let (ell_H(v)=operatorname{Tr}_R(HL(v))). The dual quadratic form is (g(H)=ell_H^TQ^{-1}ell_H) on the quotient. Its maximum over Hermitian contractions is the scalar optimal constant by full trace-norm duality. The extreme points are $\pm I$ and the unit Pauli directions. In Pauli coordinates with dual matrix $\mathsf G$, the scalar constant is $\max(\mathsf G_{00},\lambda_{\max}(\mathsf G_{xyz}))$. For the amplified norm take an involutive sign. Quadratic Cauchy–Schwarz bounds its dual value by $\sum_{\alpha,\beta}\mathsf G_{\alpha\beta}\varphi(H_\alpha H_\beta)$. The involution identities just proved eliminate the mixed scalar–Pauli terms and give $\sum_\alpha\varphi(H_\alpha^2)=1$. Diagonalizing the real symmetric three-dimensional block bounds the remaining sum by $c$. For sharpness choose $X_a=v_aZ_E$ with $Z_E$ a normalized traceless Pauli involution. The quadratic form and full norm reproduce the scalar values exactly.
+
+## 658. Attainment with genuinely noncommuting physical blocks
+
+**Proposition 658.1 (A sharp faithful nonclassical path).** Let $d=pq-h^2$, $R^2=q^2+h^2$, $S=1+2R^2/q$, $u_0=q(p-q)-2h^2$, and $w_0=-hR^2/q$. On a two-dimensional environment with $\omega=I/2$, take Pauli $X_E,Z_E$ and set
+$$
+\begin{aligned}
+ U&=u_0Z_E+v_0X_E,& V&=v_0X_E,& W&=w_0Z_E,\\
+ D&=d\begin{pmatrix}p-q&h\\h&0\end{pmatrix}\otimes Z_E
+       +P\otimes v_0X_E,\qquad v_0\ne0 .
+\end{aligned}
+$$
+Then the limit in Theorem 655.1 attains $C_P$. The reference has noncommuting environmental blocks and a nonzero cross block in the eigenbasis of its retained marginal. For $P=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix}$, $v_0=1/10$, and $\tau=t^6$, one has
+$$
+ \Delta=(45/2048)t^2+o(t^2),\qquad
+ e=(9\sqrt5/64)|t|+o(|t|),\qquad e^2/\Delta\longrightarrow9/2 .
+$$
+
+The common direction $v_0X_E$ cancels in the completed square. The active retained direction $D_Z=d\begin{pmatrix}p-q&h\\h&0\end{pmatrix}$ commutes with $P$, so $\mathcal T_P(D_Z)=P^{-1}D_Z$. Substitution gives $\mathcal Q=h^2R^2S$ and
+$$
+ E_1=\begin{pmatrix}h^2S&hqS/2\\hqS/2&0\end{pmatrix}\otimes Z_E.
+$$
+The retained matrix has negative determinant and its full norm is $hRS$. This gives the exact score $2S=C_P$. The environmental commutator of $I+tV$ with $tW$ is $t^2v_0w_0[X_E,Z_E]\ne0$ for $t\ne0$. The faithful marginal $Q_\tau$ has distinct eigenvalues for small $\tau$, and the cross block in that basis is nonzero. The stated path meets the joint rate condition and stays faithful by the positivity of the two perturbed physical brackets.
+
+## 659. Sources and scope
+
+The scalar constant comes from Continuation IV, Theorem 350.1. The new joint identities use the actual coherent return and noncommuting environmental coefficients over a tracial base. The symbolic replay checks the sign-test deficit, sharp quadratic identities and rational fixture. A separate high-precision replay follows the actual faithful finite matrices. Independent GPT Pro verified the joint sign-test deficit, sharpness calculation, and the expanded uniform invariant-graph proof. The hypotheses keep $P$ fixed and control the quadratic loss and coefficients for uniform claims. The unrestricted ordinary Petz constant remains open.
+[Yang, arXiv v2](https://arxiv.org/abs/2609.33815v2)
+
+## 追加锚（本行以下为增补区）
