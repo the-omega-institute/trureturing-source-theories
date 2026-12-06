@@ -1,0 +1,46 @@
+### 37.2. A compact family retaining the physical trace identity
+
+For each connected labelled topology $\tau$ permitted by the count bounds, give each endpoint incidence of $e$ the parameter $d_{e,v}\ge0$, with
+$$
+h_v=\sum_{e\ni v}d_{e,v}\le h_{\max}.
+$$
+For a loop its two endpoint parameters are equal. Let $K_\tau$ consist of these parameters and all lengths in $[a_{\min},a_{\max}]$. It is compact, and there are only finitely many such labelled topologies. The disjoint union $K=\coprod_\tau K_\tau$ is compact. Empty physical classes require no recovery assertion.
+
+The actual physical parameters map into this space by $d_{e,v}=C_e/m_v$. We deliberately use a larger compact surrogate: arbitrary incidence data need not satisfy all compatibility conditions for common physical edge coefficients and vertex masses. Alternatively, one can take the closure of the realized parameter image in each $K_\tau$. The argument below holds on the larger space and therefore on that closure.
+
+For an edge with endpoint labels $v,w$, start with the two-coordinate block
+$$
+B_e(x)=
+\begin{pmatrix}
+d_{e,v}\coth(A_ex)&-\sqrt{d_{e,v}d_{e,w}}\operatorname{csch}(A_ex)\\
+-\sqrt{d_{e,v}d_{e,w}}\operatorname{csch}(A_ex)&d_{e,w}\coth(A_ex)
+\end{pmatrix}.
+$$
+Let $J_e:\mathbb R^V\to\mathbb R^2$ read the two endpoint values; its two rows coincide for a loop. Define
+$$
+\widetilde M_p(x)=x^2I+x\sum_eJ_e^{\mathsf T}B_e(x)J_e,
+\qquad p\in K. \tag{37.2}
+$$
+The central hyperbolic matrix is positive definite: its eigenvalues are $\tanh(A_ex/2)$ and $\coth(A_ex/2)$. Congruence by $\operatorname{diag}(\sqrt{d_{e,v}},\sqrt{d_{e,w}})$ makes $B_e$ positive semidefinite, including zero incidences. Endpoint assembly preserves this inequality. Thus
+$$
+\widetilde M_p(x)\succeq x^2I\qquad(x>0). \tag{37.3}
+$$
+In particular a loop with incidence parameter $d$ contributes exactly
+$$
+2xd\,[\coth(A_ex)-\operatorname{csch}(A_ex)]
+=2xd\tanh(A_ex/2)
+$$
+to its vertex diagonal. Its contribution to $h_v$ is $2d$, not $d$.
+
+On physical points, (37.2) is $D^{-1/2}M(x^2)D^{-1/2}$, where $D=\operatorname{diag}(m_v)$. The determinant changes by the $x$-independent factor $\det D$. Lemma 18.1 and the general-topology derivation in §34 therefore give the actual observable
+$$
+\begin{aligned}
+F_p(x)&=2x\operatorname{Tr}(x^2+L_p)^{-1}\\
+&=\sum_e[A_e\coth(A_ex)-1/x]
+  +\frac d{dx}\log\det\widetilde M_p(x). \tag{37.4}
+\end{aligned}
+$$
+On every other point of $K$, the second line defines $F_p$. Inequality (37.3) makes it well-defined, continuous jointly in $(p,x)$ for $x>0$, and real analytic in $x$. These statements also hold for its $x$ derivatives, locally uniformly away from $x=0$; no differentiability in $d$ at zero is needed. In particular subsequential compact limits of physical responses are represented by this formula.
+
+We do not infer an operator limit on changing physical Hilbert spaces. Some surrogate points are not physical realizations at all. The topology label is that of the original graph; deleting zero-coupling edges or counting zero modes of an asserted limiting operator would change the question. The actual operator limits in Theorems 20.1 and 24.2 concern their stated, more specific collapse families.
+

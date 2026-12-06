@@ -1,0 +1,26 @@
+### Proposition 41.1. Positive physical models with collapsing algebraic data
+
+Compare one interval of length three, $G_{\mathrm I}$, to a triangle of three unit edges, $G_\triangle$. For $0<t\le1$, give every edge conductivity and density $c_e=\rho_e=t$. Give the interval vertices mass $1$ and the triangle vertices mass $2$. All parameters are strictly positive at each $t>0$, all masses and lengths are fixed, and every edge diffusivity is one. The effective lengths are respectively $\{3\}$ and $\{1,1,1\}$; all incident ratios are $t$. Both graphs have
+$$
+A=3,\qquad B=2V-E=3,
+$$
+but their $(V,E,\beta_1)$ are $(2,1,0)$ and $(3,3,1)$.
+
+For their rational terms in (38.2),
+$$
+q_{\mathrm I,t}(x)=3+\frac1x+\frac2{x+t},\qquad
+q_{\triangle,t}(x)=3+\frac3{x+t},
+$$
+so
+$$
+q_{\mathrm I,t}(x)-q_{\triangle,t}(x)=\frac{t}{x(x+t)}. \tag{41.1}
+$$
+Their positive-order vertex moments satisfy
+$$
+p_j(G_{\mathrm I})=2t^j,\qquad p_j(G_\triangle)=3t^j,
+\qquad \max_{1\le j\le J}|p_j(G_{\mathrm I})-p_j(G_\triangle)|=t\to0 \tag{41.2}
+$$
+for every fixed $J\ge1$. The displayed maximum uses $0<t\le1$. More generally, every fixed polynomial $P$ with $P(0)=0$ has discrepancy $|P(t)|\to0$. Thus the finite algebraic coefficient vectors $(A,B,p_1,\ldots,p_J)$ have no positive inter-topology separation on a class containing these models. For $t$ sufficiently small they obey any prescribed positive $h_{\max}$, provided the count and length bounds admit the two supports.
+
+In particular $Q(h)=1-(1-h/h_{\max})^J$ tends to zero at $h=t$, so $\sum_vQ(h_v)$ tends to zero on each graph instead of approximating its positive vertex count. This rules out a uniform bounded-error integer margin for this fixed-degree method when $h_{\min}$ is removed. It is closeness of exact coefficient vectors, not exact equality of all their entries; it makes no impossibility assertion about noiseless finite-moment inversion.
+

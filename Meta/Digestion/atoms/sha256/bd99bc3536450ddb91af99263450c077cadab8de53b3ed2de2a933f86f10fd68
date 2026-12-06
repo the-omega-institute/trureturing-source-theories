@@ -1,0 +1,15 @@
+## 37. Uniform finite recovery without a lower incident ratio
+
+Keep the physical model of §34: a connected finite metric multigraph with at least one edge, positive constant edge conductivity and capacity density, positive dynamic vertex masses, zero grounds, continuity and physical vertex flux. Loops count twice in every incidence sum. Write
+$$
+A_e=\ell_e\sqrt{\rho_e/c_e},\qquad C_e=\sqrt{c_e\rho_e},\qquad
+h_v=\sum_{e\ni v}\frac{C_e}{m_v}.
+$$
+The bounds in this section are
+$$
+V\le V_{\max},\qquad E\le E_{\max},\qquad
+0<a_{\min}\le A_e\le a_{\max}<\infty,\qquad
+h_v\le h_{\max}<\infty. \tag{37.1}
+$$
+There is no positive lower bound on $h_v$ or on individual normalized incidences. Every physical graph still has $h_v>0$; zero incidences will enter only through a compact response extension.
+

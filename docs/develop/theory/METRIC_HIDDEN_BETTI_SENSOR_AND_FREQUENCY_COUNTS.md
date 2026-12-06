@@ -1648,3 +1648,252 @@ For §§29–30, $t>0$ is known and the physical calibration and common $\nu$ ar
 This publication uses Theory's checked-in append and intake skills, source-scoped native ingestion and new-atom readbacks, old-byte preservation, capacity and diff checks, and the ordinary required-check publication path. Lean declarations and freezing are separate future work in the main repository; no such mutation or completed formalization is asserted here.
 
 ## 追加锚（本行以下为增补区）
+
+## 37. Uniform finite recovery without a lower incident ratio
+
+Keep the physical model of §34: a connected finite metric multigraph with at least one edge, positive constant edge conductivity and capacity density, positive dynamic vertex masses, zero grounds, continuity and physical vertex flux. Loops count twice in every incidence sum. Write
+$$
+A_e=\ell_e\sqrt{\rho_e/c_e},\qquad C_e=\sqrt{c_e\rho_e},\qquad
+h_v=\sum_{e\ni v}\frac{C_e}{m_v}.
+$$
+The bounds in this section are
+$$
+V\le V_{\max},\qquad E\le E_{\max},\qquad
+0<a_{\min}\le A_e\le a_{\max}<\infty,\qquad
+h_v\le h_{\max}<\infty. \tag{37.1}
+$$
+There is no positive lower bound on $h_v$ or on individual normalized incidences. Every physical graph still has $h_v>0$; zero incidences will enter only through a compact response extension.
+
+### Theorem 37.1. Counts and effective lengths remain uniformly recoverable
+
+Under (37.1), a finite common set of positive global scalar resolvent frequencies and a positive common additive error tolerance determine $V$, $E$ and $\beta_1=E-V+1$. The frequencies and tolerance depend only on the bounds in (37.1). For any prescribed positive accuracy, a finite common design also recovers the sorted effective edge lengths and sorted incident ratios to that accuracy, jointly with the counts.
+
+The complete exact response determines both multisets, with multiplicities, throughout the compact response extension defined below, including the number of zero incident ratios. For an individual physical graph, the complete scalar spectrum therefore determines the effective length multiset in addition to the invariants in Theorem 34.1. This last exact assertion needs no uniform bounds on a class: bounds can be chosen for the two fixed finite graphs being compared.
+
+This theorem asserts the existence of a design and its own positive tolerance. It supplies neither a sharp number of readings nor an explicit noise modulus. In particular it does not retain the $J+2$ bound or the polynomial decoder of §35 after setting $h_{\min}=0$.
+
+### 37.2. A compact family retaining the physical trace identity
+
+For each connected labelled topology $\tau$ permitted by the count bounds, give each endpoint incidence of $e$ the parameter $d_{e,v}\ge0$, with
+$$
+h_v=\sum_{e\ni v}d_{e,v}\le h_{\max}.
+$$
+For a loop its two endpoint parameters are equal. Let $K_\tau$ consist of these parameters and all lengths in $[a_{\min},a_{\max}]$. It is compact, and there are only finitely many such labelled topologies. The disjoint union $K=\coprod_\tau K_\tau$ is compact. Empty physical classes require no recovery assertion.
+
+The actual physical parameters map into this space by $d_{e,v}=C_e/m_v$. We deliberately use a larger compact surrogate: arbitrary incidence data need not satisfy all compatibility conditions for common physical edge coefficients and vertex masses. Alternatively, one can take the closure of the realized parameter image in each $K_\tau$. The argument below holds on the larger space and therefore on that closure.
+
+For an edge with endpoint labels $v,w$, start with the two-coordinate block
+$$
+B_e(x)=
+\begin{pmatrix}
+d_{e,v}\coth(A_ex)&-\sqrt{d_{e,v}d_{e,w}}\operatorname{csch}(A_ex)\\
+-\sqrt{d_{e,v}d_{e,w}}\operatorname{csch}(A_ex)&d_{e,w}\coth(A_ex)
+\end{pmatrix}.
+$$
+Let $J_e:\mathbb R^V\to\mathbb R^2$ read the two endpoint values; its two rows coincide for a loop. Define
+$$
+\widetilde M_p(x)=x^2I+x\sum_eJ_e^{\mathsf T}B_e(x)J_e,
+\qquad p\in K. \tag{37.2}
+$$
+The central hyperbolic matrix is positive definite: its eigenvalues are $\tanh(A_ex/2)$ and $\coth(A_ex/2)$. Congruence by $\operatorname{diag}(\sqrt{d_{e,v}},\sqrt{d_{e,w}})$ makes $B_e$ positive semidefinite, including zero incidences. Endpoint assembly preserves this inequality. Thus
+$$
+\widetilde M_p(x)\succeq x^2I\qquad(x>0). \tag{37.3}
+$$
+In particular a loop with incidence parameter $d$ contributes exactly
+$$
+2xd\,[\coth(A_ex)-\operatorname{csch}(A_ex)]
+=2xd\tanh(A_ex/2)
+$$
+to its vertex diagonal. Its contribution to $h_v$ is $2d$, not $d$.
+
+On physical points, (37.2) is $D^{-1/2}M(x^2)D^{-1/2}$, where $D=\operatorname{diag}(m_v)$. The determinant changes by the $x$-independent factor $\det D$. Lemma 18.1 and the general-topology derivation in §34 therefore give the actual observable
+$$
+\begin{aligned}
+F_p(x)&=2x\operatorname{Tr}(x^2+L_p)^{-1}\\
+&=\sum_e[A_e\coth(A_ex)-1/x]
+  +\frac d{dx}\log\det\widetilde M_p(x). \tag{37.4}
+\end{aligned}
+$$
+On every other point of $K$, the second line defines $F_p$. Inequality (37.3) makes it well-defined, continuous jointly in $(p,x)$ for $x>0$, and real analytic in $x$. These statements also hold for its $x$ derivatives, locally uniformly away from $x=0$; no differentiability in $d$ at zero is needed. In particular subsequential compact limits of physical responses are represented by this formula.
+
+We do not infer an operator limit on changing physical Hilbert spaces. Some surrogate points are not physical realizations at all. The topology label is that of the original graph; deleting zero-coupling edges or counting zero modes of an asserted limiting operator would change the question. The actual operator limits in Theorems 20.1 and 24.2 concern their stated, more specific collapse families.
+
+## 38. An exact exponential expansion with rational coefficients
+
+### Lemma 38.1. Expansion and absolute tail control
+
+For every $p\in K$, set $A=\sum_eA_e$ and $H=\operatorname{diag}(h_v)$. For all sufficiently large $x$ there is an absolutely convergent expansion
+$$
+F_p(x)=q_p(x)+\sum_{\gamma\in\mathcal S_p\setminus\{0\}}
+       [C_{p,\gamma}+r_{p,\gamma}(x)]e^{-\gamma x}, \tag{38.1}
+$$
+where
+$$
+\begin{aligned}
+q_p(x)&=A+\frac{V-E}{x}+\sum_v\frac1{x+h_v},\\
+\mathcal S_p&=\left\{\sum_e n_eA_e:n_e\in\mathbb Z_{\ge0}\right\},\\
+C_{p,\gamma}&=2\sum_{\substack{e,\ m\ge1\\2mA_e=\gamma}}A_e,
+\qquad r_{p,\gamma}(x)\text{ is rational and }O(x^{-1}).
+\end{aligned} \tag{38.2}
+$$
+For a sufficiently large fixed $x_0$ there is $M_0<\infty$ such that, for every cutoff $L>0$ and $x\ge x_0$,
+$$
+\sum_{\substack{\gamma\in\mathcal S_p\\\gamma\ge L}}
+ |C_{p,\gamma}+r_{p,\gamma}(x)|e^{-\gamma x}
+ \le M_0e^{-L(x-x_0)}. \tag{38.3}
+$$
+No rational dependence or global separation between the lengths is required.
+
+Proof. Put $G=x^2I+xH$ and $N=G^{-1}(\widetilde M-G)$. The exact series
+$$
+\coth(A_ex)-1=2\sum_{m\ge1}e^{-2mA_ex},\qquad
+\operatorname{csch}(A_ex)=2\sum_{m\ge0}e^{-(2m+1)A_ex}
+$$
+write $N$ as a sum of atomic matrix terms $B_\alpha(x)e^{-\lambda_\alpha x}$. Every $\lambda_\alpha$ is a positive integral multiple of one $A_e$, and every nonzero entry of $B_\alpha$ is a real constant divided by $x+h_v$, using its row label $v$. This follows from $G^{-1}x=\operatorname{diag}((x+h_v)^{-1})$. Assembly of a loop merely adds its diagonal atoms with their signs. The coefficients and their derivatives are rational; each coefficient is $O(x^{-1})$ and its derivative is $O(x^{-2})$.
+
+Here is an absolute majorant that also justifies differentiation and regrouping. Replace the constants in each atomic entry by their absolute values. At a sufficiently large $x_0$, the sum $S_0$ of the norms of these majorant matrices times $e^{-\lambda_\alpha x_0}$ is less than $1/2$. The sum $T_0$ of the corresponding derivative majorants is finite: their entries are
+$$
+|b|\left[\frac1{(x_0+h_v)^2}
+          +\frac{\lambda_\alpha}{x_0+h_v}\right]
+ e^{-\lambda_\alpha x_0}.
+$$
+Both claims follow from geometric series and their first derivatives, since all lengths are positive. Use a fixed submultiplicative matrix norm dominated by entrywise absolute values. Thus $\|N\|<1$ for $x\ge x_0$, and
+$$
+\log\det\widetilde M
+=\log\det G+\sum_{j\ge1}\frac{(-1)^{j+1}}j\operatorname{Tr}(N^j). \tag{38.4}
+$$
+The determinant ratio is positive by (37.3); the convergent series is its real logarithm. The absolute majorant for the differentiated $j$th trace term is at most $V S_0^{j-1}T_0$: differentiation has $j$ positions, cancelling the divisor $j$. Their sum is finite. This proves termwise differentiation as well as absolute convergence of the expanded products.
+
+A differentiated product of $j\ge1$ coefficient factors still has at least one factor $(x+h_v)^{-1}$. Differentiating its exponential multiplies it by its fixed total exponent; differentiating a rational factor adds another denominator. At each fixed exponent the resulting rational coefficient is therefore $O(x^{-1})$. There are only finitely many terms at that exponent: $j$ and every harmonic index are bounded by the exponent divided by the smallest length. Meanwhile
+$$
+\frac d{dx}\log\det G=\frac Vx+\sum_v\frac1{x+h_v},
+$$
+and the edge part of (37.4) supplies exactly the constants $C_{p,\gamma}$ in (38.2). This proves (38.1).
+
+For the tail, keep the uncollected atomic products in the differentiated series. Their rational absolute majorants decrease for $x\ge x_0$, because every denominator is a product of positive $x+h_v$. A term of total exponent $\gamma$ gains at most $e^{-\gamma(x-x_0)}$ relative to its majorant at $x_0$. The differentiated logarithm majorants have finite total mass by the preceding argument, as do the edge series majorants. Summing those with $\gamma\ge L$ gives (38.3); collecting equal exponents can only reduce this absolute bound. This uses majorants before cancellation, not an unproved monotonicity of the collected rational functions. ∎
+
+### Lemma 38.2. Uniqueness, including noncommensurate lengths
+
+If $F_p=F_{p'}$ on $x>0$, their rational terms and every collected exponential coefficient agree. In particular $C_{p,\gamma}=C_{p',\gamma}$ at every exponent, with missing coefficients interpreted as zero.
+
+Proof. Work in the semigroup generated by both finite length lists. It is locally finite: below any finite cutoff, each nonnegative integer coefficient is bounded by that cutoff divided by the smallest generator. This remains true for rationally independent generators. There need not be a uniform lower gap between all consecutive exponents, and none is used.
+
+Subtract the two expansions. Their positive-exponent tails decay exponentially, so $q_p-q_{p'}$ does too. A nonzero rational function has a nonzero leading Laurent term at infinity and cannot decay exponentially; hence the rational terms agree identically.
+
+If any remaining rational coefficient differs, local finiteness supplies a least such exponent $\gamma_*$. The later exponents have a next possible value strictly above $\gamma_*$, say at least $\gamma_*+\eta$ with $\eta>0$. Applying (38.3) to those tails and dividing the identity by $e^{-\gamma_*x}$ makes the nonzero rational coefficient at $\gamma_*$ exponentially small, a contradiction. Thus the coefficient functions agree. Their limits at infinity are exactly $C_{p,\gamma}$, since the determinant corrections are $O(x^{-1})$. ∎
+
+The argument requires the gap after one fixed exponent, not an unjustified global spacing assumption or a passage from a finite asymptotic truncation to an exact identity.
+
+## 39. Recovering the effective geometry and the closed count invariant
+
+### Proposition 39.1. Exact invariants of the compact response
+
+Equality of two responses in $K$ implies equality of $E$, the entire effective edge length multiset, $V$, and the entire multiset of $h_v\ge0$.
+
+Proof. If two finite length lists differ, let $A_*$ be their smallest length with different multiplicities. At $\gamma=2A_*$, all contributions to $C_\gamma$ from smaller lengths agree, and larger lengths cannot contribute. The remaining difference is $2A_*$ times the multiplicity difference. This contradicts Lemma 38.2. Thus the length lists, and in particular $E$, agree.
+
+The rational term has expansion
+$$
+q_p(x)=A+\frac{B}{x}+O(x^{-2}),\qquad B=2V-E, \tag{39.1}
+$$
+even when some $h_v=0$. Its equality and the recovered $E$ give $V=(B+E)/2$. Each pole at $-h<0$ has residue equal to the multiplicity of the positive incident ratio $h$. The number of zero ratios is $V$ minus the sum of these residues. Equivalently the residue at zero is $V-E+n_0$, where $n_0$ is the zero-ratio multiplicity. Reading that residue as $V-E$ at a boundary point would be incorrect. ∎
+
+For the connected physical graphs the decoded first Betti number is $E-V+1$, also $V-B+1$. The zero-incidence boundary does not change the topology label whose counts are decoded. These statements recover counts and impedance invariants; they do not reconstruct adjacency, identify which length belongs to which edge, or recover individual physical masses, conductivities or densities. In particular the negative poles recover incident ratios, not vertex masses.
+
+## 40. Compact separation produces a common finite noisy design
+
+Proof of Theorem 37.1. Use the continuous raw response
+$$
+T_p(x)=F_p(x)/(2x),
+$$
+which is the actual scalar resolvent trace on physical points. Consider the finite union of compact products $K_\tau\times K_\sigma$ whose count pairs $(V,E)$ differ. For every point of this union, Proposition 39.1 gives a positive $x$ at which the two responses differ. Continuity in $x$ gives such a positive rational $x$ as well. The sets
+$$
+\{(p,p'):|T_p(x)-T_{p'}(x)|>0\},\qquad x\in\mathbb Q_{>0},
+$$
+are an open cover. A finite subcover selects $x_1,\ldots,x_N$, common to all models. The continuous function
+$$
+\max_{1\le i\le N}|T_p(x_i)-T_{p'}(x_i)|
+$$
+is positive on this compact union, so its minimum $\delta$ is positive. If there are no different count pairs, count recovery is already trivial. The resolvent shifts are $s_i=x_i^2$.
+
+For each count pair form its compact sampled response image. Return the pair with smallest distance in maximum norm from the observed vector, breaking ties in a fixed order. These distances are continuous functions of the data, so the decoder is Borel. If every raw reading error is at most $\delta/4$, the true image is within $\delta/4$, whereas every different count image is at least $3\delta/4$ away. Thus all three counts are recovered uniformly.
+
+For approximate lengths fix $\epsilon_A>0$. Add to the cover's domain all pairs with equal $(V,E)$ whose sorted length lists differ by at least $\epsilon_A$ in maximum norm. These subsets are compact, including collisions of lengths. For incident-ratio recovery with accuracy $\epsilon_h>0$, also add the equal-count pairs whose sorted $h$ lists differ by at least $\epsilon_h$. They too are compact, including zero entries and repetitions. Proposition 39.1 excludes equality of full responses on any of these pairs. The same finite-subcover and positive-minimum argument applies to the enlarged domain.
+
+A nearest sampled-response fit in $K$ then gives the desired approximate invariants. If a Borel finite-output rule is preferred, take a finite catalogue of parameter representatives whose sampled images form a net of radius $\zeta<\delta/4$ for the compact sampled image of $K$. Choose the nearest catalogue image, with fixed ties. Its response vector differs from the truth by at most twice the reading error plus $\zeta$, hence by less than $\delta$ when the error is at most $\delta/4$. It consequently has the same counts and both sorted-list errors strictly below their prescribed accuracies. This also proves the joint approximate assertion without a measurable-minimizer assumption. ∎
+
+Compactness here supplies a finite design for fixed bounds and accuracies; it does not quantify the size of the design or its separation margin. No uniform spacing between distinct lengths, positive lower vertex mass, or positive lower individual coupling was inserted. The tolerance may be extremely small, because the proof distinguishes exponentially small terms. It is not a tolerance uniform over unbounded rescalings of the chosen frequencies, nor a promise of exact continuous-parameter recovery from bounded-error data. The four-query scaled-band statements in §§31–33 are unaffected: they restrict the number and location of queries, whereas this theorem gives an unspecified finite number.
+
+## 41. A separate physical obstruction to polynomial truncation
+
+### Proposition 41.1. Positive physical models with collapsing algebraic data
+
+Compare one interval of length three, $G_{\mathrm I}$, to a triangle of three unit edges, $G_\triangle$. For $0<t\le1$, give every edge conductivity and density $c_e=\rho_e=t$. Give the interval vertices mass $1$ and the triangle vertices mass $2$. All parameters are strictly positive at each $t>0$, all masses and lengths are fixed, and every edge diffusivity is one. The effective lengths are respectively $\{3\}$ and $\{1,1,1\}$; all incident ratios are $t$. Both graphs have
+$$
+A=3,\qquad B=2V-E=3,
+$$
+but their $(V,E,\beta_1)$ are $(2,1,0)$ and $(3,3,1)$.
+
+For their rational terms in (38.2),
+$$
+q_{\mathrm I,t}(x)=3+\frac1x+\frac2{x+t},\qquad
+q_{\triangle,t}(x)=3+\frac3{x+t},
+$$
+so
+$$
+q_{\mathrm I,t}(x)-q_{\triangle,t}(x)=\frac{t}{x(x+t)}. \tag{41.1}
+$$
+Their positive-order vertex moments satisfy
+$$
+p_j(G_{\mathrm I})=2t^j,\qquad p_j(G_\triangle)=3t^j,
+\qquad \max_{1\le j\le J}|p_j(G_{\mathrm I})-p_j(G_\triangle)|=t\to0 \tag{41.2}
+$$
+for every fixed $J\ge1$. The displayed maximum uses $0<t\le1$. More generally, every fixed polynomial $P$ with $P(0)=0$ has discrepancy $|P(t)|\to0$. Thus the finite algebraic coefficient vectors $(A,B,p_1,\ldots,p_J)$ have no positive inter-topology separation on a class containing these models. For $t$ sufficiently small they obey any prescribed positive $h_{\max}$, provided the count and length bounds admit the two supports.
+
+In particular $Q(h)=1-(1-h/h_{\max})^J$ tends to zero at $h=t$, so $\sum_vQ(h_v)$ tends to zero on each graph instead of approximating its positive vertex count. This rules out a uniform bounded-error integer margin for this fixed-degree method when $h_{\min}$ is removed. It is closeness of exact coefficient vectors, not exact equality of all their entries; it makes no impossibility assertion about noiseless finite-moment inversion.
+
+### Proposition 41.2. What happens to the actual scalar traces
+
+For these very physical models the normalized matrices are
+$$
+\widetilde M_{G,t}(x)=x^2I+tK_G(x),
+$$
+where $K_G$ and its derivative are bounded on each compact positive $x$ interval. Hence, locally uniformly there,
+$$
+\frac d{dx}\log\det\widetilde M_{G,t}(x)=\frac{2V_G}{x}+O(t).
+$$
+Substituting the actual edge contributions in (37.4) gives
+$$
+\lim_{t\downarrow0}[F_{\mathrm I,t}(x)-F_{\triangle,t}(x)]
+=3[\coth(3x)-\coth x]<0\qquad(x>0). \tag{41.3}
+$$
+This limiting difference is nonzero at every fixed finite frequency. Its magnitude is $O(e^{-2x})$ as $x\to\infty$.
+
+For any fixed finite list $c_i>0$, with $c_*=\min_i c_i$, it follows that
+$$
+\begin{aligned}
+\limsup_{t\downarrow0}\max_i
+ |F_{\mathrm I,t}(Rc_i)-F_{\triangle,t}(Rc_i)|
+ &=O(e^{-2Rc_*}),\\
+\limsup_{t\downarrow0}\max_i
+ |T_{\mathrm I,t}(Rc_i)-T_{\triangle,t}(Rc_i)|
+ &=O(R^{-1}e^{-2Rc_*})
+\end{aligned} \tag{41.4}
+$$
+as $R\to\infty$. These are iterated limits: first $t\downarrow0$ at each fixed $R$, then $R\to\infty$. Equivalently one can choose a sufficiently small positive $t$ for each large $R$. No uniform estimate in an arbitrary joint path $(R,t)$ is being inferred from the local $O(t)$ estimate.
+
+Consequently no positive additive error radius can work uniformly over all these unbounded frequency rescalings. This is compatible with Theorem 37.1, whose particular fixed design has its own separation margin. Moreover shrinking absolute raw traces at large shifts is not specific to vanishing incident ratios; the obstruction specific to the polynomial argument is (41.2). Neither (41.3) nor (41.4) says that every fixed finite set of exact scalar readings fails, or that these two graphs are isospectral. Their remaining edge signature is precisely information retained in §§38–40.
+
+One may instead take $c_e=\rho_e=1$ and masses $t^{-1}$ on the interval and $2t^{-1}$ on the triangle. It gives the same normalized incidences and responses. The bounded-mass realization above establishes that mass blowup is unnecessary.
+
+## 42. Antecedents, audit corrections and scope
+
+The direct antecedents in this manuscript are Lemma 18.1 and (18.1), which include dynamic masses in the actual trace identity; Theorem 34.1 and (34.1), which extract the rational incident-ratio invariant on arbitrary positive physical graphs; and Theorem 35.1, which uses a positive lower incident ratio to turn finitely many algebraic coefficients into a uniform count decoder. Theorems 20.1 and 24.2 explain, on their specific physical collapse families, why removing an edge before taking a normalized limit discards retained spectral summands. None of those operator-limit theorems is assumed for the larger surrogate in §37.2. The interval/triangle comparison in the last paragraph of §35 is the physical antecedent of §41, now scaled to make the incident ratios vanish.
+
+The conormal and loop assembly also appear in [*Finite data and static dissipation in passive metric-graph diffusion*](PASSIVE_METRIC_GRAPH_DIFFUSION.md), Theorem 1.1 and its proof. That construction has an edgewise heat-capacity measure and port observables; its design masses are not a substitute for the positive dynamic vertex masses used here. Its prescribed-port aliases, Theorem 2.1, do not imply an alias for the global scalar trace. The general metric-graph spectral background cited in §22 remains applicable. The new step here is the exact expansion with rational coefficients, including its absolute tail estimate, followed by compact separation. No claim of external priority or of a universal graph-isomorphism inverse theorem is made.
+
+The recovery source is the author-pipeline proof `crossdomain-dec06-round5/hodge-zero-incidence-recovery.txt`; its earlier source is `metric-hidden-dirichlet-hodge-20261205/dynamic-mass-topology-from-spectrum.txt`. The separate Pro response `crossdomain-dec06-round5/hodge-oracle-answer.txt` supplies the physical degeneration in §41. An independent audit checked these sources against Theory revision `ce715f744f469326e01f7426e0b5ab824f28a81f`, with main-repository reference `b7e2e8f22ff7b502289e8498361ce77b7ff98afd`. The present append makes explicit the local, rather than global, exponent gap; uses uncollected absolute majorants for rational coefficient tails; assembles both loop incidences; separates surrogate response limits from physical operator limits; and corrects “positive masses” to “positive incident ratios” when reading negative-pole residues. It also restricts the moment maximum in (41.2) to $0<t\le1$ and preserves the iterated-limit and fixed-design scope of the Pro example.
+
+These are ordinary mathematical results and independent analytic checks. Exact-algebra and numerical replays can check the displayed fixtures but do not replace the proofs. No Lean/kernel formalization is claimed.
+
+## 追加锚（本行以下为增补区）

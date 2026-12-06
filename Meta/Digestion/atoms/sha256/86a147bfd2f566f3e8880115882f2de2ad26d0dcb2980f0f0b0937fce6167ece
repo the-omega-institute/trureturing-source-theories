@@ -1,0 +1,52 @@
+### Lemma 38.1. Expansion and absolute tail control
+
+For every $p\in K$, set $A=\sum_eA_e$ and $H=\operatorname{diag}(h_v)$. For all sufficiently large $x$ there is an absolutely convergent expansion
+$$
+F_p(x)=q_p(x)+\sum_{\gamma\in\mathcal S_p\setminus\{0\}}
+       [C_{p,\gamma}+r_{p,\gamma}(x)]e^{-\gamma x}, \tag{38.1}
+$$
+where
+$$
+\begin{aligned}
+q_p(x)&=A+\frac{V-E}{x}+\sum_v\frac1{x+h_v},\\
+\mathcal S_p&=\left\{\sum_e n_eA_e:n_e\in\mathbb Z_{\ge0}\right\},\\
+C_{p,\gamma}&=2\sum_{\substack{e,\ m\ge1\\2mA_e=\gamma}}A_e,
+\qquad r_{p,\gamma}(x)\text{ is rational and }O(x^{-1}).
+\end{aligned} \tag{38.2}
+$$
+For a sufficiently large fixed $x_0$ there is $M_0<\infty$ such that, for every cutoff $L>0$ and $x\ge x_0$,
+$$
+\sum_{\substack{\gamma\in\mathcal S_p\\\gamma\ge L}}
+ |C_{p,\gamma}+r_{p,\gamma}(x)|e^{-\gamma x}
+ \le M_0e^{-L(x-x_0)}. \tag{38.3}
+$$
+No rational dependence or global separation between the lengths is required.
+
+Proof. Put $G=x^2I+xH$ and $N=G^{-1}(\widetilde M-G)$. The exact series
+$$
+\coth(A_ex)-1=2\sum_{m\ge1}e^{-2mA_ex},\qquad
+\operatorname{csch}(A_ex)=2\sum_{m\ge0}e^{-(2m+1)A_ex}
+$$
+write $N$ as a sum of atomic matrix terms $B_\alpha(x)e^{-\lambda_\alpha x}$. Every $\lambda_\alpha$ is a positive integral multiple of one $A_e$, and every nonzero entry of $B_\alpha$ is a real constant divided by $x+h_v$, using its row label $v$. This follows from $G^{-1}x=\operatorname{diag}((x+h_v)^{-1})$. Assembly of a loop merely adds its diagonal atoms with their signs. The coefficients and their derivatives are rational; each coefficient is $O(x^{-1})$ and its derivative is $O(x^{-2})$.
+
+Here is an absolute majorant that also justifies differentiation and regrouping. Replace the constants in each atomic entry by their absolute values. At a sufficiently large $x_0$, the sum $S_0$ of the norms of these majorant matrices times $e^{-\lambda_\alpha x_0}$ is less than $1/2$. The sum $T_0$ of the corresponding derivative majorants is finite: their entries are
+$$
+|b|\left[\frac1{(x_0+h_v)^2}
+          +\frac{\lambda_\alpha}{x_0+h_v}\right]
+ e^{-\lambda_\alpha x_0}.
+$$
+Both claims follow from geometric series and their first derivatives, since all lengths are positive. Use a fixed submultiplicative matrix norm dominated by entrywise absolute values. Thus $\|N\|<1$ for $x\ge x_0$, and
+$$
+\log\det\widetilde M
+=\log\det G+\sum_{j\ge1}\frac{(-1)^{j+1}}j\operatorname{Tr}(N^j). \tag{38.4}
+$$
+The determinant ratio is positive by (37.3); the convergent series is its real logarithm. The absolute majorant for the differentiated $j$th trace term is at most $V S_0^{j-1}T_0$: differentiation has $j$ positions, cancelling the divisor $j$. Their sum is finite. This proves termwise differentiation as well as absolute convergence of the expanded products.
+
+A differentiated product of $j\ge1$ coefficient factors still has at least one factor $(x+h_v)^{-1}$. Differentiating its exponential multiplies it by its fixed total exponent; differentiating a rational factor adds another denominator. At each fixed exponent the resulting rational coefficient is therefore $O(x^{-1})$. There are only finitely many terms at that exponent: $j$ and every harmonic index are bounded by the exponent divided by the smallest length. Meanwhile
+$$
+\frac d{dx}\log\det G=\frac Vx+\sum_v\frac1{x+h_v},
+$$
+and the edge part of (37.4) supplies exactly the constants $C_{p,\gamma}$ in (38.2). This proves (38.1).
+
+For the tail, keep the uncollected atomic products in the differentiated series. Their rational absolute majorants decrease for $x\ge x_0$, because every denominator is a product of positive $x+h_v$. A term of total exponent $\gamma$ gains at most $e^{-\gamma(x-x_0)}$ relative to its majorant at $x_0$. The differentiated logarithm majorants have finite total mass by the preceding argument, as do the edge series majorants. Summing those with $\gamma\ge L$ gives (38.3); collecting equal exponents can only reduce this absolute bound. This uses majorants before cancellation, not an unproved monotonicity of the collected rational functions. ∎
+

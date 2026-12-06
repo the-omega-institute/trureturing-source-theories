@@ -1,0 +1,24 @@
+## 40. Compact separation produces a common finite noisy design
+
+Proof of Theorem 37.1. Use the continuous raw response
+$$
+T_p(x)=F_p(x)/(2x),
+$$
+which is the actual scalar resolvent trace on physical points. Consider the finite union of compact products $K_\tau\times K_\sigma$ whose count pairs $(V,E)$ differ. For every point of this union, Proposition 39.1 gives a positive $x$ at which the two responses differ. Continuity in $x$ gives such a positive rational $x$ as well. The sets
+$$
+\{(p,p'):|T_p(x)-T_{p'}(x)|>0\},\qquad x\in\mathbb Q_{>0},
+$$
+are an open cover. A finite subcover selects $x_1,\ldots,x_N$, common to all models. The continuous function
+$$
+\max_{1\le i\le N}|T_p(x_i)-T_{p'}(x_i)|
+$$
+is positive on this compact union, so its minimum $\delta$ is positive. If there are no different count pairs, count recovery is already trivial. The resolvent shifts are $s_i=x_i^2$.
+
+For each count pair form its compact sampled response image. Return the pair with smallest distance in maximum norm from the observed vector, breaking ties in a fixed order. These distances are continuous functions of the data, so the decoder is Borel. If every raw reading error is at most $\delta/4$, the true image is within $\delta/4$, whereas every different count image is at least $3\delta/4$ away. Thus all three counts are recovered uniformly.
+
+For approximate lengths fix $\epsilon_A>0$. Add to the cover's domain all pairs with equal $(V,E)$ whose sorted length lists differ by at least $\epsilon_A$ in maximum norm. These subsets are compact, including collisions of lengths. For incident-ratio recovery with accuracy $\epsilon_h>0$, also add the equal-count pairs whose sorted $h$ lists differ by at least $\epsilon_h$. They too are compact, including zero entries and repetitions. Proposition 39.1 excludes equality of full responses on any of these pairs. The same finite-subcover and positive-minimum argument applies to the enlarged domain.
+
+A nearest sampled-response fit in $K$ then gives the desired approximate invariants. If a Borel finite-output rule is preferred, take a finite catalogue of parameter representatives whose sampled images form a net of radius $\zeta<\delta/4$ for the compact sampled image of $K$. Choose the nearest catalogue image, with fixed ties. Its response vector differs from the truth by at most twice the reading error plus $\zeta$, hence by less than $\delta$ when the error is at most $\delta/4$. It consequently has the same counts and both sorted-list errors strictly below their prescribed accuracies. This also proves the joint approximate assertion without a measurable-minimizer assumption. ∎
+
+Compactness here supplies a finite design for fixed bounds and accuracies; it does not quantify the size of the design or its separation margin. No uniform spacing between distinct lengths, positive lower vertex mass, or positive lower individual coupling was inserted. The tolerance may be extremely small, because the proof distinguishes exponentially small terms. It is not a tolerance uniform over unbounded rescalings of the chosen frequencies, nor a promise of exact continuous-parameter recovery from bounded-error data. The four-query scaled-band statements in §§31–33 are unaffected: they restrict the number and location of queries, whereas this theorem gives an unspecified finite number.
+

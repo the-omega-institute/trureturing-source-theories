@@ -1,0 +1,14 @@
+### Proposition 39.1. Exact invariants of the compact response
+
+Equality of two responses in $K$ implies equality of $E$, the entire effective edge length multiset, $V$, and the entire multiset of $h_v\ge0$.
+
+Proof. If two finite length lists differ, let $A_*$ be their smallest length with different multiplicities. At $\gamma=2A_*$, all contributions to $C_\gamma$ from smaller lengths agree, and larger lengths cannot contribute. The remaining difference is $2A_*$ times the multiplicity difference. This contradicts Lemma 38.2. Thus the length lists, and in particular $E$, agree.
+
+The rational term has expansion
+$$
+q_p(x)=A+\frac{B}{x}+O(x^{-2}),\qquad B=2V-E, \tag{39.1}
+$$
+even when some $h_v=0$. Its equality and the recovered $E$ give $V=(B+E)/2$. Each pole at $-h<0$ has residue equal to the multiplicity of the positive incident ratio $h$. The number of zero ratios is $V$ minus the sum of these residues. Equivalently the residue at zero is $V-E+n_0$, where $n_0$ is the zero-ratio multiplicity. Reading that residue as $V-E$ at a boundary point would be incorrect. ∎
+
+For the connected physical graphs the decoded first Betti number is $E-V+1$, also $V-B+1$. The zero-incidence boundary does not change the topology label whose counts are decoded. These statements recover counts and impedance invariants; they do not reconstruct adjacency, identify which length belongs to which edge, or recover individual physical masses, conductivities or densities. In particular the negative poles recover incident ratios, not vertex masses.
+

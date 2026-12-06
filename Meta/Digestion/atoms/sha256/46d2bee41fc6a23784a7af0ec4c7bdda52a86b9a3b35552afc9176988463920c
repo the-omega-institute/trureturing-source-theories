@@ -1,0 +1,34 @@
+### Proposition 41.2. What happens to the actual scalar traces
+
+For these very physical models the normalized matrices are
+$$
+\widetilde M_{G,t}(x)=x^2I+tK_G(x),
+$$
+where $K_G$ and its derivative are bounded on each compact positive $x$ interval. Hence, locally uniformly there,
+$$
+\frac d{dx}\log\det\widetilde M_{G,t}(x)=\frac{2V_G}{x}+O(t).
+$$
+Substituting the actual edge contributions in (37.4) gives
+$$
+\lim_{t\downarrow0}[F_{\mathrm I,t}(x)-F_{\triangle,t}(x)]
+=3[\coth(3x)-\coth x]<0\qquad(x>0). \tag{41.3}
+$$
+This limiting difference is nonzero at every fixed finite frequency. Its magnitude is $O(e^{-2x})$ as $x\to\infty$.
+
+For any fixed finite list $c_i>0$, with $c_*=\min_i c_i$, it follows that
+$$
+\begin{aligned}
+\limsup_{t\downarrow0}\max_i
+ |F_{\mathrm I,t}(Rc_i)-F_{\triangle,t}(Rc_i)|
+ &=O(e^{-2Rc_*}),\\
+\limsup_{t\downarrow0}\max_i
+ |T_{\mathrm I,t}(Rc_i)-T_{\triangle,t}(Rc_i)|
+ &=O(R^{-1}e^{-2Rc_*})
+\end{aligned} \tag{41.4}
+$$
+as $R\to\infty$. These are iterated limits: first $t\downarrow0$ at each fixed $R$, then $R\to\infty$. Equivalently one can choose a sufficiently small positive $t$ for each large $R$. No uniform estimate in an arbitrary joint path $(R,t)$ is being inferred from the local $O(t)$ estimate.
+
+Consequently no positive additive error radius can work uniformly over all these unbounded frequency rescalings. This is compatible with Theorem 37.1, whose particular fixed design has its own separation margin. Moreover shrinking absolute raw traces at large shifts is not specific to vanishing incident ratios; the obstruction specific to the polynomial argument is (41.2). Neither (41.3) nor (41.4) says that every fixed finite set of exact scalar readings fails, or that these two graphs are isospectral. Their remaining edge signature is precisely information retained in §§38–40.
+
+One may instead take $c_e=\rho_e=1$ and masses $t^{-1}$ on the interval and $2t^{-1}$ on the triangle. It gives the same normalized incidences and responses. The bounded-mass realization above establishes that mass blowup is unnecessary.
+
