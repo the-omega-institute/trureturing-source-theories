@@ -1,0 +1,13 @@
+### Theorem 43.1. Any prescribed design of the stated size suffices
+
+Put
+$$
+L_*=(2V_{\max}+3)^{2E_{\max}},\qquad
+M_*=(4V_{\max}+2)L_*. \tag{43.3}
+$$
+For **any prescribed $M_*$ distinct positive numbers** $x_1,\ldots,x_{M_*}$, exact agreement of the raw scalar traces $T_p(x_i)=T_{p'}(x_i)$ implies $F_p=F_{p'}$ on $(0,\infty)$. It therefore implies equality of $V,E,\beta_1=E-V+1$, the effective edge-length multiset, and the vertex-total multiset, with all multiplicities and zero totals included. The physical resolvent shifts are $s_i=x_i^2$; thus the assertion also allows any prescribed $M_*$ distinct positive shifts. For example, one may fix $x_i=i x_*$ for any fixed $x_*>0$.
+
+On the compact class (43.1), each such fixed design admits a Borel count decoder and a strictly positive uniform additive-noise tolerance for the raw readings. For each prescribed positive accuracy in the two sorted multisets, the **same design and sample count** admit a Borel decoder with a positive uniform tolerance giving that accuracy and the exact counts jointly. The tolerances may depend on the chosen design and, for continuous invariants, on the requested accuracies. No positive lower bound on incidence, spacing of lengths, commensurability, or distinctness of totals is required.
+
+The bound is a universal sufficiency bound, not a minimal sample count or an explicit noise modulus. The exact-equality implication uses only the count bounds, positive edge lengths, and finite nonnegative incidences; the compact bounds in (43.1) are needed for its uniform noisy consequence.
+

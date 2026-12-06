@@ -1,0 +1,25 @@
+### Proposition 47.2. Distinct positive endpoint incidences with the same complete spectrum
+
+Take two vertices with fixed masses $m_1=m_2=1$, joined by two parallel edges. Give both edges physical length $A>0$ and set
+$$
+c_i=\rho_i=C_i>0,\qquad C_1+C_2=C\quad\text{fixed}. \tag{47.3}
+$$
+Every edge has diffusivity $c_i/\rho_i=1$, effective length $A_i=A$, and positive actual physical coefficients. At both endpoints $d_{i,1}=d_{i,2}=C_i$, so the shared-vertex physical consistency constraints hold exactly. The normalized current matrix is
+$$
+\widetilde M(x)=x^2I+xC
+\begin{pmatrix}
+\coth(Ax)&-\operatorname{csch}(Ax)\\
+-\operatorname{csch}(Ax)&\coth(Ax)
+\end{pmatrix}. \tag{47.4}
+$$
+It depends only on the sum $C$. The full edge contribution is always $2[A\coth(Ax)-1/x]$. Hence the complete actual scalar trace is independent of the positive split in (47.3). Equality of these scalar resolvent traces for all positive shifts implies equality of the spectra with multiplicities: their meromorphic continuations have the same poles and residues at the negatives of the discrete eigenvalues.
+
+For example, $(C_1,C_2)=(1,3)$ and $(2,2)$ give the same full trace and spectrum with $C=4$, while their individual endpoint incidences differ even modulo edge permutation and vertex relabelling. More generally a continuous family of inequivalent positive splits exists. The total distributed capacity $A(C_1+C_2)$, vertex masses, physical lengths, diffusivities, count pair $(2,2)$, length multiset $\{A,A\}$, and total multiset $\{C,C\}$ all agree. Thus this ambiguity is compatible with, and sharply limits the interpretation of, Theorem 43.1.
+
+An arbitrary pair of positive endpoint vectors in the enlarged surrogate need not be physical. For parallel edges between the same vertices, common masses require
+$$
+\frac{d_{i,1}}{d_{i,2}}=\frac{m_2}{m_1}
+\quad\text{for every }i. \tag{47.5}
+$$
+In particular the audit's starting vectors $u=(1,2)$ and $r=(2,1)$, interpreted as $d_{i,1}=u_i^2$ and $d_{i,2}=r_i^2$, have ratios $1/4$ and $4$. No shared pair of positive vertex masses realizes them. Their common orthogonal-rotation invariance is an algebraic surrogate example, not that claimed physical construction. The fixed-sum family (47.3) supplies a fully physical replacement.
+

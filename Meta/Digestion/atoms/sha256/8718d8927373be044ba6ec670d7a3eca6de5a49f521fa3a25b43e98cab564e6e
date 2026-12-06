@@ -1,0 +1,73 @@
+## 44. Clearing the exact physical characteristic expression
+
+For one parameter point, suppress its subscript and define
+$$
+S(x)=\prod_{e=1}^E\sinh(A_ex),\qquad
+\mathcal D(x)=S(x)\det\widetilde M(x),\qquad
+N(x)=S(x)\widetilde M(x),\qquad P(x)=\det N(x). \tag{44.1}
+$$
+The scalar functions $S$, $\mathcal D$ and $P$ are positive on $x>0$. Direct differentiation of the physical identity (43.2), without discarding any edge contribution, gives
+$$
+F(x)=\frac{\mathcal D'(x)}{\mathcal D(x)}-\frac Ex,
+\qquad
+\mathcal D(x)=\frac{P(x)}{S(x)^{V-1}},
+\qquad
+F(x)=\frac{P'}P-(V-1)\frac{S'}S-\frac Ex. \tag{44.2}
+$$
+Equivalently $F=(\log(x^{-E}\mathcal D))'$. The normalization $x^{-E}$ must not be dropped. It is the same edge-Dirichlet normalization underlying the characteristic construction of §24.1. For the finite-zero argument it is enough to use $P$, which clears every entry denominator before taking a determinant; no polynomial assertion about a quotient in (44.2) is needed.
+
+Each entry of $N$ is a real exponential polynomial
+$$
+\sum_{\lambda}p_{\lambda}(x)e^{\lambda x},\qquad
+\deg p_{\lambda}\le2,\qquad
+\lambda\in\left\{\sum_{e=1}^E\epsilon_eA_e:
+                          \epsilon_e\in\{-1,0,1\}\right\}. \tag{44.3}
+$$
+Indeed, the free diagonal term is $x^2S$. A $\coth(A_ex)$ term becomes $x\cosh(A_ex)\prod_{f\ne e}\sinh(A_fx)$ times its incidence coefficient. A $\operatorname{csch}(A_ex)$ term becomes $x\prod_{f\ne e}\sinh(A_fx)$ times its coefficient. These are exact expressions on $x>0$ and finite exponential expressions on the whole real axis.
+
+The determinant therefore has a representation
+$$
+P(x)=\sum_{m\in\{-V,\ldots,V\}^E}
+             p_m(x)\exp\!\left(x\sum_e m_eA_e\right),
+\qquad \deg p_m\le2V. \tag{44.4}
+$$
+After collecting equal real exponents its support has at most $(2V+1)^E$ elements. Its highest polynomial-degree part is exactly $x^{2V}S(x)^V$: obtaining $2V$ requires the free $x^2S$ term in every determinant row. Since $S^V\not\equiv0$, the collected exponential-polynomial degree is exactly $2V$. We will only need the upper bound. Relations or collisions among the lengths can identify exponent vectors; they cannot increase the degree or the number of distinct exponents.
+
+For two models $G,H$, multiplication of $F_G-F_H$ by the positive quantity $xP_GP_HS_GS_H$ gives the exact numerator
+$$
+\begin{aligned}
+\mathcal R_{G,H}(x)={}&x\bigl[
+P_G'P_HS_GS_H-P_H'P_GS_GS_H\\
+&\quad -(V_G-1)S_G'S_HP_GP_H
+             +(V_H-1)S_H'S_GP_GP_H\bigr]\\
+&\quad +(E_H-E_G)P_GP_HS_GS_H. \tag{44.5}
+\end{aligned}
+$$
+Its polynomial degree and number of distinct real exponents satisfy
+$$
+\begin{aligned}
+\deg_{\rm pol}\mathcal R_{G,H}&\le2(V_G+V_H)+1\le4V_{\max}+1,\\
+\#\operatorname{supp}\mathcal R_{G,H}
+&\le(2V_G+3)^{E_G}(2V_H+3)^{E_H}\le L_*. \tag{44.6}
+\end{aligned}
+$$
+For the second inequality, temporarily regard the two edge lists as separate generators. Every exponent is of the form
+$$
+\sum_{e\in G}m_eA_e+\sum_{f\in H}n_fA_f,
+\qquad |m_e|\le V_G+1,\quad |n_f|\le V_H+1.
+$$
+Differentiation changes polynomial coefficients but introduces no new exponent. Collection is then performed in the real numbers, including coincidences between the two models.
+
+The added $1$ in the degree bound in (44.6) cannot generally be removed for this numerator. Its coefficient at polynomial degree $2(V_G+V_H)+1$, regarded as a finite exponential sum, is
+$$
+S_G^{V_G}S_H^{V_H}(S_G'S_H-S_H'S_G). \tag{44.7}
+$$
+For example, compare two physical one-vertex, one-loop graphs of different effective lengths $A,B>0$. Then $S_G=\sinh(Ax)$ and $S_H=\sinh(Bx)$, and the last factor is nonzero when $A\ne B$. Thus this numerator really has degree $5$ when $V_G=V_H=1$, even with strictly positive masses and conductivities. This corrects the degree-reduction comment in the Pro audit. Additional factorizations can yield other valid bounds; no such reduction is used in (43.3).
+
+Loops and parallel edges require no exceptions in this calculation. A loop with its common endpoint incidence $d$ contributes
+$$
+2xd[\coth(A_ex)-\operatorname{csch}(A_ex)]
+=2xd\tanh(A_ex/2) \tag{44.8}
+$$
+to one vertex diagonal and contributes $2d$ to $h_v$. After multiplication by $S$ it is $2xd(\cosh(A_ex)-1)\prod_{f\ne e}\sinh(A_fx)$, still of form (44.3). Each parallel edge is kept as its own factor in $S$, including when lengths coincide. Neither merging equal-length edges nor treating a loop as two independent vertices is permitted.
+
