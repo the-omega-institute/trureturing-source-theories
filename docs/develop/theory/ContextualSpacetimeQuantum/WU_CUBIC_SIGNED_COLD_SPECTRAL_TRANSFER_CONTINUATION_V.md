@@ -3491,3 +3491,122 @@ check the same decoded certificate with the existing cuts and exact checker.
 [Compressed certificate](../wu-warm-coherence-evidence/sharp/bloch-certificate.json.gz) · [Exact replay entry point](../wu-warm-coherence-evidence/sharp/replay_bloch_slab.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 364. A one-sided spectral derivative for every complex frame
+
+Use the same two-mode cubic Wu functional as in Theorem 362.1. In
+warm-first occupation order, the jumps are
+$J_w=|0\rangle\langle1|\otimes I$ and
+$J_c=Z\otimes|0\rangle\langle1|$, where $Z=\operatorname{diag}(1,-1)$.
+The reference remains
+$D=\operatorname{diag}(1,8)/9\otimes\operatorname{diag}(1,4096)/4097$.
+Let $\Delta$ denote the complete normalized deficit with the original
+coefficient $\alpha_0=255/(1456\log2)$.
+
+Fix any common complex orthonormal frame $U$, and fix
+$r\in[49/25,51/25]$, $u\in[4/25,41/50]$. Write
+$x=(r,1,c,cu)$, $m_i=x_i^3$, $T=\sum_i m_i$, and
+$\rho(c)=U\operatorname{diag}(m_i/T)U^*$. Put $c_0=69/500$.
+
+**lemma 364.1.** For every such frame and every $137/1000\le c\le c_0$,
+the function $F(c)=T\Delta(\rho(c))$ satisfies $F'(c)<3/10$.
+
+For one jump let $V_{ij}=|\langle\psi_i,J\psi_j\rangle|^2$ in
+target-first order. The two jump parameters $(\theta,g,f)$ are
+$(2,1/4,765/1456)$ and $(16,9/16388,765/364)$. By Continuation IV
+(272.3), the corresponding costs are
+$$
+k(v,w)=A_\theta v^3+gw^3-g\theta^2v^2w-g\theta vw^2,qquad
+A_\theta=g\theta^3-f,
+$$
+and $F$ is the sum over both jumps of $k(x_i,x_j)V_{ij}$ plus
+$\alpha_0 H$, where
+$H=T\log T-\sum_i m_i\log m_i-T\log K$ and
+$K=(9/8)(4097/4096)$. In particular the Gibbs field remains in the
+actual full deficit.
+
+For $L=\{2,3\}$, summing the balances
+$\sum_j(V_{ij}+V_{ji})=1$ over $i\in L$ gives twice the internal
+sum $\sum_{i,j\in L}V_{ij}$ plus the two nonnegative cross-block
+sums. Thus the internal sum is at most one, with diagonal entries
+counted twice in the balance. A cost with both indices outside $L$
+is constant. If only $j\in L$, its derivative has sign at most
+zero because the derivative factor is
+$3x_j^2-\theta^2 x_i^2-2\theta x_ix_j$ and $3c_0^2<\theta^2$.
+If only $i\in L$, its derivative has sign at most zero because
+$3A_\theta c_0^2<g\theta$, for each mode, and $x_j\ge1$.
+If both are in $L$, homogeneity gives
+$k'(x_i,x_j)\le3c_0^2(A_\theta+g)$, since
+$(x_i/c,x_j/c)$ has entries at most one and $A_\theta>0$.
+Summing gives an upper bound $38949741/364000000$ on the derivative
+of the sum of the two transition terms.
+
+The entropy derivative is
+$$
+H'=3c^2\{(1+u^3)\log(T/(Kc^3))-u^3\log(u^3)\}.
+$$
+Here $T\le T_{\max}=148339704793789/15625000000000<10$,
+$\log(T_{\max}/(137/1000)^3)<33/4$, and $\alpha_0<253/1000$.
+The logarithm tangent bound at $3/8$, together with
+$\log(8/3)<1$, gives $-v\log v\le3/8$ for positive $v$.
+The rational logarithm comparisons follow from the forty-term
+atanh brackets of Continuation IV §272 with binary range reduction.
+If $\log(T/(Kc^3))$ is nonnegative, replace $1+u^3$ by
+$1+(41/50)^3$ before using the logarithm bound. A negative logarithm
+instead contributes a nonpositive term. In either case
+$H'\le94080592719/125000000000$ and
+$$
+ F'\le\frac{3383196892419537}{11375000000000000}<\frac3{10}.
+$$
+Only the physical shared-frame balances were used on the transition
+terms. The estimate is uniform on the closed $r,u$ rectangle.
+
+## 365. Strict deficits below the certified endpoint
+
+**theorem 365.1.** In the same closed $r,u$ rectangle, with its unrestricted
+physical complex frame, one has
+$$
+\begin{aligned}
+\Delta(\rho(c))&>10^{-7}
+&&\text{for } 5519/40000\le c\le69/500,\\
+\Delta(\rho(c))&>10^{-8}
+&&\text{for } 34493/250000\le c\le69/500.
+\end{aligned}
+$$
+
+Theorem 362.1 gives $F(c_0)>T(c_0)/10^6$ for the very same frame.
+Integrating Lemma 364.1 along its faithful spectral path yields
+$$
+ F(c)>\frac{1+(49/25)^3}{10^6}-\frac3{10}(c_0-c).
+$$
+For the first lower endpoint the right side is
+$32173/31250000000>10/10^7$. For the second it is
+$253/1953125000>10/10^8$. Since $T<10$ and these quantities are
+positive, division proves both strict margins on the stated closed
+boxes. This argument uses the previous exact certificate at $c_0$
+and a uniform one-sided derivative below it.
+
+For the original observable $X>0$ put
+$Y=D^{1/6}XD^{1/6}$ and $\rho=Y^3/\operatorname{Tr}Y^3$.
+The homogeneous deficit in the two strips exceeds
+$10^{-7}\operatorname{Tr}Y^3$ and
+$10^{-8}\operatorname{Tr}Y^3$, respectively. The inverse
+$X=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every faithful state in
+the strips. The adjoining proof in Theorem 362.1 retains its
+$10^{-6}$ margin. The general coherent sign at smaller $c$ and
+the full original time equivalence remain open.
+[Wu v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+## 366. Rational arithmetic and physical scope
+
+The small exact replay checks the four derivative cases for all
+$32$ costs, the logarithmic brackets, the one-sided derivative
+constant and the strict rational excesses. It also checks the actual
+complex CAR transition balances in a Gaussian-rational frame. The
+endpoint uses the exact published $95,131$-leaf certificate of
+Theorem 362.1. Main's existing cubic occupation bounds use specified
+occupation hypotheses. Here the balance argument transports the
+endpoint over a spectral interval for every complex frame at the
+same reference.
+
+## 追加锚（本行以下为增补区）

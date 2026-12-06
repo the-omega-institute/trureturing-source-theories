@@ -1,0 +1,16 @@
+## 364. A one-sided spectral derivative for every complex frame
+
+Use the same two-mode cubic Wu functional as in Theorem 362.1. In
+warm-first occupation order, the jumps are
+$J_w=|0\rangle\langle1|\otimes I$ and
+$J_c=Z\otimes|0\rangle\langle1|$, where $Z=\operatorname{diag}(1,-1)$.
+The reference remains
+$D=\operatorname{diag}(1,8)/9\otimes\operatorname{diag}(1,4096)/4097$.
+Let $\Delta$ denote the complete normalized deficit with the original
+coefficient $\alpha_0=255/(1456\log2)$.
+
+Fix any common complex orthonormal frame $U$, and fix
+$r\in[49/25,51/25]$, $u\in[4/25,41/50]$. Write
+$x=(r,1,c,cu)$, $m_i=x_i^3$, $T=\sum_i m_i$, and
+$\rho(c)=U\operatorname{diag}(m_i/T)U^*$. Put $c_0=69/500$.
+
