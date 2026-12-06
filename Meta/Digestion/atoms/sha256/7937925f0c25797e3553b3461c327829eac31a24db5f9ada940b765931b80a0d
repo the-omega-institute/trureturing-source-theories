@@ -1,0 +1,25 @@
+**lemma 246.2 (physical cold loss and its colder half-line).** For every family (246.2),
+
+$$
+ R_c\ge-M_R(a),\qquad
+ M_R(a)=\begin{cases}
+ \gamma_R(Ru+R^2v),&0\le a\le1/9,\\
+ \gamma_R(2R^2+R)(u+v)/3,&1/9\le a\le1/2.
+ \end{cases}
+ \qquad M_R(a)\le M_{16}(a)=:M(a).
+ \tag{246.5}
+$$
+
+At $a=1/9$, $R=16$, the bound $M=264/4097$ for this cold rotation term is sharp.
+
+Proof. Put $x_i=(\sigma_i)_{00}$. Jensen on the spectral measures of the physical matrices gives $A_i\le x_i^{2/3}$, $C_i\le x_i^{1/3}$, $B_i\le(1-x_i)^{2/3}$ and $D_i\le(1-x_i)^{1/3}$. Drop the nonnegative diagonal products in $R_c$. Apply $x^{2/3}y^{1/3}\le(2x+y)/3$ and its reversed-exponent version to its four negative products. Their unsigned sum before multiplication by $\gamma_R$ is at most
+
+$$
+ \frac{(R^2+2R)(u+v)+(R^2-R)(2u-v)x_0+(R^2-R)(2v-u)x_1}{3}.
+ \tag{246.6}
+$$
+
+Because $v\ge u$, the coefficient of $x_1$ is nonnegative. The coefficient of $x_0$ changes sign at $v=2u$, equivalently $a=1/9$ in the interior. Maximizing on $[0,1]^2$ gives $Ru+R^2v$ on the first branch and $(2R^2+R)(u+v)/3$ on the second. At $a=0$ both are zero by continuity. The derivatives of $R/(1+R^3)$ and $R^2/(1+R^3)$ have numerators $1-2R^3$ and $R(2-R^3)$, so both decrease for $R\ge16$. This proves (246.5).
+
+For $a=1/9$, $u=2/9$, $v=4/9$. At $R=16$ the Young bound (246.6) is $(576+480x_1)/9\le1056/9$ and $\gamma_{16}(1056/9)=264/4097$. The physical pair $\sigma_0=|1\rangle\langle1|$, $\sigma_1=|0\rangle\langle0|$ attains $R_c=-264/4097$. No sharpness is asserted for general $a$. $\square$
+

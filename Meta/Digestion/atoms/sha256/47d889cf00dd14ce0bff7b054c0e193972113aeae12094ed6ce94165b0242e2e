@@ -1,0 +1,49 @@
+**proposition 248.1 (faithful Gibbs-spectrum point outside the prior cold strips).** At $(2,16)$ in the CAR model, put
+
+$$
+\begin{gathered}
+ p=1/10000,\qquad \eta=1/1000,\qquad
+ U=\begin{pmatrix}\sqrt{1-p}&i\sqrt p\\i\sqrt p&\sqrt{1-p}\end{pmatrix},\\
+ a_c=1/4097,\qquad d=4095/4097,\qquad
+ \xi_0=(0,1)^{\mathsf T},\quad \xi_1=(i\sqrt\eta,\sqrt{1-\eta})^{\mathsf T},\\
+ \sigma_i=a_cI+d|\xi_i\rangle\langle\xi_i|,\qquad
+ \rho=(U\otimes I)\operatorname{diag}(\sigma_0/9,8\sigma_1/9)(U^\ast\otimes I).
+ \tag{248.1}
+\end{gathered}
+$$
+
+This is faithful, has all six occupation off-diagonal entries nonzero, and has joint spectrum $(32768,4096,8,1)/36873$. Its ordered root ratios are $(2,1,1/8,1/16)$ in the old residual root box. It is warm classical, but is neither warm occupation-block diagonal nor classical in any cold basis. With the actual cold marginal $\sigma=\operatorname{Tr}_w\rho$, set $q=\sigma_{00}$, $s=\lambda_{\min}(\sigma)$ and $L=\lambda_3(\rho)+\lambda_4(\rho)$. Then
+
+$$
+\begin{gathered}
+ q=\frac{116}{102425}<\frac1{25},\qquad L=\frac1{4097},\\
+ s-L=\frac{4095}{8194}\left(1-\sqrt{1-\frac{32}{81000}}\right)
+       >\frac{(q-1/4097)^2}{100}>0,\\
+ \Delta_{16}(\rho)=\frac{49020026776337133}{109105158500000000000}>0,\qquad
+ \frac{7p(92248p+10177)}{852176}
+       =\frac{89129467}{10652200000000}>\frac8{1000000}.
+ \tag{248.2}
+\end{gathered}
+$$
+
+Proof. Both conditionals have eigenvalues $(1,4096)/4097$. Unitary conjugation in (248.1) preserves positivity, normalization and the stated joint spectrum. Direct substitution gives every nonzero off-diagonal entry. The cold conditionals do not commute. A common cold classical basis would diagonalize both, which is impossible. The off-diagonal warm occupation block is nonzero since $p>0$ and $\sigma_0\ne8\sigma_1$.
+
+The actual cold marginal is $\sigma_0/9+8\sigma_1/9$, independent of the warm rotation, and its two eigenvalues give the first two lines of (248.2). The strict lower bound on $s-L$ follows already from $1-\sqrt{1-t}\ge t/2$ at $t=32/81000$ and an exact rational comparison. Thus the point is outside the $q\ge1/25$ uniform strips and the parabolic strip of continuation III Theorem 163.1, with genuinely positive displacement.
+
+For a direct exact physical energy evaluation let $C_0=\operatorname{diag}(1,16)$, $C_1=I+15|\xi_1\rangle\langle\xi_1|$, and
+
+$$
+ Q=(U\otimes I)\operatorname{diag}(C_0,2C_1)(U^\ast\otimes I).
+$$
+
+Then $Q^3=36873\rho$, so both mixed traces in (246.1) are computed exactly by cubic matrix multiplication with common denominator $36873$. The spectrum equals the product Gibbs spectrum; hence its entropy cancels the Gibbs entropy and the remaining entropy term is the true occupation field. With $w=\operatorname{Tr}\rho(|0\rangle\langle0|\otimes I)=1/9+(7/9)p$, this gives
+
+$$
+ \alpha_{16}D_{\rm rel}(\rho\Vert D)
+       =\frac{765}{1456}(w-1/9)+\frac{765}{364}(q-1/4097).
+$$
+
+Substitution of $J_w=e\otimes I$ and the literal signed $J_c=Z\otimes e$ into (246.1) gives exactly the deficit in (248.2), and (247.6) gives its floor. This uses physical occupations, exact roots and both original mixed traces. $\square$
+
+The low-mass argument (247.2) already covers every warm-classical point in the inherited faithful residual box: its joint spectrum splits into two two-element warm blocks. The smaller block cannot contain $\lambda_1>22/25$, so its mass is at most $\lambda_2+L<59/500+3/2000=239/2000<1/8$. The complete theorem also covers all other warm-classical spectra, not only this box.
+

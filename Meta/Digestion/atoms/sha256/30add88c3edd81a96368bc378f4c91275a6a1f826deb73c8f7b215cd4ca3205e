@@ -1,0 +1,86 @@
+**theorem 247.1 (all complex warm-classical states at cold odds at least sixteen).** At actual warm root odds $2$ and every actual cold root odds $R\ge16$, the original equal-cap cubic Wu deficit (246.1) is nonnegative on every density classical in some warm qubit basis. Both interaction signs, every rank, arbitrary warm eigenvalues and arbitrary independent complex cold conditionals are included. Equality holds exactly at $\rho=D$. Equivalently, on this family the original positive homogeneous observable has equality exactly at $X=c_0I$, $c_0\ge0$.
+
+Proof. Set $D_{\rm bin}(a\Vert1/9)=a\log(9a)+b\log(9b/8)$, with the continuous value at $a=0$. The actual warm relative entropy is
+
+$$
+ D_{\rm rel}(\tau\Vert d_w)=D_{\rm bin}(a\Vert1/9)+\log8\,(1-2a)p.
+$$
+
+Let $A(a)=639(1-2a)/1456=c\log8\,(1-2a)$ and $H=G_w+a\delta_c(\sigma_0)+b\delta_c(\sigma_1)\ge0$. Lemmas 246.1–246.2 and (246.3) imply, for both signs,
+
+$$
+ \Delta_R(\rho)\ge H+cD_{\rm bin}(a\Vert1/9)+A(a)p-4M(a)p(1-p).
+ \tag{247.1}
+$$
+
+For the commuting sign this follows by subtracting the additional nonnegative quantity $4M(a)p(1-p)$ from its stronger bound.
+
+First suppose $0\le a\le1/8$. Then $u\le1/4$, $v\le1/2$, and either branch of (246.5) yields $M(a)\le297/4097$. Also $A(a)\ge1917/5824$. Since $p\in[0,1]$, (247.1) gives
+
+$$
+ \Delta_R(\rho)\ge H+cD_{\rm bin}(a\Vert1/9)
+       +\frac{935037}{23860928}p+\frac{1188}{4097}p^2,
+ \qquad \frac{935037}{23860928}>\frac1{26}.
+ \tag{247.2}
+$$
+
+All terms are nonnegative. Equality requires $a=1/9$, $p=0$, and then the positive weights in $H$ and the strict one-qubit equality force $\sigma_0=\sigma_1=d_c$. This is precisely $\rho=D$.
+
+For $1/8\le a\le1/2$, put $x=(a/(1-a))^{1/3}$. Then $13/25<x\le1$, and
+
+$$
+ s(x)=\frac{x^3}{1+x^3}=a,\qquad
+ M(x)=\frac{396}{4097}\frac{x+x^2}{1+x^3},\qquad
+ A(x)=\frac{639}{1456}\frac{1-x^3}{1+x^3}.
+$$
+
+For $A\ge0$ and $M>0$, completing the square on $p\in[0,1]$ gives the exact minimum
+
+$$
+ \min_{0\le p\le1}\{Ap-4Mp(1-p)\}
+       =-\frac{\max(0,4M-A)^2}{16M}.
+ \tag{247.3}
+$$
+
+The following rational cover proves
+
+$$
+ cD_{\rm bin}(s(x)\Vert1/9)-\frac{\max(0,4M(x)-A(x))^2}{16M(x)}
+       >\frac1{100000}\quad(13/25\le x\le1).
+ \tag{247.4}
+$$
+
+Here are the complete enclosure and acceptance conditions. For rational $1\le y\le2$, put $z=(y-1)/(y+1)$ and define
+
+$$
+ L(y)=2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1},\qquad
+ U(y)=L(y)+\frac{2z^{65}}{65(1-z^2)}.
+$$
+
+The positive atanh series and its geometric tail give $L(y)\le\log y\le U(y)$. Extend these rational brackets to every rational $y>0$: for $y<1$ use $L(y)=-U(1/y)$, $U(y)=-L(1/y)$; for $y>2$ divide by $2^m$ until the result lies in $[1,2]$, adding $mL(2)$ and $mU(2)$ to the respective endpoints. Define $c_{\rm lo}=639/(4368U(2))>0$.
+
+On a rational closed interval $[l,h]\subseteq[13/25,1]$, set
+
+$$
+\begin{aligned}
+ s_l&=s(l),\\
+ B_l&=s_lL(9s_l)+(1-s_l)L(9(1-s_l)/8),\\
+ F(l,h)&=c_{\rm lo}B_l-
+       \frac{\max(0,4M(h)-A(h))^2}{16M(h)}.
+ \tag{247.5}
+\end{aligned}
+$$
+
+Require $B_l>0$, $A(h)\ge0$ and $M(h)>0$. Since $s_l>1/9$ and $s$ increases, the binary divergence increases throughout this interval: its derivative with respect to $s$ is $\log(8s/(1-s))>0$. The two positive weights in $B_l$ preserve the downward log bounds. Thus $D_{\rm bin}(s(x)\Vert1/9)\ge B_l>0$, allowing multiplication by $c_{\rm lo}\le c$. Furthermore $A$ decreases, and $M$ increases because
+
+$$
+ \frac{d}{dx}\frac{x+x^2}{1+x^3}
+       =\frac{(1-x)(x+1)^3}{(1+x^3)^2}\ge0.
+$$
+
+For $A\ge0$, $M>0$, the loss in (247.3) increases with $M$ and decreases with $A$; this also follows directly by minimizing $Ap-4Mp(1-p)$ over the fixed interval $p\in[0,1]$. Consequently $F(l,h)$ is a lower bound for the left side of (247.4) at every point of $[l,h]$.
+
+Start with $[13/25,1]$ at depth zero. Accept a closed interval only if all the preceding conditions hold and its exact rational $F(l,h)>1/100000$. Otherwise replace it by both closed midpoint children, requiring depth less than $24$ before a split. The exact replay `warm_classical_cover.py` terminates with $56$ accepted leaves and maximum depth $7$. Sorting the leaves verifies that the first left endpoint is $13/25$, the last right endpoint is $1$, and each right endpoint equals the next left endpoint. It also checks $(13/25)^3/(1+(13/25)^3)<1/8$, so the low-$a$ and covered regions overlap. Every acceptance decision is a comparison of fractions; no optimizer, sample grid or floating-point predicate enters this cover. These conditions prove (247.4) on the whole closed interval.
+
+Equations (247.1), (247.3) and (247.4) make the remaining range strictly positive. Together with (247.2) this proves the theorem, including the singular endpoints. Direct substitution gives $\Delta_R(D)=0$. Under the density-to-observable transformation in §246, this is exactly scalar positive $X$, with $X=0$ added by homogeneity. $\square$
+

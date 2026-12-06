@@ -1,0 +1,11 @@
+**corollary 247.2 (sharper thermal-warm floor).** If the warm block masses are $a=1/9$, $b=8/9$, then for both signs and every $R\ge16$,
+
+$$
+ \Delta_R(\rho)\ge
+ \frac{7p(92248p+10177)}{852176}
+       +G_w+\tfrac19\delta_c(\sigma_0)+\tfrac89\delta_c(\sigma_1).
+ \tag{247.6}
+$$
+
+Proof. At $R=16$ the exact warm qubit deficit is $\delta_w(\tau)=p(104p+71)/208$. Lemma 246.2 gives the sharp cold loss $264/4097$. Subtracting $4p(1-p)(264/4097)$ from this exact warm deficit factors as the displayed floor. For $R\ge16$, coefficient ordering only increases the warm deficit and decreases the cold loss bound. The retained cold deficits use their actual $R$. $\square$
+

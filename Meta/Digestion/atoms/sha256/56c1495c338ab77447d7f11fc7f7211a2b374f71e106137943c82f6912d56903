@@ -1,0 +1,16 @@
+**proposition 250.1 (failure of independent interpolation without the edge conditions).** If there is an internal occupation edge or two distinct edges of one mode between the same ordered pair of distinct blocks, the independent within-block spectral permutation mechanism of Theorem 249.1 does not reproduce every mode energy for all physical densities. This failure persists with faithful densities, real exponent $p>1$ and any finite temperature of the affected mode.
+
+Proof. In the internal case select one directed edge $y\to x$ of mode $j$ in one block. Use distinct positive eigenvalues $h>l$ on their span, mixed by a two-level rotation with probabilities $u,1-u$ and $0<u<1$. Use diagonal positive entries elsewhere, and normalize all eigenvalues together. Every other edge of this mode pairs vertices outside the selected span, since the mode is a matching. For $a+b=1$ with $a,b>0$, the actual mixed trace from the edge is
+$$
+ (u h^a+(1-u)l^a)((1-u)h^b+u l^b).
+$$
+The permutation average at the fixed eigenprojection probabilities is
+$u h^a l^b+(1-u)l^a h^b$. The original value minus that average equals
+$u(1-u)(h^a-l^a)(h^b-l^b)>0$. Both original mixed terms carry negative coefficients in the energy. The affine term is preserved. This gives a strict difference for every allowed within-block permutation law with these projection probabilities, since the two distinguished eigenvalues are confined to the selected span.
+
+In the second case, select two directed edges $y_i\to x_i$ with distinct $y_i$ in one block and $x_i$ in the other. Use faithful two-level rotations with nonzero coherences on both selected spans and positive diagonal entries elsewhere. Change the phase on the $x_1,x_2$ coherence by a sign. The block eigenvalues, all their squared occupation overlaps and the affine field terms are fixed. In each original mixed trace, the two physical jumps contribute a cross term
+$2\operatorname{Re}((\rho^a)_{x_2x_1}s_1\overline{s_2}(\rho^b)_{y_1y_2})$,
+where $s_i$ are the physical jump signs. Choose phases to make this term strictly positive before the sign change. Positive powers of a two-by-two block multiply the original off-diagonal entry by a strictly positive divided difference, so both mixed terms change in the same direction. No other cross term of that mode can cancel because its directed edges are disjoint and the selected coherences are the only ones present. Any independent spectral permutations with the given occupation overlaps give the same averaged energy at both phases. Hence they cannot reproduce both energies. $\square$
+
+Theorem 249.1 extends the fixed-difference interpolation in continuation III Theorem 144.1 by using the separate rank-one interfaces of the physical jumps. Proposition 250.1 concerns exact interpolation with independent spectral permutations. The commuting three-mode state of continuation III Proposition 146.1 supplies a stronger isospectral deficit separation on a different partition.
+

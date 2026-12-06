@@ -1,0 +1,14 @@
+**theorem 249.1 (independent spectral permutations of occupation blocks).** Let $\mathscr P$ partition the occupation vertices. Assume that no directed occupation edge is internal to a block, and for each mode $j$ and each ordered pair of distinct blocks there is at most one directed $j$ edge from the second block to the first. Every complex density block diagonal in this partition admits a distribution of diagonal densities with exactly the same spectrum, for which every mode energy and the actual relative entropy to $D$ agree in expectation:
+
+$$
+ E_j(\rho)=\mathbb E E_j(Q_\omega),\qquad
+ D_{\rm rel}(\rho\Vert D)=\mathbb E D_{\rm rel}(Q_\omega\Vert D).
+ \tag{249.1}
+$$
+
+Consequently the best energy-to-entropy coefficient in this partition class is $c_*(p)$, and the original Wu deficit is at least $(c_*(p)-A_p(\beta))D_{\rm rel}(\rho\Vert D)$. The original inequality has equality only at $\rho=D$, or $X=cI$ for $c\ge0$ in the homogeneous physical observable. This includes degenerate and singular block spectra with no restriction on their phases.
+
+Proof. In each block $A$ choose an orthonormal spectral basis, including a completed basis of the kernel. The squared moduli of its change-of-basis entries from occupation vertices form a bistochastic matrix. Decompose it as a convex combination of permutation matrices. Independently in each block, sample a corresponding permutation of its eigenvalues onto the vertices. This preserves the complete spectrum and gives the physical power diagonals in expectation, for every positive power. In particular the entropy agrees because spectral entropy is fixed and the Gibbs field uses the expected diagonal.
+
+For mode $j$ between distinct blocks $A,B$, either the jump vanishes or it is a single signed monomial $s|x\rangle\langle y|$ with $x\in A$ and $y\in B$. In the spectral bases the squared transition strength between eigenvectors $u,v$ is $|\langle x,u\rangle|^2|\langle y,v\rangle|^2$. This is also the probability that their two eigenvalues are assigned to $x,y$ by the independent permutations. Multiply by the directed cell for those eigenvalues and sum over the two bases and all ordered block pairs. There are no internal edges. This proves the original energy identity, including the two different mixed powers and every phase of the monomial signs. Now apply the sharp diagonal inequality of Lemma 143.1. The partition class contains every diagonal density, in particular the faithful diagonal product minimizing sequences of that lemma, so its coefficient is sharp. The strict coefficient gap there and relative-entropy equality prove the claimed zero set, with the zero observable added by homogeneity. $\square$
+

@@ -1,0 +1,45 @@
+**lemma 246.1 (exact identity for the common physical warm rotation).** For (246.2) put $u=a^{2/3}b^{1/3}$, $v=a^{1/3}b^{2/3}$, $k=4p(1-p)$ and use the nonnegative real diagonal entries
+
+$$
+ A_i=(\sigma_i^{2/3})_{00},\quad B_i=(\sigma_i^{2/3})_{11},\quad
+ C_i=(\sigma_i^{1/3})_{00},\quad D_i=(\sigma_i^{1/3})_{11}.
+$$
+
+Define
+
+$$
+\begin{aligned}
+ R_c=\gamma_R\{&R^2[aA_0D_0+bA_1D_1-uA_0D_1-vA_1D_0]\\
+              &+R[aC_0B_0+bC_1B_1-vC_0B_1-uC_1B_0]\},\\
+ G_w&=E_2(\rho;J_w)-E_w^{(1)}(\tau)\ge0.
+\end{aligned}
+$$
+
+Then the CAR identity and the commuting identity are, respectively,
+
+$$
+\begin{aligned}
+ \Delta_R(\rho)&=G_w+\delta_w(\tau)+a\delta_c(\sigma_0)+b\delta_c(\sigma_1)+kR_c,\\
+ \Delta_R(\rho)&=G_w+\delta_w(\tau)+a\delta_c(\sigma_0)+b\delta_c(\sigma_1).
+ \tag{246.4}
+\end{aligned}
+$$
+
+Proof. In the warm block basis the $r$th powers of the blocks are $a^r\sigma_0^r$ and $b^r\sigma_1^r$. Each warm mixed-trace summand is its qubit summand times $\operatorname{Tr}(\sigma_i^r\sigma_j^{1-r})\le1$ by Schatten Hölder, for $r=1/3,2/3$. The traces are nonnegative, and their coefficients in the energy are negative. The affine trace depends only on $\tau$. This proves $G_w\ge0$, also for complex noncommuting conditionals and by continuity at zero eigenvalues.
+
+For CAR, unitarity gives $|(U^\ast ZU)_{ii}|^2=(1-2p)^2=1-k$ and $|(U^\ast ZU)_{ij}|^2=k$ for $i\ne j$. The literal rank-one cold jump gives
+
+$$
+ \operatorname{Tr}(\sigma_i^{2/3}e\sigma_j^{1/3}e^\ast)=A_iD_j,\qquad
+ \operatorname{Tr}(\sigma_i^{1/3}e\sigma_j^{2/3}e^\ast)=C_iB_j.
+$$
+
+Subtract the unrotated cold mixed traces to get exactly $kR_c$. Its affine trace is unchanged because it uses the true cold marginal. For $V=I$ the cold energy is invariant under the warm rotation, so this correction vanishes. Finally the direct-sum entropy and the actual two Gibbs fields give exactly
+
+$$
+ D_{\rm rel}(\rho\Vert D)=D_{\rm rel}(\tau\Vert d_w)
+              +aD_{\rm rel}(\sigma_0\Vert d_c)+bD_{\rm rel}(\sigma_1\Vert d_c).
+$$
+
+Combining these identities proves (246.4). $\square$
+
