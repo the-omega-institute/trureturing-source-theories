@@ -1,0 +1,23 @@
+**lemma 59.1 (Separated common boundaries).** For $g,r,v>0$,
+
+$$
+0\le\Psi_g(r,v)\le g(r-v)^2.
+\tag{59.4}
+$$
+
+Consequently, with $p=\max_i h_{i1}$ and $q=\max_i h_{i2}$,
+
+$$
+\begin{gathered}
+b_{i,+}\ge h_{i1}-h_{i2},\qquad
+b_{i,-}\le\Delta g_1(s_i-2v)^2-h_{i2}<h_{i1}-h_{i2},\\
+b_{i,+}-b_{i,-}\ge4\Delta g_1v(s_i-v)>0,\qquad
+-q\le b_-<b_+<p.
+\end{gathered}
+\tag{59.5}
+$$
+
+Proof. For the upper bound in (59.4) take an auxiliary finite spin with angles $0,v/\sqrt n$ and a coherent vector at $r/\sqrt n$, with $d=\lfloor\Delta n^2\rfloor$. Its $K$ distribution is binomial. The shell $|K-d\sin^2(r/\sqrt n)|\le n^{3/4}$ discards squared norm at most $2e^{-c\sqrt n}$ by the elementary binomial exponential-moment bound. Indeed the centered log moment is at most $Cdt\lambda^2$ for $|\lambda|\le1$; take $\lambda$ of order $n^{-1/4}$. Projection and normalization change the $K'$ expectation by $o(1)$ since $\|K'\|\le d$. The normalized expectation divided by $n$ tends to $\Delta(r-v)^2$. Scalar Jensen on the spectral distribution of $K'$ gives a Rayleigh lower bound $e^{-g\langle K'\rangle}$. Comparing with (58.5) proves (59.4). This auxiliary proof of a universal inequality changes no physical label.
+
+Apply (59.4) at $r=s_i$ and $r=s_i-v$. Subtraction uses $s_i^2-(s_i-2v)^2=4v(s_i-v)>0$. Nonnegativity of the rates gives $b_-\ge-q$; $s_i>v$ gives strictly positive $\Psi_{g_2}(s_i,v)$, hence $b_+<p$. The finite boundaries are ordered eventually for every $d>0$: their differences factor as $d/n$ times one-copy quantities, whose products with $n$ have the strict limits just proved. When $d=0$ both boundaries are zero. $\square$
+

@@ -1,0 +1,79 @@
+**lemma 58.1 (Finite shell norm certificate and its sharp rate).** Let $P,P'$ be rank-one projections on $\mathbb C^2$ with $0<\operatorname{Tr}(P(I-P'))<1$, and let $K,K'$ be their sums on $\operatorname{Sym}^d(\mathbb C^2)$. Put
+
+$$
+T_z=e^{zP/2}e^{-gP'}e^{zP/2},\quad\nu_z=\lambda_{\max}(T_z).
+$$
+
+For each $t\in(0,1)$ there is a unique real $z$ whose normalized top eigenvector $\psi_z$ satisfies $\langle\psi_z,P\psi_z\rangle=t$. For that $z$, every $w>0$, and $Q=1_{\{|K-dt|\le w\}}$,
+
+$$
+\nu_z^d e^{-zdt-|z|w}\Pr\{|\operatorname{Bin}(d,t)-dt|\le w\}
+\le\|Qe^{-gK'}Q\|\le\nu_z^de^{-zdt+|z|w}.
+\tag{58.3}
+$$
+
+For the actual moving projections, let $u_m=\sin^2(\phi_{2,m}-\phi_{1,m})$, $n u_m\to v^2$, and $n t_m\to r^2$. With the exact finite saddle $z_m$, moving gap $g_m\to g>0$, and $w=n^{3/4}$,
+
+$$
+\log\|Qe^{-g_mK'}Q\|
+=d\log\nu_{z_m}-z_mdt_m+O(n^{3/4})+O(n^{-1/2}),
+\tag{58.4}
+$$
+
+uniformly for $0\le d\le m$. Along every sequence with $d/m\to\Delta$,
+
+$$
+\frac1n\log\|Qe^{-g_mK'}Q\|\longrightarrow-\Delta\Psi_g(r,v).
+\tag{58.5}
+$$
+
+Proof. Symmetric tensor multiplicativity gives
+
+$$
+e^{zK/2}e^{-gK'}e^{zK/2}=\operatorname{Sym}^dT_z,\qquad
+\nu_z^d|\psi_z^{\otimes d}\rangle\langle\psi_z^{\otimes d}|
+\le\operatorname{Sym}^dT_z\le\nu_z^dI.
+$$
+
+Congruence by $e^{-zK/2}$ and compression by $Q$ give the upper bound and a rank-one lower bound. The latter's norm is exactly
+
+$$
+\nu_z^d\mathbb E[e^{-z\operatorname{Bin}(d,t)}1_{\{|\operatorname{Bin}(d,t)-dt|\le w\}}].
+$$
+
+Bounding this exponential on the shell proves (58.3), with either sign of $z$. This is a certificate for the compression's operator norm, rather than one pinched diagonal entry.
+
+In a phase-adjusted basis $P=\operatorname{diag}(0,1)$, write $e^{-gP'}=\begin{pmatrix}a&b\\b&c\end{pmatrix}$ with $b\ne0$. The top vector's low probability is
+
+$$
+t(z)=\frac12\left(1-\frac{a-e^zc}{\sqrt{(a-e^zc)^2+4e^zb^2}}\right),\quad
+t'(z)=\frac{e^zb^2(a+e^zc)}{[(a-e^zc)^2+4e^zb^2]^{3/2}}>0.
+$$
+
+It increases from 0 to 1, and differentiating the congruence gives $(\log\nu_z)'=t(z)$. This proves existence and uniqueness. The stated nonorthogonality condition holds eventually for the actual moving projections.
+
+Direct two-dimensional multiplication gives
+
+$$
+\operatorname{tr}T_z=1+e^{z-g}+u(e^z-1)(1-e^{-g}),\qquad\det T_z=e^{z-g}.
+$$
+
+On compact subsets of $z<g$, the simple top eigenvalue at $u=0$ is 1. Therefore $\log\nu_z=c_g(z)u+O(u^2)$, with the needed $z$ derivatives uniformly controlled. Since
+
+$$
+c_g'(z)=\frac{e^z(1-q)^2}{(1-qe^z)^2},\qquad
+c_g''(z)=\frac{e^z(1-q)^2(1+qe^z)}{(1-qe^z)^3}>0,\quad q=e^{-g},
+$$
+
+the exact saddle converges to the unique solution $c_g'(z)=r^2/v^2$. For $k=r/v$, it is
+
+$$
+x=\frac{2k}{1-q+\sqrt{(1-q)^2+4qk^2}},\quad z_*=2\log x<g,\qquad
+\Psi_g(r,v)=2r^2\log x-rv(x-x^{-1}).
+\tag{58.6}
+$$
+
+Indeed $k=x(1-q)/(1-qx^2)$, so $c_g(z_*)=k(x-x^{-1})$. The strict convexity and the derivative range $(0,\infty)$ prove uniqueness. The saddle is positive, zero or negative according as $r>v$, $r=v$ or $r<v$. Thus $\Psi_g\ge0$, with equality exactly at $r=v$. The implicit-function argument also applies at zero tilt; it uses the actual $t_m,u_m,g_m$.
+
+Because $t_m=O(1/n)$, the binomial variance is at most $Cn$ for every $d\le n^2$. Chebyshev gives shell mass at least $1-Cn^{-1/2}$. Inserting it into (58.3) proves (58.4). Finally $du_m/n\to\Delta v^2$ and $dt_m/n\to\Delta r^2$, which prove (58.5). $\square$
+

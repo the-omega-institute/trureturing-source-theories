@@ -1,0 +1,24 @@
+## 61. Gaussian evaluation, strict label activity and improvement of §55
+
+Keep $\mu_i,v_D,s_0,b_i(t),f_i(t)$ from (54.11) and put
+
+$$
+t_i^+=b_++A+h_{i2}-h_{i1},\qquad t_i^-=b_--A+h_{i2}-h_{i1},\qquad
+\nu_i=\mu_i-h_{i2}+h_{i1}.
+$$
+
+Conditioning on $W_{i2}-W_{i1}=t$ gives
+
+$$
+\begin{aligned}
+\Gamma_i^F(x_1,x_2)
+&=\int_{t_i^+}^{\infty}\Phi\!\left(\frac{x_1-b_i(t)}{s_0}\right)f_i(t)\,dt
++\int_{-\infty}^{t_i^-}\Phi\!\left(\frac{x_2-t-b_i(t)}{s_0}\right)f_i(t)\,dt,\\
+p_i^F&=\Phi\!\left(\frac{b_--A-\nu_i}{\sqrt{v_D}}\right)
++1-\Phi\!\left(\frac{b_++A-\nu_i}{\sqrt{v_D}}\right).
+\end{aligned}
+\tag{61.1}
+$$
+
+Both tail integration masses are positive and $0<p_i^F<1$. Each threshold derivative is strictly positive, with integrable domination $f_i(t)/(\sqrt{2\pi}s_0)$. Along a common offset, the continuous strictly increasing maximum ranges from 0 to $\max_i p_i^F$, proving the unique crossing in (60.6). In particular its positive infinite-threshold limit is sector mass, rather than 1.
+

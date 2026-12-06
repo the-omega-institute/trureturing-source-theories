@@ -1,0 +1,48 @@
+**proposition 61.1 (Both actual costs are strictly active).** With only actual alternative $j$, the common-two-null sector risk limit is $B_j^F(t)=\max_i\Pr(F_i,W_{ij}\le t)$. For every finite pair with $|x_1-x_2|\le A$,
+
+$$
+\max_i\Gamma_i^F(x_1,x_2)>\max\{B_1^F(x_1),B_2^F(x_2)\}.
+\tag{61.2}
+$$
+
+Proof. The one-endpoint moment and common spectral-union argument prove the binary sector limit without any endpoint selection. By (59.5), $W_{i2}-W_{i1}>A$ on $F_i^+$ and $W_{i2}-W_{i1}<-A$ on $F_i^-$. Rowwise subtraction therefore gives precisely the positive events
+
+$$
+\begin{aligned}
+\Gamma_i^F-\Pr(F_i,W_{i1}\le x_1)&=\Pr(F_i^-,W_{i2}\le x_2,W_{i1}>x_1)>0,\\
+\Gamma_i^F-\Pr(F_i,W_{i2}\le x_2)&=\Pr(F_i^+,W_{i1}\le x_1,W_{i2}>x_2)>0.
+\end{aligned}
+$$
+
+Each contains a nonempty open set, and $\Sigma>0$ gives positive Gaussian density. Choose a row maximizing the corresponding binary risk to obtain (61.2). The strict crossing then makes (60.6) strictly smaller than both binary sector coefficients after subtracting their respective offsets. No gap uniform in divergent thresholds is claimed. $\square$
+
+For full loss, reject the complement of $F_m$ and use (60.5). The exact rowwise added loss is $1-\operatorname{Tr}\rho_i^{\otimes m}F_m$, so
+
+$$
+\limsup_m\Pi_m^{\rm full}(x_1,x_2)
+\le U_{\rm opt}(x_1,x_2):=\max_i[1-p_i^F+\Gamma_i^F(x_1,x_2)].
+\tag{61.3}
+$$
+
+This bound strictly improves the full upper bound in (55.3) at every finite pair in its original window. Indeed retain its $0\le A\le4\beta_0$ and $\eta>0$. The fixed tilt of §51 obeys
+
+$$
+\Delta[\zeta s_i^2-c_{g_2}(\zeta)v^2]>\kappa_0\ge64\beta_0.
+$$
+
+Optimization in (58.2) gives $b_+<p-64\beta_0$ and $b_-\ge-q$. The old limiting sectors $\{J_i>p+A+\eta\}$, $\{J_i<-q-A-\eta\}$ and $\{p-2\beta_0<J_i<p-\beta_0\}$ all lie in $F_i$, with the same endpoint selection. The additional band
+
+$$
+\mathcal H_i=\{p-3\beta_0<J_i<p-2\beta_0\}
+$$
+
+lies in $F_i^+$ outside the old sector and inside $(-q,p)$. Its mass is positive. With $U_{55}$ denoting exactly the first upper bound of (55.3), rowwise subtraction yields
+
+$$
+U_{\rm opt}(x_1,x_2)
+\le U_{55}(x_1,x_2)-\min_i\Pr(\mathcal H_i,W_{i1}>x_1)<U_{55}(x_1,x_2).
+\tag{61.4}
+$$
+
+Conditional on $J_i$, the first score has residual variance $s_0^2>0$, so both row gains are positive for finite $x_1$. Taking the minimum before the maximum proves the strict improvement for both nulls. This does not replace the binary phase boundary of §56 or remove either compound cost.
+

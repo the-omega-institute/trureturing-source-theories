@@ -1,0 +1,37 @@
+## 59. Exact finite compression boundaries and their separation
+
+Write $s_i=A_i-B_1$ and $v=B_2-B_1$, so $s_i>v>0$. For endpoint 1 use the exact saddle for $(P_{1,m},P_{2,m},g_{2,m},t_{i1,m})$; for endpoint 2 use that for $(P_{2,m},P_{1,m},g_{1,m},t_{i2,m})$. Denote them by $z_{ij,m}$ and their top eigenvalues by $\nu_{ij,m}$. Define actual functions of each block by
+
+$$
+\begin{aligned}
+D^*_{ij,m}&=\frac dn(z_{ij,m}t_{ij,m}-\log\nu_{ij,m}),\\
+b_{+,m}&=\max_i(H_{i1,m}-D^*_{i1,m}),&
+b_{-,m}&=\min_i(D^*_{i2,m}-H_{i2,m}).
+\end{aligned}
+\tag{59.1}
+$$
+
+Under either true null these converge in probability to
+
+$$
+\begin{aligned}
+b_+&=\max_i b_{i,+},&b_{i,+}&=h_{i1}-\Delta\Psi_{g_2}(s_i,v),\\
+b_-&=\min_i b_{i,-},&b_{i,-}&=\Delta\Psi_{g_1}(s_i-v,v)-h_{i2}.
+\end{aligned}
+\tag{59.2}
+$$
+
+For budgets $x_1=x+r/2$, $x_2=x-r/2$, set $c_1=r/2$, $c_2=-r/2$ and use the actual whole-power sum $\Omega_{m,c}$ of (54.7). If $a_{ij}=e^{nc_j}S_je^{-dg_{j,m}t_{ij,m}}$, the competing summands' sharp shell ratios are
+
+$$
+\begin{aligned}
+\frac1n\log\frac{\|Q_{i1}e^{nc_2}X_2Q_{i1}\|}{a_{i1}}
+&=H_{i1,m}-D^*_{i1,m}-J_m-r+o(1),\\
+\frac1n\log\frac{\|Q_{i2}e^{nc_1}X_1Q_{i2}\|}{a_{i2}}
+&=H_{i2,m}-D^*_{i2,m}+J_m+r+o(1).
+\end{aligned}
+\tag{59.3}
+$$
+
+The errors are uniform in blocks and bounded $r$. A strictly negative limiting exponent gives exponential suppression; a strictly positive one gives exponential growth of that compression norm. This is sharpness of the shell criterion. Growth of the shell norm alone does not establish failure of a null spectral law.
+

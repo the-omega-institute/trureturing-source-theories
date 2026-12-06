@@ -1,0 +1,80 @@
+**theorem 60.1 (Exact common-effect sector solution).** For the original two separate costs and the unnormalized sector risk
+
+$$
+\Pi_m^F(x_1,x_2)=
+\inf_{\substack{0\le T\le I\\\operatorname{Tr}(\sigma_j^{\otimes m}T)\le e^{-mI-nx_j},\ j=1,2}}
+\max_i\operatorname{Tr}\rho_i^{\otimes m}F_m(I-T),
+$$
+
+one has
+
+$$
+\sup_{|x_1-x_2|\le A}\left|\Pi_m^F(x_1,x_2)-\max_i\Gamma_i^F(x_1,x_2)\right|\longrightarrow0.
+\tag{60.3}
+$$
+
+The common offset ranges over all of $\mathbb R$. At each pair one common projection satisfies both costs and attains the upper limit; the converse holds for arbitrary collective effects.
+
+Proof. Keep $r=x_1-x_2$, $x=(x_1+x_2)/2$, $c=(r/2,-r/2)$ and $L=mI+nx$. On $F_m^+$ first discard the boundary slab $0<J_m-b_{+,m}-A\le\delta$. For null $i$ put $U=g_{1,m}(K_1-dt_{i1,m})$ and $Q=1_{\{|U|\le zn/2\}}$. The upper bound underlying (58.3), now with shell width $zn/(2g_{1,m})$, gives
+
+$$
+\frac{\|Qe^{nc_2}X_2Q\|}{a_{i1}}
+\le\exp\!\left(n[H_{i1,m}-D^*_{i1,m}-J_m-r+|z_{i1,m}|z/(2g_{1,m})]\right)
+\le e^{-n\delta/2}
+$$
+
+for sufficiently small fixed $z>0$, uniformly over blocks and $|r|\le A$. The exact saddles stay bounded and gaps stay bounded away from zero. On $F_m^-$ the analogous estimate uses endpoint 2 and $z_{i2,m}$, including negative saddles.
+
+For $\Omega=(ae^{-U}+B)/2$, $B\ge0$, $Q=1_{\{|U|\le w/2\}}$, and $QBQ\le aQ$, the leakage bound (54.10) is
+
+$$
+\operatorname{Tr}\xi\,1_{\{|\log a-\log\Omega|>w\}}
+\le16\operatorname{Tr}(\xi U^2)/w^2+6e^{-w/2}.
+\tag{60.4}
+$$
+
+For precision, the lower spectral tail's squared overlap with $Q$ is at most $2e^{-w/2}$ from $\Omega\ge ae^{-w/2}Q/2$. For the upper tail, compress $\Omega\ge ae^w1_{\{\Omega>ae^w\}}$ and use $Q\Omega Q\le a(e^{w/2}+1)Q/2$ to obtain overlap at most $e^{-w/2}$. Split each tail times $\sqrt\xi$ through $Q$ and $I-Q$, and use $\operatorname{Tr}\xi(I-Q)\le4\operatorname{Tr}(\xi U^2)/w^2$. No ordering of spectral projections of different operators is used.
+
+By (58.1) and $w=zn$, the actual score $(\log R_i-\log\Omega_{m,c,B}-mI)/n$ lies within $z$ of $Q_{i1,m}-c_1$ on the positive sector and $Q_{i2,m}-c_2$ on the negative sector, except for conditional null mass $O(1/(z^2n))+6e^{-zn/2}$. Average with the true weights $w_i(B)$; no block-count multiplier appears.
+
+The discarded slabs have limiting upper mass $O(\delta)$ because $J_i$ is a nondegenerate Gaussian. Joint convergence (54.3), convergence of (59.1), and zero boundary masses give convergence of the endpoint sub-CDFs and their total masses. A finite threshold grid on a compact interval, monotonicity, and the converging tail masses give uniform convergence on the entire real threshold line. Each limiting threshold increment $z$ changes such a sub-CDF by at most $z/\sqrt{2\pi\Sigma_{jj}}$. Substitution of $x+c_j$ therefore preserves uniformity over all real $x$ and $|r|\le A$. Take $m\to\infty$, then $z\downarrow0$ at fixed $\delta$, then $\delta\downarrow0$. This proves the uniform weighted-mixture spectral sub-CDF limit (60.2) on all of $F_m$.
+
+For the testing step use, on every retained block, the union over $i=1,2$ of
+
+$$
+1_{\{\log R_i(B)-\log\Omega_{m,c,B}\ge L+\log(4(m+1))\}}.
+\tag{60.5}
+$$
+
+These projections commute: they are spectral projections of one matrix with scalar thresholds. The mixture cost of each branch is at most $e^{-L}/4$, using spin rank $d+1\le m+1$ and $\sum_Bv_BR_i\le1$. Their union costs at most $e^{-L}/2$. Since $e^{nc_j}\sigma_j^{\otimes m}\le2\Omega_{m,c}$, the common projection satisfies each original cost separately. Its rowwise rejection is at most its own branch sub-CDF.
+
+Conversely, common central pinching preserves all costs and sector losses. For row $i$ let $P\le F_m$ be the blockwise projection onto $\log R_i-\log\Omega_{m,c,B}\le L-u$. On $P$, $\Omega_{m,c,B}\ge R_ie^{-L+u}P$ and $\rho_i|_B\le R_iI$, so the total compressed accepted null mass is at most $e^{-u}$. Split the accepted sector mass through $P$ and $F_m-P$ using Hilbert–Schmidt Cauchy–Schwarz. It is at most $\operatorname{Tr}\rho_i^{\otimes m}(F_m-P)+2e^{-u/2}+e^{-u}$. Thus, writing the actual weighted-mixture sector sub-CDF as $F_{i,m}^{c,F}$,
+
+$$
+\begin{aligned}
+\max_iF_{i,m}^{c,F}(x-u/n)-2e^{-u/2}-e^{-u}
+&\le\Pi_m^F(x+c_1,x+c_2)\\
+&\le\max_iF_{i,m}^{c,F}(x+\log(4(m+1))/n).
+\end{aligned}
+$$
+
+Take $1\ll u\ll n$ and use the uniform spectral limit. This proves (60.3). $\square$
+
+For fixed $c=(c_1,c_2)$, $|c_1-c_2|\le A$, define the actual sector exponent
+
+$$
+H_m^F(c,\epsilon)=-\log
+\min_{\substack{0\le T\le I\\\max_i\operatorname{Tr}\rho_i^{\otimes m}F_m(I-T)\le\epsilon}}
+\max_j e^{nc_j}\operatorname{Tr}\sigma_j^{\otimes m}T.
+$$
+
+For $0<\epsilon<\max_i p_i^F$, its exact coefficient is the unique finite $y$ with
+
+$$
+\max_i\Gamma_i^F(y+c_1,y+c_2)=\epsilon,\qquad
+H_m^F(c,\epsilon)=mI+ny+o(n).
+\tag{60.6}
+$$
+
+A common component of $c$ merely translates $x$. The strict crossing used here follows from the Gaussian formula below. This is a sector coefficient, with unnormalized loss.
+
