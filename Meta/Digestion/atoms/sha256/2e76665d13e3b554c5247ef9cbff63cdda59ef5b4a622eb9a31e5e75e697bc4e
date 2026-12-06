@@ -1,0 +1,36 @@
+## 86. Shell rates at the actual relative thresholds
+
+Keep the sufficiently small, fixed, admissible transverse displacement $a$ of the original family. The copy limit keeps $a$ fixed. Use $n=\sqrt m$, block spin $d$, and the conditional nulls $\xi_{i,B}$ with actual block weights $w_i(B)$ of (58.1). The scaled angles satisfy $B_1<B_2<A_i$ and the limiting gaps are $g_j>0$. Put
+$$
+ h_{ij}=\Delta g_j(A_i-B_j)^2,\qquad
+ G_{ij}(\lambda)=\Delta\Psi_{g_j}(|A_i-\lambda|,|B_j-\lambda|).
+$$
+Here $\Delta$ is the positive limiting $d/n^2$. For $g>0$ write
+$$
+ c_g(z)=\frac{(e^z-1)(1-e^{-g})}{1-e^{z-g}},\quad z<g,\qquad
+ \Psi_g(r,v)=\sup_{z<g}\{zr^2-v^2c_g(z)\}.
+$$
+In particular $\Psi_g(r,0)=gr^2$ by $z\uparrow g$, $\Psi_g(0,v)=(1-e^{-g})v^2$ by $z\downarrow-\infty$, and $\Psi_g(0,0)=0$. For a complex scaled orbital axis $\lambda+i\eta$ use the normalized one-particle high vector proportional to $u_-+(\lambda+i\eta)u_+/\sqrt n$ and its orthogonal low projection. If the null or alternative real angle divided by $n^{-1/2}$ tends to $A$, then $n$ times the squared overlap of that state's high vector with the measurement's low vector tends to $(A-\lambda)^2+\eta^2$. Thus the rate is obtained by adding $\eta^2$ to both squared radii.
+
+Fix the original two budgets $e^{-mI-n(x+c_j)}$. In the actual block operator
+$$
+ \Omega_B=\tfrac12\sum_j e^{nc_j}S_j e^{-g_{j,m}K_j}
+$$
+use the row threshold $t_{iB}=R_i e^{-mI-nx}$. Write
+$$
+ \alpha_{ij,m}=\frac1n\log(e^{nc_j}S_j/t_{iB}),\qquad
+ \delta_m=\alpha_{i1,m}-\alpha_{i2,m}=J_m+c_1-c_2 .
+$$
+The physical direct sum can be read from (52) of the companion. To record its normalization here, let a pattern contain $N_0$ vacuum, $l$ single, and $N_2$ double slots. For any one of the four actual two-site states, use its vacuum and double masses $w_0,w_2$ and eigenvalues $\lambda_H>\lambda_L>0$ of its single-sector matrix $M$. The spin label $r$ satisfies $0\le2r\le l$, $d=l-2r$, and $v_B=\binom lr-\binom l{r-1}$. The joint density compressed to this pattern and spin is
+$$
+ w_0^{N_0}w_2^{N_2}(\det M)^r\operatorname{Sym}^d(M)\otimes I_{v_B}.
+$$
+In particular its top scalar is $w_0^{N_0}w_2^{N_2}(\lambda_H\lambda_L)^r\lambda_H^d$, denoted $R_i$ for each null and $S_j$ for each alternative. Its trace is this scalar times $v_B \sum_{k=0}^d e^{-g_m k}$ with $g_m=\log(\lambda_H/\lambda_L)$. For each pattern, summing over $r$ gives $w_0^{N_0}w_2^{N_2}(\lambda_H+\lambda_L)^l$: the coefficient of $\lambda_H^{l-k}\lambda_L^k$ is the telescoping sum of $v_B$ over $r\le\min(k,l-k)$, equal to $\binom lk$. Summing over all patterns gives one because $w_0+\lambda_H+\lambda_L+w_2=1$. This normalization uses the original vacuum and double sectors along with the exact two spin gaps.
+
+The factor one half remains in $\Omega_B$. Under each original row, $(\delta_m,\alpha_{i1,m})$ tends to the nonsingular affine Gaussian with
+$$
+ \alpha_{ij}=x+c_j+h_{ij}-W_{ij},\qquad \delta=\alpha_{i1}-\alpha_{i2}.
+\tag{86.1}
+$$
+The full offsets and covariance are those of (54.1) and (54.3). Use the common whole-block sector $F_m=\{b_{-,m}\le\delta_m\le b_{+,m}\}$ and its limiting event $F=\{b_-\le\delta\le b_+\}$.
+

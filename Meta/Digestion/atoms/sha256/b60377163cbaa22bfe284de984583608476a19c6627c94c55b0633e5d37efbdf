@@ -1,0 +1,13 @@
+**Proposition 89.1 (Uniform leading envelope).** Take the copy limit at each admissible fixed $a$, then let $a\downarrow0$ at fixed physical $t,s,p$. Put $s_i=A_i-B_1$, $v=B_2-B_1$, and $e_i=\Delta s_iv$. With $g$ the common gap limit as $a\downarrow0$, put $L=2g+4\sinh(g/2)$ and $R=4\sinh(g/2)-2g$. Then uniformly for $z\in\mathbb R$,
+$$
+ \frac{E_i(h_{i1}-h_{i2}+e_i z)-h_{i1}}{e_i}\longrightarrow
+ \begin{cases}
+ z,&z\le-L,\\[1mm]
+ -L(R-z)/(L+R),&-L\le z\le R,\\[1mm]
+ 0,&z\ge R .
+ \end{cases}
+$$
+On compact subintervals of $(-L,R)$, $(\lambda_i-B_1)/v$ at this argument converges uniformly to $(R-z)/(L+R)$.
+
+Indeed (124) gives $g_1=g-a$ and $g_2=g+b(a)-ka^2$, with $b(a)\to0$. Write $\lambda=B_1+uv$ for $0\le u\le1$. The uniform large-radius expansion of §82 is $\Psi_g(r,v_0)=gr^2-4rv_0\sinh(g/2)+O(v_0^2)$ at $v_0/r\to0$, including $v_0=0$ by the exact endpoint. In the two arms $r=s_i-uv$, while $v_0=uv$ and $(1-u)v$ respectively. Expanding at $h_{i1}$ and $h_{i2}$, the two offsets divided by $e_i$ are $-Lu+o(1)$ and $-R(1-u)+o(1)$, uniformly in $u$, since $v/s_i\to0$ and both gaps converge to $g$. Taking maxima of minima changes the limiting expression by at most the largest uniform error, independently of $z$. The maximizer of the limiting expression is the clipped crossing $(R-z)/(L+R)$. On interior compacts both opposing slopes are bounded away from zero, so uniform errors force the maximizing coordinates to converge uniformly. The normalized single-arm upper graph is $\min(0,z)$. For $-L<z\le0$ its gap above the shell envelope is $R(z+L)/(L+R)$, and for $0\le z<R$ it is $L(R-z)/(L+R)$.
+
