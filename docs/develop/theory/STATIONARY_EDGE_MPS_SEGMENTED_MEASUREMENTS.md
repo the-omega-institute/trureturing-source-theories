@@ -3131,3 +3131,605 @@ The [uniform-angle addendum](../mps-tilted-rate-physical-comparison-20261204/uni
 This source publication claims analytic partial results and the limited certificate obstruction above. It claims no Lean/kernel verification, frozen declaration, official mathematical acceptance or attained statistical rate. Repository acceptance checks are distinct from mathematical verification. Statistical priors are never replaced by the auxiliary angle averages used only to produce span vectors.
 
 ## 追加锚（本行以下为增补区）
+
+## 45. The full common-floor band at sufficiently small fixed contrast
+
+Retain the original physical experiment of §§1, 13–15 and 35. Put
+$r=1/75$, $P=\mathbf1\mathbf1^{\mathsf T}/3$, $Q=I-P$ and
+
+$$
+ M(W,\delta)=P+rQ+r(uv^{\mathsf T}+\delta vu^{\mathsf T}),
+ \qquad W=(u,v)\in O(2),\qquad \delta\in\{0,h\}.
+$$
+
+Here $W$ ranges over ordered orthonormal frames of $\mathbf1^\perp$,
+including both complete orientation circles. The physical tensors are
+$\sqrt{M_{ij}}\,|i\rangle\langle j|$, in the column-transition convention.
+The entry band is $[a/3,b/3]$, with $a=24/25$, $b=79/75$; length-one
+injectivity and the parent-gap lower bound $41/81$ remain those of §1.
+A deterministic supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ has positive
+integer lengths and $T=\sum_b\ell_b$. These are true independently
+stationary preparations. Under each hypothesis a single frame is shared
+across every block. The two hypothesis frames have independent Borel
+probability priors, allowing atomic, singular and supply-dependent priors.
+No frame is resampled within a supplied state.
+
+For a true endpoint tuple $z=((i_b,j_b))_{b=1}^B$, use the actual vector
+$v_{M,z}=\bigotimes_bv_{M,i_b,j_b}^{(\ell_b)}$, whose legal-path coordinate
+in one block is $3^{-1/2}\prod_{k=1}^{\ell_b}\sqrt{M_{x_kx_{k-1}}}$.
+Consequently
+
+$$
+ \|v_{M,i,j}^{(\ell)}\|^2=(M^\ell)_{ij}/3,\qquad
+ C_z(t,u)=\prod_b\frac{(G(M_0(t),M_h(u))^{\ell_b})_{i_bj_b}}3,
+ \qquad G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+ \tag{45.1}
+$$
+
+There is one stationary factor $1/3$ per true block. Write
+$A=\bigoplus_z\int|v_{M,z}\rangle\langle v_{M,z}|\,d\pi_0(M)$ and
+$\mathsf B=\bigoplus_z\int|v_{N,z}\rangle\langle v_{N,z}|\,d\pi_1(N)$;
+both have trace one. Use their original positive sector eigenpairs
+$(\lambda_i,a_i)$ and $(\mu_j,b_j)$, including their true sector masses.
+With $x_{zij}=\lambda_i+\mu_j$ and
+$w_{zij}=\lambda_i\mu_j|\langle a_i,b_j\rangle|^2$, retain exactly
+
+$$
+ \begin{aligned}
+ E=E_{\rm pair}(h)&=-2\max_{M\in\mathcal M_0,N\in\mathcal M_h}
+                        \log\rho(G(M,N)),\\
+ F_{\mathcal S}(q)&=\sum_{z,i,j}w_{zij}\frac{q^2}{(x_{zij}+q)^2},\qquad
+ K_{\mathcal S}=\sum_{z,i,j}\frac{w_{zij}}{x_{zij}}
+              =\int_0^\infty F_{\mathcal S}(q)\,\frac{dq}{q^2}.
+ \end{aligned}
+ \tag{45.2}
+$$
+
+The scalar $q$ is common to the entire trace-one experiment. All logarithms
+are natural. Angle coordinates below parametrize physical circles once,
+as in the angular chart displayed in §13; simultaneous frame signs
+are identified in this parametrization.
+
+**Theorem 45.1 (Existential interval of fixed contrasts).** There is
+$h_*>0$ such that for every fixed $0<h<h_*$ and every deterministic
+sequence with $B=o(T)$, uniformly in both allowed priors and in
+$0\le s\le E_{\rm pair}(h)$,
+
+$$
+ F_{\mathcal S}(e^{-sT})
+ \le \exp[-(E_{\rm pair}(h)+s)T+O_h(B+\log(T+1))].
+ \tag{45.3}
+$$
+
+If the alternative prior is physical Haar, the stronger upper exponent
+$E_{\rm pair}(h)+2s$ holds on the same interval, with any null prior.
+For both physical Haar priors, with equal weights on the two orientations,
+
+$$
+ \begin{aligned}
+ \log F_{\mathcal S}(e^{-sT})
+     &=-(E_{\rm pair}(h)+2s)T+O_h(B+\log(T+1)),
+                          &&0\le s\le E_{\rm pair}(h),\\
+ K_{\mathcal S}&=\exp[-E_{\rm pair}(h)T+O_h(B+\log(T+1))],\\
+ \lim_{T\to\infty}-T^{-1}\log R_{\rm minimax}(\mathcal S)
+     &=E_{\rm pair}(h).
+ \end{aligned}
+ \tag{45.4}
+$$
+
+The grouped real square-root binary POVM of Proposition 14.1, formed from
+the two physical Haar mixtures on the original supplied edges, attains
+the last exponent. The energy upper bound at that exponent also holds
+for every pair of allowed priors. The minimax assertion is for the full
+physical families; it is not a claim of an exact Bayes exponent for every
+singular prior pair.
+
+This resolves the original lower/intermediate band for a nonempty
+neighborhood of **fixed** positive contrasts. No numerical value of
+$h_*$ is supplied. No arbitrarily prescribed larger contrast, the
+symmetric endpoint $h=1$, positive-density segmentation, or all-contrast
+minimax equality is resolved by this theorem. In particular $h$ is never
+replaced by a sequence $h_T$.
+
+## 46. A reconstruction with a uniform remainder proportional to hT
+
+The new point is a uniform refinement of §15's reconstruction. There
+exist $C,\gamma,\beta_0,h_0>0$, independent of $h$, such that for
+$0<h\le h_0$, $B\le\beta_0hT$ and all $q>0$,
+
+$$
+ F_{\mathcal S}(q)\le\frac{C(T+1)}h e^{-ET+CB}
+       \bigl(q^m+e^{-\gamma hT}\bigr),
+ \qquad
+ m=\begin{cases}1&\text{arbitrary priors},\\
+                 2&\text{physical Haar alternative}.
+   \end{cases}
+ \tag{46.1}
+$$
+
+A fixed domination $\pi_1\ge\kappa H_h$ gives $m=2$ with an additional
+factor depending on $\kappa^{-1}$. This is domination as measures;
+full support alone is insufficient. The same two powers hold for the
+unregularized cumulative cross energy with cutoff $\mu_j\le q$, hence
+also for $x_{zij}\le q$. Proofs of the reconstruction and its spectral
+use follow, including the uniformity at $h=0$.
+
+**Geometry and curvature.** For physical angles on one orientation write
+$L_c(t,u;h)=\log\rho(G(M_0(t),M_h(u)))$ and
+$L_a(u,v;h)=\log\rho(G(M_h(u),M_h(v)))$. They extend holomorphically
+to common complex neighborhoods of the real angle tori and $h=0$.
+The positive square-root entry branches extend there; the simple Perron
+root and its logarithm stay isolated on a smaller common neighborhood.
+Compactness supplies a uniform gap for the remaining transfer spectrum.
+
+At $h=0$, $L_c(t,u;0)\le0$, with equality only at $u=t$ in the same
+physical orientation. Indeed equality in stochastic affinity requires
+identical transition matrices. The physical angular orbit is injective
+and its tangent is nonzero. At the diagonal the second angular derivative
+is minus one quarter of the stationary Fisher quadratic of that tangent,
+so it is strictly negative, uniformly in $t$. The opposite orientations
+have distinct nonzero skew parts and a fixed negative maximum. A compact
+gap away from a fixed diagonal arc and the uniform analytic implicit
+function theorem therefore give, for small $h\ge0$, a unique global
+maximizing angle $u_0(t,h)$ in the matching orientation, analytic in
+local coordinates, with $u_0(t,0)=t$ and $u_0-t=O(h)$. Strict concavity
+on a smaller arc and the compact gap on its complement exclude further
+maxima uniformly. The same construction applies to the other null
+orientation.
+
+Put $d_c=-\partial_u^2L_c(t,u_0;h)$ and
+$d_a=-\partial_v^2L_a(u_0,u_0;h)$. The estimates used here from
+(15.5)–(15.6), with $p=r/2$ and $w=p(1+h)$, are
+
+$$
+ \begin{gathered}
+ d_c\ge pw/5,\qquad d_a-d_c\ge(2/5)pwh,\\
+ (47/100)w^2\le d_a\le(53/100)w^2.
+ \end{gathered}
+ \tag{46.2}
+$$
+
+They apply at every fixed-null maximizing angle, rather than just a
+maximizing pair over both frames. To check the required hypothesis,
+that angle costs no more than its common-frame trial. The two sides of
+(15.5) then imply
+$\|M_0(t)-M_h(u_0)\|_F^2\le(b^2/a^3)r^2h^2<(6rh/5)^2$.
+This is precisely the distance condition in (15.6). The bounds on $d_a$
+are the self-diagonal estimate in its proof. Thus, for
+$\alpha=1-d_c/d_a$, the quotient $\beta(t,h)=\alpha/h$ has a removable
+analytic singularity at zero, because $d_c(t,0)=d_a(t,0)$. After shrinking
+$h_0\le1$,
+
+$$
+ 20/53\le\beta(t,h)\le C,\qquad 0\le h\le h_0.
+ \tag{46.3}
+$$
+
+The lower bound follows from
+$\beta\ge40/[53(1+h)]$; the upper bound follows from analytic division
+and compactness. This supplies the uniform control missing from an
+unspecified fixed-$h$ constant $c_h$.
+
+**Rescaled matching phase.** Fix $t$ temporarily and suppress it. The
+implicit equation
+
+$$
+ \partial_wL_a(w,v_h(w);h)=\partial_wL_c(t,w;h)
+ \tag{46.4}
+$$
+
+has a solution on a fixed complex neighborhood of $u_0$, since its
+$v$ derivative at $(u_0,u_0)$ is $d_a>0$. It satisfies
+$v_h(u_0)=u_0$ and $v_h'(u_0)=\alpha$. At $h=0$ it is identically
+$v_0(w)=t$, by the symmetry $L_a(w,t;0)=L_c(t,w;0)$.
+Consequently $q_h(U)=(v_h(u_0+U)-u_0)/h$ extends analytically across
+zero, has $q_h(0)=0$ and derivative $q_h'(0)=\beta$. The uniform
+inverse function theorem and (46.3) give a fixed disc and analytic maps
+
+$$
+ u_h(X)=u_0+q_h^{-1}(X),\qquad v_h(u_h(X))=u_0+hX.
+ \tag{46.5}
+$$
+
+Their needed derivatives are uniformly bounded, including at $h=0$.
+A fixed real $X$ interval maps to an alternative $u$ arc of fixed
+positive radius. The synthesis variable $v=u_0+hY$ instead lies on an
+$h$-sized arc. These are two different coordinates.
+
+Let $c_h(w)=L_c(t,w;h)-L_c(t,u_0;h)$ and set
+
+$$
+ \begin{aligned}
+ \widehat j_h(Y)
+ &=\frac{L_a(u_h(Y),u_0+hY;h)-c_h(u_h(Y))}{h},\\
+ \phi_h(X,Y)
+ &=\frac{L_a(u_h(X),u_0+hY;h)-c_h(u_h(X))}{h}
+       -\widehat j_h(Y).
+ \end{aligned}
+ \tag{46.6}
+$$
+
+The numerators vanish identically at $h=0$, so division by $h$ is
+holomorphic on fixed polydiscs. Differentiating the matching equation
+gives exact identities
+
+$$
+ \begin{gathered}
+ \phi_h(X,X)=\partial_Y\phi_h(X,X)=0,\qquad
+ \widehat j_h(0)=\widehat j_h'(0)=0,\\
+ \widehat j_h''(0)=d_c/\beta,\qquad
+ \partial_Y^2\phi_h(0,0)=-d_a/\beta.
+ \end{gathered}
+ \tag{46.7}
+$$
+
+For clarity, $\widehat j_h'(Y)=\partial_vL_a(u_h(Y),u_0+hY;h)$.
+At zero its next derivative is $d_a/\beta-hd_a=d_c/\beta$;
+the phase derivative is $-hd_a-d_c/\beta=-d_a/\beta$.
+The cancellations use $\alpha=h\beta=1-d_c/d_a$. Thus (46.7)
+remains nondegenerate at $h=0$; it is not a quadratic approximation.
+On smaller fixed polydiscs one can write
+
+$$
+ \begin{gathered}
+ \phi_h(X,Y)=-(Y-X)^2H_h(X,Y)=-\zeta_h(X,Y)^2,\\
+ \zeta_h=(Y-X)\sqrt{H_h},\qquad
+ \partial_Y\phi_h=(Y-X)k_h(X,Y),\\
+ |k_h|\ge c>0,\qquad \partial_Y\zeta_h\ge c>0
+       \quad\text{on real arguments},\qquad
+ \widehat j_h(Y)\ge cY^2\quad(|Y|\le d).
+ \end{gathered}
+ \tag{46.8}
+$$
+
+The square-root branch of $H_h$ is positive on the real diagonal.
+Choose an ambient polydisc containing $|X|\le3d$, $|Y|\le2d$;
+all choices are uniform in $t$, orientations and $0\le h\le h_0$.
+For real $|X|\le d/2$, both $|\zeta_h(X,\pm d)|$ are bounded below
+by a positive constant. The effective large parameter is $\tau=hT$.
+
+**Uniform amplitudes and analytic reconstruction.** The normalized powers
+$G^\ell/\rho(G)^\ell$ have holomorphic entries with uniformly bounded
+modulus, reciprocal and logarithmic first derivatives, for all
+$\ell\ge1$ and $h$ near zero. To justify this uniformly, the Perron
+projector has positive entries on the compact real family and remains
+nonvanishing on a smaller complex neighborhood. A spectral contour
+bounds the remaining normalized powers geometrically. The finitely many
+shorter powers stay nonzero after another common shrinking, by their
+positive real entries. Cauchy's estimates give the derivative bounds.
+Thus, with $J_z(u,v)$ the actual alternative-to-alternative kernel, put
+
+$$
+ \begin{aligned}
+ b_z(X)&=e^{-TL_c(t,u_h(X);h)}C_z(t,u_h(X)),\\
+ a_z(X,Y)&=e^{-TL_a(u_h(X),u_0+hY;h)}J_z(u_h(X),u_0+hY).
+ \end{aligned}
+$$
+
+They satisfy $|a_z|+|a_z^{-1}|+|b_z|\le Ce^{CB}$ and
+$|\partial_Ya_z/a_z|\le CB$ on the fixed domains. The $Y$ chain
+rule contributes a factor $h$, which can be discarded for $h\le1$;
+there is no $T/h$ derivative loss. Only true blocks contribute to $B$.
+
+On $I=[-d,d]$ define
+
+$$
+ \begin{aligned}
+ f_0(X,Y)&=\sqrt{\tau/\pi}\,b_z(X)\partial_Y\zeta_h(X,Y)/a_z(X,Y),\\
+ Q_f(X,Y)&=\frac{f(X,Y)-f(Y,Y)}{\partial_Y\phi_h(X,Y)},\qquad
+ \mathcal Rf=\partial_YQ_f+(\partial_Ya_z/a_z)Q_f.
+ \end{aligned}
+ \tag{46.9}
+$$
+
+The quotient extends holomorphically across $X=Y$. In supremum norms
+on $|X|\le3d$, $|Y|\le\rho$, for $3d/2\le\rho'<\rho\le2d$,
+
+$$
+ \|\mathcal Rf\|_{\rho'}
+    \le C\bigl((\rho-\rho')^{-1}+B\bigr)\|f\|_\rho.
+ \tag{46.10}
+$$
+
+Indeed $X-Y$ stays away from zero on $|X|=3d$, $|Y|\le2d$.
+Division there costs a fixed constant; the maximum principle in $X$
+extends the quotient bound throughout the disc. One Cauchy estimate in
+$Y$ gives the displayed loss. This argument also controls the diagonal
+$f(Y,Y)$ since its $X$ argument remains inside $|X|\le2d$.
+
+The real Gaussian substitution $Z=\zeta_h(X,Y)$ gives, uniformly on
+$|X|\le d/2$,
+
+$$
+ \int_I e^{\tau\phi_h}a_zf_0\,dY
+     =b_z(X)+O(\sqrt\tau e^{CB-\delta_0\tau}).
+ \tag{46.11}
+$$
+
+The two omitted Gaussian tails start a fixed distance from zero.
+For any holomorphic $f$, exact integration by parts gives
+
+$$
+ \begin{aligned}
+ \int_I e^{\tau\phi_h}a_zf\,dY
+ &=\int_I e^{\tau\phi_h}a_z f(Y,Y)\,dY
+   +\tau^{-1}[e^{\tau\phi_h}a_zQ_f]_{-d}^{d}\\
+ &\quad-\tau^{-1}\int_Ie^{\tau\phi_h}a_z\mathcal Rf\,dY.
+ \end{aligned}
+ \tag{46.12}
+$$
+
+Choose small positive $\epsilon,\beta_0$, independent of $h$, with
+$\beta_0\le\epsilon/4$ and $C'(\epsilon+\beta_0)\le1/2$, where
+$C'$ includes the fixed radius loss in (46.10). If $B\le\beta_0\tau$,
+$n=\lfloor\epsilon\tau\rfloor\ge1$ because $B\ge1$. Equal radius
+decrements totaling $d/2$ yield
+
+$$
+ \|(-1/\tau)^k\mathcal R^kf_0\|_{3d/2}
+       \le2^{-k}C\sqrt\tau e^{CB},\qquad 0\le k\le n.
+ \tag{46.13}
+$$
+
+Set $d_z(t,Y)=\sum_{k=0}^{n-1}(-1/\tau)^k(\mathcal R^kf_0)(Y,Y)$.
+Iteration of (46.12) gives
+
+$$
+ \begin{aligned}
+ |d_z(t,Y)|&\le C\sqrt\tau e^{CB},\\
+ \int_I e^{\tau\phi_h}a_zd_z(t,Y)\,dY
+   &=b_z(X)+O(\sqrt\tau e^{CB-\delta\tau}).
+ \end{aligned}
+ \tag{46.14}
+$$
+
+Here the last integral has the factor $2^{-n}$, and the boundary terms
+form a geometric sum times a fixed-distance exponential from (46.8).
+The constants are uniform at $h=0$ in the rescaled coordinates.
+
+Multiplying by $e^{TL_c(t,u_h(X);h)}$ reconstructs $C_z$ on the central
+$u$ arc by integrating the actual $J_z$ against
+$e^{TL_c(t,u_0;h)}e^{-\tau\widehat j_h(Y)}d_z(t,Y)\,dY$ at
+$v=u_0+hY$. Conversion to physical Haar probability costs $C/h$.
+Extend this coefficient by zero off its $h$-sized arc and off its
+orientation. It is real and measurable in all labels.
+
+For completeness this gives a simultaneous reconstruction on both full
+alternative circles. Outside the central $u$ arc, $u$ stays a fixed
+positive distance from $u_0$. The direct cross kernel loses a fixed
+transfer exponent relative to its maximum, by the compact gap above.
+After decreasing $h_0$, all synthesis points $v=u_0+hY$ stay within
+half that distance of $u_0$, so $L_a(u,v;h)$ is bounded above by a fixed
+negative constant there. Also $\widehat j_h\ge0$. Opposite orientations
+have a fixed negative transfer exponent for both kernels. These fixed
+losses dominate a fixed multiple of $hT$ after another shrinking of
+$h_0$. On the central arc use (46.14). Since
+$L_c(t,u_0;h)\le-E/2$, the global identity is
+
+$$
+ \begin{aligned}
+ C_z(t,u)&=\int D_z(t,v)J_z(v,u)\,dH_h(v)+R_z(t,u),\\
+ |D_z(t,v)|&\le C\sqrt{T/h}\,e^{-ET/2+CB},\\
+ |R_z(t,u)|&\le C\sqrt{T/h}\,e^{-ET/2+CB-\delta hT}.
+ \end{aligned}
+ \tag{46.15}
+$$
+
+All constants here are uniform for $0<h\le h_0$. Haar is only the
+auxiliary synthesis measure in this kernel identity. Neither statistical
+prior has been changed. The fixed central arc, the $h$-sized synthesis
+arc and the parameter $hT$ account explicitly for the degeneration of
+the original coordinates.
+
+## 47. The original spectra, full energy and Haar POVM
+
+In the actual probability label spaces let $U_z,V_z$ be null and
+alternative synthesis maps and $V_z^H$ alternative Haar synthesis.
+Equation (46.15) factors the cross operator as
+$C_z=X_zV_z+R_z$, where $X_z=D_z(V_z^H)^*$. The Haar sector mass is
+at most one, so $\|X_z\|_{\rm HS}\le\|D_z\|_{\rm HS}$.
+Pointwise uniform estimates give Hilbert–Schmidt bounds for arbitrary
+probability label measures, including atoms and supply-dependent
+singular measures. In positive singular bases the reconstructed entries
+carry $\sqrt{\mu_j}$. The original floor therefore costs at most
+
+$$
+ \frac{q^2\mu_j}{(\lambda_i+\mu_j+q)^2}\le q/4.
+ \tag{47.1}
+$$
+
+For a Haar alternative the factorization is $C_z=D_zJ_z+R_z$ on
+that label space, so the entries instead carry $\mu_j$, and
+$q^2\mu_j^2/(\lambda_i+\mu_j+q)^2\le q^2$.
+A dominating alternative measure uses $D_z(dH_h/d\pi_1)$ and its
+squared norm increases by at most $\kappa^{-1}$. The floor contracts
+the remainder in every case. Apply the Hilbert–Schmidt triangle
+inequality, square and sum over $9^B$ true tuples. Absorbing that
+exponential count into $CB$ proves (46.1), with a uniform
+$\gamma>0$. For the cumulative cutoff $\mu_j\le q$, use instead
+$\mu_j\le q$ or $\mu_j^2\le q^2$ before summing. No compressed or
+separately normalized spectrum enters the argument.
+
+To compare the remainder to the pair cost, (15.5) at a common-frame
+trial gives, for $0<h\le1$,
+
+$$
+ 0<E(h)\le\frac{2d_0h^2}{1-d_0h^2}\le C_Eh^2,
+ \qquad d_0=\frac{79}{3110400},\quad C_E=\frac{158}{3110321}.
+ \tag{47.2}
+$$
+
+Strict positivity follows from compact disjointness of the two matrix
+classes. Choose $h_* =\min\{h_0,\gamma/(4C_E)\}>0$.
+For every fixed $0<h<h_*$, $\gamma h\ge4E(h)$. At
+$q=e^{-sT}$, $0\le s\le E(h)$, the remainder in (46.1) is at most
+$q$ in the arbitrary-prior case and at most $q^2$ in the Haar case.
+For every $B=o(T)$ the condition $B\le\beta_0hT$ eventually holds
+at that fixed $h$. The prefactor is
+$\exp[O_h(B+\log(T+1))]$, uniformly in priors and $s$.
+This proves (45.3) and the Haar upper bound throughout the original
+closed band. It uses a fixed $h$ chosen before $T$ grows.
+
+For the matching Haar lower bound, take arcs of radius $(T+1)^{-1}$
+about an attaining physical pair in their attaining orientations.
+They have joint Haar mass at least $c_h(T+1)^{-2}$. Positivity,
+the uniform real Lipschitz bound for the Perron log and the normalized
+transfer lower bound in even one true tuple give
+
+$$
+ \operatorname{Tr}(A\mathsf B)
+       \ge e^{-ET-O_h(B+\log(T+1))}.
+ \tag{47.3}
+$$
+
+As $x_{zij}+q\le3$ for $q\le1$, one has
+$F(q)\ge q^2\operatorname{Tr}(A\mathsf B)/9$. This proves the
+first equality in (45.4), including $s=0$ and $s=E$.
+
+For the full energy, the rank of either original sector mixture is
+at most $\binom{T+8}{8}$: amplitudes in that tuple depend on the legal
+path through its nine aggregate directed-edge counts. Put
+$D_T=9^B\binom{T+8}{8}$. The weight bound
+$\lambda_i\mu_j/(\lambda_i+\mu_j+q)^2\le1/4$ and Bessel imply
+$F(q)\le D_Tq^2/4$. Integrating it on $0<q<q_0=e^{-ET}$ costs
+$D_Te^{-ET}/4$. On $q_0\le q\le1$ use (46.1) with $m=1$,
+which is available for every prior pair. Its integral is bounded by
+
+$$
+ \frac{C(T+1)}h e^{-ET+CB}
+       \left[ET+e^{-(\gamma h-E)T}\right].
+ \tag{47.4}
+$$
+
+Above one, use the original physical Perron-power bound
+$F(q)\le\operatorname{Tr}(A\mathsf B)\le4^{-B}e^{-ET}$.
+Together these prove
+$K_{\mathcal S}\le e^{-ET+O_h(B+\log(T+1))}$ for all priors.
+For both Haar priors $x_{zij}\le2$, so (47.3) gives
+$K\ge\operatorname{Tr}(A\mathsf B)/2$, proving its matching rate.
+
+The actual binary effects are, on the joint physical support,
+
+$$
+ (A+\mathsf B)^{-1/2}A(A+\mathsf B)^{-1/2},\qquad
+ (A+\mathsf B)^{-1/2}\mathsf B(A+\mathsf B)^{-1/2}.
+ \tag{47.5}
+$$
+
+Complete the first by the orthogonal-complement projector. They are real,
+positive and sum to the identity. Proposition 14.1's grouped-square-root
+argument gives equal-weight Bayes error at most $4K$. To recall the
+constant, with $W=[U,V]$, $H=W^*W$ and
+$D=\operatorname{diag}(U^*U,V^*V)$ on their finite positive supports,
+the squared derivative norm of $\sqrt{(1-t)D+tH}$ is at most
+$2K/(1-t)$. Integration gives
+$\|\sqrt H-\sqrt D\|_{\rm HS}^2\le8K$. The two off-diagonal blocks
+contribute equally, and one has squared norm equal to this POVM's
+Bayes error, giving $4K$.
+
+Conversely, for any binary null effect $P_0$, split
+$\langle a_i,b_j\rangle$ through $P_0$ and $I-P_0$.
+Weighted Cauchy–Schwarz bounds each contribution to $K$ by
+$\mu_j|\langle a_i,P_0b_j\rangle|^2+
+ \lambda_i|\langle a_i,(I-P_0)b_j\rangle|^2$.
+Bessel and $P_0^2\le P_0$, $(I-P_0)^2\le I-P_0$ give
+$K\le\operatorname{Tr}(\mathsf BP_0)+\operatorname{Tr}(A(I-P_0))$.
+Every binary test therefore has Haar Bayes error at least $K/2$.
+For the two physical Haar mixtures the linear Loewner comparison in
+§14 bounds the worst conditional error of (47.5) by
+$C_h(T+1)K$. That comparison applies to the actual supplied amplitude
+curve with its true block factors; no retained-spectrum trace is dropped.
+These upper and lower bounds prove the minimax equality in (45.4).
+The analytic synthesis integral is a proof device, not a measurement or
+a change of physical supply.
+
+## 48. Sources, independent audit and exact scope
+
+The source for this continuation is the 6 December 2026 author proof
+*A fixed small-contrast theorem for the original continuous O(2) MPS*,
+`crossdomain-dec06-round6/mps/proof.txt`, SHA-256
+`d5fc6ad58fed24296636e89053f5ddbb5fcb74bbdac0160c4e12687ae17d0392`.
+The present delivery audit independently checks the uniform parameter
+division, inverse coordinates, phase curvatures, analytic norm loss,
+global remainder, original spectral multipliers, full energy integral,
+Haar lower bound and physical binary POVM. The explanatory coordinate
+and boundary details above make the same argument explicit; they do not
+assert a numerical contrast threshold or broaden its hypotheses.
+
+The immutable shared sources read for the audit are Theory
+`444aee2651634abe445811f9c7ef23bff1e2ff99`, this volume through §44,
+and main `7b158d30298b7d438733499abd5f8163f45beabb`. In Theory, §§1,
+13–15 supply the physical amplitudes, Perron estimates, curvature
+inequalities (15.5)–(15.6), rank bound, grouped POVM and Haar comparison.
+The prior reconstruction of *The linear small-floor gain for the
+stationary O(2) edge MPS*, recorded in §§15–18 and Theory #198, is
+reused. The new contribution is its uniform extension through $h=0$
+after dividing the matching coordinate by $h$, with effective parameter
+$hT$ and remainder exponent $\gamma hT$. Comparing this with
+$E(h)=O(h^2)$ gives the fixed-contrast band closure. Analytic continuation
+and integration by parts are prior methods, not claimed inventions.
+
+The earlier proof sources also retain their separate roles:
+`mps-continuous-gram-exponent-frontier/proof.txt` supplies the continuous
+seven-edge Gram frontier;
+`mps-minimax-cross-gram-full-exponent/proof.txt` supplies the original
+regularized Sylvester quantity and grouped-test argument;
+`mps-small-tilt-physical-overlap-20261201/proof.txt` supplies the physical
+finite-supply comparison; and
+`mps-sparse-small-tilt-linear-20261202/proof.txt` supplies the preceding
+fixed-$h$ analytic reconstruction. These are earlier contributions,
+not new results of this continuation. The author additionally names the
+later small-exponent and marked-transfer investigations
+`next-mps-small-exponent-20261204` and
+`next-mps-joint-marked-transfer-20261204`; no failed certificate from
+those investigations is promoted to a physical lower bound here.
+
+The earlier *An enlarged upper interval for the stationary O(2) MPS
+denominator band*, `mps-intermediate-denominator-band-20261202/proof.txt`,
+is already represented by §§19–21 (Theory #211). The
+`mps-small-tilt-lower-band-next/proof.txt` physical singleton separation
+was also read: it has $B/T\to s/L>0$ and does not refute this theorem's
+$B=o(T)$ assertion. The later two-tail, projected-angle, count-resolved
+and physical-comparison contributions of §§35–44 remain prior results.
+In particular Proposition 43.1 is a failure of a single scalar
+worst-angle certificate, not a physical impossibility theorem. The
+present argument retains the coherent kernel and invokes no patternwise
+Perron replacement, angular grid, iid finite-frame substitute, or
+weakened stationary supply.
+
+At the exact main pin,
+`Library/Quantum/montanaro2007distinguishability.md` records Montanaro's
+individual-label square-root Gram bounds. They are background, not the
+continuous grouped-denominator theorem. The related
+`D5/S3/Combinatorics/Graph/Pressure/MarkovAdditiveGlobal.lean`
+(`perronVector_spec`, `globalDoob_stochastic`),
+`D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean`
+(`normalizer_eq_power`, `endpoint_power_formula`) and
+`D5/S3/Quantum/Algebra/StationaryGramRank.lean` concern respectively
+row-convention Perron/Doob theory, a Boolean legal-word model, and a
+finite recurrence/rank problem. None is represented as a formalization
+of this physical continuum theorem.
+
+The author names Milán Mosonyi, Zsombor Szilágyi and Mihály Weiner,
+*On the error exponents of binary state discrimination with composite
+hypotheses*, arXiv:2011.04645v2 (12 May 2021), IEEE Transactions on
+Information Theory 68(2), 1032–1067 (2022). Its finite-pure-collection
+Theorem IV.15 uses a smallest Gram eigenvalue eventually above $1/2$;
+that hypothesis is not assumed for this continuous family. The author's
+contemporaneous external-version and request-#1241 checks are source
+context, not a fresh external-status certification by this delivery.
+No exhaustive literature priority claim is made.
+
+The author's retained native verifier reports 56 passed algebra and
+immutable-source-receipt checks. This delivery additionally performs a
+separate lightweight exact-rational/source/package check without
+importing the author verifier. Finite algebra corroborates the analytic
+proof; neither set of checks establishes uniform analytic compactness
+by computation. The independent analytic audit is the present delivery
+worker's review, not an additional dispatched reviewer. No Lean/kernel
+verification, build, frozen declaration, official acceptance, Git change,
+worktree, heavy computation or external publication is claimed.
+The unresolved scope remains arbitrary larger fixed $h$, including
+$h=1$, and supplies outside the stated sublinear-boundary consequence.
+
+## 追加锚（本行以下为增补区）

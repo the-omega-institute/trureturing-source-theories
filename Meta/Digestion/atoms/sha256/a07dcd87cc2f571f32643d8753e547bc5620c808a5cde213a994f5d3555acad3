@@ -1,0 +1,89 @@
+## 48. Sources, independent audit and exact scope
+
+The source for this continuation is the 6 December 2026 author proof
+*A fixed small-contrast theorem for the original continuous O(2) MPS*,
+`crossdomain-dec06-round6/mps/proof.txt`, SHA-256
+`d5fc6ad58fed24296636e89053f5ddbb5fcb74bbdac0160c4e12687ae17d0392`.
+The present delivery audit independently checks the uniform parameter
+division, inverse coordinates, phase curvatures, analytic norm loss,
+global remainder, original spectral multipliers, full energy integral,
+Haar lower bound and physical binary POVM. The explanatory coordinate
+and boundary details above make the same argument explicit; they do not
+assert a numerical contrast threshold or broaden its hypotheses.
+
+The immutable shared sources read for the audit are Theory
+`444aee2651634abe445811f9c7ef23bff1e2ff99`, this volume through §44,
+and main `7b158d30298b7d438733499abd5f8163f45beabb`. In Theory, §§1,
+13–15 supply the physical amplitudes, Perron estimates, curvature
+inequalities (15.5)–(15.6), rank bound, grouped POVM and Haar comparison.
+The prior reconstruction of *The linear small-floor gain for the
+stationary O(2) edge MPS*, recorded in §§15–18 and Theory #198, is
+reused. The new contribution is its uniform extension through $h=0$
+after dividing the matching coordinate by $h$, with effective parameter
+$hT$ and remainder exponent $\gamma hT$. Comparing this with
+$E(h)=O(h^2)$ gives the fixed-contrast band closure. Analytic continuation
+and integration by parts are prior methods, not claimed inventions.
+
+The earlier proof sources also retain their separate roles:
+`mps-continuous-gram-exponent-frontier/proof.txt` supplies the continuous
+seven-edge Gram frontier;
+`mps-minimax-cross-gram-full-exponent/proof.txt` supplies the original
+regularized Sylvester quantity and grouped-test argument;
+`mps-small-tilt-physical-overlap-20261201/proof.txt` supplies the physical
+finite-supply comparison; and
+`mps-sparse-small-tilt-linear-20261202/proof.txt` supplies the preceding
+fixed-$h$ analytic reconstruction. These are earlier contributions,
+not new results of this continuation. The author additionally names the
+later small-exponent and marked-transfer investigations
+`next-mps-small-exponent-20261204` and
+`next-mps-joint-marked-transfer-20261204`; no failed certificate from
+those investigations is promoted to a physical lower bound here.
+
+The earlier *An enlarged upper interval for the stationary O(2) MPS
+denominator band*, `mps-intermediate-denominator-band-20261202/proof.txt`,
+is already represented by §§19–21 (Theory #211). The
+`mps-small-tilt-lower-band-next/proof.txt` physical singleton separation
+was also read: it has $B/T\to s/L>0$ and does not refute this theorem's
+$B=o(T)$ assertion. The later two-tail, projected-angle, count-resolved
+and physical-comparison contributions of §§35–44 remain prior results.
+In particular Proposition 43.1 is a failure of a single scalar
+worst-angle certificate, not a physical impossibility theorem. The
+present argument retains the coherent kernel and invokes no patternwise
+Perron replacement, angular grid, iid finite-frame substitute, or
+weakened stationary supply.
+
+At the exact main pin,
+`Library/Quantum/montanaro2007distinguishability.md` records Montanaro's
+individual-label square-root Gram bounds. They are background, not the
+continuous grouped-denominator theorem. The related
+`D5/S3/Combinatorics/Graph/Pressure/MarkovAdditiveGlobal.lean`
+(`perronVector_spec`, `globalDoob_stochastic`),
+`D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean`
+(`normalizer_eq_power`, `endpoint_power_formula`) and
+`D5/S3/Quantum/Algebra/StationaryGramRank.lean` concern respectively
+row-convention Perron/Doob theory, a Boolean legal-word model, and a
+finite recurrence/rank problem. None is represented as a formalization
+of this physical continuum theorem.
+
+The author names Milán Mosonyi, Zsombor Szilágyi and Mihály Weiner,
+*On the error exponents of binary state discrimination with composite
+hypotheses*, arXiv:2011.04645v2 (12 May 2021), IEEE Transactions on
+Information Theory 68(2), 1032–1067 (2022). Its finite-pure-collection
+Theorem IV.15 uses a smallest Gram eigenvalue eventually above $1/2$;
+that hypothesis is not assumed for this continuous family. The author's
+contemporaneous external-version and request-#1241 checks are source
+context, not a fresh external-status certification by this delivery.
+No exhaustive literature priority claim is made.
+
+The author's retained native verifier reports 56 passed algebra and
+immutable-source-receipt checks. This delivery additionally performs a
+separate lightweight exact-rational/source/package check without
+importing the author verifier. Finite algebra corroborates the analytic
+proof; neither set of checks establishes uniform analytic compactness
+by computation. The independent analytic audit is the present delivery
+worker's review, not an additional dispatched reviewer. No Lean/kernel
+verification, build, frozen declaration, official acceptance, Git change,
+worktree, heavy computation or external publication is claimed.
+The unresolved scope remains arbitrary larger fixed $h$, including
+$h=1$, and supplies outside the stated sublinear-boundary consequence.
+
