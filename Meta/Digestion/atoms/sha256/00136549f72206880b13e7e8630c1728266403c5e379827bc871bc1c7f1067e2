@@ -1,0 +1,42 @@
+**Lemma 74.1 (Relative cutoff on the original block).** Fix $n\ge2$
+and $\epsilon=n^{-8}$. For any block threshold $t>0$, set
+$a_j=e^{nc_j}S_j/(2t)$. Retain eigenvectors $|j,k\rangle$ of
+$K_j$ with $a_je^{-g_jk}>\epsilon$, in total
+$$
+ L_j=\min\{d+1,\max\{0,\lceil(\log a_j+8\log n)/g_j\rceil\}\}.
+$$
+Form the column matrix $U$ with columns
+$\sqrt{a_j}e^{-g_jk/2}|j,k\rangle$ for $0\le k<L_j$, and put
+$G=U^*U$. If $f(X)=X(I+X)^{-1}$, then
+$$
+ 0\le\Omega_B/t-UU^*\le2\epsilon I,\qquad
+ 0\le f(\Omega_B/t)-U(I+G)^{-1}U^*\le2\epsilon I.
+$$
+
+Each omitted tail is bounded by $\epsilon I$ in its actual basis,
+including at exact cutoff equality. The second inequality uses inverse
+order and the resolvent identity with both inverse norms at most one.
+The identity $f(UU^*)=U(I+G)^{-1}U^*$ follows from
+$(I+UU^*)U=U(I+U^*U)$. Empty or linearly dependent column families
+are allowed.
+
+For $t=t_{iB}(y)$, define $K_i^*=\min(d,\lceil8\log n/g_i^\rho\rceil)$
+and $z_{i,l}=U^*|i,l\rangle$ with $|i,l\rangle$ the actual null spin
+vectors. The Gram expression is
+$$
+ A_{i,m}^F(y)=\sum_{B\subset F_m} w_i(B)
+ \sum_{l=0}^{K_i^*}\frac{e^{-g_i^\rho l}}{Z_{i,d}}\,
+ z_{i,l}^*(I+G)^{-1}z_{i,l}.
+$$
+The omitted null mass in any block is at most
+$\epsilon/(1-e^{-g_0})$, by the geometric series and $Z_{i,d}\ge1$.
+Since $\sum_B w_i(B)=1$, Lemma 74.1 gives
+$$
+ 0\le S_{i,m}(y)-A_{i,m}^F(y)\le E_n,\qquad
+ E_n=(2+(1-e^{-g_0})^{-1})n^{-8}.
+\tag{74.1}
+$$
+For a unit probe $\psi$, the complement of its Gram expression
+equals $\min_z(\|\psi-Uz\|^2+\|z\|^2)$, by completing the square.
+The matrix $I+G$ has lower spectral bound one.
+

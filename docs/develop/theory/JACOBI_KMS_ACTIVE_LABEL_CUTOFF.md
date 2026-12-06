@@ -4447,3 +4447,217 @@ The submitted round-13 jacobi/proof.txt is the authored source. The independent 
 The remaining central interval still has its original positive null mass. Its arithmetic-mixture operator spectral sub-CDF, equality or strict separation from the continuum weighted-geometric envelope, and the unrestricted full compound coefficient remain unresolved here. Both-cost activity in Theorem 70.1 belongs to its specified measured row problem and does not by itself prove activity of the unrestricted sector optimum. At exceptional real axes no strict maximum-over-rows gap is asserted. Allowing a pinching to be selected anew for a single specified minimax problem is a different question from preserving the whole rowwise budget family.
 
 ## 追加锚（本行以下为增补区）
+
+## 73. The actual arithmetic operator on a common block sector
+
+Keep the physical cut experiment and all its moving parameters from §58.
+In each geometry $\nu$, the full reference $D_\nu$ and retained
+reference $E_\nu^*D_\nu E_\nu$ are those of that geometry, as in (115).
+The two alternatives are its actual recovered states. Use the pattern
+and Schur blocks of (58.1), with spin dimension $d+1$, multiplicity
+$v_B$, original null weights $w_i(B)=v_BR_i Z_{i,d}$, and normalized
+null spin matrices $\xi_{i,B}=e^{-g_i^\rho K_i^\rho}/Z_{i,d}$.
+The finite gaps and angles below are the actual moving ones. Write
+$g_0>0$ for a common lower bound on the four gaps.
+
+Let $F_m$ be any common union of whole blocks, including the exact
+complement of (60.1) with its moving boundaries. Set $n=\sqrt m$ and
+define the unrestricted, unnormalized loss by
+$$
+\Pi_m^F(x+c_1,x+c_2)=
+\inf_{\substack{0\le T\le I\\
+\operatorname{Tr}\sigma_j^{\otimes m}T\le e^{-mI-n(x+c_j)},\ j=1,2}}
+\max_i\operatorname{Tr}\rho_i^{\otimes m}F_m(I-T).
+$$
+All choices of the real offsets and common threshold are allowed. The
+central sector in (60.1) is fixed throughout its indicated offset
+window. Compression to the common blocks in the sector preserves the
+sector loss and can only decrease the two costs. The weighted arithmetic
+operator is the sum of the two full tensor powers,
+$$
+\Omega_{m,c}=\tfrac12\sum_{j=1}^2 e^{nc_j}\sigma_j^{\otimes m},\qquad
+\Omega_B=\tfrac12\sum_{j=1}^2 e^{nc_j}S_je^{-g_jK_j}.
+$$
+Use $t_{iB}(y)=R_i e^{-mI-ny}$, and define
+$$
+\begin{aligned}
+F_{i,m}(y)&=\sum_{B\subset F_m} w_i(B)\operatorname{Tr}
+ \xi_{i,B}1_{\{\Omega_B\ge t_{iB}(y)\}},\\
+S_{i,m}(y)&=\sum_{B\subset F_m}w_i(B)\operatorname{Tr}
+ \xi_{i,B}\Omega_B(\Omega_B+t_{iB}(y)I)^{-1}.
+\end{aligned}
+$$
+
+## 74. The relative thermal cutoff and its Gram quadratic forms
+
+**Lemma 74.1 (Relative cutoff on the original block).** Fix $n\ge2$
+and $\epsilon=n^{-8}$. For any block threshold $t>0$, set
+$a_j=e^{nc_j}S_j/(2t)$. Retain eigenvectors $|j,k\rangle$ of
+$K_j$ with $a_je^{-g_jk}>\epsilon$, in total
+$$
+ L_j=\min\{d+1,\max\{0,\lceil(\log a_j+8\log n)/g_j\rceil\}\}.
+$$
+Form the column matrix $U$ with columns
+$\sqrt{a_j}e^{-g_jk/2}|j,k\rangle$ for $0\le k<L_j$, and put
+$G=U^*U$. If $f(X)=X(I+X)^{-1}$, then
+$$
+ 0\le\Omega_B/t-UU^*\le2\epsilon I,\qquad
+ 0\le f(\Omega_B/t)-U(I+G)^{-1}U^*\le2\epsilon I.
+$$
+
+Each omitted tail is bounded by $\epsilon I$ in its actual basis,
+including at exact cutoff equality. The second inequality uses inverse
+order and the resolvent identity with both inverse norms at most one.
+The identity $f(UU^*)=U(I+G)^{-1}U^*$ follows from
+$(I+UU^*)U=U(I+U^*U)$. Empty or linearly dependent column families
+are allowed.
+
+For $t=t_{iB}(y)$, define $K_i^*=\min(d,\lceil8\log n/g_i^\rho\rceil)$
+and $z_{i,l}=U^*|i,l\rangle$ with $|i,l\rangle$ the actual null spin
+vectors. The Gram expression is
+$$
+ A_{i,m}^F(y)=\sum_{B\subset F_m} w_i(B)
+ \sum_{l=0}^{K_i^*}\frac{e^{-g_i^\rho l}}{Z_{i,d}}\,
+ z_{i,l}^*(I+G)^{-1}z_{i,l}.
+$$
+The omitted null mass in any block is at most
+$\epsilon/(1-e^{-g_0})$, by the geometric series and $Z_{i,d}\ge1$.
+Since $\sum_B w_i(B)=1$, Lemma 74.1 gives
+$$
+ 0\le S_{i,m}(y)-A_{i,m}^F(y)\le E_n,\qquad
+ E_n=(2+(1-e^{-g_0})^{-1})n^{-8}.
+\tag{74.1}
+$$
+For a unit probe $\psi$, the complement of its Gram expression
+equals $\min_z(\|\psi-Uz\|^2+\|z\|^2)$, by completing the square.
+The matrix $I+G$ has lower spectral bound one.
+
+**Proposition 74.2 (Gram size at the physical calibration).** With
+$\delta=\phi_2-\phi_1,\ C=\cos\delta,\ S=\sin\delta$, the entries of
+the cross overlap are
+$$
+ \langle 1,k|2,l\rangle=
+ \sqrt{\binom dl/\binom dk}\,
+ [X^{d-k}Y^k](CX+SY)^{d-l}(-SX+CY)^l.
+$$
+The same normalized formula with the actual null angle gives the
+probe entries. On sets carrying at least $1-\eta$ mass in either
+actual null, for any fixed $\eta>0$ and all sufficiently large $m$,
+the total number of columns is $O(\sqrt m)$ and the number of probes
+per row is $O(\log m)$, uniformly for bounded $y,c_1,c_2$.
+This estimate holds on the intersection with any common sector, with
+discarded unnormalized mass at most $\eta$.
+
+The overlap formula follows by expanding the normalized symmetric
+monomials. With the full scores $Q_{ij,m}$ of §54 and the finite
+angle term $H_{ij,m}=dg_j\sin^2(\theta_i-\phi_j)/n$,
+$$
+ \log a_j=n(y+c_j+H_{ij,m}-Q_{ij,m})-\log 2.
+$$
+The scores are jointly tight under each null, and $H_{ij,m}$ is
+uniformly bounded even for exceptional blocks because $d\le m$
+and the angle square is $O(1/n)$. Substitute these estimates into
+the ceiling bound. More precisely, under original row $i$ and at fixed
+thresholds the two sizes satisfy
+$$
+ (L_1/n,L_2/n,J_m)\Longrightarrow
+ \left(\frac{(y+c_1+h_{i1}-W_{i1})_+}{g_1},
+       \frac{(y+c_2+h_{i2}-W_{i2})_+}{g_2},
+       W_{i2}-W_{i1}-h_{i2}+h_{i1}\right).
+$$
+Here the gaps on the right are the limiting gaps and the $W_i$
+retain the full offsets and covariance of (54.3).
+The cap $d+1$ is inactive in probability by $d/m\to\Delta>0$.
+For the exact moving strip, joint convergence of the boundaries in
+(59.1) and the zero Gaussian boundary mass give the corresponding
+restriction of this law.
+
+## 75. A common Gram projection attains the bounds with logarithmic shifts
+
+**Theorem 75.1 (Unrestricted two-cost comparison).** Put $L=mI+nx$,
+$v=8\log n$, and $b=\log(8(m+1))$. On each sector block let
+$\tau_B=\max_i R_i(B)e^{-L}/[8(m+1)]$. Use Lemma 74.1 with
+$t=\tau_B$ to construct $U_B,G_B$, and define the common
+acceptance projection by
+$$
+ T_B=I-U_B h_>(G_B)U_B^*,\qquad
+ h_>(z)=1_{\{z>1\}}/z,\quad h_>(0)=0.
+$$
+Include the original identity multiplicity, and use $T=0$ off the
+sector. This projection is feasible for both original costs at every finite $m$.
+Writing $\mathcal L_i(T)=\operatorname{Tr}\rho_i^{\otimes m}F_m(I-T)$,
+one has
+$$
+\begin{aligned}
+ \max_i A_{i,m}^F(x-2v/n)-2e^{-v/2}-2e^{-v}
+ &\le \Pi_m^F(x+c_1,x+c_2)\\
+ &\le \max_i \mathcal L_i(T)\\
+ &\le \max_i A_{i,m}^F(x+(b+v)/n)+E_n+e^{-v}.
+\end{aligned}
+\tag{75.1}
+$$
+The bounds hold uniformly over all real thresholds for the specified
+sector and any $n\ge2$ with the stated gap bound.
+
+For feasibility, singular value decomposition identifies
+$U_Bh_>(G_B)U_B^*=1_{\{U_BU_B^*>1\}}$. The retained weighted mixture
+restricted to acceptance has norm at most $\tau_B$, and the tail is
+bounded by $2\epsilon\tau_B I$. Therefore the total mixture cost is
+at most $(1+2\epsilon)e^{-L}/4\le e^{-L}/2$, using
+$d+1\le m+1$ and $\sum_B v_B\max_i R_i(B)\le2$.
+Each weighted cost is bounded by twice the mixture cost.
+
+The scalar inequality $1_{\{z>1\}}\le(1+e^{-v})f(e^vz)$ for $z\ge0$
+applies to $U_BU_B^*$. The order comparison
+$e^v U_BU_B^*\le\Omega_B/t_{iB}(x+(b+v)/n)$ follows from
+$R_*\ge R_i$ and Lemma 74.1. Inverse order makes $f$ operator
+monotone. Tracing against each actual null, summing its block weights,
+and applying (74.1) proves the upper bound.
+
+For the converse, every feasible $T$ has mixture cost at most $e^{-L}$.
+For a given row compress accepted mass to the block spectral event
+$\Omega_B\ge R_i e^{-L+v}$. There the alternative dominates
+$R_i e^{-L+v}$ times that projection, and the null is bounded by
+$R_i I$. Thus the total compressed accepted null mass is at most
+$e^{-v}$. Indeed, if $P$ is the direct sum of these spectral
+projections with multiplicities on the sector, then
+$\operatorname{Tr}\rho_i^{\otimes m}PTP\le
+e^{L-v}\operatorname{Tr}\Omega_{m,c}Tle e^{-v}$.
+Write $\rho_i^F=F_m\rho_i^{\otimes m}F_m$. The Hilbert–Schmidt
+triangle inequality after splitting
+$\sqrt{T}\sqrt{\rho_i^F}$ through $P$ and $F_m-P$ bounds the square
+root of the accepted sector mass by
+$$
+ e^{-v/2}+\sqrt{\operatorname{Tr}\rho_i^F(F_m-P)}.
+$$
+Squaring and using $\operatorname{Tr}\rho_i^F\le1$ gives row loss
+at least $F_{i,m}(x-v/n)-2e^{-v/2}-e^{-v}$.
+The scalar soft indicator inequality gives
+$S_{i,m}(x-2v/n)\le F_{i,m}(x-v/n)+e^{-v}$.
+Since $A_{i,m}^F\le S_{i,m}$, this proves (75.1).
+
+## 76. Scope and verification
+
+Equation (75.1) preserves the full two-cost problem on any common
+block sector, including the entire exact moving central strip. If the
+two Gram expressions converge to continuous limiting sub-CDFs, the
+unrestricted optimal sector risk converges to their pointwise maximum at common continuity points.
+This follows by monotone squeezing through $S_{i,m}$, since (74.1)
+is uniform and the shifts vanish. The relevant shifts are
+$O(\log m/\sqrt m)$ and the additive errors are $O(m^{-2})$.
+For this sector-supported projection the full row rejection adds the
+original mass outside $F_m$. The central arithmetic sub-CDF and equality or separation from the
+continuum geometric envelope remain open.
+
+Use §§36–40 and 54–72 for the physical calibration, exact null
+weights, full offsets, moving boundaries and joint Gaussian law.
+The new relative truncation retains the off-diagonal Gram entries
+of the two actual spin spectra. The Gram computations use their
+whole tensor powers and thereby retain both exponential budgets.
+Independent GPT Pro verified the relative cutoffs, normalized
+overlap, unrestricted bounds and the feasibility and attainment of
+the same projection. The finite replay checks the Gram resolvent,
+cutoff, signed overlaps and common cost.
+[Swingle–Wang, v3](https://arxiv.org/abs/1811.04956v3)
+
+## 追加锚（本行以下为增补区）

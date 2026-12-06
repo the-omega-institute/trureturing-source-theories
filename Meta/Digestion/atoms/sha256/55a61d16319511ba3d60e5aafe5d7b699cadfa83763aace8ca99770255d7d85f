@@ -1,0 +1,40 @@
+## 73. The actual arithmetic operator on a common block sector
+
+Keep the physical cut experiment and all its moving parameters from §58.
+In each geometry $\nu$, the full reference $D_\nu$ and retained
+reference $E_\nu^*D_\nu E_\nu$ are those of that geometry, as in (115).
+The two alternatives are its actual recovered states. Use the pattern
+and Schur blocks of (58.1), with spin dimension $d+1$, multiplicity
+$v_B$, original null weights $w_i(B)=v_BR_i Z_{i,d}$, and normalized
+null spin matrices $\xi_{i,B}=e^{-g_i^\rho K_i^\rho}/Z_{i,d}$.
+The finite gaps and angles below are the actual moving ones. Write
+$g_0>0$ for a common lower bound on the four gaps.
+
+Let $F_m$ be any common union of whole blocks, including the exact
+complement of (60.1) with its moving boundaries. Set $n=\sqrt m$ and
+define the unrestricted, unnormalized loss by
+$$
+\Pi_m^F(x+c_1,x+c_2)=
+\inf_{\substack{0\le T\le I\\
+\operatorname{Tr}\sigma_j^{\otimes m}T\le e^{-mI-n(x+c_j)},\ j=1,2}}
+\max_i\operatorname{Tr}\rho_i^{\otimes m}F_m(I-T).
+$$
+All choices of the real offsets and common threshold are allowed. The
+central sector in (60.1) is fixed throughout its indicated offset
+window. Compression to the common blocks in the sector preserves the
+sector loss and can only decrease the two costs. The weighted arithmetic
+operator is the sum of the two full tensor powers,
+$$
+\Omega_{m,c}=\tfrac12\sum_{j=1}^2 e^{nc_j}\sigma_j^{\otimes m},\qquad
+\Omega_B=\tfrac12\sum_{j=1}^2 e^{nc_j}S_je^{-g_jK_j}.
+$$
+Use $t_{iB}(y)=R_i e^{-mI-ny}$, and define
+$$
+\begin{aligned}
+F_{i,m}(y)&=\sum_{B\subset F_m} w_i(B)\operatorname{Tr}
+ \xi_{i,B}1_{\{\Omega_B\ge t_{iB}(y)\}},\\
+S_{i,m}(y)&=\sum_{B\subset F_m}w_i(B)\operatorname{Tr}
+ \xi_{i,B}\Omega_B(\Omega_B+t_{iB}(y)I)^{-1}.
+\end{aligned}
+$$
+

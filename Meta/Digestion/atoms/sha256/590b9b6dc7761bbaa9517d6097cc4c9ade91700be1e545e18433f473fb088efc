@@ -1,0 +1,24 @@
+## 76. Scope and verification
+
+Equation (75.1) preserves the full two-cost problem on any common
+block sector, including the entire exact moving central strip. If the
+two Gram expressions converge to continuous limiting sub-CDFs, the
+unrestricted optimal sector risk converges to their pointwise maximum at common continuity points.
+This follows by monotone squeezing through $S_{i,m}$, since (74.1)
+is uniform and the shifts vanish. The relevant shifts are
+$O(\log m/\sqrt m)$ and the additive errors are $O(m^{-2})$.
+For this sector-supported projection the full row rejection adds the
+original mass outside $F_m$. The central arithmetic sub-CDF and equality or separation from the
+continuum geometric envelope remain open.
+
+Use §§36–40 and 54–72 for the physical calibration, exact null
+weights, full offsets, moving boundaries and joint Gaussian law.
+The new relative truncation retains the off-diagonal Gram entries
+of the two actual spin spectra. The Gram computations use their
+whole tensor powers and thereby retain both exponential budgets.
+Independent GPT Pro verified the relative cutoffs, normalized
+overlap, unrestricted bounds and the feasibility and attainment of
+the same projection. The finite replay checks the Gram resolvent,
+cutoff, signed overlaps and common cost.
+[Swingle–Wang, v3](https://arxiv.org/abs/1811.04956v3)
+

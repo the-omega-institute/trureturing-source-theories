@@ -1,0 +1,40 @@
+**Proposition 74.2 (Gram size at the physical calibration).** With
+$\delta=\phi_2-\phi_1,\ C=\cos\delta,\ S=\sin\delta$, the entries of
+the cross overlap are
+$$
+ \langle 1,k|2,l\rangle=
+ \sqrt{\binom dl/\binom dk}\,
+ [X^{d-k}Y^k](CX+SY)^{d-l}(-SX+CY)^l.
+$$
+The same normalized formula with the actual null angle gives the
+probe entries. On sets carrying at least $1-\eta$ mass in either
+actual null, for any fixed $\eta>0$ and all sufficiently large $m$,
+the total number of columns is $O(\sqrt m)$ and the number of probes
+per row is $O(\log m)$, uniformly for bounded $y,c_1,c_2$.
+This estimate holds on the intersection with any common sector, with
+discarded unnormalized mass at most $\eta$.
+
+The overlap formula follows by expanding the normalized symmetric
+monomials. With the full scores $Q_{ij,m}$ of §54 and the finite
+angle term $H_{ij,m}=dg_j\sin^2(\theta_i-\phi_j)/n$,
+$$
+ \log a_j=n(y+c_j+H_{ij,m}-Q_{ij,m})-\log 2.
+$$
+The scores are jointly tight under each null, and $H_{ij,m}$ is
+uniformly bounded even for exceptional blocks because $d\le m$
+and the angle square is $O(1/n)$. Substitute these estimates into
+the ceiling bound. More precisely, under original row $i$ and at fixed
+thresholds the two sizes satisfy
+$$
+ (L_1/n,L_2/n,J_m)\Longrightarrow
+ \left(\frac{(y+c_1+h_{i1}-W_{i1})_+}{g_1},
+       \frac{(y+c_2+h_{i2}-W_{i2})_+}{g_2},
+       W_{i2}-W_{i1}-h_{i2}+h_{i1}\right).
+$$
+Here the gaps on the right are the limiting gaps and the $W_i$
+retain the full offsets and covariance of (54.3).
+The cap $d+1$ is inactive in probability by $d/m\to\Delta>0$.
+For the exact moving strip, joint convergence of the boundaries in
+(59.1) and the zero Gaussian boundary mass give the corresponding
+restriction of this law.
+
