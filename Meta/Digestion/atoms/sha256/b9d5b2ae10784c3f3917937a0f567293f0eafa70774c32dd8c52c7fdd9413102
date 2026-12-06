@@ -1,0 +1,4 @@
+## 511. Appendix: actual entropy retention for the inherited expander
+
+This appendix follows §510 at Theory pin `a5d74bef9371619534da527e626766cb39bde725`. Continuation IV §§367–369 already supply the environmental expander and the unconditional and conditional exact-score twins. The entropy loss gives a matching quantum-width threshold for fresh-copy acquisition followed by collective reverse decoding.
+

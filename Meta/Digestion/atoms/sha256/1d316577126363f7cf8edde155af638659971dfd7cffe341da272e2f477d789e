@@ -1,0 +1,39 @@
+**Theorem 513.2 (positive reverse error at positive average width deficit).** Take $n\to\infty$, $\epsilon\to0$ and $N\epsilon^2\to\lambda\in(0,\infty)$. Apply independently chosen, label-independent encoders $C_1,\ldots,C_N$ of widths at most $k_i$, and put
+
+$$
+\bar w_N=\frac1N\sum_{i=1}^N\left(1-\frac{\min(k_i,n)}n\right),\qquad
+\delta_N=\inf_{\mathcal D_N}\max_{X\in\{\rho_{n,\epsilon},\sigma_n\}}
+d_{\rm tr}\left(\mathcal D_N\left(\bigotimes_{i=1}^NC_iX\right),X^{\otimes N}\right).
+$$
+
+The infimum allows one arbitrary collective CPTP decoder on all retained and encoded registers. If $\liminf\bar w_N\ge a>0$, then
+
+$$
+\liminf\delta_N\ge
+\frac18\left(
+\sqrt{2-2e^{-\lambda/8}}-
+\sqrt{2-2e^{-(1-\gamma a/4)\lambda/8}}
+\right)^2>0.
+\tag{513.2}
+$$
+
+There is no restriction on the finite classical output counts. The two hypotheses are the actual source and its actual ordinary benchmark, because $Y=\sigma_n$ and $Y_{C_i}=C_i\sigma_n$.
+
+Proof. The input one-copy fidelity is exactly
+
+$$
+f(\rho_{n,\epsilon},\sigma_n)=\frac{\sqrt{1+\epsilon}+\sqrt{1-\epsilon}}2,
+\qquad f(\rho_{n,\epsilon},\sigma_n)^N\longrightarrow e^{-\lambda/8},
+\qquad N\Delta\longrightarrow\lambda/2.
+$$
+
+By (511.5), (513.1), multiplicativity and $N\epsilon^3\to0$, uniformly over the encoders,
+
+$$
+\log f\left(\bigotimes_iC_i\rho_{n,\epsilon},\bigotimes_iC_i\sigma_n\right)
+\ge-\frac{N\epsilon^2}{8}\left(1-\frac\gamma4\bar w_N\right)+o(1).
+\tag{513.3}
+$$
+
+Use the Bures metric $b(X,Y)=\sqrt{2-2f(X,Y)}$, its CPTP contraction, and $b(X,Y)\le\sqrt{2d_{\rm tr}(X,Y)}$. If both reconstruction errors are at most $d$, the triangle inequality bounds the input Bures separation by the encoded separation plus $2\sqrt{2d}$. Taking limits gives (513.2), including its factor $1/8$. The acquisition in this theorem is a product of per-copy encoders. $\square$
+

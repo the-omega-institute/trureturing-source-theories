@@ -1,0 +1,21 @@
+**Corollary 514.2 (necessary and sufficient average width).** Suppose $n\to\infty$, $\epsilon\to0$ and
+$0<\liminf N\epsilon^2\le\limsup N\epsilon^2<\infty$.
+For per-copy caps $k_i\ge1$, the following are equivalent: $\bar w_N\to0$; there exist admissible independent encoders and common collective decoders with maximum half-trace reconstruction error tending to zero; there exist admissible independent encoders with relative removed entropy $\sum_i L_{C_i}(\epsilon)/(Nd(\epsilon))\to0$.
+The same explicit encoders attain both vanishing requirements. For a common cap the criterion is exactly $\min(k,n)/n\to1$.
+
+Proof. Choose (514.1) separately on each copy, using the identity when $k_i\ge n$. Its summed decoded relative entropy and summed removed entropy coincide and are at most
+
+$$
+\frac{N\epsilon^2}{1-\epsilon}\left(\bar w_N+\frac1n\right).
+\tag{514.4}
+$$
+
+The product decoder has benchmark error zero. Additivity and Pinsker bound its source half-trace error by the square root of half of (514.4), which vanishes if $\bar w_N\to0$. Since $d(\epsilon)\sim\epsilon^2/2$, its relative removed entropy also vanishes. Conversely (512.1) gives
+
+$$
+\frac{\sum_iL_{C_i}(\epsilon)}{Nd(\epsilon)}
+\ge\frac{\gamma\epsilon^2\bar w_N}{8(1+\epsilon)d(\epsilon)}.
+$$
+
+If $\bar w_N$ fails to tend to zero, choose a subsequence with a fixed positive deficit, then a further subsequence with $N\epsilon^2\to\lambda\in(0,\infty)$. Theorem 513.2 prevents vanishing reverse error there. This proves both converses. The existence assertion does not say that every encoder of sufficient width is reversible, and makes no assertion about a correlated acquisition channel across copies. $\square$
+

@@ -1,0 +1,50 @@
+**Proposition 514.1 (entropy attainment by an environmental projection).** For $1\le k<n$, choose an environmental projection $\Pi$ of rank $r=k$ when the flag occupies its own classical sector, or rank $r=k-1$ when the total output dimension is limited to $k$. Put $m=n-r$. The environmental encoder
+
+$$
+C(X)=\Pi X\Pi|_{\operatorname{ran}\Pi}\ \oplus\ \operatorname{Tr}((I-\Pi)X)|\perp\rangle\langle\perp|
+\tag{514.1}
+$$
+
+has quantum width at most $k$ in either case. Its environmental decoder includes the kept block and sends the flag to $(I-\Pi)/m$. Their composite $\mathcal E$ fixes $\sigma_n$, preserves every retained marginal, and, with $J=I_R\otimes\Pi$, acts on joint matrices as
+
+$$
+\mathcal E(X)=JXJ+
+\operatorname{Tr}_{E_n}((I-J)X(I-J))\otimes\frac{I-\Pi}{m}.
+$$
+
+For $\rho^\#=\mathcal E(\rho_{n,\epsilon})$,
+
+$$
+L_C(\epsilon)=D(\rho_{n,\epsilon}\Vert\rho^\#)
+\le\frac{\epsilon^2}{1-\epsilon}\left(1-\frac{r}{n}\right).
+\tag{514.2}
+$$
+
+For $k\ge n$ use the identity, with zero loss and error. Theorem 512.1 and (514.2) place the infimal lost entropy with free classical flags between
+$$
+\frac{\epsilon^2\gamma}{8(1+\epsilon)}(1-k/n)
+\quad\text{and}\quad \frac{\epsilon^2}{1-\epsilon}(1-k/n)
+\qquad(1\le k<n).
+$$
+For total output dimension $k<n$, the upper bound increases by at most a factor of two because $n-k\ge1$.
+
+Proof. The composite is the tracial conditional expectation onto
+$(\mathcal B(R)\otimes\mathcal B(\operatorname{ran}\Pi))\oplus(\mathcal B(R)\otimes\mathbb C I_{\operatorname{ran}(I-\Pi)})$, hence a unital Hilbert–Schmidt orthogonal projection. Since $S_n^2=I$, the row and column masses meeting the tail each equal $\operatorname{Tr}(I-J)=2m$. Thus
+
+$$
+\|S_n-\mathcal E(S_n)\|_2^2
+\le\|S_n-JS_nJ\|_2^2\le2\operatorname{Tr}(I-J)=4m.
+\tag{514.3}
+$$
+
+Both $\rho_{n,\epsilon}$ and $\rho^\#$ are at least $(1-\epsilon)I_{2n}/(2n)$. The resolvent formula for $\mathrm D\log$ bounds the entropy Hessian along their line by $2n/(1-\epsilon)$ times the squared Hilbert–Schmidt norm. Taylor integration, with kernel integral $1/2$, gives
+
+$$
+D(\rho_{n,\epsilon}\Vert\rho^\#)
+\le\frac{\epsilon^2\|S_n-\mathcal E(S_n)\|_2^2}{4n(1-\epsilon)}.
+$$
+
+Finally $\log\rho^\#$ belongs to the expectation algebra and $\sigma_n$ is fixed. Trace orthogonality gives
+$D(\rho_{n,\epsilon}\Vert\sigma_n)-D(\rho^\#\Vert\sigma_n)=D(\rho_{n,\epsilon}\Vert\rho^\#)$.
+The compressed pair and its decoded pair have equal relative entropy, by the explicit normalized-tail blocks. This proves (514.2). $\square$
+

@@ -1,0 +1,28 @@
+**Theorem 515.1 (actual lost-entropy floor for the existing strict twins).** Let a supported joint density pair have environmental direct-sum form
+
+$$
+\begin{gathered}
+\rho=(1-\theta)\widehat\rho_s\oplus\theta\rho_h,\qquad
+\sigma=(1-\theta)\widehat\sigma_s\oplus\theta\sigma_h,\qquad 0<\theta<1,\\
+\rho_h=\frac{I+S_n/2}{2n},\qquad \sigma_h=\frac{I}{2n},\qquad n=4d,
+\end{gathered}
+$$
+
+where $\widehat\rho_s,\widehat\sigma_s$ are normalized and $S_n$ satisfies (511.1). Define $P,Q,\Delta$ as in Convention 511.1, and $\Delta_C=D(C\rho\Vert C\sigma)-D(P\Vert Q)$. Every environmental CPTP encoder of quantum width at most $k\le n$, allowing arbitrary mixing of input summands and arbitrary finite classical outputs, satisfies
+
+$$
+\Delta-\Delta_C\ge\frac{\theta\gamma}{48}\left(1-\frac kn\right),
+\qquad n\ge2k\ \Longrightarrow\ \Delta-\Delta_C\ge\frac{\theta\gamma}{96}.
+\tag{515.1}
+$$
+
+In particular this bound persists under any further restriction of the encoder class and after forgetting the input labels. Conditionally on a faithful finite above-six seed, the compensated hard twins of IV Theorem 368.1 have exactly this form with fixed $\theta>0$. Those twins retain the seed's exact original $P,Q$, one fixed positive true loss, one common exact score greater than $6+\eta$, and the inherited joint statistical equivalence of the source/reference/return triples. The whole strict twin need not have $P=Q$: its ordinary return must still be recomputed from its actual reference and $Q^{-1/2}PQ^{-1/2}$.
+
+Proof. Restrict the encoder to each input environmental summand; each restriction is CPTP of the same output width. First keep the input summand label as an additional classical output. Its probabilities are the same under both hypotheses, namely $1-\theta$ and $\theta$. Direct-sum entropy additivity makes the removed entropy the corresponding weighted sum of the two nonnegative restricted-channel losses. The hard restriction contributes at least $\theta$ times (512.1) at $\epsilon=1/2$, namely $\theta\gamma(1-k/n)/48$. Forgetting the additional label is a channel and can only increase removed entropy. The unchanged retained entropy cancels in $\Delta-\Delta_C$. This proof uses the hard summand's physical entropy pair, and assumes no equality between its own likelihood and the global twin's likelihood. $\square$
+
+The inherited easy twin still has exact environmental reconstruction at cap $r+4$, and the specified hard-twin encoder of IV (368.6) still preserves strict score at cap $r+1$, where $r$ is the seed's environmental dimension. Its actual lost entropy is $\theta d(1/2)>0$. Thus (515.1) obstructs uniformly small lost-entropy budgets at bounded width on these conditional hard twins; it does not settle general strict score-only localization. The unrestricted coefficient-six problem and existence or exclusion of a genuine above-six seed remain open.
+
+The expander existence, its complex block gap and the exact-score twins are inherited from IV §§367–370 and their cited authors and audits. In particular the passage from Hastings's expander input to (511.1) belongs to that inherited proof. The present independent finite-matrix deductions are recorded in `petz-expander-entropy-threshold-20261206/expander-entropy-and-width.txt`: the new content is (512.1), the uniform measured/SLD/geometric-Fisher route to collective deficiency, the matching average-width criterion, and the conditional physical entropy floor. Frenkel's literature input is Theorem 6 of *Integral formula for quantum relative entropy implies data processing inequality*, arXiv:2208.12194v4, in the supported forward form already given by base-volume (24.2). No new literature-priority claim is made.
+
+The exact replays in that directory's `exact-replay.py` passed and reproduce `replay.txt`. The noncommuting two-qubit fixture uses $S=Z\otimes Z$, $Z=\operatorname{diag}(1,-1)$, and an environmental measurement followed by preparation of $|0\rangle$ or $(3|0\rangle+4|1\rangle)/5$. It gives $J_{\rm SLD}=16/25$, $J_{\rm BKM}=(8/15)\log4$, $J_C=4/5$, and profile area $(1-(8/15)\log4)/2$. The physical flag replay checks the retained marginal, the Hilbert–Schmidt projection identity and equality in the row–column bound (514.3). These fixtures check the finite identities, not expander existence or a strict seed. GPT Pro checked the normalized energy estimate, the noncommuting area identity under the stated trace-zero hypothesis, the entropy floor and both directions of the width threshold in task `01bdaef4-5bdb-4dc8-888d-203c6b7975be`. Corollary 514.3 gives the separate classical feedback argument. Lean verification and Blueprint coverage are outstanding.
+

@@ -1,0 +1,21 @@
+**Lemma 513.1 (uniform root-fidelity estimate).** Let $R_0,H$ be as in Convention 511.1. For a POVM $(M_j)$ set $p_j=\operatorname{Tr}(M_jR_0)$ and $x_j=\operatorname{Tr}(M_jH)$, omitting zero-$p_j$ terms. If $L$ solves $H=(R_0L+LR_0)/2$, then
+
+$$
+\sum_j\frac{x_j^2}{p_j}\le J_{\rm SLD}:=\operatorname{Tr}(R_0L^2)
+=\sum_{i,j}\frac{2|H_{ij}|^2}{r_i+r_j}\le J_C,
+\qquad
+f(R_0+\epsilon H,R_0)\ge1-\frac{\epsilon^2J_C}{8(1-\epsilon)^{3/2}},
+\tag{513.1}
+$$
+
+where $f(X,Y)=\|\sqrt X\sqrt Y\|_1$ is root fidelity. The supremum of the measured quadratic form is $J_{\rm SLD}$; it is not being identified with $J_{\rm BKM}$.
+
+Proof. Since $x_j=\operatorname{Re}\operatorname{Tr}(M_jLR_0)$, Hilbert–Schmidt Cauchy–Schwarz gives $x_j^2\le p_j\operatorname{Tr}(M_jLR_0L)$. Sum over $j$; the spectral measurement of $L$ attains equality. The arithmetic/geometric mean inequality proves $J_{\rm SLD}\le J_C$. Also $|x_j|\le p_j$. Taylor's inequality for $\sqrt{1+z}$ on $[-\epsilon,\epsilon]$ and $\sum_jx_j=0$ therefore give
+
+$$
+\sum_j\sqrt{p_j(p_j+\epsilon x_j)}
+\ge1-\frac{\epsilon^2J_C}{8(1-\epsilon)^{3/2}}.
+$$
+
+Root fidelity is the minimum of these classical affinities over POVMs. On the common support a minimizing measurement consists of the eigenprojections of $R_0^{-1/2}\sqrt{R_0^{1/2}(R_0+\epsilon H)R_0^{1/2}}R_0^{-1/2}$: its scalar likelihood ratios are the squares of those eigenvalues. Cauchy–Schwarz gives the opposite inequality for every POVM, proving this characterization and the stated bound. $\square$
+
