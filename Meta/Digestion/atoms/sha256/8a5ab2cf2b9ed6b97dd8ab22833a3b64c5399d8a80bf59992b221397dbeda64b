@@ -1,0 +1,35 @@
+## 638. A sharp coefficient for moving noncommuting reference coherence
+
+Use the physical partial trace of §626 with $A=\operatorname{diag}(a,1-a)$,
+$0<a,p\le1/4$, $t=\sqrt p$, $s=\sqrt{1-p}$, and the real Pauli matrix
+$X$ exchanging the two environmental coordinates. Set
+
+$$
+e=r\sqrt{a(1-a)},\quad 0<r<1,\quad g=1-r\ge2p,\quad
+0<k<1,\quad k+|rz/s|<1,\quad
+B=A+eX,\quad C=tekX,\quad \tau=(te)^{12}.
+$$
+
+Keep the actual joint source and retained states of (626.2), including its
+source coherence $tezX$. Put $b_h=\sqrt{\tau/(1-\tau)}$ and use the true
+reference
+
+$$
+\sigma=(1-\tau)S,qquad
+S=\begin{pmatrix}B&b_h C\\b_h C^*&b_h^2 A\end{pmatrix}.
+\tag{638.1}
+$$
+
+Thus $W=kX$ in the physical reference of V §372 and both retained
+marginals are unchanged from (626.2). Its lower Schur matrix is
+$F=A-C^*B^{-1}C$. Because $B\ge gA$ and
+$XA^{-1}X=A/[a(1-a)]$,
+
+$$0\le C^*B^{-1}C\le pk^2r^2 A/g\le A/2.$$
+
+Both joint states are faithful, with their stated actual marginals.
+Write $Y$ for the ordinary return, $N=\|\rho-Y\|_1$, and $\Delta$ for
+its physical entropy loss. Subscript $d$ on $Y,N,\Delta$ denotes the
+same computations using the reference with the two diagonal blocks
+of (638.1) and zero cross block.
+
