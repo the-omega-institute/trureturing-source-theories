@@ -3471,3 +3471,425 @@ In descending eigenvalue order its only nonzero transitions are $W_{10}=W_{32}=C
 Wu retains attribution for the original functional and coefficient; §§255–256 retain attribution for the inherited transition reduction and finite-dual method. The supplied lower-slab proof and exact certificate contribute the projection coupling, the separated relaxation witness and the new slab; the Hilbert–Schmidt estimate itself is elementary, with no literature-wide novelty claim. This append organizes those arguments at the stated published pin. It does not extend the result to arbitrary temperatures, general exponents, additional signed modes, or Wu's unrestricted conjecture.
 
 ## 追加锚（本行以下为增补区）
+
+## 261. The exact leading entropy price on a physical fixed-pinch fiber
+
+All traces are ordinary and logarithms natural. Retain Wu's original
+functional, coefficients, literal CAR jumps, and physical normalization from
+§§246 and 252–255. Work in the actual nondegenerate warm marginal eigenbasis,
+conjugating the jumps by the same local unitary. For a faithful warm-classical
+seed write P=diag(A_0,B_0), and put
+
+```text
+  T(X)=[[0,X],[X*,0]],  V_0={X in M_2(C): tr X=0},
+  K_P(X)=integral_0^infinity (A_0+tI)^(-1) X (B_0+tI)^(-1) dt.       (261.1)
+```
+
+Fixing the warm pinch fixes both diagonal blocks and the cold marginal;
+fixing the warm marginal additionally imposes precisely tr X=0. Thus the
+entire physical fixed-pinch, fixed-two-marginal fiber is
+{P+T(X)>=0: X in V_0}. Its warm marginal and its actual eigenbasis are fixed.
+In separate orthonormal eigenbases of A_0 and B_0, K_P has positive real
+multipliers
+
+```text
+  k_ij=(log a_i-log b_j)/(a_i-b_j),  k_ij=1/a_i if a_i=b_j.         (261.2)
+```
+
+It is therefore positive definite and self-adjoint for the complex
+Hilbert–Schmidt inner product <X,Y>=tr X*Y. The log-resolvent derivative gives
+
+```text
+  D(P+T(X)||P)=<X,K_P X>+O(||X||_HS^4).                           (261.3)
+```
+
+Indeed the first derivative vanishes and the second derivative is
+2<X,K_P X>. Smoothness on a fixed positive spectral neighborhood gives a
+uniform Taylor remainder. Conjugation by diag(I,-I) fixes P and takes
+T(X) to -T(X); relative entropy is unchanged, so the cubic term also vanishes.
+
+**theorem 261.1 (sharp local price and a matching physical direction).**
+Fix the actual temperatures and let F be the original deficit. Represent
+its first derivative by F'(P)[T(X)]=2 Re<G,X>. Define, over complex matrices,
+
+```text
+  lambda=tr K_P^(-1)(G)/tr K_P^(-1)(I),
+  H=K_P^(-1)(G-lambda I),  beta^2=<H,K_P H>.                       (261.4)
+```
+
+Then tr H=0, the denominator is strictly positive, and
+
+```text
+  sup { F(P)-F(P+T(X)) : X in V_0, P+T(X)>=0,
+                          D(P+T(X)||P)<=epsilon }
+       =2 beta sqrt(epsilon)+O(epsilon).                         (261.5)
+```
+
+For beta>0 a matching direction is X_epsilon=-t_epsilon H, where
+t_epsilon>0 is the small solution of
+D(P-t_epsilon T(H)||P)=epsilon. It is physical, and
+t_epsilon=sqrt(epsilon)/beta+O(epsilon^(3/2)). The constants here can
+depend on P and the fixed temperatures.
+
+Proof. Positivity and self-adjointness of K_P^(-1) give
+tr K_P^(-1)(I)=<I,K_P^(-1)I>>0. Equations (261.4) give tr H=0 and, on V_0,
+<G,X>=<H,K_P X>. Quantum Pinsker implies
+||T(X)||_HS<=||T(X)||_1<=sqrt(2 epsilon), so every sufficiently small
+entropy sublevel lies in the faithful neighborhood. Taylor's theorem gives
+F(P+T(X))=F(P)+2 Re<H,K_P X>+O(||X||_HS^2).
+Equation (261.3) and Cauchy–Schwarz for K_P give the upper bound.
+On the ray -H, (261.3) gives D=beta^2 t^2+O(t^4), with positive derivative
+for small t>0. Its unique small inverse defines t_epsilon and supplies the
+matching lower bound. If beta=0, X=0 gives the lower bound zero and
+Taylor's theorem gives an O(epsilon) upper bound. Consequently a locally
+finite linear-in-entropy price on this fiber exists exactly when G is a
+complex scalar multiple of I. The multiplier lambda need not be real. □
+
+Here is a finite exact recipe for G in the family of §252. It also makes
+(261.4) reusable without numerical differentiation. Set
+s=(1/16,1,1/8,2), F_1=diag(s), F_2=diag(s^2),
+C_0=diag(I,V), B=U tensor I and K_0=B C_0, with U,V as in §252.
+For j=K_0* J K_0 define the self-adjoint divided-difference maps
+
+```text
+  (L_1 A)_ij=A_ij/(s_i^2+s_i s_j+s_j^2),
+  (L_2 A)_ij=(s_i+s_j)A_ij/(s_i^2+s_i s_j+s_j^2),
+  M_21(j)=L_2(j F_1 j*)+L_1(j* F_2 j),
+  M_12(j)=L_1(j F_2 j*)+L_2(j* F_1 j).                            (261.6)
+```
+
+Write [M]_01 for the upper warm two-by-two block, and put
+
+```text
+  G_w=[C_0(-M_21(j_w)-M_12(j_w)/2)C_0*]_01,
+  G_2=[C_0(-9 M_21(j_c)/4)C_0*]_01,
+  G_1=[C_0(-9 M_12(j_c)/4)C_0*]_01,
+  G_R=G_w+(R^2 G_2+R G_1)/(1+R^3).                               (261.7)
+```
+
+These are rational complex matrices for rational R. Homogeneity cancels the
+normalizing trace in their gradient calculation. On V_0 all affine energy
+and Gibbs-field variations vanish, while log P is warm-block diagonal;
+hence (261.7) represents the full original deficit derivative. Equations
+(253.1) and (261.7) give 2 Re<G_R,Q>/T=k_R>2^(-15) for
+Q=Z+((3+4i)/5)e and every R>=16. Thus beta_R>0 and the exponent 1/2 in
+(261.5) is sharp for this same physical seed at every fixed R>=16.
+For orientation, beta_16 is approximately 0.000759616486959786898;
+this decimal is not a premise of the theorem.
+
+## 262. Entropy curvature and actual experiments on the same affine line
+
+To distinguish the decreasing branch from the signed parameter in §252,
+write rho_u=P-u B T(Q)B*/T=rho_{-u}^{(252)}, u>=0. Here
+
+```text
+  T=36873/4096,  N_0=36873,
+  f=128/4097, d=4095/4097, V=[[d,if],[if,d]],
+  a=(1,4096)/N_0, b=(8,32768)/N_0,
+  S_ij=|(QV)_ij|^2,
+  S=[[1-8df/5,1+8df/5],[f^2,d^2]],
+  L_0=[[3/7,15/32767],[9/4088,3/28672]].                          (262.1)
+```
+
+The blocks have separate eigenbases I,V. Thus (261.2) has multipliers
+N_0(log 2)(L_0)_ij, and the exact leading entropy curvature is
+
+```text
+  D(rho_u||P)=chi u^2+O(u^4),
+  chi=(N_0 log 2/T^2) sum_ij S_ij (L_0)_ij,
+  chi/log 2=30518165965909897216/164496792121429943.                (262.2)
+```
+
+The even remainder follows from the same block-sign symmetry as (261.3).
+In particular chi is approximately 128.595703431806478.
+
+Measure U sigma_x U* on the warm factor and Z on the cold factor, in the
+physical tensor product, retaining the product of their two signs. The
+mean is zero at P and exactly -4u/T at rho_u, because tr ZQ=tr ZQ*=2.
+The two-outcome parity information at u=0 is
+
+```text
+  I_par=16/T^2=268435456/1359618129<1/4.                          (262.3)
+```
+
+If both local outcomes are retained, the four probabilities at zero are
+q_c/2 for each warm sign, with q_0=q and q_1=1-q. Their derivatives are
+-s/T for c=0 and s/T for c=1, where s is the warm sign. Consequently
+
+```text
+  q=76423169/68769820673,
+  I_res=(4/T^2)(1/q+1/(1-q))
+       =4616191267590651904/103816195619438961<100.                (262.4)
+```
+
+Here 1/1000<q<1/2 and T>8 prove the displayed bound without rounding.
+Also I_res>I_par, since q!=1/2. Numerically I_par is approximately
+0.197434448890024 and I_res approximately 44.4650397758006.
+
+For u_N=kappa/sqrt(N), kappa>0, the midpoint test using independent parity
+readouts has equal-prior risk tending to Phi(-2 kappa/T). This follows
+from the bounded triangular-array CLT. Hoeffding gives vanishing risk when
+N u_N^2 tends to infinity, for 0<u_N<=2^(-52). Conversely the entropy bound
+D(rho_u||P)<=2^13 u^2 from §254, tensor additivity, and quantum Pinsker give
+risk tending to 1/2 for every collective POVM when N u_N^2 tends to zero.
+More generally when N u_N^2<=C, root fidelity and trace distance give the
+strictly positive universal floor
+
+```text
+  risk >= [1-sqrt(1-exp(-2^13 C))]/2.                            (262.5)
+```
+
+Indeed D>=-2 log F_root and (1/2)||rho-sigma||_1<=sqrt(1-F_root^2).
+Thus this physical product experiment attains the scale separating
+vanishing from nonvanishing collective risk. Both actual marginals are
+identical throughout the family: any experiment confined to one factor,
+even jointly across arbitrarily many copies of that factor, has risk 1/2.
+
+## 263. A nonnormal SLD and a uniform gap for separable POVMs
+
+**theorem 263.1 (strict single-copy separable Fisher separation).** Let
+L be the SLD at u=0 for the physical affine model of §262, so that
+(PL+LP)/2=dot rho_0. In the separate block eigenbases I,V its upper block is
+
+```text
+  (L_01)_ij=-2(QV)_ij/[T(a_i+b_j)],
+  I_Q=tr P L^2=(4/T^2) sum_ij S_ij/(a_i+b_j)
+     =222224491050393419776/1156054864114004481>100.              (263.1)
+```
+
+Its diagonal blocks vanish. The spectral projective measurement of L
+attains I_Q, whereas every separable single-copy POVM, with any number of
+outcomes, has Fisher information at most I_Q-4 delta for some delta>0
+depending only on this physical pair (P,dot rho_0).
+
+Proof. The displayed entries solve the Sylvester equation, including its
+normalization and minus sign. Since S_00>19/20, a_0+b_0=9/36873 and T<10,
+that corner alone proves I_Q>100. To inspect entanglement use one common
+cold basis in both warm blocks. In that basis the SLD upper block is
+-8192Y, where
+
+```text
+  Y=[(QV)_ij/(a_i^num+b_j^num)] V*,
+  a^num=(1,4096), b^num=(8,32768),
+  Y=[[59529682489/550041067521+127196160i/61115674169,
+      76423169/916735112535-9234019324i/2750205337605],
+     [-207025i/30616586016,-964223033/35270307090432]].            (263.2)
+```
+
+The right factor V* is essential: separately changing the cold basis in
+the two blocks is a controlled unitary and need not preserve the physical
+warm/cold tensor cut. Exact multiplication in the common basis gives
+
+```text
+  (YY*-Y*Y)_00
+    =1261579415170288313550439/111840059925944834531168461824>0,
+  det Y=-3393390150833/1155772693046366208
+        -18839275i/334424969052768.                              (263.3)
+```
+
+Thus Y is invertible and nonnormal. Its two singular values are positive
+and distinct; equality of them would imply YY*=Y*Y is scalar. No matched
+pair of left and right singular vectors is collinear: if one pair were
+collinear, their one-dimensional orthogonal complements would be collinear
+too, making Y unitarily diagonalizable. Consequently all four simple
+eigenvectors (left_j,+/-right_j)/sqrt(2) of L are entangled across the
+physical tensor cut. The common warm change of basis B is local and
+preserves this conclusion.
+
+For a unit vector v put p(v)=<v,Pv> and
+
+```text
+  d(v)=<v,LPLv>-(Re<v,PLv>)^2/p(v)
+      =min_{c in R} <(L-cI)v,P(L-cI)v>.                         (263.4)
+```
+
+Faithfulness gives d(v)>=0, with equality precisely when Lv=cv for real c.
+No product unit vector has equality. Compactness and continuity give
+delta=min_{v product, ||v||=1} d(v)>0. Refine any finite separable POVM
+into effects t_k |v_k><v_k| with product unit vectors. Scalar
+Cauchy–Schwarz shows that refinement cannot decrease Fisher information.
+Completeness gives sum t_k=tr I=4 and hence
+
+```text
+  I_refined=sum_k t_k (Re<v_k,PLv_k>)^2/p(v_k)
+           =I_Q-sum_k t_k d(v_k)<=I_Q-4 delta.                   (263.5)
+```
+
+For a general outcome measure take the trace measure of the POVM; its
+almost-everywhere density is a trace-one separable positive matrix. Its
+finite product decomposition obeys the same homogeneous pointwise
+inequality. Integrating proves (263.5) independently of the number of
+outcomes. Equivalently, the separable cone in this finite dimension is
+closed. This includes single-copy LOCC measurements. The spectral
+measurement attains I_Q because dot p_l=l p_l in each SLD eigenspace. □
+
+For completeness, an explicit finite radical bound replaces the compact
+minimum. For this physical model use the following quantities.
+
+```text
+  M=YY*, N=Y*Y, tau=tr M, eta=det M, Delta=tau^2-4 eta,
+  s_+/-=sqrt((tau+/-sqrt(Delta))/2),
+  h^2=[tr(MN)-2 eta]/Delta,
+  mu=(1+h)/2,  g=8192 min(2s_-,s_+-s_-),
+  delta_0=(1/36873)g^2(1-mu)/2.                                (263.6)
+```
+
+Here 0<=h<1, g>0, and delta>=delta_0>0. Indeed h is the absolute inner
+product of either matched singular-vector pair: their spectral-projector
+overlap equals the formula for h^2. Each SLD eigenvector has largest
+Schmidt coefficient squared mu. Thus for product v its spectral weights
+p_j obey max p_j<=mu. The spectral variance is at least
+g^2 sum_{i<j}p_i p_j>=g^2(1-mu)/2, and (263.4) is at least 1/36873 times
+that variance. For this witness, exactly
+
+```text
+  h^2=445357356799017193577928214497726024586224139585929496205 /
+      445788038357013659002387146627563667074506374254517913229. (263.7)
+```
+
+This supplies a reusable exact, strictly positive gap 4 delta_0; its small
+size makes it a conservative certificate, not an optimization claim.
+For any invertible nonnormal two-by-two SLD block the same formula applies
+with its actual block factor and minimum seed eigenvalue in place of
+8192 and 1/36873, respectively.
+
+Numerically I_Q is approximately 192.226595768623250. The bounded SLD
+readout has mean zero and variance I_Q at P and mean I_Q u exactly at
+rho_u. Its iid midpoint test at u_N=kappa/sqrt(N) therefore has limiting
+risk Phi(-kappa sqrt(I_Q)/2), strictly improving both particular product
+readouts in §262. The optimal collective local risk remains open. For
+independent copies measured one at a time with classical feedforward and
+a conditional separable POVM at each step, the conditional scores have
+zero conditional mean. They are orthogonal in the second moment, so the
+N-copy Fisher information at u=0 is at most N(I_Q-4 delta_0). Repeating
+the spectral SLD measurement attains N I_Q. A bound for measurements
+that retain quantum memory across copies remains open.
+
+## 264. Common two-mode occupations do not close the lower relaxation
+
+Fix actual odds (2,16) and retain the exact costs a^w,a^c and entropy term
+H from (255.1), with target index first. Write a_i=sum_j W_ij and
+b_i=sum_j C_ij. A physical common eigenframe also gives
+p_i=<psi_i,P_w P_c psi_i>, where P_j=J_j J_j*. Hence the four occupation
+columns p,a-p,b-p,1-a-b+p are nonnegative, each row sums to one, and each
+column sums to one. This condition is a necessary strengthening of the
+coupled-CAR relaxation in (255.2).
+
+**proposition 264.1 (explicit feasible negative relaxation value).** At
+(r,c,u)=(2,2/25,49/100), the strengthened relaxation admits
+
+```text
+  W=[[0,0,0,0],[1,0,0,0],[0,0,1/12,0],[0,0,5/6,1/12]],
+  C=[[1/4,0,0,0],[0,1/12,0,0],[1/2,1/3,0,0],
+     [0,1/2,1/6,1/6]],
+  p=(0,1/12,1/12,5/6).                                         (264.1)
+```
+
+It has normalized relaxed original deficit below -17/100000.
+
+Proof. All entries are nonnegative. Direct row-plus-column sums give one
+for each of the eight CAR equations. The four loop budgets and six pair
+budgets in (255.2) hold. The common occupation matrix is explicitly
+
+```text
+  [[0,0,1/4,3/4], [1/12,11/12,0,0],
+   [1/12,0,3/4,1/6], [5/6,1/12,0,1/12]],                       (264.2)
+```
+
+which has all required row and column sums. Substitution of x=(2,1,2/25,
+49/1250) into the exact cubic costs gives
+
+```text
+  T=17579242649/1953125000,
+  sum_ij(a^w_ij W_ij+a^c_ij C_ij)
+       =-24604953647139209/46603375000000000.                    (264.3)
+```
+
+For explicit rational logarithm certification, reduce z>0 by inversion
+and powers of two to 1<=y<2, and set q=(y-1)/(y+1). Use
+
+```text
+  l(y)=2 sum_{j=0}^{47} q^(2j+1)/(2j+1),
+  l(y)<=log y<=l(y)+2 q^97/[97(1-q^2)].                         (264.4)
+```
+
+Enclose log 2 by the same series with q=1/3, add the power-of-two multiple,
+and negate reversed endpoints for inversion. Bound the entropy numerator
+H=T log T-sum m_i log m_i-T log((9/8)(4097/4096)) from both sides with
+these rational intervals. Its lower bound is positive. Multiplying by
+the corresponding bounds for 255/(1456 log 2), and using (264.3), gives
+
+```text
+  -170515571587/10^15 < [sum(a^w W+a^c C)+alpha H]/T
+                     < -170515571586/10^15 < -17/100000.         (264.5)
+```
+
+Every comparison uses rational arithmetic. This is a negative feasible
+relaxation value, rather than a negative physical deficit. □
+
+## 265. A physical spectator cut separating that assignment
+
+**proposition 265.1 (transition–spectator compatibility).** Every actual
+orthonormal eigenframe of the literal two-mode CAR representation satisfies
+
+```text
+  (b_i-b_j)^2+(sqrt(W_ij)+sqrt(W_ji))^2<=1,
+  (a_i-a_j)^2+(sqrt(C_ij)+sqrt(C_ji))^2<=1.                       (265.1)
+```
+
+In particular, for each rational t it satisfies the rational linear cuts
+
+```text
+  W_ij+W_ji+2t(b_i-b_j)<=1+t^2,
+  C_ij+C_ji+2t(a_i-a_j)<=1+t^2.                                 (265.2)
+```
+
+Proof. For any theta, U_theta=J_w+exp(i theta)J_w* is unitary, since
+J_w^2=0 and {J_w,J_w*}=I. It commutes with the cold empty projection P_c.
+Choose theta to align the two transition amplitudes; then
+|<psi_i,U_theta psi_j>|=sqrt(W_ij)+sqrt(W_ji).
+The two unit vectors psi_i,U_theta psi_j have P_c expectations b_i,b_j.
+The projection expectation difference is at most their trace distance,
+sqrt(1-|<psi_i,U_theta psi_j>|^2), proving the first inequality. The
+same argument with J_c uses [J_c,P_w]=0 and proves the second, including
+the physical CAR sign in J_c=Z tensor e. Dropping the nonnegative square
+root cross term and applying x^2>=2tx-t^2 gives (265.2). □
+
+For (264.1), W_01+W_10=1 and b_0-b_1=1/6. Taking t=1/6 gives
+
+```text
+  W_01+W_10+2t(b_0-b_1)-(1+t^2)=1/36>0.                        (265.3)
+```
+
+Thus even the common doubly stochastic occupation matrix misses a
+necessary compatibility between the spectator readout and transitions
+of one physical jump. The exact separator also proves this relaxation
+assignment cannot arise from a physical eigenframe. It does not establish
+positivity for the relaxation after all spectator cuts have been imposed.
+
+## 266. Dependencies, independent replay, and the retained frontier
+
+These conclusions continue the fixed physical family of §§252–254 and
+the shared-transition identity of §255. The exact leading entropy price
+uses the positive-resolvent path Hessian and pinching trace identity;
+the pinned main sources are UmegakiBKMPath.lean and
+WuPinchingEntropyResolvent.lean at a5ec62f4bd0fe9710315c168f871a11c80b401c5.
+The antecedent manuscript was read at Theory merge
+25080e2a6ee62e37a24fc8512005a82223e394f8 (Theory #512). Wu retains
+attribution for the original model and open inequality (arXiv:2610.33686v1,
+Remark 3.15 and (3.54)–(3.55)); the physical normalization remains §246.
+
+The [exact replay](../wu-warm-coherence-evidence/transfer/replay.py) checks CAR, partial traces, the SLD equation, the Fisher values, the common-basis nonnormal block, the entropy curvature, the divided-difference gradient on six real traceless directions, the BKM projection, and the relaxed witness. Run it with Python and SymPy. Its exact finite arithmetic accompanies the analytic proofs above.
+
+For the original positive-invertible observable use
+Y=D_R^(1/6)X D_R^(1/6), T_X=tr Y^3, rho=Y^3/T_X. Its homogeneous deficit
+is T_X Delta_R(rho); conversely X=D_R^(-1/6)rho^(1/3)D_R^(-1/6)
+realizes every faithful density here with T_X=1. Thus the local price,
+testing experiment and physical cuts refer to the original same-object
+CAR problem. The family still has positive original deficit at R=16.
+The new negative value is explicitly nonphysical. The results certify
+the sharp local entropy price, a separable single-copy Fisher gap, and
+a missing compatibility constraint; they do not decide the remaining
+arbitrary-coherent lower region or Wu's unrestricted conjecture.
+
+## 追加锚（本行以下为增补区）

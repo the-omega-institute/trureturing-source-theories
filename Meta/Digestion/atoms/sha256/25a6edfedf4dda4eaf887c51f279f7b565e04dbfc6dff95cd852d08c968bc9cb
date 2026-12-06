@@ -1,0 +1,69 @@
+**theorem 261.1 (sharp local price and a matching physical direction).**
+Fix the actual temperatures and let F be the original deficit. Represent
+its first derivative by F'(P)[T(X)]=2 Re<G,X>. Define, over complex matrices,
+
+```text
+  lambda=tr K_P^(-1)(G)/tr K_P^(-1)(I),
+  H=K_P^(-1)(G-lambda I),  beta^2=<H,K_P H>.                       (261.4)
+```
+
+Then tr H=0, the denominator is strictly positive, and
+
+```text
+  sup { F(P)-F(P+T(X)) : X in V_0, P+T(X)>=0,
+                          D(P+T(X)||P)<=epsilon }
+       =2 beta sqrt(epsilon)+O(epsilon).                         (261.5)
+```
+
+For beta>0 a matching direction is X_epsilon=-t_epsilon H, where
+t_epsilon>0 is the small solution of
+D(P-t_epsilon T(H)||P)=epsilon. It is physical, and
+t_epsilon=sqrt(epsilon)/beta+O(epsilon^(3/2)). The constants here can
+depend on P and the fixed temperatures.
+
+Proof. Positivity and self-adjointness of K_P^(-1) give
+tr K_P^(-1)(I)=<I,K_P^(-1)I>>0. Equations (261.4) give tr H=0 and, on V_0,
+<G,X>=<H,K_P X>. Quantum Pinsker implies
+||T(X)||_HS<=||T(X)||_1<=sqrt(2 epsilon), so every sufficiently small
+entropy sublevel lies in the faithful neighborhood. Taylor's theorem gives
+F(P+T(X))=F(P)+2 Re<H,K_P X>+O(||X||_HS^2).
+Equation (261.3) and Cauchy–Schwarz for K_P give the upper bound.
+On the ray -H, (261.3) gives D=beta^2 t^2+O(t^4), with positive derivative
+for small t>0. Its unique small inverse defines t_epsilon and supplies the
+matching lower bound. If beta=0, X=0 gives the lower bound zero and
+Taylor's theorem gives an O(epsilon) upper bound. Consequently a locally
+finite linear-in-entropy price on this fiber exists exactly when G is a
+complex scalar multiple of I. The multiplier lambda need not be real. □
+
+Here is a finite exact recipe for G in the family of §252. It also makes
+(261.4) reusable without numerical differentiation. Set
+s=(1/16,1,1/8,2), F_1=diag(s), F_2=diag(s^2),
+C_0=diag(I,V), B=U tensor I and K_0=B C_0, with U,V as in §252.
+For j=K_0* J K_0 define the self-adjoint divided-difference maps
+
+```text
+  (L_1 A)_ij=A_ij/(s_i^2+s_i s_j+s_j^2),
+  (L_2 A)_ij=(s_i+s_j)A_ij/(s_i^2+s_i s_j+s_j^2),
+  M_21(j)=L_2(j F_1 j*)+L_1(j* F_2 j),
+  M_12(j)=L_1(j F_2 j*)+L_2(j* F_1 j).                            (261.6)
+```
+
+Write [M]_01 for the upper warm two-by-two block, and put
+
+```text
+  G_w=[C_0(-M_21(j_w)-M_12(j_w)/2)C_0*]_01,
+  G_2=[C_0(-9 M_21(j_c)/4)C_0*]_01,
+  G_1=[C_0(-9 M_12(j_c)/4)C_0*]_01,
+  G_R=G_w+(R^2 G_2+R G_1)/(1+R^3).                               (261.7)
+```
+
+These are rational complex matrices for rational R. Homogeneity cancels the
+normalizing trace in their gradient calculation. On V_0 all affine energy
+and Gibbs-field variations vanish, while log P is warm-block diagonal;
+hence (261.7) represents the full original deficit derivative. Equations
+(253.1) and (261.7) give 2 Re<G_R,Q>/T=k_R>2^(-15) for
+Q=Z+((3+4i)/5)e and every R>=16. Thus beta_R>0 and the exponent 1/2 in
+(261.5) is sharp for this same physical seed at every fixed R>=16.
+For orientation, beta_16 is approximately 0.000759616486959786898;
+this decimal is not a premise of the theorem.
+

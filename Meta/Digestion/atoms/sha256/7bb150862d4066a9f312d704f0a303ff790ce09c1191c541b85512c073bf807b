@@ -1,0 +1,118 @@
+**theorem 263.1 (strict single-copy separable Fisher separation).** Let
+L be the SLD at u=0 for the physical affine model of §262, so that
+(PL+LP)/2=dot rho_0. In the separate block eigenbases I,V its upper block is
+
+```text
+  (L_01)_ij=-2(QV)_ij/[T(a_i+b_j)],
+  I_Q=tr P L^2=(4/T^2) sum_ij S_ij/(a_i+b_j)
+     =222224491050393419776/1156054864114004481>100.              (263.1)
+```
+
+Its diagonal blocks vanish. The spectral projective measurement of L
+attains I_Q, whereas every separable single-copy POVM, with any number of
+outcomes, has Fisher information at most I_Q-4 delta for some delta>0
+depending only on this physical pair (P,dot rho_0).
+
+Proof. The displayed entries solve the Sylvester equation, including its
+normalization and minus sign. Since S_00>19/20, a_0+b_0=9/36873 and T<10,
+that corner alone proves I_Q>100. To inspect entanglement use one common
+cold basis in both warm blocks. In that basis the SLD upper block is
+-8192Y, where
+
+```text
+  Y=[(QV)_ij/(a_i^num+b_j^num)] V*,
+  a^num=(1,4096), b^num=(8,32768),
+  Y=[[59529682489/550041067521+127196160i/61115674169,
+      76423169/916735112535-9234019324i/2750205337605],
+     [-207025i/30616586016,-964223033/35270307090432]].            (263.2)
+```
+
+The right factor V* is essential: separately changing the cold basis in
+the two blocks is a controlled unitary and need not preserve the physical
+warm/cold tensor cut. Exact multiplication in the common basis gives
+
+```text
+  (YY*-Y*Y)_00
+    =1261579415170288313550439/111840059925944834531168461824>0,
+  det Y=-3393390150833/1155772693046366208
+        -18839275i/334424969052768.                              (263.3)
+```
+
+Thus Y is invertible and nonnormal. Its two singular values are positive
+and distinct; equality of them would imply YY*=Y*Y is scalar. No matched
+pair of left and right singular vectors is collinear: if one pair were
+collinear, their one-dimensional orthogonal complements would be collinear
+too, making Y unitarily diagonalizable. Consequently all four simple
+eigenvectors (left_j,+/-right_j)/sqrt(2) of L are entangled across the
+physical tensor cut. The common warm change of basis B is local and
+preserves this conclusion.
+
+For a unit vector v put p(v)=<v,Pv> and
+
+```text
+  d(v)=<v,LPLv>-(Re<v,PLv>)^2/p(v)
+      =min_{c in R} <(L-cI)v,P(L-cI)v>.                         (263.4)
+```
+
+Faithfulness gives d(v)>=0, with equality precisely when Lv=cv for real c.
+No product unit vector has equality. Compactness and continuity give
+delta=min_{v product, ||v||=1} d(v)>0. Refine any finite separable POVM
+into effects t_k |v_k><v_k| with product unit vectors. Scalar
+Cauchy–Schwarz shows that refinement cannot decrease Fisher information.
+Completeness gives sum t_k=tr I=4 and hence
+
+```text
+  I_refined=sum_k t_k (Re<v_k,PLv_k>)^2/p(v_k)
+           =I_Q-sum_k t_k d(v_k)<=I_Q-4 delta.                   (263.5)
+```
+
+For a general outcome measure take the trace measure of the POVM; its
+almost-everywhere density is a trace-one separable positive matrix. Its
+finite product decomposition obeys the same homogeneous pointwise
+inequality. Integrating proves (263.5) independently of the number of
+outcomes. Equivalently, the separable cone in this finite dimension is
+closed. This includes single-copy LOCC measurements. The spectral
+measurement attains I_Q because dot p_l=l p_l in each SLD eigenspace. □
+
+For completeness, an explicit finite radical bound replaces the compact
+minimum. For this physical model use the following quantities.
+
+```text
+  M=YY*, N=Y*Y, tau=tr M, eta=det M, Delta=tau^2-4 eta,
+  s_+/-=sqrt((tau+/-sqrt(Delta))/2),
+  h^2=[tr(MN)-2 eta]/Delta,
+  mu=(1+h)/2,  g=8192 min(2s_-,s_+-s_-),
+  delta_0=(1/36873)g^2(1-mu)/2.                                (263.6)
+```
+
+Here 0<=h<1, g>0, and delta>=delta_0>0. Indeed h is the absolute inner
+product of either matched singular-vector pair: their spectral-projector
+overlap equals the formula for h^2. Each SLD eigenvector has largest
+Schmidt coefficient squared mu. Thus for product v its spectral weights
+p_j obey max p_j<=mu. The spectral variance is at least
+g^2 sum_{i<j}p_i p_j>=g^2(1-mu)/2, and (263.4) is at least 1/36873 times
+that variance. For this witness, exactly
+
+```text
+  h^2=445357356799017193577928214497726024586224139585929496205 /
+      445788038357013659002387146627563667074506374254517913229. (263.7)
+```
+
+This supplies a reusable exact, strictly positive gap 4 delta_0; its small
+size makes it a conservative certificate, not an optimization claim.
+For any invertible nonnormal two-by-two SLD block the same formula applies
+with its actual block factor and minimum seed eigenvalue in place of
+8192 and 1/36873, respectively.
+
+Numerically I_Q is approximately 192.226595768623250. The bounded SLD
+readout has mean zero and variance I_Q at P and mean I_Q u exactly at
+rho_u. Its iid midpoint test at u_N=kappa/sqrt(N) therefore has limiting
+risk Phi(-kappa sqrt(I_Q)/2), strictly improving both particular product
+readouts in §262. The optimal collective local risk remains open. For
+independent copies measured one at a time with classical feedforward and
+a conditional separable POVM at each step, the conditional scores have
+zero conditional mean. They are orthogonal in the second moment, so the
+N-copy Fisher information at u=0 is at most N(I_Q-4 delta_0). Repeating
+the spectral SLD measurement attains N I_Q. A bound for measurements
+that retain quantum memory across copies remains open.
+

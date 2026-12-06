@@ -1,0 +1,38 @@
+**proposition 265.1 (transition–spectator compatibility).** Every actual
+orthonormal eigenframe of the literal two-mode CAR representation satisfies
+
+```text
+  (b_i-b_j)^2+(sqrt(W_ij)+sqrt(W_ji))^2<=1,
+  (a_i-a_j)^2+(sqrt(C_ij)+sqrt(C_ji))^2<=1.                       (265.1)
+```
+
+In particular, for each rational t it satisfies the rational linear cuts
+
+```text
+  W_ij+W_ji+2t(b_i-b_j)<=1+t^2,
+  C_ij+C_ji+2t(a_i-a_j)<=1+t^2.                                 (265.2)
+```
+
+Proof. For any theta, U_theta=J_w+exp(i theta)J_w* is unitary, since
+J_w^2=0 and {J_w,J_w*}=I. It commutes with the cold empty projection P_c.
+Choose theta to align the two transition amplitudes; then
+|<psi_i,U_theta psi_j>|=sqrt(W_ij)+sqrt(W_ji).
+The two unit vectors psi_i,U_theta psi_j have P_c expectations b_i,b_j.
+The projection expectation difference is at most their trace distance,
+sqrt(1-|<psi_i,U_theta psi_j>|^2), proving the first inequality. The
+same argument with J_c uses [J_c,P_w]=0 and proves the second, including
+the physical CAR sign in J_c=Z tensor e. Dropping the nonnegative square
+root cross term and applying x^2>=2tx-t^2 gives (265.2). □
+
+For (264.1), W_01+W_10=1 and b_0-b_1=1/6. Taking t=1/6 gives
+
+```text
+  W_01+W_10+2t(b_0-b_1)-(1+t^2)=1/36>0.                        (265.3)
+```
+
+Thus even the common doubly stochastic occupation matrix misses a
+necessary compatibility between the spectator readout and transitions
+of one physical jump. The exact separator also proves this relaxation
+assignment cannot arise from a physical eigenframe. It does not establish
+positivity for the relaxation after all spectator cuts have been imposed.
+

@@ -1,0 +1,36 @@
+## 261. The exact leading entropy price on a physical fixed-pinch fiber
+
+All traces are ordinary and logarithms natural. Retain Wu's original
+functional, coefficients, literal CAR jumps, and physical normalization from
+§§246 and 252–255. Work in the actual nondegenerate warm marginal eigenbasis,
+conjugating the jumps by the same local unitary. For a faithful warm-classical
+seed write P=diag(A_0,B_0), and put
+
+```text
+  T(X)=[[0,X],[X*,0]],  V_0={X in M_2(C): tr X=0},
+  K_P(X)=integral_0^infinity (A_0+tI)^(-1) X (B_0+tI)^(-1) dt.       (261.1)
+```
+
+Fixing the warm pinch fixes both diagonal blocks and the cold marginal;
+fixing the warm marginal additionally imposes precisely tr X=0. Thus the
+entire physical fixed-pinch, fixed-two-marginal fiber is
+{P+T(X)>=0: X in V_0}. Its warm marginal and its actual eigenbasis are fixed.
+In separate orthonormal eigenbases of A_0 and B_0, K_P has positive real
+multipliers
+
+```text
+  k_ij=(log a_i-log b_j)/(a_i-b_j),  k_ij=1/a_i if a_i=b_j.         (261.2)
+```
+
+It is therefore positive definite and self-adjoint for the complex
+Hilbert–Schmidt inner product <X,Y>=tr X*Y. The log-resolvent derivative gives
+
+```text
+  D(P+T(X)||P)=<X,K_P X>+O(||X||_HS^4).                           (261.3)
+```
+
+Indeed the first derivative vanishes and the second derivative is
+2<X,K_P X>. Smoothness on a fixed positive spectral neighborhood gives a
+uniform Taylor remainder. Conjugation by diag(I,-I) fixes P and takes
+T(X) to -T(X); relative entropy is unchanged, so the cubic term also vanishes.
+
