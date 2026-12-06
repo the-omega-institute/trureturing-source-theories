@@ -1,0 +1,69 @@
+**Theorem 94.1 (Full-thermal sufficient-one).** Fix an admissible $a$. For a deterministic sequence of actual blocks with $d/n^2\to\Delta$ and finite relative price limits $\alpha_1,\alpha_2$, put $\delta=\alpha_1-\alpha_2$ and define $U_i$ by (93.1). Then
+
+$$
+\alpha_1>U_i(\delta)\quad\Longrightarrow\quad
+\operatorname{Tr}\xi_{i,B}1_{\{\Omega_B\ge t_{iB}\}}\longrightarrow1.
+\tag{94.1}
+$$
+
+This holds for either actual null, for its logistic probe, and under common threshold multipliers with logarithm $o(n)$. The implication itself does not require curvature; curvature evaluates its boundary by (93.2).
+
+Proof. Scalar functional calculus and congruence give
+$A\#_\lambda B\le(1-\lambda)A+\lambda B$. Positive powers, products and adjoints are preserved by the symmetric-power representation; direct sums and scalar factors are respected. Tensor multiplicativity also follows from spectral calculus. Consequently the genuine whole-power mean restricts to
+
+$$
+H_{\lambda,B}=\mathcal B_{1,B}\#_\lambda\mathcal B_{2,B}
+\le(1-\lambda)\mathcal B_{1,B}+\lambda\mathcal B_{2,B}
+\le2\Omega_B.
+\tag{94.2}
+$$
+
+In particular its global price factor is $e^{n((1-\lambda)c_1+\lambda c_2)}$ multiplying $(\sigma_1\#_\lambda\sigma_2)^{\otimes m}$. These are unnormalized means of the actual densities, not powers of a one-copy arithmetic mixture.
+
+Choose a fixed $\lambda$ witnessing the strict inequality in (94.1). Write $H_{\lambda,B}=S_\lambda e^{-g_{\lambda,m}K_\lambda}$. Its actual high angle is $\phi_{\lambda,m}=O(h)$ and its gap stays in a positive compact interval. The exact finite-row log identity (92.3), with every scalar sector retained, gives
+
+$$
+\frac{\log(S_\lambda/t_{iB})-dg_{\lambda,m}
+\sin^2(\theta_{i,m}-\phi_{\lambda,m})}{n}
+\longrightarrow
+\alpha_1-\lambda\delta-(1-\lambda)h_{i1}-\lambda h_{i2}+C_i(\lambda)>0.
+\tag{94.3}
+$$
+
+Here is the explicit full-null concentration estimate. Put $p=\sin^2(\theta_{i,m}-\phi_{\lambda,m})=O(1/n)$. In the null number vector $k$, $K_\lambda$ has diagonal $dp+(1-2p)k$ and squared neighboring entries $p(1-p)(k+1)(d-k)$ and $p(1-p)k(d-k+1)$. The null law on every level $0\le k\le d$ is $e^{-g_{i,m}^\rho k}/Z_{i,d}$. Therefore
+
+$$
+\begin{aligned}
+\operatorname{Tr}\xi_{i,B}(K_\lambda-dp)^2
+&=(1-2p)^2\mathbb E k^2
++p(1-p)\{d(2\mathbb E k+1)-2\mathbb E k^2\}\\
+&\le \mathbb E k^2+dp(2\mathbb E k+1)\le C(1+n).
+\end{aligned}
+\tag{94.4}
+$$
+
+The first two geometric moments are uniformly bounded by the positive null gap, and $d\le n^2$. The same estimate applies to each individual alternative axis. Chebyshev, the bounded comparison gap and (94.3) imply
+$\operatorname{Tr}\xi_{i,B}f(H_{\lambda,B}/(2t_{iB}))\to1$ for $f(X)=X(I+X)^{-1}$. Inverse order makes $f$ operator monotone, so (94.2) gives the same limit for $f(\Omega_B/t_{iB})$.
+
+Choose a small fixed $\varepsilon>0$ preserving the gap in (94.3). The scalar inequality, applied to $\Omega_B$ by functional calculus,
+
+$$
+ f\big(\Omega_B/(t_{iB}e^{\varepsilon n})\big)-e^{-\varepsilon n}I
+ \le1_{\{\Omega_B\ge t_{iB}\}}
+$$
+
+proves the hard limit. It also proves persistence under $o(n)$ log-threshold shifts. This uses no ordering of spectral projections of different operators. On compact strict price regions the result is uniform: otherwise a contradicting sequence admits a convergent subsequence, whose limiting point has a fixed witnessing $\lambda$ and a positive gap in (94.3). This justifies subsequent averaging with the actual $w_i(B)$.
+
+The finite compression of companion §74 is compatible with this proof. At a threshold $t$, retain actual alternative eigenvectors $|j,k\rangle$ with
+$a_je^{-g_{j,m}k}>n^{-8}$, where $a_j=e^{nc_j}S_j/(2t)$, and form columns $\sqrt{a_j}e^{-g_{j,m}k/2}|j,k\rangle$ of $U$. Then
+
+$$
+\begin{gathered}
+0\le\Omega_B/t-UU^*\le2n^{-8}I,\\
+0\le f(\Omega_B/t)-U(I+U^*U)^{-1}U^*\le2n^{-8}I.
+\end{gathered}
+\tag{94.5}
+$$
+
+The omitted alternative tails have operator norm at most $n^{-8}$ each; inverse order and the resolvent identity give the second bound, using $f(UU^*)=U(I+U^*U)^{-1}U^*$. Probing with all null levels, or truncating them at $\lceil8\log n/g_{i,m}^{\rho}\rceil$ with omitted mass at most $n^{-8}/(1-e^{-g_0})$, yields the same sufficient-one. Thus a finite Gram compression represents the full thermal probe with a controlled error; no coherent-vector substitution is used.
+

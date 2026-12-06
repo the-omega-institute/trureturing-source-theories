@@ -1,0 +1,23 @@
+**Lemma 95.1 (Stein-type sector converse from the finite compression).** Let $T$ satisfy both exact inequalities in (91.2), and let $v_n\to\infty$ with $v_n=o(n)$. On any common block sector set
+
+$$
+ P_{iB}=1_{\{\Omega_B\ge R_ie^{-L+v_n}\}}.
+$$
+
+After pinching to the common blocks and averaging their multiplicities, which preserves the four state functionals, write $T_B$ for the spin effect. Then
+
+$$
+\begin{aligned}
+\sum_{B\subset C_m}v_B\operatorname{Tr}
+\big(R_ie^{-g_{i,m}^{\rho}K_i^\rho}P_{iB}T_BP_{iB}\big)
+&\le e^{L-v_n}\operatorname{Tr}\Omega_{m,c}T\le e^{-v_n},\\
+\operatorname{Tr}\rho_i^{\otimes m}C_mT
+&\le\left[e^{-v_n/2}+
+\sqrt{\operatorname{Tr}\rho_i^{\otimes m}C_m(I-P_i)}\right]^2.
+\end{aligned}
+\tag{95.1}
+$$
+
+Proof. The two costs separately give $\operatorname{Tr}\Omega_{m,c}T\le e^{-L}$. On a block, $\rho_i|_B\le R_iI$ and
+$\Omega_B\ge R_ie^{-L+v_n}P_{iB}$. Since $P_{iB}$ is a spectral projection of $\Omega_B$, positivity also gives $\operatorname{Tr}\Omega_BT_B\ge R_ie^{-L+v_n}\operatorname{Tr}P_{iB}T_BP_{iB}$. Summing, including $v_B$, proves the first bound. Split $\sqrt T\sqrt{\rho_i^{\otimes m}C_m}$ through $P_i$ and $I-P_i$ and apply the Hilbert–Schmidt triangle inequality; the two squared norms are bounded by the first line and by $\operatorname{Tr}\rho_i^{\otimes m}C_m(I-P_i)$. This proves the second line. Compression of an arbitrary effect to $C_m$ can only decrease the two costs, so (95.1) applies without a measurement restriction.
+

@@ -1,0 +1,37 @@
+**Proposition 93.2 (Uniform finer profile).** After the fixed-$a$ copy limit, as $a\downarrow0$, uniformly for all $z\in\mathbb R$,
+
+$$
+\frac{U_i(h_{i1}-h_{i2}+\kappa(a)z)-h_{i1}}{\kappa(a)}
+\longrightarrow
+\mathcal P(z)=
+\begin{cases}
+z,&z\le-4,\\
+-(4-z)^2/16,&-4\le z\le4,\\
+0,&z\ge4.
+\end{cases}
+\tag{93.4}
+$$
+
+On compact subintervals of $(-4,4)$ the optimizing weight tends uniformly to $(4-z)/8$. The graph's notch has width $8\kappa[1+O(a)]$ and depth $\kappa[1+O(a)]$.
+
+Proof. By (92.4), replacing $C_i/\kappa$ by $4\lambda(1-\lambda)$ changes the minimum against $\lambda z$ by at most $O(a)$, independently of $z$. The minimum of $4\lambda^2+(z-4)\lambda$ on $[0,1]$ gives (93.4); strict monotonicity of the derivatives gives the optimizer convergence.
+
+This is the finer $\Theta(a^2)$ scale, whereas the shell envelope of Proposition 89.1 varies on $e_i=\Theta(a)$. To locate it in the original central strip, write
+$\ell_g=2g+4\sinh(g/2)>0$ and $r_g=4\sinh(g/2)-2g>0$. The row boundaries of §87 satisfy
+
+$$
+b_{i,-}=h_{i1}-h_{i2}-\ell_ge_i+o(e_i),\qquad
+b_{i,+}=h_{i1}-h_{i2}+r_ge_i+o(e_i).
+$$
+
+Here $b_-=\min_i b_{i,-}$ and $b_+=\max_i b_{i,+}$ are the original common boundaries. Since $\kappa=o(e_i)$, the entire notch (93.3) lies strictly inside its row strip and the common strip for sufficiently small fixed $a$. Its two prices remain positive, since
+$h_{ij}\to\gamma gD^2/(\Delta K_R^2)>0$. Moreover, uniformly for bounded $z$,
+
+$$
+ U_i(h_{i1}-h_{i2}+\kappa z)-E_i(h_{i1}-h_{i2}+\kappa z)
+ =e_i\frac{\ell_gr_g}{\ell_g+r_g}+o(e_i)>0.
+\tag{93.5}
+$$
+
+This follows from Proposition 89.1 at $\kappa z/e_i\to0$ and $U_i=h_{i1}+O(\kappa)$. In particular the evaluated geometric converse leaves a quantitatively larger intermediate gap below it.
+

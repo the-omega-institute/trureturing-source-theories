@@ -1,0 +1,38 @@
+**Theorem 95.2 (Evaluated improved converse).** On the original budget-specific sector $F_m=\{b_{-,m}\le\delta_m\le b_{+,m}\}$ of §86,
+
+$$
+\begin{aligned}
+\max_i\Pr_i\{F,\ \alpha_{i1}>U_i(\delta)\}
+&\le\liminf_m\Pi_m^{F_m}(x+c_1,x+c_2)\\
+&\le\limsup_m\Pi_m^{F_m}(x+c_1,x+c_2)
+\le\max_i\Pr_i\{F,\ \alpha_{i1}\ge E_i(\delta)\}.
+\end{aligned}
+\tag{95.2}
+$$
+
+The right side is the existing shell bound. In the sufficiently small fixed-$a$ domain, the new left side is strictly larger than the left side displayed in (88.1), for every finite budget pair.
+
+Proof. Exhaust $\{F,\alpha_{i1}>U_i(\delta)\}$ by compact sets with a positive price-to-graph gap. Theorem 94.1, including the threshold multiplier $e^{v_n}$, makes $\operatorname{Tr}\rho_i C_m(I-P_i)\to0$ there. Lemma 95.1 forces the accepted null mass to zero uniformly over feasible effects. Use the actual joint limit (91.3), then exhaust the event. The graph and strip boundaries have zero Gaussian mass because $(\delta,\alpha_{i1})$ is nonsingular. This proves the lower bound for both rows and hence their maximum. Formula (93.3), inside the common strip, has positive conditional Gaussian density and $U_i<m_i$. Each row's new lower probability is therefore strictly larger than its probability with $m_i$, so the same strict comparison holds for their maxima.
+
+An explicit one-dimensional integral evaluates each row of this converse. Put
+
+$$
+\begin{aligned}
+v_D&=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12},&
+\sigma_0^2&=\det\Sigma/v_D,&
+\beta_0&=(\Sigma_{11}-\Sigma_{12})/v_D,\\
+\mu_{\delta,i}&=c_1-c_2+h_{i1}-h_{i2}+D_{i2}-D_{i1},&
+\mu_{\alpha,i}&=x+c_1+h_{i1}-D_{i1},\\
+\mathfrak a_i(t)&=\mu_{\alpha,i}+\beta_0(t-\mu_{\delta,i}).
+\end{aligned}
+$$
+
+If $f_i$ is the density of $N(\mu_{\delta,i},v_D)$, the row probability in (95.2) is
+
+$$
+ \int_{b_-}^{b_+}\Phi\!\left(\frac{\mathfrak a_i(t)-U_i(t)}{\sigma_0}\right)f_i(t)\,dt.
+\tag{95.3}
+$$
+
+This retains all four offsets and the original correlated covariance. The converse is Stein-type in its finite compression and vanishing accepted mass; it does not invoke a composite Stein theorem or replace the two whole-power constraints by a convexified one-copy model.
+

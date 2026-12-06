@@ -1,0 +1,66 @@
+**Proposition 92.1 (Physical curvature).** Put
+
+$$
+\begin{gathered}
+u=g/2,\quad D=K_G-K_R>0,\quad
+K_0=(u\coth u-1)D,\quad J_\ast=(\sinh u\cosh u-u)/2>0,\\
+\tau=K_0/(r_0J_\ast),\quad r_0\in\{2,3\},\qquad
+\mathcal H=K_0\tau-J_\ast\tau^2>0,\qquad
+\chi=\sqrt\gamma/D_{\max}(a),\qquad
+\kappa(a)=\Delta\chi^2\mathcal H a^4.
+\end{gathered}
+$$
+
+Use the choice of $r_0$ in companion §38, ensuring
+$\nu=(K_G/K_R)(\tau-T_B)+T_A\ne0$. On the actual physical chart, for both rows,
+
+$$
+ C_i(\lambda)=\kappa(a)[4\lambda(1-\lambda)+O_{C^2}(a)].
+\tag{92.4}
+$$
+
+Consequently, for sufficiently small fixed admissible $a$,
+
+$$
+\begin{gathered}
+C_i''(\lambda)<0\quad(0\le\lambda\le1),\qquad
+C_i'(0)=4\kappa+O(\kappa a)>0,\qquad
+C_i'(1)=-4\kappa+O(\kappa a)<0,\\
+\max_\lambda C_i(\lambda)=\kappa[1+O(a)]>0.
+\end{gathered}
+\tag{92.5}
+$$
+
+Proof. The physical jets are
+
+$$
+\begin{gathered}
+s_i=\chi[Da+O(a^2)],\qquad v=\chi[\tau a^2+O(a^3)],\\
+u_1=u-a/2,\qquad u_2=u+(b(a)-ka^2)/2,\qquad
+b(a)=a+\Delta a^2/3+O(a^3),\quad q=a+O(a^2).
+\end{gathered}
+$$
+
+The power series of $\sinh(\lambda q)/\sinh q$ is uniform with two $\lambda$ derivatives. Differentiating $H_\lambda\mathsf b_\lambda(q)\sinh u_2/\sinh H_\lambda-\lambda u_2$ at $q=0$ yields
+
+$$
+P_\lambda=4\lambda(1-\lambda)(u\coth u-1)a+O_{C^2}(a^2).
+$$
+
+Also $\mathsf a_\lambda'(q)+\mathsf b_\lambda'(q)=-\lambda(1-\lambda)q+O(q^3)$. Thus $r_\lambda=-2\lambda(1-\lambda)\sinh u\cosh u+O_{C^2}(a)$ and $2\lambda u_2-2H_\lambda w_\lambda^2=2u\lambda(1-\lambda)+O_{C^2}(a)$, proving
+
+$$
+Q_\lambda=-4\lambda(1-\lambda)J_\ast+O_{C^2}(a).
+$$
+
+Substitute the physical angle jets in (92.1) after dividing by $\chi^2$. This proves (92.4) without assuming that $\chi$ stays bounded. In fact $K_R<K_G<0$ gives
+
+$$
+D_{\max}(a)=\Delta|K_R|a+O(a^2),\qquad
+\kappa=\frac{\gamma\mathcal H}{\Delta K_R^2}a^2[1+O(a)],\qquad
+e_i=\Delta s_iv=\frac{\gamma D\tau}{\Delta K_R^2}a[1+O(a)].
+\tag{92.6}
+$$
+
+The normalized second derivative in (92.4) is $-8+O(a)$ and the endpoint first derivatives are $4+O(a)$ and $-4+O(a)$. Choosing $a$ within the analytic chart to make these errors small proves (92.5). This is an analytic existence prescription; it is not a numerical certification of a preselected physical tuple.
+

@@ -1,0 +1,19 @@
+## 96. An explicit common positive-price sector with exact risk
+
+Let $r$ be the more displaced row, $A_r=\max(A_1,A_2)$, and $o$ the other row. Define
+
+$$
+\begin{gathered}
+\delta_0=h_{r1}-h_{r2},\qquad
+c_r=\max_{0\le\lambda\le1}C_r(\lambda)>0,\qquad
+\alpha_0=h_{r1}-c_r/2,\qquad
+G=\max_{j=1,2}(h_{rj}-h_{oj}),\\
+\mathfrak m=\min\{c_r/2,\ G-c_r/2,\ \alpha_0,\ \alpha_0-\delta_0,
+\ \delta_0-b_-,\ b_+-\delta_0\},\qquad
+\eta=\mathfrak m/8,\\
+\mathcal D=\{(\delta,\alpha):|\delta-\delta_0|<\eta,
+\ |\alpha-\alpha_0|<\eta\}.
+\end{gathered}
+\tag{96.1}
+$$
+

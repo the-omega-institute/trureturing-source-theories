@@ -1,0 +1,70 @@
+## 91. The geometric converse on the original two-cost experiment
+
+This append continues §§86–90 at revision `7cfde365275a9c698b1854af9945980d164b17a9`. It evaluates the geometric converse graph, proves its full-thermal spectral sufficient-one rule, and identifies a common positive-price sector with an exact unrestricted risk limit. The intermediate region between the shell and geometric graphs remains outstanding.
+
+Retain the transverse family of the [companion volume, §§36–40, 54 and 58–60](JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md). Its inverse temperature is $1$; its real zero-onsite half-line Jacobi reference has hopping $t>0$ except for $0<s<t$ at $(4,5)$; observation is on sites $1,2$ and retention starts at site $2$. Keep the four onsite and first-two-bond perturbation chart, the positive-bond analytic inverse branch and uniform faithful collar, $12t<1$, $(12t)^3<y^2$, complementary occupations $p_-+p_+=1$ with $p_+<1/2$, and the original sufficiently small positive displacement $p_+-d_+(t,s)$ from the reference occupation. Both inputs and the common reference delete the same bond $(N,N+1)$. Recovery is ordinary Petz with that cut reference and its actual retained compression. Thus the four densities are the genuine two-mode Fock densities, including vacuum and double occupations and the nonzero physical hopping covariance.
+
+Fix $t,s,p,\gamma>0$ in this domain first. Where curvature or small-displacement existence is asserted below, choose a sufficiently small admissible $a>0$ in this same analytic family, then freeze it. Keep $\tau,k,b(a)$ of companion §38 and choose a finite $M$ before calibration with $M>1+\max_jL_{1j}+|C_2^{\rm mid}-C_1^{\rm mid}|$ and $M>\eta_*+1$, where $C_i^{\rm mid}$ and $\eta_*$ are the original midpoint constants (130) and the constant of companion §41. Use every sufficiently large even $N-4$, the rounded $m=m_N$ of (127), $n=\sqrt m$, $h=m^{-1/4}=n^{-1/2}$, and the exact calibration (128). Any subsequent limit $a\downarrow0$ is taken after these fixed-$a$ copy limits. An $a$ previously checked only for the midpoint sign is not thereby certified for global curvature.
+
+Use the common pattern/Schur blocks of §86:
+
+$$
+\begin{aligned}
+\rho_i^{\otimes m}|_B&=R_i e^{-g_{i,m}^{\rho}K_i^\rho}\otimes I_{v_B},&
+\sigma_j^{\otimes m}|_B&=S_j e^{-g_{j,m}K_j}\otimes I_{v_B},\\
+\xi_{i,B}&=e^{-g_{i,m}^{\rho}K_i^\rho}/Z_{i,d},&
+w_i(B)&=v_BR_iZ_{i,d},\qquad \sum_Bw_i(B)=1.
+\end{aligned}
+$$
+
+Here every $K$ is the sum of its actual rank-one low-orbital projection on $\operatorname{Sym}^d(\mathbb C^2)$. For a covariance $K$, the vacuum, single and double blocks are $\det(I-K)$, $K-\det(K)I$ and $\det K$. In a pattern with $N_0$ vacua, $l$ singles and $N_2$ doubles, the spin $r$ has $d=l-2r$ and multiplicity $v_B=\binom lr-\binom l{r-1}$. If $\lambda_H>\lambda_L$ are the single-block eigenvalues, its top scalar is
+
+$$
+ w_0^{N_0}w_2^{N_2}(\lambda_H\lambda_L)^r\lambda_H^d.
+$$
+
+These are the $R_i,S_j$ above. Summing the spin traces gives $(\lambda_H+\lambda_L)^l$, and summing patterns gives one. All scalar and determinant movements therefore remain in the normalized whole Fock powers.
+
+For fixed finite $x,c_1,c_2$, put $L=mI+nx$ and
+
+$$
+\begin{aligned}
+\Omega_{m,c}&=\tfrac12\big(e^{nc_1}\sigma_1^{\otimes m}+e^{nc_2}\sigma_2^{\otimes m}\big),\\
+\mathcal B_{j,B}&=e^{nc_j}S_je^{-g_{j,m}K_j},\qquad
+\Omega_B=\tfrac12(\mathcal B_{1,B}+\mathcal B_{2,B}),\qquad t_{iB}=R_ie^{-L},\\
+\alpha_{ij,m}&=n^{-1}\log(e^{nc_j}S_j/t_{iB}),\qquad
+\delta_m=\alpha_{i1,m}-\alpha_{i2,m}=J_m+c_1-c_2.
+\end{aligned}
+\tag{91.1}
+$$
+
+For any common union $C_m$ of whole blocks, the unrestricted, unnormalized sector risk is exactly
+
+$$
+\Pi_m^{C_m}(x+c_1,x+c_2)=
+\inf_{\substack{0\le T\le I\\
+\operatorname{Tr}\sigma_j^{\otimes m}T\le e^{-mI-n(x+c_j)},\ j=1,2}}
+\max_{i=1,2}\operatorname{Tr}\rho_i^{\otimes m}C_m(I-T).
+\tag{91.2}
+$$
+
+The two inequalities in (91.2) are separate constraints on the original whole powers. The factor $1/2$ in (91.1) is retained throughout.
+
+The inherited joint limit under each null is $d/n^2\to\Delta>0$, $\theta_{i,m}/h\to A_i$, $\phi_{j,m}/h\to B_j$, with $B_1<B_2<\min_iA_i$ and $g_{j,m}\to g_j>0$. Set $s_i=A_i-B_1$, $v=B_2-B_1$, $h_{ij}=\Delta g_j(A_i-B_j)^2$. With the full offsets of companion (54.1),
+
+$$
+\begin{gathered}
+\alpha_{ij}=x+c_j+h_{ij}-W_{ij},\qquad W_{ij}=Z_j+D_{ij},\qquad
+Z\sim N(0,\Sigma),\qquad \Sigma=V\Xi\Xi^{\mathsf T}>0,\\
+V=p_+(1-p_+),\quad
+\Xi=\begin{pmatrix}a&0\\ka^2&b(a)\end{pmatrix},\quad
+\alpha=p_-^2,\quad\beta=p_+^2,\quad\Delta=\alpha-\beta,\quad g=\log(\alpha/\beta),\\
+L_{ij}=h_{ij}+\Delta(g-g_j)A_i^2
++\Delta_j\left(\frac\beta{\beta_j}-\frac\alpha{\alpha_j}\right)B_j^2,
+\qquad D_{1j}=L_{1j},\quad D_{2j}=M+L_{2j}.
+\end{gathered}
+\tag{91.3}
+$$
+
+Here $\alpha_j,\beta_j$ are the actual limiting recovered high/low single masses and $\Delta_j=\alpha_j-\beta_j$. The standalone $\alpha$ in this mass notation is distinct from the relative prices $\alpha_{ij}$. No offset in (91.3) is replaced by its angular term alone.
+
