@@ -1,0 +1,20 @@
+### 47.1. The poles belong to the rational component
+
+The three distinct quantities obtained from (45.3) are
+$$
+\begin{aligned}
+q_p(x)&=A_{\rm tot}+\frac{V-E}{x}+\sum_v\frac1{x+h_v},\\
+q_p(x)&=A_{\rm tot}+\frac{2V-E}{x}+O(x^{-2})
+                                      &&(x\to+\infty),\\
+\operatorname*{Res}_{x=0}q_p(x)&=V-E+n_0,
+                  \qquad n_0=\#\{v:h_v=0\}. \tag{47.1}
+\end{aligned}
+$$
+Once the lengths give $E$, the coefficient $B=\lim_{x\to\infty}x(q_p(x)-A_{\rm tot})=2V-E$ gives $V=(B+E)/2$. At each distinct $h>0$, the rational function $q_p$ has a pole at $-h$ with residue equal to the multiplicity of $h$. There are no negative terms that could cancel those poles. The remaining number of totals is $n_0=V-\sum_{h>0}\operatorname{Res}_{-h}q_p$, equivalently
+$$
+n_0=\operatorname{Res}_{0}q_p-(V-E). \tag{47.2}
+$$
+This recovers the multiset of **vertex totals** $h_v$, including its zero entries. The poles do not recover individual vertex masses $m_v$, endpoint incidences $d_{e,v}$, conductivities or densities.
+
+The negative real poles in this argument are poles of the uniquely identified rational zero-exponent component $q_p(x)$. They are not being identified as poles of the full physical resolvent trace. In particular, on a connected positive physical graph $L$ has one zero eigenvalue, so $F_p(x)=2/x+O(x)$ as $x\downarrow0$, whereas the residue of $q_p$ at zero is $V-E$ there. The large-$x$ expansion (45.3) does not justify evaluating its infinite tail at zero. Confusing that rational residue with the small-$x$ physical pole, or with the Laurent coefficient at infinity, gives incorrect count formulas.
+

@@ -1897,3 +1897,271 @@ The recovery source is the author-pipeline proof `crossdomain-dec06-round5/hodge
 These are ordinary mathematical results and independent analytic checks. Exact-algebra and numerical replays can check the displayed fixtures but do not replace the proofs. No Lean/kernel formalization is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 43. A universal number of exact physical trace samples
+
+Continue the zero-incidence response extension of §§37–41, at the current published baseline. The physical model remains that of §34: positive constant edge conductivity and capacity density, positive dynamic vertex masses, zero grounds, continuity, and physical flux balance on a connected finite metric multigraph with at least one edge. Both incidences of a loop are retained. Write
+$$
+A_e=\ell_e\sqrt{\rho_e/c_e},\qquad C_e=\sqrt{c_e\rho_e},\qquad
+d_{e,v}=C_e/m_v,\qquad h_v=\sum_{e\ni v}d_{e,v}.
+$$
+The identifiable incidence invariant below is the multiset of vertex totals $h_v$, not the individual endpoint values $d_{e,v}$.
+
+Fix positive integer bounds $V_{\max},E_{\max}$ and, for the uniform noisy assertion, bounds
+$$
+0<a_{\min}\le A_e\le a_{\max}<\infty,\qquad
+0\le h_v\le h_{\max}<\infty. \tag{43.1}
+$$
+As in §37.2, for each permitted labelled topology take all nonnegative endpoint incidences with these total bounds, imposing equality of the two incidences of a loop. This is a compact surrogate containing the closure of the physical parameter image. The finite disjoint union over topologies is denoted $K$. Using the larger surrogate makes no assertion that all its points have physical realizations or represent operator limits.
+
+Let $J_e$ read an edge's two endpoint coordinates, with identical rows for a loop, and set
+$$
+\begin{aligned}
+B_e(x)&=\begin{pmatrix}
+d_{e,v}\coth(A_ex)&-\sqrt{d_{e,v}d_{e,w}}\operatorname{csch}(A_ex)\\
+-\sqrt{d_{e,v}d_{e,w}}\operatorname{csch}(A_ex)&d_{e,w}\coth(A_ex)
+\end{pmatrix},\\
+\widetilde M_p(x)&=x^2I+x\sum_eJ_e^{\mathsf T}B_e(x)J_e,\\
+F_p(x)&=\sum_e[A_e\coth(A_ex)-1/x]
+                  +\frac d{dx}\log\det\widetilde M_p(x),\qquad
+T_p(x)=\frac{F_p(x)}{2x}. \tag{43.2}
+\end{aligned}
+$$
+Every $B_e$ is positive semidefinite, since it is a diagonal congruence of the positive matrix with diagonal $\coth(A_ex)$ and off-diagonal $-\operatorname{csch}(A_ex)$. Consequently $\widetilde M_p(x)\succeq x^2I$ for $x>0$, also at zero incidence. On physical points $T_p(x)=\operatorname{Tr}(x^2+L_p)^{-1}$ by Lemma 18.1 and the general-topology derivation of (34.1). Formula (43.2) defines its continuous extension on $K$.
+
+### Theorem 43.1. Any prescribed design of the stated size suffices
+
+Put
+$$
+L_*=(2V_{\max}+3)^{2E_{\max}},\qquad
+M_*=(4V_{\max}+2)L_*. \tag{43.3}
+$$
+For **any prescribed $M_*$ distinct positive numbers** $x_1,\ldots,x_{M_*}$, exact agreement of the raw scalar traces $T_p(x_i)=T_{p'}(x_i)$ implies $F_p=F_{p'}$ on $(0,\infty)$. It therefore implies equality of $V,E,\beta_1=E-V+1$, the effective edge-length multiset, and the vertex-total multiset, with all multiplicities and zero totals included. The physical resolvent shifts are $s_i=x_i^2$; thus the assertion also allows any prescribed $M_*$ distinct positive shifts. For example, one may fix $x_i=i x_*$ for any fixed $x_*>0$.
+
+On the compact class (43.1), each such fixed design admits a Borel count decoder and a strictly positive uniform additive-noise tolerance for the raw readings. For each prescribed positive accuracy in the two sorted multisets, the **same design and sample count** admit a Borel decoder with a positive uniform tolerance giving that accuracy and the exact counts jointly. The tolerances may depend on the chosen design and, for continuous invariants, on the requested accuracies. No positive lower bound on incidence, spacing of lengths, commensurability, or distinctness of totals is required.
+
+The bound is a universal sufficiency bound, not a minimal sample count or an explicit noise modulus. The exact-equality implication uses only the count bounds, positive edge lengths, and finite nonnegative incidences; the compact bounds in (43.1) are needed for its uniform noisy consequence.
+
+## 44. Clearing the exact physical characteristic expression
+
+For one parameter point, suppress its subscript and define
+$$
+S(x)=\prod_{e=1}^E\sinh(A_ex),\qquad
+\mathcal D(x)=S(x)\det\widetilde M(x),\qquad
+N(x)=S(x)\widetilde M(x),\qquad P(x)=\det N(x). \tag{44.1}
+$$
+The scalar functions $S$, $\mathcal D$ and $P$ are positive on $x>0$. Direct differentiation of the physical identity (43.2), without discarding any edge contribution, gives
+$$
+F(x)=\frac{\mathcal D'(x)}{\mathcal D(x)}-\frac Ex,
+\qquad
+\mathcal D(x)=\frac{P(x)}{S(x)^{V-1}},
+\qquad
+F(x)=\frac{P'}P-(V-1)\frac{S'}S-\frac Ex. \tag{44.2}
+$$
+Equivalently $F=(\log(x^{-E}\mathcal D))'$. The normalization $x^{-E}$ must not be dropped. It is the same edge-Dirichlet normalization underlying the characteristic construction of §24.1. For the finite-zero argument it is enough to use $P$, which clears every entry denominator before taking a determinant; no polynomial assertion about a quotient in (44.2) is needed.
+
+Each entry of $N$ is a real exponential polynomial
+$$
+\sum_{\lambda}p_{\lambda}(x)e^{\lambda x},\qquad
+\deg p_{\lambda}\le2,\qquad
+\lambda\in\left\{\sum_{e=1}^E\epsilon_eA_e:
+                          \epsilon_e\in\{-1,0,1\}\right\}. \tag{44.3}
+$$
+Indeed, the free diagonal term is $x^2S$. A $\coth(A_ex)$ term becomes $x\cosh(A_ex)\prod_{f\ne e}\sinh(A_fx)$ times its incidence coefficient. A $\operatorname{csch}(A_ex)$ term becomes $x\prod_{f\ne e}\sinh(A_fx)$ times its coefficient. These are exact expressions on $x>0$ and finite exponential expressions on the whole real axis.
+
+The determinant therefore has a representation
+$$
+P(x)=\sum_{m\in\{-V,\ldots,V\}^E}
+             p_m(x)\exp\!\left(x\sum_e m_eA_e\right),
+\qquad \deg p_m\le2V. \tag{44.4}
+$$
+After collecting equal real exponents its support has at most $(2V+1)^E$ elements. Its highest polynomial-degree part is exactly $x^{2V}S(x)^V$: obtaining $2V$ requires the free $x^2S$ term in every determinant row. Since $S^V\not\equiv0$, the collected exponential-polynomial degree is exactly $2V$. We will only need the upper bound. Relations or collisions among the lengths can identify exponent vectors; they cannot increase the degree or the number of distinct exponents.
+
+For two models $G,H$, multiplication of $F_G-F_H$ by the positive quantity $xP_GP_HS_GS_H$ gives the exact numerator
+$$
+\begin{aligned}
+\mathcal R_{G,H}(x)={}&x\bigl[
+P_G'P_HS_GS_H-P_H'P_GS_GS_H\\
+&\quad -(V_G-1)S_G'S_HP_GP_H
+             +(V_H-1)S_H'S_GP_GP_H\bigr]\\
+&\quad +(E_H-E_G)P_GP_HS_GS_H. \tag{44.5}
+\end{aligned}
+$$
+Its polynomial degree and number of distinct real exponents satisfy
+$$
+\begin{aligned}
+\deg_{\rm pol}\mathcal R_{G,H}&\le2(V_G+V_H)+1\le4V_{\max}+1,\\
+\#\operatorname{supp}\mathcal R_{G,H}
+&\le(2V_G+3)^{E_G}(2V_H+3)^{E_H}\le L_*. \tag{44.6}
+\end{aligned}
+$$
+For the second inequality, temporarily regard the two edge lists as separate generators. Every exponent is of the form
+$$
+\sum_{e\in G}m_eA_e+\sum_{f\in H}n_fA_f,
+\qquad |m_e|\le V_G+1,\quad |n_f|\le V_H+1.
+$$
+Differentiation changes polynomial coefficients but introduces no new exponent. Collection is then performed in the real numbers, including coincidences between the two models.
+
+The added $1$ in the degree bound in (44.6) cannot generally be removed for this numerator. Its coefficient at polynomial degree $2(V_G+V_H)+1$, regarded as a finite exponential sum, is
+$$
+S_G^{V_G}S_H^{V_H}(S_G'S_H-S_H'S_G). \tag{44.7}
+$$
+For example, compare two physical one-vertex, one-loop graphs of different effective lengths $A,B>0$. Then $S_G=\sinh(Ax)$ and $S_H=\sinh(Bx)$, and the last factor is nonzero when $A\ne B$. Thus this numerator really has degree $5$ when $V_G=V_H=1$, even with strictly positive masses and conductivities. This corrects the degree-reduction comment in the Pro audit. Additional factorizations can yield other valid bounds; no such reduction is used in (43.3).
+
+Loops and parallel edges require no exceptions in this calculation. A loop with its common endpoint incidence $d$ contributes
+$$
+2xd[\coth(A_ex)-\operatorname{csch}(A_ex)]
+=2xd\tanh(A_ex/2) \tag{44.8}
+$$
+to one vertex diagonal and contributes $2d$ to $h_v$. After multiplication by $S$ it is $2xd(\cosh(A_ex)-1)\prod_{f\ne e}\sinh(A_fx)$, still of form (44.3). Each parallel edge is kept as its own factor in $S$, including when lengths coincide. Neither merging equal-length edges nor treating a loop as two independent vertices is permitted.
+
+## 45. A real-zero bound with multiplicities
+
+### Lemma 45.1. Real exponential polynomials
+
+Let
+$$
+f(x)=\sum_{j=1}^{\ell}e^{\lambda_jx}p_j(x),
+\qquad \lambda_1<\cdots<\lambda_\ell\in\mathbb R,
+\qquad 0\ne p_j\in\mathbb R[x],\quad d_j=\deg p_j.
+$$
+If $f\not\equiv0$, its real zeros on any interval, counted with their analytic multiplicities, number at most
+$$
+\sum_{j=1}^{\ell}(d_j+1)-1. \tag{45.1}
+$$
+In particular a common degree bound $d_j\le D$ gives $\ell(D+1)-1$.
+
+Proof. For one exponent this is the polynomial zero bound, since a nonvanishing exponential preserves multiplicities. For more exponents divide by $e^{\lambda_1x}$ and differentiate $r=d_1+1$ times. The first polynomial disappears. Each remaining term becomes
+$$
+e^{(\lambda_j-\lambda_1)x}
+   (\partial_x+\lambda_j-\lambda_1)^r p_j(x),\qquad j\ge2.
+$$
+For $c\ne0$, $(\partial_x+c)^r$ is triangular on polynomials, with nonzero diagonal $c^r$. It preserves the degree and nonzeroness of each $p_j$. A sum with distinct real exponents and nonzero polynomial coefficients cannot vanish identically: divide by its largest exponential and use polynomial growth at positive infinity. Thus the induction hypothesis applies to this derivative.
+
+For a finite collection of ordered zeros of total multiplicity $Z$, one derivative retains multiplicity at least $m-1$ at each zero of multiplicity $m$ and has a zero between consecutive distinct zeros. Repeated Rolle's theorem therefore gives at least $Z-r$ zeros counted with multiplicity after $r$ derivatives whenever $Z\ge r$. The induction bound yields
+$$
+Z\le r+\sum_{j=2}^{\ell}(d_j+1)-1
+     =\sum_{j=1}^{\ell}(d_j+1)-1.
+$$
+The case $Z<r$ already satisfies the bound. Applying the argument to arbitrary finite selections proves it on unbounded intervals as well. ∎
+
+Apply Lemma 45.1 to the collected numerator (44.5). If it is nonzero, it has at most
+$$
+L_*(4V_{\max}+2)-1=M_*-1 \tag{45.2}
+$$
+real zeros counted with multiplicity. Agreement of $M_*$ distinct positive raw readings supplies $M_*$ distinct zeros, since $2x$ and the clearing denominator are nonzero there. Hence $\mathcal R_{G,H}\equiv0$ and (44.2) gives equality of the full responses on $x>0$.
+
+This argument also allows equality of jets with total multiplicity at least $M_*$, when derivatives are actually observed. Multiplication by a nonzero analytic factor and the coordinate change $s=x^2$ preserve zero order on the positive axis. Repeated readings of the same value without derivative information do not count as higher multiplicity measurements.
+
+No rate-separation assumption is hidden in this proof. At any collision of lengths or exponent sums, collect identical exponents and add their polynomial coefficients, dropping zero coefficients. The number of exponent groups can only decrease, and the bound on each polynomial degree remains valid. Arbitrarily close distinct exponents are covered by exactly the same Rolle argument. The universal bound thus includes repeated lengths, rational dependencies, rationally independent lengths and their coalescing limits; it supplies no uniform numerical conditioning as exponents approach each other.
+
+To finish the exact invariant assertion of Theorem 43.1, recall explicitly the full-response uniqueness mechanism from §§38–39. For sufficiently large $x$, the exact response has the absolutely convergent expansion
+$$
+\begin{aligned}
+F_p(x)&=q_p(x)+\sum_{\gamma>0}[C_{p,\gamma}+r_{p,\gamma}(x)]e^{-\gamma x},\\
+q_p(x)&=A_{\rm tot}+\frac{V-E}{x}+\sum_v\frac1{x+h_v},\\
+C_{p,\gamma}&=2\sum_{e,\,k\ge1:\ 2kA_e=\gamma}A_e,
+\qquad r_{p,\gamma}\text{ rational and }O(x^{-1}). \tag{45.3}
+\end{aligned}
+$$
+The determinant corrections have no constant coefficient at infinity: writing $G=x\operatorname{diag}(x+h_v)$, every coefficient of $G^{-1}(\widetilde M-G)$ has a factor $(x+h_v)^{-1}$. Expanding and differentiating $\log\det(I+G^{-1}(\widetilde M-G))$ preserves at least one such factor. Absolute majorants of the uncollected products justify regrouping and give an exponentially decreasing tail beyond each fixed exponent cutoff, as in Lemma 38.1.
+
+The semigroup generated by the two finite positive length lists is locally finite, even for noncommensurate lengths. A rational difference cannot decay exponentially at infinity; subtracting the rational parts and then taking the least differing exponent therefore identifies every coefficient in (45.3). Only the positive gap after that one exponent is used, not a global spacing of the semigroup. At the smallest length $A_*$ with unequal multiplicities, the coefficient $C_{2A_*}$ would differ by $2A_*$ times their multiplicity difference, after cancellation of contributions from shorter lengths. Thus the length multiset, including $E$, agrees. The Laurent coefficient of $q_p$ at infinity is $2V-E$, so $V$ agrees as well. The vertex-total recovery is detailed in §47.1. This supplies the needed implication on the compact surrogate as well as on physical points.
+
+## 46. Measurable decoding and uniform noise for the same design
+
+Fix one of the designs in Theorem 43.1 and use raw observations
+$$
+\Phi(p)=(T_p(x_i))_{i=1}^{M_*}\in\mathbb R^{M_*}.
+$$
+This map is continuous on $K$. For each nonempty count class $c=(V,E)$ let $K_c$ be the finite union of the corresponding compact parameter sets and $Y_c=\Phi(K_c)$. Theorem 43.1 makes $Y_c$ and $Y_{c'}$ disjoint when $c\ne c'$. If at least two count classes occur, then
+$$
+\delta_{\rm count}=
+\min_{c\ne c'}\operatorname{dist}_{\infty}(Y_c,Y_{c'})>0. \tag{46.1}
+$$
+Only finitely many nonempty classes occur. For one class the count decoder is constant and any positive tolerance can be used.
+
+Choose a fixed order of the count classes and define
+$$
+\widehat c(y)=\text{first minimizer of }
+             \{\operatorname{dist}_{\infty}(y,Y_c):c\}. \tag{46.2}
+$$
+Each distance is a continuous, $1$-Lipschitz function of $y$. With finitely many choices and fixed ties, (46.2) is Borel measurable. If $p\in K_c$ and $\|y-\Phi(p)\|_\infty<\delta_{\rm count}/2$, the distance to $Y_c$ is strictly smaller than the distance to every different count image. In particular reading errors at most $\delta_{\rm count}/4$ guarantee the exact count pair and hence $\beta_1$. The distances here are defined for the original raw trace units; a noise bound for $F$ must first be converted using its fixed factors $2x_i$.
+
+For joint approximate recovery let $\epsilon_A,\epsilon_h>0$. Form the finite union of compact sets of pairs in $K\times K$ with different count pairs, or with equal counts but sorted length vectors at maximum distance at least $\epsilon_A$, or with equal counts but sorted vertex-total vectors at maximum distance at least $\epsilon_h$. Sorting is continuous on each fixed-size vector space, including repeated entries and zeros. Every pair in this compact union has different sampled responses, by Theorem 43.1. If the union is nonempty, the minimum
+$$
+\delta_\epsilon=
+\min\{\|\Phi(p)-\Phi(p')\|_\infty:
+                      (p,p')\text{ in this union}\}>0 \tag{46.3}
+$$
+exists. If it is empty, all proposed output invariants are already within their required accuracies and have the same counts.
+
+A finite-output Borel rule avoids a measurable-selection assumption. Choose finitely many representatives $p_1,\ldots,p_N\in K$ whose images form a net of radius $\zeta<\delta_\epsilon/4$ in $\Phi(K)$. Choose the nearest representative image, with a fixed rule for ties, and return its counts and sorted vectors. If $p$ is the truth and the reading error is at most $\eta=\delta_\epsilon/4$, the selected representative $p_j$ satisfies
+$$
+\|\Phi(p_j)-\Phi(p)\|_\infty
+\le\zeta+2\eta<\delta_\epsilon. \tag{46.4}
+$$
+Its counts therefore agree with those of $p$, and its two sorted-vector errors are strictly below $\epsilon_A,\epsilon_h$. Every comparison defining this finite rule uses continuous distances, so it is Borel. This establishes the noisy assertion without assuming that individual physical parameters are identifiable or that an optimizer can be computed effectively.
+
+The sample count and any fixed chosen locations are independent of $\epsilon_A,\epsilon_h$; the catalogue and tolerance need not be. Neither (46.1) nor (46.3) is an effective lower bound for the margin. Sections 41 and 35 already explain why the tolerance cannot be held fixed while all frequencies are sent arbitrarily high, and why the lower-bound-free result does not follow by truncating to finitely many algebraic high-frequency coefficients.
+
+## 47. Vertex totals and a physical parallel-edge ambiguity
+
+### 47.1. The poles belong to the rational component
+
+The three distinct quantities obtained from (45.3) are
+$$
+\begin{aligned}
+q_p(x)&=A_{\rm tot}+\frac{V-E}{x}+\sum_v\frac1{x+h_v},\\
+q_p(x)&=A_{\rm tot}+\frac{2V-E}{x}+O(x^{-2})
+                                      &&(x\to+\infty),\\
+\operatorname*{Res}_{x=0}q_p(x)&=V-E+n_0,
+                  \qquad n_0=\#\{v:h_v=0\}. \tag{47.1}
+\end{aligned}
+$$
+Once the lengths give $E$, the coefficient $B=\lim_{x\to\infty}x(q_p(x)-A_{\rm tot})=2V-E$ gives $V=(B+E)/2$. At each distinct $h>0$, the rational function $q_p$ has a pole at $-h$ with residue equal to the multiplicity of $h$. There are no negative terms that could cancel those poles. The remaining number of totals is $n_0=V-\sum_{h>0}\operatorname{Res}_{-h}q_p$, equivalently
+$$
+n_0=\operatorname{Res}_{0}q_p-(V-E). \tag{47.2}
+$$
+This recovers the multiset of **vertex totals** $h_v$, including its zero entries. The poles do not recover individual vertex masses $m_v$, endpoint incidences $d_{e,v}$, conductivities or densities.
+
+The negative real poles in this argument are poles of the uniquely identified rational zero-exponent component $q_p(x)$. They are not being identified as poles of the full physical resolvent trace. In particular, on a connected positive physical graph $L$ has one zero eigenvalue, so $F_p(x)=2/x+O(x)$ as $x\downarrow0$, whereas the residue of $q_p$ at zero is $V-E$ there. The large-$x$ expansion (45.3) does not justify evaluating its infinite tail at zero. Confusing that rational residue with the small-$x$ physical pole, or with the Laurent coefficient at infinity, gives incorrect count formulas.
+
+### Proposition 47.2. Distinct positive endpoint incidences with the same complete spectrum
+
+Take two vertices with fixed masses $m_1=m_2=1$, joined by two parallel edges. Give both edges physical length $A>0$ and set
+$$
+c_i=\rho_i=C_i>0,\qquad C_1+C_2=C\quad\text{fixed}. \tag{47.3}
+$$
+Every edge has diffusivity $c_i/\rho_i=1$, effective length $A_i=A$, and positive actual physical coefficients. At both endpoints $d_{i,1}=d_{i,2}=C_i$, so the shared-vertex physical consistency constraints hold exactly. The normalized current matrix is
+$$
+\widetilde M(x)=x^2I+xC
+\begin{pmatrix}
+\coth(Ax)&-\operatorname{csch}(Ax)\\
+-\operatorname{csch}(Ax)&\coth(Ax)
+\end{pmatrix}. \tag{47.4}
+$$
+It depends only on the sum $C$. The full edge contribution is always $2[A\coth(Ax)-1/x]$. Hence the complete actual scalar trace is independent of the positive split in (47.3). Equality of these scalar resolvent traces for all positive shifts implies equality of the spectra with multiplicities: their meromorphic continuations have the same poles and residues at the negatives of the discrete eigenvalues.
+
+For example, $(C_1,C_2)=(1,3)$ and $(2,2)$ give the same full trace and spectrum with $C=4$, while their individual endpoint incidences differ even modulo edge permutation and vertex relabelling. More generally a continuous family of inequivalent positive splits exists. The total distributed capacity $A(C_1+C_2)$, vertex masses, physical lengths, diffusivities, count pair $(2,2)$, length multiset $\{A,A\}$, and total multiset $\{C,C\}$ all agree. Thus this ambiguity is compatible with, and sharply limits the interpretation of, Theorem 43.1.
+
+An arbitrary pair of positive endpoint vectors in the enlarged surrogate need not be physical. For parallel edges between the same vertices, common masses require
+$$
+\frac{d_{i,1}}{d_{i,2}}=\frac{m_2}{m_1}
+\quad\text{for every }i. \tag{47.5}
+$$
+In particular the audit's starting vectors $u=(1,2)$ and $r=(2,1)$, interpreted as $d_{i,1}=u_i^2$ and $d_{i,2}=r_i^2$, have ratios $1/4$ and $4$. No shared pair of positive vertex masses realizes them. Their common orthogonal-rotation invariance is an algebraic surrogate example, not that claimed physical construction. The fixed-sum family (47.3) supplies a fully physical replacement.
+
+## 48. Antecedents, corrected audit attribution and scope
+
+The direct physical antecedents are Lemma 18.1 and (18.1), Theorem 24.1's characteristic normalization, and the arbitrary-topology trace calculation (34.1). Theorem 35.1 supplies a different finite-design argument under a positive lower incident ratio. The lower-bound-free full-response uniqueness and compact extension used here are the development in §§37–41 from `crossdomain-dec06-round5/hodge-zero-incidence-recovery.txt`, independently rechecked through its local exponent ordering and uncollected absolute tail majorants. Its independent review is a separate, live source; the numbering here starts provisionally at §43 and does not assert that either append has already been integrated.
+
+The determinant construction and the universal bound (43.3) come from the author-pipeline source `crossdomain-dec06-round5/hodge-exp-polynomial-sampling.txt`. The multiplicity version of the real exponential-polynomial zero bound is the classical Rolle/Chebyshev argument proved in Lemma 45.1. The finite exponential representation here comes from the actual normalized physical current matrix, rather than independent invented moment coordinates. The contribution is a sufficient universal finite count for those physical traces, including their compact zero-incidence response extension. No sharpness or external priority claim is made.
+
+The separate [Pro audit](https://chatgpt.com/c/6b151c13-06bc-83ec-a975-5d11675b4324), retained as `crossdomain-dec06-round5/hodge-audit-oracle-answer.txt` with task identifier `573eb447-ad62-476d-b853-174596adde50`, supported the determinant comparison and compact separation, but contains errors that must not be inherited. In its rational calculation, $\log\det[x\operatorname{diag}(x+h_v)]$ differentiates to $V/x+\sum_v1/(x+h_v)$, not $2V/x+\sum_v1/(x+h_v)$. Thus the rational term, infinity coefficient and zero residue are precisely (47.1); its proposed $3V-E$ infinity coefficient and $2V-E+n_0$ zero residue are incorrect. Its claim that the degree in (44.5) could always be reduced to $2(V_G+V_H)$ is refuted by (44.7). Its rotated-vector construction does not obey (47.5) and is replaced by Proposition 47.2. The audit correctly warns against individual-endpoint recovery, but the term “incident ratios” in the antecedent's invariant theorem means the totals $h_v$ throughout. The proofs above, rather than uncorrected audit approval, support the present conclusions.
+
+The physical loop conormal calculation also appears in [*Finite data and static dissipation in passive metric-graph diffusion*](PASSIVE_METRIC_GRAPH_DIFFUSION.md), Theorem 1.1 and its proof. Its port observables and purely edgewise heat measure differ from the dynamic-vertex scalar trace used here; its prescribed-port aliases do not furnish a global-scalar-trace alias. Proposition 47.2 is instead an explicit alias inside the physical model at issue.
+
+The fixed references checked for this continuation are Theory `ce715f744f469326e01f7426e0b5ab824f28a81f` and main repository `b7e2e8f22ff7b502289e8498361ce77b7ff98afd`. This preparation contains ordinary analytic proofs, with separate native exact-algebra and numerical diagnostics. It does not claim Lean/kernel verification, graph-isomorphism recovery, reconstruction of individual physical coefficients, an effective noise margin, or completed source publication.
+
+## 追加锚（本行以下为增补区）

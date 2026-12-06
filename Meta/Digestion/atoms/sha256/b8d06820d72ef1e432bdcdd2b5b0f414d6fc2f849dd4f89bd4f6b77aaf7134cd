@@ -1,0 +1,31 @@
+## 43. A universal number of exact physical trace samples
+
+Continue the zero-incidence response extension of §§37–41, at the current published baseline. The physical model remains that of §34: positive constant edge conductivity and capacity density, positive dynamic vertex masses, zero grounds, continuity, and physical flux balance on a connected finite metric multigraph with at least one edge. Both incidences of a loop are retained. Write
+$$
+A_e=\ell_e\sqrt{\rho_e/c_e},\qquad C_e=\sqrt{c_e\rho_e},\qquad
+d_{e,v}=C_e/m_v,\qquad h_v=\sum_{e\ni v}d_{e,v}.
+$$
+The identifiable incidence invariant below is the multiset of vertex totals $h_v$, not the individual endpoint values $d_{e,v}$.
+
+Fix positive integer bounds $V_{\max},E_{\max}$ and, for the uniform noisy assertion, bounds
+$$
+0<a_{\min}\le A_e\le a_{\max}<\infty,\qquad
+0\le h_v\le h_{\max}<\infty. \tag{43.1}
+$$
+As in §37.2, for each permitted labelled topology take all nonnegative endpoint incidences with these total bounds, imposing equality of the two incidences of a loop. This is a compact surrogate containing the closure of the physical parameter image. The finite disjoint union over topologies is denoted $K$. Using the larger surrogate makes no assertion that all its points have physical realizations or represent operator limits.
+
+Let $J_e$ read an edge's two endpoint coordinates, with identical rows for a loop, and set
+$$
+\begin{aligned}
+B_e(x)&=\begin{pmatrix}
+d_{e,v}\coth(A_ex)&-\sqrt{d_{e,v}d_{e,w}}\operatorname{csch}(A_ex)\\
+-\sqrt{d_{e,v}d_{e,w}}\operatorname{csch}(A_ex)&d_{e,w}\coth(A_ex)
+\end{pmatrix},\\
+\widetilde M_p(x)&=x^2I+x\sum_eJ_e^{\mathsf T}B_e(x)J_e,\\
+F_p(x)&=\sum_e[A_e\coth(A_ex)-1/x]
+                  +\frac d{dx}\log\det\widetilde M_p(x),\qquad
+T_p(x)=\frac{F_p(x)}{2x}. \tag{43.2}
+\end{aligned}
+$$
+Every $B_e$ is positive semidefinite, since it is a diagonal congruence of the positive matrix with diagonal $\coth(A_ex)$ and off-diagonal $-\operatorname{csch}(A_ex)$. Consequently $\widetilde M_p(x)\succeq x^2I$ for $x>0$, also at zero incidence. On physical points $T_p(x)=\operatorname{Tr}(x^2+L_p)^{-1}$ by Lemma 18.1 and the general-topology derivation of (34.1). Formula (43.2) defines its continuous extension on $K$.
+

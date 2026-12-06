@@ -1,0 +1,37 @@
+## 46. Measurable decoding and uniform noise for the same design
+
+Fix one of the designs in Theorem 43.1 and use raw observations
+$$
+\Phi(p)=(T_p(x_i))_{i=1}^{M_*}\in\mathbb R^{M_*}.
+$$
+This map is continuous on $K$. For each nonempty count class $c=(V,E)$ let $K_c$ be the finite union of the corresponding compact parameter sets and $Y_c=\Phi(K_c)$. Theorem 43.1 makes $Y_c$ and $Y_{c'}$ disjoint when $c\ne c'$. If at least two count classes occur, then
+$$
+\delta_{\rm count}=
+\min_{c\ne c'}\operatorname{dist}_{\infty}(Y_c,Y_{c'})>0. \tag{46.1}
+$$
+Only finitely many nonempty classes occur. For one class the count decoder is constant and any positive tolerance can be used.
+
+Choose a fixed order of the count classes and define
+$$
+\widehat c(y)=\text{first minimizer of }
+             \{\operatorname{dist}_{\infty}(y,Y_c):c\}. \tag{46.2}
+$$
+Each distance is a continuous, $1$-Lipschitz function of $y$. With finitely many choices and fixed ties, (46.2) is Borel measurable. If $p\in K_c$ and $\|y-\Phi(p)\|_\infty<\delta_{\rm count}/2$, the distance to $Y_c$ is strictly smaller than the distance to every different count image. In particular reading errors at most $\delta_{\rm count}/4$ guarantee the exact count pair and hence $\beta_1$. The distances here are defined for the original raw trace units; a noise bound for $F$ must first be converted using its fixed factors $2x_i$.
+
+For joint approximate recovery let $\epsilon_A,\epsilon_h>0$. Form the finite union of compact sets of pairs in $K\times K$ with different count pairs, or with equal counts but sorted length vectors at maximum distance at least $\epsilon_A$, or with equal counts but sorted vertex-total vectors at maximum distance at least $\epsilon_h$. Sorting is continuous on each fixed-size vector space, including repeated entries and zeros. Every pair in this compact union has different sampled responses, by Theorem 43.1. If the union is nonempty, the minimum
+$$
+\delta_\epsilon=
+\min\{\|\Phi(p)-\Phi(p')\|_\infty:
+                      (p,p')\text{ in this union}\}>0 \tag{46.3}
+$$
+exists. If it is empty, all proposed output invariants are already within their required accuracies and have the same counts.
+
+A finite-output Borel rule avoids a measurable-selection assumption. Choose finitely many representatives $p_1,\ldots,p_N\in K$ whose images form a net of radius $\zeta<\delta_\epsilon/4$ in $\Phi(K)$. Choose the nearest representative image, with a fixed rule for ties, and return its counts and sorted vectors. If $p$ is the truth and the reading error is at most $\eta=\delta_\epsilon/4$, the selected representative $p_j$ satisfies
+$$
+\|\Phi(p_j)-\Phi(p)\|_\infty
+\le\zeta+2\eta<\delta_\epsilon. \tag{46.4}
+$$
+Its counts therefore agree with those of $p$, and its two sorted-vector errors are strictly below $\epsilon_A,\epsilon_h$. Every comparison defining this finite rule uses continuous distances, so it is Borel. This establishes the noisy assertion without assuming that individual physical parameters are identifiable or that an optimizer can be computed effectively.
+
+The sample count and any fixed chosen locations are independent of $\epsilon_A,\epsilon_h$; the catalogue and tolerance need not be. Neither (46.1) nor (46.3) is an effective lower bound for the margin. Sections 41 and 35 already explain why the tolerance cannot be held fixed while all frequencies are sent arbitrarily high, and why the lower-bound-free result does not follow by truncating to finitely many algebraic high-frequency coefficients.
+
