@@ -1,0 +1,34 @@
+## 60. Subcritical expected return with a universal stable-string constant
+
+**Theorem 60.1.** Under the hypotheses of §59,
+
+$$h(t)\sim C_\gamma A^{1/(1+\gamma)}t^{-\gamma/(1+\gamma)},\qquad
+0<C_\gamma<\infty.\tag{60.1}$$
+
+With the preceding fixed stable intensity and $\theta_M=M^{-1-1/\gamma}$,
+the coefficient has two approximants with deterministic error
+
+$$
+\frac1M\mathbb E H^{\mathrm D}(\theta_M,S)
+\le C_\gamma\le
+\frac1M\mathbb E H^{\mathrm N}(\theta_M,S),\qquad
+\frac1M\mathbb E[H^{\mathrm N}-H^{\mathrm D}](\theta_M,S)\le \frac2M.\tag{60.2}
+$$
+
+Proof. At all finite $N$, the Dirichlet subspace has codimension two.
+Ordered min-max interlacing for the actual finite operators gives
+$0\le\operatorname{Tr}e^{-tL_N^{\mathrm N}}-
+\operatorname{Tr}e^{-tL_N^{\mathrm D}}\le2$ for every $t>0$.
+Pass to expectation limits by (59.1). Set
+$n(t)=A^{-1/(1+\gamma)}t^{\gamma/(1+\gamma)}$ and use
+$N=\lfloor M n(t)\rfloor$ at each fixed $M>0$ in (57.2).
+Since $t/(N a_N)\to\theta_M$, the liminf and limsup of $n(t)h(t)$
+are bounded on the two sides by the expressions in (60.2).
+At $M=1$ these bounds are strictly positive below and finite above,
+because the Dirichlet limiting trace is positive almost surely and
+the Neumann trace is integrable by (59.1). The distance between the
+bounds is at most $2/M$ for every $M$. Let $M\to\infty$ to obtain a
+single coefficient and the finite-$M$ bounds. The stable intensity
+contains no parameter from the resistance law beyond $\gamma$.
+The factor $A^{1/(1+\gamma)}$ in (60.1) is entirely from $n(t)$.
+

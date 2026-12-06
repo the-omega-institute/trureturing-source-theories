@@ -1,0 +1,20 @@
+## 61. Provenance and scope of the stable extension
+
+Faggionato, arXiv:0905.2900v3, Theorems 2.1 and 2.5, establishes the
+general fixed-index Dirichlet spectral continuity and its subcritical
+random-barrier specialization. In §59 the limiting mass is the
+pushforward of uniform physical mass by the stable resistance
+coordinate, equivalently the inverse-subordinator string measure
+in that work, with the explicit Laplace-intensity convention above.
+Theorem 59.1 supplies both boundary conditions and expectation-level
+full heat trace control. Theorem 60.1 transfers the latter to the
+actual stationary infinite walk and identifies the exact annealed
+coefficient with error-bounded finite-block approximants. No elementary
+closed form for $C_\gamma$ is asserted. Literature priority for the
+annealed coefficient is unverified. The independent Pro audit
+15b1f453-5755-4766-b9f1-264bb1876d66 returned observed gpt_6_pro, effort pro and terminal stop.
+The form is defined by its minimizing extension, the retained variance
+is bounded explicitly, and the endpoint and trace passages above
+incorporate the audit refinements. The deterministic cutoff and exact
+stationary trace identity are the same verified inputs as in §§56–57.
+
