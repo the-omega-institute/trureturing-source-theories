@@ -1,0 +1,4 @@
+## 53. Actual relative-entropy drifts at the physical boundary
+
+Let row parameters converge to a fixed diagonal uncut tie of the original experiment, with limiting faithful densities $\rho_i^0,\sigma_j^0$ and the nonsingular joint score covariance $\Sigma$ of that tie. Suppose the finite uncut centers satisfy $\sqrt m(U_{ij}^{\rm uncut}-I)\to h_{ij}\in\mathbb R$. Both nulls have the common limiting null density as in the original calibrated ties. Write $n=\sqrt m$.
+

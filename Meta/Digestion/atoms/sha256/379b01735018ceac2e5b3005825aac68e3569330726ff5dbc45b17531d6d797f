@@ -1,0 +1,25 @@
+## 56. The physical cutoff boundary for the binary label switch
+
+For the same frozen transverse tie let $A_i^0,B_j^0$ be the unscaled physical angles in §38. Put
+
+$$
+D_*=\max\{|\Delta A_1^0|,|\Delta A_2^0|,
+|\Delta_1B_1^0|,|\Delta_2B_2^0|\}>0,\qquad
+c_*=cD_*,\qquad
+A_i=\frac{\sqrt\gamma}{D_*}A_i^0,\quad
+B_j=\frac{\sqrt\gamma}{D_*}B_j^0 .
+$$
+
+The actual calibration gives $\kappa_m=c_*q_N+o(q_N)$. Define
+
+$$
+\begin{aligned}
+E_j&=\Delta_j(\beta/\beta_j-\alpha/\alpha_j),\\
+\ell_j&=\frac{\Delta g(A_1^0)^2-2\Delta g_jA_1^0B_j^0
++(\Delta g_j+E_j)(B_j^0)^2}{D_*^2},\\
+s_1&=\sqrt V\,a,\qquad
+s_2=\sqrt V\sqrt{b(a)^2+k^2a^4}.
+\end{aligned}
+\tag{56.1}
+$$
+

@@ -2809,3 +2809,660 @@ Finally apply Proposition 27.1 on either common central sector. For achievabilit
 This analytic result settles a positive-mass band adjacent to the positive boundary of the omitted strip. It does not evaluate the remaining strip, its interior-minimizer region, or the exact full collective coefficient. It makes no new Lean/kernel, empirical-realization, or literature-novelty claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 52. The sharp physical bond window for five-label identity transport
+
+This append is based on the exact Theory revision 444aee2651634abe445811f9c7ef23bff1e2ff99, whose last numbered section is §51, and the main-library revision 7b158d30298b7d438733499abd5f8163f45beabb. It uses the authored note *Physical cutoff windows, deletion angles, and a weighted central-band law*, independently audited here. Sections 52–53 sharpen the physical identity window and describe actual entropy drifts on its finite boundary. Sections 54–55 extend the central-band operator law to unequal actual budgets and enlarge the shared sector. Section 56 translates the established binary error-level switch into a physical cutoff/coherence boundary. The earlier deletion-angle results and equal-budget central-band law remain attributed to §§29–35 and §§36–51.
+
+Use the physical setup of Proposition 2.1. At inverse temperature one the half-line reference has zero onsite fields, hopping $t>0$ except for $0<s<t$ on $(4,5)$. Let $J,O,E$ include, respectively, sites $1,\ldots,4$, sites $1,2$, and sites $2,3,\ldots$. Perturbations $W$ have four onsite fields and changes to the first two bonds. Keep the original small-coupling hypotheses, including $12t<1$ and $(12t)^3<y^2$, the positive-bond analytic inverse branch, and a fixed compact faithful collar. For either geometry the actual ordinary Petz formula is
+
+$$
+\begin{aligned}
+f(z)&=(1+e^z)^{-1},&g_0(x)&=\sqrt{x(1-x)},\\
+D&=f(H_0),&C&=f(H_0+JWJ^{\mathsf T}),&
+B&=E^{\mathsf T}DE,\\
+T&=g_0(D)E g_0(B)^{-1}E^{\mathsf T},&
+R&=D+T(C-D)T^{\mathsf T}.
+\end{aligned}
+\tag{52.1}
+$$
+
+Every finite geometry deletes the same bond $(N,N+1)$ in both inputs and the reference, and every factor of (52.1) uses that cut reference and retained space. Direct-sum functional calculus removes the decoupled tail. The finite prefix and the uncut half-line Hamiltonians retain their respective positive bonds. All uncut observed targets in the calibration chart stay diagonal in the fixed orbitals $u_-=(e_1-e_2)/\sqrt2$, $u_+=(e_1+e_2)/\sqrt2$. Their nonzero hopping covariance in physical sites is preserved; orbital diagonalization does not make them site-product states.
+
+For a two-mode observed covariance $K$, its true Fock density and fixed-orbital pinching probabilities are
+
+$$
+\mathcal D(K)=\det(I-K)\oplus[K-\det(K)I_2]\oplus\det K,
+\qquad
+\bigl(\det(I-K),K_{--}-\det K,K_{++}-\det K,\det K\bigr).
+\tag{52.2}
+$$
+
+In particular the determinant includes the actual cut coherence. Put
+
+$$
+\ell=N-4,\qquad
+y=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi}\in(0,1),\qquad
+q_N=y^{2\ell},\qquad c=s^2(y/t)(1+y^2).
+\tag{52.3}
+$$
+
+**theorem 52.1 (Physical identity-transport iff).** Let $m\to\infty$ and $N_m\to\infty$, with arbitrary row parameters in the fixed compact inverse collar. Compare each cut label with its uncut label at the same row parameters, and include both Gibbs inputs, both ordinary Petz returns, and the reference. If $B_m$ is the maximum operator-norm difference of their observed covariances, then, eventually,
+
+$$
+c_0q_{N_m}\le B_m\le C_0q_{N_m}
+\tag{52.4}
+$$
+
+for fixed $c_0,C_0>0$. Consequently uniform identity transport of all decision rules, losses in $[0,1]$, and priors on these five labels holds if and only if
+
+$$
+\boxed{\sqrt m\,y^{2(N_m-4)}\longrightarrow0
+\quad\Longleftrightarrow\quad
+N_m-4-\frac{\log m}{4\log(1/y)}\longrightarrow+\infty.}
+\tag{52.5}
+$$
+
+Equivalently, the maximum five-label product trace distance tends to zero. If $\sqrt m\,q_{N_m}\to\infty$, that maximum tends to one. No parity or monotonicity hypothesis on the cuts is needed.
+
+Proof. Proposition 30.1 gives the full physical-site matrix expansion, uniformly on the compact collar,
+
+$$
+K_G^N-K_G=(-1)^\ell q_N\,2\operatorname{Re}(ic\,ww^{\mathsf T})+o(q_N),
+\quad
+K_R^N-K_R=(-1)^\ell q_N\,2\operatorname{Re}(ic\,vv^{\mathsf T})+o(q_N),
+\tag{52.6}
+$$
+
+where, at $z=i\pi$,
+
+$$
+\begin{aligned}
+G&=J^{\mathsf T}(z-H_0)^{-1}J,&U&=Ge_4,&M_W&=W(I-GW)^{-1},\\
+L&=O^{\mathsf T}T(z-H_0)^{-1}J,&
+w&=O^{\mathsf T}J(I+GM_W)U,&
+v&=O^{\mathsf T}JU+LM_WU .
+\end{aligned}
+$$
+
+The recovered coefficient retains the direct reference contribution and both transfer variations. It is the coefficient of the actual cut-reference Petz formula. This proves the upper bound in (52.4), with the reference covered by $W=0$.
+
+For the lower bound, §6 supplies
+
+$$
+(D_N-D)_{12}=(-1)^{\ell+1}C_{\rm ref}q_N(1+o(1)),
+\quad
+C_{\rm ref}=
+\frac{2s^2\pi t^4y(1+y^2)}
+     {[\det\mathcal K(i\pi)]^2}>0,
+\tag{52.7}
+$$
+
+where $\mathcal K(z)=zI_4-H_4-s^2m_\infty(z)E_{44}$. Both reference site diagonals are exactly $1/2$. This fixed reference coefficient cannot be cancelled by changing input row parameters, so it proves the lower bound.
+
+On a fixed faithful density set, root fidelity satisfies
+$c\|\rho-\sigma\|_2^2\le1-F(\rho,\sigma)\le C\|\rho-\sigma\|_2^2$.
+For the upper bound use smoothness of square root and
+$F\ge\operatorname{Tr}\sqrt\rho\sqrt\sigma$; for the lower bound use
+$D_{\rm tr}\le\sqrt{1-F^2}$. The map (52.2) is Lipschitz on this set and has a Lipschitz inverse by bounded occupation expectations. Root fidelity is multiplicative, and
+
+$$
+1-F(\rho,\sigma)^m
+\le D_{\rm tr}(\rho^{\otimes m},\sigma^{\otimes m})
+\le\sqrt{1-F(\rho,\sigma)^{2m}},
+\qquad D_{\rm tr}=\tfrac12\|\rho-\sigma\|_1.
+$$
+
+These bounds and (52.4) prove the vanishing criterion and the divergence assertion. If $\sqrt m q_{N_m}$ fails to vanish, a subsequence bounded below already excludes convergence of the reference distance to zero. Integrating any bounded decision loss against a POVM gives an effect for each label; conversely two-outcome decisions and singleton priors recover the effect supremum. This establishes the asserted equivalence with identity transport. Taking logarithms gives (52.5). $\square$
+
+The improvement over §6 is sufficiency at the exact physical rate, obtained from the complete Petz first-pole expansion. The larger walk-bound expression $(12t)^{2(N-4)}$ is not substituted for $q_N$.
+
+**proposition 52.2 (Nonzero reference transition).** Put $r=1/2+D_{12}$, $V_{\rm ref}=r(1-r)>0$ and $\lambda_m=\sqrt m\,q_{N_m}$. If $\lambda_m\to\lambda\in[0,\infty)$, then
+
+$$
+\begin{aligned}
+F\bigl(\rho_{\rm ref,N_m}^{\otimes m},\rho_{\rm ref}^{\otimes m}\bigr)
+&\longrightarrow
+\exp\!\left(-\frac{C_{\rm ref}^2\lambda^2}{4V_{\rm ref}}\right),\\
+D_{\rm tr}\bigl(\rho_{\rm ref,N_m}^{\otimes m},\rho_{\rm ref}^{\otimes m}\bigr)
+&\longrightarrow
+2\Phi\!\left(\frac{C_{\rm ref}\lambda}{\sqrt{2V_{\rm ref}}}\right)-1 .
+\end{aligned}
+\tag{52.8}
+$$
+
+Proof. In the common reference orbitals the two occupations are independent with means $r,1-r$ and $r+\delta_m,1-r-\delta_m$, where $|\delta_m|/q_{N_m}\to C_{\rm ref}$. One-copy root fidelity is
+
+$$
+\left[\sqrt{r(r+\delta)}+\sqrt{(1-r)(1-r-\delta)}\right]^2
+=1-\frac{\delta^2}{4V_{\rm ref}}+O(|\delta|^3).
+$$
+
+This proves the fidelity limit. Complement the second orbital bit; the full product comparison then reduces exactly to $\operatorname{Bin}(2m,r+\delta_m)$ versus $\operatorname{Bin}(2m,r)$. For $\lambda>0$, the log likelihood ratio has limiting means $+v/2,-v/2$ and variance $v=2C_{\rm ref}^2\lambda^2/V_{\rm ref}$ under the two laws. The bounded Bernoulli CLT and Taylor expansion prove these statements. The zero likelihood-ratio threshold gives total variation $2\Phi(\sqrt v/2)-1$. For $\lambda=0$ use the fidelity bounds. A change in the sign of $\delta_m$ does not change these limits. $\square$
+
+## 53. Actual relative-entropy drifts at the physical boundary
+
+Let row parameters converge to a fixed diagonal uncut tie of the original experiment, with limiting faithful densities $\rho_i^0,\sigma_j^0$ and the nonsingular joint score covariance $\Sigma$ of that tie. Suppose the finite uncut centers satisfy $\sqrt m(U_{ij}^{\rm uncut}-I)\to h_{ij}\in\mathbb R$. Both nulls have the common limiting null density as in the original calibrated ties. Write $n=\sqrt m$.
+
+**proposition 53.1 (Complete physical drift array and coefficient preservation).** The full matrix coefficients of (52.6), followed by the differential of (52.2), give traceless Hermitian density coefficients $X_i,Y_j$ such that
+
+$$
+\rho_i^{\rm cut}-\rho_i^{\rm uncut}
+=(-1)^\ell q_NX_i+o(q_N),\qquad
+\sigma_j^{\rm cut}-\sigma_j^{\rm uncut}
+=(-1)^\ell q_NY_j+o(q_N).
+\tag{53.1}
+$$
+
+Define
+
+$$
+\begin{aligned}
+e_{ij}
+&=\operatorname{Tr}X_i(\log\rho_i^0-\log\sigma_j^0)
+-\operatorname{Tr}\rho_i^0\,D\log(\sigma_j^0)[Y_j],\\
+D\log(S)[Y]
+&=\int_0^\infty(S+tI)^{-1}Y(S+tI)^{-1}\,dt .
+\end{aligned}
+\tag{53.2}
+$$
+
+If $\sqrt m q_N\to\lambda<\infty$ and $(-1)^\ell\to\varepsilon_p\in\{-1,1\}$, then the actual cut centers obey
+
+$$
+n(U_{ij}^{\rm cut}-I)\longrightarrow
+d_{ij}=h_{ij}+\varepsilon_p\lambda e_{ij}.
+\tag{53.3}
+$$
+
+For $F_d(x)=\max_i\Pr\{\min_j(Z_j+d_{ij})<x\}$, $Z\sim N(0,\Sigma)$, and fixed $0<\epsilon<1$, preservation of a specified finite coefficient $x_*$ is exactly
+
+$$
+\boxed{
+H_m^{\rm cut}(\epsilon)=mI+n x_*+o(n)
+\quad\Longleftrightarrow\quad
+F_{h+\varepsilon_p\lambda e}(x_*)=\epsilon.}
+\tag{53.4}
+$$
+
+For bounded, nonconvergent $\sqrt m q_N$ and finite bounded uncut drift arrays, the condition is required at every subsequential limit; equivalently $F_{\,n(U^{\rm cut}-I)}(x_*)\to\epsilon$.
+
+Proof. If $K$ is a limiting covariance and $L$ its full covariance coefficient, put $\dot d=\operatorname{Tr}(\operatorname{adj}(K)L)$. The density differential is explicitly
+
+$$
+D\mathcal D(K)[L]
+=(-\operatorname{Tr}L+\dot d)\oplus(L-\dot d I_2)\oplus\dot d,
+\qquad
+\operatorname{Tr}D\mathcal D(K)[L]=0.
+\tag{53.5}
+$$
+
+Thus (53.1) retains scalar sectors and determinant variations. Uniformity of the first-pole expansion allows moving calibration parameters.
+
+Differentiating $\operatorname{Tr}\rho(\log\rho-\log\sigma)$ gives (53.2), since $\operatorname{Tr}X_i=0$. In the common limiting diagonal basis it is the finite formula
+
+$$
+e_{ij}=\sum_l(X_i)_{ll}\log\frac{r_{il}}{s_{jl}}
+-\sum_l\frac{r_{il}}{s_{jl}}(Y_j)_{ll}.
+\tag{53.6}
+$$
+
+Off-diagonal coefficients are therefore not counted as first-order entropy drift. Smoothness on the faithful collar controls the Taylor remainder by $O(q_N^2)+o(q_N)$ and proves (53.3).
+
+All uncut targets remain diagonal on the chart, so the actual coherences are $O(q_N)$. On the finite boundary, $n\kappa_m^2=O(nq_N^2)\to0$. The measured/Umegaki center difference is likewise $O(q_N^2)$. The hard-cutoff proof of §4, with the limiting joint covariance of this tie, therefore applies at the actual array (53.3). Its continuous strict Gaussian crossing proves (53.4). Subsequence compactness proves the final assertion. $\square$
+
+At $\lambda=0$ every finite uncut drift array is preserved. At $\lambda>0$, the actual array (53.2) must be evaluated: cancellation, a change of binding null, or preservation of a particular crossing is possible. Failure of uniform identity transport alone does not prove failure of one specified exponent coefficient.
+
+The critical testing family below has $\kappa_m\sim c_*q_N$ and $\sqrt m\kappa_m^2\to\gamma>0$. Hence $\sqrt m q_N$ is of order $m^{1/4}$ and its reference product trace distance tends to one. Its critical testing law is outside the identity window and is not obtained by discarding the physical cutoff.
+
+## 54. Unequal actual budgets on the same central band
+
+Retain exactly the transverse physical tie, fixed parameters and original conditions of §§36–40 and §51. In particular $p_-+p_+=1$, $p_+<1/2$, and the positive displacement $p_+-d_+(t,s)$ is sufficiently small. The original fixed $a>0$, $\tau,k,b(a)$ are those of §38, with $\xi_1=(a,0)$ and $\xi_2=(ka^2,b(a))$. Keep $\gamma>0$ and the finite $M$ chosen before calibration in §39, satisfying
+
+$$
+M>1+\max_jL_{1j}+|C_2-C_1|,\qquad M>\eta_*+1,
+$$
+
+where $C_i$ and $\eta_*$ are the original midpoint corrections and §41 constant. Use every sufficiently large even $\ell=N-4$, the rounded counts $m=m_N$ in (127), and the exact actual pinched centers $\mu_{1j}=I$, $\mu_{2j}=I+M/\sqrt m$. No extra shrinking of the fixed $a$ is needed for this central-band extension. Write $V=p_+(1-p_+)$, $α=p_-^2$, $β=p_+^2$, $Δ=α-β$, and $g=\log(α/β)$; the recovered limiting high/low masses, gaps and log gaps are $α_j,β_j$, $Δ_j=α_j-β_j$ and $g_j=\log(α_j/β_j)$ as in §38. All four actual Umegaki offsets remain
+
+$$
+\begin{aligned}
+L_{ij}
+&=\Delta g_j(A_i-B_j)^2+\Delta(g-g_j)A_i^2
++\Delta_j\left(\frac{\beta}{\beta_j}-\frac{\alpha}{\alpha_j}\right)B_j^2,\\
+D_{1j}&=L_{1j},\qquad D_{2j}=M+L_{2j}.
+\end{aligned}
+\tag{54.1}
+$$
+
+Use the common occupation-pattern/Schur blocks of §50, with spin carrier $\operatorname{Sym}^d(\mathbb C^2)$, multiplicity $v_B$, and
+
+$$
+\begin{aligned}
+\rho_i^{\otimes m}|_B&=R_i e^{-g_{i,m}^{\rho}K_i^\rho}\otimes I_{v_B},&
+\sigma_j^{\otimes m}|_B&=X_j\otimes I_{v_B},&
+X_j&=S_j e^{-g_{j,m}K_j},\\
+\xi_{i,B}&=e^{-g_{i,m}^{\rho}K_i^\rho}/Z_{i,d},&
+w_i(B)&=v_BR_iZ_{i,d},&
+\sum_Bw_i(B)&=1,\quad \sum_Bv_BR_i\le1 .
+\end{aligned}
+$$
+
+The $K_j$ are sums of the actual low-orbital projections, restricted to the spin carrier. All scalar and determinant factors stay in $R_i,S_j$. Put $n=\sqrt m$ and
+
+$$
+\begin{aligned}
+t_{ij,m}&=\sin^2(\theta_{i,m}-\phi_{j,m}),&
+H_{ij,m}&=dg_{j,m}t_{ij,m}/n,\\
+Q_{ij,m}&=\frac{\log(R_i/S_j)+dg_{j,m}t_{ij,m}-mI}{n},&
+J_m&=\frac{\log(S_1/S_2)}n,\\
+p_m&=\max_iH_{i1,m},&q_m&=\max_iH_{i2,m}.
+\end{aligned}
+\tag{54.2}
+$$
+
+Under null $i$, the inherited actual block CLT is
+
+$$
+\begin{gathered}
+(Q_{i1,m},Q_{i2,m})\Longrightarrow W_i=Z+D_i,\quad
+H_{ij,m}\longrightarrow h_{ij}=\Delta g_j(A_i-B_j)^2,\quad d/m\to\Delta,\\
+\Sigma=V\begin{pmatrix}a^2&ka^3\\ka^3&k^2a^4+b(a)^2\end{pmatrix}>0,\qquad
+J_i=W_{i2}-W_{i1}-h_{i2}+h_{i1},\quad Z\sim N(0,\Sigma).
+\end{gathered}
+\tag{54.3}
+$$
+
+The finite identity is $Q_{i2,m}-Q_{i1,m}=J_m+H_{i2,m}-H_{i1,m}$.
+
+For $s_i=A_i-B_1$ and $v=B_2-B_1$, the physical ordering gives $s_i>v>0$. Use the unchanged §51 constants
+
+$$
+\begin{aligned}
+R_*&=\frac{1+\min_i s_i^2/v^2}{2},&
+X&=\frac{R_*e^{g_2}}{e^{g_2}-1+R_*},&
+\zeta&=\tfrac12\log X,\\
+c(\zeta,r)&=\frac{(e^\zeta-1)(1-e^{-r})}{1-e^{\zeta-r}},&
+\kappa_0&=\tfrac12\Delta\zeta(\min_i s_i^2-v^2),&
+\beta_0&=\min(\max_i h_{i1},\kappa_0)/64>0.
+\end{aligned}
+$$
+
+With the actual one-copy low projections $P_{j,m}$ define
+
+$$
+\nu_m=\left\|e^{\zeta P_{1,m}/2}e^{-g_{2,m}P_{2,m}}e^{\zeta P_{1,m}/2}\right\|,
+\qquad D_{i,m}^{\rm tilt}=\frac dn(\zeta t_{i1,m}-\log\nu_m).
+$$
+
+Use the same one common projection, independent of both budgets and null labels,
+
+$$
+S_m=\{p_m>8\beta_0,\ \min_iD_{i,m}^{\rm tilt}\ge8\beta_0,\
+p_m-2\beta_0<J_m<p_m-\beta_0\}.
+\tag{54.4}
+$$
+
+Its limiting event is $S_i=\{p-2\beta_0<J_i<p-\beta_0\}$, $p=\max_i h_{i1}$. Both limiting masses $s_i^S=\Pr(S_i)$ are positive.
+
+**theorem 54.1 (Uniform weighted central-band law).** Fix $0\le A\le4\beta_0$. Retain the two separate actual constraints $\operatorname{Tr}(\sigma_j^{\otimes m}T)\le e^{-mI-nx_j}$ and define the unnormalized sector risk
+
+$$
+\Pi_m^S(x_1,x_2)=
+\inf_{\substack{0\le T\le I\\
+\operatorname{Tr}(\sigma_j^{\otimes m}T)\le e^{-mI-nx_j},\ j=1,2}}
+\max_i\operatorname{Tr}\rho_i^{\otimes m}S_m(I-T).
+\tag{54.5}
+$$
+
+Then, with $T_i(t)=\Pr(S_i,W_{i1}\le t)$,
+
+$$
+\boxed{
+\sup_{|x_1-x_2|\le A}
+\left|\Pi_m^S(x_1,x_2)-\max_iT_i(x_1)\right|\longrightarrow0.}
+\tag{54.6}
+$$
+
+The supremum includes every real common offset. The same $S_m$ works throughout the strip. Alternative 1 alone gives the same sector-risk limit, including the corresponding rowwise statement.
+
+Proof. Write $r=x_1-x_2$, $x=(x_1+x_2)/2$, $c_1=r/2$, $c_2=-r/2$, $L=mI+nx$, and use the positive unnormalized whole-power sum
+
+$$
+\Omega_{m,c}=
+\tfrac12(e^{nc_1}\sigma_1^{\otimes m}
++e^{nc_2}\sigma_2^{\otimes m}).
+\tag{54.7}
+$$
+
+Feasibility gives $\operatorname{Tr}(\Omega_{m,c}T)\le e^{-L}$ and, separately, $e^{nc_j}\sigma_j^{\otimes m}\le2\Omega_{m,c}$. This is neither a one-copy mixture raised to a power nor a normalization of a physical alternative.
+
+For any projection $Q$ supported in $K_1\ge b$, symmetric tensor multiplicativity gives the exact compression
+
+$$
+Qe^{-g_{2,m}K_2}Q\le e^{-\zeta b}\nu_m^dQ.
+\tag{54.8}
+$$
+
+Indeed factor $e^{-g_{2,m}K_2/2}Q$ through $e^{\zeta K_1/2}e^{-\zeta K_1/2}Q$. The first factor has squared norm $\nu_m^d$ and the last has squared norm at most $e^{-\zeta b}$. Direct multiplication of the two-dimensional tilted matrix gives trace
+$1+e^{\zeta-g_{2,m}}+u(e^\zeta-1)(1-e^{-g_{2,m}})$ and determinant $e^{\zeta-g_{2,m}}$, where $u=\sin^2(\phi_{2,m}-\phi_{1,m})$. Thus
+$\log\nu_m=c(\zeta,g_{2,m})u+O(u^2)$. As in §51,
+
+$$
+D_{i,m}^{\rm tilt}\longrightarrow
+\Delta[\zeta s_i^2-c(\zeta,g_2)v^2]>\kappa_0,
+\qquad p_m\to p\ge64\beta_0.
+$$
+
+The Gaussian interval in (54.4) therefore has positive mass in each null law.
+
+Fix small $z>0$. In null row $i$ set
+
+$$
+U=g_{1,m}(K_1-dt_{i1,m}),\quad
+Q=1_{\{|U|\le zn/2\}},\quad
+a=e^{nc_1}S_1e^{-dg_{1,m}t_{i1,m}},\quad B=e^{nc_2}X_2 .
+$$
+
+The block mixture is $(ae^{-U}+B)/2$. Applying (54.8) with $b=dt_{i1,m}-zn/(2g_{1,m})$ gives, on every block of $S_m$,
+
+$$
+\begin{aligned}
+QBQ/a
+&\le \exp\!\left(n[H_{i1,m}-J_m-r-D_{i,m}^{\rm tilt}
++\zeta z/(2g_{1,m})]\right)Q\\
+&\le e^{-n\beta_0}Q
+\end{aligned}
+\tag{54.9}
+$$
+
+uniformly in both rows and $|r|\le A$. Here $H_{i1,m}-J_m<2\beta_0$, $-r\le4\beta_0$, $D_{i,m}^{\rm tilt}\ge8\beta_0$, and $\zeta z/(2g_{1,m})\le\beta_0$ eventually if $z\le\beta_0g_1/\zeta$.
+
+The finite leakage estimate of §51 only requires $QBQ\le aQ$:
+
+$$
+\operatorname{Tr}\xi\,1_{\{|\log a-\log((ae^{-U}+B)/2)|>w\}}
+\le\frac{16\operatorname{Tr}(\xi U^2)}{w^2}+6e^{-w/2},
+\quad Q=1_{\{|U|\le w/2\}} .
+\tag{54.10}
+$$
+
+For clarity, the lower spectral tail has squared overlap with $Q$ at most $2e^{-w/2}$ because the mixture is at least $ae^{-w/2}Q/2$. For the upper tail, functional calculus in the mixture followed by compression gives overlap at most $e^{-w/2}$ from
+$Q\Omega Q\le a(e^{w/2}+1)Q/2$. Split each tail times $\sqrt\xi$ through $Q$ and $I-Q$ and use
+$\operatorname{Tr}\xi(I-Q)\le4\operatorname{Tr}(\xi U^2)/w^2$.
+This proves (54.10) without ordering spectral projections of different matrices.
+
+The true null's excitation has a truncated geometric distribution with uniformly bounded first two moments. The rotated spin entries therefore give
+$\operatorname{Tr}(\xi_{i,B}U^2)\le C(1+n)$ uniformly in all blocks. With $w=zn$, the operator score
+
+$$
+\frac{\log R_i-\log\Omega_{m,c,B}-mI}{n}
+$$
+
+concentrates at $Q_{i1,m}-c_1$, outside null mass at most
+$16C(1+n)/(z^2n^2)+6e^{-zn/2}$. Averaging uses $w_i(B)$ and introduces no block-count factor.
+
+Here the limiting sub-CDF is explicitly correlated Gaussian. Put
+
+$$
+\begin{aligned}
+\mu_i&=D_{i2}-D_{i1},&
+v_D&=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12}>0,&
+s_0^2&=\det\Sigma/v_D>0,\\
+b_i(t)&=D_{i1}+\frac{\Sigma_{12}-\Sigma_{11}}{v_D}(t-\mu_i),&
+\ell_i&=p-2\beta_0+h_{i2}-h_{i1},&
+u_i&=p-\beta_0+h_{i2}-h_{i1},
+\end{aligned}
+$$
+
+and let $f_i$ be the $N(\mu_i,v_D)$ density. Conditioning on $W_{i2}-W_{i1}=t$ gives
+
+$$
+T_i(x_1)=\int_{\ell_i}^{u_i}
+\Phi\!\left(\frac{x_1-b_i(t)}{s_0}\right)f_i(t)\,dt .
+\tag{54.11}
+$$
+
+Its derivative is positive and bounded by $1/(\sqrt{2\pi}s_0)$. Joint block convergence, zero Gaussian boundary masses, and convergence of sector masses give uniform scalar sub-CDF convergence on the entire real threshold line. The spectral sandwich with fixed $z$, followed by $z\downarrow0$, gives the same convergence for the weighted operator sub-CDFs, uniformly in $|r|\le A$.
+
+For the testing step, in each block of $S_m$ take the union of the two null branches
+
+$$
+1_{\{\log R_i-\log\Omega_{m,c,B}
+\ge L+\log(4(m+1))\}},\qquad i=1,2 .
+$$
+
+They commute because they are spectral projections of the same matrix. Each branch has mixture cost at most $e^{-L}/4$, using $d+1\le m+1$ and $\sum_Bv_BR_i\le1$. The common union has mixture cost at most $e^{-L}/2$, and (54.7) gives each required actual cost at most $e^{-L-nc_j}$. Its rejection under row $i$ is bounded by that row's own branch sub-CDF.
+
+Conversely let $T$ satisfy both costs. In each retained block let $P$ be the spectral projection of $\log R_i-\log\Omega_{m,c,B}\le L-u$. Since $\rho_i|_B\le R_i I$ and $\Omega_{m,c,B}\ge R_i e^{-L+u}P$, the total compressed accepted mass $\operatorname{Tr}\rho_i PTP$ is at most $e^{-u}$. A Hilbert–Schmidt split through $P$ and $S_m-P$ bounds total accepted sector mass by
+$\operatorname{Tr}\rho_i(S_m-P)+2e^{-u/2}+e^{-u}$. Thus sector rejection is at least the bad-score sub-CDF minus this error. Taking $u\to\infty$, $u/n\to0$, proves (54.6), including uniformity and both nulls. Central pinching may be applied to arbitrary effects without changing these costs or sector losses.
+
+For a single actual alternative the same moment bound and one-score sandwich give, row by row, the limit $\Pr(S_i,W_{ij}\le x_j)$. For $j=1$ the common spectral union proves the stated two-null single-alternative result. $\square$
+
+At equal budgets the central-band law was already proved in §51. The extension here is the full shared unequal-budget strip $|x_1-x_2|\le4\beta_0$, with its physical weights and one unchanged band.
+
+## 55. An enlarged shared sector and a strict full-risk bound
+
+Fix the same $A\le4\beta_0$ and any fixed $\eta>0$. Use the §50 tails
+
+$$
+E_m^+=\{J_m>p_m+A+\eta\},\quad
+E_m^-=\{J_m<-q_m-A-\eta\},\quad
+F_m=E_m^+\cup E_m^-\cup S_m .
+\tag{55.1}
+$$
+
+These three events of whole blocks are disjoint and independent of the thresholds. Put $q=\max_i h_{i2}$ and
+
+$$
+\begin{aligned}
+E_i^+&=\{J_i>p+A+\eta\},&
+E_i^-&=\{J_i<-q-A-\eta\},&
+F_i&=E_i^+\cup E_i^-\cup S_i,\\
+e_i&=\Pr(E_i^+\cup E_i^-),&
+G_i(x_1,x_2)&=\Pr(E_i^+,W_{i1}\le x_1)
++\Pr(E_i^-,W_{i2}\le x_2).
+\end{aligned}
+$$
+
+**theorem 55.1 (Enlarged-sector law and strict improvement).** With both original separate costs and both actual nulls, define $\Pi_m^F$ as in (54.5), replacing $S_m$ by $F_m$. Then
+
+$$
+\boxed{
+\sup_{|x_1-x_2|\le A}
+\left|\Pi_m^F(x_1,x_2)
+-\max_i[G_i(x_1,x_2)+T_i(x_1)]\right|\longrightarrow0.}
+\tag{55.2}
+$$
+
+The full risk with these same costs satisfies, at each finite threshold pair in the strip,
+
+$$
+\begin{aligned}
+\limsup_m\Pi_m^{\rm full}(x_1,x_2)
+&\le U_{\rm new}(x_1,x_2)
+=\max_i[1-e_i-s_i^S+G_i(x_1,x_2)+T_i(x_1)],\\
+U_{\rm new}(x_1,x_2)
+&\le U_{\rm old}(x_1,x_2)
+-\min_i[s_i^S-T_i(x_1)]<U_{\rm old}(x_1,x_2),\\
+U_{\rm old}(x_1,x_2)
+&=\max_i[1-e_i+G_i(x_1,x_2)].
+\end{aligned}
+\tag{55.3}
+$$
+
+Both alternatives are strictly active for this enlarged sector at every finite pair in the strip.
+
+Proof. On $E_m^+$ the second weighted summand is globally norm-dominated by the first null-typical endpoint scale, uniformly over the strip; on $E_m^-$ the reverse holds. The exact ratios are
+
+$$
+e^{n(H_{i1,m}-J_m-r)}\le e^{-n\eta},
+\qquad
+e^{n(H_{i2,m}+J_m+r)}\le e^{-n\eta},
+$$
+
+respectively. The §50 spectral sandwich and (54.9) therefore apply on the three disjoint sectors. A single union in the same weighted-mixture spectral resolution satisfies both actual costs with the same $\log(4(m+1))$ shift. The rowwise converse also adds over their union. Uniform sub-CDF convergence proves (55.2). Rejecting the complement adds its actual null mass, tending to $1-e_i-s_i^S$, in each row before taking the maximum. Formula (54.11) gives $0<T_i(x_1)<s_i^S$ at every finite $x_1$, proving (55.3).
+
+For an explicit Gaussian evaluation of the tail terms, retain $b_i,f_i,s_0$ from (54.11) and put
+$t_i^+=p+A+\eta+h_{i2}-h_{i1}$,
+$t_i^-=-q-A-\eta+h_{i2}-h_{i1}$. Then
+
+$$
+G_i(x_1,x_2)=
+\int_{t_i^+}^{\infty}\Phi\!\left(\frac{x_1-b_i(t)}{s_0}\right)f_i(t)\,dt
++\int_{-\infty}^{t_i^-}\Phi\!\left(\frac{x_2-t-b_i(t)}{s_0}\right)f_i(t)\,dt .
+\tag{55.4}
+$$
+
+These are conditional Gaussian integrals, with no independence premise.
+
+To prove activity without a maximum-over-rows shortcut, first compare each row. With only actual alternative $j$, its exact binary sector sub-CDF on $F_m$ is
+$B_{ij}^F(t)=\Pr(F_i,W_{ij}\le t)$, by the one-score moment and testing argument. On $E_i^-$,
+$W_{i2}-W_{i1}<-A-\eta$, and on $E_i^+$,
+$W_{i2}-W_{i1}>A+\eta$. Hence deleting alternative 2 loses the strictly positive open event
+$\{E_i^-,W_{i2}\le x_2,W_{i1}>x_1\}$; deleting alternative 1 loses the strictly positive open event
+$\{E_i^+,W_{i1}\le x_1,W_{i2}>x_2\}$.
+
+On $S_i$, deletion of alternative 2 makes no change. For deletion of alternative 1 the needed nonnegativity is
+
+$$
+T_i(x_1)\ge\Pr(S_i,W_{i2}\le x_2),\qquad |x_1-x_2|\le A.
+\tag{55.5}
+$$
+
+Indeed run the proof of Theorem 54.1 with only null $i$. It yields a common-cost test with rejection limit $T_i(x_1)$. The binary alternative-2 optimum is no larger at each finite $m$ and has limit $\Pr(S_i,W_{i2}\le x_2)$ by the one-score proof. This proves (55.5) separately in each row. Thus the band cannot cancel either strict tail surplus. Choosing a row maximizing the corresponding binary sector risk now gives
+
+$$
+\max_i[G_i(x_1,x_2)+T_i(x_1)]
+>
+\max_i B_{ij}^F(x_j),\qquad j=1,2 .
+\tag{55.6}
+$$
+
+Positive Gaussian density makes both tail surpluses strictly positive at every finite pair. No uniform positive gap is claimed at divergent thresholds. $\square$
+
+For fixed offsets $c_1,c_2$ with $|c_1-c_2|\le A$, the sector coefficient at $0<\epsilon<\max_i\Pr(F_i)$ is the unique $y$ satisfying
+
+$$
+\max_i[G_i(y+c_1,y+c_2)+T_i(y+c_1)]=\epsilon .
+$$
+
+The binary sector coefficient for either label, after subtracting its own cost offset, strictly exceeds $y$ by (55.6). This is an exponent statement for the unnormalized $F_m$ loss. Its asserted full-problem consequence is the bound (55.3), rather than equality of sector and full optima.
+
+The common exactly reversible quantum channel of §50 still applies. In the block coordinates it drops the multiplicity factor by partial trace; recovery tensors each output block with $I_{v_B}/v_B$. It reverses all four tensor powers exactly and transports every central sector loss and tested cost. It retains the noncommuting spin carrier. No classical sufficiency claim or sector trace normalization is introduced.
+
+## 56. The physical cutoff boundary for the binary label switch
+
+For the same frozen transverse tie let $A_i^0,B_j^0$ be the unscaled physical angles in §38. Put
+
+$$
+D_*=\max\{|\Delta A_1^0|,|\Delta A_2^0|,
+|\Delta_1B_1^0|,|\Delta_2B_2^0|\}>0,\qquad
+c_*=cD_*,\qquad
+A_i=\frac{\sqrt\gamma}{D_*}A_i^0,\quad
+B_j=\frac{\sqrt\gamma}{D_*}B_j^0 .
+$$
+
+The actual calibration gives $\kappa_m=c_*q_N+o(q_N)$. Define
+
+$$
+\begin{aligned}
+E_j&=\Delta_j(\beta/\beta_j-\alpha/\alpha_j),\\
+\ell_j&=\frac{\Delta g(A_1^0)^2-2\Delta g_jA_1^0B_j^0
++(\Delta g_j+E_j)(B_j^0)^2}{D_*^2},\\
+s_1&=\sqrt V\,a,\qquad
+s_2=\sqrt V\sqrt{b(a)^2+k^2a^4}.
+\end{aligned}
+\tag{56.1}
+$$
+
+**proposition 56.1 (Physical binary phase boundary).** Under the original choice of sufficiently small fixed $a$ and the original finite-$M$ conditions, the actual two-null single-alternative coefficients are
+
+$$
+x_j^{\rm bin}(\epsilon,\gamma)
+=\gamma\ell_j+s_j\Phi^{-1}(\epsilon),
+\quad
+s_2>s_1,\qquad
+\delta_\ell:=\ell_2-\ell_1>0 .
+\tag{56.2}
+$$
+
+Thus for every fixed $\epsilon\in(0,1/2)$,
+
+$$
+\begin{aligned}
+\gamma_c(\epsilon)
+&=-\frac{(s_2-s_1)\Phi^{-1}(\epsilon)}{\delta_\ell}>0,\\
+0<\gamma<\gamma_c(\epsilon)&:
+\quad x_2^{\rm bin}<x_1^{\rm bin},\\
+\gamma>\gamma_c(\epsilon)&:
+\quad x_1^{\rm bin}<x_2^{\rm bin}.
+\end{aligned}
+\tag{56.3}
+$$
+
+For $\epsilon\ge1/2$, label 1 has the smaller binary coefficient for every $\gamma>0$. Equality at $\gamma_c$ concerns the second-order coefficients; it does not assert an exact finite-copy tie.
+
+For any actual calibrated even-cut sequence with $\sqrt m\,\kappa_m^2\to\gamma\in(0,\infty)$ and
+
+$$
+d_m=N_m-4-\frac{\log m}{8\log(1/y)}\longrightarrow d,
+$$
+
+the physical relation and crossover offset are
+
+$$
+\gamma=c_*^2e^{-4\log(1/y)d},\qquad
+d_c(\epsilon)=\frac{\log(c_*^2/\gamma_c(\epsilon))}
+{4\log(1/y)} .
+\tag{56.4}
+$$
+
+For $\epsilon<1/2$, shallower offsets $d<d_c$ make label 1 binary least favorable, and deeper offsets $d>d_c$ make label 2 binary least favorable.
+
+Proof. Homogeneity of the complete actual offset (54.1) gives $L_{1j}(\gamma)=\gamma\ell_j$. The exact binary laws with row 1 binding were proved in §41 and §47. Their physical sign calculation gives
+
+$$
+\begin{aligned}
+s_2^2-s_1^2&=\tfrac23V\Delta a^3+O(a^4)>0,\\
+E_1&=-\Delta a+O(a^2),\qquad E_2=\Delta a+O(a^2),\\
+D_*^2(\ell_2-\ell_1)
+&=\Delta(K_R-K_G)(4K_R+2g\tau)a^3+O(a^4)>0 .
+\end{aligned}
+\tag{56.5}
+$$
+
+Here $K_R<K_G<0$ are the actual first-pole inverse-chart slopes. If $K_0=K_G-K_R>0$ and $u=g/2$, the allowed $\tau$ satisfies
+$g\tau<2K_0<2|K_R|$: the nontrivial inequality reduces to $u^2<\sinh^2u$. Both factors in the final leading coefficient of (56.5) are negative. These are the already-established physical signs of §47, not freely chosen covariances.
+
+Subtracting the two coefficients in (56.2) gives
+$\gamma\delta_\ell+(s_2-s_1)\Phi^{-1}(\epsilon)$, proving (56.3).
+Equivalently the established error-level crossing is
+$\epsilon_c(\gamma)=\Phi(-\gamma\delta_\ell/(s_2-s_1))<1/2$.
+Finally $\sqrt m\,q_N^2=\exp[-4\log(1/y)d_m]$ and
+$\kappa_m\sim c_*q_N$ prove (56.4). $\square$
+
+Cut positions are integers. These offset statements concern actual sequences with the stated limits; the original rounded construction realizes each prescribed positive $\gamma$. On any fixed compact interval of positive $\gamma$, one sufficiently large finite $M$ can be chosen before calibration for all original binary and compound conditions, since their angular offsets and mean corrections are linear in $\gamma$ and bounded there. There is no assertion of a fixed $M$ working for unbounded $\gamma$.
+
+Only the cut/copy calibration and diagonal occupations vary. The uncut orbital axes stay fixed. The smaller single-alternative coefficient defines the binary least-favorable label here; it does not permit removal of the other label from the compound problem. The strict full-problem deletion gains and activity of both costs remain those proved in §§40–47.
+
+## 57. Attribution, independent audit and remaining scope
+
+The original logit directions $(1,0),(1,1)$ have, on even cuts,
+
+$$
+B_2<A_2<B_1<A_1<0,
+$$
+
+with binding null row 2. This is the deletion-only angle theorem of §§29–35, already established before this append. The transverse tie used in §§54–56 instead has
+$B_1<B_2<\min_iA_i<0$ and binding row 1. These are different tied physical constructions, both with diagonal uncut targets. Their different orderings are compatible. The rescaled inverse and signed slopes in §§30–31 and §§37–38 already account for the original deletion-angle question. They are not new results of this append.
+
+The new deductions are the exact physical sufficiency and boundary transition in §52, the complete actual-entropy drift criterion in §53, the unequal-budget central-band extension in §54, the corresponding enlarged-sector law and strict bound in §55, and the cutoff/coherence form of the established error-level switch in §56. The equal-budget central-band operator reverse and strict bound were already in §51. The finite first-pole, calibration, block CLT and binary testing results are inherited analytic inputs.
+
+The authored source note is ../jacobi/proof.txt in the research delivery, 30,757 bytes, SHA-256 4ca9112c0c0af8f2467638a85ab6c3c6cdd9e22ef680af3d3deceb2e4b3f0e23. The pinned Theory manuscript has 287,253 bytes, SHA-256 98b7064c5cccaf24c96432307576f4b2f77f1ed42651a3489a9da227765b4c08. Main-library endpoint-transfer, operator-mean, reversibility and physical-Petz-variation sources were inspected as structural precedents; they do not provide a kernel verification of these asymptotic claims.
+
+This independent audit used exact local commit-object reads, checked the full cut-reference formula and entropy differential, the physical scale conversions, the weighted compression margin, spectral overlap bounds, uniform Gaussian sub-CDF and common-effect testing arguments, and rowwise sector activity. Native lightweight algebra and finite count-space checks are recorded in the accompanying terminal result. They support the displayed finite identities and transitions; they do not instantiate the small-hopping physical inverse or replace the analytic proofs. There was no new external research or literature-novelty claim in this audit.
+
+The remaining central strip, its unrestricted arithmetic-mixture spectrum, and the exact full critical compound coefficient are not evaluated. The sector losses remain unnormalized throughout, and the full-risk claim is the strict upper-bound improvement (55.3). No new Lean/kernel acceptance, numerical physical realization, full-sequence convergence of the unrestricted critical optimum, or global classical Gaussian replacement is asserted.
+
+## 追加锚（本行以下为增补区）

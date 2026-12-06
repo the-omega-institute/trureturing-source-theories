@@ -1,0 +1,23 @@
+**proposition 52.2 (Nonzero reference transition).** Put $r=1/2+D_{12}$, $V_{\rm ref}=r(1-r)>0$ and $\lambda_m=\sqrt m\,q_{N_m}$. If $\lambda_m\to\lambda\in[0,\infty)$, then
+
+$$
+\begin{aligned}
+F\bigl(\rho_{\rm ref,N_m}^{\otimes m},\rho_{\rm ref}^{\otimes m}\bigr)
+&\longrightarrow
+\exp\!\left(-\frac{C_{\rm ref}^2\lambda^2}{4V_{\rm ref}}\right),\\
+D_{\rm tr}\bigl(\rho_{\rm ref,N_m}^{\otimes m},\rho_{\rm ref}^{\otimes m}\bigr)
+&\longrightarrow
+2\Phi\!\left(\frac{C_{\rm ref}\lambda}{\sqrt{2V_{\rm ref}}}\right)-1 .
+\end{aligned}
+\tag{52.8}
+$$
+
+Proof. In the common reference orbitals the two occupations are independent with means $r,1-r$ and $r+\delta_m,1-r-\delta_m$, where $|\delta_m|/q_{N_m}\to C_{\rm ref}$. One-copy root fidelity is
+
+$$
+\left[\sqrt{r(r+\delta)}+\sqrt{(1-r)(1-r-\delta)}\right]^2
+=1-\frac{\delta^2}{4V_{\rm ref}}+O(|\delta|^3).
+$$
+
+This proves the fidelity limit. Complement the second orbital bit; the full product comparison then reduces exactly to $\operatorname{Bin}(2m,r+\delta_m)$ versus $\operatorname{Bin}(2m,r)$. For $\lambda>0$, the log likelihood ratio has limiting means $+v/2,-v/2$ and variance $v=2C_{\rm ref}^2\lambda^2/V_{\rm ref}$ under the two laws. The bounded Bernoulli CLT and Taylor expansion prove these statements. The zero likelihood-ratio threshold gives total variation $2\Phi(\sqrt v/2)-1$. For $\lambda=0$ use the fidelity bounds. A change in the sign of $\delta_m$ does not change these limits. $\square$
+

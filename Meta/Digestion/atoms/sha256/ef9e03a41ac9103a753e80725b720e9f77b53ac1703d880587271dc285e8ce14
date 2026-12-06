@@ -1,0 +1,90 @@
+## 54. Unequal actual budgets on the same central band
+
+Retain exactly the transverse physical tie, fixed parameters and original conditions of §§36–40 and §51. In particular $p_-+p_+=1$, $p_+<1/2$, and the positive displacement $p_+-d_+(t,s)$ is sufficiently small. The original fixed $a>0$, $\tau,k,b(a)$ are those of §38, with $\xi_1=(a,0)$ and $\xi_2=(ka^2,b(a))$. Keep $\gamma>0$ and the finite $M$ chosen before calibration in §39, satisfying
+
+$$
+M>1+\max_jL_{1j}+|C_2-C_1|,\qquad M>\eta_*+1,
+$$
+
+where $C_i$ and $\eta_*$ are the original midpoint corrections and §41 constant. Use every sufficiently large even $\ell=N-4$, the rounded counts $m=m_N$ in (127), and the exact actual pinched centers $\mu_{1j}=I$, $\mu_{2j}=I+M/\sqrt m$. No extra shrinking of the fixed $a$ is needed for this central-band extension. Write $V=p_+(1-p_+)$, $α=p_-^2$, $β=p_+^2$, $Δ=α-β$, and $g=\log(α/β)$; the recovered limiting high/low masses, gaps and log gaps are $α_j,β_j$, $Δ_j=α_j-β_j$ and $g_j=\log(α_j/β_j)$ as in §38. All four actual Umegaki offsets remain
+
+$$
+\begin{aligned}
+L_{ij}
+&=\Delta g_j(A_i-B_j)^2+\Delta(g-g_j)A_i^2
++\Delta_j\left(\frac{\beta}{\beta_j}-\frac{\alpha}{\alpha_j}\right)B_j^2,\\
+D_{1j}&=L_{1j},\qquad D_{2j}=M+L_{2j}.
+\end{aligned}
+\tag{54.1}
+$$
+
+Use the common occupation-pattern/Schur blocks of §50, with spin carrier $\operatorname{Sym}^d(\mathbb C^2)$, multiplicity $v_B$, and
+
+$$
+\begin{aligned}
+\rho_i^{\otimes m}|_B&=R_i e^{-g_{i,m}^{\rho}K_i^\rho}\otimes I_{v_B},&
+\sigma_j^{\otimes m}|_B&=X_j\otimes I_{v_B},&
+X_j&=S_j e^{-g_{j,m}K_j},\\
+\xi_{i,B}&=e^{-g_{i,m}^{\rho}K_i^\rho}/Z_{i,d},&
+w_i(B)&=v_BR_iZ_{i,d},&
+\sum_Bw_i(B)&=1,\quad \sum_Bv_BR_i\le1 .
+\end{aligned}
+$$
+
+The $K_j$ are sums of the actual low-orbital projections, restricted to the spin carrier. All scalar and determinant factors stay in $R_i,S_j$. Put $n=\sqrt m$ and
+
+$$
+\begin{aligned}
+t_{ij,m}&=\sin^2(\theta_{i,m}-\phi_{j,m}),&
+H_{ij,m}&=dg_{j,m}t_{ij,m}/n,\\
+Q_{ij,m}&=\frac{\log(R_i/S_j)+dg_{j,m}t_{ij,m}-mI}{n},&
+J_m&=\frac{\log(S_1/S_2)}n,\\
+p_m&=\max_iH_{i1,m},&q_m&=\max_iH_{i2,m}.
+\end{aligned}
+\tag{54.2}
+$$
+
+Under null $i$, the inherited actual block CLT is
+
+$$
+\begin{gathered}
+(Q_{i1,m},Q_{i2,m})\Longrightarrow W_i=Z+D_i,\quad
+H_{ij,m}\longrightarrow h_{ij}=\Delta g_j(A_i-B_j)^2,\quad d/m\to\Delta,\\
+\Sigma=V\begin{pmatrix}a^2&ka^3\\ka^3&k^2a^4+b(a)^2\end{pmatrix}>0,\qquad
+J_i=W_{i2}-W_{i1}-h_{i2}+h_{i1},\quad Z\sim N(0,\Sigma).
+\end{gathered}
+\tag{54.3}
+$$
+
+The finite identity is $Q_{i2,m}-Q_{i1,m}=J_m+H_{i2,m}-H_{i1,m}$.
+
+For $s_i=A_i-B_1$ and $v=B_2-B_1$, the physical ordering gives $s_i>v>0$. Use the unchanged §51 constants
+
+$$
+\begin{aligned}
+R_*&=\frac{1+\min_i s_i^2/v^2}{2},&
+X&=\frac{R_*e^{g_2}}{e^{g_2}-1+R_*},&
+\zeta&=\tfrac12\log X,\\
+c(\zeta,r)&=\frac{(e^\zeta-1)(1-e^{-r})}{1-e^{\zeta-r}},&
+\kappa_0&=\tfrac12\Delta\zeta(\min_i s_i^2-v^2),&
+\beta_0&=\min(\max_i h_{i1},\kappa_0)/64>0.
+\end{aligned}
+$$
+
+With the actual one-copy low projections $P_{j,m}$ define
+
+$$
+\nu_m=\left\|e^{\zeta P_{1,m}/2}e^{-g_{2,m}P_{2,m}}e^{\zeta P_{1,m}/2}\right\|,
+\qquad D_{i,m}^{\rm tilt}=\frac dn(\zeta t_{i1,m}-\log\nu_m).
+$$
+
+Use the same one common projection, independent of both budgets and null labels,
+
+$$
+S_m=\{p_m>8\beta_0,\ \min_iD_{i,m}^{\rm tilt}\ge8\beta_0,\
+p_m-2\beta_0<J_m<p_m-\beta_0\}.
+\tag{54.4}
+$$
+
+Its limiting event is $S_i=\{p-2\beta_0<J_i<p-\beta_0\}$, $p=\max_i h_{i1}$. Both limiting masses $s_i^S=\Pr(S_i)$ are positive.
+

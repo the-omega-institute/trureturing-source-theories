@@ -1,0 +1,37 @@
+## 52. The sharp physical bond window for five-label identity transport
+
+This append is based on the exact Theory revision 444aee2651634abe445811f9c7ef23bff1e2ff99, whose last numbered section is §51, and the main-library revision 7b158d30298b7d438733499abd5f8163f45beabb. It uses the authored note *Physical cutoff windows, deletion angles, and a weighted central-band law*, independently audited here. Sections 52–53 sharpen the physical identity window and describe actual entropy drifts on its finite boundary. Sections 54–55 extend the central-band operator law to unequal actual budgets and enlarge the shared sector. Section 56 translates the established binary error-level switch into a physical cutoff/coherence boundary. The earlier deletion-angle results and equal-budget central-band law remain attributed to §§29–35 and §§36–51.
+
+Use the physical setup of Proposition 2.1. At inverse temperature one the half-line reference has zero onsite fields, hopping $t>0$ except for $0<s<t$ on $(4,5)$. Let $J,O,E$ include, respectively, sites $1,\ldots,4$, sites $1,2$, and sites $2,3,\ldots$. Perturbations $W$ have four onsite fields and changes to the first two bonds. Keep the original small-coupling hypotheses, including $12t<1$ and $(12t)^3<y^2$, the positive-bond analytic inverse branch, and a fixed compact faithful collar. For either geometry the actual ordinary Petz formula is
+
+$$
+\begin{aligned}
+f(z)&=(1+e^z)^{-1},&g_0(x)&=\sqrt{x(1-x)},\\
+D&=f(H_0),&C&=f(H_0+JWJ^{\mathsf T}),&
+B&=E^{\mathsf T}DE,\\
+T&=g_0(D)E g_0(B)^{-1}E^{\mathsf T},&
+R&=D+T(C-D)T^{\mathsf T}.
+\end{aligned}
+\tag{52.1}
+$$
+
+Every finite geometry deletes the same bond $(N,N+1)$ in both inputs and the reference, and every factor of (52.1) uses that cut reference and retained space. Direct-sum functional calculus removes the decoupled tail. The finite prefix and the uncut half-line Hamiltonians retain their respective positive bonds. All uncut observed targets in the calibration chart stay diagonal in the fixed orbitals $u_-=(e_1-e_2)/\sqrt2$, $u_+=(e_1+e_2)/\sqrt2$. Their nonzero hopping covariance in physical sites is preserved; orbital diagonalization does not make them site-product states.
+
+For a two-mode observed covariance $K$, its true Fock density and fixed-orbital pinching probabilities are
+
+$$
+\mathcal D(K)=\det(I-K)\oplus[K-\det(K)I_2]\oplus\det K,
+\qquad
+\bigl(\det(I-K),K_{--}-\det K,K_{++}-\det K,\det K\bigr).
+\tag{52.2}
+$$
+
+In particular the determinant includes the actual cut coherence. Put
+
+$$
+\ell=N-4,\qquad
+y=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi}\in(0,1),\qquad
+q_N=y^{2\ell},\qquad c=s^2(y/t)(1+y^2).
+\tag{52.3}
+$$
+
