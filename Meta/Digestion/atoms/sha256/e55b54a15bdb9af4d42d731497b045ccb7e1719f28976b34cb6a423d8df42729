@@ -1,0 +1,42 @@
+## 636. Exact decision limits of the same ordinary Petz pair
+
+**Corollary 636.1.** In the physical pair of Theorem 634.1, write
+$a=e^{-N\ell}$. In the limiting joint and retained experiments for
+source versus ordinary return, the equal-prior success probabilities
+respectively are
+
+$$
+\frac{1+\sqrt{1-a}}2,\qquad 1-\frac a2 .\tag{636.1}
+$$
+
+The retained-to-joint reverse deficiency converges to
+
+$$
+\varepsilon(a,a)=\frac{\sqrt{(1-a)(1+3a)}-(1-a)}{2(1+a)} .\tag{636.2}
+$$
+
+The same statements, with $a=e^{-\lambda}$, hold along faithful
+physical families at exact losses $\ell_N>0$ with $N\ell_N\to\lambda$
+for any $\lambda\in[0,\infty]$. The peak reverse deficiency is
+$(\sqrt2-1)/2$ at $a=(2\sqrt2-1)^{-1}$.
+
+Proof. The pure limits have squared joint overlap $a$. Their actual
+retained partial traces are diagonal and share only $0^N$, with
+probabilities one and $a$. Helstrom's formula gives (636.1) and
+Theorem 635.1 gives (636.2) by taking $b=a$. The maximum follows by
+setting $z=(1-a)/(1+a)$ and maximizing $(\sqrt{2z-z^2}-z)/2$.
+
+Equal-prior success is continuous in the half trace distances of the
+labels. Reverse deficiency is also continuous, since triangle and
+contractivity bound its change by the sum of the largest change in a
+coarse label and the largest change in a target label, with the same
+channels available for both experiments. For fixed $N,\ell$ this gives
+the physical limit directly. For moving $N,\ell_N$, choose $h_N>0$
+so that the single-copy physical source and return at exact loss
+$\ell_N$ are each within $N^{-2}$ of their respective pure limits.
+Pointwise convergence at every fixed $\ell_N$ permits this choice.
+Tensor telescoping and retained partial trace contractivity give
+convergence of the decisions and deficiency. The forward channel is
+the actual partial trace throughout. The actual reference and retained source determine the ordinary return.
+The decision experiment uses the source and that return as its two labels. ∎
+

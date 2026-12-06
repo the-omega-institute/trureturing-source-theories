@@ -1,0 +1,53 @@
+## 635. Closed-form comparison with a shared classical outcome
+
+**Theorem 635.1.** Let a binary target experiment be two pure states
+$A,B$ of squared overlap $b$. A coarse classical experiment has mass
+one on a common atom under the first label and mass $a$ there under
+its second label. All other atoms have only second-label mass. A
+channel from the target to the coarse experiment exists exactly when
+$b\le a$. In this case the minimum, over common CPTP maps from the
+coarse experiment back to the target, of the two worst-case half
+trace errors equals
+
+$$
+\varepsilon(a,b)=\frac{\sqrt{(1+a)^2-4ab}-(1-a)}{2(1+a)}.
+\tag{635.1}
+$$
+
+Proof. The effect for the common atom acts as the identity on the
+first pure vector. Its expectation in the second vector is at least
+$b$. Conversely, the first projector plus $(a-b)/(1-b)$ times its
+orthogonal complement implements the common effect when $b<1$.
+The other outcomes can be generated with their normalized prescribed
+second-label probabilities. For $b=1$ feasibility gives $a=1$.
+
+A recovery can be postprocessed to the span of the two pure target
+vectors by a channel fixing both states and resetting its orthogonal
+complement. It therefore suffices to prepare a state $X$ on the common
+atom and another $Z$ on all other atoms. Every recovery has such an
+$X$ and an effective $Z$ obtained by averaging its other outputs.
+The two outputs are $X,aX+(1-a)Z$.
+
+In their two-dimensional span let $p,q$ be the unit Bloch vectors of
+$A,B$, so $p\cdot q=2b-1$. For $X$ with Bloch vector $x$ the first
+error is $|x-p|/2$. The best second error is
+$(|q-ax|-(1-a))/2$. The latter expression is nonnegative since
+$|x|\le1$. Set $D=|q-ap|=\sqrt{(1+a)^2-4ab}$. A common error
+bound $\varepsilon$ implies $D\le 2(1+a)\varepsilon+1-a$ by triangle.
+
+For $0<a<1$, put $w=(D-(1-a))/(1+a)$ and $x=p+w(q-ap)/D$.
+The candidate is in the Bloch ball because
+
+$$
+wD\le\frac{D^2}{1+a}\le2(1+a-2b),
+\qquad
+2(1+a-2b)-\frac{D^2}{1+a}=\frac{(1+a)^2-4b}{1+a}\ge0.
+$$
+
+Here $b\le a$ gives the last inequality and the criterion for the ball
+uses $p\cdot(q-ap)=2b-1-a$. Also $D-aw=1-a+w>0$. Choose $Z$ to
+have the unit Bloch vector $(q-ax)/|q-ax|$. Both errors are then $w/2$.
+For $a=0$ the input distinguishes the labels exactly. For $a=1$ both
+outputs coincide and the midpoint attains the half trace radius
+$\sqrt{1-b}/2$. These agree with (635.1). ∎
+

@@ -1,0 +1,21 @@
+## 637. Provenance and scope of the prescribed-loss family
+
+The bounds cited in §634 follow from §37's physical product-source
+comparison and continuation I Theorem 38.1. Proposition 41.1 gives
+infinitesimal coefficient-four attainment in the same active-block
+architecture. Theorems 634.1 and 635.1 give the prescribed-loss family
+and its exact common-channel comparison. The comparison uses the
+half trace normalization of A. Jenčová, *Comparison of quantum binary
+experiments*, arXiv:1110.4792v2, §§3.1–3.2, Theorems 2 and 4. The
+original version was checked for its deficiency criteria and abelian
+sufficiency scope. The isolated Pro audit `c51098ab-6063-474e-9436-14f171bc7b03` returned
+observed `gpt_6_pro`, effort `pro` and terminal `stop`. It verified
+fixed positive loss tuning, convergence and the shared-atom minimax
+for $b=a$. Its spectral-weight objection uses the eigenbasis of the
+noncommuting source. The directly checked premise of Theorem 37.1
+uses the product basis of the diagonal $Q\otimes\kappa$. The positive
+weights in that basis are given explicitly in §634. Contractivity
+also proves the noncommuting saturation limits on its own. The owner
+checked the extension to $b\le a$ and its endpoint cases. The general ordinary coefficient-six problem and
+the full reference-coherent family of §633 remain open.
+
