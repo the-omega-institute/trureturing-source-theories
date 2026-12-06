@@ -1,0 +1,14 @@
+## 275. An exact Gibbs-spectrum witness for the full pairwise phase-blind relaxation
+
+This append continues §§270–274 at Theory main pin `546a032ad54b7de82ff60011e729a6e6fdb8c9d2`, with read-only main-repository context `90789112339253a9b91369309f6d6429de354358`. Keep the literal jumps, ordinary trace, natural logarithms, physical root odds $(2,16)$ and original deficit of (270.1)–(272.3). Indices are zero-based and target-first. A transition table is called physical only when both tables come from one orthonormal complex frame in $\mathbb C^2\otimes\mathbb C^2$.
+
+For either mode $a$, write $V^w=W$, $V^c=C$ and $q_i^a=\sum_k V^a_{ik}$. The full pairwise phase-blind relaxation considered here is, for both ordered mode choices $a\ne b$ and every $i<j$,
+
+$$
+ (\sqrt{V^a_{ij}}+\sqrt{V^a_{ji}})^2
+ +(q_i^b-q_j^b)^2+(\sqrt{V^b_{ii}}-\sqrt{V^b_{jj}})^2\le1.
+ \tag{275.1}
+$$
+
+This is (270.3) with the loop sum minimized separately for each pair, retaining both oriented transition roots. It does not require a simultaneous assignment of all complex loop phases.
+

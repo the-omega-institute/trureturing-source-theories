@@ -1,0 +1,38 @@
+**theorem 276.1 (physical compatibility at a saturated warm transition).** For an actual common orthonormal complex frame of the two literal jumps, $W_{10}=1$ implies
+
+$$
+ C_{21}=C_{30},\qquad C_{20}=C_{31},\qquad
+ C_{12}=C_{03},\qquad C_{02}=C_{13}.
+ \tag{276.1}
+$$
+
+Proof. The chain $1=|\langle\psi_1,J_w\psi_0\rangle|\le\|J_w\psi_0\|\le1$ forces $\psi_0$ into the initial space of $J_w$ and $\psi_1$ to be its image, up to phase. Rephase to write $\psi_0=|1\rangle\otimes v$ and $\psi_1=|0\rangle\otimes v$ for a unit cold vector $v$. Choose a unit cold vector $w\perp v$. Completeness of this four-dimensional frame gives
+
+$$
+ \psi_k=a_k|0\rangle\otimes w+b_k|1\rangle\otimes w\quad(k=2,3),
+ \qquad
+ U=\begin{pmatrix}a_2&a_3\\b_2&b_3\end{pmatrix}\in U(2).
+ \tag{276.2}
+$$
+
+Let $A=\langle w,ev\rangle$ and $B=\langle v,ew\rangle$. The actual parity sign in $J_c=Z\otimes e$ gives, for $k=2,3$,
+
+$$
+ C_{k0}=|A|^2|b_k|^2,\quad C_{k1}=|A|^2|a_k|^2,\qquad
+ C_{0k}=|B|^2|b_k|^2,\quad C_{1k}=|B|^2|a_k|^2.
+ \tag{276.3}
+$$
+
+The row and column norms of $U$ imply $|a_2|^2=|b_3|^2$ and $|b_2|^2=|a_3|^2$. These give exactly the four equalities (276.1), including the two reverse-transition companions. No real-frame assumption is used. $\square$
+
+In (275.2), $W_{10}=1$ but
+
+$$
+ C_{21}-C_{30}=\frac12-2t=\frac{23}{200},\qquad
+ C_{20}-C_{31}=\frac{23}{200},\qquad
+ C_{12}-C_{03}=C_{02}-C_{13}=0.
+ \tag{276.4}
+$$
+
+Thus $23/200$ is the exact violation of a necessary physical identity, not a negative physical deficit. This obstruction persists after imposing the saturated-pair loop relation (270.7): that pair has $q_0^c=q_1^c=t$ and equal loop squares $t$, so opposite loop amplitudes can satisfy that relation algebraically. Identity (276.1) additionally tests compatibility with the same remaining two frame vectors. No physical realization of the loop data is inferred.
+
