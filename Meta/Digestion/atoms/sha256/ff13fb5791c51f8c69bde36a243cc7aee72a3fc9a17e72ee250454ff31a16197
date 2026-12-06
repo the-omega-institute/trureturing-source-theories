@@ -1,0 +1,37 @@
+**Theorem 84.2 (Optimal information and trace inverse).** The optimal worst-direction information is
+
+$$
+\sup \lambda_{\min}(J)=\frac{E}{\sigma^2\operatorname{tr}K^{-1}},
+$$
+
+attained by the deterministic isotropic information matrix
+$J=(E/(\sigma^2\operatorname{tr}K^{-1}))I_m$.
+The same bound applies pathwise to adaptive realized information,
+and to any expected matrix as it satisfies the identical trace
+bound.
+
+The optimal trace inverse information over positive definite
+realizable matrices is
+
+$$
+\inf \operatorname{tr}J^{-1}
+=\frac{\sigma^2}{E}(\operatorname{tr}K^{-1/2})^2.
+$$
+
+It is attained by
+$J=(E/(\sigma^2\operatorname{tr}K^{-1/2}))K^{1/2}$.
+
+Proof. Since $J\ge\lambda_{\min}(J)I$, the cost constraint
+gives the first inequality and the displayed feasible choice
+attains it. For the second, Hilbert–Schmidt Cauchy–Schwarz gives
+
+$$
+(\operatorname{tr}K^{-1/2})^2
+\le (\operatorname{tr}J^{-1})\operatorname{tr}(K^{-1}J).
+$$
+
+Apply it to the matrices $J^{-1/2}$ and $J^{1/2}K^{-1/2}$;
+their Hilbert–Schmidt product is $\operatorname{tr}K^{-1/2}$.
+The specified positive definite $J$ yields equality and full
+budget.
+

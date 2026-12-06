@@ -1,0 +1,48 @@
+**Theorem 87.1.** For $N\ge m$, the minimax expected squared weighted
+source energy risk over this entire physical eigenmode source
+family, in the original raw fixed-detuning experiment with
+arbitrary sequential real unit mean-zero second factors and
+the fixed first factor $f_D$, is
+
+$$
+\mathcal R_N(t)=\frac{\sigma_t^2}{N}
+       \left(\operatorname{tr}D_t^{-1/2}\right)^2 .
+$$
+
+The bounded coefficient radius-$R$ risk obeys the same constants
+$\frac1{16}\min\{R^2,\mathcal R_N(t)\}$ and
+$\min\{R^2,\mathcal R_N(t)\}$ from the earlier theorem.
+
+Proof. The map $M_tD_t^{-1/2}$ is an isometry of $\mathbb R^m$
+into the actual centered cap Hilbert space $Y$.
+For any unit $g\in Y$, its row $z=M_t^*g$ satisfies
+$z^TD_t^{-1}z\le1$ by this isometry's adjoint contraction.
+Conversely every row $D_t^{1/2}a$ with $\|a\|=1$ is attained
+by the real unit physical second factor $g=M_tD_t^{-1/2}a$.
+The trace-information bound, arbitrary adaptive Gaussian-prior
+lower, anisotropic bounded-prior lower, and unit-frame attaining
+design thus apply with $D_t$ and $\sigma_t$.
+No additional measurement or extracted Laurent coefficient
+is assumed.
+
+Let $s_j$ denote the singular values of $M_0$ and $s_j(t)$
+those of $M_t$, both in decreasing order. The variational
+characterization gives $|s_j(t)-s_j|\le C_0|t|$.
+If $C_0|t|\le a\min_j s_j$ for any fixed $0<a<1$, this yields
+the fully quantitative comparison
+
+$$
+\frac{\sigma_t^2}{N(1+a)^2}\!
+   \left(\sum_j\lambda_j^{-1/2}\right)^2
+\le\mathcal R_N(t)\le
+\frac{\sigma_t^2}{N(1-a)^2}\!
+   \left(\sum_j\lambda_j^{-1/2}\right)^2 .
+$$
+
+All raw noise here remains the physical absolute raw standard
+deviation $\sigma_{\rm raw}$; the only scaling is the known
+detuning rescaling. This theorem treats each fixed finite
+physical source family and its actual finite-detuning readout
+Gram. It leaves uniform detuning sufficiency on the full
+Sobolev truth class and the exponent-$r$ inverse upper open.
+

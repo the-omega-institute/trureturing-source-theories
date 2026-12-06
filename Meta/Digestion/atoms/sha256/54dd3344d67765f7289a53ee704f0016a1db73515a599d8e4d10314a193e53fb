@@ -1,0 +1,47 @@
+## 87. Exact finite-detuning variant of the same finite source family
+
+Work at a fixed admissible nonzero detuning $t$ in the original
+isolated ground interval. For the original normalized raw product
+returns in (77.1), write $\sigma_{\rm raw}>0$ for the native raw
+noise standard deviation. For a real unit centered cap factor $g$,
+the rescaled observation is
+
+$$
+\frac{t Z_t(g)}{\gamma(\Lambda+t)}
+=\langle C h_\theta,g\rangle+e_t(h_\theta,g)
+ +\frac{t\sigma_{\rm raw}}{\gamma(\Lambda+t)}\xi .
+$$
+
+At fixed $t$ the deterministic remainder is a real bounded
+bilinear form in the original source and second factor: the
+deterministic raw linearized measurement is linear in both of
+them and so is the centered residue. The uniform remainder
+bound of (77.1), extended by homogeneity in $g$, gives a
+bounded real linear map $M_t:\mathbb R^m\to Y$ with
+
+$$
+\langle M_t\theta,g\rangle
+=\langle Ch_\theta,g\rangle+e_t(h_\theta,g),
+\qquad \|M_t-M_0\|\le C_0|t|,
+$$
+
+where $M_0\theta=\sum_j\sqrt{\lambda_j}\theta_jg_j$.
+The operator bound follows by duality from
+$\|h_\theta\|_2\le \|w\|_\infty^{1/2}\|\theta\|$.
+It is uniform over the choice of the finite eigenfamily and
+$L$ for the fixed physical instance and window.
+
+Set $D_t=M_t^*M_t$ on $\mathbb R^m$ and
+$\sigma_t=|t|\sigma_{\rm raw}/|\gamma(\Lambda+t)|$.
+The original detuned experiment is equivalent, by the known
+scalar rescaling, to Gaussian rows $\langle M_t\theta,g_i\rangle$
+with independent standard deviation $\sigma_t$.
+For every sufficiently small nonzero $t$ satisfying
+
+$$
+C_0|t|<\min_j\sqrt{\lambda_j},
+$$
+
+$D_t$ is positive definite. More generally the following holds
+at every fixed admissible $t$ for which $D_t>0$.
+

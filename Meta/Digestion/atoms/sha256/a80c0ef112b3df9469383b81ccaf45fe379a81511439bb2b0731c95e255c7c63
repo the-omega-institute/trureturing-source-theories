@@ -1,0 +1,61 @@
+**Theorem 86.1.** For $N\ge m$, unconstrained $\theta\in\mathbb R^m$,
+the exact adaptive minimax squared source energy risk is
+
+$$
+\mathcal R_N=\frac{\sigma^2}{N}
+  \left(\sum_{j=1}^m\lambda_j^{-1/2}\right)^2.
+$$
+
+For $\|\theta\|\le R$, $R>0$, the optimal risk satisfies
+
+$$
+\frac1{16}\min\{R^2,\mathcal R_N\}
+\le \mathcal R_{N,R}\le\min\{R^2,\mathcal R_N\}.
+$$
+
+For $N<m$ the unbounded-coefficient risk is infinite.
+
+Proof. The realized conditional information matrix
+$J=\sigma^{-2}\sum_i z_i z_i^T$ satisfies the same pathwise
+trace bound as in §85, with Gram matrix $D$
+and budget $N$:
+
+$$
+\operatorname{tr}(D^{-1}J)
+=\sigma^{-2}\sum_i\|a_i\|^2\le N/\sigma^2 .
+$$
+
+The Gaussian posterior proof and bounded anisotropic sign-prior
+proof there apply to the full history because the row is the
+same function of the seed and previous observations at each
+parameter. Their lower bounds use only this pathwise trace
+constraint. Below $m$ the rank bound on $J$ gives the infinite
+unbounded minimax risk.
+
+For the exact upper bound when $N\ge m$ we show that
+$J_*=(N/(\sigma^2\operatorname{tr}D^{-1/2}))D^{1/2}$
+is attained using exactly $N$ unit physical probes, rather
+than a fractional allocation of repeated coordinate queries.
+Put $Q=\sigma^2D^{-1/2}J_*D^{-1/2}$, which is positive
+semidefinite of trace $N$. Any $m$-dimensional real
+positive semidefinite $Q$ of trace $N$ has a decomposition
+$Q=\sum_{i=1}^N a_i a_i^T$ with $\|a_i\|=1$ when $N\ge m$.
+To see this, diagonalize $Q$ with eigenvalues $\mu_j$.
+Let $A$ be an $m\times N$ matrix with $AA^T=Q$ and with
+$A^TA$ having the $\mu_j$ and $N-m$ zero eigenvalues,
+obtained by the rectangular spectral square root.
+A real symmetric $N\times N$ matrix of trace $N$ has an
+orthonormal basis of vectors each with quadratic form one.
+Indeed its extreme eigenvalues bracket one and continuity
+along a two-dimensional great circle gives such a unit vector
+(the scalar case is immediate). The compression to its
+orthogonal complement has trace $N-1$, and induction completes
+the basis. Multiplying $A$ by the orthogonal matrix whose
+columns are this basis for $A^TA$ yields columns $a_i$ of norm
+one with unchanged $AA^T=Q$.
+
+For these actual probes the deterministic information is exactly
+$J_*$, and ordinary least squares achieves
+$\operatorname{tr}J_*^{-1}=\mathcal R_N$ at every source.
+Zero estimation provides the other bounded-ball upper.
+

@@ -1,0 +1,49 @@
+**Theorem 85.1 (Unbounded coefficient class).** For loss $\|\widehat\theta-\theta\|^2$, the exact
+minimax risk over all adaptive policies with the declared pathwise
+energy and query bounds, and all estimators, is
+
+$$
+\inf_{\text{policies},\,\widehat\theta}\,
+\sup_{\theta\in\mathbb R^m}
+\mathbf E_\theta\|\widehat\theta-\theta\|^2
+=\frac{\sigma^2}{E}(\operatorname{tr}K^{-1/2})^2 .
+$$
+
+The attaining policy uses the fixed information-optimal design
+of Theorem 84.2, with its smooth physical sources from Theorem 84.1,
+and ordinary least squares. Its Gaussian error covariance is
+$J^{-1}$ independently of $\theta$.
+
+Proof of the adaptive lower bound. Fix a policy and put the proper
+prior $\theta\sim N(0,\tau^2 I_m)$ independent of the seed and noises.
+Condition on the seed and full observed transcript, including the
+stopping time. Given the seed and the observations up to each time,
+the next chosen source and its row are fixed. The likelihood for
+the realized transcript is the product of Gaussian conditional
+densities. The stopping/choice indicators, if written explicitly,
+are constant as functions of theta at the realized transcript.
+Thus completion of the quadratic gives the exact conditional
+posterior covariance
+
+$$
+V=(\tau^{-2}I_m+J)^{-1}.
+$$
+
+The posterior mean minimizes conditional squared risk, so every
+estimator's Bayes risk is at least $\mathbf E\operatorname{tr}V$.
+For every realization, applying the Cauchy–Schwarz inequality of
+Theorem 84.2 to the positive definite $\tau^{-2}I_m+J$ gives
+
+$$
+\operatorname{tr}V
+\ge
+\frac{(\operatorname{tr}K^{-1/2})^2}
+{\tau^{-2}\operatorname{tr}K^{-1}+E/\sigma^2}.
+$$
+
+The worst-case risk dominates the Bayes risk for every proper
+prior, with the prior chosen before the private seed. Taking
+$\tau\to\infty$ proves the exact lower bound uniformly over policies.
+The fixed attaining design also proves that adaptation cannot
+improve the unbounded-coefficient minimax value.
+

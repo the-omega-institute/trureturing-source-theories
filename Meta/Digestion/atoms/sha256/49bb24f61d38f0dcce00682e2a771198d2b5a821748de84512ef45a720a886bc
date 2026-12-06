@@ -1,0 +1,49 @@
+## 84. Exact reciprocal Gaussian design on the physical mixed Schur operator
+
+Use the actual ground-cap mixed-residue map of §§70–83, with the
+fixed physical geometry and source window. Fix $L\ge0$
+and any real orthonormal finite mean-zero physical measurement
+family $g_1,\ldots,g_m$ on $N$. Let $K=K_{L,m}>0$
+be the exact finite Schur Gram matrix of (74.1).
+Each source intervention belongs to the fixed-window domain $h=wf$,
+$f\in H_w$. It is real and smooth, compactly supported in $K^\circ$,
+and kills every source harmonic through $L$.
+Use energy $e(h)=\int_{w>0}|h|^2/w\,dS$.
+In this section $K$ in matrix expressions denotes $K_{L,m}$,
+and $K^\circ$ denotes the interior of the physical source cap.
+Its physical residue vector is $z(h)_j=\langle Ch,g_j\rangle$.
+Theorem 74.1 gives
+$e(h)\ge z(h)^TK^{-1}z(h)$, with a smooth real supported attaining
+source for every $z\in\mathbb R^m$.
+
+Define the reciprocal finite-dimensional Gaussian calibration
+experiment as follows. An unknown coefficient vector $\theta\in
+\mathbb R^m$ determines the mean-zero physical second factor
+$g_\theta=\sum_j\theta_jg_j$. Its centered mixed bilinear datum
+against $h$ is exactly $\langle Ch,g_\theta\rangle=z(h)^T\theta$.
+The experiment supplies one noisy residue scalar
+$Y_i=z(h_i)^T\theta+\sigma\xi_i$, $\xi_i$ independent standard
+real Gaussian, $\sigma>0$. It is the reciprocal linear experiment
+for the ground residue channel. In the original raw detuned
+Calderon experiment the finite-$t$ remainder in (77.1) is present;
+the present theorem concerns the reciprocal residue model specified
+here. The calibration coefficient vector parametrizes a linear
+response and is not required to have unit norm. The individual basis
+functions $g_j$ remain physical unit factors.
+
+A measurable parameter-independent policy may select interventions
+using all past returns and a private random seed independent of
+$\theta,\xi$. It stops by a fixed
+finite query bound, at least $m$, and has a pathwise energy budget
+$\sum_i e(h_i)\le E$ with $E>0$. The unknown coefficient is fixed
+before the seed. For any transcript let
+
+$$
+J=\sigma^{-2}\sum_i z(h_i)z(h_i)^T .
+$$
+
+This is the accumulated conditional Gaussian information matrix.
+It is an ordinary Fisher information matrix for a fixed design.
+An adaptive experiment's unconditional Fisher is the corresponding
+expectation when differentiation is justified.
+

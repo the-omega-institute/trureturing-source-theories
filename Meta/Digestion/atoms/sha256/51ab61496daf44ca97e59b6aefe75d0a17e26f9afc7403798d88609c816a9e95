@@ -1,0 +1,26 @@
+**Corollary 86.2.** Select the eigenvectors with indices from
+$m$ through $2m-1$ in the decreasing eigenvalue sequence of
+the full $K_L$. The analytic Schur spectrum theorem of
+§82 gives $\lambda_j\le Ce^{-c m^{1/d}}$
+on this chosen finite physical subspace. Consequently every
+adaptive policy using at most $N$ allowed centered product
+readings, with $N\ge m$, incurs bounded-ball risk at least
+
+$$
+\frac{1}{16}\min\{R^2,\,C^{-1}\sigma^2
+m^2 e^{c m^{1/d}}/N\}.
+$$
+
+The entire source family consists of smooth, mean-zero, fixed
+window sources, its radius is the weighted source energy
+norm, and the alternative law is chosen before the policy's
+private seed. Each finite-dimensional family also has a finite
+Sobolev embedding constant
+$B_{r,L,G}=\sup_{\|\theta\|=1}\|h_\theta\|_{H^r(\Sigma)}$.
+Thus the original physical smooth Sobolev radius-$M$ class
+contains this family with $R=M/B_{r,L,G}$, with the same
+energy-distance risk lower on that subfamily. No uniform bound
+on $B_{r,L,G}$ as the eigenmode block moves to high index is
+claimed. The matching logarithmic inverse upper remains open. Section 87
+handles the actual raw risk on each fixed finite-dimensional family.
+
