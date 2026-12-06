@@ -1,0 +1,49 @@
+## 361. Independent arithmetic replay and exact remaining scope
+
+The captured supplied checker exits zero natively: 367 physical cases,
+1,056 original generator-mode comparisons, four block mixtures, eight
+faithful smoothing cases and nine 450-digit cases. An independent
+implementation imports none of it and verifies 1,204 physical class
+cases including all 64 four-mode sign systems, 4,712 original
+Gibbs-sandwiched per-mode traces at a nonunit homogeneous mass, 512
+ordered Wick words for every three-mode sign system, 1,204 genuine
+signed equilibrium projections, 144 arbitrary-state
+retained contractions with all removed positions, three rotated physical
+block mixtures, and 12 smoothing moduli. Its maximum scaled double
+identity residual is below $2.1\times10^{-15}$, with no finite-bound
+violation. Twelve further 550-digit spectral-projector cases at
+$\beta=600$ include zero and vanishing spectral odds, branch masses
+$e^{-1.7\beta}$, nearly exhausted anchors, critical ratios,
+$p=7$, and $p=2\pm e^{-\beta/10}$. At $p=2,t=\beta/2$,
+$\epsilon/a\approx1/600$, consistent with the essential prefactor.
+These finite diagnostics accompany the analytic proof. No Lean/kernel
+or official acceptance is claimed.
+
+The new result controls an actual signed physical conditional remainder
+outside the orthogonal-label mechanism: nonorthogonal anchors and a
+nonzero self-jump coherence are explicitly compensated. It does not
+prove that arbitrary nonpositive states have this spectral-pair,
+block-mixture, or controlled smoothing representation. In particular,
+low spectral vectors with both occupations, general cross-block
+coherences, and unrestricted multiple-removed-mode perturbations remain
+uncontrolled at scale $a$. No positive-definite physical counterexample
+to Wu, no non-Gibbs nonpositive witness in the enlarged class, and no
+general zero-ratio $t/\beta\to0$ result is supplied.
+
+The original quantifiers remain broader: Remark 3.15 supposes (3.54)
+at every finite cap $\beta\ge0$ (with $\alpha_s^*(0)=1/2$),
+for every finite signed-spin system, every allowed tuple
+$1\le\mu_j^4\le e^\beta$, every commutation-sign system, every
+$1<s<\infty$, and every positive invertible observable, with the
+original full entropy and energized generator. This is its stated
+sufficient condition for Conjecture 3.14, which asks for
+$\|\Phi_\tau\|_{p\to r}\le1$ exactly when
+$e^{-2\tau}\le B_p(\beta)/B_r(\beta)$ for a $q$-Araki--Woods system
+with $-1<q<1$ and bounded $A$,
+$\beta=\log\|A\|$, and $1<p\le r<\infty$. The paper already proves
+crossing $2$, the tracial case, the sharp $2$-LSI/Gross curve and the
+one-qubit sharp $p$-inequality. The outstanding positive-temperature
+same-side sufficiency, $1<p<r<2$ or $2<p<r<\infty$, is not proved by
+this restricted asymptotic continuation. Main-library ancillary and
+conditional refutations do not refute these original quantifiers.
+

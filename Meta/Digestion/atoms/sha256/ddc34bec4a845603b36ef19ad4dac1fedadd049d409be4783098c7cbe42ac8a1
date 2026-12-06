@@ -1,0 +1,55 @@
+## 359. Physical block mixtures, strict class comparison, and nonpositive consequence
+
+Let $F_r$ be mutually orthogonal subspaces of the actual retained Hilbert
+space and let $\sigma_r$ be normalized states (356.6) on $S\otimes F_r$,
+with possibly different $\pi_r$. For probabilities $\omega_r$, put
+$\rho=D_W\otimes\sum_r\omega_r\sigma_r$. Removed jumps preserve these
+blocks. Exact direct-sum powers and cancellation of the common block
+entropy $H(\omega)$ give
+$$
+E_S(\rho)=\sum_r\omega_r E_S(D_W\otimes\sigma_r),\quad
+K_S(\rho)=\sum_r\omega_r K_S(D_W\otimes\sigma_r),\quad
+\mathfrak R_S(\rho)\ge\sum_r\omega_r\delta_{\pi_r}-\epsilon.
+\tag{359.1}
+$$
+Retained jumps need not preserve these blocks: their contraction is
+applied to the whole mixture. Under the scalar coefficient condition
+the right side is at least $-\epsilon$; if every pair is thermal use
+$-\epsilon_{\rm th}$. The actual Gibbs product is included by taking
+rank-one retained blocks at its own eigenvectors and weights, $v=u$,
+$w=0$, and $\pi=d_t$. It has $\Delta=\mathfrak R_S=0$.
+
+For one removed mode, every thermal lift in §347 is included by taking
+$v$ parallel to $u$ and combining its orthogonal decreasing branches
+into $w$. Every such old lift has diagonal removed marginal, as does
+every orthogonal physical mixture. A strict new physical example uses
+one retained qubit, all CAR signs, $\pi=d_t$, and
+$$
+u=|1\rangle,\quad w=\sqrt r|0\rangle,\quad
+v=\sqrt{1-r}[\cos\phi|1\rangle+e^{i\chi}\sin\phi|0\rangle],
+\quad 0<r<1,\quad0<\phi<\pi/2.
+\tag{359.2}
+$$
+Its removed coherence $\pi_1\langle v,w\rangle$ is nonzero, so it
+cannot belong to that old class or its mixtures in this same physical
+gauge. For example $p=3$, $t=\beta/5$ is exactly positive and strictly
+subcritical. All three parameters may vary arbitrarily with $\beta$.
+This establishes strict enlargement of the single-removed-mode thermal
+subclass. It does not assert inclusion of the old arbitrary-odds or
+multiple-removed-mode classes, or a nonpositive full deficit for (359.2).
+
+If a state in this new class or its mixtures ACTUALLY has $\Delta\le0$,
+then under (358.1), using the same actual cap and coefficient,
+$$
+\Delta_R(D_W\otimes B)=\Delta-\mathfrak R_S\le\epsilon=o(a)
+\tag{359.3}
+$$
+(or the weighted retained marginal for mixtures). This is the class
+version of (343.5). A fixed finite sequence of removals telescopes if
+each actual intermediate marginal has this representation and the
+stated positive-ratio hypotheses. Their errors sum to $o(a)$; the
+representation is not inferred from the slow $o(A)$ spectral-tail
+theorem. Selection of the occupied retained cold line additionally
+requires the retained critical lower-temperature assumption of
+§§320--322. General retained schedules are not settled here.
+

@@ -1,0 +1,14 @@
+## 357. Finite quantitative field/conditional-entropy compensation
+
+Let $E_t(\pi)$ be the one-mode energy of $\operatorname{diag}\pi$, and set
+$$
+\begin{gathered}
+\delta_\pi=E_t(\pi)-\alpha D(\pi\Vert d_t),\quad
+b_t=q^\theta+q^{1-\theta},\quad
+\kappa_t=\frac{1-q-b_t}{1+q},\\
+\lambda=\frac\beta g\kappa_t-t,\quad
+\nu=\frac{3\beta}{4g},\quad
+\epsilon=\alpha\log(1+e^{-\lambda}+e^{-\nu}).
+\end{gathered}\tag{357.1}
+$$
+

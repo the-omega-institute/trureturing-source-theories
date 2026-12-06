@@ -1,0 +1,48 @@
+## 360. Positive invertible physical inputs with an explicit modulus
+
+For a state above and its actual full Gibbs reference $D$, let
+$\rho_\delta=(1-\delta)\rho+\delta D$, $0<\delta\le1/2$.
+It is faithful, still has its exact warm product, and
+$X_\delta=D^{-\theta/2}\rho_\delta^\theta D^{-\theta/2}>0$
+is an original input with $T=1$. Put $d=2\dim\mathcal H_F$ and
+$$
+\eta_\delta=c_p[\delta+4d\delta^{\mu_p}]
+ +\alpha[2h_2(\delta)+2\delta\log d+t\delta].
+\tag{360.1}
+$$
+Then
+$$
+\mathfrak R_S(\rho_\delta)\ge\delta_\pi-\epsilon-\eta_\delta,
+\tag{360.2}
+$$
+with weighted $\delta_\pi$ for block mixtures and $\epsilon_{\rm th}$
+when the thermal refinement applies.
+
+Proof. For positive contractions $A,B$ and $0<r<1$,
+$\|A^r-B^r\|_{\rm op}\le\|A-B\|_{\rm op}^r$: if
+$A\le B+hI$, operator monotonicity and scalar subadditivity imply
+$A^r\le(B+hI)^r\le B^r+h^rI$, and interchange $A,B$.
+The $S,F$ factors differ in operator norm by at most $\delta$.
+Adding and subtracting one factor in each mixed trace of (356.3), using
+$|\operatorname{Tr}C|\le d\|C\|_{\rm op}$ and
+$q^\theta+q^{1-\theta}\le2$, gives
+$|E_S(\rho_\delta)-E_S(\rho)|\le c_p[\delta+4d\delta^{\mu_p}]$.
+The occupation changes by at most $\delta$. Concavity and the mixing
+upper bound imply
+$|S((1-\delta)A+\delta B)-S(A)|\le h_2(\delta)+\delta\log d$.
+Applying this to both state and retained marginal in the conditional
+entropy formula gives the remaining bracket in (360.1). Subtract
+these two moduli from (357.2), and use $H_R(\rho_\delta)\ge0$ directly.
+No convexity of the conditional difference is assumed. $\square$
+
+Under (358.1), the additional sufficient smoothing condition
+$\delta^{\mu_I}=o(a)$ implies $\eta_\delta=o(a)$; for example take
+$\delta=a^{2/\mu_I}$ eventually. Indeed
+$\delta\log(1/\delta)=o(\delta^{\mu_I})$, $\alpha=O(1/\beta)$ and
+$t\le\beta$. Thus the same actual-nonpositive implication holds for
+these faithful inputs with error $\epsilon+\eta_\delta=o(a)$.
+This extra rate concerns the optional smoothing only. The original
+branch parameters still have arbitrary relative rates. The Gibbs
+marginal has zero removed coherence, so smoothing multiplies the
+coherence in (359.2) by $1-\delta$ and preserves its strict comparison.
+

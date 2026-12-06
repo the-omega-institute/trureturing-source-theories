@@ -1,0 +1,97 @@
+**Theorem 357.1.** If $q\le1/8$ and $\lambda\ge4\log3$, every state
+(356.6) satisfies
+$$
+E_S(\rho)-\alpha K_S(\rho)\ge\delta_\pi-\epsilon,
+\qquad \mathfrak R_S(\rho)\ge\delta_\pi-\epsilon.
+\tag{357.2}
+$$
+If also $\alpha\le c_pg_p(t)/t$, then $\delta_\pi\ge0$.
+
+Proof. The warm mixed-trace factor is one, since its sign unitary
+commutes with $D_W$. The four compressed entries of $e\otimes I_F$ are
+$0,\langle u,v\rangle,0,\langle w,v\rangle$. Therefore, exactly,
+$$
+M=\pi_0^{1-\theta}\pi_1^\theta|\langle u,v\rangle|^2
+ +\pi_1|\langle w,v\rangle|^2,\quad
+M'=\pi_0^\theta\pi_1^{1-\theta}|\langle u,v\rangle|^2
+ +\pi_1|\langle w,v\rangle|^2.
+\tag{357.3}
+$$
+The last self-jump term is retained with its negative energy sign. Define
+$$
+C_\pi=\frac{q^\theta\pi_0^{1-\theta}\pi_1^\theta
+ +q^{1-\theta}\pi_0^\theta\pi_1^{1-\theta}}{1+q},\quad
+v_t=\frac{1-q}{1+q}.
+$$
+The empty occupation is $\pi_0+z$, giving the exact energy identity
+$$
+E_S=E_t(\pi)+c_p\left[
+v_tz+C_\pi(1-|\langle u,v\rangle|^2)
+-\frac{b_t}{1+q}\pi_1|\langle w,v\rangle|^2\right].
+\tag{357.4}
+$$
+For $v\ne0$ put $x=\pi_0(1-|\langle u,v/\|v\|\rangle|^2)$, and for
+$v=0$ put $x=0$. Then $x,z\ge0$, $x+z\le1$,
+$\pi_1|\langle w,v\rangle|^2\le z(1-z/\pi_1)\le z$. For positive
+$\pi_0$ and nonzero $v$,
+$$
+1-|\langle u,v\rangle|^2
+=z/\pi_1+(1-z/\pi_1)x/\pi_0,
+$$
+so
+$$
+E_S\ge E_t(\pi)+c_p\kappa_tz
+ +c_p(C_\pi/\pi_0)(1-z/\pi_1)x.
+\tag{357.5}
+$$
+The endpoint cases follow directly from (357.4), with zero $x$ term.
+For $z\le1/4$, (356.5) gives $\pi_1\ge4/5$ and
+$$
+\frac{C_\pi}{\pi_0}
+=\frac{(q\pi_1/\pi_0)^\theta+(q\pi_1/\pi_0)^{1-\theta}}{1+q}
+\ge\frac{8\sqrt2}{9},\qquad 1-z/\pi_1\ge11/16.
+$$
+Since $11\sqrt2/18>3/4$, this proves
+$$
+E_S\ge E_t(\pi)+c_p\kappa_tz+(3c_p/4)x
+\quad(z\le1/4).
+\tag{357.6}
+$$
+
+There is also an exact entropy identity, including all Gibbs constants:
+$$
+K_S=-H(\pi)+S(B)+t(\pi_0+z)+\log(1+q)
+   =D(\pi\Vert d_t)+tz+S(B).
+\tag{357.7}
+$$
+For $v\ne0$, split
+$B=A+\pi_1ww^*$, $A=\pi_0uu^*+(\pi_1-z)\widehat v\widehat v^*$.
+The trace of $A$ is $1-z$. Pinching its normalization in the plane of
+$u,v$, with first basis vector $\widehat v$, gives diagonal probabilities
+$(1-z-x)/(1-z),x/(1-z)$. Pinching increases entropy, and the
+entropy-of-mixing upper bound then gives
+$$
+S(B)\le h_2(z)+(1-z)h_2(x/(1-z))=H(1-z-x,z,x).
+\tag{357.8}
+$$
+At $v=0$ or $\pi_0=0$ the anchor is pure and $x=0$; mixing proves the
+same bound. Zero-weight cases are continuous. Always $\operatorname{rank}B
+\le3$, hence $S(B)\le\log3$.
+
+For $z\le1/4$, (357.6)--(357.8) give
+$$
+E_S-\alpha K_S\ge\delta_\pi+\alpha
+[\lambda z+\nu x-H(1-z-x,z,x)]\ge\delta_\pi-\epsilon.
+\tag{357.9}
+$$
+The last inequality is the exact Gibbs variational identity with
+$r=(1,e^{-\lambda},e^{-\nu})/(1+e^{-\lambda}+e^{-\nu})$; the bracket
+equals $D((1-z-x,z,x)\Vert r)-\log(1+e^{-\lambda}+e^{-\nu})$.
+For $z>1/4$, (357.5), (357.7) and $S(B)\le\log3$ instead give
+$E_S-\alpha K_S\ge\delta_\pi+\alpha(\lambda z-\log3)\ge\delta_\pi$.
+Add $H_R\ge0$ to prove the remainder estimate. Wu's proved qubit theorem
+with $h=t/2$, interchanging the qubit basis, gives
+$E_t(\pi)\ge(c_pg_p(t)/t)D(\pi\Vert d_t)$. Indeed
+$g_p(t)=2\sinh(\theta t/2)\sinh((1-\theta)t/2)/\sinh(t/2)$, so this
+is the original coefficient. Continuity covers $\pi_0=0$. $\square$
+
