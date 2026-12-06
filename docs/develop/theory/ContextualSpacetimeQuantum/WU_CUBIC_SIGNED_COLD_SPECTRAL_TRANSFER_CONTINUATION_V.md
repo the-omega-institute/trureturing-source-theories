@@ -757,7 +757,7 @@ The source convention is Wu's arXiv v1, equations (3.54)–(3.55), and the same 
 
 The sign of the warm relative entropy in (309.2) is reversed. The last paragraph of that proof must use $S(\widetilde\rho_W)-S(\rho)=H(\rho)-D(\widetilde\rho_W\Vert D_W)$. The same correction is required in the derivation of the displayed lower bound in Theorem 310.1. The complete thermal entropy concavity and finite-temperature modified log-Sobolev theorem have their original proofs. The strict one-mode cold entropy comparison also retains its proof. This section gives the corrected many-mode comparison and proves the strict positivity asserted in Theorem 310.1.
 
-The sign is visible already with one warm qubit at inverse temperature zero and one cold qubit. For $\rho=\operatorname{diag}(9/10,1/10)\otimes I/2$, both signs give $Q_1=0$. The right side of (309.2) would be $\tfrac95\log 9-2\log 10>0$, as follows from $9^9>10^{10}$. This state satisfies all faithfulness hypotheses.
+The sign is visible already with one warm qubit at inverse temperature zero and one cold qubit. For $\rho=\operatorname{diag}(9/10,1/10)\otimes I/2$, both signs give $Q_1=0$. The right side of (309.2) would be $\log 2+\tfrac95\log 9-2\log 10>0$, as follows from $9^9>50^5$. This state satisfies all faithfulness hypotheses.
 
 **Lemma 311.1 (corrected signed cold comparison).** For faithful $\rho$ let
 $$
