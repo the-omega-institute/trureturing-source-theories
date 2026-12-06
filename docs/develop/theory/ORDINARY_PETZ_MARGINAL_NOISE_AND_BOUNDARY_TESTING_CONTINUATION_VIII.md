@@ -2415,3 +2415,245 @@ $1-r<2p$ and the unrestricted ordinary coefficient-six problem
 remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 642. The sharp limit over the full faithful reference-coherence family
+
+Keep the original physical matrices and the schedule of (638.1). Write
+$b_h=\sqrt{\tau/(1-\tau)}$, $g=1-r$, and $S=\sigma/(1-\tau)$.
+In this section, replace $g\ge 2p$ by the exact reference positivity
+condition
+$$
+g>pk^2r^2.
+$$
+
+Indeed, conjugating $S$ by $\operatorname{diag}(A^{-1/2},A^{-1/2})$
+gives diagonal blocks $I+rX,b_h^2I$ and cross block $b_h t r kX$.
+On the two eigenspaces of $X$ the relative lower Schur eigenvalues are
+$1-pk^2r^2/(1+r)$ and $1-pk^2r^2/g$. The source still has the exact
+condition $k+|rz/s|<1$, and the retained marginals are still the physical
+$P,Q$ of (626.2). All loss and distance conventions are those of §638.
+
+**Theorem 642.1 (Sharp uniform four on the faithful family).** Over
+the physical two-qubit family of §638 with the exact positivity
+conditions above, the uniform limiting supremum of $N^2/\Delta$ as
+$a,p\downarrow0$ is $4$. The physical loss is positive throughout the
+family for sufficiently small $a,p$. Both source and reference
+relative Schur eigenvalues may tend to zero at arbitrary rates.
+
+The proof uses the spectral data of the actual reference logarithm and
+the actual square-root columns. The relevant transition compares $k$
+to $b_h$. The following two estimates cover this transition.
+
+## 643. Loss and return when the coherence is comparable to the reference weight
+
+**Lemma 643.1.** For each fixed finite $M$, over faithful members with
+$k\le M b_h$, the score tends uniformly to zero as $a,p\downarrow0$.
+
+The block Young inequality gives
+$$
+S\le\operatorname{diag}
+\left(B+\epsilon^{-1}CA^{-1}C^*,\ b_h^2(1+\epsilon)A\right)
+\qquad(\epsilon>0).
+$$
+
+Here $CA^{-1}C^*=pk^2r^2 A$. Take $\epsilon=pkr$,
+$\theta=kr$, and $B'=A+eX/(1+\theta)$. The upper block is
+$(1+\theta)B'$. Operator monotonicity of log and exact cancellation of
+the retained terms as in (628.2) give
+$$
+\Delta\ge D(\rho\Vert P\otimes A)+pD(A\Vert B')
+          -p\log(1+\theta)-s^2\log(1+\epsilon).
+$$
+
+Equations (629.4) and (630.2) bound the first term by
+$pe^2 z^2 L_p/4$ from below. Equation (626.3) at $z=0$ bounds the second
+by $pe^2L_a/[2(1+\theta)^2]$ from below. Here $L_p=\log(1/p)$ and
+$L_a=\log((1-a)/a)/(1-2a)$. The two negative terms cost at most
+$2pkr$, and $kr/e^2\le M b_h/e^2=O_M(t^6e^4)$. Hence
+$\Delta\ge cpe^2(z^2L_p+L_a)$ eventually, for an absolute $c>0$.
+
+Put $S_d=\operatorname{diag}(B,b_h^2 A)$ and let $J_1$ be the
+lower-block inclusion. The lower column difference
+$E_1=(\sqrt S-\sqrt{S_d})J_1/b_h$ satisfies the exact Sylvester equation
+$$
+\sqrt S\,E_1+E_1 b_h\sqrt A=\binom{C}{0}.
+$$
+
+Let $A u_j=a_j u_j$ for $j=0,1$, with $a_0=a$. Thus
+$E_1u_j=(\sqrt S+b_h\sqrt{a_j}I)^{-1}(Cu_j,0)^T$. For $j=1$ the
+inverse bound immediately gives $O(te k/b_h)$. For $j=0$ the vector
+$Cu_0$ is proportional to $u_1$. Let $v_h,v_l$ be the two unit
+eigenvectors of $B$, with eigenvalues $x_h,x_l$ in decreasing order.
+Since $x_l\le a$ and $x_h\ge1-a$, the eigenvector equation gives
+$|\langle v_l,u_1\rangle|\le 2e$. The resulting low component in the
+inverse is bounded by $2e/(b_h\sqrt a)\le2/b_h$ before multiplying by
+$te k$. For the high component, the spectral projection $\Pi$ of $S$
+onto eigenvalues at most $1/2$ satisfies
+$$
+\|\Pi(v_h,0)^T\|\le4\|(S-x_h I)(v_h,0)^T\|\le4b_hte k.
+$$
+
+The indicated inverse applied to $(v_h,0)^T$ therefore has norm at
+most $\sqrt2+4te k/\sqrt a$. This proves
+$\|E_1\|_{\rm HS}=O(te k/b_h)=O_M(te)$ through arbitrary reference
+Schur collapse. Hölder continuity on the upper root column gives
+$p\|E_0\|_{\rm HS}^2\le C p b_hte k=o(pe^2)$. The unit amplitude
+comparison in §639 gives $N\le C_Mte(1+|z|)$. Combining the estimates
+proves the lemma.
+
+## 644. The two spectral contributions to the cross logarithm
+
+**Lemma 644.1.** Along every faithful sequence with $r\ge1/2$ and
+$L=k/b_h\to\infty$, as $a,p\downarrow0$,
+$$
+\Delta\ge(1-o(1))H+(1-o(1))\Delta_d ,
+$$
+where $H$ and $\Delta_d$ are as in §639. The errors are uniform in
+the two Schur gaps.
+
+Write $J=b_hC$, $D_0(u)=b_h^2 A+uI$,
+$K_u=J^*(B+uI)^{-1}J$, $D(u)=D_0(u)-K_u$,
+$T_u=(B+uI)^{-1}J$ and $R_u=D(u)^{-1}-D_0(u)^{-1}$. Then
+$H=s^2\int_0^\infty\operatorname{Tr}(A R_u)\,du$. The upper
+diagonal inverse correction is positive and the cross inverse is
+$-T_uD(u)^{-1}$. The physical loss is consequently bounded below by
+$\Delta_d+H$ minus the integral of
+$2|\operatorname{Tr}(\rho_{10}T_uD(u)^{-1})|$.
+
+Split the cross inverse into $T_uR_u+T_uD_0(u)^{-1}$. The norm bounds
+$$
+\|A^{-1/2}\rho_{10}A^{-1/2}\|\le ts,\qquad
+A^{1/2}(B+uI)^{-1}A^{1/2}\le I/g,qquad
+A^{-1/2} J A^{-1/2}=b_h t r k X
+$$
+give
+$$
+2|\operatorname{Tr}(\rho_{10}T_uR_u)|
+\le\frac{2p b_h r k}{s g}\,s^2\operatorname{Tr}(A R_u).
+$$
+
+Reference positivity and $r\ge1/2$ bound the prefactor by $C/L$.
+
+For the second term expand in $v_i$ for $B$ and $u_j$ for $A$.
+Put $y_j=b_h^2 a_j$ and write $J_{ij}=\langle v_i,J u_j\rangle$,
+$\rho_{ji}=\langle u_j,\rho_{10}v_i\rangle$. Let
+$$
+I_\nu(x,y)=\int_0^\infty\frac{du}{(x+u)(y+u)^\nu}
+\qquad(\nu=1,2).
+$$
+
+The linear cross integral is bounded by
+$2\sum_{i,j}|\rho_{ji}J_{ij}|I_1(x_i,y_j)$. Since
+$R_u\ge D_0(u)^{-1}K_u D_0(u)^{-1}$ by the positive inverse
+expansion, independently
+$$
+H\ge s^2\sum_{i,j} a_j |J_{ij}|^2 I_2(x_i,y_j).
+$$
+
+The high top eigenvalue $x_h\ge3/4$. Its two cross terms cost
+$O(b_h pe k(1+|\log b_h|+|\log a|))=o(pe^2)$, by the logarithmic
+divided difference, $\|\rho_{10}\|_1\le3t$, and $e\asymp\sqrt a$
+on this domain. For the low top eigenvector its coordinate moduli are
+comparable to $1,e$ by the eigenvector equation. Also $|z|\le2$.
+Thus for $j=0,1$,
+$$
+\frac{2|\rho_{jl}|y_j}{s^2 a_j|J_{lj}|}\le C/L,
+\qquad \frac{2|\rho_{jl}J_{lj}|}{y_j}\le CpaL.
+$$
+
+These follow from $|J_{l0}|\asymp b_htak$,
+$|J_{l1}|\asymp b_ht\sqrt a k$, $|\rho_{0l}|\le Cta$ and
+$|\rho_{1l}|\le Ct\sqrt a$.
+
+Write $q=x/y$, $I_1=y^{-1}A_1(q)$, $I_2=y^{-2}A_2(q)$.
+Here $A_1(q)=\log(q)/(q-1)$ with its continuous value at one, and
+$A_2(q)=\int_0^\infty [(q+v)(1+v)^2]^{-1}dv$. For $q\le1$ the
+$[0,1]$ part of $A_1$ is at most $2 A_2$, its tail is at most
+one, and $A_2\ge\log(2)/4$. For $q\ge1$ the bound
+$A_2\ge1/[4(q+1)]$ gives $A_1/A_2\le C(1+\log q)$.
+
+For each low pair with $q\le\exp(\sqrt L)$, its cross term is at
+most $C(1+\sqrt L)/L$ times its nonnegative lower contribution to
+$H$. When $q>\exp(\sqrt L)$, use
+$A_1(q)\le2\sqrt L\exp(-\sqrt L)$ for large $L$. The absolute
+cost is then at most $Cpa L^{3/2}\exp(-\sqrt L)=o(pe^2)$.
+Together the estimates bound the cross integral by
+$o(H)+o(pe^2)$. The lower bound in (626.3) proves the lemma.
+
+## 645. Uniform conclusion and attained sharpness
+
+Put $K=\sqrt S\operatorname{diag}(I,b_h^{-1}I)$ and
+$K_d=\operatorname{diag}(\sqrt B,\sqrt A)$. Since
+$K^*K=\begin{pmatrix} B&C\\ C^*&A\end{pmatrix}$,
+$\operatorname{Tr}[(P\otimes I)K^*K]=1$ by
+$\operatorname{Tr}A=\operatorname{Tr}B=1$ and $\operatorname{Tr}C=0$.
+The same holds for $K_d$. The two matrices
+$K\sqrt{P\otimes I}$ and $K_d\sqrt{P\otimes I}$ are unit
+Hilbert–Schmidt amplitudes with row states $Y,Y_d$.
+The column differences $E_0,E_1$ of $K-K_d$ are multiplied
+with Hilbert–Schmidt factors $\sqrt p,s$ by the two row blocks of
+$\sqrt{P\otimes I}$. The full trace-norm distance of the row states is
+at most twice their amplitude distance. Thus
+$$
+N\le N_d+2\sqrt p\,\|E_0\|_{\rm HS}+2s\,\|E_1\|_{\rm HS}
+\le2\sqrt H+o(\sqrt{\Delta_d}).
+$$
+
+The last inequality uses (626.3), the upper-column root bound
+$p\|E_0\|_{\rm HS}^2/\Delta_d\le Cb_h t/e$ and the actual
+lower-column spectral Jensen bound $s^2\|E_1\|_{\rm HS}^2\le H$
+from §639. The former uses only the norm of the cross block. The
+latter uses the two unit Hilbert–Schmidt columns and the lower diagonal
+of $S$. Both are uniform in the relative reference Schur gap.
+Weighted Cauchy–Schwarz and Lemma 644.1 give the upper bound $4$ in
+the limit when $r\ge1/2$ and $k/b_h\to\infty$.
+
+Every sequence has a subsequence with $r\le1/2$, with $k/b_h$ bounded,
+or with $r\ge1/2$ and $k/b_h\to\infty$. Applying this to any sequence
+of putative violations proves the uniform bound. The same selection
+proves eventual strict positivity of the loss from the positive
+bounds in Theorem 638.1 and Lemmas 643.1 and 644.1. The actual sequence
+of Theorem 640.1 attains $4$. This proves Theorem 642.1.
+
+The finite native replay checks the actual four-dimensional matrices
+at 700 decimal digits, including coherent corners with positive
+relative Schur eigenvalues as small as $10^{-65}$, with $k/b_h$
+running from $1$ to $10^{45}$. The analytic estimates establish the
+uniform conclusion. The unrestricted ordinary-Petz coefficient-six
+question remains open.
+
+## 646. A lower-logarithm obstruction in the same physical family
+
+**Proposition 646.1.** There are faithful paths in Theorem 642.1 along
+which $\Delta/H\to0$ and $N^2/\Delta\to0$.
+
+Fix small $a,p$ first and put $k=b_h(r)/(rs)$ and
+$w=rz/s=1-2k$. The function $1-r-p b_h(r)^2/s^2$ decreases strictly
+and has one root $r_*$ in $(0,1)$. With $r$ just below that root both
+states are faithful. At the root the reference has a simple zero
+eigenvalue with normalized physical eigenvector
+$$
+v=\frac{(s A^{-1/2}u_-,t A^{-1/2}u_-)^T}{\sqrt M},
+\qquad Xu_-=-u_-,\qquad M=\langle u_-,A^{-1}u_-\rangle ,
+$$
+where $\|u_-\|=1$. This follows from the negative-$X$ block after
+the congruence of §642. The whitened source cross entry on that channel
+is $ts(k-w)=ts(3k-1)$. Consequently the physical source mass on $v$
+is $6k_*ps^2/M$, while the weighted lower-block mass of $v$ for $H$
+is $ps^2/M$. The other reference eigenvalues stay positive at fixed
+$a,p$. Dividing both logarithmic expressions by
+$-\log\lambda_{\min}(S)$ gives $\Delta/H\to6k_*$ as
+$r\uparrow r_*$. For $a=p\downarrow0$, one has $r_*\to1$ and
+$k_*\to0$. Choose $r<r_*$ in each row sufficiently close to realize
+the ratio limit along the diagonal sequence. The resulting
+$k/b_h=1/(rs)\to1$, so Lemma 643.1 gives the second limit.
+
+Independent GPT Pro reviewed the two physical spectral channels,
+moving-scale comparison and bounded-$k/b_h$ proof. An independent
+Codex replay checked the loss and actual return estimates in the
+bounded-$k/b_h$ region against the pinned source. The present proof
+retains the exact dependent statements (626.3), (628.2),
+(629.4)–(630.2), Theorems 638.1 and 640.1, and the unit-amplitude
+estimates in §639.
+
+## 追加锚（本行以下为增补区）

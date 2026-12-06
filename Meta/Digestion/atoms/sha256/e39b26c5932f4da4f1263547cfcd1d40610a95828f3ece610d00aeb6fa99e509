@@ -1,0 +1,11 @@
+**Theorem 642.1 (Sharp uniform four on the faithful family).** Over
+the physical two-qubit family of §638 with the exact positivity
+conditions above, the uniform limiting supremum of $N^2/\Delta$ as
+$a,p\downarrow0$ is $4$. The physical loss is positive throughout the
+family for sufficiently small $a,p$. Both source and reference
+relative Schur eigenvalues may tend to zero at arbitrary rates.
+
+The proof uses the spectral data of the actual reference logarithm and
+the actual square-root columns. The relevant transition compares $k$
+to $b_h$. The following two estimates cover this transition.
+

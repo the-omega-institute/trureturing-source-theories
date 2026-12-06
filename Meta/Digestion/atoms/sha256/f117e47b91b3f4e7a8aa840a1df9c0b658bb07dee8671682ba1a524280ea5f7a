@@ -1,0 +1,57 @@
+## 643. Loss and return when the coherence is comparable to the reference weight
+
+**Lemma 643.1.** For each fixed finite $M$, over faithful members with
+$k\le M b_h$, the score tends uniformly to zero as $a,p\downarrow0$.
+
+The block Young inequality gives
+$$
+S\le\operatorname{diag}
+\left(B+\epsilon^{-1}CA^{-1}C^*,\ b_h^2(1+\epsilon)A\right)
+\qquad(\epsilon>0).
+$$
+
+Here $CA^{-1}C^*=pk^2r^2 A$. Take $\epsilon=pkr$,
+$\theta=kr$, and $B'=A+eX/(1+\theta)$. The upper block is
+$(1+\theta)B'$. Operator monotonicity of log and exact cancellation of
+the retained terms as in (628.2) give
+$$
+\Delta\ge D(\rho\Vert P\otimes A)+pD(A\Vert B')
+          -p\log(1+\theta)-s^2\log(1+\epsilon).
+$$
+
+Equations (629.4) and (630.2) bound the first term by
+$pe^2 z^2 L_p/4$ from below. Equation (626.3) at $z=0$ bounds the second
+by $pe^2L_a/[2(1+\theta)^2]$ from below. Here $L_p=\log(1/p)$ and
+$L_a=\log((1-a)/a)/(1-2a)$. The two negative terms cost at most
+$2pkr$, and $kr/e^2\le M b_h/e^2=O_M(t^6e^4)$. Hence
+$\Delta\ge cpe^2(z^2L_p+L_a)$ eventually, for an absolute $c>0$.
+
+Put $S_d=\operatorname{diag}(B,b_h^2 A)$ and let $J_1$ be the
+lower-block inclusion. The lower column difference
+$E_1=(\sqrt S-\sqrt{S_d})J_1/b_h$ satisfies the exact Sylvester equation
+$$
+\sqrt S\,E_1+E_1 b_h\sqrt A=\binom{C}{0}.
+$$
+
+Let $A u_j=a_j u_j$ for $j=0,1$, with $a_0=a$. Thus
+$E_1u_j=(\sqrt S+b_h\sqrt{a_j}I)^{-1}(Cu_j,0)^T$. For $j=1$ the
+inverse bound immediately gives $O(te k/b_h)$. For $j=0$ the vector
+$Cu_0$ is proportional to $u_1$. Let $v_h,v_l$ be the two unit
+eigenvectors of $B$, with eigenvalues $x_h,x_l$ in decreasing order.
+Since $x_l\le a$ and $x_h\ge1-a$, the eigenvector equation gives
+$|\langle v_l,u_1\rangle|\le 2e$. The resulting low component in the
+inverse is bounded by $2e/(b_h\sqrt a)\le2/b_h$ before multiplying by
+$te k$. For the high component, the spectral projection $\Pi$ of $S$
+onto eigenvalues at most $1/2$ satisfies
+$$
+\|\Pi(v_h,0)^T\|\le4\|(S-x_h I)(v_h,0)^T\|\le4b_hte k.
+$$
+
+The indicated inverse applied to $(v_h,0)^T$ therefore has norm at
+most $\sqrt2+4te k/\sqrt a$. This proves
+$\|E_1\|_{\rm HS}=O(te k/b_h)=O_M(te)$ through arbitrary reference
+Schur collapse. Hölder continuity on the upper root column gives
+$p\|E_0\|_{\rm HS}^2\le C p b_hte k=o(pe^2)$. The unit amplitude
+comparison in §639 gives $N\le C_Mte(1+|z|)$. Combining the estimates
+proves the lemma.
+
