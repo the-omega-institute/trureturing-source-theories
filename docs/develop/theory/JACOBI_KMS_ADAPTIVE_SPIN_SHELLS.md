@@ -127,3 +127,553 @@ Indeed (124) gives $g_1=g-a$ and $g_2=g+b(a)-ka^2$, with $b(a)\to0$. Write $\lam
 The finite shell and local probability laws, actual scalar weights, and coupled Gaussian law come from the companion volume. The operator comparison keeps the physical alternatives as whole tensor powers and retains their exact two budget weights. The new real-axis optimization and strict gain on the overlapping central mass are ordinary analytic results. Independent GPT Pro checked the finite tilt, shell optimization, complex-axis domination, Gaussian risk comparison, and the leading envelope with the common gap limit. The physical normalization follows from the block trace identities in §86. The finite replay checks symbolic tilt and crossing identities and samples two instances of the axis bounds. The intermediate inverse-probe limit in (88.1) remains open. [Connected Jacobi KMS collar](JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md) · [Swingle–Wang, arXiv v3](https://arxiv.org/abs/1811.04956v3)
 
 ## 追加锚（本行以下为增补区）
+
+## 91. The geometric converse on the original two-cost experiment
+
+This append continues §§86–90 at revision `7cfde365275a9c698b1854af9945980d164b17a9`. It evaluates the geometric converse graph, proves its full-thermal spectral sufficient-one rule, and identifies a common positive-price sector with an exact unrestricted risk limit. The intermediate region between the shell and geometric graphs remains outstanding.
+
+Retain the transverse family of the [companion volume, §§36–40, 54 and 58–60](JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md). Its inverse temperature is $1$; its real zero-onsite half-line Jacobi reference has hopping $t>0$ except for $0<s<t$ at $(4,5)$; observation is on sites $1,2$ and retention starts at site $2$. Keep the four onsite and first-two-bond perturbation chart, the positive-bond analytic inverse branch and uniform faithful collar, $12t<1$, $(12t)^3<y^2$, complementary occupations $p_-+p_+=1$ with $p_+<1/2$, and the original sufficiently small positive displacement $p_+-d_+(t,s)$ from the reference occupation. Both inputs and the common reference delete the same bond $(N,N+1)$. Recovery is ordinary Petz with that cut reference and its actual retained compression. Thus the four densities are the genuine two-mode Fock densities, including vacuum and double occupations and the nonzero physical hopping covariance.
+
+Fix $t,s,p,\gamma>0$ in this domain first. Where curvature or small-displacement existence is asserted below, choose a sufficiently small admissible $a>0$ in this same analytic family, then freeze it. Keep $\tau,k,b(a)$ of companion §38 and choose a finite $M$ before calibration with $M>1+\max_jL_{1j}+|C_2^{\rm mid}-C_1^{\rm mid}|$ and $M>\eta_*+1$, where $C_i^{\rm mid}$ and $\eta_*$ are the original midpoint constants (130) and the constant of companion §41. Use every sufficiently large even $N-4$, the rounded $m=m_N$ of (127), $n=\sqrt m$, $h=m^{-1/4}=n^{-1/2}$, and the exact calibration (128). Any subsequent limit $a\downarrow0$ is taken after these fixed-$a$ copy limits. An $a$ previously checked only for the midpoint sign is not thereby certified for global curvature.
+
+Use the common pattern/Schur blocks of §86:
+
+$$
+\begin{aligned}
+\rho_i^{\otimes m}|_B&=R_i e^{-g_{i,m}^{\rho}K_i^\rho}\otimes I_{v_B},&
+\sigma_j^{\otimes m}|_B&=S_j e^{-g_{j,m}K_j}\otimes I_{v_B},\\
+\xi_{i,B}&=e^{-g_{i,m}^{\rho}K_i^\rho}/Z_{i,d},&
+w_i(B)&=v_BR_iZ_{i,d},\qquad \sum_Bw_i(B)=1.
+\end{aligned}
+$$
+
+Here every $K$ is the sum of its actual rank-one low-orbital projection on $\operatorname{Sym}^d(\mathbb C^2)$. For a covariance $K$, the vacuum, single and double blocks are $\det(I-K)$, $K-\det(K)I$ and $\det K$. In a pattern with $N_0$ vacua, $l$ singles and $N_2$ doubles, the spin $r$ has $d=l-2r$ and multiplicity $v_B=\binom lr-\binom l{r-1}$. If $\lambda_H>\lambda_L$ are the single-block eigenvalues, its top scalar is
+
+$$
+ w_0^{N_0}w_2^{N_2}(\lambda_H\lambda_L)^r\lambda_H^d.
+$$
+
+These are the $R_i,S_j$ above. Summing the spin traces gives $(\lambda_H+\lambda_L)^l$, and summing patterns gives one. All scalar and determinant movements therefore remain in the normalized whole Fock powers.
+
+For fixed finite $x,c_1,c_2$, put $L=mI+nx$ and
+
+$$
+\begin{aligned}
+\Omega_{m,c}&=\tfrac12\big(e^{nc_1}\sigma_1^{\otimes m}+e^{nc_2}\sigma_2^{\otimes m}\big),\\
+\mathcal B_{j,B}&=e^{nc_j}S_je^{-g_{j,m}K_j},\qquad
+\Omega_B=\tfrac12(\mathcal B_{1,B}+\mathcal B_{2,B}),\qquad t_{iB}=R_ie^{-L},\\
+\alpha_{ij,m}&=n^{-1}\log(e^{nc_j}S_j/t_{iB}),\qquad
+\delta_m=\alpha_{i1,m}-\alpha_{i2,m}=J_m+c_1-c_2.
+\end{aligned}
+\tag{91.1}
+$$
+
+For any common union $C_m$ of whole blocks, the unrestricted, unnormalized sector risk is exactly
+
+$$
+\Pi_m^{C_m}(x+c_1,x+c_2)=
+\inf_{\substack{0\le T\le I\\
+\operatorname{Tr}\sigma_j^{\otimes m}T\le e^{-mI-n(x+c_j)},\ j=1,2}}
+\max_{i=1,2}\operatorname{Tr}\rho_i^{\otimes m}C_m(I-T).
+\tag{91.2}
+$$
+
+The two inequalities in (91.2) are separate constraints on the original whole powers. The factor $1/2$ in (91.1) is retained throughout.
+
+The inherited joint limit under each null is $d/n^2\to\Delta>0$, $\theta_{i,m}/h\to A_i$, $\phi_{j,m}/h\to B_j$, with $B_1<B_2<\min_iA_i$ and $g_{j,m}\to g_j>0$. Set $s_i=A_i-B_1$, $v=B_2-B_1$, $h_{ij}=\Delta g_j(A_i-B_j)^2$. With the full offsets of companion (54.1),
+
+$$
+\begin{gathered}
+\alpha_{ij}=x+c_j+h_{ij}-W_{ij},\qquad W_{ij}=Z_j+D_{ij},\qquad
+Z\sim N(0,\Sigma),\qquad \Sigma=V\Xi\Xi^{\mathsf T}>0,\\
+V=p_+(1-p_+),\quad
+\Xi=\begin{pmatrix}a&0\\ka^2&b(a)\end{pmatrix},\quad
+\alpha=p_-^2,\quad\beta=p_+^2,\quad\Delta=\alpha-\beta,\quad g=\log(\alpha/\beta),\\
+L_{ij}=h_{ij}+\Delta(g-g_j)A_i^2
++\Delta_j\left(\frac\beta{\beta_j}-\frac\alpha{\alpha_j}\right)B_j^2,
+\qquad D_{1j}=L_{1j},\quad D_{2j}=M+L_{2j}.
+\end{gathered}
+\tag{91.3}
+$$
+
+Here $\alpha_j,\beta_j$ are the actual limiting recovered high/low single masses and $\Delta_j=\alpha_j-\beta_j$. The standalone $\alpha$ in this mass notation is distinct from the relative prices $\alpha_{ij}$. No offset in (91.3) is replaced by its angular term alone.
+
+## 92. Explicit angular coefficient and physical curvature
+
+Write $u_j=g_j/2$, $q=u_2-u_1>0$, and $H_\lambda=(1-\lambda)u_1+\lambda u_2$ for $0\le\lambda\le1$. Define elementary functions
+
+$$
+\begin{aligned}
+\mathsf a_\lambda(z)&=\frac{\sinh((1-\lambda)z)}{\sinh z},&
+\mathsf b_\lambda(z)&=\frac{\sinh(\lambda z)}{\sinh z},\\
+w_\lambda&=\frac{\mathsf b_\lambda(q)\sinh u_2}{\sinh H_\lambda},&
+r_\lambda&=\frac{2\sinh u_1\sinh u_2
+[\mathsf a_\lambda'(q)\cosh u_1+\mathsf b_\lambda'(q)\cosh u_2]}
+{\sinh q\sinh H_\lambda},\\
+P_\lambda&=4(H_\lambda w_\lambda-\lambda u_2),&
+Q_\lambda&=r_\lambda+2\lambda u_2-2H_\lambda w_\lambda^2,\\
+C_i(\lambda)&=\Delta(P_\lambda s_iv+Q_\lambda v^2).
+\end{aligned}
+\tag{92.1}
+$$
+
+Primes here differentiate $z$; for example
+
+$$
+\mathsf b_\lambda'(q)=
+\frac{\lambda\cosh(\lambda q)\sinh q-\sinh(\lambda q)\cosh q}{\sinh^2q}.
+$$
+
+The analogous expression for $\mathsf a_\lambda'$ replaces $\lambda$ by $1-\lambda$. Thus all derivatives in $\lambda$ below are derivatives of explicit real elementary functions. One has $C_i(0)=C_i(1)=0$, with a removable analytic extension at $q=0$.
+
+For clarity, the previously obtained local coefficient has the following finite-row derivation. Normalize the two actual single matrices by their determinant square roots and use the first recovered eigenbasis:
+
+$$
+ X=\operatorname{diag}(e^{u_1},e^{-u_1}),\qquad
+ Y=\operatorname{Rot}(\omega)\operatorname{diag}(e^{u_2},e^{-u_2})\operatorname{Rot}(\omega)^{\mathsf T}.
+$$
+
+For the genuine base-first mean $X\#_\lambda Y=X^{1/2}(X^{-1/2}YX^{-1/2})^\lambda X^{1/2}$, the determinant-one Cayley–Hamilton identity gives
+
+$$
+ X\#_\lambda Y=\mathsf a_\lambda(z)X+\mathsf b_\lambda(z)Y,
+\qquad \cosh z=\cosh q+2\sinh u_1\sinh u_2\sin^2\omega.
+\tag{92.2}
+$$
+
+Its positive log eigenvalue is $H_\lambda+r_\lambda\omega^2+O(\omega^4)$ and its high angle is $w_\lambda\omega+O(\omega^3)$. For a null high vector at angle $\zeta$, subtracting the two original log expectations from
+$(H_\lambda+r_\lambda\omega^2)\cos(2\zeta-2w_\lambda\omega)$ gives $P_\lambda\zeta\omega+Q_\lambda\omega^2+O((|\zeta|+|\omega|)^4)$. The pure $\zeta^2$ terms cancel.
+
+Apply this first at the actual moving gaps and angles, with $\zeta=\theta_{i,m}-\phi_{1,m}$, $\omega=\phi_{2,m}-\phi_{1,m}$. Analytic functional calculus on the faithful collar gives the fourth-order remainder uniformly in $\lambda$, including two $\lambda$ derivatives; simultaneous angle reversal excludes odd total degrees. Hence, for the actual single blocks $M_{j,m}$ and actual null high vector $e_{i,m}$,
+
+$$
+\begin{aligned}
+\ell_{i,m}(\lambda)&=
+\langle e_{i,m},[\log(M_{1,m}\#_\lambda M_{2,m})
+-(1-\lambda)\log M_{1,m}-\lambda\log M_{2,m}]e_{i,m}\rangle,\\
+\frac dn\ell_{i,m}(\lambda)&\longrightarrow C_i(\lambda)
+\quad\hbox{uniformly in }\lambda\hbox{ in each null probability}.
+\end{aligned}
+\tag{92.3}
+$$
+
+Indeed the angles are $O(n^{-1/2})$, so the scaled fourth-order error is $O(n^{-1})$, while $d/n^2\to\Delta$. Scalar Fock sectors and log determinants interpolate exactly under the unnormalized mean. In particular the comparison score is the convex combination of the two actual scores minus $d\ell_{i,m}$, with no trace-one normalization.
+
+**Proposition 92.1 (Physical curvature).** Put
+
+$$
+\begin{gathered}
+u=g/2,\quad D=K_G-K_R>0,\quad
+K_0=(u\coth u-1)D,\quad J_\ast=(\sinh u\cosh u-u)/2>0,\\
+\tau=K_0/(r_0J_\ast),\quad r_0\in\{2,3\},\qquad
+\mathcal H=K_0\tau-J_\ast\tau^2>0,\qquad
+\chi=\sqrt\gamma/D_{\max}(a),\qquad
+\kappa(a)=\Delta\chi^2\mathcal H a^4.
+\end{gathered}
+$$
+
+Use the choice of $r_0$ in companion §38, ensuring
+$\nu=(K_G/K_R)(\tau-T_B)+T_A\ne0$. On the actual physical chart, for both rows,
+
+$$
+ C_i(\lambda)=\kappa(a)[4\lambda(1-\lambda)+O_{C^2}(a)].
+\tag{92.4}
+$$
+
+Consequently, for sufficiently small fixed admissible $a$,
+
+$$
+\begin{gathered}
+C_i''(\lambda)<0\quad(0\le\lambda\le1),\qquad
+C_i'(0)=4\kappa+O(\kappa a)>0,\qquad
+C_i'(1)=-4\kappa+O(\kappa a)<0,\\
+\max_\lambda C_i(\lambda)=\kappa[1+O(a)]>0.
+\end{gathered}
+\tag{92.5}
+$$
+
+Proof. The physical jets are
+
+$$
+\begin{gathered}
+s_i=\chi[Da+O(a^2)],\qquad v=\chi[\tau a^2+O(a^3)],\\
+u_1=u-a/2,\qquad u_2=u+(b(a)-ka^2)/2,\qquad
+b(a)=a+\Delta a^2/3+O(a^3),\quad q=a+O(a^2).
+\end{gathered}
+$$
+
+The power series of $\sinh(\lambda q)/\sinh q$ is uniform with two $\lambda$ derivatives. Differentiating $H_\lambda\mathsf b_\lambda(q)\sinh u_2/\sinh H_\lambda-\lambda u_2$ at $q=0$ yields
+
+$$
+P_\lambda=4\lambda(1-\lambda)(u\coth u-1)a+O_{C^2}(a^2).
+$$
+
+Also $\mathsf a_\lambda'(q)+\mathsf b_\lambda'(q)=-\lambda(1-\lambda)q+O(q^3)$. Thus $r_\lambda=-2\lambda(1-\lambda)\sinh u\cosh u+O_{C^2}(a)$ and $2\lambda u_2-2H_\lambda w_\lambda^2=2u\lambda(1-\lambda)+O_{C^2}(a)$, proving
+
+$$
+Q_\lambda=-4\lambda(1-\lambda)J_\ast+O_{C^2}(a).
+$$
+
+Substitute the physical angle jets in (92.1) after dividing by $\chi^2$. This proves (92.4) without assuming that $\chi$ stays bounded. In fact $K_R<K_G<0$ gives
+
+$$
+D_{\max}(a)=\Delta|K_R|a+O(a^2),\qquad
+\kappa=\frac{\gamma\mathcal H}{\Delta K_R^2}a^2[1+O(a)],\qquad
+e_i=\Delta s_iv=\frac{\gamma D\tau}{\Delta K_R^2}a[1+O(a)].
+\tag{92.6}
+$$
+
+The normalized second derivative in (92.4) is $-8+O(a)$ and the endpoint first derivatives are $4+O(a)$ and $-4+O(a)$. Choosing $a$ within the analytic chart to make these errors small proves (92.5). This is an analytic existence prescription; it is not a numerical certification of a preselected physical tuple.
+
+## 93. Evaluated fixed-displacement graph and the finer parabolic profile
+
+**Theorem 93.1 (Evaluated geometric graph).** In the curvature domain of Proposition 92.1 define
+
+$$
+ U_i(\delta)=\min_{0\le\lambda\le1}
+ \{(1-\lambda)h_{i1}+\lambda h_{i2}+\lambda\delta-C_i(\lambda)\}.
+\tag{93.1}
+$$
+
+Set $z=\delta+h_{i2}-h_{i1}$ and $d_i^-=C_i'(1)<0<d_i^+=C_i'(0)$. The complete fixed-$a$ evaluation is
+
+$$
+\begin{cases}
+\lambda_i=1,\quad U_i(\delta)=\delta+h_{i2},&z\le d_i^-,\\
+C_i'(\lambda_i)=z,\quad 0<\lambda_i<1,\quad
+U_i(\delta)=h_{i1}+\lambda_i z-C_i(\lambda_i),&d_i^-<z<d_i^+,\\
+\lambda_i=0,\quad U_i(\delta)=h_{i1},&z\ge d_i^+.
+\end{cases}
+\tag{93.2}
+$$
+
+The interior equation has exactly one root of the explicitly given elementary derivative (92.1). Thus (93.2) requires one strictly monotone scalar root, rather than a continuum minimization. The graph is $C^1$, concave and $1$-Lipschitz; $U_i'=\lambda_i$, and $U_i''=1/C_i''(\lambda_i)<0$ on the interior branch. It agrees with $m_i(\delta)=\min(h_{i1},\delta+h_{i2})$ outside, and is strictly below it inside
+
+$$
+h_{i1}-h_{i2}+C_i'(1)<\delta<h_{i1}-h_{i2}+C_i'(0).
+\tag{93.3}
+$$
+
+The largest vertical gap $m_i-U_i$ occurs exactly at $\delta=h_{i1}-h_{i2}$ and equals $\max C_i$.
+
+Proof. The derivative of the objective minus $h_{i1}$ is $z-C_i'(\lambda)$, and its second derivative is $-C_i''(\lambda)>0$. Its endpoint signs give (93.2), including equality. Differentiation gives the stated slopes. In (93.3), the endpoint pointing toward the interior has a strictly descending direction, so the minimum is strictly below the smaller endpoint value. To the left of $h_{i1}-h_{i2}$ the gap has derivative $1-\lambda_i>0$ inside (93.3); to the right it has derivative $-\lambda_i<0$. At the center its value is $\max C_i$.
+
+**Proposition 93.2 (Uniform finer profile).** After the fixed-$a$ copy limit, as $a\downarrow0$, uniformly for all $z\in\mathbb R$,
+
+$$
+\frac{U_i(h_{i1}-h_{i2}+\kappa(a)z)-h_{i1}}{\kappa(a)}
+\longrightarrow
+\mathcal P(z)=
+\begin{cases}
+z,&z\le-4,\\
+-(4-z)^2/16,&-4\le z\le4,\\
+0,&z\ge4.
+\end{cases}
+\tag{93.4}
+$$
+
+On compact subintervals of $(-4,4)$ the optimizing weight tends uniformly to $(4-z)/8$. The graph's notch has width $8\kappa[1+O(a)]$ and depth $\kappa[1+O(a)]$.
+
+Proof. By (92.4), replacing $C_i/\kappa$ by $4\lambda(1-\lambda)$ changes the minimum against $\lambda z$ by at most $O(a)$, independently of $z$. The minimum of $4\lambda^2+(z-4)\lambda$ on $[0,1]$ gives (93.4); strict monotonicity of the derivatives gives the optimizer convergence.
+
+This is the finer $\Theta(a^2)$ scale, whereas the shell envelope of Proposition 89.1 varies on $e_i=\Theta(a)$. To locate it in the original central strip, write
+$\ell_g=2g+4\sinh(g/2)>0$ and $r_g=4\sinh(g/2)-2g>0$. The row boundaries of §87 satisfy
+
+$$
+b_{i,-}=h_{i1}-h_{i2}-\ell_ge_i+o(e_i),\qquad
+b_{i,+}=h_{i1}-h_{i2}+r_ge_i+o(e_i).
+$$
+
+Here $b_-=\min_i b_{i,-}$ and $b_+=\max_i b_{i,+}$ are the original common boundaries. Since $\kappa=o(e_i)$, the entire notch (93.3) lies strictly inside its row strip and the common strip for sufficiently small fixed $a$. Its two prices remain positive, since
+$h_{ij}\to\gamma gD^2/(\Delta K_R^2)>0$. Moreover, uniformly for bounded $z$,
+
+$$
+ U_i(h_{i1}-h_{i2}+\kappa z)-E_i(h_{i1}-h_{i2}+\kappa z)
+ =e_i\frac{\ell_gr_g}{\ell_g+r_g}+o(e_i)>0.
+\tag{93.5}
+$$
+
+This follows from Proposition 89.1 at $\kappa z/e_i\to0$ and $U_i=h_{i1}+O(\kappa)$. In particular the evaluated geometric converse leaves a quantitatively larger intermediate gap below it.
+
+## 94. Sufficient-one for the entire thermal null and the actual arithmetic costs
+
+**Theorem 94.1 (Full-thermal sufficient-one).** Fix an admissible $a$. For a deterministic sequence of actual blocks with $d/n^2\to\Delta$ and finite relative price limits $\alpha_1,\alpha_2$, put $\delta=\alpha_1-\alpha_2$ and define $U_i$ by (93.1). Then
+
+$$
+\alpha_1>U_i(\delta)\quad\Longrightarrow\quad
+\operatorname{Tr}\xi_{i,B}1_{\{\Omega_B\ge t_{iB}\}}\longrightarrow1.
+\tag{94.1}
+$$
+
+This holds for either actual null, for its logistic probe, and under common threshold multipliers with logarithm $o(n)$. The implication itself does not require curvature; curvature evaluates its boundary by (93.2).
+
+Proof. Scalar functional calculus and congruence give
+$A\#_\lambda B\le(1-\lambda)A+\lambda B$. Positive powers, products and adjoints are preserved by the symmetric-power representation; direct sums and scalar factors are respected. Tensor multiplicativity also follows from spectral calculus. Consequently the genuine whole-power mean restricts to
+
+$$
+H_{\lambda,B}=\mathcal B_{1,B}\#_\lambda\mathcal B_{2,B}
+\le(1-\lambda)\mathcal B_{1,B}+\lambda\mathcal B_{2,B}
+\le2\Omega_B.
+\tag{94.2}
+$$
+
+In particular its global price factor is $e^{n((1-\lambda)c_1+\lambda c_2)}$ multiplying $(\sigma_1\#_\lambda\sigma_2)^{\otimes m}$. These are unnormalized means of the actual densities, not powers of a one-copy arithmetic mixture.
+
+Choose a fixed $\lambda$ witnessing the strict inequality in (94.1). Write $H_{\lambda,B}=S_\lambda e^{-g_{\lambda,m}K_\lambda}$. Its actual high angle is $\phi_{\lambda,m}=O(h)$ and its gap stays in a positive compact interval. The exact finite-row log identity (92.3), with every scalar sector retained, gives
+
+$$
+\frac{\log(S_\lambda/t_{iB})-dg_{\lambda,m}
+\sin^2(\theta_{i,m}-\phi_{\lambda,m})}{n}
+\longrightarrow
+\alpha_1-\lambda\delta-(1-\lambda)h_{i1}-\lambda h_{i2}+C_i(\lambda)>0.
+\tag{94.3}
+$$
+
+Here is the explicit full-null concentration estimate. Put $p=\sin^2(\theta_{i,m}-\phi_{\lambda,m})=O(1/n)$. In the null number vector $k$, $K_\lambda$ has diagonal $dp+(1-2p)k$ and squared neighboring entries $p(1-p)(k+1)(d-k)$ and $p(1-p)k(d-k+1)$. The null law on every level $0\le k\le d$ is $e^{-g_{i,m}^\rho k}/Z_{i,d}$. Therefore
+
+$$
+\begin{aligned}
+\operatorname{Tr}\xi_{i,B}(K_\lambda-dp)^2
+&=(1-2p)^2\mathbb E k^2
++p(1-p)\{d(2\mathbb E k+1)-2\mathbb E k^2\}\\
+&\le \mathbb E k^2+dp(2\mathbb E k+1)\le C(1+n).
+\end{aligned}
+\tag{94.4}
+$$
+
+The first two geometric moments are uniformly bounded by the positive null gap, and $d\le n^2$. The same estimate applies to each individual alternative axis. Chebyshev, the bounded comparison gap and (94.3) imply
+$\operatorname{Tr}\xi_{i,B}f(H_{\lambda,B}/(2t_{iB}))\to1$ for $f(X)=X(I+X)^{-1}$. Inverse order makes $f$ operator monotone, so (94.2) gives the same limit for $f(\Omega_B/t_{iB})$.
+
+Choose a small fixed $\varepsilon>0$ preserving the gap in (94.3). The scalar inequality, applied to $\Omega_B$ by functional calculus,
+
+$$
+ f\big(\Omega_B/(t_{iB}e^{\varepsilon n})\big)-e^{-\varepsilon n}I
+ \le1_{\{\Omega_B\ge t_{iB}\}}
+$$
+
+proves the hard limit. It also proves persistence under $o(n)$ log-threshold shifts. This uses no ordering of spectral projections of different operators. On compact strict price regions the result is uniform: otherwise a contradicting sequence admits a convergent subsequence, whose limiting point has a fixed witnessing $\lambda$ and a positive gap in (94.3). This justifies subsequent averaging with the actual $w_i(B)$.
+
+The finite compression of companion §74 is compatible with this proof. At a threshold $t$, retain actual alternative eigenvectors $|j,k\rangle$ with
+$a_je^{-g_{j,m}k}>n^{-8}$, where $a_j=e^{nc_j}S_j/(2t)$, and form columns $\sqrt{a_j}e^{-g_{j,m}k/2}|j,k\rangle$ of $U$. Then
+
+$$
+\begin{gathered}
+0\le\Omega_B/t-UU^*\le2n^{-8}I,\\
+0\le f(\Omega_B/t)-U(I+U^*U)^{-1}U^*\le2n^{-8}I.
+\end{gathered}
+\tag{94.5}
+$$
+
+The omitted alternative tails have operator norm at most $n^{-8}$ each; inverse order and the resolvent identity give the second bound, using $f(UU^*)=U(I+U^*U)^{-1}U^*$. Probing with all null levels, or truncating them at $\lceil8\log n/g_{i,m}^{\rho}\rceil$ with omitted mass at most $n^{-8}/(1-e^{-g_0})$, yields the same sufficient-one. Thus a finite Gram compression represents the full thermal probe with a controlled error; no coherent-vector substitution is used.
+
+## 95. Finite-cost compression and the improved two-null converse
+
+**Lemma 95.1 (Stein-type sector converse from the finite compression).** Let $T$ satisfy both exact inequalities in (91.2), and let $v_n\to\infty$ with $v_n=o(n)$. On any common block sector set
+
+$$
+ P_{iB}=1_{\{\Omega_B\ge R_ie^{-L+v_n}\}}.
+$$
+
+After pinching to the common blocks and averaging their multiplicities, which preserves the four state functionals, write $T_B$ for the spin effect. Then
+
+$$
+\begin{aligned}
+\sum_{B\subset C_m}v_B\operatorname{Tr}
+\big(R_ie^{-g_{i,m}^{\rho}K_i^\rho}P_{iB}T_BP_{iB}\big)
+&\le e^{L-v_n}\operatorname{Tr}\Omega_{m,c}T\le e^{-v_n},\\
+\operatorname{Tr}\rho_i^{\otimes m}C_mT
+&\le\left[e^{-v_n/2}+
+\sqrt{\operatorname{Tr}\rho_i^{\otimes m}C_m(I-P_i)}\right]^2.
+\end{aligned}
+\tag{95.1}
+$$
+
+Proof. The two costs separately give $\operatorname{Tr}\Omega_{m,c}T\le e^{-L}$. On a block, $\rho_i|_B\le R_iI$ and
+$\Omega_B\ge R_ie^{-L+v_n}P_{iB}$. Since $P_{iB}$ is a spectral projection of $\Omega_B$, positivity also gives $\operatorname{Tr}\Omega_BT_B\ge R_ie^{-L+v_n}\operatorname{Tr}P_{iB}T_BP_{iB}$. Summing, including $v_B$, proves the first bound. Split $\sqrt T\sqrt{\rho_i^{\otimes m}C_m}$ through $P_i$ and $I-P_i$ and apply the Hilbert–Schmidt triangle inequality; the two squared norms are bounded by the first line and by $\operatorname{Tr}\rho_i^{\otimes m}C_m(I-P_i)$. This proves the second line. Compression of an arbitrary effect to $C_m$ can only decrease the two costs, so (95.1) applies without a measurement restriction.
+
+**Theorem 95.2 (Evaluated improved converse).** On the original budget-specific sector $F_m=\{b_{-,m}\le\delta_m\le b_{+,m}\}$ of §86,
+
+$$
+\begin{aligned}
+\max_i\Pr_i\{F,\ \alpha_{i1}>U_i(\delta)\}
+&\le\liminf_m\Pi_m^{F_m}(x+c_1,x+c_2)\\
+&\le\limsup_m\Pi_m^{F_m}(x+c_1,x+c_2)
+\le\max_i\Pr_i\{F,\ \alpha_{i1}\ge E_i(\delta)\}.
+\end{aligned}
+\tag{95.2}
+$$
+
+The right side is the existing shell bound. In the sufficiently small fixed-$a$ domain, the new left side is strictly larger than the left side displayed in (88.1), for every finite budget pair.
+
+Proof. Exhaust $\{F,\alpha_{i1}>U_i(\delta)\}$ by compact sets with a positive price-to-graph gap. Theorem 94.1, including the threshold multiplier $e^{v_n}$, makes $\operatorname{Tr}\rho_i C_m(I-P_i)\to0$ there. Lemma 95.1 forces the accepted null mass to zero uniformly over feasible effects. Use the actual joint limit (91.3), then exhaust the event. The graph and strip boundaries have zero Gaussian mass because $(\delta,\alpha_{i1})$ is nonsingular. This proves the lower bound for both rows and hence their maximum. Formula (93.3), inside the common strip, has positive conditional Gaussian density and $U_i<m_i$. Each row's new lower probability is therefore strictly larger than its probability with $m_i$, so the same strict comparison holds for their maxima.
+
+An explicit one-dimensional integral evaluates each row of this converse. Put
+
+$$
+\begin{aligned}
+v_D&=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12},&
+\sigma_0^2&=\det\Sigma/v_D,&
+\beta_0&=(\Sigma_{11}-\Sigma_{12})/v_D,\\
+\mu_{\delta,i}&=c_1-c_2+h_{i1}-h_{i2}+D_{i2}-D_{i1},&
+\mu_{\alpha,i}&=x+c_1+h_{i1}-D_{i1},\\
+\mathfrak a_i(t)&=\mu_{\alpha,i}+\beta_0(t-\mu_{\delta,i}).
+\end{aligned}
+$$
+
+If $f_i$ is the density of $N(\mu_{\delta,i},v_D)$, the row probability in (95.2) is
+
+$$
+ \int_{b_-}^{b_+}\Phi\!\left(\frac{\mathfrak a_i(t)-U_i(t)}{\sigma_0}\right)f_i(t)\,dt.
+\tag{95.3}
+$$
+
+This retains all four offsets and the original correlated covariance. The converse is Stein-type in its finite compression and vanishing accepted mass; it does not invoke a composite Stein theorem or replace the two whole-power constraints by a convexified one-copy model.
+
+## 96. An explicit common positive-price sector with exact risk
+
+Let $r$ be the more displaced row, $A_r=\max(A_1,A_2)$, and $o$ the other row. Define
+
+$$
+\begin{gathered}
+\delta_0=h_{r1}-h_{r2},\qquad
+c_r=\max_{0\le\lambda\le1}C_r(\lambda)>0,\qquad
+\alpha_0=h_{r1}-c_r/2,\qquad
+G=\max_{j=1,2}(h_{rj}-h_{oj}),\\
+\mathfrak m=\min\{c_r/2,\ G-c_r/2,\ \alpha_0,\ \alpha_0-\delta_0,
+\ \delta_0-b_-,\ b_+-\delta_0\},\qquad
+\eta=\mathfrak m/8,\\
+\mathcal D=\{(\delta,\alpha):|\delta-\delta_0|<\eta,
+\ |\alpha-\alpha_0|<\eta\}.
+\end{gathered}
+\tag{96.1}
+$$
+
+**Proposition 96.1 (Nonempty rectangle and its margins).** For all sufficiently small fixed admissible $a$, $\mathfrak m>0$. Throughout the closed rectangle in (96.1),
+
+$$
+\begin{gathered}
+b_-<\delta<b_+,\qquad \alpha>0,\quad\alpha-\delta>0,\\
+U_r(\delta)<\alpha<\min(h_{r1},\delta+h_{r2}),\qquad
+\alpha>\min(h_{o1},\delta+h_{o2})\ge U_o(\delta).
+\end{gathered}
+\tag{96.2}
+$$
+
+Proof. The physical angle separation in companion (123) is
+$A_r^0-A_o^0=|\nu|a^2+O(a^3)$ with $\nu\ne0$. Hence for both $j$,
+
+$$
+\begin{aligned}
+h_{rj}-h_{oj}
+&=\Delta g_j\chi^2(A_r^0-A_o^0)(A_r^0+A_o^0-2B_j^0)\\
+&=2\Delta g\chi^2D|\nu|a^3[1+O(a)]>0,\qquad
+c_r=\Delta\chi^2\mathcal H a^4[1+O(a)].
+\end{aligned}
+\tag{96.3}
+$$
+
+Thus $\min_j(h_{rj}-h_{oj})/c_r\to\infty$. At the center,
+$U_r(\delta_0)=h_{r1}-c_r<\alpha_0<h_{r1}$ and
+$\alpha_0-\delta_0=h_{r2}-c_r/2>0$. For the other row,
+
+$$
+\min(h_{o1},\delta_0+h_{o2})=h_{r1}-G<\alpha_0.
+$$
+
+The center lies strictly in the common strip by §93. Both $U_i$ and each minimum of the two single-arm graphs are $1$-Lipschitz. Moving in the closed rectangle loses at most $2\eta$ from any price-to-graph gap or second-price margin. Since every listed center margin is at least $\mathfrak m=8\eta$, (96.2) follows with positive uniform margins.
+
+The orders are explicit. The two row-$r$ graph gaps at the center are $c_r/2=\Theta(a^2)$; the other-row gap $G-c_r/2$ is $\Theta(a)$; both prices are $\Theta(1)$; and the distances to the common strip edges are $\Theta(a)$. For the last assertion each row-strip edge has its expansion in §93, and all row centers differ by $O(a)$, so the common distances have both upper and positive lower bounds of this order. Consequently, for sufficiently small $a$,
+
+$$
+\mathfrak m=c_r/2,\qquad \eta=c_r/16=\Theta(a^2).
+\tag{96.4}
+$$
+
+After movement across the rectangle the row-$r$ gaps remain at least $c_r/2-2\eta=3c_r/8$. One chooses and freezes $a$ first, then computes and freezes these positive rectangle margins, and only then takes $N,m\to\infty$. No shrinking rectangle in the copy limit is used.
+
+For an exact fixed-$a$ alternative to the curvature hypothesis, choose any fixed $\lambda_0$ with $c=C_r(\lambda_0)>0$, replace $c_r$ by $c$ in (96.1), and require its displayed $\mathfrak m$ to be positive. Then $U_r(\delta_0)\le h_{r1}-c$, so the same argument proves (96.2) and the theorem below. All its certificate quantities are evaluated by (92.1) and the actual row and strip data. A leading small-$a$ plot alone is not such a certificate.
+
+To define one observable finite sector, use the same $R_*=\max(R_1,R_2)$ in each block and set
+
+$$
+\alpha_{*,m}=\frac1n\log\frac{e^{nc_1}S_1}{R_*e^{-L}},\qquad
+C_m=F_m\cap\{|\delta_m-\delta_0|<\eta,
+\ |\alpha_{*,m}-\alpha_0|<\eta\}.
+\tag{96.5}
+$$
+
+The common score depends on observable block labels and the announced budgets. The common block coordinate uses the exact two-row estimate in Active Lemma 83.1. Its calibration inversion bounds the difference of ordered Fock eigenvalue lists by $O(n^{-1})$ at each fixed admissible $a$. For clarity, let $u_i$ be one of these faithful four-entry probability vectors and $u_o=u_i+\varepsilon$, with $\|\varepsilon\|=O(n^{-1})$ and $\sum_s\varepsilon_s=0$. Uniform positivity and Taylor expansion give $\sum_s u_i(s)\log(u_o(s)/u_i(s))=\sum_s\varepsilon_s+O(\|\varepsilon\|^2)=O(n^{-2})$. The variance under $u_i$ is also $O(n^{-2})$ since the entrywise log ratio is $O(n^{-1})$. The eigenoccupation coupling of Active §66 refines each original null block distribution by the actual truncated geometric spin excitation $k$. Its resulting occupation counts have the multinomial law of $m=n^2$ draws from $u_i$. The corresponding log-ratio sum therefore has bounded mean and variance under either row. In a block this sum equals $\log(R_o/R_i)-(g_o^\rho-g_i^\rho)k$. The actual null gaps have a common positive lower bound on this fixed faithful chart, so $k$ is tight uniformly in $d$ and the correction is $O_{\Pr_i}(1)$. Thus $\log(R_o/R_i)=O_{\Pr_i}(1)$ under each original null and the observable common price differs from its row price by $o_{\Pr_i}(1)$.
+
+**Theorem 96.2 (Exact original sector risk and spectral separation).** With (96.1) and (96.5), define
+
+$$
+p_i=\Pr_i\{(\delta,\alpha_{i1})\in\mathcal D\}>0.
+$$
+
+For every finite budget pair, on the original two-null experiment with both separate inequalities in (91.2),
+
+$$
+\Pi_m^{C_m}(x+c_1,x+c_2)\longrightarrow\max(p_1,p_2).
+\tag{96.6}
+$$
+
+In fact every sequence of feasible common effects satisfies
+
+$$
+\operatorname{Tr}\rho_i^{\otimes m}C_mT_m\longrightarrow0,
+\qquad i=1,2.
+\tag{96.7}
+$$
+
+On this same sector in the more displaced row, both separate alternative events have vanishing probability whereas the arithmetic-mixture event has full sector probability:
+
+$$
+\begin{aligned}
+\sum_{B\subset C_m}w_r(B)\operatorname{Tr}\xi_{r,B}
+1_{\{\mathcal B_{j,B}\ge t_{rB}\}}&\longrightarrow0,\qquad j=1,2,\\
+\sum_{B\subset C_m}w_r(B)\operatorname{Tr}\xi_{r,B}
+1_{\{\Omega_B\ge t_{rB}\}}&\longrightarrow p_r.
+\end{aligned}
+\tag{96.8}
+$$
+
+Equivalently, the three conditional block probes tend to $0,0,1$ in the original row-$r$ weighted probability restricted to $C_m$.
+
+Proof. The affine Gaussian (91.3) has full support, and $\mathcal D$ has nonempty interior and zero boundary mass. The common-to-row price discrepancy is $o_{\Pr}(1)$; the intersection with $F_m$ changes limiting mass by zero. Thus $\operatorname{Tr}\rho_i^{\otimes m}C_m\to p_i>0$. On typical sector blocks, (96.2) puts row $r$ strictly above $U_r$ with a uniform gap, and puts row $o$ strictly above at least one individual-arm threshold, where $\lambda=0$ or $1$ suffices in Theorem 94.1. Compactness and exhaustion therefore give, for example with $v_n=8\log n$,
+
+$$
+\operatorname{Tr}\rho_i^{\otimes m}C_m(I-P_i)\longrightarrow0,
+\qquad i=1,2.
+$$
+
+Lemma 95.1 proves (96.7), uniformly over feasible effects. The zero effect is feasible for both whole-model costs and has row loss $\operatorname{Tr}\rho_i^{\otimes m}C_m$, proving both sides of (96.6).
+
+For (96.8), row $r$ is strictly below both of its individual graphs in (96.2). Apply (94.4) to each actual $K_j$: its event is
+$g_{j,m}K_j\le n\alpha_{rj,m}$, a distance of order $n$ below the concentrated center. Chebyshev gives probability tending to zero. The arithmetic event tends to one by Theorem 94.1. The uniform margins and the original weights yield exactly the three limits in (96.8); atypical blocks have vanishing null mass. This is spectral separation on full thermal nulls with the actual weighted operators, not a statement about their norms or unweighted column angles.
+
+The exact positive masses are evaluated using the quantities of §95:
+
+$$
+p_i=\int_{\delta_0-\eta}^{\delta_0+\eta}
+\left[
+\Phi\!\left(\frac{\alpha_0+\eta-\mathfrak a_i(t)}{\sigma_0}\right)
+-\Phi\!\left(\frac{\alpha_0-\eta-\mathfrak a_i(t)}{\sigma_0}\right)
+\right]f_i(t)\,dt.
+\tag{96.9}
+$$
+
+All offsets and the correlation are retained. The sector is unnormalized and budget-specific, as in the original central problem. Its exact risk is not an evaluation of the risk on its complement or of the full experiment.
+
+## 97. Attribution, verification and the remaining spectral region
+
+The original physical calibration, full block normalization, joint score law, shell sufficient-zero rule and shell bound are inherited from companion §§36–40, 54, 58–60, 73–75, 82–85 and this volume §§86–90. Companion §40 supplies the midpoint converse; §51 already states the continuum geometric-envelope principle and its common-cost argument. The local manuscript `next-jacobi-weighted-means-referee-20261203/proof.txt`, §§5–6 and 9–11, already derives the coefficients $P_\lambda,Q_\lambda$, the $C^2$ small-$a$ estimate and strict curvature, and a uniform continuum-envelope converse with grid control; it also examines `next-jacobi-mixture-spectrum-20261203/proof.txt`. Those inputs are attributed here to the earlier work. They are reproduced in §92 to specify precisely the hypotheses and physical parameter dependence used in the evaluated graph and common-sector proof.
+
+The present conclusions drawn from those inputs are the explicit endpoint/unique-root evaluation (93.2), the uniform finer parabolic profile (93.4), and the common positive-price, single-arm-subcritical sector (96.1)–(96.8), with exact risk for both nulls and both original costs. This identifies the additional result relative to the inspected Jacobi sources; it makes no worldwide priority claim for scalar convex duality. The full-thermal proof and finite-cost compression in §§94–95 expose the finite estimates needed for these conclusions.
+
+This append was prepared from `crossdomain-dec07-round18/jacobi/proof.txt` and its existing `replay.py` and `replay-output.json`. The pinned companion and shell source bytes have SHA-256 respectively `944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077` and `a06fe0f683995ee8b364e6f7bd2d78a88cc53ece9131bd5f761b9361fb3a1979`. The recorded replay exited zero. It checks the angular coefficient independently against determinant-one $2\times2$ mean/log calculus, its fourth-order remainder, scalar roots, curvature and parabolic convergence on analytic jets, the rectangle corner inequalities, genuine finite Jacobi Gibbs/Petz Fock densities, whole-power weighted means and both full thermal probes. Its weighted-mean tensor error is $5.364\times10^{-16}$ and thermal Gram identity error $5.483\times10^{-16}$. A common finite projection has the two actual whole-model costs $0.012620170305604118$ and $0.012619776160490380$, below their respective bounds $0.022008576528948984$ and $0.032216649923458510$. Sampled normalized profile errors at $a=0.02,0.01,0.005,0.0025$ are $0.010523745,0.005208236,0.002590627,0.001291931$.
+
+The finite physical example verifies the algebra on a genuine prefix experiment; it does not certify the special calibrated inverse chart numerically. The jet examples do not replace the analytic existence proof or certify a particular physical tuple. Curvature requires the additional sufficiently-small fixed-$a$ qualification in Proposition 92.1; the alternative positive-margin certificate following (96.4) states exactly what suffices at another fixed $a$. These hypotheses, the full offsets, common normalization and uniform averaging margins are explicit points for the independent audit. Independent GPT Pro reviewed the angular and curvature formulas, the full thermal spectral certificate, the two-cost compression and the common rectangle. The common-label argument in §96 gives the normalized log-ratio cancellation and the tight spin correction used in the review.
+
+The proved conditional rules are $\alpha_{i1}<E_i(\delta)$ implying spectral probability zero, and $\alpha_{i1}>U_i(\delta)$ implying spectral probability one. The region between $E_i$ and $U_i$, equality on $U_i$, and the complete central spectral law remain unresolved. In particular $U_i$ has not been identified as the sharp arithmetic spectral transition, and (96.6) supplies no missing reverse inequality on the complementary sector. Formula (93.5) quantifies the residual gap. All statements keep the original domain, whole Fock powers and two separate alternative-cost inequalities.
+
+## 追加锚（本行以下为增补区）

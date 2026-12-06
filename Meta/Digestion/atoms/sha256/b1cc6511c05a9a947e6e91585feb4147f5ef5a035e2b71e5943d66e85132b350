@@ -1,0 +1,60 @@
+**Theorem 96.2 (Exact original sector risk and spectral separation).** With (96.1) and (96.5), define
+
+$$
+p_i=\Pr_i\{(\delta,\alpha_{i1})\in\mathcal D\}>0.
+$$
+
+For every finite budget pair, on the original two-null experiment with both separate inequalities in (91.2),
+
+$$
+\Pi_m^{C_m}(x+c_1,x+c_2)\longrightarrow\max(p_1,p_2).
+\tag{96.6}
+$$
+
+In fact every sequence of feasible common effects satisfies
+
+$$
+\operatorname{Tr}\rho_i^{\otimes m}C_mT_m\longrightarrow0,
+\qquad i=1,2.
+\tag{96.7}
+$$
+
+On this same sector in the more displaced row, both separate alternative events have vanishing probability whereas the arithmetic-mixture event has full sector probability:
+
+$$
+\begin{aligned}
+\sum_{B\subset C_m}w_r(B)\operatorname{Tr}\xi_{r,B}
+1_{\{\mathcal B_{j,B}\ge t_{rB}\}}&\longrightarrow0,\qquad j=1,2,\\
+\sum_{B\subset C_m}w_r(B)\operatorname{Tr}\xi_{r,B}
+1_{\{\Omega_B\ge t_{rB}\}}&\longrightarrow p_r.
+\end{aligned}
+\tag{96.8}
+$$
+
+Equivalently, the three conditional block probes tend to $0,0,1$ in the original row-$r$ weighted probability restricted to $C_m$.
+
+Proof. The affine Gaussian (91.3) has full support, and $\mathcal D$ has nonempty interior and zero boundary mass. The common-to-row price discrepancy is $o_{\Pr}(1)$; the intersection with $F_m$ changes limiting mass by zero. Thus $\operatorname{Tr}\rho_i^{\otimes m}C_m\to p_i>0$. On typical sector blocks, (96.2) puts row $r$ strictly above $U_r$ with a uniform gap, and puts row $o$ strictly above at least one individual-arm threshold, where $\lambda=0$ or $1$ suffices in Theorem 94.1. Compactness and exhaustion therefore give, for example with $v_n=8\log n$,
+
+$$
+\operatorname{Tr}\rho_i^{\otimes m}C_m(I-P_i)\longrightarrow0,
+\qquad i=1,2.
+$$
+
+Lemma 95.1 proves (96.7), uniformly over feasible effects. The zero effect is feasible for both whole-model costs and has row loss $\operatorname{Tr}\rho_i^{\otimes m}C_m$, proving both sides of (96.6).
+
+For (96.8), row $r$ is strictly below both of its individual graphs in (96.2). Apply (94.4) to each actual $K_j$: its event is
+$g_{j,m}K_j\le n\alpha_{rj,m}$, a distance of order $n$ below the concentrated center. Chebyshev gives probability tending to zero. The arithmetic event tends to one by Theorem 94.1. The uniform margins and the original weights yield exactly the three limits in (96.8); atypical blocks have vanishing null mass. This is spectral separation on full thermal nulls with the actual weighted operators, not a statement about their norms or unweighted column angles.
+
+The exact positive masses are evaluated using the quantities of §95:
+
+$$
+p_i=\int_{\delta_0-\eta}^{\delta_0+\eta}
+\left[
+\Phi\!\left(\frac{\alpha_0+\eta-\mathfrak a_i(t)}{\sigma_0}\right)
+-\Phi\!\left(\frac{\alpha_0-\eta-\mathfrak a_i(t)}{\sigma_0}\right)
+\right]f_i(t)\,dt.
+\tag{96.9}
+$$
+
+All offsets and the correlation are retained. The sector is unnormalized and budget-specific, as in the original central problem. Its exact risk is not an evaluation of the risk on its complement or of the full experiment.
+

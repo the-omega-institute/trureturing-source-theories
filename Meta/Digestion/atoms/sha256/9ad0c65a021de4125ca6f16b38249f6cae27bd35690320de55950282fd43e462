@@ -1,0 +1,61 @@
+## 92. Explicit angular coefficient and physical curvature
+
+Write $u_j=g_j/2$, $q=u_2-u_1>0$, and $H_\lambda=(1-\lambda)u_1+\lambda u_2$ for $0\le\lambda\le1$. Define elementary functions
+
+$$
+\begin{aligned}
+\mathsf a_\lambda(z)&=\frac{\sinh((1-\lambda)z)}{\sinh z},&
+\mathsf b_\lambda(z)&=\frac{\sinh(\lambda z)}{\sinh z},\\
+w_\lambda&=\frac{\mathsf b_\lambda(q)\sinh u_2}{\sinh H_\lambda},&
+r_\lambda&=\frac{2\sinh u_1\sinh u_2
+[\mathsf a_\lambda'(q)\cosh u_1+\mathsf b_\lambda'(q)\cosh u_2]}
+{\sinh q\sinh H_\lambda},\\
+P_\lambda&=4(H_\lambda w_\lambda-\lambda u_2),&
+Q_\lambda&=r_\lambda+2\lambda u_2-2H_\lambda w_\lambda^2,\\
+C_i(\lambda)&=\Delta(P_\lambda s_iv+Q_\lambda v^2).
+\end{aligned}
+\tag{92.1}
+$$
+
+Primes here differentiate $z$; for example
+
+$$
+\mathsf b_\lambda'(q)=
+\frac{\lambda\cosh(\lambda q)\sinh q-\sinh(\lambda q)\cosh q}{\sinh^2q}.
+$$
+
+The analogous expression for $\mathsf a_\lambda'$ replaces $\lambda$ by $1-\lambda$. Thus all derivatives in $\lambda$ below are derivatives of explicit real elementary functions. One has $C_i(0)=C_i(1)=0$, with a removable analytic extension at $q=0$.
+
+For clarity, the previously obtained local coefficient has the following finite-row derivation. Normalize the two actual single matrices by their determinant square roots and use the first recovered eigenbasis:
+
+$$
+ X=\operatorname{diag}(e^{u_1},e^{-u_1}),\qquad
+ Y=\operatorname{Rot}(\omega)\operatorname{diag}(e^{u_2},e^{-u_2})\operatorname{Rot}(\omega)^{\mathsf T}.
+$$
+
+For the genuine base-first mean $X\#_\lambda Y=X^{1/2}(X^{-1/2}YX^{-1/2})^\lambda X^{1/2}$, the determinant-one Cayley–Hamilton identity gives
+
+$$
+ X\#_\lambda Y=\mathsf a_\lambda(z)X+\mathsf b_\lambda(z)Y,
+\qquad \cosh z=\cosh q+2\sinh u_1\sinh u_2\sin^2\omega.
+\tag{92.2}
+$$
+
+Its positive log eigenvalue is $H_\lambda+r_\lambda\omega^2+O(\omega^4)$ and its high angle is $w_\lambda\omega+O(\omega^3)$. For a null high vector at angle $\zeta$, subtracting the two original log expectations from
+$(H_\lambda+r_\lambda\omega^2)\cos(2\zeta-2w_\lambda\omega)$ gives $P_\lambda\zeta\omega+Q_\lambda\omega^2+O((|\zeta|+|\omega|)^4)$. The pure $\zeta^2$ terms cancel.
+
+Apply this first at the actual moving gaps and angles, with $\zeta=\theta_{i,m}-\phi_{1,m}$, $\omega=\phi_{2,m}-\phi_{1,m}$. Analytic functional calculus on the faithful collar gives the fourth-order remainder uniformly in $\lambda$, including two $\lambda$ derivatives; simultaneous angle reversal excludes odd total degrees. Hence, for the actual single blocks $M_{j,m}$ and actual null high vector $e_{i,m}$,
+
+$$
+\begin{aligned}
+\ell_{i,m}(\lambda)&=
+\langle e_{i,m},[\log(M_{1,m}\#_\lambda M_{2,m})
+-(1-\lambda)\log M_{1,m}-\lambda\log M_{2,m}]e_{i,m}\rangle,\\
+\frac dn\ell_{i,m}(\lambda)&\longrightarrow C_i(\lambda)
+\quad\hbox{uniformly in }\lambda\hbox{ in each null probability}.
+\end{aligned}
+\tag{92.3}
+$$
+
+Indeed the angles are $O(n^{-1/2})$, so the scaled fourth-order error is $O(n^{-1})$, while $d/n^2\to\Delta$. Scalar Fock sectors and log determinants interpolate exactly under the unnormalized mean. In particular the comparison score is the convex combination of the two actual scores minus $d\ell_{i,m}$, with no trace-one normalization.
+

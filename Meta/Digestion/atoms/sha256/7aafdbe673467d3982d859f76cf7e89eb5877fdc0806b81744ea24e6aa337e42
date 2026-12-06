@@ -1,0 +1,56 @@
+**Proposition 96.1 (Nonempty rectangle and its margins).** For all sufficiently small fixed admissible $a$, $\mathfrak m>0$. Throughout the closed rectangle in (96.1),
+
+$$
+\begin{gathered}
+b_-<\delta<b_+,\qquad \alpha>0,\quad\alpha-\delta>0,\\
+U_r(\delta)<\alpha<\min(h_{r1},\delta+h_{r2}),\qquad
+\alpha>\min(h_{o1},\delta+h_{o2})\ge U_o(\delta).
+\end{gathered}
+\tag{96.2}
+$$
+
+Proof. The physical angle separation in companion (123) is
+$A_r^0-A_o^0=|\nu|a^2+O(a^3)$ with $\nu\ne0$. Hence for both $j$,
+
+$$
+\begin{aligned}
+h_{rj}-h_{oj}
+&=\Delta g_j\chi^2(A_r^0-A_o^0)(A_r^0+A_o^0-2B_j^0)\\
+&=2\Delta g\chi^2D|\nu|a^3[1+O(a)]>0,\qquad
+c_r=\Delta\chi^2\mathcal H a^4[1+O(a)].
+\end{aligned}
+\tag{96.3}
+$$
+
+Thus $\min_j(h_{rj}-h_{oj})/c_r\to\infty$. At the center,
+$U_r(\delta_0)=h_{r1}-c_r<\alpha_0<h_{r1}$ and
+$\alpha_0-\delta_0=h_{r2}-c_r/2>0$. For the other row,
+
+$$
+\min(h_{o1},\delta_0+h_{o2})=h_{r1}-G<\alpha_0.
+$$
+
+The center lies strictly in the common strip by §93. Both $U_i$ and each minimum of the two single-arm graphs are $1$-Lipschitz. Moving in the closed rectangle loses at most $2\eta$ from any price-to-graph gap or second-price margin. Since every listed center margin is at least $\mathfrak m=8\eta$, (96.2) follows with positive uniform margins.
+
+The orders are explicit. The two row-$r$ graph gaps at the center are $c_r/2=\Theta(a^2)$; the other-row gap $G-c_r/2$ is $\Theta(a)$; both prices are $\Theta(1)$; and the distances to the common strip edges are $\Theta(a)$. For the last assertion each row-strip edge has its expansion in §93, and all row centers differ by $O(a)$, so the common distances have both upper and positive lower bounds of this order. Consequently, for sufficiently small $a$,
+
+$$
+\mathfrak m=c_r/2,\qquad \eta=c_r/16=\Theta(a^2).
+\tag{96.4}
+$$
+
+After movement across the rectangle the row-$r$ gaps remain at least $c_r/2-2\eta=3c_r/8$. One chooses and freezes $a$ first, then computes and freezes these positive rectangle margins, and only then takes $N,m\to\infty$. No shrinking rectangle in the copy limit is used.
+
+For an exact fixed-$a$ alternative to the curvature hypothesis, choose any fixed $\lambda_0$ with $c=C_r(\lambda_0)>0$, replace $c_r$ by $c$ in (96.1), and require its displayed $\mathfrak m$ to be positive. Then $U_r(\delta_0)\le h_{r1}-c$, so the same argument proves (96.2) and the theorem below. All its certificate quantities are evaluated by (92.1) and the actual row and strip data. A leading small-$a$ plot alone is not such a certificate.
+
+To define one observable finite sector, use the same $R_*=\max(R_1,R_2)$ in each block and set
+
+$$
+\alpha_{*,m}=\frac1n\log\frac{e^{nc_1}S_1}{R_*e^{-L}},\qquad
+C_m=F_m\cap\{|\delta_m-\delta_0|<\eta,
+\ |\alpha_{*,m}-\alpha_0|<\eta\}.
+\tag{96.5}
+$$
+
+The common score depends on observable block labels and the announced budgets. The common block coordinate uses the exact two-row estimate in Active Lemma 83.1. Its calibration inversion bounds the difference of ordered Fock eigenvalue lists by $O(n^{-1})$ at each fixed admissible $a$. For clarity, let $u_i$ be one of these faithful four-entry probability vectors and $u_o=u_i+\varepsilon$, with $\|\varepsilon\|=O(n^{-1})$ and $\sum_s\varepsilon_s=0$. Uniform positivity and Taylor expansion give $\sum_s u_i(s)\log(u_o(s)/u_i(s))=\sum_s\varepsilon_s+O(\|\varepsilon\|^2)=O(n^{-2})$. The variance under $u_i$ is also $O(n^{-2})$ since the entrywise log ratio is $O(n^{-1})$. The eigenoccupation coupling of Active §66 refines each original null block distribution by the actual truncated geometric spin excitation $k$. Its resulting occupation counts have the multinomial law of $m=n^2$ draws from $u_i$. The corresponding log-ratio sum therefore has bounded mean and variance under either row. In a block this sum equals $\log(R_o/R_i)-(g_o^\rho-g_i^\rho)k$. The actual null gaps have a common positive lower bound on this fixed faithful chart, so $k$ is tight uniformly in $d$ and the correction is $O_{\Pr_i}(1)$. Thus $\log(R_o/R_i)=O_{\Pr_i}(1)$ under each original null and the observable common price differs from its row price by $o_{\Pr_i}(1)$.
+

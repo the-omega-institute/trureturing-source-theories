@@ -1,0 +1,31 @@
+**Theorem 93.1 (Evaluated geometric graph).** In the curvature domain of Proposition 92.1 define
+
+$$
+ U_i(\delta)=\min_{0\le\lambda\le1}
+ \{(1-\lambda)h_{i1}+\lambda h_{i2}+\lambda\delta-C_i(\lambda)\}.
+\tag{93.1}
+$$
+
+Set $z=\delta+h_{i2}-h_{i1}$ and $d_i^-=C_i'(1)<0<d_i^+=C_i'(0)$. The complete fixed-$a$ evaluation is
+
+$$
+\begin{cases}
+\lambda_i=1,\quad U_i(\delta)=\delta+h_{i2},&z\le d_i^-,\\
+C_i'(\lambda_i)=z,\quad 0<\lambda_i<1,\quad
+U_i(\delta)=h_{i1}+\lambda_i z-C_i(\lambda_i),&d_i^-<z<d_i^+,\\
+\lambda_i=0,\quad U_i(\delta)=h_{i1},&z\ge d_i^+.
+\end{cases}
+\tag{93.2}
+$$
+
+The interior equation has exactly one root of the explicitly given elementary derivative (92.1). Thus (93.2) requires one strictly monotone scalar root, rather than a continuum minimization. The graph is $C^1$, concave and $1$-Lipschitz; $U_i'=\lambda_i$, and $U_i''=1/C_i''(\lambda_i)<0$ on the interior branch. It agrees with $m_i(\delta)=\min(h_{i1},\delta+h_{i2})$ outside, and is strictly below it inside
+
+$$
+h_{i1}-h_{i2}+C_i'(1)<\delta<h_{i1}-h_{i2}+C_i'(0).
+\tag{93.3}
+$$
+
+The largest vertical gap $m_i-U_i$ occurs exactly at $\delta=h_{i1}-h_{i2}$ and equals $\max C_i$.
+
+Proof. The derivative of the objective minus $h_{i1}$ is $z-C_i'(\lambda)$, and its second derivative is $-C_i''(\lambda)>0$. Its endpoint signs give (93.2), including equality. Differentiation gives the stated slopes. In (93.3), the endpoint pointing toward the interior has a strictly descending direction, so the minimum is strictly below the smaller endpoint value. To the left of $h_{i1}-h_{i2}$ the gap has derivative $1-\lambda_i>0$ inside (93.3); to the right it has derivative $-\lambda_i<0$. At the center its value is $\max C_i$.
+
