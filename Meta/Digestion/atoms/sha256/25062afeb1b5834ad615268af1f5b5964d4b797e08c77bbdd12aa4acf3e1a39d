@@ -1,0 +1,47 @@
+**theorem 277.1 (uniform common-frame stability).** For every physical two-mode frame and each of the four differences $d$ in (276.1),
+
+$$
+ d^2\le288(1-W_{10}).
+ \tag{277.1}
+$$
+
+The same assertion holds after relabelling the frame, or interchanging physical modes by the fermionic swap of §268. The constant is a uniform bound; optimality is not asserted.
+
+Proof. Write $w_0=W_{10}>0$ and rephase $\psi_1$ so $\langle\psi_1,J_w\psi_0\rangle=\sqrt{w_0}$. Put $P=J_w^\ast J_w$, $p=\|P\psi_0\|^2$ and
+
+$$
+ \phi_0=P\psi_0/\sqrt p,\qquad \phi_1=J_w\phi_0,\qquad
+ h=\sqrt{2(1-\sqrt{w_0})}.
+$$
+
+Here $w_0\le p\le1$, the vectors $\phi_0,\phi_1$ are orthonormal, and $\langle\phi_0,\psi_0\rangle=\sqrt p$, $\langle\psi_1,\phi_1\rangle=\sqrt{w_0/p}$ are both at least $\sqrt{w_0}$. Consequently $\|\psi_i-\phi_i\|\le h$ for $i=0,1$.
+
+For any two unit vectors $a,b$, a unitary $R$ mapping $a$ to $b$ and fixing their span's orthogonal complement can be chosen with $\|R-I\|=\|a-b\|$. Indeed, if $b=\alpha a+\beta v$, $\beta\ge0$, $v\perp a$, use $\left(\begin{smallmatrix}\alpha&-\beta\\\beta&\overline\alpha\end{smallmatrix}\right)$ on $(a,v)$. It is unitary and $R+R^\ast=2\operatorname{Re}(\alpha)I$ on that plane, proving the norm formula. For collinear vectors multiply their common line by $\alpha$.
+
+First apply this rotation to send $\psi_0$ to $\phi_0$, at cost at most $h$. Its image of $\psi_1$ lies in $\phi_0^\perp$ and is within $2h$ of $\phi_1$. A second such rotation inside $\phi_0^\perp$ fixes $\phi_0$ and sends that image to $\phi_1$, at cost at most $2h$. Their product $R$ satisfies $\|R-I\|\le3h$. The adjusted frame $\widetilde\psi_i=R\psi_i$ is genuinely saturated, since $J_w\widetilde\psi_0=\widetilde\psi_1$.
+
+For unit vectors, the half trace distance of their vector states is at most their vector distance. Hence each endpoint state's half trace distance under this adjustment is at most $3h$. For fixed source, a squared transition is the target expectation of the positive contraction $J|\psi_j\rangle\langle\psi_j|J^\ast$; for fixed target it is the source expectation of $J^\ast|\psi_i\rangle\langle\psi_i|J$. Changing the endpoints in succession therefore changes each transition probability by at most $6h$. Each matched difference vanishes in the saturated frame by Theorem 276.1, so $|d|\le12h$. Thus
+
+$$
+ d^2\le144h^2=288(1-\sqrt{w_0})\le288(1-w_0).
+$$
+
+For $w_0=0$, $|d|\le1$ proves (277.1) directly. $\square$
+
+For every rational $\lambda$, a necessary rational linear cut follows:
+
+$$
+ 2\lambda d-\lambda^2\le288(1-W_{10}),
+ \tag{277.2}
+$$
+
+because $2\lambda d-\lambda^2\le d^2$. Taking $d=C_{21}-C_{30}$ and $\lambda=23/200$ makes (275.2) violate (277.2) by $529/40000$. Thus the uniform estimate also supplies an exact linear separator for this witness.
+
+The square-root order in the stability estimate is sharp. Put $v=(|0\rangle+|1\rangle)/\sqrt2$ and $w=(|0\rangle-|1\rangle)/\sqrt2$. Take the vectors $|1\rangle\otimes v$, $|0\rangle\otimes v$, $|0\rangle\otimes w$, $|1\rangle\otimes w$ in that order. Rotate only the middle two vectors by the real coefficients $(\cos\theta,\sin\theta)$ and $(-\sin\theta,\cos\theta)$, respectively. Direct substitution of the literal jumps gives
+
+$$
+W_{10}=\cos^2\theta,\qquad C_{30}=\frac14,\qquad C_{21}=\frac{(\cos\theta-\sin\theta)^4}{4}.
+$$
+
+Hence $(C_{21}-C_{30})/\sqrt{1-W_{10}}\to-1$ as $\theta\downarrow0$. Assigning any ordered positive trace-one spectrum to the rotated orthonormal frame gives a faithful physical state. The example rules out a uniform bound of smaller order than $\sqrt{1-W_{10}}$ for this entry difference.
+

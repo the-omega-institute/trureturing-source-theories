@@ -1,0 +1,65 @@
+**proposition 275.1 (strict relaxed negativity at the exact Gibbs spectrum).** Put $z=27/200$ and $t=1/8+z/2=77/400$. The nonnegative rational tables
+
+$$
+ W=\begin{pmatrix}
+ 0&0&0&0\\1&0&0&0\\0&0&z&0\\0&0&1-2z&z
+ \end{pmatrix},\qquad
+ C=\begin{pmatrix}
+ t&0&0&0\\0&t&0&0\\1-2t&1/2-2t&0&0\\0&1/2&2z&1/4-z
+ \end{pmatrix}
+ \tag{275.2}
+$$
+
+satisfy all eight balance equalities, all $170$ joint upper rows of §271, all $51$ additional rows in the finite Bloch list below, and the entire nonlinear system (275.1). At $(r,c,u)=(2,1/8,1/2)$ their relaxed original objective is exactly
+
+$$
+ \Delta_{\mathrm{rel}}=-\frac{10295939}{698273014400}
+ <-\frac{14}{10^6}.
+ \tag{275.3}
+$$
+
+Proof. The balance equalities are $\sum_j(V^a_{ij}+V^a_{ji})=1$, counting a loop twice. The four loop sums $W_{ii}+C_{ii}$ are $(t,t,z,1/4)$; the six combined unoriented pair sums, in order $01,02,03,12,13,23$, are $(1,123/200,0,23/200,1/2,1)$. Thus the ten original upper rows hold. Substitution in the twelve rank-two rows (268.2) gives maximum left side $769/200$ for the warm choice and $327/100$ for the cold choice, both below $4$. The row sums are
+
+$$
+ q^w=(0,1,z,1-z),\qquad q^c=(t,t,1-2z,3/4+z).
+$$
+
+The common-occupation intervals in §271 admit $p=(0,t,0,1-t)$, with $\sum_i p_i=1$, so all twenty-eight occupation rows hold.
+
+For (275.1), every pair in either mode has $V^a_{ij}V^a_{ji}=0$. Set $A=V^b_{ii}$, $B=V^b_{jj}$, $q=q_i^b-q_j^b$ and $s=1-V^a_{ij}-V^a_{ji}-q^2-A-B$. The required inequality is exactly $s+2\sqrt{AB}\ge0$. In the same pair order the six values of $s$ are
+
+$$
+\begin{aligned}
+ a=w:\quad&(-77/200,\ 3319/6400,\ 34071/160000,\ 3319/6400,\ 34071/160000,\ 5239/40000),\\
+ a=c:\quad&(0,\ 9271/40000,\ 4671/40000,\ 71/40000,\ 13871/40000,\ -729/10000).
+\end{aligned}
+ \tag{275.4}
+$$
+
+Every entry is nonnegative except the warm pair $01$ and cold pair $23$. In those two cases $A=B$, respectively $77/400$ and $27/200$; the left sides of (275.1) are respectively $1$ and $8029/10000$. This proves all twelve nonlinear assertions. Every rational cut (271.1), for every rational cut parameter and positive rational scale, follows by its displayed tangent and square inequalities. In particular all spectator rows and every member of the finite $51$-cut list hold. Balance-equivalent shifts (272.1) preserve these conclusions.
+
+Here is a direct evaluation of the objective, independent of logarithm rounding. For $x=(2,1,1/8,1/16)$, $m_i=x_i^3$ and $T=\sum_i m_i=36873/4096$, the costs of (272.3) can be written
+
+$$
+ a^b_{ij}=g_b(t_b^3m_i+m_j-t_b^2x_i^2x_j-t_bx_ix_j^2)-f_bm_i,
+ \quad
+ (t_b,g_b,f_b)=
+ \begin{cases}
+ (2,1/4,765/1456),&b=w,\\
+ (16,9/16388,765/364),&b=c.
+ \end{cases}
+ \tag{275.5}
+$$
+
+The entropy numerator is $\mathcal H=T\log T-\sum_i m_i\log m_i-T\log(9\cdot4097/(8\cdot4096))$. Since $T=9\cdot4097/4096$ and $m=(8,1,1/512,1/4096)$, it reduces to $\mathcal H=(12399/4096)\log2$. With $v$ the row-major concatenation of (275.2), exact rational arithmetic gives
+
+$$
+ a\cdot v=-\frac{2591382497157}{4886718054400},\qquad
+ \alpha_0\mathcal H=\frac{3161745}{5963776},\qquad
+ \frac{a\cdot v+\alpha_0\mathcal H}{T}
+ =-\frac{10295939}{698273014400}.
+ \tag{275.6}
+$$
+
+This proves (275.3) for the relaxed objective with both original Gibbs fields and both mixed powers intact. $\square$
+

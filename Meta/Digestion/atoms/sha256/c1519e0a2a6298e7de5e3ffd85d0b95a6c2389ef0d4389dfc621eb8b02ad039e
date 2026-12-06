@@ -1,0 +1,13 @@
+## 278. Finite replay, provenance and the open original sign
+
+The evidence entry point is [gibbs_relaxation_witness.py](../wu-warm-coherence-evidence/sharp/gibbs_relaxation_witness.py), using adjacent [bloch_cover.py](../wu-warm-coherence-evidence/sharp/bloch_cover.py) and [bloch-cuts.json](../wu-warm-coherence-evidence/sharp/bloch-cuts.json). The latter contains exactly $51$ tuples $(a,i,j,t,s)$ specifying (271.1), with mode $0=w$, $1=c$, $i<j$ and rational strings for $t,s$. Installation uses (272.1). The dependencies are adjacent [joint_cover.py](../wu-warm-coherence-evidence/sharp/joint_cover.py), [joint_cuts.py](../wu-warm-coherence-evidence/sharp/joint_cuts.py), [sharp_cover.py](../wu-warm-coherence-evidence/sharp/sharp_cover.py), [cuts.py](../wu-warm-coherence-evidence/sharp/cuts.py), and the already certified sibling [lower/exact_replay.py](../wu-warm-coherence-evidence/lower/exact_replay.py).
+
+Run `python3 -B gibbs_relaxation_witness.py` from the `sharp` directory. The no-option path uses exact fractions and the standard library. It installs $170+51=221$ upper rows, checks all balances and installed inequalities, and checks all twelve instances of (275.1) by $s\ge0$ or $s^2\le4AB$. Its outward entropy upper bound also gives $\Delta_{\mathrm{rel}}<-14/10^6$. A fresh terminal replay returned `PASS` with identity gap `23/200`; replay with the published entropy backend also returned `PASS`. No separate slab computation is needed for these pointwise assertions.
+
+The checker additionally contains a different rational table with upper bound $-1/40000$ that satisfies the $221$ selected rows but violates the further individual cut $(a,i,j,t,s)=(0,0,1,0,127/128)$ by $15/1806448$. That first table proves only insufficiency of the finite list. It is the second table (275.2), with the proof in §275, that survives the entire nonlinear phase-blind pairwise family.
+
+| New evidence file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `gibbs_relaxation_witness.py` | 3156 | `5b1028d9a4195a734f128d16203b8de0ada362aae435727ce673a7455fd3d6c3` |
+| `bloch_cover.py` | 3000 | `02d87e46c47aacdd10634ecd2eac8bc426efa8fa4e26fdad70a6a8c54e403170` |
+| `bloch-cuts.json` | 1397 | `3b6eb250d8972f6434221b9c7bf94b28658d1bc52a143ef339fb583e5eaf91f6` |

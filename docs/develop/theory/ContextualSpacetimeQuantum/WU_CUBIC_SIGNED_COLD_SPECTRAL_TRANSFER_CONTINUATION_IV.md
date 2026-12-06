@@ -4333,3 +4333,191 @@ Together with Theorem 269.1, Theorem 273.1 certifies $71/500\le c\le73/500$ with
 Jinsong Wu retains attribution for the original functional and coefficient: [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The transition costs, rational Bernstein/entropy method and repair mechanism are inherited from §§255–259; the full rank-two cuts are those of §§267–268. The supplied spectator-Bloch argument, checked in the supplied Pro audit, yields §§270–271; that mathematical audit is separate from the owner's finite slab replay. No literature-wide novelty, inferred publication approval, or Lean/kernel verification is asserted here.
 
 ## 追加锚（本行以下为增补区）
+
+## 275. An exact Gibbs-spectrum witness for the full pairwise phase-blind relaxation
+
+This append continues §§270–274 at Theory main pin `546a032ad54b7de82ff60011e729a6e6fdb8c9d2`, with read-only main-repository context `90789112339253a9b91369309f6d6429de354358`. Keep the literal jumps, ordinary trace, natural logarithms, physical root odds $(2,16)$ and original deficit of (270.1)–(272.3). Indices are zero-based and target-first. A transition table is called physical only when both tables come from one orthonormal complex frame in $\mathbb C^2\otimes\mathbb C^2$.
+
+For either mode $a$, write $V^w=W$, $V^c=C$ and $q_i^a=\sum_k V^a_{ik}$. The full pairwise phase-blind relaxation considered here is, for both ordered mode choices $a\ne b$ and every $i<j$,
+
+$$
+ (\sqrt{V^a_{ij}}+\sqrt{V^a_{ji}})^2
+ +(q_i^b-q_j^b)^2+(\sqrt{V^b_{ii}}-\sqrt{V^b_{jj}})^2\le1.
+ \tag{275.1}
+$$
+
+This is (270.3) with the loop sum minimized separately for each pair, retaining both oriented transition roots. It does not require a simultaneous assignment of all complex loop phases.
+
+**proposition 275.1 (strict relaxed negativity at the exact Gibbs spectrum).** Put $z=27/200$ and $t=1/8+z/2=77/400$. The nonnegative rational tables
+
+$$
+ W=\begin{pmatrix}
+ 0&0&0&0\\1&0&0&0\\0&0&z&0\\0&0&1-2z&z
+ \end{pmatrix},\qquad
+ C=\begin{pmatrix}
+ t&0&0&0\\0&t&0&0\\1-2t&1/2-2t&0&0\\0&1/2&2z&1/4-z
+ \end{pmatrix}
+ \tag{275.2}
+$$
+
+satisfy all eight balance equalities, all $170$ joint upper rows of §271, all $51$ additional rows in the finite Bloch list below, and the entire nonlinear system (275.1). At $(r,c,u)=(2,1/8,1/2)$ their relaxed original objective is exactly
+
+$$
+ \Delta_{\mathrm{rel}}=-\frac{10295939}{698273014400}
+ <-\frac{14}{10^6}.
+ \tag{275.3}
+$$
+
+Proof. The balance equalities are $\sum_j(V^a_{ij}+V^a_{ji})=1$, counting a loop twice. The four loop sums $W_{ii}+C_{ii}$ are $(t,t,z,1/4)$; the six combined unoriented pair sums, in order $01,02,03,12,13,23$, are $(1,123/200,0,23/200,1/2,1)$. Thus the ten original upper rows hold. Substitution in the twelve rank-two rows (268.2) gives maximum left side $769/200$ for the warm choice and $327/100$ for the cold choice, both below $4$. The row sums are
+
+$$
+ q^w=(0,1,z,1-z),\qquad q^c=(t,t,1-2z,3/4+z).
+$$
+
+The common-occupation intervals in §271 admit $p=(0,t,0,1-t)$, with $\sum_i p_i=1$, so all twenty-eight occupation rows hold.
+
+For (275.1), every pair in either mode has $V^a_{ij}V^a_{ji}=0$. Set $A=V^b_{ii}$, $B=V^b_{jj}$, $q=q_i^b-q_j^b$ and $s=1-V^a_{ij}-V^a_{ji}-q^2-A-B$. The required inequality is exactly $s+2\sqrt{AB}\ge0$. In the same pair order the six values of $s$ are
+
+$$
+\begin{aligned}
+ a=w:\quad&(-77/200,\ 3319/6400,\ 34071/160000,\ 3319/6400,\ 34071/160000,\ 5239/40000),\\
+ a=c:\quad&(0,\ 9271/40000,\ 4671/40000,\ 71/40000,\ 13871/40000,\ -729/10000).
+\end{aligned}
+ \tag{275.4}
+$$
+
+Every entry is nonnegative except the warm pair $01$ and cold pair $23$. In those two cases $A=B$, respectively $77/400$ and $27/200$; the left sides of (275.1) are respectively $1$ and $8029/10000$. This proves all twelve nonlinear assertions. Every rational cut (271.1), for every rational cut parameter and positive rational scale, follows by its displayed tangent and square inequalities. In particular all spectator rows and every member of the finite $51$-cut list hold. Balance-equivalent shifts (272.1) preserve these conclusions.
+
+Here is a direct evaluation of the objective, independent of logarithm rounding. For $x=(2,1,1/8,1/16)$, $m_i=x_i^3$ and $T=\sum_i m_i=36873/4096$, the costs of (272.3) can be written
+
+$$
+ a^b_{ij}=g_b(t_b^3m_i+m_j-t_b^2x_i^2x_j-t_bx_ix_j^2)-f_bm_i,
+ \quad
+ (t_b,g_b,f_b)=
+ \begin{cases}
+ (2,1/4,765/1456),&b=w,\\
+ (16,9/16388,765/364),&b=c.
+ \end{cases}
+ \tag{275.5}
+$$
+
+The entropy numerator is $\mathcal H=T\log T-\sum_i m_i\log m_i-T\log(9\cdot4097/(8\cdot4096))$. Since $T=9\cdot4097/4096$ and $m=(8,1,1/512,1/4096)$, it reduces to $\mathcal H=(12399/4096)\log2$. With $v$ the row-major concatenation of (275.2), exact rational arithmetic gives
+
+$$
+ a\cdot v=-\frac{2591382497157}{4886718054400},\qquad
+ \alpha_0\mathcal H=\frac{3161745}{5963776},\qquad
+ \frac{a\cdot v+\alpha_0\mathcal H}{T}
+ =-\frac{10295939}{698273014400}.
+ \tag{275.6}
+$$
+
+This proves (275.3) for the relaxed objective with both original Gibbs fields and both mixed powers intact. $\square$
+
+## 276. Genuine saturation forces four common-frame identities
+
+**theorem 276.1 (physical compatibility at a saturated warm transition).** For an actual common orthonormal complex frame of the two literal jumps, $W_{10}=1$ implies
+
+$$
+ C_{21}=C_{30},\qquad C_{20}=C_{31},\qquad
+ C_{12}=C_{03},\qquad C_{02}=C_{13}.
+ \tag{276.1}
+$$
+
+Proof. The chain $1=|\langle\psi_1,J_w\psi_0\rangle|\le\|J_w\psi_0\|\le1$ forces $\psi_0$ into the initial space of $J_w$ and $\psi_1$ to be its image, up to phase. Rephase to write $\psi_0=|1\rangle\otimes v$ and $\psi_1=|0\rangle\otimes v$ for a unit cold vector $v$. Choose a unit cold vector $w\perp v$. Completeness of this four-dimensional frame gives
+
+$$
+ \psi_k=a_k|0\rangle\otimes w+b_k|1\rangle\otimes w\quad(k=2,3),
+ \qquad
+ U=\begin{pmatrix}a_2&a_3\\b_2&b_3\end{pmatrix}\in U(2).
+ \tag{276.2}
+$$
+
+Let $A=\langle w,ev\rangle$ and $B=\langle v,ew\rangle$. The actual parity sign in $J_c=Z\otimes e$ gives, for $k=2,3$,
+
+$$
+ C_{k0}=|A|^2|b_k|^2,\quad C_{k1}=|A|^2|a_k|^2,\qquad
+ C_{0k}=|B|^2|b_k|^2,\quad C_{1k}=|B|^2|a_k|^2.
+ \tag{276.3}
+$$
+
+The row and column norms of $U$ imply $|a_2|^2=|b_3|^2$ and $|b_2|^2=|a_3|^2$. These give exactly the four equalities (276.1), including the two reverse-transition companions. No real-frame assumption is used. $\square$
+
+In (275.2), $W_{10}=1$ but
+
+$$
+ C_{21}-C_{30}=\frac12-2t=\frac{23}{200},\qquad
+ C_{20}-C_{31}=\frac{23}{200},\qquad
+ C_{12}-C_{03}=C_{02}-C_{13}=0.
+ \tag{276.4}
+$$
+
+Thus $23/200$ is the exact violation of a necessary physical identity, not a negative physical deficit. This obstruction persists after imposing the saturated-pair loop relation (270.7): that pair has $q_0^c=q_1^c=t$ and equal loop squares $t$, so opposite loop amplitudes can satisfy that relation algebraically. Identity (276.1) additionally tests compatibility with the same remaining two frame vectors. No physical realization of the loop data is inferred.
+
+## 277. A uniform stability bound near genuine saturation
+
+**theorem 277.1 (uniform common-frame stability).** For every physical two-mode frame and each of the four differences $d$ in (276.1),
+
+$$
+ d^2\le288(1-W_{10}).
+ \tag{277.1}
+$$
+
+The same assertion holds after relabelling the frame, or interchanging physical modes by the fermionic swap of §268. The constant is a uniform bound; optimality is not asserted.
+
+Proof. Write $w_0=W_{10}>0$ and rephase $\psi_1$ so $\langle\psi_1,J_w\psi_0\rangle=\sqrt{w_0}$. Put $P=J_w^\ast J_w$, $p=\|P\psi_0\|^2$ and
+
+$$
+ \phi_0=P\psi_0/\sqrt p,\qquad \phi_1=J_w\phi_0,\qquad
+ h=\sqrt{2(1-\sqrt{w_0})}.
+$$
+
+Here $w_0\le p\le1$, the vectors $\phi_0,\phi_1$ are orthonormal, and $\langle\phi_0,\psi_0\rangle=\sqrt p$, $\langle\psi_1,\phi_1\rangle=\sqrt{w_0/p}$ are both at least $\sqrt{w_0}$. Consequently $\|\psi_i-\phi_i\|\le h$ for $i=0,1$.
+
+For any two unit vectors $a,b$, a unitary $R$ mapping $a$ to $b$ and fixing their span's orthogonal complement can be chosen with $\|R-I\|=\|a-b\|$. Indeed, if $b=\alpha a+\beta v$, $\beta\ge0$, $v\perp a$, use $\left(\begin{smallmatrix}\alpha&-\beta\\\beta&\overline\alpha\end{smallmatrix}\right)$ on $(a,v)$. It is unitary and $R+R^\ast=2\operatorname{Re}(\alpha)I$ on that plane, proving the norm formula. For collinear vectors multiply their common line by $\alpha$.
+
+First apply this rotation to send $\psi_0$ to $\phi_0$, at cost at most $h$. Its image of $\psi_1$ lies in $\phi_0^\perp$ and is within $2h$ of $\phi_1$. A second such rotation inside $\phi_0^\perp$ fixes $\phi_0$ and sends that image to $\phi_1$, at cost at most $2h$. Their product $R$ satisfies $\|R-I\|\le3h$. The adjusted frame $\widetilde\psi_i=R\psi_i$ is genuinely saturated, since $J_w\widetilde\psi_0=\widetilde\psi_1$.
+
+For unit vectors, the half trace distance of their vector states is at most their vector distance. Hence each endpoint state's half trace distance under this adjustment is at most $3h$. For fixed source, a squared transition is the target expectation of the positive contraction $J|\psi_j\rangle\langle\psi_j|J^\ast$; for fixed target it is the source expectation of $J^\ast|\psi_i\rangle\langle\psi_i|J$. Changing the endpoints in succession therefore changes each transition probability by at most $6h$. Each matched difference vanishes in the saturated frame by Theorem 276.1, so $|d|\le12h$. Thus
+
+$$
+ d^2\le144h^2=288(1-\sqrt{w_0})\le288(1-w_0).
+$$
+
+For $w_0=0$, $|d|\le1$ proves (277.1) directly. $\square$
+
+For every rational $\lambda$, a necessary rational linear cut follows:
+
+$$
+ 2\lambda d-\lambda^2\le288(1-W_{10}),
+ \tag{277.2}
+$$
+
+because $2\lambda d-\lambda^2\le d^2$. Taking $d=C_{21}-C_{30}$ and $\lambda=23/200$ makes (275.2) violate (277.2) by $529/40000$. Thus the uniform estimate also supplies an exact linear separator for this witness.
+
+The square-root order in the stability estimate is sharp. Put $v=(|0\rangle+|1\rangle)/\sqrt2$ and $w=(|0\rangle-|1\rangle)/\sqrt2$. Take the vectors $|1\rangle\otimes v$, $|0\rangle\otimes v$, $|0\rangle\otimes w$, $|1\rangle\otimes w$ in that order. Rotate only the middle two vectors by the real coefficients $(\cos\theta,\sin\theta)$ and $(-\sin\theta,\cos\theta)$, respectively. Direct substitution of the literal jumps gives
+
+$$
+W_{10}=\cos^2\theta,\qquad C_{30}=\frac14,\qquad C_{21}=\frac{(\cos\theta-\sin\theta)^4}{4}.
+$$
+
+Hence $(C_{21}-C_{30})/\sqrt{1-W_{10}}\to-1$ as $\theta\downarrow0$. Assigning any ordered positive trace-one spectrum to the rotated orthonormal frame gives a faithful physical state. The example rules out a uniform bound of smaller order than $\sqrt{1-W_{10}}$ for this entry difference.
+
+## 278. Finite replay, provenance and the open original sign
+
+The evidence entry point is [gibbs_relaxation_witness.py](../wu-warm-coherence-evidence/sharp/gibbs_relaxation_witness.py), using adjacent [bloch_cover.py](../wu-warm-coherence-evidence/sharp/bloch_cover.py) and [bloch-cuts.json](../wu-warm-coherence-evidence/sharp/bloch-cuts.json). The latter contains exactly $51$ tuples $(a,i,j,t,s)$ specifying (271.1), with mode $0=w$, $1=c$, $i<j$ and rational strings for $t,s$. Installation uses (272.1). The dependencies are adjacent [joint_cover.py](../wu-warm-coherence-evidence/sharp/joint_cover.py), [joint_cuts.py](../wu-warm-coherence-evidence/sharp/joint_cuts.py), [sharp_cover.py](../wu-warm-coherence-evidence/sharp/sharp_cover.py), [cuts.py](../wu-warm-coherence-evidence/sharp/cuts.py), and the already certified sibling [lower/exact_replay.py](../wu-warm-coherence-evidence/lower/exact_replay.py).
+
+Run `python3 -B gibbs_relaxation_witness.py` from the `sharp` directory. The no-option path uses exact fractions and the standard library. It installs $170+51=221$ upper rows, checks all balances and installed inequalities, and checks all twelve instances of (275.1) by $s\ge0$ or $s^2\le4AB$. Its outward entropy upper bound also gives $\Delta_{\mathrm{rel}}<-14/10^6$. A fresh terminal replay returned `PASS` with identity gap `23/200`; replay with the published entropy backend also returned `PASS`. No separate slab computation is needed for these pointwise assertions.
+
+The checker additionally contains a different rational table with upper bound $-1/40000$ that satisfies the $221$ selected rows but violates the further individual cut $(a,i,j,t,s)=(0,0,1,0,127/128)$ by $15/1806448$. That first table proves only insufficiency of the finite list. It is the second table (275.2), with the proof in §275, that survives the entire nonlinear phase-blind pairwise family.
+
+| New evidence file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `gibbs_relaxation_witness.py` | 3156 | `5b1028d9a4195a734f128d16203b8de0ada362aae435727ce673a7455fd3d6c3` |
+| `bloch_cover.py` | 3000 | `02d87e46c47aacdd10634ecd2eac8bc426efa8fa4e26fdad70a6a8c54e403170` |
+| `bloch-cuts.json` | 1397 | `3b6eb250d8972f6434221b9c7bf94b28658d1bc52a143ef339fb583e5eaf91f6` |
+
+Wu retains attribution for the original functional and coefficient, [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The supplied Gibbs-saturation proof and rational checker provide the constructions here; the four identities, uniform rotation estimate and exact arithmetic were independently checked for this append. The pairwise Bloch theorem and finite-cut conventions are inherited from §§270–272.
+
+The original sign for arbitrary coherent physical states remains open. The negative number (275.3) is attained by a nonphysical transition table, so it gives no negative state on the physical orbit with this spectrum. The actual Gibbs state $D$ of (270.1) has these ordered roots and $\Delta(D)=0$. The original-observable transformation in §274 and all previously certified slabs retain their stated scope; this append adds no positive slab and no physical counterexample. These are ordinary mathematical proofs and exact finite arithmetic, without a Lean/kernel verification claim.
+
+## 追加锚（本行以下为增补区）
