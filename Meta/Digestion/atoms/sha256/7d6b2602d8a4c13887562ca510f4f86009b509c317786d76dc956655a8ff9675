@@ -1,0 +1,85 @@
+**Theorem 43.1.** There are two sequences of
+connected physical weighted graphs, each on $4n$ vertices
+of maximal degree five, all masses one, equal first Betti
+numbers, same vertex and edge sets at each $n$, and identical
+complete port heat and resolvent at every time and parameter.
+The grounded thermal gap is at least one in both. Their
+unnormalized degree-one Hodge trace differences divided by
+$4n$ have noncommuting iterated long-time and volume limits.
+
+Construction. For each $n\ge1$, use a trunk path on $n$
+labelled ports with unit edge conductances. At each port
+attach a triple of hidden vertices, connected to that port
+by three identical positive conductances
+$a_n=1/n$ (or any $a_n>0$ tending to zero). Internally the
+three hidden vertices form a weighted path with two edges
+of weight $b_n$. In model $G_n^{(1)}$ set $b_n=1$ and in
+model $G_n^{(2)}$ set $b_n=a_n$. These are two physical
+graphs with precisely the same support and external
+conductances, so their edge and Betti counts agree.
+The maximum degree is at most five.
+
+Add unit reservoir ground at every vertex for the thermal
+experiment, giving stiffness $I+L_G$ and gap at least one.
+For Hodge traces remove the grounds as in §22. On each
+hidden triple its orthogonal zero-sum space $W_j$ reduces
+the Laplacian and has eigenvalues $a_n+b_n$ and
+$a_n+3b_n$, since the physical unit three-vertex path has
+positive eigenvalues one and three. The complementary
+visible space consists of all port coordinates and the
+constant coordinate in each triple. It reduces the
+Laplacian with a restriction common to both models,
+independent of the internal hidden edge weight. This is
+checked directly from the equal port links: their row on
+each triple is constant and the internal path Laplacian
+kills its constant vector. The complete thermal port
+heat and resolvent blocks therefore agree for the actual
+grounded experiment at all $t\ge0$ and resolvent parameters,
+including the static response.
+
+The common vertex and edge sets give identical $b_0,b_1$.
+The degree-zero positive visible restrictions coincide.
+The equality of positive spectra between $\Delta_0$ and
+$\Delta_1$ in each graph therefore gives EXACTLY
+
+$$
+\begin{aligned}
+\mathcal H_n(t)
+&=\frac{\operatorname{Tr}e^{-t\Delta_1(G_n^{(2)})}
+       -\operatorname{Tr}e^{-t\Delta_1(G_n^{(1)})}}{4n}\\
+&=\frac14\left[
+e^{-2ta_n}+e^{-4ta_n}
+-e^{-t(a_n+1)}-e^{-t(a_n+3)}\right].
+\end{aligned}
+$$
+
+For every finite $n$, $\lim_{t\to\infty}\mathcal H_n(t)=0$.
+For every fixed $t>0$, the volume limit is
+$(2-e^{-t}-e^{-3t})/4$, whose long-time limit is $1/2$.
+Hence the iterated limits differ. Along joint scales
+$t_n\to\infty$ and $t_na_n\to u\in[0,\infty]$, the exact
+same physical family has limit
+
+$$
+\lim_n\mathcal H_n(t_n)=\tfrac14(e^{-2u}+e^{-4u}),
+$$
+
+with zero at $u=\infty$. This follows from the four displayed
+terms and $a_n\to0$. Thus the invisible positive spectral mass
+has a complete joint crossover. Every finite graph has
+unchanged homology and all present conductances are positive.
+The conductance floor hypothesis of Theorem 41.1 fails, while
+the grounded thermal gap and common port experiment persist.
+The full degree-zero minus degree-one supertrace of each
+graph itself remains exactly its Euler characteristic.
+The noncommuting statement concerns the separate degree-one
+heat trace and difference across models, not a changing
+finite graph supertrace.
+
+This extends the isospectral Betti separation in §22.7 in a
+different direction: identical complete port data, identical
+homology, and positive hidden spectra escaping to zero in
+a physical joint scale. The uniform low-spectrum theorem is
+independent of port visibility and quantitatively controls
+when such an exchange can be justified.
+
