@@ -1,0 +1,4 @@
+## 406. A uniform neighborhood of the cold rotation orbit
+
+Keep Wu's original signed cubic functional $F$ of §402, with actual odds $(2,16)$, occupation order $(00,01,10,11)$, literal warm jump $e\otimes I$, cold jump $Z\otimes e$, and reference $D=R^3/N$ where $R=\operatorname{diag}(1,16,2,32)$ and $N=36873$. The norm $\|\cdot\|_2$ below is the unhalved Hilbert–Schmidt norm. Write $P(Y)=(Y+Z_wYZ_w)/2$ with $Z_w=Z\otimes I$, and let $Y_V=(I\otimes V)R(I\otimes V^*)$ for $V\in U(2)$.
+

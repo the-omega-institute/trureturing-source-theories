@@ -1198,3 +1198,51 @@ The unrestricted all-orientation spectral box remains open.
 [Replay](../../wu-complex-gibbs-hessian-20261207/replay.py) · [Certificate](../../wu-complex-gibbs-hessian-20261207/certificate.json)
 
 ## 追加锚（本行以下为增补区）
+
+## 406. A uniform neighborhood of the cold rotation orbit
+
+Keep Wu's original signed cubic functional $F$ of §402, with actual odds $(2,16)$, occupation order $(00,01,10,11)$, literal warm jump $e\otimes I$, cold jump $Z\otimes e$, and reference $D=R^3/N$ where $R=\operatorname{diag}(1,16,2,32)$ and $N=36873$. The norm $\|\cdot\|_2$ below is the unhalved Hilbert–Schmidt norm. Write $P(Y)=(Y+Z_wYZ_w)/2$ with $Z_w=Z\otimes I$, and let $Y_V=(I\otimes V)R(I\otimes V^*)$ for $V\in U(2)$.
+
+**Theorem 406.1 (Uniform transverse inequality along the cold orbit).** For every $c>0$, $V\in U(2)$ and Hermitian $Y$ with $\|Y-cY_V\|_{\mathrm{op}}\le 10^{-6}c$, the matrix $Y$ is positive definite and
+$$
+F(Y)\ge F(P(Y))+6c\|Y-P(Y)\|_2^2\ge 0.
+$$
+The zero set within this neighborhood consists of the Gibbs ray. When $P(Y)=cY_V$, the first term is exactly $c^3 N(8100/58081)|V_{01}|^4$ by §404.
+
+To compute the Hessian, conjugation by a diagonal cold phase preserves $F$. It fixes the Gibbs field and warm jump and multiplies the cold jump by a scalar phase. A cold root with eigenvalues $1,16$ has diagonal entries $1+15\sin^2\theta,16-15\sin^2\theta$ and off-diagonal modulus $15\cos\theta\sin\theta$ for some $\theta\in[0,\pi/2]$. Thus after a diagonal phase it is the conjugate by the real rotation with first column $(\cos\theta,\sin\theta)^\top$. Rotate the base back to $R$ by this rotation. Write $m=\tan\theta$, $d=1+m^2$. The transformed cold jump is $Z\otimes L$, and the transformed field is $3(\log 2)C-(\log N)I$, where
+$$
+L=d^{-1}\begin{pmatrix}m&1\\-m^2&-m\end{pmatrix},\qquad
+C=\operatorname{diag}(0,1)\otimes I+d^{-1}I\otimes\begin{pmatrix}4m^2&4m\\4m&4\end{pmatrix}.
+$$
+The warm jump stays $e\otimes I$.
+
+A Hermitian direction in the kernel of $P$ has the form $W=\begin{pmatrix}0&B\\ B^*&0\end{pmatrix}$ with arbitrary complex $B\in M_2$. Let $z$ list its four entries. Use $(x_i)=(1,16,2,32)$, $(k_i)=(0,4,1,5)$, and $A_2=RW^2+WRW+W^2R$. The quadratic coefficient of the entropy times $\alpha$ is
+$$
+\frac{255}{1456}\left[
+9\sum_{i<j,\ \mathrm{warm\ cross}}\frac{x_i^2k_i-x_j^2k_j}{x_i-x_j}|W_{ij}|^2
+-3\operatorname{Tr}(A_2C)
+\right].
+$$
+Indeed the trace spectral Hessian of $3x^3\log x$ supplies the displayed divided difference plus $3(x_i+x_j)$. The linear trace variation of $Y^3$ vanishes for transverse $W$. The mass term and the scalar part of the field give a quadratic coefficient $-\operatorname{Tr}(A_2)=-3\sum(x_i+x_j)|W_{ij}|^2$, cancelling those extra terms. Each directed energy term is cubic. Its quadratic coefficient is obtained from the average of its values at $R+W$ and $R-W$, less its value at $R$, using the signed jumps after rotation.
+
+The resulting quadratic coefficient of $F$ is $z^*P_4(m)z/(1+m^2)^2$, where $P_4$ is the real symmetric quartic matrix polynomial in the accompanying exact replay. To identify it, multiply the full real quadratic form in the eight coordinates of $B$ by $(1+m^2)^2$. The energy is quadratic in the entries of $L$ and the entropy field is linear in $C$, so this multiplication gives degree at most four. Compute the form at $m=0,\pm1,\pm2$ on every real coordinate and pair of coordinates. Exact interpolation identifies every coefficient, including the two identical diagonal blocks for real and imaginary parts and their zero cross block.
+
+Subtract $16(1+m^2)^2 I_4$ from $P_4(m)$ and call the result $S(m)$. The replay constructs the five degree-four Bernstein matrices of $S$ on $[0,1]$ and the five of $n^4S(1/n)$ on $[0,1]$. For a matrix polynomial $\sum_i A_i x^i$, the $j$th such matrix is $\sum_{i\le j}\binom ji A_i/\binom4i$. Each of the ten matrices is positive definite by rational LDL elimination. The least among the forty pivots is $484735/852176>0$. Since the Bernstein weights are nonnegative and sum to one, the quadratic coefficient is at least $16\|z\|^2=8\|W\|_2^2$. The reciprocal chart includes $\theta=\pi/2$. In particular,
+$$
+D^2F(Y_V)[W,W]\ge16\|W\|_2^2
+$$
+for the full complex transverse space at every cold rotation.
+
+For comparison away from the base use the third derivative estimate of §403. The same bound $|D^3F(A)[E,W,W]|\le 4\cdot10^6\|E\|_{\mathrm{op}}\|W\|_2^2$ holds on $\|A-Y_V\|_{\mathrm{op}}\le1/2$ uniformly in $V$. The spectral estimates of §403 apply because the eigenvalues of every $Y_V$ equal those of $R$. In particular $A\ge I/2$, $\|A\|_{\mathrm{op}}<33$, and summing $(x_i\pm 1/2)^3$ gives $30000<\operatorname{Tr}(A^3)<2^{18}$. The resolvent bounds for derivatives of $\log A$, the cubic terms and the scalar mass term only use these spectral bounds and the norms of the fixed physical jumps and field. Consequently the transverse Hessian is bounded below by $12\|W\|_2^2$ throughout the radius-$10^{-6}$ neighborhood of any $Y_V$.
+
+For $c=1$, set $W=Y-P(Y)$. Contractivity of $P$ puts the entire segment $P(Y)+uW$ for $0\le u\le1$ in the same neighborhood. It consists of positive matrices by the spectral bound. Invariance under conjugation by $Z_w$ makes $F(P(Y)+uW)$ even in $u$. Integrating the Hessian bound twice gives $F(Y)\ge F(P(Y))+6\|W\|_2^2$. For the sign and equality of the pinched deficit, use the exact mass-entropy chain and two directed Schatten Hölder bounds of §403. The two cold blocks pay their actual cold Gibbs entropies by Lemma 35.3 of the rank-two and unequal-temperature volume. The warm block-weight root pays its warm Gibbs entropy since $\alpha(2)>\alpha(16)$. Equality forces cold Gibbs roots in both blocks and the warm Gibbs weight, giving $P(Y)$ on the Gibbs ray. Equality for $Y$ also forces $W=0$. Cubic homogeneity of $F$ gives the stated result at general $c$. $\square$
+
+## 407. A nonclassical state in the certified neighborhood
+
+**Corollary 407.1 (Explicit full-rank example).** Put $A=\begin{pmatrix}17/2&-15/2\\-15/2&17/2\end{pmatrix}$, $B=10^{-7}\begin{pmatrix}i&1\\2&-i\end{pmatrix}$ and $Y=\begin{pmatrix}A&B\\ B^*&2A\end{pmatrix}$. Then $\rho=Y^3/\operatorname{Tr}(Y^3)$ is faithful, its ordinary signed physical deficit is positive by Theorem 406.1, and it has no nonscalar local Hermitian commutant on either factor.
+
+Here $P(Y)$ is the cold orbit root at $|V_{01}|^2=1/2$. The square Hilbert–Schmidt norm of the perturbation is $14\cdot10^{-14}$. If $Y$ commutes with a warm local Hermitian having diagonal entries $a,b$ and upper off-diagonal $z$, the off-diagonal block equation is $(a-b)B+z A=0$. Linear independence forces $a=b$ and $z=0$. A cold local Hermitian commuting with $Y$ must commute with $A$, so it belongs to the span of $I,A$ by simple spectrum. Since $[A,B]\ne0$, it is scalar. Functional calculus gives the same local commutants for $Y$ and $\rho$. The replay evaluates $\operatorname{Tr}(Y^3)$ and the quadratic gain exactly, giving $\Delta(\rho)\ge20655000000000013496/592426200000000086037$. $\square$
+
+The original signed cubic question and exponent are Wu's, arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55). A Codex CLI worker derived the two-chart rational certificate on Theory revision `f2b1799bcdc3b72212d4f4946c0d9d967a8bd997`. The native exact replay was repeated independently. The proof is local to the stated physical root orbit at odds $(2,16)$. The all-state cubic problem and formal coverage remain open. [Exact replay](../../wu-cold-orbit-transverse-20261207/replay.py)
+
+## 追加锚（本行以下为增补区）
