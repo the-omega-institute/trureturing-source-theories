@@ -1,0 +1,4 @@
+## 517. Bell projections bound the logarithmic width rate
+
+For $\mathcal H=(\mathbb C^n)^{\otimes N}$ use the isometric vectorization of the Hilbert–Schmidt space into $\mathcal H\otimes\overline{\mathcal H}$. Let $P_j$ denote the projection onto the normalized maximally entangled vector on the two local factors at site $j$, with identity on the others. As an operator on matrices it sends $M$ to $I_j/n\otimes\operatorname{Tr}_j M$. Write $P_J=\prod_{j\in J}P_j$.
+

@@ -1,0 +1,13 @@
+## 518. A variance deficit for arbitrary joint environmental acquisition
+
+Let $\tau$ be the normalized trace on $(\mathbb C^2\otimes\mathbb C^n)^{\otimes N}$. For $0<\epsilon<1$, put
+
+$$
+ X_N=\prod_{j=1}^N(I+\epsilon S_{n,j}),\quad Z_N=\epsilon\sum_{j=1}^N S_{n,j},
+ \qquad
+ \sigma_N=\frac{I}{(2n)^N},\quad \rho_N=\frac{X_N}{(2n)^N}.
+ \tag{518.1}
+$$
+
+The two actual retained marginals both equal $I/2^N$, since $\operatorname{Tr}_E S_n=0$. Their ordinary Petz benchmark is $\sigma_N$. Let $T$ be any joint CPTP environmental encoder on $(\mathbb C^n)^{\otimes N}$ with finitely many output sectors, each of dimension at most $K$. The retained system is carried through intact. Set $\Phi={\rm id}\otimes T$, so the new benchmark is exactly $\Phi(\sigma_N)$. The width bound concerns the maximum sector dimension and permits any finite number of classical outcomes.
+

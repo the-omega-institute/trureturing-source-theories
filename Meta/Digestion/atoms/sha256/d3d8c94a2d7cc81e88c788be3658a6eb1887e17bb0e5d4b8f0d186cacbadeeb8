@@ -1,0 +1,32 @@
+**lemma 517.1 (Bell overlaps of a bounded-rank matrix).** Let a probability mixture of normalized matrix vectors have each matrix of rank at most $K$. If $\bar p$ is its mean single-site expectation of $P_j$, then for every $t\ge0$,
+
+$$
+ t\bar p\le\frac{\log K}{N}+\log\!\left(1+\frac{e^t-1}{n}\right).
+ \tag{517.1}
+$$
+
+In particular, with $h(p)=-p\log p-(1-p)\log(1-p)$, it satisfies
+
+$$
+ \frac{\log K}{N\log n}\ \ge\ \bar p-\frac{h(\bar p)}{\log n}.
+ \tag{517.2}
+$$
+
+Proof. For normalized $M$, projection duality and the trace-norm bound on a rank-$K$ matrix give
+
+$$
+ \|P_J M\|_2
+  =\sup_{\|Y\|_2=1}\big|\operatorname{Tr}((I_J/\sqrt{n^{|J|}}\otimes Y)^*M)\big|
+  \le \sqrt{K/n^{|J|}}.
+$$
+
+Thus the joint distribution of the commuting binary projections has probability of all successes in any fixed $J$ at most $K/n^{|J|}$. The bound survives the mixture. For the count $L$ of successes, expand the product for $\mathbb E e^{tL}$ with nonnegative coefficients and apply Jensen:
+
+$$
+ e^{tN\bar p}\le \mathbb E e^{tL}
+   =\sum_J(e^t-1)^{|J|}\mathbb E P_J
+   \le K(1+(e^t-1)/n)^N.
+$$
+
+When $\bar p\ge1/n$, optimizing over $t\ge0$ in (517.1) gives $\log K/N\ge D_{\rm Ber}(\bar p\Vert1/n)\ge\bar p\log n-h(\bar p)$. For $\bar p\le1/n$, the right side of (517.2) is nonpositive since $h(p)\ge-p\log p$. This also covers both endpoints. $\square$
+

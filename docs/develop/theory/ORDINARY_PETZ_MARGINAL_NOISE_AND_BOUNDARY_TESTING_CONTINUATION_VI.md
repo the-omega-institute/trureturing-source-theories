@@ -3555,3 +3555,183 @@ The expander existence, its complex block gap and the exact-score twins are inhe
 The exact replays in that directory's `exact-replay.py` passed and reproduce `replay.txt`. The noncommuting two-qubit fixture uses $S=Z\otimes Z$, $Z=\operatorname{diag}(1,-1)$, and an environmental measurement followed by preparation of $|0\rangle$ or $(3|0\rangle+4|1\rangle)/5$. It gives $J_{\rm SLD}=16/25$, $J_{\rm BKM}=(8/15)\log4$, $J_C=4/5$, and profile area $(1-(8/15)\log4)/2$. The physical flag replay checks the retained marginal, the Hilbert–Schmidt projection identity and equality in the row–column bound (514.3). These fixtures check the finite identities, not expander existence or a strict seed. GPT Pro checked the normalized energy estimate, the noncommuting area identity under the stated trace-zero hypothesis, the entropy floor and both directions of the width threshold in task `01bdaef4-5bdb-4dc8-888d-203c6b7975be`. Corollary 514.3 gives the separate classical feedback argument. Lean verification and Blueprint coverage are outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 516. A commutator gap on the retained-traceless blocks
+
+Use the same two retained levels and the same $S_n$ from IV (367.1), along the available $n=4d$. Write $D=D_n$, $U=U_d$, $R_0=R_n$, $C_0=R_0U$, $A=(D+U^*DU)/2$ and $B=(D-U^*DU)/2$. Decompose $S_n=I_2\otimes B+S_n^\circ$, where
+
+$$
+ S_n^\circ=\begin{pmatrix}A&C_0\\ C_0^*&-A\end{pmatrix}.
+$$
+
+**lemma 516.1 (gap after taking the retained-traceless part).** With the inherited $\gamma$ of IV (367.2), every complex environment matrix $X$ satisfies
+
+$$
+ \sum_{a,b=1}^2\|[X,(S_n^\circ)_{ab}]\|_2^2
+ \ \ge\ g_0\left(\|X\|_2^2-\frac{|\operatorname{Tr}X|^2}{n}\right),
+ \qquad g_0=\frac{\gamma}{40000}.
+ \tag{516.1}
+$$
+
+Proof. Put $e^2=\|[X,A]\|_2^2+\|[X,C_0]\|_2^2+\|[X,C_0^*]\|_2^2$. Let $P_o$ select the outer indices $(1,4)$ and $P_i=I-P_o$ select $(2,3)$. The two values of $R_0^2=C_0C_0^*$ differ by $1/2$. Thus $\|[X,P_o]\|_2\le 2\sqrt2\, e\le3e$. The pinching $X^{\rm b}=P_oXP_o+P_iXP_i$ has $\|X-X^{\rm b}\|_2\le3e$. The two values of $R_0^{-1}$ differ by less than one and $\|R_0^{-1}\|<2$. Therefore $U=R_0^{-1}C_0$ satisfies $\|[X,U]\|_2\le5e$, and
+
+$$
+ \|[X^{\rm b},U]\|_2\le11e,\qquad
+ \|[X^{\rm b},A]\|_2\le6e
+ \tag{516.2}
+$$
+
+by $\|A\|\le3/4$. With block identities on $\mathbb C^d$ implicit, the outer-to-outer and outer-to-inner blocks of $U$ and the outer block of $A$ are
+
+$$
+ U_{oo}=J/\sqrt3,\quad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad
+ U_{io}=-\sqrt{2/3}\,H,\quad H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+ \qquad
+ A_{oo}=\begin{pmatrix}-1/4&-1/12\\-1/12&1/4\end{pmatrix}.
+$$
+
+These are obtained by matrix multiplication in IV (367.1), using the identity column multipliers on indices $1,4$. Write $X_o,X_i$ for the diagonal blocks of $X^{\rm b}$. By (516.2), $\|[X_o,J]\|_2\le20e$ and $\|X_i-HX_oH^*\|_2\le14e$. Averaging $X_o$ with $JX_oJ^*$ moves it at most $10e$ to $X_o^{\rm c}=I_2\otimes Y+J\otimes Z$ for matrices $Y,Z$. The matrix $A_{oo}$ anticommutes with $J$ and has both singular values $\sqrt{10}/12>1/4$. Consequently
+
+$$
+ 2(\sqrt{10}/12)\|J\otimes Z\|_2
+ =\|[X_o^{\rm c},A_{oo}]\|_2
+ \le 6e+20e\|A_{oo}\|\le12e.
+$$
+
+It follows that $\|X_o-I_2\otimes Y\|_2\le34e$, $\|X_i-I_2\otimes Y\|_2\le48e$ and $\|X-I_4\otimes Y\|_2\le85e$. Since $I_4\otimes Y$ commutes with $D$, we obtain $\|[X,D]\|_2\le128e$. The product rule with (516.2)'s pre-pinching bound gives $\|[X,U^*DU]\|_2\le136e$. The squared sum of the four original block commutators is therefore at most $(128^2+136^2+1)e^2<40000e^2$. Apply IV (367.2) and use that the sum on the left of (516.1) is at least $e^2$. This also proves the estimate with an arbitrary matrix spectator by expansion in a Hilbert–Schmidt orthonormal basis of the spectator matrices. $\square$
+
+## 517. Bell projections bound the logarithmic width rate
+
+For $\mathcal H=(\mathbb C^n)^{\otimes N}$ use the isometric vectorization of the Hilbert–Schmidt space into $\mathcal H\otimes\overline{\mathcal H}$. Let $P_j$ denote the projection onto the normalized maximally entangled vector on the two local factors at site $j$, with identity on the others. As an operator on matrices it sends $M$ to $I_j/n\otimes\operatorname{Tr}_j M$. Write $P_J=\prod_{j\in J}P_j$.
+
+**lemma 517.1 (Bell overlaps of a bounded-rank matrix).** Let a probability mixture of normalized matrix vectors have each matrix of rank at most $K$. If $\bar p$ is its mean single-site expectation of $P_j$, then for every $t\ge0$,
+
+$$
+ t\bar p\le\frac{\log K}{N}+\log\!\left(1+\frac{e^t-1}{n}\right).
+ \tag{517.1}
+$$
+
+In particular, with $h(p)=-p\log p-(1-p)\log(1-p)$, it satisfies
+
+$$
+ \frac{\log K}{N\log n}\ \ge\ \bar p-\frac{h(\bar p)}{\log n}.
+ \tag{517.2}
+$$
+
+Proof. For normalized $M$, projection duality and the trace-norm bound on a rank-$K$ matrix give
+
+$$
+ \|P_J M\|_2
+  =\sup_{\|Y\|_2=1}\big|\operatorname{Tr}((I_J/\sqrt{n^{|J|}}\otimes Y)^*M)\big|
+  \le \sqrt{K/n^{|J|}}.
+$$
+
+Thus the joint distribution of the commuting binary projections has probability of all successes in any fixed $J$ at most $K/n^{|J|}$. The bound survives the mixture. For the count $L$ of successes, expand the product for $\mathbb E e^{tL}$ with nonnegative coefficients and apply Jensen:
+
+$$
+ e^{tN\bar p}\le \mathbb E e^{tL}
+   =\sum_J(e^t-1)^{|J|}\mathbb E P_J
+   \le K(1+(e^t-1)/n)^N.
+$$
+
+When $\bar p\ge1/n$, optimizing over $t\ge0$ in (517.1) gives $\log K/N\ge D_{\rm Ber}(\bar p\Vert1/n)\ge\bar p\log n-h(\bar p)$. For $\bar p\le1/n$, the right side of (517.2) is nonpositive since $h(p)\ge-p\log p$. This also covers both endpoints. $\square$
+
+## 518. A variance deficit for arbitrary joint environmental acquisition
+
+Let $\tau$ be the normalized trace on $(\mathbb C^2\otimes\mathbb C^n)^{\otimes N}$. For $0<\epsilon<1$, put
+
+$$
+ X_N=\prod_{j=1}^N(I+\epsilon S_{n,j}),\quad Z_N=\epsilon\sum_{j=1}^N S_{n,j},
+ \qquad
+ \sigma_N=\frac{I}{(2n)^N},\quad \rho_N=\frac{X_N}{(2n)^N}.
+ \tag{518.1}
+$$
+
+The two actual retained marginals both equal $I/2^N$, since $\operatorname{Tr}_E S_n=0$. Their ordinary Petz benchmark is $\sigma_N$. Let $T$ be any joint CPTP environmental encoder on $(\mathbb C^n)^{\otimes N}$ with finitely many output sectors, each of dimension at most $K$. The retained system is carried through intact. Set $\Phi={\rm id}\otimes T$, so the new benchmark is exactly $\Phi(\sigma_N)$. The width bound concerns the maximum sector dimension and permits any finite number of classical outcomes.
+
+**proposition 518.1 (uniform measured loss of variance).** There is a $\bar p\in[0,1]$ obeying (517.2) for which every output POVM satisfies
+
+$$
+ \mathbb E\operatorname{Var}(Z_N\mid j)\ \ge\ \frac{g_0}{4}\,N\epsilon^2(1-\bar p).
+ \tag{518.2}
+$$
+
+The law here is obtained by taking the joint spectral outcomes of the commuting signs in (518.1) under $\tau$, then the classical outcome $j$ given those signs through the lifted POVM.
+
+Proof. Put $G=T(I)$ and $G_{\mathrm{all}}=I_{2^N}\otimes G$. All inverses below act on the supports, including each sector. For the output POVM effects $F_j$ put $r_j=\operatorname{Tr}(F_j G_{\mathrm{all}})/(2n)^N$ and $a_j=\operatorname{Tr}(F_j\Phi(Z_N))/(2n)^N$. These give the outcome probability and the unnormalized conditional mean. The distribution has joint weights $\tau(\Pi_\omega\Phi^*(F_j))$, with $\Pi_\omega$ the input sign projections. They are nonnegative and sum to one. The estimate for measured Fisher in §513 applies to any Hermitian tangent and gives
+
+$$
+ \sum_{r_j>0}\frac{a_j^2}{r_j}
+ \le\frac{\operatorname{Tr}(\Phi(Z_N)G_{\mathrm{all}}^{-1/2}
+                              \Phi(Z_N)G_{\mathrm{all}}^{-1/2})}{(2n)^N}.
+$$
+
+Indeed the symmetric logarithmic derivative bound follows by Hilbert–Schmidt Cauchy–Schwarz on each effect, and its weight $2/(u+v)$ is at most $1/\sqrt{uv}$.
+
+Let $\mathcal U=T^*(G^{-1/2}T(\cdot)G^{-1/2})$. It is unital and trace preserving on the environmental input algebra, by $G=T(I)$ and support restriction. In a Kraus representation obtained by composing sectorwise Kraus families, each Kraus matrix $M_\ell$ of $\mathcal U$ has rank at most $K$. Their Hilbert–Schmidt squared norms sum to $n^N$. The preceding upper bound equals $\tau(Z_N({\rm id}\otimes\mathcal U)Z_N)$. Expanding the commutator square and using bistochasticity gives
+
+$$
+ \tau(Z_N^2)-\tau(Z_N({\rm id}\otimes\mathcal U)Z_N)
+  =\frac{1}{2(2n)^N}\sum_\ell\|[Z_N,I\otimes M_\ell]\|_2^2.
+ \tag{518.3}
+$$
+
+In each commutator inside the sum, the terms from $S_{n,j}^\circ$ at different sites are Hilbert–Schmidt orthogonal, since they are traceless on distinct retained factors. They are orthogonal to the sum of the identity-on-retained terms from $B$. Apply (516.1) at every site with the other environmental factors as spectators. The retained identities at the other sites multiply the squared norm by $2^{N-1}$. This bounds the right side of (518.3) below by
+
+$$
+ \frac{g_0\epsilon^2}{4n^N}
+ \sum_{\ell,j}\big(\|M_\ell\|_2^2-\|P_jM_\ell\|_2^2\big).
+$$
+
+Use the mixture of normalized $M_\ell$ with weights $\|M_\ell\|_2^2/n^N$, dropping zero terms. The result follows from (517.2) and the conditional variance identity. $\square$
+
+## 519. Necessary and sufficient coherent width, with actual entropy and reverse error
+
+**theorem 519.1 (coherent acquisition threshold).** Suppose $\epsilon\to0$ and $0<\liminf N\epsilon^2\le\limsup N\epsilon^2<\infty$, along any sequence of available $n=4d$ from IV §367, including fixed $n$. For caps $K\ge1$ on any joint environmental encoder of §518, the following are equivalent.
+
+1. The rate $\min(1,\log K/(N\log n))$ tends to one.
+2. There are admissible encoders and common CPTP decoders, with access to all retained systems and the encoder output, whose maximum half-trace reconstruction error on the actual pair tends to zero.
+3. The infimum over admissible encoders of the actual removed Umegaki entropy tends to zero.
+
+If the rate is at most $1-\alpha$ for a fixed $\alpha>0$, along a subsequence on which $N\epsilon^2$ stays in a compact subinterval of $(0,\infty)$, both errors in items 2 and 3 are bounded below by positive constants. The one pair (518.1) works for every allowed joint encoder. The exact entropy of the input pair is $Nd(\epsilon)$ with $d$ in (511.4), so the same criterion applies to the fraction of actual loss removed. The result includes a single quantum output register as well as arbitrary finite classical sectors.
+
+Proof. First suppose that the rate is at most $1-\alpha$. Choose $\delta\in(0,1/2)$ sufficiently small that $\delta+h(\delta)/\log2<\alpha$. Since $n\ge2$, (517.2) forces $\bar p\le1-\delta$. Let $v>0$ be a lower bound for $g_0\delta N\epsilon^2/4$. We show that every output POVM loses a fixed positive fidelity amount. Under the input tracial law the eigenvalues of $S_{n,j}$ are independent fair signs, because each $S_n$ is a traceless involution. Hence the log likelihood is
+
+$$
+ L_N=\log X_N=\tfrac N2\log(1-\epsilon^2)
+       +\frac{\operatorname{arctanh}\epsilon}{\epsilon}\,Z_N.
+ \tag{519.1}
+$$
+
+Here we use $X_N,Z_N,L_N$ also for the scalar spectral values. For any POVM, conditionally on its outcome $j$ draw independent copies $(X_N,L_N)$ and $(X_N',L_N')$. Their unconditional marginals equal the input tracial law. Then $\mathbb E(L_N-L_N')^2\ge2v$ by (518.2) and $\operatorname{arctanh}\epsilon/\epsilon\ge1$. For $\epsilon\le1/2$ and $N\epsilon^2\le\Lambda$ we have the uniform bound
+
+$$
+ \|L_N\|_4 \le \tfrac23\Lambda+\tfrac43\,3^{1/4}\sqrt\Lambda=:C_\Lambda .
+$$
+
+This uses $\mathbb E(\sum_j S_{n,j})^4=3N^2-2N$ in the tracial law. Cauchy–Schwarz and Markov give
+
+$$
+ \mathbb E\!\left[(L_N-L_N')^2\,1_{\{\max(|L_N|,|L_N'|)>u\}}\right]
+ \le \frac{4\sqrt2 C_\Lambda^4}{u^2}.
+$$
+
+Choose $u$ so that this is at most $v$. The classical root fidelity after the POVM is $\mathbb E\sqrt{\mathbb E[X_N\mid j]}$ and the input root fidelity is $\mathbb E\sqrt{X_N}$. Their difference is at least the expected midpoint concavity gap for $\sqrt{\cdot}$ on the conditional pair $X_N,X_N'$, by conditional Jensen. The gap is nonnegative everywhere. On the event $\max(|L_N|,|L_N'|)\le u$ it is at least
+
+$$
+ \frac{(X_N-X_N')^2}{32e^{3u/2}}
+ \ge \frac{e^{-7u/2}}{32}(L_N-L_N')^2 .
+$$
+
+The first inequality uses the lower bound $1/(4e^{3u/2})$ on the negative second derivative of the square root. The second uses the lower derivative of the exponential on $[-u,u]$. The fidelity gap is therefore at least $c=e^{-7u/2}v/32$. Choosing a fidelity-attaining output measurement on the support as in §513 proves the same separation for the actual encoded root fidelity.
+
+The input Bures distance exceeds the encoded Bures distance by at least $c/\sqrt2$, using $b=\sqrt{2-2f}$ and $b\le\sqrt2$. Thus the maximum half-trace reconstruction error is at least $c^2/16$ by Bures contraction, triangle and $b\le\sqrt{2d_{\rm tr}}$. Universal recoverability for the actual encoder supplies a decoder exact on $\sigma_N$ with source half trace error at most $\sqrt{1-e^{-\ell}}$, where $\ell=D(\rho_N\Vert\sigma_N)-D(\Phi\rho_N\Vert\Phi\sigma_N)$. Use the fidelity form of the recovery inequality of Junge, Renner, Sutter, Wilde and Winter, arXiv:1509.07127v3, Theorem 2.1, and the fidelity–trace inequalities. Consequently the same lower bound on reverse error forces $\ell$ to be bounded away from zero. The benchmark identification in §518 ensures this is the difference of the true losses, including the retained marginal subtraction.
+
+Conversely, keep $m=\min(N,\lfloor\log K/\log n\rfloor)$ full environmental copies and discard the rest. This has one output register of dimension $n^m\le K$. The decoder appends the maximally mixed environment on the discarded sites. It is exact on the benchmark. On the source the dropped sites have tracial retained marginal and reconstruct to the reference. Thus the lost relative entropy and the source-to-reconstruction relative entropy both equal $(N-m)d(\epsilon)$. The rate condition implies $m/N\to1$. As $Nd(\epsilon)$ stays bounded, the entropy and by Pinsker the source half-trace error both vanish. This proves all implications. $\square$
+
+## 520. Provenance and remaining scope
+
+This batch uses the hard block and existence assumption inherited and attributed in IV §§367 and 370. §§516–519 keep the original two retained levels, then use the retained-traceless commutator gap, the Bell overlap moment bound and the conditional likelihood estimate for the coherent joint encoder. The entropy consequence uses the finite-dimensional recovery theorem already cited in this volume. The theorem concerns the actual equal-marginal experiment. The uniform finite-dimensional localization of a genuinely above-six score with arbitrary source rank and its existence remain open.
+
+## 追加锚（本行以下为增补区）

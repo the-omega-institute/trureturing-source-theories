@@ -1,0 +1,42 @@
+**theorem 519.1 (coherent acquisition threshold).** Suppose $\epsilon\to0$ and $0<\liminf N\epsilon^2\le\limsup N\epsilon^2<\infty$, along any sequence of available $n=4d$ from IV §367, including fixed $n$. For caps $K\ge1$ on any joint environmental encoder of §518, the following are equivalent.
+
+1. The rate $\min(1,\log K/(N\log n))$ tends to one.
+2. There are admissible encoders and common CPTP decoders, with access to all retained systems and the encoder output, whose maximum half-trace reconstruction error on the actual pair tends to zero.
+3. The infimum over admissible encoders of the actual removed Umegaki entropy tends to zero.
+
+If the rate is at most $1-\alpha$ for a fixed $\alpha>0$, along a subsequence on which $N\epsilon^2$ stays in a compact subinterval of $(0,\infty)$, both errors in items 2 and 3 are bounded below by positive constants. The one pair (518.1) works for every allowed joint encoder. The exact entropy of the input pair is $Nd(\epsilon)$ with $d$ in (511.4), so the same criterion applies to the fraction of actual loss removed. The result includes a single quantum output register as well as arbitrary finite classical sectors.
+
+Proof. First suppose that the rate is at most $1-\alpha$. Choose $\delta\in(0,1/2)$ sufficiently small that $\delta+h(\delta)/\log2<\alpha$. Since $n\ge2$, (517.2) forces $\bar p\le1-\delta$. Let $v>0$ be a lower bound for $g_0\delta N\epsilon^2/4$. We show that every output POVM loses a fixed positive fidelity amount. Under the input tracial law the eigenvalues of $S_{n,j}$ are independent fair signs, because each $S_n$ is a traceless involution. Hence the log likelihood is
+
+$$
+ L_N=\log X_N=\tfrac N2\log(1-\epsilon^2)
+       +\frac{\operatorname{arctanh}\epsilon}{\epsilon}\,Z_N.
+ \tag{519.1}
+$$
+
+Here we use $X_N,Z_N,L_N$ also for the scalar spectral values. For any POVM, conditionally on its outcome $j$ draw independent copies $(X_N,L_N)$ and $(X_N',L_N')$. Their unconditional marginals equal the input tracial law. Then $\mathbb E(L_N-L_N')^2\ge2v$ by (518.2) and $\operatorname{arctanh}\epsilon/\epsilon\ge1$. For $\epsilon\le1/2$ and $N\epsilon^2\le\Lambda$ we have the uniform bound
+
+$$
+ \|L_N\|_4 \le \tfrac23\Lambda+\tfrac43\,3^{1/4}\sqrt\Lambda=:C_\Lambda .
+$$
+
+This uses $\mathbb E(\sum_j S_{n,j})^4=3N^2-2N$ in the tracial law. Cauchy–Schwarz and Markov give
+
+$$
+ \mathbb E\!\left[(L_N-L_N')^2\,1_{\{\max(|L_N|,|L_N'|)>u\}}\right]
+ \le \frac{4\sqrt2 C_\Lambda^4}{u^2}.
+$$
+
+Choose $u$ so that this is at most $v$. The classical root fidelity after the POVM is $\mathbb E\sqrt{\mathbb E[X_N\mid j]}$ and the input root fidelity is $\mathbb E\sqrt{X_N}$. Their difference is at least the expected midpoint concavity gap for $\sqrt{\cdot}$ on the conditional pair $X_N,X_N'$, by conditional Jensen. The gap is nonnegative everywhere. On the event $\max(|L_N|,|L_N'|)\le u$ it is at least
+
+$$
+ \frac{(X_N-X_N')^2}{32e^{3u/2}}
+ \ge \frac{e^{-7u/2}}{32}(L_N-L_N')^2 .
+$$
+
+The first inequality uses the lower bound $1/(4e^{3u/2})$ on the negative second derivative of the square root. The second uses the lower derivative of the exponential on $[-u,u]$. The fidelity gap is therefore at least $c=e^{-7u/2}v/32$. Choosing a fidelity-attaining output measurement on the support as in §513 proves the same separation for the actual encoded root fidelity.
+
+The input Bures distance exceeds the encoded Bures distance by at least $c/\sqrt2$, using $b=\sqrt{2-2f}$ and $b\le\sqrt2$. Thus the maximum half-trace reconstruction error is at least $c^2/16$ by Bures contraction, triangle and $b\le\sqrt{2d_{\rm tr}}$. Universal recoverability for the actual encoder supplies a decoder exact on $\sigma_N$ with source half trace error at most $\sqrt{1-e^{-\ell}}$, where $\ell=D(\rho_N\Vert\sigma_N)-D(\Phi\rho_N\Vert\Phi\sigma_N)$. Use the fidelity form of the recovery inequality of Junge, Renner, Sutter, Wilde and Winter, arXiv:1509.07127v3, Theorem 2.1, and the fidelity–trace inequalities. Consequently the same lower bound on reverse error forces $\ell$ to be bounded away from zero. The benchmark identification in §518 ensures this is the difference of the true losses, including the retained marginal subtraction.
+
+Conversely, keep $m=\min(N,\lfloor\log K/\log n\rfloor)$ full environmental copies and discard the rest. This has one output register of dimension $n^m\le K$. The decoder appends the maximally mixed environment on the discarded sites. It is exact on the benchmark. On the source the dropped sites have tracial retained marginal and reconstruct to the reference. Thus the lost relative entropy and the source-to-reconstruction relative entropy both equal $(N-m)d(\epsilon)$. The rate condition implies $m/N\to1$. As $Nd(\epsilon)$ stays bounded, the entropy and by Pinsker the source half-trace error both vanish. This proves all implications. $\square$
+
