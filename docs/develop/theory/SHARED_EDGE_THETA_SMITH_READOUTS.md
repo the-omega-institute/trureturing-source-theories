@@ -3534,3 +3534,192 @@ settlement, Git mutation, build, new worktree or external posting was
 performed by this audit.
 
 ## 追加锚（本行以下为增补区）
+
+## 32. Shortest circuits decide fixed readout distance
+
+**Theorem 32.1 (Weighted circuit criterion).** Let $G$ be a finite
+oriented mask graph, with a signed additive gain on each edge in
+$\mathbb Z/r$, where $r>1$. The integral input is a circulation, and
+fixed probes $S$ read its physical edge coefficients modulo $d$.
+If $r\mid d$, the minimum projected Hamming distance between distinct
+total gains equals
+$$
+ \delta(S)=\min_{\substack{C\text{ simple circuit in }G\\
+                         H(C)\ne0\bmod r}} |C\cap S| .
+\tag{32.1}
+$$
+The same distance applies to the zero test. The minimum of an empty
+set is infinity. The fixed readout recovers either target under
+$\tau$ arbitrary static substitutions if and only if
+$\delta(S)\ge 2\tau+1$. If $r\nmid d$ and an integral circuit has
+unit total gain, even the full honest residue word cannot recover
+either target.
+
+Proof. Take any difference of two compatible residue circulations
+with different gains. In its nonzero support choose a spanning
+forest and subtract the appropriate multiples of the fundamental
+circuits. The remaining forest circulation is zero by leaf
+elimination. This works in $\mathbb Z/d$, including nonunits.
+Reduction to $\mathbb Z/r$ is a group map, so at least one of
+those simple circuits has nonzero gain. Its queried support is
+contained in the projected difference support. Conversely that
+unit circuit already gives an integral input against zero
+with the stated distance and distinct zero status. The distance
+criterion follows by the triangle inequality. Two distinct
+targets at projected distance at most $2\tau$ admit a common
+static transcript by splitting the differing positions into sets
+of size at most $\tau$. Extend that transcript honestly outside
+$S$ for each of the two inputs. If $r\nmid d$, add $d$ times a
+unit-gain circuit to zero to obtain the impossibility.
+
+**Proposition 32.2 (Shortest circuit calculation over a binary-encoded modulus).**
+For nonnegative weights $w_e$, the least weight of a simple
+circuit with nonzero gain is computable in polynomial bit
+complexity in the graph, integer weight encoding, and $\log r$.
+Allow parallel edges, loops and zero weights.
+
+Proof. For each root $s$ construct a shortest-path tree in its
+component, breaking zero-weight ties using the number of edges.
+Write $d_s(v)$ for its distance and $\ell_s(v)$ for the gain
+of its root path modulo $r$. For each oriented edge $uv$ in
+the component with $\ell_s(u)+H(uv)-\ell_s(v)\ne0$, record
+$d_s(u)+w_{uv}+d_s(v)$. Every such value is the weight of a
+closed walk of nonzero gain. Splitting at repeated vertices
+gives a simple circuit of nonzero gain of no larger weight.
+In the other direction, let $s$ be a vertex of a least-weight
+nonzero-gain circuit $C$. The edge inconsistencies sum around
+$C$ to its gain, so some edge $uv$ is inconsistent. The two
+arcs from $s$ to its endpoints along $C$ without that edge
+give an upper bound $w(C)-w_{uv}$ for $d_s(u)+d_s(v)$.
+Taking the minimum gives equality. A shortest-path search
+and gain arithmetic per root suffice, independent of the
+number of possible gain residues.
+
+A promised transcript can be decoded for fixed $\tau$ in
+polynomial bit complexity with $d$ supplied in binary.
+Enumerate the subsets of at most $\tau$ queried coordinates
+to leave unconstrained. The prescribed remaining entries
+extend to a residue circulation exactly when their boundary
+sums to zero in every connected component of the complement.
+A spanning forest routes the missing boundary and therefore
+constructs a compatible candidate on each feasible branch.
+When (32.1) certifies recovery, every feasible branch gives
+the same gain. This uses at most
+$\sum_{j=0}^{\tau}\binom{|S|}{j}$ component and forest calculations.
+
+## 33. All substitution radii at a fixed physical stretch
+
+**Theorem 33.1 (Exact fixed query counts with geometry held fixed).**
+Let $J$ be any finite simple source graph with $m\ge1$ edges
+and minimum vertex-cover size $\nu(J)$. Orient its edges as
+in the physical mask model. Stretch each row into paths
+$(U,P,L,Q)$ of lengths $(s,s+1,s,s+1)$ for a fixed integer
+$s\ge1$. Keep the single physical vertical at each source
+vertex. Gain one is carried by $U$ and $Q$, and gain zero
+by $P$ and $L$. Suppose $r>1$ divides the physical reply
+modulus $d$. The exact minimum fixed size for the gain
+modulo $r$ and for its zero test is
+$$
+ \begin{cases}
+  2m(2\tau+1),&0\le\tau<s,\\
+  2m(2s+1)+\nu(J),&\tau=s .
+ \end{cases}
+\tag{33.1}
+$$
+For $\tau>s$ recovery is impossible. The lower bounds also
+hold for zero-error randomized fixed readouts with uniform
+hard caps.
+
+Proof. Each source row has two disjoint single-layer
+connectors of length $2s+1$, each with unit gain up to sign.
+Each needs at least $2\tau+1$ queries by Theorem 32.1.
+Thus more than $s$ substitutions are impossible and the
+first line is a lower bound. At $\tau=s$ every horizontal
+is required. The rectangle between $U$ and $L$ has $2s$
+horizontals and both endpoint verticals. It has gain one,
+so the chosen verticals must cover every source edge.
+
+For $\tau=0$, use one segment of each $U$ and $Q$.
+For $1\le\tau<s$ take counts
+$(\tau,\tau+1,\tau+1,\tau)$ in path order and no verticals.
+If a residue difference has nonzero source totals $T$,
+source conservation forces at least three active rows,
+because the source is simple. Each has some nonzero path,
+so the cost is at least $3\tau\ge2\tau+1$. If every total
+is zero, some row has nonzero gain modulo $r$ when the
+difference has nonzero gain. That row has at least two
+nonzero paths. With exactly two, their types must lie in
+opposite gain classes $\{U,Q\}$ and $\{P,L\}$, giving cost
+$2\tau+1$. Three or more also give the required cost.
+
+At $\tau=s$, choose all horizontals and a vertex cover.
+When $T$ is nonzero, at least three rows cost at least $s$
+each. When $T=0$ and the gain is nonzero, at least one row
+is active and contributes nonzero gain. The only such row
+support of horizontal weight below $2s+1$ has exactly $U,L$.
+If any other row is active, it costs at least another $2s$.
+If this row is alone, the shared vertical equations force
+a nonzero coefficient at both endpoints. A cover vertex
+then gives the missing query. All witnesses and opposite
+responses are finite residue words and can be fixed before
+a private seed. Intersect the probability-one success and
+cap events on this finite set for the randomized bound.
+
+## 34. The same distance governs CSS errors and erasures
+
+**Theorem 34.1 (Exact mixed-error correction on the native CSS mask).**
+Keep the actual simplicial realization of Proposition 30.2
+with $H_1(X;\mathbb Z)=\mathbb Z/n[u]$ and mask inclusion
+$[z]\mapsto cH(z)[u]$. Use cyclic $q$-level edge qudits and
+the given vertex and face checks. Put $g=\gcd(n,q)$ and
+$r=g/\gcd(g,c)$. Fix a retained part $S$ of the physical
+mask, erase the complement of $S$ in that mask, and allow
+arbitrary unknown errors supported on at most $\tau$ of the
+coordinates in $S$. Ambient edges outside the mask are
+protected. Exact recovery on the entire code is possible if
+and only if $\delta(S)\ge2\tau+1$, with (32.1) computed for
+gain modulo $r$. When $r=1$, the distance is infinity.
+For $r>1$, on the same stretched geometry the exact minimum
+number of retained mask coordinates is (33.1).
+
+Proof. An erased qudit can be represented by an arbitrary
+operator in the error family on its known position, followed
+by replacing it by a fixed qudit. Generalized shift and phase
+operators span all local operators for every cyclic dimension $q$.
+The Knill–Laflamme products of pairs of admissible errors
+therefore span the Pauli operators on the erased set plus
+any subset of $S$ of size at most $2\tau$. For the converse
+span inclusion, split that last subset between two supports
+of size at most $\tau$.
+
+A Pauli operator that fails to commute with a stabilizer check
+has zero code compression, by its nontrivial commutation
+phase. In the centralizer the compression is scalar exactly
+for the trivial logical class. The whole mask has trivial
+supported logical-X quotient by Proposition 30.2. A Pauli
+supported in the indicated subsets thus has a nontrivial
+logical class exactly when its $Z$ part is a residue current
+with $cH\ne0$ in $\mathbb Z/g$, equivalently $H\ne0$ in
+$\mathbb Z/r$. Since $r\mid q$, Theorem 32.1 applies to this
+same physical support. Its nonzero-gain circuits give explicit
+logical witnesses attaining the obstruction, and the
+Knill–Laflamme criterion gives the asserted decoder when
+there is no such witness. Equation (33.1) is the resulting
+optimization on retained coordinates. For instance on the
+native $s=4$ five-row core, the retained counts for
+$\tau=0,1,2,3,4$ are $10,30,50,70,92$ whenever the mask has
+a nontrivial supported logical class.
+
+## 35. Sources and replay
+
+The physical currents, literal verticals and integral inclusion
+are the ones in the physical model and Theorem 15.1. The minimum
+at maximal substitution radius retains the same vertex-cover
+constraint as Theorem 2. Sections 32–34 keep the subdivision
+fixed across all radii and transfer its distances to mixed
+erasures and errors. The finite replay compares the shortest-path
+calculation with simple-circuit enumeration, including composite
+moduli, and verifies the achieving readouts on representative
+stretched masks.
+
+## 追加锚（本行以下为增补区）

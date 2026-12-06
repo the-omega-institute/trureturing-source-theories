@@ -1,0 +1,43 @@
+**Theorem 34.1 (Exact mixed-error correction on the native CSS mask).**
+Keep the actual simplicial realization of Proposition 30.2
+with $H_1(X;\mathbb Z)=\mathbb Z/n[u]$ and mask inclusion
+$[z]\mapsto cH(z)[u]$. Use cyclic $q$-level edge qudits and
+the given vertex and face checks. Put $g=\gcd(n,q)$ and
+$r=g/\gcd(g,c)$. Fix a retained part $S$ of the physical
+mask, erase the complement of $S$ in that mask, and allow
+arbitrary unknown errors supported on at most $\tau$ of the
+coordinates in $S$. Ambient edges outside the mask are
+protected. Exact recovery on the entire code is possible if
+and only if $\delta(S)\ge2\tau+1$, with (32.1) computed for
+gain modulo $r$. When $r=1$, the distance is infinity.
+For $r>1$, on the same stretched geometry the exact minimum
+number of retained mask coordinates is (33.1).
+
+Proof. An erased qudit can be represented by an arbitrary
+operator in the error family on its known position, followed
+by replacing it by a fixed qudit. Generalized shift and phase
+operators span all local operators for every cyclic dimension $q$.
+The Knill–Laflamme products of pairs of admissible errors
+therefore span the Pauli operators on the erased set plus
+any subset of $S$ of size at most $2\tau$. For the converse
+span inclusion, split that last subset between two supports
+of size at most $\tau$.
+
+A Pauli operator that fails to commute with a stabilizer check
+has zero code compression, by its nontrivial commutation
+phase. In the centralizer the compression is scalar exactly
+for the trivial logical class. The whole mask has trivial
+supported logical-X quotient by Proposition 30.2. A Pauli
+supported in the indicated subsets thus has a nontrivial
+logical class exactly when its $Z$ part is a residue current
+with $cH\ne0$ in $\mathbb Z/g$, equivalently $H\ne0$ in
+$\mathbb Z/r$. Since $r\mid q$, Theorem 32.1 applies to this
+same physical support. Its nonzero-gain circuits give explicit
+logical witnesses attaining the obstruction, and the
+Knill–Laflamme criterion gives the asserted decoder when
+there is no such witness. Equation (33.1) is the resulting
+optimization on retained coordinates. For instance on the
+native $s=4$ five-row core, the retained counts for
+$\tau=0,1,2,3,4$ are $10,30,50,70,92$ whenever the mask has
+a nontrivial supported logical class.
+
