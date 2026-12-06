@@ -1,0 +1,51 @@
+## 319. Critical cold separation and the asynchronous exponent crossover: conventions
+
+The numbering 319–326 is provisional, following the separately prepared asynchronous cold append; the owner may adjust it at append time. The present two advances are the critical-separation singular selection theorem and the asynchronous p-to-one faithful crossover. We do not repeat the preceding fixed-p ordinary variational theorem.
+
+Jinsong Wu is the author of the signed-spin problem, physical functional and coefficient in [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). We use the actual signed occupation algebra of [continuation III §§80–81,142](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#80-signed-wick-generator-and-the-two-occupation-gauges) and §§299–305 of this volume, read at Theory revision `24128d5cd50dddc39e0b7507890bd1aef336feed`. The corrected entropy comparison is §311, with its negative sign in front of the reset warm relative entropy. The supplied drafts `wu-async-critical-rank-proof.txt` and `wu-async-p-one-proof.txt` propose the two advances; the proofs below independently check and expand their arguments.
+
+Fix $m\ge0$ warm sites at finite physical inverse temperatures $\beta_i^W\ge0$, followed by $k\ge1$ cold sites at $t_j\to\infty$. The actual cap is $\beta=\max_jt_j$, eventually exceeding all warm temperatures. Exchange signs are arbitrary and fixed. In §299's forward-string gauge,
+$$
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+J_i=\left(\prod_{\ell<i:\,\varepsilon_{\ell i}=-1}Z_\ell\right)e_i,
+\quad P_{i,0}=J_iJ_i^*,\quad P_{i,1}=J_i^*J_i.
+\tag{319.1}
+$$
+Thus $P_{i,0}$ is the empty occupation projection. Warm jumps act on the warm factors only. Write each cold jump as $J_{m+j}=P_j^W\otimes L_j$; its diagonal warm sign unitary commutes with
+$$
+d_t=\frac{\operatorname{diag}(e^{-t},1)}{1+e^{-t}},\qquad
+D_W=\bigotimes_i d_{\beta_i^W},\qquad
+D_{\boldsymbol t}=D_W\otimes\bigotimes_jd_{t_j}.
+$$
+The empty warm product is $D_W=1$. All states, compacta and marginals are in this gauge; a different source gauge requires simultaneous transport of the state, jumps and compactum.
+
+For $p>1$, set
+$$
+\theta=1/p,\quad c_p=pp'/2=\frac1{2\theta(1-\theta)},\quad
+U=e^{-\theta\beta},\quad V=e^{-(1-\theta)\beta},\quad a=U+V,
+\quad g=\frac{(1-U)(1-V)}{1-UV}.
+$$
+In particular $\beta\alpha_p(\beta)=c_pg$, with $\alpha_p$ exactly Wu's (3.55). Define
+$$
+\begin{gathered}
+b_j=\beta-t_j,\quad s_j=t_j/\beta,\quad q_j=e^{-t_j},
+\quad u_j=q_j^\theta,\quad v_j=q_j^{1-\theta},\\
+w_j=\operatorname{Tr}\rho P_{m+j,0},\quad
+M_j=\operatorname{Tr}(\rho^{1-\theta}J_{m+j}\rho^\theta J_{m+j}^*),
+\quad M'_j=\operatorname{Tr}(\rho^\theta J_{m+j}\rho^{1-\theta}J_{m+j}^*),\\
+H(\rho)=\operatorname{Tr}\rho\log\rho-
+\operatorname{Tr}\rho(\log D_W\otimes I_C).
+\end{gathered}
+$$
+Here the cold powers are exactly $u_j=q_j^\theta$, $v_j=q_j^{1-\theta}$, and $u_jv_j=q_j$. Substitution in the directed energy (299.2), with its ordinary unhalved trace, gives the exact identities
+$$
+\begin{split}
+D(\rho\Vert D_{\boldsymbol t})&=H(\rho)+\sum_j[t_jw_j+\log(1+q_j)],\\
+\Delta_{p,\boldsymbol t}(\rho)&=E_{W,p}(\rho)-\alpha_p(\beta)H(\rho)+\sum_j B_j(\rho),\\
+B_j&=c_p\left\{\frac{w_j+q_j(1-w_j)-u_jM_j-v_jM'_j}{1+q_j}
+-g s_jw_j\right\}-\alpha_p(\beta)\log(1+q_j).
+\end{split}
+\tag{319.2}
+$$
+These formulas hold at every rank, with $0\log0=0$. They retain the physical temperatures in the powers and the coefficient at the actual cap. The warm energy, its square-root gap, and its exact zero set are those of §301.
+

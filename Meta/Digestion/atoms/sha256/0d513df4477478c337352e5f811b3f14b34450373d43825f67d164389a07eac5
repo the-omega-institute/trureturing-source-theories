@@ -1,0 +1,37 @@
+**Theorem 327.1.** Under the critical-separation hypothesis, let $a=e^{-\beta/p}+e^{-\beta/p'}$ and $\rho_L$ be the spectral part below the largest $d_W$ eigenvalues. For every family with nonpositive deficit,
+$$
+E_{W,p}=o(a),\qquad
+\left\|\rho_L-D_W\otimes
+  \sum_{j\in C}e^{-t_j}|e_j\rangle\langle e_j|\right\|_1=o(a),
+$$
+where $|e_j\rangle$ has only the $j$th cold site empty. The cap is $\beta=\max_jt_j$.
+
+Proof. The square-root projection estimates at the critical separation give a Hilbert–Schmidt distance $O(\sqrt a)$ from the square root of a rank-$d_W$ warm Gibbs product. The minimum squared Hilbert–Schmidt approximation error by a matrix of rank at most $d_W$ gives $\ell=\operatorname{Tr}\rho_L=O(a)$. Thus $\rho_L/a$ ranges over a compact set in fixed dimension. The already determined cold limit is the fully occupied line. Its flipped projections from the critical-site argument are exactly $P_j=I_W\otimes|e_j\rangle\langle e_j|$.
+
+On any converging subsequence used in that argument, the bounded-offset mixed remainder divided by $a$ tends to zero at the fully occupied limit. Its remaining occupation field is nonnegative. Each other noncritical contribution is bounded below by $-o(a)$ and has $q_j=e^{-t_j}=o(a)$. Write $\theta=1/p$, $m=\min(\theta,1-\theta)$, $u_j=q_j^\theta$, and $v_j=q_j^{1-\theta}$. At each critical site put $\ell_j=\operatorname{Tr}\rho_LP_j$ and identify the range of $P_j$ with the warm space. Keeping the two nonnegative mixed-trace gaps in the critical compensation gives
+$$
+\begin{aligned}
+\Delta \ge E_{W,p}+c_p m\left(\ell-\sum_j\ell_j\right)
++c_p\sum_j\Big[(1-m)(w_j-\ell_j)
+  +(\ell_j^\theta-u_j)(\ell_j^{1-\theta}-v_j)+G_j\Big]-o(a),\\
+G_j=u_j\left[\ell_j^{1-\theta}
+ -\operatorname{Tr}(P_j\rho_L^{1-\theta}P_j D_W^\theta)\right]
+ +v_j\left[\ell_j^\theta
+ -\operatorname{Tr}(P_j\rho_L^\theta P_j D_W^{1-\theta})\right].
+\end{aligned}
+$$
+The sums run over critical sites. To obtain this inequality, use the actual leading high-low mixed terms before bounding them by powers of $\ell_j$. Their approximations have error $o(a)$ after multiplication by $u_j,v_j$, as in the critical proof. Operator concavity under compression and Schatten Hölder against the trace-one $D_W$ make each bracket in $G_j$ nonnegative. Every retained term is nonnegative, so nonpositivity forces each to be $o(a)$.
+
+Along a subsequence let $q_j/a\to r_j$, $\rho_L/a\to T$, and $p\to p_*$. The critical-separation bound makes the $q_j/a$ bounded. Dividing the scalar product of differences by $a$ gives
+$(x_j^{\theta_*}-r_j^{\theta_*})(x_j^{1-\theta_*}-r_j^{1-\theta_*})=0$,
+where $x_j=\operatorname{Tr}TP_j$. Hence $x_j=r_j$, including $r_j=0$. For $r_j>0$, the normalized multipliers $u_j/a^\theta$ and $v_j/a^{1-\theta}$ converge to $r_j^{\theta_*}$ and $r_j^{1-\theta_*}$. Both are positive, so $G_j/a\to0$ gives equality in
+$$
+\operatorname{Tr}(P_jT^sP_j D_W^{1-s})
+ \le \operatorname{Tr}((P_jTP_j)^s D_W^{1-s})
+ \le (\operatorname{Tr}P_jT)^s
+$$
+for $s=1-\theta_*\in(0,1)$. In the first equality, faithfulness of $D_W^{1-s}$ makes the positive compression defect zero. The resolvent representation of $x^s$ writes that defect as a positively weighted integral of
+$P_j(T+\lambda I)^{-1}P_j-(P_jTP_j+\lambda I)^{-1}$ on the range of $P_j$. This gap is positive by the Schur complement formula. Vanishing for any $\lambda>0$ forces the cross block of $T$ to be zero. Thus $P_j$ reduces $T$. The second equality is the equality case of Schatten Hölder for positive matrices and gives $P_jTP_j=r_j D_W$ on that range. For $r_j=0$, positivity and the zero compressed trace give $TP_j=0$. Finally $\ell-\sum_j\ell_j=o(a)$ leaves no positive mass on the orthogonal complement. Every such subsequential limit equals the stated sum of Gibbs blocks, proving the trace-norm expansion. $\square$
+
+The true moving Gibbs family has the same leading low spectrum. The retained single-empty probabilities are $e^{-t_j}/\prod_i(1+e^{-t_i})$, with denominator $1+O(a)$. The sum of all multiple-empty probabilities is $O(a^2)$ because the number of modes is fixed and every $e^{-t_j}=O(a)$. This gives the same first-order comparison directly on the moving minimizer.
+

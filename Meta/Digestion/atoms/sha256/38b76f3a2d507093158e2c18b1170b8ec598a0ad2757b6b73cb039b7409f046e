@@ -1,0 +1,50 @@
+## 324. All finite crossover windows, including L=0
+
+Recall
+$$
+A_L=\frac{1-e^{-L}}{2L},\quad A_0=\tfrac12,\qquad
+\kappa_L=A_L-\tfrac12e^{-L},\qquad
+F_L=E_{W,1}-A_LH+\tfrac12e^{-L}\sum_jQ_j.
+$$
+The coefficient $\kappa_L$ is §310's $b_L$, renamed here to distinguish it from the offsets. By corrected §311,
+$$
+F_L\ge(\tfrac12-A_L)D(\rho\Vert D_W\otimes\rho_C)
++\kappa_LS(\rho_C)+\tfrac12e^{-L}\sum_j\eta_j(\rho)>0,
+\quad 0\le L<\infty,
+\tag{324.1}
+$$
+where $\eta_j=Q_j-[S(R_j^0\rho)-S(\rho)]>0$ uses the actual signed reset. In particular the strict term remains at $L=0$, when both preceding coefficients vanish. Only the corrected entropy comparison is used.
+
+**Finite positive L.** Suppose $L_\beta\to L\in(0,\infty)$. If every $b_j\to b_j^*<\infty$, then uniformly on $\mathcal K$,
+$$
+\Delta_{p,\boldsymbol t}\longrightarrow F_L+\kappa_L\sum_jb_j^*w_j.
+\tag{324.2}
+$$
+Its attained minimum is strictly positive. If some $b_j\to\infty$, then $\min_{\mathcal K}\Delta_{p,\boldsymbol t}\to+\infty$.
+
+Here are the endpoint ratio checks for the latter assertion. For $s_j\to1$, the mean value theorem gives $K_j/b_j\to\kappa_L>0$ whenever $b_j>0$, and $K_j=0$ exactly for $b_j=0$. For $s_j\to s\in(0,1)$, strict concavity makes $f(sL)-sf(L)>0$, hence $K_j\to\infty$. If $s_j\to0$, use the exact identity
+$$
+\frac{K_j}{t_j}=\frac1{2(1-\varepsilon)}
+\left(\frac{f(x_j)}{x_j}-\frac{f(L_\beta)}{L_\beta}\right)
+\longrightarrow\frac12\left(1-\frac{f(L)}L\right)>0.
+\tag{324.3}
+$$
+As $t_j\to\infty$, this again forces divergence. These cases exhaust subsequences of every temperature ratio. All terms of (323.2) other than the occupation costs are uniformly bounded, and $w_j$ has a positive floor on $\mathcal K$. This proves the claimed divergence and the finite-offset limit.
+
+**The L=0 window.** Suppose $L_\beta\to0$. Uniformly for $0\le s\le1$, the interpolation error for $f$, whose negative second derivative lies between $e^{-L_\beta}$ and one, gives
+$$
+\frac{e^{-L_\beta}}{4(1-\varepsilon)}\varepsilon t_jb_j
+\le K_j\le
+\frac1{4(1-\varepsilon)}\varepsilon t_jb_j.
+\tag{324.4}
+$$
+Thus $K_j=(\varepsilon t_jb_j/4)(1+o(1))$ with a relative error uniform over all ratios, including ratios tending to zero or one. A zero coefficient at an endpoint is exactly zero. If
+$\varepsilon t_jb_j\to\gamma_j\in[0,\infty)$ for every $j$, then
+$$
+\Delta_{p,\boldsymbol t}\longrightarrow F_0+\tfrac14\sum_j\gamma_jw_j
+\tag{324.5}
+$$
+uniformly, with strictly positive attained minimum. If one such product tends to infinity, the minimum tends to infinity. Indeed $x_j\le L_\beta\to0$, so all derivative weights tend to one, and $\alpha_p\to1/2$.
+
+These results also imply eventual strict positivity for nonconvergent schedules with bounded $L_\beta$. A hypothetical nonpositive sequence has a subsequence with $L_\beta\to L<\infty$. Unbounded occupation cost contradicts the uniformly bounded remaining terms and the positive occupation floor. Otherwise take convergent cost subsequences: for $L>0$ the preceding ratio checks force bounded offsets; for $L=0$, (324.4) bounds the products. Equations (324.1)–(324.5) then contradict nonpositivity.
+

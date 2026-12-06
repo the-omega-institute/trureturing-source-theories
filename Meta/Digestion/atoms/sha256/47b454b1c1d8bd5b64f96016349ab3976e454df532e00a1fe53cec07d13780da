@@ -1,0 +1,55 @@
+## 323. A uniform p-to-one expansion at arbitrary cold rates
+
+The rest of the append uses a different exponent regime: $p\downarrow1$, with no critical-separation hypothesis. Fix any nonempty compact set $\mathcal K$ of faithful densities. All cold $t_j\to\infty$ at arbitrary rates. Put
+$$
+\varepsilon=1/p'=1-1/p,\quad L_\beta=\varepsilon\beta,
+\quad x_j=\varepsilon t_j,\quad f(x)=1-e^{-x},
+\qquad
+K_j=\frac{f(x_j)-s_jf(L_\beta)}{2\varepsilon(1-\varepsilon)}.
+\tag{323.1}
+$$
+The quantities $K_j$ are nonnegative by concavity of $f$ and $f(0)=0$. Let $Q_j$ denote exactly §309.1's signed logarithmic derivative,
+$$
+Q_j(\rho)=\operatorname{Tr}(\rho\log\rho\,P_{m+j,0})
+-\operatorname{Tr}(\rho J_{m+j}\log\rho J_{m+j}^*).
+$$
+Then, uniformly on $\mathcal K$,
+$$
+\Delta_{p,\boldsymbol t}=E_{W,p}-\alpha_p(\beta)H
++\sum_jK_jw_j+\frac12\sum_je^{-x_j}Q_j+\mathcal R,
+\tag{323.2}
+$$
+with the refined bound, for $0<\varepsilon\le1/2$ and sufficiently large temperatures,
+$$
+|\mathcal R|\le C_{\mathcal K}\left[
+\varepsilon\sum_j e^{-x_j}+\beta u+\sum_j(1+t_j)u_j\right],
+\quad u=e^{-(1-\varepsilon)\beta},\quad u_j=e^{-(1-\varepsilon)t_j}.
+\tag{323.3}
+$$
+Replacing $E_{W,p}$ by $E_{W,1}$ adds $O_{\mathcal K}(\varepsilon)$. Thus the coarser error is $O_{\mathcal K}(\varepsilon+\beta u+\sum_j(1+t_j)u_j)=o(1)$ for every schedule under consideration.
+
+To verify the expansion, put $v=e^{-L_\beta}$, $v_j=e^{-x_j}$, so $c_p=[2\varepsilon(1-\varepsilon)]^{-1}$. Uniform matrix-power expansion on the faithful compactum gives
+$$
+M_j=1-w_j+O_{\mathcal K}(\varepsilon),\qquad
+M'_j=w_j-\varepsilon Q_j+O_{\mathcal K}(\varepsilon^2).
+$$
+The zero-order scalar substitution in the exact energy is exactly
+$$
+c_p(1-v_j)\frac{w_j-u_j(1-w_j)}{1+u_jv_j}.
+\tag{323.4}
+$$
+Its difference from $c_p(1-v_j)w_j$ is bounded by $C t_ju_j$, since $1-v_j\le\varepsilon t_j$. No assumption $u_j/\varepsilon\to0$ is used. The remaining mixed terms give $v_jQ_j/2+O_{\mathcal K}(\varepsilon v_j+u_j)$, including the denominator error. At the cap,
+$$
+g=f(L_\beta)\frac{1-u}{1-uv},\qquad
+\alpha_p(\beta)=\frac{c_p f(L_\beta)}\beta+O(u),
+\tag{323.5}
+$$
+because $g-f(L_\beta)=-u f(L_\beta)^2/(1-uv)$ and $f(L_\beta)\le\varepsilon\beta$. In particular $\alpha_p$ is uniformly bounded. Subtracting its exact cold field in (319.2) gives $K_jw_j$ with error $O(\beta u)$; the Gibbs logarithmic constants are $O(\sum_jq_j)$, included in (323.3). Smooth expansion of the fixed finite-temperature warm cells gives $E_{W,p}=E_{W,1}+O_{\mathcal K}(\varepsilon)$, proving all assertions.
+
+The limiting warm energy is nonnegative and satisfies (308.4),
+$$
+E_{W,1}\ge\tfrac12 D(\rho\Vert D_W\otimes\rho_C).
+\tag{323.6}
+$$
+It vanishes exactly on $D_W\otimes\sigma$: necessity follows from (323.6), and sufficiency from the exact warm zero set for every $p>1$.
+

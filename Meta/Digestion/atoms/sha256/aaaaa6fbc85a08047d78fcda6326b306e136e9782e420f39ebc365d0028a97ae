@@ -1,0 +1,67 @@
+## 321. The actual low spectral entropy and orthogonal flipped subspaces
+
+Let $d_W=\dim W$, and split the actual spectrum as
+$\rho=\rho_H+\rho_L$, with $\rho_H$ the top $d_W$ eigenvalues and $\rho_H\rho_L=0$. Put $\ell=\operatorname{Tr}\rho_L$. The rank-$d_W$ approximation (320.7) and the Hilbert–Schmidt best-rank approximation theorem give
+$$
+\ell=O(a).
+\tag{321.1}
+$$
+Indeed the best squared rank-$d_W$ approximation error of $\sqrt\rho$ is the sum of its remaining squared eigenvalues, namely $\ell$. The high eigenvalues are bounded below by a fixed positive constant, because their limit is the faithful warm spectrum of $D_W$.
+
+Extend $H$ to subnormalized positive matrices by the same trace formula. For $\widehat\rho_H=\rho_H/(1-\ell)$, removing $\sqrt{\rho_L}$ and normalizing changes the distance to the warm square-root subspace by $O(\sqrt a)$. Lemma 303.1 applied to $\widehat\rho_H$, with its nonpositive projection term $b\log b-bS$, therefore gives $H(\widehat\rho_H)\le O(a)$. Consequently
+$$
+H(\rho_H)=(1-\ell)H(\widehat\rho_H)+(1-\ell)\log(1-\ell)\le O(a).
+$$
+Every eigenvalue of $\rho_L$ is at most $\ell$, whence
+$$
+H(\rho_L)\le\ell\log\ell+\|\log D_W\|\ell
+\le\ell\log a+O(a).
+$$
+Spectral orthogonality gives exact additivity $H(\rho)=H(\rho_H)+H(\rho_L)$. Since
+$\log(1/a)=\mu_p\beta+O(1)$ uniformly, it follows that
+$$
+-\alpha_p(\beta)H(\rho)\ge c_p\mu_p\ell-o(a).
+\tag{321.2}
+$$
+In deriving this, the error in replacing $g$ by one is $O(a\ell)$, and the $O(a)$ entropy error is multiplied by $O(1/\beta)$. All formulas include $\ell=0$ by continuity. This is the entropy of the actual low spectral matrix; an entropy of an unrelated approximate cold marginal would not justify (321.2).
+
+For $j\in\mathcal C$, define the unit cold vector
+$\zeta_j=L_j\xi$, and let
+$$
+S_j=I_W\otimes|\zeta_j\rangle\langle\zeta_j|,
+\qquad \ell_j=\operatorname{Tr}\rho_L S_j.
+$$
+Its norm is one since bit $j$ of $\xi$ is occupied. For distinct critical sites $j,l$, $\zeta_j$ is empty at $j$, whereas $\zeta_l$ remains occupied there. All sign strings are diagonal and preserve those bits. Hence the $S_j$ are mutually orthogonal even for arbitrary complex coherence or entanglement on the other cold sites. Moreover $S_j\le P_{m+j,0}$ and $\rho_L\le\rho$, so
+$$
+\sum_{j\in\mathcal C}\ell_j\le\ell,\qquad 0\le\ell_j\le w_j.
+\tag{321.3}
+$$
+
+The two actual mixed traces satisfy, along the subsequence,
+$$
+M_j\le\ell_j^{1-\theta}+o(a^{1-\theta}),\qquad
+M'_j\le\ell_j^\theta+o(a^\theta),\qquad j\in\mathcal C.
+\tag{321.4}
+$$
+Here is the power estimate including all spectral pieces. Put $r=1-\theta$, $s=\theta$. Terms of $\operatorname{Tr}(\rho^rJ\rho^sJ^*)$ with $\rho_H^r$ on the empty side are $O(w_j)=O(a)$: the high spectral floor gives $\rho_H^r\le C\rho_H$, while $\|\rho^s\|\le1$. The low-low term is at most $\ell$ by Hölder. The remaining term is
+$\operatorname{Tr}(\rho_L^rJ\rho_H^sJ^*)$.
+Joint continuity of positive powers and $P_j^WD_W=D_WP_j^W$ give
+$$
+J\rho_H^sJ^*\longrightarrow D_W^s\otimes|\zeta_j\rangle\langle\zeta_j|
+$$
+in operator norm. Since $\operatorname{Tr}\rho_L^r=O(a^r)$ in fixed dimension, the replacement error is $o(a^r)$. Compress $\rho_L^r$ to $S_j$, use $S_j\rho_L^rS_j\le(S_j\rho_LS_j)^r$ on its range, and apply Hölder against $D_W^s$, of trace one after taking its $1/s$ power. The result is $\ell_j^r$. Interchanging $r,s$ proves the second bound. All estimates remain valid for varying $p\in I$: $r,s$ are bounded away from zero and one, and $O(a)=o(a^r)=o(a^s)$.
+
+For a critical site, $q_j=O(a)$, $w_j=O(a)$ and $s_j-\mu_p=o(1)$. The compression bounds show both mixed gains in (319.2) are $O(a)$. Thus (321.4), including its errors multiplied by $u_j,v_j$, yields
+$$
+\frac{B_j}{c_p}\ge(1-\mu_p)w_j+q_j
+-q_j^\theta\ell_j^{1-\theta}-q_j^{1-\theta}\ell_j^\theta-o(a).
+\tag{321.5}
+$$
+The denominators and logarithmic constant contribute $o(a)$. Use (321.2) only once, distributing $c_p\mu_p\ell_j$ to site $j$ according to (321.3). Since $w_j\ge\ell_j$, the adjusted scalar expression is bounded below by
+$$
+\ell_j+q_j-q_j^\theta\ell_j^{1-\theta}-q_j^{1-\theta}\ell_j^\theta
+=(\ell_j^\theta-q_j^\theta)(\ell_j^{1-\theta}-q_j^{1-\theta})\ge0.
+\tag{321.6}
+$$
+Both factors compare the same two nonnegative numbers. This exact identity works for every real $p>1$, including $p=2$ and either side of it. The orthogonality in (321.3) prevents double use of the entropy payment.
+
