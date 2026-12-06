@@ -677,3 +677,264 @@ The finite physical example verifies the algebra on a genuine prefix experiment;
 The proved conditional rules are $\alpha_{i1}<E_i(\delta)$ implying spectral probability zero, and $\alpha_{i1}>U_i(\delta)$ implying spectral probability one. The region between $E_i$ and $U_i$, equality on $U_i$, and the complete central spectral law remain unresolved. In particular $U_i$ has not been identified as the sharp arithmetic spectral transition, and (96.6) supplies no missing reverse inequality on the complementary sector. Formula (93.5) quantifies the residual gap. All statements keep the original domain, whole Fock powers and two separate alternative-cost inequalities.
 
 ## 追加锚（本行以下为增补区）
+
+## 98. One physical projection retaining both full thermal nulls
+
+Retain the original connected, positive-bond Jacobi KMS family at inverse temperature one, the faithful analytic inverse chart, the observation on sites 1,2, the retained subsystem starting at site 2, and ordinary Petz recovery using the cut reference. The inputs and reference delete the same bond. Keep the small-coupling assumptions of companion §§36–40 and 51, including $0<s<t$, $12t<1$, $(12t)^3<y^2$, complementary occupations $p_-+p_+=1$, $p_+<1/2$, and the sufficiently small positive displacement $p_+-d_+(t,s)$. Keep the transverse tie $(a,0),(ka^2,b(a))$, the fixed $\gamma>0$, and the finite calibration constant $M$ satisfying
+$$
+M>1+\max_jL_{1j}+|C_2-C_1|,\qquad M>\eta_*+1.
+$$
+Here $y,C_i,\eta_*$ and the tie parameters have exactly their original meanings. Use every sufficiently large even $N-4$, the rounded counts and exact calibration of companion §39. As in §86, freeze an admissible sufficiently small positive $a$ before the copy limit; only afterwards may $a\downarrow0$. No arbitrary orbital rotation of the physical experiment, new inverse certificate, or joint $a,m$ limit is assumed.
+
+On an actual pattern/Schur block, suppressing its label, write
+$$
+\rho_i^{\otimes m}|_B=R_i e^{-g^\rho_{i,m}K_i^\rho}\otimes I_{v_B},\quad
+\sigma_j^{\otimes m}|_B=S_j e^{-g_{j,m}K_j}\otimes I_{v_B},\quad
+\xi_i=Z_i^{-1}e^{-g^\rho_{i,m}K_i^\rho},\quad w_i(B)=v_BR_iZ_i.
+$$
+All vacuum, double-occupation and determinant factors remain in $R_i,S_j$; $\sum_Bw_i(B)=1$. Put $n=\sqrt m$. For one common block threshold $\tau>0$, define
+$$
+\mathcal B_j=\frac{e^{nc_j}S_j}{\tau}e^{-g_{j,m}K_j},\qquad
+X=\frac{\Omega_B}{\tau}=\frac{\mathcal B_1+\mathcal B_2}{2},\qquad
+M_j=\frac{I+\mathcal B_j}{2}.
+\tag{98.1}
+$$
+These are separately priced whole-power blocks, with the arithmetic factor $1/2$ intact. In particular they are not powers of a one-copy mixture.
+
+Let $g_0>0$ be a common lower bound for the actual null gaps, and set
+$$
+ k_i=\min\{d,\lceil8\log n/g^\rho_{i,m}\rceil\},\qquad
+ \xi_i^K=Z_i^{-1}\sum_{k=0}^{k_i}e^{-g^\rho_{i,m}k}|i,k\rangle\langle i,k|.
+$$
+Let $Q$ be the orthogonal projection onto the **span** of both retained null windows, and $R=I-Q$. It is not the sum of their projections. Then $\operatorname{rank}Q\le k_1+k_2+2=O(\log n)$ and, for each $i=1,2$,
+$$
+0\le\xi_i-\xi_i^K,\qquad Q\xi_i^KQ=\xi_i^K,\qquad
+\epsilon_i:=\operatorname{Tr}(\xi_i-\xi_i^K)
+=Z_i^{-1}\sum_{k=k_i+1}^de^{-g^\rho_{i,m}k}
+\le\frac{n^{-8}}{1-e^{-g_0}}.
+\tag{98.2}
+$$
+Indeed the geometric tail starts beyond $8\log n/g^\rho_{i,m}$; if $k_i=d$ it is zero. Consequently every effect $0\le F\le I$ satisfies
+$$
+0\le\operatorname{Tr}\xi_iF-\operatorname{Tr}\xi_i^KQFQ\le\epsilon_i.
+\tag{98.3}
+$$
+This uses positive omitted mass, not commutation of $Q$ with the remaining thermal tail. Both complete nulls are retained quantitatively.
+
+## 99. Exact common two-amplitude Schur complement
+
+All tail inverses below act on $R\mathcal H$. Define
+$$
+\begin{aligned}
+D_j&=RM_jR|_{R\mathcal H},& Z_j'&=RM_jQ,& \mathcal A_j&=D_j^{-1}Z_j',\\
+\mathfrak S_j&=QM_jQ-(Z_j')^*D_j^{-1}Z_j',&
+H_j&=\mathfrak S_j-\tfrac12I_Q,\\
+P&=(D_1^{-1}+D_2^{-1})^{-1},&
+J_Q&=(\mathcal A_1-\mathcal A_2)^*P(\mathcal A_1-\mathcal A_2).
+\end{aligned}
+$$
+The maps $\mathcal A_j:Q\mathcal H\to R\mathcal H$ are tail amplitudes; they are distinct from the physical scaled angles $A_i$. Since $M_j\ge I/2$, all inverses exist. The exact identities are
+$$
+\begin{aligned}
+H_Q&:=\bigl[Q(I+X)^{-1}Q|_Q\bigr]^{-1}-I_Q
+     =H_1+H_2+J_Q,\qquad H_j,J_Q\ge0,\\
+Qf(X)Q|_Q&=f(H_Q),\qquad f(x)=\frac{x}{1+x}.
+\end{aligned}
+\tag{99.1}
+$$
+
+Proof. For $x\in Q\mathcal H$, $y\in R\mathcal H$, completion of the square gives
+$$
+\langle x+y,M_j(x+y)\rangle
+=\langle x,\mathfrak S_jx\rangle+
+\|D_j^{1/2}(y+\mathcal A_jx)\|^2.
+$$
+The minimum of the sum of the two tail energies over the **same** $y$ is
+$$
+\langle(\mathcal A_1-\mathcal A_2)x,
+P(\mathcal A_1-\mathcal A_2)x\rangle.
+$$
+This follows, without a commutation assumption, from
+$$
+D_1-D_1(D_1+D_2)^{-1}D_1
+=D_1(D_1+D_2)^{-1}D_2=(D_1^{-1}+D_2^{-1})^{-1}.
+$$
+Thus the Schur complement of $M_1+M_2=I+X$ is $\mathfrak S_1+\mathfrak S_2+J_Q$. The block inverse formula proves the first equality in (99.1). Also $QM_j^{-1}Q\le2I_Q$ implies $\mathfrak S_j\ge I_Q/2$. Subtracting the compressed inverse from $I_Q$ proves the second equality. If $Q=I$, there is no tail and $J_Q=0$. This is an identity, not spectral-projection monotonicity.
+
+In terms of the separate, actual resolvents,
+$$
+E_j=Q(I+\mathcal B_j)^{-1}Q|_Q,\qquad
+H_j=\tfrac12(E_j^{-1}-I_Q),\qquad
+\mathcal A_j=-R(I+\mathcal B_j)^{-1}QE_j^{-1}.
+\tag{99.2}
+$$
+In particular the correction depends on a signed difference of resolved amplitudes, with their common tail metric.
+
+## 100. Sharp supported-tail coefficient and full-null certificates
+
+For any nonzero orthogonal projection $W\le R$, put
+$$
+\kappa_*(W)=\|W(D_1^{-1}+D_2^{-1})W|_{W\mathcal H}\|^{-1},\qquad
+Y=W(\mathcal A_1-\mathcal A_2).
+$$
+Then
+$$
+P\ge\kappa_*W,\qquad
+H_Q\ge L_W:=H_1+H_2+\kappa_*Y^*Y.
+\tag{100.1}
+$$
+The coefficient $\kappa_*$ is the largest possible in the first inequality. Indeed, for every positive invertible $D$,
+$$
+D\ge kW\quad\Longleftrightarrow\quad
+I\ge kD^{-1/2}WD^{-1/2}\quad\Longleftrightarrow\quad
+k\|WD^{-1}W|_W\|\le1.
+$$
+The last equivalence uses equality of the nonzero spectra of the two Gram products. Apply it to $D=P$ and then congruence by $\mathcal A_1-\mathcal A_2$. In particular, $\|WD_j^{-1}W\|\le d_j^{-1}$ gives $\kappa_*\ge(d_1^{-1}+d_2^{-1})^{-1}$. Sharpness is for supported order before congruence; it is not a sharp physical transition theorem.
+
+Set $u_i(W)=\operatorname{Tr}\xi_i^K(I_Q+L_W)^{-1}$. Inverse order, (98.3), and (99.1) give, simultaneously for both complete nulls,
+$$
+\begin{aligned}
+\operatorname{Tr}\xi_i(I-f(X))&\le\epsilon_i+u_i(W),\\
+\operatorname{Tr}\xi_i1_{\{X\ge1\}}&\ge1-2\epsilon_i-2u_i(W),\\
+\operatorname{Tr}\xi_i1_{\{X\ge1\}}&\le2\epsilon_i+
+2\operatorname{Tr}\xi_i^KH_Q(I_Q+H_Q)^{-1}.
+\end{aligned}
+\tag{100.2}
+$$
+For the hard bounds use the scalar inequalities $1_{\{x<1\}}\le2/(1+x)$ and $1_{\{x\ge1\}}\le2x/(1+x)$, $x\ge0$. No ordering of different spectral projections is used. These are finite inequalities with the two explicit $O(n^{-8})$ thermal errors. Multiplication by the original $w_i(B)$ and summation preserves the same tail bound because the weights sum to one.
+
+## 101. An actual real-spin window with an exponential coefficient
+
+Work on a deterministic physical block sequence of §86, with
+$$
+\frac d{n^2}\to\Delta>0,\qquad
+\frac{\theta_{i,m}}{h}\to A_i,\quad
+\frac{\phi_{j,m}}{h}\to B_j,\qquad h=n^{-1/2},
+$$
+where $A_1\ne A_2$ and $B_1<B_2<\min_i A_i$. The actual alternative gaps tend to $g_j>0$. Choose fixed $0<u<1$, set $\vartheta_m=(1-u)\phi_{1,m}+u\phi_{2,m}$ and $C=(1-u)B_1+uB_2$, and let $V_0$ consist of the first $q=\operatorname{rank}Q$ actual spin number vectors at angle $\vartheta_m$. Define
+$$
+V=RV_0(V_0^*RV_0)^{-1/2},\qquad W=VV^*.
+\tag{101.1}
+$$
+This changes an auxiliary comparison window, not the physical states. Put
+$$
+\mu_\rho=\Delta(A_1-A_2)^2>0,\quad
+r_0=\min_i\Delta(A_i-C)^2>0,\quad
+\mu_j=\Delta(C-B_j)^2>0,\quad
+I_\mu(\ell)=\ell\log(\ell/\mu)-\ell+\mu.
+$$
+If $P_i^\rho$ are the two retained null-window projections, then
+$$
+\|P_1^\rho P_2^\rho\|^2\le e^{-n\mu_\rho+o(n)},\qquad
+\rho_n:=\|QV_0\|^2\le e^{-nr_0+o(n)}.
+\tag{101.2}
+$$
+For fixed $\ell_j>\mu_j$, let $P_j=1_{\{K_j\le\lfloor n\ell_j\rfloor\}}$. Then
+$$
+\epsilon_{j,0}:=\|(I-P_j)V_0\|^2
+\le e^{-nI_{\mu_j}(\ell_j)+o(n)},\qquad
+\eta_j:=\|(I-P_j)W\|^2
+\le\frac{(\sqrt{\epsilon_{j,0}}+\sqrt{\rho_n})^2}{1-\rho_n}.
+\tag{101.3}
+$$
+
+Proof of the real-spin estimates. For clarity, the required real-spin estimate follows directly in the normalized symmetric tensor basis. Let $u=c|0\rangle+s|1\rangle$ and $v=-s|0\rangle+c|1\rangle$, where $c=\cos\vartheta$, $s=\sin\vartheta$ and $\vartheta$ is the difference between the two real one-particle orbital angles. Let $d$ be the spin degree and $M_{r\ell}$ the coefficient of the reference $r$-excitation vector in the rotated $\ell$-excitation vector. Counting the overlap $k$ of the $\ell$ rotated low slots with the $r$ reference low slots gives
+
+$$
+ M_{r\ell}=\frac{M_{r0}}{\sqrt{\binom d\ell}}
+ \sum_k \binom rk\binom{d-r}{\ell-k}(-1)^{\ell-k}
+                    (\tan\vartheta)^{\ell-2k},
+ \qquad |M_{r0}|^2=\binom dr(\sin^2\vartheta)^r(\cos^2\vartheta)^{d-r}.
+$$
+
+The binomial coefficients in the sum add to $\binom d\ell$. If $\sqrt n\,\vartheta$ has a fixed nonzero limit, then $|\tan\vartheta|\asymp n^{-1/2}$. Thus uniformly for all $0\le r\le d$ and $\ell=O(\log n)$, the modulus of the coefficient ratio is at most $\sqrt{\binom d\ell}\,\max(|\tan\vartheta|,|\tan\vartheta|^{-1})^\ell=\exp(O((\log n)^2))$ when $d\le n^2$. The probability parameter is exactly $p_n=\sin^2\vartheta$. If $\sqrt n\vartheta\to A-B$ and $d/n^2\to\Delta$, then $d p_n/n\to\Delta(A-B)^2$. For $r=O(\log n)$ the factors $\binom dr p_n^r$ and $(1-p_n)^{-r}$ change the coherent squared coefficient by at most $\exp(O((\log n)^2))$. For the high tail, sum the uniform coefficient bound against the binomial Chernoff estimate. Since the relevant windows have logarithmic rank, passing to the operator norm only adds subexponential factors. These estimates are uniform on compact parameter neighborhoods where the nonzero limiting angle separations and price gaps stay strict. For the two null windows, use their nonzero limiting angle difference to obtain the first bound in (101.2).
+
+The Gram matrix of the two null windows has least eigenvalue at least $1-\|P_1^\rho P_2^\rho\|$. Its union projection formula bounds $\|QV_0\|^2$ by the sum of the two individual squared overlaps divided by that eigenvalue. This proves the second bound and makes (101.1) well defined for large $n$; the nonorthogonal union is not treated as an orthogonal sum.
+
+For the upper tail, the binomial moment is $(1-p_m+p_me^z)^d$, whose logarithm divided by $n$ tends to $\mu(e^z-1)$. Exponential Markov at $z=\log(\ell/\mu)>0$ gives rate $I_\mu(\ell)$. The polynomial bounds and the $O(\log n)$ input dimension cost only $e^{o(n)}$, proving the first bound in (101.3). Finally
+$\|(I-P_j)RV_0\|\le\sqrt{\epsilon_{j,0}}+\sqrt{\rho_n}$ and
+$V_0^*RV_0\ge(1-\rho_n)I$ prove its second bound.
+
+To obtain supported order rather than just diagonal compression, suppose $M_j\ge t_0I+a_jP_j$, $t_0=1/2$, $a_j>0$. Inverse compression and inverse order imply
+$$
+D_j^{-1}\le RM_j^{-1}R,\qquad
+WD_j^{-1}W\le v_jW,\qquad
+v_j=\frac1{t_0+a_j}+\left(\frac1{t_0}-\frac1{t_0+a_j}\right)\eta_j.
+\tag{101.4}
+$$
+The inverse-compression inequality follows from the block inverse formula; the last bound follows by inverting $t_0I+a_jP_j$. Hence $\kappa_*\ge(v_1+v_2)^{-1}$.
+
+Assume the actual common-threshold prices satisfy
+$$
+\frac1n\log\frac{e^{nc_j}S_j}{\tau}\to\alpha_j,\qquad
+\beta_j:=\alpha_j-g_j\ell_j>0.
+$$
+On $P_j$, $\mathcal B_j\ge\exp(n\beta_j+o(n))P_j$, so take $a_j=\tfrac12\exp(n\beta_j+o(n))$. Equations (101.2)–(101.4) prove the physical coefficient bound
+$$
+\liminf_{n\to\infty}\frac{\log\kappa_*(W)}n\ge
+b:=\min\{\beta_1,\beta_2,I_{\mu_1}(\ell_1),I_{\mu_2}(\ell_2),r_0\}>0.
+\tag{101.5}
+$$
+This is an exponential **lower bound**, not an asserted equality for the exponent. Its hypotheses are the displayed strict cutoff and price inequalities. For positive prices bounded away from zero in the small-$a$ regime, $\mu_j=O(a^2)$ and one may, for sufficiently small fixed $a$, choose $\ell_j=\alpha_j/(2g_j)>\mu_j$. No interior price point is thereby certified. The null-window overlap rate $\mu_\rho=\Theta(a^2)$ is valid after the fixed-$a$ copy limit; in an arbitrary joint limit, $na^2$ need not dominate the $O(\log^2n)$ factors. One-particle angles alone likewise do not determine the principal angles of the much longer alternative windows.
+
+## 102. Exact obstructions, the missing signed estimate, and scope
+
+Two real matrix examples isolate invalid shortcuts. First, on $\mathbb R^2$, let $W=|e_1\rangle\langle e_1|$ and
+$$
+D=t_0I+\frac w2\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad t_0,w>0.
+$$
+Although $WDW=(t_0+w/2)W$, the largest coefficient in $D\ge d_*W$ is exactly
+$$
+d_*=(\langle e_1,D^{-1}e_1\rangle)^{-1}
+=\frac{t_0(t_0+w)}{t_0+w/2}\longrightarrow2t_0.
+\tag{102.1}
+$$
+Thus an exponentially large diagonal compression need not give an exponentially large supported coefficient, even with a fixed positive baseline.
+
+Second, take $Q=|e_2\rangle\langle e_2|$, $u_\pm=(\cos\theta,\pm\sin\theta)$, and $\mathcal B_1=w|u_+\rangle\langle u_+|$, $\mathcal B_2=w|u_-\rangle\langle u_-|$. With $c=\cos\theta$, $s_\theta=\sin\theta$, direct calculation gives
+$$
+\begin{aligned}
+X&=\operatorname{diag}(wc^2,ws_\theta^2),&
+D_1=D_2&=(1+wc^2)/2,\\
+\mathcal A_1=-\mathcal A_2&=\frac{wcs_\theta}{1+wc^2},&
+H_1+H_2&=\frac{ws_\theta^2}{1+wc^2},\\
+J_Q&=\frac{w^2c^2s_\theta^2}{1+wc^2},& H_Q&=ws_\theta^2.
+\end{aligned}
+\tag{102.2}
+$$
+Both separate soft probes equal $ws_\theta^2/(1+w)$. If $w=e^{n\beta}$, $\theta=e^{-n\zeta/2}$ and $\beta>\zeta>0$, these tend to zero whereas the arithmetic probe $ws_\theta^2/(1+ws_\theta^2)$ tends to one. Replacing $u_-$ by $u_+$ leaves the separate probes unchanged but makes $J_Q=0$ and the arithmetic probe tend to zero. Signed amplitudes cannot be discarded.
+
+The same opposite-sign pair also gives, for $0<r<1$ and $0<\theta\le\pi/4$, the exact smallest constant in
+$$
+X^r\le C_r\frac{\mathcal B_1^r+\mathcal B_2^r}{2}:
+\qquad C_r=(\sin^2\theta)^{r-1}.
+\tag{102.3}
+$$
+Indeed both sides are diagonal, with ratios $c^{2r-2}$ and $s_\theta^{2r-2}$. The reverse of the valid concavity inequality therefore loses $e^{n(1-r)\zeta+o(n)}$ for exponentially small angles; strictly positive perturbations preserve this obstruction by continuity. An angle of order $a/\sqrt n$ gives only a polynomial factor at fixed $a$. These are abstract obstructions to inferences, not physical calibrated Jacobi spectral asymptotics.
+
+For the actual window (101.1), the unresolved quantity is precisely
+$$
+Y=-WR\left[(I+\mathcal B_1)^{-1}QE_1^{-1}
+              -(I+\mathcal B_2)^{-1}QE_2^{-1}\right].
+\tag{102.4}
+$$
+For example, an estimate
+$$
+\limsup_{n\to\infty}\frac{-\log s_{\min}(Y)^2}{n}<b
+\tag{102.5}
+$$
+would make $\kappa_*Y^*Y$ diverge uniformly on $Q$ and give both full-null one-limits by (100.2). Here $s_{\min}$ is the infimum over unit vectors in $Q$, including zero if there is a kernel. A weaker sufficient condition is the two probe-weighted requirements $u_i(W)\to0$; it need not control every singular value. To obtain a physical interior certificate, either condition must be proved at actual prices in $E_i(\delta)<\alpha_{i1}<U_i(\delta)$, with the block/price uniformity or weighted control needed for the original averaging. Neither estimate is proved here. Separate window leakages, ranks, large $\kappa_*$, or unsigned norms do not supply it.
+
+The original costs remain, separately,
+$$
+\operatorname{Tr}\sigma_j^{\otimes m}T_m\le e^{-mI-n(x+c_j)},\qquad j=1,2.
+$$
+Every feasible common effect consequently satisfies $\operatorname{Tr}\Omega_{m,c}T_m\le e^{-mI-nx}$ for $\Omega_{m,c}=\tfrac12\sum_je^{nc_j}\sigma_j^{\otimes m}$. The constructive common spectral test of companion §75 and the compression/converse of §§94–96 retain their original normalization. The auxiliary $Q,W$ are not claimed to be feasible tests. Any future transfer must retain all four physical offsets, the covariance, and the original weights. The inherited shell loss is order $a$, the inherited geometric notch is order $a^2$, and (93.5) leaves an order-$a$ gap near that notch; $J_Q$ has not been identified with that scalar curvature. The signed-amplitude estimate, the interior physical spectral law, equality on $U_i$, and the complete central spectral law remain open. In particular $U_i$ is not established as the sharp transition, and §96's exact sector risk gives no law on its complement.
+
+Schur complements and parallel sums are standard algebra. The physical calibration, offsets and earlier shell/geometric results retain the attribution in §97 and companion §§36–40, 54, 58–60, 73–80, 82–85. The addition relative to those inspected sources is (100.1), its actual-window lower exponent (101.5), and the explicit remaining estimate (102.4)–(102.5). This append is prepared from `crossdomain-dec07-round19/jacobi/proof.txt` and its passed `replay-output.json`. The recorded finite replay checks the identities on genuine Jacobi prefix Gibbs/Petz Fock powers, both complete 13-level thermal spin probes, supported-order sharpness, and (102.1)–(102.3); its Schur errors are below $10^{-14}$. Its common whole-model projection has costs $0.012620170305604118$ and $0.012619776160490380$, below $0.022008576528948973$ and $0.032216649923458500$. Those finite examples do not certify the calibrated inverse chart or asymptotic exponents, and their explicitly reported finite omitted masses are not small-tail evidence. The exponent proof above is analytic.
+
+Immutable append base: Theory `e9313f8bc8eba08440ab251a57fcb161a2955015`, `docs/develop/theory/JACOBI_KMS_ADAPTIVE_SPIN_SHELLS.md`, SHA-256 `48410e8c194fe699cc77972d30ec987402aa426f0fccdc40046a8283473eeca2`. Insert §§98–102 after §97 at its terminal append anchor, preserving the preceding text and retaining exactly one terminal anchor below this append.
+
+Independent GPT Pro verified the finite operator identity, supported-order comparison and full thermal transfer. The explicit normalized coefficient formula above supplies the uniform spin estimate for the physical exponent.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,74 @@
+## 101. An actual real-spin window with an exponential coefficient
+
+Work on a deterministic physical block sequence of §86, with
+$$
+\frac d{n^2}\to\Delta>0,\qquad
+\frac{\theta_{i,m}}{h}\to A_i,\quad
+\frac{\phi_{j,m}}{h}\to B_j,\qquad h=n^{-1/2},
+$$
+where $A_1\ne A_2$ and $B_1<B_2<\min_i A_i$. The actual alternative gaps tend to $g_j>0$. Choose fixed $0<u<1$, set $\vartheta_m=(1-u)\phi_{1,m}+u\phi_{2,m}$ and $C=(1-u)B_1+uB_2$, and let $V_0$ consist of the first $q=\operatorname{rank}Q$ actual spin number vectors at angle $\vartheta_m$. Define
+$$
+V=RV_0(V_0^*RV_0)^{-1/2},\qquad W=VV^*.
+\tag{101.1}
+$$
+This changes an auxiliary comparison window, not the physical states. Put
+$$
+\mu_\rho=\Delta(A_1-A_2)^2>0,\quad
+r_0=\min_i\Delta(A_i-C)^2>0,\quad
+\mu_j=\Delta(C-B_j)^2>0,\quad
+I_\mu(\ell)=\ell\log(\ell/\mu)-\ell+\mu.
+$$
+If $P_i^\rho$ are the two retained null-window projections, then
+$$
+\|P_1^\rho P_2^\rho\|^2\le e^{-n\mu_\rho+o(n)},\qquad
+\rho_n:=\|QV_0\|^2\le e^{-nr_0+o(n)}.
+\tag{101.2}
+$$
+For fixed $\ell_j>\mu_j$, let $P_j=1_{\{K_j\le\lfloor n\ell_j\rfloor\}}$. Then
+$$
+\epsilon_{j,0}:=\|(I-P_j)V_0\|^2
+\le e^{-nI_{\mu_j}(\ell_j)+o(n)},\qquad
+\eta_j:=\|(I-P_j)W\|^2
+\le\frac{(\sqrt{\epsilon_{j,0}}+\sqrt{\rho_n})^2}{1-\rho_n}.
+\tag{101.3}
+$$
+
+Proof of the real-spin estimates. For clarity, the required real-spin estimate follows directly in the normalized symmetric tensor basis. Let $u=c|0\rangle+s|1\rangle$ and $v=-s|0\rangle+c|1\rangle$, where $c=\cos\vartheta$, $s=\sin\vartheta$ and $\vartheta$ is the difference between the two real one-particle orbital angles. Let $d$ be the spin degree and $M_{r\ell}$ the coefficient of the reference $r$-excitation vector in the rotated $\ell$-excitation vector. Counting the overlap $k$ of the $\ell$ rotated low slots with the $r$ reference low slots gives
+
+$$
+ M_{r\ell}=\frac{M_{r0}}{\sqrt{\binom d\ell}}
+ \sum_k \binom rk\binom{d-r}{\ell-k}(-1)^{\ell-k}
+                    (\tan\vartheta)^{\ell-2k},
+ \qquad |M_{r0}|^2=\binom dr(\sin^2\vartheta)^r(\cos^2\vartheta)^{d-r}.
+$$
+
+The binomial coefficients in the sum add to $\binom d\ell$. If $\sqrt n\,\vartheta$ has a fixed nonzero limit, then $|\tan\vartheta|\asymp n^{-1/2}$. Thus uniformly for all $0\le r\le d$ and $\ell=O(\log n)$, the modulus of the coefficient ratio is at most $\sqrt{\binom d\ell}\,\max(|\tan\vartheta|,|\tan\vartheta|^{-1})^\ell=\exp(O((\log n)^2))$ when $d\le n^2$. The probability parameter is exactly $p_n=\sin^2\vartheta$. If $\sqrt n\vartheta\to A-B$ and $d/n^2\to\Delta$, then $d p_n/n\to\Delta(A-B)^2$. For $r=O(\log n)$ the factors $\binom dr p_n^r$ and $(1-p_n)^{-r}$ change the coherent squared coefficient by at most $\exp(O((\log n)^2))$. For the high tail, sum the uniform coefficient bound against the binomial Chernoff estimate. Since the relevant windows have logarithmic rank, passing to the operator norm only adds subexponential factors. These estimates are uniform on compact parameter neighborhoods where the nonzero limiting angle separations and price gaps stay strict. For the two null windows, use their nonzero limiting angle difference to obtain the first bound in (101.2).
+
+The Gram matrix of the two null windows has least eigenvalue at least $1-\|P_1^\rho P_2^\rho\|$. Its union projection formula bounds $\|QV_0\|^2$ by the sum of the two individual squared overlaps divided by that eigenvalue. This proves the second bound and makes (101.1) well defined for large $n$; the nonorthogonal union is not treated as an orthogonal sum.
+
+For the upper tail, the binomial moment is $(1-p_m+p_me^z)^d$, whose logarithm divided by $n$ tends to $\mu(e^z-1)$. Exponential Markov at $z=\log(\ell/\mu)>0$ gives rate $I_\mu(\ell)$. The polynomial bounds and the $O(\log n)$ input dimension cost only $e^{o(n)}$, proving the first bound in (101.3). Finally
+$\|(I-P_j)RV_0\|\le\sqrt{\epsilon_{j,0}}+\sqrt{\rho_n}$ and
+$V_0^*RV_0\ge(1-\rho_n)I$ prove its second bound.
+
+To obtain supported order rather than just diagonal compression, suppose $M_j\ge t_0I+a_jP_j$, $t_0=1/2$, $a_j>0$. Inverse compression and inverse order imply
+$$
+D_j^{-1}\le RM_j^{-1}R,\qquad
+WD_j^{-1}W\le v_jW,\qquad
+v_j=\frac1{t_0+a_j}+\left(\frac1{t_0}-\frac1{t_0+a_j}\right)\eta_j.
+\tag{101.4}
+$$
+The inverse-compression inequality follows from the block inverse formula; the last bound follows by inverting $t_0I+a_jP_j$. Hence $\kappa_*\ge(v_1+v_2)^{-1}$.
+
+Assume the actual common-threshold prices satisfy
+$$
+\frac1n\log\frac{e^{nc_j}S_j}{\tau}\to\alpha_j,\qquad
+\beta_j:=\alpha_j-g_j\ell_j>0.
+$$
+On $P_j$, $\mathcal B_j\ge\exp(n\beta_j+o(n))P_j$, so take $a_j=\tfrac12\exp(n\beta_j+o(n))$. Equations (101.2)–(101.4) prove the physical coefficient bound
+$$
+\liminf_{n\to\infty}\frac{\log\kappa_*(W)}n\ge
+b:=\min\{\beta_1,\beta_2,I_{\mu_1}(\ell_1),I_{\mu_2}(\ell_2),r_0\}>0.
+\tag{101.5}
+$$
+This is an exponential **lower bound**, not an asserted equality for the exponent. Its hypotheses are the displayed strict cutoff and price inequalities. For positive prices bounded away from zero in the small-$a$ regime, $\mu_j=O(a^2)$ and one may, for sufficiently small fixed $a$, choose $\ell_j=\alpha_j/(2g_j)>\mu_j$. No interior price point is thereby certified. The null-window overlap rate $\mu_\rho=\Theta(a^2)$ is valid after the fixed-$a$ copy limit; in an arbitrary joint limit, $na^2$ need not dominate the $O(\log^2n)$ factors. One-particle angles alone likewise do not determine the principal angles of the much longer alternative windows.
+

@@ -1,0 +1,60 @@
+## 102. Exact obstructions, the missing signed estimate, and scope
+
+Two real matrix examples isolate invalid shortcuts. First, on $\mathbb R^2$, let $W=|e_1\rangle\langle e_1|$ and
+$$
+D=t_0I+\frac w2\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad t_0,w>0.
+$$
+Although $WDW=(t_0+w/2)W$, the largest coefficient in $D\ge d_*W$ is exactly
+$$
+d_*=(\langle e_1,D^{-1}e_1\rangle)^{-1}
+=\frac{t_0(t_0+w)}{t_0+w/2}\longrightarrow2t_0.
+\tag{102.1}
+$$
+Thus an exponentially large diagonal compression need not give an exponentially large supported coefficient, even with a fixed positive baseline.
+
+Second, take $Q=|e_2\rangle\langle e_2|$, $u_\pm=(\cos\theta,\pm\sin\theta)$, and $\mathcal B_1=w|u_+\rangle\langle u_+|$, $\mathcal B_2=w|u_-\rangle\langle u_-|$. With $c=\cos\theta$, $s_\theta=\sin\theta$, direct calculation gives
+$$
+\begin{aligned}
+X&=\operatorname{diag}(wc^2,ws_\theta^2),&
+D_1=D_2&=(1+wc^2)/2,\\
+\mathcal A_1=-\mathcal A_2&=\frac{wcs_\theta}{1+wc^2},&
+H_1+H_2&=\frac{ws_\theta^2}{1+wc^2},\\
+J_Q&=\frac{w^2c^2s_\theta^2}{1+wc^2},& H_Q&=ws_\theta^2.
+\end{aligned}
+\tag{102.2}
+$$
+Both separate soft probes equal $ws_\theta^2/(1+w)$. If $w=e^{n\beta}$, $\theta=e^{-n\zeta/2}$ and $\beta>\zeta>0$, these tend to zero whereas the arithmetic probe $ws_\theta^2/(1+ws_\theta^2)$ tends to one. Replacing $u_-$ by $u_+$ leaves the separate probes unchanged but makes $J_Q=0$ and the arithmetic probe tend to zero. Signed amplitudes cannot be discarded.
+
+The same opposite-sign pair also gives, for $0<r<1$ and $0<\theta\le\pi/4$, the exact smallest constant in
+$$
+X^r\le C_r\frac{\mathcal B_1^r+\mathcal B_2^r}{2}:
+\qquad C_r=(\sin^2\theta)^{r-1}.
+\tag{102.3}
+$$
+Indeed both sides are diagonal, with ratios $c^{2r-2}$ and $s_\theta^{2r-2}$. The reverse of the valid concavity inequality therefore loses $e^{n(1-r)\zeta+o(n)}$ for exponentially small angles; strictly positive perturbations preserve this obstruction by continuity. An angle of order $a/\sqrt n$ gives only a polynomial factor at fixed $a$. These are abstract obstructions to inferences, not physical calibrated Jacobi spectral asymptotics.
+
+For the actual window (101.1), the unresolved quantity is precisely
+$$
+Y=-WR\left[(I+\mathcal B_1)^{-1}QE_1^{-1}
+              -(I+\mathcal B_2)^{-1}QE_2^{-1}\right].
+\tag{102.4}
+$$
+For example, an estimate
+$$
+\limsup_{n\to\infty}\frac{-\log s_{\min}(Y)^2}{n}<b
+\tag{102.5}
+$$
+would make $\kappa_*Y^*Y$ diverge uniformly on $Q$ and give both full-null one-limits by (100.2). Here $s_{\min}$ is the infimum over unit vectors in $Q$, including zero if there is a kernel. A weaker sufficient condition is the two probe-weighted requirements $u_i(W)\to0$; it need not control every singular value. To obtain a physical interior certificate, either condition must be proved at actual prices in $E_i(\delta)<\alpha_{i1}<U_i(\delta)$, with the block/price uniformity or weighted control needed for the original averaging. Neither estimate is proved here. Separate window leakages, ranks, large $\kappa_*$, or unsigned norms do not supply it.
+
+The original costs remain, separately,
+$$
+\operatorname{Tr}\sigma_j^{\otimes m}T_m\le e^{-mI-n(x+c_j)},\qquad j=1,2.
+$$
+Every feasible common effect consequently satisfies $\operatorname{Tr}\Omega_{m,c}T_m\le e^{-mI-nx}$ for $\Omega_{m,c}=\tfrac12\sum_je^{nc_j}\sigma_j^{\otimes m}$. The constructive common spectral test of companion §75 and the compression/converse of §§94–96 retain their original normalization. The auxiliary $Q,W$ are not claimed to be feasible tests. Any future transfer must retain all four physical offsets, the covariance, and the original weights. The inherited shell loss is order $a$, the inherited geometric notch is order $a^2$, and (93.5) leaves an order-$a$ gap near that notch; $J_Q$ has not been identified with that scalar curvature. The signed-amplitude estimate, the interior physical spectral law, equality on $U_i$, and the complete central spectral law remain open. In particular $U_i$ is not established as the sharp transition, and §96's exact sector risk gives no law on its complement.
+
+Schur complements and parallel sums are standard algebra. The physical calibration, offsets and earlier shell/geometric results retain the attribution in §97 and companion §§36–40, 54, 58–60, 73–80, 82–85. The addition relative to those inspected sources is (100.1), its actual-window lower exponent (101.5), and the explicit remaining estimate (102.4)–(102.5). This append is prepared from `crossdomain-dec07-round19/jacobi/proof.txt` and its passed `replay-output.json`. The recorded finite replay checks the identities on genuine Jacobi prefix Gibbs/Petz Fock powers, both complete 13-level thermal spin probes, supported-order sharpness, and (102.1)–(102.3); its Schur errors are below $10^{-14}$. Its common whole-model projection has costs $0.012620170305604118$ and $0.012619776160490380$, below $0.022008576528948973$ and $0.032216649923458500$. Those finite examples do not certify the calibrated inverse chart or asymptotic exponents, and their explicitly reported finite omitted masses are not small-tail evidence. The exponent proof above is analytic.
+
+Immutable append base: Theory `e9313f8bc8eba08440ab251a57fcb161a2955015`, `docs/develop/theory/JACOBI_KMS_ADAPTIVE_SPIN_SHELLS.md`, SHA-256 `48410e8c194fe699cc77972d30ec987402aa426f0fccdc40046a8283473eeca2`. Insert §§98–102 after §97 at its terminal append anchor, preserving the preceding text and retaining exactly one terminal anchor below this append.
+
+Independent GPT Pro verified the finite operator identity, supported-order comparison and full thermal transfer. The explicit normalized coefficient formula above supplies the uniform spin estimate for the physical exponent.
+

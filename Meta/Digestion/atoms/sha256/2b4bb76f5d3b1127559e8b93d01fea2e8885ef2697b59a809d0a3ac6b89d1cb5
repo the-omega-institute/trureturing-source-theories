@@ -1,0 +1,33 @@
+## 100. Sharp supported-tail coefficient and full-null certificates
+
+For any nonzero orthogonal projection $W\le R$, put
+$$
+\kappa_*(W)=\|W(D_1^{-1}+D_2^{-1})W|_{W\mathcal H}\|^{-1},\qquad
+Y=W(\mathcal A_1-\mathcal A_2).
+$$
+Then
+$$
+P\ge\kappa_*W,\qquad
+H_Q\ge L_W:=H_1+H_2+\kappa_*Y^*Y.
+\tag{100.1}
+$$
+The coefficient $\kappa_*$ is the largest possible in the first inequality. Indeed, for every positive invertible $D$,
+$$
+D\ge kW\quad\Longleftrightarrow\quad
+I\ge kD^{-1/2}WD^{-1/2}\quad\Longleftrightarrow\quad
+k\|WD^{-1}W|_W\|\le1.
+$$
+The last equivalence uses equality of the nonzero spectra of the two Gram products. Apply it to $D=P$ and then congruence by $\mathcal A_1-\mathcal A_2$. In particular, $\|WD_j^{-1}W\|\le d_j^{-1}$ gives $\kappa_*\ge(d_1^{-1}+d_2^{-1})^{-1}$. Sharpness is for supported order before congruence; it is not a sharp physical transition theorem.
+
+Set $u_i(W)=\operatorname{Tr}\xi_i^K(I_Q+L_W)^{-1}$. Inverse order, (98.3), and (99.1) give, simultaneously for both complete nulls,
+$$
+\begin{aligned}
+\operatorname{Tr}\xi_i(I-f(X))&\le\epsilon_i+u_i(W),\\
+\operatorname{Tr}\xi_i1_{\{X\ge1\}}&\ge1-2\epsilon_i-2u_i(W),\\
+\operatorname{Tr}\xi_i1_{\{X\ge1\}}&\le2\epsilon_i+
+2\operatorname{Tr}\xi_i^KH_Q(I_Q+H_Q)^{-1}.
+\end{aligned}
+\tag{100.2}
+$$
+For the hard bounds use the scalar inequalities $1_{\{x<1\}}\le2/(1+x)$ and $1_{\{x\ge1\}}\le2x/(1+x)$, $x\ge0$. No ordering of different spectral projections is used. These are finite inequalities with the two explicit $O(n^{-8})$ thermal errors. Multiplication by the original $w_i(B)$ and summation preserves the same tail bound because the weights sum to one.
+
