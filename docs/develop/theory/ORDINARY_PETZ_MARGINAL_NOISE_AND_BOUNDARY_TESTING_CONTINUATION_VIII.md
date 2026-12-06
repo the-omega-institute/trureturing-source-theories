@@ -3335,3 +3335,102 @@ The upper triangular limit and graph estimates extend the computation of §655 t
 [Yang, arXiv v2](https://arxiv.org/abs/2609.33815v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 664. Exact optimization on one environmental spectral pair
+
+Keep the physical states and iterated or joint limit of Lemma 660.1. The formula of Theorem 664.1 assumes its stated coherent range $h>0$, which gives $0<r<1$. The diagonal case is evaluated below. In environmental eigenbasis, take one off-diagonal pair with weights $a,b>0$, initially $a+b=1$. Restrict all perturbations to this pair. Write $T=D_{ab}$ as a retained $2\times2$ matrix. It can be arbitrary complex because the reverse environmental block is $T^*$. Put $u=U_{ab}$, $v=V_{ab}$, $\alpha=\sqrt{b/a}\,W_{ab}$, $\beta=\sqrt{a/b}\,\overline{W_{ba}}$, $c=\sqrt b/(\sqrt a+\sqrt b)$, and $d=1-c$. Each of these directions has zero environmental partial trace.
+
+**Theorem 664.1 (Exact two-branch physical score).** Let $M(x,y)$ be the logarithmic mean with $M(x,x)=x$. Put
+$$
+\begin{gathered}
+ m=M(a,b),\quad r=\sqrt{(p-q)^2+4h^2},\quad \lambda_\pm=(1\pm r)/2,\quad
+ k_1=M(a\lambda_+,b\lambda_-),\quad k_2=M(a\lambda_-,b\lambda_+),\\
+ k=k_1+k_2,\qquad \delta=k_1-k_2,\quad
+ \zeta=\frac{\sqrt a-\sqrt b}{\sqrt a+\sqrt b},\quad
+ g=k+\frac{(mr\zeta-\delta)^2}{m-k},\quad L=m+h^2/q .
+\end{gathered}
+$$
+The optimal score over every positive-loss direction on the pair is
+$$
+ 4\max\left\{m+q+h^2/q,\
+     \lambda_{\max}\begin{pmatrix}L&h(b-a)\\h(b-a)&q+g\end{pmatrix}\right\}.
+\tag{664.1}
+$$
+The result includes exact modular resonances. If the active weights in a larger environment sum to $s\le1$, the optimal score is $s$ times (664.1) at the normalized weights $a/s,b/s$.
+
+Let $\mathcal K$ be the positive complex Hilbert–Schmidt map with multipliers $M(a\lambda_i,b\lambda_j)$ on entry $ij$ in the retained eigenbasis, and put $\mathcal F=\mathcal K^{-1}$. The Hessian and derivative of Lemma 660.1 give the cost $\mathcal Q=2\mathcal E$ and return link $R_1$:
+$$
+\begin{aligned}
+ \mathcal E
+ &=\langle T,\mathcal F T\rangle
+   -\frac2m\operatorname{Re}(\overline{T_{00}}u+\overline{T_{11}}v)
+   +\frac1m(p|u|^2+q|v|^2)+q(|\alpha|^2/b+|\beta|^2/a),\\
+ R_1&=\begin{pmatrix}pu+h(\alpha+\beta)&h(cu+dv)+q\alpha\\
+                      h(du+cv)+q\beta&qv\end{pmatrix}.
+\end{aligned}
+$$
+The first two entries in the reference derivative use the actual square-root Sylvester denominators $\sqrt a+\sqrt b$. The $\alpha,\beta$ factors arise from the ordered upper triangular derivative. The full residual norm is $2\|T-R_1\|_*$, since its only blocks are $T-R_1$ and its adjoint.
+
+Put $F_0=|0\rangle\langle0|$, $Z=T-\mathcal K(\operatorname{diag}(u,v))/m$, and
+$$
+\begin{gathered}
+ \kappa=\frac{h^2(m-k)}{r^2m^2},\quad
+ J=\mathcal K(F_0)/m-\begin{pmatrix}p&hc\\hd&0\end{pmatrix},\\
+ A_\alpha=\begin{pmatrix}h&q\\0&0\end{pmatrix},\qquad
+ A_\beta=\begin{pmatrix}h&0\\q&0\end{pmatrix}.
+\end{gathered}
+$$
+The integral representation of $M$ gives $k<m$ by the strict weighted arithmetic–geometric mean inequality for the two distinct retained eigenvalues. In a retained eigenbasis $F_0$ has off-diagonal squared modulus $h^2/r^2$. Using $\mathcal K(I)=mP$ gives $\mathcal E=\langle Z,\mathcal F Z\rangle+\kappa|u-v|^2+q(|\alpha|^2/b+|\beta|^2/a)$ and
+$T-R_1=Z+J(u-v)-A_\alpha\alpha-A_\beta\beta$.
+Thus the only quadratic kernel is the common environment direction and it has zero residual.
+
+By nuclear norm duality, optimizing the score gives four times the maximum over unitary $U_0$ of
+$$
+ \Gamma(U_0)=\langle U_0,\mathcal K U_0\rangle+
+  |\langle U_0,J\rangle|^2/\kappa+
+  (b/q)|\langle U_0,A_\alpha\rangle|^2+(a/q)|\langle U_0,A_\beta\rangle|^2 .
+$$
+Each complex quadratic dual optimum is attained by the completed variables above. Remove a scalar phase and write $U_0=\bigl(\begin{smallmatrix}x&y\\-\bar y&\bar x\end{smallmatrix}\bigr)$ with $|x|^2+|y|^2=1$. Its real coordinates are in the basis of $I,J_0,iZ_R,iX_R$, where $J_0=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$ and $Z_R,X_R$ are Pauli matrices. The real and imaginary coordinates decouple because the maps and matrices in $\Gamma$ are real.
+
+For the real coordinates, the first two terms give $m,g$ on the diagonal and zero cross term. Indeed $\operatorname{Tr}J=0$, $\langle J_0,\mathcal K J_0\rangle=k$, and $\langle J_0,J\rangle=h(\zeta-\delta/(mr))$. For the imaginary coordinates, the first two terms give $m I_2$. To see this, in the retained real eigenbasis, the $\mathcal K$-quadratic value on a real symmetric traceless test with diagonal entries $z,-z$ and off-diagonal $x$ is $mz^2+kx^2$. The symmetric part of $J$ is $(\mathcal K(F_0)_{\rm sym}-m(F_0P+PF_0)/2)/m$, with only eigenbasis off-diagonal entries. They equal $(k-m)(F_0)_{+-}/(2m)$, so the reference correction gives exactly $(m-k)x^2$. The last two terms in $\Gamma$ supply $h^2/q,q,h(b-a)$ as the diagonals and cross entry of the real block. In the imaginary block they supply $h^2/q,q,h$. This last matrix is positive rank one, giving optimal imaginary value $m+q+h^2/q$. This proves (664.1). Positivity of the finite physical states follows for each optimizer at sufficiently small $t$. For a subnormalized active pair, all costs and residuals scale respectively by $s$ in quadratic energy and by $s$ in trace norm when the directions are scaled by $s$. The ratio therefore scales by $s$.
+
+## 665. A logarithmic-mean inequality at every pair
+
+**Lemma 665.1 (Uniform bound on the second branch parameter).** With the notation above, $g\le1/2$, strictly if $a\ne b$. For $a=b$ and $r>0$, $g=r/(2\operatorname{atanh}r)<1/2$.
+
+Swap the environmental labels if needed so $a\ge b$. Write $u_0=\operatorname{atanh}(a-b)$, $v_0=\operatorname{atanh}r$, and $D_0=m-k$, $e_0=mr\zeta-\delta$. The logarithmic means are integrals of $\cosh((u_0\pm v_0)x)$ over $0\le x\le1$, divided by $4\cosh u_0\cosh v_0$. The hyperbolic addition identities and $\int_0^1\sinh(u_0x)\,dx=\zeta\int_0^1\cosh(u_0x)\,dx$ give
+$$
+\begin{aligned}
+ D_0&=\frac{\int_0^1\cosh(u_0x)[\cosh v_0-\cosh(v_0x)]\,dx}
+              {2\cosh u_0\cosh v_0},\\
+ e_0&=\frac{\int_0^1\sinh(u_0x)[\sinh v_0-\sinh(v_0x)]\,dx}
+              {2\cosh u_0\cosh v_0}.
+\end{aligned}
+$$
+For $u_0=0$ the numerator $e_0$ vanishes and the stated value is immediate. For $u_0>0$, integration by parts in both integrals gives
+$$
+ \frac{e_0}{D_0}=
+ \frac{\int_0^1(\cosh(u_0x)-1)\cosh(v_0x)\,dx}
+      {\int_0^1\sinh(u_0x)\sinh(v_0x)\,dx}.
+$$
+This is an average of $\tanh(u_0x/2)/\tanh(v_0x)$ with positive weights. If $u_0\le2v_0$, it is at most one, giving $g\le k+D_0=m$. Otherwise it is at most $u_0/(2v_0)$ by the decrease of $\tanh y/y$. In this case $\cosh v_0-\cosh(v_0x)\le v_0^2(1-x^2)\cosh v_0/2$, by integrating $\sinh y\le y\cosh v_0$ on $v_0x\le y\le v_0$. Inserting this bound into $D_0$ gives
+$$
+ D_0\le m v_0^2(\coth u_0-1/u_0)/u_0 .
+$$
+Here the $\cosh(u_0x)$-weighted expectation of $1-x^2$ is $2(\coth u_0-1/u_0)/u_0$, by integration by parts. As $mu_0\coth u_0=1/2$, it follows that $e_0^2/D_0\le(1/2-m)/4$. Since $m<1/2$ for $u_0>0$, both cases give the strict bound.
+
+**Corollary 665.2 (Sharp pair ceiling).** The score in Theorem 664.1 is at most $C_P=6-4\det(P)/q<6$ over the full physical single-pair range. Equality in this ceiling is attainable at $a=b$. The ceiling remains strict for unequal normalized weights.
+
+For the real matrix in (664.1), compare to $S I_2$, $S=1/2+q+h^2/q$. The diagonal slacks are $q+1/2-m$ and $h^2/q+1/2-g$. Their product is at least $h^2$, strictly more than the squared off-diagonal $h^2(b-a)^2$. Thus its top eigenvalue is strictly below $S$. The imaginary value is $m+q+h^2/q\le S$, strictly unless $a=b$. The physical attainability in Theorem 664.1 gives the ceiling at equal weights.
+
+For diagonal faithful $P$ the graph proof of Lemma 660.1 still applies. Here $J=0$, because $\mathcal K(F_0)=mpF_0$, and the two diagonal-reference directions contribute only to the completed source variable. With $k=M(ap,bq)+M(aq,bp)$, the remaining norm dual on an $SU(2)$ unitary is $m|x|^2+(k+q)|y|^2$. Indeed the diagonal multipliers sum to $m$, the off-diagonal multipliers sum to $k$, and the two $W$-cost terms both have only an off-diagonal component, giving $q|y|^2$. Thus the exact score is $4\max\{m,k+q\}\le 2+4q$, since $k\le m\le1/2$. For $P=I/2$, $k=m$ and the exact score is $4(m+1/2)$. This calculation avoids division by the diagonal-direction cost, which vanishes at $h=0$.
+
+## 666. A direct-sum consequence and scope
+
+**Corollary 666.1 (Disjoint pairs).** Suppose the only nonzero environmental entries of the four perturbations lie in a union of pairwise disjoint off-diagonal eigenvector pairs. The physical score of Lemma 660.1 then has the bound $C_P$, even for arbitrary relative coherences and weights among these pairs.
+
+The quadratic loss is a sum of the pair quadratic losses $\mathcal Q_\nu$ by the spectral decomposition of the log derivative, and the residual norm is the sum of the pair trace norms. With $s_\nu$ the environmental mass of each pair, Theorem 664.1 and Corollary 665.2 bound the latter sum by $\sum_\nu \sqrt{s_\nu C_P\mathcal Q_\nu/2}$. Cauchy–Schwarz and $\sum_\nu s_\nu\le1$ give the result. Overlapping pairs share one actual matrix trace norm, so their possible additional amplification remains an open question.
+
+The finite replay checks both complex dual blocks by an exact symbolic calculation and evaluates physical paths and interval bounds at specific pairs. Independent GPT Pro checked the two-branch reduction and the integral proof. Lemma 665.1 supplies the full positive-weight range, including resonance. These are local statements at fixed faithful environmental density; the unrestricted finite-displacement score remains open. [Yang, arXiv v2](https://arxiv.org/abs/2609.33815v2)
+
+## 追加锚（本行以下为增补区）
