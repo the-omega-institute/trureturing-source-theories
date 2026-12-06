@@ -1,0 +1,21 @@
+**Theorem 83.2 (Exact zero restricted risk on a common central sector).** For a fixed finite threshold pair $x+c_j$ and margin $\varepsilon>0$, set $R_*=\max_iR_i$ in each block and define
+$$
+ \alpha_{j,*m}=x+c_j+(mI-\log(R_*/S_j))/n,\qquad
+ F_m^0=\{b_{-,m}\le J_m+c_1-c_2\le b_{+,m},\
+             \alpha_{1,*m}\le-\varepsilon\}.
+$$
+Use the unrestricted two-cost risk of §73 on this whole-block sector. Then
+$$
+ \Pi_m^{F^0}(x+c_1,x+c_2)\longrightarrow0.
+$$
+Under each true null the sector has a strictly positive limiting probability
+$$
+ \Pr_i\{b_-\le W_{i2}-W_{i1}-h_{i2}+h_{i1}+c_1-c_2\le b_+,\
+ x+c_1+h_{i1}-W_{i1}\le-\varepsilon\}.
+\tag{83.1}
+$$
+
+By Lemma 83.1 the difference between the common and row prices is $o_{\Pr}(1)$. The joint score law (54.3) gives (83.1) because the affine map from $W_i$ to the strip and price coordinates is invertible, and the Gaussian covariance is positive definite. The strip has nonzero width, the price upper half-line has interior, and neither boundary carries Gaussian mass.
+
+With probability tending to one on the sector under each null, the first actual row price is at most $-\varepsilon/2$. By (82.1) and the price difference, the second has a uniform strictly positive gap below $h_{i2}$. Both statements persist under the vanishing threshold shifts of (75.1). On those blocks the first alternative has relative norm at most $\tfrac12e^{-\varepsilon n/2}$. The resolvent identity bounds its effect on the logistic test by that norm. For the second alternative, the uniform bound (58.1), restricted to $d/m$ near $\Delta$, bounds its null excitation outside a smaller fixed score gap by $O(n^{-1})$. Inside the gap the logistic test is exponentially small. The total omitted null mass tends to zero. Averaging the original logistic test and using (74.1) and the common feasible projection of (75.1) gives vanishing upper risk for both costs. Nonnegativity gives the exact sector limit.
+
