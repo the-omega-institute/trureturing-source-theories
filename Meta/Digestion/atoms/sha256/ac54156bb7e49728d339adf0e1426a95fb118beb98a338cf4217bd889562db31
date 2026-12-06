@@ -1,0 +1,25 @@
+## 624. Fixed output marginal and a simultaneous reverse for unknown q
+
+Let
+
+$$
+\delta_2^{\rm fix}(q,\eta)=
+\min_{\substack{W\ {\rm density}\\T^{\otimes2}W=P_q^{\otimes2}}}
+                 \max_jd(\rho_j^{\otimes2},W).
+\tag{624.1}
+$$
+
+Define $d_{\rm mark}(\eta)$ as the radius of the three normalized
+environmental targets $Q_j^{\otimes2}$. It is exactly the value
+(620.3) with
+
+$$
+w_0=w_1=0,\quad v=1,\quad u=2b,\quad\alpha=b^2+h.
+\tag{624.2}
+$$
+
+This is the continuous endpoint notation $\delta_2(1,\eta)$,
+not a claim of joint faithfulness at $q=1$. The conditional marked
+states remain faithful on $E^{\otimes2}$, and $u,\alpha>0$ make
+all compression, insertion and center formulas well defined there.
+

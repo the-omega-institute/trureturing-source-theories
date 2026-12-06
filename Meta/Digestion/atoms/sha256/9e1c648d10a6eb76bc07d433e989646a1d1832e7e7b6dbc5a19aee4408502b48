@@ -1,0 +1,71 @@
+**Theorem 620.1 (exact two-copy radius).** With precisely the
+physical targets and unrestricted reverse in (618.1), (618.6),
+
+$$
+\boxed{\delta_2(q,\eta)=\max_{1/3\le c\le1/2}H(c).}
+\tag{620.2}
+$$
+
+The value and a maximizing $c$ are as follows:
+
+$$
+\begin{array}{c|c|c}
+\text{condition}&c&\delta_2\\ \hline
+A\ge0&1/2&t(u+vs)/2\\[2pt]
+A<0<A+B/(2\sqrt2)&
+\frac12\left(1+\frac A{\sqrt{A^2+B^2}}\right)&
+\frac12\left(ut+\sqrt{A^2+B^2}\right)\\[2pt]
+A+B/(2\sqrt2)\le0&1/3&
+ut/3+vt^2/6+vst\sqrt2/3.
+\end{array}
+\tag{620.3}
+$$
+
+Call these low, intermediate and high regimes. The first and third
+conditions cannot overlap since $B>0$. Their equality boundaries
+are assigned to the displayed endpoints; adjacent formulas agree.
+Sections 621–622 prove the radius identity and attaining centers.
+
+For explicit thresholds define
+
+$$
+L=1-5\eta/3=t-2b,\qquad
+\eta_H=\frac{3(2\sqrt2-1)}{10\sqrt2-1}.
+\tag{620.4}
+$$
+
+If $3/5\le\eta<1$, every $0<q<1$ is low. If $0<\eta<3/5$, put
+
+$$
+q_L(\eta)=\frac2{2+L}.
+\tag{620.5}
+$$
+
+The low range is exactly $q\le q_L$. If $0<\eta<\eta_H$, put
+
+$$
+q_H(\eta)=\frac2{2+L-s/(2\sqrt2)}.
+\tag{620.6}
+$$
+
+Then $q_L<q_H<1$, the intermediate range is $q_L<q<q_H$, and
+the high range is $q\ge q_H$. If $\eta_H\le\eta<3/5$, all
+$q_L<q<1$ are intermediate and there is no high point in the open
+physical domain. At $\eta=\eta_H$ the high boundary is only $q=1$.
+
+To verify exhaustiveness directly, factor
+
+$$
+\begin{split}
+A&=qt[2-q(2+L)],\\
+A+B/(2\sqrt2)&=qt[2-q(2+L-s/(2\sqrt2))].
+\end{split}
+\tag{620.7}
+$$
+
+The second threshold lies below one exactly when
+$L>s/(2\sqrt2)$, equivalent to $\eta<\eta_H$. These facts also
+give all stated endpoint inclusions. As $\eta\downarrow0$, the
+thresholds recover $2/3$ and $8/(12-\sqrt2)$ of the credited pure
+two-copy result; that limit is not a premise of this proof.
+

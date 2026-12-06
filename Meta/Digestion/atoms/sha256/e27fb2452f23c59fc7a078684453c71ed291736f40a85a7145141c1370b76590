@@ -1,0 +1,76 @@
+## 625. Attribution, independent audit and evidence boundaries
+
+The source of this finite-noise two-copy calculation is
+`crossdomain-dec06-round9/decision/proof.txt`, titled
+“Faithful rare trine marks at finite noise: the complete two-copy
+common reverse radius, centers, and decision witnesses,”
+6 December 2026, SHA-256
+`755eba877e904c0a80edc2b82b7a90a9409dae56c04d532d8a04a85ed7a0c65d`.
+Sections 618–624 preserve its asserted physical
+model, full open parameter domain, unrestricted and fixed-marginal
+channel quantifiers, centers, witnesses and conclusions. This is
+an independent mathematical audit and manuscript edition by a
+separate Codex worker in `crossdomain-dec06-round9/decision-review`.
+It is serial inspection followed by an independent derivation;
+no blind multi-model consensus or additional review dispatch is
+represented.
+
+The physical setup, pure-radius antecedent and faithful mixture
+are credited to Continuation VII, §§602–611, published in Theory
+#551, including the round-8 source attribution and distinct older
+recovered-reference problem recorded in §611. The present sections
+do not revise or reattribute those results. Sections 612–617 remain
+the all-copy pure-mark threshold theorems. Their statement that
+finite-positive-noise results are outside THOSE theorems remains
+true; the new exact claim here is only at two copies.
+
+The read-only comparison pins are main
+`c920f4f2289d2a880b40a23cd9d50e5419afa61e` and Theory
+`d7a48df80784cf71d816318ab25a4ad7bf816ed2`. The actual pinned
+Continuation VII blob has SHA-256
+`0d9dafbb11f4ce3f368199f97abe1484b00449ef41d345eaa2d696e4ca583ada`.
+The pinned main module
+`D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean`, SHA-256
+`e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9`,
+supplies the ordinary-Petz, block trace-norm and entropy interfaces
+(`partialTracePetz`, `partialTracePetz_joint`, `traceNorm_joint`,
+`refine_entropy_loss`). It does not formally verify the new results.
+
+The proof above is elementary finite-dimensional analysis. Its
+literature status is `repo-derived`; no external theorem is needed
+for measurement optimality or radius attainment. The source note's
+Jenčová–Petz, Eldar–Megretski–Verghese and Eldar–Forney literature
+discussion is background, not an uninspected theorem used to justify
+the mixed-state formulas here. No worldwide priority, Lean/kernel,
+freezing or official acceptance claim is made.
+
+The accompanying native `audit.py` independently forms the physical
+Kraus maps and checks exact symbolic polynomial and radical
+identities. Its numerical matrix checks are finite floating-point
+diagnostics, distinct from the analytic all-parameter proofs above.
+They include the literal rank-36 targets, both Kraus completeness
+identities, the entire block matrix algebra under compression after
+insertion, physical pulled-back effects, all scalar regimes and
+boundary sides, total center normalization, actual retained
+marginals, all binary pairs, the mixed identification majorants,
+and the explicit simultaneous channel. The supplied checker is
+also run as a separate subprocess. Real command results, source
+digests and numerical residuals belong to `native-terminal.txt`
+and `verification.json`; those diagnostics do not prove a universal
+statement by sampling.
+
+No repository file or existing manuscript was changed, no build or
+worktree was created, and no external post or other worker was
+dispatched. Only the assigned audit directory and native runner
+artifacts were written. The appendix, audit and useful native
+evidence are retained deliverables; no disposable build tree or
+download remains.
+
+The native command `/opt/homebrew/bin/python3.12 -B -u audit.py`
+exited zero with `ALL_INDEPENDENT_CHECKS_PASSED`. Exact symbolic
+checks passed. There were 66 independent matrix cases (43 low,
+12 intermediate, 11 high), with maximum absolute residual
+$8.882\times10^{-16}$. The separately executed supplied checker
+also exited zero on its 111 cases. These numerical counts describe
+diagnostics, not the scope of the analytic theorem.
+

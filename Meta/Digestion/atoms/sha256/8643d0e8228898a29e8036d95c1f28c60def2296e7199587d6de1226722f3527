@@ -1,0 +1,36 @@
+## 619. Physical quantum compression retaining the mixed spin-one block
+
+Define
+
+$$
+\begin{gathered}
+w_0=(1-q)^2,\quad w_1=2q(1-q),\quad v=q^2,\quad
+u=w_1+2bv,\\
+\alpha=w_0+bw_1+v(b^2+h),\qquad
+m=(3s^2+t^2)/4.
+\tag{619.1}
+\end{gathered}
+$$
+
+Use the orthonormal symmetric basis
+$e_0=|00\rangle$, $e_1=(|01\rangle+|10\rangle)/\sqrt2$,
+$e_2=|11\rangle$ in $S^{\otimes2}$. The restriction of
+$(Q_j^S)^{\otimes2}$ to this spin-one sector is
+
+$$
+\begin{gathered}
+M_j=U_jM_0U_j^*,\qquad U_j=\operatorname{diag}(1,\omega^j,\omega^{2j}),\\
+M_0=\begin{pmatrix}
+s^2/4&st/(2\sqrt2)&t^2/4\\
+st/(2\sqrt2)&(s^2+t^2)/4&st/(2\sqrt2)\\
+t^2/4&st/(2\sqrt2)&s^2/4
+\end{pmatrix}.
+\tag{619.2}
+\end{gathered}
+$$
+
+It has eigenvalues $a^2,ab,b^2$ and trace $m$; in particular it is
+positive definite, not rank one. The antisymmetric singlet has common
+eigenvalue $h$. The remaining environmental flag sectors of $Q_j^{\otimes2}$
+are $bQ_j^S$, $bQ_j^S$, and the scalar $b^2$.
+

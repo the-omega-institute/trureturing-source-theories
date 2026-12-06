@@ -1,0 +1,92 @@
+## 618. Exact faithful two-copy problem at finite noise
+
+Sections 618–625 continue §§612–617 without changing their pure-mark
+theorems, their all-copy threshold results, or the antecedents in
+Continuation VII, §§602–611. Here the marked state is literally the
+faithful regularization (610.1). We solve its finite-noise problem at
+TWO copies. Every statement in §§618–624 holds for every fixed
+$0<q<1$ and $0<\eta<1$, unless an endpoint or a smaller noise interval
+is expressly specified. There is one unknown label $j$ across both
+copies. All distances are HALF trace distance.
+
+Keep the same physical apparatus:
+
+$$
+\begin{gathered}
+B=\mathbb C^2,\quad E=\mathbb C^3,\quad T=\operatorname{Tr}_E,
+\quad \tau=I_3/3,\quad
+\sigma=\operatorname{diag}(2/3,1/3)\otimes\tau,\\
+\omega=e^{2\pi i/3},\quad
+\psi_j=(|0\rangle+\omega^j|1\rangle)/\sqrt2,\quad
+P_j=|\psi_j\rangle\langle\psi_j|,\\
+Q_j=(1-\eta)P_j+\eta\tau,\qquad
+\rho_{j,\eta}(q)=(1-q)|0\rangle\langle0|_B\otimes\tau
+                    +q|1\rangle\langle1|_B\otimes Q_j,
+\quad j=0,1,2.
+\tag{618.1}
+\end{gathered}
+$$
+
+Write $\rho_j=\rho_{j,\eta}(q)$ within this append. Set
+
+$$
+\begin{gathered}
+b=\eta/3,\quad t=1-\eta,\quad s=1-b,\quad
+a=1-2b=(s+t)/2,\\
+h=(s^2-t^2)/4=ab,\quad D=(s^2+t^2)/4,\quad K=st/2,
+\quad S=\operatorname{span}\{|0\rangle,|1\rangle\}\subset E.
+\tag{618.2}
+\end{gathered}
+$$
+
+Then $s>t>0$, $a>b>0$, and
+
+$$
+Q_j=Q_j^S\oplus b,\qquad
+Q_j^S=\frac12\begin{pmatrix}s&t\omega^{-j}\\t\omega^j&s\end{pmatrix}.
+\tag{618.3}
+$$
+
+The spectra of $Q_j$ and $\rho_j$ are respectively $(a,b,b)$ and
+$((1-q)/3,(1-q)/3,(1-q)/3,qa,qb,qb)$. Thus the physical targets
+$\rho_j^{\otimes2}$ are faithful of rank $36$. Their commutators
+at one copy are $q^2t^2|1\rangle\langle1|_B\otimes[P_j,P_\ell]\ne0$.
+The retained law and the ordinary Petz map remain exactly
+
+$$
+T\rho_j=P_q=\operatorname{diag}(1-q,q),\qquad
+\mathcal R_{\sigma,T}(X)=X\otimes\tau.
+\tag{618.4}
+$$
+
+Indeed substitution in the ordinary Petz formula cancels the two
+$\sigma_B^{-1/2}$ factors against $\sigma_B^{1/2}$ and leaves
+$\tau^{1/2}I_E\tau^{1/2}=\tau$. Block relative entropy gives the
+actual one-copy loss, with natural logarithms,
+
+$$
+\Delta=q[\log3+a\log a+2b\log b],
+\qquad \Delta^{(2)}=2\Delta.
+\tag{618.5}
+$$
+
+For known $q,\eta$, the unrestricted common reverse radius is
+
+$$
+\begin{split}
+\delta_2(q,\eta)
+&=\inf_{\mathcal D\ {\rm CPTP}}\max_j
+ d\bigl(\rho_j^{\otimes2},\mathcal D(P_q^{\otimes2})\bigr)\\
+&=\min_{W\ {\rm density}}\max_jd(\rho_j^{\otimes2},W).
+\end{split}
+\tag{618.6}
+$$
+
+Here $\mathcal D$ is a single channel, independent of $j$, and may
+depend on known $q,\eta$. Every density $W$ is realized by
+$X\mapsto\operatorname{Tr}(X)W$. Compactness gives the minimum.
+The observed input can equally be $(P_q\otimes\tau)^{\otimes2}$,
+the ordinary recovered constant experiment. In (618.6) the output
+retained marginal and its count masses are free. The additional
+constraint of §608 is imposed separately in §624.
+

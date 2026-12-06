@@ -631,3 +631,790 @@ $N\Delta_j=(\log3)Nq$. No Lean/kernel verification, frozen status
 or official acceptance is claimed for the new manuscript.
 
 ## 追加锚（本行以下为增补区）
+
+## 618. Exact faithful two-copy problem at finite noise
+
+Sections 618–625 continue §§612–617 without changing their pure-mark
+theorems, their all-copy threshold results, or the antecedents in
+Continuation VII, §§602–611. Here the marked state is literally the
+faithful regularization (610.1). We solve its finite-noise problem at
+TWO copies. Every statement in §§618–624 holds for every fixed
+$0<q<1$ and $0<\eta<1$, unless an endpoint or a smaller noise interval
+is expressly specified. There is one unknown label $j$ across both
+copies. All distances are HALF trace distance.
+
+Keep the same physical apparatus:
+
+$$
+\begin{gathered}
+B=\mathbb C^2,\quad E=\mathbb C^3,\quad T=\operatorname{Tr}_E,
+\quad \tau=I_3/3,\quad
+\sigma=\operatorname{diag}(2/3,1/3)\otimes\tau,\\
+\omega=e^{2\pi i/3},\quad
+\psi_j=(|0\rangle+\omega^j|1\rangle)/\sqrt2,\quad
+P_j=|\psi_j\rangle\langle\psi_j|,\\
+Q_j=(1-\eta)P_j+\eta\tau,\qquad
+\rho_{j,\eta}(q)=(1-q)|0\rangle\langle0|_B\otimes\tau
+                    +q|1\rangle\langle1|_B\otimes Q_j,
+\quad j=0,1,2.
+\tag{618.1}
+\end{gathered}
+$$
+
+Write $\rho_j=\rho_{j,\eta}(q)$ within this append. Set
+
+$$
+\begin{gathered}
+b=\eta/3,\quad t=1-\eta,\quad s=1-b,\quad
+a=1-2b=(s+t)/2,\\
+h=(s^2-t^2)/4=ab,\quad D=(s^2+t^2)/4,\quad K=st/2,
+\quad S=\operatorname{span}\{|0\rangle,|1\rangle\}\subset E.
+\tag{618.2}
+\end{gathered}
+$$
+
+Then $s>t>0$, $a>b>0$, and
+
+$$
+Q_j=Q_j^S\oplus b,\qquad
+Q_j^S=\frac12\begin{pmatrix}s&t\omega^{-j}\\t\omega^j&s\end{pmatrix}.
+\tag{618.3}
+$$
+
+The spectra of $Q_j$ and $\rho_j$ are respectively $(a,b,b)$ and
+$((1-q)/3,(1-q)/3,(1-q)/3,qa,qb,qb)$. Thus the physical targets
+$\rho_j^{\otimes2}$ are faithful of rank $36$. Their commutators
+at one copy are $q^2t^2|1\rangle\langle1|_B\otimes[P_j,P_\ell]\ne0$.
+The retained law and the ordinary Petz map remain exactly
+
+$$
+T\rho_j=P_q=\operatorname{diag}(1-q,q),\qquad
+\mathcal R_{\sigma,T}(X)=X\otimes\tau.
+\tag{618.4}
+$$
+
+Indeed substitution in the ordinary Petz formula cancels the two
+$\sigma_B^{-1/2}$ factors against $\sigma_B^{1/2}$ and leaves
+$\tau^{1/2}I_E\tau^{1/2}=\tau$. Block relative entropy gives the
+actual one-copy loss, with natural logarithms,
+
+$$
+\Delta=q[\log3+a\log a+2b\log b],
+\qquad \Delta^{(2)}=2\Delta.
+\tag{618.5}
+$$
+
+For known $q,\eta$, the unrestricted common reverse radius is
+
+$$
+\begin{split}
+\delta_2(q,\eta)
+&=\inf_{\mathcal D\ {\rm CPTP}}\max_j
+ d\bigl(\rho_j^{\otimes2},\mathcal D(P_q^{\otimes2})\bigr)\\
+&=\min_{W\ {\rm density}}\max_jd(\rho_j^{\otimes2},W).
+\end{split}
+\tag{618.6}
+$$
+
+Here $\mathcal D$ is a single channel, independent of $j$, and may
+depend on known $q,\eta$. Every density $W$ is realized by
+$X\mapsto\operatorname{Tr}(X)W$. Compactness gives the minimum.
+The observed input can equally be $(P_q\otimes\tau)^{\otimes2}$,
+the ordinary recovered constant experiment. In (618.6) the output
+retained marginal and its count masses are free. The additional
+constraint of §608 is imposed separately in §624.
+
+## 619. Physical quantum compression retaining the mixed spin-one block
+
+Define
+
+$$
+\begin{gathered}
+w_0=(1-q)^2,\quad w_1=2q(1-q),\quad v=q^2,\quad
+u=w_1+2bv,\\
+\alpha=w_0+bw_1+v(b^2+h),\qquad
+m=(3s^2+t^2)/4.
+\tag{619.1}
+\end{gathered}
+$$
+
+Use the orthonormal symmetric basis
+$e_0=|00\rangle$, $e_1=(|01\rangle+|10\rangle)/\sqrt2$,
+$e_2=|11\rangle$ in $S^{\otimes2}$. The restriction of
+$(Q_j^S)^{\otimes2}$ to this spin-one sector is
+
+$$
+\begin{gathered}
+M_j=U_jM_0U_j^*,\qquad U_j=\operatorname{diag}(1,\omega^j,\omega^{2j}),\\
+M_0=\begin{pmatrix}
+s^2/4&st/(2\sqrt2)&t^2/4\\
+st/(2\sqrt2)&(s^2+t^2)/4&st/(2\sqrt2)\\
+t^2/4&st/(2\sqrt2)&s^2/4
+\end{pmatrix}.
+\tag{619.2}
+\end{gathered}
+$$
+
+It has eigenvalues $a^2,ab,b^2$ and trace $m$; in particular it is
+positive definite, not rank one. The antisymmetric singlet has common
+eigenvalue $h$. The remaining environmental flag sectors of $Q_j^{\otimes2}$
+are $bQ_j^S$, $bQ_j^S$, and the scalar $b^2$.
+
+**Proposition 619.1 (exact physical equivalence).** On
+$\mathbb C\oplus\mathbb C^2\oplus\mathbb C^3$ put
+
+$$
+R_j=\alpha\oplus uQ_j^S\oplus vM_j.
+\tag{619.3}
+$$
+
+There are common CPTP maps $\mathcal C,\mathcal I$, defined on all
+inputs, with
+
+$$
+\mathcal C(\rho_j^{\otimes2})=R_j,\qquad
+\mathcal I(R_j)=\rho_j^{\otimes2}.
+\tag{619.4}
+$$
+
+Proof. For $\mathcal C$, first pinch the retained $B$-word. On word
+$00$, discard both environments to the scalar block. On words $01$
+and $10$, discard the unmarked environment, project the marked one
+onto $S\oplus\mathbb C|2\rangle$, retain its entire $S$ state in
+the qubit block, and send its $|2\rangle$ part to the scalar block.
+On word $11$, pinch by both $S/|2\rangle$ flags. Send either one-$S$
+sector to the qubit block and $|22\rangle$ to the scalar block. On
+$S^{\otimes2}$ measure the symmetric/antisymmetric splitting, retain
+the WHOLE symmetric quantum state in (619.2), and send the singlet
+to the scalar block. These complete instruments, partial traces and
+isometries give a CPTP map. No measurement of the three charge
+coordinates of $M_j$ occurs.
+
+For the insertion map, first pinch its three input blocks. On a
+unit scalar input, prepare the following positive physical sum
+divided by $\alpha$; the word names specify the retained register:
+
+$$
+\begin{array}{c|l}
+00&w_0\tau\otimes\tau\\
+01&q(1-q)b\,\tau\otimes|2\rangle\langle2|\\
+10&q(1-q)b\,|2\rangle\langle2|\otimes\tau\\
+11&v[b^2|22\rangle\langle22|+h|\mathrm{sing}\rangle\langle\mathrm{sing}|].
+\end{array}
+\tag{619.5}
+$$
+
+Its trace is $\alpha$. On an arbitrary qubit matrix $Y$, inserted
+in $S$, use the block map
+
+$$
+\begin{array}{c|l}
+01&[q(1-q)/u],\tau\otimes Y\\
+10&[q(1-q)/u],Y\otimes\tau\\
+11&[bv/u](Y\otimes|2\rangle\langle2|+|2\rangle\langle2|\otimes Y).
+\end{array}
+\tag{619.6}
+$$
+
+Its coefficients sum to $(w_1+2bv)/u=1$. Insert an arbitrary spin
+matrix $Z$ isometrically into the symmetric sector at word $11$.
+This defines a CPTP map on every input. The sector identities above
+prove (619.4), literally for the product targets. Furthermore
+$\mathcal C\mathcal I$ is the identity on the full block-diagonal
+reduced matrix algebra. Finally $h+m=s^2$, $s+b=1$ give
+$\alpha+us+vm=1$. $\square$
+
+Contractivity in both directions now gives
+
+$$
+\delta_2(q,\eta)=\min_{\Gamma\ {\rm density}}\max_jd(R_j,\Gamma).
+\tag{619.7}
+$$
+
+For its lower direction compress ANY physical output, including
+coherent or entangled outputs. For its upper direction insert a
+reduced center. The reduced carrier has dimension six; its use
+does not assert a physical loss of rank or support. Both channels
+also preserve optimal risks for common decision procedures.
+
+## 620. Complete scalar radius and finite-noise thresholds
+
+Set
+
+$$
+\begin{gathered}
+A=t(u-vt),\qquad B=vst>0,\\
+H(c)=\frac{vt^2}{2}+Ac+B\sqrt{c(1-c)},
+\qquad \frac13\le c\le\frac12.
+\tag{620.1}
+\end{gathered}
+$$
+
+**Theorem 620.1 (exact two-copy radius).** With precisely the
+physical targets and unrestricted reverse in (618.1), (618.6),
+
+$$
+\boxed{\delta_2(q,\eta)=\max_{1/3\le c\le1/2}H(c).}
+\tag{620.2}
+$$
+
+The value and a maximizing $c$ are as follows:
+
+$$
+\begin{array}{c|c|c}
+\text{condition}&c&\delta_2\\ \hline
+A\ge0&1/2&t(u+vs)/2\\[2pt]
+A<0<A+B/(2\sqrt2)&
+\frac12\left(1+\frac A{\sqrt{A^2+B^2}}\right)&
+\frac12\left(ut+\sqrt{A^2+B^2}\right)\\[2pt]
+A+B/(2\sqrt2)\le0&1/3&
+ut/3+vt^2/6+vst\sqrt2/3.
+\end{array}
+\tag{620.3}
+$$
+
+Call these low, intermediate and high regimes. The first and third
+conditions cannot overlap since $B>0$. Their equality boundaries
+are assigned to the displayed endpoints; adjacent formulas agree.
+Sections 621–622 prove the radius identity and attaining centers.
+
+For explicit thresholds define
+
+$$
+L=1-5\eta/3=t-2b,\qquad
+\eta_H=\frac{3(2\sqrt2-1)}{10\sqrt2-1}.
+\tag{620.4}
+$$
+
+If $3/5\le\eta<1$, every $0<q<1$ is low. If $0<\eta<3/5$, put
+
+$$
+q_L(\eta)=\frac2{2+L}.
+\tag{620.5}
+$$
+
+The low range is exactly $q\le q_L$. If $0<\eta<\eta_H$, put
+
+$$
+q_H(\eta)=\frac2{2+L-s/(2\sqrt2)}.
+\tag{620.6}
+$$
+
+Then $q_L<q_H<1$, the intermediate range is $q_L<q<q_H$, and
+the high range is $q\ge q_H$. If $\eta_H\le\eta<3/5$, all
+$q_L<q<1$ are intermediate and there is no high point in the open
+physical domain. At $\eta=\eta_H$ the high boundary is only $q=1$.
+
+To verify exhaustiveness directly, factor
+
+$$
+\begin{split}
+A&=qt[2-q(2+L)],\\
+A+B/(2\sqrt2)&=qt[2-q(2+L-s/(2\sqrt2))].
+\end{split}
+\tag{620.7}
+$$
+
+The second threshold lies below one exactly when
+$L>s/(2\sqrt2)$, equivalent to $\eta<\eta_H$. These facts also
+give all stated endpoint inclusions. As $\eta\downarrow0$, the
+thresholds recover $2/3$ and $8/(12-\sqrt2)$ of the credited pure
+two-copy result; that limit is not a premise of this proof.
+
+## 621. Collective effects against every common physical output
+
+For $c\in[1/3,1/2]$, define
+
+$$
+\begin{gathered}
+e_c=\sqrt{(1-c)/2}(e_0+e_2)+\sqrt c\,e_1,
+\quad o=(e_0-e_2)/\sqrt2,\\
+F^{\rm spin}_0(c)=|e_c\rangle\langle e_c|
+                         +(3c-1)|o\rangle\langle o|,
+\quad F^{\rm spin}_j=U_jF^{\rm spin}_0U_j^*,\\
+F_j(c)=c\ \oplus\ c\begin{pmatrix}1&\omega^{-j}\\\omega^j&1\end{pmatrix}
+              \ \oplus\ F^{\rm spin}_j(c).
+\tag{621.1}
+\end{gathered}
+$$
+
+The spin eigenvalues are $1,3c-1,0$, the qubit eigenvalues $2c,0$,
+and the scalar is $c$, so these are effects. The spin diagonal
+entries are all $c$: the endpoint entries are
+$(1-c)/2+(3c-1)/2=c$. Averaging the three distinct charge
+characters in each block therefore gives the EXACT identity
+
+$$
+\frac13\sum_{j=0}^2F_j(c)=cI_6.
+\tag{621.2}
+$$
+
+In the spin basis $((e_0+e_2)/\sqrt2,e_1,o)$, the matrix $M_0$
+is $\begin{pmatrix}D&K\\K&D\end{pmatrix}\oplus h$. Thus
+
+$$
+\begin{split}
+\operatorname{Tr}(M_jF_j^{\rm spin})
+&=D+2K\sqrt{c(1-c)}+h(3c-1)\\
+&=t^2/2+3hc+st\sqrt{c(1-c)}.
+\end{split}
+\tag{621.3}
+$$
+
+The qubit score is $c(s+t)$. Using $m-3h=t^2$ and
+$\alpha+us+vm=1$ yields
+
+$$
+\operatorname{Tr}(F_j(c)R_j)-c=H(c).
+\tag{621.4}
+$$
+
+For EVERY density $\Gamma$ on the reduced carrier, the effect
+variational bound for half trace distance and (621.2) imply
+
+$$
+\max_jd(R_j,\Gamma)
+\ge\frac13\sum_j\operatorname{Tr}[F_j(c)(R_j-\Gamma)]=H(c).
+\tag{621.5}
+$$
+
+No diagonality, covariance, or output marginal is assumed here.
+The pulled-back physical effects $\widehat F_j=\mathcal C^*F_j$
+satisfy $0\le\widehat F_j\le I_{36}$ and
+$\frac13\sum_j\widehat F_j=cI_{36}$, since $\mathcal C$ is
+trace preserving. They give the same lower bound for ANY physical
+density $W$, hence against every common CPTP reverse in (618.6).
+The rank-two spin effect for $c>1/3$ is essential; no pure-state
+capped-vector optimality statement is being applied to $M_j$.
+
+## 622. Attaining centers, normalization and actual output marginal
+
+**Proposition 622.1 (explicit centers).** Let
+$\Gamma_*=\alpha\oplus Y\oplus Z$. The following blocks are
+positive and give a density attaining (620.2):
+
+$$
+\begin{array}{c|c|c}
+\text{regime}&Y&Z\\ \hline
+\text{low}&\frac{us+vt^2}{2}I_2&vhI_3\\[2pt]
+\text{intermediate}&uaI_2&
+\operatorname{diag}(vh,vh+vKR(c),vh)\\[2pt]
+\text{high}&uaI_2&
+\operatorname{diag}(vh+x,vh+x+vK/\sqrt2,vh+x),
+\end{array}
+\tag{622.1}
+$$
+
+where in the intermediate row $c$ is given by (620.3) and
+
+$$
+R(c)=\frac{1-2c}{\sqrt{c(1-c)}},\qquad
+x=-\frac{A+vK/\sqrt2}{3}\ge0
+\quad\hbox{in the high row}.
+\tag{622.2}
+$$
+
+Proof. Positivity follows from $h>0$, $R(c)\ge0$, and the high
+condition. The DIFFERENCE must be treated as one traceless matrix:
+its individual qubit and spin blocks generally have nonzero trace.
+
+For the low row,
+$\operatorname{Tr}\Gamma_*=\alpha+us+vt^2+3vh=1$.
+The eigenvalues of $uQ_0^S-Y$ are
+
+$$
+A/2,\qquad -(ut+vt^2)/2.
+\tag{622.3}
+$$
+
+The spin odd difference is zero; its even difference is
+$\begin{pmatrix}vt^2/2&vK\\vK&vt^2/2\end{pmatrix}$, with
+eigenvalues $vt(t+s)/2>0$ and $vt(t-s)/2<0$. The total positive
+trace is $A/2+vt(t+s)/2=t(u+vs)/2=H(1/2)$.
+
+For the intermediate row,
+
+$$
+H'(c)=A+vKR(c)=0,\qquad
+\operatorname{Tr}\Gamma_*=1+A+vKR(c)=1.
+\tag{622.4}
+$$
+
+The qubit difference has eigenvalues $0,-ut$ and the spin odd
+difference is zero. Its even difference is
+
+$$
+\begin{pmatrix}vt^2/2&vK\\vK&vt^2/2-vKR(c)\end{pmatrix}.
+\tag{622.5}
+$$
+
+The vector $(\sqrt{1-c},\sqrt c)$ has eigenvalue
+$\lambda_+=vt^2/2+vK\sqrt{c/(1-c)}>0$. The other eigenvalue
+is $vt^2/2-vK\sqrt{(1-c)/c}<0$, because $s>t$ and $c\le1/2$.
+Stationarity in (622.4) gives $\lambda_+=H(c)$.
+
+For the high row, the trace before the three added $x$ entries is
+$1+A+vK/\sqrt2$, so (622.2) normalizes it exactly. The qubit
+eigenvalues remain $0,-ut$; the spin odd difference is $-x$ and
+the even eigenvalues are
+
+$$
+\begin{split}
+\lambda_+&=vt^2/2+vK/\sqrt2-x=H(1/3)>0,\\
+\lambda_-&=vt^2/2-vK\sqrt2-x<0.
+\end{split}
+\tag{622.6}
+$$
+
+The positive sign also follows from the positive high expression
+in (620.3). In every row the total difference is traceless, hence
+its half trace norm is its total positive trace. Covariance gives
+the same distance for all labels. Together with (621.5), this proves
+attainment and (620.2).
+
+Finally $B\sqrt{c(1-c)}$ is strictly concave, and
+
+$$
+H'(1/2)=A,\qquad H'(1/3)=A+B/(2\sqrt2).
+\tag{622.7}
+$$
+
+These endpoint derivatives and the stationary equation give exactly
+(620.3). The intermediate maximum value follows by maximizing
+$Ac+B\sqrt{c(1-c)}$ and using $vt^2+A=ut$.
+At $A=0$, the low and intermediate centers coincide at $c=1/2$;
+at $A+B/(2\sqrt2)=0$, the intermediate and high centers coincide
+at $c=1/3$, with $x=0$. $\square$
+
+The actual physical optimum and a literal common reverse are
+
+$$
+W_*=\mathcal I(\Gamma_*),\qquad
+\mathcal D_*(X)=\operatorname{Tr}(X)W_*.
+\tag{622.8}
+$$
+
+This is a CPTP channel on every input, independent of the unknown
+label. Put $p=q(1-q)$ and $z=\operatorname{Tr}Y$. Equations
+(619.5)–(619.6) give its retained marginal explicitly:
+
+$$
+T^{\otimes2}W_*=
+\operatorname{diag}\bigl(w_0,p[b+z/u],p[b+z/u],1-w_0-2p[b+z/u]\bigr).
+\tag{622.9}
+$$
+
+In the low row $z=us+vt^2$, so each one-mark word has mass
+$p(1+vt^2/u)$. In the other two rows $z=u(s+t)$, so each has mass
+$p(1+t)$. The target marginal is exactly
+$\operatorname{diag}(w_0,p,p,v)$. Thus this particular unrestricted
+center redistributes count mass, including when another optimum
+preserving the marginal exists.
+
+## 623. Exact ternary identification, binary separation and quantum actions
+
+**Theorem 623.1 (mixed-state identification and strict ternary radius).**
+The optimal uniform-prior success probability for the physical joint
+experiment and its improvement over the retained or ordinary
+recovered constant experiment are
+
+$$
+S_{\rm joint}=\frac13+G,\qquad
+G=H(1/3)=ut/3+vt^2/6+vst\sqrt2/3,
+\qquad S_{\rm retained}=S_{\rm recovered}=\frac13.
+\tag{623.1}
+$$
+
+The classical identification gap equals $\delta_2$ exactly in the
+high regime $A+B/(2\sqrt2)\le0$ and is strictly smaller otherwise.
+Every two-label restriction has radius
+
+$$
+\beta_2=\frac{\sqrt3\,t}{4}
+          \left[u+\frac v2\sqrt{4s^2+t^2}\right],
+\qquad \delta_2\ge\frac{t(u+vs)}2>\beta_2.
+\tag{623.2}
+$$
+
+Proof. At $c=1/3$, the three effects (621.1) sum to the identity.
+The spin generator is one third the all-ones matrix; the qubit
+generator has the same form in two coordinates. For either positive
+real-entry generator $B_0=Q_0^S$ or $M_0$, set
+$L_0=\frac13\operatorname{diag}(\text{row sums of }B_0)$.
+For every complex vector $x$,
+
+$$
+x^*(L_0-B_0/3)x
+   =\frac13\sum_{r<s}(B_0)_{rs}|x_r-x_s|^2\ge0.
+\tag{623.3}
+$$
+
+The diagonal $L_0$ is invariant under label conjugation, so
+$L_0\succeq B_j/3$ for all $j$. Include the factors $u,v$ and
+scalar $\alpha/3$ to obtain a common majorant $L\succeq R_j/3$.
+Every POVM has success at most $\operatorname{Tr}L$. The displayed
+POVM attains that trace by the row sums, and (621.4) gives (623.1).
+Pulling it back through $\mathcal C$ is a physical collective POVM.
+Strict concavity and (622.7) prove the exact equality criterion.
+
+For distinct labels, $d(Q_j^S,Q_\ell^S)=\sqrt3\,t/2$.
+The spin difference $M_j-M_\ell$ has eigenvalues $\Lambda,-\Lambda,0$.
+For $(j,\ell)=(0,1)$, the antiunitary $U_1\mathfrak C$, where
+$\mathfrak C$ is coordinate conjugation applied first, exchanges
+the two matrices and takes their difference to its negative;
+all other pairs are unitarily equivalent up to sign. With
+$f=st/(2\sqrt2)$ and $g=t^2/4$, direct calculation gives
+
+$$
+\operatorname{Tr}(M_0-M_1)^2=6(2f^2+g^2),\qquad
+\Lambda=\frac{\sqrt3\,t}{4}\sqrt{4s^2+t^2}.
+\tag{623.4}
+$$
+
+Block additivity gives the full pair distance. The midpoint is a
+density attaining half that distance; the triangle inequality gives
+the converse for every center. This proves the binary formula.
+Multiplying $H(1/2)-\beta_2$ by $4/t$ gives
+
+$$
+(2-\sqrt3)u+
+v\left[2s-\frac{\sqrt3}{2}\sqrt{4s^2+t^2}\right]>0.
+\tag{623.5}
+$$
+
+The bracket is positive since
+$4s^2-\frac34(4s^2+t^2)=s^2-3t^2/4>0$ by $s>t$.
+This proves strict ternary separation at EVERY finite point in the
+open physical domain. For equal binary priors the joint error is
+$1/2-\beta_2$, whereas a constant experiment has error $1/2$.
+$\square$
+
+There is also an exact quantum-action decision problem attaining
+the full radius in every regime. Choose a maximizing $c$ in (620.3),
+use a density matrix on the reduced carrier as action, and payoff
+$\operatorname{Tr}(F_j(c)\,\text{action})$ under uniform $j$.
+Every constant action has average payoff $c$ by (621.2), while the
+joint experiment can use $\mathcal C$ to attain $c+\delta_2$.
+For any competing CPTP action channel $\mathcal K$, compare
+$\mathcal K(\rho_j^{\otimes2})$ with $\mathcal K(W_*)$.
+Contractivity and the effect bound give
+
+$$
+\frac13\sum_j\operatorname{Tr}
+ [F_j(c)\mathcal K(\rho_j^{\otimes2})]
+\le c+\frac13\sum_jd(\rho_j^{\otimes2},W_*)=c+\delta_2.
+\tag{623.6}
+$$
+
+Thus the exact quantum-action gap is $\delta_2$. At $c>1/3$ these
+effects are not a three-outcome classical POVM; (623.1) is the
+separate classical identification assertion.
+
+## 624. Fixed output marginal and a simultaneous reverse for unknown q
+
+Let
+
+$$
+\delta_2^{\rm fix}(q,\eta)=
+\min_{\substack{W\ {\rm density}\\T^{\otimes2}W=P_q^{\otimes2}}}
+                 \max_jd(\rho_j^{\otimes2},W).
+\tag{624.1}
+$$
+
+Define $d_{\rm mark}(\eta)$ as the radius of the three normalized
+environmental targets $Q_j^{\otimes2}$. It is exactly the value
+(620.3) with
+
+$$
+w_0=w_1=0,\quad v=1,\quad u=2b,\quad\alpha=b^2+h.
+\tag{624.2}
+$$
+
+This is the continuous endpoint notation $\delta_2(1,\eta)$,
+not a claim of joint faithfulness at $q=1$. The conditional marked
+states remain faithful on $E^{\otimes2}$, and $u,\alpha>0$ make
+all compression, insertion and center formulas well defined there.
+
+**Theorem 624.1 (fixed-marginal radius).** For every $0<q<1$,
+$0<\eta<1$,
+
+$$
+\boxed{\delta_2^{\rm fix}=w_1t/2+v\,d_{\rm mark}(\eta).}
+\tag{624.3}
+$$
+
+It strictly exceeds $\delta_2$ for $0<\eta<3/5$, and equals
+$\delta_2$ for $3/5\le\eta<1$. In the latter interval, for each
+fixed $\eta$ there exists ONE CPTP reverse, independent of both
+$j$ and $q$, which attains the unrestricted optimum simultaneously
+for EVERY $0<q<1$.
+
+Proof. Pinch a feasible $W$ by its $B$-word. This fixes the targets,
+contracts their distances and preserves the stipulated marginal,
+so each word has its exact target mass. Average further under the
+common cyclic unitary on both environments which sends every
+target label to the next. The averaged center is invariant, and
+within each word its three label distances are equal. Convexity
+bounds the resulting total common error by the original maximum.
+Consequently the normalized per-word minima add. Word $00$ has
+zero radius. Each one-mark word has the radius $t/2$ of $Q_j$:
+
+$$
+\nu_\eta=\operatorname{diag}(s/2,s/2,b)
+\tag{624.4}
+$$
+
+attains it, and the qubit effects
+$\frac12\begin{pmatrix}1&\omega^{-j}\\\omega^j&1\end{pmatrix}$
+together with scalar effect $1/2$ give the matching converse.
+Discarding and preparing the common unmarked $\tau$ does not
+change that radius. Word $11$ has exactly (624.2). Choosing invariant
+attaining centers independently in the words proves (624.3).
+
+Let $H_{\rm mark}$ denote (620.1) with (624.2). Then
+
+$$
+H(c)=w_1tc+vH_{\rm mark}(c),\qquad
+H_{\rm mark}'(1/2)=t(2b-t).
+\tag{624.5}
+$$
+
+When $\eta<3/5$, that derivative is negative, so strict concavity
+gives $d_{\rm mark}>H_{\rm mark}(1/2)$. For each $c<1/2$, the
+difference between (624.3) and $H(c)$ is positive already through
+$w_1t(1/2-c)>0$; at $c=1/2$ its marked contribution is strictly
+positive. The difference is continuous on a compact interval and
+nowhere zero, so its minimum is positive. This proves the strict
+comparison with $\max_cH(c)$. When $\eta\ge3/5$, the marked and
+full maxima are all at $c=1/2$, giving equality.
+
+In particular $d_{\rm mark}$ is high for $0<\eta\le\eta_H$,
+intermediate for $\eta_H<\eta<3/5$, and low for $3/5\le\eta<1$,
+with the same center and value on either boundary.
+
+For an attaining reverse in (624.3), read the retained $B$-word,
+keep it, prepare $\tau$ on unmarked factors, (624.4) for a single
+mark, and the inserted center from (624.2) for two marks. Pinching
+first defines this CPTP map on all inputs. It depends only on
+$\eta$, and its output marginal is the pinched input marginal for
+every input. For recovered inputs, first discard their environments.
+
+For $3/5\le\eta<1$ its two-mark environmental center has the
+particularly explicit expression
+
+$$
+\begin{gathered}
+\Pi_S=|0\rangle\langle0|+|1\rangle\langle1|,\quad
+f=|2\rangle\langle2|,\quad g=bs/2+t^2/4,\\
+\Omega_\eta=h\Pi_S\otimes\Pi_S
+           +g(\Pi_S\otimes f+f\otimes\Pi_S)+b^2f\otimes f.
+\tag{624.6}
+\end{gathered}
+$$
+
+All coefficients are positive, and $4h+4g+b^2=1$ exactly.
+It follows by inserting the low center (624.2): its spin and
+singlet parts combine into $hI_{S^{\otimes2}}$, and each one-$S$
+sector receives half of $(bs+t^2/2)I_2$. The resulting SINGLE
+channel uses $\tau^{\otimes2}$ at $00$, $\tau\otimes\nu_\eta$
+at $01$, $\nu_\eta\otimes\tau$ at $10$, and $\Omega_\eta$ at
+$11$. Its error, simultaneously for every $q$, is
+
+$$
+\max_jd(\rho_j(q)^{\otimes2},\mathcal D_\eta(P_q^{\otimes2}))
+=\delta_2(q,\eta)=t\left(q-\frac{s q^2}{2}\right).
+\tag{624.7}
+$$
+
+This proves the exact quantifier order
+$\forall\eta\in[3/5,1)\ \exists\mathcal D_\eta\ \forall q\in(0,1)$,
+with one channel common to all labels. $\square$
+
+No impossibility of other simultaneous reverses below $3/5$ is
+asserted. At $N=1$ the analogous word-preserving reverse has exact
+radius $qt/2$. At $q=0$ all labels coincide; at $q=1$ the
+conditional value is (624.2); at $\eta=1$ every radius and gain
+vanishes. Joint faithfulness fails at $q=0,1$; at $\eta=1$ with
+$0<q<1$ the joint states are faithful but identical. These endpoints
+are separate from the open-domain theorem. General-$N$
+fixed-positive-$\eta$ radii and an
+unknown-$q$ or unknown-intensity critical asymptotic scale remain
+outside this append.
+
+## 625. Attribution, independent audit and evidence boundaries
+
+The source of this finite-noise two-copy calculation is
+`crossdomain-dec06-round9/decision/proof.txt`, titled
+“Faithful rare trine marks at finite noise: the complete two-copy
+common reverse radius, centers, and decision witnesses,”
+6 December 2026, SHA-256
+`755eba877e904c0a80edc2b82b7a90a9409dae56c04d532d8a04a85ed7a0c65d`.
+Sections 618–624 preserve its asserted physical
+model, full open parameter domain, unrestricted and fixed-marginal
+channel quantifiers, centers, witnesses and conclusions. This is
+an independent mathematical audit and manuscript edition by a
+separate Codex worker in `crossdomain-dec06-round9/decision-review`.
+It is serial inspection followed by an independent derivation;
+no blind multi-model consensus or additional review dispatch is
+represented.
+
+The physical setup, pure-radius antecedent and faithful mixture
+are credited to Continuation VII, §§602–611, published in Theory
+#551, including the round-8 source attribution and distinct older
+recovered-reference problem recorded in §611. The present sections
+do not revise or reattribute those results. Sections 612–617 remain
+the all-copy pure-mark threshold theorems. Their statement that
+finite-positive-noise results are outside THOSE theorems remains
+true; the new exact claim here is only at two copies.
+
+The read-only comparison pins are main
+`c920f4f2289d2a880b40a23cd9d50e5419afa61e` and Theory
+`d7a48df80784cf71d816318ab25a4ad7bf816ed2`. The actual pinned
+Continuation VII blob has SHA-256
+`0d9dafbb11f4ce3f368199f97abe1484b00449ef41d345eaa2d696e4ca583ada`.
+The pinned main module
+`D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean`, SHA-256
+`e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9`,
+supplies the ordinary-Petz, block trace-norm and entropy interfaces
+(`partialTracePetz`, `partialTracePetz_joint`, `traceNorm_joint`,
+`refine_entropy_loss`). It does not formally verify the new results.
+
+The proof above is elementary finite-dimensional analysis. Its
+literature status is `repo-derived`; no external theorem is needed
+for measurement optimality or radius attainment. The source note's
+Jenčová–Petz, Eldar–Megretski–Verghese and Eldar–Forney literature
+discussion is background, not an uninspected theorem used to justify
+the mixed-state formulas here. No worldwide priority, Lean/kernel,
+freezing or official acceptance claim is made.
+
+The accompanying native `audit.py` independently forms the physical
+Kraus maps and checks exact symbolic polynomial and radical
+identities. Its numerical matrix checks are finite floating-point
+diagnostics, distinct from the analytic all-parameter proofs above.
+They include the literal rank-36 targets, both Kraus completeness
+identities, the entire block matrix algebra under compression after
+insertion, physical pulled-back effects, all scalar regimes and
+boundary sides, total center normalization, actual retained
+marginals, all binary pairs, the mixed identification majorants,
+and the explicit simultaneous channel. The supplied checker is
+also run as a separate subprocess. Real command results, source
+digests and numerical residuals belong to `native-terminal.txt`
+and `verification.json`; those diagnostics do not prove a universal
+statement by sampling.
+
+No repository file or existing manuscript was changed, no build or
+worktree was created, and no external post or other worker was
+dispatched. Only the assigned audit directory and native runner
+artifacts were written. The appendix, audit and useful native
+evidence are retained deliverables; no disposable build tree or
+download remains.
+
+The native command `/opt/homebrew/bin/python3.12 -B -u audit.py`
+exited zero with `ALL_INDEPENDENT_CHECKS_PASSED`. Exact symbolic
+checks passed. There were 66 independent matrix cases (43 low,
+12 intermediate, 11 high), with maximum absolute residual
+$8.882\times10^{-16}$. The separately executed supplied checker
+also exited zero on its 111 cases. These numerical counts describe
+diagnostics, not the scope of the analytic theorem.
+
+## 追加锚（本行以下为增补区）
