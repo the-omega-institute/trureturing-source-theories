@@ -1,0 +1,7 @@
+**Theorem 351.1 (finite-parameter physical subcase).** For every state (347.3), every $p>1$, all phases and all exchange signs,
+$$
+\mathfrak R_S(\rho)\ge\delta_\pi-\alpha\log L.
+\tag{351.5}
+$$
+If (348.1) holds, then $\mathfrak R_S(\rho)\ge-\alpha\log L$. The proof is exactly (351.3)–(351.4); in particular retained-mode contraction contributes positively. For $N=0$ the bound gives $\mathfrak R_S\ge\delta_\pi\ge0$ under (348.1). $\square$
+

@@ -1,0 +1,26 @@
+## 350. Exact signed removed-mode energy losses
+
+For a removed mode write $J_i=P_i^W\otimes L_i\otimes I_F$. The warm factor in each mixed trace is one because $P_i^W$ commutes with $D_W$. Orthogonality and uniqueness of the retained labels give
+$$
+\langle\psi_x,(L_i\otimes I_F)\psi_y\rangle
+=\sqrt{s_xs_y}\,\langle x,L_i y\rangle.
+\tag{350.1}
+$$
+A nonanchor label can pair only with itself in the same source; its possible contribution contains $\langle y(\ell),L_i y(\ell)\rangle=0$. All exchange signs are still present in $\langle x,L_i y\rangle$. Exact spectral powers consequently give
+$$
+\begin{split}
+M_i(\rho)&=\sum_{x,y}\pi_x^{1-\theta}\pi_y^\theta
+ s_xs_y|\langle x,L_i y\rangle|^2\le M_i(\pi),\\
+M_i'(\rho)&=\sum_{x,y}\pi_x^\theta\pi_y^{1-\theta}
+ s_xs_y|\langle x,L_i y\rangle|^2\le M_i'(\pi).
+\end{split}
+\tag{350.2}
+$$
+Let $B_i=M_i(\pi)-M_i(\rho)\ge0$ and $B_i'=M_i'(\pi)-M_i'(\rho)\ge0$. With $q_i=e^{-t_i}$ and $v_i=(1-q_i)/(1+q_i)=\tanh(t_i/2)$, the exact physical energy is
+$$
+E_i(\rho)=E_i(\pi)+c_pv_iW_i
+ +\frac{c_p}{1+q_i}\bigl(q_i^\theta B_i+q_i^{1-\theta}B_i'\bigr).
+\tag{350.3}
+$$
+In particular all non-field mixed-trace losses have a nonnegative sign, also for multiple-bit branches and singular spectral clouds.
+

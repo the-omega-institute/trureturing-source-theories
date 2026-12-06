@@ -1,0 +1,46 @@
+## 347. Occupation-decreasing physical lifts: scope and exact class
+
+We prove the fast-scale reset estimate (343.5) for a specified class of coherent physical densities and its orthogonal physical block mixtures. The estimate holds for every member of the class, and hence for its actual nonpositive-deficit members. The unrestricted assertion (343.5) remains open.
+
+The physical functional and sharp one-qubit input are Jinsong Wu's, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), equations labelled `qubit:energy`, `qubit:lsi-convention`, `qubit:alpha` and Remark 3.15. We retain (338.1)–(338.2) and the exact physical replacement and contraction identities of §343. The two-mode construction in §354 is inherited from §344; the amplitude optimization and the general labelled-lift estimate are the present deductions. The supplied round-nine `wu/proof.txt` contains the argument audited here. The independent audit used main `c920f4f2289d2a880b40a23cd9d50e5419afa61e` and Theory `d7a48df80784cf71d816318ab25a4ad7bf816ed2`. All conclusions below are analytic; no Lean/kernel or official acceptance is asserted.
+
+Fix the physical ordering $W,S,F$. The warm tuple $W$ is fixed and may be empty; its state is exactly its faithful product Gibbs density $D_W$. The removed cold prefix $S$ has $k\ge1$ modes. The retained physical tuple $F$ is nonempty and contains a mode at the actual cap $\beta>0$. The number of physical modes is fixed. All exchange signs are arbitrary, including genuine CAR signs. The literal jumps remain
+$$
+J_i=\left(\prod_{h<i:\,\varepsilon_{hi}=-1} Z_h\right)e_i,
+\qquad e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1).
+\tag{347.1}
+$$
+Use ordinary traces and $d_t=\operatorname{diag}(e^{-t},1)/(1+e^{-t})$. For $p>1$ put
+$$
+\theta=1/p,\quad \mu_p=\min(\theta,1-\theta),\quad
+c_p=\frac1{2\theta(1-\theta)},\quad
+g_p(u)=\frac{(1-e^{-\theta u})(1-e^{-(1-\theta)u})}{1-e^{-u}},
+\quad g=g_p(\beta),\quad \alpha=\frac{c_pg}{\beta},\quad
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta}.
+\tag{347.2}
+$$
+Every deficit, including a marginal deficit, uses this same actual cap and coefficient. In particular the retained modes keep their actual temperatures, reference density and mode energies.
+
+Let $\pi=(\pi_x)_{x\in\{0,1\}^k}$ be an arbitrary probability distribution, with zero weights allowed. Choose orthonormal vectors $\phi_0,\ldots,\phi_N$ in the actual Hilbert space of $F$, so $N\le\dim\mathcal H_F-1$. A branch $\ell$ has a source $x(\ell)$ with $\pi_{x(\ell)}>0$ and a nonempty subset $B_\ell$ of the occupied bits of that source. Its target $y(\ell)$ changes exactly those bits from $1$ to $0$. Targets belonging to a common source are distinct. Each branch has its own globally distinct retained label $\phi_\ell$, a phase $u_\ell$ of modulus one, and a weight $z_\ell\ge0$. Require
+$$
+Z_x:=\sum_{\ell:x(\ell)=x}z_\ell\le\pi_x,\qquad
+s_x=1-Z_x/\pi_x\quad(\pi_x>0).
+$$
+Define
+$$
+\begin{split}
+|\psi_x\rangle&=\sqrt{s_x}\,|x\rangle\phi_0
+ +\sum_{\ell:x(\ell)=x}u_\ell\sqrt{z_\ell/\pi_x}\,
+ |y(\ell)\rangle\phi_\ell,\\
+\rho_{SF}&=\sum_{x:\pi_x>0}\pi_x|\psi_x\rangle\langle\psi_x|,
+\qquad \rho=D_W\otimes\rho_{SF},\\
+z_0&=1-\sum_\ell z_\ell,\qquad
+\boldsymbol z=(z_0,z_1,\ldots,z_N),\qquad
+W_i=\sum_{\ell:i\in B_\ell}z_\ell.
+\end{split}
+\tag{347.3}
+$$
+Set $s_x=1$ at zero spectral weights when a formula includes all $x$. The vectors $\psi_x$ are orthonormal: their anchor terms have distinct occupation vectors, and each nonanchor retained label belongs to only one source. This includes $Z_x=\pi_x$. Consequently (347.3) is an actual positive trace-one density, with nonzero spectrum $\{d_w\pi_x:\pi_x>0\}$. All data may vary with $\beta$, without lower bounds on positive spectral or branch weights. Thermal choices $\pi=D_S:=\bigotimes_{i\in S}d_{t_i}$ include their complete multiple-flip probabilities.
+
+Every such density is a physical powered Gibbs density: for the full reference $D$, the positive observable $X=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)}$ has $(D^{1/(2p)}XD^{1/(2p)})^p=\rho$. The retained labels are physical vectors, with their actual energized modes.
+

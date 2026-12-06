@@ -2657,3 +2657,330 @@ The comparison with the pinned published library found related predecessor estim
 Still needed for fastest-mode singular selection by exact entropy peeling is (343.5), on the actual nonpositive families. Neither pointwise reset-remainder nonnegativity nor an unweighted conversion of $o(A)$ to $o(a)$ is available. No full finite-parameter positivity, resolution of Wu's unrestricted inequality, result at the zero-ratio endpoint, Lean/kernel verification, build, official acceptance or referee consensus is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 347. Occupation-decreasing physical lifts: scope and exact class
+
+We prove the fast-scale reset estimate (343.5) for a specified class of coherent physical densities and its orthogonal physical block mixtures. The estimate holds for every member of the class, and hence for its actual nonpositive-deficit members. The unrestricted assertion (343.5) remains open.
+
+The physical functional and sharp one-qubit input are Jinsong Wu's, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), equations labelled `qubit:energy`, `qubit:lsi-convention`, `qubit:alpha` and Remark 3.15. We retain (338.1)–(338.2) and the exact physical replacement and contraction identities of §343. The two-mode construction in §354 is inherited from §344; the amplitude optimization and the general labelled-lift estimate are the present deductions. The supplied round-nine `wu/proof.txt` contains the argument audited here. The independent audit used main `c920f4f2289d2a880b40a23cd9d50e5419afa61e` and Theory `d7a48df80784cf71d816318ab25a4ad7bf816ed2`. All conclusions below are analytic; no Lean/kernel or official acceptance is asserted.
+
+Fix the physical ordering $W,S,F$. The warm tuple $W$ is fixed and may be empty; its state is exactly its faithful product Gibbs density $D_W$. The removed cold prefix $S$ has $k\ge1$ modes. The retained physical tuple $F$ is nonempty and contains a mode at the actual cap $\beta>0$. The number of physical modes is fixed. All exchange signs are arbitrary, including genuine CAR signs. The literal jumps remain
+$$
+J_i=\left(\prod_{h<i:\,\varepsilon_{hi}=-1} Z_h\right)e_i,
+\qquad e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1).
+\tag{347.1}
+$$
+Use ordinary traces and $d_t=\operatorname{diag}(e^{-t},1)/(1+e^{-t})$. For $p>1$ put
+$$
+\theta=1/p,\quad \mu_p=\min(\theta,1-\theta),\quad
+c_p=\frac1{2\theta(1-\theta)},\quad
+g_p(u)=\frac{(1-e^{-\theta u})(1-e^{-(1-\theta)u})}{1-e^{-u}},
+\quad g=g_p(\beta),\quad \alpha=\frac{c_pg}{\beta},\quad
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta}.
+\tag{347.2}
+$$
+Every deficit, including a marginal deficit, uses this same actual cap and coefficient. In particular the retained modes keep their actual temperatures, reference density and mode energies.
+
+Let $\pi=(\pi_x)_{x\in\{0,1\}^k}$ be an arbitrary probability distribution, with zero weights allowed. Choose orthonormal vectors $\phi_0,\ldots,\phi_N$ in the actual Hilbert space of $F$, so $N\le\dim\mathcal H_F-1$. A branch $\ell$ has a source $x(\ell)$ with $\pi_{x(\ell)}>0$ and a nonempty subset $B_\ell$ of the occupied bits of that source. Its target $y(\ell)$ changes exactly those bits from $1$ to $0$. Targets belonging to a common source are distinct. Each branch has its own globally distinct retained label $\phi_\ell$, a phase $u_\ell$ of modulus one, and a weight $z_\ell\ge0$. Require
+$$
+Z_x:=\sum_{\ell:x(\ell)=x}z_\ell\le\pi_x,\qquad
+s_x=1-Z_x/\pi_x\quad(\pi_x>0).
+$$
+Define
+$$
+\begin{split}
+|\psi_x\rangle&=\sqrt{s_x}\,|x\rangle\phi_0
+ +\sum_{\ell:x(\ell)=x}u_\ell\sqrt{z_\ell/\pi_x}\,
+ |y(\ell)\rangle\phi_\ell,\\
+\rho_{SF}&=\sum_{x:\pi_x>0}\pi_x|\psi_x\rangle\langle\psi_x|,
+\qquad \rho=D_W\otimes\rho_{SF},\\
+z_0&=1-\sum_\ell z_\ell,\qquad
+\boldsymbol z=(z_0,z_1,\ldots,z_N),\qquad
+W_i=\sum_{\ell:i\in B_\ell}z_\ell.
+\end{split}
+\tag{347.3}
+$$
+Set $s_x=1$ at zero spectral weights when a formula includes all $x$. The vectors $\psi_x$ are orthonormal: their anchor terms have distinct occupation vectors, and each nonanchor retained label belongs to only one source. This includes $Z_x=\pi_x$. Consequently (347.3) is an actual positive trace-one density, with nonzero spectrum $\{d_w\pi_x:\pi_x>0\}$. All data may vary with $\beta$, without lower bounds on positive spectral or branch weights. Thermal choices $\pi=D_S:=\bigotimes_{i\in S}d_{t_i}$ include their complete multiple-flip probabilities.
+
+Every such density is a physical powered Gibbs density: for the full reference $D$, the positive observable $X=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)}$ has $(D^{1/(2p)}XD^{1/(2p)})^p=\rho$. The retained labels are physical vectors, with their actual energized modes.
+
+## 348. The arbitrary diagonal spectral cloud pays its relative entropy
+
+Let $E_i(\pi)$ be the literal $S$-mode energy of $\operatorname{diag}\pi$ in (338.2), and put
+$$
+\delta_\pi=\sum_{i\in S}E_i(\pi)-\alpha D(\pi\Vert D_S).
+$$
+The finite-parameter scalar condition used below is
+$$
+\alpha\le\min_{i\in S}\frac{c_pg_p(t_i)}{t_i}.
+\tag{348.1}
+$$
+It implies $\delta_\pi\ge0$ for every $\pi$.
+
+Indeed signs disappear as squared moduli on each diagonal occupation edge. Conditioning on all bits except $i$ gives the scalar two-point energy, multiplied by the conditioning mass. Wu's proved one-qubit inequality yields
+$$
+E_i(\pi)\ge\frac{c_pg_p(t_i)}{t_i}
+\sum_{x_{-i}}\pi_{-i}(x_{-i})
+D\bigl(\pi_{i|-i}(\cdot\mid x_{-i})\Vert d_{t_i}\bigr).
+\tag{348.2}
+$$
+This coefficient has the original normalization: substituting $h=t_i/2$ in Wu's formula and using
+$g_p(t_i)=2\sinh(\theta t_i/2)\sinh((1-\theta)t_i/2)/\sinh(t_i/2)$
+gives exactly $c_pg_p(t_i)/t_i$. Interchange the qubit basis vectors to put its smaller Gibbs weight first. The positive Gibbs embedding and continuity extend the input to singular conditional distributions; zero conditioning masses contribute zero.
+
+Classical entropy tensorization follows directly from
+$\sum_iH(X_i\mid X_{-i})\le\sum_iH(X_i\mid X_1,\ldots,X_{i-1})=H(X)$.
+Adding the product-reference field gives
+$$
+D(\pi\Vert D_S)\le\sum_i\sum_{x_{-i}}\pi_{-i}(x_{-i})
+D\bigl(\pi_{i|-i}(\cdot\mid x_{-i})\Vert d_{t_i}\bigr).
+\tag{348.3}
+$$
+Equations (348.1)–(348.3) prove the claim. This step uses scalar conditional distributions; it invokes no quantum ancillary logarithmic Sobolev inequality.
+
+## 349. Exact conditional entropy, including all flip subsets
+
+For one source, the anchor and all branch targets are different occupation vectors. Tracing out $S$ therefore removes every within-source cross term. Different sources already occur as a spectral mixture. Thus
+$$
+\rho_F=z_0|\phi_0\rangle\langle\phi_0|
+ +\sum_\ell z_\ell|\phi_\ell\rangle\langle\phi_\ell|,
+\qquad S(\rho_{SF})=H(\pi),\quad S(\rho_F)=H(\boldsymbol z).
+\tag{349.1}
+$$
+The empty occupation at $i$ increases by exactly $W_i$. The full Gibbs field, including every normalization constant, then gives
+$$
+\begin{split}
+K_S(\rho)&=D\bigl(\rho\Vert D_W\otimes D_S\otimes\rho_F\bigr)\\
+&=-H(\pi)+H(\boldsymbol z)
+ +\sum_{i\in S}\bigl[t_i(w_i(\pi)+W_i)+\log(1+e^{-t_i})\bigr]\\
+&=D(\pi\Vert D_S)+\sum_{i\in S}t_iW_i+H(\boldsymbol z).
+\end{split}
+\tag{349.2}
+$$
+The warm entropy cancels exactly. The support inclusion used in (343.1) legitimizes the marginal logarithm even when $z_0$ or branch weights vanish. No tail expansion or first-order Gibbs truncation occurs in this identity.
+
+## 350. Exact signed removed-mode energy losses
+
+For a removed mode write $J_i=P_i^W\otimes L_i\otimes I_F$. The warm factor in each mixed trace is one because $P_i^W$ commutes with $D_W$. Orthogonality and uniqueness of the retained labels give
+$$
+\langle\psi_x,(L_i\otimes I_F)\psi_y\rangle
+=\sqrt{s_xs_y}\,\langle x,L_i y\rangle.
+\tag{350.1}
+$$
+A nonanchor label can pair only with itself in the same source; its possible contribution contains $\langle y(\ell),L_i y(\ell)\rangle=0$. All exchange signs are still present in $\langle x,L_i y\rangle$. Exact spectral powers consequently give
+$$
+\begin{split}
+M_i(\rho)&=\sum_{x,y}\pi_x^{1-\theta}\pi_y^\theta
+ s_xs_y|\langle x,L_i y\rangle|^2\le M_i(\pi),\\
+M_i'(\rho)&=\sum_{x,y}\pi_x^\theta\pi_y^{1-\theta}
+ s_xs_y|\langle x,L_i y\rangle|^2\le M_i'(\pi).
+\end{split}
+\tag{350.2}
+$$
+Let $B_i=M_i(\pi)-M_i(\rho)\ge0$ and $B_i'=M_i'(\pi)-M_i'(\rho)\ge0$. With $q_i=e^{-t_i}$ and $v_i=(1-q_i)/(1+q_i)=\tanh(t_i/2)$, the exact physical energy is
+$$
+E_i(\rho)=E_i(\pi)+c_pv_iW_i
+ +\frac{c_p}{1+q_i}\bigl(q_i^\theta B_i+q_i^{1-\theta}B_i'\bigr).
+\tag{350.3}
+$$
+In particular all non-field mixed-trace losses have a nonnegative sign, also for multiple-bit branches and singular spectral clouds.
+
+## 351. Finite Gibbs variational bound for the full reset remainder
+
+For a retained mode $j\in R=W\cup F$, its literal jump factors on $S$ as a diagonal sign unitary times $J_j^R$. As in (343.3), every tensor Pauli conjugation on $S$ preserves its energy: it changes that sign unitary by at most a scalar sign and fixes the occupation field. Lieb joint concavity of the two mixed traces makes $E_j$ convex. Pauli averaging gives
+$$
+E_j(\rho)\ge E_j(I_S/\dim\mathcal H_S\otimes\rho_R)
+=E_j^R(\rho_R)=E_j(D_S\otimes\rho_R).
+\tag{351.1}
+$$
+The last equalities follow because the $S$-factor of each mixed trace is one. Let $H_R=\sum_{j\in R}(E_j(\rho)-E_j^R(\rho_R))\ge0$, and set
+$$
+\lambda_\ell=\sum_{i\in B_\ell}\left[\frac\beta g v_i-t_i\right],
+\qquad L=1+\sum_{\ell=1}^N e^{-\lambda_\ell}.
+\tag{351.2}
+$$
+Combining (343.4), (349.2) and (350.3), without discarding any term, yields
+$$
+\begin{split}
+\mathfrak R_S(\rho)&=\delta_\pi
+ +\sum_{i\in S}\frac{c_p}{1+q_i}
+   \bigl(q_i^\theta B_i+q_i^{1-\theta}B_i'\bigr)+H_R\\
+&\quad+\alpha\left[\sum_\ell\lambda_\ell z_\ell-H(\boldsymbol z)\right].
+\end{split}
+\tag{351.3}
+$$
+Define the strictly positive finite probability vector $r_0=L^{-1}$, $r_\ell=e^{-\lambda_\ell}/L$. The exact Gibbs variational identity is
+$$
+\sum_\ell\lambda_\ell z_\ell-H(\boldsymbol z)
+=D(\boldsymbol z\Vert\boldsymbol r)-\log L\ge-\log L.
+\tag{351.4}
+$$
+The constraints $Z_x\le\pi_x$ only shrink the admissible simplex, so this unrestricted minimum is a valid lower bound.
+
+**Theorem 351.1 (finite-parameter physical subcase).** For every state (347.3), every $p>1$, all phases and all exchange signs,
+$$
+\mathfrak R_S(\rho)\ge\delta_\pi-\alpha\log L.
+\tag{351.5}
+$$
+If (348.1) holds, then $\mathfrak R_S(\rho)\ge-\alpha\log L$. The proof is exactly (351.3)–(351.4); in particular retained-mode contraction contributes positively. For $N=0$ the bound gives $\mathfrak R_S\ge\delta_\pi\ge0$ under (348.1). $\square$
+
+## 352. Orthogonal physical block mixtures
+
+Let $\mathcal H_{F_r}$ be mutually orthogonal subspaces of the actual retained physical Hilbert space. For each $r$ take a normalized lift $\sigma_r$ on $S\otimes F_r$ of the form $\rho_{SF}$ in (347.3), and write $\widehat\rho_r=D_W\otimes\sigma_r$. For probabilities $\omega_r$ consider
+$\rho=D_W\otimes\sum_r\omega_r\sigma_r=\sum_r\omega_r\widehat\rho_r$.
+The actual retained jumps may mix the subspaces $F_r$.
+
+The removed jumps act trivially on $F$ and preserve these blocks. Exact powers of the direct sum show
+$$
+E_i(\rho)=\sum_r\omega_r E_i(\widehat\rho_r),\qquad
+K_S(\rho)=\sum_r\omega_r K_S(\widehat\rho_r).
+\tag{352.1}
+$$
+For the second equality, the $H(\boldsymbol\omega)$ entropy terms in the state and its retained marginal cancel. For the first, mixed-power factors have total exponent one. The retained contraction (351.1) applies directly to the mixture; no block-preservation assumption for retained jumps is needed. Therefore
+$$
+\mathfrak R_S(\rho)\ge
+\sum_r\omega_r\delta_{\pi_r}-\alpha\sum_r\omega_r\log L_r.
+\tag{352.2}
+$$
+Finite physical dimension bounds the number and size of nonempty blocks. Rank-one blocks with no branches allow faithful examples. Taking $\pi_r=D_S$ and the eigenvectors and weights of the actual $D_F$ gives the exact physical Gibbs density $D_W\otimes D_S\otimes D_F$, with $\Delta=0$ and $\mathfrak R_S=0$. Thus the nonpositive corollary below has an actual equality family. No non-Gibbs nonpositive witness is supplied by this observation.
+
+## 353. Uniform fast scale and the actual nonpositive consequence
+
+**Corollary 353.1.** Fix $I\Subset(1,\infty)$, $s_0>0$ and the finite physical dimensions. Suppose
+$$
+p\in I,\qquad s_0\beta\le t_i\le\mu_p\beta
+\quad\text{for every removed mode }i,\qquad \beta\longrightarrow\infty.
+\tag{353.1}
+$$
+All spectral weights, branch amplitudes, phases and retained vectors may vary at arbitrary relative rates. Uniformly over these data and all signs,
+$$
+\mathfrak R_S(\rho)\ge-\epsilon_\beta,\qquad
+\epsilon_\beta=\alpha\log L
+=O\!\left(\frac{e^{-(\beta-t_{\max})}}\beta\right)=o(a).
+\tag{353.2}
+$$
+For the mixtures of §352 take $\epsilon_\beta=\alpha\sum_r\omega_r\log L_r$; the same estimate holds. If the original full physical density actually satisfies $\Delta(\rho)\le0$, its actual retained marginal satisfies
+$$
+\Delta_R(\rho_R)=\Delta(\rho)-\mathfrak R_S(\rho)
+\le\epsilon_\beta=o(a).
+\tag{353.3}
+$$
+
+Proof. Uniformly on $I$, $g_p(t_i)\to1$ and $g_p(\beta)\to1$. Eventually $g_p(t_i)\ge1/2$ and $t_i\le\beta/2$, giving
+$g_p(t_i)/t_i\ge1/\beta\ge g_p(\beta)/\beta$.
+Thus (348.1) holds. Also $0<g\le1$: for $u=e^{-\theta\beta}$ and $v=e^{-(1-\theta)\beta}$, the difference $(1-uv)-(1-u)(1-v)=u+v-2uv$ is nonnegative. Hence
+$$
+\lambda_\ell\ge |B_\ell|
+\bigl[(1-\mu_p)\beta-2\beta e^{-s_0\beta}\bigr]
+\ge(1-\mu_p)\beta-o(1).
+\tag{353.4}
+$$
+Here $B_\ell$ is nonempty and has bounded size; the bracket is eventually positive. Hence
+$$
+\epsilon_\beta\le\frac{c_pgN}\beta
+e^{-(1-\mu_p)\beta+o(1)},\qquad
+\frac{\epsilon_\beta}{a}\le\frac{C_I N}\beta
+e^{-(1-2\mu_p)\beta+o(1)}\longrightarrow0.
+\tag{353.5}
+$$
+Since $\mu_p\le1/2$, the convergence is uniform when $p$ approaches or crosses $2$ at any rate, including $t_i=\mu_p\beta$.
+
+More precisely,
+$$
+d_*:=\min_i\left[\frac\beta g\tanh(t_i/2)-t_i\right]
+=\beta-t_{\max}+o(1)
+\tag{353.6}
+$$
+uniformly under (353.1). This follows from $\beta(1/g-1)\to0$ and $\beta e^{-s_0\beta}\to0$. Eventually $d_*>0$, so $\log L\le N e^{-d_*}$. This proves the first order bound in (353.2); (351.5) and (352.2) prove the remainder bounds and (353.3). $\square$
+
+Finite successive removals of the same $S$ sites telescope (343.4), using their actual intermediate marginals and the same $\alpha(\beta)$. Their total remainder is exactly $\mathfrak R_S$, so no representation or separate nonpositive hypothesis for each intermediate marginal is required. Thus (353.2) proves the total estimate in (343.5) for this class. If all retained cold temperatures additionally satisfy $t_j\ge\mu_p\beta-C_0$, the existing proof in §§320–322, with upper bound $o(a)$ as explained in §343, selects the occupied limiting retained cold line.
+
+For this class the successive genuine signed equilibrium resets also equal physical thermal replacement when $S$ is reset in physical order. Before the first removed site, the state is exactly $D_W$; before later sites, the previously reset sites are diagonal Gibbs factors. All preceding sign conjugations fix those factors. The signed Kraus reset of §308 therefore reduces to ordinary qubit thermal replacement at each step. This identification uses the ordering and exact product structure stated in §347. The estimate above is not a theorem for arbitrary interspersed signed resets.
+
+## 354. Sharp optimized rank-two negative remainder and its positive full deficit
+
+Take no warm sites, one removed mode at $t=s\beta$ and one retained mode at $\beta$, where $s_0\le s\le\mu_p-\eta$ for fixed $s_0,\eta>0$. Either exchange sign is allowed. Set
+$$
+A=e^{-t},\quad Q=e^{-\beta},\quad b=(1+A)^{-1},\quad
+L_0=\beta/g-t.
+$$
+For the entire feasible amplitude interval $0\le z\le b$, put
+$$
+|\psi_z\rangle=\sqrt{z/b}\,|00\rangle+
+\sqrt{1-z/b}\,|11\rangle,\qquad
+\rho_z=b|\psi_z\rangle\langle\psi_z|+(1-b)|01\rangle\langle01|.
+\tag{354.1}
+$$
+This is the physical family of §344 and a lift of the exact thermal cloud $\pi=(1-b,b)$, with $\phi_0=|1\rangle$, $\phi_1=|0\rangle$, source $1$ and target $0$. Its retained marginal is $\operatorname{diag}(z,1-z)$. Exact spectral evaluation gives, for both signs,
+$$
+\begin{split}
+E_s(\rho_z)&=c_pz,\qquad K_S(\rho_z)=tz+h_2(z),\\
+H_f(z)&=\frac{c_p}{1+Q}\left[
+Q^\theta z^{1-\theta}(1-z)^\theta
++Q^{1-\theta}z^\theta(1-z)^{1-\theta}
+-z\bigl((AQ)^\theta+(AQ)^{1-\theta}\bigr)\right]\ge0.
+\end{split}
+\tag{354.2}
+$$
+In particular the conditional difference on this whole interval is
+$\alpha[L_0z-h_2(z)]$. Its unique unconstrained minimum occurs at
+$$
+z_*=\frac1{1+e^{L_0}},\qquad
+E_s(\rho_{z_*})-\alpha K_S(\rho_{z_*})
+=-\alpha\log(1+e^{-L_0}).
+\tag{354.3}
+$$
+Eventually $z_*<b$, so this is also the constrained conditional minimum. The logistic amplitude exactly optimizes this conditional difference. The full reset remainder includes $H_f(z)$ and is only asymptotically minimized by this choice.
+
+To see the latter assertion precisely, let $\mu_I=\min_{p\in I}\mu_p>0$. At $z=z_*$,
+$Q/z_*=e^{-t+o(1)}$ uniformly on the stated schedules. From (354.2),
+$$
+0\le H_f(z_*)/z_*\le C_I e^{-\mu_I t+o(1)},\qquad
+\frac{H_f(z_*)}{\alpha e^{-L_0}}
+\le C_I\beta e^{-\mu_I s_0\beta+o(1)}\longrightarrow0.
+\tag{354.4}
+$$
+Thus the full exact remainder is strictly negative eventually and satisfies
+$$
+\mathfrak R_S(\rho_{z_*})
+=-\alpha e^{t-\beta/g}(1+o(1)).
+\tag{354.5}
+$$
+Since $H_f(z)\ge0$ for every feasible $z$, one also has
+$$
+-\alpha\log(1+e^{-L_0})
+\le\inf_{0\le z\le b}\mathfrak R_S(\rho_z)
+\le\mathfrak R_S(\rho_{z_*})
+=-\alpha e^{-L_0}(1+o(1)).
+\tag{354.6}
+$$
+This proves the sharp asymptotic minimum within the whole rank-two amplitude family. For its one branch,
+$\lambda=(\beta/g)\tanh(t/2)-t=L_0-O(\beta e^{-t})=L_0+o(1)$.
+Consequently the general lower bound (351.5) is attained to relative leading order here, including its $1/\beta$ prefactor. Pointwise nonnegativity of the full physical remainder is unavailable even in this class.
+
+The full deficit has the opposite sign. The exact full relative entropy and retained-mode energy are
+$$
+\begin{split}
+D(\rho_z\Vert d_t\otimes d_\beta)
+&=(t+\beta)z+\log(1+Q),\\
+E_f(\rho_z)&=\frac{c_p}{1+Q}
+\left[z+Q(1-z)-z\bigl((AQ)^\theta+(AQ)^{1-\theta}\bigr)\right].
+\end{split}
+\tag{354.7}
+$$
+Since $Q/z_*=e^{-t+o(1)}$, these formulas imply
+$$
+\frac{\Delta(\rho_{z_*})}{c_pz_*}=1-s+o(1)>0.
+\tag{354.8}
+$$
+The example proves sharpness on the stated physical class and retains a positive full deficit. Its negative reset remainder is $o(a)$; it gives no nonpositive counterfamily to (343.5).
+
+## 355. Independent reproduction and the first remaining gap
+
+The supplied checker passes in the native terminal. An independent implementation, without importing it, verifies 6,144 direct matrix cases, including genuinely multiple-bit branches, nonthermal and singular clouds, exhausted sources, zero anchor mass, orthogonal physical mixtures and the exact physical Gibbs baseline. These include every four-mode sign system and all 1,024 five-mode sign systems for a warm multiple-flip case. It also checks the original Gibbs-sandwiched physical generator energy in 162 mode cases and the actual signed Kraus resets. Entropy, mixed-trace, individual energy, contraction and deficit identities agree within floating-point error. A separate 450-decimal-digit spectral-projector calculation at $\beta=600$, $t=\beta/5$, $p=3/2,2,3$ and both signs reproduces (354.2)–(354.8). The maximum relative residual in the fragile exact identities is below $2\times10^{-243}$. These arithmetic diagnostics accompany the proofs; they do not prove their quantifiers.
+
+The indispensable additional structure is (350.1). Distinct targets within a source make (349.1) exact; globally distinct orthogonal retained labels make the removed mixed traces decrease. Orthogonal block mixtures preserve the conditional entropy identity because their block entropies cancel. General nonpositive families have not been shown to possess any of these representations.
+
+The first remaining mechanism is an $o(a)$ compensation estimate for the actual conditional entropy and signed removed-mode energy changes outside this labelled class. The slow-scale theorem supplies $o(A)$ spectral and warm errors, with $A=e^{-\tau}$, and compression equalities at that scale. It supplies neither (350.1) nor a quantitative replacement for (351.3)–(351.4) on general nonorthogonal branches, within-sector coherences or perturbations across spectral blocks. Unweighted $o(A)$ errors, even exact leading slow Gibbs masses, do not give $o(a)$ control. The uniform result here assumes a positive removed-temperature ratio and compact interior exponents in fixed dimension; it establishes no general zero-ratio result or dimension-uniform extension. The unrestricted physical finite-spin inequality and same-side hypercontractivity programme remain open.
+
+## 追加锚（本行以下为增补区）
