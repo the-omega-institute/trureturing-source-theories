@@ -2000,3 +2000,229 @@ Only the assigned audit target and required runner artifacts were written;
 no Git mutation, worktree, build, external post or other dispatch occurred.
 
 ## 追加锚（本行以下为增补区）
+
+## 634. Exact prescribed-loss saturation of the physical exponential bound
+
+This appendix uses the ordinary partial-trace recovery of §626 and the
+exponential bound of the original volume §37 and continuation I §38.
+For states $A,B$ write $d(A,B)=\|A-B\|_1/2$. The entropy loss always uses
+the physical source and reference $\rho,\sigma$, with both retained
+marginals $P,Q$. Let $Y=\mathcal R_\sigma(P)$ be the actual ordinary return.
+
+**Theorem 634.1.** For every $\ell>0$ and integer $N\ge1$, there are
+faithful two-qubit sources and references with the same environmental
+marginal, at exact loss $\Delta=\ell$, for which
+
+$$
+\lim_{h\downarrow0}d(\rho_h^{\otimes N},Y_h^{\otimes N})
+=\sqrt{1-e^{-N\ell}}.\tag{634.1}
+$$
+
+This is the sharp finite-loss upper envelope on the physical product
+source class with the spectral-compression hypothesis of §37. The
+saturating sequence can have $[P_h,Q_h]\ne0$ at every $h>0$.
+
+Proof. For $0<h<1/2$ use
+
+$$
+\begin{gathered}
+(q_0,q_1)=\frac{(h^4,1)}{1+h^4},\qquad
+(x,y)=\frac{(1,h^2)}{1+h^2},\qquad
+Q=\operatorname{diag}(q_0,q_1),\quad \kappa=\operatorname{diag}(x,y),\\
+P=\operatorname{diag}(1-h^3,h^3),\quad \rho=P\otimes\kappa,\quad
+a=q_0x,\quad b=q_1y,\\
+\sigma=Q\otimes\kappa+\eta\sqrt{ab}
+       (|00\rangle\langle11|+|11\rangle\langle00|),\qquad 0<\eta<1.
+\end{gathered}\tag{634.2}
+$$
+
+Both partial traces of the off-diagonal perturbation vanish. Positivity
+is strict since the active block $M$ has determinant $ab(1-\eta^2)>0$
+and the two inactive diagonal entries are positive. Every spectral
+function of $\sigma$ compresses diagonally to each environmental label.
+Theorem 37.1 therefore applies with its physical ordinary return.
+For a direct check use the product basis $v=|i,j\rangle$, in which
+$Q\otimes\kappa$ is diagonal. Write $a_v=q_i\kappa_j$,
+$w_v=P_{ii}\kappa_j$, and let $\nu_v$ be the spectral law of $\sigma$
+at $v$. Because $P\otimes\kappa$ has only within-environment
+coherence and every reference spectral projection compresses
+diagonally there, the overlap weights are exactly $w_v\nu_v$, all
+nonnegative. The overlap of the unit amplitudes
+$\sqrt{Q\otimes\kappa}\sqrt K$ and $\sqrt\sigma\sqrt K$ is
+$\sum_v w_v\int\sqrt{\lambda/a_v}\,d\nu_v(\lambda)$. Its logarithmic
+moment is $-\Delta/2$ by the product entropy identity. Jensen and the
+tensor trace-distance comparison for these purifications give the
+upper in (634.1) even for the noncommuting choice of $P$ below.
+
+Let $w_a=(1-h^3)x$, $w_b=h^3y$. The product relative entropy identity
+subtracts the exact retained divergence. It gives
+
+$$
+\Delta_h(\eta)=w_a[\log a-(\log M)_{aa}]
+                +w_b[\log b-(\log M)_{bb}].\tag{634.3}
+$$
+
+The resolvent representation of the first bracket has positive
+integrand
+
+$$
+\frac{\eta^2 ab}{(a+u)((a+u)(b+u)-\eta^2ab)},\qquad u\ge0 .
+$$
+
+The other integrand exchanges $a,b$. The loss is strictly increasing
+and continuous from zero at $\eta=0$ to infinity at $\eta\uparrow1$.
+For the latter limit the vanishing eigenvalue of $M$ has nonzero
+spectral weight on both active basis vectors at the fixed $h$. Hence
+there is a unique $\eta_h\in(0,1)$ that makes $\Delta_h(\eta_h)=\ell$.
+
+For fixed $\eta\in(0,1)$ the eigenvalues of $M/b$ are $1+O(h^2)$ and
+$h^2(1-\eta^2)/(1+O(h^2))$, since $a/b=h^2$. The squared weight of the
+high eigenvector on $|00\rangle$ is $O(h^2)$ by its eigenvector equation.
+Thus the first logarithm bracket in (634.3) tends to
+$-\log(1-\eta^2)$ and the second tends to zero. The errors are uniform
+on compact subintervals of $(0,1)$ and $h^2|\log h|\to0$. Monotonicity
+then gives $\eta_h\to\sqrt{1-e^{-\ell}}$. The positive square root of
+$M$ gives its normalized first column
+
+$$
+u_h=\frac{(h+\sqrt{1-\eta_h^2})|00\rangle+\eta_h|11\rangle}
+              {\sqrt{1+h^2+2h\sqrt{1-\eta_h^2}}}
+\longrightarrow u_\ell=e^{-\ell/2}|00\rangle+\sqrt{1-e^{-\ell}}|11\rangle .
+$$
+
+For diagonal $P$ the ordinary return is the mixture of the four
+normalized square-root columns of $\sigma$ with weights $p_i\kappa_j$.
+Its $|00\rangle$ column has weight $w_a$, as does $|00\rangle$ in the
+source. Off the dominant component each state has mass $1-w_a$.
+Therefore the source and return converge in trace norm to the pure
+states $|00\rangle\langle00|$ and $|u_\ell\rangle\langle u_\ell|$.
+The tensor trace bound follows by telescoping, and the trace distance
+of the two pure limits proves (634.1).
+
+To obtain noncommuting retained marginals, keep the same diagonal of
+$P$ and add a real off-diagonal $k\sqrt{p_0p_1}$ for any moving
+$0<k<1$. The source stays faithful and $[P,Q]\ne0$. The difference
+$\log(Q\otimes\kappa)-\log\sigma$ has no extra off-diagonal entries
+within a fixed environmental label, so (634.3) is unchanged by this
+source variation. Positivity and exact loss are preserved. The source
+changes by half trace distance at most $h^{3/2}$, and its actual return
+changes by at most that much by contractivity for the same ordinary
+Petz channel. This gives the same limits including (634.1). ∎
+
+## 635. Closed-form comparison with a shared classical outcome
+
+**Theorem 635.1.** Let a binary target experiment be two pure states
+$A,B$ of squared overlap $b$. A coarse classical experiment has mass
+one on a common atom under the first label and mass $a$ there under
+its second label. All other atoms have only second-label mass. A
+channel from the target to the coarse experiment exists exactly when
+$b\le a$. In this case the minimum, over common CPTP maps from the
+coarse experiment back to the target, of the two worst-case half
+trace errors equals
+
+$$
+\varepsilon(a,b)=\frac{\sqrt{(1+a)^2-4ab}-(1-a)}{2(1+a)}.
+\tag{635.1}
+$$
+
+Proof. The effect for the common atom acts as the identity on the
+first pure vector. Its expectation in the second vector is at least
+$b$. Conversely, the first projector plus $(a-b)/(1-b)$ times its
+orthogonal complement implements the common effect when $b<1$.
+The other outcomes can be generated with their normalized prescribed
+second-label probabilities. For $b=1$ feasibility gives $a=1$.
+
+A recovery can be postprocessed to the span of the two pure target
+vectors by a channel fixing both states and resetting its orthogonal
+complement. It therefore suffices to prepare a state $X$ on the common
+atom and another $Z$ on all other atoms. Every recovery has such an
+$X$ and an effective $Z$ obtained by averaging its other outputs.
+The two outputs are $X,aX+(1-a)Z$.
+
+In their two-dimensional span let $p,q$ be the unit Bloch vectors of
+$A,B$, so $p\cdot q=2b-1$. For $X$ with Bloch vector $x$ the first
+error is $|x-p|/2$. The best second error is
+$(|q-ax|-(1-a))/2$. The latter expression is nonnegative since
+$|x|\le1$. Set $D=|q-ap|=\sqrt{(1+a)^2-4ab}$. A common error
+bound $\varepsilon$ implies $D\le 2(1+a)\varepsilon+1-a$ by triangle.
+
+For $0<a<1$, put $w=(D-(1-a))/(1+a)$ and $x=p+w(q-ap)/D$.
+The candidate is in the Bloch ball because
+
+$$
+wD\le\frac{D^2}{1+a}\le2(1+a-2b),
+\qquad
+2(1+a-2b)-\frac{D^2}{1+a}=\frac{(1+a)^2-4b}{1+a}\ge0.
+$$
+
+Here $b\le a$ gives the last inequality and the criterion for the ball
+uses $p\cdot(q-ap)=2b-1-a$. Also $D-aw=1-a+w>0$. Choose $Z$ to
+have the unit Bloch vector $(q-ax)/|q-ax|$. Both errors are then $w/2$.
+For $a=0$ the input distinguishes the labels exactly. For $a=1$ both
+outputs coincide and the midpoint attains the half trace radius
+$\sqrt{1-b}/2$. These agree with (635.1). ∎
+
+## 636. Exact decision limits of the same ordinary Petz pair
+
+**Corollary 636.1.** In the physical pair of Theorem 634.1, write
+$a=e^{-N\ell}$. In the limiting joint and retained experiments for
+source versus ordinary return, the equal-prior success probabilities
+respectively are
+
+$$
+\frac{1+\sqrt{1-a}}2,\qquad 1-\frac a2 .\tag{636.1}
+$$
+
+The retained-to-joint reverse deficiency converges to
+
+$$
+\varepsilon(a,a)=\frac{\sqrt{(1-a)(1+3a)}-(1-a)}{2(1+a)} .\tag{636.2}
+$$
+
+The same statements, with $a=e^{-\lambda}$, hold along faithful
+physical families at exact losses $\ell_N>0$ with $N\ell_N\to\lambda$
+for any $\lambda\in[0,\infty]$. The peak reverse deficiency is
+$(\sqrt2-1)/2$ at $a=(2\sqrt2-1)^{-1}$.
+
+Proof. The pure limits have squared joint overlap $a$. Their actual
+retained partial traces are diagonal and share only $0^N$, with
+probabilities one and $a$. Helstrom's formula gives (636.1) and
+Theorem 635.1 gives (636.2) by taking $b=a$. The maximum follows by
+setting $z=(1-a)/(1+a)$ and maximizing $(\sqrt{2z-z^2}-z)/2$.
+
+Equal-prior success is continuous in the half trace distances of the
+labels. Reverse deficiency is also continuous, since triangle and
+contractivity bound its change by the sum of the largest change in a
+coarse label and the largest change in a target label, with the same
+channels available for both experiments. For fixed $N,\ell$ this gives
+the physical limit directly. For moving $N,\ell_N$, choose $h_N>0$
+so that the single-copy physical source and return at exact loss
+$\ell_N$ are each within $N^{-2}$ of their respective pure limits.
+Pointwise convergence at every fixed $\ell_N$ permits this choice.
+Tensor telescoping and retained partial trace contractivity give
+convergence of the decisions and deficiency. The forward channel is
+the actual partial trace throughout. The actual reference and retained source determine the ordinary return.
+The decision experiment uses the source and that return as its two labels. ∎
+
+## 637. Provenance and scope of the prescribed-loss family
+
+The bounds cited in §634 follow from §37's physical product-source
+comparison and continuation I Theorem 38.1. Proposition 41.1 gives
+infinitesimal coefficient-four attainment in the same active-block
+architecture. Theorems 634.1 and 635.1 give the prescribed-loss family
+and its exact common-channel comparison. The comparison uses the
+half trace normalization of A. Jenčová, *Comparison of quantum binary
+experiments*, arXiv:1110.4792v2, §§3.1–3.2, Theorems 2 and 4. The
+original version was checked for its deficiency criteria and abelian
+sufficiency scope. The isolated Pro audit `c51098ab-6063-474e-9436-14f171bc7b03` returned
+observed `gpt_6_pro`, effort `pro` and terminal `stop`. It verified
+fixed positive loss tuning, convergence and the shared-atom minimax
+for $b=a$. Its spectral-weight objection uses the eigenbasis of the
+noncommuting source. The directly checked premise of Theorem 37.1
+uses the product basis of the diagonal $Q\otimes\kappa$. The positive
+weights in that basis are given explicitly in §634. Contractivity
+also proves the noncommuting saturation limits on its own. The owner
+checked the extension to $b\le a$ and its endpoint cases. The general ordinary coefficient-six problem and
+the full reference-coherent family of §633 remain open.
+
+## 追加锚（本行以下为增补区）

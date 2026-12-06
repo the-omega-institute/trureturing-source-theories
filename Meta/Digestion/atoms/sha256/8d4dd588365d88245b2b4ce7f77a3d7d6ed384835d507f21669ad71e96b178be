@@ -1,0 +1,108 @@
+## 634. Exact prescribed-loss saturation of the physical exponential bound
+
+This appendix uses the ordinary partial-trace recovery of §626 and the
+exponential bound of the original volume §37 and continuation I §38.
+For states $A,B$ write $d(A,B)=\|A-B\|_1/2$. The entropy loss always uses
+the physical source and reference $\rho,\sigma$, with both retained
+marginals $P,Q$. Let $Y=\mathcal R_\sigma(P)$ be the actual ordinary return.
+
+**Theorem 634.1.** For every $\ell>0$ and integer $N\ge1$, there are
+faithful two-qubit sources and references with the same environmental
+marginal, at exact loss $\Delta=\ell$, for which
+
+$$
+\lim_{h\downarrow0}d(\rho_h^{\otimes N},Y_h^{\otimes N})
+=\sqrt{1-e^{-N\ell}}.\tag{634.1}
+$$
+
+This is the sharp finite-loss upper envelope on the physical product
+source class with the spectral-compression hypothesis of §37. The
+saturating sequence can have $[P_h,Q_h]\ne0$ at every $h>0$.
+
+Proof. For $0<h<1/2$ use
+
+$$
+\begin{gathered}
+(q_0,q_1)=\frac{(h^4,1)}{1+h^4},\qquad
+(x,y)=\frac{(1,h^2)}{1+h^2},\qquad
+Q=\operatorname{diag}(q_0,q_1),\quad \kappa=\operatorname{diag}(x,y),\\
+P=\operatorname{diag}(1-h^3,h^3),\quad \rho=P\otimes\kappa,\quad
+a=q_0x,\quad b=q_1y,\\
+\sigma=Q\otimes\kappa+\eta\sqrt{ab}
+       (|00\rangle\langle11|+|11\rangle\langle00|),\qquad 0<\eta<1.
+\end{gathered}\tag{634.2}
+$$
+
+Both partial traces of the off-diagonal perturbation vanish. Positivity
+is strict since the active block $M$ has determinant $ab(1-\eta^2)>0$
+and the two inactive diagonal entries are positive. Every spectral
+function of $\sigma$ compresses diagonally to each environmental label.
+Theorem 37.1 therefore applies with its physical ordinary return.
+For a direct check use the product basis $v=|i,j\rangle$, in which
+$Q\otimes\kappa$ is diagonal. Write $a_v=q_i\kappa_j$,
+$w_v=P_{ii}\kappa_j$, and let $\nu_v$ be the spectral law of $\sigma$
+at $v$. Because $P\otimes\kappa$ has only within-environment
+coherence and every reference spectral projection compresses
+diagonally there, the overlap weights are exactly $w_v\nu_v$, all
+nonnegative. The overlap of the unit amplitudes
+$\sqrt{Q\otimes\kappa}\sqrt K$ and $\sqrt\sigma\sqrt K$ is
+$\sum_v w_v\int\sqrt{\lambda/a_v}\,d\nu_v(\lambda)$. Its logarithmic
+moment is $-\Delta/2$ by the product entropy identity. Jensen and the
+tensor trace-distance comparison for these purifications give the
+upper in (634.1) even for the noncommuting choice of $P$ below.
+
+Let $w_a=(1-h^3)x$, $w_b=h^3y$. The product relative entropy identity
+subtracts the exact retained divergence. It gives
+
+$$
+\Delta_h(\eta)=w_a[\log a-(\log M)_{aa}]
+                +w_b[\log b-(\log M)_{bb}].\tag{634.3}
+$$
+
+The resolvent representation of the first bracket has positive
+integrand
+
+$$
+\frac{\eta^2 ab}{(a+u)((a+u)(b+u)-\eta^2ab)},\qquad u\ge0 .
+$$
+
+The other integrand exchanges $a,b$. The loss is strictly increasing
+and continuous from zero at $\eta=0$ to infinity at $\eta\uparrow1$.
+For the latter limit the vanishing eigenvalue of $M$ has nonzero
+spectral weight on both active basis vectors at the fixed $h$. Hence
+there is a unique $\eta_h\in(0,1)$ that makes $\Delta_h(\eta_h)=\ell$.
+
+For fixed $\eta\in(0,1)$ the eigenvalues of $M/b$ are $1+O(h^2)$ and
+$h^2(1-\eta^2)/(1+O(h^2))$, since $a/b=h^2$. The squared weight of the
+high eigenvector on $|00\rangle$ is $O(h^2)$ by its eigenvector equation.
+Thus the first logarithm bracket in (634.3) tends to
+$-\log(1-\eta^2)$ and the second tends to zero. The errors are uniform
+on compact subintervals of $(0,1)$ and $h^2|\log h|\to0$. Monotonicity
+then gives $\eta_h\to\sqrt{1-e^{-\ell}}$. The positive square root of
+$M$ gives its normalized first column
+
+$$
+u_h=\frac{(h+\sqrt{1-\eta_h^2})|00\rangle+\eta_h|11\rangle}
+              {\sqrt{1+h^2+2h\sqrt{1-\eta_h^2}}}
+\longrightarrow u_\ell=e^{-\ell/2}|00\rangle+\sqrt{1-e^{-\ell}}|11\rangle .
+$$
+
+For diagonal $P$ the ordinary return is the mixture of the four
+normalized square-root columns of $\sigma$ with weights $p_i\kappa_j$.
+Its $|00\rangle$ column has weight $w_a$, as does $|00\rangle$ in the
+source. Off the dominant component each state has mass $1-w_a$.
+Therefore the source and return converge in trace norm to the pure
+states $|00\rangle\langle00|$ and $|u_\ell\rangle\langle u_\ell|$.
+The tensor trace bound follows by telescoping, and the trace distance
+of the two pure limits proves (634.1).
+
+To obtain noncommuting retained marginals, keep the same diagonal of
+$P$ and add a real off-diagonal $k\sqrt{p_0p_1}$ for any moving
+$0<k<1$. The source stays faithful and $[P,Q]\ne0$. The difference
+$\log(Q\otimes\kappa)-\log\sigma$ has no extra off-diagonal entries
+within a fixed environmental label, so (634.3) is unchanged by this
+source variation. Positivity and exact loss are preserved. The source
+changes by half trace distance at most $h^{3/2}$, and its actual return
+changes by at most that much by contractivity for the same ordinary
+Petz channel. This gives the same limits including (634.1). ∎
+

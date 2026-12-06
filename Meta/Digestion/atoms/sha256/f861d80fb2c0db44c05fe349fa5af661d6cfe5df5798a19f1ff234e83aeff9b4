@@ -1,0 +1,8 @@
+## 634. Exact prescribed-loss saturation of the physical exponential bound
+
+This appendix uses the ordinary partial-trace recovery of §626 and the
+exponential bound of the original volume §37 and continuation I §38.
+For states $A,B$ write $d(A,B)=\|A-B\|_1/2$. The entropy loss always uses
+the physical source and reference $\rho,\sigma$, with both retained
+marginals $P,Q$. Let $Y=\mathcal R_\sigma(P)$ be the actual ordinary return.
+
