@@ -1,0 +1,57 @@
+**Theorem 719.1 (Sharp fidelity with fixed sector mass).** In the
+notation of §§710 and 715, write $\sigma_0=A\oplus B$ and let $b=\operatorname{Tr}B$ be the
+reference tail mass.
+Put $c=\sqrt{1-\kappa^2}$ and $\gamma=1-c$. Then the root fidelity satisfies
+$$
+ F(\sigma,\sigma_0)^2\ge 1-2\gamma b(1-b).
+\tag{719.1}
+$$
+For every $0<b<1$ and $0\le\kappa\le1$, scalar sectors
+attain equality. Consequently $F(\sigma,\sigma_0)\ge1-\gamma\min(b,1-b)$.
+Its coefficient of $\min(b,1-b)$ is sharp at fixed $\kappa$ as this mass
+tends to zero.
+
+Proof. On the two block supports write the off-diagonal block as
+$A^{1/2}H B^{1/2}$ with $\|H\|=\kappa$. Positivity gives
+$\kappa\le1$, and the case $\kappa=0$ has $\sigma=\sigma_0$. Otherwise
+dilate $H/\kappa$ to a unitary from the tail space plus a copy of the
+head space to the head space plus a copy of the tail space. One such
+unitary has block rows
+$$
+ \bigl[H/\kappa,\ (I-HH^*/\kappa^2)^{1/2}\bigr],
+ \qquad
+ \bigl[(I-H^*H/\kappa^2)^{1/2},\ -H^*/\kappa\bigr].
+$$
+The defect operators intertwine with $H$ by functional calculus, so
+both products with its adjoint are identities. Pad $A,B$ by zeros
+on the added directions. The dilation preserves the off-diagonal
+block between their supports and adds no density on the padding.
+After identifying the two padded spaces by that unitary, the states
+become
+$$
+ \sigma=\sqrt{\sigma_0}\left(
+    \begin{pmatrix}1&\kappa\\\kappa&1\end{pmatrix}\otimes I
+    \right)\sqrt{\sigma_0}.
+$$
+These isometric embeddings and common changes of basis preserve
+fidelity. Define $S=\sqrt{\left(\begin{smallmatrix}1&\kappa\\
+\kappa&1\end{smallmatrix}\right)}$, with diagonal $u$ and off-diagonal
+$v$, where $u^2=(1+c)/2$, $v^2=(1-c)/2$ and $2uv=\kappa$. The
+factors $V=\sqrt{\sigma_0}(S\otimes I)$ and $V_0=\sqrt{\sigma_0}$
+are purifications of the respective densities. The fidelity is
+$\|V_0^*V\|_1$, by the unitary variational formula for the trace norm.
+Restrict its unitaries to sector unitaries tensored with the
+identity on the padded block space. This gives
+$$
+ F(\sigma,\sigma_0)
+   \ge\|\operatorname{diag}(1-b,b)S\|_1 .
+$$
+For a two-by-two matrix $X$ the square of this norm is
+$\operatorname{Tr}XX^*+2|\det X|$. Here it is
+$(1-b)^2+b^2+2cb(1-b)$. Scalar blocks give equality, since there
+is no remaining internal block space. If $b=0$ or $1$ positivity
+forces zero coherence. Next take $m=\min(b,1-b)$. The difference
+$1-2\gamma m(1-m)-(1-\gamma m)^2=\gamma(2-\gamma)m^2$
+is nonnegative. Expansion of the attained lower bound at $m=0$
+gives $1-\gamma m+O(m^2)$.
+

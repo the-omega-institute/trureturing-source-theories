@@ -1,0 +1,75 @@
+**Proposition 721.1 (A coherent two-qubit comparison at the critical loss).**
+Let $x=|0,h\rangle$, $y=|1,t\rangle$, $z=|0,t\rangle$ and
+$w=|1,h\rangle$. Take $\rho=|x\rangle\langle x|$. On $x,y$ let
+the reference be $\epsilon\left(\begin{smallmatrix}1&\kappa\\
+\kappa&1\end{smallmatrix}\right)$ and on $z,w$ give it respective
+weights $\epsilon d$ and $1-(2+d)\epsilon$. Assume
+$0<\kappa<1$, $d\ge0$, and $0<\epsilon<1/(2+d)$.
+Use the physical environmental erasure of the $h,t$ coherence,
+keeping the $h$ sector and replacing the one-dimensional $t$
+sector by the flag. Up to that identification it is the
+pinching $C=\Pi$. With the same $u,v,c$ as in Theorem 719.1,
+the losses and ordinary returns are
+$$
+ \begin{gathered}
+ \Delta=\log(1+d)-\log c,\qquad \Delta_C=\log(1+d),\qquad
+ r=\frac d{1+d},\\
+ Y=(1-r)|u x+v y\rangle\langle u x+v y|+r|z\rangle\langle z|,
+ \qquad
+ Y_C=Y_0=(1-r)|x\rangle\langle x|+r|z\rangle\langle z| .
+ \end{gathered}
+\tag{721.1}
+$$
+In particular a bound on the coherent benchmark drift that vanishes
+at $r=0$ for fixed positive $\kappa$ fails. The reference is faithful
+for $d>0$.
+
+Let $\kappa\to0$, $d=o(\kappa^2)$, $\epsilon\to0$, and choose positive
+integers $N$ with $N\Delta\to\lambda\in(0,\infty)$. Then $Nr\to0$ and
+both the retained reference eigenvalue $Q_{00}$ and the reference
+tail mass tend to zero. In the three-label experiment
+$(\rho,\sigma,Y)$ versus $(C\rho,C\sigma,Y_C)$, the optimum reverse
+half-trace error over all common joint channels on $N$ copies
+converges to
+$$
+ \tfrac12\sqrt{1-e^{-\lambda/2}} .
+\tag{721.2}
+$$
+For the specified physical forward encoder $C^{\otimes N}$ the
+benchmark error tends to $1-e^{-\lambda/2}$. In this family the
+ordinary score tends to two.
+
+Proof. The retained marginals are $P=|0\rangle\langle0|$ and
+$Q=\operatorname{diag}(\epsilon(1+d),1-\epsilon(1+d))$.
+On $x,y$ the reference square root is $\sqrt{\epsilon}S$.
+Applying the likelihood weight $1/[\epsilon(1+d)]$ on the $0$
+retained coordinate gives (721.1). The $x$ diagonal of the
+reference logarithm is $\log\epsilon+\log c$. Direct
+evaluation gives both losses. The tail reference mass is
+$\epsilon(1+d)$. This proves the stated marginal degeneration.
+
+Write $D_N(A,B)=\tfrac12\|A^{\otimes N}-B^{\otimes N}\|_1$.
+The source and compressed benchmark have distance
+$D_N(C\rho,Y_C)=1-(1-r)^N\le Nr$. The true pure component
+$|ux+vy\rangle\langle ux+vy|$ and $\rho$ have distance
+$\sqrt{1-(1-v^2)^N}$. Replacing this pure component by the mixture
+$Y$ costs at most $Nr$, by the tensor triangle bound. Under the
+specified scaling $v^2/\Delta\to1/2$ and $Nr\to0$.
+Contractivity and the triangle inequality therefore give a lower
+bound on the optimal reverse error
+$(D_N(\rho,Y)-D_N(C\rho,Y_C))/2$, tending to (721.2).
+
+For the upper bound measure the all-$x$ projector on the compressed
+copies. On this event prepare the midpoint of $\rho^{\otimes N}$
+and $Y^{\otimes N}$, and on the complement prepare
+$\sigma^{\otimes N}$. This is one channel for all three labels.
+Its source error is $D_N(\rho,Y)/2$. The benchmark error is at
+most this plus $Nr$ and the reference error is at most
+$\epsilon^N$. The upper limit agrees with the lower one. For the
+forward error, $C Y$ has a $y$ component of mass $(1-r)v^2$.
+Both $CY$ and $Y_C$ are diagonal. Their tensor experiments differ
+from the case $r=0$ by a total error at most $2Nr$. In that case
+the event of any $y$ gives the exact error $1-(1-v^2)^N$.
+Finally $|\tfrac12\|\rho-Y\|_1-v|\le r$, so the score tends to
+$4v^2/\Delta\to2$.
+

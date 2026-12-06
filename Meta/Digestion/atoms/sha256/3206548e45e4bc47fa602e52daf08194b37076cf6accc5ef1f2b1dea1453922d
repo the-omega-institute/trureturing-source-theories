@@ -1,0 +1,44 @@
+**Theorem 720.1 (Coherent reference and return bounds with a small sector).**
+Let $m=\min(b,1-b)$, $R=\sqrt{\sigma_0}$, $D=\Pi\sqrt{\sigma}$,
+$Z=R-D$, and $W=(Q^{-1/2}PQ^{-1/2})\otimes I$, with $M=\|W\|$.
+The actual returns $Y=\sqrt{\sigma}W\sqrt{\sigma}$ and $Y_0=RWR$ obey
+$$
+ \begin{aligned}
+ \|\sqrt{\sigma}-R\|_2^2
+    &\le \min(\kappa^2,4\gamma m),\\
+ \|\Pi Y-Y_0\|_1
+    &\le \min(2,4\gamma\sqrt{M\min(1,2m)}),\\
+ F(Y,Y_0)
+    &\ge \bigl(1-\tfrac{M}{2}\min(\kappa^2,4\gamma m)\bigr)_+ .
+ \end{aligned}
+\tag{720.1}
+$$
+For the decoder of Theorem 717.1 this gives reference error at most
+$\sqrt{1-(1-2\gamma b(1-b))^N}$ on $N$ copies. In its two benchmark
+bounds one can replace $M\kappa^2$ by $M\min(\kappa^2,4\gamma m)$.
+The bound on diagonal drift can be used in the signed preservation
+test of Theorem 716.1.
+
+Proof. Write the off-diagonal block of $\sqrt{\sigma}$ as $L$.
+The identity $(\sqrt\sigma)^2=\sigma$ gives
+$R_h^2-D_h^2=LL^*$ and $R_t^2-D_t^2=L^*L$.
+Let $q=\|L\|_2^2$, which is the trace of either identity.
+By Lemma 715.1, $D_i\ge cR_i$, so eigenvalue monotonicity gives
+$q\le\kappa^2\operatorname{Tr}R_i^2$ in each sector. Also
+$$
+ q=\operatorname{Tr}(R_i+D_i)Z_i
+     \ge(1+c)\operatorname{Tr}R_iZ_i .
+$$
+It follows that
+$\|\sqrt{\sigma}-R\|_2^2=2\sum_i\operatorname{Tr}R_iZ_i
+\le 4\gamma m$. The bound $\kappa^2$ is (711.3), which holds
+also at $\kappa=1$ by the same Sylvester computation with
+nonnegative left eigenvalues and supported positive right
+eigenvalues. Since $0\le Z\le\gamma R$,
+$\operatorname{Tr}Z^2\le\gamma\operatorname{Tr}RZ
+\le2\gamma^2m$. The diagonal-return comparison from Theorem 716.1
+bounds it by $4\|Z\sqrt W\|_2$. For the last line use the common
+purifications $\sqrt{\sigma}\sqrt W,R\sqrt W$ and the first line.
+Replace the one-copy fidelity lower bounds in Theorem 717.1 and
+use tensor multiplicativity.
+
