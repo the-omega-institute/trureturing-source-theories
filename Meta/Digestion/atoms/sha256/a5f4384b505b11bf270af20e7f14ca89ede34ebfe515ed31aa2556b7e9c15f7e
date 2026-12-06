@@ -1,0 +1,53 @@
+**Proposition 572.1.** Suppose $k\to\kappa\in[k_*,1]$, $r\to1$, $\beta/p\to\kappa^2$, and retain the exact inequality $F_0>0$. Then $z_t\to1$, $F_0\to0$ and, with $L=\log(1/F_0)\to\infty$,
+
+$$
+\frac{\Delta}{aL}\longrightarrow1,\qquad
+\frac Na\longrightarrow2,\qquad
+\frac{N^2}{\Delta}\sim\frac{4a}{L}.
+\tag{572.1}
+$$
+
+There is no upper bound on $L$, including in relation to $q$.
+
+Proof. Formula (566.6) gives directly, for every positive $F_0$,
+
+$$
+\frac{T_\tau(-r)}\beta
+=1+O\left(\frac\tau\beta+\sqrt{\frac{\tau F_0}\beta}\right)\longrightarrow1,
+\qquad K_\tau(-r)\longrightarrow\begin{pmatrix}0&-1\\0&0\end{pmatrix}.
+\tag{572.2}
+$$
+
+Here $\beta\asymp p$, $\tau/\beta\to0$ and $F_0$ is bounded; no inverse $F_0$ occurs. Since $X(-r),P\to\operatorname{diag}(0,1)$, the actual rare return tends to $\operatorname{diag}(1,0)$ and its residual norm tends to two. The common contribution is $O(at)+O(\sqrt\tau)=o(a)$, proving the norm limit.
+
+For the loss keep the actual weights of (569.1). The rare reference contribution is exactly
+
+$$
+\begin{aligned}
+&-\operatorname{Tr}X(-r)\log S_\tau(-r)
+  +\alpha\log(1-\tau)+\gamma\log\tau\\
+&\quad=-w_H\log\frac{\lambda_H}{1-\tau}
+        -w_L\log\frac{\lambda_L}\tau
+        +(\alpha-w_H)[\log(1-\tau)-\log\tau].
+\tag{572.3}
+\end{aligned}
+$$
+
+The upper term has magnitude at most $C[(p+\sqrt\tau/t)|\log p|+\tau/p]=o(1)$ because $\alpha(-r)=O(p)$. The lower term equals $w_LL+O(\tau/p)$ by the relative low-root estimate. The last term is at most $C(\sqrt\tau/t)(1+|\log\tau|)=o(1)$. All constants are independent of $F_0$ and $q$. Moreover $w_L\to1$, since $\operatorname{Tr}X(-r)\to1$ and $w_H=O(p)+O(\sqrt\tau/t)$. Thus (567.8) and (572.3) give
+
+$$
+\Psi_\tau(-r)+r c_t=w_LL+o(1).
+\tag{572.4}
+$$
+
+Center the common block with this same $c_t=\Phi_t'(0)$. Its collapsed centered value after weighting by $b$ is $O(pa^2)$ by (568.2), while its actual-to-collapsed error is $O(\sqrt\tau(1+|\log\tau|))=o(a)$. Since $bx_1=ar$, these linear centerings cancel exactly in (566.7), giving
+
+$$
+\Delta=a w_L\log(1/F_0)+o(a),\qquad w_L\longrightarrow1.
+\tag{572.5}
+$$
+
+Divide only now by $aL$. This proves the loss limit and (572.1). In particular, no assertion $\Delta=aL+o(a)$ is made: the product $(w_L-1)L$ can be arbitrarily large. The exact multiplier in (572.5) handles those paths. The reference remainder contains no $\log q$, and the source part is uniform by (567.7)–(567.8). Consequently arbitrary simultaneous correlations among $q,t,a,F_0$ are covered, including $L$ larger than every inverse power of $q$. $\square$
+
+For $k\to1$ the edge condition is $\beta/p\to1$. The exact $F_0$ in (566.5), with its actual moving $k$, must still be used. Replacing $k$ by one before forming $F_0$ would invalidate finely tuned paths.
+

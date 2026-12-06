@@ -1,0 +1,12 @@
+**Theorem 565.1 (uniform moving-coherence exclusion).** Fix $k_*\in(0,1)$ and $u,v\in\mathbb R$. In exactly the two-flag family (558.1)–(558.3), allow $k$ to vary over $[k_*,1)$, keep $Z=0$ and $\tau=(te)^{12}$, and impose the actual positivity conditions $A_v(x_j)>0$ and $F(x_j)>0$. Uniformly over all such parameters and $0<r=e/a<1$, as $a,t\to0$,
+
+$$
+\Delta>0\quad\hbox{eventually},\qquad
+\frac{N^2}{\Delta}\longrightarrow0.
+\tag{565.1}
+$$
+
+Explicitly, for every $\epsilon>0$ there is $\delta>0$, depending only on $\epsilon,k_*,u,v$, such that every admissible tuple with $0<a,t<\delta$ and $k_*\le k<1$ has $\Delta>0$ and $N^2/\Delta<\epsilon$. This includes every path $k\to1$ with $q=1-k^2>0$ at each point, arbitrarily small $r$, and arbitrary correlations among $q,a,t,r$ and the exact Schur complement. No condition such as $p|\log q|\to0$ is imposed.
+
+The proof below establishes the missing uniform source-entropy estimates at $q=0$ and checks the positive-reference estimates uniformly. It does not substitute a moving parameter into a fixed-$k$ little-$o$ term. Constants may depend on $k_*,u,v$ and an explicitly stated compact amplitude bound; they do not depend on $q$ or a positive Schur complement unless a floor for that complement is stated.
+

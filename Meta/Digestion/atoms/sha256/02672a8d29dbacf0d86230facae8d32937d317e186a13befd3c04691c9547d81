@@ -1,0 +1,23 @@
+**Proposition 571.1.** Suppose $k\to\kappa\in[k_*,1]$ and $\beta/p\to c$ with $\kappa^2<c<\infty$. Set $z=\kappa^2/c\in(0,1)$. Then
+
+$$
+\frac{\Delta}{a}\longrightarrow-\log(1-z),\qquad
+\frac{N}{a}\longrightarrow2\sqrt z,\qquad
+\frac{N^2}{a\Delta}\longrightarrow\frac{4z}{-\log(1-z)}<4.
+\tag{571.1}
+$$
+
+Proof. Now $F_0\to1-z>0$. The rare centered source is $O(p)$ by Lemma 567.2, the centered upper reference term is $O(p(1+|\log p|))$, and the exact lower expression in (570.2), before its Taylor expansion, tends to $-\log(1-z)$. The weighted common centered contribution divided by $a$ is $O(pa)$, proving the collapsed loss limit. Exactly from (566.8),
+
+$$
+K_0(-r)\longrightarrow
+\begin{pmatrix}0&-\sqrt z\\0&\sqrt{1-z}\end{pmatrix},\qquad
+E_0(-r)\longrightarrow
+\begin{pmatrix}-z&\sqrt{z(1-z)}\\\sqrt{z(1-z)}&z\end{pmatrix}.
+\tag{571.2}
+$$
+
+The latter matrix squares to $zI$ and has trace norm $2\sqrt z$. The common norm divided by $a$ is $O(t)$. Equation (569.2) transfers the limits to the actual positive reference. Finally $-\log(1-z)=\int_0^z(1-y)^{-1}\,dy>z$. $\square$
+
+For $k\to1$, the admissible interior window is $c>1$ and $z=1/c$. These limits are uniform as $c$ ranges over a compact subset of $(1,\infty)$ and $k\to1$, with no restriction on the rate of $q$. The analogous compact-uniform statement holds at every $\kappa\in[k_*,1]$.
+

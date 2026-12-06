@@ -1,0 +1,24 @@
+## 570. The intermediate window uniformly in source coherence
+
+**Proposition 570.1.** If $r\to1$ and $\beta/p\to\infty$, then
+
+$$
+\frac{\Delta}{az_t}\longrightarrow1,\qquad
+\frac{N}{2a\sqrt{z_t}}\longrightarrow1,\qquad
+\frac{N^2}{a\Delta}\longrightarrow4.
+\tag{570.1}
+$$
+
+Proof. Here $z_t\to0$, $F_0\to1$ and $p=o(z_t)$, uniformly for $k\ge k_*$. Lemma 567.2 bounds the rare centered source contribution by $Cp$. The rare centered upper reference term is $O(p(1+|\log\beta|))=o(z_t)$, since $p/z_t=\beta/(k^2r^2)$ and $\beta(1+|\log\beta|)\to0$. The exact centered lower reference contribution is
+
+$$
+\mathcal C(-\gamma\log F)(-r)
+=-s^2(1-tv r)\log(1-tu r-z_t)-s^2tu r
+=z_t+O(p+tz_t+z_t^2).
+\tag{570.2}
+$$
+
+Thus $\mathcal C\Phi_t(-r)\sim z_t$. By (568.2), the weighted common centered contribution is $O(pa^2)=o(az_t)$. The linear terms cancel exactly, giving $\Delta_0\sim az_t$.
+
+In (566.9), the rare diagonal entries are $O(t+z_t)$, while the off-diagonal is $\sqrt{z_t}(1+o(1))$. This follows from $ktr/\sqrt\beta=\sqrt{z_t}$, $F_0\to1$ and $t/\sqrt{z_t}=\sqrt\beta/(kr)\to0$. Both diagonal entries are $o(\sqrt{z_t})$, so the rare norm is $2\sqrt{z_t}(1+o(1))$. The common norm contribution is $O(at)=o(a\sqrt{z_t})$. Finally (569.2) transfers both limits to the actual quantities, since $z_t\ge cp$ eventually. $\square$
+

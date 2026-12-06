@@ -1,0 +1,99 @@
+## 568. Compact amplitudes, including arbitrarily fast vanishing of $r$
+
+Fix $0<r_0<1$ and take $0<r\le r_0$. Both flags and their segments from zero lie in $|x|\le r_0$. Put
+
+$$
+\begin{gathered}
+d_0=v-u,\qquad f(x)=x-\log(1+x)+\frac{x^2}{1+x},\qquad
+g(x)=\frac{1+2x}{\sqrt{1+x}}-1,\\
+L_k(x)=\sqrt{4k^2g(x)^2+d_0^2x^2},\qquad
+V_*:=\sum_j a_jx_j^2=\frac{e^2}{ab},\\
+F_*:=\sum_j a_jf(x_j),\qquad H_*:=\sum_j a_jL_k(x_j).
+\tag{568.1}
+\end{gathered}
+$$
+
+The reference pivots have fixed floors on this compact interval. Exactly,
+
+$$
+\frac{(-\alpha\log B)''}p
+=-\frac{2(q+k^2tv)}B+\frac{k^2A_v+qB}{B^2}.
+$$
+
+In $C_x^2$ norm, uniformly in $k$,
+
+$$
+\log F=tux-p\left(\frac{k^2x^2}{B}+\frac{u^2x^2}2\right)+O(t^3),
+\qquad
+\frac{(-\gamma\log F)''}p
+=u^2-2uv+k^2\left(\frac{x^2}{B}\right)''+O(t).
+$$
+
+Adding Lemma 567.1 proves the required uniform Hessian identity
+
+$$
+\frac{\Phi_t''(x)}p=k^2f''(x)+d_0^2+O(\varepsilon_t),\qquad
+f''(x)=\frac{x+3}{(1+x)^3}.
+\tag{568.2}
+$$
+
+For any twice differentiable scalar function,
+
+$$
+\mathcal C\varphi(x)=x^2\int_0^1(1-y)\varphi''(yx)\,dy.
+\tag{568.3}
+$$
+
+The identity $\sum_j a_jx_j=0$ therefore preserves the full variance factor in the loss error:
+
+$$
+\Delta_0=p\left[k^2F_*+\frac{d_0^2}2V_*+O(\varepsilon_t V_*)\right].
+\tag{568.4}
+$$
+
+This remains a relative error when $r$ tends to zero faster than every other parameter. Differentiating (566.9) on the same compact interval and using $E_0(0)=0$ yields
+
+$$
+\frac{E_0(x)}t=
+\begin{pmatrix}0&-kg(x)\\-kg(x)&d_0x\end{pmatrix}+O(t|x|),\qquad
+N_0=t\left[H_*+O\left(t\sum_j a_j|x_j|\right)\right].
+\tag{568.5}
+$$
+
+The leading matrix has nonpositive determinant, so its trace norm is $L_k(x)$, and $\sum_j a_j|x_j|=2e$.
+
+We transfer these estimates to the actual positive reference without using source logarithms. Formula (566.6) gives $K_\tau-K_0=O(\sqrt\tau)$. The reference eigenvalues are $(1-\tau)B(1+O(\tau))$ and $\tau F(1+O(\tau))$, and their eigenlines rotate by $O(\sqrt\tau)$. The source matrices are uniformly bounded. Expanding the reference logarithm in (566.7), with the scalar retained logarithms canceled, gives
+
+$$
+|N-N_0|\le C\sqrt\tau,\qquad
+|\Delta-\Delta_0|\le C\sqrt\tau(1+|\log\tau|).
+\tag{568.6}
+$$
+
+Only reference logarithms enter these differences; neither bound contains $\log q$. Their ratios to $te$ and $pV_*$ are bounded by $C(te)^5$ and $Cab(te)^4(1+|\log(te)|)$, respectively, and tend to zero along every joint path. Since $f(x)\asymp x^2$ and $L_k(x)\asymp|x|$ uniformly for $k\ge k_*$ on this interval, (568.4)–(568.6) give
+
+$$
+\Delta\ge cpV_*>0,\qquad N\le Cte,\qquad N^2/\Delta\le Cab.
+$$
+
+More precisely, uniformly in $0<r\le r_0$ and $k_*\le k<1$,
+
+$$
+\frac{N^2}{\Delta}
+=\frac{H_*^2}{k^2F_*+d_0^2V_*/2}(1+o(1))
+=a\,\frac{[L_k(-r)+r\sqrt{9k^2+d_0^2}]^2}
+             {k^2f(-r)+d_0^2r^2/2}(1+o(1)).
+\tag{568.7}
+$$
+
+For the last equality, $bL_k(x_1)=ar\sqrt{9k^2+d_0^2}+O(a^2r^2)$, while $bf(x_1)=O(a^2r^2)$ and $bx_1^2=O(a^2r^2)$. The rare denominator is at least $car^2$ and the leading numerator amplitude at least $car$, so all these relative errors are uniform even as $r\to0$. In that limit,
+
+$$
+\Delta\sim\frac{3k^2+d_0^2}2\frac{t^2e^2}{a(1-a)},\qquad
+N\sim2te\sqrt{9k^2+d_0^2},\qquad
+\frac{N^2}{\Delta}\sim8a(1-a)\frac{9k^2+d_0^2}{3k^2+d_0^2}.
+\tag{568.8}
+$$
+
+For $u=v$, the last expression is $24a(1-a)$, including arbitrarily fast $k\to1$. For general fixed $u,v$ and $k\to1$, its coefficient divided by $a$ tends to $8(9+d_0^2)/(3+d_0^2)$.
+

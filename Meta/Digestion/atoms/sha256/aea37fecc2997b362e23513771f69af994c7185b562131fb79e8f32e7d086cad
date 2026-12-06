@@ -1,0 +1,38 @@
+## 567. Uniform source entropy: the exact low root and its Hessian
+
+Fix $0<r_0<1$ and first consider the entire interval $-1\le x\le r_0$. The source trace and determinant are
+
+$$
+T=A_v+qp(B-A_v),\qquad d=qp(1-p)BA_v.
+\tag{567.1}
+$$
+
+Temporarily allow $0\le q\le1-k_*^2$ in these algebraic coefficients. For small $p,t$, uniformly on that closed interval, the high quadratic root
+
+$$
+\Lambda=\frac{T+\sqrt{T^2-4d}}2
+$$
+
+has a positive floor and a fixed gap from the other root. To justify derivative bounds without dividing by $q$, treat $p,t$ as independent variables: at $p=0$ the discriminant is $A_v^2$, bounded away from zero on a compact neighborhood, and $\Lambda=A_v$. Smoothness of the quadratic formula on that neighborhood gives
+
+$$
+\Lambda=A_v+O_{C_x^2}(p),\qquad
+\theta=\frac{(1-p)A_v}{\Lambda}=1+O_{C_x^2}(p).
+\tag{567.2}
+$$
+
+The notation controls the function and its first two $x$ derivatives, with constants independent of $q$. Set $p=t^2$ again. For physical $q>0$ and $B>0$, the low eigenvalue factors **exactly** as
+
+$$
+\ell=qpB\theta.
+\tag{567.3}
+$$
+
+There is no additive eigenvalue error to divide by $q$. We will repeatedly use
+
+$$
+q|\log q|\le e^{-1},\qquad
+qp|\log(qp)|\le p|\log p|+p/e.
+\tag{567.4}
+$$
+
