@@ -1,0 +1,70 @@
+**Corollary 24.2 (Critical radii, integral labels and private seeds).**
+The polynomial degree of worst full-current list growth increases
+exactly at $E=9,18,27,\ldots$. In particular $0\le E<9$ has a uniform
+finite bound, consistent with the exact radius-eight reduction of §22.
+At radius nine the sharper eventual value in §23 applies. The theorem
+asserts the exponent for all fixed budgets, not an exact maximum or
+sharp leading coefficient at larger budgets.
+
+For an integral target $\lambda H$ with $\lambda$ of finite order
+$r\ge1$, put $a=\gcd(r,d)$. Its complete compatible label set at any
+budget is still
+
+$$
+\mathcal C_E(\rho)=
+\bigcup_{z\in\mathcal L_E^G(\rho)}
+\bigl(H(\widetilde z)+\langle d\rangle\bigr)
+\subseteq\mathbb Z/r,
+\qquad
+|\mathcal C_E(\rho)|=
+\frac r a\,\bigl|\{H(z)\bmod a:z\in\mathcal L_E^G(\rho)\}\bigr|.
+$$
+
+Indeed two integral lifts differ coordinatewise by multiples of $d$.
+Conversely, adding $d\ell W$ for an integral unit-gain connector $W$
+realizes every gain in the same coset without changing any residue
+coordinate. Since $a\mid d$, $H(z)\bmod a$ is well defined. Thus
+current multiplicity is not label multiplicity. Already at $E=9$ the
+zero word admits all $xW$, $x\in R$, whose gains cover every residue
+modulo $a$. For every $E\ge9$,
+
+$$
+\max_\rho|\mathcal C_E(\rho)|=r.
+$$
+
+These formulas use the original integral lifts and, when a native
+Smith or CSS label is chosen, the original inclusion of §15. They
+introduce no new complex or quantum-erasure assertion.
+
+Reading all $N$ mask coordinates and enumerating the displayed finite
+circulation equations yields the exact residue list and then these
+label cosets. If ambient coordinates are included in the word, their
+honest values are zero and their discrepancies only reduce the budget
+available on the mask; the lower witnesses set them to zero. This
+provides an attainable full-word list mechanism, without claiming a
+minimum adaptive query count.
+
+For the corresponding adaptive lower bound, choose one integral lift
+for every residue current in the finite zero-word witness family.
+All inputs and the same whole word are fixed before the private seed,
+and every queried coordinate has the same reply for every witnessed
+instance. Intersect the probability-one true-input inclusion events
+for this finite family with the probability-one uniform list-cap
+event. On that intersection the output must contain the entire
+family. For label lower bounds choose one integral lift per distinct
+label and use the same finite intersection. Thus private zero-error
+randomization cannot evade the witnessed list sizes. If the heat
+interface of §18 is also present, keep its connection and frames fixed
+across the family, as in §21.
+
+*Sources and verification boundary.* This section develops the saved
+fixed-budget growth argument `smith-fixed-budget-growth.txt` and the
+physical equations and integral lifting in §§11, 14 and 21–22 of this
+volume, read at shared Theory commit
+`795f143dcc623e0721939e549b125e29e6f0efd4`. The companion main-repository
+snapshot is `bed19e64f554fd32d45b8407987b9e17534ffb4e`; this manuscript
+path is absent from that snapshot, so it is not a second source copy
+or a kernel certificate for this result. The proof above uses the
+literal mask, arbitrary-degree forest paths and disjoint physical
+charges. No Lean/kernel verification, evaluated radius-eight maximum,
+or literature-wide novelty claim is made.

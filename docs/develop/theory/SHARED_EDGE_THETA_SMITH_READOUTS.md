@@ -1755,3 +1755,292 @@ mathematical arguments with finite exact checks; no Lean/kernel
 verification or literature-wide novelty claim is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 24. Sharp growth exponent at every fixed substitution budget
+
+Retain the literal physical mask of §§19–23: the five source rows
+$ab,ac,cb,ad,db$, with finite rooted trees attached only at their roots,
+$t\ge0$ attached source rows, and $m=5+t$. Each row has four private
+paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$. There is exactly one actual
+lower-to-upper vertical at each source vertex, including every shared
+root and branch vertex. Thus there are $N=94+19t$ physical coordinates.
+In working orientations, with head-positive source incidence $D$,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad
+V=-DS,\qquad H=\sum_e\epsilon_e(U_e+Q_e),
+\quad\epsilon_e\in\{\pm1\}.
+$$
+
+For $R=\mathbb Z/d$, $d\ge2$, and an integer $E\ge0$, put
+
+$$
+\mathcal L_E^G(\rho)=
+\{z\in Z_1(G;R):\operatorname{dist}(z,\rho)\le E\},
+\qquad L_E(G,d)=\max_{\rho\in R^N}|\mathcal L_E^G(\rho)|.
+$$
+
+Distance counts individual horizontal segments and the single physical
+vertical at each vertex. The integral input and entire received word
+are fixed before any private seed. Tree totals are zero, and the core
+totals are $(-x-y,x,x,y,y)$. As in §§11, 14 and 21, every residue
+candidate has an integral lift: lift $x,y$ and the first three path
+coefficients on each row, impose the exact integer totals, and set
+$Q=T-U-P-L$ and $V=-D(U+P)$ over $\mathbb Z$. This uses only addition
+and unit signs and applies to every $d$, including composite moduli.
+Independent restoration of the physical segment orientations preserves
+all distances.
+
+**Theorem 24.1 (Uniform fixed-budget growth).** For every fixed pair of
+integers $E\ge0$ and $d\ge2$, uniformly over all these attached forests,
+
+$$
+L_E(G_t,d)=\Theta_{E,d}\bigl((1+t)^{\lfloor E/9\rfloor}\bigr).
+$$
+
+There is no restriction on source degrees or tree depths. More
+explicitly, define
+
+$$
+k=\lfloor E/9\rfloor,\qquad
+K=E+\lfloor E/8\rfloor,\qquad
+A=4+2E,\qquad q_E=A+k.
+$$
+
+For every allowed mask and every $t\ge0$,
+
+$$
+\sum_{b=0}^{\min(k,m)}\binom mb[2(d-1)]^b
+\ \le\ L_E(G_t,d)\ \le\
+d^{17+3K}(q_E+1)^{q_E}\sum_{j=0}^{k}[2(1+t)]^j.                 \tag{24.1}
+$$
+
+In particular, when $m\ge k$, the lower bound includes
+$\binom mk[2(d-1)]^k$.
+
+*Proof.* We first bound a nonempty list at an arbitrary center. Choose
+an anchor $a\in\mathcal L_E^G(\rho)$ and translate to
+$\rho^0=\rho-a$ and $z^0=z-a$. The translated word has at most $E$
+nonzero physical coordinates, and all candidate distances are
+unchanged. Henceforth work with these translated currents and word.
+
+Let $h$ and $v$ be the numbers of nonzero received horizontal and
+vertical coordinates. Let $B$ contain the four core vertices, every
+vertex with a nonzero received vertical, and both endpoints of every
+source row with a nonzero received horizontal segment. Then
+
+$$
+h+v\le E,\qquad |B|\le4+2h+v\le A.
+$$
+
+If a source row has an endpoint outside $B$, all its received private
+horizontal coordinates are zero. An outside vertex also has received
+vertical zero. No individual path is collapsed into one observation.
+
+Call a forest row active if one of its four candidate path coefficients
+is nonzero. Summing $DT=0$ over the tree cut of a forest row proves
+$T_e=0$, over $R$ as well as over $\mathbb Z$. Consequently every active
+forest row has at least two nonzero paths. An active row with unmarked
+private horizontals costs at least eight discrepancies. There are at
+most $\lfloor E/8\rfloor$ such rows, and at most $h\le E$ rows with
+marked private horizontals. Thus every active forest support $F$
+satisfies
+
+$$
+|F|\le K.                                                   \tag{24.2}
+$$
+
+For a fixed $F$, zero on every other forest row, there are exactly
+$d^{17+3|F|}$ residue currents before imposing activity and distance
+conditions: choose the two core total parameters and $U,P,L$ on the
+five core rows and on the $|F|$ forest rows. The remaining path values
+and all verticals are forced by the displayed equations. Therefore
+$d^{17+3K}$ is an upper bound for the candidate count on any one
+support. In particular this count requires no division by a nonunit.
+
+It remains to count where $F$ can be placed in the original forest.
+Consider its connected components with at least two edges. Call a
+leaf free if its vertex lies outside $B$. Its incident active row has
+zero received private horizontals. If the row costs at least nine
+horizontal discrepancies, charge nine of them to this leaf. If its
+horizontal cost is eight, its only nonzero paths are
+
+$$
+U_e=x,\qquad L_e=-x,\qquad P_e=Q_e=0,
+\qquad x\ne0.
+$$
+
+Then $S_e=x$. At the free leaf there is no other active forest row and
+no core row. All other incident row coefficients vanish. Its one
+actual vertical is consequently $-D[w,e]x\ne0$, while its received
+vertical is zero. Charge this vertical and the eight private
+horizontal discrepancies, again nine in total. Nonzero $x$ suffices;
+it need not be a unit and may have order two.
+
+Two different leaves of a component with at least two edges have
+different incident edges. Their charged horizontals are therefore
+disjoint, and their charged verticals are at different vertices.
+Different active components also have disjoint vertices and private
+horizontals. If a component consists of a single edge with an endpoint
+outside $B$, apply the same argument at one such endpoint and charge
+nine discrepancies **once for that component**, even if both endpoints
+are outside $B$. A single-edge component with both endpoints in $B$
+gets no charge. Thus, with
+
+$$
+j(F)=\#\{\text{free leaves of components with at least two edges}\}
+ +\#\{\text{single-edge components with an endpoint outside }B\},
+$$
+
+all charges use disjoint physical coordinates, and
+
+$$
+9j(F)\le\operatorname{dist}(z^0,\rho^0)\le E,
+\qquad j(F)\le k.                                         \tag{24.3}
+$$
+
+Shared-vertex cancellation elsewhere does not affect these charges:
+the only charged verticals occur at vertices with exactly one
+incident active row. No vertical is duplicated or counted per row.
+
+We now give an encoding with no degree bound. For every free leaf in
+a component with at least two edges record its literal host-forest
+vertex. For every isolated active edge with an endpoint outside $B$
+record its literal host-forest edge. There are exactly $j(F)$ tagged
+records. The host forest has $t$ edges and $t$ noncore vertices, so an
+ordered record has at most $2(1+t)$ possible values. Fix an arbitrary
+ordering of the host vertices and edges to order the records
+canonically; allowing all ordered sequences only overcounts.
+
+For every component not already given by a literal isolated-edge
+record, label all its vertices in $B$ and all its recorded free leaves
+by the same component label in $\{1,\ldots,q_E\}$. Give unused vertices
+of $B$ label zero. Such a component contains at least two terminals:
+all its leaves belong to $B$ or are recorded free leaves. This includes
+an isolated $B$--$B$ edge, whose two endpoints are terminals. There
+are at most $|B|+j(F)\le q_E$ labeled objects and at most $q_E$ components,
+so at most $(q_E+1)^{q_E}$ choices of group labels suffice. Edge records
+need no group label; giving their positions dummy labels merely
+increases this bound.
+
+A finite tree is precisely the union of the unique simple paths
+between its leaves. The same is true if additional vertices of that
+tree are included as terminals. Hence each component in the preceding
+grouping is uniquely the minimal subtree of the **original host
+forest** spanning its declared terminals. The data are invalid if
+terminals lie in different host trees, components overlap, or any
+other specified condition fails. Invalid data are simply discarded.
+The literal edge records determine all remaining isolated components.
+In particular isolated edges between marked vertices are encoded by
+their endpoint group, and isolated edges with an unmarked endpoint
+are located by an actual edge index, not by an unspecified neighbor
+of a high-degree vertex. Every valid active support has such an
+encoding, and each encoding determines at most one support. Thus
+
+$$
+\#\{F\}\le(q_E+1)^{q_E}\sum_{j=0}^{k}[2(1+t)]^j.                \tag{24.4}
+$$
+
+This is only a counting argument on the existing forest: it neither
+contracts paths nor changes any physical incidence. Combining
+(24.2)--(24.4) with the residue-assignment bound proves the upper
+inequality of (24.1). Empty lists satisfy the same bound.
+
+For the lower inequality use the single honest zero word. Choose any
+$b\le\min(k,m)$ distinct source rows. On each chosen row independently
+choose $x\in R\setminus\{0\}$ and one of
+
+$$
+(U,P,L,Q)=(x,-x,0,0)
+\quad\text{or}\quad
+(U,P,L,Q)=(0,0,x,-x).
+$$
+
+Every such row has $T=S=0$. Therefore every actual vertical is zero,
+including at adjacent chosen rows and shared roots. Its nine nonzero
+horizontal segments are private to its row. The resulting current
+has physical weight exactly $9b\le E$, and the row choices, two
+connector types and nonzero coefficients give distinct currents over
+every $R$. The construction itself lifts integrally by taking integer
+representatives $x$ and their exact negatives. It contributes
+$\binom mb[2(d-1)]^b$ currents; different $b$ have different active-row
+counts, so their contributions add.
+
+For fixed $E,d$ and $k>0$, the $b=k$ term has positive leading
+coefficient $[2(d-1)]^k/k!$ as a polynomial in $t$. The upper bound
+has degree at most $k$ in $1+t$. The finitely many initial values with
+$m<k$ are covered by the zero current and a smaller positive lower
+constant. For $k=0$, both bounds are positive constants independent
+of $t$. This proves the asserted geometry-uniform asymptotic law.
+$\square$
+
+**Corollary 24.2 (Critical radii, integral labels and private seeds).**
+The polynomial degree of worst full-current list growth increases
+exactly at $E=9,18,27,\ldots$. In particular $0\le E<9$ has a uniform
+finite bound, consistent with the exact radius-eight reduction of §22.
+At radius nine the sharper eventual value in §23 applies. The theorem
+asserts the exponent for all fixed budgets, not an exact maximum or
+sharp leading coefficient at larger budgets.
+
+For an integral target $\lambda H$ with $\lambda$ of finite order
+$r\ge1$, put $a=\gcd(r,d)$. Its complete compatible label set at any
+budget is still
+
+$$
+\mathcal C_E(\rho)=
+\bigcup_{z\in\mathcal L_E^G(\rho)}
+\bigl(H(\widetilde z)+\langle d\rangle\bigr)
+\subseteq\mathbb Z/r,
+\qquad
+|\mathcal C_E(\rho)|=
+\frac r a\,\bigl|\{H(z)\bmod a:z\in\mathcal L_E^G(\rho)\}\bigr|.
+$$
+
+Indeed two integral lifts differ coordinatewise by multiples of $d$.
+Conversely, adding $d\ell W$ for an integral unit-gain connector $W$
+realizes every gain in the same coset without changing any residue
+coordinate. Since $a\mid d$, $H(z)\bmod a$ is well defined. Thus
+current multiplicity is not label multiplicity. Already at $E=9$ the
+zero word admits all $xW$, $x\in R$, whose gains cover every residue
+modulo $a$. For every $E\ge9$,
+
+$$
+\max_\rho|\mathcal C_E(\rho)|=r.
+$$
+
+These formulas use the original integral lifts and, when a native
+Smith or CSS label is chosen, the original inclusion of §15. They
+introduce no new complex or quantum-erasure assertion.
+
+Reading all $N$ mask coordinates and enumerating the displayed finite
+circulation equations yields the exact residue list and then these
+label cosets. If ambient coordinates are included in the word, their
+honest values are zero and their discrepancies only reduce the budget
+available on the mask; the lower witnesses set them to zero. This
+provides an attainable full-word list mechanism, without claiming a
+minimum adaptive query count.
+
+For the corresponding adaptive lower bound, choose one integral lift
+for every residue current in the finite zero-word witness family.
+All inputs and the same whole word are fixed before the private seed,
+and every queried coordinate has the same reply for every witnessed
+instance. Intersect the probability-one true-input inclusion events
+for this finite family with the probability-one uniform list-cap
+event. On that intersection the output must contain the entire
+family. For label lower bounds choose one integral lift per distinct
+label and use the same finite intersection. Thus private zero-error
+randomization cannot evade the witnessed list sizes. If the heat
+interface of §18 is also present, keep its connection and frames fixed
+across the family, as in §21.
+
+*Sources and verification boundary.* This section develops the saved
+fixed-budget growth argument `smith-fixed-budget-growth.txt` and the
+physical equations and integral lifting in §§11, 14 and 21–22 of this
+volume, read at shared Theory commit
+`795f143dcc623e0721939e549b125e29e6f0efd4`. The companion main-repository
+snapshot is `bed19e64f554fd32d45b8407987b9e17534ffb4e`; this manuscript
+path is absent from that snapshot, so it is not a second source copy
+or a kernel certificate for this result. The proof above uses the
+literal mask, arbitrary-degree forest paths and disjoint physical
+charges. No Lean/kernel verification, evaluated radius-eight maximum,
+or literature-wide novelty claim is made.
