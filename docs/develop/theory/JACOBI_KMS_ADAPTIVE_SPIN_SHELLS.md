@@ -938,3 +938,408 @@ Immutable append base: Theory `e9313f8bc8eba08440ab251a57fcb161a2955015`, `docs/
 Independent GPT Pro verified the finite operator identity, supported-order comparison and full thermal transfer. The explicit normalized coefficient formula above supplies the uniform spin estimate for the physical exponent.
 
 ## 追加锚（本行以下为增补区）
+
+## 103. Sublinear windows of the actual alternatives
+
+Retain exactly the connected, positive-bond Jacobi KMS/Petz domain of §§91 and 98 and companion §§36–40 and 51: inverse temperature one, observation on sites 1,2, retention starting at site 2, the same bond $(N,N+1)$ deleted in both inputs and the reference, and ordinary Petz recovery using that cut reference. In particular, $0<s<t$, $12t<1$, $(12t)^3<y^2$, $p_-+p_+=1$, $0<p_+<1/2$, and the original sufficiently small positive displacement $p_+-d_+(t,s)$ are retained, together with the positive-bond analytic inverse branch and uniform faithful collar. Freeze $t,s,p,\gamma>0$, the transverse tie $(a,0),(ka^2,b(a))$, and one finite $M$ satisfying $M>1+\max_j L_{1j}+|C_2^{\rm mid}-C_1^{\rm mid}|$ and $M>\eta_*+1$ before the finite-row calibration. Here the midpoint constants, $y,k,b,\eta_*$ have their inherited meanings. Choose an admissible sufficiently small $a>0$ and freeze it. Use every sufficiently large even $N-4$, the rounded $m=m_N$ and exact calibration of companion §39, and $n=\sqrt m$, $h=n^{-1/2}$. Only after these fixed-$a$ copy limits may $a\downarrow0$. Curvature and the sector below require the additional smallness in Proposition 92.1, or the explicit positive-margin alternative following (96.4).
+
+The physical densities are the genuine two-mode Fock densities, with vacuum, double occupations, nonzero site hopping covariance and all determinant factors. On an actual common pattern/Schur block $B$, suppress its label and write
+$$
+ \rho_i^{\otimes m}|_B=R_i e^{-g^\rho_{i,m}K_{\theta_i}}\otimes I_{v_B},\qquad
+ \sigma_j^{\otimes m}|_B=S_j e^{-g_{j,m}K_{\phi_j}}\otimes I_{v_B},
+ \qquad
+ \xi_i=\frac{e^{-g^\rho_{i,m}K_{\theta_i}}}{Z_i},\quad
+ Z_i=\sum_{k=0}^d e^{-g^\rho_{i,m}k},\quad
+ w_i(B)=v_BR_iZ_i,\quad \sum_Bw_i(B)=1.
+ \tag{103.1}
+$$
+Each $K_\vartheta$ counts the low orbital at its actual real angle on $\operatorname{Sym}^d(\mathbb C^2)$. Work first on any deterministic actual block sequence with
+$$
+ \frac d{n^2}\to\Delta>0,\quad
+ \sqrt n\,\theta_i\to A_i,\quad \sqrt n\,\phi_j\to B_j,\quad
+ B_1<B_2<\min_iA_i,\quad A_1\ne A_2,\quad
+ g^\rho_{i,m}\to\gamma_i>0,\quad g_{j,m}\to g_j>0.
+ \tag{103.2}
+$$
+The original null family has $\gamma_1=\gamma_2=g=\log(p_-^2/p_+^2)$; $\gamma_i$ denotes a null gap, whereas $\gamma$ without a subscript is the physical calibration constant.
+
+Fix finite $x,c_1,c_2\in\mathbb R$. For any common block threshold $\tau_B>0$, retain both actual prices separately:
+$$
+ a_{j,n}=\frac{e^{nc_j}S_j}{\tau_B},\qquad
+ \alpha_{j,n}=\frac{\log a_{j,n}}n\to\alpha_j\in\mathbb R,\qquad
+ \mathcal B_j=a_{j,n}e^{-g_{j,m}K_{\phi_j}},\qquad
+ X=\frac{\mathcal B_1+\mathcal B_2}{2}.
+ \tag{103.3}
+$$
+These $\alpha_j$ are relative prices, distinct from the single-sector masses in (91.3). For integers $0\le L_{j,n}\le d$ with $L_{j,n}/n\to0$, put
+$$
+ P_j=1_{\{0\le K_{\phi_j}\le L_{j,n}\}},\qquad
+ \mathcal B_j^{\rm low}=\mathcal B_jP_j,\qquad
+ X_{\rm low}=\frac{\mathcal B_1^{\rm low}+\mathcal B_2^{\rm low}}2,
+ \qquad f(z)=\frac z{1+z}.
+ \tag{103.4}
+$$
+Both windows contain their actual level zero. This operation cuts auxiliary whole-power operators; it changes neither the physical Gibbs/Petz states nor their axes, gaps, Fock factors, prices or arithmetic factor $1/2$. It is not a power of a one-copy mixture.
+
+**Theorem 103.1 (Exact two-price sublinear-window law).** Under (103.1)–(103.4), for each $i=1,2$, set $r_{ij}=\Delta(A_i-B_j)^2>0$ and
+$$
+ \Gamma_i=\min_{j=1,2}\{(1-e^{-\gamma_i})r_{ij}+(-\alpha_j)_+\},\qquad
+ \Gamma_i^K=\min_{j=1,2}\{r_{ij}+(-\alpha_j)_+\},\qquad
+ z_+=\max(z,0).
+ \tag{103.5}
+$$
+For the logarithmically retained, subnormalized null $\xi_i^K$ of (98.2),
+$$
+ \begin{aligned}
+ \operatorname{Tr}\xi_i f(X_{\rm low})&=e^{-n\Gamma_i+o(n)},&
+ \operatorname{Tr}\xi_i^K f(X_{\rm low})&=e^{-n\Gamma_i^K+o(n)},\\
+ \operatorname{Tr}\xi_i(I+X_{\rm low})^{-1}&=1-e^{-n\Gamma_i+o(n)}.
+ \end{aligned}
+ \tag{103.6}
+$$
+The domain here is every finite real pair $(\alpha_1,\alpha_2)$, including zero and negative prices, and every nonempty sublinear pair of actual spectral windows. In particular $\Gamma_i>0$ and $\Gamma_i^K>\Gamma_i$. Thus logarithmic null truncation preserves the zero limit but changes its exponential rate. The proof occupies §§104–105.
+
+## 104. Finite characters and the full thermal exponent
+
+**Lemma 104.1 (Finite spin character).** Let $\pi_\vartheta$ be the one-particle low projection and $T_s(\vartheta)=e^{-s\pi_\vartheta}$. For $s,t>0$, $q=e^{-s}$, $r=e^{-t}$ and $p=\sin^2(\theta-\phi)$, the two eigenvalues of $T_s(\theta)T_t(\phi)$ satisfy
+$$
+ H=1+qr-(1-q)(1-r)p,\qquad
+ \lambda_\pm=\frac{H\pm\sqrt{H^2-4qr}}2,\qquad
+ \lambda_+\lambda_-=qr,
+$$
+and
+$$
+ \operatorname{Tr}e^{-sK_\theta}e^{-tK_\phi}
+ =\sum_{k=0}^d\lambda_+^{d-k}\lambda_-^k
+ =\frac{\lambda_+^{d+1}-\lambda_-^{d+1}}{\lambda_+-\lambda_-}.
+ \tag{104.1}
+$$
+At a repeated root the last expression means $(d+1)\lambda_+^d$. If $s_n\to s>0$, $t>0$ is fixed, $d/n^2\to\Delta$ and $\sqrt n(\theta-\phi)\to D$, then
+$$
+ \frac1n\log\operatorname{Tr}e^{-s_nK_\theta}e^{-tK_\phi}
+ \longrightarrow-c(s,t)\Delta D^2,\qquad
+ c(s,t)=\frac{(1-e^{-s})(1-e^{-t})}{1-e^{-(s+t)}}.
+ \tag{104.2}
+$$
+
+Proof. Direct $2\times2$ multiplication gives the displayed trace $H$ and determinant $qr$. The product is similar to a positive definite matrix. The symmetric-power representation preserves multiplication, and tracing its two eigenvalues gives (104.1), without asserting commutation of the two number operators. At $p=0$ the top root is the simple root one. Differentiating $\lambda^2-H\lambda+qr=0$ gives
+$$
+ \log\lambda_+=-c(s_n,t)p+O(p^2).
+$$
+For fixed $t$ this is uniform on compact positive ranges of $s_n$; $\lambda_-/\lambda_+$ stays bounded below one. Now $dp/n\to\Delta D^2$ and $dp^2/n\to0$, so (104.1) gives (104.2). Every finite trace includes all $d+1$ spin levels.
+
+**Lemma 104.2 (Every sublinear pair has the coherent overlap rate).** Let $P_\theta^H$ and $P_\phi^L$ retain levels $0$ through $H=o(n)$ and $L=o(n)$, respectively. If $\sqrt n(\theta-\phi)\to D\ne0$, then both
+$$
+ -\frac1n\log\|P_\theta^H P_\phi^L\|^2\longrightarrow\Delta D^2,
+ \qquad
+ -\frac1n\log\operatorname{Tr}P_\theta^H P_\phi^L\longrightarrow\Delta D^2.
+ \tag{104.3}
+$$
+In particular, $\eta_n:=\|P_1P_2\|=e^{-n\mu_{12}/2+o(n)}$, where $\mu_{12}=\Delta(B_2-B_1)^2>0$.
+
+Proof. For each fixed $t>0$, $P_\theta^H\le e^{tH}e^{-tK_\theta}$ and $P_\phi^L\le e^{tL}e^{-tK_\phi}$. Applying positivity of the trace pairing separately in the two arguments gives
+$$
+ \|P_\theta^H P_\phi^L\|^2\le\operatorname{Tr}P_\theta^H P_\phi^L
+ \le e^{t(H+L)}\operatorname{Tr}e^{-tK_\theta}e^{-tK_\phi}.
+ \tag{104.4}
+$$
+The squared overlap of the two level-zero vectors is $\cos^{2d}(\theta-\phi)$ and is a lower bound for both quantities. Since $c(t,t)=\tanh(t/2)$, (104.2) proves (104.3) by first taking $n\to\infty$ at fixed $t$, then $t\to\infty$. No requirement such as $L\log n=o(n)$ has been imposed.
+
+**Lemma 104.3 (Full and retained thermal window rates).** In (103.2)–(103.4),
+$$
+ \operatorname{Tr}\xi_iP_j=e^{-n(1-e^{-\gamma_i})r_{ij}+o(n)},\qquad
+ \operatorname{Tr}\xi_i^KP_j=e^{-nr_{ij}+o(n)}.
+ \tag{104.5}
+$$
+
+Proof. The alternative coherent vector gives the finite lower bound
+$$
+ \operatorname{Tr}\xi_iP_j\ge
+ Z_i^{-1}[1-(1-e^{-g^\rho_{i,m}})\sin^2(\theta_i-\phi_j)]^d.
+$$
+For every fixed $t>0$ the upper bound is
+$$
+ \operatorname{Tr}\xi_iP_j\le
+ \frac{e^{tL_{j,n}}}{Z_i}
+ \operatorname{Tr}e^{-g^\rho_{i,m}K_{\theta_i}}e^{-tK_{\phi_j}}.
+ \tag{104.6}
+$$
+The normalizer $Z_i$ lies between one and a fixed geometric sum. Lemma 104.1, followed by $t\to\infty$ after $n\to\infty$, squeezes the exponent to $(1-e^{-\gamma_i})r_{ij}$. This is a two-sided proof for the complete thermal null; the coherent vector supplies only its lower bound.
+
+For clarity, choose a common positive lower gap bound $g_0$ and write
+$$
+ H_{i,n}=\min\{d,\lceil8\log n/g^\rho_{i,m}\rceil\},\qquad
+ \xi_i^K=Z_i^{-1}\sum_{k=0}^{H_{i,n}}e^{-g^\rho_{i,m}k}|i,k\rangle\langle i,k|,
+ \quad \epsilon_i=1-\operatorname{Tr}\xi_i^K\le\frac{n^{-8}}{1-e^{-g_0}}.
+ \tag{104.7}
+$$
+If $P_i^\rho$ is its support projection, then
+$$
+ Z_i^{-1}\cos^{2d}(\theta_i-\phi_j)
+ \le\operatorname{Tr}\xi_i^KP_j\le\operatorname{Tr}P_i^\rho P_j.
+$$
+Lemma 104.2 proves the second exponent in (104.5). In particular the omitted positive null tail has
+$$
+ \operatorname{Tr}(\xi_i-\xi_i^K)P_j
+ =e^{-n(1-e^{-\gamma_i})r_{ij}+o(n)}.
+ \tag{104.8}
+$$
+Its total mass is only $O(n^{-8})$, but its contribution dominates this exponentially rare event. This is consistent with the absolute-error transfer (98.3).
+
+## 105. A multiplicative comparison retaining both true prices
+
+**Lemma 105.1 (Two-window Gram squeeze).** Let $V_j$ have the actual orthonormal columns $|j,k\rangle$, $0\le k\le L_{j,n}$, and put
+$$
+ F=[V_1\ V_2],\quad
+ T=\operatorname{diag}_{j,k}\left(\frac{a_{j,n}}2e^{-g_{j,m}k}\right),\quad
+ G_0=F^*F,\quad X_{\rm low}=FTF^*.
+$$
+For all sufficiently large $n$,
+$$
+ (1-\eta_n)I\le G_0\le(1+\eta_n)I,\qquad
+ \frac{\sum_j f(\mathcal B_j^{\rm low}/2)}{1+\eta_n}
+ \le f(X_{\rm low})\le
+ \frac{\sum_j f(\mathcal B_j^{\rm low}/2)}{1-\eta_n}.
+ \tag{105.1}
+$$
+
+Proof. The off-diagonal Gram block has norm $\eta_n<1$ by Lemma 104.2. The exact resolvent identity gives
+$$
+ f(FTF^*)=F(T^{-1}+G_0)^{-1}F^*.
+$$
+Inverse order compares the middle inverse with $(T^{-1}+(1\pm\eta_n)I)^{-1}$. For every scalar $z>0$,
+$$
+ (z^{-1}+1+\eta_n)^{-1}\ge\frac{f(z)}{1+\eta_n},\qquad
+ (z^{-1}+1-\eta_n)^{-1}\le\frac{f(z)}{1-\eta_n}.
+$$
+Congruence by $F$ proves (105.1). This is a common-Gram operator comparison, retaining the actual signed overlaps before inverse order. It does not use a putative general inequality $f(A+B)\le f(A)+f(B)$.
+
+Proof of Theorem 103.1. For $t_{jk}=a_{j,n}e^{-g_{j,m}k}/2$, bounded actual alternative gaps and $L_{j,n}=o(n)$ give, uniformly in every retained level,
+$$
+ \frac{\log f(t_{jk})}{n}\longrightarrow\min(\alpha_j,0).
+ \tag{105.2}
+$$
+This follows also at $\alpha_j=0$ from $\log f(e^z)=\min(z,0)+O(1)$, with an absolute bounded error. Thus for either $\zeta_i=\xi_i$ or $\zeta_i=\xi_i^K$,
+$$
+ \operatorname{Tr}\zeta_i f(\mathcal B_j^{\rm low}/2)
+ =e^{-n(-\alpha_j)_++o(n)}\operatorname{Tr}\zeta_iP_j.
+ \tag{105.3}
+$$
+Apply Lemma 104.3 to each of the two positive summands in (105.1). The minimum of their two exponents is exactly (103.5); no cost is omitted. The inverse formula follows from $I-f(X)=(I+X)^{-1}$ and $\operatorname{Tr}\xi_i=1$. Both exponents are positive. Choosing a minimizer for $\Gamma_i^K$ also shows $\Gamma_i\le\Gamma_i^K-e^{-\gamma_i}\min_jr_{ij}<\Gamma_i^K$. Consequently even the omitted-null contribution to the soft probe has rate $\Gamma_i$. The finite alternative eigenweights disappear from the leading geometrical coefficient only because $g_{j,m}L_{j,n}/n\to0$; they have remained in every finite matrix and in both actual prices.
+
+**Theorem 105.2 (Hard cutoff law at strictly positive prices).** If additionally $\alpha_1>0$ and $\alpha_2>0$, let $P$ project onto the span of the two alternative windows. Then, exactly for all sufficiently large $n$,
+$$
+ 1_{\{X_{\rm low}\ge1\}}=P,\qquad
+ \operatorname{Tr}\xi_iP
+ =e^{-n\min_j(1-e^{-\gamma_i})r_{ij}+o(n)}.
+ \tag{105.4}
+$$
+
+Proof. The nonzero spectrum of $FTF^*$ equals that of $T^{1/2}G_0T^{1/2}$, whose least eigenvalue is at least $(1-\eta_n)\min_{jk}t_{jk}=e^{n\min_j\alpha_j+o(n)}>1$. Its support is $P$. Moreover
+$$
+ P=FG_0^{-1}F^*,\qquad
+ \frac{P_1+P_2}{1+\eta_n}\le P\le\frac{P_1+P_2}{1-\eta_n},
+$$
+so (104.5) proves its trace rate. The exact projection identity requires both limiting prices strictly positive; Theorem 103.1 has no such sign restriction.
+
+## 106. A uniform obstruction for every signed-Schur tail window
+
+**Theorem 106.1 (Uniform signed inverse statement for cut alternatives).** Keep the same common $Q$ of §98, namely the span of both logarithmic null windows (104.7), and $R=I-Q$. Construct all Schur quantities from $\mathcal B_j^{\rm low}$, retaining their signed difference. Explicitly, on their indicated ranges set
+$$
+ \begin{aligned}
+ M_j^{\rm low}&=(I+\mathcal B_j^{\rm low})/2,&
+ D_j^{\rm low}&=RM_j^{\rm low}R|_R,\\
+ Z_j^{\rm low}&=RM_j^{\rm low}Q,&
+ \mathcal A_j^{\rm low}&=(D_j^{\rm low})^{-1}Z_j^{\rm low},\\
+ H_j^{\rm low}&=QM_j^{\rm low}Q-(Z_j^{\rm low})^*(D_j^{\rm low})^{-1}Z_j^{\rm low}-I_Q/2,&
+ \mathsf P^{\rm low}&=((D_1^{\rm low})^{-1}+(D_2^{\rm low})^{-1})^{-1},\\
+ H_Q^{\rm low}&=[Q(I+X_{\rm low})^{-1}Q|_Q]^{-1}-I_Q.
+ \end{aligned}
+$$
+For each nonzero orthogonal projection $W\le R$, including any $n$-dependent choice, define
+$$
+ \begin{aligned}
+ \kappa_*^{\rm low}(W)&=\|W[(D_1^{\rm low})^{-1}+(D_2^{\rm low})^{-1}]W|_W\|^{-1},\\
+ Y_W^{\rm low}&=W(\mathcal A_1^{\rm low}-\mathcal A_2^{\rm low}),\\
+ L_W^{\rm low}&=H_1^{\rm low}+H_2^{\rm low}
+       +\kappa_*^{\rm low}(W)(Y_W^{\rm low})^*Y_W^{\rm low},\\
+ u_i^{\rm low}(W)&=\operatorname{Tr}\xi_i^K(I_Q+L_W^{\rm low})^{-1}.
+ \end{aligned}
+ \tag{106.1}
+$$
+Then the following finite bound is uniform over all such $W$:
+$$
+ 1-\epsilon_i-\operatorname{Tr}\xi_i^K f(X_{\rm low})
+ \le u_i^{\rm low}(W)\le1-\epsilon_i.
+ \tag{106.2}
+$$
+Consequently $\sup_{0\ne W\le R}|u_i^{\rm low}(W)-1|\to0$, simultaneously for $i=1,2$, and
+$$
+ 0\le\operatorname{Tr}\xi_i^K
+ f\big(\kappa_*^{\rm low}(W)(Y_W^{\rm low})^*Y_W^{\rm low}\big)
+ \le e^{-n\Gamma_i^K+o(n)},
+ \tag{106.3}
+$$
+with an upper bound independent of $W$.
+
+Proof. The baseline $M_j^{\rm low}\ge I/2$ makes all inverses legitimate. The exact identities and supported order of §§99–100 apply unchanged:
+$$
+ \begin{aligned}
+ H_Q^{\rm low}&=H_1^{\rm low}+H_2^{\rm low}
+ +(\mathcal A_1^{\rm low}-\mathcal A_2^{\rm low})^*
+ \mathsf P^{\rm low}(\mathcal A_1^{\rm low}-\mathcal A_2^{\rm low}),\\
+ 0&\le L_W^{\rm low}\le H_Q^{\rm low},\qquad
+ Qf(X_{\rm low})Q|_Q=f(H_Q^{\rm low}).
+ \end{aligned}
+$$
+Since $Q\xi_i^KQ=\xi_i^K$, the exact compressed inverse trace is
+$$
+ \operatorname{Tr}\xi_i^K(I_Q+H_Q^{\rm low})^{-1}
+ =1-\epsilon_i-\operatorname{Tr}\xi_i^Kf(X_{\rm low}).
+$$
+Inverse order gives (106.2). Operator monotonicity of $f$ gives (106.3) by comparison first with $L_W^{\rm low}$ and then $H_Q^{\rm low}$; Theorem 103.1 supplies the exponent. The family of $W$ is nonempty eventually because $\operatorname{rank}Q=O(\log n)$ and $d\asymp n^2$.
+
+This includes the actual real-spin window (101.1), whenever constructed, with its quantities recomputed for the cut operators. The original coefficient bound (101.5), proved for full alternatives on linear windows, is not being transferred to these cut operators. Regardless of the cut supported coefficient's size, its signed correction cannot make either inverse trace tend to zero. This is a probe-weighted obstruction for all tail windows, not an unsigned estimate replacing $Y_W^{\rm low}$. It establishes no obstruction for the full operators in (102.4).
+
+## 107. Controlled failure on the existing physical sector
+
+**Theorem 107.1 (Tiny whole-Fock trace tails do not preserve the testing-scale probe).** Choose on every original block the ordinary thermal alternative cutoff
+$$
+ L_{j,B}=\min\{d,\lceil8\log n/g_{j,m}\rceil\}.
+ \tag{107.1}
+$$
+Let $\sigma_{j,m}^{\rm low}$ be the resulting subnormalized cut of the original $\sigma_j^{\otimes m}$, with every original scalar sector and multiplicity retained, and put
+$$
+ \Omega_B^{\rm low}=\tfrac12\sum_{j=1}^2e^{nc_j}S_j
+ e^{-g_{j,m}K_{\phi_j}}1_{\{K_{\phi_j}\le L_{j,B}\}}.
+$$
+For a common lower bound $g_0>0$ on the actual null and alternative gaps, and all sufficiently large $n$,
+$$
+ 0\le\sigma_j^{\otimes m}-\sigma_{j,m}^{\rm low},\qquad
+ \|\sigma_j^{\otimes m}-\sigma_{j,m}^{\rm low}\|_1
+ \le\frac{n^{-8}}{1-e^{-g_0}},\qquad j=1,2.
+ \tag{107.2}
+$$
+On precisely the common sector $C_m$ of (96.5), for both original nulls,
+$$
+ \begin{aligned}
+ \sum_{B\subset C_m}w_i(B)\operatorname{Tr}\xi_i f(\Omega_B/t_{iB})&\longrightarrow p_i>0,\\
+ \sum_{B\subset C_m}w_i(B)\operatorname{Tr}\xi_i f(\Omega_B^{\rm low}/t_{iB})&\longrightarrow0,\\
+ \sum_{B\subset C_m}w_i(B)\operatorname{Tr}\xi_i
+ [f(\Omega_B/t_{iB})-f(\Omega_B^{\rm low}/t_{iB})]&\longrightarrow p_i,
+ \qquad t_{iB}=R_i e^{-mI-nx}.
+ \end{aligned}
+ \tag{107.3}
+$$
+The same limits hold using the common $\tau_B=R_*e^{-mI-nx}$, $R_*=\max(R_1,R_2)$.
+
+Here the domain is exactly the positive-margin rectangle of §96. To specify it without selecting a new sector, let $r$ be the row with $A_r=\max(A_1,A_2)$, let $o$ be the other row, and put
+$$
+ \begin{gathered}
+ h_{ij}=g_jr_{ij},\quad \delta_0=h_{r1}-h_{r2},\quad
+ c_r=\max_{0\le\lambda\le1}C_r(\lambda),\quad
+ \alpha_0=h_{r1}-c_r/2,\quad G=\max_j(h_{rj}-h_{oj}),\\
+ \mathfrak m=\min\{c_r/2,G-c_r/2,\alpha_0,\alpha_0-\delta_0,
+                       \delta_0-b_-,b_+-\delta_0\}>0,\quad
+ \eta=\mathfrak m/8,\\
+ \mathcal D=\{(\delta,\alpha):|\delta-\delta_0|<\eta,
+                              |\alpha-\alpha_0|<\eta\},\\
+ \delta_m=n^{-1}\log(e^{nc_1}S_1/(e^{nc_2}S_2)),\quad
+ \alpha_{*,m}=n^{-1}\log(e^{nc_1}S_1/(R_*e^{-mI-nx})),\\
+ C_m=F_m\cap\{|\delta_m-\delta_0|<\eta,
+                     |\alpha_{*,m}-\alpha_0|<\eta\}.
+ \end{gathered}
+ \tag{107.4}
+$$
+Here $c_r$ is the geometric curvature height of §96, not an alternative budget $c_j$, and $F_m$ is its inherited typical block sector. The domain includes every sufficiently small fixed admissible $a$ of Proposition 96.1. At another fixed admissible $a$, the alternative certificate following (96.4) suffices: use $c=C_r(\lambda_0)>0$ for one fixed $\lambda_0$ in place of $c_r$ and require the displayed $\mathfrak m>0$. No conclusion is asserted when that margin fails. Throughout the closed rectangle,
+$$
+ \alpha>0,\quad\alpha-\delta>0,\quad
+ U_r(\delta)<\alpha<\min(h_{r1},\delta+h_{r2}),\quad
+ \alpha>\min(h_{o1},\delta+h_{o2})\ge U_o(\delta),
+ \tag{107.5}
+$$
+with strict uniform margins fixed before the copy limit.
+
+The positive limiting mass is the original one, $p_i=\Pr_i\{(\delta,\alpha_{i1})\in\mathcal D\}$, evaluated by (96.9). In particular its law keeps all four offsets and the full covariance:
+$$
+ \begin{gathered}
+ \alpha_{ij}=x+c_j+h_{ij}-Z_j-D_{ij},\quad
+ \delta=\alpha_{i1}-\alpha_{i2},\quad
+ Z\sim N(0,\Sigma),\quad
+ \Sigma=p_+(1-p_+)\Xi\Xi^{\mathsf T}>0,\quad
+ \Xi=\begin{pmatrix}a&0\\ka^2&b(a)\end{pmatrix},\\
+ D_{1j}=L_{1j},\qquad D_{2j}=M+L_{2j},\\
+ L_{ij}=h_{ij}+\Delta(g-g_j)A_i^2
+ +\Delta_j\left(\frac{\beta}{\beta_j^{\rm mass}}
+               -\frac{\alpha^{\rm mass}}{\alpha_j^{\rm mass}}\right)B_j^2,\\
+ \alpha^{\rm mass}=p_-^2,\quad\beta=p_+^2,\quad
+ \Delta=\alpha^{\rm mass}-\beta,\quad
+ \Delta_j=\alpha_j^{\rm mass}-\beta_j^{\rm mass}.
+ \end{gathered}
+ \tag{107.6}
+$$
+The superscript “mass” merely disambiguates the actual alternative high/low single masses of (91.3) from the relative prices. No offset is replaced by its angular part.
+
+Proof. In an alternative's own block law its normalized spin distribution is a truncated geometric distribution. Its mass above (107.1) is at most $n^{-8}/(1-e^{-g_0})$, or zero if the cutoff reaches $d$. Multiply this bound by the original alternative block weight $v_BS_j\sum_{k=0}^d e^{-g_{j,m}k}$ and sum. These weights, including all patterns and scalar sectors, sum to one; positivity makes the trace loss its trace norm. This proves (107.2) for the actual whole Fock powers.
+
+Theorem 96.2 gives $\sum_{B\subset C_m}w_i(B)\to p_i>0$. The normalized row/common price discrepancy is $o_{\Pr_i}(1)$ by the actual two-row cancellation in §96. The margins (107.5) and full-thermal Theorem 94.1 therefore give the first limit in (107.3), uniformly on compact strict-price sets under the original block laws. For the cut probe use Theorem 103.1: its exponent is positive even at these strictly positive prices. For uniformity fix any finite positive character tilt $t$. On typical geometry restrict $d/n^2$ and the scaled null-to-alternative angle magnitudes to compact intervals with positive endpoints. The physical two-mode eigenvalues stay in a faithful collar and the orbital gap has a positive limit, so each spin gap is bounded below by a fixed $g_0>0$ on every block with a spin component. The character-root expansion in (104.2) is uniform there, with its leading rate bounded below by a positive constant. The thermal window bound (104.4) adds $tL_{j,B}/n=O(\log n/n)$ uniformly. The alternative-to-alternative separation is also bounded below on this fixed-$a$ geometry. The Gram estimate (105.1) therefore bounds the cut soft probe by a fixed constant times the sum of these exponentially small null window masses, uniformly over the block prices. Compact exhaustion and the inherited block law leave only vanishing atypical null mass; each soft probe is at most one. This proves the second limit with the original $w_i(B)$. Finally $\Omega_B^{\rm low}\le\Omega_B$ and operator monotonicity of $f$ make the difference nonnegative, and subtraction gives the last limit.
+
+The original testing requirements remain separately
+$$
+ 0\le T_m\le I,\qquad
+ \operatorname{Tr}\sigma_j^{\otimes m}T_m
+ \le e^{-mI-n(x+c_j)},\qquad j=1,2.
+ \tag{107.7}
+$$
+The positive tie has $I>0$. An $O(n^{-8})$ unpriced trace error is much larger than either allowed cost. Formula (107.3) supplies an actual failure of the testing-scale probe approximation, beyond this comparison of error bounds. Feasibility for cut operators does not transfer to (107.7). The inherited unrestricted sector risk (96.6) remains $\max(p_1,p_2)$; this theorem supplies no law on the complementary sector.
+
+For comparison, the price-relative cutoff of companion Lemma 74.1 retains levels satisfying
+$$
+ \frac{e^{nc_j}S_j}{2\tau_B}e^{-g_{j,m}k}>n^{-8}.
+$$
+Its retained count is
+$$
+ N_{j,n}^{\rm rel}=\min\left\{d+1,
+ \max\left\{0,\left\lceil\frac{\log(a_{j,n}/2)+8\log n}{g_{j,m}}\right\rceil\right\}\right\},
+ \qquad \frac{N_{j,n}^{\rm rel}}n\longrightarrow\frac{\alpha_j}{g_j}>0
+ \quad(\alpha_j>0).
+ \tag{107.8}
+$$
+Those $O(n)$ alternative levels give the controlled logistic approximation (94.5). At the same prices every nonempty $o(n)$ alternative window has the vanishing law of Theorem 103.1. Thus the inexpensive logarithmic null window remains valid for zero/one limits, while ordinary thermal truncation of the alternatives cannot replace the price-relative spectrum on (96.5).
+
+## 108. Iterated small-displacement coefficient, verification and scope
+
+**Theorem 108.1 (Nonzero thermal coefficient after the fixed-$a$ limit).** On the actual calibrated chart, let $D=K_G-K_R>0$, where $K_R<K_G<0$ are the inherited physical slopes. Write $\tau_{\rm tie}>0$ for the tie constant denoted $\tau$ in §92, to distinguish it from the block threshold. The physical jets and calibration give
+$$
+ D_{\max}(a)=\Delta|K_R|a+O(a^2),\quad
+ \chi=\sqrt\gamma/D_{\max}(a),\quad
+ A_i-B_j=\chi[Da+O(a^2)],\quad
+ B_2-B_1=\chi[\tau_{\rm tie}a^2+O(a^3)].
+ \tag{108.1}
+$$
+For prices $\alpha_1(a),\alpha_2(a)>0$ finite at each fixed admissible $a$, including the rectangle (107.4), the exponents already defined after the copy limit satisfy
+$$
+ \begin{aligned}
+ \lim_{a\downarrow0}\Gamma_i(a)
+   &=(1-e^{-g})\frac{\gamma D^2}{\Delta K_R^2}>0,\\
+ \lim_{a\downarrow0}\Gamma_i^K(a)
+   &=\frac{\gamma D^2}{\Delta K_R^2},\\
+ \mu_{12}(a)
+   &=\frac{\gamma\tau_{\rm tie}^2}{\Delta K_R^2}a^2[1+O(a)].
+ \end{aligned}
+ \tag{108.2}
+$$
+
+Proof. Substitute (108.1) into $r_{ij}=\Delta(A_i-B_j)^2$ and $\mu_{12}=\Delta(B_2-B_1)^2$, then use $\gamma_i=g$ and (103.5). All four $r_{ij}$ have the same positive leading limit. Strictly positive prices have zero penalty. For other finite real prices the fixed-$a$ formulas (103.5) remain exact with their actual penalties; no small-$a$ limit for arbitrary varying penalties is assumed.
+
+The order is essential: fix $a$, take the actual copy limit, and only then let $a\downarrow0$. The auxiliary character tilt also tends to infinity only after the copy limit at that fixed $a$. Since the alternative separation exponent is $\Theta(a^2)$, orthogonality need not persist in a joint limit with bounded $na^2$, even for the two coherent columns. This append claims no arbitrary joint $a,m$ limit and no uniform extension of $L=o(n)$ to that regime.
+
+The full physical signed amplitude (102.4), a new interior certificate in $E_i(\delta)<\alpha_{i1}<U_i(\delta)$, equality on $U_i$, and the complete central spectral law remain unresolved. Theorem 106.1 concerns the explicitly cut alternatives only. The next route must retain the price-relative $O(n)$ actual alternative spectrum and estimate its signed resolved amplitudes or their null-weighted inverse trace. Large supported coefficients alone do not supply that estimate.
+
+The physical construction, calibration, offsets, Gaussian law, Fock decomposition, shell/geometric bounds and sector (96.5) are inherited with the attribution of §§97 and 102 and companion §§36–40, 54, 58–60 and 73–85. The finite character is the standard two-dimensional symmetric-power calculus already used in §86 and companion §§58 and 65; the common-Gram comparison is the algebra of companion Theorem 80.1, here used at multiplicative exponential accuracy. The contribution relative to those sources is the exact full-thermal and retained-null two-price exponents for every nonempty sublinear actual alternative window, their uniform signed-Schur inverse obstruction, and the controlled whole-Fock failure (107.2)–(107.3) on the existing sector. No worldwide priority claim is made for the character or Schur algebra.
+
+This append is prepared from `crossdomain-dec07-round20/jacobi/proof.txt` and its terminal replay. The standalone replay was rerun in the terminal, without invoking its file-writing main function; all character, finite-window, genuine prefix Fock and high-precision scaling checks passed. The independent tensor-character error was $5.414369649200799\times10^{-16}$; the generic and genuine-prefix signed-Schur errors were respectively $1.6068229788635206\times10^{-15}$ and $4.440933987791942\times10^{-15}$. The genuine finite common projection has the two actual whole-model costs $0.012620170305604118$ and $0.012619776160490380$, below their separate bounds $0.022008576528948973$ and $0.032216649923458500$. The scaling replay includes a negative price and distinguishes the two rare-event rates; its five sizes reach $n=32768$, with maximum final displayed soft-rate error $0.0011597988604320787$. These are rounded numerical checks, not interval certificates or proofs of the asymptotic quantifiers. The finite prefix experiment is genuine Gibbs/Petz physics but is not a numerical certificate for the calibrated inverse chart; the scaling examples use illustrative axes. The proofs above are analytic. No Lean/build, network, Pro, extra worker or repository mutation was used for this delivery. All Git source reads set `GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`.
+
+Immutable append base: Theory `3a44535509d3b7ad2d0be56b0c04f4940c7d7b47`, `docs/develop/theory/JACOBI_KMS_ADAPTIVE_SPIN_SHELLS.md`, SHA-256 `43940bb722478ecf6b3b2cc195d9736ada37cb538a3fd77dd650f4c691ca6155`. Insert §§103–108 after §102 at this fixed source's terminal append anchor, preserving all preceding source bytes and retaining exactly one terminal anchor below this append. The companion at the same Theory commit has SHA-256 `944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077`.
+
+## 追加锚（本行以下为增补区）

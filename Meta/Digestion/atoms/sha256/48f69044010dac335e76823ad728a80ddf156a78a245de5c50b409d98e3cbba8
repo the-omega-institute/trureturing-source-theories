@@ -1,0 +1,17 @@
+**Lemma 104.2 (Every sublinear pair has the coherent overlap rate).** Let $P_\theta^H$ and $P_\phi^L$ retain levels $0$ through $H=o(n)$ and $L=o(n)$, respectively. If $\sqrt n(\theta-\phi)\to D\ne0$, then both
+$$
+ -\frac1n\log\|P_\theta^H P_\phi^L\|^2\longrightarrow\Delta D^2,
+ \qquad
+ -\frac1n\log\operatorname{Tr}P_\theta^H P_\phi^L\longrightarrow\Delta D^2.
+ \tag{104.3}
+$$
+In particular, $\eta_n:=\|P_1P_2\|=e^{-n\mu_{12}/2+o(n)}$, where $\mu_{12}=\Delta(B_2-B_1)^2>0$.
+
+Proof. For each fixed $t>0$, $P_\theta^H\le e^{tH}e^{-tK_\theta}$ and $P_\phi^L\le e^{tL}e^{-tK_\phi}$. Applying positivity of the trace pairing separately in the two arguments gives
+$$
+ \|P_\theta^H P_\phi^L\|^2\le\operatorname{Tr}P_\theta^H P_\phi^L
+ \le e^{t(H+L)}\operatorname{Tr}e^{-tK_\theta}e^{-tK_\phi}.
+ \tag{104.4}
+$$
+The squared overlap of the two level-zero vectors is $\cos^{2d}(\theta-\phi)$ and is a lower bound for both quantities. Since $c(t,t)=\tanh(t/2)$, (104.2) proves (104.3) by first taking $n\to\infty$ at fixed $t$, then $t\to\infty$. No requirement such as $L\log n=o(n)$ has been imposed.
+

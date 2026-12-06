@@ -1,0 +1,57 @@
+**Theorem 106.1 (Uniform signed inverse statement for cut alternatives).** Keep the same common $Q$ of §98, namely the span of both logarithmic null windows (104.7), and $R=I-Q$. Construct all Schur quantities from $\mathcal B_j^{\rm low}$, retaining their signed difference. Explicitly, on their indicated ranges set
+$$
+ \begin{aligned}
+ M_j^{\rm low}&=(I+\mathcal B_j^{\rm low})/2,&
+ D_j^{\rm low}&=RM_j^{\rm low}R|_R,\\
+ Z_j^{\rm low}&=RM_j^{\rm low}Q,&
+ \mathcal A_j^{\rm low}&=(D_j^{\rm low})^{-1}Z_j^{\rm low},\\
+ H_j^{\rm low}&=QM_j^{\rm low}Q-(Z_j^{\rm low})^*(D_j^{\rm low})^{-1}Z_j^{\rm low}-I_Q/2,&
+ \mathsf P^{\rm low}&=((D_1^{\rm low})^{-1}+(D_2^{\rm low})^{-1})^{-1},\\
+ H_Q^{\rm low}&=[Q(I+X_{\rm low})^{-1}Q|_Q]^{-1}-I_Q.
+ \end{aligned}
+$$
+For each nonzero orthogonal projection $W\le R$, including any $n$-dependent choice, define
+$$
+ \begin{aligned}
+ \kappa_*^{\rm low}(W)&=\|W[(D_1^{\rm low})^{-1}+(D_2^{\rm low})^{-1}]W|_W\|^{-1},\\
+ Y_W^{\rm low}&=W(\mathcal A_1^{\rm low}-\mathcal A_2^{\rm low}),\\
+ L_W^{\rm low}&=H_1^{\rm low}+H_2^{\rm low}
+       +\kappa_*^{\rm low}(W)(Y_W^{\rm low})^*Y_W^{\rm low},\\
+ u_i^{\rm low}(W)&=\operatorname{Tr}\xi_i^K(I_Q+L_W^{\rm low})^{-1}.
+ \end{aligned}
+ \tag{106.1}
+$$
+Then the following finite bound is uniform over all such $W$:
+$$
+ 1-\epsilon_i-\operatorname{Tr}\xi_i^K f(X_{\rm low})
+ \le u_i^{\rm low}(W)\le1-\epsilon_i.
+ \tag{106.2}
+$$
+Consequently $\sup_{0\ne W\le R}|u_i^{\rm low}(W)-1|\to0$, simultaneously for $i=1,2$, and
+$$
+ 0\le\operatorname{Tr}\xi_i^K
+ f\big(\kappa_*^{\rm low}(W)(Y_W^{\rm low})^*Y_W^{\rm low}\big)
+ \le e^{-n\Gamma_i^K+o(n)},
+ \tag{106.3}
+$$
+with an upper bound independent of $W$.
+
+Proof. The baseline $M_j^{\rm low}\ge I/2$ makes all inverses legitimate. The exact identities and supported order of §§99–100 apply unchanged:
+$$
+ \begin{aligned}
+ H_Q^{\rm low}&=H_1^{\rm low}+H_2^{\rm low}
+ +(\mathcal A_1^{\rm low}-\mathcal A_2^{\rm low})^*
+ \mathsf P^{\rm low}(\mathcal A_1^{\rm low}-\mathcal A_2^{\rm low}),\\
+ 0&\le L_W^{\rm low}\le H_Q^{\rm low},\qquad
+ Qf(X_{\rm low})Q|_Q=f(H_Q^{\rm low}).
+ \end{aligned}
+$$
+Since $Q\xi_i^KQ=\xi_i^K$, the exact compressed inverse trace is
+$$
+ \operatorname{Tr}\xi_i^K(I_Q+H_Q^{\rm low})^{-1}
+ =1-\epsilon_i-\operatorname{Tr}\xi_i^Kf(X_{\rm low}).
+$$
+Inverse order gives (106.2). Operator monotonicity of $f$ gives (106.3) by comparison first with $L_W^{\rm low}$ and then $H_Q^{\rm low}$; Theorem 103.1 supplies the exponent. The family of $W$ is nonempty eventually because $\operatorname{rank}Q=O(\log n)$ and $d\asymp n^2$.
+
+This includes the actual real-spin window (101.1), whenever constructed, with its quantities recomputed for the cut operators. The original coefficient bound (101.5), proved for full alternatives on linear windows, is not being transferred to these cut operators. Regardless of the cut supported coefficient's size, its signed correction cannot make either inverse trace tend to zero. This is a probe-weighted obstruction for all tail windows, not an unsigned estimate replacing $Y_W^{\rm low}$. It establishes no obstruction for the full operators in (102.4).
+

@@ -1,0 +1,41 @@
+**Lemma 104.3 (Full and retained thermal window rates).** In (103.2)–(103.4),
+$$
+ \operatorname{Tr}\xi_iP_j=e^{-n(1-e^{-\gamma_i})r_{ij}+o(n)},\qquad
+ \operatorname{Tr}\xi_i^KP_j=e^{-nr_{ij}+o(n)}.
+ \tag{104.5}
+$$
+
+Proof. The alternative coherent vector gives the finite lower bound
+$$
+ \operatorname{Tr}\xi_iP_j\ge
+ Z_i^{-1}[1-(1-e^{-g^\rho_{i,m}})\sin^2(\theta_i-\phi_j)]^d.
+$$
+For every fixed $t>0$ the upper bound is
+$$
+ \operatorname{Tr}\xi_iP_j\le
+ \frac{e^{tL_{j,n}}}{Z_i}
+ \operatorname{Tr}e^{-g^\rho_{i,m}K_{\theta_i}}e^{-tK_{\phi_j}}.
+ \tag{104.6}
+$$
+The normalizer $Z_i$ lies between one and a fixed geometric sum. Lemma 104.1, followed by $t\to\infty$ after $n\to\infty$, squeezes the exponent to $(1-e^{-\gamma_i})r_{ij}$. This is a two-sided proof for the complete thermal null; the coherent vector supplies only its lower bound.
+
+For clarity, choose a common positive lower gap bound $g_0$ and write
+$$
+ H_{i,n}=\min\{d,\lceil8\log n/g^\rho_{i,m}\rceil\},\qquad
+ \xi_i^K=Z_i^{-1}\sum_{k=0}^{H_{i,n}}e^{-g^\rho_{i,m}k}|i,k\rangle\langle i,k|,
+ \quad \epsilon_i=1-\operatorname{Tr}\xi_i^K\le\frac{n^{-8}}{1-e^{-g_0}}.
+ \tag{104.7}
+$$
+If $P_i^\rho$ is its support projection, then
+$$
+ Z_i^{-1}\cos^{2d}(\theta_i-\phi_j)
+ \le\operatorname{Tr}\xi_i^KP_j\le\operatorname{Tr}P_i^\rho P_j.
+$$
+Lemma 104.2 proves the second exponent in (104.5). In particular the omitted positive null tail has
+$$
+ \operatorname{Tr}(\xi_i-\xi_i^K)P_j
+ =e^{-n(1-e^{-\gamma_i})r_{ij}+o(n)}.
+ \tag{104.8}
+$$
+Its total mass is only $O(n^{-8})$, but its contribution dominates this exponentially rare event. This is consistent with the absolute-error transfer (98.3).
+

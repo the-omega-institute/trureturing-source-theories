@@ -1,0 +1,104 @@
+**Theorem 107.1 (Tiny whole-Fock trace tails do not preserve the testing-scale probe).** Choose on every original block the ordinary thermal alternative cutoff
+$$
+ L_{j,B}=\min\{d,\lceil8\log n/g_{j,m}\rceil\}.
+ \tag{107.1}
+$$
+Let $\sigma_{j,m}^{\rm low}$ be the resulting subnormalized cut of the original $\sigma_j^{\otimes m}$, with every original scalar sector and multiplicity retained, and put
+$$
+ \Omega_B^{\rm low}=\tfrac12\sum_{j=1}^2e^{nc_j}S_j
+ e^{-g_{j,m}K_{\phi_j}}1_{\{K_{\phi_j}\le L_{j,B}\}}.
+$$
+For a common lower bound $g_0>0$ on the actual null and alternative gaps, and all sufficiently large $n$,
+$$
+ 0\le\sigma_j^{\otimes m}-\sigma_{j,m}^{\rm low},\qquad
+ \|\sigma_j^{\otimes m}-\sigma_{j,m}^{\rm low}\|_1
+ \le\frac{n^{-8}}{1-e^{-g_0}},\qquad j=1,2.
+ \tag{107.2}
+$$
+On precisely the common sector $C_m$ of (96.5), for both original nulls,
+$$
+ \begin{aligned}
+ \sum_{B\subset C_m}w_i(B)\operatorname{Tr}\xi_i f(\Omega_B/t_{iB})&\longrightarrow p_i>0,\\
+ \sum_{B\subset C_m}w_i(B)\operatorname{Tr}\xi_i f(\Omega_B^{\rm low}/t_{iB})&\longrightarrow0,\\
+ \sum_{B\subset C_m}w_i(B)\operatorname{Tr}\xi_i
+ [f(\Omega_B/t_{iB})-f(\Omega_B^{\rm low}/t_{iB})]&\longrightarrow p_i,
+ \qquad t_{iB}=R_i e^{-mI-nx}.
+ \end{aligned}
+ \tag{107.3}
+$$
+The same limits hold using the common $\tau_B=R_*e^{-mI-nx}$, $R_*=\max(R_1,R_2)$.
+
+Here the domain is exactly the positive-margin rectangle of §96. To specify it without selecting a new sector, let $r$ be the row with $A_r=\max(A_1,A_2)$, let $o$ be the other row, and put
+$$
+ \begin{gathered}
+ h_{ij}=g_jr_{ij},\quad \delta_0=h_{r1}-h_{r2},\quad
+ c_r=\max_{0\le\lambda\le1}C_r(\lambda),\quad
+ \alpha_0=h_{r1}-c_r/2,\quad G=\max_j(h_{rj}-h_{oj}),\\
+ \mathfrak m=\min\{c_r/2,G-c_r/2,\alpha_0,\alpha_0-\delta_0,
+                       \delta_0-b_-,b_+-\delta_0\}>0,\quad
+ \eta=\mathfrak m/8,\\
+ \mathcal D=\{(\delta,\alpha):|\delta-\delta_0|<\eta,
+                              |\alpha-\alpha_0|<\eta\},\\
+ \delta_m=n^{-1}\log(e^{nc_1}S_1/(e^{nc_2}S_2)),\quad
+ \alpha_{*,m}=n^{-1}\log(e^{nc_1}S_1/(R_*e^{-mI-nx})),\\
+ C_m=F_m\cap\{|\delta_m-\delta_0|<\eta,
+                     |\alpha_{*,m}-\alpha_0|<\eta\}.
+ \end{gathered}
+ \tag{107.4}
+$$
+Here $c_r$ is the geometric curvature height of §96, not an alternative budget $c_j$, and $F_m$ is its inherited typical block sector. The domain includes every sufficiently small fixed admissible $a$ of Proposition 96.1. At another fixed admissible $a$, the alternative certificate following (96.4) suffices: use $c=C_r(\lambda_0)>0$ for one fixed $\lambda_0$ in place of $c_r$ and require the displayed $\mathfrak m>0$. No conclusion is asserted when that margin fails. Throughout the closed rectangle,
+$$
+ \alpha>0,\quad\alpha-\delta>0,\quad
+ U_r(\delta)<\alpha<\min(h_{r1},\delta+h_{r2}),\quad
+ \alpha>\min(h_{o1},\delta+h_{o2})\ge U_o(\delta),
+ \tag{107.5}
+$$
+with strict uniform margins fixed before the copy limit.
+
+The positive limiting mass is the original one, $p_i=\Pr_i\{(\delta,\alpha_{i1})\in\mathcal D\}$, evaluated by (96.9). In particular its law keeps all four offsets and the full covariance:
+$$
+ \begin{gathered}
+ \alpha_{ij}=x+c_j+h_{ij}-Z_j-D_{ij},\quad
+ \delta=\alpha_{i1}-\alpha_{i2},\quad
+ Z\sim N(0,\Sigma),\quad
+ \Sigma=p_+(1-p_+)\Xi\Xi^{\mathsf T}>0,\quad
+ \Xi=\begin{pmatrix}a&0\\ka^2&b(a)\end{pmatrix},\\
+ D_{1j}=L_{1j},\qquad D_{2j}=M+L_{2j},\\
+ L_{ij}=h_{ij}+\Delta(g-g_j)A_i^2
+ +\Delta_j\left(\frac{\beta}{\beta_j^{\rm mass}}
+               -\frac{\alpha^{\rm mass}}{\alpha_j^{\rm mass}}\right)B_j^2,\\
+ \alpha^{\rm mass}=p_-^2,\quad\beta=p_+^2,\quad
+ \Delta=\alpha^{\rm mass}-\beta,\quad
+ \Delta_j=\alpha_j^{\rm mass}-\beta_j^{\rm mass}.
+ \end{gathered}
+ \tag{107.6}
+$$
+The superscript “mass” merely disambiguates the actual alternative high/low single masses of (91.3) from the relative prices. No offset is replaced by its angular part.
+
+Proof. In an alternative's own block law its normalized spin distribution is a truncated geometric distribution. Its mass above (107.1) is at most $n^{-8}/(1-e^{-g_0})$, or zero if the cutoff reaches $d$. Multiply this bound by the original alternative block weight $v_BS_j\sum_{k=0}^d e^{-g_{j,m}k}$ and sum. These weights, including all patterns and scalar sectors, sum to one; positivity makes the trace loss its trace norm. This proves (107.2) for the actual whole Fock powers.
+
+Theorem 96.2 gives $\sum_{B\subset C_m}w_i(B)\to p_i>0$. The normalized row/common price discrepancy is $o_{\Pr_i}(1)$ by the actual two-row cancellation in §96. The margins (107.5) and full-thermal Theorem 94.1 therefore give the first limit in (107.3), uniformly on compact strict-price sets under the original block laws. For the cut probe use Theorem 103.1: its exponent is positive even at these strictly positive prices. For uniformity fix any finite positive character tilt $t$. On typical geometry restrict $d/n^2$ and the scaled null-to-alternative angle magnitudes to compact intervals with positive endpoints. The physical two-mode eigenvalues stay in a faithful collar and the orbital gap has a positive limit, so each spin gap is bounded below by a fixed $g_0>0$ on every block with a spin component. The character-root expansion in (104.2) is uniform there, with its leading rate bounded below by a positive constant. The thermal window bound (104.4) adds $tL_{j,B}/n=O(\log n/n)$ uniformly. The alternative-to-alternative separation is also bounded below on this fixed-$a$ geometry. The Gram estimate (105.1) therefore bounds the cut soft probe by a fixed constant times the sum of these exponentially small null window masses, uniformly over the block prices. Compact exhaustion and the inherited block law leave only vanishing atypical null mass; each soft probe is at most one. This proves the second limit with the original $w_i(B)$. Finally $\Omega_B^{\rm low}\le\Omega_B$ and operator monotonicity of $f$ make the difference nonnegative, and subtraction gives the last limit.
+
+The original testing requirements remain separately
+$$
+ 0\le T_m\le I,\qquad
+ \operatorname{Tr}\sigma_j^{\otimes m}T_m
+ \le e^{-mI-n(x+c_j)},\qquad j=1,2.
+ \tag{107.7}
+$$
+The positive tie has $I>0$. An $O(n^{-8})$ unpriced trace error is much larger than either allowed cost. Formula (107.3) supplies an actual failure of the testing-scale probe approximation, beyond this comparison of error bounds. Feasibility for cut operators does not transfer to (107.7). The inherited unrestricted sector risk (96.6) remains $\max(p_1,p_2)$; this theorem supplies no law on the complementary sector.
+
+For comparison, the price-relative cutoff of companion Lemma 74.1 retains levels satisfying
+$$
+ \frac{e^{nc_j}S_j}{2\tau_B}e^{-g_{j,m}k}>n^{-8}.
+$$
+Its retained count is
+$$
+ N_{j,n}^{\rm rel}=\min\left\{d+1,
+ \max\left\{0,\left\lceil\frac{\log(a_{j,n}/2)+8\log n}{g_{j,m}}\right\rceil\right\}\right\},
+ \qquad \frac{N_{j,n}^{\rm rel}}n\longrightarrow\frac{\alpha_j}{g_j}>0
+ \quad(\alpha_j>0).
+ \tag{107.8}
+$$
+Those $O(n)$ alternative levels give the controlled logistic approximation (94.5). At the same prices every nonempty $o(n)$ alternative window has the vanishing law of Theorem 103.1. Thus the inexpensive logarithmic null window remains valid for zero/one limits, while ordinary thermal truncation of the alternatives cannot replace the price-relative spectrum on (96.5).
+

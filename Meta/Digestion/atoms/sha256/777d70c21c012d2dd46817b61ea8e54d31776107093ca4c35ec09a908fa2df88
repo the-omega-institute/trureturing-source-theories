@@ -1,0 +1,33 @@
+**Theorem 108.1 (Nonzero thermal coefficient after the fixed-$a$ limit).** On the actual calibrated chart, let $D=K_G-K_R>0$, where $K_R<K_G<0$ are the inherited physical slopes. Write $\tau_{\rm tie}>0$ for the tie constant denoted $\tau$ in §92, to distinguish it from the block threshold. The physical jets and calibration give
+$$
+ D_{\max}(a)=\Delta|K_R|a+O(a^2),\quad
+ \chi=\sqrt\gamma/D_{\max}(a),\quad
+ A_i-B_j=\chi[Da+O(a^2)],\quad
+ B_2-B_1=\chi[\tau_{\rm tie}a^2+O(a^3)].
+ \tag{108.1}
+$$
+For prices $\alpha_1(a),\alpha_2(a)>0$ finite at each fixed admissible $a$, including the rectangle (107.4), the exponents already defined after the copy limit satisfy
+$$
+ \begin{aligned}
+ \lim_{a\downarrow0}\Gamma_i(a)
+   &=(1-e^{-g})\frac{\gamma D^2}{\Delta K_R^2}>0,\\
+ \lim_{a\downarrow0}\Gamma_i^K(a)
+   &=\frac{\gamma D^2}{\Delta K_R^2},\\
+ \mu_{12}(a)
+   &=\frac{\gamma\tau_{\rm tie}^2}{\Delta K_R^2}a^2[1+O(a)].
+ \end{aligned}
+ \tag{108.2}
+$$
+
+Proof. Substitute (108.1) into $r_{ij}=\Delta(A_i-B_j)^2$ and $\mu_{12}=\Delta(B_2-B_1)^2$, then use $\gamma_i=g$ and (103.5). All four $r_{ij}$ have the same positive leading limit. Strictly positive prices have zero penalty. For other finite real prices the fixed-$a$ formulas (103.5) remain exact with their actual penalties; no small-$a$ limit for arbitrary varying penalties is assumed.
+
+The order is essential: fix $a$, take the actual copy limit, and only then let $a\downarrow0$. The auxiliary character tilt also tends to infinity only after the copy limit at that fixed $a$. Since the alternative separation exponent is $\Theta(a^2)$, orthogonality need not persist in a joint limit with bounded $na^2$, even for the two coherent columns. This append claims no arbitrary joint $a,m$ limit and no uniform extension of $L=o(n)$ to that regime.
+
+The full physical signed amplitude (102.4), a new interior certificate in $E_i(\delta)<\alpha_{i1}<U_i(\delta)$, equality on $U_i$, and the complete central spectral law remain unresolved. Theorem 106.1 concerns the explicitly cut alternatives only. The next route must retain the price-relative $O(n)$ actual alternative spectrum and estimate its signed resolved amplitudes or their null-weighted inverse trace. Large supported coefficients alone do not supply that estimate.
+
+The physical construction, calibration, offsets, Gaussian law, Fock decomposition, shell/geometric bounds and sector (96.5) are inherited with the attribution of §§97 and 102 and companion §§36–40, 54, 58–60 and 73–85. The finite character is the standard two-dimensional symmetric-power calculus already used in §86 and companion §§58 and 65; the common-Gram comparison is the algebra of companion Theorem 80.1, here used at multiplicative exponential accuracy. The contribution relative to those sources is the exact full-thermal and retained-null two-price exponents for every nonempty sublinear actual alternative window, their uniform signed-Schur inverse obstruction, and the controlled whole-Fock failure (107.2)–(107.3) on the existing sector. No worldwide priority claim is made for the character or Schur algebra.
+
+This append is prepared from `crossdomain-dec07-round20/jacobi/proof.txt` and its terminal replay. The standalone replay was rerun in the terminal, without invoking its file-writing main function; all character, finite-window, genuine prefix Fock and high-precision scaling checks passed. The independent tensor-character error was $5.414369649200799\times10^{-16}$; the generic and genuine-prefix signed-Schur errors were respectively $1.6068229788635206\times10^{-15}$ and $4.440933987791942\times10^{-15}$. The genuine finite common projection has the two actual whole-model costs $0.012620170305604118$ and $0.012619776160490380$, below their separate bounds $0.022008576528948973$ and $0.032216649923458500$. The scaling replay includes a negative price and distinguishes the two rare-event rates; its five sizes reach $n=32768$, with maximum final displayed soft-rate error $0.0011597988604320787$. These are rounded numerical checks, not interval certificates or proofs of the asymptotic quantifiers. The finite prefix experiment is genuine Gibbs/Petz physics but is not a numerical certificate for the calibrated inverse chart; the scaling examples use illustrative axes. The proofs above are analytic. No Lean/build, network, Pro, extra worker or repository mutation was used for this delivery. All Git source reads set `GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`.
+
+Immutable append base: Theory `3a44535509d3b7ad2d0be56b0c04f4940c7d7b47`, `docs/develop/theory/JACOBI_KMS_ADAPTIVE_SPIN_SHELLS.md`, SHA-256 `43940bb722478ecf6b3b2cc195d9736ada37cb538a3fd77dd650f4c691ca6155`. Insert §§103–108 after §102 at this fixed source's terminal append anchor, preserving all preceding source bytes and retaining exactly one terminal anchor below this append. The companion at the same Theory commit has SHA-256 `944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077`.
+

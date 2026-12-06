@@ -1,0 +1,18 @@
+**Theorem 103.1 (Exact two-price sublinear-window law).** Under (103.1)–(103.4), for each $i=1,2$, set $r_{ij}=\Delta(A_i-B_j)^2>0$ and
+$$
+ \Gamma_i=\min_{j=1,2}\{(1-e^{-\gamma_i})r_{ij}+(-\alpha_j)_+\},\qquad
+ \Gamma_i^K=\min_{j=1,2}\{r_{ij}+(-\alpha_j)_+\},\qquad
+ z_+=\max(z,0).
+ \tag{103.5}
+$$
+For the logarithmically retained, subnormalized null $\xi_i^K$ of (98.2),
+$$
+ \begin{aligned}
+ \operatorname{Tr}\xi_i f(X_{\rm low})&=e^{-n\Gamma_i+o(n)},&
+ \operatorname{Tr}\xi_i^K f(X_{\rm low})&=e^{-n\Gamma_i^K+o(n)},\\
+ \operatorname{Tr}\xi_i(I+X_{\rm low})^{-1}&=1-e^{-n\Gamma_i+o(n)}.
+ \end{aligned}
+ \tag{103.6}
+$$
+The domain here is every finite real pair $(\alpha_1,\alpha_2)$, including zero and negative prices, and every nonempty sublinear pair of actual spectral windows. In particular $\Gamma_i>0$ and $\Gamma_i^K>\Gamma_i$. Thus logarithmic null truncation preserves the zero limit but changes its exponential rate. The proof occupies §§104–105.
+
