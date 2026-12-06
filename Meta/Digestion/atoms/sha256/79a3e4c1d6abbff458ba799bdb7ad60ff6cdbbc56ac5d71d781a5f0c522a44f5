@@ -1,0 +1,33 @@
+**Lemma 2.2 (the actual measured operators).** Define $g_h=w_h^r g_E$. Its volume is exactly $|B|$. Its Helmholtz equation in Euclidean divergence coordinates and its conjugate equation are
+
+$$
+\begin{gathered}
+-\operatorname{div}(w_h^2\nabla a)-\nu w_h^\ell a=0,\qquad v=w_ha,\\
+(-\Delta-\nu+q_{\nu,h})v=0,\qquad
+q_{\nu,h}=(\lambda_0-\nu)(w_h^r-1).
+\end{gathered}
+\tag{2.4}
+$$
+
+For input supported in $D$ and output tested in $N$, both the scalar unit-normal output paired against fixed $dS$ and the physical flux-density output equal the Euclidean Schrödinger DN pairing for (2.4). At $\nu=\lambda_0$ the whole cross map is independent of $h$, exactly.
+
+Proof. The metric volume density is $w_h^\ell$ and its conductivity density is $w_h^2$, giving the first equation. Expanding $\operatorname{div}(w_h^2\nabla(v/w_h))=w_h\Delta v-v\Delta w_h$ and using (2.2) gives the second. The physical unit normal is $w_h^{-2/(n-2)}\nu$ and surface density is $w_h^{2(n-1)/(n-2)}dS$. Consequently the two outputs are, respectively,
+
+$$
+w_h^{-n/(n-2)}[\Lambda_{q_{\nu,h}}(\nu)(w_hf)-f\partial_\nu w_h],\qquad
+[w_h\Lambda_{q_{\nu,h}}(\nu)(w_hf)-w_hf\partial_\nu w_h]dS.
+\tag{2.5}
+$$
+
+Here $w_h=1$ on both measured patches and $f=0$ on the output patch, so all factors and local correction terms reduce as claimed. The massive weak pairing is $\int_B(w_h^2\nabla a\cdot\nabla V-\nu w_h^\ell aV)dx$; the mass term is essential. At $\lambda_0$, $q_{\lambda_0,h}=0$. This is a tied conductivity/mass family at positive frequency, not a scalar conductivity model with a separately fixed known mass. ∎
+
+For later losses, $h$ is a physical function of the unknown boundary trace:
+
+$$
+h=P_0(\eta_h-1),\qquad
+P_0a=a-\chi_R\frac{\int_\Sigma a\,dS}{\int_\Sigma\chi_RdS}.
+\tag{2.6}
+$$
+
+This is a bounded $L^2$ projection. The pointwise power $\eta\mapsto\eta^r$ is uniformly bi-Lipschitz on $[1/2,3/2]$.
+

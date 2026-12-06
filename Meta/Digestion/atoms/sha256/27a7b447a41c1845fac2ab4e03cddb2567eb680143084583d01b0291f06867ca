@@ -1,0 +1,19 @@
+## 8. Repairing the fixed probe and its energy Gram
+
+CAP §87 uses an $L^2$ normalized constant input on $D$, extended by zero. It has a nonzero jump at the cap edge and is not in ambient $H^{1/2}(\Sigma)$. In an edge chart its critical seminorm bounds below a constant times $\int_0^a\int_0^a(s+t)^{-2}dsdt=\infty$. Thus its Gram cannot be reused unchanged under (7.2).
+
+Fix instead a finite real smooth physical source family $h_1,\ldots,h_m$ from CAP §86 with zero means and weighted normalization $\int_{\omega>0}|\sum_j\theta_jh_j|^2/\omega\,dS=\|\theta\|^2$. Here $\omega$ is its source window weight, not a conformal factor. Fix an actual nonzero detuning from §87 for which its raw derivative has full rank; for instance take $C_0|t|<\min_j\sqrt{\lambda_j}$ there. Frequencies and the finite family stay fixed in all limits below.
+
+Approximate the original first factor in $L^2(D)$ by real $C_c^\infty(D)$ inputs, and its finitely many left singular vectors by real mean-zero $C_c^\infty(N)$ tests. Mean-zero correction uses one fixed interior bump. The derivative cross kernels are smooth off the diagonal, so the finite derivative matrix converges to a full-rank matrix. Choose the approximation once sufficiently accurate to retain rank. Normalize the input in $H_D$ and the tests in $H_N$; finite nonzero normalizations retain rank. These costs can depend on the family and detuning, and no uniform moving-family cost is asserted.
+
+Let $f_0$ be that fixed unit-energy input and let $H\subset H_N$ be the closed mean-zero subspace. For small coefficients $\theta$, put $h_\theta=\sum_j\theta_jh_j$ and use the same exact-volume branch. Define the real $H$ valued nonlinear map by Riesz representation:
+
+$$
+\langle F(\theta),g\rangle_H
+=\langle[\Lambda_{\mu,h_\theta}-\Lambda_{\mu,0}]f_0,g\rangle,
+\qquad A=DF(0),\quad D=A^*A>0.
+\tag{8.1}
+$$
+
+Smooth implicit and resolvent dependence make $F$ at least $C^2$ on a fixed neighborhood. The retained finite matrix rank proves $D>0$. This is the raw energy Gram for this input, frequency, and output Hilbert norm. If a known scalar $\alpha$ rescales observations, then $D$ becomes $\alpha^2D$ and noise becomes $|\alpha|\sigma$; the risk constant below is invariant under this simultaneous change.
+

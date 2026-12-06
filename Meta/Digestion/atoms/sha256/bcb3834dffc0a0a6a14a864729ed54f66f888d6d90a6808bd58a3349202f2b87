@@ -1,0 +1,37 @@
+**Lemma 6.1 (uniform separated kernel Sobolev bound).** Let $q$ range over the real potentials in (2.4) with their common $H^{t_s}$ bound and common Dirichlet inverse bound. Choose fixed real cutoffs $\zeta_D,\zeta_N$ supported in $D_+,N_+$ and equal to one on the closures of $D,N$. The kernel of $T_q=\zeta_N\Lambda_q(\nu)\zeta_D$ has a uniform $H^\epsilon(\Sigma\times\Sigma)$ norm for some $\epsilon>0$; one can use $\epsilon=1/4$.
+
+Proof. The uniform spectral gap and ordinary Dirichlet regularity give
+$R_q=(-\Delta-\nu+q)^{-1}:L^2(B)\to H^2(B)\cap H^1_0(B)$
+with a uniform operator norm. The normal trace $\partial_\nu R_q$
+then maps $L^2(B)$ boundedly into $H^{1/2}(\Sigma)$. Green's identity
+$\langle P_q f,\phi\rangle=-\langle f,\partial_\nu R_q\phi\rangle$
+extends the Poisson solution boundedly from $H^{-1/2}(\Sigma)$ to
+$L^2(B)$ by transposition, with the same uniformity.
+
+For smooth inputs supported in $D_+$, the Poisson solution has zero
+Dirichlet trace on a boundary neighborhood of $\operatorname{supp}\zeta_N$.
+On successively smaller fixed collars there, ordinary local Dirichlet
+regularity for $-\Delta v=(\nu-q)v$ bootstraps its initial $L^2$
+bound to $H^{s+3/2}$. In detail, choose a finite chain of nested collars
+whose closures remain separated from $D_+$. At a known order $a\ge0$,
+Sobolev multiplication by $q\in H^{t_s}$ is bounded on $H^a$ for
+$a\le t_s=s+1/2$. The interior and homogeneous Dirichlet estimates on
+the next smaller collar give order $a+2$, with a bound by the order-$a$
+source and the preceding solution norm. Starting at $a=0$, use integer
+steps and, at the last step, any necessary smaller fractional order
+$a\le s-1/2$. This gives the stated order and bound with finitely many
+fixed constants. The normal trace lies in $H^s$ on the smaller collar.
+Multiplying by the cutoffs extends $T_q:L^2(\Sigma)\to H^s(\Sigma)$
+with a uniform bound, first on smooth inputs and then by density.
+Real symmetry gives the same bound for $T_q^*$ with the collars swapped.
+
+Let $0<\epsilon<s-d/2$, for instance $\epsilon=1/4$. The embedding
+$H^s(\Sigma)\hookrightarrow H^\epsilon(\Sigma)$ is Hilbert–Schmidt,
+since degree-$l$ spherical harmonics have multiplicity
+$O((1+l)^{d-1})$ and $\sum_l (1+l)^{d-1-2(s-\epsilon)}<\infty$.
+Consequently $T_q$ and $T_q^*$ are uniformly Hilbert–Schmidt into
+$H^\epsilon$. In the physical product harmonic basis this bounds
+both the output and the input weighted sums of squared kernel
+coefficients. The sum of their weights is comparable to the joint
+$H^\epsilon(\Sigma\times\Sigma)$ weight, which proves the lemma. ∎
+

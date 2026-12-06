@@ -1,0 +1,26 @@
+**Corollary 9.2 (local deterministic modulus and actual boundary loss).** If $s_*$ is the least singular value of $A$, then on the radius-$\rho$ ball
+
+$$
+(s_*-C\rho)\|\theta-\theta'\|
+\leq\|F(\theta)-F(\theta')\|_H
+\leq(\|A\|+C\rho)\|\theta-\theta'\|.
+\tag{9.7}
+$$
+
+The limiting worst local inverse Lipschitz constant is $1/s_*$. For squared $L^2$ loss in the actual boundary trace, let $W_{ij}=\int_\Sigma h_ih_jdS$ and $D_b=W^{-1/2}DW^{-1/2}$. The local minimax risk is
+
+$$
+\frac{\sigma^2}{E}(\operatorname{tr}D_b^{-1/2})^2(1+o(1)).
+\tag{9.8}
+$$
+
+For the boundary metric scalar $\eta^r$ the constant is multiplied by $r^2$.
+
+Proof. Integrate $DF-A$ along a line segment to get (9.7); the least singular direction at zero supplies the limiting inverse constant. Reparameterize by $\beta=W^{1/2}\theta$. The derivative at zero of $\beta\mapsto\eta_\beta$ is the $L^2$ isometry $H_0\beta=\sum_j(W^{-1/2}\beta)_jh_j$. The volume correction has derivative zero at zero and $O(\rho)$ derivative on the shrinking ball. The estimator in Theorem 9.1 gives the upper in (9.8). Ellipsoidal and Euclidean shrinking neighborhoods contain each other with fixed radius factors, leaving the limit unchanged.
+
+For the lower allow arbitrary $L^2$ valued estimates, rather than requiring estimates on the model manifold. The same prior and integration by parts give cross covariance $B_\rho=\mathbb E_\pi D_\beta\eta_\beta=H_0+O(\rho)$ between estimation error and score. Hilbert-valued covariance Cauchy–Schwarz bounds the Bayes loss below by $\operatorname{tr}(B_\rho^*B_\rho J^{-1})\geq(1-O(\rho))\operatorname{tr}J^{-1}$. Apply (9.3)–(9.4) with $D_b$. For $\eta^r$ the base derivative is $rH_0$, proving the last assertion. A tensor norm convention inserts its corresponding fixed tangent Gram. ∎
+
+If $E$ instead measures actual positive interior Dirichlet energy, normalize $f_0$ to have reference solution energy one and recompute $A,D$ in those units. Smooth dependence gives unit-input energy $1+O(\rho)$ uniformly. The safe upper allocation $E/(1+C\rho)$ and the lower comparison $E/(1-C\rho)$ prove the same leading formula with that recomputed Gram.
+
+If inputs additionally have norm at most one and $E=N$ is an integer at least $m$, an exact real unit-frame design attains the same limit. A positive $m\times m$ matrix $Q=(N/S)D^{-1/2}$ has trace $N$ and can be written $\sum_{i=1}^Na_ia_i^T$ with unit $a_i$. To prove this, embed its spectral square root in an $m\times N$ matrix. Its $N\times N$ Gram has trace $N$. Choose a unit vector with quadratic form one between its extreme eigenvectors, compress to the orthogonal complement, whose trace is $N-1$, and induct. The resulting orthogonal basis makes all column norms one. Tests $AD^{-1/2}a_i$ then have information $(N/S)D^{1/2}$ before dividing by $\sigma^2$. Generalized least squares has exact nonlinear mean with identity derivative, $O(\rho)$ derivative error, and covariance trace $\sigma^2S^2/N$; the same local inverse proof applies.
+

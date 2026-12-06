@@ -1,0 +1,20 @@
+**Theorem 6.2 (exponential full cross kernel bound).** Let $K_{\nu,h}$ be the Euclidean DN kernel, restricted to $N\times D$, relative to physical $dS$ in both variables. Then
+
+$$
+\max_{\nu\in\mathcal V}\|K_{\nu,h_k}-K_{\nu,-h_k}\|_{L^2(N\times D)}
+\leq Ce^{-c_Kk}
+\tag{6.4}
+$$
+
+for some $c_K>0$. Transposing the input/output naming gives the same norm on $D\times N$.
+
+Proof. Let $\widetilde K$ be the kernel difference multiplied by $\zeta_N,\zeta_D$. Lemma 6.1 bounds its $H^\epsilon$ norm uniformly. By (5.1), each product harmonic coefficient with degrees $l,m$ has absolute value at most $Ce^{-ck}(1+l)^{1/2}(1+m)^{1/2}$; smooth cutoff multiplication is bounded in $H^{1/2}$. Retaining degrees at most $J$ in both variables gives
+
+$$
+\|\widetilde K_{\leq J,\leq J}\|_2\leq Ce^{-ck}J^{d+1},\qquad
+\|\widetilde K-\widetilde K_{\leq J,\leq J}\|_2\leq CJ^{-\epsilon}.
+\tag{6.5}
+$$
+
+Choose $J=\lfloor e^{\alpha k}\rfloor$ with $0<\alpha<c/(d+1)$. Both terms decay exponentially, possibly at a smaller exponent. On the measured caps the cutoffs are one. This proves (6.4) without an analytic boundary Green-kernel theorem. ∎
+

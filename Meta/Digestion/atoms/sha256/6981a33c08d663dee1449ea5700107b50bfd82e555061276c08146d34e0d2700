@@ -1,0 +1,6 @@
+# Real nonlinear rotational instability and finite-energy local risk for Calderón cap controls
+
+This standalone continuation links [DISJOINT, §§19–22](https://github.com/the-omega-institute/trureturing-source-theories/blob/ce9c160be937eb57b6c55a15d1bed1418ff2aa1d/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md) and [CAP, §§80–88](https://github.com/the-omega-institute/trureturing-source-theories/blob/ce9c160be937eb57b6c55a15d1bed1418ff2aa1d/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md). It supplies full proofs in a separate volume rather than enlarging those predecessors. All boundary identifications and measures below are physical and fixed.
+
+The intended format is `generic-v1`. Once published, the existing bytes are to be preserved and amendments appended after the terminal anchor. This is ordinary mathematical prose and finite exact algebra, without Lean declarations, ingestion, freezing, or kernel verification. It is a reference manuscript, not the formal mathematical source of trureturing.
+

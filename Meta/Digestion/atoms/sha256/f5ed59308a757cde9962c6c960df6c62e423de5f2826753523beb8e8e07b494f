@@ -1,0 +1,19 @@
+**Lemma 3.1 (oscillating admissible controls).** Choose a nonzero real smooth $R_t$ invariant envelope $\varphi$ supported strictly inside $K$ and away from $\omega_2^2+\omega_3^2=0$. Write $Z=\omega_2+i\omega_3$. There is $c_s>0$ such that, for every $M\leq M_0$ and integer $k\geq1$,
+
+$$
+h_k=a k^{-s}\varphi\operatorname{Re}(Z/|Z|)^k,\qquad
+a=c_sM,\qquad h_k^+=h_k,\quad h_k^-=-h_k
+\tag{3.1}
+$$
+
+have $H^s$ norm at most $M$, zero mean, and
+
+$$
+\|h_k^+-h_k^-\|_2=\sqrt2\,a k^{-s}\|\varphi\|_2.
+\tag{3.2}
+$$
+
+Moreover $U_{2\pi/k}h_k=h_k$, $U_{\pi/k}h_k=-h_k$, and $u(h_k)=u(-h_k)$. Therefore $\eta_{h_k}-\eta_{-h_k}=2h_k$ exactly.
+
+Proof. Such an envelope exists in every dimension: in dimension three use a bump in a compact subinterval of $\sqrt3/2<\omega_1<1$, and in higher dimensions use an invariant bump around any circle orbit there with $|Z|>0$. The construction uses the original full cap $K$. If controls are restricted to a smaller permitted window, the same construction applies when that window contains the compact support of such an invariant envelope. Group averaging shows that $\varphi\cos(k\arg Z)$ has zero integral and squared norm $\|\varphi\|_2^2/2$. Each derivative of order $j$ is bounded in $L^2$ by $C_jk^j$, since the support avoids the rotation axis. Interpolating adjacent integer spectral Sobolev norms gives the same estimate with $k^s$ for fractional $s$. This proves (3.1)–(3.2). The phase identities are exact; (2.3) then proves the scalar correction identity. In particular no low nonlinear volume term is being discarded. ∎
+
