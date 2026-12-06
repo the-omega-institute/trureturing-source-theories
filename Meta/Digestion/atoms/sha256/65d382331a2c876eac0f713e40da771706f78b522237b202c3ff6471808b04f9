@@ -1,0 +1,45 @@
+**Lemma 710.1 (Physical erasure and the supported tail reverse).**
+The environmental channel keeping $E_h$ and replacing $E_t$ by one
+orthogonal flag $f$ has output dimension $\dim E_h+1$. Its joint action
+$C=\operatorname{id}_R\otimes T$ gives
+
+$$
+ \begin{gathered}
+ T(X)=X_{hh}\oplus\operatorname{Tr}(X_{tt})|f\rangle\langle f|,\\
+ \rho_C=\rho_h\oplus aP_t,\qquad
+ \sigma_C=\sigma_h\oplus bQ_t,\\
+ Y_C=\sqrt{\sigma_C}(B\otimes I)\sqrt{\sigma_C}
+ =\sqrt{\sigma_h}(B\otimes I_{E_h})\sqrt{\sigma_h}
+       \oplus b\sqrt{Q_t}B\sqrt{Q_t},\\
+ \Delta_C=D(\rho_C\Vert\sigma_C)-D(P\Vert Q),\qquad
+ e_C=\|\rho_C-Y_C\|_1,\qquad 0\le\Delta_C\le\Delta .
+ \end{gathered}
+ \tag{710.3}
+$$
+
+Both retained marginals remain exactly $P,Q$. There is a joint CPTP
+decoder $J$, identity on the head and $\mathcal R_t$ on the tail flag,
+such that
+
+$$
+ J\sigma_C=\sigma_0,\qquad JY_C=Y_0,\qquad
+ \|\rho_0-J\rho_C\|_1=a q_t.
+ \tag{710.4}
+$$
+
+Proof. The Kraus operators of $T$ are the head projection followed by
+the kept inclusion and $|f\rangle\langle v|$ for a basis $v$ of $E_t$.
+Their adjoint products sum to $I_E$. This proves physicality, including
+on cross-sector inputs, and (710.3); its loss inequalities follow by
+two applications of DPI. The supported Petz formula gives
+
+$$
+ \mathcal R_t(\sqrt{Q_t}B\sqrt{Q_t})
+       =\sqrt{\sigma_t}(B\otimes I_{E_t})\sqrt{\sigma_t}.
+$$
+
+Inside that formula $B$ is compressed to $\operatorname{supp}Q_t$;
+the outer $\sqrt{\sigma_t}$ factors remove its complementary part.
+This proves (710.4), including the factor $b$. In general $C(Y)\ne Y_C$:
+the benchmark is recomputed from the actual compressed reference.
+

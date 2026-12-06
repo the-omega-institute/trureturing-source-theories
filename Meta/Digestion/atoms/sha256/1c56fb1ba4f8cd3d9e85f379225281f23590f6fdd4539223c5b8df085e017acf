@@ -1,0 +1,32 @@
+**Proposition 714.2 (True removal and approximate joint reconstruction).**
+In the setup of §§710–711, if $a\Delta_t>0$, no common joint CPTP
+decoder exactly recovers $\rho,\sigma$ from $\rho_C,\sigma_C$, at any
+positive tensor power. The particular decoder $J$ of (710.4) obeys
+
+$$
+ \begin{gathered}
+ \|\rho-J\rho_C\|_1\le u+a q_t,\qquad
+ \|\sigma-J\sigma_C\|_1\le\kappa,\qquad
+ \|Y-JY_C\|_1\le\beta,\\
+ \|\rho^{\otimes N}-(J\rho_C)^{\otimes N}\|_1
+        \le\min(2,N(u+a q_t)),\\
+ \|\sigma^{\otimes N}-(J\sigma_C)^{\otimes N}\|_1
+        \le\min(2,N\kappa),\qquad
+ \|Y^{\otimes N}-(JY_C)^{\otimes N}\|_1
+        \le\min(2,N\beta).
+ \end{gathered}
+ \tag{714.3}
+$$
+
+Proof. Exact common recovery would force equality of the joint relative
+entropies by two-direction DPI. Their drop is $\delta=g+a\Delta_t>0$
+and is $N\delta$ at $N$ copies, a contradiction. The first and third
+upper bounds follow from (710.4) and (711.2).
+For the second, $K=\sqrt{\sigma_0}H\sqrt{\sigma_0}$ and Schatten
+Holder give $\|K\|_1\le\kappa\operatorname{Tr}\sigma_0=\kappa$.
+Tensor telescoping proves the remaining bounds.
+
+The score certificate permits fixed positive entropy removal. The joint
+map $J$ uses $R$ and the compressed environment. Section 717 gives
+separate fidelity bounds for the three labels.
+

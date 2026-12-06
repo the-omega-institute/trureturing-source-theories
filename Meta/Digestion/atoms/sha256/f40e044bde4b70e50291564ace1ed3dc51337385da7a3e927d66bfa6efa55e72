@@ -1,0 +1,34 @@
+**Lemma 715.1 (Pinched root order).** In the notation of the coherent cut,
+let $R=\sqrt{\sigma_0}$, $D=\Pi\sqrt{\sigma}$, and
+$\kappa=\|\sigma_0^{-1/2}(\sigma-\sigma_0)\sigma_0^{-1/2}\|_\infty$ on the
+support of $\sigma_0$. For $0\le\kappa\le1$,
+$$
+ \sqrt{1-\kappa^2}\,R\ \le\ D\ \le\ R.
+$$
+At every fixed $\kappa\in(0,1)$ the lower constant is sharp over faithful
+two-sector references.
+
+Proof. Let $K=\sigma-\sigma_0$ and $G_s=\sigma_0+sI$ for $s>0$.
+The matrix $A_s=G_s^{-1/2}KG_s^{-1/2}$ changes sign under conjugation by
+the sector sign unitary. Averaging the two inverses gives
+$$
+ \Pi[(\sigma+sI)^{-1}]
+   =G_s^{-1/2}(I-A_s^2)^{-1}G_s^{-1/2}.
+$$
+Write $S_s=\sigma_0^{1/2}G_s^{-1/2}$ and $H=\sigma_0^{-1/2}K\sigma_0^{-1/2}$
+extended by zero on the kernel. Then $A_s=S_s H S_s$ and
+$A_s^2\le\kappa^2 S_s^2$ by $S_s^2\le I$. The inverse exists for $s>0$
+and the last display is bounded above by
+$((1-\kappa^2)\sigma_0+sI)^{-1}$. It is bounded below by $G_s^{-1}$.
+Substituting both inequalities into the positive square-root resolvent
+integral proves the root order. For sharpness take scalar sectors of
+reference masses $x,1-x$ and an off-diagonal entry
+$\kappa\sqrt{x(1-x)}$. The normalized first entry of the root is
+$$
+ \frac{\sqrt{x}+\sqrt{(1-\kappa^2)(1-x)}}
+      {\sqrt{1+2\sqrt{x(1-x)(1-\kappa^2)}}}
+ \ \longrightarrow\ \sqrt{1-\kappa^2}.
+$$
+This follows from the positive $2\times2$ square-root formula and
+gives faithful references for $0<x<1$.
+

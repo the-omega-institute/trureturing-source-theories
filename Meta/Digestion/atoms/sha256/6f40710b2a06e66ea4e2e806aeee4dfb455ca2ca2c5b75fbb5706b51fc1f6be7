@@ -1,0 +1,4 @@
+## 714. Operational lower separation and the separate copy budgets
+
+Write $d_1(A,B)=\tfrac12\|A-B\|_1$ for densities.
+

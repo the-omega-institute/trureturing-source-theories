@@ -1425,3 +1425,662 @@ comparisons and 40 qubit losses. For (709.1), 42 rational pattern
 problems had equal primal and dual values.
 
 ## 追加锚（本行以下为增补区）
+
+## 710. Coherent environmental cuts and the recomputed ordinary return
+
+This append extends the sufficient correlated-tail test of VI §525 to
+source and reference coherence across the cut. The main conclusion is
+conditional on an input score at least six. All spaces are finite dimensional, logarithms are natural,
+and trace norms are unhalved unless explicitly stated otherwise.
+
+Let $\rho,\sigma$ be densities on $R\otimes E$ with
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$.
+Restrict $R$ to $\operatorname{supp}Q$, where $Q=\operatorname{Tr}_E\sigma$,
+and use support inverses throughout. Thus $Q>0$ on this retained space,
+while $\rho,\sigma$ and their tail marginals may be singular.
+For $E=E_h\oplus E_t$, let $\Pi$ be the corresponding environmental
+pinching and write
+
+$$
+ \begin{gathered}
+ \rho_0=\Pi\rho=\rho_h\oplus a\rho_t,\qquad
+ \sigma_0=\Pi\sigma=\sigma_h\oplus b\sigma_t,\qquad a,b>0,\\
+ P=\operatorname{Tr}_E\rho=\operatorname{Tr}_E\rho_0,\qquad
+ Q=\operatorname{Tr}_E\sigma=\operatorname{Tr}_E\sigma_0,\\
+ B=Q^{-1/2}PQ^{-1/2},\qquad M=\|B\|_\infty,\\
+ Y=\sqrt{\sigma}(B\otimes I_E)\sqrt{\sigma},\qquad
+ Y_0=\sqrt{\sigma_0}(B\otimes I_E)\sqrt{\sigma_0},\\
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad e=\|\rho-Y\|_1.
+ \end{gathered}
+ \tag{710.1}
+$$
+
+The tail densities are normalized; the head traces are $1-a,1-b$ and
+need not agree. Put $P_t=\operatorname{Tr}_{E_t}\rho_t$ and
+$Q_t=\operatorname{Tr}_{E_t}\sigma_t$. Pinching preserves support
+inclusion, so $\operatorname{supp}\rho_t\subseteq\operatorname{supp}\sigma_t$
+and $\operatorname{supp}P_t\subseteq\operatorname{supp}Q_t$.
+Both tail states are supported on $\operatorname{supp}Q_t\otimes E_t$.
+Let $\mathcal R_t$ be the ordinary Petz channel for the tail partial
+trace and reference $\sigma_t$, with a fixed-state CPTP completion
+outside $\operatorname{supp}Q_t$. Define
+
+$$
+ \Delta_t=D(\rho_t\Vert\sigma_t)-D(P_t\Vert Q_t),\qquad
+ q_t=\|\rho_t-\mathcal R_t(P_t)\|_1.
+ \tag{710.2}
+$$
+
+No product, commutation, internal block, or tail-dimension hypothesis is
+imposed. In particular the tail may be entangled.
+
+**Lemma 710.1 (Physical erasure and the supported tail reverse).**
+The environmental channel keeping $E_h$ and replacing $E_t$ by one
+orthogonal flag $f$ has output dimension $\dim E_h+1$. Its joint action
+$C=\operatorname{id}_R\otimes T$ gives
+
+$$
+ \begin{gathered}
+ T(X)=X_{hh}\oplus\operatorname{Tr}(X_{tt})|f\rangle\langle f|,\\
+ \rho_C=\rho_h\oplus aP_t,\qquad
+ \sigma_C=\sigma_h\oplus bQ_t,\\
+ Y_C=\sqrt{\sigma_C}(B\otimes I)\sqrt{\sigma_C}
+ =\sqrt{\sigma_h}(B\otimes I_{E_h})\sqrt{\sigma_h}
+       \oplus b\sqrt{Q_t}B\sqrt{Q_t},\\
+ \Delta_C=D(\rho_C\Vert\sigma_C)-D(P\Vert Q),\qquad
+ e_C=\|\rho_C-Y_C\|_1,\qquad 0\le\Delta_C\le\Delta .
+ \end{gathered}
+ \tag{710.3}
+$$
+
+Both retained marginals remain exactly $P,Q$. There is a joint CPTP
+decoder $J$, identity on the head and $\mathcal R_t$ on the tail flag,
+such that
+
+$$
+ J\sigma_C=\sigma_0,\qquad JY_C=Y_0,\qquad
+ \|\rho_0-J\rho_C\|_1=a q_t.
+ \tag{710.4}
+$$
+
+Proof. The Kraus operators of $T$ are the head projection followed by
+the kept inclusion and $|f\rangle\langle v|$ for a basis $v$ of $E_t$.
+Their adjoint products sum to $I_E$. This proves physicality, including
+on cross-sector inputs, and (710.3); its loss inequalities follow by
+two applications of DPI. The supported Petz formula gives
+
+$$
+ \mathcal R_t(\sqrt{Q_t}B\sqrt{Q_t})
+       =\sqrt{\sigma_t}(B\otimes I_{E_t})\sqrt{\sigma_t}.
+$$
+
+Inside that formula $B$ is compressed to $\operatorname{supp}Q_t$;
+the outer $\sqrt{\sigma_t}$ factors remove its complementary part.
+This proves (710.4), including the factor $b$. In general $C(Y)\ne Y_C$:
+the benchmark is recomputed from the actual compressed reference.
+
+## 711. The true signed charge and a sufficient score certificate
+
+On $S_0=\operatorname{supp}\sigma_0$, put
+
+$$
+ \begin{gathered}
+ K=\sigma-\sigma_0,\qquad
+ \kappa=\|\sigma_0^{-1/2}K\sigma_0^{-1/2}\|_\infty<1,\qquad
+ \alpha=\operatorname{atanh}\kappa,\\
+ u=\|\rho-\rho_0\|_1,\qquad d=D(\rho\Vert\rho_0),\qquad
+ g=D(\rho\Vert\sigma)-D(\rho_0\Vert\sigma_0),\\
+ g_*=\max(0,d-\alpha u),\qquad
+ \beta=\min(2,2\kappa\sqrt M),\qquad
+ L_*=a\Delta_t+g_*,\qquad q=a q_t+u+\beta .
+ \end{gathered}
+ \tag{711.1}
+$$
+
+Pinching gives $\operatorname{supp}\sigma\subseteq S_0$, and
+$(1-\kappa)\sigma_0\le\sigma\le(1+\kappa)\sigma_0$ gives equality of
+these supports. They are invariant under the sector projections.
+All reference logarithms below are on $S_0$, with zero extensions when
+needed. Also $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0$,
+so $d$ is finite even for singular source states.
+
+**Lemma 711.1 (Dimension-independent drift and exact entropy charge).**
+Under these hypotheses,
+
+$$
+ \begin{gathered}
+ \|Y-Y_0\|_1\le\beta,\qquad
+ g=d-\operatorname{Tr}\rho(\log\sigma-\log\sigma_0)
+       \ge g_*\ge0,\qquad u\le\sqrt{2d},\\
+ \delta:=\Delta-\Delta_C=g+a\Delta_t\ge L_*,
+ \qquad e-e_C\le q .
+ \end{gathered}
+ \tag{711.2}
+$$
+
+Proof. For $A=\sqrt{\sigma}-\sqrt{\sigma_0}$ the exact Sylvester
+equation is $\sqrt{\sigma}A+A\sqrt{\sigma_0}=K$. In a left eigenbasis
+of $\sigma$ and a right eigenbasis of $\sigma_0$, with eigenvalues
+$v,w>0$,
+
+$$
+ \|A\|_2^2
+ =\sum_{v,w}\frac{|K_{vw}|^2}{(\sqrt v+\sqrt w)^2}
+ \le\operatorname{Tr}(K\sigma_0^{-1}K)\le\kappa^2.
+ \tag{711.3}
+$$
+
+For the last step write $K=\sqrt{\sigma_0}H\sqrt{\sigma_0}$ and use
+$H^2\le\kappa^2 I$. With
+$W=(Q^{-1/2}\sqrt P)\otimes I_E$, the factors $\sqrt{\sigma}W$ and
+$\sqrt{\sigma_0}W$ have Hilbert--Schmidt norm one and their difference
+has norm at most $\kappa\sqrt M$. Expanding their products with their
+adjoints proves the bound $2\kappa\sqrt M$; the density bound gives two.
+No environmental spectral floor or weighted hypothesis (695.2) is used.
+
+Pinching entropy gives the displayed identity for $g$, and DPI under
+the actual pinching gives $g\ge0$. Write $L=\log\sigma-\log\sigma_0$.
+Operator Jensen and monotonicity give
+
+$$
+ \Pi L\le0,\qquad
+ \log(1-\kappa)I\le L\le\log(1+\kappa)I .
+$$
+
+Hence $\operatorname{Tr}\rho_0L\le0$. Subtracting the midpoint of the
+two scalar bounds in the pairing with the traceless $\rho-\rho_0$
+gives $\operatorname{Tr}\rho L\le\alpha u$, proving $g\ge g_*$.
+Pinsker gives the asserted bound on $u$. Direct-sum entropy then yields
+$\delta=g+a\Delta_t$: the unequal-weight term $a\log(a/b)$ cancels
+between the joint tail divergence and its marginal divergence, and
+the same global $D(P\Vert Q)$ is subtracted throughout. Finally (710.4),
+contractivity and the triangle inequality give
+$e\le u+a q_t+e_C+\beta$. The difference $e-e_C$ is signed.
+
+**Theorem 711.2 (Coherent-cut preservation of the actual score).**
+For every $c>0$, the exact signed balance and its sufficient bounds are
+
+$$
+ \begin{aligned}
+ (e_C^2-c\Delta_C)-(e^2-c\Delta)
+ &=c\delta-(e+e_C)(e-e_C)\\
+ &\ge cL_*-(e+e_C)q\ge cL_*-4q .
+ \end{aligned}
+ \tag{711.4}
+$$
+
+If $\Delta>0$, $S=e^2/\Delta\ge6$, and
+
+$$
+ G_6:=6(a\Delta_t+g_*)-4(aq_t+u+\min(2,2\kappa\sqrt M))\ge0,
+ \tag{711.5}
+$$
+
+then $\Delta_C>0$ and the recomputed physical score satisfies
+
+$$
+ S_C=\frac{e_C^2}{\Delta_C}\ge S,\qquad
+ S_C-S\ge\frac{G_6+(S-6)L_*}{\Delta_C}\ge0.
+ \tag{711.6}
+$$
+
+In particular $G_6>0$ gives a strict increase of at least
+$G_6/\Delta_C$.
+
+Proof. The identity is algebraic; (711.2) and $e,e_C\le2$ give the
+bounds without any assumption that $e_C\le e$. The certificate implies
+
+$$
+ q\le\frac32 L_*\le\frac32\Delta\le\frac{e^2}{4}\le\frac e2 .
+$$
+
+Thus $e_C\ge e/2>0$. Supported equality for partial trace would give
+$e_C=0$ if $\Delta_C=0$, so $\Delta_C>0$. Set $c=S$ in (711.4),
+use $e^2-S\Delta=0$, and divide by $\Delta_C$.
+
+The middle bound in (711.4) can use an independently controlled
+$e+e_C$ for a sharper certificate. The proof also permits replacing
+$\beta$ by the exact $\|Y-Y_0\|_1$, or a smaller justified bound.
+The nonnegative part in $g_*$ is essential: the physical pinching
+charge is never negative.
+
+## 712. A genuine extension, conditional on any strict-score seed
+
+**Corollary 712.1 (Coherent neighborhoods of the conditional twins).**
+For a direct-sum pair, $u=\kappa=d=g=0$ and (711.5) reduces to
+VI §525's test $6a\Delta_t\ge4a q_t$. For the balanced tracial tail
+of VI §522 at amplitude $999/1000$ and mass $\theta$, its rational
+certificate gives $6\theta\Delta_t-4\theta q_t>\theta/8$.
+Consequently
+
+$$
+ 4u+8\kappa\sqrt M<\theta/8
+ \tag{712.1}
+$$
+
+suffices for $G_6>0$.
+Conditional on a faithful finite seed with positive loss and score
+strictly above six, the compensated construction of VI §523 and
+sufficiently small nonzero cross-sector perturbations of both states
+give coherent inputs with that same exact retained pair $P,Q$ and a
+strict increase of actual score under the $\dim E_h+1$ encoder.
+
+Proof. Discard $g_*\ge0$ and use $\beta\le2\kappa\sqrt M$.
+Choose the positive tail mass sufficiently small that the compensated
+finite pair remains faithful with score above six, as in VI §523.
+Hermitian cross-sector perturbations have zero retained partial trace.
+Finite-dimensional continuity preserves positivity, positive loss and
+strict excess, and sufficiently small perturbations satisfy (712.1).
+Both perturbations may be nonzero.
+
+Uniform localization additionally requires cuts of bounded aggregate
+head dimension satisfying (711.5) for every pair in the family.
+
+## 713. A faithful irreducible fixture with a certified score increase
+
+**Proposition 713.1 (Both states coherent, with all scores below six).**
+Let $R=\mathbb C^2$, $E_h=\mathbb C h$, $E_t=\operatorname{span}(t_0,t_1)$,
+and order coordinates as
+$(|0,h\rangle,|0,t_0\rangle,|0,t_1\rangle,
+  |1,h\rangle,|1,t_0\rangle,|1,t_1\rangle)$.
+With the Bell projector $F=|\Phi^+\rangle\langle\Phi^+|$, set
+
+$$
+ \begin{gathered}
+ \theta=\tfrac14,\quad \eta=\tfrac1{100},\quad z=10^{-6},\quad t=10^{-10},
+ \qquad p_h=\operatorname{diag}(\tfrac9{10},\tfrac1{10}),\quad
+ q_h=\begin{pmatrix}\tfrac12&\tfrac3{10}\\
+                    \tfrac3{10}&\tfrac12\end{pmatrix},\\
+ \rho_t=(1-\eta)F+\eta I_4/4,\qquad
+ \sigma_t=zF+(1-z)(I_4-F)/3,\\
+ \rho_0=\tfrac34 p_h\oplus\theta\rho_t,\qquad
+ \sigma_0=\tfrac34 q_h\oplus\theta\sigma_t,\\
+ \rho=\rho_0+t(|0,h\rangle\langle1,t_0|+
+                       |1,t_0\rangle\langle0,h|),\\
+ \sigma=\sigma_0+t(|0,h\rangle\langle1,t_1|+
+                           |1,t_1\rangle\langle0,h|).
+ \end{gathered}
+ \tag{713.1}
+$$
+
+These are faithful densities with a genuinely entangled tail and no
+common nontrivial environmental reducing decomposition. Their exact
+retained pair and likelihood are
+
+$$
+ P=\operatorname{diag}(\tfrac45,\tfrac15),\qquad
+ Q=\begin{pmatrix}\tfrac12&\tfrac9{40}\\
+                  \tfrac9{40}&\tfrac12\end{pmatrix},\qquad
+ B=\tfrac{400}{319}I-\tfrac{180}{319}X+
+                            \tfrac{12}{\sqrt{319}}Z .
+ \tag{713.2}
+$$
+
+Here $X,Z$ are the usual real Pauli matrices and $[P,Q]\ne0$.
+The certificate (711.5) holds with $G_6>18$, and
+
+$$
+ \Delta_t>\tfrac{68}{5},\quad
+ \tfrac1{10}<\Delta_C<\tfrac7{50},\quad
+ \Delta>\tfrac72,\quad
+ S<\tfrac87<\tfrac{81}{56}<S_C<\tfrac52<6 .
+ \tag{713.3}
+$$
+
+Proof. The minimum eigenvalues before perturbation are $1/1600$ and
+$1/4000000$, respectively. Each perturbation has operator norm $t$,
+so Weyl's inequality proves faithfulness. The tail partial transpose
+has eigenvalue $-197/400$, proving entanglement. For irreducibility,
+the retained $00$ block of $\rho$ is the diagonal environmental matrix
+$\operatorname{diag}(1080,199,1)/1600$, with distinct entries.
+Any matrix commuting with it is diagonal. The retained $01$ block is
+$t|h\rangle\langle t_0|+(99/800)|t_0\rangle\langle t_1|$,
+so commutation forces all three diagonal entries equal.
+Thus even the source's environmental commutant is scalar.
+Taking the partial traces gives (713.2).
+
+Put $r=397/400$. The exact tail residual and the two losses used for
+the logarithm certificate are
+
+$$
+ \begin{aligned}
+ q_t&=2(r-z)=\tfrac{992499}{500000},\\
+ \Delta_t&=r\log(r/z)+(1-r)\log((1-r)/(1-z)),\\
+ \Delta_C&=\tfrac{27}{40}\log\tfrac9{10}
+       +\tfrac3{40}\log\tfrac1{10}-\tfrac34\log\tfrac25
+       -\tfrac45\log\tfrac45-\tfrac15\log\tfrac15
+       +\tfrac12\log\tfrac{319}{1600}.
+ \end{aligned}
+ \tag{713.4}
+$$
+
+For completeness, a rational enclosure of every logarithm in (713.4)
+is obtained by writing its argument $2^m y$, $1\le y\le2$.
+For $w=(y-1)/(y+1)\in[0,1/3]$,
+
+$$
+ 0\le\log y-2\sum_{j=0}^{71}\frac{w^{2j+1}}{2j+1}
+ \le\frac{2w^{145}}{145(1-w^2)}.
+ \tag{713.5}
+$$
+
+Use the same enclosure at $y=2$ for $m\log2$, reversing endpoints
+for negative coefficients. Rational substitution gives
+$\Delta_t>68/5$ and $1/10<\Delta_C<7/50$.
+Moreover $u=2t$, $\kappa\le t/(1/4000000)=1/2500$ and
+$M\le\|P\|_\infty/\lambda_{\min}(Q)=32/11<3$.
+Thus $\beta<1/625$ and, using $g_*\ge0$ and $q_t<2$,
+
+$$
+ G_6>
+ 6\cdot\tfrac14\cdot\tfrac{68}{5}
+       -4(\tfrac12+2t+\tfrac1{625})>18.
+$$
+
+Equation (711.2) gives $\Delta>7/2$, hence $S<8/7$ from $e\le2$.
+To bound the actual output residual, the head and flag blocks of
+$H=\rho_C-Y_C$ are $h_0I+h_xX+h_zZ$, with coefficients
+
+$$
+ \begin{aligned}
+ (h_0,h_x,h_z)_h
+ &=\left(\tfrac{81}{2552},-\tfrac{45}{638},
+                 \tfrac3{10}-\tfrac{18}{5\sqrt{319}}\right),\\
+ (h_0,h_x,h_z)_f
+ &=\left(-\tfrac{81}{2552},\tfrac{45}{638},
+                               -\tfrac3{2\sqrt{319}}\right).
+ \end{aligned}
+ \tag{713.6}
+$$
+
+Using $17.86<\sqrt{319}<17.87$, the head vector length exceeds
+$3/25$ and the flag vector length exceeds $21/200$.
+Each block has $|h_0|<1/20$, $|h_x|<3/40$, $|h_z|<1/10$.
+The qubit identity
+$\|h_0I+h_xX+h_zZ\|_1=2\max(|h_0|,\sqrt{h_x^2+h_z^2})$
+therefore gives $9/20<e_C<1/2$. Together with the bounds on
+$\Delta_C$, this gives $81/56<S_C<5/2$ and proves (713.3).
+The direct calculation certifies the score increase below six.
+
+The supplied replay, rerun at 90 decimal digits, gives diagnostic
+values $(\Delta,e,S)\simeq(3.554455850,0.801927924,0.180924570)$
+and $(\Delta_C,e_C,S_C)\simeq(0.137524340,0.461544989,1.548989634)$.
+It also detects $\|C(Y)-Y_C\|_1\simeq0.0728622515$.
+The inequalities in (713.3) certify the claimed score separation.
+
+## 714. Operational lower separation and the separate copy budgets
+
+Write $d_1(A,B)=\tfrac12\|A-B\|_1$ for densities.
+
+**Proposition 714.1 (A positive common reverse radius despite score gain).**
+For the fixture (713.1), the equal-prior binary experiments with labels
+$(\rho,\sigma)$ and $(\rho_C,\sigma_C)$ have optimal error probabilities
+satisfying
+
+$$
+ R_C^*-R^*\ge\gamma
+ :=\frac{\theta q_t-4t}{4}
+ =\frac{1240623749}{10000000000}>0 .
+ \tag{714.1}
+$$
+
+Every joint CPTP decoder $D$ from the compressed system obeys
+
+$$
+ \max\{d_1(\rho,D\rho_C),d_1(\sigma,D\sigma_C)\}\ge\gamma .
+ \tag{714.2}
+$$
+
+Proof. The output tail labels coincide and the head difference has
+norm $3/4$, so $\|\rho_C-\sigma_C\|_1=3/4$.
+Before perturbation, direct sums give
+$\|\rho_0-\sigma_0\|_1=3/4+\theta q_t$.
+The two perturbations change this norm by at most $4t$.
+The Helstrom formula $R^*=1/2-\|\rho-\sigma\|_1/4$ proves (714.1).
+Contractivity and the triangle inequality give
+
+$$
+ \|\rho-\sigma\|_1-\|\rho_C-\sigma_C\|_1
+ \le\|\rho-D\rho_C\|_1+\|\sigma-D\sigma_C\|_1,
+$$
+
+which proves (714.2). The two labels in this lower bound are the source and reference.
+
+**Proposition 714.2 (True removal and approximate joint reconstruction).**
+In the setup of §§710–711, if $a\Delta_t>0$, no common joint CPTP
+decoder exactly recovers $\rho,\sigma$ from $\rho_C,\sigma_C$, at any
+positive tensor power. The particular decoder $J$ of (710.4) obeys
+
+$$
+ \begin{gathered}
+ \|\rho-J\rho_C\|_1\le u+a q_t,\qquad
+ \|\sigma-J\sigma_C\|_1\le\kappa,\qquad
+ \|Y-JY_C\|_1\le\beta,\\
+ \|\rho^{\otimes N}-(J\rho_C)^{\otimes N}\|_1
+        \le\min(2,N(u+a q_t)),\\
+ \|\sigma^{\otimes N}-(J\sigma_C)^{\otimes N}\|_1
+        \le\min(2,N\kappa),\qquad
+ \|Y^{\otimes N}-(JY_C)^{\otimes N}\|_1
+        \le\min(2,N\beta).
+ \end{gathered}
+ \tag{714.3}
+$$
+
+Proof. Exact common recovery would force equality of the joint relative
+entropies by two-direction DPI. Their drop is $\delta=g+a\Delta_t>0$
+and is $N\delta$ at $N$ copies, a contradiction. The first and third
+upper bounds follow from (710.4) and (711.2).
+For the second, $K=\sqrt{\sigma_0}H\sqrt{\sigma_0}$ and Schatten
+Holder give $\|K\|_1\le\kappa\operatorname{Tr}\sigma_0=\kappa$.
+Tensor telescoping proves the remaining bounds.
+
+The score certificate permits fixed positive entropy removal. The joint
+map $J$ uses $R$ and the compressed environment. Section 717 gives
+separate fidelity bounds for the three labels.
+
+## 715. A sharp square-root comparison for two environmental sectors
+
+**Lemma 715.1 (Pinched root order).** In the notation of the coherent cut,
+let $R=\sqrt{\sigma_0}$, $D=\Pi\sqrt{\sigma}$, and
+$\kappa=\|\sigma_0^{-1/2}(\sigma-\sigma_0)\sigma_0^{-1/2}\|_\infty$ on the
+support of $\sigma_0$. For $0\le\kappa\le1$,
+$$
+ \sqrt{1-\kappa^2}\,R\ \le\ D\ \le\ R.
+$$
+At every fixed $\kappa\in(0,1)$ the lower constant is sharp over faithful
+two-sector references.
+
+Proof. Let $K=\sigma-\sigma_0$ and $G_s=\sigma_0+sI$ for $s>0$.
+The matrix $A_s=G_s^{-1/2}KG_s^{-1/2}$ changes sign under conjugation by
+the sector sign unitary. Averaging the two inverses gives
+$$
+ \Pi[(\sigma+sI)^{-1}]
+   =G_s^{-1/2}(I-A_s^2)^{-1}G_s^{-1/2}.
+$$
+Write $S_s=\sigma_0^{1/2}G_s^{-1/2}$ and $H=\sigma_0^{-1/2}K\sigma_0^{-1/2}$
+extended by zero on the kernel. Then $A_s=S_s H S_s$ and
+$A_s^2\le\kappa^2 S_s^2$ by $S_s^2\le I$. The inverse exists for $s>0$
+and the last display is bounded above by
+$((1-\kappa^2)\sigma_0+sI)^{-1}$. It is bounded below by $G_s^{-1}$.
+Substituting both inequalities into the positive square-root resolvent
+integral proves the root order. For sharpness take scalar sectors of
+reference masses $x,1-x$ and an off-diagonal entry
+$\kappa\sqrt{x(1-x)}$. The normalized first entry of the root is
+$$
+ \frac{\sqrt{x}+\sqrt{(1-\kappa^2)(1-x)}}
+      {\sqrt{1+2\sqrt{x(1-x)(1-\kappa^2)}}}
+ \ \longrightarrow\ \sqrt{1-\kappa^2}.
+$$
+This follows from the positive $2\times2$ square-root formula and
+gives faithful references for $0<x<1$.
+
+## 716. Signed surplus with a matched off-diagonal residual
+
+**Theorem 716.1 (Quadratic diagonal drift and score preservation).**
+Let $Y$ and $Y_0$ be the actual ordinary returns of the same $P$ at
+$\sigma$ and $\sigma_0$, respectively. Put
+$\gamma=1-\sqrt{1-\kappa^2}$, $M=\|Q^{-1/2}P Q^{-1/2}\|_\infty$, and
+$u_{\rm m}=\|(I-\Pi)(\rho-Y)\|_1$. Then
+$$
+ \|\Pi Y-Y_0\|_1\le\min(2,4\gamma\sqrt M),\qquad
+ e-e_C\le a q_t+u_{\rm m}+\|\Pi Y-Y_0\|_1.
+$$
+These give an additional upper bound $q_*$ on $e-e_C$ in the signed
+surplus inequality. For any lower bound
+$L_*\in[0,\Delta-\Delta_C]$ on the actual removed loss, the condition
+$6L_*\ge4q_*$ suffices for $\Delta_C>0$ and
+$e_C^2/\Delta_C\ge e^2/\Delta$ if $e^2/\Delta\ge6$ and $\Delta>0$.
+More generally, if $L_*<\Delta$ and $e>q_*$, then
+$$
+ \frac{e_C^2}{\Delta_C}\ge
+       \frac{(e-q_*)^2}{\Delta-L_*}.
+$$
+The inequality $e>q_*$ implies $\Delta_C>0$ by the equality case of
+data processing. In that case $q_*/e\le1-\sqrt{1-L_*/\Delta}$ suffices to preserve the
+original score.
+
+Proof. Decompose $\sqrt{\sigma}=D+O$ into its diagonal and
+off-diagonal sectors, and put $Z=R-D$. Lemma 715.1 gives
+$0\le Z\le\gamma R$, hence $\|Z\|_2\le\gamma$ by eigenvalue
+monotonicity. For $W=(Q^{-1/2}P Q^{-1/2})\otimes I$,
+$$
+ \Pi Y=DWD+OWO,\qquad Y_0=RWR,\qquad
+ \operatorname{Tr}RWR=\operatorname{Tr}\Pi Y=1.
+$$
+The matrix $OWO$ is positive and block diagonal. It follows that
+$\|D\sqrt W\|_2\le1$ and $\|R\sqrt W\|_2=1$.
+Expanding the difference of the two products bounds
+$\|RWR-DWD\|_1$ by $2\|Z\sqrt W\|_2\le2\gamma\sqrt M$.
+Also $\|OWO\|_1=1-\operatorname{Tr}DWD$ is at most this last bound.
+This proves the diagonal estimate.
+
+The norm of $\rho-Y$ is at most
+$\|\rho_0-Y_0\|_1+u_{\rm m}+\|\Pi Y-Y_0\|_1$.
+The joint flag decoder satisfies $JY_C=Y_0$ and
+$\|\rho_0-J C\rho\|_1=a q_t$, so its contractivity gives the residual
+comparison. For the signed test, $q_*\le3L_*/2\le e^2/4\le e/2$.
+The compressed norm is positive and hence $\Delta_C>0$ by the
+supported equality condition for ordinary Petz recovery. Apply the
+signed surplus at the original score. The sharper displayed ratio
+follows directly from $e_C\ge e-q_*$ and $\Delta_C\le\Delta-L_*$.
+
+**Proposition 716.2 (Quadratic order and strict improvement of the test).**
+For a retained qubit with $P=\operatorname{diag}(3/4,1/4)$ and $Q=I/2$,
+take $\sigma_0=I/4$ on the retained and two-dimensional environment
+space. Perturb the reference by the real off-diagonal entry $\kappa/4$
+between $|0,g\rangle$ and $|1,b\rangle$. This preserves $Q$. On their
+two-dimensional span the positive root is $(uI+vX)/2$, where
+$u=(\sqrt{1+\kappa}+\sqrt{1-\kappa})/2$ and
+$v=(\sqrt{1+\kappa}-\sqrt{1-\kappa})/2$.
+The two pinched recovery differences are $\pm v^2/4$, with all other
+entries zero. Consequently $\|\Pi Y-Y_0\|_1=\gamma/4$.
+The order $\kappa^2$ is attained even with fixed faithful marginals.
+
+For a comparison of the score tests, take $P=Q=I_2/2$, a one-dimensional
+good environment, and a two-dimensional tail. Use reference blocks
+of masses $1-a,a$ with normalized environment states $|g\rangle\langle g|$
+and $I_{\rm tail}/2$. The pinched source has the same good block and
+tail environment state $(I_{\rm tail}+tX)/2$ for $t=999/1000$.
+Perturb both states by the same matrix $P\otimes K_E$, where the only
+nonzero entries of $K_E$ are the real pair between $g$ and the first
+tail coordinate of size $\kappa\sqrt{(1-a)a/2}$, with
+$\kappa=a^{3/4}$. Their exact marginal is $P$. The source is faithful
+for all sufficiently small $a$ because $\rho_0\ge(1-t)\sigma_0$ and
+$-\kappa\sigma_0\le P\otimes K_E\le\kappa\sigma_0$.
+Here $Y=\sigma$ and $Y_0=\sigma_0$, so $u_{\rm m}=0$ and the diagonal
+drift is zero.
+
+The pinching entropy of the source satisfies
+$$
+ D(\rho\Vert\rho_0)\le\log\operatorname{Tr}\rho^2\rho_0^{-1}
+      =\log\bigl(1+\operatorname{Tr}K\rho_0^{-1}K\bigr)
+      =O(\kappa^2),\qquad K=P\otimes K_E.
+$$
+The first inequality is scalar Jensen for the joint eigenbasis weights
+$\lambda_i(\rho)|\langle i,j\rangle|^2$, and the last uses
+$\rho_0^{-1}\le(1-t)^{-1}\sigma_0^{-1}$. The reference term in (711.5) subtracts $8\kappa$. Its positive charge
+is $O(a)+O(\kappa^2)$, since $0\le g_*\le d$. Hence (711.5) fails for
+small $a$. The new test has surplus at least
+$a(6\Delta_t-4t)>a/8$ by the balanced tracial tail calculation in
+Continuation VI, §522. The score of this physical comparison family is
+at most two by Pinsker at $P=Q$. The preservation theorem retains its
+separate above-six hypothesis.
+
+## 717. Repeated source, reference and benchmark comparison
+
+**Theorem 717.1 (One joint decoder for the actual three-state experiment).**
+Keep $C,J,Y_C$ as above, and define
+$$
+\begin{aligned}
+ r&=b\operatorname{Tr}Q_tB,&
+ v_t&=b\sqrt{Q_t}B\sqrt{Q_t}/r,&
+ f_b&=F(T_t R_t(v_t),v_t),\\
+ d&=D(\rho\Vert\rho_0),&
+ f_t&=F(\rho_t,R_t(P_t)),&
+ H_N(f)&=\sqrt{1-f^{2N}}.
+\end{aligned}
+$$
+Here $F$ is root fidelity and $T_t$ is the retained partial trace on
+the tail. Define $v_t$ and $f_b$ for $r>0$ and set $r(1-f_b)=0$ for $r=0$. The forward map
+$C^{\otimes N}$ gives the source and reference exactly and gives the
+benchmark within half trace distance
+$$
+ H_N\bigl((1-M\kappa^2/2)_+\bigr)+H_N(1-r+rf_b)
+$$
+of the recomputed compressed benchmark. In reverse, $J^{\otimes N}$
+has respective source, reference and benchmark errors bounded by
+$$
+ \min\{H_N(1-a),\,H_N(e^{-d/2})+H_N(1-a+af_t)\},\qquad
+ H_N(\sqrt{1-\kappa^2}),\qquad
+ H_N\bigl((1-M\kappa^2/2)_+\bigr).
+$$
+Each bound can be clipped at one.
+
+Proof. The exact identities are $J C\sigma=\sigma_0$ and $JY_C=Y_0$.
+The root order implies
+$F(\sigma,\sigma_0)\ge\operatorname{Tr}D R\ge\sqrt{1-\kappa^2}$.
+The common square-root purifications of $Y,Y_0$ have squared distance
+at most $M\kappa^2$ by the Sylvester estimate, giving the second
+fidelity lower bound. The states $CY_0,Y_C$ have an identical good block
+and tail mass $r$, so their root fidelity equals $1-r+rf_b$.
+The reconstructed source dominates the unnormalized good block
+$\rho_h=P_h\rho P_h$. Its root fidelity with $\rho$ is therefore at
+least $F(\rho,\rho_h)=1-a$, by the square
+$\sqrt{\rho}\rho_h\sqrt{\rho}=(\sqrt{\rho}P_h\sqrt{\rho})^2$.
+Alternatively the two source comparisons through $\rho_0$ have
+fidelities at least $e^{-d/2}$ and exactly $1-a+af_t$.
+Use tensor multiplicativity, the fidelity–trace inequality, and the
+triangle inequality. For the forward benchmark insert $CY_0$ and use
+contractivity under $C$. The weighted corner budget of Lemma 699.1
+can replace $M\kappa^2$ under (699.2). For the compressed pair on the
+head–flag cut, Theorem 703.1 bounds $r$ in retained rank two with
+source tail mass $p=a$ and loss $\Delta_C$. In arbitrary retained rank
+$d_R$, Theorem 707.1 gives $r\le(8d_R/\pi)(\Delta_C+a\log 2)$. Both
+apply because the compressed reference reduces the head–flag cut.
+
+An exact rational four-level example gives pinched drift $1/20$ at
+$\kappa=3/5$. A finite replay checked 80 noncommuting root and drift
+comparisons. The square-root order and score test follow analytically
+from the two-sector resolvent calculation above.
+
+## 718. Sources and verification for the coherent-cut append
+
+Sections 710–714 assemble the physical coherent cut, its exact entropy
+loss, and the rational six-dimensional fixture. They build on the
+correlated unequal-weight decoder and compensated tail of Continuation
+VI, §§521–525, the exact-recovery boundary of VI §§527–528, and the
+relative-log and Sylvester estimates of IX §695. Sections 715–717 add
+the two-sector resolvent estimate and use it for the matched residual
+and three-state experiment.
+
+The pinned Theory base was a4c448de386881d528d820b7f3c774fec2ceb82b.
+The supported completion conventions use the main repository at
+09fc31286a7ac791a9777f02bca7f1c99af95abd and Mathlib at
+56a005855ea17e0b0958f73ec801ae140b0a1679. The six-dimensional fixture
+has an exact rational certificate and a 90-digit diagnostic replay.
+The two-sector replay checked 80 noncommuting root and drift
+comparisons. General coefficient six and uniform bounded-output
+compression remain open. The sharp constant in §715 concerns the
+pinched reference root.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,30 @@
+**Corollary 712.1 (Coherent neighborhoods of the conditional twins).**
+For a direct-sum pair, $u=\kappa=d=g=0$ and (711.5) reduces to
+VI §525's test $6a\Delta_t\ge4a q_t$. For the balanced tracial tail
+of VI §522 at amplitude $999/1000$ and mass $\theta$, its rational
+certificate gives $6\theta\Delta_t-4\theta q_t>\theta/8$.
+Consequently
+
+$$
+ 4u+8\kappa\sqrt M<\theta/8
+ \tag{712.1}
+$$
+
+suffices for $G_6>0$.
+Conditional on a faithful finite seed with positive loss and score
+strictly above six, the compensated construction of VI §523 and
+sufficiently small nonzero cross-sector perturbations of both states
+give coherent inputs with that same exact retained pair $P,Q$ and a
+strict increase of actual score under the $\dim E_h+1$ encoder.
+
+Proof. Discard $g_*\ge0$ and use $\beta\le2\kappa\sqrt M$.
+Choose the positive tail mass sufficiently small that the compensated
+finite pair remains faithful with score above six, as in VI §523.
+Hermitian cross-sector perturbations have zero retained partial trace.
+Finite-dimensional continuity preserves positivity, positive loss and
+strict excess, and sufficiently small perturbations satisfy (712.1).
+Both perturbations may be nonzero.
+
+Uniform localization additionally requires cuts of bounded aggregate
+head dimension satisfying (711.5) for every pair in the family.
+

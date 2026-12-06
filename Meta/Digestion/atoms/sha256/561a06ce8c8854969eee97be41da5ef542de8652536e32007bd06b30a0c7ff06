@@ -1,0 +1,55 @@
+**Theorem 717.1 (One joint decoder for the actual three-state experiment).**
+Keep $C,J,Y_C$ as above, and define
+$$
+\begin{aligned}
+ r&=b\operatorname{Tr}Q_tB,&
+ v_t&=b\sqrt{Q_t}B\sqrt{Q_t}/r,&
+ f_b&=F(T_t R_t(v_t),v_t),\\
+ d&=D(\rho\Vert\rho_0),&
+ f_t&=F(\rho_t,R_t(P_t)),&
+ H_N(f)&=\sqrt{1-f^{2N}}.
+\end{aligned}
+$$
+Here $F$ is root fidelity and $T_t$ is the retained partial trace on
+the tail. Define $v_t$ and $f_b$ for $r>0$ and set $r(1-f_b)=0$ for $r=0$. The forward map
+$C^{\otimes N}$ gives the source and reference exactly and gives the
+benchmark within half trace distance
+$$
+ H_N\bigl((1-M\kappa^2/2)_+\bigr)+H_N(1-r+rf_b)
+$$
+of the recomputed compressed benchmark. In reverse, $J^{\otimes N}$
+has respective source, reference and benchmark errors bounded by
+$$
+ \min\{H_N(1-a),\,H_N(e^{-d/2})+H_N(1-a+af_t)\},\qquad
+ H_N(\sqrt{1-\kappa^2}),\qquad
+ H_N\bigl((1-M\kappa^2/2)_+\bigr).
+$$
+Each bound can be clipped at one.
+
+Proof. The exact identities are $J C\sigma=\sigma_0$ and $JY_C=Y_0$.
+The root order implies
+$F(\sigma,\sigma_0)\ge\operatorname{Tr}D R\ge\sqrt{1-\kappa^2}$.
+The common square-root purifications of $Y,Y_0$ have squared distance
+at most $M\kappa^2$ by the Sylvester estimate, giving the second
+fidelity lower bound. The states $CY_0,Y_C$ have an identical good block
+and tail mass $r$, so their root fidelity equals $1-r+rf_b$.
+The reconstructed source dominates the unnormalized good block
+$\rho_h=P_h\rho P_h$. Its root fidelity with $\rho$ is therefore at
+least $F(\rho,\rho_h)=1-a$, by the square
+$\sqrt{\rho}\rho_h\sqrt{\rho}=(\sqrt{\rho}P_h\sqrt{\rho})^2$.
+Alternatively the two source comparisons through $\rho_0$ have
+fidelities at least $e^{-d/2}$ and exactly $1-a+af_t$.
+Use tensor multiplicativity, the fidelity–trace inequality, and the
+triangle inequality. For the forward benchmark insert $CY_0$ and use
+contractivity under $C$. The weighted corner budget of Lemma 699.1
+can replace $M\kappa^2$ under (699.2). For the compressed pair on the
+head–flag cut, Theorem 703.1 bounds $r$ in retained rank two with
+source tail mass $p=a$ and loss $\Delta_C$. In arbitrary retained rank
+$d_R$, Theorem 707.1 gives $r\le(8d_R/\pi)(\Delta_C+a\log 2)$. Both
+apply because the compressed reference reduces the head–flag cut.
+
+An exact rational four-level example gives pinched drift $1/20$ at
+$\kappa=3/5$. A finite replay checked 80 noncommuting root and drift
+comparisons. The square-root order and score test follow analytically
+from the two-sector resolvent calculation above.
+

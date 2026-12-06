@@ -1,0 +1,130 @@
+**Proposition 713.1 (Both states coherent, with all scores below six).**
+Let $R=\mathbb C^2$, $E_h=\mathbb C h$, $E_t=\operatorname{span}(t_0,t_1)$,
+and order coordinates as
+$(|0,h\rangle,|0,t_0\rangle,|0,t_1\rangle,
+  |1,h\rangle,|1,t_0\rangle,|1,t_1\rangle)$.
+With the Bell projector $F=|\Phi^+\rangle\langle\Phi^+|$, set
+
+$$
+ \begin{gathered}
+ \theta=\tfrac14,\quad \eta=\tfrac1{100},\quad z=10^{-6},\quad t=10^{-10},
+ \qquad p_h=\operatorname{diag}(\tfrac9{10},\tfrac1{10}),\quad
+ q_h=\begin{pmatrix}\tfrac12&\tfrac3{10}\\
+                    \tfrac3{10}&\tfrac12\end{pmatrix},\\
+ \rho_t=(1-\eta)F+\eta I_4/4,\qquad
+ \sigma_t=zF+(1-z)(I_4-F)/3,\\
+ \rho_0=\tfrac34 p_h\oplus\theta\rho_t,\qquad
+ \sigma_0=\tfrac34 q_h\oplus\theta\sigma_t,\\
+ \rho=\rho_0+t(|0,h\rangle\langle1,t_0|+
+                       |1,t_0\rangle\langle0,h|),\\
+ \sigma=\sigma_0+t(|0,h\rangle\langle1,t_1|+
+                           |1,t_1\rangle\langle0,h|).
+ \end{gathered}
+ \tag{713.1}
+$$
+
+These are faithful densities with a genuinely entangled tail and no
+common nontrivial environmental reducing decomposition. Their exact
+retained pair and likelihood are
+
+$$
+ P=\operatorname{diag}(\tfrac45,\tfrac15),\qquad
+ Q=\begin{pmatrix}\tfrac12&\tfrac9{40}\\
+                  \tfrac9{40}&\tfrac12\end{pmatrix},\qquad
+ B=\tfrac{400}{319}I-\tfrac{180}{319}X+
+                            \tfrac{12}{\sqrt{319}}Z .
+ \tag{713.2}
+$$
+
+Here $X,Z$ are the usual real Pauli matrices and $[P,Q]\ne0$.
+The certificate (711.5) holds with $G_6>18$, and
+
+$$
+ \Delta_t>\tfrac{68}{5},\quad
+ \tfrac1{10}<\Delta_C<\tfrac7{50},\quad
+ \Delta>\tfrac72,\quad
+ S<\tfrac87<\tfrac{81}{56}<S_C<\tfrac52<6 .
+ \tag{713.3}
+$$
+
+Proof. The minimum eigenvalues before perturbation are $1/1600$ and
+$1/4000000$, respectively. Each perturbation has operator norm $t$,
+so Weyl's inequality proves faithfulness. The tail partial transpose
+has eigenvalue $-197/400$, proving entanglement. For irreducibility,
+the retained $00$ block of $\rho$ is the diagonal environmental matrix
+$\operatorname{diag}(1080,199,1)/1600$, with distinct entries.
+Any matrix commuting with it is diagonal. The retained $01$ block is
+$t|h\rangle\langle t_0|+(99/800)|t_0\rangle\langle t_1|$,
+so commutation forces all three diagonal entries equal.
+Thus even the source's environmental commutant is scalar.
+Taking the partial traces gives (713.2).
+
+Put $r=397/400$. The exact tail residual and the two losses used for
+the logarithm certificate are
+
+$$
+ \begin{aligned}
+ q_t&=2(r-z)=\tfrac{992499}{500000},\\
+ \Delta_t&=r\log(r/z)+(1-r)\log((1-r)/(1-z)),\\
+ \Delta_C&=\tfrac{27}{40}\log\tfrac9{10}
+       +\tfrac3{40}\log\tfrac1{10}-\tfrac34\log\tfrac25
+       -\tfrac45\log\tfrac45-\tfrac15\log\tfrac15
+       +\tfrac12\log\tfrac{319}{1600}.
+ \end{aligned}
+ \tag{713.4}
+$$
+
+For completeness, a rational enclosure of every logarithm in (713.4)
+is obtained by writing its argument $2^m y$, $1\le y\le2$.
+For $w=(y-1)/(y+1)\in[0,1/3]$,
+
+$$
+ 0\le\log y-2\sum_{j=0}^{71}\frac{w^{2j+1}}{2j+1}
+ \le\frac{2w^{145}}{145(1-w^2)}.
+ \tag{713.5}
+$$
+
+Use the same enclosure at $y=2$ for $m\log2$, reversing endpoints
+for negative coefficients. Rational substitution gives
+$\Delta_t>68/5$ and $1/10<\Delta_C<7/50$.
+Moreover $u=2t$, $\kappa\le t/(1/4000000)=1/2500$ and
+$M\le\|P\|_\infty/\lambda_{\min}(Q)=32/11<3$.
+Thus $\beta<1/625$ and, using $g_*\ge0$ and $q_t<2$,
+
+$$
+ G_6>
+ 6\cdot\tfrac14\cdot\tfrac{68}{5}
+       -4(\tfrac12+2t+\tfrac1{625})>18.
+$$
+
+Equation (711.2) gives $\Delta>7/2$, hence $S<8/7$ from $e\le2$.
+To bound the actual output residual, the head and flag blocks of
+$H=\rho_C-Y_C$ are $h_0I+h_xX+h_zZ$, with coefficients
+
+$$
+ \begin{aligned}
+ (h_0,h_x,h_z)_h
+ &=\left(\tfrac{81}{2552},-\tfrac{45}{638},
+                 \tfrac3{10}-\tfrac{18}{5\sqrt{319}}\right),\\
+ (h_0,h_x,h_z)_f
+ &=\left(-\tfrac{81}{2552},\tfrac{45}{638},
+                               -\tfrac3{2\sqrt{319}}\right).
+ \end{aligned}
+ \tag{713.6}
+$$
+
+Using $17.86<\sqrt{319}<17.87$, the head vector length exceeds
+$3/25$ and the flag vector length exceeds $21/200$.
+Each block has $|h_0|<1/20$, $|h_x|<3/40$, $|h_z|<1/10$.
+The qubit identity
+$\|h_0I+h_xX+h_zZ\|_1=2\max(|h_0|,\sqrt{h_x^2+h_z^2})$
+therefore gives $9/20<e_C<1/2$. Together with the bounds on
+$\Delta_C$, this gives $81/56<S_C<5/2$ and proves (713.3).
+The direct calculation certifies the score increase below six.
+
+The supplied replay, rerun at 90 decimal digits, gives diagnostic
+values $(\Delta,e,S)\simeq(3.554455850,0.801927924,0.180924570)$
+and $(\Delta_C,e_C,S_C)\simeq(0.137524340,0.461544989,1.548989634)$.
+It also detects $\|C(Y)-Y_C\|_1\simeq0.0728622515$.
+The inequalities in (713.3) certify the claimed score separation.
+

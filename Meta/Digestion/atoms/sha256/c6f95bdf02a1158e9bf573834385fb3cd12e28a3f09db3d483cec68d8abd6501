@@ -1,0 +1,34 @@
+**Proposition 714.1 (A positive common reverse radius despite score gain).**
+For the fixture (713.1), the equal-prior binary experiments with labels
+$(\rho,\sigma)$ and $(\rho_C,\sigma_C)$ have optimal error probabilities
+satisfying
+
+$$
+ R_C^*-R^*\ge\gamma
+ :=\frac{\theta q_t-4t}{4}
+ =\frac{1240623749}{10000000000}>0 .
+ \tag{714.1}
+$$
+
+Every joint CPTP decoder $D$ from the compressed system obeys
+
+$$
+ \max\{d_1(\rho,D\rho_C),d_1(\sigma,D\sigma_C)\}\ge\gamma .
+ \tag{714.2}
+$$
+
+Proof. The output tail labels coincide and the head difference has
+norm $3/4$, so $\|\rho_C-\sigma_C\|_1=3/4$.
+Before perturbation, direct sums give
+$\|\rho_0-\sigma_0\|_1=3/4+\theta q_t$.
+The two perturbations change this norm by at most $4t$.
+The Helstrom formula $R^*=1/2-\|\rho-\sigma\|_1/4$ proves (714.1).
+Contractivity and the triangle inequality give
+
+$$
+ \|\rho-\sigma\|_1-\|\rho_C-\sigma_C\|_1
+ \le\|\rho-D\rho_C\|_1+\|\sigma-D\sigma_C\|_1,
+$$
+
+which proves (714.2). The two labels in this lower bound are the source and reference.
+
