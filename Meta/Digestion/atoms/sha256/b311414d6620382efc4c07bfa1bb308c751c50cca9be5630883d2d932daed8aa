@@ -1,0 +1,91 @@
+## 47. Exact uniform Hodge heat exchange criterion
+
+**Theorem 47.1.**
+Let $(G_n)$ be an arbitrary finite graph sequence, with
+number of vertices $n$ in the formulas below replaced
+by $n_G=|V(G_n)|$ if the indices differ. Assume a common
+upper bound $d_*$ on non-loop degrees (counting parallel
+edges) and uniform positive lower and finite upper mass
+bounds $m_-\le m_v\le m_*$. There is no uniform positivity
+lower bound on the conductances.
+
+Then the following conditions are equivalent:
+
+(i) The positive weak-edge fragmentation density tends to zero:
+
+$$
+\lim_{c\downarrow0}\limsup_{n\to\infty}
+       \frac{f_{G_n}(c)}{n_G}=0 .
+$$
+
+(ii) The normalized positive spectrum has no nonzero mass
+collapsing toward zero:
+
+$$
+\lim_{\epsilon\downarrow0}\limsup_{n\to\infty}
+       \frac{N_{G_n}^+(\epsilon)}{n_G}=0 .
+$$
+
+(iii) The excess normalized Hodge heat traces above their
+actual kernel dimensions vanish in the thermodynamic
+long-time limit:
+
+$$
+\lim_{t\to\infty}\limsup_{n\to\infty}
+\frac{\operatorname{Tr}(e^{-t\Delta_i(G_n)})-b_i(G_n)}{n_G}
+=0,\qquad i=0,1 .
+$$
+
+These are also equivalent to the corresponding uniform
+supremum conditions over all indices $n$ of this fixed sequence, and to convergence of
+the normalized excess to zero along every joint sequence
+$n_j\to\infty,t_j\to\infty$.
+
+Proof. If (i) holds, use Theorem 45.1 with this common mass cap,
+so the mass-tail count is zero. For each $c>0$, the limsup
+of the normalized positive count at $\epsilon$ is at most
+the limsup fragmentation density plus
+$\sqrt{2m_*\epsilon/c}$. Take $\epsilon\downarrow0$
+first and then $c\downarrow0$. Conversely Theorem 46.1
+implies (i) from (ii), since its positive cutoff
+$2d_*c/m_-$ tends to zero with $c$.
+
+For (ii) to (iii), every normalized positive spectral
+measure has total mass at most one in either Hodge degree.
+Splitting at $\epsilon>0$ yields
+
+$$
+\frac{\operatorname{Tr}e^{-t\Delta_i}-b_i}{n_G}
+\le \frac{N_G^+(\epsilon)}{n_G}+e^{-t\epsilon}.
+$$
+
+Take the volume limsup, let $t\to\infty$, and then
+$\epsilon\downarrow0$. Conversely, the same excess trace
+is at least $e^{-t\epsilon}N_G^+(\epsilon)/n_G$.
+Let $\epsilon\downarrow0$ at fixed $t$ and then send
+$t\to\infty$ to get (ii).
+
+Each fixed finite graph has a strictly positive minimum
+positive eigenvalue when its positive spectrum is nonempty.
+For (i), its finitely many positive edge weights likewise
+have a minimum, so its fragmentation eventually vanishes.
+Consequently passing from a volume limsup to a supremum over
+all sequence indices makes no difference in these limits:
+after making the large-index bound small, decrease the
+cutoff (or increase the time) to handle the finitely many
+remaining graphs. The uniform form of (iii) implies
+every joint-limit assertion. If (iii) fails, monotonicity
+in $t$ yields a subsequence with times $t_j\to\infty$
+and indices $n_j\to\infty$ on which the excess is bounded
+below by a positive constant, proving the converse.
+
+In particular, under the degree and mass bounds, condition
+(i) exactly characterizes uniform exchange of the separate
+positive Hodge heat traces and projection onto their kernels.
+Whenever the Betti densities converge, this gives the
+corresponding equality of the per-vertex long-time and
+thermodynamic limits, and the joint convergence. The
+difference of the degree-zero and degree-one normalized
+heat traces already equals the Euler density for every
+finite graph and every time.
+

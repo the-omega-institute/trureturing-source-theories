@@ -1,0 +1,19 @@
+## 48. Proof provenance and physical scope
+
+The source is ../hodge/weak-cuts.txt, SHA256 efeac5c294e19e5dd1855349e0c5739b9eda151e4c718f342044e93220ce9d54.
+The independent Pro task de8899c6-4dce-4d25-8412-897d8335fa94 returned
+gpt_6_pro, effort pro and terminal stop. It verified the
+coordinate-intersection dimension, clipped weighted Rayleigh
+quotient, original and fragmented zero multiplicities,
+count-to-heat bound, converse under the common degree and
+lower-mass hypotheses, and all limit quantifiers.
+The fixed-sequence uniform supremum convention is explicit above.
+The preceding physical hidden-triple proof and exact component
+count replay remain the antecedents. The upper estimate allows
+arbitrary connectivity and degree, while the converse has the
+stated common degree and two-sided mass hypotheses. Betti density
+convergence is retained when an actual limiting Betti number
+per vertex is asserted. These results are independently audited
+ordinary proofs for the physical graph complex, awaiting kernel
+formalization.
+

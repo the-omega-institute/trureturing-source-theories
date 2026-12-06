@@ -1,0 +1,31 @@
+## 46. A matching physical fragmentation lower bound
+
+**Theorem 46.1.** Suppose the non-loop degree, counting
+parallel edges, is at most $d_*$ at every vertex and
+$m_v\ge m_->0$. For every $c>0$,
+
+$$
+N_G^+(2d_*c/m_-)\ge f_G(c).
+$$
+
+Proof. Let $U$ be the space of functions constant on each
+connected component of $G_{\ge c}$. Its dimension is
+$b_0(G_{\ge c})$. Only deleted weak edges contribute
+to its original energy. On this entire space,
+
+$$
+\begin{aligned}
+\mathcal E_G(x)
+&=\sum_{e:c_e<c}c_e|x_{e^+}-x_{e^-}|^2\\
+&\le2c\sum_{e:c_e<c}(|x_{e^+}|^2+|x_{e^-}|^2)\\
+&\le2cd_*\sum_v|x_v|^2
+\le(2cd_*/m_-)\,m(x).
+\end{aligned}
+$$
+
+Min-max gives at least $\dim U$ physical eigenvalues
+at most $2d_*c/m_-$, including the $b_0(G)$ zero modes.
+Subtracting the latter proves the lower bound.
+For $d_*=0$ there are no non-loop edges, all fragment
+counts and positive spectral counts vanish.
+

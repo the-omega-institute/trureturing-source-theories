@@ -3505,3 +3505,248 @@ proofs establish the uniform bounds and all asymptotics.
 Formalization and frozen declarations remain queued.
 
 ## 追加锚（本行以下为增补区）
+
+## 45. Weak-edge fragmentation and capacity-tail upper bounds
+
+Use the actual weighted graph incidence and Hodge conventions of
+§41. For a positive cutoff $c$, let $G_{\ge c}$ be the
+spanning graph obtained by deleting all non-loop edges of
+conductance less than $c$. Keep all vertex capacities and all
+remaining physical edge weights. Define the number of newly
+fragmented components
+
+$$
+f_G(c)=b_0(G_{\ge c})-b_0(G)\ge0.
+$$
+
+Loops can be kept throughout because they do not change
+connectivity or $\Delta_0$. The Hodge kernel in degree one
+may include loops, but the common positive spectrum identity
+remains exact.
+
+Define $N_G^+(\epsilon)=\#\{0<\lambda_j(\Delta_0(G))
+\le\epsilon\}$, counting multiplicity.
+
+**Theorem 45.1 (Fragmentation upper and mass-tail correction).**
+For every positive $c,m_*$, write
+$r_G(m_*)=\#\{v:m_v>m_*\}$. Then every such finite graph,
+with arbitrary degrees and positive capacities, satisfies
+
+$$
+\begin{aligned}
+N_G^+(\epsilon)
+&\le f_G(c)+r_G(m_*)+
+n\sqrt{2m_*\epsilon/c},\\
+\frac{\operatorname{Tr} e^{-t\Delta_i(G)}-b_i(G)}{n}
+&\le \frac{f_G(c)+r_G(m_*)}{n}
+  +\sqrt{\frac{\pi m_*}{2ct}},\qquad i=0,1 .
+\end{aligned}
+$$
+
+Proof. In the vertex-function variables of §43, the
+weighted generalized energy quotient has numerator
+$\mathcal E_G(x)=\sum_e c_e|x_{e^+}-x_{e^-}|^2$ and
+denominator $m(x)=\sum_v m_v|x_v|^2$.
+First replace all masses by
+$m_v'=\min(m_v,m_*)$, and delete the weak non-loop edges.
+Call the resulting physical operator $\Delta'$.
+Let $U$ be the spectral subspace of $\Delta_0(G)$ with
+eigenvalues at most $\epsilon$, including all zero modes,
+transferred to the vertex-function coordinates.
+Every nonzero $x\in U$ has
+$\mathcal E_G(x)\le\epsilon m(x)$.
+The intersection with the coordinate hyperplanes
+$x_v=0$ at all $r_G(m_*)$ heavy vertices has dimension
+at least $\dim U-r_G(m_*)$. On this intersection
+$m(x)=m'(x)$, and the strong-edge energy is no larger
+than $\mathcal E_G(x)$. Its Rayleigh quotient for
+$\Delta'$ is therefore at most $\epsilon$.
+The min-max dimension principle gives
+
+$$
+b_0(G)+N_G^+(\epsilon)-r_G(m_*)
+\le b_0(G_{\ge c})+N_{\Delta'}^+(\epsilon).
+$$
+
+The truncated graph has the mass cap and conductance floor
+required by Theorem 41.1. Substitute its uniform
+spectral bound to obtain the first inequality.
+
+For every $\lambda>0$,
+$e^{-t\lambda}=\int_\lambda^\infty t e^{-ts}\,ds$.
+Sum over the finite positive spectrum. The counting bound
+gives the constant term $f_G(c)+r_G(m_*)$ and the square-root
+term $n\sqrt{2m_*/c}\,t^{-1/2}\Gamma(3/2)$,
+where $\Gamma(3/2)=\sqrt\pi/2$. This is the displayed
+trace bound. The degree-one positive spectrum agrees
+with degree zero, which proves the result for both.
+
+## 46. A matching physical fragmentation lower bound
+
+**Theorem 46.1.** Suppose the non-loop degree, counting
+parallel edges, is at most $d_*$ at every vertex and
+$m_v\ge m_->0$. For every $c>0$,
+
+$$
+N_G^+(2d_*c/m_-)\ge f_G(c).
+$$
+
+Proof. Let $U$ be the space of functions constant on each
+connected component of $G_{\ge c}$. Its dimension is
+$b_0(G_{\ge c})$. Only deleted weak edges contribute
+to its original energy. On this entire space,
+
+$$
+\begin{aligned}
+\mathcal E_G(x)
+&=\sum_{e:c_e<c}c_e|x_{e^+}-x_{e^-}|^2\\
+&\le2c\sum_{e:c_e<c}(|x_{e^+}|^2+|x_{e^-}|^2)\\
+&\le2cd_*\sum_v|x_v|^2
+\le(2cd_*/m_-)\,m(x).
+\end{aligned}
+$$
+
+Min-max gives at least $\dim U$ physical eigenvalues
+at most $2d_*c/m_-$, including the $b_0(G)$ zero modes.
+Subtracting the latter proves the lower bound.
+For $d_*=0$ there are no non-loop edges, all fragment
+counts and positive spectral counts vanish.
+
+## 47. Exact uniform Hodge heat exchange criterion
+
+**Theorem 47.1.**
+Let $(G_n)$ be an arbitrary finite graph sequence, with
+number of vertices $n$ in the formulas below replaced
+by $n_G=|V(G_n)|$ if the indices differ. Assume a common
+upper bound $d_*$ on non-loop degrees (counting parallel
+edges) and uniform positive lower and finite upper mass
+bounds $m_-\le m_v\le m_*$. There is no uniform positivity
+lower bound on the conductances.
+
+Then the following conditions are equivalent:
+
+(i) The positive weak-edge fragmentation density tends to zero:
+
+$$
+\lim_{c\downarrow0}\limsup_{n\to\infty}
+       \frac{f_{G_n}(c)}{n_G}=0 .
+$$
+
+(ii) The normalized positive spectrum has no nonzero mass
+collapsing toward zero:
+
+$$
+\lim_{\epsilon\downarrow0}\limsup_{n\to\infty}
+       \frac{N_{G_n}^+(\epsilon)}{n_G}=0 .
+$$
+
+(iii) The excess normalized Hodge heat traces above their
+actual kernel dimensions vanish in the thermodynamic
+long-time limit:
+
+$$
+\lim_{t\to\infty}\limsup_{n\to\infty}
+\frac{\operatorname{Tr}(e^{-t\Delta_i(G_n)})-b_i(G_n)}{n_G}
+=0,\qquad i=0,1 .
+$$
+
+These are also equivalent to the corresponding uniform
+supremum conditions over all indices $n$ of this fixed sequence, and to convergence of
+the normalized excess to zero along every joint sequence
+$n_j\to\infty,t_j\to\infty$.
+
+Proof. If (i) holds, use Theorem 45.1 with this common mass cap,
+so the mass-tail count is zero. For each $c>0$, the limsup
+of the normalized positive count at $\epsilon$ is at most
+the limsup fragmentation density plus
+$\sqrt{2m_*\epsilon/c}$. Take $\epsilon\downarrow0$
+first and then $c\downarrow0$. Conversely Theorem 46.1
+implies (i) from (ii), since its positive cutoff
+$2d_*c/m_-$ tends to zero with $c$.
+
+For (ii) to (iii), every normalized positive spectral
+measure has total mass at most one in either Hodge degree.
+Splitting at $\epsilon>0$ yields
+
+$$
+\frac{\operatorname{Tr}e^{-t\Delta_i}-b_i}{n_G}
+\le \frac{N_G^+(\epsilon)}{n_G}+e^{-t\epsilon}.
+$$
+
+Take the volume limsup, let $t\to\infty$, and then
+$\epsilon\downarrow0$. Conversely, the same excess trace
+is at least $e^{-t\epsilon}N_G^+(\epsilon)/n_G$.
+Let $\epsilon\downarrow0$ at fixed $t$ and then send
+$t\to\infty$ to get (ii).
+
+Each fixed finite graph has a strictly positive minimum
+positive eigenvalue when its positive spectrum is nonempty.
+For (i), its finitely many positive edge weights likewise
+have a minimum, so its fragmentation eventually vanishes.
+Consequently passing from a volume limsup to a supremum over
+all sequence indices makes no difference in these limits:
+after making the large-index bound small, decrease the
+cutoff (or increase the time) to handle the finitely many
+remaining graphs. The uniform form of (iii) implies
+every joint-limit assertion. If (iii) fails, monotonicity
+in $t$ yields a subsequence with times $t_j\to\infty$
+and indices $n_j\to\infty$ on which the excess is bounded
+below by a positive constant, proving the converse.
+
+In particular, under the degree and mass bounds, condition
+(i) exactly characterizes uniform exchange of the separate
+positive Hodge heat traces and projection onto their kernels.
+Whenever the Betti densities converge, this gives the
+corresponding equality of the per-vertex long-time and
+thermodynamic limits, and the joint convergence. The
+difference of the degree-zero and degree-one normalized
+heat traces already equals the Euler density for every
+finite graph and every time.
+
+**Corollary 47.2 (Weak-edge and capacity-tail sufficient condition).**
+Without bounded degrees, or a uniform mass cap, the upper
+bound in Theorem 45.1 still proves the uniform exchange if
+
+$$
+\lim_{c\downarrow0}\limsup_n f_{G_n}(c)/n_G=0,\qquad
+\lim_{m_*\to\infty}\limsup_n r_{G_n}(m_*)/n_G=0 .
+$$
+
+Choose $c,m_*$ first to make both nonnegative volume
+density terms small and then send $t$ large. This permits
+arbitrary relative rates of conductance and mass outliers
+under the two stated density conditions.
+
+The criterion is formulated on the actual weighted graph,
+retains every weak positive edge before taking the spectral
+operator, and quantifies exactly when positive Hodge mass
+can turn into apparent zero spectral mass. In the port-invisible
+weak-triple construction of §43, at each fixed small
+$c>0$, the second family loses all internal and attachment
+edges for sufficiently large $n$ and has $3n$ newly
+fragmented components. The first family loses only the
+attachments and has $n$ new components. Both weak-cut
+densities persist and their separate Hodge heat limits
+are allowed to fail uniformity. The exact difference of
+their hidden spectral contributions was computed in §43.
+
+## 48. Proof provenance and physical scope
+
+The source is ../hodge/weak-cuts.txt, SHA256 efeac5c294e19e5dd1855349e0c5739b9eda151e4c718f342044e93220ce9d54.
+The independent Pro task de8899c6-4dce-4d25-8412-897d8335fa94 returned
+gpt_6_pro, effort pro and terminal stop. It verified the
+coordinate-intersection dimension, clipped weighted Rayleigh
+quotient, original and fragmented zero multiplicities,
+count-to-heat bound, converse under the common degree and
+lower-mass hypotheses, and all limit quantifiers.
+The fixed-sequence uniform supremum convention is explicit above.
+The preceding physical hidden-triple proof and exact component
+count replay remain the antecedents. The upper estimate allows
+arbitrary connectivity and degree, while the converse has the
+stated common degree and two-sided mass hypotheses. Betti density
+convergence is retained when an actual limiting Betti number
+per vertex is asserted. These results are independently audited
+ordinary proofs for the physical graph complex, awaiting kernel
+formalization.
+
+## 追加锚（本行以下为增补区）
