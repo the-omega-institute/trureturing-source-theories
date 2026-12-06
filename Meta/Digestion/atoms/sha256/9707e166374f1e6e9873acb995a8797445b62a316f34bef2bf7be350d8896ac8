@@ -1,0 +1,121 @@
+## 60. Original denominators and the grouped Haar binary POVM
+
+Let A, B̃ be the actual trace-one physical mixtures for arbitrary
+independent Borel frame priors, including singular, atomic and
+supply-dependent priors. In the original endpoint sectors retain their
+positive eigenpairs (λ_i,a_i),(μ_j,b_j), including all sector masses.
+Write x=λ_i+μ_j, w=λ_iμ_j|⟨a_i,b_j⟩|², and
+
+    K=Σw/x, F(q)=Σw q²/(x+q)², W(q)=Σ_{x≤q}w.       (60.1)
+
+The sums include the true endpoint tuple z. For any physical effect
+0≤D≤I deciding alternative, weighted Cauchy after splitting the overlap
+through D and I-D gives
+
+    [λ_iμ_j/(λ_i+μ_j)]|⟨a_i,b_j⟩|²
+      ≤λ_i|⟨a_i,Db_j⟩|²+μ_j|⟨a_i,(I-D)b_j⟩|².
+
+Sum and use Bessel, D²≤D and (I-D)²≤I-D. Even if D mixes endpoint
+sectors, their partial Bessel sums are bounded by the global sums. Thus
+
+    K≤Tr(AD)+Tr(B̃(I-D)), F(q)≤qK/4, W(q)≤qK.        (60.2)
+
+The scalar bounds use q²x/(x+q)²≤q/4 and, for x≤q, w≤qw/x.
+The physical record decision of §57 is such an effect. Its worst errors
+bound the two prior integrals for every allowed prior, so, absorbing 2,
+
+    K≤exp[-(C_E(h)+ε_h)T+O_h(B+log(T+1))],
+    F(e^{-sT})≤(1/4)exp[-(C_E(h)+ε_h+s)T+O_h(B+log(T+1))],
+    W(e^{-sT})≤exp[-(C_E(h)+ε_h+s)T+O_h(B+log(T+1))].
+                                                               (60.3)
+
+Here s≥0 and the same q=e^{-sT} is common to the whole experiment.
+The endpoint improvement ε₁=1/25000000 is available. No normalized
+sector spectrum, inverse Gram surrogate or altered denominator is used.
+
+We explicitly verify the additional operator step requested by the
+independent Pro audit. Pinned [Proposition 14.1, lines 714–750][S14]
+states, for arbitrary probability priors, Bayes error between K/2 and
+4K for the grouped square-root upper test. It further states the
+worst-frame upper bound C_h(T+1)K under physical Haar priors. Its precise
+operator comparison can be reproduced without a continuum label inverse.
+Let U,V have columns √λ_i a_i, √μ_j b_j on the finite positive physical
+spectral supports, and set
+
+    S=A+B̃, W₀=[U,V], H=W₀*W₀,
+    D₀=diag(U*U,V*V), H_t=(1-t)D₀+tH.
+
+The actual effects are E₀=S^(-1/2)AS^(-1/2) and
+E₁=S^(-1/2)B̃S^(-1/2) on supp S; the inverse square root is zero on
+ker S. Add the kernel projector to E₀, for example. The effects are
+real, positive and sum to I. Every supplied state is on supp S for Haar;
+for arbitrary priors the Bayes statement concerns their supported states.
+Polar decomposition yields W₀*S^(-1/2)W₀=√H. Each of the two trace
+errors equals the squared Hilbert–Schmidt norm of its off-diagonal
+block; hence that squared norm is their equal-weight Bayes error.
+
+For t<1, differentiating √H_t gives a Sylvester equation. In the H_t
+eigenbasis its squared derivative norm is at most
+
+    ⟨H-D₀,(L_{H_t}+R_{H_t})^(-1)(H-D₀)⟩_HS
+       ≤2K/(1-t).                                   (60.4)
+
+The first bound uses (√x+√y)²≥x+y. For the second,
+H_t≥(1-t)D₀ implies the same ordering of the positive left-plus-right
+multiplication operators, whose inverses reverse order. In the D₀
+eigenbasis the off-diagonal contributions sum to exactly 2K, with the
+original λ_i+μ_j. Integrating √(2K/(1-t)) up to 1 gives
+||√H-√D₀||_HS²≤8K, including singular H by continuity. Its two
+off-diagonal blocks contribute equally, proving Bayes error ≤4K.
+Conversely (60.2) proves Bayes error ≥K/2 for every binary test.
+Also integrating each summand proves K=∫₀^∞F(q)dq/q², as in §14.
+
+For clarity, the exact Haar domination used here is, for k=0,1,
+
+    ρ_{M(W,δ_k),S}≤L_{δ_k}(T+1) A_{k,H},
+    δ₀=0, δ₁=h, A_{0,H}=A_H, A_{1,H}=B̃_H,          (60.5)
+
+uniformly in every physical frame W and every true supply of total
+length T. H is uniform probability in angle on each complete physical
+orientation circle, with weight 1/2 on each orientation. At h=1 push
+this measure forward to the single physical alternative circle; duplicate
+orientation labels have no effect. The closure δ_k is fixed, entries
+are uniformly positive, and one frame remains shared across all blocks.
+These are unnormalized-sector, trace-one physical states and mixtures.
+
+Here is why the linear factor in the pinned proposition applies. For
+fixed closure and orientation, the nine positive entry square roots are
+algebraic Laurent functions of z=e^{it} on a fixed finite normalized
+Riemann surface. The lifted real circle is embedded and has a pole-free
+analytic collar. Every sector amplitude against a test vector is a
+linear combination of products of T such roots, with its unchanged
+factor 3^(-B/2). Its poles occur only over 0,∞ with orders O(T).
+Cut the surface along the lifted circle. On either component the
+Dirichlet Green functions for these fixed poles vanish at the boundary
+and are O(|Im t|) in the collar. Subtracting their pole-weighted sum
+from log|f| and applying the maximum principle gives
+|f(t+iy)|≤exp(C_hT|y|)max_real|f|. Zeros cause no difficulty for this
+subharmonic inequality. Cauchy's estimate on radius c_h/(T+1) yields
+max_real|f'|≤C_h(T+1)max_real|f|. An arc of length c_h/(T+1) around
+a maximum then has |f| at least half its maximum. Integrating |f|²
+over Haar gives |f(t)|²≤C_h(T+1)∫|f|²dH. Apply this to each true
+endpoint sector and sum, then include the orientation weight. Testing
+against all physical vectors proves precisely (60.5). The constants
+are independent of B because each amplitude still has total degree T.
+
+By (60.5), for every effect E,
+Tr(ρ_{W,k}E)≤L_{δ_k}(T+1)Tr(A_{k,H}E). Apply this to the two error
+effects of the grouped Haar test. Their sum of prior errors is ≤8K_H
+by (60.4); each worst conditional error is therefore ≤C_h(T+1)K_H.
+Combining with (60.3) proves the collective assertion of Theorem 57.1.
+The lower Bayes comparison alone could not prove this upper assertion.
+
+The linear domination extends to a prior π_k≥κ_kH with a fixed κ_k>0,
+with constants multiplied by κ_k^(-1). It does not follow for arbitrary
+full-support, singular or supply-dependent priors without such a uniform
+lower bound. For example, the full-support density proportional to
+(1-cos(t-t_*))² near a quadratic maximum of a one-edge-sector mass
+p(t)^T has mean O(p(t_*)^T T^(-5/2)), requiring domination factor at
+least order T^(5/2). This is the explicit limitation after Proposition
+14.1. The all-prior statements (60.2)–(60.3) do not require domination.
+

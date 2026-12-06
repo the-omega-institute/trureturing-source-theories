@@ -1,0 +1,44 @@
+## 62. Sources and verification boundary
+
+[S14]: https://github.com/the-omega-institute/trureturing-source-theories/blob/8cc022cc1f63b6e7f7c0fc8aa52cf8f7f626bd32/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L714-L750
+
+The exact source is Theory 8cc022cc1f63b6e7f7c0fc8aa52cf8f7f626bd32,
+this manuscript, SHA-256
+48a4511be65862019f58e6974ca07bf8aa5aee76d6194d69a3903c5615b412a1.
+The physical model and edge tilt argument are §§1–2, 9, 13 and 45;
+the original spectral definitions are (45.1)–(45.2). Proposition 14.1
+and its immediately following density qualification give the exact
+grouped-test and Haar hypotheses reproduced in §60; §47 restates them.
+The null cycle bound is (49.3); the endpoint receiver and its limitation
+are §§50–55. The existing small-s and small-h closures are §§15, 45–48.
+All these dependencies were read in the immutable local source object.
+
+The complete native author proof is crossdomain-dec06-round12/mps/proof.txt,
+“A physical high-contrast stabilization, and the limit of the endpoint
+counterexample”. The independent Pro audit is the complete sibling
+mps-review-oracle-answer.txt. The present independent source check and
+derivation resolve its Proposition-14.1/Haar caveat, with kernel and
+error-normalization conventions explicit. The far-pair comparison in
+(58.10) is to the global C_E(1); no stronger pairwise statement from
+the audit is needed. The finite no-click exponent is floor(ℓ/3) per
+block, as in (57.6), rather than one passing trial for every block.
+
+Main is fixed at d640932c76fbe70fd4672b594d7c2d9818960e0e and its
+Mathlib pin is 56a005855ea17e0b0958f73ec801ae140b0a1679. The targeted
+formal sources StationaryGramRank.lean, ChernoffInformationZeroCriterion.lean,
+MarkovAdditiveGlobal.lean and InwardArborescence.lean supply finite
+Gram/nullity, classical information, Perron/Doob and directed-tree
+infrastructure; none is claimed to formalize this physical continuum
+theorem. No finite-pure-label Gram theorem, independently resampled-frame
+Chernoff theorem, iid quantum-type theorem or literature priority claim
+is imported into the proof.
+
+The independent-verification.py and independent-verification.json in
+crossdomain-dec06-round12/mps-review retain immutable-source receipts,
+exact rational margin checks and bounded deterministic physical-word
+and original-operator consistency checks; native-terminal.log and
+native-terminal-result.json retain actual execution and exit status.
+Those finite checks corroborate the analytic proof, not certify a
+continuum by sampling. This is an ordinary analytic result, with no
+Lean build, kernel verification, official acceptance or external posting.
+

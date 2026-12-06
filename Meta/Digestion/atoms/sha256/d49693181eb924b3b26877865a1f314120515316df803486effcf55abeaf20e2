@@ -1,0 +1,100 @@
+**Theorem 57.1 (High-contrast physical stabilization).** A single real,
+frame-independent three-edge POVM, followed by a decision on its entire
+record, has maximum of its two worst conditional errors bounded by
+
+    R(S;h)≤exp[-(C_E(h)+ε_h)T+O_h(B+log(T+1))],
+    ε_h=3/100000000,  1-10^(-7)≤h≤1.                 (57.2)
+
+At h=1, ε₁ may be replaced by 1/25000000. The same exponent lower
+bounds the performance of the original grouped square-root binary POVM
+formed from the two physical Haar mixtures. The latter statement uses
+the original Sylvester energy and the exact hypotheses of Proposition
+14.1, as proved explicitly in §60 below. No exact unrestricted exponent
+or full E_pair(h)+s band at these larger contrasts is asserted.
+
+Here is the physical POVM. Let c_j,a_j be the two orthonormal oriented
+triangle words starting and ending at j. On the legal three-edge space put
+
+    D_j=|c_j-a_j⟩⟨c_j-a_j|/2, D=Σ_jD_j, P_g=I-D,
+    E_click,j=D_j, E_good,w=P_g|w⟩⟨w|P_g              (57.3)
+
+for every legal word w. Each D_j is a rank-one orthogonal projection;
+the three ranges are orthogonal. Thus the effects sum to P_g²+D=I.
+Complete arbitrarily on the illegal-word space, annihilated by all
+supplied states. On the two triangle words, P_gc_j=P_ga_j=(c_j+a_j)/2.
+For any physical X write its directed cycle products as F_X,+,F_X,- and
+
+    α_X=√F_X,+, β_X=√F_X,-,
+    c_X=(α_X+β_X)/2, d_X=(α_X-β_X)²/2.
+
+The conditional probabilities, given the initial vertex, are c_X² for
+each good triangle and d_X for its click. Every other good word retains
+its original transition-product probability. These conditional transfers
+have no stationary factor; the factor 1/3 occurs once per true block.
+The two amplitudes interfere before measurement, so this is an actual
+coherent POVM, rather than classical directed counts and preparation.
+
+For 0<θ<1 its exact coefficient transfer between M,N is
+
+    Q_θ=G_θ³+ζ_θ I,
+    ζ_θ=2c_M^(2θ)c_N^(2-2θ)+d_M^θ d_N^(1-θ)
+          -F_M,+^θ F_N,+^(1-θ)-F_M,-^θ F_N,-^(1-θ). (57.4)
+
+The directed cycle products do not depend on the root. This proves that
+the correction is scalar. Positive powers of zero have their usual
+value. All good probabilities are positive. In particular Q_θ is a
+strictly positive matrix, and its Perron vector is that of G_θ:
+
+    ρ(Q_θ)=ρ(G_θ)³+ζ_θ.                              (57.5)
+
+In a true block ℓ=3n+s, 0≤s≤2, the exact measured coefficient is
+
+    Z_ℓ(θ)=(1/3)1ᵗG_θ^s Q_θ^n1.                   (57.6)
+
+Indeed all effects preserve the triple endpoints; every outcome records
+those endpoints. Conditional physical amplitudes factor at these cuts,
+which are measured coordinates, not stationary preparations. Only true
+blocks are independent, so the full coefficient is ∏_b Z_{ℓ_b}(θ).
+
+Fix θ=21/40 from now on and put
+
+    C_rec(h)=min_{M,N}[-(1/3)log ρ(Q_θ(M,N))],
+    V=Σ_b floor(ℓ_b/3),   T-2B≤3V≤T.                 (57.7)
+
+Uniform positive bounds and a positive Perron vector give
+Z_ℓ≤C_hρ(Q_θ)^n; the remaining G_θ^s is substochastic. The bound is
+uniform over the compact physical pair family and s∈{0,1,2}. Thus the
+coefficient is ≤C_h^B exp(-3VC_rec(h)). This statement, with V retained,
+is finite-supply; it imposes no lower bound on individual block lengths.
+
+For completeness the composite decision costs only polynomial factors.
+Choose angle nets of mesh (T+1)^(-2) on each hypothesis's complete
+physical circles and compare their maximum record likelihoods. For
+fixed h<1 all click probabilities are strictly positive, as proved in
+§61; the other probabilities are positive sums of amplitudes squared.
+Their log derivatives are bounded on the compact circles. Consequently
+each whole-record log likelihood is O_h(T)-Lipschitz. A nearest net
+point changes it by O_h(1/T). Under a null, an error requires an opposing
+net likelihood to exceed the true likelihood up to this factor; apply
+Markov's inequality with power 1-θ. Under an alternative use power θ.
+The coefficient is (57.6) in either case. Union over polynomially many
+net points proves risk ≤poly_h(T)C_h^B exp(-3VC_rec(h)). At h=1 any click
+decides null immediately; on good records use their original,
+unnormalized likelihoods, which remain positive and smooth. No frame
+is fitted separately by block. Hence the same conclusion holds there.
+
+The edge benchmark (57.1) follows by the same argument with transfer
+G_t: its exact coefficient is ∏_b(1/3)1ᵗG_t^{ℓ_b}1, with logarithm
+T logρ(G_t)+O(B), uniformly also in t∈[0,1]. For the converse fix a
+least-favorable physical pair and optimize its full finite coefficient.
+Under the tilted path law the bounded log-likelihood increments have
+variance O(T). To see this, each finite-horizon tilted transition has
+columns proportional to (G_t)_{ij}f_i with f_i>0. They share a common
+probability component of mass at least a/b; conditional expectations
+therefore contract oscillations by 1-a/b. Sum the resulting geometric
+covariance bound within true blocks; different blocks are independent.
+The tilted likelihood mean is zero at an interior optimum, with the
+appropriate one-sided sign at an endpoint. Chebyshev on two standard
+deviations bounds the pair Bayes error below by its minimum coefficient
+times (3/8)exp(-O(√T)). This proves the matching exponent for B=o(T).
+

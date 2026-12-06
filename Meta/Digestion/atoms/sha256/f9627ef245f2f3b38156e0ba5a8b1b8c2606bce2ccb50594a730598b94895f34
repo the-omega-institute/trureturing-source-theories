@@ -1,0 +1,81 @@
+## 61. Endpoint support information and the open pair band
+
+The reversible undirected-count receiver of §52 accepts the enlarged
+space P_U(S), which contains every actual h=1 alternative support but
+also the amplitudes of all positive symmetric transitions. Thus
+supp B̃₁≤P_U implies K≤Tr(AP_U). A lower bound on Tr(AP_U), or its
+matched exponent J_*<E_pair(1), gives no lower bound on K, F or the
+optimal physical risk. That reversed implication is the first defect
+in treating §54's receiver exponent as a full-model counterexample.
+
+There is an explicit physical missing direction. Fix a seven-edge
+closed path sector at j. Select the six complete undirected cells C_m
+with each of the three off-diagonal undirected edges used once and loop
+profile either 4 at k or 2 at each of k,l. Put L₀=1+2r,
+
+    C₁=1/3+2r²/(3L₀²),
+    z_w=(1-C₁)/|C_m| for the profile 4 at k,
+    z_w=-2C₁/|C_m| for the profile 2 at k,2 at l,
+    z_w=0 otherwise.                                (61.1)
+
+Every cell is nonempty by inserting its loops into a triangle. Include
+both orientations and all legal loop orderings, so z lies in ran P_U.
+For symmetric N, the average amplitude in C_m is
+3^(-1/2)√(N₀₁N₁₂N₂₀)∏N_kk^{m_k/2}. The actual alternative has
+ΣN_kk=L₀ and ΣN_kk²=L₀²/3+2r²/3, since its diagonal cosine radius
+is 2r/3. Consequently
+
+    ⟨z,v_N,jj⟩=3^(-1/2)√(N₀₁N₁₂N₂₀)
+                [ΣN_kk²-C₁(ΣN_kk)²]=0.             (61.2)
+
+The null diagonal radius is r/3, giving C₀=1/3+r²/(6L₀²).
+Path reversal bijects the two orientations within every complete cell.
+The null overlap is therefore
+
+    ⟨z,v_M,jj⟩=(√F_M,++√F_M,-)/(2√3)
+                       ·L₀²(C₀-C₁)≠0,             (61.3)
+
+because L₀²(C₀-C₁)=-r²/2. The normalized |z⟩⟨z| is an actual
+alternative-dark effect inside P_U with positive null probability.
+This proves strict support inclusion in a null-visible direction, not
+an asymptotic exponent for the omitted information.
+
+Nor can the old no-click decision be continued by support continuity.
+At any closure δ<1 the off-diagonal symmetric entries have sum 1-r
+and cosine radius r(1+δ)/3; cyclic skew is r(1-δ)/(2√3). Expanding
+their two cycle products gives, up to orientation exchange,
+
+    F_δ,+-F_δ,-=r(1-δ)[(1-r)²-r²δ]/(3√3)>0.         (61.4)
+
+Thus d_δ(W)>0 for every frame if δ<1, but d₁≡0. The passing transfer
+of the triangle click instrument is M_δ³-d_δI, whose column sums are
+1-d_δ. A true block of length ℓ has no-click probability
+(1-d_δ)^{floor(ℓ/3)}, and a full supply has exactly (1-d_δ)^V.
+Compactness gives a positive minimum d_h for every fixed h<1. If
+B=o(T), V∼T/3 and this probability vanishes exponentially. The rule
+“alternative iff no clicks” then has alternative error tending to one.
+Since P_U≤P_good, the longer reversible-support one-sided test also
+fails in this way. The full-record likelihood decision retains the
+clicks and avoids this failure; it uses neither stationary restarts nor
+continuity of support projectors.
+
+Precisely, the still open general assertion is the original common-floor
+upper bound, uniformly over the allowed independent Borel priors and
+deterministic B=o(T) supplies, at every fixed contrast outside the
+already proved small-h regime and every as-yet-uncovered
+0<s<E_pair(h):
+
+    F_S(e^{-sT})≤exp[-(E_pair(h)+s)T+o(T)].           (61.5)
+
+Section 15 already covers a nonempty small-s interval at every fixed h;
+§§45–48 cover the full band for 0<h<h_* with existential h_*>0.
+Other previously covered subintervals remain covered. The new (60.3)
+has coefficient C_E(h)+ε_h+s, not E_pair(h)+s, and does not close the
+remaining band, including at h=1. No full-model counterfamily is given.
+The exact larger-contrast unrestricted minimax exponent and exact Haar
+floor rate in the remaining band are likewise not identified. Further
+progress must retain the actual fixed-radius alternatives and control
+the original continuous Gram spectrum, or give an actual-prior lower
+bound on the original F or optimal error. A receiver's shortfall or
+finite support inclusion alone cannot supply that converse.
+

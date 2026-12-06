@@ -4249,3 +4249,537 @@ source certification, Lean/kernel verification, official acceptance or
 external publication is claimed by this audit.
 
 ## 追加锚（本行以下为增补区）
+
+## 57. A physical receiver at fixed high contrast
+
+Retain the model, physical supply and original spectral conventions of
+§§1, 13–15 and 45–56. In particular, r=1/75, a=24/25, b=79/75,
+P=11ᵗ/3, Q=I-P and M(W,δ)=P+rQ+r(uvᵗ+δvuᵗ), W=(u,v)∈O(2).
+The null has δ=0 and the alternative δ=h. Both complete orientation
+circles, and independent choices of the two nuisance frames, are allowed.
+One frame is shared across all blocks under each hypothesis. A supply
+S=(ℓ₁,…,ℓ_B) consists of genuinely independently stationary preparations,
+not cuts followed by restarts; T=Σℓ_b. The actual endpoint-vector
+coordinate is 3^(-1/2)∏√M_{x_t,x_{t-1}} per true block. Entries remain
+in [a/3,b/3], with length-one injectivity and parent-gap lower bound 41/81.
+All contrasts in this append are fixed independently of T.
+
+Define the complete physical edge-readout benchmark by
+
+    G_θ(M,N)_{ij}=M_{ij}^θ N_{ij}^{1-θ},
+    C_E(M,N)=max_{0≤θ≤1}[-log ρ(G_θ(M,N))],
+    C_E(h)=min_{M∈M₀,N∈M_h} C_E(M,N).                 (57.1)
+
+For B=o(T), this is the full edge-record minimax exponent. It differs
+from E_pair(h)=-2 max_{M,N}log ρ(G_{1/2}(M,N)) in (45.2).
+
+**Theorem 57.1 (High-contrast physical stabilization).** A single real,
+frame-independent three-edge POVM, followed by a decision on its entire
+record, has maximum of its two worst conditional errors bounded by
+
+    R(S;h)≤exp[-(C_E(h)+ε_h)T+O_h(B+log(T+1))],
+    ε_h=3/100000000,  1-10^(-7)≤h≤1.                 (57.2)
+
+At h=1, ε₁ may be replaced by 1/25000000. The same exponent lower
+bounds the performance of the original grouped square-root binary POVM
+formed from the two physical Haar mixtures. The latter statement uses
+the original Sylvester energy and the exact hypotheses of Proposition
+14.1, as proved explicitly in §60 below. No exact unrestricted exponent
+or full E_pair(h)+s band at these larger contrasts is asserted.
+
+Here is the physical POVM. Let c_j,a_j be the two orthonormal oriented
+triangle words starting and ending at j. On the legal three-edge space put
+
+    D_j=|c_j-a_j⟩⟨c_j-a_j|/2, D=Σ_jD_j, P_g=I-D,
+    E_click,j=D_j, E_good,w=P_g|w⟩⟨w|P_g              (57.3)
+
+for every legal word w. Each D_j is a rank-one orthogonal projection;
+the three ranges are orthogonal. Thus the effects sum to P_g²+D=I.
+Complete arbitrarily on the illegal-word space, annihilated by all
+supplied states. On the two triangle words, P_gc_j=P_ga_j=(c_j+a_j)/2.
+For any physical X write its directed cycle products as F_X,+,F_X,- and
+
+    α_X=√F_X,+, β_X=√F_X,-,
+    c_X=(α_X+β_X)/2, d_X=(α_X-β_X)²/2.
+
+The conditional probabilities, given the initial vertex, are c_X² for
+each good triangle and d_X for its click. Every other good word retains
+its original transition-product probability. These conditional transfers
+have no stationary factor; the factor 1/3 occurs once per true block.
+The two amplitudes interfere before measurement, so this is an actual
+coherent POVM, rather than classical directed counts and preparation.
+
+For 0<θ<1 its exact coefficient transfer between M,N is
+
+    Q_θ=G_θ³+ζ_θ I,
+    ζ_θ=2c_M^(2θ)c_N^(2-2θ)+d_M^θ d_N^(1-θ)
+          -F_M,+^θ F_N,+^(1-θ)-F_M,-^θ F_N,-^(1-θ). (57.4)
+
+The directed cycle products do not depend on the root. This proves that
+the correction is scalar. Positive powers of zero have their usual
+value. All good probabilities are positive. In particular Q_θ is a
+strictly positive matrix, and its Perron vector is that of G_θ:
+
+    ρ(Q_θ)=ρ(G_θ)³+ζ_θ.                              (57.5)
+
+In a true block ℓ=3n+s, 0≤s≤2, the exact measured coefficient is
+
+    Z_ℓ(θ)=(1/3)1ᵗG_θ^s Q_θ^n1.                   (57.6)
+
+Indeed all effects preserve the triple endpoints; every outcome records
+those endpoints. Conditional physical amplitudes factor at these cuts,
+which are measured coordinates, not stationary preparations. Only true
+blocks are independent, so the full coefficient is ∏_b Z_{ℓ_b}(θ).
+
+Fix θ=21/40 from now on and put
+
+    C_rec(h)=min_{M,N}[-(1/3)log ρ(Q_θ(M,N))],
+    V=Σ_b floor(ℓ_b/3),   T-2B≤3V≤T.                 (57.7)
+
+Uniform positive bounds and a positive Perron vector give
+Z_ℓ≤C_hρ(Q_θ)^n; the remaining G_θ^s is substochastic. The bound is
+uniform over the compact physical pair family and s∈{0,1,2}. Thus the
+coefficient is ≤C_h^B exp(-3VC_rec(h)). This statement, with V retained,
+is finite-supply; it imposes no lower bound on individual block lengths.
+
+For completeness the composite decision costs only polynomial factors.
+Choose angle nets of mesh (T+1)^(-2) on each hypothesis's complete
+physical circles and compare their maximum record likelihoods. For
+fixed h<1 all click probabilities are strictly positive, as proved in
+§61; the other probabilities are positive sums of amplitudes squared.
+Their log derivatives are bounded on the compact circles. Consequently
+each whole-record log likelihood is O_h(T)-Lipschitz. A nearest net
+point changes it by O_h(1/T). Under a null, an error requires an opposing
+net likelihood to exceed the true likelihood up to this factor; apply
+Markov's inequality with power 1-θ. Under an alternative use power θ.
+The coefficient is (57.6) in either case. Union over polynomially many
+net points proves risk ≤poly_h(T)C_h^B exp(-3VC_rec(h)). At h=1 any click
+decides null immediately; on good records use their original,
+unnormalized likelihoods, which remain positive and smooth. No frame
+is fitted separately by block. Hence the same conclusion holds there.
+
+The edge benchmark (57.1) follows by the same argument with transfer
+G_t: its exact coefficient is ∏_b(1/3)1ᵗG_t^{ℓ_b}1, with logarithm
+T logρ(G_t)+O(B), uniformly also in t∈[0,1]. For the converse fix a
+least-favorable physical pair and optimize its full finite coefficient.
+Under the tilted path law the bounded log-likelihood increments have
+variance O(T). To see this, each finite-horizon tilted transition has
+columns proportional to (G_t)_{ij}f_i with f_i>0. They share a common
+probability component of mass at least a/b; conditional expectations
+therefore contract oscillations by 1-a/b. Sum the resulting geometric
+covariance bound within true blocks; different blocks are independent.
+The tilted likelihood mean is zero at an interior optimum, with the
+appropriate one-sided sign at an endpoint. Chebyshev on two standard
+deviations bounds the pair Bayes error below by its minimum coefficient
+times (3/8)exp(-O(√T)). This proves the matching exponent for B=o(T).
+
+## 58. A uniform endpoint gain with explicit constants
+
+In this section M is any null and N any actual h=1 alternative, so N is
+symmetric. Set θ=21/40, e=θ-1/2=1/40 and
+
+    Δ=1-(1/3)Σ_{ij}√(M_{ij}N_{ij}), L=1/10,
+    Z=1/12000, A₀=401/480000+1/399=71111/21280000.
+
+We first control the scalar affinity and its genuine Markov correction.
+Put w_{ij}=√(M_{ij}N_{ij})/3 and l_{ij}=log(M_{ij}/N_{ij}). Stochastic
+normalization gives Σw cosh(l/2)=1 and Σw sinh(l/2)=0. Since
+|l|≤log(b/a)<L, S₂=Σw l²≤8Δ and
+
+    |Σw l|≤L cosh(L/2)S₂/24.                         (58.1)
+
+The last inequality follows from
+|l-2sinh(l/2)|≤|l|³cosh(L/2)/24. For
+k_t=(1/3)ΣM^{1/2+t}N^{1/2-t}, |t|≤1/2, its second derivative is at
+least exp(-L/2)S₂. Completing the square about zero and using (58.1)
+therefore yields
+
+    k_t≥1-(1+Z)Δ,    k_e≤1-(1-A₀)Δ.                  (58.2)
+
+Here the possible decrease from k₀ is at most
+L²cosh(L/2)²exp(L/2)Δ/144<ZΔ. Taylor's upper bound at e costs at most
+[(eL/3)cosh(L/2)+4e²exp(eL)]Δ≤A₀Δ. The rational enclosures
+exp(1/20)≤20/19, cosh(1/20)≤401/400 and exp(1/400)≤400/399 suffice.
+They follow from their positive series (or exp x≤1/(1-x)). If S₂=0
+all these claims hold directly, with no division by S₂.
+
+For any G=G_{1/2+t}, both row and column sums are ≤1 by Hölder.
+Write k=(1/3)ΣG=1-d, u=1/3 and normalize its positive right Perron
+vector as v=u+w with 1ᵗw=0. The entry band implies
+
+    ||(I-P)G(I-P)||≤||G-P||_F≤4/75,   ρ(G)≥a.
+
+Put d_row=1-G1 and d_col=1-Gᵗ1. Projecting Gv=ρv gives
+||w||≤||d_row||/[3(a-4/75)]. Multiplying by 1ᵗ gives
+ρ=1-d-d_colᵗw. Both deficit vectors are nonnegative with sum 3d, so
+
+    |ρ(G)-(1-d)|≤3d²/(a-4/75)<4d²≤5Δ².              (58.3)
+
+The last inequality uses d≤(1+Z)Δ from (58.2). Thus, uniformly over
+all independent endpoint frames,
+
+    C_E(M,N)≤-log[1-(1+Z)Δ-5Δ²],
+    -logρ(G_θ)≥-log[1-(1-A₀)Δ+5Δ²].                 (58.4)
+
+In particular no iid replacement for the Markov Perron root is made.
+
+The symmetric and skew parts of M-P-rQ have plane radii r/2 and r/2;
+N-P-rQ is symmetric of radius r. Their squared Frobenius separation is
+at most 2(3r/2)²+r²/2=5r². Also
+(√x-√y)²≤(x-y)²/(4a/3) and Δ=(1/6)Σ(√M-√N)². Hence
+
+    0≤Δ≤5r²/(8a)=1/8640=:Δ_max.                     (58.5)
+
+A common-frame trial has ||M-N||_F=r and Δ≤r²/(8a)=1/43200.
+Using (58.4) and -log(1-x)≤x/(1-x) proves C_E(1)<1/43000.
+
+We recall and verify the uniform physical null bound (49.3). The three
+symmetric off-diagonal entries have form
+x_k=(1-r)/3+(r/3)cos(t+φ_k), with phases 0,±2π/3. Their sum is 1-r
+and their pair-product sum is (1-r)²/3-r²/12. The cyclic skew magnitude
+is c=r/(2√3). Up to exchange by orientation, F_+=∏(x_k+c),
+F_-=∏(x_k-c), so
+
+    F_+-F_-=2c(Σ_{k<l}x_kx_l+c²)=r(1-r)²/(3√3).
+
+Since F_++F_-=2∏x_k+2c²Σx_k and ∏x_k≤((1-r)/3)³,
+
+    d_M=(F_+-F_-)²/[2(√F_++√F_-)²]
+       ≥r²(1-r)³/[8((1-r)²+9r²/4)]
+       =202612/9244546875=:d₀.                       (58.6)
+
+At the endpoint put n=√F_N,+=√F_N,-. Then (57.4) reads
+
+    Q_θ=G_θ³-δ_θ I,
+    δ_θ=n^(2-2θ)[α_M^(2θ)+β_M^(2θ)-2c_M^(2θ)].     (58.7)
+
+For 1<k=2θ<2, f''(x)=k(k-1)x^{k-2}; Taylor about the midpoint gives
+α^k+β^k-2[(α+β)/2]^k≥k(k-1)(α-β)²max(α,β)^{k-2}/4.
+Using n/max(α_M,β_M)≥(a/b)^{3/2} and 3(1-θ)<2 gives
+
+    δ_θ≥θ(2θ-1)d₀(a/b)²,
+    -(1/3)logρ(Q_θ)≥-logρ(G_θ)+g,
+    g=θ(2θ-1)d₀(a/b)²/3
+     =8509704/53421497265625>1.5929·10^(-7).          (58.8)
+
+Indeed (57.5), ρ(G_θ)≤1 and -log(1-x)≥x imply the second inequality.
+This is a uniform physical Jensen gain, not a sampled frame estimate.
+
+Let D_cut=3/100000. Throughout (58.5),
+1-(1+Z)Δ-5Δ²≥999/1000. If Δ≤D_cut, subtract (58.4) from (58.8):
+
+    -(1/3)logρ(Q_θ)-C_E(M,N)
+     ≥g-(1000/999)[(A₀+Z)D_cut+10D_cut²]
+     =344745107496707/7268304975044400000000
+     >1/25000000.                                  (58.9)
+
+To justify the logarithm comparison, its two arguments differ by
+(A₀+Z)Δ+10Δ²; log(1+x)≤x and the displayed lower denominator suffice.
+If Δ≥D_cut, use -log(1-y)≥y in (58.4), giving
+
+    -(1/3)logρ(Q_θ)≥D_cut(1-A₀-5Δ_max)
+     =572307503/19152000000000
+     >1/43000+1/25000000>C_E(1)+1/25000000.          (58.10)
+
+In the first case C_E(M,N)≥C_E(1); the second case compares directly
+with C_E(1), not necessarily with that pair's optimized C_E(M,N).
+Taking the minimum over all pairs proves
+
+    C_rec(1)≥C_E(1)+1/25000000.                      (58.11)
+
+## 59. Stabilization away from the symmetric endpoint
+
+Let η=1-h and pair N_h=M(W,h) with N₁=M(W,1) at its same frame.
+The entry band and |v_i u_j|≤2/3 imply
+
+    |N_h-N₁|≤2rη/3, |log N_h-log N₁|≤2rη/a.         (59.1)
+
+Each good triple probability changes by a factor between
+exp(-6rη/a) and exp(6rη/a); the triangle outcome is the square of a
+positive sum of amplitudes, so it has no cancellation. The cyclic skew
+of N_h has magnitude c_h=rη/(2√3). Telescoping its three square roots,
+using each entry in [a/3,b/3], gives
+|√F_+-√F_-|≤3(b/3)c_h/√(a/3). Therefore
+
+    d_Nh≤D̄η², d_M≤D̄, D̄=b²r²/(8a).                (59.2)
+
+Separate the new click term from the good outcomes in (57.4). Entrywise,
+
+    Q_θ(M,N_h)≤exp(cη)Q_θ(M,N₁)+D̄η^(19/20)I,
+    c=(1-θ)6r/a.                                    (59.3)
+
+At the endpoint, removing at most the two original triangle terms gives
+ρ(Q_θ)≥a³-2(b/3)³>3/4. Apply Perron monotonicity to (59.3), divide by
+this lower bound and use log(1+x)≤x:
+
+    -(1/3)logρ(Q_θ(M,N_h))
+      ≥-(1/3)logρ(Q_θ(M,N₁))-(c/3)η-(4D̄/9)η^(19/20).
+                                                               (59.4)
+
+For every tilt, (59.1) also gives multiplicative entrywise bounds on
+G_t. Taking Perron roots, tilt maxima and pair minima proves
+
+    |C_E(h)-C_E(1)|≤2rη/a.                            (59.5)
+
+The frame correspondence is surjective even though the two alternative
+orientation labels coalesce at h=1. Thus no physical alternatives are
+lost when comparing the two minima. For 0≤η≤10^(-7),
+η^(19/20)≤10^(-6), and exact rational arithmetic gives
+
+    (c/3+2r/a)10^(-7)+(4D̄/9)10^(-6)<10^(-8).        (59.6)
+
+Combining (58.11) and (59.4)–(59.6) gives
+C_rec(h)≥C_E(h)+3/100000000. Equations (57.6)–(57.7) now prove
+(57.2), with loss O_h(B+log(T+1)), for every deterministic B=o(T)
+supply. This does not assert subexponential loss for positive-density
+segmentation; the exact transfer (57.6) is the finite statement there.
+The η^(19/20) term is retained: continuity of exact support projections
+or an endpoint Lipschitz estimate is neither used nor claimed.
+
+## 60. Original denominators and the grouped Haar binary POVM
+
+Let A, B̃ be the actual trace-one physical mixtures for arbitrary
+independent Borel frame priors, including singular, atomic and
+supply-dependent priors. In the original endpoint sectors retain their
+positive eigenpairs (λ_i,a_i),(μ_j,b_j), including all sector masses.
+Write x=λ_i+μ_j, w=λ_iμ_j|⟨a_i,b_j⟩|², and
+
+    K=Σw/x, F(q)=Σw q²/(x+q)², W(q)=Σ_{x≤q}w.       (60.1)
+
+The sums include the true endpoint tuple z. For any physical effect
+0≤D≤I deciding alternative, weighted Cauchy after splitting the overlap
+through D and I-D gives
+
+    [λ_iμ_j/(λ_i+μ_j)]|⟨a_i,b_j⟩|²
+      ≤λ_i|⟨a_i,Db_j⟩|²+μ_j|⟨a_i,(I-D)b_j⟩|².
+
+Sum and use Bessel, D²≤D and (I-D)²≤I-D. Even if D mixes endpoint
+sectors, their partial Bessel sums are bounded by the global sums. Thus
+
+    K≤Tr(AD)+Tr(B̃(I-D)), F(q)≤qK/4, W(q)≤qK.        (60.2)
+
+The scalar bounds use q²x/(x+q)²≤q/4 and, for x≤q, w≤qw/x.
+The physical record decision of §57 is such an effect. Its worst errors
+bound the two prior integrals for every allowed prior, so, absorbing 2,
+
+    K≤exp[-(C_E(h)+ε_h)T+O_h(B+log(T+1))],
+    F(e^{-sT})≤(1/4)exp[-(C_E(h)+ε_h+s)T+O_h(B+log(T+1))],
+    W(e^{-sT})≤exp[-(C_E(h)+ε_h+s)T+O_h(B+log(T+1))].
+                                                               (60.3)
+
+Here s≥0 and the same q=e^{-sT} is common to the whole experiment.
+The endpoint improvement ε₁=1/25000000 is available. No normalized
+sector spectrum, inverse Gram surrogate or altered denominator is used.
+
+We explicitly verify the additional operator step requested by the
+independent Pro audit. Pinned [Proposition 14.1, lines 714–750][S14]
+states, for arbitrary probability priors, Bayes error between K/2 and
+4K for the grouped square-root upper test. It further states the
+worst-frame upper bound C_h(T+1)K under physical Haar priors. Its precise
+operator comparison can be reproduced without a continuum label inverse.
+Let U,V have columns √λ_i a_i, √μ_j b_j on the finite positive physical
+spectral supports, and set
+
+    S=A+B̃, W₀=[U,V], H=W₀*W₀,
+    D₀=diag(U*U,V*V), H_t=(1-t)D₀+tH.
+
+The actual effects are E₀=S^(-1/2)AS^(-1/2) and
+E₁=S^(-1/2)B̃S^(-1/2) on supp S; the inverse square root is zero on
+ker S. Add the kernel projector to E₀, for example. The effects are
+real, positive and sum to I. Every supplied state is on supp S for Haar;
+for arbitrary priors the Bayes statement concerns their supported states.
+Polar decomposition yields W₀*S^(-1/2)W₀=√H. Each of the two trace
+errors equals the squared Hilbert–Schmidt norm of its off-diagonal
+block; hence that squared norm is their equal-weight Bayes error.
+
+For t<1, differentiating √H_t gives a Sylvester equation. In the H_t
+eigenbasis its squared derivative norm is at most
+
+    ⟨H-D₀,(L_{H_t}+R_{H_t})^(-1)(H-D₀)⟩_HS
+       ≤2K/(1-t).                                   (60.4)
+
+The first bound uses (√x+√y)²≥x+y. For the second,
+H_t≥(1-t)D₀ implies the same ordering of the positive left-plus-right
+multiplication operators, whose inverses reverse order. In the D₀
+eigenbasis the off-diagonal contributions sum to exactly 2K, with the
+original λ_i+μ_j. Integrating √(2K/(1-t)) up to 1 gives
+||√H-√D₀||_HS²≤8K, including singular H by continuity. Its two
+off-diagonal blocks contribute equally, proving Bayes error ≤4K.
+Conversely (60.2) proves Bayes error ≥K/2 for every binary test.
+Also integrating each summand proves K=∫₀^∞F(q)dq/q², as in §14.
+
+For clarity, the exact Haar domination used here is, for k=0,1,
+
+    ρ_{M(W,δ_k),S}≤L_{δ_k}(T+1) A_{k,H},
+    δ₀=0, δ₁=h, A_{0,H}=A_H, A_{1,H}=B̃_H,          (60.5)
+
+uniformly in every physical frame W and every true supply of total
+length T. H is uniform probability in angle on each complete physical
+orientation circle, with weight 1/2 on each orientation. At h=1 push
+this measure forward to the single physical alternative circle; duplicate
+orientation labels have no effect. The closure δ_k is fixed, entries
+are uniformly positive, and one frame remains shared across all blocks.
+These are unnormalized-sector, trace-one physical states and mixtures.
+
+Here is why the linear factor in the pinned proposition applies. For
+fixed closure and orientation, the nine positive entry square roots are
+algebraic Laurent functions of z=e^{it} on a fixed finite normalized
+Riemann surface. The lifted real circle is embedded and has a pole-free
+analytic collar. Every sector amplitude against a test vector is a
+linear combination of products of T such roots, with its unchanged
+factor 3^(-B/2). Its poles occur only over 0,∞ with orders O(T).
+Cut the surface along the lifted circle. On either component the
+Dirichlet Green functions for these fixed poles vanish at the boundary
+and are O(|Im t|) in the collar. Subtracting their pole-weighted sum
+from log|f| and applying the maximum principle gives
+|f(t+iy)|≤exp(C_hT|y|)max_real|f|. Zeros cause no difficulty for this
+subharmonic inequality. Cauchy's estimate on radius c_h/(T+1) yields
+max_real|f'|≤C_h(T+1)max_real|f|. An arc of length c_h/(T+1) around
+a maximum then has |f| at least half its maximum. Integrating |f|²
+over Haar gives |f(t)|²≤C_h(T+1)∫|f|²dH. Apply this to each true
+endpoint sector and sum, then include the orientation weight. Testing
+against all physical vectors proves precisely (60.5). The constants
+are independent of B because each amplitude still has total degree T.
+
+By (60.5), for every effect E,
+Tr(ρ_{W,k}E)≤L_{δ_k}(T+1)Tr(A_{k,H}E). Apply this to the two error
+effects of the grouped Haar test. Their sum of prior errors is ≤8K_H
+by (60.4); each worst conditional error is therefore ≤C_h(T+1)K_H.
+Combining with (60.3) proves the collective assertion of Theorem 57.1.
+The lower Bayes comparison alone could not prove this upper assertion.
+
+The linear domination extends to a prior π_k≥κ_kH with a fixed κ_k>0,
+with constants multiplied by κ_k^(-1). It does not follow for arbitrary
+full-support, singular or supply-dependent priors without such a uniform
+lower bound. For example, the full-support density proportional to
+(1-cos(t-t_*))² near a quadratic maximum of a one-edge-sector mass
+p(t)^T has mean O(p(t_*)^T T^(-5/2)), requiring domination factor at
+least order T^(5/2). This is the explicit limitation after Proposition
+14.1. The all-prior statements (60.2)–(60.3) do not require domination.
+
+## 61. Endpoint support information and the open pair band
+
+The reversible undirected-count receiver of §52 accepts the enlarged
+space P_U(S), which contains every actual h=1 alternative support but
+also the amplitudes of all positive symmetric transitions. Thus
+supp B̃₁≤P_U implies K≤Tr(AP_U). A lower bound on Tr(AP_U), or its
+matched exponent J_*<E_pair(1), gives no lower bound on K, F or the
+optimal physical risk. That reversed implication is the first defect
+in treating §54's receiver exponent as a full-model counterexample.
+
+There is an explicit physical missing direction. Fix a seven-edge
+closed path sector at j. Select the six complete undirected cells C_m
+with each of the three off-diagonal undirected edges used once and loop
+profile either 4 at k or 2 at each of k,l. Put L₀=1+2r,
+
+    C₁=1/3+2r²/(3L₀²),
+    z_w=(1-C₁)/|C_m| for the profile 4 at k,
+    z_w=-2C₁/|C_m| for the profile 2 at k,2 at l,
+    z_w=0 otherwise.                                (61.1)
+
+Every cell is nonempty by inserting its loops into a triangle. Include
+both orientations and all legal loop orderings, so z lies in ran P_U.
+For symmetric N, the average amplitude in C_m is
+3^(-1/2)√(N₀₁N₁₂N₂₀)∏N_kk^{m_k/2}. The actual alternative has
+ΣN_kk=L₀ and ΣN_kk²=L₀²/3+2r²/3, since its diagonal cosine radius
+is 2r/3. Consequently
+
+    ⟨z,v_N,jj⟩=3^(-1/2)√(N₀₁N₁₂N₂₀)
+                [ΣN_kk²-C₁(ΣN_kk)²]=0.             (61.2)
+
+The null diagonal radius is r/3, giving C₀=1/3+r²/(6L₀²).
+Path reversal bijects the two orientations within every complete cell.
+The null overlap is therefore
+
+    ⟨z,v_M,jj⟩=(√F_M,++√F_M,-)/(2√3)
+                       ·L₀²(C₀-C₁)≠0,             (61.3)
+
+because L₀²(C₀-C₁)=-r²/2. The normalized |z⟩⟨z| is an actual
+alternative-dark effect inside P_U with positive null probability.
+This proves strict support inclusion in a null-visible direction, not
+an asymptotic exponent for the omitted information.
+
+Nor can the old no-click decision be continued by support continuity.
+At any closure δ<1 the off-diagonal symmetric entries have sum 1-r
+and cosine radius r(1+δ)/3; cyclic skew is r(1-δ)/(2√3). Expanding
+their two cycle products gives, up to orientation exchange,
+
+    F_δ,+-F_δ,-=r(1-δ)[(1-r)²-r²δ]/(3√3)>0.         (61.4)
+
+Thus d_δ(W)>0 for every frame if δ<1, but d₁≡0. The passing transfer
+of the triangle click instrument is M_δ³-d_δI, whose column sums are
+1-d_δ. A true block of length ℓ has no-click probability
+(1-d_δ)^{floor(ℓ/3)}, and a full supply has exactly (1-d_δ)^V.
+Compactness gives a positive minimum d_h for every fixed h<1. If
+B=o(T), V∼T/3 and this probability vanishes exponentially. The rule
+“alternative iff no clicks” then has alternative error tending to one.
+Since P_U≤P_good, the longer reversible-support one-sided test also
+fails in this way. The full-record likelihood decision retains the
+clicks and avoids this failure; it uses neither stationary restarts nor
+continuity of support projectors.
+
+Precisely, the still open general assertion is the original common-floor
+upper bound, uniformly over the allowed independent Borel priors and
+deterministic B=o(T) supplies, at every fixed contrast outside the
+already proved small-h regime and every as-yet-uncovered
+0<s<E_pair(h):
+
+    F_S(e^{-sT})≤exp[-(E_pair(h)+s)T+o(T)].           (61.5)
+
+Section 15 already covers a nonempty small-s interval at every fixed h;
+§§45–48 cover the full band for 0<h<h_* with existential h_*>0.
+Other previously covered subintervals remain covered. The new (60.3)
+has coefficient C_E(h)+ε_h+s, not E_pair(h)+s, and does not close the
+remaining band, including at h=1. No full-model counterfamily is given.
+The exact larger-contrast unrestricted minimax exponent and exact Haar
+floor rate in the remaining band are likewise not identified. Further
+progress must retain the actual fixed-radius alternatives and control
+the original continuous Gram spectrum, or give an actual-prior lower
+bound on the original F or optimal error. A receiver's shortfall or
+finite support inclusion alone cannot supply that converse.
+
+## 62. Sources and verification boundary
+
+[S14]: https://github.com/the-omega-institute/trureturing-source-theories/blob/8cc022cc1f63b6e7f7c0fc8aa52cf8f7f626bd32/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L714-L750
+
+The exact source is Theory 8cc022cc1f63b6e7f7c0fc8aa52cf8f7f626bd32,
+this manuscript, SHA-256
+48a4511be65862019f58e6974ca07bf8aa5aee76d6194d69a3903c5615b412a1.
+The physical model and edge tilt argument are §§1–2, 9, 13 and 45;
+the original spectral definitions are (45.1)–(45.2). Proposition 14.1
+and its immediately following density qualification give the exact
+grouped-test and Haar hypotheses reproduced in §60; §47 restates them.
+The null cycle bound is (49.3); the endpoint receiver and its limitation
+are §§50–55. The existing small-s and small-h closures are §§15, 45–48.
+All these dependencies were read in the immutable local source object.
+
+The complete native author proof is crossdomain-dec06-round12/mps/proof.txt,
+“A physical high-contrast stabilization, and the limit of the endpoint
+counterexample”. The independent Pro audit is the complete sibling
+mps-review-oracle-answer.txt. The present independent source check and
+derivation resolve its Proposition-14.1/Haar caveat, with kernel and
+error-normalization conventions explicit. The far-pair comparison in
+(58.10) is to the global C_E(1); no stronger pairwise statement from
+the audit is needed. The finite no-click exponent is floor(ℓ/3) per
+block, as in (57.6), rather than one passing trial for every block.
+
+Main is fixed at d640932c76fbe70fd4672b594d7c2d9818960e0e and its
+Mathlib pin is 56a005855ea17e0b0958f73ec801ae140b0a1679. The targeted
+formal sources StationaryGramRank.lean, ChernoffInformationZeroCriterion.lean,
+MarkovAdditiveGlobal.lean and InwardArborescence.lean supply finite
+Gram/nullity, classical information, Perron/Doob and directed-tree
+infrastructure; none is claimed to formalize this physical continuum
+theorem. No finite-pure-label Gram theorem, independently resampled-frame
+Chernoff theorem, iid quantum-type theorem or literature priority claim
+is imported into the proof.
+
+The independent-verification.py and independent-verification.json in
+crossdomain-dec06-round12/mps-review retain immutable-source receipts,
+exact rational margin checks and bounded deterministic physical-word
+and original-operator consistency checks; native-terminal.log and
+native-terminal-result.json retain actual execution and exit status.
+Those finite checks corroborate the analytic proof, not certify a
+continuum by sampling. This is an ordinary analytic result, with no
+Lean build, kernel verification, official acceptance or external posting.
+
+## 追加锚（本行以下为增补区）

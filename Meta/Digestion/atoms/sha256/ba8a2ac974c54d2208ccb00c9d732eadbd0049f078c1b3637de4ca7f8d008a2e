@@ -1,0 +1,23 @@
+## 57. A physical receiver at fixed high contrast
+
+Retain the model, physical supply and original spectral conventions of
+§§1, 13–15 and 45–56. In particular, r=1/75, a=24/25, b=79/75,
+P=11ᵗ/3, Q=I-P and M(W,δ)=P+rQ+r(uvᵗ+δvuᵗ), W=(u,v)∈O(2).
+The null has δ=0 and the alternative δ=h. Both complete orientation
+circles, and independent choices of the two nuisance frames, are allowed.
+One frame is shared across all blocks under each hypothesis. A supply
+S=(ℓ₁,…,ℓ_B) consists of genuinely independently stationary preparations,
+not cuts followed by restarts; T=Σℓ_b. The actual endpoint-vector
+coordinate is 3^(-1/2)∏√M_{x_t,x_{t-1}} per true block. Entries remain
+in [a/3,b/3], with length-one injectivity and parent-gap lower bound 41/81.
+All contrasts in this append are fixed independently of T.
+
+Define the complete physical edge-readout benchmark by
+
+    G_θ(M,N)_{ij}=M_{ij}^θ N_{ij}^{1-θ},
+    C_E(M,N)=max_{0≤θ≤1}[-log ρ(G_θ(M,N))],
+    C_E(h)=min_{M∈M₀,N∈M_h} C_E(M,N).                 (57.1)
+
+For B=o(T), this is the full edge-record minimax exponent. It differs
+from E_pair(h)=-2 max_{M,N}log ρ(G_{1/2}(M,N)) in (45.2).
+
