@@ -1032,3 +1032,205 @@ At equality to the benchmark, every simple reset cycle has nonnegative defect. A
 For a closed physical uncut word, displacement gives $ap-bq=0$ for its two loop counts. In the irrational case this forces $a=b=0$. Every positive-length closed word of this type switches only and loses $C/2$ per edge, strictly above the uncut benchmark. By the clipped-translation composition argument of Theorem 102.1, an eventually periodic Alice control eventually has a periodic physical profile. An attaining period must therefore include a strict clip and yield a zero-defect reset walk. Conversely a zero-defect reset cycle can be reached by an actual finite prefix and repeated. Formula (100.1) bounds the terminal correction throughout. This proves the decision. If the decision is affirmative, enumerate physical closed reset words until an equality witness is found, and use the finite access construction of Lemma 100.1. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 116. Finite precision with exact per-edge baselines
+
+This append starts from Theory `f1c7ea9d6675129f7e58d0ed9fa04b03b1f1bd9d`, after §115.
+It treats arbitrary primitive graph pairs, extending the finite-precision conclusions beyond the two-component family of §§100–115.
+The exact-output obstruction in the original volume's Theorem 22.1 and the separate field-membership question are distinguished in §120.
+
+**Theorem 116.1 (Finite-precision value and a physical periodic schedule).**
+Let Alice's $H$ and Bob's $G$ be finite primitive directed multigraphs, with $d=|V(G)|$.
+Write $P(e,f)\in K=\mathbb Q(\sqrt2)$ for the payoff of an actual Alice edge $e$ and Bob edge $f$, in the positive real embedding.
+Alice's start is prescribed or freely chosen; both Bob endpoints and Alice's terminal vertex are free.
+For a legal Alice word $w$, put $F(w)=\min_q\sum_t P(e_t,f_t)$, minimizing over entire legal Bob walks of the same length.
+Let $A_n$ maximize $F(w)$ over the permitted length-$n$ Alice words.
+Choose an effective positive integer $b$ such that every ordered Bob vertex pair admits a walk of exactly $b$ edges, and set
+
+$$
+c_e=\min_{f\in E(G)}P(e,f),\qquad
+W=\max_{e\in E(H)}\bigl(\max_f P(e,f)-c_e\bigr).
+\tag{116.1}
+$$
+
+For every $h\in K$, $h>0$, an algorithm returns $\lambda\in K$, an interval $[\lambda,\lambda+h]$ containing $V=\lim_n A_n/n$,
+and a legal eventually periodic original Alice word with exactly computable original rate $\rho\in K$ satisfying
+
+$$
+\lambda\le\rho\le V\le\lambda+h,\qquad 0\le V-\rho\le h.
+\tag{116.2}
+$$
+
+Its finite state graph has at most
+
+$$
+N=|V(H)|\,d\bigl(1+b\lfloor W/h\rfloor\bigr)^{d-1}
+\tag{116.3}
+$$
+
+vertices. The access prefix has length at most $N-1$ and the positive period at most $N$.
+The algorithm also returns the finite Bellman upper certificate of Proposition 117.1.
+All $c_e$ are retained exactly; their magnitudes do not enter (116.3).
+
+**Proof.** Put $L=\lfloor W/h\rfloor$ and round only the within-edge variation:
+
+$$
+u_e(f)=\left\lfloor\frac{P(e,f)-c_e}{h}\right\rfloor\in\{0,\ldots,L\},
+\qquad \widehat P(e,f)=c_e+h u_e(f).
+\tag{116.4}
+$$
+
+For every actual edge pair, $0\le P(e,f)-\widehat P(e,f)<h$.
+Thus, for every fixed nonempty Alice word, with $\widehat F$ its rounded offline payoff,
+
+$$
+\widehat F(w)\le F(w)<\widehat F(w)+|w|h.
+\tag{116.5}
+$$
+
+These inequalities survive the maximum over legal words; no exchange of player order is made.
+For the integer costs $u_e$, start the Bob endpoint row at $\mathbf0$ and update by
+
+$$
+(B_ex)_j=\min_{f:i\to j}(x_i+u_e(f)),\qquad
+m_e(x)=\min_j(B_ex)_j,\qquad T_e x=B_ex-m_e(x)\mathbf1.
+\tag{116.6}
+$$
+
+Every coordinate is finite because each Bob vertex has an incoming edge.
+The identity $B_e(x+a\mathbf1)=B_ex+a\mathbf1$ makes this normalization exact.
+The normalized rows have nonnegative integer entries and at least one zero.
+Before time $b$, every terminal vertex has a backward walk of the required length, so the raw row at time $n<b$ lies in $[0,nL]^d$.
+At time $n\ge b$, take a minimizing vertex of the raw row at time $n-b$.
+Every terminal vertex can be reached from it in exactly $b$ steps, at extra cost at most $bL$; nonnegative costs give the corresponding lower bound by that old minimum.
+After subtracting the new minimum, every coordinate therefore lies in $[0,bL]$.
+This argument uses sparse primitivity, without introducing any missing Bob edges.
+Choosing a distinguished zero coordinate bounds the number of normalized rows by $d(1+bL)^{d-1}$.
+
+Enumerate the reachable states $s=(v,x)$, starting from $(v,\mathbf0)$ for each permitted Alice start.
+For each actual edge $e:v\to v'$, retain the transition to $(v',T_ex)$ with weight
+
+$$
+w(s,e)=c_e+h m_e(x).
+\tag{116.7}
+$$
+
+Parallel physical edges retain their identities. Additive homogeneity shows that the sum of these weights along any word is exactly $\widehat F(w)$, with the terminal minimum already taken.
+Let $\lambda$ be the maximum cycle mean in this reachable graph, taking the union for multiple starts.
+There is a reachable cycle because arbitrarily long legal Alice walks exist.
+Deleting cycles bounds every length-$n$ path's weight above by $n\lambda+O(1)$.
+A simple access path to a maximizing simple cycle, followed by its repetitions, has weight $n\lambda+O(1)$ at every horizon, including unfinished circuits.
+Hence the rounded horizon optimum divided by $n$ converges to $\lambda$.
+Equation (116.5) gives $\lambda\le\liminf A_n/n\le\limsup A_n/n\le\lambda+h$.
+Applying the construction for arbitrarily small positive rational $h$ proves existence of $V$ and its stated interval.
+
+The chosen cycle projects to a closed word of actual Alice edges, of length $r\le N$.
+Following its access prefix and repeating this word is a fixed legal original schedule.
+To compute its original rate, form the original min-plus period matrix $M$: $M_{ij}$ is the minimum original cost of a length-$r$ Bob walk from $i$ to $j$ paired with that period, or $+\infty$ if absent.
+The prefix leaves a finite original endpoint row $a$, since Bob starts freely and has no vertex without incoming edges.
+Every row of $M$ has a finite entry, so its finite-entry graph contains a cycle.
+At block horizons the payoff is $\min_{i,j}(a_i+(M^{\otimes k})_{ij})$.
+Cycle deletion bounds this below by $k\mu+O(1)$, where $\mu$ is the minimum cycle mean of that graph.
+Starting on a minimizing cycle and following it for $k$ block steps gives the matching upper bound; all $a_i$ are finite.
+Incomplete blocks contribute bounded cost because their lengths are bounded and every Bob vertex has an outgoing edge.
+Thus $\rho=\mu/r\in K$ is the original rate, computable exactly, and (116.5) gives $\rho\ge\lambda$.
+The schedule's horizon payoffs are bounded by $A_n$, so $\rho\le V$.
+The simple access and cycle lengths give the claimed bounds. $\square$
+
+## 117. A finite Bellman certificate for the original offline upper bound
+
+**Proposition 117.1 (Reachable-state upper certificate).** In Theorem 116.1 one can compute $J(s)\in K$ for every reachable state such that every transition $s\xrightarrow{e}t$ satisfies
+
+$$
+w(s,e)\le\lambda+J(s)-J(t).
+\tag{117.1}
+$$
+
+For every nonempty legal original Alice word of length $n$, with induced rounded trajectory $s_0,\ldots,s_n$,
+
+$$
+F(w)<n(\lambda+h)+J(s_0)-J(s_n).
+\tag{117.2}
+$$
+
+The reachable transition table, its edge weights, a maximizing cycle with access, and these finitely many inequalities certify both endpoints of the value interval.
+
+**Proof.** Give each edge excess $w-\lambda$.
+No cycle in the reachable graph has positive excess.
+Let $J(s)$ be the maximum total excess over paths starting at $s$, including the empty path.
+Removing a repeated-state cycle cannot decrease excess, so the maximum occurs on a simple path and is finite.
+Finite longest-path relaxation computes it exactly in $K$.
+Prepending $s\xrightarrow{e}t$ to a maximizing path from $t$ gives (117.1).
+Telescoping along the rounded trajectory and applying (116.5) gives (117.2).
+The graph includes every transition from its reachable states; cycles outside this graph are irrelevant.
+For multiple starts, use their reachable union and retain each initial $J(s_0)$.
+The finite potentials give a uniform $O(1)$ terminal term, while the witnessed cycle gives the rounded lower rate $\lambda$.
+The original Bob terminal vertex remains free throughout. $\square$
+
+## 118. Optional Bob gauge and an attaining optimal range
+
+**Proposition 118.1 (Gauge refinement).** For any supplied $U\in K^{V(G)}$, replace each payoff by
+
+$$
+P^U(e,f:i\to j)=P(e,f)+U_i-U_j.
+\tag{118.1}
+$$
+
+The value and every eventually periodic schedule's limiting rate are unchanged.
+Theorem 116.1 and Proposition 117.1 apply with the exact baselines and range of $P^U$.
+For the ungauged original payoff, the right side of (117.2) acquires only $\operatorname{osc}(U)=\max_iU_i-\min_iU_i$.
+There is an effective gauge in $K$ minimizing this range among all real gauges.
+
+**Proof.** Along each actual Bob walk the added terms sum to $U_{\rm initial}-U_{\rm final}$, of absolute value at most $\operatorname{osc}(U)$.
+The same uniform bound holds after the offline minimum and Alice's maximum.
+Division by the horizon proves invariance, and the finite-word bound gives the stated certificate correction.
+For optimization, fix one $U_i=0$ and solve the finite linear system
+
+$$
+0\le P(e,f:i\to j)+U_i-U_j-c_e\le W,\qquad W\ge0.
+\tag{118.2}
+$$
+
+The feasible set is a nonempty polyhedron over $K$.
+Finite linear elimination projects it to a nonempty closed polyhedron on the $W$ axis, bounded below by zero.
+Its minimum lies in $K$; exact back-substitution supplies attaining $U,c_e\in K$.
+Replace each $c_e$ by the actual minimum of the gauged payoffs: all inequalities remain valid.
+Thus the minimum is precisely the best per-edge range, and the rounded graph uses it.
+This optional exact linear program is separate from the graph complexity bound below. $\square$
+
+## 119. Arithmetic and the fixed-Bob-size complexity bound
+
+**Corollary 119.1 (Effective, offset-independent state bound).** For fixed $d$, the construction from the original input or a supplied gauge runs in time polynomial in $1+W/h$ and the input bit length.
+This is a numerical, potentially pseudo-polynomial bound, rather than a polynomial bound in the binary length of $W/h$.
+The state count is independent of additive baselines, while arithmetic time still depends on their bit lengths.
+
+**Proof.** A primitive exponent $b$ can be bounded in terms of $d$ alone: take $b=1$ for $d=1$, and use $b\le(d-1)^2+1$ for $d\ge2$.
+Reachable-state enumeration, maximum-cycle-mean algorithms, finite Bellman relaxation, and the original period product require polynomially many operations in the resulting graph size and input size.
+Exact signs, including zero, and floors are effective in $K$: rational coefficients determine zero, and comparison of opposite-signed terms reduces to rational square comparisons.
+The row coordinates have $O(\log(2+bL))$ bits.
+The weights $c_e+h m_e(x)$, path sums, cycle means and potentials have polynomial bit length: a common denominator for the finitely many input field coefficients suffices for sums, and cycle averaging adds only integer length denominators.
+All finite minima select elements of $K$ and all cycle means remain in $K$.
+These observations give the claimed bit complexity without quantizing the $c_e$. $\square$
+
+## 120. Exact-output boundary, sources and finite evidence
+
+**Remark 120.1 (Approximation, exact output and membership).** The construction computes $V$ as a real to any prescribed accuracy.
+For a queried $t\in K$ with $V\ne t$, successive shrinking intervals eventually certify the strict comparison; equality need not terminate.
+The original volume's [Theorem 22.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#22-undecidability-of-exact-value-with-a-fixed-payoff-alphabet) already proves that no general terminating exact-output algorithm with decidable zero comparison exists, even on its fixed-alphabet, complete nine-state Bob family and even under the promise $V\in K$.
+Finite-precision computability therefore does not yield effective extraction of exact field coordinates.
+Whether every arbitrary primitive input has $V\in K$ is a separate membership question, unresolved by this append and by that hardness theorem.
+The exact algorithms of §§114–115 concern their specified physical two-component family.
+
+**Evidence 120.2 (Supplied sparse-Bob replay).** Take Bob vertices $0,1$ and ordered edges $(0,0),(0,1),(1,0)$. Alice has one vertex with loops $0,1$. In that Bob edge order the payoff rows are $C+(0,13/20,17/31)$ and $C+(7/20,1/20,9/20)$, where adding $C$ adds it to each entry. At $h=1/10$ the rounded recurrence has four reachable states. The original period $(1,1)$ has the rate below. Direct enumeration of both Bob endpoints checked all 510 original words through length eight.
+Its exact offset and lower endpoint are
+
+$$
+C=\frac{16874964790238189792724113069965313}{13},\qquad
+\lambda=C+\frac14=\frac{67499859160952759170896452279861265}{52}.
+\tag{120.1}
+$$
+
+The recorded original period rate equals this $\lambda$; the recorded gap certificate is $1/10$, not a claim of zero optimality gap.
+The general state bound follows from the sparse normalization argument of Theorem 116.1.
+
+## 追加锚（本行以下为增补区）

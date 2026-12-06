@@ -1,0 +1,12 @@
+**Evidence 120.2 (Supplied sparse-Bob replay).** Take Bob vertices $0,1$ and ordered edges $(0,0),(0,1),(1,0)$. Alice has one vertex with loops $0,1$. In that Bob edge order the payoff rows are $C+(0,13/20,17/31)$ and $C+(7/20,1/20,9/20)$, where adding $C$ adds it to each entry. At $h=1/10$ the rounded recurrence has four reachable states. The original period $(1,1)$ has the rate below. Direct enumeration of both Bob endpoints checked all 510 original words through length eight.
+Its exact offset and lower endpoint are
+
+$$
+C=\frac{16874964790238189792724113069965313}{13},\qquad
+\lambda=C+\frac14=\frac{67499859160952759170896452279861265}{52}.
+\tag{120.1}
+$$
+
+The recorded original period rate equals this $\lambda$; the recorded gap certificate is $1/10$, not a claim of zero optimality gap.
+The general state bound follows from the sparse normalization argument of Theorem 116.1.
+

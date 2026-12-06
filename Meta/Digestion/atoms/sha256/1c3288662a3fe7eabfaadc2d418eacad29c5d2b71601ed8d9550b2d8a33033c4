@@ -1,0 +1,28 @@
+**Proposition 117.1 (Reachable-state upper certificate).** In Theorem 116.1 one can compute $J(s)\in K$ for every reachable state such that every transition $s\xrightarrow{e}t$ satisfies
+
+$$
+w(s,e)\le\lambda+J(s)-J(t).
+\tag{117.1}
+$$
+
+For every nonempty legal original Alice word of length $n$, with induced rounded trajectory $s_0,\ldots,s_n$,
+
+$$
+F(w)<n(\lambda+h)+J(s_0)-J(s_n).
+\tag{117.2}
+$$
+
+The reachable transition table, its edge weights, a maximizing cycle with access, and these finitely many inequalities certify both endpoints of the value interval.
+
+**Proof.** Give each edge excess $w-\lambda$.
+No cycle in the reachable graph has positive excess.
+Let $J(s)$ be the maximum total excess over paths starting at $s$, including the empty path.
+Removing a repeated-state cycle cannot decrease excess, so the maximum occurs on a simple path and is finite.
+Finite longest-path relaxation computes it exactly in $K$.
+Prepending $s\xrightarrow{e}t$ to a maximizing path from $t$ gives (117.1).
+Telescoping along the rounded trajectory and applying (116.5) gives (117.2).
+The graph includes every transition from its reachable states; cycles outside this graph are irrelevant.
+For multiple starts, use their reachable union and retain each initial $J(s_0)$.
+The finite potentials give a uniform $O(1)$ terminal term, while the witnessed cycle gives the rounded lower rate $\lambda$.
+The original Bob terminal vertex remains free throughout. $\square$
+

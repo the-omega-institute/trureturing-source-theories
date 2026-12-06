@@ -1,0 +1,29 @@
+**Proposition 118.1 (Gauge refinement).** For any supplied $U\in K^{V(G)}$, replace each payoff by
+
+$$
+P^U(e,f:i\to j)=P(e,f)+U_i-U_j.
+\tag{118.1}
+$$
+
+The value and every eventually periodic schedule's limiting rate are unchanged.
+Theorem 116.1 and Proposition 117.1 apply with the exact baselines and range of $P^U$.
+For the ungauged original payoff, the right side of (117.2) acquires only $\operatorname{osc}(U)=\max_iU_i-\min_iU_i$.
+There is an effective gauge in $K$ minimizing this range among all real gauges.
+
+**Proof.** Along each actual Bob walk the added terms sum to $U_{\rm initial}-U_{\rm final}$, of absolute value at most $\operatorname{osc}(U)$.
+The same uniform bound holds after the offline minimum and Alice's maximum.
+Division by the horizon proves invariance, and the finite-word bound gives the stated certificate correction.
+For optimization, fix one $U_i=0$ and solve the finite linear system
+
+$$
+0\le P(e,f:i\to j)+U_i-U_j-c_e\le W,\qquad W\ge0.
+\tag{118.2}
+$$
+
+The feasible set is a nonempty polyhedron over $K$.
+Finite linear elimination projects it to a nonempty closed polyhedron on the $W$ axis, bounded below by zero.
+Its minimum lies in $K$; exact back-substitution supplies attaining $U,c_e\in K$.
+Replace each $c_e$ by the actual minimum of the gauged payoffs: all inequalities remain valid.
+Thus the minimum is precisely the best per-edge range, and the rounded graph uses it.
+This optional exact linear program is separate from the graph complexity bound below. $\square$
+

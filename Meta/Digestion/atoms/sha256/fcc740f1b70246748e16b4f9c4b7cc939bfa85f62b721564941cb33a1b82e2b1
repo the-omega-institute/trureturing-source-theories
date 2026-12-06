@@ -1,0 +1,98 @@
+**Theorem 116.1 (Finite-precision value and a physical periodic schedule).**
+Let Alice's $H$ and Bob's $G$ be finite primitive directed multigraphs, with $d=|V(G)|$.
+Write $P(e,f)\in K=\mathbb Q(\sqrt2)$ for the payoff of an actual Alice edge $e$ and Bob edge $f$, in the positive real embedding.
+Alice's start is prescribed or freely chosen; both Bob endpoints and Alice's terminal vertex are free.
+For a legal Alice word $w$, put $F(w)=\min_q\sum_t P(e_t,f_t)$, minimizing over entire legal Bob walks of the same length.
+Let $A_n$ maximize $F(w)$ over the permitted length-$n$ Alice words.
+Choose an effective positive integer $b$ such that every ordered Bob vertex pair admits a walk of exactly $b$ edges, and set
+
+$$
+c_e=\min_{f\in E(G)}P(e,f),\qquad
+W=\max_{e\in E(H)}\bigl(\max_f P(e,f)-c_e\bigr).
+\tag{116.1}
+$$
+
+For every $h\in K$, $h>0$, an algorithm returns $\lambda\in K$, an interval $[\lambda,\lambda+h]$ containing $V=\lim_n A_n/n$,
+and a legal eventually periodic original Alice word with exactly computable original rate $\rho\in K$ satisfying
+
+$$
+\lambda\le\rho\le V\le\lambda+h,\qquad 0\le V-\rho\le h.
+\tag{116.2}
+$$
+
+Its finite state graph has at most
+
+$$
+N=|V(H)|\,d\bigl(1+b\lfloor W/h\rfloor\bigr)^{d-1}
+\tag{116.3}
+$$
+
+vertices. The access prefix has length at most $N-1$ and the positive period at most $N$.
+The algorithm also returns the finite Bellman upper certificate of Proposition 117.1.
+All $c_e$ are retained exactly; their magnitudes do not enter (116.3).
+
+**Proof.** Put $L=\lfloor W/h\rfloor$ and round only the within-edge variation:
+
+$$
+u_e(f)=\left\lfloor\frac{P(e,f)-c_e}{h}\right\rfloor\in\{0,\ldots,L\},
+\qquad \widehat P(e,f)=c_e+h u_e(f).
+\tag{116.4}
+$$
+
+For every actual edge pair, $0\le P(e,f)-\widehat P(e,f)<h$.
+Thus, for every fixed nonempty Alice word, with $\widehat F$ its rounded offline payoff,
+
+$$
+\widehat F(w)\le F(w)<\widehat F(w)+|w|h.
+\tag{116.5}
+$$
+
+These inequalities survive the maximum over legal words; no exchange of player order is made.
+For the integer costs $u_e$, start the Bob endpoint row at $\mathbf0$ and update by
+
+$$
+(B_ex)_j=\min_{f:i\to j}(x_i+u_e(f)),\qquad
+m_e(x)=\min_j(B_ex)_j,\qquad T_e x=B_ex-m_e(x)\mathbf1.
+\tag{116.6}
+$$
+
+Every coordinate is finite because each Bob vertex has an incoming edge.
+The identity $B_e(x+a\mathbf1)=B_ex+a\mathbf1$ makes this normalization exact.
+The normalized rows have nonnegative integer entries and at least one zero.
+Before time $b$, every terminal vertex has a backward walk of the required length, so the raw row at time $n<b$ lies in $[0,nL]^d$.
+At time $n\ge b$, take a minimizing vertex of the raw row at time $n-b$.
+Every terminal vertex can be reached from it in exactly $b$ steps, at extra cost at most $bL$; nonnegative costs give the corresponding lower bound by that old minimum.
+After subtracting the new minimum, every coordinate therefore lies in $[0,bL]$.
+This argument uses sparse primitivity, without introducing any missing Bob edges.
+Choosing a distinguished zero coordinate bounds the number of normalized rows by $d(1+bL)^{d-1}$.
+
+Enumerate the reachable states $s=(v,x)$, starting from $(v,\mathbf0)$ for each permitted Alice start.
+For each actual edge $e:v\to v'$, retain the transition to $(v',T_ex)$ with weight
+
+$$
+w(s,e)=c_e+h m_e(x).
+\tag{116.7}
+$$
+
+Parallel physical edges retain their identities. Additive homogeneity shows that the sum of these weights along any word is exactly $\widehat F(w)$, with the terminal minimum already taken.
+Let $\lambda$ be the maximum cycle mean in this reachable graph, taking the union for multiple starts.
+There is a reachable cycle because arbitrarily long legal Alice walks exist.
+Deleting cycles bounds every length-$n$ path's weight above by $n\lambda+O(1)$.
+A simple access path to a maximizing simple cycle, followed by its repetitions, has weight $n\lambda+O(1)$ at every horizon, including unfinished circuits.
+Hence the rounded horizon optimum divided by $n$ converges to $\lambda$.
+Equation (116.5) gives $\lambda\le\liminf A_n/n\le\limsup A_n/n\le\lambda+h$.
+Applying the construction for arbitrarily small positive rational $h$ proves existence of $V$ and its stated interval.
+
+The chosen cycle projects to a closed word of actual Alice edges, of length $r\le N$.
+Following its access prefix and repeating this word is a fixed legal original schedule.
+To compute its original rate, form the original min-plus period matrix $M$: $M_{ij}$ is the minimum original cost of a length-$r$ Bob walk from $i$ to $j$ paired with that period, or $+\infty$ if absent.
+The prefix leaves a finite original endpoint row $a$, since Bob starts freely and has no vertex without incoming edges.
+Every row of $M$ has a finite entry, so its finite-entry graph contains a cycle.
+At block horizons the payoff is $\min_{i,j}(a_i+(M^{\otimes k})_{ij})$.
+Cycle deletion bounds this below by $k\mu+O(1)$, where $\mu$ is the minimum cycle mean of that graph.
+Starting on a minimizing cycle and following it for $k$ block steps gives the matching upper bound; all $a_i$ are finite.
+Incomplete blocks contribute bounded cost because their lengths are bounded and every Bob vertex has an outgoing edge.
+Thus $\rho=\mu/r\in K$ is the original rate, computable exactly, and (116.5) gives $\rho\ge\lambda$.
+The schedule's horizon payoffs are bounded by $A_n$, so $\rho\le V$.
+The simple access and cycle lengths give the claimed bounds. $\square$
+

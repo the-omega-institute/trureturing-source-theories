@@ -1,0 +1,7 @@
+**Remark 120.1 (Approximation, exact output and membership).** The construction computes $V$ as a real to any prescribed accuracy.
+For a queried $t\in K$ with $V\ne t$, successive shrinking intervals eventually certify the strict comparison; equality need not terminate.
+The original volume's [Theorem 22.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#22-undecidability-of-exact-value-with-a-fixed-payoff-alphabet) already proves that no general terminating exact-output algorithm with decidable zero comparison exists, even on its fixed-alphabet, complete nine-state Bob family and even under the promise $V\in K$.
+Finite-precision computability therefore does not yield effective extraction of exact field coordinates.
+Whether every arbitrary primitive input has $V\in K$ is a separate membership question, unresolved by this append and by that hardness theorem.
+The exact algorithms of §§114–115 concern their specified physical two-component family.
+
