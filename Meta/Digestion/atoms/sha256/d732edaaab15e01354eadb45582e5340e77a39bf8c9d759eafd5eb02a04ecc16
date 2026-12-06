@@ -1,0 +1,14 @@
+## 641. Sources and verification
+
+The diagonal-reference comparison is the physical moving result of
+Theorem 626.1. The present proof uses V §372's original positive
+schedule, the actual square-root columns and the resolvent of the
+reference containing $W=kX$.
+The completed GPT Pro audit `f014986a-624d-4ce6-953a-3357cc4ab756` checked the matrix argument conditional on its inherited inputs, and direct source verification of Definition 372.1 and Theorem 626.1 confirmed the physical formulas, actual marginals and quoted uniform bounds.
+The native check evaluates the full
+$4\times4$ matrices and the conditional amplitude inequality at
+700 decimal digits for separated, moving-edge and attaining paths.
+The analytic arguments give the uniform quantifiers. The window
+$1-r<2p$ and the unrestricted ordinary coefficient-six problem
+remain open.
+

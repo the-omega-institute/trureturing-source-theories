@@ -2226,3 +2226,192 @@ checked the extension to $b\le a$ and its endpoint cases. The general ordinary c
 the full reference-coherent family of §633 remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 638. A sharp coefficient for moving noncommuting reference coherence
+
+Use the physical partial trace of §626 with $A=\operatorname{diag}(a,1-a)$,
+$0<a,p\le1/4$, $t=\sqrt p$, $s=\sqrt{1-p}$, and the real Pauli matrix
+$X$ exchanging the two environmental coordinates. Set
+
+$$
+e=r\sqrt{a(1-a)},\quad 0<r<1,\quad g=1-r\ge2p,\quad
+0<k<1,\quad k+|rz/s|<1,\quad
+B=A+eX,\quad C=tekX,\quad \tau=(te)^{12}.
+$$
+
+Keep the actual joint source and retained states of (626.2), including its
+source coherence $tezX$. Put $b_h=\sqrt{\tau/(1-\tau)}$ and use the true
+reference
+
+$$
+\sigma=(1-\tau)S,qquad
+S=\begin{pmatrix}B&b_h C\\b_h C^*&b_h^2 A\end{pmatrix}.
+\tag{638.1}
+$$
+
+Thus $W=kX$ in the physical reference of V §372 and both retained
+marginals are unchanged from (626.2). Its lower Schur matrix is
+$F=A-C^*B^{-1}C$. Because $B\ge gA$ and
+$XA^{-1}X=A/[a(1-a)]$,
+
+$$0\le C^*B^{-1}C\le pk^2r^2 A/g\le A/2.$$
+
+Both joint states are faithful, with their stated actual marginals.
+Write $Y$ for the ordinary return, $N=\|\rho-Y\|_1$, and $\Delta$ for
+its physical entropy loss. Subscript $d$ on $Y,N,\Delta$ denotes the
+same computations using the reference with the two diagonal blocks
+of (638.1) and zero cross block.
+
+**Theorem 638.1.** As $a,p\downarrow0$ the limsup of $N^2/\Delta$ over
+all the displayed admissible $r,k,z$ is at most $4$. The loss is
+strictly positive for all sufficiently small $a,p$ in this class.
+This gives an eventual strict coefficient-six exclusion, including
+moving $r\uparrow1$ with $1-r\ge2p$ and both moving source Schur edges.
+The uniform limiting coefficient $4$ is attained by a physical
+sequence in Theorem 640.1.
+
+## 639. Loss and return estimates on the same physical reference
+
+By (626.3), $N_d=o(1)\sqrt{\Delta_d}$ uniformly, and
+
+$$\Delta_d\ge pe^2\left(\frac{z^2\log(1/p)}4+\frac{L_a}2\right),
+\qquad L_a=\frac{\log((1-a)/a)}{1-2a}.$$
+
+Isometric compression and operator concavity of the logarithm give
+$(\log S)_{00}\le\log B$ and $(\log S)_{11}\le\log(b_h^2 A)$.
+Define the nonnegative lower-block cost
+
+$$H=s^2\operatorname{Tr}A[\log(b_h^2 A)-(\log S)_{11}].$$
+
+The diagonal part of $\Delta-\Delta_d$ contributes at least $H$.
+The lower Schur block of $S+uI$ is
+
+$$D_u=b_h^2[A-C^*(B+u)^{-1}C]+uI\ge (b_h^2A+uI)/2.$$
+
+The cross block of the inverse is $-(B+u)^{-1}b_h C D_u^{-1}$.
+The log resolvent integral and $B\ge ga I$ therefore give
+
+$$\|(\log S)_{01}\|
+\le C_0 b_hte\frac{\log(g/b_h^2)}{a(g-b_h^2)}
+\le C_1\frac{b_hte}{ga}(1+|\log b_h|),$$
+
+where $b_h^2\le g/2$ for sufficiently small $p$ by the original
+schedule. Positivity of the source gives $e|z|\le s\sqrt{a(1-a)}$
+and $\|\rho_{01}\|_1\le3t$. Thus the cross loss error divided by
+$pe^2$ is bounded by a constant times
+
+$$\frac{b_h}{gae}(1+|\log b_h|)
+\le C_2 t^4e^3(1+|\log(te)|)=o(1).$$
+
+Here $g\ge2p$, $e^2\le a$ and $b_h\asymp(te)^6$. This proves
+$\Delta\ge H+(1-o(1))\Delta_d$ uniformly.
+
+For the return set $K_Q=\sqrt S\operatorname{diag}(I,b_h^{-1}I)$
+and $K_d=\operatorname{diag}(\sqrt B,\sqrt A)$. Their products with
+$\sqrt{P\otimes I}$ are unit Hilbert–Schmidt amplitudes for $Y,Y_d$.
+Let $E_0,E_1$ be the two column differences in $K_Q-K_d$. The positive
+root Hölder inequality gives $\|E_0\|_{\mathrm{HS}}=O(\sqrt{b_hte})$.
+Consequently $\sqrt p\|E_0\|_{\mathrm{HS}}=o(1)\sqrt{\Delta_d}$
+uniformly because $b_h t/e=O(t^7 e^5)$.
+
+For the lower column let $J$ embed the environment into the bottom
+retained block. The two terms of $E_1=\sqrt S J/b_h-J\sqrt A$
+have Hilbert–Schmidt norm one. In the eigenbases $Au_i=a_i u_i$
+and $Sv_j=\lambda_jv_j$, their overlap is the mean of
+$\sqrt{\lambda_j/(b_h^2a_i)}$ with probabilities
+$a_i|\langle Ju_i,v_j\rangle|^2$. The logarithmic mean equals
+$-H/(2s^2)$ by definition of $H$. Scalar Jensen gives
+$s^2\|E_1\|_{\mathrm{HS}}^2\le H$.
+
+Multiplying $E_i$ by the $i$th row block of $\sqrt{P\otimes I}$
+multiplies its Hilbert–Schmidt norm by $\sqrt{P_{ii}}$, since that
+row times its adjoint equals $P_{ii} I$. The trace-norm distance
+between the two row states is at most twice the amplitude distance.
+Consequently
+
+$$N\le N_d+2\sqrt p\|E_0\|_{\mathrm{HS}}+2s\|E_1\|_{\mathrm{HS}}
+\le o(1)\sqrt{\Delta_d}+2\sqrt H.$$
+
+Scalar Cauchy–Schwarz and the lower loss bound prove Theorem 638.1.
+
+## 640. A physical sequence attaining four
+
+**Theorem 640.1.** With fixed $0<r,k<1$, set $a=p=t^2$ and $z=0$.
+Let $d_*=k^2r^2/(1-r^2)$. For the actual states of §638,
+
+$$\Delta/p\longrightarrow d_*,\qquad N/t\longrightarrow 2\sqrt{d_*}.$$
+
+Proof. Write $D=C^*B^{-1}C$. Direct inversion gives
+
+$$D=pd_*\begin{pmatrix}a&-e\\-e&1-a\end{pmatrix},
+\qquad \operatorname{Tr}D=pd_*.$$
+
+The source is $P\otimes A$ and $\Delta_d=pD(A\Vert B)=o(p)$.
+The smaller eigenvalue of $B$ is comparable to $a$, and its squared
+weight in the second environmental coordinate is $O(a)$, as follows
+from the eigenvector equation. Its mass in $A$ is $O(a)$, and the
+larger eigenvalue tends to one. This proves the entropy claim.
+
+For the lower log compare $D_u$ with $D_u^0=b_h^2F+uI$. The order
+$0\le B^{-1}-(B+u)^{-1}\le\min(1,u/(ga))B^{-1}$ bounds the norm of
+$D_u-D_u^0$ by $O(b_h^2p\min(1,u/a))$ on the fixed $r$ path.
+Both are bounded below by $(b_h^2a+u)/2$. The inverse identity and
+integration at $u=a$ give
+
+$$\|(\log S)_{11}-\log(b_h^2F)\|
+=O\bigl(b_h^2p(1+|\log b_h|)/a\bigr)=o(p).$$
+
+The top inverse correction is
+$(B+u)^{-1}b_h C D_u^{-1}b_h C^*(B+u)^{-1}$, whose integral costs
+$O(b_h^2pe^2(1+|\log b_h|)/a^2)=o(1)$. It is multiplied by $pA$ in
+the loss. The cross contribution is $o(p)$ by §639. Therefore
+$\Delta=s^2\operatorname{Tr}A(\log A-\log F)+o(p)$.
+Along $M=A-\theta D$ the derivative paired with $M$ is
+$\operatorname{Tr}M\,D\log_M[D]=\operatorname{Tr}D$. Since
+$D\le\zeta A$ with $\zeta=O(p)$, positivity of the log derivative gives
+$D\log_M[D]\le \zeta I/(1-\zeta)$. Pairing with
+$A=M+\theta D$ and integrating over $[0,1]$ proves that the trace
+is $\operatorname{Tr}D(1+O(p))$. This gives the loss limit.
+
+For the actual square root write
+$\sqrt S=\begin{pmatrix}L&S_{01}\\ S_{01}^*&V\end{pmatrix}$ and
+$U=S_{01}/b_h$. Squaring gives $\|V\|\le b_h$ and $LU+UV=C$.
+Hölder continuity gives $\|L-\sqrt B\|=O(\sqrt{b_hte})$ and hence
+$L\ge c\sqrt a I$ on the attaining path. The Sylvester integral
+then gives $\|U\|=O(te/\sqrt a)=O(t)$. The same equation gives
+
+$$\|U-B^{-1/2}C\|
+=O\bigl(\sqrt{b_hte}\,te/a+b_h t/\sqrt a\bigr)=o(t^3),$$
+
+since $b_h\asymp t^{12}$. Now
+$(V/b_h)^2=A-U^*U=F+o(t^4)$ and $V/b_h=\sqrt F+o(t^2)$.
+Thus $K_Q$ differs by $o(t^2)$ in norm from the triangular amplitude
+with blocks $\sqrt B$, $B^{-1/2}C$, $0$, $\sqrt F$, in that order.
+The corresponding row states differ by $o(t^2)$.
+
+The small eigenvalue of $B$ is $a(1-r^2)(1+o(1))$, with projector
+tending to $|0\rangle\langle0|$. It follows that
+$B^{-1/2}C/t\to\sqrt{d_*}|0\rangle\langle1|$ and
+$\sqrt F\to|1\rangle\langle1|$. The diagonal changes of the triangular
+return from $Y_d$ are $O(t^2)$, since $F-A=-D$ and its upper cross
+amplitude has norm $O(t)$. The leading upper-right change is
+$s^2B^{-1/2}C\sqrt F$. The other cross contribution is
+$kts\sqrt B(\sqrt F-\sqrt A)=O(t^2)$ by the root Hölder estimate.
+Also $N_d=O(te)=O(t^2)$. The resulting Hermitian off-diagonal limit
+has full trace norm $2\sqrt{d_*}$, proving the return limit. ∎
+
+## 641. Sources and verification
+
+The diagonal-reference comparison is the physical moving result of
+Theorem 626.1. The present proof uses V §372's original positive
+schedule, the actual square-root columns and the resolvent of the
+reference containing $W=kX$.
+The completed GPT Pro audit `f014986a-624d-4ce6-953a-3357cc4ab756` checked the matrix argument conditional on its inherited inputs, and direct source verification of Definition 372.1 and Theorem 626.1 confirmed the physical formulas, actual marginals and quoted uniform bounds.
+The native check evaluates the full
+$4\times4$ matrices and the conditional amplitude inequality at
+700 decimal digits for separated, moving-edge and attaining paths.
+The analytic arguments give the uniform quantifiers. The window
+$1-r<2p$ and the unrestricted ordinary coefficient-six problem
+remain open.
+
+## 追加锚（本行以下为增补区）

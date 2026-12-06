@@ -1,0 +1,64 @@
+## 639. Loss and return estimates on the same physical reference
+
+By (626.3), $N_d=o(1)\sqrt{\Delta_d}$ uniformly, and
+
+$$\Delta_d\ge pe^2\left(\frac{z^2\log(1/p)}4+\frac{L_a}2\right),
+\qquad L_a=\frac{\log((1-a)/a)}{1-2a}.$$
+
+Isometric compression and operator concavity of the logarithm give
+$(\log S)_{00}\le\log B$ and $(\log S)_{11}\le\log(b_h^2 A)$.
+Define the nonnegative lower-block cost
+
+$$H=s^2\operatorname{Tr}A[\log(b_h^2 A)-(\log S)_{11}].$$
+
+The diagonal part of $\Delta-\Delta_d$ contributes at least $H$.
+The lower Schur block of $S+uI$ is
+
+$$D_u=b_h^2[A-C^*(B+u)^{-1}C]+uI\ge (b_h^2A+uI)/2.$$
+
+The cross block of the inverse is $-(B+u)^{-1}b_h C D_u^{-1}$.
+The log resolvent integral and $B\ge ga I$ therefore give
+
+$$\|(\log S)_{01}\|
+\le C_0 b_hte\frac{\log(g/b_h^2)}{a(g-b_h^2)}
+\le C_1\frac{b_hte}{ga}(1+|\log b_h|),$$
+
+where $b_h^2\le g/2$ for sufficiently small $p$ by the original
+schedule. Positivity of the source gives $e|z|\le s\sqrt{a(1-a)}$
+and $\|\rho_{01}\|_1\le3t$. Thus the cross loss error divided by
+$pe^2$ is bounded by a constant times
+
+$$\frac{b_h}{gae}(1+|\log b_h|)
+\le C_2 t^4e^3(1+|\log(te)|)=o(1).$$
+
+Here $g\ge2p$, $e^2\le a$ and $b_h\asymp(te)^6$. This proves
+$\Delta\ge H+(1-o(1))\Delta_d$ uniformly.
+
+For the return set $K_Q=\sqrt S\operatorname{diag}(I,b_h^{-1}I)$
+and $K_d=\operatorname{diag}(\sqrt B,\sqrt A)$. Their products with
+$\sqrt{P\otimes I}$ are unit Hilbert–Schmidt amplitudes for $Y,Y_d$.
+Let $E_0,E_1$ be the two column differences in $K_Q-K_d$. The positive
+root Hölder inequality gives $\|E_0\|_{\mathrm{HS}}=O(\sqrt{b_hte})$.
+Consequently $\sqrt p\|E_0\|_{\mathrm{HS}}=o(1)\sqrt{\Delta_d}$
+uniformly because $b_h t/e=O(t^7 e^5)$.
+
+For the lower column let $J$ embed the environment into the bottom
+retained block. The two terms of $E_1=\sqrt S J/b_h-J\sqrt A$
+have Hilbert–Schmidt norm one. In the eigenbases $Au_i=a_i u_i$
+and $Sv_j=\lambda_jv_j$, their overlap is the mean of
+$\sqrt{\lambda_j/(b_h^2a_i)}$ with probabilities
+$a_i|\langle Ju_i,v_j\rangle|^2$. The logarithmic mean equals
+$-H/(2s^2)$ by definition of $H$. Scalar Jensen gives
+$s^2\|E_1\|_{\mathrm{HS}}^2\le H$.
+
+Multiplying $E_i$ by the $i$th row block of $\sqrt{P\otimes I}$
+multiplies its Hilbert–Schmidt norm by $\sqrt{P_{ii}}$, since that
+row times its adjoint equals $P_{ii} I$. The trace-norm distance
+between the two row states is at most twice the amplitude distance.
+Consequently
+
+$$N\le N_d+2\sqrt p\|E_0\|_{\mathrm{HS}}+2s\|E_1\|_{\mathrm{HS}}
+\le o(1)\sqrt{\Delta_d}+2\sqrt H.$$
+
+Scalar Cauchy–Schwarz and the lower loss bound prove Theorem 638.1.
+

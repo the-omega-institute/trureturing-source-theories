@@ -1,0 +1,64 @@
+**Theorem 640.1.** With fixed $0<r,k<1$, set $a=p=t^2$ and $z=0$.
+Let $d_*=k^2r^2/(1-r^2)$. For the actual states of §638,
+
+$$\Delta/p\longrightarrow d_*,\qquad N/t\longrightarrow 2\sqrt{d_*}.$$
+
+Proof. Write $D=C^*B^{-1}C$. Direct inversion gives
+
+$$D=pd_*\begin{pmatrix}a&-e\\-e&1-a\end{pmatrix},
+\qquad \operatorname{Tr}D=pd_*.$$
+
+The source is $P\otimes A$ and $\Delta_d=pD(A\Vert B)=o(p)$.
+The smaller eigenvalue of $B$ is comparable to $a$, and its squared
+weight in the second environmental coordinate is $O(a)$, as follows
+from the eigenvector equation. Its mass in $A$ is $O(a)$, and the
+larger eigenvalue tends to one. This proves the entropy claim.
+
+For the lower log compare $D_u$ with $D_u^0=b_h^2F+uI$. The order
+$0\le B^{-1}-(B+u)^{-1}\le\min(1,u/(ga))B^{-1}$ bounds the norm of
+$D_u-D_u^0$ by $O(b_h^2p\min(1,u/a))$ on the fixed $r$ path.
+Both are bounded below by $(b_h^2a+u)/2$. The inverse identity and
+integration at $u=a$ give
+
+$$\|(\log S)_{11}-\log(b_h^2F)\|
+=O\bigl(b_h^2p(1+|\log b_h|)/a\bigr)=o(p).$$
+
+The top inverse correction is
+$(B+u)^{-1}b_h C D_u^{-1}b_h C^*(B+u)^{-1}$, whose integral costs
+$O(b_h^2pe^2(1+|\log b_h|)/a^2)=o(1)$. It is multiplied by $pA$ in
+the loss. The cross contribution is $o(p)$ by §639. Therefore
+$\Delta=s^2\operatorname{Tr}A(\log A-\log F)+o(p)$.
+Along $M=A-\theta D$ the derivative paired with $M$ is
+$\operatorname{Tr}M\,D\log_M[D]=\operatorname{Tr}D$. Since
+$D\le\zeta A$ with $\zeta=O(p)$, positivity of the log derivative gives
+$D\log_M[D]\le \zeta I/(1-\zeta)$. Pairing with
+$A=M+\theta D$ and integrating over $[0,1]$ proves that the trace
+is $\operatorname{Tr}D(1+O(p))$. This gives the loss limit.
+
+For the actual square root write
+$\sqrt S=\begin{pmatrix}L&S_{01}\\ S_{01}^*&V\end{pmatrix}$ and
+$U=S_{01}/b_h$. Squaring gives $\|V\|\le b_h$ and $LU+UV=C$.
+Hölder continuity gives $\|L-\sqrt B\|=O(\sqrt{b_hte})$ and hence
+$L\ge c\sqrt a I$ on the attaining path. The Sylvester integral
+then gives $\|U\|=O(te/\sqrt a)=O(t)$. The same equation gives
+
+$$\|U-B^{-1/2}C\|
+=O\bigl(\sqrt{b_hte}\,te/a+b_h t/\sqrt a\bigr)=o(t^3),$$
+
+since $b_h\asymp t^{12}$. Now
+$(V/b_h)^2=A-U^*U=F+o(t^4)$ and $V/b_h=\sqrt F+o(t^2)$.
+Thus $K_Q$ differs by $o(t^2)$ in norm from the triangular amplitude
+with blocks $\sqrt B$, $B^{-1/2}C$, $0$, $\sqrt F$, in that order.
+The corresponding row states differ by $o(t^2)$.
+
+The small eigenvalue of $B$ is $a(1-r^2)(1+o(1))$, with projector
+tending to $|0\rangle\langle0|$. It follows that
+$B^{-1/2}C/t\to\sqrt{d_*}|0\rangle\langle1|$ and
+$\sqrt F\to|1\rangle\langle1|$. The diagonal changes of the triangular
+return from $Y_d$ are $O(t^2)$, since $F-A=-D$ and its upper cross
+amplitude has norm $O(t)$. The leading upper-right change is
+$s^2B^{-1/2}C\sqrt F$. The other cross contribution is
+$kts\sqrt B(\sqrt F-\sqrt A)=O(t^2)$ by the root Hölder estimate.
+Also $N_d=O(te)=O(t^2)$. The resulting Hermitian off-diagonal limit
+has full trace norm $2\sqrt{d_*}$, proving the return limit. ∎
+

@@ -1,0 +1,8 @@
+**Theorem 638.1.** As $a,p\downarrow0$ the limsup of $N^2/\Delta$ over
+all the displayed admissible $r,k,z$ is at most $4$. The loss is
+strictly positive for all sufficiently small $a,p$ in this class.
+This gives an eventual strict coefficient-six exclusion, including
+moving $r\uparrow1$ with $1-r\ge2p$ and both moving source Schur edges.
+The uniform limiting coefficient $4$ is attained by a physical
+sequence in Theorem 640.1.
+
