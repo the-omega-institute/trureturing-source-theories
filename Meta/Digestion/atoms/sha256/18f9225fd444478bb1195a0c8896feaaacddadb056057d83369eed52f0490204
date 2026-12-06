@@ -1,0 +1,89 @@
+## 593. Source entropy: remove the affine logarithm before estimating
+
+Interpolate $\xi$ by $y\in[0,\xi]$ in $X_c(x)$, including the source
+off-diagonal $sV_x\sqrt y$. Eventually $\xi\le p/2$. Its trace and
+determinant are exactly
+
+$$
+T_y=pB_x+s^2V_x+y(V_x-B_x),\qquad
+D_y=(p-y)s^2B_xV_x.
+\tag{593.1}
+$$
+
+Uniformly for $-1\le x\le1$, small $t$ and $0\le y\le p/2$, the high
+root $\lambda_H$ has a fixed positive floor and gap and is smooth in
+$x,y,p,t$ up to $B_x=0$. Factor the low root as
+
+$$
+\lambda_L=(p-y)B_x\theta,\qquad\theta=s^2V_x/\lambda_H.
+\tag{593.2}
+$$
+
+At $y=0$, $\lambda_H=s^2V_x$ and $\theta=1$. The high-root quadratic
+formula has a denominator bounded away from zero; its derivatives
+of every fixed order are bounded on this small closed parameter domain.
+Consequently $\theta-1=O(p)$ and $\partial_y\theta=O(1)$, also after
+up to two $x$ derivatives. In particular
+
+$$
+\partial_y\lambda_L=-B_x+B_xR,\quad R=O_{C^2}(p),\qquad
+\partial_y\lambda_H=V_x-B_xR.
+\tag{593.3}
+$$
+
+Differentiating spectral entropy and using (593.2) gives
+
+$$
+\partial_y H_y(x)=-B_x\log(p-y)-B_x\log B_x-B_x
+                    +V_x(\log V_x+1)+R_y(x),
+\tag{593.4}
+$$
+
+where $B\log B$ is extended continuously at zero and
+
+$$
+\sup_{-1\le x\le1}|R_y(x)|+|R_y'(0)|
+       \le Cp(1+|\log p|).
+\tag{593.5}
+$$
+
+On any fixed interval $B_x\ge\beta_*>0$, including the common-flag
+interval $|x|\le1/2$, the same bound holds for the $C^2$ norm.
+To check the potentially singular term explicitly, the low contribution is
+
+$$
+(-B_x+B_xR)[\log(p-y)+\log B_x+\log\theta+1].
+$$
+
+After removing the first three terms of (593.4), its absolute remainder
+is at most $Cp[B_x(1+|\log p|)+B_x|\log B_x|]$. The remaining high
+contribution differs from $V_x(\log V_x+1)$ by $O(p)$ with the indicated
+derivatives. This proves (593.4)–(593.5) with constants independent of
+$y/p$. The factorization also justifies the continuous entropy derivative
+at $B_x=0$; physical points themselves have $B_x>0$.
+
+On $B_x\ge\beta_*$, integration in $y$ followed by two $x$ derivatives
+removes the affine term $-B_x\log(p-y)$ exactly. The second derivative
+of $V_x(\log V_x+1)$ is $(tv)^2/V_x=O(p)$. Hence
+
+$$
+\delta H''(x)=\xi[-B_x^{-1}+O(p(1+|\log p|))].
+\tag{593.6}
+$$
+
+For $r\ge1/2$ and small $a$, instead center (593.4) before summing.
+The affine logarithm and $-B_x$ disappear exactly. The centered
+$B_x\log B_x$ is bounded at $-r$ and is $O(x_1^2)$ at $x_1=ar/b$;
+the centered $V_x$ term is $O(px^2)$. By (593.5), the centered remainder
+is $O(p(1+|\log p|))$ at $-r$ and
+$O(p(1+|\log p|)x_1^2)$ at the common flag. Since $bx_1^2=O(a^2)$,
+integration gives the stronger uniform bound
+
+$$
+\left|\sum_j a_j[\delta H(x_j)-\delta H(0)]\right|\le Ca\xi.
+\tag{593.7}
+$$
+
+There is no unbounded $|\log p|$ in (593.7). No assumption
+$(1-r)|\log p|\to0$ has been used.
+

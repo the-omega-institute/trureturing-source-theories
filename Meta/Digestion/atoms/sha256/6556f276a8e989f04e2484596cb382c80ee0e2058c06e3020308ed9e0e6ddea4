@@ -1,0 +1,120 @@
+**Theorem 596.1 (uniform relative non-Schur estimates).** On this domain,
+eventually and uniformly over all positive physical $d,z$,
+
+$$
+\begin{aligned}
+|\Delta-\Delta_{\rm cl}-a s^2V\mathcal D|
+       &\le Ca\mathcal D\omega_D,\\
+\left|N-a\{\sqrt{D_0^2+4s^4Vh^2}+D_0\}\right|
+       &\le Ca h\sqrt{B+\tau}.
+\tag{596.2}
+\end{aligned}
+$$
+
+In particular
+
+$$
+\begin{gathered}
+\Delta=\Delta_{\rm cl}+a\mathcal D[1+o(1)]
+       =a(D_0^2/2+\mathcal D)[1+o(1)]>0,\\
+N=a\{\sqrt{D_0^2+4h^2}+D_0\}+o(ah),\qquad
+\frac{N^2}{\Delta}\le(8+o(1))a\longrightarrow0.
+\tag{596.3}
+\end{gathered}
+$$
+
+When $u=v$ the stronger relative formula is
+
+$$
+\frac{N^2}{\Delta}=4a s^2\frac{h^2}{\mathcal D}[1+o(1)]
+                                  \le(4+o(1))a.
+\tag{596.4}
+$$
+
+All little-$o$ statements hold along arbitrary allowed joint limits,
+including escaping or oscillating $d$ and arbitrarily small $z$.
+
+The necessary resolvent controls require no uniform spectral floor for
+$T$. For $y\ge0$ put $R_y=(d+y)(A+y)-dz$. Since $F/A$ has a positive
+floor, for some $\varepsilon>0$,
+
+$$
+\varepsilon(d+y)(A+y)\le R_y\le(d+y)(A+y).
+\tag{596.5}
+$$
+
+The exact log resolvent gives the positive quantities
+
+$$
+\begin{aligned}
+\mathcal D&=dz\int_0^\infty\frac{dy}{(A+y)R_y},\\
+\mathcal D_{00}:=\log d-(\log T)_{00}
+       &=dz\int_0^\infty\frac{dy}{(d+y)R_y},\\
+\mathcal O_{01}:=-(\log T)_{01}
+       &=\sqrt{dz}\int_0^\infty\frac{dy}{R_y}.
+\tag{596.6}
+\end{aligned}
+$$
+
+Let
+
+$$
+J_*(d,A)=d\int_0^\infty\frac{dy}{(d+y)(A+y)^2}
+          =\frac{J(d/A)}A,\qquad
+J(\lambda)=\frac{\lambda(\lambda-1-\log\lambda)}{(\lambda-1)^2},
+\quad J(1)=\tfrac12.
+$$
+
+Then
+
+$$
+\begin{gathered}
+zJ_*(d,A)\le\mathcal D\le\varepsilon^{-1}zJ_*(d,A),\quad
+\frac{\mathcal D_{00}}{\mathcal D}\le\max(1,A/d),\\
+\frac{\mathcal O_{01}}{\mathcal D}
+       \le\frac{C[1+\log_+(d/A)]}{\sqrt{dz}}.
+\tag{596.7}
+\end{gathered}
+$$
+
+The second bound is pointwise in the integrands. For the third, (596.5)
+reduces the comparison to
+
+$$
+L_*=\int_0^\infty\frac{dy}{(d+y)(A+y)}=\frac{\log(d/A)}{d-A},\qquad
+I_*=J_*(d,A)/d.
+$$
+
+Their ratio obeys $L_*/I_*\le CA[1+\log_+(d/A)]$, by these explicit
+formulas, their continuous values at $d=A$, and their endpoint limits.
+This proves (596.7), including coincident pivots.
+
+The exact root has $| (\sqrt T)_{01}|=h$ and
+$\|\sqrt T e_1\|^2=A$. Scalar Jensen for the spectral measure of
+$\sqrt T$ in $e_1$ therefore implies
+
+$$
+\mathcal D=\log A-2\langle e_1,\log(\sqrt T)e_1\rangle
+ \ge-\log(1-h^2/A)\ge h^2/A>0.
+\tag{596.8}
+$$
+
+Finally, $J(\lambda)\asymp\lambda(1+\log(1/\lambda))$ for
+$0<\lambda\le1$, and $J(\lambda)\asymp1$ for $\lambda\ge1$.
+Together with $B=\tau d/(1-\tau)$, this gives
+
+$$
+\begin{aligned}
+\frac{B}{J(d/A)}&\le C(B+\tau),\\
+\frac{B(1+|\log B|)}{J(d/A)}
+ &\le C[B(1+|\log B|)+\tau(1+|\log\tau|)].
+\tag{596.9}
+\end{aligned}
+$$
+
+For $d/A\le1$, use
+$|\log B|\le|\log\tau|+|\log(d/A)|+C$ and cancel $d$ against
+$J(d/A)\ge C^{-1}d[1+\log_+(1/d)]$; for $d/A\ge1$, $J$ has a floor.
+Thus no comparison between the sizes of $|\log d|$, $|\log p|$ and
+$|\log\tau|$ is needed.
+

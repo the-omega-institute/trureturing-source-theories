@@ -1,0 +1,91 @@
+## 598. Zero-coherence column subtraction and the rare score
+
+Let $U_T=\sqrt T$ and $\delta=\sqrt{\tau/(1-\tau)}$. The actual columns
+of $K_c(-r)$ are $f_0=\delta U_Te_0$ and $f_1=U_Te_1$. They obey
+
+$$
+\|f_0\|^2=B,\quad\|f_1\|^2=A,\quad(f_1)_0=-h,\quad(f_0)_1=-\delta h.
+\tag{598.1}
+$$
+
+At $c=0$ the column outer products are $Be_0e_0^*$ and $Ae_1e_1^*$.
+The exact equal-norm rank-one difference formula gives
+
+$$
+\|f_0f_0^*-Be_0e_0^*\|_1=2\sqrt B\,\delta h.
+\tag{598.2}
+$$
+
+This is relative in coherence; an absolute $O(pB)$ remainder would
+not suffice when $z$ is arbitrarily small. Expanding the actual source
+and return, with this commuting term subtracted, gives exactly
+
+$$
+\begin{aligned}
+E_c(-r)&=s^2[Ve_1e_1^*-f_1f_1^*]+R,\\
+R&=\xi(V-B)e_0e_0^*+csV(e_0e_1^*+e_1e_0^*)\\
+ &\quad-p(f_0f_0^*-Be_0e_0^*)-cs(f_0f_1^*+f_1f_0^*).
+\tag{598.3}
+\end{aligned}
+$$
+
+The exact root formula implies, for $r\ge1/2$,
+
+$$
+\frac c h=\frac1r\sqrt{\frac Bd[d+A+2\sqrt{dF}]}
+                                  \le C\sqrt{B+\tau}.
+\tag{598.4}
+$$
+
+Indeed $2\sqrt{dF}\le d+F$, $A,F=O(1)$ and
+$B/d=\tau/(1-\tau)$. The four terms of $R$ cost respectively
+$Cc^2$, $Cc$, $2p\sqrt B\delta h$ and $Cc\sqrt B$.
+Equations (598.2)–(598.4) thus prove
+$\|R\|_1\le Ch\sqrt{B+\tau}$. The leading rank-one difference in
+(598.3) has trace $s^2(V-A)$ and determinant $-s^4Vh^2<0$, so its
+norm is exactly $\sqrt{D_0^2+4s^4Vh^2}$.
+
+At the common flag, differentiating the compact root formula and
+subtracting $c=0$ gives
+$\|E_c(x)-E_{\rm cl}(x)\|_1\le Cc|x|$; both residuals vanish at zero.
+Since $bx_1=ar$,
+
+$$
+b\|E_c(x_1)\|_1=aD_0+O(ac)
+                       =aD_0+O(ah\sqrt{B+\tau}).
+\tag{598.5}
+$$
+
+Norm Lipschitz continuity now proves the second line of (596.2).
+Replacing $s^4V$ by one costs at most $C(t+p)ah$, even if $D_0/h$
+is unbounded, by rationalizing the two square roots. This justifies
+the $o(ah)$ error in (596.3).
+
+By (592.3), $r\to1$ and $a,t\to0$,
+$\Delta_{\rm cl}=aD_0^2[1+O(a+t+p)]/2$ for $u\ne v$, with exact
+zero for $u=v$. All errors in (596.2) tend to zero at the allowed
+joint rates. Combining this fact with (596.8) gives the loss and
+positivity assertions of (596.3). For $x,y\ge0$,
+
+$$
+(\sqrt{x^2+4y^2}+x)^2\le8(x^2/2+y^2).
+\tag{598.6}
+$$
+
+To verify it, $x\sqrt{x^2+4y^2}\le x^2+2y^2$ follows by squaring.
+Apply (598.6) with $x=D_0,y=h$ and use
+$\mathcal D\ge h^2/A$, $A=1+o(1)$. This proves the coefficient eight.
+For $D_0=0$, the exact $V$ factors cancel between the two lines of
+(596.2), giving $4as^2h^2/\mathcal D[1+o(1)]$ and the coefficient four.
+This completes the proof of Theorem 596.1. $\square$
+
+The coefficient eight can also be attained entirely inside this
+non-Schur regime when $u\ne v$. Take $a=t\to0$,
+$B=(ta)^{12}\exp(-1/t^4)$, $r=1-B$, $z=0.3$, and
+$k^2=zB/(pr^2)$. The actual $F=1-tu r-0.3$ stays above a fixed
+positive floor, $d\sim\exp(-1/t^4)$, and the estimates in §599 give
+$\mathcal D=o(p)$ and $h^2=o(p)$. Thus
+$\Delta\sim aD_0^2/2$, $N\sim2aD_0$, and $N^2/\Delta\sim8a$.
+All points are faithful with $0<k<1$ eventually. This is attainment
+of the vanishing-score coefficient, not a finite-point score of eight.
+

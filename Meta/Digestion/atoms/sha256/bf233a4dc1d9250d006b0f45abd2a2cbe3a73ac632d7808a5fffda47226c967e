@@ -1,0 +1,13 @@
+## 594. Compact amplitudes: the relative entropy estimate
+
+Fix $r_0<1$ and take $0<r\le r_0$. Set
+
+$$
+\begin{gathered}
+f(x)=x-\log(1+x)+x^2/(1+x),\quad F_*=\sum_j a_j f(x_j),\\
+\epsilon_D=t+p(1+|\log p|)+\sqrt\tau(1+|\log\tau|),\qquad
+\epsilon_N=t+\sqrt\tau.
+\tag{594.1}
+\end{gathered}
+$$
+

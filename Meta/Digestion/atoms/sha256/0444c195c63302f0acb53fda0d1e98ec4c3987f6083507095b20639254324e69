@@ -1,0 +1,78 @@
+## 597. Rare loss with the coherence scale retained before division
+
+At $x=-r$, the scalar $\log\tau$ cancels exactly:
+
+$$
+J_{-r}=\log T-\operatorname{diag}(\log d,\log A).
+\tag{597.1}
+$$
+
+Write $\alpha=pB+\xi(V-B)$, $\gamma=s^2V$ and $\eta=csV>0$.
+Equation (596.6) yields the exact identity
+
+$$
+-\operatorname{Tr}X_c(-r)J_{-r}
+      =\gamma\mathcal D+\alpha\mathcal D_{00}
+                                  +2\eta\mathcal O_{01}.
+\tag{597.2}
+$$
+
+For $r\ge1/2$, $\alpha\le CB(p+z)$ and $z\le A-f_*$ is bounded.
+Thus (596.7) and $B/d=\tau/(1-\tau)$ imply
+
+$$
+\alpha\mathcal D_{00}\le C\mathcal D(B+\tau),\qquad
+\eta\mathcal O_{01}
+ \le C\mathcal D\sqrt\tau(1+|\log\tau|).
+\tag{597.3}
+$$
+
+For the second estimate,
+$\eta/\sqrt{dz}=sV\sqrt{B/d}/r=O(\sqrt\tau)$ and
+$d<(1-\tau)/\tau$, so $\log_+d\le|\log\tau|$ eventually.
+These estimates already retain the positive $z$ factor through
+$\mathcal D$.
+
+The summed source-entropy term in (592.4) is $O(a\xi)$ by (593.7).
+The summed upper logarithm is bounded by
+
+$$
+\left|\sum_j a_j\xi(V_{x_j}-B_{x_j})\log B_{x_j}\right|
+                             \le Ca\xi(1+|\log B|).
+\tag{597.4}
+$$
+
+Use $V_x-B_x=(tv-1)x$ and $x\log(1+x)=O(x^2)$ at the common flag.
+Since $\xi=zB/r^2$, (596.7) and (596.9) bound both these contributions
+by $Ca\mathcal D\omega_D$. This is the step that would fail if an
+uncentered absolute source bound containing $\xi|\log p|$ were used.
+
+At the common flag $|x_1|\le1/2$, retaining the $x$ factors in
+(594.3) gives
+
+$$
+\begin{aligned}
+|(J_x)_{00}|&\le C\tau\xi x^2(1+|\log\tau|),\\
+|(J_x)_{11}|&\le C\xi x^2+C\tau\xi x^2(1+|\log\tau|),\\
+|(J_x)_{01}|&\le C\sqrt\tau c|x|(1+|\log\tau|).
+\tag{597.5}
+\end{aligned}
+$$
+
+The eigenvalue shifts are even in $cx$ and quadratic in $x$; the
+eigenline angle is odd and linear in $x$. This proves the displayed
+powers directly from the root and logarithm interpolation. Multiplying
+by $X_{00}=O(p)$, $X_{11}=O(1)$ and $X_{01}=O(c)$ gives
+
+$$
+b|\operatorname{Tr}X_c(x_1)J_{x_1}|
+ \le Ca\xi[a+\sqrt\tau(1+|\log\tau|)].
+\tag{597.6}
+$$
+
+Divide by $a\mathcal D$ only now. By (596.7)–(596.9),
+$\xi/\mathcal D\le CB/J(d/A)\le C(B+\tau)$, so (597.6) is again
+$O(a\mathcal D\omega_D)$. Equations (592.4) and (597.2)–(597.6)
+prove the first line of (596.2). No coherence-independent term has been
+divided by $\mathcal D,z$ or $\xi$.
+
