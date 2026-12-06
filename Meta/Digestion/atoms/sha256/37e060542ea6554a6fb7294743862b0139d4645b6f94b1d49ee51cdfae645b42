@@ -1,0 +1,4 @@
+## 705. Two active budgets for repeated physical experiments
+
+Write $d(X,Y)=\tfrac12\|X-Y\|_1$ for states.
+

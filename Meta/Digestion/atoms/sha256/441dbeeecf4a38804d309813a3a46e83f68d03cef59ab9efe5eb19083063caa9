@@ -1,0 +1,50 @@
+## 703. A reducing cut and the sharp retained-qubit entropy bound
+
+Let $T=\operatorname{Tr}_E$, $P=T\rho$, and $Q=T\sigma>0$ on the
+retained working space. The states are finite dimensional,
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and the
+reference is faithful on its working support. Suppose $E=G\oplus B$ is
+an environmental reducing cut for $\sigma$, so
+$\sigma=\sigma_G\oplus\sigma_B$. The source may have arbitrary coherence
+across this cut. Subscripts $G,B$ denote unnormalized diagonal blocks.
+All logarithms are natural. Set
+$$
+ \begin{gathered}
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+ M=Q^{-1/2}PQ^{-1/2},\\
+ \nu=\mathcal R_{\sigma,T}(P)
+ =\sqrt\sigma(M\otimes I_E)\sqrt\sigma,\qquad
+ p=\operatorname{Tr}\rho_B,\\
+ Q_B=T\sigma_B,\qquad E_B=Q^{-1/2}Q_BQ^{-1/2},\qquad
+ r=\operatorname{Tr}PE_B=\operatorname{Tr}\nu_B.
+ \end{gathered}
+ \tag{703.1}
+$$
+Thus $0\le E_B\le I$. The mass $r$ is the actual ordinary Petz return's
+bad-sector mass; it need not equal $\operatorname{Tr}\sigma_B$.
+
+The physical environment-only channel $C$ deletes cross-cut corners,
+keeps $G$ identically, and replaces $B$ by one flag $|b\rangle$:
+$$
+ C(X)=X_G\oplus(TX_B)\otimes|b\rangle\langle b|,
+ \qquad \bar E=G\oplus\mathbb C b.
+ \tag{703.2}
+$$
+Write $\rho_C=C\rho$, $\sigma_C=C\sigma$, and
+$T_C=\operatorname{Tr}_{\bar E}$. Both retained marginals are preserved.
+Always recompute the ordinary Petz return and loss:
+$$
+ \nu_C=\mathcal R_{\sigma_C,T_C}(P)
+ =\nu_G\oplus\bigl(\sqrt{Q_B}M\sqrt{Q_B}\bigr)
+                  \otimes|b\rangle\langle b|,
+ \qquad
+ \Delta_C=D(\rho_C\Vert\sigma_C)-D(P\Vert Q).
+ \tag{703.3}
+$$
+In general $\nu_C\ne C\nu$, although their good blocks agree and their
+bad blocks both have trace $r$. The compressed reference can be
+nonfaithful; its retained marginal is still $Q>0$. Relative entropy
+uses the usual support convention. Physical data processing, first
+through $C$ and then through $T_C$, gives
+$0\le\Delta_C\le\Delta$.
+

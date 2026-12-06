@@ -1,0 +1,37 @@
+**Proposition 705.1 (Common physical comparison of source and benchmark).**
+Let $J$ be the environment-only channel embedding $G$ identically and
+replacing the bad flag by any fixed state on $B$. Define
+$$
+ \alpha_N=\sqrt{1-(1-p)^{2N}},\qquad
+ \beta_N=1-(1-r)^N.
+$$
+The same channels compare both members of the binary experiments:
+$$
+ \begin{aligned}
+ d(C^{\otimes N}(\rho^{\otimes N}),\rho_C^{\otimes N})&=0,\\
+ d(C^{\otimes N}(\nu^{\otimes N}),\nu_C^{\otimes N})&\le\beta_N,\\
+ d(J^{\otimes N}(\rho_C^{\otimes N}),\rho^{\otimes N})&\le\alpha_N,\\
+ d(J^{\otimes N}(\nu_C^{\otimes N}),\nu^{\otimes N})&\le\beta_N.
+ \end{aligned}
+ \tag{705.1}
+$$
+In particular $\alpha_N\le\sqrt{2Np}$ and $\beta_N\le Nr$.
+The source and benchmark budgets are separately $Np$ and $Nr$;
+both tending to zero suffice for simultaneous asymptotic equivalence.
+Under $p=o(\Delta)$, bounded $N\Delta$ makes the source budget vanish,
+but the estimate $r=O(\Delta)$ alone does not make $Nr$ vanish.
+
+Proof. In both benchmark comparisons the all-good blocks coincide
+exactly and have mass $(1-r)^N$. Each complementary block has mass
+$\beta_N$, giving the half-trace-norm bound. The forward source is exact.
+For the reverse source, $JC\rho\ge\rho_G$. With root fidelity
+$F(X,Y)=\|\sqrt X\sqrt Y\|_1$, allowing an unnormalized second argument,
+$$
+ \sqrt\rho\,\rho_G\sqrt\rho
+   =(\sqrt\rho\,\Pi_G\sqrt\rho)^2,
+ \qquad F(\rho,\rho_G)=1-p.
+$$
+Monotonicity of $\operatorname{Tr}\sqrt{\cdot}$ gives
+$F(\rho,JC\rho)\ge1-p$. Tensor multiplicativity and the
+trace-distance–fidelity inequality give $\alpha_N$.
+

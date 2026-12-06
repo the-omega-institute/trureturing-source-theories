@@ -1,0 +1,50 @@
+**Proposition 706.1 (Collective environment-only converse).** There are
+examples with $p=0$ and $\Delta=-\log(1-r)$ for which every collective
+environment-only reconstruction $J_N$ satisfies
+$$
+ d\bigl(\nu^{\otimes N},
+       (\operatorname{id}_{R^{\otimes N}}\otimes J_N)
+                       (\nu_C^{\otimes N})\bigr)
+ \ge\frac34[1-(1-r)^N].
+ \tag{706.1}
+$$
+
+Proof. Let the retained space $R$ and bad environment $B$ both have
+dimension two, let $G=\mathbb C g$, and set
+$$
+ P=Q=I_2/2,\qquad
+ \rho=P\otimes|g\rangle\langle g|,\qquad
+ \sigma=(1-r)P\otimes|g\rangle\langle g|+r\Phi_{RB},
+ \tag{706.2}
+$$
+where $\Phi_{RB}$ is a normalized Bell projector. Then $\nu=\sigma$,
+$p=0$, $\Delta=-\log(1-r)$, and
+$\nu_C=P\otimes[(1-r)|g\rangle\langle g|+r|b\rangle\langle b|]$.
+Any such reconstruction has form $P^{\otimes N}\otimes\omega_N$,
+even when its environmental action is collective.
+
+Measure the environmental good/bad pattern, then use three outcomes:
+all good; a nonempty bad set with every bad-copy Bell test passing;
+and the remainder. On the true benchmark their probabilities are
+$(b,1-b,0)$, where $b=(1-r)^N$. On the reconstruction write them as
+$(v,u,1-v-u)$. For a fixed nonempty bad set $S$, the conditional Bell
+success probability is $4^{-|S|}$: partial tracing the Bell projectors
+against the independent maximally mixed retained copies gives
+$4^{-|S|}I_{B^{\otimes|S|}}$. This holds for arbitrary environmental
+correlations, so $u\le(1-v)/4$. The classical overlap is at most
+$$
+ \min(v,b)+u\le\min(v,b)+\frac{1-v}{4}
+ \le b+\frac{1-b}{4}.
+$$
+Trace-distance contraction under this measurement proves (706.1).
+
+For a reference faithful on the full product space, replace the bad
+state by $(1-\lambda)\Phi_{RB}+\lambda I_4/4$, $0<\lambda<1$.
+The marginals, loss, and compressed experiment stay unchanged.
+Telescoping bounds the $N$-copy benchmark change by $Nr\lambda$, so
+the lower bound becomes
+$\tfrac34[1-(1-r)^N]-Nr\lambda$. Taking $Nr\to u\in(0,\infty)$
+and $\lambda\to0$ leaves a nonzero obstruction. This converse concerns
+environment-only reconstruction; it makes no assertion about arbitrary
+joint retained-environment operations or strict super-six seeds.
+

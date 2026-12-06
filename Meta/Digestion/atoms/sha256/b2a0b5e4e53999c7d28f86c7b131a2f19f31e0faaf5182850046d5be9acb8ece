@@ -1,0 +1,31 @@
+**Proposition 708.1 (The reciprocal-rank order is necessary).** At every
+retained rank $d$ there are faithful references and sources with $p=0$
+for which $r/\Delta\to d$. Hence a spectrum-uniform bound
+$r\le C_d\Delta$ cannot have $C_d=o(d)$.
+
+Proof. Let $u_d=d^{-1/2}(1,\ldots,1)$ and $P=|u_d\rangle\langle u_d|$.
+Take positive diagonal $Q$ and use exactly the two-flag construction
+(703.9), now in dimension $d$, with $E_B=\epsilon P+\epsilon^2I_d$.
+The reference is faithful for sufficiently small $\epsilon$, its
+retained marginal is exactly $Q$, and the source marginal is exactly
+$P$. At fixed $Q$,
+$$
+ \frac r\epsilon\longrightarrow1,\qquad
+ \frac\Delta\epsilon\longrightarrow
+ \operatorname{Tr}P\Phi_Q(P)
+ =\frac1{d^2}\sum_{i,j}k(x_i-x_j).
+ \tag{708.1}
+$$
+For instance choose $q_i=e^{-L(i-1)}/\sum_{j=1}^d e^{-L(j-1)}$.
+As $L\to\infty$, every off-diagonal log gap diverges, so the last
+quantity tends to $1/d$. Choosing $\epsilon$ sufficiently small at
+each fixed $L$ gives a diagonal sequence with $r/\Delta\to d$.
+The same flat-vector test shows that a universal coefficient in
+$K\ge c_d\mathbf1\mathbf1^*$ cannot exceed $1/d$; (707.1) therefore
+has the correct dimensional order. These are physical marginal-preserving
+examples, and assert no strict super-six score.
+
+The append uses the supplied reducing-cut proof and its Pro qubit
+audit; the aggregate-dimension, supported-reference, and environment-only
+qualifications are incorporated above.
+

@@ -1,0 +1,113 @@
+**Theorem 707.1 (Cauchy exponential Gram floor).** For retained rank
+$d=\dim\operatorname{supp}Q$, define
+$$
+ \Phi_Q(E)=D\log_Q(\sqrt Q E\sqrt Q),\qquad
+ x_i=\log q_i,\qquad
+ K_{ij}=k(x_i-x_j),\qquad k(x)=\frac{x}{2\sinh(x/2)},\quad k(0)=1.
+$$
+In a $Q$ eigenbasis, $\Phi_Q(E)=K\circ E$, and
+$$
+ K\ge\frac{\pi}{4d}\mathbf1\mathbf1^*,\qquad
+ \Phi_Q(E)\ge\frac{\pi}{4d}E\quad(E\ge0).
+ \tag{707.1}
+$$
+Consequently, for $\delta\in\{\Delta,\Delta_C\}$,
+$$
+ \delta+sp\ge(1-e^{-s})\frac{\pi r}{4d},\qquad
+ r\le\frac{8d}{\pi}(\delta+p\log2),\qquad
+ p=0\ \Longrightarrow\ r\le\frac{4d}{\pi}\delta.
+ \tag{707.2}
+$$
+For fixed $d$, the strict-score and physical-copy conclusions of
+§§704–705 follow as before. No spectral floor is required; when $d$
+varies, the displayed dimensional factors must be retained. For qubits,
+the sharper coefficient $c_Q$ in (703.5) remains available.
+
+Proof. The divided-difference formula for $D\log_Q$ gives the stated
+kernel. We prove its matrix lower bound in two steps.
+
+First, in the Fourier convention $\widehat f(x)=\int_{\mathbb R}
+e^{ixt}f(t)\,dt$, the densities
+$$
+ f(t)=\frac\pi2\operatorname{sech}^2(\pi t),\qquad
+ h(t)=2\operatorname{sech}(2\pi t)
+$$
+have transforms $k(x)$ and $g(x)=\operatorname{sech}(x/4)$.
+Indeed, substitutions $u=e^{2\pi t}$ and $v=e^{4\pi t}$ give respectively
+$$
+ \int_0^\infty\frac{u^{ix/(2\pi)}}{(1+u)^2}\,du,
+ \qquad
+ \frac1\pi\int_0^\infty
+       \frac{v^{-1/2+ix/(4\pi)}}{1+v}\,dv.
+$$
+Euler's beta integral and the gamma reflection formula evaluate these
+as $x/(2\sinh(x/2))$ and $\operatorname{sech}(x/4)$, including zero
+by continuity. The exact density ratio is
+$$
+ \frac{f(t)}{h(t)}
+ =\frac\pi4\bigl(2-\operatorname{sech}^2(\pi t)\bigr)\ge\frac\pi4.
+$$
+Integrating squared finite exponential sums therefore proves
+$$
+ K\ge\frac\pi4G,\qquad G_{ij}=g(x_i-x_j).
+ \tag{707.3}
+$$
+
+Second, put $b_i=e^{x_i/2}>0$ and
+$f_i(t)=\sqrt{2b_i}e^{-b_it}$ for $t>0$. Their $L^2(0,\infty)$ Gram is
+$$
+ \langle f_i,f_j\rangle
+ =\frac{2\sqrt{b_ib_j}}{b_i+b_j}
+ =\operatorname{sech}\frac{x_i-x_j}{4}=G_{ij}.
+ \tag{707.4}
+$$
+Assume first that the $b_i$ are distinct. Define a real function $h_i$
+by its Laplace transform
+$$
+ H_i(z)=\frac{\sqrt{2b_i}}{z+b_i}
+             \prod_{j<i}\frac{z-b_j}{z+b_j}.
+ \tag{707.5}
+$$
+Partial fractions show $h_i\in\operatorname{span}(f_1,\ldots,f_i)$.
+Since $H_i(b_j)=0$ for $j<i$, $h_i$ is orthogonal to every such $f_j$.
+Plancherel on the imaginary axis gives
+$$
+ \|h_i\|_2^2
+ =\frac1{2\pi}\int_{\mathbb R}|H_i(iy)|^2\,dy
+ =\frac1{2\pi}\int_{\mathbb R}\frac{2b_i}{b_i^2+y^2}\,dy=1,
+$$
+because each product factor has modulus one there. The $h_i$ thus
+form an orthonormal basis of the exponential span.
+
+On this finite-dimensional span define
+$$
+ L(f)=\int_0^\infty\frac{f(t)}{\sqrt{2\pi t}}\,dt.
+$$
+Direct integration gives $L(f_i)=1$. The Laplace representation of
+$t^{-1/2}$ also yields
+$$
+ L(h_i)=\frac1{\sqrt2\,\pi}\int_0^\infty s^{-1/2}H_i(s)\,ds,
+ \qquad
+ |L(h_i)|\le\frac1{\sqrt2\,\pi}
+       \int_0^\infty\frac{s^{-1/2}\sqrt{2b_i}}{s+b_i}\,ds=1.
+ \tag{707.6}
+$$
+Here $|(s-b_j)/(s+b_j)|\le1$ for $s>0$; exchanging integrals is
+justified by absolute integrability of each finite combination of
+decaying exponentials. Cauchy–Schwarz in the $h_i$ basis now gives,
+for arbitrary complex $z_i$,
+$$
+ \left|\sum_i z_i\right|^2
+ =\left|L\left(\sum_i z_if_i\right)\right|^2
+ \le d\left\|\sum_i z_if_i\right\|_2^2
+ =d\,z^*Gz.
+ \tag{707.7}
+$$
+For repeated $b_i$, combine coefficients of equal exponentials and
+apply this argument with their number, at most $d$. Thus
+$G\ge\mathbf1\mathbf1^*/d$. Combining with (707.3) proves the first
+inequality in (707.1). The Schur product theorem applied to
+$(K-\pi\mathbf1\mathbf1^*/(4d))\circ E$ proves the second.
+Finally substitute this floor into the physical tilt proof (703.8)
+and use $s=\log2$ or, when $p=0$, $s\to\infty$.
+

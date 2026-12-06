@@ -1,0 +1,53 @@
+**Theorem 709.1 (Optimal common reverse error).** In the ideal Bell experiment
+of §706, let $b_k=\binom Nk r^k(1-r)^{N-k}$ and $a=1-b_0$.
+The infimum over collective environment-only decoders of their maximum
+reverse half trace error on the two labels is
+$$
+ 1-b_0-\max_{\substack{x_k\ge0\\\sum_{k=1}^N x_k=a}}
+                   \sum_{k=1}^N\min(b_k,x_k/4^k).
+ \tag{709.1}
+$$
+The optimum can reproduce the source exactly. If $4b_1\ge a$, the
+error is $3a/4$.
+
+Proof. Let $S$ be the set of bad flags and $k=|S|$. Any recovered
+benchmark is a product of the retained maximally mixed state with an
+environment state. If its pattern mass is $x_S$, measuring the flags
+and testing all the corresponding Bell projections gives mass
+$x_S/4^k$ on the pass outcome. The target puts its full pattern mass
+$b_S=r^k(1-r)^{N-k}$ on pass. Thus the overlap of these measured
+distributions is $\sum_S\min(b_S,x_S/4^k)$. The error is at least one
+minus the maximum of this overlap. The empty pattern rewards mass
+at rate one until it saturates at $b_0$. On nonempty patterns the
+reward rates are at most $1/4$ until each capacity $4^k b_S$ is filled.
+The total capacity outside the empty pattern is at least $4a$.
+An optimum therefore allocates $b_0$ to the empty pattern and uses
+the budget $a$ on nonempty patterns. At fixed count $k$, distributing
+$x_k$ uniformly over patterns gives total reward $\min(b_k,x_k/4^k)$.
+
+Measure the incoming flag word. An all-good word produces the
+original all-good environment, so this decoder reproduces the source
+exactly. A nonempty word produces a nonempty pattern $S$ with
+probability $x_S/a$ and a maximally mixed environment qubit at each
+bad position. For each pattern the two benchmark blocks commute,
+and their overlap is exactly the same $\min(b_S,x_S/4^k)$. This
+attains (709.1). The case $a=0$ uses the all-good identity channel.
+Filling by increasing $k$ is optimal since the reward rates decrease
+with $k$. If the first count has capacity at least $a$, the total
+nonempty reward is $a/4$.
+
+If $Nr\to u\in(0,\infty)$, formula (709.1) converges to the same
+allocation with $b_k=e^{-u}u^k/k!$. Indeed the limiting total nonempty
+capacity is $e^{3u}-e^{-u}>1-e^{-u}$, so a fixed finite number of counts
+already has strictly sufficient capacity. The caps in that finite
+range converge, and the ordered allocation formula is continuous.
+In particular, if $4u e^{-u}\ge1-e^{-u}$, the limiting radius is
+$3(1-e^{-u})/4$. Mixing each rare Bell block with a weight $\lambda$
+of the maximally mixed state keeps the compressed experiment fixed.
+The original benchmark changes by at most $Nr\lambda$ in half trace
+norm, which also bounds the change in the optimal reverse radius.
+
+The kernel and faithful-reference replay checked 250 matrix
+comparisons and 40 qubit losses. For (709.1), 42 rational pattern
+problems had equal primal and dual values.
+
