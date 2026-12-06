@@ -1,0 +1,21 @@
+**Proposition 662.1 (Faithful diagonal-reference resonance witness).** There is a physical retained-qubit family of Lemma 660.1 with $W=V=0$, fixed faithful noncentral $\omega$, and score limit at least $2(1+\ell^2/G)>2$, where
+$$
+ \ell=\frac4{25}-\frac{6}{25\log4},\qquad
+ G=\tfrac12\!\left(\frac{3}{10\log4}-\frac4{25}\right)>0.
+$$
+
+First construct directions before balancing the means. Take $P=\bigl(\begin{smallmatrix}1/2&3/10\\3/10&1/2\end{smallmatrix}\bigr)$, with eigenvalues $\lambda_+=4/5,\lambda_-=1/5$, and $\omega=\operatorname{diag}(a,b)$, $a=1/5,b=4/5$. In the retained eigenbasis $F=|0\rangle\langle0|$ has all four entries $f=1/2$. Let $X$ swap the two environmental coordinates. Take direction $A=F\otimes X$, so $U=K_\omega(X)=kX$, $k=(3/5)/\log4$. Denote the two retained-off-diagonal divided differences of $K_R$ for the environmental $(a,b)$ entry by
+$$
+ K_+=L(a\lambda_+,b\lambda_-)=4/25,\qquad
+ K_-=L(a\lambda_-,b\lambda_+)=(3/10)/\log4 ,
+$$
+where $L$ is the logarithmic mean. Completing the square with $Z=D-K_R(A)$, the reference cost is $G=p\langle U,L_\omega U\rangle-\langle A,K_R A\rangle=2f^2(k-K_+-K_-)$. This uses the diagonal retained multipliers $\lambda_+ k,\lambda_-k$ and the equal moduli $f$. The reference part of the residual after completing the square is $J=K_R(A)-L_1(P\otimes\sqrt\omega)-(P\otimes\sqrt\omega)L_1^*$ at this direction. Its entry from $(-,b)$ to $(+,a)$ is $f(K_+-C_+)$, where
+$$
+ C_+=k\frac{\sqrt b\,\lambda_-+\sqrt a\,\lambda_+}{\sqrt a+\sqrt b}=\frac{6}{25\log4}.
+$$
+This follows by applying the Sylvester derivative $S_\omega(U)_{ab}=k/(\sqrt a+\sqrt b)$. Every diagonal entry of $J$ vanishes.
+
+Let $H$ exchange $|+,a\rangle$ and $|-,b\rangle$ and act as identity on the orthogonal complement. The two product eigenvalues of $R$ are equal to $4/25$, so $H$ is an involution commuting with $R$ and $\langle H,K_R H\rangle=1$. It has pairing $\ell$ with $J$. The bound $\log4<3/2$ follows from the first four terms of $e^{3/2}$. It gives $\ell\ne0,G>0$. Choose $Z=K_R(H)$ and scale the whole reference direction by $\ell/G$. Then the quadratic cost and the signed residual are both $1+\ell^2/G$.
+
+To impose the physical marginals, double the environment with a fair direct-sum flag. Use $\omega'=(\omega/2)\oplus(\omega/2)$, each perturbation replaced by $(M/2)\oplus(-M/2)$, and the sign test $H\oplus(-H)$. The two blocks preserve the total quadratic cost and signed residual by homogeneity of the log and square-root derivatives. The means vanish and the actual source and reference remain faithful for sufficiently small $t$. By Lemma 660.1, for instance on $\tau=t^6$, the signed score tends to $2(1+\ell^2/G)$, giving the claimed lower bound on the full score.
+

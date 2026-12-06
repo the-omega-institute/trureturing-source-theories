@@ -1,0 +1,11 @@
+## 660. Actual collapsed tangent over a fixed noncentral environment
+
+Let $P=\begin{pmatrix}p&h\\h&q\end{pmatrix}>0$ with $p+q=1$ and $h>0$. Let $\omega>0$ be a finite-dimensional environmental density. Let $D,U,V$ be Hermitian, $W$ arbitrary, and impose $\operatorname{Tr}_E D=0$, $\operatorname{Tr}U=\operatorname{Tr}V=\operatorname{Tr}W=0$. Take the actual states
+$$
+ \rho_t=P\otimes\omega+tD,\qquad
+ \sigma_{t,\tau}=(Q_\tau^{1/2}\otimes I)
+ \begin{pmatrix}\omega+tU&tW\\tW^*&\omega+tV\end{pmatrix}
+ (Q_\tau^{1/2}\otimes I),\qquad Q_\tau=\operatorname{diag}(1-\tau,\tau).
+$$
+For sufficiently small $t$, their true retained marginals are $P,Q_\tau$, and both states are faithful. The channel is the actual environmental partial trace. All norms below are full, and all logarithms are natural.
+
