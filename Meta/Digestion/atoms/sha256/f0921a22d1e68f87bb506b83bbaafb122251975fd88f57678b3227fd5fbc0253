@@ -1,0 +1,13 @@
+## 41. Exact comparison with the supported CSS label
+
+Suppose the nontrivial supported logical-$Z$ label is
+$cH[u]\in\mathbb Z/g[u]$, with
+$r=g/\gcd(g,c)>1$, and $r\mid q$. These are precisely the
+conditions of Proposition 30.2 and Theorems 33.1–34.1 when
+the physical reply modulus is $q$. Two gains give the same label
+exactly when their difference is divisible by $r$: writing
+$g=d_0r,c=d_0c_0$ with $\gcd(c_0,r)=1$ reduces
+$g\mid c(H-H')$ to $r\mid H-H'$. Thus recovering the label is
+equivalent to recovering $H\bmod r$. In the example,
+$g=q=9,c=3,r=3$.
+

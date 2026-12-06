@@ -1,0 +1,54 @@
+**Theorem 37.2 (Exact weighted nearest-lift certificate).** A lift
+$z\in\mathcal L_q(y)$ minimizes $E_b$ if and only if every signed
+simple circuit satisfies
+
+$$
+\bigl|2\langle z-b,C\rangle_R\bigr|\le q\ell_R(C).
+\tag{37.2}
+$$
+
+The minimum is unique exactly when all these inequalities are strict.
+For two distinct minima $z,z'$, the circulation $(z'-z)/q$ has every
+coordinate in $\{0,1,-1\}$ and is a conformal sum of edge-disjoint
+simple circuits. Each circuit, oriented toward $z'$, satisfies
+$2\langle z-b,C\rangle_R=-q\ell_R(C)$. Conversely, adding $q$
+times any nonempty edge-disjoint collection of signed simple circuits
+with this equality produces a distinct minimum.
+
+Proof. The lift set is nonempty by Lemma 37.1. Positive weights make
+each bounded energy sublevel contain only finitely many integer
+vectors, so a minimum exists. Comparing $z$ with $z+qC$ gives
+
+$$
+E_b(z+qC)-E_b(z)
+ =2q\langle z-b,C\rangle_R+q^2\ell_R(C).
+\tag{37.3}
+$$
+
+Comparison with both signs of $C$ proves necessity of (37.2).
+For sufficiency, write an arbitrary integer circulation as a
+conformal sum $w=\sum_{j=1}^h C_j$. On each edge,
+$\sum_j(C_j)_e^2=|w_e|\le w_e^2$. Therefore
+
+$$
+\begin{aligned}
+E_b(z+qw)-E_b(z)
+ &=2q\langle z-b,w\rangle_R+q^2\sum_e\rho_ew_e^2\\
+ &\ge\sum_{j=1}^h
+   \left(2q\langle z-b,C_j\rangle_R+q^2\ell_R(C_j)\right)
+ \ge0.
+\end{aligned}
+\tag{37.4}
+$$
+
+If all inequalities are strict, every nonzero $w$ has at least one
+circuit and gives a strictly positive last sum. If one inequality
+is an equality at a minimum, one sign of $qC$ gives a distinct lift
+of the same energy by (37.3). Finally, equality in (37.4) forces
+$w_e^2=|w_e|$ on every edge, since every $\rho_e$ is positive, and
+forces every circuit summand to have zero energy increment. Thus
+the coefficients of $w$ are $0,1,-1$ and its conformal circuits
+are edge-disjoint. For an edge-disjoint collection the first
+inequality in (37.4) is itself an equality, proving the converse
+description of all ties.
+

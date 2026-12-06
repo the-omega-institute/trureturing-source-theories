@@ -1,0 +1,57 @@
+**Theorem 39.1 (Local invertible response and transcript equivalence).**
+The modular operator $A_p$ is invertible, with
+
+$$
+A_p^{-1}=\sum_{j=0}^{k-1}(-p\Delta_1)^j.
+\tag{39.3}
+$$
+
+It preserves cycles and induces the identity on
+$H_1(X;\mathbb Z/p^k)$. Its forward edge output depends only on
+input edges sharing a vertex or a triangle with that edge. The
+inverse uses at most $k-1$ such adjacency steps. Exact recovery
+of $A_p i(z)$ from a physical-coordinate transcript is equivalent
+to exact recovery of $z$, with no additional probes. This
+equivalence holds for each static substituted word and private seed.
+
+Proof. Multiplying the series in (39.3) by $I+p\Delta_1$ gives
+$I-(-p\Delta_1)^k=I$ modulo $p^k$, in both orders. This includes
+$p=2$ and $k=1$ and uses no division or spectral hypothesis.
+The chain identity gives
+
+$$
+B_1\Delta_1=B_1B_1^{\mathsf T}B_1.
+\tag{39.4}
+$$
+
+Hence $\Delta_1$ preserves cycles. For a cycle $x$,
+
+$$
+A_px-x=pB_2B_2^{\mathsf T}x
+       =B_2(pB_2^{\mathsf T}x),
+\tag{39.5}
+$$
+
+an actual boundary over the residue ring. In particular $A_p$ maps
+boundaries to boundaries and acts as the identity on homology. The
+inverse polynomial also preserves cycles; applying the identity
+$[A_px]=[x]$ to $x=A_p^{-1}y$ shows that the inverse preserves their
+classes as well.
+
+An entry of $B_1^{\mathsf T}B_1$ can couple only edges meeting a
+common vertex. An entry of $B_2B_2^{\mathsf T}$ can couple only
+edges contained in a common triangle. Matrix powers expand into
+walks in this adjacency relation, which proves both locality claims.
+All matrices use the existing simplices. The bounded simplex
+incidence supplied by Theorems 5 and 15.1 is retained; no check,
+long edge or new face is added. The inverse radius is allowed to
+depend on $k$.
+
+Knowing $z$, compute $A_pi(z)$ by (39.2). Knowing the full response,
+apply (39.3) and restrict to the mask to recover $z$. Both operations
+are deterministic postprocessing. Thus distinct mask residue currents
+give distinct response targets, and the same transcript determines
+one target exactly when it determines the other. Applying these
+operations after a successful readout preserves its query set,
+static-error guarantee and seed-by-seed success.
+

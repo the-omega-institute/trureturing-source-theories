@@ -1,0 +1,39 @@
+**Corollary 41.2 (Exact numbers on the native stretch-four core).**
+For $q=9$, nine-level qudits and the unchanged $94$-edge mask,
+the exact fixed query minima are as follows.
+
+| Static substitutions $\tau$ | Full residue current | Full modular Hodge response | Supported CSS label |
+| --- | --- | --- | --- |
+| $0$ | $17$ | $17$ | $10$ |
+| $1$ | $32$ | $32$ | $30$ |
+| $2$ | $52$ | $52$ | $50$ |
+| $3$ | $72$ | $72$ | $70$ |
+| $4$ | $92$ | $92$ | $92$ |
+
+For $\tau>4$ all three targets are unrecoverable even from the full
+word. For $\tau=1,2,3$ the extra cost for the full current or its
+class-preserving response is exactly two queries.
+
+Proof. Here $m=5$ and $\nu(J)=2$. The pair $\{a,b\}$ covers all
+five source edges, and no single vertex does. Equations (40.2)
+and (41.1) give the positive-radius entries and the CSS entry at
+zero. For the full current at zero errors, the unqueried graph must
+be a forest: an unqueried unit circuit would be indistinguishable
+from zero. Conversely, if the unqueried graph is a forest, the
+difference of two currents agreeing on the queried edges vanishes
+by leaf deletion. A forest on the $78$ physical vertices has at
+most $77$ edges, and a spanning tree attains this because the mask
+is connected. The minimum is therefore $94-77=17$. Theorem 39.1
+gives the response column, including the zero-error entry.
+
+The gain-zero rectangles explain why the first three positive-radius
+gaps do not contradict optimal CSS readout. In the CSS-achieving
+set, $U,Q$ each have $\tau$ hits. Their rectangle on a single row,
+with no verticals queried, has $2\tau$ hits and gain $1-1=0$.
+It changes the full current and hence the modular response while
+preserving the label. The analogous $P,L$ rectangle also has gain
+zero. In contrast, for the full-current set the low-count pair is
+$U,L$ and its missing hit is supplied by the source vertex cover.
+All these witnesses use existing segments and the shared physical
+verticals. No repeated probe or replicated vertical is used.
+

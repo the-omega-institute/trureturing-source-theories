@@ -1,0 +1,61 @@
+## 36. Nearest integral lifts on the unchanged physical mask
+
+This batch continues §§32–35 of this manuscript at Theory commit
+`fd2b9512d8ca51461b0de77028f425d2d278c5bc`. It adds a weighted
+nearest-lift certificate, an exact energy separation inside one nonzero
+CSS class, and a local modular Hodge response with exact fixed readout
+costs. The principal example has minimum energy $288$ in one complete
+residue-current fiber and minimum energy $9$ among all mask currents
+in the same CSS class. The gap is $279$ and the ratio is $32$.
+The full-current readout theorem below extends Theorem 2 to smaller
+substitution radii while keeping the subdivision fixed. The CSS
+readout counts remain those of Theorems 33.1 and 34.1.
+
+The source graph has vertices $a,b,c,d$ and directed rows, in order,
+$ab,ac,cb,ad,db$. Its three directed $a$-to-$b$ branches are
+$B_0=ab$, $B_1=ac+cb$ and $B_2=ad+db$. Each source vertex has upper
+and lower copies and exactly one vertical, directed from lower to
+upper. Each row has upper paths $U,P$ and lower paths $L,Q$, of
+lengths $(4,5,4,5)$, with private internal vertices. Thus the mask
+$G$ has $90$ horizontal segments, four verticals and $78$ vertices.
+Every one of its $94$ physical edges remains a separate coordinate.
+The theta circuits $B_1-B_0$ and $B_2-B_0$ share the actual row $ab$;
+no copy of that row or of a source vertical is introduced.
+
+Conservation at private vertices makes a circulation constant on each
+path. For the head-positive source incidence $D$, write
+
+$$
+\begin{aligned}
+T_e&=U_e+P_e+L_e+Q_e,& S_e&=U_e+P_e,\\
+DT&=0,& V&=-DS,& H&=\sum_e(U_e+Q_e).
+\end{aligned}
+\tag{36.1}
+$$
+
+The gain is one on one actual segment of each $U$ and $Q$ path and
+zero elsewhere. Equations (36.1) hold over the integers and over
+every residue ring. In particular the vertical current is determined
+by all rows incident to its source vertex, rather than by separate
+row-wise vertical variables.
+
+Keep the scalar simplicial realization $X$ of Theorems 5 and 15.1,
+specialized to $n=9,c=3$. Its integral inclusion is
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/9[u],\qquad
+i_*[z]=3H(z)[u].
+\tag{36.2}
+$$
+
+The cylinder, private word discs, mixed integer block of determinant
+$-1$, off-mask survivor $u$ and all actual simplicial boundaries are
+retained. For nine-level edge qudits, Proposition 30.2 identifies the
+mask-supported logical-$Z$ labels with $\langle3[u]\rangle$ in
+$H_1(X;\mathbb Z/9)=\mathbb Z/9[u]$; their order is three. The
+mask-supported logical-$X$ quotient is trivial. These are properties
+of the previously constructed complex, used here as premises. At
+three-level qudits on this same $X$, the mask label is instead zero:
+$\gcd(9,3)=3$ divides $c=3$. The nontrivial-class comparison below
+uses both replies and edge qudits modulo nine.
+

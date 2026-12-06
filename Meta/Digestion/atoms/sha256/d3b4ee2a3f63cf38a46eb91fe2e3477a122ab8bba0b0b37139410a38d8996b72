@@ -1,0 +1,80 @@
+## 42. Sources, exact replay and remaining scope
+
+The mathematical source for §§36–41 is the supplied English
+`proof.txt`, SHA-256
+`8c550069d624978d750c48f3d88dece6aaa73a968b2f0c00c5c446d631e01620`.
+This append reorganizes its ordinary proofs without changing the
+mask or the comparison targets. The canonical baseline is
+[SHARED_EDGE_THETA_SMITH_READOUTS.md at the pinned Theory commit](https://github.com/the-omega-institute/trureturing-source-theories/blob/fd2b9512d8ca51461b0de77028f425d2d278c5bc/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md),
+whose exact blob ends in §35 and the append anchor. Its SHA-256 is
+`a1e3c84bc61fc395f56a3a5b2d24a1b7b244b1fc244e44a6494c71f708f55e7c`.
+The related comparison source is
+[SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md at the same commit](https://github.com/the-omega-institute/trureturing-source-theories/blob/fd2b9512d8ca51461b0de77028f425d2d278c5bc/docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md).
+Its SHA-256 is
+`f8a82c24760bfd2ee920f3d3aeda2f1df17e6a20bd4544916a2f64571e28172e`.
+
+Theorem 5, Theorem 15.1 and Proposition 30.2 supply the same-complex
+integral inclusion and CSS interpretation. Theorem 32.1 and
+Proposition 32.2 already supply the nonzero-gain circuit distance,
+its shortest-path computation and a compatible-current decoder for
+fixed error radius. Theorems 33.1 and 34.1 supply the label and
+mixed quantum counts. They are antecedents, not new results of this
+append. Theorem 40.2 extends the full-current assertion of Theorem 2
+below maximal radius; its maximal-radius vertex-cover formula
+deliberately agrees with that theorem.
+
+The weighted certificate is elementary graphical integer-flow
+optimality, proved here in the precise integral fiber used by the
+example. The concrete separation is the unique energy-$288$ fiber
+inside a nonzero native CSS class with energy minimum nine. The
+additional transfer is the explicit local prime-power response on
+the actual simplicial chain complex. This is an assessment against
+the cited pinned sources, not a literature-wide novelty claim.
+
+In the comparison manuscript, Proposition 24.2 concerns compatible
+lifts of flat additive characters and a different permutation lift;
+it is not an obstruction to lifting graph currents or to optimizing
+their integer energy. Its Theorem 24.1 concerns a one-face variant,
+and Theorem 25.1 treats unchanged flat $A_5$ transport sets across
+that addition and a faithful transitive product-action supplement.
+Here the face list is fixed and no face is added. Those transport
+statements are not a full-current Hodge-readout theorem, and the
+present argument adds no permutation-cocycle stability or detector
+sheet-count conclusion.
+
+The existing `verify.py`, SHA-256
+`3751632a9a126ea40c9b5a283485db9fee11d2a39a0852f682efe011ede5048e`,
+is replayed by `python3 -I -B verify.py` in the companion research
+directory. It reads exact local pinned Git blobs using
+`GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`. Besides the Theory pin,
+it checks the main manifest at
+`742ddded4d3a421f428407c0f2f931f562c81429`, which records Mathlib
+`56a005855ea17e0b0958f73ec801ae140b0a1679`. No Mathlib theorem or
+build is used in these proofs.
+
+The exact replay constructs the $94$-edge, $78$-vertex graph and
+checks integer and mod-nine boundaries, gains, energies and the
+unique directed correction of cost $72$. It enumerates all $1,566$
+unoriented simple mask circuits, verifies girth nine and nonzero-class
+girth nine, and finds
+
+$$
+\min_C\left(9|C|-2|\langle z_*,C\rangle|\right)=12>0.
+\tag{42.1}
+$$
+
+This is finite corroboration of the strict certificate at $z_*$.
+For radii one through four the displayed full-current and CSS sets
+have distances respectively $3,5,7,9$ for their intended targets.
+The CSS-achieving sets have all-current distances $2,4,6,9$.
+The universal lower bounds, weighted certificate and modular Hodge
+identities follow from the ordinary proofs above, not from sampling
+these finite cases. The replay does not assemble the full ambient
+Hodge matrix or reconstruct $X$ numerically; (39.1)–(39.5) use the
+actual simplicial chain identity of the retained realization.
+
+The exact adaptive hard cap for the full current or this response at
+$s=4$ and $\tau=1,2,3$ remains open in this append. The fixed gap of
+two does not settle it. The largest possible nearest-fiber/class
+energy ratio as primes and precisions vary, and general weighted
+nearest-lift bit complexity, also remain unsettled. ## 追加锚（本行以下为增补区）

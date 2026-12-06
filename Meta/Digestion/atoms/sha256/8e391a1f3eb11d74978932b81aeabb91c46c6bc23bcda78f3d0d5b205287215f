@@ -1,0 +1,36 @@
+**Proposition 37.3 (Graph Hodge dependence and the fixed CSS class).**
+Let $P_R$ be the real $R$-orthogonal projection onto
+$\ker D_{G'}$. For every real circulation $z$,
+
+$$
+E_b(z)=\|z-P_Rb\|_R^2+\|b-P_Rb\|_R^2.
+\tag{37.5}
+$$
+
+Replacing $b$ by $P_Rb$ leaves (37.2) unchanged. On the native
+complex $X$, all integral lifts of a single complete residue word
+have the same ambient mod-$q$ CSS class.
+
+Proof. The vector $b-P_Rb$ is orthogonal to every real circulation,
+so expansion of the square proves (37.5), and pairing it with $C$
+proves the certificate assertion. More explicitly,
+
+$$
+(\ker D_{G'})^{\perp_R}=R^{-1}\operatorname{im}D_{G'}^{\mathsf T}.
+\tag{37.6}
+$$
+
+Inclusion follows by pairing $R^{-1}D_{G'}^{\mathsf T}v$ with a
+cycle; equality follows by comparing dimensions using rank-nullity.
+For the CSS assertion, two integral lifts differ by $qw$ by Lemma
+37.1. Their extensions to $X$ are identical as mod-$q$ chains and
+hence represent the same homology class, which is the logical-$Z$
+label in Proposition 30.2.
+
+Thus (37.5) is the weighted cycle/gradient decomposition of the mask
+graph, with its literal edge weights. The nearest-lift problem
+optimizes within one CSS class subject to the stronger constraint
+of a full residue word. The circuit proof is an application of
+integer flow optimality; it asserts neither a new general lattice
+theorem nor a polynomial bit-complexity bound for this optimization.
+

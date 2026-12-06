@@ -1,0 +1,11 @@
+**Corollary 41.2 (Exact numbers on the native stretch-four core).**
+For $q=9$, nine-level qudits and the unchanged $94$-edge mask,
+the exact fixed query minima are as follows.
+
+| Static substitutions $\tau$ | Full residue current | Full modular Hodge response | Supported CSS label |
+| --- | --- | --- | --- |
+| $0$ | $17$ | $17$ | $10$ |
+| $1$ | $32$ | $32$ | $30$ |
+| $2$ | $52$ | $52$ | $50$ |
+| $3$ | $72$ | $72$ | $70$ |
+| $4$ | $92$ | $92$ | $92$ |

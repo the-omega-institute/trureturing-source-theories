@@ -1,0 +1,74 @@
+**Theorem 40.2 (The exact fixed full-current count).** With geometry
+held fixed and $1\le\tau\le s$, the minimum fixed number of
+physical queries for the full residue current is
+
+$$
+F_\tau=2m(2\tau+1)+\nu(J).
+\tag{40.2}
+$$
+
+For $q=p^k$, this is also the minimum for the full response
+$A_pi(z)$ of §39 on a retained native simplicial realization.
+For $\tau>s$ neither target is recoverable even from the complete
+physical word. The same minima apply to zero-error randomized fixed
+readouts with uniform almost-sure hard caps.
+
+Proof. Put $K=2\tau+1$. In each row, the upper connector $U-P$
+and lower connector $Q-L$ are disjoint unit circuits. Lemma 40.1
+requires at least $K$ queried segments on each, hence at least
+$2mK$ horizontal queries. Let $W$ be the set of source vertices
+whose actual vertical is queried, and let $u(W)$ count the source
+edges with neither endpoint in $W$.
+
+For an uncovered row, each of its four upper/lower path-pair
+rectangles must have at least $K$ horizontal hits, since neither
+endpoint vertical is queried. That row requires at least $2K+1$
+horizontal hits. Otherwise its two connector sums must each equal
+$K$; in each layer one path then has at most $\tau$ hits because
+$K$ is odd. The rectangle using those two paths has at most
+$2\tau$ hits, contradicting Lemma 40.1. Consequently every valid
+set has size at least
+
+$$
+2mK+|W|+u(W)\ \ge\ 2mK+\nu(J).
+\tag{40.3}
+$$
+
+To obtain the last inequality, add to $W$ one endpoint of every
+uncovered edge; the resulting vertex cover has size at most
+$|W|+u(W)$.
+
+For an achieving set, on every row query respectively
+$\tau,\tau+1,\tau,\tau+1$ actual segments of $U,P,L,Q$, and query
+the verticals of a minimum vertex cover. These counts fit the
+unchanged paths because $\tau\le s$. Consider a nonzero residue
+circulation difference and use (36.1). If its source total $T$ is
+nonzero, its nonzero source support has no degree-one vertex by
+conservation, so it contains a source circuit. Simplicity forces
+at least three active rows. Each contributes at least $\tau$
+horizontal hits, giving $3\tau\ge2\tau+1$.
+
+If $T=0$, every active row has at least two nonzero paths. Three
+or more paths give at least $3\tau+1$ hits. Two give at least
+$2\tau+1$, except for the pair $U,L$, which gives $2\tau$.
+Two active rows already give $4\tau\ge2\tau+1$. The only remaining
+case is a single active row with opposite nonzero $U,L$ values.
+Here $S=U$ on that row, so (36.1) makes both endpoint vertical
+coefficients nonzero. The vertex cover queries at least one of
+them and supplies the final hit. Lemma 40.1 proves sufficiency and
+(40.2). Isolated source vertices carry zero vertical current and
+affect none of the arguments.
+
+If $\tau>s$, a single-layer unit connector has complete support
+$2s+1\le2\tau$. Its honest full word and that of zero admit a
+common full substituted word by the same split construction.
+Theorem 39.1 transfers all these statements to the full response.
+
+For a randomized fixed scheme, there are finitely many residue
+currents and full static substituted words. Intersect their
+probability-one correctness and hard-cap events. A seed in that
+intersection gives a deterministic fixed query set correct on all
+these inputs with the same cap, and hence obeys (40.3). The
+deterministic construction attains the bound. This seed argument
+does not turn (40.2) into a lower bound for adaptive policies.
+
