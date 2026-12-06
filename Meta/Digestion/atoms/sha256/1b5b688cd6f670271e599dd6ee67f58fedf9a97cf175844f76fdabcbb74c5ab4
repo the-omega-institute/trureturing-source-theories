@@ -1,0 +1,46 @@
+**Theorem 575.1.** Fix $u,v\in\mathbb R$. Suppose $a,t\to0$, $\ell\to\ell_0\in(0,\infty)$ and $z\to z_0\in(0,1)$. Define
+
+$$
+\begin{gathered}
+\mathcal M(\ell,z)=\begin{pmatrix}\ell&-\sqrt{\ell z}\\-\sqrt{\ell z}&1\end{pmatrix},\qquad
+\mathcal U(\ell,z)=\sqrt{\mathcal M(\ell,z)},\\
+\mathcal D(\ell,z)=-(\log\mathcal M(\ell,z))_{11},\qquad
+\nu(\ell,z)=2|\mathcal U(\ell,z)_{01}|.
+\tag{575.1}
+\end{gathered}
+$$
+
+Indices $0,1$ refer to the first and second coordinates. Then
+
+$$
+\frac\Delta a\longrightarrow\mathcal D(\ell_0,z_0)>0,\qquad
+\frac Na\longrightarrow\nu(\ell_0,z_0)>0,\qquad
+\frac{N^2}{a\Delta}\longrightarrow
+\frac{4|\mathcal U(\ell_0,z_0)_{01}|^2}{\mathcal D(\ell_0,z_0)}\in(0,4).
+\tag{575.2}
+$$
+
+In particular $N^2/\Delta\to0$. More quantitatively, uniformly for $\ell$ in a fixed positive compact interval and $z$ in a fixed compact subinterval of $(0,1)$,
+
+$$
+\begin{gathered}
+\frac\Delta a=\mathcal D(\ell,z)+O(\varepsilon_D^+),\qquad
+\frac Na=\nu(\ell,z)+O(\varepsilon_N^+),\\
+\varepsilon_D^+=t+p(1+|\log p|)+\frac{\sqrt\tau}{a}(1+|\log\tau|),\qquad
+\varepsilon_N^+=t+p+\frac{\sqrt\tau}{a}.
+\tag{575.3}
+\end{gathered}
+$$
+
+Constants depend only on those compact intervals and the fixed $u,v$. These estimates are absolute on this positive-$z$ window; they are not divided by a vanishing $z$. Such division would not justify the endpoint of §578.
+
+For the strict bound in (575.2), put $h=|\mathcal U_{01}|$. Since $\mathcal M_{11}=1$, $\|\mathcal U e_1\|^2=1$ and $\mathcal U_{11}^2=1-h^2$. Also $h>0$. Scalar log Jensen on the spectral distribution of $\mathcal U$ in $e_1$ gives
+
+$$
+\mathcal D=-2\langle e_1,\log\mathcal U\,e_1\rangle
+\ge-2\log\mathcal U_{11}=-\log(1-h^2)>h^2.
+\tag{575.4}
+$$
+
+This proves both positivity and the strict coefficient bound without invoking an unrestricted recovery inequality.
+

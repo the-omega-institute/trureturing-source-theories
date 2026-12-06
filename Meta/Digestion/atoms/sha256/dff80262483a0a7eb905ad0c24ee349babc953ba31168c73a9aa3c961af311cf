@@ -1,0 +1,43 @@
+## 578. Uniform relative estimates at arbitrarily small positive coherence
+
+**Theorem 578.1.** Fix $w\in\mathbb R$ and $0<L_-\le L_+<\infty$. In (574.1)–(574.5) take $u=v=w$, $L_-\le\ell\le L_+$ and $z>0$ with $z\to0$, while $a,t\to0$ at arbitrary relative rates. No rate condition relates $z$ or $k$ to $a,t$, and $\ell$ need not converge. Define the continuous functions
+
+$$
+\begin{gathered}
+C(\ell)=\frac{\sqrt\ell}{1+\sqrt\ell},\qquad
+J(\ell)=\frac{\ell(\ell-1-\log\ell)}{(\ell-1)^2},\quad J(1)=\tfrac12,\\
+R(\ell)=\frac{4(\sqrt\ell-1)^2}{\ell-1-\log\ell},\quad R(1)=2.
+\tag{578.1}
+\end{gathered}
+$$
+
+Then, with constants depending only on $w,L_-,L_+$,
+
+$$
+\begin{gathered}
+\frac{\Delta}{az}=J(\ell)+O(\eta_D),\qquad
+\frac{N}{a\sqrt z}=2C(\ell)+O(\eta_N),\\
+\eta_D=t+p+z+\sqrt\tau+\frac\tau a(1+|\log(p\tau)|),\qquad
+\eta_N=t+p+\sqrt z+\frac{\sqrt\tau}{a}.
+\tag{578.2}
+\end{gathered}
+$$
+
+Both remainders tend to zero for every such path, including arbitrarily fast decay of $z$ relative to $a,t$. Consequently
+
+$$
+\frac{N^2}{a\Delta}=R(\ell)+O(\eta_D+\eta_N),\qquad
+\frac{N^2}{\Delta}=aR(\ell)+O\bigl(a(\eta_D+\eta_N)\bigr)\longrightarrow0.
+\tag{578.3}
+$$
+
+There are constants $d_\pm,n_\pm>0$ independent of vanishing $k,z$ such that eventually
+
+$$
+d_-a\frac{k^2pr^2}{B}\le\Delta\le d_+a\frac{k^2pr^2}{B},\qquad
+n_-a\frac{ktr}{\sqrt B}\le N\le n_+a\frac{ktr}{\sqrt B}.
+\tag{578.4}
+$$
+
+The coefficient $R$ is uniformly bounded strictly between zero and four on the fixed $\ell$ interval; at equal scaled pivots $\ell=1$ it is two.
+

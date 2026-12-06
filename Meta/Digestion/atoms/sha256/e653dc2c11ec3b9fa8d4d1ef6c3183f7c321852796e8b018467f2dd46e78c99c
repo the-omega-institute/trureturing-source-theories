@@ -1,0 +1,80 @@
+## 576. Fixed-positive-scale proof with the finite reference retained
+
+The conditions imply $r\to1$ and
+
+$$
+k^2=\ell z\,t^{10}a^{12}r^{10}\longrightarrow0.
+\tag{576.1}
+$$
+
+Thus $q=1-k^2\ge1/2$ eventually. Put $A_u^0=1-tu r$ and $A_v^0=1-tv r$. The exact scaled rare reference, with $d=(1-\tau)\ell$, is
+
+$$
+S_c(-r)=\tau T_z,\qquad
+T_z=\begin{pmatrix}d&-\sqrt{dz}\\-\sqrt{dz}&A_u^0\end{pmatrix}.
+\tag{576.2}
+$$
+
+Its determinant is $d(A_u^0-z)>0$. On the stated compact windows its spectrum has a uniform positive floor, $T_z-\mathcal M(\ell,z)=O(t+\tau)$ and both its root and logarithm vary by $O(t+\tau)$. The source entries satisfy
+
+$$
+\alpha=(X_c(-r))_{00}=pB+\xi(A_v^0-B)=O(\tau),\quad
+(X_c(-r))_{01}=O(\sqrt\tau),\quad
+\gamma=s^2A_v^0=1+O(t+p).
+\tag{576.3}
+$$
+
+The exact scalar-log cancellation in (574.5) is
+
+$$
+\Psi_c(-r)=H_c(-r)-H_c(0)-\operatorname{Tr}X_c(-r)\log T_z
+ +\alpha\log\frac{1-\tau}{\tau}.
+\tag{576.4}
+$$
+
+The high source root stays near $A_v$, while the low root is exactly $qpB_x\theta(x)$ with $\theta=1+O(p)$, as in §§561 and 567. With $q\ge1/2$ these formulas give $|H_c(-r)-H_c(0)|\le C[t+p(1+|\log p|)]$, uniformly in the present small $k$. Consequently
+
+$$
+\Psi_c(-r)=\mathcal D(\ell,z)
+ +O\bigl(t+p(1+|\log p|)+\sqrt\tau+\tau|\log\tau|\bigr).
+\tag{576.5}
+$$
+
+For completeness the common flag requires no lower bound on $k$. On $|x|\le1/2$, the low source root is comparable to $pB_x$ for $q\ge1/2$, so the compact BKM/root calculation of (560.1) is uniform on this $q$ interval. Equivalently, the high-root smooth factorization in (567.2)–(567.6) extends to $1/2\le q\le1$. For the auxiliary $\Phi_t$ of (566.8), it gives
+
+$$
+\Phi_t''(x)=O(p),\qquad
+c_t:=\Phi_t'(0)=O\bigl(t+p(1+|\log p|)\bigr),\qquad
+\|E_0(x)\|_1\le Ct|x|.
+\tag{576.6}
+$$
+
+Indeed the same differentiation gives $\Phi_t''/p=k^2f''+(v-u)^2+O(t+p(1+|\log p|))$, and all denominators have fixed compact-pivot floors. The finite-reference estimates, directly from (566.6) and its two eigenvalues, are uniformly $O(\sqrt\tau)$ for the return and $O(\sqrt\tau(1+|\log\tau|))$ for the loss. Hence
+
+$$
+\begin{aligned}
+b\Psi_c(ar/b)&=ar c_t+O(pa^2)+O\bigl(\sqrt\tau(1+|\log\tau|)\bigr),\\
+b\|E_c(ar/b)\|_1&=O(at)+O(\sqrt\tau).
+\tag{576.7}
+\end{aligned}
+$$
+
+The first line divided by $a$ tends to zero. This explicitly retains the common affine term rather than applying a centered estimate to an uncentered block.
+
+For the rare return put $U_z=\sqrt{T_z}$ and $\delta=\sqrt{\tau/(1-\tau)}$. Exactly,
+
+$$
+K_c(-r)=U_z\operatorname{diag}(\delta,1)
+ \longrightarrow [\,0,\mathcal U(\ell_0,z_0)e_1\,].
+\tag{576.8}
+$$
+
+Both the limiting source $e_1e_1^*$ and the limiting return $\mathcal U e_1e_1^*\mathcal U$ have trace one. Their norm difference is $2|\mathcal U_{01}|$. Uniform root bounds give
+
+$$
+\|E_c(-r)\|_1=\nu(\ell,z)+O(t+p+\sqrt\tau).
+\tag{576.9}
+$$
+
+Combining (576.5), (576.7) and (576.9) proves (575.3), and then (575.2). The prescribed schedule makes every displayed normalized remainder vanish, since $\sqrt\tau/a=t^6a^5r^6$ and $r\to1$.
+

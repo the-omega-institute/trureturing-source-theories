@@ -1,0 +1,40 @@
+## 581. Uniform limits, strict coefficient and physical attainability
+
+The prescribed schedule implies $1-r\le L_+(ta)^{12}$, so $r\to1$ and
+
+$$
+\frac{\sqrt\tau}{a}=t^6a^5r^6\longrightarrow0,\qquad
+\frac\tau a(1+|\log(p\tau)|)
+=t^{12}a^{11}r^{12}\bigl[1+|\log(t^{14}a^{12}r^{12})|\bigr]\longrightarrow0.
+\tag{581.1}
+$$
+
+These limits hold at arbitrary relative rates of $a,t$. The positive continuous functions $C,J$ have positive floors on $[L_-,L_+]$. Thus (578.2) yields eventual $\Delta>0$, (578.4) and (578.3). Algebra gives $R=4C^2/J$. For $\ell\ne1$, setting $y=\sqrt\ell$ gives
+
+$$
+\ell-1-\log\ell-(\sqrt\ell-1)^2=2(y-1-\log y)>0.
+\tag{581.2}
+$$
+
+Hence $0<R(\ell)<4$, including the continuous value $R(1)=2$. Compactness makes both endpoint separations uniform.
+
+The fixed-positive-$z$ matrix has the expansions
+
+$$
+\mathcal D(\ell,z)=zJ(\ell)+O(z^2),\qquad
+\mathcal U(\ell,z)_{01}=-\sqrt z\,C(\ell)+O(z^{3/2}),
+\tag{581.3}
+$$
+
+uniformly on the same positive compact $\ell$ interval. Thus Theorem 578.1 realizes its continuous small-$z$ coefficient in the physical family. The relative error analysis in §§577–580 is essential: the absolute common error $O(pa^2)$ from the fixed-positive-scale argument could otherwise exceed $az$.
+
+Both windows are nonempty. Given small $a,t$, any positive compact $\ell$ and any desired $z\in(0,1)$ (bounded below one in the fixed-positive-scale case), solve
+
+$$
+1-r=\ell(ta r)^{12},\qquad
+k^2=\frac{z(1-r)}{pr^2}=\ell z\,t^{10}a^{12}r^{10}.
+\tag{581.4}
+$$
+
+The first equation has a unique solution in $(0,1)$ by strict monotonicity. The second gives $0<k<1$ eventually, and all exact determinants in (574.4) are positive. At $z\to0$ with $u=v$, this holds for arbitrarily fast positive approaches to zero. A fixed positive $k$ cannot reach $B\asymp\tau$ because (576.1) would force $k\to0$. Finally, the actual scale identity is $\tau/(k^2p)=t^{10}e^{12}/k^2$; $t^{22}e^{24}/k^2$ would instead equal $\tau^2/(k^2p)$.
+

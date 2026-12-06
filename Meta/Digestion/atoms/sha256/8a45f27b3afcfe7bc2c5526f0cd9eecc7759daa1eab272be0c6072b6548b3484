@@ -1,0 +1,46 @@
+## 577. The exact commuting family and its subtraction
+
+At $k=0$ the physical reference remains positive. For arbitrary fixed $u,v$, blockwise diagonal evaluation gives the exact identities
+
+$$
+\begin{gathered}
+\Delta_{\rm cl}=s^2\sum_j a_jA_v(x_j)\log\frac{A_v(x_j)}{A_u(x_j)},\qquad
+N_{\rm cl}=2s^2te|v-u|.
+\tag{577.1}
+\end{gathered}
+$$
+
+In particular, for $u=v=w$,
+
+$$
+Y_{\rm cl}=\rho_{\rm cl},\qquad N_{\rm cl}=0,\qquad\Delta_{\rm cl}=0
+\tag{577.2}
+$$
+
+exactly, at every faithful point, not just asymptotically. No ratio is assigned to this $0/0$ point. Equation (577.1) also records the nonzero diagonal contribution that a general $u\ne v$ small-$z$ analysis would have to retain.
+
+From now through §581 assume $u=v=w$ and write $A_x=1+twx$. A superscript ${\rm cl}$ means $c=0$ at the same $a,t,r,\tau,w$. Then
+
+$$
+\begin{gathered}
+X_{\rm cl}(x)=\operatorname{diag}(pB_x,s^2A_x),\quad
+S_{\rm cl}(x)=\operatorname{diag}((1-\tau)B_x,\tau A_x),\\
+K_{\rm cl}(x)=\operatorname{diag}(\sqrt{B_x},\sqrt{A_x}),\quad E_{\rm cl}(x)=0,\\
+\Psi_{\rm cl}(x)=x\bigl[p\log p+s^2tw\log(s^2)\bigr].
+\tag{577.3}
+\end{gathered}
+$$
+
+The last expression sums to zero by the exact mean-zero identity. Set $\delta H(x)=H_c(x)-H_{\rm cl}(x)$ and $L_x=\log S_c(x)-\log S_{\rm cl}(x)$. Subtraction of (574.5), including the retained-marginal logarithms, gives exactly
+
+$$
+\begin{aligned}
+G(x)&:=\Psi_c(x)-\Psi_{\rm cl}(x)\\
+ &=\delta H(x)-\delta H(0)-\xi(A_x-B_x)\log B_x-\operatorname{Tr}X_c(x)L_x,\\
+\Delta&=aG(-r)+bG(ar/b).
+\tag{577.4}
+\end{aligned}
+$$
+
+All subsequent errors vanish with coherence. In particular an additive finite-reference error independent of $k$ is not divided by $z$.
+
