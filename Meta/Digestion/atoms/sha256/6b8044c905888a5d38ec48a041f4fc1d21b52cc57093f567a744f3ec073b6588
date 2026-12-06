@@ -1,0 +1,34 @@
+**Theorem 673.1 (Strict intermediate-dimension obstruction).** For the template matrix (672.1), every $m\le n<2m$ satisfies $F_{m,n}<mV_*$. Consequently the normalized physical score at $a=1/(m+4n),b=4/(m+4n)$ is strictly less than $20mV_* /(m+4n)$. The lower bound (669.4) remains valid. For instance at $m=2,n=3$,
+
+$$
+ 3.320201815907825279068405245290<\mathsf S_{2,3}
+ <3.460950739625110494685446478293.
+\tag{673.1}
+$$
+
+Proof. Reshape the two columns of $N$ as
+
+$$
+ E_1=\begin{pmatrix}a_1&1\\0&c_1\end{pmatrix},\qquad
+ E_2=\begin{pmatrix}b_1&0\\1&d'_1\end{pmatrix}.
+$$
+
+Using (672.9)–(672.11), the determinant with four columns $|E_1E_1^*\rangle\!\rangle$, $|E_1E_2^*\rangle\!\rangle$, $|E_2E_1^*\rangle\!\rangle$, $|E_2E_2^*\rangle\!\rangle$ obeys
+
+$$
+ 3.674883950435737179875178813369<\det\mathcal D
+ <3.674883950435737179875178813370.
+\tag{673.2}
+$$
+
+Thus these four products are linearly independent over $\mathbb C$. Every optimal Choi matrix $C$ has $\operatorname{Tr}(SC)=0$, hence its range is contained in $\ker S=\operatorname{ran}N$: positivity gives $S^{1/2}CS^{1/2}=0$. Write $C=NM'N^*$. Its partial trace is $\sum_{r,s}M'_{rs}E_rE_s^*$. Independence makes this map injective, so (672.6) gives the unique complex optimum $C=C_*$. The Kraus pair $K_1,K_2$ from (672.8) spans the same space as $E_1,E_2$, and its four products are still independent: the change of product coordinates is the invertible map induced by $T$ and $\overline T$.
+
+If $F_{m,n}=mV_*$, choose a maximizing coisometry $H$, as in Theorem 669.1. Its aggregate $C_H$ must equal $C_*$. Each summand $|H_{ij}\rangle\!\rangle\langle\!\langle H_{ij}|$ therefore has range in $\operatorname{span}\{|K_1\rangle\!\rangle,|K_2\rangle\!\rangle\}$. Write $H_{ij}=A_{ij}K_1+B_{ij}K_2$ with scalar $m\times n$ matrices $A,B$. Comparing the four independent products in each block of $HH^*=I_{2m}$, using $I_2=K_1K_1^*+K_2K_2^*$, yields
+
+$$
+ AA^*=BB^*=I_m,\qquad AB^*=BA^*=0.
+\tag{673.3}
+$$
+
+The $2m$ rows of $\bigl(\begin{smallmatrix}A\\B\end{smallmatrix}\bigr)$ would be orthonormal in $\mathbb C^n$, forcing $n\ge2m$. This contradicts the hypothesis. The contraction ball is compact and its continuous objective attains its maximum; hence nonattainment of $mV_*$ proves a strict inequality. For (673.1), combine one unitary row and one Choi row to get the lower value $10(\gamma_U+V_*)/7$, while the strictly unattainable upper value is $20V_*/7$, and use their rational enclosures. This argument does not evaluate the coherent intermediate optimum or assert optimality of the block-sum lower bound.
+

@@ -1,0 +1,103 @@
+**Theorem 672.1 (Evaluated coherent Choi optimum).** For (672.1),
+
+$$
+ \gamma_L=V_*:=x+z+\ell+9/50,\qquad
+ 1.211332758868788673139906267402<V_*<1.211332758868788673139906267403.
+\tag{672.3}
+$$
+
+For all $n\ge2m$, the normalized faithful density with $a=1/(m+4n)$ on $E_a$ and $b=4/(m+4n)$ on $E_b$ has the exact sharp score
+
+$$
+ \mathsf S_{m,n}=\frac{20mV_*}{m+4n}.
+\tag{672.4}
+$$
+
+At $m=1,n=2$, this lies strictly between $2.691850575263974829199791705338$ and $2.691850575263974829199791705339$.
+
+Proof. The principal dual certificate is
+
+$$
+ Y=\begin{pmatrix}x+d_0&v\\v&z+d_3\end{pmatrix},\quad S=Y\otimes I_2-G,\quad
+ N=\begin{pmatrix}A/x&(C-v)/x\\1&0\\0&1\\(B-v)/z&D/z\end{pmatrix}.
+\tag{672.5}
+$$
+
+After permuting coordinates to $(0,3;1,2)$, the leading block of $S$ is $\operatorname{diag}(x,z)>0$. Its three zero Schur-complement entries are precisely (672.2), divided by $xz$. Hence $S\ge0$, $\operatorname{rank}S=2$ and $SN=0$.
+
+For the principal primal certificate write $a_1=A/x$, $b_1=(C-v)/x$, $c_1=(B-v)/z$, $d'_1=D/z$ and solve the following linear system for a real symmetric $M=(s_{ij})$:
+
+$$
+ \begin{pmatrix}a_1^2+1&2a_1b_1&b_1^2\\c_1^2&2c_1d'_1&(d'_1)^2+1\\c_1&a_1+d'_1&b_1\end{pmatrix}
+ \begin{pmatrix}s_{11}\\s_{12}\\s_{22}\end{pmatrix}
+ =\begin{pmatrix}1\\1\\0\end{pmatrix},\qquad C_*=NMN^T.
+\tag{672.6}
+$$
+
+The coefficient matrix has determinant strictly between $-2.780114862444443250475631082236$ and $-2.780114862444443250475631082235$, so is nonsingular. The exact rational enclosures are
+
+$$
+ \begin{aligned}
+ 0.654736195788273647104152671314&<s_{11}<0.654736195788273647104152671315,\\
+ 0.115176214159475496235684881088&<s_{12}<0.115176214159475496235684881089,\\
+ 0.723093939886284401306028837335&<s_{22}<0.723093939886284401306028837336,\\
+ 0.460170215090591115002207380763&<\det M<0.460170215090591115002207380764.
+ \end{aligned}
+\tag{672.7}
+$$
+
+Thus $M$ is positive definite by its leading principal minors; $N$ has full column rank, so $C_*\ge0$ has rank two. Equations (672.6) say exactly $\operatorname{Tr}_{\rm in}C_*=I_2$. Since $SC_*=0$,
+
+$$
+ \operatorname{Tr}(GC_*)=\operatorname{Tr}((Y\otimes I_2)C_*)=\operatorname{Tr}Y=V_*.
+$$
+
+Dual feasibility bounds every complex feasible Choi matrix by this value, proving equality. A concrete Kraus pair is obtained by reshaping the columns of $NT$, in order (669.2), where
+
+$$
+ T=\begin{pmatrix}\sqrt{s_{11}}&0\\s_{12}/\sqrt{s_{11}}&\sqrt{s_{22}-s_{12}^2/s_{11}}\end{pmatrix}.
+\tag{672.8}
+$$
+
+The positive definiteness just proved makes $T$ invertible. Use these two Kraus blocks in Theorem 669.1, then the physical Riesz variables of §667. Homogeneity under $(a_0,b_0)\mapsto5(a_0,b_0)/(m+4n)$ proves (672.4).
+
+For reproducibility, the root enclosure and (672.7) use only rational interval arithmetic, as follows. With $N_L=110$, let
+
+$$
+ l=4\sum_{j=0}^{109}\frac1{3^{2j+1}(2j+1)},\qquad
+ 0<L-l<\frac{4}{3^{221}\,221}\frac98.
+\tag{672.9}
+$$
+
+Round interval operations outwards to multiples of $10^{-85}$. Enclose the coefficients by (672.9). Let $f=(f_1,f_2,f_3)$ and use its explicit Jacobian
+
+$$
+ J_f=\begin{pmatrix}
+ z(2x+d_0-d_1)-(v-B)^2&x(x+d_0-d_1)-A^2&-2x(v-B)\\
+ z(z+d_3-d_2)-D^2&x(2z+d_3-d_2)-(v-C)^2&-2z(v-C)\\
+ t_0z-D(v-B)&t_0x-A(v-C)&-Az-Dx
+ \end{pmatrix}.
+\tag{672.10}
+$$
+
+Set $c=(x_c,z_c,v_c)$ and let $R$ be the exact rational inverse of the entrywise midpoint of the interval matrix $J_f(c)$. Direct interval multiplication verifies
+
+$$
+ c-Rf(c)+(I-RJ_f(\mathcal B))(\mathcal B-c)\subset\operatorname{int}\mathcal B,
+ \qquad\|I-RJ_f(\mathcal B)\|_\infty<4\cdot10^{-34}.
+\tag{672.11}
+$$
+
+In fact the first interval in (672.11) lies within $4\cdot10^{-61}$ of $c$ in infinity norm. For the actual $L$, the map $u\mapsto u-Rf(u)$ maps the box into itself and is a strict contraction there. Its unique fixed point proves existence and uniqueness of the zero, including $x,z>0$. Interval inversion of (672.6), by cofactors and determinant, verifies nonsingularity and (672.7). This supplies both the isolation proof and a finite exact arithmetic replay; no numerical SDP solver or root solve is part of verification.
+
+For comparison, the same arithmetic applied to the two principal minors proves
+
+$$
+ \gamma_U=\ell+17/25,\qquad
+ (\ell+17/25)I_2-\begin{pmatrix}\ell+9/50&9/50\\9/50&1/2+g\end{pmatrix}>0,
+ \qquad V_*-\gamma_U>0.098524246602099650931928863101.
+\tag{672.12}
+$$
+
+The displayed matrix is the real branch; its slack has first principal minor $1/2$ and determinant strictly between $0.077740045248017506813610045262$ and $0.077740045248017506813610045263$. The imaginary branch is $\ell+17/25$. In particular $\gamma_U$ lies strictly between $1.112808512266689022207977404300$ and $1.112808512266689022207977404301$. At normalized $m=1,n=2$, repeating the single-pair law would predict only $20\gamma_U/9$, between $2.472907805037086716017727565112$ and $2.472907805037086716017727565113$. This is strictly smaller than (672.4), at the same physical weights. Both remain below $C_{P_0}=118/25$.
+

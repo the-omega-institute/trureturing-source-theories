@@ -1,0 +1,24 @@
+## 669. Sharp one-marginal Choi bounds for large rectangles
+
+Continue Theorem 667.1 at the fixed faithful physical data of Lemma 660.1. The environmental weights $a,b$ are the actual eigenvalues, with multiplicities $m,n$; their active mass is $ma+nb$, and faithful spectators are allowed. Write
+
+$$
+ F_{m,n}(G)=\max_{\|H\|\le1}\sum_{i=1}^m\sum_{j=1}^n\Gamma_{a,b}(H_{ij}),
+ \qquad \mathsf S_{m,n}=4F_{m,n}(G),\qquad
+ \gamma_U=\max_{U\in U(2)}\Gamma_{a,b}(U).
+\tag{669.1}
+$$
+
+Here $H:\mathbb C^2\otimes\mathbb C^n\to\mathbb C^2\otimes\mathbb C^m$, and $H_{ij}\in M_2(\mathbb C)$ are its environmental blocks. The positive complex form $\Gamma$ is exactly (667.3), or the separate diagonal form (667.4).
+
+Convention correction for the Choi formula (668.3): use output-first vectorization, explicitly
+
+$$
+ |X\rangle\!\rangle=\sum_{r,s=0}^1X_{rs}|r\rangle_{\rm out}\otimes|s\rangle_{\rm in}
+ =(X_{00},X_{01},X_{10},X_{11})^T,\quad
+ \Gamma(X)=\langle\!\langle X|G|X\rangle\!\rangle.
+\tag{669.2}
+$$
+
+Thus $\operatorname{Tr}_{\rm in}|X\rangle\!\rangle\langle\!\langle X|=XX^*$ and $\operatorname{Tr}_{\rm out}|X\rangle\!\rangle\langle\!\langle X|=(X^*X)^T$. Conventional column stacking has the tensor factors reversed: it requires conjugating both $G$ and the Choi matrix by the tensor flip and exchanging the marginal labels. The earlier square argument is unchanged, since both marginals there equal the identity. All coordinates and certificates below use (669.2).
+
