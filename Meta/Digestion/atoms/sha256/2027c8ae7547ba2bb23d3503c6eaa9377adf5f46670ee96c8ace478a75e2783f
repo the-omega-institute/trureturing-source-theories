@@ -1,0 +1,75 @@
+**Corollary 371.1.** If $\sigma$ is any complex $4\times4$ density and
+$\rho$ is a density in Theorem 367.1 with
+$$
+                    \|\sigma-\rho\|_1\le10^{-18},
+$$
+then
+$$
+                         \Delta(\sigma)>\frac9{100000}. \tag{371.1}
+$$
+There is no vacuum-kernel or phase restriction on $\sigma$.
+In particular every $0<\epsilon\le10^{-18}/2$ gives the actual faithful
+state $\sigma=(1-\epsilon)\rho+\epsilon D$ in this neighborhood.
+Its original observable $X=D^{-1/6}\sigma^{1/3}D^{-1/6}$ is positive
+definite. More generally each positive multiple of this $X$ has original
+unhalved homogeneous deficit greater than
+$9\operatorname{Tr}((GXG)^3)/100000$.
+
+Proof. Set $\eta=\|\sigma-\rho\|_1$. For positive contractions $A,B$
+and $0<a<1$,
+$$
+                \|A^a-B^a\|_{\rm op}\le\|A-B\|_{\rm op}^a.\tag{371.2}
+$$
+Indeed, with $d=\|A-B\|_{\rm op}$ one has $A\le B+dI$.
+Operator monotonicity and scalar subadditivity in the spectral resolution
+of $B$ give $A^a\le(B+dI)^a\le B^a+d^aI$; interchange $A,B$.
+Here both states are contractions and $d\le\eta$.
+
+Telescope the two power factors in each mixed trace in (367.1).
+Every other factor has operator norm at most one, and for a $4\times4$
+product $|\operatorname{Tr}C|\le4\|C\|_{\rm op}$. Each directed mixed
+trace therefore changes by at most
+$4(\eta^{1/3}+\eta^{2/3})$. The sum of the mixed coefficients is
+$$
+       (A_w+B_w)+(A_c+B_c)=\frac32+\frac{612}{4097}<2.
+$$
+The CAR identity $J^*J=I-JJ^*$ gives $t^3JJ^*+J^*J=I+(t^3-1)JJ^*$. Since the difference of the two densities has trace zero, the identity term drops out. The sum of the two affine variations is at most
+$(2+9216/4097)\eta<(9/2)\eta$. Thus
+$$
+ |E_2(\sigma)+E_{16}(\sigma)-E_2(\rho)-E_{16}(\rho)|
+ \le\tfrac92\eta+8(\eta^{1/3}+\eta^{2/3}).               \tag{371.3}
+$$
+
+The ordered eigenvalue distributions have total variation
+$q\le\eta/2$ by the Hermitian eigenvalue trace-norm inequality. Maximal
+coupling on four outcomes gives, for $S(A)=-\operatorname{Tr}A\log A$,
+$$
+ |S(\sigma)-S(\rho)|\le h_2(q)+q\log3\le4\sqrt\eta.    \tag{371.4}
+$$
+For an elementary last bound, $-q\log q\le\sqrt q$, since the maximum
+of $-2x\log x$ is $2/e<1$, and
+$-(1-q)\log(1-q)\le q\le\sqrt q$. Hence $h_2(q)\le2\sqrt q$;
+use also $\log3<2$, $q\le\eta/2$ and $\eta\le1$.
+The case $q=0$ follows by continuity.
+
+The least eigenvalue of $D$ is $1/36873$, so
+$\|\log D\|_{\rm op}<12$: indeed $36873<2^{16}$ and $\log2<3/4$,
+the latter following from $1+3/4+(3/4)^2/2>2$. Also $\alpha<1/2$,
+for example from the first term $\log2\ge2/3$ of (369.2).
+Combining (371.3)–(371.4) and the Gibbs linear term yields
+$$
+\begin{split}
+ |\Delta(\sigma)-\Delta(\rho)|
+ &\le12\eta+8(\eta^{1/3}+\eta^{2/3})+2\sqrt\eta\\
+ &\le\frac{12}{10^{18}}+\frac8{10^6}+\frac8{10^{12}}
+                                     +\frac2{10^9}
+ <\frac1{100000}.                                      \tag{371.5}
+\end{split}
+$$
+The last comparison is exact rational arithmetic and is included in the
+checker. Subtracting it from the strict margin of Theorem 367.1 proves
+(371.1). Finally $\|\sigma-\rho\|_1\le2\epsilon$ and
+$\sigma\ge\epsilon D>0$ for the indicated mixture. Applying (367.4)
+to the faithful density and its inverse observable proves the homogeneous
+claim with the original full entropy and unhalved normalization. $\square$
+

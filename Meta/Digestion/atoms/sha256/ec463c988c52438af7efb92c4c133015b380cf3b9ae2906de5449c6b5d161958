@@ -1,0 +1,44 @@
+## 372. Attribution, relation to the pinned library and remaining scope
+
+Wu's original functional, sharp one-qubit coefficient and motivating
+finite signed-spin question are those of Jinsong Wu, *Sharp Logarithmic
+Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Theorem 3.1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54).
+The strip certificate above is a repository-derived restricted extension.
+
+At the stated Theory pin, the equal-odds complex cubic result is already
+proved in `WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md`, Theorem 33.1;
+its §34.7 gives finite-band near-diagonal continuation. Here the odds
+are the fixed separated pair $(2,16)$. Continuation IV, Theorem 227.1,
+Corollary 229.4 and §§229–232 supply the attained no-vacuum compression,
+repeated-spectrum and boundary margins, local neighborhoods, and the hot
+inverse-temperature-sum sector. Proposition 228.1 already obstructs
+extending boundary-only minimization to unequal temperatures; no such
+minimization is used here.
+
+The most recent spectral-strip theorem before this appendix is Theorem
+365.1, following Theorem 362.1: it controls faithful four-root boxes with
+roots $(h,1,c,cu)$, $u\in[4/25,41/50]$, and small extensions below
+$c=69/500$. The fixed vacuum kernel and roots $(h,1,s,0)$ of Theorem
+367.1 are outside those faithful boxes. The present theorem supplies an
+entire two-parameter distinct-spectrum no-vacuum region, every interior
+spectral row, and an explicit full-density neighborhood. Some individual
+states can satisfy older occupation or conditioning hypotheses as well;
+there is no claim of disjointness from every prior sufficient sector or
+of literature-wide priority.
+
+The main normalization antecedents are
+`WuTwoTemperatureCubicPhysicalBridge.energy_eq_operator` and
+`WuTwoTemperatureCubicDeficit.deficit_eq_operator`, at main commit
+`54f3b48baa40b152267bc3b98a2394c79a16af90`, with Mathlib pin
+`56a005855ea17e0b0958f73ec801ae140b0a1679`. Their formal status is inherited;
+this appendix claims no new Lean/kernel verification or official acceptance.
+
+The result resolves the no-vacuum trace/determinant signs on (367.2).
+It does not settle all no-vacuum spectra, the unrestricted unequal-
+temperature two-mode inequality, arbitrary exponents or signed-spin
+systems, or Wu's Conjecture 3.14 and its positive-temperature same-side
+sufficiency. No negative original deficit or general time equivalence
+is claimed. The self-contained rational certificate proves the stated
+closed continuum domain and its quantitative faithful extension.
+

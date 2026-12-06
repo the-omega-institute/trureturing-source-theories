@@ -1,0 +1,41 @@
+## 367. A closed unequal-temperature no-vacuum spectral strip
+
+This appendix continues the immutable text through §366 of
+`docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_V.md`
+at Theory commit `3a44535509d3b7ad2d0be56b0c04f4940c7d7b47`.
+The complete pinned file has SHA-256
+`3c15255d19cf6c5537c93fb6defe6ebb936298c97313bbcad2a0d38d4858c948`.
+The numbering below begins after its actual last numbered section,
+“366. Rational arithmetic and physical scope,” and its final append anchor.
+
+Use warm-first occupation order $00,01,10,11$, ordinary unnormalized
+trace, natural logarithms and the physical CAR jumps
+$$
+ J_w=e\otimes I,\qquad J_c=Z\otimes e,\qquad
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1).
+$$
+Fix $p=3$ and the genuinely unequal inverse temperatures
+$$
+ \beta_w=3\log2,\qquad \beta_c=12\log2,
+$$
+whose cube-root Gibbs odds are $t_w=2$ and $t_c=16$. Throughout,
+$$
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+       \frac{\operatorname{diag}(1,4096)}{4097},\qquad
+ \alpha=\alpha_3^*(12\log2)=\frac{255}{1456\log2},\qquad
+ \gamma_w=\frac14,\quad \gamma_c=\frac9{16388}.
+$$
+For the specified jump at odds $t$, put
+$$
+\begin{split}
+ E_t(\rho)=\gamma_t\big[&\operatorname{Tr}\rho(t^3JJ^*+J^*J)\\
+ &-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\big],\\
+ D_{\rm rel}(\rho\Vert D)&=\operatorname{Tr}\rho\log\rho-
+                                 \operatorname{Tr}\rho\log D,\\
+ \Delta(\rho)&=E_2(\rho)+E_{16}(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{split}                                                    \tag{367.1}
+$$
+Zero eigenvalues use continuous positive powers and $0\log0=0$.
+This is the full Gibbs entropy in the original four-dimensional algebra.
+
