@@ -1,0 +1,28 @@
+## 328. Zero finite-p conditional constant with a qubit auxiliary system
+
+We use Wu's physical time, ordinary trace, natural logarithms and unhalved energy: [arXiv:2610.33686v1, (2.1), (2.4), (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The normalization is that of §§299,312, and the modified endpoint is that of §§307–308. These sections and III §80 were read at Theory revision `60ba15962911c678ef2b6df018524d27dba88bdc`; the main-repository comparisons below use `1869731339c566e740ccccea03dabd1da4419389`.
+
+Write $p'=p/(p-1)$, $r=1/p$, $s=1/p'=1-r$ and $c_p=pp'/2=1/(2rs)$. For a normalized density and a physical jump $J$, put $Q=JJ^*$ and $q=e^{-t}$. The exact energy is
+$$
+E_{p,t}(\rho;J)=\frac{c_p}{1+q}\left[
+\operatorname{Tr}\rho\{Q+q(I-Q)\}
+-q^r\operatorname{Tr}(\rho^sJ\rho^rJ^*)
+-q^s\operatorname{Tr}(\rho^rJ\rho^sJ^*)\right].
+\tag{328.1}
+$$
+In particular the coefficient $q^r$ multiplies the trace with $\rho^s$ first. To check the connection with Wu directly, let $\Sigma$ be the faithful reference, $\Sigma J=qJ\Sigma$, $F=\Sigma^{1/(2p)}$, and $X=F^{-1}\rho^{1/p}F^{-1}$. With $K_J(X)=\{J^*J,X\}/2-J^*XJ$, the positive generator is
+$$
+\mathcal L_J=\frac{2q}{1+q}K_J+\frac{2}{1+q}K_{J^*}.
+$$
+Substitution into $(pp'/4)\operatorname{Tr}(\rho^sF\mathcal L_J(X)F)$ gives (328.1), while Wu's entropy is $D(\rho\Vert\Sigma)$. Thus no factor of two or Gibbs logarithm has been removed. More generally the original homogeneous deficit is $T$ times the normalized deficit when $T=\operatorname{Tr}(FXF)^p$ and $\rho=(FXF)^p/T$.
+
+Every energy in (328.1) is nonnegative. Indeed, in an eigenbasis of $\rho$ it equals
+$$
+\frac{c_p}{1+q}\sum_{i,\ell}
+(\lambda_i^r-q^r\lambda_\ell^r)
+(\lambda_i^s-q^s\lambda_\ell^s)
+|\langle i|J|\ell\rangle|^2\ge0.
+\tag{328.2}
+$$
+The two scalar differences always have the same sign.
+

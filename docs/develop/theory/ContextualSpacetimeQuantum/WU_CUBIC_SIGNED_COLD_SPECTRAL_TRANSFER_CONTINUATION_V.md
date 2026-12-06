@@ -1662,3 +1662,254 @@ $P_j(T+\lambda I)^{-1}P_j-(P_jTP_j+\lambda I)^{-1}$ on the range of $P_j$. This 
 The true moving Gibbs family has the same leading low spectrum. The retained single-empty probabilities are $e^{-t_j}/\prod_i(1+e^{-t_i})$, with denominator $1+O(a)$. The sum of all multiple-empty probabilities is $O(a^2)$ because the number of modes is fixed and every $e^{-t_j}=O(a)$. This gives the same first-order comparison directly on the moving minimizer.
 
 ## 追加锚（本行以下为增补区）
+
+## 328. Zero finite-p conditional constant with a qubit auxiliary system
+
+We use Wu's physical time, ordinary trace, natural logarithms and unhalved energy: [arXiv:2610.33686v1, (2.1), (2.4), (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The normalization is that of §§299,312, and the modified endpoint is that of §§307–308. These sections and III §80 were read at Theory revision `60ba15962911c678ef2b6df018524d27dba88bdc`; the main-repository comparisons below use `1869731339c566e740ccccea03dabd1da4419389`.
+
+Write $p'=p/(p-1)$, $r=1/p$, $s=1/p'=1-r$ and $c_p=pp'/2=1/(2rs)$. For a normalized density and a physical jump $J$, put $Q=JJ^*$ and $q=e^{-t}$. The exact energy is
+$$
+E_{p,t}(\rho;J)=\frac{c_p}{1+q}\left[
+\operatorname{Tr}\rho\{Q+q(I-Q)\}
+-q^r\operatorname{Tr}(\rho^sJ\rho^rJ^*)
+-q^s\operatorname{Tr}(\rho^rJ\rho^sJ^*)\right].
+\tag{328.1}
+$$
+In particular the coefficient $q^r$ multiplies the trace with $\rho^s$ first. To check the connection with Wu directly, let $\Sigma$ be the faithful reference, $\Sigma J=qJ\Sigma$, $F=\Sigma^{1/(2p)}$, and $X=F^{-1}\rho^{1/p}F^{-1}$. With $K_J(X)=\{J^*J,X\}/2-J^*XJ$, the positive generator is
+$$
+\mathcal L_J=\frac{2q}{1+q}K_J+\frac{2}{1+q}K_{J^*}.
+$$
+Substitution into $(pp'/4)\operatorname{Tr}(\rho^sF\mathcal L_J(X)F)$ gives (328.1), while Wu's entropy is $D(\rho\Vert\Sigma)$. Thus no factor of two or Gibbs logarithm has been removed. More generally the original homogeneous deficit is $T$ times the normalized deficit when $T=\operatorname{Tr}(FXF)^p$ and $\rho=(FXF)^p/T$.
+
+Every energy in (328.1) is nonnegative. Indeed, in an eigenbasis of $\rho$ it equals
+$$
+\frac{c_p}{1+q}\sum_{i,\ell}
+(\lambda_i^r-q^r\lambda_\ell^r)
+(\lambda_i^s-q^s\lambda_\ell^s)
+|\langle i|J|\ell\rangle|^2\ge0.
+\tag{328.2}
+$$
+The two scalar differences always have the same sign.
+
+**Theorem 328.1.** Fix any $0\le t<\infty$, any $1<p<\infty$, and any $0<\kappa<1$. A two-dimensional ordinary auxiliary system already gives
+$$
+\inf_{\substack{\rho>0,\ \operatorname{Tr}\rho=1\\
+ D(\rho\Vert d_t\otimes\rho_K)>0}}
+\frac{E_{p,t}(\rho;e\otimes I_K)}
+{D(\rho\Vert d_t\otimes\rho_K)}=0,
+\qquad e=|0\rangle\langle1|.
+\tag{328.3}
+$$
+The infimum remains zero if the system marginal is required to equal $d_t$. Here the auxiliary marginal is allowed to vary; no uniform positive lower spectral bound is imposed on it.
+
+Proof. Put $a=q/(1+q)$, $b=1/(1+q)$, $d_t=\operatorname{diag}(a,b)$, and
+$$
+\begin{gathered}
+\tau_\epsilon=\operatorname{diag}(\epsilon,1-\epsilon),\qquad
+\Sigma_\epsilon=d_t\otimes\tau_\epsilon,\qquad
+A=a(1-\epsilon),\quad B=b\epsilon,\quad
+C=b(1-\epsilon),\quad D=a\epsilon,\\
+\rho_\epsilon=
+\begin{pmatrix}
+D&0&0&0\\
+0&A&\sqrt{\kappa AB}\,e^{i\phi}&0\\
+0&\sqrt{\kappa AB}\,e^{-i\phi}&B&0\\
+0&0&0&C
+\end{pmatrix},\qquad 0<\epsilon<1.
+\tag{328.4}
+\end{gathered}
+$$
+The basis is $00,01,10,11$, with empty before occupied. The coupled determinant is $(1-\kappa)AB>0$, so the state is faithful. Its actual marginals are $d_t$ and $\tau_\epsilon$; the phase $\phi$ is arbitrary.
+
+Both exchange signs and both occupation gauges can be checked on this same state. For $\eta\in\{0,1\}$ the forward jumps are $J_1=e\otimes I$, $J_2=Z^\eta\otimes e$, and the backward jumps are $\widehat J_1=e\otimes Z^\eta$, $\widehat J_2=I\otimes e$, where $Z=\operatorname{diag}(1,-1)$. The gauge unitary is $W_\eta=\operatorname{diag}(1,1,1,(-1)^\eta)$. It conjugates the two pairs and fixes both $\rho_\epsilon$ and $\Sigma_\epsilon$. For a jump at equilibrium empty mass $h$, its actual reset is
+$$
+\mathsf R(\omega)=hQ\omega Q+(1-h)(I-Q)\omega(I-Q)
++hJ\omega J^*+(1-h)J^*\omega J.
+\tag{328.5}
+$$
+At the first site take $h=a$; at the second take $h=\epsilon$. Direct substitution gives $\mathsf R_1\rho_\epsilon=\mathsf R_2\rho_\epsilon=\Sigma_\epsilon$ in either gauge. All same-site compressions of powers of (328.4) are diagonal on the other site, so the sign strings cancel in the mixed traces. These are properties of this family; general partial traces need not be invariant under a signed gauge change.
+
+Let $\lambda_+>\lambda_->0$ be the eigenvalues of the $A,B$ block, and let $m$ be the squared projection of its upper eigenline onto $|10\rangle$. Define
+$$
+f_u=\frac{[\rho_\epsilon^u]_{01,01}}{A^u}
+=(1-m)(\lambda_+/A)^u+m(\lambda_-/A)^u,
+\quad
+g_u=\frac{[\rho_\epsilon^u]_{10,10}}{B^u}
+=m(\lambda_+/B)^u+(1-m)(\lambda_-/B)^u.
+\tag{328.6}
+$$
+In particular $f_0=f_1=g_0=g_1=1$. If $U=2-f_r-f_s$ and $V=2-g_r-g_s$, (328.1) gives the exact identities
+$$
+E_1=c_pb(AU+DV),\qquad
+E_2=c_p(1-\epsilon)(DU+BV).
+\tag{328.7}
+$$
+Here $E_1=E_{p,t}(\rho_\epsilon;J_1)$ and $E_2=E_{p,\beta}(\rho_\epsilon;J_2)$ with $\beta=\log((1-\epsilon)/\epsilon)$. For example $q^rA^sC^r=A$ and $q^rD^sB^r=D$ give the two first-site baseline products. At the second site the corresponding products are $D$ and $B$. This verifies all temperature weights in (328.7).
+
+Set $T=\log(1/\epsilon)$ and $G_p(\kappa)=2-(1-\kappa)^r-(1-\kappa)^s$. Elementary diagonalization gives
+$$
+\lambda_+=A+\kappa B+O(B^2/A),\quad
+\lambda_-=(1-\kappa)B+O(B^2/A),\quad
+m=\kappa B/A+O(B^2/A^2).
+$$
+Consequently $f_u=1-(1-u)\kappa B/A+o(\epsilon)$ and $g_u=(1-\kappa)^u+o(1)$, uniformly for $u$ in a compact subset of $(0,1)$. The reference is diagonal and the diagonals agree, so its full relative entropy is exactly
+$$
+\begin{aligned}
+\mathcal D_\epsilon
+&:=D(\rho_\epsilon\Vert\Sigma_\epsilon)
+=\lambda_+\log\lambda_++\lambda_-\log\lambda_-
+-A\log A-B\log B\\
+&=\kappa b\epsilon T+O(\epsilon).
+\end{aligned}
+\tag{328.8}
+$$
+Indeed the high-mass shift is $\kappa B+O(\epsilon^2)$, while the low-mass change contributes $-\kappa B\log B+O(\epsilon)$. Substituting the power expansions into (328.7) proves
+$$
+\begin{aligned}
+E_1&=c_pb[\kappa b+aG_p(\kappa)]\epsilon+o(\epsilon),\\
+\frac{E_1}{\mathcal D_\epsilon}
+&=\frac{c_p}{T}\left[b+\frac{aG_p(\kappa)}\kappa\right](1+o(1)).
+\end{aligned}
+\tag{328.9}
+$$
+The entropy is positive since $\rho_\epsilon\ne\Sigma_\epsilon$. Equations (328.2) and (328.9) prove the infimum assertion. All fixed-$p$ errors above are uniform on compact subsets of $(1,\infty)$, with $t,\kappa$ fixed. A scalar auxiliary system instead has Wu's strictly positive sharp one-qubit coefficient $\alpha_p(t)$. $\square$
+
+## 329. The second physical mode pays the entropy cost
+
+For $\epsilon\downarrow0$, $\beta=\log((1-\epsilon)/\epsilon)\ge t$ eventually. Thus $\Sigma_\epsilon=d_t\otimes d_\beta$ is the actual two-mode Gibbs state and $\beta$ is the actual cap. Wu's exact coefficient is
+$$
+\alpha_p(\beta)=\frac{c_p}{\beta}
+\frac{(1-e^{-r\beta})(1-e^{-s\beta})}{1-e^{-\beta}},
+\qquad \alpha_p(0)=\tfrac12.
+\tag{329.1}
+$$
+In particular $\beta\alpha_p(\beta)/c_p\to1$ for fixed $p$. Equations (328.7)–(328.8) give
+$$
+\begin{aligned}
+E_2&=c_pbG_p(\kappa)\epsilon+o(\epsilon),\\
+\alpha_p(\beta)\mathcal D_\epsilon
+&=c_p\kappa b\epsilon+o(\epsilon),\\
+\Delta_p&:=E_1+E_2-\alpha_p(\beta)\mathcal D_\epsilon\\
+&=c_pb[(1+a)G_p(\kappa)-a\kappa]\epsilon+o(\epsilon).
+\end{aligned}
+\tag{329.2}
+$$
+For $x=1-\kappa\in(0,1)$, strict concavity gives $x^r<1-r\kappa$ and $x^s<1-s\kappa$. Hence $G_p(\kappa)>\kappa$. The cold energy alone therefore exceeds the leading full entropy cost by $c_pb(G_p(\kappa)-\kappa)\epsilon$, and the total leading deficit in (329.2) is strictly positive. This holds for both exchange signs and both gauges, on the very states proving (328.3).
+
+For clarity, the energy payment is different from the remainder in §312. Let
+$$
+H_W=\operatorname{Tr}\rho_\epsilon\log\rho_\epsilon
+-\operatorname{Tr}d_t\log d_t
+=\mathcal D_\epsilon-S(\tau_\epsilon).
+$$
+The exact entropy and remainder identities are
+$$
+\begin{gathered}
+\mathcal D_\epsilon=H_W+\beta\epsilon+\log(1+e^{-\beta}),\qquad
+\beta\epsilon+\log(1+e^{-\beta})=S(\tau_\epsilon),\\
+\mathcal R_2=E_2-\alpha_p(\beta)
+[\beta\epsilon+\log(1+e^{-\beta})],\qquad
+\Delta_p=E_1-\alpha_p(\beta)H_W+\mathcal R_2.
+\tag{329.3}
+\end{gathered}
+$$
+Indeed these are precisely (312.4)–(312.6), with zero cold offset. At fixed $p$,
+$\mathcal R_2/\epsilon\to c_p[bG_p(\kappa)-1]$, which can be negative. No positivity of this differently subtracted remainder is asserted; the full Gibbs and normalization terms are retained.
+
+## 330. Uniform crossover at the modified endpoint
+
+**Theorem 330.1.** Keep $t,\kappa,\phi$ fixed. Along every joint path $\epsilon\downarrow0$, $p\downarrow1$, put $s=1/p'$ and $T=\log(1/\epsilon)$. Without requiring $sT$ to converge,
+$$
+\frac{E_1}{\mathcal D_\epsilon}
+\sim\frac{E_2}{\mathcal D_\epsilon}
+\sim\alpha_p(\beta)
+\sim\frac{1-e^{-sT}}{2sT},
+\qquad
+\Delta_p\sim\alpha_p(\beta)\mathcal D_\epsilon.
+\tag{330.1}
+$$
+Every equivalence is relative, including paths with $sT\to\infty$ where the ratios tend to zero. If $sT\to L\in[0,\infty]$, each individual energy ratio and $\alpha_p(\beta)$ converge to
+$$
+A_L=\frac{1-e^{-L}}{2L},\qquad A_0=\tfrac12,\quad A_\infty=0.
+\tag{330.2}
+$$
+
+Proof. Fixed-$p$ remainders in §328 are insufficient at this endpoint. Instead use the exact spectral expressions (328.6), for $0<s\le1/2$, and write $h=1-e^{-sT}$. The eigenvalue estimates give
+$$
+\log(\lambda_+/A)=O(\epsilon),\quad
+\log(A/\lambda_-)=T+O(1),\quad
+\log(\lambda_+/B)=T+O(1),\quad
+\log(\lambda_-/B)=O(1),\quad
+m\lambda_+/B=\kappa+O(\epsilon).
+$$
+In $1-f_s$, separate the high term, bounded by $O(\epsilon s)$, and the low term $m[1-(\lambda_-/A)^s]$. This gives
+$$
+A(1-f_s)=\kappa B h+O(\epsilon s+\epsilon^2h).
+\tag{330.3}
+$$
+To estimate $g_{1-s}$, use the exact identity $g_1=1$ and extract the eigenvalue factors at exponent one:
+$$
+1-g_{1-s}=\frac{m\lambda_+}{B}
+[1-(\lambda_+/B)^{-s}]
++\frac{(1-m)\lambda_-}{B}
+[1-(\lambda_-/B)^{-s}]
+=\kappa h+O(s+\epsilon h).
+\tag{330.4}
+$$
+The other two terms satisfy $1-f_{1-s}=O(\epsilon s)$ and $1-g_s=O(s)$. For the first bound differentiate $f_u$ on $1/2\le u\le1$: its high derivative is $O(\epsilon)$ and its low derivative is $O(\epsilon^{3/2}T)=O(\epsilon)$. For the second differentiate $g_u$ on $0\le u\le1/2$: its high derivative is $O(\sqrt\epsilon T)$ and its low derivative is bounded. Compare with $f_1=g_0=1$. All constants depend only on the fixed $t,\kappa$ once $\epsilon$ is small.
+
+It follows that
+$$
+\begin{aligned}
+AU+DV&=\kappa(B+D)h+O(\epsilon s+\epsilon^2h),\\
+DU+BV&=\kappa B h+O(\epsilon s+\epsilon^2h).
+\end{aligned}
+\tag{330.5}
+$$
+Here $B+D=\epsilon$. Thus both energies are asymptotic to $c_p\kappa b\epsilon h$. The relative error is $O(s/h+\epsilon)$, which tends to zero on every joint path: for $sT\le1$, $h\ge sT/2$, while for $sT\ge1$, $h\ge1-e^{-1}$. Dividing by (328.8) and using $c_p=1/(2s(1-s))$ proves the two energy equivalences, with relative error
+$$
+O\left(s+\frac{s}{h}+\epsilon+\frac1T\right)=o(1).
+$$
+Finally $\beta=T+\log(1-\epsilon)=T+O(\epsilon)$. In (329.1), $1-e^{-(1-s)\beta}\to1$, $1-e^{-\beta}\to1$, and
+$1-e^{-s\beta}=h+O(s\epsilon)\sim h$. This proves the coefficient equivalence. Each energy is therefore asymptotic to $\alpha_p(\beta)\mathcal D_\epsilon$, so their sum minus that entropy cost has the last equivalent in (330.1). $\square$
+
+At fixed $\epsilon>0$ all temperatures are finite, and (329.1) tends to $1/2$ as $p\downarrow1$. In these conventions the limiting energy is one quarter of the physical entropy production, and §§307–308 give $E_{1,t}\ge\tfrac12D(\rho\Vert\mathsf R_1\rho)$. There is also an exact endpoint check on this family. Each positive Schrödinger generator satisfies $\mathcal L_i^*\rho_\epsilon=\rho_\epsilon-\Sigma_\epsilon$, because the diagonal is at equilibrium and the crossed coherence has decay rate one. Functional calculus on its two-by-two block therefore gives
+$$
+E_{1,t}(\rho_\epsilon;J_1)
+=E_{1,\beta}(\rho_\epsilon;J_2)
+=\frac{\kappa AB}{2(\lambda_+-\lambda_-)}
+\log\frac{\lambda_+}{\lambda_-}
+\sim\frac{\kappa b\epsilon T}{2}.
+$$
+Thus this family approaches the sharp modified constant. In particular
+$$
+\lim_{p\downarrow1}\lim_{\epsilon\downarrow0}\frac{E_1}{\mathcal D_\epsilon}=0,
+\qquad
+\lim_{\epsilon\downarrow0}\lim_{p\downarrow1}\frac{E_1}{\mathcal D_\epsilon}=\tfrac12.
+\tag{330.6}
+$$
+There is no conflict between the zero finite-$p$ conditional constant and complete modified entropy decay at rate two. Symmetry under $p\leftrightarrow p'$ also gives the analogous $p\to\infty$ crossover, with $1/p$ replacing $1/p'$.
+
+## 331. Scope, norm conventions and checked literature status
+
+This disproves a uniform positive comparison between the full conditional Umegaki entropy and just one site's finite-$p$ Wu energy, even with a qubit auxiliary system and an equilibrium system marginal. It invalidates an unrestricted one-site conditional peeling inequality. Estimates retaining the other sites' energies, or allowing dependence on the auxiliary spectrum, remain possible. No claim is made that every possible tensorization argument must use this comparison.
+
+The conclusion is distinct from Wu's original signed-spin problem, where every physical site's energy is present. For this same physical two-mode family the total deficit is eventually strictly positive, by (329.2) and (330.1). Consequently the family neither refutes nor proves Remark 3.15's unrestricted (3.54), or Conjecture 3.14's exact hypercontractive curve. The auxiliary marginal becomes singular as $\epsilon\downarrow0$, so these quantifiers also differ from uniform statements on a fixed faithful compactum.
+
+The [current arXiv record](https://arxiv.org/abs/2610.33686), checked on 6 December 2026, lists v1 only. That text proves the sharp one-qubit finite-$p$ inequality in Theorem 3.1, the sharp crossing-$2$ hypercontractive range and the tracial curve, and complete modified inequalities in §4 and the signed finite models of §5. Its introduction and Remark 3.15 explicitly retain the same-side-of-$2$ exact-time problem as Conjecture 3.14. The modified endpoint is therefore established prior literature, not a new consequence claimed here. This is a checked statement about those sources, without an exhaustive claim about all later literature or priority.
+
+The rotating ancillary family in [Continuation IV §191](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md#191-exact-faithful-collapsing-optimum-and-stable-logarithmic-residual) gives a prior passive logarithmic obstruction and cites the sparse-passive generator setting in [Bardet–Rouzé, Theorem 5.1](https://arxiv.org/abs/1803.05379v3). The crossed family here keeps the exact thermal diagonal throughout the variation.
+
+There are also inherited repository counterexamples: at the pinned main revision, [WuCompleteCubicRefutation](https://github.com/the-omega-institute/trureturing/blob/1869731339c566e740ccccea03dabd1da4419389/Blueprint/D5/S3/Quantum/Semigroups/WuCompleteCubicRefutation.md) treats a fixed-marginal tracial cubic extension, and [WuConditionalPowerRefutation](https://github.com/the-omega-institute/trureturing/blob/1869731339c566e740ccccea03dabd1da4419389/Blueprint/D5/S3/Quantum/Semigroups/WuConditionalPowerRefutation.md) treats a two-physical-mode conditional extension at exponent two. The present calculation supplies the zero-constant family for every fixed real $p>1$ and finite $t$, its actual second-mode energy, and its uniform endpoint crossover. It does not claim to be the first ancillary obstruction. The inherited cubic physical bridge `WuTwoTemperatureCubicPhysicalBridge.energy_eq_operator` agrees with the normalization used here; it does not constitute a formal proof of these all-real asymptotics.
+
+Throughout, Wu's symmetric weighted norm is
+$$
+\|X\|_{p,\Sigma}
+=\|\Sigma^{1/(2p)}X\Sigma^{1/(2p)}\|_{S_p},
+\qquad \operatorname{Tr}\Sigma=1,
+$$
+with ordinary unnormalized matrix trace. The conditional comparison uses $\Sigma=d_t\otimes\rho_K$ and the same density $\rho=(\Sigma^{1/(2p)}X\Sigma^{1/(2p)})^p/T$ in both energy and entropy. No completely bounded hypercontractive norm, amalgamated auxiliary norm, right embedding, or dimension-normalized trace is substituted. Those notions require their own definitions and cannot be identified with (328.3) merely by calling an inequality complete.
+
+Wu supplies the problem, physical functional, sharp one-mode coefficient and established modified endpoint. The supplied `wu-complete-gross-obstruction.txt` proposes the family and both asymptotic regimes; §§328–330 independently derive the physical traces, gauge identities and uniform errors. No sign, factor or endpoint error was found in that proof. The distinction between cold energy and cold remainder is made explicit in (329.3). This append is an analytic verification, with no new Lean proof or acceptance claim.
+
+## 追加锚（本行以下为增补区）
