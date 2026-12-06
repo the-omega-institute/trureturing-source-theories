@@ -1,0 +1,39 @@
+**Lemma 105.1 (Two-window Gram squeeze).** Let $V_j$ have the actual orthonormal columns $|j,k\rangle$, $0\le k\le L_{j,n}$, and put
+$$
+ F=[V_1\ V_2],\quad
+ T=\operatorname{diag}_{j,k}\left(\frac{a_{j,n}}2e^{-g_{j,m}k}\right),\quad
+ G_0=F^*F,\quad X_{\rm low}=FTF^*.
+$$
+For all sufficiently large $n$,
+$$
+ (1-\eta_n)I\le G_0\le(1+\eta_n)I,\qquad
+ \frac{\sum_j f(\mathcal B_j^{\rm low}/2)}{1+\eta_n}
+ \le f(X_{\rm low})\le
+ \frac{\sum_j f(\mathcal B_j^{\rm low}/2)}{1-\eta_n}.
+ \tag{105.1}
+$$
+
+Proof. The off-diagonal Gram block has norm $\eta_n<1$ by Lemma 104.2. The exact resolvent identity gives
+$$
+ f(FTF^*)=F(T^{-1}+G_0)^{-1}F^*.
+$$
+Inverse order compares the middle inverse with $(T^{-1}+(1\pm\eta_n)I)^{-1}$. For every scalar $z>0$,
+$$
+ (z^{-1}+1+\eta_n)^{-1}\ge\frac{f(z)}{1+\eta_n},\qquad
+ (z^{-1}+1-\eta_n)^{-1}\le\frac{f(z)}{1-\eta_n}.
+$$
+Congruence by $F$ proves (105.1). This is a common-Gram operator comparison, retaining the actual signed overlaps before inverse order. It does not use a putative general inequality $f(A+B)\le f(A)+f(B)$.
+
+Proof of Theorem 103.1. For $t_{jk}=a_{j,n}e^{-g_{j,m}k}/2$, bounded actual alternative gaps and $L_{j,n}=o(n)$ give, uniformly in every retained level,
+$$
+ \frac{\log f(t_{jk})}{n}\longrightarrow\min(\alpha_j,0).
+ \tag{105.2}
+$$
+This follows also at $\alpha_j=0$ from $\log f(e^z)=\min(z,0)+O(1)$, with an absolute bounded error. Thus for either $\zeta_i=\xi_i$ or $\zeta_i=\xi_i^K$,
+$$
+ \operatorname{Tr}\zeta_i f(\mathcal B_j^{\rm low}/2)
+ =e^{-n(-\alpha_j)_++o(n)}\operatorname{Tr}\zeta_iP_j.
+ \tag{105.3}
+$$
+Apply Lemma 104.3 to each of the two positive summands in (105.1). The minimum of their two exponents is exactly (103.5); no cost is omitted. The inverse formula follows from $I-f(X)=(I+X)^{-1}$ and $\operatorname{Tr}\xi_i=1$. Both exponents are positive. Choosing a minimizer for $\Gamma_i^K$ also shows $\Gamma_i\le\Gamma_i^K-e^{-\gamma_i}\min_jr_{ij}<\Gamma_i^K$. Consequently even the omitted-null contribution to the soft probe has rate $\Gamma_i$. The finite alternative eigenweights disappear from the leading geometrical coefficient only because $g_{j,m}L_{j,n}/n\to0$; they have remained in every finite matrix and in both actual prices.
+

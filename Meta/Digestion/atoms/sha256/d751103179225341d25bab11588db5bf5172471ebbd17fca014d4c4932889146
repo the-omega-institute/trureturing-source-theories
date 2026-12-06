@@ -1,0 +1,15 @@
+**Theorem 105.2 (Hard cutoff law at strictly positive prices).** If additionally $\alpha_1>0$ and $\alpha_2>0$, let $P$ project onto the span of the two alternative windows. Then, exactly for all sufficiently large $n$,
+$$
+ 1_{\{X_{\rm low}\ge1\}}=P,\qquad
+ \operatorname{Tr}\xi_iP
+ =e^{-n\min_j(1-e^{-\gamma_i})r_{ij}+o(n)}.
+ \tag{105.4}
+$$
+
+Proof. The nonzero spectrum of $FTF^*$ equals that of $T^{1/2}G_0T^{1/2}$, whose least eigenvalue is at least $(1-\eta_n)\min_{jk}t_{jk}=e^{n\min_j\alpha_j+o(n)}>1$. Its support is $P$. Moreover
+$$
+ P=FG_0^{-1}F^*,\qquad
+ \frac{P_1+P_2}{1+\eta_n}\le P\le\frac{P_1+P_2}{1-\eta_n},
+$$
+so (104.5) proves its trace rate. The exact projection identity requires both limiting prices strictly positive; Theorem 103.1 has no such sign restriction.
+

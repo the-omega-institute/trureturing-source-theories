@@ -1,0 +1,27 @@
+**Lemma 104.1 (Finite spin character).** Let $\pi_\vartheta$ be the one-particle low projection and $T_s(\vartheta)=e^{-s\pi_\vartheta}$. For $s,t>0$, $q=e^{-s}$, $r=e^{-t}$ and $p=\sin^2(\theta-\phi)$, the two eigenvalues of $T_s(\theta)T_t(\phi)$ satisfy
+$$
+ H=1+qr-(1-q)(1-r)p,\qquad
+ \lambda_\pm=\frac{H\pm\sqrt{H^2-4qr}}2,\qquad
+ \lambda_+\lambda_-=qr,
+$$
+and
+$$
+ \operatorname{Tr}e^{-sK_\theta}e^{-tK_\phi}
+ =\sum_{k=0}^d\lambda_+^{d-k}\lambda_-^k
+ =\frac{\lambda_+^{d+1}-\lambda_-^{d+1}}{\lambda_+-\lambda_-}.
+ \tag{104.1}
+$$
+At a repeated root the last expression means $(d+1)\lambda_+^d$. If $s_n\to s>0$, $t>0$ is fixed, $d/n^2\to\Delta$ and $\sqrt n(\theta-\phi)\to D$, then
+$$
+ \frac1n\log\operatorname{Tr}e^{-s_nK_\theta}e^{-tK_\phi}
+ \longrightarrow-c(s,t)\Delta D^2,\qquad
+ c(s,t)=\frac{(1-e^{-s})(1-e^{-t})}{1-e^{-(s+t)}}.
+ \tag{104.2}
+$$
+
+Proof. Direct $2\times2$ multiplication gives the displayed trace $H$ and determinant $qr$. The product is similar to a positive definite matrix. The symmetric-power representation preserves multiplication, and tracing its two eigenvalues gives (104.1), without asserting commutation of the two number operators. At $p=0$ the top root is the simple root one. Differentiating $\lambda^2-H\lambda+qr=0$ gives
+$$
+ \log\lambda_+=-c(s_n,t)p+O(p^2).
+$$
+For fixed $t$ this is uniform on compact positive ranges of $s_n$; $\lambda_-/\lambda_+$ stays bounded below one. Now $dp/n\to\Delta D^2$ and $dp^2/n\to0$, so (104.1) gives (104.2). Every finite trace includes all $d+1$ spin levels.
+

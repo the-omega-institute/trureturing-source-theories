@@ -1,0 +1,42 @@
+## 103. Sublinear windows of the actual alternatives
+
+Retain exactly the connected, positive-bond Jacobi KMS/Petz domain of §§91 and 98 and companion §§36–40 and 51: inverse temperature one, observation on sites 1,2, retention starting at site 2, the same bond $(N,N+1)$ deleted in both inputs and the reference, and ordinary Petz recovery using that cut reference. In particular, $0<s<t$, $12t<1$, $(12t)^3<y^2$, $p_-+p_+=1$, $0<p_+<1/2$, and the original sufficiently small positive displacement $p_+-d_+(t,s)$ are retained, together with the positive-bond analytic inverse branch and uniform faithful collar. Freeze $t,s,p,\gamma>0$, the transverse tie $(a,0),(ka^2,b(a))$, and one finite $M$ satisfying $M>1+\max_j L_{1j}+|C_2^{\rm mid}-C_1^{\rm mid}|$ and $M>\eta_*+1$ before the finite-row calibration. Here the midpoint constants, $y,k,b,\eta_*$ have their inherited meanings. Choose an admissible sufficiently small $a>0$ and freeze it. Use every sufficiently large even $N-4$, the rounded $m=m_N$ and exact calibration of companion §39, and $n=\sqrt m$, $h=n^{-1/2}$. Only after these fixed-$a$ copy limits may $a\downarrow0$. Curvature and the sector below require the additional smallness in Proposition 92.1, or the explicit positive-margin alternative following (96.4).
+
+The physical densities are the genuine two-mode Fock densities, with vacuum, double occupations, nonzero site hopping covariance and all determinant factors. On an actual common pattern/Schur block $B$, suppress its label and write
+$$
+ \rho_i^{\otimes m}|_B=R_i e^{-g^\rho_{i,m}K_{\theta_i}}\otimes I_{v_B},\qquad
+ \sigma_j^{\otimes m}|_B=S_j e^{-g_{j,m}K_{\phi_j}}\otimes I_{v_B},
+ \qquad
+ \xi_i=\frac{e^{-g^\rho_{i,m}K_{\theta_i}}}{Z_i},\quad
+ Z_i=\sum_{k=0}^d e^{-g^\rho_{i,m}k},\quad
+ w_i(B)=v_BR_iZ_i,\quad \sum_Bw_i(B)=1.
+ \tag{103.1}
+$$
+Each $K_\vartheta$ counts the low orbital at its actual real angle on $\operatorname{Sym}^d(\mathbb C^2)$. Work first on any deterministic actual block sequence with
+$$
+ \frac d{n^2}\to\Delta>0,\quad
+ \sqrt n\,\theta_i\to A_i,\quad \sqrt n\,\phi_j\to B_j,\quad
+ B_1<B_2<\min_iA_i,\quad A_1\ne A_2,\quad
+ g^\rho_{i,m}\to\gamma_i>0,\quad g_{j,m}\to g_j>0.
+ \tag{103.2}
+$$
+The original null family has $\gamma_1=\gamma_2=g=\log(p_-^2/p_+^2)$; $\gamma_i$ denotes a null gap, whereas $\gamma$ without a subscript is the physical calibration constant.
+
+Fix finite $x,c_1,c_2\in\mathbb R$. For any common block threshold $\tau_B>0$, retain both actual prices separately:
+$$
+ a_{j,n}=\frac{e^{nc_j}S_j}{\tau_B},\qquad
+ \alpha_{j,n}=\frac{\log a_{j,n}}n\to\alpha_j\in\mathbb R,\qquad
+ \mathcal B_j=a_{j,n}e^{-g_{j,m}K_{\phi_j}},\qquad
+ X=\frac{\mathcal B_1+\mathcal B_2}{2}.
+ \tag{103.3}
+$$
+These $\alpha_j$ are relative prices, distinct from the single-sector masses in (91.3). For integers $0\le L_{j,n}\le d$ with $L_{j,n}/n\to0$, put
+$$
+ P_j=1_{\{0\le K_{\phi_j}\le L_{j,n}\}},\qquad
+ \mathcal B_j^{\rm low}=\mathcal B_jP_j,\qquad
+ X_{\rm low}=\frac{\mathcal B_1^{\rm low}+\mathcal B_2^{\rm low}}2,
+ \qquad f(z)=\frac z{1+z}.
+ \tag{103.4}
+$$
+Both windows contain their actual level zero. This operation cuts auxiliary whole-power operators; it changes neither the physical Gibbs/Petz states nor their axes, gaps, Fock factors, prices or arithmetic factor $1/2$. It is not a power of a one-copy mixture.
+
