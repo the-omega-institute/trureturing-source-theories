@@ -1,0 +1,54 @@
+**Theorem 45.1 (Fragmentation upper and mass-tail correction).**
+For every positive $c,m_*$, write
+$r_G(m_*)=\#\{v:m_v>m_*\}$. Then every such finite graph,
+with arbitrary degrees and positive capacities, satisfies
+
+$$
+\begin{aligned}
+N_G^+(\epsilon)
+&\le f_G(c)+r_G(m_*)+
+n\sqrt{2m_*\epsilon/c},\\
+\frac{\operatorname{Tr} e^{-t\Delta_i(G)}-b_i(G)}{n}
+&\le \frac{f_G(c)+r_G(m_*)}{n}
+  +\sqrt{\frac{\pi m_*}{2ct}},\qquad i=0,1 .
+\end{aligned}
+$$
+
+Proof. In the vertex-function variables of §43, the
+weighted generalized energy quotient has numerator
+$\mathcal E_G(x)=\sum_e c_e|x_{e^+}-x_{e^-}|^2$ and
+denominator $m(x)=\sum_v m_v|x_v|^2$.
+First replace all masses by
+$m_v'=\min(m_v,m_*)$, and delete the weak non-loop edges.
+Call the resulting physical operator $\Delta'$.
+Let $U$ be the spectral subspace of $\Delta_0(G)$ with
+eigenvalues at most $\epsilon$, including all zero modes,
+transferred to the vertex-function coordinates.
+Every nonzero $x\in U$ has
+$\mathcal E_G(x)\le\epsilon m(x)$.
+The intersection with the coordinate hyperplanes
+$x_v=0$ at all $r_G(m_*)$ heavy vertices has dimension
+at least $\dim U-r_G(m_*)$. On this intersection
+$m(x)=m'(x)$, and the strong-edge energy is no larger
+than $\mathcal E_G(x)$. Its Rayleigh quotient for
+$\Delta'$ is therefore at most $\epsilon$.
+The min-max dimension principle gives
+
+$$
+b_0(G)+N_G^+(\epsilon)-r_G(m_*)
+\le b_0(G_{\ge c})+N_{\Delta'}^+(\epsilon).
+$$
+
+The truncated graph has the mass cap and conductance floor
+required by Theorem 41.1. Substitute its uniform
+spectral bound to obtain the first inequality.
+
+For every $\lambda>0$,
+$e^{-t\lambda}=\int_\lambda^\infty t e^{-ts}\,ds$.
+Sum over the finite positive spectrum. The counting bound
+gives the constant term $f_G(c)+r_G(m_*)$ and the square-root
+term $n\sqrt{2m_*/c}\,t^{-1/2}\Gamma(3/2)$,
+where $\Gamma(3/2)=\sqrt\pi/2$. This is the displayed
+trace bound. The degree-one positive spectrum agrees
+with degree zero, which proves the result for both.
+

@@ -1,0 +1,21 @@
+## 45. Weak-edge fragmentation and capacity-tail upper bounds
+
+Use the actual weighted graph incidence and Hodge conventions of
+§41. For a positive cutoff $c$, let $G_{\ge c}$ be the
+spanning graph obtained by deleting all non-loop edges of
+conductance less than $c$. Keep all vertex capacities and all
+remaining physical edge weights. Define the number of newly
+fragmented components
+
+$$
+f_G(c)=b_0(G_{\ge c})-b_0(G)\ge0.
+$$
+
+Loops can be kept throughout because they do not change
+connectivity or $\Delta_0$. The Hodge kernel in degree one
+may include loops, but the common positive spectrum identity
+remains exact.
+
+Define $N_G^+(\epsilon)=\#\{0<\lambda_j(\Delta_0(G))
+\le\epsilon\}$, counting multiplicity.
+
