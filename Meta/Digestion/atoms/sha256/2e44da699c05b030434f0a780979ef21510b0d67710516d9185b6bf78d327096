@@ -1,0 +1,100 @@
+**Proposition 544.1 (products of the actual decoder).** For the
+rank-one-source fixture (542.1)–(542.2), at every integer $N\ge1$,
+
+$$
+q_{{\rm dec},0,N}^{\,2}=4\{1-(1-p)^N\}.
+\tag{544.1}
+$$
+
+For every source-exact nonnegative-weight instance of §535, the
+specified product decoder satisfies, at arbitrary $N$,
+
+$$
+q_{{\rm dec},N}^{\,2}\le4(1-e^{-N\delta}).
+\tag{544.2}
+$$
+
+For the faithful fixture $z=t$, for each finite $K>0$, uniformly in
+integers $N\ge1$ with $N\Delta_\zeta\le K$,
+
+$$
+\frac{q_{{\rm dec},\zeta,N}^{\,2}}{4(1-e^{-N\delta_\zeta})}
+ =1+O_K(t^2),\qquad
+\frac{q_{{\rm dec},\zeta,N}^{\,2}}{4(1-e^{-N\Delta_\zeta/2})}
+ =1+O_K(t^2).
+\tag{544.3}
+$$
+
+The first ratio is at most one. In particular, if $Nt^2\to\Lambda>0$,
+
+$$
+N\delta_\zeta\to\Lambda,\quad N\Delta_\zeta\to2\Lambda,\quad
+q_{{\rm dec},\zeta,N}^{\,2}\to4(1-e^{-\Lambda}).
+\tag{544.4}
+$$
+
+Proof. Square roots and inverse square roots tensorize, so the product
+decoder is the actual ordinary reference-Petz decoder for
+$C^{\otimes N},\sigma^{\otimes N}$ on supported inputs. Completions
+are immaterial at $r^{\otimes N},s^{\otimes N}$, and the fixture has
+faithful $s_{\rm ref}$ in any case. Relative entropy is additive, so
+the actual total and removed product losses are exactly $N\Delta$
+and $N\delta$. In the rank-one fixture every
+sign string has weight $2^{-N}$; in each block both compared states
+are pure and their squared overlap is $(1-p)^N$. Summing their
+unhalved trace distances proves (544.1).
+
+For (544.2), use the unit Hilbert–Schmidt purifications in Theorem 536.1.
+Their one-copy overlap $\omega$ has
+$\operatorname{Re}\omega\ge e^{-\delta/2}$; the product overlap is
+$\omega^N$, whose modulus is at least $e^{-N\delta/2}$. Partial trace
+then proves (544.2). This argument avoids any issue from degeneracies
+in the product spectral projections. The product decoder is also
+exact on the product reference, by $\mathcal D_\sigma(s)=\sigma$.
+
+For the faithful products, telescoping products of densities and using
+contractivity give the explicit stability estimates
+
+$$
+|q_{{\rm dec},\zeta,N}-q_{{\rm dec},0,N}|\le3N\zeta,\qquad
+|q_{{\rm dec},\zeta,N}^{\,2}-q_{{\rm dec},0,N}^{\,2}|\le12N\zeta.
+\tag{544.5}
+$$
+
+Along $z=t$, $p=t^2+O(t^4)$,
+$-\log(1-p)=t^2+O(t^4)$,
+$\delta_\zeta=t^2+O(t^4)$ and
+$\Delta_\zeta/2=t^2+O(t^4)$. Also
+$\Delta_\zeta\asymp t^2$, so $N\Delta_\zeta\le K$ bounds $Nt^2$.
+Replacing either exponent in (544.1) changes it by $O_K(Nt^4)$;
+the faithful squared-error change is $O(Nt^8)$ by (544.5).
+On a bounded interval of $Nt^2$ the denominators in (544.3) are
+bounded below by a positive $K$-dependent multiple of $Nt^2$.
+Division proves the uniform relative errors, including when $Nt^2$
+tends to zero. Equation (544.4) follows. $\square$
+
+Scope and proof credit. The quotient, support cancellation, decoder
+normalization and purification/Jensen bound are those of §§535–536
+and the source-exact quotient proof `petz-source-exact-quotient-evidence/proof.txt`
+(also supplied as `../petz/proof.txt`); the scalar overlap precedent is
+continuation I, Theorem 38.1. The reviewer checks linked after §541
+concern that earlier result, not a new review of this append. The
+rare-to-order-one spectral fixture (542.1) and the intended sharp limits
+were supplied in the present task brief; the displayed root,
+marginal, faithful-source and uniform product calculations verify
+them independently. The separate small numerical diagnostic checks
+the full physical matrices and is not a proof of the limits.
+
+The exact pure-block formula (544.1) applies before faithful mixing;
+the faithful conclusion uses (544.5), not a claim of pure faithful
+blocks. Uniformity is stated at fixed $z$ away from its endpoints,
+or on $z=t$, not on arbitrary paths $z\uparrow1$. The exponential
+decoder bound uses removed entropy $N\delta$; replacing it by
+$N\Delta$ would miss the factor two in (544.4). These statements
+concern this specified reference-ordinary-Petz decoder, not an
+infimum over reverse channels. They supply no above-six source,
+no universal quotient-selection result and no global assertion about
+$C(2)$. Product retained systems are $R^{\otimes N}$, not a single
+retained qubit. This is an ordinary analytic append with no Lean or
+kernel-verification claim; neither pinned repository was modified.
+

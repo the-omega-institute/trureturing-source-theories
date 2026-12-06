@@ -1,0 +1,9 @@
+## 542. Sharp coefficient and full curve for the specified ordinary decoder
+
+This append continues §§535–541 (#517), read at Theory pin
+`039de9a31f6bd0fbd4b5e9188d5bd178009d5751`; the main-repository
+read-only context is `450f36a1b729d372818198480fa763c56077ce92`, in
+particular `PetzBenchmarkDecoder.lean`. All logarithms are natural and
+trace norms are unhalved. The decoder is precisely (535.6), with the
+physical quotient and its reference fixed for each example.
+

@@ -1,0 +1,115 @@
+**Theorem 542.1 (optimal decoder curve).** In the nonnegative-weight,
+source-exact class of Theorem 536.1, neither the coefficient four nor
+any point of the curve
+
+$$q_{\rm dec}^2\le4(1-e^{-\delta})\le4\delta$$
+
+can be uniformly improved. Sharpness holds along faithful physical
+examples with a retained qubit, noncommuting actual marginals, unbounded
+retained likelihood and positive actual output loss. More precisely,
+for every $D_*>0$ there are such examples with
+$\delta\to D_*$ and $q_{\rm dec}^2\to4(1-e^{-D_*})$; they can also
+be chosen with $\delta=D_*$ exactly. There is a faithful small-loss
+sequence with $q_{\rm dec}^2/\delta\to4$.
+
+Proof. First use a rank-one source; §543 makes it faithful with explicit
+error bounds. Take $0<t\le1/2$, $0<z<1$, and, in retained-first order
+$00,01,10,11$ on $R\otimes L$, set
+
+$$
+\begin{gathered}
+a=t^4,\quad d=az^2,\quad b=(1-a-d)/2,\quad
+c=(1-a^2)/(1+a^2),\quad s_u=2a/(1+a^2),\\
+U=\begin{pmatrix}c&-s_u\\s_u&c\end{pmatrix},\qquad
+F=I_R\otimes|0\rangle\langle0|_L
+       +U\otimes|1\rangle\langle1|_L,\\
+s_{\rm ref}=F\operatorname{diag}(a,d,b,b)F^*,\qquad
+r_0=|00\rangle\langle00|,\\
+\varepsilon=az^2,\quad \lambda=a-\varepsilon,
+\quad\mu=b+\varepsilon,\quad
+x=\sqrt{\varepsilon(b-a+\varepsilon)}.
+\tag{542.1}
+\end{gathered}
+$$
+
+Here $b>a>0$, $d>0$, and $\lambda>0$. Define $T_\pm$ by replacing
+the $00,10$ block of $s_{\rm ref}$ by
+$M_\pm=\left(\begin{smallmatrix}a&\pm x\\\pm x&b\end{smallmatrix}\right)$,
+leaving the $L=1$ block $U\operatorname{diag}(d,b)U^*$ unchanged.
+The eigenvalues of $M_\pm$ are exactly $\lambda,\mu$, since
+$\det M_\pm=ab-x^2=\lambda\mu$ and its trace is $a+b$.
+Thus $T_\pm$ are faithful densities. Introduce an environmental sign
+bit $M$ and put
+
+$$
+\rho_0=(r_0/2)\oplus(r_0/2),\qquad
+\sigma=(T_+/2)\oplus(T_-/2).
+\tag{542.2}
+$$
+
+This direct sum is the sign-basis representation of a state on
+$R\otimes L\otimes M$. Let $C$ trace $M$, and let $J$ append $I_M/2$.
+Then $C\rho_0=r_0$, $C\sigma=s_{\rm ref}$, $\rho_0=Jr_0$, and
+$[r_0,s_{\rm ref}]=0$. It is a physical source-exact quotient with
+nonnegative weights as in Theorem 536.1.
+
+The spectral weight of $|00\rangle$ on the $\mu$ eigenline of $M_\pm$
+is $\kappa=(a-\lambda)/(\mu-\lambda)
+=\varepsilon/(b-a+2\varepsilon)$. Cancellation of the fair-bit
+logarithms gives the ACTUAL removed entropy
+
+$$
+\delta_0=\log a-\langle00|\log T_\pm|00\rangle
+=-\log(1-z^2)-\kappa\log(\mu/\lambda)>0.
+\tag{542.3}
+$$
+
+Strict positivity also follows directly from strict concavity of $\log$:
+the two positive spectral weights have mean eigenvalue $a$, and $x>0$.
+Since $s_{\rm ref}$ is faithful, the actual ordinary decoder has no
+support-completion contribution and, for every $Z$, is
+
+$$
+\mathcal D_\sigma(Z)=\bigoplus_{\pm}\frac12
+ \sqrt{T_\pm}s_{\rm ref}^{-1/2}Zs_{\rm ref}^{-1/2}\sqrt{T_\pm}.
+\tag{542.4}
+$$
+
+Its trace is $\operatorname{Tr}Z$, because $(T_++T_-)/2=s_{\rm ref}$;
+in particular $\mathcal D_\sigma(s_{\rm ref})=\sigma$ exactly. At $r_0$
+it returns $(|v_+\rangle\langle v_+|/2)\oplus
+(|v_-\rangle\langle v_-|/2)$, where
+$v_\pm=\sqrt{T_\pm}|00\rangle/\sqrt a$ are unit vectors in $L=0$.
+For a positive two-by-two matrix,
+$\sqrt{M_\pm}=(M_\pm+\sqrt{\lambda\mu}I)/(\sqrt\lambda+\sqrt\mu)$.
+Consequently
+
+$$
+\begin{aligned}
+p:=|\langle10|v_\pm\rangle|^2
+ &=\frac{x^2}{a(\sqrt\lambda+\sqrt\mu)^2}
+ =z^2\frac{b-\lambda}{a+b+2\sqrt{\lambda\mu}},\\
+q_{{\rm dec},0}^{\,2}&=4p.
+\tag{542.5}
+\end{aligned}
+$$
+
+The last equality is the trace distance between unit pure states in
+each sign block, followed by summation of the block norms. For fixed
+$z\in(0,1)$, writing $D_z=-\log(1-z^2)$,
+
+$$
+\delta_0=D_z+O_z(t^4|\log t|),\qquad
+p=z^2\{1-2\sqrt{2(1-z^2)}t^2+O_z(t^4)\}.
+\tag{542.6}
+$$
+
+These estimates are uniform when $z$ ranges over a compact subinterval
+of $(0,1)$. Indeed $\kappa=O_z(a)$, $\log(\mu/\lambda)=O_z(|\log t|)$,
+and expansion of the denominator in (542.5) gives the stated root term.
+Thus every positive scale $D_z$ attains the upper curve in the limit.
+The mechanism mixes a sector with reference mass $a\downarrow0$,
+carrying order-one source mass, with a sector of reference mass
+$b\to1/2$; here $x\sim z\sqrt{a/2}$. It is not equal-mass rare-sector
+mixing as in §539.
+

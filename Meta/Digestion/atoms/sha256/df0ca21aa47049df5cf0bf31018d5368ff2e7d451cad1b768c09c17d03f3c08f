@@ -1,0 +1,6 @@
+# Ordinary Petz marginal noise and boundary testing — continuation VII
+
+> **Permanent source contract.** This volume uses `generic-v1`. Subsequent additions begin after the final append anchor. Keep published bytes and numbering stable. Formal status is recorded in the main repository.
+
+This volume follows [Continuation VI, §§535–541](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md#535-a-source-exact-physical-quotient-and-its-supported-reference-decoder) at Theory revision `039de9a31f6bd0fbd4b5e9188d5bd178009d5751`. The predecessor has 4,645 lines. The proof below starts at §542 in a new volume and uses the predecessor's actual environmental quotient and reference decoder. Its sharpness claim is for that decoder, with physical source states and the two successive genuine partial traces. [Earlier general coefficient-four example, VI §469](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md#469-centralizing-the-source-coefficient-four-and-its-physical-sharpness)
+
