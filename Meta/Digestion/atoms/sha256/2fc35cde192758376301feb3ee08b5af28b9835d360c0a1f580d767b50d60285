@@ -1,0 +1,9 @@
+## 740. A spectral refinement of the centered selected-column bound
+
+Keep the opposite-pair coordinates of §§735 and 738. Thus the selected block lies in the larger-source-eigenvalue column, its centered endpoint is $N=(1-x)A_0+(1-y)B_0$, and the centered energy of the full pair is
+
+$$
+E_c=2(1-x^2)a^2+(1-y^2)(h^2+h'^2)b^2+2(z-xy)(h+h')R,
+\qquad |R|\le ab.
+$$
+

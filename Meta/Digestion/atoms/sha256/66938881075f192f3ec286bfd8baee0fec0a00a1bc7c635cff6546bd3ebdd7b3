@@ -1,0 +1,80 @@
+**Theorem 741.1 (Uniform rank-two ordinary Petz bound with coefficient ten).** Let $\Phi$ be a finite-dimensional CPTP map and let $\rho,\sigma$ be densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ and $\operatorname{rank}\Phi(\sigma)\le2$. Put $P=\Phi(\rho)$, $Q=\Phi(\sigma)$ and use the actual ordinary Petz return
+
+$$
+\widehat\rho=\sigma^{1/2}\Phi^*(Q^{-1/2}PQ^{-1/2})\sigma^{1/2},
+$$
+
+where the inverse is taken on $\operatorname{supp}Q$. For the full trace error $e=\|\rho-\widehat\rho\|_1$ and Umegaki loss $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$,
+
+$$
+e^2\le10\Delta.
+$$
+
+The estimate allows arbitrary source and environment dimensions and singular joint roots.
+
+First suppose both retained marginals have rank two and $\Delta>0$. Use $p_0\ge p_1>0$, $q_0\ge q_1>0$ and the column difference $D=S-T$ of §735. Set
+
+$$
+u=\log(p_0/p_1),\qquad x=k(u),\qquad
+y=k(\log(q_0/q_1)),\qquad c=\max(x,y).
+$$
+
+The full squared endpoint budget of §739 is
+
+$$
+\|D_0\|_2^2+\|D_1\|_2^2\le K\Delta,
+\qquad K\le2+1/\sqrt2,\qquad K\le\frac{3+c}{1+c}.
+$$
+
+If $c\ge1/3$, the full trace comparison gives $e^2\le4K\Delta\le10\Delta$.
+
+Suppose $c<1/3$. In each opposite pair let $M$ be its constant mean and $M_0$ its selected component. Lemma 740.1 and Cauchy–Schwarz give
+
+$$
+\|M_0+N\|_2^2
+\le\bigl(\|M\|_2+\sqrt\lambda\sqrt{E_c}\bigr)^2
+\le(1+\lambda)(\|M\|_2^2+E_c).
+$$
+
+Summing the two selected cells and applying the supported Fourier integral therefore gives
+
+$$
+\|D_0\|_2^2\le A_*\Delta,
+\qquad A_*=1+\lambda=\frac{5-x}{2}\ge\frac73.
+$$
+
+Take $L=2/5$. Since
+
+$$
+K\le2+\frac1{\sqrt2}<\frac73+\frac25\le A_*+L,
+$$
+
+the shared-budget scalar argument of §739, with the actual smaller population $p_1$, gives
+
+$$
+\frac{e}{2\sqrt\Delta}
+\le\sqrt{A_*}+\sqrt{p_1L}.
+$$
+
+The kernel $k$ strictly decreases on the positive half-line. Also $k(4)=4/(\exp(2)-\exp(-2))>4/9>1/3$, using $\exp(1)<3$. Thus $x<1/3$ implies $u>4$. The exact logistic formula gives
+
+$$
+x=\frac{u\exp(-u/2)}{1-\exp(-u)},\qquad
+p_1=\frac1{1+\exp(u)}\le\exp(-u)
+\le\frac{x^2}{u^2}<\frac{x^2}{16}.
+$$
+
+Finally $A_*\le5/2$ and
+
+$$
+\sqrt{p_1L}<\frac{x}{\sqrt{40}}
+\le\frac{x}{2(\sqrt{5/2}+\sqrt{A_*})}
+=\sqrt{5/2}-\sqrt{A_*}.
+$$
+
+Substitution gives $e/(2\sqrt\Delta)\le\sqrt{5/2}$ and hence $e^2\le10\Delta$.
+
+If the retained source has rank one, the supported rank-one endpoint bound used in §739 is $\|S-T\|_2^2\le2\Delta$. Together with $e\le2\|S-T\|_2$ it gives $e^2\le8\Delta$. Support inclusion forces this case when the retained reference has rank one. For $\Delta=0$, the applicable supported endpoint bound forces $S=T$ and therefore $e=0$. $\square$
+
+These are repo-derived refinements of §§735 and 738–739 at Theory revision `fd2b9512d8ca51461b0de77028f425d2d278c5bc`, using the owner-supplied derivation. Following the theory-volume-template append convention, the single Codex CLI implementation seat prepared the manuscript and replayed the polynomial identities and scalar reductions by local exact arithmetic. The optimal uniform coefficient and the coefficient-six question remain open.
+
