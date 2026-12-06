@@ -1,0 +1,30 @@
+**theorem 362.1 (Strict cubic deficit for every complex eigenframe).**
+Let $\Delta$ denote the normalized two-mode cubic Wu deficit of
+Continuation IV, Theorem 273.1. Every faithful trace-one two-mode density
+whose ordered cubic roots, divided by its second root, are $(r,1,c,cu)$ with
+$$
+(r,c,u)\in[49/25,51/25]\times[69/500,71/500]\times[4/25,41/50]
+$$
+satisfies $\Delta(\rho)>10^{-6}$. Its actual complex joint eigenframe,
+marginals, occupations and coherences are unrestricted.
+
+Use the $170$ upper rows in Continuation IV §271 and all $51$ of the
+published rational spectator Bloch cuts from that section. The latter are
+valid on every such frame by Theorem 270.1 and (271.1), with no reality
+condition on its vectors or amplitudes. Apply the balance shift (272.1)
+and the two repaired column inequalities of (272.3)–(272.6). Each of the
+$82,989$ families has eight equality multipliers and $221$ upper
+multipliers. The exact integer Bernstein checker verifies the repaired
+strict inequality on each of the $95,131$ leaf boxes, whose maximal
+depth is $25$. Its verification includes binary paths, distinct leaves,
+prefix freedom and Kraft sum one. Bisection by relative width gives a
+closed cover by the argument in §272. Thus $T\Delta>T/10^6$ on the
+entire slab, where $T=r^3+1+c^3+(cu)^3>0$. Division proves the theorem.
+
+The minimum of the recomputed second expression in (272.6) is
+$$
+\frac{118137896508607456764007496867369445364390347624259976862731}
+{739948372863383731132996550744535879786025747218432000000000000000}>0.
+$$
+It measures the certified excess above $T/10^6$ in the checker.
+

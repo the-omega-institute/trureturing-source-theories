@@ -1,0 +1,22 @@
+## 363. Actual observable, adjacent slabs and reproducibility
+
+For the original observable use $Y=D^{1/6}XD^{1/6}$ and
+$\rho=Y^3/\operatorname{Tr}Y^3$ as in Continuation IV §274. The normalized
+result gives homogeneous deficit greater than $\operatorname{Tr}Y^3/10^6$.
+Conversely $X=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes each faithful density
+of Theorem 362.1 with $\operatorname{Tr}Y^3=1$. Together with Continuation
+IV Theorems 269.1 and 273.1 this certifies the contiguous interval
+$69/500\le c\le73/500$ with margin $10^{-6}$ on the stated $r,u$ rectangle.
+The general coherent sign below $69/500$ and the original unrestricted
+time equivalence remain open. The cubic functional and proposed coefficient
+are Wu's. [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+The compressed certificate has 7,826,346 bytes and SHA-256
+`5983024669533eac3bcaf1b0978907bb479ddb1a1d8ed7b1b1032056f998ab7a`.
+Its decoded 98,075,348 bytes have SHA-256
+`c4f704adcff349b8eb3ec9f36bb300f34c1b0d8d0a9d02f9ed5ee2c1294a5d8f`.
+The recorded exact replay completed every leaf and returned `PASS`.
+Run `python3 -B replay_bloch_slab.py` from the evidence directory to
+check the same decoded certificate with the existing cuts and exact checker.
+[Compressed certificate](../wu-warm-coherence-evidence/sharp/bloch-certificate.json.gz) · [Exact replay entry point](../wu-warm-coherence-evidence/sharp/replay_bloch_slab.py)
+
