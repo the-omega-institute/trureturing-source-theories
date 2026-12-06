@@ -1,0 +1,13 @@
+## 66. One common measurement and its joint fluctuations
+
+Fix a real $\lambda$ before the copy limit. The coarse measurement $\mathsf C_\lambda$ is the repeated orbital occupation PVM rotated by $h\lambda$, retaining the vacuum and double sectors. The fine measurement $\mathsf D_\lambda$ is the common PVM measuring the particle pattern, Schur label, and low-orbital excitation $K$ on $\operatorname{Sym}^d(\mathbb C^2)$ in the same rotated basis, with multiplicity unresolved. It determines the coarse four counts, since the number of low singles is $r+K$. It need not determine the entire coarse occupation word.
+
+For pair $i,j$, let $F_{ij,m}$ be the positive diagonal matrix whose entries are square roots of actual coarse null-to-alternative probability ratios, and set $\tau_{ij,m}=F_{ij,m}\sigma_jF_{ij,m}$. This has trace one and exactly the null's coarse diagonal, including its two scalar-sector masses. The tensor $F_{ij,m}^{\otimes m}$ is scalar on each fine outcome. Thus for the exact coarse score $S_{ij,m}$ and every fine outcome $y$,
+
+$$
+p_{\sigma_j^{\otimes m}}(y)=e^{-S_{ij,m}(y)}p_{\tau_{ij,m}^{\otimes m}}(y).
+\tag{66.1}
+$$
+
+This is a change of measure, with no alteration of a physical alternative. In the measured basis the squared coherences divided by $h^2$ tend to (65.7): diagonal congruence multiplies the alternative coherence by $\sqrt{\alpha\beta/(\alpha_j\beta_j)}$, and this factor times $\Delta_j/\Delta$ is $r_j$.
+

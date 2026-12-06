@@ -1,0 +1,115 @@
+**lemma 65.1 (Uniform local spin law, including boundary saddles).** Let $n\to\infty$, $M_n=\left(\begin{smallmatrix}a_n&w_n\\\overline w_n&b_n\end{smallmatrix}\right)>0$, $a_n\to\alpha$, $b_n\to\beta$, $\alpha>\beta>0$, $n|w_n|^2\to G\ge0$, and $d/n^2\to\delta>0$. In the normalized symmetric occupation basis set
+
+$$
+p_{n,d}(k)=\frac{\langle k|\operatorname{Sym}^d M_n|k\rangle}
+{\operatorname{Tr}\operatorname{Sym}^d M_n},\quad 0\le k\le d.
+$$
+
+For every finite $K$,
+
+$$
+\sup_{0\le k\le Kn}
+\left|-\frac1n\log p_{n,d}(k)-I_{\delta,G}(k/n)\right|\longrightarrow0,\qquad
+I_{\delta,G}(\kappa)=\sup_{z<g}\left\{z\kappa-\frac{\delta G}{\Delta^2}c_g(z)\right\}.
+\tag{65.2}
+$$
+
+Here integer $k\le d$ is understood. More precisely, for every $0<\delta_0<\delta_1<\infty$, the supremum of the same error over $\delta_0\le d/n^2\le\delta_1$ and $k\le Kn$ tends to zero when $\delta$ in the rate is replaced by $d/n^2$. Consequently the estimate applies to random blocks with $d/n^2\to\delta$ in probability. The rate is continuous for $\delta>0$ and $G,\kappa\ge0$, vanishes exactly at $\kappa=\delta G/\Delta^2$, and
+
+$$
+I_{\delta,0}(\kappa)=g\kappa,\qquad
+I_{\delta,G}(0)=\frac{\delta G}{\alpha\Delta}.
+\tag{65.3}
+$$
+
+Also $K_{\rm spin}/n\to\delta G/\Delta^2$ in probability under $p_{n,d}$.
+
+*Proof.* Counting exchanges of $u$ high and low positions in a word of weight $k$ gives the exact normalized-basis identity
+
+$$
+\langle k|\operatorname{Sym}^d M|k\rangle
+=\sum_{u=0}^{\min(k,d-k)}
+\binom{d-k}{u}\binom{k}{u}a^{d-k-u}b^{k-u}|w|^{2u}.
+\tag{65.4}
+$$
+
+There is no extra binomial normalization. If $\lambda_+>\lambda_-$ are the eigenvalues, the trace is $\lambda_+^d(1-q_n^{d+1})/(1-q_n)$, $q_n=\lambda_-/\lambda_+$. Its final factor has uniformly bounded logarithm. Uniformly for $d/n^2$ in a fixed positive compact interval, $k\le Kn$, and $u\le k$, eventually $k<d-k$ and
+
+$$
+\binom{d-k}{u}=\frac{d^u}{u!}\exp(O_K(1)),\quad
+\lambda_+=a+\frac{|w|^2}{a-b}+O(|w|^4).
+$$
+
+The constants may depend on that interval. Keeping all moving diagonal values until after division by $n$, (65.4) gives
+
+$$
+\begin{aligned}
+\log p_{n,d}(k)&=-n A_n-g_n k+
+\log\sum_{u=0}^k\binom{k}{u}\frac{(n\mathcal L_n)^u}{u!}+O_K(1),\\
+A_n&=\frac{d|w_n|^2}{n a_n(a_n-b_n)},\quad
+g_n=\log(a_n/b_n),\quad
+\mathcal L_n=\frac{d|w_n|^2}{n a_nb_n}.
+\end{aligned}
+\tag{65.5}
+$$
+
+In particular $A_n\to\delta G/(\alpha\Delta)$, $\mathcal L_n\to\mathcal L=\delta G/(\alpha\beta)$. The remainder uses $d|w_n|^4=O(1)$, so no convergence rate for $a_n,b_n$ has been imposed.
+
+For $G>0$, factorial bounds and at most $Kn+1$ positive summands show uniformly that the logarithm of the sum divided by $n$ tends to the maximum over $0\le y\le\kappa$ of
+
+$$
+\mathcal H(\kappa,y)=\kappa\log\kappa-(\kappa-y)\log(\kappa-y)
+-2y\log y+y\log\mathcal L+y.
+\tag{65.6}
+$$
+
+Use $0\log0=0$. The factorial errors are $O_K(\log(n+1)/n)$; uniform continuity on the compact triangular domain justifies rounding a maximizer to the nearest permissible integer. For $\kappa>0$ its unique maximizer solves $y^2=\mathcal L(\kappa-y)$. The unique finite $z<g$ with $\kappa=\delta Gc_g'(z)/\Delta^2$ then satisfies
+
+$$
+y=\kappa(1-e^{z-g}),\quad
+\mathcal H=g\kappa-z\kappa+y,\quad
+y-\frac{\delta G}{\alpha\Delta}=\frac{\delta G}{\Delta^2}c_g(z).
+$$
+
+These identities prove (65.2) for positive $\kappa,G$. At $\kappa=0,G>0$ the supremum has the boundary saddle $z\to-\infty$, rather than a finite saddle. Formula (65.5) at $k=0$ proves (65.3), and uniform continuity of (65.6) includes the endpoint.
+
+For $G=0$, positivity and $\binom{k}{u}\le k^u/u!$ yield
+
+$$
+1\le\sum_{u=0}^k\binom{k}{u}\frac{(n\mathcal L_n)^u}{u!}
+\le \sum_{u\ge0}\frac{(kn\mathcal L_n)^u}{(u!)^2}
+\le e^{2\sqrt{kn\mathcal L_n}}.
+$$
+
+The last inequality follows from $\binom{2u}{u}\le4^u$. Its logarithm divided by $n$ tends uniformly to zero. This proves the entire zero-coherence boundary, even if the coherence is identically zero or approaches zero arbitrarily rapidly. The same bound gives continuity as $G\downarrow0$. Strict convexity of $c_g$, $c_g'(0)=1$, and its derivative range $(0,\infty)$ identify the zero set and nonnegativity. For $G=0,\kappa>0$ the maximizing boundary is $z\uparrow g$.
+
+Finally the exact conditional generating function is
+
+$$
+\mathbb E(e^{zK_{\rm spin}})
+=\frac{\operatorname{Tr}\operatorname{Sym}^d(e^{zP/2}M_ne^{zP/2})}
+{\operatorname{Tr}\operatorname{Sym}^d M_n},\qquad P=\operatorname{diag}(0,1).
+$$
+
+Expansion of its top eigenvalue, for each fixed $z<g$, gives log moment divided by $n$ tending to $\delta Gc_g(z)/\Delta^2$. Small opposite tilts around zero prove concentration at its derivative $\delta G/\Delta^2$, also when $G=0$. All estimates above are uniform for $d/n^2$ in a positive compact interval. Equivalently, any supposed failure of uniformity near a limiting $\delta$ would select a deterministic sequence contradicting the proof. Restricting random blocks to such an interval and then using $d/n^2\to\delta$ proves the random-block assertion. $\square$
+
+For the physical blocks put
+
+$$
+r_j=\frac{\sinh(g_j/2)}{\sinh(g/2)},\quad
+G_{Ri}=\Delta^2(A_i-\lambda)^2,\quad
+G_{Sj}=\Delta^2r_j^2(B_j-\lambda)^2.
+\tag{65.7}
+$$
+
+The sharp additional rate will be
+
+$$
+\mathcal R_{ij}(\lambda)
+=I_{\Delta,G_{Sj}}(G_{Ri}/\Delta)
+=\Delta\Psi_g(|A_i-\lambda|,r_j|B_j-\lambda|).
+\tag{65.8}
+$$
+
+The gap in this formula is the null limiting gap $g$; it is not the competing alternative's gap in §59.
+

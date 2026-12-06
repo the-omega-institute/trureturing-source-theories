@@ -1,0 +1,54 @@
+**theorem 70.1 (Rowwise obstruction at every real axis).** For every real $\lambda$ there is an original row $i$ and an explicitly specified finite relative budget $r=x_1-x_2$ such that, at every finite common offset $x=(x_1+x_2)/2$,
+
+$$
+\mathcal G_i^C(x_1,x_2;a^{\mathsf D_\lambda})
+<\mathcal G_i^C(x_1,x_2;a^{\mathsf C_\lambda}).
+\tag{70.1}
+$$
+
+Deleting either actual alternative constraint strictly decreases this row's fine-measurement limiting sector risk. The unrestricted original rowwise sector risk has limsup at most the left side of (70.1).
+
+*Proof.* At least one row has a positive gain in some column at every $\lambda$. To see this without further shrinking the physical $a$, a row with both gains zero would require
+
+$$
+|A_i-\lambda|=r_1|B_1-\lambda|=r_2|B_2-\lambda|.
+\tag{70.2}
+$$
+
+Equality of the last two expressions permits just
+
+$$
+\lambda_{\rm in}=\frac{r_1B_1+r_2B_2}{r_1+r_2}\in(B_1,B_2),
+\qquad
+\lambda_{\rm out}=\frac{r_2B_2-r_1B_1}{r_2-r_1}>B_2 .
+$$
+
+At $\lambda_{\rm in}$, the minus choice of $A_i=\lambda\pm r_1|B_1-\lambda|$ is below $B_2$, leaving at most one choice above $B_2$. At $\lambda_{\rm out}$, the minus choice is
+
+$$
+B_1+\frac{r_2(1-r_1)}{r_2-r_1}(B_2-B_1)<B_2,
+$$
+
+because $0<r_1<1<r_2$. Again at most one $A_i>B_2$ is possible. The distinct $A_1,A_2>B_2$ cannot both solve (70.2) at the same $\lambda$. Choose a row with $\max_j\mathcal R_{ij}>0$.
+
+Put $t_0=(c_-+c_+)/2$, $a_j=a^{\mathsf D_\lambda}_{ij}$, and choose
+
+$$
+r=\nu_i-a_2+a_1-t_0,\qquad
+x_1=x+r/2,\quad x_2=x-r/2 .
+\tag{70.3}
+$$
+
+All constants are finite and depend only on the proposed axis, known experiment, and chosen sector. The difference of the two budget-subtracted fine scores is exactly
+
+$$
+(Z_2+a_2-x_2)-(Z_1+a_1-x_1)=J_i-t_0.
+\tag{70.4}
+$$
+
+Thus coordinate 2 is uniquely smaller on $c_-<J_i<t_0$, and coordinate 1 is uniquely smaller on $t_0<J_i<c_+$. Both slices have positive mass. On either slice the conditional common Gaussian residual has a positive density on the whole real line. At every finite $x$, the event where the uniquely smaller coordinate is at most zero while the other exceeds zero consequently has positive probability. By the one-column version of Theorem 68.1, deleting either constraint strictly reduces the limiting risk of this fine row problem. This is operational activity in the limiting measured sector problem, not a claim of exact finite-copy saturation.
+
+Choose a column $j$ with $\mathcal R_{ij}>0$ and a closed subinterval of the slice on which its fine coordinate is smaller. On this subinterval the fine minimum exceeds the coarse minimum by at least $\mathcal R_{ij}$: the coarse $j$ coordinate is the fine $j$ coordinate minus that amount, and the coarse minimum is no larger. A positive interval of common Gaussian residual values is therefore removed from rejection. This proves (70.1) for every finite common offset. The rowwise parts of (68.3) and (68.7) give the assertion about the original quantum row problem. $\square$
+
+For a single-row test, its branch alone in (68.4) suffices. If both original null branches are kept, their union remains one common projection and obeys both actual costs, with the rowwise bounds of Theorem 68.1. This feasibility does not imply that the improved row controls the two-null maximum at an exceptional axis. In particular, Theorem 70.1 excludes one budget-independent pinching preserving the entire family of original rowwise two-cost problems; Proposition 69.1 is the separate generic-axis minimax statement. The argument uses only (64.1), not the additional rowwise root-separation smallness used in §45.
+

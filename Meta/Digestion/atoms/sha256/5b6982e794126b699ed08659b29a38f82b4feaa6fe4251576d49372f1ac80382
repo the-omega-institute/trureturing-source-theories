@@ -1,0 +1,57 @@
+## 64. Sharp measured spin rates on the remaining central mass
+
+Retain the actual transverse Jacobi experiment of §§36–40 and 51–63. The reference has zero onsite fields, inverse temperature 1, hopping $t>0$ except for $0<s<t$ on $(4,5)$; observation is on sites 1–2, retention starts at site 2, and the inverse chart has four onsite and two bond coordinates. Keep its positive-bond faithful analytic branch, $12t<1$, $(12t)^3<y^2$, complementary occupations, and original positive reference displacement. Freeze the original $a,\tau,k,b(a),\gamma$ and the finite $M$ satisfying both conditions of §39. No further smallness of this frozen $a$ is assumed below.
+
+Both inputs and the reference delete the same physical bond $(N,N+1)$. Ordinary Petz recovery uses that cut reference: with $f(z)=(1+e^z)^{-1}$, $g_0(x)=\sqrt{x(1-x)}$, reference covariance $D$, input covariance $C_i$ and retained inclusion $E$, its covariance is
+
+$$
+D+T(C_i-D)T^*,\qquad T=g_0(D)E\,g_0(E^*DE)^{-1}E^*.
+$$
+
+For an observed covariance $K$, its Fock density remains $\det(I-K)\oplus[K-\det(K)I_2]\oplus\det K$. In particular, scalar-sector masses and determinants are retained. Use every sufficiently large even $N-4$, exactly the prescribed rounded $m=\operatorname{round}(\gamma^2/h_N^4)$, $n=\sqrt m$, $h=m^{-1/4}$, and the exact pinched centers $I+d_i/n$, $d_1=0,d_2=M$. The physical high angles satisfy
+
+$$
+\theta_i/h\longrightarrow A_i,\quad \phi_j/h\longrightarrow B_j,\qquad
+B_1<B_2<\min_i A_i<0,\quad A_1\ne A_2,\quad 0<g_1<g<g_2 .
+\tag{64.1}
+$$
+
+Write $\alpha=p_-^2,\beta=p_+^2,\Delta=\alpha-\beta>0$, $g=\log(\alpha/\beta)$, and let $\alpha_j,\beta_j,\Delta_j,g_j$ be the recovered limiting one-particle Fock masses, gaps and log gaps. Keep the complete offsets, not just their angular summands:
+
+$$
+\begin{aligned}
+E_j&=\Delta_j(\beta/\beta_j-\alpha/\alpha_j),\\
+L_{ij}&=\Delta g_j(A_i-B_j)^2+\Delta(g-g_j)A_i^2+E_jB_j^2,\qquad
+D_{ij}=d_i+L_{ij}.
+\end{aligned}
+\tag{64.2}
+$$
+
+The particle-pattern/Schur block $B$, twice-spin $d=l-2r$, multiplicity $v_B$, top scalar factors $R_i,S_j$, excitation operators, weights $w_i(B)$, scores $Q_{ij,m}$, and central variable $J_m=\log(S_1/S_2)/n$ are precisely (54.2) and (58.1). Thus
+
+$$
+\begin{gathered}
+\rho_i^{\otimes m}|_B=R_i e^{-g^\rho_{i,m}K^\rho_i}\otimes I_{v_B},
+\quad \sigma_j^{\otimes m}|_B=S_j e^{-g_{j,m}K_j}\otimes I_{v_B},
+\quad \sum_Bw_i(B)=1,\\
+(Q_{i1,m},Q_{i2,m})\Longrightarrow Z+D_i,\quad
+H_{ij,m}\longrightarrow h_{ij}=\Delta g_j(A_i-B_j)^2,\quad d/m\longrightarrow\Delta,\\
+Q_{i2,m}-Q_{i1,m}=J_m+H_{i2,m}-H_{i1,m},\\
+Z\sim N(0,\Sigma),\quad
+\Sigma=V\begin{pmatrix}a^2&ka^3\\ka^3&k^2a^4+b(a)^2\end{pmatrix}>0,\quad V=p_+(1-p_+).
+\end{gathered}
+\tag{64.3}
+$$
+
+Use the actual boundaries $b_-<b_+$ of §59. Fix any $b_-<c_-<c_+<b_+$, put $C=[c_-,c_+]$, and define the common whole-block projection
+
+$$
+F_m^C=1_{\{J_m\in C\}},\quad
+J_i=Z_2-Z_1+L_{i2}-L_{i1}-h_{i2}+h_{i1},\quad F_i^C=\{J_i\in C\}.
+\tag{64.4}
+$$
+
+It commutes with all four tensor powers, is invariant under copy permutations, and is independent of the true label and of the budgets. Its limiting null mass $p_i^C=\Pr(F_i^C)$ is strictly positive in both rows. The interval $C$ is within the remaining equal-budget interval; it is kept fixed when unequal budgets are considered.
+
+The result below evaluates two specified measurement restrictions on this mass. It does not evaluate the unrestricted arithmetic sum's spectrum there. As throughout §§54–63, the arithmetic alternative is a sum of two whole tensor powers.
+

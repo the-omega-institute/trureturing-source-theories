@@ -1,0 +1,56 @@
+**lemma 66.1 (Joint block and coarse law).** Under original null $i$, jointly for both columns and the common central variable,
+
+$$
+\left(\left(\frac{S_{ij,m}-mI}{n}\right)_{j=1}^2,J_m\right)
+\Longrightarrow ((Z_j+d_i+f_{ij}(\lambda))_{j=1}^2,J_i),
+\quad
+f_{ij}(\lambda)=\Delta(g-g_j)(2A_i\lambda-\lambda^2)+E_j(2B_j\lambda-\lambda^2).
+\tag{66.2}
+$$
+
+The joint law on the left is that of the compatible count and block projections. Its count marginal is the actual repeated-measurement count law.
+
+*Proof.* An explicit classical coupling avoids identifying two incompatible spin excitations as simultaneous observables. First measure $B$ and the null eigenbasis excitation $k_i$. Given $B$, $k_i$ is truncated geometric, with uniformly bounded moments. The four eigenoccupation counts
+
+$$
+N_0,\quad N_H=l-r-k_i,\quad N_L=r+k_i,\quad N_2
+$$
+
+have the actual multinomial eigenvalue-list marginal. Next draw $K$ by the transition kernel given by squared overlaps between the $k_i$ and rotated $K$ bases on the spin carrier. The resulting $(B,K)$ marginal is exactly the physical fine measurement under the null. This construction asserts a coupling, not a joint quantum measurement of $k_i,K$.
+
+For $t=\sin^2(\theta_i-h\lambda)=O(1/n)$, the spin entries used in §40 give
+
+$$
+\mathbb E[(K-dt)^2\mid B]\le C(1+dt),\quad
+\mathbb E[K\mid B]=dt+(1-2t)\mathbb E[k_i\mid B].
+\tag{66.3}
+$$
+
+Also $d=m\Delta_{i,m}+O_{\Pr}(n)$, with the corresponding second-moment bound, since $d-2k_i=N_H-N_L$. Therefore
+$K-\mathbb EK=O_{L^2}(\sqrt n)$, and $k_i=O_{L^2}(1)$.
+
+Let $A_{ij,m}$ be the aligned eigenvalue-list log likelihood evaluated on $N_0,N_H,N_L,N_2$. The coarse score is a linear function of the same scalar counts and of $l-r-K,r+K$. Its four log coefficients differ from the aligned coefficients by $O(h^2)=O(1/n)$, uniformly on the faithful collar, because diagonal/eigenvalue differences are quadratic in the measured coherence. Replacing $k_i$ by $K$ gives one additional bounded coefficient times $K-k_i$. Centering both expressions, the coefficient differences contribute $O_{L^2}(1)$ and the latter replacement contributes $O_{L^2}(\sqrt n)$. Hence
+
+$$
+\frac{S_{ij,m}-\mathbb E_iS_{ij,m}-(A_{ij,m}-\mathbb E_iA_{ij,m})}{n}
+\longrightarrow0
+\quad\hbox{in probability, simultaneously for }j=1,2.
+\tag{66.4}
+$$
+
+The inherited block calculation in §40 gives
+$Q_{ij,m}-n(U_{ij}-I)-(A_{ij,m}-\mathbb E_iA_{ij,m})/n=o_{\Pr}(1)$:
+its remainder is $(d-m\Delta_{i,m})g_{j,m}t_{ij,m}/n$ and a bounded geometric-excitation term divided by $n$. Thus (66.4) identifies the same centered $Z$ jointly with the block variable $J_m$, using (64.3).
+
+Lastly $\mathbb E_iS_{ij,m}=m\mu^{\mathsf C_\lambda}_{ij,m}$. Taylor expansion of the scalar relative entropy at the actual four diagonal probabilities is precisely (134); it includes the determinant and scalar-sector contributions and yields $n(\mu^{\mathsf C_\lambda}_{ij,m}-I)\to d_i+f_{ij}(\lambda)$. This proves (66.2). $\square$
+
+The same proof for a complex transverse coordinate $h(\lambda+i\eta)+o(h)$, with $\lambda,\eta$ finite, gives the coarse shifts
+
+$$
+a^{\rm complex}_{ij}=d_i+f_{ij}(\lambda)-C_j\eta^2,\qquad
+C_j=\Delta(g-g_j)+E_j>0 .
+\tag{66.5}
+$$
+
+Only the real component contributes linearly, and the quadratic term uses $\lambda^2+\eta^2$. Positivity is the strict perspective Jensen gap (136), since $g_j\ne g$. The coupling uses $t=h^2((A_i-\lambda)^2+\eta^2)+o(h^2)$; all its estimates persist.
+

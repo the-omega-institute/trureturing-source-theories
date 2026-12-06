@@ -1,0 +1,21 @@
+**proposition 69.1 (Strict minimax gain outside a finite set).** Define
+
+$$
+\mathcal E=\left\{
+\frac{A_i-r_jB_j}{1-r_j},\quad
+\frac{A_i+r_jB_j}{1+r_j}: i,j\in\{1,2\}\right\}.
+\tag{69.1}
+$$
+
+Here $0<r_1<1<r_2$, so every denominator is nonzero. For any real $\lambda\notin\mathcal E$, and every finite threshold pair,
+
+$$
+\max_i\mathcal G_i^C(x;a^{\mathsf D_\lambda})
+<\max_i\mathcal G_i^C(x;a^{\mathsf C_\lambda}).
+\tag{69.2}
+$$
+
+Consequently the limsup of the original unrestricted sector risk is strictly smaller than the limiting coarse sector risk at that pair.
+
+*Proof.* The zero set of $\Psi_g$ is precisely $r=v$, including its boundary values. Thus (69.1) is exactly the possible zero-gain set for any pair, and outside it all four $\mathcal R_{ij}$ are positive. In row $i$, each coordinate of the fine score exceeds the corresponding coarse coordinate by at least $\min_j\mathcal R_{ij}>0$. Conditional on any interior subinterval of $C$, the common Gaussian residual has variance $s_0^2>0$; there is a positive interval of residual values removed from the rejection event. Each row's risk therefore decreases strictly. Choosing a row attaining the fine maximum proves (69.2); equivalently subtract the minimum of the two strictly positive row gaps before taking the maximum. Now use (68.3) and (68.7). $\square$
+

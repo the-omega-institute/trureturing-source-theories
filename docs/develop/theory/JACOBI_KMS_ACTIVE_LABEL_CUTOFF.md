@@ -3914,3 +3914,536 @@ $$
 Its actual arithmetic-mixture spectrum and the unrestricted full critical coefficient remain unresolved. The lower norm certificate identifies failure of exponential domination by these shrinking shells, not necessity of the sector for any endpoint law. No equality with the continuum weighted-geometric envelope is assumed in the remaining strip. Full-loss consequences here are (61.3)–(61.4); the exact coefficient (60.6) is only for unnormalized sector loss.
 
 ## 追加锚（本行以下为增补区）
+
+## 64. Sharp measured spin rates on the remaining central mass
+
+Retain the actual transverse Jacobi experiment of §§36–40 and 51–63. The reference has zero onsite fields, inverse temperature 1, hopping $t>0$ except for $0<s<t$ on $(4,5)$; observation is on sites 1–2, retention starts at site 2, and the inverse chart has four onsite and two bond coordinates. Keep its positive-bond faithful analytic branch, $12t<1$, $(12t)^3<y^2$, complementary occupations, and original positive reference displacement. Freeze the original $a,\tau,k,b(a),\gamma$ and the finite $M$ satisfying both conditions of §39. No further smallness of this frozen $a$ is assumed below.
+
+Both inputs and the reference delete the same physical bond $(N,N+1)$. Ordinary Petz recovery uses that cut reference: with $f(z)=(1+e^z)^{-1}$, $g_0(x)=\sqrt{x(1-x)}$, reference covariance $D$, input covariance $C_i$ and retained inclusion $E$, its covariance is
+
+$$
+D+T(C_i-D)T^*,\qquad T=g_0(D)E\,g_0(E^*DE)^{-1}E^*.
+$$
+
+For an observed covariance $K$, its Fock density remains $\det(I-K)\oplus[K-\det(K)I_2]\oplus\det K$. In particular, scalar-sector masses and determinants are retained. Use every sufficiently large even $N-4$, exactly the prescribed rounded $m=\operatorname{round}(\gamma^2/h_N^4)$, $n=\sqrt m$, $h=m^{-1/4}$, and the exact pinched centers $I+d_i/n$, $d_1=0,d_2=M$. The physical high angles satisfy
+
+$$
+\theta_i/h\longrightarrow A_i,\quad \phi_j/h\longrightarrow B_j,\qquad
+B_1<B_2<\min_i A_i<0,\quad A_1\ne A_2,\quad 0<g_1<g<g_2 .
+\tag{64.1}
+$$
+
+Write $\alpha=p_-^2,\beta=p_+^2,\Delta=\alpha-\beta>0$, $g=\log(\alpha/\beta)$, and let $\alpha_j,\beta_j,\Delta_j,g_j$ be the recovered limiting one-particle Fock masses, gaps and log gaps. Keep the complete offsets, not just their angular summands:
+
+$$
+\begin{aligned}
+E_j&=\Delta_j(\beta/\beta_j-\alpha/\alpha_j),\\
+L_{ij}&=\Delta g_j(A_i-B_j)^2+\Delta(g-g_j)A_i^2+E_jB_j^2,\qquad
+D_{ij}=d_i+L_{ij}.
+\end{aligned}
+\tag{64.2}
+$$
+
+The particle-pattern/Schur block $B$, twice-spin $d=l-2r$, multiplicity $v_B$, top scalar factors $R_i,S_j$, excitation operators, weights $w_i(B)$, scores $Q_{ij,m}$, and central variable $J_m=\log(S_1/S_2)/n$ are precisely (54.2) and (58.1). Thus
+
+$$
+\begin{gathered}
+\rho_i^{\otimes m}|_B=R_i e^{-g^\rho_{i,m}K^\rho_i}\otimes I_{v_B},
+\quad \sigma_j^{\otimes m}|_B=S_j e^{-g_{j,m}K_j}\otimes I_{v_B},
+\quad \sum_Bw_i(B)=1,\\
+(Q_{i1,m},Q_{i2,m})\Longrightarrow Z+D_i,\quad
+H_{ij,m}\longrightarrow h_{ij}=\Delta g_j(A_i-B_j)^2,\quad d/m\longrightarrow\Delta,\\
+Q_{i2,m}-Q_{i1,m}=J_m+H_{i2,m}-H_{i1,m},\\
+Z\sim N(0,\Sigma),\quad
+\Sigma=V\begin{pmatrix}a^2&ka^3\\ka^3&k^2a^4+b(a)^2\end{pmatrix}>0,\quad V=p_+(1-p_+).
+\end{gathered}
+\tag{64.3}
+$$
+
+Use the actual boundaries $b_-<b_+$ of §59. Fix any $b_-<c_-<c_+<b_+$, put $C=[c_-,c_+]$, and define the common whole-block projection
+
+$$
+F_m^C=1_{\{J_m\in C\}},\quad
+J_i=Z_2-Z_1+L_{i2}-L_{i1}-h_{i2}+h_{i1},\quad F_i^C=\{J_i\in C\}.
+\tag{64.4}
+$$
+
+It commutes with all four tensor powers, is invariant under copy permutations, and is independent of the true label and of the budgets. Its limiting null mass $p_i^C=\Pr(F_i^C)$ is strictly positive in both rows. The interval $C$ is within the remaining equal-budget interval; it is kept fixed when unequal budgets are considered.
+
+The result below evaluates two specified measurement restrictions on this mass. It does not evaluate the unrestricted arithmetic sum's spectrum there. As throughout §§54–63, the arithmetic alternative is a sum of two whole tensor powers.
+
+## 65. A uniform local probability on the actual symmetric spin
+
+Extend (58.2) continuously by
+
+$$
+\Psi_g(r,0)=gr^2,\qquad
+\Psi_g(0,v)=(1-e^{-g})v^2,\qquad \Psi_g(0,0)=0.
+\tag{65.1}
+$$
+
+**lemma 65.1 (Uniform local spin law, including boundary saddles).** Let $n\to\infty$, $M_n=\left(\begin{smallmatrix}a_n&w_n\\\overline w_n&b_n\end{smallmatrix}\right)>0$, $a_n\to\alpha$, $b_n\to\beta$, $\alpha>\beta>0$, $n|w_n|^2\to G\ge0$, and $d/n^2\to\delta>0$. In the normalized symmetric occupation basis set
+
+$$
+p_{n,d}(k)=\frac{\langle k|\operatorname{Sym}^d M_n|k\rangle}
+{\operatorname{Tr}\operatorname{Sym}^d M_n},\quad 0\le k\le d.
+$$
+
+For every finite $K$,
+
+$$
+\sup_{0\le k\le Kn}
+\left|-\frac1n\log p_{n,d}(k)-I_{\delta,G}(k/n)\right|\longrightarrow0,\qquad
+I_{\delta,G}(\kappa)=\sup_{z<g}\left\{z\kappa-\frac{\delta G}{\Delta^2}c_g(z)\right\}.
+\tag{65.2}
+$$
+
+Here integer $k\le d$ is understood. More precisely, for every $0<\delta_0<\delta_1<\infty$, the supremum of the same error over $\delta_0\le d/n^2\le\delta_1$ and $k\le Kn$ tends to zero when $\delta$ in the rate is replaced by $d/n^2$. Consequently the estimate applies to random blocks with $d/n^2\to\delta$ in probability. The rate is continuous for $\delta>0$ and $G,\kappa\ge0$, vanishes exactly at $\kappa=\delta G/\Delta^2$, and
+
+$$
+I_{\delta,0}(\kappa)=g\kappa,\qquad
+I_{\delta,G}(0)=\frac{\delta G}{\alpha\Delta}.
+\tag{65.3}
+$$
+
+Also $K_{\rm spin}/n\to\delta G/\Delta^2$ in probability under $p_{n,d}$.
+
+*Proof.* Counting exchanges of $u$ high and low positions in a word of weight $k$ gives the exact normalized-basis identity
+
+$$
+\langle k|\operatorname{Sym}^d M|k\rangle
+=\sum_{u=0}^{\min(k,d-k)}
+\binom{d-k}{u}\binom{k}{u}a^{d-k-u}b^{k-u}|w|^{2u}.
+\tag{65.4}
+$$
+
+There is no extra binomial normalization. If $\lambda_+>\lambda_-$ are the eigenvalues, the trace is $\lambda_+^d(1-q_n^{d+1})/(1-q_n)$, $q_n=\lambda_-/\lambda_+$. Its final factor has uniformly bounded logarithm. Uniformly for $d/n^2$ in a fixed positive compact interval, $k\le Kn$, and $u\le k$, eventually $k<d-k$ and
+
+$$
+\binom{d-k}{u}=\frac{d^u}{u!}\exp(O_K(1)),\quad
+\lambda_+=a+\frac{|w|^2}{a-b}+O(|w|^4).
+$$
+
+The constants may depend on that interval. Keeping all moving diagonal values until after division by $n$, (65.4) gives
+
+$$
+\begin{aligned}
+\log p_{n,d}(k)&=-n A_n-g_n k+
+\log\sum_{u=0}^k\binom{k}{u}\frac{(n\mathcal L_n)^u}{u!}+O_K(1),\\
+A_n&=\frac{d|w_n|^2}{n a_n(a_n-b_n)},\quad
+g_n=\log(a_n/b_n),\quad
+\mathcal L_n=\frac{d|w_n|^2}{n a_nb_n}.
+\end{aligned}
+\tag{65.5}
+$$
+
+In particular $A_n\to\delta G/(\alpha\Delta)$, $\mathcal L_n\to\mathcal L=\delta G/(\alpha\beta)$. The remainder uses $d|w_n|^4=O(1)$, so no convergence rate for $a_n,b_n$ has been imposed.
+
+For $G>0$, factorial bounds and at most $Kn+1$ positive summands show uniformly that the logarithm of the sum divided by $n$ tends to the maximum over $0\le y\le\kappa$ of
+
+$$
+\mathcal H(\kappa,y)=\kappa\log\kappa-(\kappa-y)\log(\kappa-y)
+-2y\log y+y\log\mathcal L+y.
+\tag{65.6}
+$$
+
+Use $0\log0=0$. The factorial errors are $O_K(\log(n+1)/n)$; uniform continuity on the compact triangular domain justifies rounding a maximizer to the nearest permissible integer. For $\kappa>0$ its unique maximizer solves $y^2=\mathcal L(\kappa-y)$. The unique finite $z<g$ with $\kappa=\delta Gc_g'(z)/\Delta^2$ then satisfies
+
+$$
+y=\kappa(1-e^{z-g}),\quad
+\mathcal H=g\kappa-z\kappa+y,\quad
+y-\frac{\delta G}{\alpha\Delta}=\frac{\delta G}{\Delta^2}c_g(z).
+$$
+
+These identities prove (65.2) for positive $\kappa,G$. At $\kappa=0,G>0$ the supremum has the boundary saddle $z\to-\infty$, rather than a finite saddle. Formula (65.5) at $k=0$ proves (65.3), and uniform continuity of (65.6) includes the endpoint.
+
+For $G=0$, positivity and $\binom{k}{u}\le k^u/u!$ yield
+
+$$
+1\le\sum_{u=0}^k\binom{k}{u}\frac{(n\mathcal L_n)^u}{u!}
+\le \sum_{u\ge0}\frac{(kn\mathcal L_n)^u}{(u!)^2}
+\le e^{2\sqrt{kn\mathcal L_n}}.
+$$
+
+The last inequality follows from $\binom{2u}{u}\le4^u$. Its logarithm divided by $n$ tends uniformly to zero. This proves the entire zero-coherence boundary, even if the coherence is identically zero or approaches zero arbitrarily rapidly. The same bound gives continuity as $G\downarrow0$. Strict convexity of $c_g$, $c_g'(0)=1$, and its derivative range $(0,\infty)$ identify the zero set and nonnegativity. For $G=0,\kappa>0$ the maximizing boundary is $z\uparrow g$.
+
+Finally the exact conditional generating function is
+
+$$
+\mathbb E(e^{zK_{\rm spin}})
+=\frac{\operatorname{Tr}\operatorname{Sym}^d(e^{zP/2}M_ne^{zP/2})}
+{\operatorname{Tr}\operatorname{Sym}^d M_n},\qquad P=\operatorname{diag}(0,1).
+$$
+
+Expansion of its top eigenvalue, for each fixed $z<g$, gives log moment divided by $n$ tending to $\delta Gc_g(z)/\Delta^2$. Small opposite tilts around zero prove concentration at its derivative $\delta G/\Delta^2$, also when $G=0$. All estimates above are uniform for $d/n^2$ in a positive compact interval. Equivalently, any supposed failure of uniformity near a limiting $\delta$ would select a deterministic sequence contradicting the proof. Restricting random blocks to such an interval and then using $d/n^2\to\delta$ proves the random-block assertion. $\square$
+
+For the physical blocks put
+
+$$
+r_j=\frac{\sinh(g_j/2)}{\sinh(g/2)},\quad
+G_{Ri}=\Delta^2(A_i-\lambda)^2,\quad
+G_{Sj}=\Delta^2r_j^2(B_j-\lambda)^2.
+\tag{65.7}
+$$
+
+The sharp additional rate will be
+
+$$
+\mathcal R_{ij}(\lambda)
+=I_{\Delta,G_{Sj}}(G_{Ri}/\Delta)
+=\Delta\Psi_g(|A_i-\lambda|,r_j|B_j-\lambda|).
+\tag{65.8}
+$$
+
+The gap in this formula is the null limiting gap $g$; it is not the competing alternative's gap in §59.
+
+## 66. One common measurement and its joint fluctuations
+
+Fix a real $\lambda$ before the copy limit. The coarse measurement $\mathsf C_\lambda$ is the repeated orbital occupation PVM rotated by $h\lambda$, retaining the vacuum and double sectors. The fine measurement $\mathsf D_\lambda$ is the common PVM measuring the particle pattern, Schur label, and low-orbital excitation $K$ on $\operatorname{Sym}^d(\mathbb C^2)$ in the same rotated basis, with multiplicity unresolved. It determines the coarse four counts, since the number of low singles is $r+K$. It need not determine the entire coarse occupation word.
+
+For pair $i,j$, let $F_{ij,m}$ be the positive diagonal matrix whose entries are square roots of actual coarse null-to-alternative probability ratios, and set $\tau_{ij,m}=F_{ij,m}\sigma_jF_{ij,m}$. This has trace one and exactly the null's coarse diagonal, including its two scalar-sector masses. The tensor $F_{ij,m}^{\otimes m}$ is scalar on each fine outcome. Thus for the exact coarse score $S_{ij,m}$ and every fine outcome $y$,
+
+$$
+p_{\sigma_j^{\otimes m}}(y)=e^{-S_{ij,m}(y)}p_{\tau_{ij,m}^{\otimes m}}(y).
+\tag{66.1}
+$$
+
+This is a change of measure, with no alteration of a physical alternative. In the measured basis the squared coherences divided by $h^2$ tend to (65.7): diagonal congruence multiplies the alternative coherence by $\sqrt{\alpha\beta/(\alpha_j\beta_j)}$, and this factor times $\Delta_j/\Delta$ is $r_j$.
+
+**lemma 66.1 (Joint block and coarse law).** Under original null $i$, jointly for both columns and the common central variable,
+
+$$
+\left(\left(\frac{S_{ij,m}-mI}{n}\right)_{j=1}^2,J_m\right)
+\Longrightarrow ((Z_j+d_i+f_{ij}(\lambda))_{j=1}^2,J_i),
+\quad
+f_{ij}(\lambda)=\Delta(g-g_j)(2A_i\lambda-\lambda^2)+E_j(2B_j\lambda-\lambda^2).
+\tag{66.2}
+$$
+
+The joint law on the left is that of the compatible count and block projections. Its count marginal is the actual repeated-measurement count law.
+
+*Proof.* An explicit classical coupling avoids identifying two incompatible spin excitations as simultaneous observables. First measure $B$ and the null eigenbasis excitation $k_i$. Given $B$, $k_i$ is truncated geometric, with uniformly bounded moments. The four eigenoccupation counts
+
+$$
+N_0,\quad N_H=l-r-k_i,\quad N_L=r+k_i,\quad N_2
+$$
+
+have the actual multinomial eigenvalue-list marginal. Next draw $K$ by the transition kernel given by squared overlaps between the $k_i$ and rotated $K$ bases on the spin carrier. The resulting $(B,K)$ marginal is exactly the physical fine measurement under the null. This construction asserts a coupling, not a joint quantum measurement of $k_i,K$.
+
+For $t=\sin^2(\theta_i-h\lambda)=O(1/n)$, the spin entries used in §40 give
+
+$$
+\mathbb E[(K-dt)^2\mid B]\le C(1+dt),\quad
+\mathbb E[K\mid B]=dt+(1-2t)\mathbb E[k_i\mid B].
+\tag{66.3}
+$$
+
+Also $d=m\Delta_{i,m}+O_{\Pr}(n)$, with the corresponding second-moment bound, since $d-2k_i=N_H-N_L$. Therefore
+$K-\mathbb EK=O_{L^2}(\sqrt n)$, and $k_i=O_{L^2}(1)$.
+
+Let $A_{ij,m}$ be the aligned eigenvalue-list log likelihood evaluated on $N_0,N_H,N_L,N_2$. The coarse score is a linear function of the same scalar counts and of $l-r-K,r+K$. Its four log coefficients differ from the aligned coefficients by $O(h^2)=O(1/n)$, uniformly on the faithful collar, because diagonal/eigenvalue differences are quadratic in the measured coherence. Replacing $k_i$ by $K$ gives one additional bounded coefficient times $K-k_i$. Centering both expressions, the coefficient differences contribute $O_{L^2}(1)$ and the latter replacement contributes $O_{L^2}(\sqrt n)$. Hence
+
+$$
+\frac{S_{ij,m}-\mathbb E_iS_{ij,m}-(A_{ij,m}-\mathbb E_iA_{ij,m})}{n}
+\longrightarrow0
+\quad\hbox{in probability, simultaneously for }j=1,2.
+\tag{66.4}
+$$
+
+The inherited block calculation in §40 gives
+$Q_{ij,m}-n(U_{ij}-I)-(A_{ij,m}-\mathbb E_iA_{ij,m})/n=o_{\Pr}(1)$:
+its remainder is $(d-m\Delta_{i,m})g_{j,m}t_{ij,m}/n$ and a bounded geometric-excitation term divided by $n$. Thus (66.4) identifies the same centered $Z$ jointly with the block variable $J_m$, using (64.3).
+
+Lastly $\mathbb E_iS_{ij,m}=m\mu^{\mathsf C_\lambda}_{ij,m}$. Taylor expansion of the scalar relative entropy at the actual four diagonal probabilities is precisely (134); it includes the determinant and scalar-sector contributions and yields $n(\mu^{\mathsf C_\lambda}_{ij,m}-I)\to d_i+f_{ij}(\lambda)$. This proves (66.2). $\square$
+
+The same proof for a complex transverse coordinate $h(\lambda+i\eta)+o(h)$, with $\lambda,\eta$ finite, gives the coarse shifts
+
+$$
+a^{\rm complex}_{ij}=d_i+f_{ij}(\lambda)-C_j\eta^2,\qquad
+C_j=\Delta(g-g_j)+E_j>0 .
+\tag{66.5}
+$$
+
+Only the real component contributes linearly, and the quadratic term uses $\lambda^2+\eta^2$. Positivity is the strict perspective Jensen gap (136), since $g_j\ne g$. The coupling uses $t=h^2((A_i-\lambda)^2+\eta^2)+o(h^2)$; all its estimates persist.
+
+## 67. Exact fine likelihood shifts
+
+**theorem 67.1 (Sharp spin-refined likelihood law).** Let $\ell_{ij,m}$ be the exact log likelihood of the physical fine outcome under null $i$ against alternative $j$. Under null $i$,
+
+$$
+\left(\left(\frac{\ell_{ij,m}-mI}{n}\right)_{j=1}^2,J_m\right)
+\Longrightarrow ((Z_j+d_i+f_{ij}(\lambda)+\mathcal R_{ij}(\lambda))_{j=1}^2,J_i).
+\tag{67.1}
+$$
+
+The additional shifts (65.8) include zero coherence and boundary saddles.
+
+*Proof.* It is necessary to keep the block marginal, not just conditional spin probabilities. For null $\rho_i$ and its pairwise tilted density $\tau_{ij,m}$, the scalar masses agree exactly and the one-particle diagonals agree exactly. Their ordered one-particle eigenvalues differ by $O(1/n)$. Let $u_m,v_m$ be their complete ordered four-mass lists. These are faithful probability vectors, differ by $O(1/n)$, and have the same scalar entries and the same sum of single entries. Taylor expansion gives $D(u_m\|v_m)=O(1/n^2)$; the linear term cancels because their total masses agree.
+
+In the eigenbasis coupling of §66, the block-marginal log ratio is
+
+$$
+\log\frac{p_{\rho_i}(B)}{p_{\tau_{ij,m}}(B)}
+=\sum_s N_s\log(u_{m,s}/v_{m,s})+O_{\Pr}(1).
+\tag{67.2}
+$$
+
+Indeed the exact top counts in a block are $l-r,r$, rather than $N_H,N_L$; their difference is $k_i=O_{\Pr}(1)$. The geometric character factors have bounded logarithms for every $d$, and multiplicities cancel. The right side of (67.2) is $mD(u_m\|v_m)+O_{\Pr}(n)O(1/n)+O_{\Pr}(1)=O_{\Pr}(1)$. In particular its ratio to $n$ tends to zero. This argument retains all scalar, determinant and multiplicity factors.
+
+Under the null, Lemma 65.1 and $d/m\to\Delta$ give $K/n\to G_{Ri}/\Delta$. Restrict $d/m$ to a positive compact interval and $K/n$ to a fixed compact interval of probability tending to one. The uniform local law then gives
+
+$$
+\frac1n\log p_{\rho_i}(K\mid B)\to0,\qquad
+\frac1n\log p_{\tau_{ij,m}}(K\mid B)\to-\mathcal R_{ij}(\lambda)
+$$
+
+in null probability. Use (67.2), the exact tilt identity (66.1), and Lemma 66.1. There are only two columns, so all probability estimates hold simultaneously. This proves (67.1). $\square$
+
+The rate is a local probability rate, rather than merely a small-tilt lower bound: conditional on any $d/m\to\Delta$, summing the uniform estimate over an excitation interval gives its infimum rate; nearest-integer lower bounds give the reverse inequality, including a one-sided interval at zero. Shrinking a neighborhood of $G_{Ri}/\Delta$ yields exactly (65.8). This sharpness concerns the conditional spin probability and the named measurement.
+
+As a boundary consistency check,
+
+$$
+\mathcal R_{ij}(B_j)=\Delta g(A_i-B_j)^2=L_{ij}-f_{ij}(B_j).
+\tag{67.3}
+$$
+
+The fine measurement at this axis therefore recovers the full binary Umegaki offset in column $j$, for both rows. Omitting the finite thermal boundary rate $\Psi_g(r,0)=gr^2$ would invalidate this identity.
+
+## 68. Exact two-cost laws for the two measurement restrictions
+
+For shifts $a=(a_{ij})$, put
+
+$$
+\mathcal G_i^C(x_1,x_2;a)=
+\Pr\{J_i\in C,\ \min_j(Z_j+a_{ij}-x_j)\le0\}.
+\tag{68.1}
+$$
+
+Use $a^{\mathsf C_\lambda}_{ij}=d_i+f_{ij}(\lambda)$ and
+$a^{\mathsf D_\lambda}_{ij}=d_i+f_{ij}(\lambda)+\mathcal R_{ij}(\lambda)$.
+For either measurement $\mathsf M$, allow every randomized postprocessing of its outcomes; for the coarse measurement allow the entire word. Define
+
+$$
+\Pi_m^{C,\mathsf M}(x_1,x_2)=
+\inf_{\substack{T\text{ a postprocessing of }\mathsf M\\
+\operatorname{Tr}\sigma_j^{\otimes m}T\le e^{-mI-nx_j},\ j=1,2}}
+\max_i\operatorname{Tr}\rho_i^{\otimes m}F_m^C(I-T).
+\tag{68.2}
+$$
+
+All losses are unnormalized.
+
+**theorem 68.1 (Uniform measured sector solution and exact coefficient).** For every fixed finite $A\ge0$, and for $\mathsf M=\mathsf C_\lambda,\mathsf D_\lambda$,
+
+$$
+\sup_{|x_1-x_2|\le A}
+\left|\Pi_m^{C,\mathsf M}(x_1,x_2)-\max_i\mathcal G_i^C(x_1,x_2;a^{\mathsf M})\right|
+\longrightarrow0 .
+\tag{68.3}
+$$
+
+The common offset ranges over all real numbers. The same result holds for a specified original null row alone, with both original costs, and for $F_m^C=I$ with the sector restriction omitted.
+
+*Proof.* In the fine PVM accept the union of the two null branches, branch $i$ requiring
+
+$$
+\ell_{ij,m}\ge mI+nx_j+\log2\quad\text{for both }j.
+\tag{68.4}
+$$
+
+Exact change of measure bounds the cost of each branch by $e^{-mI-nx_j}/2$ under each actual alternative separately. The union is one common projection satisfying both costs. Its row $i$ rejection on $F_m^C$ is bounded by that row's own bad-score event. Intersecting the union with $F_m^C$ is also permitted in the fine PVM and leaves its sector rejection unchanged.
+
+For a feasible randomized fine rule, any $z>0$ and either $j$, accepted null mass where $\ell_{ij,m}\le mI+n(x_j-z)$ is at most $e^{-nz}$. Thus its sector loss is at least the corresponding union bad-score probability intersected with $F_m^C$, minus $2e^{-nz}$. This gives the fine converse for all postprocessings.
+
+For coarse rules the upper construction uses $S_{ij,m}$ in (68.4), without measuring or intersecting with $F_m^C$. For the converse average any coarse rule over the copy permutations. All four powers and $F_m^C$ are invariant, so both costs and both sector losses are unchanged. The averaged diagonal effect is a function of the four total coarse counts. Such count projections commute with the pattern/Schur projections: on a pattern they are functions of the total orbital excitation, while the spin label is a Casimir label. They therefore commute with $F_m^C$. The product of $F_m^C$, a low-score count projection and the averaged effect is positive and is bounded above by the product without $F_m^C$. Its null trace is at most $e^{-nz}$ by the actual coarse alternative cost and ordinary coarse likelihood identity. Summing over the two scores proves the same converse. This step uses permutation averaging, not an assumption that the coarse experiment can observe $F_m^C$.
+
+Apply (66.2), (67.1), and zero Gaussian boundary masses to the upper and lower sandwiches. Uniformity can be seen explicitly. Put
+
+$$
+\nu_i=L_{i2}-L_{i1}-h_{i2}+h_{i1},\quad
+v_D=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12}>0,\quad
+s_0^2=\det\Sigma/v_D>0,\quad \zeta_D=(\Sigma_{12}-\Sigma_{11})/v_D.
+$$
+
+Conditional on $J_i=t$, $Z_1$ is Gaussian with mean $\zeta_D(t-\nu_i)$, variance $s_0^2$, and $Z_2=Z_1+t-\nu_i$. If $\varphi_i$ is the $N(\nu_i,v_D)$ density, then
+
+$$
+\mathcal G_i^C(x;a)=
+\int_{c_-}^{c_+}
+\Phi\!\left(
+\frac{\max\{x_1-a_{i1},\,x_2-a_{i2}-t+\nu_i\}-\zeta_D(t-\nu_i)}{s_0}
+\right)\varphi_i(t)\,dt .
+\tag{68.5}
+$$
+
+It is continuous and has a uniform bound on threshold increments by a constant times their size. A compact grid, monotonicity, and convergence of the sector masses prove uniform convergence for bounded relative budgets and all common offsets: outside a sufficiently large common-offset interval the probabilities are uniformly close to 0 or $p_i^C$. First let $m\to\infty$ at fixed $z$, then $z\downarrow0$. This proves (68.3). The same construction and converse with one branch prove the rowwise version; putting $F=I$ proves the full-loss version. $\square$
+
+For fixed $c=(c_1,c_2)$ define $H_m^{C,\mathsf M}(c,\epsilon)$ as minus the logarithm of the minimum of
+$\max_j e^{nc_j}\operatorname{Tr}\sigma_j^{\otimes m}T$, over the named postprocessings with maximum sector loss at most $\epsilon$. For $0<\epsilon<\max_i p_i^C$, (68.5) shows that $y\mapsto\max_i\mathcal G_i^C(y+c_1,y+c_2;a^{\mathsf M})$ is continuous and strictly increasing from 0 to $\max_i p_i^C$. Bracketing its unique $\epsilon$ crossing gives
+
+$$
+H_m^{C,\mathsf M}(c,\epsilon)=mI+ny+o(n),\qquad
+\max_i\mathcal G_i^C(y+c_1,y+c_2;a^{\mathsf M})=\epsilon .
+\tag{68.6}
+$$
+
+This exact coefficient is for the specified measurement. If $\Pi_m^{C,\mathrm q}$ denotes the original sector optimum over all collective effects, the consequence is only
+
+$$
+\limsup_m\Pi_m^{C,\mathrm q}(x_1,x_2)
+\le\max_i\mathcal G_i^C(x_1,x_2;a^{\mathsf D_\lambda}).
+\tag{68.7}
+$$
+
+The infimum over fixed real $\lambda$ of these upper bounds is also valid. Rejecting the complement of $F_m^C$ gives the full-loss bound
+$\limsup_m\Pi_m^{\mathrm{full}}\le\max_i[1-p_i^C+\mathcal G_i^C(x;a^{\mathsf D_\lambda})]$.
+Alternatively the $F=I$ version gives its own achievable full-loss bound. None is asserted to equal the unrestricted optimum.
+
+## 69. Generic axes and a strict central minimax improvement
+
+**proposition 69.1 (Strict minimax gain outside a finite set).** Define
+
+$$
+\mathcal E=\left\{
+\frac{A_i-r_jB_j}{1-r_j},\quad
+\frac{A_i+r_jB_j}{1+r_j}: i,j\in\{1,2\}\right\}.
+\tag{69.1}
+$$
+
+Here $0<r_1<1<r_2$, so every denominator is nonzero. For any real $\lambda\notin\mathcal E$, and every finite threshold pair,
+
+$$
+\max_i\mathcal G_i^C(x;a^{\mathsf D_\lambda})
+<\max_i\mathcal G_i^C(x;a^{\mathsf C_\lambda}).
+\tag{69.2}
+$$
+
+Consequently the limsup of the original unrestricted sector risk is strictly smaller than the limiting coarse sector risk at that pair.
+
+*Proof.* The zero set of $\Psi_g$ is precisely $r=v$, including its boundary values. Thus (69.1) is exactly the possible zero-gain set for any pair, and outside it all four $\mathcal R_{ij}$ are positive. In row $i$, each coordinate of the fine score exceeds the corresponding coarse coordinate by at least $\min_j\mathcal R_{ij}>0$. Conditional on any interior subinterval of $C$, the common Gaussian residual has variance $s_0^2>0$; there is a positive interval of residual values removed from the rejection event. Each row's risk therefore decreases strictly. Choosing a row attaining the fine maximum proves (69.2); equivalently subtract the minimum of the two strictly positive row gaps before taking the maximum. Now use (68.3) and (68.7). $\square$
+
+## 70. Exceptional real axes and genuinely two-cost row problems
+
+The next statement excludes a pinching preserving all the original rowwise two-cost sector problems, including exceptional axes. It does not infer a gap for the maximum over rows from a gap in just one row.
+
+**theorem 70.1 (Rowwise obstruction at every real axis).** For every real $\lambda$ there is an original row $i$ and an explicitly specified finite relative budget $r=x_1-x_2$ such that, at every finite common offset $x=(x_1+x_2)/2$,
+
+$$
+\mathcal G_i^C(x_1,x_2;a^{\mathsf D_\lambda})
+<\mathcal G_i^C(x_1,x_2;a^{\mathsf C_\lambda}).
+\tag{70.1}
+$$
+
+Deleting either actual alternative constraint strictly decreases this row's fine-measurement limiting sector risk. The unrestricted original rowwise sector risk has limsup at most the left side of (70.1).
+
+*Proof.* At least one row has a positive gain in some column at every $\lambda$. To see this without further shrinking the physical $a$, a row with both gains zero would require
+
+$$
+|A_i-\lambda|=r_1|B_1-\lambda|=r_2|B_2-\lambda|.
+\tag{70.2}
+$$
+
+Equality of the last two expressions permits just
+
+$$
+\lambda_{\rm in}=\frac{r_1B_1+r_2B_2}{r_1+r_2}\in(B_1,B_2),
+\qquad
+\lambda_{\rm out}=\frac{r_2B_2-r_1B_1}{r_2-r_1}>B_2 .
+$$
+
+At $\lambda_{\rm in}$, the minus choice of $A_i=\lambda\pm r_1|B_1-\lambda|$ is below $B_2$, leaving at most one choice above $B_2$. At $\lambda_{\rm out}$, the minus choice is
+
+$$
+B_1+\frac{r_2(1-r_1)}{r_2-r_1}(B_2-B_1)<B_2,
+$$
+
+because $0<r_1<1<r_2$. Again at most one $A_i>B_2$ is possible. The distinct $A_1,A_2>B_2$ cannot both solve (70.2) at the same $\lambda$. Choose a row with $\max_j\mathcal R_{ij}>0$.
+
+Put $t_0=(c_-+c_+)/2$, $a_j=a^{\mathsf D_\lambda}_{ij}$, and choose
+
+$$
+r=\nu_i-a_2+a_1-t_0,\qquad
+x_1=x+r/2,\quad x_2=x-r/2 .
+\tag{70.3}
+$$
+
+All constants are finite and depend only on the proposed axis, known experiment, and chosen sector. The difference of the two budget-subtracted fine scores is exactly
+
+$$
+(Z_2+a_2-x_2)-(Z_1+a_1-x_1)=J_i-t_0.
+\tag{70.4}
+$$
+
+Thus coordinate 2 is uniquely smaller on $c_-<J_i<t_0$, and coordinate 1 is uniquely smaller on $t_0<J_i<c_+$. Both slices have positive mass. On either slice the conditional common Gaussian residual has a positive density on the whole real line. At every finite $x$, the event where the uniquely smaller coordinate is at most zero while the other exceeds zero consequently has positive probability. By the one-column version of Theorem 68.1, deleting either constraint strictly reduces the limiting risk of this fine row problem. This is operational activity in the limiting measured sector problem, not a claim of exact finite-copy saturation.
+
+Choose a column $j$ with $\mathcal R_{ij}>0$ and a closed subinterval of the slice on which its fine coordinate is smaller. On this subinterval the fine minimum exceeds the coarse minimum by at least $\mathcal R_{ij}$: the coarse $j$ coordinate is the fine $j$ coordinate minus that amount, and the coarse minimum is no larger. A positive interval of common Gaussian residual values is therefore removed from rejection. This proves (70.1) for every finite common offset. The rowwise parts of (68.3) and (68.7) give the assertion about the original quantum row problem. $\square$
+
+For a single-row test, its branch alone in (68.4) suffices. If both original null branches are kept, their union remains one common projection and obeys both actual costs, with the rowwise bounds of Theorem 68.1. This feasibility does not imply that the improved row controls the two-null maximum at an exceptional axis. In particular, Theorem 70.1 excludes one budget-independent pinching preserving the entire family of original rowwise two-cost problems; Proposition 69.1 is the separate generic-axis minimax statement. The argument uses only (64.1), not the additional rowwise root-separation smallness used in §45.
+
+## 71. Complex axes, moving bases and a positive rate obstruction
+
+**proposition 71.1 (Complex-axis obstruction).** For any finite complex rescaled transverse coordinate $\lambda+i\eta$ with $\eta\ne0$, compare its repeated coarse measurement with the real fine measurement $\mathsf D_\lambda$. At every finite threshold pair the latter has strictly smaller limiting central minimax risk. There are also original rowwise problems with both fine costs strictly active.
+
+*Proof.* By (66.5), the improvement in coordinate $i,j$ is
+
+$$
+C_j\eta^2+\mathcal R_{ij}(\lambda)>0.
+\tag{71.1}
+$$
+
+The conditional-Gaussian argument of Proposition 69.1 applies in both rows. For activity choose either row and the relative budget (70.3) for the real fine scores; both slices in (70.4) again have positive mass. This gives strict improvement over the complex coarse row experiment too. When $\eta=0$, Theorem 70.1 applies. $\square$
+
+**proposition 71.2 (No budget-independent moving orbital basis is universal).** Consider any sequence of one-copy orbital PVMs, keeping vacuum and double sectors, chosen independently of the budgets and the original row to be tested. This sequence cannot preserve all the original rowwise two-cost sector laws on $F_m^C$. This statement concerns orbital pinchings, not arbitrary channels mixing particle sectors.
+
+*Proof.* Swapping the two orbital names does not change a PVM. For a normalized high orbital write $r_m,s_m$ for its squared original high and low coordinates, $r_m+s_m=1$. The two one-particle projectors have total mixing
+$\mathscr E_m=2r_ms_m$. After swapping, take $r_m\ge1/2$.
+
+For each pair the perspective expansion (139), specialized to the two projectors, gives fixed positive $c$ and finite $C_1,C_2$, uniform for all phases and all large $m$,
+
+$$
+\mu_{ij,m}^{\rm PVM}-\mu_{ij,m}^{\rm original}
+\le -c\mathscr E_m+C_1h\sqrt{\mathscr E_m}+C_2h^2\mathscr E_m.
+\tag{71.2}
+$$
+
+Indeed the limiting likelihood-ratio separation gives the uniform lower bound $J_m(r)\ge c' r(1-r)$ for the Jensen loss, the coherence term is bounded by $C'h\sqrt{\mathscr E_m}$, and the Hessian remainder is $O(h^2\mathscr E_m)$. Faithfulness makes these constants uniform. There are only four pairs, so a common positive lower constant is available.
+
+If $\mathscr E_m/h^2$ is unbounded, take a subsequence along which it tends to infinity. Dividing (71.2) by $h^2=1/n$ shows that all four normalized measured entropy offsets tend to minus infinity. Every one-copy log likelihood is uniformly bounded by faithfulness; its centered $m$-copy sum divided by $n$ is therefore tight. At each fixed finite threshold pair each low-score event has null probability tending to one.
+
+Permutation averaging, as in Theorem 68.1, makes any coarse rule a function of counts commuting with $F_m^C$, even for these moving bases. The same change-of-measure converse bounds accepted sector mass on a low-score set by $e^{-nz}$. The complementary high-score set has total null probability tending to zero. Hence the rowwise optimum tends to $p_i^C$ for every finite pair on this subsequence; the two-null optimum tends to $\max_i p_i^C$. In contrast, the fixed real fine measurement at $\lambda=0$ has limiting row risks strictly between 0 and $p_i^C$ by (68.5) at every finite pair. This gives an obstruction with fixed budgets.
+
+Otherwise, pass to a subsequence with $\mathscr E_m=O(h^2)$. The phase-adjusted high vector then has complex transverse coordinate $h(\lambda_m+i\eta_m)$ with bounded $\lambda_m,\eta_m$. Select a further subsequence with a finite limit $\lambda+i\eta$. Taylor expansion and the coupling in Lemma 66.1 give (66.5) at that limit; the error $o(h)$ in the orbital coordinate changes the normalized offsets by $o(1)$. If $\eta\ne0$, Proposition 71.1 supplies fixed obstructing budgets. If $\eta=0$, use Theorem 70.1 and its fixed row and relative budget. The real fine comparison remains fixed at the limiting $\lambda$.
+
+Preserving every fixed rowwise two-cost law along the full even-cut sequence would imply preservation on these subsequences. Each case contradicts that requirement. No oscillating-basis limit or budget choice varying with $m$ has been assumed. $\square$
+
+**proposition 71.3 (A positive obstruction for the excitation rates).** For the fixed physical experiment,
+
+$$
+\delta_*=\min_{\lambda\in\mathbb R}\max_{i,j}\mathcal R_{ij}(\lambda)>0.
+\tag{71.3}
+$$
+
+*Proof.* Lemma 65.1 gives continuity, and the algebra in Theorem 70.1 excludes simultaneous vanishing of all four rates. Homogeneity of $\Psi_g$ and its continuous boundary values give, for every pair,
+
+$$
+\frac{\mathcal R_{ij}(\lambda)}{\lambda^2}
+\longrightarrow\Delta\Psi_g(1,r_j)>0
+\quad (|\lambda|\to\infty),
+$$
+
+since $r_j\ne1$. The maximum is coercive and continuous, so its minimum is attained and positive. $\square$
+
+The number $\delta_*$ describes conditional excitation rates. It is not identified with an unrestricted quantum coefficient gap, and it does not imply a risk gap uniform in divergent thresholds.
+
+## 72. Provenance, verification and the remaining operator problem
+
+The physical inverse, cut-reference Petz formula, signed angle limits, complete offsets, block decomposition and joint block CLT are inherited from §§36–40 and 51–63. Section 46 already proves that a spin refinement can help, and §§58–63 already evaluate $\Psi$ as a sharp shell compression rate and solve their endpoint sector. The additional results here are the uniform local spin probability including its boundary values, the exact two-coordinate fine likelihood shifts, their measured two-cost laws on common positive central mass, and the quantified obstruction to a budget-independent orbital pinching.
+
+This continuation was independently audited against the exact Theory revision 09b168735ba5bf4c8f1acea50b08c367085ae315 and main revision 755641e71d26e6cc41c27e9bf8f10359c2656fb0, using local object reads with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. The Theory source has 343,604 bytes and SHA-256 3f9ef3df5956d2a0e6cc029f83ce651f66fbecf32320d2e0504d1188570898e8. Main's GeometricMeanOrder, SpectralTestLeakage and EndpointMomentTruncation sources were checked as structural precedents: respectively they concern base-first operator means, finite Kraus spectral leakage, and the first omitted Jacobi moment. They do not prove the local spin law or evaluate this arithmetic sum. Main's pinned manifest selects Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean v4.35.0; no build or kernel claim is made.
+
+The submitted round-13 jacobi/proof.txt is the authored source. The independent audit supplies explicit repairs to its joint-law coupling, random-block uniformity, boundary-saddle wording and moving-basis converse. The accompanying exact finite checker verifies normalized symmetric-basis diagonal entries directly against tensor words, trace-character generating identities, rational saddle identities and exceptional-axis algebra. Those checks supplement the analytic arguments; they do not instantiate the Jacobi inverse, prove asymptotic quantifiers by computation, or claim official acceptance. No new external research or exhaustive novelty claim is made by this audit.
+
+The remaining central interval still has its original positive null mass. Its arithmetic-mixture operator spectral sub-CDF, equality or strict separation from the continuum weighted-geometric envelope, and the unrestricted full compound coefficient remain unresolved here. Both-cost activity in Theorem 70.1 belongs to its specified measured row problem and does not by itself prove activity of the unrestricted sector optimum. At exceptional real axes no strict maximum-over-rows gap is asserted. Allowing a pinching to be selected anew for a single specified minimax problem is a different question from preserving the whole rowwise budget family.
+
+## 追加锚（本行以下为增补区）

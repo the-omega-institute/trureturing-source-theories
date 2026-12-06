@@ -1,0 +1,42 @@
+**theorem 67.1 (Sharp spin-refined likelihood law).** Let $\ell_{ij,m}$ be the exact log likelihood of the physical fine outcome under null $i$ against alternative $j$. Under null $i$,
+
+$$
+\left(\left(\frac{\ell_{ij,m}-mI}{n}\right)_{j=1}^2,J_m\right)
+\Longrightarrow ((Z_j+d_i+f_{ij}(\lambda)+\mathcal R_{ij}(\lambda))_{j=1}^2,J_i).
+\tag{67.1}
+$$
+
+The additional shifts (65.8) include zero coherence and boundary saddles.
+
+*Proof.* It is necessary to keep the block marginal, not just conditional spin probabilities. For null $\rho_i$ and its pairwise tilted density $\tau_{ij,m}$, the scalar masses agree exactly and the one-particle diagonals agree exactly. Their ordered one-particle eigenvalues differ by $O(1/n)$. Let $u_m,v_m$ be their complete ordered four-mass lists. These are faithful probability vectors, differ by $O(1/n)$, and have the same scalar entries and the same sum of single entries. Taylor expansion gives $D(u_m\|v_m)=O(1/n^2)$; the linear term cancels because their total masses agree.
+
+In the eigenbasis coupling of §66, the block-marginal log ratio is
+
+$$
+\log\frac{p_{\rho_i}(B)}{p_{\tau_{ij,m}}(B)}
+=\sum_s N_s\log(u_{m,s}/v_{m,s})+O_{\Pr}(1).
+\tag{67.2}
+$$
+
+Indeed the exact top counts in a block are $l-r,r$, rather than $N_H,N_L$; their difference is $k_i=O_{\Pr}(1)$. The geometric character factors have bounded logarithms for every $d$, and multiplicities cancel. The right side of (67.2) is $mD(u_m\|v_m)+O_{\Pr}(n)O(1/n)+O_{\Pr}(1)=O_{\Pr}(1)$. In particular its ratio to $n$ tends to zero. This argument retains all scalar, determinant and multiplicity factors.
+
+Under the null, Lemma 65.1 and $d/m\to\Delta$ give $K/n\to G_{Ri}/\Delta$. Restrict $d/m$ to a positive compact interval and $K/n$ to a fixed compact interval of probability tending to one. The uniform local law then gives
+
+$$
+\frac1n\log p_{\rho_i}(K\mid B)\to0,\qquad
+\frac1n\log p_{\tau_{ij,m}}(K\mid B)\to-\mathcal R_{ij}(\lambda)
+$$
+
+in null probability. Use (67.2), the exact tilt identity (66.1), and Lemma 66.1. There are only two columns, so all probability estimates hold simultaneously. This proves (67.1). $\square$
+
+The rate is a local probability rate, rather than merely a small-tilt lower bound: conditional on any $d/m\to\Delta$, summing the uniform estimate over an excitation interval gives its infimum rate; nearest-integer lower bounds give the reverse inequality, including a one-sided interval at zero. Shrinking a neighborhood of $G_{Ri}/\Delta$ yields exactly (65.8). This sharpness concerns the conditional spin probability and the named measurement.
+
+As a boundary consistency check,
+
+$$
+\mathcal R_{ij}(B_j)=\Delta g(A_i-B_j)^2=L_{ij}-f_{ij}(B_j).
+\tag{67.3}
+$$
+
+The fine measurement at this axis therefore recovers the full binary Umegaki offset in column $j$, for both rows. Omitting the finite thermal boundary rate $\Psi_g(r,0)=gr^2$ would invalidate this identity.
+
