@@ -1,0 +1,28 @@
+**Theorem 736.1 (Uniform ordinary Petz improvement).** If $\operatorname{rank}\Phi(\sigma)\le2$, then
+$$
+e^2\le\left(8+2\sqrt2-\frac3{40}\right)\Delta .
+$$
+For any sequence of rank-two retained pairs with both smaller eigenvalues tending to zero and positive losses,
+$$
+\limsup\frac{e^2}{\Delta}\le10 .
+$$
+The estimates are uniform in the source and environment dimensions and include singular joint roots.
+
+Use $x,y,z_\nu$ and $\eta_\nu$ of Theorem 732.1 and put $\omega=\max(x,y)$. Its proof bounds $\|L\|_2^2\le\eta_\nu E_0$ for the mean $L=xA+yB$ of the concatenated nonconstant part. If $t$ is the absolute frequency gap, monotonicity and $|k'|\le k/2$ on the interval between the frequency moduli give
+$$
+|x-y|\le\omega\min(1,t/2).
+$$
+The distance between the moduli is at most $t$. For $t>0$ use $1-k(t)\ge t^2/(24+t^2)$. Evaluating $\min(1,t^2/4)(24+t^2)/t^2$ on $0<t\le2$ and $t\ge2$ gives at most $7$. Consequently $(x-y)^2/(1-z_\nu)\le7\omega^2$. The other summand in $\eta_\nu$ is bounded by $2\omega^2$. At coincidence $z_\nu=1$ one has $x=y$, $L=x(A+B)$ and $E_0=\|A+B\|_2^2$, so one can take $\eta_\nu=x^2$ directly. Thus $\eta_\nu\le(11/2)\omega^2$ in both cases.
+
+When $\eta_\nu<1$, the centered part is $A+B-L$ and its energy is $E_c=E_0-\|L\|_2^2$. The selected block has norm at most $(\sqrt{3/2}+\sqrt{\eta_\nu})\sqrt{E_0}$ by Lemma 735.2. The full paired energy is $\|M\|_2^2+E_c$ with $M=C+L$. Project the endpoint to the selected block and apply weighted Cauchy–Schwarz to bound its squared norm by
+$$
+\left(1+\frac{(\sqrt{3/2}+\sqrt{\eta_\nu})^2}{1-\eta_\nu}\right)(\|M\|_2^2+E_c).
+$$
+This also holds if $E_c=0$, which forces $E_0=0$. Sum the two selected block estimates and use the supported physical integral of Continuation I Theorem 90.1. This gives $\|D_0\|_2^2\le K_{\rm col}\Delta$ with $K_{\rm col}$ the maximum of the two displayed coefficients. The earlier endpoint bound gives $\|D_1\|_2^2\le K_0\Delta$ with $K_0=2+1/\sqrt2$. Hence Lemma 735.1 gives
+$$
+e\le2\left(\sqrt{p_0K_{\rm col}}+\sqrt{p_1K_0}\right)\sqrt\Delta .
+$$
+When both smaller eigenvalues tend to zero, $x,y\to0$, $K_{\rm col}\to5/2$ and the second summand vanishes.
+
+For the uniform statement, if $\omega\le1/40$, then $\eta_\nu\le11/3200$ and $\sqrt{\eta_\nu}\le3/50$. With $\sqrt{3/2}\le49/40$, rational substitution gives $K_{\rm col}\le(1631/1000)^2$. Also $k(16\log2)=16\cdot256\log2/65535>1/40$ by $\log2>1/2$, so $p_1<1/65536$. Since $K_0<4$, the estimate gives $e^2\le4(1631/1000+1/128)^2\Delta$. This factor is smaller than $8+2\sqrt2-3/40$, using $\sqrt2>707/500$. If $\omega>1/40$, use Theorem 727.1 with $\epsilon=1/40$, giving coefficient at most $\max(32/3,8+2\sqrt2-3/40)=8+2\sqrt2-3/40$. If one retained marginal has rank one, the supported rank-one source bound gives $e^2\le8\Delta$, since a rank-one reference also forces a rank-one source. At zero loss the supported endpoint bound gives $e=0$. $\square$
+
