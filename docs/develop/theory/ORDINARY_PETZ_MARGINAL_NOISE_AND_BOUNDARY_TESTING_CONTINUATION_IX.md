@@ -2084,3 +2084,197 @@ compression remain open. The sharp constant in §715 concerns the
 pinched reference root.
 
 ## 追加锚（本行以下为增补区）
+
+## 719. Sharp reference fidelity at a two-sector cut
+
+**Theorem 719.1 (Sharp fidelity with fixed sector mass).** In the
+notation of §§710 and 715, write $\sigma_0=A\oplus B$ and let $b=\operatorname{Tr}B$ be the
+reference tail mass.
+Put $c=\sqrt{1-\kappa^2}$ and $\gamma=1-c$. Then the root fidelity satisfies
+$$
+ F(\sigma,\sigma_0)^2\ge 1-2\gamma b(1-b).
+\tag{719.1}
+$$
+For every $0<b<1$ and $0\le\kappa\le1$, scalar sectors
+attain equality. Consequently $F(\sigma,\sigma_0)\ge1-\gamma\min(b,1-b)$.
+Its coefficient of $\min(b,1-b)$ is sharp at fixed $\kappa$ as this mass
+tends to zero.
+
+Proof. On the two block supports write the off-diagonal block as
+$A^{1/2}H B^{1/2}$ with $\|H\|=\kappa$. Positivity gives
+$\kappa\le1$, and the case $\kappa=0$ has $\sigma=\sigma_0$. Otherwise
+dilate $H/\kappa$ to a unitary from the tail space plus a copy of the
+head space to the head space plus a copy of the tail space. One such
+unitary has block rows
+$$
+ \bigl[H/\kappa,\ (I-HH^*/\kappa^2)^{1/2}\bigr],
+ \qquad
+ \bigl[(I-H^*H/\kappa^2)^{1/2},\ -H^*/\kappa\bigr].
+$$
+The defect operators intertwine with $H$ by functional calculus, so
+both products with its adjoint are identities. Pad $A,B$ by zeros
+on the added directions. The dilation preserves the off-diagonal
+block between their supports and adds no density on the padding.
+After identifying the two padded spaces by that unitary, the states
+become
+$$
+ \sigma=\sqrt{\sigma_0}\left(
+    \begin{pmatrix}1&\kappa\\\kappa&1\end{pmatrix}\otimes I
+    \right)\sqrt{\sigma_0}.
+$$
+These isometric embeddings and common changes of basis preserve
+fidelity. Define $S=\sqrt{\left(\begin{smallmatrix}1&\kappa\\
+\kappa&1\end{smallmatrix}\right)}$, with diagonal $u$ and off-diagonal
+$v$, where $u^2=(1+c)/2$, $v^2=(1-c)/2$ and $2uv=\kappa$. The
+factors $V=\sqrt{\sigma_0}(S\otimes I)$ and $V_0=\sqrt{\sigma_0}$
+are purifications of the respective densities. The fidelity is
+$\|V_0^*V\|_1$, by the unitary variational formula for the trace norm.
+Restrict its unitaries to sector unitaries tensored with the
+identity on the padded block space. This gives
+$$
+ F(\sigma,\sigma_0)
+   \ge\|\operatorname{diag}(1-b,b)S\|_1 .
+$$
+For a two-by-two matrix $X$ the square of this norm is
+$\operatorname{Tr}XX^*+2|\det X|$. Here it is
+$(1-b)^2+b^2+2cb(1-b)$. Scalar blocks give equality, since there
+is no remaining internal block space. If $b=0$ or $1$ positivity
+forces zero coherence. Next take $m=\min(b,1-b)$. The difference
+$1-2\gamma m(1-m)-(1-\gamma m)^2=\gamma(2-\gamma)m^2$
+is nonnegative. Expansion of the attained lower bound at $m=0$
+gives $1-\gamma m+O(m^2)$.
+
+## 720. Mass-weighted comparison of the actual ordinary returns
+
+**Theorem 720.1 (Coherent reference and return bounds with a small sector).**
+Let $m=\min(b,1-b)$, $R=\sqrt{\sigma_0}$, $D=\Pi\sqrt{\sigma}$,
+$Z=R-D$, and $W=(Q^{-1/2}PQ^{-1/2})\otimes I$, with $M=\|W\|$.
+The actual returns $Y=\sqrt{\sigma}W\sqrt{\sigma}$ and $Y_0=RWR$ obey
+$$
+ \begin{aligned}
+ \|\sqrt{\sigma}-R\|_2^2
+    &\le \min(\kappa^2,4\gamma m),\\
+ \|\Pi Y-Y_0\|_1
+    &\le \min(2,4\gamma\sqrt{M\min(1,2m)}),\\
+ F(Y,Y_0)
+    &\ge \bigl(1-\tfrac{M}{2}\min(\kappa^2,4\gamma m)\bigr)_+ .
+ \end{aligned}
+\tag{720.1}
+$$
+For the decoder of Theorem 717.1 this gives reference error at most
+$\sqrt{1-(1-2\gamma b(1-b))^N}$ on $N$ copies. In its two benchmark
+bounds one can replace $M\kappa^2$ by $M\min(\kappa^2,4\gamma m)$.
+The bound on diagonal drift can be used in the signed preservation
+test of Theorem 716.1.
+
+Proof. Write the off-diagonal block of $\sqrt{\sigma}$ as $L$.
+The identity $(\sqrt\sigma)^2=\sigma$ gives
+$R_h^2-D_h^2=LL^*$ and $R_t^2-D_t^2=L^*L$.
+Let $q=\|L\|_2^2$, which is the trace of either identity.
+By Lemma 715.1, $D_i\ge cR_i$, so eigenvalue monotonicity gives
+$q\le\kappa^2\operatorname{Tr}R_i^2$ in each sector. Also
+$$
+ q=\operatorname{Tr}(R_i+D_i)Z_i
+     \ge(1+c)\operatorname{Tr}R_iZ_i .
+$$
+It follows that
+$\|\sqrt{\sigma}-R\|_2^2=2\sum_i\operatorname{Tr}R_iZ_i
+\le 4\gamma m$. The bound $\kappa^2$ is (711.3), which holds
+also at $\kappa=1$ by the same Sylvester computation with
+nonnegative left eigenvalues and supported positive right
+eigenvalues. Since $0\le Z\le\gamma R$,
+$\operatorname{Tr}Z^2\le\gamma\operatorname{Tr}RZ
+\le2\gamma^2m$. The diagonal-return comparison from Theorem 716.1
+bounds it by $4\|Z\sqrt W\|_2$. For the last line use the common
+purifications $\sqrt{\sigma}\sqrt W,R\sqrt W$ and the first line.
+Replace the one-copy fidelity lower bounds in Theorem 717.1 and
+use tensor multiplicativity.
+
+## 721. Vanishing recovered mass with nonvanishing collective error
+
+**Proposition 721.1 (A coherent two-qubit comparison at the critical loss).**
+Let $x=|0,h\rangle$, $y=|1,t\rangle$, $z=|0,t\rangle$ and
+$w=|1,h\rangle$. Take $\rho=|x\rangle\langle x|$. On $x,y$ let
+the reference be $\epsilon\left(\begin{smallmatrix}1&\kappa\\
+\kappa&1\end{smallmatrix}\right)$ and on $z,w$ give it respective
+weights $\epsilon d$ and $1-(2+d)\epsilon$. Assume
+$0<\kappa<1$, $d\ge0$, and $0<\epsilon<1/(2+d)$.
+Use the physical environmental erasure of the $h,t$ coherence,
+keeping the $h$ sector and replacing the one-dimensional $t$
+sector by the flag. Up to that identification it is the
+pinching $C=\Pi$. With the same $u,v,c$ as in Theorem 719.1,
+the losses and ordinary returns are
+$$
+ \begin{gathered}
+ \Delta=\log(1+d)-\log c,\qquad \Delta_C=\log(1+d),\qquad
+ r=\frac d{1+d},\\
+ Y=(1-r)|u x+v y\rangle\langle u x+v y|+r|z\rangle\langle z|,
+ \qquad
+ Y_C=Y_0=(1-r)|x\rangle\langle x|+r|z\rangle\langle z| .
+ \end{gathered}
+\tag{721.1}
+$$
+In particular a bound on the coherent benchmark drift that vanishes
+at $r=0$ for fixed positive $\kappa$ fails. The reference is faithful
+for $d>0$.
+
+Let $\kappa\to0$, $d=o(\kappa^2)$, $\epsilon\to0$, and choose positive
+integers $N$ with $N\Delta\to\lambda\in(0,\infty)$. Then $Nr\to0$ and
+both the retained reference eigenvalue $Q_{00}$ and the reference
+tail mass tend to zero. In the three-label experiment
+$(\rho,\sigma,Y)$ versus $(C\rho,C\sigma,Y_C)$, the optimum reverse
+half-trace error over all common joint channels on $N$ copies
+converges to
+$$
+ \tfrac12\sqrt{1-e^{-\lambda/2}} .
+\tag{721.2}
+$$
+For the specified physical forward encoder $C^{\otimes N}$ the
+benchmark error tends to $1-e^{-\lambda/2}$. In this family the
+ordinary score tends to two.
+
+Proof. The retained marginals are $P=|0\rangle\langle0|$ and
+$Q=\operatorname{diag}(\epsilon(1+d),1-\epsilon(1+d))$.
+On $x,y$ the reference square root is $\sqrt{\epsilon}S$.
+Applying the likelihood weight $1/[\epsilon(1+d)]$ on the $0$
+retained coordinate gives (721.1). The $x$ diagonal of the
+reference logarithm is $\log\epsilon+\log c$. Direct
+evaluation gives both losses. The tail reference mass is
+$\epsilon(1+d)$. This proves the stated marginal degeneration.
+
+Write $D_N(A,B)=\tfrac12\|A^{\otimes N}-B^{\otimes N}\|_1$.
+The source and compressed benchmark have distance
+$D_N(C\rho,Y_C)=1-(1-r)^N\le Nr$. The true pure component
+$|ux+vy\rangle\langle ux+vy|$ and $\rho$ have distance
+$\sqrt{1-(1-v^2)^N}$. Replacing this pure component by the mixture
+$Y$ costs at most $Nr$, by the tensor triangle bound. Under the
+specified scaling $v^2/\Delta\to1/2$ and $Nr\to0$.
+Contractivity and the triangle inequality therefore give a lower
+bound on the optimal reverse error
+$(D_N(\rho,Y)-D_N(C\rho,Y_C))/2$, tending to (721.2).
+
+For the upper bound measure the all-$x$ projector on the compressed
+copies. On this event prepare the midpoint of $\rho^{\otimes N}$
+and $Y^{\otimes N}$, and on the complement prepare
+$\sigma^{\otimes N}$. This is one channel for all three labels.
+Its source error is $D_N(\rho,Y)/2$. The benchmark error is at
+most this plus $Nr$ and the reference error is at most
+$\epsilon^N$. The upper limit agrees with the lower one. For the
+forward error, $C Y$ has a $y$ component of mass $(1-r)v^2$.
+Both $CY$ and $Y_C$ are diagonal. Their tensor experiments differ
+from the case $r=0$ by a total error at most $2Nr$. In that case
+the event of any $y$ gives the exact error $1-(1-v^2)^N$.
+Finally $|\tfrac12\|\rho-Y\|_1-v|\le r$, so the score tends to
+$4v^2/\Delta\to2$.
+
+## 722. Source and limits of the coherent mass comparison
+
+The sharp fidelity estimate uses the unitary dilation of a supported
+off-diagonal contraction and the trace norm of its two-sector
+purification. Sections 720–721 apply the same physical cut and actual
+ordinary return as §§710–717. The collective example allows $r=0$
+or strictly positive $r=o(\Delta)$ while retaining the positive
+limit (721.2). The strict above-six problem still asks for a
+dimension-uniform construction in that score class.
+
+## 追加锚（本行以下为增补区）
