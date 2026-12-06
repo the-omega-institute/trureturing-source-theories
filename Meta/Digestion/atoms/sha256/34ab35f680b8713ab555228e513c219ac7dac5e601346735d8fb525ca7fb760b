@@ -1,0 +1,57 @@
+## 82. The full Schur spectrum and finite-cutoff interlacing
+
+Let $\lambda_j(K_L)$ be the positive eigenvalues in decreasing order,
+counting multiplicity. Section 75 proves that $K_L$ is positive,
+compact and injective on the infinite-dimensional physical space
+$Y$, so there are infinitely many such eigenvalues.
+
+**Theorem 82.1.** There are fixed $C_1,c_1>0$ such that
+$$
+\lambda_j(K_L)\le C_1\exp(-c_1j^{1/d})
+ \qquad(j\ge1,\ L\ge0).
+\tag{82.1}
+$$
+With $q_L=\dim\operatorname{ran}P_L^w-1$, one also has
+$$
+\lambda_{j+q_L}(K_0)\le\lambda_j(K_L)\le\lambda_j(K_0)
+ \qquad(j\ge1,\ L\ge0).
+\tag{82.2}
+$$
+
+*Proof.* Cover $\overline N$ by $J$ sufficiently small fixed chart
+cubes from Lemma 79.1. Take a disjoint measurable partition of $N$
+subordinate to this cover. On each piece replace $bAh_f$ by its
+total-degree-$k$ Taylor polynomial in that chart, and apply $Q_N$
+to the resulting piecewise polynomial. This defines a linear map
+$R_{k,L}:H_w\to Y$ of rank at most $JP'_k$. Equations (79.2),
+(79.4) and the same Taylor tail estimate as in (80.3) give
+$$
+\|T_L^*-R_{k,L}\|_{H_w\to Y}\le Ce^{-ck},\qquad
+s_{JP'_k+1}(T_L^*)\le Ce^{-ck}.
+\tag{82.3}
+$$
+The second statement is the singular-value variational principle.
+The partition need only be measurable, because approximation is in
+physical $L^2(N)$; applying $Q_N$ cannot increase rank or error.
+Since $P'_k=\binom{k+d}{d}=O(k^d)$, monotonicity of singular values
+gives $s_j(T_L^*)\le C\exp(-cj^{1/d})$ for large $j$.
+The remaining finitely many indices are covered by
+$\|T_L\|\le\|\mathcal B\|$, uniformly in $L$.
+The nonzero singular values of $T_L^*$ and $T_L$ agree, and their
+squares are the eigenvalues of $K_L$. This proves (82.1).
+
+The weighted harmonic spaces are nested. Therefore $P_L^w-P_0^w$
+is an orthogonal projection of rank $q_L$, and
+$$
+K_0-K_L=\mathcal B^*(P_L^w-P_0^w)\mathcal B\ge0,
+\qquad \operatorname{rank}(K_0-K_L)\le q_L.
+\tag{82.4}
+$$
+Positive order gives the upper inequality of (82.2). Intersect the
+span of the first $j+q_L$ eigenvectors of $K_0$ with the kernel of
+$K_0-K_L$. The intersection has dimension at least $j$. Every unit
+vector in it has $K_L$ Rayleigh quotient equal to its $K_0$ quotient
+and at least $\lambda_{j+q_L}(K_0)$. The max-min principle proves
+the lower inequality. No lower exponential spectral rate is assumed.
+∎
+

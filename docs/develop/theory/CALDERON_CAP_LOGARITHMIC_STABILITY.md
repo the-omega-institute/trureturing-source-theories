@@ -3803,3 +3803,331 @@ arbitrary-detuning existence results are unchanged. No nonlinear
 finite-amplitude or nonlinear likelihood theorem is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 79. Reversed analytic rows in the fixed ground mixed channel
+
+Keep exactly the fixed admissible physical instance (70.1), the spaces
+$X,Y$, the multiplier $A$, the physical measures and Sobolev norms of
+(70.2)–(70.3), and the fixed source window $w$ of §73. In particular,
+$n\ge3$, $d=n-1$, $\Lambda=\lambda_1(B_R)$,
+$\Lambda>\max\{\lambda_0,-\kappa,0\}$, and $\lambda_0=0$ is allowed.
+Write
+$$
+H_w=L^2(\{w>0\},w\,dS),\qquad
+\mathcal B g=bA(E_Ng),\qquad
+T_L=(I-P_L^w)\mathcal B,\qquad K_L=T_L^*T_L,
+\tag{79.1}
+$$
+as in §§71,75. Here $E_N$ is zero extension, and $P_L^w$ projects
+onto all harmonics through degree $L$, including the constant. All
+spaces and coefficients below are real. Constants may depend on this
+fixed instance and window, and constants with a Sobolev subscript may
+also depend on that order. The constants in the exponential estimates
+are independent of $L$, the moment index $k$, and the finite family
+size $m$.
+
+For $f\in H_w$, extend
+$h_f=w(I-P_L^w)f$ by zero off $\{w>0\}$. Then
+$$
+h_f\in X,\qquad
+\|h_f\|_{L^2(\Sigma)}\le\|w\|_\infty^{1/2}\|f\|_w,
+\qquad T_L^*f=bQ_N((Ah_f)|_N).
+\tag{79.2}
+$$
+Indeed, orthogonality to the constant gives $\int_\Sigma h_f\,dS=0$,
+and the norm bound uses (73.1) and orthogonal projection contraction.
+Selfadjointness in (71.2) gives, for $g\in Y$,
+$$
+\langle T_Lg,f\rangle_w
+ =b\int_Ng(Ah_f)\,dS.
+\tag{79.3}
+$$
+
+**Lemma 79.1 (uniform reversed analytic rows).** There is a fixed
+finite collection of analytic boundary charts covering $\overline N$
+on which, after shrinking their domains once, the functions $bAh_f$
+have common analytic factorial bounds controlled by $C\|f\|_w$,
+uniformly for $L\ge0$. In each such chart the bounds have the form
+$$
+\|\partial^\alpha(bAh_f)\|_{L^\infty}
+ \le C_0 C_1^{|\alpha|}|\alpha|!\,\|f\|_w.
+\tag{79.4}
+$$
+
+*Proof.* This is the separated-collar argument of §71 with the roles
+of the two separated boundary regions reversed. For any mean-zero
+$h\in L^2(\Sigma)$ supported in $\operatorname{supp}w$, put
+$z=E_\kappa h$ and $u=S_\Lambda[z\phi]$. The fixed positive gap gives
+$\|z\|_{L^2(B_R)}\le C\|h\|_2$, and the reduced resolvent gives
+$\|u\|_{H^2(B_R)}\le C\|h\|_2$. On a fixed collar of $\overline N$
+separated from $\operatorname{supp}w$, $z$ solves its analytic
+homogeneous elliptic equation with zero Dirichlet trace. Its local
+analytic boundary norms are therefore controlled by $C\|h\|_2$.
+Moreover,
+$$
+(-\Delta-\Lambda)u=(I-\Pi_\Lambda)(z\phi),\qquad u|_\Sigma=0.
+$$
+The product $z\phi$ has the same local analytic control. The finite
+projection term is analytic with coefficients bounded by $C\|h\|_2$;
+in this mean-zero ground case it vanishes by angular averaging.
+The inhomogeneous analytic Dirichlet estimate on smaller collars
+therefore bounds the actual normal trace $-b\partial_\nu u=bAh$.
+A finite cover yields common constants. Applying (79.2) proves
+(79.4), with no $L$-dependent coefficient estimate for $P_L^w$ needed.
+Only the $L^2$ norm of $h_f$ enters; analyticity of $w$ is not required.
+∎
+
+## 80. Many physical probes with exponentially small Schur Gramian
+
+**Theorem 80.1.** There are fixed $c,C>0$ and a coordinate cube
+$V\Subset N^\circ$ such that, for every integer $k\ge1$, there is a
+subspace $G_k\subset C_c^\infty(V;\mathbb R)\cap Y$ with
+$\dim G_k\ge P'_k:=\binom{k+d}{d}$ and
+$$
+\begin{aligned}
+\|E_Ng\|_{H^s(\Sigma)}&\le C_s k^s\|g\|_{L^2(N)}
+                  &&(s\ge0),\\
+\|T_Lg\|_w&\le Ce^{-ck}\|g\|_{L^2(N)}
+                  &&(L\ge0)
+\end{aligned}
+\qquad(g\in G_k).
+\tag{80.1}
+$$
+The space $G_k$ is independent of $L$. For every physical orthonormal
+family $g_1,\ldots,g_m$ in $G_k$, $1\le m\le\dim G_k$, the actual
+matrix (74.1) satisfies
+$$
+0<K_{L,m}\le C^2e^{-2ck}I_m\qquad(L\ge0).
+\tag{80.2}
+$$
+
+*Proof.* Choose $V$ sufficiently small in one chart of Lemma 79.1,
+and write $y$ for its coordinates, centered at the cube center.
+The total-degree-$k$ Taylor polynomial $\mathcal T_{k,L}f$ of $bAh_f$
+satisfies
+$$
+\sup_V|bAh_f-\mathcal T_{k,L}f|
+ \le Ce^{-ck}\|f\|_w.
+\tag{80.3}
+$$
+For completeness, (79.4) bounds a Taylor coefficient of multiindex
+$\alpha$ by $C C_1^{|\alpha|}|\alpha|!/\alpha!$. Shrinking the cube
+so that $dC_1\max_i|y_i|<\theta<1$ makes the summed homogeneous
+terms and their tail geometric. This accounts for all multiindices
+and proves a common remainder, rather than merely pointwise
+analyticity.
+
+Place $2P'_k$ disjoint translated smooth bumps of coordinate scale
+$a/k$ inside $V$, with a fixed sufficiently small $a>0$. This is
+possible because $P'_k=O(k^d)$, with a bound valid for all $k\ge1$.
+Normalize each bump in physical $L^2(dS)$ and let $F_k$ be their
+$2P'_k$-dimensional orthonormal span. The smooth chart density is
+bounded above and below on this fixed cube. Rescaling and disjoint
+supports consequently give, for every integer $j\ge0$,
+$$
+\|E_Ng\|_{H^j(\Sigma)}\le C_jk^j\|g\|_2\qquad(g\in F_k).
+$$
+Local derivative norms are equivalent to the physical spectral norms
+(70.3). Interpolation of those spectral norms between order zero and
+an integer $j\ge s$ proves the bound for every real $s\ge0$.
+All zero extensions are smooth because $V\Subset N^\circ$.
+
+Define $G_k$ by the $P'_k$ real constraints
+$$
+\int_Ng(y)y^\alpha\,dS(y)=0\qquad(|\alpha|\le k)
+\tag{80.4}
+$$
+inside $F_k$. Rank-nullity gives $\dim G_k\ge2P'_k-P'_k=P'_k$;
+independence of the constraints is not needed. The constant equation
+gives the exact physical mean zero. In particular, the chart density
+has not been omitted from the moment conditions.
+
+The pairing of $g\in G_k$ with $\mathcal T_{k,L}f$ vanishes.
+Equations (79.3), (80.3) and Cauchy–Schwarz on the fixed $V$ give
+$$
+|\langle T_Lg,f\rangle_w|
+ \le Ce^{-ck}\|g\|_2\|f\|_w.
+$$
+Duality proves (80.1), with the fixed physical volume factor absorbed
+into $C$. Applying this to $\sum_j a_jg_j$ gives the matrix upper
+bound (80.2). Its strict positivity is precisely Theorem 74.1, whose
+physical obstruction removal is retained. ∎
+
+## 81. Exact weighted costs and a quantified probe Sobolev budget
+
+Fix $L,k$ and a family from Theorem 80.1. Use $S_L,h_0,d_j$ and
+$\beta_j=d_j^TS_L^{-1}u$ exactly as in §§73–74. Given $u_0=0$ and
+$z\in\mathbb R^m$, minimize over sources $h=wf$, $f\in H_w$, extended
+by zero off $\{w>0\}$, with the moments and readings in (74.4).
+Then the exact identity of (74.5) and (80.2) give
+$$
+\begin{aligned}
+\min_h\int_{w>0}\frac{|h|^2}{w}\,dS
+ &=u^TS_L^{-1}u+(z-\beta)^TK_{L,m}^{-1}(z-\beta)\\
+ &\ge u^TS_L^{-1}u+C^{-2}e^{2ck}|z-\beta|^2.
+\tag{81.1}
+\end{aligned}
+$$
+Indeed, positive matrix order gives
+$K_{L,m}^{-1}\ge C^{-2}e^{2ck}I_m$. The minimum is attained by the
+real smooth fixed-window source (74.3), so it is also the minimum
+over smooth feasible sources in this weighted class. This is a lower
+bound on the specified weighted window energy. The minimization
+does not allow an additional source outside $\{w>0\}$ whose cost
+would be absent from the integral, and it does not give an
+unweighted physical $L^2$ source-norm lower bound.
+
+In particular, $u=0$ makes $\beta=0$, and any $|z|=1$ costs at
+least $C^{-2}e^{2ck}$. Conversely, if all source moments through $L$
+vanish and this weighted energy is at most $E$, then the vector of
+these actual centered residue readings satisfies
+$$
+\big\|(\langle Ch,g_j\rangle)_{j=1}^m\big\|_2
+ \le Ce^{-ck}\sqrt E.
+\tag{81.2}
+$$
+To see this directly, $f=h/w$ is orthogonal to the harmonic space
+through $L$ in $H_w$. For every unit $a\in\mathbb R^m$, pair $f$
+with $T_L(\sum_j a_jg_j)$ and use (80.1). Taking the supremum over
+$a$ gives (81.2), without an extra factor depending on $m$.
+
+For every fixed $s>0$ and all sufficiently large $M$,
+$$
+\inf_{\substack{g\in C_c^\infty(V;\mathbb R)\cap Y\\
+ \|g\|_2=1,\ \|E_Ng\|_{H^s(\Sigma)}\le M}}
+ \langle K_Lg,g\rangle_Y
+ \le C'_s\exp(-c'_s M^{1/s})\qquad(L\ge0).
+\tag{81.3}
+$$
+Here $M$ is a budget for the second probe factor. It is distinct from
+the source truth budget in §77. Choose
+$k=\lfloor(M/C_s)^{1/s}\rfloor\ge1$ and a unit vector in $G_k$.
+Then (80.1) proves admissibility and the estimate, absorbing the
+floor into fixed constants. This quantifies the obstruction (76.2)
+using smooth physical probes with controlled Sobolev norm.
+
+Any proposed matching positive lower bound must specify its dependence
+on $L$. The harmonic spaces are dense in $H_w$, so $P_L^w\to I$
+strongly and $\|T_Lg\|_w\to0$ for each fixed $g\in Y$. In fact
+$\mathcal B$ is compact by the analytic row bounds, and therefore
+$\|T_L\|\to0$. Thus no positive lower bound uniform over all $L$
+can hold at a fixed nonempty probe Sobolev budget. Matching estimates
+for fixed $L$, or with quantified joint dependence on $L$ and that
+budget, are not supplied here.
+
+## 82. The full Schur spectrum and finite-cutoff interlacing
+
+Let $\lambda_j(K_L)$ be the positive eigenvalues in decreasing order,
+counting multiplicity. Section 75 proves that $K_L$ is positive,
+compact and injective on the infinite-dimensional physical space
+$Y$, so there are infinitely many such eigenvalues.
+
+**Theorem 82.1.** There are fixed $C_1,c_1>0$ such that
+$$
+\lambda_j(K_L)\le C_1\exp(-c_1j^{1/d})
+ \qquad(j\ge1,\ L\ge0).
+\tag{82.1}
+$$
+With $q_L=\dim\operatorname{ran}P_L^w-1$, one also has
+$$
+\lambda_{j+q_L}(K_0)\le\lambda_j(K_L)\le\lambda_j(K_0)
+ \qquad(j\ge1,\ L\ge0).
+\tag{82.2}
+$$
+
+*Proof.* Cover $\overline N$ by $J$ sufficiently small fixed chart
+cubes from Lemma 79.1. Take a disjoint measurable partition of $N$
+subordinate to this cover. On each piece replace $bAh_f$ by its
+total-degree-$k$ Taylor polynomial in that chart, and apply $Q_N$
+to the resulting piecewise polynomial. This defines a linear map
+$R_{k,L}:H_w\to Y$ of rank at most $JP'_k$. Equations (79.2),
+(79.4) and the same Taylor tail estimate as in (80.3) give
+$$
+\|T_L^*-R_{k,L}\|_{H_w\to Y}\le Ce^{-ck},\qquad
+s_{JP'_k+1}(T_L^*)\le Ce^{-ck}.
+\tag{82.3}
+$$
+The second statement is the singular-value variational principle.
+The partition need only be measurable, because approximation is in
+physical $L^2(N)$; applying $Q_N$ cannot increase rank or error.
+Since $P'_k=\binom{k+d}{d}=O(k^d)$, monotonicity of singular values
+gives $s_j(T_L^*)\le C\exp(-cj^{1/d})$ for large $j$.
+The remaining finitely many indices are covered by
+$\|T_L\|\le\|\mathcal B\|$, uniformly in $L$.
+The nonzero singular values of $T_L^*$ and $T_L$ agree, and their
+squares are the eigenvalues of $K_L$. This proves (82.1).
+
+The weighted harmonic spaces are nested. Therefore $P_L^w-P_0^w$
+is an orthogonal projection of rank $q_L$, and
+$$
+K_0-K_L=\mathcal B^*(P_L^w-P_0^w)\mathcal B\ge0,
+\qquad \operatorname{rank}(K_0-K_L)\le q_L.
+\tag{82.4}
+$$
+Positive order gives the upper inequality of (82.2). Intersect the
+span of the first $j+q_L$ eigenvectors of $K_0$ with the kernel of
+$K_0-K_L$. The intersection has dimension at least $j$. Every unit
+vector in it has $K_L$ Rayleigh quotient equal to its $K_0$ quotient
+and at least $\lambda_{j+q_L}(K_0)$. The max-min principle proves
+the lower inequality. No lower exponential spectral rate is assumed.
+∎
+
+## 83. Prior coverage, source attribution, and the precise boundary
+
+Section 57 already provides the forward source-row analytic moment
+method and its physical Sobolev bounds. Sections 74–75 already prove
+strict Gram positivity, the exact weighted minimum-energy formula,
+compactness and injectivity of $K_L$. Section 76 already excludes
+arbitrary-probe conditioning bounded below solely by $L,m$.
+Those mechanisms and conclusions are reused. The additional results
+here are the reversed, $L$-uniform analytic estimate, the simultaneous
+probe spaces of dimension at least $\binom{k+d}{d}$, their quantitative
+Gram and weighted-cost bounds under a growing probe Sobolev budget,
+and the full Schur spectral upper rate with the cutoff interlacing.
+
+The source is the round-eight manuscript
+`crossdomain-dec06-round8/calderon/proof.txt`, supplied to this audit
+as `../calderon/proof.txt`, dated 2026-12-06, SHA256
+`b6cee71088b7b811cf580d6b13436a0af8aa3596f93b49fd04deee06eea7100f`.
+Its construction and mathematical claims are credited to that source.
+The present independent Codex audit checked the reversed actual normal
+trace, all $L$-uniform constants, the moment-nullspace count and
+physical Sobolev estimates, matrix inversion and the exact minimization
+domain, the singular-value index count, and the interlacing argument.
+The packaging makes the fixed-window energy domain explicit and
+qualifies the possible matching lower bounds by their dependence on
+$L$. No substantive gap was found in these stated fixed-window
+conclusions relative to the pinned analytic inputs.
+
+The exact Theory input is
+`docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md` at
+`4a3f1f5480b61f40770372ee1027321aa82c5a7e`, whole-file SHA256
+`31f6df5253752d0d7991ed4da356ce267873bd1957d13576e1a1ae432e1b406a`.
+Its newest preceding numbered section is §78. The checked file agrees
+byte for byte with that exact revision. In main at exact commit
+`0da862f062a83cd7423caea6c1e6420b45310b97`, the comparison read
+`D5/S3/Observer/Dynamics/ControllabilityGramianReachableRange.lean`,
+`D5/S3/Observer/Hilbert/FiniteMoorePenroseInverse.lean`,
+`D5/S3/Observer/Hilbert/FiniteSynthesisGramDistance.lean`, and
+`D5/S3/Observer/LinearMemory/HankelGramianSingularValues.lean`.
+They supply general Gram, range, projection and singular-value
+mechanisms, rather than the physical analytic estimates above. The
+finite Moore–Penrose file retains its Kitware/upstream authorship
+and proof-source attribution chain; no new ownership of those general
+mechanisms is claimed. Comparison with the pinned Theory and these
+main results found no preceding statement of the additional
+quantitative physical conclusions. This is a mathematical prose audit,
+without a Lean/kernel-verification or external-priority claim.
+
+Every unit $g_j$ above is still used through the original physical
+product $f_D\otimes g_j$ of §77. The readings in (81.1)–(81.2) are
+their centered mixed-residue coefficients; the finite-$t$ raw
+measurements retain the remainder and absolute-noise convention of
+(77.1)–(77.2). Sources entering a fixed physical truth ball must still
+be scaled as in §77. Neither the spectral upper estimate nor the
+weighted energy lower bound proves the physical (SC), a logarithmic
+inverse upper estimate, an inverse-weight upper bound, or uniform
+exponential sufficient detuning. Matching spectral lower rates and
+useful quantitative conditioning for a specified growing family remain
+unproved. No nonlinear finite-amplitude conclusion or resolution of
+the unrestricted DKN question is asserted.

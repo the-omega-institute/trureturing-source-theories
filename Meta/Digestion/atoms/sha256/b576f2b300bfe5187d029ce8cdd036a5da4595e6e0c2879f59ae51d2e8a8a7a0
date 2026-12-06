@@ -1,0 +1,59 @@
+## 83. Prior coverage, source attribution, and the precise boundary
+
+Section 57 already provides the forward source-row analytic moment
+method and its physical Sobolev bounds. Sections 74–75 already prove
+strict Gram positivity, the exact weighted minimum-energy formula,
+compactness and injectivity of $K_L$. Section 76 already excludes
+arbitrary-probe conditioning bounded below solely by $L,m$.
+Those mechanisms and conclusions are reused. The additional results
+here are the reversed, $L$-uniform analytic estimate, the simultaneous
+probe spaces of dimension at least $\binom{k+d}{d}$, their quantitative
+Gram and weighted-cost bounds under a growing probe Sobolev budget,
+and the full Schur spectral upper rate with the cutoff interlacing.
+
+The source is the round-eight manuscript
+`crossdomain-dec06-round8/calderon/proof.txt`, supplied to this audit
+as `../calderon/proof.txt`, dated 2026-12-06, SHA256
+`b6cee71088b7b811cf580d6b13436a0af8aa3596f93b49fd04deee06eea7100f`.
+Its construction and mathematical claims are credited to that source.
+The present independent Codex audit checked the reversed actual normal
+trace, all $L$-uniform constants, the moment-nullspace count and
+physical Sobolev estimates, matrix inversion and the exact minimization
+domain, the singular-value index count, and the interlacing argument.
+The packaging makes the fixed-window energy domain explicit and
+qualifies the possible matching lower bounds by their dependence on
+$L$. No substantive gap was found in these stated fixed-window
+conclusions relative to the pinned analytic inputs.
+
+The exact Theory input is
+`docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md` at
+`4a3f1f5480b61f40770372ee1027321aa82c5a7e`, whole-file SHA256
+`31f6df5253752d0d7991ed4da356ce267873bd1957d13576e1a1ae432e1b406a`.
+Its newest preceding numbered section is §78. The checked file agrees
+byte for byte with that exact revision. In main at exact commit
+`0da862f062a83cd7423caea6c1e6420b45310b97`, the comparison read
+`D5/S3/Observer/Dynamics/ControllabilityGramianReachableRange.lean`,
+`D5/S3/Observer/Hilbert/FiniteMoorePenroseInverse.lean`,
+`D5/S3/Observer/Hilbert/FiniteSynthesisGramDistance.lean`, and
+`D5/S3/Observer/LinearMemory/HankelGramianSingularValues.lean`.
+They supply general Gram, range, projection and singular-value
+mechanisms, rather than the physical analytic estimates above. The
+finite Moore–Penrose file retains its Kitware/upstream authorship
+and proof-source attribution chain; no new ownership of those general
+mechanisms is claimed. Comparison with the pinned Theory and these
+main results found no preceding statement of the additional
+quantitative physical conclusions. This is a mathematical prose audit,
+without a Lean/kernel-verification or external-priority claim.
+
+Every unit $g_j$ above is still used through the original physical
+product $f_D\otimes g_j$ of §77. The readings in (81.1)–(81.2) are
+their centered mixed-residue coefficients; the finite-$t$ raw
+measurements retain the remainder and absolute-noise convention of
+(77.1)–(77.2). Sources entering a fixed physical truth ball must still
+be scaled as in §77. Neither the spectral upper estimate nor the
+weighted energy lower bound proves the physical (SC), a logarithmic
+inverse upper estimate, an inverse-weight upper bound, or uniform
+exponential sufficient detuning. Matching spectral lower rates and
+useful quantitative conditioning for a specified growing family remain
+unproved. No nonlinear finite-amplitude conclusion or resolution of
+the unrestricted DKN question is asserted.
