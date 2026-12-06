@@ -1,0 +1,110 @@
+## 683. Resolvents, affine cancellation, and the finite collapse loss
+
+Fix one block and suppress its index.  Write $A=A_j$, $R=P\otimes A$,
+$T_\tau=Q_\tau^{1/2}\otimes I$, and
+$$
+ E=\begin{pmatrix}U&W\\W^*&0\end{pmatrix},
+ \qquad S_0=T_\tau(I\otimes A)T_\tau,
+ \qquad \sigma'=S_0+T_\tau ET_\tau.
+$$
+The contrast assumption gives $(1/3)I\leq A\leq3I$.  For $z>0$ set
+$$
+ G_z=(I\otimes A+zT_\tau^{-2})^{-1},\qquad V_z=T_\tau^{-1}G_z.
+\tag{683.1}
+$$
+The two retained diagonal blocks of $G_z$ are $(A+z/q_i)^{-1}$, and those of
+$V_z$ are $\sqrt{q_i}(q_iA+z)^{-1}$, with $q_0=1-\tau$, $q_1=\tau$.
+The resolvent Neumann expansion of $(\sigma'+z)^{-1}$ has degree-$k$ term
+$$
+ (-1)^kV_zE(G_zE)^{k-1}V_z.
+\tag{683.2}
+$$
+Since $\|G_z\|\leq(c+z)^{-1}$, $c=1/3$, and $\varepsilon<c/2$, normalized
+Schatten Hölder estimates and
+$$
+ \|V_z\|^2\leq\sum_{i=0}^1{q_i\over(cq_i+z)^2},
+ \qquad \int_0^\infty{dz\over(c+z)^2}={1\over c},
+$$
+give a convergent expansion uniformly in $\tau$.  Consequently
+$$
+ \log\sigma'-\log S_0=\Lambda_\tau(E)-M_\tau(E)+\operatorname{Rem}_\tau(E),
+\tag{683.3}
+$$
+where
+$$
+ \Lambda_\tau(E)=\int_0^\infty V_zEV_z\,dz,qquad
+ M_\tau(E)=\int_0^\infty V_zEG_zEV_z\,dz,
+\tag{683.4}
+$$
+and, with constants independent of $\tau$,
+$$
+ \|\operatorname{Rem}_\tau(E)\|_1\leq C\varepsilon\|E\|_2^2,
+ \qquad
+ \|M_\tau(E)\|_2\leq C\varepsilon\|E\|_2.
+\tag{683.5}
+$$
+The two factors of $E$ in the first estimate are taken in normalized Hilbert--Schmidt
+norm and all remaining factors in operator norm; the second estimate uses one
+Hilbert--Schmidt factor.  This also records why no environmental spectral floor enters
+the constants.
+
+The first variation has
+$$
+ \Lambda_\tau(E)_{00}=L_AU,\qquad \Lambda_\tau(E)_{11}=0,
+$$
+and every off-diagonal map has norm at most
+$$
+ \int_0^\infty {\sqrt{q_0q_1}\,dz\over(cq_0+z)(cq_1+z)}
+ \leq C\delta_\tau.
+\tag{683.6}
+$$
+Tracing against $R$, in an eigenbasis of $A$, gives the exact coefficient
+$$
+ \operatorname{tr}(R\Lambda_\tau(E))
+ =p\operatorname{tr}_A U+2h\kappa_\tau\operatorname{Re}\operatorname{tr}_A W,
+\qquad
+ \kappa_\tau={\sqrt{q_0q_1}(\log q_0-\log q_1)\over q_0-q_1}.
+\tag{683.7}
+$$
+The substitution $z=a_i u$ on each environmental eigenvalue shows that (683.7)
+is independent of the scale and of the eigenvalue of $A$.  The source entropy
+expansion supplies $\operatorname{tr}X$ as its affine term after the retained and
+environmental logarithms cancel.
+
+The cancellation is global and exact.  From (682.2) and (682.4), with no blockwise
+marginal assumption,
+$$
+ \sum_js_j(\operatorname{id}\otimes\operatorname{tr}_j)X_j=0,qquad
+ \sum_js_j\operatorname{tr}_jU_j=0,qquad
+ \sum_js_j\operatorname{tr}_jW_j=0.
+\tag{683.8}
+$$
+Thus the weighted sum of $\operatorname{tr}X_j$, and the weighted sum of the reference
+affine expression
+$$
+ p\operatorname{tr}_{j}U_j+2h\kappa_\tau\operatorname{Re}\operatorname{tr}_{j}W_j,
+\tag{683.9}
+$$
+vanish exactly before division by $\Delta_\tau$.  This is the point at which the
+actual global marginals replace the stronger and unnecessary local marginal equalities.
+
+The $00$ term of $M_\tau$ with two $U$'s is, after rescaling, the usual
+$$
+ J_A(U)=\int_0^\infty(A+z)^{-1}U(A+z)^{-1}U(A+z)^{-1}\,dz.
+$$
+The terms with one $U$ and one $W$ are $O(\delta_\tau\|U\|_2\|W\|_2)$.  The extra
+$00$ term with $W,W^*$ is
+$O(\tau(1+|\log\tau|)\|W\|_2^2)$.  In the $11$ term, substitute $z=q_1u$ and replace
+$(A+q_1u/q_0)^{-1}$ by $A^{-1}$; the difference is bounded by
+$C\min(\tau u,1)$, and its envelope $(c+u)^{-2}$ integrates to
+$O(\tau(1+|\log\tau|))$.  The exact identities
+$$
+ \operatorname{tr}_A(AJ_A(U))={1\over2}\operatorname{tr}_A(UL_AU),
+ \qquad \operatorname{tr}_A(AL_AZ)=\operatorname{tr}_AZ
+\tag{683.10}
+$$
+follow respectively from the homogeneous entropy Hessian and the resolvent trace
+identity.
+The $11$ term with $W^*,W$ is
+$L_A(W^*A^{-1}W)+O(\tau(1+|\log\tau|)\|W\|_2^2)$ in trace norm.
+
