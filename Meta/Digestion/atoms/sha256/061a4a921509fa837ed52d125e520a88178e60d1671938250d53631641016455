@@ -1,0 +1,75 @@
+**Theorem 133.1 (Exact same physical occupation optimum).** Suppose
+the directed graph weights $b_p(i,j)$ of (2) have no negative
+directed cycle, for at least one LP optimum $p$ and selected
+tie order. Then
+
+$$
+V=L\in K
+$$
+
+in the actual fixed-start, free-terminal game. The event word for that $p$ has $W_n=nV+O(1)$, uniformly in $n$. Equality
+and both closed comparisons with any supplied threshold in $K$
+are decidable on this certified class. A finite exact witness
+consists of an optimal LP pair, the phase computations of
+Theorem 132.1, and a no-negative-cycle potential on the Bob graph.
+
+Proof. No negative cycle is equivalent to the existence of
+field potentials $h_i$ with
+
+$$
+b_p(i,j)\ge h_j-h_i.
+$$
+
+This follows from shortest-path difference constraints over
+the ordered field. In particular at every event $a_t$ and
+every off-diagonal transition $(i,j)$, (1)–(2) give
+
+$$
+c_{a_t}(i,j)+E_i(t-1)-E_j(t-1)
+\ge h_j-h_i .
+$$
+
+Here $t$ in $a_t,E_j(t)$ denotes the integer event index.
+For any actual Bob path $i_0=i_*,i_1,\ldots,i_n$, the exact
+telescoping sum is
+
+$$
+\begin{aligned}
+\sum_{t=1}^n(q_{i_t}(a_t)-\mu_{i_t})
+&=\sum_{t=1}^n(E_{i_t}(t)-E_{i_t}(t-1))\\
+&=E_{i_n}(n)+\sum_{t=1}^n
+       (E_{i_{t-1}}(t-1)-E_{i_t}(t-1)).
+\end{aligned}
+$$
+
+The initial term is zero. Diagonal transitions contribute
+zero to the sum on the second line, and also have zero $c$.
+Combining with the actual switching costs and the reward
+discrepancy yields the simultaneous pathwise lower bound
+
+$$
+\operatorname{cost}\ge
+n\left(\sum_a p_ar_a+\min_j\mu_j(p)\right)
+-\|E_r\|_\infty-\max_j\|E_j\|_\infty-\operatorname{osc}(h).
+$$
+
+This applies to every legal offline path at each finite prefix
+and uses its actual costs, including signed costs. Taking the
+minimum and the universal empirical LP upper proves the exact
+value and attainment. The LP, phase computation and shortest
+paths use only finite operations in $K$. To obtain an algorithm
+for the directly recognizable vertex-certified subclass, enumerate the finitely
+many LP vertices attaining $L$ and all total tie orders on
+their supports, and check (2) via Theorem 132.1. Every accepted
+certificate gives the exact value and both closed threshold
+comparisons. The mathematical sufficient condition also applies to other optimizing
+vectors supplied with a certificate. Vertex enumeration need not find a
+certificate lying in the interior of an optimal face.
+
+The earlier uniform condition $c_a(i,j)\ge2D_0$ from §125,
+or the potential-corrected directed-cycle condition from Pro,
+implies a sufficient condition here whenever its discrepancy
+bound controls all $E_i-E_j$. The phase formula uses the
+particular letter and attainable event arithmetic, and can
+cover matrices with no static nonnegative-toll gauge.
+

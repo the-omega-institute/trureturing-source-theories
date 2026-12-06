@@ -1,0 +1,96 @@
+## 132. Exact event-phase compensation with signed physical switching costs
+
+Use the actual Meyerovitch–Young finite primitive graph, offline
+min-over-legal-walks objective and ordered field
+$K=\mathbb Q(\sqrt2)$ of arXiv:2603.21449v1, §2.2 and Question 6.1,
+and the pinned Theory d7a48df80784cf71d816318ab25a4ad7bf816ed2
+MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II,
+especially §§125–131. We develop a recognizable class of genuine
+min-plus payoff matrices on complete Bob graphs with a fixed start
+and free terminal. The Pro broker produced the directed-cycle
+extension of the previous uniform toll hypothesis. The construction below is a stronger
+schedule-dependent refinement.
+
+Alice has one vertex and finitely many distinct loops $a$ in
+an alphabet $\mathcal A$. Bob has $d$ vertices and all directed
+edges, including loops. Both graphs are primitive. Payoffs of
+the actual edge pair are arbitrary field elements $P_a(i,j)$.
+For each input define $r_a,q_j(a),c_a(i,j)\in K$ with
+
+$$
+P_a(i,j)=r_a+q_j(a)+c_a(i,j),\qquad c_a(i,i)=0 .
+$$
+
+One can always take $r_a=0$, $q_j(a)=P_a(j,j)$ and define
+$c_a(i,j)$ by difference. In particular the off-diagonal
+$c_a(i,j)$ are allowed to be signed. Any required nonnegative
+payoff convention can be met by adding a sufficiently large
+common field constant to every payoff; this shifts every
+finite-horizon average and the value by that constant.
+
+Set
+
+$$
+L=\max_{p\in\Delta_{\mathcal A}}
+\left(\sum_a p_ar_a+\min_j \mu_j(p)\right),
+\qquad \mu_j(p)=\sum_a p_aq_j(a).
+$$
+
+This is a finite LP with optimum and an optimizing vector in
+$K$. For any word of length $n$ its empirical distribution $p$
+makes the staying path in state $j$ have cost
+$n(\sum_a p_a r_a+\mu_j(p))$, up to its single first
+transition from the prescribed Bob start to $j$ in the
+complete graph. Consequently $W_n(w)\le nL+C_*$ for a fixed
+constant $C_*=\max_{a,i,j}|c_a(i,j)|$, for every word.
+This bound uses exactly its empirical distribution and requires
+no discrepancy approximation.
+
+Choose any optimizing $p\in K^{\mathcal A}$ and a total order on
+the letters with $p_a>0$. The event word lists all events
+$(a,k)$ with $k\in\mathbb N_{>0}$ in increasing order of
+$k/p_a$, breaking ties by that total order. Let $N_b(n)$ be
+the prefix count and put
+
+$$
+E_j(n)=\sum_b(q_j(b)-\mu_j(p))\,N_b(n),\qquad E_j(0)=0 .
+$$
+
+For the next event $(a,k)$ at time $t=k/p_a$, put
+$u_b(a,k)=p_bt-N_b(n)$ for all active $b$, and $u_b=0$ for
+inactive letters. The exact earlier-event count gives
+
+$$
+u_b(a,k)=
+\begin{cases}
+\{k p_b/p_a\},&kp_b/p_a\notin\mathbb Z,\\
+0,&kp_b/p_a\in\mathbb Z,\ b<a\text{ in the tie order},\\
+1,&kp_b/p_a\in\mathbb Z,\ b\ge a\text{ in the tie order}.
+\end{cases}
+$$
+
+Thus $0\le u_b\le1$ and $u_a=1$. Centering in the definition
+of $E_j$ cancels the event time, giving the exact identity
+
+$$
+E_j(n)=-\sum_b(q_j(b)-\mu_j(p))u_b(a,k).
+\tag{1}
+$$
+
+In particular $E_j(n)$ is uniformly bounded, as is the analogous
+centered discrepancy $E_r(n)$ for the scalar reward $r$.
+
+For each actual off-diagonal transition and active letter set
+
+$$
+\begin{aligned}
+d_{ij,b}&=q_i(b)-q_j(b)-(\mu_i(p)-\mu_j(p)),\\
+L_{ij,a}(p)&=\sup_{k\ge1}\sum_{b:p_b>0}d_{ij,b}u_b(a,k),\\
+b_p(i,j)&=\min_{a:p_a>0}\bigl(c_a(i,j)-L_{ij,a}(p)\bigr).
+\end{aligned}
+\tag{2}
+$$
+
+The letter-indexed supremum depends on the actual event schedule
+including the tie order.
+

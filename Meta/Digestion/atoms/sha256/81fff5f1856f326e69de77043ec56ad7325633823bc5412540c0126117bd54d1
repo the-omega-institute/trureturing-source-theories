@@ -1,0 +1,41 @@
+## 136. Original source, proof provenance, and exact replay
+
+The primary source is Tom Meyerovitch and Aidan Young,
+*Rationality and computability of the covering radius for sofic
+shifts*, arXiv:2603.21449v1 (22 March 2026). The current official
+abstract page was read again on 6 December 2026, SHA256
+4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0. Sections 2.2 and 4 give the primitive graph and
+original free-endpoint offline objective. Question 6.1 is in §6.
+The fixed-start comparison in §133 explicitly relates it to that
+objective on complete Bob graphs.
+
+The independent Pro task 32a86960-228c-49c4-a1f1-3acf6145265d supplied the
+directed-cycle compensated sufficient condition. The new
+author proof is ../q61/proof.txt, SHA256
+1da55431b55bdbef4298bcee3d276ea5fbd583a37cc71de67b478f1a6fd035b0.
+The independent subsequent Pro task a510bd1a-849a-4716-87ee-b443e6bc8fc4
+verified the exact rational and irrational phase computation,
+signed graph compensation, unique optimizer and actual projective
+row limit. Both recorded observed-model gpt_6_pro, effort pro,
+and terminal stop. The second reviewed input (before the
+fixed/free start lemma and scope clarifications) has SHA256
+a52967c6272b14bc16542be3c58633f39e6ef2ee17f8fc269f690bf22d0fa29f. The requested endpoint and
+recognition qualifications and the fixed/free lemma have
+been incorporated above.
+
+The exact native replay uses the existing quadratic-field
+arithmetic from the independent audit of §§125–131 and checks
+600 literal fixed-start min-plus updates, including the raw
+negative cycle, all adjusted nonnegative transition costs,
+and 111 actual B-event phases in the signed physical example.
+The later checker also includes the return-walk extension
+separately. Finite replay corroborates the algebra and physical
+recurrence; the analytic proof establishes the infinite
+quantifiers.
+
+The general quadratic-field membership and full arbitrary
+primitive graph problem remain open within this theorem's
+scope. The previously credited independent CM2 reduction is
+unchanged. The results are independently reviewed mathematical
+proofs awaiting Lean kernel formalization.
+
