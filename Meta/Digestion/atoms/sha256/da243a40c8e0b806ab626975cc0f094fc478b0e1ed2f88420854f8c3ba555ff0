@@ -1,0 +1,35 @@
+**lemma 258.1 (shared projection cut for every complex eigenframe).** Every physical pair $W,C$ satisfies, in addition to (255.2),
+
+$$
+ 4(W_{10}+W_{32})+
+ \sum_{i\in\{1,3\},\ j\in\{0,2\}}(C_{ij}+C_{ji})\le8.
+ \tag{258.4}
+$$
+
+Proof. Let $R$ be the orthogonal projection onto $\operatorname{span}(\psi_1,\psi_3)$ and $P=J_wJ_w^\ast=|0\rangle\langle0|\otimes I$. Both have rank two. Set $\eta=2-\operatorname{Tr}(RP)\ge0$. Since $P$ commutes with the literal cold jump, $[J_c,R]=[J_c,R-P]$. For any Hermitian $H$,
+
+$$
+\begin{aligned}
+ \|[J_c,H]\|_{\rm HS}^2
+ &\le2\|J_cH\|_{\rm HS}^2+2\|HJ_c\|_{\rm HS}^2\\
+ &=2\operatorname{Tr}\bigl(H^2(J_c^\ast J_c+J_cJ_c^\ast)\bigr)
+ =2\operatorname{Tr}H^2.
+\end{aligned}
+$$
+
+Here $J_c^\ast J_c+J_cJ_c^\ast=I$. Also
+
+$$
+ \operatorname{Tr}(R-P)^2=4-2\operatorname{Tr}(RP)=2\eta.
+$$
+
+In the actual $\psi$ basis the entries of $[J_c,R]$ are the entries of $J_c$ multiplied by the difference of the two corresponding projection indicators. Thus its squared Hilbert–Schmidt norm is exactly the cold cross sum $L_C$ in (258.4), and $L_C\le4\eta$. Cauchy–Schwarz gives
+
+$$
+ W_{10}\le\|J_w^\ast\psi_1\|^2=\langle\psi_1,P\psi_1\rangle,
+ \qquad
+ W_{32}\le\|J_w^\ast\psi_3\|^2=\langle\psi_3,P\psi_3\rangle.
+$$
+
+Consequently $W_{10}+W_{32}\le\operatorname{Tr}(RP)=2-\eta$, and adding the two bounds proves (258.4). Both estimates use the same rank-two projection in the same physical frame. The proof applies to arbitrary complex phases and requires no parity or marginal commutation. It gives a necessary cut, not a characterization of realizable transition tables. $\square$
+

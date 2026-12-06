@@ -1,0 +1,113 @@
+**proposition 260.1 (a rational witness that the physical cut changes the sign).** At the same root parameters
+
+$$
+ (r,c,u)=(2,147/1000,2/5),\qquad
+ T_\ast=\frac{1125422477559}{125000000000},
+ \tag{260.1}
+$$
+
+the old relaxation (255.2) has a strictly negative full normalized optimum, whereas adding (258.4) gives an optimum strictly greater than $8/1000000$. Neither asserted optimizer is claimed to be a physical eigenframe.
+
+Proof. All unlisted entries of the following two tables are zero. The old feasible table is
+
+$$
+ W_{10}=W_{32}=1,\qquad
+ C_{00}=C_{33}=\tfrac14,\qquad
+ C_{20}=C_{21}=C_{31}=\tfrac12.
+ \tag{260.2}
+$$
+
+Direct substitution verifies all eight equalities and ten upper inequalities of (255.2). Its left side in (258.4) is $17/2>8$, so it is excluded by the new physical cut. For the enlarged relaxation a feasible table is
+
+$$
+\begin{gathered}
+ W_{10}=1,\quad W_{22}=W_{33}=\tfrac1{20},\quad W_{32}=\tfrac9{10},\\
+ C_{00}=C_{33}=\tfrac15,\quad C_{20}=C_{31}=\tfrac35,\quad C_{21}=\tfrac25.
+ \tag{260.3}
+\end{gathered}
+$$
+
+Its new cut is saturated: $4(1+9/10)+2/5=8$. Here is a complete pointwise rational dual check of both optimality claims. Use the row order of (256.2), zero-based indices, and the cost vector $a$ of (255.1) evaluated at (260.1). For the old table take
+
+$$
+\begin{aligned}
+ y^{(0)}=\big(&-34152609789/93206750000,\ 0,\ -322643979/6500000000000,\ 0,\\
+             &-90/21931,\ -24117291/23301687500,\
+              -199661454639/87724000000000,\ 14248458583137/23301687500000000\big),\\
+ z^{(0)}_2&=-264631131/1664406250,\qquad
+ z^{(0)}_6=-111335067369/91022216796875,
+ \tag{260.4}
+\end{aligned}
+$$
+
+with every other upper multiplier zero. For the new table take
+
+$$
+\begin{aligned}
+ y^{(1)}=\big(&-40088241931873959/109655000000000000,\ 0,\ 148389003/416000000000,\\
+             &3178427349973023/7456540000000000000,\ -90/21931,\\
+             &-6165450181857303/7456540000000000000,\
+              -199661454639/87724000000000,\
+              3007423808461143/7456540000000000000\big),\\
+ z^{(1)}_2&=-264631131/1664406250,\\
+ z^{(1)}_6&=-3008201421291543/3728270000000000000,\\
+ z^{(1)}_{10}&=-1552082938142697/7456540000000000000,
+ \tag{260.5}
+\end{aligned}
+$$
+
+again with the remaining upper multipliers zero. All displayed $z$ are negative. Substitution into $s=a-A^{\mathsf T}y-B^{\mathsf T}z$ (using $\widetilde B$ for the new table) gives zero slacks exactly at columns
+
+$$
+\begin{aligned}
+ Z_0&=\{4,14,16,20,24,25,29,31\},\\
+ Z_1&=\{4,10,14,15,16,20,24,25,29,31\}.
+\end{aligned}
+$$
+
+Every other slack is positive; their respective minima are $21129777207/26000000000000$ and $2340450181857303/3728270000000000000$. These are finite rational checks using the explicit costs (255.1). The table supports lie in the corresponding zero sets, and every upper row with nonzero multiplier is saturated. Primal and dual costs consequently agree. Their exact values are
+
+$$
+ d_0=-\frac{12409799270201181}{23301687500000000},\qquad
+ d_1=-\frac{610824573076201011}{1147160000000000000}.
+ \tag{260.6}
+$$
+
+For the fixed masses $(8,1,3176523/1000000000,3176523/15625000000)$ let $\mathcal H_\ast$ be exactly (258.2). Entropy does not depend on the relaxed table at these roots, so the two full normalized optima are exactly $(d_j+\alpha\mathcal H_\ast)/T_\ast$. Applying (256.6) with the stated forty-term, outward-rounded convention gives the rational comparisons
+
+$$
+ -\frac4{1000000}<\frac{d_0+\alpha\mathcal H_\ast}{T_\ast}
+ <-\frac3{1000000},\qquad
+ \frac8{1000000}<\frac{d_1+\alpha\mathcal H_\ast}{T_\ast}
+ <\frac9{1000000}.
+ \tag{260.7}
+$$
+
+Thus the earlier relaxation cannot prove even nonnegativity at this point, whereas the shared projection cut gives a positive lower bound for every physical frame there. The negative table is a relaxation obstruction, not a physical counterexample. Theorem 259.1 supplies the uniform result over the whole closed slab, beyond this pointwise separation. $\square$
+
+For a standard replay, run `python3 exact_replay.py` in the directory containing the linked script. Its no-option branch selects the adjacent lower certificate through the script's own location; it does not open the earlier upper certificate. Its source contains a relative path reserved for the optional `--old` branch, and numerical discovery imports occur only in `--generate`. Neither is needed for the theorem's standard replay. A no-option execution with all writes denied and reads restricted to the linked script, its adjacent certificate and the Python standard library reaches terminal `PASS`, returning the byte pin and exact excess (259.4). No private research-tree dependency is needed on that execution path. The finite proof is the analytic reduction and these rational checks; independent review, ingestion and publication remain separate owner steps, and no Lean/kernel acceptance is asserted.
+
+The original-observable interpretation is unchanged from §257. For $X>0$, set $Y=D^{1/6}XD^{1/6}$, $T_X=\operatorname{Tr}Y^3$ and $\rho=Y^3/T_X$. The original homogeneous Wu deficit is $T_X\Delta(\rho)$, so Theorem 259.1 gives a strict lower bound $T_X/10000000$ whenever this normalized density has roots in (259.1). Conversely $X=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every density of the theorem with $T_X=1$. Both mixed-power energy terms and both actual Gibbs fields are retained throughout.
+
+Theorems 256.1 and 259.1 now give strict positivity for all eigenframes over the closed union $73/500\le c\le1/5$ under the stated $r,u$ bounds, with the stronger old margin retained on $c\ge3/20$. Together with continuation III §136, the remaining spectral region for an unresolved arbitrary-coherent sign is
+
+$$
+ 49/25<r<51/25,\qquad 7/100<c<73/500,\qquad
+ 4/25<u<41/50,
+ \tag{260.8}
+$$
+
+subject also to all previously proved physical cuts. The lower slab has $c$-width $1/250$, one twentieth of the requested interval $[7/100,3/20]$; this is only a coordinate-width comparison, not a measure of physical states. Warm-classical states are already nonnegative by Theorem 247.1, with equality exactly at $D$. In particular that known equality must remain in any description of the nonpositive sector: it is not excluded by a strict-positivity argument.
+
+Explicitly,
+
+$$
+ D=\frac{\operatorname{diag}(1,4096,8,32768)}{36873},\qquad
+ x_D=(2,1,1/8,1/16),\qquad (r,c,u)=(2,1/8,1/2).
+ \tag{260.9}
+$$
+
+In descending eigenvalue order its only nonzero transitions are $W_{10}=W_{32}=C_{20}=C_{31}=1$. Every directed energy factor $(tx_i-x_j)^2(tx_i+x_j)$ on that support vanishes; also $D_{\rm rel}(D\Vert D)=0$. Hence $\Delta(D)=0$ exactly inside (260.8). A strictly positive uniform theorem over the entire requested lower box is therefore impossible. Nonnegativity on its remaining arbitrary-coherent portion, and the classification of any additional coherent equality cases, are unresolved here. No negative physical deficit has been certified.
+
+Wu retains attribution for the original functional and coefficient; §§255–256 retain attribution for the inherited transition reduction and finite-dual method. The supplied lower-slab proof and exact certificate contribute the projection coupling, the separated relaxation witness and the new slab; the Hilbert–Schmidt estimate itself is elementary, with no literature-wide novelty claim. This append organizes those arguments at the stated published pin. It does not extend the result to arbitrary temperatures, general exponents, additional signed modes, or Wu's unrestricted conjecture.
+

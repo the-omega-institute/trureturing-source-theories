@@ -1,0 +1,40 @@
+## 258. A physical rank-two projection cut below the upper slab
+
+This append continues §§252–257 at published Theory merge `25080e2a6ee62e37a24fc8512005a82223e394f8`, with main-repository context `a5ec62f4bd0fe9710315c168f871a11c80b401c5`. It adds a strict lower closed slab to Theorem 256.1 by strengthening its necessary physical-transition constraints. Earlier text, numbering, authorship and atom bytes remain unchanged. The original problem is Jinsong Wu, [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54).
+
+Keep ordinary trace, natural logarithms, warm-first order $00,01,10,11$, and exactly the physical cubic functional of (252.1) at actual root odds $(2,16)$:
+
+$$
+\begin{gathered}
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+ J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+       \frac{\operatorname{diag}(1,4096)}{4097},\qquad
+ \gamma_t=\frac9{4(1+t^3)},\qquad \alpha=\frac{255}{1456\log2},\\
+ E_t(\rho;J)=\gamma_t\left\{\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right\},\\
+ \Delta(\rho)=E_2(\rho;J_w)+E_{16}(\rho;J_c)
+ -\alpha\operatorname{Tr}\rho(\log\rho-\log D).
+ \tag{258.1}
+\end{gathered}
+$$
+
+For an actual orthonormal complex eigenframe $\psi_0,\ldots,\psi_3$, use the target-first transitions $W,C$ of Lemma 255.1. The spectral variable $r$ in $x=(r,1,c,cu)$ is not a change of the fixed physical odds. Put $m_i=x_i^3$, $T=\sum_i m_i$ and $\lambda_i=m_i/T$. We use (255.1) without alteration:
+
+$$
+ T\Delta=a\cdot v+\alpha\mathcal H,\qquad
+ v=(W_{00},\ldots,W_{33},C_{00},\ldots,C_{33}),\qquad
+ \mathcal H=T\log T-\sum_i m_i\log m_i-T\log K,
+ \quad K=\frac98\frac{4097}{4096}.
+ \tag{258.2}
+$$
+
+In particular its warm and cold field coefficients remain $765/1456$ and $765/364$. Indeed the actual empty occupations are $w=T^{-1}\sum_{ij}m_iW_{ij}$ and $q=T^{-1}\sum_{ij}m_iC_{ij}$, and
+
+$$
+ D_{\rm rel}(\rho\Vert D)=\sum_i\lambda_i\log\lambda_i+\log K
+                         +3(\log2)w+12(\log2)q.
+ \tag{258.3}
+$$
+
