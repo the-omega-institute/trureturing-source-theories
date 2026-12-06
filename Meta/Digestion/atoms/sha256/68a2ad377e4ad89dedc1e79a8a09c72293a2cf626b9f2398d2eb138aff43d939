@@ -1,0 +1,8 @@
+## 516. A commutator gap on the retained-traceless blocks
+
+Use the same two retained levels and the same $S_n$ from IV (367.1), along the available $n=4d$. Write $D=D_n$, $U=U_d$, $R_0=R_n$, $C_0=R_0U$, $A=(D+U^*DU)/2$ and $B=(D-U^*DU)/2$. Decompose $S_n=I_2\otimes B+S_n^\circ$, where
+
+$$
+ S_n^\circ=\begin{pmatrix}A&C_0\\ C_0^*&-A\end{pmatrix}.
+$$
+
