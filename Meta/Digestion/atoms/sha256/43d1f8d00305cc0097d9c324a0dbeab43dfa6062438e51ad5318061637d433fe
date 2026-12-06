@@ -1,0 +1,12 @@
+**Corollary 119.1 (Effective, offset-independent state bound).** For fixed $d$, the construction from the original input or a supplied gauge runs in time polynomial in $1+W/h$ and the input bit length.
+This is a numerical, potentially pseudo-polynomial bound, rather than a polynomial bound in the binary length of $W/h$.
+The state count is independent of additive baselines, while arithmetic time still depends on their bit lengths.
+
+**Proof.** A primitive exponent $b$ can be bounded in terms of $d$ alone: take $b=1$ for $d=1$, and use $b\le(d-1)^2+1$ for $d\ge2$.
+Reachable-state enumeration, maximum-cycle-mean algorithms, finite Bellman relaxation, and the original period product require polynomially many operations in the resulting graph size and input size.
+Exact signs, including zero, and floors are effective in $K$: rational coefficients determine zero, and comparison of opposite-signed terms reduces to rational square comparisons.
+The row coordinates have $O(\log(2+bL))$ bits.
+The weights $c_e+h m_e(x)$, path sums, cycle means and potentials have polynomial bit length: a common denominator for the finitely many input field coefficients suffices for sums, and cycle averaging adds only integer length denominators.
+All finite minima select elements of $K$ and all cycle means remain in $K$.
+These observations give the claimed bit complexity without quantizing the $c_e$. $\square$
+

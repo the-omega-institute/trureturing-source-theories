@@ -1,0 +1,6 @@
+## 116. Finite precision with exact per-edge baselines
+
+This append starts from Theory `f1c7ea9d6675129f7e58d0ed9fa04b03b1f1bd9d`, after §115.
+It treats arbitrary primitive graph pairs, extending the finite-precision conclusions beyond the two-component family of §§100–115.
+The exact-output obstruction in the original volume's Theorem 22.1 and the separate field-membership question are distinguished in §120.
+
