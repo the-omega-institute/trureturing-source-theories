@@ -1,0 +1,100 @@
+**theorem 647.1 (Pure and Poisson limits under the actual partial trace).**
+For any sequence $t\downarrow0$ and positive integers $N$ with
+$Np\to\xi\in[0,\infty)$, the two-label experiment
+$(\rho^{\otimes N},Y^{\otimes N})$ admits common CPTP simulations in
+both directions with vanishing error to a pair of pure qubit states with
+overlap $e^{-d\xi/2}$. Its physical retained experiment
+$(P^{\otimes N},\Phi(Y)^{\otimes N})$ likewise admits simulations in
+both directions to $\operatorname{Pois}(\xi\lambda_0)$ and
+$\operatorname{Pois}(\xi\lambda_1)$. The entropy scale of the original
+partial trace satisfies $N\Delta\to d\xi$.
+
+Use the actual triangular amplitude from §640,
+$$
+K_{\rm tri}=\begin{pmatrix}\sqrt B&L\\0&\sqrt F\end{pmatrix},
+\qquad L=B^{-1/2}C,\qquad F=A-C^*B^{-1}C .
+$$
+Theorem 640.1 and its square-root estimate give $K=K_{\rm tri}+o(p)$
+and $L/t\to\sqrt d\, |0\rangle\langle1|$. The trace of the
+triangular return is one because its amplitude Gram matrix has
+diagonal blocks $B,A$, both of trace one, and cross block $C$ of trace
+zero. The triangular replacement costs $o(p)$ in single-copy trace
+norm, hence $o(1)$ on the tensor power by telescoping.
+
+The Cholesky factor of $P$ has columns $(t\sqrt{\lambda_0},0)^T$ and
+$(kt,s)^T$. Thus the triangular return is
+$$
+\lambda_0p\operatorname{diag}(B,0)+\Gamma\Gamma^*,
+\qquad
+\Gamma=\begin{pmatrix}kt\sqrt B+sL\\s\sqrt F\end{pmatrix}.
+$$
+Write $u_0,u_1$ for the environmental coordinate vectors and
+$e_{ij}=|i\rangle\otimes u_j$. By the entries of $F$ in §640, its
+eigenvalues are $p+O(p^2)$ and $1-(1+d)p+O(p^2)$. Its eigenvectors
+rotate from the coordinate basis by $O(pe)=O(t^3)$, since its
+off-diagonal has magnitude $pde$ and its diagonal gap tends to one.
+Hence $\sqrt F u_0/t\to u_0$ and $\sqrt F u_1=u_1+O(p)$.
+Also $\|\sqrt B u_0\|=t$ and $\sqrt B u_1\to u_1$. It follows that
+$$
+\Gamma u_0/t\to e_{10},\qquad
+\Gamma u_1=e_{11}+t(k e_{01}+\sqrt d\,e_{00})+o(t).
+$$
+Replace the first rare component by $\lambda_0p\,|e_{01}\rangle
+\langle e_{01}|$, the second by $p\,|e_{10}\rangle\langle e_{10}|$.
+Each replacement costs $o(p)$ in trace norm. The dominant component
+has weight $1-(1+\lambda_0)p+o(p)$ by trace one. The same two rare
+components approximate $\rho$, by using $\sqrt A$ for both diagonal
+blocks of its amplitude and zero cross block. Its dominant vector
+is proportional to $s e_{11}+kt e_{01}$.
+
+Apply the same unitary under both labels that rotates this last vector
+to $e_{11}$ in the $e_{11},e_{01}$ plane. Replace the two rare
+projectors by their unrotated coordinate projectors. Their total
+weighted error remains $o(p)$. The transformed dominant vectors
+are within $o(t)$ of $e_{11}$ and
+$\psi_t=\cos(\sqrt d\,t)e_{11}+\sin(\sqrt d\,t)e_{00}$,
+respectively. The squared angular infidelity is $o(p)$, so the
+tensor-power trace-norm error on any $m\le N$ active sites is
+$2\sqrt{m\,o(p)}=o(1)$. This follows by applying
+$1-x^m\le m(1-x)$ to the squared inner product. Expand each mixture
+over its common flag patterns to obtain the same unconditional bound.
+
+The resulting two outputs use common independent orthogonal flags of
+total probability $(1+\lambda_0)p$ per site and pure active vectors
+$e_{11},\psi_t$. Starting from $N$ pure sites, one common channel
+samples those flags independently and replaces the flagged sites.
+In the reverse direction, project each site onto the active space or
+its flags and replace each flag by $e_{11}$. The label-zero error is zero,
+and the label-one half trace error is at most
+$|\sin(\sqrt d\,t)|\sqrt{N(1+\lambda_0)p}$ by convexity and the same
+angular estimate. The remaining pure tensor pair has overlap
+$\cos(\sqrt d\,t)^N\to e^{-d\xi/2}$. Its span is isometric to the
+qubit pair of the same Gram matrix, with an arbitrary output on the
+orthogonal complement. Convergence of the two qubit pairs closes both
+simulations, including the coincident limiting pair at $\xi=0$.
+
+For the retained return, the upper population of
+$\operatorname{Tr}_E Y$ is $p(1+d)+o(p)$. Indeed, the upper block of
+the triangular return contributes $p\operatorname{Tr}B$ and
+$s^2\operatorname{Tr}(LL^*)$, while its cross term has
+$\operatorname{Tr}(\sqrt B L^*)=\operatorname{Tr}C^*=0$ by cyclicity.
+The retained off-diagonal is
+$kts\operatorname{Tr}(\sqrt B\sqrt F)+s^2\operatorname{Tr}(L\sqrt F)
+=kt+o(t)$. Here $\operatorname{Tr}(L\sqrt F)/t\to0$ by the limit of $L/t$.
+The same off-diagonal expansion holds for $P$, whose upper population
+is $p$. Taking each determinant shows that the small eigenvalues are
+$p\lambda_i+o(p)$, and the dominant eigenvectors both have expansion
+$|1\rangle+kt|0\rangle+o(t)$. Compare both eigenbases to that of $P$.
+Each corresponding eigenvector has squared angular infidelity $o(p)$.
+Expanding products over the two eigenvalue labels and applying the
+pure-state estimate just used gives trace error $o(1)$ on $N$ sites.
+Replacing the small weights by $p\lambda_i$ costs at most $No(p)$.
+Measurement in that common basis followed by counting is exactly
+reversible on the diagonal product pair by uniform placement of the
+successes given the count. The laws $\operatorname{Bin}(N,p\lambda_i)$
+converge in total variation to the stated Poisson laws by pointwise
+probability convergence and normalization. At $\xi=0$ the mean bound
+suffices, even if $N$ remains bounded. The inverse channel clips the
+Poisson counts beyond $N$, whose limiting mass is zero. This proves
+the two retained simulations. The loss statement follows from §640.
+

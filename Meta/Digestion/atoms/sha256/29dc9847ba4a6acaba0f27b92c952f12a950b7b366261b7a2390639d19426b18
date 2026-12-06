@@ -1,0 +1,20 @@
+## 647. The finite-copy experiment of the physical attaining family
+
+Use exactly the attaining path of Theorem 640.1. Both $r$ and $k$ are
+fixed in $(0,1)$, $a=p=t^2$, $z=0$, and the physical source and its
+ordinary Petz return are $\rho=P\otimes A$ and $Y$. Set
+$$
+d=\frac{k^2r^2}{1-r^2},\qquad
+\lambda_0=1-k^2,\qquad \lambda_1=1-k^2+d.
+$$
+Each block acts on the environment, ordered $(|0\rangle,|1\rangle)$.
+In (638.1) the flip $X=|0\rangle\langle1|+|1\rangle\langle0|$
+acts in that basis. The first tensor factor is retained by the
+physical channel $\Phi=\operatorname{Tr}_E$, with
+$\Phi(\rho)=P$ and $\Phi(\sigma)=Q$. The physical entropy loss is
+$\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. Both inputs are faithful
+for sufficiently small positive $p$ by the exact source conditions
+in §642. Use half the trace norm for state distance and maximum
+per-label state distance for channel simulation error. Deficiency
+is the infimum of this error over one common CPTP map.
+

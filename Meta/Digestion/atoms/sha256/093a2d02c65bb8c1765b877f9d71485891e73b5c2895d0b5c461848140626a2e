@@ -1,0 +1,65 @@
+## 648. All-prior testing and exact reverse deficiency
+
+**theorem 648.1.** Let $P_i(j)$ denote the two Poisson masses in
+Theorem 647.1. Uniformly for prior $\pi\in[0,1]$ on label zero, the
+limiting full and retained optimal binary errors are respectively
+$$
+R_Q(\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)e^{-d\xi}}}{2},
+\qquad
+R_C(\pi)=\sum_{j\ge0}\min\{\pi P_0(j),(1-\pi)P_1(j)\}.
+$$
+For every $\xi>0$ the limiting reverse deficiency of the actual
+retained experiment is strictly positive. With the pure target Bloch
+vectors $u_i$ of the limiting experiment, its attained value is
+$$
+\delta(\xi)=\frac12
+\max_{\|w_0\|+\|w_1\|\le1}
+\left[\sum_i w_i\cdot u_i-
+\sum_{j\ge0}\|P_0(j)w_0+P_1(j)w_1\|\right].
+$$
+
+The spectral effect of the prior-weighted pure difference gives the
+first error formula. Pointwise likelihood comparison gives the second.
+Simulations alter each conditional effect probability by at most their
+half trace error, proving the prior-uniform limit. At
+$\pi=(1+e^{d\xi})^{-1}$ one has
+$P_1(j)/P_0(j)=e^{-d\xi}(\lambda_1/\lambda_0)^j\ge\pi/(1-\pi)$.
+Hence $R_C(\pi)=\pi>R_Q(\pi)$. Pulling the pure test back through a
+candidate reverse channel proves
+$\delta(\xi)\ge\pi-R_Q(\pi)>0$.
+
+A preparation from the count register chooses a Bloch vector $v_j$ in
+the closed unit ball for each count. Its means under the two labels
+are $\sum_j P_i(j)v_j$. The set of these pairs is compact and convex
+by countwise compactness and uniform control of the two probability
+tails. The objective is half the minimum maximum Euclidean mismatch
+from $u_0,u_1$. Its dual norm is the sum of the two vector norms.
+Finite-dimensional minimax yields the displayed dual by optimizing
+its support pointwise over each $v_j$. The minimum and the dual
+maximum are attained. By composing with the common CPTP simulations
+of Theorem 647.1 and using contraction and the triangle inequality,
+the finite physical reverse deficiencies converge to this value.
+The physical forward deficiency is zero at every finite copy number.
+
+The limiting root fidelities are $e^{-d\xi/2}$ on the full pair and
+$\exp[-\xi(\sqrt{\lambda_1}-\sqrt{\lambda_0})^2/2]$ on the retained pair,
+by the pure overlap and the series for the Poisson root fidelity.
+They are also limits for the actual pairs by the two-direction
+simulations and continuity in trace distance. The Poisson root
+fidelity $H$ strictly exceeds $c=e^{-d\xi/2}$ at $\xi>0$ since
+$(\sqrt{\lambda_1}-\sqrt{\lambda_0})^2<d$. An exact forward channel
+between the limit experiments follows by using two auxiliary unit
+vectors $a_i$ with overlap $c/H$. The vectors
+$\sum_j\sqrt{P_i(j)}\,|j\rangle\otimes a_i$ have the target Gram
+matrix. Embed the pure pair by its span isometry and measure the
+count. Each count effect compressed to the two-dimensional pure
+span is positive definite, because $P_i(j)>0$ and the auxiliary
+vectors are linearly independent. If the count likelihood test
+assigns at least one count to each decision, its effect and
+complement are both positive definite on this span. The unique
+pure Helstrom effect for $0<\pi<1$ is a projection, since the
+prior-weighted pure difference has two nonzero eigenvalues of
+opposite signs. A constant count decision also has strictly higher
+risk than the pure test. Thus $R_C(\pi)>R_Q(\pi)$ holds for every
+interior prior when $\xi>0$.
+
