@@ -1,0 +1,18 @@
+**Theorem 13.1 (Quintic saturation approach).** Use the actual physical reach $\delta_{\rm phys}(T)$ and six-contact weights $\nu_T$ of §39. For $0\le\delta\le\delta_{\rm phys}(T)$ let $\xi=(\delta_{\rm phys}(T)-\delta)/T^5$. Uniformly for small $T>0$,
+$$
+\begin{aligned}
+T^5\|\nu_T\|_{\rm TV}\xi-C\sqrt{T\xi}
+ &\le R_5(T,\delta)-R_6(T,\delta)\\
+ &\le T^5\|\nu_T\|_{\rm TV}\xi+CT .
+\end{aligned}
+$$
+Here $R_6=R_\infty=\delta\|\nu_T\|_{\rm TV}$, and the gap is asymptotic to $512\kappa\,\xi$ whenever $\xi/T\to\infty$.
+
+At the physical reach an attaining native pair has contrast $2\delta_{\rm phys}(T)\widehat r_T$ and oriented half-target gap $\delta_{\rm phys}(T)\|\nu_T\|_{\rm TV}$. Equations (39.7)–(39.10) give the normalized $C^4$ bound on $\widehat r_T(Ts)$, with supremum norm one. Contract the complete pair by $\eta>0$ and mask its signal. The remaining contrast is
+$$
+2\big[(1-\eta)\delta_{\rm phys}(T)-\delta\big]_+\,\widehat r_T .
+$$
+It has normalized $C^4$ norm at most $CT^5\xi$. Contraction provides the required nuisance slack without any jet correction. Its target loss is $O(\eta)$ by (39.2) and (39.13). Since $0\le\xi\le c_5+O(T)$ by (39.13), the contraction $\eta=\sqrt{T\xi}$ is less than one for small $T$. For $\xi>0$, Lemma 11.1 with this choice proves the lower bound after subtracting the exact six-age risk. At $\xi=0$ monotonicity under an increased cap gives the zero lower bound.
+
+For the upper bound choose five distinct fixed fractions of $[0,T]$. A compatible native chord has values bounded by $2\delta=O(T^5)$ at all five points. Taylor expansion at zero and inversion of the fixed normalized Vandermonde matrix bound jets $j=0,\ldots,4$ by $O(T^{5-j})$. Contract the endpoints by $AT$ and correct all five jets to zero with the zero-mass inverse, at cost $O(T)$ to the target and within the native slack. Equation (39.12) bounds the repaired half-gap by $D_5$. Hence the five-age compatible-range midpoint has risk at most $D_5+O(T)$. The identity $\delta_{\rm phys}(T)\|\nu_T\|_{\rm TV}=D_5+O(T)$ follows from (39.2) and (39.13), giving the claimed upper bound. $\square$
+

@@ -1,0 +1,4 @@
+## 11. Pre-seed masking of cubic and quintic heat contrasts
+
+Use the full fixed-parameter native experiment of [Zero-net control and heat spectral inversion](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md), §§38–40. Both permissible label conventions are included, with masses in $[m_0,H]$, $0\le m_0\le H$, and the three gain bounds proportional to the endpoint's own mass. The common center (38.4) is taken in the relative interior when $m_0=H$. Write $R_r$ for the minimax absolute loss with hard cap $r$ and $R_\infty$ for the whole-record value. The adversary can choose a complete deterministic error curve of norm at most $\delta$ at each fixed input before the learner's independent seed. Every repeat returns the same value. In the known-label convention the two endpoints of every lower bound lie in the component $(i_0,i_0)$ for the given label $i_0$. In the unknown-label convention the endpoint labels belong to the hidden input.
+

@@ -562,3 +562,82 @@ those two source arguments, including coalescing ages. Formal coverage
 is tracked separately.
 
 ## 追加锚（本行以下为增补区）
+
+## 11. Pre-seed masking of cubic and quintic heat contrasts
+
+Use the full fixed-parameter native experiment of [Zero-net control and heat spectral inversion](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md), §§38–40. Both permissible label conventions are included, with masses in $[m_0,H]$, $0\le m_0\le H$, and the three gain bounds proportional to the endpoint's own mass. The common center (38.4) is taken in the relative interior when $m_0=H$. Write $R_r$ for the minimax absolute loss with hard cap $r$ and $R_\infty$ for the whole-record value. The adversary can choose a complete deterministic error curve of norm at most $\delta$ at each fixed input before the learner's independent seed. Every repeat returns the same value. In the known-label convention the two endpoints of every lower bound lie in the component $(i_0,i_0)$ for the given label $i_0$. In the unknown-label convention the endpoint labels belong to the hidden input.
+
+**Lemma 11.1 (Residual-dependent transcript comparison).** Let $r\in\{3,5\}$. Fix two base endpoints with their deterministic bounded errors. Suppose the normalized difference $F(s)$ of their two error-perturbed records at $t=Ts$ has $\|F\|_{C^{r-1}[0,1]}\le BT^r z$ for some $z\ge0$. At either endpoint assume the physical nuisance perturbations $\sum_{j<r} Z_j R e_j$ of (38.6), implemented in its native coordinates, are feasible on $\|Z\|\le k\eta$ for fixed $k>0$ and $\eta>0$. For sufficiently small $T>0$, $R_r$ is at least the oriented half-gap of the two base targets minus $CTz/\eta$. Here $C$ depends on the fixed graph, prior scale factor $k$, derivative bound $B$ and target interval.
+
+For the proof, at each endpoint use the Gaussian with covariance $(k\eta)^2 I_r$ restricted to the ball of radius $k\eta$. The errors stay fixed while drawing the latent coefficients. The response directions have $h_j(t)=t^j+t^6u_j(t)$ for fixed analytic $u_j$, shared by both labels through the native reflection. For a list of at most $r$ distinct normalized ages, extend it to $r$ distinct nodes and apply the Newton divided differences of orders $0,\ldots,r-1$. The scaled columns differ from $s^j$ by $O(T^{6-j})$ in $C^{r-1}[0,1]$. Their Newton matrix therefore differs uniformly by $O(T)$ from the divided-difference matrix of the powers $s^j$. That matrix is upper triangular with diagonal one and uniformly bounded entries. The norm of the divided-difference vector of $F$ is $O(T^r z)$ by the derivative bound, even for clustered nodes. Undoing the scaling gives an interpolating coefficient shift of norm at most $CTz$. The minimum-norm solution on the original list obeys the same bound.
+
+For the unconditioned Gaussians, fix the seed and a numerical prefix. Write $A$ for the preceding nuisance rows, $y$ for the readings and $g_i$ for their error-perturbed base values in endpoint $i\in\{0,1\}$. The latent posterior has mean $A^\dagger(y-g_i)$ and covariance $(k\eta)^2 P_{\ker A}$. This follows by induction by conditioning on one row, which is deterministic given the seed and prefix. Let $a^\top$ be the next row and let $d$ interpolate the differences of the two error-perturbed bases on the current prefix and this next age. Thus $Ad=g_0-g_1$, and the base difference at the next age is $a^\top d$. The predictive mean difference is
+
+$$
+a^\top d-a^\top A^\dagger Ad=a^\top P_{\ker A}d.
+$$
+
+The common predictive variance is $(k\eta)^2\|P_{\ker A} a\|^2$. A dependent row gives the same point mass, including at a repeated age. At an independent row the conditional relative entropy of the two Gaussian readings is at most $\|d\|^2/(2(k\eta)^2)\le C(Tz/\eta)^2$. The bound is uniform over all numerical prefixes and the Borel rule for the next age. With at most $r$ rows, the entropy chain rule and Pinsker's inequality give total variation at most $CTz/\eta$ including the common independent seed. A stopping decision is deterministic given this seed and prefix, so the same argument applies with dummy symbols after stopping.
+
+Append an independent standard Gaussian vector to each terminal transcript. Under either law, reconstruct the latent coefficients by adding the minimum-norm conditional mean to $k\eta$ times that vector projected onto the terminal null space. At a common augmented transcript the reconstructions differ by the terminal coefficient shift. Their cutoff indicators can disagree only when the norm of the first reconstruction lies within $CTz$ of $k\eta$. The unconditional first reconstruction has the original Gaussian law, so the shell probability is at most $CTz/\eta$ by the bounded density of the normalized radius. Restricting both augmented measures to their respective cutoffs thus costs at most the unconditioned variation bound plus this shell bound. Dividing by the common constant cutoff probability and discarding the appended vector gives the same order of variation for the physical priors.
+
+Under the centered truncated laws let $\theta_i$ denote the random target, with mean equal to the base target $\theta_i^0$. Clip the output $W$ into the common target interval of length $M_x$. If $\theta_0^0\ge\theta_1^0$, use $|W-\theta_0|\ge\theta_0-W$ and $|W-\theta_1|\ge W-\theta_1$ in the two respective expectations. Their half-sum is at least
+
+$$
+\frac{\theta_0^0-\theta_1^0}{2}
+-\frac{\mathbb E_0 W-\mathbb E_1 W}{2}
+\ \ge\ \frac{\theta_0^0-\theta_1^0}{2}-\frac{M_x}{2}\operatorname{TV}.
+$$
+
+The supremum over individual physical inputs dominates this average. $\square$
+
+For both applications, write $G$ for the unperturbed base contrast on $[0,T]$. Use opposite errors $-\lambda G/2,+\lambda G/2$ with $\lambda=\min\{1,2\delta/\|G\|_\infty\}$, taking $\lambda=1$ when $G=0$. These analytic errors have norm at most $\delta$ and give contrast $(1-\lambda)G$. They are functions fixed by the base pair and horizon, independently of the Gaussian coefficients and the sampling policy.
+
+## 12. The three-query gap near cubic saturation
+
+**Theorem 12.1 (Cubic saturation approach).** In the notation of (38.9) and (38.14), suppose $c_{\rm sat}>0$. Choose $\varepsilon_0>0$ and $\Lambda>0$ from (38.15). Put $\varepsilon=c_{\rm sat}-\delta/T^3\in[0,\varepsilon_0]$, with $\varepsilon_0<c_{\rm sat}/2$. Uniformly for small $T>0$,
+
+$$
+D-C\bigl(T+\sqrt{T(\varepsilon+T)}\bigr)\le R_3(T,\delta)\le D+CT .
+$$
+
+For $B=R_\infty(T,\delta)$ or $B=\mathcal R_{S_4}(T,\delta)$ with $S_4=\{0,T/4,3T/4,T\}$, the gap satisfies
+$$
+\Lambda\varepsilon-C\bigl(T+\sqrt{T(\varepsilon+T)}\bigr)
+ \le R_3(T,\delta)-B\le \Lambda\varepsilon+CT .
+$$
+In particular the gap is asymptotic to $\Lambda\varepsilon$ whenever $\varepsilon/T\to\infty$.
+
+Choose the maximizing native endpoint pair with oriented half-gap $D$, three vanishing lower jets and $|\ell_3|=64c_{\rm sat}$, which exists by (38.14) and the native gain intervals of (38.8). Mix both endpoints toward the common center by $AT+\eta$. With $l$ the contracted cubic jet, use the zero-mass right inverse at one endpoint to prescribe the Taylor polynomial in (38.12), $T^3 l C_3(2s-1)/32$. Only the lower three jets change and their changes have sizes $O(T^3),O(T^2),O(T)$. Each nonconstant native affine inequality gains at least $a(AT+\eta)$ slack for a fixed $a>0$, by taking the minimum slack of the common center. The fixed linear inverse bounds the repair's change to each inequality by $bT$ with $b$ independent of $A$ while $AT+\eta\le1$. Taking $Aa\ge b$ leaves at least $a\eta$ slack at both endpoints, which contains the nuisance ball for small fixed $k$. The inverse directions preserve mass, so this works also at fixed mass. All quantities are uniformly controlled in the given compact physical parameter polytopes. The half-target gap is at least $D-C(T+\eta)$.
+
+Analytic Taylor bounds in normalized time give $\|G(T\,\cdot)\|_{C^2}=O(T^3)$ and $\|G\|_\infty\le 2c_{\rm sat}T^3+O(T^4)$. If the residual after masking is nonzero, its multiplier is bounded by $(\|G\|_\infty-2\delta)/(2\delta)\le C(\varepsilon+T)$ since $\delta/T^3\ge c_{\rm sat}/2$. The zero residual obeys the same $C^2$ bound. Apply Lemma 11.1 with $z=\varepsilon+T$ and $\eta=\sqrt{T(\varepsilon+T)}$. This proves the stated lower bound. The upper bounds and affine gap then follow from (38.10) and (38.15). $\square$
+
+## 13. The five-query gap at the physical six-contact threshold
+
+**Theorem 13.1 (Quintic saturation approach).** Use the actual physical reach $\delta_{\rm phys}(T)$ and six-contact weights $\nu_T$ of §39. For $0\le\delta\le\delta_{\rm phys}(T)$ let $\xi=(\delta_{\rm phys}(T)-\delta)/T^5$. Uniformly for small $T>0$,
+$$
+\begin{aligned}
+T^5\|\nu_T\|_{\rm TV}\xi-C\sqrt{T\xi}
+ &\le R_5(T,\delta)-R_6(T,\delta)\\
+ &\le T^5\|\nu_T\|_{\rm TV}\xi+CT .
+\end{aligned}
+$$
+Here $R_6=R_\infty=\delta\|\nu_T\|_{\rm TV}$, and the gap is asymptotic to $512\kappa\,\xi$ whenever $\xi/T\to\infty$.
+
+At the physical reach an attaining native pair has contrast $2\delta_{\rm phys}(T)\widehat r_T$ and oriented half-target gap $\delta_{\rm phys}(T)\|\nu_T\|_{\rm TV}$. Equations (39.7)–(39.10) give the normalized $C^4$ bound on $\widehat r_T(Ts)$, with supremum norm one. Contract the complete pair by $\eta>0$ and mask its signal. The remaining contrast is
+$$
+2\big[(1-\eta)\delta_{\rm phys}(T)-\delta\big]_+\,\widehat r_T .
+$$
+It has normalized $C^4$ norm at most $CT^5\xi$. Contraction provides the required nuisance slack without any jet correction. Its target loss is $O(\eta)$ by (39.2) and (39.13). Since $0\le\xi\le c_5+O(T)$ by (39.13), the contraction $\eta=\sqrt{T\xi}$ is less than one for small $T$. For $\xi>0$, Lemma 11.1 with this choice proves the lower bound after subtracting the exact six-age risk. At $\xi=0$ monotonicity under an increased cap gives the zero lower bound.
+
+For the upper bound choose five distinct fixed fractions of $[0,T]$. A compatible native chord has values bounded by $2\delta=O(T^5)$ at all five points. Taylor expansion at zero and inversion of the fixed normalized Vandermonde matrix bound jets $j=0,\ldots,4$ by $O(T^{5-j})$. Contract the endpoints by $AT$ and correct all five jets to zero with the zero-mass inverse, at cost $O(T)$ to the target and within the native slack. Equation (39.12) bounds the repaired half-gap by $D_5$. Hence the five-age compatible-range midpoint has risk at most $D_5+O(T)$. The identity $\delta_{\rm phys}(T)\|\nu_T\|_{\rm TV}=D_5+O(T)$ follows from (39.2) and (39.13), giving the claimed upper bound. $\square$
+
+## 14. Boundary heat observations with balanced influx
+
+**Corollary 14.1 (Transfer to prepared metric-graph states).** For the graph and positive lift in §§2 and 6 of this volume, the conclusions of Theorems 12.1 and 13.1 apply to observations at the driven tip on the prepared nonnegative states $E_i p$, with the same native gain bounds and target $a_i(v_p,w_x)=x^\top p$. The drive may be smooth, nonzero and of zero integrated conormal influx.
+
+The lift intertwines the passive diffusion with the finite heat flow on every prepared state and preserves its mass. The common inverse admittance of §6 gives the same known response $r_V$ at the observed tip in both labels. For any Borel stopped sampling rule, adding or subtracting $r_V$ age by age gives a policy in the other experiment with identical target loss, query cap and randomization. Each pre-seed error curve is unchanged under the correspondence, and repeat readings still agree. The integrated mass identity gives zero terminal mass change from the drive. Thus the comparisons and attaining designs transfer with the same risks. $\square$
+
+The author proof refines the fixed-parameter estimates of the parent volume, §§38–40. An independent GPT Pro review checked the two scaling calculations and requested explicit prefix-wise Gaussian conditioning and quantitative native slack, given in §§11–12. The $O(T)$ windows around the normalized thresholds remain open in general. Formal coverage is pending.
+
+## 追加锚（本行以下为增补区）
