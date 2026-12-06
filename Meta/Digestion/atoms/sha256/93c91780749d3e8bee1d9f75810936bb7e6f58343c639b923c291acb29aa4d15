@@ -1,0 +1,8 @@
+### Theorem 37.1. Counts and effective lengths remain uniformly recoverable
+
+Under (37.1), a finite common set of positive global scalar resolvent frequencies and a positive common additive error tolerance determine $V$, $E$ and $\beta_1=E-V+1$. The frequencies and tolerance depend only on the bounds in (37.1). For any prescribed positive accuracy, a finite common design also recovers the sorted effective edge lengths and sorted incident ratios to that accuracy, jointly with the counts.
+
+The complete exact response determines both multisets, with multiplicities, throughout the compact response extension defined below, including the number of zero incident ratios. For an individual physical graph, the complete scalar spectrum therefore determines the effective length multiset in addition to the invariants in Theorem 34.1. This last exact assertion needs no uniform bounds on a class: bounds can be chosen for the two fixed finite graphs being compared.
+
+This theorem asserts the existence of a design and its own positive tolerance. It supplies neither a sharp number of readings nor an explicit noise modulus. In particular it does not retain the $J+2$ bound or the polynomial decoder of §35 after setting $h_{\min}=0$.
+
