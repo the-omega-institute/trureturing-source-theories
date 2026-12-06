@@ -1,0 +1,33 @@
+**theorem 273.1 (closed joint-constraint slab for every complex eigenframe).** Every faithful complex trace-one two-mode density whose ordered cubic roots, divided by the second root, are $(r,1,c,cu)$ with
+
+$$
+ (r,c,u)\in\Omega_J=[49/25,51/25]\times[71/500,29/200]\times[4/25,41/50],
+ \tag{273.1}
+$$
+
+satisfies $\Delta(\rho)>10^{-6}$. Its joint eigenframe, actual marginals, occupations and coherences are unrestricted.
+
+Proof. Use the $170$-row joint system of §271 and its shifts (272.1). All physical frames satisfy it. The exact replay below verifies every leaf. Equations (272.3)–(272.6) give $T\Delta>T/10^6$ there, and the checked closed cover contains every point of (273.1). Divide by $T>0$. $\square$
+
+The replay entry point is [joint_cover.py](../wu-warm-coherence-evidence/sharp/joint_cover.py), using adjacent [joint_cuts.py](../wu-warm-coherence-evidence/sharp/joint_cuts.py), [sharp_cover.py](../wu-warm-coherence-evidence/sharp/sharp_cover.py), [cuts.py](../wu-warm-coherence-evidence/sharp/cuts.py), and the published [exact_replay.py](../wu-warm-coherence-evidence/lower/exact_replay.py) backend. From the evidence directory run `python3 -B joint_cover.py`. This no-option path uses the standard library and exact fractions.
+
+The finite data are [joint-certificate.json](../wu-warm-coherence-evidence/sharp/joint-certificate.json), $84171$ bytes, SHA-256 `f606a2a842ed1fba17b87a811ac102f969495e02f8259f3eb4ca15b24f1095a2`. Its nine families each have eight equality and $170$ upper multipliers. It has $2413$ leaves, maximum depth $24$, the exact domain (273.1), margin $1/1000000$, and exact Kraft sum $1$.
+
+The exact replay returns `PASS`. The minimum recomputed second expression in (272.6) is
+
+$$
+ \frac{36867802107660630643616832451628452326033147291312009178982267137}
+ {505138089208069960453458978641603160600593576767782912000000000000000000}>0.
+ \tag{273.2}
+$$
+
+This is an unnormalized certified excess above $T/10^6$, not an attained physical minimum. The independently checked prefix/Kraft conditions give the closed cover used in the proof. The replay sources have the following exact byte pins:
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `joint_cover.py` | 609 | `f7e913b84fcba0714527ac73b9f3c325480c37e032cd852a1a0439f0e32766e8` |
+| `joint_cuts.py` | 1386 | `dda031757335135efd0185318ae50ceb89273693191d545c299cdda15dbbd078` |
+| `sharp_cover.py` | 6997 | `576e1badc109d2f07cff49415fb7652a2b2318a6a687f25095e99f46690b00c0` |
+| `cuts.py` | 562 | `0ddec1b0d6bdbff54dd5535d7ce193726232256849c97c2d12abd80ebc519356` |
+| `exact_replay.py` | 9803 | `f51227f40e4e2d62a173f6d1f7e44cedaae9e962f7c5af5f5baafe6688639bea` |
+

@@ -1,0 +1,58 @@
+## 271. Rational Bloch cuts, spectator cuts and common occupations
+
+For any $t\in\mathbb Q$ and $s\in\mathbb Q_{>0}$, (270.3) implies the rational linear inequality
+
+$$
+ W^a_{ij}+W^a_{ji}+2t(q_i^b-q_j^b)
+ +(1-s)W^b_{ii}+(1-s^{-1})W^b_{jj}\le1+t^2.
+ \tag{271.1}
+$$
+
+Indeed $2tx-t^2\le x^2$, while, with $A=|z_i^b|$ and $B=|z_j^b|$,
+
+$$
+ (1-s)A^2+(1-s^{-1})B^2
+ =(A-B)^2-(\sqrt{s}A-B/\sqrt{s})^2
+ \le(A-B)^2\le|z_i^b+z_j^b|^2.
+$$
+
+Also $W^a_{ij}+W^a_{ji}\le(\sqrt{W^a_{ij}}+\sqrt{W^a_{ji}})^2$. These three bounds prove (271.1). Reversing $i,j$ gives the opposite orientation; in the fixed $i<j$ convention this is $(t,s)\mapsto(-t,s^{-1})$. For $s=1$ one recovers the earlier spectator cuts
+
+$$
+ W^a_{ij}+W^a_{ji}+2t(q_i^b-q_j^b)\le1+t^2.
+ \tag{271.2}
+$$
+
+All these are necessary physical constraints. A finite selection need not capture the full complex phase information of (270.3).
+
+Here are also the precise common-occupation constraints used below. Set $a_i=q_i^w$, $b_i=q_i^c$ and $p_i=|\langle00|\psi_i\rangle|^2$. The four physical occupation probabilities of $\psi_i$ are
+
+$$
+ (p_i,\ a_i-p_i,\ b_i-p_i,\ 1-a_i-b_i+p_i).
+ \tag{271.3}
+$$
+
+They are nonnegative, and orthonormal completeness makes each occupation column sum to one. Thus $\sum_i p_i=1$, $\sum_i a_i=\sum_i b_i=2$ and, for every nonempty proper subset $I\subset\{0,1,2,3\}$,
+
+$$
+ \sum_{i\in I}(a_i+b_i)\le |I|+1,\qquad
+ \sum_{i\in I}a_i+\sum_{i\notin I}b_i\ge1.
+ \tag{271.4}
+$$
+
+The first follows by $a_i+b_i\le1+p_i$ and $\sum_{i\in I}p_i\le1$; the second follows by $a_i,b_i\ge p_i$. Conversely, under $0\le a_i,b_i\le1$ and their stated totals, existence of such $p_i$ is equivalent to
+
+$$
+ \sum_i\max(0,a_i+b_i-1)\le1\le\sum_i\min(a_i,b_i).
+$$
+
+The left condition is exactly the family of first inequalities in (271.4), and the right condition is exactly the family of second inequalities: expand respectively a maximum and a minimum over all subsets. Empty and full subsets supply only redundant bounds. Choosing points in the four closed intervals $[\max(0,a_i+b_i-1),\min(a_i,b_i)]$ with sum one then gives (271.3). This proves that the twenty-eight rows in (271.4) retain precisely this projected common-occupation condition; it makes no assertion that every table satisfying it is a physical eigenframe.
+
+Use the row-major vector $v=(W_{00},\ldots,W_{33},C_{00},\ldots,C_{33})$ and the eight balance rows $Av=\mathbf1$ of (255.2). Define the joint upper system by appending to the ten rows (256.2), in order:
+
+1. The twelve rank-two projection rows (268.2), with their order fixed in §269.
+2. The $120$ spectator rows (271.2), ordered by mode $a=w,c$, then lexicographic $i<j$, then $t\in(-1,-3/4,-1/2,-1/4,-1/8,1/8,1/4,1/2,3/4,1)$ in this order.
+3. The twenty-eight occupation rows (271.4), ordered by increasing $|I|$, lexicographic $I$, first the upper inequality and then the negative of the lower inequality.
+
+The joint system has $170$ upper rows.
+

@@ -1,0 +1,27 @@
+## 270. The actual other-mode CAR algebra and its joint Bloch bound
+
+This append continues §§267–269 at Theory #515, immutable commit `6feccedc7bd8e2f9ba49e8706bb3ec3dc38e3e49`, with main-repository context `90789112339253a9b91369309f6d6429de354358`. Keep ordinary trace, natural logarithms, warm-first occupation order $00,01,10,11$, and precisely the original cubic functional $\Delta$ in (267.1). In particular
+
+$$
+\begin{gathered}
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+ J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+       \frac{\operatorname{diag}(1,4096)}{4097},\qquad
+ \alpha_0=\frac{255}{1456\log2}.
+ \tag{270.1}
+\end{gathered}
+$$
+
+The physical root odds remain $(2,16)$, hence the actual fields remain $(3\log2,12\log2)$. Both mixed powers and both actual Gibbs-field terms of (267.1) are retained. Let $\psi_0,\ldots,\psi_3$ be the same arbitrary complex orthonormal eigenframe for both transitions, and write
+
+$$
+ W^w_{ij}=W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2,\quad
+ W^c_{ij}=C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2,\quad
+ q_i^b=\langle\psi_i,J_bJ_b^*\psi_i\rangle=\sum_k W^b_{ik},\quad
+ z_i^b=\langle\psi_i,J_b\psi_i\rangle.
+ \tag{270.2}
+$$
+
+Thus $|z_i^b|^2=W^b_{ii}$; a diagonal transition is the squared loop amplitude, not the empty probability $q_i^b$.
+
