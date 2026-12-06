@@ -1,0 +1,47 @@
+**Theorem 499.1 (smooth achievability).** Assume $r\ge1$, $\tau<1$, and let $L\ge1$ be an integer. There is an environment-only forward channel $\mathcal C=\mathrm{id}_R\otimes T$ of environment dimension at most $2dr(1+d^2)^{L-1}+1$, preserving both actual marginals, the high corner, and Theorem 496.3's one-copy bound. A common joint CPTP decoder $\mathcal D$ gives the following comparison of the experiments $\{\rho^{\otimes N},Y^{\otimes N}\}$ and $\{\rho_T^{\otimes N},Y_T^{\otimes N}\}$ for every $N\ge1$.
+
+Proof. Choose $K_0$ from $H,F$ as before and $S=\sqrt\rho$. Enlarge $K_j$ to $K_{j+1}$ by all environmental coefficients of $S(R\otimes K_j)$, retaining $K_j$. Then $\dim K_{j+1}\le(1+d^2)\dim K_j$. Put $J_j=I_R\otimes\Pi_{K_j}$ and use shells $G_0=J_0$, $G_j=J_j-J_{j-1}$ for $1\le j<L$, $G_L=I-J_{L-1}$. Self-adjointness gives $G_iSG_j=0$ for $|i-j|>1$. Set
+
+$$
+U=\sum_{j=0}^L\cos(\pi j/(2L))G_j,\qquad
+V=\sum_{j=0}^L\sin(\pi j/(2L))G_j,\qquad U^2+V^2=I.
+$$
+
+Both are environment-only; $U$ is supported on $R\otimes K_{L-1}$, equals identity on $H,F$, and $V$ vanishes there. The forward map sends $X$ to the kept block $UXU$ and the flag block $\operatorname{Tr}_E(VXV)$ on $R$. Its environmental Kraus squares sum to identity. Therefore $P_T=P$, $Q_T=Q$, $0\le\Delta_T\le\Delta$, and the output likelihood is exactly $W_T=B\otimes I_{E_T}$. Since $UH=HU=H$ and $[H,\sigma]=0$, $H$ still reduces $\sigma_T$ and $HY_TH=Y_h$. Also $\mathcal C^*(F_T)=F$, so the same direct signed-corner proof gives the one-copy bound.
+
+The decoder first dephases kept/flag sectors, embeds the kept block, and sends a flag input $X_R$ to $\operatorname{Tr}(X_R)\omega_V$, where $\omega_V=V\rho V/\operatorname{Tr}(V\rho V)$ if the denominator is positive, and is any fixed joint density otherwise. Thus it discards the flag's retained system and prepares a joint state; it is a joint statistical decoder, with no environment-only claim. It satisfies
+
+$$
+\mathcal D\mathcal C(Y_h)=Y_h,\qquad
+\rho_{\rm out}:=\mathcal D\mathcal C(\rho)=U\rho U+V\rho V.
+$$
+
+Use root fidelity $F_{\rm rt}$. The amplitudes $[SU,SV]$ and $[US,VS]$ purify $\rho,\rho_{\rm out}$ on a common auxiliary space. Their Hilbert–Schmidt overlap is
+
+$$
+\sum_{i,j}\cos(\pi(i-j)/(2L))\|G_iSG_j\|_2^2\ge\cos(\pi/(2L)),
+$$
+
+because only adjacent shells contribute and the squared norms sum to one. For $Y_*=Y_h/(1-\tau)$ use the amplitude $M=\sqrt\sigma\sqrt W$, so $MM^\dagger=Y$. Its overlap with $HM/\sqrt{1-\tau}$ is $\sqrt{1-\tau}$. The same calculation for the actual output yields
+
+$$
+F_{\rm rt}(Y,Y_*)\ge\sqrt{1-\tau},\qquad
+F_{\rm rt}(Y_T,\mathcal C(Y_*))\ge\sqrt{1-\tau}.
+$$
+
+Fidelity monotonicity, multiplicativity, and the fidelity-to-trace-distance inequality now give, with $h_N(\tau)=\sqrt{1-(1-\tau)^N}$,
+
+$$
+\begin{aligned}
+\mathcal C^{\otimes N}(\rho^{\otimes N})&=\rho_T^{\otimes N},\\
+\tfrac12\|\mathcal C^{\otimes N}(Y^{\otimes N})-Y_T^{\otimes N}\|_1&\le2h_N(\tau),\\
+\tfrac12\|\mathcal D^{\otimes N}(Y_T^{\otimes N})-Y^{\otimes N}\|_1&\le2h_N(\tau),\\
+\tfrac12\|\mathcal D^{\otimes N}(\rho_T^{\otimes N})-\rho^{\otimes N}\|_1
+&\le\sqrt{1-\cos^{2N}(\pi/(2L))}\le\sqrt N\sin(\pi/(2L)).
+\end{aligned}
+$$
+
+For each benchmark direction, compare through the common normalized high state, transported by the corresponding channel. Pullback of effects proves the statements for arbitrary collective POVMs. For source prior $p$, the forward and reverse risk errors are bounded respectively by $2(1-p)h_N(\tau)$ and $p\sqrt N\sin(\pi/(2L))+2(1-p)h_N(\tau)$; cap each label error by one. $\square$
+
+In a small-loss sequence, $N\Delta=O(1)$, $\tau=o(\Delta)$ and $L\sqrt\Delta\to\infty$ imply vanishing errors, since $h_N\le\sqrt{N\tau}$ and $\sqrt N/L\to0$. The dimension bound can grow exponentially in $L$; no fixed-dimension collective theorem is inferred. The hard one-copy record is $L=1$. At $\tau=0$ the benchmark comparisons are exact. At $\tau=1$, $Y_*$ is undefined and only trivial unit bounds apply; $r=0$ likewise supplies only the trivial one-copy/benchmark assertions. Singular ranks require no inverse of $\rho$ or $Y_h$.
+

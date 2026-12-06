@@ -1,0 +1,10 @@
+**Lemma 496.2 (sharp corner estimate).** For any density $Z$ and projection $H$, if $t=\operatorname{Tr}((I-H)Z)$, then $\|Z-HZH\|_1\le g(t)$.
+
+Proof. Purify $Z$ by a unit vector $v=h+\ell$ whose two components are the projections by $H\otimes I$ and its complement. Their squared norms are $1-t,t$. In their normalized span, $|v\rangle\langle v|-|h\rangle\langle h|$ has matrix
+
+$$
+\begin{pmatrix}0&\sqrt{t(1-t)}\\ \sqrt{t(1-t)}&t\end{pmatrix},
+$$
+
+of trace norm $g(t)$. Partial trace contracts the Hermitian trace norm; the endpoints follow directly. Sharpness already occurs for actual Petz data: $E=\mathbb C$, $\sigma=Q=\operatorname{diag}(1/3,2/3)$, $\rho=P=|v\rangle\langle v|$, $v=(3/5,4/5)$, and $H=|0\rangle\langle0|$. Here $Y=\rho$, $t=16/25$, and the corner error is $8\sqrt{13}/25$. This proves sharpness of the corner estimate, not of a compression constant or a positive-loss score. $\square$
+
