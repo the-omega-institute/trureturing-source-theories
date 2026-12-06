@@ -1,0 +1,38 @@
+## 151. Independent finite evidence and remaining boundary
+
+The accompanying independent `replay.py` imports no proposed checker.
+It uses exact rational pairs and sign comparison by rational square
+tests, without floating point. It verifies literal petal products and
+all their internal minimizer ties, 2,472 endpoint-row comparisons
+against exhaustive offline Bob vertex paths, 1,806 fixed/free-start
+bound cases, the six excursions in §147's cutoff, exact equality hits,
+and physical prefixes of the attaining words. Long unbalanced words
+also exercise thirty off-diagonal minimizing occurrences; diagonality
+is used only where proved by a spread bound.
+
+For §148 it covers all 234,374 arcs in the duration-eight cutoff by
+exact row aggregation with preserved word multiplicities, checking
+2,508 distinct row/target cases. Keeping the best arc for each fixed
+source, target and duration is safe for cycle-ratio maximization. The
+finite cycle maximum is exactly one, attained by the physical
+$R_2T_2,J_1$ cycle. Terminal-phase costs are checked separately
+from scalar increments. At a common physical time it constructs
+sixteen two-coordinate grid prefixes and checks all 120 separating
+suffixes, with maximum suffix duration 156 in that finite fixture.
+It also checks closed-endpoint positive witnesses and the nonpositive
+branch. These checks corroborate the formulas; the proofs above, not
+finite sampling, establish density, termination, cutoff and nonregularity.
+
+The source audit independently retrieves the original v1 HTML and
+compares immutable local Git blobs at the two fixed pins. The source
+and replay manifests retain the exact objects, claims and native
+process exits. No Lean build, Git mutation, worktree, posting or further
+dispatch is part of this audit. The appendix is prepared for tracking;
+it has not been staged, committed or appended to the source repository.
+
+General nonsynchronizing primitive matrices, arbitrary projective
+couplings and the unrestricted Question 6.1 exact-value and
+field-membership assertions remain outside these results. Exact
+asymptotic rate computation and failure of a finite pointwise Boolean
+recoding coexist on the same common-reset primitive example.
+

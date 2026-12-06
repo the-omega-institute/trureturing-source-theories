@@ -1,0 +1,85 @@
+## 143. The recognizable physical class and its terminal phases
+
+Put $\alpha=\sqrt2$, $L=1+\alpha$, and
+$x(D,E)=(-D-E,D,E)$. Bob has vertices $0,1,2$ and every directed
+edge, including loops. Alice has a hub $H$, five distinct hub loops
+$I,X^+,X^-,Y^+,Y^-$, and $r\ge1$ directed petals from the hub to
+itself. A petal is a chain of length $\ell_s\ge1$; its interior
+vertices have no alternative incident choices, and different petals
+have disjoint interiors. Its actual edge matrices are finite inputs.
+
+For the five loops require
+
+$$
+ P_a(i,j)=q_a(j)+C_a(i,j),\quad C_a(i,i)=0,\quad
+ C_a(i,j)\ge20\ (i\ne j),
+$$
+$$
+ q_I=0,\quad q_{X^+}=(-1,1,0),\quad
+ q_{X^-}=(\alpha,-\alpha,0),\quad
+ q_{Y^+}=(-1,0,1),\quad q_{Y^-}=(\alpha,0,-\alpha).
+$$
+
+Compute every petal's literal min-plus product, requiring
+
+$$
+ J_s(i,j)=h_s-b_s(i)+v_s(j),\quad
+ b_s=x(\beta_s,\gamma_s),\quad 0\le\beta_s,\gamma_s\le L,
+ \quad v_s=x(D_s,E_s),\quad 0\le D_s,E_s<L. \tag{143.1}
+$$
+
+All parameters belong to $K$. Product calculation and all these
+conditions are finite exact tests. Alice is strongly connected through
+the hub and has the loop $I$; Bob has a positive adjacency matrix.
+Both graphs are primitive. The physical first returns to $H$ are
+the five loops and the petals. A loop word followed by a petal is a
+first return to the *reset set*; its loop part is not bounded a priori.
+This distinguishes the cutoff below from merely enumerating physical
+first returns to the hub.
+
+For a row $A$, the exact update and product law are
+
+$$
+ \Phi_e(A)_j=\min_i(A_i+P_e(i,j)),\qquad
+ (P_u\otimes P_v)(i,j)=\min_k(P_u(i,k)+P_v(k,j)). \tag{143.2}
+$$
+
+Splitting and concatenating attaining Bob walks proves these formulas;
+every intermediate vertex is retained. A prescribed Bob start uses a
+zero entry there and infinity elsewhere; a free start uses the zero row.
+The terminal readout is always the minimum of the resulting row.
+
+Starting just after a reset of type $t$, use row $v_t$. For any
+loop word $w$, let $A_t(w)=\Phi_w(v_t)$ and set
+
+$$
+ c_{t,s}(w)=\min_i(A_t(w)_i+h_s-b_s(i)),\qquad
+ d_s(w)=|w|+\ell_s.
+$$
+
+The output is **exactly** $c_{t,s}(w)\mathbf1+v_s$. Thus these
+$c$'s add as normalized scalar increments. They are not, in general,
+the free-terminal costs of the arcs. For a sequence of completed resets,
+starting from the zero row, write its first increment as $c_{*,s_1}$.
+Its exact free-terminal cost is
+
+$$
+ c_{*,s_1}+\sum_{j=2}^m c_{s_{j-1},s_j}
+                  +\min_i v_{s_m}(i). \tag{143.3}
+$$
+
+The state-specific last term must be retained for exact word scoring.
+It is uniformly bounded and therefore does not change a rate. The
+common-reset subcase is $v_s=0$ for every $s$, when the last term
+vanishes and the scalar sum itself is the exact cost at completed resets.
+
+Let $S(A)=\frac13\sum_iA_i$. The diagonal candidates in (143.2)
+give $S(\Phi_a(A))\le S(A)$ for every finite row and every loop,
+whether or not other Bob paths minimize. Since $S(v_t)=S(b_s)=0$,
+
+$$
+ c_{t,s}(w)\le h_s+S(A_t(w))\le h_s. \tag{143.4}
+$$
+
+This bound covers all loop words, all clipping and all tied predecessors.
+

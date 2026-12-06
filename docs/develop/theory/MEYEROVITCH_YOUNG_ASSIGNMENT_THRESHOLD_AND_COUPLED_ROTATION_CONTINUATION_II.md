@@ -2381,3 +2381,594 @@ retain the original asymptotic objective. The broader arbitrary
 primitive Bob graph and field-membership question remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 142. Scope: finite renewal computation and a separate prefix obstruction
+
+Use Meyerovitch–Young, *Rationality and computability of the covering
+radius for sofic shifts*, arXiv:2603.21449v1, §§2.2, 4 and Question 6.1.
+Graphs are finite directed multigraphs, loops are allowed, and Bob chooses
+his whole legal walk after seeing Alice's whole walk. The displayed
+finite-word optimization leaves both Bob endpoints free. The prose just
+before that display repeats Alice's graph letter for Bob; the display,
+and the matrix proof below, use Bob's graph. Write
+
+$$
+ W(w)=\min_{q\in\mathcal W_{|w|}(G_B)}\sum_tP(q_t,w_t),\qquad
+ F_n=\max_{w\in\mathcal W_n(G_A)}W(w),\qquad V=\lim_nF_n/n.
+$$
+
+Theorem C concerns integer payoffs and extends by scaling to rational
+payoffs. The results here concern a recognizable subclass over
+$K=\mathbb Q(\sqrt2)$, with its positive embedding, and establish neither
+unrestricted assertion of Question 6.1.
+
+The comparison sources are main
+`d640932c76fbe70fd4672b594d7c2d9818960e0e` and Theory
+`8cc022cc1f63b6e7f7c0fc8aa52cf8f7f626bd32`. Continuation II §100 already
+uses a witness, a bound on simple reset cycles and physical durations to
+obtain a finite cutoff. Sections 132–133 compute exact event-phase
+compensation, retaining rational ties and unattained irrational endpoints,
+and give an occupation optimum under a phase-adjusted cycle certificate.
+Sections 134–135 supply signed physical examples and non-discrete rows.
+Sections 137–140 retain every internal Bob walk in return products and
+use real durations; deleting the hub makes the complete physical
+first-return menu finite. We retain these principles. The new
+recognizable renewal hypotheses below supply a different sufficient
+upper bound, without requiring the event-phase occupation certificate.
+Continuation I §66 already supplies observable-register and fixed closed
+threshold obstructions; the separation method used below is credited to
+that predecessor.
+
+In main, `MeyerovitchYoungQ61Complete.matrixMinimum_spec` and
+`finite_horizon_reduction` treat the original physical optimization.
+`Q61AssignmentGuards.endpointScores_spec`, `matrixMinimum_eq_inf`,
+`endpointUpdate_eq_assignment_iff`, `assignment_certificate`,
+`endpointUpdate_difference` and `walk_assignment_certificate` supply
+the endpoint and assignment framework. `Q61FiniteIntermarkCap` gives
+same-length dominated replacements under its own hypotheses, including
+arbitrary monotone terminal readouts; it is not a word-preserving Boolean
+quotient theorem. `MeyerovitchYoungQ61CycleValue` concerns a particular
+subcritical reachable-score graph, and `MeyerovitchYoungQ61DFAIntersection`
+concerns its particular integer delimiter encoding. Neither is a
+universal finite quotient of the irrational rows below.
+
+The mathematical sources for this addition are `q61/proof.txt`
+(SHA256 `e7962c740c0516c6c94854381840fb9905e71d2a2887eb27ed4069d40966e0c8`)
+and the owner's `q61-distinct-reset-cycles-proof.txt`
+(SHA256 `69e021fae1c65f35af3ed721398ac35e79284ca3903400729facd3a0a96044c2`).
+The endpoint normalization, detailed cutoff proof and exact replay below
+were independently checked for this appendix. These are mathematical
+proofs with native arithmetic evidence, not newly compiled Lean theorems.
+
+## 143. The recognizable physical class and its terminal phases
+
+Put $\alpha=\sqrt2$, $L=1+\alpha$, and
+$x(D,E)=(-D-E,D,E)$. Bob has vertices $0,1,2$ and every directed
+edge, including loops. Alice has a hub $H$, five distinct hub loops
+$I,X^+,X^-,Y^+,Y^-$, and $r\ge1$ directed petals from the hub to
+itself. A petal is a chain of length $\ell_s\ge1$; its interior
+vertices have no alternative incident choices, and different petals
+have disjoint interiors. Its actual edge matrices are finite inputs.
+
+For the five loops require
+
+$$
+ P_a(i,j)=q_a(j)+C_a(i,j),\quad C_a(i,i)=0,\quad
+ C_a(i,j)\ge20\ (i\ne j),
+$$
+$$
+ q_I=0,\quad q_{X^+}=(-1,1,0),\quad
+ q_{X^-}=(\alpha,-\alpha,0),\quad
+ q_{Y^+}=(-1,0,1),\quad q_{Y^-}=(\alpha,0,-\alpha).
+$$
+
+Compute every petal's literal min-plus product, requiring
+
+$$
+ J_s(i,j)=h_s-b_s(i)+v_s(j),\quad
+ b_s=x(\beta_s,\gamma_s),\quad 0\le\beta_s,\gamma_s\le L,
+ \quad v_s=x(D_s,E_s),\quad 0\le D_s,E_s<L. \tag{143.1}
+$$
+
+All parameters belong to $K$. Product calculation and all these
+conditions are finite exact tests. Alice is strongly connected through
+the hub and has the loop $I$; Bob has a positive adjacency matrix.
+Both graphs are primitive. The physical first returns to $H$ are
+the five loops and the petals. A loop word followed by a petal is a
+first return to the *reset set*; its loop part is not bounded a priori.
+This distinguishes the cutoff below from merely enumerating physical
+first returns to the hub.
+
+For a row $A$, the exact update and product law are
+
+$$
+ \Phi_e(A)_j=\min_i(A_i+P_e(i,j)),\qquad
+ (P_u\otimes P_v)(i,j)=\min_k(P_u(i,k)+P_v(k,j)). \tag{143.2}
+$$
+
+Splitting and concatenating attaining Bob walks proves these formulas;
+every intermediate vertex is retained. A prescribed Bob start uses a
+zero entry there and infinity elsewhere; a free start uses the zero row.
+The terminal readout is always the minimum of the resulting row.
+
+Starting just after a reset of type $t$, use row $v_t$. For any
+loop word $w$, let $A_t(w)=\Phi_w(v_t)$ and set
+
+$$
+ c_{t,s}(w)=\min_i(A_t(w)_i+h_s-b_s(i)),\qquad
+ d_s(w)=|w|+\ell_s.
+$$
+
+The output is **exactly** $c_{t,s}(w)\mathbf1+v_s$. Thus these
+$c$'s add as normalized scalar increments. They are not, in general,
+the free-terminal costs of the arcs. For a sequence of completed resets,
+starting from the zero row, write its first increment as $c_{*,s_1}$.
+Its exact free-terminal cost is
+
+$$
+ c_{*,s_1}+\sum_{j=2}^m c_{s_{j-1},s_j}
+                  +\min_i v_{s_m}(i). \tag{143.3}
+$$
+
+The state-specific last term must be retained for exact word scoring.
+It is uniformly bounded and therefore does not change a rate. The
+common-reset subcase is $v_s=0$ for every $s$, when the last term
+vanishes and the scalar sum itself is the exact cost at completed resets.
+
+Let $S(A)=\frac13\sum_iA_i$. The diagonal candidates in (143.2)
+give $S(\Phi_a(A))\le S(A)$ for every finite row and every loop,
+whether or not other Bob paths minimize. Since $S(v_t)=S(b_s)=0$,
+
+$$
+ c_{t,s}(w)\le h_s+S(A_t(w))\le h_s. \tag{143.4}
+$$
+
+This bound covers all loop words, all clipping and all tied predecessors.
+
+## 144. Actual dense phase reachability and an effective positive witness
+
+On $x(D,E)$ with $0\le D,E<L$, the spread is at most
+$3L<8<20$. Every off-diagonal candidate is strictly larger than its
+diagonal candidate. Therefore the following are literal min-plus
+updates: use $X^+$ if $D<\alpha$, otherwise $X^-$, obtaining
+$D\mapsto D+1\pmod L$ in $[0,L)$, while fixing $E$. Use
+the analogous rule for $Y$. The equality branch $D=\alpha$ uses
+$X^-$ and reaches zero exactly. The loop $I$ fixes every such row.
+
+Since $1/L=\alpha-1$ is irrational, the two coordinates can be
+advanced separately to a dense subset of the square, from zero or from
+any $v_t$. The projective coordinates relative to Bob state zero are
+$(2D+E,D+2E)$; their linear map has determinant three. This is a
+two-dimensional physical projective set. It does not assert that the
+dynamics cannot be diagonalized by changing coordinates, or that the
+maximizing positive-rate periodic word has a dense orbit.
+
+For these balanced words the scalar reward is exactly
+
+$$
+ h_s+\min(-D-E+\beta_s+\gamma_s,
+                  D-\beta_s,E-\gamma_s). \tag{144.1}
+$$
+
+Its supremum is $h_s$, including targets at $\beta_s=L$ or
+$\gamma_s=L$, approached from below. Equality requires
+$(D,E)=(\beta_s,\gamma_s)$; density never supplies an exact hit.
+If $h_s>0$, exact enumeration of balanced words therefore finds a
+strictly positive reward and terminates.
+
+For an explicit common-reset bound let $h=h_{\max}>0$,
+$\eta=\min(h,L/2)$, and choose the first continued-fraction
+denominator $q\ge16L/\eta$ of $1/L=[0;2,2,\ldots]$.
+The recurrence gives $q<48L/\eta$. The $q$ orbit points are a
+circle net of radius at most $3L/(2q)$: compare them with the grid
+of a convergent $p/q$, using $|1/L-p/q|<1/q^2$.
+Move each target into $[\eta/8,L-\eta/8]$; its movement is at most
+$\eta/8$. The net error is at most $3\eta/32<\eta/8$, so
+there is no wrap and the original target error is less than $\eta/4$.
+Two blocks of at most $q-1$ rotations then give a reward
+$c_0\ge h/2>0$, with duration at most
+$2(q-1)+\ell_s$. Enumeration uses exact comparisons throughout.
+The same net can be translated for a prescribed initial phase; qualitative
+density alone already proves termination in the distinct-phase theorem.
+
+## 145. Exact common-reset cutoff
+
+**Theorem 145.1.** In the subcase $v_s=0$, if
+$h_{\max}\le0$, then $V=0$. If $h_{\max}>0$, find a
+physical excursion with reward $c_0>0$, duration $d_0$, and
+rate $\mu=c_0/d_0$. Put
+
+$$
+ N=\lfloor h_{\max}/\mu\rfloor.
+$$
+
+Then
+
+$$
+ V=\max_{s,w:\ |w|+\ell_s\le N}
+                  \frac{c_s(w)}{|w|+\ell_s}\in K. \tag{145.1}
+$$
+
+Proof. Every reset returns the normalized row to zero, so complete
+excursions add exactly. By (143.4), an excursion with duration $d>N$
+has rate at most $h_{\max}/d<\mu$, including when the quotient
+defining $N$ is an integer. The witness itself has $d_0\le N$.
+Thus the finite maximum $\lambda\ge\mu$ bounds every excursion
+reward by $\lambda d$.
+
+A final loop word has free-terminal cost at most its mean, hence at most
+zero. A final unfinished petal adds at most a fixed constant: extend an
+attaining prefix Bob path along at most $\ell_{\max}$ actual edges.
+Consequently every word has cost at most $\lambda n+O(1)$. Repeat
+a maximizing excursion. Its completed periods add exactly, and every
+unfinished period has bounded length and bounded payoff, giving
+$W(\text{prefix}_n)=\lambda n+O(1)$ at every physical horizon.
+
+If $h_{\max}\le0$, all complete excursions and every terminal loop
+word have nonpositive cost, so $F_n\le O(1)$. The loop $I^n$
+fixes zero and attains zero at the hub. This proves $V=0$, including
+the inclusive equality case. In particular a periodic attaining word is
+available in this branch as well. $\square$
+
+The explicit witness above gives
+$N\le4q+2\ell_{\max}=O(\ell_{\max}+1/\min(h,1))$.
+Direct depth-first enumeration takes $O(r5^N)$ ordered-field
+operations after the actual petal products have been computed, and
+$O(N+r)$ field storage. This is not a polynomial-time bound in the
+binary input length. If that length is $B$, a selected path sum of
+at most $N$ input entries has rational-pair bit length
+$O(B+\log N)$, by using a common denominator of the finite input.
+
+## 146. Exact cutoff with distinct reset outputs
+
+**Theorem 146.1.** For the full class (143.1), $V=0$ if
+$h_{\max}\le0$. Otherwise choose a reset type $t$ with
+$h_t=h_{\max}$, and a balanced self-arc with
+$c_{t,t}(w_0)>0$, obtained by the terminating search in §144.
+Let $\mu=c_{t,t}(w_0)/d_t(w_0)>0$ and put
+
+$$
+ N=\left\lfloor\frac{r h_{\max}}{\mu}\right\rfloor. \tag{146.1}
+$$
+
+Enumerate every arc $t\to s$ of physical duration at most $N$,
+using its actual min-plus reward. The largest reward-to-duration ratio
+of a directed cycle in this finite multigraph is exactly $V\in K$.
+An ultimately periodic legal Alice word attains it at every physical
+horizon. These assertions hold for fixed or free Alice and Bob starts,
+always with free terminals.
+
+Proof. Consider first the possibly infinite reset multigraph containing
+every loop word followed by every next petal. Each simple directed cycle
+has at most $r$ arcs and, by (143.4), total scalar reward at most
+$r h_{\max}$. If its total physical duration exceeds $N$, its
+rate is strictly less than $\mu$. Every simple cycle with rate at
+least $\mu$ therefore has total duration at most $N$, and hence
+every one of its positive-duration arcs is enumerated. The positive
+self-witness is itself enumerated. The maximum cycle ratio
+$\lambda\ge\mu$ exists in the finite graph. Every unrestricted
+simple cycle has rate at most $\lambda$; cycle decomposition gives
+the same bound for every closed reset walk. Notice that it is the
+*total duration of a competitive simple cycle* which is bounded. An
+individual arc cannot be discarded merely because its own rate is low.
+
+After the first reset, decompose any finite reset-state path into simple
+cycles and a remaining open simple path. The latter has at most
+$r-1$ arcs, whose total reward is at most $(r-1)h_{\max}$,
+even though their total duration may be arbitrarily large. The first
+reset from zero has reward at most $h_{\max}$. The last loop
+segment has free-terminal cost at most zero from its normalized phase;
+an unfinished petal has a bounded additional cost. Equation (143.3)
+also retains the bounded final phase term at an exact return. Since
+$\lambda>0$, all durations omitted from the cycle bound can be
+absorbed into $\lambda n$. This gives
+$F_n\le\lambda n+O(1)$, including words with no reset.
+
+Reach the start phase of a maximizing cycle by taking its petal once,
+then repeat the cycle. The scalar increment per period is its exact
+cycle reward; the starting and ending phase coincide, so the terminal
+phase correction is the same at every period boundary. Every partial
+period has bounded length and payoff. Thus
+$W(\text{prefix}_n)=\lambda n+O(1)$ for all $n$.
+
+If $h_{\max}\le0$, completed reset increments are nonpositive.
+The same mean and terminal bounds give $F_n\le O(1)$. From the
+hub, $I^\infty$ fixes zero. From another initial Alice vertex,
+reach the hub, take one entire petal and then use $I^\infty$, which
+fixes its phase. This is ultimately periodic and has value zero.
+
+For completeness, any initial Alice chain fragment has uniformly
+bounded length. Its finite output row is within a fixed sup norm of
+zero, and all subsequent min-plus products preserve that comparison by
+monotonicity and additive homogeneity. This transfers uniform upper
+bounds from the hub and gives access for the lower construction. For
+any nonempty physical word completeness of Bob's graph gives
+
+$$
+ 0\le W^{\rm fix}(w)-W^{\rm free}(w)
+ \le \max_{e,i,i',j}|P_e(i,j)-P_e(i',j)|. \tag{146.2}
+$$
+
+Replace the first edge of a minimizing free-start Bob path by the edge
+from the prescribed start to the same first destination. Every remaining
+edge is unchanged and legal. This proves (146.2), and transfers the
+asymptotic assertions, without identifying fixed-start and free-start
+finite hitting events. Finally enumerate simple cycles in the finite
+graph and compare their field rewards divided by positive integer
+durations. Exact field arithmetic, order and floor are computable, so
+the algorithm terminates and decides equality and both closed
+comparisons of $V$ with any supplied threshold in $K$. $\square$
+
+## 147. A common-reset primitive example of value one third
+
+Use the five loop matrices of §143, with off-diagonal fees
+$C^0+aD$, for $a=0,1,2,3,4$ in the displayed loop order, where
+
+$$
+ C^0=\begin{pmatrix}0&20&21\\22&0&23\\24&25&0\end{pmatrix},\qquad
+ D=\begin{pmatrix}0&1&2\\3&0&4\\5&6&0\end{pmatrix},
+$$
+
+and all diagonals are zero. Let the one reset petal be $RT$,
+$H\to U\to H$, and define its physical matrices by
+
+$$
+ u=(2,0,1),\quad v=(0,1,-1),\quad t=(0,2,1),\qquad
+ P_R(i,j)=u_i+v_j,\quad P_T(i,j)=t_i.
+$$
+
+Its actual product is $J(i,j)=u_i$, because
+$\min_k(v_k+t_k)=\min(0,3,0)=0$. Both minimizing intermediate
+states $0,2$ remain legal and are retained. This is (143.1) with
+$h=1$, $(\beta,\gamma)=(1,0)$, $v_s=0$, and duration two.
+
+The excursion rewards for loop words
+$\varepsilon,I,X^+,X^-,Y^+,Y^-$ are respectively
+$0,0,1,-\alpha,0,1-\alpha$. The positive excursion $X^+RT$
+has rate $1/3$ and gives the exact cutoff $N=3$, so
+$V=1/3$. Equivalently every excursion costs at most one, the
+only duration-two excursion costs zero, and all other ones have
+duration at least three.
+
+Prescribe Alice start $U$ and Bob start zero. The compulsory first
+edge $T$ produces row zero both from that fixed Bob start and from
+a free Bob start. Its one unit of physical time is retained. Therefore
+
+$$
+ W(TwRT)=\min_i(A(w)_i+u_i),\quad A(w)=\Phi_w(0), \tag{147.1}
+$$
+
+under both Bob conventions. In particular
+$W(TRT)=W(TX^+X^+RT)=0$, $W(TX^+RT)=1$, and
+$W(TX^-RT)=-\alpha$. Equality really belongs to the closed
+threshold considered next. The infinite word $T(X^+RT)^\infty$
+attains $1/3$ at every physical horizon.
+
+The principal absolute mixed two-by-two differences of $C^0$
+include $42,45,48$. A constant off-diagonal-toll matrix has only
+the nonzero magnitudes $|c|,2|c|$; row and column offsets cancel
+from mixed differences and independent permutations preserve their
+absolute multiset. Thus even $C^0$ has no such common-toll form
+under those operations. This excludes that specific gauge, not arbitrary
+nonlocal encodings.
+
+## 148. A strict optimum requiring distinct physical reset phases
+
+Use constant off-diagonal loop fees twenty. Take
+
+$$
+ v_1=0,\quad v_2=x(1,0),\quad b_1=v_2,\quad b_2=0,\quad
+ h_1=1,\ h_2=2,\quad \ell_1=1,\ \ell_2=2.
+$$
+
+Petal one is a hub loop with matrix $J_1(i,j)=1-b_1(i)$.
+Petal two consists of actual edges $R_2,T_2$ with
+$P_{R_2}(i,k)=2$ and $P_{T_2}(k,j)=v_2(j)$. Thus its
+literal product is $J_2(i,j)=2+v_2(j)$, with all three
+intermediate Bob vertices tied. Both graphs remain primitive.
+
+For immediate petals, the exact normalized increment table is
+
+$$
+ (c_{t,s}(\varepsilon))_{t,s}
+       =\begin{pmatrix}0&2\\1&1\end{pmatrix}.
+$$
+
+Column two has output phase minimum $-1$. Its actual terminal
+costs from these initial rows are therefore respectively one and zero,
+not the scalar increments two and one. Column one's phase minimum is
+zero. This explicitly illustrates (143.3).
+
+Alternating the immediate petals gives scalar reward three in physical
+duration three and returns to its starting phase. Starting from zero,
+the actual period $R_2T_2J_1$ even returns the row to
+$3\mathbf1$. Every arc has reward $c\le h_s=\ell_s\le d_s$,
+so $V=1$. The period and its partial prefixes attain this rate
+at every physical horizon, with a bounded error.
+
+Using only petal one repeatedly is strictly worse even if arbitrary
+loop words are inserted: the immediate self-arc has reward zero, and
+each nonempty one has rate at most $1/2$. For petal two, the
+immediate self-arc has reward one in duration two, and every nonempty
+self-arc has rate at most $2/3$. The same bounds extend to
+nonperiodic concatenations of those self-arcs; long unfinished loop
+segments have nonpositive normalized terminal cost and unfinished
+petals add only a constant. Pure loop words have value at most zero.
+Thus an optimizer using a single reset type cannot attain one. A cycle
+through distinct actual phases is needed; maximizing a single
+petal recurrence does not compute this example's value.
+
+The immediate type-two self-arc supplies $\mu=1/2$. Theorem 146.1
+gives $N=8$. The native exact enumeration below checks that complete
+cutoff, rather than inferring the alternating optimum from a selection
+of short words alone.
+
+## 149. One closed pointwise threshold has no finite Boolean observer
+
+In the physical example of §147 define
+$\mathcal L_0=\{w\text{ legal from }U:W^{\rm fix}(w)\ge0\}$.
+This language is not regular. More strongly, no fixed finite number of
+control states decides it from the original edge word, even if all
+transitions and the final decision may depend arbitrarily on the exact
+time. The same statement holds with free Bob start.
+
+First choose any $m$ distinct reachable balanced $X$ phases in
+$(0,1/8)$. Prefix them by the actual edge $T$, and pad them
+with $I$ to a common length at the hub. Their exact rows are
+$(-d,d,0)$; time padding changes none of them. For $d<d'$, put
+$\delta=d'-d$. Follow the balanced $X$ rotation from $d$
+until it lands at $y\in(2-\delta,2)$. Use that literal common
+suffix on both prefixes. Its two phase tracks remain in
+$[0,L)$ and $[\delta,L+\delta)$, so their row spreads are
+less than $2(L+\delta)<6<20$. Every step is therefore the true
+diagonal min-plus update on both tracks, including all competing Bob
+paths. Appending the actual $RT$ gives costs
+
+$$
+ \min(2-y,y,1)=2-y>0,\qquad
+ \min(2-y-\delta,y+\delta,1)=2-y-\delta<0.
+$$
+
+Thus these $m$ same-time prefixes have pairwise distinct right
+residuals for the single threshold. Equal control states at equal time
+would remain equal after any common suffix, even with time-dependent
+rules, contradicting this separation. Since $m$ is arbitrary, a
+fixed finite controller is impossible. A DFA is a special case, and
+determinization also excludes finite nondeterministic recognition.
+
+The one readout observes both projective coordinates. To see this,
+choose $m$ distinct reachable $X$ phases and $m$ distinct
+reachable $Y$ phases in $(0,1/8)$. Pad each block separately
+to a common length $k$. The $m^2$ prefixes
+$Tu_iI^{k-|u_i|}v_jI^{k-|v_j|}$ all have physical length
+$2k+1$ and row $x(d_i,e_j)$. Their reset readout is
+
+$$
+ c(D,E)=\min(2-D-E,D,1+E). \tag{149.1}
+$$
+
+For two prefixes with $d<d'$, let $\delta=d'-d$, and take a
+balanced $X$ word from $d$ landing in $(L-\delta,L)$.
+Its first letter is $X^+$; replace just that letter by $X^-$.
+Every nonempty partial $D$ is now its former value minus $L$.
+The final values on the two tracks are negative and positive,
+respectively, both of magnitude less than $1/8$. Both unchanged
+$E$'s lie in $(0,1/8)$, so (149.1) has strictly opposite signs.
+All intermediate row spreads are less than eight, so the claimed
+translations are actual minima on both inputs.
+
+If $D$'s coincide, order the $E$'s as $e<e'$, put
+$\delta=e'-e$, and take a balanced $Y$ word from $e$
+landing in $(\alpha-\delta,\alpha)$. Replace its first $Y^+$
+by $Y^-$. The two final $E$'s lie strictly below and above
+$-1$. The common $D\in(0,1/8)$ and the first term in
+(149.1) are positive, so $1+E$ separates the signs. Again the
+intermediate spread is less than eight. Consequently all $m^2$
+same-time residuals are distinct. The exact equality words in §147
+are accepted; none of these arguments substitutes a strict threshold.
+
+This rules out finite Boolean observation preserving the original word
+and exact threshold, with a free exact clock. It does not rule out the
+existing finite min-plus automaton with numerical endpoint scores, an
+unbounded numerical accumulator, arbitrary nonlocal encodings, or a
+finite graph computing only the optimal rate. In fact each individual
+finite-word threshold is computable by (143.2). Nonregularity is not
+undecidability.
+
+## 150. What the finite graph transfers, including zero temperature
+
+Expand each retained arc into a separate chain of its actual positive
+integer duration, with its original physical labels. Put its scalar
+increment on the last edge and zero on the other edges. In the
+distinct-phase case retain its reset-state endpoint and terminal output
+$\min v_s$. At completed returns this gives (143.3) exactly on
+represented paths; in the common-reset case no terminal correction is
+needed. Finite partial chains have a uniformly bounded discrepancy from
+their physical cost. Maximum cycle ratio is exactly the original
+optimal rate. Nothing in this construction identifies the discarded
+excursions' wordwise hitting behavior. In the distinct-phase case a
+cutoff argument excludes long competitive *simple cycles*, rather than
+proving every omitted arc has low individual rate.
+
+For the original physical language, count every legal Alice word once,
+from a fixed allowed start, and let
+
+$$
+ Z_n(t)=\sum_{|w|=n}\exp(tW(w)),\qquad
+ P(t)=\lim_n n^{-1}\log Z_n(t),\quad t>0.
+$$
+
+This limit exists in these classes. For hub-to-hub words and free Bob
+start, $W(uv)\ge W(u)+W(v)$, by restricting any whole Bob path
+to its two parts. Thus their partition sums are supermultiplicative.
+The loop $I$ makes them nonzero at every length and bounded edge
+payoffs give an exponential upper bound, so Fekete's lemma applies.
+Any hub-start word can be closed along the rest of its current petal
+using at most $\ell_{\max}$ extra edges. Its cost drops by at most
+$C=\ell_{\max}\max_{e,i,j}|P_e(i,j)|$. Recovering the original
+word as a prefix yields
+
+$$
+ Z_n^{HH}\le Z_n^{H,\mathrm{all}}
+       \le e^{tC}\sum_{j=0}^{\ell_{\max}}Z_{n+j}^{HH}.
+$$
+
+Hence the same pressure limit holds with a free terminal. Bounded
+initial fragments, sup norm comparison of finite initial rows, and
+(146.2) transfer it to the other stated starts. Fixed or free Alice
+starts change word counts by at most a fixed factor. Since the number
+of words from a fixed start is at most $(5+r)^n$, the largest term
+and the rate theorem give
+
+$$
+ tV\le P(t)\le tV+\log(5+r),\qquad
+ \lim_{t\to\infty}P(t)/t=V.
+$$
+
+The finite expanded return graph has the same zero-temperature slope,
+its maximum cycle mean, by the cycle decomposition upper bound and
+repetition lower bound. For $h_{\max}\le0$, the actual loop
+$I$ gives a finite zero-reward rate graph after access. There is no
+assertion of equality of finite-temperature pressures, entropies,
+multiplicities, languages or exact finite-horizon maxima between the
+expanded graph and the whole physical game.
+
+## 151. Independent finite evidence and remaining boundary
+
+The accompanying independent `replay.py` imports no proposed checker.
+It uses exact rational pairs and sign comparison by rational square
+tests, without floating point. It verifies literal petal products and
+all their internal minimizer ties, 2,472 endpoint-row comparisons
+against exhaustive offline Bob vertex paths, 1,806 fixed/free-start
+bound cases, the six excursions in §147's cutoff, exact equality hits,
+and physical prefixes of the attaining words. Long unbalanced words
+also exercise thirty off-diagonal minimizing occurrences; diagonality
+is used only where proved by a spread bound.
+
+For §148 it covers all 234,374 arcs in the duration-eight cutoff by
+exact row aggregation with preserved word multiplicities, checking
+2,508 distinct row/target cases. Keeping the best arc for each fixed
+source, target and duration is safe for cycle-ratio maximization. The
+finite cycle maximum is exactly one, attained by the physical
+$R_2T_2,J_1$ cycle. Terminal-phase costs are checked separately
+from scalar increments. At a common physical time it constructs
+sixteen two-coordinate grid prefixes and checks all 120 separating
+suffixes, with maximum suffix duration 156 in that finite fixture.
+It also checks closed-endpoint positive witnesses and the nonpositive
+branch. These checks corroborate the formulas; the proofs above, not
+finite sampling, establish density, termination, cutoff and nonregularity.
+
+The source audit independently retrieves the original v1 HTML and
+compares immutable local Git blobs at the two fixed pins. The source
+and replay manifests retain the exact objects, claims and native
+process exits. No Lean build, Git mutation, worktree, posting or further
+dispatch is part of this audit. The appendix is prepared for tracking;
+it has not been staged, committed or appended to the source repository.
+
+General nonsynchronizing primitive matrices, arbitrary projective
+couplings and the unrestricted Question 6.1 exact-value and
+field-membership assertions remain outside these results. Exact
+asymptotic rate computation and failure of a finite pointwise Boolean
+recoding coexist on the same common-reset primitive example.
+
+## 追加锚（本行以下为增补区）

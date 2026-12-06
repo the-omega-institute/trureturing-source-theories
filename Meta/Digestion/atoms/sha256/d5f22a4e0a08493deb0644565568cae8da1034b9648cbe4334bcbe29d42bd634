@@ -1,0 +1,58 @@
+## 150. What the finite graph transfers, including zero temperature
+
+Expand each retained arc into a separate chain of its actual positive
+integer duration, with its original physical labels. Put its scalar
+increment on the last edge and zero on the other edges. In the
+distinct-phase case retain its reset-state endpoint and terminal output
+$\min v_s$. At completed returns this gives (143.3) exactly on
+represented paths; in the common-reset case no terminal correction is
+needed. Finite partial chains have a uniformly bounded discrepancy from
+their physical cost. Maximum cycle ratio is exactly the original
+optimal rate. Nothing in this construction identifies the discarded
+excursions' wordwise hitting behavior. In the distinct-phase case a
+cutoff argument excludes long competitive *simple cycles*, rather than
+proving every omitted arc has low individual rate.
+
+For the original physical language, count every legal Alice word once,
+from a fixed allowed start, and let
+
+$$
+ Z_n(t)=\sum_{|w|=n}\exp(tW(w)),\qquad
+ P(t)=\lim_n n^{-1}\log Z_n(t),\quad t>0.
+$$
+
+This limit exists in these classes. For hub-to-hub words and free Bob
+start, $W(uv)\ge W(u)+W(v)$, by restricting any whole Bob path
+to its two parts. Thus their partition sums are supermultiplicative.
+The loop $I$ makes them nonzero at every length and bounded edge
+payoffs give an exponential upper bound, so Fekete's lemma applies.
+Any hub-start word can be closed along the rest of its current petal
+using at most $\ell_{\max}$ extra edges. Its cost drops by at most
+$C=\ell_{\max}\max_{e,i,j}|P_e(i,j)|$. Recovering the original
+word as a prefix yields
+
+$$
+ Z_n^{HH}\le Z_n^{H,\mathrm{all}}
+       \le e^{tC}\sum_{j=0}^{\ell_{\max}}Z_{n+j}^{HH}.
+$$
+
+Hence the same pressure limit holds with a free terminal. Bounded
+initial fragments, sup norm comparison of finite initial rows, and
+(146.2) transfer it to the other stated starts. Fixed or free Alice
+starts change word counts by at most a fixed factor. Since the number
+of words from a fixed start is at most $(5+r)^n$, the largest term
+and the rate theorem give
+
+$$
+ tV\le P(t)\le tV+\log(5+r),\qquad
+ \lim_{t\to\infty}P(t)/t=V.
+$$
+
+The finite expanded return graph has the same zero-temperature slope,
+its maximum cycle mean, by the cycle decomposition upper bound and
+repetition lower bound. For $h_{\max}\le0$, the actual loop
+$I$ gives a finite zero-reward rate graph after access. There is no
+assertion of equality of finite-temperature pressures, entropies,
+multiplicities, languages or exact finite-horizon maxima between the
+expanded graph and the whole physical game.
+
