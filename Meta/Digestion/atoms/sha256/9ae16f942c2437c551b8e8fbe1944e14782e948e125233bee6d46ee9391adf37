@@ -1,0 +1,74 @@
+**Lemma 376.1 (Positive trace and determinant on the unbounded cone).**
+Set $C_0=11/50$, $\delta=1/50$. Introduce formal simplex variables
+$x_0,x_1,x_2$, $S=x_0+x_1+x_2$, keeping $a,c,q$ as their linear
+moment polynomials. Form, entirely over $\mathbb Q$,
+$$
+\begin{aligned}
+ F_h&=(C_0-\delta)TS^2+H_c(TS-q)S
+              -A_ca(S_2S-c)-B_cc(S_1S-a),\\
+ D_i&=(H_w-H_c)m_iS-(A_w-A_c)a z_i^2-(B_w-B_c)c z_i,\\
+ B_h&=\sum_i(S-x_i)D_i,\\
+ P_{\rm tr}&=2F_h+B_h,\\
+ P_{\rm det}&=F_h^2+F_hB_h+S\sum_i x_iD_jD_k,
+                         \quad\{i,j,k\}=\{0,1,2\}.        \tag{376.1}
+\end{aligned}
+$$
+At $S=1$ these are the trace and determinant of
+$(F_0-\delta T)I+M_x$, where $F_0$ replaces $C$ by $C_0T$ in $F$.
+
+Here is a reproducible specification of every coefficient, including
+zeros before conversion. Expand (376.1) in powers of
+$(x_0,x_1,x_2,h,s)$, with coefficient $p_{ijkef}$, and put $h=7/2+t$.
+For each $i+j+k=n$ define
+$$
+ c_{ijkvf}=\sum_{e\ge v}p_{ijkef}\binom ev(7/2)^{e-v},
+ \qquad
+ \beta_{ijkvb}=\frac1{\binom n{i,j,k}}
+       \sum_{f=0}^{b}c_{ijkvf}\frac{\binom bf}{\binom6f}. \tag{376.2}
+$$
+Missing monomials are zero. The resulting basis is
+$\binom n{i,j,k}x_0^ix_1^jx_2^k t^v B_b^6(s)$, where
+$B_b^6(s)=\binom6b s^b(1-s)^{6-b}$. Enumerate all $i,j,k\ge0$ with
+sum $n$, all $0\le v\le d$, and all $0\le b\le6$:
+
+| Polynomial | $n$ | $d$ | Count | Exact minimum | Minimizing $(i,j,k,v,b)$ |
+|---|---:|---:|---:|---|---|
+| $P_{\rm tr}$ | 2 | 3 | 168 | $3642791/14913080$ | $(0,0,2,0,6)$ |
+| $P_{\rm det}$ | 4 | 6 | 735 | $13269926269681/889599820345600$ | $(0,0,4,0,6)$ |
+
+These are all $6\cdot4\cdot7+15\cdot7\cdot7=903$ coefficients;
+every one is strictly positive. To verify completeness, expand each
+$B_b^6$ back into powers: its contribution at $s^{b+r}$ is
+$\beta_{ijkvb}\binom n{i,j,k}\binom6b\binom{6-b}r(-1)^r$,
+$0\le r\le6-b$. Summing reproduces every shifted monomial exactly.
+
+The rational replay implements (376.1)–(376.2)
+using Python 3 standard-library `Fraction`, with no external inputs.
+Running `python3 ../wu/replay.py` from the delivery directory reproduces
+the two minima, all 903 strict signs and exact reverse reconstruction;
+it also checks the signed four-dimensional CAR/parity, twelve exact
+physical-compression fixtures (four complex), and the modulus below.
+For a deterministic fingerprint, sort coefficient keys lexicographically,
+serialize rows `[i,j,k,v,b,str(Fraction)]` using
+`json.dumps(rows,separators=(',',':')).encode()`, and take SHA-256:
+
+```text
+trace:       40c39dace0f669d4384cc0d36173e565a95bc6eca750739357836dc462783c62
+determinant: 47f78e95a3ae8bfa04225849f368968bf6143c83e03f2d7e8d6c05f902e7fa56
+```
+
+Proof of the continuum sign. For $t\ge0$, $0\le s\le1$ and the closed
+simplex, all basis factors are nonnegative. The simplex and Bernstein
+bases each sum to one. The $v=0$ contribution is at least the tabulated
+positive minimum and all $v>0$ contributions are nonnegative. Thus both
+polynomials are strictly positive on the entire unbounded domain.
+A two-dimensional Hermitian matrix with positive trace and determinant
+is positive definite. The true shifted matrix adds
+$(C-C_0T)I\ge\epsilon_0TI$, so (374.2) yields
+$\Delta(\rho)>1/50+\epsilon_0$ when $\lambda_1>0$.
+For rank one, approximate in its own frame by
+$(\varepsilon,\varepsilon,1-2\varepsilon)$ satisfying (373.2).
+Continuity gives $\Delta\ge1/50+\epsilon_0>1/50$ at every endpoint,
+proving Theorem 373.1. No finite $h$ cap or sampled sign inference is
+used. ∎
+

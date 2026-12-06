@@ -1,0 +1,30 @@
+**Proposition 377.2 (Literal original observable).** For $X\ge0$,
+put $G=D^{1/6}$, $Y=GXG$, $T_X=\operatorname{Tr}Y^3$, and
+$$
+ K_V(X)=\tfrac12\{V^*V,X\}-V^*XV,\qquad
+ L=\sum_{t=2,16}\left[\frac2{1+t^3}K_J+
+                         \frac{2t^3}{1+t^3}K_{J^*}\right].
+$$
+For $X\ne0$, the full unhalved homogeneous original deficit is exactly
+$$
+\begin{aligned}
+ \mathcal D(X)&=\frac98\operatorname{Tr}(Y^2GL(X)G)\\
+ &\quad-\alpha\left[\operatorname{Tr}(Y^3\log Y^3)-T_X\log T_X
+                              -\operatorname{Tr}(Y^3\log D)\right]\\
+ &=T_X\Delta(Y^3/T_X).                                   \tag{377.2}
+\end{aligned}
+$$
+Indeed $GJG^{-1}=t^{-1/2}J$ gives
+$$
+ GL_t(X)G=\frac2{1+t^3}\left[
+ \tfrac12\{J^*J,Y\}+\tfrac{t^3}2\{JJ^*,Y\}
+                             -tJ^*YJ-t^2JYJ^*\right].
+$$
+Multiply by $Y^2$, take $9/8$ times the trace and use cyclicity;
+$\gamma_t=9/[4(1+t^3)]$ gives $T_XE_t$. Scaling the logarithm proves
+the entropy identity. Therefore $\mathcal D(X)>T_X/50$ on the cone,
+and $\mathcal D(X)>T_X/100$ on the neighborhood of Corollary 377.1.
+Every faithful $\sigma$ there yields the positive invertible observable
+$X=D^{-1/6}\sigma^{1/3}D^{-1/6}$ and all its positive scalar multiples.
+The zero observable has deficit zero.
+

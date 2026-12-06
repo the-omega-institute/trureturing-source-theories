@@ -1,0 +1,42 @@
+## 373. A closed normalized spectral cone at the original temperatures
+
+This append continues §§367–372 of
+`WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_V.md` at Theory
+`9d9fd3af08229436e7dd1f978dc4870832b8a458`. The shared normalization
+sources are main `8ec9d308d732c0a05e77de302dd3a39139443d17` and Mathlib
+`56a005855ea17e0b0958f73ec801ae140b0a1679`.
+
+Use ordinary unnormalized trace, natural logarithms, $p=3$, occupation
+order $00,01,10,11$, and the actual signed CAR representation
+$$
+ J_w=e\otimes I,\quad J_c=Z\otimes e,\quad
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+ \Pi=Z\otimes Z.
+$$
+Thus $J_j^2=0$, $J_jJ_j^*+J_j^*J_j=I$,
+$\{J_w,J_c\}=\{J_w,J_c^*\}=0$ and $\{\Pi,J_j\}=0$.
+The original inverse temperatures and cube-root Gibbs odds are
+$$
+ \beta_w=3\log2,\quad\beta_c=12\log2,\qquad(t_w,t_c)=(2,16),
+$$
+with
+$$
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+   \frac{\operatorname{diag}(1,4096)}{4097},\quad
+ \alpha=\alpha_3^*(12\log2)=\frac{255}{1456\log2},\quad
+ (\gamma_w,\gamma_c)=\left(\frac14,\frac9{16388}\right).
+$$
+For a density $\rho\ge0$, retain the complete physical functional
+$$
+\begin{aligned}
+ E_t(\rho)&=\gamma_t\left[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\right],\\
+ \Delta(\rho)&=E_2(\rho)+E_{16}(\rho)
+ -\alpha\left[\operatorname{Tr}\rho\log\rho
+                         -\operatorname{Tr}\rho\log D\right].
+ \tag{373.1}
+\end{aligned}
+$$
+Continuous powers and $0\log0=0$ cover singular inputs.
+

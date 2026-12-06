@@ -1,0 +1,53 @@
+**Lemma 374.1 (Attained two-dimensional compression).** Put
+$z=(s,1,h)$, $m_i=z_i^3$, and, for an orthonormal eigenframe $v_i$,
+$$
+ x_i=|\langle g,v_i\rangle|^2,\quad
+ y_i=|\langle u_1,v_i\rangle|^2,\quad
+ a=\sum_i z_ix_i,\quad c=\sum_i z_i^2x_i,\quad q=\sum_i m_ix_i,
+ \quad S_1=\sum_i z_i,\quad S_2=\sum_i z_i^2.
+$$
+With $\kappa=255/1456$, use the exact rational constants
+$$
+\begin{gathered}
+ (A_w,B_w,A_c,B_c)=(1,1/2,576/4097,36/4097),\\
+ H_w=7/4-3\kappa,\quad H_c=36855/16388-12\kappa,\quad
+ Z_0=36873/32768,\\
+ C=(\gamma_w+\gamma_c)T+
+ \alpha[T\log T-s^3\log(s^3)-h^3\log(h^3)-T\log Z_0],\\
+ F=C+H_c(T-q)-A_ca(S_2-c)-B_cc(S_1-a),\\
+ d_i=(H_w-H_c)m_i-(A_w-A_c)a z_i^2-(B_w-B_c)c z_i.
+ \tag{374.1}
+\end{gathered}
+$$
+Then, exactly,
+$$
+ T\Delta(\rho)=F+\sum_i d_iy_i,\qquad
+ \min_{\text{frames at }x}T\Delta=F+\lambda_{\min}(M_x),  \tag{374.2}
+$$
+where $M_x$ compresses $\operatorname{diag}(d_i)$ to
+$\sqrt{x}^{\perp}\subset\mathbb C^3$. Its trace and determinant are
+$$
+ b=\sum_i(1-x_i)d_i,\qquad e=\sum_i x_id_jd_k,
+ \quad\{i,j,k\}=\{0,1,2\}.                               \tag{374.3}
+$$
+Proof. The compressed jumps are $|u_1\rangle\langle g|$ and
+$-|u_2\rangle\langle g|$; the cold sign cancels with its adjoint in
+each directed mixed trace. The affine terms still use the original
+four-dimensional $J^*J=I-JJ^*$, including jumps leaving $H_{\rm nv}$.
+Since $D_{gg}=1/Z_0$, $D_{u_1u_1}=D_{gg}/8$ and
+$D_{u_2u_2}=D_{gg}/4096$, the full relative entropy, with
+$S(\rho)=-\operatorname{Tr}\rho\log\rho$, is
+$$
+ -S(\rho)+\log Z_0+\beta_w\langle u_1,\rho u_1\rangle
+                         +\beta_c\langle u_2,\rho u_2\rangle.
+$$
+This proves the first identity with both original Gibbs fields
+$\alpha\beta_w=3\kappa$, $\alpha\beta_c=12\kappa$ intact.
+Every $x_i\ge0$, $\sum_i x_i=1$ occurs. Rephase columns to make the
+$g$ row $\sqrt{x}$. Every complex unit row
+in $\sqrt{x}^{\perp}$ occurs as the $u_1$ row and extends to a unitary.
+Rayleigh minimization proves attainment; Cauchy–Binet gives (374.3)
+because the squared complementary minors are $x_i$. This includes all
+simplex faces and repeated spectra. No boundary-minimizer assumption,
+parity twirl or parity-even restriction is imposed. ∎
+
