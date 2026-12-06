@@ -1,0 +1,40 @@
+## 58. Finite-mean companion and prior spectral theory
+
+For finite mean resistance $\mu=\mathbb E r_j$, including the tail
+exponents $\gamma>1$ of §54, the same variational proof uses
+$b_N=N\mu$. The strong law gives cumulative resistance convergence to
+the uniform coordinate almost surely. At cutoff $r_j>N$ the count
+$B_N$ has bounded first and second moments by independence and
+$N\mathbb P(r>N)\le\mathbb E r$, and
+$\mathbb E U_N/b_N\le1$. The same expected trace limits therefore
+hold at times $\theta_N\mu N^2$. Choosing
+$N=\lfloor M\sqrt{t/\mu}\rfloor$ in (57.2) yields
+
+$$h(t)\sim \frac{\sqrt\mu}{2\sqrt{\pi t}}.$$
+
+The critical and finite-mean laws distinguish the exact weak-edge
+tail coefficient from the mean physical resistance.
+
+A. Faggionato, *Spectral analysis of 1D nearest-neighbor random walks
+and applications to subdiffusive trap and barrier models*, Electronic
+Journal of Probability 17 (2012), DOI 10.1214/ejp.v17-1831,
+arXiv:0905.2900v3, Theorem 2.1 proves the fixed Dirichlet eigenvalue
+continuity under weak convergence of physical resistance-coordinate
+measures. Theorem 2.5 treats stable barrier models with exponent in
+$(0,1)$; Proposition 2.6 gives finite-mean diffusive fixed eigenvalues.
+These exact source statements were read in the current pinned v3
+PDF. The present proofs use elementary variational continuity on the
+actual interpolants, the physical Hodge cutoff of Theorem 50.1 for
+expectation-level full-spectrum control, and (57.2) to obtain the
+infinite-volume annealed constant. Exhaustive literature priority for
+the critical coefficient is unverified. The author proof and both
+source premises were checked against the exact published §§49–54.
+Independent Pro task 01cd1495-95b5-428c-8f64-3b51536ba1a2 finished at observed
+model gpt_6_pro, effort pro and terminal stop. It verified the
+critical weak law, exact scaling, variational convergence, uniform
+expected heat tails, both physical block bounds and the final two-stage
+limit, conditional only on the physical count and precise trace
+identity. The explicit fragmentation and stationary trace arguments
+above discharge those premises. The formal kernel target is recorded
+separately.
+

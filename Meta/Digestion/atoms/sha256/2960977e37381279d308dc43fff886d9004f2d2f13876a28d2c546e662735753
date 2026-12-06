@@ -1,0 +1,47 @@
+## 57. Exact infinite-chain critical annealed coefficient
+
+**Theorem 57.1.** Under the hypotheses of Theorem 56.1 the actual
+annealed return of §54 satisfies
+
+$$h(t)=\mathbb E p_t^\omega(0,0)
+\sim \sqrt{\frac{A}{8\pi}}\sqrt{\frac{\log t}{t}}.\tag{57.1}$$
+
+Proof. At each fixed $t,N$, partition the path of $KN$ vertices into
+$K$ consecutive blocks of $N$ vertices. Deleting inter-block edges
+reduces the positive quadratic form and supplies the Neumann trace
+upper bound by min-max. For the opposite bound restrict to the
+subspace on which first and last vertices of every block vanish.
+Then the inter-block edge contributions vanish, and the restricted
+form is the direct sum of the actual Dirichlet block forms. Ordered
+subspace min-max bounds its trace from above by the full path trace.
+For the full path trace, §54 uses the very same internal-edge
+Neumann operator. At a vertex at distance at least $R$ from its
+boundary, the rate-two Poisson coupling to the stationary infinite
+walk bounds the difference of diagonal probabilities by
+$\mathbb P(\operatorname{Pois}(2t)\ge R)$. The fraction of remaining
+vertices is at most $2R/(KN)$. Stationarity, followed by $K\to\infty$
+at fixed $t,N,R$ and then $R\to\infty$, identifies the expected
+full trace per vertex with $h(t)$. Taking expectations in the
+finite-block min-max bounds therefore gives
+
+$$\frac1N\mathbb E\operatorname{Tr}e^{-tL_N^{\mathrm D}}
+\le h(t)\le
+\frac1N\mathbb E\operatorname{Tr}e^{-tL_N^{\mathrm N}}.\tag{57.2}$$
+
+In particular the Neumann zero mode belongs to the right bound.
+Choose $N=\lfloor M\sqrt{2t/(A\log t)}\rfloor$ for a fixed $M>0$.
+Then $A N^2\log N/t\to M^2$ and
+$\sqrt{t/\log t}/N\to\sqrt{A/2}/M$. Apply Theorem 56.1 to (57.2).
+The lower and upper limits of $\sqrt{t/\log t}\,h(t)$ are bounded,
+respectively, by
+
+$$\frac{\sqrt{A/2}}{M}\sum_{k\ge1}e^{-\pi^2 k^2/M^2},\qquad
+\frac{\sqrt{A/2}}{M}\sum_{k\ge0}e^{-\pi^2 k^2/M^2}.$$
+
+As $M\to\infty$ both Riemann sums tend to
+$\sqrt{A/2}\int_0^\infty e^{-\pi^2 x^2}\,dx=\sqrt{A/(8\pi)}$.
+This proves (57.1), with the normalizations, full boundary traces and
+order of limits preserved. The annealed return coefficient follows
+from global trace bracketing and stationarity. A quenched pointwise
+local-limit theorem remains a separate question.
+
