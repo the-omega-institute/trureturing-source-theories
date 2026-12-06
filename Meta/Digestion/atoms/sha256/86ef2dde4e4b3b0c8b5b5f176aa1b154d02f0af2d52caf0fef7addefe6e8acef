@@ -1,0 +1,77 @@
+**Proposition 555.1 (dominated benchmark).** Suppose in addition that, for a finite $\kappa\ge1$,
+
+$$
+Y_C\le\kappa r.
+\tag{555.1}
+$$
+
+Let
+
+$$
+v_\kappa=2\kappa(1-e^{-\delta/2})\le\kappa\delta,\qquad
+Y_A=JY_C.
+$$
+
+For every $N\ge1$, the environment-only common channels $C^{\otimes N}$ and $J^{\otimes N}$ map the source labels exactly and satisfy
+
+$$
+\begin{aligned}
+\frac12\|C^{\otimes N}(Y^{\otimes N})-Y_C^{\otimes N}\|_1
+&\le\min\{1,\sqrt{Nv_\kappa}\},\\
+\frac12\|J^{\otimes N}(Y_C^{\otimes N})-Y^{\otimes N}\|_1
+&\le\min\{1,\sqrt{Nv_\kappa}\}.
+\end{aligned}
+\tag{555.2}
+$$
+
+Consequently $N\kappa\delta\to0$ is a dimension-free sufficient condition for vanishing two-direction errors in this class.
+
+Proof. On $\operatorname{supp}A$ put $K=A^{-1/2}\rho A^{-1/2}$ and $D_0=\sqrt{\sigma}-\sqrt A$. The source-reset identities give $\operatorname{Tr}(KA)=\operatorname{Tr}(K\sigma)=1$, so the source amplitudes $\sqrt A\sqrt K,\sqrt{\sigma}\sqrt K$ have norm one. To recall the nonnegative-weight argument in full, let $E_a,\Pi_\lambda$ be the full positive spectral projections of $A,\sigma$ and put $w_{\lambda,a}=\operatorname{Re}\operatorname{Tr}(\rho\Pi_\lambda E_a)$. The supported source-reset log identity gives
+
+$$
+\sum w_{\lambda,a}=1,\qquad
+\sum w_{\lambda,a}\log\sqrt{\lambda/a}=-\delta/2,\qquad
+\operatorname{Re}\operatorname{Tr}(K\sqrt A\sqrt{\sigma})
+=\sum w_{\lambda,a}\sqrt{\lambda/a}.
+$$
+
+For nonnegative $w_{\lambda,a}$, scalar Jensen gives real overlap at least $e^{-\delta/2}$. If $[r,s]=0$ then $[\rho,A]=0$, and $w_{\lambda,a}=\operatorname{Tr}(\Pi_\lambda E_a\rho)\ge0$, proving the stated sufficient case. Hence
+
+$$
+\operatorname{Tr}(KD_0^2)
+=2-2\operatorname{Re}\operatorname{Tr}(K\sqrt A\sqrt{\sigma})
+\le2(1-e^{-\delta/2}).
+\tag{555.3}
+$$
+
+Let $H_s$ be the quotient reference support and $H_A$ the support of $A$. Congruencing (555.1) by $s^{-1/2}$ gives
+$H_sW_CH_s\le\kappa s^{-1/2}rs^{-1/2}$.
+Lifting blockwise by $C^*$ and restricting to $H_A$ yields
+$H_AWH_A\le\kappa K$.
+Both roots in $D_0$ vanish on the complement of $H_A$, by the support lemma in VI §535. Positivity therefore gives
+
+$$
+\|D_0\sqrt W\|_2^2
+=\operatorname{Tr}(WD_0^2)
+\le\kappa\operatorname{Tr}(KD_0^2)
+\le v_\kappa.
+\tag{555.4}
+$$
+
+The benchmark amplitudes $\sqrt{\sigma}\sqrt W,\sqrt A\sqrt W$ have norm one and Gram states $Y,Y_A$. Their real overlap is at least $1-v_\kappa/2$. Thus their Gram-state root fidelity is at least $(1-v_\kappa/2)_+$, and their product half-trace distance is at most
+
+$$
+\sqrt{1-(1-v_\kappa/2)_+^{2N}}
+\le\min\{1,\sqrt{Nv_\kappa}\}.
+$$
+
+The block product root gives $Y_A=JY_C$, as in VI Theorem 505.2. Apply trace contraction by $C^{\otimes N}$ and $CY_A=Y_C$ for the forward bound; use $JY_C=Y_A$ for the reverse bound. Both source bounds are zero because $C\rho=r$ and $Jr=\rho$. No dimension or likelihood norm enters. $\square$
+
+The singular hard source admits no finite $\kappa$ in (555.1), because $y$ has support outside $r$. For the faithful flagged family, the smallest possible domination constant is exactly $\kappa=1/\varepsilon$: the inequality follows from $x_\varepsilon\ge\varepsilon y$, and equality of the ratio on $|01\rangle$ proves necessity in the hard block. Therefore
+
+$$
+N\kappa\delta_{t,\varepsilon}=c_0Nt\longrightarrow c_0\lambda>0.
+$$
+
+The sufficient smallness condition in Proposition 555.1 fails on the window where the obstruction persists. This is consistent with, and complementary to, the bounded-core relative-order sufficient bounds of VI §§504–506.
+

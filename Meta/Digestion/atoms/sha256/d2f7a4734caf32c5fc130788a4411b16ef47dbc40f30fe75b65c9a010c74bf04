@@ -1,0 +1,14 @@
+**Proposition 548.2 (actual entropy losses).** With $H_2(p)=-p\log p-(1-p)\log(1-p)$,
+
+$$
+\begin{gathered}
+D(\rho_h\Vert\sigma_h)=D(r\Vert s)=\log4,\qquad \delta_h=0,\\
+D(P\Vert Q)=\log2-H_2(p),\\
+\Delta_h=\Delta_{C,h}=\log2+H_2(3/4)
+       =\frac34\log(16/3)>0.
+\end{gathered}
+\tag{548.5}
+$$
+
+Proof. In each sign block $\psi$ is an eigenvector of $\sigma_h$ with eigenvalue $1/8$, while the corresponding nonzero source eigenvalue is $1/2$. Their ratio is four. The quotient calculation uses the eigenvalue $1/4$ of $s$ on $\psi$. The retained relative entropy is the displayed binary formula. Subtraction proves (548.5), using the actual total loss rather than an auxiliary parameter. $\square$
+

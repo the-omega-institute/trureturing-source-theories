@@ -1,0 +1,64 @@
+**Theorem 554.1 (faithful directional asymmetry).** Use the actual ordinary reference-Petz decoder $\mathcal D_t$ for $C,\sigma_t$, and its $N$-fold product. It maps $Y_{C,t}^{\otimes N}$ to $Y_t^{\otimes N}$ exactly. Its source half-trace error satisfies
+
+$$
+\begin{aligned}
+\frac12\|\mathcal D_t^{\otimes N}
+ (r_{t,\varepsilon}^{\otimes N})-\rho_{t,\varepsilon}^{\otimes N}\|_1
+&\le\sqrt{1-e^{-N\delta_{t,\varepsilon}}}\\
+&\le\min\{1,\sqrt{N\delta_{t,\varepsilon}}\}.
+\end{aligned}
+\tag{554.1}
+$$
+
+For $\varepsilon=t^3$ and $Nt\to\lambda\in(0,\infty)$,
+
+$$
+\begin{gathered}
+\Delta_{t,t^3}\to0,\quad
+N\Delta_{t,t^3}\to\lambda\Delta_h,\quad
+N\delta_{t,t^3}=c_0(Nt)t^3\to0,\\
+\alpha_{N,t,t^3}^\leftarrow\to0,\qquad
+\liminf\alpha_{N,t,t^3}^\to
+\ge\lambda e^{-\lambda}g/4>0.
+\end{gathered}
+\tag{554.2}
+$$
+
+Every source and reference in this sequence is faithful, and every actual retained source/reference marginal equals the fixed $P,Q$ in (548.2).
+
+Proof. The decoder still consists of $\mathcal D_h$ in the hard block and $J$ in the common block; it depends on the unchanged reference, not the regularized source. Benchmark transitivity is exact as in (548.4).
+
+For completeness, its product source estimate can be proved by an explicit overlap. Choose unit Hilbert–Schmidt amplitudes, with columns allowed to carry a sign label, whose hard-block components for the original and decoded states are respectively
+
+$$
+N_\pm=\sqrt{t/2}\sqrt{x_\varepsilon},\qquad
+M_\pm=\sqrt{t/2}K_\pm\sqrt{x_\varepsilon}.
+$$
+
+Their common-block components coincide and have squared norm $1-t$. Thus their Gram states are respectively $\rho_{t,\varepsilon}$ and $\mathcal D_t(r_{t,\varepsilon})$, and both total amplitudes have norm one. Their real overlap is exactly
+
+$$
+\begin{gathered}
+z_{t,\varepsilon}
+=1-t\varepsilon\frac9{16}(1-a_h),\qquad
+a_h=\frac{\sqrt{1+h}+\sqrt{1-h}}2,\\
+z_{t,\varepsilon}\ge e^{-\delta_{t,\varepsilon}/2}>0.
+\end{gathered}
+\tag{554.3}
+$$
+
+Indeed $(K_++K_-)/2=I_4-(1-a_h)H^2$ and
+$\operatorname{Tr}(x_\varepsilon H^2)=9\varepsilon/16$.
+If $b_h=-\frac12\log(1-h^2)$, the arithmetic–geometric mean inequality gives $a_h\ge e^{-b_h/2}$. For $\eta=t\varepsilon(9/16)\in[0,1]$, scalar convexity of the exponential gives
+
+$$
+z_{t,\varepsilon}=1-\eta+\eta a_h
+\ge1-\eta+\eta e^{-b_h/2}
+\ge e^{-\eta b_h/2}
+=e^{-\delta_{t,\varepsilon}/2}.
+$$
+
+Vectorizing the amplitudes provides unit purifications. The $N$-copy overlap is $z_{t,\varepsilon}^N$. Pure-state half-trace distance is $\sqrt{1-z_{t,\varepsilon}^{2N}}$; partial trace contracts it. This proves (554.1), and also verifies directly the overlap-product mechanism of VI Theorem 536.1 and VII Proposition 544.1 in the present faithful family. Equations (552.6), (553.3) and (552.4) now imply (554.2). $\square$
+
+Thus source exactness, commuting quotient source/reference, $\delta=o(\Delta)$, and vanishing ordinary reverse error do not imply two-direction comparison of the native and recomputed benchmark experiments on bounded actual $N\Delta$ windows. The failure persists for arbitrary collective forward channels.
+

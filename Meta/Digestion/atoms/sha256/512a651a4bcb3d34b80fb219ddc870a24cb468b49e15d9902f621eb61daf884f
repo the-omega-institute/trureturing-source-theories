@@ -1,0 +1,27 @@
+## 547. Native and recomputed ordinary-Petz experiments: the comparison being obstructed
+
+This append continues §§542–546. Its fixed Theory reference is ccaaf0f412b0353fadb90bb08b6f2fca4f0f09b4 in /Users/macstudio/omega/trureturing-source-theories. The specific antecedents are continuation VI, §§504–506 and §§535–541, and continuation VII, §§542–546. All logarithms are natural; all displayed trace norms are unhalved unless a factor one half is written.
+
+For physical densities $\rho,\sigma$ on $R\otimes E$, let
+
+$$
+\begin{gathered}
+P=\operatorname{Tr}_E\rho,\qquad Q=\operatorname{Tr}_E\sigma,\qquad
+B=Q^{-1/2}PQ^{-1/2},\qquad W=B\otimes I_E,\\
+Y=\sqrt{\sigma}W\sqrt{\sigma},\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{gathered}
+\tag{547.1}
+$$
+
+All inverses are supported inverses; the examples below have faithful $Q$ and faithful references. The native binary experiment has labels $(\rho,Y)$. An environment-only quotient $C$ leaves $R$ untouched. Write $r=C\rho$, $s=C\sigma$, and recompute the ordinary benchmark
+
+$$
+Y_C=\sqrt{s}(B\otimes I_{E'})\sqrt{s},\quad
+\Delta_C=D(r\Vert s)-D(P\Vert Q),\quad
+\delta=\Delta-\Delta_C.
+\tag{547.2}
+$$
+
+The quotient experiment has labels $(r,Y_C)$. Marginal preservation by $C$ explains the same $P,Q,B$ in both definitions. These are normalized experiments: for example $\operatorname{Tr}Y=\operatorname{Tr}(W\sigma)=\operatorname{Tr}(BQ)=1$.
+

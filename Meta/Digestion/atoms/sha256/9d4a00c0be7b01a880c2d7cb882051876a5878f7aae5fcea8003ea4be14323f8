@@ -1,0 +1,14 @@
+**Proposition 557.1 (exact prior threshold).** For $k\ge1$, one has $g_k(\pi)>0$ exactly when $1/(1+4^k)<\pi<1$. For the rare-flag family with $Nt\to\lambda>0$, the optimal native Bayes error minus the optimal quotient Bayes error converges uniformly over priors to
+$$
+\frac{e^{-\lambda}}2\sum_{k\ge1}\frac{\lambda^k}{k!}\,g_k(\pi).
+$$
+The limit is strictly positive for every $0<\pi<1$ and applies also to the faithful family.
+
+Proof. For $\pi<1$ the rank-one update has one strictly positive eigenvalue precisely when $\pi\langle\psi^{\otimes k},Y_k^{-1}\psi^{\otimes k}\rangle>1-\pi$. The one-copy inverse expectation is $p/(p/2)+(1-p)/((1-p)/2)=4$. Below the threshold and at equality the contrast is nonpositive, so every trace-preserving positive map preserves its trace norm. At $\pi=1$ the same holds by positivity.
+
+Above the threshold, the strictly positive eigenline has a strictly negative orthogonal complement. Let $K_{\mathbf s}$ be the product of the positive, invertible $K_+$ and $K_-$ matrices in a sign word $\mathbf s$. Equality of the total trace contrast under the instrument would require equality in each sign word's trace-norm triangle inequality for the positive and negative parts. Their images have orthogonal support exactly when $K_{\mathbf s}^*K_{\mathbf s}$ leaves the positive line invariant. Averaging over the other signs and taking the difference at the chosen sign shows that each local $H$ must preserve that line.
+
+If $b>0$ is the positive eigenvalue, its eigenvector is proportional to $(bI+(1-\pi)Y_k)^{-1}\psi^{\otimes k}$. It has strictly positive coefficients in every computational word made of $|00\rangle,|11\rangle$. Within this plane in each factor, the local $H$ has simple eigenvectors $\psi,\psi'$. A joint eigenline is a product of these choices. A $\psi'$ factor has opposite signs in its two coordinates, excluding every such product except $\psi^{\otimes k}$. But $\psi^{\otimes k}$ fails to be an eigenvector of $Y_k$ because $p\ne1/2$ and $\pi<1$. This proves strictness.
+
+For the collective risk, measure the kept flag word and then use the conditional Helstrom effect in each flag block. Since both hypotheses are block diagonal with the same flag law, this attains the optimal risks. The binomial hard-count law converges in total variation to Poisson, and all $g_k(\pi)$ are bounded by one. This gives uniform convergence in $\pi$. Each interior prior exceeds the threshold for some $k$ with positive Poisson mass. Faithful source mixing changes the risks by $O(Nt\epsilon)$ uniformly in $\pi$, which proves the assertion for the faithful family. Any collective forward simulator with maximal per-label half-trace error $e$ can increase the quotient risk by at most $e$ when its optimal effect is pulled back. Hence the displayed risk difference is also a lower bound on the asymptotic forward deficiency. $\square$
+

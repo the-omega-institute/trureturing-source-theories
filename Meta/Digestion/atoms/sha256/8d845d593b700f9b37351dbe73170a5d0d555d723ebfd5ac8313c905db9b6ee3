@@ -1,0 +1,9 @@
+## 557. A strict collective testing gap at every interior prior
+
+For the hard block above, write $R_k=|\psi\rangle\langle\psi|^{\otimes k}$ and $Y_k=y^{\otimes k}$. For a source prior $\pi\in[0,1]$, let $D_k(\pi)=\pi R_k-(1-\pi)Y_k$. Set
+$$
+g_k(\pi)=\|D_k(\pi)\|_1-
+\|\mathcal D_h^{\otimes k}(D_k(\pi))\|_1
+$$
+for the hard-block reverse instrument and put $g_0(\pi)=0$.
+

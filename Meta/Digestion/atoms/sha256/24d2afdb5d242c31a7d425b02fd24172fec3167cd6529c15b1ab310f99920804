@@ -1,0 +1,38 @@
+**Proposition 548.1 (true marginals, benchmarks and reverse map).** The actual retained marginals are
+
+$$
+P=\begin{pmatrix}3/4&0\\0&1/4\end{pmatrix},\qquad
+Q=I_2/2,\qquad
+W_C=(2P)\otimes I_L=\operatorname{diag}(3/2,3/2,1/2,1/2).
+\tag{548.2}
+$$
+
+Thus $[P,Q]=0$ and $[r,s]=0$. Write
+
+$$
+y=Y_{C,h}=sW_C=P\otimes I_L/2
+       =\operatorname{diag}(3/8,3/8,1/8,1/8).
+\tag{548.3}
+$$
+
+The actual ordinary reference-Petz decoder for $C,\sigma_h$ is the CPTP instrument
+
+$$
+\mathcal D_h(x)=\frac12 K_+xK_+\ \oplus\ \frac12 K_-xK_-,
+\qquad
+\mathcal D_h(r)=\rho_h,\qquad
+\mathcal D_h(y)=Y_h,
+\tag{548.4}
+$$
+
+where $Y_h=\sqrt{\sigma_h}(W_C\oplus W_C)\sqrt{\sigma_h}$. Consequently it maps both quotient labels to the native labels exactly.
+
+Proof. Tracing $r$ over $L$ gives (548.2); tracing $s$ gives $Q$. These are also the original marginals because $C$ traces only an environmental bit. In each sign block $\sqrt{\sigma_h}=K_\pm/(2\sqrt2)$, whereas $s^{-1/2}=2I_4$. Substitution into
+
+$$
+\mathcal D_h(x)=\sqrt{\sigma_h}\,
+C^*(s^{-1/2}xs^{-1/2})\sqrt{\sigma_h}
+$$
+
+gives (548.4) on every operator, with no support completion needed. The map is CP and trace preserving because $(K_+^2+K_-^2)/2=I_4$. Since $H\psi=0$, both $K_\pm$ fix $\psi$, so $\mathcal D_h(r)=Jr$. Formula (548.3) gives the benchmark identity by direct multiplication. The decoder is generally a joint reference-dependent channel; the quotient and reset, rather than this decoder, are asserted to act only on the environment. $\square$
+

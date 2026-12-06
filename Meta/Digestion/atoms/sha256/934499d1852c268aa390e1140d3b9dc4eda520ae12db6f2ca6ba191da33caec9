@@ -1,0 +1,21 @@
+## 548. A physical hard block with zero removed entropy and an exact ordinary reverse decoder
+
+Let $R,L$ be qubits, in retained-first order $00,01,10,11$, and let $G$ be an environmental classical sign bit with orthonormal labels $+,-$. Set
+
+$$
+\begin{gathered}
+p=\frac34,\quad
+\psi=\sqrt{p}\,|00\rangle+\sqrt{1-p}\,|11\rangle,\quad
+\psi'=\sqrt{1-p}\,|00\rangle-\sqrt{p}\,|11\rangle,\\
+r=|\psi\rangle\langle\psi|,\qquad s=I_4/4,\qquad
+H=|\psi'\rangle\langle\psi'|-|01\rangle\langle01|,\qquad h=\frac12,\\
+K_\pm=\sqrt{I_4\pm hH},\qquad
+T_\pm=(I_4\pm hH)/4,\qquad
+\sigma_h=(T_+/2)\oplus(T_-/2),\\
+Jx=(x/2)\oplus(x/2),\qquad \rho_h=Jr.
+\end{gathered}
+\tag{548.1}
+$$
+
+The direct sums are the sign-basis representation on $R\otimes L\otimes G$. Here $C=\operatorname{id}_{RL}\otimes\operatorname{Tr}_G$ traces only $G$, and $J$ appends $I_G/2$. In particular $CJ=\operatorname{id}$, $C\sigma_h=s$ and $C\rho_h=r$. Since $H$ has eigenvalues $0,1,-1,0$ in the basis $\psi,\psi',01,10$, both $T_\pm$ are faithful densities. The reference $\sigma_h$ has smallest eigenvalue $1/16$.
+

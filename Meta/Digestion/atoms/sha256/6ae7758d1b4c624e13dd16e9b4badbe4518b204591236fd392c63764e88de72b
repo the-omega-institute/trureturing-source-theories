@@ -1,0 +1,4 @@
+## 555. A complementary dimension-free sufficient condition from benchmark domination
+
+Here return to the general source-exact setting of VI §§535–536: $\rho=Jr$, $s=C\sigma$, $A=Js$, and the real spectral weights for $\rho,A,\sigma$ are nonnegative. In particular $[r,s]=0$ is sufficient. The joint source/reference need not have a spectral floor.
+

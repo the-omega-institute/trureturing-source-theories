@@ -1,0 +1,50 @@
+**Proposition 552.2 (exact actual total and quotient losses).** With $S(x)=-\operatorname{Tr}x\log x$,
+
+$$
+\begin{aligned}
+\Delta_{C,t,\varepsilon}
+ &=t\{\Delta_h-S(x_\varepsilon)\},\\
+\Delta_{t,\varepsilon}
+ &=t\{\Delta_h-S(x_\varepsilon)+\varepsilon c_0\}.
+\end{aligned}
+\tag{552.5}
+$$
+
+Consequently, for $\varepsilon=t^3$,
+
+$$
+\frac{\Delta_{t,t^3}}t\longrightarrow\Delta_h>0,\qquad
+\delta_{t,t^3}=c_0t^4=o(\Delta_{t,t^3}).
+\tag{552.6}
+$$
+
+Both losses in (552.5) are positive for all sufficiently small $t$.
+
+Proof. The scalar quotient reference gives $D(x_\varepsilon\Vert s)=\log4-S(x_\varepsilon)$. The retained relative entropy remains exactly $D(P\Vert Q)$, and the common block contributes precisely that value before subtraction. The hard entropy identity (552.3) proves both formulas. No flag-entropy term survives, since source and reference have identical flag laws.
+
+The elementary entropy-of-mixture bound gives
+
+$$
+0\le S(x_\varepsilon)
+\le H_2(\varepsilon)+\varepsilon S(y)
+=H_2(\varepsilon)+\varepsilon\Delta_h
+=O(\varepsilon\log(1/\varepsilon)).
+\tag{552.7}
+$$
+
+Thus $S(x_\varepsilon)\to0$, proving positivity and (552.6).
+
+For a fully explicit spectral evaluation, the four eigenvalues of $x_\varepsilon$ are $3\varepsilon/8,\varepsilon/8$ and
+
+$$
+\ell_\pm(\varepsilon)
+=\frac{1-\varepsilon/2
+\pm\sqrt{1-7\varepsilon/4+13\varepsilon^2/16}}2.
+\tag{552.8}
+$$
+
+Indeed its even block in the $\psi,\psi'$ basis is
+$\left(\begin{smallmatrix}1-11\varepsilon/16&\sqrt3\,\varepsilon/16\\
+\sqrt3\,\varepsilon/16&3\varepsilon/16\end{smallmatrix}\right)$.
+Formula (552.8), with $S=-\sum\ell\log\ell$, also makes (552.5) an explicit scalar expression. $\square$
+
