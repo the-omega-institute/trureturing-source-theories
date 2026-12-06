@@ -1,0 +1,11 @@
+**Corollary 491.2 (conditional strict-score transfer by two flags).** Under (490.1), if for some projection $\Pi$ and some $0<a<a_\eta$,
+
+$$
+2\delta+2\max\{j,0\}\le a\sqrt\Delta,
+\tag{491.5}
+$$
+
+then the dimension-two environment record has $\Delta_T>0$ and $e_T^2/\Delta_T>6+\eta/2$. In particular a projection $F=I_R\otimes\Pi$ attaining the global Helstrom maximum $\operatorname{Tr}F(\rho-Y)=e/2$, with $j\le0$, preserves at least the original score, provided the original loss is positive and $e>0$.
+
+**Proof.** Inequality (491.4) gives $e_T\ge e-a\sqrt\Delta>\sqrt{6+\eta/2}\sqrt\Delta$. Apply the actual entropy comparison and equality clause of Proposition 486.2 exactly as in Corollary 490.1. In the final case the stronger equality (491.3) gives $e_T\ge e$, so $0<\Delta_T\le\Delta$ proves the score comparison. Existence of such a projection for an arbitrary strict source is not asserted. $\square$
+

@@ -1,0 +1,71 @@
+**Lemma 488.1 (uniform rational estimate with explicit constants).** For an integer $m\ge1$ set $h=\pi/\sqrt m$ and
+
+$$
+r_m(t)=\frac{2h}{\pi}\sum_{k=-m}^m
+\frac{t e^{kh}}{t+e^{2kh}}.
+\tag{488.1}
+$$
+
+Then
+
+$$
+\sup_{0\le t\le1}|\sqrt t-r_m(t)|
+\le6e^{-\pi\sqrt m}.
+\tag{488.2}
+$$
+
+**Proof.** The value at $t=0$ is exact. For $t>0$, put $\theta=\tfrac12\log t$ and
+
+$$
+g_t(x)=\frac{t e^x}{t+e^{2x}}
+=\frac{\sqrt t}{2}\operatorname{sech}(x-\theta).
+$$
+
+Substitution $u=e^x/\sqrt t$ gives
+
+$$
+\frac2\pi\int_{\mathbb R}g_t(x)\,dx
+=\frac{2\sqrt t}{\pi}\int_0^\infty\frac{du}{1+u^2}
+=\sqrt t.
+\tag{488.3}
+$$
+
+In the Fourier convention $\widehat f(\xi)=\int f(x)e^{-i\xi x}dx$,
+
+$$
+\widehat{\operatorname{sech}}(\xi)
+=\pi\operatorname{sech}(\pi\xi/2).
+\tag{488.4}
+$$
+
+Here is a direct derivation of its constant. For $\xi\ge0$ integrate $e^{-i\xi z}/\cosh z$ clockwise around a rectangle between imaginary parts $0$ and $-\pi$, then send the vertical sides to infinity. The lower horizontal integral is $e^{-\pi\xi}$ times the upper one; the vertical integrals vanish exponentially. The only pole is $-i\pi/2$, with residue $i e^{-\pi\xi/2}$. Thus $(1+e^{-\pi\xi})\widehat{\operatorname{sech}}(\xi)=2\pi e^{-\pi\xi/2}$. Evenness proves the remaining $\xi$ and gives (488.4).
+
+The periodization of $g_t$ is smooth and absolutely convergent with its derivatives, and its Fourier coefficients decay exponentially by (488.4). Expanding that periodization in its Fourier series and evaluating at zero gives Poisson summation. Consequently the infinite quadrature error is at most
+
+$$
+\begin{aligned}
+\left|\frac{2h}{\pi}\sum_{k\in\mathbb Z}g_t(kh)-\sqrt t\right|
+&\le2\sqrt t\sum_{\ell\ge1}\operatorname{sech}(\pi^2\ell/h)\\
+&\le\frac4{e^{\pi^2/h}-1}.
+\end{aligned}
+\tag{488.5}
+$$
+
+The shift by $\theta$ affects only unit-modulus Fourier factors, so this bound is uniform even as $t\downarrow0$. For $0\le t\le1$, $g_t(kh)\le e^{-|k|h}$: for $k\ge0$ use the denominator $e^{2kh}$, and for $k\le0$ use the denominator $t$ when $t>0$. The two omitted tails therefore satisfy
+
+$$
+\frac{2h}{\pi}\sum_{|k|>m}g_t(kh)
+\le\frac{4h}{\pi}\frac{e^{-mh}}{e^h-1}
+\le\frac4\pi e^{-mh}.
+\tag{488.6}
+$$
+
+With $a=\pi\sqrt m=mh=\pi^2/h\ge\pi$, the sum of (488.5) and (488.6) is bounded by
+
+$$
+\left(\frac4{1-e^{-\pi}}+\frac4\pi\right)e^{-a}
+<6e^{-a}.
+$$
+
+For example $\pi>3$ and $e^3>20$ bound the parenthesis by $80/19+4/3<6$. This proves the uniform estimate, with no positive lower cutoff on $t$. $\square$
+

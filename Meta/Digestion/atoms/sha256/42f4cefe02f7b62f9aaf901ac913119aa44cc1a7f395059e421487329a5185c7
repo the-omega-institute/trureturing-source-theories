@@ -1,0 +1,31 @@
+**Definition 486.1 (physical pair, norms, loss and recomputed label).** Use Definition 391.1 and Proposition 474.2, with the tensor factors displayed in the order $R\otimes E$ instead of $E\otimes R$. Let $\rho,\sigma$ be finite-dimensional densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Restrict $R$ to $\operatorname{supp}Q$, where
+
+$$
+\begin{aligned}
+P&=\operatorname{Tr}_E\rho,& Q&=\operatorname{Tr}_E\sigma,
+&B&=Q^{-1/2}PQ^{-1/2},\\
+W&=B\otimes I_E,&Y&=\sqrt\sigma W\sqrt\sigma,
+&\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),\\
+e&=\|\rho-Y\|_1,&s&=\|\sigma\|_\infty>0,
+&d_R&=\dim R.
+\end{aligned}
+\tag{486.1}
+$$
+
+These states are supported on this physical product carrier: positivity and the zero marginal on $\ker Q$ imply that both joint states vanish there. All logarithms are natural, all inverse powers are support inverses, and $\|\cdot\|_1$ is unhalved. Thus the testing distance of §§467 and 479 is $h(U,V)=\|U-V\|_1/2$, and the actual squared trace score is $e^2/\Delta$ only when $\Delta>0$. Write $L=\|B\|_\infty$ and $\operatorname{osc}(B)=\lambda_{\max}(B)-\lambda_{\min}(B)$ on this retained carrier, including zero eigenvalues if $P$ is singular. In particular $L>0$.
+
+For an environmental CPTP map $T:E\to E_T$, put $\mathcal C=\mathrm{id}_R\otimes T$ and define
+
+$$
+\begin{aligned}
+\rho_T&=\mathcal C(\rho),&\sigma_T&=\mathcal C(\sigma),
+&W_T&=B\otimes I_{E_T},\\
+Y_T&=\sqrt{\sigma_T}W_T\sqrt{\sigma_T},
+&e_T&=\|\rho_T-Y_T\|_1,
+&\Delta_T&=D(\rho_T\Vert\sigma_T)-D(P\Vert Q).
+\end{aligned}
+\tag{486.2}
+$$
+
+Here $P,Q,B$ are the actual retained data after compression as well. The benchmark is the recomputation $Y_T$, which can differ from $\mathcal C(Y)$. No positive definiteness of $B$ is assumed until Theorem 492.2.
+

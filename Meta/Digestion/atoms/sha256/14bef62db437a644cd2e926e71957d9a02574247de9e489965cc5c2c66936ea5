@@ -1,0 +1,37 @@
+**Proposition 486.2 (exact physical and ordinary-decoder identities).** For every such $T$ and every joint input operator $X$,
+
+$$
+\operatorname{Tr}_{E_T}\mathcal C(X)=\operatorname{Tr}_E X,
+\quad \operatorname{Tr}Y=\operatorname{Tr}Y_T=1,
+\quad 0\le\Delta_T\le\Delta,
+\quad a:=\Delta-\Delta_T
+=D(\rho\Vert\sigma)-D(\rho_T\Vert\sigma_T).
+\tag{486.3}
+$$
+
+The same supported ordinary decoder as in Proposition 474.2 satisfies
+
+$$
+\begin{aligned}
+\mathcal R_{\sigma,\mathcal C}(X)
+&=\sqrt\sigma\,\mathcal C^*
+   (\sigma_T^{-1/2}X\sigma_T^{-1/2})\sqrt\sigma,\\
+\mathcal R_{\sigma,\mathcal C}(\sigma_T)&=\sigma,
+\qquad \mathcal R_{\sigma,\mathcal C}(Y_T)=Y.
+\end{aligned}
+\tag{486.4}
+$$
+
+It is CPTP on $\operatorname{supp}\sigma_T$, with a CPTP completion on its orthogonal complement. Also, $\Delta_T=0$ implies $\rho_T=Y_T$.
+
+**Proof.** If $V_\ell:E\to E_T$ are Kraus operators of $T$, then $\sum_\ell V_\ell^\dagger V_\ell=I_E$. Taking partial traces, or testing against every operator on $R$, proves the first identity for all $X$. The two benchmark traces are $\operatorname{Tr}QB=\operatorname{Tr}P=1$. Support containment survives a CP map, since $\rho\le c\sigma$ for some finite $c$. Apply relative-entropy data processing first to $\mathcal C$, then to the output retained partial trace. This gives all entropy assertions in (486.3).
+
+Let $\Pi_\sigma,\Pi_T$ be the reference support projections. Every Kraus operator $A_\ell=I_R\otimes V_\ell$ satisfies $A_\ell\Pi_\sigma=\Pi_TA_\ell\Pi_\sigma$: this follows from positivity of the sum defining $\mathcal C(\sigma)$. The decoder is CP, and for $X$ supported on $\Pi_T$ its trace is
+
+$$
+\operatorname{Tr}\sigma_T\sigma_T^{-1/2}X\sigma_T^{-1/2}
+=\operatorname{Tr}X.
+$$
+
+Its ambient completion adds $\operatorname{Tr}((I-\Pi_T)X)\omega$ for a fixed input density $\omega$. Substitution of $Y_T$ into the supported formula inserts $\Pi_TW_T\Pi_T$. The Kraus support identity removes both projections between the outside $\sqrt\sigma$ factors. Since $\mathcal C^*(W_T)=W$, this gives the second identity of (486.4); the same calculation with identities instead of $B$ gives the first. Finally equality in relative-entropy data processing for the actual retained partial trace is the finite-dimensional Petz equality theorem, so $\Delta_T=0$ gives its ordinary recovery $\rho_T=Y_T$. This uses exactly the equality theorem already invoked in Proposition 421.2. $\square$
+

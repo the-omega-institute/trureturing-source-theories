@@ -1,0 +1,19 @@
+**Proposition 493.1 (commutation gives the actual entropy identity).** In Definition 486.1, allow singular $B$ and assume $[\sigma,W]=0$. Then $[Q,B]=0$, $[P,Q]=0$ and
+
+$$
+D(\rho\Vert Y)=\Delta,\qquad e^2\le2\Delta.
+\tag{493.1}
+$$
+
+Thus this exact commutation sector contains no positive-loss source with actual squared trace score greater than two, in particular no strict above-six source.
+
+**Proof.** Partial trace of $\sigma W=W\sigma$ gives $QB=BQ$. Since $P=\sqrt Q B\sqrt Q$, it follows that $P=QB$ and $P,Q$ commute. Let $G=\operatorname{supp}B=\operatorname{supp}P$ on the retained carrier. Positivity and the source marginal imply $\rho$ is supported on $G\otimes E$. The joint reference commutes with this projection and with $W$. Therefore on $\operatorname{supp}\sigma\cap(G\otimes E)$ the product $Y=\sigma W$ is strictly positive and
+
+$$
+\log Y=\log\sigma+\log W.
+$$
+
+This space contains $\operatorname{supp}\rho$, so every entropy in (493.1) is well-defined and finite. The simultaneous retained logarithms give $\operatorname{Tr}\rho\log W=\operatorname{Tr}P\log B=D(P\Vert Q)$. Substitution proves the identity; Pinsker gives the bound. No logarithm is evaluated on $\ker B$. $\square$
+
+The hypotheses of Theorems 487.2, 489.1 and 491.1 do not impose this commutation. A score-preserving statement restricted to $[\sigma,W]=0$ would be vacuous as a localization mechanism for a strict above-six seed. Commuting retained marginals alone only give the flag-test statement in Theorem 492.2 and are not identified with this full commutation hypothesis.
+
