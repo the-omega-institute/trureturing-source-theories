@@ -1,0 +1,11 @@
+**proposition 525.2 (when erasing the benchmark agrees with recomputing it).** On the tail support define
+
+$$
+ F(X)=Q_t^{-1/2}\operatorname{Tr}_{E_t}
+        \big(\sqrt{\sigma_t}(X\otimes I)\sqrt{\sigma_t}\big)Q_t^{-1/2}.
+$$
+
+Write $H_{ij}$ for the environment blocks of $\sqrt{\sigma_t}$ and set $A_{ij}=H_{ij}Q_t^{-1/2}$. The erased original benchmark agrees with the recomputed benchmark if and only if the restriction of $B$ to $\operatorname{supp}Q_t$ commutes with every $A_{ij}$.
+
+Proof. The head terms agree. The tail identity is equivalent to $F(B)=B$ by conjugation with the supported $Q_t^{-1/2}$. The map $F(X)=\sum_{i,j}A_{ij}^*X A_{ij}$ is unital because $\operatorname{Tr}_{E_t}\sigma_t=Q_t$. Its trace adjoint fixes the faithful $Q_t$, since $\operatorname{Tr}(Q_t F(X))=\operatorname{Tr}(\sigma_t(X\otimes I))=\operatorname{Tr}(Q_t X)$. If $F(B)=B$, Kadison's inequality makes $F(B^2)-B^2$ positive, while invariance makes its $Q_t$-expectation zero. Thus this difference vanishes. Expanding the sum of the positive squares of $BA_{ij}-A_{ij}B$ gives that difference. Each square vanishes. Conversely commutation and unitality imply $F(B)=B$. $\square$
+

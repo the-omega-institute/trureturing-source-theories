@@ -1,0 +1,24 @@
+**theorem 523.1 (erasure improves the conditional high-amplitude twins).** Assume a faithful finite seed pair $(\rho_s,\sigma_s)$ with environmental dimension $r$, positive true loss and score greater than six. The compensated construction of IV §368, using a balanced tracial expander tail at amplitude $\epsilon=999/1000$, has the seed's exact original $P,Q$. For all sufficiently small positive $\theta$ its score remains above six. Whenever the augmented input has positive true loss and score at least six, its encoder keeping the seed register and erasing the hard register to one flag strictly increases the actual numerical score as in (522.3), at total environmental dimension $r+1$, independently of the expander size.
+
+Its completed reference Petz reverse resets the hard flag to $I_n/n$ and appends any exactly disposable core spectator. Its source residual and true entropy removal are exactly
+
+$$
+ q=\theta\|H_n-K_n\|_1=\theta\epsilon,\qquad
+ \delta=\theta d(\epsilon)>0.
+ \tag{523.1}
+$$
+
+For the inherited expander with $\gamma=1/80000$, every environmental encoder of maximum quantum width $k\le n$, allowing arbitrary finite classical flags, still satisfies
+
+$$
+ \Delta-\Delta_C\ge
+ \frac{\theta\epsilon^2\gamma}{8(1+\epsilon)}\left(1-\frac kn\right).
+ \tag{523.2}
+$$
+
+Proof. Set $\xi=I_R/2\otimes I_r/r$ and take the head $\rho_0=\rho_s-\theta\xi$, $\sigma_0=\sigma_s-\theta\xi$. Faithfulness permits positive $\theta$ below a common seed floor. The removed retained matrices are both $\theta I_R/2$, exactly the marginals of the appended tail. Thus both original $P,Q$ are unchanged. Apply the inherited controlled twist in the eigenbasis of this actual $B$. Its hard reference is tracial, its hard marginal remains $I_R/2$, and the twist commutes with $B\otimes I$. The exact triple equivalence and common modular law argument of IV §368 consequently applies with weights $(1+\epsilon)/2,(1-\epsilon)/2$ at ratios $1+\epsilon,1-\epsilon$.
+
+At $\theta=0$ the score is the seed's strictly above-six score. Finite-dimensional continuity gives the asserted small positive choices. A maximally mixed independent seed spectator can be discarded exactly; after that discard, Theorem 522.1 gives the improvement with no further small-margin estimate once the input score is known. For this product reference the supported reverse of the erasure appends $I_n/n$ to the hard flag and reconstructs it as $\theta K_n$. The head is recovered exactly, including its independent spectator, so the residual is precisely (523.1).
+
+Finally, keep the input summand label first, apply §512.1 at amplitude $\epsilon$ to the hard restriction, and then forget that label. Direct-sum entropy additivity and DPI give (523.2), exactly as in §515.1. The retained entropy cancels because every environmental channel preserves the global $P,Q$; equality of the hard block's isolated likelihood $I$ and the whole pair's likelihood $B$ is unnecessary. Thus the inherited entropy obstruction coexists with an explicit increase of score on this conditional family. $\square$
+

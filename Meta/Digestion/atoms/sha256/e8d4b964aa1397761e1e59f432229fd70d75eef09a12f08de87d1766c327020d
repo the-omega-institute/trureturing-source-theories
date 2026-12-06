@@ -1,0 +1,83 @@
+**theorem 522.1 (uniform surplus gain and conditional strict score improvement).** There is an environmental CPTP map to dimension $r+1$ that keeps $E_0$ and erases $E_n$ to one orthogonal flag. With the actual global likelihood $B$ and both recomputed physical losses,
+
+$$
+ \delta=\theta d(\epsilon),\qquad
+ 0\le\ell=e-e_C\le\theta\epsilon,\qquad
+ F_{c,C}-F_c\ge\theta[c\,d(\epsilon)-4\epsilon]\quad(c>0).
+ \tag{522.1}
+$$
+
+At $\epsilon=999/1000$, every $c\ge6$ satisfies
+
+$$
+ F_{c,C}-F_c>\theta/8.
+ \tag{522.2}
+$$
+
+If additionally $\Delta>0$ and $S\ge6$, then $\Delta_C>0$ and
+
+$$
+ S_C>S+\frac{\theta}{8\Delta_C}>S.
+ \tag{522.3}
+$$
+
+Proof. With environmental summand projections $\Pi_0,\Pi_n$, define on all environmental matrices
+
+$$
+ T(X)=(\Pi_0X\Pi_0)|_{E_0}
+       \oplus\operatorname{Tr}(\Pi_nX\Pi_n)|f\rangle\langle f|.
+ \tag{522.4}
+$$
+
+Its Kraus operators are the kept inclusion composed with $\Pi_0$ and $|f\rangle\langle u|$ for an orthonormal basis $u$ of $E_n$. Their adjoint products sum to $I_E$. Thus $T$ is CPTP, including on cross-summand inputs, and $C$ preserves the retained marginal on every joint input. For the displayed pair,
+
+$$
+\begin{gathered}
+ P=\operatorname{Tr}_{E_0}\rho_0+\theta I_R/2,\qquad
+ Q=\operatorname{Tr}_{E_0}\sigma_0+\theta I_R/2,\\
+ \rho_C=\rho_0\oplus\theta I_R/2,\qquad
+ \sigma_C=\sigma_0\oplus\theta I_R/2.
+\end{gathered}
+$$
+
+These exact global $P,Q$ are faithful even when the head is singular. Direct calculation gives, with $Y_0=\sqrt{\sigma_0}(B\otimes I_{E_0})\sqrt{\sigma_0}$,
+
+$$
+ Y=Y_0\oplus\frac{\theta(B\otimes I_{E_n})}{2n},\qquad
+ Y_C=Y_0\oplus\frac{\theta B}{2}.
+ \tag{522.5}
+$$
+
+In particular $CY=Y_C$ is established for this reference and channel by calculation. Neither tail return is replaced by its reference unless $B=I$. Put
+
+$$
+ a=\|\rho_0-Y_0\|_1,\qquad z=\tfrac12\|I_R-B\|_1,\qquad
+ v=\frac{\|I+\epsilon S_n-B\otimes I_{E_n}\|_1}{2n}.
+$$
+
+Direct-sum additivity gives the exact residuals $e=a+\theta v$ and $e_C=a+\theta z$. The normalized tail contrast has partial trace $(I_R-B)/2$, so Hermitian trace-norm contraction gives $z\le v$. The triangle inequality and the involution's $2n$ unit singular values give $v\le z+\epsilon$. Thus $0\le\ell\le\theta\epsilon$ uniformly for arbitrary, possibly noncommuting global $B$, without a bound on its norm or spectral floor.
+
+The involution is traceless and hence has $n$ eigenvalues of each sign. Therefore $D(H_n\Vert K_n)=d(\epsilon)$, and direct-sum logarithms give both true losses exactly:
+
+$$
+\begin{aligned}
+ \Delta&=D(\rho_0\Vert\sigma_0)+\theta d(\epsilon)-D(P\Vert Q),\\
+ \Delta_C&=D(\rho_0\Vert\sigma_0)-D(P\Vert Q)
+           =\Delta-\theta d(\epsilon)\ge0.
+\end{aligned}
+ \tag{522.6}
+$$
+
+For equal-trace positive blocks, $D(A\Vert Z)=\operatorname{Tr}A(\log A-\log Z)$ on the reference support; equal weights cancel inside logarithms. The output nonnegativity in (522.6) follows from physical DPI on the normalized output pair, rather than treating the head alone as a normalized pair with global marginals. Lemma 521.1 proves (522.1).
+
+For a strict rational certificate at $\epsilon=999/1000$, put $u=1/2000$. Then $d(\epsilon)=\log2-H_{\rm bin}(u)$. The positive series $\log2=2\sum_{m\ge0}(1/3)^{2m+1}/(2m+1)$ gives $\log2>56/81$. Also $-(1-u)\log(1-u)\le u$ and $\log2000<8$, so $H_{\rm bin}(u)<9/2000$. The last logarithmic bound follows from $\exp(1)>8/3$, by its first five Taylor terms, and $(8/3)^8>2000$. Consequently
+
+$$
+ 6d(999/1000)-4(999/1000)
+ >6\left(\frac{56}{81}-\frac9{2000}\right)-\frac{999}{250}
+ =\frac{3379}{27000}>\frac18.
+ \tag{522.7}
+$$
+
+Since $d(\epsilon)>0$, this proves (522.2) for every $c\ge6$. If $S\ge6$, take $c=S$ so that $F_c=0$. Positive output surplus excludes zero true output loss by supported equality; dividing by that positive loss proves (522.3). $\square$
+
