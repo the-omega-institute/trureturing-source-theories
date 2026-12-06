@@ -1,0 +1,23 @@
+**proposition 71.2 (No budget-independent moving orbital basis is universal).** Consider any sequence of one-copy orbital PVMs, keeping vacuum and double sectors, chosen independently of the budgets and the original row to be tested. This sequence cannot preserve all the original rowwise two-cost sector laws on $F_m^C$. This statement concerns orbital pinchings, not arbitrary channels mixing particle sectors.
+
+*Proof.* Swapping the two orbital names does not change a PVM. For a normalized high orbital write $r_m,s_m$ for its squared original high and low coordinates, $r_m+s_m=1$. The two one-particle projectors have total mixing
+$\mathscr E_m=2r_ms_m$. After swapping, take $r_m\ge1/2$.
+
+For each pair the perspective expansion (139), specialized to the two projectors, gives fixed positive $c$ and finite $C_1,C_2$, uniform for all phases and all large $m$,
+
+$$
+\mu_{ij,m}^{\rm PVM}-\mu_{ij,m}^{\rm original}
+\le -c\mathscr E_m+C_1h\sqrt{\mathscr E_m}+C_2h^2\mathscr E_m.
+\tag{71.2}
+$$
+
+Indeed the limiting likelihood-ratio separation gives the uniform lower bound $J_m(r)\ge c' r(1-r)$ for the Jensen loss, the coherence term is bounded by $C'h\sqrt{\mathscr E_m}$, and the Hessian remainder is $O(h^2\mathscr E_m)$. Faithfulness makes these constants uniform. There are only four pairs, so a common positive lower constant is available.
+
+If $\mathscr E_m/h^2$ is unbounded, take a subsequence along which it tends to infinity. Dividing (71.2) by $h^2=1/n$ shows that all four normalized measured entropy offsets tend to minus infinity. Every one-copy log likelihood is uniformly bounded by faithfulness; its centered $m$-copy sum divided by $n$ is therefore tight. At each fixed finite threshold pair each low-score event has null probability tending to one.
+
+Permutation averaging, as in Theorem 68.1, makes any coarse rule a function of counts commuting with $F_m^C$, even for these moving bases. The same change-of-measure converse bounds accepted sector mass on a low-score set by $e^{-nz}$. The complementary high-score set has total null probability tending to zero. Hence the rowwise optimum tends to $p_i^C$ for every finite pair on this subsequence; the two-null optimum tends to $\max_i p_i^C$. In contrast, the fixed real fine measurement at $\lambda=0$ has limiting row risks strictly between 0 and $p_i^C$ by (68.5) at every finite pair. This gives an obstruction with fixed budgets.
+
+Otherwise, pass to a subsequence with $\mathscr E_m=O(h^2)$. The phase-adjusted high vector then has complex transverse coordinate $h(\lambda_m+i\eta_m)$ with bounded $\lambda_m,\eta_m$. Select a further subsequence with a finite limit $\lambda+i\eta$. Taylor expansion and the coupling in Lemma 66.1 give (66.5) at that limit; the error $o(h)$ in the orbital coordinate changes the normalized offsets by $o(1)$. If $\eta\ne0$, Proposition 71.1 supplies fixed obstructing budgets. If $\eta=0$, use Theorem 70.1 and its fixed row and relative budget. The real fine comparison remains fixed at the limiting $\lambda$.
+
+Preserving every fixed rowwise two-cost law along the full even-cut sequence would imply preservation on these subsequences. Each case contradicts that requirement. No oscillating-basis limit or budget choice varying with $m$ has been assumed. $\square$
+

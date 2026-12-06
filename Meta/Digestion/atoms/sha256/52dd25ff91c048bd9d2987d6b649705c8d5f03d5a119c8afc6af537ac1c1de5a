@@ -1,0 +1,66 @@
+**theorem 68.1 (Uniform measured sector solution and exact coefficient).** For every fixed finite $A\ge0$, and for $\mathsf M=\mathsf C_\lambda,\mathsf D_\lambda$,
+
+$$
+\sup_{|x_1-x_2|\le A}
+\left|\Pi_m^{C,\mathsf M}(x_1,x_2)-\max_i\mathcal G_i^C(x_1,x_2;a^{\mathsf M})\right|
+\longrightarrow0 .
+\tag{68.3}
+$$
+
+The common offset ranges over all real numbers. The same result holds for a specified original null row alone, with both original costs, and for $F_m^C=I$ with the sector restriction omitted.
+
+*Proof.* In the fine PVM accept the union of the two null branches, branch $i$ requiring
+
+$$
+\ell_{ij,m}\ge mI+nx_j+\log2\quad\text{for both }j.
+\tag{68.4}
+$$
+
+Exact change of measure bounds the cost of each branch by $e^{-mI-nx_j}/2$ under each actual alternative separately. The union is one common projection satisfying both costs. Its row $i$ rejection on $F_m^C$ is bounded by that row's own bad-score event. Intersecting the union with $F_m^C$ is also permitted in the fine PVM and leaves its sector rejection unchanged.
+
+For a feasible randomized fine rule, any $z>0$ and either $j$, accepted null mass where $\ell_{ij,m}\le mI+n(x_j-z)$ is at most $e^{-nz}$. Thus its sector loss is at least the corresponding union bad-score probability intersected with $F_m^C$, minus $2e^{-nz}$. This gives the fine converse for all postprocessings.
+
+For coarse rules the upper construction uses $S_{ij,m}$ in (68.4), without measuring or intersecting with $F_m^C$. For the converse average any coarse rule over the copy permutations. All four powers and $F_m^C$ are invariant, so both costs and both sector losses are unchanged. The averaged diagonal effect is a function of the four total coarse counts. Such count projections commute with the pattern/Schur projections: on a pattern they are functions of the total orbital excitation, while the spin label is a Casimir label. They therefore commute with $F_m^C$. The product of $F_m^C$, a low-score count projection and the averaged effect is positive and is bounded above by the product without $F_m^C$. Its null trace is at most $e^{-nz}$ by the actual coarse alternative cost and ordinary coarse likelihood identity. Summing over the two scores proves the same converse. This step uses permutation averaging, not an assumption that the coarse experiment can observe $F_m^C$.
+
+Apply (66.2), (67.1), and zero Gaussian boundary masses to the upper and lower sandwiches. Uniformity can be seen explicitly. Put
+
+$$
+\nu_i=L_{i2}-L_{i1}-h_{i2}+h_{i1},\quad
+v_D=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12}>0,\quad
+s_0^2=\det\Sigma/v_D>0,\quad \zeta_D=(\Sigma_{12}-\Sigma_{11})/v_D.
+$$
+
+Conditional on $J_i=t$, $Z_1$ is Gaussian with mean $\zeta_D(t-\nu_i)$, variance $s_0^2$, and $Z_2=Z_1+t-\nu_i$. If $\varphi_i$ is the $N(\nu_i,v_D)$ density, then
+
+$$
+\mathcal G_i^C(x;a)=
+\int_{c_-}^{c_+}
+\Phi\!\left(
+\frac{\max\{x_1-a_{i1},\,x_2-a_{i2}-t+\nu_i\}-\zeta_D(t-\nu_i)}{s_0}
+\right)\varphi_i(t)\,dt .
+\tag{68.5}
+$$
+
+It is continuous and has a uniform bound on threshold increments by a constant times their size. A compact grid, monotonicity, and convergence of the sector masses prove uniform convergence for bounded relative budgets and all common offsets: outside a sufficiently large common-offset interval the probabilities are uniformly close to 0 or $p_i^C$. First let $m\to\infty$ at fixed $z$, then $z\downarrow0$. This proves (68.3). The same construction and converse with one branch prove the rowwise version; putting $F=I$ proves the full-loss version. $\square$
+
+For fixed $c=(c_1,c_2)$ define $H_m^{C,\mathsf M}(c,\epsilon)$ as minus the logarithm of the minimum of
+$\max_j e^{nc_j}\operatorname{Tr}\sigma_j^{\otimes m}T$, over the named postprocessings with maximum sector loss at most $\epsilon$. For $0<\epsilon<\max_i p_i^C$, (68.5) shows that $y\mapsto\max_i\mathcal G_i^C(y+c_1,y+c_2;a^{\mathsf M})$ is continuous and strictly increasing from 0 to $\max_i p_i^C$. Bracketing its unique $\epsilon$ crossing gives
+
+$$
+H_m^{C,\mathsf M}(c,\epsilon)=mI+ny+o(n),\qquad
+\max_i\mathcal G_i^C(y+c_1,y+c_2;a^{\mathsf M})=\epsilon .
+\tag{68.6}
+$$
+
+This exact coefficient is for the specified measurement. If $\Pi_m^{C,\mathrm q}$ denotes the original sector optimum over all collective effects, the consequence is only
+
+$$
+\limsup_m\Pi_m^{C,\mathrm q}(x_1,x_2)
+\le\max_i\mathcal G_i^C(x_1,x_2;a^{\mathsf D_\lambda}).
+\tag{68.7}
+$$
+
+The infimum over fixed real $\lambda$ of these upper bounds is also valid. Rejecting the complement of $F_m^C$ gives the full-loss bound
+$\limsup_m\Pi_m^{\mathrm{full}}\le\max_i[1-p_i^C+\mathcal G_i^C(x;a^{\mathsf D_\lambda})]$.
+Alternatively the $F=I$ version gives its own achievable full-loss bound. None is asserted to equal the unrestricted optimum.
+

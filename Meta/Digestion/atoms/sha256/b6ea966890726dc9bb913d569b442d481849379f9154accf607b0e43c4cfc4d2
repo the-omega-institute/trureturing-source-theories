@@ -1,0 +1,24 @@
+## 68. Exact two-cost laws for the two measurement restrictions
+
+For shifts $a=(a_{ij})$, put
+
+$$
+\mathcal G_i^C(x_1,x_2;a)=
+\Pr\{J_i\in C,\ \min_j(Z_j+a_{ij}-x_j)\le0\}.
+\tag{68.1}
+$$
+
+Use $a^{\mathsf C_\lambda}_{ij}=d_i+f_{ij}(\lambda)$ and
+$a^{\mathsf D_\lambda}_{ij}=d_i+f_{ij}(\lambda)+\mathcal R_{ij}(\lambda)$.
+For either measurement $\mathsf M$, allow every randomized postprocessing of its outcomes; for the coarse measurement allow the entire word. Define
+
+$$
+\Pi_m^{C,\mathsf M}(x_1,x_2)=
+\inf_{\substack{T\text{ a postprocessing of }\mathsf M\\
+\operatorname{Tr}\sigma_j^{\otimes m}T\le e^{-mI-nx_j},\ j=1,2}}
+\max_i\operatorname{Tr}\rho_i^{\otimes m}F_m^C(I-T).
+\tag{68.2}
+$$
+
+All losses are unnormalized.
+

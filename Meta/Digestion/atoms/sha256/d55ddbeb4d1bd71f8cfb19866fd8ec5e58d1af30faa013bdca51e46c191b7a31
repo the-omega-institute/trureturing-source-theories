@@ -1,0 +1,10 @@
+## 65. A uniform local probability on the actual symmetric spin
+
+Extend (58.2) continuously by
+
+$$
+\Psi_g(r,0)=gr^2,\qquad
+\Psi_g(0,v)=(1-e^{-g})v^2,\qquad \Psi_g(0,0)=0.
+\tag{65.1}
+$$
+

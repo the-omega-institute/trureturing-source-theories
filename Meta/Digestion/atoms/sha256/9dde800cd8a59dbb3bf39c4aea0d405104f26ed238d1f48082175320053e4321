@@ -1,0 +1,11 @@
+**proposition 71.1 (Complex-axis obstruction).** For any finite complex rescaled transverse coordinate $\lambda+i\eta$ with $\eta\ne0$, compare its repeated coarse measurement with the real fine measurement $\mathsf D_\lambda$. At every finite threshold pair the latter has strictly smaller limiting central minimax risk. There are also original rowwise problems with both fine costs strictly active.
+
+*Proof.* By (66.5), the improvement in coordinate $i,j$ is
+
+$$
+C_j\eta^2+\mathcal R_{ij}(\lambda)>0.
+\tag{71.1}
+$$
+
+The conditional-Gaussian argument of Proposition 69.1 applies in both rows. For activity choose either row and the relative budget (70.3) for the real fine scores; both slices in (70.4) again have positive mass. This gives strict improvement over the complex coarse row experiment too. When $\eta=0$, Theorem 70.1 applies. $\square$
+

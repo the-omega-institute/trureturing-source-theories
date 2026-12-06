@@ -1,0 +1,19 @@
+**proposition 71.3 (A positive obstruction for the excitation rates).** For the fixed physical experiment,
+
+$$
+\delta_*=\min_{\lambda\in\mathbb R}\max_{i,j}\mathcal R_{ij}(\lambda)>0.
+\tag{71.3}
+$$
+
+*Proof.* Lemma 65.1 gives continuity, and the algebra in Theorem 70.1 excludes simultaneous vanishing of all four rates. Homogeneity of $\Psi_g$ and its continuous boundary values give, for every pair,
+
+$$
+\frac{\mathcal R_{ij}(\lambda)}{\lambda^2}
+\longrightarrow\Delta\Psi_g(1,r_j)>0
+\quad (|\lambda|\to\infty),
+$$
+
+since $r_j\ne1$. The maximum is coercive and continuous, so its minimum is attained and positive. $\square$
+
+The number $\delta_*$ describes conditional excitation rates. It is not identified with an unrestricted quantum coefficient gap, and it does not imply a risk gap uniform in divergent thresholds.
+
