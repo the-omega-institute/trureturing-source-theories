@@ -4673,3 +4673,256 @@ The supplied higher-CAR saturation argument gives the fixed-plane reduction, its
 Wu retains attribution for the original functional and coefficient, [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The general signed Wu inequality remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 285. The full complex frame at a saturated warm transition
+
+This append continues §§279–284 at Theory pin `b175cae8c4fa99d94b2a6bd1fcf5148f894c50cc`. Retain the original deficit $\Delta=\Delta_{16}$ of (246.1), ordinary trace, natural logarithms, warm-first occupation order $00,01,10,11$, and the literal CAR jumps
+
+$$
+ J_w=e\otimes I,\qquad J_c=Z\otimes e,\qquad
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1).
+$$
+
+The physical root odds remain $(2,16)$ throughout. The variable roots are the ordered cubic roots of a trace-one density, divided by their second root:
+
+$$
+\begin{gathered}
+ x=(r,1,c,cu),\qquad m_i=x_i^3,\quad T=\sum_i m_i,\qquad
+ \rho=T^{-1}\sum_i m_i|\psi_i\rangle\langle\psi_i|,\\
+ \mathcal B=[49/25,51/25]\times[7/100,1/5]\times[4/25,41/50].
+ \tag{285.1}
+\end{gathered}
+$$
+
+Every frame here is an actual orthonormal complex frame, and $W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2$, $C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2$ have target index first.
+
+**lemma 285.1 (both transition tables, with all phases retained).** If $W_{10}=1$, rephase the first two vectors as in Theorem 276.1 to obtain
+
+$$
+\begin{gathered}
+ \psi_0=|1\rangle\otimes v,\qquad \psi_1=|0\rangle\otimes v,\qquad
+ \psi_k=a_k|0\rangle\otimes w+b_k|1\rangle\otimes w\quad(k=2,3),\\
+ \|v\|=\|w\|=1,\quad w\perp v,\qquad
+ U=\begin{pmatrix}a_2&a_3\\b_2&b_3\end{pmatrix}\in U(2).
+ \tag{285.2}
+\end{gathered}
+$$
+
+Set $q=|\langle0,v\rangle|^2$, $p=|a_2|^2$, $d=q(1-q)$ and $z=p(1-p)$. Then $0\le p,q\le1$ and
+
+$$
+ W=\begin{pmatrix}
+ 0&0&0&0\\
+ 1&0&0&0\\
+ 0&0&z&p^2\\
+ 0&0&(1-p)^2&z
+ \end{pmatrix},
+ \tag{285.3}
+$$
+
+$$
+ C=\begin{pmatrix}
+ d&0&(1-p)q^2&pq^2\\
+ 0&d&pq^2&(1-p)q^2\\
+ (1-p)(1-q)^2&p(1-q)^2&d(1-2p)^2&4dz\\
+ p(1-q)^2&(1-p)(1-q)^2&4dz&d(1-2p)^2
+ \end{pmatrix}.
+ \tag{285.4}
+$$
+
+Proof. The equality chain $1=|\langle\psi_1,J_w\psi_0\rangle|\le\|J_w\psi_0\|\le1$ gives (285.2). The warm jump preserves the cold line, so its cross blocks vanish and its residual block is $U^*eU$. Unitarity gives
+
+$$
+ |a_2|^2=|b_3|^2=p,\qquad |b_2|^2=|a_3|^2=1-p,
+$$
+
+which proves (285.3). For the cold jump put $A=\langle w,ev\rangle$, $B=\langle v,ew\rangle$. Its cross amplitudes are exactly
+
+$$
+ \langle\psi_k,J_c\psi_0\rangle=-\overline b_k A,\quad
+ \langle\psi_k,J_c\psi_1\rangle=\overline a_k A,\quad
+ \langle\psi_0,J_c\psi_k\rangle=-b_kB,\quad
+ \langle\psi_1,J_c\psi_k\rangle=a_kB.
+$$
+
+Since $v,w$ are an orthonormal cold basis,
+
+$$
+ |A|^2=(1-q)^2,\quad |B|^2=q^2,\quad
+ |\langle v,ev\rangle|^2=|\langle w,ew\rangle|^2=d.
+$$
+
+The cold block on the residual plane is $\langle w,ew\rangle U^*ZU$. Its diagonal squared moduli are $(1-2p)^2$ and its off-diagonal squared moduli are $4p(1-p)$: indeed $\overline a_2a_3+\overline b_2b_3=0$, so the off-diagonal entry of $U^*ZU$ is $2\overline a_2a_3$. The first block is $\operatorname{diag}(-\langle v,ev\rangle,\langle v,ev\rangle)$. This proves every entry of (285.4), including the loops. All phase cancellation follows from these identities for arbitrary complex vectors; no real-frame restriction has been imposed. $\square$
+
+## 286. An exact positive rotation price on the entire original closed root box
+
+For fixed roots and the same cold lines $v,w$, replace only the residual warm basis by $p=0$. The resulting density is
+
+$$
+ \rho_0=\frac1T\left[
+ |0\rangle\langle0|\otimes(m_1|v\rangle\langle v|+m_3|w\rangle\langle w|)
+ +|1\rangle\langle1|\otimes(m_0|v\rangle\langle v|+m_2|w\rangle\langle w|)
+ \right].
+ \tag{286.1}
+$$
+
+It is classical in the actual warm occupation basis. The full complex warm-classical Theorem 247.1 therefore gives $\Delta(\rho_0)\ge0$, with equality exactly at the true Gibbs density $D=d_w\otimes d_c$.
+
+**theorem 286.1 (full-box saturated positivity and a residual mixing penalty).** For every $(r,c,u)\in\mathcal B$ and every actual complex frame with $W_{10}=1$,
+
+$$
+ T\,[\Delta(\rho)-\Delta(\rho_0)]\ge\frac{p}{20000},\qquad
+ \Delta(\rho)\ge0,\qquad
+ \Delta(\rho)=0\ \Longleftrightarrow\ \rho=D.
+ \tag{286.2}
+$$
+
+Proof. Use precisely the rational costs $a^w_{ij},a^c_{ij}$ of (255.1), including both actual Gibbs fields and both directed mixed traces. Namely
+
+$$
+ a^w_{ij}=\tfrac14(2x_i-x_j)^2(2x_i+x_j)-\tfrac{765}{1456}x_i^3,
+ \qquad
+ a^c_{ij}=\tfrac9{16388}(16x_i-x_j)^2(16x_i+x_j)-\tfrac{765}{364}x_i^3.
+$$
+
+The fixed-root entropy numerator in (255.1) cancels from the difference. Define the following polynomials in $(r,c,u)$:
+
+$$
+\begin{aligned}
+ A_0&=a^w_{22}-2a^w_{32}+a^w_{33},&
+ A_1&=a^w_{23}-a^w_{32},\\
+ \mathsf O&=-a^c_{20}+a^c_{21}+a^c_{30}-a^c_{31},&
+ \mathsf I&=-a^c_{02}+a^c_{03}+a^c_{12}-a^c_{13},\\
+ H&=-a^c_{22}+a^c_{23}+a^c_{32}-a^c_{33}.&&
+\end{aligned}
+$$
+
+Substitution of both tables gives the polynomial identity
+
+$$
+\begin{aligned}
+ T[\Delta(\rho)-\Delta(\rho_0)]&=pF(p,q),\\
+ F(p,q)&=(1-p)A_0+pA_1
+       +(1-q)^2\mathsf O+q^2\mathsf I+4(1-p)q(1-q)H.
+ \tag{286.3}
+\end{aligned}
+$$
+
+This identity includes $p=0$, without division by a numerical value of $p$. Writing $B_k^n(t)=\binom nk t^k(1-t)^{n-k}$, its degree $(1,2)$ tensor Bernstein representation is
+
+$$
+ F(p,q)=\sum_{i=0}^1\sum_{j=0}^2 b_{ij}B_i^1(p)B_j^2(q),\qquad
+ (b_{ij})=\begin{pmatrix}
+ A_0+\mathsf O&A_0+2H&A_0+\mathsf I\\
+ A_1+\mathsf O&A_1&A_1+\mathsf I
+ \end{pmatrix}.
+ \tag{286.4}
+$$
+
+Here is the exact finite root-box check, specified independently of executable code. Expand each $b=b_{ij}$ as $\sum_n b_n r^{n_1}c^{n_2}u^{n_3}$. Its actual coordinate degree is $d=(2,3,3)$ for $j=0,2$ and $d=(0,3,3)$ for $j=1$. Let $l=(49/25,7/100,4/25)$ and $h=(2/25,13/100,33/50)$, the lower corner and side lengths of $\mathcal B$. Substitute $(r,c,u)=l+h\,t$ and convert to tensor Bernstein degree $d$ by
+
+$$
+ \widetilde b_\nu=\sum_{n\ge\nu}b_n
+       \prod_{a=1}^3\binom{n_a}{\nu_a}l_a^{n_a-\nu_a}h_a^{\nu_a},\qquad
+ \beta_k=\sum_{\nu\le k}\widetilde b_\nu
+       \prod_{a=1}^3\frac{\binom{k_a}{\nu_a}}{\binom{d_a}{\nu_a}}
+ \quad(0\le k\le d).
+ \tag{286.5}
+$$
+
+The six exact minima of these rational coefficient lists are
+
+| $(i,j)$ | $\min_k\beta_k$ for $b_{ij}$ |
+|---|---|
+| $(0,0)$ | $70736019252129/106522000000000000$ |
+| $(0,1)$ | $699155079/12050000000000$ |
+| $(0,2)$ | $551790358836129/106522000000000000$ |
+| $(1,0)$ | $73967794044921/106522000000000000$ |
+| $(1,1)$ | $4241305593/26000000000000$ |
+| $(1,2)$ | $555022133628921/106522000000000000$ |
+
+These are minima of the coefficient lists, not asserted minima of the polynomials. Formula (286.5) uses $48$ coefficients for each outer column and $16$ for each middle-column entry, hence $224$ rational coefficients in total. Every listed minimum exceeds $1/20000$. Tensor Bernstein bases are nonnegative and sum to one on the full closed cube; first apply this fact to $(r,c,u)$ and then to $(p,q)$. Thus $F(p,q)>1/20000$ on $\mathcal B\times[0,1]^2$, including every boundary face. Equations (286.1) and (286.3) prove (286.2): equality first forces $p=0$, and Theorem 247.1 then forces $\rho=D$. Conversely $\Delta(D)=0$. In the present ordering $D$ has $(r,c,u)=(2,1/8,1/2)$ and $p=q=0$, so its equality is included. $\square$
+
+## 287. A uniform near-saturated sector for every complex eigenframe
+
+**theorem 287.1 (uniform width over the full original closed box).** There exists $\epsilon>0$, depending only on the fixed physical odds and $\mathcal B$, such that every density in (285.1) with an actual complex eigenframe satisfying
+
+$$
+ W_{10}\ge1-\epsilon
+ \tag{287.1}
+$$
+
+has $\Delta(\rho)\ge0$, with equality exactly at $\rho=D$. In particular every non-Gibbs density in this sector has strictly positive original deficit.
+
+Proof. The needed neighborhood of the possible equality point comes from the inherited full-complex local Gibbs theorem, [all-real Theorem 15.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes), specialized to two CAR modes, $s=3$, actual biases $(3\log2,12\log2)$ and cap $12\log2$. Its normalization is $\operatorname{Tr}(D\widehat X)=1$. For a faithful trace-one density define
+
+$$
+ X(\rho)=D^{-1/6}\rho^{1/3}D^{-1/6},\qquad
+ \widehat X(\rho)=\frac{X(\rho)}{\operatorname{Tr}(DX(\rho))}.
+ \tag{287.2}
+$$
+
+Both maps are continuous, and $X(D)=\widehat X(D)=I$. For the radius $\eta>0$ in that theorem, let $\mathcal U$ be the relatively open set of faithful trace-one densities with $\|\widehat X(\rho)-I\|_{\rm op}<\eta$. It contains $D$. The theorem applies to unrestricted complex Hermitian perturbations. Its parity transport (15.2), with $C=\operatorname{diag}(1,1,1,-1)$ here, commutes with $D$ and preserves centering and this norm, so its conclusion applies to the literal jumps of §285.
+
+The homogeneous observable deficit of $X(\rho)$ is precisely $\Delta(\rho)$, since its sandwiched cube is $\rho$ and has trace one. Positive cubic homogeneity transfers the local theorem from $\widehat X$ to $X$. Equality there is equivalent to $X$ being a positive scalar multiple of $I$, hence, after trace-one normalization, to $\rho=D$. Thus $\Delta\ge0$ in $\mathcal U$, strictly away from $D$.
+
+Now use the compact parameter space $\mathcal K=\mathcal B\times U(4)$, with its columns furnishing the labeled frame. The density map, $W_{10}$, and $\Delta$ are continuous on $\mathcal K$. In particular all densities have a common positive lower spectral bound, for example
+
+$$
+ \lambda_{\min}(\rho)\ge
+ \frac{(7/625)^3}{(51/25)^3+1+(1/5)^3+(41/250)^3}>0.
+ \tag{287.3}
+$$
+
+Let $\mathcal N$ be the inverse image of $\mathcal U$ and form the compact set
+
+$$
+ \mathcal E=\{k\in\mathcal K\setminus\mathcal N:\ \Delta(\rho(k))\le0\}.
+$$
+
+It has no point with $W_{10}=1$: Theorem 286.1 would force $\rho=D\in\mathcal U$. If $\mathcal E$ is nonempty, continuity gives $a=\max_{\mathcal E}W_{10}<1$; choose $\epsilon=(1-a)/2$. If it is empty choose $\epsilon=1/2$. A point satisfying (287.1) cannot lie in $\mathcal E$. Outside $\mathcal N$ it therefore has strictly positive deficit, and inside $\mathcal N$ the local theorem gives nonnegativity with equality only at $D$. This proves a single positive width for every root triple in the original closed box and every complex frame. $\square$
+
+The argument supplies existence of a uniform $\epsilon$, without an explicit numerical width or a positive deficit margin at the Gibbs zero. For any positive invertible original observable $X$, put $Y=D^{1/6}XD^{1/6}$, $T_X=\operatorname{Tr}Y^3$ and $\rho=Y^3/T_X$ as in §246. If this normalized density satisfies the hypotheses, its original homogeneous deficit $T_X\Delta(\rho)$ is nonnegative, with equality exactly for positive scalar $X$.
+
+## 288. Exact replay, inherited inputs, and the remaining frontier
+
+The finite arithmetic in §286 has a portable exact replay, [saturated_warm_sector.py](../wu-warm-coherence-evidence/sharp/saturated_warm_sector.py), with the adjacent [integer_bernstein.py](../wu-warm-coherence-evidence/sharp/integer_bernstein.py). From their directory run
+
+```sh
+python3 -B saturated_warm_sector.py
+```
+
+It uses only Python's standard library, constructs the original rational costs, forms exactly the six polynomials (286.4), and recomputes the $224$ root-box coefficients by an integer-scaled version of (286.5). It checks the six displayed minima and their strict comparison with $1/20000$. Its completed replay returns `PASS` on the exact full domain (285.1). No floating-point predicate, optimizer, logarithm enclosure, external certificate, or private path is needed. The supplied symbolic replay and its independent power-substitution Bernstein transform were also checked against these same six polynomials and minima. The replay verifies the finite arithmetic; the all-complex table proof, warm-classical equality, and compactness argument supply the continuum conclusions.
+
+The supplied `saturated-warm-sector.txt` and `saturated_warm_sector.py` provide the saturated-sector argument and exact costs application. The full complex warm-classical input is the published Theorem 247.1, not a scalar or fixed-conditional substitute. The neighborhood input is the published all-real Theorem 15.1 and its literal-generator transport (15.2). At read-only main pin `0da1b39ca35429c3fc870afa4b4a848ad0a7095f`, the physical normalization and operator/spectral bridge are already present in `WuTwoTemperatureCubicPhysicalBridge` and `WuTwoTemperatureCubicDeficit.deficit_eq_operator`; they are compatible inherited context, not a formalization of the new claims. These are ordinary mathematical proofs with exact finite replay, without a new Lean/kernel acceptance claim.
+
+Wu retains attribution for the original functional and coefficient, [arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). This append proves the entire saturated sector and a uniform neighborhood of it over the full original closed root box. It uses no result from the separate pending Bloch-slab calculation. Physical sectors outside the established neighborhoods and earlier certified regions, and the general signed Wu inequality, remain open.
+
+## 289. The saturated comparison at every colder bias
+
+**theorem 289.1 (uniform saturated rotation price at all cold root odds at least sixteen).** Retain the original closed root box and the exactly saturated frame above. At warm root odds $2$ and every actual cold root odds $R\ge16$, one has
+$$
+T\bigl[\Delta_R(p,q)-\Delta_R(0,q)\bigr]\ge p/250000.
+$$
+Consequently $\Delta_R\ge0$ at exact saturation, with equality exactly at the actual Gibbs state. On every compact interval $R\in[16,R_*]$ there is also one positive neighborhood width in $1-W_{10}$ with that same sign and equality characterization.
+
+Proof. The cold marginal is constant along the warm rotation. The cold Gibbs field and both affine cold energy terms cancel in the difference. For each of the two cold mixed traces, the cross terms at $p=0$ pair the two higher roots in the first cold line with the two higher roots in the second cold line. The difference of the $p=0$ trace and the $p$ trace on either directed cross block is $p$ times an ordering product $(x_0^a-x_1^a)(x_2^b-x_3^b)$ or its transpose, times $q^2$ or $(1-q)^2$. Here $(a,b)=(1,2)$ or $(2,1)$, according to the powers and the direction. On the block corresponding to the second cold line, the trace difference is $4p(1-p)q(1-q)(x_2^a-x_3^a)(x_2^b-x_3^b)$. The first cold line is fixed. Thus both cold mixed-trace contributions to the energy difference are nonnegative for all physical $p,q$.
+
+The warm Gibbs field contributes $-p c^3(1-u^3)k_R$ to the unnormalized difference, where
+$$
+k_R=\frac94\frac{R^2-1}{R^2+R+1}\frac{\log 2}{\log R}.
+$$
+It decreases on $[16,\infty)$. In fact for $g(R)=(R^2-1)/(R^2+R+1)$ one has $Rg'(R)/g(R)<2/R$ since the difference after cross multiplication factors as $(R^2+1)(R^2-2R-2)>0$. Also $2\log(R)/R<1$ there. Both cold coefficients $\gamma_R R$ and $\gamma_R R^2$, with $\gamma_R=9/[4(1+R^3)]$, decrease there. For a closed interval $[a,b]$, a polynomial lower bound on the difference divided by $p$ uses an outward rational upper bound for $k_a$ and the two exact cold coefficients at $b$. The signs shown above justify each endpoint substitution.
+
+On $[16,28]$, $[28,40]$, and $[40,64]$, apply the same six Bernstein coefficients in $p,q$ and the same root-box bounds to those lower polynomials. The [exact replay](../wu-warm-coherence-evidence/sharp/saturated_cold_extension.py) gives a minimum coefficient strictly greater than $1/100000$. It uses the rational logarithm enclosures from the earlier spectral certificates. For $R\ge64$ one has $k_R\le3/8$. Directly evaluating the warm terms from the saturated transition table gives the warm part of the difference divided by $p$ as
+$$
+c^3(1-u)\left[
+\frac{13u^2}{4}+\frac{5u}{4}+\frac14-k_R(1+u+u^2)
++\frac32 p(1-u^2)
+\right].
+$$
+The bracket is bounded below by $(23/8)u^2+(7/8)u-1/8$. This polynomial increases on the required $u$ interval and its value at $4/25$ exceeds $2/25$. Hence the warm part exceeds $(7/100)^3(1-41/50)(2/25)>1/250000$. The cold part is nonnegative. Theorem 247.1 applies to the $p=0$ state at each $R$ and gives the equality characterization.
+
+For a compact cold interval, the normalized-observable Gibbs neighborhood of the inherited local theorem can be taken uniformly over the temperature range. Its preimage in the product of the root box, the complex unitary group and the temperature interval is relatively open. Its complement is compact. The exact saturated sign is strict on this complement. The same sequence argument at fixed temperature therefore gives one near-saturation width for all $R$ in the interval. $\square$
+
+## 追加锚（本行以下为增补区）

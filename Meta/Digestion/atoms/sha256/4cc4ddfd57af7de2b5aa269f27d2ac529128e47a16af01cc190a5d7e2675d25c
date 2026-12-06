@@ -1,0 +1,72 @@
+**theorem 286.1 (full-box saturated positivity and a residual mixing penalty).** For every $(r,c,u)\in\mathcal B$ and every actual complex frame with $W_{10}=1$,
+
+$$
+ T\,[\Delta(\rho)-\Delta(\rho_0)]\ge\frac{p}{20000},\qquad
+ \Delta(\rho)\ge0,\qquad
+ \Delta(\rho)=0\ \Longleftrightarrow\ \rho=D.
+ \tag{286.2}
+$$
+
+Proof. Use precisely the rational costs $a^w_{ij},a^c_{ij}$ of (255.1), including both actual Gibbs fields and both directed mixed traces. Namely
+
+$$
+ a^w_{ij}=\tfrac14(2x_i-x_j)^2(2x_i+x_j)-\tfrac{765}{1456}x_i^3,
+ \qquad
+ a^c_{ij}=\tfrac9{16388}(16x_i-x_j)^2(16x_i+x_j)-\tfrac{765}{364}x_i^3.
+$$
+
+The fixed-root entropy numerator in (255.1) cancels from the difference. Define the following polynomials in $(r,c,u)$:
+
+$$
+\begin{aligned}
+ A_0&=a^w_{22}-2a^w_{32}+a^w_{33},&
+ A_1&=a^w_{23}-a^w_{32},\\
+ \mathsf O&=-a^c_{20}+a^c_{21}+a^c_{30}-a^c_{31},&
+ \mathsf I&=-a^c_{02}+a^c_{03}+a^c_{12}-a^c_{13},\\
+ H&=-a^c_{22}+a^c_{23}+a^c_{32}-a^c_{33}.&&
+\end{aligned}
+$$
+
+Substitution of both tables gives the polynomial identity
+
+$$
+\begin{aligned}
+ T[\Delta(\rho)-\Delta(\rho_0)]&=pF(p,q),\\
+ F(p,q)&=(1-p)A_0+pA_1
+       +(1-q)^2\mathsf O+q^2\mathsf I+4(1-p)q(1-q)H.
+ \tag{286.3}
+\end{aligned}
+$$
+
+This identity includes $p=0$, without division by a numerical value of $p$. Writing $B_k^n(t)=\binom nk t^k(1-t)^{n-k}$, its degree $(1,2)$ tensor Bernstein representation is
+
+$$
+ F(p,q)=\sum_{i=0}^1\sum_{j=0}^2 b_{ij}B_i^1(p)B_j^2(q),\qquad
+ (b_{ij})=\begin{pmatrix}
+ A_0+\mathsf O&A_0+2H&A_0+\mathsf I\\
+ A_1+\mathsf O&A_1&A_1+\mathsf I
+ \end{pmatrix}.
+ \tag{286.4}
+$$
+
+Here is the exact finite root-box check, specified independently of executable code. Expand each $b=b_{ij}$ as $\sum_n b_n r^{n_1}c^{n_2}u^{n_3}$. Its actual coordinate degree is $d=(2,3,3)$ for $j=0,2$ and $d=(0,3,3)$ for $j=1$. Let $l=(49/25,7/100,4/25)$ and $h=(2/25,13/100,33/50)$, the lower corner and side lengths of $\mathcal B$. Substitute $(r,c,u)=l+h\,t$ and convert to tensor Bernstein degree $d$ by
+
+$$
+ \widetilde b_\nu=\sum_{n\ge\nu}b_n
+       \prod_{a=1}^3\binom{n_a}{\nu_a}l_a^{n_a-\nu_a}h_a^{\nu_a},\qquad
+ \beta_k=\sum_{\nu\le k}\widetilde b_\nu
+       \prod_{a=1}^3\frac{\binom{k_a}{\nu_a}}{\binom{d_a}{\nu_a}}
+ \quad(0\le k\le d).
+ \tag{286.5}
+$$
+
+The six exact minima of these rational coefficient lists are
+
+| $(i,j)$ | $\min_k\beta_k$ for $b_{ij}$ |
+|---|---|
+| $(0,0)$ | $70736019252129/106522000000000000$ |
+| $(0,1)$ | $699155079/12050000000000$ |
+| $(0,2)$ | $551790358836129/106522000000000000$ |
+| $(1,0)$ | $73967794044921/106522000000000000$ |
+| $(1,1)$ | $4241305593/26000000000000$ |
+| $(1,2)$ | $555022133628921/106522000000000000$ |
