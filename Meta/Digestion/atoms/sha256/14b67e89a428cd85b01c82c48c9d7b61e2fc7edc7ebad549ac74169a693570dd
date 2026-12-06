@@ -1,0 +1,23 @@
+## 114. Whole-Fock averaging, four offsets and both full budgets
+
+The Gaussian price law and all four Umegaki offsets remain precisely (107.6). To distinguish masses from relative prices, write
+$$
+\begin{gathered}
+\alpha^{\rm mass}=p_-^2,\quad\beta^{\rm mass}=p_+^2,\quad
+\Delta=\alpha^{\rm mass}-\beta^{\rm mass},\qquad
+\Delta_j=\alpha_j^{\rm mass}-\beta_j^{\rm mass},\\
+h_{ij}=\Delta g_j(A_i-B_j)^2,\\
+L_{ij}=h_{ij}+\Delta(g-g_j)A_i^2
++\Delta_j\left(\frac{\beta^{\rm mass}}{\beta_j^{\rm mass}}
+               -\frac{\alpha^{\rm mass}}{\alpha_j^{\rm mass}}\right)B_j^2,
+\qquad D_{1j}=L_{1j},\quad D_{2j}=M+L_{2j},\\
+\alpha_{ij}=x+c_j+h_{ij}-Z_j-D_{ij},\qquad
+\delta=\alpha_{i1}-\alpha_{i2},\qquad
+Z\sim N(0,\Sigma),\\
+\Sigma=p_+(1-p_+)\Xi\Xi^{\mathsf T}>0,\qquad
+\Xi=\begin{pmatrix}a&0\\ka^2&b(a)\end{pmatrix}.
+\end{gathered}
+\tag{114.1}
+$$
+The recovered masses are the actual limiting high/low single masses of companion §38. Neither the signed last term of $L_{ij}$ nor the $M$ in row $2$ is removed. The correlation and offsets in this law still determine the original positive sector masses $p_i=\Pr_i\{(\delta,\alpha_{i1})\in\mathcal D\}$ of (96.9).
+

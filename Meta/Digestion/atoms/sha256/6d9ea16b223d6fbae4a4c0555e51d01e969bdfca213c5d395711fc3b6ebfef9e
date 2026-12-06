@@ -1,0 +1,41 @@
+**Lemma 110.1 (Finite generating kernel and Abel identity).** Let $d\ge0$ and $h_0,\ldots,h_d$ be arbitrary scalar spectral coefficients. For real angles $x,y,\phi$, set $x'=x-\phi$, $y'=y-\phi$ and, for formal variables $z,w$, define
+$$
+\begin{aligned}
+a_x(z)&=\cos x'-z\sin x',& c_x(z)&=\sin x'+z\cos x',\\
+a_y(w)&=\cos y'-w\sin y',& c_y(w)&=\sin y'+w\cos y',\\
+\mathsf A&=a_x(z)a_y(w),&\mathsf C&=c_x(z)c_y(w),\\
+\mathcal P_h(z,w)&=\sum_{k=0}^d h_k\binom dk\mathsf A^{d-k}\mathsf C^k,&
+\mathcal C_L(\mathsf A,\mathsf C)&=\sum_{k=0}^L\binom dk\mathsf A^{d-k}\mathsf C^k.
+\end{aligned}
+$$
+In the normalized real spin basis, for every $0\le r,l\le d$,
+$$
+\langle x,r|h(K_\phi)|y,l\rangle
+=\frac{[z^rw^l]\mathcal P_h(z,w)}{\sqrt{\binom dr\binom dl}},
+\qquad
+\mathcal P_h=h_d(\mathsf A+\mathsf C)^d
++\sum_{L=0}^{d-1}(h_L-h_{L+1})\mathcal C_L(\mathsf A,\mathsf C).
+\tag{110.1}
+$$
+The sum is empty when $d=0$.
+
+Proof. The coherent tensor $(u_x+zv_x)^{\otimes d}$ expands as $\sum_r\sqrt{\binom dr}z^r|x,r\rangle$. Its normalized $k$th component in the $\phi$ basis is $\sqrt{\binom dk}a_x(z)^{d-k}c_x(z)^k$. Multiplication of the two components, insertion of $h_k$, and coefficient extraction prove the first identity with its displayed signs. The coefficient of the $k$th binomial summand in the second identity is $h_d+\sum_{L=k}^{d-1}(h_L-h_{L+1})=h_k$. This is finite Abel summation; it uses no limiting interchange. For complex coordinates the bra variable is conjugated; the present physical family is real.
+
+For the actual resolvent in arm $j$, take the exact finite $b=b_j$, $g'=g_{j,m}$ and
+$$
+h_k=(1+be^{-g'k})^{-1},\qquad
+h_{k+1}-h_k=
+\frac{(1-e^{-g'})be^{-g'k}}
+{(1+be^{-g'k})(1+be^{-g'(k+1)})}>0.
+\tag{110.2}
+$$
+Thus the coefficients $h_L-h_{L+1}$ in (110.1) are negative. Equivalently, $1-h_k$ has a positive Abel combination of the partial kernels. Either representation retains the signs inside each projection kernel. Taking $x=v$, $y=\theta_i$ and all retained $r,l$ gives $K_j^{\rm ker}$; taking $x=\theta_i$, $y=\theta_{i'}$ and all retained levels gives $F^*\mathcal S_jF$. These supply both matrix normalizations in (109.9), without replacing the true null windows by coherent columns.
+
+At $r=l=0$, the partial kernel is
+$$
+\mathcal C_L(\cos(x-\phi)\cos(y-\phi),
+                    \sin(x-\phi)\sin(y-\phi)).
+\tag{110.3}
+$$
+For large physical blocks in arm $2$, $v<\phi_2<\theta_i$, so its second argument is negative and its summands alternate. In arm $1$, both differences are positive. Setting every $h_k=1$ gives the actual overlap $\cos(x-y)^d$. The positive binomial kernel obtained by taking moduli term by term is an inequality tool below, not the signed kernel identity.
+

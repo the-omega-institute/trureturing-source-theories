@@ -1343,3 +1343,513 @@ This append is prepared from `crossdomain-dec07-round20/jacobi/proof.txt` and it
 Immutable append base: Theory `3a44535509d3b7ad2d0be56b0c04f4940c7d7b47`, `docs/develop/theory/JACOBI_KMS_ADAPTIVE_SPIN_SHELLS.md`, SHA-256 `43940bb722478ecf6b3b2cc195d9736ada37cb538a3fd77dd650f4c691ca6155`. Insert §§103–108 after §102 at this fixed source's terminal append anchor, preserving all preceding source bytes and retaining exactly one terminal anchor below this append. The companion at the same Theory commit has SHA-256 `944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077`.
 
 ## 追加锚（本行以下为增补区）
+
+## 109. Exact physical scope and the two null-window frames
+
+This append continues §§98–108 at Theory `9d9fd3af08229436e7dd1f978dc4870832b8a458`. It gives an exact signed Abel kernel for the full resolved amplitudes, a sufficient exponential-decay theorem for the particular supported midpoint window (101.1), and controlled price-relative spectral replay of those amplitudes. The physical construction and earlier testing results remain those of §§91, 98, 103 and 107 and [companion §§36–40, 51, 54 and 73–85](JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md). The fixed accompanying revisions are main `8ec9d308d732c0a05e77de302dd3a39139443d17` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+
+Retain the following source hypotheses. The inverse temperature is one. The reference is the connected real, zero-onsite half-line Jacobi reference with hopping $t>0$ except for $0<s<t$ at $(4,5)$; observation is on sites $1,2$, and retention starts at site $2$. The input chart has four onsite fields and changes to the first two bonds. Use the positive-bond analytic inverse branch and its uniform faithful collar, with
+$$
+12t<1,\qquad (12t)^3<y^2,\qquad
+y=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi},\qquad
+p_-+p_+=1,\quad d_+(t,s)<p_+<\tfrac12.
+$$
+The positive displacement $p_+-d_+(t,s)$ is sufficiently small for the inherited inverse, gap and strict signed-slope conditions $K_R<K_G<0$. Both inputs and the reference delete the same bond $(N,N+1)$. Recovery is ordinary Petz using that cut reference and its actual retained compression. In particular, the four observed states are the actual two-mode Fock densities with nonzero site hopping covariance.
+
+Keep the transverse tie of companion §38 exactly. With $u_p=\log(p_-/p_+)>0$, $D=K_G-K_R>0$, and the original second-derivative constants $T_A,T_B$ of companion (120), put
+$$
+K_0=(u_p\coth u_p-1)D>0,\qquad
+J_*=(\sinh u_p\cosh u_p-u_p)/2>0.
+$$
+Choose $\tau_{\rm tie}=K_0/(2J_*)$ when $(K_G/K_R)(\tau_{\rm tie}-T_B)+T_A\ne0$ there, and $\tau_{\rm tie}=K_0/(3J_*)$ otherwise. Thus $0<\tau_{\rm tie}<K_0/J_*$ and that transverse coefficient is nonzero. Set $k=(\tau_{\rm tie}-T_B)/K_R-(p_--p_+)/3$. The logit shifts are $(a,0)$ and $(ka^2,b(a))$, with the positive analytic branch $b(a)=a+(p_--p_+)a^2/3+O(a^3)$ solving the exact entropy tie of companion (121), of value $I>0$. Here $\tau_{\rm tie}$ denotes the source tie constant, not a block threshold. Fix $t,s,p,\gamma>0$ first. Choose $a>0$ sufficiently small for that tie, the inverse collar, positive gaps, strict tilt separation and, for the rectangle theorem below, the curvature and margin conditions of Proposition 96.1. Freeze this $a$. Choose one finite $M$ before finite-row calibration, with
+$$
+M>1+\max_jL_{1j}+|C_2^{\rm mid}-C_1^{\rm mid}|,
+\qquad M>\eta_*+1,
+$$
+where $C_i^{\rm mid}$ and $\eta_*$ are precisely companion (130) and §41. Use every sufficiently large even $N-4$, the rounded counts $m=m_N=\operatorname{round}(\gamma^2/h_N^4)$ of companion (127), and its exact calibration
+$$
+\mu_{1j}=I,\qquad \mu_{2j}=I+M/n,\qquad
+n=\sqrt{m_N},\qquad h=m_N^{-1/4}=n^{-1/2}.
+$$
+Here $h_N$ is the maximum absolute orbital off-diagonal of the four frozen cut symbols used in that calibration. All copy limits below are along these actual rounded counts. A subsequent $a\downarrow0$ is taken only after the fixed-$a$ copy limit; no arbitrary joint $a,m$ limit is asserted.
+
+On an actual common pattern/Schur block with carrier $\mathcal H=\operatorname{Sym}^d(\mathbb C^2)$, write
+$$
+\begin{aligned}
+\rho_i^{\otimes m}|_B&=R_i e^{-s_{i,m}K_{\theta_i}}\otimes I_{v_B},&
+\sigma_j^{\otimes m}|_B&=S_j e^{-g_{j,m}K_{\phi_j}}\otimes I_{v_B},\\
+\xi_i&=Z_i^{-1}e^{-s_{i,m}K_{\theta_i}},&
+Z_i&=\sum_{k=0}^d e^{-s_{i,m}k},\qquad w_i(B)=v_BR_iZ_i,\quad\sum_Bw_i(B)=1.
+\end{aligned}
+\tag{109.1}
+$$
+Every $K_\vartheta$ counts the actual low orbital at angle $\vartheta$. The scalar factors $R_i,S_j$ include vacuum, double occupations and all determinant factors. More explicitly, for any of the four one-particle covariances $K$, the Fock blocks are $\det(I-K)$, $K-\det(K)I_2$ and $\det K$. With $N_0$ vacuum slots, $l$ single slots, $N_2$ double slots and spin index $r$, the degree is $d=l-2r$, the spin multiplicity is $\binom lr-\binom l{r-1}$, and the top scalar is
+$$
+w_0^{N_0}w_2^{N_2}(\lambda_H\lambda_L)^r\lambda_H^d.
+$$
+The label $B$ includes the original patterns. Thus the normalized weights in (109.1) are the original whole-Fock weights, without a change of block law.
+
+Fix finite real $x,c_1,c_2$. For any common threshold $\tau_B>0$, define the unhalved prices and actual resolvents
+$$
+b_j=\frac{e^{nc_j}S_j}{\tau_B},\qquad
+\mathcal B_j=b_j e^{-g_{j,m}K_{\phi_j}},\qquad
+X=\frac{\mathcal B_1+\mathcal B_2}{2},\qquad
+\mathcal S_j=(I+\mathcal B_j)^{-1},\qquad
+M_j=\frac{I+\mathcal B_j}{2}.
+\tag{109.2}
+$$
+The scalar $S_j$ and resolvent $\mathcal S_j$ are different objects. The factor $1/2$ is in $X$ and $M_j$, and is absent from $b_j$ and $\mathcal S_j$.
+
+Work first on a deterministic actual block sequence satisfying the inherited limits
+$$
+\frac d{n^2}\to\Delta>0,\quad
+\sqrt n\,\theta_i\to A_i,\quad \sqrt n\,\phi_j\to B_j,\quad
+A_1\ne A_2,\quad B_1<B_2<\min_iA_i,
+\quad s_{i,m}\to g>0,\quad g_{j,m}\to g_j>0.
+\tag{109.3}
+$$
+For the actual family, $\Delta=p_-^2-p_+^2=p_--p_+$ and $g=2\log(p_-/p_+)$. Let $g_0>0$ be a common lower bound on the actual null and alternative gaps for sufficiently large cuts. Put
+$$
+H_i=\min\{d,\lceil8\log n/s_{i,m}\rceil\},\qquad
+F=[\,|\theta_1,l\rangle_{0\le l\le H_1},\ |\theta_2,l\rangle_{0\le l\le H_2}\,],
+\qquad G=F^*F,\quad U=FG^{-1/2},\quad Q=UU^*,\quad R=I-Q.
+\tag{109.4}
+$$
+For large $n$ the columns of $F$ are independent, $q=\operatorname{rank}Q=H_1+H_2+2=O(\log n)$, and $U^*U=I_q$. This is the span of both true retained null windows. Each subnormalized retained null $\xi_i^K$ has the original normalization $Z_i$ and obeys
+$$
+0\le\xi_i-\xi_i^K,\qquad Q\xi_i^KQ=\xi_i^K,\qquad
+\epsilon_i:=\operatorname{Tr}(\xi_i-\xi_i^K)
+\le\frac{n^{-8}}{1-e^{-g_0}}.
+\tag{109.5}
+$$
+For every effect $0\le E\le I$, the error in replacing $\operatorname{Tr}\xi_iE$ by $\operatorname{Tr}\xi_i^KQEQ$ lies in $[0,\epsilon_i]$. No commutation with the omitted thermal tail is required.
+
+Fix once and for all $0<u<1$. Set
+$$
+v=(1-u)\phi_1+u\phi_2,\qquad C=(1-u)B_1+uB_2,
+\qquad V_0=[\,|v,r\rangle\,]_{0\le r<q},
+\quad T=V_0^*RV_0,\quad V=RV_0T^{-1/2},\quad W=VV^*.
+\tag{109.6}
+$$
+This is exactly window (101.1); it changes an auxiliary comparison subspace, with no rotation of the physical states. By (101.2),
+$$
+\|P_1^\rho P_2^\rho\|\le
+e^{-n\Delta(A_1-A_2)^2/2+o(n)},\qquad
+T=I+O(e^{-nr_0+o(n)}),\quad r_0=\min_i\Delta(A_i-C)^2>0.
+\tag{109.7}
+$$
+Consequently $G,T$ are positive and tend to $I$ at fixed $a$; all their inverse square roots are well defined for sufficiently large $n$.
+
+**Lemma 109.1 (Exact signed amplitude in both null frames).** Define coordinate matrices and tail maps by
+$$
+\begin{aligned}
+E_j&=U^*\mathcal S_jU,&
+\mathcal A_j&=-R\mathcal S_jUE_j^{-1},&
+D_j&=R(I+\mathcal B_j)R/2\big|_{R\mathcal H},\\
+\kappa&=\|V^*(D_1^{-1}+D_2^{-1})V\|^{-1},&
+Y&=V^*(\mathcal A_1-\mathcal A_2),&
+J_W&=\kappa Y^*Y.
+\end{aligned}
+\tag{109.8}
+$$
+Here $\mathcal A_j:\mathbb C^q\to R\mathcal H$ are the coordinates of (99.2); inverses of $D_j$ act on $R\mathcal H$, and inverses of $E_j$ act on $\mathbb C^q$. With $K_j^{\rm ker}=V_0^*\mathcal S_jF$, one has exactly
+$$
+\boxed{
+Y=-T^{-1/2}\left[
+K_1^{\rm ker}G^{-1/2}E_1^{-1}
+-K_2^{\rm ker}G^{-1/2}E_2^{-1}\right],\qquad
+E_j=G^{-1/2}(F^*\mathcal S_jF)G^{-1/2}.}
+\tag{109.9}
+$$
+All retained levels from both nulls occur in these matrices.
+
+Proof. Since $R\mathcal S_jU=\mathcal S_jU-UE_j$ and $\mathcal A_j$ takes values in $R\mathcal H$, expanding $V^*\mathcal A_j$ gives
+$$
+-T^{-1/2}\big[V_0^*\mathcal S_jUE_j^{-1}-V_0^*U\big].
+$$
+The common $V_0^*U$ term cancels when the second arm is subtracted from the first. Substitute $U=FG^{-1/2}$ to obtain (109.9). This fixes both the leading minus sign and the subtraction between the resolved arms; replacing an arm by its modulus before subtraction does not preserve the identity.
+
+## 110. The normalized signed Abel kernel
+
+**Lemma 110.1 (Finite generating kernel and Abel identity).** Let $d\ge0$ and $h_0,\ldots,h_d$ be arbitrary scalar spectral coefficients. For real angles $x,y,\phi$, set $x'=x-\phi$, $y'=y-\phi$ and, for formal variables $z,w$, define
+$$
+\begin{aligned}
+a_x(z)&=\cos x'-z\sin x',& c_x(z)&=\sin x'+z\cos x',\\
+a_y(w)&=\cos y'-w\sin y',& c_y(w)&=\sin y'+w\cos y',\\
+\mathsf A&=a_x(z)a_y(w),&\mathsf C&=c_x(z)c_y(w),\\
+\mathcal P_h(z,w)&=\sum_{k=0}^d h_k\binom dk\mathsf A^{d-k}\mathsf C^k,&
+\mathcal C_L(\mathsf A,\mathsf C)&=\sum_{k=0}^L\binom dk\mathsf A^{d-k}\mathsf C^k.
+\end{aligned}
+$$
+In the normalized real spin basis, for every $0\le r,l\le d$,
+$$
+\langle x,r|h(K_\phi)|y,l\rangle
+=\frac{[z^rw^l]\mathcal P_h(z,w)}{\sqrt{\binom dr\binom dl}},
+\qquad
+\mathcal P_h=h_d(\mathsf A+\mathsf C)^d
++\sum_{L=0}^{d-1}(h_L-h_{L+1})\mathcal C_L(\mathsf A,\mathsf C).
+\tag{110.1}
+$$
+The sum is empty when $d=0$.
+
+Proof. The coherent tensor $(u_x+zv_x)^{\otimes d}$ expands as $\sum_r\sqrt{\binom dr}z^r|x,r\rangle$. Its normalized $k$th component in the $\phi$ basis is $\sqrt{\binom dk}a_x(z)^{d-k}c_x(z)^k$. Multiplication of the two components, insertion of $h_k$, and coefficient extraction prove the first identity with its displayed signs. The coefficient of the $k$th binomial summand in the second identity is $h_d+\sum_{L=k}^{d-1}(h_L-h_{L+1})=h_k$. This is finite Abel summation; it uses no limiting interchange. For complex coordinates the bra variable is conjugated; the present physical family is real.
+
+For the actual resolvent in arm $j$, take the exact finite $b=b_j$, $g'=g_{j,m}$ and
+$$
+h_k=(1+be^{-g'k})^{-1},\qquad
+h_{k+1}-h_k=
+\frac{(1-e^{-g'})be^{-g'k}}
+{(1+be^{-g'k})(1+be^{-g'(k+1)})}>0.
+\tag{110.2}
+$$
+Thus the coefficients $h_L-h_{L+1}$ in (110.1) are negative. Equivalently, $1-h_k$ has a positive Abel combination of the partial kernels. Either representation retains the signs inside each projection kernel. Taking $x=v$, $y=\theta_i$ and all retained $r,l$ gives $K_j^{\rm ker}$; taking $x=\theta_i$, $y=\theta_{i'}$ and all retained levels gives $F^*\mathcal S_jF$. These supply both matrix normalizations in (109.9), without replacing the true null windows by coherent columns.
+
+At $r=l=0$, the partial kernel is
+$$
+\mathcal C_L(\cos(x-\phi)\cos(y-\phi),
+                    \sin(x-\phi)\sin(y-\phi)).
+\tag{110.3}
+$$
+For large physical blocks in arm $2$, $v<\phi_2<\theta_i$, so its second argument is negative and its summands alternate. In arm $1$, both differences are positive. Setting every $h_k=1$ gives the actual overlap $\cos(x-y)^d$. The positive binomial kernel obtained by taking moduli term by term is an inequality tool below, not the signed kernel identity.
+
+## 111. A finite envelope and the inverse normalization exponent
+
+**Lemma 111.1 (Full-spectrum envelope).** Suppose $b,g'>0$, $|x'|,|y'|<\pi/2$, and $x',y'\ne0$. Put
+$$
+\mathfrak C_r(d,x')=\sqrt{\binom dr}
+\max\{|\tan x'|,|\cot x'|\}^{r},\qquad \mathfrak C_0=1.
+$$
+For every $0\le r,l\le d$ and every $0\le t_0\le1$,
+$$
+\left|\langle x,r|(I+be^{-g'K_\phi})^{-1}|y,l\rangle\right|
+\le\mathfrak C_r(d,x')\mathfrak C_l(d,y')b^{-t_0}
+\left[\cos x'\cos y'+e^{t_0g'}|\sin x'\sin y'|\right]^d.
+\tag{111.1}
+$$
+Proof. The normalized Wigner coefficient expansion of §101 gives, uniformly in every spectral level $k$,
+$$
+|\langle\phi,k|x,r\rangle|
+\le\mathfrak C_r(d,x')|\langle\phi,k|x,0\rangle|.
+$$
+Indeed, after dividing by the coherent coefficient, the absolute binomial coefficients sum to $\binom dr$, and each power of $\tan x'$ is bounded by the displayed maximum to power $r$. Also $(1+be^{-g'k})^{-1}\le b^{-t_0}e^{t_0g'k}$ for $0\le t_0\le1$. Taking absolute values for this upper bound and summing the coherent binomial terms proves (111.1). It estimates the full uncut resolvent.
+
+Assume additionally that $\log b_j/n\to\alpha_j\in\mathbb R$ in (109.3), with the threshold still common to both arms. Define
+$$
+\begin{gathered}
+x_j=C-B_j,\qquad y_{ij}=A_i-B_j,\qquad
+\nu_{ij}=\Delta|x_jy_{ij}|,\qquad
+\sigma_{ij}=\frac\Delta2(|x_j|-|y_{ij}|)^2,\\
+\Lambda_{ij}=\sigma_{ij}+
+\max_{0\le t_0\le1}\{t_0\alpha_j-\nu_{ij}(e^{t_0g_j}-1)\},
+\qquad \Psi_j=\min_i\Lambda_{ij}.
+\end{gathered}
+\tag{111.2}
+$$
+At each fixed admissible $a$, the scaled nonzero angle differences are bounded away from zero and infinity on compact parameter neighborhoods. For $r,l=O(\log n)$ and $d=O(n^2)$, $\log(\mathfrak C_r\mathfrak C_l)=O(\log^2n)=o(n)$. Expanding the bracket in (111.1) therefore gives
+$$
+\limsup_{n\to\infty}\frac1n\log\|K_j^{\rm ker}\|\le-\Psi_j.
+\tag{111.3}
+$$
+In detail its logarithmic rate at a fixed $t_0$ is
+$-\sigma_{ij}+\nu_{ij}(e^{t_0g_j}-1)-t_0\alpha_j$.
+The fourth-order angle remainder contributes $o(n)$ before division by $n$, and the logarithmic matrix dimensions cost only $o(n)$. One may optimize over fixed $t_0$ after taking the copy limit, or minimize the finite bound first. Uniformity here and below is on compact strict-separation parameter sets at fixed $a$.
+
+For $\nu>0$ the maximum in (111.2) has the explicit value
+$$
+J_+(\alpha;g',\nu)=
+\begin{cases}
+0,&\alpha\le g'\nu,\\
+I_\nu(\alpha/g'),&g'\nu<\alpha<g'\nu e^{g'},\\
+\alpha-\nu(e^{g'}-1),&\alpha\ge g'\nu e^{g'},
+\end{cases}
+\qquad I_\nu(z)=z\log(z/\nu)-z+\nu.
+\tag{111.4}
+$$
+At $\nu=0$ its value is $\max(\alpha,0)$. Concavity in $t_0$ and clipping the stationary point to $[0,1]$ prove this formula. The resulting $\Lambda_{ij}$ is a sufficient upper-bound exponent for a modulus, with no assertion that it is the exact signed amplitude rate.
+
+**Lemma 111.2 (Both-window inverse normalization).** Set
+$$
+r_{ij}=\Delta(A_i-B_j)^2,\qquad
+h_j^{\rm heat}=(1-e^{-g_j})\min_i r_{ij},\qquad
+\beta_j^{\rm inv}=(\alpha_j-h_j^{\rm heat})_+.
+$$
+Then
+$$
+\limsup_{n\to\infty}\frac1n\log\|E_j^{-1}\|
+\le\beta_j^{\rm inv}.
+\tag{111.5}
+$$
+Proof. Inverse compression, or the positive Schur complement of $I+\mathcal B_j$, gives
+$$
+E_j^{-1}\le U^*(I+\mathcal B_j)U
+=I_q+b_jU^*e^{-g_{j,m}K_{\phi_j}}U.
+$$
+Let $\eta_n=\|P_1^\rho P_2^\rho\|$. The two-window Gram matrix obeys $G\ge(1-\eta_n)I$, and positivity yields
+$$
+\operatorname{Tr}(Qe^{-g_{j,m}K_{\phi_j}})
+\le\frac1{1-\eta_n}
+\sum_{i=1}^2\sum_{l=0}^{H_i}
+\langle\theta_i,l|e^{-g_{j,m}K_{\phi_j}}|\theta_i,l\rangle.
+$$
+The same normalized coefficient bound estimates each diagonal by $e^{o(n)}$ times
+$$
+[\cos^2(\theta_i-\phi_j)+e^{-g_{j,m}}\sin^2(\theta_i-\phi_j)]^d,
+$$
+whose rate is $-(1-e^{-g_j})r_{ij}$. The trace bounds the positive compression norm; (109.7) and the logarithmic number of terms cost $o(n)$. This proves (111.5). This is a matrix bound on the specified union of both null windows, with its actual Gram normalization; it does not scalarize either arm's $E_j$.
+
+**Proposition 111.3 (Sufficient decay of the actual supported correction).** Define
+$$
+\eta_Y=\min_j(\Psi_j-\beta_j^{\rm inv}),\qquad
+a_*=\min_j(\alpha_j)_+,\qquad D_*=2\eta_Y-a_*.
+\tag{111.6}
+$$
+Then
+$$
+\limsup\frac1n\log\|Y\|\le-\eta_Y,\qquad
+\limsup\frac1n\log\|J_W\|\le-D_*.
+\tag{111.7}
+$$
+In particular $D_*>0$ is sufficient for exponential disappearance of this full, uncut, signed supported term.
+
+Proof. Combine (109.9), (109.7), (111.3) and (111.5). For the coefficient, $D_j\le(1+b_j)I_R/2$ implies the finite upper bound
+$$
+\kappa\le\left[\frac2{1+b_1}+\frac2{1+b_2}\right]^{-1},
+\qquad \limsup\frac1n\log\kappa\le a_*.
+\tag{111.8}
+$$
+Now use $J_W=\kappa Y^*Y$. This upper bound on $\kappa$ is compatible with its exponential lower bound (101.5); the decay is supplied by the resolved amplitudes after normalization.
+
+## 112. Exponential decay on the original positive-price rectangle
+
+Use exactly the rectangle (107.4). To fix its scope, let $r$ satisfy $A_r=\max(A_1,A_2)$, let $o$ be the other row, and put
+$$
+\begin{gathered}
+h_{ij}=g_jr_{ij},\qquad \delta_0=h_{r1}-h_{r2},\qquad
+c_r=\max_{0\le\lambda\le1}C_r(\lambda)>0,\qquad
+\alpha_0=h_{r1}-c_r/2,\qquad G_{\rm gap}=\max_j(h_{rj}-h_{oj}),\\
+\mathfrak m=\min\{c_r/2,G_{\rm gap}-c_r/2,\alpha_0,
+\alpha_0-\delta_0,\delta_0-b_-,b_+-\delta_0\}>0,
+\qquad \eta=\mathfrak m/8,\\
+\mathcal D=\{(\delta,\alpha):|\delta-\delta_0|<\eta,
+                                      |\alpha-\alpha_0|<\eta\}.
+\end{gathered}
+\tag{112.1}
+$$
+Here $C_i(\lambda)$ is the actual curvature function (92.1), with the base-first mean convention (92.2); $b_-,b_+$ are the original common strip boundaries of §§86 and 93. The symbol $c_r$ is a curvature height, distinct from the two budgets $c_j$, and $G_{\rm gap}$ is distinct from the frame Gram matrix $G$. Proposition 96.1 gives this positive margin for every sufficiently small admissible $a$. For a different fixed $a$, the certificate following (96.4) allows $c=C_r(\lambda_0)>0$ in place of $c_r$ only if the resulting displayed margin is positive. The small-$a$ decay theorem below asserts existence in the original sufficiently small family; that fixed-$a$ margin certificate alone does not assert $D_*>0$.
+
+Write
+$$
+R_*=\max(R_1,R_2),\qquad \tau_B=R_*e^{-mI-nx},\qquad
+\alpha_{*,m}=\frac{\log b_1}{n},\qquad
+\delta_m=\frac1n\log\frac{e^{nc_1}S_1}{e^{nc_2}S_2},
+\qquad C_m=F_m\cap\{(\delta_m,\alpha_{*,m})\in\mathcal D\}.
+\tag{112.2}
+$$
+The whole-block sector $F_m$ is the inherited one in (96.5). The two common-threshold prices are $\alpha_1=\alpha$, $\alpha_2=\alpha-\delta$ in the limit. The closed rectangle has strictly positive prices and all the strict margins in (107.5), fixed before the copy limit. The row threshold $t_{iB}=R_i e^{-mI-nx}$ gives the same limiting prices in null probability: §96 proves $\log(R_*/R_i)/n=o_{\Pr_i}(1)$. The deterministic theorem below uses the actual prices computed at the common threshold. The probability estimate transfers the row description to sector weights under each original null.
+
+**Theorem 112.1 (Physical midpoint-window decay).** Define the positive number
+$$
+\mathcal R=\frac{\gamma(K_G-K_R)^2}{\Delta K_R^2}>0,
+\qquad c_0=(3-2e^{-g}-g)\mathcal R.
+\tag{112.3}
+$$
+For each fixed $0<u<1$ there exists an admissible $a_0>0$ such that, for every frozen $0<a<a_0$, every deterministic actual block sequence satisfying (109.3) with its common-threshold price pair in the closed rectangle (112.1) obeys
+$$
+\boxed{\displaystyle
+\limsup_{n\to\infty}\frac1n\log\|J_W\|\le-\frac{c_0}{2}<0.}
+\tag{112.4}
+$$
+One may use the sharper exponent $D_*$ of (111.6) for convergent prices. Uniformly over this rectangle that sufficient exponent tends to $c_0$ as $a\downarrow0$, after the fixed-$a$ copy limit. As usual $\log0=-\infty$.
+
+Proof. The actual calibration jets (108.1) give, after taking the copy limit,
+$$
+r_{ij}=\mathcal R+O(a),\qquad x_j=C-B_j=O(a),\qquad
+\nu_{ij}=O(a),\qquad \sigma_{ij}=\mathcal R/2+O(a).
+$$
+Indeed $D_{\max}=\Delta|K_R|a+O(a^2)$, $\chi=\sqrt\gamma/D_{\max}$, $A_i-B_j=\chi[(K_G-K_R)a+O(a^2)]$, and $B_2-B_1=\chi[\tau_{\rm tie}a^2+O(a^3)]$. On (112.1), $c_r=O(a^2)$, $\delta_0=O(a)$ and $\eta\le c_r/16$. Its center and width therefore give, uniformly,
+$$
+\alpha_j=g\mathcal R+O(a),\qquad g_j=g+O(a).
+$$
+For small $a$ the inequality $\alpha_j>g_j\nu_{ij}e^{g_j}$ is strict for every $i,j$, so (111.4) uses $t_0=1$. Consequently
+$$
+\begin{aligned}
+\Psi_j&=(g+\tfrac12)\mathcal R+O(a),\\
+\beta_j^{\rm inv}&=(g-1+e^{-g})\mathcal R+O(a),\\
+\eta_Y&=(\tfrac32-e^{-g})\mathcal R+O(a),\\
+D_*&=(3-2e^{-g}-g)\mathcal R+O(a).
+\end{aligned}
+\tag{112.5}
+$$
+The positivity here follows from the existing physical domain, without an additional gap restriction. The zero-onsite reference Hamiltonian has norm at most $2t$ by the row-sum bound. Its covariance is therefore at least $(1+e^{2t})^{-1}I$, so $d_+(t,s)\ge(1+e^{2t})^{-1}$. Since $p_+>d_+(t,s)$,
+$$
+0<g=2\log\frac{1-p_+}{p_+}<4t<\frac13,
+\qquad 3-2e^{-g}-g\ge1-g>\frac23.
+\tag{112.6}
+$$
+Thus $c_0>0$. Choose $a_0$ small enough for all inherited admissibility and rectangle conditions and for the uniform $O(a)$ error in (112.5) to leave $D_*\ge c_0/2$. Proposition 111.3 proves (112.4). If the finite common prices have no limit, compactness of the closed rectangle lets every subsequence have a further convergent subsequence, to which the same uniform bound applies. All coefficient and Gram estimates are taken after freezing $a$; their $O(\log^2n)$ constants may depend on $a$. This argument supplies neither a joint $a,n$ theorem nor an exact signed edge asymptotic.
+
+**Corollary 112.2 (Consequences for the two true nulls).** Extend $J_W$ by zero off $Q$, with the coordinate identification by $U$ understood, and let $f(z)=z/(1+z)$. The retained probe has trace at most one. For $i=1,2$,
+$$
+0\le\operatorname{Tr}\xi_i^K f(J_W)\le\|J_W\|,
+\qquad
+0\le\operatorname{Tr}\xi_i f(J_W)\le\epsilon_i+\|J_W\|.
+\tag{112.7}
+$$
+For any positive baseline $H$ on $Q$, the resolvent identity also gives
+$$
+\|f(H+J_W)-f(H)\|\le\|J_W\|.
+\tag{112.8}
+$$
+Thus this supported correction changes either retained inverse trace by an exponentially small amount, and either full-null comparison has the additional explicit error (109.5). In particular this applies to $H=H_1+H_2$, where $H_j=(E_j^{-1}-I_q)/2$. It gives no limiting value for the baseline inverse traces: the baseline matrices can still mix directions within $Q$.
+
+The exact identity remains $H_Q=H_1+H_2+J_Q$ with the entire parallel-sum metric $P=(D_1^{-1}+D_2^{-1})^{-1}$. The inequality $P\ge\kappa W$ makes $J_W$ a supported lower contribution to $J_Q$. Theorem 112.1 estimates that contribution from above; it does not estimate $J_Q$ from above. The full arithmetic probe on this rectangle still tends to one by §§94, 96 and 107. Thus a large coefficient for the particular midpoint low-mode window does not supply its missing signed amplitude, and the rest of the tail metric and $H_1+H_2$ remain material.
+
+## 113. Controlled price-relative replay and the exponential collar
+
+**Lemma 113.1 (Exact cutoff and full-null soft-probe error).** Fix any finite actual $b,g'>0$, degree $d$, and $0<\delta<1$. Retain $0\le k<L$, where
+$$
+L=\min\left\{d+1,\max\left\{0,
+\left\lceil\frac{\log b-\log\delta}{g'}\right\rceil\right\}\right\},
+\qquad
+\mathcal B^c=be^{-g'K}1_{\{k<L\}}.
+\tag{113.1}
+$$
+Then $0\le\mathcal B-\mathcal B^c\le\delta I$, including a level at equality with the cutoff threshold. For two arms and $\delta_{\max}=\max_j\delta_j$, the arithmetic operators satisfy
+$$
+0\le X-X^c\le\delta_{\max}I,\qquad
+0\le f(X)-f(X^c)\le\delta_{\max}I.
+\tag{113.2}
+$$
+Both complete normalized thermal null probes, and also both subnormalized retained probes, have absolute error at most $\delta_{\max}$.
+
+Proof. Every discarded level has $be^{-g'k}\le\delta$; if $L=d+1$ nothing is discarded, and if $L=0$ all levels have that bound. Average the two arm errors, retaining the factor $1/2$. Operator monotonicity of $f$ proves positivity of the soft difference, and the resolvent identity bounds its norm by $\|X-X^c\|$ because both resolvents are contractions.
+
+The convention in (113.1) cuts the unhalved $\mathcal B_j$. Companion Lemma 74.1 instead cuts $(\mathcal B_j/2)$; its threshold $\epsilon$ corresponds to $\delta=2\epsilon$ here. No factor of two is absorbed into a price. Under (109.3) and $\log b_j/n\to\alpha_j$, one has
+$$
+\begin{array}{ll}
+\delta_j=n^{-8}:&L_j/n\longrightarrow (\alpha_j)_+/g_j,\\[2pt]
+\delta_j=e^{-\rho n},\ \rho>0\text{ fixed}:&
+L_j/n\longrightarrow (\alpha_j+\rho)_+/g_j.
+\end{array}
+\tag{113.3}
+$$
+These limits hold for every finite real price, with the stated positive-part convention at zero and negative prices. Since $d/n^2\to\Delta>0$, saturation at $d+1$ does not affect these limits. Bounded-price sets, a fixed $\rho$ and a positive gap lower bound retain $O(n)$ spectral levels. The claim concerns the number of retained spectral levels, without an assertion of linear total computational cost.
+
+**Theorem 113.2 (Inverse-normalized amplitude stability).** Keep the exact $Q,U,R$ fixed and, for a single arm, write
+$$
+\mathcal S=(I+\mathcal B)^{-1},\quad
+\mathcal S^c=(I+\mathcal B^c)^{-1},\quad
+E=U^*\mathcal SU,\quad E^c=U^*\mathcal S^cU,\quad
+\mathcal A=-R\mathcal SUE^{-1},\quad
+\mathcal A^c=-R\mathcal S^cU(E^c)^{-1}.
+$$
+Then, at every finite degree where the frames are defined,
+$$
+E\le E^c\le(1+\delta)E,\qquad
+\|(\mathcal A^c-\mathcal A)E^{1/2}\|\le2\delta,\qquad
+\|\mathcal A^c-\mathcal A\|\le2\delta\sqrt{\|E^{-1}\|}.
+\tag{113.4}
+$$
+Proof. The spectral tail $T_{\rm tail}=\mathcal B-\mathcal B^c$ commutes with both resolvents, satisfies $0\le T_{\rm tail}\le\delta I$, and obeys $\mathcal S^c-\mathcal S=\mathcal S T_{\rm tail}\mathcal S^c$. The sharp spectral cutoff has $\mathcal B^c T_{\rm tail}=0$, so $\mathcal S^cT_{\rm tail}=T_{\rm tail}$ for this cutoff. Since $0\le T_{\rm tail}\mathcal S^c\le\delta I$, the compression order follows. Put
+$$
+Z=\mathcal SUE^{-1/2},\qquad
+H=E^{-1/2}(E^c-E)E^{-1/2}.
+$$
+Since $\mathcal S^2\le\mathcal S$, $\|Z\|\le1$; also $0\le H\le\delta I$. Direct algebra, preserving the order of all matrices, gives
+$$
+(\mathcal A^c-\mathcal A)E^{1/2}
+=-R[\,\mathcal S^cT_{\rm tail}Z-ZH\,](I+H)^{-1}.
+$$
+Its norm is at most $2\delta$, proving (113.4).
+
+For both arms keep the same $Q,W,V$ and let $Y^c$, $\kappa^c$ and $J_W^c$ be defined from the cut arms. Then
+$$
+\|Y^c-Y\|\le2\sum_{j=1}^2\delta_j\sqrt{\|E_j^{-1}\|},
+\qquad \kappa^c\le\kappa\le(1+\delta_{\max})\kappa^c.
+\tag{113.5}
+$$
+For the coefficient comparison, $M_j^c\le M_j\le(1+\delta_{\max})M_j^c$; compress to $R$, invert, add, and compress by $V$. This proves relative stability of the supported coefficient even when absolute amplitude control needs finer accuracy. A universal finite bound, independent of limiting geometry, is $\|E_j^{-1}\|\le1+b_j$. It can be inserted in (113.5) to give a completely explicit finite error using the exact prices.
+
+Using (111.5), a common collar $\delta_j=e^{-\rho n}$ with
+$$
+\rho>\tfrac12\max_j\beta_j^{\rm inv}
+\tag{113.6}
+$$
+is sufficient for absolute signed-amplitude error $\|Y^c-Y\|\to0$. If $D_*>0$, the stronger sufficient condition
+$$
+2\rho>a_*+\max_j\beta_j^{\rm inv}
+\tag{113.7}
+$$
+preserves vanishing of the supported correction: $\|J_W^c\|\to0$ and $\|J_W^c-J_W\|\to0$. Indeed (113.5) bounds the amplitude error by $\exp[-n(\rho-\max_j\beta_j^{\rm inv}/2)+o(n)]$; its square beats the coefficient growth bound (111.8), and $\|Y^c\|\le\|Y\|+\|Y^c-Y\|$. On the closed physical rectangle the exponents are bounded and the margin is strict, so one fixed $\rho$ exceeding their supremum in (113.7) works uniformly. It still retains $O(n)$ levels by (113.3).
+
+The choice $\delta=n^{-8}$ controls absolute soft probes by (113.2). By itself that polynomial error does not give amplitude convergence through (113.4) when $E^{-1}$ is exponentially large. These are sufficient error estimates, with no claim that every cutoff realizes their worst-case errors or that the exponential collar is necessary.
+
+For exact Abel replay of a cut arm, use
+$$
+h_k^c=\begin{cases}(1+be^{-g'k})^{-1},&k<L,\\1,&k\ge L.\end{cases}
+\tag{113.8}
+$$
+Insert these coefficients into (110.1). If $0<L\le d$, the boundary difference $h_{L-1}^c-h_L^c=h_{L-1}-1$ must be retained; all differences above it vanish. The endpoint cases $L=0$ and $L=d+1$ give, respectively, the identity resolvent and the original full resolvent. This reconstructs the cut matrices exactly, and (113.4)–(113.7) bound their error relative to the original uncut signed amplitude after inverse normalization.
+
+## 114. Whole-Fock averaging, four offsets and both full budgets
+
+The Gaussian price law and all four Umegaki offsets remain precisely (107.6). To distinguish masses from relative prices, write
+$$
+\begin{gathered}
+\alpha^{\rm mass}=p_-^2,\quad\beta^{\rm mass}=p_+^2,\quad
+\Delta=\alpha^{\rm mass}-\beta^{\rm mass},\qquad
+\Delta_j=\alpha_j^{\rm mass}-\beta_j^{\rm mass},\\
+h_{ij}=\Delta g_j(A_i-B_j)^2,\\
+L_{ij}=h_{ij}+\Delta(g-g_j)A_i^2
++\Delta_j\left(\frac{\beta^{\rm mass}}{\beta_j^{\rm mass}}
+               -\frac{\alpha^{\rm mass}}{\alpha_j^{\rm mass}}\right)B_j^2,
+\qquad D_{1j}=L_{1j},\quad D_{2j}=M+L_{2j},\\
+\alpha_{ij}=x+c_j+h_{ij}-Z_j-D_{ij},\qquad
+\delta=\alpha_{i1}-\alpha_{i2},\qquad
+Z\sim N(0,\Sigma),\\
+\Sigma=p_+(1-p_+)\Xi\Xi^{\mathsf T}>0,\qquad
+\Xi=\begin{pmatrix}a&0\\ka^2&b(a)\end{pmatrix}.
+\end{gathered}
+\tag{114.1}
+$$
+The recovered masses are the actual limiting high/low single masses of companion §38. Neither the signed last term of $L_{ij}$ nor the $M$ in row $2$ is removed. The correlation and offsets in this law still determine the original positive sector masses $p_i=\Pr_i\{(\delta,\alpha_{i1})\in\mathcal D\}$ of (96.9).
+
+**Theorem 114.1 (Averaged vanishing on the same sector).** For each frozen $0<a<a_0$ in Theorem 112.1 and for $i=1,2$,
+$$
+\sum_{B\subset C_m}w_i(B)\operatorname{Tr}\xi_{i,B} f(J_{W,B})\longrightarrow0.
+\tag{114.2}
+$$
+The same sector-weighted difference between the inverse traces with baselines $H_{1,B}+H_{2,B}$ and $H_{1,B}+H_{2,B}+J_{W,B}$ tends to zero. For retained nulls these are traces on $Q$; for full nulls use the extension $I_R+U(I_q+H)^{-1}U^*$ of a baseline inverse and the thermal comparison (109.5).
+
+Proof. First restrict to compact typical geometry at fixed $a$ and the closed rectangle (112.1). The coefficient envelopes, the lower eigenvalue bounds for $G,T$, and a strictly positive decay margin are uniform there. Thus (112.7)–(112.8), multiplied by the original $w_i(B)$ and summed, tend to zero, with thermal error at most $n^{-8}/(1-e^{-g_0})$. The inherited geometry and row/common price cancellation leave only vanishing atypical null mass. Every soft probe and every difference of the two ordered inverse traces is bounded in absolute value by one. Exhausting the typical geometry therefore proves the limits with $\sum_Bw_i(B)=1$. If the frames fail to be defined on exceptional finite blocks, extend the auxiliary supported term there by zero; any bounded extension has the same limiting statement. This averaging proves vanishing, without an exponential rate for the unquantified atypical mass. It neither changes the physical block weights nor introduces a new Gaussian law.
+
+For every copy count the original testing requirements remain the two separate inequalities
+$$
+\boxed{\quad 0\le T_m\le I,\qquad
+\operatorname{Tr}\sigma_1^{\otimes m}T_m\le e^{-mI-n(x+c_1)},\qquad
+\operatorname{Tr}\sigma_2^{\otimes m}T_m\le e^{-mI-n(x+c_2)}.\quad}
+\tag{114.3}
+$$
+They imply $\operatorname{Tr}\Omega_{m,c}T_m\le e^{-mI-nx}$ for $\Omega_{m,c}=\tfrac12\sum_je^{nc_j}\sigma_j^{\otimes m}$, but that single weighted inequality does not replace either constraint. The $Q,W$, supported correction and price-relative cuts above are auxiliary comparison and replay objects; no feasible testing effect for (114.3) is asserted for them. In particular an absolute soft-probe error or an unpriced trace-tail estimate does not itself transfer feasibility at either exponentially small full budget. The inherited exact, unnormalized sector risk remains $\max(p_1,p_2)$ by (96.6); no full-experiment risk law follows from (114.2).
+
+## 115. Attribution, recorded replay and remaining scope
+
+The physical inverse chart, calibration, rounded sequence, full Fock decomposition, four offsets, thermal tails, geometric rectangle and window (101.1) are inherited from the pinned sources cited above, particularly §§91, 98–108 and companion §§36–40, 51, 54, 74 and 77. Symmetric-power coefficient extraction, finite Abel summation, Schur complements, parallel sums and inverse compression are standard. Relative to those inspected sources, the additions here are the exact matrix kernel (109.9)–(110.2), its resolved-amplitude envelope and both-window normalization bounds (111.1)–(111.8), the physical supported-window decay theorem (112.4), and the inverse-normalized replay estimates (113.4)–(113.7). No worldwide priority claim is made for the underlying algebra.
+
+The numerical replay checked finite matrix identities, the original separate costs, and illustrative kernel scalings. Its normalized generating-kernel error against independent spin matrix exponentials is $1.6407138470327512\times10^{-16}$, and its finite Abel reconstruction error is $4.197818465216307\times10^{-16}$. The illustrative signed ground kernel is $0.00022982391907381877$, while replacing its alternating summands by their moduli gives $0.3697918707490014$.
+
+The generic and genuine-prefix signed-Schur identity errors are, respectively, $3.800278432378284\times10^{-16}$ and $1.0453791600235122\times10^{-13}$; the corresponding raw matrix-kernel errors are $3.619875447648461\times10^{-18}$ and $4.694473970343702\times10^{-16}$. The replay also checks inverse-compression order, supported coefficient bounds, both complete thermal probes, finite envelopes, and cutoff amplitude stability. The finite matrix experiments retain only each null's ground level in their auxiliary $Q$ and report the actual omitted masses. In the genuine degree-$12$ spin example the full probes sum all $13$ levels, and the two omitted masses are approximately $0.8427851539169151$ and $0.8414649726872012$. Those masses are substantial: this finite example checks the identities and explicit thermal-error comparisons, rather than the asymptotic logarithmic-window small-tail assertion.
+
+The genuine six-site common-deletion Gibbs/Petz prefix experiment retains every scalar Fock sector and its pattern/Schur normalization. Its common whole-model projection has the two original costs
+$$
+0.012620170305604118,\qquad 0.012619776160490380,
+$$
+below the respective separate bounds
+$$
+0.022008576528948973,\qquad 0.032216649923458500.
+$$
+Its four pattern/Schur trace sums equal one to displayed floating precision. This prefix experiment is genuine finite Gibbs/Petz physics; it is not a numerical certificate for the calibrated inverse branch. The high-precision signed-ground replay uses illustrative finite spins, up to $n=192$ and $d=11796$, with $288$ price-relative levels retained at its largest size. Its physical-coordinate scaling checks are likewise illustrative, and are not substituted for actual inverse-chart parameters. All floating and high-precision results are rounded checks, without interval certification. The decay theorem and its limiting quantifiers are analytic.
+
+The entire signed amplitude now has an exact kernel and a controlled $O(n)$ spectral replay, and the specified supported midpoint correction has a sufficient decay estimate on the existing physical positive-price rectangle. An exact signed edge rate, an upper estimate for the full $J_Q$, a new certificate in $E_i(\delta)<\alpha_{i1}<U_i(\delta)$, equality on $U_i$, and the complete central spectral law remain unresolved. Theorems 112.1 and 114.1 concern the full uncut alternatives in this particular supported window, rather than the sublinear alternative cuts of §§103–108. The remaining task is to control the rest of the parallel-sum tail metric or the baseline $H_1+H_2$, while preserving the normalization matrices in (109.9). Increasing the coefficient for the existing window alone cannot reverse its decay on this rectangle.
+
+## 追加锚（本行以下为增补区）

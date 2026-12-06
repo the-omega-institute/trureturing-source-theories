@@ -1,0 +1,28 @@
+## 112. Exponential decay on the original positive-price rectangle
+
+Use exactly the rectangle (107.4). To fix its scope, let $r$ satisfy $A_r=\max(A_1,A_2)$, let $o$ be the other row, and put
+$$
+\begin{gathered}
+h_{ij}=g_jr_{ij},\qquad \delta_0=h_{r1}-h_{r2},\qquad
+c_r=\max_{0\le\lambda\le1}C_r(\lambda)>0,\qquad
+\alpha_0=h_{r1}-c_r/2,\qquad G_{\rm gap}=\max_j(h_{rj}-h_{oj}),\\
+\mathfrak m=\min\{c_r/2,G_{\rm gap}-c_r/2,\alpha_0,
+\alpha_0-\delta_0,\delta_0-b_-,b_+-\delta_0\}>0,
+\qquad \eta=\mathfrak m/8,\\
+\mathcal D=\{(\delta,\alpha):|\delta-\delta_0|<\eta,
+                                      |\alpha-\alpha_0|<\eta\}.
+\end{gathered}
+\tag{112.1}
+$$
+Here $C_i(\lambda)$ is the actual curvature function (92.1), with the base-first mean convention (92.2); $b_-,b_+$ are the original common strip boundaries of §§86 and 93. The symbol $c_r$ is a curvature height, distinct from the two budgets $c_j$, and $G_{\rm gap}$ is distinct from the frame Gram matrix $G$. Proposition 96.1 gives this positive margin for every sufficiently small admissible $a$. For a different fixed $a$, the certificate following (96.4) allows $c=C_r(\lambda_0)>0$ in place of $c_r$ only if the resulting displayed margin is positive. The small-$a$ decay theorem below asserts existence in the original sufficiently small family; that fixed-$a$ margin certificate alone does not assert $D_*>0$.
+
+Write
+$$
+R_*=\max(R_1,R_2),\qquad \tau_B=R_*e^{-mI-nx},\qquad
+\alpha_{*,m}=\frac{\log b_1}{n},\qquad
+\delta_m=\frac1n\log\frac{e^{nc_1}S_1}{e^{nc_2}S_2},
+\qquad C_m=F_m\cap\{(\delta_m,\alpha_{*,m})\in\mathcal D\}.
+\tag{112.2}
+$$
+The whole-block sector $F_m$ is the inherited one in (96.5). The two common-threshold prices are $\alpha_1=\alpha$, $\alpha_2=\alpha-\delta$ in the limit. The closed rectangle has strictly positive prices and all the strict margins in (107.5), fixed before the copy limit. The row threshold $t_{iB}=R_i e^{-mI-nx}$ gives the same limiting prices in null probability: §96 proves $\log(R_*/R_i)/n=o_{\Pr_i}(1)$. The deterministic theorem below uses the actual prices computed at the common threshold. The probability estimate transfers the row description to sector weights under each original null.
+

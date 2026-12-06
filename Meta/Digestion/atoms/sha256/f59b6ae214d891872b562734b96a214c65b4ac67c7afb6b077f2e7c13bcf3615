@@ -1,0 +1,22 @@
+**Proposition 111.3 (Sufficient decay of the actual supported correction).** Define
+$$
+\eta_Y=\min_j(\Psi_j-\beta_j^{\rm inv}),\qquad
+a_*=\min_j(\alpha_j)_+,\qquad D_*=2\eta_Y-a_*.
+\tag{111.6}
+$$
+Then
+$$
+\limsup\frac1n\log\|Y\|\le-\eta_Y,\qquad
+\limsup\frac1n\log\|J_W\|\le-D_*.
+\tag{111.7}
+$$
+In particular $D_*>0$ is sufficient for exponential disappearance of this full, uncut, signed supported term.
+
+Proof. Combine (109.9), (109.7), (111.3) and (111.5). For the coefficient, $D_j\le(1+b_j)I_R/2$ implies the finite upper bound
+$$
+\kappa\le\left[\frac2{1+b_1}+\frac2{1+b_2}\right]^{-1},
+\qquad \limsup\frac1n\log\kappa\le a_*.
+\tag{111.8}
+$$
+Now use $J_W=\kappa Y^*Y$. This upper bound on $\kappa$ is compatible with its exponential lower bound (101.5); the decay is supplied by the resolved amplitudes after normalization.
+
