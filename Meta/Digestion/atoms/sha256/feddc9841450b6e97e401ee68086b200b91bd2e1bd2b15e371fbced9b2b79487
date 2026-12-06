@@ -1,0 +1,6 @@
+**Corollary 665.2 (Sharp pair ceiling).** The score in Theorem 664.1 is at most $C_P=6-4\det(P)/q<6$ over the full physical single-pair range. Equality in this ceiling is attainable at $a=b$. The ceiling remains strict for unequal normalized weights.
+
+For the real matrix in (664.1), compare to $S I_2$, $S=1/2+q+h^2/q$. The diagonal slacks are $q+1/2-m$ and $h^2/q+1/2-g$. Their product is at least $h^2$, strictly more than the squared off-diagonal $h^2(b-a)^2$. Thus its top eigenvalue is strictly below $S$. The imaginary value is $m+q+h^2/q\le S$, strictly unless $a=b$. The physical attainability in Theorem 664.1 gives the ceiling at equal weights.
+
+For diagonal faithful $P$ the graph proof of Lemma 660.1 still applies. Here $J=0$, because $\mathcal K(F_0)=mpF_0$, and the two diagonal-reference directions contribute only to the completed source variable. With $k=M(ap,bq)+M(aq,bp)$, the remaining norm dual on an $SU(2)$ unitary is $m|x|^2+(k+q)|y|^2$. Indeed the diagonal multipliers sum to $m$, the off-diagonal multipliers sum to $k$, and the two $W$-cost terms both have only an off-diagonal component, giving $q|y|^2$. Thus the exact score is $4\max\{m,k+q\}\le 2+4q$, since $k\le m\le1/2$. For $P=I/2$, $k=m$ and the exact score is $4(m+1/2)$. This calculation avoids division by the diagonal-direction cost, which vanishes at $h=0$.
+

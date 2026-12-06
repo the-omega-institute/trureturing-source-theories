@@ -1,0 +1,4 @@
+## 664. Exact optimization on one environmental spectral pair
+
+Keep the physical states and iterated or joint limit of Lemma 660.1. The formula of Theorem 664.1 assumes its stated coherent range $h>0$, which gives $0<r<1$. The diagonal case is evaluated below. In environmental eigenbasis, take one off-diagonal pair with weights $a,b>0$, initially $a+b=1$. Restrict all perturbations to this pair. Write $T=D_{ab}$ as a retained $2\times2$ matrix. It can be arbitrary complex because the reverse environmental block is $T^*$. Put $u=U_{ab}$, $v=V_{ab}$, $\alpha=\sqrt{b/a}\,W_{ab}$, $\beta=\sqrt{a/b}\,\overline{W_{ba}}$, $c=\sqrt b/(\sqrt a+\sqrt b)$, and $d=1-c$. Each of these directions has zero environmental partial trace.
+

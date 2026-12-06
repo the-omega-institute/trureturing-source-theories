@@ -1,0 +1,23 @@
+**Lemma 665.1 (Uniform bound on the second branch parameter).** With the notation above, $g\le1/2$, strictly if $a\ne b$. For $a=b$ and $r>0$, $g=r/(2\operatorname{atanh}r)<1/2$.
+
+Swap the environmental labels if needed so $a\ge b$. Write $u_0=\operatorname{atanh}(a-b)$, $v_0=\operatorname{atanh}r$, and $D_0=m-k$, $e_0=mr\zeta-\delta$. The logarithmic means are integrals of $\cosh((u_0\pm v_0)x)$ over $0\le x\le1$, divided by $4\cosh u_0\cosh v_0$. The hyperbolic addition identities and $\int_0^1\sinh(u_0x)\,dx=\zeta\int_0^1\cosh(u_0x)\,dx$ give
+$$
+\begin{aligned}
+ D_0&=\frac{\int_0^1\cosh(u_0x)[\cosh v_0-\cosh(v_0x)]\,dx}
+              {2\cosh u_0\cosh v_0},\\
+ e_0&=\frac{\int_0^1\sinh(u_0x)[\sinh v_0-\sinh(v_0x)]\,dx}
+              {2\cosh u_0\cosh v_0}.
+\end{aligned}
+$$
+For $u_0=0$ the numerator $e_0$ vanishes and the stated value is immediate. For $u_0>0$, integration by parts in both integrals gives
+$$
+ \frac{e_0}{D_0}=
+ \frac{\int_0^1(\cosh(u_0x)-1)\cosh(v_0x)\,dx}
+      {\int_0^1\sinh(u_0x)\sinh(v_0x)\,dx}.
+$$
+This is an average of $\tanh(u_0x/2)/\tanh(v_0x)$ with positive weights. If $u_0\le2v_0$, it is at most one, giving $g\le k+D_0=m$. Otherwise it is at most $u_0/(2v_0)$ by the decrease of $\tanh y/y$. In this case $\cosh v_0-\cosh(v_0x)\le v_0^2(1-x^2)\cosh v_0/2$, by integrating $\sinh y\le y\cosh v_0$ on $v_0x\le y\le v_0$. Inserting this bound into $D_0$ gives
+$$
+ D_0\le m v_0^2(\coth u_0-1/u_0)/u_0 .
+$$
+Here the $\cosh(u_0x)$-weighted expectation of $1-x^2$ is $2(\coth u_0-1/u_0)/u_0$, by integration by parts. As $mu_0\coth u_0=1/2$, it follows that $e_0^2/D_0\le(1/2-m)/4$. Since $m<1/2$ for $u_0>0$, both cases give the strict bound.
+

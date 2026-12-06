@@ -1,0 +1,6 @@
+**Corollary 666.1 (Disjoint pairs).** Suppose the only nonzero environmental entries of the four perturbations lie in a union of pairwise disjoint off-diagonal eigenvector pairs. The physical score of Lemma 660.1 then has the bound $C_P$, even for arbitrary relative coherences and weights among these pairs.
+
+The quadratic loss is a sum of the pair quadratic losses $\mathcal Q_\nu$ by the spectral decomposition of the log derivative, and the residual norm is the sum of the pair trace norms. With $s_\nu$ the environmental mass of each pair, Theorem 664.1 and Corollary 665.2 bound the latter sum by $\sum_\nu \sqrt{s_\nu C_P\mathcal Q_\nu/2}$. Cauchy–Schwarz and $\sum_\nu s_\nu\le1$ give the result. Overlapping pairs share one actual matrix trace norm, so their possible additional amplification remains an open question.
+
+The finite replay checks both complex dual blocks by an exact symbolic calculation and evaluates physical paths and interval bounds at specific pairs. Independent GPT Pro checked the two-branch reduction and the integral proof. Lemma 665.1 supplies the full positive-weight range, including resonance. These are local statements at fixed faithful environmental density; the unrestricted finite-displacement score remains open. [Yang, arXiv v2](https://arxiv.org/abs/2609.33815v2)
+

@@ -1,0 +1,54 @@
+**Theorem 664.1 (Exact two-branch physical score).** Let $M(x,y)$ be the logarithmic mean with $M(x,x)=x$. Put
+$$
+\begin{gathered}
+ m=M(a,b),\quad r=\sqrt{(p-q)^2+4h^2},\quad \lambda_\pm=(1\pm r)/2,\quad
+ k_1=M(a\lambda_+,b\lambda_-),\quad k_2=M(a\lambda_-,b\lambda_+),\\
+ k=k_1+k_2,\qquad \delta=k_1-k_2,\quad
+ \zeta=\frac{\sqrt a-\sqrt b}{\sqrt a+\sqrt b},\quad
+ g=k+\frac{(mr\zeta-\delta)^2}{m-k},\quad L=m+h^2/q .
+\end{gathered}
+$$
+The optimal score over every positive-loss direction on the pair is
+$$
+ 4\max\left\{m+q+h^2/q,\
+     \lambda_{\max}\begin{pmatrix}L&h(b-a)\\h(b-a)&q+g\end{pmatrix}\right\}.
+\tag{664.1}
+$$
+The result includes exact modular resonances. If the active weights in a larger environment sum to $s\le1$, the optimal score is $s$ times (664.1) at the normalized weights $a/s,b/s$.
+
+Let $\mathcal K$ be the positive complex Hilbert–Schmidt map with multipliers $M(a\lambda_i,b\lambda_j)$ on entry $ij$ in the retained eigenbasis, and put $\mathcal F=\mathcal K^{-1}$. The Hessian and derivative of Lemma 660.1 give the cost $\mathcal Q=2\mathcal E$ and return link $R_1$:
+$$
+\begin{aligned}
+ \mathcal E
+ &=\langle T,\mathcal F T\rangle
+   -\frac2m\operatorname{Re}(\overline{T_{00}}u+\overline{T_{11}}v)
+   +\frac1m(p|u|^2+q|v|^2)+q(|\alpha|^2/b+|\beta|^2/a),\\
+ R_1&=\begin{pmatrix}pu+h(\alpha+\beta)&h(cu+dv)+q\alpha\\
+                      h(du+cv)+q\beta&qv\end{pmatrix}.
+\end{aligned}
+$$
+The first two entries in the reference derivative use the actual square-root Sylvester denominators $\sqrt a+\sqrt b$. The $\alpha,\beta$ factors arise from the ordered upper triangular derivative. The full residual norm is $2\|T-R_1\|_*$, since its only blocks are $T-R_1$ and its adjoint.
+
+Put $F_0=|0\rangle\langle0|$, $Z=T-\mathcal K(\operatorname{diag}(u,v))/m$, and
+$$
+\begin{gathered}
+ \kappa=\frac{h^2(m-k)}{r^2m^2},\quad
+ J=\mathcal K(F_0)/m-\begin{pmatrix}p&hc\\hd&0\end{pmatrix},\\
+ A_\alpha=\begin{pmatrix}h&q\\0&0\end{pmatrix},\qquad
+ A_\beta=\begin{pmatrix}h&0\\q&0\end{pmatrix}.
+\end{gathered}
+$$
+The integral representation of $M$ gives $k<m$ by the strict weighted arithmetic–geometric mean inequality for the two distinct retained eigenvalues. In a retained eigenbasis $F_0$ has off-diagonal squared modulus $h^2/r^2$. Using $\mathcal K(I)=mP$ gives $\mathcal E=\langle Z,\mathcal F Z\rangle+\kappa|u-v|^2+q(|\alpha|^2/b+|\beta|^2/a)$ and
+$T-R_1=Z+J(u-v)-A_\alpha\alpha-A_\beta\beta$.
+Thus the only quadratic kernel is the common environment direction and it has zero residual.
+
+By nuclear norm duality, optimizing the score gives four times the maximum over unitary $U_0$ of
+$$
+ \Gamma(U_0)=\langle U_0,\mathcal K U_0\rangle+
+  |\langle U_0,J\rangle|^2/\kappa+
+  (b/q)|\langle U_0,A_\alpha\rangle|^2+(a/q)|\langle U_0,A_\beta\rangle|^2 .
+$$
+Each complex quadratic dual optimum is attained by the completed variables above. Remove a scalar phase and write $U_0=\bigl(\begin{smallmatrix}x&y\\-\bar y&\bar x\end{smallmatrix}\bigr)$ with $|x|^2+|y|^2=1$. Its real coordinates are in the basis of $I,J_0,iZ_R,iX_R$, where $J_0=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$ and $Z_R,X_R$ are Pauli matrices. The real and imaginary coordinates decouple because the maps and matrices in $\Gamma$ are real.
+
+For the real coordinates, the first two terms give $m,g$ on the diagonal and zero cross term. Indeed $\operatorname{Tr}J=0$, $\langle J_0,\mathcal K J_0\rangle=k$, and $\langle J_0,J\rangle=h(\zeta-\delta/(mr))$. For the imaginary coordinates, the first two terms give $m I_2$. To see this, in the retained real eigenbasis, the $\mathcal K$-quadratic value on a real symmetric traceless test with diagonal entries $z,-z$ and off-diagonal $x$ is $mz^2+kx^2$. The symmetric part of $J$ is $(\mathcal K(F_0)_{\rm sym}-m(F_0P+PF_0)/2)/m$, with only eigenbasis off-diagonal entries. They equal $(k-m)(F_0)_{+-}/(2m)$, so the reference correction gives exactly $(m-k)x^2$. The last two terms in $\Gamma$ supply $h^2/q,q,h(b-a)$ as the diagonals and cross entry of the real block. In the imaginary block they supply $h^2/q,q,h$. This last matrix is positive rank one, giving optimal imaginary value $m+q+h^2/q$. This proves (664.1). Positivity of the finite physical states follows for each optimizer at sufficiently small $t$. For a subnormalized active pair, all costs and residuals scale respectively by $s$ in quadratic energy and by $s$ in trace norm when the directions are scaled by $s$. The ratio therefore scales by $s$.
+
