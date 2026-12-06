@@ -1,0 +1,19 @@
+## 695. Relative perturbations of the reference
+
+Let $B$ have dimension $d_B$, let $E=\bigoplus_j E_j$, and let $\Pi$ be
+environmental block pinching on $B\otimes E$. Put $T=\operatorname{Tr}_E$.
+For a faithful reference $\sigma$ and any density $\rho$, define
+$$
+ \sigma_0=\Pi\sigma,\quad K=\sigma-\sigma_0,\quad
+ Q=T\sigma=T\sigma_0,\quad P=T\rho.
+$$
+Write $R=\mathcal R_{\sigma,T}(P)$ and $R_0=\mathcal R_{\sigma_0,T}(P)$ for
+the ordinary Petz returns in (688.4), using the actual common marginal $Q$.
+Let $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and
+$\Delta'=D(\rho\Vert\sigma_0)-D(P\Vert Q)$. Assume
+$$
+ \kappa=\|\sigma_0^{-1/2}K\sigma_0^{-1/2}\|<1,\qquad
+ \alpha=\operatorname{atanh}\kappa.
+ \tag{695.1}
+$$
+

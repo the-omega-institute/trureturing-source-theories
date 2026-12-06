@@ -1,0 +1,39 @@
+**Theorem 696.1 (Finite transfer through a coherent reference).** Let
+$B$ be a qubit. Assume that $\sigma_0$ and $\Pi\rho$ satisfy
+(688.1)–(688.3) at the actual retained state $P$. Use
+$\eta$ from (688.2) and set $C_P^{\rm pad}=4\operatorname{Tr}X_P$
+from (689.1). Then, for sufficiently small $b=b(\Delta,\kappa)$,
+$$
+ \|\rho-R\|_1
+ \le\bigl[\sqrt{C_P^{\rm pad}}+O_P(\eta+b)\bigr]b
+ +2\kappa\sqrt{\frac{2c\|P\|_\infty}{1-\kappa}},
+ \qquad c=3+\varepsilon .
+ \tag{696.1}
+$$
+The estimate is uniform on compact faithful retained families with
+coherence bounded away from zero. Both the reference perturbation and
+the coherent source may couple every pair of environmental blocks.
+
+Proof. In (688.2) take $a_j=s_j/n_j$. The normalized reference bracket
+is $I_2\otimes A_j$ plus a matrix of norm at most
+$\|U_j\|+\|W_j\|\le\varepsilon$, so (695.2) holds with the stated $c$.
+Apply (689.6) to the full source $\rho$ and the pinched reference
+$\sigma_0$ at loss $\Delta'$. Lemma 695.2 bounds $\sqrt{\Delta'}$ by
+$b$, and Lemma 695.1 bounds $\|R-R_0\|_1$. The triangle inequality yields
+(696.1).
+
+For fixed $P$, if $\Delta\downarrow0$, $\eta\to0$, and
+$\kappa/\sqrt\Delta\to v\in[0,\infty)$, then the squared score satisfies
+$$
+ \limsup\frac{\|\rho-R\|_1^2}{\Delta}\le
+ \left[
+ \sqrt{C_P^{\rm pad}}\Bigl(\frac v{\sqrt2}+\sqrt{1+\frac{v^2}{2}}\Bigr)
+ +2v\sqrt{6\|P\|_\infty}
+ \right]^2 .
+ \tag{696.2}
+$$
+This follows from $\alpha=\kappa+O(\kappa^3)$ and $c\to3$.
+For $v=0$ this preserves the sharp coefficient $C_P$ on $L\ge r^2/2$.
+The tracial within-block examples of Theorem 689.2 attain that coefficient
+in the enlarged class by taking $\kappa=0$.
+

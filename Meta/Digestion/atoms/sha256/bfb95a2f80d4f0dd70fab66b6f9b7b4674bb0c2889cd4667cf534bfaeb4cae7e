@@ -1,0 +1,29 @@
+**Corollary 698.2 (Finite displacement at fixed contrast).** Use the
+block-diagonal source and reference setting of VIII, Theorem 682.1,
+with $\operatorname{cond}(A_j)\le H<\infty$ for one fixed $H$.
+Then $e_\tau^2/\Delta_\tau\le K_P+O_{P,H}(\varepsilon+\delta_\tau)$
+when $\Delta_\tau>0$ and the perturbations are sufficiently small.
+
+Proof. Since $H^{-1}I\le A_j\le HI$, the logarithmic and square-root
+resolvent estimates in VIII, §§683–685 use the same endpoint integrals
+with $H^{-1}$ in place of $1/3$. For instance
+$\int_0^\infty q_i/(H^{-1}q_i+z)^2\,dz=H$.
+The omitted log terms remain bounded by
+$O_{P,H}((\varepsilon+\delta_\tau)\eta_j^2)$, and the return residual
+after subtracting its linear part is $O_{P,H}((\varepsilon+\delta_\tau)\eta_j)$.
+The same exact global affine cancellation applies. The completed
+$U$ coefficient (684.4) has positive minimum $\gamma(P,H)$ on
+$[H^{-1},H]^2$ by strict weighted arithmetic–geometric mean.
+With $B_U=\lambda_{\max}(P)H^2$, the recentering satisfies
+$\|X_j-Z_j\|_2\le B_U\|U_j\|_2$. The coefficients of $Z_j,U_j,W_j$ in
+the completed energy are bounded below by
+$1/(\lambda_{\max}(P)H)$, $\gamma(P,H)$ and $2q/H$, respectively.
+Hence $Q_j\ge c(P,H)\eta_j^2$ for a positive $c(P,H)$. Apply the
+common potential of Proposition 698.1 in each block and sum with
+the physical masses as in §686. This yields the ratio after division
+by the actual loss.
+
+The squared score in (696.2) concerns reference perturbations measured
+relative to their pinched reference. Arbitrary reference coherence and the
+general coefficient-six question remain open. [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2)
+
