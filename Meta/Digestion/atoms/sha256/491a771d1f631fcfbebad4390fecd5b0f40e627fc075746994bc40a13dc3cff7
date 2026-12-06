@@ -1,0 +1,22 @@
+**theorem 528.1 (Kraus overlaps characterize exact entropy retention).** The following are equivalent.
+
+1. $\Delta_C=\Delta$.
+2. A common joint CPTP decoder recovers $\rho,\sigma$ exactly.
+3. For all $i,j$ the compressed overlaps $V^*(I_R\otimes K_i^*K_j)V$ lie in $\mathcal M'$ on $S$.
+
+The condition is independent of the Kraus representation. The supported reference Petz decoder also recovers the recomputed benchmark $Y_C=\sqrt{\Phi\sigma}(B\otimes I_{E'})\sqrt{\Phi\sigma}$, where $B=Q^{-1/2}P Q^{-1/2}$, and therefore $e_C\ge e$ for the actual ordinary residuals.
+
+Proof. The first two assertions are equivalent by equality in supported relative-entropy data processing. Under exact recovery the supported ordinary Petz decoder for $\Phi,\sigma$ recovers $\rho,\sigma$. Its adjoint formula or the transitivity in §392 gives that it also sends the recomputed ordinary benchmark to the original one. Contractivity proves $e_C\ge e$.
+
+To prove the equivalence with the third assertion, restrict the input to $S$ and the output to the support of $\Phi\sigma$, the span of the ranges of $T_i$. A common exact decoder maps this output support into $S$, since its faithful reference there is sent to $\sigma$. Let $D$ be this restriction of the decoder and $U=(D\Phi)^*$ on $\mathcal B(S)$. Its fixed points form a unital star algebra $\mathcal F$ because Schwarz and the faithful invariant $\sigma$ make each fixed point lie in the multiplicative domain. The Cesàro average is a bimodular expectation onto $\mathcal F$. As in Theorem 502.1 its fixed states have common spectator factors, so the fixed states $\lambda,\sigma$ have all their relative modular unitaries in $\mathcal F$. Thus $\mathcal M\subseteq\mathcal F$.
+
+For $X\in\mathcal M$, the Schwarz inequalities for $D^*$ and $\Phi^*$ give
+
+$$
+ X^*X\le\Phi^*(D^*(X)^*D^*(X))\le\Phi^*(D^*(X^*X))=X^*X.
+$$
+
+The same holds for $XX^*$. Therefore $D^*(X)$ is in the multiplicative domain of $\Phi^*$, and its image is $X$. The Stinespring identity in the Kraus representation is $D^*(X) T_i=T_i X$ for each $i$. It follows that $T_i^*T_j$ commutes with $X$.
+
+Conversely, assume the overlap condition. Let $W:\bigoplus_i S\to \operatorname{supp}\Phi\sigma$ send $(x_i)$ to $\sum_i T_i x_i$. The blocks of $W^*W$ are $T_i^*T_j$, so it commutes with every $\bigoplus_i X$ for $X\in\mathcal M$. The partial isometry in the polar decomposition of $W$ identifies $\operatorname{supp} W^*W$ with $\operatorname{supp}\Phi\sigma$. Transporting $\bigoplus_i X$ on this support gives a unital star representation $J(X)$ satisfying $J(X)T_i=T_i X$, and therefore $\Phi^*J(X)=X$. Compose $J$ with the trace expectation onto $\mathcal M$ from Lemma 527.1 to define the adjoint of a CPTP map on the output support. Its dual recovers the trace-expected states. The common spectator preparation from that lemma recovers the true pair. Any fixed state preparation on the orthogonal output support supplies a CPTP completion. The overlap criterion is the supported correctable-algebra condition, with a direct proof given here for the physical constrained encoder. [Bény, Kempf and Kribs, arXiv:quant-ph/0608071v2](https://arxiv.org/abs/quant-ph/0608071v2) $\square$
+
