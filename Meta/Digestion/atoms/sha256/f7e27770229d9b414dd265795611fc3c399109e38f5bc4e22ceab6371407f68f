@@ -1,0 +1,46 @@
+**Theorem 145.1.** In the subcase $v_s=0$, if
+$h_{\max}\le0$, then $V=0$. If $h_{\max}>0$, find a
+physical excursion with reward $c_0>0$, duration $d_0$, and
+rate $\mu=c_0/d_0$. Put
+
+$$
+ N=\lfloor h_{\max}/\mu\rfloor.
+$$
+
+Then
+
+$$
+ V=\max_{s,w:\ |w|+\ell_s\le N}
+                  \frac{c_s(w)}{|w|+\ell_s}\in K. \tag{145.1}
+$$
+
+Proof. Every reset returns the normalized row to zero, so complete
+excursions add exactly. By (143.4), an excursion with duration $d>N$
+has rate at most $h_{\max}/d<\mu$, including when the quotient
+defining $N$ is an integer. The witness itself has $d_0\le N$.
+Thus the finite maximum $\lambda\ge\mu$ bounds every excursion
+reward by $\lambda d$.
+
+A final loop word has free-terminal cost at most its mean, hence at most
+zero. A final unfinished petal adds at most a fixed constant: extend an
+attaining prefix Bob path along at most $\ell_{\max}$ actual edges.
+Consequently every word has cost at most $\lambda n+O(1)$. Repeat
+a maximizing excursion. Its completed periods add exactly, and every
+unfinished period has bounded length and bounded payoff, giving
+$W(\text{prefix}_n)=\lambda n+O(1)$ at every physical horizon.
+
+If $h_{\max}\le0$, all complete excursions and every terminal loop
+word have nonpositive cost, so $F_n\le O(1)$. The loop $I^n$
+fixes zero and attains zero at the hub. This proves $V=0$, including
+the inclusive equality case. In particular a periodic attaining word is
+available in this branch as well. $\square$
+
+The explicit witness above gives
+$N\le4q+2\ell_{\max}=O(\ell_{\max}+1/\min(h,1))$.
+Direct depth-first enumeration takes $O(r5^N)$ ordered-field
+operations after the actual petal products have been computed, and
+$O(N+r)$ field storage. This is not a polynomial-time bound in the
+binary input length. If that length is $B$, a selected path sum of
+at most $N$ input entries has rational-pair bit length
+$O(B+\log N)$, by using a common denominator of the finite input.
+

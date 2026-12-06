@@ -1,0 +1,58 @@
+## 142. Scope: finite renewal computation and a separate prefix obstruction
+
+Use Meyerovitch–Young, *Rationality and computability of the covering
+radius for sofic shifts*, arXiv:2603.21449v1, §§2.2, 4 and Question 6.1.
+Graphs are finite directed multigraphs, loops are allowed, and Bob chooses
+his whole legal walk after seeing Alice's whole walk. The displayed
+finite-word optimization leaves both Bob endpoints free. The prose just
+before that display repeats Alice's graph letter for Bob; the display,
+and the matrix proof below, use Bob's graph. Write
+
+$$
+ W(w)=\min_{q\in\mathcal W_{|w|}(G_B)}\sum_tP(q_t,w_t),\qquad
+ F_n=\max_{w\in\mathcal W_n(G_A)}W(w),\qquad V=\lim_nF_n/n.
+$$
+
+Theorem C concerns integer payoffs and extends by scaling to rational
+payoffs. The results here concern a recognizable subclass over
+$K=\mathbb Q(\sqrt2)$, with its positive embedding, and establish neither
+unrestricted assertion of Question 6.1.
+
+The comparison sources are main
+`d640932c76fbe70fd4672b594d7c2d9818960e0e` and Theory
+`8cc022cc1f63b6e7f7c0fc8aa52cf8f7f626bd32`. Continuation II §100 already
+uses a witness, a bound on simple reset cycles and physical durations to
+obtain a finite cutoff. Sections 132–133 compute exact event-phase
+compensation, retaining rational ties and unattained irrational endpoints,
+and give an occupation optimum under a phase-adjusted cycle certificate.
+Sections 134–135 supply signed physical examples and non-discrete rows.
+Sections 137–140 retain every internal Bob walk in return products and
+use real durations; deleting the hub makes the complete physical
+first-return menu finite. We retain these principles. The new
+recognizable renewal hypotheses below supply a different sufficient
+upper bound, without requiring the event-phase occupation certificate.
+Continuation I §66 already supplies observable-register and fixed closed
+threshold obstructions; the separation method used below is credited to
+that predecessor.
+
+In main, `MeyerovitchYoungQ61Complete.matrixMinimum_spec` and
+`finite_horizon_reduction` treat the original physical optimization.
+`Q61AssignmentGuards.endpointScores_spec`, `matrixMinimum_eq_inf`,
+`endpointUpdate_eq_assignment_iff`, `assignment_certificate`,
+`endpointUpdate_difference` and `walk_assignment_certificate` supply
+the endpoint and assignment framework. `Q61FiniteIntermarkCap` gives
+same-length dominated replacements under its own hypotheses, including
+arbitrary monotone terminal readouts; it is not a word-preserving Boolean
+quotient theorem. `MeyerovitchYoungQ61CycleValue` concerns a particular
+subcritical reachable-score graph, and `MeyerovitchYoungQ61DFAIntersection`
+concerns its particular integer delimiter encoding. Neither is a
+universal finite quotient of the irrational rows below.
+
+The mathematical sources for this addition are `q61/proof.txt`
+(SHA256 `e7962c740c0516c6c94854381840fb9905e71d2a2887eb27ed4069d40966e0c8`)
+and the owner's `q61-distinct-reset-cycles-proof.txt`
+(SHA256 `69e021fae1c65f35af3ed721398ac35e79284ca3903400729facd3a0a96044c2`).
+The endpoint normalization, detailed cutoff proof and exact replay below
+were independently checked for this appendix. These are mathematical
+proofs with native arithmetic evidence, not newly compiled Lean theorems.
+

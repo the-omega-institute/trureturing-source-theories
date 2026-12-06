@@ -1,0 +1,46 @@
+## 144. Actual dense phase reachability and an effective positive witness
+
+On $x(D,E)$ with $0\le D,E<L$, the spread is at most
+$3L<8<20$. Every off-diagonal candidate is strictly larger than its
+diagonal candidate. Therefore the following are literal min-plus
+updates: use $X^+$ if $D<\alpha$, otherwise $X^-$, obtaining
+$D\mapsto D+1\pmod L$ in $[0,L)$, while fixing $E$. Use
+the analogous rule for $Y$. The equality branch $D=\alpha$ uses
+$X^-$ and reaches zero exactly. The loop $I$ fixes every such row.
+
+Since $1/L=\alpha-1$ is irrational, the two coordinates can be
+advanced separately to a dense subset of the square, from zero or from
+any $v_t$. The projective coordinates relative to Bob state zero are
+$(2D+E,D+2E)$; their linear map has determinant three. This is a
+two-dimensional physical projective set. It does not assert that the
+dynamics cannot be diagonalized by changing coordinates, or that the
+maximizing positive-rate periodic word has a dense orbit.
+
+For these balanced words the scalar reward is exactly
+
+$$
+ h_s+\min(-D-E+\beta_s+\gamma_s,
+                  D-\beta_s,E-\gamma_s). \tag{144.1}
+$$
+
+Its supremum is $h_s$, including targets at $\beta_s=L$ or
+$\gamma_s=L$, approached from below. Equality requires
+$(D,E)=(\beta_s,\gamma_s)$; density never supplies an exact hit.
+If $h_s>0$, exact enumeration of balanced words therefore finds a
+strictly positive reward and terminates.
+
+For an explicit common-reset bound let $h=h_{\max}>0$,
+$\eta=\min(h,L/2)$, and choose the first continued-fraction
+denominator $q\ge16L/\eta$ of $1/L=[0;2,2,\ldots]$.
+The recurrence gives $q<48L/\eta$. The $q$ orbit points are a
+circle net of radius at most $3L/(2q)$: compare them with the grid
+of a convergent $p/q$, using $|1/L-p/q|<1/q^2$.
+Move each target into $[\eta/8,L-\eta/8]$; its movement is at most
+$\eta/8$. The net error is at most $3\eta/32<\eta/8$, so
+there is no wrap and the original target error is less than $\eta/4$.
+Two blocks of at most $q-1$ rotations then give a reward
+$c_0\ge h/2>0$, with duration at most
+$2(q-1)+\ell_s$. Enumeration uses exact comparisons throughout.
+The same net can be translated for a prescribed initial phase; qualitative
+density alone already proves termination in the distinct-phase theorem.
+

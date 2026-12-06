@@ -1,0 +1,72 @@
+## 149. One closed pointwise threshold has no finite Boolean observer
+
+In the physical example of §147 define
+$\mathcal L_0=\{w\text{ legal from }U:W^{\rm fix}(w)\ge0\}$.
+This language is not regular. More strongly, no fixed finite number of
+control states decides it from the original edge word, even if all
+transitions and the final decision may depend arbitrarily on the exact
+time. The same statement holds with free Bob start.
+
+First choose any $m$ distinct reachable balanced $X$ phases in
+$(0,1/8)$. Prefix them by the actual edge $T$, and pad them
+with $I$ to a common length at the hub. Their exact rows are
+$(-d,d,0)$; time padding changes none of them. For $d<d'$, put
+$\delta=d'-d$. Follow the balanced $X$ rotation from $d$
+until it lands at $y\in(2-\delta,2)$. Use that literal common
+suffix on both prefixes. Its two phase tracks remain in
+$[0,L)$ and $[\delta,L+\delta)$, so their row spreads are
+less than $2(L+\delta)<6<20$. Every step is therefore the true
+diagonal min-plus update on both tracks, including all competing Bob
+paths. Appending the actual $RT$ gives costs
+
+$$
+ \min(2-y,y,1)=2-y>0,\qquad
+ \min(2-y-\delta,y+\delta,1)=2-y-\delta<0.
+$$
+
+Thus these $m$ same-time prefixes have pairwise distinct right
+residuals for the single threshold. Equal control states at equal time
+would remain equal after any common suffix, even with time-dependent
+rules, contradicting this separation. Since $m$ is arbitrary, a
+fixed finite controller is impossible. A DFA is a special case, and
+determinization also excludes finite nondeterministic recognition.
+
+The one readout observes both projective coordinates. To see this,
+choose $m$ distinct reachable $X$ phases and $m$ distinct
+reachable $Y$ phases in $(0,1/8)$. Pad each block separately
+to a common length $k$. The $m^2$ prefixes
+$Tu_iI^{k-|u_i|}v_jI^{k-|v_j|}$ all have physical length
+$2k+1$ and row $x(d_i,e_j)$. Their reset readout is
+
+$$
+ c(D,E)=\min(2-D-E,D,1+E). \tag{149.1}
+$$
+
+For two prefixes with $d<d'$, let $\delta=d'-d$, and take a
+balanced $X$ word from $d$ landing in $(L-\delta,L)$.
+Its first letter is $X^+$; replace just that letter by $X^-$.
+Every nonempty partial $D$ is now its former value minus $L$.
+The final values on the two tracks are negative and positive,
+respectively, both of magnitude less than $1/8$. Both unchanged
+$E$'s lie in $(0,1/8)$, so (149.1) has strictly opposite signs.
+All intermediate row spreads are less than eight, so the claimed
+translations are actual minima on both inputs.
+
+If $D$'s coincide, order the $E$'s as $e<e'$, put
+$\delta=e'-e$, and take a balanced $Y$ word from $e$
+landing in $(\alpha-\delta,\alpha)$. Replace its first $Y^+$
+by $Y^-$. The two final $E$'s lie strictly below and above
+$-1$. The common $D\in(0,1/8)$ and the first term in
+(149.1) are positive, so $1+E$ separates the signs. Again the
+intermediate spread is less than eight. Consequently all $m^2$
+same-time residuals are distinct. The exact equality words in §147
+are accepted; none of these arguments substitutes a strict threshold.
+
+This rules out finite Boolean observation preserving the original word
+and exact threshold, with a free exact clock. It does not rule out the
+existing finite min-plus automaton with numerical endpoint scores, an
+unbounded numerical accumulator, arbitrary nonlocal encodings, or a
+finite graph computing only the optimal rate. In fact each individual
+finite-word threshold is computable by (143.2). Nonregularity is not
+undecidability.
+

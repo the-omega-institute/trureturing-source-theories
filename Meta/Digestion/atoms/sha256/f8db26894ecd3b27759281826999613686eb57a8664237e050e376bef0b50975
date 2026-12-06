@@ -1,0 +1,51 @@
+## 148. A strict optimum requiring distinct physical reset phases
+
+Use constant off-diagonal loop fees twenty. Take
+
+$$
+ v_1=0,\quad v_2=x(1,0),\quad b_1=v_2,\quad b_2=0,\quad
+ h_1=1,\ h_2=2,\quad \ell_1=1,\ \ell_2=2.
+$$
+
+Petal one is a hub loop with matrix $J_1(i,j)=1-b_1(i)$.
+Petal two consists of actual edges $R_2,T_2$ with
+$P_{R_2}(i,k)=2$ and $P_{T_2}(k,j)=v_2(j)$. Thus its
+literal product is $J_2(i,j)=2+v_2(j)$, with all three
+intermediate Bob vertices tied. Both graphs remain primitive.
+
+For immediate petals, the exact normalized increment table is
+
+$$
+ (c_{t,s}(\varepsilon))_{t,s}
+       =\begin{pmatrix}0&2\\1&1\end{pmatrix}.
+$$
+
+Column two has output phase minimum $-1$. Its actual terminal
+costs from these initial rows are therefore respectively one and zero,
+not the scalar increments two and one. Column one's phase minimum is
+zero. This explicitly illustrates (143.3).
+
+Alternating the immediate petals gives scalar reward three in physical
+duration three and returns to its starting phase. Starting from zero,
+the actual period $R_2T_2J_1$ even returns the row to
+$3\mathbf1$. Every arc has reward $c\le h_s=\ell_s\le d_s$,
+so $V=1$. The period and its partial prefixes attain this rate
+at every physical horizon, with a bounded error.
+
+Using only petal one repeatedly is strictly worse even if arbitrary
+loop words are inserted: the immediate self-arc has reward zero, and
+each nonempty one has rate at most $1/2$. For petal two, the
+immediate self-arc has reward one in duration two, and every nonempty
+self-arc has rate at most $2/3$. The same bounds extend to
+nonperiodic concatenations of those self-arcs; long unfinished loop
+segments have nonpositive normalized terminal cost and unfinished
+petals add only a constant. Pure loop words have value at most zero.
+Thus an optimizer using a single reset type cannot attain one. A cycle
+through distinct actual phases is needed; maximizing a single
+petal recurrence does not compute this example's value.
+
+The immediate type-two self-arc supplies $\mu=1/2$. Theorem 146.1
+gives $N=8$. The native exact enumeration below checks that complete
+cutoff, rather than inferring the alternating optimum from a selection
+of short words alone.
+

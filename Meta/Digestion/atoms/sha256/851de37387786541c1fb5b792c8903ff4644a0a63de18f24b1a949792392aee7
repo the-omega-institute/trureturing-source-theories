@@ -1,0 +1,78 @@
+**Theorem 146.1.** For the full class (143.1), $V=0$ if
+$h_{\max}\le0$. Otherwise choose a reset type $t$ with
+$h_t=h_{\max}$, and a balanced self-arc with
+$c_{t,t}(w_0)>0$, obtained by the terminating search in §144.
+Let $\mu=c_{t,t}(w_0)/d_t(w_0)>0$ and put
+
+$$
+ N=\left\lfloor\frac{r h_{\max}}{\mu}\right\rfloor. \tag{146.1}
+$$
+
+Enumerate every arc $t\to s$ of physical duration at most $N$,
+using its actual min-plus reward. The largest reward-to-duration ratio
+of a directed cycle in this finite multigraph is exactly $V\in K$.
+An ultimately periodic legal Alice word attains it at every physical
+horizon. These assertions hold for fixed or free Alice and Bob starts,
+always with free terminals.
+
+Proof. Consider first the possibly infinite reset multigraph containing
+every loop word followed by every next petal. Each simple directed cycle
+has at most $r$ arcs and, by (143.4), total scalar reward at most
+$r h_{\max}$. If its total physical duration exceeds $N$, its
+rate is strictly less than $\mu$. Every simple cycle with rate at
+least $\mu$ therefore has total duration at most $N$, and hence
+every one of its positive-duration arcs is enumerated. The positive
+self-witness is itself enumerated. The maximum cycle ratio
+$\lambda\ge\mu$ exists in the finite graph. Every unrestricted
+simple cycle has rate at most $\lambda$; cycle decomposition gives
+the same bound for every closed reset walk. Notice that it is the
+*total duration of a competitive simple cycle* which is bounded. An
+individual arc cannot be discarded merely because its own rate is low.
+
+After the first reset, decompose any finite reset-state path into simple
+cycles and a remaining open simple path. The latter has at most
+$r-1$ arcs, whose total reward is at most $(r-1)h_{\max}$,
+even though their total duration may be arbitrarily large. The first
+reset from zero has reward at most $h_{\max}$. The last loop
+segment has free-terminal cost at most zero from its normalized phase;
+an unfinished petal has a bounded additional cost. Equation (143.3)
+also retains the bounded final phase term at an exact return. Since
+$\lambda>0$, all durations omitted from the cycle bound can be
+absorbed into $\lambda n$. This gives
+$F_n\le\lambda n+O(1)$, including words with no reset.
+
+Reach the start phase of a maximizing cycle by taking its petal once,
+then repeat the cycle. The scalar increment per period is its exact
+cycle reward; the starting and ending phase coincide, so the terminal
+phase correction is the same at every period boundary. Every partial
+period has bounded length and payoff. Thus
+$W(\text{prefix}_n)=\lambda n+O(1)$ for all $n$.
+
+If $h_{\max}\le0$, completed reset increments are nonpositive.
+The same mean and terminal bounds give $F_n\le O(1)$. From the
+hub, $I^\infty$ fixes zero. From another initial Alice vertex,
+reach the hub, take one entire petal and then use $I^\infty$, which
+fixes its phase. This is ultimately periodic and has value zero.
+
+For completeness, any initial Alice chain fragment has uniformly
+bounded length. Its finite output row is within a fixed sup norm of
+zero, and all subsequent min-plus products preserve that comparison by
+monotonicity and additive homogeneity. This transfers uniform upper
+bounds from the hub and gives access for the lower construction. For
+any nonempty physical word completeness of Bob's graph gives
+
+$$
+ 0\le W^{\rm fix}(w)-W^{\rm free}(w)
+ \le \max_{e,i,i',j}|P_e(i,j)-P_e(i',j)|. \tag{146.2}
+$$
+
+Replace the first edge of a minimizing free-start Bob path by the edge
+from the prescribed start to the same first destination. Every remaining
+edge is unchanged and legal. This proves (146.2), and transfers the
+asymptotic assertions, without identifying fixed-start and free-start
+finite hitting events. Finally enumerate simple cycles in the finite
+graph and compare their field rewards divided by positive integer
+durations. Exact field arithmetic, order and floor are computable, so
+the algorithm terminates and decides equality and both closed
+comparisons of $V$ with any supplied threshold in $K$. $\square$
+
