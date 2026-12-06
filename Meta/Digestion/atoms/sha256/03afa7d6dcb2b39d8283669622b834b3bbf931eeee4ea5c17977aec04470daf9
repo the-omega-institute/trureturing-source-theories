@@ -1,0 +1,17 @@
+**Theorem 12.1 (Cubic saturation approach).** In the notation of (38.9) and (38.14), suppose $c_{\rm sat}>0$. Choose $\varepsilon_0>0$ and $\Lambda>0$ from (38.15). Put $\varepsilon=c_{\rm sat}-\delta/T^3\in[0,\varepsilon_0]$, with $\varepsilon_0<c_{\rm sat}/2$. Uniformly for small $T>0$,
+
+$$
+D-C\bigl(T+\sqrt{T(\varepsilon+T)}\bigr)\le R_3(T,\delta)\le D+CT .
+$$
+
+For $B=R_\infty(T,\delta)$ or $B=\mathcal R_{S_4}(T,\delta)$ with $S_4=\{0,T/4,3T/4,T\}$, the gap satisfies
+$$
+\Lambda\varepsilon-C\bigl(T+\sqrt{T(\varepsilon+T)}\bigr)
+ \le R_3(T,\delta)-B\le \Lambda\varepsilon+CT .
+$$
+In particular the gap is asymptotic to $\Lambda\varepsilon$ whenever $\varepsilon/T\to\infty$.
+
+Choose the maximizing native endpoint pair with oriented half-gap $D$, three vanishing lower jets and $|\ell_3|=64c_{\rm sat}$, which exists by (38.14) and the native gain intervals of (38.8). Mix both endpoints toward the common center by $AT+\eta$. With $l$ the contracted cubic jet, use the zero-mass right inverse at one endpoint to prescribe the Taylor polynomial in (38.12), $T^3 l C_3(2s-1)/32$. Only the lower three jets change and their changes have sizes $O(T^3),O(T^2),O(T)$. Each nonconstant native affine inequality gains at least $a(AT+\eta)$ slack for a fixed $a>0$, by taking the minimum slack of the common center. The fixed linear inverse bounds the repair's change to each inequality by $bT$ with $b$ independent of $A$ while $AT+\eta\le1$. Taking $Aa\ge b$ leaves at least $a\eta$ slack at both endpoints, which contains the nuisance ball for small fixed $k$. The inverse directions preserve mass, so this works also at fixed mass. All quantities are uniformly controlled in the given compact physical parameter polytopes. The half-target gap is at least $D-C(T+\eta)$.
+
+Analytic Taylor bounds in normalized time give $\|G(T\,\cdot)\|_{C^2}=O(T^3)$ and $\|G\|_\infty\le 2c_{\rm sat}T^3+O(T^4)$. If the residual after masking is nonzero, its multiplier is bounded by $(\|G\|_\infty-2\delta)/(2\delta)\le C(\varepsilon+T)$ since $\delta/T^3\ge c_{\rm sat}/2$. The zero residual obeys the same $C^2$ bound. Apply Lemma 11.1 with $z=\varepsilon+T$ and $\eta=\sqrt{T(\varepsilon+T)}$. This proves the stated lower bound. The upper bounds and affine gap then follow from (38.10) and (38.15). $\square$
+
