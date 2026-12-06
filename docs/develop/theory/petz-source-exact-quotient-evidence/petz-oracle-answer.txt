@@ -1,0 +1,204 @@
+VerdictMathematically approved, with minor exposition requirementsThe central theorem is sound. I find no decisive mathematical error in the source-exact quotient argument, the spectral-overlap/Jensen step, the signed-weight debit, or the composition with the retained physical benchmark.In particular, the important distinction is correctly maintained:The decoder estimate is for the actual source and the actual reference-dependent Petz recovery.The quotient is a genuine physical environmental channel, not an abstract replacement of the source coordinates.The retained benchmark is recomputed from the original physical marginals.Strict-score transfer is conditional on an already strictly scoring source.The low-score sharp family does not establish the existence of a strict source or disprove the proposed threshold.I would accept the main theorem, subject to the small clarifications below.1. Source-exact quotient and supported matricesThe most important structural identity is
+$$A=J(s)=\bigoplus_j s_j\otimes\tau_j,
+\qquad
+\rho=J(r)=\bigoplus_j r_j\otimes\tau_j.$$
+Because every  $\tau_j$  is faithful,
+$$K=A^{-1/2}\rho A^{-1/2}
+=\bigoplus_j
+\left(s_j^{-1/2}r_js_j^{-1/2}\right)\otimes I_{M_j}.$$
+This is precisely the operator obtained from the adjoint of the physical quotient:
+$$K=C^*(s^{-1/2}rs^{-1/2}).$$
+Consequently, the reference-Petz recovery has the claimed expression
+$$\mathcal D_\sigma(r)=\sqrt{\sigma}K\sqrt{\sigma}.$$
+There is no requirement that  $\sigma$  be block diagonal in the environmental sectors. Its inter-sector coherences remain present in the two outer factors  $\sqrt{\sigma}$ .Support auditThe support assertions are justified, but their logical order matters.First,
+$$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$$
+and the sector structure of  $\rho$  imply
+$$\operatorname{supp}r_j\subseteq\operatorname{supp}s_j.$$
+Second, the support of  $\sigma$  lies inside the direct sum of the supports of its diagonal sector compressions. Those compressions are contained in the corresponding supports of  $s_j\otimes I_{M_j}$ . Thus
+$$\operatorname{supp}\sigma\subseteq\operatorname{supp}A.$$
+This validates the supported inverse and logarithm manipulations.The nonfaithful case is therefore genuinely covered. One must consistently interpret all inverse powers and logarithms on actual supports, rather than silently replacing them with full-space inverses.Lost entropyThe relative entropy cancellation is correct:
+$$D(\rho\Vert A)=D(r\Vert s).$$
+The spectator contributions cancel, including their sector weights. Therefore
+$$\boxed{
+\delta=D(\rho\Vert\sigma)-D(r\Vert s)
+=\operatorname{Tr}\rho(\log A-\log\sigma).
+}$$
+Nonnegativity follows directly from data processing under  $C$ .This part does not assume that the reference has the reset spectator states  $\tau_j$ . That distinction is essential and has been handled correctly.2. Spectral-overlap identityThis is the central argument, and I find it correct.Define
+$$N=\sqrt A\sqrt K,\qquad
+M=\sqrt\sigma\sqrt K.$$
+Then
+$$NN^*=\rho,\qquad
+MM^*=\mathcal D_\sigma(r).$$
+Both matrices have unit Hilbert–Schmidt norm:
+$$\operatorname{Tr}N^*N
+=\operatorname{Tr}(KA)=1,$$
+
+$$\operatorname{Tr}M^*M
+=\operatorname{Tr}(K\sigma)=1.$$
+The second equality uses the physical quotient identity  $K=C^*(s^{-1/2}rs^{-1/2})$ , not an assumption that  $\sigma$  reduces the sectors.Their overlap is
+$$\gamma
+=\operatorname{Re}\operatorname{Tr}
+(K\sqrt A\sqrt\sigma)
+=\operatorname{Re}\operatorname{Tr}
+(\rho\sqrt\sigma A^{-1/2}).$$
+Expanding in the full spectral projections gives
+$$\gamma=\sum_{\lambda,a}w(\lambda,a)
+\sqrt{\frac{\lambda}{a}}.$$
+The two moment identities are
+$$\sum_{\lambda,a}w(\lambda,a)=1$$
+and
+$$\begin{aligned}
+\sum_{\lambda,a}w(\lambda,a)
+\log\sqrt{\frac{\lambda}{a}}
+&=\frac12\operatorname{Tr}\rho
+(\log\sigma-\log A)\\
+&=-\frac{\delta}{2}.
+\end{aligned}$$
+These identities remain valid when the matrices do not commute. The real part in the definition of  $w$  is important.There is also no missing normalization by spectral multiplicity: the full spectral projections already account for multiplicity.Nonnegative weightsWhen  $w\geq0$ , scalar Jensen gives
+$$\gamma\geq
+\exp\left(
+\sum_{\lambda,a}w(\lambda,a)
+\log\sqrt{\frac{\lambda}{a}}
+\right)
+=e^{-\delta/2}.$$
+In particular, the proposed sufficient condition
+$$[r,s]=0$$
+is correct.Indeed, it implies  $[\rho,A]=0$ . Hence  $E_a\rho$  is positive, and
+$$w(\lambda,a)
+=\operatorname{Tr}(\Pi_\lambda E_a\rho)\geq0.$$
+The last inequality follows from nonnegativity of the trace of a product of positive operators.Importantly, this does not require
+$$[P,Q]=0$$
+or
+$$[\sigma,B\otimes I_E]=0.$$
+That is a real strength of the theorem.Fidelity and trace distanceThe pure Hilbert–Schmidt vector distance is
+$$2\sqrt{1-|\operatorname{Tr}N^*M|^2}.$$
+Partial trace contracts trace distance, so
+$$\|\rho-\mathcal D_\sigma(r)\|_1^2
+\leq 4(1-\gamma^2).$$
+Combining this with Jensen proves
+$$\boxed{
+q_{\rm dec}^2\leq4(1-e^{-\delta}).
+}$$
+The proof works for singular inputs. No full-rank approximation or limiting argument is needed.I recommend explicitly defining the notation
+$$q_{\rm dec}:=\|\rho-\mathcal D_\sigma(r)\|_1$$
+at its first occurrence. This is an exposition issue rather than a mathematical defect.3. Signed-weight extensionI independently checked the signed debit. It is correct.Put
+$$c=e^{-\delta/2},\qquad
+g(z)=z-1-\log z.$$
+Since
+$$\sum w\log(y/c)=0,\qquad \sum w=1,$$
+we have
+$$\sum w g(y/c)=\frac{\gamma}{c}-1.$$
+Splitting positive and negative weights gives
+$$\frac{\gamma}{c}-1
+\geq
+-\sum_{w<0}|w|g(y/c).$$
+Thus, with  $N_-$  as defined in the question,
+$$\gamma\geq c(1-N_-)_+.$$
+When the right-hand side is positive, this gives a lower bound on the real overlap and therefore on its modulus. When it vanishes, the resulting trace-distance estimate is simply the trivial bound  $q_{\rm dec}\leq2$ .Consequently,
+$$\boxed{
+q_{\rm dec}^2
+\leq
+4\left[1-e^{-\delta}(1-N_-)_+^2\right].
+}$$
+The passage to the conditional budget
+$$N_-\leq\nu\delta$$
+is also correct. For  $\nu\delta\leq1$ ,
+$$1-e^{-\delta}(1-\nu\delta)^2
+\leq \delta+2\nu\delta.$$
+For  $\nu\delta>1$ , the trivial trace-distance bound suffices.Therefore
+$$\boxed{
+q_{\rm dec}\leq2\sqrt{(1+2\nu)\delta}.
+}$$
+One qualification deserves emphasis: the signed-weight theorem does not automatically provide a uniform bound on  $N_-/\delta$ . The budget is an additional hypothesis. It cannot be silently inferred from source exactness.4. Composition with the retained benchmarkThis part is particularly important because a tempting but incorrect shortcut would be to claim
+$$C(Y)=Y_C.$$
+That identity is not generally true.The correct identity is
+$$\boxed{\mathcal D_\sigma(Y_C)=Y.}$$
+Indeed,
+$$s^{-1/2}Y_Cs^{-1/2}
+=B\otimes I_{E'},$$
+and
+$$C^*(B\otimes I_{E'})
+=B\otimes I_E.$$
+The outer reference factors then give  $Y$ .Using contractivity,
+$$\|\mathcal D_\sigma(r)-Y\|_1
+\leq\|r-Y_C\|_1=e_C.$$
+Therefore
+$$\boxed{e_C\geq e-q_{\rm dec}.}$$
+This is the correct direction of benchmark transitivity.Strict-score transferLet
+$$e^2>(6+\eta)\Delta,\qquad \Delta>0.$$
+Under the signed-weight budget, the decoder estimate gives
+$$e_C\geq
+\sqrt{(6+\eta)\Delta}
+-2\sqrt{(1+2\nu)\delta}.$$
+The specified choice
+$$\epsilon_\eta=
+\sqrt{6+\eta}-\sqrt{6+\eta/2}$$
+and condition
+$$\frac{\delta}{\Delta}
+\leq
+\frac{\epsilon_\eta^2}{4(1+2\nu)}$$
+therefore imply
+$$e_C>\sqrt{(6+\eta/2)\Delta}.$$
+Since data processing gives
+$$0\leq\Delta_C\leq\Delta,$$
+the strict-score conclusion follows provided the zero-loss equality case is handled correctly.That equality case is valid: equality in
+$$D(r\Vert s)\geq D(P\Vert Q)$$
+for the partial trace over the retained environment implies the Petz sufficiency identity
+$$r=Y_C.$$
+Hence  $\Delta_C=0$  forces  $e_C=0$ , contradicting the strictly positive lower bound.Thus
+$$\boxed{
+\Delta_C>0,\qquad
+\frac{e_C^2}{\Delta_C}>6+\eta/2.
+}$$
+This establishes genuine strict transfer, including noncommuting retained marginals.Scope: This proves transfer for an already strict physical source satisfying the stated hypotheses. It does not prove that every strict source admits a quotient with the required reset property and spectral-weight budget.5. Exact faithful replay and sharpnessThe proposed family is a useful and mathematically relevant sharpness construction.I checked the rare-subspace decoder calculation independently.In the rotated basis, the rare two-dimensional reference blocks are proportional to
+$$I\pm hX.$$
+Writing
+$$v=\sqrt{1-h^2},$$
+and expressing their square roots as  $aI\pm dX$ , where
+$$a^2=\frac{1+v}{2},\qquad
+d^2=\frac{1-v}{2},\qquad
+2ad=h,$$
+the two decoder-error blocks have opposite off-diagonal signs. Each has trace norm
+$$2\sqrt{\frac{d^4}{144}+\frac{a^2d^2}{16}}.$$
+Adding the two block norms yields
+$$\boxed{
+q_{\rm dec}^2
+=\frac{h^2}{4}+\frac{(1-v)^2}{36}.
+}$$
+This agrees exactly with (6).Likewise, the lost entropy is
+$$\delta=-\frac14\log(1-h^2).$$
+For  $h=t$ ,
+$$\delta=\frac{t^2}{4}+O(t^4),$$
+while
+$$q_{\rm dec}^2=\frac{t^2}{4}+O(t^4).$$
+Consequently,
+$$\boxed{
+\frac{q_{\rm dec}}{\sqrt{\delta}}\longrightarrow1.
+}$$
+This proves that the square-root order cannot be improved uniformly, even with faithful physical inputs and positive output loss.Retained marginalsThe noncommutativity claim is also consistent with the construction:
+$$[P,Q]_{01}
+=-\frac{(1-2b)c_bs_b}{6}\neq0.$$
+Moreover,
+$$\lambda_{\min}(Q)\sim b,
+\qquad
+\lambda_{\min}(P)\longrightarrow\frac12.$$
+Thus the retained likelihood norm diverges.This is precisely the useful feature of the example: the decoder theorem is not relying on a hidden uniform likelihood bound.Positive output lossThe proposed argument excluding  $\Delta_C=0$  is valid.Equality would require the same  $B$  to satisfy the Petz equality condition in both retained  $L$ -blocks.The  $L=0$  block forces
+$$B=
+\operatorname{diag}
+\left(
+\frac{2}{3b},
+\frac{1}{3(1-b)}
+\right).$$
+The rotated  $L=1$  block does not satisfy that same condition. Hence equality is impossible.I also agree with the important qualification concerning the limit of  $e_C$ . The decoder estimate alone is one-sided and cannot prove
+$$e-e_C\longrightarrow0.$$
+The separate comparison using
+$$(1-h)A\leq\sigma\leq(1+h)A$$
+and the cited rank-four benchmark estimate is needed. The proof correctly distinguishes these two arguments.The limiting score is
+$$\frac{1}{9d_0},
+\qquad
+d_0=\frac53\log2-\log3,$$
+which is strictly below  $2$ .This family therefore demonstrates sharp decoder scaling and positive output loss, but it remains a low-score family.6. Remaining qualifications and recommended correctionsI would make four small changes before treating this as a publication-ready theorem.ItemAssessmentRecommended actionDecoder error notationImplicitDefine  $q_{\rm dec}=\|\rho-\mathcal D_\sigma(r)\|_1$ .Supported Petz completionCorrectExplicitly state that the extension off  $\operatorname{supp}s$  does not affect  $r$ .Signed debitCorrect but conditionalKeep  $N_-\leq\nu\delta$  as an independent hypothesis.Sharp-family asymptoticsAnalytically plausible and consistentDisplay the explicit output-loss and benchmark-limit calculations if this is intended as a self-contained publication proof.There is one particularly important logical distinction worth retaining:
+$$\text{small }\delta/\Delta
+\quad\not\Rightarrow\quad
+\text{existence of a suitable quotient}.$$
+The theorem establishes what happens if a source-exact quotient with controlled spectral weights exists. It does not solve the quotient-selection problem.Final mathematical dispositionMain source-exact theoremApprovedThe nonnegative spectral-weight result and its dimension-independent decoder estimate are valid.Signed-weight extensionApprovedThe negative-weight debit is correctly quantified, with the stated additional budget.Physical benchmark compositionApprovedReverse Petz recovery gives the correct one-sided estimate and preserves strictness under (5).Faithful sharp familyApprovedThe rare-subspace decoder calculation confirms the sharp square-root order.Universal strict-source constructionNot establishedQuotient existence and uniform control of the signed-weight debit remain open.The substantive result is stronger than an ordinary continuity estimate: it identifies actual lost relative entropy as a dimension-independent control of the physical source decoder, without requiring bounded retained likelihood. Its limitation is equally precise: it is a conditional transfer theorem, not a construction theorem for strict sources.

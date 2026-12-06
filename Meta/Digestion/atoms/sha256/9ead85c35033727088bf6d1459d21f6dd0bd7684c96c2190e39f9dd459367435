@@ -1,0 +1,47 @@
+**theorem 536.1 (nonnegative real spectral weights).** Under §535, let $E_a$ and $\Pi_\lambda$ be the full spectral projections of $A$ and $\sigma$ at positive eigenvalues $a,\lambda$. Define
+
+$$
+ w(\lambda,a)=\operatorname{Re}\operatorname{Tr}(\rho\Pi_\lambda E_a),
+ \qquad y(\lambda,a)=\sqrt{\lambda/a}.
+ \tag{536.1}
+$$
+
+If every $w(\lambda,a)\ge0$, then
+
+$$
+ q_{\rm dec}^2\le4(1-e^{-\delta})\le4\delta.
+ \tag{536.2}
+$$
+
+The sufficient condition $[r,s]=0$ guarantees these nonnegative weights. It imposes neither $[P,Q]=0$ nor $[\sigma,W]=0$. The bound is independent of all dimensions, spectral floors and retained likelihood norms.
+
+Proof. Zero-eigenvalue weights vanish by the support containments in Lemma 535.1. Full spectral projections already account for multiplicity. Summing the positive-spectrum weights and their logarithmic moment gives
+
+$$
+ \sum_{\lambda,a}w(\lambda,a)=1,\qquad
+ \sum_{\lambda,a}w(\lambda,a)\log y(\lambda,a)=-\delta/2.
+ \tag{536.3}
+$$
+
+Indeed the second sum is $\tfrac12\operatorname{Tr}\rho(\log\sigma-\log A)$. Define the Hilbert–Schmidt amplitudes
+
+$$
+ N=\sqrt A\sqrt K,\qquad M=\sqrt\sigma\sqrt K.
+$$
+
+They have squared norms $\operatorname{Tr}(KA)=\operatorname{Tr}(K\sigma)=1$ and Gram states $NN^*=\rho$, $MM^*=\mathcal D_\sigma(r)$. Their overlap $z=\operatorname{Tr}(N^*M)$ has real part
+
+$$
+\begin{aligned}
+ \gamma:=\operatorname{Re}z
+ &=\operatorname{Re}\operatorname{Tr}(K\sqrt A\sqrt\sigma)\\
+ &=\operatorname{Re}\operatorname{Tr}(\rho\sqrt\sigma A^{-1/2})
+ =\sum_{\lambda,a}w(\lambda,a)y(\lambda,a).
+ \tag{536.4}
+\end{aligned}
+$$
+
+For nonnegative weights, scalar Jensen and (536.3) give $\gamma\ge e^{-\delta/2}$. Vectorizing $N,M$ gives unit purifications of their Gram states. The trace distance of these pure states is $2\sqrt{1-|z|^2}$, and partial trace contracts trace norm. Thus $q_{\rm dec}^2\le4(1-|z|^2)\le4(1-e^{-\delta})$. The last inequality in (536.2) follows from $1-e^{-\delta}\le\delta$.
+
+If $[r,s]=0$, (535.3) implies $[\rho,A]=0$. Consequently $E_a\rho$ is positive, and $w(\lambda,a)=\operatorname{Tr}(\Pi_\lambda E_a\rho)\ge0$. This is the same positive-weight mechanism as continuation I, Theorem 38.1, now with the genuine quotient loss $\delta$ and its actual source decoder. $\square$
+

@@ -1,0 +1,38 @@
+**theorem 538.2 (conditional above-six implication).** Suppose the original physical source satisfies
+
+$$
+ \Delta>0,\qquad e^2>(6+\eta)\Delta,\qquad \eta>0.
+ \tag{538.3}
+$$
+
+Assume source exactness as in §535 and the signed-weight budget $N_-\le\nu\delta$. Define $\epsilon_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If
+
+$$
+ \frac{\delta}{\Delta}
+ \le\frac{\epsilon_\eta^2}{4(1+2\nu)},
+ \tag{538.4}
+$$
+
+then the actual recomputed output has
+
+$$
+ \Delta_C>0,\qquad \frac{e_C^2}{\Delta_C}>6+\eta/2.
+ \tag{538.5}
+$$
+
+For nonnegative spectral weights one may take $\nu=0$.
+
+Proof. Lemma 538.1 and (537.3) give
+
+$$
+\begin{aligned}
+ e_C&\ge e-2\sqrt{(1+2\nu)\delta}\\
+ &>\sqrt{(6+\eta)\Delta}-\epsilon_\eta\sqrt\Delta
+ =\sqrt{(6+\eta/2)\Delta}>0.
+\end{aligned}
+$$
+
+Physical data processing gives $0\le\Delta_C=\Delta-\delta\le\Delta$. If $\Delta_C=0$, equality for the supported partial trace from $R\otimes E'$ to $R$ forces $r=Y_C$, so $e_C=0$, a contradiction. This is the supported equality step already used in Theorem 506.1 and Corollary 510.2. Division by the actual positive output loss proves (538.5). $\square$
+
+Consequently, for any sequence of genuinely strict sources with a fixed margin $\eta>0$, bounded $\nu$ and $\delta=o(\Delta)$, these source-exact quotients transfer strictness eventually. There is no bound on $\|B\|$, sector count or discarded dimension in this implication. It neither constructs such a quotient for every strict source nor supplies an above-six source. Uniform quotient selection and uniform signed-weight control remain outstanding.
+

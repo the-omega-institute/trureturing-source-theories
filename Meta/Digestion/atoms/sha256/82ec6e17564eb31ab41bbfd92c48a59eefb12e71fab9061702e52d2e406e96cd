@@ -1,0 +1,33 @@
+## 535. A source-exact physical quotient and its supported reference decoder
+
+This append continues §534 at Theory pin `6feccedc7bd8e2f9ba49e8706bb3ec3dc38e3e49`, with main-repository decoder context pinned at `90789112339253a9b91369309f6d6429de354358`. It applies the spectral-overlap argument of [continuation I, Theorem 38.1 and Corollary 38.2](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#38-spectral-weights-of-the-product-source) to the actual entropy removed by an environmental quotient. The source may be correlated. The physical quotient and reset are those used in §§501 and 504–508, but the decoder theorem here assumes exact resetting of the source and does not assume a relative-order bound on the reference. The sharpness example and the conditional strictly-above-six transfer theorem have separate hypotheses.
+
+All spaces are finite-dimensional, logarithms are natural, and trace norms are unhalved. Let $\rho,\sigma$ be densities on $R\otimes E$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Restrict the retained space to $\operatorname{supp}Q$, where $P=\operatorname{Tr}_E\rho$ and $Q=\operatorname{Tr}_E\sigma$. Set
+
+$$
+\begin{gathered}
+ B=Q^{-1/2}PQ^{-1/2},\qquad W=B\otimes I_E,\qquad
+ Y=\sqrt\sigma W\sqrt\sigma,\\
+ e=\|\rho-Y\|_1,\qquad
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+ \tag{535.1}
+\end{gathered}
+$$
+
+Choose $E=\bigoplus_j L_j\otimes M_j$ and a faithful density $\tau_j$ on every $M_j$. The environment-only channel $C$ measures the sector and traces $M_j$, with output $E'=\bigoplus_j L_j$. Its Kraus operators are the sector projections followed by $I_{L_j}\otimes\langle m|$, for an orthonormal basis of $M_j$; their adjoint products sum to $I_E$. The environment-only reset $J$ appends $\tau_j$ in sector $j$. On joint operators these maps include $\mathrm{id}_R$. Assume exactly
+
+$$
+ \rho=J(C\rho),\qquad r=C\rho,\quad s=C\sigma,\quad A=Js.
+ \tag{535.2}
+$$
+
+Thus $r=\bigoplus_j r_j$, $s=\bigoplus_j s_j$ and
+
+$$
+ \rho=\bigoplus_j r_j\otimes\tau_j,\qquad
+ A=\bigoplus_j s_j\otimes\tau_j.
+ \tag{535.3}
+$$
+
+The joint blocks $r_j,s_j$ are subnormalized. The reference $\sigma$ may have coherences between the environmental sectors and need not have the spectator states $\tau_j$.
+
