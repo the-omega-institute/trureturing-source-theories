@@ -1,0 +1,57 @@
+**Theorem 703.1 (Sharp qubit entropy inequality).** For retained rank two,
+let $q_0,q_1$ be the eigenvalues of $Q$ and put
+$$
+ m_Q=\frac{\sqrt{q_0q_1}(\log q_0-\log q_1)}{q_0-q_1},
+ \qquad c_Q=\frac{1+m_Q}{2},
+ \tag{703.4}
+$$
+with $m_Q=1$ at equal eigenvalues. Then $0<m_Q\le1$, and for every
+$s\ge0$ and $\delta\in\{\Delta,\Delta_C\}$,
+$$
+ \delta+sp\ge(1-e^{-s})c_Qr.
+ \tag{703.5}
+$$
+In particular,
+$$
+ r\le4(\delta+p\log2),\qquad
+ p=0\ \Longrightarrow\ r\le\frac{2\delta}{1+m_Q}\le2\delta.
+ \tag{703.6}
+$$
+Writing $a=c_Qr$, optimization over $s\ge0$ gives
+$$
+ \delta\ge
+ \begin{cases}
+  a-p+p\log(p/a),&0<p<a,\\
+  a,&p=0,\\
+  0,&p\ge a.
+ \end{cases}
+ \tag{703.7}
+$$
+The first expression is $D(\operatorname{Pois}(p)\Vert
+\operatorname{Pois}(a))$; if $a=p=0$, the lower bound is zero.
+
+Proof. For finite $s$, tilt the reference to the positive unnormalized
+$\sigma_s=\sigma_G+e^{-s}\sigma_B$. Block logarithms give
+$D(\rho\Vert\sigma_s)=D(\rho\Vert\sigma)+sp$, even with source
+coherence. Data processing under the physical partial trace applies:
+normalizing $\sigma_s$ adds the same scalar correction to both
+entropies. With $t=1-e^{-s}$ it follows that
+$$
+ \Delta+sp\ge\operatorname{Tr}P[\log Q-\log(Q-tQ_B)]
+ \ge t\operatorname{Tr}P\,D\log_Q(Q_B).
+ \tag{703.8}
+$$
+The second inequality is the tangent inequality for operator-concave
+$\log$. In a $Q$ eigenbasis the derivative is
+$$
+ D\log_Q(Q_B)=\Phi_Q(E_B),\qquad
+ \Phi_Q(E)=m_QE+(1-m_Q)\operatorname{diag}_Q(E).
+$$
+For $E\ge0$ of size two, its principal determinant gives
+$E\le2\operatorname{diag}_Q(E)$; hence $\Phi_Q(E)\ge c_QE$.
+Also $m_Q=x/\sinh x\le1$, where
+$x=\tfrac12|\log(q_0/q_1)|$. This proves (703.5) for $\Delta$.
+Apply the identical argument to $(\rho_C,\sigma_C)$: its $Q,Q_B,p,r$
+are unchanged. Taking $s=\log2$, taking $s\to\infty$ when $p=0$,
+and optimizing $a(1-e^{-s})-sp$ prove the remaining assertions.
+

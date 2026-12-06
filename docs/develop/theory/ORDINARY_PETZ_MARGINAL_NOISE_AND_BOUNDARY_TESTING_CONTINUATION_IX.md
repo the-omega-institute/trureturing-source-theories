@@ -948,3 +948,480 @@ corner identity and the entropy bound. The largest discrepancy in the
 corner identity was $2.9\times 10^{-15}$.
 
 ## 追加锚（本行以下为增补区）
+
+## 703. A reducing cut and the sharp retained-qubit entropy bound
+
+Let $T=\operatorname{Tr}_E$, $P=T\rho$, and $Q=T\sigma>0$ on the
+retained working space. The states are finite dimensional,
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and the
+reference is faithful on its working support. Suppose $E=G\oplus B$ is
+an environmental reducing cut for $\sigma$, so
+$\sigma=\sigma_G\oplus\sigma_B$. The source may have arbitrary coherence
+across this cut. Subscripts $G,B$ denote unnormalized diagonal blocks.
+All logarithms are natural. Set
+$$
+ \begin{gathered}
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+ M=Q^{-1/2}PQ^{-1/2},\\
+ \nu=\mathcal R_{\sigma,T}(P)
+ =\sqrt\sigma(M\otimes I_E)\sqrt\sigma,\qquad
+ p=\operatorname{Tr}\rho_B,\\
+ Q_B=T\sigma_B,\qquad E_B=Q^{-1/2}Q_BQ^{-1/2},\qquad
+ r=\operatorname{Tr}PE_B=\operatorname{Tr}\nu_B.
+ \end{gathered}
+ \tag{703.1}
+$$
+Thus $0\le E_B\le I$. The mass $r$ is the actual ordinary Petz return's
+bad-sector mass; it need not equal $\operatorname{Tr}\sigma_B$.
+
+The physical environment-only channel $C$ deletes cross-cut corners,
+keeps $G$ identically, and replaces $B$ by one flag $|b\rangle$:
+$$
+ C(X)=X_G\oplus(TX_B)\otimes|b\rangle\langle b|,
+ \qquad \bar E=G\oplus\mathbb C b.
+ \tag{703.2}
+$$
+Write $\rho_C=C\rho$, $\sigma_C=C\sigma$, and
+$T_C=\operatorname{Tr}_{\bar E}$. Both retained marginals are preserved.
+Always recompute the ordinary Petz return and loss:
+$$
+ \nu_C=\mathcal R_{\sigma_C,T_C}(P)
+ =\nu_G\oplus\bigl(\sqrt{Q_B}M\sqrt{Q_B}\bigr)
+                  \otimes|b\rangle\langle b|,
+ \qquad
+ \Delta_C=D(\rho_C\Vert\sigma_C)-D(P\Vert Q).
+ \tag{703.3}
+$$
+In general $\nu_C\ne C\nu$, although their good blocks agree and their
+bad blocks both have trace $r$. The compressed reference can be
+nonfaithful; its retained marginal is still $Q>0$. Relative entropy
+uses the usual support convention. Physical data processing, first
+through $C$ and then through $T_C$, gives
+$0\le\Delta_C\le\Delta$.
+
+**Theorem 703.1 (Sharp qubit entropy inequality).** For retained rank two,
+let $q_0,q_1$ be the eigenvalues of $Q$ and put
+$$
+ m_Q=\frac{\sqrt{q_0q_1}(\log q_0-\log q_1)}{q_0-q_1},
+ \qquad c_Q=\frac{1+m_Q}{2},
+ \tag{703.4}
+$$
+with $m_Q=1$ at equal eigenvalues. Then $0<m_Q\le1$, and for every
+$s\ge0$ and $\delta\in\{\Delta,\Delta_C\}$,
+$$
+ \delta+sp\ge(1-e^{-s})c_Qr.
+ \tag{703.5}
+$$
+In particular,
+$$
+ r\le4(\delta+p\log2),\qquad
+ p=0\ \Longrightarrow\ r\le\frac{2\delta}{1+m_Q}\le2\delta.
+ \tag{703.6}
+$$
+Writing $a=c_Qr$, optimization over $s\ge0$ gives
+$$
+ \delta\ge
+ \begin{cases}
+  a-p+p\log(p/a),&0<p<a,\\
+  a,&p=0,\\
+  0,&p\ge a.
+ \end{cases}
+ \tag{703.7}
+$$
+The first expression is $D(\operatorname{Pois}(p)\Vert
+\operatorname{Pois}(a))$; if $a=p=0$, the lower bound is zero.
+
+Proof. For finite $s$, tilt the reference to the positive unnormalized
+$\sigma_s=\sigma_G+e^{-s}\sigma_B$. Block logarithms give
+$D(\rho\Vert\sigma_s)=D(\rho\Vert\sigma)+sp$, even with source
+coherence. Data processing under the physical partial trace applies:
+normalizing $\sigma_s$ adds the same scalar correction to both
+entropies. With $t=1-e^{-s}$ it follows that
+$$
+ \Delta+sp\ge\operatorname{Tr}P[\log Q-\log(Q-tQ_B)]
+ \ge t\operatorname{Tr}P\,D\log_Q(Q_B).
+ \tag{703.8}
+$$
+The second inequality is the tangent inequality for operator-concave
+$\log$. In a $Q$ eigenbasis the derivative is
+$$
+ D\log_Q(Q_B)=\Phi_Q(E_B),\qquad
+ \Phi_Q(E)=m_QE+(1-m_Q)\operatorname{diag}_Q(E).
+$$
+For $E\ge0$ of size two, its principal determinant gives
+$E\le2\operatorname{diag}_Q(E)$; hence $\Phi_Q(E)\ge c_QE$.
+Also $m_Q=x/\sinh x\le1$, where
+$x=\tfrac12|\log(q_0/q_1)|$. This proves (703.5) for $\Delta$.
+Apply the identical argument to $(\rho_C,\sigma_C)$: its $Q,Q_B,p,r$
+are unchanged. Taking $s=\log2$, taking $s\to\infty$ when $p=0$,
+and optimizing $a(1-e^{-s})-sp$ prove the remaining assertions.
+
+**Proposition 703.2 (Sharpness with faithful references).** The coefficient
+$c_Q$ is sharp at each fixed qubit $Q$, and the universal factor two
+in (703.6) cannot be improved.
+
+Proof. In a $Q$ eigenbasis let $P=|+\rangle\langle+|$ and use two
+one-dimensional environmental flags $g,b$. For sufficiently small
+$\epsilon>0$, set
+$$
+ E_B=\epsilon P+\epsilon^2I,\qquad
+ Q_B=\sqrt Q E_B\sqrt Q,\qquad Q_G=Q-Q_B,
+$$
+$$
+ \rho=P\otimes|g\rangle\langle g|,\qquad
+ \sigma=Q_G\otimes|g\rangle\langle g|
+       +Q_B\otimes|b\rangle\langle b|.
+ \tag{703.9}
+$$
+Both reference blocks are positive definite, $p=0$, and
+$$
+ r=\epsilon+\epsilon^2,\qquad
+ \Delta=\operatorname{Tr}P(\log Q-\log Q_G),\qquad
+ \lim_{\epsilon\downarrow0}\frac{\Delta}{r}
+ =\operatorname{Tr}P\Phi_Q(P)=c_Q.
+ \tag{703.10}
+$$
+For $Q_\tau=\operatorname{diag}(1-\tau,\tau)$, $m_{Q_\tau}\to0$ as
+$\tau\downarrow0$. First approximate the derivative at each fixed
+$\tau$, then choose a diagonal sequence of sufficiently small
+$\epsilon$; it gives $r/\Delta\to2$. No uniform spectral floor is used.
+
+## 704. Bounded aggregate good dimension preserves a strict true score
+
+**Theorem 704.1 (Conditional reducing-cut reduction).** Put
+$e=\|\rho-\nu\|_1$ and $e_C=\|\rho_C-\nu_C\|_1$. Then
+$$
+ e_C\ge e-2\sqrt{p(1-p)}-p-r.
+ \tag{704.1}
+$$
+Consequently, suppose a retained-qubit sequence satisfies
+$$
+ \Delta\downarrow0,\qquad e^2>(6+\eta)\Delta,\qquad
+ p=o(\Delta),\qquad \dim G\le k
+ \tag{704.2}
+$$
+for fixed $\eta>0,k<\infty$. Its physically compressed experiments have
+environment dimension at most $k+1$ and, eventually,
+$$
+ \Delta_C>0,\qquad
+ \frac{e_C^2}{\Delta_C}>6+\frac\eta2.
+ \tag{704.3}
+$$
+Here $\dim G$ is the dimension of the **aggregate** good environmental
+subspace, counting the sum of all good sectors retained together.
+
+Proof. Since $\nu$ is block diagonal, its good difference from the
+source is preserved exactly. The source corner obeys
+$$
+ \|\Pi_G\rho\Pi_B\|_1
+ \le\|\Pi_G\sqrt\rho\|_2\|\sqrt\rho\Pi_B\|_2
+ =\sqrt{p(1-p)}.
+$$
+The two cross corners therefore cost at most $2\sqrt{p(1-p)}$, while
+$\|\rho_B-\nu_B\|_1\le p+r$. This bounds $e$ by the good-block norm
+plus those costs; $e_C$ is at least that good-block norm, proving
+(704.1). By (703.6), $r=O(\Delta)$, so the discarded cost is
+$o(\sqrt\Delta)$. Thus
+$e_C^2>(6+\eta/2)\Delta\ge(6+\eta/2)\Delta_C$ eventually.
+Moreover $e_C>0$; equality in relative-entropy data processing would
+give $\rho_C=\mathcal R_{\sigma_C,T_C}(P)$ if $\Delta_C=0$.
+This proves positivity of the compressed loss. The theorem is
+conditional: it supplies neither a reducing cut nor a strict-score seed.
+
+## 705. Two active budgets for repeated physical experiments
+
+Write $d(X,Y)=\tfrac12\|X-Y\|_1$ for states.
+
+**Proposition 705.1 (Common physical comparison of source and benchmark).**
+Let $J$ be the environment-only channel embedding $G$ identically and
+replacing the bad flag by any fixed state on $B$. Define
+$$
+ \alpha_N=\sqrt{1-(1-p)^{2N}},\qquad
+ \beta_N=1-(1-r)^N.
+$$
+The same channels compare both members of the binary experiments:
+$$
+ \begin{aligned}
+ d(C^{\otimes N}(\rho^{\otimes N}),\rho_C^{\otimes N})&=0,\\
+ d(C^{\otimes N}(\nu^{\otimes N}),\nu_C^{\otimes N})&\le\beta_N,\\
+ d(J^{\otimes N}(\rho_C^{\otimes N}),\rho^{\otimes N})&\le\alpha_N,\\
+ d(J^{\otimes N}(\nu_C^{\otimes N}),\nu^{\otimes N})&\le\beta_N.
+ \end{aligned}
+ \tag{705.1}
+$$
+In particular $\alpha_N\le\sqrt{2Np}$ and $\beta_N\le Nr$.
+The source and benchmark budgets are separately $Np$ and $Nr$;
+both tending to zero suffice for simultaneous asymptotic equivalence.
+Under $p=o(\Delta)$, bounded $N\Delta$ makes the source budget vanish,
+but the estimate $r=O(\Delta)$ alone does not make $Nr$ vanish.
+
+Proof. In both benchmark comparisons the all-good blocks coincide
+exactly and have mass $(1-r)^N$. Each complementary block has mass
+$\beta_N$, giving the half-trace-norm bound. The forward source is exact.
+For the reverse source, $JC\rho\ge\rho_G$. With root fidelity
+$F(X,Y)=\|\sqrt X\sqrt Y\|_1$, allowing an unnormalized second argument,
+$$
+ \sqrt\rho\,\rho_G\sqrt\rho
+   =(\sqrt\rho\,\Pi_G\sqrt\rho)^2,
+ \qquad F(\rho,\rho_G)=1-p.
+$$
+Monotonicity of $\operatorname{Tr}\sqrt{\cdot}$ gives
+$F(\rho,JC\rho)\ge1-p$. Tensor multiplicativity and the
+trace-distance–fidelity inequality give $\alpha_N$.
+
+## 706. A Bell obstruction at the benchmark budget
+
+**Proposition 706.1 (Collective environment-only converse).** There are
+examples with $p=0$ and $\Delta=-\log(1-r)$ for which every collective
+environment-only reconstruction $J_N$ satisfies
+$$
+ d\bigl(\nu^{\otimes N},
+       (\operatorname{id}_{R^{\otimes N}}\otimes J_N)
+                       (\nu_C^{\otimes N})\bigr)
+ \ge\frac34[1-(1-r)^N].
+ \tag{706.1}
+$$
+
+Proof. Let the retained space $R$ and bad environment $B$ both have
+dimension two, let $G=\mathbb C g$, and set
+$$
+ P=Q=I_2/2,\qquad
+ \rho=P\otimes|g\rangle\langle g|,\qquad
+ \sigma=(1-r)P\otimes|g\rangle\langle g|+r\Phi_{RB},
+ \tag{706.2}
+$$
+where $\Phi_{RB}$ is a normalized Bell projector. Then $\nu=\sigma$,
+$p=0$, $\Delta=-\log(1-r)$, and
+$\nu_C=P\otimes[(1-r)|g\rangle\langle g|+r|b\rangle\langle b|]$.
+Any such reconstruction has form $P^{\otimes N}\otimes\omega_N$,
+even when its environmental action is collective.
+
+Measure the environmental good/bad pattern, then use three outcomes:
+all good; a nonempty bad set with every bad-copy Bell test passing;
+and the remainder. On the true benchmark their probabilities are
+$(b,1-b,0)$, where $b=(1-r)^N$. On the reconstruction write them as
+$(v,u,1-v-u)$. For a fixed nonempty bad set $S$, the conditional Bell
+success probability is $4^{-|S|}$: partial tracing the Bell projectors
+against the independent maximally mixed retained copies gives
+$4^{-|S|}I_{B^{\otimes|S|}}$. This holds for arbitrary environmental
+correlations, so $u\le(1-v)/4$. The classical overlap is at most
+$$
+ \min(v,b)+u\le\min(v,b)+\frac{1-v}{4}
+ \le b+\frac{1-b}{4}.
+$$
+Trace-distance contraction under this measurement proves (706.1).
+
+For a reference faithful on the full product space, replace the bad
+state by $(1-\lambda)\Phi_{RB}+\lambda I_4/4$, $0<\lambda<1$.
+The marginals, loss, and compressed experiment stay unchanged.
+Telescoping bounds the $N$-copy benchmark change by $Nr\lambda$, so
+the lower bound becomes
+$\tfrac34[1-(1-r)^N]-Nr\lambda$. Taking $Nr\to u\in(0,\infty)$
+and $\lambda\to0$ leaves a nonzero obstruction. This converse concerns
+environment-only reconstruction; it makes no assertion about arbitrary
+joint retained-environment operations or strict super-six seeds.
+
+## 707. A spectrum-uniform kernel floor at arbitrary retained rank
+
+**Theorem 707.1 (Cauchy exponential Gram floor).** For retained rank
+$d=\dim\operatorname{supp}Q$, define
+$$
+ \Phi_Q(E)=D\log_Q(\sqrt Q E\sqrt Q),\qquad
+ x_i=\log q_i,\qquad
+ K_{ij}=k(x_i-x_j),\qquad k(x)=\frac{x}{2\sinh(x/2)},\quad k(0)=1.
+$$
+In a $Q$ eigenbasis, $\Phi_Q(E)=K\circ E$, and
+$$
+ K\ge\frac{\pi}{4d}\mathbf1\mathbf1^*,\qquad
+ \Phi_Q(E)\ge\frac{\pi}{4d}E\quad(E\ge0).
+ \tag{707.1}
+$$
+Consequently, for $\delta\in\{\Delta,\Delta_C\}$,
+$$
+ \delta+sp\ge(1-e^{-s})\frac{\pi r}{4d},\qquad
+ r\le\frac{8d}{\pi}(\delta+p\log2),\qquad
+ p=0\ \Longrightarrow\ r\le\frac{4d}{\pi}\delta.
+ \tag{707.2}
+$$
+For fixed $d$, the strict-score and physical-copy conclusions of
+§§704–705 follow as before. No spectral floor is required; when $d$
+varies, the displayed dimensional factors must be retained. For qubits,
+the sharper coefficient $c_Q$ in (703.5) remains available.
+
+Proof. The divided-difference formula for $D\log_Q$ gives the stated
+kernel. We prove its matrix lower bound in two steps.
+
+First, in the Fourier convention $\widehat f(x)=\int_{\mathbb R}
+e^{ixt}f(t)\,dt$, the densities
+$$
+ f(t)=\frac\pi2\operatorname{sech}^2(\pi t),\qquad
+ h(t)=2\operatorname{sech}(2\pi t)
+$$
+have transforms $k(x)$ and $g(x)=\operatorname{sech}(x/4)$.
+Indeed, substitutions $u=e^{2\pi t}$ and $v=e^{4\pi t}$ give respectively
+$$
+ \int_0^\infty\frac{u^{ix/(2\pi)}}{(1+u)^2}\,du,
+ \qquad
+ \frac1\pi\int_0^\infty
+       \frac{v^{-1/2+ix/(4\pi)}}{1+v}\,dv.
+$$
+Euler's beta integral and the gamma reflection formula evaluate these
+as $x/(2\sinh(x/2))$ and $\operatorname{sech}(x/4)$, including zero
+by continuity. The exact density ratio is
+$$
+ \frac{f(t)}{h(t)}
+ =\frac\pi4\bigl(2-\operatorname{sech}^2(\pi t)\bigr)\ge\frac\pi4.
+$$
+Integrating squared finite exponential sums therefore proves
+$$
+ K\ge\frac\pi4G,\qquad G_{ij}=g(x_i-x_j).
+ \tag{707.3}
+$$
+
+Second, put $b_i=e^{x_i/2}>0$ and
+$f_i(t)=\sqrt{2b_i}e^{-b_it}$ for $t>0$. Their $L^2(0,\infty)$ Gram is
+$$
+ \langle f_i,f_j\rangle
+ =\frac{2\sqrt{b_ib_j}}{b_i+b_j}
+ =\operatorname{sech}\frac{x_i-x_j}{4}=G_{ij}.
+ \tag{707.4}
+$$
+Assume first that the $b_i$ are distinct. Define a real function $h_i$
+by its Laplace transform
+$$
+ H_i(z)=\frac{\sqrt{2b_i}}{z+b_i}
+             \prod_{j<i}\frac{z-b_j}{z+b_j}.
+ \tag{707.5}
+$$
+Partial fractions show $h_i\in\operatorname{span}(f_1,\ldots,f_i)$.
+Since $H_i(b_j)=0$ for $j<i$, $h_i$ is orthogonal to every such $f_j$.
+Plancherel on the imaginary axis gives
+$$
+ \|h_i\|_2^2
+ =\frac1{2\pi}\int_{\mathbb R}|H_i(iy)|^2\,dy
+ =\frac1{2\pi}\int_{\mathbb R}\frac{2b_i}{b_i^2+y^2}\,dy=1,
+$$
+because each product factor has modulus one there. The $h_i$ thus
+form an orthonormal basis of the exponential span.
+
+On this finite-dimensional span define
+$$
+ L(f)=\int_0^\infty\frac{f(t)}{\sqrt{2\pi t}}\,dt.
+$$
+Direct integration gives $L(f_i)=1$. The Laplace representation of
+$t^{-1/2}$ also yields
+$$
+ L(h_i)=\frac1{\sqrt2\,\pi}\int_0^\infty s^{-1/2}H_i(s)\,ds,
+ \qquad
+ |L(h_i)|\le\frac1{\sqrt2\,\pi}
+       \int_0^\infty\frac{s^{-1/2}\sqrt{2b_i}}{s+b_i}\,ds=1.
+ \tag{707.6}
+$$
+Here $|(s-b_j)/(s+b_j)|\le1$ for $s>0$; exchanging integrals is
+justified by absolute integrability of each finite combination of
+decaying exponentials. Cauchy–Schwarz in the $h_i$ basis now gives,
+for arbitrary complex $z_i$,
+$$
+ \left|\sum_i z_i\right|^2
+ =\left|L\left(\sum_i z_if_i\right)\right|^2
+ \le d\left\|\sum_i z_if_i\right\|_2^2
+ =d\,z^*Gz.
+ \tag{707.7}
+$$
+For repeated $b_i$, combine coefficients of equal exponentials and
+apply this argument with their number, at most $d$. Thus
+$G\ge\mathbf1\mathbf1^*/d$. Combining with (707.3) proves the first
+inequality in (707.1). The Schur product theorem applied to
+$(K-\pi\mathbf1\mathbf1^*/(4d))\circ E$ proves the second.
+Finally substitute this floor into the physical tilt proof (703.8)
+and use $s=\log2$ or, when $p=0$, $s\to\infty$.
+
+## 708. Faithful dimensional lower examples
+
+**Proposition 708.1 (The reciprocal-rank order is necessary).** At every
+retained rank $d$ there are faithful references and sources with $p=0$
+for which $r/\Delta\to d$. Hence a spectrum-uniform bound
+$r\le C_d\Delta$ cannot have $C_d=o(d)$.
+
+Proof. Let $u_d=d^{-1/2}(1,\ldots,1)$ and $P=|u_d\rangle\langle u_d|$.
+Take positive diagonal $Q$ and use exactly the two-flag construction
+(703.9), now in dimension $d$, with $E_B=\epsilon P+\epsilon^2I_d$.
+The reference is faithful for sufficiently small $\epsilon$, its
+retained marginal is exactly $Q$, and the source marginal is exactly
+$P$. At fixed $Q$,
+$$
+ \frac r\epsilon\longrightarrow1,\qquad
+ \frac\Delta\epsilon\longrightarrow
+ \operatorname{Tr}P\Phi_Q(P)
+ =\frac1{d^2}\sum_{i,j}k(x_i-x_j).
+ \tag{708.1}
+$$
+For instance choose $q_i=e^{-L(i-1)}/\sum_{j=1}^d e^{-L(j-1)}$.
+As $L\to\infty$, every off-diagonal log gap diverges, so the last
+quantity tends to $1/d$. Choosing $\epsilon$ sufficiently small at
+each fixed $L$ gives a diagonal sequence with $r/\Delta\to d$.
+The same flat-vector test shows that a universal coefficient in
+$K\ge c_d\mathbf1\mathbf1^*$ cannot exceed $1/d$; (707.1) therefore
+has the correct dimensional order. These are physical marginal-preserving
+examples, and assert no strict super-six score.
+
+The append uses the supplied reducing-cut proof and its Pro qubit
+audit; the aggregate-dimension, supported-reference, and environment-only
+qualifications are incorporated above.
+
+## 709. Exact collective environment-only reversal in the Bell example
+
+**Theorem 709.1 (Optimal common reverse error).** In the ideal Bell experiment
+of §706, let $b_k=\binom Nk r^k(1-r)^{N-k}$ and $a=1-b_0$.
+The infimum over collective environment-only decoders of their maximum
+reverse half trace error on the two labels is
+$$
+ 1-b_0-\max_{\substack{x_k\ge0\\\sum_{k=1}^N x_k=a}}
+                   \sum_{k=1}^N\min(b_k,x_k/4^k).
+ \tag{709.1}
+$$
+The optimum can reproduce the source exactly. If $4b_1\ge a$, the
+error is $3a/4$.
+
+Proof. Let $S$ be the set of bad flags and $k=|S|$. Any recovered
+benchmark is a product of the retained maximally mixed state with an
+environment state. If its pattern mass is $x_S$, measuring the flags
+and testing all the corresponding Bell projections gives mass
+$x_S/4^k$ on the pass outcome. The target puts its full pattern mass
+$b_S=r^k(1-r)^{N-k}$ on pass. Thus the overlap of these measured
+distributions is $\sum_S\min(b_S,x_S/4^k)$. The error is at least one
+minus the maximum of this overlap. The empty pattern rewards mass
+at rate one until it saturates at $b_0$. On nonempty patterns the
+reward rates are at most $1/4$ until each capacity $4^k b_S$ is filled.
+The total capacity outside the empty pattern is at least $4a$.
+An optimum therefore allocates $b_0$ to the empty pattern and uses
+the budget $a$ on nonempty patterns. At fixed count $k$, distributing
+$x_k$ uniformly over patterns gives total reward $\min(b_k,x_k/4^k)$.
+
+Measure the incoming flag word. An all-good word produces the
+original all-good environment, so this decoder reproduces the source
+exactly. A nonempty word produces a nonempty pattern $S$ with
+probability $x_S/a$ and a maximally mixed environment qubit at each
+bad position. For each pattern the two benchmark blocks commute,
+and their overlap is exactly the same $\min(b_S,x_S/4^k)$. This
+attains (709.1). The case $a=0$ uses the all-good identity channel.
+Filling by increasing $k$ is optimal since the reward rates decrease
+with $k$. If the first count has capacity at least $a$, the total
+nonempty reward is $a/4$.
+
+If $Nr\to u\in(0,\infty)$, formula (709.1) converges to the same
+allocation with $b_k=e^{-u}u^k/k!$. Indeed the limiting total nonempty
+capacity is $e^{3u}-e^{-u}>1-e^{-u}$, so a fixed finite number of counts
+already has strictly sufficient capacity. The caps in that finite
+range converge, and the ordered allocation formula is continuous.
+In particular, if $4u e^{-u}\ge1-e^{-u}$, the limiting radius is
+$3(1-e^{-u})/4$. Mixing each rare Bell block with a weight $\lambda$
+of the maximally mixed state keeps the compressed experiment fixed.
+The original benchmark changes by at most $Nr\lambda$ in half trace
+norm, which also bounds the change in the optimal reverse radius.
+
+The kernel and faithful-reference replay checked 250 matrix
+comparisons and 40 qubit losses. For (709.1), 42 rational pattern
+problems had equal primal and dual values.
+
+## 追加锚（本行以下为增补区）

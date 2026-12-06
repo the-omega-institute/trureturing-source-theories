@@ -1,0 +1,30 @@
+**Proposition 703.2 (Sharpness with faithful references).** The coefficient
+$c_Q$ is sharp at each fixed qubit $Q$, and the universal factor two
+in (703.6) cannot be improved.
+
+Proof. In a $Q$ eigenbasis let $P=|+\rangle\langle+|$ and use two
+one-dimensional environmental flags $g,b$. For sufficiently small
+$\epsilon>0$, set
+$$
+ E_B=\epsilon P+\epsilon^2I,\qquad
+ Q_B=\sqrt Q E_B\sqrt Q,\qquad Q_G=Q-Q_B,
+$$
+$$
+ \rho=P\otimes|g\rangle\langle g|,\qquad
+ \sigma=Q_G\otimes|g\rangle\langle g|
+       +Q_B\otimes|b\rangle\langle b|.
+ \tag{703.9}
+$$
+Both reference blocks are positive definite, $p=0$, and
+$$
+ r=\epsilon+\epsilon^2,\qquad
+ \Delta=\operatorname{Tr}P(\log Q-\log Q_G),\qquad
+ \lim_{\epsilon\downarrow0}\frac{\Delta}{r}
+ =\operatorname{Tr}P\Phi_Q(P)=c_Q.
+ \tag{703.10}
+$$
+For $Q_\tau=\operatorname{diag}(1-\tau,\tau)$, $m_{Q_\tau}\to0$ as
+$\tau\downarrow0$. First approximate the derivative at each fixed
+$\tau$, then choose a diagonal sequence of sufficiently small
+$\epsilon$; it gives $r/\Delta\to2$. No uniform spectral floor is used.
+
