@@ -1,0 +1,78 @@
+**Rescaled matching phase.** Fix $t$ temporarily and suppress it. The
+implicit equation
+
+$$
+ \partial_wL_a(w,v_h(w);h)=\partial_wL_c(t,w;h)
+ \tag{46.4}
+$$
+
+has a solution on a fixed complex neighborhood of $u_0$, since its
+$v$ derivative at $(u_0,u_0)$ is $d_a>0$. It satisfies
+$v_h(u_0)=u_0$ and $v_h'(u_0)=\alpha$. At $h=0$ it is identically
+$v_0(w)=t$, by the symmetry $L_a(w,t;0)=L_c(t,w;0)$.
+Consequently $q_h(U)=(v_h(u_0+U)-u_0)/h$ extends analytically across
+zero, has $q_h(0)=0$ and derivative $q_h'(0)=\beta$. The uniform
+inverse function theorem and (46.3) give a fixed disc and analytic maps
+
+$$
+ u_h(X)=u_0+q_h^{-1}(X),\qquad v_h(u_h(X))=u_0+hX.
+ \tag{46.5}
+$$
+
+Their needed derivatives are uniformly bounded, including at $h=0$.
+A fixed real $X$ interval maps to an alternative $u$ arc of fixed
+positive radius. The synthesis variable $v=u_0+hY$ instead lies on an
+$h$-sized arc. These are two different coordinates.
+
+Let $c_h(w)=L_c(t,w;h)-L_c(t,u_0;h)$ and set
+
+$$
+ \begin{aligned}
+ \widehat j_h(Y)
+ &=\frac{L_a(u_h(Y),u_0+hY;h)-c_h(u_h(Y))}{h},\\
+ \phi_h(X,Y)
+ &=\frac{L_a(u_h(X),u_0+hY;h)-c_h(u_h(X))}{h}
+       -\widehat j_h(Y).
+ \end{aligned}
+ \tag{46.6}
+$$
+
+The numerators vanish identically at $h=0$, so division by $h$ is
+holomorphic on fixed polydiscs. Differentiating the matching equation
+gives exact identities
+
+$$
+ \begin{gathered}
+ \phi_h(X,X)=\partial_Y\phi_h(X,X)=0,\qquad
+ \widehat j_h(0)=\widehat j_h'(0)=0,\\
+ \widehat j_h''(0)=d_c/\beta,\qquad
+ \partial_Y^2\phi_h(0,0)=-d_a/\beta.
+ \end{gathered}
+ \tag{46.7}
+$$
+
+For clarity, $\widehat j_h'(Y)=\partial_vL_a(u_h(Y),u_0+hY;h)$.
+At zero its next derivative is $d_a/\beta-hd_a=d_c/\beta$;
+the phase derivative is $-hd_a-d_c/\beta=-d_a/\beta$.
+The cancellations use $\alpha=h\beta=1-d_c/d_a$. Thus (46.7)
+remains nondegenerate at $h=0$; it is not a quadratic approximation.
+On smaller fixed polydiscs one can write
+
+$$
+ \begin{gathered}
+ \phi_h(X,Y)=-(Y-X)^2H_h(X,Y)=-\zeta_h(X,Y)^2,\\
+ \zeta_h=(Y-X)\sqrt{H_h},\qquad
+ \partial_Y\phi_h=(Y-X)k_h(X,Y),\\
+ |k_h|\ge c>0,\qquad \partial_Y\zeta_h\ge c>0
+       \quad\text{on real arguments},\qquad
+ \widehat j_h(Y)\ge cY^2\quad(|Y|\le d).
+ \end{gathered}
+ \tag{46.8}
+$$
+
+The square-root branch of $H_h$ is positive on the real diagonal.
+Choose an ambient polydisc containing $|X|\le3d$, $|Y|\le2d$;
+all choices are uniform in $t$, orientations and $0\le h\le h_0$.
+For real $|X|\le d/2$, both $|\zeta_h(X,\pm d)|$ are bounded below
+by a positive constant. The effective large parameter is $\tau=hT$.
+

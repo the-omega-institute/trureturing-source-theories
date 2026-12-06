@@ -1,0 +1,56 @@
+**Geometry and curvature.** For physical angles on one orientation write
+$L_c(t,u;h)=\log\rho(G(M_0(t),M_h(u)))$ and
+$L_a(u,v;h)=\log\rho(G(M_h(u),M_h(v)))$. They extend holomorphically
+to common complex neighborhoods of the real angle tori and $h=0$.
+The positive square-root entry branches extend there; the simple Perron
+root and its logarithm stay isolated on a smaller common neighborhood.
+Compactness supplies a uniform gap for the remaining transfer spectrum.
+
+At $h=0$, $L_c(t,u;0)\le0$, with equality only at $u=t$ in the same
+physical orientation. Indeed equality in stochastic affinity requires
+identical transition matrices. The physical angular orbit is injective
+and its tangent is nonzero. At the diagonal the second angular derivative
+is minus one quarter of the stationary Fisher quadratic of that tangent,
+so it is strictly negative, uniformly in $t$. The opposite orientations
+have distinct nonzero skew parts and a fixed negative maximum. A compact
+gap away from a fixed diagonal arc and the uniform analytic implicit
+function theorem therefore give, for small $h\ge0$, a unique global
+maximizing angle $u_0(t,h)$ in the matching orientation, analytic in
+local coordinates, with $u_0(t,0)=t$ and $u_0-t=O(h)$. Strict concavity
+on a smaller arc and the compact gap on its complement exclude further
+maxima uniformly. The same construction applies to the other null
+orientation.
+
+Put $d_c=-\partial_u^2L_c(t,u_0;h)$ and
+$d_a=-\partial_v^2L_a(u_0,u_0;h)$. The estimates used here from
+(15.5)–(15.6), with $p=r/2$ and $w=p(1+h)$, are
+
+$$
+ \begin{gathered}
+ d_c\ge pw/5,\qquad d_a-d_c\ge(2/5)pwh,\\
+ (47/100)w^2\le d_a\le(53/100)w^2.
+ \end{gathered}
+ \tag{46.2}
+$$
+
+They apply at every fixed-null maximizing angle, rather than just a
+maximizing pair over both frames. To check the required hypothesis,
+that angle costs no more than its common-frame trial. The two sides of
+(15.5) then imply
+$\|M_0(t)-M_h(u_0)\|_F^2\le(b^2/a^3)r^2h^2<(6rh/5)^2$.
+This is precisely the distance condition in (15.6). The bounds on $d_a$
+are the self-diagonal estimate in its proof. Thus, for
+$\alpha=1-d_c/d_a$, the quotient $\beta(t,h)=\alpha/h$ has a removable
+analytic singularity at zero, because $d_c(t,0)=d_a(t,0)$. After shrinking
+$h_0\le1$,
+
+$$
+ 20/53\le\beta(t,h)\le C,\qquad 0\le h\le h_0.
+ \tag{46.3}
+$$
+
+The lower bound follows from
+$\beta\ge40/[53(1+h)]$; the upper bound follows from analytic division
+and compactness. This supplies the uniform control missing from an
+unspecified fixed-$h$ constant $c_h$.
+

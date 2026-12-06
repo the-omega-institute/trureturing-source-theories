@@ -1,0 +1,122 @@
+## 47. The original spectra, full energy and Haar POVM
+
+In the actual probability label spaces let $U_z,V_z$ be null and
+alternative synthesis maps and $V_z^H$ alternative Haar synthesis.
+Equation (46.15) factors the cross operator as
+$C_z=X_zV_z+R_z$, where $X_z=D_z(V_z^H)^*$. The Haar sector mass is
+at most one, so $\|X_z\|_{\rm HS}\le\|D_z\|_{\rm HS}$.
+Pointwise uniform estimates give Hilbert–Schmidt bounds for arbitrary
+probability label measures, including atoms and supply-dependent
+singular measures. In positive singular bases the reconstructed entries
+carry $\sqrt{\mu_j}$. The original floor therefore costs at most
+
+$$
+ \frac{q^2\mu_j}{(\lambda_i+\mu_j+q)^2}\le q/4.
+ \tag{47.1}
+$$
+
+For a Haar alternative the factorization is $C_z=D_zJ_z+R_z$ on
+that label space, so the entries instead carry $\mu_j$, and
+$q^2\mu_j^2/(\lambda_i+\mu_j+q)^2\le q^2$.
+A dominating alternative measure uses $D_z(dH_h/d\pi_1)$ and its
+squared norm increases by at most $\kappa^{-1}$. The floor contracts
+the remainder in every case. Apply the Hilbert–Schmidt triangle
+inequality, square and sum over $9^B$ true tuples. Absorbing that
+exponential count into $CB$ proves (46.1), with a uniform
+$\gamma>0$. For the cumulative cutoff $\mu_j\le q$, use instead
+$\mu_j\le q$ or $\mu_j^2\le q^2$ before summing. No compressed or
+separately normalized spectrum enters the argument.
+
+To compare the remainder to the pair cost, (15.5) at a common-frame
+trial gives, for $0<h\le1$,
+
+$$
+ 0<E(h)\le\frac{2d_0h^2}{1-d_0h^2}\le C_Eh^2,
+ \qquad d_0=\frac{79}{3110400},\quad C_E=\frac{158}{3110321}.
+ \tag{47.2}
+$$
+
+Strict positivity follows from compact disjointness of the two matrix
+classes. Choose $h_* =\min\{h_0,\gamma/(4C_E)\}>0$.
+For every fixed $0<h<h_*$, $\gamma h\ge4E(h)$. At
+$q=e^{-sT}$, $0\le s\le E(h)$, the remainder in (46.1) is at most
+$q$ in the arbitrary-prior case and at most $q^2$ in the Haar case.
+For every $B=o(T)$ the condition $B\le\beta_0hT$ eventually holds
+at that fixed $h$. The prefactor is
+$\exp[O_h(B+\log(T+1))]$, uniformly in priors and $s$.
+This proves (45.3) and the Haar upper bound throughout the original
+closed band. It uses a fixed $h$ chosen before $T$ grows.
+
+For the matching Haar lower bound, take arcs of radius $(T+1)^{-1}$
+about an attaining physical pair in their attaining orientations.
+They have joint Haar mass at least $c_h(T+1)^{-2}$. Positivity,
+the uniform real Lipschitz bound for the Perron log and the normalized
+transfer lower bound in even one true tuple give
+
+$$
+ \operatorname{Tr}(A\mathsf B)
+       \ge e^{-ET-O_h(B+\log(T+1))}.
+ \tag{47.3}
+$$
+
+As $x_{zij}+q\le3$ for $q\le1$, one has
+$F(q)\ge q^2\operatorname{Tr}(A\mathsf B)/9$. This proves the
+first equality in (45.4), including $s=0$ and $s=E$.
+
+For the full energy, the rank of either original sector mixture is
+at most $\binom{T+8}{8}$: amplitudes in that tuple depend on the legal
+path through its nine aggregate directed-edge counts. Put
+$D_T=9^B\binom{T+8}{8}$. The weight bound
+$\lambda_i\mu_j/(\lambda_i+\mu_j+q)^2\le1/4$ and Bessel imply
+$F(q)\le D_Tq^2/4$. Integrating it on $0<q<q_0=e^{-ET}$ costs
+$D_Te^{-ET}/4$. On $q_0\le q\le1$ use (46.1) with $m=1$,
+which is available for every prior pair. Its integral is bounded by
+
+$$
+ \frac{C(T+1)}h e^{-ET+CB}
+       \left[ET+e^{-(\gamma h-E)T}\right].
+ \tag{47.4}
+$$
+
+Above one, use the original physical Perron-power bound
+$F(q)\le\operatorname{Tr}(A\mathsf B)\le4^{-B}e^{-ET}$.
+Together these prove
+$K_{\mathcal S}\le e^{-ET+O_h(B+\log(T+1))}$ for all priors.
+For both Haar priors $x_{zij}\le2$, so (47.3) gives
+$K\ge\operatorname{Tr}(A\mathsf B)/2$, proving its matching rate.
+
+The actual binary effects are, on the joint physical support,
+
+$$
+ (A+\mathsf B)^{-1/2}A(A+\mathsf B)^{-1/2},\qquad
+ (A+\mathsf B)^{-1/2}\mathsf B(A+\mathsf B)^{-1/2}.
+ \tag{47.5}
+$$
+
+Complete the first by the orthogonal-complement projector. They are real,
+positive and sum to the identity. Proposition 14.1's grouped-square-root
+argument gives equal-weight Bayes error at most $4K$. To recall the
+constant, with $W=[U,V]$, $H=W^*W$ and
+$D=\operatorname{diag}(U^*U,V^*V)$ on their finite positive supports,
+the squared derivative norm of $\sqrt{(1-t)D+tH}$ is at most
+$2K/(1-t)$. Integration gives
+$\|\sqrt H-\sqrt D\|_{\rm HS}^2\le8K$. The two off-diagonal blocks
+contribute equally, and one has squared norm equal to this POVM's
+Bayes error, giving $4K$.
+
+Conversely, for any binary null effect $P_0$, split
+$\langle a_i,b_j\rangle$ through $P_0$ and $I-P_0$.
+Weighted Cauchy–Schwarz bounds each contribution to $K$ by
+$\mu_j|\langle a_i,P_0b_j\rangle|^2+
+ \lambda_i|\langle a_i,(I-P_0)b_j\rangle|^2$.
+Bessel and $P_0^2\le P_0$, $(I-P_0)^2\le I-P_0$ give
+$K\le\operatorname{Tr}(\mathsf BP_0)+\operatorname{Tr}(A(I-P_0))$.
+Every binary test therefore has Haar Bayes error at least $K/2$.
+For the two physical Haar mixtures the linear Loewner comparison in
+§14 bounds the worst conditional error of (47.5) by
+$C_h(T+1)K$. That comparison applies to the actual supplied amplitude
+curve with its true block factors; no retained-spectrum trace is dropped.
+These upper and lower bounds prove the minimax equality in (45.4).
+The analytic synthesis integral is a proof device, not a measurement or
+a change of physical supply.
+

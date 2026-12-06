@@ -1,0 +1,23 @@
+## 46. A reconstruction with a uniform remainder proportional to hT
+
+The new point is a uniform refinement of §15's reconstruction. There
+exist $C,\gamma,\beta_0,h_0>0$, independent of $h$, such that for
+$0<h\le h_0$, $B\le\beta_0hT$ and all $q>0$,
+
+$$
+ F_{\mathcal S}(q)\le\frac{C(T+1)}h e^{-ET+CB}
+       \bigl(q^m+e^{-\gamma hT}\bigr),
+ \qquad
+ m=\begin{cases}1&\text{arbitrary priors},\\
+                 2&\text{physical Haar alternative}.
+   \end{cases}
+ \tag{46.1}
+$$
+
+A fixed domination $\pi_1\ge\kappa H_h$ gives $m=2$ with an additional
+factor depending on $\kappa^{-1}$. This is domination as measures;
+full support alone is insufficient. The same two powers hold for the
+unregularized cumulative cross energy with cutoff $\mu_j\le q$, hence
+also for $x_{zij}\le q$. Proofs of the reconstruction and its spectral
+use follow, including the uniformity at $h=0$.
+

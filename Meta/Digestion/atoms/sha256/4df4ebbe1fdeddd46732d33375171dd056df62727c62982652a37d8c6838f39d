@@ -1,0 +1,41 @@
+**Theorem 45.1 (Existential interval of fixed contrasts).** There is
+$h_*>0$ such that for every fixed $0<h<h_*$ and every deterministic
+sequence with $B=o(T)$, uniformly in both allowed priors and in
+$0\le s\le E_{\rm pair}(h)$,
+
+$$
+ F_{\mathcal S}(e^{-sT})
+ \le \exp[-(E_{\rm pair}(h)+s)T+O_h(B+\log(T+1))].
+ \tag{45.3}
+$$
+
+If the alternative prior is physical Haar, the stronger upper exponent
+$E_{\rm pair}(h)+2s$ holds on the same interval, with any null prior.
+For both physical Haar priors, with equal weights on the two orientations,
+
+$$
+ \begin{aligned}
+ \log F_{\mathcal S}(e^{-sT})
+     &=-(E_{\rm pair}(h)+2s)T+O_h(B+\log(T+1)),
+                          &&0\le s\le E_{\rm pair}(h),\\
+ K_{\mathcal S}&=\exp[-E_{\rm pair}(h)T+O_h(B+\log(T+1))],\\
+ \lim_{T\to\infty}-T^{-1}\log R_{\rm minimax}(\mathcal S)
+     &=E_{\rm pair}(h).
+ \end{aligned}
+ \tag{45.4}
+$$
+
+The grouped real square-root binary POVM of Proposition 14.1, formed from
+the two physical Haar mixtures on the original supplied edges, attains
+the last exponent. The energy upper bound at that exponent also holds
+for every pair of allowed priors. The minimax assertion is for the full
+physical families; it is not a claim of an exact Bayes exponent for every
+singular prior pair.
+
+This resolves the original lower/intermediate band for a nonempty
+neighborhood of **fixed** positive contrasts. No numerical value of
+$h_*$ is supplied. No arbitrarily prescribed larger contrast, the
+symmetric endpoint $h=1$, positive-density segmentation, or all-contrast
+minimax equality is resolved by this theorem. In particular $h$ is never
+replaced by a sequence $h_T$.
+

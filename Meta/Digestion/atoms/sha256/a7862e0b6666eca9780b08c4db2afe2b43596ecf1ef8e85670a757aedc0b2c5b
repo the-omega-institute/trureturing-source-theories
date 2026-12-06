@@ -1,0 +1,133 @@
+**Uniform amplitudes and analytic reconstruction.** The normalized powers
+$G^\ell/\rho(G)^\ell$ have holomorphic entries with uniformly bounded
+modulus, reciprocal and logarithmic first derivatives, for all
+$\ell\ge1$ and $h$ near zero. To justify this uniformly, the Perron
+projector has positive entries on the compact real family and remains
+nonvanishing on a smaller complex neighborhood. A spectral contour
+bounds the remaining normalized powers geometrically. The finitely many
+shorter powers stay nonzero after another common shrinking, by their
+positive real entries. Cauchy's estimates give the derivative bounds.
+Thus, with $J_z(u,v)$ the actual alternative-to-alternative kernel, put
+
+$$
+ \begin{aligned}
+ b_z(X)&=e^{-TL_c(t,u_h(X);h)}C_z(t,u_h(X)),\\
+ a_z(X,Y)&=e^{-TL_a(u_h(X),u_0+hY;h)}J_z(u_h(X),u_0+hY).
+ \end{aligned}
+$$
+
+They satisfy $|a_z|+|a_z^{-1}|+|b_z|\le Ce^{CB}$ and
+$|\partial_Ya_z/a_z|\le CB$ on the fixed domains. The $Y$ chain
+rule contributes a factor $h$, which can be discarded for $h\le1$;
+there is no $T/h$ derivative loss. Only true blocks contribute to $B$.
+
+On $I=[-d,d]$ define
+
+$$
+ \begin{aligned}
+ f_0(X,Y)&=\sqrt{\tau/\pi}\,b_z(X)\partial_Y\zeta_h(X,Y)/a_z(X,Y),\\
+ Q_f(X,Y)&=\frac{f(X,Y)-f(Y,Y)}{\partial_Y\phi_h(X,Y)},\qquad
+ \mathcal Rf=\partial_YQ_f+(\partial_Ya_z/a_z)Q_f.
+ \end{aligned}
+ \tag{46.9}
+$$
+
+The quotient extends holomorphically across $X=Y$. In supremum norms
+on $|X|\le3d$, $|Y|\le\rho$, for $3d/2\le\rho'<\rho\le2d$,
+
+$$
+ \|\mathcal Rf\|_{\rho'}
+    \le C\bigl((\rho-\rho')^{-1}+B\bigr)\|f\|_\rho.
+ \tag{46.10}
+$$
+
+Indeed $X-Y$ stays away from zero on $|X|=3d$, $|Y|\le2d$.
+Division there costs a fixed constant; the maximum principle in $X$
+extends the quotient bound throughout the disc. One Cauchy estimate in
+$Y$ gives the displayed loss. This argument also controls the diagonal
+$f(Y,Y)$ since its $X$ argument remains inside $|X|\le2d$.
+
+The real Gaussian substitution $Z=\zeta_h(X,Y)$ gives, uniformly on
+$|X|\le d/2$,
+
+$$
+ \int_I e^{\tau\phi_h}a_zf_0\,dY
+     =b_z(X)+O(\sqrt\tau e^{CB-\delta_0\tau}).
+ \tag{46.11}
+$$
+
+The two omitted Gaussian tails start a fixed distance from zero.
+For any holomorphic $f$, exact integration by parts gives
+
+$$
+ \begin{aligned}
+ \int_I e^{\tau\phi_h}a_zf\,dY
+ &=\int_I e^{\tau\phi_h}a_z f(Y,Y)\,dY
+   +\tau^{-1}[e^{\tau\phi_h}a_zQ_f]_{-d}^{d}\\
+ &\quad-\tau^{-1}\int_Ie^{\tau\phi_h}a_z\mathcal Rf\,dY.
+ \end{aligned}
+ \tag{46.12}
+$$
+
+Choose small positive $\epsilon,\beta_0$, independent of $h$, with
+$\beta_0\le\epsilon/4$ and $C'(\epsilon+\beta_0)\le1/2$, where
+$C'$ includes the fixed radius loss in (46.10). If $B\le\beta_0\tau$,
+$n=\lfloor\epsilon\tau\rfloor\ge1$ because $B\ge1$. Equal radius
+decrements totaling $d/2$ yield
+
+$$
+ \|(-1/\tau)^k\mathcal R^kf_0\|_{3d/2}
+       \le2^{-k}C\sqrt\tau e^{CB},\qquad 0\le k\le n.
+ \tag{46.13}
+$$
+
+Set $d_z(t,Y)=\sum_{k=0}^{n-1}(-1/\tau)^k(\mathcal R^kf_0)(Y,Y)$.
+Iteration of (46.12) gives
+
+$$
+ \begin{aligned}
+ |d_z(t,Y)|&\le C\sqrt\tau e^{CB},\\
+ \int_I e^{\tau\phi_h}a_zd_z(t,Y)\,dY
+   &=b_z(X)+O(\sqrt\tau e^{CB-\delta\tau}).
+ \end{aligned}
+ \tag{46.14}
+$$
+
+Here the last integral has the factor $2^{-n}$, and the boundary terms
+form a geometric sum times a fixed-distance exponential from (46.8).
+The constants are uniform at $h=0$ in the rescaled coordinates.
+
+Multiplying by $e^{TL_c(t,u_h(X);h)}$ reconstructs $C_z$ on the central
+$u$ arc by integrating the actual $J_z$ against
+$e^{TL_c(t,u_0;h)}e^{-\tau\widehat j_h(Y)}d_z(t,Y)\,dY$ at
+$v=u_0+hY$. Conversion to physical Haar probability costs $C/h$.
+Extend this coefficient by zero off its $h$-sized arc and off its
+orientation. It is real and measurable in all labels.
+
+For completeness this gives a simultaneous reconstruction on both full
+alternative circles. Outside the central $u$ arc, $u$ stays a fixed
+positive distance from $u_0$. The direct cross kernel loses a fixed
+transfer exponent relative to its maximum, by the compact gap above.
+After decreasing $h_0$, all synthesis points $v=u_0+hY$ stay within
+half that distance of $u_0$, so $L_a(u,v;h)$ is bounded above by a fixed
+negative constant there. Also $\widehat j_h\ge0$. Opposite orientations
+have a fixed negative transfer exponent for both kernels. These fixed
+losses dominate a fixed multiple of $hT$ after another shrinking of
+$h_0$. On the central arc use (46.14). Since
+$L_c(t,u_0;h)\le-E/2$, the global identity is
+
+$$
+ \begin{aligned}
+ C_z(t,u)&=\int D_z(t,v)J_z(v,u)\,dH_h(v)+R_z(t,u),\\
+ |D_z(t,v)|&\le C\sqrt{T/h}\,e^{-ET/2+CB},\\
+ |R_z(t,u)|&\le C\sqrt{T/h}\,e^{-ET/2+CB-\delta hT}.
+ \end{aligned}
+ \tag{46.15}
+$$
+
+All constants here are uniform for $0<h\le h_0$. Haar is only the
+auxiliary synthesis measure in this kernel identity. Neither statistical
+prior has been changed. The fixed central arc, the $h$-sized synthesis
+arc and the parameter $hT$ account explicitly for the degeneration of
+the original coordinates.
+
