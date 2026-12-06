@@ -1,0 +1,49 @@
+## 59. Stabilization away from the symmetric endpoint
+
+Let η=1-h and pair N_h=M(W,h) with N₁=M(W,1) at its same frame.
+The entry band and |v_i u_j|≤2/3 imply
+
+    |N_h-N₁|≤2rη/3, |log N_h-log N₁|≤2rη/a.         (59.1)
+
+Each good triple probability changes by a factor between
+exp(-6rη/a) and exp(6rη/a); the triangle outcome is the square of a
+positive sum of amplitudes, so it has no cancellation. The cyclic skew
+of N_h has magnitude c_h=rη/(2√3). Telescoping its three square roots,
+using each entry in [a/3,b/3], gives
+|√F_+-√F_-|≤3(b/3)c_h/√(a/3). Therefore
+
+    d_Nh≤D̄η², d_M≤D̄, D̄=b²r²/(8a).                (59.2)
+
+Separate the new click term from the good outcomes in (57.4). Entrywise,
+
+    Q_θ(M,N_h)≤exp(cη)Q_θ(M,N₁)+D̄η^(19/20)I,
+    c=(1-θ)6r/a.                                    (59.3)
+
+At the endpoint, removing at most the two original triangle terms gives
+ρ(Q_θ)≥a³-2(b/3)³>3/4. Apply Perron monotonicity to (59.3), divide by
+this lower bound and use log(1+x)≤x:
+
+    -(1/3)logρ(Q_θ(M,N_h))
+      ≥-(1/3)logρ(Q_θ(M,N₁))-(c/3)η-(4D̄/9)η^(19/20).
+                                                               (59.4)
+
+For every tilt, (59.1) also gives multiplicative entrywise bounds on
+G_t. Taking Perron roots, tilt maxima and pair minima proves
+
+    |C_E(h)-C_E(1)|≤2rη/a.                            (59.5)
+
+The frame correspondence is surjective even though the two alternative
+orientation labels coalesce at h=1. Thus no physical alternatives are
+lost when comparing the two minima. For 0≤η≤10^(-7),
+η^(19/20)≤10^(-6), and exact rational arithmetic gives
+
+    (c/3+2r/a)10^(-7)+(4D̄/9)10^(-6)<10^(-8).        (59.6)
+
+Combining (58.11) and (59.4)–(59.6) gives
+C_rec(h)≥C_E(h)+3/100000000. Equations (57.6)–(57.7) now prove
+(57.2), with loss O_h(B+log(T+1)), for every deterministic B=o(T)
+supply. This does not assert subexponential loss for positive-density
+segmentation; the exact transfer (57.6) is the finite statement there.
+The η^(19/20) term is retained: continuity of exact support projections
+or an endpoint Lipschitz estimate is neither used nor claimed.
+
