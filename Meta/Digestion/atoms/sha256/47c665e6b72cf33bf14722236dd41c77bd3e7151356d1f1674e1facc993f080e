@@ -1,0 +1,15 @@
+## 392. Opening the vacuum on an entire complex orbit
+
+Fix the original signed cubic functional at Gibbs root odds $(2,16)$,
+with the normalization in (389.2). Order the physical occupations
+$00,01,10,11$. Thus $J_w=E_{02}+E_{13}$ and $J_c=E_{01}-E_{23}$,
+and the Gibbs density is
+$D=\operatorname{diag}(1,4096,8,32768)/36873$.
+For $0\le a\le2$ and $U\in U(3)$ set
+$$
+A=U\operatorname{diag}(a,16,2)U^*,\qquad
+Y=A\oplus[32],\qquad T=a^3+36872,\qquad \rho=Y^3/T .
+$$
+Use $\rho_0=\operatorname{diag}(a^3,4096,8,32768)/T$ for the
+diagonal member and $d(U)=3-\sum_{i=0}^2|U_{ii}|^2$.
+

@@ -628,3 +628,224 @@ cubic exponent, and no-vacuum subspace specify this result.
 [Wu, arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/abs/2610.33686v1)
 
 ## 追加锚（本行以下为增补区）
+
+## 392. Opening the vacuum on an entire complex orbit
+
+Fix the original signed cubic functional at Gibbs root odds $(2,16)$,
+with the normalization in (389.2). Order the physical occupations
+$00,01,10,11$. Thus $J_w=E_{02}+E_{13}$ and $J_c=E_{01}-E_{23}$,
+and the Gibbs density is
+$D=\operatorname{diag}(1,4096,8,32768)/36873$.
+For $0\le a\le2$ and $U\in U(3)$ set
+$$
+A=U\operatorname{diag}(a,16,2)U^*,\qquad
+Y=A\oplus[32],\qquad T=a^3+36872,\qquad \rho=Y^3/T .
+$$
+Use $\rho_0=\operatorname{diag}(a^3,4096,8,32768)/T$ for the
+diagonal member and $d(U)=3-\sum_{i=0}^2|U_{ii}|^2$.
+
+**Theorem 392.1 (A quantitative full-rank orientation bound).**
+For every such parameter and complex frame, the actual deficit satisfies
+$$
+ T[\Delta(\rho)-\Delta(\rho_0)]
+ \ge\frac{15130223}{8947848}(2-a)d(U)\ge0,
+ \qquad
+ \Delta(\rho)\ge0 .
+\tag{392.1}
+$$
+Equality in $\Delta(\rho)\ge0$ holds exactly at $\rho=D$. At $a=1$,
+$$
+ \Delta(\rho)\ge\frac{14119551}{5113056\cdot36873}\,d(U).
+\tag{392.2}
+$$
+Every member with $a>0$ has full rank. The orbit allows all three
+complex coherences in the $00,01,10$ block.
+
+## 393. Isospectral cancellation and the orientation polynomial
+
+**Lemma 393.1 (Exact CAR moment reduction).** Let
+$b_i=A_{ii}$, $c_i=(A^2)_{ii}$ and $m_i=(A^3)_{ii}$ for $i=0,1,2$,
+and put $W=m_0+m_1$, $Q=m_0+m_2$. The unnormalized mode energies are
+$$
+\begin{aligned}
+ T E_w(\rho)
+ &=\frac14\bigl[T+7W-4(c_0 b_2+32c_1)-2(b_0c_2+1024 b_1)\bigr],\\
+ T E_c(\rho)
+ &=\frac9{16388}\bigl[T+4095Q-256(c_0b_1+32 c_2)
+                          -16(b_0c_1+1024 b_2)\bigr].
+\end{aligned}
+\tag{393.1}
+$$
+Write $F(U,a)=T[E_w(\rho)+E_c(\rho)]
+-(765/1456)W-(765/364)Q$. Then
+$$
+ T[\Delta(\rho)-\Delta(\rho_0)]=F(U,a)-F(I,a).
+\tag{393.2}
+$$
+
+Proof. In the literal signed formula the two directed mixed terms
+of mode $t$ are
+$\operatorname{Tr}(Y^2 JYJ^*)$ and
+$\operatorname{Tr}(YJY^2J^*)$, with coefficients
+$-t^2$ and $-t$. Every cross term between the two matrix units of
+either jump contains an entry joining the scalar $11$ block to
+the other block, so it vanishes. The two occupation moments and
+the diagonal mixed terms give (393.1). For example, the cold
+mixed terms are $c_0b_1+32c_2$ and $b_0c_1+1024b_2$.
+The states are isospectral and
+$$
+ \operatorname{Tr}(Y^3\log D)
+   =(15T-3W-12Q)\log2-T\log36873 .
+$$
+In the difference of full relative entropies only these field
+pairings remain. At $\alpha=255/(1456\log2)$ they give (393.2).
+
+**Lemma 393.2 (Exact quadratic on the permutation simplex).** Let
+$P_{ij}=|U_{ij}|^2$ and let $r=(a,16,2)$. Then
+$b_i=\sum_jP_{ij}r_j$, $c_i=\sum_jP_{ij}r_j^2$ and
+$m_i=\sum_jP_{ij}r_j^3$. Write
+$P=\sum_{j=0}^5 z_j\Pi_j$ by the finite Birkhoff theorem, in
+lexicographic order of the permutations assigning root indices
+to rows. Over the whole simplex, (393.2) equals
+$$
+ \sum_i C_{ii}(a)z_i^2+2\sum_{i<j} C_{ij}(a)z_i z_j,
+\tag{393.3}
+$$
+where each $C_{ij}$ has degree at most three in $a$.
+
+Proof. The moments follow from functional calculus, including at
+repeated roots. For the Birkhoff decomposition, Hall's inequality
+for positive entries follows from the unit row and column sums.
+Subtract the smallest entry of a positive perfect matching and
+renormalize. This removes a positive entry at each step before
+termination. Insert the moment formulas into (393.1). The only
+products are first by second moments and all other terms are
+affine in $z$. Homogenize using $\sum_j z_j=1$. For an explicit
+coefficient formula, write $\mathcal Q(P)=F(P,a)-F(I,a)$ with
+$F$ evaluated by moments as in Lemma 393.1. Then
+$$
+ C_{ii}=\mathcal Q(\Pi_i),\qquad
+ C_{ij}=2\mathcal Q((\Pi_i+\Pi_j)/2)
+         -[\mathcal Q(\Pi_i)+\mathcal Q(\Pi_j)]/2 \quad(i<j).
+\tag{393.4}
+$$
+
+## 394. Exact certificate and equality
+
+**Proposition 394.1 (Bernstein bounds on the twenty orientation terms).**
+The exceptional entries of (393.4) are
+$$
+\begin{aligned}
+ C_{00}&=0,\\
+ C_{05}&=(2-a)(16252799a^2+22063166a+60520892)/11930464,\\
+ C_{55}&=(2-a)(7304951a^2+22063166a+96312284)/5965232 .
+\end{aligned}
+$$
+For the other eighteen, the minimum of the four degree-three
+Bernstein coefficients in $a/2$ is given below. Each listed pair
+uses the same value.
+$$
+\begin{array}{c|l}
+\text{minimum}&(i,j)\\ \hline
+987721545/213044 &(0,1),(0,4),(1,5),(4,5)\\
+391892286/53261 &(0,2),(0,3),(2,5),(3,5)\\
+987721545/106522 &(1,1),(1,4),(4,4)\\
+120453753/12532 &(1,2),(1,3),(2,4),(3,4)\\
+811853340/53261 &(2,2),(2,3),(3,3)
+\end{array}
+\tag{394.1}
+$$
+At $a=1$ the minimum of the twenty entries other than $C_{00}$
+equals $14119551/1704352$.
+
+Proof. These are rational substitutions of the six triples
+$(a,16,2),(a,2,16),(16,a,2),(16,2,a),(2,a,16),(2,16,a)$ in
+(393.1) and (393.4). For a power vector $(p_0,p_1,p_2,p_3)$ in
+$a$ the four coefficients, in increasing order, are
+$$
+ p_0,\quad p_0+\tfrac23 p_1,\quad
+ p_0+\tfrac43p_1+\tfrac43p_2,\quad
+ p_0+2p_1+4p_2+8p_3 .
+$$
+Expansion in the Bernstein basis reconstructs each polynomial.
+Evaluation of the same power vectors at one gives the stated
+minimum, attained by $C_{05}$. The exact replay verifies the
+polarization identities, all 84 coefficients and the backward
+reconstruction.
+
+Proof of Theorem 392.1. Put $k=15130223/2982616$. The exceptional
+factorizations and (394.1) give $C_{ij}\ge k(2-a)$ for
+$(i,j)\ne(0,0)$. The nonnegative Bernstein basis sums to
+one on $[0,1]$. Equation (393.3) is thus at least
+$k(2-a)(1-z_0^2)$, and $d(U)\le3(1-z_0)\le3(1-z_0^2)$.
+At $a=1$ use the stated minimum in place of $k(2-a)$ to
+obtain (392.2). Continuation III, Lemma 143.1, supplies the
+strict tensorized diagonal inequality for $\rho_0$, including
+boundary laws. Its coefficient exceeds $\alpha$, so the
+diagonal deficit is positive when $a\ne1$. At $a=1$,
+$d(U)=0$ implies $P=I$ and $\rho=D$. This proves equality and
+includes the endpoint $a=2$.
+
+## 395. A physical interior witness
+
+**Proposition 395.1 (A coherent opening in the residual spectral box).**
+For a real $x$ and a unit phase $h$, let $R_{ij}(x,h)$ act as the
+identity off coordinates $i,j$ and there use the matrix
+$$
+\begin{pmatrix}
+ (1-x^2)/(1+x^2)&-2x\overline h/(1+x^2)\\
+ 2xh/(1+x^2)&(1-x^2)/(1+x^2)
+\end{pmatrix}.
+$$
+The path $U(a)=R_{01}(a/200,1)R_{02}(a/4,1)R_{12}(a/200,i)$
+opens the vacuum from the no-vacuum state at $a=0$ and satisfies
+(392.1) on the entire interval. At $a=1$ the state is faithful
+with normalized ordered root ratios $(2,1,1/8,1/16)$. Its
+distance in full trace norm from every no-vacuum state exceeds
+$1654/10^7$, and a nonzero imaginary product of its three
+coherences prevents a real form by diagonal rephasing.
+
+Proof. At zero the rotations are identities. At $a=1$ the first
+and third rotations have cosine and sine
+$(39999/40001,400/40001)$ and the second has $(15/17,8/17)$.
+Direct Gaussian-rational multiplication gives
+$$
+ \rho_{00}=\frac{2256717812247260160737}{27282848434334156218176297},
+ \qquad
+ \Im(\rho_{01}\rho_{12}\rho_{20})
+ =-\frac{5697478670938880000000}{66540291317437980610800858523573}.
+$$
+The two-outcome vacuum measurement gives distance at least
+$2\rho_{00}>1654/10^7$. These ordered roots lie in the residual
+box of Continuation III, §136, with small-root ratio $1/2$.
+They lie below the lower slab endpoint of Continuation V, §365.
+Since $a=1$ is isospectral with $D$, the Gibbs field difference
+in (393.2) gives the exact entropy penalty of this witness.
+
+For every $a>0$, $X=D^{-1/6}\rho^{1/3}D^{-1/6}$ is a positive
+invertible observable. Proposition 389.1 gives
+$\mathcal D(X)=\Delta(\rho)$ for this normalization, with the
+unhalved original energy. Positive rescaling multiplies that
+deficit by the cube of the scale.
+
+## 396. Provenance of the full-rank vacuum extension
+
+The theorem uses the original family in arXiv:2610.33686v1 and the
+physical normalization of §§380 and 389. It joins the
+no-vacuum result of §391 along paths with $U(0)=I$ and proves
+an independent orbit comparison for the full-rank part.
+Its hypotheses retain the occupation eigenline $11$ and the
+specified root values. Unrestricted coherent full-rank
+positivity remains open.
+
+The Codex CLI derivation used Theory
+a4c448de386881d528d820b7f3c774fec2ceb82b, main
+09fc31286a7ac791a9777f02bca7f1c99af95abd and Mathlib
+56a005855ea17e0b0958f73ec801ae140b0a1679. The rational replay
+covers the coefficient table and the four Gaussian-rational
+matrix fixtures at $a=0,1/3,1,2$. The generated rational table
+has SHA-256 `cefcd87de541639dff919a3ebbd7e54ea14c7662c3ba5a8e4f6f81ac9742339e`.
+Run the replay with Python 3.12 to regenerate it using only the
+standard library. [Replay](../../wu-vacuum-orientation-20261207/replay.py) · [Certificate](../../wu-vacuum-orientation-20261207/certificate.json)
+
+## 追加锚（本行以下为增补区）

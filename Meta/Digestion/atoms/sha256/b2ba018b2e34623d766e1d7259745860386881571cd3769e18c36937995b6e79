@@ -1,0 +1,20 @@
+## 396. Provenance of the full-rank vacuum extension
+
+The theorem uses the original family in arXiv:2610.33686v1 and the
+physical normalization of §§380 and 389. It joins the
+no-vacuum result of §391 along paths with $U(0)=I$ and proves
+an independent orbit comparison for the full-rank part.
+Its hypotheses retain the occupation eigenline $11$ and the
+specified root values. Unrestricted coherent full-rank
+positivity remains open.
+
+The Codex CLI derivation used Theory
+a4c448de386881d528d820b7f3c774fec2ceb82b, main
+09fc31286a7ac791a9777f02bca7f1c99af95abd and Mathlib
+56a005855ea17e0b0958f73ec801ae140b0a1679. The rational replay
+covers the coefficient table and the four Gaussian-rational
+matrix fixtures at $a=0,1/3,1,2$. The generated rational table
+has SHA-256 `cefcd87de541639dff919a3ebbd7e54ea14c7662c3ba5a8e4f6f81ac9742339e`.
+Run the replay with Python 3.12 to regenerate it using only the
+standard library. [Replay](../../wu-vacuum-orientation-20261207/replay.py) · [Certificate](../../wu-vacuum-orientation-20261207/certificate.json)
+

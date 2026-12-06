@@ -1,0 +1,30 @@
+**Lemma 393.2 (Exact quadratic on the permutation simplex).** Let
+$P_{ij}=|U_{ij}|^2$ and let $r=(a,16,2)$. Then
+$b_i=\sum_jP_{ij}r_j$, $c_i=\sum_jP_{ij}r_j^2$ and
+$m_i=\sum_jP_{ij}r_j^3$. Write
+$P=\sum_{j=0}^5 z_j\Pi_j$ by the finite Birkhoff theorem, in
+lexicographic order of the permutations assigning root indices
+to rows. Over the whole simplex, (393.2) equals
+$$
+ \sum_i C_{ii}(a)z_i^2+2\sum_{i<j} C_{ij}(a)z_i z_j,
+\tag{393.3}
+$$
+where each $C_{ij}$ has degree at most three in $a$.
+
+Proof. The moments follow from functional calculus, including at
+repeated roots. For the Birkhoff decomposition, Hall's inequality
+for positive entries follows from the unit row and column sums.
+Subtract the smallest entry of a positive perfect matching and
+renormalize. This removes a positive entry at each step before
+termination. Insert the moment formulas into (393.1). The only
+products are first by second moments and all other terms are
+affine in $z$. Homogenize using $\sum_j z_j=1$. For an explicit
+coefficient formula, write $\mathcal Q(P)=F(P,a)-F(I,a)$ with
+$F$ evaluated by moments as in Lemma 393.1. Then
+$$
+ C_{ii}=\mathcal Q(\Pi_i),\qquad
+ C_{ij}=2\mathcal Q((\Pi_i+\Pi_j)/2)
+         -[\mathcal Q(\Pi_i)+\mathcal Q(\Pi_j)]/2 \quad(i<j).
+\tag{393.4}
+$$
+
