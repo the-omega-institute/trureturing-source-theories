@@ -1,0 +1,24 @@
+**Corollary 400.1 (Literal signed spectator energy).** Append finitely
+many Gibbs modes of root odds $t_j\in[1,16]$ to the two active modes
+of Theorem 397.1 or 399.1. On the physical product of the active
+density with these spectator Gibbs states, the original signed
+deficit is at least the active deficit.
+
+Proof. Order the spectator modes after the two active ones.
+The active energy and the relative entropy factor exactly
+and the common coefficient stays the same. Each spectator
+jump has active prefix parity
+$\Pi=\operatorname{diag}(1,-1,-1,1)$. The two active mixed
+traces are equal by cyclicity, and their value
+$k=\operatorname{Tr}(\rho^{2/3}\Pi\rho^{1/3}\Pi)$ lies in
+$[0,1]$ by positivity and Schatten Hölder. Any additional
+Gibbs prefix commutes with its parity and contributes one.
+For root odds $t$ the spectator occupations have weights
+$(1,t^3)/(1+t^3)$. Its two weighted mixed terms would sum
+to $2t^3/(1+t^3)$ without the prefix. With the prefix both
+terms acquire the factor $k$. Their original energy is
+$2g_t t^3(1-k)/(1+t^3)$ for $g_t=9/[4(1+t^3)]$, which is
+nonnegative. The added entropy relative to Gibbs is zero.
+The comparison returns to the original observables through
+the homogeneous identity (389.2).
+

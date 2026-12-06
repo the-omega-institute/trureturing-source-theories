@@ -1,0 +1,36 @@
+**Theorem 399.1 (A physical neighborhood with all four occupations coupled).**
+In Theorem 397.1 restrict $a\in[1/2,3/2]$ and $d_U\ge1/4$.
+For every $V\in U(4)$ with $\|V-I\|_{\infty}\le2/10^8$,
+the state $V\rho V^*$ satisfies $\Delta(V\rho V^*)>10^{-6}$.
+
+Proof. Write $\varepsilon=\|V-I\|_\infty$ and $M=321/10$.
+For $k=1,2,3$ telescoping the two factors of the conjugation
+gives $\|VY^kV^*-Y^k\|_\infty\le2\varepsilon M^k$.
+In a rank-two occupation, the cubic trace varies by at most
+$4\varepsilon M^3$. For each literal jump $J$ its squared
+Hilbert–Schmidt norm is two. Thus
+$|\operatorname{Tr}(BJCJ^*)|\le2\|B\|_\infty\|C\|_\infty$,
+and each directed mixed trace varies by at most
+$8\varepsilon M^3$. The intrinsic entropy and $T$ are
+constant on the orbit. The remaining Gibbs fields contribute
+at most $4(f_w+f_c)\varepsilon M^3$. Combining the bounds gives
+a deficit change at most $L\varepsilon$, with
+$$
+ L=\frac{[4(7g_w+4095g_c)+8(6g_w+272g_c)+4(f_w+f_c)]M^3}
+    {(319/10)^3+(159/10)^3+(19/10)^3}<40 .
+$$
+Here $c-a\ge2/5$ and $T\le18631039/500$. The bound (397.1)
+therefore gives $\Delta(\rho)\ge200/55893117$. Subtracting
+$80/10^8$ leaves a strict lower bound greater than $10^{-6}$.
+
+For a witness take the roots $(1,16,2,32)$ and the
+Gaussian-rational $U$ of Proposition 395.1 followed by
+$V=R_{03}(10^{-8},i)$ with its stated two-coordinate rotation
+formula. Exact replay verifies all six off-diagonal
+entries, a nonreal triangle product, and a nonzero cold
+energy change under replacing the negative CAR edge by
+a positive one. Its least eigenvalue is $1/36873$.
+As it is isospectral with Gibbs, the entire relative
+entropy penalty times $\alpha$ is the exact rational
+Gibbs-field difference.
+
