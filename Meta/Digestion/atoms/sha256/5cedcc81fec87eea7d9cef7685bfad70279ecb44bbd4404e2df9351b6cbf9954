@@ -1,0 +1,22 @@
+**Proposition 702.1 (Bounded upper log spectrum and weighted second moment).**
+Suppose $L\le B_0I$ along a sequence, for a fixed finite $B_0\ge0$, and put
+$v=\operatorname{Tr}\Theta L^2$. If $v=o(\Delta)$, then some $t\to\infty$
+satisfies $A\psi(t)=o(t\Delta)$, with $A$ uniformly bounded. Thus, with
+$a^2=o(\Delta)$ and the original local smallness, the sharp-score conclusion
+of Theorem 700.1 holds even if the negative log spectrum diverges.
+
+Proof. The integral Taylor remainder gives, for $x\le B_0$,
+$$
+ e^{tx}-1-tx=t^2x^2\int_0^1(1-s)e^{stx}\,ds
+ \le\tfrac12t^2e^{tB_0}x^2,
+ \qquad \psi(t)\le\tfrac12t^2e^{tB_0}v.
+ \tag{702.1}
+$$
+For $u=v/\Delta\to0$ with $u>0$, choose
+$t=1+\sqrt{\log(1/u)}/(1+B_0)$ once $u<1$. Then
+$te^{tB_0}u\to0$, proving the claim. If $v=0$, faithful $\Theta$ implies
+$L=0$, and $t$ may grow freely. Uniformly for product experiments, the
+same proof with $u_N=N\sup_i v_i\to0$, a common upper bound $B_0$, and
+bounded $A_i$ supplies the moment condition in (700.4). The independent
+condition $\sup_i a_i^2=o(N^{-1})$ is still required.
+

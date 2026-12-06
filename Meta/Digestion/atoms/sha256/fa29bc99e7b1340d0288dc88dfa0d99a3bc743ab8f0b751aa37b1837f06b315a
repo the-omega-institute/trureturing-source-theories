@@ -1,0 +1,25 @@
+**Proposition 701.2 (Square-root control alone does not transfer entropy).**
+Even under the pinched local hypotheses, $a^2=o(\Delta)$ need not imply
+$\Delta'/\Delta\to1$; the ratio can diverge.
+
+Proof. In the same construction, index the core by $m$ and take
+$n=\lceil e^{m^2}\rceil$ and $w=d_m/m$ for sufficiently large $m$.
+Then $a^2/\Delta=O(m^{-1})$. The two-valued spectrum of $G_n$ gives
+$$
+ \begin{aligned}
+ \Delta'&=(1-w)d_m+wD(G_n\Vert I_n/n),\\
+ D(G_n\Vert I_n/n)
+ &=\frac{n+1}{2n}\log(n+1)-\log2
+ \ge\tfrac12\log n-\log2.
+ \end{aligned}
+ \tag{701.3}
+$$
+Hence
+$$
+ \frac{\Delta'}{\Delta}
+ \ge1+\frac{\tfrac12m^2-\log2}{m(1-w)}\longrightarrow\infty.
+$$
+This is an obstruction to loss comparison with the pinched reference.
+The actual rare return is still exact. Neither construction supplies an
+above-six seed.
+

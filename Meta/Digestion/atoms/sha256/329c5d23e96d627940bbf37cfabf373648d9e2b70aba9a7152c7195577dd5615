@@ -1,0 +1,35 @@
+**Proposition 701.1 (Faithful sharp examples with divergent relative norm).**
+The window (700.2) includes faithful sharp examples for which
+$\|\sigma_0^{-1/2}(\sigma-\sigma_0)\sigma_0^{-1/2}\|\to\infty$.
+
+Proof. Take faithful primary tracial sharp examples from Theorem 689.2,
+with fixed retained $P$, positive true core loss $d_n\to0$, and full
+core return error $e_n$. Use the same $P,Q$ for core and rare components
+within each stage. Give the core weight $1-w$ and append $n$ one-dimensional
+environmental blocks of total weight $w$. On their sum let $u$ be flat and set
+$$
+ G_n=\tfrac12(I_n/n+|u\rangle\langle u|),\qquad F_n=\Pi G_n=I_n/n.
+$$
+Use rare source $wP\otimes G_n$ and actual reference $wQ\otimes G_n$.
+Their pinched pair has zero local perturbations, while the actual Petz map
+returns the rare source exactly. Direct-sum additivity gives
+$$
+ \Delta=(1-w)d_n,\qquad \|\rho-R\|_1=(1-w)e_n,\qquad
+ \|\sigma_0^{-1/2}(\sigma-\sigma_0)\sigma_0^{-1/2}\|
+ =\|nG_n-I_n\|=\frac{n-1}{2}.
+ \tag{701.1}
+$$
+The log displacement is zero on the core and $I_B\otimes\log(nG_n)$ on
+the rare part. For $g_t(x)=x^t-1-t\log x$ this gives the exact formula
+$$
+ \psi(t)=\frac wn\left[
+   g_t\left(\frac{n+1}{2}\right)+(n-1)g_t(1/2)\right],\qquad
+ a^2\le2c d_B\|P\|_\infty w.
+ \tag{701.2}
+$$
+Take $t=n$ and $w=d_n^2e^{-n^2}$ for $n\ge2$. The expression in brackets
+is at most $e^{O(n\log n)}$, so bounded $A$ gives
+$A\psi(t)=o(t\Delta)$ and $a^2=o(\Delta)$. The new squared score is
+$(1-w)e_n^2/d_n$, preserving the sharp core limit. All physical densities
+and the reference remain faithful.
+

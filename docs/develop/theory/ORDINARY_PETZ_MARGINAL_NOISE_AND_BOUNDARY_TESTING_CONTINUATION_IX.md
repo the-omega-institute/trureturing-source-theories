@@ -637,3 +637,314 @@ relative to their pinched reference. Arbitrary reference coherence and the
 general coefficient-six question remain open. [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 699. Weighted reference defects without a relative norm bound
+
+Keep the finite-dimensional setting and ordinary Petz convention of §§688–690.
+Let $T=\operatorname{Tr}_E$, let $\Pi$ be environmental block pinching for
+$E=\bigoplus_jE_j$, and set
+$$
+ \sigma_0=\Pi\sigma,\quad Q=T\sigma=T\sigma_0,\quad
+ P=T\rho,\quad \rho_0=\Pi\rho,\quad L=\log\sigma-\log\sigma_0,
+$$
+$$
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+ \Delta'=D(\rho\Vert\sigma_0)-D(P\Vert Q).
+$$
+The reference $\sigma$ is faithful; the source $\rho$ may be singular.
+The operational statements use the retained-qubit setting of §§689–690;
+the weighted lemmas below use $d_B=\dim B$.
+Assume the local hypotheses of Theorems 689.2 and 690.1 for
+$(\rho,\sigma_0)$: the final coefficient $F$ has normalized within-block
+contrast at most three, and relative source smallness is imposed on
+$\rho_0$ only. In their normalization, put
+$$
+ \Theta=P\otimes F,\qquad
+ \rho_0\le A\Theta,\qquad
+ A=1+\frac{3\varepsilon}{\lambda_{\min}(P)}.
+ \tag{699.1}
+$$
+In particular, $\rho_0$ is faithful and $A$ is uniform on compact faithful
+retained families. Write $n_j=\dim E_j$, $s_j=\operatorname{Tr}F_j$,
+$a_j=s_j/n_j$, and $c=3+\varepsilon$. The normalized reference bracket is
+$$
+ \sigma_{0,j}\le c a_j(Q\otimes I_{E_j}),\qquad
+ \sum_j n_ja_j=1.
+ \tag{699.2}
+$$
+All traces below are ordinary matrix traces, logarithms are natural, and
+$\|\cdot\|_1$ is the full trace norm. Put
+$R=\mathcal R_{\sigma,T}(P)$ and $R_0=\mathcal R_{\sigma_0,T}(P)$.
+
+**Lemma 699.1 (Weighted square-root corners).** Define, on $B\otimes E_j$,
+$$
+ W_j=I_{B\otimes E_j}
+ -\sigma_{0,j}^{-1/4}(\Pi\sqrt\sigma)_j\sigma_{0,j}^{-1/4},
+ \qquad
+ a^2=2c\|P\|_\infty\sum_j a_j\operatorname{Tr}W_j.
+ \tag{699.3}
+$$
+Then $0\le W_j\le I_{B\otimes E_j}$. There are Hilbert–Schmidt unit
+purifications $V,V_0$ of $R,R_0$ such that
+$$
+ \|V-V_0\|_2\le a,\qquad \|R-R_0\|_1\le2a,
+ \qquad
+ d(R^{\otimes N},R_0^{\otimes N})\le\min(1,\sqrt N\,a),
+ \quad d(\omega,\nu)=\tfrac12\|\omega-\nu\|_1.
+ \tag{699.4}
+$$
+If $\sigma\ge\bigoplus_j(1-v_j)\sigma_{0,j}$ with $0\le v_j\le1$, then
+$$
+ a^2\le2c d_B\|P\|_\infty
+       \sum_j s_j\bigl(1-\sqrt{1-v_j}\bigr).
+ \tag{699.5}
+$$
+
+Proof. Operator Jensen gives $0\le\Pi\sqrt\sigma\le\sqrt{\sigma_0}$,
+which proves the corner inequalities. Set
+$$
+ M=(Q^{-1/2}\sqrt P)\otimes I_E,\qquad
+ Y=\sqrt\sigma-\sqrt{\sigma_0},\qquad
+ H=\bigoplus_j c\|P\|_\infty a_j\sigma_{0,j}^{-1}.
+$$
+Inverting (699.2) gives $MM^*\le H$, hence
+$\|YM\|_2^2\le\operatorname{Tr}HY^2$. The weight $H$ is block diagonal
+and commutes with $\sigma_0$. Thus $\Pi\sigma=\sigma_0$ gives
+$\operatorname{Tr}H(\sigma+\sigma_0)=2\operatorname{Tr}H\sigma_0$.
+The two cross terms in $Y^2$ have the same real trace, so the exact identity is
+$$
+ \begin{aligned}
+ \operatorname{Tr}HY^2
+ &=2c\|P\|_\infty\sum_j a_j
+   \left[d_Bn_j-
+     \operatorname{Tr}\bigl(\sigma_{0,j}^{-1/2}(\Pi\sqrt\sigma)_j\bigr)
+   \right]\\
+ &=2c\|P\|_\infty\sum_j a_j\operatorname{Tr}W_j=a^2.
+ \end{aligned}
+ \tag{699.6}
+$$
+Take $V=\sqrt\sigma M$ and $V_0=\sqrt{\sigma_0}M$. Both have squared
+Hilbert–Schmidt norm $\operatorname{Tr}(Q Q^{-1/2}PQ^{-1/2})=1$, and
+$VV^*=R$, $V_0V_0^*=R_0$. The product difference bound gives $2a$.
+Their root fidelity is at least $\max(0,1-a^2/2)$; tensor multiplicativity,
+$(1-a^2/2)^{2N}\ge1-Na^2$ when $Na^2<1$, and the unit bound on $d$
+give (699.4). Finally, operator monotonicity of the square root gives
+$W_j\le(1-\sqrt{1-v_j})I_{B\otimes E_j}$, proving (699.5).
+
+**Lemma 699.2 (Exponential-moment loss transfer).** For every $t>1$, put
+$$
+ \psi(t)=\operatorname{Tr}\Theta(e^{tL}-I-tL)\ge0,\qquad
+ b_t^2=\frac{t\Delta+A\psi(t)}{t-1}.
+$$
+Then
+$$
+ \Delta'\le b_t^2.
+ \tag{699.7}
+$$
+
+Proof. The exact pinching identity and data processing give
+$$
+ d_0:=D(\rho\Vert\rho_0)\le\Delta'
+ =d_0+D(\rho_0\Vert\sigma_0)-D(P\Vert Q).
+$$
+Operator Jensen for $\log$ gives $\Pi L\le0$, hence
+$\operatorname{Tr}\rho_0L\le0$. Gibbs variation and Golden–Thompson yield
+$$
+ \begin{aligned}
+ t(\Delta'-\Delta)=t\operatorname{Tr}\rho L
+ &\le d_0+\log\operatorname{Tr}e^{\log\rho_0+tL}\\
+ &\le d_0+\log\operatorname{Tr}\rho_0e^{tL}\\
+ &\le d_0+\operatorname{Tr}\rho_0(e^{tL}-I-tL)\\
+ &\le d_0+A\psi(t)\le\Delta'+A\psi(t).
+ \end{aligned}
+$$
+Here $\log u\le u-1$ and $e^{tL}-I-tL\ge0$ justify the last steps.
+Rearrangement proves (699.7). More generally this loss comparison holds
+whenever a pinched density $\Theta$ satisfies $\rho_0\le A\Theta$,
+including singular $\rho_0$. For $0<\delta<1$ replace $\rho_0$ in the Gibbs
+calculation by $\rho_{0,\delta}=(1-\delta)\rho_0+\delta\sigma_0$. It is
+faithful and pinched. Positivity gives
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0$, so logarithm
+monotonicity gives $D(\rho\Vert\rho_{0,\delta})\le d_0-\log(1-\delta)$.
+For this inequality one can add a positive scalar multiple of the
+identity to both compared matrices and then let the scalar tend to zero.
+The sign of $\operatorname{Tr}\rho_{0,\delta}L$ still follows from
+pinching. The expectation of the fixed positive remainder
+$e^{tL}-I-tL$ tends to its expectation under $\rho_0$, bounded by
+$A\psi(t)$. Taking $\delta$ to zero gives (699.7) on the same scale.
+The sharp-score applications below use the local faithful retained
+hypotheses of §§688–690.
+
+## 700. The score and product-experiment windows
+
+**Theorem 700.1 (Finite ordinary return and both operational windows).**
+Under the preceding local hypotheses, for sufficiently small $b_t$,
+$$
+ \|\rho-R\|_1\le
+ \left[\sqrt{C_P^{\rm pad}}
+       +O_P(\varepsilon+\delta_\tau+b_t)\right]b_t+2a.
+ \tag{700.1}
+$$
+The constants are uniform on the compact retained families of Theorem
+689.2. Consequently, along a sequence with positive true loss
+$\Delta\to0$, $\varepsilon+\delta_\tau\to0$, and
+$$
+ t\to\infty,\qquad A\psi(t)=o(t\Delta),\qquad a^2=o(\Delta),
+ \tag{700.2}
+$$
+the squared-score limsup is at most $C_P^{\rm pad}$ for fixed $P$.
+In the sharp retained class of Theorem 689.2 this is its sharp coefficient
+$C_P$.
+
+For a label family sharing one $\sigma,T,\Pi$ and satisfying the uniform
+local hypotheses of Theorem 690.1 for $\sigma_0$, use the corresponding
+$a_i,b_{t,i}$ and its constant $K_*$. One common ordinary Petz decoder obeys
+$$
+ d\left(\rho_i^{\otimes N},
+    \mathcal R_{\sigma,T}^{\otimes N}(P_i^{\otimes N})\right)
+ \le\min\left(1,
+    \sqrt{1-e^{-K_*Nb_{t,i}^2}}+\min(1,\sqrt N\,a_i)\right).
+ \tag{700.3}
+$$
+The forward channel is exactly $T^{\otimes N}$. If
+$$
+ \sup_i\Delta_i=O(N^{-1}),\qquad t_N\to\infty,\qquad
+ \sup_i A_i\psi_i(t_N)=o(t_N/N),\qquad
+ \sup_i a_i^2=o(N^{-1}),
+ \tag{700.4}
+$$
+then the original $N\Delta$ comparison, including its risk comparison for
+losses in $[0,1]$, is stable uniformly in the labels.
+
+Proof. Apply Theorem 689.2 at loss $\Delta'$, use (699.7), and add (699.4).
+Under (700.2), $b_t^2/\Delta\to1$ and $a/\sqrt\Delta\to0$, proving the
+score assertion. For (700.3), apply Theorem 690.1 to $R_{0,i}$ and add
+the product displacement (699.4). The decoder depends only on the common
+reference and channel. Finally,
+$$
+ b_{t,i}^2-\Delta_i=\frac{\Delta_i+A_i\psi_i(t)}{t-1},
+$$
+so (700.4) gives $\sup_iN(b_{t_N,i}^2-\Delta_i)=o(1)$ and
+$\sup_i\sqrt N\,a_i=o(1)$, as required. Positive loss is needed only
+for the score quotient; the finite inequalities also hold at zero loss.
+
+## 701. Divergent relative norm and an entropy obstruction
+
+**Proposition 701.1 (Faithful sharp examples with divergent relative norm).**
+The window (700.2) includes faithful sharp examples for which
+$\|\sigma_0^{-1/2}(\sigma-\sigma_0)\sigma_0^{-1/2}\|\to\infty$.
+
+Proof. Take faithful primary tracial sharp examples from Theorem 689.2,
+with fixed retained $P$, positive true core loss $d_n\to0$, and full
+core return error $e_n$. Use the same $P,Q$ for core and rare components
+within each stage. Give the core weight $1-w$ and append $n$ one-dimensional
+environmental blocks of total weight $w$. On their sum let $u$ be flat and set
+$$
+ G_n=\tfrac12(I_n/n+|u\rangle\langle u|),\qquad F_n=\Pi G_n=I_n/n.
+$$
+Use rare source $wP\otimes G_n$ and actual reference $wQ\otimes G_n$.
+Their pinched pair has zero local perturbations, while the actual Petz map
+returns the rare source exactly. Direct-sum additivity gives
+$$
+ \Delta=(1-w)d_n,\qquad \|\rho-R\|_1=(1-w)e_n,\qquad
+ \|\sigma_0^{-1/2}(\sigma-\sigma_0)\sigma_0^{-1/2}\|
+ =\|nG_n-I_n\|=\frac{n-1}{2}.
+ \tag{701.1}
+$$
+The log displacement is zero on the core and $I_B\otimes\log(nG_n)$ on
+the rare part. For $g_t(x)=x^t-1-t\log x$ this gives the exact formula
+$$
+ \psi(t)=\frac wn\left[
+   g_t\left(\frac{n+1}{2}\right)+(n-1)g_t(1/2)\right],\qquad
+ a^2\le2c d_B\|P\|_\infty w.
+ \tag{701.2}
+$$
+Take $t=n$ and $w=d_n^2e^{-n^2}$ for $n\ge2$. The expression in brackets
+is at most $e^{O(n\log n)}$, so bounded $A$ gives
+$A\psi(t)=o(t\Delta)$ and $a^2=o(\Delta)$. The new squared score is
+$(1-w)e_n^2/d_n$, preserving the sharp core limit. All physical densities
+and the reference remain faithful.
+
+**Proposition 701.2 (Square-root control alone does not transfer entropy).**
+Even under the pinched local hypotheses, $a^2=o(\Delta)$ need not imply
+$\Delta'/\Delta\to1$; the ratio can diverge.
+
+Proof. In the same construction, index the core by $m$ and take
+$n=\lceil e^{m^2}\rceil$ and $w=d_m/m$ for sufficiently large $m$.
+Then $a^2/\Delta=O(m^{-1})$. The two-valued spectrum of $G_n$ gives
+$$
+ \begin{aligned}
+ \Delta'&=(1-w)d_m+wD(G_n\Vert I_n/n),\\
+ D(G_n\Vert I_n/n)
+ &=\frac{n+1}{2n}\log(n+1)-\log2
+ \ge\tfrac12\log n-\log2.
+ \end{aligned}
+ \tag{701.3}
+$$
+Hence
+$$
+ \frac{\Delta'}{\Delta}
+ \ge1+\frac{\tfrac12m^2-\log2}{m(1-w)}\longrightarrow\infty.
+$$
+This is an obstruction to loss comparison with the pinched reference.
+The actual rare return is still exact. Neither construction supplies an
+above-six seed.
+
+## 702. Two tests using the log displacement
+
+**Proposition 702.1 (Bounded upper log spectrum and weighted second moment).**
+Suppose $L\le B_0I$ along a sequence, for a fixed finite $B_0\ge0$, and put
+$v=\operatorname{Tr}\Theta L^2$. If $v=o(\Delta)$, then some $t\to\infty$
+satisfies $A\psi(t)=o(t\Delta)$, with $A$ uniformly bounded. Thus, with
+$a^2=o(\Delta)$ and the original local smallness, the sharp-score conclusion
+of Theorem 700.1 holds even if the negative log spectrum diverges.
+
+Proof. The integral Taylor remainder gives, for $x\le B_0$,
+$$
+ e^{tx}-1-tx=t^2x^2\int_0^1(1-s)e^{stx}\,ds
+ \le\tfrac12t^2e^{tB_0}x^2,
+ \qquad \psi(t)\le\tfrac12t^2e^{tB_0}v.
+ \tag{702.1}
+$$
+For $u=v/\Delta\to0$ with $u>0$, choose
+$t=1+\sqrt{\log(1/u)}/(1+B_0)$ once $u<1$. Then
+$te^{tB_0}u\to0$, proving the claim. If $v=0$, faithful $\Theta$ implies
+$L=0$, and $t$ may grow freely. Uniformly for product experiments, the
+same proof with $u_N=N\sup_i v_i\to0$, a common upper bound $B_0$, and
+bounded $A_i$ supplies the moment condition in (700.4). The independent
+condition $\sup_i a_i^2=o(N^{-1})$ is still required.
+
+**Proposition 702.2 (Necessary moment test for a strict score).** Fix $P$
+and $\xi>0$. Suppose the pinched local hypotheses hold,
+$\varepsilon+\delta_\tau\to0$, $\Delta\downarrow0$, and
+$$
+ \frac{\|\rho-R\|_1^2}{\Delta}>6+\xi,\qquad
+ \frac a{\sqrt\Delta}\longrightarrow\ell<\infty.
+$$
+For a fixed $t>1$, if $z=\limsup A\psi(t)/\Delta<\infty$, then
+$$
+ \sqrt{6+\xi}\le
+ \sqrt{C_P^{\rm pad}}\sqrt{\frac{t+z}{t-1}}+2\ell.
+ \tag{702.2}
+$$
+In particular, if $\ell=0$ and $C_P^{\rm pad}<6+\xi$, then
+$$
+ \liminf\frac{A\psi(t)}{\Delta}
+ \ge\frac{(t-1)(6+\xi)}{C_P^{\rm pad}}-t>0
+ \quad\text{whenever}\quad
+ t>\frac{6+\xi}{6+\xi-C_P^{\rm pad}}.
+ \tag{702.3}
+$$
+
+Proof. Finite $z$ implies $b_t\to0$. Divide (700.1) by $\sqrt\Delta$
+and take limsup to obtain (702.2). For (702.3), pass to a subsequence
+attaining the moment quotient's liminf. If this is finite, the same
+argument applies with that limit; if it is infinite the assertion is
+immediate. This is a necessary test conditional on the stated local
+premises, rather than an existence claim for strict-score examples.
+
+A finite-matrix replay checked 81 noncommuting comparisons of the
+corner identity and the entropy bound. The largest discrepancy in the
+corner identity was $2.9\times 10^{-15}$.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,55 @@
+**Lemma 699.1 (Weighted square-root corners).** Define, on $B\otimes E_j$,
+$$
+ W_j=I_{B\otimes E_j}
+ -\sigma_{0,j}^{-1/4}(\Pi\sqrt\sigma)_j\sigma_{0,j}^{-1/4},
+ \qquad
+ a^2=2c\|P\|_\infty\sum_j a_j\operatorname{Tr}W_j.
+ \tag{699.3}
+$$
+Then $0\le W_j\le I_{B\otimes E_j}$. There are Hilbert–Schmidt unit
+purifications $V,V_0$ of $R,R_0$ such that
+$$
+ \|V-V_0\|_2\le a,\qquad \|R-R_0\|_1\le2a,
+ \qquad
+ d(R^{\otimes N},R_0^{\otimes N})\le\min(1,\sqrt N\,a),
+ \quad d(\omega,\nu)=\tfrac12\|\omega-\nu\|_1.
+ \tag{699.4}
+$$
+If $\sigma\ge\bigoplus_j(1-v_j)\sigma_{0,j}$ with $0\le v_j\le1$, then
+$$
+ a^2\le2c d_B\|P\|_\infty
+       \sum_j s_j\bigl(1-\sqrt{1-v_j}\bigr).
+ \tag{699.5}
+$$
+
+Proof. Operator Jensen gives $0\le\Pi\sqrt\sigma\le\sqrt{\sigma_0}$,
+which proves the corner inequalities. Set
+$$
+ M=(Q^{-1/2}\sqrt P)\otimes I_E,\qquad
+ Y=\sqrt\sigma-\sqrt{\sigma_0},\qquad
+ H=\bigoplus_j c\|P\|_\infty a_j\sigma_{0,j}^{-1}.
+$$
+Inverting (699.2) gives $MM^*\le H$, hence
+$\|YM\|_2^2\le\operatorname{Tr}HY^2$. The weight $H$ is block diagonal
+and commutes with $\sigma_0$. Thus $\Pi\sigma=\sigma_0$ gives
+$\operatorname{Tr}H(\sigma+\sigma_0)=2\operatorname{Tr}H\sigma_0$.
+The two cross terms in $Y^2$ have the same real trace, so the exact identity is
+$$
+ \begin{aligned}
+ \operatorname{Tr}HY^2
+ &=2c\|P\|_\infty\sum_j a_j
+   \left[d_Bn_j-
+     \operatorname{Tr}\bigl(\sigma_{0,j}^{-1/2}(\Pi\sqrt\sigma)_j\bigr)
+   \right]\\
+ &=2c\|P\|_\infty\sum_j a_j\operatorname{Tr}W_j=a^2.
+ \end{aligned}
+ \tag{699.6}
+$$
+Take $V=\sqrt\sigma M$ and $V_0=\sqrt{\sigma_0}M$. Both have squared
+Hilbert–Schmidt norm $\operatorname{Tr}(Q Q^{-1/2}PQ^{-1/2})=1$, and
+$VV^*=R$, $V_0V_0^*=R_0$. The product difference bound gives $2a$.
+Their root fidelity is at least $\max(0,1-a^2/2)$; tensor multiplicativity,
+$(1-a^2/2)^{2N}\ge1-Na^2$ when $Na^2<1$, and the unit bound on $d$
+give (699.4). Finally, operator monotonicity of the square root gives
+$W_j\le(1-\sqrt{1-v_j})I_{B\otimes E_j}$, proving (699.5).
+
