@@ -2619,3 +2619,92 @@ The finite replay checks the centered polynomial identities and
 a physical Gram fixture.
 
 ## 追加锚（本行以下为增补区）
+
+## 731. The coherence budget of a physical positive root
+
+Keep the supported arbitrary-channel setting of §727, with both retained marginals of rank two. Write $p_0=1-p$, $q_0=1-q$ for their larger eigenvalues, and let $X,Y$ be the actual dilated positive roots in their respective retained eigenbases. Set $s_A=\|X_{01}\|_2^2$, $s_B=\|Y_{01}\|_2^2$ and
+$$
+a=\frac{s_A}{p_0p},\qquad b=\frac{s_B}{q_0q}.
+$$
+
+**Lemma 731.1 (Sharp positive-root bound).** The coherence fractions satisfy $0\le a,b\le1$. Either upper bound is attained with arbitrary source rank on the corresponding root.
+
+For a positive root $\left(\begin{smallmatrix}D&Z\\Z^*&E\end{smallmatrix}\right)$, block positivity gives $Z=D^{1/2}KE^{1/2}$ with $\|K\|_{\rm op}\le1$, including singular diagonal blocks by restriction to their supports. Schatten Hölder gives $s:=\|Z\|_2^2\le\sqrt{\operatorname{Tr}D^2\operatorname{Tr}E^2}$. For retained marginal $\operatorname{diag}(p_0,p)$ this is $s^2\le(p_0-s)(p-s)$ after squaring. Since $p_0+p=1$, cancellation yields $s\le p_0p$. The rank-one projection on $\sqrt{p_0}|00\rangle+\sqrt p|11\rangle$ gives equality. Tensoring with a common auxiliary state leaves the squared block norm unchanged and realizes arbitrary rank. The argument for the other marginal is identical. These norms are invariant under phase choices and isometric enlargement of the environment. At a repeated retained eigenvalue the estimate holds for every choice of resolving eigenlines. $\square$
+
+## 732. A finite estimate with physical opposite-block norm ratios
+
+**Theorem 732.1 (Coherence-dependent endpoint bound).** Use the logistic Fourier kernel $k$ of §727 and put $L_p=\log(p_0/p)$, $L_q=\log(q_0/q)$, $x=k(L_p)$, $y=k(L_q)$. Suppose $x,y\le1/5$. For the pairs of opposite blocks $(00,11)$ and $(01,10)$, indexed by $+$ and $-$, set
+$$
+\begin{aligned}
+z_\pm&=k(L_p\pm L_q),&
+H_+&=p_0/q+p/q_0,& H_-&=p/q+p_0/q_0,\\
+\theta_+&=\frac{\sqrt{p_0/q}+\sqrt{p/q_0}}{\sqrt{2H_+}},&
+\theta_-&=\frac{\sqrt{p/q}+\sqrt{p_0/q_0}}{\sqrt{2H_-}},&
+\kappa_\nu&=\frac{2\sqrt{2s_AH_\nu s_B}}{2s_A+H_\nu s_B}.
+\end{aligned}
+$$
+Use $\kappa_\nu=0$ if its denominator is zero. Define
+$$
+\chi_\nu=\frac{1+\theta_\nu\kappa_\nu}{1+z_\nu\theta_\nu\kappa_\nu},\qquad
+\eta_\nu=\frac{(x+y)^2}{2(1+z_\nu)}+\frac{(x-y)^2}{2(1-z_\nu)},
+$$
+with $\eta_\nu=x^2$ at $z_\nu=1$, where $x=y$. Then $0\le\eta_\nu\le15\max(x,y)^2<1$ and the actual error satisfies
+$$
+e^2\le 4\min(K_{\rm phys},K)\Delta,\qquad
+K_{\rm phys}=1+\max_{\nu\in\{+,-\}}
+\frac{(\sqrt{\chi_\nu}+\sqrt{\eta_\nu})^2}{1-\eta_\nu},
+$$
+where $K$ is the bound in (727.1).
+
+In the physical coordinates of §728 concatenate the two opposite $A$ blocks into $v_A$ and the two opposite $B$ blocks into $v_B$. If the common unitary modulus of the off-diagonal terms is $m$, then $u^2=\|v_A\|_2^2=2m^2s_A$ and $v^2=\|v_B\|_2^2=m^2H_\nu s_B$. The opposite-block estimate of §728 gives $|r|\le\theta_\nu uv$ for $r=\Re\langle v_A,v_B\rangle$. Put $E_0=u^2+v^2+2z_\nu r$. The quotient $(1+\omega)/(1+z_\nu\omega)$ is increasing in $\omega$ on its domain and $2r/(u^2+v^2)\le\theta_\nu\kappa_\nu$. The undivided inequality therefore gives $\|v_A+v_B\|_2^2\le\chi_\nu E_0$, also for zero energy.
+
+Put $L=xv_A+yv_B$. The identity
+$$
+E_0=\tfrac{1+z_\nu}{2}\|v_A+v_B\|_2^2+\tfrac{1-z_\nu}{2}\|v_A-v_B\|_2^2
+$$
+and weighted Cauchy–Schwarz give $\|L\|_2^2\le\eta_\nu E_0$, including $z_\nu=1$ where $L=x(v_A+v_B)$. To bound $\eta_\nu$, write $s$ for the gap between the two nonconstant frequencies and $c=\max(x,y)$. The logistic estimate $s^2\le(24+s^2)(1-k(s))$ gives $(x-y)^2/(1-z_\nu)\le25c^2$ when $|s|>1$. For $|s|\le1$ the nonconstant frequencies have the same sign because each has modulus greater than $\log 4>1$. The derivative bound $|k'|\le k/2$ on the interval between their moduli gives $(x-y)^2/(1-z_\nu)\le25c^2/4$ when $s\ne0$. The other summand in $\eta_\nu$ is at most $2c^2$.
+
+The constant mean of the pair is $M=v_C+L$ and the centered energy is $E_0-\|L\|_2^2$. The centered endpoint is $v_A+v_B-L$, of norm at most $(\sqrt{\chi_\nu}+\sqrt{\eta_\nu})\sqrt{E_0}$. Combining the two endpoint terms by weighted Cauchy–Schwarz gives the factor $1+(\sqrt{\chi_\nu}+\sqrt{\eta_\nu})^2/(1-\eta_\nu)$ against the full pair energy. Sum over both pairs and use the supported physical energy estimate and trace comparison of §727. $\square$
+
+## 733. Necessary collapse of physical coherence
+
+**Theorem 733.1 (A further restriction on extremizing sequences).** For any sequence with $p,q\to0$, positive losses, and $a\ge A_*>1/2$, $b\ge B_*>0$, the limit superior of $e^2/\Delta$ is strictly below $C_0=8+2\sqrt2$. For $A_*=3/4$, $B_*=1/4$ it is at most $8+8\sqrt6/7$. In particular every sequence with $e^2/\Delta\to C_0$ satisfies $b(2a-1)_+\to0$ in addition to the degeneracies of Theorem 729.1.
+
+Here $\eta_\nu\to0$ uniformly over the relative rate of collapse. With $d=1/\sqrt2$, the physical logistic bound $\theta_\nu(1-z_\nu/2)\le d$ gives
+$$
+\chi_\nu-1\le d\kappa_\nu\frac{1-z_\nu}{1-z_\nu/2}.
+$$
+For $a>0$ write $\kappa_\nu=2\sqrt{t_\nu}/(1+t_\nu)$ with
+$$
+t_+=\frac{b(p_0q_0+pq)}{2ap_0p},\qquad
+t_-=\frac{b(pq_0+p_0q)}{2ap_0p}.
+$$
+The first ratio tends to infinity given $b\ge B_*$. For the second, pass to a subsequence with $w=q/p$ tending to a point of $[0,\infty]$ and with $a,b$ converging. In the finite limit,
+$$
+\theta(w)=\frac{1+\sqrt w}{\sqrt{2(1+w)}},\qquad
+t(w)=\frac{b(1+w)}{2a},\qquad z(w)=k(\log w).
+$$
+At zero use $\theta=d,z=0$ and $t\le1/(2A_*)<1$. At infinity use $\kappa=0$ and hence $\chi=1$. At each finite $w>0$ the factor $(1-z)/(1-z/2)$ is strictly below one. Thus the limiting $\chi$ is a continuous function on the compact ranges of $w,a,b$ and has maximum below $1+d$. Substitution in Theorem 732.1 proves the qualitative bound.
+
+For $A_*=3/4$ and $B_*=1/4$, use $t\le3/4$ for $w\le1/8$ to obtain $\chi-1\le2\sqrt6/7$. For $w\ge32$ one has $t>4$ and $\chi-1\le4d/5$. On $[1/8,32]$ one has $z\ge k(\log32)>2/5$, so $\chi-1\le3d/4$. The first bound dominates the other two. Finally any subsequence with $b(2a-1)_+$ bounded away from zero has both $b$ bounded below and $a$ bounded away from $1/2$. Apply the qualitative result after Theorem 729.1 enforces the spectral collapse. $\square$
+
+## 734. An actual pair attaining the centered bound at collapse
+
+**Proposition 734.1 (Centered saturation with vanishing ordinary score).** In the retained-qubit partial trace there are supported pairs with $p,q\to0$ and with exact balance $u=v$ and $r=\theta_-uv$ in the minus pair, for which the centered endpoint-to-energy ratio tends to $1+1/\sqrt2$. Their true ordinary Petz score tends to zero.
+
+For $0<t<1$ set $p=t^4/(1+t^4)$, $q=t^2/(1+t^2)$ and $s_B=2t^4/[(1+t^4)(1+t^2)^2]$. On the span of $|00\rangle,|11\rangle$ use source projection on $\psi=\sqrt{p_0}|00\rangle+\sqrt p|11\rangle$ and reference root
+$$
+Y=\begin{pmatrix}\sqrt{q_0-s_B}&-\sqrt{s_B}\\-\sqrt{s_B}&\sqrt{q-s_B}\end{pmatrix}.
+$$
+Its determinant is positive because $s_B/(q_0q)=2t^2/(1+t^4)<1$. The reference is $Y^2$ on this span and both marginals are the stated diagonal matrices. Thus $a=1$, $b\to0$ and the source support is contained in the reference support. The opposite signs of the root off-diagonals give $r=\theta_-uv$ and $H_-s_B=2p_0p$ gives $u=v$. Since $z_-=k(2\log(1/t))\to0$ and $\theta_-\to1/\sqrt2$, the centered quotient tends to $1+1/\sqrt2$ using the energy and endpoint in Theorem 732.1. The constant blocks in this pair vanish.
+
+The actual return on the same span is $Y\operatorname{diag}(p_0/q_0,p/q)Y$, whose second diagonal is $p+s_B(p_0/q_0-p/q)\le(7/2)p$ for $t\le1/2$. Its trace distance from the source is bounded by the sum of both distances to $|00\rangle\langle00|$, giving $e<6\sqrt p$. The positive divided difference of $\log$ on the two eigenvalues of $Y^2$ makes its off-diagonal negative. Jensen's inequality bounds each diagonal of $\log(Y^2)$ above by the log of the corresponding marginal value. It follows that
+$$
+\Delta=-\langle\psi,\log(Y^2)\psi\rangle-D(\operatorname{diag}(p_0,p)\Vert\operatorname{diag}(q_0,q))
+\ge H_{\rm bin}(p).
+$$
+Hence $e^2/\Delta\le36/\log(1/p)\to0$. Tensoring the two states with an arbitrary common density preserves the losses and the trace distance, and gives arbitrary source rank. $\square$
+
+The supported energy and retained-qubit geometry are those of Continuation I §90 and §§727–730 of this volume. A Codex CLI worker derived the coherence-dependent estimate, collapse obstruction and attaining physical family. The exact replay checks rational and algebraic identities for that family. The universal coefficient-six question remains open. [Replay](../petz-positive-root-collapse-20261207/replay.py)
+
+## 追加锚（本行以下为增补区）

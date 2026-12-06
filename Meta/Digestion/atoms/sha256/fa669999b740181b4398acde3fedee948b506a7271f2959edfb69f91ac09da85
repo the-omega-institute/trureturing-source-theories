@@ -1,0 +1,7 @@
+## 731. The coherence budget of a physical positive root
+
+Keep the supported arbitrary-channel setting of §727, with both retained marginals of rank two. Write $p_0=1-p$, $q_0=1-q$ for their larger eigenvalues, and let $X,Y$ be the actual dilated positive roots in their respective retained eigenbases. Set $s_A=\|X_{01}\|_2^2$, $s_B=\|Y_{01}\|_2^2$ and
+$$
+a=\frac{s_A}{p_0p},\qquad b=\frac{s_B}{q_0q}.
+$$
+

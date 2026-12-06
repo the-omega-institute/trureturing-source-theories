@@ -1,0 +1,20 @@
+**Theorem 733.1 (A further restriction on extremizing sequences).** For any sequence with $p,q\to0$, positive losses, and $a\ge A_*>1/2$, $b\ge B_*>0$, the limit superior of $e^2/\Delta$ is strictly below $C_0=8+2\sqrt2$. For $A_*=3/4$, $B_*=1/4$ it is at most $8+8\sqrt6/7$. In particular every sequence with $e^2/\Delta\to C_0$ satisfies $b(2a-1)_+\to0$ in addition to the degeneracies of Theorem 729.1.
+
+Here $\eta_\nu\to0$ uniformly over the relative rate of collapse. With $d=1/\sqrt2$, the physical logistic bound $\theta_\nu(1-z_\nu/2)\le d$ gives
+$$
+\chi_\nu-1\le d\kappa_\nu\frac{1-z_\nu}{1-z_\nu/2}.
+$$
+For $a>0$ write $\kappa_\nu=2\sqrt{t_\nu}/(1+t_\nu)$ with
+$$
+t_+=\frac{b(p_0q_0+pq)}{2ap_0p},\qquad
+t_-=\frac{b(pq_0+p_0q)}{2ap_0p}.
+$$
+The first ratio tends to infinity given $b\ge B_*$. For the second, pass to a subsequence with $w=q/p$ tending to a point of $[0,\infty]$ and with $a,b$ converging. In the finite limit,
+$$
+\theta(w)=\frac{1+\sqrt w}{\sqrt{2(1+w)}},\qquad
+t(w)=\frac{b(1+w)}{2a},\qquad z(w)=k(\log w).
+$$
+At zero use $\theta=d,z=0$ and $t\le1/(2A_*)<1$. At infinity use $\kappa=0$ and hence $\chi=1$. At each finite $w>0$ the factor $(1-z)/(1-z/2)$ is strictly below one. Thus the limiting $\chi$ is a continuous function on the compact ranges of $w,a,b$ and has maximum below $1+d$. Substitution in Theorem 732.1 proves the qualitative bound.
+
+For $A_*=3/4$ and $B_*=1/4$, use $t\le3/4$ for $w\le1/8$ to obtain $\chi-1\le2\sqrt6/7$. For $w\ge32$ one has $t>4$ and $\chi-1\le4d/5$. On $[1/8,32]$ one has $z\ge k(\log32)>2/5$, so $\chi-1\le3d/4$. The first bound dominates the other two. Finally any subsequence with $b(2a-1)_+$ bounded away from zero has both $b$ bounded below and $a$ bounded away from $1/2$. Apply the qualitative result after Theorem 729.1 enforces the spectral collapse. $\square$
+
