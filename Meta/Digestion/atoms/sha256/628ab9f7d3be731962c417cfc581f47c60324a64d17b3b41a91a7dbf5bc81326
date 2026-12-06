@@ -1,0 +1,4 @@
+## 249. Exact interpolation on partitions of the occupation cube
+
+Use continuation III (142.1), with $n\ge2$, real $p>1$, all finite $0\le\beta_j\le\beta$, arbitrary source exchange signs, physical monomial jumps, product Gibbs state $D$ and actual directed cell $C_j$. The occupation jump of mode $j$ sends $y$ with $y_j=1$ to $x=y\oplus e_j$ with a unit-modulus coefficient and kills the other vertices. Denote the sharp diagonal coefficient from continuation III Lemma 143.1 by $c_*(p)$. The original deficit subtracts $A_p(\beta)D_{\rm rel}(\rho\Vert D)$.
+

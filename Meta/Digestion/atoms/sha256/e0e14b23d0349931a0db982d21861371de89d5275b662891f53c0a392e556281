@@ -1,0 +1,50 @@
+## 246. The physical warm-classical family and its common rotation
+
+The warm-classical proof in §§246–248 transcribes the prepared 6 December 2026 `warm-classical-thermal.txt`. It extends continuation III §§153–163 in the literal physical model, using the one-qubit inequality and coefficient ordering of [all-real Lemmas 11.1 and 3.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md). No marginal eigenvalue is substituted for an occupation.
+
+Use warm-first occupation order $00,01,10,11$, $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. The actual root odds are $2$ and $R\ge16$, with exact temperatures $\beta_w=3\log2$, $\beta_c=3\log R$ and common cap $\beta_*=\beta_c$. Put
+
+$$
+\begin{gathered}
+ J_w=e\otimes I,\qquad J_c=V\otimes e,\qquad V=Z\ \text{(CAR)}\quad\text{or}\quad V=I\ \text{(commuting)},\\
+ d_w=\operatorname{diag}(1,8)/9,\qquad
+ d_c=\operatorname{diag}(1,R^3)/(1+R^3),\qquad D=d_w\otimes d_c,\\
+ \gamma_R=\frac9{4(1+R^3)},\qquad
+ \alpha_R=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\\
+ E_t(\rho;J)=\frac9{4(1+t^3)}\left\{
+ \operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right\},\\
+ \Delta_R(\rho)=E_2(\rho;J_w)+E_R(\rho;J_c)
+             -\alpha_R D_{\rm rel}(\rho\Vert D).
+ \tag{246.1}
+\end{gathered}
+$$
+
+All powers are physical positive matrix powers, extended continuously to singular densities. As in continuation III (101.2), for positive $X$ set $Y=D^{1/6}XD^{1/6}$, $T_X=\operatorname{Tr}Y^3$ and $\rho=Y^3/T_X$. The original homogeneous deficit is $T_X\Delta_R(\rho)$. Conversely each density is represented by $X=D^{-1/6}\rho^{1/3}D^{-1/6}$. The original positive-invertible observable domain and its continuous positive-semidefinite extension are distinguished in this way.
+
+A state classical in some warm qubit basis has exactly the form
+
+$$
+ \rho=(U\otimes I)\operatorname{diag}(a\sigma_0,b\sigma_1)(U^\ast\otimes I),\qquad
+ 0\le a\le\tfrac12,\quad b=1-a,\quad
+ \tau=U\operatorname{diag}(a,b)U^\ast,\quad
+ p=|U_{01}|^2=|U_{10}|^2.
+ \tag{246.2}
+$$
+
+Here $U$ is any complex unitary and $\sigma_0,\sigma_1$ are any cold qubit densities, independently chosen and possibly noncommuting or singular. Relabeling the two blocks ensures $a\le1/2$; a zero-mass block may be assigned any conditional density. The actual cold marginal is $a\sigma_0+b\sigma_1$. When $\tau=I/2$, warm classicality still requires the existence of such a block basis; the commutator with $\tau\otimes I$ alone is insufficient.
+
+Write $E_j^{(1)}$ for the one-qubit functional with jump $e$ at the actual odds of site $j$, and set $\delta_j(T)=E_j^{(1)}(T)-\alpha_R D_{\rm rel}(T\Vert d_j)$. The inherited one-qubit result and coefficient ordering give
+
+$$
+ \delta_c(T)\ge0,\qquad \delta_c(T)=0\ \Longleftrightarrow\ T=d_c,\qquad
+ \delta_w(\tau)\ge(\alpha_w-\alpha_R)D_{\rm rel}(\tau\Vert d_w)
+                    \ge cD_{\rm rel}(\tau\Vert d_w),
+ \quad
+ \alpha_w=\frac9{28\log2},\quad c=\frac{639}{4368\log2}>0.
+ \tag{246.3}
+$$
+
+Indeed $\alpha_R\le\alpha_{16}=255/(1456\log2)$ and $c=\alpha_w-\alpha_{16}$. These are the actual temperature coefficients, with no rounded temperature input.
+
