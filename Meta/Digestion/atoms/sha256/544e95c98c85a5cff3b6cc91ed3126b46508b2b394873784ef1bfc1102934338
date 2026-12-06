@@ -1,0 +1,70 @@
+## 630. Relative logarithmic costs through simultaneous spectral collisions
+
+Let $\lambda_-<\lambda_+$ be the eigenvalues of $P$ and set
+
+$$
+ D_P=\lambda_+-\lambda_-=
+ \sqrt{(1-2p)^2+4k^2ps^2}.
+$$
+
+A real eigenbasis for $P$ makes the retained $X$ off-diagonal coefficient
+have modulus
+
+$$
+ c=\frac{1-2p}{D_P}\ge\tfrac12,
+\tag{630.1}
+$$
+
+because $p\le1/4$ and $D_P\le1$. In that basis the retained low-high block
+of $\rho-\rho_0$ is $tez cX$, up to a sign.
+
+For positive $x,y$ put
+
+$$
+ \ell(x,y)=\frac{\log x-\log y}{x-y},\quad
+ \ell(x,x)=1/x,\qquad
+ \ell(x,y)=\int_0^\infty\frac{du}{(x+u)(y+u)}.
+$$
+
+It is positive and decreasing separately in both arguments. In an
+eigenbasis of $\rho_0$,
+$g_{\rho_0}(K)=\sum_{ij}|K_{ij}|^2\ell(\mu_i,\mu_j)$.
+Keeping just the two environmental cross entries in the retained
+low-high block and their adjoints gives
+
+$$
+\begin{aligned}
+ g_{\rho_0}(\rho-\rho_0)
+ &\ge2pe^2z^2c^2\{
+ \ell(\lambda_-a,\lambda_+b)+\ell(\lambda_-b,\lambda_+a)\}\\
+ &\ge4pe^2z^2c^2\ell(p,1)
+ \ge pe^2z^2 L_p.
+\end{aligned}
+\tag{630.2}
+$$
+
+Here $\lambda_-\le p$, $\lambda_+\le1$ and $a,b\le1$; also
+$\ell(p,1)=L_p/(1-p)\ge L_p$. The integral definition treats the possible
+collision $\lambda_-b=\lambda_+a$ with the same inequality. No ordering of
+$a$ and $p$ is needed. Consequently
+
+$$
+ d\ge pe^2z^2L_p/4.
+\tag{630.3}
+$$
+
+This is relative to $z^2$; it has no additive remainder as $z\to0$.
+
+For the reference cost,
+$A^{-1/2}eXA^{-1/2}=rX$ implies $A+ueX\le(1+r)A$ on $0\le u\le1$.
+Use the reverse identity in (629.3), (629.2), and $g_A(X)=2L_a$:
+
+$$
+ D(A\Vert B)\ge\frac{e^2g_A(X)}{2(1+r)}
+ =\frac{e^2L_a}{1+r}\ge\frac{e^2L_a}{2}.
+\tag{630.4}
+$$
+
+Combining (628.2), (630.3) and (630.4) proves the loss bound in (626.3).
+The comparison remains valid as $r\to1$ without a lower bound on $\det B$.
+

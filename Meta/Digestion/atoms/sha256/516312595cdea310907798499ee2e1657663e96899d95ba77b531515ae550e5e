@@ -1,0 +1,30 @@
+**Theorem 626.1 (uniform noncommuting moving-corner collapse).** The two
+states in (626.2) are faithful densities with exactly the retained marginals
+$P,Q$. Set
+
+$$
+ L_p=\log(1/p),\qquad L_a=\frac{\log b-\log a}{b-a}.
+$$
+
+For every parameter in (626.2),
+
+$$
+\begin{gathered}
+ \Delta\ge pe^2\left(\frac{z^2L_p}{4}+\frac{L_a}{2}\right)>0,
+ \qquad N\le4te(|z|+1),\\
+ \frac{N^2}{\Delta}\le\frac{64}{L_p}+\frac{32}{L_a},
+ \qquad \frac{N^2}{\Delta}<6.
+\tag{626.3}
+\end{gathered}
+$$
+
+In particular the score tends to zero uniformly as $a,p\to0$ over ALL
+remaining admissible parameters. No positive floor is imposed on $1-r$,
+$1-k$, $1-k-|w|$, $|z|$, $\tau$ or $1-\tau$. The scalar $z$ may even be
+unbounded as $r\to0$. The uniform assertion is equivalently that the
+supremum of scores with $0<a,p\le\varepsilon$ and all the other allowed
+parameters tends to zero as $\varepsilon\downarrow0$.
+
+This is a noncommuting $W=0$ family. It makes no assertion about the harder
+noncommuting $W=kD$ family, which has reference coherence.
+
