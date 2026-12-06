@@ -1,0 +1,42 @@
+**theorem 537.1 (signed-weight control).** Retain §535 without requiring nonnegative weights. With (536.1), put
+
+$$
+ c=e^{-\delta/2},\qquad g(z)=z-1-\log z,\qquad
+ N_-=\sum_{w(\lambda,a)<0}|w(\lambda,a)|\,
+             g\big(y(\lambda,a)/c\big).
+ \tag{537.1}
+$$
+
+Then, with $u_+=\max(u,0)$,
+
+$$
+ q_{\rm dec}^2\le4\left[1-e^{-\delta}(1-N_-)_+^2\right].
+ \tag{537.2}
+$$
+
+In particular, for any $\nu\ge0$, the additional actual budget $N_-\le\nu\delta$ implies
+
+$$
+ q_{\rm dec}\le2\sqrt{(1+2\nu)\delta}.
+ \tag{537.3}
+$$
+
+Proof. The moment identities (536.3)–(536.4) still hold for signed weights. They give $\sum w\log(y/c)=0$ and hence
+
+$$
+ \sum w g(y/c)=\gamma/c-1\ge-N_-.
+ \tag{537.4}
+$$
+
+Here $g\ge0$, so discarding the nonnegative-weight contribution proves the inequality. If $N_-<1$, then $\gamma\ge c(1-N_-)>0$ and $|z|\ge c(1-N_-)$. If $N_-\ge1$, use $|z|\ge0$. Thus in both cases $|z|\ge c(1-N_-)_+$, and the same purification argument proves (537.2). No nonnegative lower bound on the real overlap is asserted when $N_-\ge1$.
+
+If $\nu\delta\le1$, then
+
+$$
+ 1-e^{-\delta}(1-\nu\delta)^2
+ \le (1-e^{-\delta})+1-(1-\nu\delta)^2
+ \le(1+2\nu)\delta.
+$$
+
+If $\nu\delta>1$, the trivial $q_{\rm dec}\le2$ suffices for (537.3). This reuses the signed $g$-debit calculation of continuation I, Corollary 38.2. Source exactness alone supplies no uniform bound on $N_-/\delta$; the budget in (537.3) remains an independent hypothesis. $\square$
+

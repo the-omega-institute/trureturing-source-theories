@@ -1,0 +1,31 @@
+## 539. A faithful physical family and its exact source decoder error
+
+Let $R,L,G$ be qubits, with $R$ retained, $L$ retained by the environmental quotient and $G$ a discarded classical sign bit. For $0<b,h\le1/4$, set
+
+$$
+\begin{gathered}
+ c_b=\frac{1-b^2}{1+b^2},\qquad s_b=\frac{2b}{1+b^2},\qquad
+ U_b=\begin{pmatrix}c_b&-s_b\\s_b&c_b\end{pmatrix},\\
+ F_b=I_R\otimes|0\rangle\langle0|_L
+       +U_b\otimes|1\rangle\langle1|_L,\\
+ D_s=\operatorname{diag}\left(\frac b2,\frac b2,
+                          \frac{1-b}2,\frac{1-b}2\right),\qquad
+ D_r=\operatorname{diag}\left(\frac13,\frac16,\frac16,\frac13\right),\\
+ X_{01}=|00\rangle\langle01|+|01\rangle\langle00|,\\
+ s=F_bD_sF_b^*,\quad r=F_bD_rF_b^*,\quad
+ H_b=\frac b2 F_bX_{01}F_b^*,\quad T_\pm=s\pm hH_b.
+ \tag{539.1}
+\end{gathered}
+$$
+
+The coordinate order in $D_s,D_r$ is retained-first $00,01,10,11$ on $R\otimes L$. On $R\otimes L\otimes G$ take
+
+$$
+ \rho=r\otimes I_G/2,\qquad
+ \sigma=\tfrac12T_+\otimes|+\rangle\langle+|_G
+       +\tfrac12T_-\otimes|-\rangle\langle-|_G,
+ \tag{539.2}
+$$
+
+where $|+\rangle,|-\rangle$ are just the two orthonormal classical labels. Let $C$ trace $G$, and $J$ append $I_G/2$. Then $C\rho=r$, $C\sigma=s$, $A=s\otimes I_G/2$ and $\rho=Jr$ exactly.
+

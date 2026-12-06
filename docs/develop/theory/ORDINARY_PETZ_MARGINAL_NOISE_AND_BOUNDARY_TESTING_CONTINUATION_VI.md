@@ -4109,3 +4109,537 @@ Differentiate $U_{ab}(t)U_{ii}(t)^*$ at zero for $a\ne b$, and $U_{11}(t)U_{22}(
 For comparison, if $R$ is one-dimensional and the two faithful diagonal densities have just two distinct likelihood values with unequal ratio, the $N$-copy likelihood has exactly $N+1$ values. Its algebra is commutative and the sufficient statistic is the count of one likelihood value. Theorem 530.1 gives total dimension $N+1$ and flagged width one. This verifies that the upper tensor bound in Theorem 534.1 can be strict.
 
 ## 追加锚（本行以下为增补区）
+
+## 535. A source-exact physical quotient and its supported reference decoder
+
+This append continues §534 at Theory pin `6feccedc7bd8e2f9ba49e8706bb3ec3dc38e3e49`, with main-repository decoder context pinned at `90789112339253a9b91369309f6d6429de354358`. It applies the spectral-overlap argument of [continuation I, Theorem 38.1 and Corollary 38.2](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#38-spectral-weights-of-the-product-source) to the actual entropy removed by an environmental quotient. The source may be correlated. The physical quotient and reset are those used in §§501 and 504–508, but the decoder theorem here assumes exact resetting of the source and does not assume a relative-order bound on the reference. The sharpness example and the conditional strictly-above-six transfer theorem have separate hypotheses.
+
+All spaces are finite-dimensional, logarithms are natural, and trace norms are unhalved. Let $\rho,\sigma$ be densities on $R\otimes E$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Restrict the retained space to $\operatorname{supp}Q$, where $P=\operatorname{Tr}_E\rho$ and $Q=\operatorname{Tr}_E\sigma$. Set
+
+$$
+\begin{gathered}
+ B=Q^{-1/2}PQ^{-1/2},\qquad W=B\otimes I_E,\qquad
+ Y=\sqrt\sigma W\sqrt\sigma,\\
+ e=\|\rho-Y\|_1,\qquad
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+ \tag{535.1}
+\end{gathered}
+$$
+
+Choose $E=\bigoplus_j L_j\otimes M_j$ and a faithful density $\tau_j$ on every $M_j$. The environment-only channel $C$ measures the sector and traces $M_j$, with output $E'=\bigoplus_j L_j$. Its Kraus operators are the sector projections followed by $I_{L_j}\otimes\langle m|$, for an orthonormal basis of $M_j$; their adjoint products sum to $I_E$. The environment-only reset $J$ appends $\tau_j$ in sector $j$. On joint operators these maps include $\mathrm{id}_R$. Assume exactly
+
+$$
+ \rho=J(C\rho),\qquad r=C\rho,\quad s=C\sigma,\quad A=Js.
+ \tag{535.2}
+$$
+
+Thus $r=\bigoplus_j r_j$, $s=\bigoplus_j s_j$ and
+
+$$
+ \rho=\bigoplus_j r_j\otimes\tau_j,\qquad
+ A=\bigoplus_j s_j\otimes\tau_j.
+ \tag{535.3}
+$$
+
+The joint blocks $r_j,s_j$ are subnormalized. The reference $\sigma$ may have coherences between the environmental sectors and need not have the spectator states $\tau_j$.
+
+**lemma 535.1 (supports, true removed entropy and the actual decoder).** In (535.1)–(535.3), $\operatorname{supp}r_j\subseteq\operatorname{supp}s_j$ and $\operatorname{supp}\sigma\subseteq\operatorname{supp}A$. Use inverse powers and logarithms only on their actual supports, and extend inverse powers by zero. The actual output quantities are
+
+$$
+\begin{gathered}
+ W_C=B\otimes I_{E'},\qquad Y_C=\sqrt s W_C\sqrt s,\qquad
+ e_C=\|r-Y_C\|_1,\\
+ \Delta_C=D(r\Vert s)-D(P\Vert Q),\qquad
+ \delta=\Delta-\Delta_C
+ =D(\rho\Vert\sigma)-D(r\Vert s)\ge0.
+ \tag{535.4}
+\end{gathered}
+$$
+
+The same original $P,Q,B$ occur at the output. Moreover
+
+$$
+\begin{aligned}
+ D(\rho\Vert A)&=D(r\Vert s),\qquad
+ \delta=\operatorname{Tr}\rho(\log A-\log\sigma),\\
+ K:=A^{-1/2}\rho A^{-1/2}
+ &=\bigoplus_j(s_j^{-1/2}r_js_j^{-1/2})\otimes I_{M_j}
+ =C^*(s^{-1/2}rs^{-1/2}),\\
+ \operatorname{Tr}(KA)&=\operatorname{Tr}(K\sigma)=1.
+ \tag{535.5}
+\end{aligned}
+$$
+
+Here the displayed identity for $K$ uses the zero extensions on each $\operatorname{supp}s_j$. Write $H_s$ for the support projection of $s$. A completed supported reference-Petz decoder is
+
+$$
+ \mathcal D_\sigma(Z)=
+ \sqrt\sigma\,C^*(s^{-1/2}Zs^{-1/2})\sqrt\sigma
+ +\operatorname{Tr}((I-H_s)Z)\,\zeta,
+ \tag{535.6}
+$$
+
+where $\zeta$ is any fixed joint density. It is CPTP, and
+
+$$
+ \mathcal D_\sigma(r)=\sqrt\sigma K\sqrt\sigma,\qquad
+ q_{\rm dec}:=\|\rho-\mathcal D_\sigma(r)\|_1.
+ \tag{535.7}
+$$
+
+The completion contributes zero at $r$. Although $C,J$ act only on the environment, $\mathcal D_\sigma$ is in general a joint reference-dependent decoder.
+
+Proof. Finite-dimensional support containment gives $\rho\le L\sigma$ for some finite $L$; applying $C$ gives $r\le Ls$. For the other containment, let $\sigma_{jj}$ be a diagonal sector compression of $\sigma$. If $u\in\ker s_j$, then
+$\sum_m\langle u\otimes m,\sigma_{jj}(u\otimes m)\rangle=0$.
+Every term is nonnegative. Positivity therefore makes $\sigma$ annihilate each $u\otimes m$, including all cross-sector matrix elements involving these vectors. Hence $\sigma$ is supported on $\bigoplus_j\operatorname{supp}s_j\otimes M_j=\operatorname{supp}A$, the equality using faithfulness of $\tau_j$.
+
+The block logarithms of (535.3) give $D(\rho\Vert A)=D(r\Vert s)$: the $\log\tau_j$ terms cancel, with the original sector weights. This is the source-exact case of the Pythagoras identity proved in Theorem 504.1; no relative-order estimate is used in this cancellation. Subtracting entropies proves the trace formula for $\delta$, and data processing under $C$ proves its nonnegativity. The tensor inverse calculation gives $K$ in (535.5), so
+
+$$
+ \operatorname{Tr}(K\sigma)
+ =\operatorname{Tr}(s^{-1/2}rs^{-1/2}s)=\operatorname{Tr}r=1.
+$$
+
+The same computation with $A$ gives one. The first term of (535.6) is CP and has trace $\operatorname{Tr}(H_s Z)$; its completion is CP and supplies the complementary trace. This proves the channel assertion and (535.7). No full-rank approximation is needed. $\square$
+
+## 536. Actual lost entropy controls the source decoder
+
+**theorem 536.1 (nonnegative real spectral weights).** Under §535, let $E_a$ and $\Pi_\lambda$ be the full spectral projections of $A$ and $\sigma$ at positive eigenvalues $a,\lambda$. Define
+
+$$
+ w(\lambda,a)=\operatorname{Re}\operatorname{Tr}(\rho\Pi_\lambda E_a),
+ \qquad y(\lambda,a)=\sqrt{\lambda/a}.
+ \tag{536.1}
+$$
+
+If every $w(\lambda,a)\ge0$, then
+
+$$
+ q_{\rm dec}^2\le4(1-e^{-\delta})\le4\delta.
+ \tag{536.2}
+$$
+
+The sufficient condition $[r,s]=0$ guarantees these nonnegative weights. It imposes neither $[P,Q]=0$ nor $[\sigma,W]=0$. The bound is independent of all dimensions, spectral floors and retained likelihood norms.
+
+Proof. Zero-eigenvalue weights vanish by the support containments in Lemma 535.1. Full spectral projections already account for multiplicity. Summing the positive-spectrum weights and their logarithmic moment gives
+
+$$
+ \sum_{\lambda,a}w(\lambda,a)=1,\qquad
+ \sum_{\lambda,a}w(\lambda,a)\log y(\lambda,a)=-\delta/2.
+ \tag{536.3}
+$$
+
+Indeed the second sum is $\tfrac12\operatorname{Tr}\rho(\log\sigma-\log A)$. Define the Hilbert–Schmidt amplitudes
+
+$$
+ N=\sqrt A\sqrt K,\qquad M=\sqrt\sigma\sqrt K.
+$$
+
+They have squared norms $\operatorname{Tr}(KA)=\operatorname{Tr}(K\sigma)=1$ and Gram states $NN^*=\rho$, $MM^*=\mathcal D_\sigma(r)$. Their overlap $z=\operatorname{Tr}(N^*M)$ has real part
+
+$$
+\begin{aligned}
+ \gamma:=\operatorname{Re}z
+ &=\operatorname{Re}\operatorname{Tr}(K\sqrt A\sqrt\sigma)\\
+ &=\operatorname{Re}\operatorname{Tr}(\rho\sqrt\sigma A^{-1/2})
+ =\sum_{\lambda,a}w(\lambda,a)y(\lambda,a).
+ \tag{536.4}
+\end{aligned}
+$$
+
+For nonnegative weights, scalar Jensen and (536.3) give $\gamma\ge e^{-\delta/2}$. Vectorizing $N,M$ gives unit purifications of their Gram states. The trace distance of these pure states is $2\sqrt{1-|z|^2}$, and partial trace contracts trace norm. Thus $q_{\rm dec}^2\le4(1-|z|^2)\le4(1-e^{-\delta})$. The last inequality in (536.2) follows from $1-e^{-\delta}\le\delta$.
+
+If $[r,s]=0$, (535.3) implies $[\rho,A]=0$. Consequently $E_a\rho$ is positive, and $w(\lambda,a)=\operatorname{Tr}(\Pi_\lambda E_a\rho)\ge0$. This is the same positive-weight mechanism as continuation I, Theorem 38.1, now with the genuine quotient loss $\delta$ and its actual source decoder. $\square$
+
+## 537. A conditional debit for signed spectral weights
+
+**theorem 537.1 (signed-weight control).** Retain §535 without requiring nonnegative weights. With (536.1), put
+
+$$
+ c=e^{-\delta/2},\qquad g(z)=z-1-\log z,\qquad
+ N_-=\sum_{w(\lambda,a)<0}|w(\lambda,a)|\,
+             g\big(y(\lambda,a)/c\big).
+ \tag{537.1}
+$$
+
+Then, with $u_+=\max(u,0)$,
+
+$$
+ q_{\rm dec}^2\le4\left[1-e^{-\delta}(1-N_-)_+^2\right].
+ \tag{537.2}
+$$
+
+In particular, for any $\nu\ge0$, the additional actual budget $N_-\le\nu\delta$ implies
+
+$$
+ q_{\rm dec}\le2\sqrt{(1+2\nu)\delta}.
+ \tag{537.3}
+$$
+
+Proof. The moment identities (536.3)–(536.4) still hold for signed weights. They give $\sum w\log(y/c)=0$ and hence
+
+$$
+ \sum w g(y/c)=\gamma/c-1\ge-N_-.
+ \tag{537.4}
+$$
+
+Here $g\ge0$, so discarding the nonnegative-weight contribution proves the inequality. If $N_-<1$, then $\gamma\ge c(1-N_-)>0$ and $|z|\ge c(1-N_-)$. If $N_-\ge1$, use $|z|\ge0$. Thus in both cases $|z|\ge c(1-N_-)_+$, and the same purification argument proves (537.2). No nonnegative lower bound on the real overlap is asserted when $N_-\ge1$.
+
+If $\nu\delta\le1$, then
+
+$$
+ 1-e^{-\delta}(1-\nu\delta)^2
+ \le (1-e^{-\delta})+1-(1-\nu\delta)^2
+ \le(1+2\nu)\delta.
+$$
+
+If $\nu\delta>1$, the trivial $q_{\rm dec}\le2$ suffices for (537.3). This reuses the signed $g$-debit calculation of continuation I, Corollary 38.2. Source exactness alone supplies no uniform bound on $N_-/\delta$; the budget in (537.3) remains an independent hypothesis. $\square$
+
+## 538. Reverse benchmark transitivity and genuinely strict transfer
+
+**lemma 538.1 (supported reverse benchmark identity).** The completed decoder (535.6) satisfies
+
+$$
+ \mathcal D_\sigma(Y_C)=Y,\qquad e_C\ge e-q_{\rm dec}.
+ \tag{538.1}
+$$
+
+Proof. This is the benchmark transitivity used in Theorem 528.1, with its support factors made explicit. Let $V_i=I_R\otimes C_i$ be the physical quotient Kraus operators. Since $s=\sum_iV_i\sigma V_i^*$, positivity implies
+
+$$
+ (I-H_s)V_i\sqrt\sigma=0\quad\text{for every }i.
+$$
+
+The supported cancellation is $s^{-1/2}Y_Cs^{-1/2}=H_s W_C H_s$. Therefore
+
+$$
+\begin{aligned}
+ \mathcal D_\sigma(Y_C)
+ &=\sum_i\sqrt\sigma V_i^*H_s W_C H_sV_i\sqrt\sigma\\
+ &=\sqrt\sigma C^*(W_C)\sqrt\sigma
+ =\sqrt\sigma W\sqrt\sigma=Y.
+ \tag{538.2}
+\end{aligned}
+$$
+
+The completion term vanishes because $Y_C$ is supported on $H_s$. Environmental unitality gives $C^*(W_C)=W$. Contractivity yields $\|\mathcal D_\sigma(r)-Y\|_1\le e_C$; the triangle inequality proves (538.1). The proof uses reverse recovery of the benchmark and does not assert the generally false forward identity $C(Y)=Y_C$. $\square$
+
+**theorem 538.2 (conditional above-six implication).** Suppose the original physical source satisfies
+
+$$
+ \Delta>0,\qquad e^2>(6+\eta)\Delta,\qquad \eta>0.
+ \tag{538.3}
+$$
+
+Assume source exactness as in §535 and the signed-weight budget $N_-\le\nu\delta$. Define $\epsilon_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If
+
+$$
+ \frac{\delta}{\Delta}
+ \le\frac{\epsilon_\eta^2}{4(1+2\nu)},
+ \tag{538.4}
+$$
+
+then the actual recomputed output has
+
+$$
+ \Delta_C>0,\qquad \frac{e_C^2}{\Delta_C}>6+\eta/2.
+ \tag{538.5}
+$$
+
+For nonnegative spectral weights one may take $\nu=0$.
+
+Proof. Lemma 538.1 and (537.3) give
+
+$$
+\begin{aligned}
+ e_C&\ge e-2\sqrt{(1+2\nu)\delta}\\
+ &>\sqrt{(6+\eta)\Delta}-\epsilon_\eta\sqrt\Delta
+ =\sqrt{(6+\eta/2)\Delta}>0.
+\end{aligned}
+$$
+
+Physical data processing gives $0\le\Delta_C=\Delta-\delta\le\Delta$. If $\Delta_C=0$, equality for the supported partial trace from $R\otimes E'$ to $R$ forces $r=Y_C$, so $e_C=0$, a contradiction. This is the supported equality step already used in Theorem 506.1 and Corollary 510.2. Division by the actual positive output loss proves (538.5). $\square$
+
+Consequently, for any sequence of genuinely strict sources with a fixed margin $\eta>0$, bounded $\nu$ and $\delta=o(\Delta)$, these source-exact quotients transfer strictness eventually. There is no bound on $\|B\|$, sector count or discarded dimension in this implication. It neither constructs such a quotient for every strict source nor supplies an above-six source. Uniform quotient selection and uniform signed-weight control remain outstanding.
+
+## 539. A faithful physical family and its exact source decoder error
+
+Let $R,L,G$ be qubits, with $R$ retained, $L$ retained by the environmental quotient and $G$ a discarded classical sign bit. For $0<b,h\le1/4$, set
+
+$$
+\begin{gathered}
+ c_b=\frac{1-b^2}{1+b^2},\qquad s_b=\frac{2b}{1+b^2},\qquad
+ U_b=\begin{pmatrix}c_b&-s_b\\s_b&c_b\end{pmatrix},\\
+ F_b=I_R\otimes|0\rangle\langle0|_L
+       +U_b\otimes|1\rangle\langle1|_L,\\
+ D_s=\operatorname{diag}\left(\frac b2,\frac b2,
+                          \frac{1-b}2,\frac{1-b}2\right),\qquad
+ D_r=\operatorname{diag}\left(\frac13,\frac16,\frac16,\frac13\right),\\
+ X_{01}=|00\rangle\langle01|+|01\rangle\langle00|,\\
+ s=F_bD_sF_b^*,\quad r=F_bD_rF_b^*,\quad
+ H_b=\frac b2 F_bX_{01}F_b^*,\quad T_\pm=s\pm hH_b.
+ \tag{539.1}
+\end{gathered}
+$$
+
+The coordinate order in $D_s,D_r$ is retained-first $00,01,10,11$ on $R\otimes L$. On $R\otimes L\otimes G$ take
+
+$$
+ \rho=r\otimes I_G/2,\qquad
+ \sigma=\tfrac12T_+\otimes|+\rangle\langle+|_G
+       +\tfrac12T_-\otimes|-\rangle\langle-|_G,
+ \tag{539.2}
+$$
+
+where $|+\rangle,|-\rangle$ are just the two orthonormal classical labels. Let $C$ trace $G$, and $J$ append $I_G/2$. Then $C\rho=r$, $C\sigma=s$, $A=s\otimes I_G/2$ and $\rho=Jr$ exactly.
+
+**proposition 539.1 (faithfulness and the exact square-root debit).** Both physical inputs in (539.2) are faithful, $[r,s]=0$, and
+
+$$
+ \delta=-\frac14\log(1-h^2),\qquad
+ q_{\rm dec}^2=\frac{h^2}{4}
+                +\frac{(1-\sqrt{1-h^2})^2}{36}.
+ \tag{539.3}
+$$
+
+Proof. Unitary conjugation by $F_b$ preserves the diagonal spectra of $r,s$ and gives their commutation. The eigenvalues of $\rho$ are those of $D_r/2$, each repeated for the two signs. The rare two-dimensional cell of each $T_\pm/2$ has eigenvalues $b(1+h)/4,b(1-h)/4$; its other two eigenvalues are $(1-b)/4$. Thus all eight eigenvalues of each input are positive, and both traces equal one.
+
+Work in the $F_b$ eigen-coordinates on $R\otimes L$. Only the first two coordinates vary with $h$. On this rare cell write
+
+$$
+ R_0=\operatorname{diag}(1/3,1/6),\qquad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ v=\sqrt{1-h^2}.
+$$
+
+Here the quotient reference is $(b/2)I_2$, its source is $R_0$, and the sign reference blocks are $(b/4)(I_2\pm hX)$. Since
+
+$$
+ \log(I_2\pm hX)=\tfrac12\log(1-h^2)I_2
+                   \pm\operatorname{arctanh}(h)X,
+$$
+
+the logarithmic terms odd in $X$ have zero expectation in $R_0$. Summing the two sign blocks of source $R_0/2$, of total rare mass $\operatorname{Tr}R_0=1/2$, gives $\delta=-\log(1-h^2)/4$. All remaining coordinates cancel exactly.
+
+The supported decoder is (535.6), not the reset $J$. Its rare core likelihood is $(2/b)R_0$. Write the positive roots
+
+$$
+ S_\pm=\sqrt{I_2\pm hX}=aI_2\pm dX,
+ \quad a^2=\frac{1+v}{2},\quad d^2=\frac{1-v}{2},\quad 2ad=h.
+$$
+
+In each sign block the decoded rare matrix is $S_\pm R_0S_\pm/2$. Direct multiplication gives
+
+$$
+ R_0-S_\pm R_0S_\pm
+ =\begin{pmatrix}
+ (1-v)/12&\mp h/4\\
+ \mp h/4&-(1-v)/12
+ \end{pmatrix}.
+ \tag{539.4}
+$$
+
+Its eigenvalues are $\pm\sqrt{(1-v)^2/144+h^2/16}$. The actual source residual in each sign is half this matrix; adding the two sign trace norms gives
+
+$$
+ q_{\rm dec}=2\sqrt{(1-v)^2/144+h^2/16}.
+$$
+
+On the other two core coordinates the decoder recovers the source exactly. Squaring proves (539.3), including all physical block weights. $\square$
+
+## 540. Exact noncommuting marginals, positive output loss and its limit
+
+**proposition 540.1 (marginal and output-loss calculation).** For (539.1)–(539.2), the original physical retained marginals, independent of $h$, are
+
+$$
+\begin{aligned}
+ P&=\operatorname{diag}(1/3,1/6)
+       +U_b\operatorname{diag}(1/6,1/3)U_b^*,\\
+ Q&=\operatorname{diag}(b/2,(1-b)/2)
+       +U_b\operatorname{diag}(b/2,(1-b)/2)U_b^*.
+ \tag{540.1}
+\end{aligned}
+$$
+
+They satisfy
+
+$$
+\begin{gathered}
+ [P,Q]_{01}=-\frac{(1-2b)c_bs_b}{6}\ne0,\qquad
+ p_\pm:=\lambda_\pm(P)=\frac12\pm\frac{s_b}{6},\\
+ q_b:=\lambda_{\min}(Q)=\frac{1-(1-2b)c_b}{2}
+       =\frac{b(1+b-b^2)}{1+b^2}=b+O(b^2),\\
+ P=I_R/2+O(b),\qquad \|B\|\sim\frac1{2b}\longrightarrow\infty.
+ \tag{540.2}
+\end{gathered}
+$$
+
+The true output loss is positive for every $0<b,h\le1/4$. With $d_0=\tfrac53\log2-\log3>0$, it has the explicit formula and asymptotics
+
+$$
+\begin{aligned}
+ \Delta_C={}&\frac23\log2-\log3
+       -\big(p_+\log p_++p_-\log p_-\big)
+       +\frac12\log\frac{q_b(1-q_b)}{b(1-b)},\\
+ \Delta_C={}&d_0+b/2+O(b^2),\qquad
+ D(P\Vert Q)=-\tfrac12\log b-\log2+O(b^2).
+ \tag{540.3}
+\end{aligned}
+$$
+
+Proof. Tracing the physical sign bit first cancels the two perturbations, so it suffices to trace $r,s$ over $L$. This gives (540.1), without modifying either marginal. Let $Z=\operatorname{diag}(1,-1)$ and $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. Direct multiplication gives
+
+$$
+ P=\tfrac12I+\tfrac16(s_b^2Z-c_bs_bX),\qquad
+ Q=\tfrac12I-\tfrac12(1-2b)c_b(c_bZ+s_bX).
+ \tag{540.4}
+$$
+
+These formulas prove the commutator and eigenvalues in (540.2). More explicitly, the rotation
+
+$$
+ V_b=\frac1{\sqrt{1+b^2}}\begin{pmatrix}1&-b\\b&1\end{pmatrix}
+$$
+
+gives the exact simultaneous coordinate descriptions
+
+$$
+\begin{gathered}
+ V_b^*QV_b=\operatorname{diag}(q_b,1-q_b),\qquad
+ V_b^*PV_b=\begin{pmatrix}1/2&-s_b/6\\-s_b/6&1/2\end{pmatrix},\\
+ V_b^*BV_b=
+ \begin{pmatrix}
+ 1/(2q_b)&-s_b/(6\sqrt{q_b(1-q_b)})\\
+ -s_b/(6\sqrt{q_b(1-q_b)})&1/(2(1-q_b))
+ \end{pmatrix}.
+ \tag{540.5}
+\end{gathered}
+$$
+
+The off-diagonal entry of the last matrix is $O(\sqrt b)$, its upper diagonal entry is $1/(2b)+O(1)$, and its lower one is $1/2+O(b)$. This proves the likelihood asymptotic. In particular, this is not a hidden bounded-likelihood example.
+
+Because $r,s$ commute with the spectra in (539.1), their relative entropy is exactly
+
+$$
+ D(r\Vert s)=\frac23\log2-\log3-\frac12\log(b(1-b)).
+ \tag{540.6}
+$$
+
+The two diagonal entries of $V_b^*PV_b$ are exactly $1/2$, so
+
+$$
+ D(P\Vert Q)=p_+\log p_++p_-\log p_-
+                   -\tfrac12\log(q_b(1-q_b)).
+ \tag{540.7}
+$$
+
+Subtracting (540.7) from (540.6) proves the first line of (540.3). The exact determinant ratio is
+
+$$
+ \frac{q_b(1-q_b)}{b(1-b)}
+ =1+\frac{b(1-2b)^2}{(1-b)(1+b^2)^2}
+ =1+b+O(b^2).
+ \tag{540.8}
+$$
+
+Also $p_+\log p_++p_-\log p_-=-\log2+O(b^2)$ and $q_b(1-q_b)=b+O(b^3)$. These give both expansions in (540.3), displaying the cancellation of the diverging marginal relative entropy.
+
+For strict positivity at every stated $b$, suppose $\Delta_C=0$. Supported Petz equality for the partial trace over $L$ gives $r=Y_C$. Reorder into the two $L$ blocks and put $D_b=\operatorname{diag}(b/2,(1-b)/2)$. The $L=0$ block forces
+
+$$
+ B=\operatorname{diag}\left(\frac{2}{3b},\frac1{3(1-b)}\right),
+$$
+
+whereas the $L=1$ block forces
+
+$$
+ U_b^*BU_b=\operatorname{diag}\left(\frac1{3b},\frac2{3(1-b)}\right).
+$$
+
+Their traces could agree only at $b=1/2$, outside the parameter range. Thus equality is impossible, and data processing implies $\Delta_C>0$. $\square$
+
+## 541. Complete benchmark asymptotics and sharp square-root order
+
+**proposition 541.1 (the faithful sharpness family at diverging likelihood).** In §539,
+
+$$
+ e_C=\frac13+O(\sqrt b),\qquad
+ |e-e_C|\le\frac{4h}{\sqrt{1-h}}.
+ \tag{541.1}
+$$
+
+Along $h=t$, $b=t^4$ as $t\downarrow0$, all inputs are faithful, $[P,Q]\ne0$, $\Delta_C>0$, and
+
+$$
+\begin{gathered}
+ \|B\|\sim\frac1{2t^4},\qquad
+ \delta=\frac{t^2}{4}+O(t^4),\qquad
+ q_{\rm dec}^2=\frac{t^2}{4}+O(t^4),\qquad
+ \frac{q_{\rm dec}}{\sqrt\delta}\longrightarrow1,\\
+ \Delta_C=d_0+\frac{t^4}{2}+O(t^8),\qquad
+ \Delta=\Delta_C+\delta=d_0+\frac{t^2}{4}+O(t^4),\\
+ e_C\longrightarrow\frac13,\qquad e\longrightarrow\frac13,\qquad
+ \frac{e^2}{\Delta},\ \frac{e_C^2}{\Delta_C}
+       \longrightarrow\frac1{9d_0}<2.
+ \tag{541.2}
+\end{gathered}
+$$
+
+Thus a uniform improvement $q_{\rm dec}=o(\sqrt\delta)$ is impossible even in the faithful source-exact subclass with nonnegative spectral weights, positive output loss and diverging retained likelihood. This is sharpness of the square-root order, not a claim that the coefficient four in (536.2) is optimal.
+
+Proof. In $L$-block order, with $D_b$ as in the proof of Proposition 540.1 and $R_0=\operatorname{diag}(1/3,1/6)$, $R_1=\operatorname{diag}(1/6,1/3)$, the actual output source and recomputed benchmark are
+
+$$
+\begin{aligned}
+ r&=R_0\oplus U_bR_1U_b^*,\\
+ Y_C&=Z_0\oplus Z_1,\\
+ Z_0&=\sqrt{D_b}B\sqrt{D_b},\\
+ Z_1&=U_b\sqrt{D_b}(U_b^*BU_b)\sqrt{D_b}U_b^*.
+ \tag{541.3}
+\end{aligned}
+$$
+
+To evaluate these blocks without a false continuity assertion at singular $Q$, use (540.5). Since $V_b=I+O(b)$, in the original retained coordinates
+
+$$
+ B_{00}=\frac1{2b}+O(1),\quad
+ B_{11}=\frac12+O(b),\quad B_{01}=O(1).
+ \tag{541.4}
+$$
+
+The same three estimates hold for $U_b^*BU_b$, since $U_b=I+O(b)$. Multiplication by $\sqrt{D_b}$ gives diagonal entries $1/4+O(b)$ and off-diagonal entries $O(\sqrt b)$. Consequently $Z_0=I_2/4+O(\sqrt b)$ and $Z_1=I_2/4+O(\sqrt b)$ in operator norm. Formula (541.3) and finite-dimensional trace-norm continuity now give
+
+$$
+ e_C=\|R_0-I_2/4\|_1+\|R_1-I_2/4\|_1+O(\sqrt b)
+     =\frac16+\frac16+O(\sqrt b).
+$$
+
+For the input benchmark, $-s\le H_b\le s$ in (539.1), so
+
+$$
+ (1-h)A\le\sigma\le(1+h)A.
+$$
+
+There is one quotient sector, with core reference rank four. Apply the likelihood-weighted amplitude bound proved in §505, Theorem 505.2, with its rank parameter equal to four and relative-order parameter $h$. It gives
+
+$$
+ \|Y-JY_C\|_1\le2\sqrt{\frac{4h^2}{1-h}}
+                   =\frac{4h}{\sqrt{1-h}}.
+ \tag{541.5}
+$$
+
+Because $\rho=Jr$ and appending a density preserves the trace norm of a Hermitian operator, $\|\rho-JY_C\|_1=e_C$. The reverse triangle inequality proves the second part of (541.1). This separate benchmark comparison is essential: the one-sided decoder inequality (538.1) alone would not prove $e-e_C\to0$.
+
+The expansions of (539.3) give $\delta=t^2/4+O(t^4)$ and $q_{\rm dec}^2=t^2/4+O(t^4)$. Proposition 540.1 gives the likelihood and loss expansions in (541.2); (541.1) gives the two residual limits. Finally
+
+$$
+ d_0=D\big((2/3,1/3)\Vert(1/2,1/2)\big)>1/18.
+$$
+
+For this strict binary Pinsker inequality, the second derivative of $D((u,1-u)\Vert(1/2,1/2))$ is $1/[u(1-u)]\ge4$, strictly larger away from $u=1/2$; integration from $1/2$ to $2/3$ gives $d_0>2(1/6)^2$. Hence $1/(9d_0)<2$. This completes the sharpness derivation and the actual input/output score calculation. $\square$
+
+The sequence in (541.2) has $\delta=o(\Delta)$ and nonnegative weights, but both scores are eventually below two. This sharpness argument supplies no strictly-above-six source for (538.3), no obstruction to every environmental encoder, and no resolution of the unrestricted retained-qubit question $C(2)\le6$. Theorem 538.2 concerns an already strict physical source satisfying its own quotient and weight hypotheses. Diverging retained likelihood alone is not an additional small-lost-entropy decoder obstruction in that stated class; choosing suitable quotients for arbitrary strict sources remains open.
+
+The mathematical source is the [source-exact quotient proof](petz-source-exact-quotient-evidence/proof.txt); the [Pro audit](petz-source-exact-quotient-evidence/petz-oracle-answer.txt) checks its central decoder, signed-weight, strict-transfer and rare-cell calculations and requests the explicit asymptotics supplied above. The scalar spectral-weight and signed-debit methods are inherited from continuation I, Theorem 38.1 and Corollary 38.2, with the fidelity precedent in [base Theorem 37.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#37-ordinary-petz-fidelity-for-blocks-with-distinct-environment-labels). The entropy cancellation, benchmark amplitude comparison and supported zero-loss step reuse the proofs of [VI Theorem 504.1](#504-any-proposed-multiplicity-quotient-exact-pythagoras-and-source-stability), [Theorem 505.2](#505-weighted-resolvent-control-of-the-recomputed-ordinary-benchmark) and [Theorem 506.1](#506-strict-score-budgets-and-one-common-environment-only-collective-decoder), respectively; [VI Theorem 528.1](#528-a-finite-test-for-the-prescribed-environmental-encoder) supplies the earlier benchmark-transitivity context. The [portable replay](petz-source-exact-quotient-evidence/portable-replay.py) and its [saved output](petz-source-exact-quotient-evidence/portable-replay.json) distinguish exact algebraic identities from finite high-precision physical checks. The quantified statements and limits are proved here analytically. This append makes no Lean or kernel-verification claim.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,59 @@
+**lemma 535.1 (supports, true removed entropy and the actual decoder).** In (535.1)–(535.3), $\operatorname{supp}r_j\subseteq\operatorname{supp}s_j$ and $\operatorname{supp}\sigma\subseteq\operatorname{supp}A$. Use inverse powers and logarithms only on their actual supports, and extend inverse powers by zero. The actual output quantities are
+
+$$
+\begin{gathered}
+ W_C=B\otimes I_{E'},\qquad Y_C=\sqrt s W_C\sqrt s,\qquad
+ e_C=\|r-Y_C\|_1,\\
+ \Delta_C=D(r\Vert s)-D(P\Vert Q),\qquad
+ \delta=\Delta-\Delta_C
+ =D(\rho\Vert\sigma)-D(r\Vert s)\ge0.
+ \tag{535.4}
+\end{gathered}
+$$
+
+The same original $P,Q,B$ occur at the output. Moreover
+
+$$
+\begin{aligned}
+ D(\rho\Vert A)&=D(r\Vert s),\qquad
+ \delta=\operatorname{Tr}\rho(\log A-\log\sigma),\\
+ K:=A^{-1/2}\rho A^{-1/2}
+ &=\bigoplus_j(s_j^{-1/2}r_js_j^{-1/2})\otimes I_{M_j}
+ =C^*(s^{-1/2}rs^{-1/2}),\\
+ \operatorname{Tr}(KA)&=\operatorname{Tr}(K\sigma)=1.
+ \tag{535.5}
+\end{aligned}
+$$
+
+Here the displayed identity for $K$ uses the zero extensions on each $\operatorname{supp}s_j$. Write $H_s$ for the support projection of $s$. A completed supported reference-Petz decoder is
+
+$$
+ \mathcal D_\sigma(Z)=
+ \sqrt\sigma\,C^*(s^{-1/2}Zs^{-1/2})\sqrt\sigma
+ +\operatorname{Tr}((I-H_s)Z)\,\zeta,
+ \tag{535.6}
+$$
+
+where $\zeta$ is any fixed joint density. It is CPTP, and
+
+$$
+ \mathcal D_\sigma(r)=\sqrt\sigma K\sqrt\sigma,\qquad
+ q_{\rm dec}:=\|\rho-\mathcal D_\sigma(r)\|_1.
+ \tag{535.7}
+$$
+
+The completion contributes zero at $r$. Although $C,J$ act only on the environment, $\mathcal D_\sigma$ is in general a joint reference-dependent decoder.
+
+Proof. Finite-dimensional support containment gives $\rho\le L\sigma$ for some finite $L$; applying $C$ gives $r\le Ls$. For the other containment, let $\sigma_{jj}$ be a diagonal sector compression of $\sigma$. If $u\in\ker s_j$, then
+$\sum_m\langle u\otimes m,\sigma_{jj}(u\otimes m)\rangle=0$.
+Every term is nonnegative. Positivity therefore makes $\sigma$ annihilate each $u\otimes m$, including all cross-sector matrix elements involving these vectors. Hence $\sigma$ is supported on $\bigoplus_j\operatorname{supp}s_j\otimes M_j=\operatorname{supp}A$, the equality using faithfulness of $\tau_j$.
+
+The block logarithms of (535.3) give $D(\rho\Vert A)=D(r\Vert s)$: the $\log\tau_j$ terms cancel, with the original sector weights. This is the source-exact case of the Pythagoras identity proved in Theorem 504.1; no relative-order estimate is used in this cancellation. Subtracting entropies proves the trace formula for $\delta$, and data processing under $C$ proves its nonnegativity. The tensor inverse calculation gives $K$ in (535.5), so
+
+$$
+ \operatorname{Tr}(K\sigma)
+ =\operatorname{Tr}(s^{-1/2}rs^{-1/2}s)=\operatorname{Tr}r=1.
+$$
+
+The same computation with $A$ gives one. The first term of (535.6) is CP and has trace $\operatorname{Tr}(H_s Z)$; its completion is CP and supplies the complementary trace. This proves the channel assertion and (535.7). No full-rank approximation is needed. $\square$
+

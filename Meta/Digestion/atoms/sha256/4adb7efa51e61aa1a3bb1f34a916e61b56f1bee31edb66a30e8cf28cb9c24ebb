@@ -1,0 +1,109 @@
+**proposition 540.1 (marginal and output-loss calculation).** For (539.1)–(539.2), the original physical retained marginals, independent of $h$, are
+
+$$
+\begin{aligned}
+ P&=\operatorname{diag}(1/3,1/6)
+       +U_b\operatorname{diag}(1/6,1/3)U_b^*,\\
+ Q&=\operatorname{diag}(b/2,(1-b)/2)
+       +U_b\operatorname{diag}(b/2,(1-b)/2)U_b^*.
+ \tag{540.1}
+\end{aligned}
+$$
+
+They satisfy
+
+$$
+\begin{gathered}
+ [P,Q]_{01}=-\frac{(1-2b)c_bs_b}{6}\ne0,\qquad
+ p_\pm:=\lambda_\pm(P)=\frac12\pm\frac{s_b}{6},\\
+ q_b:=\lambda_{\min}(Q)=\frac{1-(1-2b)c_b}{2}
+       =\frac{b(1+b-b^2)}{1+b^2}=b+O(b^2),\\
+ P=I_R/2+O(b),\qquad \|B\|\sim\frac1{2b}\longrightarrow\infty.
+ \tag{540.2}
+\end{gathered}
+$$
+
+The true output loss is positive for every $0<b,h\le1/4$. With $d_0=\tfrac53\log2-\log3>0$, it has the explicit formula and asymptotics
+
+$$
+\begin{aligned}
+ \Delta_C={}&\frac23\log2-\log3
+       -\big(p_+\log p_++p_-\log p_-\big)
+       +\frac12\log\frac{q_b(1-q_b)}{b(1-b)},\\
+ \Delta_C={}&d_0+b/2+O(b^2),\qquad
+ D(P\Vert Q)=-\tfrac12\log b-\log2+O(b^2).
+ \tag{540.3}
+\end{aligned}
+$$
+
+Proof. Tracing the physical sign bit first cancels the two perturbations, so it suffices to trace $r,s$ over $L$. This gives (540.1), without modifying either marginal. Let $Z=\operatorname{diag}(1,-1)$ and $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. Direct multiplication gives
+
+$$
+ P=\tfrac12I+\tfrac16(s_b^2Z-c_bs_bX),\qquad
+ Q=\tfrac12I-\tfrac12(1-2b)c_b(c_bZ+s_bX).
+ \tag{540.4}
+$$
+
+These formulas prove the commutator and eigenvalues in (540.2). More explicitly, the rotation
+
+$$
+ V_b=\frac1{\sqrt{1+b^2}}\begin{pmatrix}1&-b\\b&1\end{pmatrix}
+$$
+
+gives the exact simultaneous coordinate descriptions
+
+$$
+\begin{gathered}
+ V_b^*QV_b=\operatorname{diag}(q_b,1-q_b),\qquad
+ V_b^*PV_b=\begin{pmatrix}1/2&-s_b/6\\-s_b/6&1/2\end{pmatrix},\\
+ V_b^*BV_b=
+ \begin{pmatrix}
+ 1/(2q_b)&-s_b/(6\sqrt{q_b(1-q_b)})\\
+ -s_b/(6\sqrt{q_b(1-q_b)})&1/(2(1-q_b))
+ \end{pmatrix}.
+ \tag{540.5}
+\end{gathered}
+$$
+
+The off-diagonal entry of the last matrix is $O(\sqrt b)$, its upper diagonal entry is $1/(2b)+O(1)$, and its lower one is $1/2+O(b)$. This proves the likelihood asymptotic. In particular, this is not a hidden bounded-likelihood example.
+
+Because $r,s$ commute with the spectra in (539.1), their relative entropy is exactly
+
+$$
+ D(r\Vert s)=\frac23\log2-\log3-\frac12\log(b(1-b)).
+ \tag{540.6}
+$$
+
+The two diagonal entries of $V_b^*PV_b$ are exactly $1/2$, so
+
+$$
+ D(P\Vert Q)=p_+\log p_++p_-\log p_-
+                   -\tfrac12\log(q_b(1-q_b)).
+ \tag{540.7}
+$$
+
+Subtracting (540.7) from (540.6) proves the first line of (540.3). The exact determinant ratio is
+
+$$
+ \frac{q_b(1-q_b)}{b(1-b)}
+ =1+\frac{b(1-2b)^2}{(1-b)(1+b^2)^2}
+ =1+b+O(b^2).
+ \tag{540.8}
+$$
+
+Also $p_+\log p_++p_-\log p_-=-\log2+O(b^2)$ and $q_b(1-q_b)=b+O(b^3)$. These give both expansions in (540.3), displaying the cancellation of the diverging marginal relative entropy.
+
+For strict positivity at every stated $b$, suppose $\Delta_C=0$. Supported Petz equality for the partial trace over $L$ gives $r=Y_C$. Reorder into the two $L$ blocks and put $D_b=\operatorname{diag}(b/2,(1-b)/2)$. The $L=0$ block forces
+
+$$
+ B=\operatorname{diag}\left(\frac{2}{3b},\frac1{3(1-b)}\right),
+$$
+
+whereas the $L=1$ block forces
+
+$$
+ U_b^*BU_b=\operatorname{diag}\left(\frac1{3b},\frac2{3(1-b)}\right).
+$$
+
+Their traces could agree only at $b=1/2$, outside the parameter range. Thus equality is impossible, and data processing implies $\Delta_C>0$. $\square$
+

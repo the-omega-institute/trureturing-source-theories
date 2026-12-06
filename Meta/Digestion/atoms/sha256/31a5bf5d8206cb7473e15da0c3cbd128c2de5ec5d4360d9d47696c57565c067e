@@ -1,0 +1,27 @@
+**lemma 538.1 (supported reverse benchmark identity).** The completed decoder (535.6) satisfies
+
+$$
+ \mathcal D_\sigma(Y_C)=Y,\qquad e_C\ge e-q_{\rm dec}.
+ \tag{538.1}
+$$
+
+Proof. This is the benchmark transitivity used in Theorem 528.1, with its support factors made explicit. Let $V_i=I_R\otimes C_i$ be the physical quotient Kraus operators. Since $s=\sum_iV_i\sigma V_i^*$, positivity implies
+
+$$
+ (I-H_s)V_i\sqrt\sigma=0\quad\text{for every }i.
+$$
+
+The supported cancellation is $s^{-1/2}Y_Cs^{-1/2}=H_s W_C H_s$. Therefore
+
+$$
+\begin{aligned}
+ \mathcal D_\sigma(Y_C)
+ &=\sum_i\sqrt\sigma V_i^*H_s W_C H_sV_i\sqrt\sigma\\
+ &=\sqrt\sigma C^*(W_C)\sqrt\sigma
+ =\sqrt\sigma W\sqrt\sigma=Y.
+ \tag{538.2}
+\end{aligned}
+$$
+
+The completion term vanishes because $Y_C$ is supported on $H_s$. Environmental unitality gives $C^*(W_C)=W$. Contractivity yields $\|\mathcal D_\sigma(r)-Y\|_1\le e_C$; the triangle inequality proves (538.1). The proof uses reverse recovery of the benchmark and does not assert the generally false forward identity $C(Y)=Y_C$. $\square$
+
