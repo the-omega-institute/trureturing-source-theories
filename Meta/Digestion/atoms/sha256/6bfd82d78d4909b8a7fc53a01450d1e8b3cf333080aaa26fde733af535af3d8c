@@ -1,0 +1,49 @@
+**Theorem 379.1 (Expanded spectral cone).** Under the physical assumptions
+of Theorem 373.1, every density on the same three-dimensional subspace
+with $\lambda_2\ge(6859/216)\lambda_1$ satisfies $\Delta(\rho)>1/50$.
+The explicit full-density neighborhood and homogeneous deficit in §377
+hold with the same margins for this enlarged cone.
+
+Proof. The root domain is now $0\le s\le1$ and $h\ge19/6$ when
+$\lambda_1>0$. Jensen's inequality for $-\log$ with weights $\lambda_i$
+gives $S(\rho)\ge-\log\sum_i\lambda_i^2\ge1-\sum_i\lambda_i^2$.
+The atanh series gives
+$$
+ \log2\le\frac23+\frac2{81}+\frac{2}{5\cdot3^5}\frac98<\frac{25}{36}.
+$$
+Set $a_*=(36/25)(255/1456)$. In (375.1), the lower envelope for $C$
+keeps its scalar reserve and gains $a_*(T^2-\sum_i m_i^2)/T$.
+Using $F_h,B_h,D_i,S$ of (376.1), multiply the improved lower matrix
+by the positive scalar $T$. Its trace and determinant at $S=1$ are
+$$
+\begin{aligned}
+ F_+&=TF_h+a_*(T^2-\sum_i m_i^2)S^2,& B_+&=TB_h,\\
+ P_{+,\rm tr}&=2F_++B_+,&
+ P_{+,\rm det}&=F_+^2+F_+B_++T^2S\sum_i x_iD_jD_k .
+\end{aligned}
+$$
+Here the two indices $j,k$ complement $i$ in each summand.
+Substitute $h=19/6+t$, retaining all powers of $t$. In the same simplex
+basis and with Bernstein degree 12 in $s$, formula (376.2) with 12
+in place of 6 gives the following exact rational minima.
+
+| Polynomial | Simplex degree | Degree in $t$ | Coefficient count | Minimum |
+| --- | ---: | ---: | ---: | ---: |
+| Trace | 2 | 6 | 546 | $15583083/59652320$ |
+| Determinant | 4 | 12 | 2535 | $15583083/596523200$ |
+
+The computation ranges over every simplex triple, every $t$ power
+through the indicated degree, and every $b=0,\dots,12$. Expanding each
+Bernstein basis term into powers of $s$ reconstructs both shifted
+polynomials exactly. In each polynomial the $t^0$ terms alone are
+strictly positive on the closed simplex and $[0,1]$. Thus the shifted
+Hermitian matrix is positive definite. Its separate scalar reserve
+$\epsilon_0T$ gives the strict margin, including at rank one by the
+approximation of §376. The same uniform modulus (377.1) proves the
+claimed full-density extension. A complex fixture on the expanded
+boundary uses spectrum $(27,216,6859)/7102$ and the Fourier frame of §378.
+
+The two Gibbs fields and the full entropy are those of the original
+physical functional (373.1). This cone is a sufficient domain at the
+specified unequal temperatures. [Wu, arXiv:2610.33686v1, Conjecture 3.14 and (3.54)–(3.55)](https://arxiv.org/abs/2610.33686v1)
+

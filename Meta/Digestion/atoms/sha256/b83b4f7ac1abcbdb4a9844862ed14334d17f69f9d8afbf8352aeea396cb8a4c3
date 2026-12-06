@@ -1,0 +1,30 @@
+**Corollary 377.1 (Uniform faithful extension).** For any complex
+$4\times4$ density $\sigma$ within trace norm $10^{-9}$ of a density
+$\rho$ in (373.2), one has $\Delta(\sigma)>1/100$.
+There is no vacuum-kernel, frame or phase restriction on $\sigma$.
+
+Proof. Put $\eta=\|\sigma-\rho\|_1\le1$. For positive contractions,
+operator monotonicity gives
+$\|A^a-B^a\|_{\rm op}\le\|A-B\|_{\rm op}^a$ for $0<a<1$:
+set $d=\|A-B\|_{\rm op}$, use $A\le B+dI$ and
+$(B+dI)^a\le B^a+d^aI$, and interchange $A,B$.
+Telescoping each directed mixed trace costs at most
+$4(\eta^{1/3}+\eta^{2/3})$; their total coefficient is
+$3/2+612/4097<2$. The affine variation is at most $(9/2)\eta$.
+The eigenvalue distributions have total variation $q\le\eta/2$;
+maximal coupling gives $|S(\sigma)-S(\rho)|\le h_2(q)+q\log3
+\le4\sqrt\eta$, where $h_2(q)=-q\log q-(1-q)\log(1-q)$.
+Here $-q\log q\le\sqrt q$,
+$-(1-q)\log(1-q)\le q$, and $\log3<2$ suffice.
+Since $\|\log D\|_{\rm op}<12$ and $\alpha<1/2$, altogether
+$$
+ |\Delta(\sigma)-\Delta(\rho)|
+ \le12\eta+8(\eta^{1/3}+\eta^{2/3})+2\sqrt\eta
+ \le\frac{2052003}{250000000}<\frac1{100}                 \tag{377.1}
+$$
+at $\eta\le10^{-9}$, using $\sqrt\eta\le10^{-4}$ for the last rational
+bound. Subtract from Theorem 373.1. In particular
+$\sigma=(1-\epsilon)\rho+\epsilon D$ is faithful and qualifies for
+$0<\epsilon\le1/(2\cdot10^9)$, since
+$\sigma\ge\epsilon D>0$ and $\|\sigma-\rho\|_1\le2\epsilon$. ∎
+

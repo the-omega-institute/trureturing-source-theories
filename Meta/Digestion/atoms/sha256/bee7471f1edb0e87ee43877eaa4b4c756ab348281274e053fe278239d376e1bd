@@ -1,0 +1,18 @@
+**Lemma 375.1 (Strict scalar reserve).** For all (373.3),
+$$
+ C\ge(11/50+\epsilon_0)T,\qquad
+ \epsilon_0=\frac{186858749995084240683}
+                  {293836119197890484633600}>0.           \tag{375.1}
+$$
+Proof. $C/T=\gamma_w+\gamma_c+\alpha S(\rho)-\alpha\log Z_0$,
+and $S(\rho)\ge0$. The positive atanh series gives
+$\log2\ge2(1/3+(1/3)^3/3)=56/81$. For $u=Z_0-1>0$,
+integrating $1/(1+t)=1-t+t^2-t^3/(1+t)$ gives
+$\log Z_0\le u-u^2/2+u^3/3$. Consequently
+$$
+ \gamma_w+\gamma_c-\kappa\frac{81}{56}(u-u^2/2+u^3/3)
+                 -\frac{11}{50}=\epsilon_0.
+$$
+This uses the full entropy identity; only its nonnegative intrinsic
+spectral entropy is bounded below. ∎
+

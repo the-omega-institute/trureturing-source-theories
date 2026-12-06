@@ -4216,3 +4216,355 @@ is claimed. The self-contained rational certificate proves the stated
 closed continuum domain and its quantitative faithful extension.
 
 ## 追加锚（本行以下为增补区）
+
+## 373. A closed normalized spectral cone at the original temperatures
+
+This append continues §§367–372 of
+`WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_V.md` at Theory
+`9d9fd3af08229436e7dd1f978dc4870832b8a458`. The shared normalization
+sources are main `8ec9d308d732c0a05e77de302dd3a39139443d17` and Mathlib
+`56a005855ea17e0b0958f73ec801ae140b0a1679`.
+
+Use ordinary unnormalized trace, natural logarithms, $p=3$, occupation
+order $00,01,10,11$, and the actual signed CAR representation
+$$
+ J_w=e\otimes I,\quad J_c=Z\otimes e,\quad
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+ \Pi=Z\otimes Z.
+$$
+Thus $J_j^2=0$, $J_jJ_j^*+J_j^*J_j=I$,
+$\{J_w,J_c\}=\{J_w,J_c^*\}=0$ and $\{\Pi,J_j\}=0$.
+The original inverse temperatures and cube-root Gibbs odds are
+$$
+ \beta_w=3\log2,\quad\beta_c=12\log2,\qquad(t_w,t_c)=(2,16),
+$$
+with
+$$
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+   \frac{\operatorname{diag}(1,4096)}{4097},\quad
+ \alpha=\alpha_3^*(12\log2)=\frac{255}{1456\log2},\quad
+ (\gamma_w,\gamma_c)=\left(\frac14,\frac9{16388}\right).
+$$
+For a density $\rho\ge0$, retain the complete physical functional
+$$
+\begin{aligned}
+ E_t(\rho)&=\gamma_t\left[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\right],\\
+ \Delta(\rho)&=E_2(\rho)+E_{16}(\rho)
+ -\alpha\left[\operatorname{Tr}\rho\log\rho
+                         -\operatorname{Tr}\rho\log D\right].
+ \tag{373.1}
+\end{aligned}
+$$
+Continuous powers and $0\log0=0$ cover singular inputs.
+
+**Theorem 373.1 (Closed cone, every complex eigenframe).** On
+$H_{\rm nv}=\operatorname{span}\{u_1=|01\rangle,u_2=|10\rangle,g=|11\rangle\}$,
+every density with sorted eigenvalues satisfying
+$$
+ 0\le\lambda_0\le\lambda_1\le\lambda_2,\qquad
+ \lambda_0+\lambda_1+\lambda_2=1,\qquad
+ \lambda_2\ge\frac{343}{8}\lambda_1                         \tag{373.2}
+$$
+has $\Delta(\rho)>1/50$. This is a compact closed domain in normalized
+spectral masses, including rank two, the repeated small-eigenvalue wall,
+and every rank-one density on $H_{\rm nv}$. All $U(3)$ frames are allowed.
+For $\lambda_1>0$ its exact root parametrization is
+$$
+ (\lambda_0,\lambda_1,\lambda_2)=\frac{(s^3,1,h^3)}T,
+ \quad T=1+s^3+h^3,\quad0\le s\le1,\quad h\ge7/2.         \tag{373.3}
+$$
+Here $h$ changes the spectrum, not either physical temperature.
+
+## 374. Exact elimination of the complex frame phases
+
+**Lemma 374.1 (Attained two-dimensional compression).** Put
+$z=(s,1,h)$, $m_i=z_i^3$, and, for an orthonormal eigenframe $v_i$,
+$$
+ x_i=|\langle g,v_i\rangle|^2,\quad
+ y_i=|\langle u_1,v_i\rangle|^2,\quad
+ a=\sum_i z_ix_i,\quad c=\sum_i z_i^2x_i,\quad q=\sum_i m_ix_i,
+ \quad S_1=\sum_i z_i,\quad S_2=\sum_i z_i^2.
+$$
+With $\kappa=255/1456$, use the exact rational constants
+$$
+\begin{gathered}
+ (A_w,B_w,A_c,B_c)=(1,1/2,576/4097,36/4097),\\
+ H_w=7/4-3\kappa,\quad H_c=36855/16388-12\kappa,\quad
+ Z_0=36873/32768,\\
+ C=(\gamma_w+\gamma_c)T+
+ \alpha[T\log T-s^3\log(s^3)-h^3\log(h^3)-T\log Z_0],\\
+ F=C+H_c(T-q)-A_ca(S_2-c)-B_cc(S_1-a),\\
+ d_i=(H_w-H_c)m_i-(A_w-A_c)a z_i^2-(B_w-B_c)c z_i.
+ \tag{374.1}
+\end{gathered}
+$$
+Then, exactly,
+$$
+ T\Delta(\rho)=F+\sum_i d_iy_i,\qquad
+ \min_{\text{frames at }x}T\Delta=F+\lambda_{\min}(M_x),  \tag{374.2}
+$$
+where $M_x$ compresses $\operatorname{diag}(d_i)$ to
+$\sqrt{x}^{\perp}\subset\mathbb C^3$. Its trace and determinant are
+$$
+ b=\sum_i(1-x_i)d_i,\qquad e=\sum_i x_id_jd_k,
+ \quad\{i,j,k\}=\{0,1,2\}.                               \tag{374.3}
+$$
+Proof. The compressed jumps are $|u_1\rangle\langle g|$ and
+$-|u_2\rangle\langle g|$; the cold sign cancels with its adjoint in
+each directed mixed trace. The affine terms still use the original
+four-dimensional $J^*J=I-JJ^*$, including jumps leaving $H_{\rm nv}$.
+Since $D_{gg}=1/Z_0$, $D_{u_1u_1}=D_{gg}/8$ and
+$D_{u_2u_2}=D_{gg}/4096$, the full relative entropy, with
+$S(\rho)=-\operatorname{Tr}\rho\log\rho$, is
+$$
+ -S(\rho)+\log Z_0+\beta_w\langle u_1,\rho u_1\rangle
+                         +\beta_c\langle u_2,\rho u_2\rangle.
+$$
+This proves the first identity with both original Gibbs fields
+$\alpha\beta_w=3\kappa$, $\alpha\beta_c=12\kappa$ intact.
+Every $x_i\ge0$, $\sum_i x_i=1$ occurs. Rephase columns to make the
+$g$ row $\sqrt{x}$. Every complex unit row
+in $\sqrt{x}^{\perp}$ occurs as the $u_1$ row and extends to a unitary.
+Rayleigh minimization proves attainment; Cauchy–Binet gives (374.3)
+because the squared complementary minors are $x_i$. This includes all
+simplex faces and repeated spectra. No boundary-minimizer assumption,
+parity twirl or parity-even restriction is imposed. ∎
+
+## 375. A rational entropy envelope uniform in spectral scale
+
+**Lemma 375.1 (Strict scalar reserve).** For all (373.3),
+$$
+ C\ge(11/50+\epsilon_0)T,\qquad
+ \epsilon_0=\frac{186858749995084240683}
+                  {293836119197890484633600}>0.           \tag{375.1}
+$$
+Proof. $C/T=\gamma_w+\gamma_c+\alpha S(\rho)-\alpha\log Z_0$,
+and $S(\rho)\ge0$. The positive atanh series gives
+$\log2\ge2(1/3+(1/3)^3/3)=56/81$. For $u=Z_0-1>0$,
+integrating $1/(1+t)=1-t+t^2-t^3/(1+t)$ gives
+$\log Z_0\le u-u^2/2+u^3/3$. Consequently
+$$
+ \gamma_w+\gamma_c-\kappa\frac{81}{56}(u-u^2/2+u^3/3)
+                 -\frac{11}{50}=\epsilon_0.
+$$
+This uses the full entropy identity; only its nonnegative intrinsic
+spectral entropy is bounded below. ∎
+
+## 376. The complete 903-coefficient calculation
+
+**Lemma 376.1 (Positive trace and determinant on the unbounded cone).**
+Set $C_0=11/50$, $\delta=1/50$. Introduce formal simplex variables
+$x_0,x_1,x_2$, $S=x_0+x_1+x_2$, keeping $a,c,q$ as their linear
+moment polynomials. Form, entirely over $\mathbb Q$,
+$$
+\begin{aligned}
+ F_h&=(C_0-\delta)TS^2+H_c(TS-q)S
+              -A_ca(S_2S-c)-B_cc(S_1S-a),\\
+ D_i&=(H_w-H_c)m_iS-(A_w-A_c)a z_i^2-(B_w-B_c)c z_i,\\
+ B_h&=\sum_i(S-x_i)D_i,\\
+ P_{\rm tr}&=2F_h+B_h,\\
+ P_{\rm det}&=F_h^2+F_hB_h+S\sum_i x_iD_jD_k,
+                         \quad\{i,j,k\}=\{0,1,2\}.        \tag{376.1}
+\end{aligned}
+$$
+At $S=1$ these are the trace and determinant of
+$(F_0-\delta T)I+M_x$, where $F_0$ replaces $C$ by $C_0T$ in $F$.
+
+Here is a reproducible specification of every coefficient, including
+zeros before conversion. Expand (376.1) in powers of
+$(x_0,x_1,x_2,h,s)$, with coefficient $p_{ijkef}$, and put $h=7/2+t$.
+For each $i+j+k=n$ define
+$$
+ c_{ijkvf}=\sum_{e\ge v}p_{ijkef}\binom ev(7/2)^{e-v},
+ \qquad
+ \beta_{ijkvb}=\frac1{\binom n{i,j,k}}
+       \sum_{f=0}^{b}c_{ijkvf}\frac{\binom bf}{\binom6f}. \tag{376.2}
+$$
+Missing monomials are zero. The resulting basis is
+$\binom n{i,j,k}x_0^ix_1^jx_2^k t^v B_b^6(s)$, where
+$B_b^6(s)=\binom6b s^b(1-s)^{6-b}$. Enumerate all $i,j,k\ge0$ with
+sum $n$, all $0\le v\le d$, and all $0\le b\le6$:
+
+| Polynomial | $n$ | $d$ | Count | Exact minimum | Minimizing $(i,j,k,v,b)$ |
+|---|---:|---:|---:|---|---|
+| $P_{\rm tr}$ | 2 | 3 | 168 | $3642791/14913080$ | $(0,0,2,0,6)$ |
+| $P_{\rm det}$ | 4 | 6 | 735 | $13269926269681/889599820345600$ | $(0,0,4,0,6)$ |
+
+These are all $6\cdot4\cdot7+15\cdot7\cdot7=903$ coefficients;
+every one is strictly positive. To verify completeness, expand each
+$B_b^6$ back into powers: its contribution at $s^{b+r}$ is
+$\beta_{ijkvb}\binom n{i,j,k}\binom6b\binom{6-b}r(-1)^r$,
+$0\le r\le6-b$. Summing reproduces every shifted monomial exactly.
+
+The rational replay implements (376.1)–(376.2)
+using Python 3 standard-library `Fraction`, with no external inputs.
+Running `python3 ../wu/replay.py` from the delivery directory reproduces
+the two minima, all 903 strict signs and exact reverse reconstruction;
+it also checks the signed four-dimensional CAR/parity, twelve exact
+physical-compression fixtures (four complex), and the modulus below.
+For a deterministic fingerprint, sort coefficient keys lexicographically,
+serialize rows `[i,j,k,v,b,str(Fraction)]` using
+`json.dumps(rows,separators=(',',':')).encode()`, and take SHA-256:
+
+```text
+trace:       40c39dace0f669d4384cc0d36173e565a95bc6eca750739357836dc462783c62
+determinant: 47f78e95a3ae8bfa04225849f368968bf6143c83e03f2d7e8d6c05f902e7fa56
+```
+
+Proof of the continuum sign. For $t\ge0$, $0\le s\le1$ and the closed
+simplex, all basis factors are nonnegative. The simplex and Bernstein
+bases each sum to one. The $v=0$ contribution is at least the tabulated
+positive minimum and all $v>0$ contributions are nonnegative. Thus both
+polynomials are strictly positive on the entire unbounded domain.
+A two-dimensional Hermitian matrix with positive trace and determinant
+is positive definite. The true shifted matrix adds
+$(C-C_0T)I\ge\epsilon_0TI$, so (374.2) yields
+$\Delta(\rho)>1/50+\epsilon_0$ when $\lambda_1>0$.
+For rank one, approximate in its own frame by
+$(\varepsilon,\varepsilon,1-2\varepsilon)$ satisfying (373.2).
+Continuity gives $\Delta\ge1/50+\epsilon_0>1/50$ at every endpoint,
+proving Theorem 373.1. No finite $h$ cap or sampled sign inference is
+used. ∎
+
+## 377. Full-density neighborhood and positive homogeneous deficit
+
+**Corollary 377.1 (Uniform faithful extension).** For any complex
+$4\times4$ density $\sigma$ within trace norm $10^{-9}$ of a density
+$\rho$ in (373.2), one has $\Delta(\sigma)>1/100$.
+There is no vacuum-kernel, frame or phase restriction on $\sigma$.
+
+Proof. Put $\eta=\|\sigma-\rho\|_1\le1$. For positive contractions,
+operator monotonicity gives
+$\|A^a-B^a\|_{\rm op}\le\|A-B\|_{\rm op}^a$ for $0<a<1$:
+set $d=\|A-B\|_{\rm op}$, use $A\le B+dI$ and
+$(B+dI)^a\le B^a+d^aI$, and interchange $A,B$.
+Telescoping each directed mixed trace costs at most
+$4(\eta^{1/3}+\eta^{2/3})$; their total coefficient is
+$3/2+612/4097<2$. The affine variation is at most $(9/2)\eta$.
+The eigenvalue distributions have total variation $q\le\eta/2$;
+maximal coupling gives $|S(\sigma)-S(\rho)|\le h_2(q)+q\log3
+\le4\sqrt\eta$, where $h_2(q)=-q\log q-(1-q)\log(1-q)$.
+Here $-q\log q\le\sqrt q$,
+$-(1-q)\log(1-q)\le q$, and $\log3<2$ suffice.
+Since $\|\log D\|_{\rm op}<12$ and $\alpha<1/2$, altogether
+$$
+ |\Delta(\sigma)-\Delta(\rho)|
+ \le12\eta+8(\eta^{1/3}+\eta^{2/3})+2\sqrt\eta
+ \le\frac{2052003}{250000000}<\frac1{100}                 \tag{377.1}
+$$
+at $\eta\le10^{-9}$, using $\sqrt\eta\le10^{-4}$ for the last rational
+bound. Subtract from Theorem 373.1. In particular
+$\sigma=(1-\epsilon)\rho+\epsilon D$ is faithful and qualifies for
+$0<\epsilon\le1/(2\cdot10^9)$, since
+$\sigma\ge\epsilon D>0$ and $\|\sigma-\rho\|_1\le2\epsilon$. ∎
+
+**Proposition 377.2 (Literal original observable).** For $X\ge0$,
+put $G=D^{1/6}$, $Y=GXG$, $T_X=\operatorname{Tr}Y^3$, and
+$$
+ K_V(X)=\tfrac12\{V^*V,X\}-V^*XV,\qquad
+ L=\sum_{t=2,16}\left[\frac2{1+t^3}K_J+
+                         \frac{2t^3}{1+t^3}K_{J^*}\right].
+$$
+For $X\ne0$, the full unhalved homogeneous original deficit is exactly
+$$
+\begin{aligned}
+ \mathcal D(X)&=\frac98\operatorname{Tr}(Y^2GL(X)G)\\
+ &\quad-\alpha\left[\operatorname{Tr}(Y^3\log Y^3)-T_X\log T_X
+                              -\operatorname{Tr}(Y^3\log D)\right]\\
+ &=T_X\Delta(Y^3/T_X).                                   \tag{377.2}
+\end{aligned}
+$$
+Indeed $GJG^{-1}=t^{-1/2}J$ gives
+$$
+ GL_t(X)G=\frac2{1+t^3}\left[
+ \tfrac12\{J^*J,Y\}+\tfrac{t^3}2\{JJ^*,Y\}
+                             -tJ^*YJ-t^2JYJ^*\right].
+$$
+Multiply by $Y^2$, take $9/8$ times the trace and use cyclicity;
+$\gamma_t=9/[4(1+t^3)]$ gives $T_XE_t$. Scaling the logarithm proves
+the entropy identity. Therefore $\mathcal D(X)>T_X/50$ on the cone,
+and $\mathcal D(X)>T_X/100$ on the neighborhood of Corollary 377.1.
+Every faithful $\sigma$ there yields the positive invertible observable
+$X=D^{-1/6}\sigma^{1/3}D^{-1/6}$ and all its positive scalar multiples.
+The zero observable has deficit zero.
+
+## 378. An additional complex fixture, attribution and exact scope
+
+**Proposition 378.1 (Distinct spectrum with an interior spectral row).**
+Take spectrum $(1,8,343)/352$ and Fourier frame
+$U_{jk}=\omega^{jk}/\sqrt3$, $\omega=e^{2\pi i/3}$, with occupation
+rows $(u_1,u_2,g)$. Then
+$\rho_*=0\oplus U\operatorname{diag}(1,8,343)U^*/352$ is an
+admissible complex density in (373.2), at $s=1/2,h=7/2$, and
+$x=(1/3,1/3,1/3)$ is strictly interior. Its inverse observable in
+(377.2) has positive original deficit; its faithful mixtures above
+give positive invertible examples as well.
+
+This spectrum is outside §367's $h\in[49/25,51/25]$ strip and has no
+repetition. Its smallest gap is $7/352>1/1000$, whereas IV §229's
+common margin satisfies $m\le\gamma_c/2<1/1000$.
+For every spectral pair, the IV §230.2 sufficient modulus already
+contains a term at least
+$(A_w+B_w+A_c+B_c)2^{2/3}(7/352)^{1/3}>3/20$.
+Thus that test fails. The face test of IV §230.1 also fails:
+its $K\ge H_w+H_c>1$ and $\sqrt{2x_k}=\sqrt{2/3}>1/2$.
+The hot sector $\beta_w+\beta_c\le4/5$ and equal-temperature theorem
+do not apply, since $15\log2\ge10$ and $\beta_w\ne\beta_c$.
+The vacuum kernel also excludes the preceding faithful four-root boxes.
+This establishes an extension beyond these specific preceding criteria;
+no disjointness from every earlier sufficient sector is claimed.
+
+## 379. The spectral purity contribution
+
+**Theorem 379.1 (Expanded spectral cone).** Under the physical assumptions
+of Theorem 373.1, every density on the same three-dimensional subspace
+with $\lambda_2\ge(6859/216)\lambda_1$ satisfies $\Delta(\rho)>1/50$.
+The explicit full-density neighborhood and homogeneous deficit in §377
+hold with the same margins for this enlarged cone.
+
+Proof. The root domain is now $0\le s\le1$ and $h\ge19/6$ when
+$\lambda_1>0$. Jensen's inequality for $-\log$ with weights $\lambda_i$
+gives $S(\rho)\ge-\log\sum_i\lambda_i^2\ge1-\sum_i\lambda_i^2$.
+The atanh series gives
+$$
+ \log2\le\frac23+\frac2{81}+\frac{2}{5\cdot3^5}\frac98<\frac{25}{36}.
+$$
+Set $a_*=(36/25)(255/1456)$. In (375.1), the lower envelope for $C$
+keeps its scalar reserve and gains $a_*(T^2-\sum_i m_i^2)/T$.
+Using $F_h,B_h,D_i,S$ of (376.1), multiply the improved lower matrix
+by the positive scalar $T$. Its trace and determinant at $S=1$ are
+$$
+\begin{aligned}
+ F_+&=TF_h+a_*(T^2-\sum_i m_i^2)S^2,& B_+&=TB_h,\\
+ P_{+,\rm tr}&=2F_++B_+,&
+ P_{+,\rm det}&=F_+^2+F_+B_++T^2S\sum_i x_iD_jD_k .
+\end{aligned}
+$$
+Here the two indices $j,k$ complement $i$ in each summand.
+Substitute $h=19/6+t$, retaining all powers of $t$. In the same simplex
+basis and with Bernstein degree 12 in $s$, formula (376.2) with 12
+in place of 6 gives the following exact rational minima.
+
+| Polynomial | Simplex degree | Degree in $t$ | Coefficient count | Minimum |
+| --- | ---: | ---: | ---: | ---: |
+| Trace | 2 | 6 | 546 | $15583083/59652320$ |
+| Determinant | 4 | 12 | 2535 | $15583083/596523200$ |
+
+The computation ranges over every simplex triple, every $t$ power
+through the indicated degree, and every $b=0,\dots,12$. Expanding each
+Bernstein basis term into powers of $s$ reconstructs both shifted
+polynomials exactly. In each polynomial the $t^0$ terms alone are
+strictly positive on the closed simplex and $[0,1]$. Thus the shifted
+Hermitian matrix is positive definite. Its separate scalar reserve
+$\epsilon_0T$ gives the strict margin, including at rank one by the
+approximation of §376. The same uniform modulus (377.1) proves the
+claimed full-density extension. A complex fixture on the expanded
+boundary uses spectrum $(27,216,6859)/7102$ and the Fourier frame of §378.
+
+The two Gibbs fields and the full entropy are those of the original
+physical functional (373.1). This cone is a sufficient domain at the
+specified unequal temperatures. [Wu, arXiv:2610.33686v1, Conjecture 3.14 and (3.54)–(3.55)](https://arxiv.org/abs/2610.33686v1)
+
+## 追加锚（本行以下为增补区）

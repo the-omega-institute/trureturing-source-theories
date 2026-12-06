@@ -1,0 +1,18 @@
+**Theorem 373.1 (Closed cone, every complex eigenframe).** On
+$H_{\rm nv}=\operatorname{span}\{u_1=|01\rangle,u_2=|10\rangle,g=|11\rangle\}$,
+every density with sorted eigenvalues satisfying
+$$
+ 0\le\lambda_0\le\lambda_1\le\lambda_2,\qquad
+ \lambda_0+\lambda_1+\lambda_2=1,\qquad
+ \lambda_2\ge\frac{343}{8}\lambda_1                         \tag{373.2}
+$$
+has $\Delta(\rho)>1/50$. This is a compact closed domain in normalized
+spectral masses, including rank two, the repeated small-eigenvalue wall,
+and every rank-one density on $H_{\rm nv}$. All $U(3)$ frames are allowed.
+For $\lambda_1>0$ its exact root parametrization is
+$$
+ (\lambda_0,\lambda_1,\lambda_2)=\frac{(s^3,1,h^3)}T,
+ \quad T=1+s^3+h^3,\quad0\le s\le1,\quad h\ge7/2.         \tag{373.3}
+$$
+Here $h$ changes the spectrum, not either physical temperature.
+
