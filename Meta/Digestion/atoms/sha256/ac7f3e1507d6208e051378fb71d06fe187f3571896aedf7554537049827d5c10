@@ -1,0 +1,16 @@
+**Proposition 693.1 (Faithful rare-sector family).** Fix a faithful retained state $P$ as in (688.1)–(688.3) and take any admissible $\tau$. There is a sequence with zero pinched perturbation, strictly positive loss tending to zero, and an unbounded operator norm of the relative off-block source difference.
+
+Proof. For $n\ge2$, use $n+1$ one-dimensional environmental blocks, put $m_n=1/n$, and let $F_n=\operatorname{diag}(1-m_n,m_n/n,\dots,m_n/n)$. On the span of the last $n$ coordinates put $\psi_n=n^{-1/2}\sum_{j=1}^n|j\rangle$ and $\theta_n=(1-1/n)|\psi_n\rangle\langle\psi_n|+I_n/n^2$. At reference $\sigma_\tau=Q_\tau\otimes F_n$ take the faithful source
+$$
+\rho_n=P\otimes\bigl((1-m_n)|0\rangle\langle0|+m_n\theta_n\bigr).
+$$
+Its exact retained marginal is $P$ and its pinched state and ordinary return both equal $P\otimes F_n$. On the rare sector the relative difference after conjugation by $(P\otimes F_n)^{-1/2}$ is
+$$
+I_2\otimes(1-1/n)\bigl(n|\psi_n\rangle\langle\psi_n|-I_n\bigr).
+$$
+Its operator norm is $(1-1/n)(n-1)$. The direct-sum entropy identity and convexity in the first argument give
+$$
+0<\Delta_n=m_nD(\theta_n\Vert I_n/n)\le m_n(1-1/n)\log n\longrightarrow0.
+$$
+The full trace-norm return error is $2m_n(1-1/n)^2$, by the eigenvalues of $|\psi_n\rangle\langle\psi_n|-I_n/n$. The same family thus meets the hypotheses with vanishing loss even when its relative source coherence diverges.
+

@@ -1,0 +1,73 @@
+**Lemma 689.1 (Weighted diagonal pairing).** For every Hermitian
+contraction $H$, let $H_0=\mathcal E(H)$, $G=H-H_0$, and
+$W_0=\operatorname{Tr}MH_0^2$, $W_\perp=\operatorname{Tr}MG^2$.
+Uniformly over all blocks, masses and dimensions,
+$$
+ \begin{gathered}
+ W_0+W_\perp=\operatorname{Tr}MH^2\le A,\qquad
+ \rho_0\le(1+C_P'\varepsilon)P\otimes F
+       \le2(1+C_P'\varepsilon)M,\\
+ |\operatorname{Tr}H_0(\rho_0-\widehat\rho)|
+ \le2(1+C_P'\eta)\sqrt{\Delta_0W_0}
+       +C_P'\eta\sqrt{\Delta_0}.
+ \tag{689.2}
+ \end{gathered}
+$$
+Here and below $C_P'$ denotes constants depending only on $P$, whose
+values may increase between estimates.
+
+Proof. The conditional expectation bimodule identity gives
+$\mathcal E(H_0G)=\mathcal E(GH_0)=0$. Since $M$ is block diagonal,
+the cross terms have zero $M$-weighted trace. Also $H^2\le I$.
+In a normalized block, $P\otimes A_j\ge\lambda_{\min}(P)I/3$ and
+$\|X_j\|\le\varepsilon$. Relative domination therefore holds with
+constant $3/\lambda_{\min}(P)$. Reassembling multiplies both sides by
+$s_j/n_j$, so no block mass or global spectral floor enters. Finally
+$X_P\ge P/2$.
+
+For clarity, retain the quadratic forms before the final contraction
+bound in VIII (677.3)–(677.4). Write $R_j=P\otimes A_j$ and
+$\mathcal L_S(Y)=\int_0^\infty(S+z)^{-1}Y(S+z)^{-1}\,dz$. The local
+energy and residual in VIII (684.2), (685.7) are
+$$
+ \begin{aligned}
+ Q_j={}&\operatorname{tr}_jX_j\mathcal L_{R_j}(X_j)
+ -2\operatorname{Re}\operatorname{tr}_j
+       X_j\operatorname{diag}(\mathcal L_{A_j}(U_j),0)\\
+ &+p\operatorname{tr}_jU_j\mathcal L_{A_j}(U_j)
+       +2q\operatorname{tr}_jW_j^*A_j^{-1}W_j,\\
+ V_j={}&\begin{pmatrix}D\sqrt{A_j}(U_j)&A_j^{-1/2}W_j\\0&0\end{pmatrix},\\
+ E_j^{\rm lin}={}&X_j-V_j(P\otimes\sqrt{A_j})
+                         -(P\otimes\sqrt{A_j})V_j^*.
+ \end{aligned}
+ \tag{689.3}
+$$
+For any Hermitian block $K$, the shared potential (676.2) gives
+$$
+ |\operatorname{tr}_jKE_j^{\rm lin}|^2
+ \le2Q_j\operatorname{tr}_j[(X_P\otimes A_j)K^2].
+ \tag{689.4}
+$$
+Indeed diagonalize $A_j$, sum its oriented environmental entries in
+(677.3), and apply the same $X_P$ in (676.2) to each entry. The two
+resulting traces in (677.4) are equal for Hermitian $K$, giving the
+factor two in (689.4). The sum counts each ordered pair of environmental
+indices once. The support calculation takes the full set of local directions.
+
+Set $b_j^2=\|X_j\|_{2,j}^2+\|U_j\|_{2,j}^2+\|W_j\|_{2,j}^2$.
+The coercivity and expansions in VIII §§684–686 state
+$$
+ Q_j\ge c_Pb_j^2,\qquad
+ \Delta_0\ge(\tfrac12-C_P'\eta)\sum_js_jQ_j,
+ \tag{689.5}
+$$
+and the normalized return residual differs from $E_j^{\rm lin}$ by
+at most $C_P'\eta b_j$ in normalized trace norm. These estimates apply
+to $\rho_0$: their affine terms cancel using exactly (688.3), and
+their square-root expansion subtracts the linear residual before
+estimating the remainder. Apply (689.4) with $K=(H_0)_j$, sum with
+weights $s_j$, and use Cauchy–Schwarz. Its potential sum is exactly
+$W_0$. The remainder is at most
+$C_P'\eta\sum_js_jb_j\le C_P'\eta\sqrt{\Delta_0}$ by (689.5).
+This proves (689.2), including $\Delta_0=0$ by coercivity. ∎
+

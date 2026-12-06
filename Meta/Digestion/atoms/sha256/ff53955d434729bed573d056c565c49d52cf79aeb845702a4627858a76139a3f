@@ -1,0 +1,46 @@
+**Theorem 690.1 (Uniform entropy comparison).** Let $\rho_i$ be any
+experiment sharing the reference and block decomposition above, with
+true retained states $P_i$ in a compact faithful coherent family and
+$\inf_i|(P_i)_{01}|>0$. Assume (688.2) uniformly for their pinched
+sources. Let $\Delta_i$ be their true losses and $d_0=\sup_i\Delta_i$.
+There is a finite $K=\max\{1,K_1\}$, depending only on the retained
+family, such that
+$$
+ D(\rho_i\Vert\mathcal R(P_i))\le K\Delta_i,\qquad
+ \sup_i d\bigl(\rho_i^{\otimes N},
+                  \mathcal R^{\otimes N}(P_i^{\otimes N})\bigr)
+ \le\sqrt{1-e^{-KNd_0}}\quad(N\ge1).
+ \tag{690.1}
+$$
+This includes two copies and requires no smallness of $Nd_0$.
+It bounds the gap of optimized risks for decision losses in $[0,1]$.
+
+Proof. The normalized pinched source and return in each block have
+spectra in a common interval $[c_*,C_*]\subset(0,\infty)$, and their
+normalized Hilbert–Schmidt difference is at most $C b_j$, by the local
+source bound and the return expansion used in (689.5). On the segment
+between them the logarithmic differential has norm at most $1/c_*$.
+The Bregman remainder for $\operatorname{tr}Y\log Y$ is thus at most
+$\|Y-Z\|_2^2/(2c_*)$. On reassembling, scalar logarithms from $s_j/n_j$
+cancel, and the affine trace terms sum to zero since both global
+states have trace one. Consequently
+$D((\rho_i)_0\Vert\mathcal R(P_i))\le K_1(\Delta_i)_0$,
+uniformly by (689.5). Equation (688.5) now gives
+$D(\rho_i\Vert\mathcal R(P_i))\le
+(\Delta_i)_{\rm off}+K_1(\Delta_i)_0\le K\Delta_i$.
+
+The channel $\mathcal R$ is common to every label because it depends
+only on $\sigma$. For diagonal $U$ commuting
+with $Q_\tau$, with $\widetilde U=U\otimes I$,
+$\mathcal R_{\widetilde U\sigma\widetilde U^*}(UP_iU^*)
+=\widetilde U\mathcal R_\sigma(P_i)\widetilde U^*$.
+Thus making a coherence real is only a coordinate change in its estimate.
+
+For root fidelity $F(a,b)=\|\sqrt a\sqrt b\|_1$, use
+$F(a,b)\ge e^{-D(a\Vert b)/2}$, multiplicativity, and
+$d(a,b)\le\sqrt{1-F(a,b)^2}$. They prove (690.1) for the single
+common channel $\mathcal R^{\otimes N}$. The forward channel
+$T^{\otimes N}$ is exact. Pulling full-experiment decision rules back
+through the common decoder bounds their risk change by (690.1),
+while the exact forward channel gives the other comparison. ∎
+

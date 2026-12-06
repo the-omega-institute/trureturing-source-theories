@@ -1,0 +1,17 @@
+**Lemma 692.1 (Exact integral, including even sample counts).** For
+$n=2m+1$,
+$$
+ \delta_n(t)=a_n\int_0^t(1-v^2)^m\,dv,\qquad
+ a_n=\frac{(2m+1)\binom{2m}{m}}{2\,4^m},\qquad
+ \delta_{2m}(t)=\delta_{2m-1}(t)\quad(m\ge1).
+ \tag{692.1}
+$$
+Proof. With $p=(1+t)/2$, differentiation of
+$\sum_{j=m+1}^{2m+1}\binom{2m+1}{j}p^j(1-p)^{2m+1-j}$ telescopes to
+$(2m+1)\binom{2m}{m}p^m(1-p)^m$. Multiply by $dp/dt=1/2$ and
+integrate from $t=0$, where the gain is zero. For $2m$ observations,
+compare with the first $2m-1$. Only sums $+1$ and $-1$ can change the
+decision; the change in success probability is
+$\frac12[p\mathbb P_t(S_{2m-1}=-1)
+-(1-p)\mathbb P_t(S_{2m-1}=1)]=0$ by the binomial formula. ∎
+

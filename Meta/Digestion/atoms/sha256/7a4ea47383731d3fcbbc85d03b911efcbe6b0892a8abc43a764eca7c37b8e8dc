@@ -1,0 +1,48 @@
+**Theorem 692.2 (Exact Gaussian limit and uniform all-rates order).**
+If $N\to\infty$, $t\to0$, and $Nk(t)\to u\in[0,\infty)$, then
+$$
+ \delta_N(t)\longrightarrow\Phi(\sqrt{2u})-\tfrac12.
+ \tag{692.2}
+$$
+If instead $Nk(t)\to\infty$ with $t\to0$, the limit is $1/2$.
+For every integer $N\ge1$ and $0\le t\le1/2$, one has, for example,
+$$
+ \frac1{16}\min\{\sqrt{Nk(t)},1\}
+ \le\delta_N(t)\le\sqrt2\min\{\sqrt{Nk(t)},1\}.
+ \tag{692.3}
+$$
+Moreover, if $N\to\infty$ and $0<Nk(t)\to0$, then
+$\delta_N(t)\sim\sqrt{Nk(t)/\pi}$ without any further rate condition.
+
+Proof. The standardized sum under the positive label has mean shift
+$\sqrt N t/\sqrt{1-t^2}\to\sqrt{2u}$. A triangular-array CLT applies
+because the signs are bounded and their variances stay away from zero.
+The maximal binomial atom is $O(N^{-1/2})$ uniformly for $t\le1/2$,
+so ties do not affect the limit. This proves (692.2). For $Nk(t)\to
+\infty$, $Nt^2\to\infty$ and Hoeffding's inequality gives
+$\mathbb P_t(S_N\le0)\le e^{-Nt^2/2}\to0$.
+
+Here is a separate argument that remains effective at arbitrarily
+small $Nk(t)$. For $c_m=\binom{2m}{m}/4^m$, the recursion
+$c_{m+1}/c_m=(2m+1)/(2m+2)$ proves by induction
+$1/(2\sqrt m)\le c_m\le1/\sqrt{m+1}$ for $m\ge1$.
+Including $m=0$ directly gives $\sqrt n/4\le a_n\le\sqrt n$.
+For $0\le v\le\min(t,1/\sqrt n)$, Bernoulli's inequality gives
+$(1-v^2)^m\ge1-m/n\ge1/2$. Thus (692.1) yields
+$$
+ \tfrac18\min\{\sqrt n\,t,1\}\le\delta_n(t)
+ \le\min\{\sqrt n\,t,\tfrac12\}.
+ \tag{692.4}
+$$
+For even $N$, use $n=N-1\ge N/2$ and the exact equality in (692.1);
+for odd $N$ use $n=N$. Finally $k(0)=k'(0)=0$ and
+$1\le k''(t)=1/(1-t^2)\le4/3$ give
+$t^2/2\le k(t)\le2t^2/3$ on this interval. These facts imply
+(692.3) with the displayed constants. If $Nk(t)\to0$, the integrand
+in (692.1) is $1+O(Nt^2)$ uniformly on $[0,t]$. Stirling's formula
+gives $a_n\sim\sqrt{n/(2\pi)}$, proving the final equivalent.
+Thus the $N\Delta$ scale and square-root onset are optimal within
+the enlarged physical class. The exact profile (692.2) concerns the
+optimal common reverse radius of this subfamily; (690.1) is the
+uniform ordinary-Petz comparison. ∎
+
