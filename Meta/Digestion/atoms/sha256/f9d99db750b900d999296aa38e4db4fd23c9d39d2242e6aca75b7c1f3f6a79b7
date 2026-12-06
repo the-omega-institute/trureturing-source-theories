@@ -1,0 +1,41 @@
+**Proposition 29.1 (The same cubic composite family loses all savings).**
+Use the symbolic degree-three source in §26.4: attach a full binary
+tree with seven internal vertices to c by an edge, then prolong a
+leaf by a path. It has ten degree-three vertices, namely a,b,c and
+those seven internal vertices. Set d=4 and
+
+ m=1,797,704,374,725,291.
+
+On that SAME mask, at the respective smallest uniform current-list
+caps, radius nine has exact fixed optimum B0+4 and exact two-stage
+optimum B0+3 as in §26, while radius ten has exact fixed AND
+unrestricted adaptive optimum B0+2m=N.
+
+*Proof.* The exact integers are
+
+ K9(4)=10,786,226,248,351,744,
+ K10(4)=13,392,068,806,180,864,
+ M9=1+6m=10,786,226,248,351,747,
+ M10=1+9m=16,179,339,372,527,620.
+
+Thus the sufficient hypotheses of §26 and (28.2) both hold; here
+Delta=3 and 3m>=15. For radius nine, at most three extra fifth-segment
+queries touch at most six source vertices, leaving a degree-three
+vertex with no incident extra query. The §26 fixed criterion then
+fails. Any four extra fifth queries satisfy it. The exact two-stage
+extra count is ceil(12/5)=3. These are the antecedent theorems.
+For radius ten apply Theorem 28.1. Numerically,
+
+ B0=30,560,974,370,329,946;
+ radius nine fixed:      30,560,974,370,329,950;
+ radius nine two-stage:  30,560,974,370,329,949;
+ radius ten fixed and unrestricted adaptive:
+                        34,156,383,119,780,528.
+
+The source is specified symbolically, without allocating this enormous
+graph. The comparison uses different radii and their respective
+optimal caps M9,M10. Imposing M9 at radius ten would be impossible
+even at an honest full word. The radius-nine unrestricted adaptive
+optimum is still only known here to lie between B0 and B0+3; its
+two-stage value is not promoted to an unrestricted optimum. QED.
+

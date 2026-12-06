@@ -1,0 +1,23 @@
+**Theorem 27.6 (Exact sufficiently-large global maximum).** For every
+allowed source and every d>=2,
+
+ A10<=L_10(G,d)<=max(A10,K10(d)).                       (27.7)
+
+In particular, whenever A10>=K10(d),
+
+ L_10(G,d)=max{1+3m(d-1),1+2m(d-1)+Delta(d+1)}.         (27.8)
+
+In that regime honest centers attain the maximum if and only if
+m(d-1)>=Delta(d+1). If both m(d-1)>Delta(d+1) and M10>K10(d), the
+maximizing centers are exactly the codewords. At equality of M10
+and D10, maximum-degree single-vertical centers also maximize.
+
+*Proof.* Classify EVERY full center by its distance 0,1,2 or at least
+3 from C. Apply Corollary 27.2 and Lemmas 27.3–27.5; (27.5) is strictly
+below D10. Honest words attain M10 and the single-vertical words attain
+D10. This proves (27.7) and (27.8). Subtracting gives
+M10-D10=m(d-1)-Delta(d+1). Under the two stated strict inequalities,
+all three nonhonest center classes are strictly smaller than M10.
+No exact small-mask global maximum or optimal sufficient threshold
+is asserted. QED.
+

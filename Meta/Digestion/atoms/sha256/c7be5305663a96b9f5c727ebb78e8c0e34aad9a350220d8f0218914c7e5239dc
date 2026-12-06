@@ -1,0 +1,38 @@
+**Proposition 28.2 (Exact projected honest list and supplementary cap).**
+Use the §26 base readout Q0: all U,L segments, four prescribed segments
+of each P,Q path, and every actual vertical. Thus |Q0|=B0=17m-1 and
+exactly 2m fifth segments are omitted. After querying any subset of
+these fifths, let eta_e,theta_e indicate that the P,Q fifth segment
+on row e, respectively, is still omitted. At a projected honest word,
+the exact list of full currents has size
+
+ M10+(d-1)sum_e(eta_e+theta_e+eta_e theta_e).             (28.5)
+
+For EVERY source this gives a lower bound of 2m supplementary queries
+for a cap-M10 continuation on the honest zero transcript. Under the
+explicit hypothesis (28.2), the exact worst-case supplementary hard
+cap is 2m for fixed, two-stage and unrestricted continuations from Q0.
+
+*Proof.* Translate the projected honest word to zero. The six full
+pair costs in (27.3) become
+
+ 9-eta_e, 9-theta_e, 10, 11-theta_e,
+ 11-eta_e, 12-eta_e-theta_e,                            (28.6)
+
+in the same pair order. All UP,LQ,UL parameters remain. Additional
+PL currents are admitted exactly when eta_e=1, UQ exactly when
+theta_e=1, and PQ exactly when both are one. A nonzero source total
+still requires at least three rows and twelve observed horizontals.
+At zero total, two active rows cost at least sixteen observed
+horizontals, while three nonzero paths on one row cost at least
+twelve. Thus the displayed pair families exhaust the projected list
+and give (28.5), with d-1 distinct parameters per family.
+
+After ell distinct fifth-segment queries there are 2m-ell omissions.
+If b counts rows with both fifths omitted, the excess is
+(d-1)(2m-ell+b), with b>=max(0,m-ell). This is positive whenever
+ell<2m, regardless of the chosen subset or adaptation. Under (28.2),
+reading all fifths gives the full readout and attains the cap by
+Theorem 28.1. The upper assertion therefore retains exactly that
+hypothesis; (28.5) alone is not a global-cap upper bound. QED.
+

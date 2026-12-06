@@ -1,0 +1,22 @@
+**Proposition 29.2 (Failure of a uniform honest-maximizer extension).**
+Attach t leaves directly to a. Then m=5+t, Delta=t+3=m-2, and a full
+single-vertical defect at a has exact excess over the honest count
+
+ D10-M10=(m-2)(d+1)-m(d-1)=2(m-d-1).                  (29.1)
+
+For each fixed d, every m>d+1 therefore gives a nonhonest full center
+with strictly more candidates than any honest center. For d=4 this
+already occurs for every t>=1. For all sufficiently large m the exact
+global maximum on these stars is D10 by Theorem 27.6.
+
+*Proof.* Its exact list is (27.4); subtraction gives (29.1). D10 grows
+linearly in m at fixed d, while K10(d) is fixed, so (27.8) eventually
+applies. No projection or missing coordinate is involved in this
+example. The degree-three family of Proposition 29.1 and this star
+family have different locality hypotheses: no uniform vertex-check
+weight is asserted for unbounded-degree stars. The radius-nine
+uniform eventual honest-maximizer theorem of §23 thus cannot be
+extended unchanged to radius ten. Section 24 already gives exponent
+one at both radii; that exponent determines neither the maximizing
+center type nor the exact recovery query threshold. QED.
+

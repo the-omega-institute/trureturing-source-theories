@@ -1,0 +1,37 @@
+**Lemma 27.4 (Distance-two centers).** Every center at distance two
+from C satisfies
+
+ |L_10(rho)|<=B2=10+3(d-1)+2Delta<D10.                 (27.5)
+
+*Proof.* Translate a closest codeword to zero, so rho has exactly two
+nonzero coordinates i,j. Every candidate has weight at most twelve,
+and Lemma 27.1 is exhaustive. For a candidate z let h be the number
+of its support coordinates in {i,j}, and let a be the number matching
+the corresponding nonzero received symbols. Then
+
+ dist(z,rho)=wt(z)+2-h-a.                              (27.6)
+
+A weight-nine connector must contain a defect. Each horizontal lies
+in one connector family; a vertical lies in none. Thus at most two
+families contribute, for at most 2(d-1) currents.
+
+A UL current of weight ten with h=1 must match that symbol, giving
+at most one parameter per family. For h=2 all d-1 parameters are
+allowed. At most 2Delta UL families meet a defect, and at most one
+contains both: for two verticals this follows from source simplicity,
+and a horizontal fixes its row. An upper bound is therefore
+2Delta+(d-1), allowing overcounting.
+
+A UQ or PL current of weight eleven needs h=2 and a>=1. At most two
+such families contain both defects, each with at most two parameters
+matching one of the symbols. This contributes at most four. A PQ
+current of weight twelve must match both symbols and contributes
+at most one, since its row, if any, is unique. The four triangle
+families contribute at most one parameter each. Together with zero
+these bounds sum to B2. Order-two coincidences reduce these counts.
+Finally
+
+ D10-B2=(2m+Delta-3)(d-1)-9>=10(d-1)-9>0.
+
+QED.
+

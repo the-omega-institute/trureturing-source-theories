@@ -1,0 +1,49 @@
+**Theorem 28.1 (Exact fixed and unrestricted adaptive hard caps).**
+Assume
+
+ M10>=K10(d) and m(d-1)>=Delta(d+1).                    (28.2)
+
+Then the smallest attainable uniform full-current list cap is M10.
+At this cap the exact minimum fixed query count and the exact minimum
+unrestricted adaptive query hard cap are both
+
+ N=19m-1.                                             (28.3)
+
+*Proof.* Reading every physical mask coordinate and enumerating the
+finite parameter space in (27.1), retaining exactly the currents at
+distance at most ten, attains the cap by Theorem 27.6. This is a
+deterministic fixed policy. No efficient decoding algorithm is asserted.
+Ignoring off-mask replies preserves this upper guarantee.
+
+For the lower bound let F=L_10(0), so |F|=M10. All its currents have
+queried distance at most ten from the all-zero replies for EVERY Q.
+If any physical mask coordinate i is unqueried, choose a one-row
+weight-eleven current B_i containing i as follows:
+
+ i on U_e or Q_e:  (U_e,P_e,L_e,Q_e)=(x,0,0,-x);
+ i on P_e or L_e:  (U_e,P_e,L_e,Q_e)=(0,x,-x,0);
+ i the vertical at s: choose any incident row and its UQ current.
+
+Here x is any fixed nonzero residue. Both actual endpoint verticals
+are nonzero, and B_i has exactly eleven physical support coordinates.
+Since i is unqueried, its queried distance from zero is at most ten.
+It is distinct from every member of F. Hence, for every proper Q,
+
+ |L_Q^10(0)|>=M10+1.                                  (28.4)
+
+This rules out every smaller fixed set. For an unrestricted adaptive
+policy follow the static honest zero input and the full zero word.
+Before all N mask coordinates are read, (28.4) prevents any cap-M10
+output. The argument applies at every stopping time and imposes no
+base-readout or two-stage architecture. Off-mask queries only add to
+the total query count on this transcript.
+
+Finally the full zero word itself is a valid radius-ten received word
+for every member of F. Thus no smaller uniform list cap can be met,
+even with all queries. Together with the upper construction this
+proves both optimalities. QED.
+
+The lower bound (28.4) holds without (28.2). The role of (28.2) is to
+ensure that cap M10 is attainable on ALL full received words. If D10>M10,
+Lemma 27.3 already proves that cap impossible, even after all N queries.
+

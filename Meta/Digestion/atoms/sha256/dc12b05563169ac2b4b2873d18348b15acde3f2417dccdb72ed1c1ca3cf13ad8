@@ -1,0 +1,53 @@
+**Proposition 30.3 (Explicit finite erasure-recovery prescription).**
+If g|c, there exists the following actual completely positive
+trace-preserving recovery map for erasure of G on the code of
+Proposition 30.2. This uses its physical code projector and erasure
+channel, and is independent of classical current-list enumeration.
+
+*Proof and construction.* Let V:C^g -> H_G tensor H_R be a physical
+encoding isometry for that code, with R the actual unerased edge
+system. For an orthonormal basis {|a>} of H_G define
+E_a=(<a| tensor I_R)V. Scalar compression gives
+
+ E_a^*E_b=lambda_ab I_g,
+
+where lambda is positive and has trace one: positivity follows by
+testing any linear combination of the E_a, and trace one follows from
+sum_a E_a^*E_a=I_g. Choose a unitary U with
+U^*lambda U=diag(lambda_mu), and put F_mu=sum_a E_a U_a,mu. This is
+a unitary mixing of the erasure Kraus operators, so
+
+ F_mu^*F_nu=lambda_mu delta_mu,nu I_g,
+ Tr_G(V rho V^*)=sum_mu F_mu rho F_mu^*.
+
+Ignore the zero eigenvalues, whose F_mu vanish. Set
+W_mu=F_mu/sqrt(lambda_mu). Then W_mu are isometries into H_R with
+mutually orthogonal ranges. Put Pi=sum_mu W_mu W_mu^* and choose any
+physical code density matrix tau. On operators sigma on H_R define
+
+ R_G(sigma)=sum_mu V W_mu^* sigma W_mu V^*
+             +Tr((I_R-Pi)sigma) tau.                  (30.6)
+
+The first term is completely positive, and the second is a positive
+functional followed by state preparation, hence completely positive.
+The adjoint Kraus sum of the first term is Pi, and the second term
+has trace Tr((I_R-Pi)sigma), so their sum is trace preserving. On an
+erased code state,
+
+ Tr_G(V rho V^*)=sum_mu lambda_mu W_mu rho W_mu^*,
+ R_G(Tr_G(V rho V^*))=(sum_mu lambda_mu)V rho V^*
+                    =V rho V^*.
+
+This constructs a finite exact recovery channel. When g does not
+divide c, the nonscalar supported connector in Proposition 30.2
+violates the necessary compression condition, so no exact erasure
+recovery map exists for the whole code. No efficiency or new quantum
+distance estimate follows from this prescription. QED.
+
+The original bounded-source-degree combinatorial check-weight bounds
+and the coefficient-dependent collar/distance qualifications of §17
+are retained. Increasing a classical error budget changes neither
+the physical simplices nor the quantum code. No assertion of spatial
+Euclidean locality, unbounded-degree uniform vertex checks, or new
+quantum distance is added.
+

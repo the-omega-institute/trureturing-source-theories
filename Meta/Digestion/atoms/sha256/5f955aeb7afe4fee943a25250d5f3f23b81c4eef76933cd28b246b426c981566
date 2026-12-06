@@ -1,0 +1,63 @@
+## 31. Provenance, independent checks and exact remaining scope
+
+The source is the December 6 radius-ten packet ../smith/proof.txt,
+SHA-256 7aa41f3260d44e66d2128225557c481ff912e578e80453fe5b5766640b5ac91f.
+This append independently audits it against SHARED_EDGE_THETA_SMITH_READOUTS
+at Theory commit 09b168735ba5bf4c8f1acea50b08c367085ae315. The original
+file's SHA-256 is
+d61ab5958111b54039b750dcd19f3a58650b57dcf7569a2a49245bb34920a395.
+It was read using GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0 from
+that exact local Git object. The supplied baseline-sections23-26.txt
+is byte-for-byte the suffix beginning at §23 in that object.
+
+The physical and integral antecedents are §§11,14–15,19–22; the sharp
+radius-nine honest lists and label saturation are §23; the all-budget
+growth exponent is §24; the vertical exceptions, localization and
+actual CSS quotient distinctions are §25; and the projected radius-nine
+classification, exact fixed optimum, specified two-stage optimum and
+static-randomness model are §26. Earlier authorship and attribution
+remain as recorded in those sections. The present append does not
+claim a new proof of the older simplicial realization or a new
+permutation-cocycle stability theorem.
+
+The companion independent_replay.py constructs the literal physical
+horizontal endpoints and the unique vertical at each source vertex,
+then independently reverses selected physical edge orientations. It
+does not import the supplied replay. It exhausts all nonzero path
+supports of horizontal weight at most twelve and their residues before
+imposing conservation, and compares the resulting full short-current
+set with Lemma 27.1. On bare-core alphabets Z/6,Z/10,Z/12, and on
+seven-row star and chain examples over Z/6, it checks every single
+defect, every missing-coordinate weight-eleven witness and the tested
+two-defect bounds. It exhausts all 109275 two-defect centers on the
+bare Z/6 mask, further 15066 two-defect centers on the other masks,
+and all 1024 fifth-segment patterns on the bare Z/6 mask. It explicitly
+checks the shared-vertical cancellation/distance-two example following
+Lemma 27.5, including nonunits of order two, and 7803 target-coset and
+composite CSS quotient arithmetic cases. Exact output and scope are
+in independent_checks.json and independent_terminal.log in the
+companion review directory.
+
+These are finite corroborations of the quantified written arguments.
+They do not enumerate all full received words, allocate a threshold-sized
+source, reconstruct the entire simplicial X, prove efficient decoding,
+or constitute Lean/kernel or official formal acceptance. The all-center
+upper bound comes from Lemmas 27.3–27.5, not finite sampling.
+
+The exact global maximum when A10<K10(d), the optimal sufficient
+threshold, and efficient decoding remain unsettled here. When D10>M10,
+Theorem 27.6 gives the sharp cap in its stated size regime, but queries
+at that larger cap are not optimized. The radius-nine unrestricted
+adaptive optimum remains as in §26, not the radius-ten result proved
+here. Smaller cyclic-label-cap optima require (30.1), not current counts.
+Unique current recovery is not asserted under ten substitutions.
+The unrelated unrestricted permutation cocycle question, including
+Y(n,n^(-3/4)), arbitrary-target flexible comparisons and general coding
+or locality problems remain untouched. No source, target, geometry or
+probability hypothesis is weakened to claim their resolution.
+
+This is ready-to-append source text, with local theorem atoms in the
+companion theorem_atoms.json. No ingestion, ledger mutation, formal
+settlement, Git mutation, build, new worktree or external posting was
+performed by this audit.
+
