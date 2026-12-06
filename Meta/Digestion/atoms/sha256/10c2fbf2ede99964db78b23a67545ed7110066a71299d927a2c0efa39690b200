@@ -1,0 +1,85 @@
+## 6. Transfer to an actual positive metric-graph diffusion with boundary influx
+
+For a common sufficiently small tau>0 set c*=1/(2tau), d*=1/tau,
+ h_tau(nu)=d*(1-cos sqrt(tau nu))
+             +c*sin sqrt(tau nu)*tan sqrt(tau nu), B_i=h_tau(L_i).
+Use unit core edges of conductivity -(B_i)_{vw}, a loop of conductivity
+(d*-(B_i)_{vv})/2 at each core vertex, and a lead of conductivity c* to
+each of four degree-one tips. Every conductivity is strictly positive.
+Edge heat capacity is tau times conductivity and total capacity is four.
+The passive operator is A_i=-tau^-1 partial_r^2, with core Kirchhoff balance
+and insulated tips, for the physical form a_i(u,v)=sum_e c_e integral u'v'.
+
+For an L_i eigenvector f of eigenvalue nu set z=sqrt(tau nu), use core
+values cos(z)f and sine interpolation along core intervals, and use lead
+profile f_v cos((1-r)z). The identity
+ cos z [h_tau(nu)+c*(3cos z-2)]=c
+verifies the core Kirchhoff equation. Constant extension handles nu=0.
+Linear extension gives maps E_i with
+ A_iE_i=E_iL_i, Tr_tips E_i=I, E_i1=1,
+ integral E_i p dmu_i=1^T p,
+ Tr_tips exp(-tA_i)E_i p=exp(-tL_i)p, t>=0.
+
+The full nonnegative cone is preserved by E_i, including its boundary:
+the core endpoint map, after factoring the distance s to that endpoint,
+is I-(2+s^2)tau L_i/6+O(tau^2), uniformly in s. The lead map at distance
+u from its tip is I-u^2 tau L_i/2+O(u^4 tau^2). Strictly negative
+off-diagonals of both fixed L_i give nonnegative entries for one sufficiently
+small common tau, including endpoint limits; diagonals stay positive.
+The mass identity follows by testing positive modes against constants and
+using capacity four for the zero mode. These are the positivity and mass
+assertions supplied by PASSIVE_METRIC_GRAPH_DIFFUSION §26 in addition to
+Post's equilateral spectral reduction.
+
+Start the diffusion from E_i p, use prepared initial mass m for the gain
+bounds, and observe tip zero with the same polynomial calibration and the
+same fixed bounded Borel error. This is exactly the native experiment.
+The target is unchanged, with p the initial tip trace.
+
+There is also genuine, nonzero, mass-balanced boundary actuation preserving
+this experiment. Prescribe smooth conormal influx V(t) at tip zero, zero
+flux at other tips, with V in C_c^infinity(0,T), |V|<=1 and integral V=0.
+For example equal-shaped opposite bumps of equal widths in (T/4,3T/8)
+and (5T/8,3T/4) have exactly these properties after amplitude scaling.
+
+To verify the unknown-label transfer, solve the edge elliptic equations.
+For Laplace p>0 let z=sqrt(tau p), f=z/sinh z, mu=c*(3cosh z-2).
+An interval has conormal matrix k f [[cosh z,-1],[-1,cosh z]]. After adding
+the leads the core block is f(B_i+mu I), cross blocks are -f c I and the
+tip block is f c cosh z I. Eliminating the cores gives
+ S_i(p)=c f [cosh z I-c(B_i+mu I)^-1].
+For any eigenvalue lambda>=0 of B_i, its numerator is positive because
+ cosh z*(lambda+mu)-c
+ =cosh z*lambda+c*(cosh z-1)*(3cosh z+1)>0.
+Thus S_i(p) is invertible. Functional calculus gives B_-=UB_+U and
+S_-=US_+U; since Ub=b,
+ b^T S_-^-1 b=b^T S_+^-1 b.
+This inverse-admittance identity shows that the actual Neumann drive has
+the same causal tip-zero temperature contribution r_V under both labels.
+Subtracting the known r_V preserves the full record and all noise/calibration
+quantifiers. Existence with a continuous boundary trace follows by a smooth
+spatial lifting supported on the outer lead and homogeneous semigroup
+evolution with smooth L^2 forcing; energy uniqueness identifies the response.
+
+Integrating the actual diffusion PDE gives
+ integral u_i(T)dmu_i-integral E_i p dmu_i=integral_0^T V(t)dt=0.
+Intermediate mass need not be constant. The gain bounds use the prepared
+initial mass as stated. If positivity of the entire driven trajectory is
+required, use a sufficiently small common positive amplitude: the undriven
+solutions have a uniform strictly positive lower bound on [T/4,T] over both
+labels and all compact admissible input sets, while the smooth unit-drive
+response is bounded. The drive is zero earlier. Scaling preserves nonzero
+actuation, any positive absolute-flux budget and exact zero terminal mass
+change. The amplitude may depend on T.
+
+The target also has a boundary-work interpretation on this same graph.
+Let v_p be harmonic with balanced tip currents Pp and let w_x be harmonic
+with tip Dirichlet values x. The weak Neumann equation gives
+ x^T p=a_i(v_p,w_x)
+      =[a_i(v_p+w_x,v_p+w_x)-a_i(v_p-w_x,v_p-w_x)]/4.
+Both fields in the energy difference have balanced terminal currents.
+The convention is unnormalized total capacity four. There is no change
+of target, no factor-four normalization change, and no claim about arbitrary
+PDE initial data or interval null-control costs. The known smooth drive is
+subtractable; it is not asserted to solve a new optimal actuation problem.
+

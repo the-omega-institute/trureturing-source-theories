@@ -1,0 +1,10 @@
+## 7. Verification and scope
+
+ Exact rational/symbolic certificates are in
+exact-replay.py and its native-terminal.txt; the independent audit is
+audit.txt. The author replay is also retained byte for byte and was run
+natively. These verify finite algebra, not the continuum arguments by
+testing. The horizon constants remain qualitative, graph/calibration
+parameters are fixed, no degenerating-coupling uniformity is asserted, and
+there is no new Lean/kernel acceptance or global novelty certification.
+

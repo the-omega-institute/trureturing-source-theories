@@ -1,0 +1,71 @@
+## 5. A strict four/five separation below quartic noise
+
+Uniformly for 0<=w<=W and delta=o(T^4),
+ R4(T,delta,w)>=B/sqrt(14)-K sqrt(T),
+while the deterministic five degree-four Chebyshev extrema have risk
+ <=Q/sqrt(14)+K(T+delta/T^4),
+ Q=17912045413029134855707/10345594360941380016000000<1/500.
+The exact difference is
+ B-Q=1241782291045468042120033577/10593888625603973136384000000>1/10.
+Thus every randomized Borel causal cap-four policy has larger worst-case
+risk than this five-age design for sufficiently small T along each such
+sequence, with limiting gap at least (B-Q)/sqrt(14). This compares query
+budgets. It asserts neither same-cap randomized advantage nor exact
+optimality of Q as a five-query coefficient.
+
+Proof of the lower bound. The c=w=0 native pair from B has first four jets
+zero, mass one at both endpoints and half-target B/sqrt(14), so it fits
+every moving window. Contract by eta toward the mass-one interior anchor.
+At each base endpoint perturb in R e0,...,R e3 by a single coefficient
+Z~N(0,b*^2 I4) conditioned on ||Z||<=b*, b*=k eta. With k small every
+perturbation is physically feasible. Set err=0. These priors draw their
+whole inputs before and independently of the seed; symmetry preserves the
+two target means.
+
+The normalized features T^-j G_{R e_j}(Ts) equal s^j+O(T^(6-j)) in C^3,
+and the base contrast is O(T^4) in C^3. Successive Newton divided
+differences give uniformly invertible interpolation matrices at any four
+distinct normalized ages, however close. Extending a shorter list to four
+nodes shows an interpolating coefficient shift of norm <=KT. Repeats
+impose the same equation. For unconditioned Gaussians, freeze the seed and
+numerical prefix. Sequential Gaussian regression gives posterior mean
+A^dagger(Y-a_i) and covariance b*^2 proj_ker A. Prefix shifts are projections
+of the terminal minimum-norm shift. Nonzero normalized innovations are
+orthonormal along a path; hence the KL chain rule, including stopped paths
+padded by dummy symbols, is <=K T^2/b*^2. Dependent rows give equal point
+masses. Pinsker gives TV<=K T/b*, uniformly over Borel policies.
+
+To pass to the feasible cutoff without a fixed tail loss, append an
+independent standard Gaussian G to the terminal transcript. The posterior
+reconstructions A^dagger(Y-a_i)+b* proj_ker A G have the correct original
+coefficient laws. At a common augmented transcript they differ by at most
+KT. Their ball-cutoff events disagree only in a Gaussian radial shell of
+width KT around b*, of probability O(T/b*). Restrict the augmented laws,
+divide by the common positive cutoff probability Pr(||N(0,I4)||<=1), and
+discard G. The conditioned physical transcript laws still differ by
+O(T/b*) in TV. Only these comparisons use transcript-dependent interpolants;
+the actual input priors have already been fixed before the seed.
+
+Clip the estimate to [-3/sqrt(14),2/sqrt(14)]. The two signed inequalities
+for absolute loss give Bayes risk >=(1-eta)B/sqrt(14)-K T/eta. Choosing
+eta=sqrt(T) proves the lower bound, in fact for every delta>=0.
+
+For the upper bound use the exact full-vertex identity, valid in every
+ordered native chart,
+ raw*d/2=-K_s b^T Ld-A3 ell3-A4 ell4,
+ K_s=17912045413029134855707/10345594360941380016,
+ A3=2231627127386636288/71844405284315139,
+ A4=561913117177544704/215533215852945417,
+ ell4=b^T L^4d/24.
+All constants are positive. Five normalized nodes
+(1-cos(j pi/4))/2, j=0,...,4, and the bounded fifth remainder imply
+|ell_j|<=K(delta/T^j+T^(5-j)), 0<=j<=4, for compatible chords. Since
+b^T Ld=D1-ell1 and D1>=-en>=-e, substitution gives the raw half-target
+bound K_s e+K(T+delta/T^4). The compatible midpoint proves the result.
+
+The sharp explicit joint quartic transition c=O(T), i.e. delta/T^4=O(1),
+for moving mass windows is not solved here. The existing §§28–29 abstract
+fixed-window value V4(a) with |ell4|<=256a and hard-cap limits remain in
+force; the missing assertion is its explicit joint uniform coefficient,
+not the existence of a pointwise quartic leading-LP theorem.
+

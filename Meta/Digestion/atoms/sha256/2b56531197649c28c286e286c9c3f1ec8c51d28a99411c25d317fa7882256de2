@@ -1,0 +1,4 @@
+## 1. Scope and provenance
+
+The author developed the explicit physical mass-window branches and the boundary-flux transfer in `control/proof.txt`. An independent Codex CLI worker checked the continuum proof, replayed the author's exact certificates, and derived the separate rational certificates and the continuation presented here. Both workers shared main `d640932c76fbe70fd4672b594d7c2d9818960e0e` and Theory `8cc022cc1f63b6e7f7c0fc8aa52cf8f7f626bd32`. The source audit compared the pinned graph and the prior finite-jet, Chebyshev, Gaussian comparison, and metric lift arguments. Theorems below are ordinary analytic proofs with finite algebra replays. Formal coverage is tracked in the requests repository.
+

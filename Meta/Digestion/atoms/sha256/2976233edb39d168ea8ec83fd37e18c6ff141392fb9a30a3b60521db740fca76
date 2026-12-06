@@ -1,0 +1,60 @@
+## 4. Uniform approximation, first corrections and the scope of four-age optimality
+
+There exist fixed K0,K1<infinity and T0>0 such that for
+0<T<T0, 0<=w<=W and K0 T<=c<=C, with either label convention,
+
+ |R_all(T,cT^3,w)-F(c,w)/sqrt(14)|<=K1 T,
+ |R_N(T,cT^3,w)-F(c,w)/sqrt(14)|<=K1 T, N>=4,
+ |Q4(T,cT^3,w)-F(c,w)/sqrt(14)|<=K1 T.
+
+The fixed ages 0,T/4,3T/4,T also have risk F/sqrt(14)+O(T). In particular
+this is uniform over every moving w in the rectangle and every sequence
+T^4<<delta<=C T^3, including w=0 and arbitrarily fast w->0. The statement
+is asymptotic; it does not identify an exact finite-T optimal four-age set.
+
+Proof. The rows b3,b4,b5 are independent on 1^perp: their determinant on
+(e0-e3,e1-e3,e2-e3) is
+ -19213825468058082734612453/1080863910568919040.
+With the three gains this gives a fixed zero-temperature-mass right inverse
+R of jets zero through five. Reflect its temperature part to implement the
+same response in either native label. At mass 1-w/2 the uniform temperature
+and gains em/2,em/2,0 have uniform temperature/gain slack for 0<=w<=W.
+Contracting any complete endpoints toward this anchor by eta gives slack
+>=k eta. All repairs below preserve each endpoint mass, including at w=0.
+
+Taylor's remainder through degree three is uniformly O(T^4). Interpolation
+at the four normalized ages has leading weights
+(-16/3,32/3,-32/3,16/3), of absolute sum 32. Thus a compatible chord obeys
+ell0=O(T^3), ell1=O(T^2), ell2=O(T), |ell3|<=64c+KT.
+Contract by AT and use R to set ell0,ell1,ell2 to zero and clip ell3 into
+[-64c,64c], preserving jets four and five. This repair costs O(T) uniformly
+even at c=0. A sufficiently large fixed A supplies the native slack.
+Part B then bounds the compatible half-target by F/sqrt(14)+O(T).
+The midpoint of the compatible target range is Borel by compactness and
+closed finite-data constraints, giving the deterministic upper bound.
+
+For the lower bound take an attaining native pair from B with its gains,
+contract by AT, and clip its cubic coefficient l into
+[-64c+KT,64c-KT]. This is nonempty for c>=K0 T. Use R to prescribe its lower
+three coefficients so that its polynomial at t=Ts is
+ T^3 l C3(2s-1)/32,
+ C3(2s-1)/32=s^3-3s^2/2+9s/16-1/32.
+All repairs are O(T), and choose K to absorb the uniform fourth remainder.
+The entire contrast is then bounded by 2cT^3, with half-target
+F/sqrt(14)-O(T). Opposite analytic half-contrast errors make the entire
+records identical. Both errors and endpoints are fixed before the seed.
+Common-seed induction covers all ages, repeats and stopping, so the lower
+bound holds even with the whole record. This proves all displayed bounds.
+The essential uniformity improvement is clipping by O(T), rather than using
+an amount of contraction proportional to T/c.
+
+For explicit first corrections set B=3507925831/29491200000,
+a=523322371/18432 and b3=2048/3. If eta->0, T=o(eta), w/eta->r>=0,
+c/eta->s>=0 and c/T->infinity, both R_all and Q4 equal
+ B/sqrt(14)+eta(a r+b3 s)/sqrt(14)+o(eta).
+At a point 0<c*<C on the unknown-label switch w*=w-(c*), if
+w=w*+eta r+o(eta), c=c*+eta s+o(eta), T=o(eta), both equal
+ F-(c*)/sqrt(14)
+ +eta min(a r+b3 s,(31457280/523368451)s)/sqrt(14)+o(eta).
+These equalities mean common expansions, not proved finite-T equality.
+
