@@ -1,0 +1,16 @@
+## 10. Quartic certificate and audit
+
+The author derived §§8–9 from the independently audited physical
+cubic model in §§2–7. The native `control-quartic-check.py` computes
+$R^{-1}$, multiplies the raw target and the quadratic port row, and
+checks the slope and slack certificates exactly in rational arithmetic.
+The isolated Pro audit `6def19c4-27dc-4e15-bf8d-c9ffafe6898f` returned observed
+`gpt_6_pro`, effort `pro` and terminal `stop`. It verified the exact
+chart and norm estimates, the three affine pieces, the Chebyshev
+coefficient norm and the quartic shrink. Its remaining dependencies
+are the fixed six-jet mass-zero inverse and the policy-uniform
+adaptive lemma in §§4–5. The proofs above identify and use both
+explicitly. The earlier independent Codex audit of §§2–7 checked
+those two source arguments, including coalescing ages. Formal coverage
+is tracked separately.
+

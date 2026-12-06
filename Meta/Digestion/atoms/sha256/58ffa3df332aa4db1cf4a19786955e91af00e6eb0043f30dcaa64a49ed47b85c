@@ -1,0 +1,40 @@
+## 8. Exact quartic-window risk with physical mass and intercept constraints
+
+Retain the same two positive physical graph labels, native mass window
+$0\le w\le 10^{-4}$, $e=10^{-6}$, $\rho=1/20$, and the fixed-before-seed
+static error curve as in §§2–6. Write $c=\delta/T^4$, with
+$0<c\le 1/6000$ and $T/c\to0$. All constants below are uniform over
+this rectangle. The proof uses the five-jet comparison of the original
+volume §28 and evaluates the physical optimum explicitly.
+
+For a native ordered chord write $d=Q_i p-Q_jp'$, $r=m-n$,
+$v=-b^TLd$, $u=-\ell_4$ whenever its first four jets vanish. Define
+
+$$
+\begin{aligned}
+R&=\begin{pmatrix}\mathbf1^T\\ b^TL\\-b^TL^3/6\\b^TL^4/24\end{pmatrix},&
+\det R&=-\frac{215533215852945417}{35184372088832},\\
+A&=\frac{143959172584701955}{2299020969098084448},&
+B&=\frac{52776558133248}{2299020969098084448},\\
+K&=\frac{17912045413029134855707}{10345594360941380016},&
+C&=\frac{561913117177544704}{215533215852945417}.
+\end{aligned}
+$$
+
+Direct inversion of $R$ gives $d=R^{-1}(r,-v,0,-u)^T$ and
+$d_0=r/4-Av-Bu$. The unnormalized half-target is $Kv+Cu$.
+The physical offset and slope bounds give $v\le en$ and
+$Av+Bu\le em+r/4$.
+
+Set $U=256c$ and define
+
+$$
+r_*(U)=\frac{Ae+BU-e}{1/4+Ae},\qquad
+V(w,U)=
+\begin{cases}
+e,&r_*\le0,\\
+e(1-r_*),&0\le r_*\le w,\\
+(e+w/4-BU)/A,&r_*\ge w.
+\end{cases}
+$$
+
