@@ -1,0 +1,16 @@
+**Proposition 78.2 (An exponentially small weighted eigenvalue).** With $a=L_1,\ b=L_2$ from Lemma 74.1, suppose $\log a_j/n\to\alpha_j>0$ along the actual blocks, where $a_j$ are the alternative prices in that lemma. Write $\ell_j=\alpha_j/g_j$ with limiting gaps $g_j>0$. The exact finite gap $g_{j,m}$ is constant across the levels of each spin block. If $\mu_j=\Delta(A-B_j)^2>0$ and $\ell_j>\mu_j e^{g_j}$ for both $j$, then
+$$
+ 0<\lambda_{\min}(G)\le e^{-n D_*+o(n)},\qquad
+ D_*=\min_j I_{\mu_j}(\ell_j)
+ -\min_j\{\alpha_j-\mu_j(e^{g_j}-1)\}>0.
+\tag{78.4}
+$$
+
+In the two column blocks, take the coefficients of $P_jz$ in the respective orthonormal bases, divide each by its actual diagonal square-root weight, and give the second block a minus sign. The image under $U$ of this vector is $(P_1-P_2)z$. Its squared norm is at most twice the sum of the two discarded binomial probabilities. The Chernoff tilt at $\log(\ell_j/\mu_j)$ bounds their sum by $e^{-n\min_j I_{\mu_j}(\ell_j)+o(n)}$. For the squared norm of the coefficient vector, its $j$-th contribution equals
+$$
+ a_j^{-1}(1+p_j(e^{g_{j,m}}-1))^d\,
+ \Pr\!\left\{\operatorname{Bin}\!\left(d,
+ \frac{p_j e^{g_{j,m}}}{1+p_j(e^{g_{j,m}}-1)}\right)<L_j\right\}.
+$$
+The probability tends to one by the binomial variance bound and $\ell_j>\mu_j e^{g_j}$. The exponent of the full squared norm is therefore $-\min_j\{\alpha_j-\mu_j(e^{g_j}-1)\}$. The Rayleigh quotient gives (78.4). Strict convexity of $I_\mu$ gives $I_\mu(\ell)>g\ell-\mu(e^g-1)$ for $\ell>\mu e^g$, by the tangent at $\mu e^g$. The two column families are independent by (77.1). For example choose $A$ strictly between the two recovered angles and fix $|Q_{ij,m}|\le K$ on the blocks of row $i$. The scalar size identity in Proposition 74.2 gives $(\log a_j)/n\ge x+c_j-K-o(1)$ for threshold $t_{iB}(x)$. Thus $x>\max_j(K-c_j+g_j\mu_j e^{g_j})$ ensures the strict condition along every convergent sequence in this compact score range with $d/n^2	o\Delta$. The joint Gaussian block law gives positive probability to any such score box with nonempty interior. Both cutoffs fit since they are $O(n)$ and $d/n^2	o\Delta>0$.
+

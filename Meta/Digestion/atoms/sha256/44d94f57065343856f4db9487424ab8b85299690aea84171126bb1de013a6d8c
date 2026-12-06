@@ -1,0 +1,32 @@
+**Theorem 77.1 (Principal angle as a binomial tail extremum).** Write $\gamma=1-\|P_1P_2\|^2$ and $J=\{a,\ldots,d\}$. Then
+$$
+ \gamma=
+ \min_{\substack{f\ne0\\\deg f<b}}
+ \frac{\sum_{r\in J}w_r|f(r)|^2}{\sum_{r=0}^d w_r|f(r)|^2}>0.
+\tag{77.1}
+$$
+In the numerator write $K_J(r,r)=\sup_{\deg f<b}|f(r)|^2/\sum_{s\in J}w_s|f(s)|^2$, where zero polynomials are excluded. Define
+$$
+ {\cal Z}_b(J)=
+ \sum_{\substack{S\subseteq J\\ |S|=b}}
+ \prod_{s\in S}w_s\prod_{\substack{s,t\in S\\s<t}}(t-s)^2,
+ \qquad
+ V_a=b+\sum_{r<a}
+ \left(\frac{{\cal Z}_b(J\cup\{r\})}{{\cal Z}_b(J)}-1\right).
+$$
+The principal angle satisfies
+$$
+ \frac1{V_a}\le \gamma\le\frac b{V_a}.
+\tag{77.2}
+$$
+Thus the exponential rate of the principal angle is that of adding a site to a truncated binomial orthogonal polynomial ensemble, with at most $\log b$ error in the logarithm of its reciprocal.
+
+To see the exact representation, put $c=\cos\delta$, $s=\sin\delta$ and introduce an auxiliary scalar $z$. Expanding the coherent tensor with high direction $(cX+sY)+z(-sX+cY)$, and evaluating its $r$-th normalized coefficient in basis 1, gives
+$$
+ \sum_{l=0}^d \sqrt{\binom dl}\langle 1,r|2,l\rangle z^l
+ =\sqrt{\binom dr}(c-sz)^{d-r}(s+cz)^r.
+$$
+Divide by its value at $z=0$. Then the coefficient of $z^l$ on the right is that of $(1-(s/c)z)^d[(1+(c/s)z)/(1-(s/c)z)]^r$. As a polynomial in $r$, it has degree $l$ and nonzero leading coefficient $((c/s)+(s/c))^l/l!$. This follows by expanding the exponential of $r$ times the formal logarithm of the ratio. Consequently the span of the first $b$ rotated vectors is the image of all degree below $b$ polynomials under multiplication by the original signed column $\langle 1,r|2,0\rangle$. Its squared entries are $w_r$. The compression of $I-P_1$ to that span is the tail norm on $J$, giving (77.1). A degree below $b$ polynomial with zero tail norm must vanish at the at least $b$ distinct sites of $J$.
+
+In a full-binomial orthonormal polynomial basis, the tail norm matrix $H$ satisfies $\lambda_{\min}(H)=\gamma$. Its inverse trace equals the full-binomial squared norms of any tail-orthonormal basis summed over basis elements. This follows from a change of basis that gives the identity for the tail norm. The trace equals $b+\sum_{r<a}w_rK_J(r,r)$. To identify the insertion, use the monomial column $v(r)=(1,r,\ldots,r^{b-1})^T$ and moment matrix $M_J=\sum_{s\in J}w_s v(s)v(s)^T$. Then $K_J(r,r)=v(r)^TM_J^{-1}v(r)$. Cauchy–Binet gives $\det M_J={\cal Z}_b(J)$, and the rank-one determinant formula gives the claimed ratio. Finally $\gamma^{-1}\le\operatorname{Tr}H^{-1}\le b\gamma^{-1}$, which proves (77.2).
+

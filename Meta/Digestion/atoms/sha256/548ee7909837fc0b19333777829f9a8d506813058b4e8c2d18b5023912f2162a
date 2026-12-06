@@ -1,0 +1,43 @@
+**Theorem 80.1 (Cutoff geometry and the arithmetic block law).** Use the moving angles and $n,d$ of Theorem 78.1. Put $\mu=\Delta v^2$. Suppose $a/n\to\ell_1>0,\ b/n\to\ell_2>0$. If
+$$
+ \sqrt{\ell_1}+\sqrt{\ell_2}<\sqrt\mu,
+\tag{80.1}
+$$
+then $\exp(-\mu n/2+o(n))\le \|P_1P_2\|\le e^{-c n}$ for some $c>0$. If the inequality is reversed strictly, the defect $1-\|P_1P_2\|^2$ is exponentially small on the scale of $n$, with upper and lower bounds as in Theorem 78.1.
+
+For the original relative weights of Lemma 74.1, suppose $\log(a_j)/n\to\alpha_j>0,\ \ell_j=\alpha_j/g_j$ in (80.1). For a fixed row $i$ assume $\alpha_j\ne h_{ij}$ in both arms. Then on every such physical block sequence the conditional null probability of the original spectral event has limit
+$$
+ \operatorname{Tr}\xi_{i,B}1_{\{\Omega_B\ge t\}}
+ \longrightarrow \sum_{j=1}^2 1_{\{\alpha_j>h_{ij}\}},
+\tag{80.2}
+$$
+where $t$ is the same positive block threshold used in the prices of Lemma 74.1. The right side is at most one.
+
+The two vacuum columns give the lower overlap bound $|\cos(\delta)|^d$. For the upper bound let $u<0,\ g>0$. Write $\pi_j$ for the original one-particle low projections and $K_j$ for their spin sums. The inequality $P_2\le e^{gb}e^{-gK_2}$ and the congruence used in §58 give
+$$
+ \|P_1P_2\|^2
+ \le e^{gb-ua}\,\nu(u,g)^d,\qquad
+ \nu(u,g)=\|e^{u\pi_1/2}e^{-g\pi_2}e^{u\pi_1/2}\|.
+\tag{80.3}
+$$
+The last norm on the spin carrier is the $d$-th power, and the outer factors $e^{-uK_1/2}$ on $P_1$ have squared norm at most $e^{-ua}$. Put $u=-kg$ for fixed $k>0$. The expansion in §58 gives limiting normalized log bound $g(\ell_2+k\ell_1)+\mu c_g(-kg)$. The hyperbolic sine formula $c_g(-kg)=-2\sinh(kg/2)\sinh(g/2)/\sinh((k+1)g/2)$ gives $c_g(-kg)/g\to -k/(1+k)$. Take $k=\sqrt{\mu/\ell_1}-1$, positive by (80.1). The first-order coefficient is $\ell_2-(\sqrt\mu-\sqrt{\ell_1})^2<0$. Take small fixed $g>0$ before taking $n$ to infinity. The strict opposite case follows from (78.1) because the two open angular intervals then intersect.
+
+For the operator law, put $\eta=\|P_1P_2\|$, let $D$ be the actual diagonal square-root weights, and put $G=U^*U$. The unweighted Gram differs from the identity by an operator of norm $\eta$. Hence
+$$
+ (1-\eta)(I+D^2)\le I+G\le(1+\eta)(I+D^2).
+$$
+Inverting gives the corresponding reciprocal multiplicative bounds for every probe on replacing $(I+G)^{-1}$ by $(I+D^2)^{-1}$. For a unit probe the independent sum is at most two. Its terms are the two truncated logistic expectations in the actual bases, with eigenvalues $a_je^{-g_{j,m}k}/(1+a_je^{-g_{j,m}k})$. Thus the absolute error of this replacement is $O(\eta)$, uniformly in the weights. The omitted relative tails add $O(n^{-8})$ by Lemma 74.1.
+
+Under the actual null block, $K_j/n$ converges in probability to $h_{ij}/g_j$ by (58.1). The cutoff includes every level whose normalized log weight stays positive. Its logistic contribution tends to $1_{\{\alpha_j>h_{ij}\}}$ by this concentration. Both such inequalities would put the same null direction $A_i$ in both open angular intervals, excluded by (80.1). Writing (s_t(lambda)=lambda/(lambda+t)), the scalar bounds
+$$
+ s_{t e^{
+arepsilon n}}(lambda)-e^{-
+arepsilon n}
+ le 1_{{lambdage t}}
+ le (1+e^{-
+arepsilon n})s_{t e^{-
+arepsilon n}}(lambda)
+$$
+hold on (lambdage0). Integrate them against the actual null spectral measure of (Omega_B). Both shifted thresholds preserve the strict cutoff and score inequalities for small fixed (
+arepsilon>0), giving the same limit. This proves (80.2) for conditional block probabilities.
+

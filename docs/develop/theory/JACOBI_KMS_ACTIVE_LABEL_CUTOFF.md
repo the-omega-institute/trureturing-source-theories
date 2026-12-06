@@ -4661,3 +4661,178 @@ cutoff, signed overlaps and common cost.
 [Swingle–Wang, v3](https://arxiv.org/abs/1811.04956v3)
 
 ## 追加锚（本行以下为增补区）
+
+## 77. The actual rotation gives a truncated binomial polynomial problem
+
+Keep the physical cut angles $\phi_j$ and spin block $\operatorname{Sym}^d(\mathbb C^2)$ of §§73–75. Put $\delta=\phi_2-\phi_1$, $p=\sin^2\delta$, and $w_r=\binom dr p^r(1-p)^{d-r}$ for $0\le r\le d$. The formula below holds whenever $0<|\delta|<\pi/2$. Choose positive cutoff lengths $a,b$ with $a+b\le d+1$. Let $P_1,P_2$ project onto levels $0,\ldots,a-1$ and $0,\ldots,b-1$ in the respective actual recovered bases. The cutoff lengths can be taken from Lemma 74.1 whenever both are positive and their sum fits in the block.
+
+**Theorem 77.1 (Principal angle as a binomial tail extremum).** Write $\gamma=1-\|P_1P_2\|^2$ and $J=\{a,\ldots,d\}$. Then
+$$
+ \gamma=
+ \min_{\substack{f\ne0\\\deg f<b}}
+ \frac{\sum_{r\in J}w_r|f(r)|^2}{\sum_{r=0}^d w_r|f(r)|^2}>0.
+\tag{77.1}
+$$
+In the numerator write $K_J(r,r)=\sup_{\deg f<b}|f(r)|^2/\sum_{s\in J}w_s|f(s)|^2$, where zero polynomials are excluded. Define
+$$
+ {\cal Z}_b(J)=
+ \sum_{\substack{S\subseteq J\\ |S|=b}}
+ \prod_{s\in S}w_s\prod_{\substack{s,t\in S\\s<t}}(t-s)^2,
+ \qquad
+ V_a=b+\sum_{r<a}
+ \left(\frac{{\cal Z}_b(J\cup\{r\})}{{\cal Z}_b(J)}-1\right).
+$$
+The principal angle satisfies
+$$
+ \frac1{V_a}\le \gamma\le\frac b{V_a}.
+\tag{77.2}
+$$
+Thus the exponential rate of the principal angle is that of adding a site to a truncated binomial orthogonal polynomial ensemble, with at most $\log b$ error in the logarithm of its reciprocal.
+
+To see the exact representation, put $c=\cos\delta$, $s=\sin\delta$ and introduce an auxiliary scalar $z$. Expanding the coherent tensor with high direction $(cX+sY)+z(-sX+cY)$, and evaluating its $r$-th normalized coefficient in basis 1, gives
+$$
+ \sum_{l=0}^d \sqrt{\binom dl}\langle 1,r|2,l\rangle z^l
+ =\sqrt{\binom dr}(c-sz)^{d-r}(s+cz)^r.
+$$
+Divide by its value at $z=0$. Then the coefficient of $z^l$ on the right is that of $(1-(s/c)z)^d[(1+(c/s)z)/(1-(s/c)z)]^r$. As a polynomial in $r$, it has degree $l$ and nonzero leading coefficient $((c/s)+(s/c))^l/l!$. This follows by expanding the exponential of $r$ times the formal logarithm of the ratio. Consequently the span of the first $b$ rotated vectors is the image of all degree below $b$ polynomials under multiplication by the original signed column $\langle 1,r|2,0\rangle$. Its squared entries are $w_r$. The compression of $I-P_1$ to that span is the tail norm on $J$, giving (77.1). A degree below $b$ polynomial with zero tail norm must vanish at the at least $b$ distinct sites of $J$.
+
+In a full-binomial orthonormal polynomial basis, the tail norm matrix $H$ satisfies $\lambda_{\min}(H)=\gamma$. Its inverse trace equals the full-binomial squared norms of any tail-orthonormal basis summed over basis elements. This follows from a change of basis that gives the identity for the tail norm. The trace equals $b+\sum_{r<a}w_rK_J(r,r)$. To identify the insertion, use the monomial column $v(r)=(1,r,\ldots,r^{b-1})^T$ and moment matrix $M_J=\sum_{s\in J}w_s v(s)v(s)^T$. Then $K_J(r,r)=v(r)^TM_J^{-1}v(r)$. Cauchy–Binet gives $\det M_J={\cal Z}_b(J)$, and the rank-one determinant formula gives the claimed ratio. Finally $\gamma^{-1}\le\operatorname{Tr}H^{-1}\le b\gamma^{-1}$, which proves (77.2).
+
+## 78. Matching exponential scale at coherent overlap
+
+**Theorem 78.1 (Exponential lower bound at the physical angles).** Suppose that $n=\sqrt m$, $d/n^2\to\Delta>0$, $np\to v^2>0$, and $a,b=O(n)$. Along these sequences $\gamma\ge e^{-Cn}$ for some finite $C$ and all sufficiently large $n$. This bound is uniform when $d/n^2$ and $np$ stay in positive compact intervals and $a/n,b/n$ are bounded. If in addition $a/n\to\ell_1>0,\ b/n\to\ell_2>0$, and some real angle $A$ satisfies
+$$
+ \Delta(A-B_j)^2<\ell_j\qquad(j=1,2),
+\tag{78.1}
+$$
+then $\gamma\le e^{-c_0 n+o(n)}$ for some $c_0>0$. Here $B_j$ are the actual limiting recovered angles of §58. Thus the scale $n$ is necessary on both sides in this coherent-overlap region.
+
+For the lower bound, interpolate $f$ from the $b$ consecutive nodes $a,\ldots,a+b-1$. At any integer $r<a$ let $h=a-r$. The coefficient of $f(a+j)$ at $r$, up to sign, is
+$$
+ |L_j(r)|=\binom{h+j-1}{j}\binom{h+b-1}{b-1-j}.
+\tag{78.2}
+$$
+Indeed the factors before and after $a+j$ in the interpolation product give the two rising factorials. All coefficients are at most $2^{2(a+b)}$. Uniformly for $0\le r\le a+b$, the binomial weight obeys
+$$
+ n^{-1}\log w_r=-I_{\mu_n}(r/n)+O(\log(n)/n),\qquad
+ \mu_n=dp/n,\qquad I_\mu(x)=x\log(x/\mu)-x+\mu
+\tag{78.3}
+$$
+with $I_\mu(0)=\mu$. To check this, write $\log\binom dr=r\log d-\log(r!)+\sum_{j<r}\log(1-j/d)$. The last sum is $O(1)$ and $(d-r)\log(1-p)=-dp+O(1)$, uniformly in the indicated range. Stirling's estimate with logarithmic error gives (78.3) including $r=0$.
+
+Cauchy–Schwarz in the weighted interpolant gives $K_J(r,r)\le\sum_{j<b}|L_j(r)|^2/w_{a+j}$. These bounds and $\sum_rw_r=1$ give $V_a\le e^{Cn}$ after increasing $C$. Now use (77.2).
+
+For the upper bound let $z$ be the unit coherent spin vector at the finite angle $A/\sqrt n$ in the same angular chart. The squared norm of $(I-P_j)z$ is the discarded tail of a binomial law with $d$ trials and parameter $p_j=\sin^2(A/\sqrt n-\phi_j)$. Its mean divided by $n$ converges to $\Delta(A-B_j)^2$. Choose a fixed small $u_j>0$ so that
+$$
+ E_j=u_j\ell_j-\Delta(A-B_j)^2(e^{u_j}-1)>0.
+$$
+The binomial exponential moment bounds the squared tail by $e^{-nE_j+o(n)}$. Let $z_2=P_2z/\|P_2z\|$. Its distance to $\operatorname{ran}(P_1)$ is at most the sum of $\|(I-P_1)z\|$ and $\|z-z_2\|$, the latter bounded by twice $\|(I-P_2)z\|$. Since $\gamma$ is the minimum squared distance for unit vectors in $\operatorname{ran}(P_2)$, this proves the upper bound with $c_0=\min_j E_j$.
+
+The estimates also control the actual positive weights of Lemma 74.1. Let $D$ be their diagonal square roots and $G=D G_0D$, where $G_0$ is the unweighted column Gram matrix. Its minimum eigenvalue is $1-\|P_1P_2\|=\gamma/(1+\|P_1P_2\|)$ by the singular values of the cross overlap. Retained weights exceed $n^{-8}$, so $\lambda_{\min}(G)\ge n^{-8}\gamma/2$. This holds without a lower bound on the smallest discarded alternative eigenvalue.
+
+**Proposition 78.2 (An exponentially small weighted eigenvalue).** With $a=L_1,\ b=L_2$ from Lemma 74.1, suppose $\log a_j/n\to\alpha_j>0$ along the actual blocks, where $a_j$ are the alternative prices in that lemma. Write $\ell_j=\alpha_j/g_j$ with limiting gaps $g_j>0$. The exact finite gap $g_{j,m}$ is constant across the levels of each spin block. If $\mu_j=\Delta(A-B_j)^2>0$ and $\ell_j>\mu_j e^{g_j}$ for both $j$, then
+$$
+ 0<\lambda_{\min}(G)\le e^{-n D_*+o(n)},\qquad
+ D_*=\min_j I_{\mu_j}(\ell_j)
+ -\min_j\{\alpha_j-\mu_j(e^{g_j}-1)\}>0.
+\tag{78.4}
+$$
+
+In the two column blocks, take the coefficients of $P_jz$ in the respective orthonormal bases, divide each by its actual diagonal square-root weight, and give the second block a minus sign. The image under $U$ of this vector is $(P_1-P_2)z$. Its squared norm is at most twice the sum of the two discarded binomial probabilities. The Chernoff tilt at $\log(\ell_j/\mu_j)$ bounds their sum by $e^{-n\min_j I_{\mu_j}(\ell_j)+o(n)}$. For the squared norm of the coefficient vector, its $j$-th contribution equals
+$$
+ a_j^{-1}(1+p_j(e^{g_{j,m}}-1))^d\,
+ \Pr\!\left\{\operatorname{Bin}\!\left(d,
+ \frac{p_j e^{g_{j,m}}}{1+p_j(e^{g_{j,m}}-1)}\right)<L_j\right\}.
+$$
+The probability tends to one by the binomial variance bound and $\ell_j>\mu_j e^{g_j}$. The exponent of the full squared norm is therefore $-\min_j\{\alpha_j-\mu_j(e^{g_j}-1)\}$. The Rayleigh quotient gives (78.4). Strict convexity of $I_\mu$ gives $I_\mu(\ell)>g\ell-\mu(e^g-1)$ for $\ell>\mu e^g$, by the tangent at $\mu e^g$. The two column families are independent by (77.1). For example choose $A$ strictly between the two recovered angles and fix $|Q_{ij,m}|\le K$ on the blocks of row $i$. The scalar size identity in Proposition 74.2 gives $(\log a_j)/n\ge x+c_j-K-o(1)$ for threshold $t_{iB}(x)$. Thus $x>\max_j(K-c_j+g_j\mu_j e^{g_j})$ ensures the strict condition along every convergent sequence in this compact score range with $d/n^2	o\Delta$. The joint Gaussian block law gives positive probability to any such score box with nonempty interior. Both cutoffs fit since they are $O(n)$ and $d/n^2	o\Delta>0$.
+
+## 79. A positive subset formula for the full null probes
+
+**Proposition 79.1 (Probe as a determinant ratio).** For the actual retained column matrix $U$ of Lemma 74.1 and unit probe $\psi$, sample subsets $S$ of those columns with mass $\det(G_{S,S})/\det(I+G)$, using the empty determinant one. Let $\Pi_S$ be the orthogonal projection onto the selected span. Then
+$$
+ \langle\psi,(I+UU^*)^{-1}\psi\rangle
+ =\mathbb E_S\|(I-\Pi_S)\psi\|^2.
+\tag{79.1}
+$$
+In particular the expectation of $\|\Pi_S\psi\|^2$ gives its contribution to the Gram form in §74. At the common threshold $\tau_B$ of §75 the actual columns and their weights depend only on the common block and the alternative budgets. The same $G$ therefore gives one subset distribution for all probes in that block. At thresholds $t_{iB}(x)$, the columns can depend on the row.
+
+To prove the identity append the column $\sqrt z\,\psi$ for $z\ge0$ and expand $\det(I+UU^*+z\psi\psi^*)$ into its Gram minors. The coefficient of $z$ on each independent subset is its original Gram determinant times the squared orthogonal residual of $\psi$. Dependent subsets give zero on both sides. The rank-one determinant formula then gives (79.1). This identity keeps the signed cross overlaps and all physical null probe weights. The truncated polynomial ensemble in §77 concerns the unweighted principal angle. The determinant law in (79.1) gives the full weighted probe at the testing threshold. In the soft statistic, the total contribution of right singular directions with Gram eigenvalue at most $\delta_0$ is at most $\delta_0/(1+\delta_0)$ for a unit probe. Indeed a Gram eigenvalue $\lambda>0$ contributes $\lambda/(1+\lambda)$ times the squared overlap with its corresponding unit left singular vector. Orthogonality of these vectors gives the bound.
+
+## 80. The disjoint cutoff region and approach to contact
+
+**Theorem 80.1 (Cutoff geometry and the arithmetic block law).** Use the moving angles and $n,d$ of Theorem 78.1. Put $\mu=\Delta v^2$. Suppose $a/n\to\ell_1>0,\ b/n\to\ell_2>0$. If
+$$
+ \sqrt{\ell_1}+\sqrt{\ell_2}<\sqrt\mu,
+\tag{80.1}
+$$
+then $\exp(-\mu n/2+o(n))\le \|P_1P_2\|\le e^{-c n}$ for some $c>0$. If the inequality is reversed strictly, the defect $1-\|P_1P_2\|^2$ is exponentially small on the scale of $n$, with upper and lower bounds as in Theorem 78.1.
+
+For the original relative weights of Lemma 74.1, suppose $\log(a_j)/n\to\alpha_j>0,\ \ell_j=\alpha_j/g_j$ in (80.1). For a fixed row $i$ assume $\alpha_j\ne h_{ij}$ in both arms. Then on every such physical block sequence the conditional null probability of the original spectral event has limit
+$$
+ \operatorname{Tr}\xi_{i,B}1_{\{\Omega_B\ge t\}}
+ \longrightarrow \sum_{j=1}^2 1_{\{\alpha_j>h_{ij}\}},
+\tag{80.2}
+$$
+where $t$ is the same positive block threshold used in the prices of Lemma 74.1. The right side is at most one.
+
+The two vacuum columns give the lower overlap bound $|\cos(\delta)|^d$. For the upper bound let $u<0,\ g>0$. Write $\pi_j$ for the original one-particle low projections and $K_j$ for their spin sums. The inequality $P_2\le e^{gb}e^{-gK_2}$ and the congruence used in §58 give
+$$
+ \|P_1P_2\|^2
+ \le e^{gb-ua}\,\nu(u,g)^d,\qquad
+ \nu(u,g)=\|e^{u\pi_1/2}e^{-g\pi_2}e^{u\pi_1/2}\|.
+\tag{80.3}
+$$
+The last norm on the spin carrier is the $d$-th power, and the outer factors $e^{-uK_1/2}$ on $P_1$ have squared norm at most $e^{-ua}$. Put $u=-kg$ for fixed $k>0$. The expansion in §58 gives limiting normalized log bound $g(\ell_2+k\ell_1)+\mu c_g(-kg)$. The hyperbolic sine formula $c_g(-kg)=-2\sinh(kg/2)\sinh(g/2)/\sinh((k+1)g/2)$ gives $c_g(-kg)/g\to -k/(1+k)$. Take $k=\sqrt{\mu/\ell_1}-1$, positive by (80.1). The first-order coefficient is $\ell_2-(\sqrt\mu-\sqrt{\ell_1})^2<0$. Take small fixed $g>0$ before taking $n$ to infinity. The strict opposite case follows from (78.1) because the two open angular intervals then intersect.
+
+For the operator law, put $\eta=\|P_1P_2\|$, let $D$ be the actual diagonal square-root weights, and put $G=U^*U$. The unweighted Gram differs from the identity by an operator of norm $\eta$. Hence
+$$
+ (1-\eta)(I+D^2)\le I+G\le(1+\eta)(I+D^2).
+$$
+Inverting gives the corresponding reciprocal multiplicative bounds for every probe on replacing $(I+G)^{-1}$ by $(I+D^2)^{-1}$. For a unit probe the independent sum is at most two. Its terms are the two truncated logistic expectations in the actual bases, with eigenvalues $a_je^{-g_{j,m}k}/(1+a_je^{-g_{j,m}k})$. Thus the absolute error of this replacement is $O(\eta)$, uniformly in the weights. The omitted relative tails add $O(n^{-8})$ by Lemma 74.1.
+
+Under the actual null block, $K_j/n$ converges in probability to $h_{ij}/g_j$ by (58.1). The cutoff includes every level whose normalized log weight stays positive. Its logistic contribution tends to $1_{\{\alpha_j>h_{ij}\}}$ by this concentration. Both such inequalities would put the same null direction $A_i$ in both open angular intervals, excluded by (80.1). Writing (s_t(lambda)=lambda/(lambda+t)), the scalar bounds
+$$
+ s_{t e^{
+arepsilon n}}(lambda)-e^{-
+arepsilon n}
+ le 1_{{lambdage t}}
+ le (1+e^{-
+arepsilon n})s_{t e^{-
+arepsilon n}}(lambda)
+$$
+hold on (lambdage0). Integrate them against the actual null spectral measure of (Omega_B). Both shifted thresholds preserve the strict cutoff and score inequalities for small fixed (
+arepsilon>0), giving the same limit. This proves (80.2) for conditional block probabilities.
+
+**Proposition 80.2 (Contact bound from the disjoint side).** For finite blocks put $\mu_n=dp/n,\ \ell_{1,n}=a/n,\ \ell_{2,n}=b/n$. Suppose their positive limits satisfy $\sqrt{\ell_1}+\sqrt{\ell_2}=\sqrt\mu$, and
+$r_n=(\sqrt{\mu_n}-\sqrt{\ell_{1,n}})^2-\ell_{2,n}>0$. Then
+$$
+ \|P_1P_2\|^2\le \exp(-c n r_n^{3/2})
+\tag{80.4}
+$$
+for some $c>0$ and all sufficiently large $n$. The constants can be chosen uniformly on a compact neighborhood with positive cutoffs and $0<\ell_{1,n}<\mu_n$ separated from the endpoints. In particular, an integer cutoff deficit much larger than $n^{1/3}$ on this side yields vanishing cross overlap.
+
+To prove the estimate take $k=\sqrt{\mu_n/\ell_{1,n}}-1$ and $u=-kg$ in (80.3). The exact $2\times2$ trace and determinant give
+$$
+ \log\nu(-kg,g)=-\tfrac{k+1}{2}g+
+ \operatorname{arcosh}\!\left(
+ \cosh((k+1)g/2)-2p\sinh(kg/2)\sinh(g/2)\right).
+$$
+The argument is at least one, since even at $p=1$ it equals $\cosh((k-1)g/2)$. Concavity of $\operatorname{arcosh}$ bounds $\log\nu$ by its tangent at $p=0$, namely
+$$
+ -p\,\frac{2\sinh(kg/2)\sinh(g/2)}{\sinh((k+1)g/2)}.
+$$
+The ratio is $gk/(1+k)+O(g^3)$ uniformly for $k$ in the indicated positive compact interval. Substitution into (80.3) bounds the normalized log by $-g r_n+C g^3$. Choose $g$ equal to a sufficiently small constant times $\sqrt{r_n}$. This proves (80.4). The estimate leaves the contact window of order $n^{1/3}$ open.
+
+**Proposition 80.3 (Exact exponent with a sublinear second cutoff).** Under the scaling in Theorem 78.1, if $b=o(n)$, $b\ge1$ and $a/n\to\ell\ge0$, then
+$$
+ -\frac1n\log(1-\|P_1P_2\|^2)\longrightarrow I_\mu(\max\{\ell,\mu\}).
+\tag{80.5}
+$$
+Take interpolation nodes $k_0,\ldots,k_0+b-1$ where $k_0=\max(a,\lfloor\mu n\rfloor)$. For $r<a$ the absolute sum of Lagrange coefficients is at most $[2(k_0+b)]^{b-1}/(b-1)!=\exp(o(n))$ by the interpolation products and the binomial theorem. The bound includes $b=1$. Formula (78.3) gives the minimum node weight $\exp[-n I_\mu(\max\{\ell,\mu\})+o(n)]$. The weighted evaluation bound in Theorem 78.1 and (77.2) give the lower bound on the defect at this exponential rate. For $\ell>\mu$, the constant test polynomial and the binomial Chernoff bound give the reverse. For $\ell\le\mu$, use the defect at most one.
+
+## 81. Sources and scope
+
+The physical block calibration, scalar score identities, and relative columns are those of §§58 and 73–75. The polynomial degree basis in §77 comes from the actual two-orbital rotation. The binomial ensemble uses the Vandermonde square weight with an added site outside its restricted support. Independent GPT Pro checked the binomial representation, insertion, interpolation, weighted Rayleigh quotient, subset law, exact tilt, and conditional spectral law. The finite rational replay checks signed rotations, insertion, interpolation, dependent-column subset probes, and the tilt. The contact bound applies from the disjoint side. The limiting law in the critical contact window and the full central risk require further estimates for the original null probes and joint block scores.
+[Johansson, discrete orthogonal polynomial ensembles, arXiv v3](https://arxiv.org/abs/math/9906120v3)
+
+## 追加锚（本行以下为增补区）
