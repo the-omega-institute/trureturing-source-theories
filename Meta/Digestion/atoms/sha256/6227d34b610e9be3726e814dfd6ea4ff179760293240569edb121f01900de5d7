@@ -1,0 +1,10 @@
+**Proposition 503.2 (commuting global pair, arbitrary exact local dimension).** For every $m\ge2$ there is a faithful commuting joint pair with $\dim R=2$ and $d_{\min}=m$.
+
+Proof. On $E=\mathbb C^m$ take $U=\operatorname{diag}((2i+1-m)/m)_{i=0}^{m-1}$ and let $V$ be half the real path adjacency matrix. Set
+
+$$
+\sigma=I_{2m}/(2m),\qquad \rho=\bigl[I+(X_R\otimes U+Z_R\otimes V)/4\bigr]/(2m).
+$$
+
+Both $U,V$ are traceless contractions, so these are normalized, faithful, commute globally, and have retained marginals $I_2/2$ and environmental marginals $I_m/m$. Indeed the perturbation norm is at most $1/2$. The six Pauli POVM conditionals from $\rho$ include $(I\pm U/4)/m$ and $(I\pm V/4)/m$; the others and all $\sigma$ conditionals equal $I/m$. Their symmetric average is $\omega=I/m$. Consequently $\mathcal A_{\min}$ contains $U,V$. Distinct eigenvalues of $U$ give every diagonal matrix unit by polynomial interpolation; sandwiching $V$ gives $E_{i,i+1}/2$ and its adjoint. Products give all matrix units, so $\mathcal A_{\min}=\mathcal B(\mathbb C^m)$ and Theorem 502.1 proves the claim. This obstructs uniform exact joint recovery dimension even at retained qubit; it does not settle strict-score localization. $\square$
+

@@ -1,0 +1,22 @@
+**Theorem 504.1 (relative-order and actual-loss hypothesis).** Fix any decomposition $E=\bigoplus_jL_j\otimes M_j$ and any spectator densities $\tau_j$, with the corresponding channels $C,J$ of Proposition 501.3; canonical minimality is not assumed. Set
+
+$$
+A=JC\sigma,\quad\rho^{\#}=JC\rho,\quad\delta=D(\rho\Vert\sigma)-D(C\rho\Vert C\sigma),\quad h=D(\rho\Vert\rho^{\#}),\quad x=\|\rho-\rho^{\#}\|_1.
+$$
+
+Suppose $(1-\epsilon)A\le\sigma\le(1+\epsilon)A$ with $0\le\epsilon<1$. Then $\delta\ge0$, and with $U=\log\sigma-\log A$ on their common support,
+
+$$
+\begin{aligned}
+D(\rho\Vert A)&=D(\rho\Vert\rho^{\#})+D(C\rho\Vert C\sigma),& h&=\delta+\operatorname{Tr}\rho U,\\
+c&=\tfrac12\log\frac{1+\epsilon}{1-\epsilon},& \tfrac12x^2&\le h\le\delta+cx,\\
+x&\le x_*:=c+\sqrt{c^2+2\delta},& h&\le h_*:=\delta+cx_*.
+\end{aligned}
+$$
+
+Proof. The order hypothesis identifies $\operatorname{supp}\sigma=\operatorname{supp}A$, containing $\operatorname{supp}\rho$. Positivity implies that each diagonal block of $\rho$ is supported on the support of its $M_j$ partial trace, tensored with $M_j$; zero quadratic forms also kill all cross terms involving the complement. The support of $A$ further restricts the spectator to $\operatorname{supp}\tau_j$. Thus $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho^{\#}$, including singular blocks.
+
+On each support the difference $\log\rho^{\#}-\log A$ is $(\log(C\rho)_j-\log(C\sigma)_j)\otimes I$: the $\log\tau_j$ terms cancel. Its expectation against $\rho$ is therefore $D(C\rho\Vert C\sigma)$, proving the exact Pythagoras identity and the formula for $h$. Equivalently the second term is $D(\rho^{\#}\Vert A)$. These statements use supported expectations, without assigning finite logarithms on kernels.
+
+Data processing of $\rho^{\#},\sigma$ through $C$ gives $D(\rho^{\#}\Vert\sigma)\ge D(C\rho\Vert C\sigma)=D(\rho^{\#}\Vert A)$, hence $\operatorname{Tr}\rho^{\#}U\le0$. Operator monotonicity gives $\log(1-\epsilon)I\le U\le\log(1+\epsilon)I$. Subtract the interval center $a=\tfrac12\log(1-\epsilon^2)$: $\|U-aI\|_\infty\le c$. Since $\operatorname{Tr}(\rho-\rho^{\#})=0$, $\operatorname{Tr}\rho U\le\operatorname{Tr}(\rho-\rho^{\#})(U-aI)\le cx$. Quantum Pinsker gives $x^2/2\le h$; it follows by measuring the positive part of $\rho-\rho^{\#}$, data processing and binary Pinsker in natural logarithms. Solving the resulting quadratic proves both bounds. $\square$
+

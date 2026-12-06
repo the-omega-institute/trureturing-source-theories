@@ -1,0 +1,18 @@
+**Theorem 502.1 (least exact dimension).** Among all environment-only CPTP encoders $C_0:E\to K_0$ admitting one common environment-only CPTP decoder $D_0$ that recovers both full joint inputs, the minimum is
+
+$$
+d_{\min}=\sum_j\dim L_j.
+$$
+
+Proof. Set $\Psi=D_0C_0$. Conditional tomography makes $\Psi(s)=s$ for every $s\in\mathcal S$ and $\Psi(\omega)=\omega$. Its restriction to $S$ is a channel: for $X\ge0$ on $S$, $X\le a\omega$ for some $a$, so $0\le\Psi(X)\le a\omega$ has support in $S$. Let $U=\Psi^{\dagger}$ on this restricted space and $\mathcal F=\operatorname{Fix}U$.
+
+For $A\in\mathcal F$, Schwarz gives $U(A^{\dagger}A)-A^{\dagger}A\ge0$. Its $\omega$ expectation is zero by invariance; faithfulness makes the difference zero. The same holds for $AA^{\dagger}$. The multiplicative-domain identities follow, for example by applying Schwarz to $A+zX$ and varying complex $z$ after the constant defect vanishes. They give $U(AX)=AU(X)$ and $U(XA)=U(X)A$. Products and adjoints of fixed operators are fixed; hence $\mathcal F$ is a unital star algebra.
+
+The Cesàro averages of $U$ converge to an $\omega$-preserving conditional expectation $\mathbb E$ onto $\mathcal F$: unital complete positivity makes all powers norm bounded, excludes nontrivial Jordan blocks on the unit circle, and averages every eigenvalue other than one to zero. Multiplicative-domain identities make this projection $\mathcal F$-bimodular. Write $\mathcal F=\bigoplus_i\mathcal B(L_i')\otimes I_{M_i'}$. Bimodularity kills off-sector blocks. In a diagonal block $\mathbb E(I\otimes T)$ commutes with all $X\otimes I$, so equals $f_i(T)I$; positivity and unitality give $f_i(T)=\operatorname{Tr}(\tau_i'T)$ for a density $\tau_i'$. Multiplying on the left by matrix units determines $\mathbb E$ on every block.
+
+The dual projection therefore has range $\bigoplus_i z_i\otimes\tau_i'$. Every $\Psi$-fixed density is fixed by this dual projection, in particular $\omega$ and all $s$. Faithfulness of $\omega$ makes its left factors and $\tau_i'$ faithful. Their common product form implies $s\omega^{-1}\in\mathcal F$ and $\mathscr L(\mathcal F)=\mathcal F$. The finite generating formula gives $\mathcal A_{\min}\subseteq\mathcal F$.
+
+For any $X\in\mathcal F$ and test operator $Z$, bimodularity and invariance give $\operatorname{Tr}(U(Z)X\omega)=\operatorname{Tr}(U(ZX)\omega)=\operatorname{Tr}(ZX\omega)$. Thus $X\omega$ is fixed by $\Psi$. For each canonical block choose an orthonormal basis $(a)$ of $L_j$ and take $X_{ja}=(|a\rangle\langle a|(\omega_j^L)^{-1})\otimes I$, zero elsewhere. This lies in $\mathcal A_{\min}$, so every density $z_{ja}=|a\rangle\langle a|\otimes\tau_j=X_{ja}\omega$ is fixed.
+
+There are $\sum_j\dim L_j$ such densities with pairwise orthogonal supports. Their pairwise trace distances are two. Contractivity through $C_0$ and then $D_0$ forces $\|C_0z_{ja}-C_0z_{kb}\|_1=2$ for distinct labels. Two densities have distance two only if their supports are orthogonal: an optimal effect has expectation one on the first and zero on the second, so their supports lie in its eigenvalue-one and eigenvalue-zero spaces. Thus $K_0$ contains that many nonzero mutually orthogonal supports. This proves the lower bound; Proposition 501.3 attains it. Support restriction changes no minimum because compression onto $S$ with off-support density preparation and its inclusion are CPTP and fix the inputs. $\square$
+

@@ -1,0 +1,23 @@
+**Theorem 506.1 (actual score and collective simulation).** Under Theorem 504.1, with the quantities above,
+
+$$
+e_C=\|C\rho-Y_C\|_1\ge e-x_*-2\sqrt v,\qquad 0\le\Delta_C=\Delta-\delta\le\Delta.
+$$
+
+If $e^2>(6+\eta)\Delta$, $\Delta>0$, $\eta>0$, and $x_*+2\sqrt v\le(\sqrt{6+\eta}-\sqrt{6+\eta/2})\sqrt\Delta$, then $\Delta_C>0$ and $e_C^2/\Delta_C>6+\eta/2$. For every integer $N\ge1$, the same forward map $C^{\otimes N}$ and the same environment-only reverse map $J^{\otimes N}$ satisfy
+
+$$
+\begin{aligned}
+C^{\otimes N}(\rho^{\otimes N})&=(C\rho)^{\otimes N},\\
+\tfrac12\|C^{\otimes N}(Y^{\otimes N})-Y_C^{\otimes N}\|_1&\le\min\{1,\sqrt{Nv}\},\\
+\tfrac12\|J^{\otimes N}(Y_C^{\otimes N})-Y^{\otimes N}\|_1&\le\min\{1,\sqrt{Nv}\},\\
+\tfrac12\|J^{\otimes N}((C\rho)^{\otimes N})-\rho^{\otimes N}\|_1&\le\sqrt{1-e^{-Nh}}\le\min\{1,\sqrt{Nh_*}\}.
+\end{aligned}
+$$
+
+Proof. The trace-norm isometry of $J$ on block-diagonal operators identifies $e_C=\|\rho^{\#}-Y_A\|_1$; two triangle inequalities give the first bound. Marginal preservation identifies $\Delta-\Delta_C=\delta$; data processing gives both signs. The strict budget yields $e_C>\sqrt{(6+\eta/2)\Delta}$. If $\Delta_C=0$, the supported ordinary Petz equality theorem forces $C\rho=Y_C$, a contradiction. Division by the actual positive output loss proves the score claim.
+
+Root fidelity multiplies on products. Purification followed by trace contraction gives half trace distance at most $\sqrt{1-F_{\rm rt}^2}$, so Theorem 505.2 bounds the benchmark distance by $\sqrt{1-(1-v/2)_+^{2N}}\le\min\{1,\sqrt{Nv}\}$. Apply $C^{\otimes N}$ and use $CY_A=Y_C$ for the forward direction; use $JY_C=Y_A$ for the reverse direction.
+
+For completeness $F_{\rm rt}(\rho,\rho^{\#})\ge e^{-h/2}$ follows by scalar Jensen in their eigenbases: with weights $r_i|\langle i|j\rangle|^2$, $h$ is the average of $\log(r_i/q_j)$ and $\operatorname{Tr}\sqrt\rho\sqrt{\rho^{\#}}$ is the average of its negative half exponential. The latter is at least $e^{-h/2}$ and no larger than root fidelity. Product fidelity gives the source bound, using $1-e^{-Nh}\le Nh\le Nh_*$. Pulling back any collective POVM by these channels gives the same label errors for its outcome distributions. For source prior $p$, the forward risk error is at most $(1-p)\min\{1,\sqrt{Nv}\}$ and the reverse error at most this quantity plus $p\min\{1,\sqrt{Nh_*}\}$. The decoder acts as identity on every retained system throughout. $\square$
+
