@@ -1,0 +1,139 @@
+**Theorem 615.1 (monotone transport and first correction).** For
+each of the two boundaries, $\xi_{N,c}$ decreases strictly to
+$\lambda_c$ as $N\to\infty$. Moreover
+
+$$
+\begin{aligned}
+\xi_{N,c}
+ &=\lambda_c+\frac{\alpha_c}{N}+O(N^{-2}),\\
+Nq_{N,c}
+ &=\lambda_c+\frac{\alpha_c-\lambda_c^2}{N}+O(N^{-2}),\\
+\alpha_c
+ &=\lambda_c+\frac{\lambda_c^2 A_c''(\lambda_c)}
+                         {2A_c'(\lambda_c)}.
+\tag{615.2}
+\end{aligned}
+$$
+
+The remainder constants may be chosen simultaneously for the low
+and high boundaries. The objective expansion used below is uniform
+on every bounded nonnegative scaled-odds interval.
+
+Proof. Substituting $x=\xi/N$ into (613.2) and dividing by $N$
+shows that the exact finite boundary is $A_{N,c}(\xi)=1$, where
+
+$$
+A_{N,c}(\xi)=\sum_{k=2}^N c_k\frac{\xi^{k-1}}{k!}P_{N,k},
+\qquad P_{N,k}=\prod_{j=0}^{k-1}(1-j/N).
+\tag{615.3}
+$$
+
+For $k>N$ set $P_{N,k}=0$. For each $k\ge2$ its nonzero
+coefficient increases as $N$ increases, while remaining strictly
+less than its limiting value one. The $k=2$ coefficient increases
+strictly at every $N\ge2$. Thus for every $\xi>0$,
+
+$$
+A_{N,c}(\xi)<A_{N+1,c}(\xi)<A_c(\xi).
+\tag{615.4}
+$$
+
+Each function is strictly increasing in $\xi$, so its level-one
+root decreases strictly and stays above $\lambda_c$. Dominated
+convergence gives $A_{N,c}(\xi)\to A_c(\xi)$ at each fixed
+$\xi$. If $\xi>\lambda_c$, its limiting value exceeds one, so
+the finite roots eventually lie below $\xi$. This proves the
+claimed convergence without a numerical root selection.
+
+For a uniform error bound, put $s=k(k-1)/(2N)$. If $k\le N$,
+view the factors in $P_{N,k}$ as complements of independent events
+of probabilities $j/N$. The union bound and its second Bonferroni
+bound give
+
+$$
+0\le P_{N,k}-(1-s)
+ \le\sum_{0\le i<j\le k-1}\frac{ij}{N^2}\le\frac{s^2}{2}.
+\tag{615.5}
+$$
+
+If $k>N$, then $s\ge1$, and the extended product obeys the same
+bound, since $0-(1-s)=s-1\le s^2/2$. Therefore, for every
+$R>0$, every $N\ge2$ and $0\le\xi\le R$,
+
+$$
+\begin{gathered}
+A_{N,c}(\xi)=A_c(\xi)-\frac{B_c(\xi)}N+E_{N,c}(\xi),\\
+B_c(\xi)=\xi A_c'(\xi)+\tfrac12\xi^2A_c''(\xi),\qquad
+0\le E_{N,c}(\xi)\le\frac{C_R}{N^2},\\
+C_R=\frac18\sum_{k=2}^\infty
+             k^2(k-1)^2\frac{R^{k-1}}{k!}
+    =\frac{e^R}{8}(R^3+4R^2+2R).
+\tag{615.6}
+\end{gathered}
+$$
+
+Here $c_k\le1$ controls the error uniformly for both sequences.
+The derivative identity follows because
+$(k-1)(k-2)+2(k-1)=k(k-1)$. In particular the correction has
+the factor $k(k-1)$ belonging to a falling factorial of length
+$k$, even though the monomial has degree $k-1$.
+
+For completeness, explicit common bounds also give uniformity
+after moving the root. Set
+
+$$
+\begin{gathered}
+a_* = b_2/2>0,\qquad R=4/b_2,\qquad
+D=B_1(R)/a_*,\\
+K=\frac{\tfrac12A_1''(R)D^2+B_1'(R)D+C_R}{a_*},\qquad
+B_1(x)=xA_1'(x)+\tfrac12x^2A_1''(x).
+\tag{615.7}
+\end{gathered}
+$$
+
+Both roots at $N=2$ are $4/c_2\le R$ by (615.3), so
+$\lambda_c<\xi_{N,c}\le R$ for every $N\ge2$. The series have
+nonnegative coefficients and $A_c'(x)\ge a_*$. At a finite root,
+(615.6) gives
+
+$$
+0\le A_c(\xi_{N,c})-A_c(\lambda_c)
+   =\frac{B_c(\xi_{N,c})}N-E_{N,c}(\xi_{N,c})
+   \le\frac{B_1(R)}N.
+\tag{615.8}
+$$
+
+The mean value theorem yields
+$0<\xi_{N,c}-\lambda_c\le D/N$. Taylor expansion of $A_c$,
+the bound $A_c''\le A_1''(R)$ and the mean value bound
+$|B_c(\xi)-B_c(\lambda_c)|\le B_1'(R)|\xi-\lambda_c|$
+then give the concrete estimate
+
+$$
+\left|\xi_{N,c}-\lambda_c-\frac{\alpha_c}{N}\right|
+\le\frac K{N^2}\quad(N\ge2).
+\tag{615.9}
+$$
+
+Finally, the exact identity
+
+$$
+Nq_{N,c}=\frac{\xi_{N,c}}{1+\xi_{N,c}/N}
+ =\xi_{N,c}-\frac{\xi_{N,c}^2}N
+  +\frac{\xi_{N,c}^3}{N^2(1+\xi_{N,c}/N)}
+\tag{615.10}
+$$
+
+and $|\xi_{N,c}^2-\lambda_c^2|\le2RD/N$ show that the second
+remainder in (615.2) is at most $(K+2RD+R^3)/N^2$ in absolute
+value. This proves both corrections with common constants.
+
+The decreasing quantity in this theorem is $Nq/(1-q)$ at the
+boundary. No monotonicity of the unscaled odds or of $Nq$ is
+needed. If a physical sequence has $Nq\to\lambda>\lambda_{\rm hi}$,
+then it eventually lies in the finite high range and hence has
+$\delta_N=G_N$ exactly. At $\lambda=\lambda_{\rm hi}$ the
+limiting equality $\delta=G$ holds, but convergence to this
+intensity alone does not force eventual finite high membership;
+the finite boundary and its correction still determine that issue.
+

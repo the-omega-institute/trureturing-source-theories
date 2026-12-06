@@ -1,0 +1,18 @@
+# Ordinary Petz marginal noise and boundary testing — continuation VIII
+
+> **Permanent source contract.** The atomizer is `generic-v1`. This
+> manuscript is a reference input containing ordinary mathematical
+> proofs and finite exact arithmetic. Formalization and freezing are
+> recorded in the main repository. Once published, its existing text
+> and numbering remain fixed; additions and corrections follow the
+> final append anchor in new numbered sections.
+
+This volume follows [Continuation VII, §§602–611](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VII.md#602-appendix--exact-common-reverse-radius-of-noncommuting-ternary-rare-marks),
+read at Theory revision
+[`d7a48df80784cf71d816318ab25a4ad7bf816ed2`](https://github.com/the-omega-institute/trureturing-source-theories/blob/d7a48df80784cf71d816318ab25a4ad7bf816ed2/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VII.md).
+The predecessor has 4,997 lines, so the threshold proof begins here
+at §612. It sharpens the high-range condition in §609 into a unique
+threshold and transports both thresholds from finite copy number to
+the Poisson experiment. Its physical labels, reverse-channel
+quantifier and error normalization are exactly those of §602.
+
