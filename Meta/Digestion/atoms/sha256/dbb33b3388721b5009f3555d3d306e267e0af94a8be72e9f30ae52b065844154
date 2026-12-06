@@ -1,0 +1,48 @@
+## 710. Coherent environmental cuts and the recomputed ordinary return
+
+This append extends the sufficient correlated-tail test of VI §525 to
+source and reference coherence across the cut. The main conclusion is
+conditional on an input score at least six. All spaces are finite dimensional, logarithms are natural,
+and trace norms are unhalved unless explicitly stated otherwise.
+
+Let $\rho,\sigma$ be densities on $R\otimes E$ with
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$.
+Restrict $R$ to $\operatorname{supp}Q$, where $Q=\operatorname{Tr}_E\sigma$,
+and use support inverses throughout. Thus $Q>0$ on this retained space,
+while $\rho,\sigma$ and their tail marginals may be singular.
+For $E=E_h\oplus E_t$, let $\Pi$ be the corresponding environmental
+pinching and write
+
+$$
+ \begin{gathered}
+ \rho_0=\Pi\rho=\rho_h\oplus a\rho_t,\qquad
+ \sigma_0=\Pi\sigma=\sigma_h\oplus b\sigma_t,\qquad a,b>0,\\
+ P=\operatorname{Tr}_E\rho=\operatorname{Tr}_E\rho_0,\qquad
+ Q=\operatorname{Tr}_E\sigma=\operatorname{Tr}_E\sigma_0,\\
+ B=Q^{-1/2}PQ^{-1/2},\qquad M=\|B\|_\infty,\\
+ Y=\sqrt{\sigma}(B\otimes I_E)\sqrt{\sigma},\qquad
+ Y_0=\sqrt{\sigma_0}(B\otimes I_E)\sqrt{\sigma_0},\\
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad e=\|\rho-Y\|_1.
+ \end{gathered}
+ \tag{710.1}
+$$
+
+The tail densities are normalized; the head traces are $1-a,1-b$ and
+need not agree. Put $P_t=\operatorname{Tr}_{E_t}\rho_t$ and
+$Q_t=\operatorname{Tr}_{E_t}\sigma_t$. Pinching preserves support
+inclusion, so $\operatorname{supp}\rho_t\subseteq\operatorname{supp}\sigma_t$
+and $\operatorname{supp}P_t\subseteq\operatorname{supp}Q_t$.
+Both tail states are supported on $\operatorname{supp}Q_t\otimes E_t$.
+Let $\mathcal R_t$ be the ordinary Petz channel for the tail partial
+trace and reference $\sigma_t$, with a fixed-state CPTP completion
+outside $\operatorname{supp}Q_t$. Define
+
+$$
+ \Delta_t=D(\rho_t\Vert\sigma_t)-D(P_t\Vert Q_t),\qquad
+ q_t=\|\rho_t-\mathcal R_t(P_t)\|_1.
+ \tag{710.2}
+$$
+
+No product, commutation, internal block, or tail-dimension hypothesis is
+imposed. In particular the tail may be entangled.
+

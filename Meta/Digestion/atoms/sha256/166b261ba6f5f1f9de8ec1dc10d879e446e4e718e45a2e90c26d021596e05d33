@@ -1,0 +1,47 @@
+**Theorem 711.2 (Coherent-cut preservation of the actual score).**
+For every $c>0$, the exact signed balance and its sufficient bounds are
+
+$$
+ \begin{aligned}
+ (e_C^2-c\Delta_C)-(e^2-c\Delta)
+ &=c\delta-(e+e_C)(e-e_C)\\
+ &\ge cL_*-(e+e_C)q\ge cL_*-4q .
+ \end{aligned}
+ \tag{711.4}
+$$
+
+If $\Delta>0$, $S=e^2/\Delta\ge6$, and
+
+$$
+ G_6:=6(a\Delta_t+g_*)-4(aq_t+u+\min(2,2\kappa\sqrt M))\ge0,
+ \tag{711.5}
+$$
+
+then $\Delta_C>0$ and the recomputed physical score satisfies
+
+$$
+ S_C=\frac{e_C^2}{\Delta_C}\ge S,\qquad
+ S_C-S\ge\frac{G_6+(S-6)L_*}{\Delta_C}\ge0.
+ \tag{711.6}
+$$
+
+In particular $G_6>0$ gives a strict increase of at least
+$G_6/\Delta_C$.
+
+Proof. The identity is algebraic; (711.2) and $e,e_C\le2$ give the
+bounds without any assumption that $e_C\le e$. The certificate implies
+
+$$
+ q\le\frac32 L_*\le\frac32\Delta\le\frac{e^2}{4}\le\frac e2 .
+$$
+
+Thus $e_C\ge e/2>0$. Supported equality for partial trace would give
+$e_C=0$ if $\Delta_C=0$, so $\Delta_C>0$. Set $c=S$ in (711.4),
+use $e^2-S\Delta=0$, and divide by $\Delta_C$.
+
+The middle bound in (711.4) can use an independently controlled
+$e+e_C$ for a sharper certificate. The proof also permits replacing
+$\beta$ by the exact $\|Y-Y_0\|_1$, or a smaller justified bound.
+The nonnegative part in $g_*$ is essential: the physical pinching
+charge is never negative.
+

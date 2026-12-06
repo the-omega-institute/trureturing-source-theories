@@ -1,0 +1,42 @@
+**Proposition 716.2 (Quadratic order and strict improvement of the test).**
+For a retained qubit with $P=\operatorname{diag}(3/4,1/4)$ and $Q=I/2$,
+take $\sigma_0=I/4$ on the retained and two-dimensional environment
+space. Perturb the reference by the real off-diagonal entry $\kappa/4$
+between $|0,g\rangle$ and $|1,b\rangle$. This preserves $Q$. On their
+two-dimensional span the positive root is $(uI+vX)/2$, where
+$u=(\sqrt{1+\kappa}+\sqrt{1-\kappa})/2$ and
+$v=(\sqrt{1+\kappa}-\sqrt{1-\kappa})/2$.
+The two pinched recovery differences are $\pm v^2/4$, with all other
+entries zero. Consequently $\|\Pi Y-Y_0\|_1=\gamma/4$.
+The order $\kappa^2$ is attained even with fixed faithful marginals.
+
+For a comparison of the score tests, take $P=Q=I_2/2$, a one-dimensional
+good environment, and a two-dimensional tail. Use reference blocks
+of masses $1-a,a$ with normalized environment states $|g\rangle\langle g|$
+and $I_{\rm tail}/2$. The pinched source has the same good block and
+tail environment state $(I_{\rm tail}+tX)/2$ for $t=999/1000$.
+Perturb both states by the same matrix $P\otimes K_E$, where the only
+nonzero entries of $K_E$ are the real pair between $g$ and the first
+tail coordinate of size $\kappa\sqrt{(1-a)a/2}$, with
+$\kappa=a^{3/4}$. Their exact marginal is $P$. The source is faithful
+for all sufficiently small $a$ because $\rho_0\ge(1-t)\sigma_0$ and
+$-\kappa\sigma_0\le P\otimes K_E\le\kappa\sigma_0$.
+Here $Y=\sigma$ and $Y_0=\sigma_0$, so $u_{\rm m}=0$ and the diagonal
+drift is zero.
+
+The pinching entropy of the source satisfies
+$$
+ D(\rho\Vert\rho_0)\le\log\operatorname{Tr}\rho^2\rho_0^{-1}
+      =\log\bigl(1+\operatorname{Tr}K\rho_0^{-1}K\bigr)
+      =O(\kappa^2),\qquad K=P\otimes K_E.
+$$
+The first inequality is scalar Jensen for the joint eigenbasis weights
+$\lambda_i(\rho)|\langle i,j\rangle|^2$, and the last uses
+$\rho_0^{-1}\le(1-t)^{-1}\sigma_0^{-1}$. The reference term in (711.5) subtracts $8\kappa$. Its positive charge
+is $O(a)+O(\kappa^2)$, since $0\le g_*\le d$. Hence (711.5) fails for
+small $a$. The new test has surplus at least
+$a(6\Delta_t-4t)>a/8$ by the balanced tracial tail calculation in
+Continuation VI, §522. The score of this physical comparison family is
+at most two by Pinsker at $P=Q$. The preservation theorem retains its
+separate above-six hypothesis.
+

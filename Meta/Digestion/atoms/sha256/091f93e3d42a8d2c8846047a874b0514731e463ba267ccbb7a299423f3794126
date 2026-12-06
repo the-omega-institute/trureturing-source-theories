@@ -1,0 +1,53 @@
+**Lemma 711.1 (Dimension-independent drift and exact entropy charge).**
+Under these hypotheses,
+
+$$
+ \begin{gathered}
+ \|Y-Y_0\|_1\le\beta,\qquad
+ g=d-\operatorname{Tr}\rho(\log\sigma-\log\sigma_0)
+       \ge g_*\ge0,\qquad u\le\sqrt{2d},\\
+ \delta:=\Delta-\Delta_C=g+a\Delta_t\ge L_*,
+ \qquad e-e_C\le q .
+ \end{gathered}
+ \tag{711.2}
+$$
+
+Proof. For $A=\sqrt{\sigma}-\sqrt{\sigma_0}$ the exact Sylvester
+equation is $\sqrt{\sigma}A+A\sqrt{\sigma_0}=K$. In a left eigenbasis
+of $\sigma$ and a right eigenbasis of $\sigma_0$, with eigenvalues
+$v,w>0$,
+
+$$
+ \|A\|_2^2
+ =\sum_{v,w}\frac{|K_{vw}|^2}{(\sqrt v+\sqrt w)^2}
+ \le\operatorname{Tr}(K\sigma_0^{-1}K)\le\kappa^2.
+ \tag{711.3}
+$$
+
+For the last step write $K=\sqrt{\sigma_0}H\sqrt{\sigma_0}$ and use
+$H^2\le\kappa^2 I$. With
+$W=(Q^{-1/2}\sqrt P)\otimes I_E$, the factors $\sqrt{\sigma}W$ and
+$\sqrt{\sigma_0}W$ have Hilbert--Schmidt norm one and their difference
+has norm at most $\kappa\sqrt M$. Expanding their products with their
+adjoints proves the bound $2\kappa\sqrt M$; the density bound gives two.
+No environmental spectral floor or weighted hypothesis (695.2) is used.
+
+Pinching entropy gives the displayed identity for $g$, and DPI under
+the actual pinching gives $g\ge0$. Write $L=\log\sigma-\log\sigma_0$.
+Operator Jensen and monotonicity give
+
+$$
+ \Pi L\le0,\qquad
+ \log(1-\kappa)I\le L\le\log(1+\kappa)I .
+$$
+
+Hence $\operatorname{Tr}\rho_0L\le0$. Subtracting the midpoint of the
+two scalar bounds in the pairing with the traceless $\rho-\rho_0$
+gives $\operatorname{Tr}\rho L\le\alpha u$, proving $g\ge g_*$.
+Pinsker gives the asserted bound on $u$. Direct-sum entropy then yields
+$\delta=g+a\Delta_t$: the unequal-weight term $a\log(a/b)$ cancels
+between the joint tail divergence and its marginal divergence, and
+the same global $D(P\Vert Q)$ is subtracted throughout. Finally (710.4),
+contractivity and the triangle inequality give
+$e\le u+a q_t+e_C+\beta$. The difference $e-e_C$ is signed.
+

@@ -1,0 +1,48 @@
+**Theorem 716.1 (Quadratic diagonal drift and score preservation).**
+Let $Y$ and $Y_0$ be the actual ordinary returns of the same $P$ at
+$\sigma$ and $\sigma_0$, respectively. Put
+$\gamma=1-\sqrt{1-\kappa^2}$, $M=\|Q^{-1/2}P Q^{-1/2}\|_\infty$, and
+$u_{\rm m}=\|(I-\Pi)(\rho-Y)\|_1$. Then
+$$
+ \|\Pi Y-Y_0\|_1\le\min(2,4\gamma\sqrt M),\qquad
+ e-e_C\le a q_t+u_{\rm m}+\|\Pi Y-Y_0\|_1.
+$$
+These give an additional upper bound $q_*$ on $e-e_C$ in the signed
+surplus inequality. For any lower bound
+$L_*\in[0,\Delta-\Delta_C]$ on the actual removed loss, the condition
+$6L_*\ge4q_*$ suffices for $\Delta_C>0$ and
+$e_C^2/\Delta_C\ge e^2/\Delta$ if $e^2/\Delta\ge6$ and $\Delta>0$.
+More generally, if $L_*<\Delta$ and $e>q_*$, then
+$$
+ \frac{e_C^2}{\Delta_C}\ge
+       \frac{(e-q_*)^2}{\Delta-L_*}.
+$$
+The inequality $e>q_*$ implies $\Delta_C>0$ by the equality case of
+data processing. In that case $q_*/e\le1-\sqrt{1-L_*/\Delta}$ suffices to preserve the
+original score.
+
+Proof. Decompose $\sqrt{\sigma}=D+O$ into its diagonal and
+off-diagonal sectors, and put $Z=R-D$. Lemma 715.1 gives
+$0\le Z\le\gamma R$, hence $\|Z\|_2\le\gamma$ by eigenvalue
+monotonicity. For $W=(Q^{-1/2}P Q^{-1/2})\otimes I$,
+$$
+ \Pi Y=DWD+OWO,\qquad Y_0=RWR,\qquad
+ \operatorname{Tr}RWR=\operatorname{Tr}\Pi Y=1.
+$$
+The matrix $OWO$ is positive and block diagonal. It follows that
+$\|D\sqrt W\|_2\le1$ and $\|R\sqrt W\|_2=1$.
+Expanding the difference of the two products bounds
+$\|RWR-DWD\|_1$ by $2\|Z\sqrt W\|_2\le2\gamma\sqrt M$.
+Also $\|OWO\|_1=1-\operatorname{Tr}DWD$ is at most this last bound.
+This proves the diagonal estimate.
+
+The norm of $\rho-Y$ is at most
+$\|\rho_0-Y_0\|_1+u_{\rm m}+\|\Pi Y-Y_0\|_1$.
+The joint flag decoder satisfies $JY_C=Y_0$ and
+$\|\rho_0-J C\rho\|_1=a q_t$, so its contractivity gives the residual
+comparison. For the signed test, $q_*\le3L_*/2\le e^2/4\le e/2$.
+The compressed norm is positive and hence $\Delta_C>0$ by the
+supported equality condition for ordinary Petz recovery. Apply the
+signed surplus at the original score. The sharper displayed ratio
+follows directly from $e_C\ge e-q_*$ and $\Delta_C\le\Delta-L_*$.
+

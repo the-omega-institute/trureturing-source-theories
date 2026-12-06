@@ -1,0 +1,25 @@
+## 711. The true signed charge and a sufficient score certificate
+
+On $S_0=\operatorname{supp}\sigma_0$, put
+
+$$
+ \begin{gathered}
+ K=\sigma-\sigma_0,\qquad
+ \kappa=\|\sigma_0^{-1/2}K\sigma_0^{-1/2}\|_\infty<1,\qquad
+ \alpha=\operatorname{atanh}\kappa,\\
+ u=\|\rho-\rho_0\|_1,\qquad d=D(\rho\Vert\rho_0),\qquad
+ g=D(\rho\Vert\sigma)-D(\rho_0\Vert\sigma_0),\\
+ g_*=\max(0,d-\alpha u),\qquad
+ \beta=\min(2,2\kappa\sqrt M),\qquad
+ L_*=a\Delta_t+g_*,\qquad q=a q_t+u+\beta .
+ \end{gathered}
+ \tag{711.1}
+$$
+
+Pinching gives $\operatorname{supp}\sigma\subseteq S_0$, and
+$(1-\kappa)\sigma_0\le\sigma\le(1+\kappa)\sigma_0$ gives equality of
+these supports. They are invariant under the sector projections.
+All reference logarithms below are on $S_0$, with zero extensions when
+needed. Also $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0$,
+so $d$ is finite even for singular source states.
+

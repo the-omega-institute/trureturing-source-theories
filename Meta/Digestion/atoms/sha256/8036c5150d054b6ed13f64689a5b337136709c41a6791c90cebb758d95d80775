@@ -1,0 +1,20 @@
+## 718. Sources and verification for the coherent-cut append
+
+Sections 710–714 assemble the physical coherent cut, its exact entropy
+loss, and the rational six-dimensional fixture. They build on the
+correlated unequal-weight decoder and compensated tail of Continuation
+VI, §§521–525, the exact-recovery boundary of VI §§527–528, and the
+relative-log and Sylvester estimates of IX §695. Sections 715–717 add
+the two-sector resolvent estimate and use it for the matched residual
+and three-state experiment.
+
+The pinned Theory base was a4c448de386881d528d820b7f3c774fec2ceb82b.
+The supported completion conventions use the main repository at
+09fc31286a7ac791a9777f02bca7f1c99af95abd and Mathlib at
+56a005855ea17e0b0958f73ec801ae140b0a1679. The six-dimensional fixture
+has an exact rational certificate and a 90-digit diagnostic replay.
+The two-sector replay checked 80 noncommuting root and drift
+comparisons. General coefficient six and uniform bounded-output
+compression remain open. The sharp constant in §715 concerns the
+pinched reference root.
+
