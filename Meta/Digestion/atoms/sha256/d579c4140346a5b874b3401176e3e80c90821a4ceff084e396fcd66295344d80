@@ -1,0 +1,67 @@
+**Lemma 560.1 (uniform centered expansion).** For every fixed $r_0<1$, uniformly on $|x|\le r_0$,
+
+$$
+\begin{gathered}
+\frac{\Phi_t''(x)}p=k^2f''(x)+d^2+O(\varepsilon_t),\qquad
+f''(x)=\frac{x+3}{(1+x)^3},\qquad
+\varepsilon_t=t+p(1+|\log p|)\longrightarrow0,\\
+\Delta_0=p\{k^2F_*+\tfrac12d^2V_*+O(\varepsilon_tV_*)\},\qquad
+N_0=t\{H_*+O(t\sum_j a_j|x_j|)\}.
+\tag{560.1}
+\end{gathered}
+$$
+
+Proof. The affine derivative $J_t=X'(x)$ is
+
+$$
+J_t=\begin{pmatrix}p(q+k^2tv)&kt^2sv\\kt^2sv&ts^2v\end{pmatrix}.
+$$
+
+The exact entropy Hessian is the BKM form
+
+$$
+H_t''(x)=\operatorname{Tr}J_tD\log_X[J_t]
+=\sum_{i,l}|(J_t)_{il}|^2\frac{\log\lambda_i-\log\lambda_l}{\lambda_i-\lambda_l},
+\tag{560.2}
+$$
+
+with diagonal quotient $1/\lambda_i$ in an eigenbasis of $X$. On the compact interval, its eigenvalues are $qpB+O(p^2)$ and $A_v+O(p)$, with positive coefficient floors, and its rotation angle is $O(t)$. In that frame $J_{ll}=qp+O(t^3)$, $J_{hh}=tv+O(p)$ and $J_{lh}=O(p)$. Hence $H_t''/p=q/B+v^2+O(\varepsilon_t)$. Differentiating the two reference terms in (559.7) gives, respectively,
+
+$$
+\frac{(-\alpha\log B)''}p=-\frac{2q}{B}+\frac{k^2+qB}{B^2}+O(t),\qquad
+\frac{(-s^2A_v\log F)''}p=u^2-2uv+k^2\left(\frac{x^2}{B}\right)''+O(t).
+$$
+
+Their sum proves the first line of (560.1). For any scalar function define its centered remainder by
+
+$$
+\mathcal C\varphi(x)=\varphi(x)-\varphi(0)-x\varphi'(0)
+=x^2\int_0^1(1-y)\varphi''(yx)\,dy.
+\tag{560.3}
+$$
+
+The exact mean-zero identity removes the linear terms, retaining the factor $V_*$ in the loss error even when $r\to0$. Finally (559.8) gives $E_0(x)/t=\left(\begin{smallmatrix}0&-kg(x)\\-kg(x)&dx\end{smallmatrix}\right)+O(t|x|)$; the $|x|$ factor follows by differentiating on the compact interval and using $E_0(0)=0$. The leading trace norm is $L_d(x)$. This proves the norm expansion. $\square$
+
+For this compact regime the exact root and spectral formulas give $|N-N_0|\le C\sqrt\tau$ and $|\Delta-\Delta_0|\le C\sqrt\tau(1+|\log\tau|)$. Indeed the reference eigenvalues are $(1-\tau)B+O(\tau)$ and $\tau F(1+O(\tau))$, and their eigenlines rotate by $O(\sqrt\tau)$. In (559.6) the scalar retained logarithms cancel exactly. These errors are $o(te)$ and $o(pV_*)$: their respective ratios are bounded by $(te)^5$ and $Cab(te)^4(1+|\log(te)|)$.
+
+On $|x|\le r_0$, $f(x)\asymp x^2$ and $L_d(x)\asymp|x|$, since $k>0$. Thus $\Delta\ge cpV_*>0$, $N\le Cte$, and $N^2/\Delta\le Cab$. More precisely, uniformly for $0<r\le r_0$ as $a,t\to0$,
+
+$$
+\frac{N^2}{\Delta}
+=\frac{H_*^2}{k^2F_*+d^2V_*/2}(1+o(1))
+=a\,\frac{[L_d(-r)+r\sqrt{9k^2+d^2}]^2}
+              {k^2f(-r)+d^2r^2/2}(1+o(1)).
+\tag{560.4}
+$$
+
+For the last equality use $x_1=ar/b$ and the expansions at zero; the common-flag cost errors are $O(a^2r^2)$ and the denominator is bounded below by $car^2$. In particular, if $r\to0$,
+
+$$
+\Delta\sim\frac{3k^2+d^2}{2}\frac{t^2e^2}{a(1-a)},\qquad
+N\sim2te\sqrt{9k^2+d^2},\qquad
+\frac{N^2}{\Delta}\sim8a(1-a)\frac{9k^2+d^2}{3k^2+d^2}.
+\tag{560.5}
+$$
+
+For $u=v$ the last expression is $24a(1-a)$.
+

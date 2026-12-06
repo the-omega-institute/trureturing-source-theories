@@ -1,0 +1,35 @@
+## 558. Appendix · Complete collapse of the sharp two-flag family
+
+This appendix continues §557 at Theory revision `24128d5cd50dddc39e0b7507890bd1aef336feed`. It resolves the degenerating-environment case of the family in V §§372–377 with diagonal environmental directions $C=D=\operatorname{diag}(-1,1)$, $W=kD$, $U=uD$, $V=vD$ and $Z=0$. Logarithms are natural and trace norms are unhalved.
+
+Fix $0<k<1$ and $u,v\in\mathbb R$. Write
+
+$$
+p=t^2,\quad s=\sqrt{1-p},\quad h=kts,\quad q=1-k^2,\quad
+b=1-a,\quad r=e/a,\quad \tau=(te)^{12},
+\qquad 0<a\le\tfrac12,\quad 0<t<1,\quad 0<e<a.
+\tag{558.1}
+$$
+
+For an environmental label $j=0,1$, put $(a_0,a_1)=(a,b)$ and $(x_0,x_1)=(-r,ar/b)$. For a scalar $x$, abbreviate
+
+$$
+B=1+x,\quad A_v=1+tvx,\quad A_u=1+tux,\quad
+F=A_u-\frac{k^2p x^2}{B},\quad m=BF,
+$$
+
+$$
+\begin{gathered}
+P=\begin{pmatrix}p&h\\h&s^2\end{pmatrix},\qquad
+Q=\operatorname{diag}(1-\tau,\tau),\\
+X(x)=\begin{pmatrix}p(k^2A_v+qB)&hA_v\\hA_v&s^2A_v\end{pmatrix},\qquad
+M(x)=\begin{pmatrix}B&ktx\\ktx&A_u\end{pmatrix},\qquad
+S_\tau(x)=\sqrt Q\,M(x)\sqrt Q,\\
+\rho=\bigoplus_{j=0}^1 a_jX(x_j),\qquad
+\sigma=\bigoplus_{j=0}^1 a_jS_\tau(x_j).
+\tag{558.2}
+\end{gathered}
+$$
+
+The direct sums display environmental flag order on the physical space $R\otimes E$, with $R$ a retained qubit. The individual $X(x_j)$ and $S_\tau(x_j)$ need not have trace one.
+

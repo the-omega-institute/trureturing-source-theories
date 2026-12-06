@@ -1,0 +1,11 @@
+**Theorem 558.1 (all faithful collapsing paths).** Let $a,t\to0$ at arbitrary relative rates, with $0<r<1$, and require the actual blocks in (558.2) to be positive: $A_v(x_j)>0$ and $F(x_j)>0$. Define the ordinary Petz return and actual loss by
+
+$$
+Y=\sqrt\sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,
+\qquad N=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{558.3}
+$$
+
+Then $\Delta>0$ eventually and $N^2/\Delta\to0$ on every such path. There is no restriction on $e/a$ beyond its stated range and actual Schur positivity. The exact small-deformation, intermediate, critical and Schur-edge asymptotics are (560.4)–(560.5), (562.1), (562.3) and (563.1), respectively.
+

@@ -1,0 +1,46 @@
+**Lemma 561.1 (theta-centered source entropy).** Uniformly for $-1<x\le0$ and small $t$,
+
+$$
+\lambda_l(X(x))=qp(1+x)\theta_t(x),\qquad
+\theta_t(x)=1+O(p),\qquad \theta_t'(0)=O(p),\qquad
+|\mathcal C H_t(x)|\le Cp.
+\tag{561.2}
+$$
+
+Proof. Let $\lambda_h$ be the high eigenvalue. The exact trace and determinant give
+
+$$
+\operatorname{Tr}X=A_v+qp(B-A_v),\qquad
+\theta_t(x)=\frac{s^2A_v}{\lambda_h(x)}.
+$$
+
+The high eigenvalue has a uniform positive floor and a fixed spectral gap throughout $-1<x\le0$. The quadratic formula gives $\lambda_h=A_v+O(p)$; differentiating its quadratic equation gives $\lambda_h'(0)=tv+O(p)$. These imply both theta estimates, including the derivative needed for centering. Spectral entropy can therefore be written
+
+$$
+H_t(x)=A_v\log A_v+qpB\log p+R_t(x),\qquad
+\sup_{-1<x\le0}|R_t(x)|+|R_t'(0)|\le Cp.
+\tag{561.3}
+$$
+
+To check the remainder explicitly, the high-root entropy differs from $A_v\log A_v$ by $O(p)$, also after one derivative at zero. The low-root remainder is
+
+$$
+qpB(\theta_t-1)\log p
++qpB\theta_t(\log q+\log B+\log\theta_t).
+$$
+
+Use $B|\log B|\le1$, $p^2|\log p|=O(p)$ and the derivative estimate at $B=1$. The term $qpB\log p$ is exactly affine in $x$ and disappears under $\mathcal C$; the centered $A_v\log A_v$ is $O(t^2)$. This proves (561.2). $\square$
+
+We also need a positive-reference estimate with a moving upper pivot. Whenever $\beta\ge cp$ and $F_0$ has a positive lower bound, (559.5) and the exact reference spectrum imply
+
+$$
+|N-N_0|\le C\frac{\sqrt\tau}{t},\qquad
+|\Delta-\Delta_0|\le C\frac{\sqrt\tau}{t}
+                   (1+|\log\tau|+|\log t|).
+\tag{561.4}
+$$
+
+For completeness, the rare high eigenvalue is $(1-\tau)\beta(1+O(\tau/p))$, the low one is $\tau F_0(1+O(\tau/p))$, and the eigenline angle is $O(\sqrt\tau/t)$. The low eigenvalue identity follows by dividing the exact determinant by the high eigenvalue, so its relative error contains no inverse $F_0$. With a floor on $F_0$, rotation of the logarithm costs at most the angle times $C(1+|\log\tau|+|\log t|)$. The common flag has compact pivots. The root estimate follows directly from $T_\tau/\beta=1+O(\sqrt\tau/t+\tau/p)$ and bounded entries of $K_0$.
+
+Since $e\sim a$ here, the norm error in (561.4) is $o(at)$ and its loss error is $o(ap)$: after division their bounds are $Ct^4a^5$ and $Ct^3a^5(1+|\log t|+|\log a|)$. These tend to zero for every relative rate of $a,t$. The logarithmic estimate (561.4) will not be used when $F_0\to0$.
+
