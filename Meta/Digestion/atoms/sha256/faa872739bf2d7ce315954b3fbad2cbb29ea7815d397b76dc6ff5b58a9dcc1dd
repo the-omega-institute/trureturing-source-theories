@@ -1,0 +1,66 @@
+**Lemma 675.1 (Logarithmic-mean determinant inequality).** For $a,b>0$ with $\max(a,b)/\min(a,b)\le3$, put
+$$
+ \mu=M(a,b),\qquad A=(a+b)/2,\qquad t_0=(a-b)/2,
+ \qquad \zeta=\frac{\sqrt a-\sqrt b}{\sqrt a+\sqrt b}.
+$$
+Then, including $a=b$,
+$$
+ (A-\mu)\frac{2ab}{a+b}\ \ge\ (t_0-\mu\zeta)^2.
+\tag{675.1}
+$$
+
+Proof. Homogeneity and interchange of $a,b$ reduce to $a+b=1$ and $x=a-b\in[0,1/2]$. Equality holds at $x=0$. Otherwise set
+$$
+ m=2\mu=\frac{x}{\operatorname{atanh}x},\quad
+ y=\sqrt{1-x^2},\quad d=1-m,\quad w=x^2=1-y^2.
+$$
+Here $\zeta=x/(1+y)$, so (675.1) is $dy^2\ge(x-m\zeta)^2$. The positive series for $\operatorname{atanh}x/x$ and its geometric upper bound give
+$$
+ d\ge d_0:=\frac{w(5+3w)}{15+5w+3w^2},\qquad
+ d\le w<y,
+$$
+using $\operatorname{atanh}x/x\ge1+w/3+w^2/5$ and $\operatorname{atanh}x/x\le(1-w)^{-1}$. Since $d/(d+y)^2$ increases for $0\le d<y$ and $x-m\zeta=x(d+y)/(1+y)$, it suffices to prove the desired inequality at $d_0$. With $N=5+3w$ and $B=15+5w+3w^2$, this is exactly
+$$
+ \begin{aligned}
+ P_0(y)&=(1+y)^2y^2NB-(yB+wN)^2\\
+ &=-64-368y-169y^2+1050y^3+364y^4-742y^5\\
+ &\hspace{12mm}-293y^6+246y^7+105y^8-36y^9-18y^{10}\ \ge0.
+ \end{aligned}
+\tag{675.2}
+$$
+
+For completeness the following finite rational Bernstein certificate proves this on $[433/500,1]$, which contains $[\sqrt3/2,1]$. If $P_0(433/500+(67/500)z)=\sum_{j=0}^{10}c_jz^j$, its degree-ten Bernstein coefficients are
+$$
+ \beta_k=\sum_{j=0}^k c_j\frac{\binom{k}{j}}{\binom{10}{j}},\qquad
+ P_0(433/500+(67/500)z)
+ =\sum_{k=0}^{10}\beta_k\binom{10}{k}z^k(1-z)^{10-k}.
+\tag{675.3}
+$$
+Exact arithmetic gives $\lfloor100\beta_k\rfloor$, in increasing $k$, equal to
+$$
+ (117,902,1685,2461,3230,3987,4729,5455,6160,6843,7500).
+$$
+Thus every $\beta_k>1$. The entire certificate is reproduced by this rational calculation (the supplied `petz-contrast-replay.py` also checks all eleven strict inequalities):
+
+```python
+from fractions import Fraction
+from math import comb
+
+coefficients = [-64, -368, -169, 1050, 364, -742,
+                -293, 246, 105, -36, -18]
+left = Fraction(433, 500)
+width = 1 - left
+assert left**2 < Fraction(3, 4)
+c = [sum(Fraction(a) * comb(i, j) * left**(i-j) * width**j
+         for i, a in enumerate(coefficients) if i >= j)
+     for j in range(11)]
+beta = [sum(c[j] * Fraction(comb(k, j), comb(10, j))
+            for j in range(k+1)) for k in range(11)]
+assert [100*v.numerator // v.denominator for v in beta] == [
+    117, 902, 1685, 2461, 3230, 3987, 4729, 5455, 6160, 6843, 7500]
+assert all(v > 1 for v in beta)
+assert sum(coefficients) == 75
+```
+
+The Bernstein basis is nonnegative and sums to one on $[0,1]$. This proves (675.2), hence (675.1), strictly when $a\ne b$. No division by the vanishing $x=0$ factor is used at equality.
+
