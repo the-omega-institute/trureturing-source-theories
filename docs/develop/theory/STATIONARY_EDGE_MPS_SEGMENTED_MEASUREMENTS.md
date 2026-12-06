@@ -4783,3 +4783,168 @@ continuum by sampling. This is an ordinary analytic result, with no
 Lean build, kernel verification, official acceptance or external posting.
 
 ## 追加锚（本行以下为增补区）
+
+## 63. Physical count pinching can change the floor exponent
+
+**Theorem 63.1 (Finite real twirl and exact count-floor rate).**
+Use the physical stationary-edge family of §61. Fix one pair of
+actual transition matrices $M,N$, and use independent Dirac priors
+at their frames. For lengths $\ell_b\ge1$, put
+$T=\sum_b\ell_b$, let $B$ be the number of true blocks, and set
+$R(S)=B\log(eT/B)$. The aggregate directed-count pinching is a
+twirl over fewer than $2\binom{T+8}{8}$ real orthogonal physical
+sign operators, independent of the frames. At the original
+regularization $\exp(-sT)$, $s\ge0$, its floor satisfies
+$$
+ \log F_{\mathrm{count}}(e^{-sT})
+   =-T J_{M,N}(s)+O_{M,N}(R(S)),
+ \qquad
+ J_{M,N}(s)=\min_{q\in\mathcal F_3}
+        \max\{I_M(q)+I_N(q),\,2s+|I_M(q)-I_N(q)|\}.
+\tag{63.1}
+$$
+Here $\mathcal F_3$ is the set of balanced directed probability
+flows, $\pi_j=\sum_i q_{ij}$, and
+$I_M(q)=\sum_{ij}q_{ij}\log(q_{ij}/(M_{ij}\pi_j))$.
+The error is uniform in $s$ and is $o(T)$ on every $B=o(T)$
+supply, including uneven block lengths.
+
+Proof. Encode the $\binom{T+8}{8}$ possible count arrays
+injectively by $k=\lceil\log_2\binom{T+8}{8}\rceil$ bits.
+For every binary string $g$ of length $k$ apply the sign given
+by its binary dot product with the count code of each legal
+physical path. Extend by the identity on illegal paths.
+Character orthogonality gives exactly the count pinching
+on their legal support. Endpoint tuples remain separated.
+For a tuple $z$ and an aggregate count $n$, let $N_z(n)$ be
+its number of physical paths. The two actual eigenvalues
+on a nonempty cell, on the same normalized uniform vector,
+are
+$$
+ p=3^{-B}N_z(n)\prod_e M_e^{n_e},\qquad
+ r=3^{-B}N_z(n)\prod_e N_e^{n_e}.
+$$
+Without renormalizing endpoint sectors, the floor is the
+sum of $pr e^{-2sT}/(p+r+e^{-sT})^2$ over cells. With
+$x=-\log p/T$, $y=-\log r/T$, its summand's logarithm
+differs from $-T f_s(x,y)$ by at most $2\log3$, where
+$f_s(x,y)=x+y+2s-2\min(s,x,y)$.
+
+The multiplicity bound in §53 gives, in one block of length
+$\ell$, entropy $H(n/\ell)=-\sum_{ij}(n_{ij}/\ell)
+\log(n_{ij}/\sum_i n_{ij})$ in the exponent, with a factor
+between $(\ell+1)^{-11}$ and 1. There are at most
+$\prod_b(\ell_b+1)^9$ ways to distribute aggregate counts
+among blocks. Conditional entropy is concave, so
+$\log N_z(n)\le T H(n/T)+9\sum_b\log(\ell_b+1)$.
+Adding one bookkeeping closing edge to each block and
+normalizing gives a balanced flow $q'$ within $O(B/T)$
+of $n/T$. These edges are used only in the count comparison.
+The continuity bound for entropy on the fixed alphabet and
+bounded logarithms of transition entries give an error
+$O_{M,N}(R(S))$ in the exponents. The actual factor $3^{-B}$
+fits this same error. In particular $x,y$ can be written as
+$I_M(q')+d,I_N(q')+d$ up to $O(R(S)/T)$, with $d\ge0$.
+The common shift accounts for the multiplicity shortfall.
+The function $f_s(x+d,y+d)$ is nondecreasing in $d\ge0$,
+and its Lipschitz constant in $x,y$ is uniform in $s$.
+Thus every summand is at most
+$\exp[-T J_{M,N}(s)+O(R(S))]$. The at most
+$9^B\binom{T+8}{8}$ cells cost another $O(R(S))$.
+
+For the lower bound let $q$ minimize the variational formula.
+In each block of length at least 13 use the cycle rounding
+of §53 to obtain a closed path at vertex 0 with counts within
+$O(1)$ of $\ell_b q$. In shorter blocks use loops there.
+The aggregate counts differ from $Tq$ by $O(B)$.
+The product of the individual lower multiplicity bounds
+bounds the resulting aggregate cell below, and the preceding
+upper bound applies to this same cell. Hence $x,y$ differ
+from $I_M(q),I_N(q)$ by $O(R(S)/T)$. Its single contribution
+proves the reverse inequality. Finally $f_s(x,y)$ equals
+$\max(x+y,2s+|x-y|)$, giving the formula as stated.
+
+## 64. The loss persists at a fixed interior regularization
+
+**Theorem 64.1 (Exponential separation from the unpinched physical floor).**
+Let $e=-2\log\rho(\sqrt{M\circ N})$, where the square root
+is entrywise, and assume $M\ne N$. There is $a_{M,N}>0$
+with $J_{M,N}(s)=e$ for $0\le s\le a_{M,N}$.
+At the Chernoff rate
+$C=\max_{0\le t\le1}-\log\rho(M^t\circ N^{1-t})$ one has
+$J_{M,N}(C)=2C$. In the original physical experiment,
+$$
+ \log F_{\mathrm{original}}(e^{-sT})=-(e+2s)T+O(B+1).
+\tag{64.1}
+$$
+For a pair attaining $e=E_{\rm pair}(h)$, the deficit of the
+pinched exponent from the target $e+C$ at $s=C$ is at least
+$(1-3900625/6219852)e$.
+
+Proof. For $H_t=M^t\circ N^{1-t}$ let $D_t$ be its
+column-stochastic Perron transform and $q_t$ its stationary
+flow. In the mean logarithm the Perron potential cancels
+by flow balance. Thus
+$t I_M(q)+(1-t)I_N(q)+\log\rho(H_t)=I_{D_t}(q)\ge0$,
+with equality at $q_t$. At $t=1/2$ the minimum of
+$I_M+I_N$ is $e$. Both rates at $q_{1/2}$ are positive.
+If one were zero, positivity forces $D_{1/2}$ to equal
+that transition matrix. The other matrix would then be
+diagonally similar to its multiple by $\rho(H_{1/2})^2$.
+Since both are stochastic this factor equals one, and the
+positive left fixed vector is unique, so the two matrices
+are equal. Taking $a_{M,N}$ as the smaller of the two rates
+at $q_{1/2}$ proves the plateau. The Chernoff maximizer is
+interior since the endpoints give zero and $e>0$. The
+pressure derivative there implies equal rates $C$ for its
+flow. Equation (63.1) gives $J(C)=2C$.
+
+In the unpinched experiment one positive eigenvalue per
+hypothesis and endpoint tuple is the squared path norm.
+Each lies between $(a/9)^B$ and $(b/9)^B$ by the entry band
+of §13. The sum of the squared overlaps of the endpoint
+path vectors is $\exp[-eT+O(B)]$ by the same Perron power
+bounds. In the original denominators these endpoint masses,
+together with $e^{-sT}$, cost at most $\exp[O(B+1)]$.
+This proves (64.1). Proposition 24.3 gives
+$C\le(3900625/6219852)e$ for the physical pair.
+In particular the exponent gap between the two floors is
+$2s$ throughout the plateau and $e$ at $s=C$. This excludes
+a subexponential comparison in the direction needed to
+deduce the original floor upper bound from this pinching.
+The remaining original interval concerns the unpinched states.
+
+## 65. One-edge frame rotations and physical unitary covariance
+
+**Proposition 65.1 (Exact cubic trace obstruction).**
+For the actual one-edge state at closure $\delta$, its
+cubic trace as a function of frame angle $\theta$ is
+$$
+ \operatorname{Tr}(\rho_\delta^{(1)}(\theta)^3)
+ =c_\delta+\frac{r^3(1+\delta)^3}{324}\cos(3\theta).
+$$
+For every unitary $U$ a shift by $\alpha$ has uniform
+trace-norm error against conjugation by $U$ at least
+$r^3(1+\delta)^3|\sin(3\alpha/2)|/(6b^2)$.
+
+Proof. The state is diagonal with entries $M_{ij}/3$.
+In the angular chart each fixed offset occurs with all
+three cosine phases $0,\pm2\pi/3$. Their cosines sum to
+zero, their squares sum to $3/2$, and their cubes sum to
+$3\cos(3\theta)/4$. This gives the cubic trace.
+For the shifted state and the conjugated state the
+operator norms are at most $b/9$. Telescoping the cubic
+trace difference bounds it by $3(b/9)^2$ times their
+trace distance in full norm. Take the maximum of the
+cosine difference over the angle.
+
+## 66. Source and checks
+
+The statements use the physical tensors, true endpoints
+and cumulant rates in §§13, 24, 53 and 61. The finite replay
+checks the legal path masses, count characters and a
+two-edge instance at the original denominators. The rate
+proof uses count bounds with an explicit remainder valid
+for highly uneven true block lengths.
+
+## 追加锚（本行以下为增补区）

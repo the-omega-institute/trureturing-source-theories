@@ -1,0 +1,9 @@
+## 66. Source and checks
+
+The statements use the physical tensors, true endpoints
+and cumulant rates in §§13, 24, 53 and 61. The finite replay
+checks the legal path masses, count characters and a
+two-edge instance at the original denominators. The rate
+proof uses count bounds with an explicit remainder valid
+for highly uneven true block lengths.
+

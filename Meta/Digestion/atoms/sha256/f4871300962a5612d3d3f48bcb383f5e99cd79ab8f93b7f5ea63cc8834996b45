@@ -1,0 +1,22 @@
+**Proposition 65.1 (Exact cubic trace obstruction).**
+For the actual one-edge state at closure $\delta$, its
+cubic trace as a function of frame angle $\theta$ is
+$$
+ \operatorname{Tr}(\rho_\delta^{(1)}(\theta)^3)
+ =c_\delta+\frac{r^3(1+\delta)^3}{324}\cos(3\theta).
+$$
+For every unitary $U$ a shift by $\alpha$ has uniform
+trace-norm error against conjugation by $U$ at least
+$r^3(1+\delta)^3|\sin(3\alpha/2)|/(6b^2)$.
+
+Proof. The state is diagonal with entries $M_{ij}/3$.
+In the angular chart each fixed offset occurs with all
+three cosine phases $0,\pm2\pi/3$. Their cosines sum to
+zero, their squares sum to $3/2$, and their cubes sum to
+$3\cos(3\theta)/4$. This gives the cubic trace.
+For the shifted state and the conjugated state the
+operator norms are at most $b/9$. Telescoping the cubic
+trace difference bounds it by $3(b/9)^2$ times their
+trace distance in full norm. Take the maximum of the
+cosine difference over the angle.
+

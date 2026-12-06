@@ -1,0 +1,48 @@
+**Theorem 64.1 (Exponential separation from the unpinched physical floor).**
+Let $e=-2\log\rho(\sqrt{M\circ N})$, where the square root
+is entrywise, and assume $M\ne N$. There is $a_{M,N}>0$
+with $J_{M,N}(s)=e$ for $0\le s\le a_{M,N}$.
+At the Chernoff rate
+$C=\max_{0\le t\le1}-\log\rho(M^t\circ N^{1-t})$ one has
+$J_{M,N}(C)=2C$. In the original physical experiment,
+$$
+ \log F_{\mathrm{original}}(e^{-sT})=-(e+2s)T+O(B+1).
+\tag{64.1}
+$$
+For a pair attaining $e=E_{\rm pair}(h)$, the deficit of the
+pinched exponent from the target $e+C$ at $s=C$ is at least
+$(1-3900625/6219852)e$.
+
+Proof. For $H_t=M^t\circ N^{1-t}$ let $D_t$ be its
+column-stochastic Perron transform and $q_t$ its stationary
+flow. In the mean logarithm the Perron potential cancels
+by flow balance. Thus
+$t I_M(q)+(1-t)I_N(q)+\log\rho(H_t)=I_{D_t}(q)\ge0$,
+with equality at $q_t$. At $t=1/2$ the minimum of
+$I_M+I_N$ is $e$. Both rates at $q_{1/2}$ are positive.
+If one were zero, positivity forces $D_{1/2}$ to equal
+that transition matrix. The other matrix would then be
+diagonally similar to its multiple by $\rho(H_{1/2})^2$.
+Since both are stochastic this factor equals one, and the
+positive left fixed vector is unique, so the two matrices
+are equal. Taking $a_{M,N}$ as the smaller of the two rates
+at $q_{1/2}$ proves the plateau. The Chernoff maximizer is
+interior since the endpoints give zero and $e>0$. The
+pressure derivative there implies equal rates $C$ for its
+flow. Equation (63.1) gives $J(C)=2C$.
+
+In the unpinched experiment one positive eigenvalue per
+hypothesis and endpoint tuple is the squared path norm.
+Each lies between $(a/9)^B$ and $(b/9)^B$ by the entry band
+of §13. The sum of the squared overlaps of the endpoint
+path vectors is $\exp[-eT+O(B)]$ by the same Perron power
+bounds. In the original denominators these endpoint masses,
+together with $e^{-sT}$, cost at most $\exp[O(B+1)]$.
+This proves (64.1). Proposition 24.3 gives
+$C\le(3900625/6219852)e$ for the physical pair.
+In particular the exponent gap between the two floors is
+$2s$ throughout the plateau and $e$ at $s=C$. This excludes
+a subexponential comparison in the direction needed to
+deduce the original floor upper bound from this pinching.
+The remaining original interval concerns the unpinched states.
+
