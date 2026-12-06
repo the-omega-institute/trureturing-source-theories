@@ -1,0 +1,28 @@
+**Theorem 88.1 (Common-effect central risk bounds).** In the original sufficiently small fixed physical family, on the budget-specific common sector $F_m$, the unrestricted two-cost minimax risk obeys
+$$
+\begin{aligned}
+ \max_i\Pr_i\{F,\ \alpha_{i1}>\min(h_{i1},\delta+h_{i2})\}
+ &\le \liminf_m\Pi_m^{F_m}(x+c_1,x+c_2)\\
+ &\le \limsup_m\Pi_m^{F_m}(x+c_1,x+c_2)
+ \le \max_i\Pr_i\{F,\ \alpha_{i1}\ge E_i(\delta)\}.
+\end{aligned}
+\tag{88.1}
+$$
+For every finite budget pair the upper bound is strictly smaller than the infimum of the limiting minimax risks of the fixed real or complex fine orbital-spin measurements of §66, each with its optimal classical processing and the same common sector. The strict gain for each row occurs on an open region of positive Gaussian mass with both prices positive and overlapping cutoff disks.
+
+On any compact strict accepting region $\alpha_{i1}<E_i(\delta)$, Lemma 86.1 applies uniformly near $d/n^2=\Delta$. Otherwise a contradicting sequence has a convergent subsequence of its score coordinates, and at the limit one fixed axis and two finite tilts certify strict gaps. The same compactness argument works on the strict high-probability region and under vanishing deterministic score shifts. Exhaust the strict regions by compacts. Both graphs have zero Gaussian mass by (86.1), and the two moving boundaries converge with zero limiting boundary mass. This gives the sub-CDF estimates against each actual row weight. The true common spectral effect of (60.5) uses the two row thresholds of the same arithmetic mixture. Its total mixture cost is at most half the allowed scalar cost, so it satisfies both original alternative costs and its limiting upper risk is bounded by the right side of (88.1). The converse in §60 gives the lower bound. Along the strict interior of a row's strip, $E_i(\delta)$ is strictly below the upper graph $\min(h_{i1},\delta+h_{i2})$. Thus (88.1) leaves an intermediate region for that row's unrestricted limit.
+
+For a fixed fine measurement, its exact limiting row loss is
+$$
+ \Pr_i\{F,\ \alpha_{i1}\ge \min(G_{i1},\delta+G_{i2})\},
+\tag{88.2}
+$$
+where the rates use its fixed real or complex axis. Indeed the fine outcome $(B,k)$ is the projection onto the $k$-th measured spin vector in block $B$, tensored with its multiplicity identity. Its exact probabilities are
+$$
+ p_i(B,k)=v_BR_i\langle k|e^{-g_{i,m}^\rho K_i^\rho}|k\rangle,\qquad
+ q_j(B,k)=v_BS_j\langle k|e^{-g_{j,m}K_j}|k\rangle.
+$$
+In the log likelihood the common $v_B$ cancels exactly. Each spin diagonal is the diagonal of the actual normalized exponential times its finite partition factor $Z=\sum_{l=0}^d e^{-g l}$. Both partition factors are bounded by the geometric sums at the uniform positive gap. Applying (65.2) directly to the alternative exponential uses its own limiting gap $g_j$ and the angle relative to the measurement axis. Under row $i$ the measured excitation divided by $n$ tends to the null center. Its own normalized log diagonal divided by $n$ tends to zero by the same local law, since its rate vanishes at its center. Both spin partition factors have bounded logarithms. Thus the measured score divided by $n$ is asymptotic to the exact top scalar score plus $G_{ij}$. For real axes this also recovers the score of §67. The same change-of-measure sandwich as in §68 applies after restriction to $F_m$. Accept the union of the two row likelihood conjunctions with added $\log 2$ for simultaneous feasibility. On a score shortfall by $n\varepsilon$, every feasible test has accepted null mass at most $2e^{-n\varepsilon}$ by the two costs. Let $\varepsilon\downarrow0$ using the nondegenerate Gaussian, to obtain the maximum of (88.2) as the exact measured limit.
+
+For any fixed real axis and each row there is an interior relative budget coordinate $\delta\in(b_{i,-},b_{i,+})\subseteq[b_-,b_+]$ where that axis differs from $\lambda_i(\delta)$. By uniqueness and continuity, a nonempty open region of positive Gaussian mass lies strictly between its fixed threshold and $E_i$. The adaptive threshold and its second price $E_i-\delta$ are strictly positive there, since at the crossing they equal $G_{i1}(\lambda_i)$ and $G_{i2}(\lambda_i)$, positive on $[B_1,B_2]$ for the family in Theorem 87.1. Take prices just below the adaptive threshold to keep both positive and apply §82 for overlap. Each row's adaptive loss bound is strictly smaller than its fixed-axis loss. This gives strict inequality for the maxima. Complex axes are dominated by their real parts. The domination outside $[B_1,B_2]$ holds in both rows for the same endpoint, so the infimum of fixed-axis risks is attained on this compact interval by continuity of (88.2). Strict inequality applies at that minimizing axis.
+

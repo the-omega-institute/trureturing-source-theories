@@ -1,0 +1,5 @@
+source_id = "jacobi-kms-adaptive-spin-shells"
+path = "docs/develop/theory/JACOBI_KMS_ADAPTIVE_SPIN_SHELLS.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

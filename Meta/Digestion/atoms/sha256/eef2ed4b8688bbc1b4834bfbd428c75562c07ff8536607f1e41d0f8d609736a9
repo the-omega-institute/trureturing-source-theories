@@ -1,0 +1,25 @@
+**Theorem 87.1 (Unique crossing in the two-rate shell envelope).** Put
+$$
+ E_i(\delta)=\sup_{\lambda\in\mathbb R}\min\{G_{i1}(\lambda),\delta+G_{i2}(\lambda)\}.
+$$
+For sufficiently small fixed physical displacement, the supremum is attained on $[B_1,B_2]$. For $\delta\le b_{i,-}$ its value is $\delta+h_{i2}$, attained at $B_2$. For $\delta\ge b_{i,+}$ its value is $h_{i1}$, attained at $B_1$. Inside $(b_{i,-},b_{i,+})$ the unique maximizing real axis $\lambda_i(\delta)$ satisfies $G_{i1}(\lambda_i)=\delta+G_{i2}(\lambda_i)$ and varies continuously and strictly decreasingly in $\delta$. Allowing a complex axis gives the same envelope. The envelope is continuous and 1-Lipschitz.
+
+For one gap $g$ and centers $B<A$, write $r=|A-\lambda|$, $v_0=|B-\lambda|$, and let $z$ be the finite saddle when $r,v_0>0$. The stationarity condition is $r^2/v_0^2=c_g'(z)$, where $c_g'(z)=e^z(1-e^{-g})^2/(1-e^{z-g})^2$ increases strictly and spans $(0,\infty)$. It gives $c_g(z)=2(r/v_0)\sinh(z/2)$. Differentiating the objective at the saddle gives the following derivatives of $\Psi_g(r,v_0)$ on the three open intervals:
+$$
+ \begin{cases}
+ 2r(2\sinh(z/2)-z),&\lambda<B,\\
+ -2r(z+2\sinh(z/2)),&B<\lambda<A,\\
+ 2r(z-2\sinh(z/2)),&A<\lambda .
+ \end{cases}
+$$
+The first derivative is positive. The second is negative before the midpoint $(A+B)/2$ and positive after it, by the sign of $z$. The third is positive. At $B,A$ use continuity. From $c_g''(0)=\coth(g/2)$, expansion of the Legendre objective at $\lambda\to+\infty$ gives $2\tanh(g/2)(A-B)^2$: here $r^2/v_0^2-1=-2(A-B)/v_0+O(v_0^{-2})$ and the supremum equals $v_0^2(r^2/v_0^2-1)^2/(2c_g''(0))+o(1)$. The entire right half above the midpoint is bounded by this value, strictly smaller than $g(A-B)^2$. The unique global maximum is therefore at $B$.
+
+By (123), $v=B_2-B_1$ is of smaller order in $a$ than every $A_i-B_j$. The interval $[B_1,B_2]$ is then below both midpoints for each row. There $G_{i1}$ strictly decreases and $G_{i2}$ strictly increases. Every axis to the left of $B_1$ is dominated in both coordinates by $B_1$. For axes between $B_2$ and the first midpoint, both coordinates decrease. Past the first midpoint, the first coordinate is bounded by its right-half bound. The second is bounded by $\Delta g_2v^2$ between the two midpoints by (59.4) and by its right-half bound beyond the second midpoint. Both bounds are strictly below the respective values at $B_2$ for sufficiently small fixed $a$. For the first coordinate, $G_{i1}(B_2)/h_{i1}\to1$ as $a\downarrow0$ by the saddle expansion in §82. For the second, $G_{i2}(B_2)=h_{i2}$. This proves domination by one of the two endpoints outside the interval.
+
+The endpoint differences are $G_{i1}(B_2)-h_{i2}=b_{i,-}$ and $h_{i1}-G_{i2}(B_1)=b_{i,+}$ from (59.2). On the interval, strict opposing monotonicities give the claimed maximizer by comparing the two rates, and give uniqueness and monotonicity inside. In the open interval,
+$$
+ E_i'(\delta)=\frac{G_{i1}'(\lambda_i(\delta))}
+ {G_{i1}'(\lambda_i(\delta))-G_{i2}'(\lambda_i(\delta))}\in(0,1).
+$$
+The Lipschitz bound follows from the minimum of a constant and a function of slope one, then taking suprema. A complex axis adds $\eta^2$ to both squared radii, which changes the dual objective by $\eta^2(z-c_g(z))$. Convexity gives $c_g(z)\ge z$, so the complex rate is bounded by the real rate at the same real coordinate.
+
