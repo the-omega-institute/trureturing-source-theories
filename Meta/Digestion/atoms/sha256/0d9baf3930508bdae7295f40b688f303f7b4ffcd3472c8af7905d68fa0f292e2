@@ -1,0 +1,43 @@
+## 98. One physical projection retaining both full thermal nulls
+
+Retain the original connected, positive-bond Jacobi KMS family at inverse temperature one, the faithful analytic inverse chart, the observation on sites 1,2, the retained subsystem starting at site 2, and ordinary Petz recovery using the cut reference. The inputs and reference delete the same bond. Keep the small-coupling assumptions of companion §§36–40 and 51, including $0<s<t$, $12t<1$, $(12t)^3<y^2$, complementary occupations $p_-+p_+=1$, $p_+<1/2$, and the sufficiently small positive displacement $p_+-d_+(t,s)$. Keep the transverse tie $(a,0),(ka^2,b(a))$, the fixed $\gamma>0$, and the finite calibration constant $M$ satisfying
+$$
+M>1+\max_jL_{1j}+|C_2-C_1|,\qquad M>\eta_*+1.
+$$
+Here $y,C_i,\eta_*$ and the tie parameters have exactly their original meanings. Use every sufficiently large even $N-4$, the rounded counts and exact calibration of companion §39. As in §86, freeze an admissible sufficiently small positive $a$ before the copy limit; only afterwards may $a\downarrow0$. No arbitrary orbital rotation of the physical experiment, new inverse certificate, or joint $a,m$ limit is assumed.
+
+On an actual pattern/Schur block, suppressing its label, write
+$$
+\rho_i^{\otimes m}|_B=R_i e^{-g^\rho_{i,m}K_i^\rho}\otimes I_{v_B},\quad
+\sigma_j^{\otimes m}|_B=S_j e^{-g_{j,m}K_j}\otimes I_{v_B},\quad
+\xi_i=Z_i^{-1}e^{-g^\rho_{i,m}K_i^\rho},\quad w_i(B)=v_BR_iZ_i.
+$$
+All vacuum, double-occupation and determinant factors remain in $R_i,S_j$; $\sum_Bw_i(B)=1$. Put $n=\sqrt m$. For one common block threshold $\tau>0$, define
+$$
+\mathcal B_j=\frac{e^{nc_j}S_j}{\tau}e^{-g_{j,m}K_j},\qquad
+X=\frac{\Omega_B}{\tau}=\frac{\mathcal B_1+\mathcal B_2}{2},\qquad
+M_j=\frac{I+\mathcal B_j}{2}.
+\tag{98.1}
+$$
+These are separately priced whole-power blocks, with the arithmetic factor $1/2$ intact. In particular they are not powers of a one-copy mixture.
+
+Let $g_0>0$ be a common lower bound for the actual null gaps, and set
+$$
+ k_i=\min\{d,\lceil8\log n/g^\rho_{i,m}\rceil\},\qquad
+ \xi_i^K=Z_i^{-1}\sum_{k=0}^{k_i}e^{-g^\rho_{i,m}k}|i,k\rangle\langle i,k|.
+$$
+Let $Q$ be the orthogonal projection onto the **span** of both retained null windows, and $R=I-Q$. It is not the sum of their projections. Then $\operatorname{rank}Q\le k_1+k_2+2=O(\log n)$ and, for each $i=1,2$,
+$$
+0\le\xi_i-\xi_i^K,\qquad Q\xi_i^KQ=\xi_i^K,\qquad
+\epsilon_i:=\operatorname{Tr}(\xi_i-\xi_i^K)
+=Z_i^{-1}\sum_{k=k_i+1}^de^{-g^\rho_{i,m}k}
+\le\frac{n^{-8}}{1-e^{-g_0}}.
+\tag{98.2}
+$$
+Indeed the geometric tail starts beyond $8\log n/g^\rho_{i,m}$; if $k_i=d$ it is zero. Consequently every effect $0\le F\le I$ satisfies
+$$
+0\le\operatorname{Tr}\xi_iF-\operatorname{Tr}\xi_i^KQFQ\le\epsilon_i.
+\tag{98.3}
+$$
+This uses positive omitted mass, not commutation of $Q$ with the remaining thermal tail. Both complete nulls are retained quantitatively.
+

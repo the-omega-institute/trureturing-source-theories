@@ -1,0 +1,49 @@
+## 99. Exact common two-amplitude Schur complement
+
+All tail inverses below act on $R\mathcal H$. Define
+$$
+\begin{aligned}
+D_j&=RM_jR|_{R\mathcal H},& Z_j'&=RM_jQ,& \mathcal A_j&=D_j^{-1}Z_j',\\
+\mathfrak S_j&=QM_jQ-(Z_j')^*D_j^{-1}Z_j',&
+H_j&=\mathfrak S_j-\tfrac12I_Q,\\
+P&=(D_1^{-1}+D_2^{-1})^{-1},&
+J_Q&=(\mathcal A_1-\mathcal A_2)^*P(\mathcal A_1-\mathcal A_2).
+\end{aligned}
+$$
+The maps $\mathcal A_j:Q\mathcal H\to R\mathcal H$ are tail amplitudes; they are distinct from the physical scaled angles $A_i$. Since $M_j\ge I/2$, all inverses exist. The exact identities are
+$$
+\begin{aligned}
+H_Q&:=\bigl[Q(I+X)^{-1}Q|_Q\bigr]^{-1}-I_Q
+     =H_1+H_2+J_Q,\qquad H_j,J_Q\ge0,\\
+Qf(X)Q|_Q&=f(H_Q),\qquad f(x)=\frac{x}{1+x}.
+\end{aligned}
+\tag{99.1}
+$$
+
+Proof. For $x\in Q\mathcal H$, $y\in R\mathcal H$, completion of the square gives
+$$
+\langle x+y,M_j(x+y)\rangle
+=\langle x,\mathfrak S_jx\rangle+
+\|D_j^{1/2}(y+\mathcal A_jx)\|^2.
+$$
+The minimum of the sum of the two tail energies over the **same** $y$ is
+$$
+\langle(\mathcal A_1-\mathcal A_2)x,
+P(\mathcal A_1-\mathcal A_2)x\rangle.
+$$
+This follows, without a commutation assumption, from
+$$
+D_1-D_1(D_1+D_2)^{-1}D_1
+=D_1(D_1+D_2)^{-1}D_2=(D_1^{-1}+D_2^{-1})^{-1}.
+$$
+Thus the Schur complement of $M_1+M_2=I+X$ is $\mathfrak S_1+\mathfrak S_2+J_Q$. The block inverse formula proves the first equality in (99.1). Also $QM_j^{-1}Q\le2I_Q$ implies $\mathfrak S_j\ge I_Q/2$. Subtracting the compressed inverse from $I_Q$ proves the second equality. If $Q=I$, there is no tail and $J_Q=0$. This is an identity, not spectral-projection monotonicity.
+
+In terms of the separate, actual resolvents,
+$$
+E_j=Q(I+\mathcal B_j)^{-1}Q|_Q,\qquad
+H_j=\tfrac12(E_j^{-1}-I_Q),\qquad
+\mathcal A_j=-R(I+\mathcal B_j)^{-1}QE_j^{-1}.
+\tag{99.2}
+$$
+In particular the correction depends on a signed difference of resolved amplitudes, with their common tail metric.
+
