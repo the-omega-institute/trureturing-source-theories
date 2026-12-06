@@ -1,0 +1,33 @@
+**corollary 254.2 (no locally uniform quadratic correction at the warm eigenpinch).** For any fixed $R\ge16$ there is no finite constant $C$, valid on a relative neighborhood of $P$ in its fixed-actual-marginal fiber, such that
+
+$$
+ \Delta_R(\rho)\ge\Delta_R(\Pi_\tau\rho)-C D_{\rm rel}(\rho\Vert\Pi_\tau\rho).
+ \tag{254.7}
+$$
+
+The same failure holds with relative entropy replaced by squared Hilbert–Schmidt distance, squared warm off-block norm, or squared commutator with the actual warm marginal. In particular monotonicity under that pinch fails.
+
+Proof. Since $\operatorname{Tr}X^\ast X=3$, (252.4) gives exactly
+
+$$
+ \|\rho_v-P\|_{\rm HS}^2=6v^2/T^2,\quad
+ \|(\rho'_v)_{01}^{\rm block}\|_{\rm HS}^2=3v^2/T^2,\quad
+ \|[\rho_v,\tau\otimes I]\|_{\rm HS}^2=(7/9)^2\,6v^2/T^2.
+ \tag{254.8}
+$$
+
+Here the block is the full two-by-two warm off-block $vX/T$. Because $\log P$ is block diagonal in that basis,
+
+$$
+ D_{\rm rel}(\rho_v\Vert P)=\operatorname{Tr}(\rho_v\log\rho_v)-\operatorname{Tr}(P\log P).
+$$
+
+Its first derivative vanishes at zero, and (254.3) gives $0<D_{\rm rel}(\rho_v\Vert P)\le2^{13}v^2$ for $v\ne0$. Positivity is strict by the equality condition in relative entropy. Along $\rho_{-u}$, (254.1) implies
+
+$$
+ \frac{\Delta_R(P)-\Delta_R(\rho_{-u})}{D_{\rm rel}(\rho_{-u}\Vert P)}
+ >\frac{2^{-29}}{u}\longrightarrow\infty.
+$$
+
+Equations (254.8) prove the other failures in the same way. This extends the cold-eigenpinch obstruction of continuation III Proposition 164.1 to the actual warm eigenpinch after Theorem 247.1; unequal Gibbs fields prevent obtaining this assertion merely by exchanging the two factors. It obstructs a proof strategy, not the Wu inequality. $\square$
+

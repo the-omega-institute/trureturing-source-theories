@@ -1,0 +1,17 @@
+## 257. Dependencies, original-observable scope, and the open frontier
+
+The fixed-marginal formulas, divided differences, resolvent estimates and Taylor argument in §§252–254 give the analytic proof of the oscillation without reference to a private filesystem. Continuation III §164 retains priority for its different cold-eigenpinch obstruction and divided-difference method. The warm-classical positivity input remains Theorem 247.1; the oscillation adds no negative-deficit state. The coupled slab argument in §§255–256 uses the physical normalization and complex CAR identity already present in continuation III §§124–125, the residual box in §136, and the actual Gibbs fields throughout. It does not assume an entropy-optimized POVM cut, a warm-classical decomposition, or the general Wu sign.
+
+These are the prepared 6 December 2026 fixed-marginal and coupled-dual arguments, with the analytic derivation and exact finite recurrence included here. The source proofs' symbolic/rational coherent replay and the standard-library slab audit were run successfully in preparing this append. Those replays check algebra and the finite inequalities; the continuum claims also use the analytic arguments above. The controller's separate review, acceptance and publication are distinct steps. No Lean/kernel verification or frozen declaration is asserted.
+
+For a positive invertible observable, use exactly the normalization of §246: $Y=D_R^{1/6}XD_R^{1/6}$, $T_X=\operatorname{Tr}Y^3$ and $\rho=Y^3/T_X$. Its original homogeneous deficit is $T_X\Delta_R(\rho)$. Conversely every faithful density displayed here is realized by $X=D_R^{-1/6}\rho^{1/3}D_R^{-1/6}$ with $T_X=1$. Thus the conclusions concern the original positive-invertible domain and its stated coefficient, not an independently chosen scalar objective.
+
+The slab theorem removes the entire $c\ge3/20$ part of the inherited residual box at odds $(2,16)$, for every eigenframe. Combining it with continuation III §136 leaves the possible full-rank nonpositive case inside
+
+$$
+ 49/25<r<51/25,\qquad 7/100<c<3/20,\qquad 4/25<u<41/50,
+ \tag{257.1}
+$$
+
+subject also to all previously proved physical cuts. Theorem 247.1 excludes warm-classical states there. No arbitrary-coherent positivity theorem for the remaining region is supplied: the family in §§252–254 itself has middle-low root ratio near $1/8<3/20$. Its linear signed term shows that a quadratic price relative to its own warm eigenpinch cannot bridge that gap. A further method must control that signed first-order contribution or choose a different comparison. Arbitrary temperatures, general exponents, and Wu's unrestricted conjecture remain open here.
+

@@ -2731,3 +2731,493 @@ Proof. The full parity algebra is invariant because every jump flips both occupa
 For the tracial commuting three-mode signs, continuation III Proposition 151.1 gives a positive abelian subalgebra of the full parity algebra with exact time strictly greater than $\log(3)/4$. Its lower bound applies to the closure. The sharper static coefficient in Theorem 249.1 comes from Lemma 143.1 at zero cap. The partition fails invariance exactly at its physical first derivatives, so the invariant-sector integration in §150 cannot use that coefficient on the whole closure. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 252. A fixed-marginal coherent line through a warm-classical state
+
+This append continues §§246–251 at Theory pin `4cb19158a404a096394670f5011e9605fe941cb5`, with main-repository context pinned at `a5ec62f4bd0fe9710315c168f871a11c80b401c5`. It supplies two different conclusions: a signed oscillation about a fixed warm eigenpinch, and an all-eigenframe positive upper slab of the residual four-root box. The original problem and coefficient are those of Jinsong Wu, [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). No earlier statement or atom is replaced.
+
+Keep ordinary trace, natural logarithms, warm-first order $00,01,10,11$, and the literal CAR jumps
+
+$$
+\begin{gathered}
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+ J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+ d_w=\operatorname{diag}(1,8)/9,\quad
+ d_{c,R}=\operatorname{diag}(1,R^3)/(1+R^3),\quad D_R=d_w\otimes d_{c,R},\\
+ \gamma_t=\frac9{4(1+t^3)},\qquad
+ \alpha_R=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\\
+ E_t(S;J)=\gamma_t\left\{\operatorname{Tr}S(t^3JJ^\ast+J^\ast J)
+ -t^2\operatorname{Tr}(S^{2/3}JS^{1/3}J^\ast)
+ -t\operatorname{Tr}(S^{1/3}JS^{2/3}J^\ast)\right\},\\
+ \Delta_R(S)=E_2(S;J_w)+E_R(S;J_c)-\alpha_R D_{\rm rel}(S\Vert D_R).
+ \tag{252.1}
+\end{gathered}
+$$
+
+These are exactly (246.1), with actual root odds $(2,R)$, actual temperatures $(3\log2,3\log R)$ and common cap $3\log R$. In particular both mixed powers and both Gibbs fields are retained. Set
+
+$$
+\begin{gathered}
+ b=\frac{200}{10001},\quad c=\frac{9999}{10001},\quad
+ f=\frac{128}{4097},\quad d=\frac{4095}{4097},\quad
+ p=b^2,\quad h=f^2,\\
+ U=\begin{pmatrix}c&ib\\ib&c\end{pmatrix},\quad
+ V=\begin{pmatrix}d&if\\if&d\end{pmatrix},\quad
+ \zeta=\frac{3+4i}{5},\quad X=Z+\zeta e,\\
+ s=(1/16,1,1/8,2),\quad F_k=\operatorname{diag}(s_i^k),\quad
+ T=\operatorname{Tr}F_3=\frac{36873}{4096},\\
+ B=U\otimes I,\quad C=\operatorname{diag}(I,V),\quad K=BC,\\
+ P_0=KF_3K^\ast,\quad H_0=B\begin{pmatrix}0&X\\X^\ast&0\end{pmatrix}B^\ast,
+ \quad P=P_0/T,\quad L=H_0/T,\quad \rho_v=P+vL.
+ \tag{252.2}
+\end{gathered}
+$$
+
+**lemma 252.1 (one faithful fixed-marginal fiber).** For every real $|v|\le2^{-15}$, (252.2) is a faithful density with $\lambda_{\min}(\rho_v)>2^{-16}$. Both actual marginals are independent of $v$:
+
+$$
+ \tau=U\operatorname{diag}(1/9,8/9)U^\ast,\qquad
+ \sigma=\tfrac19d_{c,16}+\tfrac89 Vd_{c,16}V^\ast.
+ \tag{252.3}
+$$
+
+The pinch in the nondegenerate warm marginal's eigenbasis is always $\Pi_\tau(\rho_v)=P$. For $v\ne0$ these states are classical in neither factor.
+
+Proof. The identities $b^2+c^2=f^2+d^2=1$ make $U,V$ unitary, and the explicit matrix in that warm basis is
+
+$$
+ B^\ast\rho_vB=\frac1T
+ \begin{pmatrix}
+  \operatorname{diag}(1/4096,1)&vX\\
+  vX^\ast&V\operatorname{diag}(1/512,8)V^\ast
+ \end{pmatrix}.
+ \tag{252.4}
+$$
+
+The two diagonal block traces are $T/9$ and $8T/9$. Since $\operatorname{Tr}X=0$, the cold partial trace of the off-block vanishes. Its warm partial trace also vanishes, and that partial trace is invariant under conjugation by $B$. This proves (252.3), trace one and the pinch assertion. The $d_{c,16}$ in this state formula stays fixed as $R$ varies; the physical jump coefficient and reference in (252.1) still use the actual $R$.
+
+The eigenvalues of $P$ in the displayed root order are $(1,4096,8,32768)/36873$. Moreover
+
+$$
+ 4I-X^\ast X=\begin{pmatrix}3&-\zeta\\-\bar\zeta&2\end{pmatrix}>0
+$$
+
+by its first minor and determinant $5$. Hence $\|H_0\|_{\rm op}=\|X\|_{\rm op}<2$, and $T>8$ gives $\|L\|_{\rm op}<1/4$. Weyl's inequality now gives
+
+$$
+ \lambda_{\min}(\rho_v)>\frac1{36873}-2^{-17}>2^{-16}.
+ \tag{252.5}
+$$
+
+For $v\ne0$ the commutator with $\tau\otimes I$ has a nonzero off-block, since the two warm eigenvalues differ by $7/9$. A state classical in a factor commutes with its own marginal on that factor. The upper-left block of the cold commutator in (252.4) is $[\operatorname{diag}(1/4096,1)/T,\sigma]$, which is nonzero for every $v$: indeed $\sigma_{01}=i(8/9)(4095/4097)df\ne0$. This proves the two nonclassicality assertions. The complex entries are not merely removable coordinate phases: writing $\rho'_v=B^\ast\rho_vB$ gives the rephasing invariant
+
+$$
+ \operatorname{Im}\big[(\rho'_v)_{02}(\rho'_v)_{23}(\rho'_v)_{30}\big]
+ =\frac{3v^2df}{5T^3}\frac{4095}{512}>0\quad(v\ne0).
+ \tag{252.6}
+$$
+
+Here and below matrix indices in explicit four-by-four calculations are $0,1,2,3$. $\square$
+
+## 253. The full signed first variation in that fiber
+
+**lemma 253.1 (nonzero linear term, uniformly in the cold half-line).** For the line (252.2),
+
+$$
+ \left.\frac{d}{dv}\Delta_R(\rho_v)\right|_{v=0}=k_R
+ =\frac35 A\left[(8-19p)
+ +(1-2p)\frac{42(8-15h)R^2+90(64-85h)R}{1+R^3}\right],
+ \quad A=\frac{81920bcdf}{4330529}.
+ \tag{253.1}
+$$
+
+For every $R\ge16$, $k_R>2^{-15}$.
+
+Proof. Work first at the unnormalized $P_0$. In its root eigenbasis put $H=K^\ast H_0K$, $j=K^\ast JK$ and $F=F_1$. Differentiating the identity $(P_0^{1/3})^3=P_0$ gives the unique solution of
+
+$$
+ F^2L_1+FL_1F+L_1F^2=H,\qquad
+ (L_1)_{ij}=\frac{H_{ij}}{s_i^2+s_is_j+s_j^2},\qquad
+ (L_2)_{ij}=\frac{(s_i+s_j)H_{ij}}{s_i^2+s_is_j+s_j^2}.
+ \tag{253.2}
+$$
+
+Thus $L_1=D(P_0^{1/3})[H_0]$ and $L_2=D(P_0^{2/3})[H_0]$ in that basis. This is the cubic specialization of continuation III (164.1), including its equal-root limit. Differentiating each of the two original mixed traces, homogeneity gives the density derivatives
+
+$$
+\begin{aligned}
+ M'_{21}(J)&=T^{-1}\operatorname{Tr}(L_2jFj^\ast+F^2jL_1j^\ast),\\
+ M'_{12}(J)&=T^{-1}\operatorname{Tr}(L_1jF^2j^\ast+FjL_2j^\ast).
+ \tag{253.3}
+\end{aligned}
+$$
+
+For clarity, the following supplies the complete finite multiplication yielding (253.1). Put $\ell=c^2-b^2$. Direct conjugation of the literal jumps gives
+
+$$
+ j_w=\begin{pmatrix}ibcI&c^2V\\b^2V^\ast&-ibcI\end{pmatrix},\qquad
+ j_c=\begin{pmatrix}\ell e&2ibc\,eV\\-2ibc\,V^\ast e&-\ell V^\ast eV\end{pmatrix},\qquad
+ H=\begin{pmatrix}0&XV\\V^\ast X^\ast&0\end{pmatrix}.
+ \tag{253.4}
+$$
+
+One may perform (253.3) by the explicit sums
+
+$$
+\begin{aligned}
+ TM'_{21}(J)&=\sum_{a,b,q}\big[(L_2)_{ab}j_{bq}s_q\bar j_{aq}
+                         +s_a^2j_{ab}(L_1)_{bq}\bar j_{aq}\big],\\
+ TM'_{12}(J)&=\sum_{a,b,q}\big[(L_1)_{ab}j_{bq}s_q^2\bar j_{aq}
+                         +s_aj_{ab}(L_2)_{bq}\bar j_{aq}\big].
+ \tag{253.5}
+\end{aligned}
+$$
+
+These sums run over $0\le a,b,q\le3$ and involve rational complex arithmetic only. For the off-block direction $X=e$, the only nonzero upper-triangle entries of $H$ are $H_{02}=if$, $H_{03}=d$. Consequently
+
+$$
+ (L_1)_{02}=256if/7,\quad (L_1)_{03}=256d/1057,\quad
+ (L_2)_{02}=48if/7,\quad (L_2)_{03}=528d/1057,
+$$
+
+with their adjoints as the other nonzero entries. Substitution in (253.5), collecting with $c^2=1-b^2$, $d^2=1-f^2$, gives
+
+$$
+\begin{array}{c|ccc}
+ X&-M'_{21}(J_w)-\tfrac12M'_{12}(J_w)&-\tfrac94M'_{21}(J_c)&-\tfrac94M'_{12}(J_c)\\ \hline
+ e&A(8-19p)&42A(1-2p)(8-15h)&90A(1-2p)(64-85h)\\
+ Z&0&0&0\\
+ ie&0&0&0
+\end{array}
+ \tag{253.6}
+$$
+
+For the second row use $XV=\left(\begin{smallmatrix}d&if\\-if&-d\end{smallmatrix}\right)$ in (253.2); for the third use $XV=\left(\begin{smallmatrix}-f&id\\0&0\end{smallmatrix}\right)$. Equations (253.2), (253.4), (253.5) specify every entry and summand of this table; the denominator in $A$ is $4330529=7\cdot151\cdot4097$. The three columns are respectively the warm derivative and the coefficients of $R^2/(1+R^3)$ and $R/(1+R^3)$ in the cold derivative. In particular the two cold mixed powers have not been merged or discarded.
+
+All diagonal entries of $H$ vanish, so $\operatorname{Tr}L=\operatorname{Tr}(L\log P)=0$. The entropy first variation is therefore zero. Lemma 252.1 makes both Gibbs-field variations zero. Each affine energy term also depends only on the corresponding actual occupation and has zero variation. Apply real linearity to $X=Z+(3/5)e+(4/5)ie$ in (253.6) to obtain (253.1). All its cold coefficients are positive, because $p<1/2$, $8-19p>0$, $8-15h>0$, $64-85h>0$. Finally its warm term alone is
+
+$$
+ k_\infty=\frac35 A(8-19p)
+ =\frac{5883797834148750557184000}{103883972418877625074907841623}
+ >2^{-15}.
+ \tag{253.7}
+$$
+
+This proves the asserted uniform strict bound by an exact rational comparison. $\square$
+
+## 254. Quantitative oscillation and failure of a quadratic pinching price
+
+**theorem 254.1 (two-sided oscillation at the same physical eigenpinch).** For every actual $R\ge16$ and every $0<u\le2^{-52}$, the fixed-marginal family (252.2) satisfies
+
+$$
+ \Delta_R(\rho_{-u})<\Delta_R(P)-2^{-16}u,
+ \qquad
+ \Delta_R(\rho_u)>\Delta_R(P)+2^{-16}u.
+ \tag{254.1}
+$$
+
+In particular $S_n=\rho_{(-1)^n2^{-n}}$, $n\ge52$, converges to $P$ with the same two actual marginals and the same warm eigenpinch, and $\Delta_R(S_n)-\Delta_R(P)$ alternates in sign with magnitude greater than $2^{-n-16}$. At $R=16$ all these states have $\Delta_{16}(S_n)>541/10^6$.
+
+Proof. On the whole segment $|v|\le2^{-15}$, Lemma 252.1 gives $\rho_v\ge mI$, $m=2^{-16}$, $\|\rho_v\|_{\rm op}\le1$ and $\|L\|_{\rm op}<1/4$. For $0<q<1$ the positive-resolvent integral for $S^q$ gives
+
+$$
+\begin{aligned}
+ \|D(S^q)[L]\|_{\rm op}&\le q m^{q-1}\|L\|_{\rm op},\\
+ \|D^2(S^q)[L,L]\|_{\rm op}&\le q(1-q)m^{q-2}\|L\|_{\rm op}^2.
+ \tag{254.2}
+\end{aligned}
+$$
+
+Indeed differentiation of $S(S+tI)^{-1}=I-t(S+tI)^{-1}$ gives integrands bounded by $t^q\|L\|/(m+t)^2$ and $2t^q\|L\|^2/(m+t)^3$ after multiplication by $\sin(\pi q)/\pi$. Their scalar integrals are $qm^{q-1}$ and $q(1-q)m^{q-2}$, respectively. This proves the bounds without any commutation assumption. At $q=1/3,2/3$ they are less than $2^{14}$ and $2^{28}$. The second derivative of each mixed trace has terms with coefficients $1,2,1$. Since the dimension is four and $\|J\|_{\rm op}=1$, its absolute value is at most
+
+$$
+ 4(2^{28}+2\cdot2^{28}+2^{28})=2^{32}.
+$$
+
+The total magnitude of the four mixed-trace coefficients is at most $1+1/2+9/4+9/4=6$ for $R\ge16$. The log-resolvent formula also gives
+
+$$
+ 0\le\frac{d^2}{dv^2}\operatorname{Tr}(\rho_v\log\rho_v)
+ =\operatorname{Tr}L\,D\log(\rho_v)[L]
+ \le\frac{4\|L\|_{\rm op}^2}{m}<2^{14}.
+ \tag{254.3}
+$$
+
+For example, the integrand is $\operatorname{Tr}L(\rho_v+tI)^{-1}L(\rho_v+tI)^{-1}$, nonnegative after a symmetric conjugation and at most $4\|L\|^2/(m+t)^2$. All other field and energy terms are affine. Since $0<\alpha_R<3/(4\log R)<1$, these estimates imply
+
+$$
+ \left|\frac{d^2}{dv^2}\Delta_R(\rho_v)\right|<6\cdot2^{32}+2^{14}<2^{37}.
+$$
+
+Taylor's integral remainder and Lemma 253.1 therefore give
+
+$$
+ \big|\Delta_R(\rho_v)-\Delta_R(P)-k_Rv\big|<2^{36}v^2
+ \le2^{-16}|v|\quad(0<|v|\le2^{-52}).
+ \tag{254.4}
+$$
+
+Together with $k_R>2^{-15}$ this proves both signs in (254.1), and hence the alternating sequence.
+
+For the positivity assertion let $a=1/4097$ and $q=\sigma_{00}=76423169/68769820673$. The spectrum of $P$ is exactly that of $D_{16}$, so
+
+$$
+ D_{\rm rel}(P\Vert D_{16})=3\log2\,\frac{7p}{9}+12\log2\,(q-a).
+$$
+
+In the root basis, direct expansion of (252.1) gives the exact rational energy formula
+
+$$
+ E_t(P;J)=\frac{\gamma_t}{T}\sum_{i,j}(ts_i-s_j)^2(ts_i+s_j)|j_{ij}|^2.
+ \tag{254.5}
+$$
+
+Use (253.4) in this finite sum and $\alpha_{16}\log2=255/1456$ to obtain
+
+$$
+ \Delta_{16}(P)=
+ \frac{1153683150190435093811713404183900}{2128212562216966477516350649313630893}
+ >\frac{542}{10^6}.
+ \tag{254.6}
+$$
+
+Formula (253.1) also gives $k_{16}=2601165271148144935393604564680704000/7144082154045092316333540460415195272279<1/1000$. Thus (254.4) bounds either signed change by less than $10^{-6}$ on the stated segment, proving $\Delta_{16}(S_n)>541/10^6$. The oscillation is about a strictly positive original deficit. $\square$
+
+**corollary 254.2 (no locally uniform quadratic correction at the warm eigenpinch).** For any fixed $R\ge16$ there is no finite constant $C$, valid on a relative neighborhood of $P$ in its fixed-actual-marginal fiber, such that
+
+$$
+ \Delta_R(\rho)\ge\Delta_R(\Pi_\tau\rho)-C D_{\rm rel}(\rho\Vert\Pi_\tau\rho).
+ \tag{254.7}
+$$
+
+The same failure holds with relative entropy replaced by squared Hilbert–Schmidt distance, squared warm off-block norm, or squared commutator with the actual warm marginal. In particular monotonicity under that pinch fails.
+
+Proof. Since $\operatorname{Tr}X^\ast X=3$, (252.4) gives exactly
+
+$$
+ \|\rho_v-P\|_{\rm HS}^2=6v^2/T^2,\quad
+ \|(\rho'_v)_{01}^{\rm block}\|_{\rm HS}^2=3v^2/T^2,\quad
+ \|[\rho_v,\tau\otimes I]\|_{\rm HS}^2=(7/9)^2\,6v^2/T^2.
+ \tag{254.8}
+$$
+
+Here the block is the full two-by-two warm off-block $vX/T$. Because $\log P$ is block diagonal in that basis,
+
+$$
+ D_{\rm rel}(\rho_v\Vert P)=\operatorname{Tr}(\rho_v\log\rho_v)-\operatorname{Tr}(P\log P).
+$$
+
+Its first derivative vanishes at zero, and (254.3) gives $0<D_{\rm rel}(\rho_v\Vert P)\le2^{13}v^2$ for $v\ne0$. Positivity is strict by the equality condition in relative entropy. Along $\rho_{-u}$, (254.1) implies
+
+$$
+ \frac{\Delta_R(P)-\Delta_R(\rho_{-u})}{D_{\rm rel}(\rho_{-u}\Vert P)}
+ >\frac{2^{-29}}{u}\longrightarrow\infty.
+$$
+
+Equations (254.8) prove the other failures in the same way. This extends the cold-eigenpinch obstruction of continuation III Proposition 164.1 to the actual warm eigenpinch after Theorem 247.1; unequal Gibbs fields prevent obtaining this assertion merely by exchanging the two factors. It obstructs a proof strategy, not the Wu inequality. $\square$
+
+## 255. A coupled physical-transition lower bound
+
+For the rest of this append fix actual odds $(2,16)$, so $\gamma_w=1/4$, $\gamma_c=9/16388$, $\alpha=255/(1456\log2)$ and $\Delta=\Delta_{16}$. Independently of the letters used in (252.2), write an ordered root list as $x=(r,1,c,cu)$, put $m_i=x_i^3$, $T=\sum_i m_i$, and $\lambda_i=m_i/T$.
+
+**lemma 255.1 (exact costs and shared CAR budgets).** For any orthonormal complex eigenframe $\psi_i$ of the physical density, set
+
+$$
+ W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2,\qquad
+ C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2.
+$$
+
+With target index first, the full original deficit is
+
+$$
+\begin{aligned}
+ T\Delta(\rho)&=\sum_{ij}a^w_{ij}W_{ij}+\sum_{ij}a^c_{ij}C_{ij}+\alpha\mathcal H,\\
+ a^w_{ij}&=\tfrac14(2x_i-x_j)^2(2x_i+x_j)-\tfrac{765}{1456}x_i^3,\\
+ a^c_{ij}&=\tfrac9{16388}(16x_i-x_j)^2(16x_i+x_j)-\tfrac{765}{364}x_i^3,\\
+ \mathcal H&=T\log T-\sum_i m_i\log m_i
+ -T\left[\log(9/8)+\log(4097/4096)\right].
+ \tag{255.1}
+\end{aligned}
+$$
+
+In addition to nonnegativity, the two transition matrices of this same eigenframe satisfy
+
+$$
+\begin{gathered}
+ \sum_j(W_{ij}+W_{ji})=\sum_j(C_{ij}+C_{ji})=1\quad(0\le i\le3),\\
+ W_{ii}+C_{ii}\le\tfrac14,\\
+ W_{ij}+W_{ji}+C_{ij}+C_{ji}\le1\quad(i<j).
+ \tag{255.2}
+\end{gathered}
+$$
+
+Proof. Spectral expansion gives (254.5) with the roots $x_i$ for each mode, because
+
+$$
+ (tx_i-x_j)^2(tx_i+x_j)=t^3x_i^3+x_j^3-t^2x_i^2x_j-tx_ix_j^2.
+$$
+
+The actual empty occupations are $w=T^{-1}\sum_{ij}m_iW_{ij}$ and $q=T^{-1}\sum_{ij}m_iC_{ij}$. The physical Gibbs matrix therefore gives exactly
+
+$$
+ D_{\rm rel}(\rho\Vert D_{16})=
+ \sum_i\lambda_i\log\lambda_i+\log(9/8)+\log(4097/4096)
+ +3(\log2)w+12(\log2)q.
+$$
+
+Insert the energies and $\alpha\log2=255/1456$ to get (255.1). Neither actual occupation has been replaced by spectral mass or a marginal eigenvalue.
+
+The identities $J_jJ_j^\ast+J_j^\ast J_j=I$ give the eight equalities in (255.2), and summing shows that each transition matrix has total mass two. For the inequalities, write $\psi=(a,b,c,d)$ and $\phi=(x,y,z,t)$, and let $\mathcal S$ be the sum of the four squared transition amplitudes, two orientations for each of the literal jumps. Direct expansion, as in continuation III Lemma 125.1, gives
+
+$$
+ \|\psi\|^2\|\phi\|^2-\mathcal S
+ =|at-dx-bz+cy|^2+|\bar a x+\bar d t|^2+|\bar b y+\bar c z|^2.
+ \tag{255.3}
+$$
+
+For unit vectors this proves each pair bound. For $\phi=\psi$ the first square is zero and the other two sum to $A^2+(1-A)^2\ge1/2$, where $A=|a|^2+|d|^2$. Now $\mathcal S=2(W_{ii}+C_{ii})$, giving the loop bound. This also explains why the two transitions must share one physical frame; two independently optimized transition systems need not satisfy these budgets. $\square$
+
+## 256. Exact finite proof for every eigenframe in the upper slab
+
+**theorem 256.1 (closed upper slab with a strict original deficit margin).** Every faithful complex two-mode density whose ordered cubic roots, divided by the second root, are $(r,1,c,cu)$ with
+
+$$
+ (r,c,u)\in\Omega=
+ [49/25,51/25]\times[3/20,1/5]\times[4/25,41/50]
+ \tag{256.1}
+$$
+
+satisfies $\Delta_{16}(\rho)>1/100000$. There is no restriction on its joint eigenframe, either actual marginal, either occupation, or either coherence.
+
+Proof. The analytic reduction and all finite acceptance rules are specified here. The finite rational data are the six polynomial dual families and 517 leaves in [coupled-dual-certificate.json](../wu-warm-coherence-evidence/dual/coupled-dual-certificate.json); the standard-library [audit_certificate.py](../wu-warm-coherence-evidence/dual/audit_certificate.py) implements the recurrence below without an optimizer or imports from the proposer.
+
+Put the sixteen entries of $W$ in row-major order, followed by the sixteen entries of $C$, in a vector $v\ge0$. Let $Av=\mathbf1$ be the eight equalities in (255.2), with warm rows $0,1,2,3$ first and cold rows second. Let $Bv\le b$ contain the ten shared inequalities in the exact order
+
+$$
+ (\mathrm{loop}\ 0),\ (\mathrm{loop}\ 1),\ (\mathrm{pair}\ 1,0),\
+ (\mathrm{loop}\ 2),\ (\mathrm{pair}\ 2,0),\ (\mathrm{pair}\ 2,1),\
+ (\mathrm{loop}\ 3),\ (\mathrm{pair}\ 3,0),\ (\mathrm{pair}\ 3,1),\ (\mathrm{pair}\ 3,2).
+ \tag{256.2}
+$$
+
+Each loop row has right side $1/4$ and each pair row has right side $1$. All entries of $B$ are nonnegative. Each column belonging to one jump has column sum two in that jump's four rows of $A$, including a diagonal column, whose single row entry is two. The cost vector $a$ is the corresponding ordering of (255.1).
+
+Each JSON polynomial is a list of rows $[n_1,n_2,n_3,q]$ representing $q r^{n_1}c^{n_2}u^{n_3}$; $q$ is an exact rational string and an empty list is zero. Each family contains eight `eq` polynomials $y_i$ and ten `ub` polynomials $z_l$. Their coordinate degrees, as well as those of all polynomials bounded below, are at most $(3,3,3)$.
+
+Here is an exact polynomial bounding operation. On a closed cell $Q=\prod_j[l_j,l_j+h_j]$, write $p(x)=\sum_n p_nx^n$ and form
+
+$$
+ q_a=\sum_{n\ge a}p_n\prod_{j=1}^3\binom{n_j}{a_j}l_j^{n_j-a_j}h_j^{a_j},\qquad
+ \beta_k=\sum_{a\le k}q_a\prod_{j=1}^3\frac{\binom{k_j}{a_j}}{\binom3{a_j}}
+ \quad(0\le k_j\le3).
+ \tag{256.3}
+$$
+
+The first formula substitutes $x_j=l_j+h_jt_j$ in the power basis; the second converts that basis to tensor Bernstein degree $(3,3,3)$. Define $\operatorname{lo}_Q(p)=\min_k\beta_k$, $\operatorname{hi}_Q(p)=\max_k\beta_k$. The Bernstein basis is nonnegative and sums to one on $[0,1]^3$, so these are rigorous pointwise bounds on $p$, obtained by rational arithmetic.
+
+For a leaf $Q$ using one stored family, compute
+
+$$
+\begin{gathered}
+ \delta_l=\max(0,\operatorname{hi}_Q(z_l)),\qquad
+ s_k=a_k-\sum_i y_iA_{ik}-\sum_l z_lB_{lk},\\
+ \epsilon_m=\max\bigl(0,\max_{k\text{ in jump }m}[-\operatorname{lo}_Q(s_k)]\bigr),\\
+ O_Q=\sum_i y_i+\sum_l b_lz_l,\qquad
+ R_Q=\sum_l b_l\delta_l+2\epsilon_w+2\epsilon_c.
+ \tag{256.4}
+\end{gathered}
+$$
+
+These corrections turn the proposed dual into an exact feasible dual at every point of the cell: replace $z_l$ by $z_l-\delta_l\le0$ and each of the four equality multipliers of jump $m$ by $y_i-\epsilon_m/2$. The corrected slack in column $k$ is
+
+$$
+ s_k+\epsilon_m+\sum_l\delta_lB_{lk}\ge0.
+$$
+
+Multiply $Av=\mathbf1$, $Bv\le b$, $v\ge0$ by these corrected multipliers and slacks. Negative upper multipliers reverse the upper inequalities, giving the rigorous lower bound
+
+$$
+ a\cdot v\ge O_Q-R_Q.
+ \tag{256.5}
+$$
+
+No physical realizability of an arbitrary feasible $v$ is assumed: enlarging the physical set is valid for this lower bound.
+
+The entropy term is enclosed as follows, using only rational logarithm brackets. For $1\le y\le2$, put $z=(y-1)/(y+1)$ and iterate $w_0=z$, $S_0=0$,
+
+$$
+ S_{j+1}=S_j+\frac{2w_j}{2j+1},\qquad w_{j+1}=w_jz^2\quad(0\le j<40).
+$$
+
+The positive atanh series gives
+
+$$
+ S_{40}\le\log y\le S_{40}+\frac{2w_{40}}{81(1-z^2)}.
+ \tag{256.6}
+$$
+
+First enclose $\log2$ by this formula at $y=2$. For any rational $x\ge1$, write exactly $x=2^ey$ with integer $e\ge0$ and $1\le y<2$, and add $e$ times the respective bounds for $\log2$. For $0<x<1$ negate and reverse the bounds for $1/x$. Round lower bounds down and upper bounds up to the grid $10^{-36}\mathbb Z$, by integer floor and ceiling. Denote the resulting brackets by $\ell(x),h(x)$. These operations and (256.6) are a complete finite logarithm recurrence; no floating-point predicate is involved.
+
+If $Q=[r_-,r_+]\times[c_-,c_+]\times[u_-,u_+]$, the exact mass ranges $[a_i,b_i]$ are
+
+$$
+ [r_-^3,r_+^3],\quad[1,1],\quad[c_-^3,c_+^3],\quad[(c_-u_-)^3,(c_+u_+)^3].
+$$
+
+Set $T_0=\tfrac12\sum_i(a_i+b_i)$. For $a_i<b_i$ let $L_i(m)$ be the affine chord with endpoint values $-a_ih(a_i)$ and $-b_ih(b_i)$; for equal endpoints use that constant value. Concavity of $-m\log m$ gives $-m_i\log m_i\ge L_i(m_i)$. Convexity of $T\log T$ gives its tangent lower bound at $T_0$. Consequently the rational polynomial
+
+$$
+ Q_Q=T\left[\ell(T_0)+1-h(9/8)-h(4097/4096)\right]-T_0+\sum_i L_i(m_i)
+ \tag{256.7}
+$$
+
+satisfies $Q_Q\le\mathcal H$ throughout the cell. This estimate keeps the mass dependence coupled to the transition costs. The checker requires $\operatorname{lo}_Q(Q_Q)>0$. Thus $\mathcal H\ge Q_Q>0$ and, with $\alpha_-=255/(1456h(2))\le\alpha$, (255.1) and (256.5) give
+
+$$
+ T\Delta\ge O_Q-R_Q+\alpha_-Q_Q.
+$$
+
+The final acceptance test on each leaf is exactly
+
+$$
+ \operatorname{lo}_Q\left(O_Q-R_Q+\alpha_-Q_Q-\frac{T}{100000}\right)>0.
+ \tag{256.8}
+$$
+
+For completeness the leaf boxes themselves are reconstructed by an exact recurrence. Start at $\Omega$. At each path bit choose the coordinate maximizing current side length divided by its original side length, breaking ties by the first coordinate in $(r,c,u)$ order. Bisect that side at its rational midpoint; bit `0` takes the lower closed half and bit `1` the upper closed half. Check that all paths are distinct binary words, no leaf is a prefix of another, and every internal prefix has both children among the prefixes or leaves. The empty path must be present as a prefix or leaf. Induction up this finite tree proves that the closed leaves cover $\Omega$, including every shared boundary.
+
+The complete finite checker is therefore: parse the rational families; check this tree; for each leaf reconstruct its box, compute (256.3)–(256.4), check $R_Q$ against its stored `correction`, construct (256.7), and require its positive lower bound and (256.8). Stored `lower` fields are not premises: the audit recomputes the bounds using (256.6). On the linked certificate this computation has six families, 517 leaves, maximum depth 18, exact Kraft sum $\sum_Q2^{-\mathrm{depth}(Q)}=1$, and minimum value in (256.8)
+
+$$
+ \frac{126148308991845679005730498344864863486520889562679931}
+ {168401031208150762174204155797649423935067352596480000000000}>0.
+ \tag{256.9}
+$$
+
+The JSON bytes have SHA-256 `fa24be37bff04af6919c741ece7f586c61039b9250952714adbaad77fce1b0aa`. From the directory containing this manuscript the finite replay is
+
+```sh
+cd ../wu-warm-coherence-evidence/dual
+python3 audit_certificate.py
+```
+
+It reads the certificate in its current directory and uses Python's standard-library exact fractions. The recurrence and the data, rather than the floating-point process that proposed the families, constitute the finite proof. Every point of $\Omega$ belongs to a passing leaf, so $T\Delta>T/100000$ there. Since $T>0$, the theorem follows for every physical complex eigenframe. $\square$
+
+## 257. Dependencies, original-observable scope, and the open frontier
+
+The fixed-marginal formulas, divided differences, resolvent estimates and Taylor argument in §§252–254 give the analytic proof of the oscillation without reference to a private filesystem. Continuation III §164 retains priority for its different cold-eigenpinch obstruction and divided-difference method. The warm-classical positivity input remains Theorem 247.1; the oscillation adds no negative-deficit state. The coupled slab argument in §§255–256 uses the physical normalization and complex CAR identity already present in continuation III §§124–125, the residual box in §136, and the actual Gibbs fields throughout. It does not assume an entropy-optimized POVM cut, a warm-classical decomposition, or the general Wu sign.
+
+These are the prepared 6 December 2026 fixed-marginal and coupled-dual arguments, with the analytic derivation and exact finite recurrence included here. The source proofs' symbolic/rational coherent replay and the standard-library slab audit were run successfully in preparing this append. Those replays check algebra and the finite inequalities; the continuum claims also use the analytic arguments above. The controller's separate review, acceptance and publication are distinct steps. No Lean/kernel verification or frozen declaration is asserted.
+
+For a positive invertible observable, use exactly the normalization of §246: $Y=D_R^{1/6}XD_R^{1/6}$, $T_X=\operatorname{Tr}Y^3$ and $\rho=Y^3/T_X$. Its original homogeneous deficit is $T_X\Delta_R(\rho)$. Conversely every faithful density displayed here is realized by $X=D_R^{-1/6}\rho^{1/3}D_R^{-1/6}$ with $T_X=1$. Thus the conclusions concern the original positive-invertible domain and its stated coefficient, not an independently chosen scalar objective.
+
+The slab theorem removes the entire $c\ge3/20$ part of the inherited residual box at odds $(2,16)$, for every eigenframe. Combining it with continuation III §136 leaves the possible full-rank nonpositive case inside
+
+$$
+ 49/25<r<51/25,\qquad 7/100<c<3/20,\qquad 4/25<u<41/50,
+ \tag{257.1}
+$$
+
+subject also to all previously proved physical cuts. Theorem 247.1 excludes warm-classical states there. No arbitrary-coherent positivity theorem for the remaining region is supplied: the family in §§252–254 itself has middle-low root ratio near $1/8<3/20$. Its linear signed term shows that a quadratic price relative to its own warm eigenpinch cannot bridge that gap. A further method must control that signed first-order contribution or choose a different comparison. Arbitrary temperatures, general exponents, and Wu's unrestricted conjecture remain open here.
+
+## 追加锚（本行以下为增补区）

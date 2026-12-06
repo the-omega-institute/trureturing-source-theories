@@ -1,0 +1,57 @@
+**lemma 255.1 (exact costs and shared CAR budgets).** For any orthonormal complex eigenframe $\psi_i$ of the physical density, set
+
+$$
+ W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2,\qquad
+ C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2.
+$$
+
+With target index first, the full original deficit is
+
+$$
+\begin{aligned}
+ T\Delta(\rho)&=\sum_{ij}a^w_{ij}W_{ij}+\sum_{ij}a^c_{ij}C_{ij}+\alpha\mathcal H,\\
+ a^w_{ij}&=\tfrac14(2x_i-x_j)^2(2x_i+x_j)-\tfrac{765}{1456}x_i^3,\\
+ a^c_{ij}&=\tfrac9{16388}(16x_i-x_j)^2(16x_i+x_j)-\tfrac{765}{364}x_i^3,\\
+ \mathcal H&=T\log T-\sum_i m_i\log m_i
+ -T\left[\log(9/8)+\log(4097/4096)\right].
+ \tag{255.1}
+\end{aligned}
+$$
+
+In addition to nonnegativity, the two transition matrices of this same eigenframe satisfy
+
+$$
+\begin{gathered}
+ \sum_j(W_{ij}+W_{ji})=\sum_j(C_{ij}+C_{ji})=1\quad(0\le i\le3),\\
+ W_{ii}+C_{ii}\le\tfrac14,\\
+ W_{ij}+W_{ji}+C_{ij}+C_{ji}\le1\quad(i<j).
+ \tag{255.2}
+\end{gathered}
+$$
+
+Proof. Spectral expansion gives (254.5) with the roots $x_i$ for each mode, because
+
+$$
+ (tx_i-x_j)^2(tx_i+x_j)=t^3x_i^3+x_j^3-t^2x_i^2x_j-tx_ix_j^2.
+$$
+
+The actual empty occupations are $w=T^{-1}\sum_{ij}m_iW_{ij}$ and $q=T^{-1}\sum_{ij}m_iC_{ij}$. The physical Gibbs matrix therefore gives exactly
+
+$$
+ D_{\rm rel}(\rho\Vert D_{16})=
+ \sum_i\lambda_i\log\lambda_i+\log(9/8)+\log(4097/4096)
+ +3(\log2)w+12(\log2)q.
+$$
+
+Insert the energies and $\alpha\log2=255/1456$ to get (255.1). Neither actual occupation has been replaced by spectral mass or a marginal eigenvalue.
+
+The identities $J_jJ_j^\ast+J_j^\ast J_j=I$ give the eight equalities in (255.2), and summing shows that each transition matrix has total mass two. For the inequalities, write $\psi=(a,b,c,d)$ and $\phi=(x,y,z,t)$, and let $\mathcal S$ be the sum of the four squared transition amplitudes, two orientations for each of the literal jumps. Direct expansion, as in continuation III Lemma 125.1, gives
+
+$$
+ \|\psi\|^2\|\phi\|^2-\mathcal S
+ =|at-dx-bz+cy|^2+|\bar a x+\bar d t|^2+|\bar b y+\bar c z|^2.
+ \tag{255.3}
+$$
+
+For unit vectors this proves each pair bound. For $\phi=\psi$ the first square is zero and the other two sum to $A^2+(1-A)^2\ge1/2$, where $A=|a|^2+|d|^2$. Now $\mathcal S=2(W_{ii}+C_{ii})$, giving the loop bound. This also explains why the two transitions must share one physical frame; two independently optimized transition systems need not satisfy these budgets. $\square$
+
