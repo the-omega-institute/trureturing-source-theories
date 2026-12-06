@@ -1,0 +1,10 @@
+**Example 503.1 (replayed nontracial closure).** The finite modular step can enlarge the initial star algebra. Let
+
+$$
+T=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad H=T\otimes I_2,\quad A_0=\operatorname{diag}(1,2),\quad A_1=\begin{pmatrix}2&1\\1&2\end{pmatrix},\quad \Omega=H\operatorname{diag}(A_0,A_1)H^{\dagger},\quad \omega=\Omega/11,
+$$
+
+and $s=H\operatorname{diag}(A_0,2A_1)H^{\dagger}/19$, $s'=2\omega-s$. Both are faithful densities: $s'$ is the congruence of $\operatorname{diag}(27A_0,16A_1)/209$, and the displayed traces are one. They occur as conditional states of the faithful retained-qubit pair $\rho=(|0\rangle\langle0|\otimes s+|1\rangle\langle1|\otimes s')/2$, $\sigma=I_2\otimes\omega/2$, using the six Pauli effects $(I\pm X)/6,(I\pm Y)/6,(I\pm Z)/6$. All other conditionals equal $\omega$.
+
+Before this draft, `exact-replay.py` passed exact symbolic multiplication-and-rank closure: $\operatorname{alg}^{*}\{s\omega^{-1},s'\omega^{-1}\}$ has complex dimension four, while adding $\mathscr L^{\ell}$ for $0\le\ell<16$ gives dimension sixteen. This is a finite algebraic fixture for the construction, not a floating-point inference or a substitute for Theorem 501.2.
+

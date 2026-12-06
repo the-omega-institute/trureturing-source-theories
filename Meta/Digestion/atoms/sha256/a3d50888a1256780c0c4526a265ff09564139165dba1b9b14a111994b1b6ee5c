@@ -1,0 +1,8 @@
+**Definition 501.1 (physical data and conditional experiment).** Let $\rho,\sigma$ be densities on finite-dimensional $R\otimes E$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Restrict $R$ to $\operatorname{supp}Q$ and put
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad B=Q^{-1/2}PQ^{-1/2},\quad W=B\otimes I_E,\quad Y=\sqrt\sigma W\sqrt\sigma,\quad e=\|\rho-Y\|_1,\quad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+$$
+
+All logarithms are natural, inverse powers are support inverses, and trace norms are unhalved. Fix a positive informationally complete POVM $(M_a)$ on $R$. For $Z\in\{\rho,\sigma\}$ form $t_{Z,a}=\operatorname{Tr}_R((M_a\otimes I)Z)$ and collect their nonzero normalized versions in $\mathcal S$. Let $\omega$ be a convex average with strictly positive weights on this finite family. Restrict $E$ to its joint support $S$, where $\omega$ is faithful, and write $m=\dim S$.
+

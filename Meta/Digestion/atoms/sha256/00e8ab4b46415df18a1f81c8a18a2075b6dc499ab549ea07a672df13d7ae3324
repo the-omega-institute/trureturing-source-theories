@@ -1,0 +1,23 @@
+**Proposition 507.1 (linear benchmark drift is necessary).** Take retained and environmental qubits, discard the entire environment with spectator $I_E/2$, and for $0<\epsilon<1$ put
+
+$$
+\sigma_\epsilon=(I+\epsilon X_R\otimes Z_E)/4,\qquad \rho=P\otimes I_E/2,\qquad P=\operatorname{diag}(3/4,1/4).
+$$
+
+Then $A=I/4$, $Q=I/2$, $W=2P\otimes I_E$, and the relative-order hypothesis attains both extremes. The recomputed quotient benchmark reattaches to $Y_A=\rho$, whereas
+
+$$
+Y-\rho=\frac\epsilon4X_R\otimes Z_E+\frac{\sqrt{1-\epsilon^2}-1}{8}Z_R\otimes I_E,\qquad
+\|Y-\rho\|_1=\sqrt{\epsilon^2+\frac{(1-\sqrt{1-\epsilon^2})^2}{4}}\ge\epsilon.
+$$
+
+Proof. Write $T=X_R\otimes Z_E$ and $\sqrt\sigma=(aI+bT)/2$, with $a=(\sqrt{1+\epsilon}+\sqrt{1-\epsilon})/2$ and $b=(\sqrt{1+\epsilon}-\sqrt{1-\epsilon})/2$. Then $a^2+b^2=1$, $a^2-b^2=\sqrt{1-\epsilon^2}$ and $ab=\epsilon/2$. Expanding the actual $\sqrt\sigma W\sqrt\sigma$, using $W=I+Z_R\otimes I_E/2$, proves the displayed difference. Its two Pauli terms anticommute and square to identity, so its four singular values equal the Euclidean norm of their coefficients, giving the exact norm. Also $\operatorname{Tr}(T(Y-\rho))=\epsilon$ directly certifies the lower bound.
+
+Since $\log\sigma=-\log4\,I+\tfrac12\log(1-\epsilon^2)I+\operatorname{arctanh}(\epsilon)T$ and $\operatorname{Tr}(\rho T)=0$, cancellation of $D(P\Vert I/2)$ gives $\delta=\Delta=-\tfrac12\log(1-\epsilon^2)>0$, while $\Delta_C=0$. Thus linear $O(\epsilon)$ benchmark drift cannot generally be improved to $o(\epsilon)$. This example lies at $\epsilon=\Theta(\sqrt\Delta)$ and loses all entropy excess, outside Corollary 506.2; it supplies no strict above-six seed. $\square$
+
+The mathematical owner source is `petz-multiplicity-quotient-20261206/exact-and-stability.txt`; its finite algebraic modular construction and elementary fixed-algebra/orthogonal-encoding argument supply §§501–502. The local publication implementation expands its proof steps, collective bounds and exact qubit formula. `exact-replay.py` passed before drafting: nontracial closure dimensions four and sixteen, full conditional algebras for environmental dimensions two, three and four, and the exact qubit benchmark witness at $\epsilon=3/5$. Finite examples check algebraic fixtures, not the general theorems or asymptotic quantifiers.
+
+Koashi and Imoto's decomposition of a sufficient quantum experiment supplies the structural precedent. The present proof computes the modular algebra of the conditional family and derives the environmental lower bound for arbitrary exact encoders. GPT Pro independently checked the bounded generator, arbitrary-decoder lower bound, singular-support entropy identity, weighted resolvent constant and collective simulation in broker task `595d4b7d-89cb-4706-a967-c3ab5bcf9743`. A separate Codex CLI derivation obtains the same amplitude bound by a Sylvester equation and eigenbasis pinching and verifies 106 checks on supported physical fixtures. [Koashi and Imoto, arXiv:quant-ph/0101144v2](https://arxiv.org/abs/quant-ph/0101144v2)
+
+The general strict-excess problem still requires a uniform construction of suitable quotients for arbitrary sources. Theorem 506.1 gives the finite-margin conditions on the actual relative-order error and lost entropy. Corollary 506.2 gives the small-loss regime. Lean verification and Blueprint coverage are outstanding.
+

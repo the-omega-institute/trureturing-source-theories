@@ -2918,3 +2918,213 @@ Concrete coverage consists of the conditional strict-score theorem, simultaneous
 The formalization queue is the supported physical setup, rank/sign geometry and exact corner norm identity, purification corner estimate, shell fidelity and tensor-product transfer, and exact fixture certificates. The supplied first proof records native suppliers at pin `fe355ed3f0818167b170fc9b7c6d2343f6c1c07e`, including `PetzBenchmarkDecoder.lean`, `SignedTestRecordDimension.lean` and `SpectralTestLeakage.lean`; their existence is not a formalization of this batch. Lean verification and Blueprint coverage are outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 501. Conditional modular closure and the exact environmental quotient
+
+This batch appends after §500 and its existing empty anchor at Theory pin `fe7da05315dc6f1c5f443a31a9893adc96c87573`. It gives an attained minimum for exact recovery of both full joint inputs, then a conditional stability theorem for any proposed multiplicity quotient.
+
+**Definition 501.1 (physical data and conditional experiment).** Let $\rho,\sigma$ be densities on finite-dimensional $R\otimes E$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Restrict $R$ to $\operatorname{supp}Q$ and put
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad B=Q^{-1/2}PQ^{-1/2},\quad W=B\otimes I_E,\quad Y=\sqrt\sigma W\sqrt\sigma,\quad e=\|\rho-Y\|_1,\quad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+$$
+
+All logarithms are natural, inverse powers are support inverses, and trace norms are unhalved. Fix a positive informationally complete POVM $(M_a)$ on $R$. For $Z\in\{\rho,\sigma\}$ form $t_{Z,a}=\operatorname{Tr}_R((M_a\otimes I)Z)$ and collect their nonzero normalized versions in $\mathcal S$. Let $\omega$ be a convex average with strictly positive weights on this finite family. Restrict $E$ to its joint support $S$, where $\omega$ is faithful, and write $m=\dim S$.
+
+**Theorem 501.2 (finite modular construction).** Define $\mathscr L(X)=\omega X\omega^{-1}$ and the unital complex star algebra
+
+$$
+\mathcal A_{\min}=\operatorname{alg}^{*}\{\mathscr L^{\ell}(s\omega^{-1}):s\in\mathcal S,\ 0\le\ell<m^2\}.
+$$
+
+There is an orthogonal decomposition $S=\bigoplus_j L_j\otimes M_j$ in which $\mathcal A_{\min}=\bigoplus_j\mathcal B(L_j)\otimes I_{M_j}$ and
+
+$$
+\omega=\bigoplus_j\omega_j^L\otimes\tau_j,\qquad s=\bigoplus_j s_j^L\otimes\tau_j\quad(s\in\mathcal S),\qquad Z=\bigoplus_j Z_j^{RL}\otimes\tau_j\quad(Z=\rho,\sigma).
+$$
+
+Here each $\tau_j$ is a fixed faithful density and the left factors are positive, possibly unnormalized.
+
+Proof. Partial-trace cyclicity replaces $M_a$ by a sandwich with $\sqrt{M_a}$, proving $t_{Z,a}\ge0$. A dual tomography family $(G_a)$ satisfies $Z=\sum_aG_a\otimes t_{Z,a}$. Thus a linear environment map fixes both joint states exactly if and only if it fixes every member of $\mathcal S$. Also $\sum_a t_{Z,a}=Z_E$, so the indicated support is exactly the joint environmental support.
+
+On the $m^2$-dimensional operator space, Cayley–Hamilton with nonzero constant term makes the span of the displayed generators invariant under both $\mathscr L$ and $\mathscr L^{-1}$. Multiplicativity and $\mathscr L(X^{\dagger})=(\mathscr L^{-1}X)^{\dagger}$ extend both invariances to $\mathcal A_{\min}$. In an eigenbasis of $\omega$, $\mathscr L$ is diagonal with positive eigenvalues. Interpolation on this finite spectrum expresses $\mathscr L^{it}$ as a polynomial in $\mathscr L$. Consequently $\omega^{it}\mathcal A_{\min}\omega^{-it}=\mathcal A_{\min}$ for all real $t$.
+
+The structure theorem for finite-dimensional star algebras gives the stated $L_j,M_j$ decomposition. Modular conjugation fixes each minimal central projection: its continuous orbit lies in a finite set. Thus $H=\log\omega$ is block diagonal and $[H_j,X\otimes I]$ belongs to $\mathcal B(L_j)\otimes I$. Set $H_j^L=\operatorname{Tr}_{M_j}H_j/\dim M_j$. Taking this normalized partial trace shows $[H_j,X\otimes I]=[H_j^L,X]\otimes I$. The remainder commutes with all $X\otimes I$, hence $H_j=H_j^L\otimes I+I\otimes H_j^M$. Exponentiation and normalization give the product expression for $\omega$.
+
+Since $s\omega^{-1}\in\mathcal A_{\min}$, multiplying by $\omega$ gives the same spectator $\tau_j$ in every $s$. Positivity of each left factor follows by testing product vectors against faithful $\tau_j$. Tomography then yields the claimed expression for each full joint input, with positive left factors obtained by partial trace. $\square$
+
+**Proposition 501.3 (attaining channels and ordinary benchmark).** Put $K=\bigoplus_j L_j$ and define environment-only CPTP maps
+
+$$
+C(X)=\bigoplus_j\operatorname{Tr}_{M_j}(\Pi_jX\Pi_j),\qquad J(T)=\bigoplus_j(\pi_jT\pi_j)\otimes\tau_j.
+$$
+
+Extend $C$ off $S$ by preparing any density on $K$ with the discarded trace. All subsequent channel symbols include the identity on $R$ when applied to joint operators. The composition $CJ$ is sector pinching on $K$, hence the identity on its block-diagonal range. These maps preserve every retained marginal, recover both joint inputs, and satisfy
+
+$$
+J(Y_C)=Y,\quad Y_C=\sqrt{C\sigma}(B\otimes I_K)\sqrt{C\sigma},\quad e_C=e,\quad\Delta_C=\Delta.
+$$
+
+Proof. Sector pinching, partial trace and fixed-density insertion are CPTP, as is the stated support extension. Trace preservation gives $\operatorname{Tr}_K(CZ)=\operatorname{Tr}_EZ$ for every joint operator; the same statement holds for $J$. In each block $\sqrt{\sigma_j^{RL}\otimes\tau_j}=\sqrt{\sigma_j^{RL}}\otimes\sqrt{\tau_j}$ and $W$ acts trivially on $M_j$, proving the benchmark identity with the actual $P,Q$. On block-diagonal $T$, $\|JT\|_1=\sum_j\|T_j\|_1\operatorname{Tr}\tau_j=\|T\|_1$. Direct-sum logarithms cancel the spectator terms, giving $D(JX\Vert JZ)=D(X\Vert Z)$ for supported block-diagonal densities. Equivalently two-direction data processing proves entropy equality. Product channels therefore simulate both $\{\rho,\sigma\}$ and $\{\rho,Y\}$ exactly at every copy number, including arbitrary collective POVMs and all priors. $\square$
+
+## 502. The lower bound against arbitrary encoders and algebraic decidability
+
+**Theorem 502.1 (least exact dimension).** Among all environment-only CPTP encoders $C_0:E\to K_0$ admitting one common environment-only CPTP decoder $D_0$ that recovers both full joint inputs, the minimum is
+
+$$
+d_{\min}=\sum_j\dim L_j.
+$$
+
+Proof. Set $\Psi=D_0C_0$. Conditional tomography makes $\Psi(s)=s$ for every $s\in\mathcal S$ and $\Psi(\omega)=\omega$. Its restriction to $S$ is a channel: for $X\ge0$ on $S$, $X\le a\omega$ for some $a$, so $0\le\Psi(X)\le a\omega$ has support in $S$. Let $U=\Psi^{\dagger}$ on this restricted space and $\mathcal F=\operatorname{Fix}U$.
+
+For $A\in\mathcal F$, Schwarz gives $U(A^{\dagger}A)-A^{\dagger}A\ge0$. Its $\omega$ expectation is zero by invariance; faithfulness makes the difference zero. The same holds for $AA^{\dagger}$. The multiplicative-domain identities follow, for example by applying Schwarz to $A+zX$ and varying complex $z$ after the constant defect vanishes. They give $U(AX)=AU(X)$ and $U(XA)=U(X)A$. Products and adjoints of fixed operators are fixed; hence $\mathcal F$ is a unital star algebra.
+
+The Cesàro averages of $U$ converge to an $\omega$-preserving conditional expectation $\mathbb E$ onto $\mathcal F$: unital complete positivity makes all powers norm bounded, excludes nontrivial Jordan blocks on the unit circle, and averages every eigenvalue other than one to zero. Multiplicative-domain identities make this projection $\mathcal F$-bimodular. Write $\mathcal F=\bigoplus_i\mathcal B(L_i')\otimes I_{M_i'}$. Bimodularity kills off-sector blocks. In a diagonal block $\mathbb E(I\otimes T)$ commutes with all $X\otimes I$, so equals $f_i(T)I$; positivity and unitality give $f_i(T)=\operatorname{Tr}(\tau_i'T)$ for a density $\tau_i'$. Multiplying on the left by matrix units determines $\mathbb E$ on every block.
+
+The dual projection therefore has range $\bigoplus_i z_i\otimes\tau_i'$. Every $\Psi$-fixed density is fixed by this dual projection, in particular $\omega$ and all $s$. Faithfulness of $\omega$ makes its left factors and $\tau_i'$ faithful. Their common product form implies $s\omega^{-1}\in\mathcal F$ and $\mathscr L(\mathcal F)=\mathcal F$. The finite generating formula gives $\mathcal A_{\min}\subseteq\mathcal F$.
+
+For any $X\in\mathcal F$ and test operator $Z$, bimodularity and invariance give $\operatorname{Tr}(U(Z)X\omega)=\operatorname{Tr}(U(ZX)\omega)=\operatorname{Tr}(ZX\omega)$. Thus $X\omega$ is fixed by $\Psi$. For each canonical block choose an orthonormal basis $(a)$ of $L_j$ and take $X_{ja}=(|a\rangle\langle a|(\omega_j^L)^{-1})\otimes I$, zero elsewhere. This lies in $\mathcal A_{\min}$, so every density $z_{ja}=|a\rangle\langle a|\otimes\tau_j=X_{ja}\omega$ is fixed.
+
+There are $\sum_j\dim L_j$ such densities with pairwise orthogonal supports. Their pairwise trace distances are two. Contractivity through $C_0$ and then $D_0$ forces $\|C_0z_{ja}-C_0z_{kb}\|_1=2$ for distinct labels. Two densities have distance two only if their supports are orthogonal: an optimal effect has expectation one on the first and zero on the second, so their supports lie in its eigenvalue-one and eigenvalue-zero spaces. Thus $K_0$ contains that many nonzero mutually orthogonal supports. This proves the lower bound; Proposition 501.3 attains it. Support restriction changes no minimum because compression onto $S$ with off-support density preparation and its inclusion are CPTP and fix the inputs. $\square$
+
+**Corollary 502.2 (finite rational/algebraic decision).** For rational or exactly specified algebraic input matrices, $d_{\min}$ and the predicate $d_{\min}\le k$ are computable by finite exact algebraic operations.
+
+Proof. Choose a rational Hermitian basis $(H_a)$ of norm at most one on $R$. The effects $(I\pm tH_a)/(2n)$, with rational $0<t<1$ and $n$ basis elements, form a positive rational informationally complete POVM. Exact support, normalization and a positive rational average give algebraic $s,\omega$. Compute the finitely many $\mathscr L^{\ell}(s\omega^{-1})$, their adjoints and multiplication-span closure; dimension never exceeds $m^2$. Solve linear commutation equations for the center. Algebraic spectral decomposition of finitely many commuting Hermitian central generators splits its minimal projections $p_j$. The complex dimension of $p_j\mathcal A_{\min}$ is $(\dim L_j)^2$, determining $d_{\min}$. All ranks, equality tests and spectral operations are exact in the algebraic number field or a finite algebraic extension. No comparison of logarithmic expressions is required; no complexity bound is asserted. $\square$
+
+## 503. Modular enlargement and unbounded exact dimension at retained qubit
+
+**Example 503.1 (replayed nontracial closure).** The finite modular step can enlarge the initial star algebra. Let
+
+$$
+T=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad H=T\otimes I_2,\quad A_0=\operatorname{diag}(1,2),\quad A_1=\begin{pmatrix}2&1\\1&2\end{pmatrix},\quad \Omega=H\operatorname{diag}(A_0,A_1)H^{\dagger},\quad \omega=\Omega/11,
+$$
+
+and $s=H\operatorname{diag}(A_0,2A_1)H^{\dagger}/19$, $s'=2\omega-s$. Both are faithful densities: $s'$ is the congruence of $\operatorname{diag}(27A_0,16A_1)/209$, and the displayed traces are one. They occur as conditional states of the faithful retained-qubit pair $\rho=(|0\rangle\langle0|\otimes s+|1\rangle\langle1|\otimes s')/2$, $\sigma=I_2\otimes\omega/2$, using the six Pauli effects $(I\pm X)/6,(I\pm Y)/6,(I\pm Z)/6$. All other conditionals equal $\omega$.
+
+Before this draft, `exact-replay.py` passed exact symbolic multiplication-and-rank closure: $\operatorname{alg}^{*}\{s\omega^{-1},s'\omega^{-1}\}$ has complex dimension four, while adding $\mathscr L^{\ell}$ for $0\le\ell<16$ gives dimension sixteen. This is a finite algebraic fixture for the construction, not a floating-point inference or a substitute for Theorem 501.2.
+
+**Proposition 503.2 (commuting global pair, arbitrary exact local dimension).** For every $m\ge2$ there is a faithful commuting joint pair with $\dim R=2$ and $d_{\min}=m$.
+
+Proof. On $E=\mathbb C^m$ take $U=\operatorname{diag}((2i+1-m)/m)_{i=0}^{m-1}$ and let $V$ be half the real path adjacency matrix. Set
+
+$$
+\sigma=I_{2m}/(2m),\qquad \rho=\bigl[I+(X_R\otimes U+Z_R\otimes V)/4\bigr]/(2m).
+$$
+
+Both $U,V$ are traceless contractions, so these are normalized, faithful, commute globally, and have retained marginals $I_2/2$ and environmental marginals $I_m/m$. Indeed the perturbation norm is at most $1/2$. The six Pauli POVM conditionals from $\rho$ include $(I\pm U/4)/m$ and $(I\pm V/4)/m$; the others and all $\sigma$ conditionals equal $I/m$. Their symmetric average is $\omega=I/m$. Consequently $\mathcal A_{\min}$ contains $U,V$. Distinct eigenvalues of $U$ give every diagonal matrix unit by polynomial interpolation; sandwiching $V$ gives $E_{i,i+1}/2$ and its adjoint. Products give all matrix units, so $\mathcal A_{\min}=\mathcal B(\mathbb C^m)$ and Theorem 502.1 proves the claim. This obstructs uniform exact joint recovery dimension even at retained qubit; it does not settle strict-score localization. $\square$
+
+## 504. Any proposed multiplicity quotient: exact Pythagoras and source stability
+
+**Theorem 504.1 (relative-order and actual-loss hypothesis).** Fix any decomposition $E=\bigoplus_jL_j\otimes M_j$ and any spectator densities $\tau_j$, with the corresponding channels $C,J$ of Proposition 501.3; canonical minimality is not assumed. Set
+
+$$
+A=JC\sigma,\quad\rho^{\#}=JC\rho,\quad\delta=D(\rho\Vert\sigma)-D(C\rho\Vert C\sigma),\quad h=D(\rho\Vert\rho^{\#}),\quad x=\|\rho-\rho^{\#}\|_1.
+$$
+
+Suppose $(1-\epsilon)A\le\sigma\le(1+\epsilon)A$ with $0\le\epsilon<1$. Then $\delta\ge0$, and with $U=\log\sigma-\log A$ on their common support,
+
+$$
+\begin{aligned}
+D(\rho\Vert A)&=D(\rho\Vert\rho^{\#})+D(C\rho\Vert C\sigma),& h&=\delta+\operatorname{Tr}\rho U,\\
+c&=\tfrac12\log\frac{1+\epsilon}{1-\epsilon},& \tfrac12x^2&\le h\le\delta+cx,\\
+x&\le x_*:=c+\sqrt{c^2+2\delta},& h&\le h_*:=\delta+cx_*.
+\end{aligned}
+$$
+
+Proof. The order hypothesis identifies $\operatorname{supp}\sigma=\operatorname{supp}A$, containing $\operatorname{supp}\rho$. Positivity implies that each diagonal block of $\rho$ is supported on the support of its $M_j$ partial trace, tensored with $M_j$; zero quadratic forms also kill all cross terms involving the complement. The support of $A$ further restricts the spectator to $\operatorname{supp}\tau_j$. Thus $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho^{\#}$, including singular blocks.
+
+On each support the difference $\log\rho^{\#}-\log A$ is $(\log(C\rho)_j-\log(C\sigma)_j)\otimes I$: the $\log\tau_j$ terms cancel. Its expectation against $\rho$ is therefore $D(C\rho\Vert C\sigma)$, proving the exact Pythagoras identity and the formula for $h$. Equivalently the second term is $D(\rho^{\#}\Vert A)$. These statements use supported expectations, without assigning finite logarithms on kernels.
+
+Data processing of $\rho^{\#},\sigma$ through $C$ gives $D(\rho^{\#}\Vert\sigma)\ge D(C\rho\Vert C\sigma)=D(\rho^{\#}\Vert A)$, hence $\operatorname{Tr}\rho^{\#}U\le0$. Operator monotonicity gives $\log(1-\epsilon)I\le U\le\log(1+\epsilon)I$. Subtract the interval center $a=\tfrac12\log(1-\epsilon^2)$: $\|U-aI\|_\infty\le c$. Since $\operatorname{Tr}(\rho-\rho^{\#})=0$, $\operatorname{Tr}\rho U\le\operatorname{Tr}(\rho-\rho^{\#})(U-aI)\le cx$. Quantum Pinsker gives $x^2/2\le h$; it follows by measuring the positive part of $\rho-\rho^{\#}$, data processing and binary Pinsker in natural logarithms. Solving the resulting quadratic proves both bounds. $\square$
+
+## 505. Weighted resolvent control of the recomputed ordinary benchmark
+
+**Lemma 505.1 (relative square-root diagonal bound).** Under Theorem 504.1, put $D_0=\sqrt\sigma-\sqrt A$ and $S_0=A^{-1/2}(\sigma-A)A^{-1/2}$. For every unit eigenvector $u$ of $A$ with eigenvalue $a>0$,
+
+$$
+\langle u,D_0^2u\rangle\le a\kappa,\qquad\kappa=\frac{\epsilon^2}{1-\epsilon}.
+$$
+
+Proof. Work on $\operatorname{supp}A$ and write $H_0=\sigma-A$, $R_t=(A+tI)^{-1}$, $D_t=(A/(A+tI))^{1/2}$, and $K_t=R_t^{1/2}H_0R_t^{1/2}=D_tS_0D_t$. Since $\|S_0\|\le\epsilon$ and $0\le D_t\le I$, $K_t^2=D_tS_0D_t^2S_0D_t\le D_tS_0^2D_t\le\epsilon^2D_t^2$. The exact identity $(I+K)^{-1}=I-K+K^2(I+K)^{-1}$ gives
+
+$$
+(\sigma+tI)^{-1}=R_t-R_tH_0R_t+R_t^{1/2}K_t^2(I+K_t)^{-1}R_t^{1/2},\qquad
+0\le R_t^{1/2}K_t^2(I+K_t)^{-1}R_t^{1/2}\le\kappa R_tAR_t.
+$$
+
+Here $I+K_t\ge(1-\epsilon)I$ and its inverse commutes with $K_t^2$, explaining the denominator. The square-root integral and scalar substitution $t=az$ give
+
+$$
+\sqrt\sigma-\sqrt A=\frac1\pi\int_0^\infty\sqrt t\,[R_t-(\sigma+tI)^{-1}]\,dt,\qquad
+\frac1\pi\int_0^\infty\frac{\sqrt t}{(a+t)^2}\,dt=\frac1{2\sqrt a}.
+$$
+
+Consequently $\langle u,\sqrt\sigma u\rangle\ge\sqrt a+\langle u,H_0u\rangle/(2\sqrt a)-\kappa\sqrt a/2$. Expanding $\langle u,D_0^2u\rangle=2a+\langle u,H_0u\rangle-2\sqrt a\langle u,\sqrt\sigma u\rangle$ cancels the linear term and proves the bound. Both roots vanish on $\ker A$. $\square$
+
+**Theorem 505.2 (likelihood-weighted amplitude bound).** Write $A=\bigoplus_j A_j\otimes\tau_j$, where $A_j$ acts on $R\otimes L_j$, and set $b=\max_j\operatorname{rank}A_j\le d\max_j\dim L_j$, $d=\dim R$. Define $Y_A=\sqrt A W\sqrt A$ and $v=b\epsilon^2/(1-\epsilon)$. Then
+
+$$
+Y_A=JY_C,\qquad \|(\sqrt\sigma-\sqrt A)\sqrt W\|_2^2\le v,\qquad \|Y-Y_A\|_1\le2\sqrt v,\qquad F_{\rm rt}(Y,Y_A)\ge(1-v/2)_+.
+$$
+
+Proof. In a product eigenbasis of $A_j,\tau_j$, Lemma 505.1 bounds every diagonal entry of the positive matrix $G=A^{-1/2}D_0^2A^{-1/2}$ by $\kappa$. A cell with fixed sector $j$ and fixed spectator eigenvector has support dimension at most $b$, so its compression of $G$ has operator norm at most its trace, at most $b\kappa$. The matrix $T=A^{1/2}WA^{1/2}$ is block diagonal in these cells; $W$ need not commute with $A_j$. Therefore
+
+$$
+\|D_0\sqrt W\|_2^2=\operatorname{Tr}(TG)\le b\kappa\operatorname{Tr}T=b\kappa,
+$$
+
+because the actual retained marginal of $A$ is $Q$, and $\operatorname{Tr}(WA)=\operatorname{Tr}(BQ)=1$. The same equality holds for $\sigma$, so $M=\sqrt\sigma\sqrt W$ and $N=\sqrt A\sqrt W$ have Hilbert–Schmidt norm one and satisfy $MM^{\dagger}=Y$, $NN^{\dagger}=Y_A$. Expanding $MM^{\dagger}-NN^{\dagger}=(M-N)M^{\dagger}+N(M-N)^{\dagger}$ and using Schatten Cauchy–Schwarz proves the trace bound. These amplitudes purify their Gram states; their real overlap is $1-\|M-N\|_2^2/2$, proving the root-fidelity bound. The block product root proves $JY_C=Y_A$ as before. No minimum eigenvalue, spectator dimension or likelihood norm enters these estimates. $\square$
+
+## 506. Strict-score budgets and one common environment-only collective decoder
+
+**Theorem 506.1 (actual score and collective simulation).** Under Theorem 504.1, with the quantities above,
+
+$$
+e_C=\|C\rho-Y_C\|_1\ge e-x_*-2\sqrt v,\qquad 0\le\Delta_C=\Delta-\delta\le\Delta.
+$$
+
+If $e^2>(6+\eta)\Delta$, $\Delta>0$, $\eta>0$, and $x_*+2\sqrt v\le(\sqrt{6+\eta}-\sqrt{6+\eta/2})\sqrt\Delta$, then $\Delta_C>0$ and $e_C^2/\Delta_C>6+\eta/2$. For every integer $N\ge1$, the same forward map $C^{\otimes N}$ and the same environment-only reverse map $J^{\otimes N}$ satisfy
+
+$$
+\begin{aligned}
+C^{\otimes N}(\rho^{\otimes N})&=(C\rho)^{\otimes N},\\
+\tfrac12\|C^{\otimes N}(Y^{\otimes N})-Y_C^{\otimes N}\|_1&\le\min\{1,\sqrt{Nv}\},\\
+\tfrac12\|J^{\otimes N}(Y_C^{\otimes N})-Y^{\otimes N}\|_1&\le\min\{1,\sqrt{Nv}\},\\
+\tfrac12\|J^{\otimes N}((C\rho)^{\otimes N})-\rho^{\otimes N}\|_1&\le\sqrt{1-e^{-Nh}}\le\min\{1,\sqrt{Nh_*}\}.
+\end{aligned}
+$$
+
+Proof. The trace-norm isometry of $J$ on block-diagonal operators identifies $e_C=\|\rho^{\#}-Y_A\|_1$; two triangle inequalities give the first bound. Marginal preservation identifies $\Delta-\Delta_C=\delta$; data processing gives both signs. The strict budget yields $e_C>\sqrt{(6+\eta/2)\Delta}$. If $\Delta_C=0$, the supported ordinary Petz equality theorem forces $C\rho=Y_C$, a contradiction. Division by the actual positive output loss proves the score claim.
+
+Root fidelity multiplies on products. Purification followed by trace contraction gives half trace distance at most $\sqrt{1-F_{\rm rt}^2}$, so Theorem 505.2 bounds the benchmark distance by $\sqrt{1-(1-v/2)_+^{2N}}\le\min\{1,\sqrt{Nv}\}$. Apply $C^{\otimes N}$ and use $CY_A=Y_C$ for the forward direction; use $JY_C=Y_A$ for the reverse direction.
+
+For completeness $F_{\rm rt}(\rho,\rho^{\#})\ge e^{-h/2}$ follows by scalar Jensen in their eigenbases: with weights $r_i|\langle i|j\rangle|^2$, $h$ is the average of $\log(r_i/q_j)$ and $\operatorname{Tr}\sqrt\rho\sqrt{\rho^{\#}}$ is the average of its negative half exponential. The latter is at least $e^{-h/2}$ and no larger than root fidelity. Product fidelity gives the source bound, using $1-e^{-Nh}\le Nh\le Nh_*$. Pulling back any collective POVM by these channels gives the same label errors for its outcome distributions. For source prior $p$, the forward risk error is at most $(1-p)\min\{1,\sqrt{Nv}\}$ and the reverse error at most this quantity plus $p\min\{1,\sqrt{Nh_*}\}$. The decoder acts as identity on every retained system throughout. $\square$
+
+**Corollary 506.2 (loss-scale regime).** Along a sequence $\Delta\downarrow0$ with fixed retained dimension and bounded maximum kept block width, $\epsilon=o(\sqrt\Delta)$ and $\delta=o(\Delta)$ imply vanishing two-direction simulation errors on every bounded $N\Delta$ window. Indeed $b=O(1)$, $c=O(\epsilon)$, $x_*=o(\sqrt\Delta)$, $v=o(\Delta)$ and $h_*=o(\Delta)$. The strict-score budget eventually holds for every fixed positive margin. The sector count, and hence $\sum_j\dim L_j$, need not be bounded by these error hypotheses.
+
+## 507. Exact qubit scale obstruction, provenance and the remaining condition
+
+**Proposition 507.1 (linear benchmark drift is necessary).** Take retained and environmental qubits, discard the entire environment with spectator $I_E/2$, and for $0<\epsilon<1$ put
+
+$$
+\sigma_\epsilon=(I+\epsilon X_R\otimes Z_E)/4,\qquad \rho=P\otimes I_E/2,\qquad P=\operatorname{diag}(3/4,1/4).
+$$
+
+Then $A=I/4$, $Q=I/2$, $W=2P\otimes I_E$, and the relative-order hypothesis attains both extremes. The recomputed quotient benchmark reattaches to $Y_A=\rho$, whereas
+
+$$
+Y-\rho=\frac\epsilon4X_R\otimes Z_E+\frac{\sqrt{1-\epsilon^2}-1}{8}Z_R\otimes I_E,\qquad
+\|Y-\rho\|_1=\sqrt{\epsilon^2+\frac{(1-\sqrt{1-\epsilon^2})^2}{4}}\ge\epsilon.
+$$
+
+Proof. Write $T=X_R\otimes Z_E$ and $\sqrt\sigma=(aI+bT)/2$, with $a=(\sqrt{1+\epsilon}+\sqrt{1-\epsilon})/2$ and $b=(\sqrt{1+\epsilon}-\sqrt{1-\epsilon})/2$. Then $a^2+b^2=1$, $a^2-b^2=\sqrt{1-\epsilon^2}$ and $ab=\epsilon/2$. Expanding the actual $\sqrt\sigma W\sqrt\sigma$, using $W=I+Z_R\otimes I_E/2$, proves the displayed difference. Its two Pauli terms anticommute and square to identity, so its four singular values equal the Euclidean norm of their coefficients, giving the exact norm. Also $\operatorname{Tr}(T(Y-\rho))=\epsilon$ directly certifies the lower bound.
+
+Since $\log\sigma=-\log4\,I+\tfrac12\log(1-\epsilon^2)I+\operatorname{arctanh}(\epsilon)T$ and $\operatorname{Tr}(\rho T)=0$, cancellation of $D(P\Vert I/2)$ gives $\delta=\Delta=-\tfrac12\log(1-\epsilon^2)>0$, while $\Delta_C=0$. Thus linear $O(\epsilon)$ benchmark drift cannot generally be improved to $o(\epsilon)$. This example lies at $\epsilon=\Theta(\sqrt\Delta)$ and loses all entropy excess, outside Corollary 506.2; it supplies no strict above-six seed. $\square$
+
+The mathematical owner source is `petz-multiplicity-quotient-20261206/exact-and-stability.txt`; its finite algebraic modular construction and elementary fixed-algebra/orthogonal-encoding argument supply §§501–502. The local publication implementation expands its proof steps, collective bounds and exact qubit formula. `exact-replay.py` passed before drafting: nontracial closure dimensions four and sixteen, full conditional algebras for environmental dimensions two, three and four, and the exact qubit benchmark witness at $\epsilon=3/5$. Finite examples check algebraic fixtures, not the general theorems or asymptotic quantifiers.
+
+Koashi and Imoto's decomposition of a sufficient quantum experiment supplies the structural precedent. The present proof computes the modular algebra of the conditional family and derives the environmental lower bound for arbitrary exact encoders. GPT Pro independently checked the bounded generator, arbitrary-decoder lower bound, singular-support entropy identity, weighted resolvent constant and collective simulation in broker task `595d4b7d-89cb-4706-a967-c3ab5bcf9743`. A separate Codex CLI derivation obtains the same amplitude bound by a Sylvester equation and eigenbasis pinching and verifies 106 checks on supported physical fixtures. [Koashi and Imoto, arXiv:quant-ph/0101144v2](https://arxiv.org/abs/quant-ph/0101144v2)
+
+The general strict-excess problem still requires a uniform construction of suitable quotients for arbitrary sources. Theorem 506.1 gives the finite-margin conditions on the actual relative-order error and lost entropy. Corollary 506.2 gives the small-loss regime. Lean verification and Blueprint coverage are outstanding.
+
+## 追加锚（本行以下为增补区）

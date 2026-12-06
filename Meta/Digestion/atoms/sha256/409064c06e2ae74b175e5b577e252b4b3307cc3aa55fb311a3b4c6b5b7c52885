@@ -1,0 +1,22 @@
+**Theorem 501.2 (finite modular construction).** Define $\mathscr L(X)=\omega X\omega^{-1}$ and the unital complex star algebra
+
+$$
+\mathcal A_{\min}=\operatorname{alg}^{*}\{\mathscr L^{\ell}(s\omega^{-1}):s\in\mathcal S,\ 0\le\ell<m^2\}.
+$$
+
+There is an orthogonal decomposition $S=\bigoplus_j L_j\otimes M_j$ in which $\mathcal A_{\min}=\bigoplus_j\mathcal B(L_j)\otimes I_{M_j}$ and
+
+$$
+\omega=\bigoplus_j\omega_j^L\otimes\tau_j,\qquad s=\bigoplus_j s_j^L\otimes\tau_j\quad(s\in\mathcal S),\qquad Z=\bigoplus_j Z_j^{RL}\otimes\tau_j\quad(Z=\rho,\sigma).
+$$
+
+Here each $\tau_j$ is a fixed faithful density and the left factors are positive, possibly unnormalized.
+
+Proof. Partial-trace cyclicity replaces $M_a$ by a sandwich with $\sqrt{M_a}$, proving $t_{Z,a}\ge0$. A dual tomography family $(G_a)$ satisfies $Z=\sum_aG_a\otimes t_{Z,a}$. Thus a linear environment map fixes both joint states exactly if and only if it fixes every member of $\mathcal S$. Also $\sum_a t_{Z,a}=Z_E$, so the indicated support is exactly the joint environmental support.
+
+On the $m^2$-dimensional operator space, Cayley–Hamilton with nonzero constant term makes the span of the displayed generators invariant under both $\mathscr L$ and $\mathscr L^{-1}$. Multiplicativity and $\mathscr L(X^{\dagger})=(\mathscr L^{-1}X)^{\dagger}$ extend both invariances to $\mathcal A_{\min}$. In an eigenbasis of $\omega$, $\mathscr L$ is diagonal with positive eigenvalues. Interpolation on this finite spectrum expresses $\mathscr L^{it}$ as a polynomial in $\mathscr L$. Consequently $\omega^{it}\mathcal A_{\min}\omega^{-it}=\mathcal A_{\min}$ for all real $t$.
+
+The structure theorem for finite-dimensional star algebras gives the stated $L_j,M_j$ decomposition. Modular conjugation fixes each minimal central projection: its continuous orbit lies in a finite set. Thus $H=\log\omega$ is block diagonal and $[H_j,X\otimes I]$ belongs to $\mathcal B(L_j)\otimes I$. Set $H_j^L=\operatorname{Tr}_{M_j}H_j/\dim M_j$. Taking this normalized partial trace shows $[H_j,X\otimes I]=[H_j^L,X]\otimes I$. The remainder commutes with all $X\otimes I$, hence $H_j=H_j^L\otimes I+I\otimes H_j^M$. Exponentiation and normalization give the product expression for $\omega$.
+
+Since $s\omega^{-1}\in\mathcal A_{\min}$, multiplying by $\omega$ gives the same spectator $\tau_j$ in every $s$. Positivity of each left factor follows by testing product vectors against faithful $\tau_j$. Tomography then yields the claimed expression for each full joint input, with positive left factors obtained by partial trace. $\square$
+

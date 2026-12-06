@@ -1,0 +1,14 @@
+**Proposition 501.3 (attaining channels and ordinary benchmark).** Put $K=\bigoplus_j L_j$ and define environment-only CPTP maps
+
+$$
+C(X)=\bigoplus_j\operatorname{Tr}_{M_j}(\Pi_jX\Pi_j),\qquad J(T)=\bigoplus_j(\pi_jT\pi_j)\otimes\tau_j.
+$$
+
+Extend $C$ off $S$ by preparing any density on $K$ with the discarded trace. All subsequent channel symbols include the identity on $R$ when applied to joint operators. The composition $CJ$ is sector pinching on $K$, hence the identity on its block-diagonal range. These maps preserve every retained marginal, recover both joint inputs, and satisfy
+
+$$
+J(Y_C)=Y,\quad Y_C=\sqrt{C\sigma}(B\otimes I_K)\sqrt{C\sigma},\quad e_C=e,\quad\Delta_C=\Delta.
+$$
+
+Proof. Sector pinching, partial trace and fixed-density insertion are CPTP, as is the stated support extension. Trace preservation gives $\operatorname{Tr}_K(CZ)=\operatorname{Tr}_EZ$ for every joint operator; the same statement holds for $J$. In each block $\sqrt{\sigma_j^{RL}\otimes\tau_j}=\sqrt{\sigma_j^{RL}}\otimes\sqrt{\tau_j}$ and $W$ acts trivially on $M_j$, proving the benchmark identity with the actual $P,Q$. On block-diagonal $T$, $\|JT\|_1=\sum_j\|T_j\|_1\operatorname{Tr}\tau_j=\|T\|_1$. Direct-sum logarithms cancel the spectator terms, giving $D(JX\Vert JZ)=D(X\Vert Z)$ for supported block-diagonal densities. Equivalently two-direction data processing proves entropy equality. Product channels therefore simulate both $\{\rho,\sigma\}$ and $\{\rho,Y\}$ exactly at every copy number, including arbitrary collective POVMs and all priors. $\square$
+

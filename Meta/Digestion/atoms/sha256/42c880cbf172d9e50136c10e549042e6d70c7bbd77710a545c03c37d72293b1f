@@ -1,0 +1,14 @@
+**Theorem 505.2 (likelihood-weighted amplitude bound).** Write $A=\bigoplus_j A_j\otimes\tau_j$, where $A_j$ acts on $R\otimes L_j$, and set $b=\max_j\operatorname{rank}A_j\le d\max_j\dim L_j$, $d=\dim R$. Define $Y_A=\sqrt A W\sqrt A$ and $v=b\epsilon^2/(1-\epsilon)$. Then
+
+$$
+Y_A=JY_C,\qquad \|(\sqrt\sigma-\sqrt A)\sqrt W\|_2^2\le v,\qquad \|Y-Y_A\|_1\le2\sqrt v,\qquad F_{\rm rt}(Y,Y_A)\ge(1-v/2)_+.
+$$
+
+Proof. In a product eigenbasis of $A_j,\tau_j$, Lemma 505.1 bounds every diagonal entry of the positive matrix $G=A^{-1/2}D_0^2A^{-1/2}$ by $\kappa$. A cell with fixed sector $j$ and fixed spectator eigenvector has support dimension at most $b$, so its compression of $G$ has operator norm at most its trace, at most $b\kappa$. The matrix $T=A^{1/2}WA^{1/2}$ is block diagonal in these cells; $W$ need not commute with $A_j$. Therefore
+
+$$
+\|D_0\sqrt W\|_2^2=\operatorname{Tr}(TG)\le b\kappa\operatorname{Tr}T=b\kappa,
+$$
+
+because the actual retained marginal of $A$ is $Q$, and $\operatorname{Tr}(WA)=\operatorname{Tr}(BQ)=1$. The same equality holds for $\sigma$, so $M=\sqrt\sigma\sqrt W$ and $N=\sqrt A\sqrt W$ have Hilbert–Schmidt norm one and satisfy $MM^{\dagger}=Y$, $NN^{\dagger}=Y_A$. Expanding $MM^{\dagger}-NN^{\dagger}=(M-N)M^{\dagger}+N(M-N)^{\dagger}$ and using Schatten Cauchy–Schwarz proves the trace bound. These amplitudes purify their Gram states; their real overlap is $1-\|M-N\|_2^2/2$, proving the root-fidelity bound. The block product root proves $JY_C=Y_A$ as before. No minimum eigenvalue, spectator dimension or likelihood norm enters these estimates. $\square$
+

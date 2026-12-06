@@ -1,0 +1,2 @@
+**Corollary 506.2 (loss-scale regime).** Along a sequence $\Delta\downarrow0$ with fixed retained dimension and bounded maximum kept block width, $\epsilon=o(\sqrt\Delta)$ and $\delta=o(\Delta)$ imply vanishing two-direction simulation errors on every bounded $N\Delta$ window. Indeed $b=O(1)$, $c=O(\epsilon)$, $x_*=o(\sqrt\Delta)$, $v=o(\Delta)$ and $h_*=o(\Delta)$. The strict-score budget eventually holds for every fixed positive margin. The sector count, and hence $\sum_j\dim L_j$, need not be bounded by these error hypotheses.
+

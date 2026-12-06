@@ -1,0 +1,22 @@
+**Lemma 505.1 (relative square-root diagonal bound).** Under Theorem 504.1, put $D_0=\sqrt\sigma-\sqrt A$ and $S_0=A^{-1/2}(\sigma-A)A^{-1/2}$. For every unit eigenvector $u$ of $A$ with eigenvalue $a>0$,
+
+$$
+\langle u,D_0^2u\rangle\le a\kappa,\qquad\kappa=\frac{\epsilon^2}{1-\epsilon}.
+$$
+
+Proof. Work on $\operatorname{supp}A$ and write $H_0=\sigma-A$, $R_t=(A+tI)^{-1}$, $D_t=(A/(A+tI))^{1/2}$, and $K_t=R_t^{1/2}H_0R_t^{1/2}=D_tS_0D_t$. Since $\|S_0\|\le\epsilon$ and $0\le D_t\le I$, $K_t^2=D_tS_0D_t^2S_0D_t\le D_tS_0^2D_t\le\epsilon^2D_t^2$. The exact identity $(I+K)^{-1}=I-K+K^2(I+K)^{-1}$ gives
+
+$$
+(\sigma+tI)^{-1}=R_t-R_tH_0R_t+R_t^{1/2}K_t^2(I+K_t)^{-1}R_t^{1/2},\qquad
+0\le R_t^{1/2}K_t^2(I+K_t)^{-1}R_t^{1/2}\le\kappa R_tAR_t.
+$$
+
+Here $I+K_t\ge(1-\epsilon)I$ and its inverse commutes with $K_t^2$, explaining the denominator. The square-root integral and scalar substitution $t=az$ give
+
+$$
+\sqrt\sigma-\sqrt A=\frac1\pi\int_0^\infty\sqrt t\,[R_t-(\sigma+tI)^{-1}]\,dt,\qquad
+\frac1\pi\int_0^\infty\frac{\sqrt t}{(a+t)^2}\,dt=\frac1{2\sqrt a}.
+$$
+
+Consequently $\langle u,\sqrt\sigma u\rangle\ge\sqrt a+\langle u,H_0u\rangle/(2\sqrt a)-\kappa\sqrt a/2$. Expanding $\langle u,D_0^2u\rangle=2a+\langle u,H_0u\rangle-2\sqrt a\langle u,\sqrt\sigma u\rangle$ cancels the linear term and proves the bound. Both roots vanish on $\ker A$. $\square$
+
