@@ -1,0 +1,99 @@
+## 583. Appendix · The moving-coherence Schur edge at unrestricted positive pivots
+
+This appendix continues §§574–582 at the exact Theory revision
+ce715f744f469326e01f7426e0b5ab824f28a81f, with main-repository context
+b7e2e8f22ff7b502289e8498361ce77b7ff98afd. It closes the moving-$k$
+Schur edge left open in §582, including both escaping-pivot limits.
+It independently audits the supplied crossdomain-dec06-round5/petz-schur/proof.txt;
+source attribution and acceptance scope are recorded in §590.
+Logarithms are natural and trace norms are unhalved.
+
+Retain exactly the physical family (574.1)–(574.5), including
+$C=D=\operatorname{diag}(-1,1)$, $W=kD$, $U=uD$, $V=vD$ and
+$Z=0$. Fix real $u,v$, and suppose
+
+$$
+\begin{gathered}
+a,t,k\longrightarrow0,\quad 0<a\le\tfrac12,\quad 0<t,k<1,\quad
+0<r<1,\quad r\longrightarrow1,\\
+b=1-a,\quad p=t^2,\quad s=\sqrt{1-p},\quad e=ar,\quad
+\tau=(te)^{12},\quad B=1-r,\quad \ell=B/\tau,\\
+c=kt,\quad \xi=c^2,\quad z=\xi r^2/B,\quad
+A=1-tu r,\quad V=1-tv r,\quad
+F_0=A-z>0,\quad F_0\longrightarrow0.
+\tag{583.1}
+\end{gathered}
+$$
+
+Here $z\to1$ is equivalent to $F_0\to0$. There is no rate
+restriction on $F_0$, no compactness restriction on $\ell>0$, and
+no relation between the rates of $a,t$. Write
+
+$$
+d=(1-\tau)\ell,\quad L=\log(1/F_0),\quad
+j=\log_+(1/d),\quad H=L+j,\quad
+D_0=s^2 t r|v-u|.
+\tag{583.2}
+$$
+
+For precision, the matrices being evaluated are
+
+$$
+\begin{gathered}
+(a_0,a_1)=(a,b),\qquad (x_0,x_1)=(-r,ar/b),\\
+B_x=1+x,\quad A_u(x)=1+tux,\quad A_v(x)=1+tvx,\\
+P_c=\begin{pmatrix}p&cs\\cs&s^2\end{pmatrix},
+\quad Q=\operatorname{diag}(1-\tau,\tau),\\
+X_c(x)=\begin{pmatrix}
+pB_x+\xi(A_v(x)-B_x)&csA_v(x)\\
+csA_v(x)&s^2A_v(x)
+\end{pmatrix},\\
+M_c(x)=\begin{pmatrix}B_x&cx\\cx&A_u(x)\end{pmatrix},\quad
+S_c(x)=\sqrt Q M_c(x)\sqrt Q,\quad
+K_c(x)=\sqrt{S_c(x)}Q^{-1/2},\\
+\rho=\bigoplus_j a_jX_c(x_j),\quad
+\sigma=\bigoplus_j a_jS_c(x_j),\quad
+Y=\bigoplus_j a_jK_c(x_j)P_cK_c(x_j)^*,\\
+N=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P_c\Vert Q).
+\tag{583.3}
+\end{gathered}
+$$
+
+All blocks are faithful eventually: the only nonautomatic reference
+condition is precisely $F_0>0$. The identities (574.3)–(574.4) apply
+unchanged. In particular,
+$\sum a_jX_c(x_j)=P_c$, $\sum a_jS_c(x_j)=Q$,
+$K_c^*K_c=M_c$, $\sum a_jM_c(x_j)=I$ and
+$\operatorname{Tr}Y=1$. With $A_E=\operatorname{diag}(a,b)$ the
+actual environmental marginals are still
+
+$$
+\rho_E=A_E+te(1-(1-k^2)p)vD+(1-k^2)peD,\qquad
+\sigma_E=A_E+(1-\tau)eD+\tau te uD.
+\tag{583.4}
+$$
+
+Thus no physical marginal is replaced by a limiting model.
+
+Let $\Pi_L$ be the low spectral projection of the exact scaled rare
+reference
+
+$$
+T=S_c(-r)/\tau=
+\begin{pmatrix}d&-\sqrt{dz}\\-\sqrt{dz}&A\end{pmatrix},
+\qquad w=\operatorname{Tr}(X_c(-r)\Pi_L).
+\tag{583.5}
+$$
+
+This $w$ is the actual source spectral weight, not merely the
+second-coordinate weight of $\Pi_L$. Define the commuting chemical
+baseline using the same $a,t,r,\tau,u,v$ at $c=0$:
+
+$$
+\Delta_{\rm cl}=s^2\sum_j a_j A_v(x_j)
+                  \log\frac{A_v(x_j)}{A_u(x_j)},\qquad
+N_{\rm cl}=2aD_0.
+\tag{583.6}
+$$
+

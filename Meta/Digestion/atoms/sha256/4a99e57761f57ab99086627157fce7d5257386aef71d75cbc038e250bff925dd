@@ -1,0 +1,53 @@
+## 588. Rare ordinary norm without an absolute small-pivot error
+
+Put $U_T=\sqrt T$. The positive two-dimensional root identity gives
+
+$$
+\begin{gathered}
+K_c(-r)=U_T\operatorname{diag}
+       \bigl(\sqrt{\tau/(1-\tau)},1\bigr),\\
+|(U_T)_{01}|^2=\frac{dz}{d+A+2\sqrt{dF_0}}
+            =\frac d{1+d}(1+o(1))=w(1+o(1)),\\
+\|U_Te_1\|^2=A.
+\tag{588.1}
+\end{gathered}
+$$
+
+The relative error is uniform in $d$, since
+$2\sqrt{dF_0}/(d+A)=O(\sqrt{F_0})$.
+Write the columns of $K_c(-r)$ as $f_0,f_1$.
+Exactly $\|f_0\|^2=B$, $f_1=U_Te_1$ and
+$\|f_1\|^2=A$. The $f_0f_0^*$ term in $K_cP_cK_c^*$
+has norm $pB$, and the cross term has norm at most
+$2cs\sqrt{BA}=O(B)$. Also
+
+$$
+\|X_c(-r)-s^2Ve_1e_1^*\|_1\le C(c+pB).
+\tag{588.2}
+$$
+
+All these errors are $o(\sqrt w)$:
+$c/\sqrt w\le C\sqrt{\tau+B}\to0$ and
+$pB/\sqrt w\to0$.
+The remaining matrix $Ve_1e_1^*-f_1f_1^*$ has trace $V-A$
+and determinant $-V|(U_T)_{01}|^2<0$, so its trace norm is
+exactly
+
+$$
+\sqrt{(V-A)^2+4V|(U_T)_{01}|^2}.
+\tag{588.3}
+$$
+
+Multiplying by $s^2$, applying (588.1) and recalling
+$D_0=s^2|V-A|$ proves
+
+$$
+\|E_c(-r)\|_1
+ =\sqrt{D_0^2+4w}+o(D_0+\sqrt w).
+\tag{588.4}
+$$
+
+Together with (587.3) this proves the norm expansion in (583.7).
+No absolute error independent of $w$ has been divided by a
+vanishing rare weight.
+

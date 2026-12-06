@@ -1,0 +1,32 @@
+**Theorem 583.1 (uniform Schur-edge expansion).** Along every path
+(583.1), with constants depending only on fixed $u,v$,
+
+$$
+\begin{aligned}
+\Delta&=\Delta_{\rm cl}
+ +a\{wL+(w-pB)j+O(w)\},\\
+w&=\frac{d}{1+d}(1+o(1)),\qquad \frac{pB}{w}=o(1),\\
+N&=a\{\sqrt{D_0^2+4w}+D_0\}
+          +o\bigl(a(D_0+\sqrt w)\bigr).
+\tag{583.7}
+\end{aligned}
+$$
+
+The $O(w)$ constant is independent of $d,F_0$. In particular the
+coefficient of the potentially arbitrarily large $L$ is the exact
+$w$. Equivalently,
+
+$$
+\begin{gathered}
+\Delta=\Delta_{\rm cl}+awH(1+o(1)),\\
+\Delta_{\rm cl}=\tfrac a2D_0^2(1+o(1))\quad(u\ne v),
+\qquad \Delta_{\rm cl}=0\quad(u=v),\\
+\Delta>0,\qquad 0<\frac{N^2}{\Delta}\le(8+o(1))a\longrightarrow0.
+\tag{583.8}
+\end{gathered}
+$$
+
+All little-$o$ statements hold along arbitrary allowed joint
+limits, including nonconvergent $\ell$. The constant eight is
+attained asymptotically in this physical family when $u\ne v$.
+

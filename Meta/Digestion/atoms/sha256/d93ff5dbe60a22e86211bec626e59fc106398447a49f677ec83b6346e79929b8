@@ -1,0 +1,65 @@
+## 587. Common flag estimates relative to the rare weight
+
+On $|x|\le1/2$, the unscaled diagonal pivots have fixed floors.
+The high reference eigenvalue is
+$(1-\tau)B_x+O(\tau\xi x^2)$; the low one divided by $\tau$
+is $A_u(x)+O(\xi x^2)$, by the determinant; and its eigenline
+angle is $O(\sqrt\tau c|x|)$. Spectral interpolation of the
+logarithm gives
+
+$$
+\begin{aligned}
+|(J_x)_{00}|&\le C\tau\xi x^2(1+|\log\tau|),\\
+|(J_x)_{11}|&\le C\xi x^2+C\tau\xi x^2(1+|\log\tau|),\\
+|(J_x)_{01}|&\le C\sqrt\tau c|x|(1+|\log\tau|).
+\tag{587.1}
+\end{aligned}
+$$
+
+In the second line the low-eigenvalue logarithm changes by
+$O(\xi x^2)$; a factor $|\log\tau|$ occurs only with the
+small eigenline rotation. This distinction avoids a spurious
+large unweighted logarithm.
+
+Multiply by $X_{00}=O(p)$, $X_{11}=O(1)$,
+$X_{01}=O(c)$ and use (585.3) and
+$|(A_v(x)-B_x)\log B_x|\le Cx^2$. Since
+$\sqrt\tau(1+|\log\tau|)$ is bounded, (585.1) gives
+
+$$
+|G(x)|\le C\xi|x|(1+|\log p|),\qquad
+|bG(ar/b)|\le Ca\xi(1+|\log p|)=o(aw).
+\tag{587.2}
+$$
+
+The final step uses $\xi/w\le C(\tau+B)$,
+$B=o(p)$ and $\tau|\log p|\to0$.
+Thus the common error is relative to the possibly arbitrarily
+small $w$. An absolute $O(\sqrt\tau)$ estimate would not
+justify division by $w$ when $d\to0$.
+
+For the norm, let $E_c=X_c-K_cP_cK_c^*$. The exact root formula
+(580.3) has denominator uniformly bounded below on this compact
+interval. Its diagonal differences from $K_{\rm cl}$ are
+$O(\xi x^2)$, with $x$ derivatives $O(\xi|x|)$;
+its off-diagonal entries and their derivatives are respectively
+$O(c|x|)$ and $O(c)$, uniformly in $\tau$. The same entrywise
+calculation gives
+$\|\partial_x(E_c-E_{\rm cl})\|_1\le Cc$.
+Both residuals vanish at $x=0$, including when $u\ne v$.
+Integration and norm Lipschitz continuity therefore give
+
+$$
+\begin{gathered}
+\|E_c(x)-E_{\rm cl}(x)\|_1\le Cc|x|,\\
+b\|E_c(ar/b)\|_1=aD_0+O(ac)
+                     =aD_0+o(a\sqrt w).
+\tag{587.3}
+\end{gathered}
+$$
+
+Here $E_{\rm cl}(x)=\operatorname{diag}(0,s^2t(v-u)x)$, and
+$c/\sqrt w\le C\sqrt{\tau+B}\to0$.
+Equations (586.7) and (587.2) already prove the loss expansion
+in (583.7).
+

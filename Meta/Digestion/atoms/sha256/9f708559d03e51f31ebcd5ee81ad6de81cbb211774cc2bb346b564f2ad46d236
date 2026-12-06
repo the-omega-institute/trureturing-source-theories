@@ -1,0 +1,59 @@
+## 590. Independent audit, provenance and acceptance scope
+
+The audited source is crossdomain-dec06-round5/petz-schur/proof.txt,
+SHA-256 e1b7cb8ea197b5cf7e0a1578f1443c5be48502809a9384c26e0b0be19f053402,
+relative to the research workspace crossdomain-open-anchor-01a1da1d.
+Its comparable-pivot predecessor is
+wu-warm-coherence-20261206/round4/petz-comparable-pivot-schur-edge.txt,
+SHA-256 3d62beb4308defeba478b037d6f20303c3e9d5ab7085a218be4e77573a7cc47c;
+the companion positive-pivot crossover note has SHA-256
+d8dbd3f20b03f6bfcfbc5c1dd991a2c12762f89375e0e3c4ffc96ec483a24b3a.
+The supplied proof is the source of the unrestricted-pivot extension,
+the additional logarithm, the chemical-baseline comparison and both
+example paths. This append independently checked their algebra and
+uniform errors, and provides their complete analytic justification
+in the continuation's notation. It confirms the source conclusions
+under exactly (583.1).
+
+At the exact main pin stated in §583, repository-first inspection
+read PetzPhysicalQubitRoot.lean, PetzPhysicalFirstVariation.lean,
+PetzTwoFlagContraction.lean and PetzQubitBoundaryEstimates.lean in
+D5/S3/Quantum/Recovery. The positive two-dimensional root identity
+underlying normalizedRoot_formula and the physical_firstVariation
+declaration provide existing related machinery; the inspected
+declarations do not state Theorem 583.1. The physical family,
+marginal identities, finite-reference loss and chemical subtraction
+are reused from Theory §§558–559 and §§574–582. All source claims
+refer to the specified exact revision blobs, independently of later
+shared-checkout HEADs. This is not an exhaustive library or external
+literature priority claim.
+
+Fresh independent direct arithmetic checked 26 actual physical
+two-by-two cases: 18 cases across small, comparable and large pivots
+with three unequal rate pairs for $a,t$ and equal or unequal
+$u,v$; two cases with opposite orderings of the pivot and Schur
+logarithms; three points on (589.5); and three on the exact
+exponential path (589.7). Precision ranged from 420 to 2005 decimal
+digits. Checks included both retained and environmental marginals,
+determinants, $K_c^*K_c=M_c$, $\operatorname{Tr}Y=1$, the true
+relative-entropy difference, the unequal-$u,v$ subtraction,
+the actual eigenweight, the exact rare logarithm identity and the
+rank-one residual norm formula. The largest checked normalized
+identity error was below $4.1\times10^{-203}$. The native
+diagnostic command exited with code zero; its actual terminal log
+and structured result accompany the append package.
+
+These finite diagnostics support the algebra and sampled behavior;
+the unrestricted limits and asymptotic attainment rely on
+§§584–589, not sampling. This is an ordinary analytic proof, without
+a Lean, kernel or official-acceptance claim. The package was
+prepared read-only against both repositories, without a build,
+Git mutation, worktree creation or publication.
+
+The result closes the full Schur edge (583.1), including its
+escaping-pivot limits. It does not close $z\to0$ with arbitrary
+unequal $u,v$, other moving-$k$ regimes away from this edge,
+noncommuting environmental directions, $Z\ne0$, other reference
+schedules, finite-point optimal constants, or unrestricted $C(2)$.
+Earlier source-family attribution remains in force.
+

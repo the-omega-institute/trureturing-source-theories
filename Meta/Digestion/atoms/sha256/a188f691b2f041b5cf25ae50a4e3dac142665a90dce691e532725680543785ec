@@ -1,0 +1,52 @@
+## 584. Uniform spectrum and the actual rare eigenweight
+
+Since $\xi=k^2p=o(p)$ and $z\to1$, one has $\xi\sim B=o(p)$.
+Let $h>l>0$ be the eigenvalues of $T$. Exactly,
+
+$$
+h+l=d+A,\qquad hl=dF_0,\qquad l=dF_0/h,\qquad
+\Pi_L=(hI-T)/(h-l).
+\tag{584.1}
+$$
+
+The bounds $h\ge\max(d,A)$, $A=1+O(t)$ imply
+$l/d=O(F_0)$, $l/(d+A)=O(F_0)$ and
+$h-l\asymp d+A$, uniformly for all $d>0$. Consequently
+
+$$
+\theta:=(\Pi_L)_{11}
+ =\frac{d-l}{d+A-2l}
+ =\frac d{d+A}(1+O(F_0)),\qquad
+(\Pi_L)_{01}=\frac{\sqrt{dz}}{h-l}>0.
+\tag{584.2}
+$$
+
+Put $\alpha=(X_c(-r))_{00}=pB+\xi(V-B)$,
+$\gamma=(X_c(-r))_{11}=s^2V$, and
+$\eta=(X_c(-r))_{01}=csV$. Then
+$\alpha=O(B)$, $\eta=O(\sqrt B)>0$ and
+$\gamma=1+O(t+p)$, while
+
+$$
+\begin{gathered}
+w=\alpha(1-\theta)+\gamma\theta+2\eta(\Pi_L)_{01},\\
+\frac{\alpha}{\theta}\le C(\tau+B),\qquad
+\frac{\eta(\Pi_L)_{01}}{\theta}\le C\sqrt\tau.
+\tag{584.3}
+\end{gathered}
+$$
+
+For example $B/d=\tau/(1-\tau)$, so the first estimate follows
+by dividing $O(B)$ by $d/(d+A)$; the second follows by dividing
+$O(\sqrt B\sqrt d/(d+A))$ by the same quantity. Thus
+
+$$
+w=\frac d{1+d}
+ \{1+O(t+p+F_0+B+\sqrt\tau)\},\qquad
+\frac{\alpha}{w}+\frac{\xi}{w}\le C(\tau+B).
+\tag{584.4}
+$$
+
+This proves the weight assertions in (583.7). It does not replace
+$w$ in the additive term $wL$ by an asymptotic surrogate.
+
