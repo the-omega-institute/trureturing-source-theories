@@ -1,0 +1,4 @@
+## 77. The actual rotation gives a truncated binomial polynomial problem
+
+Keep the physical cut angles $\phi_j$ and spin block $\operatorname{Sym}^d(\mathbb C^2)$ of §§73–75. Put $\delta=\phi_2-\phi_1$, $p=\sin^2\delta$, and $w_r=\binom dr p^r(1-p)^{d-r}$ for $0\le r\le d$. The formula below holds whenever $0<|\delta|<\pi/2$. Choose positive cutoff lengths $a,b$ with $a+b\le d+1$. Let $P_1,P_2$ project onto levels $0,\ldots,a-1$ and $0,\ldots,b-1$ in the respective actual recovered bases. The cutoff lengths can be taken from Lemma 74.1 whenever both are positive and their sum fits in the block.
+

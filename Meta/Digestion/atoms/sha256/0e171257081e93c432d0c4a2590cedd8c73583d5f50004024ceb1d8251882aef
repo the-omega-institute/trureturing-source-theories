@@ -1,0 +1,30 @@
+**Theorem 78.1 (Exponential lower bound at the physical angles).** Suppose that $n=\sqrt m$, $d/n^2\to\Delta>0$, $np\to v^2>0$, and $a,b=O(n)$. Along these sequences $\gamma\ge e^{-Cn}$ for some finite $C$ and all sufficiently large $n$. This bound is uniform when $d/n^2$ and $np$ stay in positive compact intervals and $a/n,b/n$ are bounded. If in addition $a/n\to\ell_1>0,\ b/n\to\ell_2>0$, and some real angle $A$ satisfies
+$$
+ \Delta(A-B_j)^2<\ell_j\qquad(j=1,2),
+\tag{78.1}
+$$
+then $\gamma\le e^{-c_0 n+o(n)}$ for some $c_0>0$. Here $B_j$ are the actual limiting recovered angles of §58. Thus the scale $n$ is necessary on both sides in this coherent-overlap region.
+
+For the lower bound, interpolate $f$ from the $b$ consecutive nodes $a,\ldots,a+b-1$. At any integer $r<a$ let $h=a-r$. The coefficient of $f(a+j)$ at $r$, up to sign, is
+$$
+ |L_j(r)|=\binom{h+j-1}{j}\binom{h+b-1}{b-1-j}.
+\tag{78.2}
+$$
+Indeed the factors before and after $a+j$ in the interpolation product give the two rising factorials. All coefficients are at most $2^{2(a+b)}$. Uniformly for $0\le r\le a+b$, the binomial weight obeys
+$$
+ n^{-1}\log w_r=-I_{\mu_n}(r/n)+O(\log(n)/n),\qquad
+ \mu_n=dp/n,\qquad I_\mu(x)=x\log(x/\mu)-x+\mu
+\tag{78.3}
+$$
+with $I_\mu(0)=\mu$. To check this, write $\log\binom dr=r\log d-\log(r!)+\sum_{j<r}\log(1-j/d)$. The last sum is $O(1)$ and $(d-r)\log(1-p)=-dp+O(1)$, uniformly in the indicated range. Stirling's estimate with logarithmic error gives (78.3) including $r=0$.
+
+Cauchy–Schwarz in the weighted interpolant gives $K_J(r,r)\le\sum_{j<b}|L_j(r)|^2/w_{a+j}$. These bounds and $\sum_rw_r=1$ give $V_a\le e^{Cn}$ after increasing $C$. Now use (77.2).
+
+For the upper bound let $z$ be the unit coherent spin vector at the finite angle $A/\sqrt n$ in the same angular chart. The squared norm of $(I-P_j)z$ is the discarded tail of a binomial law with $d$ trials and parameter $p_j=\sin^2(A/\sqrt n-\phi_j)$. Its mean divided by $n$ converges to $\Delta(A-B_j)^2$. Choose a fixed small $u_j>0$ so that
+$$
+ E_j=u_j\ell_j-\Delta(A-B_j)^2(e^{u_j}-1)>0.
+$$
+The binomial exponential moment bounds the squared tail by $e^{-nE_j+o(n)}$. Let $z_2=P_2z/\|P_2z\|$. Its distance to $\operatorname{ran}(P_1)$ is at most the sum of $\|(I-P_1)z\|$ and $\|z-z_2\|$, the latter bounded by twice $\|(I-P_2)z\|$. Since $\gamma$ is the minimum squared distance for unit vectors in $\operatorname{ran}(P_2)$, this proves the upper bound with $c_0=\min_j E_j$.
+
+The estimates also control the actual positive weights of Lemma 74.1. Let $D$ be their diagonal square roots and $G=D G_0D$, where $G_0$ is the unweighted column Gram matrix. Its minimum eigenvalue is $1-\|P_1P_2\|=\gamma/(1+\|P_1P_2\|)$ by the singular values of the cross overlap. Retained weights exceed $n^{-8}$, so $\lambda_{\min}(G)\ge n^{-8}\gamma/2$. This holds without a lower bound on the smallest discarded alternative eigenvalue.
+

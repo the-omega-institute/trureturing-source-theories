@@ -1,0 +1,10 @@
+**Proposition 79.1 (Probe as a determinant ratio).** For the actual retained column matrix $U$ of Lemma 74.1 and unit probe $\psi$, sample subsets $S$ of those columns with mass $\det(G_{S,S})/\det(I+G)$, using the empty determinant one. Let $\Pi_S$ be the orthogonal projection onto the selected span. Then
+$$
+ \langle\psi,(I+UU^*)^{-1}\psi\rangle
+ =\mathbb E_S\|(I-\Pi_S)\psi\|^2.
+\tag{79.1}
+$$
+In particular the expectation of $\|\Pi_S\psi\|^2$ gives its contribution to the Gram form in §74. At the common threshold $\tau_B$ of §75 the actual columns and their weights depend only on the common block and the alternative budgets. The same $G$ therefore gives one subset distribution for all probes in that block. At thresholds $t_{iB}(x)$, the columns can depend on the row.
+
+To prove the identity append the column $\sqrt z\,\psi$ for $z\ge0$ and expand $\det(I+UU^*+z\psi\psi^*)$ into its Gram minors. The coefficient of $z$ on each independent subset is its original Gram determinant times the squared orthogonal residual of $\psi$. Dependent subsets give zero on both sides. The rank-one determinant formula then gives (79.1). This identity keeps the signed cross overlaps and all physical null probe weights. The truncated polynomial ensemble in §77 concerns the unweighted principal angle. The determinant law in (79.1) gives the full weighted probe at the testing threshold. In the soft statistic, the total contribution of right singular directions with Gram eigenvalue at most $\delta_0$ is at most $\delta_0/(1+\delta_0)$ for a unit probe. Indeed a Gram eigenvalue $\lambda>0$ contributes $\lambda/(1+\lambda)$ times the squared overlap with its corresponding unit left singular vector. Orthogonality of these vectors gives the bound.
+

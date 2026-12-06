@@ -1,0 +1,7 @@
+**Proposition 80.3 (Exact exponent with a sublinear second cutoff).** Under the scaling in Theorem 78.1, if $b=o(n)$, $b\ge1$ and $a/n\to\ell\ge0$, then
+$$
+ -\frac1n\log(1-\|P_1P_2\|^2)\longrightarrow I_\mu(\max\{\ell,\mu\}).
+\tag{80.5}
+$$
+Take interpolation nodes $k_0,\ldots,k_0+b-1$ where $k_0=\max(a,\lfloor\mu n\rfloor)$. For $r<a$ the absolute sum of Lagrange coefficients is at most $[2(k_0+b)]^{b-1}/(b-1)!=\exp(o(n))$ by the interpolation products and the binomial theorem. The bound includes $b=1$. Formula (78.3) gives the minimum node weight $\exp[-n I_\mu(\max\{\ell,\mu\})+o(n)]$. The weighted evaluation bound in Theorem 78.1 and (77.2) give the lower bound on the defect at this exponential rate. For $\ell>\mu$, the constant test polynomial and the binomial Chernoff bound give the reverse. For $\ell\le\mu$, use the defect at most one.
+
