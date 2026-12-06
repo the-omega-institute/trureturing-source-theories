@@ -3221,3 +3221,253 @@ $$
 subject also to all previously proved physical cuts. Theorem 247.1 excludes warm-classical states there. No arbitrary-coherent positivity theorem for the remaining region is supplied: the family in §§252–254 itself has middle-low root ratio near $1/8<3/20$. Its linear signed term shows that a quadratic price relative to its own warm eigenpinch cannot bridge that gap. A further method must control that signed first-order contribution or choose a different comparison. Arbitrary temperatures, general exponents, and Wu's unrestricted conjecture remain open here.
 
 ## 追加锚（本行以下为增补区）
+
+## 258. A physical rank-two projection cut below the upper slab
+
+This append continues §§252–257 at published Theory merge `25080e2a6ee62e37a24fc8512005a82223e394f8`, with main-repository context `a5ec62f4bd0fe9710315c168f871a11c80b401c5`. It adds a strict lower closed slab to Theorem 256.1 by strengthening its necessary physical-transition constraints. Earlier text, numbering, authorship and atom bytes remain unchanged. The original problem is Jinsong Wu, [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54).
+
+Keep ordinary trace, natural logarithms, warm-first order $00,01,10,11$, and exactly the physical cubic functional of (252.1) at actual root odds $(2,16)$:
+
+$$
+\begin{gathered}
+ e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+ J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+       \frac{\operatorname{diag}(1,4096)}{4097},\qquad
+ \gamma_t=\frac9{4(1+t^3)},\qquad \alpha=\frac{255}{1456\log2},\\
+ E_t(\rho;J)=\gamma_t\left\{\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right\},\\
+ \Delta(\rho)=E_2(\rho;J_w)+E_{16}(\rho;J_c)
+ -\alpha\operatorname{Tr}\rho(\log\rho-\log D).
+ \tag{258.1}
+\end{gathered}
+$$
+
+For an actual orthonormal complex eigenframe $\psi_0,\ldots,\psi_3$, use the target-first transitions $W,C$ of Lemma 255.1. The spectral variable $r$ in $x=(r,1,c,cu)$ is not a change of the fixed physical odds. Put $m_i=x_i^3$, $T=\sum_i m_i$ and $\lambda_i=m_i/T$. We use (255.1) without alteration:
+
+$$
+ T\Delta=a\cdot v+\alpha\mathcal H,\qquad
+ v=(W_{00},\ldots,W_{33},C_{00},\ldots,C_{33}),\qquad
+ \mathcal H=T\log T-\sum_i m_i\log m_i-T\log K,
+ \quad K=\frac98\frac{4097}{4096}.
+ \tag{258.2}
+$$
+
+In particular its warm and cold field coefficients remain $765/1456$ and $765/364$. Indeed the actual empty occupations are $w=T^{-1}\sum_{ij}m_iW_{ij}$ and $q=T^{-1}\sum_{ij}m_iC_{ij}$, and
+
+$$
+ D_{\rm rel}(\rho\Vert D)=\sum_i\lambda_i\log\lambda_i+\log K
+                         +3(\log2)w+12(\log2)q.
+ \tag{258.3}
+$$
+
+**lemma 258.1 (shared projection cut for every complex eigenframe).** Every physical pair $W,C$ satisfies, in addition to (255.2),
+
+$$
+ 4(W_{10}+W_{32})+
+ \sum_{i\in\{1,3\},\ j\in\{0,2\}}(C_{ij}+C_{ji})\le8.
+ \tag{258.4}
+$$
+
+Proof. Let $R$ be the orthogonal projection onto $\operatorname{span}(\psi_1,\psi_3)$ and $P=J_wJ_w^\ast=|0\rangle\langle0|\otimes I$. Both have rank two. Set $\eta=2-\operatorname{Tr}(RP)\ge0$. Since $P$ commutes with the literal cold jump, $[J_c,R]=[J_c,R-P]$. For any Hermitian $H$,
+
+$$
+\begin{aligned}
+ \|[J_c,H]\|_{\rm HS}^2
+ &\le2\|J_cH\|_{\rm HS}^2+2\|HJ_c\|_{\rm HS}^2\\
+ &=2\operatorname{Tr}\bigl(H^2(J_c^\ast J_c+J_cJ_c^\ast)\bigr)
+ =2\operatorname{Tr}H^2.
+\end{aligned}
+$$
+
+Here $J_c^\ast J_c+J_cJ_c^\ast=I$. Also
+
+$$
+ \operatorname{Tr}(R-P)^2=4-2\operatorname{Tr}(RP)=2\eta.
+$$
+
+In the actual $\psi$ basis the entries of $[J_c,R]$ are the entries of $J_c$ multiplied by the difference of the two corresponding projection indicators. Thus its squared Hilbert–Schmidt norm is exactly the cold cross sum $L_C$ in (258.4), and $L_C\le4\eta$. Cauchy–Schwarz gives
+
+$$
+ W_{10}\le\|J_w^\ast\psi_1\|^2=\langle\psi_1,P\psi_1\rangle,
+ \qquad
+ W_{32}\le\|J_w^\ast\psi_3\|^2=\langle\psi_3,P\psi_3\rangle.
+$$
+
+Consequently $W_{10}+W_{32}\le\operatorname{Tr}(RP)=2-\eta$, and adding the two bounds proves (258.4). Both estimates use the same rank-two projection in the same physical frame. The proof applies to arbitrary complex phases and requires no parity or marginal commutation. It gives a necessary cut, not a characterization of realizable transition tables. $\square$
+
+## 259. An exact strict inequality on the lower closed slab
+
+**theorem 259.1 (all-complex-eigenframe lower slab).** Every faithful complex trace-one two-mode density whose ordered cubic roots, divided by the second root, are $(r,1,c,cu)$ with
+
+$$
+ (r,c,u)\in\Omega_-=
+ [49/25,51/25]\times[73/500,3/20]\times[4/25,41/50]
+ \tag{259.1}
+$$
+
+satisfies the full original inequality $\Delta(\rho)>1/10000000$. Its joint eigenframe, actual marginals, occupations and coherences are unrestricted.
+
+Proof. Retain the eight equality rows $A$ and the ten upper rows $B$ in the exact ordering (256.2). Append (258.4) as upper row $10$, with right side $8$, obtaining $\widetilde Bv\le\widetilde b$. Its warm entries at row-major columns $4$ and $14$ are $4$; its cold entries are $1$ on precisely the cross pairs in (258.4). All other new entries are zero. Lemmas 255.1 and 258.1 show that every physical frame belongs to this enlarged linear feasible set.
+
+The finite proof objects and replay, relative to this manuscript, are:
+
+[Exact 1,642-leaf lower certificate](../wu-warm-coherence-evidence/lower/lower-certificate.json)
+
+[Exact standard-library replay](../wu-warm-coherence-evidence/lower/exact_replay.py)
+
+Here are the precise changes to the finite proof of Theorem 256.1. Each stored family now has eight `eq` polynomials $y_i$ and eleven `ub` polynomials $z_l$, encoded by the same rational monomial rows. Define the bounds $L_Q,U_Q$ by (256.3), using the actual coordinate degree $d_j$ of each polynomial in place of $3$ in both the binomial denominator and the range $0\le k_j\le d_j$. For the zero polynomial both bounds are zero. Substitution into the power basis followed by this Bernstein conversion still gives rigorous rational bounds, since its basis is nonnegative and sums to one; every coordinate degree is at most three.
+
+Use exactly (256.4)–(256.5), with $(B,b)$ replaced by $(\widetilde B,\widetilde b)$:
+
+$$
+\begin{gathered}
+ s_k=a_k-\sum_i A_{ik}y_i-\sum_{l=0}^{10}\widetilde B_{lk}z_l,
+ \qquad \delta_l=\max(0,U_Q(z_l)),\\
+ \epsilon_m=\max\left(0,\max_{k\text{ in jump }m}[-L_Q(s_k)]\right),\\
+ O_Q=\sum_i y_i+\sum_{l=0}^{10}\widetilde b_lz_l,\qquad
+ R_Q=\sum_{l=0}^{10}\widetilde b_l\delta_l+2\epsilon_w+2\epsilon_c.
+ \tag{259.2}
+\end{gathered}
+$$
+
+Subtracting $\delta_l$ from each upper multiplier makes it nonpositive. Subtracting $\epsilon_m/2$ from the four equality multipliers of jump $m$ increases each of that jump's slacks by $\epsilon_m$, because its equality-column sum is two, including for loops. The additional changes of slack are $\sum_l\delta_l\widetilde B_{lk}\ge0$. The corrected dual is therefore feasible throughout the cell and gives $a\cdot v\ge O_Q-R_Q$. In particular the new upper row contributes $8\delta_{10}$ to the correction; its coefficients $4$ do not alter this argument.
+
+For entropy use the mass ranges, lowered chords and tangent polynomial $Q_Q$ of (256.7), with logarithms enclosed by the forty-term recurrence (256.6) and outward rounding to $10^{-36}\mathbb Z$. More explicitly, for a rational $x>2$ the replay repeatedly divides by two until $1\le y\le2$ and adds the corresponding enclosed multiples of $\log2$; for $x<1$ it negates and reverses the brackets for $1/x$. The endpoint $y=2$ is allowed. This specifies the exact convention used in the readback below. Concavity of $-m\log m$ and convexity of $T\log T$ prove $Q_Q\le\mathcal H$, just as before. The replay requires $L_Q(Q_Q)>0$ before using $\alpha_-=255/(1456h(2))\le\alpha$. Its acceptance predicate is
+
+$$
+ L_Q\left(O_Q-R_Q+\alpha_-Q_Q-\frac{T}{10000000}\right)>0.
+ \tag{259.3}
+$$
+
+All polynomial operations, logarithm bounds and comparisons are operations on integers and exact fractions. Neither `discovery_lower` nor `discovery_repair` stored in a leaf is an acceptance premise: the replay recomputes the slacks, repairs, entropy bound and (259.3). No optimizer is imported on this path.
+
+Starting at the closed box $\Omega_-$, reconstruct each leaf by the bisection rule of Theorem 256.1: split the largest side relative to its original side length, with $(r,c,u)$ tie order; a binary bit selects the lower or upper closed half. The replay checks distinct binary leaf paths, prefix freedom and exact Kraft sum one. To see that these checks imply coverage, extend every path to the common maximum depth. Prefix freedom makes the extensions disjoint, and Kraft sum one says they exhaust all words of that depth. Every closed child remains in its parent and the two closed children cover it. Thus the leaves cover all of $\Omega_-$, including its boundary and shared faces.
+
+The certificate's exact byte pin is SHA-256 `f09db7a3ec078415350c2d5279441a41a9a650b589630ffec5eb9d94f9851152`, with length $416619$ bytes. Readback gives version $1$, precisely the domain (259.1), margin $1/10000000$, five families, $1642$ leaves, maximum depth $21$ and Kraft sum $1$. The replay's SHA-256 is `db2bae8a54cc6176a0a09ad55f9a7f2244ab88e3a4086416f17f96edfea23e8f`. For these bytes the minimum recomputed left side of (259.3), over all leaves, is exactly
+
+$$
+ \frac{1390604262822489032850611770957548889004085749118082663069499}
+ {9408930115552059569460507084459125261764853760000000000000000000000}>0.
+ \tag{259.4}
+$$
+
+This is an unnormalized excess above $T/10000000$, not a claim of an attained minimum over physical states. Every physical density with roots in (259.1) belongs to a passing closed leaf, where (258.2), the corrected dual and the entropy bound give $T\Delta>T/10000000$. Division by $T>0$ proves the theorem. $\square$
+
+## 260. Exact separation of the old relaxation, replay, and the remaining frontier
+
+**proposition 260.1 (a rational witness that the physical cut changes the sign).** At the same root parameters
+
+$$
+ (r,c,u)=(2,147/1000,2/5),\qquad
+ T_\ast=\frac{1125422477559}{125000000000},
+ \tag{260.1}
+$$
+
+the old relaxation (255.2) has a strictly negative full normalized optimum, whereas adding (258.4) gives an optimum strictly greater than $8/1000000$. Neither asserted optimizer is claimed to be a physical eigenframe.
+
+Proof. All unlisted entries of the following two tables are zero. The old feasible table is
+
+$$
+ W_{10}=W_{32}=1,\qquad
+ C_{00}=C_{33}=\tfrac14,\qquad
+ C_{20}=C_{21}=C_{31}=\tfrac12.
+ \tag{260.2}
+$$
+
+Direct substitution verifies all eight equalities and ten upper inequalities of (255.2). Its left side in (258.4) is $17/2>8$, so it is excluded by the new physical cut. For the enlarged relaxation a feasible table is
+
+$$
+\begin{gathered}
+ W_{10}=1,\quad W_{22}=W_{33}=\tfrac1{20},\quad W_{32}=\tfrac9{10},\\
+ C_{00}=C_{33}=\tfrac15,\quad C_{20}=C_{31}=\tfrac35,\quad C_{21}=\tfrac25.
+ \tag{260.3}
+\end{gathered}
+$$
+
+Its new cut is saturated: $4(1+9/10)+2/5=8$. Here is a complete pointwise rational dual check of both optimality claims. Use the row order of (256.2), zero-based indices, and the cost vector $a$ of (255.1) evaluated at (260.1). For the old table take
+
+$$
+\begin{aligned}
+ y^{(0)}=\big(&-34152609789/93206750000,\ 0,\ -322643979/6500000000000,\ 0,\\
+             &-90/21931,\ -24117291/23301687500,\
+              -199661454639/87724000000000,\ 14248458583137/23301687500000000\big),\\
+ z^{(0)}_2&=-264631131/1664406250,\qquad
+ z^{(0)}_6=-111335067369/91022216796875,
+ \tag{260.4}
+\end{aligned}
+$$
+
+with every other upper multiplier zero. For the new table take
+
+$$
+\begin{aligned}
+ y^{(1)}=\big(&-40088241931873959/109655000000000000,\ 0,\ 148389003/416000000000,\\
+             &3178427349973023/7456540000000000000,\ -90/21931,\\
+             &-6165450181857303/7456540000000000000,\
+              -199661454639/87724000000000,\
+              3007423808461143/7456540000000000000\big),\\
+ z^{(1)}_2&=-264631131/1664406250,\\
+ z^{(1)}_6&=-3008201421291543/3728270000000000000,\\
+ z^{(1)}_{10}&=-1552082938142697/7456540000000000000,
+ \tag{260.5}
+\end{aligned}
+$$
+
+again with the remaining upper multipliers zero. All displayed $z$ are negative. Substitution into $s=a-A^{\mathsf T}y-B^{\mathsf T}z$ (using $\widetilde B$ for the new table) gives zero slacks exactly at columns
+
+$$
+\begin{aligned}
+ Z_0&=\{4,14,16,20,24,25,29,31\},\\
+ Z_1&=\{4,10,14,15,16,20,24,25,29,31\}.
+\end{aligned}
+$$
+
+Every other slack is positive; their respective minima are $21129777207/26000000000000$ and $2340450181857303/3728270000000000000$. These are finite rational checks using the explicit costs (255.1). The table supports lie in the corresponding zero sets, and every upper row with nonzero multiplier is saturated. Primal and dual costs consequently agree. Their exact values are
+
+$$
+ d_0=-\frac{12409799270201181}{23301687500000000},\qquad
+ d_1=-\frac{610824573076201011}{1147160000000000000}.
+ \tag{260.6}
+$$
+
+For the fixed masses $(8,1,3176523/1000000000,3176523/15625000000)$ let $\mathcal H_\ast$ be exactly (258.2). Entropy does not depend on the relaxed table at these roots, so the two full normalized optima are exactly $(d_j+\alpha\mathcal H_\ast)/T_\ast$. Applying (256.6) with the stated forty-term, outward-rounded convention gives the rational comparisons
+
+$$
+ -\frac4{1000000}<\frac{d_0+\alpha\mathcal H_\ast}{T_\ast}
+ <-\frac3{1000000},\qquad
+ \frac8{1000000}<\frac{d_1+\alpha\mathcal H_\ast}{T_\ast}
+ <\frac9{1000000}.
+ \tag{260.7}
+$$
+
+Thus the earlier relaxation cannot prove even nonnegativity at this point, whereas the shared projection cut gives a positive lower bound for every physical frame there. The negative table is a relaxation obstruction, not a physical counterexample. Theorem 259.1 supplies the uniform result over the whole closed slab, beyond this pointwise separation. $\square$
+
+For a standard replay, run `python3 exact_replay.py` in the directory containing the linked script. Its no-option branch selects the adjacent lower certificate through the script's own location; it does not open the earlier upper certificate. Its source contains a relative path reserved for the optional `--old` branch, and numerical discovery imports occur only in `--generate`. Neither is needed for the theorem's standard replay. A no-option execution with all writes denied and reads restricted to the linked script, its adjacent certificate and the Python standard library reaches terminal `PASS`, returning the byte pin and exact excess (259.4). No private research-tree dependency is needed on that execution path. The finite proof is the analytic reduction and these rational checks; independent review, ingestion and publication remain separate owner steps, and no Lean/kernel acceptance is asserted.
+
+The original-observable interpretation is unchanged from §257. For $X>0$, set $Y=D^{1/6}XD^{1/6}$, $T_X=\operatorname{Tr}Y^3$ and $\rho=Y^3/T_X$. The original homogeneous Wu deficit is $T_X\Delta(\rho)$, so Theorem 259.1 gives a strict lower bound $T_X/10000000$ whenever this normalized density has roots in (259.1). Conversely $X=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every density of the theorem with $T_X=1$. Both mixed-power energy terms and both actual Gibbs fields are retained throughout.
+
+Theorems 256.1 and 259.1 now give strict positivity for all eigenframes over the closed union $73/500\le c\le1/5$ under the stated $r,u$ bounds, with the stronger old margin retained on $c\ge3/20$. Together with continuation III §136, the remaining spectral region for an unresolved arbitrary-coherent sign is
+
+$$
+ 49/25<r<51/25,\qquad 7/100<c<73/500,\qquad
+ 4/25<u<41/50,
+ \tag{260.8}
+$$
+
+subject also to all previously proved physical cuts. The lower slab has $c$-width $1/250$, one twentieth of the requested interval $[7/100,3/20]$; this is only a coordinate-width comparison, not a measure of physical states. Warm-classical states are already nonnegative by Theorem 247.1, with equality exactly at $D$. In particular that known equality must remain in any description of the nonpositive sector: it is not excluded by a strict-positivity argument.
+
+Explicitly,
+
+$$
+ D=\frac{\operatorname{diag}(1,4096,8,32768)}{36873},\qquad
+ x_D=(2,1,1/8,1/16),\qquad (r,c,u)=(2,1/8,1/2).
+ \tag{260.9}
+$$
+
+In descending eigenvalue order its only nonzero transitions are $W_{10}=W_{32}=C_{20}=C_{31}=1$. Every directed energy factor $(tx_i-x_j)^2(tx_i+x_j)$ on that support vanishes; also $D_{\rm rel}(D\Vert D)=0$. Hence $\Delta(D)=0$ exactly inside (260.8). A strictly positive uniform theorem over the entire requested lower box is therefore impossible. Nonnegativity on its remaining arbitrary-coherent portion, and the classification of any additional coherent equality cases, are unresolved here. No negative physical deficit has been certified.
+
+Wu retains attribution for the original functional and coefficient; §§255–256 retain attribution for the inherited transition reduction and finite-dual method. The supplied lower-slab proof and exact certificate contribute the projection coupling, the separated relaxation witness and the new slab; the Hilbert–Schmidt estimate itself is elementary, with no literature-wide novelty claim. This append organizes those arguments at the stated published pin. It does not extend the result to arbitrary temperatures, general exponents, additional signed modes, or Wu's unrestricted conjecture.
+
+## 追加锚（本行以下为增补区）

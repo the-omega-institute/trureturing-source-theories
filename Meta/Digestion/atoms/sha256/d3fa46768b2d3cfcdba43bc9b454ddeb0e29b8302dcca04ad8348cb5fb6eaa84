@@ -1,0 +1,56 @@
+**theorem 259.1 (all-complex-eigenframe lower slab).** Every faithful complex trace-one two-mode density whose ordered cubic roots, divided by the second root, are $(r,1,c,cu)$ with
+
+$$
+ (r,c,u)\in\Omega_-=
+ [49/25,51/25]\times[73/500,3/20]\times[4/25,41/50]
+ \tag{259.1}
+$$
+
+satisfies the full original inequality $\Delta(\rho)>1/10000000$. Its joint eigenframe, actual marginals, occupations and coherences are unrestricted.
+
+Proof. Retain the eight equality rows $A$ and the ten upper rows $B$ in the exact ordering (256.2). Append (258.4) as upper row $10$, with right side $8$, obtaining $\widetilde Bv\le\widetilde b$. Its warm entries at row-major columns $4$ and $14$ are $4$; its cold entries are $1$ on precisely the cross pairs in (258.4). All other new entries are zero. Lemmas 255.1 and 258.1 show that every physical frame belongs to this enlarged linear feasible set.
+
+The finite proof objects and replay, relative to this manuscript, are:
+
+[Exact 1,642-leaf lower certificate](../wu-warm-coherence-evidence/lower/lower-certificate.json)
+
+[Exact standard-library replay](../wu-warm-coherence-evidence/lower/exact_replay.py)
+
+Here are the precise changes to the finite proof of Theorem 256.1. Each stored family now has eight `eq` polynomials $y_i$ and eleven `ub` polynomials $z_l$, encoded by the same rational monomial rows. Define the bounds $L_Q,U_Q$ by (256.3), using the actual coordinate degree $d_j$ of each polynomial in place of $3$ in both the binomial denominator and the range $0\le k_j\le d_j$. For the zero polynomial both bounds are zero. Substitution into the power basis followed by this Bernstein conversion still gives rigorous rational bounds, since its basis is nonnegative and sums to one; every coordinate degree is at most three.
+
+Use exactly (256.4)–(256.5), with $(B,b)$ replaced by $(\widetilde B,\widetilde b)$:
+
+$$
+\begin{gathered}
+ s_k=a_k-\sum_i A_{ik}y_i-\sum_{l=0}^{10}\widetilde B_{lk}z_l,
+ \qquad \delta_l=\max(0,U_Q(z_l)),\\
+ \epsilon_m=\max\left(0,\max_{k\text{ in jump }m}[-L_Q(s_k)]\right),\\
+ O_Q=\sum_i y_i+\sum_{l=0}^{10}\widetilde b_lz_l,\qquad
+ R_Q=\sum_{l=0}^{10}\widetilde b_l\delta_l+2\epsilon_w+2\epsilon_c.
+ \tag{259.2}
+\end{gathered}
+$$
+
+Subtracting $\delta_l$ from each upper multiplier makes it nonpositive. Subtracting $\epsilon_m/2$ from the four equality multipliers of jump $m$ increases each of that jump's slacks by $\epsilon_m$, because its equality-column sum is two, including for loops. The additional changes of slack are $\sum_l\delta_l\widetilde B_{lk}\ge0$. The corrected dual is therefore feasible throughout the cell and gives $a\cdot v\ge O_Q-R_Q$. In particular the new upper row contributes $8\delta_{10}$ to the correction; its coefficients $4$ do not alter this argument.
+
+For entropy use the mass ranges, lowered chords and tangent polynomial $Q_Q$ of (256.7), with logarithms enclosed by the forty-term recurrence (256.6) and outward rounding to $10^{-36}\mathbb Z$. More explicitly, for a rational $x>2$ the replay repeatedly divides by two until $1\le y\le2$ and adds the corresponding enclosed multiples of $\log2$; for $x<1$ it negates and reverses the brackets for $1/x$. The endpoint $y=2$ is allowed. This specifies the exact convention used in the readback below. Concavity of $-m\log m$ and convexity of $T\log T$ prove $Q_Q\le\mathcal H$, just as before. The replay requires $L_Q(Q_Q)>0$ before using $\alpha_-=255/(1456h(2))\le\alpha$. Its acceptance predicate is
+
+$$
+ L_Q\left(O_Q-R_Q+\alpha_-Q_Q-\frac{T}{10000000}\right)>0.
+ \tag{259.3}
+$$
+
+All polynomial operations, logarithm bounds and comparisons are operations on integers and exact fractions. Neither `discovery_lower` nor `discovery_repair` stored in a leaf is an acceptance premise: the replay recomputes the slacks, repairs, entropy bound and (259.3). No optimizer is imported on this path.
+
+Starting at the closed box $\Omega_-$, reconstruct each leaf by the bisection rule of Theorem 256.1: split the largest side relative to its original side length, with $(r,c,u)$ tie order; a binary bit selects the lower or upper closed half. The replay checks distinct binary leaf paths, prefix freedom and exact Kraft sum one. To see that these checks imply coverage, extend every path to the common maximum depth. Prefix freedom makes the extensions disjoint, and Kraft sum one says they exhaust all words of that depth. Every closed child remains in its parent and the two closed children cover it. Thus the leaves cover all of $\Omega_-$, including its boundary and shared faces.
+
+The certificate's exact byte pin is SHA-256 `f09db7a3ec078415350c2d5279441a41a9a650b589630ffec5eb9d94f9851152`, with length $416619$ bytes. Readback gives version $1$, precisely the domain (259.1), margin $1/10000000$, five families, $1642$ leaves, maximum depth $21$ and Kraft sum $1$. The replay's SHA-256 is `db2bae8a54cc6176a0a09ad55f9a7f2244ab88e3a4086416f17f96edfea23e8f`. For these bytes the minimum recomputed left side of (259.3), over all leaves, is exactly
+
+$$
+ \frac{1390604262822489032850611770957548889004085749118082663069499}
+ {9408930115552059569460507084459125261764853760000000000000000000000}>0.
+ \tag{259.4}
+$$
+
+This is an unnormalized excess above $T/10000000$, not a claim of an attained minimum over physical states. Every physical density with roots in (259.1) belongs to a passing closed leaf, where (258.2), the corrected dual and the entropy bound give $T\Delta>T/10000000$. Division by $T>0$ proves the theorem. $\square$
+
