@@ -1,0 +1,92 @@
+### 38.1. Native feasibility, signal coordinates and fixed designs
+
+Keep the actual unit-capacity four-vertex graphs of §27. Thus $M>0$, $0<\gamma\le M/256$, $0<q\le\gamma^2/M$, $b=e_0$, $x=(-3,0,1,2)/\sqrt{14}$, $P=I-\mathbf1\mathbf1^\top/4$, and $L_-=UL_+U$, where $U=I-2uu^\top$ fixes $b,x,\mathbf1$. In the orthonormal centered basis $(\zeta,u,h_0)$ of §27,
+
+$$
+J=L_+|_{\mathbf1^\perp}
+=\begin{pmatrix}
+\lambda&-a&0\\
+-a&\lambda-\gamma/2&q\\
+0&q&\lambda+\gamma/2
+\end{pmatrix},\qquad \lambda=M/8,\quad a=\sqrt2\gamma.
+\tag{38.1}
+$$
+
+Both vertex Laplacians have strictly negative off-diagonal entries and kill $\mathbf1$. Their heat flows preserve nonnegativity and mass. The matrix $J$ is positive definite, and the nonzero adjacent entries make $Pb$ cyclic. In particular its three eigenvalues are distinct and positive. These properties concern the original positive graphs, not an arbitrary exponential model.
+
+Allow the mass boundaries covered by §29: fix $H>0$, $0\le m_0\le H$ and $\epsilon_0,\epsilon_1,\rho>0$. The native parameter set is
+
+$$
+\mathcal A=\{(p,\alpha):p\ge0,\quad m=\mathbf1^\top p\in[m_0,H],\quad
+0\le\alpha_0\le\epsilon_0m,\quad
+0\le\alpha_1\le\epsilon_1m,\quad |\alpha_2|\le\rho m\}.
+\tag{38.2}
+$$
+
+The observation is
+
+$$
+Y(t)=b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t),
+\qquad 0\le t\le T,\quad \|e\|_\infty\le\delta.
+\tag{38.3}
+$$
+
+One native parameter, label and complete Borel error curve are fixed before the independent private seed. Policies have arbitrary Borel age rules, repeats and stopping within their hard cap; a repeat returns the same record value. Loss is expected absolute error for $x^\top p$. There is no additional independent observation noise. All graph and physical parameters are fixed while $T$ decreases; constants and horizon thresholds may depend on them.
+
+Put $Q_+=I$, $Q_-=U$ and $\mathcal A_i=\{(Q_ip,\alpha):(p,\alpha)\in\mathcal A\}$. For a known label $i_0$ let $\mathcal I=\{(i_0,i_0)\}$; for an unknown label let $\mathcal I=\{+,-\}^2$. Use
+
+$$
+\mathcal C=\bigcup_{(i,j)\in\mathcal I}(\mathcal A_i-\mathcal A_j).
+$$
+
+Each endpoint always satisfies (38.2) in its own native coordinates. In particular $Q_ip$ need not be nonnegative. A common relative-interior parameter is
+
+$$
+p_*=(m_*/4)\mathbf1,\qquad
+\alpha_*=(\epsilon_0m_*/2,\epsilon_1m_*/2,0),\qquad
+m_*=(m_0+H)/2.
+\tag{38.4}
+$$
+
+For $m_0=H$, use the affine mass-$H$ slice. The same formula has $m_*=H>0$; for $m_0=0$ it has $m_*=H/2>0$. Reflection fixes this parameter. Contracting both complete endpoints toward it by fraction $\eta$ scales their contrast by $1-\eta$ and gives slack bounded below by a fixed positive multiple of $\eta$ in every nonconstant native defining inequality. Mass-preserving perturbations suffice throughout, including at fixed mass.
+
+For $z=(d,D)\in\mathcal C$ set $y=Pd$, $s=\mathbf1^\top d$, $X(z)=x^\top d$ and
+
+$$
+G_z(t)=b^\top e^{-tL_+}d+D_0+D_1t+D_2t^2.
+$$
+
+Its Taylor coefficients are
+
+$$
+\ell_0=b_0^\top y+s/4+D_0,\quad
+\ell_1=b_1^\top y+D_1,\quad
+\ell_2=b_2^\top y+D_2,\quad
+\ell_j=b_j^\top y\ (j\ge3),\qquad b_j=(-L_+)^jPb/j!.
+\tag{38.5}
+$$
+
+The rows $b_3,b_4,b_5$ are independent on the centered space. Hence the six-jet map has a right inverse $R$ with zero temperature mass. Fix one such inverse and write
+
+$$
+h_j(t)=G_{Re_j}(t)=t^j+O(t^6),\qquad 0\le j\le5.
+\tag{38.6}
+$$
+
+All fixed numbers of derivatives have the corresponding analytic remainder bounds. Indeed $h_0=1,h_1=t,h_2=t^2$. If all six jets vanish, independence gives $y=0$, then $D_1=D_2=0$ and $s/4+D_0=0$. Thus the entire signal and target vanish. Consequently
+
+$$
+\mathcal S=\operatorname{span}\{1,t,t^2,e^{-\mu_1t},e^{-\mu_2t},e^{-\mu_3t}\}
+$$
+
+is a six-dimensional signal space with a well-defined functional $\mathcal L(G_z)=X(z)$. Every signal equals $\sum_{j=0}^5\ell_jh_j$. Write $\lambda_j=\mathcal L(h_j)$; then $\lambda_0=\lambda_1=\lambda_2=0$ and $\lambda_5=\kappa>0$, as also checked below.
+
+For a finite deterministic age set $S$, the compatible-range midpoint has exact risk
+
+$$
+\mathcal R_S(T,\delta)=\frac12\max\{X(z):z\in\mathcal C,\ |G_z(t)|\le2\delta\ (t\in S)\}.
+\tag{38.7}
+$$
+
+For the lower bound, realize a maximizing native endpoint pair and assign opposite half-contrast errors on $S$, zero elsewhere. These are fixed Borel inputs with identical sampled records. For the upper bound, use the midpoint of the compatible target range. Compactness gives upper semicontinuity of its maximum and lower semicontinuity of its minimum on the closed feasible data set, so this midpoint extends to a Borel estimator. A contrast bounded by $2\delta$ on the whole interval gives the same lower bound against every causal policy, using continuous opposite half-contrast errors fixed before the seed. The exact equalities below have explicit finite-age upper bounds and need no additional measurability convention for whole-record access.
+

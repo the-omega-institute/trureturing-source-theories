@@ -1,0 +1,114 @@
+**Theorem 39.1 (Exact six-age recovery up to the physical ray boundary).** For all sufficiently small $T>0$ there are six distinct ages
+
+$$
+0=t_0<t_1<\cdots<t_5=T,\qquad
+t_i=Ts_i(T),\qquad
+s_i(T)=\frac{1-\cos(i\pi/5)}2+O(T),
+\tag{39.1}
+$$
+
+and a signed measure $\nu_T=\sum_i\nu_i\delta_{t_i}$, depending only on the fixed graph, such that every weight is nonzero with sign $(-1)^{5-i}$ and
+
+$$
+\sum_i\nu_i=\sum_it_i\nu_i=\sum_it_i^2\nu_i=0,\qquad
+\sum_i\nu_ie^{-t_iL_+}Pb=x,\qquad
+T^5\|\nu_T\|_{\rm TV}=512\kappa+O(T).
+\tag{39.2}
+$$
+
+The heat moment is also $x$ for $L_-$. Let $\widehat r_T\in\mathcal S$ be the unit alternant constructed below. For each permitted $(i,j)$ solve the finite native-endpoint LP
+
+$$
+\begin{array}{ll}
+\text{maximize}&a\\
+\text{subject to}&\theta=(p,\alpha),\ \eta=(v,\beta)\in\mathcal A,\quad a\ge0,\\
+&\ell_k(Q_ip-Q_jv,\alpha-\beta)=a\ell_k(\widehat r_T),\quad 0\le k\le5.
+\end{array}
+\tag{39.3}
+$$
+
+Put $a_{\max}(T)$ equal to the largest of these LP values and define
+
+$$
+\delta_{\rm phys}(T)=a_{\max}(T)/2.
+\tag{39.4}
+$$
+
+This is positive and finite. For the chosen known- or unknown-label convention,
+
+$$
+R_N(T,\delta)=R_\infty(T,\delta)=\delta\|\nu_T\|_{\rm TV},
+\qquad 0\le\delta\le\delta_{\rm phys}(T),\quad N\ge6.
+\tag{39.5}
+$$
+
+For every $\delta>\delta_{\rm phys}(T)$,
+
+$$
+R_\infty(T,\delta)\le R_6(T,\delta)
+\le\mathcal R_{\{t_0,\ldots,t_5\}}(T,\delta)
+<\delta\|\nu_T\|_{\rm TV}.
+\tag{39.6}
+$$
+
+Thus (39.4) is exactly the first physical threshold of this unbiased certificate. For $0<\delta<\delta_{\rm phys}(T)$, every finite deterministic design omitting any one of these six contacts has strictly greater risk than (39.5).
+
+**Construction of the alternant.** Define
+
+$$
+F_j(T,s)=T^{-j}h_j(Ts),\qquad 0\le j\le5.
+$$
+
+These extend analytically through $T=0$, with $F_j(T,s)=s^j+O(T^{6-j})$ in every fixed $C^k[0,1]$ norm. Seek $q_0,\ldots,q_5$ and four interior ages $s_1,\ldots,s_4$ such that
+
+$$
+r_T(s)=\sum_{j=0}^5q_j(T)F_j(T,s),\qquad
+r_T(s_i)=(-1)^{5-i}\ (0\le i\le5),\quad
+r_T'(s_i)=0\ (1\le i\le4),
+\tag{39.7}
+$$
+
+with $s_0=0,s_5=1$. At $T=0$ take $C_5(2s-1)$, whose coefficients in ascending order are
+
+$$
+(-1,50,-400,1120,-1280,512).
+$$
+
+The ten-equation Jacobian is invertible. The six value equations have an invertible Vandermonde coefficient block and zero age derivatives at the four interior extrema. The four derivative equations have a diagonal age block with nonzero second derivatives. The implicit function theorem gives the branch (39.7), with $O(T)$ changes in coefficients and ages. Uniform $C^2$ convergence makes $r_T'$ strictly monotone near each of the four simple limiting derivative roots and bounded away from zero elsewhere. There are exactly four interior stationary points, and therefore
+
+$$
+\|r_T\|_{[0,1]}=1,\qquad
+\{s:|r_T(s)|=1\}=\{s_0,\ldots,s_5\}.
+\tag{39.8}
+$$
+
+This proves the continuum band from exact contact equations and derivative control. It does not use a sampled grid. Equivalently, the usual exponential zero count bounds a nonzero derivative in $\mathcal S$ by four zeros: its second derivative is a sum of three distinct real exponentials, with at most two zeros; apply Rolle twice. The polynomial-only case has at most one derivative zero.
+
+Set $\widehat r_T(t)=r_T(t/T)$. At the six nodes the evaluation map on $\mathcal S$ is invertible. There are unique weights representing $\mathcal L$, characterized in the normalized basis by
+
+$$
+\sum_i\nu_iF_j(T,s_i)=\lambda_jT^{-j},\qquad 0\le j\le5.
+\tag{39.9}
+$$
+
+Inverting the limiting Vandermonde matrix gives
+
+$$
+T^5\nu_i\longrightarrow
+\frac{\kappa}{\prod_{k\ne i}(s_i(0)-s_k(0))}.
+\tag{39.10}
+$$
+
+The denominator signs are $(-1)^{5-i}$. The sum of the absolute limiting coefficient weights is the leading coefficient $512$ of $C_5(2s-1)$, proving the last part of (39.2). Testing pure calibration polynomials gives its three zero moments; testing arbitrary centered temperatures gives its heat moment. Reflection fixes $x$ and $Pb$, so the minus heat moment is the same. The zero constant moment also cancels the raw stationary mass contribution. Hence $\sum_i\nu_iY(t_i)$ estimates $x^\top p$ with error at most $\delta\|\nu_T\|_{\rm TV}$ in either label.
+
+For completeness, the positivity of $\kappa$ holds for every allowed graph, as proved in §29. Let $v$ solve $b_3^\top v=b_4^\top v=0$, $b_5^\top v=1$ and put $W=J^3v$ in the centered basis. The first two equations imply $W_1=W_2=0$. Since $(J^2)_{13}=-aq$, the last gives $W_3=120/((\sqrt3/2)aq)>0$. Conjugating $J$ by $\operatorname{diag}(1,1,-1)$ gives a positive definite tridiagonal matrix with strictly negative adjacent off-diagonal entries. Its inverse, and hence inverse cube, have strictly positive entries. Undoing the conjugation yields $v_1<0<v_3$. Here $x_1=-6/\sqrt{42}<0$, $x_2=0$ and $x_3=1/\sqrt7>0$, so $\kappa=x^\top v>0$.
+
+**Uniqueness of the unconstrained maximizer.** If $g\in\mathcal S$ and $\|g\|_{[0,T]}\le1$, then
+
+$$
+\mathcal L(g)=\sum_i\nu_ig(t_i)\le\|\nu_T\|_{\rm TV}.
+\tag{39.11}
+$$
+
+Equality forces $g(t_i)=\operatorname{sign}\nu_i$ at all six nodes. Invertible evaluation forces $g=\widehat r_T$. This proves global uniqueness, not merely stationarity of a candidate alternant. The same uniqueness holds if the norm constraint in (39.11) is imposed only at the six contacts.
+

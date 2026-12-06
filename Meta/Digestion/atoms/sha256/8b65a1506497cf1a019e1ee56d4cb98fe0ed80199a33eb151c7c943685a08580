@@ -1,0 +1,37 @@
+### 40.1. A uniform fixed-prior comparison
+
+Use $r=3$ or $r=5$. Choose complete native endpoints whose first $r$ contrast jets vanish. Contract them by fraction $\eta>0$ toward (38.4). In label $i$ implement the zero-mass direction $Re_j$ by reflecting its centered temperature part with $Q_i$ and keeping its calibration part. This produces the same response function $h_j$ in both labels. For sufficiently small fixed $k>0$, all coefficient perturbations
+
+$$
+\sum_{j=0}^{r-1}Z_jRe_j,\qquad \|Z\|\le b_*,\qquad b_*=k\eta,
+\tag{40.1}
+$$
+
+are feasible at both contracted endpoints in their own native coordinates. In particular temperatures stay nonnegative, masses are preserved, and all gains obey the bounds proportional to their endpoint mass. This holds in the fixed-mass slice as well.
+
+At each endpoint draw $Z\sim N(0,b_*^2I_r)$ conditioned on $\|Z\|\le b_*$, and set the error curve identically zero. These are two physical input laws, each choosing its label and complete parameter before and independently of the private seed. Symmetry preserves each base target mean.
+
+Their base contrast at normalized age $s$ is $O(T^r)$ in $C^{r-1}[0,1]$. On any list of at most $r$ distinct ages it can be interpolated by a nuisance coefficient shift $d$ with
+
+$$
+\|d\|\le KT,
+\tag{40.2}
+$$
+
+uniformly even for arbitrarily clustered ages. To see this, extend the list to $r$ distinct normalized nodes and transform the equations by successive Newton divided differences. The matrix for $h_j(Ts)/T^j$, $j<r$, differs by $O(T)$ from the bounded triangular Newton matrix for $1,s,\ldots,s^{r-1}$, with unit diagonal. A divided difference of order $l$ is bounded by the supremum of the $l$th derivative divided by $l!$. Thus the transformed contrast is $O(T^r)$ and the scaled coefficients are $O(T^r)$. Undoing column scalings costs at most $T^{-(r-1)}$, proving (40.2). Repeats impose no new equation. The minimum-norm interpolating shift obeys the same bound.
+
+First compare the unconditioned Gaussian priors. Freeze the seed and a numerical transcript prefix. All ages chosen along that prefix are now fixed. If $A$ contains the preceding nuisance rows and $a_\pm$ their base readings, the conditional coefficient means are $A^\dagger(Y-a_\pm)$ and both conditional covariances are $b_*^2\operatorname{proj}_{\ker A}$. This follows by successive one-row Gaussian conditioning, including for Borel age rules that are discontinuous in previous answers. A dependent row gives equal point masses because the base contrast is interpolable on the augmented list.
+
+Let $d_*$ be the terminal minimum-norm shift at a common transcript. Each prefix shift is its orthogonal projection onto the prefix row span. At a new innovation row $v$, the predictive means differ by $v^\top d_*$ up to sign and the common variance is $b_*^2\|v\|^2$. The nonzero normalized innovation rows are orthonormal along a path. The sum of conditional relative entropies is consequently at most
+
+$$
+\frac{\|d_*\|^2}{2b_*^2}\le\frac{K^2T^2}{2b_*^2}.
+\tag{40.3}
+$$
+
+Pad stopped paths with dummy symbols. The relative entropy chain rule, also including the common independent seed, and Pinsker's inequality give transcript total variation $O(T/b_*)$, uniformly over all such policies.
+
+The cutoff in (40.1) does not cost a fixed probability error. Append the same independent standard Gaussian vector to each transcript law. At a terminal transcript, project it onto the terminal row null space, multiply by $b_*$ and add the corresponding posterior mean. These posterior reconstructions have the respective original unconditioned coefficient laws. At a common augmented transcript the two reconstructions differ by the minimum-norm shift $d_*$, hence by at most $KT$. Their radius-$b_*$ cutoff events can disagree only in a shell of width $KT$ about radius $b_*$. The unconditional Gaussian shell probability is $O(T/b_*)$. The difference between the two restricted augmented measures is bounded by their total variation plus this cutoff mismatch. Divide by their common positive cutoff probability $\Pr(\|N(0,I_r)\|\le1)$, then discard the extra vector. Thus the physically conditioned transcript laws also have total variation $O(T/b_*)$.
+
+Only this comparison uses interpolants depending on a numerical transcript. The actual input laws have already been drawn before the seed; no alternative, nuisance coefficient or error curve is chosen after sampling begins.
+

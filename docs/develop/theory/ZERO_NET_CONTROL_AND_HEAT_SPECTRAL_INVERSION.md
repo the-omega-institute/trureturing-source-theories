@@ -2728,3 +2728,503 @@ The strict reserve sector of §27 gives a positive-gap cubic range and its local
 The ordinary proof and its physical-coordinate derivation are recorded in [proof.txt](../robin-cubic-saturation-threshold-20261204/proof.txt). This section is based on that derivation and its independent audit against Theory pin `293504072d40a42309fd009c67714e3671e10fa2`; the new contribution is (37.1) and the finite maximizing-face characterization (37.3)–(37.6). The risk limits and actual pre-seed causal lower mechanism remain attributed to §§27–28. The statement concerns the original mass-coupled temperature experiment, with all measurement ages inside $[0,T]$. Any transfer to metric initial profiles requires the separate positive-lift premise from the Robin records, not merely the risk theorems cited here. The finite-dimensional argument is an ordinary mathematical proof; no new Lean or kernel verification is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 38. Quantitative cubic recovery on the actual mass-coupled polytopes
+
+This section strengthens the cubic limits of §§27–29 and the finite saturation formula of §37 by uniform finite-horizon estimates. Section 39 gives an exact six-contact certificate up to its first physical constraint, and §40 proves a quantitative lower bound against arbitrary causal policies of hard cap five. The finite-horizon cubic equality in §27 still requires its stated reserve. No reserve hypothesis is imposed here.
+
+### 38.1. Native feasibility, signal coordinates and fixed designs
+
+Keep the actual unit-capacity four-vertex graphs of §27. Thus $M>0$, $0<\gamma\le M/256$, $0<q\le\gamma^2/M$, $b=e_0$, $x=(-3,0,1,2)/\sqrt{14}$, $P=I-\mathbf1\mathbf1^\top/4$, and $L_-=UL_+U$, where $U=I-2uu^\top$ fixes $b,x,\mathbf1$. In the orthonormal centered basis $(\zeta,u,h_0)$ of §27,
+
+$$
+J=L_+|_{\mathbf1^\perp}
+=\begin{pmatrix}
+\lambda&-a&0\\
+-a&\lambda-\gamma/2&q\\
+0&q&\lambda+\gamma/2
+\end{pmatrix},\qquad \lambda=M/8,\quad a=\sqrt2\gamma.
+\tag{38.1}
+$$
+
+Both vertex Laplacians have strictly negative off-diagonal entries and kill $\mathbf1$. Their heat flows preserve nonnegativity and mass. The matrix $J$ is positive definite, and the nonzero adjacent entries make $Pb$ cyclic. In particular its three eigenvalues are distinct and positive. These properties concern the original positive graphs, not an arbitrary exponential model.
+
+Allow the mass boundaries covered by §29: fix $H>0$, $0\le m_0\le H$ and $\epsilon_0,\epsilon_1,\rho>0$. The native parameter set is
+
+$$
+\mathcal A=\{(p,\alpha):p\ge0,\quad m=\mathbf1^\top p\in[m_0,H],\quad
+0\le\alpha_0\le\epsilon_0m,\quad
+0\le\alpha_1\le\epsilon_1m,\quad |\alpha_2|\le\rho m\}.
+\tag{38.2}
+$$
+
+The observation is
+
+$$
+Y(t)=b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t),
+\qquad 0\le t\le T,\quad \|e\|_\infty\le\delta.
+\tag{38.3}
+$$
+
+One native parameter, label and complete Borel error curve are fixed before the independent private seed. Policies have arbitrary Borel age rules, repeats and stopping within their hard cap; a repeat returns the same record value. Loss is expected absolute error for $x^\top p$. There is no additional independent observation noise. All graph and physical parameters are fixed while $T$ decreases; constants and horizon thresholds may depend on them.
+
+Put $Q_+=I$, $Q_-=U$ and $\mathcal A_i=\{(Q_ip,\alpha):(p,\alpha)\in\mathcal A\}$. For a known label $i_0$ let $\mathcal I=\{(i_0,i_0)\}$; for an unknown label let $\mathcal I=\{+,-\}^2$. Use
+
+$$
+\mathcal C=\bigcup_{(i,j)\in\mathcal I}(\mathcal A_i-\mathcal A_j).
+$$
+
+Each endpoint always satisfies (38.2) in its own native coordinates. In particular $Q_ip$ need not be nonnegative. A common relative-interior parameter is
+
+$$
+p_*=(m_*/4)\mathbf1,\qquad
+\alpha_*=(\epsilon_0m_*/2,\epsilon_1m_*/2,0),\qquad
+m_*=(m_0+H)/2.
+\tag{38.4}
+$$
+
+For $m_0=H$, use the affine mass-$H$ slice. The same formula has $m_*=H>0$; for $m_0=0$ it has $m_*=H/2>0$. Reflection fixes this parameter. Contracting both complete endpoints toward it by fraction $\eta$ scales their contrast by $1-\eta$ and gives slack bounded below by a fixed positive multiple of $\eta$ in every nonconstant native defining inequality. Mass-preserving perturbations suffice throughout, including at fixed mass.
+
+For $z=(d,D)\in\mathcal C$ set $y=Pd$, $s=\mathbf1^\top d$, $X(z)=x^\top d$ and
+
+$$
+G_z(t)=b^\top e^{-tL_+}d+D_0+D_1t+D_2t^2.
+$$
+
+Its Taylor coefficients are
+
+$$
+\ell_0=b_0^\top y+s/4+D_0,\quad
+\ell_1=b_1^\top y+D_1,\quad
+\ell_2=b_2^\top y+D_2,\quad
+\ell_j=b_j^\top y\ (j\ge3),\qquad b_j=(-L_+)^jPb/j!.
+\tag{38.5}
+$$
+
+The rows $b_3,b_4,b_5$ are independent on the centered space. Hence the six-jet map has a right inverse $R$ with zero temperature mass. Fix one such inverse and write
+
+$$
+h_j(t)=G_{Re_j}(t)=t^j+O(t^6),\qquad 0\le j\le5.
+\tag{38.6}
+$$
+
+All fixed numbers of derivatives have the corresponding analytic remainder bounds. Indeed $h_0=1,h_1=t,h_2=t^2$. If all six jets vanish, independence gives $y=0$, then $D_1=D_2=0$ and $s/4+D_0=0$. Thus the entire signal and target vanish. Consequently
+
+$$
+\mathcal S=\operatorname{span}\{1,t,t^2,e^{-\mu_1t},e^{-\mu_2t},e^{-\mu_3t}\}
+$$
+
+is a six-dimensional signal space with a well-defined functional $\mathcal L(G_z)=X(z)$. Every signal equals $\sum_{j=0}^5\ell_jh_j$. Write $\lambda_j=\mathcal L(h_j)$; then $\lambda_0=\lambda_1=\lambda_2=0$ and $\lambda_5=\kappa>0$, as also checked below.
+
+For a finite deterministic age set $S$, the compatible-range midpoint has exact risk
+
+$$
+\mathcal R_S(T,\delta)=\frac12\max\{X(z):z\in\mathcal C,\ |G_z(t)|\le2\delta\ (t\in S)\}.
+\tag{38.7}
+$$
+
+For the lower bound, realize a maximizing native endpoint pair and assign opposite half-contrast errors on $S$, zero elsewhere. These are fixed Borel inputs with identical sampled records. For the upper bound, use the midpoint of the compatible target range. Compactness gives upper semicontinuity of its maximum and lower semicontinuity of its minimum on the closed feasible data set, so this midpoint extends to a Borel estimator. A contrast bounded by $2\delta$ on the whole interval gives the same lower bound against every causal policy, using continuous opposite half-contrast errors fixed before the seed. The exact equalities below have explicit finite-age upper bounds and need no additional measurability convention for whole-record access.
+
+### 38.2. Uniform cubic error bounds
+
+For $(i,j)\in\mathcal I$ let $\mathcal P_{ij}$ consist of native $p,v\ge0$ with masses $m,n\in[m_0,H]$, $d=Q_ip-Q_jv$, and
+
+$$
+-\epsilon_0m\le b^\top d\le\epsilon_0n,\qquad
+-\epsilon_1n\le b^\top L_+d\le\epsilon_1m,\qquad
+\left|\tfrac12b^\top L_+^2d\right|\le\rho(m+n).
+\tag{38.8}
+$$
+
+These are precisely the projected polytopes (37.1), now also allowing $m_0=0,H$. To verify the signs and mass coupling, the gain differences at these same masses range independently in
+
+$$
+[-\epsilon_0n,\epsilon_0m],\quad
+[-\epsilon_1n,\epsilon_1m],\quad
+[-\rho(m+n),\rho(m+n)].
+$$
+
+Cancellation of jets zero, one and two requires differences $-b^\top d$, $b^\top L_+d$ and $-b^\top L_+^2d/2$, respectively. Their membership in those intervals is exactly (38.8). No independent calibration budget replaces an endpoint's mass-dependent box.
+
+Retain the values of §37,
+
+$$
+D=\frac12\max_{\mathcal I,\mathcal P_{ij}}x^\top(p-v),\qquad
+V(c)=\frac12\max_{\substack{\mathcal I,\mathcal P_{ij}\\|a_3(d)|\le64c}}x^\top(p-v),\qquad
+a_3(d)=-b^\top L_+^3d/6.
+\tag{38.9}
+$$
+
+**Theorem 38.1 (Quantitative global cubic approximation).** For every fixed $0<c_-\le c_+<\infty$ there are $C<\infty$ and $T_0>0$ such that, uniformly for $c\in[c_-,c_+]$, $0<T<T_0$ and every $N\ge4$,
+
+$$
+\begin{aligned}
+|R_\infty(T,cT^3)-V(c)|&\le CT,\\
+|R_N(T,cT^3)-V(c)|&\le CT,\\
+D-C\sqrt T\ \le R_3(T,cT^3)&\le D+CT.
+\end{aligned}
+\tag{38.10}
+$$
+
+The actual fixed design $S_4=\{0,T/4,3T/4,T\}$ has $|\mathcal R_{S_4}(T,cT^3)-V(c)|\le CT$. Every lower bound in (38.10) allows arbitrary private-seed causal sampling.
+
+**Proof of the four-age and whole-record bounds.** Taylor remainders through degree three are $O(T^4)$ uniformly on the compact physical chord components. The cubic leading-coefficient weights on $(0,1/4,3/4,1)$ are
+
+$$
+(-16/3,32/3,-32/3,16/3),\qquad \sum|w_i|=32.
+$$
+
+For a chord compatible at $S_4$, interpolation therefore gives
+
+$$
+\ell_0=O(T^3),\quad \ell_1=O(T^2),\quad \ell_2=O(T),\quad
+|\ell_3|\le64c+KT.
+\tag{38.11}
+$$
+
+Contract its complete native endpoints by fraction $AT$ toward (38.4), then correct its first three jets to zero at one endpoint using $R$, preserving jets three through five. This correction is $O(T)$, with a bound independent of fixed $A$ when $AT\le1$. Taking $A$ large provides the required native slack. Since contraction scales $\ell_3$, also take $A\ge K/(64c_-)$, increasing constants if necessary, so the resulting cubic jet has magnitude at most $64c$. The repaired physical pair belongs to (38.9), and its target changes by $O(T)$. Equation (38.7) gives $\mathcal R_{S_4}\le V(c)+CT$.
+
+Conversely choose a maximizing native pair in (38.9), with cancelling gains selected at its own masses. Contract it by fraction $AT$. If $l$ is the contracted cubic jet, use $R$ to prescribe its lower three jets so that its Taylor polynomial through degree three, at $t=Ts$, becomes
+
+$$
+\frac{T^3l}{32}C_3(2s-1),\qquad
+C_3(2s-1)=32s^3-48s^2+18s-1.
+\tag{38.12}
+$$
+
+The changes are $O(T^3),O(T^2),O(T)$ in those jets and $O(T)$ in native parameter space; the cubic jet is unchanged. Its signal norm is at most
+
+$$
+2cT^3(1-AT)+K'T^4\le2cT^3
+$$
+
+for a fixed sufficiently large $A$, uniformly since $c\ge c_-$. The same contraction supplies native feasibility for the repair. The half-target gap is $V(c)-O(T)$. Continuous opposite half-contrast errors give identical entire records, before any seed is drawn. This proves the whole-record lower bound and, by the fixed-age upper bound, both first lines of (38.10).
+
+For the three-age upper bound use $S_3=\{0,T/2,T\}$. Quadratic interpolation and the uniformly bounded cubic remainder give the same lower-jet defects $O(T^3),O(T^2),O(T)$. Contract by $AT$ and repair them using $R$. The resulting pair belongs to the zero-lower-jet set defining $D$ and its target differs by $O(T)$. Thus $R_3\le D+CT$. The arbitrary-causal lower bound $D-C\sqrt T$ is proved in §40. $\square$
+
+### 38.3. A finite value formula and the shrinking saturation window
+
+There is a finite piecewise affine formula for all of $V(c)$. Write the eighteen native inequalities of (38.8), including positivity and the mass bounds, as $C_{ij}z\le h_{ij}$ with $z=(p,v)$. Append the two cubic-band rows. Denote the resulting system by
+
+$$
+\widetilde C_{ij}z\le\widetilde h_{ij}+c k,
+$$
+
+where $k$ is zero on the physical rows and $64$ on each added row. For every independent eight-row basis $B$, compute
+
+$$
+z_B(c)=\widetilde C_{ij,B}^{-1}(\widetilde h_{ij,B}+ck_B).
+\tag{38.13}
+$$
+
+Retain exactly the $c\ge0$ where this point satisfies all twenty inequalities. Each such domain is an interval, a point or empty, possibly unbounded. Then $V(c)$ is half the largest $x^\top(p_B(c)-v_B(c))$ among feasible bases and permitted components. This describes the value by finitely many determinant expressions and scalar linear inequalities, including degenerate vertices. When $m_0=H$, first parametrize the two mass-$H$ slices and use independent six-row bases in their combined six-dimensional affine space.
+
+The value is nondecreasing and continuous for positive $c$. For continuity from smaller bands, contract a feasible chord slightly toward zero, giving strict band slack and arbitrarily small target loss; compactness gives the other bound. The finite formula is consequently continuous piecewise affine, with finitely many pieces, and eventually equals $D$. No global concavity is needed for the unknown-label maximum.
+
+Let $c_{\rm sat}=\inf\{c\ge0:V(c)=D\}$. Its maximizing-face formula remains (37.4): for each nonempty global maximizing face $\mathcal F_{ij}$ take the interval image $a_3(\mathcal F_{ij})=[A_{ij},B_{ij}]$, and
+
+$$
+c_{\rm sat}=\frac1{64}\min_{\mathcal F_{ij}\ne\varnothing}
+\max\{A_{ij},-B_{ij},0\}.
+\tag{38.14}
+$$
+
+If $c_{\rm sat}>0$, the finite value formula supplies $0<\varepsilon_0<c_{\rm sat}/2$ and a finite slope $\Lambda>0$ such that
+
+$$
+D-V(c_{\rm sat}-\varepsilon)=\Lambda\varepsilon,
+\qquad 0\le\varepsilon\le\varepsilon_0.
+\tag{38.15}
+$$
+
+Choose the last affine interval before saturation. Continuity fixes its intercept at $D$. A zero slope would give earlier saturation, so the slope is strictly positive. Both the interval and slope are determined by (38.13).
+
+Combining (38.10) and (38.15), for $\varepsilon_T=c_{\rm sat}-\delta/T^3\in[0,\varepsilon_0]$,
+
+$$
+\Lambda\varepsilon_T-C\sqrt T
+\le R_3(T,\delta)-R_\infty(T,\delta)
+\le\Lambda\varepsilon_T+CT.
+\tag{38.16}
+$$
+
+The same bounds hold with $\mathcal R_{S_4}$ in place of $R_\infty$. Thus, when $\varepsilon_T>0$ and $\varepsilon_T/\sqrt T\to\infty$, the gap is asymptotic to $\Lambda\varepsilon_T$ and every cap-three causal policy has larger worst-case risk than the displayed four-age design for sufficiently small $T$. This does not determine the $O(\sqrt T)$ cubic boundary window or exact finite-$T$ equality on general cubic faces. If $c_{\rm sat}=0$, (38.16) asserts no positive-cubic-ratio separation.
+
+## 39. An exact six-contact certificate and its first physical threshold
+
+The signal coordinates of §38 retain the original coupled constraints. In particular the following threshold is computed in native endpoint variables, rather than in an unrestricted polynomial-drift class.
+
+### 39.1. Alternant and signed measure
+
+**Theorem 39.1 (Exact six-age recovery up to the physical ray boundary).** For all sufficiently small $T>0$ there are six distinct ages
+
+$$
+0=t_0<t_1<\cdots<t_5=T,\qquad
+t_i=Ts_i(T),\qquad
+s_i(T)=\frac{1-\cos(i\pi/5)}2+O(T),
+\tag{39.1}
+$$
+
+and a signed measure $\nu_T=\sum_i\nu_i\delta_{t_i}$, depending only on the fixed graph, such that every weight is nonzero with sign $(-1)^{5-i}$ and
+
+$$
+\sum_i\nu_i=\sum_it_i\nu_i=\sum_it_i^2\nu_i=0,\qquad
+\sum_i\nu_ie^{-t_iL_+}Pb=x,\qquad
+T^5\|\nu_T\|_{\rm TV}=512\kappa+O(T).
+\tag{39.2}
+$$
+
+The heat moment is also $x$ for $L_-$. Let $\widehat r_T\in\mathcal S$ be the unit alternant constructed below. For each permitted $(i,j)$ solve the finite native-endpoint LP
+
+$$
+\begin{array}{ll}
+\text{maximize}&a\\
+\text{subject to}&\theta=(p,\alpha),\ \eta=(v,\beta)\in\mathcal A,\quad a\ge0,\\
+&\ell_k(Q_ip-Q_jv,\alpha-\beta)=a\ell_k(\widehat r_T),\quad 0\le k\le5.
+\end{array}
+\tag{39.3}
+$$
+
+Put $a_{\max}(T)$ equal to the largest of these LP values and define
+
+$$
+\delta_{\rm phys}(T)=a_{\max}(T)/2.
+\tag{39.4}
+$$
+
+This is positive and finite. For the chosen known- or unknown-label convention,
+
+$$
+R_N(T,\delta)=R_\infty(T,\delta)=\delta\|\nu_T\|_{\rm TV},
+\qquad 0\le\delta\le\delta_{\rm phys}(T),\quad N\ge6.
+\tag{39.5}
+$$
+
+For every $\delta>\delta_{\rm phys}(T)$,
+
+$$
+R_\infty(T,\delta)\le R_6(T,\delta)
+\le\mathcal R_{\{t_0,\ldots,t_5\}}(T,\delta)
+<\delta\|\nu_T\|_{\rm TV}.
+\tag{39.6}
+$$
+
+Thus (39.4) is exactly the first physical threshold of this unbiased certificate. For $0<\delta<\delta_{\rm phys}(T)$, every finite deterministic design omitting any one of these six contacts has strictly greater risk than (39.5).
+
+**Construction of the alternant.** Define
+
+$$
+F_j(T,s)=T^{-j}h_j(Ts),\qquad 0\le j\le5.
+$$
+
+These extend analytically through $T=0$, with $F_j(T,s)=s^j+O(T^{6-j})$ in every fixed $C^k[0,1]$ norm. Seek $q_0,\ldots,q_5$ and four interior ages $s_1,\ldots,s_4$ such that
+
+$$
+r_T(s)=\sum_{j=0}^5q_j(T)F_j(T,s),\qquad
+r_T(s_i)=(-1)^{5-i}\ (0\le i\le5),\quad
+r_T'(s_i)=0\ (1\le i\le4),
+\tag{39.7}
+$$
+
+with $s_0=0,s_5=1$. At $T=0$ take $C_5(2s-1)$, whose coefficients in ascending order are
+
+$$
+(-1,50,-400,1120,-1280,512).
+$$
+
+The ten-equation Jacobian is invertible. The six value equations have an invertible Vandermonde coefficient block and zero age derivatives at the four interior extrema. The four derivative equations have a diagonal age block with nonzero second derivatives. The implicit function theorem gives the branch (39.7), with $O(T)$ changes in coefficients and ages. Uniform $C^2$ convergence makes $r_T'$ strictly monotone near each of the four simple limiting derivative roots and bounded away from zero elsewhere. There are exactly four interior stationary points, and therefore
+
+$$
+\|r_T\|_{[0,1]}=1,\qquad
+\{s:|r_T(s)|=1\}=\{s_0,\ldots,s_5\}.
+\tag{39.8}
+$$
+
+This proves the continuum band from exact contact equations and derivative control. It does not use a sampled grid. Equivalently, the usual exponential zero count bounds a nonzero derivative in $\mathcal S$ by four zeros: its second derivative is a sum of three distinct real exponentials, with at most two zeros; apply Rolle twice. The polynomial-only case has at most one derivative zero.
+
+Set $\widehat r_T(t)=r_T(t/T)$. At the six nodes the evaluation map on $\mathcal S$ is invertible. There are unique weights representing $\mathcal L$, characterized in the normalized basis by
+
+$$
+\sum_i\nu_iF_j(T,s_i)=\lambda_jT^{-j},\qquad 0\le j\le5.
+\tag{39.9}
+$$
+
+Inverting the limiting Vandermonde matrix gives
+
+$$
+T^5\nu_i\longrightarrow
+\frac{\kappa}{\prod_{k\ne i}(s_i(0)-s_k(0))}.
+\tag{39.10}
+$$
+
+The denominator signs are $(-1)^{5-i}$. The sum of the absolute limiting coefficient weights is the leading coefficient $512$ of $C_5(2s-1)$, proving the last part of (39.2). Testing pure calibration polynomials gives its three zero moments; testing arbitrary centered temperatures gives its heat moment. Reflection fixes $x$ and $Pb$, so the minus heat moment is the same. The zero constant moment also cancels the raw stationary mass contribution. Hence $\sum_i\nu_iY(t_i)$ estimates $x^\top p$ with error at most $\delta\|\nu_T\|_{\rm TV}$ in either label.
+
+For completeness, the positivity of $\kappa$ holds for every allowed graph, as proved in §29. Let $v$ solve $b_3^\top v=b_4^\top v=0$, $b_5^\top v=1$ and put $W=J^3v$ in the centered basis. The first two equations imply $W_1=W_2=0$. Since $(J^2)_{13}=-aq$, the last gives $W_3=120/((\sqrt3/2)aq)>0$. Conjugating $J$ by $\operatorname{diag}(1,1,-1)$ gives a positive definite tridiagonal matrix with strictly negative adjacent off-diagonal entries. Its inverse, and hence inverse cube, have strictly positive entries. Undoing the conjugation yields $v_1<0<v_3$. Here $x_1=-6/\sqrt{42}<0$, $x_2=0$ and $x_3=1/\sqrt7>0$, so $\kappa=x^\top v>0$.
+
+**Uniqueness of the unconstrained maximizer.** If $g\in\mathcal S$ and $\|g\|_{[0,T]}\le1$, then
+
+$$
+\mathcal L(g)=\sum_i\nu_ig(t_i)\le\|\nu_T\|_{\rm TV}.
+\tag{39.11}
+$$
+
+Equality forces $g(t_i)=\operatorname{sign}\nu_i$ at all six nodes. Invertible evaluation forces $g=\widehat r_T$. This proves global uniqueness, not merely stationarity of a candidate alternant. The same uniqueness holds if the norm constraint in (39.11) is imposed only at the six contacts.
+
+### 39.2. Exact physical reach and strictness beyond it
+
+Each problem (39.3) is a finite LP with fifteen variables before its six equalities: two complete seven-dimensional native parameters and the scalar $a$. Six-jet equality is equality of entire signals. Its physical endpoint set is compact, and zero lies in the interior of each six-dimensional signal image, even at fixed mass, by the zero-mass right inverse and the common relative-interior parameter (38.4). Thus $0<a_{\max}(T)<\infty$, and the maximum is attained.
+
+For $0\le2\delta\le a_{\max}$, take a maximizing component and mix both of its endpoints toward (38.4) by the common ratio $2\delta/a_{\max}$ on their original deviations. Their signal contrast becomes exactly $2\delta\widehat r_T$. The endpoints retain all native inequalities. Assign errors $-\delta\widehat r_T$ and $+\delta\widehat r_T$. These entire records agree, and their half-target gap is
+
+$$
+\delta\mathcal L(\widehat r_T)=\delta\|\nu_T\|_{\rm TV}.
+$$
+
+The pair, labels and analytic errors are fixed before the private seed. This lower bound applies to every policy and matches the six-age estimator, proving (39.5).
+
+If $\delta>\delta_{\rm phys}$, the physical signal $2\delta\widehat r_T$ does not exist. Apply (39.11) using only the six contacts to the compact set of physical compatible chords there. Every such chord has target at most $2\delta\|\nu_T\|_{\rm TV}$; equality would force that nonexistent signal. The compact maximum is strictly smaller. Its finite-data compatible midpoint proves (39.6). This establishes the strict inequality using an actual finite design.
+
+If $0<\delta<\delta_{\rm phys}$, the contracted endpoints used above are strictly interior in all nonconstant native inequalities. Their chord therefore has an open signal neighborhood. Suppose a finite design attains the value in (39.5). At $2\delta\widehat r_T$, its only active sample slabs are contacts of this alternant. Finite-dimensional LP optimality, with no physical boundary normal at this chord, requires $\mathcal L$ to be a nonnegative combination of the corresponding signed evaluation rows. The representation on all six contact rows is unique and has all six coefficients strictly positive after extracting their signs, by (39.9)–(39.10). Omitting a contact makes that representation impossible. This proves the strict fixed-design assertion. It does not by itself prove a statement about arbitrary randomized causal policies; §40 supplies that argument.
+
+### 39.3. Approach to the quintic saturation coefficient
+
+Define the actual physical first-five-jet width
+
+$$
+D_5=\frac12\max\{X(z):z\in\mathcal C,\ \ell_0(z)=\cdots=\ell_4(z)=0\}.
+\tag{39.12}
+$$
+
+Then $D_5>0$, and
+
+$$
+\frac{\delta_{\rm phys}(T)}{T^5}
+=\frac{D_5}{512\kappa}+O(T).
+\tag{39.13}
+$$
+
+To prove this with the full physical constraints, let $K_{ij}$ be the six-jet image of $\mathcal A_i-\mathcal A_j$. Each is a full-dimensional compact convex polytope in $\mathbb R^6$ containing zero in its interior. Write $\varrho_{ij}(v)=\max\{a\ge0:av\in K_{ij}\}$ for $v\ne0$ and $\varrho_K=\max_{\mathcal I}\varrho_{ij}$. In a facet presentation $c_l^\top z\le h_l$ with $h_l>0$,
+
+$$
+\varrho_{ij}(v)^{-1}=\max_l c_l^\top v/h_l>0.
+$$
+
+Thus each radial function, and their finite maximum, is locally Lipschitz away from zero. By (39.7),
+
+$$
+u_T=T^5(\ell_0(\widehat r_T),\ldots,\ell_5(\widehat r_T)),\qquad
+(u_T)_j=T^{5-j}q_j(T),\qquad u_T=512e_5+O(T).
+$$
+
+The defining LPs give exactly
+
+$$
+\delta_{\rm phys}(T)/T^5=\tfrac12\varrho_K(u_T).
+\tag{39.14}
+$$
+
+On the first-five-jet kernel, $X=\kappa\ell_5$. Its positive $\ell_5$ reach is $2D_5/\kappa$, strictly positive by interiority. Therefore $\varrho_K(512e_5)=2D_5/(512\kappa)$. Local Lipschitz continuity proves (39.13). This remains valid when maximizing native endpoints have zero coordinates or active mass-coupled gain bounds, and when the maximizing label component changes.
+
+For a known label, at $\delta=\delta_{\rm phys}$ a design with at most five ages already attains (39.5). Indeed the convex signal chord polytope has a nonzero supporting functional $g$ at $2\delta\widehat r_T$. Since zero is interior, $g(\widehat r_T)>0$ and $h_K(g)=2\delta g(\widehat r_T)$. Represent $g$ uniquely by weights $\nu_g$ on the six contacts. Starting from $\nu_T$, subtract $\alpha\nu_g$ until the first signed coefficient becomes zero; some coefficient must decrease because $\sum_i\operatorname{sign}(\nu_i)(\nu_g)_i=g(\widehat r_T)>0$. The remaining measure $\mu$ has at most five atoms, the retained contact signs, and
+
+$$
+\|\mu\|_{\rm TV}=\|\nu_T\|_{\rm TV}-\alpha g(\widehat r_T).
+$$
+
+Its residual functional is $\alpha g$. Add the midpoint of this residual's range over the absolute physical signal set. The error bound is
+
+$$
+\delta\|\mu\|_{\rm TV}+\tfrac\alpha2h_K(g)
+=\delta\|\nu_T\|_{\rm TV}.
+$$
+
+For unknown labels the union of chord polytopes need not be convex, so a radial boundary point need not have such a globally supporting functional. This five-age conclusion at the threshold is asserted only for a known label. In either convention (39.13) identifies the first physical threshold of the six-age unbiased certificate; it does not identify an exact arbitrary-causal transition throughout a shrinking boundary window.
+
+## 40. Quantitative arbitrary-causal lower bounds from pre-seed physical priors
+
+The following proof makes explicit why a path-dependent interpolation calculation is legitimate without choosing an adversarial parameter after seeing the private seed. It quantitatively extends the localized Gaussian comparison in §27, using the actual physical polytope of §38.
+
+### 40.1. A uniform fixed-prior comparison
+
+Use $r=3$ or $r=5$. Choose complete native endpoints whose first $r$ contrast jets vanish. Contract them by fraction $\eta>0$ toward (38.4). In label $i$ implement the zero-mass direction $Re_j$ by reflecting its centered temperature part with $Q_i$ and keeping its calibration part. This produces the same response function $h_j$ in both labels. For sufficiently small fixed $k>0$, all coefficient perturbations
+
+$$
+\sum_{j=0}^{r-1}Z_jRe_j,\qquad \|Z\|\le b_*,\qquad b_*=k\eta,
+\tag{40.1}
+$$
+
+are feasible at both contracted endpoints in their own native coordinates. In particular temperatures stay nonnegative, masses are preserved, and all gains obey the bounds proportional to their endpoint mass. This holds in the fixed-mass slice as well.
+
+At each endpoint draw $Z\sim N(0,b_*^2I_r)$ conditioned on $\|Z\|\le b_*$, and set the error curve identically zero. These are two physical input laws, each choosing its label and complete parameter before and independently of the private seed. Symmetry preserves each base target mean.
+
+Their base contrast at normalized age $s$ is $O(T^r)$ in $C^{r-1}[0,1]$. On any list of at most $r$ distinct ages it can be interpolated by a nuisance coefficient shift $d$ with
+
+$$
+\|d\|\le KT,
+\tag{40.2}
+$$
+
+uniformly even for arbitrarily clustered ages. To see this, extend the list to $r$ distinct normalized nodes and transform the equations by successive Newton divided differences. The matrix for $h_j(Ts)/T^j$, $j<r$, differs by $O(T)$ from the bounded triangular Newton matrix for $1,s,\ldots,s^{r-1}$, with unit diagonal. A divided difference of order $l$ is bounded by the supremum of the $l$th derivative divided by $l!$. Thus the transformed contrast is $O(T^r)$ and the scaled coefficients are $O(T^r)$. Undoing column scalings costs at most $T^{-(r-1)}$, proving (40.2). Repeats impose no new equation. The minimum-norm interpolating shift obeys the same bound.
+
+First compare the unconditioned Gaussian priors. Freeze the seed and a numerical transcript prefix. All ages chosen along that prefix are now fixed. If $A$ contains the preceding nuisance rows and $a_\pm$ their base readings, the conditional coefficient means are $A^\dagger(Y-a_\pm)$ and both conditional covariances are $b_*^2\operatorname{proj}_{\ker A}$. This follows by successive one-row Gaussian conditioning, including for Borel age rules that are discontinuous in previous answers. A dependent row gives equal point masses because the base contrast is interpolable on the augmented list.
+
+Let $d_*$ be the terminal minimum-norm shift at a common transcript. Each prefix shift is its orthogonal projection onto the prefix row span. At a new innovation row $v$, the predictive means differ by $v^\top d_*$ up to sign and the common variance is $b_*^2\|v\|^2$. The nonzero normalized innovation rows are orthonormal along a path. The sum of conditional relative entropies is consequently at most
+
+$$
+\frac{\|d_*\|^2}{2b_*^2}\le\frac{K^2T^2}{2b_*^2}.
+\tag{40.3}
+$$
+
+Pad stopped paths with dummy symbols. The relative entropy chain rule, also including the common independent seed, and Pinsker's inequality give transcript total variation $O(T/b_*)$, uniformly over all such policies.
+
+The cutoff in (40.1) does not cost a fixed probability error. Append the same independent standard Gaussian vector to each transcript law. At a terminal transcript, project it onto the terminal row null space, multiply by $b_*$ and add the corresponding posterior mean. These posterior reconstructions have the respective original unconditioned coefficient laws. At a common augmented transcript the two reconstructions differ by the minimum-norm shift $d_*$, hence by at most $KT$. Their radius-$b_*$ cutoff events can disagree only in a shell of width $KT$ about radius $b_*$. The unconditional Gaussian shell probability is $O(T/b_*)$. The difference between the two restricted augmented measures is bounded by their total variation plus this cutoff mismatch. Divide by their common positive cutoff probability $\Pr(\|N(0,I_r)\|\le1)$, then discard the extra vector. Thus the physically conditioned transcript laws also have total variation $O(T/b_*)$.
+
+Only this comparison uses interpolants depending on a numerical transcript. The actual input laws have already been drawn before the seed; no alternative, nuisance coefficient or error curve is chosen after sampling begins.
+
+### 40.2. Cap three, cap five and strict quintic separation
+
+Clip any estimate $W$ to the exact global target interval $[-3H/\sqrt{14},2H/\sqrt{14}]$. If the uncontracted endpoints have target gap $2D_r$, their contracted gap is $2(1-\eta)D_r$. The two signed lower bounds on absolute loss give equal-prior Bayes risk at least
+
+$$
+(1-\eta)D_r-\frac12|\mathbb E_+W-\mathbb E_-W|
+\ge (1-\eta)D_r-C\frac{T}{\eta}.
+\tag{40.4}
+$$
+
+Here the target means equal the base targets by symmetry, while the estimate difference is bounded by the target-interval length times transcript total variation. The supremum over fixed admissible inputs dominates this Bayes average. Take $\eta=\sqrt T$.
+
+For $r=3$, choose endpoints attaining $D$ in (38.9), including their cancelling calibrations. This proves $R_3(T,\delta)\ge D-C\sqrt T$ for every $\delta\ge0$, completing Theorem 38.1. For $r=5$, choose endpoints attaining (39.12). The same argument proves
+
+$$
+R_5(T,\delta)\ge D_5-C\sqrt T,\qquad \delta\ge0,
+\tag{40.5}
+$$
+
+for all sufficiently small $T$. Both bounds cover unknown labels, repeats, arbitrary Borel causal ages, early stopping and independent private randomization. The constants depend only on the fixed physical parameters. The choice $e=0$ makes the lower bound valid at every noise radius.
+
+Put $c_5=D_5/(512\kappa)>0$. For any fixed $0\le c_+<c_5$, (39.13) ensures $\delta\le\delta_{\rm phys}(T)$ uniformly when $0\le\delta/T^5\le c_+$ and $T$ is sufficiently small. Equations (39.2), (39.5) and (40.5) then give
+
+$$
+\begin{aligned}
+R_6(T,\delta)&=R_\infty(T,\delta)=\delta\|\nu_T\|_{\rm TV},\\
+R_5(T,\delta)-R_6(T,\delta)
+&\ge D_5-512\kappa\,\frac{\delta}{T^5}-C\sqrt T>0.
+\end{aligned}
+\tag{40.6}
+$$
+
+Thus six fixed ages attain the exact finite-horizon whole-record value, and every policy with cap at most five has strictly larger minimax risk on each such compact subthreshold quintic range. This includes $\delta=0$. The bound does not settle the exact randomized causal minimum at the first physical threshold, or ratios approaching $c_5$ inside its $O(\sqrt T)$ boundary window. Likewise the cubic estimate (38.16) leaves its stated boundary window unresolved. Finer cubic ratios $\delta/T^3\to0$ still require the separate quartic, quintic and intermediate regimes of §§28–29; they do not share a single constant $D_4$.
+
+### 40.3. Sources, independent audit and native checks
+
+The source baseline is Theory commit `795f143dcc623e0721939e549b125e29e6f0efd4`, specifically §§27–29 and §37 of this article, and main commit `bed19e64f554fd32d45b8407987b9e17534ffb4e`, specifically `D5/S3/Observer/Linear/FourVertexPortPulses.lean`. Both were read from their exact commit objects. The main source supplies the physical graph and pulse-endpoint theorems; it does not formalize the statistical theorems in §§38–40. No Lean build or new kernel acceptance is claimed.
+
+The ordinary source independently audited for this append is `crossdomain-dec06-round7/port/proof.txt` (6 December 2026). Its predecessors are `four-vertex-mass-coupled-causal-20261202/proof.txt`, `four-vertex-low-query-causal-20261201/proof.txt`, and `four-vertex-exact-drift-optimal-design/proof.txt`. The six-contact implicit-function construction and the localized Gaussian innovation/truncation method reuse the last source's methods, with native feasibility enforced here. The cubic leading limits, hard-cap leading values and positivity of $\kappa$ remain attributed to §§27–29; the cubic saturation formula remains attributed to §37. The additions are the uniform error bounds, finite value formula and shrinking-window estimate, together with exact finite-horizon six-age equality up to the native LP boundary and its $O(T)$ normalized threshold asymptotic.
+
+The accompanying independent native diagnostic `audit.py` checks exact cubic and quintic coefficient weights, the raw vertex-to-centered matrix identity, strict graph-edge positivity, mass preservation, all six contact signs, stationarity equations and heat/calibration moments. It also solves the actual finite native-endpoint LPs (39.3), rather than merely testing an interior-radius lower bound. These are bounded diagnostics; the continuum band and uniform arbitrary-causal lower bounds are established by the proofs above.
+
+For $M=256$, $\gamma=1$, $q=1/256$, $H=1$ and $\epsilon_0=\epsilon_1=\rho=0.05$, the native run exits zero. It checks each ordered label pair and each of $m_0=0,1/2,1$, using 85-digit contact calculations and ordinary floating-point LP residual checks. The coefficient is $\kappa\approx0.27619308017714924$. At $T=1/1024$ and $1/2048$, respectively, $T^5\|\nu_T\|_{\rm TV}$ is approximately $143.67179206435491$ and $142.53707414874593$, approaching $512\kappa\approx141.41085705070041$. For the unknown-label LP maximum, $\delta_{\rm phys}(T)/T^5$ is approximately $0.001859936354330885$ and $0.001874742430111513$, approaching $c_5\approx0.001889672532537176$ in this fixture. The diagnostic verifies strict positivity and all mass-conditioned gain margins after an interior contraction, matched physical half-target and certificate values, and infeasibility at $1.01$ times each computed component's radial amplitude. These numerical values illustrate the theorem and are not exact numerical proofs of LP optimality or continuum assertions.
+
+The ordinary proof covers both mass boundary cases and every allowed fixed graph parameter, with all native positivity constraints retained. The remaining finite-horizon boundary-window questions stated above, and formal statistical verification, remain open within this contribution.
+
+## 追加锚（本行以下为增补区）

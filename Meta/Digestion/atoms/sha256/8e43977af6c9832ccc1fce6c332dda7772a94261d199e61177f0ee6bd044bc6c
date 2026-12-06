@@ -1,0 +1,47 @@
+**Theorem 38.1 (Quantitative global cubic approximation).** For every fixed $0<c_-\le c_+<\infty$ there are $C<\infty$ and $T_0>0$ such that, uniformly for $c\in[c_-,c_+]$, $0<T<T_0$ and every $N\ge4$,
+
+$$
+\begin{aligned}
+|R_\infty(T,cT^3)-V(c)|&\le CT,\\
+|R_N(T,cT^3)-V(c)|&\le CT,\\
+D-C\sqrt T\ \le R_3(T,cT^3)&\le D+CT.
+\end{aligned}
+\tag{38.10}
+$$
+
+The actual fixed design $S_4=\{0,T/4,3T/4,T\}$ has $|\mathcal R_{S_4}(T,cT^3)-V(c)|\le CT$. Every lower bound in (38.10) allows arbitrary private-seed causal sampling.
+
+**Proof of the four-age and whole-record bounds.** Taylor remainders through degree three are $O(T^4)$ uniformly on the compact physical chord components. The cubic leading-coefficient weights on $(0,1/4,3/4,1)$ are
+
+$$
+(-16/3,32/3,-32/3,16/3),\qquad \sum|w_i|=32.
+$$
+
+For a chord compatible at $S_4$, interpolation therefore gives
+
+$$
+\ell_0=O(T^3),\quad \ell_1=O(T^2),\quad \ell_2=O(T),\quad
+|\ell_3|\le64c+KT.
+\tag{38.11}
+$$
+
+Contract its complete native endpoints by fraction $AT$ toward (38.4), then correct its first three jets to zero at one endpoint using $R$, preserving jets three through five. This correction is $O(T)$, with a bound independent of fixed $A$ when $AT\le1$. Taking $A$ large provides the required native slack. Since contraction scales $\ell_3$, also take $A\ge K/(64c_-)$, increasing constants if necessary, so the resulting cubic jet has magnitude at most $64c$. The repaired physical pair belongs to (38.9), and its target changes by $O(T)$. Equation (38.7) gives $\mathcal R_{S_4}\le V(c)+CT$.
+
+Conversely choose a maximizing native pair in (38.9), with cancelling gains selected at its own masses. Contract it by fraction $AT$. If $l$ is the contracted cubic jet, use $R$ to prescribe its lower three jets so that its Taylor polynomial through degree three, at $t=Ts$, becomes
+
+$$
+\frac{T^3l}{32}C_3(2s-1),\qquad
+C_3(2s-1)=32s^3-48s^2+18s-1.
+\tag{38.12}
+$$
+
+The changes are $O(T^3),O(T^2),O(T)$ in those jets and $O(T)$ in native parameter space; the cubic jet is unchanged. Its signal norm is at most
+
+$$
+2cT^3(1-AT)+K'T^4\le2cT^3
+$$
+
+for a fixed sufficiently large $A$, uniformly since $c\ge c_-$. The same contraction supplies native feasibility for the repair. The half-target gap is $V(c)-O(T)$. Continuous opposite half-contrast errors give identical entire records, before any seed is drawn. This proves the whole-record lower bound and, by the fixed-age upper bound, both first lines of (38.10).
+
+For the three-age upper bound use $S_3=\{0,T/2,T\}$. Quadratic interpolation and the uniformly bounded cubic remainder give the same lower-jet defects $O(T^3),O(T^2),O(T)$. Contract by $AT$ and repair them using $R$. The resulting pair belongs to the zero-lower-jet set defining $D$ and its target differs by $O(T)$. Thus $R_3\le D+CT$. The arbitrary-causal lower bound $D-C\sqrt T$ is proved in §40. $\square$
+

@@ -1,0 +1,9 @@
+**Uniqueness of the unconstrained maximizer.** If $g\in\mathcal S$ and $\|g\|_{[0,T]}\le1$, then
+
+$$
+\mathcal L(g)=\sum_i\nu_ig(t_i)\le\|\nu_T\|_{\rm TV}.
+\tag{39.11}
+$$
+
+Equality forces $g(t_i)=\operatorname{sign}\nu_i$ at all six nodes. Invertible evaluation forces $g=\widehat r_T$. This proves global uniqueness, not merely stationarity of a candidate alternant. The same uniqueness holds if the norm constraint in (39.11) is imposed only at the six contacts.
+

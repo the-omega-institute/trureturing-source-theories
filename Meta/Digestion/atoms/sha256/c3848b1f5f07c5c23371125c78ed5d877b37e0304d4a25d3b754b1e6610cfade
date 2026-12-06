@@ -1,0 +1,48 @@
+### 38.3. A finite value formula and the shrinking saturation window
+
+There is a finite piecewise affine formula for all of $V(c)$. Write the eighteen native inequalities of (38.8), including positivity and the mass bounds, as $C_{ij}z\le h_{ij}$ with $z=(p,v)$. Append the two cubic-band rows. Denote the resulting system by
+
+$$
+\widetilde C_{ij}z\le\widetilde h_{ij}+c k,
+$$
+
+where $k$ is zero on the physical rows and $64$ on each added row. For every independent eight-row basis $B$, compute
+
+$$
+z_B(c)=\widetilde C_{ij,B}^{-1}(\widetilde h_{ij,B}+ck_B).
+\tag{38.13}
+$$
+
+Retain exactly the $c\ge0$ where this point satisfies all twenty inequalities. Each such domain is an interval, a point or empty, possibly unbounded. Then $V(c)$ is half the largest $x^\top(p_B(c)-v_B(c))$ among feasible bases and permitted components. This describes the value by finitely many determinant expressions and scalar linear inequalities, including degenerate vertices. When $m_0=H$, first parametrize the two mass-$H$ slices and use independent six-row bases in their combined six-dimensional affine space.
+
+The value is nondecreasing and continuous for positive $c$. For continuity from smaller bands, contract a feasible chord slightly toward zero, giving strict band slack and arbitrarily small target loss; compactness gives the other bound. The finite formula is consequently continuous piecewise affine, with finitely many pieces, and eventually equals $D$. No global concavity is needed for the unknown-label maximum.
+
+Let $c_{\rm sat}=\inf\{c\ge0:V(c)=D\}$. Its maximizing-face formula remains (37.4): for each nonempty global maximizing face $\mathcal F_{ij}$ take the interval image $a_3(\mathcal F_{ij})=[A_{ij},B_{ij}]$, and
+
+$$
+c_{\rm sat}=\frac1{64}\min_{\mathcal F_{ij}\ne\varnothing}
+\max\{A_{ij},-B_{ij},0\}.
+\tag{38.14}
+$$
+
+If $c_{\rm sat}>0$, the finite value formula supplies $0<\varepsilon_0<c_{\rm sat}/2$ and a finite slope $\Lambda>0$ such that
+
+$$
+D-V(c_{\rm sat}-\varepsilon)=\Lambda\varepsilon,
+\qquad 0\le\varepsilon\le\varepsilon_0.
+\tag{38.15}
+$$
+
+Choose the last affine interval before saturation. Continuity fixes its intercept at $D$. A zero slope would give earlier saturation, so the slope is strictly positive. Both the interval and slope are determined by (38.13).
+
+Combining (38.10) and (38.15), for $\varepsilon_T=c_{\rm sat}-\delta/T^3\in[0,\varepsilon_0]$,
+
+$$
+\Lambda\varepsilon_T-C\sqrt T
+\le R_3(T,\delta)-R_\infty(T,\delta)
+\le\Lambda\varepsilon_T+CT.
+\tag{38.16}
+$$
+
+The same bounds hold with $\mathcal R_{S_4}$ in place of $R_\infty$. Thus, when $\varepsilon_T>0$ and $\varepsilon_T/\sqrt T\to\infty$, the gap is asymptotic to $\Lambda\varepsilon_T$ and every cap-three causal policy has larger worst-case risk than the displayed four-age design for sufficiently small $T$. This does not determine the $O(\sqrt T)$ cubic boundary window or exact finite-$T$ equality on general cubic faces. If $c_{\rm sat}=0$, (38.16) asserts no positive-cubic-ratio separation.
+
