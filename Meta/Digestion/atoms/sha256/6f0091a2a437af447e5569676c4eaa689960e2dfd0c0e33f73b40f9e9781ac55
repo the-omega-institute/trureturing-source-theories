@@ -1,0 +1,35 @@
+**Theorem 32.1 (Weighted circuit criterion).** Let $G$ be a finite
+oriented mask graph, with a signed additive gain on each edge in
+$\mathbb Z/r$, where $r>1$. The integral input is a circulation, and
+fixed probes $S$ read its physical edge coefficients modulo $d$.
+If $r\mid d$, the minimum projected Hamming distance between distinct
+total gains equals
+$$
+ \delta(S)=\min_{\substack{C\text{ simple circuit in }G\\
+                         H(C)\ne0\bmod r}} |C\cap S| .
+\tag{32.1}
+$$
+The same distance applies to the zero test. The minimum of an empty
+set is infinity. The fixed readout recovers either target under
+$\tau$ arbitrary static substitutions if and only if
+$\delta(S)\ge 2\tau+1$. If $r\nmid d$ and an integral circuit has
+unit total gain, even the full honest residue word cannot recover
+either target.
+
+Proof. Take any difference of two compatible residue circulations
+with different gains. In its nonzero support choose a spanning
+forest and subtract the appropriate multiples of the fundamental
+circuits. The remaining forest circulation is zero by leaf
+elimination. This works in $\mathbb Z/d$, including nonunits.
+Reduction to $\mathbb Z/r$ is a group map, so at least one of
+those simple circuits has nonzero gain. Its queried support is
+contained in the projected difference support. Conversely that
+unit circuit already gives an integral input against zero
+with the stated distance and distinct zero status. The distance
+criterion follows by the triangle inequality. Two distinct
+targets at projected distance at most $2\tau$ admit a common
+static transcript by splitting the differing positions into sets
+of size at most $\tau$. Extend that transcript honestly outside
+$S$ for each of the two inputs. If $r\nmid d$, add $d$ times a
+unit-gain circuit to zero to obtain the impossibility.
+

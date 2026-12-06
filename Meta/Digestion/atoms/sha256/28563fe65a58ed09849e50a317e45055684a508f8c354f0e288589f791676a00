@@ -1,0 +1,35 @@
+**Proposition 32.2 (Shortest circuit calculation over a binary-encoded modulus).**
+For nonnegative weights $w_e$, the least weight of a simple
+circuit with nonzero gain is computable in polynomial bit
+complexity in the graph, integer weight encoding, and $\log r$.
+Allow parallel edges, loops and zero weights.
+
+Proof. For each root $s$ construct a shortest-path tree in its
+component, breaking zero-weight ties using the number of edges.
+Write $d_s(v)$ for its distance and $\ell_s(v)$ for the gain
+of its root path modulo $r$. For each oriented edge $uv$ in
+the component with $\ell_s(u)+H(uv)-\ell_s(v)\ne0$, record
+$d_s(u)+w_{uv}+d_s(v)$. Every such value is the weight of a
+closed walk of nonzero gain. Splitting at repeated vertices
+gives a simple circuit of nonzero gain of no larger weight.
+In the other direction, let $s$ be a vertex of a least-weight
+nonzero-gain circuit $C$. The edge inconsistencies sum around
+$C$ to its gain, so some edge $uv$ is inconsistent. The two
+arcs from $s$ to its endpoints along $C$ without that edge
+give an upper bound $w(C)-w_{uv}$ for $d_s(u)+d_s(v)$.
+Taking the minimum gives equality. A shortest-path search
+and gain arithmetic per root suffice, independent of the
+number of possible gain residues.
+
+A promised transcript can be decoded for fixed $\tau$ in
+polynomial bit complexity with $d$ supplied in binary.
+Enumerate the subsets of at most $\tau$ queried coordinates
+to leave unconstrained. The prescribed remaining entries
+extend to a residue circulation exactly when their boundary
+sums to zero in every connected component of the complement.
+A spanning forest routes the missing boundary and therefore
+constructs a compatible candidate on each feasible branch.
+When (32.1) certifies recovery, every feasible branch gives
+the same gain. This uses at most
+$\sum_{j=0}^{\tau}\binom{|S|}{j}$ component and forest calculations.
+

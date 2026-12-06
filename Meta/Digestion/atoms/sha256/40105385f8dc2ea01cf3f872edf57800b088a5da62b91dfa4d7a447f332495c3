@@ -1,0 +1,56 @@
+**Theorem 33.1 (Exact fixed query counts with geometry held fixed).**
+Let $J$ be any finite simple source graph with $m\ge1$ edges
+and minimum vertex-cover size $\nu(J)$. Orient its edges as
+in the physical mask model. Stretch each row into paths
+$(U,P,L,Q)$ of lengths $(s,s+1,s,s+1)$ for a fixed integer
+$s\ge1$. Keep the single physical vertical at each source
+vertex. Gain one is carried by $U$ and $Q$, and gain zero
+by $P$ and $L$. Suppose $r>1$ divides the physical reply
+modulus $d$. The exact minimum fixed size for the gain
+modulo $r$ and for its zero test is
+$$
+ \begin{cases}
+  2m(2\tau+1),&0\le\tau<s,\\
+  2m(2s+1)+\nu(J),&\tau=s .
+ \end{cases}
+\tag{33.1}
+$$
+For $\tau>s$ recovery is impossible. The lower bounds also
+hold for zero-error randomized fixed readouts with uniform
+hard caps.
+
+Proof. Each source row has two disjoint single-layer
+connectors of length $2s+1$, each with unit gain up to sign.
+Each needs at least $2\tau+1$ queries by Theorem 32.1.
+Thus more than $s$ substitutions are impossible and the
+first line is a lower bound. At $\tau=s$ every horizontal
+is required. The rectangle between $U$ and $L$ has $2s$
+horizontals and both endpoint verticals. It has gain one,
+so the chosen verticals must cover every source edge.
+
+For $\tau=0$, use one segment of each $U$ and $Q$.
+For $1\le\tau<s$ take counts
+$(\tau,\tau+1,\tau+1,\tau)$ in path order and no verticals.
+If a residue difference has nonzero source totals $T$,
+source conservation forces at least three active rows,
+because the source is simple. Each has some nonzero path,
+so the cost is at least $3\tau\ge2\tau+1$. If every total
+is zero, some row has nonzero gain modulo $r$ when the
+difference has nonzero gain. That row has at least two
+nonzero paths. With exactly two, their types must lie in
+opposite gain classes $\{U,Q\}$ and $\{P,L\}$, giving cost
+$2\tau+1$. Three or more also give the required cost.
+
+At $\tau=s$, choose all horizontals and a vertex cover.
+When $T$ is nonzero, at least three rows cost at least $s$
+each. When $T=0$ and the gain is nonzero, at least one row
+is active and contributes nonzero gain. The only such row
+support of horizontal weight below $2s+1$ has exactly $U,L$.
+If any other row is active, it costs at least another $2s$.
+If this row is alone, the shared vertical equations force
+a nonzero coefficient at both endpoints. A cover vertex
+then gives the missing query. All witnesses and opposite
+responses are finite residue words and can be fixed before
+a private seed. Intersect the probability-one success and
+cap events on this finite set for the randomized bound.
+
