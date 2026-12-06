@@ -1,0 +1,24 @@
+**Theorem 310.1 (complete positive faithful crossover).** If $\beta\varepsilon\to L<\infty$, on every nonempty compact faithful set $\mathcal K$ the actual deficit (299.2) converges uniformly to
+$$
+F_L(\rho)=E_{W,1}(\rho)-A_L H(\rho)+\frac{e^{-L}}2\sum_{j\in C} Q_j(\rho).
+\tag{310.1}
+$$
+The minimum of $F_L$ on $\mathcal K$ is strictly positive, also at $L=0$. The minimum of the original deficit converges to this positive minimum. This holds for every physical sign pattern and arbitrary complex faithful states.
+
+Proof. The expansion is obtained in (300.3) with no relation required between $\varepsilon$ and $u$. On any fixed faithful compact set, matrix powers admit uniform expansion and $M_j=1-w_j+O(\varepsilon)$ and $M'_j=w_j-\varepsilon Q_j+O(\varepsilon^2)$. The scalar part of the bracket in (300.3), after substituting $M_j=1-w_j$ and $M'_j=w_j$, is exactly
+$$
+(1-v)\left[
+\frac{w_j(u-2uv+u^2v)}{1-u^2v^2}-\frac{(1-w_j)u}{1+uv}
+\right].
+$$
+Its contribution multiplied by $c_p$ is $O(\beta u)$ since $1-v\le\beta\varepsilon$. The differences of the mixed traces then contribute $O(u)+vQ_j/2+o(1)$. Also $\alpha_p(\beta)\to A_L$ and the scalar logarithm term in (300.3) tends uniformly to zero. The finite-temperature warm cell limit is (308.4)'s energy, proving (310.1).
+
+One has $0\le b_L<1/2$, with $b_L>0$ for $L>0$. Combining (308.4) and (309.2) gives
+$$
+F_L(\rho)>
+\left(\tfrac12-b_L\right)D(\rho\Vert D_W\otimes\rho_C)
+ + b_L S(\rho_C)
+ + \tfrac12 e^{-L}D(\widetilde\rho_W\Vert D_W)\ge0 .
+$$
+The strict inequality includes $L=0$ because at least one cold mode is present. Faithful compactness and uniform convergence yield the asserted minima and the eventual sign. $\square$
+

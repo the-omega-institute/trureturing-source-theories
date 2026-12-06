@@ -1,0 +1,8 @@
+## 310. The joint low-temperature and $p\downarrow1$ regimes
+
+Retain the finite fixed warm tuple, arbitrary signs and nonempty equally cold tuple from §299. Write $\varepsilon=1/p'$, set $u=e^{-\beta(1-\varepsilon)}$, $v=e^{-\beta\varepsilon}$, and let $p\downarrow1$, $\beta\to\infty$. For $L\in[0,\infty)$ define
+$$
+A_L=\frac{1-e^{-L}}{2L},\quad A_0=\frac12,\qquad
+b_L=A_L-\frac{e^{-L}}2.
+$$
+

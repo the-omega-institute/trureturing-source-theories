@@ -1,0 +1,10 @@
+## 309. The cold entropy derivative and its strict comparison
+
+For the actual cold jump $J_j$ set
+$$
+Q_j(\rho)=\operatorname{Tr}(\rho\log\rho\,J_jJ_j^*)
+             -\operatorname{Tr}(\rho J_j\log\rho J_j^*).
+\tag{309.1}
+$$
+For faithful $\rho$ this is the derivative of $-S(T_r^0\rho)$ at $r=1$ in that mode's signed gauge. In the untwisted coordinates the matrix derivative of $T_r^0\rho$ at $1$ has blocks $A,B/2,B^*/2,-A$, so its pairing with $\log\rho$ gives (309.1).
+

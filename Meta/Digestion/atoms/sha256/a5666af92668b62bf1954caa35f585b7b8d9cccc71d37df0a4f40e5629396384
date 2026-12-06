@@ -1,0 +1,11 @@
+**Proposition 310.2 (diverging exponent-temperature product).** If instead $\beta\varepsilon\to\infty$ and $\varepsilon\to0$, let $\mathcal Z=\mathcal K\cap\{D_W\otimes\sigma:\sigma\text{ is a cold density}\}$. When $\mathcal Z$ is nonempty,
+$$
+\lim (\beta\varepsilon)\min_{\rho\in\mathcal K} \Delta_{p,\beta}(\rho)
+=\frac12\min_{D_W\otimes\sigma\in\mathcal Z}S(\sigma)>0.
+$$
+The leading coefficient is attained by each minimizing product held fixed along the path. If $\mathcal Z$ is empty, the minimum converges to $\min_{\mathcal K} E_{W,1}>0$.
+
+Proof. The same expansion gives $(\beta\varepsilon)\mathcal B_{p,\beta}\to0$ uniformly, since $\beta\varepsilon\,v\to0$ and exponential decay of $u$ dominates the polynomial factors. Also $\beta\varepsilon\alpha_p(\beta)\to1/2$. The warm energy converges uniformly and has the same zero set at the limit, by the cell formula or (308.4). Evaluate at the dominant entropy minimizer in $\mathcal Z$. For the converse, take actual minimizing states along a subsequence. When $\mathcal Z\ne\varnothing$, their warm energies tend to zero, so each cluster point belongs to $\mathcal Z$. The warm energies are nonnegative. The rescaled entropy and remainder then give the matching lower bound. For $\mathcal Z=\varnothing$ uniform convergence suffices. $\square$
+
+The source convention is Wu's arXiv v1, equations (3.54)–(3.55), and the same finite signed realization as §§299–306. The proof uses entropy data processing for finite matrix algebras, passive CAR rotations, and the trace orthogonality of Majorana words. The endpoint analysis concerns the joint limits specified above and fixed faithful compacta. Control on shrinking neighborhoods of the singular occupied limit remains open. [Jinsong Wu, arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1)
+

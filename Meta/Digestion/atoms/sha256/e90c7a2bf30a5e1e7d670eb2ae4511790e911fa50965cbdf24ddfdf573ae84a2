@@ -1,0 +1,14 @@
+## 307. Entropy concavity along thermal amplitude damping
+
+Fix a finite-dimensional auxiliary system $K$, a density $\rho=\left(\begin{smallmatrix}A&B\\ B^*&C\end{smallmatrix}\right)$ on a qubit and $K$, and $\tau=A+C$. The empty-site equilibrium mass is $a\in[0,1]$, with $d_a=\operatorname{diag}(a,1-a)$. Put
+$$
+T_r^a(\rho)=
+\begin{pmatrix}
+r A+(1-r)a\tau&\sqrt r B\\
+\sqrt r B^*&r C+(1-r)(1-a)\tau
+\end{pmatrix},
+\qquad 0\le r\le1 .
+\tag{307.1}
+$$
+All entropies use ordinary density matrices, ordinary traces, and natural logarithms.
+

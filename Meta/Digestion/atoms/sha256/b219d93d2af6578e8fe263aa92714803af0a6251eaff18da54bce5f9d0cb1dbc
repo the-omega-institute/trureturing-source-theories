@@ -1,0 +1,14 @@
+**Lemma 309.1 (strict conditional cold comparison).** Let $R_j^0$ be the signed reset to occupied ground. For faithful $\rho$, one has $Q_j(\rho)>S(R_j^0\rho)-S(\rho)$. If $R_C^0$ is the joint reset on the nonempty cold system in §299, and $\widetilde\rho_W$ its warm marginal, then
+$$
+\sum_{j\in C}Q_j(\rho)>H(\rho)+D(\widetilde\rho_W\Vert D_W).
+\tag{309.2}
+$$
+
+Proof. Convexity of the negative entropy gives the endpoint secant bound. Its strictness follows from non-affinity at the other endpoint. In the untwisted coordinates, for small $r>0$, all the lower-cluster eigenvalues of $T_r^0\rho$ lie between $c r$ and $C r$ for constants $c,C>0$. The lower bound uses $\rho\ge c I$ and $T_r^0(I)=\operatorname{diag}(rI,(2-r)I)$. The upper bound uses min-max on the empty block $rA$. The upper spectral cluster tends to the faithful $\tau$ and its total entropy differs from $S(\tau)$ by $O(r)$. To see this, set $x=\sqrt r$ and use the contour trace of the analytic function $-z\log z$ around the positive cluster. It is analytic in $x$ near zero and is even since changing the sign of $x$ conjugates the matrix by the occupation parity. The low cluster therefore produces a strictly positive entropy increment of order $r\log(1/r)$ above the linear scale. A convex function with its endpoint derivative equal to its endpoint secant would be affine. This proves the strict one-mode claim.
+
+Apply (308.3) to the cold tuple with any finite common inverse temperature. The entropy identity (308.2) expresses each conditional relative entropy as its reset entropy increment plus the Gibbs field increment. At finite inverse temperatures the product Gibbs log is a scalar minus $\sum_j\beta_j P_{j,0}$ on the modes. The marginal term on an ordinary auxiliary factor is fixed by all resets. The Gibbs increment for $R_j$ is therefore $\beta_j(w_j-a_j)$. The adjoint occupations established in §308 give precisely $\sum_{j\in C}\beta_j(w_j-a_j)$ for the joint cold reset. The two sides have the same Gibbs contribution. Subtracting those increments and taking the zero-temperature limit gives
+$$
+\sum_{j\in C}[S(R_j^0\rho)-S(\rho)]\ge S(R_C^0\rho)-S(\rho).
+$$
+The joint zero-temperature reset is supported on the occupied cold line. Its warm marginal is the sum of the cold occupation diagonal blocks conjugated by the warm sign products corresponding to the reset occupations. All these sign products commute with $D_W$. Thus $\operatorname{Tr}\widetilde\rho_W\log D_W=\operatorname{Tr}\rho_W\log D_W$, and its entropy difference above is $H(\rho)+D(\widetilde\rho_W\Vert D_W)$. The one-mode strict bounds prove (309.2). $\square$
+
