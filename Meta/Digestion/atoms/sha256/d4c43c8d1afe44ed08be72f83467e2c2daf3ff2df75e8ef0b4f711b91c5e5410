@@ -1,0 +1,71 @@
+## 325. Large L, exact cold scales and attained secondary minima
+
+Suppose $L_\beta\to\infty$ while $\varepsilon\to0$. First, a site with $t_j\le\beta/2$ forces $K_j\to\infty$ along that subsequence. If $x_j\ge1$, its numerator in (323.1) is at least $1-e^{-1}-1/2>0$. If $x_j<1$, use
+$f(x_j)\ge(1-e^{-1})x_j$ and $s_jf(L_\beta)\le x_j/L_\beta$; division by $2\varepsilon(1-\varepsilon)$ bounds $K_j$ below by a positive constant times $t_j$. Both bounds diverge under the standing assumptions.
+
+For $t_j\ge\beta/2$, the exact secant identity gives, when $b_j>0$,
+$$
+K_j=\frac{b_j}{2L_\beta(1-\varepsilon)}
+\left[f(L_\beta)-L_\beta\,
+\frac{f(L_\beta)-f(x_j)}{L_\beta-x_j}\right].
+\tag{325.1}
+$$
+The secant slope lies between $e^{-L_\beta}$ and $e^{-L_\beta/2}$. Consequently
+$$
+K_j=\frac{b_j}{2L_\beta}(1+o(1))
+\tag{325.2}
+$$
+uniformly throughout the half-cap interval, with $K_j=0$ exactly when $b_j=0$. This is a relative estimate, so it also applies to arbitrarily small positive offsets.
+
+If $b_j/L_\beta\to d_j<\infty$ for all sites, (323.2) gives the uniform unscaled limit
+$$
+\Delta_{p,\boldsymbol t}\longrightarrow E_{W,1}+\tfrac12\sum_jd_jw_j.
+\tag{325.3}
+$$
+If any $d_j>0$, its minimum is strictly positive. If some $b_j/L_\beta\to\infty$, the minimum tends to infinity, by the below-half-cap check or (325.2). These statements cover all temperature ratios, not just ratios bounded away from zero.
+
+It remains to resolve the secondary scale when
+$B=\max_jb_j=o(L_\beta)$.
+All $t_j\ge\beta/2$ eventually. Crucially, (323.2)–(323.3), retaining the exact $E_{W,p}$, give
+$$
+\Delta_{p,\boldsymbol t}=E_{W,p}-\alpha_p(\beta)H+\sum_jK_jw_j
++o_{\mathcal K}(1/L_\beta),
+\qquad L_\beta\alpha_p(\beta)\longrightarrow\tfrac12.
+\tag{325.4}
+$$
+To verify the smaller error, put the bounded $Q_j$ terms into the remainder as well. Multiplying their bound and (323.3) by $L_\beta$ gives at most constants times
+$$
+L_\beta e^{-L_\beta/2}
++L_\beta\beta e^{-(1-\varepsilon)\beta}
++L_\beta(1+\beta)e^{-(1-\varepsilon)\beta/2}\longrightarrow0.
+$$
+Here $L_\beta\le\beta/2$ for small $\varepsilon$. There is no bare $O(\varepsilon)$ term in this estimate. In general $L_\beta\varepsilon$ need not tend to zero, so replacing $E_{W,p}$ by $E_{W,1}$ before this rescaling would be unjustified.
+
+Let
+$$
+\mathcal Z=\mathcal K\cap\{D_W\otimes\sigma:\sigma\text{ is a cold density}\}.
+$$
+The unscaled uniform limit in this small-offset case is $E_{W,1}$. If $\mathcal Z=\varnothing$, the minimum converges to $\min_{\mathcal K}E_{W,1}>0$. If $\mathcal Z\ne\varnothing$, all cold factors in $\mathcal Z$ are faithful and the following sharp limits hold.
+
+If $b_j\to b_j^*<\infty$ for all $j$, then
+$$
+L_\beta\min_{\rho\in\mathcal K}\Delta_{p,\boldsymbol t}(\rho)
+\longrightarrow
+\frac12\min_{D_W\otimes\sigma\in\mathcal Z}
+\left[S(\sigma)+\sum_j b_j^*\operatorname{Tr}\sigma P_{j,0}^C\right]>0.
+\tag{325.5}
+$$
+If instead $B\to\infty$, $B=o(L_\beta)$, and $b_j/B\to\lambda_j$, then
+$$
+\frac{L_\beta}{B}\min_{\rho\in\mathcal K}\Delta_{p,\boldsymbol t}(\rho)
+\longrightarrow
+\frac12\min_{D_W\otimes\sigma\in\mathcal Z}
+\sum_j\lambda_j\operatorname{Tr}\sigma P_{j,0}^C>0.
+\tag{325.6}
+$$
+The minima on the right are attained. In (325.5), faithfulness and $k\ge1$ make the cold entropy minimum positive. In (325.6), $\lambda_j\ge0$, $\max_j\lambda_j=1$, and all occupations have a positive uniform floor on $\mathcal Z$.
+
+For both formulas, evaluate (325.4) at a minimizing product in $\mathcal Z$ for the upper bound; its warm energy vanishes for every $p$. Actual minimizing states have $E_{W,p}\to0$, by this upper bound and the vanishing other unscaled terms, so every cluster point belongs to $\mathcal Z$ by (323.6). For the lower bound retain the nonnegative, exactly scaled warm energy. In (325.5), $L_\beta K_j\to b_j^*/2$ and $H(D_W\otimes\sigma)=-S(\sigma)$. In (325.6), $(L_\beta/B)K_j\to\lambda_j/2$ and the entropy term vanishes after this rescaling. Continuity on $\mathcal K$ gives the matching lower bounds. A fixed minimizing product attains each leading coefficient; no exact finite-parameter product minimizer is asserted.
+
+Together §§324–325 imply eventual strict positivity on every fixed faithful compactum for every joint schedule $p\downarrow1$, $\min_jt_j\to\infty$. To spell out the remaining subsequence argument: at $L_\beta\to\infty$, unbounded $\max_jK_j$ contradicts any nonpositive sequence. With bounded costs, the half-cap tests force bounded $b_j/L_\beta$; extract limits $d_j$. A positive $d_j$ invokes (325.3). If all are zero, then $B=o(L_\beta)$; pass either to bounded convergent offsets and (325.5), or to $B\to\infty$, extract $b_j/B$, and apply (325.6). The empty-$\mathcal Z$ case was already positive. This also handles oscillating schedules without imposing convergence of their ratios in the theorem's overall conclusion.
+

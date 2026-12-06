@@ -1218,3 +1218,447 @@ All signs used above have specific sources: $\alpha b_jw_j\ge0$ comes from subtr
 These deductions extend the supplied bounded-offset proof and reuse the warm-kernel, faithful-minimum, projection-entropy and pure-limit inputs with their attribution retained. They do not prove positivity in an arbitrary shrinking neighborhood of the singular occupied state, or the unrestricted finite-temperature signed-spin inequality or Wu's Conjecture 3.14. The original finite problem remains open outside the established regions. The proof is an analytic append: no build, Git mutation, worktree creation, new Lean/kernel verification or official acceptance is asserted. [Jinsong Wu, arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
 
 ## 追加锚（本行以下为增补区）
+
+## 319. Critical cold separation and the asynchronous exponent crossover: conventions
+
+The numbering 319–326 is provisional, following the separately prepared asynchronous cold append; the owner may adjust it at append time. The present two advances are the critical-separation singular selection theorem and the asynchronous p-to-one faithful crossover. We do not repeat the preceding fixed-p ordinary variational theorem.
+
+Jinsong Wu is the author of the signed-spin problem, physical functional and coefficient in [arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). We use the actual signed occupation algebra of [continuation III §§80–81,142](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#80-signed-wick-generator-and-the-two-occupation-gauges) and §§299–305 of this volume, read at Theory revision `24128d5cd50dddc39e0b7507890bd1aef336feed`. The corrected entropy comparison is §311, with its negative sign in front of the reset warm relative entropy. The supplied drafts `wu-async-critical-rank-proof.txt` and `wu-async-p-one-proof.txt` propose the two advances; the proofs below independently check and expand their arguments.
+
+Fix $m\ge0$ warm sites at finite physical inverse temperatures $\beta_i^W\ge0$, followed by $k\ge1$ cold sites at $t_j\to\infty$. The actual cap is $\beta=\max_jt_j$, eventually exceeding all warm temperatures. Exchange signs are arbitrary and fixed. In §299's forward-string gauge,
+$$
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+J_i=\left(\prod_{\ell<i:\,\varepsilon_{\ell i}=-1}Z_\ell\right)e_i,
+\quad P_{i,0}=J_iJ_i^*,\quad P_{i,1}=J_i^*J_i.
+\tag{319.1}
+$$
+Thus $P_{i,0}$ is the empty occupation projection. Warm jumps act on the warm factors only. Write each cold jump as $J_{m+j}=P_j^W\otimes L_j$; its diagonal warm sign unitary commutes with
+$$
+d_t=\frac{\operatorname{diag}(e^{-t},1)}{1+e^{-t}},\qquad
+D_W=\bigotimes_i d_{\beta_i^W},\qquad
+D_{\boldsymbol t}=D_W\otimes\bigotimes_jd_{t_j}.
+$$
+The empty warm product is $D_W=1$. All states, compacta and marginals are in this gauge; a different source gauge requires simultaneous transport of the state, jumps and compactum.
+
+For $p>1$, set
+$$
+\theta=1/p,\quad c_p=pp'/2=\frac1{2\theta(1-\theta)},\quad
+U=e^{-\theta\beta},\quad V=e^{-(1-\theta)\beta},\quad a=U+V,
+\quad g=\frac{(1-U)(1-V)}{1-UV}.
+$$
+In particular $\beta\alpha_p(\beta)=c_pg$, with $\alpha_p$ exactly Wu's (3.55). Define
+$$
+\begin{gathered}
+b_j=\beta-t_j,\quad s_j=t_j/\beta,\quad q_j=e^{-t_j},
+\quad u_j=q_j^\theta,\quad v_j=q_j^{1-\theta},\\
+w_j=\operatorname{Tr}\rho P_{m+j,0},\quad
+M_j=\operatorname{Tr}(\rho^{1-\theta}J_{m+j}\rho^\theta J_{m+j}^*),
+\quad M'_j=\operatorname{Tr}(\rho^\theta J_{m+j}\rho^{1-\theta}J_{m+j}^*),\\
+H(\rho)=\operatorname{Tr}\rho\log\rho-
+\operatorname{Tr}\rho(\log D_W\otimes I_C).
+\end{gathered}
+$$
+Here the cold powers are exactly $u_j=q_j^\theta$, $v_j=q_j^{1-\theta}$, and $u_jv_j=q_j$. Substitution in the directed energy (299.2), with its ordinary unhalved trace, gives the exact identities
+$$
+\begin{split}
+D(\rho\Vert D_{\boldsymbol t})&=H(\rho)+\sum_j[t_jw_j+\log(1+q_j)],\\
+\Delta_{p,\boldsymbol t}(\rho)&=E_{W,p}(\rho)-\alpha_p(\beta)H(\rho)+\sum_j B_j(\rho),\\
+B_j&=c_p\left\{\frac{w_j+q_j(1-w_j)-u_jM_j-v_jM'_j}{1+q_j}
+-g s_jw_j\right\}-\alpha_p(\beta)\log(1+q_j).
+\end{split}
+\tag{319.2}
+$$
+These formulas hold at every rank, with $0\log0=0$. They retain the physical temperatures in the powers and the coefficient at the actual cap. The warm energy, its square-root gap, and its exact zero set are those of §301.
+
+## 320. Occupation and spectral budgets down to critical separation
+
+**Theorem 320.1.** Let $I\Subset(1,\infty)$ be a compact exponent interval and $C_0<\infty$ be fixed. Put $\mu_p=\min(1/p,1/p')$. For arbitrary-rank densities, if
+$$
+p\in I,\qquad \Delta_{p,\boldsymbol t}(\rho)\le0,
+\qquad t_j\ge\mu_p\beta-C_0\quad\text{for every }j,
+\tag{320.1}
+$$
+then every such family converges in trace norm to
+$$
+D_W\otimes|1\cdots1\rangle\langle1\cdots1|.
+\tag{320.2}
+$$
+The conclusion is uniform over the states, exponents and schedules satisfying (320.1), as $\beta\to\infty$. In particular it allows sites at critical separation $t_j=\mu_p\beta+O(1)$, with faster sites supplying the actual cap. The proof occupies §§320–322.
+
+First, compression followed by operator concavity of $x^r$, $0<r<1$, and Schatten Hölder gives the actual-occupation bounds
+$$
+0\le M_j\le w_j^{1-\theta}(1-w_j)^\theta,
+\qquad 0\le M'_j\le w_j^\theta(1-w_j)^{1-\theta}.
+\tag{320.3}
+$$
+Indeed compress the first density power to $P_{m+j,0}$, the second to $P_{m+j,1}$, and identify these spaces by the actual signed partial isometry. Jensen's compression inequality bounds each compressed power by the power of the compressed density; Hölder then uses their traces $w_j$ and $1-w_j$. No commutation of $\rho$ with occupation projections is required. The exponents stay in a fixed compact subinterval of $(0,1)$.
+
+For bounded $b_j$, (319.2) has the form
+$$
+B_j=c_pg(b_j/\beta)w_j+O(a).
+\tag{320.4}
+$$
+For $b_j>0$, put $d=b_j/\beta$. Since $(1+q_j)^{-1}-g\ge-q_j$ and $g\to1$ uniformly on $I$, retain half of the field and apply Young twice to obtain constants $c,C,A>0$, uniform on $I$, such that
+$$
+B_j\ge c d w_j-Cq_j(1+d^{-A}).
+\tag{320.5}
+$$
+For completeness, absorbing $u_jw^{1-\theta}$ against a coefficient proportional to $d w$ costs
+$C u_j^{1/\theta}d^{-(1-\theta)/\theta}
+=Cq_jd^{-(p-1)}$.
+Absorbing $v_jw^\theta$ costs
+$C v_j^{1/(1-\theta)}d^{-\theta/(1-\theta)}
+=Cq_jd^{-1/(p-1)}$.
+Choose $A$ to dominate both exponents on $I$. The normalization and logarithmic errors are bounded by $Cq_j$. Both Young remainders therefore have the exact cold scale $q_j=e^{-t_j}$.
+
+The total error is $O(a)$ under (320.1). One can see this uniformly without a limiting temperature ratio: use (320.4) for $b_j\le1$; for $1\le b_j\le\beta/4$, (320.5)'s error is at most $C e^{-3\beta/4}(1+\beta^A)=o(a)$; for $b_j\ge\beta/4$, it is $O(q_j)=O(a)$, since $q_j\le e^{C_0}e^{-\mu_p\beta}\le e^{C_0}a$. Also $a\ge e^{-\beta/2}$.
+
+Use §303's square-root projection, writing $X=\sqrt\rho$, $G=\sqrt{D_W}$, $Y=G\otimes B$, $h=\|X-Y\|_{\rm HS}^2$, $b_0=1-h$, and $\sigma=B^2/b_0$. Its bounds are
+$$
+h\le K E_{W,p},\qquad
+H(\rho)\le b_0\log b_0-b_0S(\sigma)+C_Wh.
+$$
+Substitution in (319.2), with (320.4)–(320.5), gives
+$$
+E_{W,p}=O(a),\quad h=O(a),\quad S(\sigma)=O(\beta a),
+\qquad \sum_j(b_j/\beta)w_j=O(a).
+\tag{320.6}
+$$
+Here $1-\alpha_p C_WK\ge1/2$ for large $\beta$, and $\alpha_p\asymp1/\beta$. The entropy inversion in §304 yields $1-\lambda_{\max}(\sigma)=O(a)$. More precisely, for its largest eigenline $P$,
+$$
+\|\sqrt\rho-G\otimes P\|_{\rm HS}=O(\sqrt a),
+\tag{320.7}
+$$
+because $\|\sqrt\sigma-P\|_{\rm HS}^2\le2(1-\lambda_{\max}(\sigma))$, while $B=\sqrt{b_0}\sqrt\sigma$. This square-root estimate, stronger than just a trace-distance estimate for the densities, is needed below.
+
+Take any subsequence and refine it so that $p\to p_*$, each $b_j$ has a finite limit or tends to infinity, each $s_j$ converges, and
+$\rho\to D_W\otimes|\xi\rangle\langle\xi|$.
+Every site with positive limiting offset, including infinite offset, has $w_j\to0$ by (320.6): for such a site eventually $w_j\le C\beta a/b_j$. Let $\mu_*=\mu_{p_*}$ and call
+$$
+\mathcal C=\{j:s_j\to\mu_*\}
+\tag{320.8}
+$$
+the critical sites. Each has $b_j/\beta\to1-\mu_*\ge1/2$, so $w_j=O(a)$, and its bit in $\xi$ is occupied. Sites in $\mathcal C$ need not satisfy $q_j/a\to c>0$; the proof also covers $q_j=o(a)$.
+
+## 321. The actual low spectral entropy and orthogonal flipped subspaces
+
+Let $d_W=\dim W$, and split the actual spectrum as
+$\rho=\rho_H+\rho_L$, with $\rho_H$ the top $d_W$ eigenvalues and $\rho_H\rho_L=0$. Put $\ell=\operatorname{Tr}\rho_L$. The rank-$d_W$ approximation (320.7) and the Hilbert–Schmidt best-rank approximation theorem give
+$$
+\ell=O(a).
+\tag{321.1}
+$$
+Indeed the best squared rank-$d_W$ approximation error of $\sqrt\rho$ is the sum of its remaining squared eigenvalues, namely $\ell$. The high eigenvalues are bounded below by a fixed positive constant, because their limit is the faithful warm spectrum of $D_W$.
+
+Extend $H$ to subnormalized positive matrices by the same trace formula. For $\widehat\rho_H=\rho_H/(1-\ell)$, removing $\sqrt{\rho_L}$ and normalizing changes the distance to the warm square-root subspace by $O(\sqrt a)$. Lemma 303.1 applied to $\widehat\rho_H$, with its nonpositive projection term $b\log b-bS$, therefore gives $H(\widehat\rho_H)\le O(a)$. Consequently
+$$
+H(\rho_H)=(1-\ell)H(\widehat\rho_H)+(1-\ell)\log(1-\ell)\le O(a).
+$$
+Every eigenvalue of $\rho_L$ is at most $\ell$, whence
+$$
+H(\rho_L)\le\ell\log\ell+\|\log D_W\|\ell
+\le\ell\log a+O(a).
+$$
+Spectral orthogonality gives exact additivity $H(\rho)=H(\rho_H)+H(\rho_L)$. Since
+$\log(1/a)=\mu_p\beta+O(1)$ uniformly, it follows that
+$$
+-\alpha_p(\beta)H(\rho)\ge c_p\mu_p\ell-o(a).
+\tag{321.2}
+$$
+In deriving this, the error in replacing $g$ by one is $O(a\ell)$, and the $O(a)$ entropy error is multiplied by $O(1/\beta)$. All formulas include $\ell=0$ by continuity. This is the entropy of the actual low spectral matrix; an entropy of an unrelated approximate cold marginal would not justify (321.2).
+
+For $j\in\mathcal C$, define the unit cold vector
+$\zeta_j=L_j\xi$, and let
+$$
+S_j=I_W\otimes|\zeta_j\rangle\langle\zeta_j|,
+\qquad \ell_j=\operatorname{Tr}\rho_L S_j.
+$$
+Its norm is one since bit $j$ of $\xi$ is occupied. For distinct critical sites $j,l$, $\zeta_j$ is empty at $j$, whereas $\zeta_l$ remains occupied there. All sign strings are diagonal and preserve those bits. Hence the $S_j$ are mutually orthogonal even for arbitrary complex coherence or entanglement on the other cold sites. Moreover $S_j\le P_{m+j,0}$ and $\rho_L\le\rho$, so
+$$
+\sum_{j\in\mathcal C}\ell_j\le\ell,\qquad 0\le\ell_j\le w_j.
+\tag{321.3}
+$$
+
+The two actual mixed traces satisfy, along the subsequence,
+$$
+M_j\le\ell_j^{1-\theta}+o(a^{1-\theta}),\qquad
+M'_j\le\ell_j^\theta+o(a^\theta),\qquad j\in\mathcal C.
+\tag{321.4}
+$$
+Here is the power estimate including all spectral pieces. Put $r=1-\theta$, $s=\theta$. Terms of $\operatorname{Tr}(\rho^rJ\rho^sJ^*)$ with $\rho_H^r$ on the empty side are $O(w_j)=O(a)$: the high spectral floor gives $\rho_H^r\le C\rho_H$, while $\|\rho^s\|\le1$. The low-low term is at most $\ell$ by Hölder. The remaining term is
+$\operatorname{Tr}(\rho_L^rJ\rho_H^sJ^*)$.
+Joint continuity of positive powers and $P_j^WD_W=D_WP_j^W$ give
+$$
+J\rho_H^sJ^*\longrightarrow D_W^s\otimes|\zeta_j\rangle\langle\zeta_j|
+$$
+in operator norm. Since $\operatorname{Tr}\rho_L^r=O(a^r)$ in fixed dimension, the replacement error is $o(a^r)$. Compress $\rho_L^r$ to $S_j$, use $S_j\rho_L^rS_j\le(S_j\rho_LS_j)^r$ on its range, and apply Hölder against $D_W^s$, of trace one after taking its $1/s$ power. The result is $\ell_j^r$. Interchanging $r,s$ proves the second bound. All estimates remain valid for varying $p\in I$: $r,s$ are bounded away from zero and one, and $O(a)=o(a^r)=o(a^s)$.
+
+For a critical site, $q_j=O(a)$, $w_j=O(a)$ and $s_j-\mu_p=o(1)$. The compression bounds show both mixed gains in (319.2) are $O(a)$. Thus (321.4), including its errors multiplied by $u_j,v_j$, yields
+$$
+\frac{B_j}{c_p}\ge(1-\mu_p)w_j+q_j
+-q_j^\theta\ell_j^{1-\theta}-q_j^{1-\theta}\ell_j^\theta-o(a).
+\tag{321.5}
+$$
+The denominators and logarithmic constant contribute $o(a)$. Use (321.2) only once, distributing $c_p\mu_p\ell_j$ to site $j$ according to (321.3). Since $w_j\ge\ell_j$, the adjusted scalar expression is bounded below by
+$$
+\ell_j+q_j-q_j^\theta\ell_j^{1-\theta}-q_j^{1-\theta}\ell_j^\theta
+=(\ell_j^\theta-q_j^\theta)(\ell_j^{1-\theta}-q_j^{1-\theta})\ge0.
+\tag{321.6}
+$$
+Both factors compare the same two nonnegative numbers. This exact identity works for every real $p>1$, including $p=2$ and either side of it. The orthogonality in (321.3) prevents double use of the entropy payment.
+
+## 322. Completion of critical singular selection
+
+For a divergent-offset site outside $\mathcal C$, (320.5)'s negative remainder is $o(a)$. If the limiting ratio $s_*<1$, then $s_*>\mu_*$, $b_j/\beta$ stays bounded below, and $q_j/a\to0$ exponentially. If $s_*=1$, use $t_j\ge3\beta/4$ and $b_j\ge1$ eventually to dominate $q_j(\beta/b_j)^A$ by $e^{-3\beta/4}\beta^A=o(a)$.
+
+For bounded offsets it is useful to keep the exact nonnegative field separate:
+$$
+B_j=c_pg(b_j/\beta)w_j+R_j.
+$$
+After division by $c_pa$, the coefficient of $w_j$ in $R_j$ tends to one, its $q_j$ and logarithmic terms vanish, and its two mixed weights are
+$$
+\frac{u_j}{a}=\frac U a e^{\theta b_j},\qquad
+\frac{v_j}{a}=\frac V a e^{(1-\theta)b_j}.
+\tag{322.1}
+$$
+For a positive finite limiting offset, $w_j\to0$, and both mixed traces tend to zero, so $R_j/(c_pa)\to0$. For $b_j\to0$, choose a further subsequence with $U/a\to\omega_*$. On the limiting warm product state, the actual signed traces both equal
+$$
+|\langle\xi,L_j\xi\rangle|^2\le w_j^\infty(1-w_j^\infty),
+\qquad w_j^\infty=\langle\xi,P_{j,0}^C\xi\rangle.
+\tag{322.2}
+$$
+The warm factor is $\operatorname{Tr}(D_W^{1-\theta_*}P_j^WD_W^{\theta_*}(P_j^W)^*)=1$. The cold inequality is Cauchy–Schwarz between the empty and occupied subspaces; no real-vector or product-vector restriction is made. As the weights in (322.1) now sum to one in the limit,
+$$
+\lim R_j/(c_pa)=w_j^\infty-|\langle\xi,L_j\xi\rangle|^2
+\ge(w_j^\infty)^2.
+$$
+Combine these bounds with the critical entropy compensation (321.2)–(321.6). Drop the nonnegative warm energy, retained fields and unused entropy payment in (319.2). Nonpositivity implies
+$$
+0\ge\sum_{j:\,b_j\to0}(w_j^\infty)^2.
+$$
+All other sites were already occupied by (320.6). Thus every cold bit of $\xi$ is occupied, proving (320.2). Every possible cluster point is the same, which also proves the asserted uniform convergence. The exact moving Gibbs family $D_{\boldsymbol t}$ has $\Delta=0$ at every finite temperature and converges to (320.2); the limit is therefore attained. A one-site Young remainder alone is merely $O(a)$ at critical separation; the actual spectral entropy payment is essential to this proof.
+
+## 323. A uniform p-to-one expansion at arbitrary cold rates
+
+The rest of the append uses a different exponent regime: $p\downarrow1$, with no critical-separation hypothesis. Fix any nonempty compact set $\mathcal K$ of faithful densities. All cold $t_j\to\infty$ at arbitrary rates. Put
+$$
+\varepsilon=1/p'=1-1/p,\quad L_\beta=\varepsilon\beta,
+\quad x_j=\varepsilon t_j,\quad f(x)=1-e^{-x},
+\qquad
+K_j=\frac{f(x_j)-s_jf(L_\beta)}{2\varepsilon(1-\varepsilon)}.
+\tag{323.1}
+$$
+The quantities $K_j$ are nonnegative by concavity of $f$ and $f(0)=0$. Let $Q_j$ denote exactly §309.1's signed logarithmic derivative,
+$$
+Q_j(\rho)=\operatorname{Tr}(\rho\log\rho\,P_{m+j,0})
+-\operatorname{Tr}(\rho J_{m+j}\log\rho J_{m+j}^*).
+$$
+Then, uniformly on $\mathcal K$,
+$$
+\Delta_{p,\boldsymbol t}=E_{W,p}-\alpha_p(\beta)H
++\sum_jK_jw_j+\frac12\sum_je^{-x_j}Q_j+\mathcal R,
+\tag{323.2}
+$$
+with the refined bound, for $0<\varepsilon\le1/2$ and sufficiently large temperatures,
+$$
+|\mathcal R|\le C_{\mathcal K}\left[
+\varepsilon\sum_j e^{-x_j}+\beta u+\sum_j(1+t_j)u_j\right],
+\quad u=e^{-(1-\varepsilon)\beta},\quad u_j=e^{-(1-\varepsilon)t_j}.
+\tag{323.3}
+$$
+Replacing $E_{W,p}$ by $E_{W,1}$ adds $O_{\mathcal K}(\varepsilon)$. Thus the coarser error is $O_{\mathcal K}(\varepsilon+\beta u+\sum_j(1+t_j)u_j)=o(1)$ for every schedule under consideration.
+
+To verify the expansion, put $v=e^{-L_\beta}$, $v_j=e^{-x_j}$, so $c_p=[2\varepsilon(1-\varepsilon)]^{-1}$. Uniform matrix-power expansion on the faithful compactum gives
+$$
+M_j=1-w_j+O_{\mathcal K}(\varepsilon),\qquad
+M'_j=w_j-\varepsilon Q_j+O_{\mathcal K}(\varepsilon^2).
+$$
+The zero-order scalar substitution in the exact energy is exactly
+$$
+c_p(1-v_j)\frac{w_j-u_j(1-w_j)}{1+u_jv_j}.
+\tag{323.4}
+$$
+Its difference from $c_p(1-v_j)w_j$ is bounded by $C t_ju_j$, since $1-v_j\le\varepsilon t_j$. No assumption $u_j/\varepsilon\to0$ is used. The remaining mixed terms give $v_jQ_j/2+O_{\mathcal K}(\varepsilon v_j+u_j)$, including the denominator error. At the cap,
+$$
+g=f(L_\beta)\frac{1-u}{1-uv},\qquad
+\alpha_p(\beta)=\frac{c_p f(L_\beta)}\beta+O(u),
+\tag{323.5}
+$$
+because $g-f(L_\beta)=-u f(L_\beta)^2/(1-uv)$ and $f(L_\beta)\le\varepsilon\beta$. In particular $\alpha_p$ is uniformly bounded. Subtracting its exact cold field in (319.2) gives $K_jw_j$ with error $O(\beta u)$; the Gibbs logarithmic constants are $O(\sum_jq_j)$, included in (323.3). Smooth expansion of the fixed finite-temperature warm cells gives $E_{W,p}=E_{W,1}+O_{\mathcal K}(\varepsilon)$, proving all assertions.
+
+The limiting warm energy is nonnegative and satisfies (308.4),
+$$
+E_{W,1}\ge\tfrac12 D(\rho\Vert D_W\otimes\rho_C).
+\tag{323.6}
+$$
+It vanishes exactly on $D_W\otimes\sigma$: necessity follows from (323.6), and sufficiency from the exact warm zero set for every $p>1$.
+
+## 324. All finite crossover windows, including L=0
+
+Recall
+$$
+A_L=\frac{1-e^{-L}}{2L},\quad A_0=\tfrac12,\qquad
+\kappa_L=A_L-\tfrac12e^{-L},\qquad
+F_L=E_{W,1}-A_LH+\tfrac12e^{-L}\sum_jQ_j.
+$$
+The coefficient $\kappa_L$ is §310's $b_L$, renamed here to distinguish it from the offsets. By corrected §311,
+$$
+F_L\ge(\tfrac12-A_L)D(\rho\Vert D_W\otimes\rho_C)
++\kappa_LS(\rho_C)+\tfrac12e^{-L}\sum_j\eta_j(\rho)>0,
+\quad 0\le L<\infty,
+\tag{324.1}
+$$
+where $\eta_j=Q_j-[S(R_j^0\rho)-S(\rho)]>0$ uses the actual signed reset. In particular the strict term remains at $L=0$, when both preceding coefficients vanish. Only the corrected entropy comparison is used.
+
+**Finite positive L.** Suppose $L_\beta\to L\in(0,\infty)$. If every $b_j\to b_j^*<\infty$, then uniformly on $\mathcal K$,
+$$
+\Delta_{p,\boldsymbol t}\longrightarrow F_L+\kappa_L\sum_jb_j^*w_j.
+\tag{324.2}
+$$
+Its attained minimum is strictly positive. If some $b_j\to\infty$, then $\min_{\mathcal K}\Delta_{p,\boldsymbol t}\to+\infty$.
+
+Here are the endpoint ratio checks for the latter assertion. For $s_j\to1$, the mean value theorem gives $K_j/b_j\to\kappa_L>0$ whenever $b_j>0$, and $K_j=0$ exactly for $b_j=0$. For $s_j\to s\in(0,1)$, strict concavity makes $f(sL)-sf(L)>0$, hence $K_j\to\infty$. If $s_j\to0$, use the exact identity
+$$
+\frac{K_j}{t_j}=\frac1{2(1-\varepsilon)}
+\left(\frac{f(x_j)}{x_j}-\frac{f(L_\beta)}{L_\beta}\right)
+\longrightarrow\frac12\left(1-\frac{f(L)}L\right)>0.
+\tag{324.3}
+$$
+As $t_j\to\infty$, this again forces divergence. These cases exhaust subsequences of every temperature ratio. All terms of (323.2) other than the occupation costs are uniformly bounded, and $w_j$ has a positive floor on $\mathcal K$. This proves the claimed divergence and the finite-offset limit.
+
+**The L=0 window.** Suppose $L_\beta\to0$. Uniformly for $0\le s\le1$, the interpolation error for $f$, whose negative second derivative lies between $e^{-L_\beta}$ and one, gives
+$$
+\frac{e^{-L_\beta}}{4(1-\varepsilon)}\varepsilon t_jb_j
+\le K_j\le
+\frac1{4(1-\varepsilon)}\varepsilon t_jb_j.
+\tag{324.4}
+$$
+Thus $K_j=(\varepsilon t_jb_j/4)(1+o(1))$ with a relative error uniform over all ratios, including ratios tending to zero or one. A zero coefficient at an endpoint is exactly zero. If
+$\varepsilon t_jb_j\to\gamma_j\in[0,\infty)$ for every $j$, then
+$$
+\Delta_{p,\boldsymbol t}\longrightarrow F_0+\tfrac14\sum_j\gamma_jw_j
+\tag{324.5}
+$$
+uniformly, with strictly positive attained minimum. If one such product tends to infinity, the minimum tends to infinity. Indeed $x_j\le L_\beta\to0$, so all derivative weights tend to one, and $\alpha_p\to1/2$.
+
+These results also imply eventual strict positivity for nonconvergent schedules with bounded $L_\beta$. A hypothetical nonpositive sequence has a subsequence with $L_\beta\to L<\infty$. Unbounded occupation cost contradicts the uniformly bounded remaining terms and the positive occupation floor. Otherwise take convergent cost subsequences: for $L>0$ the preceding ratio checks force bounded offsets; for $L=0$, (324.4) bounds the products. Equations (324.1)–(324.5) then contradict nonpositivity.
+
+## 325. Large L, exact cold scales and attained secondary minima
+
+Suppose $L_\beta\to\infty$ while $\varepsilon\to0$. First, a site with $t_j\le\beta/2$ forces $K_j\to\infty$ along that subsequence. If $x_j\ge1$, its numerator in (323.1) is at least $1-e^{-1}-1/2>0$. If $x_j<1$, use
+$f(x_j)\ge(1-e^{-1})x_j$ and $s_jf(L_\beta)\le x_j/L_\beta$; division by $2\varepsilon(1-\varepsilon)$ bounds $K_j$ below by a positive constant times $t_j$. Both bounds diverge under the standing assumptions.
+
+For $t_j\ge\beta/2$, the exact secant identity gives, when $b_j>0$,
+$$
+K_j=\frac{b_j}{2L_\beta(1-\varepsilon)}
+\left[f(L_\beta)-L_\beta\,
+\frac{f(L_\beta)-f(x_j)}{L_\beta-x_j}\right].
+\tag{325.1}
+$$
+The secant slope lies between $e^{-L_\beta}$ and $e^{-L_\beta/2}$. Consequently
+$$
+K_j=\frac{b_j}{2L_\beta}(1+o(1))
+\tag{325.2}
+$$
+uniformly throughout the half-cap interval, with $K_j=0$ exactly when $b_j=0$. This is a relative estimate, so it also applies to arbitrarily small positive offsets.
+
+If $b_j/L_\beta\to d_j<\infty$ for all sites, (323.2) gives the uniform unscaled limit
+$$
+\Delta_{p,\boldsymbol t}\longrightarrow E_{W,1}+\tfrac12\sum_jd_jw_j.
+\tag{325.3}
+$$
+If any $d_j>0$, its minimum is strictly positive. If some $b_j/L_\beta\to\infty$, the minimum tends to infinity, by the below-half-cap check or (325.2). These statements cover all temperature ratios, not just ratios bounded away from zero.
+
+It remains to resolve the secondary scale when
+$B=\max_jb_j=o(L_\beta)$.
+All $t_j\ge\beta/2$ eventually. Crucially, (323.2)–(323.3), retaining the exact $E_{W,p}$, give
+$$
+\Delta_{p,\boldsymbol t}=E_{W,p}-\alpha_p(\beta)H+\sum_jK_jw_j
++o_{\mathcal K}(1/L_\beta),
+\qquad L_\beta\alpha_p(\beta)\longrightarrow\tfrac12.
+\tag{325.4}
+$$
+To verify the smaller error, put the bounded $Q_j$ terms into the remainder as well. Multiplying their bound and (323.3) by $L_\beta$ gives at most constants times
+$$
+L_\beta e^{-L_\beta/2}
++L_\beta\beta e^{-(1-\varepsilon)\beta}
++L_\beta(1+\beta)e^{-(1-\varepsilon)\beta/2}\longrightarrow0.
+$$
+Here $L_\beta\le\beta/2$ for small $\varepsilon$. There is no bare $O(\varepsilon)$ term in this estimate. In general $L_\beta\varepsilon$ need not tend to zero, so replacing $E_{W,p}$ by $E_{W,1}$ before this rescaling would be unjustified.
+
+Let
+$$
+\mathcal Z=\mathcal K\cap\{D_W\otimes\sigma:\sigma\text{ is a cold density}\}.
+$$
+The unscaled uniform limit in this small-offset case is $E_{W,1}$. If $\mathcal Z=\varnothing$, the minimum converges to $\min_{\mathcal K}E_{W,1}>0$. If $\mathcal Z\ne\varnothing$, all cold factors in $\mathcal Z$ are faithful and the following sharp limits hold.
+
+If $b_j\to b_j^*<\infty$ for all $j$, then
+$$
+L_\beta\min_{\rho\in\mathcal K}\Delta_{p,\boldsymbol t}(\rho)
+\longrightarrow
+\frac12\min_{D_W\otimes\sigma\in\mathcal Z}
+\left[S(\sigma)+\sum_j b_j^*\operatorname{Tr}\sigma P_{j,0}^C\right]>0.
+\tag{325.5}
+$$
+If instead $B\to\infty$, $B=o(L_\beta)$, and $b_j/B\to\lambda_j$, then
+$$
+\frac{L_\beta}{B}\min_{\rho\in\mathcal K}\Delta_{p,\boldsymbol t}(\rho)
+\longrightarrow
+\frac12\min_{D_W\otimes\sigma\in\mathcal Z}
+\sum_j\lambda_j\operatorname{Tr}\sigma P_{j,0}^C>0.
+\tag{325.6}
+$$
+The minima on the right are attained. In (325.5), faithfulness and $k\ge1$ make the cold entropy minimum positive. In (325.6), $\lambda_j\ge0$, $\max_j\lambda_j=1$, and all occupations have a positive uniform floor on $\mathcal Z$.
+
+For both formulas, evaluate (325.4) at a minimizing product in $\mathcal Z$ for the upper bound; its warm energy vanishes for every $p$. Actual minimizing states have $E_{W,p}\to0$, by this upper bound and the vanishing other unscaled terms, so every cluster point belongs to $\mathcal Z$ by (323.6). For the lower bound retain the nonnegative, exactly scaled warm energy. In (325.5), $L_\beta K_j\to b_j^*/2$ and $H(D_W\otimes\sigma)=-S(\sigma)$. In (325.6), $(L_\beta/B)K_j\to\lambda_j/2$ and the entropy term vanishes after this rescaling. Continuity on $\mathcal K$ gives the matching lower bounds. A fixed minimizing product attains each leading coefficient; no exact finite-parameter product minimizer is asserted.
+
+Together §§324–325 imply eventual strict positivity on every fixed faithful compactum for every joint schedule $p\downarrow1$, $\min_jt_j\to\infty$. To spell out the remaining subsequence argument: at $L_\beta\to\infty$, unbounded $\max_jK_j$ contradicts any nonpositive sequence. With bounded costs, the half-cap tests force bounded $b_j/L_\beta$; extract limits $d_j$. A positive $d_j$ invokes (325.3). If all are zero, then $B=o(L_\beta)$; pass either to bounded convergent offsets and (325.5), or to $B\to\infty$, extract $b_j/B$, and apply (325.6). The empty-$\mathcal Z$ case was already positive. This also handles oscillating schedules without imposing convergence of their ratios in the theorem's overall conclusion.
+
+## 326. Audit outcome, attribution and precise boundary
+
+Both supplied claims survive this audit. The critical proof requires the squared square-root rank approximation to obtain $\operatorname{Tr}\rho_L=O(a)$, the actual additive spectral entropy estimate, the orthogonal signed flipped subspaces, and the exact factorization (321.6). The p-to-one proof requires the uniform secant-gap estimate at $L=0$, the endpoint ratio checks, and the refined error with $E_{W,p}$ retained. These justifications are supplied above; no mathematical claim has been retracted.
+
+The first result concerns arbitrary-rank nonpositive states for exponents in compact subsets of $(1,\infty)$, under the critical lower bound on all cold temperatures. It is a singular-selection statement. The second concerns fixed faithful compacta for $p\downarrow1$, at completely arbitrary diverging cold rates; its small $1/L_\beta$ and $B/L_\beta$ scales describe attained leading minima there. The two quantifiers are distinct. Neither result proves finite-parameter positivity in a shrinking neighborhood of the singular occupied state, nor the unrestricted signed-spin inequality in Wu's Remark 3.15 or Conjecture 3.14.
+
+Wu v1 supplies the problem, physical normalization and coefficient. The signed realization, warm square-root gap and projection entropy estimate are the inherited inputs §§299–305; the finite-window positivity uses the corrected §311. The two retained draft files supply the proposed extensions, and the present append supplies their independent analytic audit and expanded proofs. This is ordinary mathematical verification, without a new Lean proof, build, official acceptance, literature-wide novelty claim, or additional referee consensus. Source files were read at the pinned revision; source publication and final numbering belong to the owner.
+
+## 327. First-order rigidity of the actual low spectral tail
+
+**Theorem 327.1.** Under the critical-separation hypothesis, let $a=e^{-\beta/p}+e^{-\beta/p'}$ and $\rho_L$ be the spectral part below the largest $d_W$ eigenvalues. For every family with nonpositive deficit,
+$$
+E_{W,p}=o(a),\qquad
+\left\|\rho_L-D_W\otimes
+  \sum_{j\in C}e^{-t_j}|e_j\rangle\langle e_j|\right\|_1=o(a),
+$$
+where $|e_j\rangle$ has only the $j$th cold site empty. The cap is $\beta=\max_jt_j$.
+
+Proof. The square-root projection estimates at the critical separation give a Hilbert–Schmidt distance $O(\sqrt a)$ from the square root of a rank-$d_W$ warm Gibbs product. The minimum squared Hilbert–Schmidt approximation error by a matrix of rank at most $d_W$ gives $\ell=\operatorname{Tr}\rho_L=O(a)$. Thus $\rho_L/a$ ranges over a compact set in fixed dimension. The already determined cold limit is the fully occupied line. Its flipped projections from the critical-site argument are exactly $P_j=I_W\otimes|e_j\rangle\langle e_j|$.
+
+On any converging subsequence used in that argument, the bounded-offset mixed remainder divided by $a$ tends to zero at the fully occupied limit. Its remaining occupation field is nonnegative. Each other noncritical contribution is bounded below by $-o(a)$ and has $q_j=e^{-t_j}=o(a)$. Write $\theta=1/p$, $m=\min(\theta,1-\theta)$, $u_j=q_j^\theta$, and $v_j=q_j^{1-\theta}$. At each critical site put $\ell_j=\operatorname{Tr}\rho_LP_j$ and identify the range of $P_j$ with the warm space. Keeping the two nonnegative mixed-trace gaps in the critical compensation gives
+$$
+\begin{aligned}
+\Delta \ge E_{W,p}+c_p m\left(\ell-\sum_j\ell_j\right)
++c_p\sum_j\Big[(1-m)(w_j-\ell_j)
+  +(\ell_j^\theta-u_j)(\ell_j^{1-\theta}-v_j)+G_j\Big]-o(a),\\
+G_j=u_j\left[\ell_j^{1-\theta}
+ -\operatorname{Tr}(P_j\rho_L^{1-\theta}P_j D_W^\theta)\right]
+ +v_j\left[\ell_j^\theta
+ -\operatorname{Tr}(P_j\rho_L^\theta P_j D_W^{1-\theta})\right].
+\end{aligned}
+$$
+The sums run over critical sites. To obtain this inequality, use the actual leading high-low mixed terms before bounding them by powers of $\ell_j$. Their approximations have error $o(a)$ after multiplication by $u_j,v_j$, as in the critical proof. Operator concavity under compression and Schatten Hölder against the trace-one $D_W$ make each bracket in $G_j$ nonnegative. Every retained term is nonnegative, so nonpositivity forces each to be $o(a)$.
+
+Along a subsequence let $q_j/a\to r_j$, $\rho_L/a\to T$, and $p\to p_*$. The critical-separation bound makes the $q_j/a$ bounded. Dividing the scalar product of differences by $a$ gives
+$(x_j^{\theta_*}-r_j^{\theta_*})(x_j^{1-\theta_*}-r_j^{1-\theta_*})=0$,
+where $x_j=\operatorname{Tr}TP_j$. Hence $x_j=r_j$, including $r_j=0$. For $r_j>0$, the normalized multipliers $u_j/a^\theta$ and $v_j/a^{1-\theta}$ converge to $r_j^{\theta_*}$ and $r_j^{1-\theta_*}$. Both are positive, so $G_j/a\to0$ gives equality in
+$$
+\operatorname{Tr}(P_jT^sP_j D_W^{1-s})
+ \le \operatorname{Tr}((P_jTP_j)^s D_W^{1-s})
+ \le (\operatorname{Tr}P_jT)^s
+$$
+for $s=1-\theta_*\in(0,1)$. In the first equality, faithfulness of $D_W^{1-s}$ makes the positive compression defect zero. The resolvent representation of $x^s$ writes that defect as a positively weighted integral of
+$P_j(T+\lambda I)^{-1}P_j-(P_jTP_j+\lambda I)^{-1}$ on the range of $P_j$. This gap is positive by the Schur complement formula. Vanishing for any $\lambda>0$ forces the cross block of $T$ to be zero. Thus $P_j$ reduces $T$. The second equality is the equality case of Schatten Hölder for positive matrices and gives $P_jTP_j=r_j D_W$ on that range. For $r_j=0$, positivity and the zero compressed trace give $TP_j=0$. Finally $\ell-\sum_j\ell_j=o(a)$ leaves no positive mass on the orthogonal complement. Every such subsequential limit equals the stated sum of Gibbs blocks, proving the trace-norm expansion. $\square$
+
+The true moving Gibbs family has the same leading low spectrum. The retained single-empty probabilities are $e^{-t_j}/\prod_i(1+e^{-t_i})$, with denominator $1+O(a)$. The sum of all multiple-empty probabilities is $O(a^2)$ because the number of modes is fixed and every $e^{-t_j}=O(a)$. This gives the same first-order comparison directly on the moving minimizer.
+
+## 追加锚（本行以下为增补区）

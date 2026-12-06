@@ -1,0 +1,16 @@
+**Finite positive L.** Suppose $L_\beta\to L\in(0,\infty)$. If every $b_j\to b_j^*<\infty$, then uniformly on $\mathcal K$,
+$$
+\Delta_{p,\boldsymbol t}\longrightarrow F_L+\kappa_L\sum_jb_j^*w_j.
+\tag{324.2}
+$$
+Its attained minimum is strictly positive. If some $b_j\to\infty$, then $\min_{\mathcal K}\Delta_{p,\boldsymbol t}\to+\infty$.
+
+Here are the endpoint ratio checks for the latter assertion. For $s_j\to1$, the mean value theorem gives $K_j/b_j\to\kappa_L>0$ whenever $b_j>0$, and $K_j=0$ exactly for $b_j=0$. For $s_j\to s\in(0,1)$, strict concavity makes $f(sL)-sf(L)>0$, hence $K_j\to\infty$. If $s_j\to0$, use the exact identity
+$$
+\frac{K_j}{t_j}=\frac1{2(1-\varepsilon)}
+\left(\frac{f(x_j)}{x_j}-\frac{f(L_\beta)}{L_\beta}\right)
+\longrightarrow\frac12\left(1-\frac{f(L)}L\right)>0.
+\tag{324.3}
+$$
+As $t_j\to\infty$, this again forces divergence. These cases exhaust subsequences of every temperature ratio. All terms of (323.2) other than the occupation costs are uniformly bounded, and $w_j$ has a positive floor on $\mathcal K$. This proves the claimed divergence and the finite-offset limit.
+

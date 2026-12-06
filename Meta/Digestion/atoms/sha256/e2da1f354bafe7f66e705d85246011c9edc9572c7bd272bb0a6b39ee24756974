@@ -1,0 +1,31 @@
+## 322. Completion of critical singular selection
+
+For a divergent-offset site outside $\mathcal C$, (320.5)'s negative remainder is $o(a)$. If the limiting ratio $s_*<1$, then $s_*>\mu_*$, $b_j/\beta$ stays bounded below, and $q_j/a\to0$ exponentially. If $s_*=1$, use $t_j\ge3\beta/4$ and $b_j\ge1$ eventually to dominate $q_j(\beta/b_j)^A$ by $e^{-3\beta/4}\beta^A=o(a)$.
+
+For bounded offsets it is useful to keep the exact nonnegative field separate:
+$$
+B_j=c_pg(b_j/\beta)w_j+R_j.
+$$
+After division by $c_pa$, the coefficient of $w_j$ in $R_j$ tends to one, its $q_j$ and logarithmic terms vanish, and its two mixed weights are
+$$
+\frac{u_j}{a}=\frac U a e^{\theta b_j},\qquad
+\frac{v_j}{a}=\frac V a e^{(1-\theta)b_j}.
+\tag{322.1}
+$$
+For a positive finite limiting offset, $w_j\to0$, and both mixed traces tend to zero, so $R_j/(c_pa)\to0$. For $b_j\to0$, choose a further subsequence with $U/a\to\omega_*$. On the limiting warm product state, the actual signed traces both equal
+$$
+|\langle\xi,L_j\xi\rangle|^2\le w_j^\infty(1-w_j^\infty),
+\qquad w_j^\infty=\langle\xi,P_{j,0}^C\xi\rangle.
+\tag{322.2}
+$$
+The warm factor is $\operatorname{Tr}(D_W^{1-\theta_*}P_j^WD_W^{\theta_*}(P_j^W)^*)=1$. The cold inequality is Cauchy–Schwarz between the empty and occupied subspaces; no real-vector or product-vector restriction is made. As the weights in (322.1) now sum to one in the limit,
+$$
+\lim R_j/(c_pa)=w_j^\infty-|\langle\xi,L_j\xi\rangle|^2
+\ge(w_j^\infty)^2.
+$$
+Combine these bounds with the critical entropy compensation (321.2)–(321.6). Drop the nonnegative warm energy, retained fields and unused entropy payment in (319.2). Nonpositivity implies
+$$
+0\ge\sum_{j:\,b_j\to0}(w_j^\infty)^2.
+$$
+All other sites were already occupied by (320.6). Thus every cold bit of $\xi$ is occupied, proving (320.2). Every possible cluster point is the same, which also proves the asserted uniform convergence. The exact moving Gibbs family $D_{\boldsymbol t}$ has $\Delta=0$ at every finite temperature and converges to (320.2); the limit is therefore attained. A one-site Young remainder alone is merely $O(a)$ at critical separation; the actual spectral entropy payment is essential to this proof.
+

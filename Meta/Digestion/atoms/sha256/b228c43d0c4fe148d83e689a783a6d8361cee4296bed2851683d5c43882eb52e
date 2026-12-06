@@ -1,0 +1,70 @@
+## 320. Occupation and spectral budgets down to critical separation
+
+**Theorem 320.1.** Let $I\Subset(1,\infty)$ be a compact exponent interval and $C_0<\infty$ be fixed. Put $\mu_p=\min(1/p,1/p')$. For arbitrary-rank densities, if
+$$
+p\in I,\qquad \Delta_{p,\boldsymbol t}(\rho)\le0,
+\qquad t_j\ge\mu_p\beta-C_0\quad\text{for every }j,
+\tag{320.1}
+$$
+then every such family converges in trace norm to
+$$
+D_W\otimes|1\cdots1\rangle\langle1\cdots1|.
+\tag{320.2}
+$$
+The conclusion is uniform over the states, exponents and schedules satisfying (320.1), as $\beta\to\infty$. In particular it allows sites at critical separation $t_j=\mu_p\beta+O(1)$, with faster sites supplying the actual cap. The proof occupies §§320–322.
+
+First, compression followed by operator concavity of $x^r$, $0<r<1$, and Schatten Hölder gives the actual-occupation bounds
+$$
+0\le M_j\le w_j^{1-\theta}(1-w_j)^\theta,
+\qquad 0\le M'_j\le w_j^\theta(1-w_j)^{1-\theta}.
+\tag{320.3}
+$$
+Indeed compress the first density power to $P_{m+j,0}$, the second to $P_{m+j,1}$, and identify these spaces by the actual signed partial isometry. Jensen's compression inequality bounds each compressed power by the power of the compressed density; Hölder then uses their traces $w_j$ and $1-w_j$. No commutation of $\rho$ with occupation projections is required. The exponents stay in a fixed compact subinterval of $(0,1)$.
+
+For bounded $b_j$, (319.2) has the form
+$$
+B_j=c_pg(b_j/\beta)w_j+O(a).
+\tag{320.4}
+$$
+For $b_j>0$, put $d=b_j/\beta$. Since $(1+q_j)^{-1}-g\ge-q_j$ and $g\to1$ uniformly on $I$, retain half of the field and apply Young twice to obtain constants $c,C,A>0$, uniform on $I$, such that
+$$
+B_j\ge c d w_j-Cq_j(1+d^{-A}).
+\tag{320.5}
+$$
+For completeness, absorbing $u_jw^{1-\theta}$ against a coefficient proportional to $d w$ costs
+$C u_j^{1/\theta}d^{-(1-\theta)/\theta}
+=Cq_jd^{-(p-1)}$.
+Absorbing $v_jw^\theta$ costs
+$C v_j^{1/(1-\theta)}d^{-\theta/(1-\theta)}
+=Cq_jd^{-1/(p-1)}$.
+Choose $A$ to dominate both exponents on $I$. The normalization and logarithmic errors are bounded by $Cq_j$. Both Young remainders therefore have the exact cold scale $q_j=e^{-t_j}$.
+
+The total error is $O(a)$ under (320.1). One can see this uniformly without a limiting temperature ratio: use (320.4) for $b_j\le1$; for $1\le b_j\le\beta/4$, (320.5)'s error is at most $C e^{-3\beta/4}(1+\beta^A)=o(a)$; for $b_j\ge\beta/4$, it is $O(q_j)=O(a)$, since $q_j\le e^{C_0}e^{-\mu_p\beta}\le e^{C_0}a$. Also $a\ge e^{-\beta/2}$.
+
+Use §303's square-root projection, writing $X=\sqrt\rho$, $G=\sqrt{D_W}$, $Y=G\otimes B$, $h=\|X-Y\|_{\rm HS}^2$, $b_0=1-h$, and $\sigma=B^2/b_0$. Its bounds are
+$$
+h\le K E_{W,p},\qquad
+H(\rho)\le b_0\log b_0-b_0S(\sigma)+C_Wh.
+$$
+Substitution in (319.2), with (320.4)–(320.5), gives
+$$
+E_{W,p}=O(a),\quad h=O(a),\quad S(\sigma)=O(\beta a),
+\qquad \sum_j(b_j/\beta)w_j=O(a).
+\tag{320.6}
+$$
+Here $1-\alpha_p C_WK\ge1/2$ for large $\beta$, and $\alpha_p\asymp1/\beta$. The entropy inversion in §304 yields $1-\lambda_{\max}(\sigma)=O(a)$. More precisely, for its largest eigenline $P$,
+$$
+\|\sqrt\rho-G\otimes P\|_{\rm HS}=O(\sqrt a),
+\tag{320.7}
+$$
+because $\|\sqrt\sigma-P\|_{\rm HS}^2\le2(1-\lambda_{\max}(\sigma))$, while $B=\sqrt{b_0}\sqrt\sigma$. This square-root estimate, stronger than just a trace-distance estimate for the densities, is needed below.
+
+Take any subsequence and refine it so that $p\to p_*$, each $b_j$ has a finite limit or tends to infinity, each $s_j$ converges, and
+$\rho\to D_W\otimes|\xi\rangle\langle\xi|$.
+Every site with positive limiting offset, including infinite offset, has $w_j\to0$ by (320.6): for such a site eventually $w_j\le C\beta a/b_j$. Let $\mu_*=\mu_{p_*}$ and call
+$$
+\mathcal C=\{j:s_j\to\mu_*\}
+\tag{320.8}
+$$
+the critical sites. Each has $b_j/\beta\to1-\mu_*\ge1/2$, so $w_j=O(a)$, and its bit in $\xi$ is occupied. Sites in $\mathcal C$ need not satisfy $q_j/a\to c>0$; the proof also covers $q_j=o(a)$.
+

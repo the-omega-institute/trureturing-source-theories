@@ -1,0 +1,17 @@
+## 324. All finite crossover windows, including L=0
+
+Recall
+$$
+A_L=\frac{1-e^{-L}}{2L},\quad A_0=\tfrac12,\qquad
+\kappa_L=A_L-\tfrac12e^{-L},\qquad
+F_L=E_{W,1}-A_LH+\tfrac12e^{-L}\sum_jQ_j.
+$$
+The coefficient $\kappa_L$ is §310's $b_L$, renamed here to distinguish it from the offsets. By corrected §311,
+$$
+F_L\ge(\tfrac12-A_L)D(\rho\Vert D_W\otimes\rho_C)
++\kappa_LS(\rho_C)+\tfrac12e^{-L}\sum_j\eta_j(\rho)>0,
+\quad 0\le L<\infty,
+\tag{324.1}
+$$
+where $\eta_j=Q_j-[S(R_j^0\rho)-S(\rho)]>0$ uses the actual signed reset. In particular the strict term remains at $L=0$, when both preceding coefficients vanish. Only the corrected entropy comparison is used.
+
