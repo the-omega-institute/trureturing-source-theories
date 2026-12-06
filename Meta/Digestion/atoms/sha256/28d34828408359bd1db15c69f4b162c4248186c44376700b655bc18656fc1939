@@ -1,0 +1,14 @@
+## 614. The unique sharp Poisson threshold
+
+Let $p_k(\lambda)=e^{-\lambda}\lambda^k/k!$ for $\lambda>0$.
+Use the limiting radius $\delta(\lambda)$ and identification gap
+$G(\lambda)$ from (609.2). Write
+
+$$
+L(\lambda)=p_0+2p_1,\qquad
+M(\lambda)=L(\lambda)+\sum_{k=2}^\infty p_km_k,
+\qquad
+A(x)=\sum_{k=2}^\infty b_k\frac{x^{k-1}}{k!}.
+\tag{614.1}
+$$
+

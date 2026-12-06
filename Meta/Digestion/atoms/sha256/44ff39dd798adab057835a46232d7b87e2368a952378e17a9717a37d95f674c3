@@ -1,0 +1,48 @@
+**Lemma 612.1 (strict coefficient bounds).** For every integer
+$k\ge2$,
+
+$$
+0<m_k\le3-\frac{3\sqrt3}{2}<\frac12,
+\qquad \frac12<b_k<1.
+\tag{612.6}
+$$
+
+Proof. The bounds in (603.7) give $3/2\le S_k\le\sqrt3$ and
+$\sqrt{a_{k,\min}}\ge1/2$. The function $S(S-3/2)$ increases
+on this interval, giving the stated upper bound. For strict
+positivity, the cyclic Fourier coefficient is
+
+$$
+\sum_{r=0}^2a_{kr}\omega^r
+ =2^{-k}\sum_{m=0}^k\binom km\omega^m
+ =\left(\frac{1+\omega}{2}\right)^k\ne0.
+\tag{612.7}
+$$
+
+Equal weights would make this coefficient zero. Thus at least one
+weight exceeds the minimum, $S_k>3\sqrt{a_{k,\min}}$, and $m_k>0$.
+The inequalities hold for each $k$; a positive lower bound on $m_k$
+uniform in $k$ is not asserted. In fact the source formula (609.10)
+gives $m_k\to0$.
+
+The exact radius theorem (605.7) writes
+$\delta_N=\max_{1/3\le c\le1/2}H_N(c)$ for a concave objective.
+Its endpoint data, identification gap and high criterion are
+
+$$
+\begin{gathered}
+L_N=w_0+2w_1,\qquad
+M_N=L_N+\sum_{k=2}^Nw_km_k,\\
+H'_N(1/2-)=L_N-1,\qquad H'_N(1/3+)=M_N-1,\\
+H_N(1/2)=(1-w_0)/2,\qquad
+H_N(1/3)=G_N=\frac13\sum_{k=0}^Nw_k(S_k^2-1),\\
+\delta_N=G_N\quad\Longleftrightarrow\quad M_N\le1.
+\tag{612.8}
+\end{gathered}
+$$
+
+Here $G_N$ is the actual optimal uniform-prior three-label classical
+identification risk gap in §604. The quantum-action risk gap of
+§607 equals $\delta_N$ in every regime. These meanings are kept
+distinct throughout this volume.
+

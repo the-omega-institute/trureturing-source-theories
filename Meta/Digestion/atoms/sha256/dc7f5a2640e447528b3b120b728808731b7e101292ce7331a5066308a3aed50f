@@ -1,0 +1,68 @@
+**Theorem 613.1 (unique ordered finite thresholds).** For every
+integer $N\ge2$, the equations $L_N(q)=1$ and $M_N(q)=1$ have
+exactly one root each in $0<q<1$, denoted $q_N^{\rm lo}$ and
+$q_N^{\rm hi}$, with
+
+$$
+0<q_N^{\rm lo}<q_N^{\rm hi}<1.
+\tag{613.1}
+$$
+
+For the physical radius (612.4), the low range is exactly
+$0<q\le q_N^{\rm lo}$, with $\delta_N=(1-w_0)/2$; the
+intermediate range is exactly $q_N^{\rm lo}<q<q_N^{\rm hi}$,
+where a maximizing cap is in $(1/3,1/2)$ and
+$\delta_N>\max\{G_N,(1-w_0)/2\}$; and the high range is exactly
+$q_N^{\rm hi}\le q<1$, with $\delta_N=G_N$.
+
+Proof. Put $x=q/(1-q)>0$. Subtract the total binomial mass from
+$M_N$ and then from $L_N$ to obtain the exact sign polynomials
+
+$$
+\begin{aligned}
+\frac{(1+x)^N}{x}(M_N-1)
+ &=N-\sum_{k=2}^Nb_k\binom Nkx^{k-1},\\
+\frac{(1+x)^N}{x}(L_N-1)
+ &=N-\sum_{k=2}^N\binom Nkx^{k-1}.
+\tag{613.2}
+\end{aligned}
+$$
+
+The multiplier is strictly positive. Each right side decreases
+strictly from $N$ to $-\infty$ on $x>0$, since all its sum
+coefficients are positive. Thus each has one positive root, with
+positive sign below it and negative sign above it. The high
+polynomial exceeds the low polynomial strictly at every $x>0$,
+because $b_k<1$. At the low root the high polynomial is positive,
+so its unique root is larger. The increasing bijection
+$q=x/(1+x)$ proves (613.1).
+
+Use (612.8) and the attaining endpoint/interior centers of §606.
+When $L_N\ge1$, concavity makes $c=1/2$ maximizing. Conversely,
+if $L_N<1$, the negative left derivative at $1/2$ implies that
+some smaller cap has strictly larger objective, so the low value
+cannot persist outside its stated interval. The high equality
+criterion is the last line of (612.8). When $L_N<1<M_N$, both
+endpoints are strictly suboptimal; a maximum lies in the interior.
+The signs from (613.2) give exactly the three intervals, including
+the specified equality endpoints.
+
+For $N=1$, $L_1=M_1=1+q>1$ and $\delta_1=q/2$ throughout
+$0<q<1$; neither positive threshold exists. For $N=0$ the
+experiment has a single common zero-copy state and radius zero,
+and neither equation singles out a positive threshold. The
+unmarked point $q=0$ is excluded from the theorem: both equations
+hold there, but it is removed by the factor $x$ in (613.2).
+
+As an exact normalization check, $a_2=(1/4,1/2,1/4)$ gives
+$m_2=\sqrt2/4$ and $b_2=1-\sqrt2/4$. Hence (613.2) yields
+
+$$
+q_2^{\rm lo}=\frac23,\qquad
+q_2^{\rm hi}=\frac8{12-\sqrt2},
+\tag{613.3}
+$$
+
+in agreement with (607.6). All thresholds in this section refer
+to the unrestricted common reverse with the same three labels.
+

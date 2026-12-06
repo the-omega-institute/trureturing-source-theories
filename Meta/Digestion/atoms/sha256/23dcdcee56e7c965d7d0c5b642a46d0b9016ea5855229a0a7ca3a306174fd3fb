@@ -1,0 +1,86 @@
+## 617. Attribution, repository context and scope of the proof
+
+The threshold construction, sign-polynomial argument, monotone
+scaled-odds limit and first-correction formulas are credited to
+`crossdomain-dec06-round9/threshold/proof.txt`, titled
+“Exact high and low thresholds for the physical rare-trine
+collective experiment,” dated 6 December 2026, SHA-256
+`5e6647f01cbcd3b1657d1b3ba1417043a3f1bcdecfddd344fb1468a4336b67d9`.
+Its accompanying exact rational `certify.py` has SHA-256
+`0adbb7b1057706424861d1cfe9614e89593e35ce49c57dc9e33596fc725e9901`.
+The supplied text does not name an individual author. This
+publication renumbers those assertions and supplies the explicit
+uniform bounds (615.6)–(615.10). Formula (616.4) is the independent
+reviewer's alternative coefficient calculation. The supplied proof
+and certificate were left unchanged.
+
+The physical experiment, quantum count-and-span equivalence,
+unrestricted radius formula, attaining centers, collective
+identification gap and Poisson limit are prior results of
+Continuation VII, §§602–610, published in Theory #551. The inspected
+VII blob at the Theory pin in this volume's opening link has
+SHA-256
+`0d9dafbb11f4ce3f368199f97abe1484b00449ef41d345eaa2d696e4ca583ada`.
+Section 611 credits the originating
+`crossdomain-dec06-round8/decision/proof.txt`, SHA-256
+`5a0f345da2ffd3a1101177d69351b6f6cd3270750522caf70e788588243755e1`.
+The present volume uses that exact source theorem. It neither
+reattributes its radius construction nor claims to have newly
+solved the different recovered-reference experiment discussed
+there. The physical predecessor and the distinct older local
+recovered-reference calculation retain precisely the attributions
+and scope recorded in §611; all eight older volume files remain
+unchanged.
+
+The main-library comparison was read at
+[`c920f4f2289d2a880b40a23cd9d50e5419afa61e`](https://github.com/the-omega-institute/trureturing/blob/c920f4f2289d2a880b40a23cd9d50e5419afa61e/D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean),
+in `D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean`:
+`partialTracePetz`, `partialTracePetz_joint`, `traceNorm_joint`
+and `refine_entropy_loss`. Those interfaces identify the ordinary
+Petz map and block-norm/entropy conventions; they do not constitute
+a Lean proof of the threshold theorems in this volume. The source
+volume records its own earlier reference pins in §602; the two
+read-only comparison pins above specify the context for this
+continuation.
+
+The literature status of Lemma 612.1, Theorems 613.1–615.1 and
+Proposition 616.1 is `repo-derived`: their proofs use the exact
+pinned repository spectrum and radius theorem. No worldwide
+priority claim or new external literature attestation is made.
+The background literature cited in §611 is not used as an
+uninspected premise of these new threshold arguments.
+
+Provenance has three parts. The runner context is
+`consensus-rnd:sshx`; the manuscript format uses the repository
+`theory-volume-template` skill. The threshold producer is identified
+by the source path and digest above; this independent audit and
+manuscript edition were performed by a separate Codex worker in
+`crossdomain-dec06-round9/threshold-review`. The threshold source
+does not establish its producer's model identity, so model-family
+diversity is not asserted. The review is serial inspection of a
+supplied proof followed by an independent derivation and native
+arithmetic, not a blind multi-seat vote. One independent review
+was completed; no additional review seats or orchestrator
+verification are represented.
+
+The native audit reran the supplied certificate successfully and
+independently verified (616.1) by (616.4). Direct combinatorial
+residue sums agreed with the recurrence through count $64$.
+Separate 80-digit diagnostics reproduced both $N=2$ source
+thresholds and checked scaled roots and first corrections at
+$N=2,3,4,8,16,32,64,256,1024,4096$. These diagnostics are
+distinct from the exact rational sign certificates and do not
+prove the all-$N$ or Poisson statements; §§612–615 supply those
+proofs. The native command was
+`/opt/homebrew/bin/python3.12 -B audit.py`, with exit code zero and
+sentinel `ALL_INDEPENDENT_CHECKS_PASSED`.
+
+The fixed-positive-$\eta$ faithful mixture in §610 and a single
+reverse uniform over unknown $q$ or $\lambda$ remain outside these
+theorems. This volume concerns the pure environmental trine marks
+inside the mixed physical labels (612.2), with known $N,q$; it
+does not replace them by a surrogate decision model. At every
+physical point its actual entropy-loss scale is still
+$N\Delta_j=(\log3)Nq$. No Lean/kernel verification, frozen status
+or official acceptance is claimed for the new manuscript.
+

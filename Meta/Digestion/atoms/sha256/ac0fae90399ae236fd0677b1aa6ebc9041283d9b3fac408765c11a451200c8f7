@@ -1,0 +1,73 @@
+## 612. Physical experiment and strict threshold coefficients
+
+The retained and environmental spaces are $B=\mathbb C^2$ and
+$E=\mathbb C^3$, in the order $B\otimes E$. The forward channel,
+reference and three marked environmental states are
+
+$$
+\begin{gathered}
+T=\operatorname{Tr}_E,\qquad \tau=I_3/3,\qquad
+\sigma_B=\operatorname{diag}(2/3,1/3),\qquad
+\sigma=\sigma_B\otimes\tau,\\
+\omega=e^{2\pi i/3},\qquad
+\psi_j=(|0\rangle+\omega^j|1\rangle)/\sqrt2,\qquad
+P_j=|\psi_j\rangle\langle\psi_j|,\quad j=0,1,2.
+\tag{612.1}
+\end{gathered}
+$$
+
+Here $|0\rangle,|1\rangle$ are the first two environmental basis
+vectors in the expression for $\psi_j$. For $0<q<1$, keep the
+actual joint labels
+
+$$
+\rho_j(q)=(1-q)|0\rangle\langle0|_B\otimes\tau
+             +q|1\rangle\langle1|_B\otimes P_j.
+\tag{612.2}
+$$
+
+They are mixed, noncommuting, rank four states on the
+six-dimensional joint carrier. The reference is faithful. Their
+retained states and ordinary Petz returns are exactly
+
+$$
+T\rho_j=P_q=\operatorname{diag}(1-q,q),\qquad
+\mathcal R_{\sigma,T}(A)=A\otimes\tau,\qquad
+\mathcal R_{\sigma,T}T\rho_j=P_q\otimes\tau.
+\tag{612.3}
+$$
+
+One unknown label $j$ is held fixed through all $N$ copies. With
+HALF trace distance $d(A,B)=\tfrac12\|A-B\|_1$, the unrestricted
+common reverse deficiency is
+
+$$
+\delta_N(q)=\inf_{\mathcal D\ {\rm CPTP}}\max_{j=0,1,2}
+ d\bigl(\rho_j(q)^{\otimes N},\mathcal D(P_q^{\otimes N})\bigr)
+ =\min_{W\ {\rm density}}\max_jd(\rho_j(q)^{\otimes N},W).
+\tag{612.4}
+$$
+
+The channel is common to the labels and may depend on known $N,q$.
+Every common density is attainable by a preparation channel. Count
+mass can therefore move, as in §603; imposing an output marginal
+would instead give the different radius of §608. Replacing the
+observed input by $(P_q\otimes\tau)^{\otimes N}$ gives the same
+unrestricted radius.
+
+Use the genuine tensor-span spectrum
+
+$$
+\begin{gathered}
+w_k=\binom Nkq^k(1-q)^{N-k},\qquad
+a_{kr}=2^{-k}\!\sum_{\substack{0\le m\le k\\m\equiv r\ (3)}}\binom km,
+\qquad S_k=\sum_{r:a_{kr}>0}\sqrt{a_{kr}},\\
+m_k=S_k(S_k-3\sqrt{a_{k,\min}}),\qquad b_k=1-m_k
+\quad(k\ge2),\qquad a_{k,\min}=\min_{r=0,1,2}a_{kr}.
+\tag{612.5}
+\end{gathered}
+$$
+
+In particular $S_0=1,S_1=\sqrt2$. For $k\ge2$, all three
+weights are positive, sum to one and lie in $[1/4,1/2]$.
+

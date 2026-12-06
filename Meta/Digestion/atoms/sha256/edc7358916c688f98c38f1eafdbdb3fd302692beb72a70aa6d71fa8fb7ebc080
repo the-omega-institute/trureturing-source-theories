@@ -1,0 +1,15 @@
+## 615. Monotone scaled odds and a uniform first finite-copy correction
+
+Use either coefficient sequence $c_k=1$ (low) or $c_k=b_k$ (high),
+and write
+
+$$
+\begin{gathered}
+A_c(x)=\sum_{k=2}^\infty c_k\frac{x^{k-1}}{k!},\qquad
+A_c(\lambda_c)=1,\\
+q_{N,c}=q_N^{\rm lo}\text{ or }q_N^{\rm hi},\qquad
+\xi_{N,c}=\frac{Nq_{N,c}}{1-q_{N,c}}\quad(N\ge2).
+\tag{615.1}
+\end{gathered}
+$$
+

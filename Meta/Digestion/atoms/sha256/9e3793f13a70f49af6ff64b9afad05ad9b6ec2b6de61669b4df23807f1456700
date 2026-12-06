@@ -1,0 +1,56 @@
+**Theorem 614.1 (sharp ordered Poisson regimes).** The positive
+solution $\lambda_{\rm lo}$ of $e^\lambda=1+2\lambda$ is unique.
+There is exactly one $\lambda_{\rm hi}>0$ with
+$A(\lambda_{\rm hi})=1$, and
+$\lambda_{\rm lo}<\lambda_{\rm hi}$. The exact Poisson regimes are
+
+$$
+\begin{array}{c|c}
+0<\lambda\le\lambda_{\rm lo}
+ &\delta(\lambda)=(1-e^{-\lambda})/2\\
+\lambda_{\rm lo}<\lambda<\lambda_{\rm hi}
+ &\delta(\lambda)>\max\{G(\lambda),(1-e^{-\lambda})/2\}\\
+\lambda\ge\lambda_{\rm hi}
+ &\delta(\lambda)=G(\lambda).
+\end{array}
+\tag{614.2}
+$$
+
+In the middle interval a maximizing cap is interior. Equality
+with $G$ holds exactly on the high half-line.
+
+Proof. The coefficient bounds (612.6) give absolute local uniform
+convergence of the series and of each derivative. On $x\ge0$,
+$A(0)=0$ and $A'(x)\ge b_2/2>0$. Its $k=2$ term alone tends
+to infinity. Continuity and strict increase give one positive root
+at level one. Direct subtraction of the total Poisson mass gives
+
+$$
+\begin{aligned}
+\frac{e^\lambda}{\lambda}(M(\lambda)-1)&=1-A(\lambda),\\
+\frac{e^\lambda}{\lambda}(L(\lambda)-1)&=1-A_1(\lambda),\qquad
+A_1(x)=\sum_{k=2}^\infty\frac{x^{k-1}}{k!}
+       =\frac{e^x-1-x}{x}\quad(x>0).
+\tag{614.3}
+\end{aligned}
+$$
+
+The removable value is $A_1(0)=0$. The same strict-increase
+argument gives a unique positive solution $A_1(x)=1$, which is
+$e^x=1+2x$. The zero solution of the latter exponential equation
+is not a positive boundary. Since $A(x)<A_1(x)$ for every $x>0$,
+$A(\lambda_{\rm lo})<1$ and
+$\lambda_{\rm hi}>\lambda_{\rm lo}$.
+
+The endpoint derivatives in §609 are $M(\lambda)-1$ at $1/3+$
+and $L(\lambda)-1$ at $1/2-$. They can be passed through the
+Poisson sum using the source bound $0\le f'_k\le3$.
+Consequently (614.3), concavity and the strict endpoint-derivative
+arguments used in §613 prove all signs and strict value
+inequalities in (614.2). The centers in §609 attain the endpoint
+and interior values, including equality at either threshold.
+
+Thus the high condition (609.3) has a unique positive boundary.
+The sufficient range $\lambda\ge2$ in (609.6) remains valid but
+is sharpened by (614.2) and the rational enclosure in §616.
+

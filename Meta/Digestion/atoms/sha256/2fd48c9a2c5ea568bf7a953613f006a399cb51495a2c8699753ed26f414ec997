@@ -1,0 +1,111 @@
+**Proposition 616.1 (certified rational bracket).** The unique
+positive high threshold satisfies
+
+$$
+\frac{1599043}{10^6}<\lambda_{\rm hi}<\frac{1599044}{10^6}.
+\tag{616.1}
+$$
+
+Proof. For a rational $a\ge0$, put $D=10^{28}$ and
+$s=\lfloor\sqrt{\lfloor D^2a\rfloor}\rfloor$. Squaring gives
+$s/D\le\sqrt a<(s+1)/D$. Compute the exact weights by
+$a_{0}=(1,0,0)$ and
+$a_{k+1,r}=(a_{kr}+a_{k,r-1})/2$. For $2\le k\le24$, sum
+the radical intervals to enclose $S_k$, and separately enclose
+$\sqrt{a_{k,\min}}$. If the resulting endpoints are
+$S_-\le S_k\le S_+$ and $t_-\le\sqrt{a_{k,\min}}\le t_+$,
+then both factors in $m_k$ are nonnegative, and
+
+$$
+S_-\max(0,S_--3t_+)\le m_k\le S_+(S_+-3t_-).
+\tag{616.2}
+$$
+
+Subtracting from one encloses $b_k$. At either endpoint $x$ in
+(616.1), positivity and $b_k<1$ bound the omitted tail by
+
+$$
+0\le\sum_{k=25}^\infty b_k\frac{x^{k-1}}{k!}
+\le\frac{x^{24}}{25!}\frac1{1-x/26}.
+\tag{616.3}
+$$
+
+Indeed successive majorant terms have ratio $x/(k+1)\le x/26<1$.
+The following standard-library certificate implements (616.2)–(616.3)
+with rational arithmetic only. It is the supplied `certify.py`
+calculation with assertions added for both reported sign margins
+and a final success sentinel.
+
+```python
+from fractions import Fraction as F
+from math import isqrt, factorial
+
+SCALE = 10**28
+CUTOFF = 24
+
+def sqrt_interval(x: F):
+    lower_integer = isqrt((x.numerator * SCALE**2) // x.denominator)
+    return F(lower_integer, SCALE), F(lower_integer + 1, SCALE)
+
+def coefficient_intervals():
+    weights = [F(1), F(0), F(0)]
+    for k in range(1, CUTOFF + 1):
+        weights = [(weights[r] + weights[(r-1) % 3])/2 for r in range(3)]
+        if k < 2:
+            continue
+        low_sum = sum(sqrt_interval(x)[0] for x in weights)
+        high_sum = sum(sqrt_interval(x)[1] for x in weights)
+        low_min, high_min = sqrt_interval(min(weights))
+        low_m = low_sum * max(F(0), low_sum - 3*high_min)
+        high_m = high_sum * (high_sum - 3*low_min)
+        yield k, F(1) - high_m, F(1) - low_m
+
+def bound(x):
+    assert 0 < x < CUTOFF + 2
+    lower = upper = F(0)
+    for k, blo, bhi in coefficient_intervals():
+        factor = x**(k-1) / factorial(k)
+        lower += blo * factor
+        upper += bhi * factor
+    first_omitted = x**CUTOFF / factorial(CUTOFF+1)
+    upper += first_omitted/(1-x/(CUTOFF+2))
+    return lower, upper
+
+a, b = F(1599043, 1000000), F(1599044, 1000000)
+bounds_a, bounds_b = bound(a), bound(b)
+assert bounds_a[1] < 1 < bounds_b[0]
+assert 1-bounds_a[1] > F(1, 10**7)
+assert bounds_b[0]-1 > F(1, 10**10)
+print("Certified strict bracket:", a, "< lambda_hi <", b)
+print("ALL_FINITE_CHECKS_PASSED")
+```
+
+Thus the upper bound at the left endpoint is less than $1-10^{-7}$,
+while the lower bound at the right exceeds $1+10^{-10}$. Strict
+increase of $A$, proved in §614, turns these two exact signs into
+(616.1); finite sampling is not used to prove uniqueness.
+
+An independent exact check used the direct binomial sums in
+(612.5), radical scale $10^{40}$ and cutoff $32$. Each residue
+triple has two equal values $u$ and a distinct value $v=1-2u$;
+this also follows from (609.10), since $k\pi/3$ is an integral
+multiple of $\pi/3$. The independent coefficient formula is
+
+$$
+m_k=\begin{cases}
+v-2u+\sqrt{uv},&u<v,\\
+4u-2v-2\sqrt{uv},&v<u.
+\end{cases}
+\tag{616.4}
+$$
+
+It follows by multiplying
+$(2\sqrt u+\sqrt v)(\sqrt v-\sqrt u)$ in the first case and
+$(2\sqrt u+\sqrt v)2(\sqrt u-\sqrt v)$ in the second.
+Enclosing the single radical by squared rational endpoints and
+bounding the tail from $k=33$ gives strict sign margins greater
+than $11/10^7$ at the left endpoint and $6/10^{10}$ at the
+right. The independent tail majorant is less than $41/10^{32}$
+at either endpoint. These are additional rational comparisons;
+displayed decimal roots are not needed for the certificate.
+
