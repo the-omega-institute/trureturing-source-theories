@@ -1,0 +1,31 @@
+**Proposition 656.1 (Noncommuting sign-test deficit).** Put $F=|0\rangle\langle0|$, $\nu=p-\operatorname{Tr}_R(FK_P(F))$, $J=K_P(F)-(FP+PF)/2$, and $Z=D-K_P(A_0)$. Then
+$$
+\begin{aligned}
+ \mathcal Q&=\langle Z,\mathcal T_P Z\rangle+\nu\varphi((U-V)^2)+2q\varphi(W^*W),\\
+ E_1&=Z+J\otimes(U-V)-(|0\rangle\langle1|\otimes W)P
+                         -P(|1\rangle\langle0|\otimes W^*).
+\end{aligned}
+$$
+For a Hermitian $H$, define $C_H=\operatorname{Tr}_R(JH)$, $B_H=(PH)_{10}$, and
+$$
+ \Gamma(H)=\langle H,K_P(H)\rangle+\varphi(C_H^2)/\nu
+                           +(2/q)\varphi(B_H^*B_H).
+$$
+Write $H=I\otimes H_0+X\otimes H_x+Y\otimes H_y+Z_R\otimes H_z$ in the retained Pauli matrices. Set $r=\sqrt{(p-q)^2+4h^2}$, $\theta=r/\operatorname{atanh}r$, and $S=C_P/2$. For every Hermitian involution $H\in M_2(\mathcal A)$,
+$$
+ S-\Gamma(H)=2q\varphi(H_0^2)
+ +(1-\theta+2h^2/q)\varphi(H_y^2)
+ +(2/q)\varphi((hH_x-qH_z)^2).
+\tag{656.1}
+$$
+
+For the completed square use $K_P(I)=P$ and self-adjointness to expand $\langle Z,\mathcal T_P Z\rangle$ as $\langle D,\mathcal T_P D\rangle-2\langle D,A_0\rangle+\langle A_0,K_P(A_0)\rangle$. In $\varphi\operatorname{Tr}_R(PA_0^2)-\langle A_0,K_P(A_0)\rangle$, write $A_0=I\otimes V+F\otimes(U-V)$. The $V^2$ and mixed terms cancel by $\operatorname{Tr}_R K_P(F)=p$ and environmental traciality. The remaining coefficient on $\varphi((U-V)^2)$ is $p-\operatorname{Tr}_R(FK_P(F))=\nu$. Also $K_P(A_0)-(A_0P+PA_0)/2=J\otimes(U-V)$, which gives the residual. In the eigenbasis of $P$, $K_P$ acts on off-diagonal entries by the logarithmic mean of the two eigenvalues. Thus with $\mathbf n=(2h,0,p-q)/r$ one obtains $\nu=(1-\theta)n_x^2/4>0$ and $J=-(1-\theta)(Z_R-n_z\,\mathbf n\cdot\boldsymbol{\sigma})/4$. This shows $\mathcal Q\ge0$. The three quadratic Cauchy–Schwarz inequalities give $|\varphi\operatorname{Tr}_R(HE_1)|^2\le\mathcal Q\Gamma(H)$, using the functional $-2\operatorname{Re}\varphi(B_HW)$ in the $W$ term.
+
+The first two terms of $\Gamma(H)$ are
+$$
+ \varphi\!\left[H_0^2+2H_0(2hH_x+(p-q)H_z)+H_x^2+H_z^2+\theta H_y^2\right].
+$$
+Also $B_H=h(H_0+H_z)+q(H_x+iH_y)$. The retained identities $X_i^2=I$ and $X_iX_j=iX_k$ for cyclic $(i,j,k)$ give $\sum_\alpha H_\alpha^2=I$ and $\{H_0,H_i\}+i[H_j,H_k]=0$ for cyclic $i,j,k$. Taking the environmental trace eliminates the commutators and gives $\varphi(H_0H_i)=0$. Substituting these identities into $\Gamma(H)$ gives (656.1). Choose the Helstrom sign of $E_1$ and extend by $+I$ on the kernel. It is a Hermitian involution in the same algebra and attains the full trace norm, proving (655.1).
+
+At equality in (655.1) with $\mathcal Q>0$, faithfulness and the deficit force $H=((qX+hZ_R)/\sqrt{q^2+h^2})\otimes J_E$ for an environmental Hermitian involution $J_E$. Each nonnegative term in (656.1) is bounded by half the score deficit $C_P-2(\varphi\operatorname{Tr}_R|E_1|)^2/\mathcal Q$. This conclusion concerns the signed test on the joint carrier.
+
