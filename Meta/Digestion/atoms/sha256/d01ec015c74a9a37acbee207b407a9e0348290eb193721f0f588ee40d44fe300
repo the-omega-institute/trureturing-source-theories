@@ -1,0 +1,205 @@
+**Theorem 23.1 (Honest lists and a uniform eventual global maximum).**
+For every allowed forest, every $d\ge2$ and every honest received
+codeword $c$,
+
+$$
+|\mathcal L_9(c)|=1+2m(d-1).
+\tag{23.1}
+$$
+
+For every received word $\rho$ which is not a codeword,
+
+$$
+|\mathcal L_9(\rho)|\le t+C_0+C_9(d-1).
+\tag{23.2}
+$$
+
+Consequently, simultaneously for all moduli $d\ge2$ and all allowed
+forests with $t>B$,
+
+$$
+L_9(G_t,d)=1+2(5+t)(d-1),
+\tag{23.3}
+$$
+
+and the maximizing received words are exactly the codewords.
+The same threshold works within every specified maximum-source-degree
+class for which such masks exist. No evaluation of the small-$t$
+global maximum is asserted.
+
+*Proof.* First classify every nonzero current of physical weight at
+most nine. Leaf elimination gives $T=0$ on the forest. If $T$ were
+nonzero on the core, its source support could have no degree-one
+vertex: conservation there would read $\pm T_e=0$. Since the source
+is simple, at least three rows would have nonzero totals. Each such
+row has a nonzero path of length at least four, giving at least
+twelve horizontal coordinates. Hence $T=0$ everywhere.
+
+Each active row now has at least two nonzero paths, costing at least
+eight horizontal coordinates. There is only one active row, and
+three paths on that row already cost at least thirteen. For two paths,
+their residues are $x,-x$, with $x\ne0$. Including the forced actual
+endpoint verticals, the six pair costs are
+
+$$
+UP:9,\quad LQ:9,\quad UL:10,\quad
+UQ:11,\quad PL:11,\quad PQ:12.
+\tag{23.4}
+$$
+
+Indeed the same-layer pairs $UP,LQ$ have $S=0$. Every cross-layer
+pair has nonzero $S$ and, with no other active row, two nonzero
+endpoint verticals. This proves that the complete weight-at-most-nine
+list is zero and the two connector families on every row:
+
+$$
+\begin{array}{c|c|c|c}
+\text{family}&(U,P,L,Q)&(T,S,V)&H\\ \hline
+\text{upper}&(x,-x,0,0)&(0,0,0)&\epsilon_e x\\
+\text{lower}&(0,0,x,-x)&(0,0,0)&-\epsilon_e x
+\end{array}
+\qquad x\in R\setminus\{0\}.
+\tag{23.5}
+$$
+
+All $2m(d-1)$ currents are distinct, including at characteristic two.
+Translation by $c$ proves (23.1), and also proves that the physical
+minimum distance of this residue-current code is exactly nine for
+every $d\ge2$.
+
+For (23.2) an empty list needs no argument. Otherwise choose one
+anchor $a\in\mathcal L_9(\rho)$ and translate by it. Put
+$\rho^0=\rho-a$ and $z^0=z-a$. The word $\rho^0$ has at most nine
+nonzero physical coordinates and is still not a codeword. Let $B_h$
+be its nonzero horizontal coordinates and $B_v$ its nonzero vertical
+vertices, with $h=|B_h|$, $v=|B_v|$, so $h+v\le9$. Let $B$ contain
+the four core vertices, $B_v$, and both endpoints of each row meeting
+$B_h$. There are at most
+
+$$
+q=|B\setminus V_{\rm core}|\le2h+v\le18
+$$
+
+marked noncore vertices. Retain the five core rows and precisely the
+forest rows with both endpoints in $B$. All marked horizontals are
+retained. The retained forest has at most $q$ rows: each of its
+components has at most one core root, and tree counting gives this
+bound also when marked vertices are isolated. There are at most
+$23$ retained rows and at most $22$ vertices in $B$. This is only a
+partition of the original mask. No row is contracted, duplicated or
+newly attached.
+
+An omitted forest row has zero received horizontals and at least
+one endpoint outside $B$. If a candidate is active there, its zero
+forest total forces at least two nonzero paths, hence at least eight
+horizontal mismatches. Two active omitted rows would cost at least
+sixteen. Thus each candidate has at most one active omitted row $e$.
+There are two cases which must both be considered.
+
+*Nine horizontal mismatches.* If the cost on $e$ is at least nine,
+it is exactly nine, and every coordinate outside these horizontals
+matches $\rho^0$. The row has a length-four and a length-five path.
+Choose an endpoint $w\notin B$. Every other row incident to $w$ has
+zero received horizontals, and its candidate horizontals must match
+them. Those rows therefore contribute zero to $DS$ at $w$. Also
+$V_w=\rho^0_w=0$. The actual vertical equation gives
+$0=-D_{we}S_e$, hence $S_e=0$. Among the four possible short/long
+pairs this permits exactly $UP$ or $LQ$. Its row current is itself
+a zero-vertical connector codeword. Subtracting that connector from
+$z^0$ gives exactly $\rho^0$, which would then be a codeword. Thus
+this case is excluded at the noncodeword centers under consideration.
+It is a real possibility at honest centers, even when both endpoints
+of $e$ lie outside $B$; it cannot be omitted from the case analysis.
+
+*Eight horizontal mismatches.* Equality at eight forces
+$U_e=x,L_e=-x,P_e=Q_e=0$, with $x\ne0$ and $S_e=x$.
+At most one mismatch remains. At an endpoint $w\notin B$, every
+other incident row has zero received horizontals. Any nonzero path
+on any such row would cost at least four additional mismatches, so
+all its contributions at $w$ vanish. Hence
+
+$$
+V_w=-D_{we}x\ne0=\rho^0_w.
+$$
+
+This is one actual vertical mismatch. The two endpoints cannot both
+be outside $B$, since that would require two such mismatches. Thus
+$e$ has a unique outside endpoint and an inside endpoint $u\in B$.
+The one remaining mismatch has been spent; every other coordinate,
+including the actual vertical at $u$, matches $\rho^0$.
+
+For a fixed omitted row $e$, all other path coefficients are therefore
+determined by the received horizontals, or no candidate exists. Put
+$O_u=\sum_{f\ne e}D_{uf}S_f$ and $\sigma=D_{ue}\in\{\pm1\}$.
+The single physical equation at $u$ is
+
+$$
+\rho^0_u=-O_u-\sigma x,
+\qquad x=-\sigma(\rho^0_u+O_u).
+\tag{23.6}
+$$
+
+It admits at most one residue $x$ over every $\mathbb Z/d$, since
+$\sigma$ is a unit. This uses the summed contributions of all other
+rows to the same physical vertical. It supplies no separate endpoint
+measurement for any incident row. There is at most one escaping
+candidate per omitted forest row, hence at most $t$ in total.
+
+Every remaining candidate is zero on all omitted rows. All its
+possibly nonzero coordinates, and all nonzero coordinates of the
+received mask word, are among the retained row horizontals and the
+verticals in $B$. Their number is at most
+
+$$
+N_0=18\cdot23+22=436.
+\tag{23.7}
+$$
+
+Partition these localized candidates by their exact mismatch set
+$F$ within those coordinates. If $|F|=k<9$, two candidates with the
+same $F$ would differ on at most eight physical coordinates,
+contradicting minimum distance nine. Thus there is at most one.
+If $|F|=9$, any two distinct candidates with that mismatch set must
+differ at every position of $F$. At any chosen position of $F$, their
+symbols are therefore distinct and all differ from the received
+symbol. Evaluation there injects the candidates into $d-1$ symbols.
+Consequently the localized count is at most
+
+$$
+\sum_{k=0}^{8}\binom{436}{k}
++\binom{436}{9}(d-1)=C_0+C_9(d-1).
+\tag{23.8}
+$$
+
+Adding the escaping count proves (23.2). A coarser consequence is
+$|\mathcal L_9(\rho)|\le t+B d^9$, with an absolute coefficient,
+but (23.8) gives the needed uniform comparison.
+
+Write $a_d=d-1\ge1$. Subtracting the right-hand side of (23.2) from
+the honest count gives the exact expression
+
+$$
+\begin{aligned}
+&1+2(5+t)a_d-\bigl(t+C_0+C_9a_d\bigr)\\
+&\hspace{1em}=t+11-B+(a_d-1)(2t+10-C_9)>0
+\qquad(t>B).
+\end{aligned}
+\tag{23.9}
+$$
+
+Both terms have the required sign independently of the modulus.
+For an explicit coarse threshold,
+
+$$
+\begin{aligned}
+C_0&=30\,936\,771\,343\,890\,826,\\
+C_9&=1\,443\,845\,996\,430\,431\,880,\\
+B&=1\,474\,782\,767\,774\,322\,706.
+\end{aligned}
+$$
+
+Thus $t\ge1\,474\,782\,767\,774\,322\,707$ suffices uniformly.
+This threshold is not claimed optimal. The proof uses no degree
+bound and keeps every original incidence, so the same comparison
+holds under any allowed maximum-source-degree restriction. $\square$
+

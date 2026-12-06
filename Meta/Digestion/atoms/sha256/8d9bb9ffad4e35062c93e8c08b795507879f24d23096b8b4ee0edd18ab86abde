@@ -1,0 +1,15 @@
+**Sources and scope.** The physical mask, signs, integral lifts and
+native integral/CSS inclusion are those of §§11, 14–15 and 19–22,
+at Theory commit `795f143dcc623e0721939e549b125e29e6f0efd4`, with
+the earlier mathematical attributions in *Provenance and replay*
+retained. The starting sharp-radius-nine derivation and marked-row
+strategy are the supplied `smith-radius9-sharp.txt` (December 6,
+2026); this appendix incorporates its independent audit, including
+both same-layer connectors, the zero-$S$ omitted-row case, the
+single-vertical residue equation and the modulus-independent
+comparison. It strengthens §22.2's one-connector growth lower bound.
+The shared main-library comparison was fixed at
+`bed19e64f554fd32d45b8407987b9e17534ffb4e`. These are complete
+mathematical arguments with finite exact checks; no Lean/kernel
+verification or literature-wide novelty claim is made.
+
