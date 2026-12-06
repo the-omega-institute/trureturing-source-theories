@@ -1,0 +1,10 @@
+**Corollary 50.2 (Sharp deterministic noise loss).** For $C_1\in[l,u]\subset(0,C)$, one observation of either scalar of Theorem 50.1 with absolute error at most $\delta$ has minimax absolute error
+$$
+\frac12\left[u-\max\left(l,(u^{-1}+2\delta/d)^{-1}\right)\right].
+$$
+For an interval of width $h$ the signal difference is smallest for the pair $u-h,u$, since the denominator $C_1C'_1$ is largest there. The largest compatible width thus has endpoint $u$ and is given by the displayed relation. Two extreme compatible values attain the lower bound and the compatible-range midpoint attains the upper bound. At large heat age the multiplier satisfies
+$$
+k_D(t;a,a)\sim (2/A)\sin^2(\pi a/A)e^{-(\pi/A)^2t},
+$$
+by the positive first term and exponential decay of the higher sine modes. The same deterministic noise budget therefore yields an exponentially deteriorating local sensitivity until the interval-width bound is reached. $\square$
+

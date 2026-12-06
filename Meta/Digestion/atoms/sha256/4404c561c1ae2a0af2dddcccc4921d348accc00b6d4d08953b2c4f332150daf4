@@ -1,0 +1,28 @@
+**Theorem 50.1 (Point-source heat and resolvent inverse).** In the same family, fix a point $a\in(0,A)$ on the named edge $e_1$. Let $G_{11}(s;a,a)$ be the diagonal thermal Green response to a unit point heat source at that point at shift $s>0$, and $K_{11}(t;a,a)$ the corresponding heat kernel value at age $t>0$. Define $G_{\rm av},K_{\rm av}$ using the single edge with conductivity and density $C$, the same length and the two original vertex masses. Then
+$$
+\begin{aligned}
+G_{11}(x^2;a,a)&=G_{\rm av}(x^2;a,a)+(C_1^{-1}-C^{-1})g_D(x^2;a,a),\\
+K_{11}(t;a,a)&=K_{\rm av}(t;a,a)+(C_1^{-1}-C^{-1})k_D(t;a,a),
+\end{aligned}
+$$
+where the unweighted interval Dirichlet kernels are
+$$
+\begin{aligned}
+g_D(x^2;a,a)&=\frac{\sinh(xa)\sinh(x(A-a))}{x\sinh(xA)},\\
+k_D(t;a,a)&=\frac{2}{A}\sum_{n=1}^{\infty}e^{-(n\pi/A)^2t}\sin^2(n\pi a/A).
+\end{aligned}
+$$
+Each multiplier is strictly positive. Any one of these local values recovers the labelled split, with exact difference law $|F(C_1)-F(C'_1)|=d|C_1-C'_1|/(C_1C'_1)$, where $d=g_D$ or $k_D$. For any pure vertex forcing, the interior temperature response at every edge point is independent of the split.
+
+For the proof write
+$$
+v=(C_1u_1+C_2u_2)/C,\qquad r=u_1-u_2 .
+$$
+Both edges meet the same dynamic vertices, so $v$ shares the vertex values and $r$ vanishes at the endpoints. Both the heat-capacity inner product on edge functions and the energy form split. For the derivative part the identity is
+$$
+C_1|u'_1|^2+C_2|u'_2|^2=C|v'|^2+(C_1C_2/C)|r'|^2 ,
+$$
+and the identical weighted identity holds for the bulk inner product. The vertex coordinates are coupled only to $v$, with their original masses. The form domain therefore gives exactly the orthogonal sum of the single-edge dynamic-vertex problem and the Dirichlet interval. This proves invariance under vertex forcing, whose functional vanishes on the second summand.
+
+Since $u_1(a)=v(a)+(C_2/C)r(a)$, the point source and the same point evaluation have coefficients $1,C_2/C$ in the two summands. The inverse or heat kernel for $r$ carries $(C_1C_2/C)^{-1}$ from its inner product. The resulting relative coefficient is $(C_2/C)^2(C_1C_2/C)^{-1}=C_1^{-1}-C^{-1}$. The Dirichlet Green formula follows from the two homogeneous solutions and the unit derivative jump. Expanding in the sine eigenfunctions gives the heat formula. Point evaluation is continuous on the interval form domain. For the positive-age kernel the spectral smoothing yields the displayed ordinary convergent expansion. In particular the first sine term is strictly positive at $a$. This proves both formulas. $\square$
+
