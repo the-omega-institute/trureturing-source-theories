@@ -1,0 +1,18 @@
+**Corollary 63.2 (Joint local and coalescent order).** Uniformly as
+$\epsilon,\rho\to0$ with $m$ fixed,
+$$
+A=\frac{\tau}{2^m e}\epsilon^{m+1}\rho^m
+  \bigl(1+O_m(\epsilon+\rho)\bigr).
+$$
+For $0<\alpha<1/2$, put $z_\alpha=\Phi^{-1}(1-\alpha)$. The minimal
+query cap at error $\alpha$ is $\lceil4\sigma^2z_\alpha^2/A^2\rceil$.
+When the quantity inside this ceiling diverges, the cap is
+asymptotic to
+$$
+\frac{4e^2I_m^2\sigma^2 z_\alpha^2}{|\Delta Q|^2\rho^{2m}}.
+$$
+
+Proof. At both endpoints the expression for $R_\epsilon$ in
+Theorem 62.1 gives $1+O_m(\epsilon)$ uniformly in the window, and
+$e^{-t}t=e^{-1}(1+O(\rho))$. Apply Theorem 63.1 and (62.1).
+
