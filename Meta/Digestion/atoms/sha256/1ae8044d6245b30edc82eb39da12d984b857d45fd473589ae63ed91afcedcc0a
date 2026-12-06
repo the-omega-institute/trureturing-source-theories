@@ -1,0 +1,7 @@
+**Corollary 129.1 (Four absence-of-computable-bound consequences).** For the fixed-alphabet reduction image just specified, with input description length $s$ in a fixed effective finite encoding, there is no:
+
+1. Total computable $B(s)$ such that every positive value of an input of length at most $s$ satisfies $V\ge2^{-B(s)}$.
+2. Total computable bound in $s$ on the coefficient bit length of the unique exact representation $V=a+b\sqrt2$, $a,b\in\mathbb Q$, using reduced rational coefficients.
+3. Total computable bound in $s$ on the shortest period of a positive-rate legal eventually periodic Alice word on positive instances, even though each positive instance has an optimal periodic tail.
+4. Sound and complete recursively enumerable finite certificate system for $V=0$ with computable verification on this promise family.
+

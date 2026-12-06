@@ -1,0 +1,33 @@
+**Proposition 128.1 (Exact accessibility and observation dimension).** For all the rewards and fees of Definition 126.1, at each length $2k$ there are $(k+1)^2$ actual prefixes with rows
+
+$$
+A(w_{k,a,b})=(R,R+\{a\theta\},R+\{b\theta\}),\qquad
+0\le a,b\le k,
+\tag{128.1}
+$$
+
+where $R$ is the sum of that word's common move rewards. Their projective union is dense in $[0,1]^2$, and their literal probe residuals are
+
+$$
+W(w_{k,a,b}p_i)-W(w_{k,a,b})=x_i-32+u_i,
+\qquad(x_1,x_2)=(\{a\theta\},\{b\theta\}).
+\tag{128.2}
+$$
+
+Exactly two real projective registers suffice and are necessary in the uniformly semialgebraic residual model of Continuation I, Theorem 66.3, with arbitrary finite control and the exact clock free. This assertion does not restrict arbitrary nonsemialgebraic encodings into one real.
+
+*Proof.* Common rewards cancel projectively. From $(R,R+x,R+y)$ in the half-open square, choose $X^+$ if $x+\theta<1$, otherwise $X^-$. The proposed diagonal output rotates $x$ modulo one; use the analogous rule for $y$. Every proposed score lies in the same interval of length one, while all off-diagonal alternatives cost at least ten before their shift. Thus these are literal column minima for arbitrary admissible fees. Take $a$ such $X$ rotations, $k-a$ idle edges, $b$ $Y$ rotations and $k-b$ idles. This proves (128.1); $W(w)=R$ and (126.4) prove (128.2). Irrational rotation gives distinct $x_0,\ldots,x_k$ and density of their union; independent choices give the square.
+
+For necessity, subtract the fixed constants $u_i-32$ from the two residual readouts. At time $2k$ their joint image must contain the Cartesian grid $S_k^2$, $|S_k|=k+1$. The proof of Theorem 66.3 gives a uniform degree $D$ such that the joint image of finitely many one-register uniformly semialgebraic readouts, at any fixed clock value, lies in the zero set of a nonzero polynomial of degree at most $D$. Such a zero set contains at most $D(k+1)$ points of $S_k^2$, whereas this grid has $(k+1)^2$. Large $k$ is a contradiction. For sufficiency, keep $z_i=A_i-A_0$ and $s=A_0$. With $v=(0,z_1,z_2)$ put $h_j=\min_i(v_i+M_a(i,j))$ and update $s'=s+h_0$, $z_i'=h_i-h_0$. Output $s+\min(0,z_1,z_2)$. These are fixed finite piecewise-affine maps on all words. $\square$
+
+The four physical coordinate increments generate $\mathbb Z[\theta]^2$: the difference of the plus and minus increment in either coordinate is one, and its plus increment is $\theta$. Every nonzero $K$-linear form has a nonzero coefficient on some coordinate, so its image of this group contains a nonzero multiple of $\mathbb Z+\theta\mathbb Z$, which is dense in $\mathbb R$. This directly proves nondiscreteness of the group image; density of its rational span alone would not imply that conclusion.
+
+For a concrete aperiodic optimizer, set $r_0=r_+=s_+=0$, $r_-=s_-=t\ge0$, and $u_i=0$. The full phase diagram is
+
+$$
+V=\max(\theta t,t-\beta/2).
+\tag{128.3}
+$$
+
+For $0<t<1/2$, both balanced vertices are optimal and all six rational candidates are strictly smaller, so no eventually periodic optimizer exists. At $t=1/2$ the alternating minus word ties and becomes optimal; for $t>1/2$ it is optimal. At $t=1/4$ the exact value is $(\sqrt2-1)/4$, and the optimal distribution $(0,\beta/2,\theta/2,\beta/2,\theta/2)$ uses both physical coordinate pairs with positive frequency.
+

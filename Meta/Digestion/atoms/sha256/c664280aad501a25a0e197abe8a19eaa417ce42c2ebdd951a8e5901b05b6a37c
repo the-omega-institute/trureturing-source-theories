@@ -1,0 +1,53 @@
+**Theorem 127.1 (All rewards, all ties).** For every game of Definition 126.1,
+
+$$
+V=\max(L_0,L_{X+},L_{X-},L_{Y+},L_{Y-},L_{Xb},L_{Yb},L_{--}).
+\tag{127.2}
+$$
+
+An eventually periodic optimizer exists if and only if
+
+$$
+V=\max(L_0,L_{X+},L_{X-},L_{Y+},L_{Y-},L_{--}).
+\tag{127.3}
+$$
+
+When it exists, a purely periodic move word of period at most two suffices. Exact output, equality, either closed threshold, and periodic attainment are finite exact tests, including all boundary ties.
+
+*Proof.* The preceding sections reduce the value to the LP
+
+$$
+\max(p\cdot r+z),\qquad p\in\Delta_5,\qquad
+z\le0,\quad z\le\mu_X:=\theta p_{X+}-\beta p_{X-},\quad
+z\le\mu_Y:=\theta p_{Y+}-\beta p_{Y-}.
+\tag{127.4}
+$$
+
+Partition the simplex according to which of $0,\mu_X,\mu_Y$ is least. The objective on each resulting polytope is affine. Its possible maximizing vertices are precisely the five pure distributions and
+
+$$
+(0,\beta,\theta,0,0),\qquad
+(0,0,0,\beta,\theta),\qquad
+(0,0,1/2,0,1/2).
+\tag{127.5}
+$$
+
+To check completeness, a point supported on two letters can be a new vertex only at a least-drift equality. On edges between opposite signs in the same coordinate this gives its balanced pair. On the $X^-,Y^-$ edge it gives equal weights. A positive-coordinate letter paired with a letter of the other coordinate has no additional interior equality that is least; idle has zero shift and yields none. A vertex with at least three positive coordinates needs both independent equalities $\mu_X=\mu_Y=0$. With three supported letters, this is impossible: nonzero balanced mass in either coordinate needs both of its signs, and with only one coordinate present the second equality is identically zero on the support. With four or more supported letters the support face has dimension at least three, so two equalities cannot isolate a vertex. This gives the list. Their least drifts are respectively $0,0,-\beta,0,-\beta,0,0,-\beta/2$, proving (127.2).
+
+The five pure distributions and the half-minus distribution are rational. Their periodic event words are the corresponding constant letter and the alternating $X^-,Y^-$ word. If any is optimal, Theorem 125.1 proves attainment.
+
+Conversely an eventually periodic move word has a rational tail distribution $p$. The constant-state bound (125.5) bounds its asymptotic rate by the objective in (127.4) at $p$. A finite prefix does not affect this rate: if two finite input rows differ by at most $C$ in sup norm, monotonicity and additive homogeneity keep every later terminal minimum within $C$.
+
+If (127.3) fails, the only optimal vertices are one or both balanced vertices in (127.5). A maximizer, on its affine partition piece, is a convex combination of its optimal vertices. Hence every optimal $p$ is a convex combination of those balanced pairs. At least one coordinate has nonzero mass and obeys
+
+$$
+p_{X-}/p_{X+}=\theta/\beta\notin\mathbb Q
+\quad\text{or}\quad
+p_{Y-}/p_{Y+}=\theta/\beta\notin\mathbb Q.
+\tag{127.6}
+$$
+
+Such a distribution is not rational, excluding a periodic tail. Replacing all probes of an eventually periodic eight-letter optimizer by idle preserves eventual periodicity and can only improve its rate; the global bound $V$ then forces equality. Thus probes cannot evade the converse. $\square$
+
+There are a constant number of field operations in these tests. In the usual rational-pair representation of $K$, exact zero tests and rational square comparisons decide order, so the bit complexity is polynomial in the supplied parameters. This is an algorithm for the displayed structural class; it does not recognize every possible reduction of an arbitrary input to that class.
+

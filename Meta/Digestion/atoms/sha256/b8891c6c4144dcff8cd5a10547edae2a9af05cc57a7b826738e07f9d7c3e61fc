@@ -1,0 +1,26 @@
+**Corollary 129.1 (Four absence-of-computable-bound consequences).** For the fixed-alphabet reduction image just specified, with input description length $s$ in a fixed effective finite encoding, there is no:
+
+1. Total computable $B(s)$ such that every positive value of an input of length at most $s$ satisfies $V\ge2^{-B(s)}$.
+2. Total computable bound in $s$ on the coefficient bit length of the unique exact representation $V=a+b\sqrt2$, $a,b\in\mathbb Q$, using reduced rational coefficients.
+3. Total computable bound in $s$ on the shortest period of a positive-rate legal eventually periodic Alice word on positive instances, even though each positive instance has an optimal periodic tail.
+4. Sound and complete recursively enumerable finite certificate system for $V=0$ with computable verification on this promise family.
+
+*Proof.* For (1), suppose such $B$ exists and put $\delta=2^{-B(s)}$. Theorem 116.1 computes an interval $[\ell,\ell+h]$ containing $V$, with $0<h<\delta/3$. If $V=0$, its upper endpoint is at most $h$; if $V>0$, its upper endpoint is at least $\delta$. Comparing it to $\delta/2$ decides halting. The accuracy algorithm may be very expensive, but it terminates, which suffices for the contradiction.
+
+For (2), a computable coefficient-size bound yields a computably enumerable finite list of all possible coefficient pairs up to that size. Exact field comparisons find its least positive absolute represented value, and a sufficiently small positive dyadic lower bound for that number gives the forbidden bound in (1). Zero pairs are discarded. For each fixed size there really are only finitely many inputs and a positive minimum over their positive values when that set is nonempty; the obstruction is to computing a uniform bound.
+
+For (3), enumerate all positive-length legal closed Alice words up to the proposed period bound. For each period $u$, form its original min-plus product $M_u$. Every entry is finite because Bob is complete. The exact rate of its repetition is
+
+$$
+\rho(u)=\frac{1}{|u|}\min_C\frac{\operatorname{weight}_{M_u}(C)}{|C|},
+\tag{129.1}
+$$
+
+where $C$ ranges over the finitely many simple directed cycles, including loops, of the period matrix graph. Cycle deletion gives the lower bound up to a bounded simple-path remainder; following a minimum-mean cycle gives the reverse bound, with bounded unfinished-period error. All rates are in $K$. Finite access prefixes do not affect rates by sup-norm input-row comparison, and primitive Alice makes the required period reachable from a prescribed start. A positive hard instance has such a positive-rate period by Theorem 22.1. A zero instance cannot have one, since its repetition would force $V>0$. The finite search would decide halting, a contradiction. This rules out a bound on a positive witness period, hence also a bound on an optimal witness period.
+
+For (4), enumerate the proposed certificates and run their verifier. Completeness semidecides zero equality, hence nonhalting, on the reduction image. Halting is already semidecidable; dovetailing the two procedures would decide it. The same argument applies if verification is merely semidecidable, by dovetailing verifications. In particular there cannot always be a finite exact upper Bellman certificate at rate zero with computable verification on this family: there $V\le0$ is equivalent to $V=0$. $\square$
+
+For $d=9$ the accuracy graph of Theorem 116.1 still has an explicit bound polynomial in $1/h$ at fixed spread. Corollary 129.1 shows that this does not supply a computable input-size precision cutoff for all zero cases. Likewise, field membership on this promise family does not imply a recursive output-size or period bound.
+
+The comparator direction matters. This reduction has $V\ge0$ on every output, so it proves hardness of $V=0$ and $V\le0$, not undecidability of $V\ge0$. Negating all payoffs does not generally negate an offline max-min value. For lower closed thresholds, Continuation I, Corollary 62.2 already proves PSPACE completeness for binary integer payoffs and complete Bob; that is a credited lower bound for the unrestricted $K$ problem. No general lower-closed-threshold undecidability theorem is asserted here.
+

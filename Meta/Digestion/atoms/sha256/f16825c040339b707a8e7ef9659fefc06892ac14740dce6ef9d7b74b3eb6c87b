@@ -1,0 +1,15 @@
+## 127. Eight exact expressions and a complete test for periodic attainment
+
+Write $(r_0,r_+,r_-,s_+,s_-)$ for the five move rewards. Define
+
+$$
+\begin{aligned}
+L_0&=r_0,& L_{X+}&=r_+,&L_{X-}&=r_--\beta,\\
+L_{Y+}&=s_+,&L_{Y-}&=s_--\beta,\\
+L_{Xb}&=\beta r_++\theta r_-,&
+L_{Yb}&=\beta s_++\theta s_-,&
+L_{--}&=(r_-+s_--\beta)/2.
+\end{aligned}
+\tag{127.1}
+$$
+
