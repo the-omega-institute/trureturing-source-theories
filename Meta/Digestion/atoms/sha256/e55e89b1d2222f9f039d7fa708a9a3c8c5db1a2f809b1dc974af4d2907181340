@@ -1,0 +1,43 @@
+**Proposition 725.1 (Environment-only and joint reverse errors separate).**
+Let $P=Q=I_2/2$, let the tail have dimension two, and let
+$\tau=(9/10)|\Phi^+\rangle\langle\Phi^+|+I_4/40$.
+Use source $\rho=P\otimes|h\rangle\langle h|$ and reference
+$$
+ \sigma_0=(1-w)P\otimes|h\rangle\langle h|+w\tau,\qquad
+ \sigma=\sigma_0+(w/10)(|0h\rangle\langle1t_0|+\mathrm{h.c.}),
+ \qquad 0<w\le1/4 .
+$$
+The reference stays faithful. Both actual marginals are $P$,
+$Y=\sigma$ and $Y_C=C\sigma$. The loss satisfies $\Delta/w\to1$.
+At $Nw\to u>0$, any collective environment-only decoder has
+benchmark half trace error at least
+$(27/40)(1-e^{-u})$ in the limit. A common joint decoder has
+vanishing error for the source, reference and benchmark.
+
+Proof. Only the block on $(|0h\rangle,|1t_0\rangle)$ changes.
+Its diagonal entries are $a=(1-w)/2$, $d=w/40$ and its corner
+is $k=w/10$. Its determinant $ad-k^2$ is positive, and
+$|1t_0\rangle$ is a tail eigenvector orthogonal to the Bell
+line. The two eigenvalues satisfy
+$\lambda_-\ge d-k^2/(a-d)\ge w/60$ and $\lambda_+\le3/5$.
+The head overlap with the smaller eigenvalue is at most
+$k^2/(a-d)^2\le9w^2/100$. Since $\lambda_+\ge a$, the extra
+head-log contribution to loss is at most
+$(9w^2/200)\log(36/w)$. The lower bound $-\log(1-w)$
+follows from data processing under the pinching. This proves
+the asserted loss scale.
+
+The output of every environment-only decoder on $Y_C^{\otimes N}$
+is $P^{\otimes N}\otimes\omega_N$. Test the environmental
+pattern and on its first tail coordinate test the Bell
+projector. On the all-head pattern assign acceptance payoff
+$1/4$. The acceptance is $1/4$ for every such reconstructed
+state, and equals $1/4+(27/40)[1-(1-w)^N]$ on $\sigma^{\otimes N}$.
+This bounds the half trace distance below. A joint decoder
+keeps the head and prepares $\tau$ on the tail flag. It returns
+the source exactly and returns $\sigma_0$ from both other
+compressed labels. The two-by-two fidelity formula for the
+changed block gives $F(\sigma,\sigma_0)\ge1-2k^2/(a+d)
+\ge1-4w^2/75$. By tensor multiplicativity its simultaneous
+reverse error is at most $\sqrt{8Nw^2/75}$, tending to zero.
+

@@ -1,0 +1,10 @@
+## 726. Source and proof scope
+
+Sections 723–725 use the physical cut and recomputed benchmark
+of §710, the signed preservation test of §716, and the
+Bell-sector environment-only comparison of §706. The worker's
+replay checks the exact finite matrix identities, positivity
+minors and loss enclosures. The conditional strict-score conclusion
+still requires verified cuts for that class. The two separating
+families above have scores strictly below six.
+

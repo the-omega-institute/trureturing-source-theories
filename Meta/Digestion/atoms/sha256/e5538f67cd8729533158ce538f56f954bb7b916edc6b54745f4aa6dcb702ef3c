@@ -1,0 +1,45 @@
+**Corollary 723.2 (Centered likelihood preserves the scalar cancellation).**
+For real $s$, write $V_i=|Q^{-1/2}PQ^{-1/2}-sI|\otimes I_i$.
+Replace $W_i$ by $V_i$ above to define $x_h(s),x_t(s),z_i(s)$.
+Put $m_i(s)=\operatorname{Tr}V_i\sigma_{ii}$,
+$c_i(s)=\sqrt{m_i(s)}+\sqrt{m_i(s)-x_i(s)}$ and
+$$
+ \Phi(s)=c_h(s)z_h(s)+c_t(s)z_t(s)+x_h(s)+x_t(s).
+$$
+Then
+$$
+ \|\Pi Y-Y_0\|_1\le \inf_s\Phi(s),\qquad
+ \|CY-Y_C\|_1\le\inf_s [2m_t(s)+x_h(s)+c_h(s)z_h(s)].
+\tag{723.2}
+$$
+The quantity
+$$
+ q=u_{\rm m}+\min\{2\min(a,r)+x_h+c_hz_h,\
+           \min(aq_t,2\min(a,r))+\inf_s\Phi(s)\}
+\tag{723.3}
+$$
+bounds $e-e_C$, where $aq_t$ is the joint tail-decoder
+charge of §710. Thus (723.3) can be used in Theorem 716.1.
+In particular on a physical strict-score sequence with
+$e^2>(6+\eta)\Delta$, $\Delta\to0$, and uniformly bounded
+retained head dimension in the environment, $q=o(\sqrt\Delta)$
+gives $e_C^2/\Delta_C>6+\eta/2$ eventually.
+
+Proof. The scalar parts cancel in (723.2) because
+$\Pi(\sqrt\sigma)^2=\sigma_0$ and $C\sigma=\sigma_C$.
+Apply the product estimates with the sign contraction of
+the centered likelihood between the two $V_i^{1/2}$
+factors. In particular a signed corner has norm at most
+the trace of the corresponding corner with the identity
+in place of the sign. The head contribution $x_t(s)$
+cancels that term in the tail bound, just as in (723.1).
+For (723.3), compare first with $Y_0$ and then use either
+the joint decoder or the reducing-cut trace estimate
+$2\min(a,r)$. The resulting bound combines with (723.1).
+The score assertion uses $\Delta_C\le\Delta$ and supported
+equality at $\Delta_C=0$, which would imply $e_C=0$.
+The variables can be evaluated by the Sylvester equations
+$AL+LD=(\sigma-\sigma_0)_{ht}$,
+$R_hZ_h+Z_hA=LL^*$ and $R_tZ_t+Z_tD=L^*L$.
+These are solved before applying the likelihood weights.
+
