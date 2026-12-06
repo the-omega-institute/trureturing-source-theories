@@ -1,0 +1,159 @@
+**Corollary 70.1 (Exact rates for collapsing cluster supports).** Fix $h\in(0,1]$ and a sequence of supplies with $T\to\infty$ and $B=o(T)$. Suppose that in each class the actual finite support is partitioned into a fixed finite number of nonempty clusters $S_{i,a}$ of size at most two. The same conclusions apply after any fixed relabeling, or subsequentially when bounded cluster counts stabilize. Let their respective carriers $\mathcal C_{0,a}$ and $\mathcal C_{1,b}$ converge in Frobenius Hausdorff distance to singleton centers $\{M_a^*\}$ and $\{N_b^*\}$, distinct within each class. Thus the supremum of the distance to its indexed center over each carrier tends to zero. Assume (69.1) eventually; in the stated distinct-center setting it follows from Theorem 69.1. Define
+
+$$
+e_*=\min_{a,b}e(M_a^*,N_b^*)
+=\min_{a,b}\big[-2\log\rho(G(M_a^*,N_b^*))\big].
+\tag{70.1}
+$$
+
+Suppose that some pair $(a_*,b_*)$ attaining this minimum has total cluster masses $\alpha_T=\pi_0(S_{0,a_*})$ and $\beta_T=\pi_1(S_{1,b_*})$ satisfying
+
+$$
+-\log(\alpha_T\beta_T)=o(T).
+\tag{70.2}
+$$
+
+Then, for every fixed $s\ge0$,
+
+$$
+\begin{aligned}
+\log F_{\mathcal S}(e^{-sT})&=-(e_*+2s)T+o(T),\\
+\log K_{\mathcal S}&=-e_*T+o(T),\\
+\log R_{\rm Bayes}^*(\pi_0,\pi_1;\mathcal S)&=-e_*T+o(T).
+\end{aligned}
+\tag{70.3}
+$$
+
+Here Bayes risk uses equal hypothesis probabilities and the stated independent within-class priors. The optimal minimax maximum conditional error on these specified supports also satisfies
+
+$$
+\log R_{\rm supp}^*(\mathcal S)=-e_*T+o(T).
+\tag{70.4}
+$$
+
+For one collapsing pair or singleton per class, the masses in (70.2) are both one, so no atom-weight hypothesis is needed. If the two limiting centers attain $E_{\rm pair}(h)$, the exact original floor exponent is $E_{\rm pair}(h)+2s$ for all fixed $s\ge0$, at every fixed $h\in(0,1]$. No uniformity as $h\to0$ or $h\to1$ is asserted for the constants.
+
+**Proof.** The three-edge block condition holds eventually because $B=o(T)$. We first derive a uniform physical fixed-pair lower bound, including all stationary factors.
+
+For any allowed real pair $M,N$, set $G=G(M,N)$ and $\rho=\rho(G)$. Its column sums are at most one by Cauchy–Schwarz, so $0<\rho\le1$. A positive left Perron vector has coordinate ratio at most $b/a$, as in the proof of (68.19). Consequently, for every $m\ge0$ the sum of column $j$ of $G^m$ is at least $(a/b)\rho^m$. This includes $m=0$. Since each entry of $G$ is at least $a/3$, for $\ell\ge1$,
+
+$$
+(G^\ell)_{ij}
+\ge\frac{a^2}{3b}\rho^{\ell-1}
+\ge\frac{a^2}{3b}\rho^\ell.
+$$
+
+In one true block the actual overlap is $(G^\ell)_{ij}/3$. Squaring, summing the nine endpoint entries, and multiplying over true blocks gives
+
+$$
+\begin{aligned}
+\sum_z|\langle v_{M,z},v_{N,z}\rangle|^2
+&=\prod_{b=1}^B\left[\frac19\sum_{i,j}(G^{\ell_b})_{ij}^2\right]\\
+&\ge\left(\frac{a^4}{9b^2}\right)^B e^{-e(M,N)T},\qquad
+\frac{a^4}{9b^2}=\frac{331776}{3900625}.
+\end{aligned}
+\tag{70.5}
+$$
+
+This is a bound for the unnormalized physical vectors. Independence of the hypothesis priors gives exactly
+
+$$
+\operatorname{Tr}(A\mathsf B)
+=\iint\sum_z|\langle v_{M,z},v_{N,z}\rangle|^2
+\,d\pi_0(M)\,d\pi_1(N).
+\tag{70.6}
+$$
+
+The positive Perron root is continuous, and all carriers lie in compact positive matrix sets. On the minimizing cluster product, $e(M,N)=e_*+o(1)$ uniformly. Restricting (70.6) to this product and using (70.2), (70.5), and $B=o(T)$ yields
+
+$$
+\operatorname{Tr}(A\mathsf B)
+\ge\alpha_T\beta_T
+\left(\frac{a^4}{9b^2}\right)^B e^{-(e_*+o(1))T}
+=\exp[-e_*T-o(T)].
+\tag{70.7}
+$$
+
+The same continuity on all carrier products shows $E_{\mathcal C}=e_*+o(1)$. Theorem 69.1, with bounded $m_i$, therefore gives
+
+$$
+\mathcal P_{T,\mathcal C}=\exp[-e_*T+o(T)].
+\tag{70.8}
+$$
+
+Every physical mixture eigenvalue is at most one because its full mixture has trace one. Hence for every $0<q\le1$ the original floor and energy obey
+
+$$
+F_{\mathcal S}(q)\ge\frac{q^2}{9}\operatorname{Tr}(A\mathsf B),\qquad
+K_{\mathcal S}\ge\frac12\operatorname{Tr}(A\mathsf B).
+\tag{70.9}
+$$
+
+Combine these with (69.2), (70.7), and (70.8). This proves the first two identities of (70.3). In fact the logarithmic remainder in the floor comparison can be chosen independently of $s\ge0$, since the inequalities compare $F_{\mathcal S}(q)/q^2$ uniformly for $0<q\le1$.
+
+For completeness, the needed physical Bayes comparison from base Proposition 14.1 has a short proof. Let $P$ be any null-deciding effect. Write
+
+$$
+\langle a_i,b_j\rangle=\langle a_i,Pb_j\rangle
+ +\langle a_i,(I-P)b_j\rangle.
+$$
+
+Weighted Cauchy–Schwarz gives, in each sector,
+
+$$
+\frac{\lambda_i\mu_j}{\lambda_i+\mu_j}|\langle a_i,b_j\rangle|^2
+\le\mu_j|\langle a_i,Pb_j\rangle|^2
+ +\lambda_i|\langle a_i,(I-P)b_j\rangle|^2.
+$$
+
+If $P$ couples sectors, use its sector compression in this identity; the error traces only depend on those compressions. Bessel's inequality, $P^2\le P$, and $(I-P)^2\le I-P$ then give
+
+$$
+K_{\mathcal S}\le\operatorname{Tr}(\mathsf B P)
+ +\operatorname{Tr}(A(I-P))=2R_{\rm Bayes}(P).
+\tag{70.10}
+$$
+
+The support test in Theorem 69.1 has Bayes error at most $\mathcal P_{T,\mathcal C}/2$. Thus
+
+$$
+\frac12K_{\mathcal S}\le R_{\rm Bayes}^*
+\le\frac12\mathcal P_{T,\mathcal C},
+$$
+
+which proves the Bayes identity in (70.3). To specify the minimax scope explicitly, define
+
+$$
+R_{\rm supp}^*(\mathcal S)=\inf_{0\le P\le I}
+\max\left\{
+\sup_{M\in\operatorname{supp}\pi_0}\operatorname{Tr}(\rho_{M,\mathcal S}(I-P)),
+\sup_{N\in\operatorname{supp}\pi_1}\operatorname{Tr}(\rho_{N,\mathcal S}P)
+\right\}.
+\tag{70.11}
+$$
+
+For every $P$, this maximum is at least its equal-prior Bayes error for the given priors. The support test bounds it above by $\mathcal P_{T,\mathcal C}$. Equations (70.3) and (70.8) give (70.4). All tests act on the original supplied states. $\square$
+
+### Exact weight scope and unresolved extensions
+
+Theorems 68.1 and 69.1 impose no lower bound on any positive weight. Condition (70.2) is a sufficient condition for matching the floor, energy, and Bayes exponents to the unweighted limiting geometric minimum. Only total masses of a minimizing cluster pair enter it: no lower bound on either constituent atom is required. With several clusters, if every minimizing cluster-pair product is exponentially small, that particular prior-dependent equality is not concluded by the argument. The uniform upper bounds still apply.
+
+The specified-support minimax equality has a further weight-independent interpretation. Under the geometric hypotheses of Corollary 70.1, choose one actual atom from each of a minimizing pair of nonempty clusters. These two atoms converge to a minimizing center pair, regardless of their original weights. Apply (70.5), (70.9), and (70.10) to Dirac priors on these atoms. Their equal-prior Bayes risk is at least $\exp[-e_*T-o(T)]/4$, and it lower bounds the minimax risk on the whole specified supports. The support-test upper bound is unchanged. Thus (70.4) itself also holds without (70.2); this observation does not remove the mass hypothesis from the floor, energy, or Bayes assertions for the original mixtures.
+
+The advance is a finite-supply estimate and an exact asymptotic theorem in its stated collapsing-support regimes at arbitrary fixed positive contrast, including uneven supplies with $B=o(T)$. Base Theorem 64.1 already handles a Dirac prior pair, and base Theorem 67.1 already handles separated finite supports and their fixed-support exact rates. The additional point is uniform control when a two-point ordinary Gram degenerates. Base Theorem 45.1 treats arbitrary Borel priors only on an existential interval of small fixed contrasts. The local-contrast results in base §§27–28 use a different scaling and supply; they are not fixed-$h$ floor theorems. Base §§63–64 explain why count pinching cannot supply the present original-floor comparison, and base Proposition 65.1 rules out assuming exact physical covariance of angle shifts.
+
+For three or more distinct atoms collapsing to one center, higher divided differences require uniform independence of the appropriate physical jets modulo the lower-order span. The bridge differential above proves first-order injectivity, not the necessary higher-jet statement. For different carriers only $O(T^{-1/2})$ apart, the block dominance condition (69.1) can fail; a joint cluster Gram estimate is needed. For general Borel priors, the number and order of required directions may grow. Finite rank, weak convergence of priors, or a small trace-distance error does not by itself compare floors at $q=e^{-sT}$ exponentially. The arbitrary-$h$ small-$s$ Borel band left open after base §67 therefore remains open.
+
+For two distinct atoms approaching a common frame, (68.13)–(68.16) retain a point-plus-tangent plane. An exactly merged atom has only a point line. No exact rank-one compression identity for the original floor is asserted; the positive theorem does not require a counterexample to such an identity.
+
+### Sources, authorship context, and validation boundary
+
+**Source and status.** This manuscript is a `repo-derived` continuation of the pinned base, prepared from the complete ordinary proof *Collapsing pairs in the actual stationary edge-MPS floor*, dated 7 December 2026, in `proof.txt` (SHA-256 `692eb07c3fe77c4091864930a0eb226fce6c4439a2f76008e9906275b2961991`). It preserves that proof's source attribution and makes no literature-priority claim. The scoped prior library search reported there found no stationary-edge MPS/secant theorem; it is not an exhaustive literature search. No external literature result is needed without a proof here.
+
+| Pinned reference | Exact use in this continuation |
+| --- | --- |
+| [Base §13](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#13-a-quadratic-gain-for-the-floored-cross-gram-energy) | Physical circles, entry band, independent frame variables, and pair Perron rate. |
+| [Base §14, Proposition 14.1](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#14-physical-risk-and-the-scope-of-the-floor-estimate) | Any-effect Bayes/energy comparison, reproved in (70.10); no Haar prior assumption is used here. |
+| [Base §45, equations (45.1)–(45.2)](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#45-the-full-common-floor-band-at-sufficiently-small-fixed-contrast) | Original physical path vectors, stationary factors, trace-one mixtures, sector masses, and common-floor denominators. |
+| [Base §64, Theorem 64.1](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#64-the-loss-persists-at-a-fixed-interior-regularization) | Fixed-pair lower-bound benchmark, made uniform and explicit in (70.5). |
+| [Base §67, Theorem 67.1](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#67-the-unpinched-floor-for-separated-frame-supports) | Separated-support Gram estimate; the needed positive-matrix estimate is reproved in (69.3). |

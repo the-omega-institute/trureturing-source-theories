@@ -1,0 +1,103 @@
+**Theorem 69.1 (Full support bound for separated pair clusters).** Keep all physical conventions of §68, fix $h\in(0,1]$, and suppose at least one true block has length at least three. Partition the distinct physical support in class $i$ into $m_i\ge1$ nonempty clusters $S_{i,a}$, each of size at most two. Let $\mathcal C_{i,a}$ be their carriers as defined before (68.20), with the physical single-circle interpretation at $h=1$. Suppose that in either class any two different carriers have Frobenius distance at least $\gamma>0$; distance here means the infimum over all points in the two carriers. Put
+
+$$
+c=\frac{a}{8b},\qquad m_*=\max(m_0,m_1).
+$$
+
+There are constants $J_h,C_h<\infty$, independent of supports, weights, and supply, such that if
+
+$$
+(m_*-1)J_h(T+1)^2(3/a)^B
+\exp[-c\gamma^2(T-B)/2]\le\frac12,
+\tag{69.1}
+$$
+
+then, writing $\mathcal C_i$ for the union of class-$i$ carriers and $E_{\mathcal C}$ for the minimum of $e(M,N)$ on $\mathcal C_0\times\mathcal C_1$,
+
+$$
+\begin{aligned}
+\mathcal P_{T,\mathcal C}
+&=C_hm_0m_1(T+1)^4\Lambda^B e^{-E_{\mathcal C}T},\\
+F_{\mathcal S}(q)&\le\frac{q^2}{4}\mathcal P_{T,\mathcal C}quad(q>0),
+\qquad K_{\mathcal S}\le\mathcal P_{T,\mathcal C}.
+\end{aligned}
+\tag{69.2}
+$$
+
+The actual null support projection has zero error on every supported null state and alternative error at most $\min(1,\mathcal P_{T,\mathcal C})$ on every supported alternative state. Since $E_{\mathcal C}\ge E$, the bound remains valid with $E$ in place of $E_{\mathcal C}$. All these estimates are uniform over positive weights and arbitrarily small within-cluster gaps.
+
+For bounded cluster counts and carriers converging to distinct fixed centers within each class, (69.1) holds eventually when $B=o(T)$. In this situation each cluster may contain two atoms collapsing at an arbitrary rate, including $T^{-1/2}$ with any constant or faster. Condition (69.1) is not automatic when different cluster carriers are separated by only a fixed multiple of $T^{-1/2}$.
+
+**Proof.** We give the whole-span argument explicitly. It is necessary because estimates for individual pair spans do not alone control the span of their union.
+
+First recall, with its proof, the within-class estimate underlying base Theorem 67.1. For any two positive doubly stochastic matrices in the entry band, set $G=\sqrt{M\circ N}$ and let $d_j=1-\sum_iG_{ij}$. Cauchy–Schwarz gives $d_j\ge0$, and
+
+$$
+\begin{aligned}
+d_j&=\frac12\sum_i(\sqrt{M_{ij}}-\sqrt{N_{ij}})^2,\\
+\sum_jd_j&\ge\frac{3}{8b}\|M-N\|_F^2.
+\end{aligned}
+$$
+
+Because $G_{ij}\ge a/3$, every column sum of $G^2$ is at most
+
+$$
+\sum_k(1-d_k)G_{kj}
+\le1-\frac a3\sum_kd_k
+\le1-c\|M-N\|_F^2.
+$$
+
+The induced column-sum norm of $G$ is at most one. Taking powers yields
+
+$$
+(G^\ell)_{ij}
+\le\exp[-c\|M-N\|_F^2\lfloor\ell/2\rfloor].
+$$
+
+The denominator in each block of (68.10) is at least $a/3$, and $\sum_b\lfloor\ell_b/2\rfloor\ge(T-B)/2$. Consequently, throughout any two carriers at distance at least $\gamma$,
+
+$$
+R_z(M,N)\le(3/a)^B\exp[-c\gamma^2(T-B)/2].
+\tag{69.3}
+$$
+
+Choose the exact orthonormal columns (68.15) within each same-circle pair, the bounded point-column basis for an opposite-orientation pair, and the unit column for a singleton. In class $i$ concatenate them into a synthesis matrix $U_{i,z}$. Its Gram $H_{i,z}=U_{i,z}^*U_{i,z}$ has identity diagonal cluster blocks. Apply (68.18), the integral divided differences, and the bounded basis coefficients to (69.3), just as in (68.21)–(68.22). Every off-diagonal cluster block has operator norm at most
+
+$$
+J_h(T+1)^2(3/a)^B\exp[-c\gamma^2(T-B)/2].
+\tag{69.4}
+$$
+
+Each block has at most two rows and two columns, so its operator norm is at most twice its largest entry in absolute value; this factor is absorbed in $J_h$. Opposite-orientation point combinations need no angular integration. For same-circle combinations all integration points stay in the carriers, which explains the carrier separation assumption.
+
+To verify the Gram lower bound, split a coefficient vector into cluster components $x_a$. If $L_{ab}$ bounds the norm of the $(a,b)$ block, then $L_{ab}=L_{ba}$ and
+
+$$
+\left|\sum_{a\ne b}\langle x_a,(H_{i,z})_{ab}x_b\rangle\right|
+\le\sum_{a\ne b}L_{ab}\|x_a\|\|x_b\|
+\le\left(\max_a\sum_{b\ne a}L_{ab}\right)\sum_a\|x_a\|^2.
+$$
+
+The last step uses $2\|x_a\|\|x_b\|\le\|x_a\|^2+\|x_b\|^2$. Equations (69.1) and (69.4) give $H_{i,z}\ge I/2$. Therefore $U_{i,z}H_{i,z}^{-1/2}$ is an orthonormal frame for the full physical support, and
+
+$$
+\begin{aligned}
+\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})
+&=\|H_{0,z}^{-1/2}U_{0,z}^*U_{1,z}H_{1,z}^{-1/2}\|_{\rm HS}^2\\
+&\le4\|U_{0,z}^*U_{1,z}\|_{\rm HS}^2.
+\end{aligned}
+\tag{69.5}
+$$
+
+There are at most $(2m_0)(2m_1)$ entries in the cross matrix, each bounded by (68.22) using the two carrier unions. Sum their squares and then sum the $9^B$ sectors. Increasing $C_h$ gives
+
+$$
+\sum_z\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})
+\le C_hm_0m_1(T+1)^4\Lambda^B e^{-E_{\mathcal C}T}.
+\tag{69.6}
+$$
+
+Equations (68.24)–(68.26) now prove every floor, energy, and physical-test assertion with the original eigenvalues and common $q$.
+
+Finally, if the carrier counts are bounded and their limits are distinct within each class, the separation $\gamma$ can be fixed positive for all sufficiently large supplies. The logarithm of the left side of (69.1), when $m_*>1$, is at most $-c\gamma^2T/2+O_h(B+\log(T+1))$, which tends to $-\infty$ for $B=o(T)$. If $m_*=1$, (69.1) has left side zero. $\square$
+

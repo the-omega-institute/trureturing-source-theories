@@ -4977,3 +4977,11 @@ Multiplication over blocks gives the factor $L^B$. The sum of $\operatorname{Tr}
 An exact prior-dependent exponent follows when the supports are fixed and a pair minimizing the Perron exponent among them has weights with logarithms $o(T)$. In that case the proof of Theorem 64.1 bounds the sum of squared unnormalized overlaps for the pair below by $e^{-E_{\rm supp}T-O(B)}$. Its weights give the same lower bound for $\operatorname{Tr}(A\mathsf B)$ up to $e^{-o(T)}$. Since the eigenvalues in (45.2) are at most one, for $0<q\le1$ one has $F_{\mathcal S}(q)\ge(q^2/9)\operatorname{Tr}(A\mathsf B)$. The proof of Theorem 67.1 uses $E_{\rm supp}$ as well, giving the exact exponent $E_{\rm supp}+2s$ at $q=e^{-sT}$. General independent Borel frame mixtures at arbitrary fixed contrast remain open in the small-$s$ band.
 
 ## 追加锚（本行以下为增补区）
+
+## 68. Linked continuation for collapsing physical supports
+
+The proof continues in [Stationary edge MPS with segmented measurements: Continuation I](STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md#68-arbitrarily-collapsing-pairs-in-the-original-stationary-floor), §§68–70: arbitrary collapsing pairs, separated collections of pair clusters, and matching exponents with the precise cluster-mass scope. It retains the physical measures and common-floor denominators of §§13 and 45 and the risk comparison of §14, extending the fixed-pair and separated-support results of §§64 and 67.
+
+The continuation requires one true block of at least three edges, automatically present eventually when $B=o(T)$, and constructs an actual collective null-support projection. Within each pair there is no gap or positive-weight lower bound; different cluster carriers must satisfy its stated separation condition. The general arbitrary-contrast Borel-prior band remains open.
+
+## 追加锚（本行以下为增补区）
