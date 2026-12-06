@@ -1,0 +1,45 @@
+### 15.6. Completion and scope
+
+The inclusions Fcal_j<=Ical_j and Fcal_j^=<=Ical_j^=, together
+with (15.15), (15.17), (15.19), (15.24), prove (15.2), after
+increasing K_U. Neither feasibility class needs to attain its
+infimum. Under A_j=o(alpha_j) and alpha_j->0,
+(A_j+alpha_j^2)/alpha_j->0. Since C_j->C(U), (14.3) follows.
+If sqrt(A_j)/alpha_j->k in (0,infinity), then
+A_j/alpha_j=[sqrt(A_j)/alpha_j]sqrt(A_j)->0 and
+A_j+alpha_j^2=O(A_j). This proves all assertions. □
+
+Theorem 14.1 at Theory 09b168735ba5bf4c8f1acea50b08c367085ae315
+assumed sqrt(A_j)=o(alpha_j). Its §14.8 explicitly called this a
+sufficient verification error, not a physical barrier. The new
+argument is (15.9)–(15.11), which controls the unsmoothed curvature
+from below across its jumps. Physical inputs, stopped work comparison
+and exact-chance construction are retained from §§13–14, with their
+absolute finite-row errors. This extends the allowed joint scale;
+it does not introduce a different rotor, observation or chance cost.
+
+The fixed main boundary is
+755641e71d26e6cc41c27e9bf8f10359c2656fb0. Its matrix Gaussian
+Poisson and coordinate periodization results supply Fourier
+background. Library/Observer/liptser2001sequential.md explicitly
+has finite-alphabet likelihood/localization scope. Mathlib at the
+main manifest pin 56a005855ea17e0b0958f73ec801ae140b0a1679
+contains integral Taylor and stopped-process/optional-sampling tools.
+These are background methods; no new Lean/kernel verification or
+global literature-priority claim is made. Theorem 5.2 in the
+symplectic predictive completion at the supplied Theory pin is a
+squared-error prediction theorem for a linear Gaussian Hamiltonian
+system, with a different target and experiment. The original
+physical source here is Definition 1.1 and the rotor sources in §6,
+not an external paper represented as posing this exact stopping task.
+
+Remaining boundaries are the sharp coefficient at alpha=O(A),
+including smaller budgets; the first nonzero Ical-Fcal term or a
+strict gap with identical adaptive acquisition and budgets;
+a sharp fixed-pathwise-exposure theorem; exact equality of both
+mean exposures in this rare-work expansion; and the unrestricted
+finite-cap microscopic gaps/depth boundedness questions in §§9,11.
+None follows from this sequential-mean result. Exact numerical
+certification of the balancing integrals and formalization also
+remain unclaimed.
+

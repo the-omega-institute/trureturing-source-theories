@@ -1,0 +1,77 @@
+### 15.3. Stopped converse with the actual signed-work chance
+
+Fix any feasible feedback policy and any deterministic charge level
+T>0. Start with v_cj. At the first acquired run whose interim kick
+proposal would make cumulative Q exceed T, switch to v_dj before
+that impulse; include the crossing run in the d segment. The first
+window has not changed the posterior. There is at most one switch,
+on exactly {Q_tau>T}; equality Q_tau=T does not trigger it.
+The switch loses at most C_j by (15.5), and the sum of x_i^2 on
+runs assigned v_cj is at most T pathwise.
+
+Sum (15.11) first through tau wedge n. Purchases are decided before
+the fresh run, so conditioning at the interim readout is legitimate.
+Finite armwise mean, bounded potentials and bounded switch loss
+justify passage to tau: dominated convergence applies to terminal
+potentials, monotone convergence to nonnegative cost sums, and
+bounded convergence to the switch term. Since any decoder's risk
+is at least E_mix[g0(p_tau)], this gives
+
+    risk+lambda_j E_mix[w tau]
+      >=J_cj-C_j P_mix(Q_tau>T)-K wT-K_U A.                    (15.12)
+
+This includes tau=0. No integrability of an exponential of tau is
+used; the accumulated O(wA) error is at most K_U A.
+
+Here Q is only a proof variable. The exact physical comparison
+(14.9), separately under BOTH arms, is
+
+    P_h(Q_tau>T)<=P_h(W>0)+exp(-T/8)+delta_j U/w,
+    delta_j=16 exp[-g(s_j-K_j)/2],
+    s_j=j[L^(2j+3)+L^(-2j-3)].                                (15.13)
+
+Its validity for unbounded stopping is essential. Conditional on
+Z=z the first-window density is wrapped N(sqrt(K_j)z,s_j-K_j),
+whose ratio to its common wrapped N(0,s_j) marginal differs from
+one by at most delta_j, uniformly in z and the readout. Replace
+only this first kernel by that independent marginal and retain
+the original NORMALIZED conditional second-window kernel given
+Z, first readout, action and arm. Causal coupling of augmented
+records has mismatch probability through the physical stop at most
+delta_j E_h tau. It preserves latent Z and signed work on each
+matched run. On no mismatch through the finite physical stop the
+auxiliary policy also stops there; otherwise its stop may be infinite.
+
+In this comparison law alone, fresh Z is standard normal independent
+of the interim history. In a proof filtration containing previous
+latent momenta,
+
+    M_n=exp(-W_n/4+Q_n/8)
+       =exp[-sum_(i<=n)x_iZ_i/2-Q_n/8]
+
+is a nonnegative martingale, because
+E exp(-xZ/2-x^2/8)=1. Optional sampling at the auxiliary tau wedge n
+and Fatou give E[M_tau; tau<infinity]<=1. On {tau<infinity,
+W<=0,Q>T}, M_tau>=exp(T/8), giving exp(-T/8) as its probability
+bound. Transfer this finite stopped event through the coupling,
+then add the original physical chance P_h(W>0), to obtain (15.13).
+This never identifies activation, Q>0 or a Brownian opportunity
+with positive physical work. All negative work and later signed
+cancellation remain included.
+
+Using (15.1), (15.6), (15.12), (15.13),
+
+    Fcal_j(U,alpha)>=q_cj(U)-alpha C_j
+       -K_U[A+wT+exp(-T/8)+delta_j/w].                        (15.14)
+
+The same lower bound applies to Fcal_j^=. Take T=16log(1/A).
+Then exp(-T/8)=A^2, wT=16A^2 log(1/A)=o(A), and
+delta_j/w=o(A), since s_j grows as jL^(2j) whereas log(1/A)
+is linear in j. Thus, uniformly in the budget and stopping policy,
+
+    Fcal_j(U,alpha), Fcal_j^=(U,alpha)
+       >=q_cj(U)-alpha C_j-K_U A.                             (15.15)
+
+In particular the comparison error was bounded absolutely by A;
+no unsupported comparison with an arbitrarily small alpha was made.
+

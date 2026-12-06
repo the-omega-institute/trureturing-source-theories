@@ -1,0 +1,100 @@
+### 15.1. Exact finite-row definitions and the physical likelihood
+
+To make the finite-row coefficient unambiguous, if (m_k,n_k) is the
+integer frequency determined by
+
+    (-L)^j(n_k-m_k L)=L^k, k=0,-1,
+
+then, at this exact tie,
+
+    a_(j,k)=1, eta_(j,k)=exp(-gK_j m_k n_k),
+    omega_(j,k)=2pi sqrt(K_j)|n_k|,
+    F_j(q)=2 sum_(k=0,-1)
+       [1+eta_(j,k)^2-2eta_(j,k)cos(omega_(j,k)sqrt(q))].       (15.3)
+
+This is (7.1), without separate maximization of the two terms.
+The limiting c,d are
+
+    eta=2^(-L^2), c=2[1/4+(1-eta)^2],
+    d=max_(0<=theta<=B)
+       2[5/4-cos(theta)+1+eta^2-2eta cos(L theta)].
+
+Put H(t)=t tanh(t/2), q(t)=1/(1+exp(t)), t>=0, and define
+
+    H(ell_j)=c_j U/2, lambda_j=c_j/[4(ell_j+sinh ell_j)],
+    ell_dj+sinh ell_dj=(d_j/c_j)(ell_j+sinh ell_j),
+    u_dj=2H(ell_dj)/d_j.
+
+For a=c_j,d_j let t_a+sinh t_a=a/(4lambda_j). For p in [0,1]
+use the continuous endpoint values of
+
+    v_a(p)=q(t_a)+(2lambda_j/a)[H(t_a)-H(|logit(p)|)],
+                                  |logit(p)|<=t_a,
+    v_a(p)=g0(p)=min(p,1-p),       |logit(p)|>=t_a,
+    J_a=v_a(1/2), C_j=J_cj-J_dj
+         =q(ell_j)+lambda_j U-q(ell_dj)-lambda_j u_dj.          (15.4)
+
+All rates, thresholds and prices lie in compact subsets of
+(0,infinity), uniformly over sufficiently large j. With
+z(p)=p^2(1-p)^2, the properties of §14.2 read
+
+    v_a<=g0, v_a concave, v_a in C^1,
+    v_a''(p)=-2lambda_j/[a z(p)] on (q(t_a),1-q(t_a)),
+    v_a''(p)=0 outside that interval, almost everywhere,
+    0<=v_cj(p)-v_dj(p)<=C_j, C_j>0.                            (15.5)
+
+In particular v_a' is Lipschitz and absolutely continuous; the
+second-derivative jumps do not create atoms. These facts can be
+checked without differentiating at a free boundary:
+H(logit(p))=(2p-1)logit(p) has second derivative 1/z(p), since
+4p(1-p)+(2p-1)^2=1. Smooth fit follows from
+-q'(t)/H'(t)=1/[2(t+sinh t)] for t>0. The potential difference
+on 0<=l<=ell_j is C_j-2lambda_j(1/c_j-1/d_j)H(l). On
+ell_j<=l<=ell_dj its derivative is q'(l)+(2lambda_j/d_j)H'(l)<0;
+beyond ell_dj it is zero. Symmetry gives its bounds on all p.
+Also J_dj<=q(ell_j)+(2lambda_j/d_j)H(ell_j)<J_cj, proving
+strict positivity. Finally q_cj(u)=q(H^(-1)(c_j u/2)) satisfies
+
+    q_cj'(U)=-lambda_j, J_cj=q_cj(U)+lambda_j U,               (15.6)
+
+and its second derivative is uniformly bounded near the fixed U.
+
+For clarity, the physical likelihood used throughout is accessible
+from the measured positions. Let Sigma_j be exactly (3),
+C_h=Sigma_j+hK_j J as in (4), and for t=Y1, y=Y2 define
+
+    m_(h,j)(t,y;x)=sum_(n in Z^2)
+       exp[-r_n^T C_h^(-1)r_n/2]/[2pi sqrt(det C_h)],
+    r_n=(t,y)^T+n-h sqrt(K_j)x e2.                             (15.7)
+
+The prescribed position-error covariance is Sigma_j-V_j I, realized
+by the three position errors in Definition 1.1. For all sufficiently
+large rows these matrices and the conditional covariance
+C_h-K_j(1,h)^T(1,h) are positive definite. Equation (15.7) is the
+exact normalized wrapped Gaussian density for a frozen action.
+The first marginal is common to both arms and action independent.
+Thus the actual selected x is inserted in (15.7), and
+
+    X=log[m_(1,j)(Y1,Y2;x)/m_(0,j)(Y1,Y2;x)]
+
+is the observable one-run log likelihood, including for first-window
+feedback. The Haar initial position is independent and contributes
+no likelihood factor. This is an exact infinite-series statistic;
+no finite Fourier truncation, momentum observation or lifted record
+is substituted. Common action and stopping indicators cancel on
+every finite stopping stratum, as in (13.11)–(13.12). Consequently
+p_n=logistic(sum_(i<=n)X_i) is the true posterior, with no additional
+length likelihood. A first window alone does not change it.
+
+The physical inputs (8.3), (14.15), (14.17) give uniformly over
+posteriors, histories, interim readouts and allowed actions
+
+    E_mix[p'-p|interim]=0,
+    E_mix[(p'-p)^2|interim]=z(p)w F_j(x^2)+O(wA),
+    E_mix[|p'-p|^3|interim]<=K wA,
+    |X|<=K_X A, |p'-p|<=K A,
+    c_j<=F_j(q)<=d_j, 0<=F_j(q)-c_j<=K_F q.                   (15.8)
+
+The conditional mixture uses the true interim arm probabilities.
+Only the stated O(wA) moment precision is needed below.
+

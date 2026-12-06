@@ -1,0 +1,72 @@
+### 15.5. Exact equality of both actual chance budgets
+
+The finite-row correction is the one in §14.6; its quantitative
+cost already has the precision needed here. On the fixed-kick exit
+branch let p_hj=P_h(W>0). Since |X|<=K_X A and ell_dj is bounded
+below, tau>=k1/A and Q_tau>=k2/A for constants k1,k2>0.
+Here the action ignores the current first window. Fresh stationary
+Z is therefore independent of the selected action and past in the
+PHYSICAL law, so the preceding work exponential is now an exact
+physical martingale. Optional sampling and Fatou give
+
+    1-exp[-k2/(8A)]<=p_hj<=1, h=0,1.                          (15.20)
+
+A data-dependent exit does not make W conditionally N(Q,4Q).
+
+Fix V>0, a0>0 and a nonzero allowed x_star. Acquire
+N=floor(V/w) passive runs. On B_+={a0<Lambda_N<2a0}, or on
+B_-={-2a0<Lambda_N<-a0}, acquire one further fresh run, execute
+x_star ignoring its first window, and stop; otherwise stop at N.
+Each correction branch has a prescribed action sequence: zero
+through N, x_star at N+1, then zero. Only acquisition is adaptive.
+Its exact chance vectors and actual mean bounds are
+
+    v_+=p_star(P_0(B_+),P_1(B_+))=(a_+,b_+),
+    v_-=p_star(P_0(B_-),P_1(B_-))=(a_-,b_-),
+    p_star=Phi(|x_star|/2),
+    E_h[w tau_+/-]=w[N+P_h(B_+/-)]<=V+w.                     (15.21)
+
+Fresh preparation gives the exact p_star factor for the actual
+single-kick work x_star^2+2x_star Z. Likelihood tilting on B_+
+and B_- gives b_+>a_+>0 and a_->b_->0 for sufficiently large j.
+The passive-prefix physical CLT (12.5) gives positive limits of
+all components. Thus their cone is uniformly nondegenerate and
+contains (1,1) in its interior, without reflection symmetry.
+
+Use the fast branch with mass beta=alpha(1-A), and put
+D_h=alpha-beta p_hj. Then D/(alpha A)->(1,1), uniformly in alpha,
+by (15.20). The exact common seed weights
+
+    Delta_j=b_+a_--a_+b_->0,
+    r_+=(a_-D_1-b_-D_0)/Delta_j,
+    r_-=(b_+D_0-a_+D_1)/Delta_j                              (15.22)
+
+are nonnegative for all sufficiently large j, are O(alpha A), and
+satisfy r_+v_++r_-v_-=D EXACTLY. With remaining seed mass
+s=1-beta-r_+-r_->0 use a passive exit. Its work is identically
+zero, so the two total actual chances are exactly alpha.
+
+Let m_f,m_+,m_- be the maxima across the two actual armwise mean
+exposures of the three specified nonpassive branches. These are
+model constants, m_f=u_dj+O(A), m_+,m_-<=V+w. Choose nominal
+passive exposure
+
+    u_p=[U-beta m_f-r_+m_+-r_-m_-]/s-K_0 A.                  (15.23)
+
+By (15.16), K_0 sufficiently large makes each total physical mean
+<=U. Moreover u_p>0 and
+u_p=U+alpha(U-u_dj)+O_U(A+alpha^2), uniformly for the same small
+budgets and large rows. The correcting mass O(alpha A) changes
+risk by at most that order; beta-alpha=O(alpha A). Taylor expansion
+as in (15.19) yields
+
+    Ical_j^=(U,alpha)<=q_cj(U)-alpha C_j+K_U(A+alpha^2).         (15.24)
+
+All finite-row probabilities and means in (15.20)–(15.23) are
+EXACT probabilities and integrals under the two known physical
+hypothesis laws. The seed does not depend on the unknown true arm.
+No CLT probabilities replace these constants in the finite-row
+policy; the CLT only proves a uniform interior-cone margin.
+Numerical evaluation with certified error is not needed for this
+mathematical existence statement and is not asserted here.
+
