@@ -1,0 +1,62 @@
+## 81. Exact weighted costs and a quantified probe Sobolev budget
+
+Fix $L,k$ and a family from Theorem 80.1. Use $S_L,h_0,d_j$ and
+$\beta_j=d_j^TS_L^{-1}u$ exactly as in §§73–74. Given $u_0=0$ and
+$z\in\mathbb R^m$, minimize over sources $h=wf$, $f\in H_w$, extended
+by zero off $\{w>0\}$, with the moments and readings in (74.4).
+Then the exact identity of (74.5) and (80.2) give
+$$
+\begin{aligned}
+\min_h\int_{w>0}\frac{|h|^2}{w}\,dS
+ &=u^TS_L^{-1}u+(z-\beta)^TK_{L,m}^{-1}(z-\beta)\\
+ &\ge u^TS_L^{-1}u+C^{-2}e^{2ck}|z-\beta|^2.
+\tag{81.1}
+\end{aligned}
+$$
+Indeed, positive matrix order gives
+$K_{L,m}^{-1}\ge C^{-2}e^{2ck}I_m$. The minimum is attained by the
+real smooth fixed-window source (74.3), so it is also the minimum
+over smooth feasible sources in this weighted class. This is a lower
+bound on the specified weighted window energy. The minimization
+does not allow an additional source outside $\{w>0\}$ whose cost
+would be absent from the integral, and it does not give an
+unweighted physical $L^2$ source-norm lower bound.
+
+In particular, $u=0$ makes $\beta=0$, and any $|z|=1$ costs at
+least $C^{-2}e^{2ck}$. Conversely, if all source moments through $L$
+vanish and this weighted energy is at most $E$, then the vector of
+these actual centered residue readings satisfies
+$$
+\big\|(\langle Ch,g_j\rangle)_{j=1}^m\big\|_2
+ \le Ce^{-ck}\sqrt E.
+\tag{81.2}
+$$
+To see this directly, $f=h/w$ is orthogonal to the harmonic space
+through $L$ in $H_w$. For every unit $a\in\mathbb R^m$, pair $f$
+with $T_L(\sum_j a_jg_j)$ and use (80.1). Taking the supremum over
+$a$ gives (81.2), without an extra factor depending on $m$.
+
+For every fixed $s>0$ and all sufficiently large $M$,
+$$
+\inf_{\substack{g\in C_c^\infty(V;\mathbb R)\cap Y\\
+ \|g\|_2=1,\ \|E_Ng\|_{H^s(\Sigma)}\le M}}
+ \langle K_Lg,g\rangle_Y
+ \le C'_s\exp(-c'_s M^{1/s})\qquad(L\ge0).
+\tag{81.3}
+$$
+Here $M$ is a budget for the second probe factor. It is distinct from
+the source truth budget in §77. Choose
+$k=\lfloor(M/C_s)^{1/s}\rfloor\ge1$ and a unit vector in $G_k$.
+Then (80.1) proves admissibility and the estimate, absorbing the
+floor into fixed constants. This quantifies the obstruction (76.2)
+using smooth physical probes with controlled Sobolev norm.
+
+Any proposed matching positive lower bound must specify its dependence
+on $L$. The harmonic spaces are dense in $H_w$, so $P_L^w\to I$
+strongly and $\|T_Lg\|_w\to0$ for each fixed $g\in Y$. In fact
+$\mathcal B$ is compact by the analytic row bounds, and therefore
+$\|T_L\|\to0$. Thus no positive lower bound uniform over all $L$
+can hold at a fixed nonempty probe Sobolev budget. Matching estimates
+for fixed $L$, or with quantified joint dependence on $L$ and that
+budget, are not supplied here.
+

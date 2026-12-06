@@ -1,0 +1,39 @@
+## 79. Reversed analytic rows in the fixed ground mixed channel
+
+Keep exactly the fixed admissible physical instance (70.1), the spaces
+$X,Y$, the multiplier $A$, the physical measures and Sobolev norms of
+(70.2)–(70.3), and the fixed source window $w$ of §73. In particular,
+$n\ge3$, $d=n-1$, $\Lambda=\lambda_1(B_R)$,
+$\Lambda>\max\{\lambda_0,-\kappa,0\}$, and $\lambda_0=0$ is allowed.
+Write
+$$
+H_w=L^2(\{w>0\},w\,dS),\qquad
+\mathcal B g=bA(E_Ng),\qquad
+T_L=(I-P_L^w)\mathcal B,\qquad K_L=T_L^*T_L,
+\tag{79.1}
+$$
+as in §§71,75. Here $E_N$ is zero extension, and $P_L^w$ projects
+onto all harmonics through degree $L$, including the constant. All
+spaces and coefficients below are real. Constants may depend on this
+fixed instance and window, and constants with a Sobolev subscript may
+also depend on that order. The constants in the exponential estimates
+are independent of $L$, the moment index $k$, and the finite family
+size $m$.
+
+For $f\in H_w$, extend
+$h_f=w(I-P_L^w)f$ by zero off $\{w>0\}$. Then
+$$
+h_f\in X,\qquad
+\|h_f\|_{L^2(\Sigma)}\le\|w\|_\infty^{1/2}\|f\|_w,
+\qquad T_L^*f=bQ_N((Ah_f)|_N).
+\tag{79.2}
+$$
+Indeed, orthogonality to the constant gives $\int_\Sigma h_f\,dS=0$,
+and the norm bound uses (73.1) and orthogonal projection contraction.
+Selfadjointness in (71.2) gives, for $g\in Y$,
+$$
+\langle T_Lg,f\rangle_w
+ =b\int_Ng(Ah_f)\,dS.
+\tag{79.3}
+$$
+

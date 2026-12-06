@@ -1,0 +1,34 @@
+**Lemma 79.1 (uniform reversed analytic rows).** There is a fixed
+finite collection of analytic boundary charts covering $\overline N$
+on which, after shrinking their domains once, the functions $bAh_f$
+have common analytic factorial bounds controlled by $C\|f\|_w$,
+uniformly for $L\ge0$. In each such chart the bounds have the form
+$$
+\|\partial^\alpha(bAh_f)\|_{L^\infty}
+ \le C_0 C_1^{|\alpha|}|\alpha|!\,\|f\|_w.
+\tag{79.4}
+$$
+
+*Proof.* This is the separated-collar argument of §71 with the roles
+of the two separated boundary regions reversed. For any mean-zero
+$h\in L^2(\Sigma)$ supported in $\operatorname{supp}w$, put
+$z=E_\kappa h$ and $u=S_\Lambda[z\phi]$. The fixed positive gap gives
+$\|z\|_{L^2(B_R)}\le C\|h\|_2$, and the reduced resolvent gives
+$\|u\|_{H^2(B_R)}\le C\|h\|_2$. On a fixed collar of $\overline N$
+separated from $\operatorname{supp}w$, $z$ solves its analytic
+homogeneous elliptic equation with zero Dirichlet trace. Its local
+analytic boundary norms are therefore controlled by $C\|h\|_2$.
+Moreover,
+$$
+(-\Delta-\Lambda)u=(I-\Pi_\Lambda)(z\phi),\qquad u|_\Sigma=0.
+$$
+The product $z\phi$ has the same local analytic control. The finite
+projection term is analytic with coefficients bounded by $C\|h\|_2$;
+in this mean-zero ground case it vanishes by angular averaging.
+The inhomogeneous analytic Dirichlet estimate on smaller collars
+therefore bounds the actual normal trace $-b\partial_\nu u=bAh$.
+A finite cover yields common constants. Applying (79.2) proves
+(79.4), with no $L$-dependent coefficient estimate for $P_L^w$ needed.
+Only the $L^2$ norm of $h_f$ enters; analyticity of $w$ is not required.
+∎
+

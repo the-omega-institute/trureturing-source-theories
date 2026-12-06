@@ -1,0 +1,7 @@
+## 82. The full Schur spectrum and finite-cutoff interlacing
+
+Let $\lambda_j(K_L)$ be the positive eigenvalues in decreasing order,
+counting multiplicity. Section 75 proves that $K_L$ is positive,
+compact and injective on the infinite-dimensional physical space
+$Y$, so there are infinitely many such eigenvalues.
+

@@ -1,0 +1,76 @@
+## 80. Many physical probes with exponentially small Schur Gramian
+
+**Theorem 80.1.** There are fixed $c,C>0$ and a coordinate cube
+$V\Subset N^\circ$ such that, for every integer $k\ge1$, there is a
+subspace $G_k\subset C_c^\infty(V;\mathbb R)\cap Y$ with
+$\dim G_k\ge P'_k:=\binom{k+d}{d}$ and
+$$
+\begin{aligned}
+\|E_Ng\|_{H^s(\Sigma)}&\le C_s k^s\|g\|_{L^2(N)}
+                  &&(s\ge0),\\
+\|T_Lg\|_w&\le Ce^{-ck}\|g\|_{L^2(N)}
+                  &&(L\ge0)
+\end{aligned}
+\qquad(g\in G_k).
+\tag{80.1}
+$$
+The space $G_k$ is independent of $L$. For every physical orthonormal
+family $g_1,\ldots,g_m$ in $G_k$, $1\le m\le\dim G_k$, the actual
+matrix (74.1) satisfies
+$$
+0<K_{L,m}\le C^2e^{-2ck}I_m\qquad(L\ge0).
+\tag{80.2}
+$$
+
+*Proof.* Choose $V$ sufficiently small in one chart of Lemma 79.1,
+and write $y$ for its coordinates, centered at the cube center.
+The total-degree-$k$ Taylor polynomial $\mathcal T_{k,L}f$ of $bAh_f$
+satisfies
+$$
+\sup_V|bAh_f-\mathcal T_{k,L}f|
+ \le Ce^{-ck}\|f\|_w.
+\tag{80.3}
+$$
+For completeness, (79.4) bounds a Taylor coefficient of multiindex
+$\alpha$ by $C C_1^{|\alpha|}|\alpha|!/\alpha!$. Shrinking the cube
+so that $dC_1\max_i|y_i|<\theta<1$ makes the summed homogeneous
+terms and their tail geometric. This accounts for all multiindices
+and proves a common remainder, rather than merely pointwise
+analyticity.
+
+Place $2P'_k$ disjoint translated smooth bumps of coordinate scale
+$a/k$ inside $V$, with a fixed sufficiently small $a>0$. This is
+possible because $P'_k=O(k^d)$, with a bound valid for all $k\ge1$.
+Normalize each bump in physical $L^2(dS)$ and let $F_k$ be their
+$2P'_k$-dimensional orthonormal span. The smooth chart density is
+bounded above and below on this fixed cube. Rescaling and disjoint
+supports consequently give, for every integer $j\ge0$,
+$$
+\|E_Ng\|_{H^j(\Sigma)}\le C_jk^j\|g\|_2\qquad(g\in F_k).
+$$
+Local derivative norms are equivalent to the physical spectral norms
+(70.3). Interpolation of those spectral norms between order zero and
+an integer $j\ge s$ proves the bound for every real $s\ge0$.
+All zero extensions are smooth because $V\Subset N^\circ$.
+
+Define $G_k$ by the $P'_k$ real constraints
+$$
+\int_Ng(y)y^\alpha\,dS(y)=0\qquad(|\alpha|\le k)
+\tag{80.4}
+$$
+inside $F_k$. Rank-nullity gives $\dim G_k\ge2P'_k-P'_k=P'_k$;
+independence of the constraints is not needed. The constant equation
+gives the exact physical mean zero. In particular, the chart density
+has not been omitted from the moment conditions.
+
+The pairing of $g\in G_k$ with $\mathcal T_{k,L}f$ vanishes.
+Equations (79.3), (80.3) and Cauchy–Schwarz on the fixed $V$ give
+$$
+|\langle T_Lg,f\rangle_w|
+ \le Ce^{-ck}\|g\|_2\|f\|_w.
+$$
+Duality proves (80.1), with the fixed physical volume factor absorbed
+into $C$. Applying this to $\sum_j a_jg_j$ gives the matrix upper
+bound (80.2). Its strict positivity is precisely Theorem 74.1, whose
+physical obstruction removal is retained. ∎
+
