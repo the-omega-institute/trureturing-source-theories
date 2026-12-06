@@ -2393,3 +2393,341 @@ The actual states and unrestricted overlap estimates come from §§237–240. Th
 The native reviews approved the fixed-rate and central-window parity construction, the moderate-deviation calculation, the moving likelihood cutoff, and the exact phase result with separate common roots. The Pro review independently checked the weighted join correction, the clamped likelihood threshold, and the polynomial cost of spectral subdivision. [Parity review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/parity-likelihood/parity-growth-audit/review.txt) · [Moderate drift review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/parity-likelihood/moderate-drift-audit/review.txt) · [Likelihood review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/parity-likelihood/likelihood-parity-audit/review.txt) · [Exact phase review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/parity-likelihood/fixed-phase-parity-audit/review.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 246. The physical warm-classical family and its common rotation
+
+The warm-classical proof in §§246–248 transcribes the prepared 6 December 2026 `warm-classical-thermal.txt`. It extends continuation III §§153–163 in the literal physical model, using the one-qubit inequality and coefficient ordering of [all-real Lemmas 11.1 and 3.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md). No marginal eigenvalue is substituted for an occupation.
+
+Use warm-first occupation order $00,01,10,11$, $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. The actual root odds are $2$ and $R\ge16$, with exact temperatures $\beta_w=3\log2$, $\beta_c=3\log R$ and common cap $\beta_*=\beta_c$. Put
+
+$$
+\begin{gathered}
+ J_w=e\otimes I,\qquad J_c=V\otimes e,\qquad V=Z\ \text{(CAR)}\quad\text{or}\quad V=I\ \text{(commuting)},\\
+ d_w=\operatorname{diag}(1,8)/9,\qquad
+ d_c=\operatorname{diag}(1,R^3)/(1+R^3),\qquad D=d_w\otimes d_c,\\
+ \gamma_R=\frac9{4(1+R^3)},\qquad
+ \alpha_R=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\\
+ E_t(\rho;J)=\frac9{4(1+t^3)}\left\{
+ \operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)
+ -t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+ -t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right\},\\
+ \Delta_R(\rho)=E_2(\rho;J_w)+E_R(\rho;J_c)
+             -\alpha_R D_{\rm rel}(\rho\Vert D).
+ \tag{246.1}
+\end{gathered}
+$$
+
+All powers are physical positive matrix powers, extended continuously to singular densities. As in continuation III (101.2), for positive $X$ set $Y=D^{1/6}XD^{1/6}$, $T_X=\operatorname{Tr}Y^3$ and $\rho=Y^3/T_X$. The original homogeneous deficit is $T_X\Delta_R(\rho)$. Conversely each density is represented by $X=D^{-1/6}\rho^{1/3}D^{-1/6}$. The original positive-invertible observable domain and its continuous positive-semidefinite extension are distinguished in this way.
+
+A state classical in some warm qubit basis has exactly the form
+
+$$
+ \rho=(U\otimes I)\operatorname{diag}(a\sigma_0,b\sigma_1)(U^\ast\otimes I),\qquad
+ 0\le a\le\tfrac12,\quad b=1-a,\quad
+ \tau=U\operatorname{diag}(a,b)U^\ast,\quad
+ p=|U_{01}|^2=|U_{10}|^2.
+ \tag{246.2}
+$$
+
+Here $U$ is any complex unitary and $\sigma_0,\sigma_1$ are any cold qubit densities, independently chosen and possibly noncommuting or singular. Relabeling the two blocks ensures $a\le1/2$; a zero-mass block may be assigned any conditional density. The actual cold marginal is $a\sigma_0+b\sigma_1$. When $\tau=I/2$, warm classicality still requires the existence of such a block basis; the commutator with $\tau\otimes I$ alone is insufficient.
+
+Write $E_j^{(1)}$ for the one-qubit functional with jump $e$ at the actual odds of site $j$, and set $\delta_j(T)=E_j^{(1)}(T)-\alpha_R D_{\rm rel}(T\Vert d_j)$. The inherited one-qubit result and coefficient ordering give
+
+$$
+ \delta_c(T)\ge0,\qquad \delta_c(T)=0\ \Longleftrightarrow\ T=d_c,\qquad
+ \delta_w(\tau)\ge(\alpha_w-\alpha_R)D_{\rm rel}(\tau\Vert d_w)
+                    \ge cD_{\rm rel}(\tau\Vert d_w),
+ \quad
+ \alpha_w=\frac9{28\log2},\quad c=\frac{639}{4368\log2}>0.
+ \tag{246.3}
+$$
+
+Indeed $\alpha_R\le\alpha_{16}=255/(1456\log2)$ and $c=\alpha_w-\alpha_{16}$. These are the actual temperature coefficients, with no rounded temperature input.
+
+**lemma 246.1 (exact identity for the common physical warm rotation).** For (246.2) put $u=a^{2/3}b^{1/3}$, $v=a^{1/3}b^{2/3}$, $k=4p(1-p)$ and use the nonnegative real diagonal entries
+
+$$
+ A_i=(\sigma_i^{2/3})_{00},\quad B_i=(\sigma_i^{2/3})_{11},\quad
+ C_i=(\sigma_i^{1/3})_{00},\quad D_i=(\sigma_i^{1/3})_{11}.
+$$
+
+Define
+
+$$
+\begin{aligned}
+ R_c=\gamma_R\{&R^2[aA_0D_0+bA_1D_1-uA_0D_1-vA_1D_0]\\
+              &+R[aC_0B_0+bC_1B_1-vC_0B_1-uC_1B_0]\},\\
+ G_w&=E_2(\rho;J_w)-E_w^{(1)}(\tau)\ge0.
+\end{aligned}
+$$
+
+Then the CAR identity and the commuting identity are, respectively,
+
+$$
+\begin{aligned}
+ \Delta_R(\rho)&=G_w+\delta_w(\tau)+a\delta_c(\sigma_0)+b\delta_c(\sigma_1)+kR_c,\\
+ \Delta_R(\rho)&=G_w+\delta_w(\tau)+a\delta_c(\sigma_0)+b\delta_c(\sigma_1).
+ \tag{246.4}
+\end{aligned}
+$$
+
+Proof. In the warm block basis the $r$th powers of the blocks are $a^r\sigma_0^r$ and $b^r\sigma_1^r$. Each warm mixed-trace summand is its qubit summand times $\operatorname{Tr}(\sigma_i^r\sigma_j^{1-r})\le1$ by Schatten Hölder, for $r=1/3,2/3$. The traces are nonnegative, and their coefficients in the energy are negative. The affine trace depends only on $\tau$. This proves $G_w\ge0$, also for complex noncommuting conditionals and by continuity at zero eigenvalues.
+
+For CAR, unitarity gives $|(U^\ast ZU)_{ii}|^2=(1-2p)^2=1-k$ and $|(U^\ast ZU)_{ij}|^2=k$ for $i\ne j$. The literal rank-one cold jump gives
+
+$$
+ \operatorname{Tr}(\sigma_i^{2/3}e\sigma_j^{1/3}e^\ast)=A_iD_j,\qquad
+ \operatorname{Tr}(\sigma_i^{1/3}e\sigma_j^{2/3}e^\ast)=C_iB_j.
+$$
+
+Subtract the unrotated cold mixed traces to get exactly $kR_c$. Its affine trace is unchanged because it uses the true cold marginal. For $V=I$ the cold energy is invariant under the warm rotation, so this correction vanishes. Finally the direct-sum entropy and the actual two Gibbs fields give exactly
+
+$$
+ D_{\rm rel}(\rho\Vert D)=D_{\rm rel}(\tau\Vert d_w)
+              +aD_{\rm rel}(\sigma_0\Vert d_c)+bD_{\rm rel}(\sigma_1\Vert d_c).
+$$
+
+Combining these identities proves (246.4). $\square$
+
+**lemma 246.2 (physical cold loss and its colder half-line).** For every family (246.2),
+
+$$
+ R_c\ge-M_R(a),\qquad
+ M_R(a)=\begin{cases}
+ \gamma_R(Ru+R^2v),&0\le a\le1/9,\\
+ \gamma_R(2R^2+R)(u+v)/3,&1/9\le a\le1/2.
+ \end{cases}
+ \qquad M_R(a)\le M_{16}(a)=:M(a).
+ \tag{246.5}
+$$
+
+At $a=1/9$, $R=16$, the bound $M=264/4097$ for this cold rotation term is sharp.
+
+Proof. Put $x_i=(\sigma_i)_{00}$. Jensen on the spectral measures of the physical matrices gives $A_i\le x_i^{2/3}$, $C_i\le x_i^{1/3}$, $B_i\le(1-x_i)^{2/3}$ and $D_i\le(1-x_i)^{1/3}$. Drop the nonnegative diagonal products in $R_c$. Apply $x^{2/3}y^{1/3}\le(2x+y)/3$ and its reversed-exponent version to its four negative products. Their unsigned sum before multiplication by $\gamma_R$ is at most
+
+$$
+ \frac{(R^2+2R)(u+v)+(R^2-R)(2u-v)x_0+(R^2-R)(2v-u)x_1}{3}.
+ \tag{246.6}
+$$
+
+Because $v\ge u$, the coefficient of $x_1$ is nonnegative. The coefficient of $x_0$ changes sign at $v=2u$, equivalently $a=1/9$ in the interior. Maximizing on $[0,1]^2$ gives $Ru+R^2v$ on the first branch and $(2R^2+R)(u+v)/3$ on the second. At $a=0$ both are zero by continuity. The derivatives of $R/(1+R^3)$ and $R^2/(1+R^3)$ have numerators $1-2R^3$ and $R(2-R^3)$, so both decrease for $R\ge16$. This proves (246.5).
+
+For $a=1/9$, $u=2/9$, $v=4/9$. At $R=16$ the Young bound (246.6) is $(576+480x_1)/9\le1056/9$ and $\gamma_{16}(1056/9)=264/4097$. The physical pair $\sigma_0=|1\rangle\langle1|$, $\sigma_1=|0\rangle\langle0|$ attains $R_c=-264/4097$. No sharpness is asserted for general $a$. $\square$
+
+## 247. Full analytic warm-classical proof and the exact scalar cover
+
+**theorem 247.1 (all complex warm-classical states at cold odds at least sixteen).** At actual warm root odds $2$ and every actual cold root odds $R\ge16$, the original equal-cap cubic Wu deficit (246.1) is nonnegative on every density classical in some warm qubit basis. Both interaction signs, every rank, arbitrary warm eigenvalues and arbitrary independent complex cold conditionals are included. Equality holds exactly at $\rho=D$. Equivalently, on this family the original positive homogeneous observable has equality exactly at $X=c_0I$, $c_0\ge0$.
+
+Proof. Set $D_{\rm bin}(a\Vert1/9)=a\log(9a)+b\log(9b/8)$, with the continuous value at $a=0$. The actual warm relative entropy is
+
+$$
+ D_{\rm rel}(\tau\Vert d_w)=D_{\rm bin}(a\Vert1/9)+\log8\,(1-2a)p.
+$$
+
+Let $A(a)=639(1-2a)/1456=c\log8\,(1-2a)$ and $H=G_w+a\delta_c(\sigma_0)+b\delta_c(\sigma_1)\ge0$. Lemmas 246.1–246.2 and (246.3) imply, for both signs,
+
+$$
+ \Delta_R(\rho)\ge H+cD_{\rm bin}(a\Vert1/9)+A(a)p-4M(a)p(1-p).
+ \tag{247.1}
+$$
+
+For the commuting sign this follows by subtracting the additional nonnegative quantity $4M(a)p(1-p)$ from its stronger bound.
+
+First suppose $0\le a\le1/8$. Then $u\le1/4$, $v\le1/2$, and either branch of (246.5) yields $M(a)\le297/4097$. Also $A(a)\ge1917/5824$. Since $p\in[0,1]$, (247.1) gives
+
+$$
+ \Delta_R(\rho)\ge H+cD_{\rm bin}(a\Vert1/9)
+       +\frac{935037}{23860928}p+\frac{1188}{4097}p^2,
+ \qquad \frac{935037}{23860928}>\frac1{26}.
+ \tag{247.2}
+$$
+
+All terms are nonnegative. Equality requires $a=1/9$, $p=0$, and then the positive weights in $H$ and the strict one-qubit equality force $\sigma_0=\sigma_1=d_c$. This is precisely $\rho=D$.
+
+For $1/8\le a\le1/2$, put $x=(a/(1-a))^{1/3}$. Then $13/25<x\le1$, and
+
+$$
+ s(x)=\frac{x^3}{1+x^3}=a,\qquad
+ M(x)=\frac{396}{4097}\frac{x+x^2}{1+x^3},\qquad
+ A(x)=\frac{639}{1456}\frac{1-x^3}{1+x^3}.
+$$
+
+For $A\ge0$ and $M>0$, completing the square on $p\in[0,1]$ gives the exact minimum
+
+$$
+ \min_{0\le p\le1}\{Ap-4Mp(1-p)\}
+       =-\frac{\max(0,4M-A)^2}{16M}.
+ \tag{247.3}
+$$
+
+The following rational cover proves
+
+$$
+ cD_{\rm bin}(s(x)\Vert1/9)-\frac{\max(0,4M(x)-A(x))^2}{16M(x)}
+       >\frac1{100000}\quad(13/25\le x\le1).
+ \tag{247.4}
+$$
+
+Here are the complete enclosure and acceptance conditions. For rational $1\le y\le2$, put $z=(y-1)/(y+1)$ and define
+
+$$
+ L(y)=2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1},\qquad
+ U(y)=L(y)+\frac{2z^{65}}{65(1-z^2)}.
+$$
+
+The positive atanh series and its geometric tail give $L(y)\le\log y\le U(y)$. Extend these rational brackets to every rational $y>0$: for $y<1$ use $L(y)=-U(1/y)$, $U(y)=-L(1/y)$; for $y>2$ divide by $2^m$ until the result lies in $[1,2]$, adding $mL(2)$ and $mU(2)$ to the respective endpoints. Define $c_{\rm lo}=639/(4368U(2))>0$.
+
+On a rational closed interval $[l,h]\subseteq[13/25,1]$, set
+
+$$
+\begin{aligned}
+ s_l&=s(l),\\
+ B_l&=s_lL(9s_l)+(1-s_l)L(9(1-s_l)/8),\\
+ F(l,h)&=c_{\rm lo}B_l-
+       \frac{\max(0,4M(h)-A(h))^2}{16M(h)}.
+ \tag{247.5}
+\end{aligned}
+$$
+
+Require $B_l>0$, $A(h)\ge0$ and $M(h)>0$. Since $s_l>1/9$ and $s$ increases, the binary divergence increases throughout this interval: its derivative with respect to $s$ is $\log(8s/(1-s))>0$. The two positive weights in $B_l$ preserve the downward log bounds. Thus $D_{\rm bin}(s(x)\Vert1/9)\ge B_l>0$, allowing multiplication by $c_{\rm lo}\le c$. Furthermore $A$ decreases, and $M$ increases because
+
+$$
+ \frac{d}{dx}\frac{x+x^2}{1+x^3}
+       =\frac{(1-x)(x+1)^3}{(1+x^3)^2}\ge0.
+$$
+
+For $A\ge0$, $M>0$, the loss in (247.3) increases with $M$ and decreases with $A$; this also follows directly by minimizing $Ap-4Mp(1-p)$ over the fixed interval $p\in[0,1]$. Consequently $F(l,h)$ is a lower bound for the left side of (247.4) at every point of $[l,h]$.
+
+Start with $[13/25,1]$ at depth zero. Accept a closed interval only if all the preceding conditions hold and its exact rational $F(l,h)>1/100000$. Otherwise replace it by both closed midpoint children, requiring depth less than $24$ before a split. The exact replay `warm_classical_cover.py` terminates with $56$ accepted leaves and maximum depth $7$. Sorting the leaves verifies that the first left endpoint is $13/25$, the last right endpoint is $1$, and each right endpoint equals the next left endpoint. It also checks $(13/25)^3/(1+(13/25)^3)<1/8$, so the low-$a$ and covered regions overlap. Every acceptance decision is a comparison of fractions; no optimizer, sample grid or floating-point predicate enters this cover. These conditions prove (247.4) on the whole closed interval.
+
+Equations (247.1), (247.3) and (247.4) make the remaining range strictly positive. Together with (247.2) this proves the theorem, including the singular endpoints. Direct substitution gives $\Delta_R(D)=0$. Under the density-to-observable transformation in §246, this is exactly scalar positive $X$, with $X=0$ added by homogeneity. $\square$
+
+**corollary 247.2 (sharper thermal-warm floor).** If the warm block masses are $a=1/9$, $b=8/9$, then for both signs and every $R\ge16$,
+
+$$
+ \Delta_R(\rho)\ge
+ \frac{7p(92248p+10177)}{852176}
+       +G_w+\tfrac19\delta_c(\sigma_0)+\tfrac89\delta_c(\sigma_1).
+ \tag{247.6}
+$$
+
+Proof. At $R=16$ the exact warm qubit deficit is $\delta_w(\tau)=p(104p+71)/208$. Lemma 246.2 gives the sharp cold loss $264/4097$. Subtracting $4p(1-p)(264/4097)$ from this exact warm deficit factors as the displayed floor. For $R\ge16$, coefficient ordering only increases the warm deficit and decreases the cold loss bound. The retained cold deficits use their actual $R$. $\square$
+
+## 248. A physical interior fixture and the remaining coherent obligation
+
+The shared-axis mechanism already appears in Theorem 201.1. The present CAR bound controls the rotation cost uniformly over both physical cold conditional densities and all warmer block spectra at warm odds two and cold odds at least sixteen. The commuting sign also follows by exchanging the tensor factors in the earlier cold-classical comparison.
+
+**proposition 248.1 (faithful Gibbs-spectrum point outside the prior cold strips).** At $(2,16)$ in the CAR model, put
+
+$$
+\begin{gathered}
+ p=1/10000,\qquad \eta=1/1000,\qquad
+ U=\begin{pmatrix}\sqrt{1-p}&i\sqrt p\\i\sqrt p&\sqrt{1-p}\end{pmatrix},\\
+ a_c=1/4097,\qquad d=4095/4097,\qquad
+ \xi_0=(0,1)^{\mathsf T},\quad \xi_1=(i\sqrt\eta,\sqrt{1-\eta})^{\mathsf T},\\
+ \sigma_i=a_cI+d|\xi_i\rangle\langle\xi_i|,\qquad
+ \rho=(U\otimes I)\operatorname{diag}(\sigma_0/9,8\sigma_1/9)(U^\ast\otimes I).
+ \tag{248.1}
+\end{gathered}
+$$
+
+This is faithful, has all six occupation off-diagonal entries nonzero, and has joint spectrum $(32768,4096,8,1)/36873$. Its ordered root ratios are $(2,1,1/8,1/16)$ in the old residual root box. It is warm classical, but is neither warm occupation-block diagonal nor classical in any cold basis. With the actual cold marginal $\sigma=\operatorname{Tr}_w\rho$, set $q=\sigma_{00}$, $s=\lambda_{\min}(\sigma)$ and $L=\lambda_3(\rho)+\lambda_4(\rho)$. Then
+
+$$
+\begin{gathered}
+ q=\frac{116}{102425}<\frac1{25},\qquad L=\frac1{4097},\\
+ s-L=\frac{4095}{8194}\left(1-\sqrt{1-\frac{32}{81000}}\right)
+       >\frac{(q-1/4097)^2}{100}>0,\\
+ \Delta_{16}(\rho)=\frac{49020026776337133}{109105158500000000000}>0,\qquad
+ \frac{7p(92248p+10177)}{852176}
+       =\frac{89129467}{10652200000000}>\frac8{1000000}.
+ \tag{248.2}
+\end{gathered}
+$$
+
+Proof. Both conditionals have eigenvalues $(1,4096)/4097$. Unitary conjugation in (248.1) preserves positivity, normalization and the stated joint spectrum. Direct substitution gives every nonzero off-diagonal entry. The cold conditionals do not commute. A common cold classical basis would diagonalize both, which is impossible. The off-diagonal warm occupation block is nonzero since $p>0$ and $\sigma_0\ne8\sigma_1$.
+
+The actual cold marginal is $\sigma_0/9+8\sigma_1/9$, independent of the warm rotation, and its two eigenvalues give the first two lines of (248.2). The strict lower bound on $s-L$ follows already from $1-\sqrt{1-t}\ge t/2$ at $t=32/81000$ and an exact rational comparison. Thus the point is outside the $q\ge1/25$ uniform strips and the parabolic strip of continuation III Theorem 163.1, with genuinely positive displacement.
+
+For a direct exact physical energy evaluation let $C_0=\operatorname{diag}(1,16)$, $C_1=I+15|\xi_1\rangle\langle\xi_1|$, and
+
+$$
+ Q=(U\otimes I)\operatorname{diag}(C_0,2C_1)(U^\ast\otimes I).
+$$
+
+Then $Q^3=36873\rho$, so both mixed traces in (246.1) are computed exactly by cubic matrix multiplication with common denominator $36873$. The spectrum equals the product Gibbs spectrum; hence its entropy cancels the Gibbs entropy and the remaining entropy term is the true occupation field. With $w=\operatorname{Tr}\rho(|0\rangle\langle0|\otimes I)=1/9+(7/9)p$, this gives
+
+$$
+ \alpha_{16}D_{\rm rel}(\rho\Vert D)
+       =\frac{765}{1456}(w-1/9)+\frac{765}{364}(q-1/4097).
+$$
+
+Substitution of $J_w=e\otimes I$ and the literal signed $J_c=Z\otimes e$ into (246.1) gives exactly the deficit in (248.2), and (247.6) gives its floor. This uses physical occupations, exact roots and both original mixed traces. $\square$
+
+The low-mass argument (247.2) already covers every warm-classical point in the inherited faithful residual box: its joint spectrum splits into two two-element warm blocks. The smaller block cannot contain $\lambda_1>22/25$, so its mass is at most $\lambda_2+L<59/500+3/2000=239/2000<1/8$. The complete theorem also covers all other warm-classical spectra, not only this box.
+
+**corollary 248.2 (necessary coherent warm block in the inherited residual problem).** Every hypothetical non-Gibbs nonpositive-deficit candidate at these odds has positive warm discord, meaning that no rank-one warm projective measurement leaves it unchanged. In the inherited CAR residual problem it necessarily satisfies $[\rho,\tau\otimes I]\ne0$.
+
+Proof. Theorem 247.1 excludes exactly every warm-classical candidate except Gibbs. In the inherited residual problem the prior bulk bound gives $E_w<9477/1136000$. If $\tau=I/2$, spectator twirling and convexity of the literal warm energy instead give $E_w\ge E_w^{(1)}(I/2)=3/8$. Thus $\tau$ is nondegenerate there. A zero commutator would then be precisely a warm block decomposition in its eigenbasis, already excluded. $\square$
+
+The one-qubit inequality is the inherited literature input; the shared-rotation estimate, scalar cover and fixture are the prepared repository-derived warm-classical argument. The commuting-sign conclusion is also obtainable from the prior cold-classical comparison by swapping factors. The exact replay `warm_classical_thermal.py` checks the surplus, cold-loss factorization and sharp bound, positive floor and algebraic fixture. Its direct matrix diagnostics test the original formula on $128$ arbitrary complex conditional pairs at thermal warm spectrum and $64$ more at arbitrary warm spectrum, for both signs; those diagnostics verify identities and do not certify a continuum inequality. The continuum conclusion uses the analytic inequalities and rational cover above. The following §§249–250 are the byte-preserved prepared occupation-partition append.
+
+The unrestricted Wu conjecture and the remaining arbitrary full-rank $(2,16)$ case remain open. A further argument must control the off-diagonal cold operator block in the warm marginal eigenbasis, with its common phases and actual Gibbs field. Positive discord is a necessary condition for a hypothetical violation, not a sufficient cause of one. These are ordinary analytic proofs with symbolic and rational replays; no Lean/kernel verification or frozen theorem is asserted.
+
+## 249. Exact interpolation on partitions of the occupation cube
+
+Use continuation III (142.1), with $n\ge2$, real $p>1$, all finite $0\le\beta_j\le\beta$, arbitrary source exchange signs, physical monomial jumps, product Gibbs state $D$ and actual directed cell $C_j$. The occupation jump of mode $j$ sends $y$ with $y_j=1$ to $x=y\oplus e_j$ with a unit-modulus coefficient and kills the other vertices. Denote the sharp diagonal coefficient from continuation III Lemma 143.1 by $c_*(p)$. The original deficit subtracts $A_p(\beta)D_{\rm rel}(\rho\Vert D)$.
+
+**theorem 249.1 (independent spectral permutations of occupation blocks).** Let $\mathscr P$ partition the occupation vertices. Assume that no directed occupation edge is internal to a block, and for each mode $j$ and each ordered pair of distinct blocks there is at most one directed $j$ edge from the second block to the first. Every complex density block diagonal in this partition admits a distribution of diagonal densities with exactly the same spectrum, for which every mode energy and the actual relative entropy to $D$ agree in expectation:
+
+$$
+ E_j(\rho)=\mathbb E E_j(Q_\omega),\qquad
+ D_{\rm rel}(\rho\Vert D)=\mathbb E D_{\rm rel}(Q_\omega\Vert D).
+ \tag{249.1}
+$$
+
+Consequently the best energy-to-entropy coefficient in this partition class is $c_*(p)$, and the original Wu deficit is at least $(c_*(p)-A_p(\beta))D_{\rm rel}(\rho\Vert D)$. The original inequality has equality only at $\rho=D$, or $X=cI$ for $c\ge0$ in the homogeneous physical observable. This includes degenerate and singular block spectra with no restriction on their phases.
+
+Proof. In each block $A$ choose an orthonormal spectral basis, including a completed basis of the kernel. The squared moduli of its change-of-basis entries from occupation vertices form a bistochastic matrix. Decompose it as a convex combination of permutation matrices. Independently in each block, sample a corresponding permutation of its eigenvalues onto the vertices. This preserves the complete spectrum and gives the physical power diagonals in expectation, for every positive power. In particular the entropy agrees because spectral entropy is fixed and the Gibbs field uses the expected diagonal.
+
+For mode $j$ between distinct blocks $A,B$, either the jump vanishes or it is a single signed monomial $s|x\rangle\langle y|$ with $x\in A$ and $y\in B$. In the spectral bases the squared transition strength between eigenvectors $u,v$ is $|\langle x,u\rangle|^2|\langle y,v\rangle|^2$. This is also the probability that their two eigenvalues are assigned to $x,y$ by the independent permutations. Multiply by the directed cell for those eigenvalues and sum over the two bases and all ordered block pairs. There are no internal edges. This proves the original energy identity, including the two different mixed powers and every phase of the monomial signs. Now apply the sharp diagonal inequality of Lemma 143.1. The partition class contains every diagonal density, in particular the faithful diagonal product minimizing sequences of that lemma, so its coefficient is sharp. The strict coefficient gap there and relative-entropy equality prove the claimed zero set, with the zero observable added by homogeneity. $\square$
+
+**corollary 249.2 (one coherent block on an independent set).** For any independent set $S$ in the occupation cube, allow any positive matrix on the span of $S$ and diagonal singleton blocks on its complement. Theorem 249.1 holds for this class. In three modes one may take all four even vertices in $S$ and all odd vertices as singleton blocks. This allows all three nonzero even occupation differences in one state and covers arbitrary finite temperatures and signs.
+
+Proof. An independent set has no internal occupation edge. If at least one block is a singleton, at most one edge of any fixed mode can join the ordered pair, because a mode is a partial matching. Every pair of distinct blocks in this partition has a singleton. With three modes the even set consists of $000,011,101,110$, whose pair differences include $011,101,110$. Arbitrary faithful complex matrices on this block can have all six off-diagonal entries nonzero, while the remaining positive occupation weights are independently specified. $\square$
+
+## 250. Why both edge conditions enter the interpolation
+
+**proposition 250.1 (failure of independent interpolation without the edge conditions).** If there is an internal occupation edge or two distinct edges of one mode between the same ordered pair of distinct blocks, the independent within-block spectral permutation mechanism of Theorem 249.1 does not reproduce every mode energy for all physical densities. This failure persists with faithful densities, real exponent $p>1$ and any finite temperature of the affected mode.
+
+Proof. In the internal case select one directed edge $y\to x$ of mode $j$ in one block. Use distinct positive eigenvalues $h>l$ on their span, mixed by a two-level rotation with probabilities $u,1-u$ and $0<u<1$. Use diagonal positive entries elsewhere, and normalize all eigenvalues together. Every other edge of this mode pairs vertices outside the selected span, since the mode is a matching. For $a+b=1$ with $a,b>0$, the actual mixed trace from the edge is
+$$
+ (u h^a+(1-u)l^a)((1-u)h^b+u l^b).
+$$
+The permutation average at the fixed eigenprojection probabilities is
+$u h^a l^b+(1-u)l^a h^b$. The original value minus that average equals
+$u(1-u)(h^a-l^a)(h^b-l^b)>0$. Both original mixed terms carry negative coefficients in the energy. The affine term is preserved. This gives a strict difference for every allowed within-block permutation law with these projection probabilities, since the two distinguished eigenvalues are confined to the selected span.
+
+In the second case, select two directed edges $y_i\to x_i$ with distinct $y_i$ in one block and $x_i$ in the other. Use faithful two-level rotations with nonzero coherences on both selected spans and positive diagonal entries elsewhere. Change the phase on the $x_1,x_2$ coherence by a sign. The block eigenvalues, all their squared occupation overlaps and the affine field terms are fixed. In each original mixed trace, the two physical jumps contribute a cross term
+$2\operatorname{Re}((\rho^a)_{x_2x_1}s_1\overline{s_2}(\rho^b)_{y_1y_2})$,
+where $s_i$ are the physical jump signs. Choose phases to make this term strictly positive before the sign change. Positive powers of a two-by-two block multiply the original off-diagonal entry by a strictly positive divided difference, so both mixed terms change in the same direction. No other cross term of that mode can cancel because its directed edges are disjoint and the selected coherences are the only ones present. Any independent spectral permutations with the given occupation overlaps give the same averaged energy at both phases. Hence they cannot reproduce both energies. $\square$
+
+Theorem 249.1 extends the fixed-difference interpolation in continuation III Theorem 144.1 by using the separate rank-one interfaces of the physical jumps. Proposition 250.1 concerns exact interpolation with independent spectral permutations. The commuting three-mode state of continuation III Proposition 146.1 supplies a stronger isospectral deficit separation on a different partition.
+
+## 追加锚（本行以下为增补区）
+
+## 251. Which interpolation algebras are invariant under the semigroup
+
+**theorem 251.1 (invariance criterion within the interpolation class).** Under the partition and finite-temperature hypotheses of Theorem 249.1, the signed physical semigroup preserves the occupation-block algebra if and only if every nonsingleton block consists of one bitwise-complement pair. This holds for all permitted choices of the physical signs.
+
+Proof. For vertices $x\ne y$ in a block and a coordinate $j$ with $x_j=y_j$, one of the two jump orientations of mode $j$ sends the matrix unit $|x\rangle\langle y|$ to a nonzero multiple of $|x\oplus e_j\rangle\langle y\oplus e_j|$. Both thermal rates are strictly positive at finite temperature. The two flipped vertices are outside the original block by the no-internal-edge condition. They belong to different blocks by the single-edge condition for the ordered pair, applied in the actual lowering direction. Other modes send the original matrix unit to different ordered pairs, and anticommutator terms are diagonal on the matrix-unit basis. Hence the derivative leaves the algebra. One may also use the positive input $I+\epsilon(|x\rangle\langle y|+|y\rangle\langle x|)$, $0<\epsilon<1$, whose two resulting entries are adjoints. Therefore every pair in an invariant block must differ in every bit. Each vertex has one bitwise complement, forcing the stated block sizes.
+
+Conversely, on an off-diagonal matrix unit between complements, each jump term is zero because the two occupations differ in its active bit. The anticommutator terms preserve its span. The diagonal algebra is invariant for all the monomial jumps. Thus the stated block algebra is invariant under the generator and its exponential. This uses the same weighted observable evolution as in continuation III §150. $\square$
+
+**proposition 251.2 (invariant closure of the even-block example).** For $n\ge3$, take the partition with one block of all even occupations and all odd vertices singleton. The smallest unital star algebra containing this partition algebra and invariant under the physical semigroup is the full occupation-parity commuting algebra. In three modes at zero cap and commuting signs, this closure has positive-input $2\to4$ time strictly greater than $\log(3)/4$, while Theorem 249.1 gives the sharp tracial static energy-to-entropy coefficient one on the original partition algebra.
+
+Proof. The full parity algebra is invariant because every jump flips both occupations of a transferred matrix unit and hence preserves equality of parity of its indices. For the reverse inclusion, fix distinct odd vertices $x,y$ with some common bit. Flipping that bit gives an even matrix unit in the starting algebra. Applying the generator and extracting the $x,y$ entry by the diagonal rank-one projections gives a nonzero multiple of $|x\rangle\langle y|$, as in Theorem 251.1. The only remaining pairs could be complements. For odd $n$ their parities differ. For even $n\ge4$, choose a third odd vertex other than the given pair. It shares some bit with each of them. Multiplying the two already obtained matrix units gives the missing one. This proves the closure.
+
+For the tracial commuting three-mode signs, continuation III Proposition 151.1 gives a positive abelian subalgebra of the full parity algebra with exact time strictly greater than $\log(3)/4$. Its lower bound applies to the closure. The sharper static coefficient in Theorem 249.1 comes from Lemma 143.1 at zero cap. The partition fails invariance exactly at its physical first derivatives, so the invariant-sector integration in §150 cannot use that coefficient on the whole closure. $\square$
+
+## 追加锚（本行以下为增补区）
