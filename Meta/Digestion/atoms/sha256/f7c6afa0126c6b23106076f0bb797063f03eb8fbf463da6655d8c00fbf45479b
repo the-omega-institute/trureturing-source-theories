@@ -1,0 +1,18 @@
+**Proposition 404.1 (Exact flat-orbit law).** For every $V\in U(2)$
+put $\rho=d_2\otimes(Vd_{16}V^*)$, with
+$d_t=\operatorname{diag}(1,t^3)/(1+t^3)$. Its actual deficit is
+$$
+ \Delta(\rho)=\frac{8100}{58081}|V_{01}|^4 .
+$$
+Proof. The warm energy vanishes by the Gibbs factor. In the cold
+qubit write $u=|V_{01}|^2$. Its first two diagonal root moments
+are $(1+15u,16-15u)$ and $(1+255u,256-255u)$.
+Substitute them in the two directed cold traces at odds 16.
+The full entropy differs from its Gibbs value only by its
+linear Gibbs field, since the spectrum is fixed. The constant
+and linear terms cancel in the deficit, and the quadratic
+term before normalization by $4097$ is
+$[9/(4\cdot4097)]\cdot272\cdot255\cdot15\,u^2$.
+Division gives the stated value. The cold tangent is the
+kernel in Theorem 402.1.
+

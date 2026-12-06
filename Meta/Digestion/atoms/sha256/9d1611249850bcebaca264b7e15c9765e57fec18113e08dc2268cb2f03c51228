@@ -1,0 +1,8 @@
+## 402. Full complex Hessian at the unequal Gibbs roots
+
+Write $R=\operatorname{diag}(1,16,2,32)$, $D=R^3/36873$,
+$T=\operatorname{Tr}Y^3$, and $F(Y)=T\Delta(Y^3/T)$ for the
+original $(2,16)$ cubic deficit. The coefficient is
+$\alpha=255/(1456\log 2)$. In occupation order $00,01,10,11$ the
+literal jumps are $J_w=E_{02}+E_{13}$ and $J_c=E_{01}-E_{23}$.
+

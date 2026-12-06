@@ -1038,3 +1038,163 @@ independent Gaussian-rational matrices, and generates the
 rational certificate and witness. [Replay](../../wu-vacuum-box-20261207/replay.py) · [Certificate](../../wu-vacuum-box-20261207/certificate.json)
 
 ## 追加锚（本行以下为增补区）
+
+## 402. Full complex Hessian at the unequal Gibbs roots
+
+Write $R=\operatorname{diag}(1,16,2,32)$, $D=R^3/36873$,
+$T=\operatorname{Tr}Y^3$, and $F(Y)=T\Delta(Y^3/T)$ for the
+original $(2,16)$ cubic deficit. The coefficient is
+$\alpha=255/(1456\log 2)$. In occupation order $00,01,10,11$ the
+literal jumps are $J_w=E_{02}+E_{13}$ and $J_c=E_{01}-E_{23}$.
+
+**Theorem 402.1 (Exact angular Hessian and kernel).** For a zero-diagonal
+Hermitian $W$, the coefficient of $s^2$ in $F(R+sW)$ is
+$$
+\begin{aligned}
+ Q(W)={}&17|2W_{01}-W_{23}|^2
+  +\frac{639}{208}(|W_{02}|^2+16|W_{13}|^2)
+  +\frac{216}{4097}|16W_{02}+W_{13}|^2\\
+ &+\frac{379953}{6448}|W_{03}|^2+\frac{245241}{5096}|W_{12}|^2 .
+\end{aligned}
+$$
+The angular Hessian has rank ten over the reals. Its kernel $K$
+consists of $W_{01}=z$, $W_{23}=2z$, with all other upper
+entries zero. On $K^\perp$ inside the zero-diagonal space one has
+$D^2F(R)[W,W]\ge16\|W\|_2^2$, where $\|\cdot\|_2$ is the
+Hilbert–Schmidt norm.
+
+Proof. For a literal jump $J$ at odds $t$ put
+$M_t=tYJ-JY$ and $\gamma_t=9/[4(1+t^3)]$. Expanding the
+directed trace terms in the energy gives
+$$
+ E_t(Y)=\gamma_t[t\operatorname{Tr}(Y M_t M_t^*)+
+                             \operatorname{Tr}(Y M_t^* M_t)] .
+$$
+Since $tRJ=JR$, the energy and first derivative vanish at
+$R$. Its quadratic coefficient is
+$\gamma_t\sum_{ij}(tR_{ii}+R_{jj})|(tWJ-JW)_{ij}|^2$.
+For the entropy, apply the matrix logarithm derivative to
+$A=Y^3$ in $\operatorname{Tr}A(\log A-\log D)-T\log T$.
+Its gradient at $A=36873D$ is zero. For zero-diagonal
+$W$, putting $x_i=R_{ii}$, the first cube variation is
+$(x_i^2+x_ix_j+x_j^2)W_{ij}$ and has trace zero.
+The coefficient of $|W_{ij}|^2$ in the entropy for $i<j$ is
+$$
+ 3(x_i^2+x_ix_j+x_j^2)\frac{\log(x_i/x_j)}{x_i-x_j}.
+$$
+Multiplying by $\alpha$ cancels $\log 2$. Combining these
+rational coefficients gives the stated form, including
+the cross term between $02$ and $13$ from the signed cold
+jump. The certificate checks all twelve real basis
+directions and sixty-six pair polarizations. The nonzero
+eigenvalue of the cold pair block is 85. For the warm pair
+block after subtracting $16I$, the diagonal entries are
+$484735/852176$ and $1768615/53261$, and the determinant
+is $201370073/11078288$. Both remaining scalars exceed 16.
+This proves the bound. Every zero-diagonal Hermitian
+direction is an orbit tangent because the roots are distinct,
+and $DF(R)=0$ identifies the linear and orbit Hessians.
+
+## 403. Explicit full matrix neighborhood with exact equality
+
+**Theorem 403.1 (Positive deficit on a full complex neighborhood).**
+Let $Z_w=\operatorname{diag}(1,1,-1,-1)$ and
+$\mathcal P(Y)=(Y+Z_wYZ_w)/2$. For any $c>0$ and
+$\|Y-cR\|_\infty\le c/10^6$ with $Y=Y^*$,
+$$
+ F(Y)\ge F(\mathcal P(Y))+6c\|Y-\mathcal P(Y)\|_2^2\ge0 .
+\tag{403.1}
+$$
+Equality holds precisely on the positive Gibbs ray in this ball.
+In particular any labelled roots within $1/(2\cdot10^6)$ of
+$(1,16,2,32)$ and any $U\in U(4)$ with
+$\|U-I\|_\infty\le1/132000000$ give nonnegative deficit.
+
+Proof. First set $c=1$. On the larger operator-norm ball of
+radius $1/2$, the roots are between $m=1/2$ and $M=33$, and
+$30000<T<2^{18}$. Bounds for the mixed third derivative
+$|D^3F(Y)[A,W,W]|$ are expressed in units
+$\|A\|_\infty\|W\|_2^2$. The energy contributes at most
+$6\sum_{t=2,16}\gamma_t(t^3+t^2+t)<36$ by trace Hölder
+on the six ordered products. The Gibbs-field term contributes
+less than 36 since $\alpha<1/2$ and $\|\log D\|_\infty<12$.
+For $k=1,2,3$ the differentiated logarithm resolvent has
+operator norm at most $(k-1)!m^{-k}$ times the product
+of direction norms. With the cube product rule this bounds
+the contribution from $\operatorname{Tr}(3Y^3\log Y)$
+before multiplication by $\alpha$ by
+$$
+ 12[24+18M/m+9M^2/m^2+2M^3/m^3]=7384896.
+$$
+The derivatives of $T$ have bounds $12M^2,24M,24$ and
+$|1+\log T|<14$. The chain rule for $T\log T$ therefore
+gives the bound
+$24\cdot14+3(12M^2)(24M)/30000+(12M^2)^3/30000^2<4000$.
+The sum, with the two entropy bounds multiplied by
+$\alpha<1/2$, is below $4\cdot10^6$. Integrating from
+$R$ to $Y$ shows that on the smaller ball the Hessian
+is at least $12\|W\|_2^2$ for every $W\in K^\perp$.
+
+Set $W=Y-\mathcal P(Y)$. Its entries are all across the
+warm split and hence in $K^\perp$. Along the segment
+$\mathcal P(Y)+sW$ the norm bound is preserved. The
+deficit is even in $s$, since conjugation by $Z_w$ fixes
+$D$, fixes the cold jump and changes the warm jump's sign.
+The first derivative at zero vanishes. Integrating the
+Hessian twice gives the first inequality of (403.1).
+
+For the pinched state write the cold root blocks as
+$A_0,A_1$, with cubic masses $a^3,b^3$. The cold energies
+are the sum of the two one-qubit energies. The warm
+energy is
+$$
+ \tfrac14[8a^3+b^3-4\operatorname{Tr}A_0^2A_1
+                       -2\operatorname{Tr}A_0A_1^2].
+$$
+Hölder bounds the mixed terms by $a^2b,ab^2$, giving the
+one-qubit warm energy at root $\operatorname{diag}(a,b)$.
+The complete entropy splits into the two cold relative
+entropies with their cubic masses and the binary warm
+relative entropy of the masses. This follows by expanding
+the log of $D=d_2\otimes d_{16}$ and the conditional mass
+logs. The single-mode strict inequality of Lemma 35.3
+bounds each cold term with equality precisely on its
+Gibbs ray. The warm coefficient $9/(28\log2)$ strictly
+exceeds $\alpha$, giving equality only when $b=2a$.
+Thus $F(\mathcal P(Y))\ge0$, and equality in (403.1)
+forces $Y$ to be a positive multiple of $R$.
+Homogeneity of $F$ gives the factor $c$ in the general
+ball. For the stated roots and $U$, the change from $R$
+is bounded by the root deviation plus $2(33)\|U-I\|_\infty$.
+
+## 404. The parity-odd cold orbit has an exact quartic deficit
+
+**Proposition 404.1 (Exact flat-orbit law).** For every $V\in U(2)$
+put $\rho=d_2\otimes(Vd_{16}V^*)$, with
+$d_t=\operatorname{diag}(1,t^3)/(1+t^3)$. Its actual deficit is
+$$
+ \Delta(\rho)=\frac{8100}{58081}|V_{01}|^4 .
+$$
+Proof. The warm energy vanishes by the Gibbs factor. In the cold
+qubit write $u=|V_{01}|^2$. Its first two diagonal root moments
+are $(1+15u,16-15u)$ and $(1+255u,256-255u)$.
+Substitute them in the two directed cold traces at odds 16.
+The full entropy differs from its Gibbs value only by its
+linear Gibbs field, since the spectrum is fixed. The constant
+and linear terms cancel in the deficit, and the quadratic
+term before normalization by $4097$ is
+$[9/(4\cdot4097)]\cdot272\cdot255\cdot15\,u^2$.
+Division gives the stated value. The cold tangent is the
+kernel in Theorem 402.1.
+
+## 405. Source and exact replay
+
+The signed functional is Wu's original cubic expression
+in arXiv:2610.33686v1. The Hessian calculation keeps the two
+literal jumps and the full mass-normalized entropy. The
+standard-library certificate checks the rational Gram form,
+derivative constants and a full complex four-occupation fixture.
+The unrestricted all-orientation spectral box remains open.
+[Replay](../../wu-complex-gibbs-hessian-20261207/replay.py) · [Certificate](../../wu-complex-gibbs-hessian-20261207/certificate.json)
+
+## 追加锚（本行以下为增补区）
