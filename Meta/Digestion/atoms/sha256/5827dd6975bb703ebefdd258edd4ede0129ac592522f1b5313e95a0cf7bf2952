@@ -1,0 +1,4 @@
+## 528. A finite test for the prescribed environmental encoder
+
+Write the actual encoder as $\Phi={\rm id}_R\otimes C$. A finite classical output is allowed by giving each sector an orthogonal output subspace and using Kraus operators with range within one sector. View $C$ as a channel into the direct sum of those subspaces. In the absence of flags use one sector. For the environment Kraus operators $K_i:E\to E'$ of $C$, define the supported joint Kraus operators $T_i=(I_R\otimes K_i)V$. Write $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and $\Delta_C=D(\Phi\rho\Vert\Phi\sigma)-D(P\Vert Q)$, with the unchanged actual retained marginals $P,Q$. A joint decoder has access to the retained system and the encoder output.
+

@@ -1,0 +1,11 @@
+## 527. Exact entropy retention and the joint sufficient algebra
+
+Let $\rho,\sigma$ be finite joint densities on $R\otimes E$ with $\operatorname{supp}\rho\subseteq S=\operatorname{supp}\sigma$, and let $V:S\hookrightarrow R\otimes E$ be the inclusion. In formulas on $S$, use $\rho,\sigma$ for their restrictions and put $\lambda=(\rho+\sigma)/2$. Both $\lambda$ and $\sigma$ are faithful on $S$. The joint algebra
+
+$$
+ \mathcal M=\operatorname{alg}^{*}\{\lambda^{it}\sigma^{-it}: t\in\mathbb R\}
+ \subseteq\mathcal B(S)
+$$
+
+has unit $I_S$. It is the sufficient algebra used below. Replacing $\rho$ by $\lambda$ only in this construction permits singular $\rho$. A common linear decoder fixes $\rho,\sigma$ exactly if and only if it fixes $\lambda,\sigma$ exactly.
+

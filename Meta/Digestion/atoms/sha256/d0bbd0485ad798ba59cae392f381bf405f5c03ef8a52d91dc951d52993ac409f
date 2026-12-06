@@ -1,0 +1,6 @@
+**theorem 528.1 (Kraus overlaps characterize exact entropy retention).** The following are equivalent.
+
+1. $\Delta_C=\Delta$.
+2. A common joint CPTP decoder recovers $\rho,\sigma$ exactly.
+3. For all $i,j$ the compressed overlaps $V^*(I_R\otimes K_i^*K_j)V$ lie in $\mathcal M'$ on $S$.
+
