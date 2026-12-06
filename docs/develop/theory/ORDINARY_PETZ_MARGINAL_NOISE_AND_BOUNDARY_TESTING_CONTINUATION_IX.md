@@ -2278,3 +2278,188 @@ limit (721.2). The strict above-six problem still asks for a
 dimension-uniform construction in that score class.
 
 ## 追加锚（本行以下为增补区）
+
+## 723. Centered likelihood and the actual weighted square-root corners
+
+**Theorem 723.1 (Residual and fidelity controlled by a coherent head corner).**
+Use the physical cut of §710. Set
+$$
+ \sqrt{\sigma}=\begin{pmatrix}A&L\\L^*&D\end{pmatrix},\qquad
+ R_h=\sqrt{A^2+LL^*},\quad R_t=\sqrt{D^2+L^*L},\quad
+ Z_h=R_h-A,\quad Z_t=R_t-D .
+$$
+Write $W_i=(Q^{-1/2}PQ^{-1/2})\otimes I_i$,
+$a=\operatorname{Tr}\rho_{tt}$, $r=\operatorname{Tr}W_t\sigma_{tt}$,
+$x_h=\operatorname{Tr}W_hLL^*$, $x_t=\operatorname{Tr}W_t L^*L$,
+$z_h=\|Z_h\sqrt{W_h}\|_2$ and
+$c_h=\sqrt{1-r}+\sqrt{1-r-x_h}$. For the recomputed benchmark,
+$$
+ \begin{aligned}
+ \|CY-Y_C\|_1&\le 2r+x_h+c_h z_h,\\
+ F(CY,Y_C)&\ge (1-r-(x_h+z_h^2)/2)_+,\\
+ e-e_C&\le u_{\rm m}+2\min(a,r)+x_h+c_h z_h .
+ \end{aligned}
+\tag{723.1}
+$$
+Here $u_{\rm m}=\|(I-\Pi)(\rho-Y)\|_1$ as in §716.
+These inequalities hold for arbitrary finite retained rank.
+
+Proof. The head and tail of $\Pi Y$ are
+$AW_hA+LW_tL^*$ and $DW_tD+L^*W_h L$. Their traces are
+$1-r-x_h+x_t$ and $r+x_h-x_t$. The head difference from $Y_C$
+has norm at most $c_h z_h+x_t$, using the product difference
+bound and $\operatorname{Tr}AW_hA=1-r-x_h$. The compressed tail
+difference has norm at most $2r+x_h-x_t$. Adding gives the first
+line. Row factors $[A\sqrt{W_h},L\sqrt{W_t}]$ and
+$[R_h\sqrt{W_h},0]$ purify the heads. Their real overlap is
+$1-r-(x_h+z_h^2)/2$, proving the second line. For the third,
+bound the tail norm of $\Pi(\rho-Y)$ by $a+r+x_h-x_t$,
+whereas the tail norm of $C\rho-Y_C$ is at least $|a-r|$.
+The identity $a+r-|a-r|=2\min(a,r)$ gives the result.
+
+**Corollary 723.2 (Centered likelihood preserves the scalar cancellation).**
+For real $s$, write $V_i=|Q^{-1/2}PQ^{-1/2}-sI|\otimes I_i$.
+Replace $W_i$ by $V_i$ above to define $x_h(s),x_t(s),z_i(s)$.
+Put $m_i(s)=\operatorname{Tr}V_i\sigma_{ii}$,
+$c_i(s)=\sqrt{m_i(s)}+\sqrt{m_i(s)-x_i(s)}$ and
+$$
+ \Phi(s)=c_h(s)z_h(s)+c_t(s)z_t(s)+x_h(s)+x_t(s).
+$$
+Then
+$$
+ \|\Pi Y-Y_0\|_1\le \inf_s\Phi(s),\qquad
+ \|CY-Y_C\|_1\le\inf_s [2m_t(s)+x_h(s)+c_h(s)z_h(s)].
+\tag{723.2}
+$$
+The quantity
+$$
+ q=u_{\rm m}+\min\{2\min(a,r)+x_h+c_hz_h,\
+           \min(aq_t,2\min(a,r))+\inf_s\Phi(s)\}
+\tag{723.3}
+$$
+bounds $e-e_C$, where $aq_t$ is the joint tail-decoder
+charge of §710. Thus (723.3) can be used in Theorem 716.1.
+In particular on a physical strict-score sequence with
+$e^2>(6+\eta)\Delta$, $\Delta\to0$, and uniformly bounded
+retained head dimension in the environment, $q=o(\sqrt\Delta)$
+gives $e_C^2/\Delta_C>6+\eta/2$ eventually.
+
+Proof. The scalar parts cancel in (723.2) because
+$\Pi(\sqrt\sigma)^2=\sigma_0$ and $C\sigma=\sigma_C$.
+Apply the product estimates with the sign contraction of
+the centered likelihood between the two $V_i^{1/2}$
+factors. In particular a signed corner has norm at most
+the trace of the corresponding corner with the identity
+in place of the sign. The head contribution $x_t(s)$
+cancels that term in the tail bound, just as in (723.1).
+For (723.3), compare first with $Y_0$ and then use either
+the joint decoder or the reducing-cut trace estimate
+$2\min(a,r)$. The resulting bound combines with (723.1).
+The score assertion uses $\Delta_C\le\Delta$ and supported
+equality at $\Delta_C=0$, which would imply $e_C=0$.
+The variables can be evaluated by the Sylvester equations
+$AL+LD=(\sigma-\sigma_0)_{ht}$,
+$R_hZ_h+Z_hA=LL^*$ and $R_tZ_t+Z_tD=L^*L$.
+These are solved before applying the likelihood weights.
+
+## 724. A physical leading loss scale despite zero matched corner
+
+**Proposition 724.1 (Exact separation from a vanishing matched residual).**
+Take a retained qubit and one-dimensional head and tail
+environment sectors, and put
+$$
+ \sigma=I_4/4+(3/20)(|0h\rangle\langle1t|+|1t\rangle\langle0h|),
+ \qquad \rho=\sigma+(\varepsilon/4)Z\otimes I_E
+$$
+with $0<|\varepsilon|<4/5$. Both densities are faithful.
+The marginal pair is $P=(I+\varepsilon Z)/2$, $Q=I/2$.
+The cut gives $C\rho=Y_C=Y_0$, $\Delta_C=0$, and $u_{\rm m}=0$,
+yet $\|CY-Y_C\|_1=e=|\varepsilon|/10$.
+With $f(x)=(1+x)\log(1+x)+(1-x)\log(1-x)$,
+$$
+ \Delta=\tfrac14[f(\sqrt{9/25+\varepsilon^2})-f(3/5)-f(\varepsilon)],
+ \qquad
+ \lim_{\varepsilon\to0}\Delta/\varepsilon^2=(5\log 2-3)/12 .
+\tag{724.1}
+$$
+Diluting this pair with a new head flag of mass $1-w$ and
+product pair $P,Q$ gives $r=w/2$ and
+$$
+ \lim_{\varepsilon\to0}
+ \frac{\|CY-Y_C\|_1^2}{r\Delta}=\frac{6}{25(5\log 2-3)}>0 .
+\tag{724.2}
+$$
+
+Proof. On the active span $(|0h\rangle,|1t\rangle)$, the
+reference root is $(3I+X)/(2\sqrt{10})$. The actual ordinary
+return has the same off-diagonal $3/20$ there and diagonal
+entries $(1\pm4\varepsilon/5)/4$. On the other two coordinates
+it agrees with the source. The pinched reference is $I_4/4$,
+so the recomputed benchmark matches the pinched source.
+The linear perturbation pairs to zero with $\log\sigma$.
+The two active eigenvalues are
+$(1\pm\sqrt{9/25+\varepsilon^2})/4$. This proves (724.1) by
+subtracting the full marginal divergence $f(\varepsilon)/2$.
+Expanding $f(x)=\sum_{n\ge1}x^{2n}/(n(2n-1))$ shows that
+the quadratic term is a lower bound on the loss over the physical
+interval. The score thus lies below $13/50$. With the extra
+head flag, both retained marginals stay fixed, the loss and
+unhalved drift are multiplied by $w$, and the flag does not
+alter $u_{\rm m}=0$. This gives (724.2).
+
+## 725. Decoder authority on a coherent rare-tail experiment
+
+**Proposition 725.1 (Environment-only and joint reverse errors separate).**
+Let $P=Q=I_2/2$, let the tail have dimension two, and let
+$\tau=(9/10)|\Phi^+\rangle\langle\Phi^+|+I_4/40$.
+Use source $\rho=P\otimes|h\rangle\langle h|$ and reference
+$$
+ \sigma_0=(1-w)P\otimes|h\rangle\langle h|+w\tau,\qquad
+ \sigma=\sigma_0+(w/10)(|0h\rangle\langle1t_0|+\mathrm{h.c.}),
+ \qquad 0<w\le1/4 .
+$$
+The reference stays faithful. Both actual marginals are $P$,
+$Y=\sigma$ and $Y_C=C\sigma$. The loss satisfies $\Delta/w\to1$.
+At $Nw\to u>0$, any collective environment-only decoder has
+benchmark half trace error at least
+$(27/40)(1-e^{-u})$ in the limit. A common joint decoder has
+vanishing error for the source, reference and benchmark.
+
+Proof. Only the block on $(|0h\rangle,|1t_0\rangle)$ changes.
+Its diagonal entries are $a=(1-w)/2$, $d=w/40$ and its corner
+is $k=w/10$. Its determinant $ad-k^2$ is positive, and
+$|1t_0\rangle$ is a tail eigenvector orthogonal to the Bell
+line. The two eigenvalues satisfy
+$\lambda_-\ge d-k^2/(a-d)\ge w/60$ and $\lambda_+\le3/5$.
+The head overlap with the smaller eigenvalue is at most
+$k^2/(a-d)^2\le9w^2/100$. Since $\lambda_+\ge a$, the extra
+head-log contribution to loss is at most
+$(9w^2/200)\log(36/w)$. The lower bound $-\log(1-w)$
+follows from data processing under the pinching. This proves
+the asserted loss scale.
+
+The output of every environment-only decoder on $Y_C^{\otimes N}$
+is $P^{\otimes N}\otimes\omega_N$. Test the environmental
+pattern and on its first tail coordinate test the Bell
+projector. On the all-head pattern assign acceptance payoff
+$1/4$. The acceptance is $1/4$ for every such reconstructed
+state, and equals $1/4+(27/40)[1-(1-w)^N]$ on $\sigma^{\otimes N}$.
+This bounds the half trace distance below. A joint decoder
+keeps the head and prepares $\tau$ on the tail flag. It returns
+the source exactly and returns $\sigma_0$ from both other
+compressed labels. The two-by-two fidelity formula for the
+changed block gives $F(\sigma,\sigma_0)\ge1-2k^2/(a+d)
+\ge1-4w^2/75$. By tensor multiplicativity its simultaneous
+reverse error is at most $\sqrt{8Nw^2/75}$, tending to zero.
+
+## 726. Source and proof scope
+
+Sections 723–725 use the physical cut and recomputed benchmark
+of §710, the signed preservation test of §716, and the
+Bell-sector environment-only comparison of §706. The worker's
+replay checks the exact finite matrix identities, positivity
+minors and loss enclosures. The conditional strict-score conclusion
+still requires verified cuts for that class. The two separating
+families above have scores strictly below six.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,36 @@
+**Theorem 723.1 (Residual and fidelity controlled by a coherent head corner).**
+Use the physical cut of §710. Set
+$$
+ \sqrt{\sigma}=\begin{pmatrix}A&L\\L^*&D\end{pmatrix},\qquad
+ R_h=\sqrt{A^2+LL^*},\quad R_t=\sqrt{D^2+L^*L},\quad
+ Z_h=R_h-A,\quad Z_t=R_t-D .
+$$
+Write $W_i=(Q^{-1/2}PQ^{-1/2})\otimes I_i$,
+$a=\operatorname{Tr}\rho_{tt}$, $r=\operatorname{Tr}W_t\sigma_{tt}$,
+$x_h=\operatorname{Tr}W_hLL^*$, $x_t=\operatorname{Tr}W_t L^*L$,
+$z_h=\|Z_h\sqrt{W_h}\|_2$ and
+$c_h=\sqrt{1-r}+\sqrt{1-r-x_h}$. For the recomputed benchmark,
+$$
+ \begin{aligned}
+ \|CY-Y_C\|_1&\le 2r+x_h+c_h z_h,\\
+ F(CY,Y_C)&\ge (1-r-(x_h+z_h^2)/2)_+,\\
+ e-e_C&\le u_{\rm m}+2\min(a,r)+x_h+c_h z_h .
+ \end{aligned}
+\tag{723.1}
+$$
+Here $u_{\rm m}=\|(I-\Pi)(\rho-Y)\|_1$ as in §716.
+These inequalities hold for arbitrary finite retained rank.
+
+Proof. The head and tail of $\Pi Y$ are
+$AW_hA+LW_tL^*$ and $DW_tD+L^*W_h L$. Their traces are
+$1-r-x_h+x_t$ and $r+x_h-x_t$. The head difference from $Y_C$
+has norm at most $c_h z_h+x_t$, using the product difference
+bound and $\operatorname{Tr}AW_hA=1-r-x_h$. The compressed tail
+difference has norm at most $2r+x_h-x_t$. Adding gives the first
+line. Row factors $[A\sqrt{W_h},L\sqrt{W_t}]$ and
+$[R_h\sqrt{W_h},0]$ purify the heads. Their real overlap is
+$1-r-(x_h+z_h^2)/2$, proving the second line. For the third,
+bound the tail norm of $\Pi(\rho-Y)$ by $a+r+x_h-x_t$,
+whereas the tail norm of $C\rho-Y_C$ is at least $|a-r|$.
+The identity $a+r-|a-r|=2\min(a,r)$ gives the result.
+

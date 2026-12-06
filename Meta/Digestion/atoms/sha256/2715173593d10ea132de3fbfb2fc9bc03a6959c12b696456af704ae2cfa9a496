@@ -1,0 +1,43 @@
+**Proposition 724.1 (Exact separation from a vanishing matched residual).**
+Take a retained qubit and one-dimensional head and tail
+environment sectors, and put
+$$
+ \sigma=I_4/4+(3/20)(|0h\rangle\langle1t|+|1t\rangle\langle0h|),
+ \qquad \rho=\sigma+(\varepsilon/4)Z\otimes I_E
+$$
+with $0<|\varepsilon|<4/5$. Both densities are faithful.
+The marginal pair is $P=(I+\varepsilon Z)/2$, $Q=I/2$.
+The cut gives $C\rho=Y_C=Y_0$, $\Delta_C=0$, and $u_{\rm m}=0$,
+yet $\|CY-Y_C\|_1=e=|\varepsilon|/10$.
+With $f(x)=(1+x)\log(1+x)+(1-x)\log(1-x)$,
+$$
+ \Delta=\tfrac14[f(\sqrt{9/25+\varepsilon^2})-f(3/5)-f(\varepsilon)],
+ \qquad
+ \lim_{\varepsilon\to0}\Delta/\varepsilon^2=(5\log 2-3)/12 .
+\tag{724.1}
+$$
+Diluting this pair with a new head flag of mass $1-w$ and
+product pair $P,Q$ gives $r=w/2$ and
+$$
+ \lim_{\varepsilon\to0}
+ \frac{\|CY-Y_C\|_1^2}{r\Delta}=\frac{6}{25(5\log 2-3)}>0 .
+\tag{724.2}
+$$
+
+Proof. On the active span $(|0h\rangle,|1t\rangle)$, the
+reference root is $(3I+X)/(2\sqrt{10})$. The actual ordinary
+return has the same off-diagonal $3/20$ there and diagonal
+entries $(1\pm4\varepsilon/5)/4$. On the other two coordinates
+it agrees with the source. The pinched reference is $I_4/4$,
+so the recomputed benchmark matches the pinched source.
+The linear perturbation pairs to zero with $\log\sigma$.
+The two active eigenvalues are
+$(1\pm\sqrt{9/25+\varepsilon^2})/4$. This proves (724.1) by
+subtracting the full marginal divergence $f(\varepsilon)/2$.
+Expanding $f(x)=\sum_{n\ge1}x^{2n}/(n(2n-1))$ shows that
+the quadratic term is a lower bound on the loss over the physical
+interval. The score thus lies below $13/50$. With the extra
+head flag, both retained marginals stay fixed, the loss and
+unhalved drift are multiplied by $w$, and the flag does not
+alter $u_{\rm m}=0$. This gives (724.2).
+
