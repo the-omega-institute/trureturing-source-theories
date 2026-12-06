@@ -1,0 +1,5 @@
+source_id = "four-vertex-boundary-control-mass-windows"
+path = "docs/develop/theory/FOUR_VERTEX_BOUNDARY_CONTROL_MASS_WINDOWS.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

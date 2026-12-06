@@ -1,0 +1,95 @@
+## 3. Exact two-affine value on a rectangle
+
+For a chord d=Q_i p-Q_j v of endpoint masses m,n and gain differences Dk,
+write
+ ell0=d0+D0, ell1=-b^T Ld+D1,
+ ell2=b^T L^2d/2+D2, ell3=-b^T L^3d/6.
+At these same masses ell0=ell1=ell2=0 is physically attainable exactly when
+ -em<=d0<=en, -en<=b^T Ld<=em,
+ |b^T L^2d/2|<=rho(m+n).
+This follows by eliminating the independently attainable differences
+D0,D1 in [-en,em] and D2 in [-rho(m+n),rho(m+n)].
+
+Put c=delta/T^3 and C=10^-4. Define raw=(-3,0,1,2) and
+
+ F0(c,w)=3507925831/29491200000+(523322371/18432)w+(2048/3)c,
+ F+(c)=25119529160115491/25121980560000000+(35651584/523374595)c,
+ F-(c)=25119502454015117/25121685648000000+(31457280/523368451)c.
+
+For 0<=c<=C, 0<=w<=W the maximum raw half-target on the physical chord
+set with ell0=ell1=ell2=0 and |ell3|<=64c is
+ F^i(c,w)=min(F0(c,w),F_i(c)) for a known native label i,
+ F^unknown(c,w)=min(F0(c,w),F-(c)) for the unknown pair.
+For x^T p divide these values by sqrt(14).
+
+The physical switching widths are
+ w+(c)=(129914945437-100663296000000c)/4186996760000000,
+ w-(c)=(129914994589-100663296000000c)/4186947608000000.
+Both are strictly between 0 and W on [0,C].
+
+Proof and explicit certificates. With P=I-11^T/4 and b_j=(-L)^jPb/j!,
+ raw=beta0 b0+beta1 b1+beta3 b3,
+ (beta0,beta1,beta3)=(-523322371/2304,-264437761/24576,64/3).
+Thus cancellation of the lower jets gives
+ raw*d/2=[-beta0((m-n)/4+D0)-beta1 D1+beta3 ell3]/2<=F0.
+
+Here are attaining native endpoints, expressed compactly but explicitly.
+For u>=0 set
+ a+(c,u)=129914945437/147456000000-(2048/3)c-(523374595/18432)u,
+ a-(c,u)=129914994589/147456000000-(2048/3)c-(523368451/18432)u,
+ r+(u)=(17u+67e)/3, r-(u)=5u+65e/3.
+In the plus native chart use
+ p+=(0,a+,r+,1-a+-r+), v+=(e,1-u-e,0,0).
+In the minus native chart use
+ p-=(0,a-,0,1-a-), v-=(e,1-u-e-r-,r-,0).
+For each label take u=min(w,w_i(c)). These are actual nonnegative native
+endpoints of masses 1,1-u. They have d0=-e, b^T Ld=e, ell3=64c.
+For u=w their half-target is F0. For u=w_i(c) it is F_i and a_i=0.
+In particular the wide minus high endpoint is exactly e3. At w>w_i(c) the
+low mass 1-w_i(c) is strictly above the allowed lower bound 1-w.
+One physical lift of the gains is alpha0+=alpha1+=e, alpha0-=alpha1-=0,
+alpha2+=mD2/(m+n), alpha2-=-nD2/(m+n), D2=-b^T L^2d/2.
+
+For a fully explicit upper certificate for F_i, let z=(p,v) and write
+nonnegativity as -z_a<=0. Define M=m, O=-d0-em, S=b^T Ld-em,
+J=ell3. The eight rows with the multipliers below sum to raw*(p-v)/2:
+
+ Plus rows: (-p0,-p1,-v2,-v3,M,O,S,J).
+ Multipliers:
+ (523322371/523374595,523322371/523374595,
+  523322371/523374595,523322371/523374595,
+  25119529160115491/25121980560000000,
+  1046644742/523374595,1022633575/5024396112,557056/523374595).
+
+ Minus rows: (-p0,-p1,-p2,-v3,M,O,S,J).
+ Multipliers:
+ (523322371/523368451,523322371/523368451,
+  523322371/523368451,523322371/523368451,
+  25119502454015117/25121685648000000,
+  523322371/523368451,3526541309/25121685648,491520/523368451).
+
+All multipliers are positive. Their right sides are zero except M<=1 and
+J<=64c, giving exactly F_i(c). Direct rational substitution verifies all
+endpoint equations and physical inequalities on the entire two cells:
+every projected slack is affine in c,u, so the four rational vertices of
+each cell suffice, including its boundary. The quadratic slack is strictly
+positive on both labels' entire cells. These certificates involve no
+floating-point LP optimality assumption.
+
+For completeness mixed labels cannot enlarge the stated unknown value.
+The first row of L gives 3d2=2b^T Ld-65d0+17(m-n), so
+|d2|<=(67e+17w)/3 on the zero-lower-jet set. For d=p-Uv and d=Up-v,
+respectively, native positivity gives the upper bounds
+ 2/3+19w/6+41e/3 and 2/3+17w/6+38e/3,
+both less than 7/10 on the rectangle. Both also obey F0. Exact fraction
+comparison gives F->F+ and F->9/10. If F0<=F-, the minus native pair attains
+F0; if F0>F-, it attains F->9/10 and both mixed values are below 7/10.
+This proves the unknown-label formula without replacing native cones by a
+convex hull.
+
+The normalized mass width of §25 is retained: put
+ N=sqrt(1006^2+(3/512^2)(32^2+2)), kappa=3sqrt(2)/(256N), theta=w/kappa.
+The original oriented cubic normal satisfies -4b^T n=kappa. Thus theta
+ranges up to about 6.07018 here; the unknown switch moves from about 1.88
+to about 1.74 as c goes from 0 to C. This is a genuine physical crossover.
+

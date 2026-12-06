@@ -1,0 +1,6 @@
+# Four-vertex boundary control with physical mass windows
+
+This continuation develops the physical four-vertex experiment and its positive metric-graph realization. The original graph and fixed-parameter results appear in [Zero-net control and heat spectral inversion, §§25–34](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md) and [Passive metric-graph diffusion, §§26–30](PASSIVE_METRIC_GRAPH_DIFFUSION.md).
+
+The volume follows `generic-v1`. Published source bytes and existing atom identities are preserved. New material follows the append anchor.
+
