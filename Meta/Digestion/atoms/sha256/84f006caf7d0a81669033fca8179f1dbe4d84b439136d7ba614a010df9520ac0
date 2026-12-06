@@ -1,0 +1,8 @@
+## 735. Bounding the contribution of each source column
+
+Let $\Phi$ be a finite-dimensional CPTP map with supported input states $\rho,\sigma$, where $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Use the loss $\Delta$ and full trace error $e$ of §727 for the actual ordinary Petz return. Suppose first that both retained marginals have rank two. Write $p_0\ge p_1>0$, $q_0\ge q_1>0$ for their eigenvalues. Use the Stinespring roots $X,Y$ and choose rows in the $q$ basis and columns in the $p$ basis. Then
+$$
+S=UX,\qquad T=Yq^{-1/2}Up^{1/2},\qquad D=S-T.
+$$
+The products $SS^*$ and $TT^*$ are the dilated source and ordinary return. Write $S_j,T_j,D_j$ for the columns as maps from the environment to the joint space.
+

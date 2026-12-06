@@ -1,0 +1,12 @@
+**Lemma 735.2 (Selected column of the uncentered pair).** With $0\le z\le1$ the common logistic correlation within the pair, define
+$$
+E_0=2a^2+(h^2+h'^2)b^2+2z(h+h')R .
+$$
+Then $\|A_0+B_0\|_2^2\le(3/2)E_0$.
+
+The difference between the bound and the selected squared norm is
+$$
+2a^2+\tfrac{h^2+3h'^2}{2}b^2+[3z(h+h')-2h]R .
+$$
+The absolute mixed coefficient is at most $2\sqrt{h^2+3h'^2}$. The endpoint $z=0$ follows from $h\le\sqrt{h^2+3h'^2}$. At $z=1$ its squared margin is $4(h^2+3h'^2)-(h+3h')^2=3(h-h')^2$. Convexity gives the entire interval. Apply $|R|\le ab$ and complete the square. $\square$
+

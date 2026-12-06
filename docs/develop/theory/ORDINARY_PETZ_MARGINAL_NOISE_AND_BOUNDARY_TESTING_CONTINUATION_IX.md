@@ -2708,3 +2708,79 @@ Hence $e^2/\Delta\le36/\log(1/p)\to0$. Tensoring the two states with an arbitrar
 The supported energy and retained-qubit geometry are those of Continuation I §90 and §§727–730 of this volume. A Codex CLI worker derived the coherence-dependent estimate, collapse obstruction and attaining physical family. The exact replay checks rational and algebraic identities for that family. The universal coefficient-six question remains open. [Replay](../petz-positive-root-collapse-20261207/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 735. Bounding the contribution of each source column
+
+Let $\Phi$ be a finite-dimensional CPTP map with supported input states $\rho,\sigma$, where $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Use the loss $\Delta$ and full trace error $e$ of §727 for the actual ordinary Petz return. Suppose first that both retained marginals have rank two. Write $p_0\ge p_1>0$, $q_0\ge q_1>0$ for their eigenvalues. Use the Stinespring roots $X,Y$ and choose rows in the $q$ basis and columns in the $p$ basis. Then
+$$
+S=UX,\qquad T=Yq^{-1/2}Up^{1/2},\qquad D=S-T.
+$$
+The products $SS^*$ and $TT^*$ are the dilated source and ordinary return. Write $S_j,T_j,D_j$ for the columns as maps from the environment to the joint space.
+
+**Lemma 735.1 (Trace estimate using the source column weights).** For $j=0,1$,
+$$
+\|S_j\|_2^2=\|T_j\|_2^2=p_j,\qquad
+e\le 2\bigl(\sqrt{p_0}\,\|D_0\|_2+\sqrt{p_1}\,\|D_1\|_2\bigr).
+$$
+The first norm is the trace of the $jj$ block of $X^2$. For the second, insert $\operatorname{Tr}_E Y^2=q$ into the trace of the $jj$ block of $T^*T$, giving $p_j\sum_i|U_{ij}|^2=p_j$. Now $SS^*-TT^*=\sum_j(D_jS_j^*+T_jD_j^*)$. Apply Schatten Hölder and the triangle inequality. The Stinespring isometry preserves the trace norm. $\square$
+
+In each opposite pair of §728 list its $p_0$ column first. Rephase the two retained eigenbases to make $U=\left(\begin{smallmatrix}c&-s\\s&c\end{smallmatrix}\right)$ with $c,s\ge0$. This is possible for any $2\times2$ unitary by orthogonality of the columns, including when an entry vanishes. The roots remain Hermitian. In each pair the nonconstant blocks are $A_0,A_1$ and $B_0,B_1$, with $\|A_0\|_2=\|A_1\|_2=a$ and $\|B_0\|_2=hb$, $\|B_1\|_2=h'b$ for some $b\ge0$ and positive $h,h'$. For selected cell $(i,0)$ the weights are $h=\sqrt{p_0/q_{i'}}$ and $h'=\sqrt{p_1/q_i}$. Their real pairings satisfy
+$$
+\Re\langle A_0,B_0\rangle=hR,\qquad
+\Re\langle A_1,B_1\rangle=h'R,\qquad |R|\le ab.
+$$
+Put $Z=X_{01}$ and $W=Y_{01}$. In $(00,11)$ the blocks are $(-s Z^*,sZ)$ and $(-hsW,h'sW^*)$. Both real pairings after dividing by the respective weight equal $s^2\Re\operatorname{Tr}(ZW)$. In $(10,01)$ the blocks are $(cZ^*,cZ)$ and $(-hcW^*,-h'cW)$, giving $-c^2\Re\operatorname{Tr}(ZW^*)$. These formulas retain the complex phases of the physical roots.
+
+**Lemma 735.2 (Selected column of the uncentered pair).** With $0\le z\le1$ the common logistic correlation within the pair, define
+$$
+E_0=2a^2+(h^2+h'^2)b^2+2z(h+h')R .
+$$
+Then $\|A_0+B_0\|_2^2\le(3/2)E_0$.
+
+The difference between the bound and the selected squared norm is
+$$
+2a^2+\tfrac{h^2+3h'^2}{2}b^2+[3z(h+h')-2h]R .
+$$
+The absolute mixed coefficient is at most $2\sqrt{h^2+3h'^2}$. The endpoint $z=0$ follows from $h\le\sqrt{h^2+3h'^2}$. At $z=1$ its squared margin is $4(h^2+3h'^2)-(h+3h')^2=3(h-h')^2$. Convexity gives the entire interval. Apply $|R|\le ab$ and complete the square. $\square$
+
+## 736. A strict improvement of the universal rank-two coefficient
+
+**Theorem 736.1 (Uniform ordinary Petz improvement).** If $\operatorname{rank}\Phi(\sigma)\le2$, then
+$$
+e^2\le\left(8+2\sqrt2-\frac3{40}\right)\Delta .
+$$
+For any sequence of rank-two retained pairs with both smaller eigenvalues tending to zero and positive losses,
+$$
+\limsup\frac{e^2}{\Delta}\le10 .
+$$
+The estimates are uniform in the source and environment dimensions and include singular joint roots.
+
+Use $x,y,z_\nu$ and $\eta_\nu$ of Theorem 732.1 and put $\omega=\max(x,y)$. Its proof bounds $\|L\|_2^2\le\eta_\nu E_0$ for the mean $L=xA+yB$ of the concatenated nonconstant part. If $t$ is the absolute frequency gap, monotonicity and $|k'|\le k/2$ on the interval between the frequency moduli give
+$$
+|x-y|\le\omega\min(1,t/2).
+$$
+The distance between the moduli is at most $t$. For $t>0$ use $1-k(t)\ge t^2/(24+t^2)$. Evaluating $\min(1,t^2/4)(24+t^2)/t^2$ on $0<t\le2$ and $t\ge2$ gives at most $7$. Consequently $(x-y)^2/(1-z_\nu)\le7\omega^2$. The other summand in $\eta_\nu$ is bounded by $2\omega^2$. At coincidence $z_\nu=1$ one has $x=y$, $L=x(A+B)$ and $E_0=\|A+B\|_2^2$, so one can take $\eta_\nu=x^2$ directly. Thus $\eta_\nu\le(11/2)\omega^2$ in both cases.
+
+When $\eta_\nu<1$, the centered part is $A+B-L$ and its energy is $E_c=E_0-\|L\|_2^2$. The selected block has norm at most $(\sqrt{3/2}+\sqrt{\eta_\nu})\sqrt{E_0}$ by Lemma 735.2. The full paired energy is $\|M\|_2^2+E_c$ with $M=C+L$. Project the endpoint to the selected block and apply weighted Cauchy–Schwarz to bound its squared norm by
+$$
+\left(1+\frac{(\sqrt{3/2}+\sqrt{\eta_\nu})^2}{1-\eta_\nu}\right)(\|M\|_2^2+E_c).
+$$
+This also holds if $E_c=0$, which forces $E_0=0$. Sum the two selected block estimates and use the supported physical integral of Continuation I Theorem 90.1. This gives $\|D_0\|_2^2\le K_{\rm col}\Delta$ with $K_{\rm col}$ the maximum of the two displayed coefficients. The earlier endpoint bound gives $\|D_1\|_2^2\le K_0\Delta$ with $K_0=2+1/\sqrt2$. Hence Lemma 735.1 gives
+$$
+e\le2\left(\sqrt{p_0K_{\rm col}}+\sqrt{p_1K_0}\right)\sqrt\Delta .
+$$
+When both smaller eigenvalues tend to zero, $x,y\to0$, $K_{\rm col}\to5/2$ and the second summand vanishes.
+
+For the uniform statement, if $\omega\le1/40$, then $\eta_\nu\le11/3200$ and $\sqrt{\eta_\nu}\le3/50$. With $\sqrt{3/2}\le49/40$, rational substitution gives $K_{\rm col}\le(1631/1000)^2$. Also $k(16\log2)=16\cdot256\log2/65535>1/40$ by $\log2>1/2$, so $p_1<1/65536$. Since $K_0<4$, the estimate gives $e^2\le4(1631/1000+1/128)^2\Delta$. This factor is smaller than $8+2\sqrt2-3/40$, using $\sqrt2>707/500$. If $\omega>1/40$, use Theorem 727.1 with $\epsilon=1/40$, giving coefficient at most $\max(32/3,8+2\sqrt2-3/40)=8+2\sqrt2-3/40$. If one retained marginal has rank one, the supported rank-one source bound gives $e^2\le8\Delta$, since a rank-one reference also forces a rank-one source. At zero loss the supported endpoint bound gives $e=0$. $\square$
+
+## 737. A supported sharpness family for the selected column inequality
+
+**Proposition 737.1 (Physical attainment of the paired bound at collapse).** Supported partial-trace pairs approach the factor $3/2$ in Lemma 735.2 while their actual ordinary Petz score tends to zero.
+
+Use the subspace and roots of §734 with $p=t^4/(1+t^4)$, $q=t^2/(1+t^2)$ and $s_B=4pq_0$ in the reference root. For $0<t\le1/4$ one has $4p<q$, so the root is positive definite on the stated span and its partial trace is the retained reference. In the minus pair the selected column has $h=\sqrt{p_0/q_0}$ and the other has $h'=\sqrt{p/q}$. Thus $hb=2a$ for $a=\sqrt{p_0p}$ and $b=\sqrt{s_B}$. The negative reference off-diagonal gives $R=ab$. As $t\downarrow0$, $h'/h=t$ and $z_-=k(2\log(1/t))\to0$. The quotient tends to $(1+2)^2/(2+4)=3/2$. Since $\eta_-\to0$, the centered quotient also has this limit.
+
+The off-diagonal entry of $\log(Y^2)$ is negative. The diagonal Jensen bound of §734 yields $\Delta\ge H_{\rm bin}(p)\ge p\log(1/p)$. The second diagonal of the actual return is at most $p+s_Bp_0/q_0\le5p$. Compare each state to $|00\rangle\langle00|$ to get $e\le2(1+\sqrt5)\sqrt p$. The asserted limit follows. $\square$
+
+The supported integral and the earlier uniform coefficient are available in the main repository's PetzSupportedLinearRank and PetzRetainedQubitPairing. An independent GPT Pro audit verified the mixed-basis pairing and the passage from the column estimate to a uniform improvement. The sharper centering bound above gives the displayed rational decrement. The general coefficient-six question remains open.
+
+## 追加锚（本行以下为增补区）

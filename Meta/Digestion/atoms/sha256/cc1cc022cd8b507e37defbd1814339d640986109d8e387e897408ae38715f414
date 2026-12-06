@@ -1,0 +1,14 @@
+**Lemma 735.1 (Trace estimate using the source column weights).** For $j=0,1$,
+$$
+\|S_j\|_2^2=\|T_j\|_2^2=p_j,\qquad
+e\le 2\bigl(\sqrt{p_0}\,\|D_0\|_2+\sqrt{p_1}\,\|D_1\|_2\bigr).
+$$
+The first norm is the trace of the $jj$ block of $X^2$. For the second, insert $\operatorname{Tr}_E Y^2=q$ into the trace of the $jj$ block of $T^*T$, giving $p_j\sum_i|U_{ij}|^2=p_j$. Now $SS^*-TT^*=\sum_j(D_jS_j^*+T_jD_j^*)$. Apply Schatten Hölder and the triangle inequality. The Stinespring isometry preserves the trace norm. $\square$
+
+In each opposite pair of §728 list its $p_0$ column first. Rephase the two retained eigenbases to make $U=\left(\begin{smallmatrix}c&-s\\s&c\end{smallmatrix}\right)$ with $c,s\ge0$. This is possible for any $2\times2$ unitary by orthogonality of the columns, including when an entry vanishes. The roots remain Hermitian. In each pair the nonconstant blocks are $A_0,A_1$ and $B_0,B_1$, with $\|A_0\|_2=\|A_1\|_2=a$ and $\|B_0\|_2=hb$, $\|B_1\|_2=h'b$ for some $b\ge0$ and positive $h,h'$. For selected cell $(i,0)$ the weights are $h=\sqrt{p_0/q_{i'}}$ and $h'=\sqrt{p_1/q_i}$. Their real pairings satisfy
+$$
+\Re\langle A_0,B_0\rangle=hR,\qquad
+\Re\langle A_1,B_1\rangle=h'R,\qquad |R|\le ab.
+$$
+Put $Z=X_{01}$ and $W=Y_{01}$. In $(00,11)$ the blocks are $(-s Z^*,sZ)$ and $(-hsW,h'sW^*)$. Both real pairings after dividing by the respective weight equal $s^2\Re\operatorname{Tr}(ZW)$. In $(10,01)$ the blocks are $(cZ^*,cZ)$ and $(-hcW^*,-h'cW)$, giving $-c^2\Re\operatorname{Tr}(ZW^*)$. These formulas retain the complex phases of the physical roots.
+

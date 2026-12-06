@@ -1,0 +1,8 @@
+**Proposition 737.1 (Physical attainment of the paired bound at collapse).** Supported partial-trace pairs approach the factor $3/2$ in Lemma 735.2 while their actual ordinary Petz score tends to zero.
+
+Use the subspace and roots of §734 with $p=t^4/(1+t^4)$, $q=t^2/(1+t^2)$ and $s_B=4pq_0$ in the reference root. For $0<t\le1/4$ one has $4p<q$, so the root is positive definite on the stated span and its partial trace is the retained reference. In the minus pair the selected column has $h=\sqrt{p_0/q_0}$ and the other has $h'=\sqrt{p/q}$. Thus $hb=2a$ for $a=\sqrt{p_0p}$ and $b=\sqrt{s_B}$. The negative reference off-diagonal gives $R=ab$. As $t\downarrow0$, $h'/h=t$ and $z_-=k(2\log(1/t))\to0$. The quotient tends to $(1+2)^2/(2+4)=3/2$. Since $\eta_-\to0$, the centered quotient also has this limit.
+
+The off-diagonal entry of $\log(Y^2)$ is negative. The diagonal Jensen bound of §734 yields $\Delta\ge H_{\rm bin}(p)\ge p\log(1/p)$. The second diagonal of the actual return is at most $p+s_Bp_0/q_0\le5p$. Compare each state to $|00\rangle\langle00|$ to get $e\le2(1+\sqrt5)\sqrt p$. The asserted limit follows. $\square$
+
+The supported integral and the earlier uniform coefficient are available in the main repository's PetzSupportedLinearRank and PetzRetainedQubitPairing. An independent GPT Pro audit verified the mixed-basis pairing and the passage from the column estimate to a uniform improvement. The sharper centering bound above gives the displayed rational decrement. The general coefficient-six question remains open.
+
