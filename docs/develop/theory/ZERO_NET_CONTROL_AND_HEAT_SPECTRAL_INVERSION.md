@@ -3228,3 +3228,280 @@ For $M=256$, $\gamma=1$, $q=1/256$, $H=1$ and $\epsilon_0=\epsilon_1=\rho=0.05$,
 The ordinary proof covers both mass boundary cases and every allowed fixed graph parameter, with all native positivity constraints retained. The remaining finite-horizon boundary-window questions stated above, and formal statistical verification, remain open within this contribution.
 
 ## 追加锚（本行以下为增补区）
+
+## 41. Uniform positive weighted Hodge spectrum from the physical spanning walk
+
+Use the actual weighted graph incidence and positive port networks
+of ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md §22 at Theory
+af0f748319efb0e7acfca23c447b906b0bf96233, particularly Theorems
+22.1,22.7. We work first with arbitrary finite weighted graph
+complexes having only vertices and edges. Grounds are reservoir
+terms in the thermal stiffness and are removed when taking the
+ordinary cochain Hodge operator, as in §22.
+
+Let $G$ be a finite undirected graph, with $n\ge1$ vertices,
+positive capacity $m_v$ at each vertex and positive conductance
+$c_e$ at each present edge. Allow disconnected graphs, parallel
+edges and loops with the usual zero incidence column for a loop.
+Let $B$ be any oriented incidence matrix, $M=\operatorname{diag}(m_v)$
+and $C=\operatorname{diag}(c_e)$. The actual normalized weighted
+incidence and two Hodge matrices are
+
+$$
+D=M^{-1/2}BC^{1/2},\qquad
+\Delta_0=DD^T,\quad \Delta_1=D^TD .
+$$
+
+Their positive eigenvalues, with multiplicity, coincide, since
+$D$ and $D^T$ transport their positive eigenspaces inversely up
+to the eigenvalue. Their kernels have dimensions $b_0$ and $b_1$
+by the graph chain complex. All claims below retain this physical
+capacity and conductance convention.
+
+**Theorem 41.1 (Uniform positive spectral counting).** Suppose
+for fixed constants $m_*>0,c_*>0$ every vertex mass is at most
+$m_*$ and every present non-loop edge conductance is at least
+$c_*$. There is an absolute constant in each of the following
+bounds independent of graph size, connectivity, degrees, and
+the upper conductances:
+
+$$
+\frac1n\#\{0<\lambda_j(\Delta_0)\le\epsilon\}
+\le \sqrt{\frac{2m_*\epsilon}{c_*}},
+$$
+
+and
+
+$$
+0\le\frac{\operatorname{Tr}e^{-t\Delta_0}-b_0}{n}
+=\frac{\operatorname{Tr}e^{-t\Delta_1}-b_1}{n}
+\le \sqrt{\frac{\pi m_*}{2c_* t}}
+\qquad (t>0).
+$$
+
+The common positive trace is understood with zero value for
+an isolated vertex component.
+
+Proof. Deal first with a connected component of $N\ge2$
+vertices. Choose a spanning tree ignoring loops, and perform
+a depth-first closed tree walk, traversing each tree edge
+once in each direction. Its sequence has $2N-1$ vertices
+with repetitions, and contains every physical vertex. Set
+$L=2N-1$ and let $P_L$ be the ordinary unit-weight path on
+these $L$ positions.
+
+For a real function $x$ on the physical component, lift it
+to the path function $\widetilde x$ by copying its value at
+each position of the tree walk. This is an injective linear
+map. Its physical edge energy and norms obey
+
+$$
+\begin{aligned}
+\sum_{a=1}^{L-1}|\widetilde x_{a+1}-\widetilde x_a|^2
+&=2\sum_{e\in{\rm tree}}|x_{e^+}-x_{e^-}|^2\\
+&\le \frac2{c_*}\sum_{e\in G}c_e|x_{e^+}-x_{e^-}|^2,\\
+\|\widetilde x\|_2^2
+&\ge\sum_v|x_v|^2\ge m_*^{-1}\sum_vm_v|x_v|^2 .
+\end{aligned}
+$$
+
+The normalized physical Laplacian eigenvalue Rayleigh
+quotient is the ratio of the last weighted edge energy and
+mass norm in the $x$ variables (set $y=M^{1/2}x$).
+For each $1\le k\le N$, lift the span of the first $k$
+physical eigenvectors in these variables. Its dimension
+remains $k$, so the path min-max formula and the preceding
+bounds give
+
+$$
+\lambda_k(\Delta_0|_{\rm comp})
+\ge \frac{c_*}{2m_*}\lambda_k(P_L).
+$$
+
+The path's ordered eigenvalues are
+$\lambda_k(P_L)=4\sin^2(\pi(k-1)/(2L))$.
+For example this follows by substituting its first
+$L$ discrete cosine vectors
+$v_j=\cos(\pi(k-1)(j-1/2)/L)$ into the path difference
+matrix with the endpoint degrees equal to one; the
+cosine vectors are mutually orthogonal and exhaust the
+$L$ eigenvectors. The chord bound for sine on $[0,\pi/2]$
+gives
+$\lambda_k(P_L)\ge 4(k-1)^2/L^2\ge (k-1)^2/N^2$.
+Consequently for every positive physical eigenvalue,
+with $j=k-1$,
+
+$$
+\lambda_{j+1}(\Delta_0|_{\rm comp})
+ \ge \frac{c_*}{2m_*}\frac{j^2}{N^2},\qquad
+ 1\le j\le N-1.
+$$
+
+The number of these at most $\epsilon$ is at most
+$N\sqrt{2m_*\epsilon/c_*}$. Sum over connected components,
+including the empty positive spectrum of isolated vertices,
+to get the first bound without an additive kernel term.
+For the heat trace, put $a=c_*/(2m_*)$ and use
+
+$$
+\sum_{j=1}^{N-1}e^{-ta j^2/N^2}
+\le\int_0^\infty e^{-ta x^2/N^2}\,dx
+=\frac{N\sqrt\pi}{2\sqrt{at}} .
+$$
+
+Summing over components and dividing by $n$ proves the
+second bound, including the exact equality of the two
+positive heat traces.
+
+## 42. Uniform heat exchange and the sharp path power
+
+**Theorem 42.1.** On any
+sequence of such physical graphs with common constants
+$c_*,m_*$, the per-vertex Hodge heat traces approach the
+per-vertex Betti numbers uniformly in graph size with
+error $O(t^{-1/2})$. For example, if along any volume sequence
+$b_i/n\to\beta_i$ and the normalized heat traces have a limit
+at each $t>0$, the two iterated limits agree and equal
+$\beta_i$. With these Betti-density limits, along every joint sequence
+$t_n\to\infty$ the normalized heat traces tend to the same limit. The result
+also applies to the per-vertex degree zero minus degree one
+heat supertrace, which is already exactly
+$(b_0-b_1)/n$ at every $t$.
+
+The $t^{-1/2}$ power in the separate positive trace estimate
+cannot be improved uniformly. Use the real path graph on
+$N$ vertices with unit masses and unit conductances. For
+$t\ge1$ and $N\ge 4\pi\sqrt t$, the first
+$\lfloor N/(2\pi\sqrt t)\rfloor$ positive path eigenvalues
+satisfy $t\lambda_{j+1}\le1/4$, since $\sin x\le x$ gives
+$\lambda_{j+1}\le\pi^2j^2/N^2$. Thus the positive trace per
+vertex is at least $e^{-1/4}/(4\pi\sqrt t)$. Degree one
+has exactly that same positive trace. This is a real
+bounded-degree, unit-capacity family.
+
+The first statement follows by direct application of the
+uniform bound and the assumed Betti density limit. If the heat-trace limit exists at arbitrarily large fixed times
+without initially assuming a Betti limit, the same uniform
+estimate makes
+the Betti densities a Cauchy sequence: choose large $t$
+then compare the fixed-$t$ heat traces. This also proves
+existence of the common Betti limit whenever the normalized heat traces converge at arbitrarily
+large fixed values of $t$. To handle degree one, use its positive-trace equality
+as above. All assertions about heat traces are normalized
+per vertex, as in the physical hidden-triple family of §22.7.
+
+## 43. Port-invisible weak conductances and exact joint heat crossover
+
+**Theorem 43.1.** There are two sequences of
+connected physical weighted graphs, each on $4n$ vertices
+of maximal degree five, all masses one, equal first Betti
+numbers, same vertex and edge sets at each $n$, and identical
+complete port heat and resolvent at every time and parameter.
+The grounded thermal gap is at least one in both. Their
+unnormalized degree-one Hodge trace differences divided by
+$4n$ have noncommuting iterated long-time and volume limits.
+
+Construction. For each $n\ge1$, use a trunk path on $n$
+labelled ports with unit edge conductances. At each port
+attach a triple of hidden vertices, connected to that port
+by three identical positive conductances
+$a_n=1/n$ (or any $a_n>0$ tending to zero). Internally the
+three hidden vertices form a weighted path with two edges
+of weight $b_n$. In model $G_n^{(1)}$ set $b_n=1$ and in
+model $G_n^{(2)}$ set $b_n=a_n$. These are two physical
+graphs with precisely the same support and external
+conductances, so their edge and Betti counts agree.
+The maximum degree is at most five.
+
+Add unit reservoir ground at every vertex for the thermal
+experiment, giving stiffness $I+L_G$ and gap at least one.
+For Hodge traces remove the grounds as in §22. On each
+hidden triple its orthogonal zero-sum space $W_j$ reduces
+the Laplacian and has eigenvalues $a_n+b_n$ and
+$a_n+3b_n$, since the physical unit three-vertex path has
+positive eigenvalues one and three. The complementary
+visible space consists of all port coordinates and the
+constant coordinate in each triple. It reduces the
+Laplacian with a restriction common to both models,
+independent of the internal hidden edge weight. This is
+checked directly from the equal port links: their row on
+each triple is constant and the internal path Laplacian
+kills its constant vector. The complete thermal port
+heat and resolvent blocks therefore agree for the actual
+grounded experiment at all $t\ge0$ and resolvent parameters,
+including the static response.
+
+The common vertex and edge sets give identical $b_0,b_1$.
+The degree-zero positive visible restrictions coincide.
+The equality of positive spectra between $\Delta_0$ and
+$\Delta_1$ in each graph therefore gives EXACTLY
+
+$$
+\begin{aligned}
+\mathcal H_n(t)
+&=\frac{\operatorname{Tr}e^{-t\Delta_1(G_n^{(2)})}
+       -\operatorname{Tr}e^{-t\Delta_1(G_n^{(1)})}}{4n}\\
+&=\frac14\left[
+e^{-2ta_n}+e^{-4ta_n}
+-e^{-t(a_n+1)}-e^{-t(a_n+3)}\right].
+\end{aligned}
+$$
+
+For every finite $n$, $\lim_{t\to\infty}\mathcal H_n(t)=0$.
+For every fixed $t>0$, the volume limit is
+$(2-e^{-t}-e^{-3t})/4$, whose long-time limit is $1/2$.
+Hence the iterated limits differ. Along joint scales
+$t_n\to\infty$ and $t_na_n\to u\in[0,\infty]$, the exact
+same physical family has limit
+
+$$
+\lim_n\mathcal H_n(t_n)=\tfrac14(e^{-2u}+e^{-4u}),
+$$
+
+with zero at $u=\infty$. This follows from the four displayed
+terms and $a_n\to0$. Thus the invisible positive spectral mass
+has a complete joint crossover. Every finite graph has
+unchanged homology and all present conductances are positive.
+The conductance floor hypothesis of Theorem 41.1 fails, while
+the grounded thermal gap and common port experiment persist.
+The full degree-zero minus degree-one supertrace of each
+graph itself remains exactly its Euler characteristic.
+The noncommuting statement concerns the separate degree-one
+heat trace and difference across models, not a changing
+finite graph supertrace.
+
+This extends the isospectral Betti separation in §22.7 in a
+different direction: identical complete port data, identical
+homology, and positive hidden spectra escaping to zero in
+a physical joint scale. The uniform low-spectrum theorem is
+independent of port visibility and quantitatively controls
+when such an exchange can be justified.
+
+## 44. Proof provenance and exact physical replay
+
+The physical hidden-triple and weighted incidence antecedents are
+the previously published Theorems 22.1–22.7. The new author proof
+is ../hodge/proof.txt, SHA256 f3ca323bd8724d8a568cfaa0872220cc7f8d66039cdabb3bf1bc55c879255ce6,
+with the prior Theory fixed at af0f748319efb0e7acfca23c447b906b0bf96233
+and main at 7f65599f032474631ce2be7d0be76cbc9612afd3.
+The independent Pro audit, broker task 24a5b772-b4e0-49d6-bfce-72292a2b7198,
+returned observed gpt_6_pro, effort pro and terminal stop.
+It verified the spanning-walk minmax direction, exact constants,
+sharpness, physical Hodge normalization, the two hidden spectra,
+port matrix equality and all joint crossover formulas. It requested
+explicit Betti-density convergence in the joint-limit assertion
+and arbitrarily large fixed-time convergence in the converse
+Cauchy argument. Section 42 includes these qualifications.
+The original reviewed proof SHA256 is 36175d678002d3828805d9ba31a50a67b6953bc59f5b3d3435f1a3fa71606f74.
+
+The exact native check ../hodge/check.py, SHA256 9849f303f7ad10389db28ce3f58421aef07dc7d5850f7ba2236407d91cb0e650,
+builds literal weighted incidences at sizes 4,8,12,16, verifies
+their ranks and equal Betti counts, common port matrix powers
+through order six and exact resolvents at three parameters.
+It checks both hidden eigenvectors on every triple and exact
+weak-cut component counts. These finite arithmetic checks
+corroborate the explicit physical example, and the analytic
+proofs establish the uniform bounds and all asymptotics.
+Formalization and frozen declarations remain queued.
+
+## 追加锚（本行以下为增补区）

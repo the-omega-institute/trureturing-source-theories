@@ -1,0 +1,29 @@
+## 41. Uniform positive weighted Hodge spectrum from the physical spanning walk
+
+Use the actual weighted graph incidence and positive port networks
+of ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md §22 at Theory
+af0f748319efb0e7acfca23c447b906b0bf96233, particularly Theorems
+22.1,22.7. We work first with arbitrary finite weighted graph
+complexes having only vertices and edges. Grounds are reservoir
+terms in the thermal stiffness and are removed when taking the
+ordinary cochain Hodge operator, as in §22.
+
+Let $G$ be a finite undirected graph, with $n\ge1$ vertices,
+positive capacity $m_v$ at each vertex and positive conductance
+$c_e$ at each present edge. Allow disconnected graphs, parallel
+edges and loops with the usual zero incidence column for a loop.
+Let $B$ be any oriented incidence matrix, $M=\operatorname{diag}(m_v)$
+and $C=\operatorname{diag}(c_e)$. The actual normalized weighted
+incidence and two Hodge matrices are
+
+$$
+D=M^{-1/2}BC^{1/2},\qquad
+\Delta_0=DD^T,\quad \Delta_1=D^TD .
+$$
+
+Their positive eigenvalues, with multiplicity, coincide, since
+$D$ and $D^T$ transport their positive eigenspaces inversely up
+to the eigenvalue. Their kernels have dimensions $b_0$ and $b_1$
+by the graph chain complex. All claims below retain this physical
+capacity and conductance convention.
+

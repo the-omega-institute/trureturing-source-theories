@@ -1,0 +1,27 @@
+## 44. Proof provenance and exact physical replay
+
+The physical hidden-triple and weighted incidence antecedents are
+the previously published Theorems 22.1–22.7. The new author proof
+is ../hodge/proof.txt, SHA256 f3ca323bd8724d8a568cfaa0872220cc7f8d66039cdabb3bf1bc55c879255ce6,
+with the prior Theory fixed at af0f748319efb0e7acfca23c447b906b0bf96233
+and main at 7f65599f032474631ce2be7d0be76cbc9612afd3.
+The independent Pro audit, broker task 24a5b772-b4e0-49d6-bfce-72292a2b7198,
+returned observed gpt_6_pro, effort pro and terminal stop.
+It verified the spanning-walk minmax direction, exact constants,
+sharpness, physical Hodge normalization, the two hidden spectra,
+port matrix equality and all joint crossover formulas. It requested
+explicit Betti-density convergence in the joint-limit assertion
+and arbitrarily large fixed-time convergence in the converse
+Cauchy argument. Section 42 includes these qualifications.
+The original reviewed proof SHA256 is 36175d678002d3828805d9ba31a50a67b6953bc59f5b3d3435f1a3fa71606f74.
+
+The exact native check ../hodge/check.py, SHA256 9849f303f7ad10389db28ce3f58421aef07dc7d5850f7ba2236407d91cb0e650,
+builds literal weighted incidences at sizes 4,8,12,16, verifies
+their ranks and equal Betti counts, common port matrix powers
+through order six and exact resolvents at three parameters.
+It checks both hidden eigenvectors on every triple and exact
+weak-cut component counts. These finite arithmetic checks
+corroborate the explicit physical example, and the analytic
+proofs establish the uniform bounds and all asymptotics.
+Formalization and frozen declarations remain queued.
+

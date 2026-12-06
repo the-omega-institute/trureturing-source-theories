@@ -1,0 +1,95 @@
+**Theorem 41.1 (Uniform positive spectral counting).** Suppose
+for fixed constants $m_*>0,c_*>0$ every vertex mass is at most
+$m_*$ and every present non-loop edge conductance is at least
+$c_*$. There is an absolute constant in each of the following
+bounds independent of graph size, connectivity, degrees, and
+the upper conductances:
+
+$$
+\frac1n\#\{0<\lambda_j(\Delta_0)\le\epsilon\}
+\le \sqrt{\frac{2m_*\epsilon}{c_*}},
+$$
+
+and
+
+$$
+0\le\frac{\operatorname{Tr}e^{-t\Delta_0}-b_0}{n}
+=\frac{\operatorname{Tr}e^{-t\Delta_1}-b_1}{n}
+\le \sqrt{\frac{\pi m_*}{2c_* t}}
+\qquad (t>0).
+$$
+
+The common positive trace is understood with zero value for
+an isolated vertex component.
+
+Proof. Deal first with a connected component of $N\ge2$
+vertices. Choose a spanning tree ignoring loops, and perform
+a depth-first closed tree walk, traversing each tree edge
+once in each direction. Its sequence has $2N-1$ vertices
+with repetitions, and contains every physical vertex. Set
+$L=2N-1$ and let $P_L$ be the ordinary unit-weight path on
+these $L$ positions.
+
+For a real function $x$ on the physical component, lift it
+to the path function $\widetilde x$ by copying its value at
+each position of the tree walk. This is an injective linear
+map. Its physical edge energy and norms obey
+
+$$
+\begin{aligned}
+\sum_{a=1}^{L-1}|\widetilde x_{a+1}-\widetilde x_a|^2
+&=2\sum_{e\in{\rm tree}}|x_{e^+}-x_{e^-}|^2\\
+&\le \frac2{c_*}\sum_{e\in G}c_e|x_{e^+}-x_{e^-}|^2,\\
+\|\widetilde x\|_2^2
+&\ge\sum_v|x_v|^2\ge m_*^{-1}\sum_vm_v|x_v|^2 .
+\end{aligned}
+$$
+
+The normalized physical Laplacian eigenvalue Rayleigh
+quotient is the ratio of the last weighted edge energy and
+mass norm in the $x$ variables (set $y=M^{1/2}x$).
+For each $1\le k\le N$, lift the span of the first $k$
+physical eigenvectors in these variables. Its dimension
+remains $k$, so the path min-max formula and the preceding
+bounds give
+
+$$
+\lambda_k(\Delta_0|_{\rm comp})
+\ge \frac{c_*}{2m_*}\lambda_k(P_L).
+$$
+
+The path's ordered eigenvalues are
+$\lambda_k(P_L)=4\sin^2(\pi(k-1)/(2L))$.
+For example this follows by substituting its first
+$L$ discrete cosine vectors
+$v_j=\cos(\pi(k-1)(j-1/2)/L)$ into the path difference
+matrix with the endpoint degrees equal to one; the
+cosine vectors are mutually orthogonal and exhaust the
+$L$ eigenvectors. The chord bound for sine on $[0,\pi/2]$
+gives
+$\lambda_k(P_L)\ge 4(k-1)^2/L^2\ge (k-1)^2/N^2$.
+Consequently for every positive physical eigenvalue,
+with $j=k-1$,
+
+$$
+\lambda_{j+1}(\Delta_0|_{\rm comp})
+ \ge \frac{c_*}{2m_*}\frac{j^2}{N^2},\qquad
+ 1\le j\le N-1.
+$$
+
+The number of these at most $\epsilon$ is at most
+$N\sqrt{2m_*\epsilon/c_*}$. Sum over connected components,
+including the empty positive spectrum of isolated vertices,
+to get the first bound without an additive kernel term.
+For the heat trace, put $a=c_*/(2m_*)$ and use
+
+$$
+\sum_{j=1}^{N-1}e^{-ta j^2/N^2}
+\le\int_0^\infty e^{-ta x^2/N^2}\,dx
+=\frac{N\sqrt\pi}{2\sqrt{at}} .
+$$
+
+Summing over components and dividing by $n$ proves the
+second bound, including the exact equality of the two
+positive heat traces.
+

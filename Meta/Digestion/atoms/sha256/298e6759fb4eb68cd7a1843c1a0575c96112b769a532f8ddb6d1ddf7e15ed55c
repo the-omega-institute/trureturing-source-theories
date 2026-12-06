@@ -1,0 +1,37 @@
+## 42. Uniform heat exchange and the sharp path power
+
+**Theorem 42.1.** On any
+sequence of such physical graphs with common constants
+$c_*,m_*$, the per-vertex Hodge heat traces approach the
+per-vertex Betti numbers uniformly in graph size with
+error $O(t^{-1/2})$. For example, if along any volume sequence
+$b_i/n\to\beta_i$ and the normalized heat traces have a limit
+at each $t>0$, the two iterated limits agree and equal
+$\beta_i$. With these Betti-density limits, along every joint sequence
+$t_n\to\infty$ the normalized heat traces tend to the same limit. The result
+also applies to the per-vertex degree zero minus degree one
+heat supertrace, which is already exactly
+$(b_0-b_1)/n$ at every $t$.
+
+The $t^{-1/2}$ power in the separate positive trace estimate
+cannot be improved uniformly. Use the real path graph on
+$N$ vertices with unit masses and unit conductances. For
+$t\ge1$ and $N\ge 4\pi\sqrt t$, the first
+$\lfloor N/(2\pi\sqrt t)\rfloor$ positive path eigenvalues
+satisfy $t\lambda_{j+1}\le1/4$, since $\sin x\le x$ gives
+$\lambda_{j+1}\le\pi^2j^2/N^2$. Thus the positive trace per
+vertex is at least $e^{-1/4}/(4\pi\sqrt t)$. Degree one
+has exactly that same positive trace. This is a real
+bounded-degree, unit-capacity family.
+
+The first statement follows by direct application of the
+uniform bound and the assumed Betti density limit. If the heat-trace limit exists at arbitrarily large fixed times
+without initially assuming a Betti limit, the same uniform
+estimate makes
+the Betti densities a Cauchy sequence: choose large $t$
+then compare the fixed-$t$ heat traces. This also proves
+existence of the common Betti limit whenever the normalized heat traces converge at arbitrarily
+large fixed values of $t$. To handle degree one, use its positive-trace equality
+as above. All assertions about heat traces are normalized
+per vertex, as in the physical hidden-triple family of §22.7.
+
