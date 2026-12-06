@@ -1,0 +1,48 @@
+**Theorem 689.2 (Unrestricted source coherence).** Under (688.1)–(688.3),
+as $\Delta\to0$,
+$$
+ \|\rho-\mathcal R(P)\|_1^2
+ \le\bigl(4A+O_P(\eta+\sqrt\Delta)\bigr)\Delta.
+ \tag{689.6}
+$$
+The estimate is uniform in block count, dimensions, masses and the
+global environmental floor. If $L\ge r^2/2$, its leading coefficient
+$4A=2+4q+4L$ is the sharp coefficient of VIII. For $L<r^2/2$ this
+is the padded coefficient $2+4q+2r^2$, with no sharpness assertion.
+
+Proof. Use one Hermitian contraction $H$ throughout. We have
+$\operatorname{Tr}\rho_0G=0$, $\|G\|\le2$, and
+$\operatorname{Tr}H(\rho-\rho_0)=\operatorname{Tr}\rho G$.
+The Gibbs variational inequality, Golden–Thompson, and
+$e^u\le1+u+u^2e^{|u|}/2$ give, for $s>0$,
+$$
+ \begin{aligned}
+ s\operatorname{Tr}\rho G
+ &\le\Delta_{\rm off}+\log\operatorname{Tr}e^{\log\rho_0+sG}\\
+ &\le\Delta_{\rm off}+\log\operatorname{Tr}\rho_0e^{sG}\\
+ &\le\Delta_{\rm off}+\tfrac12s^2e^{2s}
+                           \operatorname{Tr}\rho_0G^2\\
+ &\le\Delta_{\rm off}+s^2e^{2s}(1+C_P'\varepsilon)W_\perp.
+ \tag{689.7}
+ \end{aligned}
+$$
+Young's inequality bounds the main term in (689.2) by
+$\Delta_0/s+s(1+C_P'\eta)^2W_0$. Because
+$\rho_0-\widehat\rho$ is block diagonal, the total pairing is at most
+$$
+ \frac\Delta s+sA\max\{(1+C_P'\eta)^2,
+                   (1+C_P'\varepsilon)e^{2s}\}
+                   +C_P'\eta\sqrt\Delta.
+ \tag{689.8}
+$$
+For $\Delta>0$ choose $s=\sqrt{\Delta/A}$ and optimize over $H$.
+The result is $\|\rho-\widehat\rho\|_1
+\le[2\sqrt A+O_P(\eta+\sqrt\Delta)]\sqrt\Delta$, proving (689.6).
+If $\Delta=0$, (688.5) forces $\rho=\rho_0$. Equation (689.5) and the
+exact return at zero perturbation give $\rho_0=\widehat\rho$. For
+$L\ge r^2/2$, use the sharp tracial fixtures in VIII §686 with one
+two-dimensional environmental block. Their physical perturbations have
+size $O(t)$ after recentering at the actual $F(t)$ as in (688.2). Taking
+$\tau=t^6$ gives $\eta\to0$, positive loss tending to zero, and
+$\|\rho-\widehat\rho\|_1^2/\Delta\to C_P$. ∎
+

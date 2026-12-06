@@ -1,0 +1,22 @@
+**Lemma 688.1 (Physical pinching identity).** Define
+$$
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q_\tau),\quad
+ \Delta_0=D(\rho_0\Vert\sigma)-D(P\Vert Q_\tau),\quad
+ \Delta_{\rm off}=D(\rho\Vert\rho_0).
+$$
+Then $T\rho_0=P$ and, exactly,
+$$
+ \Delta=\Delta_0+\Delta_{\rm off},\qquad
+ D(\rho\Vert\widehat\rho)=
+ \Delta_{\rm off}+D(\rho_0\Vert\widehat\rho).
+ \tag{688.5}
+$$
+Proof. Environmental off-block entries have zero partial trace, so
+$T\mathcal E=T$. The map $\mathcal E$ is self-adjoint for trace pairing,
+and $\log\sigma$, $\log\rho_0$, $\log\widehat\rho$ belong to its range.
+Consequently their traces against $\rho-\rho_0$ vanish. Expanding the
+relative entropies proves both identities. The convention $0\log0=0$
+allows a singular $\rho$; the three comparison matrices are faithful.
+Both terms in the first identity are nonnegative, by data processing
+and positivity of relative entropy, respectively. ∎
+

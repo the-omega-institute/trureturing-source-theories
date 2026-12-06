@@ -1,0 +1,58 @@
+## 688. Physical data and exact block pinching
+
+Let $B=\mathbb C^2$, $E=\bigoplus_jE_j$, and $T=\operatorname{Tr}_E$.
+Fix $P=\left(\begin{smallmatrix}p&h\\h&q\end{smallmatrix}\right)>0$,
+$p+q=1$, $h>0$, and $Q_\tau=\operatorname{diag}(1-\tau,\tau)$,
+$0<\tau\le1/4$. The faithful reference is
+$$
+ \sigma=(Q_\tau^{1/2}\otimes I)
+ \begin{pmatrix}B_0&C\\C^*&F\end{pmatrix}
+ (Q_\tau^{1/2}\otimes I),\qquad
+ \operatorname{Tr}B_0=\operatorname{Tr}F=1,\quad\operatorname{Tr}C=0.
+ \tag{688.1}
+$$
+Only the reference coefficients $B_0,C,F$ must be block diagonal on
+$\bigoplus_jE_j$. Let $\Pi_j$ be the environmental block projections and
+$\mathcal E(Y)=\sum_j(I\otimes\Pi_j)Y(I\otimes\Pi_j)$.
+The source is any density $\rho$ with exact retained state $T\rho=P$.
+Put $\rho_0=\mathcal E(\rho)$. The off-block source entries may take
+any values compatible with this marginal and positivity.
+
+Here are precisely the local hypotheses inherited from VIII. Set
+$$
+ \begin{gathered}
+ n_j=\dim E_j,\quad s_j=\operatorname{Tr}F_j>0,\quad
+ A_j=n_jF_j/s_j,\quad\operatorname{tr}_j=n_j^{-1}\operatorname{Tr}_{E_j},\\
+ X_j=n_j(\rho_0)_j/s_j-P\otimes A_j,\quad
+ U_j=n_j((B_0)_j-F_j)/s_j,\quad W_j=n_jC_j/s_j,\\
+ \lambda_{\max}(A_j)/\lambda_{\min}(A_j)\le3,\qquad
+ \varepsilon=\max_j(\|X_j\|+\|U_j\|+\|W_j\|),\\
+ \delta_\tau=\sqrt\tau(1+|\log\tau|),\qquad
+ \eta=\varepsilon+\delta_\tau.
+ \tag{688.2}
+ \end{gathered}
+$$
+All displayed operator norms are ordinary operator norms. The trace
+$\operatorname{tr}_j$ on joint matrices includes the unnormalized retained
+trace. The parameter $\eta$ is sufficiently small depending only on $P$.
+Thus $I/3\le A_j\le3I$, $\sum_js_j=1$, and $\rho_0>0$.
+The block masses may vanish along sequences of experiments. The following
+global identities
+$$
+ \sum_js_j(\operatorname{id}\otimes\operatorname{tr}_j)X_j=0,
+ \qquad\sum_js_j\operatorname{tr}_jU_j=
+ \sum_js_j\operatorname{tr}_jW_j=0
+ \tag{688.3}
+$$
+give the affine cancellations below.
+
+The actual ordinary Petz channel and return are
+$$
+ \mathcal R(A)=\sigma^{1/2}
+ (Q_\tau^{-1/2}AQ_\tau^{-1/2}\otimes I)\sigma^{1/2},
+ \qquad\widehat\rho=\mathcal R(P).
+ \tag{688.4}
+$$
+This is CPTP because $T\sigma=Q_\tau$. In particular $\widehat\rho>0$
+and $\mathcal E(\widehat\rho)=\widehat\rho$.
+

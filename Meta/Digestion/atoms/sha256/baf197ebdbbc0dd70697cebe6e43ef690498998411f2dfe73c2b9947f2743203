@@ -1,0 +1,15 @@
+## 689. A shared potential and the sharp local coefficient
+
+Put
+$$
+ \begin{gathered}
+ r^2=(p-q)^2+4h^2,\quad L=h^2/q,\quad
+ \epsilon_P=\max(0,r^2/2-L),\quad w_P=Pe_1,\\
+ X_P=P/2+w_Pw_P^*/q+(\epsilon_P/2)I_2,\quad
+ M=X_P\otimes F,\quad A=\operatorname{Tr}M
+ =\tfrac12+q+L+\epsilon_P.
+ \tag{689.1}
+ \end{gathered}
+$$
+The padding $\epsilon_P$ is distinct from the perturbation $\varepsilon$.
+

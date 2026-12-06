@@ -1,0 +1,14 @@
+**Permanent source contract.** The atomizer is `generic-v1`. This
+> manuscript is a reference input containing ordinary mathematical
+> proofs and finite exact arithmetic. Formalization and freezing are
+> recorded in the main repository. Once published, its existing text
+> and numbering remain fixed; additions and corrections follow the
+> final append anchor in new numbered sections.
+
+This volume begins at §688 and uses the blockwise perturbation analysis and
+common-decoder estimate of Continuation VIII at Theory revision
+`9d9fd3af08229436e7dd1f978dc4870832b8a458`. The extension allows arbitrary
+source coherence between reference blocks. Natural logarithms are used
+throughout. The local score uses full trace norm and statistical errors use
+$d(a,b)=\frac12\|a-b\|_1$. [Continuation VIII, §§676–687](https://github.com/the-omega-institute/trureturing-source-theories/blob/9d9fd3af08229436e7dd1f978dc4870832b8a458/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VIII.md#682-uniform-finite-displacement-ordinary-petz-theorem)
+

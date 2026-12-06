@@ -1,0 +1,38 @@
+**Theorem 691.1 (Exact optimal common reverse radius).** Take two
+one-dimensional environmental blocks, $F=I_2/2$,
+$\sigma=Q_\tau\otimes F$,
+$P=\left(\begin{smallmatrix}1/2&1/4\\1/4&1/2\end{smallmatrix}\right)$,
+and, with $X$ the environmental Pauli matrix,
+$$
+ \rho_\pm=P\otimes(I_2\pm tX)/2,\quad0<t<1,\qquad
+ k(t)=\frac{(1+t)\log(1+t)+(1-t)\log(1-t)}2.
+ \tag{691.1}
+$$
+These are faithful physical states with $T\rho_\pm=P$,
+$\mathcal E(\rho_\pm)=P\otimes F$, $\varepsilon=0$, and
+$\Delta_\pm=k(t)=t^2/2+O(t^4)$. For every $N\ge1$, the unrestricted
+common reverse error is exactly
+$$
+ \begin{aligned}
+ \delta_N(t)&=\inf_{\mathcal D\ {\rm CPTP}}\max_{\pm}
+       d(\rho_\pm^{\otimes N},\mathcal D(P^{\otimes N}))\\
+ &=\tfrac12d(\rho_+^{\otimes N},\rho_-^{\otimes N})\\
+ &=\mathbb P_t(S_N>0)+\tfrac12\mathbb P_t(S_N=0)-\tfrac12,
+ \tag{691.2}
+ \end{aligned}
+$$
+where $S_N$ is the sum of independent signs with
+$\mathbb P_t(Y=1)=(1+t)/2$.
+
+Proof. The product-reference entropy identity proves the loss formula;
+pinching deletes the environmental off-diagonal entries exactly. Every reverse
+channel receives the identical input on both labels, so the triangle
+inequality gives the lower bound in (691.2). The channel preparing
+$\frac12(\rho_+^{\otimes N}+\rho_-^{\otimes N})$ attains it. Diagonalizing
+the environmental $X$ leaves two Bernoulli sign laws with the same
+retained tensor factor. Their likelihood ratio is
+$((1+t)/(1-t))^{S_N}$; majority with a fair tie is the optimal
+uniform-prior test. Its gain over chance is half their total variation,
+which is exactly (691.2). The actual ordinary Petz channel is
+$\mathcal R(A)=A\otimes F$. ∎
+
