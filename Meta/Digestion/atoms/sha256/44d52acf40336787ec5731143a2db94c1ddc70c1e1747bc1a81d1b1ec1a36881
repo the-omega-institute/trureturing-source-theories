@@ -1,0 +1,16 @@
+### 39.2. Exact physical reach and strictness beyond it
+
+Each problem (39.3) is a finite LP with fifteen variables before its six equalities: two complete seven-dimensional native parameters and the scalar $a$. Six-jet equality is equality of entire signals. Its physical endpoint set is compact, and zero lies in the interior of each six-dimensional signal image, even at fixed mass, by the zero-mass right inverse and the common relative-interior parameter (38.4). Thus $0<a_{\max}(T)<\infty$, and the maximum is attained.
+
+For $0\le2\delta\le a_{\max}$, take a maximizing component and mix both of its endpoints toward (38.4) by the common ratio $2\delta/a_{\max}$ on their original deviations. Their signal contrast becomes exactly $2\delta\widehat r_T$. The endpoints retain all native inequalities. Assign errors $-\delta\widehat r_T$ and $+\delta\widehat r_T$. These entire records agree, and their half-target gap is
+
+$$
+\delta\mathcal L(\widehat r_T)=\delta\|\nu_T\|_{\rm TV}.
+$$
+
+The pair, labels and analytic errors are fixed before the private seed. This lower bound applies to every policy and matches the six-age estimator, proving (39.5).
+
+If $\delta>\delta_{\rm phys}$, the physical signal $2\delta\widehat r_T$ does not exist. Apply (39.11) using only the six contacts to the compact set of physical compatible chords there. Every such chord has target at most $2\delta\|\nu_T\|_{\rm TV}$; equality would force that nonexistent signal. The compact maximum is strictly smaller. Its finite-data compatible midpoint proves (39.6). This establishes the strict inequality using an actual finite design.
+
+If $0<\delta<\delta_{\rm phys}$, the contracted endpoints used above are strictly interior in all nonconstant native inequalities. Their chord therefore has an open signal neighborhood. Suppose a finite design attains the value in (39.5). At $2\delta\widehat r_T$, its only active sample slabs are contacts of this alternant. Finite-dimensional LP optimality, with no physical boundary normal at this chord, requires $\mathcal L$ to be a nonnegative combination of the corresponding signed evaluation rows. The representation on all six contact rows is unique and has all six coefficients strictly positive after extracting their signs, by (39.9)–(39.10). Omitting a contact makes that representation impossible. This proves the strict fixed-design assertion. It does not by itself prove a statement about arbitrary randomized causal policies; §40 supplies that argument.
+

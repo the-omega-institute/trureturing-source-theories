@@ -1,0 +1,55 @@
+**Theorem 39.1 (Exact six-age recovery up to the physical ray boundary).** For all sufficiently small $T>0$ there are six distinct ages
+
+$$
+0=t_0<t_1<\cdots<t_5=T,\qquad
+t_i=Ts_i(T),\qquad
+s_i(T)=\frac{1-\cos(i\pi/5)}2+O(T),
+\tag{39.1}
+$$
+
+and a signed measure $\nu_T=\sum_i\nu_i\delta_{t_i}$, depending only on the fixed graph, such that every weight is nonzero with sign $(-1)^{5-i}$ and
+
+$$
+\sum_i\nu_i=\sum_it_i\nu_i=\sum_it_i^2\nu_i=0,\qquad
+\sum_i\nu_ie^{-t_iL_+}Pb=x,\qquad
+T^5\|\nu_T\|_{\rm TV}=512\kappa+O(T).
+\tag{39.2}
+$$
+
+The heat moment is also $x$ for $L_-$. Let $\widehat r_T\in\mathcal S$ be the unit alternant constructed below. For each permitted $(i,j)$ solve the finite native-endpoint LP
+
+$$
+\begin{array}{ll}
+\text{maximize}&a\\
+\text{subject to}&\theta=(p,\alpha),\ \eta=(v,\beta)\in\mathcal A,\quad a\ge0,\\
+&\ell_k(Q_ip-Q_jv,\alpha-\beta)=a\ell_k(\widehat r_T),\quad 0\le k\le5.
+\end{array}
+\tag{39.3}
+$$
+
+Put $a_{\max}(T)$ equal to the largest of these LP values and define
+
+$$
+\delta_{\rm phys}(T)=a_{\max}(T)/2.
+\tag{39.4}
+$$
+
+This is positive and finite. For the chosen known- or unknown-label convention,
+
+$$
+R_N(T,\delta)=R_\infty(T,\delta)=\delta\|\nu_T\|_{\rm TV},
+\qquad 0\le\delta\le\delta_{\rm phys}(T),\quad N\ge6.
+\tag{39.5}
+$$
+
+For every $\delta>\delta_{\rm phys}(T)$,
+
+$$
+R_\infty(T,\delta)\le R_6(T,\delta)
+\le\mathcal R_{\{t_0,\ldots,t_5\}}(T,\delta)
+<\delta\|\nu_T\|_{\rm TV}.
+\tag{39.6}
+$$
+
+Thus (39.4) is exactly the first physical threshold of this unbiased certificate. For $0<\delta<\delta_{\rm phys}(T)$, every finite deterministic design omitting any one of these six contacts has strictly greater risk than (39.5).
+

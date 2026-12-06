@@ -1,0 +1,30 @@
+### 38.2. Uniform cubic error bounds
+
+For $(i,j)\in\mathcal I$ let $\mathcal P_{ij}$ consist of native $p,v\ge0$ with masses $m,n\in[m_0,H]$, $d=Q_ip-Q_jv$, and
+
+$$
+-\epsilon_0m\le b^\top d\le\epsilon_0n,\qquad
+-\epsilon_1n\le b^\top L_+d\le\epsilon_1m,\qquad
+\left|\tfrac12b^\top L_+^2d\right|\le\rho(m+n).
+\tag{38.8}
+$$
+
+These are precisely the projected polytopes (37.1), now also allowing $m_0=0,H$. To verify the signs and mass coupling, the gain differences at these same masses range independently in
+
+$$
+[-\epsilon_0n,\epsilon_0m],\quad
+[-\epsilon_1n,\epsilon_1m],\quad
+[-\rho(m+n),\rho(m+n)].
+$$
+
+Cancellation of jets zero, one and two requires differences $-b^\top d$, $b^\top L_+d$ and $-b^\top L_+^2d/2$, respectively. Their membership in those intervals is exactly (38.8). No independent calibration budget replaces an endpoint's mass-dependent box.
+
+Retain the values of §37,
+
+$$
+D=\frac12\max_{\mathcal I,\mathcal P_{ij}}x^\top(p-v),\qquad
+V(c)=\frac12\max_{\substack{\mathcal I,\mathcal P_{ij}\\|a_3(d)|\le64c}}x^\top(p-v),\qquad
+a_3(d)=-b^\top L_+^3d/6.
+\tag{38.9}
+$$
+

@@ -1,0 +1,4 @@
+## 40. Quantitative arbitrary-causal lower bounds from pre-seed physical priors
+
+The following proof makes explicit why a path-dependent interpolation calculation is legitimate without choosing an adversarial parameter after seeing the private seed. It quantitatively extends the localized Gaussian comparison in §27, using the actual physical polytope of §38.
+

@@ -1,0 +1,50 @@
+**Construction of the alternant.** Define
+
+$$
+F_j(T,s)=T^{-j}h_j(Ts),\qquad 0\le j\le5.
+$$
+
+These extend analytically through $T=0$, with $F_j(T,s)=s^j+O(T^{6-j})$ in every fixed $C^k[0,1]$ norm. Seek $q_0,\ldots,q_5$ and four interior ages $s_1,\ldots,s_4$ such that
+
+$$
+r_T(s)=\sum_{j=0}^5q_j(T)F_j(T,s),\qquad
+r_T(s_i)=(-1)^{5-i}\ (0\le i\le5),\quad
+r_T'(s_i)=0\ (1\le i\le4),
+\tag{39.7}
+$$
+
+with $s_0=0,s_5=1$. At $T=0$ take $C_5(2s-1)$, whose coefficients in ascending order are
+
+$$
+(-1,50,-400,1120,-1280,512).
+$$
+
+The ten-equation Jacobian is invertible. The six value equations have an invertible Vandermonde coefficient block and zero age derivatives at the four interior extrema. The four derivative equations have a diagonal age block with nonzero second derivatives. The implicit function theorem gives the branch (39.7), with $O(T)$ changes in coefficients and ages. Uniform $C^2$ convergence makes $r_T'$ strictly monotone near each of the four simple limiting derivative roots and bounded away from zero elsewhere. There are exactly four interior stationary points, and therefore
+
+$$
+\|r_T\|_{[0,1]}=1,\qquad
+\{s:|r_T(s)|=1\}=\{s_0,\ldots,s_5\}.
+\tag{39.8}
+$$
+
+This proves the continuum band from exact contact equations and derivative control. It does not use a sampled grid. Equivalently, the usual exponential zero count bounds a nonzero derivative in $\mathcal S$ by four zeros: its second derivative is a sum of three distinct real exponentials, with at most two zeros; apply Rolle twice. The polynomial-only case has at most one derivative zero.
+
+Set $\widehat r_T(t)=r_T(t/T)$. At the six nodes the evaluation map on $\mathcal S$ is invertible. There are unique weights representing $\mathcal L$, characterized in the normalized basis by
+
+$$
+\sum_i\nu_iF_j(T,s_i)=\lambda_jT^{-j},\qquad 0\le j\le5.
+\tag{39.9}
+$$
+
+Inverting the limiting Vandermonde matrix gives
+
+$$
+T^5\nu_i\longrightarrow
+\frac{\kappa}{\prod_{k\ne i}(s_i(0)-s_k(0))}.
+\tag{39.10}
+$$
+
+The denominator signs are $(-1)^{5-i}$. The sum of the absolute limiting coefficient weights is the leading coefficient $512$ of $C_5(2s-1)$, proving the last part of (39.2). Testing pure calibration polynomials gives its three zero moments; testing arbitrary centered temperatures gives its heat moment. Reflection fixes $x$ and $Pb$, so the minus heat moment is the same. The zero constant moment also cancels the raw stationary mass contribution. Hence $\sum_i\nu_iY(t_i)$ estimates $x^\top p$ with error at most $\delta\|\nu_T\|_{\rm TV}$ in either label.
+
+For completeness, the positivity of $\kappa$ holds for every allowed graph, as proved in §29. Let $v$ solve $b_3^\top v=b_4^\top v=0$, $b_5^\top v=1$ and put $W=J^3v$ in the centered basis. The first two equations imply $W_1=W_2=0$. Since $(J^2)_{13}=-aq$, the last gives $W_3=120/((\sqrt3/2)aq)>0$. Conjugating $J$ by $\operatorname{diag}(1,1,-1)$ gives a positive definite tridiagonal matrix with strictly negative adjacent off-diagonal entries. Its inverse, and hence inverse cube, have strictly positive entries. Undoing the conjugation yields $v_1<0<v_3$. Here $x_1=-6/\sqrt{42}<0$, $x_2=0$ and $x_3=1/\sqrt7>0$, so $\kappa=x^\top v>0$.
+

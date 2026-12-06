@@ -1,0 +1,34 @@
+### 40.2. Cap three, cap five and strict quintic separation
+
+Clip any estimate $W$ to the exact global target interval $[-3H/\sqrt{14},2H/\sqrt{14}]$. If the uncontracted endpoints have target gap $2D_r$, their contracted gap is $2(1-\eta)D_r$. The two signed lower bounds on absolute loss give equal-prior Bayes risk at least
+
+$$
+(1-\eta)D_r-\frac12|\mathbb E_+W-\mathbb E_-W|
+\ge (1-\eta)D_r-C\frac{T}{\eta}.
+\tag{40.4}
+$$
+
+Here the target means equal the base targets by symmetry, while the estimate difference is bounded by the target-interval length times transcript total variation. The supremum over fixed admissible inputs dominates this Bayes average. Take $\eta=\sqrt T$.
+
+For $r=3$, choose endpoints attaining $D$ in (38.9), including their cancelling calibrations. This proves $R_3(T,\delta)\ge D-C\sqrt T$ for every $\delta\ge0$, completing Theorem 38.1. For $r=5$, choose endpoints attaining (39.12). The same argument proves
+
+$$
+R_5(T,\delta)\ge D_5-C\sqrt T,\qquad \delta\ge0,
+\tag{40.5}
+$$
+
+for all sufficiently small $T$. Both bounds cover unknown labels, repeats, arbitrary Borel causal ages, early stopping and independent private randomization. The constants depend only on the fixed physical parameters. The choice $e=0$ makes the lower bound valid at every noise radius.
+
+Put $c_5=D_5/(512\kappa)>0$. For any fixed $0\le c_+<c_5$, (39.13) ensures $\delta\le\delta_{\rm phys}(T)$ uniformly when $0\le\delta/T^5\le c_+$ and $T$ is sufficiently small. Equations (39.2), (39.5) and (40.5) then give
+
+$$
+\begin{aligned}
+R_6(T,\delta)&=R_\infty(T,\delta)=\delta\|\nu_T\|_{\rm TV},\\
+R_5(T,\delta)-R_6(T,\delta)
+&\ge D_5-512\kappa\,\frac{\delta}{T^5}-C\sqrt T>0.
+\end{aligned}
+\tag{40.6}
+$$
+
+Thus six fixed ages attain the exact finite-horizon whole-record value, and every policy with cap at most five has strictly larger minimax risk on each such compact subthreshold quintic range. This includes $\delta=0$. The bound does not settle the exact randomized causal minimum at the first physical threshold, or ratios approaching $c_5$ inside its $O(\sqrt T)$ boundary window. Likewise the cubic estimate (38.16) leaves its stated boundary window unresolved. Finer cubic ratios $\delta/T^3\to0$ still require the separate quartic, quintic and intermediate regimes of §§28–29; they do not share a single constant $D_4$.
+

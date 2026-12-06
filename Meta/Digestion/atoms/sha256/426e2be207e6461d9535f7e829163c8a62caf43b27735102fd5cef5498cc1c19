@@ -1,0 +1,54 @@
+### 39.3. Approach to the quintic saturation coefficient
+
+Define the actual physical first-five-jet width
+
+$$
+D_5=\frac12\max\{X(z):z\in\mathcal C,\ \ell_0(z)=\cdots=\ell_4(z)=0\}.
+\tag{39.12}
+$$
+
+Then $D_5>0$, and
+
+$$
+\frac{\delta_{\rm phys}(T)}{T^5}
+=\frac{D_5}{512\kappa}+O(T).
+\tag{39.13}
+$$
+
+To prove this with the full physical constraints, let $K_{ij}$ be the six-jet image of $\mathcal A_i-\mathcal A_j$. Each is a full-dimensional compact convex polytope in $\mathbb R^6$ containing zero in its interior. Write $\varrho_{ij}(v)=\max\{a\ge0:av\in K_{ij}\}$ for $v\ne0$ and $\varrho_K=\max_{\mathcal I}\varrho_{ij}$. In a facet presentation $c_l^\top z\le h_l$ with $h_l>0$,
+
+$$
+\varrho_{ij}(v)^{-1}=\max_l c_l^\top v/h_l>0.
+$$
+
+Thus each radial function, and their finite maximum, is locally Lipschitz away from zero. By (39.7),
+
+$$
+u_T=T^5(\ell_0(\widehat r_T),\ldots,\ell_5(\widehat r_T)),\qquad
+(u_T)_j=T^{5-j}q_j(T),\qquad u_T=512e_5+O(T).
+$$
+
+The defining LPs give exactly
+
+$$
+\delta_{\rm phys}(T)/T^5=\tfrac12\varrho_K(u_T).
+\tag{39.14}
+$$
+
+On the first-five-jet kernel, $X=\kappa\ell_5$. Its positive $\ell_5$ reach is $2D_5/\kappa$, strictly positive by interiority. Therefore $\varrho_K(512e_5)=2D_5/(512\kappa)$. Local Lipschitz continuity proves (39.13). This remains valid when maximizing native endpoints have zero coordinates or active mass-coupled gain bounds, and when the maximizing label component changes.
+
+For a known label, at $\delta=\delta_{\rm phys}$ a design with at most five ages already attains (39.5). Indeed the convex signal chord polytope has a nonzero supporting functional $g$ at $2\delta\widehat r_T$. Since zero is interior, $g(\widehat r_T)>0$ and $h_K(g)=2\delta g(\widehat r_T)$. Represent $g$ uniquely by weights $\nu_g$ on the six contacts. Starting from $\nu_T$, subtract $\alpha\nu_g$ until the first signed coefficient becomes zero; some coefficient must decrease because $\sum_i\operatorname{sign}(\nu_i)(\nu_g)_i=g(\widehat r_T)>0$. The remaining measure $\mu$ has at most five atoms, the retained contact signs, and
+
+$$
+\|\mu\|_{\rm TV}=\|\nu_T\|_{\rm TV}-\alpha g(\widehat r_T).
+$$
+
+Its residual functional is $\alpha g$. Add the midpoint of this residual's range over the absolute physical signal set. The error bound is
+
+$$
+\delta\|\mu\|_{\rm TV}+\tfrac\alpha2h_K(g)
+=\delta\|\nu_T\|_{\rm TV}.
+$$
+
+For unknown labels the union of chord polytopes need not be convex, so a radial boundary point need not have such a globally supporting functional. This five-age conclusion at the threshold is asserted only for a known label. In either convention (39.13) identifies the first physical threshold of the six-age unbiased certificate; it does not identify an exact arbitrary-causal transition throughout a shrinking boundary window.
+
