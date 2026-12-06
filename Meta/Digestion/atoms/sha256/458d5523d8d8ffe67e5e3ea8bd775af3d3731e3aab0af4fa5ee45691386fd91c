@@ -1,0 +1,4 @@
+## 306. Verification and attribution boundary
+
+The compact theorem links directly to the earlier cubic Theorem 294.1, and §§303–305 explicitly extend the supplied retained cubic square-root proof. Wu v1 supplies (3.54)–(3.55), not the compact-tail and singular-escape conclusions proved here. At the specified read-only main revision `450f36a1b729d372818198480fa763c56077ce92`, `WuTwoTemperatureCubicPhysicalBridge.energy_eq_operator` and `WuTwoTemperatureCubicDeficit.deficit_eq_operator` remain the inherited two-mode cubic normalization bridges; they do not formalize this all-real, multiple-cold-site extension. No compilation, new Lean/kernel verification, official acceptance or additional independent referee verdict is claimed. The present contribution is the independently checked mathematical derivation above, with supplied proof attribution retained; Git, publication and ingestion belong to the owner.
+

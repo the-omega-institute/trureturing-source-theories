@@ -1,0 +1,37 @@
+**Theorem 302.1.** Fix any nonempty compact set $\mathcal K$ of faithful densities on the fixed system. For all sufficiently large $\beta$,
+$\Delta_{p,\beta}>0$ throughout $\mathcal K$, uniformly for $p\in I$. Define the common warm zero set
+
+$$
+\mathcal Z=\mathcal K\cap\{D_W\otimes\sigma:\operatorname{Tr}\sigma=1,\ \sigma\ge0\}.
+$$
+
+If $\mathcal Z\ne\varnothing$, its cold factors are faithful and
+
+$$
+s_{\mathcal K}:=\min_{D_W\otimes\sigma\in\mathcal Z}S(\sigma)>0,
+\qquad
+\sup_{p\in I}\left|\beta\min_{\rho\in\mathcal K}\Delta_{p,\beta}(\rho)
+-c_p s_{\mathcal K}\right|\longrightarrow0.
+\tag{302.1}
+$$
+
+The entropy minimum is attained. Every minimizing product, held fixed as $\beta$ varies, attains this leading coefficient. If $\mathcal Z=\varnothing$, then
+
+$$
+\sup_{p\in I}\left|\min_{\mathcal K}\Delta_{p,\beta}-\min_{\mathcal K}E_{W,p}\right|\longrightarrow0,
+\qquad \min_{p\in I,\,\rho\in\mathcal K}E_{W,p}(\rho)>0.
+\tag{302.2}
+$$
+
+Proof. All relevant functions are continuous on $I\times\mathcal K$, and (300.3) gives uniform convergence $\Delta_{p,\beta}\to E_{W,p}$. Lemma 301.1 identifies the same zero set for every $p$. This proves (302.2). If $\mathcal Z$ is nonempty, compactness and faithfulness give its attained positive entropy minimum, since the cold dimension is $2^k\ge2$. At a minimizing product $\rho_*$, $E_{W,p}=0$ and $H(\rho_*)=-s_{\mathcal K}$. Hence
+$\beta\Delta_{p,\beta}(\rho_*)=c_p g s_{\mathcal K}+o(1)$ uniformly, proving the upper bound.
+
+For the lower bound, choose actual minimizers along any sequence $\beta_n\to\infty$, $p_n\in I$. The upper bound and (300.3) give $E_{W,p_n}(\rho_n)=O(1/\beta_n)$. Pass to a subsequence with $p_n\to p_*$ and $\rho_n\to\rho_\infty\in\mathcal Z$. Then
+
+$$
+\beta_n\Delta_{p_n,\beta_n}(\rho_n)
+=\beta_n E_{W,p_n}(\rho_n)-c_{p_n}g_n H(\rho_n)+o(1),
+$$
+
+whose first term is nonnegative and whose remaining limit is at least $c_{p_*}s_{\mathcal K}$. A hypothetical failure of uniform convergence would supply just such a subsequence, so (302.1) follows. The positive limits in both cases give the claimed uniform sign. Attainment is at leading order; no exact finite-$\beta$ minimizing product is asserted. At $p=3$, $k=1$, $\beta=3\log R$, (302.1) reduces precisely to Theorem 294.1's coefficient $3s_{\mathcal K}/4$ in the $\log R$ scale. $\square$
+
