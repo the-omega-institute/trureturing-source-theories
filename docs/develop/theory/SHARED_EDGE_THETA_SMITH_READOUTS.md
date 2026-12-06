@@ -2411,3 +2411,405 @@ build. No exact small-mask global maximum, new growth exponent,
 minimum adaptive list-query count or literature-wide novelty is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 26. Sharp-cap recovery from partial radius-nine physical readouts
+
+This append extends the radius-nine classification of §§23 and 25 to
+subsets of the same physical coordinates. It gives an exact optimum
+among all fixed readouts and an exact adaptive optimum within a stated
+two-stage architecture. The latter supplies a strict adaptive/fixed
+separation over Z/4 at source degree three. It does not establish the
+unrestricted adaptive optimum or a new fixed-budget growth exponent.
+
+### 26.1. Physical inputs and the current-list objective
+
+Keep the five source rows ab,ac,cb,ad,db, with finite trees attached
+only at their roots. Write m=5+t, v=m-1, and let Delta be the maximum
+source degree. Each row has the original four private paths U,P,L,Q
+of lengths 4,5,4,5, and every source vertex has its single actual
+lower-to-upper vertical. Thus N=18m+v=19m-1. Over R=Z/d, d>=2,
+including composite moduli, the working-orientation equations remain
+
+ T=U+P+L+Q,  DT=0,  S=U+P,  V=-DS,
+ H=sum_e epsilon_e(U_e+Q_e),  epsilon_e in {1,-1}.          (26.1)
+
+Here D is head-positive incidence. Restoring physical orientation
+signs is an invertible coordinatewise symbol change. Every residue
+current has an integral lift: lift the two core total parameters and
+U,P,L independently, and set Q and V by the integer equations (26.1).
+This uses no division by a nonunit.
+
+The integral input and full substituted word are fixed before any
+private seed. At most nine individual physical coordinates are changed;
+all replacement symbols are allowed and every coordinate is queried
+at most once. No path sum, total, normalized endpoint value, duplicated
+vertical or altered chain complex is an observation. For a queried
+subset Q and its replies y define the exact transcript list
+
+ L_Q(y)={z in C_G(d): dist_Q(z,y)<=9}.                    (26.2)
+
+Every member has a full static extension: keep y on Q and use that
+candidate's honest word elsewhere. For a deterministic adaptive path
+this extension reproduces the same path. Consequently a correct output
+must include all of (26.2); unread coordinates cannot be treated as
+known zero. The output cap below counts distinct residue currents,
+not distinct integral lifts or target labels. It need not reproduce
+the exact list for an unobserved full corrupted word.
+
+Put
+
+ M=1+2m(d-1),  K(d)=d^17+18d^20+153d^23.                 (26.3)
+
+The sharp-cap optimum statements assume M>=K(d). This is a sufficient,
+unevaluated-as-optimal size threshold. By §§23 and 25 the full-word
+maximum is then exactly M: honest centers have M currents and all
+nonhonest full centers have at most max{K(d),1+Delta}<=M. The full
+zero-word family also makes M necessary for every zero-error adaptive
+policy, with or without private randomization. No huge finite mask is
+allocated in the corroborating computations below.
+
+### 26.2. All projected center types and their exact stopping criterion
+
+Read every U,L segment and every vertical. On each P and Q path read
+either all five segments or four prescribed segments. Let eta_e=1
+when the P path is shortened and theta_e=1 when Q is shortened; let
+s=sum_e(eta_e+theta_e) and ell=2m-s. This readout has
+16m+v+ell queries. Its path lengths are 4,5-eta_e,4,5-theta_e;
+projection is injective on currents because each path is still read.
+
+For a queried horizontal coordinate i on row e define kappa_i by
+
+ U: 1+theta_e;  P: eta_e(1+theta_e);
+ L: 1+eta_e;    Q: theta_e(1+eta_e).
+
+For the actual vertical at w define
+
+ kappa_w=sum_{e incident w}(1+eta_e)(1+theta_e).           (26.4)
+
+Let I_i=1 precisely when i is on an unshortened same-layer connector
+(UP if eta_e=0, LQ if theta_e=0); otherwise I_i=0, including at every
+vertical. Write
+
+ F(eta,theta)=max_{queried i}((d-1)I_i+kappa_i).           (26.5)
+
+**Theorem 26.1 (Projected classification).** For every allowed forest
+and every d>=2 the following hold.
+
+(i) Each projected honest center has exactly M compatible currents;
+the minimum nonzero projected weight is at least eight.
+
+(ii) A center at distance one from the projected code has a unique
+representation y=w|Q+beta delta_i, beta!=0. Its exact list is w plus
+all nonzero parameters on every shortened same-layer connector, all
+nonzero parameters on the unshortened same-layer connector containing
+i if there is one, and one parameter on each projected weight-ten
+rectangle containing i, namely the parameter matching beta there.
+In particular its exact size is
+
+ 1+s(d-1)+(d-1)I_i+kappa_i.                              (26.6)
+
+(iii) Every other nonhonest center, namely every center at distance at
+least two from the projected code, has at most K(d) compatible currents.
+Empty lists are included.
+
+Under M>=K(d), the exact maximum over all projected centers is
+
+ max{M,1+s(d-1)+F(eta,theta)}.                           (26.7)
+
+This readout attains uniform cap M exactly when
+
+ F(eta,theta)<=ell(d-1).                                (26.8)
+
+At an individual transcript in this class, stop at an honest center
+or one at distance at least two. At a distance-one center, stop
+exactly when (26.6)<=M. These are necessary and sufficient conditions
+for a cap-M output at that transcript.
+
+*Proof.* A nonzero source total cannot have support with a degree-one
+vertex. The source is simple, so a nonzero core total occupies at
+least three rows and costs at least twelve queried horizontals.
+Forest totals vanish by tree cuts. A zero-total active row uses at
+least two nonzero paths and costs at least eight queried horizontals;
+two active rows cost at least sixteen and three paths on one row cost
+at least twelve. A current of projected weight at most ten therefore
+has opposite nonzero coefficients x,-x on two paths of one row. Its
+complete projected weight, including the actual endpoint verticals,
+is
+
+ UP:9-eta, LQ:9-theta, UL:10,
+ UQ:11-theta, PL:11-eta, PQ:12-eta-theta.                 (26.9)
+
+The first two families have S=0; every other family has S=+/-x and
+two nonzero endpoint verticals. Multiplication by a sign cannot kill
+a nonzero zero divisor. Thus the only words of weight at most nine
+are zero and the two connector families, proving (i). Minimum weight
+eight also proves uniqueness in (ii).
+
+Translate a distance-one center by w. Every candidate has weight at
+most ten. A weight-eight connector fits irrespective of i. A
+weight-nine connector fits precisely when it contains i, for every
+nonzero parameter, whether its value there matches beta or not.
+A weight-ten rectangle fits precisely when it contains i and matches
+beta. Its direction entry is a unit sign, giving exactly one nonzero
+parameter. The weight-ten rectangle types are UL always, PL when
+eta=1, UQ when theta=1, and PQ when eta=theta=1. Their actual incidence
+counts give (26.4), without counting any shared vertical twice as an
+observation. Distinct types and rows have different horizontal
+supports, even for order-two parameters. This proves the exact list
+and count (ii).
+
+For (iii), choose an anchor in a nonempty list and translate it to
+zero. The received word now has weight at most nine, and all candidate
+weights are at most eighteen. Mark the four core vertices, every
+nonzero received vertical, and both endpoints of every row containing
+a nonzero received horizontal. At most eighteen noncore vertices are
+marked. Retain the core and precisely those forest rows with two
+marked endpoints. There are at most eighteen retained forest rows,
+assigning each to its distinct noncore child in the original forest.
+No physical row is moved or contracted.
+
+If a candidate is active on an omitted row e, its received horizontals
+are zero and its own horizontals spend at least eight discrepancies.
+An unmarked endpoint is noncore; every other incident row is a forest
+row without marked horizontals. An active such row would add at least
+eight discrepancies, so all its contributions vanish. If S_e!=0, the
+single actual vertical at that endpoint is therefore a mismatch.
+
+A same-layer pair costs eight or nine. Subtracting that whole
+zero-vertical connector leaves a codeword within distance at most one
+of the center. Three active paths are too costly. A cross-layer pair
+with at least nine horizontal discrepancies is impossible because
+its unmarked-endpoint vertical costs one more. A cross-layer pair with
+eight horizontal discrepancies uses the remaining budget at that
+endpoint. Its other endpoint must be marked, and its actual vertical
+there agrees with the center. Subtracting the whole rectangle now
+leaves a codeword differing from the center only at that marked
+vertical, by a nonzero sign times x. Both possible escapes contradict
+distance at least two. Thus every candidate vanishes on omitted rows.
+
+Weight at most eighteen permits at most two active forest rows.
+For any chosen j=0,1,2 of the at most eighteen retained rows, the two
+core total parameters and U,P,L on the five core and j forest rows
+give d^(17+3j) currents before imposing distance or nonzero activity.
+Q and every vertical are forced. Summing gives
+sum_{j=0}^2 binom(18,j)d^(17+3j)=K(d). This works over Z/d without
+a field-rank argument. The three center types exhaust all cases;
+(26.7), (26.8), and the stopping criterion follow. QED.
+
+In particular distance-one projected centers must all be retained as
+exceptions. With shortened connectors their lists can grow with m
+even at bounded degree. Applying §25's full-word bounded-degree
+nonhonest bound indiscriminately to these projected centers would be
+incorrect. Setting eta=theta=0 recovers the full single-vertical
+list 1+deg(w) from Proposition 25.1.
+
+### 26.3. The optimum over all fixed physical readouts
+
+**Theorem 26.2 (All fixed readouts).** Under M>=K(d), the minimum number
+of queries over all fixed physical readouts attaining current cap M is
+
+ 16m+v+min{ell: eta,theta in {0,1}^m,
+                  F(eta,theta)<=ell(d-1),
+                  ell=2m-sum_e(eta_e+theta_e)}.           (26.10)
+
+*Proof.* On a zero transcript all M full honest-center currents must
+be included, so any additional compatible current violates the cap.
+A unit UL rectangle has exactly ten physical coordinates: all eight
+U,L segments and the two endpoint verticals. Missing even one admits
+this additional current within nine queried discrepancies. Hence
+every U,L segment and every vertical are mandatory. A PL rectangle
+has eleven coordinates, six already mandatory, and forces at least
+four P segments. Similarly UQ forces at least four Q segments.
+Consequently the on-mask part of every admissible fixed readout has
+the form of §26.2. Off-mask queries cannot defeat these witnesses,
+whose off-mask replies are zero, and cannot improve the minimum.
+Theorem 26.1 now supplies both necessity and sufficiency. An attaining
+decoder enumerates (26.2). If (26.8) fails, a distance-one center
+attaining F gives more than M indistinguishable currents, each with
+its own valid full static integral-input extension. QED.
+
+The same zero-transcript witnesses give the unrestricted adaptive
+lower bound B0=16m+v. They do not force an adaptive policy to complete
+this entire base readout before reacting to a nonzero reply.
+
+### 26.4. Exact two-stage adaptation and a composite separation
+
+**Theorem 26.3 (Specified two-stage architecture).** Assume d>=3 and
+M>=K(d). Fix a base readout Q0 containing every U,L segment, four
+prescribed segments of each P,Q, and every actual vertical. Among
+policies required to query this entire Q0 before choosing remaining
+fifth segments, the exact uniform query hard cap for a cap-M output is
+
+ B0+ceil(4 Delta/(d+1)),   B0=16m+v=17m-1.               (26.11)
+
+*Proof.* At Q0, eta=theta=1. Stop at honest centers and centers at
+distance at least two. Otherwise write its unique distance-one
+decomposition as w|Q0+beta delta_i. Maintain this known w. If any new
+reply differs from w, the enlarged transcript is at distance at least
+two from every projected codeword: a distance-at-most-one codeword
+would restrict to the unique w on Q0, which already has the old
+discrepancy. Injectivity on Q0 then forces the same full current w,
+contradicting the new discrepancy. Part (iii) permits an immediate
+stop for every replacement symbol on this branch.
+
+On the branch where all further replies agree with w, a horizontal
+defect needs one extra query. If it lies on an upper path, query the
+fifth Q segment on that row; if on a lower path, query the fifth P.
+Its own connector stays shortened, I_i stays zero, kappa_i falls from
+two to one, and s decreases by one. The exact list size becomes
+M-(d-1)+1<=M; before this query it was M+2.
+
+For a vertical defect at w0 of degree delta, query one fifth segment
+on each of distinct incident rows. Each query reduces its row's
+vertical contribution from four to two and decreases s by one.
+After l such queries the exact count is
+
+ M+4delta-l(d+1),  0<=l<=delta.                          (26.12)
+
+Thus ceil(4delta/(d+1)) queries suffice. For d>=3 this is at most
+delta, so the incident rows exist. Together with the horizontal and
+new-mismatch cases this proves the upper bound.
+
+For the matching lower bound in this architecture, take input zero
+and one fixed full substituted word beta delta_w0 at a maximum-degree
+vertex, beta!=0. All fifth replies are zero. After any l fifth-segment
+queries the vertical kappa has decreased by at most 2l: the first
+query on an incident row changes 4 to 2, the second changes 2 to 1,
+and a nonincident query makes no change. Formula (26.6) therefore
+leaves at least M+4Delta-l(d+1) currents. This exceeds M when
+l<ceil(4Delta/(d+1)), and each candidate has a static extension as
+in (26.2). QED.
+
+For a concrete degree-three separation over Z/4, attach at c a full
+binary tree with seven internal vertices by one edge to its root,
+and prolong a leaf by a path until 1+6m>=K(4). There are ten
+degree-three vertices, namely a,b,c and the seven internal tree
+vertices; the maximum degree stays three. This is a symbolic family
+of original permitted masks. Numerically
+
+ K(4)=10786226248351744,
+ m>=1797704374725291 suffices.                            (26.13)
+
+If a fixed readout used at most three extra fifth segments, their
+source rows would touch at most six vertices. Some degree-three
+vertex would have no incident extra query, leaving kappa=12, whereas
+ell(d-1)<=9. Criterion (26.8) fails. Conversely any four extra fifth
+segments suffice: all vertical kappas are at most twelve and every
+horizontal (d-1)I_i+kappa_i is at most five, while ell(d-1)=12.
+Thus the exact fixed optimum is B0+4. Theorem 26.3 gives B0+3, exactly
+within its two-stage class. The lower transcript may take beta=2,
+a nonunit of order two in Z/4. No parameter inversion is hidden here.
+
+The achievable adaptive upper bound is unrestricted, so this proves
+a strict adaptive/fixed separation on the same masks at the same cap
+and error budget. The proved unrestricted adaptive interval remains
+B0 to B0+3. An unrestricted policy might improve on the two-stage
+value; (26.11) must not be presented as its exact optimum.
+
+### 26.5. Integral and actual CSS target images
+
+For any exact transcript list and any cyclic integral target of order
+r, put a_r=gcd(r,d). Its complete compatible integral-input target
+set is
+
+ C_Q(y)=union_{z in L_Q(y)}(H(z_tilde)+<d>) in Z/r,
+ |C_Q(y)|=(r/a_r)*|{H(z) mod a_r: z in L_Q(y)}|.           (26.14)
+
+Every current lifts integrally. Two lifts differ in gain by a
+multiple of d, and adding djW for an original integral unit-gain
+connector W realizes every such value while preserving all physical
+residue coordinates. Each displayed coset therefore has r/a_r
+elements. This includes r not dividing d and the constant target r=1.
+
+Keep the native X of Theorem 15.1, including its original integral
+boundary, cylinder, private word discs, unit-pivot digit relations,
+unimodular mixed block, and off-mask survivor u. Its inclusion is
+H_1(X;Z)=Z/n[u], i_*[z]=cH(z)[u]. For its actual q-level edge-qudit
+CSS code put
+
+ g=gcd(n,q),  r_int=n/gcd(n,c),
+ r_CSS=g/gcd(g,c).                                       (26.15)
+
+Use r_int or r_CSS in (26.14) for the respective target. The codespace
+dimension remains g; the mask-supported logical-Z quotient has order
+r_CSS and the supported logical-X quotient is trivial. Whole-mask
+erasure is correctable exactly when g divides c. These are reused
+same-complex results, not consequences of a classical list count.
+Centralizers are quotiented by all ambient stabilizers, whose
+witnessing boundaries need not be supported in the mask. The valid
+detecting character is u -> q/g, with phase exp(2 pi i c/g).
+
+For n=p^k,c=p^(k-1), the integral target order is p and the q=p^b CSS
+target is constant for b<k and has order p for b>=k. These moduli and
+targets are distinct from the readout alphabet Z/(p^h). For example
+n=16,c=8 gives r_int=2, q=4 gives r_CSS=1, and q=16 gives r_CSS=2,
+even when the current readout is modulo four. Increment two can
+change the current while leaving its order-two target label fixed.
+
+The query separation is for a current-list cap M. Full radius-nine
+label sets already attain all r labels by §23, and the cap-r label
+task has zero-query solution. At a projected distance-one center,
+one shortened connector, together with w, already supplies every
+gain residue and hence every target label. A smaller label-cap task
+must use (26.14), not (26.6), as its criterion. In particular a constant
+CSS target has one value and zero query cost. Keeping the flat A5
+connection, root frames and conductances fixed preserves the antecedent
+heat observations without adding information about these currents.
+
+### 26.6. Static randomness, provenance and verification boundary
+
+All upper policies are deterministic. For lower bounds choose one
+integral lift and one static full extension for every candidate.
+These choices precede any seed. There are finitely many residue
+inputs and substituted words on a finite mask. Intersecting their
+probability-one correctness events with the uniform hard-cap event
+gives one seed correct for all of them. The deterministic fixed and
+two-stage lower bounds therefore apply also to private zero-error
+randomization. No adversary observes the seed. Honest off-mask replies
+are zero; off-mask queries cannot improve the lower bounds, and an
+upper policy can ignore them while retaining its nine-error guarantee.
+
+The source is the December 6 packet ../smith/proof.txt, SHA-256
+a65c0b8053c0ab1def5e1d333c969323328875bac2fa4983e7fc12af674506e8,
+and its replay.py, SHA-256
+ab2a34aef7aeab19426556241f69f4e8e30c2a53d85c52abfc119e684d8eea62.
+Its claims were audited independently against main
+7f65599f032474631ce2be7d0be76cbc9612afd3 and Theory
+af0f748319efb0e7acfca23c447b906b0bf96233. The physical and integral
+antecedents are §§11,14,15,21; the sharp full honest list and label
+saturation are §23, the fixed-budget exponent is §24, and the
+localization and CSS distinctions are §25. Theory's
+SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md §24 supplies the earlier
+composite-coefficient and detecting-character distinctions. Main's
+Knill--Laflamme and Choi--Johnston--Kribs library anchors supply the
+general exact-correction context. Its binary CssMonicPushoutLdpc
+development is a different problem. Earlier attribution is retained.
+
+The supplied replay passed with its advertised finite coverage.
+The independent replay constructs literal physical endpoints, reverses
+selected physical orientations, and enumerates all conserved currents
+of base projected weight at most eighteen on the tested masks by
+exhausting up to four occupied paths. It does not import that replay
+or assume a one-row circuit classification in this enumeration.
+It includes nonzero core totals and two active forest rows. It checks
+every one of the 1024 fifth-segment patterns on the bare core over
+Z/2 and Z/4, six patterns on a seven-row Z/4 mask, and 366743 exact
+single-defect lists. It checks all 62127 two-coordinate centers on
+the latter base readout and further selected centers against the
+localization assertion, 4911 adaptive subset counts, 1008 nonzero
+new-reply branches, and all 102091 sets of at most four extra queries
+on the finite twenty-row degree-three source. All 91390 four-query
+sets pass the criterion and all smaller sets fail. Additional exact
+checks cover integral boundaries, stopping arithmetic and lift cosets.
+See independent_replay.py, independent_checks.json and
+independent_terminal.log in the companion review target.
+
+These finite computations corroborate the written universal proofs;
+they are not enumeration of a huge threshold-sized mask, all codewords,
+or all received words. They do not build the native simplicial complex
+anew and make no Lean/kernel or official formal-acceptance claim.
+No efficient decoder is asserted. The optimal threshold replacing
+M>=K(d), exact small-mask global maxima, unrestricted adaptive optimum,
+smaller label-cap optima and the unrestricted permutation cocycle
+problem remain open here. This append is a standalone proposed text
+after §25; no repository file or Git state was modified.

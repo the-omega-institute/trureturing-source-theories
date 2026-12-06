@@ -1,0 +1,72 @@
+**Theorem 26.3 (Specified two-stage architecture).** Assume d>=3 and
+M>=K(d). Fix a base readout Q0 containing every U,L segment, four
+prescribed segments of each P,Q, and every actual vertical. Among
+policies required to query this entire Q0 before choosing remaining
+fifth segments, the exact uniform query hard cap for a cap-M output is
+
+ B0+ceil(4 Delta/(d+1)),   B0=16m+v=17m-1.               (26.11)
+
+*Proof.* At Q0, eta=theta=1. Stop at honest centers and centers at
+distance at least two. Otherwise write its unique distance-one
+decomposition as w|Q0+beta delta_i. Maintain this known w. If any new
+reply differs from w, the enlarged transcript is at distance at least
+two from every projected codeword: a distance-at-most-one codeword
+would restrict to the unique w on Q0, which already has the old
+discrepancy. Injectivity on Q0 then forces the same full current w,
+contradicting the new discrepancy. Part (iii) permits an immediate
+stop for every replacement symbol on this branch.
+
+On the branch where all further replies agree with w, a horizontal
+defect needs one extra query. If it lies on an upper path, query the
+fifth Q segment on that row; if on a lower path, query the fifth P.
+Its own connector stays shortened, I_i stays zero, kappa_i falls from
+two to one, and s decreases by one. The exact list size becomes
+M-(d-1)+1<=M; before this query it was M+2.
+
+For a vertical defect at w0 of degree delta, query one fifth segment
+on each of distinct incident rows. Each query reduces its row's
+vertical contribution from four to two and decreases s by one.
+After l such queries the exact count is
+
+ M+4delta-l(d+1),  0<=l<=delta.                          (26.12)
+
+Thus ceil(4delta/(d+1)) queries suffice. For d>=3 this is at most
+delta, so the incident rows exist. Together with the horizontal and
+new-mismatch cases this proves the upper bound.
+
+For the matching lower bound in this architecture, take input zero
+and one fixed full substituted word beta delta_w0 at a maximum-degree
+vertex, beta!=0. All fifth replies are zero. After any l fifth-segment
+queries the vertical kappa has decreased by at most 2l: the first
+query on an incident row changes 4 to 2, the second changes 2 to 1,
+and a nonincident query makes no change. Formula (26.6) therefore
+leaves at least M+4Delta-l(d+1) currents. This exceeds M when
+l<ceil(4Delta/(d+1)), and each candidate has a static extension as
+in (26.2). QED.
+
+For a concrete degree-three separation over Z/4, attach at c a full
+binary tree with seven internal vertices by one edge to its root,
+and prolong a leaf by a path until 1+6m>=K(4). There are ten
+degree-three vertices, namely a,b,c and the seven internal tree
+vertices; the maximum degree stays three. This is a symbolic family
+of original permitted masks. Numerically
+
+ K(4)=10786226248351744,
+ m>=1797704374725291 suffices.                            (26.13)
+
+If a fixed readout used at most three extra fifth segments, their
+source rows would touch at most six vertices. Some degree-three
+vertex would have no incident extra query, leaving kappa=12, whereas
+ell(d-1)<=9. Criterion (26.8) fails. Conversely any four extra fifth
+segments suffice: all vertical kappas are at most twelve and every
+horizontal (d-1)I_i+kappa_i is at most five, while ell(d-1)=12.
+Thus the exact fixed optimum is B0+4. Theorem 26.3 gives B0+3, exactly
+within its two-stage class. The lower transcript may take beta=2,
+a nonunit of order two in Z/4. No parameter inversion is hidden here.
+
+The achievable adaptive upper bound is unrestricted, so this proves
+a strict adaptive/fixed separation on the same masks at the same cap
+and error budget. The proved unrestricted adaptive interval remains
+B0 to B0+3. An unrestricted policy might improve on the two-stage
+value; (26.11) must not be presented as its exact optimum.
+

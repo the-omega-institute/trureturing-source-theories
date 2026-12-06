@@ -1,0 +1,57 @@
+### 26.6. Static randomness, provenance and verification boundary
+
+All upper policies are deterministic. For lower bounds choose one
+integral lift and one static full extension for every candidate.
+These choices precede any seed. There are finitely many residue
+inputs and substituted words on a finite mask. Intersecting their
+probability-one correctness events with the uniform hard-cap event
+gives one seed correct for all of them. The deterministic fixed and
+two-stage lower bounds therefore apply also to private zero-error
+randomization. No adversary observes the seed. Honest off-mask replies
+are zero; off-mask queries cannot improve the lower bounds, and an
+upper policy can ignore them while retaining its nine-error guarantee.
+
+The source is the December 6 packet ../smith/proof.txt, SHA-256
+a65c0b8053c0ab1def5e1d333c969323328875bac2fa4983e7fc12af674506e8,
+and its replay.py, SHA-256
+ab2a34aef7aeab19426556241f69f4e8e30c2a53d85c52abfc119e684d8eea62.
+Its claims were audited independently against main
+7f65599f032474631ce2be7d0be76cbc9612afd3 and Theory
+af0f748319efb0e7acfca23c447b906b0bf96233. The physical and integral
+antecedents are §§11,14,15,21; the sharp full honest list and label
+saturation are §23, the fixed-budget exponent is §24, and the
+localization and CSS distinctions are §25. Theory's
+SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md §24 supplies the earlier
+composite-coefficient and detecting-character distinctions. Main's
+Knill--Laflamme and Choi--Johnston--Kribs library anchors supply the
+general exact-correction context. Its binary CssMonicPushoutLdpc
+development is a different problem. Earlier attribution is retained.
+
+The supplied replay passed with its advertised finite coverage.
+The independent replay constructs literal physical endpoints, reverses
+selected physical orientations, and enumerates all conserved currents
+of base projected weight at most eighteen on the tested masks by
+exhausting up to four occupied paths. It does not import that replay
+or assume a one-row circuit classification in this enumeration.
+It includes nonzero core totals and two active forest rows. It checks
+every one of the 1024 fifth-segment patterns on the bare core over
+Z/2 and Z/4, six patterns on a seven-row Z/4 mask, and 366743 exact
+single-defect lists. It checks all 62127 two-coordinate centers on
+the latter base readout and further selected centers against the
+localization assertion, 4911 adaptive subset counts, 1008 nonzero
+new-reply branches, and all 102091 sets of at most four extra queries
+on the finite twenty-row degree-three source. All 91390 four-query
+sets pass the criterion and all smaller sets fail. Additional exact
+checks cover integral boundaries, stopping arithmetic and lift cosets.
+See independent_replay.py, independent_checks.json and
+independent_terminal.log in the companion review target.
+
+These finite computations corroborate the written universal proofs;
+they are not enumeration of a huge threshold-sized mask, all codewords,
+or all received words. They do not build the native simplicial complex
+anew and make no Lean/kernel or official formal-acceptance claim.
+No efficient decoder is asserted. The optimal threshold replacing
+M>=K(d), exact small-mask global maxima, unrestricted adaptive optimum,
+smaller label-cap optima and the unrestricted permutation cocycle
+problem remain open here. This append is a standalone proposed text
+after §25; no repository file or Git state was modified.

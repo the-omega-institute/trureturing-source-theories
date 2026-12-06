@@ -1,0 +1,9 @@
+## 26. Sharp-cap recovery from partial radius-nine physical readouts
+
+This append extends the radius-nine classification of §§23 and 25 to
+subsets of the same physical coordinates. It gives an exact optimum
+among all fixed readouts and an exact adaptive optimum within a stated
+two-stage architecture. The latter supplies a strict adaptive/fixed
+separation over Z/4 at source degree three. It does not establish the
+unrestricted adaptive optimum or a new fixed-budget growth exponent.
+
