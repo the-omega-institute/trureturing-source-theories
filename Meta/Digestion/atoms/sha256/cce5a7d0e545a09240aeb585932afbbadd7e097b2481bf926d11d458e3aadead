@@ -1,0 +1,35 @@
+**Theorem 727.1 (Explicit dependence on both retained spectra).**
+If $P,Q$ both have rank two, let
+$$
+ k(t)=\frac{t/2}{\sinh(t/2)},\qquad
+ x=k(\log(p_0/p_1)),\quad y=k(\log(q_0/q_1)),\quad c=\max(x,y),
+$$
+where $k(0)=1$ and $p_i,q_i$ are the actual eigenvalues. Then
+$e^2\le4K\Delta$, where
+$$
+ K=\min\{K_0,(3+c)/(1+c),K_0-3(x+y)/4\}
+     \quad\text{if }c\le1/5.
+\tag{727.1}
+$$
+For $c>1/5$ omit the last term. In particular if $c\ge\epsilon$
+for $0<\epsilon\le1/5$, the coefficient of $\Delta$ is at most
+$\max(C_0-3\epsilon,32/3)<C_0$. If either marginal has condition
+number at most four, it is at most $140/17$.
+
+To prove this, choose a Stinespring isometry and use the actual
+dilated densities $A,B$ on the retained space and environment.
+Let $S=\sqrt A$ and $T=\sqrt B(Q^{-1/2}\sqrt P\otimes I)$, both
+Hilbert–Schmidt unit vectors. The ordinary return is $TT^*$ in
+the isometric coordinates. In the eigenbases of $P,Q$ write
+$X,Y$ for the respective roots and $U$ for the change from the
+$P$ basis to the $Q$ basis. The supported physical integral
+in Continuation I, Theorem 90.1, bounds the energy of
+$$
+ F(t)=q^{-it}Up^{it}X-Yq^{-1/2-it}Up^{1/2+it}
+$$
+by $\Delta$ for weight $w(t)=\pi/(\cosh(2\pi t)+1)$. Its
+Fourier transform is $k$, and $\|F(0)\|_2=\|S-T\|_2$.
+Here $p,q$ are the diagonal retained matrices, lifted by $I$
+on the environment. We bound $\|F(0)\|_2^2$ by $K$ times
+the physical energy.
+

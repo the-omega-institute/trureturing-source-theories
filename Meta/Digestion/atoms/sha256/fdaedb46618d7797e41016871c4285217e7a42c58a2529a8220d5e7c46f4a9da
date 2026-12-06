@@ -1,0 +1,8 @@
+## 727. Spectral escape for the rank-two output bound
+
+Let $\Phi$ be any finite-dimensional CPTP map, $\rho,\sigma$ supported
+densities, $P=\Phi(\rho)$, $Q=\Phi(\sigma)$, and
+$\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. Write $e$ for the full trace
+distance of $\rho$ from its actual ordinary Petz return. Put
+$K_0=2+1/\sqrt2$ and $C_0=4K_0=8+2\sqrt2$.
+
