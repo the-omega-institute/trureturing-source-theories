@@ -1,0 +1,37 @@
+## 88. Proof provenance and physical scope
+
+This append continues Theory #548 at revision
+`3cb7667dd6a6abeedd696c18bfe6768bebb8d68d`.
+The source proofs are `../calderon-design/proof.txt`
+(SHA256 `a7637c087943aefd7fc4ca16f85a6d6f3be917c943198381f295884ffc118b0d`) and
+`../calderon-design/source-experiment.txt`
+(SHA256 `d77826d7e973a74b90f43a5271bbca6f08cb317238b0b64ab2d0e66f2b0bc59a`), dated 2026-12-06.
+
+The reciprocal Gaussian results were independently reviewed through
+the Pro broker (task `d4532a76-036a-4da7-9ad4-4d926d9e9e82`, observed
+`gpt_6_pro`, effort `pro`, terminal `stop`). The review verified
+the conditional posterior, trace geometry and anisotropic prior,
+and asked for explicit symmetrization of the two directed
+relative entropies in the finite-prior proof. The corrected proof
+above implements this suggestion. The later query-rank observation
+is a direct consequence of the same posterior formula.
+The initial reviewed proof bytes have SHA256 `19fc650467fa0a760e589c20c125be49fb12be8de82a53c8d900a22e2333a93a`.
+The second Pro review (task `0040f42d-5e00-4599-8d44-9171e42b5985`, observed
+`gpt_6_pro`, effort `pro`, terminal `stop`) verified the fixed
+source synthesis, exact integer unit-frame allocation, arbitrary
+predictable centered cap probes, and actual linearized detuning
+Gram and noise rescaling. The physical dependencies were checked
+against §§71,74–77 and the independently reviewed §§79–83.
+
+The new statistical results concern the exact centered mixed
+linear Gaussian channel on finite physical subfamilies, including
+its fixed actual nonzero detuning for the linearized raw model
+with the fixed first factor. The original source support,
+physical weighted cost, absolute raw noise and seed-independent
+parameter class persist. The Sobolev embedding constant for
+each finite source family is allowed to depend on that family.
+Uniform moving-family Sobolev conditioning, the full inverse-log
+upper, uniform sufficient detuning and nonlinear DKN Q5(1)
+remain open. Proofs are mathematical prose. Their formal
+declarations are queued for kernel verification.
+

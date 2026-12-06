@@ -4131,3 +4131,557 @@ exponential sufficient detuning. Matching spectral lower rates and
 useful quantitative conditioning for a specified growing family remain
 unproved. No nonlinear finite-amplitude conclusion or resolution of
 the unrestricted DKN question is asserted.
+## 追加锚（本行以下为增补区）
+
+## 84. Exact reciprocal Gaussian design on the physical mixed Schur operator
+
+Use the actual ground-cap mixed-residue map of §§70–83, with the
+fixed physical geometry and source window. Fix $L\ge0$
+and any real orthonormal finite mean-zero physical measurement
+family $g_1,\ldots,g_m$ on $N$. Let $K=K_{L,m}>0$
+be the exact finite Schur Gram matrix of (74.1).
+Each source intervention belongs to the fixed-window domain $h=wf$,
+$f\in H_w$. It is real and smooth, compactly supported in $K^\circ$,
+and kills every source harmonic through $L$.
+Use energy $e(h)=\int_{w>0}|h|^2/w\,dS$.
+In this section $K$ in matrix expressions denotes $K_{L,m}$,
+and $K^\circ$ denotes the interior of the physical source cap.
+Its physical residue vector is $z(h)_j=\langle Ch,g_j\rangle$.
+Theorem 74.1 gives
+$e(h)\ge z(h)^TK^{-1}z(h)$, with a smooth real supported attaining
+source for every $z\in\mathbb R^m$.
+
+Define the reciprocal finite-dimensional Gaussian calibration
+experiment as follows. An unknown coefficient vector $\theta\in
+\mathbb R^m$ determines the mean-zero physical second factor
+$g_\theta=\sum_j\theta_jg_j$. Its centered mixed bilinear datum
+against $h$ is exactly $\langle Ch,g_\theta\rangle=z(h)^T\theta$.
+The experiment supplies one noisy residue scalar
+$Y_i=z(h_i)^T\theta+\sigma\xi_i$, $\xi_i$ independent standard
+real Gaussian, $\sigma>0$. It is the reciprocal linear experiment
+for the ground residue channel. In the original raw detuned
+Calderon experiment the finite-$t$ remainder in (77.1) is present;
+the present theorem concerns the reciprocal residue model specified
+here. The calibration coefficient vector parametrizes a linear
+response and is not required to have unit norm. The individual basis
+functions $g_j$ remain physical unit factors.
+
+A measurable parameter-independent policy may select interventions
+using all past returns and a private random seed independent of
+$\theta,\xi$. It stops by a fixed
+finite query bound, at least $m$, and has a pathwise energy budget
+$\sum_i e(h_i)\le E$ with $E>0$. The unknown coefficient is fixed
+before the seed. For any transcript let
+
+$$
+J=\sigma^{-2}\sum_i z(h_i)z(h_i)^T .
+$$
+
+This is the accumulated conditional Gaussian information matrix.
+It is an ordinary Fisher information matrix for a fixed design.
+An adaptive experiment's unconditional Fisher is the corresponding
+expectation when differentiation is justified.
+
+**Theorem 84.1 (Information-energy characterization).** Every realized $J$ is positive semidefinite and
+obeys $\operatorname{tr}(K^{-1}J)\le E/\sigma^2$. Conversely,
+every positive semidefinite $J$ satisfying that inequality has a
+nonadaptive realization with at most $m$ smooth physical sources
+and total energy $\sigma^2\operatorname{tr}(K^{-1}J)$.
+
+Proof. Sum the individual source-energy inequalities. Conversely,
+factor the matrix $\sigma^2 J$ as a sum of at most $m$ rank-one
+matrices $z_i z_i^T$ using the real spectral decomposition.
+Each $z_i$ has an attaining smooth source from Theorem 74.1
+with exactly zero low moments and energy $z_i^TK^{-1}z_i$.
+Summing proves the claim.
+
+**Theorem 84.2 (Optimal information and trace inverse).** The optimal worst-direction information is
+
+$$
+\sup \lambda_{\min}(J)=\frac{E}{\sigma^2\operatorname{tr}K^{-1}},
+$$
+
+attained by the deterministic isotropic information matrix
+$J=(E/(\sigma^2\operatorname{tr}K^{-1}))I_m$.
+The same bound applies pathwise to adaptive realized information,
+and to any expected matrix as it satisfies the identical trace
+bound.
+
+The optimal trace inverse information over positive definite
+realizable matrices is
+
+$$
+\inf \operatorname{tr}J^{-1}
+=\frac{\sigma^2}{E}(\operatorname{tr}K^{-1/2})^2.
+$$
+
+It is attained by
+$J=(E/(\sigma^2\operatorname{tr}K^{-1/2}))K^{1/2}$.
+
+Proof. Since $J\ge\lambda_{\min}(J)I$, the cost constraint
+gives the first inequality and the displayed feasible choice
+attains it. For the second, Hilbert–Schmidt Cauchy–Schwarz gives
+
+$$
+(\operatorname{tr}K^{-1/2})^2
+\le (\operatorname{tr}J^{-1})\operatorname{tr}(K^{-1}J).
+$$
+
+Apply it to the matrices $J^{-1/2}$ and $J^{1/2}K^{-1/2}$;
+their Hilbert–Schmidt product is $\operatorname{tr}K^{-1/2}$.
+The specified positive definite $J$ yields equality and full
+budget.
+
+## 85. Exact adaptive reciprocal risk
+
+**Theorem 85.1 (Unbounded coefficient class).** For loss $\|\widehat\theta-\theta\|^2$, the exact
+minimax risk over all adaptive policies with the declared pathwise
+energy and query bounds, and all estimators, is
+
+$$
+\inf_{\text{policies},\,\widehat\theta}\,
+\sup_{\theta\in\mathbb R^m}
+\mathbf E_\theta\|\widehat\theta-\theta\|^2
+=\frac{\sigma^2}{E}(\operatorname{tr}K^{-1/2})^2 .
+$$
+
+The attaining policy uses the fixed information-optimal design
+of Theorem 84.2, with its smooth physical sources from Theorem 84.1,
+and ordinary least squares. Its Gaussian error covariance is
+$J^{-1}$ independently of $\theta$.
+
+Proof of the adaptive lower bound. Fix a policy and put the proper
+prior $\theta\sim N(0,\tau^2 I_m)$ independent of the seed and noises.
+Condition on the seed and full observed transcript, including the
+stopping time. Given the seed and the observations up to each time,
+the next chosen source and its row are fixed. The likelihood for
+the realized transcript is the product of Gaussian conditional
+densities. The stopping/choice indicators, if written explicitly,
+are constant as functions of theta at the realized transcript.
+Thus completion of the quadratic gives the exact conditional
+posterior covariance
+
+$$
+V=(\tau^{-2}I_m+J)^{-1}.
+$$
+
+The posterior mean minimizes conditional squared risk, so every
+estimator's Bayes risk is at least $\mathbf E\operatorname{tr}V$.
+For every realization, applying the Cauchy–Schwarz inequality of
+Theorem 84.2 to the positive definite $\tau^{-2}I_m+J$ gives
+
+$$
+\operatorname{tr}V
+\ge
+\frac{(\operatorname{tr}K^{-1/2})^2}
+{\tau^{-2}\operatorname{tr}K^{-1}+E/\sigma^2}.
+$$
+
+The worst-case risk dominates the Bayes risk for every proper
+prior, with the prior chosen before the private seed. Taking
+$\tau\to\infty$ proves the exact lower bound uniformly over policies.
+The fixed attaining design also proves that adaptation cannot
+improve the unbounded-coefficient minimax value.
+
+**Corollary 85.2 (Physical analytic degeneration).** If the probes
+belong to the fixed-window smooth subspace $G_k$ proved in
+§80, then $K\le C^2e^{-2ck}I_m$ and
+
+$$
+\sup\lambda_{\min}(J)\le
+\frac{EC^2 e^{-2ck}}{\sigma^2 m},\qquad
+\inf_{\mathrm{policy},\,\widehat\theta}\sup_\theta
+\mathbf E_\theta\|\widehat\theta-\theta\|^2
+\ge\frac{\sigma^2m^2 e^{2ck}}{EC^2}.
+$$
+
+For $m$ proportional to $k^d$ the quadratic dimension penalty
+and exponential physical energy penalty both persist with all
+basis probes smooth in one fixed strict measurement support.
+This is the exact statistical design consequence of the physical
+synthesis Gram. Section 87 treats a fixed-source finite-detuning model.
+
+**Theorem 85.3 (Bounded calibration class, matching spectral rate).**
+For parameters restricted by $\|\theta\|\le R$, let $\mathcal R_R$
+denote the same optimal adaptive squared risk, and put
+$S=\operatorname{tr}K^{-1/2}$. For every $R>0$,
+
+$$
+\frac1{16}\min\{R^2,\sigma^2 S^2/E\}
+\le\mathcal R_R
+\le\min\{R^2,\sigma^2 S^2/E\}.
+$$
+
+The upper bound is the smaller of the zero estimator and the fixed
+attaining least-squares design above. For the lower bound, rotate
+coordinates by a real orthogonal diagonalization of $K$, with
+eigenvalues $\lambda_j>0$. This merely changes the physical
+orthonormal basis of the same finite measurement span. Take
+
+$$
+r^2=\min\{R^2,\sigma^2S^2/(4E)\},\qquad
+v_j=r^2\lambda_j^{-1/2}/S .
+$$
+
+Use the uniform prior on the $2^m$ vectors with
+$\theta_j=\epsilon_j\sqrt{v_j}$, $\epsilon_j\in\{-1,1\}$ independent
+uniform signs, drawn before the policy's private seed. Each vector
+has squared norm $r^2$. Write $\theta^{(j)}$ for the parameter
+with only bit $j$ flipped, and let $P_\theta$ be the transcript law
+including the independent seed. Pad after stopping with zero rows
+if desired to obtain the fixed query horizon.
+
+For a fixed $\theta$, conditional Gaussian relative entropies and
+the chain rule give the equality
+
+$$
+D(P_\theta\Vert P_{\theta^{(j)}})
+ =2v_j\,\mathbf E_\theta J_{jj}.
+$$
+
+Indeed, at a fixed observed history and seed both likelihoods use
+the same chosen row. Their conditional means differ by
+$2\sqrt{v_j}$ times that row's $j$-th coordinate, with the same
+Gaussian variance. The sum yields the identity, including any
+padded zero rows. Let $\overline J_j$ be the prior average of
+$\mathbf E_\theta J_{jj}$. For each matched pair, apply Pinsker in both directions. Then
+$$
+\operatorname{TV}(P_\theta,P_{\theta^{(j)}})
+\le\sqrt{\frac{v_j}{2}
+   (\mathbf E_\theta J_{jj}+\mathbf E_{\theta^{(j)}}J_{jj})}.
+$$
+
+Convexity of total variation under mixtures followed by Jensen's
+inequality over one representative of each matched pair bounds
+the total variation of the two mixture transcript laws for bit
+$j$ by $\sqrt{v_j\overline J_j}$. The symmetrized expectation
+averages each sign vector exactly once.
+
+The two-point testing bound then implies that the prior average
+probability of incorrect sign for any estimate of coordinate
+$j$ is at least $(1-\sqrt{v_j\overline J_j})/2$, with any fixed
+convention at zero. An incorrect sign forces the squared error
+in that coordinate to be at least $v_j$. Hence the Bayes squared
+risk is bounded below by
+
+$$
+\frac12\left[r^2-\sum_j v_j^{3/2}\sqrt{\overline J_j}\right].
+$$
+
+The pathwise information-energy inequality implies
+$\sum_j\overline J_j/\lambda_j\le E/\sigma^2$. Consequently,
+
+$$
+\begin{aligned}
+\sum_j v_j^{3/2}\sqrt{\overline J_j}
+&\le
+\left(\sum_j \lambda_j v_j^3\right)^{1/2}
+\left(\sum_j\overline J_j/\lambda_j\right)^{1/2}\\
+&\le
+\frac{r^3}{S}\frac{\sqrt E}{\sigma}
+\le \frac{r^2}{2}.
+\end{aligned}
+$$
+
+Here $\sum_j \lambda_j v_j^3=r^6/S^2$ by the chosen amplitudes.
+Thus the Bayes risk is at least $r^2/4$, which is at least
+$\frac1{16}\min\{R^2,\sigma^2 S^2/E\}$. The bound is uniform over
+the causal policy and the prior is entirely supported in the
+declared ball. In particular for the actual analytic probe
+spaces of the preceding result, the bounded-class risk is at least
+
+$$
+\frac1{16}\min\{R^2,\sigma^2 C^{-2}m^2e^{2ck}/E\}.
+$$
+
+This retains the fixed-before-seed alternatives and matches
+the exact full Schur spectral rate up to an absolute factor
+even when its eigenvalues have disparate sizes.
+
+The query threshold for the unbounded parameter space is exact.
+If at most $n<m$ scalar queries are permitted, the realized
+$J$ has rank at most $n$. The Gaussian posterior covariance in
+Theorem 85.1 then has at least $m-n$ eigenvalues equal to $\tau^2$.
+Letting $\tau\to\infty$ shows that the unbounded-coefficient
+minimax risk is infinite under every adaptive policy, even
+before applying the weighted energy constraint. The attaining
+design above uses exactly $m$ nonzero smooth source rows.
+
+## 86. Exact fixed-query source inverse risk on physical Schur eigenmodes
+
+The reciprocal calibration experiment in §§84–85 varies a source
+intervention. The following consequence uses the original fixed
+unknown source and arbitrary centered cap test factors.
+
+Keep the physical notation of §§70–78 and the full projected row
+map $T_L:Y\to H_w$. Fix $L\ge0$ and any finite orthonormal
+eigenvectors $g_1,\ldots,g_m\in Y$ of $K_L=T_L^*T_L$, their
+positive eigenvalues being $\lambda_1,\ldots,\lambda_m$ (repeated
+eigenvalues are allowed). Put $D=\operatorname{diag}(\lambda_j)$.
+These are actual cap factors, analytic on a neighborhood of the
+measurement cap up to its boundary by the separated-collar
+argument for $T_L^*$, since $K_Lg_j=\lambda_jg_j$.
+
+The unknown source family is
+
+$$
+f_j=\lambda_j^{-1/2}T_Lg_j,\qquad
+h_\theta=w\sum_{j=1}^m\theta_jf_j,\qquad \theta\in\mathbb R^m.
+$$
+
+Each $f_j$ lies in the projected harmonic complement and is analytic
+near the window. The family is orthonormal in $H_w$ because
+$\langle T_Lg_i,T_Lg_j\rangle_w=\lambda_j\delta_{ij}$.
+Hence every $h_\theta$ is a real smooth source supported in the
+fixed strict source window, has all source harmonic moments
+through $L$ zero, and satisfies
+
+$$
+\int_{w>0}\frac{|h_\theta|^2}{w}\,dS=\|\theta\|^2,
+\qquad Ch_\theta=\sum_j\sqrt{\lambda_j}\theta_jg_j.
+$$
+
+Indeed the second identity is $T_L^*f_j=\sqrt{\lambda_j}g_j$,
+using the actual cap adjoint formula for projected rows.
+For arbitrary real unit $g\in Y$ the centered mixed-residue
+measurement with original first factor $f_D$ is a scalar
+$\langle Ch_\theta,g\rangle+\sigma\xi$ in the Gaussian residue
+experiment. Its row relative to $\theta$ is $z=D^{1/2}a$,
+where $a_j=\langle g,g_j\rangle_Y$ and $\|a\|\le1$.
+All rows with $\|a\|=1$ are attainable by the actual product
+$f_D\otimes\sum_j a_jg_j$ of unit factors. Factors outside the
+finite span provide no additional mean dependence because the
+entire centered data lie in the span.
+
+Let a measurable parameter-independent sequential policy use at most
+$N$ such readings (the query count in §§86–87),
+with independent Gaussian noises and private seed independent
+of the unknown source. Use expected squared source energy
+distance as loss. Orthogonal projection of an estimator's
+weighted density onto $\operatorname{span}(f_j)$ gives the
+coefficient estimate and can only decrease loss. Consequently
+minimax source risk equals minimax coefficient risk.
+The following formulas are for this exact centered-residue
+experiment. Finite detuning requires the physical raw error
+and noise scaling of §77.
+
+**Theorem 86.1.** For $N\ge m$, unconstrained $\theta\in\mathbb R^m$,
+the exact adaptive minimax squared source energy risk is
+
+$$
+\mathcal R_N=\frac{\sigma^2}{N}
+  \left(\sum_{j=1}^m\lambda_j^{-1/2}\right)^2.
+$$
+
+For $\|\theta\|\le R$, $R>0$, the optimal risk satisfies
+
+$$
+\frac1{16}\min\{R^2,\mathcal R_N\}
+\le \mathcal R_{N,R}\le\min\{R^2,\mathcal R_N\}.
+$$
+
+For $N<m$ the unbounded-coefficient risk is infinite.
+
+Proof. The realized conditional information matrix
+$J=\sigma^{-2}\sum_i z_i z_i^T$ satisfies the same pathwise
+trace bound as in §85, with Gram matrix $D$
+and budget $N$:
+
+$$
+\operatorname{tr}(D^{-1}J)
+=\sigma^{-2}\sum_i\|a_i\|^2\le N/\sigma^2 .
+$$
+
+The Gaussian posterior proof and bounded anisotropic sign-prior
+proof there apply to the full history because the row is the
+same function of the seed and previous observations at each
+parameter. Their lower bounds use only this pathwise trace
+constraint. Below $m$ the rank bound on $J$ gives the infinite
+unbounded minimax risk.
+
+For the exact upper bound when $N\ge m$ we show that
+$J_*=(N/(\sigma^2\operatorname{tr}D^{-1/2}))D^{1/2}$
+is attained using exactly $N$ unit physical probes, rather
+than a fractional allocation of repeated coordinate queries.
+Put $Q=\sigma^2D^{-1/2}J_*D^{-1/2}$, which is positive
+semidefinite of trace $N$. Any $m$-dimensional real
+positive semidefinite $Q$ of trace $N$ has a decomposition
+$Q=\sum_{i=1}^N a_i a_i^T$ with $\|a_i\|=1$ when $N\ge m$.
+To see this, diagonalize $Q$ with eigenvalues $\mu_j$.
+Let $A$ be an $m\times N$ matrix with $AA^T=Q$ and with
+$A^TA$ having the $\mu_j$ and $N-m$ zero eigenvalues,
+obtained by the rectangular spectral square root.
+A real symmetric $N\times N$ matrix of trace $N$ has an
+orthonormal basis of vectors each with quadratic form one.
+Indeed its extreme eigenvalues bracket one and continuity
+along a two-dimensional great circle gives such a unit vector
+(the scalar case is immediate). The compression to its
+orthogonal complement has trace $N-1$, and induction completes
+the basis. Multiplying $A$ by the orthogonal matrix whose
+columns are this basis for $A^TA$ yields columns $a_i$ of norm
+one with unchanged $AA^T=Q$.
+
+For these actual probes the deterministic information is exactly
+$J_*$, and ordinary least squares achieves
+$\operatorname{tr}J_*^{-1}=\mathcal R_N$ at every source.
+Zero estimation provides the other bounded-ball upper.
+
+**Corollary 86.2.** Select the eigenvectors with indices from
+$m$ through $2m-1$ in the decreasing eigenvalue sequence of
+the full $K_L$. The analytic Schur spectrum theorem of
+§82 gives $\lambda_j\le Ce^{-c m^{1/d}}$
+on this chosen finite physical subspace. Consequently every
+adaptive policy using at most $N$ allowed centered product
+readings, with $N\ge m$, incurs bounded-ball risk at least
+
+$$
+\frac{1}{16}\min\{R^2,\,C^{-1}\sigma^2
+m^2 e^{c m^{1/d}}/N\}.
+$$
+
+The entire source family consists of smooth, mean-zero, fixed
+window sources, its radius is the weighted source energy
+norm, and the alternative law is chosen before the policy's
+private seed. Each finite-dimensional family also has a finite
+Sobolev embedding constant
+$B_{r,L,G}=\sup_{\|\theta\|=1}\|h_\theta\|_{H^r(\Sigma)}$.
+Thus the original physical smooth Sobolev radius-$M$ class
+contains this family with $R=M/B_{r,L,G}$, with the same
+energy-distance risk lower on that subfamily. No uniform bound
+on $B_{r,L,G}$ as the eigenmode block moves to high index is
+claimed. The matching logarithmic inverse upper remains open. Section 87
+handles the actual raw risk on each fixed finite-dimensional family.
+
+## 87. Exact finite-detuning variant of the same finite source family
+
+Work at a fixed admissible nonzero detuning $t$ in the original
+isolated ground interval. For the original normalized raw product
+returns in (77.1), write $\sigma_{\rm raw}>0$ for the native raw
+noise standard deviation. For a real unit centered cap factor $g$,
+the rescaled observation is
+
+$$
+\frac{t Z_t(g)}{\gamma(\Lambda+t)}
+=\langle C h_\theta,g\rangle+e_t(h_\theta,g)
+ +\frac{t\sigma_{\rm raw}}{\gamma(\Lambda+t)}\xi .
+$$
+
+At fixed $t$ the deterministic remainder is a real bounded
+bilinear form in the original source and second factor: the
+deterministic raw linearized measurement is linear in both of
+them and so is the centered residue. The uniform remainder
+bound of (77.1), extended by homogeneity in $g$, gives a
+bounded real linear map $M_t:\mathbb R^m\to Y$ with
+
+$$
+\langle M_t\theta,g\rangle
+=\langle Ch_\theta,g\rangle+e_t(h_\theta,g),
+\qquad \|M_t-M_0\|\le C_0|t|,
+$$
+
+where $M_0\theta=\sum_j\sqrt{\lambda_j}\theta_jg_j$.
+The operator bound follows by duality from
+$\|h_\theta\|_2\le \|w\|_\infty^{1/2}\|\theta\|$.
+It is uniform over the choice of the finite eigenfamily and
+$L$ for the fixed physical instance and window.
+
+Set $D_t=M_t^*M_t$ on $\mathbb R^m$ and
+$\sigma_t=|t|\sigma_{\rm raw}/|\gamma(\Lambda+t)|$.
+The original detuned experiment is equivalent, by the known
+scalar rescaling, to Gaussian rows $\langle M_t\theta,g_i\rangle$
+with independent standard deviation $\sigma_t$.
+For every sufficiently small nonzero $t$ satisfying
+
+$$
+C_0|t|<\min_j\sqrt{\lambda_j},
+$$
+
+$D_t$ is positive definite. More generally the following holds
+at every fixed admissible $t$ for which $D_t>0$.
+
+**Theorem 87.1.** For $N\ge m$, the minimax expected squared weighted
+source energy risk over this entire physical eigenmode source
+family, in the original raw fixed-detuning experiment with
+arbitrary sequential real unit mean-zero second factors and
+the fixed first factor $f_D$, is
+
+$$
+\mathcal R_N(t)=\frac{\sigma_t^2}{N}
+       \left(\operatorname{tr}D_t^{-1/2}\right)^2 .
+$$
+
+The bounded coefficient radius-$R$ risk obeys the same constants
+$\frac1{16}\min\{R^2,\mathcal R_N(t)\}$ and
+$\min\{R^2,\mathcal R_N(t)\}$ from the earlier theorem.
+
+Proof. The map $M_tD_t^{-1/2}$ is an isometry of $\mathbb R^m$
+into the actual centered cap Hilbert space $Y$.
+For any unit $g\in Y$, its row $z=M_t^*g$ satisfies
+$z^TD_t^{-1}z\le1$ by this isometry's adjoint contraction.
+Conversely every row $D_t^{1/2}a$ with $\|a\|=1$ is attained
+by the real unit physical second factor $g=M_tD_t^{-1/2}a$.
+The trace-information bound, arbitrary adaptive Gaussian-prior
+lower, anisotropic bounded-prior lower, and unit-frame attaining
+design thus apply with $D_t$ and $\sigma_t$.
+No additional measurement or extracted Laurent coefficient
+is assumed.
+
+Let $s_j$ denote the singular values of $M_0$ and $s_j(t)$
+those of $M_t$, both in decreasing order. The variational
+characterization gives $|s_j(t)-s_j|\le C_0|t|$.
+If $C_0|t|\le a\min_j s_j$ for any fixed $0<a<1$, this yields
+the fully quantitative comparison
+
+$$
+\frac{\sigma_t^2}{N(1+a)^2}\!
+   \left(\sum_j\lambda_j^{-1/2}\right)^2
+\le\mathcal R_N(t)\le
+\frac{\sigma_t^2}{N(1-a)^2}\!
+   \left(\sum_j\lambda_j^{-1/2}\right)^2 .
+$$
+
+All raw noise here remains the physical absolute raw standard
+deviation $\sigma_{\rm raw}$; the only scaling is the known
+detuning rescaling. This theorem treats each fixed finite
+physical source family and its actual finite-detuning readout
+Gram. It leaves uniform detuning sufficiency on the full
+Sobolev truth class and the exponent-$r$ inverse upper open.
+
+## 88. Proof provenance and physical scope
+
+This append continues Theory #548 at revision
+`3cb7667dd6a6abeedd696c18bfe6768bebb8d68d`.
+The source proofs are `../calderon-design/proof.txt`
+(SHA256 `a7637c087943aefd7fc4ca16f85a6d6f3be917c943198381f295884ffc118b0d`) and
+`../calderon-design/source-experiment.txt`
+(SHA256 `d77826d7e973a74b90f43a5271bbca6f08cb317238b0b64ab2d0e66f2b0bc59a`), dated 2026-12-06.
+
+The reciprocal Gaussian results were independently reviewed through
+the Pro broker (task `d4532a76-036a-4da7-9ad4-4d926d9e9e82`, observed
+`gpt_6_pro`, effort `pro`, terminal `stop`). The review verified
+the conditional posterior, trace geometry and anisotropic prior,
+and asked for explicit symmetrization of the two directed
+relative entropies in the finite-prior proof. The corrected proof
+above implements this suggestion. The later query-rank observation
+is a direct consequence of the same posterior formula.
+The initial reviewed proof bytes have SHA256 `19fc650467fa0a760e589c20c125be49fb12be8de82a53c8d900a22e2333a93a`.
+The second Pro review (task `0040f42d-5e00-4599-8d44-9171e42b5985`, observed
+`gpt_6_pro`, effort `pro`, terminal `stop`) verified the fixed
+source synthesis, exact integer unit-frame allocation, arbitrary
+predictable centered cap probes, and actual linearized detuning
+Gram and noise rescaling. The physical dependencies were checked
+against §§71,74–77 and the independently reviewed §§79–83.
+
+The new statistical results concern the exact centered mixed
+linear Gaussian channel on finite physical subfamilies, including
+its fixed actual nonzero detuning for the linearized raw model
+with the fixed first factor. The original source support,
+physical weighted cost, absolute raw noise and seed-independent
+parameter class persist. The Sobolev embedding constant for
+each finite source family is allowed to depend on that family.
+Uniform moving-family Sobolev conditioning, the full inverse-log
+upper, uniform sufficient detuning and nonlinear DKN Q5(1)
+remain open. Proofs are mathematical prose. Their formal
+declarations are queued for kernel verification.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,18 @@
+**Corollary 85.2 (Physical analytic degeneration).** If the probes
+belong to the fixed-window smooth subspace $G_k$ proved in
+§80, then $K\le C^2e^{-2ck}I_m$ and
+
+$$
+\sup\lambda_{\min}(J)\le
+\frac{EC^2 e^{-2ck}}{\sigma^2 m},\qquad
+\inf_{\mathrm{policy},\,\widehat\theta}\sup_\theta
+\mathbf E_\theta\|\widehat\theta-\theta\|^2
+\ge\frac{\sigma^2m^2 e^{2ck}}{EC^2}.
+$$
+
+For $m$ proportional to $k^d$ the quadratic dimension penalty
+and exponential physical energy penalty both persist with all
+basis probes smooth in one fixed strict measurement support.
+This is the exact statistical design consequence of the physical
+synthesis Gram. Section 87 treats a fixed-source finite-detuning model.
+

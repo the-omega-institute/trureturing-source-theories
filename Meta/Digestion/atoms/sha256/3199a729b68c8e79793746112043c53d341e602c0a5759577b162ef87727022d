@@ -1,0 +1,58 @@
+## 86. Exact fixed-query source inverse risk on physical Schur eigenmodes
+
+The reciprocal calibration experiment in §§84–85 varies a source
+intervention. The following consequence uses the original fixed
+unknown source and arbitrary centered cap test factors.
+
+Keep the physical notation of §§70–78 and the full projected row
+map $T_L:Y\to H_w$. Fix $L\ge0$ and any finite orthonormal
+eigenvectors $g_1,\ldots,g_m\in Y$ of $K_L=T_L^*T_L$, their
+positive eigenvalues being $\lambda_1,\ldots,\lambda_m$ (repeated
+eigenvalues are allowed). Put $D=\operatorname{diag}(\lambda_j)$.
+These are actual cap factors, analytic on a neighborhood of the
+measurement cap up to its boundary by the separated-collar
+argument for $T_L^*$, since $K_Lg_j=\lambda_jg_j$.
+
+The unknown source family is
+
+$$
+f_j=\lambda_j^{-1/2}T_Lg_j,\qquad
+h_\theta=w\sum_{j=1}^m\theta_jf_j,\qquad \theta\in\mathbb R^m.
+$$
+
+Each $f_j$ lies in the projected harmonic complement and is analytic
+near the window. The family is orthonormal in $H_w$ because
+$\langle T_Lg_i,T_Lg_j\rangle_w=\lambda_j\delta_{ij}$.
+Hence every $h_\theta$ is a real smooth source supported in the
+fixed strict source window, has all source harmonic moments
+through $L$ zero, and satisfies
+
+$$
+\int_{w>0}\frac{|h_\theta|^2}{w}\,dS=\|\theta\|^2,
+\qquad Ch_\theta=\sum_j\sqrt{\lambda_j}\theta_jg_j.
+$$
+
+Indeed the second identity is $T_L^*f_j=\sqrt{\lambda_j}g_j$,
+using the actual cap adjoint formula for projected rows.
+For arbitrary real unit $g\in Y$ the centered mixed-residue
+measurement with original first factor $f_D$ is a scalar
+$\langle Ch_\theta,g\rangle+\sigma\xi$ in the Gaussian residue
+experiment. Its row relative to $\theta$ is $z=D^{1/2}a$,
+where $a_j=\langle g,g_j\rangle_Y$ and $\|a\|\le1$.
+All rows with $\|a\|=1$ are attainable by the actual product
+$f_D\otimes\sum_j a_jg_j$ of unit factors. Factors outside the
+finite span provide no additional mean dependence because the
+entire centered data lie in the span.
+
+Let a measurable parameter-independent sequential policy use at most
+$N$ such readings (the query count in §§86–87),
+with independent Gaussian noises and private seed independent
+of the unknown source. Use expected squared source energy
+distance as loss. Orthogonal projection of an estimator's
+weighted density onto $\operatorname{span}(f_j)$ gives the
+coefficient estimate and can only decrease loss. Consequently
+minimax source risk equals minimax coefficient risk.
+The following formulas are for this exact centered-residue
+experiment. Finite detuning requires the physical raw error
+and noise scaling of §77.
+

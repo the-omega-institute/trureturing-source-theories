@@ -1,0 +1,145 @@
+## 86. Exact fixed-query source inverse risk on physical Schur eigenmodes
+
+The reciprocal calibration experiment in §§84–85 varies a source
+intervention. The following consequence uses the original fixed
+unknown source and arbitrary centered cap test factors.
+
+Keep the physical notation of §§70–78 and the full projected row
+map $T_L:Y\to H_w$. Fix $L\ge0$ and any finite orthonormal
+eigenvectors $g_1,\ldots,g_m\in Y$ of $K_L=T_L^*T_L$, their
+positive eigenvalues being $\lambda_1,\ldots,\lambda_m$ (repeated
+eigenvalues are allowed). Put $D=\operatorname{diag}(\lambda_j)$.
+These are actual cap factors, analytic on a neighborhood of the
+measurement cap up to its boundary by the separated-collar
+argument for $T_L^*$, since $K_Lg_j=\lambda_jg_j$.
+
+The unknown source family is
+
+$$
+f_j=\lambda_j^{-1/2}T_Lg_j,\qquad
+h_\theta=w\sum_{j=1}^m\theta_jf_j,\qquad \theta\in\mathbb R^m.
+$$
+
+Each $f_j$ lies in the projected harmonic complement and is analytic
+near the window. The family is orthonormal in $H_w$ because
+$\langle T_Lg_i,T_Lg_j\rangle_w=\lambda_j\delta_{ij}$.
+Hence every $h_\theta$ is a real smooth source supported in the
+fixed strict source window, has all source harmonic moments
+through $L$ zero, and satisfies
+
+$$
+\int_{w>0}\frac{|h_\theta|^2}{w}\,dS=\|\theta\|^2,
+\qquad Ch_\theta=\sum_j\sqrt{\lambda_j}\theta_jg_j.
+$$
+
+Indeed the second identity is $T_L^*f_j=\sqrt{\lambda_j}g_j$,
+using the actual cap adjoint formula for projected rows.
+For arbitrary real unit $g\in Y$ the centered mixed-residue
+measurement with original first factor $f_D$ is a scalar
+$\langle Ch_\theta,g\rangle+\sigma\xi$ in the Gaussian residue
+experiment. Its row relative to $\theta$ is $z=D^{1/2}a$,
+where $a_j=\langle g,g_j\rangle_Y$ and $\|a\|\le1$.
+All rows with $\|a\|=1$ are attainable by the actual product
+$f_D\otimes\sum_j a_jg_j$ of unit factors. Factors outside the
+finite span provide no additional mean dependence because the
+entire centered data lie in the span.
+
+Let a measurable parameter-independent sequential policy use at most
+$N$ such readings (the query count in §§86–87),
+with independent Gaussian noises and private seed independent
+of the unknown source. Use expected squared source energy
+distance as loss. Orthogonal projection of an estimator's
+weighted density onto $\operatorname{span}(f_j)$ gives the
+coefficient estimate and can only decrease loss. Consequently
+minimax source risk equals minimax coefficient risk.
+The following formulas are for this exact centered-residue
+experiment. Finite detuning requires the physical raw error
+and noise scaling of §77.
+
+**Theorem 86.1.** For $N\ge m$, unconstrained $\theta\in\mathbb R^m$,
+the exact adaptive minimax squared source energy risk is
+
+$$
+\mathcal R_N=\frac{\sigma^2}{N}
+  \left(\sum_{j=1}^m\lambda_j^{-1/2}\right)^2.
+$$
+
+For $\|\theta\|\le R$, $R>0$, the optimal risk satisfies
+
+$$
+\frac1{16}\min\{R^2,\mathcal R_N\}
+\le \mathcal R_{N,R}\le\min\{R^2,\mathcal R_N\}.
+$$
+
+For $N<m$ the unbounded-coefficient risk is infinite.
+
+Proof. The realized conditional information matrix
+$J=\sigma^{-2}\sum_i z_i z_i^T$ satisfies the same pathwise
+trace bound as in §85, with Gram matrix $D$
+and budget $N$:
+
+$$
+\operatorname{tr}(D^{-1}J)
+=\sigma^{-2}\sum_i\|a_i\|^2\le N/\sigma^2 .
+$$
+
+The Gaussian posterior proof and bounded anisotropic sign-prior
+proof there apply to the full history because the row is the
+same function of the seed and previous observations at each
+parameter. Their lower bounds use only this pathwise trace
+constraint. Below $m$ the rank bound on $J$ gives the infinite
+unbounded minimax risk.
+
+For the exact upper bound when $N\ge m$ we show that
+$J_*=(N/(\sigma^2\operatorname{tr}D^{-1/2}))D^{1/2}$
+is attained using exactly $N$ unit physical probes, rather
+than a fractional allocation of repeated coordinate queries.
+Put $Q=\sigma^2D^{-1/2}J_*D^{-1/2}$, which is positive
+semidefinite of trace $N$. Any $m$-dimensional real
+positive semidefinite $Q$ of trace $N$ has a decomposition
+$Q=\sum_{i=1}^N a_i a_i^T$ with $\|a_i\|=1$ when $N\ge m$.
+To see this, diagonalize $Q$ with eigenvalues $\mu_j$.
+Let $A$ be an $m\times N$ matrix with $AA^T=Q$ and with
+$A^TA$ having the $\mu_j$ and $N-m$ zero eigenvalues,
+obtained by the rectangular spectral square root.
+A real symmetric $N\times N$ matrix of trace $N$ has an
+orthonormal basis of vectors each with quadratic form one.
+Indeed its extreme eigenvalues bracket one and continuity
+along a two-dimensional great circle gives such a unit vector
+(the scalar case is immediate). The compression to its
+orthogonal complement has trace $N-1$, and induction completes
+the basis. Multiplying $A$ by the orthogonal matrix whose
+columns are this basis for $A^TA$ yields columns $a_i$ of norm
+one with unchanged $AA^T=Q$.
+
+For these actual probes the deterministic information is exactly
+$J_*$, and ordinary least squares achieves
+$\operatorname{tr}J_*^{-1}=\mathcal R_N$ at every source.
+Zero estimation provides the other bounded-ball upper.
+
+**Corollary 86.2.** Select the eigenvectors with indices from
+$m$ through $2m-1$ in the decreasing eigenvalue sequence of
+the full $K_L$. The analytic Schur spectrum theorem of
+§82 gives $\lambda_j\le Ce^{-c m^{1/d}}$
+on this chosen finite physical subspace. Consequently every
+adaptive policy using at most $N$ allowed centered product
+readings, with $N\ge m$, incurs bounded-ball risk at least
+
+$$
+\frac{1}{16}\min\{R^2,\,C^{-1}\sigma^2
+m^2 e^{c m^{1/d}}/N\}.
+$$
+
+The entire source family consists of smooth, mean-zero, fixed
+window sources, its radius is the weighted source energy
+norm, and the alternative law is chosen before the policy's
+private seed. Each finite-dimensional family also has a finite
+Sobolev embedding constant
+$B_{r,L,G}=\sup_{\|\theta\|=1}\|h_\theta\|_{H^r(\Sigma)}$.
+Thus the original physical smooth Sobolev radius-$M$ class
+contains this family with $R=M/B_{r,L,G}$, with the same
+energy-distance risk lower on that subfamily. No uniform bound
+on $B_{r,L,G}$ as the eigenmode block moves to high index is
+claimed. The matching logarithmic inverse upper remains open. Section 87
+handles the actual raw risk on each fixed finite-dimensional family.
+

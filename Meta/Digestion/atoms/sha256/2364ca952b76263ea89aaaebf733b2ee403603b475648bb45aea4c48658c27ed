@@ -1,0 +1,13 @@
+**Theorem 84.1 (Information-energy characterization).** Every realized $J$ is positive semidefinite and
+obeys $\operatorname{tr}(K^{-1}J)\le E/\sigma^2$. Conversely,
+every positive semidefinite $J$ satisfying that inequality has a
+nonadaptive realization with at most $m$ smooth physical sources
+and total energy $\sigma^2\operatorname{tr}(K^{-1}J)$.
+
+Proof. Sum the individual source-energy inequalities. Conversely,
+factor the matrix $\sigma^2 J$ as a sum of at most $m$ rank-one
+matrices $z_i z_i^T$ using the real spectral decomposition.
+Each $z_i$ has an attaining smooth source from Theorem 74.1
+with exactly zero low moments and energy $z_i^TK^{-1}z_i$.
+Summing proves the claim.
+
