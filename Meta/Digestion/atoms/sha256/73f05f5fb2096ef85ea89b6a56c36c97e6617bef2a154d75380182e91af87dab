@@ -1,0 +1,55 @@
+**Theorem 679.1 (Explicit resonant potentials and strict SOS).** Suppose $a=\eta x$, $b=\eta y$, $\eta>0$. Define the scalars
+
+$$
+ \mu=M(x,y),\quad s=\sqrt{xy},\quad D_*=\mu/2-s^2,\quad
+ t_*=s(\mu-s),\quad \Delta=t_*^2/D_*,\quad
+ C_*=t_*-\Delta,\quad L_*=1/2-\mu.
+$$
+
+The positive definite potentials
+
+$$
+ X=\eta\operatorname{diag}(x^2/2-t_*,\,xy/2+t_*),\qquad
+ Y=\eta\operatorname{diag}(xy/2,\,y^2/2)
+\tag{679.2}
+$$
+
+have traces $a/2,b/2$. For every complex retained block $H'=\left(\begin{smallmatrix}u&v\\w&z\end{smallmatrix}\right)$, their exact slack is
+
+$$
+ \begin{aligned}
+ &\operatorname{Tr}(XH'H'^*)+\operatorname{Tr}(YH'^*H')
+                          -\Gamma_{a,b,0}(H)\\
+ &\qquad=\eta\bigl[(xL_*-t_*)|u|^2+(yL_*+t_*)|z|^2
+                         +L_*|v|^2+C_*|v-w|^2\bigr].
+ \end{aligned}
+\tag{679.3}
+$$
+
+All four coefficients on the right are strictly positive. Reversing $a,b$ exchanges $X,Y$ and replaces $H$ by its adjoint.
+
+Proof. Let $f=(F_0)'_{+-}$, so $|f|=h/(x-y)$. The diagonal entries of $J'$ vanish, and its off-diagonal entries are
+
+$$
+ f[k_1/\mu_{a,b}-(cy+dx)],\qquad
+ f[k_2/\mu_{a,b}-(cx+dy)].
+$$
+
+For $\eta=1$, resonance gives $k_1=\mu/2$, $k_2=s^2$, $cy+dx=1-s$, $cx+dy=s$. The normalized correction vector on $(v,w)$ is therefore, up to a common sign, $(-(D_*-t_*),-t_*)/\sqrt{D_*}$. Consequently
+
+$$
+ \Gamma_{x,y,0}(H)=\mu x|u|^2+\mu y|z|^2
+ +(\mu-s^2-2t_*+\Delta)|v|^2+(s^2+\Delta)|w|^2
+                         +2C_*\operatorname{Re}(\overline v w).
+\tag{679.4}
+$$
+
+Substitution proves (679.3). To check strictness, the logarithmic-mean inequalities and a sharper comparison give
+
+$$
+ s<\mu<1/2,\qquad \mu<\frac{1+2s}{4},\qquad
+ 0<t_*<sL_*,\qquad D_*-t_*=\mu(1/2-s)>0.
+$$
+
+Indeed write $x=s e^v$, $y=s e^{-v}$, $v>0$. The sharper comparison is $2\tanh(v/2)<v$, following from $(\tanh u)'<1$ for $u>0$; the other mean inequalities follow from $\sinh v>v$ and $\tanh v<v$. Thus $D_*>t_*>0$, $C_*=t_*(1-t_*/D_*)>0$, and $xL_*-t_*>0$ since $x>s$. Also $t_*<s(1/2-s)\le1/16$, whereas $x^2/2>1/8$, proving positivity of the only potentially problematic entry of $X$. The remaining entries and $yL_*+t_*$ are positive. Finally $\mathcal K$ scales by $\eta$, $J$ is unchanged and $\kappa$ scales by $1/\eta$, proving the stated homogeneity.
+

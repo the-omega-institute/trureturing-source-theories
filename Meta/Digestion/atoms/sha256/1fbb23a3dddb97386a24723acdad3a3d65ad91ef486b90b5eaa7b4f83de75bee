@@ -1,0 +1,82 @@
+**Theorem 681.2 (Failure of shared half-trace source potentials).** For every coherent faithful $P$, take the faithful environmental density
+
+$$
+ \omega=\operatorname{diag}(x/2,x/2,y/2,y/2).
+$$
+
+There are no positive semidefinite matrices $L_i,R_i$, with $\operatorname{Tr}L_i=\operatorname{Tr}R_i=\omega_i/2$, such that every oriented link $i<j$ obeys
+
+$$
+ \Gamma_{\omega_i,\omega_j,0}(H)
+ \le\operatorname{Tr}(L_iHH^*)+\operatorname{Tr}(R_jH^*H)
+ \quad\text{for all }H.
+\tag{681.3}
+$$
+
+Indeed, at resonance $a=\eta x,b=\eta y$, the test $H'=E_{-+}$ satisfies
+
+$$
+ \operatorname{Tr}((aP/2)HH^*)+\operatorname{Tr}((bP/2)H^*H)=\eta xy,
+ \qquad \Gamma_{a,b,0}(H)=\eta(xy+\Delta)>\eta xy.
+\tag{681.4}
+$$
+
+The equal-weight link $(1,2)$ forces $L_1=xP/4$, and $(3,4)$ forces $R_4=yP/4$, by Proposition 681.1. Link $(1,4)$ contradicts (681.4) with $\eta=1/2$. This permits different left and right potentials and dependence on each individual environmental eigenvector; neither freedom avoids the obstruction.
+
+An exact physical fixture makes the source restriction explicit. Choose
+
+$$
+ P=\begin{pmatrix}1/2&3/10\\3/10&1/2\end{pmatrix},\quad
+ x=4/5,\quad y=1/5,\quad
+ \omega=\operatorname{diag}(2/5,2/5,1/10,1/10),\quad L_4=\log4.
+$$
+
+Then $\mu=3/(5L_4)$, $D_*=3/(10L_4)-4/25$, $t_*=6/(25L_4)-4/25$, and
+
+$$
+ \Delta=\frac{8(3-2L_4)^2}{25L_4(15-8L_4)},\qquad
+ 0.003053382282666855<\Delta<0.003053382282666857.
+\tag{681.5}
+$$
+
+For link $(1,4)$ the common-potential cost is $2/25$, and the actual source excess is $\Delta/2>0.0015266911413334275$. With the real eigenvectors $|\pm\rangle=(1,\pm1)^{\mathsf T}/\sqrt2$, the test is the collapse-basis matrix
+
+$$
+ H=|{-}\rangle\langle{+}|=\frac12\begin{pmatrix}1&1\\-1&-1\end{pmatrix}.
+$$
+
+Use the actual maps at $a=2/5,b=1/10$, writing $\widehat\mu=\mu/2$. They have $J'_{-+}=-t_*/(2\mu)$ and $\widehat\kappa=D_*/(2\mu^2)$. The source Riesz representative, with $W=0$, is
+
+$$
+ \begin{gathered}
+ Z=\mathcal K_{a,b}H,\qquad
+ s_0=\langle J,H\rangle/\widehat\kappa=-\mu t_*/D_*,\qquad
+ u=s_0,\quad v=0,\qquad
+ T=Z+\mathcal K_{a,b}(\operatorname{diag}(s_0,0))/\widehat\mu,\\
+ F=Z+Js_0,\qquad
+ \mathcal E=\langle Z,\mathcal K_{a,b}^{-1}Z\rangle
+                    +\widehat\kappa|s_0|^2
+       =\operatorname{Re}\langle H,F\rangle
+       =\frac12(xy+\Delta)>0.
+ \end{gathered}
+\tag{681.6}
+$$
+
+Explicitly set $D=T\otimes|1\rangle\langle4|+T^*\otimes|4\rangle\langle1|$, $U=s_0(|1\rangle\langle4|+|4\rangle\langle1|)$ and $V=W=0$. These are Hermitian where required, with $\operatorname{Tr}_E D=0$ and all reference means zero. For $B_1=\operatorname{diag}(U,0)$,
+
+$$
+ P\otimes\omega+tD\ge(1/50-|t|\|D\|)I,\qquad
+ I_2\otimes\omega+tB_1\ge(1/10-|t|\|B_1\|)I.
+$$
+
+Both are positive for sufficiently small $|t|$; the reference congruence of §667 preserves faithfulness and the exact marginals. Its physical loss is $\mathcal Q=2\mathcal E>0$. Thus (681.4) is witnessed by the genuine physical source Riesz direction, not an arbitrary positive correction.
+
+The supplied `petz/proof.txt` is the derivation of this batch (repo-derived), using the physical source (667.1)–(667.7) at Theory revision `e9313f8bc8eba08440ab251a57fcb161a2955015`. Its adjacent exact `replay.py`, rerun with Python 3.12 and SymPy, verifies the source coefficients, resonant SOS, traces, uniqueness equations and physical Riesz identities. The numerical enclosure in (681.5) follows by rational interval arithmetic from
+
+$$
+ l_N=4\sum_{j=0}^{N-1}\frac1{3^{2j+1}(2j+1)},\qquad
+ 0<\log4-l_N<\frac{4}{3^{2N+1}(2N+1)}\frac98,\qquad N=64.
+$$
+
+The universal inequalities are proved above; this replay uses no optimizer. The ordinary-Petz setting and external source attribution remain those of §667 and [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2). No literature-novelty or Lean/kernel-verification claim is made. The obstruction concerns only shared half-trace $\Gamma_0$ endpoint potentials: it neither rules out a full-$\Gamma$ certificate using $W$ slack, as in §676, nor changes the bounded-contrast all-support bound or half-mass equality result of §§677–678. General coherent all-support contrasts are not resolved by this append.
+
