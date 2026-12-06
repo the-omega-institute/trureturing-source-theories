@@ -1,0 +1,50 @@
+**Proposition 312.1 (exact budget).** Define the nonnegative offset occupation budget
+$$
+ A_\beta(\rho)=\sum_j b_jw_j.
+$$
+Then, at every rank,
+$$
+ D(\rho\Vert D_{\boldsymbol t})=H+\sum_j[t_jw_j+\log(1+q_j)],
+ \qquad
+ \Delta=E_{W,p}-\alpha H+\alpha A_\beta+\sum_j\mathcal B_j,
+ \tag{312.4}
+$$
+where the two actual mixed traces occur with the following coefficients:
+$$
+ \mathcal B_j=c_p\left[
+    \left(\frac1{1+q_j}-g\right)w_j
+    +\frac{q_j}{1+q_j}(1-w_j)
+    -\frac{u_j}{1+q_j}M_j-\frac{v_j}{1+q_j}M'_j
+                   \right]-\alpha\log(1+q_j).
+ \tag{312.5}
+$$
+Equivalently, the complete cold remainder after removing only the warm entropy is
+$$
+ R_j:=\alpha b_jw_j+\mathcal B_j
+     =E_{p,t_j}(\rho;J_{m+j})
+         -\alpha[t_jw_j+\log(1+q_j)].
+ \tag{312.6}
+$$
+
+Proof. Dividing the cold energy in (299.2) by $e^{t_j}$ gives
+$$
+ E_{p,t_j}=\frac{c_p}{1+q_j}
+       [w_j+q_j(1-w_j)-u_jM_j-v_jM'_j].
+$$
+Subtract the exact Gibbs field and use $\alpha t_j=c_pg-\alpha b_j$. This proves all three identities. In particular the offset field has a positive sign. $\square$
+
+Let $\delta=\min_{p\in I}\min(r,s)>0$. Positivity and Schatten Hölder give $0\le M_j,M'_j\le1$. Since $1-g=O(a_\star)$, (312.5) gives, uniformly over all densities and $p\in I$,
+$$
+ \left|\sum_j\mathcal B_j\right|
+ \le C_I\left(a_\star+\sum_j e^{-\delta t_j}\right)=o(1).
+ \tag{312.7}
+$$
+Constants also depend on the fixed finite system. If every offset is bounded by a fixed $L$, then $q_j=O_L(e^{-\beta})$, $e^{-\beta}\le a_\star^2/4$, and
+$$
+ \frac{\mathcal B_j}{c_pa_\star}
+   =w_j-\omega e^{rb_j}M_j-(1-\omega)e^{sb_j}M'_j+O_{I,L}(a_\star),
+ \qquad \omega=\frac{u}{a_\star}.
+ \tag{312.8}
+$$
+Indeed $(1+q_j)^{-1}-g=a_\star+O_L(a_\star^2)$. Both expansions are uniform at boundary rank. Matrix powers are jointly continuous in $(p,\rho)$ there because $r,s\in[\delta,1-\delta]$.
+

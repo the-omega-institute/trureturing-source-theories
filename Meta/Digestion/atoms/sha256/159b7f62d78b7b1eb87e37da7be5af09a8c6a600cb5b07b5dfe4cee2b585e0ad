@@ -1,0 +1,18 @@
+## 313. Sharp faithful compact variational limits at three scales
+
+Fix a nonempty compact set $\mathcal K$ of faithful densities, in the same physical gauge, and define
+$$
+ \mathcal Z=\mathcal K\cap\{D_W\otimes\sigma:
+                    \sigma\ge0,\ \operatorname{Tr}\sigma=1\}.
+ \tag{313.1}
+$$
+This is the exact common warm zero set for every $p>1$. To recall why, the scalar inequality (301.3) gives
+$$
+ E_{W,p}(\rho)\ge
+ \sum_i\frac2{1+e^{\beta_i^W}}
+   \|e^{\beta_i^W/2}\sqrt\rho J_i-J_i\sqrt\rho\|_2^2.
+ \tag{313.2}
+$$
+The quadratic form is independent of $p$. On Hermitian matrices its kernel is
+$\{\sqrt{D_W}\otimes T:T=T^*\}$: the warm occupation projections recover all diagonal sign strings, so the jumps and adjoints generate the full warm matrix algebra. Their commutant is the arbitrary cold algebra. Positivity and normalization give exactly $\rho=D_W\otimes\sigma$. Conversely, these products satisfy every warm intertwining equation and have zero warm energy. The same argument works at zero eigenvalues and when the warm tuple is empty.
+

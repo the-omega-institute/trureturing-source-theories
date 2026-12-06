@@ -795,3 +795,426 @@ Proof. Use (308.4) for the warm term, write $H=D_W^{\,C}(\rho)-S(\rho_C)$, and u
 The sign correction was found in the independent Codex CLI audit of the thermal derivation. The occupied-line entropy identity, data processing under the actual signed reset and the resulting positivity bound give the corrected proof.
 
 ## 追加锚（本行以下为增补区）
+
+## 312. Asynchronous cold temperatures and the exact occupation budget
+
+We retain the ordinary trace, complete relative entropy, literal forward signed jumps and unhalved energy of §§299–305. Jinsong Wu supplies the original functional and problem: [Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The equal-temperature warm-kernel and square-root arguments are those of §§301,303–305. The bounded-offset case below reuses the owner's supplied `cold-temperature-offsets.txt`; we give its exact normalization and proof together with the larger offset regimes. Theory was read at revision `24128d5cd50dddc39e0b7507890bd1aef336feed`.
+
+Fix a finite warm tuple with physical inverse temperatures $\beta_i^W\ge0$, a nonempty cold tuple of size $k$, and arbitrary fixed exchange signs. All cold physical inverse temperatures $t_j$ tend to infinity. Set
+$$
+ \beta=\max_{1\le j\le k}t_j,\qquad b_j=\beta-t_j\ge0,
+ \qquad \min_j b_j=0,\qquad
+ D_{\boldsymbol t}=D_W\otimes\bigotimes_{j=1}^k d_{t_j}.
+ \tag{312.1}
+$$
+For large $\beta$, this is also the cap of the whole physical tuple. It is the actual cap, not an independently chosen upper bound. A site attaining it may vary. Here $d_t=\operatorname{diag}(e^{-t},1)/(1+e^{-t})$. Use the same forward-string gauge as (299.1): $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, and each jump is $e_i$ times its diagonal sign string on earlier sites. Warm jumps act only on warm factors. Write the actual cold jumps as
+$$
+ J_{m+j}=P_j\otimes L_j,\qquad [P_j,D_W]=0,\qquad
+ L_jL_j^*=Q_j^C,quad L_j^*L_j=I-Q_j^C,
+ \quad Q_j^C=|0\rangle\langle0|_j.
+ \tag{312.2}
+$$
+The cold operator $L_j$ retains all its earlier cold sign factors. It is not replaced by an unsigned commuting jump.
+
+Throughout, $p$ belongs to a fixed compact interval $I=[p_-,p_+]\subset(1,\infty)$, unless a single $p>1$ is explicitly fixed. Put
+$$
+ r=1/p,\quad s=1/p'=1-r,\quad c_p=pp'/2,\quad
+ u=e^{-r\beta},\quad v=e^{-s\beta},\quad a_\star=u+v,
+ \quad g=\frac{(1-u)(1-v)}{1-uv},\quad
+ \alpha=\alpha_p(\beta)=\frac{c_pg}{\beta}.
+ \tag{312.3}
+$$
+Thus $0<g<1$, $g\to1$ uniformly on $I$, and $\alpha\asymp\beta^{-1}$. For each site put
+$$
+ q_j=e^{-t_j},\quad u_j=e^{-rt_j}=u e^{rb_j},\quad
+ v_j=e^{-st_j}=v e^{sb_j},\quad
+ w_j=\operatorname{Tr}\rho(I_W\otimes Q_j^C),
+$$
+$$
+ M_j=\operatorname{Tr}(\rho^sJ_{m+j}\rho^rJ_{m+j}^*),\qquad
+ M'_j=\operatorname{Tr}(\rho^rJ_{m+j}\rho^sJ_{m+j}^*),
+ \qquad H=\operatorname{Tr}\rho\log\rho-
+       \operatorname{Tr}\rho_W\log D_W.
+$$
+All formulas include singular densities, using $0\log0=0$. The deficit is exactly the physical one in (299.2), with each cold energy evaluated at its own $t_j$ and with reference $D_{\boldsymbol t}$ and coefficient at the actual cap $\beta$.
+
+**Proposition 312.1 (exact budget).** Define the nonnegative offset occupation budget
+$$
+ A_\beta(\rho)=\sum_j b_jw_j.
+$$
+Then, at every rank,
+$$
+ D(\rho\Vert D_{\boldsymbol t})=H+\sum_j[t_jw_j+\log(1+q_j)],
+ \qquad
+ \Delta=E_{W,p}-\alpha H+\alpha A_\beta+\sum_j\mathcal B_j,
+ \tag{312.4}
+$$
+where the two actual mixed traces occur with the following coefficients:
+$$
+ \mathcal B_j=c_p\left[
+    \left(\frac1{1+q_j}-g\right)w_j
+    +\frac{q_j}{1+q_j}(1-w_j)
+    -\frac{u_j}{1+q_j}M_j-\frac{v_j}{1+q_j}M'_j
+                   \right]-\alpha\log(1+q_j).
+ \tag{312.5}
+$$
+Equivalently, the complete cold remainder after removing only the warm entropy is
+$$
+ R_j:=\alpha b_jw_j+\mathcal B_j
+     =E_{p,t_j}(\rho;J_{m+j})
+         -\alpha[t_jw_j+\log(1+q_j)].
+ \tag{312.6}
+$$
+
+Proof. Dividing the cold energy in (299.2) by $e^{t_j}$ gives
+$$
+ E_{p,t_j}=\frac{c_p}{1+q_j}
+       [w_j+q_j(1-w_j)-u_jM_j-v_jM'_j].
+$$
+Subtract the exact Gibbs field and use $\alpha t_j=c_pg-\alpha b_j$. This proves all three identities. In particular the offset field has a positive sign. $\square$
+
+Let $\delta=\min_{p\in I}\min(r,s)>0$. Positivity and Schatten Hölder give $0\le M_j,M'_j\le1$. Since $1-g=O(a_\star)$, (312.5) gives, uniformly over all densities and $p\in I$,
+$$
+ \left|\sum_j\mathcal B_j\right|
+ \le C_I\left(a_\star+\sum_j e^{-\delta t_j}\right)=o(1).
+ \tag{312.7}
+$$
+Constants also depend on the fixed finite system. If every offset is bounded by a fixed $L$, then $q_j=O_L(e^{-\beta})$, $e^{-\beta}\le a_\star^2/4$, and
+$$
+ \frac{\mathcal B_j}{c_pa_\star}
+   =w_j-\omega e^{rb_j}M_j-(1-\omega)e^{sb_j}M'_j+O_{I,L}(a_\star),
+ \qquad \omega=\frac{u}{a_\star}.
+ \tag{312.8}
+$$
+Indeed $(1+q_j)^{-1}-g=a_\star+O_L(a_\star^2)$. Both expansions are uniform at boundary rank. Matrix powers are jointly continuous in $(p,\rho)$ there because $r,s\in[\delta,1-\delta]$.
+
+## 313. Sharp faithful compact variational limits at three scales
+
+Fix a nonempty compact set $\mathcal K$ of faithful densities, in the same physical gauge, and define
+$$
+ \mathcal Z=\mathcal K\cap\{D_W\otimes\sigma:
+                    \sigma\ge0,\ \operatorname{Tr}\sigma=1\}.
+ \tag{313.1}
+$$
+This is the exact common warm zero set for every $p>1$. To recall why, the scalar inequality (301.3) gives
+$$
+ E_{W,p}(\rho)\ge
+ \sum_i\frac2{1+e^{\beta_i^W}}
+   \|e^{\beta_i^W/2}\sqrt\rho J_i-J_i\sqrt\rho\|_2^2.
+ \tag{313.2}
+$$
+The quadratic form is independent of $p$. On Hermitian matrices its kernel is
+$\{\sqrt{D_W}\otimes T:T=T^*\}$: the warm occupation projections recover all diagonal sign strings, so the jumps and adjoints generate the full warm matrix algebra. Their commutant is the arbitrary cold algebra. Positivity and normalization give exactly $\rho=D_W\otimes\sigma$. Conversely, these products satisfy every warm intertwining equation and have zero warm energy. The same argument works at zero eigenvalues and when the warm tuple is empty.
+
+**Theorem 313.1.** The following limits hold uniformly for $p\in I$.
+
+(i) Suppose $b_j\to b_j^*<\infty$ for every site. Set
+$$
+ F_b=\sum_j b_j^*Q_j^C.
+$$
+If $\mathcal Z\ne\varnothing$, then
+$$
+ \sup_{p\in I}\left|
+   \beta\min_{\rho\in\mathcal K}\Delta_{p,\boldsymbol t}(\rho)
+    -c_p\min_{D_W\otimes\sigma\in\mathcal Z}
+                  [S(\sigma)+\operatorname{Tr}\sigma F_b]
+                         \right|\longrightarrow0.
+ \tag{313.3}
+$$
+Every minimizing product in the right side, held fixed as the temperatures vary, attains this coefficient at leading order. The coefficient is strictly positive.
+
+(ii) Suppose $B=\max_j b_j\to\infty$, $B=o(\beta)$, and
+$b_j/B\to\ell_j$. Then $\ell_j\ge0$, $\max_j\ell_j=1$, $\min_j\ell_j=0$. Set $F_\ell=\sum_j\ell_j Q_j^C$. If $\mathcal Z\ne\varnothing$, then
+$$
+ \sup_{p\in I}\left|
+   \frac\beta B\min_{\rho\in\mathcal K}\Delta_{p,\boldsymbol t}(\rho)
+    -c_p\min_{D_W\otimes\sigma\in\mathcal Z}
+                       \operatorname{Tr}\sigma F_\ell
+                         \right|\longrightarrow0.
+ \tag{313.4}
+$$
+This coefficient is attained at leading order by every minimizing product, and is strictly positive. Entropy contributes only at the smaller scale $\beta^{-1}$ in this limit.
+
+In either (i) or (ii), if $\mathcal Z=\varnothing$, the unscaled minimum converges uniformly to $\min_{\mathcal K}E_{W,p}$, which has a common strictly positive lower bound for $p\in I$.
+
+(iii) Suppose $t_j/\beta\to\vartheta_j\in[0,1]$, with at least one $\vartheta_j<1$, while still $t_j\to\infty$ for every site. Necessarily $\max_j\vartheta_j=1$. Put
+$$
+ F_\vartheta=\sum_j(1-\vartheta_j)Q_j^C,\qquad
+ \mathcal V_{p,\vartheta}(\rho)=E_{W,p}(\rho)
+                  +c_p\operatorname{Tr}\rho(I_W\otimes F_\vartheta).
+$$
+On the full density space, uniformly for $p\in I$,
+$$
+ \Delta_{p,\boldsymbol t}\longrightarrow\mathcal V_{p,\vartheta},
+ \qquad
+ \sup_{p\in I}\left|
+     \min_{\mathcal K}\Delta_{p,\boldsymbol t}
+       -\min_{\mathcal K}\mathcal V_{p,\vartheta}\right|
+            \longrightarrow0.
+ \tag{313.5}
+$$
+The minimum on the right is attained and has a strictly positive lower bound on $I$. At each fixed $p$, every minimizer of $\mathcal V_{p,\vartheta}$ held fixed attains the limiting value. This last variational problem keeps the warm energy; an order-one occupation field does not in general justify restricting the minimization to $\mathcal Z$.
+
+Consequently each of the three regimes has eventual strict positivity on every fixed faithful compactum, uniformly on compact exponent intervals. These are variational asymptotics for the exact finite-state functional, with attainment at the stated scale.
+
+Proof. In (i), (312.8) gives $\beta\sum_j\mathcal B_j\to0$ uniformly and $\Delta\to E_{W,p}$. At any warm product, $H=-S(\sigma)$, and $A_\beta\to\operatorname{Tr}\sigma F_b$. Evaluation at an attained minimizer of entropy plus field proves the upper bound in (313.3). For a lower bound take actual minimizers with $\beta_n\to\infty$ and $p_n\in I$, and extract a convergent subsequence $p_n\to p_*$, $\rho_n\to\rho_*$. The upper bound and boundedness of $H,A_\beta$ give $E_{W,p_n}(\rho_n)=O(\beta_n^{-1})$, so $\rho_*\in\mathcal Z$. In
+$$
+ \beta\Delta=\beta E_{W,p}+c_pg[-H+A_\beta]
+                          +\beta\sum_j\mathcal B_j
+$$
+the first term is nonnegative, and the remaining limit is at least the asserted entropy-plus-field minimum. Compactness in $p$ proves the uniform statement by the same subsequence argument. Entropy of a faithful cold density in fixed dimension $2^k\ge2$ has a strictly positive minimum on $\mathcal Z$; the field is nonnegative.
+
+In (ii), $t_j\ge\beta-B=(1-o(1))\beta$, so
+$$
+ \frac\beta B\sum_j\mathcal B_j\to0,\qquad
+ \frac\beta B\alpha H=O(B^{-1})\to0,\qquad
+ \frac\beta B\alpha A_\beta
+       =c_pg\sum_j\frac{b_j}{B}w_j.
+$$
+A minimizing product gives an $O(B/\beta)$ upper bound. Actual minimizers have $E_{W,p}=O(B/\beta)\to0$ and hence cluster in $\mathcal Z$. Dropping their nonnegative rescaled warm energies proves the matching lower bound. The field $F_\ell$ is a nonzero positive matrix, so its expectation on the compact faithful cold factors of $\mathcal Z$ has a positive minimum. If $\mathcal Z$ is empty in either case, uniform convergence to $E_{W,p}$ and its common zero set prove the asserted positive limit.
+
+Finally, in (iii), $H$ is bounded on the whole state space, (312.7) tends to zero, and
+$$
+ \alpha A_\beta=c_pg\sum_j(1-t_j/\beta)w_j
+       \longrightarrow c_p\operatorname{Tr}\rho(I_W\otimes F_\vartheta)
+$$
+uniformly. This proves (313.5) and attainment by compactness. Faithful compactness supplies $\lambda>0$ with $\rho\ge\lambda I$ on $\mathcal K$. Because $F_\vartheta\ne0$,
+$\operatorname{Tr}\rho(I_W\otimes F_\vartheta)\ge
+\lambda\operatorname{Tr}(I_W\otimes F_\vartheta)>0$. Together with $E_{W,p}\ge0$ this proves uniform strict positivity. This argument allows $\vartheta_j=0$, since each actual $t_j$ still diverges. $\square$
+
+## 314. Explicit minima on a faithful spectral floor
+
+For completeness, the faithful-floor calculation used in the bounded-offset draft gives exact coefficients in both small-field regimes. Let $d_W=2^m$, $d_C=2^k$, and
+$$
+ \mathcal K_\lambda=\{\rho:\operatorname{Tr}\rho=1,\ \rho\ge\lambda I\},
+ \quad 0<\lambda\le(d_Wd_C)^{-1},\qquad
+ l=\frac{\lambda}{\lambda_{\min}(D_W)}.
+$$
+Its warm zero set is nonempty exactly when $l\le1/d_C$. In that case a product is feasible precisely when $\sigma\ge lI_C$, so every feasible cold factor is
+$$
+ \sigma=lI_C+(1-d_Cl)\tau,\qquad \tau\text{ a density}.
+$$
+For any of the fields $F_b,F_\ell$, the occupied vector is in its kernel. Decompose $\tau$ into pure states. Concavity of entropy plus linearity of the field shows that the minimum of $S(\sigma)+\operatorname{Tr}\sigma F_b$ is achieved by a pure $\tau$. All resulting $\sigma$ have the same eigenvalues
+$$
+ 1-(d_C-1)l,\ l,\ldots,l.
+$$
+Taking its distinguished eigenvector in $\ker F_b$ minimizes the field. Thus the coefficient in (313.3) is exactly
+$$
+ c_p\left[
+  S\bigl(\operatorname{diag}(1-(d_C-1)l,l,\ldots,l)\bigr)
+       +l\operatorname{Tr}F_b\right].
+ \tag{314.1}
+$$
+The coefficient in (313.4) is exactly
+$$
+ c_p l\operatorname{Tr}F_\ell
+       =c_p l\frac{d_C}{2}\sum_j\ell_j.
+ \tag{314.2}
+$$
+The formulas also hold when $l=1/d_C$, where the cold density is uniquely $I_C/d_C$. If $l>1/d_C$, the empty-zero-set alternative applies. Formula (313.5) remains the exact variational description for a linear-size offset field; (314.1) is not asserted for that different problem.
+
+## 315. Occupation-sensitive bounds for both physical mixed traces
+
+**Lemma 315.1.** For every density, every $0<r<1$, every actual cold jump $J$, and $w=\operatorname{Tr}\rho JJ^*$, one has
+$$
+ 0\le\operatorname{Tr}(\rho^{1-r}J\rho^rJ^*)
+                   \le w^{1-r}(1-w)^r,
+ \qquad
+ 0\le\operatorname{Tr}(\rho^rJ\rho^{1-r}J^*)
+                   \le w^r(1-w)^{1-r}.
+ \tag{315.1}
+$$
+No commutativity of $\rho$ with occupation or sign strings is required.
+
+Proof. Put $Q=JJ^*$ and $P=J^*J=I-Q$. The jump is a unitary from $P\mathcal H$ to $Q\mathcal H$. Cyclicity and $J=QJP$ express the first mixed trace as
+$$
+ \operatorname{Tr}_{Q\mathcal H}
+    (Q\rho^{1-r}Q)J(P\rho^rP)J^*.
+$$
+Both factors are positive. Schatten Hölder, with exponents $1/(1-r)$ and $1/r$, bounds this by
+$$
+ \left[\operatorname{Tr}_{Q\mathcal H}(Q\rho^{1-r}Q)^{1/(1-r)}\right]^{1-r}
+ \left[\operatorname{Tr}_{P\mathcal H}(P\rho^rP)^{1/r}\right]^r.
+$$
+The compression form of Hansen's inequality for the operator-concave function $x^a$, $0<a<1$, says
+$$
+ Q\rho^aQ\le(Q\rho Q)^a\quad\hbox{on }Q\mathcal H.
+$$
+Eigenvalue monotonicity for positive matrices then gives
+$\operatorname{Tr}(Q\rho^aQ)^{1/a}\le\operatorname{Tr}Q\rho Q$.
+Only trace monotonicity of positive powers is used here; no operator-monotonicity claim for $x^{1/a}$ is needed. The two bracketed traces are therefore at most $w$ and $1-w$. Exchanging $r$ and $1-r$ proves the other bound. This proof includes singular compressions and $w=0,1$. $\square$
+
+## 316. Half-field Young bounds and quantitative singular localization
+
+Write $d(p)=\min(1/p,1/p')=\min(r,s)$. Impose the following fixed-margin regime:
+$$
+ t_{\min}\ge(d(p)+\eta)\beta,\qquad \eta>0\text{ fixed}.
+ \tag{316.1}
+$$
+The assertion is conditional on admissible temperatures; in particular $d(p)+\eta\le1$. The offsets may grow linearly in $\beta$. No fixed cap-attaining site, bounded-offset hypothesis, or restriction on the rate of rank loss is imposed.
+
+**Lemma 316.1 (retain half the offset field).** If $b_j>0$, then for large $\beta$, uniformly on $I$,
+$$
+ R_j\ge\frac\alpha2 b_jw_j
+       -C_I e^{-t_j}\left[
+          1+(\beta/b_j)^{p-1}+(\beta/b_j)^{1/(p-1)}\right].
+ \tag{316.2}
+$$
+
+Proof. Since $(1+q_j)^{-1}-g=(1-g)-q_j/(1+q_j)\ge-q_j$, and the other affine occupation term is nonnegative, (312.5) and (315.1) imply
+$$
+ R_j\ge\alpha b_jw_j-c_pu_jw_j^s-c_pv_jw_j^r-C_Iq_j.
+$$
+Here we used $(1-w_j)^r,(1-w_j)^s\le1$, the denominators $1+q_j\ge1$, and $\log(1+q_j)\le q_j$. For $0<\gamma<1$, $A,\lambda>0$, exact scalar maximization gives the Young bound
+$$
+ \lambda x-Ax^\gamma\ge
+  -(1-\gamma)A^{1/(1-\gamma)}
+                   (\gamma/\lambda)^{\gamma/(1-\gamma)},\qquad x\ge0.
+$$
+Use it twice, with $\lambda=\alpha b_j/4$, once for $(A,\gamma)=(c_pu_j,s)$ and once for $(c_pv_j,r)$. Since $u_j^{1/r}=v_j^{1/s}=e^{-t_j}$, the errors are respectively bounded by
+$C_I e^{-t_j}(\beta/b_j)^{p-1}$ and
+$C_I e^{-t_j}(\beta/b_j)^{1/(p-1)}$.
+The two quarter-fields use only half of $\alpha b_jw_j$, leaving the displayed positive half. Constants are uniform because $p\in I$, $c_p\asymp1$, and $g\ge1/2$ eventually. $\square$
+
+Choose $N=\max\{1,p_+-1,(p_--1)^{-1}\}$. For any set of sites with $b_j\ge1$, the sum of errors in (316.2) is at most
+$$
+ \varepsilon_\beta=C_I(1+\beta^N)e^{-(d(p)+\eta)\beta}
+                    =o(a_\star),
+ \tag{316.3}
+$$
+uniformly for all temperatures satisfying (316.1), since
+$e^{-d(p)\beta}\le a_\star\le2e^{-d(p)\beta}$.
+In particular this is the required
+$-C e^{-t_j}(1+(\beta/b_j)^C)=o(a_\star)$ lower-error bound for every divergent-offset site. This is an error estimate with its sign specified, not a claim that $R_j$ itself is small or nonnegative.
+
+**Theorem 316.2 (localization and retained budget).** Under (316.1), every nonpositive state $\Delta_{p,\boldsymbol t}(\rho)\le0$ satisfies, uniformly for $p\in I$ and all admissible temperature tuples,
+$$
+ E_{W,p}(\rho)=O(a_\star),\qquad
+ h=O(a_\star),\qquad S(\sigma)=O(\beta a_\star),\qquad
+ 1-\lambda_{\max}(\sigma)=O(a_\star),
+ \tag{316.4}
+$$
+$$
+ \sum_j b_jw_j=O(\beta a_\star),\qquad
+ \|\rho-D_W\otimes|\xi\rangle\langle\xi|\|_1=O(\sqrt{a_\star}).
+ \tag{316.5}
+$$
+The definitions of $h,\sigma,\xi$ are the square-root projection below. Constants do not require a bound on the offsets.
+
+Proof. Let $X=\sqrt\rho$, $G=\sqrt{D_W}$, and let
+$$
+ T=\operatorname{Tr}_W[(G\otimes I)X]\ge0,\quad Y=G\otimes T,\quad
+ h=\|X-Y\|_2^2,\quad \nu=\operatorname{Tr}T^2=1-h>0,
+ \quad \sigma=T^2/\nu.
+$$
+This is the Hilbert–Schmidt orthogonal projection onto the warm kernel. By (313.2), $h\le K_WE_{W,p}$, with $K_W$ independent of $p$. The positivity of $T$ follows by writing the weighted partial trace as the partial trace of
+$(G^{1/2}\otimes I)X(G^{1/2}\otimes I)$. The entropy estimate of §303 is
+$$
+ H(\rho)\le\nu\log\nu-\nu S(\sigma)+C_Wh,
+ \qquad C_W=3+\|\log D_W\|.
+ \tag{316.6}
+$$
+Recall its boundary-rank justification: for $f(x)=x^2\log x^2$, $f(0)=f'(0)=0$, the function $3x^2-f(x)$ is convex on $[0,1]$. Its trace tangent inequality at the positive contraction $Y$, followed by expansion of the warm field, leaves a quadratic error $C_Wh$. The linear gradient is
+$2G\otimes\kappa(T)$, where $\kappa(x)=x(\log x^2+1)$ and $\kappa(0)=0$. It lies in the warm kernel and pairs to zero with $X-Y$. The remaining value is $\nu\log\nu-\nu S(\sigma)$. Thus (316.6) uses the valid square-root entropy bound, independently of the reset identity corrected in §311.
+
+Partition the sites at each temperature into $\mathcal S=\{j:b_j\le1\}$ and $\mathcal L=\{j:b_j>1\}$. For $\mathcal S$, (312.8) yields $|\mathcal B_j|\le C_Ia_\star$. For $\mathcal L$, use (316.2)–(316.3). Substitution of (316.6) into (312.4), and dropping $-\alpha\nu\log\nu\ge0$, gives
+$$
+ \Delta\ge(1-\alpha C_WK_W)E_{W,p}+\alpha\nu S(\sigma)
+       +\alpha\sum_{\mathcal S}b_jw_j
+       +\frac\alpha2\sum_{\mathcal L}b_jw_j
+       +\sum_{\mathcal S}\mathcal B_j-\varepsilon_\beta.
+ \tag{316.7}
+$$
+For large $\beta$, the first coefficient is at least $1/2$. Nonpositivity, nonnegativity of every retained field, and $\varepsilon_\beta=o(a_\star)$ prove
+$E_{W,p}=O(a_\star)$, $h=O(a_\star)$, $\nu\ge1/2$, and the entropy and budget bounds in (316.4)–(316.5).
+
+For the last spectral assertion in (316.4), put $z=1-\lambda_{\max}(\sigma)$. First $S(\sigma)\ge-\log\lambda_{\max}(\sigma)$ gives $z\to0$. Then
+$S(\sigma)\ge h_2(z)\ge z\log(1/z)$, and
+$\log(1/a_\star)\ge\delta\beta-\log2$, invert this increasing function near zero to obtain $z=O(a_\star)$, exactly as in §304. For a unit largest-eigenvalue vector $\xi$ of $\sigma$,
+$$
+ \|\rho-D_W\otimes|\xi\rangle\langle\xi|\|_1
+   \le2\sqrt h+h+2z=O(\sqrt{a_\star}).
+$$
+The estimate follows from
+$\|X^2-Y^2\|_1\le(\|X\|_2+\|Y\|_2)\|X-Y\|_2$, normalization of $Y^2$, and the trace distance $2z$ to the largest eigenline. The proof includes an empty warm tuple, with $h=0$. $\square$
+
+## 317. Singular selection with linearly growing and varying offsets
+
+**Theorem 317.1.** Under (316.1), every family of nonpositive deficits converges to the single physical state
+$$
+ \rho_\infty=D_W\otimes|1\cdots1\rangle\langle1\cdots1|.
+ \tag{317.1}
+$$
+The conclusion is uniform for $p\in I$ and all admissible temperature tuples as $\beta\to\infty$. It allows different cold temperature ratios, offsets growing linearly, offsets tending to zero at arbitrary rates, and a varying set of exactly zero offsets.
+
+Proof. Consider any such sequence. Extract a subsequence on which $p\to p_*$, $\omega\to\omega_*$, and every $b_j$ converges in $[0,\infty]$. Denote by $\mathcal F$ the finite-limit sites, with limits $b_j^*$, and by $\mathcal D$ the divergent sites. Since $\min_j b_j=0$ at each step and there are finitely many sites, at least one finite-limit site has limit zero. No site need have offset identically zero along the original sequence.
+
+Theorem 316.2 and compactness of the largest cold eigenlines give a further subsequence with
+$\rho\to D_W\otimes|\xi\rangle\langle\xi|$.
+The retained budget gives $b_jw_j\le C\beta a_\star\to0$. Thus the limiting $w_j$ vanishes at every divergent site and every site with $b_j^*>0$. This uses the actual positive half-field for the divergent sites; their signed remainders have not been discarded without cost.
+
+For the remaining selection step, keep the exact remainders on $\mathcal F$ and apply (316.2) only on $\mathcal D$. The entropy lower bound gives
+$$
+ \Delta\ge(1-\alpha C_WK_W)E_{W,p}+\alpha\nu S(\sigma)
+       +\alpha\sum_{\mathcal F}b_jw_j
+       +\frac\alpha2\sum_{\mathcal D}b_jw_j
+       +\sum_{\mathcal F}\mathcal B_j-o(a_\star).
+$$
+Consequently nonpositivity implies
+$$
+ \sum_{\mathcal F}\mathcal B_j\le o(a_\star).
+ \tag{317.2}
+$$
+Every offset in $\mathcal F$ is bounded on this subsequence. At its pure cold product limit the actual mixed traces are both
+$$
+ M_j=M'_j=
+ \operatorname{Tr}(D_W^{s_*}P_jD_W^{r_*}P_j^*)
+           |\langle\xi,L_j\xi\rangle|^2
+           =|\langle\xi,L_j\xi\rangle|^2=:m_j.
+ \tag{317.3}
+$$
+Here the first equality uses powers of a rank-one projection, the second uses $[P_j,D_W]=0$. The signed partial isometry and Cauchy–Schwarz imply
+$$
+ m_j\le w_j(1-w_j),\qquad
+ w_j=\langle\xi,Q_j^C\xi\rangle.
+ \tag{317.4}
+$$
+This allows entanglement and arbitrary phases in $\xi$. In particular $w_j=0$ implies $m_j=0$.
+
+Divide (317.2) by $c_pa_\star$ and use (312.8), joint continuity at singular rank, and (317.3). The finite-limit sites with positive limiting offset have $w_j=m_j=0$, so their limits contribute zero even though their exponential coefficients need not equal one. At every other finite-limit site $b_j^*=0$, so both exponential coefficients tend to one. We obtain
+$$
+ 0\ge\sum_{j\in\mathcal F:\,b_j^*=0}
+      [w_j-\omega_*m_j-(1-\omega_*)m_j]
+    =\sum_{j\in\mathcal F:\,b_j^*=0}(w_j-m_j)
+    \ge\sum_{j\in\mathcal F:\,b_j^*=0}w_j^2\ge0.
+ \tag{317.5}
+$$
+All these $w_j$ therefore vanish as well. Together with the retained-budget conclusion, every cold-empty projection kills $\xi$. Their joint kernel is exactly the occupied line $\mathbb C|1\cdots1\rangle$, proving (317.1) for every cluster state. The argument includes $p_*=2$, $\omega_*=0$ or $1$, and varying $p$. If the stated uniform convergence failed, a violating sequence would have just such a subsequence and the same unique cluster state, a contradiction. $\square$
+
+Bounded offsets and sublinear offsets automatically satisfy (316.1), eventually and uniformly on $I$, for any fixed $0<\eta<1/2$. Thus Theorem 317.1 also proves singular selection in regimes (i) and (ii). In regime (iii) it proves selection whenever the actual temperatures satisfy (316.1); in particular, for a fixed $p$, limiting temperature ratios all strictly above $d(p)$ suffice. No selection assertion for all possible ratios $\vartheta_j$ is inferred from the faithful compact theorem alone.
+
+## 318. Exact Gibbs cancellation, the entropy-free error obstruction, and scope
+
+The moving physical product Gibbs state $D_{\boldsymbol t}$ has every mode energy and its full relative entropy equal to zero, for every sign pattern. Its deficit is exactly zero and it converges to (317.1). This proves attainment of the selected escape limit.
+
+There is also an exact obstruction to extending an entropy-free remainder estimate to arbitrary slower temperatures. At the physical product Gibbs state, a site's empty mass is $w_j=q_j/(1+q_j)$, and direct substitution or (312.6) gives
+$$
+ R_j(D_{\boldsymbol t})
+   =-\alpha\left[t_j\frac{e^{-t_j}}{1+e^{-t_j}}
+                         +\log(1+e^{-t_j})\right]
+   =-\alpha S(d_{t_j}).
+ \tag{318.1}
+$$
+In particular, as $t_j\to\infty$,
+$$
+ R_j(D_{\boldsymbol t})
+       =-c_p(1+o(1))\frac{t_j}{\beta}e^{-t_j}.
+ \tag{318.2}
+$$
+Take one slow mode at $t_j=\vartheta\beta$, $0<\vartheta<1$, and another cold mode at $\beta$ to ensure the actual cap; keep the other modes at their own Gibbs states. For a fixed $p$, if $\vartheta<d(p)$, the magnitude in (318.2) is much larger than $a_\star$; at $\vartheta=d(p)$ it is of the same order. Thus a uniform lower bound $R_j\ge-o(a_\star)$ cannot hold in those regimes even on exact Gibbs products. The term $-\alpha H=\alpha\sum_jS(d_{t_j})$ restores entropy and cancels these negative remainders exactly. This is an obstruction to improving the entropy-free Young-error argument, not a counterexample to the signed inequality or to a possible stronger selection theorem using entropy. The margin in (316.1) is a sufficient condition proved here, not a claimed necessary threshold for the original problem.
+
+All signs used above have specific sources: $\alpha b_jw_j\ge0$ comes from subtraction at the actual cap; the two mixed traces are subtracted with their distinct positive coefficients; half of each divergent site's offset field is retained after the two Young estimates; $-\alpha\nu\log\nu\ge0$ is dropped only in a lower bound; and the bounded-site limiting remainder is nonnegative by (317.4). The argument never uses the incorrect plus sign in (309.2). The correction in §311 was inspected; the warm projection estimate (303.3), used here, is independent of that reset comparison.
+
+These deductions extend the supplied bounded-offset proof and reuse the warm-kernel, faithful-minimum, projection-entropy and pure-limit inputs with their attribution retained. They do not prove positivity in an arbitrary shrinking neighborhood of the singular occupied state, or the unrestricted finite-temperature signed-spin inequality or Wu's Conjecture 3.14. The original finite problem remains open outside the established regions. The proof is an analytic append: no build, Git mutation, worktree creation, new Lean/kernel verification or official acceptance is asserted. [Jinsong Wu, arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+
+## 追加锚（本行以下为增补区）

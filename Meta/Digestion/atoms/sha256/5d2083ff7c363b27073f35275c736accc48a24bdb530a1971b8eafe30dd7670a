@@ -1,0 +1,94 @@
+## 313. Sharp faithful compact variational limits at three scales
+
+Fix a nonempty compact set $\mathcal K$ of faithful densities, in the same physical gauge, and define
+$$
+ \mathcal Z=\mathcal K\cap\{D_W\otimes\sigma:
+                    \sigma\ge0,\ \operatorname{Tr}\sigma=1\}.
+ \tag{313.1}
+$$
+This is the exact common warm zero set for every $p>1$. To recall why, the scalar inequality (301.3) gives
+$$
+ E_{W,p}(\rho)\ge
+ \sum_i\frac2{1+e^{\beta_i^W}}
+   \|e^{\beta_i^W/2}\sqrt\rho J_i-J_i\sqrt\rho\|_2^2.
+ \tag{313.2}
+$$
+The quadratic form is independent of $p$. On Hermitian matrices its kernel is
+$\{\sqrt{D_W}\otimes T:T=T^*\}$: the warm occupation projections recover all diagonal sign strings, so the jumps and adjoints generate the full warm matrix algebra. Their commutant is the arbitrary cold algebra. Positivity and normalization give exactly $\rho=D_W\otimes\sigma$. Conversely, these products satisfy every warm intertwining equation and have zero warm energy. The same argument works at zero eigenvalues and when the warm tuple is empty.
+
+**Theorem 313.1.** The following limits hold uniformly for $p\in I$.
+
+(i) Suppose $b_j\to b_j^*<\infty$ for every site. Set
+$$
+ F_b=\sum_j b_j^*Q_j^C.
+$$
+If $\mathcal Z\ne\varnothing$, then
+$$
+ \sup_{p\in I}\left|
+   \beta\min_{\rho\in\mathcal K}\Delta_{p,\boldsymbol t}(\rho)
+    -c_p\min_{D_W\otimes\sigma\in\mathcal Z}
+                  [S(\sigma)+\operatorname{Tr}\sigma F_b]
+                         \right|\longrightarrow0.
+ \tag{313.3}
+$$
+Every minimizing product in the right side, held fixed as the temperatures vary, attains this coefficient at leading order. The coefficient is strictly positive.
+
+(ii) Suppose $B=\max_j b_j\to\infty$, $B=o(\beta)$, and
+$b_j/B\to\ell_j$. Then $\ell_j\ge0$, $\max_j\ell_j=1$, $\min_j\ell_j=0$. Set $F_\ell=\sum_j\ell_j Q_j^C$. If $\mathcal Z\ne\varnothing$, then
+$$
+ \sup_{p\in I}\left|
+   \frac\beta B\min_{\rho\in\mathcal K}\Delta_{p,\boldsymbol t}(\rho)
+    -c_p\min_{D_W\otimes\sigma\in\mathcal Z}
+                       \operatorname{Tr}\sigma F_\ell
+                         \right|\longrightarrow0.
+ \tag{313.4}
+$$
+This coefficient is attained at leading order by every minimizing product, and is strictly positive. Entropy contributes only at the smaller scale $\beta^{-1}$ in this limit.
+
+In either (i) or (ii), if $\mathcal Z=\varnothing$, the unscaled minimum converges uniformly to $\min_{\mathcal K}E_{W,p}$, which has a common strictly positive lower bound for $p\in I$.
+
+(iii) Suppose $t_j/\beta\to\vartheta_j\in[0,1]$, with at least one $\vartheta_j<1$, while still $t_j\to\infty$ for every site. Necessarily $\max_j\vartheta_j=1$. Put
+$$
+ F_\vartheta=\sum_j(1-\vartheta_j)Q_j^C,\qquad
+ \mathcal V_{p,\vartheta}(\rho)=E_{W,p}(\rho)
+                  +c_p\operatorname{Tr}\rho(I_W\otimes F_\vartheta).
+$$
+On the full density space, uniformly for $p\in I$,
+$$
+ \Delta_{p,\boldsymbol t}\longrightarrow\mathcal V_{p,\vartheta},
+ \qquad
+ \sup_{p\in I}\left|
+     \min_{\mathcal K}\Delta_{p,\boldsymbol t}
+       -\min_{\mathcal K}\mathcal V_{p,\vartheta}\right|
+            \longrightarrow0.
+ \tag{313.5}
+$$
+The minimum on the right is attained and has a strictly positive lower bound on $I$. At each fixed $p$, every minimizer of $\mathcal V_{p,\vartheta}$ held fixed attains the limiting value. This last variational problem keeps the warm energy; an order-one occupation field does not in general justify restricting the minimization to $\mathcal Z$.
+
+Consequently each of the three regimes has eventual strict positivity on every fixed faithful compactum, uniformly on compact exponent intervals. These are variational asymptotics for the exact finite-state functional, with attainment at the stated scale.
+
+Proof. In (i), (312.8) gives $\beta\sum_j\mathcal B_j\to0$ uniformly and $\Delta\to E_{W,p}$. At any warm product, $H=-S(\sigma)$, and $A_\beta\to\operatorname{Tr}\sigma F_b$. Evaluation at an attained minimizer of entropy plus field proves the upper bound in (313.3). For a lower bound take actual minimizers with $\beta_n\to\infty$ and $p_n\in I$, and extract a convergent subsequence $p_n\to p_*$, $\rho_n\to\rho_*$. The upper bound and boundedness of $H,A_\beta$ give $E_{W,p_n}(\rho_n)=O(\beta_n^{-1})$, so $\rho_*\in\mathcal Z$. In
+$$
+ \beta\Delta=\beta E_{W,p}+c_pg[-H+A_\beta]
+                          +\beta\sum_j\mathcal B_j
+$$
+the first term is nonnegative, and the remaining limit is at least the asserted entropy-plus-field minimum. Compactness in $p$ proves the uniform statement by the same subsequence argument. Entropy of a faithful cold density in fixed dimension $2^k\ge2$ has a strictly positive minimum on $\mathcal Z$; the field is nonnegative.
+
+In (ii), $t_j\ge\beta-B=(1-o(1))\beta$, so
+$$
+ \frac\beta B\sum_j\mathcal B_j\to0,\qquad
+ \frac\beta B\alpha H=O(B^{-1})\to0,\qquad
+ \frac\beta B\alpha A_\beta
+       =c_pg\sum_j\frac{b_j}{B}w_j.
+$$
+A minimizing product gives an $O(B/\beta)$ upper bound. Actual minimizers have $E_{W,p}=O(B/\beta)\to0$ and hence cluster in $\mathcal Z$. Dropping their nonnegative rescaled warm energies proves the matching lower bound. The field $F_\ell$ is a nonzero positive matrix, so its expectation on the compact faithful cold factors of $\mathcal Z$ has a positive minimum. If $\mathcal Z$ is empty in either case, uniform convergence to $E_{W,p}$ and its common zero set prove the asserted positive limit.
+
+Finally, in (iii), $H$ is bounded on the whole state space, (312.7) tends to zero, and
+$$
+ \alpha A_\beta=c_pg\sum_j(1-t_j/\beta)w_j
+       \longrightarrow c_p\operatorname{Tr}\rho(I_W\otimes F_\vartheta)
+$$
+uniformly. This proves (313.5) and attainment by compactness. Faithful compactness supplies $\lambda>0$ with $\rho\ge\lambda I$ on $\mathcal K$. Because $F_\vartheta\ne0$,
+$\operatorname{Tr}\rho(I_W\otimes F_\vartheta)\ge
+\lambda\operatorname{Tr}(I_W\otimes F_\vartheta)>0$. Together with $E_{W,p}\ge0$ this proves uniform strict positivity. This argument allows $\vartheta_j=0$, since each actual $t_j$ still diverges. $\square$
+

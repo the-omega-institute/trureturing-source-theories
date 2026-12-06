@@ -1,0 +1,31 @@
+## 315. Occupation-sensitive bounds for both physical mixed traces
+
+**Lemma 315.1.** For every density, every $0<r<1$, every actual cold jump $J$, and $w=\operatorname{Tr}\rho JJ^*$, one has
+$$
+ 0\le\operatorname{Tr}(\rho^{1-r}J\rho^rJ^*)
+                   \le w^{1-r}(1-w)^r,
+ \qquad
+ 0\le\operatorname{Tr}(\rho^rJ\rho^{1-r}J^*)
+                   \le w^r(1-w)^{1-r}.
+ \tag{315.1}
+$$
+No commutativity of $\rho$ with occupation or sign strings is required.
+
+Proof. Put $Q=JJ^*$ and $P=J^*J=I-Q$. The jump is a unitary from $P\mathcal H$ to $Q\mathcal H$. Cyclicity and $J=QJP$ express the first mixed trace as
+$$
+ \operatorname{Tr}_{Q\mathcal H}
+    (Q\rho^{1-r}Q)J(P\rho^rP)J^*.
+$$
+Both factors are positive. Schatten Hölder, with exponents $1/(1-r)$ and $1/r$, bounds this by
+$$
+ \left[\operatorname{Tr}_{Q\mathcal H}(Q\rho^{1-r}Q)^{1/(1-r)}\right]^{1-r}
+ \left[\operatorname{Tr}_{P\mathcal H}(P\rho^rP)^{1/r}\right]^r.
+$$
+The compression form of Hansen's inequality for the operator-concave function $x^a$, $0<a<1$, says
+$$
+ Q\rho^aQ\le(Q\rho Q)^a\quad\hbox{on }Q\mathcal H.
+$$
+Eigenvalue monotonicity for positive matrices then gives
+$\operatorname{Tr}(Q\rho^aQ)^{1/a}\le\operatorname{Tr}Q\rho Q$.
+Only trace monotonicity of positive powers is used here; no operator-monotonicity claim for $x^{1/a}$ is needed. The two bracketed traces are therefore at most $w$ and $1-w$. Exchanging $r$ and $1-r$ proves the other bound. This proof includes singular compressions and $w=0,1$. $\square$
+

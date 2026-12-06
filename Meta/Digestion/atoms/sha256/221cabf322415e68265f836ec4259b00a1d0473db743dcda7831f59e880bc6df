@@ -1,0 +1,34 @@
+**Lemma 316.1 (retain half the offset field).** If $b_j>0$, then for large $\beta$, uniformly on $I$,
+$$
+ R_j\ge\frac\alpha2 b_jw_j
+       -C_I e^{-t_j}\left[
+          1+(\beta/b_j)^{p-1}+(\beta/b_j)^{1/(p-1)}\right].
+ \tag{316.2}
+$$
+
+Proof. Since $(1+q_j)^{-1}-g=(1-g)-q_j/(1+q_j)\ge-q_j$, and the other affine occupation term is nonnegative, (312.5) and (315.1) imply
+$$
+ R_j\ge\alpha b_jw_j-c_pu_jw_j^s-c_pv_jw_j^r-C_Iq_j.
+$$
+Here we used $(1-w_j)^r,(1-w_j)^s\le1$, the denominators $1+q_j\ge1$, and $\log(1+q_j)\le q_j$. For $0<\gamma<1$, $A,\lambda>0$, exact scalar maximization gives the Young bound
+$$
+ \lambda x-Ax^\gamma\ge
+  -(1-\gamma)A^{1/(1-\gamma)}
+                   (\gamma/\lambda)^{\gamma/(1-\gamma)},\qquad x\ge0.
+$$
+Use it twice, with $\lambda=\alpha b_j/4$, once for $(A,\gamma)=(c_pu_j,s)$ and once for $(c_pv_j,r)$. Since $u_j^{1/r}=v_j^{1/s}=e^{-t_j}$, the errors are respectively bounded by
+$C_I e^{-t_j}(\beta/b_j)^{p-1}$ and
+$C_I e^{-t_j}(\beta/b_j)^{1/(p-1)}$.
+The two quarter-fields use only half of $\alpha b_jw_j$, leaving the displayed positive half. Constants are uniform because $p\in I$, $c_p\asymp1$, and $g\ge1/2$ eventually. $\square$
+
+Choose $N=\max\{1,p_+-1,(p_--1)^{-1}\}$. For any set of sites with $b_j\ge1$, the sum of errors in (316.2) is at most
+$$
+ \varepsilon_\beta=C_I(1+\beta^N)e^{-(d(p)+\eta)\beta}
+                    =o(a_\star),
+ \tag{316.3}
+$$
+uniformly for all temperatures satisfying (316.1), since
+$e^{-d(p)\beta}\le a_\star\le2e^{-d(p)\beta}$.
+In particular this is the required
+$-C e^{-t_j}(1+(\beta/b_j)^C)=o(a_\star)$ lower-error bound for every divergent-offset site. This is an error estimate with its sign specified, not a claim that $R_j$ itself is small or nonnegative.
+
