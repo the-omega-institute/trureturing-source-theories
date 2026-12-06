@@ -1,0 +1,21 @@
+**Lemma 511.2 (inherited energy estimate with free classical flags).** For every such encoder,
+
+$$
+\begin{aligned}
+E_C&=\operatorname{Tr}(F G_0^{-1/2}F G_0^{-1/2})
+\le2n-\frac\gamma2\bigl(n-\min(k,n)\bigr),\\
+J_C&=\operatorname{Tr}(H R_0^{-1/2}H R_0^{-1/2})
+=\frac{E_C}{2n}\le1-\frac\gamma4w.
+\end{aligned}
+\tag{511.5}
+$$
+
+Proof. On each supported output sector compose the encoder with its reference reverse $X\mapsto C_a^*(G_a^{-1/2}XG_a^{-1/2})$ and sum over sectors. The composite Kraus matrices $K_\ell$ have rank at most $\min(k,n)$ and $\sum_\ell\|K_\ell\|_2^2=n$. The precise calculation in IV §367, before trace-norm Hölder, gives
+
+$$
+4n-2E_C=\sum_{\ell,p,q}\|[K_\ell,(S_n)_{pq}]\|_2^2
+\ge\gamma\bigl(n-\min(k,n)\bigr),
+$$
+
+using (511.1) and $|\operatorname{Tr}K_\ell|^2\le\min(k,n)\|K_\ell\|_2^2$. The normalization in (511.4) gives $J_C=E_C/(2n)$. No bound on the number or masses of sectors enters. $\square$
+

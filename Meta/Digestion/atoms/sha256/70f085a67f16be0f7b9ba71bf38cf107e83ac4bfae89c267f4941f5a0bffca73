@@ -1,0 +1,46 @@
+**Theorem 512.1 (uniform finite-amplitude entropy floor).** For the physical pair and encoder of Convention 511.1, let
+
+$$
+\begin{aligned}
+\Delta_C&=D(R_0+\epsilon H\Vert R_0),&
+L_C(\epsilon)&=\Delta-\Delta_C,\\
+h_C(t)&=\frac{1-t}{2}-\operatorname{Tr}(H-tR_0)_+\quad(-1\le t\le1),&
+J_{\rm BKM}&=\operatorname{Tr}\bigl(H\,\mathrm D\log_{R_0}[H]\bigr).
+\end{aligned}
+$$
+
+Then $h_C\ge0$ and
+
+$$
+\begin{gathered}
+L_C(\epsilon)=\epsilon^2\int_{-1}^1\frac{h_C(t)}{1+\epsilon t}\,dt,
+\qquad \int_{-1}^1h_C(t)\,dt=\frac{1-J_{\rm BKM}}2,\\
+\frac{\epsilon^2(1-J_{\rm BKM})}{2(1+\epsilon)}
+\le L_C(\epsilon)\le
+\frac{\epsilon^2(1-J_{\rm BKM})}{2(1-\epsilon)},\qquad
+L_C(\epsilon)\ge\frac{\epsilon^2\gamma w}{8(1+\epsilon)}.
+\end{gathered}
+\tag{512.1}
+$$
+
+These bounds are uniform over pair-dependent encoders, output spectra and supports.
+
+Proof. The input positive-part trace of $S_n/(2n)-t\sigma_n$ is $(1-t)/2$ on $[-1,1]$. Its contraction under $C$ proves $h_C\ge0$ by the effect variational formula. Outside this interval the input and output positive-part traces agree, by $-R_0\le H\le R_0$ and their traces. Subtract Frenkel's finite-dimensional relative-entropy formulas, in the forward-profile form of base-volume (24.2). The affine trace terms cancel. The substitution $u=1+\epsilon t$ gives the first identity in (512.1), with one factor $\epsilon$ from homogeneity and one from $du$.
+
+Fix the channel and its support temporarily. Differentiating $\operatorname{Tr}X\log X$ gives
+
+$$
+D(R_0+\epsilon H\Vert R_0)=\tfrac12\epsilon^2J_{\rm BKM}+o(\epsilon^2),
+\qquad d(\epsilon)=\tfrac12\epsilon^2+o(\epsilon^2).
+$$
+
+Dominated convergence in the exact integral proves the area identity. In an eigenbasis $R_0=\operatorname{diag}(r_i)$ on its support,
+
+$$
+J_{\rm BKM}=\sum_{i,j}|H_{ij}|^2\frac{\log r_i-\log r_j}{r_i-r_j}
+\le\sum_{i,j}\frac{|H_{ij}|^2}{\sqrt{r_ir_j}}=J_C,
+\tag{512.2}
+$$
+
+with the diagonal coefficient $1/r_i$. The inequality follows because the logarithmic mean dominates the geometric mean, equivalently $\sinh x/x\ge1$. Bounding $1+\epsilon t$ between $1-\epsilon$ and $1+\epsilon$ and then applying (511.5) proves the claim. The expansion was used only at each fixed channel to identify an exact area; no uniform Taylor expansion in the output spectrum is assumed. $\square$
+

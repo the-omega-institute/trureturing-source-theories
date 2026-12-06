@@ -3266,3 +3266,292 @@ The number of quotient sectors may be unbounded: only $b=\max_j\operatorname{ran
 The proof uses the entropy and amplitude bounds of §§504–506 and the weighted reference cut of Theorem 496.3. Pro review `83497e16-c8c2-41a2-8fe0-cf9bc7eb200b` checked the rectangular multiplier and the normalization of the physical example. Its reading of the derivative placed $v_0$ and $Gv_0$ in the same coordinate space. The actual Sylvester derivative places them in $V$ and $U$ respectively, as shown above. Exact rational replay verifies the derivative row inequalities at $n=8,32,128$ and the full joint rank-two norm calculation at $n=4$. Lean verification and Blueprint coverage are outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 511. Appendix: actual entropy retention for the inherited expander
+
+This appendix follows §510 at Theory pin `a5d74bef9371619534da527e626766cb39bde725`. Continuation IV §§367–369 already supply the environmental expander and the unconditional and conditional exact-score twins. The entropy loss gives a matching quantum-width threshold for fresh-copy acquisition followed by collective reverse decoding.
+
+**Convention 511.1 (physical family, width and benchmark).** Let $R=\mathbb C^2$, $E_n=\mathbb C^n$, and let $n\to\infty$ through the inherited available dimensions $n=4d$. Use the self-adjoint involutions $S_n$ of IV §367, whose retained blocks satisfy
+
+$$
+\operatorname{Tr}_{E_n}S_n=0,\qquad
+\sum_{p,q=0}^1\|[X,(S_n)_{pq}]\|_2^2
+\ge\gamma\left(\|X\|_2^2-\frac{|\operatorname{Tr}X|^2}{n}\right),
+\qquad \gamma=\frac1{80000},
+\tag{511.1}
+$$
+
+for every complex $n\times n$ matrix $X$. For $0<\epsilon<1$ put
+
+$$
+\sigma_n=\frac{I_{2n}}{2n},\qquad
+\rho_{n,\epsilon}=\frac{I_{2n}+\epsilon S_n}{2n},\qquad
+d(\epsilon)=\frac{(1+\epsilon)\log(1+\epsilon)+(1-\epsilon)\log(1-\epsilon)}2.
+\tag{511.2}
+$$
+
+An environmental encoder $C$ is CPTP into $\bigoplus_a\mathcal B(\mathbb C^{k_a})$, with quantum width $\max_a k_a\le k$. The number of classical sectors is arbitrary and finite, with no probability lower bound. Maps on joint states include $\mathrm{id}_R$. All logarithms are natural; $d_{\rm tr}(X,Y)=\|X-Y\|_1/2$, while ordinary scores use the unhalved norm. We use $D(X\Vert Z)=\operatorname{Tr}X(\log X-\log Z)$ on the reference support, with $\operatorname{supp}X\subseteq\operatorname{supp}Z$.
+
+For any joint pair write $P=\operatorname{Tr}_E\rho$, $Q=\operatorname{Tr}_E\sigma$, $Y=\sqrt\sigma((Q^{-1/2}PQ^{-1/2})\otimes I_E)\sqrt\sigma$ and $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. In (511.2) the actual retained matrices are $P=Q=I_R/2$, so the actual ordinary return is $Y=\sigma_n$. Every encoder preserves these actual marginals; consequently its recomputed ordinary return is exactly $Y_C=C\sigma_n$, including on singular output supports. Thus
+
+$$
+\Delta=d(\epsilon),\qquad \|\rho_{n,\epsilon}-Y\|_1=\epsilon,
+\qquad \frac{\epsilon^2}{d(\epsilon)}\le2,\qquad
+\frac{\epsilon^2}{d(\epsilon)}\longrightarrow2.
+\tag{511.3}
+$$
+
+Indeed $S_n$ has eigenvalues $\pm1$ with equal multiplicities, and $d''(\epsilon)=1/(1-\epsilon^2)\ge1$. This is an unconditional low-score family. For one encoder abbreviate
+
+$$
+G=C(I_n),\quad G_0=I_R\otimes G,\quad F=C(S_n),\quad
+R_0=\frac{G_0}{2n},\quad H=\frac F{2n},\quad
+w=1-\frac{\min(k,n)}n.
+\tag{511.4}
+$$
+
+Here $C\rho_{n,\epsilon}=R_0+\epsilon H$, $-R_0\le H\le R_0$, $\operatorname{Tr}H=0$, and $\operatorname{Tr}R_0=1$. All inverse powers below act on $\operatorname{supp}R_0$; both output densities are faithful there.
+
+**Lemma 511.2 (inherited energy estimate with free classical flags).** For every such encoder,
+
+$$
+\begin{aligned}
+E_C&=\operatorname{Tr}(F G_0^{-1/2}F G_0^{-1/2})
+\le2n-\frac\gamma2\bigl(n-\min(k,n)\bigr),\\
+J_C&=\operatorname{Tr}(H R_0^{-1/2}H R_0^{-1/2})
+=\frac{E_C}{2n}\le1-\frac\gamma4w.
+\end{aligned}
+\tag{511.5}
+$$
+
+Proof. On each supported output sector compose the encoder with its reference reverse $X\mapsto C_a^*(G_a^{-1/2}XG_a^{-1/2})$ and sum over sectors. The composite Kraus matrices $K_\ell$ have rank at most $\min(k,n)$ and $\sum_\ell\|K_\ell\|_2^2=n$. The precise calculation in IV §367, before trace-norm Hölder, gives
+
+$$
+4n-2E_C=\sum_{\ell,p,q}\|[K_\ell,(S_n)_{pq}]\|_2^2
+\ge\gamma\bigl(n-\min(k,n)\bigr),
+$$
+
+using (511.1) and $|\operatorname{Tr}K_\ell|^2\le\min(k,n)\|K_\ell\|_2^2$. The normalization in (511.4) gives $J_C=E_C/(2n)$. No bound on the number or masses of sectors enters. $\square$
+
+## 512. A positive-part integral for the actual lost entropy
+
+**Theorem 512.1 (uniform finite-amplitude entropy floor).** For the physical pair and encoder of Convention 511.1, let
+
+$$
+\begin{aligned}
+\Delta_C&=D(R_0+\epsilon H\Vert R_0),&
+L_C(\epsilon)&=\Delta-\Delta_C,\\
+h_C(t)&=\frac{1-t}{2}-\operatorname{Tr}(H-tR_0)_+\quad(-1\le t\le1),&
+J_{\rm BKM}&=\operatorname{Tr}\bigl(H\,\mathrm D\log_{R_0}[H]\bigr).
+\end{aligned}
+$$
+
+Then $h_C\ge0$ and
+
+$$
+\begin{gathered}
+L_C(\epsilon)=\epsilon^2\int_{-1}^1\frac{h_C(t)}{1+\epsilon t}\,dt,
+\qquad \int_{-1}^1h_C(t)\,dt=\frac{1-J_{\rm BKM}}2,\\
+\frac{\epsilon^2(1-J_{\rm BKM})}{2(1+\epsilon)}
+\le L_C(\epsilon)\le
+\frac{\epsilon^2(1-J_{\rm BKM})}{2(1-\epsilon)},\qquad
+L_C(\epsilon)\ge\frac{\epsilon^2\gamma w}{8(1+\epsilon)}.
+\end{gathered}
+\tag{512.1}
+$$
+
+These bounds are uniform over pair-dependent encoders, output spectra and supports.
+
+Proof. The input positive-part trace of $S_n/(2n)-t\sigma_n$ is $(1-t)/2$ on $[-1,1]$. Its contraction under $C$ proves $h_C\ge0$ by the effect variational formula. Outside this interval the input and output positive-part traces agree, by $-R_0\le H\le R_0$ and their traces. Subtract Frenkel's finite-dimensional relative-entropy formulas, in the forward-profile form of base-volume (24.2). The affine trace terms cancel. The substitution $u=1+\epsilon t$ gives the first identity in (512.1), with one factor $\epsilon$ from homogeneity and one from $du$.
+
+Fix the channel and its support temporarily. Differentiating $\operatorname{Tr}X\log X$ gives
+
+$$
+D(R_0+\epsilon H\Vert R_0)=\tfrac12\epsilon^2J_{\rm BKM}+o(\epsilon^2),
+\qquad d(\epsilon)=\tfrac12\epsilon^2+o(\epsilon^2).
+$$
+
+Dominated convergence in the exact integral proves the area identity. In an eigenbasis $R_0=\operatorname{diag}(r_i)$ on its support,
+
+$$
+J_{\rm BKM}=\sum_{i,j}|H_{ij}|^2\frac{\log r_i-\log r_j}{r_i-r_j}
+\le\sum_{i,j}\frac{|H_{ij}|^2}{\sqrt{r_ir_j}}=J_C,
+\tag{512.2}
+$$
+
+with the diagonal coefficient $1/r_i$. The inequality follows because the logarithmic mean dominates the geometric mean, equivalently $\sinh x/x\ge1$. Bounding $1+\epsilon t$ between $1-\epsilon$ and $1+\epsilon$ and then applying (511.5) proves the claim. The expansion was used only at each fixed channel to identify an exact area; no uniform Taylor expansion in the output spectrum is assumed. $\square$
+
+## 513. Measured Fisher information and collective reverse deficiency
+
+**Lemma 513.1 (uniform root-fidelity estimate).** Let $R_0,H$ be as in Convention 511.1. For a POVM $(M_j)$ set $p_j=\operatorname{Tr}(M_jR_0)$ and $x_j=\operatorname{Tr}(M_jH)$, omitting zero-$p_j$ terms. If $L$ solves $H=(R_0L+LR_0)/2$, then
+
+$$
+\sum_j\frac{x_j^2}{p_j}\le J_{\rm SLD}:=\operatorname{Tr}(R_0L^2)
+=\sum_{i,j}\frac{2|H_{ij}|^2}{r_i+r_j}\le J_C,
+\qquad
+f(R_0+\epsilon H,R_0)\ge1-\frac{\epsilon^2J_C}{8(1-\epsilon)^{3/2}},
+\tag{513.1}
+$$
+
+where $f(X,Y)=\|\sqrt X\sqrt Y\|_1$ is root fidelity. The supremum of the measured quadratic form is $J_{\rm SLD}$; it is not being identified with $J_{\rm BKM}$.
+
+Proof. Since $x_j=\operatorname{Re}\operatorname{Tr}(M_jLR_0)$, Hilbert–Schmidt Cauchy–Schwarz gives $x_j^2\le p_j\operatorname{Tr}(M_jLR_0L)$. Sum over $j$; the spectral measurement of $L$ attains equality. The arithmetic/geometric mean inequality proves $J_{\rm SLD}\le J_C$. Also $|x_j|\le p_j$. Taylor's inequality for $\sqrt{1+z}$ on $[-\epsilon,\epsilon]$ and $\sum_jx_j=0$ therefore give
+
+$$
+\sum_j\sqrt{p_j(p_j+\epsilon x_j)}
+\ge1-\frac{\epsilon^2J_C}{8(1-\epsilon)^{3/2}}.
+$$
+
+Root fidelity is the minimum of these classical affinities over POVMs. On the common support a minimizing measurement consists of the eigenprojections of $R_0^{-1/2}\sqrt{R_0^{1/2}(R_0+\epsilon H)R_0^{1/2}}R_0^{-1/2}$: its scalar likelihood ratios are the squares of those eigenvalues. Cauchy–Schwarz gives the opposite inequality for every POVM, proving this characterization and the stated bound. $\square$
+
+**Theorem 513.2 (positive reverse error at positive average width deficit).** Take $n\to\infty$, $\epsilon\to0$ and $N\epsilon^2\to\lambda\in(0,\infty)$. Apply independently chosen, label-independent encoders $C_1,\ldots,C_N$ of widths at most $k_i$, and put
+
+$$
+\bar w_N=\frac1N\sum_{i=1}^N\left(1-\frac{\min(k_i,n)}n\right),\qquad
+\delta_N=\inf_{\mathcal D_N}\max_{X\in\{\rho_{n,\epsilon},\sigma_n\}}
+d_{\rm tr}\left(\mathcal D_N\left(\bigotimes_{i=1}^NC_iX\right),X^{\otimes N}\right).
+$$
+
+The infimum allows one arbitrary collective CPTP decoder on all retained and encoded registers. If $\liminf\bar w_N\ge a>0$, then
+
+$$
+\liminf\delta_N\ge
+\frac18\left(
+\sqrt{2-2e^{-\lambda/8}}-
+\sqrt{2-2e^{-(1-\gamma a/4)\lambda/8}}
+\right)^2>0.
+\tag{513.2}
+$$
+
+There is no restriction on the finite classical output counts. The two hypotheses are the actual source and its actual ordinary benchmark, because $Y=\sigma_n$ and $Y_{C_i}=C_i\sigma_n$.
+
+Proof. The input one-copy fidelity is exactly
+
+$$
+f(\rho_{n,\epsilon},\sigma_n)=\frac{\sqrt{1+\epsilon}+\sqrt{1-\epsilon}}2,
+\qquad f(\rho_{n,\epsilon},\sigma_n)^N\longrightarrow e^{-\lambda/8},
+\qquad N\Delta\longrightarrow\lambda/2.
+$$
+
+By (511.5), (513.1), multiplicativity and $N\epsilon^3\to0$, uniformly over the encoders,
+
+$$
+\log f\left(\bigotimes_iC_i\rho_{n,\epsilon},\bigotimes_iC_i\sigma_n\right)
+\ge-\frac{N\epsilon^2}{8}\left(1-\frac\gamma4\bar w_N\right)+o(1).
+\tag{513.3}
+$$
+
+Use the Bures metric $b(X,Y)=\sqrt{2-2f(X,Y)}$, its CPTP contraction, and $b(X,Y)\le\sqrt{2d_{\rm tr}(X,Y)}$. If both reconstruction errors are at most $d$, the triangle inequality bounds the input Bures separation by the encoded separation plus $2\sqrt{2d}$. Taking limits gives (513.2), including its factor $1/8$. The acquisition in this theorem is a product of per-copy encoders. $\square$
+
+## 514. A physical keep-plus-flag construction and the width criterion
+
+**Proposition 514.1 (entropy attainment by an environmental projection).** For $1\le k<n$, choose an environmental projection $\Pi$ of rank $r=k$ when the flag occupies its own classical sector, or rank $r=k-1$ when the total output dimension is limited to $k$. Put $m=n-r$. The environmental encoder
+
+$$
+C(X)=\Pi X\Pi|_{\operatorname{ran}\Pi}\ \oplus\ \operatorname{Tr}((I-\Pi)X)|\perp\rangle\langle\perp|
+\tag{514.1}
+$$
+
+has quantum width at most $k$ in either case. Its environmental decoder includes the kept block and sends the flag to $(I-\Pi)/m$. Their composite $\mathcal E$ fixes $\sigma_n$, preserves every retained marginal, and, with $J=I_R\otimes\Pi$, acts on joint matrices as
+
+$$
+\mathcal E(X)=JXJ+
+\operatorname{Tr}_{E_n}((I-J)X(I-J))\otimes\frac{I-\Pi}{m}.
+$$
+
+For $\rho^\#=\mathcal E(\rho_{n,\epsilon})$,
+
+$$
+L_C(\epsilon)=D(\rho_{n,\epsilon}\Vert\rho^\#)
+\le\frac{\epsilon^2}{1-\epsilon}\left(1-\frac{r}{n}\right).
+\tag{514.2}
+$$
+
+For $k\ge n$ use the identity, with zero loss and error. Theorem 512.1 and (514.2) place the infimal lost entropy with free classical flags between
+$$
+\frac{\epsilon^2\gamma}{8(1+\epsilon)}(1-k/n)
+\quad\text{and}\quad \frac{\epsilon^2}{1-\epsilon}(1-k/n)
+\qquad(1\le k<n).
+$$
+For total output dimension $k<n$, the upper bound increases by at most a factor of two because $n-k\ge1$.
+
+Proof. The composite is the tracial conditional expectation onto
+$(\mathcal B(R)\otimes\mathcal B(\operatorname{ran}\Pi))\oplus(\mathcal B(R)\otimes\mathbb C I_{\operatorname{ran}(I-\Pi)})$, hence a unital Hilbert–Schmidt orthogonal projection. Since $S_n^2=I$, the row and column masses meeting the tail each equal $\operatorname{Tr}(I-J)=2m$. Thus
+
+$$
+\|S_n-\mathcal E(S_n)\|_2^2
+\le\|S_n-JS_nJ\|_2^2\le2\operatorname{Tr}(I-J)=4m.
+\tag{514.3}
+$$
+
+Both $\rho_{n,\epsilon}$ and $\rho^\#$ are at least $(1-\epsilon)I_{2n}/(2n)$. The resolvent formula for $\mathrm D\log$ bounds the entropy Hessian along their line by $2n/(1-\epsilon)$ times the squared Hilbert–Schmidt norm. Taylor integration, with kernel integral $1/2$, gives
+
+$$
+D(\rho_{n,\epsilon}\Vert\rho^\#)
+\le\frac{\epsilon^2\|S_n-\mathcal E(S_n)\|_2^2}{4n(1-\epsilon)}.
+$$
+
+Finally $\log\rho^\#$ belongs to the expectation algebra and $\sigma_n$ is fixed. Trace orthogonality gives
+$D(\rho_{n,\epsilon}\Vert\sigma_n)-D(\rho^\#\Vert\sigma_n)=D(\rho_{n,\epsilon}\Vert\rho^\#)$.
+The compressed pair and its decoded pair have equal relative entropy, by the explicit normalized-tail blocks. This proves (514.2). $\square$
+
+**Corollary 514.2 (necessary and sufficient average width).** Suppose $n\to\infty$, $\epsilon\to0$ and
+$0<\liminf N\epsilon^2\le\limsup N\epsilon^2<\infty$.
+For per-copy caps $k_i\ge1$, the following are equivalent: $\bar w_N\to0$; there exist admissible independent encoders and common collective decoders with maximum half-trace reconstruction error tending to zero; there exist admissible independent encoders with relative removed entropy $\sum_i L_{C_i}(\epsilon)/(Nd(\epsilon))\to0$.
+The same explicit encoders attain both vanishing requirements. For a common cap the criterion is exactly $\min(k,n)/n\to1$.
+
+Proof. Choose (514.1) separately on each copy, using the identity when $k_i\ge n$. Its summed decoded relative entropy and summed removed entropy coincide and are at most
+
+$$
+\frac{N\epsilon^2}{1-\epsilon}\left(\bar w_N+\frac1n\right).
+\tag{514.4}
+$$
+
+The product decoder has benchmark error zero. Additivity and Pinsker bound its source half-trace error by the square root of half of (514.4), which vanishes if $\bar w_N\to0$. Since $d(\epsilon)\sim\epsilon^2/2$, its relative removed entropy also vanishes. Conversely (512.1) gives
+
+$$
+\frac{\sum_iL_{C_i}(\epsilon)}{Nd(\epsilon)}
+\ge\frac{\gamma\epsilon^2\bar w_N}{8(1+\epsilon)d(\epsilon)}.
+$$
+
+If $\bar w_N$ fails to tend to zero, choose a subsequence with a fixed positive deficit, then a further subsequence with $N\epsilon^2\to\lambda\in(0,\infty)$. Theorem 513.2 prevents vanishing reverse error there. This proves both converses. The existence assertion does not say that every encoder of sufficient width is reversible, and makes no assertion about a correlated acquisition channel across copies. $\square$
+
+**Corollary 514.3 (feedback from classical acquisition outcomes).** Both converses in Corollary 514.2 hold if the encoder at stage $i$ can depend on the full transcript of earlier classical outcomes. Each instrument acts on the fresh environment only, has width cap $k_i$, and leaves previously retained quantum outputs available for collective decoding. Independent channels from Proposition 514.1 attain the same criterion.
+
+Proof. For a fixed transcript prefix $h$, write $p_{s,i,h}(b)$ and $Z_{s,i,h,b}$ for the next classical outcome probability and the normalized conditional quantum output under hypothesis $s\in\{0,1\}$. The single-stage root fidelity is the sum over $b$ of $\sqrt{p_{0,i,h}(b)p_{1,i,h}(b)}f(Z_{0,i,h,b},Z_{1,i,h,b})$. A zero probability contributes zero. Lemma 513.1 gives the same lower bound for this sum at every prefix, using the fixed cap $k_i$.
+
+The final quantum state conditional on a transcript is a tensor product of the one-stage conditional states. Root fidelity of the transcript direct sum therefore sums products of the same one-stage factors along paths. Summing backward from the final stage lower bounds it by the product of the uniform stage bounds. This gives (513.3) and the Bures converse. The actual retained marginals of the global channel both equal $I_R^{\otimes N}/2^N$, so the recomputed benchmark is its reference output.
+
+Relative entropy of the transcript direct sum separates into the classical transcript relative entropy and the source average of the conditional quantum relative entropies. The classical chain rule and product additivity combine them into the sum of the expected one-stage output relative entropies, where each expectation uses the source prefix law. Subtracting from $Nd(\epsilon)$ gives the sum of the expected one-stage entropy losses. Theorem 512.1 bounds every stage loss uniformly in its prefix, which gives the entropy converse. $\square$
+
+## 515. Conditional strict twins, provenance and remaining questions
+
+**Theorem 515.1 (actual lost-entropy floor for the existing strict twins).** Let a supported joint density pair have environmental direct-sum form
+
+$$
+\begin{gathered}
+\rho=(1-\theta)\widehat\rho_s\oplus\theta\rho_h,\qquad
+\sigma=(1-\theta)\widehat\sigma_s\oplus\theta\sigma_h,\qquad 0<\theta<1,\\
+\rho_h=\frac{I+S_n/2}{2n},\qquad \sigma_h=\frac{I}{2n},\qquad n=4d,
+\end{gathered}
+$$
+
+where $\widehat\rho_s,\widehat\sigma_s$ are normalized and $S_n$ satisfies (511.1). Define $P,Q,\Delta$ as in Convention 511.1, and $\Delta_C=D(C\rho\Vert C\sigma)-D(P\Vert Q)$. Every environmental CPTP encoder of quantum width at most $k\le n$, allowing arbitrary mixing of input summands and arbitrary finite classical outputs, satisfies
+
+$$
+\Delta-\Delta_C\ge\frac{\theta\gamma}{48}\left(1-\frac kn\right),
+\qquad n\ge2k\ \Longrightarrow\ \Delta-\Delta_C\ge\frac{\theta\gamma}{96}.
+\tag{515.1}
+$$
+
+In particular this bound persists under any further restriction of the encoder class and after forgetting the input labels. Conditionally on a faithful finite above-six seed, the compensated hard twins of IV Theorem 368.1 have exactly this form with fixed $\theta>0$. Those twins retain the seed's exact original $P,Q$, one fixed positive true loss, one common exact score greater than $6+\eta$, and the inherited joint statistical equivalence of the source/reference/return triples. The whole strict twin need not have $P=Q$: its ordinary return must still be recomputed from its actual reference and $Q^{-1/2}PQ^{-1/2}$.
+
+Proof. Restrict the encoder to each input environmental summand; each restriction is CPTP of the same output width. First keep the input summand label as an additional classical output. Its probabilities are the same under both hypotheses, namely $1-\theta$ and $\theta$. Direct-sum entropy additivity makes the removed entropy the corresponding weighted sum of the two nonnegative restricted-channel losses. The hard restriction contributes at least $\theta$ times (512.1) at $\epsilon=1/2$, namely $\theta\gamma(1-k/n)/48$. Forgetting the additional label is a channel and can only increase removed entropy. The unchanged retained entropy cancels in $\Delta-\Delta_C$. This proof uses the hard summand's physical entropy pair, and assumes no equality between its own likelihood and the global twin's likelihood. $\square$
+
+The inherited easy twin still has exact environmental reconstruction at cap $r+4$, and the specified hard-twin encoder of IV (368.6) still preserves strict score at cap $r+1$, where $r$ is the seed's environmental dimension. Its actual lost entropy is $\theta d(1/2)>0$. Thus (515.1) obstructs uniformly small lost-entropy budgets at bounded width on these conditional hard twins; it does not settle general strict score-only localization. The unrestricted coefficient-six problem and existence or exclusion of a genuine above-six seed remain open.
+
+The expander existence, its complex block gap and the exact-score twins are inherited from IV §§367–370 and their cited authors and audits. In particular the passage from Hastings's expander input to (511.1) belongs to that inherited proof. The present independent finite-matrix deductions are recorded in `petz-expander-entropy-threshold-20261206/expander-entropy-and-width.txt`: the new content is (512.1), the uniform measured/SLD/geometric-Fisher route to collective deficiency, the matching average-width criterion, and the conditional physical entropy floor. Frenkel's literature input is Theorem 6 of *Integral formula for quantum relative entropy implies data processing inequality*, arXiv:2208.12194v4, in the supported forward form already given by base-volume (24.2). No new literature-priority claim is made.
+
+The exact replays in that directory's `exact-replay.py` passed and reproduce `replay.txt`. The noncommuting two-qubit fixture uses $S=Z\otimes Z$, $Z=\operatorname{diag}(1,-1)$, and an environmental measurement followed by preparation of $|0\rangle$ or $(3|0\rangle+4|1\rangle)/5$. It gives $J_{\rm SLD}=16/25$, $J_{\rm BKM}=(8/15)\log4$, $J_C=4/5$, and profile area $(1-(8/15)\log4)/2$. The physical flag replay checks the retained marginal, the Hilbert–Schmidt projection identity and equality in the row–column bound (514.3). These fixtures check the finite identities, not expander existence or a strict seed. GPT Pro checked the normalized energy estimate, the noncommuting area identity under the stated trace-zero hypothesis, the entropy floor and both directions of the width threshold in task `01bdaef4-5bdb-4dc8-888d-203c6b7975be`. Corollary 514.3 gives the separate classical feedback argument. Lean verification and Blueprint coverage are outstanding.
+
+## 追加锚（本行以下为增补区）
