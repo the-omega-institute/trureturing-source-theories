@@ -1,0 +1,22 @@
+## 28. Radius-ten recovery: every physical coordinate is necessary
+
+The objective in this section is a list of FULL residue currents,
+with a prescribed uniform output cap. A list may contain extras but
+must contain the true current. It is not a scalar-gain or logical-label
+objective. The integral input and entire substituted word are fixed
+before the private seed, and at most ten individual physical coordinates
+are changed. Each edge may be queried once.
+
+For Q subset E(G) and replies y put
+
+ L_Q^10(y)={z in C:dist_Q(z,y)<=10}.                    (28.1)
+
+Every successful deterministic policy must include all these full
+currents at its transcript. For each such candidate, choose its
+integral lift and extend the observed replies by its honest residues
+on unqueried coordinates. This is a valid full static word with at
+most ten substitutions. Induction on the replies shows that it gives
+the same deterministic adaptive transcript. This does not require
+unqueried residues to be zero. Zero off-mask replies give the same
+argument even when off-mask queries are permitted.
+

@@ -1,0 +1,36 @@
+### 27.1. Physical equations and all short currents
+
+The simple source J has core rows ab,ac,cb,ad,db and arbitrary finite
+rooted tree attachments, each meeting the core only at its root. Put
+t=|E(J)\E(core)|, m=5+t, v=|V(J)|=m-1, and Delta=max_s deg_J(s).
+Thus m>=5 and Delta>=3. Each row has private U,P,L,Q paths of lengths
+4,5,4,5. Each source vertex has exactly ONE lower-to-upper vertical.
+The total physical mask size is N=18m+v=19m-1.
+
+With head-positive source incidence D, the working-orientation equations
+for C=C_G(d)=Z_1(G;R) are
+
+ T=U+P+L+Q,  DT=0,  S=U+P,  V=-DS,
+ H(z)=sum_e epsilon_e(U_e+Q_e),  epsilon_e in {1,-1}.     (27.1)
+
+The single value V_s is the sum of ALL contributions at s. In particular,
+an incident row is not given an extra endpoint observation. Reversing
+original physical edge orientations is a coordinatewise sign change
+and preserves every Hamming distance and count below.
+
+Forest cuts force T=0 on forest rows. In the displayed core orientations,
+the core totals are (-x-y,x,x,y,y), for arbitrary x,y in R. This also
+proves integral lifting: lift x,y and U,P,L to integers, use these exact
+integer totals, then put Q=T-U-P-L and V=-D(U+P) over Z. Every residue
+current and every witness below is therefore the reduction of an actual
+integral circulation on the original mask.
+
+For a full mask word rho let
+
+ L_10(rho)={z in C:dist(z,rho)<=10},
+ L_10(G,d)=max_rho |L_10(rho)|,
+ M10=1+3m(d-1),
+ D10=1+2m(d-1)+Delta(d+1),
+ K10(d)=d^17+20d^20+190d^23,
+ A10=max(M10,D10).                                     (27.2)
+

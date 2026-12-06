@@ -1,0 +1,29 @@
+Let R_e be the COMPLETE one-row pair current, including BOTH of its
+actual endpoint verticals when present, with the coefficients that
+z^0 has on e. The difference b=z^0-R_e is an ambient graph codeword.
+Use the following exhaustive cases.
+
+* UP or LQ has nine horizontal discrepancies and no verticals.
+  Subtraction removes all nine and changes nothing elsewhere. Hence
+  dist(b,rho^0)<=1, a contradiction.
+
+* UL has eight horizontal discrepancies. If both endpoints are outside
+  B, the two forced vertical discrepancies spend the remaining two;
+  subtraction removes all ten and b=rho^0. If exactly one endpoint s
+  is outside, the eight horizontals and its vertical spend nine.
+  Remove those nine. There was at most one remaining discrepancy.
+  At the inside endpoint u, subtraction changes its ONE actual vertical
+  from -D[u,e]S_e-sum_{f!=e}D[u,f]S_f to
+  -sum_{f!=e}D[u,f]S_f. This can create at most one further discrepancy,
+  even when the row contributions had canceled. Thus dist(b,rho^0)<=2,
+  again a contradiction. No claim that this inside vertical stays
+  matched is needed or made.
+
+* UQ or PL has nine horizontal discrepancies and a nonzero outside
+  vertical, exhausting the ten. Both endpoints cannot be outside B.
+  Subtraction removes those ten discrepancies and changes only the
+  previously matching inside vertical, giving dist(b,rho^0)<=1.
+
+* PQ has ten horizontal discrepancies and a nonzero outside vertical,
+  already exceeding ten.
+

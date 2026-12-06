@@ -1,0 +1,36 @@
+**Lemma 27.1 (Complete classification through weight twelve).** Every
+nonzero current of full physical weight at most twelve is either:
+
+(a) supported on one source row, with opposite nonzero coefficients
+x,-x on one of the six path pairs, whose full costs are
+
+ UP:9,  LQ:9,  UL:10,  UQ:11,  PL:11,  PQ:12;           (27.3)
+
+or (b) one of the two source core triangles, routed entirely on U or
+entirely on L, with one signed nonzero circuit coefficient x.
+Each of these four triangle families has weight twelve. Every listed
+family contains exactly d-1 distinct currents. In particular the
+minimum physical distance of C is nine.
+
+*Proof.* If T is nonzero, its support cannot have a degree-one source
+vertex, since conservation there would be +/-T_e=0. All forest totals
+are zero and the source is simple, so there are at least three nonzero
+total rows, costing at least twelve horizontal segments. Weight at most
+twelve forces exactly three such rows, one length-four path on each,
+and no other nonzero path or vertical. The source support must be one
+of its two triangles. The set of its rows routed on U must itself be
+a circulation, because V=-DS=0. A proper nonempty subset of a triangle
+has a degree-one vertex, so all three paths lie on U or all on L.
+The coefficients are fixed, up to one nonzero x, by the unit incidence
+signs around the triangle.
+
+If T=0, any active row uses at least two nonzero paths and at least
+eight horizontal segments. Two active rows cost sixteen, and three
+paths on one row cost at least thirteen. There is exactly one active
+row with two opposite coefficients. UP and LQ have S=0 and no verticals.
+Every cross-layer pair has S=+/-x and exactly its two actual endpoint
+verticals are nonzero. This gives (27.3). Nonzero x need not be a unit;
+only signs are multiplied. Distinct families have different private
+horizontal supports, also when x=-x. The UP family attains weight nine.
+QED.
+

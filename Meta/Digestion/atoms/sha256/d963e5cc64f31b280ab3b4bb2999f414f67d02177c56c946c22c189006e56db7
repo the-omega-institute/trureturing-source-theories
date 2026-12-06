@@ -1,0 +1,31 @@
+**Corollary 28.3 (Private zero-error randomization, static words).**
+The exact hard caps in Theorem 28.1 and Proposition 28.2 also hold for
+private randomized policies which are correct with probability one
+for each fixed admissible integral input and fixed full received word,
+and whose output cap and query bound hold almost surely. In fact every
+such policy must read all mask coordinates almost surely on the fixed
+honest zero input/zero-word instance.
+
+*Proof.* Fix a finite ambient complex and alphabet. Before examining
+any seed, choose one integral lift for each of the finitely many
+residue currents, and consider EVERY full residue word within ten
+changes of each chosen input, including off-mask coordinates if they
+are allowed. This is one finite collection of fixed static instances.
+Intersect their probability-one inclusion, output-cap, termination
+and query-bound events. The intersection still has probability one.
+For every seed in it the resulting deterministic policy is correct
+on ALL these static instances simultaneously.
+
+On the zero instance, stopping before N mask queries would leave a
+candidate B_i in (28.4), together with F. Each candidate's extension
+along this deterministic transcript is among the full words in the
+already fixed finite collection. Correctness for all of them forces
+more than M10 outputs, a contradiction. Thus stopping cannot occur
+before all N queries on any seed in the probability-one intersection.
+The same argument after Q0 requires all 2m fifths. The extensions may
+be selected in this proof after a seed is fixed; the event intersection
+was taken over all of them beforehand. No adversary is allowed to
+observe the seed. This concerns almost-sure hard caps, not bounded-error
+algorithms or an unproved exchange of a random seed with an adversary.
+QED.
+

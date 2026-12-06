@@ -1,0 +1,10 @@
+**Corollary 27.2 (Honest lists and gain fibers).** For every w in C,
+L_10(w) consists exactly of w and w plus each UP,LQ,UL current.
+Consequently |L_10(w)|=M10. The gain fiber at H(w) has size one and
+each other residue gain has fiber size 3m.
+
+*Proof.* Apply Lemma 27.1 and translation by w. The gain increments on
+UP,LQ,UL are respectively epsilon_e*x,-epsilon_e*x,epsilon_e*x.
+Each is a bijection on nonzero residues. UQ and PL, which first appear
+at weight eleven, both have gain zero. QED.
+

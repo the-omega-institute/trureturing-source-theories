@@ -1,0 +1,66 @@
+**Proposition 30.2 (Retained composite CSS support interpretation).**
+On this SAME X place q-level qudits on its actual edges, q>=2, with
+vertex X checks and oriented triangular-boundary Z checks over Z/q.
+Put
+
+ g=gcd(n,q), r_int=n/gcd(n,c), r_CSS=g/gcd(g,c).          (30.4)
+
+The codespace dimension is g. The mask-supported logical-Z quotient
+has order r_CSS, and the mask-supported logical-X quotient is trivial.
+The entire physical mask is an exactly correctable erasure if and
+only if g divides c. These properties do not change when the classical
+substitution radius is increased from nine to ten. Formula (30.1)
+with r=r_int or r=r_CSS gives the respective integral-input label
+images from radius-ten residue transcripts.
+
+*Proof.* The checks commute by the actual integer identity
+partial_1 partial_2=0. Stabilizer averaging and character orthogonality
+over the finite abelian groups give
+
+ dim C_X=q^|E(X)|/(|im partial_1^T| |im partial_2|)
+        =|ker partial_1|/|im partial_2|
+        =|H_1(X;Z/q)|=g.                               (30.5)
+
+Here |im partial_1^T|=|im partial_1| by the perfect finite character
+pairing, not vector-space rank. The pure X and Z groups commute and
+their product contains no nonidentity scalar. The final homology is
+Z/g[u] by (30.3) and universal coefficients, since H_0(X;Z) is free.
+
+A Z centralizer supported on G is a graph cycle over Z/q. Graph cycles
+lift integrally, and its ambient homology class is cH[u]. A unit-gain
+connector realizes c[u]. The GROUP of such supported classes is
+therefore exactly <c[u]> in Z/g, of order r_CSS. Quotient by ALL
+ambient triangle stabilizers, even if a boundary witnessing triviality
+extends outside G.
+
+An X centralizer supported on G is an ambient cocycle vanishing on
+the off-mask u. Universal coefficients identify H^1(X;Z/q) with
+Hom(H_1(X;Z),Z/q). Since u generates integral homology, the cocycle
+class is zero, hence it is an ambient vertex coboundary. Equivalently
+one can integrate on an ambient spanning tree and evaluate each chord
+cycle. This proves triviality of the supported logical-X quotient,
+not the absence of supported X centralizers.
+
+When g|c, both supported logical quotients vanish. A Pauli on the
+erased edges which fails to centralize a check has zero compression
+to the code. A centralizing Pauli has both its X and Z factors in
+ambient stabilizers and compresses to a scalar. Tensor Weyl operators
+span the full erased operator algebra also for composite q, so every
+erased operator has scalar compression. Conversely, when g does not
+divide c, the valid character u -> q/g in Z/q is represented by an
+ambient cocycle and pairs with the unit-gain connector with phase
+exp(2 pi i c/g), of exact order r_CSS>1. Both operators centralize
+the checks; their nontrivial commutator on the code shows that the
+supported connector acts nonscalarly. The erasure scalar-compression
+criterion therefore gives exactly g|c. An invalid character u->1
+is not used when g<q. This also covers g=1.
+
+The integer/current lifts for (30.1) concern the SAME mask inclusion
+(30.3), which gives the two targets in (30.4). They do not equate the
+classical readout modulus d with q or n. For a prime p and integers
+k,b>=1, put n=p^k,c=p^(k-1),q=p^b. The erasure is correctable for b<k
+and r_CSS=p for b>=k. For example
+n=16,c=8 gives r_int=2, r_CSS=1 at q=4, and r_CSS=2 at q=16, even
+with d=4 throughout. All these conclusions are the support argument
+of §§15,25–26, retained here with its composite coefficients. QED.
+

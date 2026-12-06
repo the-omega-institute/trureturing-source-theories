@@ -2813,3 +2813,724 @@ M>=K(d), exact small-mask global maxima, unrestricted adaptive optimum,
 smaller label-cap optima and the unrestricted permutation cocycle
 problem remain open here. This append is a standalone proposed text
 after §25; no repository file or Git state was modified.
+
+## 追加锚（本行以下为增补区）
+
+## 27. Radius ten: exact eventual lists over every cyclic alphabet
+
+This append changes only the classical substitution budget in §§23–26,
+from nine to ten. It retains the literal mask, individual physical
+coordinates, integral-input model and same simplicial realization.
+The growth exponent at this radius is already covered by §24; the
+new conclusions are the degree-sensitive exact maximum and the exact
+all-coordinate recovery threshold. Statements here hold over every
+R=Z/d with integer d>=2, including mixed composites, nonunit increments
+and elements of order two. No vector-space rank over R is used.
+
+### 27.1. Physical equations and all short currents
+
+The simple source J has core rows ab,ac,cb,ad,db and arbitrary finite
+rooted tree attachments, each meeting the core only at its root. Put
+t=|E(J)\E(core)|, m=5+t, v=|V(J)|=m-1, and Delta=max_s deg_J(s).
+Thus m>=5 and Delta>=3. Each row has private U,P,L,Q paths of lengths
+4,5,4,5. Each source vertex has exactly ONE lower-to-upper vertical.
+The total physical mask size is N=18m+v=19m-1.
+
+With head-positive source incidence D, the working-orientation equations
+for C=C_G(d)=Z_1(G;R) are
+
+ T=U+P+L+Q,  DT=0,  S=U+P,  V=-DS,
+ H(z)=sum_e epsilon_e(U_e+Q_e),  epsilon_e in {1,-1}.     (27.1)
+
+The single value V_s is the sum of ALL contributions at s. In particular,
+an incident row is not given an extra endpoint observation. Reversing
+original physical edge orientations is a coordinatewise sign change
+and preserves every Hamming distance and count below.
+
+Forest cuts force T=0 on forest rows. In the displayed core orientations,
+the core totals are (-x-y,x,x,y,y), for arbitrary x,y in R. This also
+proves integral lifting: lift x,y and U,P,L to integers, use these exact
+integer totals, then put Q=T-U-P-L and V=-D(U+P) over Z. Every residue
+current and every witness below is therefore the reduction of an actual
+integral circulation on the original mask.
+
+For a full mask word rho let
+
+ L_10(rho)={z in C:dist(z,rho)<=10},
+ L_10(G,d)=max_rho |L_10(rho)|,
+ M10=1+3m(d-1),
+ D10=1+2m(d-1)+Delta(d+1),
+ K10(d)=d^17+20d^20+190d^23,
+ A10=max(M10,D10).                                     (27.2)
+
+**Lemma 27.1 (Complete classification through weight twelve).** Every
+nonzero current of full physical weight at most twelve is either:
+
+(a) supported on one source row, with opposite nonzero coefficients
+x,-x on one of the six path pairs, whose full costs are
+
+ UP:9,  LQ:9,  UL:10,  UQ:11,  PL:11,  PQ:12;           (27.3)
+
+or (b) one of the two source core triangles, routed entirely on U or
+entirely on L, with one signed nonzero circuit coefficient x.
+Each of these four triangle families has weight twelve. Every listed
+family contains exactly d-1 distinct currents. In particular the
+minimum physical distance of C is nine.
+
+*Proof.* If T is nonzero, its support cannot have a degree-one source
+vertex, since conservation there would be +/-T_e=0. All forest totals
+are zero and the source is simple, so there are at least three nonzero
+total rows, costing at least twelve horizontal segments. Weight at most
+twelve forces exactly three such rows, one length-four path on each,
+and no other nonzero path or vertical. The source support must be one
+of its two triangles. The set of its rows routed on U must itself be
+a circulation, because V=-DS=0. A proper nonempty subset of a triangle
+has a degree-one vertex, so all three paths lie on U or all on L.
+The coefficients are fixed, up to one nonzero x, by the unit incidence
+signs around the triangle.
+
+If T=0, any active row uses at least two nonzero paths and at least
+eight horizontal segments. Two active rows cost sixteen, and three
+paths on one row cost at least thirteen. There is exactly one active
+row with two opposite coefficients. UP and LQ have S=0 and no verticals.
+Every cross-layer pair has S=+/-x and exactly its two actual endpoint
+verticals are nonzero. This gives (27.3). Nonzero x need not be a unit;
+only signs are multiplied. Distinct families have different private
+horizontal supports, also when x=-x. The UP family attains weight nine.
+QED.
+
+**Corollary 27.2 (Honest lists and gain fibers).** For every w in C,
+L_10(w) consists exactly of w and w plus each UP,LQ,UL current.
+Consequently |L_10(w)|=M10. The gain fiber at H(w) has size one and
+each other residue gain has fiber size 3m.
+
+*Proof.* Apply Lemma 27.1 and translation by w. The gain increments on
+UP,LQ,UL are respectively epsilon_e*x,-epsilon_e*x,epsilon_e*x.
+Each is a bijection on nonzero residues. UQ and PL, which first appear
+at weight eleven, both have gain zero. QED.
+
+### 27.2. Exact distance-one lists and a distance-two bound
+
+**Lemma 27.3 (All distance-one centers).** A center at distance one
+from C has a unique representation rho=w+beta delta_i, with w in C
+and beta!=0. Its exact radius-ten list size is
+
+ |L_10(w+beta delta_i)|=
+  1+2m(d-1)+d,                    i on U or L;
+  1+2m(d-1)+1,                    i on P or Q;
+  1+2m(d-1)+deg_J(s)(d+1),        i the vertical at s.   (27.4)
+
+In particular its maximum is D10, attained at every maximum-degree
+vertical with any nonzero beta, including a nonunit.
+
+*Proof.* Uniqueness follows from minimum distance nine. Translate w
+to zero. Every candidate has weight at most eleven. All weight-nine
+UP,LQ currents fit, whether or not they contain i. A weight-ten UL
+current fits exactly when its support contains i; then all d-1 of its
+parameters fit, including those not matching beta. A weight-eleven
+UQ or PL current fits exactly when it contains i and its value there
+equals beta. In any such family that equation has exactly one solution
+x, because that coordinate is +/-x. At a U or L segment there is one
+UL family and one weight-eleven family. At a P or Q segment there is
+only one weight-eleven family. At the single vertical at s, there are
+deg_J(s) UL families and 2deg_J(s) weight-eleven families. These are
+different full currents, not different copies of the vertical. Include
+zero and sum. Since Delta>=3, the vertical maximum dominates the
+horizontal expressions. QED.
+
+**Lemma 27.4 (Distance-two centers).** Every center at distance two
+from C satisfies
+
+ |L_10(rho)|<=B2=10+3(d-1)+2Delta<D10.                 (27.5)
+
+*Proof.* Translate a closest codeword to zero, so rho has exactly two
+nonzero coordinates i,j. Every candidate has weight at most twelve,
+and Lemma 27.1 is exhaustive. For a candidate z let h be the number
+of its support coordinates in {i,j}, and let a be the number matching
+the corresponding nonzero received symbols. Then
+
+ dist(z,rho)=wt(z)+2-h-a.                              (27.6)
+
+A weight-nine connector must contain a defect. Each horizontal lies
+in one connector family; a vertical lies in none. Thus at most two
+families contribute, for at most 2(d-1) currents.
+
+A UL current of weight ten with h=1 must match that symbol, giving
+at most one parameter per family. For h=2 all d-1 parameters are
+allowed. At most 2Delta UL families meet a defect, and at most one
+contains both: for two verticals this follows from source simplicity,
+and a horizontal fixes its row. An upper bound is therefore
+2Delta+(d-1), allowing overcounting.
+
+A UQ or PL current of weight eleven needs h=2 and a>=1. At most two
+such families contain both defects, each with at most two parameters
+matching one of the symbols. This contributes at most four. A PQ
+current of weight twelve must match both symbols and contributes
+at most one, since its row, if any, is unique. The four triangle
+families contribute at most one parameter each. Together with zero
+these bounds sum to B2. Order-two coincidences reduce these counts.
+Finally
+
+ D10-B2=(2m+Delta-3)(d-1)-9>=10(d-1)-9>0.
+
+QED.
+
+### 27.3. Localization while retaining the actual shared verticals
+
+**Lemma 27.5 (Uniform bound for every farther center).** If
+dist(rho,C)>=3, then |L_10(rho)|<=K10(d), independently of the
+number, shape, depth and degrees of the attached trees.
+
+*Proof.* If the list is nonempty, choose an anchor a in it and translate
+rho and all candidates by a. Write rho^0=rho-a and z^0=z-a. Then
+wt(rho^0)<=10, wt(z^0)<=20, and dist(rho^0,C)>=3.
+
+Let B contain all four core vertices, every vertex with a nonzero
+received vertical, and both endpoints of every row containing a
+nonzero received horizontal segment. If rho^0 has h nonzero horizontal
+and k nonzero vertical coordinates, then |B\V(core)|<=2h+k<=20.
+Retain the five core rows and exactly those forest rows with both
+endpoints in B. At most twenty forest rows are retained: orient the
+forest away from its core roots and assign each retained forest row
+to its distinct noncore child in B. This partitions the existing mask;
+it neither contracts an edge nor creates a new observation.
+
+Suppose z^0 is active on an omitted forest row e. All received
+horizontals there are zero. T_e=0 forces at least eight horizontal
+discrepancies. Three nonzero paths cost at least thirteen, so e uses
+exactly a pair. Choose an endpoint s outside B. It is noncore and all
+received vertical and incident horizontal coordinates there are zero.
+Any other active incident row is a zero-total forest row and would
+cost at least eight more discrepancies. Thus every other incident
+row is inactive, and the actual vertical value at s is precisely
+-D[s,e]S_e. This is nonzero for a cross-layer pair, by a unit sign.
+
+Let R_e be the COMPLETE one-row pair current, including BOTH of its
+actual endpoint verticals when present, with the coefficients that
+z^0 has on e. The difference b=z^0-R_e is an ambient graph codeword.
+Use the following exhaustive cases.
+
+* UP or LQ has nine horizontal discrepancies and no verticals.
+  Subtraction removes all nine and changes nothing elsewhere. Hence
+  dist(b,rho^0)<=1, a contradiction.
+
+* UL has eight horizontal discrepancies. If both endpoints are outside
+  B, the two forced vertical discrepancies spend the remaining two;
+  subtraction removes all ten and b=rho^0. If exactly one endpoint s
+  is outside, the eight horizontals and its vertical spend nine.
+  Remove those nine. There was at most one remaining discrepancy.
+  At the inside endpoint u, subtraction changes its ONE actual vertical
+  from -D[u,e]S_e-sum_{f!=e}D[u,f]S_f to
+  -sum_{f!=e}D[u,f]S_f. This can create at most one further discrepancy,
+  even when the row contributions had canceled. Thus dist(b,rho^0)<=2,
+  again a contradiction. No claim that this inside vertical stays
+  matched is needed or made.
+
+* UQ or PL has nine horizontal discrepancies and a nonzero outside
+  vertical, exhausting the ten. Both endpoints cannot be outside B.
+  Subtraction removes those ten discrepancies and changes only the
+  previously matching inside vertical, giving dist(b,rho^0)<=1.
+
+* PQ has ten horizontal discrepancies and a nonzero outside vertical,
+  already exceeding ten.
+
+Every case contradicts dist(rho^0,C)>=3. Therefore every candidate
+vanishes on all omitted forest rows. Since wt(z^0)<=20 and each
+active zero-total forest row uses at least eight nonzero horizontals,
+at most two retained forest rows are active.
+
+Choose j=0,1,2 of at most twenty retained forest rows. For any such
+chosen support, allow all five core rows and those j forest rows.
+Choose x,y and U,P,L independently on those 5+j rows, then force Q
+and all actual verticals by (27.1). This gives exactly d^(17+3j)
+assignments before imposing nonzero support and distance conditions.
+It is a free additive parametrization, valid over Z/d without field
+rank or division. Counting extra assignments and repeated supports
+only enlarges the upper bound. Thus
+
+ |L_10(rho)|<=sum_{j=0}^2 binom(20,j)d^(17+3j)=K10(d).
+
+The empty list also satisfies the bound. QED.
+
+The distance-three hypothesis is substantive. For example attach two
+leaves to a common core root s, with outward rows e,f. Let R_e(x)
+and R_f(-x) be their UL currents. Their root vertical contributions
+cancel. Take rho to equal R_f(-x) except set its root vertical to zero
+and add a nonzero reply at an unrelated core horizontal. Then rho has
+weight ten, R_e(x)+R_f(-x) is at distance ten from rho, and e is omitted
+by the marking rule. Subtracting R_e(x) leaves R_f(-x) at distance
+exactly two from rho. Minimum distance nine shows dist(rho,C)=2.
+This works for every nonzero x, also for nonunits of order two.
+It refutes an attempted extension of the localization lemma to all
+nonhonest centers, while agreeing with Lemmas 27.4–27.5.
+
+**Theorem 27.6 (Exact sufficiently-large global maximum).** For every
+allowed source and every d>=2,
+
+ A10<=L_10(G,d)<=max(A10,K10(d)).                       (27.7)
+
+In particular, whenever A10>=K10(d),
+
+ L_10(G,d)=max{1+3m(d-1),1+2m(d-1)+Delta(d+1)}.         (27.8)
+
+In that regime honest centers attain the maximum if and only if
+m(d-1)>=Delta(d+1). If both m(d-1)>Delta(d+1) and M10>K10(d), the
+maximizing centers are exactly the codewords. At equality of M10
+and D10, maximum-degree single-vertical centers also maximize.
+
+*Proof.* Classify EVERY full center by its distance 0,1,2 or at least
+3 from C. Apply Corollary 27.2 and Lemmas 27.3–27.5; (27.5) is strictly
+below D10. Honest words attain M10 and the single-vertical words attain
+D10. This proves (27.7) and (27.8). Subtracting gives
+M10-D10=m(d-1)-Delta(d+1). Under the two stated strict inequalities,
+all three nonhonest center classes are strictly smaller than M10.
+No exact small-mask global maximum or optimal sufficient threshold
+is asserted. QED.
+
+## 28. Radius-ten recovery: every physical coordinate is necessary
+
+The objective in this section is a list of FULL residue currents,
+with a prescribed uniform output cap. A list may contain extras but
+must contain the true current. It is not a scalar-gain or logical-label
+objective. The integral input and entire substituted word are fixed
+before the private seed, and at most ten individual physical coordinates
+are changed. Each edge may be queried once.
+
+For Q subset E(G) and replies y put
+
+ L_Q^10(y)={z in C:dist_Q(z,y)<=10}.                    (28.1)
+
+Every successful deterministic policy must include all these full
+currents at its transcript. For each such candidate, choose its
+integral lift and extend the observed replies by its honest residues
+on unqueried coordinates. This is a valid full static word with at
+most ten substitutions. Induction on the replies shows that it gives
+the same deterministic adaptive transcript. This does not require
+unqueried residues to be zero. Zero off-mask replies give the same
+argument even when off-mask queries are permitted.
+
+**Theorem 28.1 (Exact fixed and unrestricted adaptive hard caps).**
+Assume
+
+ M10>=K10(d) and m(d-1)>=Delta(d+1).                    (28.2)
+
+Then the smallest attainable uniform full-current list cap is M10.
+At this cap the exact minimum fixed query count and the exact minimum
+unrestricted adaptive query hard cap are both
+
+ N=19m-1.                                             (28.3)
+
+*Proof.* Reading every physical mask coordinate and enumerating the
+finite parameter space in (27.1), retaining exactly the currents at
+distance at most ten, attains the cap by Theorem 27.6. This is a
+deterministic fixed policy. No efficient decoding algorithm is asserted.
+Ignoring off-mask replies preserves this upper guarantee.
+
+For the lower bound let F=L_10(0), so |F|=M10. All its currents have
+queried distance at most ten from the all-zero replies for EVERY Q.
+If any physical mask coordinate i is unqueried, choose a one-row
+weight-eleven current B_i containing i as follows:
+
+ i on U_e or Q_e:  (U_e,P_e,L_e,Q_e)=(x,0,0,-x);
+ i on P_e or L_e:  (U_e,P_e,L_e,Q_e)=(0,x,-x,0);
+ i the vertical at s: choose any incident row and its UQ current.
+
+Here x is any fixed nonzero residue. Both actual endpoint verticals
+are nonzero, and B_i has exactly eleven physical support coordinates.
+Since i is unqueried, its queried distance from zero is at most ten.
+It is distinct from every member of F. Hence, for every proper Q,
+
+ |L_Q^10(0)|>=M10+1.                                  (28.4)
+
+This rules out every smaller fixed set. For an unrestricted adaptive
+policy follow the static honest zero input and the full zero word.
+Before all N mask coordinates are read, (28.4) prevents any cap-M10
+output. The argument applies at every stopping time and imposes no
+base-readout or two-stage architecture. Off-mask queries only add to
+the total query count on this transcript.
+
+Finally the full zero word itself is a valid radius-ten received word
+for every member of F. Thus no smaller uniform list cap can be met,
+even with all queries. Together with the upper construction this
+proves both optimalities. QED.
+
+The lower bound (28.4) holds without (28.2). The role of (28.2) is to
+ensure that cap M10 is attainable on ALL full received words. If D10>M10,
+Lemma 27.3 already proves that cap impossible, even after all N queries.
+
+**Proposition 28.2 (Exact projected honest list and supplementary cap).**
+Use the §26 base readout Q0: all U,L segments, four prescribed segments
+of each P,Q path, and every actual vertical. Thus |Q0|=B0=17m-1 and
+exactly 2m fifth segments are omitted. After querying any subset of
+these fifths, let eta_e,theta_e indicate that the P,Q fifth segment
+on row e, respectively, is still omitted. At a projected honest word,
+the exact list of full currents has size
+
+ M10+(d-1)sum_e(eta_e+theta_e+eta_e theta_e).             (28.5)
+
+For EVERY source this gives a lower bound of 2m supplementary queries
+for a cap-M10 continuation on the honest zero transcript. Under the
+explicit hypothesis (28.2), the exact worst-case supplementary hard
+cap is 2m for fixed, two-stage and unrestricted continuations from Q0.
+
+*Proof.* Translate the projected honest word to zero. The six full
+pair costs in (27.3) become
+
+ 9-eta_e, 9-theta_e, 10, 11-theta_e,
+ 11-eta_e, 12-eta_e-theta_e,                            (28.6)
+
+in the same pair order. All UP,LQ,UL parameters remain. Additional
+PL currents are admitted exactly when eta_e=1, UQ exactly when
+theta_e=1, and PQ exactly when both are one. A nonzero source total
+still requires at least three rows and twelve observed horizontals.
+At zero total, two active rows cost at least sixteen observed
+horizontals, while three nonzero paths on one row cost at least
+twelve. Thus the displayed pair families exhaust the projected list
+and give (28.5), with d-1 distinct parameters per family.
+
+After ell distinct fifth-segment queries there are 2m-ell omissions.
+If b counts rows with both fifths omitted, the excess is
+(d-1)(2m-ell+b), with b>=max(0,m-ell). This is positive whenever
+ell<2m, regardless of the chosen subset or adaptation. Under (28.2),
+reading all fifths gives the full readout and attains the cap by
+Theorem 28.1. The upper assertion therefore retains exactly that
+hypothesis; (28.5) alone is not a global-cap upper bound. QED.
+
+**Corollary 28.3 (Private zero-error randomization, static words).**
+The exact hard caps in Theorem 28.1 and Proposition 28.2 also hold for
+private randomized policies which are correct with probability one
+for each fixed admissible integral input and fixed full received word,
+and whose output cap and query bound hold almost surely. In fact every
+such policy must read all mask coordinates almost surely on the fixed
+honest zero input/zero-word instance.
+
+*Proof.* Fix a finite ambient complex and alphabet. Before examining
+any seed, choose one integral lift for each of the finitely many
+residue currents, and consider EVERY full residue word within ten
+changes of each chosen input, including off-mask coordinates if they
+are allowed. This is one finite collection of fixed static instances.
+Intersect their probability-one inclusion, output-cap, termination
+and query-bound events. The intersection still has probability one.
+For every seed in it the resulting deterministic policy is correct
+on ALL these static instances simultaneously.
+
+On the zero instance, stopping before N mask queries would leave a
+candidate B_i in (28.4), together with F. Each candidate's extension
+along this deterministic transcript is among the full words in the
+already fixed finite collection. Correctness for all of them forces
+more than M10 outputs, a contradiction. Thus stopping cannot occur
+before all N queries on any seed in the probability-one intersection.
+The same argument after Q0 requires all 2m fifths. The extensions may
+be selected in this proof after a seed is fixed; the event intersection
+was taken over all of them beforehand. No adversary is allowed to
+observe the seed. This concerns almost-sure hard caps, not bounded-error
+algorithms or an unproved exchange of a random seed with an adversary.
+QED.
+
+## 29. Two comparisons that the fixed-budget exponent does not detect
+
+**Proposition 29.1 (The same cubic composite family loses all savings).**
+Use the symbolic degree-three source in §26.4: attach a full binary
+tree with seven internal vertices to c by an edge, then prolong a
+leaf by a path. It has ten degree-three vertices, namely a,b,c and
+those seven internal vertices. Set d=4 and
+
+ m=1,797,704,374,725,291.
+
+On that SAME mask, at the respective smallest uniform current-list
+caps, radius nine has exact fixed optimum B0+4 and exact two-stage
+optimum B0+3 as in §26, while radius ten has exact fixed AND
+unrestricted adaptive optimum B0+2m=N.
+
+*Proof.* The exact integers are
+
+ K9(4)=10,786,226,248,351,744,
+ K10(4)=13,392,068,806,180,864,
+ M9=1+6m=10,786,226,248,351,747,
+ M10=1+9m=16,179,339,372,527,620.
+
+Thus the sufficient hypotheses of §26 and (28.2) both hold; here
+Delta=3 and 3m>=15. For radius nine, at most three extra fifth-segment
+queries touch at most six source vertices, leaving a degree-three
+vertex with no incident extra query. The §26 fixed criterion then
+fails. Any four extra fifth queries satisfy it. The exact two-stage
+extra count is ceil(12/5)=3. These are the antecedent theorems.
+For radius ten apply Theorem 28.1. Numerically,
+
+ B0=30,560,974,370,329,946;
+ radius nine fixed:      30,560,974,370,329,950;
+ radius nine two-stage:  30,560,974,370,329,949;
+ radius ten fixed and unrestricted adaptive:
+                        34,156,383,119,780,528.
+
+The source is specified symbolically, without allocating this enormous
+graph. The comparison uses different radii and their respective
+optimal caps M9,M10. Imposing M9 at radius ten would be impossible
+even at an honest full word. The radius-nine unrestricted adaptive
+optimum is still only known here to lie between B0 and B0+3; its
+two-stage value is not promoted to an unrestricted optimum. QED.
+
+**Proposition 29.2 (Failure of a uniform honest-maximizer extension).**
+Attach t leaves directly to a. Then m=5+t, Delta=t+3=m-2, and a full
+single-vertical defect at a has exact excess over the honest count
+
+ D10-M10=(m-2)(d+1)-m(d-1)=2(m-d-1).                  (29.1)
+
+For each fixed d, every m>d+1 therefore gives a nonhonest full center
+with strictly more candidates than any honest center. For d=4 this
+already occurs for every t>=1. For all sufficiently large m the exact
+global maximum on these stars is D10 by Theorem 27.6.
+
+*Proof.* Its exact list is (27.4); subtraction gives (29.1). D10 grows
+linearly in m at fixed d, while K10(d) is fixed, so (27.8) eventually
+applies. No projection or missing coordinate is involved in this
+example. The degree-three family of Proposition 29.1 and this star
+family have different locality hypotheses: no uniform vertex-check
+weight is asserted for unbounded-degree stars. The radius-nine
+uniform eventual honest-maximizer theorem of §23 thus cannot be
+extended unchanged to radius ten. Section 24 already gives exponent
+one at both radii; that exponent determines neither the maximizing
+center type nor the exact recovery query threshold. QED.
+
+## 30. Integral labels and an actual recovery channel on the same CSS complex
+
+### 30.1. Target cosets remain distinct from full-current counts
+
+**Proposition 30.1 (Exact target image for every partial transcript).**
+Let an integral-input cyclic target be H modulo r, r>=1, and put
+a_r=gcd(r,d). For any Q,y under the radius-ten model its compatible
+label set is exactly
+
+ C_Q(y)=union_{z in L_Q^10(y)}(H(z_tilde)+<d>) in Z/r,
+ |C_Q(y)|=(r/a_r)|{H(z) mod a_r:z in L_Q^10(y)}|.        (30.1)
+
+Here z_tilde is any integral lift and <d> is the subgroup of Z/r
+generated by d. The global full-word maximum label count is r,
+already attained at every honest full center. Consequently the
+label-cap-r task has a zero-query output consisting of all r labels.
+
+*Proof.* Every residue current lifts by (27.1). Two integral lifts
+of the same current differ coefficientwise by a multiple of d, so
+their gains differ by a multiple of d. Conversely take an ORIGINAL
+integral unit-gain connector W; adding djW preserves every physical
+residue and realizes every label in that coset. Thus (30.1) is the
+exact union, with each coset of size r/a_r and cosets indexed by gain
+modulo a_r. This includes r not dividing d and r=1. Corollary 27.2
+provides all gains modulo d, hence all cosets modulo a_r, and these
+give all r labels. QED.
+
+The weight-eleven omission witnesses UQ and PL in Theorem 28.1 have
+H=0 even integrally. They change the FULL current but cannot separate
+its Smith or CSS labels. The N-query lower bound must therefore not
+be relabeled as a scalar, integral-mark or quantum-decoding bound.
+
+### 30.2. The retained integer boundary and the physical CSS code
+
+Keep exactly the scalar realization X of Theorem 15.1: the literal
+mask G, off-mask survivor u, graph cylinder, distinct-height private
+word discs and their actual simplicial boundary maps. The digit
+relations have integer unit pivots. On the two mixed mask generators
+the exponent columns form
+
+ [ -1  3 ]
+ [  2 -5 ],  determinant -1.                           (30.2)
+
+Use the original compensators. Integral elimination gives
+
+ H_1(X;Z)=Z/n[u],  i_*[z]=cH(z)[u],
+ n>=2, 1<=c<n.                                        (30.3)
+
+These are the same-complex antecedents, not a replacement by a field
+presentation, saturated lattice, pushout, independent row qudits or
+a new face list. The flat A5 connection is also unchanged: with
+right-to-left composition its selected chord values are
+S0=(135), T0=S0^(-1)(12)(34), of orders 3,5, with S0T0 of order 2.
+The mixed relators have identity holonomy and the mask holonomy is
+surjective A5. Keeping this connection, frames and conductances fixed
+keeps their heat/transport data fixed across our current witnesses.
+This does not assert blindness for an observer given the actual CSS
+checks or face list, nor any new A5 supplement threshold.
+
+**Proposition 30.2 (Retained composite CSS support interpretation).**
+On this SAME X place q-level qudits on its actual edges, q>=2, with
+vertex X checks and oriented triangular-boundary Z checks over Z/q.
+Put
+
+ g=gcd(n,q), r_int=n/gcd(n,c), r_CSS=g/gcd(g,c).          (30.4)
+
+The codespace dimension is g. The mask-supported logical-Z quotient
+has order r_CSS, and the mask-supported logical-X quotient is trivial.
+The entire physical mask is an exactly correctable erasure if and
+only if g divides c. These properties do not change when the classical
+substitution radius is increased from nine to ten. Formula (30.1)
+with r=r_int or r=r_CSS gives the respective integral-input label
+images from radius-ten residue transcripts.
+
+*Proof.* The checks commute by the actual integer identity
+partial_1 partial_2=0. Stabilizer averaging and character orthogonality
+over the finite abelian groups give
+
+ dim C_X=q^|E(X)|/(|im partial_1^T| |im partial_2|)
+        =|ker partial_1|/|im partial_2|
+        =|H_1(X;Z/q)|=g.                               (30.5)
+
+Here |im partial_1^T|=|im partial_1| by the perfect finite character
+pairing, not vector-space rank. The pure X and Z groups commute and
+their product contains no nonidentity scalar. The final homology is
+Z/g[u] by (30.3) and universal coefficients, since H_0(X;Z) is free.
+
+A Z centralizer supported on G is a graph cycle over Z/q. Graph cycles
+lift integrally, and its ambient homology class is cH[u]. A unit-gain
+connector realizes c[u]. The GROUP of such supported classes is
+therefore exactly <c[u]> in Z/g, of order r_CSS. Quotient by ALL
+ambient triangle stabilizers, even if a boundary witnessing triviality
+extends outside G.
+
+An X centralizer supported on G is an ambient cocycle vanishing on
+the off-mask u. Universal coefficients identify H^1(X;Z/q) with
+Hom(H_1(X;Z),Z/q). Since u generates integral homology, the cocycle
+class is zero, hence it is an ambient vertex coboundary. Equivalently
+one can integrate on an ambient spanning tree and evaluate each chord
+cycle. This proves triviality of the supported logical-X quotient,
+not the absence of supported X centralizers.
+
+When g|c, both supported logical quotients vanish. A Pauli on the
+erased edges which fails to centralize a check has zero compression
+to the code. A centralizing Pauli has both its X and Z factors in
+ambient stabilizers and compresses to a scalar. Tensor Weyl operators
+span the full erased operator algebra also for composite q, so every
+erased operator has scalar compression. Conversely, when g does not
+divide c, the valid character u -> q/g in Z/q is represented by an
+ambient cocycle and pairs with the unit-gain connector with phase
+exp(2 pi i c/g), of exact order r_CSS>1. Both operators centralize
+the checks; their nontrivial commutator on the code shows that the
+supported connector acts nonscalarly. The erasure scalar-compression
+criterion therefore gives exactly g|c. An invalid character u->1
+is not used when g<q. This also covers g=1.
+
+The integer/current lifts for (30.1) concern the SAME mask inclusion
+(30.3), which gives the two targets in (30.4). They do not equate the
+classical readout modulus d with q or n. For a prime p and integers
+k,b>=1, put n=p^k,c=p^(k-1),q=p^b. The erasure is correctable for b<k
+and r_CSS=p for b>=k. For example
+n=16,c=8 gives r_int=2, r_CSS=1 at q=4, and r_CSS=2 at q=16, even
+with d=4 throughout. All these conclusions are the support argument
+of §§15,25–26, retained here with its composite coefficients. QED.
+
+**Proposition 30.3 (Explicit finite erasure-recovery prescription).**
+If g|c, there exists the following actual completely positive
+trace-preserving recovery map for erasure of G on the code of
+Proposition 30.2. This uses its physical code projector and erasure
+channel, and is independent of classical current-list enumeration.
+
+*Proof and construction.* Let V:C^g -> H_G tensor H_R be a physical
+encoding isometry for that code, with R the actual unerased edge
+system. For an orthonormal basis {|a>} of H_G define
+E_a=(<a| tensor I_R)V. Scalar compression gives
+
+ E_a^*E_b=lambda_ab I_g,
+
+where lambda is positive and has trace one: positivity follows by
+testing any linear combination of the E_a, and trace one follows from
+sum_a E_a^*E_a=I_g. Choose a unitary U with
+U^*lambda U=diag(lambda_mu), and put F_mu=sum_a E_a U_a,mu. This is
+a unitary mixing of the erasure Kraus operators, so
+
+ F_mu^*F_nu=lambda_mu delta_mu,nu I_g,
+ Tr_G(V rho V^*)=sum_mu F_mu rho F_mu^*.
+
+Ignore the zero eigenvalues, whose F_mu vanish. Set
+W_mu=F_mu/sqrt(lambda_mu). Then W_mu are isometries into H_R with
+mutually orthogonal ranges. Put Pi=sum_mu W_mu W_mu^* and choose any
+physical code density matrix tau. On operators sigma on H_R define
+
+ R_G(sigma)=sum_mu V W_mu^* sigma W_mu V^*
+             +Tr((I_R-Pi)sigma) tau.                  (30.6)
+
+The first term is completely positive, and the second is a positive
+functional followed by state preparation, hence completely positive.
+The adjoint Kraus sum of the first term is Pi, and the second term
+has trace Tr((I_R-Pi)sigma), so their sum is trace preserving. On an
+erased code state,
+
+ Tr_G(V rho V^*)=sum_mu lambda_mu W_mu rho W_mu^*,
+ R_G(Tr_G(V rho V^*))=(sum_mu lambda_mu)V rho V^*
+                    =V rho V^*.
+
+This constructs a finite exact recovery channel. When g does not
+divide c, the nonscalar supported connector in Proposition 30.2
+violates the necessary compression condition, so no exact erasure
+recovery map exists for the whole code. No efficiency or new quantum
+distance estimate follows from this prescription. QED.
+
+The original bounded-source-degree combinatorial check-weight bounds
+and the coefficient-dependent collar/distance qualifications of §17
+are retained. Increasing a classical error budget changes neither
+the physical simplices nor the quantum code. No assertion of spatial
+Euclidean locality, unbounded-degree uniform vertex checks, or new
+quantum distance is added.
+
+## 31. Provenance, independent checks and exact remaining scope
+
+The source is the December 6 radius-ten packet ../smith/proof.txt,
+SHA-256 7aa41f3260d44e66d2128225557c481ff912e578e80453fe5b5766640b5ac91f.
+This append independently audits it against SHARED_EDGE_THETA_SMITH_READOUTS
+at Theory commit 09b168735ba5bf4c8f1acea50b08c367085ae315. The original
+file's SHA-256 is
+d61ab5958111b54039b750dcd19f3a58650b57dcf7569a2a49245bb34920a395.
+It was read using GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0 from
+that exact local Git object. The supplied baseline-sections23-26.txt
+is byte-for-byte the suffix beginning at §23 in that object.
+
+The physical and integral antecedents are §§11,14–15,19–22; the sharp
+radius-nine honest lists and label saturation are §23; the all-budget
+growth exponent is §24; the vertical exceptions, localization and
+actual CSS quotient distinctions are §25; and the projected radius-nine
+classification, exact fixed optimum, specified two-stage optimum and
+static-randomness model are §26. Earlier authorship and attribution
+remain as recorded in those sections. The present append does not
+claim a new proof of the older simplicial realization or a new
+permutation-cocycle stability theorem.
+
+The companion independent_replay.py constructs the literal physical
+horizontal endpoints and the unique vertical at each source vertex,
+then independently reverses selected physical edge orientations. It
+does not import the supplied replay. It exhausts all nonzero path
+supports of horizontal weight at most twelve and their residues before
+imposing conservation, and compares the resulting full short-current
+set with Lemma 27.1. On bare-core alphabets Z/6,Z/10,Z/12, and on
+seven-row star and chain examples over Z/6, it checks every single
+defect, every missing-coordinate weight-eleven witness and the tested
+two-defect bounds. It exhausts all 109275 two-defect centers on the
+bare Z/6 mask, further 15066 two-defect centers on the other masks,
+and all 1024 fifth-segment patterns on the bare Z/6 mask. It explicitly
+checks the shared-vertical cancellation/distance-two example following
+Lemma 27.5, including nonunits of order two, and 7803 target-coset and
+composite CSS quotient arithmetic cases. Exact output and scope are
+in independent_checks.json and independent_terminal.log in the
+companion review directory.
+
+These are finite corroborations of the quantified written arguments.
+They do not enumerate all full received words, allocate a threshold-sized
+source, reconstruct the entire simplicial X, prove efficient decoding,
+or constitute Lean/kernel or official formal acceptance. The all-center
+upper bound comes from Lemmas 27.3–27.5, not finite sampling.
+
+The exact global maximum when A10<K10(d), the optimal sufficient
+threshold, and efficient decoding remain unsettled here. When D10>M10,
+Theorem 27.6 gives the sharp cap in its stated size regime, but queries
+at that larger cap are not optimized. The radius-nine unrestricted
+adaptive optimum remains as in §26, not the radius-ten result proved
+here. Smaller cyclic-label-cap optima require (30.1), not current counts.
+Unique current recovery is not asserted under ten substitutions.
+The unrelated unrestricted permutation cocycle question, including
+Y(n,n^(-3/4)), arbitrary-target flexible comparisons and general coding
+or locality problems remain untouched. No source, target, geometry or
+probability hypothesis is weakened to claim their resolution.
+
+This is ready-to-append source text, with local theorem atoms in the
+companion theorem_atoms.json. No ingestion, ledger mutation, formal
+settlement, Git mutation, build, new worktree or external posting was
+performed by this audit.
+
+## 追加锚（本行以下为增补区）

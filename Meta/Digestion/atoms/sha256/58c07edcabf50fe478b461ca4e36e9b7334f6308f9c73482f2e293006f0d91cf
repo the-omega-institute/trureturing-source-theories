@@ -1,0 +1,27 @@
+### 30.2. The retained integer boundary and the physical CSS code
+
+Keep exactly the scalar realization X of Theorem 15.1: the literal
+mask G, off-mask survivor u, graph cylinder, distinct-height private
+word discs and their actual simplicial boundary maps. The digit
+relations have integer unit pivots. On the two mixed mask generators
+the exponent columns form
+
+ [ -1  3 ]
+ [  2 -5 ],  determinant -1.                           (30.2)
+
+Use the original compensators. Integral elimination gives
+
+ H_1(X;Z)=Z/n[u],  i_*[z]=cH(z)[u],
+ n>=2, 1<=c<n.                                        (30.3)
+
+These are the same-complex antecedents, not a replacement by a field
+presentation, saturated lattice, pushout, independent row qudits or
+a new face list. The flat A5 connection is also unchanged: with
+right-to-left composition its selected chord values are
+S0=(135), T0=S0^(-1)(12)(34), of orders 3,5, with S0T0 of order 2.
+The mixed relators have identity holonomy and the mask holonomy is
+surjective A5. Keeping this connection, frames and conductances fixed
+keeps their heat/transport data fixed across our current witnesses.
+This does not assert blindness for an observer given the actual CSS
+checks or face list, nor any new A5 supplement threshold.
+

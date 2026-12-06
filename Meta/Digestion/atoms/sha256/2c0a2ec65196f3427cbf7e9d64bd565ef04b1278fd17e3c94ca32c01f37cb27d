@@ -1,0 +1,11 @@
+## 27. Radius ten: exact eventual lists over every cyclic alphabet
+
+This append changes only the classical substitution budget in §§23–26,
+from nine to ten. It retains the literal mask, individual physical
+coordinates, integral-input model and same simplicial realization.
+The growth exponent at this radius is already covered by §24; the
+new conclusions are the degree-sensitive exact maximum and the exact
+all-coordinate recovery threshold. Statements here hold over every
+R=Z/d with integer d>=2, including mixed composites, nonunit increments
+and elements of order two. No vector-space rank over R is used.
+

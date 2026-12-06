@@ -1,0 +1,87 @@
+**Lemma 27.5 (Uniform bound for every farther center).** If
+dist(rho,C)>=3, then |L_10(rho)|<=K10(d), independently of the
+number, shape, depth and degrees of the attached trees.
+
+*Proof.* If the list is nonempty, choose an anchor a in it and translate
+rho and all candidates by a. Write rho^0=rho-a and z^0=z-a. Then
+wt(rho^0)<=10, wt(z^0)<=20, and dist(rho^0,C)>=3.
+
+Let B contain all four core vertices, every vertex with a nonzero
+received vertical, and both endpoints of every row containing a
+nonzero received horizontal segment. If rho^0 has h nonzero horizontal
+and k nonzero vertical coordinates, then |B\V(core)|<=2h+k<=20.
+Retain the five core rows and exactly those forest rows with both
+endpoints in B. At most twenty forest rows are retained: orient the
+forest away from its core roots and assign each retained forest row
+to its distinct noncore child in B. This partitions the existing mask;
+it neither contracts an edge nor creates a new observation.
+
+Suppose z^0 is active on an omitted forest row e. All received
+horizontals there are zero. T_e=0 forces at least eight horizontal
+discrepancies. Three nonzero paths cost at least thirteen, so e uses
+exactly a pair. Choose an endpoint s outside B. It is noncore and all
+received vertical and incident horizontal coordinates there are zero.
+Any other active incident row is a zero-total forest row and would
+cost at least eight more discrepancies. Thus every other incident
+row is inactive, and the actual vertical value at s is precisely
+-D[s,e]S_e. This is nonzero for a cross-layer pair, by a unit sign.
+
+Let R_e be the COMPLETE one-row pair current, including BOTH of its
+actual endpoint verticals when present, with the coefficients that
+z^0 has on e. The difference b=z^0-R_e is an ambient graph codeword.
+Use the following exhaustive cases.
+
+* UP or LQ has nine horizontal discrepancies and no verticals.
+  Subtraction removes all nine and changes nothing elsewhere. Hence
+  dist(b,rho^0)<=1, a contradiction.
+
+* UL has eight horizontal discrepancies. If both endpoints are outside
+  B, the two forced vertical discrepancies spend the remaining two;
+  subtraction removes all ten and b=rho^0. If exactly one endpoint s
+  is outside, the eight horizontals and its vertical spend nine.
+  Remove those nine. There was at most one remaining discrepancy.
+  At the inside endpoint u, subtraction changes its ONE actual vertical
+  from -D[u,e]S_e-sum_{f!=e}D[u,f]S_f to
+  -sum_{f!=e}D[u,f]S_f. This can create at most one further discrepancy,
+  even when the row contributions had canceled. Thus dist(b,rho^0)<=2,
+  again a contradiction. No claim that this inside vertical stays
+  matched is needed or made.
+
+* UQ or PL has nine horizontal discrepancies and a nonzero outside
+  vertical, exhausting the ten. Both endpoints cannot be outside B.
+  Subtraction removes those ten discrepancies and changes only the
+  previously matching inside vertical, giving dist(b,rho^0)<=1.
+
+* PQ has ten horizontal discrepancies and a nonzero outside vertical,
+  already exceeding ten.
+
+Every case contradicts dist(rho^0,C)>=3. Therefore every candidate
+vanishes on all omitted forest rows. Since wt(z^0)<=20 and each
+active zero-total forest row uses at least eight nonzero horizontals,
+at most two retained forest rows are active.
+
+Choose j=0,1,2 of at most twenty retained forest rows. For any such
+chosen support, allow all five core rows and those j forest rows.
+Choose x,y and U,P,L independently on those 5+j rows, then force Q
+and all actual verticals by (27.1). This gives exactly d^(17+3j)
+assignments before imposing nonzero support and distance conditions.
+It is a free additive parametrization, valid over Z/d without field
+rank or division. Counting extra assignments and repeated supports
+only enlarges the upper bound. Thus
+
+ |L_10(rho)|<=sum_{j=0}^2 binom(20,j)d^(17+3j)=K10(d).
+
+The empty list also satisfies the bound. QED.
+
+The distance-three hypothesis is substantive. For example attach two
+leaves to a common core root s, with outward rows e,f. Let R_e(x)
+and R_f(-x) be their UL currents. Their root vertical contributions
+cancel. Take rho to equal R_f(-x) except set its root vertical to zero
+and add a nonzero reply at an unrelated core horizontal. Then rho has
+weight ten, R_e(x)+R_f(-x) is at distance ten from rho, and e is omitted
+by the marking rule. Subtracting R_e(x) leaves R_f(-x) at distance
+exactly two from rho. Minimum distance nine shows dist(rho,C)=2.
+This works for every nonzero x, also for nonunits of order two.
+It refutes an attempted extension of the localization lemma to all
+nonhonest centers, while agreeing with Lemmas 27.4–27.5.
+

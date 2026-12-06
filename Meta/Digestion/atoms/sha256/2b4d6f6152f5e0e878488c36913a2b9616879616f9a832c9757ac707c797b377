@@ -1,0 +1,27 @@
+**Lemma 27.3 (All distance-one centers).** A center at distance one
+from C has a unique representation rho=w+beta delta_i, with w in C
+and beta!=0. Its exact radius-ten list size is
+
+ |L_10(w+beta delta_i)|=
+  1+2m(d-1)+d,                    i on U or L;
+  1+2m(d-1)+1,                    i on P or Q;
+  1+2m(d-1)+deg_J(s)(d+1),        i the vertical at s.   (27.4)
+
+In particular its maximum is D10, attained at every maximum-degree
+vertical with any nonzero beta, including a nonunit.
+
+*Proof.* Uniqueness follows from minimum distance nine. Translate w
+to zero. Every candidate has weight at most eleven. All weight-nine
+UP,LQ currents fit, whether or not they contain i. A weight-ten UL
+current fits exactly when its support contains i; then all d-1 of its
+parameters fit, including those not matching beta. A weight-eleven
+UQ or PL current fits exactly when it contains i and its value there
+equals beta. In any such family that equation has exactly one solution
+x, because that coordinate is +/-x. At a U or L segment there is one
+UL family and one weight-eleven family. At a P or Q segment there is
+only one weight-eleven family. At the single vertical at s, there are
+deg_J(s) UL families and 2deg_J(s) weight-eleven families. These are
+different full currents, not different copies of the vertical. Include
+zero and sum. Since Delta>=3, the vertical maximum dominates the
+horizontal expressions. QED.
+
