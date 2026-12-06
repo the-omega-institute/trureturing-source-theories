@@ -1,0 +1,63 @@
+### 15.4. Matching physical likelihood exits and passive centering
+
+For a fixed observation-independent action x, set a_j=F_j(x^2)
+and stop at the first completed run with |Lambda_n|>=t, where
+Lambda_n=sum_(i<=n)X_i uses (15.7). Use the sign of Lambda to decide.
+For t in a compact subinterval of (0,infinity), separately under
+each arm,
+
+    P_h(wrong exit)=q(t)+O(A),
+    E_h[w tau_t]=2H(t)/a_j+O(A).                              (15.16)
+
+For completeness, the signed iid increment mean is
+D_h=a_jw/2+O(wA)>0 (the stronger (8.3) is also available).
+The signed stopped likelihood is at most t+K_X A, so at tau wedge n
+its expectation D_h E_h[tau wedge n] proves E_h tau<=K/w.
+Thus stopping is almost surely finite under both arms. Overshoot
+is at most K_X A. The exact finite-stratum likelihood identities
+give the two reciprocal normalizations, so for each error e_h,
+
+    1=(1-e_h)exp(-t)+e_h exp(t)+O(A).
+
+Hence e_h=q(t)+O(A). Summing bounded increments through the
+integrable stop gives Wald's identity and the mean formula in
+(15.16). No Gaussian observation or Gaussian stopped-work law
+is asserted.
+
+As in (14.21), these exits give
+
+    R_j(U)=q_cj(U)+O_U(A).                                    (15.17)
+
+For the upper bound use a passive exit of nominal exposure U-K_0 A,
+with K_0 large enough for BOTH mean errors in (15.16). For the lower
+bound the stopped KL under arm h is D_h E_h tau. Binary data
+processing and joint convexity, averaged across the two arms,
+give for Bayes error r<=1/2
+
+    (1-2r)log((1-r)/r)<=c_j U/2+O_U(A).
+
+The inverse is smooth at fixed U>0; r>=1/2 is immediate. This
+proves (15.17) without substituting the limiting passive risk.
+
+Choose q_j^dagger attaining the exact maximum d_j and set
+x_j=sqrt(q_j^dagger). By (15.8) and d_j-c_j bounded below,
+q_j^dagger>=q0>0 for large j. With seed mass alpha prescribe
+x_j on every acquired run and exit at t=ell_dj. On the remaining
+seed mass prescribe zero actions and use a passive exit of nominal
+exposure
+
+    u_p=(U-alpha u_dj)/(1-alpha)-K_0 A.                        (15.18)
+
+Choose alpha_0 small and j_0 large so that u_p stays positive in
+a fixed neighborhood of U. A uniform K_0 makes each actual mixture
+mean <=U, using (15.16). Only the rare branch can have W>0, so
+both physical chance inequalities hold EXACTLY at finite j.
+All actions are prescribed by the seed; acquisition uses positions.
+Using (15.6) and the uniformly bounded q_cj'' near U, the risk is
+
+    (1-alpha)q_cj(u_p)+alpha q(ell_dj)+O_U(A)
+       =q_cj(U)-alpha C_j+O_U(A+alpha^2).                      (15.19)
+
+This bounds Ical_j from above, with the actual two mean budgets.
+The fast branch mean u_dj need not itself be <=U.
+

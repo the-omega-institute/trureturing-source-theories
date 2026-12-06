@@ -1,0 +1,49 @@
+### 15.2. A one-sided integral Taylor estimate without smoothing
+
+Choose epsilon in (0,1/2) below every q(t_a) in the sufficiently
+large rows under consideration. On [0,1] set
+
+    T_epsilon(p)=min(1-epsilon,max(epsilon,p)),
+    G(p)=1/[T_epsilon(p)^2(1-T_epsilon(p))^2].
+
+Then G is positive, bounded and Lipschitz, and
+
+    Lip(G)<=K_G=2/[epsilon^3(1-epsilon)^3], G(p)z(p)<=1.         (15.9)
+
+The derivative of 1/z is -2(1-2p)/[p^3(1-p)^3]; clipping is
+1-Lipschitz. The product bound is equality in the middle. On each
+tail it follows because p(1-p) increases up to 1/2 and then decreases.
+By (15.5), on the entire interval,
+
+    v_a''(s)>=-(2lambda_j/a)G(s) almost everywhere.
+
+More generally, if v is C^1 with absolutely continuous derivative
+and v''>=-kG almost everywhere, then for any p,y in [0,1], D=y-p,
+
+    v(y)-v(p)-v'(p)D
+      =D^2 integral_0^1 (1-t)v''(p+tD)dt
+      >=-(k/2)G(p)D^2-(k K_G/6)|D|^3.                        (15.10)
+
+Integrate the absolutely continuous derivative twice to get the
+identity, for either sign of D. The bound uses
+G(p+tD)<=G(p)+K_G t|D|, with integrals 1/2 and 1/6. It holds
+when a step crosses either free boundary, including a step starting
+in the linear stopping region and entering continuation. It uses
+no choice of v'' at its discontinuities.
+
+Apply (15.10) conditionally with k=2lambda_j/a. The first moment
+in (15.8) cancels the linear term. Bounded G, the uniform parameter
+bounds and (15.9) yield
+
+    E_mix[Delta v_a|interim]
+      >=-(lambda_j/a)G(p)z(p)w F_j(x^2)-K wA
+      >=-(lambda_j/a)w F_j(x^2)-K wA.
+
+Hence the exact unsmoothed potentials satisfy
+
+    lambda_j w+E_mix[Delta v_dj|interim]>=-K wA,
+    lambda_j w+E_mix[Delta v_cj|interim]>=-K w(A+x^2).          (15.11)
+
+There is no boundary-occupation estimate, convolution parameter,
+terminal smoothing error or extra stopping-time hypothesis.
+

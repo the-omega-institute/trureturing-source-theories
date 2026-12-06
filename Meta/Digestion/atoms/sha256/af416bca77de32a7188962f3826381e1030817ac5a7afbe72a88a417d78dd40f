@@ -1,0 +1,46 @@
+## 15. Unsmoothed verification and the former square-root joint regime
+
+Retain exactly the physical experiment and acquisition convention of
+§§12–14. In particular the arm is fixed for the entire experiment,
+the prior is equal, the independent seed is revealed to the decoder,
+and each purchased run has fresh independent physical preparation
+conditional on that arm. A purchase is decided before its run; its
+kick may use that run's first window; stopping occurs after completed
+runs and is finite-mean under each arm. There is no deterministic cap.
+The observed data are precisely the acquired noisy positions, the seed
+and acquired length. Momentum, unwrapped trajectories and realized
+impulse work are latent. Stopping at zero is permitted.
+
+The parameters are the exact-tie parameters of §12: L=1+sqrt(2),
+L'=1-sqrt(2), Delta=2sqrt(2), g=4pi^2, mu=2sqrt(2), r_j=L,
+kappa=Delta^2 log(2)/(gL), B=3.27, b=B^2/[L log(2)],
+K_j=kappa L^(-2j), A=A_j=exp(-g mu j/2), and w=A^2.
+Keep the FULL two-character rate F_j(q) in (7.1), with one common
+physical charge q=x^2, and put c_j=F_j(0), d_j=max_[0,b] F_j(q).
+Thus c_j->c>0 and d_j->d>c, with c,d as in (14.1).
+
+The reduced rotor equations and impulse work remain
+
+    H_P=y^2+P^2/4, dtheta=2y dt modulo one,
+    dy=-gamma_j y dt+sqrt(gamma_j/beta)dB_t,
+    sigma^2=1/(2beta), Delta H_i=sigma^2(x_i^2+2x_iZ_i).
+
+Both arms execute this actual impulse BEFORE their boundary rule.
+Arm 0 resets the shifted momentum to an independent Gibbs draw at
+fixed P; arm 1 continues the shifted OU trajectory. The reset energy
+is outside this impulse account. With every signed contribution,
+including later cancellation, retained, the separate armwise budgets are
+
+    E_h[w tau]<=U, P_h(W>0)<=alpha, h=0,1,
+    W=sum_(i<=tau)(x_i^2+2x_iZ_i), |x_i|<=sqrt(b).             (15.1)
+
+Write R_j(U), Ical_j(U,alpha), Fcal_j(U,alpha) for exactly the
+passive, actuation-independent and unrestricted-feedback sequential
+infima of §14. In Ical the seed prescribes an infinite action sequence;
+acquisition and the final decision may still use the acquired records.
+Unacquired actions are never executed. This class has the same
+acquisition freedom as Fcal and is different from the fixed-cap
+independent class of §§3–11. Superscript '=' imposes equality of BOTH
+physical chance constraints in (15.1); the two exposure constraints
+remain inequalities.
+

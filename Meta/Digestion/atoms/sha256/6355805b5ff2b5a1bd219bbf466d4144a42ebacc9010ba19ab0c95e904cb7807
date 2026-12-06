@@ -1,0 +1,19 @@
+**Theorem 15.1 (An absolute finite-row bound).** For each fixed U>0
+there are j_0, alpha_0 in (0,1), and K_U<infinity such that for every
+j>=j_0 and every 0<alpha<alpha_0,
+
+    |R_j(U)-Fcal_j(U,alpha)-alpha C_j(U)|<=K_U(A_j+alpha^2),
+    |R_j(U)-Ical_j(U,alpha)-alpha C_j(U)|<=K_U(A_j+alpha^2),
+    0<=Ical_j(U,alpha)-Fcal_j(U,alpha)<=K_U(A_j+alpha^2).        (15.2)
+
+All three inequalities also hold with Ical_j^= and Fcal_j^=.
+Here C_j(U) is the exact finite-row coefficient of §14.2, recalled
+below, and C_j(U)->C(U)>0.
+
+Consequently, if alpha_j->0 and A_j=o(alpha_j), the three conclusions
+(14.3) hold, including their exact-chance versions. In particular they
+hold whenever sqrt(A_j)/alpha_j->k in (0,infinity). In that regime
+the errors in (15.2) are O_U(A_j), with the coefficient C_j retained.
+Replacing C_j by C(U) gives o(alpha_j), without an asserted O(A_j)
+error. No convergence rate of c_j,d_j relative to alpha_j is assumed.
+
