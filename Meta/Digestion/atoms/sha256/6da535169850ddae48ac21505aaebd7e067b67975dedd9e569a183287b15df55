@@ -1,0 +1,17 @@
+**Lemma 660.1 (Physical noncentral quadratic form).** Set $R=P\otimes\omega$, $L_X=D\log_X$, $K_X=L_X^{-1}$, and $S_\omega=D\sqrt{\cdot}_\omega$. Use the Hilbert–Schmidt real pairing, and put
+$$
+\begin{gathered}
+ A=\operatorname{diag}(L_\omega U,L_\omega V),\qquad
+ L_1=\begin{pmatrix}S_\omega(U)&\omega^{-1/2}W\\0&S_\omega(V)\end{pmatrix},\\
+ \mathcal Q=\langle D,L_R D\rangle-2\operatorname{Tr}(DA)
+   +p\langle U,L_\omega U\rangle+q\langle V,L_\omega V\rangle
+   +2q\|\omega^{-1/2}W\|_2^2,\\
+ E=D-L_1(P\otimes\sqrt\omega)-(P\otimes\sqrt\omega)L_1^*.
+\end{gathered}
+$$
+At fixed faithful data, the entropy loss and full ordinary-return error after first taking $\tau\downarrow0$ have expansions $t^2\mathcal Q/2+O(|t|^3)$ and $|t|\|E\|_1+O(t^2)$. For $\mathcal Q>0$ the iterated limit of the score is $2\|E\|_1^2/\mathcal Q$. The same score limit holds when $\sqrt{\tau}(1+|\log\tau|)=o(|t|)$ with the other data fixed.
+
+Write $B=\omega+tU$, $C=tW$, $F=\omega+tV$, and $S_t=F-C^*B^{-1}C$. Apply the exact invariant graph computation in §655 directly to the blocks $B,C,F$. For fixed faithful $\omega$, those blocks have the common spectral bounds required there after shrinking $|t|$. Thus the quotient tends to the upper triangular $K_t=\bigl(\begin{smallmatrix}\sqrt B&B^{-1/2}C\\0&\sqrt{S_t}\end{smallmatrix}\bigr)$, with error $O(\sqrt{\tau}|t|)$. In particular $K_t^*K_t=\bigl(\begin{smallmatrix}B&C\\C^*&F\end{smallmatrix}\bigr)$, because the upper cross entry is $\sqrt B\,B^{-1/2}C=C$. The limiting return is $K_t(P\otimes I)K_t^*$. Its derivative follows from $K_0=I\otimes\sqrt\omega$, $K_0'=L_1$.
+
+For the entropy use $\log B,\log S_t$ after cancelling the two scalar $\log Q_\tau$ terms against the exact marginal. The joint approximation error is $O(\sqrt{\tau}|t|(1+|\log\tau|))$ by the same tilted graph computation. At $t=0$, $\log R=\log P\otimes I+I\otimes\log\omega$, and all linear terms cancel by the trace conditions. Twice differentiating $\operatorname{Tr}(\omega+tU)\log(\omega+tU)$, whose Hessian is $\langle U,L_\omega U\rangle$, gives $\operatorname{Tr}\omega\,D^2\log_\omega[U,U]=-\langle U,L_\omega U\rangle$. The same holds for $V$. In $\log S_t$ the extra term is $-t^2 L_\omega(W^*\omega^{-1}W)$, whose trace against $\omega$ is $-t^2\operatorname{Tr}(W^*\omega^{-1}W)$. These facts give the displayed $\mathcal Q$ and the score limits. The error constants in this assertion use the fixed spectral floor of $\omega$.
+

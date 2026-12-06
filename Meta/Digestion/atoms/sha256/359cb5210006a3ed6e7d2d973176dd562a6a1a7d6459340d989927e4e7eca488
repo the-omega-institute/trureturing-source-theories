@@ -1,0 +1,14 @@
+**Theorem 661.1 (Arbitrary noncentral coherence over a common diagonal tangent).** Under Lemma 660.1 with $U=V$ and $\mathcal Q>0$, the actual score limit is at most
+$$
+ 2+4q+4h^2/q=6-4\det(P)/q<6.
+$$
+There is no commutation hypothesis on $U,W,D$ relative to $\omega$.
+
+Put $Z=D-P\otimes U$ and $T=\omega^{-1/2}W$. The logarithmic derivative satisfies $L_R(P\otimes U)=I\otimes L_\omega(U)$, as seen in a retained eigenbasis. This completes the square to $\mathcal Q=\langle Z,L_R Z\rangle+2q\|T\|_2^2$. By the square-root Sylvester equation, the common diagonal direction in the linear return is $P\otimes U$. The remaining linear return part is $J_W=(|0\rangle\langle1|\otimes T)(P\otimes\sqrt\omega)+\mathrm{adjoint}$.
+
+Take a Hermitian contraction $H$, and put $B_H=((P\otimes\sqrt\omega)H)_{10}$. Its signed pairing with $J_W$ is $2\operatorname{Re}\operatorname{Tr}(B_HT)$ by full matrix trace cyclicity. Weighted Cauchy–Schwarz gives
+$$
+ |\operatorname{Tr}(HE)|^2\le\mathcal Q\bigl(\langle H,K_R(H)\rangle+(2/q)\|B_H\|_2^2\bigr).
+$$
+The logarithmic mean is bounded by the arithmetic mean, so the first factor in parentheses is bounded by $\operatorname{Tr}(RH^2)\le1$. Write $B_H=\sqrt\omega X$, $X=hH_{00}+qH_{10}$. The first column of $H$ is a contraction, so $\|X\|^2\le h^2+q^2$. Consequently $\operatorname{Tr} B_H^*B_H=\operatorname{Tr}(\omega XX^*)\le h^2+q^2$. Take the actual joint sign of $E$, giving the bound with the full norm.
+

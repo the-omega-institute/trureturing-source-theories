@@ -3261,3 +3261,77 @@ The scalar constant comes from Continuation IV, Theorem 350.1. The new joint ide
 [Yang, arXiv v2](https://arxiv.org/abs/2609.33815v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 660. Actual collapsed tangent over a fixed noncentral environment
+
+Let $P=\begin{pmatrix}p&h\\h&q\end{pmatrix}>0$ with $p+q=1$ and $h>0$. Let $\omega>0$ be a finite-dimensional environmental density. Let $D,U,V$ be Hermitian, $W$ arbitrary, and impose $\operatorname{Tr}_E D=0$, $\operatorname{Tr}U=\operatorname{Tr}V=\operatorname{Tr}W=0$. Take the actual states
+$$
+ \rho_t=P\otimes\omega+tD,\qquad
+ \sigma_{t,\tau}=(Q_\tau^{1/2}\otimes I)
+ \begin{pmatrix}\omega+tU&tW\\tW^*&\omega+tV\end{pmatrix}
+ (Q_\tau^{1/2}\otimes I),\qquad Q_\tau=\operatorname{diag}(1-\tau,\tau).
+$$
+For sufficiently small $t$, their true retained marginals are $P,Q_\tau$, and both states are faithful. The channel is the actual environmental partial trace. All norms below are full, and all logarithms are natural.
+
+**Lemma 660.1 (Physical noncentral quadratic form).** Set $R=P\otimes\omega$, $L_X=D\log_X$, $K_X=L_X^{-1}$, and $S_\omega=D\sqrt{\cdot}_\omega$. Use the Hilbert–Schmidt real pairing, and put
+$$
+\begin{gathered}
+ A=\operatorname{diag}(L_\omega U,L_\omega V),\qquad
+ L_1=\begin{pmatrix}S_\omega(U)&\omega^{-1/2}W\\0&S_\omega(V)\end{pmatrix},\\
+ \mathcal Q=\langle D,L_R D\rangle-2\operatorname{Tr}(DA)
+   +p\langle U,L_\omega U\rangle+q\langle V,L_\omega V\rangle
+   +2q\|\omega^{-1/2}W\|_2^2,\\
+ E=D-L_1(P\otimes\sqrt\omega)-(P\otimes\sqrt\omega)L_1^*.
+\end{gathered}
+$$
+At fixed faithful data, the entropy loss and full ordinary-return error after first taking $\tau\downarrow0$ have expansions $t^2\mathcal Q/2+O(|t|^3)$ and $|t|\|E\|_1+O(t^2)$. For $\mathcal Q>0$ the iterated limit of the score is $2\|E\|_1^2/\mathcal Q$. The same score limit holds when $\sqrt{\tau}(1+|\log\tau|)=o(|t|)$ with the other data fixed.
+
+Write $B=\omega+tU$, $C=tW$, $F=\omega+tV$, and $S_t=F-C^*B^{-1}C$. Apply the exact invariant graph computation in §655 directly to the blocks $B,C,F$. For fixed faithful $\omega$, those blocks have the common spectral bounds required there after shrinking $|t|$. Thus the quotient tends to the upper triangular $K_t=\bigl(\begin{smallmatrix}\sqrt B&B^{-1/2}C\\0&\sqrt{S_t}\end{smallmatrix}\bigr)$, with error $O(\sqrt{\tau}|t|)$. In particular $K_t^*K_t=\bigl(\begin{smallmatrix}B&C\\C^*&F\end{smallmatrix}\bigr)$, because the upper cross entry is $\sqrt B\,B^{-1/2}C=C$. The limiting return is $K_t(P\otimes I)K_t^*$. Its derivative follows from $K_0=I\otimes\sqrt\omega$, $K_0'=L_1$.
+
+For the entropy use $\log B,\log S_t$ after cancelling the two scalar $\log Q_\tau$ terms against the exact marginal. The joint approximation error is $O(\sqrt{\tau}|t|(1+|\log\tau|))$ by the same tilted graph computation. At $t=0$, $\log R=\log P\otimes I+I\otimes\log\omega$, and all linear terms cancel by the trace conditions. Twice differentiating $\operatorname{Tr}(\omega+tU)\log(\omega+tU)$, whose Hessian is $\langle U,L_\omega U\rangle$, gives $\operatorname{Tr}\omega\,D^2\log_\omega[U,U]=-\langle U,L_\omega U\rangle$. The same holds for $V$. In $\log S_t$ the extra term is $-t^2 L_\omega(W^*\omega^{-1}W)$, whose trace against $\omega$ is $-t^2\operatorname{Tr}(W^*\omega^{-1}W)$. These facts give the displayed $\mathcal Q$ and the score limits. The error constants in this assertion use the fixed spectral floor of $\omega$.
+
+## 661. A coefficient-six exclusion for common diagonal directions
+
+**Theorem 661.1 (Arbitrary noncentral coherence over a common diagonal tangent).** Under Lemma 660.1 with $U=V$ and $\mathcal Q>0$, the actual score limit is at most
+$$
+ 2+4q+4h^2/q=6-4\det(P)/q<6.
+$$
+There is no commutation hypothesis on $U,W,D$ relative to $\omega$.
+
+Put $Z=D-P\otimes U$ and $T=\omega^{-1/2}W$. The logarithmic derivative satisfies $L_R(P\otimes U)=I\otimes L_\omega(U)$, as seen in a retained eigenbasis. This completes the square to $\mathcal Q=\langle Z,L_R Z\rangle+2q\|T\|_2^2$. By the square-root Sylvester equation, the common diagonal direction in the linear return is $P\otimes U$. The remaining linear return part is $J_W=(|0\rangle\langle1|\otimes T)(P\otimes\sqrt\omega)+\mathrm{adjoint}$.
+
+Take a Hermitian contraction $H$, and put $B_H=((P\otimes\sqrt\omega)H)_{10}$. Its signed pairing with $J_W$ is $2\operatorname{Re}\operatorname{Tr}(B_HT)$ by full matrix trace cyclicity. Weighted Cauchy–Schwarz gives
+$$
+ |\operatorname{Tr}(HE)|^2\le\mathcal Q\bigl(\langle H,K_R(H)\rangle+(2/q)\|B_H\|_2^2\bigr).
+$$
+The logarithmic mean is bounded by the arithmetic mean, so the first factor in parentheses is bounded by $\operatorname{Tr}(RH^2)\le1$. Write $B_H=\sqrt\omega X$, $X=hH_{00}+qH_{10}$. The first column of $H$ is a contraction, so $\|X\|^2\le h^2+q^2$. Consequently $\operatorname{Tr} B_H^*B_H=\operatorname{Tr}(\omega XX^*)\le h^2+q^2$. Take the actual joint sign of $E$, giving the bound with the full norm.
+
+## 662. Exact resonance defeats the separate coefficient-two estimate
+
+**Proposition 662.1 (Faithful diagonal-reference resonance witness).** There is a physical retained-qubit family of Lemma 660.1 with $W=V=0$, fixed faithful noncentral $\omega$, and score limit at least $2(1+\ell^2/G)>2$, where
+$$
+ \ell=\frac4{25}-\frac{6}{25\log4},\qquad
+ G=\tfrac12\!\left(\frac{3}{10\log4}-\frac4{25}\right)>0.
+$$
+
+First construct directions before balancing the means. Take $P=\bigl(\begin{smallmatrix}1/2&3/10\\3/10&1/2\end{smallmatrix}\bigr)$, with eigenvalues $\lambda_+=4/5,\lambda_-=1/5$, and $\omega=\operatorname{diag}(a,b)$, $a=1/5,b=4/5$. In the retained eigenbasis $F=|0\rangle\langle0|$ has all four entries $f=1/2$. Let $X$ swap the two environmental coordinates. Take direction $A=F\otimes X$, so $U=K_\omega(X)=kX$, $k=(3/5)/\log4$. Denote the two retained-off-diagonal divided differences of $K_R$ for the environmental $(a,b)$ entry by
+$$
+ K_+=L(a\lambda_+,b\lambda_-)=4/25,\qquad
+ K_-=L(a\lambda_-,b\lambda_+)=(3/10)/\log4 ,
+$$
+where $L$ is the logarithmic mean. Completing the square with $Z=D-K_R(A)$, the reference cost is $G=p\langle U,L_\omega U\rangle-\langle A,K_R A\rangle=2f^2(k-K_+-K_-)$. This uses the diagonal retained multipliers $\lambda_+ k,\lambda_-k$ and the equal moduli $f$. The reference part of the residual after completing the square is $J=K_R(A)-L_1(P\otimes\sqrt\omega)-(P\otimes\sqrt\omega)L_1^*$ at this direction. Its entry from $(-,b)$ to $(+,a)$ is $f(K_+-C_+)$, where
+$$
+ C_+=k\frac{\sqrt b\,\lambda_-+\sqrt a\,\lambda_+}{\sqrt a+\sqrt b}=\frac{6}{25\log4}.
+$$
+This follows by applying the Sylvester derivative $S_\omega(U)_{ab}=k/(\sqrt a+\sqrt b)$. Every diagonal entry of $J$ vanishes.
+
+Let $H$ exchange $|+,a\rangle$ and $|-,b\rangle$ and act as identity on the orthogonal complement. The two product eigenvalues of $R$ are equal to $4/25$, so $H$ is an involution commuting with $R$ and $\langle H,K_R H\rangle=1$. It has pairing $\ell$ with $J$. The bound $\log4<3/2$ follows from the first four terms of $e^{3/2}$. It gives $\ell\ne0,G>0$. Choose $Z=K_R(H)$ and scale the whole reference direction by $\ell/G$. Then the quadratic cost and the signed residual are both $1+\ell^2/G$.
+
+To impose the physical marginals, double the environment with a fair direct-sum flag. Use $\omega'=(\omega/2)\oplus(\omega/2)$, each perturbation replaced by $(M/2)\oplus(-M/2)$, and the sign test $H\oplus(-H)$. The two blocks preserve the total quadratic cost and signed residual by homogeneity of the log and square-root derivatives. The means vanish and the actual source and reference remain faithful for sufficiently small $t$. By Lemma 660.1, for instance on $\tau=t^6$, the signed score tends to $2(1+\ell^2/G)$, giving the claimed lower bound on the full score.
+
+## 663. Source and verification
+
+The upper triangular limit and graph estimates extend the computation of §655 to a fixed faithful environmental floor. The separate intermediate coefficient-two statement fails by the exact modular resonance of Proposition 662.1, while Theorem 661.1 bounds the score for all common diagonal directions. Independent GPT Pro checked the Hessian, modular resonance, and the ordered triangular factor in the common diagonal estimate. The 100-digit replay verifies three physical signed scores approaching the analytic lower bound. The full noncentral problem still requires a joint estimate of the diagonal and off-diagonal reference contributions.
+[Yang, arXiv v2](https://arxiv.org/abs/2609.33815v2)
+
+## 追加锚（本行以下为增补区）
