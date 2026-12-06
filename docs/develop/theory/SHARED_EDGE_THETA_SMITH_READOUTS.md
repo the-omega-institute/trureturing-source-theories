@@ -1408,3 +1408,350 @@ Thus nine is the first integer radius with no current-list bound uniform in the 
 The sharp evaluated value of $M_8(d)$ remains unresolved here. The connector-line value $\min(d,9)$ is a lower bound, and $K$ is an upper bound. The bounded-mask construction uses the full received word and establishes no minimum adaptive query count. These are mathematical arguments without a Lean/kernel-verification claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 23. Sharp radius-nine lists, uniform eventual maximizers and saturated gain labels
+
+Keep the literal mask of §§19–22. The source has the five core rows
+$ab,ac,cb,ad,db$ and a finite forest of $t\ge0$ attached rows, each
+tree meeting the core only at its root. Put $m=5+t$. Each source row
+has four private paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$, and each
+source vertex has its one actual lower-to-upper vertical. Thus the
+mask has $N=94+19t$ physical coordinates. Over $R=\mathbb Z/d$,
+$d\ge2$, the equations in working orientations are
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad
+V=-DS,\qquad H=\sum_e\epsilon_e(U_e+Q_e),
+\quad\epsilon_e\in\{\pm1\}.
+$$
+
+For one full physical received word $\rho$, write
+
+$$
+\mathcal L_9(\rho)=
+\{z\in Z_1(G_t;R):\operatorname{dist}(z,\rho)\le9\},\qquad
+L_9(G_t,d)=\max_\rho|\mathcal L_9(\rho)|.
+$$
+
+The count is of distinct residue currents. Every such current has
+the integral lift described in §§19–21: lift the two core detour
+coefficients and $U,P,L$, impose the exact integer source totals,
+then set $Q=T-U-P-L$ and $V=-D(U+P)$. Compatible integral lifts are
+all retained when forming target labels. The integral input and
+entire received word are fixed before any private seed. No source
+totals, path coefficients or normalized verticals are added as
+observations.
+
+Set the absolute integers
+
+$$
+\begin{aligned}
+C_0&=\sum_{k=0}^{8}\binom{436}{k},&
+C_9&=\binom{436}{9},& B&=C_0+C_9.
+\end{aligned}
+$$
+
+**Theorem 23.1 (Honest lists and a uniform eventual global maximum).**
+For every allowed forest, every $d\ge2$ and every honest received
+codeword $c$,
+
+$$
+|\mathcal L_9(c)|=1+2m(d-1).
+\tag{23.1}
+$$
+
+For every received word $\rho$ which is not a codeword,
+
+$$
+|\mathcal L_9(\rho)|\le t+C_0+C_9(d-1).
+\tag{23.2}
+$$
+
+Consequently, simultaneously for all moduli $d\ge2$ and all allowed
+forests with $t>B$,
+
+$$
+L_9(G_t,d)=1+2(5+t)(d-1),
+\tag{23.3}
+$$
+
+and the maximizing received words are exactly the codewords.
+The same threshold works within every specified maximum-source-degree
+class for which such masks exist. No evaluation of the small-$t$
+global maximum is asserted.
+
+*Proof.* First classify every nonzero current of physical weight at
+most nine. Leaf elimination gives $T=0$ on the forest. If $T$ were
+nonzero on the core, its source support could have no degree-one
+vertex: conservation there would read $\pm T_e=0$. Since the source
+is simple, at least three rows would have nonzero totals. Each such
+row has a nonzero path of length at least four, giving at least
+twelve horizontal coordinates. Hence $T=0$ everywhere.
+
+Each active row now has at least two nonzero paths, costing at least
+eight horizontal coordinates. There is only one active row, and
+three paths on that row already cost at least thirteen. For two paths,
+their residues are $x,-x$, with $x\ne0$. Including the forced actual
+endpoint verticals, the six pair costs are
+
+$$
+UP:9,\quad LQ:9,\quad UL:10,\quad
+UQ:11,\quad PL:11,\quad PQ:12.
+\tag{23.4}
+$$
+
+Indeed the same-layer pairs $UP,LQ$ have $S=0$. Every cross-layer
+pair has nonzero $S$ and, with no other active row, two nonzero
+endpoint verticals. This proves that the complete weight-at-most-nine
+list is zero and the two connector families on every row:
+
+$$
+\begin{array}{c|c|c|c}
+\text{family}&(U,P,L,Q)&(T,S,V)&H\\ \hline
+\text{upper}&(x,-x,0,0)&(0,0,0)&\epsilon_e x\\
+\text{lower}&(0,0,x,-x)&(0,0,0)&-\epsilon_e x
+\end{array}
+\qquad x\in R\setminus\{0\}.
+\tag{23.5}
+$$
+
+All $2m(d-1)$ currents are distinct, including at characteristic two.
+Translation by $c$ proves (23.1), and also proves that the physical
+minimum distance of this residue-current code is exactly nine for
+every $d\ge2$.
+
+For (23.2) an empty list needs no argument. Otherwise choose one
+anchor $a\in\mathcal L_9(\rho)$ and translate by it. Put
+$\rho^0=\rho-a$ and $z^0=z-a$. The word $\rho^0$ has at most nine
+nonzero physical coordinates and is still not a codeword. Let $B_h$
+be its nonzero horizontal coordinates and $B_v$ its nonzero vertical
+vertices, with $h=|B_h|$, $v=|B_v|$, so $h+v\le9$. Let $B$ contain
+the four core vertices, $B_v$, and both endpoints of each row meeting
+$B_h$. There are at most
+
+$$
+q=|B\setminus V_{\rm core}|\le2h+v\le18
+$$
+
+marked noncore vertices. Retain the five core rows and precisely the
+forest rows with both endpoints in $B$. All marked horizontals are
+retained. The retained forest has at most $q$ rows: each of its
+components has at most one core root, and tree counting gives this
+bound also when marked vertices are isolated. There are at most
+$23$ retained rows and at most $22$ vertices in $B$. This is only a
+partition of the original mask. No row is contracted, duplicated or
+newly attached.
+
+An omitted forest row has zero received horizontals and at least
+one endpoint outside $B$. If a candidate is active there, its zero
+forest total forces at least two nonzero paths, hence at least eight
+horizontal mismatches. Two active omitted rows would cost at least
+sixteen. Thus each candidate has at most one active omitted row $e$.
+There are two cases which must both be considered.
+
+*Nine horizontal mismatches.* If the cost on $e$ is at least nine,
+it is exactly nine, and every coordinate outside these horizontals
+matches $\rho^0$. The row has a length-four and a length-five path.
+Choose an endpoint $w\notin B$. Every other row incident to $w$ has
+zero received horizontals, and its candidate horizontals must match
+them. Those rows therefore contribute zero to $DS$ at $w$. Also
+$V_w=\rho^0_w=0$. The actual vertical equation gives
+$0=-D_{we}S_e$, hence $S_e=0$. Among the four possible short/long
+pairs this permits exactly $UP$ or $LQ$. Its row current is itself
+a zero-vertical connector codeword. Subtracting that connector from
+$z^0$ gives exactly $\rho^0$, which would then be a codeword. Thus
+this case is excluded at the noncodeword centers under consideration.
+It is a real possibility at honest centers, even when both endpoints
+of $e$ lie outside $B$; it cannot be omitted from the case analysis.
+
+*Eight horizontal mismatches.* Equality at eight forces
+$U_e=x,L_e=-x,P_e=Q_e=0$, with $x\ne0$ and $S_e=x$.
+At most one mismatch remains. At an endpoint $w\notin B$, every
+other incident row has zero received horizontals. Any nonzero path
+on any such row would cost at least four additional mismatches, so
+all its contributions at $w$ vanish. Hence
+
+$$
+V_w=-D_{we}x\ne0=\rho^0_w.
+$$
+
+This is one actual vertical mismatch. The two endpoints cannot both
+be outside $B$, since that would require two such mismatches. Thus
+$e$ has a unique outside endpoint and an inside endpoint $u\in B$.
+The one remaining mismatch has been spent; every other coordinate,
+including the actual vertical at $u$, matches $\rho^0$.
+
+For a fixed omitted row $e$, all other path coefficients are therefore
+determined by the received horizontals, or no candidate exists. Put
+$O_u=\sum_{f\ne e}D_{uf}S_f$ and $\sigma=D_{ue}\in\{\pm1\}$.
+The single physical equation at $u$ is
+
+$$
+\rho^0_u=-O_u-\sigma x,
+\qquad x=-\sigma(\rho^0_u+O_u).
+\tag{23.6}
+$$
+
+It admits at most one residue $x$ over every $\mathbb Z/d$, since
+$\sigma$ is a unit. This uses the summed contributions of all other
+rows to the same physical vertical. It supplies no separate endpoint
+measurement for any incident row. There is at most one escaping
+candidate per omitted forest row, hence at most $t$ in total.
+
+Every remaining candidate is zero on all omitted rows. All its
+possibly nonzero coordinates, and all nonzero coordinates of the
+received mask word, are among the retained row horizontals and the
+verticals in $B$. Their number is at most
+
+$$
+N_0=18\cdot23+22=436.
+\tag{23.7}
+$$
+
+Partition these localized candidates by their exact mismatch set
+$F$ within those coordinates. If $|F|=k<9$, two candidates with the
+same $F$ would differ on at most eight physical coordinates,
+contradicting minimum distance nine. Thus there is at most one.
+If $|F|=9$, any two distinct candidates with that mismatch set must
+differ at every position of $F$. At any chosen position of $F$, their
+symbols are therefore distinct and all differ from the received
+symbol. Evaluation there injects the candidates into $d-1$ symbols.
+Consequently the localized count is at most
+
+$$
+\sum_{k=0}^{8}\binom{436}{k}
++\binom{436}{9}(d-1)=C_0+C_9(d-1).
+\tag{23.8}
+$$
+
+Adding the escaping count proves (23.2). A coarser consequence is
+$|\mathcal L_9(\rho)|\le t+B d^9$, with an absolute coefficient,
+but (23.8) gives the needed uniform comparison.
+
+Write $a_d=d-1\ge1$. Subtracting the right-hand side of (23.2) from
+the honest count gives the exact expression
+
+$$
+\begin{aligned}
+&1+2(5+t)a_d-\bigl(t+C_0+C_9a_d\bigr)\\
+&\hspace{1em}=t+11-B+(a_d-1)(2t+10-C_9)>0
+\qquad(t>B).
+\end{aligned}
+\tag{23.9}
+$$
+
+Both terms have the required sign independently of the modulus.
+For an explicit coarse threshold,
+
+$$
+\begin{aligned}
+C_0&=30\,936\,771\,343\,890\,826,\\
+C_9&=1\,443\,845\,996\,430\,431\,880,\\
+B&=1\,474\,782\,767\,774\,322\,706.
+\end{aligned}
+$$
+
+Thus $t\ge1\,474\,782\,767\,774\,322\,707$ suffices uniformly.
+This threshold is not claimed optimal. The proof uses no degree
+bound and keeps every original incidence, so the same comparison
+holds under any allowed maximum-source-degree restriction. $\square$
+
+**Theorem 23.2 (Exact gain fibers and complete integral-label saturation).**
+At every honest center $c$, all $d$ residue gains occur, with exact
+multiplicities
+
+$$
+\bigl|\{z\in\mathcal L_9(c):H(z)=h\}\bigr|=
+\begin{cases}
+1,&h=H(c),\\
+2m,&h\ne H(c).
+\end{cases}
+\tag{23.10}
+$$
+
+For a finite cyclic target $\lambda H$ of order $r\ge1$, identify
+its values with $H\bmod r$ and put $a_r=\gcd(r,d)$. For every full
+word its complete compatible integral-input label set is
+
+$$
+\mathcal C_9(\rho)=
+\bigcup_{z\in\mathcal L_9(\rho)}
+\bigl(H(\widetilde z)+\langle d\rangle\bigr)
+\subseteq\mathbb Z/r,
+\tag{23.11}
+$$
+
+where $\widetilde z$ is any integral lift and each coset has $r/a_r$
+elements. Already for every $t\ge0$ and every honest center,
+
+$$
+\mathcal C_9(c)=\mathbb Z/r,
+\qquad \max_\rho|\mathcal C_9(\rho)|=r.
+\tag{23.12}
+$$
+
+*Proof.* Each family in (23.5) maps its nonzero parameter bijectively
+onto the nonzero gain increments, by a coefficient $\epsilon_e$ or
+$-\epsilon_e$. The zero increment comes only from $c$. This proves
+(23.10) without requiring nonzero residues to be units.
+
+Two integral lifts of a residue current differ coordinatewise by
+multiples of $d$, so their gains differ by a multiple of $d$.
+Conversely the integral connector
+$W_e=\epsilon_e(U_e-P_e)$ has $H(W_e)=1$ and zero verticals.
+Adding $djW_e$ realizes every lift gain in
+$H(\widetilde z)+d\mathbb Z$ without changing the full residue word.
+This proves (23.11). At an honest center (23.10) supplies all gains
+modulo $d$, hence all $a_r$ cosets modulo $r$, proving (23.12).
+Equivalently, from any fixed integral lift of $c$, adding $jW_e$
+for arbitrary integers $j$ stays within radius nine and realizes
+every integer gain increment. $\square$
+
+For the unchanged native complex of §§15 and 21, retain
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/n[u],\qquad
+i_*[z]=cH(z)[u],\qquad
+r_{\rm int}=\frac n{\gcd(n,c)},\qquad
+r_{\rm CSS}=\frac g{\gcd(g,c)},\quad g=\gcd(n,q).
+$$
+
+Substitute either order for $r$ in (23.11)–(23.12). The sharp maximum
+size of the compatible integral mark set is $r_{\rm int}$, and that
+of the same-complex CSS supported-$Z$ label set is $r_{\rm CSS}$,
+both already attained at every honest center. The CSS codespace
+still has dimension $g$ and
+whole-mask erasure is correctable exactly when $r_{\rm CSS}=1$,
+as established in §15. The classical substitution radius changes
+neither the complex nor its quantum erasure criterion.
+
+For full ambient words, off-mask coordinates of every input are zero.
+Their fixed discrepancies consume budget. Omitting that common
+charge gives the same upper bounds above; localized candidates are
+still distinguished by their mismatch sets inside (23.7). All sharp
+witnesses have zero off-mask replies. For private zero-error list
+decoders, the finite family in (23.5) shares one fixed full word.
+Intersecting its pointwise probability-one inclusion events forces
+the entire family into the output list almost surely. For cyclic
+labels choose one fixed integral lift per label in (23.12) and use
+the same finite-intersection argument. Thus these are genuine
+static-input list lower bounds. Reading all $N$ mask coordinates
+and enumerating the current equations returns the exact lists;
+no minimum adaptive list-query count is asserted.
+
+**Sources and scope.** The physical mask, signs, integral lifts and
+native integral/CSS inclusion are those of §§11, 14–15 and 19–22,
+at Theory commit `795f143dcc623e0721939e549b125e29e6f0efd4`, with
+the earlier mathematical attributions in *Provenance and replay*
+retained. The starting sharp-radius-nine derivation and marked-row
+strategy are the supplied `smith-radius9-sharp.txt` (December 6,
+2026); this appendix incorporates its independent audit, including
+both same-layer connectors, the zero-$S$ omitted-row case, the
+single-vertical residue equation and the modulus-independent
+comparison. It strengthens §22.2's one-connector growth lower bound.
+The shared main-library comparison was fixed at
+`bed19e64f554fd32d45b8407987b9e17534ffb4e`. These are complete
+mathematical arguments with finite exact checks; no Lean/kernel
+verification or literature-wide novelty claim is made.
+
+## 追加锚（本行以下为增补区）

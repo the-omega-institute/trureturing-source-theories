@@ -1,0 +1,42 @@
+## 23. Sharp radius-nine lists, uniform eventual maximizers and saturated gain labels
+
+Keep the literal mask of §§19–22. The source has the five core rows
+$ab,ac,cb,ad,db$ and a finite forest of $t\ge0$ attached rows, each
+tree meeting the core only at its root. Put $m=5+t$. Each source row
+has four private paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$, and each
+source vertex has its one actual lower-to-upper vertical. Thus the
+mask has $N=94+19t$ physical coordinates. Over $R=\mathbb Z/d$,
+$d\ge2$, the equations in working orientations are
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad
+V=-DS,\qquad H=\sum_e\epsilon_e(U_e+Q_e),
+\quad\epsilon_e\in\{\pm1\}.
+$$
+
+For one full physical received word $\rho$, write
+
+$$
+\mathcal L_9(\rho)=
+\{z\in Z_1(G_t;R):\operatorname{dist}(z,\rho)\le9\},\qquad
+L_9(G_t,d)=\max_\rho|\mathcal L_9(\rho)|.
+$$
+
+The count is of distinct residue currents. Every such current has
+the integral lift described in §§19–21: lift the two core detour
+coefficients and $U,P,L$, impose the exact integer source totals,
+then set $Q=T-U-P-L$ and $V=-D(U+P)$. Compatible integral lifts are
+all retained when forming target labels. The integral input and
+entire received word are fixed before any private seed. No source
+totals, path coefficients or normalized verticals are added as
+observations.
+
+Set the absolute integers
+
+$$
+\begin{aligned}
+C_0&=\sum_{k=0}^{8}\binom{436}{k},&
+C_9&=\binom{436}{9},& B&=C_0+C_9.
+\end{aligned}
+$$
+

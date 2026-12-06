@@ -1,0 +1,98 @@
+**Theorem 23.2 (Exact gain fibers and complete integral-label saturation).**
+At every honest center $c$, all $d$ residue gains occur, with exact
+multiplicities
+
+$$
+\bigl|\{z\in\mathcal L_9(c):H(z)=h\}\bigr|=
+\begin{cases}
+1,&h=H(c),\\
+2m,&h\ne H(c).
+\end{cases}
+\tag{23.10}
+$$
+
+For a finite cyclic target $\lambda H$ of order $r\ge1$, identify
+its values with $H\bmod r$ and put $a_r=\gcd(r,d)$. For every full
+word its complete compatible integral-input label set is
+
+$$
+\mathcal C_9(\rho)=
+\bigcup_{z\in\mathcal L_9(\rho)}
+\bigl(H(\widetilde z)+\langle d\rangle\bigr)
+\subseteq\mathbb Z/r,
+\tag{23.11}
+$$
+
+where $\widetilde z$ is any integral lift and each coset has $r/a_r$
+elements. Already for every $t\ge0$ and every honest center,
+
+$$
+\mathcal C_9(c)=\mathbb Z/r,
+\qquad \max_\rho|\mathcal C_9(\rho)|=r.
+\tag{23.12}
+$$
+
+*Proof.* Each family in (23.5) maps its nonzero parameter bijectively
+onto the nonzero gain increments, by a coefficient $\epsilon_e$ or
+$-\epsilon_e$. The zero increment comes only from $c$. This proves
+(23.10) without requiring nonzero residues to be units.
+
+Two integral lifts of a residue current differ coordinatewise by
+multiples of $d$, so their gains differ by a multiple of $d$.
+Conversely the integral connector
+$W_e=\epsilon_e(U_e-P_e)$ has $H(W_e)=1$ and zero verticals.
+Adding $djW_e$ realizes every lift gain in
+$H(\widetilde z)+d\mathbb Z$ without changing the full residue word.
+This proves (23.11). At an honest center (23.10) supplies all gains
+modulo $d$, hence all $a_r$ cosets modulo $r$, proving (23.12).
+Equivalently, from any fixed integral lift of $c$, adding $jW_e$
+for arbitrary integers $j$ stays within radius nine and realizes
+every integer gain increment. $\square$
+
+For the unchanged native complex of §§15 and 21, retain
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/n[u],\qquad
+i_*[z]=cH(z)[u],\qquad
+r_{\rm int}=\frac n{\gcd(n,c)},\qquad
+r_{\rm CSS}=\frac g{\gcd(g,c)},\quad g=\gcd(n,q).
+$$
+
+Substitute either order for $r$ in (23.11)–(23.12). The sharp maximum
+size of the compatible integral mark set is $r_{\rm int}$, and that
+of the same-complex CSS supported-$Z$ label set is $r_{\rm CSS}$,
+both already attained at every honest center. The CSS codespace
+still has dimension $g$ and
+whole-mask erasure is correctable exactly when $r_{\rm CSS}=1$,
+as established in §15. The classical substitution radius changes
+neither the complex nor its quantum erasure criterion.
+
+For full ambient words, off-mask coordinates of every input are zero.
+Their fixed discrepancies consume budget. Omitting that common
+charge gives the same upper bounds above; localized candidates are
+still distinguished by their mismatch sets inside (23.7). All sharp
+witnesses have zero off-mask replies. For private zero-error list
+decoders, the finite family in (23.5) shares one fixed full word.
+Intersecting its pointwise probability-one inclusion events forces
+the entire family into the output list almost surely. For cyclic
+labels choose one fixed integral lift per label in (23.12) and use
+the same finite-intersection argument. Thus these are genuine
+static-input list lower bounds. Reading all $N$ mask coordinates
+and enumerating the current equations returns the exact lists;
+no minimum adaptive list-query count is asserted.
+
+**Sources and scope.** The physical mask, signs, integral lifts and
+native integral/CSS inclusion are those of §§11, 14–15 and 19–22,
+at Theory commit `795f143dcc623e0721939e549b125e29e6f0efd4`, with
+the earlier mathematical attributions in *Provenance and replay*
+retained. The starting sharp-radius-nine derivation and marked-row
+strategy are the supplied `smith-radius9-sharp.txt` (December 6,
+2026); this appendix incorporates its independent audit, including
+both same-layer connectors, the zero-$S$ omitted-row case, the
+single-vertical residue equation and the modulus-independent
+comparison. It strengthens §22.2's one-connector growth lower bound.
+The shared main-library comparison was fixed at
+`bed19e64f554fd32d45b8407987b9e17534ffb4e`. These are complete
+mathematical arguments with finite exact checks; no Lean/kernel
+verification or literature-wide novelty claim is made.
+
