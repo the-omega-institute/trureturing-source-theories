@@ -1,0 +1,63 @@
+**Proposition 386.1 (The prior pieces join to the new band without a gap).**
+The replay embeds the twenty-two closed boxes for
+$[49/25,51/25]\times[0,1]$ from the prior certificate. It checks their
+containment, pairwise disjoint interiors, and total area $2/25$, as
+well as all $18,282$ strictly positive coefficients and full reverse
+reconstruction by the algorithm in §385. The same closed-cover
+argument proves that whole strip.
+
+For clarity, the unbounded-tail certificate is rederived here. If
+$S_\rho=-\sum_i\lambda_i\log\lambda_i$, Jensen's inequality for
+$-\log$ gives
+$$
+ S_\rho\ge-\log\sum_i\lambda_i^2\ge1-\sum_i\lambda_i^2.
+$$
+The first two atanh terms give $\log2\ge56/81$. With $u=Z_0-1>0$,
+integration of $1/(1+t)=1-t+t^2-t^3/(1+t)$ gives
+$\log Z_0\le u-u^2/2+u^3/3$. Consequently
+$$
+ \begin{gathered}
+ C\ge\left(\frac{11}{50}+\epsilon_0\right)T
+                         +\alpha S_\rho T,\\
+ \epsilon_0=\frac{186858749995084240683}
+                  {293836119197890484633600}>0.
+ \end{gathered}
+ \tag{386.1}
+$$
+The atanh tail also gives
+$$
+ \log2\le\frac23+\frac2{81}
+              +\frac2{5\cdot3^5}\frac98<\frac{25}{36}.
+$$
+Thus $\alpha\ge a_*=(36/25)\kappa$, and
+$$
+ C\ge\left(\frac{11}{50}+\epsilon_0\right)T
+          +a_*\frac{T^2-\sum_i m_i^2}{T}.
+ \tag{386.2}
+$$
+In (384.1) replace $C_-$ by $(11/50)T$ and $\delta$ by $1/50$;
+call the resulting first polynomial $F_0$, retaining $D_i,B_h,E_h$.
+After multiplying the improved comparison matrix by $T>0$, form
+$$
+ \begin{aligned}
+ F_+&=TF_0+a_*(T^2-\sum_i m_i^2)S^2,\qquad B_+=TB_h,\\
+ P_{+,\rm tr}&=2F_++B_+,\qquad
+ P_{+,\rm det}=F_+^2+F_+B_++T^2E_h.
+ \end{aligned}
+ \tag{386.3}
+$$
+Substitute $h=19/6+t$, $t\ge0$. Keep the power basis $t^a$, the
+degree-$n$ simplex basis, and the degree-$12$ Bernstein basis in $s$.
+For substituted monomial coefficients $c_{ijkaf}$ the conversion is
+$$
+ \beta_{ijkab}=\frac1{\binom n{i,j,k}}
+               \sum_{f\le b}c_{ijkaf}\frac{\binom bf}{\binom{12}f}.
+ \tag{386.4}
+$$
+Every coefficient is included, with missing monomials zero. Exact
+arithmetic and full reverse reconstruction give
+
+| Polynomial | Simplex degree | $t$ degree | Count | Minimum |
+|---|---|---|---|---|
+| Trace | 2 | 6 | 546 | $15583083/59652320$ |
+| Determinant | 4 | 12 | 2,535 | $15583083/596523200$ |

@@ -1,0 +1,58 @@
+**Theorem 385.1 (All 13,296 new-band coefficients are positive).** For
+each leaf the coefficient counts in (384.3) are
+$\binom42(3+1)^2=96$ for trace and
+$\binom62(6+1)^2=735$ for determinant. Over the sixteen leaves there
+are $1,536$ trace and $11,760$ determinant coefficients. Their exact
+global minima are
+$$
+ \min\beta_{\rm tr}=
+ \frac{82495371174291078867672187191471}
+      {67162541530946396487680000000000}>1,
+ \tag{385.1}
+$$
+$$
+ \min\beta_{\rm det}=
+ \frac{147436780529147344005828214979652698779611474346875564558041625861}
+      {73905061640537694662102285238479962773778962841600000000000000000000}
+ >\frac1{1000}.
+ \tag{385.2}
+$$
+Thus §§381–384 prove the complete new closed band (380.6).
+
+The following is the complete algorithm implemented by the supplied
+standard-library Python replay; it uses `fractions.Fraction` throughout.
+
+1. Store a polynomial as a sparse map from the five nonnegative
+   exponents $(i,j,k,e,f)$ to a rational. Add by collecting equal
+   exponents, multiply by convolution, and remove zero coefficients.
+2. Enumerate the sixteen boxes in §383 in $h$-major, then $s$-major
+   order. Compute the four corners by (382.2)–(382.3), assemble $C_-$
+   by (382.1), and construct both polynomials (384.1).
+3. Apply the exact affine substitution (384.2). Assert every monomial
+   has the specified simplex degree and no root degree exceeds $m$.
+   Enumerate every $i,j,k\ge0$ with $i+j+k=n$, and every
+   $0\le A,B\le m$, treating absent monomials as zero. Compute
+   (384.3); assert the full count and strict positivity of every entry.
+4. Independently reverse-expand every basis factor. The coefficient
+   of $t^{A+r}$ in $B_A^m(t)$ is
+   $\binom mA\binom{m-A}r(-1)^r$; use the same formula in $v$ and
+   restore the simplex multinomial. Collect every resulting monomial,
+   remove zeros, and assert exact dictionary equality with the entire
+   substituted original polynomial. This is done for every leaf and
+   both polynomials.
+5. Record each box, all four rational corner lower bounds, coefficient
+   counts, exact minima and their indices, and reconstruction success.
+   Fingerprint the sorted rows $[i,j,k,A,B,\operatorname{str}(\beta)]$
+   using SHA-256 of compact JSON with separators `(',',':')`.
+   Check containment, all pairs of interiors, and the exact area as
+   in §383. Aggregate the minima and counts in (385.1)–(385.2).
+
+These steps specify finite exact operations, not a sampled numerical
+test. All simplex points and complex phases are covered through §381.
+The input `../wu/replay.py` is self-contained: it reads no input files,
+repositories or external packages, and makes no subprocess or network
+calls. From this publication's persistent directory, reproduce with
+`python3 -B ../wu/replay.py > replay-output.json`. In the runner artifact
+directory, the identical attached script is `replay.py`, so use
+`python3 -B replay.py > replay-output.json` there instead.
+

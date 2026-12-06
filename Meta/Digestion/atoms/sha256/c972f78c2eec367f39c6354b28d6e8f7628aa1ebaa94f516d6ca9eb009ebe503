@@ -1,0 +1,49 @@
+**Lemma 382.1 (Mass interpolation is a rigorous entropy lower envelope).**
+For masses $u=h^3$, $v=s^3$, the function
+$$
+ f(u,v)=(1+u+v)\log(1+u+v)-u\log u-v\log v
+$$
+is concave. Its Hessian quadratic form is
+$(a+b)^2/(1+u+v)-a^2/u-b^2/v\le0$ by Cauchy–Schwarz;
+continuity includes $v=0$. Thus $C$ in (381.1) is separately concave
+in the masses. On a root rectangle $[h_0,h_1]\times[s_0,s_1]$ put
+$$
+ w_0=\frac{h_1^3-h^3}{h_1^3-h_0^3},\quad w_1=1-w_0,\qquad
+ v_0=\frac{s_1^3-s^3}{s_1^3-s_0^3},\quad v_1=1-v_0.
+$$
+If $C^-_{ij}\le C(h_i,s_j)$ are rational corner lower bounds, then
+$$
+ C\ge C_-:=\sum_{i,j=0}^1w_iv_jC^-_{ij}.
+ \tag{382.1}
+$$
+This interpolates in the masses, not the roots.
+
+Here is a reproducible exact specification of every corner. For
+$1\le y\le2$ set $z=(y-1)/(y+1)$ and
+$$
+ L_{50}(y)=2\sum_{j=0}^{49}\frac{z^{2j+1}}{2j+1},\qquad
+ L_{50}(y)\le\log y\le
+ L_{50}(y)+\frac{2z^{101}}{101(1-z^2)}.
+ \tag{382.2}
+$$
+The positive atanh series proves the bounds by replacing every tail
+denominator by $101$. For any positive rational $x$, find the integer
+$k$ and rational $y$ with $x=2^ky$, $1\le y<2$. Apply (382.2) to
+$y$ and $2$, add $k[\log2]$, and reverse that product's endpoints when
+$k<0$. If $[L_2,U_2]$ bounds $\log2$, use
+$[\kappa/U_2,\kappa/L_2]$ for $\alpha$.
+
+Form a rational interval for
+$T\log T-h^3\log(h^3)-s^3\log(s^3)-T\log Z_0$,
+setting the zero-mass term exactly to zero. Multiply by the interval
+for $\alpha$ using the minimum and maximum of all four endpoint
+products, then add $(\gamma_w+\gamma_c)T$. If $L$ is the resulting
+lower endpoint, define
+$$
+ C^-_{ij}=2^{-72}\lfloor2^{72}L\rfloor.
+ \tag{382.3}
+$$
+All operations, including downward rounding of negative numbers, are
+rational. Equations (382.1)–(382.3) specify the entropy envelope with
+no floating-point logarithms and no omitted spectral entropy term.
+

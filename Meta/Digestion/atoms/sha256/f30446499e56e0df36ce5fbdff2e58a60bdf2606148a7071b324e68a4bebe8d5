@@ -1,0 +1,43 @@
+**Proposition 383.1 (The new cover has no missing boundary or seam).** Take
+the adjacent intervals from the knot lists
+$$
+ h:\quad\frac{51}{25},\frac{13}{6},\frac73,\frac83,\frac{19}{6};
+ \qquad s:\quad0,\frac18,\frac14,\frac12,1.
+ \tag{383.1}
+$$
+Their Cartesian products are exactly the following sixteen rectangles;
+every bracket is closed:
+
+| Leaf | $h$ interval | $s$ interval |
+|---|---|---|
+| 1 | $[51/25,13/6]$ | $[0,1/8]$ |
+| 2 | $[51/25,13/6]$ | $[1/8,1/4]$ |
+| 3 | $[51/25,13/6]$ | $[1/4,1/2]$ |
+| 4 | $[51/25,13/6]$ | $[1/2,1]$ |
+| 5 | $[13/6,7/3]$ | $[0,1/8]$ |
+| 6 | $[13/6,7/3]$ | $[1/8,1/4]$ |
+| 7 | $[13/6,7/3]$ | $[1/4,1/2]$ |
+| 8 | $[13/6,7/3]$ | $[1/2,1]$ |
+| 9 | $[7/3,8/3]$ | $[0,1/8]$ |
+| 10 | $[7/3,8/3]$ | $[1/8,1/4]$ |
+| 11 | $[7/3,8/3]$ | $[1/4,1/2]$ |
+| 12 | $[7/3,8/3]$ | $[1/2,1]$ |
+| 13 | $[8/3,19/6]$ | $[0,1/8]$ |
+| 14 | $[8/3,19/6]$ | $[1/8,1/4]$ |
+| 15 | $[8/3,19/6]$ | $[1/4,1/2]$ |
+| 16 | $[8/3,19/6]$ | $[1/2,1]$ |
+
+Containment and adjacent knots already prove that their union is
+(380.6). The replay also checks each rectangle's containment, every
+pair's disjoint interiors, and the exact area sum
+$$
+ \sum_R(h_1-h_0)(s_1-s_0)=\frac{19}{6}-\frac{51}{25}
+                         =\frac{169}{150}.
+ \tag{383.2}
+$$
+These checks are sufficient independently: a finite union of closed
+contained rectangles is closed; a missing point of the domain would
+have a relative open neighborhood of positive area, contradicting
+area equality and disjoint interiors. All four outer edges, all seams,
+and the full closed simplex are therefore included.
+

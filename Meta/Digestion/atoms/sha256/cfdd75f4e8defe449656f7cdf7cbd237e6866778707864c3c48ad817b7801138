@@ -1,0 +1,50 @@
+**Lemma 384.1 (Positive rational coefficients imply the physical gap).**
+Let $\delta=1/10000$ and introduce homogeneous simplex variables
+$x_0,x_1,x_2$, $S=x_0+x_1+x_2$. Keep $a,c,q$ as their linear moment
+polynomials from §381. On each rectangle use its own $C_-$ and form
+$$
+ \begin{aligned}
+ F_h={}&(C_--\delta T)S^2+H_c(TS-q)S
+       -A_ca(S_2S-c)-B_cc(S_1S-a),\\
+ D_i={}&(H_w-H_c)m_iS-(A_w-A_c)az_i^2-(B_w-B_c)cz_i,\\
+ B_h={}&\sum_i(S-x_i)D_i,\qquad
+ E_h=S\sum_i x_iD_jD_k,\quad\{i,j,k\}=\{0,1,2\},\\
+ P_{\rm tr}={}&2F_h+B_h,\qquad
+ P_{\rm det}=F_h^2+F_hB_h+E_h.
+ \end{aligned}
+ \tag{384.1}
+$$
+On $S=1$, these are the trace and determinant of
+$(F_{\rm lower}-\delta T)I+M_x$, where $F_{\rm lower}$ replaces
+$C$ by $C_-$ in (381.1). The true comparison matrix adds
+$(C-C_-)I\ge0$. The simplex degrees of the two polynomials are $2,4$,
+and their respective degrees in each root are at most $3,6$.
+
+Write $p_{ijkef}$ for a coefficient of $x_0^ix_1^jx_2^kh^es^f$.
+After $h=h_0+(h_1-h_0)t$, $s=s_0+(s_1-s_0)v$, the coefficient of
+$x_0^ix_1^jx_2^kt^av^b$ is
+$$
+ c_{ijkab}=\sum_{e\ge a,f\ge b}p_{ijkef}
+ \binom ea h_0^{e-a}(h_1-h_0)^a
+ \binom fb s_0^{f-b}(s_1-s_0)^b.
+ \tag{384.2}
+$$
+For $i+j+k=n$ convert to the simplex–Bernstein product basis with
+coefficients
+$$
+ \beta_{ijkAB}=\frac1{\binom n{i,j,k}}
+ \sum_{a\le A,b\le B}c_{ijkab}
+       \frac{\binom Aa}{\binom ma}\frac{\binom Bb}{\binom mb}.
+ \tag{384.3}
+$$
+The basis functions are
+$\binom n{i,j,k}x_0^ix_1^jx_2^kB_A^m(t)B_B^m(v)$, where
+$B_A^m(t)=\binom mA t^A(1-t)^{m-A}$.
+Use $(n,m)=(2,3)$ for trace and $(4,6)$ for determinant.
+Every basis factor is nonnegative on the closed domain, and the sum
+of the product basis is one. Hence strict positivity of every
+$\beta$ gives $P_{\rm tr}>0$, $P_{\rm det}>0$ everywhere, including
+every face. A Hermitian $2\times2$ matrix with positive trace and
+determinant has two positive eigenvalues. By (381.4) this gives
+$\Delta(\rho)>\delta$.
+
