@@ -1,0 +1,41 @@
+**theorem 281.1 (precise convex hull and nonlinear obstruction).** For these same physical data,
+
+$$
+\begin{aligned}
+\operatorname{conv}\mathcal F_v
+&=\left\{(p,q):p,q\ge0,\ \sum_kp_k=\sum_kq_k=1,\ p_k+q_k\le1\ \text{for every }k\right\}\\
+&=\operatorname{conv}\{(\delta_r,\delta_s):r,s\in\mathcal I,\ r\ne s\},
+\end{aligned}
+\tag{281.1}
+$$
+
+where $\delta_r$ is the coordinate probability vector. In unnormalized coordinates the hull is exactly
+
+$$
+A,B\ge0,\qquad \sum_kA_k=\sum_kB_k=h,\qquad A_k+B_k\le h\quad(k\in\mathcal I),
+\tag{281.2}
+$$
+
+with the fixed source rows (279.4) adjoined. For $h=0$ it is the singleton with $A=B=0$.
+
+Proof. For an orthonormal pair $\alpha,\beta$, the diagonal entries of its rank-two orthogonal projection give $p_k+q_k\le1$. This proves necessity for the hull. Conversely, when $m>2$, append $m-2$ identical columns with entries $(1-p_k-q_k)/(m-2)$. Each new column sums to one, and every row of the completed nonnegative $m\times m$ matrix sums to one. Birkhoff–von Neumann decomposes it into a convex combination of permutation matrices. Their first two columns are $(\delta_r,\delta_s)$ with $r\ne s$, each realized by a completion of the fixed orthonormal pair $u,w$. When $m=2$, the two row bounds and total sum force both row sums to equal one, so the same decomposition applies directly. Scaling by $h$ proves (281.2). $\square$
+
+For a concrete three-mode instance, take $J_a=e\otimes I\otimes I$, $J_b=Z\otimes e\otimes I$ and $v=|10\rangle$. Then $\psi_0=|110\rangle$, $\psi_1=|010\rangle$, $\zeta=0$, $h=1$, and $m=6$. Prescribe, in the complementary spectral-label order $2,3,4,5,6,7$,
+
+$$
+p=(1/2,1/2,0,0,0,0),\qquad
+q=(1/2,0,1/2,0,0,0).
+\tag{281.3}
+$$
+
+Both sums equal one and all row bounds hold. Yet the overlap lengths are $(1/2,0,0,0,0,0)$, so (280.1) would require $1\le1/2$. Thus (281.3) has no common physical completion. Zero padding gives the same obstruction for more modes, choosing mode $b$ occupied and all other occupations fixed in $v$.
+
+Nevertheless the exact pair has the decomposition
+
+$$
+(p,q)=\tfrac12(\delta_2,\delta_4)+\tfrac12(\delta_3,\delta_2).
+\tag{281.4}
+$$
+
+Both summands are physical for the very same fixed source vectors: put the two orthogonal projected jump vectors at the indicated distinct complementary labels and complete the basis. Any affine linear inequality valid for all physical two-column data is valid on their convex hull, hence on (281.4), including the fixed source rows. Consequently no valid linear inequality on just these two outgoing probability columns separates this exact nonphysical pair. The polygon obstruction detects nonconvex compatibility that their complete family of linear inequalities cannot detect. A linear separation using further common-frame observables is a different question; (281.1) assumes no independence of the omitted data.
+

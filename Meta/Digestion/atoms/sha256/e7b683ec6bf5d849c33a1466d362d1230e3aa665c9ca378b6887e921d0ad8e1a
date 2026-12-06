@@ -1,0 +1,25 @@
+**theorem 280.1 (two-vector unistochastic completion).** If $h=0$, both outgoing columns on $\mathcal I$ vanish. If $h>0$, a prescribed pair $A_k=C_{k0}$, $B_k=C_{k1}$ on $\mathcal I$ is realized by a common orthonormal completion of (279.2) if and only if $p=A/h$, $q=B/h$ satisfy
+
+$$
+p_k,q_k\ge0,\qquad \sum_kp_k=\sum_kq_k=1,\qquad
+2\max_k\sqrt{p_kq_k}\le\sum_k\sqrt{p_kq_k}.
+\tag{280.1}
+$$
+
+Equivalently, $p,q$ are the first two columns of the entrywise squared moduli of some $m\times m$ unitary. This equivalence concerns the two columns jointly.
+
+Proof. For $h>0$, the vectors $u=-|1\rangle\otimes x/\sqrt h$ and $w=|0\rangle\otimes x/\sqrt h$ are orthonormal in $E$. Their coordinates $\alpha_k,\beta_k$ in any common completion satisfy $|\alpha_k|^2=p_k$, $|\beta_k|^2=q_k$ and $\sum_k\overline{\alpha_k}\beta_k=0$. The triangle inequality gives the last condition in (280.1).
+
+Conversely, nonnegative lengths $\ell_k$ admit complex segments of those lengths summing to zero precisely when $2\max_k\ell_k\le\sum_k\ell_k$. For completeness, the attainable magnitudes of their sum form
+
+$$
+\left[\max\left(0,2\max_k\ell_k-\sum_k\ell_k\right),\ \sum_k\ell_k\right].
+\tag{280.2}
+$$
+
+Starting with one segment, adding a segment of length $a$ changes an attainable interval $[L,U]$ into $[\max(0,L-a,a-U),U+a]$: at magnitude $r\in[L,U]$, rotation of the new segment gives $[|r-a|,r+a]$, and continuity fills the resulting interval. Induction gives (280.2), including zero lengths.
+
+Apply this with $\ell_k=\sqrt{p_kq_k}$ and choose phases $\theta_k$ with $\sum_k\ell_ke^{i\theta_k}=0$. Then $\alpha_k=\sqrt{p_k}$ and $\beta_k=\sqrt{q_k}e^{i\theta_k}$ form an orthonormal pair. The isometry $u\mapsto\alpha$, $w\mapsto\beta$ extends to a unitary $E\to\mathbb C^m$; its inverse coordinate basis is the required completion. Thus the fixed source vectors are unaffected. The case $h=0$ follows directly from (279.4). $\square$
+
+For two physical modes, $m=2$. The polygon condition is $p_2q_2=p_3q_3$; normalization turns this into $p_2+q_2=1$, hence $p_2=q_3$ and $p_3=q_2$. Therefore $C_{20}=C_{31}$ and $C_{30}=C_{21}$, exactly the two outgoing identities of Theorem 276.1. Applying the same argument separately to $K^\ast$ gives its incoming companions $C_{02}=C_{13}$ and $C_{03}=C_{12}$. If the corresponding projected norm vanishes, those identities are automatic. Separate outgoing and incoming realizability does not assert that arbitrary prescribed pairs of both kinds share one completion.
+
