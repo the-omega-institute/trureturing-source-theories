@@ -1,0 +1,122 @@
+**Proposition 622.1 (explicit centers).** Let
+$\Gamma_*=\alpha\oplus Y\oplus Z$. The following blocks are
+positive and give a density attaining (620.2):
+
+$$
+\begin{array}{c|c|c}
+\text{regime}&Y&Z\\ \hline
+\text{low}&\frac{us+vt^2}{2}I_2&vhI_3\\[2pt]
+\text{intermediate}&uaI_2&
+\operatorname{diag}(vh,vh+vKR(c),vh)\\[2pt]
+\text{high}&uaI_2&
+\operatorname{diag}(vh+x,vh+x+vK/\sqrt2,vh+x),
+\end{array}
+\tag{622.1}
+$$
+
+where in the intermediate row $c$ is given by (620.3) and
+
+$$
+R(c)=\frac{1-2c}{\sqrt{c(1-c)}},\qquad
+x=-\frac{A+vK/\sqrt2}{3}\ge0
+\quad\hbox{in the high row}.
+\tag{622.2}
+$$
+
+Proof. Positivity follows from $h>0$, $R(c)\ge0$, and the high
+condition. The DIFFERENCE must be treated as one traceless matrix:
+its individual qubit and spin blocks generally have nonzero trace.
+
+For the low row,
+$\operatorname{Tr}\Gamma_*=\alpha+us+vt^2+3vh=1$.
+The eigenvalues of $uQ_0^S-Y$ are
+
+$$
+A/2,\qquad -(ut+vt^2)/2.
+\tag{622.3}
+$$
+
+The spin odd difference is zero; its even difference is
+$\begin{pmatrix}vt^2/2&vK\\vK&vt^2/2\end{pmatrix}$, with
+eigenvalues $vt(t+s)/2>0$ and $vt(t-s)/2<0$. The total positive
+trace is $A/2+vt(t+s)/2=t(u+vs)/2=H(1/2)$.
+
+For the intermediate row,
+
+$$
+H'(c)=A+vKR(c)=0,\qquad
+\operatorname{Tr}\Gamma_*=1+A+vKR(c)=1.
+\tag{622.4}
+$$
+
+The qubit difference has eigenvalues $0,-ut$ and the spin odd
+difference is zero. Its even difference is
+
+$$
+\begin{pmatrix}vt^2/2&vK\\vK&vt^2/2-vKR(c)\end{pmatrix}.
+\tag{622.5}
+$$
+
+The vector $(\sqrt{1-c},\sqrt c)$ has eigenvalue
+$\lambda_+=vt^2/2+vK\sqrt{c/(1-c)}>0$. The other eigenvalue
+is $vt^2/2-vK\sqrt{(1-c)/c}<0$, because $s>t$ and $c\le1/2$.
+Stationarity in (622.4) gives $\lambda_+=H(c)$.
+
+For the high row, the trace before the three added $x$ entries is
+$1+A+vK/\sqrt2$, so (622.2) normalizes it exactly. The qubit
+eigenvalues remain $0,-ut$; the spin odd difference is $-x$ and
+the even eigenvalues are
+
+$$
+\begin{split}
+\lambda_+&=vt^2/2+vK/\sqrt2-x=H(1/3)>0,\\
+\lambda_-&=vt^2/2-vK\sqrt2-x<0.
+\end{split}
+\tag{622.6}
+$$
+
+The positive sign also follows from the positive high expression
+in (620.3). In every row the total difference is traceless, hence
+its half trace norm is its total positive trace. Covariance gives
+the same distance for all labels. Together with (621.5), this proves
+attainment and (620.2).
+
+Finally $B\sqrt{c(1-c)}$ is strictly concave, and
+
+$$
+H'(1/2)=A,\qquad H'(1/3)=A+B/(2\sqrt2).
+\tag{622.7}
+$$
+
+These endpoint derivatives and the stationary equation give exactly
+(620.3). The intermediate maximum value follows by maximizing
+$Ac+B\sqrt{c(1-c)}$ and using $vt^2+A=ut$.
+At $A=0$, the low and intermediate centers coincide at $c=1/2$;
+at $A+B/(2\sqrt2)=0$, the intermediate and high centers coincide
+at $c=1/3$, with $x=0$. $\square$
+
+The actual physical optimum and a literal common reverse are
+
+$$
+W_*=\mathcal I(\Gamma_*),\qquad
+\mathcal D_*(X)=\operatorname{Tr}(X)W_*.
+\tag{622.8}
+$$
+
+This is a CPTP channel on every input, independent of the unknown
+label. Put $p=q(1-q)$ and $z=\operatorname{Tr}Y$. Equations
+(619.5)–(619.6) give its retained marginal explicitly:
+
+$$
+T^{\otimes2}W_*=
+\operatorname{diag}\bigl(w_0,p[b+z/u],p[b+z/u],1-w_0-2p[b+z/u]\bigr).
+\tag{622.9}
+$$
+
+In the low row $z=us+vt^2$, so each one-mark word has mass
+$p(1+vt^2/u)$. In the other two rows $z=u(s+t)$, so each has mass
+$p(1+t)$. The target marginal is exactly
+$\operatorname{diag}(w_0,p,p,v)$. Thus this particular unrestricted
+center redistributes count mass, including when another optimum
+preserving the marginal exists.
+

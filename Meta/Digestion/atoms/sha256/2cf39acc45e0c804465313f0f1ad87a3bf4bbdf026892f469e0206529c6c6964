@@ -1,0 +1,77 @@
+**Proposition 619.1 (exact physical equivalence).** On
+$\mathbb C\oplus\mathbb C^2\oplus\mathbb C^3$ put
+
+$$
+R_j=\alpha\oplus uQ_j^S\oplus vM_j.
+\tag{619.3}
+$$
+
+There are common CPTP maps $\mathcal C,\mathcal I$, defined on all
+inputs, with
+
+$$
+\mathcal C(\rho_j^{\otimes2})=R_j,\qquad
+\mathcal I(R_j)=\rho_j^{\otimes2}.
+\tag{619.4}
+$$
+
+Proof. For $\mathcal C$, first pinch the retained $B$-word. On word
+$00$, discard both environments to the scalar block. On words $01$
+and $10$, discard the unmarked environment, project the marked one
+onto $S\oplus\mathbb C|2\rangle$, retain its entire $S$ state in
+the qubit block, and send its $|2\rangle$ part to the scalar block.
+On word $11$, pinch by both $S/|2\rangle$ flags. Send either one-$S$
+sector to the qubit block and $|22\rangle$ to the scalar block. On
+$S^{\otimes2}$ measure the symmetric/antisymmetric splitting, retain
+the WHOLE symmetric quantum state in (619.2), and send the singlet
+to the scalar block. These complete instruments, partial traces and
+isometries give a CPTP map. No measurement of the three charge
+coordinates of $M_j$ occurs.
+
+For the insertion map, first pinch its three input blocks. On a
+unit scalar input, prepare the following positive physical sum
+divided by $\alpha$; the word names specify the retained register:
+
+$$
+\begin{array}{c|l}
+00&w_0\tau\otimes\tau\\
+01&q(1-q)b\,\tau\otimes|2\rangle\langle2|\\
+10&q(1-q)b\,|2\rangle\langle2|\otimes\tau\\
+11&v[b^2|22\rangle\langle22|+h|\mathrm{sing}\rangle\langle\mathrm{sing}|].
+\end{array}
+\tag{619.5}
+$$
+
+Its trace is $\alpha$. On an arbitrary qubit matrix $Y$, inserted
+in $S$, use the block map
+
+$$
+\begin{array}{c|l}
+01&[q(1-q)/u],\tau\otimes Y\\
+10&[q(1-q)/u],Y\otimes\tau\\
+11&[bv/u](Y\otimes|2\rangle\langle2|+|2\rangle\langle2|\otimes Y).
+\end{array}
+\tag{619.6}
+$$
+
+Its coefficients sum to $(w_1+2bv)/u=1$. Insert an arbitrary spin
+matrix $Z$ isometrically into the symmetric sector at word $11$.
+This defines a CPTP map on every input. The sector identities above
+prove (619.4), literally for the product targets. Furthermore
+$\mathcal C\mathcal I$ is the identity on the full block-diagonal
+reduced matrix algebra. Finally $h+m=s^2$, $s+b=1$ give
+$\alpha+us+vm=1$. $\square$
+
+Contractivity in both directions now gives
+
+$$
+\delta_2(q,\eta)=\min_{\Gamma\ {\rm density}}\max_jd(R_j,\Gamma).
+\tag{619.7}
+$$
+
+For its lower direction compress ANY physical output, including
+coherent or entangled outputs. For its upper direction insert a
+reduced center. The reduced carrier has dimension six; its use
+does not assert a physical loss of rank or support. Both channels
+also preserve optimal risks for common decision procedures.
+

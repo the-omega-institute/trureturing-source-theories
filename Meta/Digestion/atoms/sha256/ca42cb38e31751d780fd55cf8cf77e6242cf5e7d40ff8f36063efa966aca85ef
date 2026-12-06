@@ -1,0 +1,106 @@
+**Theorem 624.1 (fixed-marginal radius).** For every $0<q<1$,
+$0<\eta<1$,
+
+$$
+\boxed{\delta_2^{\rm fix}=w_1t/2+v\,d_{\rm mark}(\eta).}
+\tag{624.3}
+$$
+
+It strictly exceeds $\delta_2$ for $0<\eta<3/5$, and equals
+$\delta_2$ for $3/5\le\eta<1$. In the latter interval, for each
+fixed $\eta$ there exists ONE CPTP reverse, independent of both
+$j$ and $q$, which attains the unrestricted optimum simultaneously
+for EVERY $0<q<1$.
+
+Proof. Pinch a feasible $W$ by its $B$-word. This fixes the targets,
+contracts their distances and preserves the stipulated marginal,
+so each word has its exact target mass. Average further under the
+common cyclic unitary on both environments which sends every
+target label to the next. The averaged center is invariant, and
+within each word its three label distances are equal. Convexity
+bounds the resulting total common error by the original maximum.
+Consequently the normalized per-word minima add. Word $00$ has
+zero radius. Each one-mark word has the radius $t/2$ of $Q_j$:
+
+$$
+\nu_\eta=\operatorname{diag}(s/2,s/2,b)
+\tag{624.4}
+$$
+
+attains it, and the qubit effects
+$\frac12\begin{pmatrix}1&\omega^{-j}\\\omega^j&1\end{pmatrix}$
+together with scalar effect $1/2$ give the matching converse.
+Discarding and preparing the common unmarked $\tau$ does not
+change that radius. Word $11$ has exactly (624.2). Choosing invariant
+attaining centers independently in the words proves (624.3).
+
+Let $H_{\rm mark}$ denote (620.1) with (624.2). Then
+
+$$
+H(c)=w_1tc+vH_{\rm mark}(c),\qquad
+H_{\rm mark}'(1/2)=t(2b-t).
+\tag{624.5}
+$$
+
+When $\eta<3/5$, that derivative is negative, so strict concavity
+gives $d_{\rm mark}>H_{\rm mark}(1/2)$. For each $c<1/2$, the
+difference between (624.3) and $H(c)$ is positive already through
+$w_1t(1/2-c)>0$; at $c=1/2$ its marked contribution is strictly
+positive. The difference is continuous on a compact interval and
+nowhere zero, so its minimum is positive. This proves the strict
+comparison with $\max_cH(c)$. When $\eta\ge3/5$, the marked and
+full maxima are all at $c=1/2$, giving equality.
+
+In particular $d_{\rm mark}$ is high for $0<\eta\le\eta_H$,
+intermediate for $\eta_H<\eta<3/5$, and low for $3/5\le\eta<1$,
+with the same center and value on either boundary.
+
+For an attaining reverse in (624.3), read the retained $B$-word,
+keep it, prepare $\tau$ on unmarked factors, (624.4) for a single
+mark, and the inserted center from (624.2) for two marks. Pinching
+first defines this CPTP map on all inputs. It depends only on
+$\eta$, and its output marginal is the pinched input marginal for
+every input. For recovered inputs, first discard their environments.
+
+For $3/5\le\eta<1$ its two-mark environmental center has the
+particularly explicit expression
+
+$$
+\begin{gathered}
+\Pi_S=|0\rangle\langle0|+|1\rangle\langle1|,\quad
+f=|2\rangle\langle2|,\quad g=bs/2+t^2/4,\\
+\Omega_\eta=h\Pi_S\otimes\Pi_S
+           +g(\Pi_S\otimes f+f\otimes\Pi_S)+b^2f\otimes f.
+\tag{624.6}
+\end{gathered}
+$$
+
+All coefficients are positive, and $4h+4g+b^2=1$ exactly.
+It follows by inserting the low center (624.2): its spin and
+singlet parts combine into $hI_{S^{\otimes2}}$, and each one-$S$
+sector receives half of $(bs+t^2/2)I_2$. The resulting SINGLE
+channel uses $\tau^{\otimes2}$ at $00$, $\tau\otimes\nu_\eta$
+at $01$, $\nu_\eta\otimes\tau$ at $10$, and $\Omega_\eta$ at
+$11$. Its error, simultaneously for every $q$, is
+
+$$
+\max_jd(\rho_j(q)^{\otimes2},\mathcal D_\eta(P_q^{\otimes2}))
+=\delta_2(q,\eta)=t\left(q-\frac{s q^2}{2}\right).
+\tag{624.7}
+$$
+
+This proves the exact quantifier order
+$\forall\eta\in[3/5,1)\ \exists\mathcal D_\eta\ \forall q\in(0,1)$,
+with one channel common to all labels. $\square$
+
+No impossibility of other simultaneous reverses below $3/5$ is
+asserted. At $N=1$ the analogous word-preserving reverse has exact
+radius $qt/2$. At $q=0$ all labels coincide; at $q=1$ the
+conditional value is (624.2); at $\eta=1$ every radius and gain
+vanishes. Joint faithfulness fails at $q=0,1$; at $\eta=1$ with
+$0<q<1$ the joint states are faithful but identical. These endpoints
+are separate from the open-domain theorem. General-$N$
+fixed-positive-$\eta$ radii and an
+unknown-$q$ or unknown-intensity critical asymptotic scale remain
+outside this append.
+

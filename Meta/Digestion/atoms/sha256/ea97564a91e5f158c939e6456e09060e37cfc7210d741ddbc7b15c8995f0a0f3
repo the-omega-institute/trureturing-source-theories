@@ -1,0 +1,66 @@
+## 621. Collective effects against every common physical output
+
+For $c\in[1/3,1/2]$, define
+
+$$
+\begin{gathered}
+e_c=\sqrt{(1-c)/2}(e_0+e_2)+\sqrt c\,e_1,
+\quad o=(e_0-e_2)/\sqrt2,\\
+F^{\rm spin}_0(c)=|e_c\rangle\langle e_c|
+                         +(3c-1)|o\rangle\langle o|,
+\quad F^{\rm spin}_j=U_jF^{\rm spin}_0U_j^*,\\
+F_j(c)=c\ \oplus\ c\begin{pmatrix}1&\omega^{-j}\\\omega^j&1\end{pmatrix}
+              \ \oplus\ F^{\rm spin}_j(c).
+\tag{621.1}
+\end{gathered}
+$$
+
+The spin eigenvalues are $1,3c-1,0$, the qubit eigenvalues $2c,0$,
+and the scalar is $c$, so these are effects. The spin diagonal
+entries are all $c$: the endpoint entries are
+$(1-c)/2+(3c-1)/2=c$. Averaging the three distinct charge
+characters in each block therefore gives the EXACT identity
+
+$$
+\frac13\sum_{j=0}^2F_j(c)=cI_6.
+\tag{621.2}
+$$
+
+In the spin basis $((e_0+e_2)/\sqrt2,e_1,o)$, the matrix $M_0$
+is $\begin{pmatrix}D&K\\K&D\end{pmatrix}\oplus h$. Thus
+
+$$
+\begin{split}
+\operatorname{Tr}(M_jF_j^{\rm spin})
+&=D+2K\sqrt{c(1-c)}+h(3c-1)\\
+&=t^2/2+3hc+st\sqrt{c(1-c)}.
+\end{split}
+\tag{621.3}
+$$
+
+The qubit score is $c(s+t)$. Using $m-3h=t^2$ and
+$\alpha+us+vm=1$ yields
+
+$$
+\operatorname{Tr}(F_j(c)R_j)-c=H(c).
+\tag{621.4}
+$$
+
+For EVERY density $\Gamma$ on the reduced carrier, the effect
+variational bound for half trace distance and (621.2) imply
+
+$$
+\max_jd(R_j,\Gamma)
+\ge\frac13\sum_j\operatorname{Tr}[F_j(c)(R_j-\Gamma)]=H(c).
+\tag{621.5}
+$$
+
+No diagonality, covariance, or output marginal is assumed here.
+The pulled-back physical effects $\widehat F_j=\mathcal C^*F_j$
+satisfy $0\le\widehat F_j\le I_{36}$ and
+$\frac13\sum_j\widehat F_j=cI_{36}$, since $\mathcal C$ is
+trace preserving. They give the same lower bound for ANY physical
+density $W$, hence against every common CPTP reverse in (618.6).
+The rank-two spin effect for $c>1/3$ is essential; no pure-state
+capped-vector optimality statement is being applied to $M_j$.
+

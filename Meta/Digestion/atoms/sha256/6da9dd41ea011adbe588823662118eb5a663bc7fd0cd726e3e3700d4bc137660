@@ -1,0 +1,13 @@
+## 620. Complete scalar radius and finite-noise thresholds
+
+Set
+
+$$
+\begin{gathered}
+A=t(u-vt),\qquad B=vst>0,\\
+H(c)=\frac{vt^2}{2}+Ac+B\sqrt{c(1-c)},
+\qquad \frac13\le c\le\frac12.
+\tag{620.1}
+\end{gathered}
+$$
+
