@@ -1,0 +1,34 @@
+## 676. A common potential for every complex retained block
+
+Keep the coherent retained state $P=\left(\begin{smallmatrix}p&h\\h&q\end{smallmatrix}\right)>0$, $p+q=1$, $h>0$, and write
+$$
+ r=\sqrt{(p-q)^2+4h^2}\in(0,1),\quad \lambda_\pm=(1\pm r)/2,
+ \quad L=h^2/q,\quad \varepsilon=\max\{0,r^2/2-L\},\quad w_P=Pe_1.
+$$
+For each unnormalized positive environmental pair $a,b$, use the exact maps $\mathcal K_{a,b},\mathcal F_{a,b}$ and matrices $J,A_\alpha,A_\beta$ of (667.3). In particular, with $c=\sqrt b/(\sqrt a+\sqrt b)$ and $F_0=e_0e_0^*$,
+$$
+ \begin{gathered}
+ k_1=M(a\lambda_+,b\lambda_-),\quad k_2=M(a\lambda_-,b\lambda_+),\quad
+ k=k_1+k_2,\quad \delta=k_1-k_2,\\
+ \kappa=\frac{h^2(\mu-k)}{r^2\mu^2}>0,\qquad
+ J=\mathcal K_{a,b}(F_0)/\mu-
+       \begin{pmatrix}p&hc\\h(1-c)&0\end{pmatrix},\\
+ A_\alpha=e_0w_P^*,\qquad A_\beta=w_Pe_0^*,\qquad
+ g=k+\frac{(\mu r\zeta-\delta)^2}{\mu-k}.
+ \end{gathered}
+$$
+Thus the square completion remains exactly
+$$
+ \begin{aligned}
+ Z&=T-\mathcal K_{a,b}(\operatorname{diag}(u,v))/\mu,\qquad s=u-v,\\
+ \mathcal E&=\langle Z,\mathcal F_{a,b}Z\rangle+\kappa|s|^2
+                         +q(|\alpha|^2/b+|\beta|^2/a),\\
+ F&=Z+Js-A_\alpha\alpha-A_\beta\beta,\\
+ \Gamma_{a,b}(H)&=\langle H,\mathcal K_{a,b}H\rangle
+       +|\langle H,J\rangle|^2/\kappa
+       +\frac bq|e_0^*Hw_P|^2+\frac aq|w_P^*He_0|^2.
+ \end{aligned}
+\tag{676.1}
+$$
+Pairings here are complex Hilbert–Schmidt pairings; their real parts give the real support functional. All complex variables of an off-diagonal environmental link are independent, including the two reverse $W$ variables specified in §667.
+

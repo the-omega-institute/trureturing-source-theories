@@ -1,0 +1,47 @@
+**Theorem 677.1 (Bounded-contrast all-support bound).** Let $\omega>0$ be any finite-dimensional density with $\lambda_{\max}(\omega)/\lambda_{\min}(\omega)\le3$. Keep the actual states of Lemma 660.1 and its ordered triangular square-root derivative, with arbitrary Hermitian $D,U,V$ and arbitrary $W$, subject to
+$$
+ \operatorname{Tr}_E D=0,\qquad
+ \operatorname{Tr}U=\operatorname{Tr}V=\operatorname{Tr}W=0.
+$$
+Allow every environmental matrix entry. For coherent faithful $P$ as in §676, the exact physical forms $\mathcal Q,E$ of Lemma 660.1 satisfy
+$$
+ \frac{2\|E\|_1^2}{\mathcal Q}
+ \le C_P+4\varepsilon,\qquad
+ C_P=2+4q+4L=6-4\det(P)/q,\qquad \mathcal Q>0.
+\tag{677.1}
+$$
+
+Proof, including all pair multiplicities and diagonal entries. Diagonalize $\omega$ with eigenvalues $a_i>0$, retaining separate indices even for repeated eigenvalues. For each $i<j$ take $T=D_{ij}$, $u=U_{ij}$, $v=V_{ij}$,
+$\alpha=\sqrt{a_j/a_i}\,W_{ij}$ and $\beta=\sqrt{a_i/a_j}\,\overline{W_{ji}}$. Equations (667.1) and (676.1) give its cost $2\mathcal E_{ij}$ and residual blocks $F_{ij},F_{ij}^*$. For $i=j$ instead take
+$$
+ T=D_{ii}=T^*,\quad u=U_{ii}\in\mathbb R,\quad v=V_{ii}\in\mathbb R,
+ \quad \alpha=W_{ii},\quad\beta=\overline{W_{ii}},\quad a=b=a_i.
+$$
+Direct substitution into Lemma 660.1 gives the single-block cost $\mathcal E_{ii}$, with no factor two, and Hermitian residual $F_{ii}$. In particular its $W$ cost is $2q|W_{ii}|^2/a_i$, exactly the restricted term $q(|\alpha|^2+|\beta|^2)/a_i$ in (676.1). The same square completion holds on this real subspace: $Z$ is Hermitian and $s$ is real. Hence
+$$
+ \mathcal Q=2\sum_{i<j}\mathcal E_{ij}+\sum_i\mathcal E_{ii}.
+\tag{677.2}
+$$
+The exact marginal constraints can couple these diagonal blocks; enlarging the support problem by dropping those constraints gives an upper bound and requires no individual diagonal block to have zero trace.
+
+Now use one Hermitian contraction $\mathsf H$ on the full retained-environment space, with blocks $H_{ij}$ and $H_{ji}=H_{ij}^*$. Its pairing with $E$ is
+$2\sum_{i<j}\operatorname{Re}\langle H_{ij},F_{ij}\rangle+\sum_i\operatorname{Re}\langle H_{ii},F_{ii}\rangle$. For $i<j$, (667.6)–(667.7) bound the squared support divided by the pair cost by $2\Gamma_{a_i,a_j}(H_{ij})$. On a diagonal block, the unrestricted complex extension of (676.1) bounds the squared support divided by $\mathcal E_{ii}$ by $\Gamma_{a_i,a_i}(H_{ii})$. All quadratic kernels have zero residual, so zero-cost blocks cause no exception. Direct-sum Cauchy–Schwarz therefore yields
+$$
+ \frac{|\operatorname{Tr}(\mathsf H E)|^2}{\mathcal Q}
+ \le2\sum_{i<j}\Gamma_{a_i,a_j}(H_{ij})+
+                \sum_i\Gamma_{a_i,a_i}(H_{ii})
+ =\sum_{i,j}\Gamma_{a_i,a_j}(H_{ij}).
+\tag{677.3}
+$$
+The last equality follows from $\Gamma_{b,a}(H^*)=\Gamma_{a,b}(H)$: the logarithmic-mean multipliers transpose, $J_{b,a}=J_{a,b}^*$, $\kappa$ is unchanged, and $A_\alpha^*=A_\beta$. Thus each off-diagonal orientation is counted once in the ordered sum, and each diagonal index exactly once, including within repeated eigenspaces. No support partition or independent linkwise norm maximization is used.
+
+Sum (676.2) with the same $X$ for every pair. Its right side is exactly
+$$
+ \operatorname{Tr}[(X\otimes\omega)\mathsf H\mathsf H^*]
+ +\operatorname{Tr}[(X\otimes\omega)\mathsf H^*\mathsf H]
+ \le2\operatorname{Tr}X.
+\tag{677.4}
+$$
+Choose $\mathsf H=\operatorname{sign}(E)$. Since
+$4\operatorname{Tr}X=2+4q+4L+4\varepsilon$, (677.3)–(677.4) prove (677.1). This proves the bound for overlapping links on all support in every finite dimension.
+

@@ -4059,3 +4059,262 @@ The large-rectangle, matching, transportation and all-support diagonal arguments
 All physical realizations use the ordered square-root derivative, independent reverse $W$ links, squared-dual factor four and exact marginals already proved in Theorem 667.1. They concern the fixed-faithful-base iterated limit or its qualified joint limit, including $\tau=t^6$. The new diagonal all-support bound is also a leading-score statement. The append establishes neither a uniform moving-spectral-floor extension nor an unrestricted finite-displacement coefficient-six theorem. General coherent intermediate optima and arbitrary coherent multieigenvalue overlaps remain outstanding. No Lean formalization or kernel verification is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 675. A finite rational certificate for bounded spectral contrast
+
+**Lemma 675.1 (Logarithmic-mean determinant inequality).** For $a,b>0$ with $\max(a,b)/\min(a,b)\le3$, put
+$$
+ \mu=M(a,b),\qquad A=(a+b)/2,\qquad t_0=(a-b)/2,
+ \qquad \zeta=\frac{\sqrt a-\sqrt b}{\sqrt a+\sqrt b}.
+$$
+Then, including $a=b$,
+$$
+ (A-\mu)\frac{2ab}{a+b}\ \ge\ (t_0-\mu\zeta)^2.
+\tag{675.1}
+$$
+
+Proof. Homogeneity and interchange of $a,b$ reduce to $a+b=1$ and $x=a-b\in[0,1/2]$. Equality holds at $x=0$. Otherwise set
+$$
+ m=2\mu=\frac{x}{\operatorname{atanh}x},\quad
+ y=\sqrt{1-x^2},\quad d=1-m,\quad w=x^2=1-y^2.
+$$
+Here $\zeta=x/(1+y)$, so (675.1) is $dy^2\ge(x-m\zeta)^2$. The positive series for $\operatorname{atanh}x/x$ and its geometric upper bound give
+$$
+ d\ge d_0:=\frac{w(5+3w)}{15+5w+3w^2},\qquad
+ d\le w<y,
+$$
+using $\operatorname{atanh}x/x\ge1+w/3+w^2/5$ and $\operatorname{atanh}x/x\le(1-w)^{-1}$. Since $d/(d+y)^2$ increases for $0\le d<y$ and $x-m\zeta=x(d+y)/(1+y)$, it suffices to prove the desired inequality at $d_0$. With $N=5+3w$ and $B=15+5w+3w^2$, this is exactly
+$$
+ \begin{aligned}
+ P_0(y)&=(1+y)^2y^2NB-(yB+wN)^2\\
+ &=-64-368y-169y^2+1050y^3+364y^4-742y^5\\
+ &\hspace{12mm}-293y^6+246y^7+105y^8-36y^9-18y^{10}\ \ge0.
+ \end{aligned}
+\tag{675.2}
+$$
+
+For completeness the following finite rational Bernstein certificate proves this on $[433/500,1]$, which contains $[\sqrt3/2,1]$. If $P_0(433/500+(67/500)z)=\sum_{j=0}^{10}c_jz^j$, its degree-ten Bernstein coefficients are
+$$
+ \beta_k=\sum_{j=0}^k c_j\frac{\binom{k}{j}}{\binom{10}{j}},\qquad
+ P_0(433/500+(67/500)z)
+ =\sum_{k=0}^{10}\beta_k\binom{10}{k}z^k(1-z)^{10-k}.
+\tag{675.3}
+$$
+Exact arithmetic gives $\lfloor100\beta_k\rfloor$, in increasing $k$, equal to
+$$
+ (117,902,1685,2461,3230,3987,4729,5455,6160,6843,7500).
+$$
+Thus every $\beta_k>1$. The entire certificate is reproduced by this rational calculation (the supplied `petz-contrast-replay.py` also checks all eleven strict inequalities):
+
+```python
+from fractions import Fraction
+from math import comb
+
+coefficients = [-64, -368, -169, 1050, 364, -742,
+                -293, 246, 105, -36, -18]
+left = Fraction(433, 500)
+width = 1 - left
+assert left**2 < Fraction(3, 4)
+c = [sum(Fraction(a) * comb(i, j) * left**(i-j) * width**j
+         for i, a in enumerate(coefficients) if i >= j)
+     for j in range(11)]
+beta = [sum(c[j] * Fraction(comb(k, j), comb(10, j))
+            for j in range(k+1)) for k in range(11)]
+assert [100*v.numerator // v.denominator for v in beta] == [
+    117, 902, 1685, 2461, 3230, 3987, 4729, 5455, 6160, 6843, 7500]
+assert all(v > 1 for v in beta)
+assert sum(coefficients) == 75
+```
+
+The Bernstein basis is nonnegative and sums to one on $[0,1]$. This proves (675.2), hence (675.1), strictly when $a\ne b$. No division by the vanishing $x=0$ factor is used at equality.
+
+## 676. A common potential for every complex retained block
+
+Keep the coherent retained state $P=\left(\begin{smallmatrix}p&h\\h&q\end{smallmatrix}\right)>0$, $p+q=1$, $h>0$, and write
+$$
+ r=\sqrt{(p-q)^2+4h^2}\in(0,1),\quad \lambda_\pm=(1\pm r)/2,
+ \quad L=h^2/q,\quad \varepsilon=\max\{0,r^2/2-L\},\quad w_P=Pe_1.
+$$
+For each unnormalized positive environmental pair $a,b$, use the exact maps $\mathcal K_{a,b},\mathcal F_{a,b}$ and matrices $J,A_\alpha,A_\beta$ of (667.3). In particular, with $c=\sqrt b/(\sqrt a+\sqrt b)$ and $F_0=e_0e_0^*$,
+$$
+ \begin{gathered}
+ k_1=M(a\lambda_+,b\lambda_-),\quad k_2=M(a\lambda_-,b\lambda_+),\quad
+ k=k_1+k_2,\quad \delta=k_1-k_2,\\
+ \kappa=\frac{h^2(\mu-k)}{r^2\mu^2}>0,\qquad
+ J=\mathcal K_{a,b}(F_0)/\mu-
+       \begin{pmatrix}p&hc\\h(1-c)&0\end{pmatrix},\\
+ A_\alpha=e_0w_P^*,\qquad A_\beta=w_Pe_0^*,\qquad
+ g=k+\frac{(\mu r\zeta-\delta)^2}{\mu-k}.
+ \end{gathered}
+$$
+Thus the square completion remains exactly
+$$
+ \begin{aligned}
+ Z&=T-\mathcal K_{a,b}(\operatorname{diag}(u,v))/\mu,\qquad s=u-v,\\
+ \mathcal E&=\langle Z,\mathcal F_{a,b}Z\rangle+\kappa|s|^2
+                         +q(|\alpha|^2/b+|\beta|^2/a),\\
+ F&=Z+Js-A_\alpha\alpha-A_\beta\beta,\\
+ \Gamma_{a,b}(H)&=\langle H,\mathcal K_{a,b}H\rangle
+       +|\langle H,J\rangle|^2/\kappa
+       +\frac bq|e_0^*Hw_P|^2+\frac aq|w_P^*He_0|^2.
+ \end{aligned}
+\tag{676.1}
+$$
+Pairings here are complex Hilbert–Schmidt pairings; their real parts give the real support functional. All complex variables of an off-diagonal environmental link are independent, including the two reverse $W$ variables specified in §667.
+
+**Lemma 676.1 (Complex block potential).** If $\max(a,b)/\min(a,b)\le3$, the single positive matrix
+$$
+ X=P/2+w_Pw_P^*/q+(\varepsilon/2)I_2
+$$
+satisfies, for every $H\in M_2(\mathbb C)$,
+$$
+ \Gamma_{a,b}(H)\le a\operatorname{Tr}(XHH^*)+
+                             b\operatorname{Tr}(XH^*H).
+\tag{676.2}
+$$
+
+Proof. Choose real retained eigenvectors. In this basis $J$ has zero diagonal and off-diagonal entries
+$$
+ \frac{(F_0)_{+-}}\mu\bigl(k_1-\mu(1+r\zeta)/2\bigr),\qquad
+ \frac{(F_0)_{+-}}\mu\bigl(k_2-\mu(1-r\zeta)/2\bigr),
+ \qquad |(F_0)_{+-}|^2=h^2/r^2.
+$$
+For the independent complex coordinates $S=(H_{+-}+H_{-+})/\sqrt2$ and $A_0=(H_{+-}-H_{-+})/\sqrt2$, the first two terms of $\Gamma$ have diagonal-coordinate contribution $\mu\sum_i\lambda_i|H_{ii}|^2$ and off-diagonal matrix
+$$
+ \frac12\begin{pmatrix}k&\delta\\\delta&k\end{pmatrix}
+ +\frac12\begin{pmatrix}\mu-k&e\\e&e^2/(\mu-k)\end{pmatrix}
+ =\frac12\begin{pmatrix}\mu&\mu r\zeta\\\mu r\zeta&g\end{pmatrix},
+ \qquad e=\mu r\zeta-\delta.
+\tag{676.3}
+$$
+This unitary change of coordinates imposes no Hermiticity on $H$.
+
+Subtracting the two $W$ terms in (676.1) from the $w_Pw_P^*/q$ contribution of the potential leaves
+$$
+ \begin{aligned}
+ \frac{b|e_1^*Hw_P|^2+a|w_P^*He_1|^2}{q}
+ &\ge\frac{ab}{q(a+b)}|e_1^*(HP-PH)e_1|^2\\
+ &=\frac{2abL}{a+b}|A_0|^2.
+ \end{aligned}
+\tag{676.4}
+$$
+The inequality is the weighted square identity
+$b|u|^2+a|v|^2-ab|u-v|^2/(a+b)=|bu+av|^2/(a+b)$. The last equality uses the product of the two real $e_1$ eigenbasis coordinates, of magnitude $h/r$.
+
+The $P/2$ potential contributes $A\lambda_i$ on each retained diagonal coordinate and $\frac12\left(\begin{smallmatrix}A&t_0r\\t_0r&A\end{smallmatrix}\right)$ on $(S,A_0)$. Consequently twice the remaining off-diagonal deficit is bounded below by the matrix
+$$
+ \begin{pmatrix}
+ A-\mu+(a+b)\varepsilon&r(t_0-\mu\zeta)\\
+ r(t_0-\mu\zeta)&A-g+\dfrac{4abL}{a+b}+(a+b)\varepsilon
+ \end{pmatrix}.
+\tag{676.5}
+$$
+In particular the square slack in (676.4) has coefficient $2abL/(a+b)$; the entry in (676.5) is $4abL/(a+b)$ because this matrix doubles the quadratic deficit.
+
+By the homogeneous form of Lemma 665.1, $g\le A$, including $a=b$. Moreover
+$$
+ \frac{4abL}{a+b}+(a+b)\varepsilon
+ \ge\frac{2ab}{a+b}r^2.
+\tag{676.6}
+$$
+For $\varepsilon=0$ this follows from $L\ge r^2/2$; otherwise use $L+\varepsilon=r^2/2$ and $a+b\ge4ab/(a+b)$. Both diagonal entries in (676.5) are nonnegative, and their product is at least
+$r^2(A-\mu)2ab/(a+b)\ge r^2(t_0-\mu\zeta)^2$ by Lemma 675.1. Thus (676.5) is positive semidefinite, also when $a=b$, without dividing by $A-\mu$. The retained diagonal-coordinate deficits are $(A-\mu)\lambda_i+(a+b)\varepsilon/2\ge0$. This proves (676.2).
+
+## 677. All-support physical score, retained sharpness and scope
+
+**Theorem 677.1 (Bounded-contrast all-support bound).** Let $\omega>0$ be any finite-dimensional density with $\lambda_{\max}(\omega)/\lambda_{\min}(\omega)\le3$. Keep the actual states of Lemma 660.1 and its ordered triangular square-root derivative, with arbitrary Hermitian $D,U,V$ and arbitrary $W$, subject to
+$$
+ \operatorname{Tr}_E D=0,\qquad
+ \operatorname{Tr}U=\operatorname{Tr}V=\operatorname{Tr}W=0.
+$$
+Allow every environmental matrix entry. For coherent faithful $P$ as in §676, the exact physical forms $\mathcal Q,E$ of Lemma 660.1 satisfy
+$$
+ \frac{2\|E\|_1^2}{\mathcal Q}
+ \le C_P+4\varepsilon,\qquad
+ C_P=2+4q+4L=6-4\det(P)/q,\qquad \mathcal Q>0.
+\tag{677.1}
+$$
+
+Proof, including all pair multiplicities and diagonal entries. Diagonalize $\omega$ with eigenvalues $a_i>0$, retaining separate indices even for repeated eigenvalues. For each $i<j$ take $T=D_{ij}$, $u=U_{ij}$, $v=V_{ij}$,
+$\alpha=\sqrt{a_j/a_i}\,W_{ij}$ and $\beta=\sqrt{a_i/a_j}\,\overline{W_{ji}}$. Equations (667.1) and (676.1) give its cost $2\mathcal E_{ij}$ and residual blocks $F_{ij},F_{ij}^*$. For $i=j$ instead take
+$$
+ T=D_{ii}=T^*,\quad u=U_{ii}\in\mathbb R,\quad v=V_{ii}\in\mathbb R,
+ \quad \alpha=W_{ii},\quad\beta=\overline{W_{ii}},\quad a=b=a_i.
+$$
+Direct substitution into Lemma 660.1 gives the single-block cost $\mathcal E_{ii}$, with no factor two, and Hermitian residual $F_{ii}$. In particular its $W$ cost is $2q|W_{ii}|^2/a_i$, exactly the restricted term $q(|\alpha|^2+|\beta|^2)/a_i$ in (676.1). The same square completion holds on this real subspace: $Z$ is Hermitian and $s$ is real. Hence
+$$
+ \mathcal Q=2\sum_{i<j}\mathcal E_{ij}+\sum_i\mathcal E_{ii}.
+\tag{677.2}
+$$
+The exact marginal constraints can couple these diagonal blocks; enlarging the support problem by dropping those constraints gives an upper bound and requires no individual diagonal block to have zero trace.
+
+Now use one Hermitian contraction $\mathsf H$ on the full retained-environment space, with blocks $H_{ij}$ and $H_{ji}=H_{ij}^*$. Its pairing with $E$ is
+$2\sum_{i<j}\operatorname{Re}\langle H_{ij},F_{ij}\rangle+\sum_i\operatorname{Re}\langle H_{ii},F_{ii}\rangle$. For $i<j$, (667.6)–(667.7) bound the squared support divided by the pair cost by $2\Gamma_{a_i,a_j}(H_{ij})$. On a diagonal block, the unrestricted complex extension of (676.1) bounds the squared support divided by $\mathcal E_{ii}$ by $\Gamma_{a_i,a_i}(H_{ii})$. All quadratic kernels have zero residual, so zero-cost blocks cause no exception. Direct-sum Cauchy–Schwarz therefore yields
+$$
+ \frac{|\operatorname{Tr}(\mathsf H E)|^2}{\mathcal Q}
+ \le2\sum_{i<j}\Gamma_{a_i,a_j}(H_{ij})+
+                \sum_i\Gamma_{a_i,a_i}(H_{ii})
+ =\sum_{i,j}\Gamma_{a_i,a_j}(H_{ij}).
+\tag{677.3}
+$$
+The last equality follows from $\Gamma_{b,a}(H^*)=\Gamma_{a,b}(H)$: the logarithmic-mean multipliers transpose, $J_{b,a}=J_{a,b}^*$, $\kappa$ is unchanged, and $A_\alpha^*=A_\beta$. Thus each off-diagonal orientation is counted once in the ordered sum, and each diagonal index exactly once, including within repeated eigenspaces. No support partition or independent linkwise norm maximization is used.
+
+Sum (676.2) with the same $X$ for every pair. Its right side is exactly
+$$
+ \operatorname{Tr}[(X\otimes\omega)\mathsf H\mathsf H^*]
+ +\operatorname{Tr}[(X\otimes\omega)\mathsf H^*\mathsf H]
+ \le2\operatorname{Tr}X.
+\tag{677.4}
+$$
+Choose $\mathsf H=\operatorname{sign}(E)$. Since
+$4\operatorname{Tr}X=2+4q+4L+4\varepsilon$, (677.3)–(677.4) prove (677.1). This proves the bound for overlapping links on all support in every finite dimension.
+
+**Corollary 677.2 (Exact sharp retained class and strictness).** If $L\ge r^2/2$, the uniform bound in this environmental contrast class is exactly $C_P<6$: Corollary 665.2 attains this leading score at the tracial two-level environment $\omega=I_2/2$. This asserts sharpness over admissible environments and directions, not at each fixed $\omega$. The retained class contains every $p=q$ and every $p\ge q$ satisfying $h^2\ge q(p-q)/2$; in particular the balanced sharp value is $4+8h^2<6$. For $\varepsilon>0$, the bound is $2+4q+2r^2$, strictly below six whenever $p>r^2/2$, in particular whenever $p\ge1/2$. At $\varepsilon=0$, strictness follows from $\det(P)>0$. No sharpness of the enlarged $\varepsilon>0$ bound is asserted.
+
+For $h=0$, apply Theorem 671.2 directly: the all-support bound is $2+4q<6$ for every finite faithful $\omega$, without any contrast assumption. There is no division by $\kappa=0$ and no coherent limiting argument in this case. A retained diagonal unitary reduces a general complex retained coherence to $h=|P_{01}|$.
+
+These are the actual leading-score bounds of Lemma 660.1: first $\tau\downarrow0$, then $t\to0$, or the qualified joint limit $\sqrt\tau(1+|\log\tau|)=o(|t|)$ at fixed faithful data (for example $\tau=t^6$). Full trace norm, natural logarithms, exact retained marginals and independent reverse $W$ entries are retained throughout. The standard source is [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2); the present arguments integrate the supplied bounded-contrast proof as an extension of §§660–674 at source `e9313f8bc8eba08440ab251a57fcb161a2955015`, rather than attributing the new theorem to Yang. The finite rational certificate proves the stated contrast range. No claim is made for general coherent environmental contrasts, a moving spectral floor, or a global finite-displacement inequality. No Lean formalization or kernel verification is claimed.
+
+Independent GPT Pro checked the complex block form, the weighted square estimate, the ratio-three certificate and the normalization of the assembled contraction. The ordered and diagonal link verification above uses the physical source formulas of Lemma 660.1.
+
+## 678. Exact equality and the environmental half-mass partition
+
+**Theorem 678.1 (Equality at a fixed environment).** Assume the sharp regime $h>0$ and $h^2/q\ge r^2/2$ of the bounded-contrast theorem. For a fixed faithful finite environment $\omega$ of dimension at least two and condition number at most three, the physical tangent attains $C_P$ if and only if there is a projection $F$ with $F\omega=\omega F$ and $\operatorname{Tr}(\omega F)=1/2$. If such a projection is absent, the optimal score is strictly below $C_P$.
+
+On the marginal-constrained real space of physical directions the quadratic loss is nonnegative and the residual vanishes on its kernel by the completed link forms. The positive quadratic form on the quotient defines a compact unit sphere in finite dimension, so the homogenous score has a maximum. For any environment of dimension at least two, a nonzero source direction $D=I_2\otimes D_E$ with $D_E$ traceless Hermitian and $U=V=W=0$ gives positive loss.
+
+Take an attaining direction and its Hermitian sign contraction $H$. Equality in the summed common potential bound forces $H^2=I$ because $X\otimes\omega>0$. For each pair $a\ne b$, the strict determinant comparison from the scalar contrast lemma and $M(a,b)<(a+b)/2$ give a positive definite deficit on the full retained block, so $H_{ij}=0$ there. Thus $[H,I\otimes\omega]=0$. For $a=b$, the logarithmic-mean deficit is positive on the antisymmetric coordinate because $g=k<\mu$. Equality forces symmetry on each retained block and zero values of both discarded $W$ squares. Symmetry holds in the original retained basis since the eigenbasis change is real orthogonal. The two $W$ equations then give the retained block form
+
+$$
+ H=\begin{pmatrix}B&C\\C&-hC/q\end{pmatrix},
+ \qquad B=B^*,\quad C=C^*,\quad [B,\omega]=[C,\omega]=0.
+$$
+
+From $H^2=I$ we get $(1+h^2/q^2)C^2=I$ and $(B-hC/q)C=0$. The matrix $C$ is invertible, so
+
+$$
+ H=J_*\otimes S,\qquad J_*=\frac1{\sqrt{h^2+q^2}}
+ \begin{pmatrix}h&q\\q&-h\end{pmatrix},\qquad
+ S=S^*,\quad S^2=I,\quad[S,\omega]=0.
+$$
+
+Equality in the joint quadratic support estimate forces the completed source variable to be a nonzero real multiple of $K_R(H)$. Write $Z=D-K_R(\operatorname{diag}(L_\omega U,L_\omega V))$. In the environmental eigenbasis the diagonal block of the subtracted term at weight $a_i$ equals $K_P(\operatorname{diag}(U_{ii},V_{ii}))$ because the factors $a_i$ and $1/a_i$ cancel. The physical marginals give $\operatorname{Tr}_E Z=0$. Since $S$ commutes with $\omega$, we have $K_R(H)=K_P(J_*)\otimes\omega S$. The operator $K_P$ is invertible and $J_*\ne0$, forcing $\operatorname{Tr}(\omega S)=0$. Now $F=(I+S)/2$ has the required weight.
+
+Conversely, assume such an $F$ exists and diagonalize $S=2F-I$ jointly with $\omega$. The test $H=J_*\otimes S$ saturates the common potential estimate and both retained-block equalities. Choose its completed Riesz representative with $V=0$. Denote by $J_{1,1}$ and $\kappa_{1,1}$ the coefficients in (667.3) evaluated at the auxiliary unnormalized weights $(1,1)$. Write $a_i$ for the environmental eigenvalues and $s_i\in\{-1,1\}$ for the corresponding signs. Set every off-diagonal environmental entry to zero, even for equal weights. On diagonal environmental entries define
+
+$$
+\begin{gathered}
+ Z_{ii}=a_i s_i K_P(J_*),\qquad
+ U_{ii}=a_i s_i\,\langle J_{1,1},J_*\rangle/\kappa_{1,1},\qquad
+ W_{ii}=-a_i s_i\,\langle A_\alpha,J_*\rangle/q,\\
+ D_{ii}=Z_{ii}+K_P\bigl(\operatorname{diag}(U_{ii},0)\bigr).
+\end{gathered}
+$$
+
+These are the Riesz expressions from the completed real diagonal-link form. The inner products are real, and $A_\beta=A_\alpha^{\mathsf T}$ gives the same pairing with the real symmetric $J_*$. Thus the two oriented $W$ variables equal the real entry $W_{ii}$. Each of $U,V,D$ is Hermitian. The identity $\sum_i a_i s_i=0$ gives $\operatorname{Tr}U=\operatorname{Tr}V=\operatorname{Tr}W=0$ and $\operatorname{Tr}_E D=0$. These are all marginal constraints in Lemma 660.1. The two perturbed matrices before congruence are $P\otimes\omega+tD$ and $I_2\otimes\omega+t\bigl(\begin{smallmatrix}U&W\\W^*&V\end{smallmatrix}\bigr)$. Their bases are positive definite, so both remain positive definite for all sufficiently small $|t|$. Congruence by $Q_\tau^{1/2}\otimes I$ preserves faithfulness for $0<\tau<1$. The resulting states have marginals $P,Q_\tau$ exactly. The nonzero $Z$ has positive energy, and the joint support equality yields the claimed physical score by Lemma 660.1.
+
+**Corollary 678.2 (Exact score attainment is NP-complete on rational spectra).** Fix $P=\bigl(\begin{smallmatrix}1/2&1/4\\1/4&1/2\end{smallmatrix}\bigr)$. The decision problem of whether the optimum in Theorem 678.1 attains $C_P$ is NP-complete on binary-encoded faithful rational environmental eigenvalue lists with condition number strictly below two.
+
+A projection commuting with the environment splits each eigenspace in an integer rank, so a subset of the eigenvalue multiset is a certificate and its exact rational mass is computable in polynomial time. For hardness take positive integers $b_1,\ldots,b_n$ from PARTITION, write $B_0=\sum_i b_i$, and set $M=B_0+1$. Normalize the multiset with entries $M+b_i$ and $n$ copies of $M$ by its sum $2nM+B_0$. This spectrum is faithful and has ratio strictly below two. A subset of exact half mass with $k$ terms satisfies $(k-n)M=B_0/2-\sum_{i\text{ selected}}b_i$. The right side has absolute value at most $B_0/2$, forcing $k=n$ and an original partition. Any original partition fills its remaining places from the $M$ entries. The reduction has polynomial bit length and the exact equality theorem gives both implications.
+
+## 追加锚（本行以下为增补区）

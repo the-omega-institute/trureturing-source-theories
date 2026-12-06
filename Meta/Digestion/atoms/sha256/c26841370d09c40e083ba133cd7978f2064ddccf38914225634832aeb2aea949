@@ -1,0 +1,34 @@
+**Theorem 678.1 (Equality at a fixed environment).** Assume the sharp regime $h>0$ and $h^2/q\ge r^2/2$ of the bounded-contrast theorem. For a fixed faithful finite environment $\omega$ of dimension at least two and condition number at most three, the physical tangent attains $C_P$ if and only if there is a projection $F$ with $F\omega=\omega F$ and $\operatorname{Tr}(\omega F)=1/2$. If such a projection is absent, the optimal score is strictly below $C_P$.
+
+On the marginal-constrained real space of physical directions the quadratic loss is nonnegative and the residual vanishes on its kernel by the completed link forms. The positive quadratic form on the quotient defines a compact unit sphere in finite dimension, so the homogenous score has a maximum. For any environment of dimension at least two, a nonzero source direction $D=I_2\otimes D_E$ with $D_E$ traceless Hermitian and $U=V=W=0$ gives positive loss.
+
+Take an attaining direction and its Hermitian sign contraction $H$. Equality in the summed common potential bound forces $H^2=I$ because $X\otimes\omega>0$. For each pair $a\ne b$, the strict determinant comparison from the scalar contrast lemma and $M(a,b)<(a+b)/2$ give a positive definite deficit on the full retained block, so $H_{ij}=0$ there. Thus $[H,I\otimes\omega]=0$. For $a=b$, the logarithmic-mean deficit is positive on the antisymmetric coordinate because $g=k<\mu$. Equality forces symmetry on each retained block and zero values of both discarded $W$ squares. Symmetry holds in the original retained basis since the eigenbasis change is real orthogonal. The two $W$ equations then give the retained block form
+
+$$
+ H=\begin{pmatrix}B&C\\C&-hC/q\end{pmatrix},
+ \qquad B=B^*,\quad C=C^*,\quad [B,\omega]=[C,\omega]=0.
+$$
+
+From $H^2=I$ we get $(1+h^2/q^2)C^2=I$ and $(B-hC/q)C=0$. The matrix $C$ is invertible, so
+
+$$
+ H=J_*\otimes S,\qquad J_*=\frac1{\sqrt{h^2+q^2}}
+ \begin{pmatrix}h&q\\q&-h\end{pmatrix},\qquad
+ S=S^*,\quad S^2=I,\quad[S,\omega]=0.
+$$
+
+Equality in the joint quadratic support estimate forces the completed source variable to be a nonzero real multiple of $K_R(H)$. Write $Z=D-K_R(\operatorname{diag}(L_\omega U,L_\omega V))$. In the environmental eigenbasis the diagonal block of the subtracted term at weight $a_i$ equals $K_P(\operatorname{diag}(U_{ii},V_{ii}))$ because the factors $a_i$ and $1/a_i$ cancel. The physical marginals give $\operatorname{Tr}_E Z=0$. Since $S$ commutes with $\omega$, we have $K_R(H)=K_P(J_*)\otimes\omega S$. The operator $K_P$ is invertible and $J_*\ne0$, forcing $\operatorname{Tr}(\omega S)=0$. Now $F=(I+S)/2$ has the required weight.
+
+Conversely, assume such an $F$ exists and diagonalize $S=2F-I$ jointly with $\omega$. The test $H=J_*\otimes S$ saturates the common potential estimate and both retained-block equalities. Choose its completed Riesz representative with $V=0$. Denote by $J_{1,1}$ and $\kappa_{1,1}$ the coefficients in (667.3) evaluated at the auxiliary unnormalized weights $(1,1)$. Write $a_i$ for the environmental eigenvalues and $s_i\in\{-1,1\}$ for the corresponding signs. Set every off-diagonal environmental entry to zero, even for equal weights. On diagonal environmental entries define
+
+$$
+\begin{gathered}
+ Z_{ii}=a_i s_i K_P(J_*),\qquad
+ U_{ii}=a_i s_i\,\langle J_{1,1},J_*\rangle/\kappa_{1,1},\qquad
+ W_{ii}=-a_i s_i\,\langle A_\alpha,J_*\rangle/q,\\
+ D_{ii}=Z_{ii}+K_P\bigl(\operatorname{diag}(U_{ii},0)\bigr).
+\end{gathered}
+$$
+
+These are the Riesz expressions from the completed real diagonal-link form. The inner products are real, and $A_\beta=A_\alpha^{\mathsf T}$ gives the same pairing with the real symmetric $J_*$. Thus the two oriented $W$ variables equal the real entry $W_{ii}$. Each of $U,V,D$ is Hermitian. The identity $\sum_i a_i s_i=0$ gives $\operatorname{Tr}U=\operatorname{Tr}V=\operatorname{Tr}W=0$ and $\operatorname{Tr}_E D=0$. These are all marginal constraints in Lemma 660.1. The two perturbed matrices before congruence are $P\otimes\omega+tD$ and $I_2\otimes\omega+t\bigl(\begin{smallmatrix}U&W\\W^*&V\end{smallmatrix}\bigr)$. Their bases are positive definite, so both remain positive definite for all sufficiently small $|t|$. Congruence by $Q_\tau^{1/2}\otimes I$ preserves faithfulness for $0<\tau<1$. The resulting states have marginals $P,Q_\tau$ exactly. The nonzero $Z$ has positive energy, and the joint support equality yields the claimed physical score by Lemma 660.1.
+

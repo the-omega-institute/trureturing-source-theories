@@ -1,0 +1,58 @@
+**Lemma 676.1 (Complex block potential).** If $\max(a,b)/\min(a,b)\le3$, the single positive matrix
+$$
+ X=P/2+w_Pw_P^*/q+(\varepsilon/2)I_2
+$$
+satisfies, for every $H\in M_2(\mathbb C)$,
+$$
+ \Gamma_{a,b}(H)\le a\operatorname{Tr}(XHH^*)+
+                             b\operatorname{Tr}(XH^*H).
+\tag{676.2}
+$$
+
+Proof. Choose real retained eigenvectors. In this basis $J$ has zero diagonal and off-diagonal entries
+$$
+ \frac{(F_0)_{+-}}\mu\bigl(k_1-\mu(1+r\zeta)/2\bigr),\qquad
+ \frac{(F_0)_{+-}}\mu\bigl(k_2-\mu(1-r\zeta)/2\bigr),
+ \qquad |(F_0)_{+-}|^2=h^2/r^2.
+$$
+For the independent complex coordinates $S=(H_{+-}+H_{-+})/\sqrt2$ and $A_0=(H_{+-}-H_{-+})/\sqrt2$, the first two terms of $\Gamma$ have diagonal-coordinate contribution $\mu\sum_i\lambda_i|H_{ii}|^2$ and off-diagonal matrix
+$$
+ \frac12\begin{pmatrix}k&\delta\\\delta&k\end{pmatrix}
+ +\frac12\begin{pmatrix}\mu-k&e\\e&e^2/(\mu-k)\end{pmatrix}
+ =\frac12\begin{pmatrix}\mu&\mu r\zeta\\\mu r\zeta&g\end{pmatrix},
+ \qquad e=\mu r\zeta-\delta.
+\tag{676.3}
+$$
+This unitary change of coordinates imposes no Hermiticity on $H$.
+
+Subtracting the two $W$ terms in (676.1) from the $w_Pw_P^*/q$ contribution of the potential leaves
+$$
+ \begin{aligned}
+ \frac{b|e_1^*Hw_P|^2+a|w_P^*He_1|^2}{q}
+ &\ge\frac{ab}{q(a+b)}|e_1^*(HP-PH)e_1|^2\\
+ &=\frac{2abL}{a+b}|A_0|^2.
+ \end{aligned}
+\tag{676.4}
+$$
+The inequality is the weighted square identity
+$b|u|^2+a|v|^2-ab|u-v|^2/(a+b)=|bu+av|^2/(a+b)$. The last equality uses the product of the two real $e_1$ eigenbasis coordinates, of magnitude $h/r$.
+
+The $P/2$ potential contributes $A\lambda_i$ on each retained diagonal coordinate and $\frac12\left(\begin{smallmatrix}A&t_0r\\t_0r&A\end{smallmatrix}\right)$ on $(S,A_0)$. Consequently twice the remaining off-diagonal deficit is bounded below by the matrix
+$$
+ \begin{pmatrix}
+ A-\mu+(a+b)\varepsilon&r(t_0-\mu\zeta)\\
+ r(t_0-\mu\zeta)&A-g+\dfrac{4abL}{a+b}+(a+b)\varepsilon
+ \end{pmatrix}.
+\tag{676.5}
+$$
+In particular the square slack in (676.4) has coefficient $2abL/(a+b)$; the entry in (676.5) is $4abL/(a+b)$ because this matrix doubles the quadratic deficit.
+
+By the homogeneous form of Lemma 665.1, $g\le A$, including $a=b$. Moreover
+$$
+ \frac{4abL}{a+b}+(a+b)\varepsilon
+ \ge\frac{2ab}{a+b}r^2.
+\tag{676.6}
+$$
+For $\varepsilon=0$ this follows from $L\ge r^2/2$; otherwise use $L+\varepsilon=r^2/2$ and $a+b\ge4ab/(a+b)$. Both diagonal entries in (676.5) are nonnegative, and their product is at least
+$r^2(A-\mu)2ab/(a+b)\ge r^2(t_0-\mu\zeta)^2$ by Lemma 675.1. Thus (676.5) is positive semidefinite, also when $a=b$, without dividing by $A-\mu$. The retained diagonal-coordinate deficits are $(A-\mu)\lambda_i+(a+b)\varepsilon/2\ge0$. This proves (676.2).
+
