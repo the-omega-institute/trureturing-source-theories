@@ -3735,3 +3735,256 @@ Conversely, keep $m=\min(N,\lfloor\log K/\log n\rfloor)$ full environmental copi
 This batch uses the hard block and existence assumption inherited and attributed in IV §§367 and 370. §§516–519 keep the original two retained levels, then use the retained-traceless commutator gap, the Bell overlap moment bound and the conditional likelihood estimate for the coherent joint encoder. The entropy consequence uses the finite-dimensional recovery theorem already cited in this volume. The theorem concerns the actual equal-marginal experiment. The uniform finite-dimensional localization of a genuinely above-six score with arbitrary source rank and its existence remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 521. Paying for physical erasure with the true removed loss
+
+Sections 521–524 present the finite-dimensional argument of the local research note *Score-only localization: paying for an actual physical erasure* (6 December 2026), §§3–6. They extend the sufficient localization tests of §§497, 504, 506, 508 and 510 without changing their conclusions.
+
+Use retained-first order $R\otimes E$, natural logarithms and the unhalved trace norm. For joint densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, restrict $R$ to the support of $Q=\operatorname{Tr}_E\sigma$ and put
+
+$$
+\begin{gathered}
+ P=\operatorname{Tr}_E\rho,\qquad B=Q^{-1/2}PQ^{-1/2},\qquad
+ Y=\sqrt\sigma(B\otimes I_E)\sqrt\sigma,\\
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad e=\|\rho-Y\|_1.
+\end{gathered}
+$$
+
+For an environmental CPTP map $T$, write $C={\rm id}_R\otimes T$, $\rho_C=C\rho$, $\sigma_C=C\sigma$ and recompute
+
+$$
+ Y_C=\sqrt{\sigma_C}(B\otimes I)\sqrt{\sigma_C},\qquad
+ \Delta_C=D(\rho_C\Vert\sigma_C)-D(P\Vert Q),\qquad
+ e_C=\|\rho_C-Y_C\|_1,\qquad \delta=\Delta-\Delta_C.
+$$
+
+Every such channel preserves both original $P,Q$ on every input. Supported DPI gives $0\le\Delta_C\le\Delta$, and supported ordinary Petz equality gives $\Delta_C=0\Rightarrow e_C=0$. Both ordinary returns are densities, so $e,e_C\le2$. Scores $S=e^2/\Delta$ and $S_C=e_C^2/\Delta_C$ are used only at positive true loss. No commutation of $P,Q$ or of $B$ with the joint reference is assumed.
+
+**lemma 521.1 (signed threshold surplus).** For $c>0$, put $F_c=e^2-c\Delta$, $F_{c,C}=e_C^2-c\Delta_C$ and $\ell=e-e_C$, which may have either sign. Then
+
+$$
+ F_{c,C}-F_c=c\delta-2e\ell+\ell^2
+             =c\delta-(e+e_C)\ell.
+ \tag{521.1}
+$$
+
+If an actual channel satisfies $0\le\ell\le q$, its gain is at least $c\delta-4q$. In particular $\delta\ge4q/c$ suffices for nondecrease. A strictly positive output surplus implies $\Delta_C>0$ and $S_C>c$.
+
+Proof. Substitute $e_C=e-\ell$ and $\Delta_C=\Delta-\delta$. The bound uses $e+e_C\le4$. If $\Delta_C=0$, supported equality forces $e_C=0$, excluding positive surplus. $\square$
+
+**proposition 521.2 (a large-loss branch for an exact reference quotient).** Let $C,J$ be the environmental multiplicity quotient and spectator reset of §504, with $JC\sigma=\sigma$ exactly, and put $\rho^\#=JC\rho$. If $\Delta>0$ and $S>c>2$, then $t=\delta/\Delta<1$ and
+
+$$
+ S_C\ge\frac{(\sqrt S-\sqrt{2t})^2}{1-t}.
+ \tag{521.2}
+$$
+
+Thus $t\ge8c/(c+2)^2$ implies $S_C>c$. At $c=6$, removing at least three quarters of the true loss preserves a strictly above-six score.
+
+Proof. The exact product form and §504's Pythagoras identity give
+
+$$
+ \delta=D(\rho\Vert\rho^\#),\qquad
+ \|\rho-\rho^\#\|_1\le\sqrt{2\delta},\qquad
+ JY_C=Y,\qquad e_C=\|\rho^\#-Y\|_1\ge e-\sqrt{2\delta}.
+$$
+
+Here $J$ is trace-norm isometric on the direct-sum output, and the product form also gives $CY=Y_C$. The last lower bound is positive because $S>2$ and $0\le t\le1$. Consequently $t=1$ would contradict $\Delta_C=0\Rightarrow e_C=0$. Squaring and dividing by $\Delta_C=\Delta(1-t)>0$ proves (521.2). At $S=c$ the difference between its numerator and $c(1-t)$ is $(c+2)t-2\sqrt{2ct}$, nonnegative for the stated range; increasing $S$ makes it strict. This preserves the threshold, and need not preserve the original numerical score. It supplies no existence theorem for a bounded-output exact quotient. $\square$
+
+## 522. One flag erases a balanced tracial tail
+
+Let $R=\mathbb C^2$, $E=E_0\oplus E_n$, $\dim E_0=r$, $\dim E_n=n$, and $0<\theta<1$. Let $\rho_0,\sigma_0\ge0$ on $R\otimes E_0$ have trace $1-\theta$ and supported source. For a Hermitian involution $S_n$ with $\operatorname{Tr}_{E_n}S_n=0$ and $0<\epsilon<1$, set
+
+$$
+\begin{gathered}
+ H_n=\frac{I+\epsilon S_n}{2n},\qquad K_n=\frac{I}{2n},\qquad
+ \rho=\rho_0\oplus\theta H_n,\qquad \sigma=\sigma_0\oplus\theta K_n,\\
+ d(\epsilon)=\frac{(1+\epsilon)\log(1+\epsilon)+(1-\epsilon)\log(1-\epsilon)}2.
+\end{gathered}
+$$
+
+The inherited expander involutions are examples; their block gap is not needed for the following erasure.
+
+**theorem 522.1 (uniform surplus gain and conditional strict score improvement).** There is an environmental CPTP map to dimension $r+1$ that keeps $E_0$ and erases $E_n$ to one orthogonal flag. With the actual global likelihood $B$ and both recomputed physical losses,
+
+$$
+ \delta=\theta d(\epsilon),\qquad
+ 0\le\ell=e-e_C\le\theta\epsilon,\qquad
+ F_{c,C}-F_c\ge\theta[c\,d(\epsilon)-4\epsilon]\quad(c>0).
+ \tag{522.1}
+$$
+
+At $\epsilon=999/1000$, every $c\ge6$ satisfies
+
+$$
+ F_{c,C}-F_c>\theta/8.
+ \tag{522.2}
+$$
+
+If additionally $\Delta>0$ and $S\ge6$, then $\Delta_C>0$ and
+
+$$
+ S_C>S+\frac{\theta}{8\Delta_C}>S.
+ \tag{522.3}
+$$
+
+Proof. With environmental summand projections $\Pi_0,\Pi_n$, define on all environmental matrices
+
+$$
+ T(X)=(\Pi_0X\Pi_0)|_{E_0}
+       \oplus\operatorname{Tr}(\Pi_nX\Pi_n)|f\rangle\langle f|.
+ \tag{522.4}
+$$
+
+Its Kraus operators are the kept inclusion composed with $\Pi_0$ and $|f\rangle\langle u|$ for an orthonormal basis $u$ of $E_n$. Their adjoint products sum to $I_E$. Thus $T$ is CPTP, including on cross-summand inputs, and $C$ preserves the retained marginal on every joint input. For the displayed pair,
+
+$$
+\begin{gathered}
+ P=\operatorname{Tr}_{E_0}\rho_0+\theta I_R/2,\qquad
+ Q=\operatorname{Tr}_{E_0}\sigma_0+\theta I_R/2,\\
+ \rho_C=\rho_0\oplus\theta I_R/2,\qquad
+ \sigma_C=\sigma_0\oplus\theta I_R/2.
+\end{gathered}
+$$
+
+These exact global $P,Q$ are faithful even when the head is singular. Direct calculation gives, with $Y_0=\sqrt{\sigma_0}(B\otimes I_{E_0})\sqrt{\sigma_0}$,
+
+$$
+ Y=Y_0\oplus\frac{\theta(B\otimes I_{E_n})}{2n},\qquad
+ Y_C=Y_0\oplus\frac{\theta B}{2}.
+ \tag{522.5}
+$$
+
+In particular $CY=Y_C$ is established for this reference and channel by calculation. Neither tail return is replaced by its reference unless $B=I$. Put
+
+$$
+ a=\|\rho_0-Y_0\|_1,\qquad z=\tfrac12\|I_R-B\|_1,\qquad
+ v=\frac{\|I+\epsilon S_n-B\otimes I_{E_n}\|_1}{2n}.
+$$
+
+Direct-sum additivity gives the exact residuals $e=a+\theta v$ and $e_C=a+\theta z$. The normalized tail contrast has partial trace $(I_R-B)/2$, so Hermitian trace-norm contraction gives $z\le v$. The triangle inequality and the involution's $2n$ unit singular values give $v\le z+\epsilon$. Thus $0\le\ell\le\theta\epsilon$ uniformly for arbitrary, possibly noncommuting global $B$, without a bound on its norm or spectral floor.
+
+The involution is traceless and hence has $n$ eigenvalues of each sign. Therefore $D(H_n\Vert K_n)=d(\epsilon)$, and direct-sum logarithms give both true losses exactly:
+
+$$
+\begin{aligned}
+ \Delta&=D(\rho_0\Vert\sigma_0)+\theta d(\epsilon)-D(P\Vert Q),\\
+ \Delta_C&=D(\rho_0\Vert\sigma_0)-D(P\Vert Q)
+           =\Delta-\theta d(\epsilon)\ge0.
+\end{aligned}
+ \tag{522.6}
+$$
+
+For equal-trace positive blocks, $D(A\Vert Z)=\operatorname{Tr}A(\log A-\log Z)$ on the reference support; equal weights cancel inside logarithms. The output nonnegativity in (522.6) follows from physical DPI on the normalized output pair, rather than treating the head alone as a normalized pair with global marginals. Lemma 521.1 proves (522.1).
+
+For a strict rational certificate at $\epsilon=999/1000$, put $u=1/2000$. Then $d(\epsilon)=\log2-H_{\rm bin}(u)$. The positive series $\log2=2\sum_{m\ge0}(1/3)^{2m+1}/(2m+1)$ gives $\log2>56/81$. Also $-(1-u)\log(1-u)\le u$ and $\log2000<8$, so $H_{\rm bin}(u)<9/2000$. The last logarithmic bound follows from $\exp(1)>8/3$, by its first five Taylor terms, and $(8/3)^8>2000$. Consequently
+
+$$
+ 6d(999/1000)-4(999/1000)
+ >6\left(\frac{56}{81}-\frac9{2000}\right)-\frac{999}{250}
+ =\frac{3379}{27000}>\frac18.
+ \tag{522.7}
+$$
+
+Since $d(\epsilon)>0$, this proves (522.2) for every $c\ge6$. If $S\ge6$, take $c=S$ so that $F_c=0$. Positive output surplus excludes zero true output loss by supported equality; dividing by that positive loss proves (522.3). $\square$
+
+**proposition 522.2 (exact merging of finitely many tails).** Replace the single tail by finitely many balanced tracial tails $\theta_jH_{n_j},\theta_jK_{n_j}$ at the same amplitude $\epsilon=999/1000$, with $\theta_j>0$, $\Theta=\sum_j\theta_j<1$, and a supported head pair of common trace $1-\Theta$. The exact global marginals are $P=\operatorname{Tr}_{E_0}\rho_0+\Theta I_R/2$ and $Q=\operatorname{Tr}_{E_0}\sigma_0+\Theta I_R/2$. They can all be erased to the same single flag, still at environmental dimension $r+1$. The output tail pair is exactly $\Theta I_R/2,\Theta I_R/2$ and its return is $\Theta B/2$. With $v_j$ defined as above for each tail and $z=\|I_R-B\|_1/2$,
+
+$$
+\begin{gathered}
+ e=a+\sum_j\theta_jv_j,\qquad e_C=a+\Theta z,\qquad
+ \ell=\sum_j\theta_j(v_j-z)\in[0,\Theta\epsilon],\\
+ \Delta=D(\rho_0\Vert\sigma_0)+\sum_j\theta_jd(\epsilon)-D(P\Vert Q),\qquad
+ \Delta_C=D(\rho_0\Vert\sigma_0)-D(P\Vert Q).
+\end{gathered}
+ \tag{522.8}
+$$
+
+Thus $\delta=\Theta d(\epsilon)$ and (522.2)–(522.3) hold with $\theta$ replaced by $\Theta$, independently of the number and dimensions of the tails.
+
+Proof. Use the kept Kraus operator and $|f\rangle\langle u|$ for a basis of each tail. Their adjoint products again sum to the input identity. Every tail has retained source and reference $I_R/2$, so merging gives the stated pair and return. Direct-sum entropy and residual additivity before merging, and $z\le v_j\le z+\epsilon$, prove (522.8) and the claims. $\square$
+
+## 523. Conditional compensated twins with a strictly larger score
+
+**theorem 523.1 (erasure improves the conditional high-amplitude twins).** Assume a faithful finite seed pair $(\rho_s,\sigma_s)$ with environmental dimension $r$, positive true loss and score greater than six. The compensated construction of IV §368, using a balanced tracial expander tail at amplitude $\epsilon=999/1000$, has the seed's exact original $P,Q$. For all sufficiently small positive $\theta$ its score remains above six. Whenever the augmented input has positive true loss and score at least six, its encoder keeping the seed register and erasing the hard register to one flag strictly increases the actual numerical score as in (522.3), at total environmental dimension $r+1$, independently of the expander size.
+
+Its completed reference Petz reverse resets the hard flag to $I_n/n$ and appends any exactly disposable core spectator. Its source residual and true entropy removal are exactly
+
+$$
+ q=\theta\|H_n-K_n\|_1=\theta\epsilon,\qquad
+ \delta=\theta d(\epsilon)>0.
+ \tag{523.1}
+$$
+
+For the inherited expander with $\gamma=1/80000$, every environmental encoder of maximum quantum width $k\le n$, allowing arbitrary finite classical flags, still satisfies
+
+$$
+ \Delta-\Delta_C\ge
+ \frac{\theta\epsilon^2\gamma}{8(1+\epsilon)}\left(1-\frac kn\right).
+ \tag{523.2}
+$$
+
+Proof. Set $\xi=I_R/2\otimes I_r/r$ and take the head $\rho_0=\rho_s-\theta\xi$, $\sigma_0=\sigma_s-\theta\xi$. Faithfulness permits positive $\theta$ below a common seed floor. The removed retained matrices are both $\theta I_R/2$, exactly the marginals of the appended tail. Thus both original $P,Q$ are unchanged. Apply the inherited controlled twist in the eigenbasis of this actual $B$. Its hard reference is tracial, its hard marginal remains $I_R/2$, and the twist commutes with $B\otimes I$. The exact triple equivalence and common modular law argument of IV §368 consequently applies with weights $(1+\epsilon)/2,(1-\epsilon)/2$ at ratios $1+\epsilon,1-\epsilon$.
+
+At $\theta=0$ the score is the seed's strictly above-six score. Finite-dimensional continuity gives the asserted small positive choices. A maximally mixed independent seed spectator can be discarded exactly; after that discard, Theorem 522.1 gives the improvement with no further small-margin estimate once the input score is known. For this product reference the supported reverse of the erasure appends $I_n/n$ to the hard flag and reconstructs it as $\theta K_n$. The head is recovered exactly, including its independent spectator, so the residual is precisely (523.1).
+
+Finally, keep the input summand label first, apply §512.1 at amplitude $\epsilon$ to the hard restriction, and then forget that label. Direct-sum entropy additivity and DPI give (523.2), exactly as in §515.1. The retained entropy cancels because every environmental channel preserves the global $P,Q$; equality of the hard block's isolated likelihood $I$ and the whole pair's likelihood $B$ is unnecessary. Thus the inherited entropy obstruction coexists with an explicit increase of score on this conditional family. $\square$
+
+## 524. Attribution and remaining scope
+
+The signed surplus balance, exact-quotient branch, high-amplitude erasure inequality and conditional improvement above are the deductions of the local research note named in §521. The expander existence, block gap, controlled twist and exact-score twin construction remain credited to IV §§367–370 and their cited authors; the supported reverse and equality convention comes from the base volume, and the entropy obstruction from VI §§512 and 515. These are ordinary finite-dimensional proofs; Lean verification and frozen coverage are outstanding, and no external priority claim is made. The remaining general problem is to construct, for every above-six physical pair, a bounded-output environmental map with adequate recomputed residual and true removed entropy. An arbitrary pair need not have a product tail or a suitable exact quotient; the given core dimension $r$ is not bounded by the strict margin. This conditional result supplies neither an above-six seed, a proof that $C(2)\le6$, nor an obstruction to every alternative score-preserving encoder.
+
+## 追加锚（本行以下为增补区）
+
+## 525. Score-only erasure with correlated tails and unequal weights
+
+**theorem 525.1 (exact tail budget and signed surplus).** Let a finite supported pair have environmental direct sums
+$\rho=\rho_h\oplus a\rho_t$ and $\sigma=\sigma_h\oplus b\sigma_t$, with $a,b>0$ and normalized tail densities $\rho_t,\sigma_t$ on $R\otimes E_t$. The retained dimension, tail ranks, phases and correlations are arbitrary. The tail can itself comprise multiple environmental sectors. Write $P_t,Q_t$ for its marginals and $B=Q^{-1/2}P Q^{-1/2}$ for the whole pair's likelihood on the reference support. Let $\mathcal R_t$ be the supported ordinary Petz channel of the tail reference for the partial trace, completed off the support by a reset. Define the local true loss and unhalved ordinary residual by
+
+$$
+ \Delta_t=D(\rho_t\Vert\sigma_t)-D(P_t\Vert Q_t),\qquad
+ q_t=\|\rho_t-\mathcal R_t(P_t)\|_1 .
+$$
+
+The environmental channel $C$ keeping the head and erasing the whole tail into one flag has total dimension $\dim E_h+1$. Let $\Delta,e$ and $\Delta_C,e_C$ denote the true losses and unhalved ordinary residuals. Then
+
+$$
+ \Delta-\Delta_C=a\Delta_t,\qquad e-e_C\le a q_t,\qquad
+ (e_C^2-c\Delta_C)-(e^2-c\Delta)
+ \ge a\big[c\Delta_t-(e+e_C)q_t\big]\ge a(c\Delta_t-4q_t)
+ \tag{525.1}
+$$
+
+for every $c>0$. Thus if $\Delta>0$, $e^2/\Delta\ge c$ and $c\Delta_t>4q_t$, the recomputed score exists and exceeds $c$. If $P_t=Q_t$, the quantities in (525.1) are $\Delta_t=D(\rho_t\Vert\sigma_t)$ and $q_t=\|\rho_t-\sigma_t\|_1$.
+
+Proof. The physical channel compresses to the head and takes the trace on the complementary environmental sector into the flag. The whole retained pair $P,Q$ is preserved. Relative entropy in the tail is $aD(\rho_t\Vert\sigma_t)+a\log(a/b)$ before erasure and $aD(P_t\Vert Q_t)+a\log(a/b)$ afterwards. Their difference is $a\Delta_t$.
+
+The tail terms of the recomputed source and benchmark are $aP_t$ and $b\sqrt{Q_t} B\sqrt{Q_t}$. The factors of $b$ in the normalized reference cancel in the supported Petz decoder. More explicitly, with $B$ compressed to $\operatorname{supp}Q_t$ inside the formula, it satisfies
+
+$$
+ \mathcal R_t(\sqrt{Q_t}B\sqrt{Q_t})
+    =\sqrt{\sigma_t}(B\otimes I)\sqrt{\sigma_t}.
+$$
+
+The support restriction is valid because $\sigma_t$ is supported on $\operatorname{supp}Q_t\otimes E_t$. Extend this joint decoder by the identity on the kept head after reading its flag. It returns the old ordinary benchmark exactly and has source error $a q_t$. Contraction of the unhalved trace norm and the triangle inequality give $e-e_C\le a q_t$. Use the exact signed identity $c(\Delta-\Delta_C)-(e+e_C)(e-e_C)$ and $e,e_C\le2$ to obtain (525.1). Positive surplus excludes $\Delta_C=0$ by supported Petz equality. For the last assertion use $\mathcal R_t(Q_t)=\sigma_t$. $\square$
+
+**proposition 525.2 (when erasing the benchmark agrees with recomputing it).** On the tail support define
+
+$$
+ F(X)=Q_t^{-1/2}\operatorname{Tr}_{E_t}
+        \big(\sqrt{\sigma_t}(X\otimes I)\sqrt{\sigma_t}\big)Q_t^{-1/2}.
+$$
+
+Write $H_{ij}$ for the environment blocks of $\sqrt{\sigma_t}$ and set $A_{ij}=H_{ij}Q_t^{-1/2}$. The erased original benchmark agrees with the recomputed benchmark if and only if the restriction of $B$ to $\operatorname{supp}Q_t$ commutes with every $A_{ij}$.
+
+Proof. The head terms agree. The tail identity is equivalent to $F(B)=B$ by conjugation with the supported $Q_t^{-1/2}$. The map $F(X)=\sum_{i,j}A_{ij}^*X A_{ij}$ is unital because $\operatorname{Tr}_{E_t}\sigma_t=Q_t$. Its trace adjoint fixes the faithful $Q_t$, since $\operatorname{Tr}(Q_t F(X))=\operatorname{Tr}(\sigma_t(X\otimes I))=\operatorname{Tr}(Q_t X)$. If $F(B)=B$, Kadison's inequality makes $F(B^2)-B^2$ positive, while invariance makes its $Q_t$-expectation zero. Thus this difference vanishes. Expanding the sum of the positive squares of $BA_{ij}-A_{ij}B$ gives that difference. Each square vanishes. Conversely commutation and unitality imply $F(B)=B$. $\square$
+
+## 526. An exact score change at zero removed entropy
+
+**proposition 526.1 (erasing two noncommuting-with-$B$ flags quadruples the score).** Let the three environmental flags have weights $1/2,1/4,1/4$ for both labels. The first flag has retained source $|0\rangle\langle0|$ and reference $I_2/2$. On the last two flags both labels are $|+\rangle\langle+|$ and $|-\rangle\langle-|$, respectively, for the two real equal-amplitude vectors. Combining the last two flags into one has $\Delta_C=\Delta=(3/4)\log(4/3)>0$. The residual rises from $1/4$ to $1/2$ and hence the score is multiplied by four.
+
+Proof. The retained pair is $P=\operatorname{diag}(3/4,1/4)$, $Q=I_2/2$ and $B=\operatorname{diag}(3/2,1/2)$. The tail source and reference agree both before and after erasure, so the full relative entropy stays $\log(2)/2$. Subtracting the retained divergence gives the displayed loss. The whole benchmark on the head is $B/4$ both before and after erasure, contributing residual $1/4$. Since $\langle\pm|B|\pm\rangle=1$, the old ordinary return agrees with the source on each tail flag. The new single flag has source $I_2/4$ and ordinary return $B/4$, contributing another $1/4$. $\square$
+
+The equal-marginal expander erasure uses the same tail budget with $a=b$ and a tracial reference. The correlated-tail statements give a sufficient bound when a block decomposition is available. A uniform bound on the head dimension for arbitrary strict sources remains open.
+
+## 追加锚（本行以下为增补区）

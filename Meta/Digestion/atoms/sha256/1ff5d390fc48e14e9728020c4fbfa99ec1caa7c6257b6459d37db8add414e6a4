@@ -1,0 +1,16 @@
+**proposition 522.2 (exact merging of finitely many tails).** Replace the single tail by finitely many balanced tracial tails $\theta_jH_{n_j},\theta_jK_{n_j}$ at the same amplitude $\epsilon=999/1000$, with $\theta_j>0$, $\Theta=\sum_j\theta_j<1$, and a supported head pair of common trace $1-\Theta$. The exact global marginals are $P=\operatorname{Tr}_{E_0}\rho_0+\Theta I_R/2$ and $Q=\operatorname{Tr}_{E_0}\sigma_0+\Theta I_R/2$. They can all be erased to the same single flag, still at environmental dimension $r+1$. The output tail pair is exactly $\Theta I_R/2,\Theta I_R/2$ and its return is $\Theta B/2$. With $v_j$ defined as above for each tail and $z=\|I_R-B\|_1/2$,
+
+$$
+\begin{gathered}
+ e=a+\sum_j\theta_jv_j,\qquad e_C=a+\Theta z,\qquad
+ \ell=\sum_j\theta_j(v_j-z)\in[0,\Theta\epsilon],\\
+ \Delta=D(\rho_0\Vert\sigma_0)+\sum_j\theta_jd(\epsilon)-D(P\Vert Q),\qquad
+ \Delta_C=D(\rho_0\Vert\sigma_0)-D(P\Vert Q).
+\end{gathered}
+ \tag{522.8}
+$$
+
+Thus $\delta=\Theta d(\epsilon)$ and (522.2)–(522.3) hold with $\theta$ replaced by $\Theta$, independently of the number and dimensions of the tails.
+
+Proof. Use the kept Kraus operator and $|f\rangle\langle u|$ for a basis of each tail. Their adjoint products again sum to the input identity. Every tail has retained source and reference $I_R/2$, so merging gives the stated pair and return. Direct-sum entropy and residual additivity before merging, and $z\le v_j\le z+\epsilon$, prove (522.8) and the claims. $\square$
+

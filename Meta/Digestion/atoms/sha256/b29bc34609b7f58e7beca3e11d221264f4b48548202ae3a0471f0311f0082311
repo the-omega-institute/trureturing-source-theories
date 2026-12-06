@@ -1,0 +1,30 @@
+**theorem 525.1 (exact tail budget and signed surplus).** Let a finite supported pair have environmental direct sums
+$\rho=\rho_h\oplus a\rho_t$ and $\sigma=\sigma_h\oplus b\sigma_t$, with $a,b>0$ and normalized tail densities $\rho_t,\sigma_t$ on $R\otimes E_t$. The retained dimension, tail ranks, phases and correlations are arbitrary. The tail can itself comprise multiple environmental sectors. Write $P_t,Q_t$ for its marginals and $B=Q^{-1/2}P Q^{-1/2}$ for the whole pair's likelihood on the reference support. Let $\mathcal R_t$ be the supported ordinary Petz channel of the tail reference for the partial trace, completed off the support by a reset. Define the local true loss and unhalved ordinary residual by
+
+$$
+ \Delta_t=D(\rho_t\Vert\sigma_t)-D(P_t\Vert Q_t),\qquad
+ q_t=\|\rho_t-\mathcal R_t(P_t)\|_1 .
+$$
+
+The environmental channel $C$ keeping the head and erasing the whole tail into one flag has total dimension $\dim E_h+1$. Let $\Delta,e$ and $\Delta_C,e_C$ denote the true losses and unhalved ordinary residuals. Then
+
+$$
+ \Delta-\Delta_C=a\Delta_t,\qquad e-e_C\le a q_t,\qquad
+ (e_C^2-c\Delta_C)-(e^2-c\Delta)
+ \ge a\big[c\Delta_t-(e+e_C)q_t\big]\ge a(c\Delta_t-4q_t)
+ \tag{525.1}
+$$
+
+for every $c>0$. Thus if $\Delta>0$, $e^2/\Delta\ge c$ and $c\Delta_t>4q_t$, the recomputed score exists and exceeds $c$. If $P_t=Q_t$, the quantities in (525.1) are $\Delta_t=D(\rho_t\Vert\sigma_t)$ and $q_t=\|\rho_t-\sigma_t\|_1$.
+
+Proof. The physical channel compresses to the head and takes the trace on the complementary environmental sector into the flag. The whole retained pair $P,Q$ is preserved. Relative entropy in the tail is $aD(\rho_t\Vert\sigma_t)+a\log(a/b)$ before erasure and $aD(P_t\Vert Q_t)+a\log(a/b)$ afterwards. Their difference is $a\Delta_t$.
+
+The tail terms of the recomputed source and benchmark are $aP_t$ and $b\sqrt{Q_t} B\sqrt{Q_t}$. The factors of $b$ in the normalized reference cancel in the supported Petz decoder. More explicitly, with $B$ compressed to $\operatorname{supp}Q_t$ inside the formula, it satisfies
+
+$$
+ \mathcal R_t(\sqrt{Q_t}B\sqrt{Q_t})
+    =\sqrt{\sigma_t}(B\otimes I)\sqrt{\sigma_t}.
+$$
+
+The support restriction is valid because $\sigma_t$ is supported on $\operatorname{supp}Q_t\otimes E_t$. Extend this joint decoder by the identity on the kept head after reading its flag. It returns the old ordinary benchmark exactly and has source error $a q_t$. Contraction of the unhalved trace norm and the triangle inequality give $e-e_C\le a q_t$. Use the exact signed identity $c(\Delta-\Delta_C)-(e+e_C)(e-e_C)$ and $e,e_C\le2$ to obtain (525.1). Positive surplus excludes $\Delta_C=0$ by supported Petz equality. For the last assertion use $\mathcal R_t(Q_t)=\sigma_t$. $\square$
+

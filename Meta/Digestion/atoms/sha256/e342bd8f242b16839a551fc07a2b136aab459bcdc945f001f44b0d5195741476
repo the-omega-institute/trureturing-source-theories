@@ -1,0 +1,24 @@
+## 521. Paying for physical erasure with the true removed loss
+
+Sections 521–524 present the finite-dimensional argument of the local research note *Score-only localization: paying for an actual physical erasure* (6 December 2026), §§3–6. They extend the sufficient localization tests of §§497, 504, 506, 508 and 510 without changing their conclusions.
+
+Use retained-first order $R\otimes E$, natural logarithms and the unhalved trace norm. For joint densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, restrict $R$ to the support of $Q=\operatorname{Tr}_E\sigma$ and put
+
+$$
+\begin{gathered}
+ P=\operatorname{Tr}_E\rho,\qquad B=Q^{-1/2}PQ^{-1/2},\qquad
+ Y=\sqrt\sigma(B\otimes I_E)\sqrt\sigma,\\
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad e=\|\rho-Y\|_1.
+\end{gathered}
+$$
+
+For an environmental CPTP map $T$, write $C={\rm id}_R\otimes T$, $\rho_C=C\rho$, $\sigma_C=C\sigma$ and recompute
+
+$$
+ Y_C=\sqrt{\sigma_C}(B\otimes I)\sqrt{\sigma_C},\qquad
+ \Delta_C=D(\rho_C\Vert\sigma_C)-D(P\Vert Q),\qquad
+ e_C=\|\rho_C-Y_C\|_1,\qquad \delta=\Delta-\Delta_C.
+$$
+
+Every such channel preserves both original $P,Q$ on every input. Supported DPI gives $0\le\Delta_C\le\Delta$, and supported ordinary Petz equality gives $\Delta_C=0\Rightarrow e_C=0$. Both ordinary returns are densities, so $e,e_C\le2$. Scores $S=e^2/\Delta$ and $S_C=e_C^2/\Delta_C$ are used only at positive true loss. No commutation of $P,Q$ or of $B$ with the joint reference is assumed.
+
