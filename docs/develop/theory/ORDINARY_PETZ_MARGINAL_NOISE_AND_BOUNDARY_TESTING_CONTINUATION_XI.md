@@ -95,9 +95,9 @@ $$
 E=D^*KD+\int_0^\infty\frac{2t}{1+t}
      \left|\frac{D_0}{r+t}+\frac{D_1}{ru+t}\right|^2dt.
 $$
-Then $|D_0+D_1|^2\le (17+q_0r^2)E/12$.
+Put $c(u)=\min\{1/12,7/(24u)\}$. Then $|D_0+D_1|^2\le ((17+q_0r^2)/12-c(u))E$.
 
-*Proof.* Set $k=k(2\log u)$. If $k\ge1/2$, the symmetric logistic coordinate bounds the squared sum by $2D^*KD/(1+k)\le 4E/3$. This includes $u=1$. For $k\le1/2$, change variables $t=rs$ in the integral. It becomes $\int w_r|F|^2d\nu$, with
+*Proof.* Set $k=k(2\log u)$. If $k\ge1/2$, the symmetric logistic coordinate bounds the squared sum by $2D^*KD/(1+k)\le 4E/3$. This includes $u=1$ and gives the claimed bound since $c(u)\le1/12$. For $k\le1/2$, change variables $t=rs$ in the integral. It becomes $\int w_r|F|^2d\nu$, with
 $$
 F(s)=D_0+\frac{1+s}{u+s}D_1,\qquad
 d\nu(s)=\frac{2s}{(1+s)^3}ds,\qquad w_r(s)=\frac{1+s}{1+rs}.
@@ -109,11 +109,11 @@ $$
 Since $0\le\theta\le1$, the second component of $\ell$ lies in $[1/2,1]$. The quadratic $1/4+y^2-ky$ is increasing on this interval for $k\le1/2$. Hence
 $$
 \ell K^{-1}\ell^*\le\frac{5/4-k}{1-k^2}
-\le\frac54-\frac38k\le\frac54-\frac{1}{12u^2}.
+\le\frac54-\frac38k\le\frac54-\frac{1}{12u^2}-\frac{7}{24u}.
 $$
-The middle inequality follows from $1-5k/4\ge3/8$. The last uses $k=2u\log u/(u^2-1)\ge1/u$, which follows from $\log v\ge1-v^{-1}$ at $v=u^2$. The probability measure $\nu$ has $\int s/(1+s)\,d\nu=2/3$, so $\tfrac14\int w_r^{-1}d\nu=1/12+r/6$. Finally $2r\le q_0r^2+1/q_0$ and $1/q_0=1+u^{-2}$ give the stated factor. $\square$
+The middle inequality follows from $1-5k/4\ge3/8$. The last uses $k=2u\log u/(u^2-1)\ge1/u$, which follows from $\log v\ge1-v^{-1}$ at $v=u^2$. The probability measure $\nu$ has $\int s/(1+s)\,d\nu=2/3$, so $\tfrac14\int w_r^{-1}d\nu=1/12+r/6$. Finally $2r\le q_0r^2+1/q_0$ and $1/q_0=1+u^{-2}$ give the stated factor with a saving of at least $c(u)$. $\square$
 
-**Theorem 824.2 (Coefficient six for source-only collapse).** For any sequence in the finite supported partial-trace model with $p\to0$, $\liminf q>0$ and $0<\Delta\to0$, the full trace error of the actual ordinary Petz recovery obeys $\limsup e^2/\Delta\le6$. This holds for arbitrary finite environment dimensions and joint ranks, including sequences with pure retained source states.
+**Theorem 824.2 (Coefficient six for source-only collapse).** For any sequence in the finite supported partial-trace model with $p\to0$, $\liminf q>0$ and $0<\Delta\to0$, the full trace error of the actual ordinary Petz recovery obeys $\limsup e^2/\Delta\le6$. More precisely, if $q\ge q_*>0$ eventually, then $\limsup e^2/\Delta\le6-4c_*$ with $c_*=\min\{1/12,(7/24)\sqrt{q_* /(1-q_*)}\}$. This holds for arbitrary finite environment dimensions and joint ranks, including sequences with pure retained source states.
 
 *Proof.* Use $X=\sqrt A$, $Y=\sqrt B$, and the mixed joint eigenbases of Continuation X §805. Write $A_{kj}=\sqrt{\lambda_a}z_{kj}$ and $B_{kj}=e^{f_{kj}/2}\sqrt{\mu_b}z_{kj}$ for the entrywise source and reference amplitudes, with $z_{kj}=\langle u_a,P_kQ_jv_b\rangle$. Put $D_{kj}=A_{kj}-B_{kj}$. A superscript $C$ denotes the sum over a group's two cells, so $A^C_k=A_{k0}+A_{k1}$ and likewise for $B,D$. Select the nearest group representative to $\beta=\log\lambda_a-\log\mu_b$ on the positive pairs, and select no group at zero joint eigenvalues. Fix a deterministic tie rule. We give the estimates for $p>0$ first.
 
@@ -172,14 +172,14 @@ On the compact range, $F_0(0)=0$. Its Newton coefficients are bounded by its nor
 
 *Trace duality.* Restrict the full high group logistic energy to the same compact selected entries. It is nonnegative and the preceding budget bounds it by $\mathcal L+o(\Delta)$. With the Hardy bound, Lemma 824.1 gives pointwise
 $$
-\frac{12|D^C_0|^2}{17+q_0 r^2}\le E .
+\frac{|D^C_0|^2}{(17+q_0r^2)/12-c_*}\le E .
 $$
 For any contraction $W$, Cauchy–Schwarz in the trace dual bounds the squared pairing of $W$ with the compact part of $XD_{J,0}$ by $(\Delta+o(\Delta))$ times
 $$
-\sum_{a,b}|W_{ab}|^2\frac{17\lambda_a+p_0\mu_b}{12}
-\le\frac{17+p_0}{12}.
+\sum_{a,b}|W_{ab}|^2\left(\frac{17\lambda_a+p_0\mu_b}{12}-c_*\lambda_a\right)
+\le\frac{17+p_0}{12}-c_* .
 $$
-Here $q_0 r^2\lambda_a=p_0\mu_b$, and the squared row and column sums of a contraction are at most one. Take the supremum over $W$, the sequence limit for fixed $h$, and then $h\downarrow0$ in the two tail bounds. This gives $\limsup\|XD_{J,0}\|_1^2/\Delta\le3/2$ and the coefficient six by the Hermitian trace expansion.
+Here $c(u)\ge c_*$, $q_0 r^2\lambda_a=p_0\mu_b$, and the squared row and column sums of a contraction are at most one. Take the supremum over $W$, the sequence limit for fixed $h$, and then $h\downarrow0$ in the two tail bounds. This gives $\limsup\|XD_{J,0}\|_1^2/\Delta\le3/2-c_*$ and the asserted score bound by the Hermitian trace expansion.
 
 Finally, when a datum has singular $P$, replace $A$ by $(1-\tau)A+\tau B$ at fixed $B$, choosing $\tau>0$ separately for each such datum. Its retained source spectrum becomes positive and the support inclusion persists. Both the true loss and the actual ordinary Petz error are continuous under this mixture for each fixed supported datum. Taking $\tau$ small enough to preserve the loss and error up to $o(\Delta)$ and $o(\sqrt\Delta)$, respectively, preserves the normalized limsup and $p\to0$. This proves the claim for sequences that include pure retained source states. $\square$
 
