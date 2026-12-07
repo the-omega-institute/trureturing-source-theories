@@ -1,0 +1,52 @@
+## 760. Matching CPTP preparations, rank ties and the actual faithful physical transfer
+
+At the sharp crossing set $r=r_*$, $g=g_r$, $a=a_r(g)$, and define
+
+$$
+\begin{aligned}
+\beta&=v-r+\frac{a_0}{g-u},&
+A_e&=\frac{I_2+a_x\sigma_x+a_z\sigma_z}{2},& A_O&=0,\\
+C&=\operatorname{diag}(g-r,-r),&H&=C-qA_e,\\
+W_e&=qA_e+H_+,& W_O&=\beta,&
+B&=\frac{W-qA}{1-q}.
+\end{aligned}
+\tag{760.1}
+$$
+
+The positive spectral part $H_+$ is an explicit two-by-two matrix
+function. Lemma 758.2 proves simultaneously $W_e\succeq qA_e$ and
+$W_e\succeq C$. At the crossing the second branch of (758.7) is
+active, so $\operatorname{Tr}W=1$. Thus $A,B,W$ are densities and
+(757.4) is an attaining CPTP decoder.
+
+All three errors equal $2r_*$. To see source saturation, first note
+$r_*<\sqrt{1-h}$. If the latter radius is below $2/3$, set
+$r=\sqrt{1-h}$, $\beta=v$, $a=e$ in (758.8), obtaining
+$\Psi=1+a_0/r-r<1$ by strict floor failure. Hence the first
+crossing is below this radius. If that radius is at least $2/3$,
+the assertion already follows from $r_*<2/3$. Branch E therefore
+never occurs at a strict optimum, and the lens projection lies on
+$|a-p|=2r_*$, proving $\|A-P\|_1=2r_*$.
+
+The negative $F,F$ entry of $H$ gives a strictly negative
+eigenvalue, while
+
+$$
+\operatorname{Tr}H_+=1-\beta-q>0
+$$
+
+gives a strictly positive one. Both $H_+$ and $H_-$ have rank one.
+The Schur complement of $W+rI-Q_+$ is
+$W_e-C=H_-$, positive and singular, with strictly positive odd
+pivot. Hence $W+rI-Q_+$ is positive and singular. By (757.5),
+$\|W-Q_+\|_1=2r$; parity gives the same equality for $Q_-$.
+This proves saturation using the very matrix that attains the
+mass bound, rather than choosing separate incompatible optimizers.
+
+In branch M with $|y|<1$, $A$ has rank two on the even span;
+in R it has rank one. At $|y|=1$ both formulas give the same
+rank-one state. Since $\beta>0$ and $H_+$ has rank one, $B$ has
+rank exactly two throughout the strict window. In the floor
+construction (757.8), $B$ has rank two if $u>q$ and rank one if
+$u=q$. Thus the Gram boundary and floor tie are covered too.
+

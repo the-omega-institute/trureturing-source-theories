@@ -1,0 +1,114 @@
+## 757. Appendix · The credited sharp three-label recovered-reference problem
+
+This appendix publishes and independently audits the prior local proof
+*Sharp three-label ordinary Petz collective reverse deficiency*,
+`petz-three-state-sharp-collective/proof.txt`, SHA-256
+`ffe956dc2d073ee9f181f3e42f3a5b9307dcfbc7e82e763041a86d43578be93a`.
+The sharp scalar solution, its preparation ranks and faithful transfer
+belong to that proof. Continuation VII §611 already credits this local
+result. Its earlier independent referee,
+`petz-three-state-sharp-collective/independent-referee.txt`, SHA-256
+`18c31d0101027316e44ac3abe6cc2c5bf9ae9391fd519631907275c878dd07dd`,
+also derives the cubic coefficient below. Neither result is claimed as
+new work of the present audit. Section 761 adds a uniform expansion
+through fourth order and a corresponding moving physical transfer.
+
+The source comparison uses Theory revision
+`29834186d9cae32dceaccd6dd56838b573cfa09d`, main-repository revision
+`ed8db186920094d80f326bff59b0096234650e7d`, and the latter's manifest
+pin for Mathlib, `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+The main volume §§28–29 supplies the actual physical family, the
+pair-floor threshold and earlier large-window bounds. Continuation I
+§§121–125 studies the further support-opening parameter. The problem
+solved here is its zero-opening case. The statements there that leave
+the above-floor value open describe the results published there; the
+separately credited local sharp proof supplies that value in the
+zero-opening case. No positive-opening optimum is inferred from it.
+
+**Convention and experiment.** Every norm and deficiency in
+§§757–761 uses the **full trace norm**, including when compared with
+the half-norm conventions in §§752–753 or VII §§602–610. Fix
+
+$$
+0<q<1,qquad 0<t\le q^2,qquad q\le\frac{1+t}{2},
+\qquad
+u=\frac{1+t}{2},\quad v=\frac{1-t}{2},\quad
+h=\frac qu,\quad a_0=uv,\quad d=2\sqrt{a_0}.
+\tag{757.1}
+$$
+
+In an orthonormal basis $(E,F,O)$ let
+
+$$
+\begin{aligned}
+|p\rangle&=\sqrt h\,E+\sqrt{1-h}\,F,
+&P&=|p\rangle\langle p|,\\
+|z_\pm\rangle&=\sqrt u\,E\pm\sqrt v\,O,
+&Q_\pm&=|z_\pm\rangle\langle z_\pm|.
+\end{aligned}
+\tag{757.2}
+$$
+
+The source's observed law is $(1,0)$ and **both** alternative laws
+are $(q,1-q)$. Thus the exact common reverse deficiency is
+
+$$
+\delta_3(q,t)=\min_{A,B\text{ densities}}
+\max\{\|A-P\|_1,\|W-Q_+\|_1,\|W-Q_-\|_1\},
+\qquad W=qA+(1-q)B.
+\tag{757.3}
+$$
+
+Indeed an arbitrary channel on these diagonal inputs is determined
+there by its two density preparations $A,B$, and every such pair
+extends to the CPTP channel
+
+$$
+\mathcal D(X)=\langle0|X|0\rangle A+
+                  \langle1|X|1\rangle B.
+\tag{757.4}
+$$
+
+There is one channel for all labels. These laws differ from the three
+identical observed laws in VII §§602–610; its trine common-center
+problem cannot replace (757.3).
+
+Projection onto the target span, with a fixed density prepared on its
+orthogonal complement, is a CPTP map fixing all targets. It cannot
+increase the errors, so a space of dimension at most three suffices
+and compactness gives a minimum. Let $U=\operatorname{diag}(1,1,-1)$.
+Averaging the preparations under $U$ fixes $P$, exchanges $Q_\pm$,
+and cannot increase the maximum error. Averaging the resulting states
+with their entrywise conjugates makes them real. This last operation
+uses positivity and norm invariance of conjugation on the states;
+it does not require an antiunitary operation to be a quantum channel.
+The resulting preparations still define the actual channel (757.4).
+We may therefore use real even blocks on $(E,F)$ and odd scalars on
+$O$, and write
+
+$$
+A=A_e\oplus\alpha,\qquad W=W_e\oplus\beta.
+$$
+
+For a pure density $R$ and a density $S$, $R-S$ has at most one
+positive eigenvalue, because its quadratic form is nonpositive on
+the orthogonal complement of the range of $R$. Its trace is zero.
+Consequently, for $r\ge0$,
+
+$$
+\|R-S\|_1=2\lambda_{\max}(R-S),\qquad
+\|R-S\|_1\le2r\ \Longleftrightarrow\ S+rI\succeq R.
+\tag{757.5}
+$$
+
+Thus the constraints for error at most $2r$ are exactly
+
+$$
+A\succeq0,\quad\operatorname{Tr}A=1,\quad
+W-qA\succeq0,\quad\operatorname{Tr}W=1,\quad
+A+rI\succeq P,\quad W+rI\succeq Q_\pm.
+\tag{757.6}
+$$
+
+These LMIs preserve the full trace norm; they are not a relaxation.
+

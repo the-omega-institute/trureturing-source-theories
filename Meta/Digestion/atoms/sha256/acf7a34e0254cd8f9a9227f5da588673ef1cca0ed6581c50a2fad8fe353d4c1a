@@ -1,0 +1,72 @@
+**Lemma 758.2 (the two matrix lower bounds are simultaneously
+attained).** For Hermitian $M,C$ of the same size,
+
+$$
+\min_{X\succeq M,\ X\succeq C}\operatorname{Tr}X
+=\operatorname{Tr}M+\operatorname{Tr}(C-M)_+,
+\qquad X=M+(C-M)_+.
+\tag{758.4}
+$$
+
+**Proof.** Put $H=C-M$ and let $\Pi_+$ be its positive spectral
+projection. For $Y=X-M\succeq0$ with $Y\succeq H$,
+
+$$
+\operatorname{Tr}Y\ge\operatorname{Tr}(\Pi_+Y)
+\ge\operatorname{Tr}(\Pi_+H)=\operatorname{Tr}H_+.
+$$
+
+Conversely $H_+\succeq0$ and $H_+-H=H_-\succeq0$.
+Thus $X=M+H_+$ satisfies both lower bounds and has exactly the
+claimed trace. Commutativity is unnecessary. This is a trace
+minimum with an explicit attainer, not a claim that Hermitian
+matrices have a least upper bound in the Loewner order. $\square$
+
+Apply it with $M=qA_e$ and $C=\operatorname{diag}(g-r,-r)$.
+The $F,F$ entry of $H=C-qA_e$ is $-r-q(A_e)_{FF}<0$, so $H$ has
+at most one positive eigenvalue. Its trace and eigenvalue gap give
+
+$$
+\min\operatorname{Tr}W_e
+=\max\left\{q,\frac{q+g-2r+|ge-qa|}{2}\right\}.
+\tag{758.5}
+$$
+
+Minimization over $a$ is the unique Euclidean projection of $ge/q$
+onto $\mathcal L_r$. Let this projection be $a_r(g)$ and put
+$D_r(g)=|ge-qa_r(g)|$.
+The substitution (758.2) is a bijection between $\beta\in[0,v]$ and
+
+$$
+g\in I_r=\left[u+\frac{a_0}{r},\ u+\frac{a_0}{r-v}\right],
+\qquad \beta=v-r+\frac{a_0}{g-u}.
+\tag{758.6}
+$$
+
+Here $r\ge\sqrt{uv}>v$ because $t>0$.
+The exact minimum total mass at this $g$ is
+
+$$
+\max\left\{\beta+q,
+\ \beta+\frac{q+g-2r+D_r(g)}{2}\right\}.
+\tag{758.7}
+$$
+
+If it is at most one, add the remaining trace as any positive even
+matrix. Both lower bounds on $W_e$ persist, and
+$B=(W-qA)/(1-q)$ is a density. Conversely Lemma 758.2 forbids a
+smaller mass. Since $\beta+q\le v+q<1$, feasibility at trace one
+is therefore equivalent to
+
+$$
+\Psi_r(g):=v-r+\frac{a_0}{g-u}
+           +\frac{q+g-2r+D_r(g)}2\le1
+\quad\text{for some }g\in I_r.
+\tag{758.8}
+$$
+
+The maximum in (758.7) has only been removed for this comparison
+with one. At the sharp crossing $\Psi_r(g)=1$, its second branch
+is strictly active. This distinction ensures that the mass
+calculation actually produces normalized preparations.
+

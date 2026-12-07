@@ -1,0 +1,23 @@
+## 759. The three projection branches, the quartic and the unique sharp scalar root
+
+For $r_0<r<2/3$ and $g>q$, evaluate the lens projection by the
+following **ordered** branches:
+
+$$
+\begin{array}{ll}
+\mathrm{E}:& r\ge\sqrt{1-h}:\quad
+ a_r(g)=e,\quad D_r(g)=g-q,\quad D'_r(g)=1.\\[2mm]
+\mathrm{M}:& r<\sqrt{1-h},\quad
+ L=\sqrt{g^2-2gqk+q^2},\quad
+ y=p+\dfrac{2r(ge-qp)}L,\quad |y|\le1:\\
+& a_r(g)=y,\quad D_r(g)=L-2qr,\quad
+ D'_r(g)=\dfrac{g-qk}L.\\[2mm]
+\mathrm{R}:& r<\sqrt{1-h},\quad |y|>1:\\
+& a_r(g)=(1-2r^2)p+2r\sqrt{1-r^2}(-k,s),\quad
+ J=(a_r(g))_z,\\
+& D_r(g)=\sqrt{g^2-2gqJ+q^2},\quad
+ D'_r(g)=\dfrac{g-qJ}{D_r(g)}.
+\end{array}
+\tag{759.1}
+$$
+

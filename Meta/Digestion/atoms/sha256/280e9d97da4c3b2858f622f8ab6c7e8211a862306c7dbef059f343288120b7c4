@@ -1,0 +1,74 @@
+**Theorem 757.1 (floor and strict window).** The largest deficiency
+of a two-label restriction is $d=\sqrt{1-t^2}$. Moreover
+
+$$
+\delta_3(q,t)=d
+\quad\Longleftrightarrow\quad
+2\sqrt{1-h}\le d.
+\tag{757.7}
+$$
+
+When this holds, including equality, an attaining preparation is
+
+$$
+A=|E\rangle\langle E|,\qquad
+B=\frac{(u-q)|E\rangle\langle E|+v|O\rangle\langle O|}{1-q}.
+\tag{757.8}
+$$
+
+If (757.7) fails, then
+
+$$
+d<\delta_3(q,t)<\frac43,\qquad
+q<\frac12,\quad v>\frac38,\quad a_0>\frac{15}{64}.
+\tag{757.9}
+$$
+
+**Proof.** The common alternative reconstruction has error at least
+$\|Q_+-Q_-\|_1/2=d$, attained for this pair by their midpoint.
+A source–alternative pair can ignore its input and prepare its
+midpoint, giving error $\sqrt{1-q}<d$, since $t^2\le q^4<q$.
+
+Suppose a density $W$ is within $d$ of both alternatives. The
+Hermitian contraction $K=|E\rangle\langle O|+|O\rangle\langle E|$,
+zero on $F$, has alternative expectations $\pm d$.
+The two norm tests force $\operatorname{Tr}KW=0$ and equality in
+both tests. If $H=H_+-H_-$ saturates a Hermitian norm-one test $K$,
+then the two nonnegative quantities
+$\operatorname{Tr}(I-K)H_+$ and $\operatorname{Tr}(I+K)H_-$ vanish.
+Its positive and negative parts are supported on the corresponding
+$+1$ and $-1$ eigenspaces. Applied to the two contrasts, this confines
+$W$ to $(E,O)$. There the two Euclidean Bloch balls of radius $d$
+are tangent, giving the unique center
+$W=u|E\rangle\langle E|+v|O\rangle\langle O|$.
+The order $qA\preceq W$ confines $A$ to the same span. After the
+parity average, $A=x|E\rangle\langle E|+(1-x)|O\rangle\langle O|$,
+and direct diagonalization gives
+
+$$
+\|A-P\|_1=1-x+\sqrt{(1+x)^2-4xh}.
+\tag{757.10}
+$$
+
+It is nonincreasing for $0\le x\le1$: the radicand minus
+$(1+x-2h)^2$ is $4h(1-h)\ge0$, which bounds its derivative above
+by zero; $h=1$ is immediate. Its minimum is $2\sqrt{1-h}$ at
+$x=1$, which is feasible because $q\le u$. Compactness makes failure
+of the criterion a strict excess above $d$.
+
+The common preparation $(P+Q_++Q_-)/3$ has error less than $4/3$:
+each distance to a different pure target is less than two, since
+$q,t>0$. On $t=q^2$ the floor criterion is
+
+$$
+4(1-q)\le(1+q)(1+q^2)^2.
+\tag{757.11}
+$$
+
+Its two sides are strictly decreasing and strictly increasing,
+respectively, and have one crossing $q_*\in(0,1/2)$.
+At fixed $q$, decreasing $t$ increases both $h$ and $d$, making the
+floor criterion easier. Thus strict failure anywhere in (757.1)
+implies $q<q_*<1/2$, whence $t<1/4$ and the remaining bounds in
+(757.9). $\square$
+

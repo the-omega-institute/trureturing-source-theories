@@ -1,0 +1,48 @@
+## 759. The three projection branches, the quartic and the unique sharp scalar root
+
+For $r_0<r<2/3$ and $g>q$, evaluate the lens projection by the
+following **ordered** branches:
+
+$$
+\begin{array}{ll}
+\mathrm{E}:& r\ge\sqrt{1-h}:\quad
+ a_r(g)=e,\quad D_r(g)=g-q,\quad D'_r(g)=1.\\[2mm]
+\mathrm{M}:& r<\sqrt{1-h},\quad
+ L=\sqrt{g^2-2gqk+q^2},\quad
+ y=p+\dfrac{2r(ge-qp)}L,\quad |y|\le1:\\
+& a_r(g)=y,\quad D_r(g)=L-2qr,\quad
+ D'_r(g)=\dfrac{g-qk}L.\\[2mm]
+\mathrm{R}:& r<\sqrt{1-h},\quad |y|>1:\\
+& a_r(g)=(1-2r^2)p+2r\sqrt{1-r^2}(-k,s),\quad
+ J=(a_r(g))_z,\\
+& D_r(g)=\sqrt{g^2-2gqJ+q^2},\quad
+ D'_r(g)=\dfrac{g-qJ}{D_r(g)}.
+\end{array}
+\tag{759.1}
+$$
+
+**Projection proof.** The projection of $ge/q$ onto the unit disk
+is $e$, yielding E when it also belongs to the source disk.
+Otherwise $ge/q$ is outside the source disk as well: for $x=g/q>1$,
+$|xe-p|^2=(x-1)^2+2x(1-k)>4r^2$.
+Its source-disk projection is $y$. When $|y|\le1$ this also solves
+the lens problem. If $y$ is outside the unit disk, neither single
+disk projection is feasible, so both boundary circles are active.
+Their intersections satisfy $|a|=1$ and $p\cdot a=1-2r^2$.
+The one with larger $a_z$ is closer to $ge/q$, giving R. Convex
+projection uniqueness gives the stated branch, including the
+coincidence of M and R at $|y|=1$.
+
+Since $g>q$ and $|a|\le1$, the external point is strictly outside
+$q\mathcal L_r$. The distance to a closed convex set is
+differentiable there, and
+
+$$
+D'_r(g)=\frac{g-q(a_r(g))_z}{D_r(g)},\qquad
+0<D'_r(g)\le1.
+\tag{759.2}
+$$
+
+It agrees on branch ties. Also $D_r$ is convex as a function of
+$g$, so $D'_r$ is nondecreasing.
+

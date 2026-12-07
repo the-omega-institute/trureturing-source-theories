@@ -1,0 +1,14 @@
+## 761. Uniform cubic transfer, a fourth-order refinement and audit evidence
+
+The older second-order note
+`petz-three-state-second-order.txt`, SHA-256
+`de7ee8c6edd9687ce22b5d1c215f24f930e87e98ea6bb7ab49b77962374af99b`,
+proves uniformly for $0\le t\le q^2$ that
+$\delta_3=1+q/2-9q^2/4+O(q^3)$. The prior independent referee
+cited in §757 already proves the coefficient $25/8$ on $t=q^2$
+and checks it for $t=\tau q^2$ with fixed $\tau$. It would be
+incorrect to present either coefficient as a new discovery here.
+The following uniform remainder, fourth-order coefficient and
+moving faithful consequence are additional deductions of this audit
+from the credited scalar solution.
+

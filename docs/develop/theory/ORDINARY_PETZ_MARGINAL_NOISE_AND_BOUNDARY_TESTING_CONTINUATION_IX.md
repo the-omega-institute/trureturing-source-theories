@@ -4038,3 +4038,865 @@ Under $P^{\otimes N}$ the zero frequency has mean $3/4$, and under $Q^{\otimes N
 The source conventions used here are §§742, 744–745 and 750–753 of Theory pin `29834186d9cae32dceaccd6dd56838b573cfa09d`. The checked main pin is `ed8db186920094d80f326bff59b0096234650e7d`, with mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. These proofs concern the actual removed forward Umegaki loss, the specified matched cell decoder, and the physical three-label experiments defined above.
 
 ## 追加锚（本行以下为增补区）
+
+## 757. Appendix · The credited sharp three-label recovered-reference problem
+
+This appendix publishes and independently audits the prior local proof
+*Sharp three-label ordinary Petz collective reverse deficiency*,
+`petz-three-state-sharp-collective/proof.txt`, SHA-256
+`ffe956dc2d073ee9f181f3e42f3a5b9307dcfbc7e82e763041a86d43578be93a`.
+The sharp scalar solution, its preparation ranks and faithful transfer
+belong to that proof. Continuation VII §611 already credits this local
+result. Its earlier independent referee,
+`petz-three-state-sharp-collective/independent-referee.txt`, SHA-256
+`18c31d0101027316e44ac3abe6cc2c5bf9ae9391fd519631907275c878dd07dd`,
+also derives the cubic coefficient below. Neither result is claimed as
+new work of the present audit. Section 761 adds a uniform expansion
+through fourth order and a corresponding moving physical transfer.
+
+The source comparison uses Theory revision
+`29834186d9cae32dceaccd6dd56838b573cfa09d`, main-repository revision
+`ed8db186920094d80f326bff59b0096234650e7d`, and the latter's manifest
+pin for Mathlib, `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+The main volume §§28–29 supplies the actual physical family, the
+pair-floor threshold and earlier large-window bounds. Continuation I
+§§121–125 studies the further support-opening parameter. The problem
+solved here is its zero-opening case. The statements there that leave
+the above-floor value open describe the results published there; the
+separately credited local sharp proof supplies that value in the
+zero-opening case. No positive-opening optimum is inferred from it.
+
+**Convention and experiment.** Every norm and deficiency in
+§§757–761 uses the **full trace norm**, including when compared with
+the half-norm conventions in §§752–753 or VII §§602–610. Fix
+
+$$
+0<q<1,qquad 0<t\le q^2,qquad q\le\frac{1+t}{2},
+\qquad
+u=\frac{1+t}{2},\quad v=\frac{1-t}{2},\quad
+h=\frac qu,\quad a_0=uv,\quad d=2\sqrt{a_0}.
+\tag{757.1}
+$$
+
+In an orthonormal basis $(E,F,O)$ let
+
+$$
+\begin{aligned}
+|p\rangle&=\sqrt h\,E+\sqrt{1-h}\,F,
+&P&=|p\rangle\langle p|,\\
+|z_\pm\rangle&=\sqrt u\,E\pm\sqrt v\,O,
+&Q_\pm&=|z_\pm\rangle\langle z_\pm|.
+\end{aligned}
+\tag{757.2}
+$$
+
+The source's observed law is $(1,0)$ and **both** alternative laws
+are $(q,1-q)$. Thus the exact common reverse deficiency is
+
+$$
+\delta_3(q,t)=\min_{A,B\text{ densities}}
+\max\{\|A-P\|_1,\|W-Q_+\|_1,\|W-Q_-\|_1\},
+\qquad W=qA+(1-q)B.
+\tag{757.3}
+$$
+
+Indeed an arbitrary channel on these diagonal inputs is determined
+there by its two density preparations $A,B$, and every such pair
+extends to the CPTP channel
+
+$$
+\mathcal D(X)=\langle0|X|0\rangle A+
+                  \langle1|X|1\rangle B.
+\tag{757.4}
+$$
+
+There is one channel for all labels. These laws differ from the three
+identical observed laws in VII §§602–610; its trine common-center
+problem cannot replace (757.3).
+
+Projection onto the target span, with a fixed density prepared on its
+orthogonal complement, is a CPTP map fixing all targets. It cannot
+increase the errors, so a space of dimension at most three suffices
+and compactness gives a minimum. Let $U=\operatorname{diag}(1,1,-1)$.
+Averaging the preparations under $U$ fixes $P$, exchanges $Q_\pm$,
+and cannot increase the maximum error. Averaging the resulting states
+with their entrywise conjugates makes them real. This last operation
+uses positivity and norm invariance of conjugation on the states;
+it does not require an antiunitary operation to be a quantum channel.
+The resulting preparations still define the actual channel (757.4).
+We may therefore use real even blocks on $(E,F)$ and odd scalars on
+$O$, and write
+
+$$
+A=A_e\oplus\alpha,\qquad W=W_e\oplus\beta.
+$$
+
+For a pure density $R$ and a density $S$, $R-S$ has at most one
+positive eigenvalue, because its quadratic form is nonpositive on
+the orthogonal complement of the range of $R$. Its trace is zero.
+Consequently, for $r\ge0$,
+
+$$
+\|R-S\|_1=2\lambda_{\max}(R-S),\qquad
+\|R-S\|_1\le2r\ \Longleftrightarrow\ S+rI\succeq R.
+\tag{757.5}
+$$
+
+Thus the constraints for error at most $2r$ are exactly
+
+$$
+A\succeq0,\quad\operatorname{Tr}A=1,\quad
+W-qA\succeq0,\quad\operatorname{Tr}W=1,\quad
+A+rI\succeq P,\quad W+rI\succeq Q_\pm.
+\tag{757.6}
+$$
+
+These LMIs preserve the full trace norm; they are not a relaxation.
+
+**Theorem 757.1 (floor and strict window).** The largest deficiency
+of a two-label restriction is $d=\sqrt{1-t^2}$. Moreover
+
+$$
+\delta_3(q,t)=d
+\quad\Longleftrightarrow\quad
+2\sqrt{1-h}\le d.
+\tag{757.7}
+$$
+
+When this holds, including equality, an attaining preparation is
+
+$$
+A=|E\rangle\langle E|,\qquad
+B=\frac{(u-q)|E\rangle\langle E|+v|O\rangle\langle O|}{1-q}.
+\tag{757.8}
+$$
+
+If (757.7) fails, then
+
+$$
+d<\delta_3(q,t)<\frac43,\qquad
+q<\frac12,\quad v>\frac38,\quad a_0>\frac{15}{64}.
+\tag{757.9}
+$$
+
+**Proof.** The common alternative reconstruction has error at least
+$\|Q_+-Q_-\|_1/2=d$, attained for this pair by their midpoint.
+A source–alternative pair can ignore its input and prepare its
+midpoint, giving error $\sqrt{1-q}<d$, since $t^2\le q^4<q$.
+
+Suppose a density $W$ is within $d$ of both alternatives. The
+Hermitian contraction $K=|E\rangle\langle O|+|O\rangle\langle E|$,
+zero on $F$, has alternative expectations $\pm d$.
+The two norm tests force $\operatorname{Tr}KW=0$ and equality in
+both tests. If $H=H_+-H_-$ saturates a Hermitian norm-one test $K$,
+then the two nonnegative quantities
+$\operatorname{Tr}(I-K)H_+$ and $\operatorname{Tr}(I+K)H_-$ vanish.
+Its positive and negative parts are supported on the corresponding
+$+1$ and $-1$ eigenspaces. Applied to the two contrasts, this confines
+$W$ to $(E,O)$. There the two Euclidean Bloch balls of radius $d$
+are tangent, giving the unique center
+$W=u|E\rangle\langle E|+v|O\rangle\langle O|$.
+The order $qA\preceq W$ confines $A$ to the same span. After the
+parity average, $A=x|E\rangle\langle E|+(1-x)|O\rangle\langle O|$,
+and direct diagonalization gives
+
+$$
+\|A-P\|_1=1-x+\sqrt{(1+x)^2-4xh}.
+\tag{757.10}
+$$
+
+It is nonincreasing for $0\le x\le1$: the radicand minus
+$(1+x-2h)^2$ is $4h(1-h)\ge0$, which bounds its derivative above
+by zero; $h=1$ is immediate. Its minimum is $2\sqrt{1-h}$ at
+$x=1$, which is feasible because $q\le u$. Compactness makes failure
+of the criterion a strict excess above $d$.
+
+The common preparation $(P+Q_++Q_-)/3$ has error less than $4/3$:
+each distance to a different pure target is less than two, since
+$q,t>0$. On $t=q^2$ the floor criterion is
+
+$$
+4(1-q)\le(1+q)(1+q^2)^2.
+\tag{757.11}
+$$
+
+Its two sides are strictly decreasing and strictly increasing,
+respectively, and have one crossing $q_*\in(0,1/2)$.
+At fixed $q$, decreasing $t$ increases both $h$ and $d$, making the
+floor criterion easier. Thus strict failure anywhere in (757.1)
+implies $q<q_*<1/2$, whence $t<1/4$ and the remaining bounds in
+(757.9). $\square$
+
+## 758. Removing odd source mass and attaining the exact matrix mass bound
+
+Work in the strict window, and put $r_0=\sqrt{a_0}$. It suffices to
+analyze $r_0\le r\le2/3$ by Theorem 757.1.
+
+**Lemma 758.1 (an even preparation loses no feasible error level).**
+Every feasible pair in (757.6), after the preceding symmetry
+reduction, can be replaced by one with
+
+$$
+\alpha=0,\qquad 0\le\beta\le v.
+\tag{758.1}
+$$
+
+This is a replacement assertion within this window. It does not say
+that every original feasible preparation has zero odd mass, or that
+an optimum must be unique.
+
+**Proof.** Testing the source difference with the odd projection
+gives $2\alpha\le\|A-P\|_1\le2r$. Hence
+$q\alpha<1/3<v$. The alternative LMI has odd pivot
+$\beta+r-v>0$, strictly positive because its $E,O$ off-diagonal
+$\sqrt{uv}$ is nonzero. Both signs have the same Schur complement:
+
+$$
+W_e\succeq C_r(\beta):=\operatorname{diag}(g-r,-r),
+\qquad g=u+\frac{a_0}{\beta+r-v}.
+\tag{758.2}
+$$
+
+If $\beta>v$, decrease it to $v$ and add
+$(\beta-v)|E\rangle\langle E|$ to $W_e$.
+For $\beta\ge v$,
+
+$$
+\left|\frac{dg}{d\beta}\right|
+=\frac{a_0}{(\beta+r-v)^2}\le\frac{a_0}{r^2}\le1.
+$$
+
+Thus the added even mass dominates the increased requirement in
+(758.2). The even block of $W-qA$ increases, and its new odd entry
+is $v-q\alpha>0$. Its trace stays one. We may assume $\beta\le v$.
+
+Set $R=W_e-qA_e\succeq0$. Then
+
+$$
+\operatorname{Tr}R=1-\beta-q+q\alpha\ge q\alpha,
+\qquad 1-\beta-q\ge1-v-q>0.
+$$
+
+If $\alpha>0$, take $D=\alpha R/\operatorname{Tr}R$.
+It is positive, has trace $\alpha$, and satisfies $qD\preceq R$.
+Replace $A_e$ by $A_e+D$ and its odd entry by zero, leaving $W$
+fixed. This preserves its trace, positivity and $W\succeq qA$.
+The even source LMI increases, and its odd entry becomes $r\ge0$.
+All three error bounds are therefore preserved. $\square$
+
+Write the resulting normalized even source preparation as
+
+$$
+A_e=\frac{I_2+a_x\sigma_x+a_z\sigma_z}{2},\qquad
+p=(s,k)=\bigl(2\sqrt{h(1-h)},2h-1\bigr),\quad e=(0,1).
+$$
+
+Its exact feasible set is the lens
+
+$$
+\mathcal L_r=\{a\in\mathbb R^2:|a|\le1,\ |a-p|\le2r\}.
+\tag{758.3}
+$$
+
+The first condition is positivity, and the second is the source
+trace-norm condition for two trace-one qubit states.
+
+**Lemma 758.2 (the two matrix lower bounds are simultaneously
+attained).** For Hermitian $M,C$ of the same size,
+
+$$
+\min_{X\succeq M,\ X\succeq C}\operatorname{Tr}X
+=\operatorname{Tr}M+\operatorname{Tr}(C-M)_+,
+\qquad X=M+(C-M)_+.
+\tag{758.4}
+$$
+
+**Proof.** Put $H=C-M$ and let $\Pi_+$ be its positive spectral
+projection. For $Y=X-M\succeq0$ with $Y\succeq H$,
+
+$$
+\operatorname{Tr}Y\ge\operatorname{Tr}(\Pi_+Y)
+\ge\operatorname{Tr}(\Pi_+H)=\operatorname{Tr}H_+.
+$$
+
+Conversely $H_+\succeq0$ and $H_+-H=H_-\succeq0$.
+Thus $X=M+H_+$ satisfies both lower bounds and has exactly the
+claimed trace. Commutativity is unnecessary. This is a trace
+minimum with an explicit attainer, not a claim that Hermitian
+matrices have a least upper bound in the Loewner order. $\square$
+
+Apply it with $M=qA_e$ and $C=\operatorname{diag}(g-r,-r)$.
+The $F,F$ entry of $H=C-qA_e$ is $-r-q(A_e)_{FF}<0$, so $H$ has
+at most one positive eigenvalue. Its trace and eigenvalue gap give
+
+$$
+\min\operatorname{Tr}W_e
+=\max\left\{q,\frac{q+g-2r+|ge-qa|}{2}\right\}.
+\tag{758.5}
+$$
+
+Minimization over $a$ is the unique Euclidean projection of $ge/q$
+onto $\mathcal L_r$. Let this projection be $a_r(g)$ and put
+$D_r(g)=|ge-qa_r(g)|$.
+The substitution (758.2) is a bijection between $\beta\in[0,v]$ and
+
+$$
+g\in I_r=\left[u+\frac{a_0}{r},\ u+\frac{a_0}{r-v}\right],
+\qquad \beta=v-r+\frac{a_0}{g-u}.
+\tag{758.6}
+$$
+
+Here $r\ge\sqrt{uv}>v$ because $t>0$.
+The exact minimum total mass at this $g$ is
+
+$$
+\max\left\{\beta+q,
+\ \beta+\frac{q+g-2r+D_r(g)}{2}\right\}.
+\tag{758.7}
+$$
+
+If it is at most one, add the remaining trace as any positive even
+matrix. Both lower bounds on $W_e$ persist, and
+$B=(W-qA)/(1-q)$ is a density. Conversely Lemma 758.2 forbids a
+smaller mass. Since $\beta+q\le v+q<1$, feasibility at trace one
+is therefore equivalent to
+
+$$
+\Psi_r(g):=v-r+\frac{a_0}{g-u}
+           +\frac{q+g-2r+D_r(g)}2\le1
+\quad\text{for some }g\in I_r.
+\tag{758.8}
+$$
+
+The maximum in (758.7) has only been removed for this comparison
+with one. At the sharp crossing $\Psi_r(g)=1$, its second branch
+is strictly active. This distinction ensures that the mass
+calculation actually produces normalized preparations.
+
+## 759. The three projection branches, the quartic and the unique sharp scalar root
+
+For $r_0<r<2/3$ and $g>q$, evaluate the lens projection by the
+following **ordered** branches:
+
+$$
+\begin{array}{ll}
+\mathrm{E}:& r\ge\sqrt{1-h}:\quad
+ a_r(g)=e,\quad D_r(g)=g-q,\quad D'_r(g)=1.\\[2mm]
+\mathrm{M}:& r<\sqrt{1-h},\quad
+ L=\sqrt{g^2-2gqk+q^2},\quad
+ y=p+\dfrac{2r(ge-qp)}L,\quad |y|\le1:\\
+& a_r(g)=y,\quad D_r(g)=L-2qr,\quad
+ D'_r(g)=\dfrac{g-qk}L.\\[2mm]
+\mathrm{R}:& r<\sqrt{1-h},\quad |y|>1:\\
+& a_r(g)=(1-2r^2)p+2r\sqrt{1-r^2}(-k,s),\quad
+ J=(a_r(g))_z,\\
+& D_r(g)=\sqrt{g^2-2gqJ+q^2},\quad
+ D'_r(g)=\dfrac{g-qJ}{D_r(g)}.
+\end{array}
+\tag{759.1}
+$$
+
+**Projection proof.** The projection of $ge/q$ onto the unit disk
+is $e$, yielding E when it also belongs to the source disk.
+Otherwise $ge/q$ is outside the source disk as well: for $x=g/q>1$,
+$|xe-p|^2=(x-1)^2+2x(1-k)>4r^2$.
+Its source-disk projection is $y$. When $|y|\le1$ this also solves
+the lens problem. If $y$ is outside the unit disk, neither single
+disk projection is feasible, so both boundary circles are active.
+Their intersections satisfy $|a|=1$ and $p\cdot a=1-2r^2$.
+The one with larger $a_z$ is closer to $ge/q$, giving R. Convex
+projection uniqueness gives the stated branch, including the
+coincidence of M and R at $|y|=1$.
+
+Since $g>q$ and $|a|\le1$, the external point is strictly outside
+$q\mathcal L_r$. The distance to a closed convex set is
+differentiable there, and
+
+$$
+D'_r(g)=\frac{g-q(a_r(g))_z}{D_r(g)},\qquad
+0<D'_r(g)\le1.
+\tag{759.2}
+$$
+
+It agrees on branch ties. Also $D_r$ is convex as a function of
+$g$, so $D'_r$ is nondecreasing.
+
+**Theorem 759.1 (sharp algebraic prescription).** In the strict
+window let $g_r$ be the unique solution of
+
+$$
+(g-u)^2(1+D'_r(g))=2a_0,
+\qquad
+u+\sqrt{a_0}\le g\le u+\sqrt{2a_0}.
+\tag{759.3}
+$$
+
+Define
+
+$$
+F(r)=v-r+\frac{a_0}{g_r-u}
+          +\frac{q+g_r-2r+D_r(g_r)}2-1.
+\tag{759.4}
+$$
+
+It has exactly one zero $r_*\in(r_0,2/3)$ and
+
+$$
+\boxed{\delta_3(q,t)=2r_*.}
+\tag{759.5}
+$$
+
+In particular this is one monotone scalar equation with an explicit
+algebraic auxiliary evaluation, and no remaining state optimization.
+More precisely, $F$ is continuous and
+
+$$
+F(r_2)\le F(r_1)-(r_2-r_1)\quad(r_2>r_1).
+\tag{759.6}
+$$
+
+For the auxiliary evaluation put $w=g-u$. In M take $K=k$;
+in R take $K=J$. Solve the quartic
+
+$$
+4a_0(w^2-a_0)(w+u-qK)^2
+-q^2(1-K^2)(2a_0-w^2)^2=0,
+\quad \sqrt{a_0}\le w\le\sqrt{2a_0},
+\tag{759.7}
+$$
+
+and retain a root only when its ordered test (759.1) holds. In E,
+$w=\sqrt{a_0}$. At most two quartics with their branch tests are
+needed for a trial $r$. At every tie the prescriptions coincide.
+
+**Proof.** The function $\Psi_r$ is strictly convex in $g$ because
+$a_0/(g-u)$ is strictly convex and $D_r$ is convex. Its derivative
+vanishes precisely at (759.3); its derivative is strictly increasing.
+Bounds (759.2) bracket this zero as asserted. That bracket lies
+inside $I_r$: at its lower boundary $a_0/r<\sqrt{a_0}$, whereas
+
+$$
+\frac{(r-v)^2}{a_0}
+<\frac{(2/3-3/8)^2}{15/64}=\frac{49}{135}<\frac12
+$$
+
+implies $a_0/(r-v)>\sqrt{2a_0}$. Thus $g_r$ is the actual
+minimum over the admissible interval, not merely a stationary
+candidate. Formula (758.6) gives $0<\beta<v$ there.
+
+For M and R put $Z=w+u-qK>0$ and $b_0=q^2(1-K^2)\ge0$.
+Stationarity becomes
+
+$$
+\frac{Z}{\sqrt{Z^2+b_0}}=\frac{2a_0-w^2}{w^2}.
+\tag{759.8}
+$$
+
+Both sides are nonnegative on the bracket. Squaring is reversible,
+and the exact identity
+
+$$
+w^4Z^2-(2a_0-w^2)^2(Z^2+b_0)
+=4a_0(w^2-a_0)Z^2-b_0(2a_0-w^2)^2
+$$
+
+gives (759.7). Its first term strictly increases on the bracket,
+while the subtracted nonnegative term decreases; the endpoint
+signs bracket one root. Equivalently the unsquared left side of
+(759.3) strictly increases. The bracket, nonnegative signs and
+ordered projection test are part of the root selection. A bare
+quartic without these conditions would not specify the answer.
+
+For monotonicity use $\beta\in[0,v]$ as the fixed variable in
+(758.8). Increasing $r$ decreases $g=u+a_0/(\beta+r-v)$ and
+expands $\mathcal L_r$. At fixed $r$, $g+D_r(g)$ increases by
+(759.2). Hence the value of (758.8) at each fixed $\beta$ decreases
+by at least $r_2-r_1$. Minimizing over this same compact interval
+proves (759.6). Continuity follows from the continuous convex
+projection and compact minimization. At $r_0$ infeasibility at the
+floor gives $F(r_0)>0$; at $2/3$ the strict barycenter upper bound,
+Lemma 758.1 and (758.8) give $F(2/3)<0$. The unique crossing is
+exactly the first feasible error level, proving (759.5). $\square$
+
+For a direct evaluation when M is valid, solve (759.7) with $K=k$
+once, and put $g_M=u+w_M$, $L_M=\sqrt{g_M^2-2g_Mqk+q^2}$. Then
+
+$$
+r_M=\frac{v+a_0/w_M+(q+g_M+L_M)/2-1}{2+q}.
+\tag{759.9}
+$$
+
+It equals $r_*$ if $r_0<r_M<2/3$, $r_M<\sqrt{1-h}$ and the
+M test $|y|\le1$ holds. Equality $|y|=1$ is the rank tie. The
+ordered test is essential. Otherwise the universal prescription
+(759.1)–(759.4) selects the valid branch.
+
+## 760. Matching CPTP preparations, rank ties and the actual faithful physical transfer
+
+At the sharp crossing set $r=r_*$, $g=g_r$, $a=a_r(g)$, and define
+
+$$
+\begin{aligned}
+\beta&=v-r+\frac{a_0}{g-u},&
+A_e&=\frac{I_2+a_x\sigma_x+a_z\sigma_z}{2},& A_O&=0,\\
+C&=\operatorname{diag}(g-r,-r),&H&=C-qA_e,\\
+W_e&=qA_e+H_+,& W_O&=\beta,&
+B&=\frac{W-qA}{1-q}.
+\end{aligned}
+\tag{760.1}
+$$
+
+The positive spectral part $H_+$ is an explicit two-by-two matrix
+function. Lemma 758.2 proves simultaneously $W_e\succeq qA_e$ and
+$W_e\succeq C$. At the crossing the second branch of (758.7) is
+active, so $\operatorname{Tr}W=1$. Thus $A,B,W$ are densities and
+(757.4) is an attaining CPTP decoder.
+
+All three errors equal $2r_*$. To see source saturation, first note
+$r_*<\sqrt{1-h}$. If the latter radius is below $2/3$, set
+$r=\sqrt{1-h}$, $\beta=v$, $a=e$ in (758.8), obtaining
+$\Psi=1+a_0/r-r<1$ by strict floor failure. Hence the first
+crossing is below this radius. If that radius is at least $2/3$,
+the assertion already follows from $r_*<2/3$. Branch E therefore
+never occurs at a strict optimum, and the lens projection lies on
+$|a-p|=2r_*$, proving $\|A-P\|_1=2r_*$.
+
+The negative $F,F$ entry of $H$ gives a strictly negative
+eigenvalue, while
+
+$$
+\operatorname{Tr}H_+=1-\beta-q>0
+$$
+
+gives a strictly positive one. Both $H_+$ and $H_-$ have rank one.
+The Schur complement of $W+rI-Q_+$ is
+$W_e-C=H_-$, positive and singular, with strictly positive odd
+pivot. Hence $W+rI-Q_+$ is positive and singular. By (757.5),
+$\|W-Q_+\|_1=2r$; parity gives the same equality for $Q_-$.
+This proves saturation using the very matrix that attains the
+mass bound, rather than choosing separate incompatible optimizers.
+
+In branch M with $|y|<1$, $A$ has rank two on the even span;
+in R it has rank one. At $|y|=1$ both formulas give the same
+rank-one state. Since $\beta>0$ and $H_+$ has rank one, $B$ has
+rank exactly two throughout the strict window. In the floor
+construction (757.8), $B$ has rank two if $u>q$ and rank one if
+$u=q$. Thus the Gram boundary and floor tie are covered too.
+
+**Theorem 760.1 (source-exact physical interpretation).** Let
+$0<c,b<1$, $a=\sqrt{1-c^2}$, and let $T$ trace the two-valued flag.
+In flag-block notation the physical source and the two references are
+
+$$
+\rho_j=\frac{I+bX}{4},\qquad
+\sigma_j^{(s)}=\frac{I+sj aZ}{4},\qquad j,s\in\{+1,-1\}.
+\tag{760.2}
+$$
+
+Both retained references equal $I/2$. Direct substitution into the
+ordinary Petz formula gives the actual recovered states
+
+$$
+Y_j^{(s)}=\frac{I+cbX+sj aZ}{4},\qquad
+T\rho=\frac{I+bX}{2},\qquad
+TY^{(+)}=TY^{(-)}=\frac{I+cbX}{2}.
+\tag{760.3}
+$$
+
+All these states are faithful: the recovered Bloch length squared
+is $a^2+c^2b^2<1$. The prescribed-reference entropy loss is exactly
+$\Delta=-\log c$ for either reference. For example the source
+entropy contribution to the joint-minus-retained loss is
+$-\log2$, the average reference-block logarithm expectation is
+$-\log4+\log c$, and the retained reference contributes
+$-\log2$, giving this identity.
+
+For $N$ copies with one common label, let $\delta_{\rm phys}(N,c,b)$
+be the common reverse deficiency for targets
+$\rho^{\otimes N},(Y^{(+)})^{\otimes N},(Y^{(-)})^{\otimes N}$
+and their actual retained states. Put
+
+$$
+q_N=\left(\frac{1+c}{2}\right)^N,\qquad t_N=c^N.
+$$
+
+At the auxiliary endpoint $b=1$ its value is exactly
+$\delta_3(q_N,t_N)$, and at every faithful $b<1$,
+
+$$
+\left|\delta_{\rm phys}(N,c,b)-\delta_3(q_N,t_N)\right|
+\le2N(1-b).
+\tag{760.4}
+$$
+
+**Proof.** The controlled unitary that applies $I$ in one flag
+and $X$ in the other fixes the source and changes the recovered
+states into a common fair flag tensored with the qubit states
+$(I+cbX\pm aZ)/2$. At $b=1$ these qubits are pure, with vectors
+
+$$
+\psi_\pm=\sqrt{\frac{1+c}{2}}|+\rangle
+               \pm\sqrt{\frac{1-c}{2}}|-\rangle.
+$$
+
+Their $N$-copy overlaps with $|+\rangle^{\otimes N}$ are
+$\sqrt{q_N}$, and their mutual inner product is $t_N$. Their
+normalized sum and difference give $E,O$ in (757.2); the residual
+of the source gives $F$. The Gram condition $q_N\le(1+t_N)/2$
+follows from convexity of $x^N$, and
+$t_N\le q_N^2$ follows from $c\le((1+c)/2)^2$.
+For $N=1$ the residual vanishes and (757.8) gives the
+two-dimensional endpoint directly.
+
+In the retained $X$ basis, recording the all-plus string gives
+exactly the laws $(1,0)$ and $(q_N,1-q_N)$, the latter for both
+alternatives. Conversely, at outcome zero prepare that string,
+and at outcome one prepare the alternative's diagonal law
+conditioned on its complement. This reconstructs all three
+retained states. On the joint side compression to the common
+target span, with a fixed replacement on its complement, and the
+inverse span isometry are channels fixing the targets. Fair flags
+can be discarded and reinserted. Composing the binary measurement,
+(757.4), the span isometry, fair-flag preparation and inverse
+controlled unitary is therefore a literal physical CPTP decoder.
+Composition in the other direction gives the matching lower
+bound. This proves exact equality at $b=1$, using the actual
+finite parameters $q_N,t_N$, not $q_N,q_N^2$.
+
+Replacing $b=1$ by $b<1$ changes one-copy source and recovered
+targets in full trace norm by $1-b$ and $c(1-b)$, respectively.
+Tensor telescoping gives at most $N(1-b)$ for each target, and
+partial-trace contractivity gives the same bound for each input.
+For every fixed decoder its error changes by at most the target
+change plus the input change. Taking infima in both directions
+gives (760.4), simultaneously for all three labels. The endpoint
+decoder just constructed has faithful error at most
+$\delta_3(q_N,t_N)+2N(1-b)$. $\square$
+
+If $c\to1$, $N(-\log c)\to\lambda\in(0,\infty)$ and
+$N(1-b)\to0$, then $q_N\to q=e^{-\lambda/2}$ and $t_N\to q^2$.
+The matrices (757.2) and observed laws depend continuously on
+$(q,t)$, uniformly in the compact preparation set, so the minima
+in (757.3) are continuous, including rank and threshold ties.
+Thus (760.4) gives the exact faithful limiting sharp value of
+Theorem 759.1 or the floor. On this curve the floor is attained
+precisely when $q\ge q_*$, with $q_*$ defined in (757.11).
+Equivalently its loss threshold is $\lambda\le-2\log q_*$.
+The positive-opening regime $N(1-b)\to\nu>0$ in I §§121–125
+has different observed Poisson laws; (760.4) does not solve its
+above-floor optimization.
+
+## 761. Uniform cubic transfer, a fourth-order refinement and audit evidence
+
+The older second-order note
+`petz-three-state-second-order.txt`, SHA-256
+`de7ee8c6edd9687ce22b5d1c215f24f930e87e98ea6bb7ab49b77962374af99b`,
+proves uniformly for $0\le t\le q^2$ that
+$\delta_3=1+q/2-9q^2/4+O(q^3)$. The prior independent referee
+cited in §757 already proves the coefficient $25/8$ on $t=q^2$
+and checks it for $t=\tau q^2$ with fixed $\tau$. It would be
+incorrect to present either coefficient as a new discovery here.
+The following uniform remainder, fourth-order coefficient and
+moving faithful consequence are additional deductions of this audit
+from the credited scalar solution.
+
+**Theorem 761.1 (uniform expansion).** Uniformly for
+$0<\tau\le1$ as $q\downarrow0$,
+
+$$
+\delta_3(q,\tau q^2)
+=1+\frac q2-\frac94q^2+\frac{25}{8}q^3
+ +\left(-\frac{\tau^2}{2}+2\tau-\frac{121}{16}\right)q^4
+ +O(q^5).
+\tag{761.1}
+$$
+
+In particular,
+
+$$
+\boxed{\delta_3(q,q^2)
+=1+\frac q2-\frac94q^2+\frac{25}{8}q^3
+ -\frac{97}{16}q^4+O(q^5).}
+\tag{761.2}
+$$
+
+**Proof.** Set $t=\tau q^2$ and initially allow $\tau\in[0,1]$
+as an auxiliary compact parameter. Put
+
+$$
+u=\frac{1+\tau q^2}{2},\quad v=1-u,\quad
+a_0=uv,\quad k=\frac{2q}{u}-1,\quad
+Z=w+u-qk,\quad L=\sqrt{Z^2+q^2(1-k^2)}.
+$$
+
+The M-branch stationary equation is the real analytic equation
+
+$$
+G(q,\tau,w)=w^2\left(1+\frac ZL\right)-2a_0=0.
+\tag{761.3}
+$$
+
+At $q=0$ it is $2w^2-1/2=0$ near $w=1/2$, with
+$\partial_wG=2$. The radicand is one there. The implicit-function
+theorem on a neighborhood of the compact set
+$\{(0,\tau,1/2):0\le\tau\le1\}$ gives an analytic root with
+uniformly bounded Taylor remainders in $q$. Local roots agree
+on overlaps by uniqueness, so a common small $q$ interval works
+for every $\tau\in[0,1]$.
+
+Let $g=u+w$ and define $r$ by (759.9). Uniformly in $\tau$,
+$r\to1/2$, $p\to(0,-1)$ and the candidate
+$y=p+2r(ge-qp)/L\to(0,0)$. Also
+$\sqrt{1-h}\to1$, so E is excluded and $|y|<1$ uniformly.
+The candidate is therefore in the actual M branch. The expansions
+below give $r>\sqrt{a_0}$ and $r<2/3$ for small positive $q$.
+Theorem 759.1 identifies this candidate with the exact optimum
+for every positive $t=\tau q^2$ under consideration. The use of
+$\tau=0$ here only closes a compact parameter interval for the
+analytic estimate; no singular Schur-complement endpoint is used
+in the positive-$t$ optimization.
+
+For clarity, the coefficient calculation can be done without
+eliminating a polynomial root. Since
+
+$$
+\begin{aligned}
+a_0&=\frac14-\frac{\tau^2q^4}{4},\\
+k&=-1+4q-4\tau q^3+O(q^5),\\
+q^2(1-k^2)&=8q^3-16q^4+O(q^5),
+\end{aligned}
+$$
+
+one has $Z/L=1-4q^3+16q^4+O(q^5)$, uniformly. Substitution
+into (761.3), or coefficient comparison there, gives
+
+$$
+\begin{aligned}
+w&=\frac12+\frac12q^3-
+                 \left(2+\frac{\tau^2}{4}\right)q^4+O(q^5),\\
+g&=1+\frac\tau2q^2+\frac12q^3-
+                 \left(2+\frac{\tau^2}{4}\right)q^4+O(q^5),\\
+L&=1+q+\left(\frac\tau2-4\right)q^2+\frac92q^3
+       +\left(-\frac{\tau^2}{4}+4\tau-14\right)q^4+O(q^5),\\
+\frac{a_0}{w}&=\frac12-\frac12q^3+
+                 \left(2-\frac{\tau^2}{4}\right)q^4+O(q^5).
+\end{aligned}
+\tag{761.4}
+$$
+
+In (759.9) this yields
+
+$$
+v+\frac{a_0}{w}+\frac{q+g+L}{2}-1
+=1+q-2q^2+2q^3
+ +\left(-\frac{\tau^2}{2}+2\tau-5\right)q^4+O(q^5).
+$$
+
+Finally $\delta_3=2r$ divides this expression by $1+q/2$,
+giving (761.1). Compact analytic bounds justify its uniform
+remainder. Setting $\tau=1$ gives (761.2). $\square$
+
+**Corollary 761.2 (actual moving faithful cubic law).** Let
+$q_N=((1+c_N)/2)^N\to0$, $t_N=c_N^N$, and $0<b_N<1$.
+If $N(1-b_N)=o(q_N^3)$, then
+
+$$
+\begin{aligned}
+\delta_{\rm phys}(N,c_N,b_N)
+ &=1+\frac{q_N}{2}-\frac94q_N^2+
+                  \frac{25}{8}q_N^3+o(q_N^3),\\
+\delta_{\rm phys}(N,c_N,b_N)-\delta_{2,\rm phys}^{\max}
+ &=\frac{q_N}{2}-\frac94q_N^2+
+                  \frac{25}{8}q_N^3+o(q_N^3).
+\end{aligned}
+\tag{761.5}
+$$
+
+Indeed $0<t_N\le q_N^2$ makes the uniform remainder applicable
+without an exchange of fixed-loss limits. Equation (760.4) gives
+the first line. For every pair the same perturbation argument
+has tolerance $2N(1-b_N)$, and the endpoint largest pair value
+is $\sqrt{1-t_N^2}=1+O(q_N^4)$, giving the second. If instead
+$N(1-b_N)=o(q_N^4)$, the more precise physical expansion is
+(761.1) with $\tau_N=t_N/q_N^2$, plus $o(q_N^4)$.
+In that case (761.2)'s coefficient transfers when
+$\tau_N\to1$. Neither assertion identifies finite $t_N$ with
+$q_N^2$ without its required condition.
+
+**Proposition 761.3 (Unique preparation-rank transition on the critical curve).** Set $t=q^2$ and let $q_*$ be the pair-floor threshold. The attaining preparation at observed outcome $0$ has rank two for $0<q<q_{\rm rk}$ and rank one for $q_{\rm rk}\le q<1$, where $q_{\rm rk}$ is a unique algebraic branch transition in $(0,2-\sqrt3)$. At $q_{\rm rk}$ the unit-disk and circle-intersection formulas agree.
+
+**Proof.** Use the mixed-branch stationary point $g=u+w$ with $w^2(1+\eta)=2a_0$ and $\eta=(g-qk)/L$. Write $r_M=S/(2+q)$ and $R=(q-gk)/L$, where
+$$
+S=v+\frac{a_0}{w}+\frac{q+g+L}{2}-1
+ =w+\frac{a_0}{w}+\frac{q+L-g}{2}.
+$$
+The candidate vector $y=p+2r_M(ge-qp)/L$ satisfies $|y|^2=1+4r_M(r_M-R)$. Its unit-ball test is therefore $R\ge r_M$. Since $g-q\le L\le g+q$ and $w/\sqrt{a_0}\in[1,\sqrt2]$, for $0\le q\le1/2$,
+$$
+\frac13<\frac{\sqrt{1-q^4}}{2+q}\le r_M
+ \le\frac{11/10+q}{2+q}<\frac23 .
+$$
+Let $q_0=2-\sqrt3$ so that $k=0$ at $q_0$ and $k\le0$ below it. In this interval, $S=w+a_0/w+q(1-k)/2+(L-g+qk)/2$, with the last term nonnegative. For $q>0$ it follows that $r_M>\sqrt{a_0}$. Also $r_M<2/3<\sqrt{1-h}$ because $h\le1/2$. Both strict-window radius tests thus hold for $0<q\le q_0$. The pair-floor threshold satisfies $q_0<q_*<1/2$ by its defining inequality at those two endpoints.
+
+Put $b=q/g$ and $J=\sqrt{1-2bk+b^2}$, so $R=(b-k)/J$ and $\eta=(1-bk)/J$. The four partial derivatives are
+$$
+R_b=\frac{1-k^2}{J^3},\quad R_k=-\frac{1-bk}{J^3},
+\quad \eta_b=-\frac{b(1-k^2)}{J^3},\quad
+\eta_k=\frac{b^2(k-b)}{J^3}.
+$$
+In the implicit equation $g=u+\sqrt{2a_0/(1+\eta)}$ the right side is nonincreasing in $g$ at fixed $q$. The implicit solution is continuously differentiable. For $q\le q_0$ both terms in the partial derivative of $\eta$ in $q$ at fixed $g$ are nonpositive. Thus the right side's $q$ derivative is at least $q-2q^3w/(1-q^4)>0$ for $q>0$. This gives $g'>0$. Since $g\ge u+\sqrt{a_0}\ge1$, we have $b'\le1$. On $[0,q_0]$ one has $q_0<3/10$, $k'=4(1-q^2)/(1+q^2)^2>3$, $1-bk\ge1$ and $J^3\le(1+b)^3<5/2$. Therefore $R'\le-4/5$.
+
+The partial derivative in $g$ of the first expression for $S$ vanishes by the stationary equation. Differentiating the remaining parameters gives
+$$
+S'=-\frac q2(1-\eta)-\frac{q^3}{w}
+       +\frac{1+R-gqk'/L}{2}.
+$$
+Here $R\ge0$, $L\ge g$ and $qk'\le4q/(1+q^2)=1+k\le1$. Hence $S'\ge-q/2-q^3/w$. With $q\le3/10$, $w\ge2/5$ and $r_M<2/3$, this gives $r_M'=(S'-r_M)/(2+q)>-1/2$. It follows that $R-r_M$ strictly decreases from $1/2$ at $q=0$ to a negative value at $q_0$, where $R\le b\le q_0<1/3<r_M$.
+
+For $q_0\le q\le1/3$ the monotonicity of $R$ in $k$ gives $R\le b\le1/3$. For $1/3\le q\le1/2$, use $k(1/3)=1/5$ and $k'>1$ to obtain $q-k\le2/15$. If $b\ge k$, then $J\ge1-b\ge1/2$ gives $R\le4/15$. If $b<k$, then $R<0$. Thus the mixed-branch test fails throughout $[q_0,q_*)$. The unique crossing below $q_0$ determines the asserted rank transition by the attaining preparations. The floor formula supplies a rank-one preparation for $q\ge q_*$. $\square$
+
+**Independent evidence and scope.** The scoped pinned reads retain
+the cited Theory sections and their exact file hashes. At the
+main pin, `BKMFlagRefinementPetz.lean` contains the actual
+`partialTracePetz` definition, `partialTracePetz_joint`,
+`traceNorm_joint` and the entropy-block interface. At the Mathlib
+pin, `Analysis/Matrix/PosDef.lean` supplies the spectral positivity
+interface, and `Analysis/InnerProductSpace/Projection/Minimal.lean`
+the convex projection interface. These are repository reuse
+references; no Lean proof of the scalar optimum or its expansion
+is asserted.
+
+The native command `python3 -B audit.py` in
+`crossdomain-dec07-round33/ternary` exited zero. Its preserved
+`native-terminal.txt`, `verification.json` and `source-manifest.json`
+record 48 admissible scalar/preparation checks (26 M, 12 R and
+10 floor cases), 18 independent lens minimizations covering E,
+M and R, six direct LMI primal optimizations with the odd source
+mass left free, a feasible example that initially has both
+$\alpha>0$ and $\beta>v$, literal ordinary-Petz and entropy
+checks, four physical span/decoder/faithful comparisons, exact
+symbolic quartic and Taylor identities, and 70-digit evaluations.
+The largest explicit preparation/error residual was below
+$5\cdot10^{-16}$; the largest direct primal objective discrepancy
+was below $3.7\cdot10^{-10}$. Three lens optimizations and two
+primal optimizations reported line-search termination warnings;
+their actual constraint residuals and objective discrepancies
+are retained, as are the two earlier diagnostic runs. These
+floating-point results are consistency evidence, not certificates
+of global optimality or premises of the analytic proof.
+
+The mathematical audit finds no gap in the credited positive-$t$
+theorem. In particular odd-source-mass removal has a constructive
+order proof, the positive spectral part simultaneously attains
+both matrix lower bounds, and the quartic's signs, bracket and
+ordered branch filters are explicit. The claims proved here
+concern the displayed two-flag source and its two actual ordinary
+recoveries, their zero-opening endpoint and faithful transfers.
+The exact finite-$b$ optimum, the positive-opening above-floor
+value, a reverse uniform over unknown parameters, and unrestricted
+ordinary finite-loss conjectures remain outside this result.
+There were no repository writes, worktrees, Lean builds, remote
+writes or additional workers in this audit. This is an ordinary
+analytic publication draft, with native computational evidence;
+no kernel, freezing or official-acceptance claim is made.
+
+## 追加锚（本行以下为增补区）

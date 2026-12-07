@@ -1,0 +1,27 @@
+**Corollary 761.2 (actual moving faithful cubic law).** Let
+$q_N=((1+c_N)/2)^N\to0$, $t_N=c_N^N$, and $0<b_N<1$.
+If $N(1-b_N)=o(q_N^3)$, then
+
+$$
+\begin{aligned}
+\delta_{\rm phys}(N,c_N,b_N)
+ &=1+\frac{q_N}{2}-\frac94q_N^2+
+                  \frac{25}{8}q_N^3+o(q_N^3),\\
+\delta_{\rm phys}(N,c_N,b_N)-\delta_{2,\rm phys}^{\max}
+ &=\frac{q_N}{2}-\frac94q_N^2+
+                  \frac{25}{8}q_N^3+o(q_N^3).
+\end{aligned}
+\tag{761.5}
+$$
+
+Indeed $0<t_N\le q_N^2$ makes the uniform remainder applicable
+without an exchange of fixed-loss limits. Equation (760.4) gives
+the first line. For every pair the same perturbation argument
+has tolerance $2N(1-b_N)$, and the endpoint largest pair value
+is $\sqrt{1-t_N^2}=1+O(q_N^4)$, giving the second. If instead
+$N(1-b_N)=o(q_N^4)$, the more precise physical expansion is
+(761.1) with $\tau_N=t_N/q_N^2$, plus $o(q_N^4)$.
+In that case (761.2)'s coefficient transfers when
+$\tau_N\to1$. Neither assertion identifies finite $t_N$ with
+$q_N^2$ without its required condition.
+
