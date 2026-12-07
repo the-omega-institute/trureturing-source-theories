@@ -1,0 +1,61 @@
+**Theorem 798.1 (Coefficient at near orthogonality).** Suppose $p,q\to0$ and $s\to1$. Put
+
+$$
+\gamma=\limsup\frac{c}{\sqrt\Delta},\qquad
+d=\min\left(\sqrt2\,\gamma,\sqrt{\frac25}\right),
+$$
+
+using the second entry in the minimum when $\gamma=\infty$. Then
+
+$$
+\limsup\frac{e^2}{\Delta}
+\le4\left(d+\sqrt{\frac32(1-d^2)}\right)^2.
+$$
+
+In particular $c=o(\sqrt\Delta)$ gives coefficient at most six. Any such sequence whose score tends to ten must satisfy $\liminf c/\sqrt\Delta\ge1/\sqrt5$.
+
+*Proof.* Write $M_{\rm all}$ for the Fourier means and $E_+,E_-$ for the centered energies of the opposite pairs $(00,11)$ and $(10,01)$, as in §797 and Continuation IX §728. Set $v=(E_++E_-)/\Delta\in[0,1]$. The physical integral gives
+
+$$
+\|M_{\rm all}\|_2^2\le(1-v)\Delta.
+$$
+
+Select cells $(00)$ and $(10)$ in the $p_0$ column, with means $M_+,M_-$ and centered endpoints $N_+,N_-$. The estimates in §797 are applicable with, for example, $s\ge1/2$ eventually. With $a=\|X_{01}\|_2$ and $b=s\sqrt{p_0/q}\,\|Y_{01}\|_2$, they give $a,b=O(\sqrt\Delta)$, $E_++E_-=2a^2+b^2+o(\Delta)$, and
+
+$$
+\|N_-\|_2=o(\sqrt\Delta),\qquad
+\|N_+\|_2^2\le\frac32v\Delta+o(\Delta).
+$$
+
+The first follows from $ca=o(\sqrt\Delta)$ and the negligible minus-pair reference blocks. For the plus cell, $M_+=C_++xA_++yB_+$, where $x=k(\log(p_0/p))\to0$ and $y=k(\log(q_0/q))\to0$. Hence $M_+=C_++o(\sqrt\Delta)$. Its constant block is
+
+$$
+C_+=c\left(X_{00}-\sqrt{p_0/q_0}\,Y_{00}\right).
+$$
+
+Both diagonal blocks are positive operators on the same environment space, so $\operatorname{Re}\operatorname{Tr}(X_{00}Y_{00})\ge0$. Their actual marginal masses imply
+
+$$
+\|C_+\|_2^2
+\le c^2\left(\|X_{00}\|_2^2+\frac{p_0}{q_0}\|Y_{00}\|_2^2\right)
+\le2p_0c^2.
+$$
+
+The two selected rows are orthogonal Hilbert–Schmidt coordinates. Using their total mean budget for the square terms, and both bounds on $M_+$ for the cross term, gives
+
+$$
+\frac{\|D_0\|_2^2}{\Delta}
+\le1+\frac v2+
+2\min\left(\sqrt{1-v},\frac{\sqrt2c}{\sqrt\Delta}\right)
+\sqrt{\frac{3v}{2}}+o(1).
+$$
+
+For infinite $\gamma$ retain just $\sqrt{1-v}$. Continuation IX §§727 and 735 give $\|D_1\|_2^2\le K_0\Delta$, $K_0=2+1/\sqrt2$, and
+
+$$
+\frac{e}{2\sqrt\Delta}
+\le\sqrt{p_0}\frac{\|D_0\|_2}{\sqrt\Delta}+\sqrt{pK_0}.
+$$
+
+For $m\ge0$, maximize $1+v/2+2\min(\sqrt{1-v},m)\sqrt{3v/2}$ on $[0,1]$. Without the cap its maximum is $5/2$, at $v=3/5$. If $m<\sqrt{2/5}$, the capped branch increases up to $v=1-m^2$ and the uncapped branch decreases thereafter. The maximum is therefore $(m+\sqrt{3(1-m^2)/2})^2$. This proves the stated formula. It is strictly below ten when $\gamma<1/\sqrt5$; applying that strict gap to any contrary subsequence proves the necessary lower limit. All error estimates above are relative to $\Delta$ and independent of dimension. $\square$
+

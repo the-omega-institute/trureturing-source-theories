@@ -3081,3 +3081,160 @@ Since $1\le\lambda_s\le3/2$, these are uniform bounds after division by the true
 The result uses the true supported entropy integral from Continuation I §90 and the physical selected columns of Continuation IX §735. The angular argument is a repo-derived continuation of those coordinates; an independent Codex audit checked the signed rows, arbitrary relative collapse rates, the entropy-normalized remainders and the two-by-two eigenvalue identity. It restricts the simultaneous-collapse branch of Open Problem 8.1. [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 798. The loss-scale approach to orthogonal retained lines
+
+Keep the physical setting of Theorem 797.1: a finite CPTP map, supported densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, rank-two retained marginals with ordered spectra $(p_0,p)=(1-p,p)$ and $(q_0,q)=(1-q,q)$, the true Umegaki loss $\Delta>0$, and the full trace error $e$ of the actual ordinary Petz return. Use natural logarithms and support inverses. In the mixed retained bases write $U=\left(\begin{smallmatrix}c&-s\\s&c\end{smallmatrix}\right)$ with $c,s\ge0$ and $c^2+s^2=1$. Thus $c$ is the overlap of the dominant retained lines, whereas the angle variable $\delta$ of Continuation I §98 is $s$. All limits below allow varying finite dimensions, source ranks and singular supported joint roots.
+
+**Theorem 798.1 (Coefficient at near orthogonality).** Suppose $p,q\to0$ and $s\to1$. Put
+
+$$
+\gamma=\limsup\frac{c}{\sqrt\Delta},\qquad
+d=\min\left(\sqrt2\,\gamma,\sqrt{\frac25}\right),
+$$
+
+using the second entry in the minimum when $\gamma=\infty$. Then
+
+$$
+\limsup\frac{e^2}{\Delta}
+\le4\left(d+\sqrt{\frac32(1-d^2)}\right)^2.
+$$
+
+In particular $c=o(\sqrt\Delta)$ gives coefficient at most six. Any such sequence whose score tends to ten must satisfy $\liminf c/\sqrt\Delta\ge1/\sqrt5$.
+
+*Proof.* Write $M_{\rm all}$ for the Fourier means and $E_+,E_-$ for the centered energies of the opposite pairs $(00,11)$ and $(10,01)$, as in §797 and Continuation IX §728. Set $v=(E_++E_-)/\Delta\in[0,1]$. The physical integral gives
+
+$$
+\|M_{\rm all}\|_2^2\le(1-v)\Delta.
+$$
+
+Select cells $(00)$ and $(10)$ in the $p_0$ column, with means $M_+,M_-$ and centered endpoints $N_+,N_-$. The estimates in §797 are applicable with, for example, $s\ge1/2$ eventually. With $a=\|X_{01}\|_2$ and $b=s\sqrt{p_0/q}\,\|Y_{01}\|_2$, they give $a,b=O(\sqrt\Delta)$, $E_++E_-=2a^2+b^2+o(\Delta)$, and
+
+$$
+\|N_-\|_2=o(\sqrt\Delta),\qquad
+\|N_+\|_2^2\le\frac32v\Delta+o(\Delta).
+$$
+
+The first follows from $ca=o(\sqrt\Delta)$ and the negligible minus-pair reference blocks. For the plus cell, $M_+=C_++xA_++yB_+$, where $x=k(\log(p_0/p))\to0$ and $y=k(\log(q_0/q))\to0$. Hence $M_+=C_++o(\sqrt\Delta)$. Its constant block is
+
+$$
+C_+=c\left(X_{00}-\sqrt{p_0/q_0}\,Y_{00}\right).
+$$
+
+Both diagonal blocks are positive operators on the same environment space, so $\operatorname{Re}\operatorname{Tr}(X_{00}Y_{00})\ge0$. Their actual marginal masses imply
+
+$$
+\|C_+\|_2^2
+\le c^2\left(\|X_{00}\|_2^2+\frac{p_0}{q_0}\|Y_{00}\|_2^2\right)
+\le2p_0c^2.
+$$
+
+The two selected rows are orthogonal Hilbert–Schmidt coordinates. Using their total mean budget for the square terms, and both bounds on $M_+$ for the cross term, gives
+
+$$
+\frac{\|D_0\|_2^2}{\Delta}
+\le1+\frac v2+
+2\min\left(\sqrt{1-v},\frac{\sqrt2c}{\sqrt\Delta}\right)
+\sqrt{\frac{3v}{2}}+o(1).
+$$
+
+For infinite $\gamma$ retain just $\sqrt{1-v}$. Continuation IX §§727 and 735 give $\|D_1\|_2^2\le K_0\Delta$, $K_0=2+1/\sqrt2$, and
+
+$$
+\frac{e}{2\sqrt\Delta}
+\le\sqrt{p_0}\frac{\|D_0\|_2}{\sqrt\Delta}+\sqrt{pK_0}.
+$$
+
+For $m\ge0$, maximize $1+v/2+2\min(\sqrt{1-v},m)\sqrt{3v/2}$ on $[0,1]$. Without the cap its maximum is $5/2$, at $v=3/5$. If $m<\sqrt{2/5}$, the capped branch increases up to $v=1-m^2$ and the uncapped branch decreases thereafter. The maximum is therefore $(m+\sqrt{3(1-m^2)/2})^2$. This proves the stated formula. It is strictly below ten when $\gamma<1/\sqrt5$; applying that strict gap to any contrary subsequence proves the necessary lower limit. All error estimates above are relative to $\Delta$ and independent of dimension. $\square$
+
+## 799. The rare-population constraint at aligned collapse
+
+Use the physical convention of §798 and suppose $p,q\to0$, $s\to0$, with $\Delta>0$. Put $r=\sqrt{pq_0/(p_0q)}$. For $t\in(0,\infty)\setminus\{1\}$ define
+
+$$
+z_t=k(2\log t),\qquad
+L(t)=\frac12+
+\frac{\left(1-z_t(1+t)/2\right)^2}
+{1+t^2-z_t^2(1+t)^2/2},
+\qquad L(1)=\frac57,\quad L(\infty)=\frac12.
+$$
+
+**Theorem 799.1 (Aligned escape requires the smaller source population).** If $r\to t\in(0,\infty]$, then
+
+$$
+\limsup\frac{e^2}{\Delta}
+\le4\bigl(1+\max(1,L(t))\bigr)<10.
+$$
+
+For every $b_*>0$ there is a uniform strict asymptotic gap below ten on the sector $p/q\ge b_*$. Consequently any aligned simultaneous-collapse sequence with score tending to ten has $p/q\to0$.
+
+*Proof.* Retain the two means and centered energies of §797, but do not assume a lower bound on $s$. Coercivity of the plus-pair centered Fourier energy still gives $b_+:=s\sqrt{p_0/q}\,\|Y_{01}\|_2=O(\sqrt\Delta)$. Put $Z=X_{01}$ and $W=Y_{01}$. The reverse triangle inequality in the Fourier Hilbert space of the minus pair gives
+
+$$
+\sqrt{2(1-x^2)}\,c\|Z\|_2
+\le\sqrt{E_-}+c\sqrt{(1-y^2)(p_0/q_0+p/q)}\,\|W\|_2.
+$$
+
+After multiplication by $s$, the second term on the right is at most $c\sqrt{q/q_0+p/p_0}\,b_+$. Since $s\to0$ and $c\to1$, it follows that $s\|Z\|_2=o(\sqrt\Delta)$. This argument also covers $s=0$ directly. The other plus-pair reference block has norm $b_+\sqrt{pq/(p_0q_0)}=o(\sqrt\Delta)$. Therefore
+
+$$
+E_+=b_+^2+o(\Delta),\qquad \|N_+\|_2^2\le E_++o(\Delta).
+$$
+
+In the selected minus cell denote its nonconstant blocks by $A,B$. The equal source norms and common real cross term in Continuation IX §735 give
+
+$$
+\begin{aligned}
+E_-&=a_1\|A\|_2^2+b_1\|B\|_2^2+2d_1\operatorname{Re}\langle A,B\rangle,\\
+a_1&=2(1-x^2),\quad b_1=(1-y^2)(1+r^2),\quad d_1=(z-xy)(1+r),\\
+N_-&=(1-x)A+(1-y)B,\qquad z=k(2\log r).
+\end{aligned}
+$$
+
+For $r\ne1$ the Schur complement is strictly positive, since the centered Fourier covariance is positive semidefinite and
+
+$$
+b_1-\frac{d_1^2}{a_1}
+=\frac{(1-y^2)(1-r)^2}{2}
++\frac{(1+r)^2}{2}\,
+\frac{(1-x^2)(1-y^2)-(z-xy)^2}{1-x^2}.
+$$
+
+Completing the square and applying weighted Cauchy–Schwarz gives $\|N_-\|_2^2\le K_-E_-$, where
+
+$$
+K_-=\frac{(1-x)^2}{a_1}
++\frac{\left(1-y-(1-x)d_1/a_1\right)^2}{b_1-d_1^2/a_1}.
+$$
+
+For a finite limit $t\ne1$ this tends to $L(t)$. At exact $r=1$, one has $x=y,z=1$, and $E_-=2(1-x^2)\|A+B\|_2^2$, so the applicable coefficient is $(1-x)/(2(1+x))\to1/2$.
+
+To handle approach to coincidence through $r\ne1$, set $h=r-1$. The logistic expansion and slope estimate give
+
+$$
+z=1-h^2/6+o(h^2),\qquad
+|x-y|\le\max(x,y)|\log r|=o(|h|).
+$$
+
+The exact identities
+
+$$
+\begin{aligned}
+1-y-(1-x)d_1/a_1
+&=\frac{(1-r)/2+(x-y)+(1-z)(1+r)/2+xy(r-1)/2}{1+x},\\
+(1-x^2)(1-y^2)-(z-xy)^2
+&=1-z^2-(x-y)^2-2xy(1-z)
+\end{aligned}
+$$
+
+give numerator $-h/2+o(|h|)$, covariance determinant $h^2/3+o(h^2)$, and Schur complement $7h^2/6+o(h^2)$. Hence $K_-\to1/2+3/14=5/7$ on unequal-odds approaches. Together with exact coincidences this proves $\limsup K_-\le5/7$ when $r\to1$. At $r\to\infty$, the Schur complement divided by $r^2$ tends to one and the numerator divided by $r$ tends to zero; thus $K_-\to1/2$.
+
+For finite $t>0$, $t\ne1$, one has $L(t)<3/2$. Indeed, at $x=y=0,r=t$, the difference $(3/2)E_--\|A+B\|_2^2$ has diagonal coefficients $2,(1+3t^2)/2$ and cross coefficient $3z_t(1+t)-2$. At $z=0$ the squared determinant margin is $12t^2>0$; at $z=1$ it is $3(t-1)^2\ge0$. Since $0<z_t<1$, convexity of the absolute cross coefficient proves strict positive definiteness. The function $L$ with the stated extensions is continuous on every compactified interval $[t_0,\infty]$, $t_0>0$, and has maximum strictly below $3/2$ there.
+
+Add the two selected centered estimates and use their complete means with Cauchy–Schwarz. This bounds $\|D_0\|_2^2$ by $(1+\max(1,L(t)))\Delta+o(\Delta)$, with an upper-limit interpretation at $t=1$. The $p$ column contributes $o(\sqrt\Delta)$ to the weighted trace bound of Continuation IX §735. This proves the displayed result. If $p/q\ge b_*$ then $r$ is eventually bounded below; compactification and the preceding strict maximum give a uniform gap. A subsequence proves the final necessity statement. $\square$
+
+Continuation I §98 applies to the different rate condition $s=O(\sqrt\Delta)$ with $\Delta\to0$, and gives $(\sqrt2+4\limsup s/\sqrt\Delta)^2$, including coefficient two for $s=o(\sqrt\Delta)$. Theorem 799.1 requires only $s\to0$ and imposes no loss-decay hypothesis. These conclusions complement the angular restriction of §797; they do not establish the unrestricted coefficient-six conjecture or the attainability of ten.
+
+The proofs are repo-derived continuations of Continuation IX §§727–741 and Continuation I §§90, 98 at Theory revision `051ff8ce4579af5313adf0fc16964137af96b980`. The owner supplied the endpoint and preceding angular derivations; a separate Codex review checked the positive diagonal-block step, the scalar maximization, the signed complex pairing, and the coincident-odds limit by exact local algebra. Section 797 is a prerequisite append, absent from that pinned volume. The Lean baseline `401a22d3f86164522ccece0f05f96416b1618c28` was read only; no new Lean or official acceptance is claimed.
+
+## 追加锚（本行以下为增补区）
