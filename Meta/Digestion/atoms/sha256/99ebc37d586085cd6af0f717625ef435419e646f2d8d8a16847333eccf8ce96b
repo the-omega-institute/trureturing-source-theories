@@ -1,0 +1,27 @@
+**Theorem 870.1 (Pure binary limit at the scalar cancellation threshold).** Use the actual physical scalar pair $A,B$ of Proposition 868.2 and its ordinary Petz return $R=\mathcal R_B(P)$. Let $N\Delta/n^3\to\mu\in(0,\infty)$. The binary experiment on $A^{\otimes N},R^{\otimes N}$ converges in both randomization deficiencies to the pure pair
+$$
+|0\rangle,\qquad C|0\rangle+\sqrt{1-C^2}|1\rangle,\qquad C=e^{-\mu}.
+$$
+At any fixed prior $p,1-p$ the optimal collective success tends to
+$$
+\frac{1+\sqrt{1-4p(1-p)e^{-2\mu}}}{2}.
+$$
+With $A$ as the null, the limiting power at fixed size $\alpha\in(0,1)$ is $(C\sqrt\alpha+\sqrt{1-C^2}\sqrt{1-\alpha})^2$ for $\alpha\le C^2$, and one for $\alpha\ge C^2$.
+
+*Proof.* Write $A_0=P\otimes(c\oplus d)$ and let $U_\theta$ rotate $vG$ towards $uD$ by angle $\theta$, with the identity on the orthogonal complement. Set $\theta_A=\arcsin(k/n^2)$ and $\theta_R=\arcsin s$ using $k,s$ from Proposition 868.2. Let $\delta=\theta_R-\theta_A$, so $\delta\sim2s/n$. We first compare $A,R$ respectively to the two rotations $A_1=U_{\theta_A}A_0U_{\theta_A}^*$ and $R_1=U_{\theta_R}A_0U_{\theta_R}^*$.
+
+For both angles the rotated density has diagonal environment changes from $A_0$ of order $s^2$. Its mixed block has the form
+$$
+c\sin(\theta)\,P|v\rangle\langle u|
+    +O(d|\sin\theta|+|\sin\theta|^3)
+$$
+in Hilbert–Schmidt norm, by multiplying the rotation with the two environment blocks. The source has the displayed leading block of $A_1$ exactly. The return has that of $R_1$ up to $o(s/n)$ by Proposition 868.2. The diagonal environment changes of $R$ are $O(s^2)$ by Theorem 869.1. Hence the mixed errors in both comparisons are $o(s/n)$, and the diagonal errors are $O(s^2)$. The normalized difference $A_0^{-1/2}(U_\theta A_0U_\theta^*-A_0)A_0^{-1/2}$ has norm $O(s/\sqrt d+s^2/d)=O(h)$, and the actual densities $A,R$ have the lower bounds by $A_0$ proved in Theorem 869.1. Applying its Sylvester root bound separately to the two comparisons gives squared Hilbert–Schmidt root errors
+$$
+o(s^2/n^2)+O(s^4/d)=o(s^2/n^2).
+$$
+The last equality uses $s^2/d=O(h^2)$. The hypothesis and $\Delta\sim2c\pi n s^2$, $\pi=\langle v,Pv\rangle$, give $Ns^2/n^2\to\mu/(2\pi)$. Tensorization of affinity as in Theorem 869.1 makes the two product trace errors vanish.
+
+Conjugating both rotated densities by $U_{\theta_A}^*$ leaves $A_0,U_\delta A_0U_\delta^*$. The active probability in $A_0$ is $p_n=c\pi+d(1-\pi)\to\pi$. Thus $Np_n\sin^2\delta\to2\mu$. Here is the two-way comparison of this rotated product model, using the construction of Theorem 853.1. The two canonical purifications have inner product $\operatorname{Tr}(A_0U_\delta)=1-p_n(1-\cos\delta)$. Their $N$-copy inner product tends to $e^{-\mu}$. Mapping the flag-qubit span into the span of the two purifications and discarding the purifying register gives the channel to the rotated experiment with vanishing error on both hypotheses.
+
+For the reverse channel measure the active projection on every copy. It has the same binomial count $M$ under both hypotheses. The active conditional state under the null is diagonal with smaller eigenvalue $\epsilon_n=d(1-\pi)/p_n\to0$, and under the alternative it is its rotation by $\delta$. On the $M$ active copies take the spin-$j$ Schur–Weyl block and discard the multiplicity space. The weights in descending magnetic order are proportional to $1,\tau_n,\ldots,\tau_n^{2j}$ with $\tau_n=\epsilon_n/(1-\epsilon_n)$, so the highest-weight substitution costs at most $2\tau_n/(1-\tau_n)$ in trace norm, uniformly in the two labels $M,j$ and both hypotheses. The block laws agree. As in Theorem 853.1, $M/2-j\le M/2-m_z$ under the null magnetic readout and the latter has conditional mean $M\epsilon_n$. This and the count variance give $2j\sin^2\delta\to2\mu$ in probability. The highest-weight overlap is $(\cos\delta)^{2j}$, which tends in probability to $C$. The flag map on the two-vector span in each block therefore gives vanishing average error, after forgetting the label. Finally conjugate and use the earlier trace approximations to transfer both channels to the actual pair. The pure-state Helstrom formula and the size-constrained calculation from Theorem 851.1 give the claimed tests. $\square$
+
