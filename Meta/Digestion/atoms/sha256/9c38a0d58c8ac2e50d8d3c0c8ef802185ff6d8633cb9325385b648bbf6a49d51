@@ -1,4 +1,4 @@
-**Theorem 889.1 (An order-free Gibbs budget with actual retained reference coherence).** Let the retained space have dimension $d$ and let $B_T>0$ be an arbitrary reference tail of trace $r$, with retained marginal $rQ$. Let $P>0$ be a retained density and let $A=\left(\begin{smallmatrix}A_G&X\\X^*&A_T\end{smallmatrix}\right)\ge0$, with $A_G\ge mI$ and $\operatorname{Tr}A_T=r$. The joint operators $P,Q$ below are lifted by the identity. Set
+**Theorem 889.1 (An order-free Gibbs budget with actual retained reference coherence).** Let the retained space have dimension $d$ and let $B_T>0$ be an arbitrary reference tail of trace $r$, with retained marginal $rQ$. Let $P>0$ be a retained density and let $A=\left(\begin{smallmatrix}A_G&X\\X^*&A_T\end{smallmatrix}\right)\ge0$, with $A_G\ge mI$ for $m>0$ and $\operatorname{Tr}A_T=r$. The joint operators $P,Q$ below are lifted by the identity. Set
 $$
 \begin{aligned}
 A^d&=A_G\oplus A_T,\qquad M_X=X^*A_G^{-1}X,\qquad C=A_T-M_X,\qquad \mu=\operatorname{Tr}M_X,\\
@@ -17,7 +17,7 @@ $$
 \|\operatorname{Tr}_D A_T-rP\|_1&\le C_0\sqrt{r(\mathcal H+\mu)} .
 \end{aligned}
 $$
-The first right-hand side is at least $\mathcal H+\mu\log(m/(dr))$. The constants have no dependence on joint spectral floors, retained spectral floors, or tail dimension.
+The first right-hand side is at least $\mathcal H+\mu\log(m/(dr))$. One can take $C_d=(d+2)^2+2$ and $C_0=\sqrt{8+2\sqrt2}$, independent of joint and retained spectral floors and tail dimension.
 
 *Proof.* Write $P_Z=\operatorname{Tr}_D(Z/z)$. Both $Z/z$ and $B_T/r$ are physical states. Their true data-processing loss is
 $$
@@ -40,7 +40,7 @@ $$
 \|\sqrt Z-\sqrt{z/r}\sqrt{P_Z}\,Q^{-1/2}\sqrt{B_T}\|_2^2
 \le d^2 z\Delta_Z\le d^2(r-z).
 $$
-The difference from the second amplitude to $G_T$ has squared norm exactly $r\|\sqrt{z/r}\sqrt{P_Z}-\sqrt P\|_2^2$, since $\operatorname{Tr}_D[Q^{-1/2}B_TQ^{-1/2}]=rI$. The same trace-root inequality and scalar calculation as in Lemma 887.1 bound this by $4(r-z)$. Finally $\|\sqrt{A_T}-\sqrt C\|_2^2\le\mu$ and $\|\sqrt C-\sqrt Z\|_2^2\le D_{\rm u}(C\Vert Z)$ as in that lemma. Combining these gives the uniform root bound.
+The difference from the second amplitude to $G_T$ has squared norm exactly $r\|\sqrt{z/r}\sqrt{P_Z}-\sqrt P\|_2^2$, since $\operatorname{Tr}_D[Q^{-1/2}B_TQ^{-1/2}]=rI$. The same trace-root inequality and scalar calculation as in Lemma 887.1 bound this by $4(r-z)$. Finally $\|\sqrt{A_T}-\sqrt C\|_2^2\le\mu$ and $\|\sqrt C-\sqrt Z\|_2^2\le D_{\rm u}(C\Vert Z)$ as in that lemma. The triangle inequality bounds the distance by $\sqrt\mu+\sqrt{D_{\rm u}(C\Vert Z)}+(d+2)\sqrt{r-z}$. Cauchy–Schwarz gives $C_d$.
 
-For the marginal estimate, $\|C-Z\|_1\le2\sqrt{r\mathcal H}$ by comparing the two roots and using their trace masses at most $r$. Also $\|zP_Z-rP\|_1\le(\sqrt2+1)\sqrt{r(r-z)}$ by Pinsker, $D(P_Z\Vert P)\le\log(r/z)$ and $z\log(r/z)\le r-z$. Partial trace contracts the first trace distance. Adding the marginal of $M_X$ costs $\mu\le\sqrt{r\mu}$ because $0\le M_X\le A_T$. These estimates give the last inequality. $\square$
+For the marginal estimate, $\|C-Z\|_1\le2\sqrt{r\mathcal H}$ by comparing the two roots and using their trace masses at most $r$. Also $\|zP_Z-rP\|_1\le(\sqrt2+1)\sqrt{r(r-z)}$ by Pinsker, $D(P_Z\Vert P)\le\log(r/z)$ and $z\log(r/z)\le r-z$. Partial trace contracts the first trace distance. Adding the marginal of $M_X$ costs $\mu\le\sqrt{r\mu}$ because $0\le M_X\le A_T$. Cauchy–Schwarz in the three quantities $D_{\rm u}(C\Vert Z),r-z,\mu$ gives $C_0$. $\square$
 
