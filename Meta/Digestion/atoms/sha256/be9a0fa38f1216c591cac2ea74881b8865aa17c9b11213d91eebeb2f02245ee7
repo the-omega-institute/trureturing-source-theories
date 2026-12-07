@@ -1,0 +1,23 @@
+**Lemma 820.1 (Resolvent Gram identity).** One has
+$$
+\mathcal E=\int_0^\infty \frac{2t}{1+t}
+              \left|\sum_{i=0}^1\frac{D_i}{r_i+t}\right|^2dt .
+$$
+
+*Proof.* The real lower Gram entry for source coefficients $A_i,A_j$ is $[I_-(x_i)+I_-(x_j)-I_-(x_i-x_j)]/2$, where $I_-(x)=x\coth(x/4)-4$ as in §818. It follows by expanding the real pairing of two differences of exponentials. The quarter Gram entry is
+$$
+2-e^{-x_i/4}k_0(x_i)-e^{-x_j/4}k_0(x_j)
+  +e^{-(x_i+x_j)/4}k_0(x_i-x_j),
+\qquad k_0(x)=\frac{x/2}{\sinh(x/4)} .
+$$
+Both Gram matrices are real by the even weights. Adding the entries and using $\cosh y-e^{-y}=\sinh y$ gives
+$$
+-\log(r_i r_j)-(r_i+r_j-2r_i r_j)\frac{\log r_j-\log r_i}{r_j-r_i}.
+$$
+Use the reciprocal integrals for the logarithms. The combined integrand is
+$$
+\frac{2(t+r_i r_j)}{(r_i+t)(r_j+t)}-\frac2{1+t}
+=\frac{2t(1-r_i)(1-r_j)}{(1+t)(r_i+t)(r_j+t)}.
+$$
+Continuity covers coincident positive $r_i,r_j$, including one or both equal to one. Summing against the two actual source coefficients proves the identity. $\square$
+

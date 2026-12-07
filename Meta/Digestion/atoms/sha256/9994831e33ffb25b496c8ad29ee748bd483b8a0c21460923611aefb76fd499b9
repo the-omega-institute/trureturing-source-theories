@@ -1,0 +1,20 @@
+**Lemma 821.1 (A two-term central bound).** As $u\to1$, uniformly for $r$ on any compact subinterval of $(0,\infty)$,
+$$
+\frac{|D_C|^2}{(73+32r^2)/105}
+\le\left(\frac97+o(1)\right)\left(\mathcal E+\frac{|c|^2}{3}\right).
+$$
+The bound includes $u=1$ with $c=0$.
+
+*Proof.* Write $v=(1+s)^{-1}$, which has density $2(1-v)$ on $[0,1]$ under $\nu$. Set $\phi_u(s)=1-\frac{2}{3}(u+s)^{-1}$ and $\ell_u=-3\int \phi_u(s)/(u+s)\,d\nu(s)$. Then the linear functional given by integration against $\phi_u$ and the scalar coefficient $\ell_u/3$ cancels the coefficient $c$:
+$$
+\int \phi_u\left(D_C+\frac{c}{u+s}\right)d\nu+\frac{\ell_u c}3
+=D_C\int\phi_u d\nu .
+$$
+Cauchy–Schwarz controls its squared modulus by $(\mathcal E+|c|^2/3)(\int\phi_u^2/w_r\,d\nu+\ell_u^2/3)$. At $u=1$, $\int\phi_1\,d\nu=7/9$ and $\ell_1=-2/3$. The moments of $v$ give
+$$
+\int \phi_1^2\,d\nu=17/27,\qquad
+\int(1-v)\phi_1^2\,d\nu=64/135,qquad
+\int\phi_1^2/w_r\,d\nu+\ell_1^2/3=(41+64r)/135.
+$$
+Since $73+32r^2-(41+64r)=32(r-1)^2$, division gives the claimed factor. The bounded functions of $s$ in these integrals converge uniformly for $u$ near one, and $1/w_r=1+(r-1)(1-v)$ is uniformly bounded on the specified compact ranges. Thus the bound holds uniformly with the stated error. $\square$
+
