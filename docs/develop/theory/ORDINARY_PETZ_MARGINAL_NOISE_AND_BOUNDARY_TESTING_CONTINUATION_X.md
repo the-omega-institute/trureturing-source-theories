@@ -2916,10 +2916,19 @@ $\sqrt{\binom n r}z^r p_{\sqrt n t}(\sqrt n z)$.
 Use zero on the complement and identity on multiplicities.
 The degree is $O(n t^2)$ and the finite-spin comparison
 therefore costs $e^{O(N t^4)}=e^{O(1)}$.
-The Gaussian convergence above implies that the resulting
-map converges to $\Pi$ in operator norm, uniformly
-on the retained spins. Dividing by one plus its distance
-from $\Pi$ gives a contraction $W$ with
+Let $W_0$ be this map before normalization. The coherent
+polynomial of the difference $W_0 e_r-e_r$, in the
+scaled variable, is exactly
+$\sqrt{\binom n r}\,n^{-r/2}z^r(p_T(z)-1)$.
+Apply the coefficient bound to this difference itself.
+Its squared norm is at most
+$e^{C J^2/n}\binom n r n^{-r}\|z^r(p_T-1)\|_{\rm G}^2$,
+where $\|\cdot\|_{\rm G}$ is the Gaussian norm.
+The first factor stays bounded and the last factor
+tends to zero uniformly because the smallest retained
+$T$ tends to infinity. With $K_0+1$ columns on each
+spin, this gives $\|W_0-\Pi\|=o(1)$. Dividing by
+$1+\|W_0-\Pi\|$ gives the contraction $W$ with
 $\|W-\Pi\|=o(1)$.
 
 The actual spin blocks of the alternative and the circle
