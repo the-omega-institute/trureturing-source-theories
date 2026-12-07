@@ -1034,3 +1034,56 @@ The larger eigenvalue is $x/2$, with eigenvector $\mathbf 1$. The retained diago
 For attainment, start with the scalar environment $\tau=1$ and allow the preconstraint tangent of Theorem 837.2. Choose $v,u$ real in the retained eigenbasis, and let $R$ be a real symmetric orthogonal matrix taking $P v/\|P v\|$ to $u$. Such a matrix is a reflection across a line or the identity. Its two off-diagonal entries coincide, so it uses only the eigendirection with eigenvalue $x/2$ above. The retained diagonal and off-diagonal dual then attain $\operatorname{Tr}(P R^2)/2=1/2$. Also $\langle u|R P|v\rangle=\|P v\|$, which attains the coherent cost $\gamma$. The realization by two opposite, equal-weight flags in Theorem 837.2 transfers this same test and cost to a physical tangent with environment $I_2/2$. The upper bound forces equality in the limiting score. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 840. The sharp separated-angle coefficient at bounded environment condition number and small source population
+
+**Lemma 840.1 (Arithmetic comparison in a bounded spectral-ratio interval).** Fix a finite $R\ge1$ and put
+$$
+h=\tfrac12\log R,\qquad C=\cosh h,\qquad r=\tanh(h/2),\qquad
+J_R=2C+8C^2(1+r)^2.
+$$
+If $a=p_0\in(0,1/2)$, $b=1-a$ and $L(a,b)\le 1/J_R$, then for $R^{-1}\le x/y\le R$ the exact two-entry form $S$ of §838 satisfies
+$$
+S\le\operatorname{diag}((ax+by)/2,(bx+ay)/2).
+$$
+The explicit population condition $a\le (1+\exp J_R)^{-1}$ suffices.
+
+*Proof.* Normalize $xy=1$ and write $x=e^z$, $y=e^{-z}$. Interchanging the two indices allows $0\le z\le h$. Use $l=\sinh z/z$ with its continuous value at zero, $c=\cosh z$, $u=\tanh(z/2)$, $\delta=a-b$, $\alpha=\delta u$, $s_0=m_1+m_2$, $s_1=m_1-m_2$, and $\Lambda=L(a,b)$. In the orthonormal sum and difference basis the exact form and its arithmetic upper candidate have matrices
+$$
+\begin{pmatrix}l/2&l\alpha/2\\ l\alpha/2&\beta\end{pmatrix},
+\qquad
+\begin{pmatrix}c/2&\delta\sinh z/2\\ \delta\sinh z/2&c/2\end{pmatrix},
+\qquad
+\beta=\frac{s_0}{2}+\frac{(s_1-l\alpha)^2}{2(l-s_0)} .
+$$
+This follows from $A_1+A_2=1$ and $A_1-A_2=\alpha$. Integrating the weighted arithmetic–geometric mean bound for the two summands in $m_1+m_2$ gives $s_0\le(x+y)\Lambda\le2C\Lambda$. Direct expansion gives
+$$
+\beta-\tfrac12 l\alpha^2
+=\frac{l[m_1(1-\alpha)^2+m_2(1+\alpha)^2]-4 m_1m_2}{2(l-s_0)} .
+$$
+Using $l\ge1$ and $|\alpha|\le r$ gives
+$$
+\beta\le\tfrac12 l\alpha^2+\varepsilon,
+\qquad
+\varepsilon=\frac{C\Lambda(1+r)^2}{1-2C\Lambda}.
+$$
+The denominator is strictly positive under the hypothesis. For $z>0$ the first diagonal entry of the arithmetic matrix minus the exact one is $(c-l)/2>0$. Its Schur complement is bounded below by
+$$
+F(z)-\varepsilon,\qquad
+F(z)=\frac{1-2\tanh(z/2)/z}{2(\cosh z-\sinh z/z)} .
+$$
+Indeed the Schur complement is at least
+$c/2-l\delta^2 u^2/2-\delta^2(\sinh z-lu)^2/[2(c-l)]-\varepsilon$.
+Replacing $\delta^2$ by one decreases this expression. Its resulting value follows from the rank-one determinant with vector $(\sqrt y,\sqrt x)^\intercal/(\sqrt x+\sqrt y)$ and diagonal arithmetic weights $(y/2,x/2)$, or from $\sinh z\,u=c-1$.
+
+For $z>0$, $F(z)\ge1/(8\cosh z)\ge1/(8C)$. The first inequality is equivalent to $3z+\tanh z\ge8\tanh(z/2)$. With $u=\tanh(z/2)$, use $z=2\operatorname{artanh}u\ge2u+2u^3/3$ and $\tanh z=2u/(1+u^2)$. The definition of $J_R$ and $\Lambda\le1/J_R$ give $\varepsilon\le1/(8C)$, which proves the Schur complement nonnegative. At $z=0$ the exact matrix has eigenvalues $1/2,\Lambda$, while the arithmetic matrix is $I/2$. Finally $\Lambda=(b-a)/\log(b/a)\le 1/\log(b/a)$ proves the population condition. $\square$
+
+**Theorem 840.2 (Sharp finite-environment tangent coefficient in this regime).** Keep the fixed retained data of §837, ordered so that $p_0=\lambda_{\min}(P)$. Under $L(p_0,1-p_0)\le 1/J_R$ and $\lambda_{\max}(\tau)/\lambda_{\min}(\tau)\le R$, every positive-loss tangent of Theorem 837.1 has limiting score at most
+$$
+2+4\gamma\le 6-4p_0,\qquad \gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1).
+$$
+The first coefficient is sharp for every such retained pair and every $R\ge1$. No commutation condition is imposed on the tangent matrices.
+
+*Proof.* Choose phases with $(Q_1)_{01}/\eta=1$ and apply Lemma 840.1 to each ordered environment pair in the dual of §837. The retained diagonal parts obey $M_{ii}=p_i L(x,y)\le p_i(x+y)/2$, so the resulting bound on the source and contrast portion is $\operatorname{Tr}((P\otimes\tau)W^2)/2\le1/2$ after summing the ordered pairs with $W=W^*$. The coherence cost is at most $\gamma$ by the same operator norm bound as in Theorem 839.1. Also $\gamma\le\max_i p_i=1-p_0$. Theorem 839.1 attains $2+4\gamma$ with a binary tracial environment, which has condition number one. $\square$
+
+## 追加锚（本行以下为增补区）
