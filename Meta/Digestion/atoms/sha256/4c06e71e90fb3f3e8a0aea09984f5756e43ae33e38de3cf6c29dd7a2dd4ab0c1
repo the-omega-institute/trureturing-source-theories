@@ -1,0 +1,8 @@
+**Lemma 878.1 (Uniform change of intensity for Poisson experiments).** If $r_n\to1$ with $r_n>0$, the two experiments $\operatorname{Pois}(\mu)$ and $\operatorname{Pois}(r_n\mu)$ on $\mu\ge0$ have both randomization deficiencies tending to zero, uniformly in the intensity.
+
+*Proof.* For $0<r\le1$, independent thinning of each count with retention probability $r$ gives the exact channel from mean $\mu$ to $r\mu$. For $r\ge1$, from an observed $K$ append a conditionally independent Poisson count of mean $(r-1)K$ and output their sum. The ideal extra count has constant mean $(r-1)\mu$ and is independent of $K$. The total variation distance between the two outputs is bounded by the average conditional total variation distance of the added counts. For two Poisson means $a,b$ the affinity is $\exp(-(\sqrt a-\sqrt b)^2/2)$ by summing the series for the two laws. Cauchy–Schwarz gives their total variation distance at most $|\sqrt a-\sqrt b|$. Thus the average conditional error is at most
+$$
+\sqrt{r-1}\ \mathbb E|\sqrt K-\sqrt\mu|\le\sqrt{r-1}.
+$$
+For $\mu>0$ use $(\sqrt K-\sqrt\mu)^2\le(K-\mu)^2/\mu$, and $\mu=0$ gives equality of the outputs. Apply these two channels also to the reverse ratio $r_n^{-1}$. $\square$
+
