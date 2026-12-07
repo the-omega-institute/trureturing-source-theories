@@ -1,0 +1,38 @@
+**Theorem 79.2 (Separated-carrier Borel transfer).** In each hypothesis let the prior be supported in a union $\mathcal C_i$ of at most $J$ closed short chart arcs. Distinct carriers within either class have physical Frobenius distance at least $\gamma>0$. Every coordinate half-width is at most $d$, and every physical diameter is at most $D$. For an integer $n\ge1$ put
+$$
+\begin{aligned}
+ m&=Jn, & H&=B+m\log(T+1), & \theta&=2\mathrm e Q_Td, & \Delta&=16\theta^n,\\
+ e_{\rm car}&=\min_{\mathcal C_0\times\mathcal C_1}e, &
+ \mathcal P_T&=\exp[-e_{\rm car}T+C_h(H+TD^2)].
+\end{aligned}
+\tag{79.4}
+$$
+Assume $\theta\le1/2$, $\Delta\le1$, and the true-supply conditions
+$$
+\max_b\ell_b\ge3(m-1)+2,\qquad (T-B)\gamma^2\ge K_h(H+TD^2). \tag{79.5}
+$$
+The second condition is vacuous if neither class has two carriers. Otherwise $\gamma$ is a common lower bound over classes having two carriers. The constants depend only on $h$ and the fixed atlas. Then, for every $q>0$,
+$$
+F(q)\le\frac{q^2}{2}\mathcal P_T+16\Delta+16\Delta^2/q^2. \tag{79.6}
+$$
+There is a real physical binary POVM, independent of the within-carrier distributions, whose errors on every state of the respective carrier unions satisfy
+$$
+\epsilon_0\le\Delta,\qquad \epsilon_1\le\Lambda_n\mathcal P_T+\Delta,\qquad
+\Lambda_1=1,\quad \Lambda_n\le(2\mathrm e)^{n-1}\ (n\ge2). \tag{79.7}
+$$
+In particular $K\le\Lambda_n\mathcal P_T+2\Delta$ and the test's equal-prior error is at most $(\Lambda_n\mathcal P_T+2\Delta)/2$.
+
+**Proof.** Apply positive quadrature (79.2) separately to the independent priors and restore all original masses. Degenerate arcs use one node. Merge repeated physical nodes. The two positive trace-one approximants $A',C'$ have at most $m$ atoms per class and trace errors at most $\Delta$. The shortest arcs containing their node clusters lie in the stated carriers, so their diameters and separation satisfy (79.5). Theorem 77.1 gives $F_{A',C'}(q)\le q^2\mathcal P_T/4$. Lemma 78.1 proves (79.6) for the original spectra.
+
+For the uniform POVM, take $n$ equally spaced coordinate nodes including both endpoints of every nondegenerate carrier when $n\ge2$. For $n=1$ take its midpoint. For a singleton take its unique node. On a carrier of coordinate half-width $d_c>0$, let $L_j$ be the Lagrange basis and $I_n\rho=\sum_jL_j\rho(x_j)$. Exact denominators and the bound $|x-x_j|\le2d_c$ give
+$$
+\sum_{j=0}^{n-1}|L_j(x)|\le\frac{(n-1)^{n-1}2^{n-1}}{(n-1)!}\le(2\mathrm e)^{n-1}. \tag{79.8}
+$$
+Indeed the $j$th denominator has absolute value $j!(n-1-j)!(2d_c/(n-1))^{n-1}$, and summing their reciprocals uses $\sum_j\binom{n-1}{j}=2^{n-1}$. The factorial bound $k!\ge(k/\mathrm e)^k$ proves the second inequality. The $n=1$ operator has norm one. Subtract $P_{n-1}$ from (79.1) before interpolating. On every carrier,
+$$
+\|\rho-I_n\rho\|_1\le8(1+\Lambda_n)(Q_Td)^n\le\Delta. \tag{79.9}
+$$
+Form auxiliary equal-positive-weight mixtures on these interpolation nodes. In each original sector let $\Pi_{0,z}^{\rm node}$ be the null mixture's range projection and put $P_0=\bigoplus_z\Pi_{0,z}^{\rm node}$, extended by zero on unused physical words. Use $\{P_0,I-P_0\}$ with $P_0$ deciding null. This is a real projection on the actual supplied edges. Theorem 77.1 gives zero error on every null node and error at most $\mathcal P_T$ on every alternative node. The null interpolant therefore has zero error expectation. The alternative interpolant has error expectation at most $\sum_j|L_j(x)|\mathcal P_T$. Equation (79.9) proves (79.7). Signed interpolation coefficients only estimate these expectations. The spectral approximation used the positive probabilities in (79.2).
+
+Proposition 14.1 gives $K\le\operatorname{Tr}C P_0+\operatorname{Tr}A(I-P_0)$, proving the remaining claims. All windows used in Theorem 77.1 lie in one actual supplied block. Coordinate cuts introduce no additional stationary preparations. $\square$
+

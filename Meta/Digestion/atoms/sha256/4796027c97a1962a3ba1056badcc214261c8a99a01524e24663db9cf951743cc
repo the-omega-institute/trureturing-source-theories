@@ -1,0 +1,23 @@
+**Lemma 79.1 (Analytic density approximation and positive quadrature).** In the finite inner atlas of §74, there is $Q_T=C_h(T+1)\ge1$ such that every carrier $I=\{|x-x_c|\le d\}$ with $Q_Td\le1/2$ admits a matrix polynomial $P_{n-1}$ of degree at most $n-1$ satisfying, for every integer $n\ge1$,
+$$
+\sup_I\|\rho(x)-P_{n-1}(x)\|_1\le8(Q_Td)^n. \tag{79.1}
+$$
+For any Borel probability measure $\nu$ on that carrier there are at most $n$ genuine physical nodes $x_j$ in its compact support and weights $w_j\ge0$, $\sum_jw_j=1$, such that
+$$
+\int x^k\,d\nu=\sum_jw_jx_j^k\quad(0\le k<n),\qquad
+\left\|\int\rho\,d\nu-\sum_jw_j\rho(x_j)\right\|_1\le16(Q_Td)^n. \tag{79.2}
+$$
+The same assertion applies to a conditional measure on a half-open chart cell using its support in the closed carrier. For finitely many carriers the total error stays at this bound after restoring their original masses.
+
+**Proof.** Use the positive real square-root branches at $x_c$ to extend each path vector holomorphically and put $\rho(\zeta)=\bigoplus_zv_z(\zeta)v_z(\zeta)^{\mathsf T}$. The transpose makes this extension holomorphic. The log-entry estimate (74.5), on $|\zeta-x_c|\le R_T=c_h/(T+1)$, gives
+$$
+|v_{z,\omega}(\zeta)|\le e^{C_hT|\zeta-x_c|/2}v_{z,\omega}(x_c).
+$$
+Illegal coordinates vanish identically. Choose $c_h$ small enough that $e^{C_hTR_T}\le2$. Since $\|ww^{\mathsf T}\|_1=\|w\|^2$ even for complex $w$,
+$$
+\|\rho(\zeta)\|_1\le\sum_z\|v_z(\zeta)\|^2\le2\sum_z\|v_z(x_c)\|^2=2. \tag{79.3}
+$$
+The last equality is full trace-one stationarity with all factors $3^{-B}$. Banach-valued Cauchy estimates bound the $k$th Taylor coefficient by $2R_T^{-k}$. With $Q_T=R_T^{-1}$, enlarging it to be at least one, the Taylor tail is at most $2(Q_Td)^n/(1-Q_Td)\le8(Q_Td)^n$. This proves (79.1) uniformly in every true supply and both orientations.
+
+For $n\ge2$, the expectation of the compact curve $(x,\ldots,x^{n-1})$ lies in its convex hull in $\mathbb R^{n-1}$. Carathéodory's theorem gives at most $n$ points and positive probability weights. For $n=1$, choose any support point. Polynomial moments cancel in (79.1), leaving two tails and proving (79.2). A cell's closed support consists of genuine physical points in the carrier. Applying this construction conditionally and summing the errors against the original carrier masses proves the last assertion. Zero-mass cells are omitted. $\square$
+

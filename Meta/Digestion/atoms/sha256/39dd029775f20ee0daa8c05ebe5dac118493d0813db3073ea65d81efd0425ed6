@@ -1,0 +1,41 @@
+**Lemma 78.1 (Sylvester resolvent stability).** Let $A,C,A',C'$ be positive trace-one operators on the same finite-dimensional Hilbert space, with $\|A-A'\|_1,\|C-C'\|_1\le\Delta$. For positive eigenpairs $(\lambda_i,a_i)$ of $A$ and $(\mu_j,b_j)$ of $C$, define
+$$
+F_{A,C}(q)=\sum_{i,j}\frac{q^2\lambda_i\mu_j|\langle a_i,b_j\rangle|^2}{(\lambda_i+\mu_j+q)^2},\qquad
+K_{A,C}=\sum_{i,j}\frac{\lambda_i\mu_j|\langle a_i,b_j\rangle|^2}{\lambda_i+\mu_j}.
+$$
+Then, for every $q>0$,
+$$
+F_{A,C}(q)\le2F_{A',C'}(q)+16\Delta+16\Delta^2/q^2. \tag{78.1}
+$$
+**Proof.** On Hilbert–Schmidt space let $\mathcal L(X)=AX+XC$ and $c=A^{1/2}C^{1/2}$. The orthonormal matrix basis $|a_i\rangle\langle b_j|$ diagonalizes $\mathcal L$, and its coefficient in $c$ is $\sqrt{\lambda_i\mu_j}\langle a_i,b_j\rangle$. Including zero eigenvalues gives the exact identity
+$$
+F_{A,C}(q)=\|q(\mathcal L+qI)^{-1}c\|_2^2. \tag{78.2}
+$$
+For positive $H,J$, put $X=\sqrt H$, $Y=\sqrt J$, $D=X-Y$ and $S=\operatorname{sign}D$. Cyclicity gives $\operatorname{Tr}S(H-J)=\operatorname{Tr}|D|(X+Y)$. In an eigenbasis of $D$, positivity implies $\langle w,(X+Y)w\rangle\ge|\langle w,Dw\rangle|$. Hence $\|\sqrt H-\sqrt J\|_2^2\le\|H-J\|_1$ by trace-norm duality. Consequently $\|c-c'\|_2\le2\sqrt\Delta$, $\|c'\|_2\le1$ and $\|\mathcal L-\mathcal L'\|_{2\to2}\le2\Delta$. Positivity gives $\|(\mathcal L+qI)^{-1}\|\le q^{-1}$. The resolvent identity yields
+$$
+\|q(\mathcal L+qI)^{-1}c-q(\mathcal L'+qI)^{-1}c'\|_2\le2\sqrt\Delta+2\Delta/q.
+$$
+Apply $\|u+v\|^2\le2\|u\|^2+2\|v\|^2$ and $2(2\sqrt\Delta+2\Delta/q)^2\le16\Delta+16\Delta^2/q^2$. This proves (78.1), including singular operators. $\square$
+
+Throughout §§79–82 fix $h\in(0,1]$ and the physical families
+$$
+M(W,\delta)=P+rQ+r(uv^{\mathsf T}+\delta vu^{\mathsf T}),\qquad
+P=\mathbf1\mathbf1^{\mathsf T}/3,\quad Q=I-P,\quad r=1/75,\quad \delta\in\{0,h\},
+$$
+where $W=(u,v)$ ranges over the ordered orthonormal frames of $\mathbf1^\perp$. Both complete orientation circles are allowed. At $h=1$, first push the alternative prior to its single physical circle, merging the two labels before computing supports or masses. Physical angle coordinates are half-open and represent each circle once. Short arcs crossing a seam use real lifts. A finite Borel chart partition assigns overlaps and endpoints to the first chart. Closed carriers and their analytic neighborhoods serve as proof domains.
+
+A true supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ has positive integer lengths and $T=\sum_b\ell_b$. Each block is independently stationary, one frame is shared across all blocks within each hypothesis, and the two frame priors are independent. In an endpoint sector $z=((i_b,j_b))_b$, let $v_{M,z}$ have legal-path coordinates $3^{-B/2}\prod_{k=1}^T\sqrt{M_{x_kx_{k-1}}}$. Then
+$$
+\rho_M=\bigoplus_zv_{M,z}v_{M,z}^{\mathsf T},\qquad
+\|v_{M,z}\|^2=3^{-B}\prod_b(M^{\ell_b})_{i_bj_b},\qquad
+\langle v_{M,z},v_{N,z}\rangle=3^{-B}\prod_b(G(M,N)^{\ell_b})_{i_bj_b}, \tag{78.3}
+$$
+where $G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}$. Set
+$$
+e(M,N)=-2\log\rho(G(M,N)),\qquad E=\min_{\mathcal M_0\times\mathcal M_h}e(M,N)>0,\qquad
+0\le e(M,N)\le\bar e=-2\log a,\quad a=24/25,\quad b=79/75.
+$$
+The entry band is $[a/3,b/3]$. Write $A=\int\rho_M\,d\pi_0$ and $C=\int\rho_N\,d\pi_1$. Both have trace one. Henceforth $F=F_{A,C}$ and $K=K_{A,C}$ use exactly their original positive sector eigenvalues, including the stationary masses, with one common $q$. Since the operators are block diagonal, (78.2) equals the sector sum in (45.2). Every spectral perturbation below concerns these operators.
+
+The source for (45.1)–(45.2), Proposition 14.1 and Theorems 74.1 and 77.1 is the common pin [`896bdaec2d1514994bb59e5960af9338197662e9`](https://github.com/the-omega-institute/trureturing-source-theories/tree/896bdaec2d1514994bb59e5960af9338197662e9), in [STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS](https://github.com/the-omega-institute/trureturing-source-theories/blob/896bdaec2d1514994bb59e5960af9338197662e9/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md) and [CONTINUATION_I](https://github.com/the-omega-institute/trureturing-source-theories/blob/896bdaec2d1514994bb59e5960af9338197662e9/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md).
+

@@ -1404,3 +1404,240 @@ Apply (74.19) to the original eigenvalues and the same physical support effect t
 
 
 ## 追加锚（本行以下为增补区）
+
+## 78. Trace-norm stability of the original spectral floor
+
+**Lemma 78.1 (Sylvester resolvent stability).** Let $A,C,A',C'$ be positive trace-one operators on the same finite-dimensional Hilbert space, with $\|A-A'\|_1,\|C-C'\|_1\le\Delta$. For positive eigenpairs $(\lambda_i,a_i)$ of $A$ and $(\mu_j,b_j)$ of $C$, define
+$$
+F_{A,C}(q)=\sum_{i,j}\frac{q^2\lambda_i\mu_j|\langle a_i,b_j\rangle|^2}{(\lambda_i+\mu_j+q)^2},\qquad
+K_{A,C}=\sum_{i,j}\frac{\lambda_i\mu_j|\langle a_i,b_j\rangle|^2}{\lambda_i+\mu_j}.
+$$
+Then, for every $q>0$,
+$$
+F_{A,C}(q)\le2F_{A',C'}(q)+16\Delta+16\Delta^2/q^2. \tag{78.1}
+$$
+**Proof.** On Hilbert–Schmidt space let $\mathcal L(X)=AX+XC$ and $c=A^{1/2}C^{1/2}$. The orthonormal matrix basis $|a_i\rangle\langle b_j|$ diagonalizes $\mathcal L$, and its coefficient in $c$ is $\sqrt{\lambda_i\mu_j}\langle a_i,b_j\rangle$. Including zero eigenvalues gives the exact identity
+$$
+F_{A,C}(q)=\|q(\mathcal L+qI)^{-1}c\|_2^2. \tag{78.2}
+$$
+For positive $H,J$, put $X=\sqrt H$, $Y=\sqrt J$, $D=X-Y$ and $S=\operatorname{sign}D$. Cyclicity gives $\operatorname{Tr}S(H-J)=\operatorname{Tr}|D|(X+Y)$. In an eigenbasis of $D$, positivity implies $\langle w,(X+Y)w\rangle\ge|\langle w,Dw\rangle|$. Hence $\|\sqrt H-\sqrt J\|_2^2\le\|H-J\|_1$ by trace-norm duality. Consequently $\|c-c'\|_2\le2\sqrt\Delta$, $\|c'\|_2\le1$ and $\|\mathcal L-\mathcal L'\|_{2\to2}\le2\Delta$. Positivity gives $\|(\mathcal L+qI)^{-1}\|\le q^{-1}$. The resolvent identity yields
+$$
+\|q(\mathcal L+qI)^{-1}c-q(\mathcal L'+qI)^{-1}c'\|_2\le2\sqrt\Delta+2\Delta/q.
+$$
+Apply $\|u+v\|^2\le2\|u\|^2+2\|v\|^2$ and $2(2\sqrt\Delta+2\Delta/q)^2\le16\Delta+16\Delta^2/q^2$. This proves (78.1), including singular operators. $\square$
+
+Throughout §§79–82 fix $h\in(0,1]$ and the physical families
+$$
+M(W,\delta)=P+rQ+r(uv^{\mathsf T}+\delta vu^{\mathsf T}),\qquad
+P=\mathbf1\mathbf1^{\mathsf T}/3,\quad Q=I-P,\quad r=1/75,\quad \delta\in\{0,h\},
+$$
+where $W=(u,v)$ ranges over the ordered orthonormal frames of $\mathbf1^\perp$. Both complete orientation circles are allowed. At $h=1$, first push the alternative prior to its single physical circle, merging the two labels before computing supports or masses. Physical angle coordinates are half-open and represent each circle once. Short arcs crossing a seam use real lifts. A finite Borel chart partition assigns overlaps and endpoints to the first chart. Closed carriers and their analytic neighborhoods serve as proof domains.
+
+A true supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ has positive integer lengths and $T=\sum_b\ell_b$. Each block is independently stationary, one frame is shared across all blocks within each hypothesis, and the two frame priors are independent. In an endpoint sector $z=((i_b,j_b))_b$, let $v_{M,z}$ have legal-path coordinates $3^{-B/2}\prod_{k=1}^T\sqrt{M_{x_kx_{k-1}}}$. Then
+$$
+\rho_M=\bigoplus_zv_{M,z}v_{M,z}^{\mathsf T},\qquad
+\|v_{M,z}\|^2=3^{-B}\prod_b(M^{\ell_b})_{i_bj_b},\qquad
+\langle v_{M,z},v_{N,z}\rangle=3^{-B}\prod_b(G(M,N)^{\ell_b})_{i_bj_b}, \tag{78.3}
+$$
+where $G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}$. Set
+$$
+e(M,N)=-2\log\rho(G(M,N)),\qquad E=\min_{\mathcal M_0\times\mathcal M_h}e(M,N)>0,\qquad
+0\le e(M,N)\le\bar e=-2\log a,\quad a=24/25,\quad b=79/75.
+$$
+The entry band is $[a/3,b/3]$. Write $A=\int\rho_M\,d\pi_0$ and $C=\int\rho_N\,d\pi_1$. Both have trace one. Henceforth $F=F_{A,C}$ and $K=K_{A,C}$ use exactly their original positive sector eigenvalues, including the stationary masses, with one common $q$. Since the operators are block diagonal, (78.2) equals the sector sum in (45.2). Every spectral perturbation below concerns these operators.
+
+The source for (45.1)–(45.2), Proposition 14.1 and Theorems 74.1 and 77.1 is the common pin [`896bdaec2d1514994bb59e5960af9338197662e9`](https://github.com/the-omega-institute/trureturing-source-theories/tree/896bdaec2d1514994bb59e5960af9338197662e9), in [STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS](https://github.com/the-omega-institute/trureturing-source-theories/blob/896bdaec2d1514994bb59e5960af9338197662e9/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md) and [CONTINUATION_I](https://github.com/the-omega-institute/trureturing-source-theories/blob/896bdaec2d1514994bb59e5960af9338197662e9/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md).
+
+## 79. Positive moment transfer and a uniform physical projection
+
+**Lemma 79.1 (Analytic density approximation and positive quadrature).** In the finite inner atlas of §74, there is $Q_T=C_h(T+1)\ge1$ such that every carrier $I=\{|x-x_c|\le d\}$ with $Q_Td\le1/2$ admits a matrix polynomial $P_{n-1}$ of degree at most $n-1$ satisfying, for every integer $n\ge1$,
+$$
+\sup_I\|\rho(x)-P_{n-1}(x)\|_1\le8(Q_Td)^n. \tag{79.1}
+$$
+For any Borel probability measure $\nu$ on that carrier there are at most $n$ genuine physical nodes $x_j$ in its compact support and weights $w_j\ge0$, $\sum_jw_j=1$, such that
+$$
+\int x^k\,d\nu=\sum_jw_jx_j^k\quad(0\le k<n),\qquad
+\left\|\int\rho\,d\nu-\sum_jw_j\rho(x_j)\right\|_1\le16(Q_Td)^n. \tag{79.2}
+$$
+The same assertion applies to a conditional measure on a half-open chart cell using its support in the closed carrier. For finitely many carriers the total error stays at this bound after restoring their original masses.
+
+**Proof.** Use the positive real square-root branches at $x_c$ to extend each path vector holomorphically and put $\rho(\zeta)=\bigoplus_zv_z(\zeta)v_z(\zeta)^{\mathsf T}$. The transpose makes this extension holomorphic. The log-entry estimate (74.5), on $|\zeta-x_c|\le R_T=c_h/(T+1)$, gives
+$$
+|v_{z,\omega}(\zeta)|\le e^{C_hT|\zeta-x_c|/2}v_{z,\omega}(x_c).
+$$
+Illegal coordinates vanish identically. Choose $c_h$ small enough that $e^{C_hTR_T}\le2$. Since $\|ww^{\mathsf T}\|_1=\|w\|^2$ even for complex $w$,
+$$
+\|\rho(\zeta)\|_1\le\sum_z\|v_z(\zeta)\|^2\le2\sum_z\|v_z(x_c)\|^2=2. \tag{79.3}
+$$
+The last equality is full trace-one stationarity with all factors $3^{-B}$. Banach-valued Cauchy estimates bound the $k$th Taylor coefficient by $2R_T^{-k}$. With $Q_T=R_T^{-1}$, enlarging it to be at least one, the Taylor tail is at most $2(Q_Td)^n/(1-Q_Td)\le8(Q_Td)^n$. This proves (79.1) uniformly in every true supply and both orientations.
+
+For $n\ge2$, the expectation of the compact curve $(x,\ldots,x^{n-1})$ lies in its convex hull in $\mathbb R^{n-1}$. Carathéodory's theorem gives at most $n$ points and positive probability weights. For $n=1$, choose any support point. Polynomial moments cancel in (79.1), leaving two tails and proving (79.2). A cell's closed support consists of genuine physical points in the carrier. Applying this construction conditionally and summing the errors against the original carrier masses proves the last assertion. Zero-mass cells are omitted. $\square$
+
+**Theorem 79.2 (Separated-carrier Borel transfer).** In each hypothesis let the prior be supported in a union $\mathcal C_i$ of at most $J$ closed short chart arcs. Distinct carriers within either class have physical Frobenius distance at least $\gamma>0$. Every coordinate half-width is at most $d$, and every physical diameter is at most $D$. For an integer $n\ge1$ put
+$$
+\begin{aligned}
+ m&=Jn, & H&=B+m\log(T+1), & \theta&=2\mathrm e Q_Td, & \Delta&=16\theta^n,\\
+ e_{\rm car}&=\min_{\mathcal C_0\times\mathcal C_1}e, &
+ \mathcal P_T&=\exp[-e_{\rm car}T+C_h(H+TD^2)].
+\end{aligned}
+\tag{79.4}
+$$
+Assume $\theta\le1/2$, $\Delta\le1$, and the true-supply conditions
+$$
+\max_b\ell_b\ge3(m-1)+2,\qquad (T-B)\gamma^2\ge K_h(H+TD^2). \tag{79.5}
+$$
+The second condition is vacuous if neither class has two carriers. Otherwise $\gamma$ is a common lower bound over classes having two carriers. The constants depend only on $h$ and the fixed atlas. Then, for every $q>0$,
+$$
+F(q)\le\frac{q^2}{2}\mathcal P_T+16\Delta+16\Delta^2/q^2. \tag{79.6}
+$$
+There is a real physical binary POVM, independent of the within-carrier distributions, whose errors on every state of the respective carrier unions satisfy
+$$
+\epsilon_0\le\Delta,\qquad \epsilon_1\le\Lambda_n\mathcal P_T+\Delta,\qquad
+\Lambda_1=1,\quad \Lambda_n\le(2\mathrm e)^{n-1}\ (n\ge2). \tag{79.7}
+$$
+In particular $K\le\Lambda_n\mathcal P_T+2\Delta$ and the test's equal-prior error is at most $(\Lambda_n\mathcal P_T+2\Delta)/2$.
+
+**Proof.** Apply positive quadrature (79.2) separately to the independent priors and restore all original masses. Degenerate arcs use one node. Merge repeated physical nodes. The two positive trace-one approximants $A',C'$ have at most $m$ atoms per class and trace errors at most $\Delta$. The shortest arcs containing their node clusters lie in the stated carriers, so their diameters and separation satisfy (79.5). Theorem 77.1 gives $F_{A',C'}(q)\le q^2\mathcal P_T/4$. Lemma 78.1 proves (79.6) for the original spectra.
+
+For the uniform POVM, take $n$ equally spaced coordinate nodes including both endpoints of every nondegenerate carrier when $n\ge2$. For $n=1$ take its midpoint. For a singleton take its unique node. On a carrier of coordinate half-width $d_c>0$, let $L_j$ be the Lagrange basis and $I_n\rho=\sum_jL_j\rho(x_j)$. Exact denominators and the bound $|x-x_j|\le2d_c$ give
+$$
+\sum_{j=0}^{n-1}|L_j(x)|\le\frac{(n-1)^{n-1}2^{n-1}}{(n-1)!}\le(2\mathrm e)^{n-1}. \tag{79.8}
+$$
+Indeed the $j$th denominator has absolute value $j!(n-1-j)!(2d_c/(n-1))^{n-1}$, and summing their reciprocals uses $\sum_j\binom{n-1}{j}=2^{n-1}$. The factorial bound $k!\ge(k/\mathrm e)^k$ proves the second inequality. The $n=1$ operator has norm one. Subtract $P_{n-1}$ from (79.1) before interpolating. On every carrier,
+$$
+\|\rho-I_n\rho\|_1\le8(1+\Lambda_n)(Q_Td)^n\le\Delta. \tag{79.9}
+$$
+Form auxiliary equal-positive-weight mixtures on these interpolation nodes. In each original sector let $\Pi_{0,z}^{\rm node}$ be the null mixture's range projection and put $P_0=\bigoplus_z\Pi_{0,z}^{\rm node}$, extended by zero on unused physical words. Use $\{P_0,I-P_0\}$ with $P_0$ deciding null. This is a real projection on the actual supplied edges. Theorem 77.1 gives zero error on every null node and error at most $\mathcal P_T$ on every alternative node. The null interpolant therefore has zero error expectation. The alternative interpolant has error expectation at most $\sum_j|L_j(x)|\mathcal P_T$. Equation (79.9) proves (79.7). Signed interpolation coefficients only estimate these expectations. The spectral approximation used the positive probabilities in (79.2).
+
+Proposition 14.1 gives $K\le\operatorname{Tr}C P_0+\operatorname{Tr}A(I-P_0)$, proving the remaining claims. All windows used in Theorem 77.1 lie in one actual supplied block. Coordinate cuts introduce no additional stationary preparations. $\square$
+
+## 80. Sharp exponents for arbitrary measures on shrinking arcs
+
+**Theorem 80.1 (Shrinking-carrier exponents).** Fix $0<\alpha<1$, a finite $J$ and $\gamma_0>0$. For each $T$, let $K_{i,T}=\operatorname{supp}\pi_{i,T}$ lie in at most $J$ chart carriers per class, each meeting its support, with coordinate half-width at most $e^{-T^\alpha}$ and same-class separation at least $\gamma_0$. Allow arbitrary independent Borel probability measures within them. Suppose the true supplies satisfy
+$$
+B_T=o(T),\qquad \frac{\max_b\ell_{b,T}}{T^{1-\alpha}}\longrightarrow\infty,\qquad e_T=\min_{K_{0,T}\times K_{1,T}}e(M,N). \tag{80.1}
+$$
+For every fixed $S<\infty$, uniformly on $0\le s\le S$,
+$$
+F(e^{-sT})\le\exp[-(e_T+2s)T+o(T)],\qquad K\le\exp[-e_TT+o(T)]. \tag{80.2}
+$$
+A real POVM has both worst conditional errors at most $\exp[-e_TT+o(T)]$. If $R_{\rm supp}^*$ denotes the infimum over binary POVMs of the maximum of the two worst conditional errors on the specified supports, then
+$$
+\log R_{\rm supp}^*=-e_TT+o(T). \tag{80.3}
+$$
+Choose any support pair attaining $e_T$ and let $\eta_{0,T},\eta_{1,T}$ be the original prior masses of its two carriers. If
+$$
+-\log(\eta_{0,T}\eta_{1,T})=o(T), \tag{80.4}
+$$
+then the original-prior quantities satisfy
+$$
+\log F(e^{-sT})=-(e_T+2s)T+o(T),\qquad
+\log K=\log R_{\rm Bayes}^*=-e_TT+o(T). \tag{80.5}
+$$
+The floor equality is uniform on every fixed bounded $s$ interval. Conditions (80.2)–(80.3) require no mass hypothesis. Condition (80.4) is automatic for one carrier per class.
+
+**Proof.** Fix $S$ and choose $\kappa>\bar e+2S+1$. For large $T$ take
+$$
+n_T=\left\lceil\frac{\kappa T+\log16}{T^\alpha-\log(2\mathrm e Q_T)}\right\rceil\sim\kappa T^{1-\alpha}. \tag{80.6}
+$$
+The denominator is positive, $\Delta_T\le e^{-\kappa T}$, $m_T=Jn_T$, and $H_T=B_T+m_T\log(T+1)=o(T)$. The finite atlas is bi-Lipschitz on real inner charts, so $D_T\le C_hd_T$ and $TD_T^2=o(T)$. The long-block assumption in (80.1) and the fixed separation imply (79.5) eventually.
+
+The simple Perron root of the uniformly positive matrices makes $e(M,N)$ uniformly Lipschitz on the compact physical families. Since every carrier meets the actual support,
+$$
+0\le e_T-e_{{\rm car},T}\le C_hD_T=o(1),\qquad
+\mathcal P_T=\exp[-e_TT+o(T)],\qquad \log\Lambda_{n_T}=O(n_T)=o(T). \tag{80.7}
+$$
+In (79.6), the two perturbation errors have exponents $\kappa$ and $2\kappa-2s$, both exceeding $e_T+2s$ uniformly for $s\le S$. This proves the floor upper bound. Equation (79.7) and Proposition 14.1 prove the POVM and energy upper bounds. For the risk assertion the POVM can be chosen using any $\kappa>\bar e+1$, independently of $S$.
+
+For the lower bounds, (76.6) retains every true stationary factor and gives, with $\kappa_0=a^4/(9b^2)>0$,
+$$
+\sum_z|\langle v_{M,z},v_{N,z}\rangle|^2
+=\prod_b\frac19\sum_{i,j}(G(M,N)^{\ell_b})_{ij}^2
+\ge\kappa_0^{B_T}e^{-e(M,N)T}. \tag{80.8}
+$$
+All pairs in the two carriers from (80.4) have $e(M,N)\le e_T+C_hD_T$. Independence permits integration over their product, whence
+$$
+\operatorname{Tr}(AC)\ge\eta_{0,T}\eta_{1,T}\kappa_0^{B_T}e^{-(e_T+C_hD_T)T}
+=\exp[-e_TT-o(T)]. \tag{80.9}
+$$
+The original eigenvalues are at most one. Thus for $0<q\le1$, directly from their spectral sums and Proposition 14.1,
+$$
+F(q)\ge\frac{q^2}{9}\operatorname{Tr}(AC),\qquad
+K\ge\frac12\operatorname{Tr}(AC),\qquad R_{\rm Bayes}^*\ge K/2. \tag{80.10}
+$$
+Combine (80.9)–(80.10) with the upper bounds to obtain (80.5), uniformly in $s$. For any effect its worst conditional error on the supports is at least its equal-prior error on an attaining Dirac pair. Equations (80.8)–(80.10) bound that error below by $\kappa_0^{B_T}e^{-e_TT}/4$. Together with the uniform POVM this proves (80.3). $\square$
+
+One macroscopic true block and any other lengths with $B=o(T)$ satisfy (80.1). Also $B=O(T^\beta)$ with $\beta<\alpha$ implies its long-block condition through $\max_b\ell_b\ge T/B$. If the carriers approach a full-family minimizing pair, then $e_T=E+o(1)$. The resulting exponents are the full $E+2s$ and $E$, with (80.4) retained for the original-prior equalities.
+
+## 81. Fixed infinite supports with sufficiently small metric entropy
+
+**Theorem 81.1 (Fixed-support entropy transfer).** Let $K_0,K_1$ be compact physical sets and let $N_K(d)$ be their covering numbers by radius-$d$ Frobenius balls centered in $K$. Suppose, for some $0<\varepsilon\le1$,
+$$
+B_T\le C T^{1-\varepsilon},\qquad
+N_{K_0}(e^{-u})+N_{K_1}(e^{-u})=o(\log u)\quad(u\to\infty). \tag{81.1}
+$$
+For any fixed independent Borel priors with supports exactly $K_0,K_1$, put $e_K=\min_{K_0\times K_1}e$. Then
+$$
+\log F(e^{-sT})=-(e_K+2s)T+o(T),\qquad
+\log K=\log R_{\rm Bayes}^*=\log R_{\rm supp}^*=-e_KT+o(T). \tag{81.2}
+$$
+The first equality is uniform on every fixed bounded $s$ interval. A real physical POVM attains the uniform conditional upper rate $e_K$. No additional long-block assumption is required.
+
+**Proof.** First, for all physical $M,N$ and every true supply,
+$$
+\|\rho_M-\rho_N\|_1\le\sqrt{3T/a}\,\|M-N\|_F. \tag{81.3}
+$$
+To prove this, purify (78.3) as $\Psi_M=\sum_zv_{M,z}\otimes|z\rangle$, of norm one. Every column deficit of $G(M,N)$ is
+$$
+\frac12\sum_i(\sqrt{M_{ij}}-\sqrt{N_{ij}})^2\le\frac{3}{8a}\|M-N\|_F^2=:\eta.
+$$
+If $\eta<1$, positivity gives column sums of $G^\ell$ at least $(1-\eta)^\ell$. Summing (78.3) over endpoints, with one factor $1/3$ per true block, yields $\langle\Psi_M,\Psi_N\rangle\ge(1-\eta)^T$. Thus $1-|\langle\Psi_M,\Psi_N\rangle|^2\le2T\eta$. Partial-trace contractivity and the pure-state trace-distance formula give $\|\rho_M-\rho_N\|_1\le2\sqrt{2T\eta}$, which is (81.3). If its right side is at least two the assertion follows from trace one. Otherwise $\eta<1$, so the argument applies.
+
+Fix $0\le s\le S<\infty$, choose $\kappa>\bar e+2S+1$ and take the exponential cover accuracy
+$$
+d_T=\frac{e^{-\kappa T}}{\sqrt{3T/a}},\qquad
+m_T=\max_i N_{K_i}(d_T),\qquad L_T=A_h^{m_T}\bigl(B_T+m_T\log(T+1)\bigr). \tag{81.4}
+$$
+Since $\log(1/d_T)=\kappa T+O(\log T)$, (81.1) gives $m_T=o(\log T)$. Hence $A_h^{m_T}=T^{o(1)}$ and $L_T=o(T)$. Assign overlapping balls to the first center to form Borel cells and push each original prior to its cell center. Equation (81.3) bounds the trace errors of these positive approximants by $e^{-\kappa T}$.
+
+Theorem 74.1 applies eventually, since $L_T\le\delta_hT$. Every center lies in its actual $K_i$, so the minimum node-pair exponent is at least $e_K$. Equations (74.2)–(74.3) give the common upper factor
+$$
+\exp[-e_KT+C_h\{L_T+\sqrt{TL_T}\}]=\exp[-e_KT+o(T)]. \tag{81.5}
+$$
+Apply Lemma 78.1 to obtain the floor upper rate uniformly for $s\le S$. Separately form auxiliary uniform positive mixtures on all cover centers, including centers assigned zero original mass. Their null range effect from Theorem 74.1 has zero null-node error and alternative-node error at most (81.5). Every point of $K_i$ lies within $d_T$ of a center. Equation (81.3) therefore bounds both uniform conditional errors by (81.5) plus $e^{-\kappa T}$. Proposition 14.1 gives the energy upper rate and the same POVM gives both risk upper rates.
+
+For a matching original-prior lower bound, fix $\xi>0$ and an attaining pair $(M^*,N^*)$. Continuity supplies fixed relative neighborhoods $U_i\subset K_i$ on whose product $e(M,N)\le e_K+\xi$. Exact support gives fixed masses $\pi_i(U_i)>0$. Put $c_\xi=\pi_0(U_0)\pi_1(U_1)>0$. Equations (80.8)–(80.10) imply, for every $0\le s\le S$,
+$$
+F(e^{-sT})\ge\frac{c_\xi\kappa_0^{B_T}}9e^{-(e_K+\xi+2s)T},\quad
+K\ge\frac{c_\xi\kappa_0^{B_T}}2e^{-(e_K+\xi)T},\quad
+R_{\rm Bayes}^*\ge\frac{c_\xi\kappa_0^{B_T}}4e^{-(e_K+\xi)T}. \tag{81.6}
+$$
+First let $T\to\infty$, using $B_T=o(T)$, and then let $\xi\downarrow0$. These bounds are uniform in $s$ and prove the matching rates without a shrinking-neighborhood mass assumption. The attaining Dirac pair gives $R_{\rm supp}^*\ge\kappa_0^{B_T}e^{-e_KT}/4$. This completes (81.2). $\square$
+
+**Example 81.2 (Fixed non-atomic Cantor priors).** In a small chart interval of length $l_0$, retain at step $n$ the two endpoint subintervals of each preceding interval, each of length
+$$
+l_n=c\exp[-\exp(4^n)]\quad(n\ge1),\qquad 2l_1<l_0.
+$$
+Choose $c>0$ small. Then $2l_n<l_{n-1}$, and the nested intersection $K$ is an uncountable compact Cantor set. Binary cylinders have disjoint descendants of vanishing diameter. Assigning every level-$n$ cylinder mass $2^{-n}$ defines a full-support probability measure, and each singleton has mass at most $2^{-n}$ for every $n$, so the measure is non-atomic.
+
+If $l_n\le d<l_{n-1}$, one center in $K$ from each level-$n$ interval gives $N_K(d)\le2^n$. For $n\ge2$, $d<l_{n-1}$ implies $\log\log(1/d)\ge c_0 4^{n-1}$ for a fixed $c_0>0$ and all large $n$. Consequently
+$$
+N_K(d)=O\bigl(\sqrt{\log\log(1/d)}\bigr),\qquad N_K(e^{-u})=O(\sqrt{\log u})=o(\log u). \tag{81.7}
+$$
+The chart-to-physical Lipschitz constants preserve this order. Finite unions of these copies, on either or both physical orientations, satisfy (81.1). Choose initial intervals having a full-family minimizing pair as endpoints. Their Cantor sets retain those endpoints, so $e_K=E$. Theorem 81.1 then supplies fixed infinite non-atomic independent priors with exact $E+2s$ floor and $E$ energy and risk exponents at every fixed $h$, including $h=1$ after physical orientation merging.
+
+## 82. The exact range obstruction and its scope
+
+**Proposition 82.1 (Infinite support fills its analytic circle span).** Fix a finite true supply and one physical orientation circle. If a Borel probability prior on that circle has infinite support, then in every endpoint sector its mixture range equals the span of the physical path vectors from the entire circle.
+
+**Proof.** For the positive sector mixture $A_z=\int v_z(t)v_z(t)^{\mathsf T}\,d\pi(t)$,
+$$
+w\in\ker A_z\quad\Longleftrightarrow\quad\int|\langle w,v_z(t)\rangle|^2\,d\pi(t)=0.
+$$
+Continuity makes the scalar function vanish at every support point. Infinite compact support has an accumulation point on the physical circle. The positive-entry path amplitudes are real analytic. At a half-open coordinate seam lift a neighborhood across the seam, where the same analytic extension exists. The identity theorem makes $\langle w,v_z(t)\rangle$ identically zero on the connected circle. Conversely, orthogonality to every circle vector annihilates the mixture. Equality of kernels and finite-dimensional orthogonal complements proves the range assertion. $\square$
+
+This applies to non-atomic priors on arbitrarily short nondegenerate arcs and to Example 81.2. For several orientation components, decompose the measure into its positive-mass restrictions. An infinite-support restriction contributes its full circle span, and a finite-support restriction contributes its atom spans. Positivity makes the total range the sum of these spans. At $h=1$ the alternative labels are merged first.
+
+The proposition identifies the obstruction to replacing a finite-node range projection by the actual infinite-support range projection through weak convergence or shrinking carrier width. For each component with span dimension greater than one, priors on arbitrarily short shrinking arcs can converge to a point mass while their ranges continue to equal the full component span. The generalized Borel floor bound remains open at arbitrary fixed contrast. The projection in Theorem 79.2 has an exponentially small allowed null error, while (78.1) controls the exact original spectra. Theorems 80.1 and 81.1 apply with their stated carrier, supply and mass hypotheses.
+
+## 追加锚（本行以下为增补区）

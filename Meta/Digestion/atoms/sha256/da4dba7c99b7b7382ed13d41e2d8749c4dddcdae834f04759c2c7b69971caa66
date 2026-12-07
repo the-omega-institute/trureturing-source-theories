@@ -1,0 +1,56 @@
+**Theorem 80.1 (Shrinking-carrier exponents).** Fix $0<\alpha<1$, a finite $J$ and $\gamma_0>0$. For each $T$, let $K_{i,T}=\operatorname{supp}\pi_{i,T}$ lie in at most $J$ chart carriers per class, each meeting its support, with coordinate half-width at most $e^{-T^\alpha}$ and same-class separation at least $\gamma_0$. Allow arbitrary independent Borel probability measures within them. Suppose the true supplies satisfy
+$$
+B_T=o(T),\qquad \frac{\max_b\ell_{b,T}}{T^{1-\alpha}}\longrightarrow\infty,\qquad e_T=\min_{K_{0,T}\times K_{1,T}}e(M,N). \tag{80.1}
+$$
+For every fixed $S<\infty$, uniformly on $0\le s\le S$,
+$$
+F(e^{-sT})\le\exp[-(e_T+2s)T+o(T)],\qquad K\le\exp[-e_TT+o(T)]. \tag{80.2}
+$$
+A real POVM has both worst conditional errors at most $\exp[-e_TT+o(T)]$. If $R_{\rm supp}^*$ denotes the infimum over binary POVMs of the maximum of the two worst conditional errors on the specified supports, then
+$$
+\log R_{\rm supp}^*=-e_TT+o(T). \tag{80.3}
+$$
+Choose any support pair attaining $e_T$ and let $\eta_{0,T},\eta_{1,T}$ be the original prior masses of its two carriers. If
+$$
+-\log(\eta_{0,T}\eta_{1,T})=o(T), \tag{80.4}
+$$
+then the original-prior quantities satisfy
+$$
+\log F(e^{-sT})=-(e_T+2s)T+o(T),\qquad
+\log K=\log R_{\rm Bayes}^*=-e_TT+o(T). \tag{80.5}
+$$
+The floor equality is uniform on every fixed bounded $s$ interval. Conditions (80.2)–(80.3) require no mass hypothesis. Condition (80.4) is automatic for one carrier per class.
+
+**Proof.** Fix $S$ and choose $\kappa>\bar e+2S+1$. For large $T$ take
+$$
+n_T=\left\lceil\frac{\kappa T+\log16}{T^\alpha-\log(2\mathrm e Q_T)}\right\rceil\sim\kappa T^{1-\alpha}. \tag{80.6}
+$$
+The denominator is positive, $\Delta_T\le e^{-\kappa T}$, $m_T=Jn_T$, and $H_T=B_T+m_T\log(T+1)=o(T)$. The finite atlas is bi-Lipschitz on real inner charts, so $D_T\le C_hd_T$ and $TD_T^2=o(T)$. The long-block assumption in (80.1) and the fixed separation imply (79.5) eventually.
+
+The simple Perron root of the uniformly positive matrices makes $e(M,N)$ uniformly Lipschitz on the compact physical families. Since every carrier meets the actual support,
+$$
+0\le e_T-e_{{\rm car},T}\le C_hD_T=o(1),\qquad
+\mathcal P_T=\exp[-e_TT+o(T)],\qquad \log\Lambda_{n_T}=O(n_T)=o(T). \tag{80.7}
+$$
+In (79.6), the two perturbation errors have exponents $\kappa$ and $2\kappa-2s$, both exceeding $e_T+2s$ uniformly for $s\le S$. This proves the floor upper bound. Equation (79.7) and Proposition 14.1 prove the POVM and energy upper bounds. For the risk assertion the POVM can be chosen using any $\kappa>\bar e+1$, independently of $S$.
+
+For the lower bounds, (76.6) retains every true stationary factor and gives, with $\kappa_0=a^4/(9b^2)>0$,
+$$
+\sum_z|\langle v_{M,z},v_{N,z}\rangle|^2
+=\prod_b\frac19\sum_{i,j}(G(M,N)^{\ell_b})_{ij}^2
+\ge\kappa_0^{B_T}e^{-e(M,N)T}. \tag{80.8}
+$$
+All pairs in the two carriers from (80.4) have $e(M,N)\le e_T+C_hD_T$. Independence permits integration over their product, whence
+$$
+\operatorname{Tr}(AC)\ge\eta_{0,T}\eta_{1,T}\kappa_0^{B_T}e^{-(e_T+C_hD_T)T}
+=\exp[-e_TT-o(T)]. \tag{80.9}
+$$
+The original eigenvalues are at most one. Thus for $0<q\le1$, directly from their spectral sums and Proposition 14.1,
+$$
+F(q)\ge\frac{q^2}{9}\operatorname{Tr}(AC),\qquad
+K\ge\frac12\operatorname{Tr}(AC),\qquad R_{\rm Bayes}^*\ge K/2. \tag{80.10}
+$$
+Combine (80.9)–(80.10) with the upper bounds to obtain (80.5), uniformly in $s$. For any effect its worst conditional error on the supports is at least its equal-prior error on an attaining Dirac pair. Equations (80.8)–(80.10) bound that error below by $\kappa_0^{B_T}e^{-e_TT}/4$. Together with the uniform POVM this proves (80.3). $\square$
+
+One macroscopic true block and any other lengths with $B=o(T)$ satisfy (80.1). Also $B=O(T^\beta)$ with $\beta<\alpha$ implies its long-block condition through $\max_b\ell_b\ge T/B$. If the carriers approach a full-family minimizing pair, then $e_T=E+o(1)$. The resulting exponents are the full $E+2s$ and $E$, with (80.4) retained for the original-prior equalities.
+

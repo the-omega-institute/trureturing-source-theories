@@ -1,0 +1,12 @@
+**Example 81.2 (Fixed non-atomic Cantor priors).** In a small chart interval of length $l_0$, retain at step $n$ the two endpoint subintervals of each preceding interval, each of length
+$$
+l_n=c\exp[-\exp(4^n)]\quad(n\ge1),\qquad 2l_1<l_0.
+$$
+Choose $c>0$ small. Then $2l_n<l_{n-1}$, and the nested intersection $K$ is an uncountable compact Cantor set. Binary cylinders have disjoint descendants of vanishing diameter. Assigning every level-$n$ cylinder mass $2^{-n}$ defines a full-support probability measure, and each singleton has mass at most $2^{-n}$ for every $n$, so the measure is non-atomic.
+
+If $l_n\le d<l_{n-1}$, one center in $K$ from each level-$n$ interval gives $N_K(d)\le2^n$. For $n\ge2$, $d<l_{n-1}$ implies $\log\log(1/d)\ge c_0 4^{n-1}$ for a fixed $c_0>0$ and all large $n$. Consequently
+$$
+N_K(d)=O\bigl(\sqrt{\log\log(1/d)}\bigr),\qquad N_K(e^{-u})=O(\sqrt{\log u})=o(\log u). \tag{81.7}
+$$
+The chart-to-physical Lipschitz constants preserve this order. Finite unions of these copies, on either or both physical orientations, satisfy (81.1). Choose initial intervals having a full-family minimizing pair as endpoints. Their Cantor sets retain those endpoints, so $e_K=E$. Theorem 81.1 then supplies fixed infinite non-atomic independent priors with exact $E+2s$ floor and $E$ energy and risk exponents at every fixed $h$, including $h=1$ after physical orientation merging.
+

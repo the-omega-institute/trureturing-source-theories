@@ -1,0 +1,12 @@
+**Proposition 82.1 (Infinite support fills its analytic circle span).** Fix a finite true supply and one physical orientation circle. If a Borel probability prior on that circle has infinite support, then in every endpoint sector its mixture range equals the span of the physical path vectors from the entire circle.
+
+**Proof.** For the positive sector mixture $A_z=\int v_z(t)v_z(t)^{\mathsf T}\,d\pi(t)$,
+$$
+w\in\ker A_z\quad\Longleftrightarrow\quad\int|\langle w,v_z(t)\rangle|^2\,d\pi(t)=0.
+$$
+Continuity makes the scalar function vanish at every support point. Infinite compact support has an accumulation point on the physical circle. The positive-entry path amplitudes are real analytic. At a half-open coordinate seam lift a neighborhood across the seam, where the same analytic extension exists. The identity theorem makes $\langle w,v_z(t)\rangle$ identically zero on the connected circle. Conversely, orthogonality to every circle vector annihilates the mixture. Equality of kernels and finite-dimensional orthogonal complements proves the range assertion. $\square$
+
+This applies to non-atomic priors on arbitrarily short nondegenerate arcs and to Example 81.2. For several orientation components, decompose the measure into its positive-mass restrictions. An infinite-support restriction contributes its full circle span, and a finite-support restriction contributes its atom spans. Positivity makes the total range the sum of these spans. At $h=1$ the alternative labels are merged first.
+
+The proposition identifies the obstruction to replacing a finite-node range projection by the actual infinite-support range projection through weak convergence or shrinking carrier width. For each component with span dimension greater than one, priors on arbitrarily short shrinking arcs can converge to a point mass while their ranges continue to equal the full component span. The generalized Borel floor bound remains open at arbitrary fixed contrast. The projection in Theorem 79.2 has an exponentially small allowed null error, while (78.1) controls the exact original spectra. Theorems 80.1 and 81.1 apply with their stated carrier, supply and mass hypotheses.
+
