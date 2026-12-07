@@ -1,0 +1,13 @@
+## 179. The exact large-radius loss of separated critical components
+
+Use the primitive Alice graph with prescribed initial vertex and free terminal vertex, complete two-state Bob, and the common-radius matrices below on every Alice edge. Both Bob endpoints are free. Thus the literal min-plus row starts at $A^0=(0,0)$, its update is $A'_j=\min_i(A_i+Q_e(i,j))$, and the offline word score is $F=\min(A_0,A_1)$. Write $x=A_0-A_1$, $m=(A_0+A_1)/2$, $K=\mathbb Q(\sqrt2)$ in its positive real embedding, and $W=2R$ with $R>0$ in $K$.
+
+$$
+Q_e(R)=\begin{pmatrix}t_e+d_e/2&t_e+d_e/2+R\\t_e-d_e/2+R&t_e-d_e/2\end{pmatrix},\qquad
+x'=\operatorname{clip}_{[-R,R]}(x+d_e),\qquad
+m'-m=t_e-\tfrac12|x+d_e-x'|,\qquad F=m-|x|/2.
+\tag{179.1}
+$$
+
+Retain the fixed data $d_e,t_e\in K$, the interior minimizer $h\in K$ with $|h|<1/2$, the upper value $\Lambda$, and the graph potential and slacks satisfying $t_e-hd_e=\Lambda+U(w)-U(v)-c_e$ for every edge $e$ from $v$ to $w$. Assume every cyclic strongly connected component of the critical graph $\{e\mid c_e=0\}$ has one strict sign on its directed simple cycle shifts. The literal limiting value $V_R$ takes the horizon to infinity at each fixed radius. This refines the reciprocal-width estimate in the predecessor without changing its game or endpoint convention. [Continuation I §97, Theorems 97.5–97.6](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#97-oriented-cycle-drift-finite-physical-search-and-the-critical-width-dichotomy)
+
