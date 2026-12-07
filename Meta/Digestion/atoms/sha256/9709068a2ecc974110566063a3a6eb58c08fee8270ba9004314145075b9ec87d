@@ -1,0 +1,37 @@
+**Theorem 869.1 (Detection threshold after scalar entropy cancellation).** Let $A,B$ be the physical pair of Proposition 868.2 and $R=\mathcal R_B(P)$ its ordinary Petz return. Let $s$ be the sine of the active reference rotation, so $s\sim h\sqrt d/c$. For arbitrary sequences of positive integer copy numbers $N=N_n$,
+$$
+\|A^{\otimes N}-R^{\otimes N}\|_1\longrightarrow0
+\quad\Longleftrightarrow\quad Ns^2/n^2\longrightarrow0 .
+$$
+If $Ns^2/n^2\to\infty$, the trace distance tends to its maximum $2$. If $N\Delta$ is bounded, the trace distance is $O(n^{-3/2})$. Thus the detection scale in units of entropy loss is $N\Delta$ of order $n^3$. A fixed single-copy projection followed by a count test attains that scale.
+
+*Proof.* Let $A_0=P\otimes(c\oplus d)$ and write $N_B=Q^{-1/2}\sqrt B$, $N_0=I\otimes\sqrt{c\oplus d}$. The normalized source cross block has norm $O(h)$ as in Proposition 868.2, so $A\ge(1-O(h))A_0$. The product root of the return is $P^{1/2}N_B$. In
+$$
+P^{1/2}(N_B-N_0)A_0^{-1/2}
+$$
+the main-to-tail mixed block has norm $O(s/\sqrt d)=O(h)$. The reverse block has norm $O(hs)$ after this scaling. The main and tail diagonal differences before scaling are respectively $O(s^2)$ and $O(ths)$ by Theorem 867.2. The tail difference divided by $\sqrt d$ is therefore $O(th^2)$. The displayed operator has norm $O(h)$, while $P^{1/2}N_0 A_0^{-1/2}=I$. Consequently $R=N_B^*P N_B\ge(1-O(h))^2 A_0$.
+
+Let $D_s=A-R$. Its $GG$ and $DD$ diagonal blocks are $O(s^2)$ in Hilbert–Schmidt norm. In the recovery product the $GG$ linear correction uses the diagonal root difference $O(s^2)$ and the $DD$ linear correction is $O(\sqrt d\,ths)=O(s^2)$. The quadratic correction costs $O(s^2)$ on both blocks. The mixed block is $O(s/n)$ by the explicit comparison in Proposition 868.2.
+
+Write $L_F$ and $R_F$ for left and right multiplication by $F$ on Hilbert–Schmidt space. The positive Sylvester equation
+$$
+\sqrt A\,(\sqrt A-\sqrt R)+(\sqrt A-\sqrt R)\sqrt R=D_s
+$$
+shows in the eigenbases of $A,R$ that
+$$
+\|\sqrt A-\sqrt R\|_2^2
+\le \langle D_s,(L_A+R_R)^{-1}D_s\rangle
+\le C\langle D_s,(L_{A_0}+R_{A_0})^{-1}D_s\rangle .
+$$
+The first comparison uses $(\sqrt a+\sqrt b)^2\ge a+b$ for each scalar denominator and the second uses the positive lower bounds by $A_0$ and order reversal under inversion. The main and mixed denominators in the last expression are bounded below by a positive constant, and the tail diagonal denominators are of order $d$. We obtain
+$$
+\|\sqrt A-\sqrt R\|_2^2=O(s^4+s^2/n^2+s^4/d)=O(s^2/n^2)
+$$
+because $s^2/d=O(h^2)$. Both states have trace one. Their affinity $\operatorname{Tr}(\sqrt A\sqrt R)=1-\|\sqrt A-\sqrt R\|_2^2/2$ lies in $[0,1]$ and tensorizes. Hence the squared root distance on $N$ copies is at most $N$ times the one-copy squared root distance. The trace norm of the difference of the two densities is at most twice the Hilbert–Schmidt norm of the root difference, by expanding the product of roots. This gives the upper bound $C\sqrt N\,s/n$. Using $\Delta\sim2c\pi n s^2$ proves the stated estimate at bounded $N\Delta$.
+
+For the lower bounds put $w=Pv/\|Pv\|$. Make the two-outcome measurement of the projection onto the unit vector whose main coordinate is $w/\sqrt2$ and whose tail coordinate is $u/\sqrt2$. The two Bernoulli probabilities converge to $p=\langle w,Pw\rangle/2\in(0,1)$. By the mixed residual coefficient in Proposition 868.2 and the diagonal error $O(s^2)$, their difference in absolute value is asymptotic to $2c\|Pv\|s/n$. On $N$ copies take the count and put the threshold halfway between the means. If $Ns^2/n^2\to\lambda\in(0,\infty)$, then $N\to\infty$ and the standardized binomial counts converge to a standard normal under both hypotheses. This follows from the bounded Bernoulli summands and their variances tending to $p(1-p)>0$. The acceptance probabilities differ in the limit by
+$$
+2\Phi\!\left(\frac{\|Pv\|\sqrt\lambda}{\sqrt{p(1-p)}}\right)-1>0 ,
+$$
+where $\Phi$ is the standard normal distribution function. If $Ns^2/n^2\to\infty$, Chebyshev's inequality shows that both errors tend to zero. The quantum trace norm is at least twice the difference in the acceptance probabilities of this test. Finally any sequence on which $Ns^2/n^2$ fails to vanish has a subsequence with limit in $(0,\infty]$. Its trace distance is bounded away from zero by the respective lower bound. $\square$
+
