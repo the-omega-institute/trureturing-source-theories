@@ -2639,3 +2639,58 @@ $$
 Here $X_\theta/2$ has trace norm one. Choose $\theta$ with $e^{-i\theta}\langle u,Pv\rangle$ real. In basis $(u,v)$ the displayed retained matrix has trace $2e^{-i\theta}\langle u,Pv\rangle$ and determinant $-\pi^2$. Its trace norm is $2\sqrt{|\langle u,Pv\rangle|^2+\pi^2}=2\|Pv\|$. The two defect ratios and the score limit now follow from the scalar input asymptotics. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 866. Finite tail replacement and source coherence
+
+**Theorem 866.1 (Finite physical replacement for the growing tail).** Under the hypotheses of Theorem 865.1, let $m=\dim G$. For each positive-loss family there is a physical family with tail dimension at most $m^2+3$, the same main data, the same tail mass and the same retained marginals. Write $e',\Delta'$ for its Petz error and entropy deficit. Along the original positive-loss sequence,
+$$
+\frac{\Delta'}{\Delta}\longrightarrow1,\qquad
+e'-e=o(\sqrt{\Delta}).
+$$
+In particular the two physical scores differ by $o(1)$.
+
+*Proof.* Use $x_i,d_j,b_{ij},M,E_D$ as in Theorem 865.1. For $\mathcal E_G=0$ use the exact density $\tau_t$ there to define these quantities. For the column $j$ write $M_j=M_{\cdot j}$, $E_j=\pi\sum_i |b_{ij}|^2 I(d_j,h^2cx_i)$, and $U_j=\|b_{\cdot j}\|^2/d_j$. The conic sum of the vectors $(M_jM_j^*,E_j,U_j)$ gives $(MM^*,E_D,\|J_r\|_2^2)$ in a real vector space of dimension $m^2+2$. It has a representation by a subset of at most $m^2+2$ original columns with nonnegative coefficients $w_j$. To see this, whenever the supported vectors are dependent, choose a real linear dependence with a positive coefficient. Subtract a multiple of this dependence from the current coefficients until one becomes zero, keeping every coefficient nonnegative. Iteration gives the bound.
+
+For the selected columns keep the actual eigenvalues $d_j$ and replace each $b_{\cdot j}$ by $\sqrt{w_j}b_{\cdot j}$. The sum of the selected eigenvalues is at most $r$. If it is smaller, include a single extra eigenvalue $r-\sum_jd_j$ with zero coupling. The tail is faithful on its chosen space, the same Schur bound follows from preservation of $\|J_r\|_2^2$, and the model preserves both retained marginals. This constructs a replacement pair of states.
+
+The leading residuals have identical $\|\cdot\|_1$. Indeed $MM^*$ determines the row side of the polar decomposition of $M$. After identifying the right support spaces by an isometry, the two $GD$ blocks coincide. The $GG$ block is unchanged and the directions orthogonal to the right support contribute only zeros. The leading loss in Theorem 865.1 is also unchanged. This proves both approximations for $\mathcal E_G>0$.
+
+For $\mathcal E_G=0$ we need entropy accuracy relative to $t^2 E_D$. The pinched pair is exactly product and the mixed logarithm has zero source trace. The low diagonal trace contribution is between $t^2E_D$ and $(1+C_1t^2)t^2E_D$ by the relative Schur expansion of Theorem 864.1. In the high diagonal trace of Theorem 865.1, rescale $\xi=d_js$. The integral coefficient for column $j$ is $h^2 I(h^2,d_j)\le1$. The uniform upper bound on $x_i(t)$ and Lemma 864.2 give $I(d_j,h^2cx_i(t))\ge 1/[C_2(d_j+h^2)]$. The high contribution is therefore at most $C_3t^2(r+h^2)E_D$, and
+$$
+\Delta=t^2E_D[1+O(t^2+r+h^2)] .
+$$
+Positive loss implies $E_D>0$. The relative root argument of Theorem 865.1 gives trace-norm residual errors $o(t\sqrt{E_D})$ for both pairs. Their leading residual norms match by the polar decomposition just used, and preservation of $E_D$ proves both approximations. To compare the scores, use the boundedness of $e/\sqrt\Delta$ from Theorem 865.1. $\square$
+
+**Proposition 866.2 (Source coherence at nonvanishing leading energy).** In the growing-tail setting of Theorem 865.1, let $A_0$ denote its source. Fix the source diagonal environment blocks and add any cross environment block $X$ and its adjoint to give a positive source $A$. If $c\mathcal E_G+E_D$ is bounded below by a positive constant along the sequence, the physical score for $(A,B)$ satisfies $\limsup e^2/\Delta\le6$. The added $X$ can vary arbitrarily subject to positivity.
+
+*Proof.* The perturbation $Z=A-A_0$ has zero retained marginal. Put $E_A=D(A\Vert A_0)$ and denote the loss for $(A_0,B)$ by $\Delta_0$. The exact entropy identity is
+$$
+\Delta=\Delta_0+E_A-\operatorname{Tr}(Z\log B).
+$$
+Positivity of $A$ and Cauchy–Schwarz for its two diagonal blocks give $A\le2A_0$. Thus $A_s=A_0+sZ\le2A_0$ for $0\le s<1$. The logarithmic resolvent formula gives $g_{A_s}(Z,Z)\ge g_{A_0}(Z,Z)/2$. For each resolvent parameter the quadratic form in Hilbert–Schmidt coordinates is the tensor product of the resolvent with its transpose. These tensor products respect the order of the positive factors. Integrating the bound for $2A_0$ gives the factor $1/2$ by homogeneity. The linear term vanishes because $Z$ is off diagonal in the environment splitting. Taylor integration and continuity at $s=1$ give $E_A\ge g_{A_0}(Z,Z)/4$. With the main spectrum bounded below and tail eigenvalues at most $r$, each divided difference of $\log$ between these blocks is eventually at least a fixed multiple of $\log(1/r)$. It follows that
+$$
+\|Z\|_1\le C_4\sqrt{E_A/\log(1/r)} .
+$$
+Here the rank of either relative off-diagonal block is at most $2m$, so the trace norm bound follows from Hilbert–Schmidt control.
+
+For the reference cross logarithm use the Schur inverse of Theorem 864.1 on the fixed low main space. The low-main to high-tail block has a column estimate, apart from a constant times $t\|(J_r)_{\cdot j}\|$, given by
+$$
+h\sqrt{d_j}\int_0^\infty
+ \frac{d\xi}{(h^2+\xi)(d_j+\xi)}.
+$$
+For $a_j=d_j/h^2$ this factor is $\sqrt{a_j}\log(a_j)/(a_j-1)$ with continuous value one at equality. It is bounded uniformly on the positive line. The high-main to high-tail block has, apart from a constant times $t^2\|(J_r)_{\cdot j}\|$, factor at most
+$$
+\sqrt{d_j}\int_0^\infty\frac{d\xi}{(1+\xi)(d_j+\xi)} ,
+$$
+where we used $h^2/(h^2+\xi)\le1$. This is also uniformly bounded. The low tail is decoupled. Squaring and summing the columns therefore bounds the cross logarithm in Hilbert–Schmidt norm by $O(t)$. By Hilbert–Schmidt duality,
+$$
+|\operatorname{Tr}(Z\log B)|\le C_5 t\sqrt{E_A/\log(1/r)} .
+$$
+The hypothesis and the entropy expansion of Theorem 865.1 give $\Delta_0\ge C_6t^2$ eventually. The last pairing is then $o(1)(\Delta_0+E_A)$ by the arithmetic-geometric mean inequality, so $\Delta\ge(1-o(1))(\Delta_0+E_A)$. The Petz return depends only on $P,B$ and is the same for both sources. Consequently
+$$
+e\le e_0+C_4\sqrt{E_A/\log(1/r)}
+ \le (\sqrt6+o(1))\sqrt{\Delta_0+E_A}
+$$
+by Theorem 865.1 and Cauchy–Schwarz in the two energies. This completes the proof. $\square$
+
+## 追加锚（本行以下为增补区）

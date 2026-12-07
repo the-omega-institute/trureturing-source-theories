@@ -1,0 +1,19 @@
+**Theorem 866.1 (Finite physical replacement for the growing tail).** Under the hypotheses of Theorem 865.1, let $m=\dim G$. For each positive-loss family there is a physical family with tail dimension at most $m^2+3$, the same main data, the same tail mass and the same retained marginals. Write $e',\Delta'$ for its Petz error and entropy deficit. Along the original positive-loss sequence,
+$$
+\frac{\Delta'}{\Delta}\longrightarrow1,\qquad
+e'-e=o(\sqrt{\Delta}).
+$$
+In particular the two physical scores differ by $o(1)$.
+
+*Proof.* Use $x_i,d_j,b_{ij},M,E_D$ as in Theorem 865.1. For $\mathcal E_G=0$ use the exact density $\tau_t$ there to define these quantities. For the column $j$ write $M_j=M_{\cdot j}$, $E_j=\pi\sum_i |b_{ij}|^2 I(d_j,h^2cx_i)$, and $U_j=\|b_{\cdot j}\|^2/d_j$. The conic sum of the vectors $(M_jM_j^*,E_j,U_j)$ gives $(MM^*,E_D,\|J_r\|_2^2)$ in a real vector space of dimension $m^2+2$. It has a representation by a subset of at most $m^2+2$ original columns with nonnegative coefficients $w_j$. To see this, whenever the supported vectors are dependent, choose a real linear dependence with a positive coefficient. Subtract a multiple of this dependence from the current coefficients until one becomes zero, keeping every coefficient nonnegative. Iteration gives the bound.
+
+For the selected columns keep the actual eigenvalues $d_j$ and replace each $b_{\cdot j}$ by $\sqrt{w_j}b_{\cdot j}$. The sum of the selected eigenvalues is at most $r$. If it is smaller, include a single extra eigenvalue $r-\sum_jd_j$ with zero coupling. The tail is faithful on its chosen space, the same Schur bound follows from preservation of $\|J_r\|_2^2$, and the model preserves both retained marginals. This constructs a replacement pair of states.
+
+The leading residuals have identical $\|\cdot\|_1$. Indeed $MM^*$ determines the row side of the polar decomposition of $M$. After identifying the right support spaces by an isometry, the two $GD$ blocks coincide. The $GG$ block is unchanged and the directions orthogonal to the right support contribute only zeros. The leading loss in Theorem 865.1 is also unchanged. This proves both approximations for $\mathcal E_G>0$.
+
+For $\mathcal E_G=0$ we need entropy accuracy relative to $t^2 E_D$. The pinched pair is exactly product and the mixed logarithm has zero source trace. The low diagonal trace contribution is between $t^2E_D$ and $(1+C_1t^2)t^2E_D$ by the relative Schur expansion of Theorem 864.1. In the high diagonal trace of Theorem 865.1, rescale $\xi=d_js$. The integral coefficient for column $j$ is $h^2 I(h^2,d_j)\le1$. The uniform upper bound on $x_i(t)$ and Lemma 864.2 give $I(d_j,h^2cx_i(t))\ge 1/[C_2(d_j+h^2)]$. The high contribution is therefore at most $C_3t^2(r+h^2)E_D$, and
+$$
+\Delta=t^2E_D[1+O(t^2+r+h^2)] .
+$$
+Positive loss implies $E_D>0$. The relative root argument of Theorem 865.1 gives trace-norm residual errors $o(t\sqrt{E_D})$ for both pairs. Their leading residual norms match by the polar decomposition just used, and preservation of $E_D$ proves both approximations. To compare the scores, use the boundedness of $e/\sqrt\Delta$ from Theorem 865.1. $\square$
+
