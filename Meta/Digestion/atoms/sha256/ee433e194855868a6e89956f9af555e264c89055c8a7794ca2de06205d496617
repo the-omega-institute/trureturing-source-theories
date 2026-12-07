@@ -1,0 +1,29 @@
+**Lemma 167.2 (Relative suppression of all other crossings).** As $\beta\to\infty$,
+$$
+S_\beta(r)=(1+o(1))\lambda\mathcal T_\beta,\qquad
+\mathcal T_\beta=\sum_{n\ge2}e^{-ab_n-\beta\theta^n/3}.
+\tag{167.4}
+$$
+**Proof.** Parameterize a strict crossing by $\epsilon_q=\{q\theta\}>0$.
+Its source is $q-1$ for increment $\theta$ if $\epsilon_q<\theta$,
+and $q+1$ for increment $1-\theta$ if $\epsilon_q<1-\theta$.
+Ordinary sources with index zero are excluded here and handled by $h_b$;
+$q=0$ gives only tight boundary equalities. For $q\ne0$, its ordinary
+contribution is at most $\lambda r^{|q|}e^{-\beta\epsilon_q/3}$.
+For $b_n\le|q|<b_{n+1}$, Lemma 167.1 gives $\epsilon_q\ge\theta^n$.
+Writing $|q|=b_n+j$, the sum with $j\ge M$ is at most
+$$
+\frac{2\lambda r^M}{1-r}\sum_{n\ge1}e^{-ab_n-\beta\theta^n/3}.
+\tag{167.5}
+$$
+For fixed $M$, the fractional parts at $1\le j<M$ approach the finitely
+many nonzero values $\{\pm j\theta\}$ as $n\to\infty$. They are bounded
+below uniformly; the wrong sign at $j=0$ has fractional part $1-\theta^n$.
+The finitely many remaining denominators have fixed positive fractional
+parts. Since $\sum_nr^{b_n}<\infty$, all these non-record terms together
+are $O_M(e^{-c_M\beta})$. The $n=1$ contribution is likewise exponential.
+Choosing a Pell denominator within a fixed factor of $\sqrt\beta$ gives
+$\mathcal T_\beta\ge e^{-C\sqrt\beta}$ for large $\beta$. Divide (167.5)
+by $\mathcal T_\beta$, take $\beta\to\infty$, then $M\to\infty$.
+Together with (167.3), this proves the relative assertion. $\square$
+

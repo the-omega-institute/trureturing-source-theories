@@ -1,0 +1,15 @@
+## 167. Exact integer norms, lattice records, and all four source indices
+
+Write $\tau^n=a_n+b_n\sqrt2$ for $n\ge1$; thus $b_n=1,2,5,12,29,\ldots$.
+Conjugation and multiplication by $\tau$ give the exact identities
+$$
+a_n^2-2b_n^2=(-1)^n,\quad b_n\sqrt2-a_n=(-1)^{n+1}\theta^n,
+\quad b_n=\frac{\tau^n-(-1)^n\tau^{-n}}{2\sqrt2},\quad
+b_{n+1}=a_n+b_n=2b_n+b_{n-1}\quad(b_0=0).
+\tag{167.1}
+$$
+Both integer norm cases $+1$ and $-1$ occur; restricting to positive norm,
+or to odd indices, loses every other record. Integer norm zero forces
+$p=q=0$ in $p^2-2q^2=0$. All nonzero integer norm cases, including
+$|p^2-2q^2|\ge2$, are covered by the following sharper record argument.
+

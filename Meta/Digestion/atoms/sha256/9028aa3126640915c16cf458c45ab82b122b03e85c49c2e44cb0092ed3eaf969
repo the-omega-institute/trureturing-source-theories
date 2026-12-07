@@ -1,0 +1,79 @@
+**Corollary 169.1 (Full-pressure lower bound and exact selected exponents).** The actual full nine-letter pressure satisfies
+$$
+P(\beta)-\log\Lambda\ge(D_*-o(1))e^{-C_u\sqrt\beta},\qquad
+C_*\approx0.508867,\quad C_u\approx0.559084,\quad D_*\approx0.274009.
+\tag{169.1}
+$$
+For the selected system the constants are exact:
+$$
+\liminf_{\beta\to\infty}\frac{-\log(P_\uparrow(\beta)-\log\Lambda)}{\sqrt\beta}=C_*,
+\quad
+\limsup_{\beta\to\infty}\frac{-\log(P_\uparrow(\beta)-\log\Lambda)}{\sqrt\beta}=C_u.
+\tag{169.2}
+$$
+**Proof.** A nearest integer in (168.2) has distance at most $1/2$, which gives (169.1) by (166.2). The logarithm of the two-term sum differs from its largest term's
+logarithm by at most $\log2$. The subsequences
+$\beta_m=(3a/(2\sqrt2))\tau^{2m}$ and
+$\beta'_m=(3a/(2\sqrt2))\tau^{2m+1}$ have $x_\beta=m,m+1/2$,
+respectively, attaining both extrema. This proves (169.2). $\square$
+The exact pressure of the entire tight/upper-crossing selection is thus
+$\log\Lambda+e^{-\Theta(\sqrt\beta)}$. Optimizing only this selection
+cannot yield a polynomial excess or a lower bound $ce^{-C\beta^\gamma}$
+with $\gamma<1/2$. This is a limitation of this complete selected language.
+For the full language the inherited upper bound, with $K$ from §156, is
+$$
+P(\beta)-\log\Lambda\le
+\inf_{N\ge1}\frac1N\log\!\left[K+(9/\Lambda)^N e^{-\beta/(270N)}\right]
+=O(\beta^{-1/2}),
+\tag{169.3}
+$$
+using §161.4. Neither (169.2) nor a matching stretched-exponential upper
+bound is proved for $P$. Omitted lower crossings can change the other
+coordinate and activate third-state dynamics (§164); no arbitrary-word
+additivity of optimized loss is assumed. The full modulus gap remains.
+
+**Original problem and attribution.** Tom Meyerovitch and Aidan Young,
+*Rationality and computability of the covering radius for sofic shifts*,
+[arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1), §4,
+[equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6), defines the
+offline limiting value. Its open [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+asks for a finite-time algorithm outputting an exact value for arbitrary
+primitive graph pairs with payoffs in $\mathbb Q(\sqrt2)$, and whether that
+value belongs to the same field. The pinned abstract records only v1,
+submitted 22 March 2026; this appendix makes no general resolution claim.
+All payoff entries here remain in $\mathbb Q(\sqrt2)$; the real spectral
+constants, logarithms and exponentials do not alter that payoff field.
+
+The literal model, guard/assignment reductions, pressure existence,
+intercept, norm-six Perron function and earlier bounds are inherited from
+§§152–164. Credit for the all-upper-crossing renewal, all-parity Pell sum
+and normalized profile belongs to the SSHX flight supplying `q61/proof.txt`
+(SHA-256 `eab53a976749495ebf4b9c048ae3f3769ac61c2764362179bc06fe5ed269567d`).
+The present independent verification supplies the explicit four-index check
+and the uniform relative tail estimate (168.4). Classical best approximation
+is proved directly in Lemma 167.1; no unproved Pell classification is used.
+
+The pinned source inventory is `q61/sources.json`
+(SHA-256 `a3c561d24ee3de65b1338582344fdfbbc45fd25f4f89bbcc42c8ff1e4d90b0f4`).
+All eight repository-file hashes were independently verified at the stated
+Theory pin, main `ed8db186920094d80f326bff59b0096234650e7d` and its manifest's
+Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Main's
+`Q61AssignmentGuards.endpointScores_spec`, `matrixMinimum_eq_inf`, and
+`assignment_certificate` supply the complete-Bob physical interpretation.
+The pinned original HTML has SHA-256
+`584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543`.
+
+The flight's exact replay `q61/replay.py` (SHA-256
+`522842beecb7e5e7a78cb248607a45fd1152fc1c6ad8fe932a62c418f23bc29c`)
+was independently rerun in rational pairs $u+v\sqrt2$, reproducing
+`q61/replay-result.json` (SHA-256
+`e1e44817ea1713de32071ab6194f6b67016f7097a19544352291cc52d92b99e1`).
+It checks 2,916 full-predecessor guards, 612 clipping cases, 1,710 selected
+prefixes including 298 mixed-axis lossy prefixes, both increments and both
+Pell parities through index 12, exact retained-scalar closed repetitions,
+and 13,859 best-approximation denominators. The four-index table was also
+checked exactly for $2\le n\le16$. These are finite replay checks;
+the infinite-series and uniform asymptotic claims follow from the proofs
+above. Numerical renewal diagnostics are auxiliary. No build or new
+Lean/kernel verification is claimed.
+

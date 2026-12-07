@@ -1,0 +1,56 @@
+## 167. Exact integer norms, lattice records, and all four source indices
+
+Write $\tau^n=a_n+b_n\sqrt2$ for $n\ge1$; thus $b_n=1,2,5,12,29,\ldots$.
+Conjugation and multiplication by $\tau$ give the exact identities
+$$
+a_n^2-2b_n^2=(-1)^n,\quad b_n\sqrt2-a_n=(-1)^{n+1}\theta^n,
+\quad b_n=\frac{\tau^n-(-1)^n\tau^{-n}}{2\sqrt2},\quad
+b_{n+1}=a_n+b_n=2b_n+b_{n-1}\quad(b_0=0).
+\tag{167.1}
+$$
+Both integer norm cases $+1$ and $-1$ occur; restricting to positive norm,
+or to odd indices, loses every other record. Integer norm zero forces
+$p=q=0$ in $p^2-2q^2=0$. All nonzero integer norm cases, including
+$|p^2-2q^2|\ge2$, are covered by the following sharper record argument.
+
+**Lemma 167.1.** For integers $p,q$ with $0<q<b_{n+1}$,
+$|q\sqrt2-p|\ge\theta^n$, with equality only at $(p,q)=(a_n,b_n)$.
+
+**Proof.** The determinant of $(a_n,b_n),(a_{n+1},b_{n+1})$ is $(-1)^n$,
+so write $(p,q)=u(a_n,b_n)+v(a_{n+1},b_{n+1})$ with $u,v\in\mathbb Z$.
+An error smaller than $\theta^n$ means $|u-v\theta|<1$.
+If $v\ge1$, the upper bound on $q$ forces $u\le-1$; if $v\le-1$,
+positivity of $q$ forces $u\ge1$. Each contradicts that inequality.
+For $v=0$, $u\ge1$ also contradicts it. Equality implies
+$u-v\theta=\pm1$, hence $v=0$, $u=1$, proving the equality assertion.
+$\square$ Thus the successive absolute-error record denominators are exactly
+$b_n$, with gaps $b_{n+1}-b_n=a_n$ and asymptotic logarithmic spacing
+$\log b_{n+1}-\log b_n=\log\tau+O(\tau^{-2n})$.
+
+Put $q_n=(-1)^{n+1}b_n$, $\varepsilon_n=\theta^n$.
+For every $n\ge2$, $\{q_n\theta\}=\varepsilon_n<\theta$.
+All four candidate ordinary source indices $\pm b_n\pm1$ must be checked:
+$$
+\begin{array}{c|c|c|c}
+\text{source }k&\phi(k)&\text{increment}&\text{output phase; mean loss}\\\hline
+q_n-1&1-\theta+\varepsilon_n&\theta&1;\ \varepsilon_n/3\\
+q_n+1&\theta+\varepsilon_n&1-\theta&1;\ \varepsilon_n/3\\
+-q_n-1&1-\theta-\varepsilon_n&\theta&1-\varepsilon_n;\ 0\\
+-q_n+1&\theta-\varepsilon_n&1-\theta&1-\varepsilon_n;\ 0
+\end{array}
+\tag{167.2}
+$$
+The first two are genuine upper crossings; the last two nominated letters
+are tight. This table applies separately in each coordinate, with the other
+coordinate arbitrary. Other menu entries at these vertices remain in
+$h_\beta$; none are deleted. The two crossing source distances are
+$b_n-1,b_n+1$, in either order. Their exact contribution to $S_\beta(r)$ is
+$$
+(r^{b_n-1}+r^{b_n+1})e^{-\beta\varepsilon_n/3}
+=\lambda e^{-ab_n-\beta\theta^n/3}.
+\tag{167.3}
+$$
+There are two crossing letters per coordinate, thus four in $D^2$;
+the four candidate integer indices in (167.2) must not be counted as four
+positive overshoots in a single coordinate.
+

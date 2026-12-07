@@ -1,0 +1,48 @@
+**Theorem 168.1 (Uniform relative two-term asymptotic).** Put
+$$
+L=\log\tau,\quad C_* =\sqrt{\frac{\log3}{3\sqrt2}},\quad
+C_u=C_*\cosh(L/2)=C_*\sqrt{\frac{1+\sqrt2}{2}},\quad
+D_* =\frac{2\lambda}{3\Lambda},\quad H_\beta=C_*\sqrt\beta,
+$$
+$$
+x_\beta=\log_\tau\sqrt{\frac{2\sqrt2\,\beta}{3a}},\qquad
+m_\beta=\lfloor x_\beta\rfloor,\qquad s_\beta=x_\beta-m_\beta.
+$$
+Then, uniformly in $s_\beta\in[0,1)$, including the switch at $1/2$,
+$$
+\boxed{\ P_\uparrow(\beta)-\log\Lambda
+=(D_*+o(1))\left[e^{-H_\beta\cosh(Ls_\beta)}
++e^{-H_\beta\cosh(L(1-s_\beta))}\right]\ }.
+\tag{168.2}
+$$
+**Proof.** With $A=a/(2\sqrt2)$, the exact exponent is
+$$
+ab_n+\beta\theta^n/3
+=A\tau^n+(\beta/3)\tau^{-n}-A(-1)^n\tau^{-n}
+=H_\beta\cosh(L(n-x_\beta))-A(-1)^n\tau^{-n}.
+\tag{168.3}
+$$
+For $n=m_\beta,m_\beta+1$, the last term is uniformly $O(\beta^{-1/2})$,
+so each of these two summands has relative error $O(\beta^{-1/2})$.
+For every $n\ge2$ its modulus is at most $A\theta^2$.
+A nearest integer to $x_\beta$ has distance at most $1/2$;
+every excluded integer has distance at least 1. Set
+$c_0=\cosh L-\cosh(L/2)>0$, $c_1=\cosh(2L)-\cosh L>0$.
+Convexity gives, for integers $j\ge0$, a gap at distance at least $1+j$
+of at least $c_0+jc_1$ over the nearest exponent. There are at most two
+excluded integers in each such distance band. Their total divided by the
+nearest included summand is at most
+$$
+2e^{2A\theta^2}\frac{e^{-c_0H_\beta}}{1-e^{-c_1H_\beta}}.
+\tag{168.4}
+$$
+This tends to zero uniformly. Thus the Pell sum equals the displayed
+two-term profile times $1+O(\beta^{-1/2})+O(e^{-c_0H_\beta})$.
+At integer $x_\beta$ the pair means $m_\beta,m_\beta+1$; the omitted
+$m_\beta-1$ is still exponentially negligible relative to $m_\beta$.
+At the half-integer switch both retained terms matter; the alternating
+correction in (168.3) changes them only by a uniform relative $o(1)$.
+Finally, the relative error in Lemma 167.2 is uniform over all large real
+$\beta$, by its fixed-$M$ estimate, as is the resolvent normalization
+above. Combining these relative estimates proves (168.2). $\square$
+
