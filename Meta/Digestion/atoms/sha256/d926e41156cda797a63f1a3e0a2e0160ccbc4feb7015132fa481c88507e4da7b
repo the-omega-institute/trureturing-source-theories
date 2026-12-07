@@ -1,0 +1,250 @@
+**Theorem 794.1 (Sharp phase sampling criterion).**
+For any sequence of positive integers $k_N$ one has
+$E_{k_N,N}-E_{\mathrm{circ},N}=o(\sqrt N)$ if and only if
+$k_N\to\infty$. More precisely, for $k\ge 3$ the upper bound is
+$C_\ell Ns^2\sin^2(\pi /k)+O(\log^2(2N))$, uniformly in $k$.
+For each fixed $k\ge 1$ there is $a_k>0$ such that
+
+$$
+\liminf_{N\to\infty}
+\frac{E_{k,N}-E_{\mathrm{circ},N}}{\sqrt N}
+ \ge a_k\frac{m\ell^2\kappa ^2}{1-\ell^2}.
+$$
+
+**Proof.** For $k\ge3$, fix $q$ and let $s'=s\cos(\pi /k)$. The circle
+of transverse radius $s'$ lies in the regular phase polygon.
+At each of its phases the corresponding density $A$ is a
+convex combination $\sum_i w_i Q_i$ of the grid densities.
+Set $X_i=A^{-1/2}Q_i A^{-1/2}$. The eigenvalues of the
+$X_i$ lie in a compact interval of $(0,\infty )$ determined
+by $\ell $. On that interval $\log x\ge x-1-C(x-1)^2$ for
+some $C=C_\ell $. Since $\sum_i w_i X_i=I$, functional calculus
+gives
+
+$$
+\sum_i w_i\log X_i
+  \succeq -C_\ell (s^2-s'^2) I.
+$$
+
+Indeed, writing $s_i$ for the two transverse Bloch coordinates
+of $Q_i$ and $s_A$ for those of $A$, the norm of $X_i-I$ is
+at most $C_\ell |s_i-s_A|$. The weighted sum of the squared
+distances is $s^2-s'^2$.
+
+For a unit vector $v$ on the $N$-site ancillary space, set
+$B_i=\sum_{j=1}^N(\log X_i)^{(j)}$. The scalar spectral
+measure of $B_i$ at $v$ and scalar convexity give
+
+$$
+\sum_i w_i\langle v,X_i^{\otimes N}v\rangle
+ \ge \exp\!\left(\sum_i w_i\langle v,B_i v\rangle\right)
+ \ge \exp\bigl(-C_\ell N(s^2-s'^2)\bigr).
+$$
+
+Conjugating by $(A^{1/2})^{\otimes N}$ gives an order
+comparison of $A^{\otimes N}$ with the mixture of original
+whole-row tensors. Tensoring the common core and evaluating
+any test yields $\beta_{k,N}\ge
+e^{-C_ell N(s^2-s'^2)}\beta_{mathrm{circ},N}(q,s')$ at
+the same rejection level. The subnormalized circle reference is
+$G_{\rm circ}=\sqrt d\,e^{(b-\gamma)Z}$ from §792.
+Using $\sqrt d\cosh c=\sqrt{1-q^2}/2$ in this expression
+gives the diagonal entries $((1+q)/2)(1-s^2/(1-q^2))$ and
+$(1-q)/2$ in decreasing $Z$ order. It increases in positive
+operator order when $s$ decreases. Theorem 792.1 therefore
+bounds $\beta_{\mathrm{circ},N}(q,s')$ below by the original
+product-reference optimum. Theorem 793.1 and its product-reference
+expansion imply the stated upper bound on the exponent difference.
+For $k=1,2$ the corresponding $O(\sqrt N)$ estimate follows
+by keeping just one null and one grid alternative as constraints.
+The logarithm of that alternative has scalar part
+$\tfrac12\log d$ and axial coefficient
+$\operatorname{atanh}(\ell)\cos\theta$. Its logarithmic
+expectation under the null differs from the circle reference
+by $O(\theta^2)$. The single-pair second-order estimate bounds
+the difference in finite-copy exponents by $O(\sqrt N)$.
+
+We now construct an actual test giving the fixed-grid lower bound.
+Let $h\ge 3$ be a fixed multiple of $k$. On the spin summand of
+size $n+1$ write $e_r$ for its $J_z$ weight $-n+2r$ and set
+$u=\tanh c$. Associate $e_r$ with the homogeneous polynomial
+$\sqrt{\binom n r}\,z_0^{n-r}z_1^r$ on $\mathbb C^2$. The
+norm squared in these coordinates is $(n+1)$ times the integral
+of the polynomial's absolute square over the unit sphere with
+its rotation-invariant probability measure. Indeed the coordinate
+phases remove cross terms, and integrating $t^r(1-t)^{n-r}$
+over the uniform $t=|z_1|^2$ gives $1/((n+1)\binom n r)$.
+In these coordinates $e^{cJ_x/2}$ acts by substitution
+$z\mapsto gz$, where $g=e^{cX/2}$ is symmetric.
+
+Take $L=\lfloor \alpha n u^2\rfloor$ for a sufficiently small
+positive $\alpha $ depending only on $h$. On each low weight
+define $B e_r$ by multiplying its polynomial by
+$(1-(z_1/(u z_0))^h)^L$. We use $r\le n/4$ and
+$\alpha h\le 1/4$, so all resulting polynomials are homogeneous
+of degree $n$. Only weights $r+hj$ occur. This operator on
+the low weights commutes with the grid rotations.
+
+For every fixed $r$, the distance from $Be_r$ to $e_r$ tends
+to zero as $n u^2\to\infty$, uniformly over spin summands
+with $n\ge mN/2$. In fact its squared norm is the sum over
+$1\le j\le L$ of
+
+$$
+\binom Lj^2 u^{-2hj}\frac{\binom n r}{\binom n {r+hj}}.
+\tag{794.1}
+$$
+
+Put $d'=hj$. The ratio of binomials equals
+$\binom{r+d'}r \binom n r/(\binom n{d'}\binom{n-d'}r)$.
+The factor $\binom n r/\binom{n-d'}r$ is at most $2^r$
+for $d',r\le n/4$. Using $\binom Lj\le (e L/j)^j$ and
+$\binom n {d'}\ge (n/d')^{d'}$ bounds (794.1) by
+
+$$
+2^r\binom{r+hj}r
+ \left [e^2 h^h \alpha ^2
+           \left (\frac{j}{n u^2}\right)^{h-2}\right]^j.
+$$
+
+We choose $\alpha $ with $e^2h^h\alpha ^h\le 1/2$.
+For fixed $r$ the majorant $2^r\binom{r+hj}r2^{-j}$
+is summable, and each fixed $j$ term tends to zero uniformly
+because $h\ge 3$.
+
+To bound the cost, rotate the unit coordinates to
+$(\zeta_0,\zeta_1)$ with first direction the normalized first
+row of $g$. With $\lambda =1/\cosh c$,
+
+$$
+(gz)_0=\sqrt{\cosh c}\,\zeta_0,qquad
+(gz)_1=\sqrt{\cosh c}\,(u\zeta_0+\lambda\zeta_1).
+$$
+
+Use $|(gz)_1|\le e^{c/2}$. Apart from the factor
+$\sqrt{\binom n r}\, e^{rc/2}(\cosh c)^{(n-r)/2}$, the
+absolute value of the transformed polynomial is at most
+
+$$
+|\zeta_0|^{n-r-hL}
+\big|\zeta_0^h-(\zeta_0+\lambda\zeta_1/u)^h\big|^L .
+\tag{794.2}
+$$
+
+Choose $0<\eta<1/4$ so $(1+2\eta)^h-1\le 1/2$.
+For $t=|\zeta_1|/u\le \eta$ one has $|\zeta_0|\ge 1/2$.
+Factoring $\zeta_0^h$ out of the difference in (794.2)
+bounds (794.2) by $2^{-L}$.
+For $t>\eta$ the difference is at most $1+(1+t)^h$.
+Its log is at most $\log 2+ht\le M t^2$, where
+$M=(\log 2)/\eta^2+h/\eta$. The squared first factor of
+(794.2) is at most $\exp(-(n-r-hL)u^2t^2)$.
+Take $\alpha \le 1/(8M)$. Since $n-r-hL\ge n/2$, the squared
+expression is at most $\exp(-n u^2\eta^2/4)$. In the first
+region $L\ge \alpha n u^2/2$ for large $n u^2$. Thus a single
+constant $A_h=\min(\alpha \log 2,\eta^2/4)>0$ gives
+
+$$
+\|e^{cJ_x/2}B e_r\|^2
+\le (n+1)\binom n r e^{rc}(\cosh c)^n
+                     \exp(-A_h n u^2).
+\tag{794.3}
+$$
+
+The same bound holds for each grid azimuth, since $B$ preserves
+weights modulo $h$ and hence intertwines those rotations on
+its domain. On the multiplicity space of each spin representation,
+all maps in this construction act as the identity factor.
+
+Let $P$ keep $n\ge mN/2$ and $r\le K_N$ with $K_N\to\infty$
+sufficiently slowly and $K_N\le\log\log(3N)$. Hoeffding's
+inequality for the total $J_z$, together with $|J_z|\le n$,
+bounds the discarded small-spin null mass by $e^{-m^2 N/8}$.
+On the retained spins the geometric null tail of §785 bounds
+the discarded excitation mass by
+$e^{-2(K_N+1)\operatorname{atanh}m}$, interpreted as zero
+at $m=1$. Choose the slow cutoff so that
+$\sum_{r\le K_N}\|(B-I)e_r\|^2=o(1)$ uniformly on the
+retained spins. Such a sequence exists by (794.1) for every
+fixed cutoff and uniform $n u^2\to\infty$ there.
+
+Put $H=e^{bJ_z}$ and $V=H^{-1/2}BH^{1/2}P$, extended by
+zero off the retained domain. Since $B-I$ only raises weights,
+each matrix entry of $V-P$ is at most the corresponding
+absolute entry of $B-I$. The Hilbert–Schmidt bound on each
+spin summand proves $\|V-P\|=o(1)$ on the whole space.
+Thus $W=V/(1+\|V-P\|)$ is a contraction with $\|W-P\|=o(1)$.
+For a reference test $T$, the effect
+$(I\otimes W)T(I\otimes W^\ast)$ has rejection under each null
+at most that of $T$ plus a uniform $\delta_N=o(1)$.
+Both nulls commute with $I\otimes P$. Compression changes
+the acceptance by at most the discarded null mass. The
+operator norm distance between the transformed and compressed
+effects is at most $2\|W-P\|$, since both maps are
+contractions and $\|T\|\le1$.
+
+For every grid azimuth let $S_\phi=e^{cJ_\phi/2}BP$ on
+one spin summand. By (794.3), the sum of its squared column
+norms is at most
+$\exp(L_N)(\cosh c)^n\exp(-A_h n u^2)$ for a common
+$L_N=o(\sqrt N)$. Indeed $r\le K_N$ gives
+$\binom n r\le N^{K_N}$ and there are at most $K_N+1$
+columns. Since $S_\phi$ vanishes outside $P$, its
+positive square obeys
+
+$$
+S_\phi^\ast S_\phi\preceq
+e^{L_N-A_h n u^2}(\cosh c)^n P .
+$$
+
+In the ancillary alternative the exact conjugation is
+
+$$
+\begin{aligned}
+W^\ast H^{1/2}e^{cJ_\phi} H^{1/2} W
+ &=\frac{H^{1/2}S_\phi^\ast S_\phi H^{1/2}}
+          {(1+\|V-P\|)^2}\\
+ &\preceq e^{L_N-A_h n u^2}(\cosh c)^n H P .
+\end{aligned}
+$$
+
+The last diagonal factor equals $H e^{-\gamma J_z}e^{2r\gamma}$
+on each retained weight $r$. Thus on the entire ancillary
+space, including the discarded summands and all
+multiplicities,
+
+$$
+W^\ast Q_\phi^{\otimes N} W
+ \preceq e^{-A_h mN u^2/2+L_N+2K_N\gamma}
+               G_{\rm circ}^{\otimes N}.
+$$
+
+Here both sides use $d^{N/2}$ from the exact single-copy
+factorization. The $2K_N\gamma$ term is $o(\sqrt N)$.
+The original alternatives and the reference share the
+positive tensor core $Q_0^{\otimes N}$. Tensoring it with
+this order comparison and tracing against $T$ bounds the
+cost of the transformed effect for every grid phase.
+Taking a reference optimizer at rejection
+$\epsilon-\delta_N$ gives
+
+$$
+\beta_{k,N}(\epsilon)
+ \le e^{-A_h mN u^2/2+o(\sqrt N)}
+                 \beta_{*,N}(\epsilon-\delta_N).
+$$
+
+The fixed-error expansion of the product reference
+implies that shifting $\epsilon $ by $\delta_N$ costs
+$o(\sqrt N)$. Theorem 792.1 supplies the opposite comparison
+$\beta_{\mathrm{circ},N}(\epsilon )\ge \beta_{*,N}(\epsilon )$.
+Now $N u^2/\sqrt N\to \ell^2\kappa ^2/(1-\ell^2)$, so the
+fixed-grid lower bound holds with $a_k=A_h/2$.
+Any integer sequence that fails to diverge has a constant
+subsequence. On that subsequence the lower bound excludes
+$o(\sqrt N)$ agreement. The upper bound proves agreement
+for each diverging sequence. The actual full and recovered
+versions differ only by the common reverse acceptance error
+from §780 and hence have the same second-order criterion.
+$\square $
+
