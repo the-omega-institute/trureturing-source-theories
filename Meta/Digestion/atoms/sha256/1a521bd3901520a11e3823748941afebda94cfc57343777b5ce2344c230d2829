@@ -1,0 +1,44 @@
+**Theorem 419.1 (Attained isospectral comparison disk).**
+Consider random blocks $A_\omega$ isospectral to $A$ and block
+diagonal on $\operatorname{span}(0,5)\oplus\operatorname{span}(3)$.
+Require their expected diagonals of all positive powers to agree
+with those of $A$. Then $I$ is nonempty and the attainable values
+of $\mathbb E(f(A_\omega))_{5,0}$ are exactly the closed disk of
+radius $M=\max_{x\in I}F(x)$. The boundary needs at most three
+blocks and the full disk at most six. The same disk applies if
+only the diagonals of powers $1$ and $\theta$ are fixed for some
+$0<\theta<1$.
+
+**Proof.** Power diagonals determine the three expected spectral
+diagonals by interpolation on the spectrum. For the last assertion
+the three functions $1,\lambda,\lambda^\theta$ are independent
+on three distinct nonnegative points by strict concavity. The
+eigenvalue on coordinate $3$ is $\lambda_k$ with probability $q_k$.
+Let $x$ be the unconditional spectral mass of $\lambda_1$ on
+coordinate $0$ when the two plane eigenvalues are $\lambda_1,\lambda_2$.
+The two unconditional masses at coordinate $0$ for each plane pair
+are
+
+$$
+(x,q_3-x),\qquad (a_1-x,q_2-a_1+x),\qquad
+(a_2-q_3+x,q_1-a_2+q_3-x).
+$$
+
+Their nonnegativity gives $I$. The masses at coordinate $5$ are
+obtained by swapping each pair and sum to $b_i$ as required.
+A Birkhoff decomposition of the bistochastic diagonal matrix gives
+an admissible ensemble of diagonal blocks, so $I$ is nonempty.
+
+In a plane with eigenvalues $\lambda_i,\lambda_j$, a spectral
+projector with coordinate-$0$ mass $r$ has off-diagonal modulus
+$\sqrt{r(1-r)}$ and arbitrary phase. On an event of probability
+$q_k$ with unconditional mass $u$, Cauchy–Schwarz bounds its
+weighted expected off-diagonal by $D_{ij}\sqrt{u(q_k-u)}$.
+Equality is achieved by taking one projector with mass $u/q_k$
+and a constant chosen phase, omitting events of probability zero.
+Align all three weighted phases to any chosen direction and take
+a maximizer of the continuous $F$. The triangle inequality gives
+the radius bound and the aligned construction attains the circle.
+Mix two opposite boundary ensembles to attain every interior
+point. $\square$
+

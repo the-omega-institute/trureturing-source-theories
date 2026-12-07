@@ -1,0 +1,18 @@
+## 419. The full weighted-moment disk at fixed power diagonals
+
+Use the three-level block $A$ on $(0,5,3)$ of §411, with distinct
+eigenvalues $\lambda_1<\lambda_2<\lambda_3$. Let $a_i,b_i,q_i$
+be the diagonal entries of the $\lambda_i$ spectral projector at
+$0,5,3$, respectively. The three rows sum to one and
+$a_i+b_i+q_i=1$. For a real function $f$ on the spectrum put
+$D_{ij}=|f(\lambda_i)-f(\lambda_j)|$. Set
+
+$$
+\begin{aligned}
+I={}&[\max(0,a_1-q_2,q_3-a_2),\ \min(q_3,a_1,q_1+q_3-a_2)],\\
+F(x)={}&D_{12}\sqrt{x(q_3-x)}
++D_{13}\sqrt{(a_1-x)(q_2-a_1+x)}\\
+&+D_{23}\sqrt{(a_2-q_3+x)(q_1-a_2+q_3-x)}.
+\end{aligned}
+$$
+

@@ -1899,3 +1899,193 @@ replay of the physical interface.
 [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
 
 ## 追加锚（本行以下为增补区）
+## 419. The full weighted-moment disk at fixed power diagonals
+
+Use the three-level block $A$ on $(0,5,3)$ of §411, with distinct
+eigenvalues $\lambda_1<\lambda_2<\lambda_3$. Let $a_i,b_i,q_i$
+be the diagonal entries of the $\lambda_i$ spectral projector at
+$0,5,3$, respectively. The three rows sum to one and
+$a_i+b_i+q_i=1$. For a real function $f$ on the spectrum put
+$D_{ij}=|f(\lambda_i)-f(\lambda_j)|$. Set
+
+$$
+\begin{aligned}
+I={}&[\max(0,a_1-q_2,q_3-a_2),\ \min(q_3,a_1,q_1+q_3-a_2)],\\
+F(x)={}&D_{12}\sqrt{x(q_3-x)}
++D_{13}\sqrt{(a_1-x)(q_2-a_1+x)}\\
+&+D_{23}\sqrt{(a_2-q_3+x)(q_1-a_2+q_3-x)}.
+\end{aligned}
+$$
+
+**Theorem 419.1 (Attained isospectral comparison disk).**
+Consider random blocks $A_\omega$ isospectral to $A$ and block
+diagonal on $\operatorname{span}(0,5)\oplus\operatorname{span}(3)$.
+Require their expected diagonals of all positive powers to agree
+with those of $A$. Then $I$ is nonempty and the attainable values
+of $\mathbb E(f(A_\omega))_{5,0}$ are exactly the closed disk of
+radius $M=\max_{x\in I}F(x)$. The boundary needs at most three
+blocks and the full disk at most six. The same disk applies if
+only the diagonals of powers $1$ and $\theta$ are fixed for some
+$0<\theta<1$.
+
+**Proof.** Power diagonals determine the three expected spectral
+diagonals by interpolation on the spectrum. For the last assertion
+the three functions $1,\lambda,\lambda^\theta$ are independent
+on three distinct nonnegative points by strict concavity. The
+eigenvalue on coordinate $3$ is $\lambda_k$ with probability $q_k$.
+Let $x$ be the unconditional spectral mass of $\lambda_1$ on
+coordinate $0$ when the two plane eigenvalues are $\lambda_1,\lambda_2$.
+The two unconditional masses at coordinate $0$ for each plane pair
+are
+
+$$
+(x,q_3-x),\qquad (a_1-x,q_2-a_1+x),\qquad
+(a_2-q_3+x,q_1-a_2+q_3-x).
+$$
+
+Their nonnegativity gives $I$. The masses at coordinate $5$ are
+obtained by swapping each pair and sum to $b_i$ as required.
+A Birkhoff decomposition of the bistochastic diagonal matrix gives
+an admissible ensemble of diagonal blocks, so $I$ is nonempty.
+
+In a plane with eigenvalues $\lambda_i,\lambda_j$, a spectral
+projector with coordinate-$0$ mass $r$ has off-diagonal modulus
+$\sqrt{r(1-r)}$ and arbitrary phase. On an event of probability
+$q_k$ with unconditional mass $u$, Cauchy–Schwarz bounds its
+weighted expected off-diagonal by $D_{ij}\sqrt{u(q_k-u)}$.
+Equality is achieved by taking one projector with mass $u/q_k$
+and a constant chosen phase, omitting events of probability zero.
+Align all three weighted phases to any chosen direction and take
+a maximizer of the continuous $F$. The triangle inequality gives
+the radius bound and the aligned construction attains the circle.
+Mix two opposite boundary ensembles to attain every interior
+point. $\square$
+
+## 420. A non-Fourier class of actual CAR determinants
+
+Let $f$ be the increasing physical weight of §411 with $B$ eigenvalues
+$h\ge l\ge0$, and let $z=(f(A))_{5,0}$. Denote by $c_*$ the sharp
+actual-temperature diagonal coefficient of III §143, by $\alpha$
+the coefficient in Wu's (3.54), and put $g=c_*-\alpha>0$.
+
+**Theorem 420.1 (Weighted criterion and balanced spectral diagonals).**
+The comparison with fixed power diagonals preserves the actual
+double-interface term exactly if and only if $|z|\le M$. When this
+holds, the signed CAR deficit obeys $\Delta\ge gR$ for every
+mixing strength and phase of $B$. Equivalently the phase matrix
+$H$ of §411 satisfies
+
+$$
+H\ge g\operatorname{diag}(R_+,R_-),\qquad
+(d_+-gR_+)(d_--gR_-)\ge\gamma_2^2 |z|^2.
+$$
+
+In particular these conclusions hold whenever
+$(A^x)_{00}=(A^x)_{55}$ for every $x>0$, for all real $p>1$
+and all finite physical thermal tuples. This class includes
+noncommuting compressed spectral effects and non-Fourier frames.
+
+**Proof.** By §411 the only extra signed mixed term is the
+$J_2$ term proportional to
+$\operatorname{Re}(e^{-i\phi}z)$. Matching its complex moment
+matches it for every phase. The ensemble from Theorem 419.1
+preserves all other mixed and affine terms in expectation
+through the power diagonals, and preserves spectral entropy
+through isospectrality. Each comparison has its only possible
+coherences on $0\!-\!5$ and $2\!-\!7$. Both have XOR $101$,
+so the actual signed fixed-XOR bound of III §145 gives
+$\Delta\ge gR$ under averaging. The phase Rayleigh quotient
+then gives the matrix inequality and its determinant.
+
+For simple spectrum the balanced power diagonals mean $a_i=b_i$,
+hence $a_i=(1-q_i)/2$. Taking $x=q_3/2$ maximizes each
+square root separately, giving
+
+$$
+M=(q_3D_{12}+q_2D_{13}+q_1D_{23})/2
+=a_1D_{12}+a_3D_{23}.
+$$
+
+With $r_i=(u_i)_5\overline{(u_i)_0}$ for the three normalized
+spectral vectors, row orthogonality gives $\sum_i r_i=0$ and
+$|r_i|=a_i$. Thus $z=-D_{12}r_1+D_{23}r_3$, which lies in the
+disk by the triangle inequality. Repeated spectra are covered
+by §415. A singleton $B$ spectrum gives $f=0$.
+
+For a concrete frame, take its first two rows to be
+$(\sqrt3,2,\sqrt5)/\sqrt{12}$ and
+$(\sqrt3,2i,-(3+4i)/\sqrt5)/\sqrt{12}$. They have unit norm
+and inner product zero, so they extend to a unitary. Their
+squared moduli are $a=b=(1/4,1/3,5/12)$ and the third row
+has squared moduli $q=(1/2,1/3,1/6)$. The simple-spectrum
+compression fails the commutativity criterion of §416 since
+every spectral vector has nonzero third coordinate. The
+nonuniform moduli exclude a Fourier frame. For strictly
+increasing $f$ the triangle inequality is strict because
+the three lengths $a_i<1/2$ form a nondegenerate triangle.
+The endpoints of $I$ and the maximum of $F$ are continuous
+in the frame parameters, as is seen by parametrizing $I$
+by a fixed unit interval. Hence the disk inclusion persists
+on an open neighborhood at each fixed strictly increasing
+physical weight. $\square$
+[Wu, arXiv:2610.33686v1, Remark 3.15 and (3.54)](https://arxiv.org/abs/2610.33686v1)
+
+## 421. A uniform failure of the same comparison with every coordinate present
+
+**Theorem 421.1 (Open set of strict comparison failures).**
+Take the real orthogonal frame with rows
+
+$$
+(1/\sqrt2,0,1/\sqrt2),\quad
+(-1/\sqrt6,\sqrt{2/3},1/\sqrt6),\quad
+(1/\sqrt3,1/\sqrt3,-1/\sqrt3),
+$$
+
+and multiply its first two rows by the rotation with first row
+$(C,S)$ and second row $(-S,C)$, where $C=399/401$ and $S=40/401$.
+The rotated frame has every entry nonzero. For any distinct
+nonnegative eigenvalues and any strictly increasing real $f$,
+this frame gives $z-M>(f(\lambda_3)-f(\lambda_1))/40$.
+For the physical weight and worst phase with equal mixing in
+$B$, every comparison of Theorem 419.1 has deficit exceeding
+the original deficit by more than
+$\gamma_2(f(\lambda_3)-f(\lambda_1))/40$.
+The failure persists in a neighborhood in the complex frames.
+
+**Proof.** Write $d=f(\lambda_2)-f(\lambda_1)$, $e=f(\lambda_3)-
+f(\lambda_2)$ and $B_f=d+e$. Since $C>\sqrt3S>0$ all entries
+of the rotated frame are nonzero. Its third row remains uniform
+and $a_2=2S^2/3$. The plane moment for pair $13$ is at most
+$B_f/6$. In the other two pairs the coordinate-$0$ mass of
+eigenvalue $2$ is at most $a_2$, so their combined moment
+is at most $B_f\sqrt2 S/3$. The unrotated moment is
+$\sqrt3 B_f/6$, with row-$5$ minus row-$0$ difference
+$(d-e)/3$ for the diagonal of $f(A)$. Direct rotation gives
+$z=(C^2-S^2)\sqrt3 B_f/6+CS(d-e)/3$. Hence
+
+$$
+\frac{z-M}{B_f}
+\ge \frac{(C^2-S^2)\sqrt3-2CS-1-2\sqrt2S}{6}
+> \frac{90269}{3216020}>\frac1{40}.
+$$
+
+The strict rational bound uses $\sqrt3>17/10$ and
+$\sqrt2<3/2$. With $h>l$ the physical weight is strictly
+increasing for every finite tuple and real $p>1$. The least
+possible comparison cross term at equal mixing is
+$-\gamma_2 M$ and the true one is $-\gamma_2 z$ at phase $\pi$.
+Their endpoint terms agree in expectation. Continuity gives
+the neighborhood assertion. For example, use $p=3$,
+root odds $(2,2,16)$, $A$ eigenvalues $(1,8,27)/48$,
+$B$ eigenvalues $(1,8)/48$ and three singleton masses $1/48$.
+This is a faithful physical witness. Its deficit is positive
+in the exact replay of the cubic phase family. The strict
+obstruction concerns the isospectral comparison, with the
+generic sign of the Wu determinant still open. $\square$
+
+The weighted-moment disk and its physical consequences were
+developed in an independent Codex CLI research pass. Exact rational
+and complex-radical calculations replay the displayed examples and
+the signed CAR identity in the cubic instance.
+
+## 追加锚（本行以下为增补区）
