@@ -1,0 +1,4 @@
+## 814. Trace-class estimates at one-sided modular separation
+
+Use the joint spectral coordinates of §§805 and 813, with $X=\sqrt A$ and $Y=\sqrt B$. The positive joint eigenvalues are $\lambda_a,\mu_b$, and $\beta_{ab}=\log\lambda_a-\log\mu_b$ when both are positive. For a finite matrix $H$ with rows in the joint source eigenbasis and columns in the joint reference eigenbasis, assume the columns of $H$ lie on the reference support. Assume, on its positive-source entries, that $H_{ab}\ne0$ implies $\beta_{ab}\le u$.
+

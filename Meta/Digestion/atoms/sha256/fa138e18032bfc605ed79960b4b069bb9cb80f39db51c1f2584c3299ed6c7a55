@@ -1,0 +1,24 @@
+**Theorem 816.1 (A source-rank-free coefficient-four sector).** Use the conditions of Theorem 815.1, and let $Q_1$ be the rare retained reference projection. Suppose there are projections $E$ commuting with $B$ such that
+$$
+\frac{\operatorname{Tr}BE}{q}e^{-b/2}\longrightarrow0,
+\qquad
+\frac{\operatorname{Tr}[Q_1 B(I-E)]}{q}=o(\Delta).
+$$
+Then $\limsup e^2/\Delta\le4$. In particular this holds for every reference that commutes with the lifted $Q_1$, by taking $E=Q_1$. In that case $\operatorname{Tr}(BQ_1)=q$ by partial trace and the complementary rare-reference mass is zero. The source rank and environment dimension may grow arbitrarily.
+
+*Proof.* Choose the joint reference eigenbasis to diagonalize $E$ as well. In both cases of Theorem 815.1 the immediate predecessor of $g_0+b$ is $g_0$. On the positive-source entries of $H_+$, the native frequency lies below the upper representative and the upper representative was unselected. It therefore lies at or below the midpoint $g_0+b/2$. Lemma 814.1 with this bound gives
+$$
+\|XH_+E\|_1
+\le \left(p_0e^{-b/2}\frac{\operatorname{Tr}BE}{q}\right)^{1/2}
+       \|H_+E\|_2
+=o(\sqrt\Delta),
+$$
+since $e^{g_0+b}=p_0/q$. The unmasked reference amplitude of the upper cell is $\sqrt{p_0/q}\,P_0Q_1Y$. The entrywise mask only deletes terms in its Hilbert–Schmidt norm, so
+$$
+\|H_+(I-E)\|_2^2
+\le\frac{p_0}{q}\|P_0Q_1Y(I-E)\|_2^2
+\le\frac{p_0}{q}\operatorname{Tr}[Q_1 B(I-E)]
+=o(\Delta).
+$$
+It follows that $\|XH_+\|_1=o(\sqrt\Delta)$, and Theorem 815.1 bounds the selected contribution by $(2+o(1))\sqrt\Delta$ in trace norm. $\square$
+

@@ -4632,3 +4632,95 @@ $$
 The remaining source rows contribute at most $\sqrt{w_\tau}\|H_R\|_2=o(\sqrt\Delta)$ after multiplication by $X$. Thus $\|XH_R\|_1=o(\sqrt\Delta)$, and the trace decomposition gives the result. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 814. Trace-class estimates at one-sided modular separation
+
+Use the joint spectral coordinates of §§805 and 813, with $X=\sqrt A$ and $Y=\sqrt B$. The positive joint eigenvalues are $\lambda_a,\mu_b$, and $\beta_{ab}=\log\lambda_a-\log\mu_b$ when both are positive. For a finite matrix $H$ with rows in the joint source eigenbasis and columns in the joint reference eigenbasis, assume the columns of $H$ lie on the reference support. Assume, on its positive-source entries, that $H_{ab}\ne0$ implies $\beta_{ab}\le u$.
+
+**Lemma 814.1 (One-sided frequency bound in trace norm).** For every projection $E$ commuting with $B$,
+$$
+\|XH E\|_1\le e^{u/2}\|H E\|_2
+                 \bigl(\operatorname{Tr}BE\bigr)^{1/2}.
+$$
+
+*Proof.* Use the Cauchy characteristic function
+$$
+e^{-|s|/2}
+=\frac1{2\pi}\int_{\mathbb R}\frac{e^{its}}{t^2+1/4}\,dt .
+$$
+The integral weight has mass one. On the two positive joint supports, multiplication of an entry by $e^{-|\beta_{ab}-u|/2}$ is therefore a probability average of the maps $M\mapsto e^{-itu}A^{it}M B^{-it}$. These maps are contractions for the trace norm, with powers taken on the corresponding supports.
+
+Apply the average to $\Pi_A H E Y$, where $\Pi_A$ is the support projection of $A$. The support condition depends only on the pair of eigenvalues. Multiplication by $E$ preserves it because $E$ acts within reference eigenspaces. For every nonzero entry, $\beta_{ab}-u\le0$, so
+$$
+e^{u/2}\sqrt{\mu_b}\,e^{-|\beta_{ab}-u|/2}=\sqrt{\lambda_a}.
+$$
+The resulting matrix after the factor $e^{u/2}$ is $XHE$. Schatten Hölder bounds $\|\Pi_A H E Y\|_1$ by $\|HE\|_2(\operatorname{Tr}BE)^{1/2}$. $\square$
+
+## 815. Ordinary Petz coefficient eight in two qubit collapse regimes
+
+Consider a sequence of actual supported finite CPTP data in Stinespring partial-trace coordinates, with simple positive retained qubit marginals $P,Q$. Write their log odds as $a=\log(p_0/p)$ and $b=\log(q_0/q)$, with $p_0=1-p$, $q_0=1-q$. Put $g_0=\log(p_0/q_0)$. The frequencies of cells $00,11,10,01$ are respectively $g_0,g_0+b-a,g_0-a,g_0+b$. Assume $0<\Delta\to0$, and one of the following conditions.
+
+- $a,b\to\infty$ and $b-a\to0$. Group $00,11$ at representative $g_0$ and use the other two cells as singletons.
+- $a,b,a-b\to\infty$. Treat the four cells as singletons.
+
+In both cases the minimum representative spacing $d$ tends to infinity. Let $D_J$ be the matrix of selected grouped discrepancies, defined as in §813 with nearest representative selection and an empty selection at a zero joint eigenvalue. For each cluster $C$ put $H_C$ equal to its actual reference amplitude at entries unselected for $C$ where $\mu_b e^{g_C}>\lambda_a$, and zero elsewhere. Let $H_+$ be the term for singleton $01$. Put $S=P^{1/2}Q^{-1/2}Y$ and $e=\|A-S^*S\|_1$.
+
+**Theorem 815.1 (Single surviving reference contribution).** Under either condition,
+$$
+\begin{aligned}
+\|D_J\|_2^2+\|H_+\|_2^2&\le(1+o(1))\Delta,\\
+\bigl\|A-S^*S-(XD_J+D_J^*X-XH_+-H_+^*X)\bigr\|_1
+&=o(\sqrt\Delta),\\
+\limsup\frac{e^2}{\Delta}&\le8 .
+\end{aligned}
+$$
+These limits are uniform in the environment dimension and require neither source-rank control nor reference block diagonality.
+
+*Proof.* In the merging case use §813 with $R=1$. The squared norm of the grouped discrepancy array is at most $(1+o(1))\Delta$ by Proposition 812.2, and the discarded source array has norm $o(\sqrt\Delta)$ by Theorem 812.1. In the separated case the same two array bounds follow from §§805 and 807, and the expansion in §808 applies at $R=1$. In both cases the array entries selected for $D_J$ and those masked for $H_+$ are disjoint. The latter equal the masked source entries minus the masked discrepancy entries. Since $H_+$ is a singleton, its Hilbert–Schmidt norm is the norm of this array. Taking the Euclidean norm of the direct sum and using the discarded source bound proves the first estimate.
+
+Every $H_C$ has Hilbert–Schmidt norm $O(\sqrt\Delta)$ by the same array bounds and the bounded number of cells. At a nonzero positive-source entry of $H_C$, $\beta_{ab}<g_C$, and unselectedness gives $\beta_{ab}\le g_C-d/2$. Lemma 814.1 gives
+$$
+\|XH_C\|_1\le e^{g_C/2-d/4}\|H_C\|_2 .
+$$
+In the merging case $g_C\le g_0$ for the central and lower clusters. In the second case $b-a<0$ eventually and all representatives other than $g_0+b$ are at most $g_0$. In both cases $g_0\to0$. Thus all terms other than $H_+$ contribute $o(\sqrt\Delta)$ to the Hermitian reference sum in the respective trace expansion. This proves the second estimate. Finally
+$$
+e/2\le \|D_J\|_2+\|H_+\|_2+o(\sqrt\Delta)
+\le(\sqrt2+o(1))\sqrt\Delta
+$$
+by Schatten Hölder and the first estimate. $\square$
+
+**Corollary 815.2 (Necessary upper-cell mass at score six).** If $\liminf e^2/\Delta\ge6$ under the conditions of Theorem 815.1, then
+$$
+\liminf\frac{\|H_+\|_2^2}{\Delta}\ge\frac{2-\sqrt3}{4}.
+$$
+If $e^2/\Delta\to8$, the normalized squared norms of $D_J$ and $H_+$ each converge to $1/2$.
+
+*Proof.* Pass to a subsequence on which $\|H_+\|_2/\sqrt\Delta$ converges to $v\in[0,1]$. Theorem 815.1 gives the upper score bound $4(\sqrt{1-v^2}+v)^2$ along this subsequence. For it to be at least six, one must have $v^2(1-v^2)\ge1/16$, giving the stated lower endpoint. At score eight, equality in the two-term Cauchy–Schwarz estimate forces both normalized squared norms to converge to $1/2$. $\square$
+
+## 816. Reference spectral concentration at the upper cell
+
+**Theorem 816.1 (A source-rank-free coefficient-four sector).** Use the conditions of Theorem 815.1, and let $Q_1$ be the rare retained reference projection. Suppose there are projections $E$ commuting with $B$ such that
+$$
+\frac{\operatorname{Tr}BE}{q}e^{-b/2}\longrightarrow0,
+\qquad
+\frac{\operatorname{Tr}[Q_1 B(I-E)]}{q}=o(\Delta).
+$$
+Then $\limsup e^2/\Delta\le4$. In particular this holds for every reference that commutes with the lifted $Q_1$, by taking $E=Q_1$. In that case $\operatorname{Tr}(BQ_1)=q$ by partial trace and the complementary rare-reference mass is zero. The source rank and environment dimension may grow arbitrarily.
+
+*Proof.* Choose the joint reference eigenbasis to diagonalize $E$ as well. In both cases of Theorem 815.1 the immediate predecessor of $g_0+b$ is $g_0$. On the positive-source entries of $H_+$, the native frequency lies below the upper representative and the upper representative was unselected. It therefore lies at or below the midpoint $g_0+b/2$. Lemma 814.1 with this bound gives
+$$
+\|XH_+E\|_1
+\le \left(p_0e^{-b/2}\frac{\operatorname{Tr}BE}{q}\right)^{1/2}
+       \|H_+E\|_2
+=o(\sqrt\Delta),
+$$
+since $e^{g_0+b}=p_0/q$. The unmasked reference amplitude of the upper cell is $\sqrt{p_0/q}\,P_0Q_1Y$. The entrywise mask only deletes terms in its Hilbert–Schmidt norm, so
+$$
+\|H_+(I-E)\|_2^2
+\le\frac{p_0}{q}\|P_0Q_1Y(I-E)\|_2^2
+\le\frac{p_0}{q}\operatorname{Tr}[Q_1 B(I-E)]
+=o(\Delta).
+$$
+It follows that $\|XH_+\|_1=o(\sqrt\Delta)$, and Theorem 815.1 bounds the selected contribution by $(2+o(1))\sqrt\Delta$ in trace norm. $\square$
+
+## 追加锚（本行以下为增补区）

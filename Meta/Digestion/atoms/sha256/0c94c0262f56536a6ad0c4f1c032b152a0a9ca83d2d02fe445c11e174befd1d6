@@ -1,0 +1,24 @@
+**Theorem 815.1 (Single surviving reference contribution).** Under either condition,
+$$
+\begin{aligned}
+\|D_J\|_2^2+\|H_+\|_2^2&\le(1+o(1))\Delta,\\
+\bigl\|A-S^*S-(XD_J+D_J^*X-XH_+-H_+^*X)\bigr\|_1
+&=o(\sqrt\Delta),\\
+\limsup\frac{e^2}{\Delta}&\le8 .
+\end{aligned}
+$$
+These limits are uniform in the environment dimension and require neither source-rank control nor reference block diagonality.
+
+*Proof.* In the merging case use §813 with $R=1$. The squared norm of the grouped discrepancy array is at most $(1+o(1))\Delta$ by Proposition 812.2, and the discarded source array has norm $o(\sqrt\Delta)$ by Theorem 812.1. In the separated case the same two array bounds follow from §§805 and 807, and the expansion in §808 applies at $R=1$. In both cases the array entries selected for $D_J$ and those masked for $H_+$ are disjoint. The latter equal the masked source entries minus the masked discrepancy entries. Since $H_+$ is a singleton, its Hilbert–Schmidt norm is the norm of this array. Taking the Euclidean norm of the direct sum and using the discarded source bound proves the first estimate.
+
+Every $H_C$ has Hilbert–Schmidt norm $O(\sqrt\Delta)$ by the same array bounds and the bounded number of cells. At a nonzero positive-source entry of $H_C$, $\beta_{ab}<g_C$, and unselectedness gives $\beta_{ab}\le g_C-d/2$. Lemma 814.1 gives
+$$
+\|XH_C\|_1\le e^{g_C/2-d/4}\|H_C\|_2 .
+$$
+In the merging case $g_C\le g_0$ for the central and lower clusters. In the second case $b-a<0$ eventually and all representatives other than $g_0+b$ are at most $g_0$. In both cases $g_0\to0$. Thus all terms other than $H_+$ contribute $o(\sqrt\Delta)$ to the Hermitian reference sum in the respective trace expansion. This proves the second estimate. Finally
+$$
+e/2\le \|D_J\|_2+\|H_+\|_2+o(\sqrt\Delta)
+\le(\sqrt2+o(1))\sqrt\Delta
+$$
+by Schatten Hölder and the first estimate. $\square$
+
