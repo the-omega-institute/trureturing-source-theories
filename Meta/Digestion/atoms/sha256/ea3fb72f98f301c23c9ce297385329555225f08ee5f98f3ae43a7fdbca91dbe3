@@ -1,0 +1,12 @@
+## 425. A nonflat three-CAR family at fixed temperature
+
+Set the Gibbs odds to $(8,8,4096)$ and let
+$x=(a,8,28-a)$ for $a\in[99/100,101/100]$.
+For $t\in[0,1/20]$ set $C=(1-t^2)/(1+t^2)$,
+$S=2t/(1+t^2)$. Let $U(t)$ be the frame of §421 with this
+row rotation. On $(0,5,3)$ take the spectrum $x/48$ in that
+frame, with arbitrary additional diagonal occupation phases.
+On $(2,7)$ take $B=(I+7vv^\ast)/48$ with
+$v=(c,e^{i\phi}s)$, $c^2+s^2=1$, and take the three singleton
+masses to be $1/48$.
+

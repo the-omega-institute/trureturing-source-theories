@@ -1,0 +1,15 @@
+## 424. Spectral moments of the signed physical energy
+
+Use the signed physical normalization of §411. Let $A_j=e^{b_j}$,
+$\beta=\max_j b_j>0$ and $\theta=1/p$, where $p>1$. For a faithful
+density with eigenpairs $(\lambda_i,u_i)$ set
+$d_{jik}=\log(A_j\lambda_i/\lambda_k)$ and
+$P_{jik}=|\langle u_i,J_j u_k\rangle|^2$. Define
+
+$$
+T_n=\sum_{j,i,k}\frac{\sqrt{A_j\lambda_i\lambda_k}}{1+A_j}
+          (d_{jik}/\beta)^{2n}P_{jik},
+\qquad
+C_n=T_n-\frac{R}{2\beta\sinh(\beta/2)} .
+$$
+

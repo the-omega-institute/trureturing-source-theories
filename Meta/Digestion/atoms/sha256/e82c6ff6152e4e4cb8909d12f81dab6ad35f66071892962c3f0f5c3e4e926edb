@@ -1,0 +1,70 @@
+**Theorem 425.1 (Uniform signed determinant on the nonflat strip).**
+For every such density and every real $p>1$, the actual phase
+matrix in §411 satisfies
+
+$$
+H_p\ge \frac{42849}{62500}I,\qquad
+H_p\ge \frac1{10}\operatorname{diag}(R(Q_+),R(Q_-))
+                +\frac{1181}{15625} I .
+$$
+
+This includes the former $(1,8,27)/48$ frame at the fully nonzero
+rotation $t=1/20$, which lies strictly outside the comparison disk.
+
+**Proof.** For the real frame let $a_i,b_i,q_i$ be its squared
+entries in the respective rows $0,5,3$ and $r_i$ the product of its
+entries in rows $0,5$. In particular $q_i=1/3$. Write
+$k_j(x,y)=\sqrt{A_jxy}[\log(A_jx/y)/\beta]^{2n}/(1+A_j)$
+in mass units before dividing by $48$, and put
+
+$$
+F_i=a_i k_1(x_i,1)+b_i k_1(1,x_i)+q_i k_2(1,x_i)
+             +a_i k_3(x_i,1)+b_i k_3(1,x_i).
+$$
+
+The endpoint and mixed entries of $T_n$ are
+
+$$
+\begin{aligned}
+48 T_n^+={}&\sum_i[F_i+q_i k_1(x_i,1)+a_i k_2(x_i,8)
+                    +b_i k_2(x_i,1)+q_i k_3(8,x_i)]
+                    +k_1(8,1)+k_2(1,1)+k_3(1,1),\\
+48 T_n^-={}&\sum_i[F_i+q_i k_1(x_i,8)+a_i k_2(x_i,1)
+                    +b_i k_2(x_i,8)+q_i k_3(1,x_i)]
+                    +k_1(1,1)+k_2(1,1)+k_3(1,8),\\
+48 o_n={}&\sum_i r_i[k_2(x_i,1)-k_2(x_i,8)].
+\end{aligned}
+$$
+
+These formulas follow by expanding the occupation edges of §411.
+In particular the double interface is $|0\rangle\langle2|
+-|5\rangle\langle7|$, so its high-$B$ spectral weight has
+mixed term $-2r_i cs\cos\phi$. The other edge contributions
+give the displayed one-variable terms. Diagonal occupation
+phases only multiply the off-diagonal matrix entry by a unit
+scalar and hence preserve every matrix bound.
+
+For the endpoint with mass $h\in\{8,1\}$ on occupation $2$,
+let $d_0=\sum_i a_i x_i$, $d_5=\sum_i b_i x_i$ and
+$(q_1,q_2,q_3)=(d_0+13+h,d_0+2+d_5,d_0+h+2)/48$.
+The exact entropy is
+
+$$
+R_h=\frac{\sum_i x_i\log x_i+8\log8}{48}-\log48+
+2\log9+\log4097
+-3\log2(1-q_1)-3\log2(1-q_2)-12\log2(1-q_3),
+$$
+
+where $\log2$ in the last terms is the constant $\log(2)$.
+Thus $C_n$ is the phase Rayleigh quotient of the matrix $M_n$
+with diagonal $T_n^\pm-R_{8,1}/[2\beta\sinh(\beta/2)]$ and
+off-diagonal $o_n$.
+
+A finite rational interval calculation gives the following
+uniform enclosing bounds.
+
+| $n$ | Lower bound on both diagonal entries | Upper bound on $|o_n|$ |
+| --- | --- | --- |
+| 1 | $11/500$ | $1/2500$ |
+| 2 | $37/10000$ | $103/100000$ |
+| 3 | $17/10000$ | $61/100000$ |
