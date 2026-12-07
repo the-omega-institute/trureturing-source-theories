@@ -4485,3 +4485,45 @@ $$
 The first inequality uses one Hilbert–Schmidt pairing over all shallow coordinates, and the last bound uses $c\le1$ and Lemma 864.2. Any orthonormal actual tail spectral basis gives this same contraction block. The main squared dual cost uses $B_*\otimes\widehat\tau$ against $W_{GG}^2$, with $R_v\le B_*$ and $\operatorname{Tr}B_*\le3/2$. The sum is at most $3/2$ since both blocks use one full-space contraction $W$. The baseline and actual-marginal errors use §889 as before. For the bounded $D_P$ cases use the reduction in §891. The same weighted normalized root and source-factor estimates give squared purification distance $O(\Delta)$ to the common actual Petz factor. Its product recovery estimate follows as in Corollary 879.2. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 897. Coherent tails approaching singular relative order
+
+**Corollary 897.1 (Coefficient six with increasing relative coherence).** In Theorem 896.1 allow the upper bound $\kappa<1$ on the relative coherence to vary, and put $\omega=1+\log(1/(1-\kappa))$. Assume
+$$
+\omega=o\!\left(\min\{\log(1/r),\log(1/h^2)\}\right),
+\qquad
+t\sqrt{\frac{\omega}{1-\kappa}}\longrightarrow0 .
+$$
+Then $\limsup e^2/\Delta\le6$ on positive loss in the same physical chart. Under the common-reference assumptions of Corollary 879.2, the common product return has normalized trace-distance error at most $\sqrt{1-(1-C\Delta_*)_+^{2N}}$ for $N$ copies, with $C$ uniform in $\kappa$. Its two-way deficiency tends to zero when $N\Delta_*\to0$.
+
+*Proof.* Write $s,\Lambda,L,\ell,J,J_0$ as in §896. The upper comparison $N\le2D$ keeps the same uniform logarithmic penalty $L$. The lower comparison $N\ge(1-\kappa)D$ gives $\|J-J_0\|\le C\omega$. Use depth $d=\sqrt{\omega\ell}$ in the spectral split of §896. Then $\omega=o(d)$, $d=o(\ell)$ and $\omega=o(\Lambda)$. The shallow low-space leakage parameter still satisfies $e^d r(1+\log(1/r))\to0$, even after multiplication by any fixed power of $d$ or $\ell$. If the shallow subspace is nonzero, $se^{-d}\le Cr$ gives $\ell\le\Lambda+d+C$ and hence $d=o(\Lambda)$.
+
+In the reference Schur bound the relative bracket has norm $O(t/\sqrt{1-\kappa})=o(1)$. The integrated mixed error costs at most
+$$
+C\frac{t^2}{1-\kappa}(\mathcal H+\mu).
+$$
+Indeed $V_{\rm br}^*(M+\xi I)^{-1}V_{\rm br}\le Ct^2D\le Ct^2N/(1-\kappa)$, which bounds the integral of the Schur-remainder form in §894. The global comparison of the source tail with the baseline factor costs the same bound. Proposition 895.1 gives a compressed integral lower bound $c/\omega$. Its discarded part beyond $\xi=1$ is $O(r)=o(1/\omega)$. Thus retain
+$$
+R_b=\frac{c_b}{\omega}\,t^2\|G\|_2^2 .
+$$
+
+The forward raw and linear scalar estimates of §896 are independent of $\kappa$. Its two log inverses still have norm $O(1/\ell)$, and the resolvent identity changes the linear inverse comparison error to $O(\omega\|U_D\|_2/\ell)$ and the quadratic error to $O(\omega(1+\omega/\ell)\|U_D\|_2^2)$. The low-space square correction has cost $O(\delta^2 T_S+\omega^2\|U_D\|_2^2/\ell)$, with the same $\delta$ as in §896 at the new cutoff. Both deep costs are absorbed by $R_D'=c_1\min(d,\Lambda)\|U_D\|_2^2$ since $\omega=o(\min(d,\Lambda))$. The norm of the deep-shallow inverse crossing is bounded by $C(\omega\|U_D\|_2/\ell+\delta\sqrt{T_S})\sqrt{(1+d)T_S}$. When it is present, $d=o(\Lambda)$, so $\min(d,\Lambda)=d$ eventually. This and $\omega=o(\ell)$ make the crossing $o(T_S+R_D')$. The unweighted deep centre remains $O(\|U_D\|_2+\delta\sqrt{T_S})$. Thus the forward completed energy and negligibility of its centre persist.
+
+The reverse replacement by $V(-\log D)$ has linear error $C(1+\omega)\|V\|_2$ and raw quadratic error $C(1+\omega)\|V\|_2^2$. Together with the low physical inverse, these give a deficit at most $C(1+\Lambda)^2\|V\|_2^2=o(R_b)$ and fitted centre $o(\sqrt{R_b})$. Here $\omega=o(\Lambda)$ and $\|V\|_2^2\le Cs\omega R_b$. In the deep forward-reverse crossing the low physical inverse gives $C(\delta\sqrt{T_S}+(\omega/\ell)\|U_D\|_2)$ in place of the corresponding fixed-$\kappa$ estimate in §896. The error from the reverse log replacement couples with $\|k_D L^{-1}\|_2$ and so costs at most $C(1+\omega)\|V\|_2(\|U_D\|_2+\delta\sqrt{T_S})$. All mixed terms are negligible by $h$ times any fixed power of $\Lambda$ tending to zero. The shallow terms use $d=o(\Lambda)$ when present. This proves $\mu=o(\mathscr E)$ for the completed global energy with the new reverse payment.
+
+The graph-restoration estimate retains the same reciprocal depth factors. Replacing logarithms by those of $D$ now costs at most $C\omega(\|F\|_2+\|G\|_2)=O(\omega\sqrt r)=o(1)$ in its bridge moment bounds. The raw reverse quadratic divided by the depth factors is controlled by $C(1+\Lambda)\|V\|_2^2=o(R_b)$. Consequently the proof yields $\Delta\ge(1-o(1))(\mathcal H+\mathscr E)$.
+
+For the normalized Sylvester term the shallow forward, deep forward, and main bounds are as in §896. The reverse part has weighted norm $O(\sqrt{\omega R_b})$. Its linear return is suppressed by $h+\sqrt r$, so the reverse return is still $o(\sqrt{\mathscr E})$. The relative perturbation in the square-root expansion is $O(t/\sqrt{1-\kappa})$. It multiplies the weighted linear scale $O(\sqrt{\omega\mathscr E})$ in the nonlinear remainder, which therefore is $o(\sqrt{\mathscr E})$ by the second hypothesis. The quadratic return has the same bound since the weighted linear term is also $O(t/\sqrt{1-\kappa})$ in absolute norm by the relative order and the bridge factorizations. The leading main and shallow energy and their common contraction budget are identical to those in §896. This proves the coefficient-six estimate, including the bounded-$D_P$ case of §891. For the common recovery, use the freedom to choose the row space of a purification. Let $M=\sqrt P Q^{-1/2}\sqrt B$ be the actual Petz factor and let $M_0$ be its baseline factor, block diagonal in the main and tail environment split. The main block $M_{0,G}$ has a fixed singular-value floor after retained normalization. The normalized baseline tail block has norm $O(\sqrt r)$. The reverse linear tail-row, main-column block $D_{TG}$ in $M-M_0$ has norm $O(\sqrt{\omega R_b})$ in Hilbert–Schmidt norm and $O(t)$ in operator norm, by the high-main square-root denominator and the bound on $\|G\|_2$. The rest of $M-M_0$ is $O(\sqrt{\mathscr E})$ in Hilbert–Schmidt norm by the preceding root estimates.
+
+Set $Z=D_{TG}M_{0,G}^{-1}$ and let $S_{\rm row}$ be skew-adjoint with blocks $(S_{\rm row})_{TG}=-Z$, $(S_{\rm row})_{GT}=Z^*$ and zero diagonal blocks. Then $\|S_{\rm row}\|=O(t)$, and $S_{\rm row}M_0$ cancels $D_{TG}$ while adding an opposite block of size at most $C\sqrt{r\omega R_b}=o(\sqrt{\mathscr E})$. Furthermore,
+$$
+\begin{aligned}
+\|(e^{S_{\rm row}}-I-S_{\rm row})M_0\|_2
+&\le C\|S_{\rm row}\|\|S_{\rm row}M_0\|_2,\\
+\|(e^{S_{\rm row}}-I)(M-M_0)\|_2
+&\le C\|S_{\rm row}\|\|M-M_0\|_2.
+\end{aligned}
+$$
+Both bounds are $O(t\sqrt{\omega\mathscr E})=o(\sqrt{\mathscr E})$. Hence the row-rotated factor $e^{S_{\rm row}}M$ lies within $C\sqrt{\mathscr E}$ of $M_0$. It purifies the same ordinary Petz return since the rotation is unitary. The source factor is within $C\sqrt{\mathcal H+\mathscr E}$ of the baseline by the source and marginal estimates of §889. Thus the physical source and actual return admit purifications at squared distance $O(\Delta)$ with uniform constant. The row rotation is a choice of purification for each source. The channel remains the same ordinary Petz return for all labels. Tensoring these purifications proves the stated bound. $\square$
+
+## 追加锚（本行以下为增补区）
