@@ -4927,3 +4927,56 @@ The order of limits is valid because the trace norms and energies involved are $
 *Proof.* On a fixed compact $x$ range the resolvent formula and the triangle inequality show that removing $c/(u+s)$ changes the energy norm by $o(\sqrt\Delta)$ in the sum over these pairs. Indeed $u$ stays close to one, the integral of $w_r/(u+s)^2$ is uniformly bounded there, and $\sum |c|^2=o(\Delta)$. The singleton resolvent energy for coefficient $D_C$ at $r$ is $|D_C|^2\,2(r-1-\log r)/(r-1)^2$ with its continuous value at one. The Jensen estimate of Theorem 818.1 and trace duality with weight $(2\lambda_a+e^{g_0}\mu_b)/3$ now give $v^2\le\mathcal R+o(\Delta)$, applying the same truncation and trace-tail arguments as in Theorem 821.2. Combining with the array budget gives coefficient six. Finally $\|D_1\|_2\le2\sqrt p$ by the two physical cell masses of §811.2, so the stated population condition suffices. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 822. The opposite separated collapse
+
+Let $A,B$ be supported finite joint states as in §805 with simple positive qubit marginals $P,Q$. Use the notation of §815 and assume $a,b,b-a\to+\infty$ and $0<\Delta\to0$. The frequencies $f_{10},f_{00},f_{11},f_{01}$ are strictly ordered for all sufficiently late data, with minimum spacing $d=\min(a,b-a)\to\infty$. Use nearest-frequency selection, empty on zero joint eigenvalues. Let $D_i$ be the full discrepancy of cell $i$, $D_{J,i}$ its selected matrix, and $H_i$ its unselected reference amplitude on entries with $\mu_b e^{f_i}>\lambda_a$, as in §808 with $R=1$. Set $X=\sqrt A$ and $Y=\sqrt B$.
+
+**Lemma 822.1 (Trace estimate with a retained projection on the right).** Let $H$ be a mixed joint-spectral matrix supported on the positive reference columns. Suppose every nonzero entry on a positive source row satisfies $\beta_{ab}\le u$. For any orthogonal projection $T$ on the joint space,
+$$
+\|XHT\|_1\le e^{u/2}\|H\|_2\sqrt{\operatorname{Tr}(BT)}.
+$$
+
+*Proof.* For a contraction $W$, write the trace pairing as $\langle WT,XH\rangle_2$. By Cauchy–Schwarz its modulus is at most $\|H\|_2$ times the square root of the sum of $\lambda_a|\langle u_a,WTv_b\rangle|^2$ over the nonzero entries of $XH$. Use $\lambda_a\le e^u\mu_b$ on these entries. Summing over all source rows bounds the latter sum by $e^u\sum_b\mu_b\|WTv_b\|^2\le e^u\operatorname{Tr}(BT)$. Take the supremum over $W$. $\square$
+
+**Theorem 822.2 (Coefficient six in the opposite separated collapse).** Under the conditions of this section the trace error $e=\|A-YQ^{-1/2}PQ^{-1/2}Y\|_1$ of the ordinary Petz return satisfies $\limsup e^2/\Delta\le6$. The source rank, joint spectral floors, coherence and environment dimension may vary arbitrarily.
+
+*Proof.* §§805 and 807 give a discarded source norm $o(\sqrt\Delta)$ and a full discrepancy array budget $\sum_i\|D_i\|_2^2\le\mathcal L+o(\Delta)$. In Hilbert–Schmidt norm, $D_i=D_{J,i}-H_i+o(\sqrt\Delta)$ for each cell. The difference consists of the unselected source amplitude minus the unselected reference amplitude where the latter has squared entry at most the former's squared entry. In particular $\|H_i\|_2=O(\sqrt\Delta)$. Set $G=D_{J,01}-H_{01}$. By §808 the Hermitian linear residual consists of the four terms $X(D_{J,i}-H_i)$ and their adjoints, up to $o(\sqrt\Delta)$ in trace norm.
+
+The $10$ cell has negligible trace contribution. On positive source rows the $H_{10}$ mask can only occur at $\beta_{ab}\le f_{10}-d/2$. Selection of $10$ gives $\beta_{ab}\le g_0-a/2$. Both bounds tend to $-\infty$, so Lemma 822.1 with $T=I$ applies to both terms. The same estimate applies to $H_{00}$, whose frequency bound is $g_0-d/2$.
+
+Next, $\|XD_{J,00}Q_1\|_1=o(\sqrt\Delta)$. Fix small $h>0$ and split the selected entries at $\beta_{ab}=g_0+4/h$. On the lower part Lemma 822.1 gives $O_h(\sqrt{q\Delta})$. On the upper part, $x=\beta_{ab}-g_0>4/h$ implies $\int_h^{2h}|e^{itx}-1|^2dt\ge h$ by direct integration. The proof of Lemma 817.1 applies to this singleton in the present four-frequency geometry. With $\kappa_-(2h)\ge c/h^2$ for a universal $c>0$ and sufficiently small $h$, it gives
+$$
+\sum_{\substack{J=\{00\}\\x>4/h}} |A_{00}(a,b)|^2\le C h(\mathcal R+o(\Delta)).
+$$
+Here $A_i(a,b)=\sqrt{\lambda_a}z_i(a,b)$ and the error is for fixed $h$. Since $|D_{00}|\le |A_{00}|$ on this upper part, Schatten Hölder gives a trace bound $O(\sqrt h)\sqrt\Delta+o(\sqrt\Delta)$. Take the sequence limit and then $h\downarrow0$. Thus the surviving $00$ term can be replaced by $XD_{J,00}Q_0$.
+
+For $11$, reunite the selected and amplified parts into $D_{11}$ using the Hilbert–Schmidt approximation. The physical identity $D_{11}=XP_1Q_1-\sqrt{p/q}\,P_1Q_1Y$ implies that $D_{11}Q_0$ is in the lifted $P_1$ range. Therefore $\|XD_{11}Q_0\|_1\le\|XP_1\|_2\|D_{11}Q_0\|_2=O(\sqrt{p\Delta})$. For the remaining right projection, Lemma 822.1 with $T=Q_1$ and $u=f_{11}-d/2$ gives
+$$
+\|XH_{11}Q_1\|_1\le e^{-d/4}\sqrt p\,\|H_{11}\|_2=o(\sqrt\Delta),
+$$
+using $e^{f_{11}}\operatorname{Tr}(BQ_1)=p$. Consequently the surviving $11$ term can be replaced by $XD_{J,11}Q_1$.
+
+Write $C=D_{J,00}Q_0+D_{J,11}Q_1$ and $v=\|XC\|_1$. On selected positive joint pairs let $r_i=e^{(f_i-\beta_{ab})/2}$. The uniform truncated singleton estimate of Theorem 818.1 gives
+$$
+\sum_{i\in\{00,11\}}\sum_{J=\{i\}}\frac{3|D_{J,i}(a,b)|^2}{2+r_i^2}\le \mathcal R+o(\Delta).
+$$
+To obtain this simultaneous bound, restrict the nonnegative Hardy integrals to the union of the two disjoint selected sets and truncate the lower boundary at $|t|\ge\epsilon$. On each set the other singleton source arrays together have norm $o(\sqrt\Delta)$ by §805, and their reference arrays have norm $O(\sqrt\Delta)$ by the logistic bound. For each other cell the squared norm of the tilted quarter array is bounded by the product of its source and reference norms by entrywise Cauchy–Schwarz. The unselected terms and their contribution to the native coefficient thus introduce $o(\sqrt\Delta)$ of error in weighted norm for fixed $\epsilon$, as in Lemma 817.1. The demodulated singleton functions are $A_i(e^{itx}-1)$ and $A_i(e^{itx}-e^{-x/4})$ where $x=\beta_{ab}-f_i$. Apply the scalar lower bound and its uniform truncation in Theorem 818.1 to each $x$. Take the sequence limit and then let the relative truncation error tend to zero.
+
+For any contraction $W$, pair $XD_{J,00}$ with $WQ_0$ and $XD_{J,11}$ with $WQ_1$. Weighted Cauchy–Schwarz bounds the squared trace pairing by the preceding Hardy sum times
+$$
+\sum_{j=0}^1\sum_{J=\{jj\}}
+|\langle u_a,WQ_jv_b\rangle|^2\,
+\frac{2\lambda_a+e^{f_{jj}}\mu_b}{3}.
+$$
+For the source weight, summing on all reference columns gives $\|Q_jW^*u_a\|^2$ and the sum over $j$ is at most one. For the reference weight, summing on all source rows gives $\|WQ_jv_b\|^2\le\|Q_jv_b\|^2$. The factor is therefore at most $(2\operatorname{Tr}A+e^{f_{00}}q_0+e^{f_{11}}q)/3=1$. It follows that $v^2\le\mathcal R+o(\Delta)$.
+
+The selected and amplified $01$ arrays have disjoint support. Replacing the amplified reference array by the negative of its masked discrepancy changes it by the discarded source amplitude, of norm $o(\sqrt\Delta)$. The full Euclidean array budget therefore gives
+$$
+\|G\|_2^2+\|D_{J,00}\|_2^2+\|D_{J,11}\|_2^2\le\mathcal L+o(\Delta).
+$$
+The two summands of $C$ have orthogonal right projections, so $v^2\le\|C\|_2^2\le\|D_{J,00}\|_2^2+\|D_{J,11}\|_2^2$. For $w=\|G\|_2$ we obtain $w^2+2v^2\le\Delta+o(\Delta)$. The trace residual gives $e/2\le w+v+o(\sqrt\Delta)$, and $(w+v)^2\le(3/2)(w^2+2v^2)$ proves the claim. $\square$
+
+Together with Theorem 818.1 this covers both signs of an unbounded log-odds difference when both log odds diverge and the true loss tends to zero. Lemma 822.1 lets the Hardy trace dual use the physical qubit marginals for coherent joint reference states.
+
+## 追加锚（本行以下为增补区）

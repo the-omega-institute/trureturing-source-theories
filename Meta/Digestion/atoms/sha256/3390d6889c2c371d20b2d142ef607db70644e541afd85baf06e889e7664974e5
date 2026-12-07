@@ -1,0 +1,7 @@
+**Lemma 822.1 (Trace estimate with a retained projection on the right).** Let $H$ be a mixed joint-spectral matrix supported on the positive reference columns. Suppose every nonzero entry on a positive source row satisfies $\beta_{ab}\le u$. For any orthogonal projection $T$ on the joint space,
+$$
+\|XHT\|_1\le e^{u/2}\|H\|_2\sqrt{\operatorname{Tr}(BT)}.
+$$
+
+*Proof.* For a contraction $W$, write the trace pairing as $\langle WT,XH\rangle_2$. By Cauchy–Schwarz its modulus is at most $\|H\|_2$ times the square root of the sum of $\lambda_a|\langle u_a,WTv_b\rangle|^2$ over the nonzero entries of $XH$. Use $\lambda_a\le e^u\mu_b$ on these entries. Summing over all source rows bounds the latter sum by $e^u\sum_b\mu_b\|WTv_b\|^2\le e^u\operatorname{Tr}(BT)$. Take the supremum over $W$. $\square$
+
