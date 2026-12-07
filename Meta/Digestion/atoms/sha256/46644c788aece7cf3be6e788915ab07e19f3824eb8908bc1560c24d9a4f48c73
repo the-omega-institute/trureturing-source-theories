@@ -1,0 +1,14 @@
+**Proposition 832.1 (Common environment root at a separated retained angle).** Assume the setting of §830, with the smaller source eigenvalue in a fixed compact subinterval of $(0,1/2)$. Put $N=P^{-1/2}X$ and $V=Q^{-1/2}Y$. Then
+$$
+\|N-V\|_2+\sum_i\|[N,P_i]\|_2+\sum_j\|[N,Q_j]\|_2=O(\sqrt\Delta).
+$$
+If the retained matrix element $|\langle p_0,Q_1p_1\rangle|$ in a source eigenbasis is bounded below by a positive constant, there is an environment density $\tau$ for each datum with
+$$
+\|N-I\otimes\sqrt\tau\|_2+\|V-I\otimes\sqrt\tau\|_2=O(\sqrt\Delta).
+$$
+All constants are uniform in the environment dimension and its spectral floors.
+
+*Proof.* The full logistic group bound of §826, with the internal distance bounded away from zero, gives $\|D_{ij}\|_2=O(\sqrt\Delta)$ for each cell because its two-frequency matrix has a uniformly positive smallest eigenvalue. Summing cells yields $\|X-P^{1/2}Q^{-1/2}Y\|_2=O(\sqrt\Delta)$, so the source floor gives $\|N-V\|_2=O(\sqrt\Delta)$. The exact identity $D_{ij}-P_iD_j=[X,P_i]Q_j$ gives the source commutators. Multiplication by $P^{-1/2}$ preserves their order. The physical bound $\|Q_1YQ_0\|_2=O(\sqrt{q\Delta})$ of §826 yields $\|[V,Q_j]\|_2=O(\sqrt\Delta)$ after multiplying by the retained inverse square-root weights on the corresponding rows. The commutators for $N$ follow from the difference estimate.
+
+Pinch $N$ in the source basis to obtain $P_0\otimes Z_0+P_1\otimes Z_1$, where $Z_i=p_i^{-1/2}X_{ii}$ are positive. The removed blocks have norm $O(\sqrt\Delta)$ by the first commutator bounds. The squared Hilbert–Schmidt norm of the pinched matrix's commutator with $Q_1$ is exactly $2|\langle p_0,Q_1p_1\rangle|^2\|Z_0-Z_1\|_2^2$. Thus the assumed angle bound gives $\|Z_0-Z_1\|_2=O(\sqrt\Delta)$. With $Z=(Z_0+Z_1)/2$, both $N$ and $V$ are within $O(\sqrt\Delta)$ of $I\otimes Z$. Since $\|X\|_2=1$ and $X=P^{1/2}N$, it follows that $\|Z\|_2=1+O(\sqrt\Delta)$. For all sufficiently late data use $\tau=Z^2/\|Z\|_2^2$ to obtain the claimed estimate. $\square$
+

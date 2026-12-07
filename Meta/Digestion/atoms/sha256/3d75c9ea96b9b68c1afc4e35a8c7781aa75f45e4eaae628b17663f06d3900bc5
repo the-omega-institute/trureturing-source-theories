@@ -1,0 +1,17 @@
+**Proposition 831.1 (A sharp positive excess in the scalar test).** As $p\downarrow0$,
+$$
+C_{\mathrm{sc}}(p)=\frac32+
+ (1+o(1))\frac{p}{\log(1/p)}.
+$$
+For each fixed $p$, faithful binary-flag data with $q,\Delta\to0$ and positive $\Delta$ realize the column test weights and the two limiting ratios in this formula. Their full ordinary Petz score tends to $4p_0$. The excess is for the auxiliary scalar dual in which the two cell amplitudes are free.
+
+*Proof.* Put $l=\log(1/v)$, so $k=2vl/(1-v^2)$. The diagonal Hardy entry at a pole $x$ is $m(x)=2(x-1-\log x)/(x-1)^2$ with $m(1)=1$. For the poles $(v,1)$, the off-diagonal Hardy entry equals $\Theta_v$ of §827, giving $k+\Theta_v=2+2v(1-k)/(1-v)$. Put $A_*=1+m(v)$ and $C_*=k+\Theta_v$. The lower diagonal entry of the full matrix is $2$. The Schur complement evaluation of its dual gives
+$$
+T(v,1/v)=\frac12+\frac{(1-C_*/2)^2}{A_*-C_*^2/2}.
+$$
+The numerator is $(1+o(1))v^2$ and the denominator is $(2+o(1))l$. For the poles $(1,1/v)$ the diagonal entries of the full matrix are $2$ and $1+O(v)$. Its off-diagonal entry is $k+\Theta_{1/v}=O(vl)$ by $\Theta_\xi-k=2(1-k)/(1-\xi)$. Thus $T(1,1/v)=3/2+O(vl)$. Substituting in $C_{\mathrm{sc}}$ gives the result because $p=p_0v^2$, $v l^2\to0$, and $\log(1/p)\sim2l$.
+
+For the physical realization, use the two conditional references $B_\pm$ and the equal flag probabilities of Proposition 826.2 with $P=pQ_0+p_0Q_1$. Let $W$ swap the two retained coordinate lines on each flag. Then $\|XWQ_0\|_2^2=p_0$, $\|XWQ_1\|_2^2=p$, and $\|Q_1XWQ_0\|_2^2=p_0$. The conditional reference eigenvectors converge to the two retained coordinate vectors. The smaller reference eigenvalue is $z\sim q$. In the low group the nonvanishing weight of $WQ_0$ couples the source population $p_0$ with reference eigenvalue $1-z$. For the dim representative $\log(p/q_0)$ the pole pair tends to $(v,1)$. In the high group $WQ_1$ couples source population $p$ with reference eigenvalue $z$ and the pole pair tends to $(1,1/v)$ with representative $\log(p/q)$. The half-flag factors cancel from all eigenvalue ratios. The other matrix entries of these test columns have total squared modulus tending to zero, and their native frequencies leave these compact groups. Thus the limiting selected trace weights at the two pole pairs are precisely $p_0,p$.
+
+The entropy computation of Proposition 826.2 gives $\Delta/t^2\to p_0$ with the swapped source populations. The projected root residual remains $O(t^2)$, and the amplified Hermitian term has trace norm $(2p_0+o(1))t$, by the same explicit qubit square-root formula. The full score therefore tends to $4p_0$. $\square$
+

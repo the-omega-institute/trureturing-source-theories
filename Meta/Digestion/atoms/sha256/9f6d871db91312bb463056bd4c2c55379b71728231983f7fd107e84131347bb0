@@ -1,0 +1,13 @@
+## 831. A physical limit at the excess of the independent scalar dual
+
+For $r>0$ and $u>1$ let $T(r,u)=\mathbf1^*(K+H)^{-1}\mathbf1$, where $K$ has diagonal entries one and off-diagonal entry $k(2\log u)$, and
+$$
+H_{ij}=\int_0^\infty
+       \frac{2t\,dt}{(1+t)(r_i+t)(r_j+t)},\qquad
+(r_0,r_1)=(r,ru).
+$$
+This is the squared dual constant for the sum of two freely variable amplitudes in the exact scalar logistic and Hardy form. At $p_0=1-p$, $v=\sqrt{p/p_0}$ and $u=1/v$, the independent scalar test with column weights $(p_0,p)$ and coherent weight $p_0$ has value
+$$
+C_{\mathrm{sc}}(p)=p_0+p_0T(v,1/v)+pT(1,1/v).
+$$
+
