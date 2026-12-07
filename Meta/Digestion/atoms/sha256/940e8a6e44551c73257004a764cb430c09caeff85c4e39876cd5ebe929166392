@@ -1,0 +1,64 @@
+**Theorem 903.1 (Coefficient six with a logarithmic mixing cost at all active depths).** In the setting of Theorem 900.1 allow the relative lower comparison $N\ge cN_{\mathrm p}$ to vary with $0<c\le1$. Define $\Omega=\omega_E+\log(1/c)$ and use the actual measured bridge $\eta$ of that theorem. Assume
+$$
+\Omega=o\!\left(\min\{\log(1/r),\log(1/h^2)\}\right),
+\qquad \eta\sqrt{\Omega}\longrightarrow0 .
+$$
+Then the same asymptotic coefficient six and uniform common finite-copy recovery bound hold for arbitrary active spectral depth, including supported singular references.
+
+*Proof.* First take a faithful reference. Use $s=h^2$, $\Lambda=\log(1/s)$, $\ell=\log(1/r)-C_0$ and the notation of §900. The actual global Gibbs estimate and the measured Schur upper bound use the entire physical reference. In the low orbit comparison with $D'=D_E\oplus N_{I-E}$, operator monotonicity gives $\|\log N-\log D'\|\le C\Omega$, from the active comparison and $cN_{\mathrm p}\le N\le2N_{\mathrm p}$. Proposition 895.1 in the orbit proof of §900 gives an integral lower bound of order $1/\Omega$ on active low inputs. Restricting the integral to $\xi\le1$ costs $O(r)$, since $\|N\|\le2r$. Retain $R_b=c_b t^2\|G\|_2^2/\Omega$ in the actual bottom Schur term. Its source-comparison cost is $C\eta^2(\mathcal H+\mu)$ as in §898.
+
+For any bridge curve $f(\xi)=f(\xi)E$, write $R=(N+\xi I)^{-1}$, $R_{\mathrm p}=(N_{\mathrm p}+\xi I)^{-1}$ and define $k_i(f),T_i(f)$ as in §900. The raw difference
+$$
+B(f)=T_N(f)-T_{\mathrm p}(f)
+$$
+is a positive quadratic form in such curves, by the second resolvent identity. We first prove a bound for the full linear-integral difference with only a logarithmic cost against the actual raw energy.
+
+Set $R_2=(2N_{\mathrm p}+\xi I)^{-1}$, $A_N=R-R_2$ and $A_{\mathrm p}=R_{\mathrm p}-R_2$. Both $A_i$ are positive. Integrating the resolvent differences gives
+$$
+\int_0^\infty A_N\,d\xi=\log(2N_{\mathrm p})-\log N\le\log(2/c)I,\qquad
+\int_0^\infty A_{\mathrm p}\,d\xi=(\log 2)I .
+$$
+For a fixed Hilbert–Schmidt test matrix $Y$, apply Cauchy–Schwarz to the two factors $f(\xi) A_i^{1/2}$ and $Y A_i^{1/2}$ inside the integral. Since $A_i\le R_i$, the first squared integral is at most $T_i(f)$. The second is bounded by $\|\int A_i\|\,\|Y\|_2^2$. Taking the supremum over unit Hilbert–Schmidt tests gives
+$$
+\|k_N(f)-k_{\mathrm p}(f)\|_2
+\le \sqrt{\log(2/c)T_N(f)}+\sqrt{(\log 2)T_{\mathrm p}(f)}
+\le C\sqrt{\Omega T_N(f)} .
+$$
+The last step uses $B(f)\ge0$. This estimate controls the error on the whole tail, including columns outside $E$.
+
+In the actual main graph coordinates decompose the full bridge curve as $f_S+f_D+g+f_{\rm err}$ using the spectral split of $N_E$ at depth $d=\sqrt{\Omega\ell}$ for the forward principal curve. The other terms are the reverse principal and graph error curves of §900. Put $m=\min(d,\Lambda)$. Then $\Omega=o(m)$ and $d=o(\ell)$. When shallow columns are present, $se^{-d}\le2r$ gives $d=o(\Lambda)$. On the pinched side use the completed estimates of §§896–897 and 899, with active log error $O(\omega_E)$ and reverse amplitude $\|V\|_2^2\le Cs\Omega R_b$. Thus the completed form retains the shallow pinched raw energy $T_S^{\mathrm p}=T_{\mathrm p}(f_S)$, the deep energy $R_D'$ comparable to $m\|UE_D\|_2^2$, and the actual reverse payment $R_b$. Let $\mathscr P$ be their sum together with the main energy. The pinched graph corrections have the same bounds as in §900. In particular the full pinched centre satisfies
+$$
+\sqrt{\Omega}\,\|k_{\mathrm p}L^{-1}\|_2=o(\sqrt{\mathscr P}) .
+$$
+For the deep centre multiply its bound $C(\|UE_D\|_2+\delta\sqrt{T_S^{\mathrm p}})$ from §896 by $\sqrt\Omega$, using $\Omega=o(m)$ and $\delta^2=e^d r(1+\log(1/r))$. For the shallow centre use $\Omega(1+d)/\ell^2\to0$. The reverse bound is $C(1+\Lambda)\sqrt{s\Omega R_b}$ before multiplication. The graph linear error is $o(\sqrt{\mathscr P})$ before the factor $1/\ell$. All these estimates are uniform in the tail.
+
+Write $q=f_D+g+f_{\rm err}$. Diagonalize the fixed main spectral windows as in §902. Each curve in $q$ is a sum of terms $z/(z+\xi)$ times a fixed matrix with columns in $E$. The sum of their squared norms is at most a constant times
+$$
+H_q^2=\|UE_D\|_2^2+\|V\|_2^2+t^4a^2(s^2\|F\|_2^2+\|G\|_2^2),
+$$
+where $a$ is the rebased main size. This follows before applying the main source root from orthogonality of the main spectral projections, and after applying it from its fixed upper and lower bounds. Since the main dimension is fixed, the squared sum inequality introduces only a fixed factor. The identity
+$$
+0\le\int_0^\infty E(R-R_{\mathrm p})E\,d\xi
+=E(\log N_{\mathrm p}-\log N)E\le\log(1/c)E
+$$
+controls $B(q)$ by $C\Omega H_q^2$, using the scalar profiles bounded by one and positivity of the integrand on $E$. The operator-monotone integral comparison of §902 also gives $\|k_N(q)-k_{\mathrm p}(q)\|_2\le C\Omega H_q$. Here $\Omega H_q^2=o(\mathscr P)$ by $m\gg\Omega$, $s\Omega^2\to0$, $ta=O(\sqrt{\mathscr P})$ and the bounds on the physical bridge factors.
+
+Put $I_S=B(f_S)\ge0$. The quadratic Cauchy–Schwarz inequality for $B$ now gives $B(f_S+q)\ge I_S-o(\mathscr P+I_S)$. The linear change $\delta k$ on the full curve satisfies
+$$
+\|\delta k\|_2\le C\sqrt{\Omega(\mathscr P+I_S)}
+$$
+from the actual-energy bound for $f_S$ and the logarithmic comparison for $q$. Consequently its contribution to the fitted energy is $o(\mathscr P+I_S)$, using
+$$
+2\|\delta k\|_2\|k_{\mathrm p}L^{-1}\|_2+\|\delta k\|_2^2/\ell
+$$
+and $\Omega=o(\ell)$. The actual centre differs from the pinched centre by $\delta kL^{-1}$, whose unweighted Hilbert–Schmidt norm is at most $C\sqrt{\Omega(\mathscr P+I_S)}/\ell=o(\sqrt{\mathscr P+I_S})$. Completing the actual source square retains the deep and reverse energies and the full actual shallow energy $T_N(f_S)=T_S^{\mathrm p}+I_S$. Including the main and entire centred source energies yields $\mathscr E$ with $\mu=o(\mathscr E)$ and $\Delta\ge(1-o(1))(\mathcal H+\mathscr E)$.
+
+Use the actual $N$ in the root and evaluate the shallow forward bridge selected by $N_{\mathrm p}$ in the full actual tail eigenbasis. As in §900 its exact Sylvester kernel is paid by $T_N(f_S)$ and its half-trace contribution uses the same full-space contraction as the main term. The resulting squared half-trace budget is at most $3/2$. The deep root is negligible since $m\to\infty$. The weighted nonlinear remainder and quadratic return cost $C\eta\sqrt{\Omega\mathscr E}=o(\sqrt{\mathscr E})$. The reverse linear suppression and purification row rotation of §901 depend on $(h+\sqrt r)\sqrt\Omega\to0$ and $t\sqrt\Omega\to0$ as before. They give the same squared purification distance $O(\Delta)$ to the common actual return. The bounded-$D_P$ argument is unchanged. The singular regularization of §900 preserves the local comparison, the lower comparison with the pinching, the measured bridge bound, and both exact marginals. At each fixed supported input the true loss converges by lower semicontinuity and $\Delta_\varepsilon\le\Delta-\log(1-\varepsilon)$. The retained reference $Q$ is fixed and faithful, so square-root continuity gives convergence of the actual Petz return in trace norm. For a common reference the same one-sided loss bound holds uniformly in the labels. Passing to the limit for each fixed copy count and label and taking their supremum yields the stated recovery bound.
+
+For a strict example at the specified split use four tail labels. Put $A_0=B_0=\operatorname{diag}(a,a,a,b)$ with $a=(r-b)/3$. Use the first three labels of the contraction in §901 and zero on the fourth, so $\zeta=(1-c)\sqrt{1-\kappa}$. Let $E$ contain both retained components of labels three and four. The pinched active block is diagonal, so $\omega_E=1$. Its supported forward factor $J_f$ has fixed nonzero entries on both labels three and four, and the reverse factor $J_b$ has a fixed nonzero entry on label three. The physical bridge factors include the square roots of the corresponding conditional masses. To check the optimal comparison, whiten both $N$ and $N_{\mathrm p}$ by $D^{-1/2}$. In the order of the two retained coordinates on label three followed by those on label one, the pinched diagonal blocks are $I_2$ and $S_\kappa=\left(\begin{smallmatrix}1&\kappa\\\kappa&1\end{smallmatrix}\right)$. The omitted cross block is $\zeta X$ with $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. The whitened relative comparison has eigenvalues $1\pm \sigma_j(\zeta X S_\kappa^{-1/2})$ on this pair of labels. Its smallest eigenvalue is $1-\zeta/\sqrt{1-\kappa}=c$. The other labels have relative comparison one. Take
+$$
+r=s=e^{-n^2},\qquad b=e^{-n^3},\qquad
+\kappa=1-e^{-n^3},\qquad c=e^{-n},\qquad t=e^{-n}.
+$$
+Then $\Omega=1+n=o(n^2)$ and $\eta=O(t/\sqrt c)=O(e^{-n/2})$. The forward component on label three is shallow and the one on label four is deep. The lower comparison and measured bridge bound ensure faithful positivity. The opposite diagonal coherences on labels one and two cancel, and the bridges have zero retained partial trace. With the main product mass and source of §900 the two marginals are exact, and the isolated second flag gives strictly positive loss by the same determinant calculation. At this $E$, $1/c$ exceeds the logarithmic scales of §901 and the active norm is of order $s$, so the all-deep hypothesis of §902 also fails. $\square$
+
