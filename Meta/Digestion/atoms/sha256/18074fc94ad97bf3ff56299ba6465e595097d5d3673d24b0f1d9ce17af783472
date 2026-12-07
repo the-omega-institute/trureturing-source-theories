@@ -1,0 +1,8 @@
+**Lemma 846.1 (Exact weighted cross-window norm).** If $D:(I-g)E_{\mathrm{env}}\to gE_{\mathrm{env}}$ has rank at most $j$, then
+$$
+\|\sqrt{g\tau g}\,D\|_1\le\sqrt{\vartheta_j}\,\|D\|_2 .
+$$
+For a domain of dimension at least $\min(j,\operatorname{rank}g)$ this is the optimal coefficient.
+
+*Proof.* Restrict the domain to the support of $|D|$, of dimension at most $j$. In trace duality a rectangular contraction $W$ with the same domain and codomain as $D$ has $\|\sqrt{g\tau g}\,W\|_2^2=\operatorname{Tr}(g\tau g\,WW^*)\le\vartheta_j$. The inequality follows by diagonalizing $g\tau g$, since $0\le WW^*\le I$ and $\operatorname{Tr}(WW^*)\le j$. For equality choose $W$ to be an isometry from a subspace of dimension $\min(j,\operatorname{rank}g)$ onto the top eigenspace and set $D=\sqrt{g\tau g}\,W$ divided by its Hilbert–Schmidt norm. Trace pairing against $W$ then equals $\sqrt{\vartheta_j}$. The zero coefficient case is immediate. $\square$
+

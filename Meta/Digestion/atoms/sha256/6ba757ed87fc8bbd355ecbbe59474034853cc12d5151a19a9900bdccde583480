@@ -1,0 +1,8 @@
+## 846. A Ky Fan criterion for full nonlinear spectral-window recovery
+
+Use the notation of Theorem 843.1, including $Z=\sqrt\tau$, the spectral window $g$ of mass $1-\epsilon$, $t=\sqrt\Delta$, and the root defects
+$$
+E=\sqrt A-\sqrt P\otimes Z,\qquad U=(Q^{-1/2}\sqrt B)-I\otimes Z .
+$$
+For $j\ge0$, let $\vartheta_j$ denote the sum of the largest $\min(j,\operatorname{rank}g)$ eigenvalues of $g\tau g$ on the window. Set $\vartheta_0=0$.
+
