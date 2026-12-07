@@ -1,0 +1,5 @@
+## 758. Removing odd source mass and attaining the exact matrix mass bound
+
+Work in the strict window, and put $r_0=\sqrt{a_0}$. It suffices to
+analyze $r_0\le r\le2/3$ by Theorem 757.1.
+

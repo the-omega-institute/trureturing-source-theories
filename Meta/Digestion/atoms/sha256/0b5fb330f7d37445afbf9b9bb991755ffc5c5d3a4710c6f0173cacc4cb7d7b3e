@@ -1,0 +1,45 @@
+**Independent evidence and scope.** The scoped pinned reads retain
+the cited Theory sections and their exact file hashes. At the
+main pin, `BKMFlagRefinementPetz.lean` contains the actual
+`partialTracePetz` definition, `partialTracePetz_joint`,
+`traceNorm_joint` and the entropy-block interface. At the Mathlib
+pin, `Analysis/Matrix/PosDef.lean` supplies the spectral positivity
+interface, and `Analysis/InnerProductSpace/Projection/Minimal.lean`
+the convex projection interface. These are repository reuse
+references; no Lean proof of the scalar optimum or its expansion
+is asserted.
+
+The native command `python3 -B audit.py` in
+`crossdomain-dec07-round33/ternary` exited zero. Its preserved
+`native-terminal.txt`, `verification.json` and `source-manifest.json`
+record 48 admissible scalar/preparation checks (26 M, 12 R and
+10 floor cases), 18 independent lens minimizations covering E,
+M and R, six direct LMI primal optimizations with the odd source
+mass left free, a feasible example that initially has both
+$\alpha>0$ and $\beta>v$, literal ordinary-Petz and entropy
+checks, four physical span/decoder/faithful comparisons, exact
+symbolic quartic and Taylor identities, and 70-digit evaluations.
+The largest explicit preparation/error residual was below
+$5\cdot10^{-16}$; the largest direct primal objective discrepancy
+was below $3.7\cdot10^{-10}$. Three lens optimizations and two
+primal optimizations reported line-search termination warnings;
+their actual constraint residuals and objective discrepancies
+are retained, as are the two earlier diagnostic runs. These
+floating-point results are consistency evidence, not certificates
+of global optimality or premises of the analytic proof.
+
+The mathematical audit finds no gap in the credited positive-$t$
+theorem. In particular odd-source-mass removal has a constructive
+order proof, the positive spectral part simultaneously attains
+both matrix lower bounds, and the quartic's signs, bracket and
+ordered branch filters are explicit. The claims proved here
+concern the displayed two-flag source and its two actual ordinary
+recoveries, their zero-opening endpoint and faithful transfers.
+The exact finite-$b$ optimum, the positive-opening above-floor
+value, a reverse uniform over unknown parameters, and unrestricted
+ordinary finite-loss conjectures remain outside this result.
+There were no repository writes, worktrees, Lean builds, remote
+writes or additional workers in this audit. This is an ordinary
+analytic publication draft, with native computational evidence;
+no kernel, freezing or official-acceptance claim is made.
+

@@ -1,0 +1,103 @@
+**Theorem 760.1 (source-exact physical interpretation).** Let
+$0<c,b<1$, $a=\sqrt{1-c^2}$, and let $T$ trace the two-valued flag.
+In flag-block notation the physical source and the two references are
+
+$$
+\rho_j=\frac{I+bX}{4},\qquad
+\sigma_j^{(s)}=\frac{I+sj aZ}{4},\qquad j,s\in\{+1,-1\}.
+\tag{760.2}
+$$
+
+Both retained references equal $I/2$. Direct substitution into the
+ordinary Petz formula gives the actual recovered states
+
+$$
+Y_j^{(s)}=\frac{I+cbX+sj aZ}{4},\qquad
+T\rho=\frac{I+bX}{2},\qquad
+TY^{(+)}=TY^{(-)}=\frac{I+cbX}{2}.
+\tag{760.3}
+$$
+
+All these states are faithful: the recovered Bloch length squared
+is $a^2+c^2b^2<1$. The prescribed-reference entropy loss is exactly
+$\Delta=-\log c$ for either reference. For example the source
+entropy contribution to the joint-minus-retained loss is
+$-\log2$, the average reference-block logarithm expectation is
+$-\log4+\log c$, and the retained reference contributes
+$-\log2$, giving this identity.
+
+For $N$ copies with one common label, let $\delta_{\rm phys}(N,c,b)$
+be the common reverse deficiency for targets
+$\rho^{\otimes N},(Y^{(+)})^{\otimes N},(Y^{(-)})^{\otimes N}$
+and their actual retained states. Put
+
+$$
+q_N=\left(\frac{1+c}{2}\right)^N,\qquad t_N=c^N.
+$$
+
+At the auxiliary endpoint $b=1$ its value is exactly
+$\delta_3(q_N,t_N)$, and at every faithful $b<1$,
+
+$$
+\left|\delta_{\rm phys}(N,c,b)-\delta_3(q_N,t_N)\right|
+\le2N(1-b).
+\tag{760.4}
+$$
+
+**Proof.** The controlled unitary that applies $I$ in one flag
+and $X$ in the other fixes the source and changes the recovered
+states into a common fair flag tensored with the qubit states
+$(I+cbX\pm aZ)/2$. At $b=1$ these qubits are pure, with vectors
+
+$$
+\psi_\pm=\sqrt{\frac{1+c}{2}}|+\rangle
+               \pm\sqrt{\frac{1-c}{2}}|-\rangle.
+$$
+
+Their $N$-copy overlaps with $|+\rangle^{\otimes N}$ are
+$\sqrt{q_N}$, and their mutual inner product is $t_N$. Their
+normalized sum and difference give $E,O$ in (757.2); the residual
+of the source gives $F$. The Gram condition $q_N\le(1+t_N)/2$
+follows from convexity of $x^N$, and
+$t_N\le q_N^2$ follows from $c\le((1+c)/2)^2$.
+For $N=1$ the residual vanishes and (757.8) gives the
+two-dimensional endpoint directly.
+
+In the retained $X$ basis, recording the all-plus string gives
+exactly the laws $(1,0)$ and $(q_N,1-q_N)$, the latter for both
+alternatives. Conversely, at outcome zero prepare that string,
+and at outcome one prepare the alternative's diagonal law
+conditioned on its complement. This reconstructs all three
+retained states. On the joint side compression to the common
+target span, with a fixed replacement on its complement, and the
+inverse span isometry are channels fixing the targets. Fair flags
+can be discarded and reinserted. Composing the binary measurement,
+(757.4), the span isometry, fair-flag preparation and inverse
+controlled unitary is therefore a literal physical CPTP decoder.
+Composition in the other direction gives the matching lower
+bound. This proves exact equality at $b=1$, using the actual
+finite parameters $q_N,t_N$, not $q_N,q_N^2$.
+
+Replacing $b=1$ by $b<1$ changes one-copy source and recovered
+targets in full trace norm by $1-b$ and $c(1-b)$, respectively.
+Tensor telescoping gives at most $N(1-b)$ for each target, and
+partial-trace contractivity gives the same bound for each input.
+For every fixed decoder its error changes by at most the target
+change plus the input change. Taking infima in both directions
+gives (760.4), simultaneously for all three labels. The endpoint
+decoder just constructed has faithful error at most
+$\delta_3(q_N,t_N)+2N(1-b)$. $\square$
+
+If $c\to1$, $N(-\log c)\to\lambda\in(0,\infty)$ and
+$N(1-b)\to0$, then $q_N\to q=e^{-\lambda/2}$ and $t_N\to q^2$.
+The matrices (757.2) and observed laws depend continuously on
+$(q,t)$, uniformly in the compact preparation set, so the minima
+in (757.3) are continuous, including rank and threshold ties.
+Thus (760.4) gives the exact faithful limiting sharp value of
+Theorem 759.1 or the floor. On this curve the floor is attained
+precisely when $q\ge q_*$, with $q_*$ defined in (757.11).
+Equivalently its loss threshold is $\lambda\le-2\log q_*$.
+The positive-opening regime $N(1-b)\to\nu>0$ in I §§121–125
+has different observed Poisson laws; (760.4) does not solve its
+above-floor optimization.
+

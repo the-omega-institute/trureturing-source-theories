@@ -1,0 +1,96 @@
+**Theorem 761.1 (uniform expansion).** Uniformly for
+$0<\tau\le1$ as $q\downarrow0$,
+
+$$
+\delta_3(q,\tau q^2)
+=1+\frac q2-\frac94q^2+\frac{25}{8}q^3
+ +\left(-\frac{\tau^2}{2}+2\tau-\frac{121}{16}\right)q^4
+ +O(q^5).
+\tag{761.1}
+$$
+
+In particular,
+
+$$
+\boxed{\delta_3(q,q^2)
+=1+\frac q2-\frac94q^2+\frac{25}{8}q^3
+ -\frac{97}{16}q^4+O(q^5).}
+\tag{761.2}
+$$
+
+**Proof.** Set $t=\tau q^2$ and initially allow $\tau\in[0,1]$
+as an auxiliary compact parameter. Put
+
+$$
+u=\frac{1+\tau q^2}{2},\quad v=1-u,\quad
+a_0=uv,\quad k=\frac{2q}{u}-1,\quad
+Z=w+u-qk,\quad L=\sqrt{Z^2+q^2(1-k^2)}.
+$$
+
+The M-branch stationary equation is the real analytic equation
+
+$$
+G(q,\tau,w)=w^2\left(1+\frac ZL\right)-2a_0=0.
+\tag{761.3}
+$$
+
+At $q=0$ it is $2w^2-1/2=0$ near $w=1/2$, with
+$\partial_wG=2$. The radicand is one there. The implicit-function
+theorem on a neighborhood of the compact set
+$\{(0,\tau,1/2):0\le\tau\le1\}$ gives an analytic root with
+uniformly bounded Taylor remainders in $q$. Local roots agree
+on overlaps by uniqueness, so a common small $q$ interval works
+for every $\tau\in[0,1]$.
+
+Let $g=u+w$ and define $r$ by (759.9). Uniformly in $\tau$,
+$r\to1/2$, $p\to(0,-1)$ and the candidate
+$y=p+2r(ge-qp)/L\to(0,0)$. Also
+$\sqrt{1-h}\to1$, so E is excluded and $|y|<1$ uniformly.
+The candidate is therefore in the actual M branch. The expansions
+below give $r>\sqrt{a_0}$ and $r<2/3$ for small positive $q$.
+Theorem 759.1 identifies this candidate with the exact optimum
+for every positive $t=\tau q^2$ under consideration. The use of
+$\tau=0$ here only closes a compact parameter interval for the
+analytic estimate; no singular Schur-complement endpoint is used
+in the positive-$t$ optimization.
+
+For clarity, the coefficient calculation can be done without
+eliminating a polynomial root. Since
+
+$$
+\begin{aligned}
+a_0&=\frac14-\frac{\tau^2q^4}{4},\\
+k&=-1+4q-4\tau q^3+O(q^5),\\
+q^2(1-k^2)&=8q^3-16q^4+O(q^5),
+\end{aligned}
+$$
+
+one has $Z/L=1-4q^3+16q^4+O(q^5)$, uniformly. Substitution
+into (761.3), or coefficient comparison there, gives
+
+$$
+\begin{aligned}
+w&=\frac12+\frac12q^3-
+                 \left(2+\frac{\tau^2}{4}\right)q^4+O(q^5),\\
+g&=1+\frac\tau2q^2+\frac12q^3-
+                 \left(2+\frac{\tau^2}{4}\right)q^4+O(q^5),\\
+L&=1+q+\left(\frac\tau2-4\right)q^2+\frac92q^3
+       +\left(-\frac{\tau^2}{4}+4\tau-14\right)q^4+O(q^5),\\
+\frac{a_0}{w}&=\frac12-\frac12q^3+
+                 \left(2-\frac{\tau^2}{4}\right)q^4+O(q^5).
+\end{aligned}
+\tag{761.4}
+$$
+
+In (759.9) this yields
+
+$$
+v+\frac{a_0}{w}+\frac{q+g+L}{2}-1
+=1+q-2q^2+2q^3
+ +\left(-\frac{\tau^2}{2}+2\tau-5\right)q^4+O(q^5).
+$$
+
+Finally $\delta_3=2r$ divides this expression by $1+q/2$,
+giving (761.1). Compact analytic bounds justify its uniform
+remainder. Setting $\tau=1$ gives (761.2). $\square$
+

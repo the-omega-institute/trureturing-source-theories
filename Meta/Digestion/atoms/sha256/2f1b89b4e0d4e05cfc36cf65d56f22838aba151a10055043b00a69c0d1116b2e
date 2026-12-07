@@ -1,0 +1,27 @@
+## 757. Appendix · The credited sharp three-label recovered-reference problem
+
+This appendix publishes and independently audits the prior local proof
+*Sharp three-label ordinary Petz collective reverse deficiency*,
+`petz-three-state-sharp-collective/proof.txt`, SHA-256
+`ffe956dc2d073ee9f181f3e42f3a5b9307dcfbc7e82e763041a86d43578be93a`.
+The sharp scalar solution, its preparation ranks and faithful transfer
+belong to that proof. Continuation VII §611 already credits this local
+result. Its earlier independent referee,
+`petz-three-state-sharp-collective/independent-referee.txt`, SHA-256
+`18c31d0101027316e44ac3abe6cc2c5bf9ae9391fd519631907275c878dd07dd`,
+also derives the cubic coefficient below. Neither result is claimed as
+new work of the present audit. Section 761 adds a uniform expansion
+through fourth order and a corresponding moving physical transfer.
+
+The source comparison uses Theory revision
+`29834186d9cae32dceaccd6dd56838b573cfa09d`, main-repository revision
+`ed8db186920094d80f326bff59b0096234650e7d`, and the latter's manifest
+pin for Mathlib, `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+The main volume §§28–29 supplies the actual physical family, the
+pair-floor threshold and earlier large-window bounds. Continuation I
+§§121–125 studies the further support-opening parameter. The problem
+solved here is its zero-opening case. The statements there that leave
+the above-floor value open describe the results published there; the
+separately credited local sharp proof supplies that value in the
+zero-opening case. No positive-opening optimum is inferred from it.
+
