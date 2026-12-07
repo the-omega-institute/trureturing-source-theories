@@ -1758,3 +1758,166 @@ quadratic field, including equality.
 [Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
 
 ## 追加锚（本行以下为增补区）
+
+## 25. The exact cutoff cluster interval and its inverse
+
+Keep the six physical Alice edges of §17, the prescribed Alice start $P$, complete three-state Bob, the literal initial score row $(0,0,0)$ and free Bob terminal. Assume $R\in\mathbb Q(\sqrt2)$ and $R\ge1$, with the positive real embedding of $\sqrt2$. The macros $A,C,D$ have duration one and $B=B_1B_2$ has duration two. The padding $B_2$ retains zero diagonal and off-diagonal eight. The reset edge remains the constant matrix $-1$. For $L_N$ use the supremal upper limiting offline rate among infinite physical paths having no rank-one contiguous physical factor of length at most $N$. Here rank one means a finite min-plus matrix of the form $u_i+v_j$. The offline whole-word convention is the one in the original version of Meyerovitch and Young. [Meyerovitch and Young v1, §4 and Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+
+Put
+
+$$
+\begin{aligned}
+t&=\sqrt2,& a&=t-1,& b&=(t-1)/2,& c&=2-b,\\
+h&=R-b,& A_0&=1/3-b,& D_0&=(1-a)/3,& D&=h-2A_0=R-2/3+b>0,\\
+F(s)&=\frac{(1-s)h+sA_0}{2-s},&
+\lambda&=3+2t,& \rho&=3-2t=\lambda^{-1},& \mathcal A&=\frac{D}{4t}.
+\end{aligned}
+\tag{25.1}
+$$
+
+The input from §18 is $L=F(b)$. The input from §§21 and 24 is $L_N=F(s_N)$ for every $N\ge10$, where
+
+$$
+s_N=\max\bigl(\{0\}\cup\{\lfloor qb\rfloor/q\mid q\ge1,\ 2q-\lfloor qb\rfloor\le N\}\bigr).
+\tag{25.2}
+$$
+
+Section 22 gives $L_N=h/2$ for $1\le N\le8$ and $L_9=(4h+D_0)/9$. In particular $L_9-F(1/5)=a/54>0$. The full-family upper bound of §24 supplies the necessary comparison against paths using $C,D$. The periodic $A,B$ words of §21 supply attainment from the literal zero row. [Exact full-game staircase, §24](#24-exact-full-game-pressure-at-every-finite-cutoff) · [The exceptional cutoff, §22](#22-the-first-finite-cutoff-separates-the-full-and-two-letter-games)
+
+**Theorem 25.1 (Every cutoff cluster value).** The complete set of subsequential limits as integer $N$ tends to infinity is
+
+$$
+\operatorname{Acc}_{N\to\infty}N^2(L_N-L)
+=\left[\frac{D}{4\sqrt2},\frac{D(17+12\sqrt2)}{4\sqrt2}\right]
+=[\mathcal A,\lambda^2\mathcal A].
+\tag{25.3}
+$$
+
+Both endpoints and every intervening real number occur. Thus the ratio of the limsup to the liminf is $17+12\sqrt2$, and there is no constant $C$ with $L_N-L\sim C/N^2$.
+
+Proof. Define
+
+$$
+(p_0,q_0)=(0,1),\qquad
+(p_{n+1},q_{n+1})=(p_n+q_n,4p_n+5q_n),\qquad
+\ell_n=p_n/q_n,\quad z_n=q_nb-p_n,\quad m_n=2q_n-p_n.
+\tag{25.4}
+$$
+
+Induction using $4b^2+4b=1$ and $1-4b=\rho$ gives
+
+$$
+q_n^2-4p_nq_n-4p_n^2=1,\qquad z_n=b\rho^n\in(0,1).
+\tag{25.5}
+$$
+
+Consequently $p_n=\lfloor q_nb\rfloor$ and $\ell_n$ is reduced. The upper fraction $u_n=q_n/[4(p_n+q_n)]$ satisfies
+
+$$
+\ell_n<b<u_n,\qquad
+q_n^2-4p_n(p_n+q_n)=1,\qquad
+q_n-4(p_n+q_n)b=4bz_n>0.
+\tag{25.6}
+$$
+
+Its mediant with $\ell_n$ is exactly $\ell_{n+1}$ and lies below $b$ by (25.5). This proves exhaustiveness of the records as follows. For reduced Farey neighbors $p/q<r/s$ with $rq-ps=1$, any reduced $x/y$ strictly between them has positive integers $A=ry-sx$ and $B=qx-py$ and satisfies $(x,y)=A(p,q)+B(r,s)$. Hence $y\ge q+s$, with equality only for the mediant. Apply this to the two fractions in (25.6). Every rational strictly improving $\ell_n$ while remaining below $b$ has reduced denominator at least $q_{n+1}$. Reduction only lowers a candidate denominator. The new record occurs at $q_{n+1}$ itself. Starting from $\ell_0=0$, induction therefore lists every strict record of $\lfloor qb\rfloor/q$, over all positive denominators.
+
+The order of these records persists under the physical cutoff. For each positive integer $q$, the change in $\lfloor qb\rfloor$ when $q$ increases by one is either zero or one. Thus $d(q)=2q-\lfloor qb\rfloor$ strictly increases. A shortest positive-excess subword of $q$ macros in the argument of §21 has $\lfloor qb\rfloor-1$ letters $A$ and $q-\lfloor qb\rfloor+1$ letters $B$. It starts and ends at a $B$ guard. It retains every intervening pad and omits the final $B_2$. Its physical length is exactly
+
+$$
+2(q-\lfloor qb\rfloor+1)+(\lfloor qb\rfloor-1)-1
+=2q-\lfloor qb\rfloor=d(q).
+\tag{25.7}
+$$
+
+This is the activation length used in (25.2). Therefore
+
+$$
+s_N=\ell_n\quad\hbox{for }m_n\le N\le m_{n+1}-1.
+\tag{25.8}
+$$
+
+For $N=1$ the maximum is also zero. The first pairs $(p_n,q_n,m_n)$ are $(0,1,2)$, $(1,5,9)$, $(6,29,52)$, $(35,169,303)$ and $(204,985,1766)$. For the full game the first $F(\ell_1)$ plateau starts at $10$, since $N=9$ has the separate value above. The next complete plateaus are $52\le N\le302$ and $303\le N\le1765$. A new record is already active at $N=m_{n+1}$. It persists at $N=m_{n+1}+1$. [Physical obstruction and attaining mechanical words, §21](#21-exact-finite-cutoff-pressure-of-the-two-letter-paths)
+
+For $n\ge1$ put $E_n=F(\ell_n)-L$. Direct subtraction gives
+
+$$
+F(s)-F(b)=\frac{D(b-s)}{(2-s)c},\qquad
+E_n=\frac{Dz_n}{cm_n}>0.
+\tag{25.9}
+$$
+
+These errors strictly decrease to zero. The exact Pell identity
+
+$$
+(q_n+2p_n)+q_nt=(1+t)\lambda^n,\qquad
+(q_n+2p_n)^2-2q_n^2=-1
+\tag{25.10}
+$$
+
+implies $q_{n+1}/q_n\to\lambda$ and $\ell_n\to b$. Rationalizing the latter difference gives
+
+$$
+q_n^2(b-\ell_n)
+=\frac{1}{2\bigl(t+(q_n+2p_n)/q_n\bigr)}\longrightarrow\frac1{4t}.
+\tag{25.11}
+$$
+
+Since $m_n/q_n=2-\ell_n\to c$, (25.9) yields
+
+$$
+m_n^2E_n\longrightarrow\mathcal A,\qquad
+\frac{m_{n+1}}{m_n}\longrightarrow\lambda,\qquad
+(m_{n+1}-1)^2E_n\longrightarrow\lambda^2\mathcal A.
+\tag{25.12}
+$$
+
+For any sequence of cutoffs tending to infinity, its plateau index tends to infinity and $1\le N/m_n\le(m_{n+1}-1)/m_n$. Thus every finite accumulation value lies in the interval in (25.3), and the same bounds exclude divergence. Conversely choose any $1<x<\lambda$ and set $N_n=\lfloor xm_n\rfloor$. Eventually this cutoff lies in plateau $n$ and $N_n^2(L_{N_n}-L)\to\mathcal A x^2$. The endpoint choices are $N_n=m_n$ and $N_n=m_{n+1}-1$. The image of $[1,\lambda]$ under $x\mapsto\mathcal A x^2$ is the entire interval in (25.3). This proves the no-gap assertion. $\square$
+
+**Theorem 25.2 (Exact inverse thresholds and their cluster interval).** For any positive real tolerance $\epsilon$ define
+
+$$
+K_{\le}(\epsilon)=\min\{N\ge1\mid L_N-L\le\epsilon\},\qquad
+K_{<}(\epsilon)=\min\{N\ge1\mid L_N-L<\epsilon\}.
+\tag{25.13}
+$$
+
+Both minima are finite. Set $E_{\mathrm B}=h/2-L$ and $E_9=(4h+D_0)/9-L$. Then $E_{\mathrm B}>E_9>E_1>E_2>\cdots>0$. The following table gives every inverse cutoff, including the initial exceptions.
+
+| Cutoff | Condition for $K_{\le}(\epsilon)$ | Condition for $K_{<}(\epsilon)$ |
+| --- | --- | --- |
+| $1$ | $E_{\mathrm B}\le\epsilon$ | $E_{\mathrm B}<\epsilon$ |
+| $9$ | $E_9\le\epsilon<E_{\mathrm B}$ | $E_9<\epsilon\le E_{\mathrm B}$ |
+| $10$ | $E_1\le\epsilon<E_9$ | $E_1<\epsilon\le E_9$ |
+| $m_n$, $n\ge2$ | $E_n\le\epsilon<E_{n-1}$ | $E_n<\epsilon\le E_{n-1}$ |
+
+In particular, for $n\ge2$ the exact equality boundary has
+
+$$
+K_{\le}(E_n)=m_n,\qquad K_{<}(E_n)=m_{n+1}.
+\tag{25.14}
+$$
+
+At $E_2$, these values are $52$ and $303$. At the initial error $E_1$ they are $10$ and $52$. As positive $\epsilon$ tends to zero,
+
+$$
+\begin{aligned}
+\operatorname{Acc}_{\epsilon\downarrow0}\epsilon K_{\le}(\epsilon)^2
+&=\operatorname{Acc}_{\epsilon\downarrow0}\epsilon K_{<}(\epsilon)^2
+=[\mathcal A,\lambda^2\mathcal A],\\
+\operatorname{Acc}_{\epsilon\downarrow0}\sqrt\epsilon K_{\le}(\epsilon)
+&=\operatorname{Acc}_{\epsilon\downarrow0}\sqrt\epsilon K_{<}(\epsilon)
+=[\sqrt{\mathcal A},\lambda\sqrt{\mathcal A}].
+\end{aligned}
+\tag{25.15}
+$$
+
+These sets remain the same if tolerances are restricted to positive elements of $\mathbb Q(\sqrt2)$. Neither inverse convention admits an equivalent $C/\sqrt\epsilon$ with a constant $C$.
+
+Proof. The staircase and the exceptional values give the table directly. The first strict comparison follows from $h-2D_0>0$, the second from $D_0-A_0=a/6>0$, and the rest from the strict increase of $\ell_n$. On the $n$th small-tolerance interval, the normalized quantity is $\epsilon m_n^2$. Its two limiting endpoint values are $E_nm_n^2\to\mathcal A$ and $E_{n-1}m_n^2\to\lambda^2\mathcal A$. These bounds capture every possible cluster value. For any $1<r<\lambda^2$, take $\epsilon_n=rE_n$. Since $E_{n-1}/E_n\to\lambda^2$, these tolerances eventually belong to the required open interval for both conventions, and $\epsilon_nm_n^2\to r\mathcal A$. For the endpoints, $\epsilon=E_n$ yields the lower endpoint for $K_{\le}$ and the upper endpoint for $K_{<}$. Tolerances $(1+1/n)E_n$ give the lower endpoint for $K_{<}$, and $(1-1/n)E_{n-1}$ give the upper endpoint for $K_{\le}$ for all sufficiently large $n$. Square roots give the second interval. To stay in the payoff field, replace a real $r$ by rational $r_n\to r$ inside $(1,\lambda^2)$. Each $E_n$ already belongs to that field, as do the stated endpoint-approaching tolerances. $\square$
+
+The new conclusions are the exhaustive Farey record description, exact persistence at physical activation lengths, the full no-gap cluster interval and the inverse threshold laws. They are deductions from the repository's exposed six-edge construction and exact staircase. The archived exact replay checks all denominators and physical cutoffs through $2000$, the activation examples at $9$ and $52$, and literal zero-row scores for the first two positive record slopes. These finite checks accompany the all-index arguments above. No Lean verification is asserted. [Intrinsic pressure, §18](#18-the-exact-pressure-avoiding-all-rank-one-products) · [Full-family equality, §24](#24-exact-full-game-pressure-at-every-finite-cutoff)
+
+The inverse cost measures required physical cutoff length. The unrestricted value of this same game remains $V=h/2$ by §17. The interval of normalized limits is a different object from the value of an input game. Its containing numbers outside the payoff field gives no conclusion about universal field membership or an exact algorithm for the original question. [Meyerovitch and Young v1, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）
