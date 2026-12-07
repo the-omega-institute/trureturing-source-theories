@@ -1,0 +1,15 @@
+**Theorem 873.1 (Compact-label pure experiment).** Keep the scalar states $A(a)$ of Theorem 872.1 and let $a$ range over a fixed compact real interval $I$. At $Ns^2/n^2\to\lambda\in(0,\infty)$ the physical product experiment and the pure Gaussian Gram experiment of §872 have both randomization deficiencies tending to zero uniformly over $I$. Each comparison uses one channel for the entire interval. All physical states have retained marginal $P$.
+
+*Proof.* Set $\delta(a)=\arcsin(s(1-a/n))-\arcsin s$. Uniformly on $I$, the $N$-copy comparison in Theorem 872.1 has vanishing error. Indeed its one-copy bounds use only a uniform bound on $|a|$, and the mixed error is $O(ds+s^3)$ while the diagonal error is $O(s^2)$. Apply the product Sylvester bound of Theorem 870.1. After common conjugation the compared states are $U_{\delta(a)}A_0 U_{\delta(a)}^*$ on each copy. On the given interval,
+$$
+|\delta(a)-\delta(b)|\le C(s/n)|a-b|.
+$$
+Write $\sigma_{n,a}$ for the product of the rotated states. The above purifications of $\sigma_{n,a},\sigma_{n,b}$ have overlap
+$$
+\bigl(1-p_n(1-\cos(\delta(a)-\delta(b)))\bigr)^N,\qquad
+p_n=c\pi+d(1-\pi).
+$$
+Contractivity under partial trace and the pure trace-distance formula show that their normalized trace distance is at most $C|a-b|$, uniformly in $n$ sufficiently large. Here use $1-(1-x)^{2N}\le2Nx$ and $Ns^2/n^2=O(1)$. Thus the original physical experiments have this modulus up to a uniform $o(1)$ error. For the pure limit, take the functions $\psi_a(x)=e^{iax}$ in the Hilbert space of a centered real Gaussian of variance $\pi\lambda$. Their Gram entries are as in Theorem 872.1 and their normalized trace distance has the same Lipschitz bound.
+
+For any fixed mesh width $\varepsilon>0$, take a finite $\varepsilon$-net in $I$ and apply Theorem 872.1 on the net. Regard the limiting finite span there as a subspace of the Gaussian Hilbert space. The forward channel from this subspace extends to the full Hilbert space by replacing its orthogonal complement with a fixed output. The reverse channel is followed by the inclusion into the same Hilbert space. For any $a\in I$, choose a net point within $\varepsilon$. Contractivity for each fixed channel and the two moduli bound its error at $a$ by its net error plus $C\varepsilon+o(1)$. Taking the limit superior in $n$, then sending $\varepsilon$ to zero, proves both uniform deficiency limits. The retained marginal identity holds at every label exactly as in Theorem 872.1. $\square$
+

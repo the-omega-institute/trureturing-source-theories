@@ -1,0 +1,8 @@
+**Corollary 873.2 (Recovery radius on widening intervals).** Let $D_M$ be the limiting common reverse deficiency from the fixed retained experiment on $a\in[-M,M]$, with trace distance normalized by $1/2$. For fixed $\lambda>0$ it satisfies $D_M\to1$ as $M\to\infty$.
+
+*Proof.* Theorem 873.1 and the constant retained output identify $D_M$ with the radius of the corresponding family of pure states under trace distance. For any integer $k\ge2$, take $k$ equally spaced labels separated by $b$ in the interval, once $M$ is large enough. The row-sum norm of their Gram matrix minus the identity is bounded by
+$$
+2\sum_{m\ge1}e^{-\pi\lambda b^2m^2/2}.
+$$
+Choose $b$ large enough that this is at most $1/k$. As in Corollary 872.2, their pure projections can be identified with states within $1/k$ in normalized trace distance of $k$ orthogonal projections. The orthogonal radius is $1-1/k$ by the coordinate measurement and the uniform state. The same lower bound and comparison remain valid in the full Gaussian Hilbert space, since the coordinate measurement may include the complement as an additional outcome. Thus $D_M\ge1-2/k$ eventually for each $k$. The upper bound is one. $\square$
+

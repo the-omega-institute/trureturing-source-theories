@@ -3086,3 +3086,32 @@ Use canonical purifications of the rotated states, choosing the same purifying f
 Realize that experiment by the vectors $G^{1/2}e_i$ in three dimensions. The row-sum bound gives $\|G-I\|\le2/24$, and the spectral square-root identity gives $\|G^{1/2}-I\|\le2/24$. The normalized trace distance between the projector onto each such vector and the corresponding coordinate projector is at most their vector distance, hence at most $1/12$. The radius of the three orthogonal coordinate projectors is $2/3$. Indeed a coordinate measurement makes the distance to the $i$th one at least $1-\langle e_i,\sigma e_i\rangle$ for a proposed center $\sigma$, and the maximally mixed state attains $2/3$. The triangle inequality gives radius at least $2/3-1/12=7/12$ for the pure three-label experiment. For two states their arithmetic mean always has radius at most $1/2$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 873. Uniform comparison on a compact interval of cancellation labels
+
+In the forward-channel constructions of §§870 and 872, use a single purification $|\Psi_0\rangle$ of the common background $A_0$. For a rotation angle $\delta_i$ the purification is $(U_{\delta_i}\otimes I)|\Psi_0\rangle$. This specifies the common purifying coordinates and gives the overlaps $\operatorname{Tr}(A_0 U_{\delta_i}^*U_{\delta_j})$ used there.
+
+**Theorem 873.1 (Compact-label pure experiment).** Keep the scalar states $A(a)$ of Theorem 872.1 and let $a$ range over a fixed compact real interval $I$. At $Ns^2/n^2\to\lambda\in(0,\infty)$ the physical product experiment and the pure Gaussian Gram experiment of §872 have both randomization deficiencies tending to zero uniformly over $I$. Each comparison uses one channel for the entire interval. All physical states have retained marginal $P$.
+
+*Proof.* Set $\delta(a)=\arcsin(s(1-a/n))-\arcsin s$. Uniformly on $I$, the $N$-copy comparison in Theorem 872.1 has vanishing error. Indeed its one-copy bounds use only a uniform bound on $|a|$, and the mixed error is $O(ds+s^3)$ while the diagonal error is $O(s^2)$. Apply the product Sylvester bound of Theorem 870.1. After common conjugation the compared states are $U_{\delta(a)}A_0 U_{\delta(a)}^*$ on each copy. On the given interval,
+$$
+|\delta(a)-\delta(b)|\le C(s/n)|a-b|.
+$$
+Write $\sigma_{n,a}$ for the product of the rotated states. The above purifications of $\sigma_{n,a},\sigma_{n,b}$ have overlap
+$$
+\bigl(1-p_n(1-\cos(\delta(a)-\delta(b)))\bigr)^N,\qquad
+p_n=c\pi+d(1-\pi).
+$$
+Contractivity under partial trace and the pure trace-distance formula show that their normalized trace distance is at most $C|a-b|$, uniformly in $n$ sufficiently large. Here use $1-(1-x)^{2N}\le2Nx$ and $Ns^2/n^2=O(1)$. Thus the original physical experiments have this modulus up to a uniform $o(1)$ error. For the pure limit, take the functions $\psi_a(x)=e^{iax}$ in the Hilbert space of a centered real Gaussian of variance $\pi\lambda$. Their Gram entries are as in Theorem 872.1 and their normalized trace distance has the same Lipschitz bound.
+
+For any fixed mesh width $\varepsilon>0$, take a finite $\varepsilon$-net in $I$ and apply Theorem 872.1 on the net. Regard the limiting finite span there as a subspace of the Gaussian Hilbert space. The forward channel from this subspace extends to the full Hilbert space by replacing its orthogonal complement with a fixed output. The reverse channel is followed by the inclusion into the same Hilbert space. For any $a\in I$, choose a net point within $\varepsilon$. Contractivity for each fixed channel and the two moduli bound its error at $a$ by its net error plus $C\varepsilon+o(1)$. Taking the limit superior in $n$, then sending $\varepsilon$ to zero, proves both uniform deficiency limits. The retained marginal identity holds at every label exactly as in Theorem 872.1. $\square$
+
+**Corollary 873.2 (Recovery radius on widening intervals).** Let $D_M$ be the limiting common reverse deficiency from the fixed retained experiment on $a\in[-M,M]$, with trace distance normalized by $1/2$. For fixed $\lambda>0$ it satisfies $D_M\to1$ as $M\to\infty$.
+
+*Proof.* Theorem 873.1 and the constant retained output identify $D_M$ with the radius of the corresponding family of pure states under trace distance. For any integer $k\ge2$, take $k$ equally spaced labels separated by $b$ in the interval, once $M$ is large enough. The row-sum norm of their Gram matrix minus the identity is bounded by
+$$
+2\sum_{m\ge1}e^{-\pi\lambda b^2m^2/2}.
+$$
+Choose $b$ large enough that this is at most $1/k$. As in Corollary 872.2, their pure projections can be identified with states within $1/k$ in normalized trace distance of $k$ orthogonal projections. The orthogonal radius is $1-1/k$ by the coordinate measurement and the uniform state. The same lower bound and comparison remain valid in the full Gaussian Hilbert space, since the coordinate measurement may include the complement as an additional outcome. Thus $D_M\ge1-2/k$ eventually for each $k$. The upper bound is one. $\square$
+
+## 追加锚（本行以下为增补区）
