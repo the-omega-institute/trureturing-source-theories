@@ -4837,3 +4837,93 @@ $$
 by Schatten Hölder and $g_0\to0$. The selected lowest cluster contributes $o(\sqrt\Delta)$ in trace norm by the midpoint bound and Lemma 814.1. Proposition 812.2 bounds the squared grouped discrepancy array by $(1+o(1))\mathcal L$, so the same disjoint-array argument as in Theorem 818.1 gives $\|G\|_2^2+\|D_{J,0}\|_2^2\le\mathcal L+o(\Delta)$ for $G=D_{J,+}-H_+$. Put $v=\|X D_{J,0}\|_1$ and $w=\|G\|_2$. Then $w^2+(1+1/(4K^2))v^2\le\Delta+o(\Delta)$. The trace expansion and weighted Cauchy–Schwarz yield the asserted coefficient. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 820. Resolvent representation of the selected Hardy energy
+
+Use the two scalar functions $F_-,F_0$ of Lemma 817.1 on the selected central pair. Put $x_i=\beta_{ab}-f_i$, $r_i=e^{-x_i/2}$ and $D_i=A_i(1-r_i)$ for the two central cells $i=0,1$. Let $\mathcal E$ denote the sum of the full lower and quarter Hardy integrals for this pair.
+
+**Lemma 820.1 (Resolvent Gram identity).** One has
+$$
+\mathcal E=\int_0^\infty \frac{2t}{1+t}
+              \left|\sum_{i=0}^1\frac{D_i}{r_i+t}\right|^2dt .
+$$
+
+*Proof.* The real lower Gram entry for source coefficients $A_i,A_j$ is $[I_-(x_i)+I_-(x_j)-I_-(x_i-x_j)]/2$, where $I_-(x)=x\coth(x/4)-4$ as in §818. It follows by expanding the real pairing of two differences of exponentials. The quarter Gram entry is
+$$
+2-e^{-x_i/4}k_0(x_i)-e^{-x_j/4}k_0(x_j)
+  +e^{-(x_i+x_j)/4}k_0(x_i-x_j),
+\qquad k_0(x)=\frac{x/2}{\sinh(x/4)} .
+$$
+Both Gram matrices are real by the even weights. Adding the entries and using $\cosh y-e^{-y}=\sinh y$ gives
+$$
+-\log(r_i r_j)-(r_i+r_j-2r_i r_j)\frac{\log r_j-\log r_i}{r_j-r_i}.
+$$
+Use the reciprocal integrals for the logarithms. The combined integrand is
+$$
+\frac{2(t+r_i r_j)}{(r_i+t)(r_j+t)}-\frac2{1+t}
+=\frac{2t(1-r_i)(1-r_j)}{(1+t)(r_i+t)(r_j+t)}.
+$$
+Continuity covers coincident positive $r_i,r_j$, including one or both equal to one. Summing against the two actual source coefficients proves the identity. $\square$
+
+## 821. The merging coefficient with the logistic slope retained
+
+Put $r=r_0$, $u=r_1/r=e^{\delta/2}$, $D_C=D_0+D_1$ and $c=(1-u)D_1$ on each central selected pair. Substituting $t=rs$ in Lemma 820.1 gives
+$$
+\mathcal E=\int w_r(s)\left|D_C+\frac{c}{u+s}\right|^2d\nu(s),
+\qquad
+d\nu(s)=\frac{2s}{(1+s)^3}ds,\quad w_r(s)=\frac{1+s}{1+rs}.
+$$
+
+**Lemma 821.1 (A two-term central bound).** As $u\to1$, uniformly for $r$ on any compact subinterval of $(0,\infty)$,
+$$
+\frac{|D_C|^2}{(73+32r^2)/105}
+\le\left(\frac97+o(1)\right)\left(\mathcal E+\frac{|c|^2}{3}\right).
+$$
+The bound includes $u=1$ with $c=0$.
+
+*Proof.* Write $v=(1+s)^{-1}$, which has density $2(1-v)$ on $[0,1]$ under $\nu$. Set $\phi_u(s)=1-\frac{2}{3}(u+s)^{-1}$ and $\ell_u=-3\int \phi_u(s)/(u+s)\,d\nu(s)$. Then the linear functional given by integration against $\phi_u$ and the scalar coefficient $\ell_u/3$ cancels the coefficient $c$:
+$$
+\int \phi_u\left(D_C+\frac{c}{u+s}\right)d\nu+\frac{\ell_u c}3
+=D_C\int\phi_u d\nu .
+$$
+Cauchy–Schwarz controls its squared modulus by $(\mathcal E+|c|^2/3)(\int\phi_u^2/w_r\,d\nu+\ell_u^2/3)$. At $u=1$, $\int\phi_1\,d\nu=7/9$ and $\ell_1=-2/3$. The moments of $v$ give
+$$
+\int \phi_1^2\,d\nu=17/27,\qquad
+\int(1-v)\phi_1^2\,d\nu=64/135,qquad
+\int\phi_1^2/w_r\,d\nu+\ell_1^2/3=(41+64r)/135.
+$$
+Since $73+32r^2-(41+64r)=32(r-1)^2$, division gives the claimed factor. The bounded functions of $s$ in these integrals converge uniformly for $u$ near one, and $1/w_r=1+(r-1)(1-v)$ is uniformly bounded on the specified compact ranges. Thus the bound holds uniformly with the stated error. $\square$
+
+**Theorem 821.2 (Merging asymptotic coefficient twenty-five quarters).** In the merging case of Theorem 815.1 one has
+$$
+\limsup\frac{e^2}{\Delta}\le\frac{25}{4}.
+$$
+The environment dimension and source rank may vary arbitrarily.
+
+*Proof.* Retain the slope in the four-coordinate scalar Gram limit from Proposition 812.2. In the order of the central sum, central divided difference and two singletons the Gram tends in operator norm to $\operatorname{diag}(1,1/12,1,1)$. Thus the coefficient on $\delta D_1$ in the energy bound is $1/12-o(1)$. Put $G=D_{J,+}-H_+$ as in §819. The same disjoint-array comparison as there, with $D_{1,J,0}$ denoting $D_1$ restricted to selected central pairs, gives
+$$
+\|G\|_2^2+\|D_{J,0}\|_2^2+\tfrac1{12}\|\delta D_{1,J,0}\|_2^2
+\le\mathcal L+o(\Delta).
+$$
+The full slope array and the grouped array have squared norms $O(\Delta)$. The replacement in the upper cell affects only its discarded source array, of norm $o(\sqrt\Delta)$. In particular the retained slope cost stays disjoint from that replacement. Since $(1-u)/\delta\to-1/2$, on central selected pairs $\sum |c|^2/3=\|\delta D_{1,J,0}\|_2^2/12+o(\Delta)$, with both sides zero for exact coalescence.
+
+First restrict the central selected pairs to $|x|=|\beta-g_0|\le T$ for fixed $T$. For this compact interval the full lower energy of each $F_-$ is at most $(1+o_{\epsilon\downarrow0}(1))$ times its integral on $|t|\ge\epsilon$, uniformly in $x,\delta$ and the two coefficients. In fact on a fixed short positive window the three Newton divided differences used in Lemma 819.1 give a uniform bound on the coefficient vector by the window norm. Use a window as in that lemma with $M$ replaced by $\max(1024,T)$. Its bounded basis derivatives on a neighborhood of zero and $F_-(0)=0$ give $|F_-(t)|\le C_T|t|$ times the coefficient norm there. Since $\kappa_-(t)t^2$ is bounded, the deleted lower energy is at most $C'_T\epsilon$ times the window energy. This argument includes repeated nodes. Lemma 817.1 therefore bounds the sum of the full Hardy energies over the compact pairs by $(1+o_{\epsilon\downarrow0}(1))(\mathcal R+o(\Delta))$, with $\epsilon$ fixed for the sequence limit.
+
+Apply Lemma 821.1 on this compact set. In the trace dual pairing with $XD_{J,0}$ the complementary weight is $(73\lambda_a+32e^{g_0}\mu_b)/105$. The squared row and column sums of a contraction are at most one, so the sum with that weight is at most $(73+32e^{g_0})/105=1+o(1)$. On the compact pairs this gives the trace bound squared by $(9/7+o(1))$ times the sum of the full Hardy energies and $|c|^2/3$.
+
+It remains to remove the compact restriction. On $x<-T$, Lemma 814.1 with $\beta\le g_0-T$ bounds the trace contribution by $O(e^{-T/2})\sqrt\Delta$, using the grouped norm bound. On $x>T$ choose an arbitrarily short fixed $h>0$ and $T=1024/h$. On $[h,2h]$ the Gram of $1,(e^{it\delta}-1)/(h\delta),e^{itx}$ after rescaling has lower bound $I/128$ by the integration-by-parts estimate of Lemma 819.1. In these coordinates the entries of $F_-$ have coefficients $(-A_C,-h\delta A_1,A_C)$. The minimum of $\kappa_-$ on the window is bounded below by a positive universal constant times $h^{-2}$ for small $h$. Consequently
+$$
+\sum_{x>T}\bigl(|A_C|^2+h^2|\delta A_1|^2\bigr)
+=O(h)(\mathcal R+o(\Delta))
+$$
+by Lemma 817.1, with $h$ fixed. The actual central discrepancy satisfies $|D_C|\le|A_C|+e^{-x/2}|\delta A_1|$ for $x>0$ and $\delta$ sufficiently small. Its trace contribution is thus bounded by $O(\sqrt h+e^{-T/2}/\sqrt h)\sqrt\Delta$ by Hölder. Take the sequence limit first, then $\epsilon\downarrow0$ for the fixed compact set, and finally $h\downarrow0$. Writing $v=\|XD_{J,0}\|_1$ gives
+$$
+\tfrac79v^2\le\mathcal R+\tfrac1{12}\|\delta D_{1,J,0}\|_2^2+o(\Delta).
+$$
+The order of limits is valid because the trace norms and energies involved are $O(\sqrt\Delta)$ and $O(\Delta)$ uniformly. Since $v\le\|D_{J,0}\|_2$, the shared array budget gives $\|G\|_2^2+(16/9)v^2\le\Delta+o(\Delta)$. The selected lowest cluster is negligible in trace norm by the midpoint bound and Lemma 814.1. The trace expansion of §815 and weighted Cauchy–Schwarz give $4(1+9/16)=25/4$. $\square$
+
+**Corollary 821.3 (Coefficient six at vanishing central slope).** In Theorem 821.2, if $\|\delta D_{1,J,0}\|_2=o(\sqrt\Delta)$, then $\limsup e^2/\Delta\le6$. This includes exact coalescence and the sufficient condition $\delta^2 p=o(\Delta)$.
+
+*Proof.* On a fixed compact $x$ range the resolvent formula and the triangle inequality show that removing $c/(u+s)$ changes the energy norm by $o(\sqrt\Delta)$ in the sum over these pairs. Indeed $u$ stays close to one, the integral of $w_r/(u+s)^2$ is uniformly bounded there, and $\sum |c|^2=o(\Delta)$. The singleton resolvent energy for coefficient $D_C$ at $r$ is $|D_C|^2\,2(r-1-\log r)/(r-1)^2$ with its continuous value at one. The Jensen estimate of Theorem 818.1 and trace duality with weight $(2\lambda_a+e^{g_0}\mu_b)/3$ now give $v^2\le\mathcal R+o(\Delta)$, applying the same truncation and trace-tail arguments as in Theorem 821.2. Combining with the array budget gives coefficient six. Finally $\|D_1\|_2\le2\sqrt p$ by the two physical cell masses of §811.2, so the stated population condition suffices. $\square$
+
+## 追加锚（本行以下为增补区）

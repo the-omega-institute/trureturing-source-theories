@@ -1,0 +1,4 @@
+## 820. Resolvent representation of the selected Hardy energy
+
+Use the two scalar functions $F_-,F_0$ of Lemma 817.1 on the selected central pair. Put $x_i=\beta_{ab}-f_i$, $r_i=e^{-x_i/2}$ and $D_i=A_i(1-r_i)$ for the two central cells $i=0,1$. Let $\mathcal E$ denote the sum of the full lower and quarter Hardy integrals for this pair.
+

@@ -1,0 +1,9 @@
+## 821. The merging coefficient with the logistic slope retained
+
+Put $r=r_0$, $u=r_1/r=e^{\delta/2}$, $D_C=D_0+D_1$ and $c=(1-u)D_1$ on each central selected pair. Substituting $t=rs$ in Lemma 820.1 gives
+$$
+\mathcal E=\int w_r(s)\left|D_C+\frac{c}{u+s}\right|^2d\nu(s),
+\qquad
+d\nu(s)=\frac{2s}{(1+s)^3}ds,\quad w_r(s)=\frac{1+s}{1+rs}.
+$$
+

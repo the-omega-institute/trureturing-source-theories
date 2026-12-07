@@ -1,0 +1,28 @@
+**Theorem 821.2 (Merging asymptotic coefficient twenty-five quarters).** In the merging case of Theorem 815.1 one has
+$$
+\limsup\frac{e^2}{\Delta}\le\frac{25}{4}.
+$$
+The environment dimension and source rank may vary arbitrarily.
+
+*Proof.* Retain the slope in the four-coordinate scalar Gram limit from Proposition 812.2. In the order of the central sum, central divided difference and two singletons the Gram tends in operator norm to $\operatorname{diag}(1,1/12,1,1)$. Thus the coefficient on $\delta D_1$ in the energy bound is $1/12-o(1)$. Put $G=D_{J,+}-H_+$ as in §819. The same disjoint-array comparison as there, with $D_{1,J,0}$ denoting $D_1$ restricted to selected central pairs, gives
+$$
+\|G\|_2^2+\|D_{J,0}\|_2^2+\tfrac1{12}\|\delta D_{1,J,0}\|_2^2
+\le\mathcal L+o(\Delta).
+$$
+The full slope array and the grouped array have squared norms $O(\Delta)$. The replacement in the upper cell affects only its discarded source array, of norm $o(\sqrt\Delta)$. In particular the retained slope cost stays disjoint from that replacement. Since $(1-u)/\delta\to-1/2$, on central selected pairs $\sum |c|^2/3=\|\delta D_{1,J,0}\|_2^2/12+o(\Delta)$, with both sides zero for exact coalescence.
+
+First restrict the central selected pairs to $|x|=|\beta-g_0|\le T$ for fixed $T$. For this compact interval the full lower energy of each $F_-$ is at most $(1+o_{\epsilon\downarrow0}(1))$ times its integral on $|t|\ge\epsilon$, uniformly in $x,\delta$ and the two coefficients. In fact on a fixed short positive window the three Newton divided differences used in Lemma 819.1 give a uniform bound on the coefficient vector by the window norm. Use a window as in that lemma with $M$ replaced by $\max(1024,T)$. Its bounded basis derivatives on a neighborhood of zero and $F_-(0)=0$ give $|F_-(t)|\le C_T|t|$ times the coefficient norm there. Since $\kappa_-(t)t^2$ is bounded, the deleted lower energy is at most $C'_T\epsilon$ times the window energy. This argument includes repeated nodes. Lemma 817.1 therefore bounds the sum of the full Hardy energies over the compact pairs by $(1+o_{\epsilon\downarrow0}(1))(\mathcal R+o(\Delta))$, with $\epsilon$ fixed for the sequence limit.
+
+Apply Lemma 821.1 on this compact set. In the trace dual pairing with $XD_{J,0}$ the complementary weight is $(73\lambda_a+32e^{g_0}\mu_b)/105$. The squared row and column sums of a contraction are at most one, so the sum with that weight is at most $(73+32e^{g_0})/105=1+o(1)$. On the compact pairs this gives the trace bound squared by $(9/7+o(1))$ times the sum of the full Hardy energies and $|c|^2/3$.
+
+It remains to remove the compact restriction. On $x<-T$, Lemma 814.1 with $\beta\le g_0-T$ bounds the trace contribution by $O(e^{-T/2})\sqrt\Delta$, using the grouped norm bound. On $x>T$ choose an arbitrarily short fixed $h>0$ and $T=1024/h$. On $[h,2h]$ the Gram of $1,(e^{it\delta}-1)/(h\delta),e^{itx}$ after rescaling has lower bound $I/128$ by the integration-by-parts estimate of Lemma 819.1. In these coordinates the entries of $F_-$ have coefficients $(-A_C,-h\delta A_1,A_C)$. The minimum of $\kappa_-$ on the window is bounded below by a positive universal constant times $h^{-2}$ for small $h$. Consequently
+$$
+\sum_{x>T}\bigl(|A_C|^2+h^2|\delta A_1|^2\bigr)
+=O(h)(\mathcal R+o(\Delta))
+$$
+by Lemma 817.1, with $h$ fixed. The actual central discrepancy satisfies $|D_C|\le|A_C|+e^{-x/2}|\delta A_1|$ for $x>0$ and $\delta$ sufficiently small. Its trace contribution is thus bounded by $O(\sqrt h+e^{-T/2}/\sqrt h)\sqrt\Delta$ by Hölder. Take the sequence limit first, then $\epsilon\downarrow0$ for the fixed compact set, and finally $h\downarrow0$. Writing $v=\|XD_{J,0}\|_1$ gives
+$$
+\tfrac79v^2\le\mathcal R+\tfrac1{12}\|\delta D_{1,J,0}\|_2^2+o(\Delta).
+$$
+The order of limits is valid because the trace norms and energies involved are $O(\sqrt\Delta)$ and $O(\Delta)$ uniformly. Since $v\le\|D_{J,0}\|_2$, the shared array budget gives $\|G\|_2^2+(16/9)v^2\le\Delta+o(\Delta)$. The selected lowest cluster is negligible in trace norm by the midpoint bound and Lemma 814.1. The trace expansion of §815 and weighted Cauchy–Schwarz give $4(1+9/16)=25/4$. $\square$
+
