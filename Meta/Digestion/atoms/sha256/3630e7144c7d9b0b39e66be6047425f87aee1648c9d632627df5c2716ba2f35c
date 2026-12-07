@@ -1,0 +1,9 @@
+**Lemma 877.1 (Relative Hilbert–Schmidt linearization of the square root).** Let $B_0>0$, $B=B_0+W>0$, and $T=B_0^{-1/2}WB_0^{-1/2}$, with $\|T\|_\infty\le1/2$. Let $Y$ solve $\sqrt{B_0}Y+Y\sqrt{B_0}=W$. In arbitrary finite dimension,
+$$
+\|B_0^{-1/2}(\sqrt B-\sqrt{B_0})\|_2\le\sqrt2\,\|T\|_2,\qquad
+\|B_0^{-1/2}(\sqrt B-\sqrt{B_0}-Y)\|_2\le2\|T\|_2^2.
+$$
+The subscript $2$ denotes the Hilbert–Schmidt norm.
+
+*Proof.* Set $J=\sqrt B-\sqrt{B_0}$. Its exact mixed Sylvester equation is $\sqrt{B_0}J+J\sqrt B=W$. In left and right eigenbases of $B_0$ and $B$ respectively, the entries of $B_0^{-1/2}J$ are those of $B_0^{-1/2}WB^{-1/2}$ multiplied by $\sqrt{\lambda_j(B)}/(\sqrt{\lambda_i(B_0)}+\sqrt{\lambda_j(B)})$. Each multiplier is at most one. Also $B\ge B_0/2$, so $\|B_0^{1/2}B^{-1/2}\|_\infty\le\sqrt2$. This proves the first estimate. The equal-diagonal Sylvester equation for $J-Y$ has right-hand side $-J^2$. The same entrywise comparison now bounds its relative Hilbert–Schmidt norm by $\|B_0^{-1/2}J^2 B_0^{-1/2}\|_2$. Since $J$ is Hermitian, the latter is bounded by $\|B_0^{-1/2}J\|_2^2$. $\square$
+

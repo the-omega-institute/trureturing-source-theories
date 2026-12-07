@@ -1,0 +1,42 @@
+**Theorem 877.2 (Coefficient six with two-way tails and fixed main perturbations).** In the setting of §865 let $c=1-r$, let $D$ denote the tail density of trace $r$, and write
+$$
+\begin{aligned}
+H&=c(\tau+tH_0)\oplus D,\qquad L=c(\tau+tH_1)\oplus D,\\
+C&=\begin{pmatrix}cK_0&J_f\sqrt D\\ \sqrt D J_b^*&0\end{pmatrix},\qquad
+B/(1-q)=\begin{pmatrix}H&th C^*\\ th C&h^2 L\end{pmatrix}.
+\end{aligned}
+$$
+The main data $P,\tau,F,H_0,H_1,K_0$ are fixed in the chart, with $K_0$ the main coupling of §864. Both $J_f,J_b$ have uniformly bounded Hilbert–Schmidt norm. Take
+$$
+A^d=c(P\otimes\tau+tF)\oplus (P\otimes D)
+$$
+and add any cross-window block $X$ and its adjoint to obtain a physical source $A$. Along arbitrary relative rates $t,h,r\downarrow0$ with positive loss, the actual ordinary Petz score has $\limsup e^2/\Delta\le6$. When the fixed main energy vanishes, the bound is the sharp $4\gamma$ of Theorem 875.1.
+
+*Proof.* Let $B_f$ be the reference obtained by setting $J_b=0$. Both references have their original retained marginal $Q$, since each additional environment cross block has zero partial trace. The source has retained marginal $P$. Write $\mathcal B=B/(1-q)$, $\mathcal B_f=B_f/(1-q)$ and $\mathcal B_0=H\oplus h^2 L$. Their off-diagonal perturbations $W=\mathcal B-\mathcal B_0$ and $W_f=\mathcal B_f-\mathcal B_0$ have relative Hilbert–Schmidt norm $O(t)$ with respect to $\mathcal B_0$. In fact the entries of $L^{-1/2}CH^{-1/2}$ are bounded in Hilbert–Schmidt norm. The main part uses the uniform main spectral floor, and the factors $\sqrt D$ cancel the tail inverse roots on the two cross directions. These estimates also give positivity of both references eventually. Put $W_b=W-W_f$ and let $b=J_b\sqrt D$.
+
+Normalize the square-root rows by $R_h=\operatorname{diag}(I,h^{-1}I)$, so $Q^{-1/2}\sqrt B=R_h\sqrt{\mathcal B}$ in the retained order. The operator $R_h\sqrt{\mathcal B_0}=\sqrt H\oplus\sqrt L$ has bounded operator norm. Lemma 877.1 shows that the difference of the two normalized roots is the normalized linear square-root term for $W_b$, up to $O(t^2)$ in Hilbert–Schmidt norm. That linear term joins high main to low tail. Its entries in the spectral bases have numerator $th b_{ij}$ and denominator $\sqrt{\lambda_i(H_G)}+h\sqrt{d_j}$. The main floor makes the Hilbert–Schmidt estimate after row normalization $O(t\|b\|_2)=O(t\sqrt r)$. The two normalized roots consequently differ by $o(t)$. Their squared Hilbert–Schmidt norms both equal two, since $\operatorname{Tr}(Q^{-1}B)=\operatorname{Tr}(Q^{-1}B_f)=2$. The trace norm of the difference of the Petz returns is $o(t)$ by the Schatten product inequality with $P$ in the middle.
+
+We next compare the reference entropy terms on $A^d$. For a Hermitian perturbation $K=W$ or $W_f$, put $R_\xi=(\mathcal B_0+\xi I)^{-1}$ and $U_\xi=R_\xi^{1/2} K R_\xi^{1/2}$. Uniformly $\|U_\xi\|_\infty\le Ct$. The exact resolvent difference is $R_\xi^{1/2}[(I+U_\xi)^{-1}-I]R_\xi^{1/2}$. Its linear term is $-R_\xi K R_\xi$, and its quadratic term is $R_\xi K R_\xi K R_\xi$. The remaining Hermitian term lies between the quadratic term multiplied by $-Ct$ and by $Ct$, by applying the scalar identity for $(1+u)^{-1}$ to $U_\xi$. We may integrate and pair with $A^d$ within these two bounds.
+
+The linear term for $W_b$ has zero trace with $A^d$ because it changes the environment window. In the quadratic trace the mixed terms between $W_b$ and $W_f$ also vanish. The two tail directions occupy disjoint pairs of spaces, while a product of the reverse direction with the main coupling has one main and one tail end. The diagonal environment and retained entries of $A^d$ are bounded by a constant on the main and by a constant times $D$ on the tail. The reverse quadratic trace is at most
+$$
+C t^2 h^2\sum_j\|b_{\cdot j}\|^2
+  \int_0^\infty\frac{d\xi}{(1+\xi)^2(h^2d_j+\xi)}
++
+C t^2 h^2\sum_j d_j\|b_{\cdot j}\|^2
+  \int_0^\infty\frac{d\xi}{(1+\xi)(h^2d_j+\xi)^2}.
+$$
+The second term is at most $Ct^2\|b\|_2^2=O(t^2r)$. The first is bounded by $Ct^2 h^2\sum_j \|b_{\cdot j}\|^2(1+|\log(h^2d_j)|)=o(t^2)$. This follows from $\|b_{\cdot j}\|^2=d_j\|(J_b)_{\cdot j}\|^2$, $d_j\le r$, and the vanishing of $x|\log x|$ at zero. For the forward and main directions the quadratic trace is $O(t^2)$. For their low main diagonal integral, bound $C_G(H+\xi I)^{-1}C_G^*$ in operator norm and integrate $h^2/(h^2+\xi)^2$. For their high diagonal trace, each coupled high column of weight $d$ has squared norm at most $C d$ times its squared relative coupling column. This bounds the trace by $Ct^2h^2\int_0^\infty (h^2+\xi)^{-1}(1+\xi)^{-2}d\xi$. The main columns obey the same bound, and all relative coupling columns have bounded sum of squared norms. Here $C_G$ consists of the main rows of $C$ with $J_b$ removed. The integrated logarithm remainders are therefore $O(t^3)$ for both references. In particular
+$$
+\operatorname{Tr}\bigl(A^d(\log B_f-\log B)\bigr)=o(t^2).
+$$
+
+Let $Z=A-A^d$ and $E_A=D(A\Vert A^d)$. The lower bound of Lemma 867.1 applies to this pinched source. Its main block has a fixed positive lower bound, and its tail eigenvalues are at most $r$. Their logarithmic divided differences and the bounded main rank yield $\|Z\|_1\le C\sqrt{E_A/\log(1/r)}$. Relative operator order $(1-Ct)\mathcal B_0\le\mathcal B\le(1+Ct)\mathcal B_0$ gives $\|\log\mathcal B-\log\mathcal B_0\|_\infty\le Ct$ by operator monotonicity. Since $\log\mathcal B_0$ is environment block diagonal, it pairs to zero with $Z$. Hence $|\operatorname{Tr}(Z\log B)|\le Ct\sqrt{E_A/\log(1/r)}$.
+
+If the fixed main energy $\mathcal E_G$ is positive, let $\Delta_f,e_f$ denote the loss and return error on $(A^d,B_f)$. Theorem 865.1 gives $\Delta_f\ge c_1t^2$ eventually and $e_f\le(\sqrt6+o(1))\sqrt{\Delta_f}$. The exact entropy identity and the estimates just proved give
+$$
+\Delta\ge \Delta_f+E_A-o(t^2)-Ct\sqrt{E_A/\log(1/r)}
+         \ge (1-o(1))(\Delta_f+E_A).
+$$
+The last inequality uses the lower bound for $\Delta_f$ and the arithmetic-geometric mean inequality. The actual recovery error is bounded by $e_f+o(t)+C\sqrt{E_A/\log(1/r)}$, which is at most $(\sqrt6+o(1))\sqrt{\Delta_f+E_A}$ by Cauchy–Schwarz. This proves the assertion on the positive branch. When $\mathcal E_G=0$, the exact characterization in §865 gives $H_0=H_1$, $F=P\otimes H_0$ and $K_0=0$. The two bridges then lie on the disjoint active spaces of Theorem 875.1 at the exact product background, giving its sharper conclusion. $\square$
+
