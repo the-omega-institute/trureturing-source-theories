@@ -1,0 +1,32 @@
+**Theorem 893.1 (Coefficient six under spectral separation).** In Theorem 891.1 assume only $\epsilon_h=\max_j h^2 b_j/a_j\to0$. Its coefficient-six bound and common finite-copy recovery estimate hold.
+
+*Proof.* Apply the joint completion of §892. Up to restoration of the off-diagonal blocks of the main graph rotation, all its estimates use only $\epsilon_h\to0$. We refine the estimate for the low-main component in the high tail column that comes from the reverse bridge.
+
+For a tail eigenvalue $\beta$ and a main scale $s\in\{h^2,1\}$ define $M_s(\beta)=1+\log_+(s/\beta)$, with $\log_+(x)=\max(0,\log x)$. If a weighted main resolvent curve has norm at most $u\,s/(s+\xi)$ at $\xi\ge0$, its integral with measure $d\xi/(\beta+\xi)$ has norm at most $C uM_s(\beta)$. Its squared norm integral is at most $C u^2M_s(\beta)$. Split each integral at $s$, bound the curve on $[0,s]$ by $u$, and use decay as $s/\xi$ on $[s,\infty)$.
+
+Put $L_a=1+\log(1/a_j)$ and $L_b=1+\log(1/b_j)$ for each flag. In the high tail column $\beta_j^+\asymp a_j$, so $M_{h^2}(\beta_j^+)\le C\min(L_a,L_b)$. The bound by $L_b$ follows from $\beta_j^+\gtrsim h^2b_j$. Also $h^2L_a\le C L_b$ since $a_j\ge h^2b_j$ and $h^2\Lambda$ is bounded. The principal low-main contribution to the raw quadratic is exactly $R_{f,j}$ in shallow columns. In deep columns it is at most $C M_{h^2}(\beta_j^+)H^2$, where $H=t\|f_j\|/h$, and $R_{f,j}\gtrsim H^2$ by the growing completed coefficient in §891. The principal high-main contribution is at most $C L_a\theta_j^2 h^2R_{b,j}$ by the zero-resolvent bound in §892. Thus the whole principal high-column raw quadratic satisfies both
+$$
+T_+^0\le C L_a(R_{f,j}+R_{b,j}),\qquad
+T_+^0\le C L_b(R_{f,j}+R_{b,j}).
+$$
+For the low tail column $\beta_j^-\asymp h^2 b_j$, the low-main curve has depth $M_{h^2}(\beta_j^-)\le C L_b$ and zero-resolvent squared norm $O((\epsilon_h+r)R_{f,j})$. The high-main curve has depth $O(L_b+\Lambda)$ and zero-resolvent squared norm $O(h^2 R_{b,j})$. Hence $T_-^0\le C L_b(R_{f,j}+R_{b,j})$.
+
+Let $a$ be the rebased main perturbation size of §891. The off-diagonal main graph bound of that section gives the following zero-resolvent norm bounds, with the common multiplier $Ct^2a$ omitted:
+$$
+\begin{array}{c|cc}
+ & \text{high main} & \text{low main} \\
+ \text{high tail} & h^2\|f_j\| & \theta_j\|g_j\| \\
+ \text{low tail} & h^2\theta_j\|f_j\| & \|g_j\|
+\end{array}
+$$
+Each summand satisfies the resolvent curve bound at its listed main scale. In the high tail column pair the high-main error with the $L_a$ estimate on $T_+^0$, and pair the low-main error with the $L_b$ estimate on $T_+^0$. Their integral depths are bounded by $C L_a$ and $C L_b$, respectively. In the low tail column use $L_b$ for $T_-^0$. Its low-main error has depth at most $C L_b$. For its high-main error, the depth is $O(L_b+\Lambda)$ and $h^2(L_b+\Lambda)\le C L_b$.
+
+For each of the four errors, the squared linear integral and its raw quadratic multiplied by the selected depth factor of the principal quadratic are therefore bounded by $Ct^4a^2$ times the corresponding expression
+$$
+a_j L_a^2\|(J_f)_j\|^2,\quad
+b_j\theta_j^2 L_b^2\|(J_b)_j\|^2,\quad
+a_j\theta_j^2 L_b^2\|(J_f)_j\|^2,\quad
+b_j L_b^2\|(J_b)_j\|^2 .
+$$
+All four scalar weights tend uniformly to zero because $\theta_j$ is bounded, $a_j\theta_j^2\le C h^2 b_j$, and $\sup_{0<x\le r}x(1+\log(1/x))^2\to0$. The Hilbert–Schmidt bounds on the bridges and $ta=O(\sqrt{\mathscr E})$ give a combined linear error of norm $o(\sqrt{\mathscr E})$. Its pairing with the weighted source columns costs $o(\mathscr E)$ since their squared norm is $\mu=o(\mathscr E)$ by §892. The four mixed quadratic terms with the principal curves cost $o(\mathscr E)$ by Cauchy–Schwarz over the integrals and the flags using the selected depth factors. The squared quadratic of the sum of the error curves is nonnegative. This yields the same lower bound on $\Delta$ as in §892. The normalized root and product factor estimates in §891 already use only $\epsilon_h\to0$ and now give the asserted conclusions. $\square$
+
