@@ -3057,3 +3057,32 @@ where $s_i,d_j$ are the spectra of $S,H_D$ and $a_P=\log(\lambda_{\max}(P)/\lamb
 *Proof.* The main-window energy is fixed. If it is positive, then $c\mathcal E_G+E_D$ is bounded below, so Proposition 866.2 gives the result. If it is zero, apply Theorem 871.2 and $\gamma\le\|P\|_\infty\le1$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 872. A common comparison for finitely many physical cancellation labels
+
+**Theorem 872.1 (Finite-label pure experiment on a common retained marginal).** Keep the scalar reference $B$ of Proposition 868.2, its rotation sine $s$, and the background $A_0=P\otimes(c\oplus d)$. Fix finitely many distinct real labels $a_i$ and take $A(a_i)=A_0+X(a_i)+X(a_i)^*$ at each label, where the added upper cross block between environment windows is
+$$
+X(a_i)=cs(1-a_i/n)P|v\rangle\langle u|.
+$$
+The states are faithful eventually and have the same retained marginal $P$. Let $Ns^2/n^2\to\lambda\in(0,\infty)$. Then the $N$-copy experiment converges in both deficiencies, with a common channel for all labels in each direction, to the pure states with Gram matrix
+$$
+G_{ij}=\exp\bigl(-\tfrac12\pi\lambda(a_i-a_j)^2\bigr),
+\qquad \pi=\langle v,Pv\rangle .
+$$
+If the label set contains $a=2$, its state may instead be the actual scalar cancellation source of Proposition 868.2.
+
+*Proof.* The normalized added source cross is $O(s/\sqrt d)=O(h)$ at every fixed label. Thus the states are faithful and partial trace gives $P$ exactly.
+
+For label $a_i$ let $\theta_i=\arcsin(s(1-a_i/n))$. The comparison of Theorem 870.1 shows that the physical crossed states are trace-close on $N$ copies to $U_{\theta_i}A_0U_{\theta_i}^*$ on $N$ copies. Its argument uses an $O(s^2)$ diagonal error and a mixed error $O(ds+s^3)=o(s/n)$. The optional replacement at label two changes the mixed block by $o(s/n)$ by Proposition 868.2, with the same comparison. A common conjugation by $U_{\arcsin s}^*$ leaves rotation angles $\delta_i=\theta_i-\arcsin s$ whose differences satisfy $(\delta_i-\delta_j)/(s/n)\to-(a_i-a_j)$.
+
+A useful finite-dimensional fact is that finite families of unit vectors with Gram matrices converging to a positive definite $G$ can be compared by a single isometry on their spans with vector errors tending to zero. Let $T_n$ have the vectors as columns. Then $T_n(T_n^*T_n)^{-1/2}$ is an isometry on the abstract label space for all sufficiently large $n$. Its columns give a common ambient identification, with column coordinates $(T_n^*T_n)^{1/2}e_i$. Continuity of the matrix square root gives the claim. The Gaussian matrix $G$ is positive definite for distinct labels. For example it is the Gram matrix of the functions $e^{ia_i x}$ of a real Gaussian variable of positive variance. A nonzero finite linear combination of these functions cannot vanish almost everywhere, since analyticity and the Vandermonde matrix of derivatives at zero would force all its coefficients to vanish.
+
+Use canonical purifications of the rotated states, choosing the same purifying factor for all labels. Their $N$-copy Gram entries are $(1-p_n(1-\cos(\delta_i-\delta_j)))^N$ for $p_n=c\pi+d(1-\pi)$. They converge to $G_{ij}$. The isometry just constructed followed by partial trace gives a forward channel. For the reverse channel, use the active projections and spin blocks from Theorem 870.1. The laws of their labels $M,j$ agree for all hypotheses. The highest-weight replacement on each block has the same vanishing uniform error there. The Gram entries of the rotated highest-weight vectors are $\cos(\delta_i-\delta_j)^{2j}$. As $2js^2/n^2\to\pi\lambda$ in probability, these Grams converge jointly in probability to $G$. On blocks whose Gram is close enough to $G$, use the same polar isometry construction as above, now in reverse. Extend the channel by a constant state outside the spanned space. On the remaining blocks the entire output may be replaced by a constant. Their common probability tends to zero and all errors are bounded. Forgetting the labels and transferring back from the rotated models gives the two-way comparison. $\square$
+
+**Corollary 872.2 (Strict three-label loss under the same partial trace).** Let $a_1=-b$, $a_2=0$, $a_3=b$ in Theorem 872.1 and suppose $\exp(-\pi\lambda b^2/2)\le1/24$. At the scale of that theorem, the asymptotically optimal common recovery deficiency from the retained experiment is at least $7/12$, with trace distance normalized by $1/2$. Every two-label restriction has deficiency at most $1/2$. The partial trace is the same channel on all three physical states at every parameter.
+
+*Proof.* Because all retained outputs equal $P^{\otimes N}$, any common decoder has the same output density at all three labels. Conversely, constant replacement realizes every density as this common output. The deficiency is therefore the infimum over all densities of the maximum of the three normalized trace distances. This radius changes by at most $\varepsilon$ under two-way comparison with error at most $\varepsilon$ on every label, by contractivity applied to any candidate common output in each direction. Its limit is thus the radius of the pure experiment of Theorem 872.1.
+
+Realize that experiment by the vectors $G^{1/2}e_i$ in three dimensions. The row-sum bound gives $\|G-I\|\le2/24$, and the spectral square-root identity gives $\|G^{1/2}-I\|\le2/24$. The normalized trace distance between the projector onto each such vector and the corresponding coordinate projector is at most their vector distance, hence at most $1/12$. The radius of the three orthogonal coordinate projectors is $2/3$. Indeed a coordinate measurement makes the distance to the $i$th one at least $1-\langle e_i,\sigma e_i\rangle$ for a proposed center $\sigma$, and the maximally mixed state attains $2/3$. The triangle inequality gives radius at least $2/3-1/12=7/12$ for the pure three-label experiment. For two states their arithmetic mean always has radius at most $1/2$. $\square$
+
+## 追加锚（本行以下为增补区）
