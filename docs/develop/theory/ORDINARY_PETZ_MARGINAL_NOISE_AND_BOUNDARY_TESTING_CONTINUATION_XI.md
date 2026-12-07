@@ -3690,3 +3690,43 @@ $$
 The isolated tail trace residual still costs at most $2\sqrt{2r\Delta_T}$, by the first root estimate. The proof of the trace bound in Theorem 884.1 now applies with $(1-Ct^2)\Delta_T$ in the lower bound, which yields the same limiting coefficient. For the common product recovery the Schur purification factor of Corollary 881.2 exists for any positive source, including a singular one. The same root estimates still give squared error $O(\Delta_T+\mathscr E)=O(\Delta)$, and hence the same tensorized bound. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 886. A growing upper order comparison at the reference scale
+
+**Theorem 886.1 (Coefficient six under a scale-dependent upper comparison).** In Theorem 885.1, allow the upper comparison constant $C_h\ge1$ to grow, provided $h^2C_h\to0$. Keep the physical marginal and trace constraints, and use $0\le A_T\le C_h R_T$. Then the asymptotic coefficient-six bound and the common finite-copy recovery bound still hold. There is no required rate between $r$ and $h$.
+
+*Proof.* The isolated tail loss, its root bound, and the reverse Schur payment in Theorem 885.1 are unchanged. In particular the loss of keeping the positive reverse term is still at most $Ct^2\Delta_T$, with a constant independent of the upper comparison.
+
+For a positive definite $A_T$ the two bounds $A_T\le rI$ and $A_T\le C_hR_T$ give
+$$
+2A_T^{-1}\ge r^{-1}I+(C_hR_T)^{-1}.
+$$
+Thus
+$$
+A_T\le2(r^{-1}I+(C_hR_T)^{-1})^{-1}.
+$$
+The same inequality holds for singular $A_T$ by replacing it by $A_T+\epsilon I$, using the two upper matrices enlarged by $\epsilon I$, and taking $\epsilon\downarrow0$ at fixed reference. The upper matrix is diagonal in the two separate retained tail bases of §884. Its eigenvalue in column $j$ is at most $2\min(r,C_h d_j)$. Use it in the inverse comparison in the source integral of Lemma 867.1, with the support as in §885. The logarithmic penalty for the source column is therefore at least
+$$
+\ell_j=\max\{\log(1/r),\log(1/d_j)-\log C_h\}-C_0
+$$
+for a fixed constant $C_0$. In particular $\ell_*\to\infty$ uniformly over all columns.
+
+Use the shallow and deep cutoff of Theorem 881.1 with these weights. For deep forward columns $K_j=\log(h^2/d_j)>\sqrt{\ell_*}$. Writing $\Lambda=\log(1/h^2)$ gives
+$$
+\ell_j-K_j\ge\Lambda-\log C_h-C_0\longrightarrow\infty .
+$$
+The deep completed coefficient $K_j(\ell_j-K_j)/\ell_j-C_1$ grows uniformly by the same harmonic-mean bound as in §881. The shallow forward comparison still has relative loss $o(1)$ since its ratio is at most $C(1+\sqrt{\ell_*})/\ell_*$. In reverse columns $K_j=\log(1/(h^2d_j))$ obeys $K_j-\ell_j\le\Lambda+\log C_h+C_0\le2\Lambda+C_0$ eventually. Inserting this upper bound into the reverse square completion yields a possible deficit at most
+$$
+C h^2t^2\|(b_b)_j\|^2[1+\Lambda+(1+\Lambda)^2/\ell_j]
+=o(t^2\|(b_b)_j\|^2).
+$$
+Indeed if $K_j\le\ell_j$ the leading expression $K_j-K_j^2/\ell_j$ is already nonnegative. The reverse center is at most $Cth(1+\Lambda)\|(b_b)_j\|=o(t\|(b_b)_j\|)$ as before. The opposite-component errors still use $d_j(1+\log(1/d_j))^2$, since the principal raw-to-retained ratio is bounded by $C(1+\log(1/d_j))$ in all three cases. Thus the proofs of Theorems 881.1 and 885.1 give
+$$
+\Delta\ge(1-Ct^2)\Delta_T+(1-o(1))\mathscr E,\qquad
+\|X\|_1=o(\sqrt{\mathscr E}),
+$$
+with the same energy and relative normalized-root estimates. The common dual budget for $D_P\ge7$, the isolated tail trace bound, and the common purification argument are unchanged.
+
+For $D_P<7$ the bound of Theorem 829.1 gives coefficient six on subsequences with loss tending to zero. On any subsequence bounded away from zero, the recovery error itself tends to zero. In fact $\|V-V_0\|_2=O(t)$ by the relative root and linear column estimates, the baseline main residual is $O(ta)$, and the baseline tail residual is at most $2r$. Positivity gives $\|X\|_1\le\sqrt{(1-r)r}$ by Schur factorization and Schatten Hölder. The product formula for the return now gives $e\to0$. This covers all positive-loss sequences and does not use any rate assumption forcing $\Delta_T$ to vanish. $\square$
+
+## 追加锚（本行以下为增补区）
