@@ -1,0 +1,78 @@
+**Theorem 16.1 (Exact weighted rate on assignment-tight paths).**
+Writing $v_s$ for the area of $Q_s$, the largest assignment-tight
+rate per physical step is the exact element of $K$
+
+$$
+U=\max_{(o_s)_s}
+\frac{\sum_s v_s r_{s o_s}}{\sum_s v_s d_{s o_s}}.
+\tag{16.1}
+$$
+
+It is attained from every literal start in the square with free
+terminal vertex. For every positive rational $\epsilon$ one can
+compute a uniform constant bounding excess above $(U+\epsilon)$
+times duration on all finite assignment-tight segments.
+
+**Proof.** The marginal of every stationary closed skew law is
+Haar by §2. The same is true after refining by the closed menu
+labels and projecting. Boundaries have Haar measure zero. At price
+$t$ the stationary mean excess per macro is at most
+
+$$
+H(t)=\sum_s v_s\max_o(r_{so}-t d_{so}).
+$$
+
+The largest ratio in (16.1) is its unique zero. This follows by
+maximizing the numerator of reward minus price times duration
+independently in each cell, and using the positive denominators.
+A selector maximizing the excess at $U$ gives stationary mean
+exactly zero. Empirical measures of successive shifts have
+stationary limit points on the compact closed path space.
+This proves attainment and a uniform sublinear upper bound on
+excess for arbitrary finite tight segments. For the latter bound,
+arbitrarily long violating segments could be continued and
+averaged to give a stationary law with positive excess.
+
+One can test finite tight words by pulling back each closed
+rectangular constraint along its prefix translations. This gives
+finite weak linear inequalities over $K$. Let $A_j$ be the maximum
+excess over all length-$j$ macro words feasible from some literal
+start. The search for the first $j$ with $A_j\le\epsilon j$ terminates
+by the uniform upper bound. Decompose an arbitrary word into those
+blocks and one short remainder. The duration of a block is at least
+its macro count, so this gives the claimed bound by including the
+maximum absolute excess of a remainder. For the physical game,
+the terminal minimum and any unfinished petal contribute bounded
+ends as described below. $\square$
+
+For the actual realization, take complete three-state Bob, with
+payoff rows recording the source and columns the destination.
+The offline score row starts at $(0,0,0)$ and updates by
+$F_M(w)_j=\min_i(w_i+M_{ij})$, with terminal score $\min_j w_j$.
+This recursion follows from conditioning legal full walks on their
+last edge. For a guard $Q=[l_1,u_1]\times[l_2,u_2]$ and translation
+$\delta=(\delta_1,\delta_2)$, put $\delta_0=0$ and
+$c_j=\delta_j-(\delta_1+\delta_2)/3$. The physical matrix is
+
+$$
+M_Q(i,j)=r+c_j+
+\begin{pmatrix}
+0&u_1&u_2\\ -l_1&0&1\\-l_2&1&0
+\end{pmatrix}_{ij}.
+$$
+
+The diagonal candidates show that the mean score increment is at
+most $r$. They all minimize exactly on the guard in projective
+coordinates $x=w_1-w_0,\ y=w_2-w_0$, and then those coordinates
+translate by $\delta$. The additional two pair comparisons are
+$|x-y|\le1$, already implied by the square. The free Bob terminal
+correction to the accumulated reward is bounded there. An arbitrary
+positive duration is realized by padding on private Alice vertices.
+The padding matrix has zero diagonal and constant positive
+off-diagonal entries larger than the common reachable score spread.
+Each padding step fixes the score row exactly. A finite matrix's
+output spread is bounded by the largest within-row difference of
+its entries, by comparing the predecessor minimizing each column.
+This gives a computable common bound on all reachable score rows
+and on any unfinished petal.
+

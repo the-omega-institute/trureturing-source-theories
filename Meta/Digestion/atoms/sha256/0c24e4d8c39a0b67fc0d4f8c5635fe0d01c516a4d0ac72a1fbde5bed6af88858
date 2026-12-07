@@ -1,0 +1,98 @@
+**Theorem 17.1 (Three distinct rates in one primitive game).**
+There is a six-edge primitive Alice game with two vertices, complete
+three-state Bob, payoff field $K$, a prescribed Alice start and free
+ends, with the following three rates at reward parameter $R=2$.
+
+$$
+U=\frac{38-8\sqrt2}{47}
+\ <\
+L=\frac{84-20\sqrt2}{69}
+\ <\
+V=\frac{5-\sqrt2}{4}.
+$$
+
+Here $U$ is the assignment-tight rate, $L$ is attained by a physical
+path every nonempty finite contiguous word of which has a min-plus
+product that cannot be written as $u_i+v_j$, and $V$ is the exact
+unrestricted game value. All three constructions and strict comparisons hold for
+every $R\in K$ with $R\ge1$ using the formulas below.
+
+**Proof.** Use the guard matrices above with reward $R$ for $B$
+and zero for $A,C,D$. At Alice's vertex $P$ take loops for $A,C,D$
+and a reset loop of constant matrix $-1$. Split the $B$ macro into
+an edge $P\to P'$ of matrix $M_B$ and an edge $P'\to P$ of padding
+matrix with zero diagonal and off-diagonal value $8$. This gives
+six physical edges. Both graphs are primitive. The score spread
+after any of the guard edges is less than four by the preceding
+row bound, so the padding is the identity on reachable rows.
+The $B$ macro has duration two and the other guard macros have
+duration one. Put $p_B=(1-b)/2$. Theorem 16.1 gives
+$U=R p_B/(1+p_B)$.
+
+For the exact full value let $h=R-a/2$ and $v=h/2$.
+Bob's constant state-zero walk gives an upper score $nv+v$ at
+every horizon $n$. In fact the state-zero diagonal fee on
+$P\to P'$ is $2v$, the fee on $P'\to P$ is zero and every
+loop fee is at most $v$. These are edgewise upper bounds by
+$v$ plus the potential difference for potentials $0,v$.
+Repeating the $B$ macro from zero has $w_0=kh$ after
+$k$ macros with $x,y\ge0$. The exact updates on these
+iterates are $x'=a+\min(x,1/2)$ and $y'=b+\min(y,1-b)$.
+Thus the free-end value is at least $nv$ by stopping after the
+first edge of the next macro at odd horizons. This proves
+$V=v$, including when the named reset loop is forbidden.
+Every closed comparison with a price in $K$ uses exact
+quadratic arithmetic for this family.
+
+For the strictly separated path, play three $B$ macros from
+zero to reach $x_*=1/2+a,\ y=3b$. Thereafter play $B$ for
+$0<y<1-b$ and $A$ for $1-b<y<1$. The literal zero-start
+orbit never reaches a seam by irrationality. Substitution
+in the matrices gives unique minimizing predecessor list
+$(0,0,2)$ off the seams, keeps $x=x_*$ and updates $y$ by
+$b$ modulo one. The state-zero gains are $R-a/2$ and
+$1/3-a/2$ on the two branches, respectively. State zero
+is the free terminal minimum. The branch frequencies are
+$1-b,b$, giving the rate
+
+$$
+L=\frac{R(1-b)-a/3}{2-b}.
+$$
+
+Every finite factor on this path carries the incoming second
+projective coordinate with coefficient one under a small
+enough perturbation, by the strict predecessors and the
+identity padding. For a factor meeting the initial three
+macros a small positive perturbation of $y$ is carried by
+the uncapped update throughout that finite prefix. It can be
+chosen small enough to preserve all later strict inequalities
+in the factor. A rank-one min-plus matrix would send every
+incoming row to a single projective row, so no such factor
+has rank one. The inequalities follow from $R\ge1$ and
+$0<b<1/4$:
+
+$$
+L-U=\frac{R(1-b)/(3-b)-a/3}{2-b}>0,
+\qquad
+V-L=\frac{Rb-a/3+ab/2}{2(2-b)}>0 .
+$$
+
+The $B$ matrix's three principal mixed differences have distinct
+positive absolute values $1/2,1-b,2$. A common-toll matrix has at
+most two nonzero absolute mixed differences, including after row and
+column offsets and permutations. The tight skew has dense actual
+zero-start orbits by §2 and displacements generating two independent
+dense additive coordinate groups. The exhibited off-guard branch
+collapses the first coordinate and keeps an interval in the second.
+Its rate exceeds (16.1) by a fixed positive amount, so assignment-tight
+tails cannot bound all physical paths avoiding rank-one products.
+$\square$
+
+The weighted rate uses the Haar result already present in this
+volume. The strict obstruction and the six-edge family were proved
+and replayed in a Codex CLI research pass. The supremal rate over
+all intrinsic rank-one-avoiding paths and unrestricted Question 6.1
+remain open.
+[Meyerovitch and Young v1, Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
