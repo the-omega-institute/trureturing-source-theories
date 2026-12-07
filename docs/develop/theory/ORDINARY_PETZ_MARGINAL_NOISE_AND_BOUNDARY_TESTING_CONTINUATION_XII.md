@@ -73,3 +73,27 @@ Construct $A_T$ in the actual $N$ eigenbasis. Outside the coupled block use the 
 Compute the entropy increment using the two actual diagonal resolvent Schur terms. Each lies between its second-order quadratic and $(1-\eta^2)^{-1}$ times that quadratic. The source is diagonal in the main retained basis and in the actual tail eigenbasis. At the top the deep forward term is $O(t^2 d^2(1+\log(1/\epsilon)))$ by the eigenvalue floor and the forward integral. At the bottom it vanishes by the chosen source weights. The reverse terms on the isolated star are, respectively, $O(t^2sr(1+\log(1/(sr))))$ and $O(t^2r)$ from its eigenvalue of order $sr$ and source mass of order $r$. The only leading terms are the forward ones on $z$. Substituting $\xi=s u$ and $\beta/s\to a$, the top quadratic divided by $t^2$ tends to $p_L a I(a,1)$, and the bottom one tends to $p_H a I(1,a)$. This proves the loss limit. In the trace expansion of Theorem 907.1 only the main low row to $z$ and its adjoint survive at order $t$. The coefficient is $2\sqrt c\,p_L\,|Fz|/(\sqrt{cs}+\sqrt\beta)$, which proves the residual limit. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 908. Correction of the loss coefficient in Proposition 907.2
+
+**Proposition 908.1 (Loss and score of the active singular tail).** For the physical family of Proposition 907.2 with $a=1/8$, the corrected limits are
+$$
+\lim\frac{\Delta}{t^2}=p_La I(a,1)=p_L\frac{8\log 8-7}{49},\qquad
+\lim\frac{e}{t}=\frac{2p_L\sqrt a}{1+\sqrt a}.
+$$
+In particular $e^2/\Delta$ tends to $4p_L\big[(1+\sqrt a)^2 I(a,1)\big]^{-1}$. Both limits are uniform on compact faithful diagonal label sets.
+
+*Proof.* Use the actual common positive support and the two Schur quadratics of Proposition 907.2. At the shallow eigenvector $z$ the tail source mass is $p_H\beta$ and the forward row contributes $|Fz|^2$, with $\beta/s\to a$ and $|Fz|^2/s\to a$. The main quadratic divided by $t^2$ is
+$$
+c(P_M)_{LL}s|Fz|^2\int_0^\infty\frac{d\xi}{(cs+\xi)^2(\beta+\xi)}
+\ \longrightarrow\ p_L a I(a,1).
+$$
+The tail quadratic divided by $t^2$ is
+$$
+p_H\beta s|Fz|^2\int_0^\infty\frac{d\xi}{(cs+\xi)(\beta+\xi)^2}
+=p_H s\,\frac{\beta}{s}\frac{|Fz|^2}{s}
+ \int_0^\infty\frac{du}{(c+u)(\beta/s+u)^2}.
+$$
+It is of order $s$ because its source weight is a tail mass. This factor was missing in the loss limit of §907.2. The other tail coordinates and the baseline loss are already $o(t^2)$ by the estimates of that proposition. The relative Schur correction is $1+O(\eta^2)$, so this gives the corrected loss. The weighted square-root expansion yields the stated residual from its leading main-to-$z$ entry and its adjoint. $\square$
+
+## 追加锚（本行以下为增补区）
