@@ -1,0 +1,20 @@
+**Theorem 852.1 (Varying source population on the rare coherent corner).** On each member of a sequence take arbitrary orthonormal retained vectors $u_s,v_s$, a faithful qubit state $P_s$, and write $\pi_s=\langle v_s,P_s v_s\rangle$. Let $s\downarrow0$ and $r_s>0$ satisfy $r_s=o(\pi_s s^2)$. Use the physical pair of Proposition 843.2 with these data and $q_s=r_s^2s^2$. Then $\Delta_s\sim\pi_s s^2$. At $N\Delta_s\to\lambda\in(0,\infty)$, the conclusions of Theorems 851.1 and 851.2 hold with the same overlap $\exp(-\lambda/2)$. Both the smallest eigenvalue of $P_s$ and the population $\pi_s$ may tend to zero.
+
+*Proof.* Put $r=r_s$, $q=q_s$, and $z=q(1-r)/((1-q)r)=O(rs^2)$. In the logarithm calculation of Proposition 843.2 the diagonal corrections for the two coupled entries are $O(s^2 z(1+|\log z|))$ and $\log(1-s^2)+O(s^2 z(1+|\log z|))$. Their source weights are $(1-\pi_s)r$ and $\pi_s(1-r)$. The off-diagonal correction still has zero pairing with the source, since it connects different environment labels. Consequently
+$$
+\Delta_s=-\pi_s(1-r)\log(1-s^2)
+  +O((r+\pi_s)s^2 z(1+|\log z|)).
+$$
+The hypothesis gives $r/\pi_s=o(s^2)$, so the displayed remainder is $o(\pi_s s^2)$.
+
+Use the same isometries $J_0,J_s$ as in Theorem 851.1, now defined using $u_s,v_s$. Its exact square-root entries give $\|V_s^*-J_sJ_0^*\|_2=O(\sqrt r+\sqrt z)=O(\sqrt r)$. Multiplication by $\sqrt{P_s\otimes I}$ cannot increase this estimate, as $\|P_s\|_\infty\le1$. Thus the one-copy root fidelity of the return to the isometric model is at least $1-O(r)$. At the given scale $Nr\to0$, so both $N$-copy trace approximations of Theorem 851.1 follow with constants independent of $P_s$.
+
+The overlap in that proof has the spectral law of $(1-\delta_s)^M$, where $M$ is binomial with parameters $N,\pi_s$ and $\delta_s=1-\sqrt{1-s^2}$. Here
+$$
+N\pi_s\delta_s\ \longrightarrow\ \lambda/2,\qquad
+\operatorname{Var}(\delta_s M)\le (N\pi_s\delta_s)\delta_s\ \longrightarrow\ 0 .
+$$
+Therefore $\delta_s M\to\lambda/2$ in probability. The difference between $M\log(1-\delta_s)$ and $-\delta_s M$ also tends to zero in probability, since $\log(1-\delta_s)+\delta_s=O(\delta_s^2)$. This proves concentration of the overlap at $e^{-\lambda/2}$. The same polar decomposition and channels complete the two-way comparison even with the varying ancillary state $P_s^{\otimes N}$. The feedback rule of Theorem 851.2 is exact for each $s$ on the isometric model. Its Bayesian success has the same limit by the concentration just proved, and the argument for each fixed positive size uses the same limiting curve. $\square$
+
+For an explicit simultaneous collapse, take $P_s=\operatorname{diag}(s,1-s)$, $v_s=(\sqrt{1-s},\sqrt s)^\intercal$ in the source eigenbasis, and $r_s=\exp(-1/s^2)$. Here $\pi_s=2s(1-s)$, so the experiment is on the scale $Ns^3$ of order one. From the two explicit matrices one also has $\|P_s v_s\|^2/\pi_s=1/2$. The leading residual is the cross-window term in Proposition 843.2, whose squared trace norm divided by $\Delta_s$ tends to $2$. To see this directly, replace the return and source by their single-copy isometric models with trace-norm error $O(\sqrt{r_s})=o(s\sqrt{\pi_s})$. The linear cross-block term of their difference has norm $2s\|P_s v_s\|$. The rotation changes the good diagonal by $O(s^2\|P_s v_s\|)$, the bad diagonal by $O(s^2\pi_s)$, and the linear cross-block term by $O(s^3\|P_s v_s\|)$. These errors are $o(s\sqrt{\pi_s})$. The conditional experiment and the residual thus survive together while the reference tail mass is smaller than any power of $\Delta_s$.
+
