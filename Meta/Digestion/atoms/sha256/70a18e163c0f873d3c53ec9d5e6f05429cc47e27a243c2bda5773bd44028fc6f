@@ -1,0 +1,4 @@
+## 804. A strict uniform gap below the coefficient ten
+
+Use natural logarithms and the full trace norm. The loss is the actual Umegaki loss, and all recovery maps below are the actual ordinary Petz maps with the inverse restricted to the retained reference support.
+

@@ -1,0 +1,4 @@
+## 803. Two environmental outcomes at the limiting coefficient ten
+
+Use the finite supported ordinary Petz setting of §§797–802. All limit statements refer to a sequence with $\Delta>0$ and $e^2/\Delta\to10$. The source and reference ranks and all environment dimensions may vary. The smaller retained populations are $p,q$. The source and reference positive roots in their own retained bases are $X,Y$. Write $D=X_{00}$, $Z=X_{01}$, and $W=Y_{01}$. The mixed overlap matrix is $U=\left(\begin{smallmatrix}c&-s\\s&c\end{smallmatrix}\right)$.
+

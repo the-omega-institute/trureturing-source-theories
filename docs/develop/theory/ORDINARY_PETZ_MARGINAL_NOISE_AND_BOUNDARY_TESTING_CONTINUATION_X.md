@@ -4064,3 +4064,202 @@ These supplement the paper proof; they are not a Lean proof or official
 acceptance. No shared repository was changed.
 
 ## 追加锚（本行以下为增补区）
+
+## 803. Two environmental outcomes at the limiting coefficient ten
+
+Use the finite supported ordinary Petz setting of §§797–802. All limit statements refer to a sequence with $\Delta>0$ and $e^2/\Delta\to10$. The source and reference ranks and all environment dimensions may vary. The smaller retained populations are $p,q$. The source and reference positive roots in their own retained bases are $X,Y$. Write $D=X_{00}$, $Z=X_{01}$, and $W=Y_{01}$. The mixed overlap matrix is $U=\left(\begin{smallmatrix}c&-s\\s&c\end{smallmatrix}\right)$.
+
+**Theorem 803.1 (Asymptotic reduction to two classical environmental flags).** There are physical environment encoders to two classical flags, preserving both retained marginals, for which the ordinary Petz error $e_T$ and true Umegaki loss $\Delta_T$ of the compressed datum obey
+$$
+\frac{e_T}{\sqrt{\Delta}}\longrightarrow\sqrt{10},
+\qquad
+\frac{\Delta_T}{\Delta}\longrightarrow1.
+
+$$
+The result is an implication from the existence of a near-ten sequence. Here the compressed datum consists of the two actual encoded joint states and the partial trace over the new classical flag. Its ordinary Petz return is recomputed from the encoded reference. A Stinespring isometry transfers the original supported CPTP datum to this joint partial-trace setting without changing its error or loss.
+
+*Proof.* By §802, $p,q,\Delta\to0$. By §797, after passing to a subsequence, $s\to1$ or $s\to0$. In the latter case §799 gives $p/q\to0$. We prove the result on each such subsequence. The encoder can choose the nearer endpoint for each datum. Every subsequence then has a further subsequence of one of the two types, which suffices for the full limits.
+
+Let $i=0$ in the orthogonal case and $i=1$ in the aligned case. The selected cell $(i,0)$ is the active cell. Put $u=U_{i0}\to0$, $\ell=U_{1-i,0}\to1$, and use its signed physical coefficient blocks $C,A,B$ in Continuation IX §728. Thus $C=u(D-F)$ with $F=\sqrt{p_0/q_i}Y_{ii}$. In the orthogonal case $`A=-\ell Z^*`$, $B=-\ell\sqrt{p_0/q}W$. In the aligned case $`A=\ell Z^*`$, $`B=-\ell\sqrt{p_0/q_0}W^*`$. Write $M$ for the Fourier mean of the active cell, $`E_*`$ for its pair's centered energy, $E_o$ for the other pair's centered energy, and $M_o$ for the concatenation of all other means. Write $M_o^{\rm sel}$ for the other selected-column mean.
+
+The active pair has $x,y,z\to0$ and the ratio of its opposite to selected reference norms tends to zero. For $s\to1$ these facts follow from §797 and for $s\to0$ from §799 and $p/q\to0$. The centered pair is coercive, so $\|A\|_2,\|B\|_2=O(\sqrt{\Delta})$, and
+$$
+E_*=2\|A\|_2^2+\|B\|_2^2+o(\Delta),\quad
+N_*=A+B+o(\sqrt{\Delta}),\quad
+M=C+o(\sqrt{\Delta}).
+
+$$
+The other selected centered cell obeys $\|N_o\|_2^2\le E_o+o(\Delta)$. In the orthogonal case this follows from the vanishing other centered endpoint in §798. In the aligned case it is the plus-pair estimate in §799. Pairing its mean with it gives $\|M_o^{\rm sel}+N_o\|_2^2\le2(\|M_o\|_2^2+E_o)+o(\Delta)$. Write $L\le\Delta$ for the total logistic energy. The weighted trace estimate and $p\to0$ force $\|S_0-T_0\|_2^2/\Delta\to5/2$, using §802's upper column estimate. In the active cell the weighted Hilbert-space Cauchy–Schwarz bound on $M+A+B$ has coefficient $5/2$ relative to $\|M\|_2^2+2\|A\|_2^2+\|B\|_2^2$. The two selected cell discrepancies are different rows of one column, so their Hilbert–Schmidt squares add without a mixed term. The full Fourier energy also adds the two opposite-pair energies and all constant means. The weighted Cauchy–Schwarz deficit is exactly the squared norm orthogonal to the coefficient vector $(1,1/\sqrt2,1)$, multiplied by $5/2$, on the vector $(M,\sqrt2 A,B)$. The other cell has coefficient at most two. It follows from saturation of the $5/2$ bound and $L\le\Delta$ that $L/\Delta\to1$, $\|M_o\|_2^2+E_o=o(\Delta)$, and, with $h=\|A\|_2$,
+$$
+h^2/\Delta\to1/10,\qquad
+B=2A+o(h),\qquad C=2A+o(h).
+
+$$
+All small-operator errors here and below are in Hilbert–Schmidt norm unless stated otherwise.
+
+In the orthogonal case $\|W\|_2=O(\sqrt q\,h)$. In the aligned case $\|W\|_2\sim 2h$, and the inactive pair energy controls $s\sqrt{p_0/q}\|W\|_2=o(h)$ by its coercivity. Thus $s/\sqrt q\to0$. Since $u\|D-F\|_2\sim2h$ and $\|D-F\|_2\le2$, this implies $h/\sqrt q\to0$ in the aligned case. In either case $\|D\|_2,\|F\|_2\to1$, by the exact retained weights $\|D\|_2^2=p_0-\|Z\|_2^2$ and $\|F\|_2^2=p_0-(p_0/q_i)\|W\|_2^2$.
+
+The source marginal in its eigenbasis has zero off-diagonal block trace, so $\operatorname{Tr}((D+X_{11})Z)=0$. As $\|X_{11}\|_2\le\sqrt p$, this yields $\operatorname{Re}\langle D,A\rangle=o(h)$. If $u/h$ stayed bounded along a subsequence, the relation $u(D-F)=2A+o(h)$ would give $u/h$ bounded below, hence $\operatorname{Re}\langle D,D-F\rangle\to0$. The two unit norm limits give $\|D-F\|_2\to0$, contradicting $u\|D-F\|_2/h\to2$. Thus $h/u\to0$ and $F-D=o(1)$. Also $\sqrt{p_0/q_{1-i}}Y_{1-i,1-i}-D=o(1)$ from the inactive selected mean and its nonconstant terms. In the orthogonal case both inactive terms are $o(h)$ by §797. In the aligned case both are $o(h)$ by the plus-pair estimate of §799 and $E_o=o(\Delta)$. In particular $Y_{00}-D=o(1)$ in both cases.
+
+Set $`H=(A+A^*)/2`$. Because $C$ is Hermitian, $\|H-A\|_2=o(h)$. In the selected source column, $S_0=UX_{\cdot0}$, the dominant row is $1-i$ and its block is $D+o(1)$. The other row is $o(1)$. The column discrepancy $S_0-T_0$ is $5H+o(h)$ in row $i$ and $o(h)$ in row $1-i$, from the preceding mean and endpoint estimates. The exact Gram difference identity and Schatten Hölder then give
+$$
+e=10\|HD\|_1+o(h).
+
+$$
+Indeed, in each column the signed Gram difference is $`(S_j-T_j)S_j^*+T_j(S_j-T_j)^*`$. The first-column factors have the same leading row $D$, since their discrepancy is $O(h)$. Any product of an $o(h)$ discrepancy with a bounded factor, or an $O(h)$ discrepancy with an $o(1)$ factor, is $o(h)$ in trace norm by the Hilbert–Schmidt product inequality. The leading self-adjoint matrix has only two off-diagonal blocks $5HD$ and $5DH$, and the small source column has trace contribution at most $2\sqrt{pK_0\Delta}=o(h)$. Since $e/h\to10$, $\|HD\|_1/h\to1$.
+
+Let $K=\operatorname{sgn}(H)$, assigning sign $+1$ on the zero space. Let $E_\pm=(I\pm K)/2$. For positive $B,D$, an optimal polar unitary $V$ and two applications of Hilbert–Schmidt Cauchy–Schwarz give
+$$
+\|BD\|_1^2=|\operatorname{Tr}VBD|^2
+\le\operatorname{Tr}(DV B V^*)\operatorname{Tr}(DB)
+\le\|D\|_2\|B\|_2\operatorname{Tr}(DB).
+$$
+Take $B=|H|/h$, use $\||H|D\|_1=\|HD\|_1$, and obtain $\||H|/h-D\|_2\to0$. Consequently $H/h-KD=o(1)$ and $H/h-DK=o(1)$. Put $d_j=\sqrt{\operatorname{Tr} E_jD^2}$ for $j=+,-$, and interpret $j$ as its numerical sign. Then $\operatorname{Re}\operatorname{Tr} E_j D H/h=j d_j^2+o(1)$. The source marginal identity above gives $\operatorname{Re}\langle D,H\rangle/h\to0$, hence $d_j^2\to1/2$. The corresponding complex trace relation also holds since $H/h=KD+o(1)=DK+o(1)$.
+
+Define the environment channel
+$$
+\mathcal M(T)=\sum_{j=\pm}\operatorname{Tr}(E_jT)|j\rangle\langle j|.
+$$
+For any orthonormal basis $e_{j,a}$ of $\operatorname{ran}E_j$, its Kraus maps are $|j\rangle\langle e_{j,a}|$; their adjoint products sum to $I$. Thus $\mathcal M$ is finite CPTP. Apply $\operatorname{id}_{\rm ret}\otimes\mathcal M$ to both actual joint states. Tracing the flag is exactly the original environment trace on every retained matrix block, so both retained marginals are preserved exactly. Positivity and support inclusion are preserved. By data processing for the joint relative entropy, $0\le\Delta_T\le\Delta$.
+
+Measure $E_\pm$ and encode the outcome as a classical flag. In source and reference eigenbases, let $X'_j,Y'_j$ be the actual positive roots of the resulting two-by-two flag matrices. Their input matrices are the partial environment traces of $X^2,Y^2$ tested with $E_j$. The identity $\sqrt{G}_{01}=G_{01}/\sqrt{\operatorname{Tr}G+2\sqrt{\det G}}$ for positive two-by-two $G$ follows from Cayley–Hamilton. The denominators for both physical flag matrices are $d_j+o(1)$. For the source this uses $p\to0$. For the reference it uses $q\to0$ and $Y_{00}=D+o(1)$. The actual subnormalized flag matrices have the common asymptotic root denominator $d_j$, which stays bounded away from zero. For the source off-diagonal numerator, the first contribution is $\operatorname{Tr}E_j D Z$ and the other is $o(h)$ since $\|X_{11}\|_2\to0$. For the reference numerator the first contribution is $\operatorname{Tr}E_j Y_{00}W$ and the other is $o(\|W\|_2)$ since $\|Y_{11}\|_2\to0$. Substituting $A=H+o(h)$, $B=2H+o(h)$ with their physical signs and adjoints, the compressed selected coefficient blocks are
+$$
+A'_j=j h d_j+o(h),\qquad B'_j=2j h d_j+o(h).
+
+$$
+For the reference numerator, replacing $Y_{00}$ by $D$ changes it by at most $\|Y_{00}-D\|_2\|W\|_2=o(\|W\|_2)$. The entire $WY_{11}$ term obeys the same bound. In the orthogonal arm $\|W\|_2=O(\sqrt q\, h)$ and multiplication by $\ell\sqrt{p_0/q}$ leaves $o(h)$. In the aligned arm $\|W\|_2=O(h)$ and $\ell\sqrt{p_0/q_0}=O(1)$, so its error is also $o(h)$.
+
+For the constant coefficient set $f_j=\sqrt{\operatorname{Tr} E_jF^2}$, which has the same positive limit as $d_j$. From the squared positive-root relations for the source and reference flag matrices,
+$$
+(X'_j)_{00}=d_j+O(h^2),\qquad
+\sqrt{p_0/q_i}(Y'_j)_{ii}=f_j+O\bigl((p_0/q_i)\|W\|_2^2\bigr).
+
+$$
+For example, the source squared difference is $`\operatorname{Tr}E_j ZZ^*-|(X'_j)_{01}|^2`$. The denominators in the difference of squares are bounded below. The reference error times $u$ is $o(h)$: this is immediate for $i=0$, and for $i=1$ its bound is $O(uh^2/q)=o(h)$, using $u/\sqrt q\to0$ and $h/\sqrt q\to0$. Since $u(D-F)=2H+o(h)$ and $F-D=o(1)$, taking real traces removes the commutator in $(D-F)(D+F)$, and
+$$
+u(d_j^2-f_j^2)=\operatorname{Re}\operatorname{Tr}E_j u(D-F)(D+F)
+              =4 j h d_j^2+o(h).
+
+$$
+Therefore $C'_j=u(d_j-f_j)+o(h)=2j h d_j+o(h)$. The actual compressed first-column discrepancy in the active row is the sum of these three blocks, or $5j h d_j+o(h)$.
+
+The actual compressed source dominant column in row $1-i$ is $d_j+o(1)$, and its active row is $o(1)$. The full compressed endpoint estimate gives discrepancy $O(\sqrt{\Delta_T})=O(h)$ using $0\le\Delta_T\le\Delta$ by data processing with both retained marginals fixed. Hence the off-diagonal Gram error in flag $j$ has modulus $5h d_j^2+o(h)$ from the dominant column. The small column contributes $o(h)$ by the weighted trace estimate. An off-diagonal sign test in each flag yields $e_T\ge10h+o(h)$. The universal bound $e_T^2\le10\Delta_T\le10\Delta$ supplies the two matching limits. $\square$
+
+The proof also shows that each of the two physical flag probabilities tends to one half in both states. The normalized active coherence and the diagonal mean transfer retain their signs at the true entropy scale. This implication reduces the question of attainability of the current coefficient ten to a physical two-flag problem.
+
+## 804. A strict uniform gap below the coefficient ten
+
+Use natural logarithms and the full trace norm. The loss is the actual Umegaki loss, and all recovery maps below are the actual ordinary Petz maps with the inverse restricted to the retained reference support.
+
+**Theorem 804.1 (The coefficient ten cannot be approached).** There is a universal $\epsilon>0$ such that every finite-dimensional CPTP map $\Phi$ and supported pair of densities $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ with $\operatorname{rank}\Phi(\sigma)\le2$ obey
+$$
+\bigl\|\rho-\sigma^{1/2}\Phi^*(Q^{-1/2}P Q^{-1/2})\sigma^{1/2}\bigr\|_1^2
+\le(10-\epsilon)\bigl(D(\rho\Vert\sigma)-D(P\Vert Q)\bigr),
+\qquad P=\Phi(\rho),\quad Q=\Phi(\sigma).
+$$
+No numerical value of $\epsilon$ is asserted.
+
+*Proof.* Suppose that positive-loss scores tend to ten. By §803 there is an actual two-classical-flag sequence, preserving both retained marginals, with compressed loss $\Delta_T\sim\Delta$, compressed score tending to ten, and $h^2/\Delta\to1/10$. Thus $\Delta_T/h^2\to10$. Pass to one of the two angle endpoints and keep flag $+$, whose probability tends to $1/2$ in both states. In the source and reference retained eigenbases let $X_f,Y_f$ be the actual positive roots of the flag blocks. The physical estimates established in §803 give
+$$
+\begin{gathered}
+(X_f)_{00},(Y_f)_{00}\longrightarrow1/\sqrt2,
+\qquad (X_f)_{11},(Y_f)_{11}\longrightarrow0,\\
+|(X_f)_{01}|/h\longrightarrow1/\sqrt2,\qquad
+|(Y_f)_{01}|=
+\begin{cases}O(\sqrt q\,h),&s\to1,\\O(h),&s\to0.\end{cases}
+\end{gathered}
+$$
+Set $i=0$ on the orthogonal arm and $i=1$ on the aligned arm. Then $u=U_{i0}\to0$, $h/u\to0$, and on the aligned arm $p/q\to0$.
+
+We may make both four-dimensional joint states faithful while preserving $P,Q$ exactly. Apply the same flag channel
+$$
+\mathcal D_\eta(T)=(1-\eta)T+\eta\operatorname{Tr}(T)I_2/2
+$$
+to each state. On the joint pair this gives
+$$
+A_\eta=(1-\eta)A+\eta P\otimes I_2/2,
+\qquad B_\eta=(1-\eta)B+\eta Q\otimes I_2/2.
+$$
+Both are faithful since $P,Q$ have rank two. The flag blocks remain classical. Joint convexity and lower semicontinuity imply $D(A_\eta\Vert B_\eta)\to D(A\Vert B)$ at each fixed datum, so the loss converges. The ordinary Petz return converges because $Q^{-1/2}$ is fixed and square roots are continuous. Choose $\eta$ separately at each member so that changes in loss and error are $o(h^2)$ and $o(h)$, and the root-entry changes are $o(h)$ and, on the orthogonal arm, $o(\sqrt q\,h)$ for the reference off-diagonal. All displayed profiles are preserved. The weights are chosen separately for each datum. Suppress $\eta$ thereafter.
+
+Write $A_f=X_f^2$, $B_f=Y_f^2$ for the chosen flag, and use $A,B$ for the full faithful joint pair in common retained coordinates. The positive lower boundary of Continuation I (90.4) gives, for every fixed interval $I=[a,2a]$ with $a>0$,
+$$
+\Delta_T\ge\int_I w_-(t)
+\bigl\|A^{1/2+it}B^{-it}-\sqrt A\,P^{it}Q^{-it}\bigr\|_2^2\,dt,
+\qquad w_-(t)=\frac{\pi}{\cosh(2\pi t)-1}.
+\tag{804.1}
+$$
+Here retained operators are lifted by the flag identity. The sign and order follow directly from $f(z)=\sqrt A-A^{1/2-z}P^zQ^{-z}B^z$: multiplying $f(it)$ on the left by $A^{it}$ and on the right by $B^{-it}$ yields the difference in (804.1). These multipliers are unitary.
+
+Let $v$ be the top eigenvector of $A_f$ in its $P$ basis, with $v_0>0$, and let $w$ be the eigenvector of $B_f$ in its $Q$ basis belonging to eigenvalue $\mu_i$, with $w_i>0$. Label the reference eigenvalues from the larger one. Since the root spectral gaps tend to $1/\sqrt2$,
+$$
+v_0\to1,\quad |v_1|/h\to1,\quad w_i\to1,
+\qquad
+|w_{1-i}|=
+\begin{cases}O(\sqrt q\,h),&s\to1,\\O(h),&s\to0.\end{cases}
+$$
+The top eigenvalue $\lambda$ of $A_f$ tends to $1/2$. These estimates also hold for $i=1$, the small reference eigenvalue: the gap from the other reference eigenvalue stays bounded below.
+
+Take the $(v,w)$ matrix entry in (804.1), divide by $\sqrt\lambda$, and cancel $\exp(it\log(p_0/q_i))$. The resulting scalar function is exactly
+$$
+g(t)=b_1e^{it\kappa}-\sum_{k,j=0}^1 b_{kj}e^{it f_{kj}},
+\quad b_{kj}=\overline{v_k}\,U_{jk}\,w_j,
+\quad f_{kj}=\log(p_k/q_j)-\log(p_0/q_i).
+\tag{804.2}
+$$
+The eigenbases have been rephased so that $U$ is real; with general phases the appropriate conjugate of $U$ appears. Also
+$$
+\kappa=\log(\lambda/\mu_i)-\log(p_0/q_i),\qquad
+b_1=\langle v,U^*w\rangle=\sum_{k,j}b_{kj}.
+$$
+The last equality is exact, since the two boundary operators agree at $t=0$. Put $a_p=\log(p_0/p)$ and $a_q=\log(q_0/q)$; both tend to infinity.
+
+On the orthogonal arm ($i=0$), the central coefficient $b_0=b_{00}\sim u$ has $h/b_0\to0$. The coefficient $d=b_{10}$ at frequency $-a_p$ has $|d|/h\to1$. The other two terms have coefficients $o(h)$, irrespective of their frequencies.
+
+On the aligned arm ($i=1$), the central coefficient is $b_0=b_{01}\sim u$. There are two possible leading satellites: $d_1=b_{11}$ at frequency $-a_p$, with $|d_1|/h\to1$, and $d_2=b_{00}=O(h)$ at frequency $-a_q$. The fourth coefficient is $o(h)$. The two displayed frequencies escape and separate because
+$$
+a_p-a_q=\log\frac{p_0q}{p q_0}\longrightarrow+\infty.
+$$
+It is harmless if $d_2=o(h)$. Thus, on either arm, for one or two separated escaping frequencies $f_\nu$,
+$$
+g(t)=b_1e^{it\kappa}-b_0-\sum_\nu d_\nu e^{itf_\nu}+r(t),
+\quad \sup_{t\in I}|r(t)|=o(h),\quad
+b_1-b_0=O(h),\quad |b_0|/h\to\infty,
+\tag{804.3}
+$$
+where each $d_\nu=O(h)$ and at least one has modulus asymptotic to $h$.
+
+The entropy bound and $\Delta_T=O(h^2)$ imply $\|g\|_{L^2(I)}=O_I(h)$, since $\lambda\to1/2$ and $w_-$ has a positive minimum on $I$. Equation (804.3) gives
+$$
+\|e^{it\kappa}-1\|_{L^2(I)}=O_I(h/|b_0|)\longrightarrow0.
+$$
+This forces $\kappa\to0$: on a compact set of nonzero real frequencies the norm has a positive minimum, and as $|\kappa|\to\infty$ its squared norm tends to $2|I|$. Near zero it is bounded below by a positive multiple of $|\kappa|$. Hence $\kappa=O_I(h/|b_0|)$, and Taylor expansion gives
+$$
+\frac{b_1e^{it\kappa}-b_0}{h}
+=\frac{b_1-b_0}{h}+it\frac{b_1\kappa}{h}+o(1)
+\quad\hbox{in }L^2(I),
+\tag{804.4}
+$$
+with bounded affine coefficients. The remainder is bounded by a constant times $|b_1|\kappa^2/h=O_I(h/|b_0|)\to0$.
+
+Direct integration shows that each escaping exponential has inner products tending to zero against $1,t$, and distinct satellites have mutual inner product tending to zero. Expanding the squared norm in (804.3)–(804.4) consequently yields
+$$
+\liminf\frac1{h^2}\int_I|g(t)|^2\,dt\ge|I|.
+\tag{804.5}
+$$
+Indeed the satellite energy is $|I|\sum_\nu|d_\nu/h|^2+o(1)$, at least $|I|+o(1)$, while the affine contribution has nonnegative squared norm. Bounded coefficients suffice; their convergence is unnecessary.
+
+The spectral matrix-entry factor in (804.1) is $\lambda\to1/2$, so (804.5) implies
+$$
+\liminf\frac{\Delta_T}{h^2}
+\ge\frac{|I|}{2}\min_{t\in I}w_-(t)
+=\frac{a\pi}{2(\cosh(4\pi a)-1)}.
+\tag{804.6}
+$$
+Take $a=1/4096$. The elementary bound $\cosh x-1\le x^2$ for $0\le x\le1$ makes the last expression at least $128/\pi>10$, contradicting $\Delta_T/h^2\to10$. Thus no supported finite sequence has score tending to ten. The universal bound ten is Continuation IX Theorem 741.1, so its supremum over positive-loss data is strictly below ten. At zero loss the supported endpoint bound gives zero error. This proves the theorem. $\square$
+
+The positive boundary formula (804.1) is the lower term of Yang’s exact identity in Theorem II.1, equation (II.5). The partial-trace adjoint is a unital star homomorphism, so its two Schwarz defects vanish by Appendix A. With $f(z)=\sqrt A-\Gamma(\bar z)^*$, the formula agrees with Continuation I (90.4). The proof uses the original boundary identity and the physical two-outcome reduction in §803. [Yang, arXiv:2609.33815v2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+
+An independent Codex review checked the signed cell expansion, preservation of both marginals, the flag root estimates, datum-dependent faithful regularization and the two frequency cases. Its analytic and numerical replays checked the interval constant and the entropy identity. The antecedents are Continuation I §90, IX §§727–741 and X §§797–802.
+
+## 追加锚（本行以下为增补区）
