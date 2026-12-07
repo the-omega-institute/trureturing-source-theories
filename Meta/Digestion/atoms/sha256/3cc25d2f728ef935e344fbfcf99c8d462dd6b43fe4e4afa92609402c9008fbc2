@@ -1,0 +1,4 @@
+## 865. Coherent recovery with a growing tail and a conditioning test
+
+Keep the fixed faithful retained qubit and the fixed separated angle of §864. Write $c=1-r$ and let $D$ be any finite tail space with faithful positive operator $H_D$ of trace $r$. In the states of §864 replace $r\sigma$ by $H_D$ and the upper-right environment block $\sqrt{cr}J$ of $C$ by $J_r\sqrt{H_D}$. The operator $J_r:D\to G$ may vary with all parameters and has uniformly bounded Hilbert–Schmidt norm. The main-window data are fixed. The source and reference have the same retained marginals as before. The Schur estimate follows from the identity $J_r\sqrt{H_D}\,H_D^{-1}\sqrt{H_D}J_r^*=J_rJ_r^*$.
+
