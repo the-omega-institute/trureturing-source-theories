@@ -1,0 +1,27 @@
+**Theorem 854.1 (Gaussian sequential power and a larger collective value).** Keep a fixed faithful retained state $P$ and orthonormal $u,v$ in the family of Theorem 853.1. Suppose $s^2=o(r_s)$ and $r_s\to0$. At $N\Delta_s\to\lambda\in(0,\infty)$ the limiting optimal power of sequential single-copy POVMs with classical feedback is
+$$
+\Phi\bigl(\Phi^{-1}(\alpha)+2\sqrt\lambda\bigr),\qquad 0<\alpha<1,
+$$
+with the source as the null. The optimal equal-prior success in that class tends to $\Phi(\sqrt\lambda)$. The collective success tends to $(1+\sqrt{1-e^{-\lambda}})/2$, strictly greater for every $\lambda>0$.
+
+*Proof.* Work with the trace-close product states of Theorem 853.1, whose one-copy states are $A=P\otimes\tau_{r_s}$ and $U_s A U_s^*$. Put $E_s=U_s A U_s^*-A$ and use $r=r_s$. Let $K$ be the skew-adjoint generator on the active sector, with $K^*K$ equal to its projection. Then $U_s=\exp(\arcsin(s)K)$ and $E_s=s[K,A]+O(s^2)$ in Hilbert–Schmidt and operator norms. The first-order commutator is off-diagonal in the environment. The two blocks of $A^{-1/2}$ on the good and bad sectors are $O(1)$ and $O(r^{-1/2})$ because $P$ is fixed and faithful. Consequently
+$$
+\|A^{-1/2}E_s A^{-1/2}\|_\infty
+  =O(s/\sqrt r+s^2/r)=o(1).
+$$
+For every single-copy POVM, its outcome likelihood ratio therefore differs from one by at most a quantity tending uniformly to zero.
+
+Let $p_s=\operatorname{Tr}(AK^*K)$ as in Theorem 853.1 and define $g_s=\operatorname{Tr}(E_s\mathcal J_A^{-1}(E_s))$, with $\mathcal J_A$ from §849. The first-order commutator has symmetric logarithmic derivative information at most $4p_s$. Indeed, for Hermitian $H$ one has
+$$
+|\operatorname{Tr}([K,A] H)|^2
+  =|2\operatorname{Re}\operatorname{Tr}((H\sqrt A)^* K\sqrt A)|^2
+  \le4p_s\operatorname{Tr}(AH^2).
+$$
+By duality for the positive quadratic form this is the asserted information bound. The $O(s^2)$ remainder has norm $O(s^2/\sqrt r)=o(s)$ in the quadratic form $\operatorname{Tr}(E\mathcal J_A^{-1}(E))$, with norm defined by taking its square root. Thus $g_s\le 4p_s s^2+o(s^2)$. The conditional chi-square variance of the outcome likelihood in any chosen POVM is at most $g_s$ by the finite-state estimate in Theorem 849.2.
+
+Set $h_s=\max(g_s,4p_s s^2)$, so $Nh_s\to4\lambda$. Augment each adaptive measurement by an independent coin conditional on its preceding history, as in Theorem 849.2. If the original null variance is $v$, the coin's null variance of its likelihood deviation is $h_s-v$. The augmented likelihood ratio minus one has conditional mean zero, variance $h_s+O(h_s^2)$, and uniform magnitude $o(1)$. Its conditional absolute third moment is therefore $o(h_s)$. The log likelihood increments have conditional null means $-h_s/2+o(h_s)$ and variances $h_s+o(h_s)$. The martingale central limit theorem and the bounded second moment of the total likelihood ratio give the same null and tilted Gaussian limits as in Theorem 849.2, with variance $4\lambda$. Forgetting the coins recovers the original protocol, giving the Gaussian upper bound.
+
+For attainment, measure the active sector and within it the balanced vectors $(v\otimes g\pm u\otimes b_0)/\sqrt2$. The unconditional positive and negative probabilities both equal $p_s/2$ under the null. Under the alternative they equal $p_s/2\pm p_s(1-2\epsilon_s)s\sqrt{1-s^2}$, where $\epsilon_s=(1-\pi)r/p_s\to0$ as in §853. The inactive probability agrees under both hypotheses. The independent likelihood increments of this single fixed measurement have the same limiting log likelihood distributions, since their total null variance before the logarithm tends to $4\lambda$ and their maximum size tends to zero. Neyman–Pearson testing gives the stated power and success. The trace approximation transfers both optima to the physical pair. If a transfer changes a fixed positive size by $o(1)$, continuity of the limiting curve yields the same value at that size.
+
+For the strict inequality put $x=\sqrt\lambda>0$. The square of $2\Phi(x)-1$ is $(2/\pi_{\rm circ})$ times the integral of $\exp(-(u^2+v^2)/2)$ on $[0,x]^2$, where $\pi_{\rm circ}$ is the circle constant. This square is strictly contained in the quadrant disk of radius $\sqrt2\,x$. The integral over that disk with the same factor equals $1-e^{-x^2}$. Comparing gives $\Phi(x)<(1+\sqrt{1-e^{-x^2}})/2$. The collective limit follows from Theorem 853.1. $\square$
+
