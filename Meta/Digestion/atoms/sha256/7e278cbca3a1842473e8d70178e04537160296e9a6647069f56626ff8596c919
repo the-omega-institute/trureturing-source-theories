@@ -1,0 +1,16 @@
+**Theorem 878.2 (Uniform Poisson layer and maximal Gaussian deficiency).** Use the physical states and parameters of Theorem 876.1 with $Ns^2/n^2\to\lambda>0$, and now let $0\le\eta\le L_n$, where $L_n$ may grow and
+$$
+(h/n)(1+L_n)\longrightarrow0 .
+$$
+For the labels $a_{n,\eta}=a_*+(h/n)(\eta+1/n)$, the states are eventually faithful uniformly, and the physical product experiments and $\operatorname{Pois}(\omega\eta)$ are equivalent in both randomization deficiencies with error tending to zero uniformly over this layer. The rate $\omega$ is that of Theorem 876.1. If $L_n\to\infty$, the deficiency from the pure Gaussian experiment of §874 to the physical experiment on the entire faithful interval from Theorem 876.1 tends to one. The same conclusion holds when the input experiment is the fixed retained marginal.
+
+*Proof.* Keep the notation $E_*,A_*,x_*,p(a)$ of Theorem 876.1. The relative inward displacement $w=1-x/x_*$ satisfies $0<w\le C(h^2/n^2)(L_n+1/n)=o(1)$ uniformly, so the states lie strictly inside the positivity interval. The one-copy estimates in that proof are uniform for all sufficiently small $w$. In particular the comparison with $(1-p(a))A_*+p(a)E_*$ gives squared root distance at most $Cdw^2$. Thus the product trace error is bounded by $C(h/n)(L_n+1/n)$, using $Nd=O(n^2/h^2)$. The same count and conditional preparation channels compare the mixtures with their binomial count. Here $Np(a)^2\le C d(h/n)^2(L_n+1/n)^2=o(1)$, so the Poisson approximation remains uniform.
+
+The Poisson means at this step are exactly $\omega_n(\eta+1/n)$, where
+$$
+\omega_n=\frac{2N x_*s\pi m^2 h}{n^2 Z_*}\longrightarrow\omega.
+$$
+The additive shift has uniform total variation effect at most $\omega_n/n$ by a coupling with an independent Poisson count. Lemma 878.1 gives the common forward and reverse changes of scale between $\omega_n\eta$ and $\omega\eta$. This proves the two error bounds with no additional rate requirement on $\omega_n$.
+
+To see the deficiency claim, fix $k\ge2$ and $\varepsilon>0$. Choose $k$ finite values $\eta_i$ such that the Poisson laws of means $\omega\eta_i$ can be distinguished with error at most $\varepsilon$ under every label. For example, choose the means as $i^2 b^2$ for $i=1,\ldots,k$, place disjoint count intervals with radii smaller than half the consecutive gaps, and use Chebyshev with variance equal to the mean as $b$ grows. These labels belong to the layer and to the faithful interval eventually. The Poisson comparison gives a physical count decision of average success at least $1-\varepsilon-o(1)$ with equal priors. The Gaussian states at the same labels all have distance $o(1)$ from a single Gaussian state, since the original label gaps are of order $h/n$ for these fixed $\eta_i$. Any decision from the Gaussian experiment has average success at most $1/k+o(1)$ by contractivity. If a common channel to the physical experiment has maximal normalized trace error $\delta_n$, applying the physical decision after the channel changes each success probability by at most $\delta_n$. Hence $\liminf\delta_n\ge1-\varepsilon-1/k$. Sending $\varepsilon$ to zero and $k$ to infinity gives the maximal value one. The retained outputs are identical at these labels, so the same argument applies to that input experiment. $\square$
+

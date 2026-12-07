@@ -1,0 +1,9 @@
+**Corollary 878.3 (Classical Gaussian shifts inside the high-count boundary layer).** Under Theorem 878.2 assume $L_n\to\infty$. Let $\eta_n\to\infty$ satisfy $\eta_n\le L_n/2$ eventually. For bounded real $u$ set $\eta=\eta_n+u\sqrt{\eta_n}$ in the physical layer. Then the resulting experiment is equivalent in both deficiencies, uniformly on every fixed compact interval of $u$, to real normal laws of variance one and means $\sqrt\omega\,u$.
+
+*Proof.* By Theorem 878.2 it suffices to compare the Poisson laws of mean $m=\omega\eta_n+\omega u\sqrt{\eta_n}$. Write $m_0=\omega\eta_n$. Append an independent uniform variable on $[-1/2,1/2]$ to the count and center by $m_0$ and divide by $\sqrt{m_0}$. The resulting density converges in total variation to the stated normal density uniformly in bounded $u$. Indeed on any fixed bounded interval of the normalized coordinate, Stirling's formula on count cells with $k=m_0+O(\sqrt{m_0})$ gives
+$$
+\sqrt{m_0}\ \Pr(\operatorname{Pois}(m)=k)
+=\frac1{\sqrt{2\pi}}\exp\!\left(-\frac{((k-m_0)/\sqrt{m_0}-\sqrt\omega\,u)^2}{2}\right)+o(1)
+$$
+uniformly there. Changing from the cell center to a point in the cell has uniformly vanishing effect. The tails are uniformly small as the bounded interval grows, by Chebyshev and the normal tail bound. The reverse channel rescales and rounds, with all negative rounded counts sent to zero. This recovers the original count exactly from the jittered law. Contractivity thus gives the other deficiency. $\square$
+

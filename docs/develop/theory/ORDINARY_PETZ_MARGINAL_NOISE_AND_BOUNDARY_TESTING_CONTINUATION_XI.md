@@ -3333,3 +3333,40 @@ $$
 The last inequality uses the lower bound for $\Delta_f$ and the arithmetic-geometric mean inequality. The actual recovery error is bounded by $e_f+o(t)+C\sqrt{E_A/\log(1/r)}$, which is at most $(\sqrt6+o(1))\sqrt{\Delta_f+E_A}$ by Cauchy–Schwarz. This proves the assertion on the positive branch. When $\mathcal E_G=0$, the exact characterization in §865 gives $H_0=H_1$, $F=P\otimes H_0$ and $K_0=0$. The two bridges then lie on the disjoint active spaces of Theorem 875.1 at the exact product background, giving its sharper conclusion. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 878. Widening of the physical support-opening layer
+
+**Lemma 878.1 (Uniform change of intensity for Poisson experiments).** If $r_n\to1$ with $r_n>0$, the two experiments $\operatorname{Pois}(\mu)$ and $\operatorname{Pois}(r_n\mu)$ on $\mu\ge0$ have both randomization deficiencies tending to zero, uniformly in the intensity.
+
+*Proof.* For $0<r\le1$, independent thinning of each count with retention probability $r$ gives the exact channel from mean $\mu$ to $r\mu$. For $r\ge1$, from an observed $K$ append a conditionally independent Poisson count of mean $(r-1)K$ and output their sum. The ideal extra count has constant mean $(r-1)\mu$ and is independent of $K$. The total variation distance between the two outputs is bounded by the average conditional total variation distance of the added counts. For two Poisson means $a,b$ the affinity is $\exp(-(\sqrt a-\sqrt b)^2/2)$ by summing the series for the two laws. Cauchy–Schwarz gives their total variation distance at most $|\sqrt a-\sqrt b|$. Thus the average conditional error is at most
+$$
+\sqrt{r-1}\ \mathbb E|\sqrt K-\sqrt\mu|\le\sqrt{r-1}.
+$$
+For $\mu>0$ use $(\sqrt K-\sqrt\mu)^2\le(K-\mu)^2/\mu$, and $\mu=0$ gives equality of the outputs. Apply these two channels also to the reverse ratio $r_n^{-1}$. $\square$
+
+**Theorem 878.2 (Uniform Poisson layer and maximal Gaussian deficiency).** Use the physical states and parameters of Theorem 876.1 with $Ns^2/n^2\to\lambda>0$, and now let $0\le\eta\le L_n$, where $L_n$ may grow and
+$$
+(h/n)(1+L_n)\longrightarrow0 .
+$$
+For the labels $a_{n,\eta}=a_*+(h/n)(\eta+1/n)$, the states are eventually faithful uniformly, and the physical product experiments and $\operatorname{Pois}(\omega\eta)$ are equivalent in both randomization deficiencies with error tending to zero uniformly over this layer. The rate $\omega$ is that of Theorem 876.1. If $L_n\to\infty$, the deficiency from the pure Gaussian experiment of §874 to the physical experiment on the entire faithful interval from Theorem 876.1 tends to one. The same conclusion holds when the input experiment is the fixed retained marginal.
+
+*Proof.* Keep the notation $E_*,A_*,x_*,p(a)$ of Theorem 876.1. The relative inward displacement $w=1-x/x_*$ satisfies $0<w\le C(h^2/n^2)(L_n+1/n)=o(1)$ uniformly, so the states lie strictly inside the positivity interval. The one-copy estimates in that proof are uniform for all sufficiently small $w$. In particular the comparison with $(1-p(a))A_*+p(a)E_*$ gives squared root distance at most $Cdw^2$. Thus the product trace error is bounded by $C(h/n)(L_n+1/n)$, using $Nd=O(n^2/h^2)$. The same count and conditional preparation channels compare the mixtures with their binomial count. Here $Np(a)^2\le C d(h/n)^2(L_n+1/n)^2=o(1)$, so the Poisson approximation remains uniform.
+
+The Poisson means at this step are exactly $\omega_n(\eta+1/n)$, where
+$$
+\omega_n=\frac{2N x_*s\pi m^2 h}{n^2 Z_*}\longrightarrow\omega.
+$$
+The additive shift has uniform total variation effect at most $\omega_n/n$ by a coupling with an independent Poisson count. Lemma 878.1 gives the common forward and reverse changes of scale between $\omega_n\eta$ and $\omega\eta$. This proves the two error bounds with no additional rate requirement on $\omega_n$.
+
+To see the deficiency claim, fix $k\ge2$ and $\varepsilon>0$. Choose $k$ finite values $\eta_i$ such that the Poisson laws of means $\omega\eta_i$ can be distinguished with error at most $\varepsilon$ under every label. For example, choose the means as $i^2 b^2$ for $i=1,\ldots,k$, place disjoint count intervals with radii smaller than half the consecutive gaps, and use Chebyshev with variance equal to the mean as $b$ grows. These labels belong to the layer and to the faithful interval eventually. The Poisson comparison gives a physical count decision of average success at least $1-\varepsilon-o(1)$ with equal priors. The Gaussian states at the same labels all have distance $o(1)$ from a single Gaussian state, since the original label gaps are of order $h/n$ for these fixed $\eta_i$. Any decision from the Gaussian experiment has average success at most $1/k+o(1)$ by contractivity. If a common channel to the physical experiment has maximal normalized trace error $\delta_n$, applying the physical decision after the channel changes each success probability by at most $\delta_n$. Hence $\liminf\delta_n\ge1-\varepsilon-1/k$. Sending $\varepsilon$ to zero and $k$ to infinity gives the maximal value one. The retained outputs are identical at these labels, so the same argument applies to that input experiment. $\square$
+
+**Corollary 878.3 (Classical Gaussian shifts inside the high-count boundary layer).** Under Theorem 878.2 assume $L_n\to\infty$. Let $\eta_n\to\infty$ satisfy $\eta_n\le L_n/2$ eventually. For bounded real $u$ set $\eta=\eta_n+u\sqrt{\eta_n}$ in the physical layer. Then the resulting experiment is equivalent in both deficiencies, uniformly on every fixed compact interval of $u$, to real normal laws of variance one and means $\sqrt\omega\,u$.
+
+*Proof.* By Theorem 878.2 it suffices to compare the Poisson laws of mean $m=\omega\eta_n+\omega u\sqrt{\eta_n}$. Write $m_0=\omega\eta_n$. Append an independent uniform variable on $[-1/2,1/2]$ to the count and center by $m_0$ and divide by $\sqrt{m_0}$. The resulting density converges in total variation to the stated normal density uniformly in bounded $u$. Indeed on any fixed bounded interval of the normalized coordinate, Stirling's formula on count cells with $k=m_0+O(\sqrt{m_0})$ gives
+$$
+\sqrt{m_0}\ \Pr(\operatorname{Pois}(m)=k)
+=\frac1{\sqrt{2\pi}}\exp\!\left(-\frac{((k-m_0)/\sqrt{m_0}-\sqrt\omega\,u)^2}{2}\right)+o(1)
+$$
+uniformly there. Changing from the cell center to a point in the cell has uniformly vanishing effect. The tails are uniformly small as the bounded interval grows, by Chebyshev and the normal tail bound. The reverse channel rescales and rounds, with all negative rounded counts sent to zero. This recovers the original count exactly from the jittered law. Contractivity thus gives the other deficiency. $\square$
+
+## 追加锚（本行以下为增补区）
