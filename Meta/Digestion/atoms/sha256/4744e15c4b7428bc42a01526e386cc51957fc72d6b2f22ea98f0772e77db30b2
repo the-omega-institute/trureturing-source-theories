@@ -1,0 +1,9 @@
+## 805. Lower entropy boundary and separated retained modular frequencies
+
+Let $A,B$ be density matrices on a finite retained system and environment with $\operatorname{supp}A\subseteq\operatorname{supp}B$. Write $P,Q$ for their retained partial traces, and let $\Delta=D(A\Vert B)-D(P\Vert Q)$. All logarithms are natural. Restrict the retained space to the support of $Q$. Use the positive eigenvalues and their spectral projections $(p_k,P_k)$ and $(q_j,Q_j)$, with the projectors lifted by the environment identity. Group the distinct retained log ratios $\log(p_k/q_j)$ as $f_1,\ldots,f_m$ and define $M_l=\sum_{k,j:\log(p_k/q_j)=f_l} P_kQ_j$. Assume $m\ge2$ and put $d=\min_{l\ne r}|f_l-f_r|>0$, $L=16/d$, and
+$$
+K=\frac{16(\cosh(8\pi L)-1)}{\pi L}.
+$$
+
+Use orthonormal eigenbases $(u_a,\lambda_a)$ of $A$ and $(v_b,\mu_b)$ of $B$. In every sum take $\lambda_a>0$ and all $b$ unless a further restriction is stated. Put $z_l=\langle u_a,M_l v_b\rangle$ and $z=\langle u_a,v_b\rangle=\sum_l z_l$. The lifted support contains $u_a$ because $\operatorname{Tr}(A(I-\Pi_P))=0$ and $A\ge0$. This proves the last equality. For $\mu_b>0$ put $\beta_{ab}=\log\lambda_a-\log\mu_b$ and let $j(a,b)$ minimize $|\beta_{ab}-f_l|$, with ties broken by the smallest index. Set $J(a,b)=\{j(a,b)\}$ for $\mu_b>0$ and $J(a,b)=\varnothing$ for $\mu_b=0$.
+

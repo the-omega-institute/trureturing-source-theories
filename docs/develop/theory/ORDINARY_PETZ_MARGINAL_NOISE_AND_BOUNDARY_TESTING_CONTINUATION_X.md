@@ -4263,3 +4263,124 @@ The positive boundary formula (804.1) is the lower term of Yang’s exact identi
 An independent Codex review checked the signed cell expansion, preservation of both marginals, the flag root estimates, datum-dependent faithful regularization and the two frequency cases. Its analytic and numerical replays checked the interval constant and the entropy identity. The antecedents are Continuation I §90, IX §§727–741 and X §§797–802.
 
 ## 追加锚（本行以下为增补区）
+
+## 805. Lower entropy boundary and separated retained modular frequencies
+
+Let $A,B$ be density matrices on a finite retained system and environment with $\operatorname{supp}A\subseteq\operatorname{supp}B$. Write $P,Q$ for their retained partial traces, and let $\Delta=D(A\Vert B)-D(P\Vert Q)$. All logarithms are natural. Restrict the retained space to the support of $Q$. Use the positive eigenvalues and their spectral projections $(p_k,P_k)$ and $(q_j,Q_j)$, with the projectors lifted by the environment identity. Group the distinct retained log ratios $\log(p_k/q_j)$ as $f_1,\ldots,f_m$ and define $M_l=\sum_{k,j:\log(p_k/q_j)=f_l} P_kQ_j$. Assume $m\ge2$ and put $d=\min_{l\ne r}|f_l-f_r|>0$, $L=16/d$, and
+$$
+K=\frac{16(\cosh(8\pi L)-1)}{\pi L}.
+$$
+
+Use orthonormal eigenbases $(u_a,\lambda_a)$ of $A$ and $(v_b,\mu_b)$ of $B$. In every sum take $\lambda_a>0$ and all $b$ unless a further restriction is stated. Put $z_l=\langle u_a,M_l v_b\rangle$ and $z=\langle u_a,v_b\rangle=\sum_l z_l$. The lifted support contains $u_a$ because $\operatorname{Tr}(A(I-\Pi_P))=0$ and $A\ge0$. This proves the last equality. For $\mu_b>0$ put $\beta_{ab}=\log\lambda_a-\log\mu_b$ and let $j(a,b)$ minimize $|\beta_{ab}-f_l|$, with ties broken by the smallest index. Set $J(a,b)=\{j(a,b)\}$ for $\mu_b>0$ and $J(a,b)=\varnothing$ for $\mu_b=0$.
+
+**Theorem 805.1 (Separation on the physical joint spectral pairs).** The actual Umegaki loss controls both
+$$
+\sum_{a,b}\lambda_a\sum_{l\notin J(a,b)}|z_l|^2\le K\Delta,
+$$
+and
+$$
+\sum_{a,b:\mu_b>0}\lambda_a |z|^2
+\min\{L^2|\beta_{ab}-f_{j(a,b)}|^2,1\}
+\le 32mK\Delta.
+$$
+When $d\ge128\pi$, the bound $\cosh x-1\le x^2$ on $[0,1]$ gives $K\le 16384\pi/d$. The first bound is independent of both Hilbert-space dimensions, the number of retained frequencies and the eigenvalue floor.
+
+*Proof.* For faithful data, Yang's Eq. (II.5), the left boundary of Continuation I (90.4), gives
+$$
+\Delta\ge \int_{L}^{4L} w_-(t)
+\| A^{1/2+it} B^{-it}-\sqrt A P^{it}Q^{-it}\|_2^2\,dt,
+\qquad w_-(t)=\frac{\pi}{\cosh(2\pi t)-1}.
+$$
+The adjoint of partial trace is a star homomorphism. For faithful data the entry in $(u_a,v_b)$ is $\sqrt{\lambda_a}g(t)$, where $g(t)=z e^{it\beta_{ab}}-\sum_l z_l e^{it f_l}$. For supported data, use the same boundary inequality on the two faithful mixtures with the normalized joint identity. Their joint and retained eigenbases can be kept fixed. The two relative entropies converge by joint convexity and lower semicontinuity. In each entry with $\lambda_a>0$, terms from the zero eigenspace of $P$ have identically zero coefficient. When $\mu_b=0$, support inclusion gives $z=0$, so the native term is identically zero during this approximation. When $\mu_b>0$, the finite phases converge. Take the limit on the fixed interval determined by the original frequencies before using frequency separation. On that interval the restricted integral inequality holds in the limit with $g(t)=-\sum_l z_l e^{it f_l}$ for $\mu_b=0$. Write $E=\int_L^{4L}|g(t)|^2\,dt$ and $R=\sum_{l\notin J(a,b)}|z_l|^2$ for each pair.
+
+For the frequency estimate, use the tent function $w(t)=\max(1-2|t-3L/2|/L,0)$ on $[L,2L]$. Its Fourier integral is
+$$
+\int w(t)e^{i\omega t}\,dt
+=\frac L2 e^{3i\omega L/2}
+\left(\frac{\sin(\omega L/4)}{\omega L/4}\right)^2.
+$$
+This follows by convolving two intervals of length $L/2$. Order the frequencies increasingly. The diagonal Gram entry is $L/2$. The sum of the absolute off-diagonal entries in each row is bounded by $32/(Ld^2)$, using $|f_l-f_r|\ge d|l-r|$ and $\sum_{n\ge1}1/n^2\le2$. The inequality $2|c_lc_r|\le |c_l|^2+|c_r|^2$ therefore gives
+$$
+\int_L^{2L}\left|\sum_l c_l e^{itf_l}\right|^2dt
+\ge\int_L^{2L}w(t)\left|\sum_l c_l e^{itf_l}\right|^2dt
+\ge\left(\frac L2-\frac{32}{Ld^2}\right)\sum_l|c_l|^2
+\ge\frac L4\sum_l|c_l|^2.
+$$
+
+For $\mu_b>0$, the difference $g(t+s)-e^{is\beta_{ab}}g(t)$ cancels the native term. If $l\ne j(a,b)$, then $|\beta_{ab}-f_l|\ge d/2$ by the closest-frequency rule. Hence $\int_L^{2L}|e^{is f_l}-e^{is\beta_{ab}}|^2ds\ge 2L-8/d\ge L$. Apply the previous estimate with $c_l=z_l(e^{isf_l}-e^{is\beta_{ab}})$ and integrate $s$ over the same interval. The result is at least $L^2 R/4$. On the other hand, the shifted differences have integrated square at most $4LE$, since both the untranslated and translated intervals lie in $[L,4L]$. Thus $R\le16E/L$. For $\mu_b=0$, apply the separated-frequency estimate directly to $g$ to obtain $R\le 4E/L$. Summing over the joint eigenpair with weights $\lambda_a$, and bounding $w_-$ from below at $4L$, proves the first bound.
+
+For $\mu_b>0$ and $j=j(a,b)$, the exact sum for $z$ gives
+$$
+z(e^{it\beta_{ab}}-e^{it f_j})
+=g(t)+\sum_{l\ne j} z_l(e^{it f_l}-e^{it f_j}).
+$$
+Its squared integral over $[L,2L]$ is at most $2E+8L(m-1)R$. For real $x$,
+$$
+\int_1^2|e^{ixt}-1|^2dt\ge \frac14\min\{x^2,1\}.
+$$
+For $|x|\le1$, use $|e^{iy}-1|\ge 2|y|/\pi$ on $|y|\le2$ and $\int_1^2 t^2dt=7/3$. For $1\le|x|\le2$, the cosine on $[1,4]$ is at most $\cos1$ and the left side is at least $2(1-\cos1)>1/4$. For $|x|\ge2$, the absolute sinc at $|x|/2$ is at most $\sin1<7/8$, using monotonicity on $[1,\pi]$ and the bound $1/\pi$ beyond it. Direct integration then gives the same lower bound $1/4$. After scaling to $[L,2L]$ and using $R\le16E/L$, the second assertion follows from $4(2+128(m-1))/16\le32m$. $\square$
+
+**Corollary 805.2 (Source spectral law and its tensor products).** On the joint labels $(a,b,l)$ define probability laws $W_{abl}=\lambda_a|z_l|^2$ and $V_{abl}=\lambda_a|z|^2\mathbf 1_{l\in J(a,b)}$. Their squared Hellinger distance, in the convention $H^2=1-\sum\sqrt{WV}$, obeys $H^2(W,V)\le(m/2)K\Delta$. The $l$-marginal of $W$ is the retained source Nussbaum–Szkoła log ratio law. The $(a,b)$-marginal of $V$ is the native source Nussbaum–Szkoła law. Consequently the TV distance between the $N$-copy retained label law and the $N$-copy nearest-quantized native label law is at most $\min\{1,\sqrt{NmK\Delta}\}$. Both arrays are distributions of finite experiments on the source state.
+
+*Proof.* The matrices $P_kQ_j$ are orthogonal for the $A$-weighted Hilbert–Schmidt inner product $\operatorname{Tr}(A CD^*)$. Orthogonality of the reference eigenprojectors eliminates terms with different $j$, and for fixed $j$ the remaining trace is $\operatorname{Tr}(P P_kQ_jP_{k'})$, which vanishes for distinct $k,k'$. Their squared norms are $p_k\operatorname{Tr}_{\rm ret}(P_kQ_j)$. This proves normalization and identifies the $l$-marginal of $W$. For a physical realization of $W$, first measure the eigenbasis of $A$, then apply the instrument with one Kraus operator $M_l^*$ per retained frequency. Indeed, in $M_lM_l^*$, two summands with distinct $j$ multiply to zero. At equal $j$, equality of the log ratios forces equal $k$. Thus
+$$
+\sum_l M_lM_l^*=\sum_{k,j}P_kQ_jP_k=\Pi_P,
+$$
+the lifted support projection of $P$. The complementary projection is an additional Kraus operator whose outcome has source probability zero. Finish by measuring the eigenbasis of $B$. This gives the claimed $W_{abl}$. For $V$, measure the eigenbases in succession and assign the nearest frequency from their recorded eigenvalues. The native law is normalized since $\sum_b|\langle u_a,v_b\rangle|^2=1$. For the two arrays of square roots, the discarded entries contribute $\sum_{a,b}\lambda_a R$. At the selected entry, $(|z|-|z_j|)^2\le |z-z_j|^2\le(m-1)R$. Their squared Euclidean distance is therefore at most $mK\Delta$. Since affinity is multiplicative under tensor products, $H^2(W^{\otimes N},V^{\otimes N})\le N H^2(W,V)$. Total variation is at most $\sqrt{2H^2}$, and taking the $l$-marginal is contractive. $\square$
+
+**Proposition 805.3 (Sharp separation order with a physical retained qubit).** The factor of order $1/d$ in the discarded source mass, squared Hellinger bound and truncated phase bound cannot be replaced by $o(1/d)$ uniformly. Each has a faithful commuting example on one retained qubit and two flags.
+
+*Proof.* Let $d>0$, $p=(1+e^d)^{-1}$, $P=\operatorname{diag}(1-p,p)$ and $Q=I_2/2$. The retained frequencies are $f_0=\log(2(1-p))$ and $f_1=\log(2p)$, separated by $d$. Make the joint states diagonal in retained and flag labels. In retained row zero let the two states have the same uniform conditional flag law. In retained row one use source conditional law $(1/2,1/2)$ and reference conditional law $(e^{-\alpha d}/2,1-e^{-\alpha d}/2)$. Both states are faithful for every $d>0$ and $\alpha>0$. The retained marginals are exactly $P,Q$, and the true loss is
+$$
+\Delta=\frac p2\left(\alpha d-\log(2-e^{-\alpha d})\right).
+$$
+On the first flag in row one, of source mass $p/2$, the native log ratio is $f_1+\alpha d$, while its only nonzero retained component lies at $f_1$. Take $\alpha=1$. The nearest retained frequency on that event is $f_0$. The second flag of that row has native log ratio $f_1-\log(2-e^{-d})$ and is assigned to $f_1$. Row zero is assigned to $f_0$. In the common diagonal eigenbasis the discarded source mass and $H^2(W,V)$ both equal $p/2$. Their ratio to $\Delta/d$ tends to one. Take $\alpha=1/3$ for the phase bound. On the first flag the nearest retained frequency is $f_1$, and $L|\beta-f_1|=(16/d)(d/3)=16/3$. The truncated phase cost is at least $p/2$, so its ratio to $\Delta/d$ has lower limit at least three. $\square$
+
+[Yang v2, Eq. (II.5)](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1) · [Nussbaum and Szkoła, arXiv:quant-ph/0607216](https://arxiv.org/abs/quant-ph/0607216)
+
+## 806. Reference spectral law with a vanishing source entropy loss
+
+**Proposition 806.1 (Reference-frequency separation).** There are faithful commuting density pairs on a retained qutrit and two flags for which the three retained log ratios have spacing $d\to\infty$, the source Umegaki loss tends to zero, and the reference probability that changes retained frequency under nearest quantization of the native log ratio is exactly $1/6$. The resulting reference label laws have TV distance $1/6$.
+
+*Proof.* Put $Q=I_3/3$ and $p_k=e^{-kd}/(1+e^{-d}+e^{-2d})$ for $k=0,1,2$. The retained log ratios $f_k=\log(3p_k)$ satisfy $f_k-f_{k+1}=d$. Use uniform reference flags in each row and uniform source flags in rows zero and two. In row one use source flag probabilities $(e^{-d}/2,1-e^{-d}/2)$. The true source entropy loss is exactly $p_1 D((e^{-d}/2,1-e^{-d}/2)\Vert(1/2,1/2))\sim p_1\log2$.
+
+In the common diagonal eigenbasis, the first flag in row one has native log ratio $f_1-d=f_2$ and reference probability $1/6$. The second flag has native log ratio $f_1+\log(2-e^{-d})$ and is nearest to $f_1$ for $d>2\log2$. All flags in rows zero and two retain their original labels. The native reference law quantized to the nearest retained label is consequently $(1/3,1/6,1/2)$. The retained reference law is $(1/3,1/3,1/3)$ and the TV distance is $1/6$. $\square$
+
+For a retained qubit, reference phase proximity already fails. Use the qubit marginals in Proposition 805.3 and uniform reference flags in both rows. Use uniform source flags in row zero and source flags $(e^{-d}/2,1-e^{-d}/2)$ in row one. Then $Delta\sim p\log2$. The first flag of the rare source row has native log ratio $f_1-d$, with reference mass $1/4$. Its nearest retained frequency is $f_1$, and $L|\beta-f_1|=16$, so its contribution to the reference-weighted truncated phase cost is $1/4$. This also occurs with strictly positive joint states at every finite $d$.
+
+## 807. Reference amplification required for large ordinary Petz scores
+
+Use the physical setting of §805 and the ordinary Petz return for the retained partial trace. Its full trace error is $e=\|A-\sqrt B Q^{-1/2}P Q^{-1/2}\sqrt B\|_1$. Extend the definitions of $z_l$ to all joint eigenpairs, and set $J(a,b)=\varnothing$ when either joint eigenvalue is zero. Put $k(d)=(d/2)/\sinh(d/2)$ and assume $\gamma=1-(m-1)k(d)>0$. Define a reference-weighted mass on discarded components by
+$$
+B_{\rm far}^2
+=\sum_{a,b}\sum_{l\notin J(a,b)}\mu_b e^{f_l}|z_l|^2 .
+$$
+
+**Theorem 807.1 (A necessary amplification condition for large scores).** For every supported finite datum in this setting,
+$$
+\frac e2\le\sqrt{\Delta/\gamma}+\sqrt m\bigl(\sqrt{K\Delta}+B_{\rm far}\bigr).
+$$
+For $R>0$, let $T(R)$ be the submass of $B_{\rm far}^2$ with $\mu_b e^{f_l}>R\lambda_a$. Then $B_{\rm far}^2\le RK\Delta+T(R)$. In particular, consider any sequence of positive-loss data with $m\le M$, $d\to\infty$ and $\liminf e^2/\Delta\ge c>4$. For every choice of $R=o(d)$,
+$$
+\liminf\frac{T(R)}{\Delta}\ge\frac{(\sqrt c/2-1)^2}{M}.
+$$
+For retained reference rank at most two one can take $M=4$, giving a necessary condition at score six.
+
+*Proof.* Write $X=\sqrt A$, $Y=\sqrt B$, and $S=P^{1/2}Q^{-1/2}Y$. Then $X^*X=A$, $S^*S$ is the actual ordinary return, and both amplitudes have Hilbert–Schmidt norm one. The Gram difference and Schatten Hölder yield $e\le2\|X-S\|_2$. Use the logistic comparison energy
+$$
+\mathcal L=\int_{\mathbb R}\frac{\pi}{\cosh(2\pi t)+1}
+\bigl\|X P^{it}Q^{-it}-P^{1/2+it}Q^{-1/2-it}Y\bigr\|_2^2\,dt
+\le\Delta .
+$$
+For faithful states the comparison in Continuation I (90.5) and the nonnegative remainder (93.5) apply in every dimension. The contour proof is a sum over Hilbert–Schmidt coordinates of the bounded analytic function $f(z)=X-A^{1/2-z}P^zQ^{-z}B^z$ and uses only $f(0)=0$ and the true boundary identity. For supported states use the faithful identity mixtures from §805. On the retained support of $Q$, the inverse of $Q$ stays bounded for each fixed datum. The zero-$P$ cells have vanishing amplitudes from both roots. The two comparison amplitudes of the approximants each have Hilbert–Schmidt norm one, so the integrable logistic weight allows passage to the limit. Use support powers in the resulting expression.
+
+The entry in the joint eigenpair $(u_a,v_b)$ has coefficients $D_l=(\sqrt{\lambda_a}-e^{f_l/2}\sqrt{\mu_b})z_l$ and phases $e^{it f_l}$. The terms involving the zero spectral projection of $P$ vanish since $X$ is supported on the lifted support of $P$. The Fourier correlation is $k(f_l-f_r)$. Its diagonal entries equal one, and the absolute value of an off-diagonal entry is at most $k(d)$ because $k$ is even and decreases on $[0,\infty)$. Expanding the quadratic form and applying $2|D_lD_r|\le |D_l|^2+|D_r|^2$ gives
+$$
+\sum_{a,b,l}|D_l|^2\le\Delta/\gamma .
+$$
+On each joint pair there is at most one selected mode, so the matrix whose entries are the selected coefficients has norm at most $\sqrt{\Delta/\gamma}$. For the remaining matrix, apply Cauchy–Schwarz in $l$ and the triangle inequality to the two root terms of $D_l$. The source amplitude contributes at most $\sqrt{mK\Delta}$ by Theorem 805.1. The reference amplitude contributes at most $\sqrt m B_{\rm far}$. Their sum with the selected matrix is $X-S$, proving the first bound.
+
+On the terms omitted from $T(R)$, the reference weight is at most $R\lambda_a$. Their total mass is at most $RK\Delta$ by the same theorem. Since $\gamma\to1$ and $K=O(1/d)$ for bounded $m$, the first estimate forces
+$\liminf B_{\rm far}/\sqrt\Delta\ge(\sqrt c/2-1)/\sqrt M$. The truncation bound and $RK\to0$ give the claimed tail estimate. $\square$
+
+## 追加锚（本行以下为增补区）
