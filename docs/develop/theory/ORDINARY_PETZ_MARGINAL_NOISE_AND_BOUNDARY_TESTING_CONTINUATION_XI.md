@@ -4695,3 +4695,47 @@ The final root estimates in §900 use the actual shallow energy and relative bri
 For an example with degenerating comparison for the specified split, in §900 choose $\zeta=(1-c)\sqrt{1-\kappa}$ instead of its fixed quarter fraction. In the $D$-normalized coordinates the inactive $e_1$ retained pair has eigenvalues $1\pm\kappa$, and the cross block to $e_3$ is $\zeta$ times the two-coordinate interchange. Thus the relative cross-block norm is exactly $1-c$ and the optimal lower comparison with $N_{\mathrm p}$ for this $E$ is $c$. Take $r=h^2=e^{-n^2}$, $\kappa=1-e^{-n^3}$, $c=1/n$ and $t=n^{-2}$. The active comparison has $\omega_E=1$, and $\eta=O(t\sqrt n)$ by $N\ge cN_{\mathrm p}$. The main and bridge choices of §900 preserve positivity and the two actual marginals, and the isolated second flag again gives positive loss. Here $\Omega=1+\log n$ and both rate hypotheses hold. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 902. Logarithmic comparison on a deep bridge sector
+
+**Corollary 902.1 (Deep bridge sectors with a logarithmic mixing cost).** In the setting of Theorem 900.1 allow $0<c\le1$ to vary. Define $\Omega=\omega_E+\log(1/c)$ and let $d_*=\log(h^2/\|ENE\|)$ on the nonzero active support. If that support is zero take $d_*=\infty$. Assume
+$$
+\Omega=o\!\left(\min\{d_*,\log(1/r),\log(1/h^2)\}\right),
+\qquad \eta\sqrt{\Omega}\longrightarrow0
+$$
+with the actual measured bridge $\eta$ of Theorem 900.1. Then the same asymptotic coefficient six and uniform common finite-copy bound hold, including supported singular references.
+
+*Proof.* For a faithful reference put $s=h^2$, $\Lambda=\log(1/s)$, $\ell=\log(1/r)-C_0$ and use the notation of §900. Apply the same actual Gibbs, source and marginal estimates, the measured Schur upper comparison, and the active low orbit comparison with $D'$. The log difference of $N$ and $D'$ has norm $O(\Omega)$, so the reverse payment is $R_b=c_b t^2\|G\|_2^2/\Omega$ after removing $\xi>1$, since $r\Omega\to0$.
+
+For the pinched entropy calculation every active forward column is deep. Set $m=\min(d_*,\Lambda)$ with the convention for $d_*=\infty$ above. With $\omega_E=o(m)$, the exact deep completion from §§894 and 896–897 retains a forward energy of order $m\|U\|_2^2$. The log comparison on the active space costs $O(\omega_E)$. The reverse completed deficit and forward-reverse fitted crossing are negligible by $\|V\|_2^2\le C s\Omega R_b$. The pinched costs therefore retain a joint budget $\mathscr P$ consisting of the main energy, the deep forward energy, and $R_b$. In particular
+$$
+\|U\|_2^2\le C\mathscr P/m,\qquad
+\|k_{\mathrm p}L^{-1}\|_2\le C\big(\|U\|_2+(1+\Lambda)\|V\|_2\big)+o(\sqrt{\mathscr P})/\ell .
+$$
+For the second bound complete the principal curves as before and then restore the graph. Its linear-integral error has size $o(\sqrt{\mathscr P})$ by the pinched graph moments of §896.
+
+We use a separate comparison for the actual linear integral. For each main eigenvalue $z>0$ recall
+$$
+a_z(x)=\int_0^\infty\frac{z}{z+\xi}\frac{d\xi}{x+\xi}.
+$$
+It is operator monotone decreasing by the resolvent integral. Its scalar derivative satisfies $|x a_z'(x)|\le\int_0^\infty x/(x+\xi)^2\,d\xi=1$. The comparisons $c N_{\mathrm p}\le N\le2N_{\mathrm p}$ therefore imply
+$$
+\|a_z(N)-a_z(N_{\mathrm p})\|\le \max\{\log(1/c),\log 2\}.
+$$
+Indeed sandwich the difference by $a_z(2N_{\mathrm p})-a_z(N_{\mathrm p})$ and $a_z(cN_{\mathrm p})-a_z(N_{\mathrm p})$, which can be estimated on the same eigenvalues. Diagonalize the main resolvent windows. Each main curve is a sum of terms $z/(z+\xi)$ times a fixed matrix. The square sum of the norms of these fixed matrices before multiplying by the main source root is the squared norm of the corresponding zero-resolvent amplitude in that main spectral basis. The main source root has fixed upper and lower bounds and the main dimension is fixed. Hence the operator comparison gives
+$$
+\|k_N-k_{\mathrm p}\|_2
+\le C\Omega\big(\|U\|_2+\|V\|_2+t^2 a(s\|F\|_2+\|G\|_2)\big),
+$$
+where $a$ is the rebased main perturbation size. This applies also to the graph curves, whose scaled amplitudes are those of §896. The square of the parenthesis times $\Omega$ is $o(\mathscr P)$, since $\Omega=o(m)$, $s\Omega^2\to0$, $ta=O(\sqrt{\mathscr P})$ and $\Omega r\to0$. Also $\sqrt{\Omega}\|k_{\mathrm p}L^{-1}\|_2=o(\sqrt{\mathscr P})$ by the centre bound, the reverse factor $s$, and $\Omega=o(\ell)$. Thus the linear change costs $o(\mathscr P)$ in the fitted energy by
+$$
+2\|k_N-k_{\mathrm p}\|_2\|k_{\mathrm p}L^{-1}\|_2+
+\|k_N-k_{\mathrm p}\|_2^2/\ell.
+$$
+It changes the unweighted centre by $o(\sqrt{\mathscr P})$ as well. The raw quadratic for the full graph curves is greater for $N$ than for the pinching, by the positive difference identity of §900, since every curve is supported on $E$. Completing with the actual centre therefore gives $\Delta\ge(1-o(1))(\mathcal H+\mathscr E)$, where $\mathscr E$ includes $\mathscr P$ and the entire centred source penalty. Again $\mu=o(\mathscr E)$.
+
+The actual weighted forward root is $O(t\|F\|_2/h)=O(\|U\|_2)$ using the main low denominator, so its return is negligible against the deep forward energy. The reverse linear return and the row rotation obey the bounds of §901 with $\Omega$. The weighted nonlinear remainder and quadratic return are $O(\eta\sqrt{\Omega\mathscr E})=o(\sqrt{\mathscr E})$. The main half-trace bound of Corollary 864.3 proves the coefficient-six conclusion. The common product recovery uses the same squared purification distance $O(\Delta)$ as in §901. The supported regularization preserves all rate estimates. At each datum its size can be chosen so that $\|EN_\varepsilon E\|$ approaches $\|ENE\|$, with arbitrary small relative error when the original active norm is positive. If the original active norm is zero then the bridges vanish and the regularized norm can be made arbitrarily small. This supplies the deep comparison in the limit and completes the supported case as in §900.
+
+For a strict enlargement at the same split use the family of §901 with $r=e^{-n^3}$, $h^2=e^{-n^2}$, $\kappa=1-e^{-n^4}$, $c=e^{-n}$ and $t=e^{-n}$. Its optimal comparison with the specified pinching is $c$ by the same relative block calculation. The active reference is diagonal with largest eigenvalue $r/3$, so $d_*=n^3-n^2+\log3$. Also $\omega_E=1$, $\Omega=1+n$ and $\eta=O(e^{-n/2})$ by the lower comparison with the pinching. The rates here hold, while $1/c$ exceeds the logarithmic scales in Corollary 901.1. Both nonzero bridges and the exact marginals are retained, and the isolated second flag again gives positive loss. $\square$
+
+## 追加锚（本行以下为增补区）
