@@ -1,0 +1,72 @@
+**Theorem 72.1 (The floor exponent for migrating supports).** Let the two finite supports now depend on $T$, still with at most $m$ points each, and assume $H_T=B_T+\log(T+1)=o(T)$. Write
+
+$$
+e_T=\min\{e(M,N):M\in\operatorname{supp}\pi_{0,T},\ N\in\operatorname{supp}\pi_{1,T}\}.
+\tag{72.1}
+$$
+
+Choose an attaining pair $(M_T^*,N_T^*)$ and put
+
+$$
+\alpha_T=\pi_{0,T}(\{M_T^*\}),qquad
+\beta_T=\pi_{1,T}(\{N_T^*\}).
+\tag{72.2}
+$$
+
+The cluster carriers selected in the proof of §71 have a minimum cross-pair exponent $E_{{\rm car},T}$. The Perron root is simple and positive throughout the compact entry band. Its logarithm composed with the entrywise geometric mean is smooth with uniformly bounded first derivatives on a neighborhood of the band. The carrier diameter estimate therefore gives
+
+$$
+E_{{\rm car},T}=e_T+O_{h,m}\!\left(\sqrt{H_T/T}\right).
+\tag{72.3}
+$$
+
+If
+
+$$
+-\log(\alpha_T\beta_T)=o(T),
+\tag{72.4}
+$$
+
+then, for each fixed $s\ge0$,
+
+$$
+\log F_{\mathcal S_T}(e^{-sT})=-(e_T+2s)T+o(T).
+\tag{72.5}
+$$
+
+If $e_T\to e_\infty$, this reads $\log F_{\mathcal S_T}(e^{-sT})=-(e_\infty+2s)T+o(T)$. The hypothesis (72.4) concerns the actual minimizing atoms; it can be replaced by the weaker condition that the total masses of clusters containing a minimizing pair have product $\exp[-o(T)]$.
+
+**Proof.** Apply §71 with the carrier minimum in place of the global minimum. From (72.3), its upper bound at $q=e^{-sT}$ is
+
+$$
+\log F_{\mathcal S_T}(e^{-sT})
+ \le -(e_T+2s)T+O_{h,m}(\sqrt{H_TT}+H_T).
+\tag{72.6}
+$$
+
+For the reverse inequality use the unnormalized physical vectors at the actual pair $(M_T^*,N_T^*)$. The Perron lower estimate from §70 is
+
+$$
+\sum_z|\langle v_{M_T^*,z},v_{N_T^*,z}\rangle|^2
+ \ge \kappa^B e^{-e_TT},
+\qquad \kappa=\frac{a^4}{9b^2}.
+\tag{72.7}
+$$
+
+This is the original stationary overlap, including one factor $1/3$ per true block; no normalized support column occurs in (72.7). Since all positive eigenvalues of the trace-one mixtures are at most one, for $0<q\le1$,
+
+$$
+F_{\mathcal S_T}(q)\ge\frac{q^2}{9}\operatorname{Tr}(A_T\mathsf B_T).
+\tag{72.8}
+$$
+
+Independence of the priors and restriction to the two atoms in (72.2) give
+
+$$
+\operatorname{Tr}(A_T\mathsf B_T)
+ \ge \alpha_T\beta_T\,\kappa^B e^{-e_TT}.
+\tag{72.9}
+$$
+
+Equations (72.4), (72.8), and (72.9) yield the reverse of (72.6) up to $o(T)$. Because $H_T=o(T)$, also $\sqrt{H_TT}=o(T)$, proving (72.5). The cluster-mass variant follows by integrating (72.7) over the two minimizing clusters; the carrier diameter makes their pair exponent $e_T+o(1)$. $\square$
+

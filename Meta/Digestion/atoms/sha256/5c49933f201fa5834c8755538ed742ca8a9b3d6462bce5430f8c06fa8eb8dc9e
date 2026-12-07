@@ -1,0 +1,12 @@
+## 73. Specified-support minimax without a mass restriction and exact scope
+
+For the specified finite supports define the classwise minimax error on the original supplied states by
+
+$$
+R_{\rm supp}^*(\mathcal S_T)=\inf_{0\le P\le I}\max\!\left\{
+\sup_{M\in\operatorname{supp}\pi_{0,T}}\operatorname{Tr}\bigl(\rho_{M,\mathcal S_T}(I-P)\bigr),
+\sup_{N\in\operatorname{supp}\pi_{1,T}}\operatorname{Tr}\bigl(\rho_{N,\mathcal S_T}P\bigr)
+\right\}.
+\tag{73.1}
+$$
+
