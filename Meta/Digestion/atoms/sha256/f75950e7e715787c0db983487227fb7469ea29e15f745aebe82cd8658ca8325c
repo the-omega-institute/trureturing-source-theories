@@ -60,15 +60,44 @@ C\sqrt{1+d}\sqrt{T_S}\,(\ell^{-1}\|U_D\|_2+\delta\sqrt{T_S})=o(T_S+R_D').
 $$
 Consequently the entire forward completed quadratic retains $(1-o(1))(T_S+R_D')$. Its fitted centre has norm $o(\sqrt{T_S+R_D'})$, by the deep centre bound and $\|k_S L^{-1}\|_2\le C\sqrt{1+d}\sqrt{T_S}/\ell$.
 
-For the reverse curve all eigenvalues of $N$ are small on its main scale one. Its linear integral is $k_b=V(-\log D)+E_b$, with $\|E_b\|_2\le C\|V\|_2$, and its raw quadratic is $\operatorname{Tr}(V(-\log D)V^*)+O(\|V\|_2^2)$. This is the one-scale integral estimate followed by the bounded log difference. In the original physical low coordinates its leading completed surplus is bounded below by $-C(1+\Lambda)^2\|V\|_2^2$ exactly as in §894. The error from $E_b$ obeys the same bound since $\|V(-\log D)L^{-1}\|_2\le C(1+\Lambda)\|V\|_2$. Thus the reverse deficit is $o(R_b)$ and its fitted centre is $o(\sqrt{R_b})$.
+For the reverse curve all eigenvalues of $N$ are small on its main scale one. Its linear integral is $k_b=V(-\log D)+E_b$, with $\|E_b\|_2\le C\|V\|_2$, and its raw quadratic is $\operatorname{Tr}(V(-\log D)V^*)+O(\|V\|_2^2)$. This is the one-scale integral estimate followed by the bounded log difference. In the physical low coordinates its leading completed coefficient at an eigenvalue $b$ of $B_{\log}$ is
+$$
+(b+\Lambda)-\frac{(b+\Lambda)^2}{b-C_0}=-\frac{(b+\Lambda)(\Lambda+C_0)}{b-C_0}.
+$$
+For $b\ge\ell+C_0$ this is bounded below by $-C(1+\Lambda)^2$, so the bound sums in squared Hilbert–Schmidt norm. The error from $E_b$ obeys the same bound since $\|V(-\log D)L^{-1}\|_2\le C(1+\Lambda)\|V\|_2$. Thus the reverse deficit is $o(R_b)$ and its fitted centre is $o(\sqrt{R_b})$.
 
-The shallow forward-reverse raw crossing has size at most $C\sqrt{1+d}\sqrt{T_S}\|V\|_2$, by the same bound on $a_s^2/b_s$ and bounded reverse curve. The shallow fitted crossing is bounded by $C\sqrt{1+d}\sqrt{T_S}(1+\Lambda)\|V\|_2$, which is negligible. In these two estimates when $E_S\neq0$, $s e^{-d}\le\|N\|\le Cr$ implies $d=O(\sqrt{1+\Lambda})$. For deep columns the raw crossing is $2\operatorname{Re}\operatorname{Tr}(k_D V^*)$ up to $O(\|U_D\|_2\|V\|_2)$, by the same two-scale integral, or by subtracting the reverse curve at zero before integrating. Its difference with the fitted crossing pairs $k_D$ with $V-k_b L^{-1}=-(\Lambda+C_0)V(B_{\log}-C_0I)^{-1}-E_b L^{-1}$. The deep low-block inverse estimate and the bound on $\|k_D L^{-1}\|_2$ show that the difference is at most
+The shallow forward-reverse raw crossing has size at most $C\sqrt{1+d}\sqrt{T_S}\|V\|_2$, by the same bound on $a_s^2/b_s$ and bounded reverse curve. The shallow fitted crossing is bounded by $C\sqrt{1+d}\sqrt{T_S}(1+\Lambda)\|V\|_2$, which is negligible. In these two estimates when $E_S\neq0$, $s e^{-d}\le\|N\|\le Cr$ implies $d=O(\sqrt{1+\Lambda})$. For a deep eigenvector $e_\beta$ of $N$, let $f_\beta(\xi)$ and $g_\beta(\xi)$ be the two principal curves on that column. The fixed main spectral windows and source metric give
+$$
+\|f_\beta(\xi)\|\le C\frac{s}{s+\xi}\|Ue_\beta\|,
+\qquad
+\|g_\beta(\xi)-Ve_\beta\|\le C\min(\xi,1)\|Ve_\beta\|.
+$$
+The second bound follows by multiplying the high main resolvent identity at zero by the source root, using its fixed condition number. Therefore replacing $g_\beta(\xi)$ by $Ve_\beta$ in the raw crossing costs at most
+$$
+C\|Ue_\beta\|\|Ve_\beta\|
+\int_0^\infty \frac{s}{s+\xi}\frac{\min(\xi,1)}{\beta+\xi}\,d\xi
+\le C s(1+\Lambda)\|Ue_\beta\|\|Ve_\beta\|.
+$$
+On $[0,s]$ the integrand is at most one. On $[s,1]$ it is at most $s/\xi$, and above one it is at most $s/\xi^2$. Summing in the orthonormal actual tail spectral basis by Cauchy–Schwarz gives an error $O(s(1+\Lambda)\|U_D\|_2\|V\|_2)$. The remaining term is exactly $2\operatorname{Re}\operatorname{Tr}(k_D V^*)$. This estimate uses $Ve_\beta$ itself, with the physical low projection in its definition. Its difference with the fitted crossing pairs $k_D$ with $V-k_b L^{-1}=-(\Lambda+C_0)V(B_{\log}-C_0I)^{-1}-E_b L^{-1}$. The deep low-block inverse estimate and the bound on $\|k_D L^{-1}\|_2$ show that the difference is at most
 $$
 C(1+\Lambda)\|V\|_2(\|U_D\|_2+\delta\sqrt{T_S})=o(T_S+R_D'+R_b).
 $$
 We used $\|V\|_2^2\le CsR_b$ and $h(1+\Lambda)^m\to0$ for fixed $m$. Complete the full source square using $k=k_S+k_D+k_b$. The exact centre has norm $o(\sqrt{\mathscr E})$, where $\mathscr E$ is the main energy, the retained $T_S+R_D'+R_b$, and the squared centred source energy with weight $L$. Since $L\ge\ell I$, this yields $\mu=o(\mathscr E)$.
 
-For graph restoration use weight one on each shallow column and $1+j$ on each deep column of $J$ with eigenvalue $j$. The principal raw quadratic divided by these weights sums to $O(T_S+R_D'+R_b)$. For the deep part this follows from the scale integrals and $(1+\Lambda)\|V\|_2^2=O(R_b)$. For the shallow part the reverse raw quadratic is $O((1+\Lambda+d)\|V\|_2^2)$ and the forward part is $T_S$. The opposite main graph curves at zero have bounds $Ct^2 a s\|F_\beta\|$ at main scale one and $Ct^2 a\|G_\beta\|$ at main scale $s$ by the main graph estimates in §891. Here $a$ is the rebased main perturbation size and $\beta$ ranges over the actual tail eigenvalues. For the deep error, its raw quadratic multiplied by the selected weight and its squared linear integral sum to at most
+For graph restoration use weight one on each shallow column and $1+j$ on each deep column of $J$ with eigenvalue $j$. The principal raw quadratic divided by these weights sums to $O(T_S+R_D'+R_b)$. For the deep part this follows from the scale integrals and $(1+\Lambda)\|V\|_2^2=O(R_b)$. For the shallow part the reverse raw quadratic is $O((1+\Lambda+d)\|V\|_2^2)$ and the forward part is $T_S$. Here $a$ is the rebased main perturbation size. The off-diagonal blocks of the main graph unitary have operator norm $O(th a)$ by §881. They send the incoming $thF$ to the high main scale and the incoming $thG$ to the low main scale. For every actual spectral column this gives opposite-curve bounds
+$$
+Ct^2a s\|F e_\beta\|\,\frac{1}{1+\xi},
+\qquad
+Ct^2a\|G e_\beta\|\,\frac{s}{s+\xi}
+$$
+after the main resolvent and source root. Put $D_z(\beta)=1+\log_+(z/\beta)$. Integrating the scale factor $z/(z+\xi)$ or its square against $d\xi/(\beta+\xi)$ costs at most $C D_z(\beta)$ in either case. With weight $w_\beta=1$ on shallow columns and $1+j$ on deep columns, the squared linear error plus $w_\beta$ times the raw quadratic error is consequently at most
+$$
+Ct^4a^2\left[
+s^2\big(D_1(\beta)^2+w_\beta D_1(\beta)\big)\|Fe_\beta\|^2
++\big(D_s(\beta)^2+w_\beta D_s(\beta)\big)\|Ge_\beta\|^2
+\right].
+$$
+The two-term square inequality covers any alignment between the two error curves. On a deep column $w_\beta=D_s(\beta)\le D_1(\beta)$, and summation in the orthonormal spectral basis gives the weighted Hilbert–Schmidt norms below. For the deep error, its raw quadratic multiplied by the selected weight and its squared linear integral sum to at most
 $$
 Ct^4a^2\left[s^2\|F(1-\log N)E_D\|_2^2+\|G(1+J)E_D\|_2^2\right]=o(t^2a^2).
 $$
@@ -78,5 +107,17 @@ For the normalized root take the same commuting weight as in §894, equal to $h^
 $$
 T_S=(1+O(ta))\,t^2\pi\sum_{i,\ \beta\in\mathscr S}|F_{i\beta}|^2 I(\beta,h^2s_i),
 $$
-where $\mathscr S$ denotes the shallow spectral columns including multiplicities. The reference sandwich of the main source is of order $(h^2+\xi)^{-2}$ before including the bridge factors, and the main graph correction to it has relative size $O(ta)$. The forward main-row half-trace pairing is the Hilbert–Schmidt pairing of the Sylvester coefficients $tF_{i\beta}/(h\sqrt{s_i}+\sqrt\beta)$ with the compression of the same test to the shallow columns and the low retained main row, after the main multiplier from §864. Lemma 864.2 pays its squared energy from $T_S$. Corollary 864.3 bounds its squared dual cost by $\operatorname{Tr}((R_v\otimes\widehat\tau) W_{G\mathscr S}W_{\mathscr S G})$. This argument uses only orthonormality of the full tail spectral basis. The main squared dual cost uses $B_*\otimes\widehat\tau$ against $W_{GG}^2$, with $R_v\le B_*$ and $\operatorname{Tr}B_*\le3/2$. The sum is at most $3/2$ since both blocks use one full-space contraction $W$. The baseline and actual-marginal errors use §889 as before. For the bounded $D_P$ cases use the reduction in §891. The same weighted normalized root and source-factor estimates give squared purification distance $O(\Delta)$ to the common actual Petz factor. Its product recovery estimate follows as in Corollary 879.2. $\square$
+where $\mathscr S$ denotes the shallow spectral columns including multiplicities. The reference sandwich of the main source is of order $(h^2+\xi)^{-2}$ before including the bridge factors, and the main graph correction to it has relative size $O(ta)$. The forward main-row half-trace pairing is the Hilbert–Schmidt pairing of the Sylvester coefficients $tF_{i\beta}/(h\sqrt{s_i}+\sqrt\beta)$ with the compression of the same test to the shallow columns and the low retained main row, after the main multiplier from §864. Lemma 864.2 pays its squared energy from $T_S$. More explicitly, write the shallow forward part of the linear return as a map from $\mathscr S$ to the main space,
+$$
+(P_G|v_{\rm ret}\rangle\otimes\sqrt{c\,\widehat\tau})\,X,
+\qquad X_{i\beta}=\frac{tF_{i\beta}}{h\sqrt{s_i}+\sqrt\beta},
+$$
+up to the relative main errors of §881, with $c=1-r$. The Hermitian adjoint supplies the other block of the return. The half-trace pairing with a single Hermitian contraction $W$ is therefore bounded by
+$$
+\sqrt{\pi}\|X\|_2\,
+\frac{\|(\langle v_{\rm ret}|P_G\otimes\sqrt{c\,\widehat\tau})W_{G\mathscr S}\|_2}{\sqrt{\pi}}
+\le \sqrt{(1+o(1))T_S}\,
+\sqrt{\operatorname{Tr}((R_v\otimes\widehat\tau) W_{G\mathscr S}W_{\mathscr S G})}.
+$$
+The first inequality uses one Hilbert–Schmidt pairing over all shallow coordinates, and the last bound uses $c\le1$ and Lemma 864.2. Any orthonormal actual tail spectral basis gives this same contraction block. The main squared dual cost uses $B_*\otimes\widehat\tau$ against $W_{GG}^2$, with $R_v\le B_*$ and $\operatorname{Tr}B_*\le3/2$. The sum is at most $3/2$ since both blocks use one full-space contraction $W$. The baseline and actual-marginal errors use §889 as before. For the bounded $D_P$ cases use the reduction in §891. The same weighted normalized root and source-factor estimates give squared purification distance $O(\Delta)$ to the common actual Petz factor. Its product recovery estimate follows as in Corollary 879.2. $\square$
 
