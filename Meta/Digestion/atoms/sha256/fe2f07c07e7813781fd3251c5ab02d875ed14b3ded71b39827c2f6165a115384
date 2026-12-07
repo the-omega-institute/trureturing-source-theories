@@ -1,0 +1,50 @@
+**Theorem 754.1 (sharp entropy envelope).** Every such finite datum satisfies
+$$
+ 0\leq V\leq1-e^{-d}\leq d.
+ \tag{754.2}
+$$
+For every prescribed finite $d\geq0$, the upper envelope $1-e^{-d}$ is attained by supported physical states. It is also the supremum among faithful two-qubit product states with that exact value of $d$ and with fixed distinct faithful retained marginals.
+
+**Proof.** Choose complete orthonormal spectral resolutions $\rho=\sum_i p_i|u_i\rangle\langle u_i|$ and $\bar\rho=\sum_jq_j|v_j\rangle\langle v_j|$. Define the finite overlap laws
+$$
+ a_{ij}=p_i|\langle u_i,v_j\rangle|^2,\qquad
+ b_{ij}=q_j|\langle u_i,v_j\rangle|^2,\qquad
+ A=\sum_{ij}\sqrt{a_{ij}b_{ij}}=\operatorname{Tr}\sqrt\rho\sqrt{\bar\rho}.
+ \tag{754.3}
+$$
+Both laws have total mass one. Support inclusion gives $a_{ij}=0$ whenever $b_{ij}=0$. Expanding the two spectral logarithms gives $D(a\Vert b)=d$. Jensen's inequality under $a$, restricted to its positive atoms, gives
+$$
+ \log A=\log\mathbb E_a\exp\!\left(-\tfrac12\log(a/b)\right)\geq-d/2.
+ \tag{754.4}
+$$
+For completeness, the cell geometry gives $K=\sqrt{\bar\rho}\in\operatorname{ran}\mathsf P$ and $K\geq\mathsf P\sqrt\rho\geq0$: in a cell, $(\sum_j\sqrt{w_j/W_g}(\sqrt\rho)_{jj})^2\leq R_g$, followed by operator monotonicity of the square root. Projection orthogonality and Hilbert–Schmidt Cauchy–Schwarz therefore give
+$$
+ 1-V\leq A=\langle\mathsf P\sqrt\rho,K\rangle\leq\sqrt{1-V}.
+ \tag{754.5}
+$$
+Combining $A^2\geq e^{-d}$ with (754.5) proves (754.2). We shall also use the exact overlap Hellinger quantity
+$$
+ H^2=\sum_{ij}(\sqrt{a_{ij}}-\sqrt{b_{ij}})^2=2(1-A),\qquad
+ V\leq H^2\leq2V.
+ \tag{754.6}
+$$
+The lower bound follows from $2(1-\sqrt{1-V})\geq V$, and the upper bound follows from $A\geq1-V$.
+
+Here is a physical attaining family. Write $B(p)=\operatorname{diag}(1-p,p)$ and fix
+$$
+ P=\operatorname{diag}(3/4,1/4),\quad Q=\operatorname{diag}(1/4,3/4),\quad
+ \rho=P\otimes B(p),\quad\sigma=Q\otimes B(w),\quad C=\operatorname{Tr}_E.
+ \tag{754.7}
+$$
+The original retained channel is also $\operatorname{Tr}_E$, and the environmental encoder merges both labels. Direct substitution in the ordinary Petz formula gives $Y=\bar\rho=P\otimes B(w)$, $\Delta_C=0$, and
+$$
+ d=D(B(p)\Vert B(w)),\qquad
+ V=1-\left(\sqrt{pw}+\sqrt{(1-p)(1-w)}\right)^2.
+ \tag{754.8}
+$$
+For $d>0$, take $p=1$ and $w=e^{-d}$. The reference is faithful, the source is supported on it, and (754.8) gives equality in (754.2). For faithful approximation at the same exact $d$, let $p\uparrow1$ and choose the unique $w(p)\in(0,p)$ with $D(B(p)\Vert B(w(p)))=d$. Existence and uniqueness follow from the endpoint values $+\infty,0$ and
+$$
+ \frac{\partial}{\partial w}D(B(p)\Vert B(w))=\frac{w-p}{w(1-w)}<0.
+$$
+These roots satisfy $w(p)\to e^{-d}$. Indeed, a limit at zero forces the entropy to diverge, and a limit at one gives $D(B(p)\Vert B(w))\leq p\log(p/w)\to0$ because $w<p$. Every interior subsequential limit solves $-\log w=d$. Formula (754.8) now proves convergence to the envelope. At $d=0$, choose $p=w=1/2$, giving faithful states and $V=0$. $\square$
+

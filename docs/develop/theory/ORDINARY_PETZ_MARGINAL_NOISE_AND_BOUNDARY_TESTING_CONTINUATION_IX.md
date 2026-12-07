@@ -3861,3 +3861,180 @@ The compressed three-label experiment, reference and ordinary benchmark are exac
 These proofs extend the actual cell experiment of §§743–749. They retain its benchmark and Umegaki loss throughout. A local in-memory replay checked 45 exact rational identities for the two quadratic defects in §752, the faithful perturbation distance, and the finite binomial identity (753.5); the general support, entropy, fidelity, dimension and limit assertions are proved above. The positive compression statement remains conditional on the root tail hypothesis and, for score transfer, on an actual strict-super-six input. No existence of such an input or solution of unrestricted compression is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 754. The sharp entropy envelope for actual cell decoding
+
+Use the structured reference and actual cell channels $C,D$ of §§744–751. Write $\bar\rho=DC\rho$, let $\mathsf P$ be the root projection of (750.1), and put
+$$
+ d=\Delta-\Delta_C=D(\rho\Vert\bar\rho),\qquad
+ V=\|(I-\mathsf P)\sqrt\rho\|_2^2,\qquad
+ \tau_N=\tfrac12\|\rho^{\otimes N}-\bar\rho^{\otimes N}\|_1.
+ \tag{754.1}
+$$
+All logarithms are natural. The identity for $d$ includes the coherence charge in (745.4). Indeed, finite pinching gives $\operatorname{supp}\rho\subseteq\operatorname{supp}(\bigoplus_jX_j)$, and $X_j\leq R_{g(j)}$ gives $\operatorname{supp}\rho\subseteq\operatorname{supp}\bar\rho$. Taking the expectation of $\log\bar\rho-\log\sigma$ cell by cell gives $D(C\rho\Vert C\sigma)$, proving (754.1) after cancellation of the retained entropy term.
+
+**Theorem 754.1 (sharp entropy envelope).** Every such finite datum satisfies
+$$
+ 0\leq V\leq1-e^{-d}\leq d.
+ \tag{754.2}
+$$
+For every prescribed finite $d\geq0$, the upper envelope $1-e^{-d}$ is attained by supported physical states. It is also the supremum among faithful two-qubit product states with that exact value of $d$ and with fixed distinct faithful retained marginals.
+
+**Proof.** Choose complete orthonormal spectral resolutions $\rho=\sum_i p_i|u_i\rangle\langle u_i|$ and $\bar\rho=\sum_jq_j|v_j\rangle\langle v_j|$. Define the finite overlap laws
+$$
+ a_{ij}=p_i|\langle u_i,v_j\rangle|^2,\qquad
+ b_{ij}=q_j|\langle u_i,v_j\rangle|^2,\qquad
+ A=\sum_{ij}\sqrt{a_{ij}b_{ij}}=\operatorname{Tr}\sqrt\rho\sqrt{\bar\rho}.
+ \tag{754.3}
+$$
+Both laws have total mass one. Support inclusion gives $a_{ij}=0$ whenever $b_{ij}=0$. Expanding the two spectral logarithms gives $D(a\Vert b)=d$. Jensen's inequality under $a$, restricted to its positive atoms, gives
+$$
+ \log A=\log\mathbb E_a\exp\!\left(-\tfrac12\log(a/b)\right)\geq-d/2.
+ \tag{754.4}
+$$
+For completeness, the cell geometry gives $K=\sqrt{\bar\rho}\in\operatorname{ran}\mathsf P$ and $K\geq\mathsf P\sqrt\rho\geq0$: in a cell, $(\sum_j\sqrt{w_j/W_g}(\sqrt\rho)_{jj})^2\leq R_g$, followed by operator monotonicity of the square root. Projection orthogonality and Hilbert–Schmidt Cauchy–Schwarz therefore give
+$$
+ 1-V\leq A=\langle\mathsf P\sqrt\rho,K\rangle\leq\sqrt{1-V}.
+ \tag{754.5}
+$$
+Combining $A^2\geq e^{-d}$ with (754.5) proves (754.2). We shall also use the exact overlap Hellinger quantity
+$$
+ H^2=\sum_{ij}(\sqrt{a_{ij}}-\sqrt{b_{ij}})^2=2(1-A),\qquad
+ V\leq H^2\leq2V.
+ \tag{754.6}
+$$
+The lower bound follows from $2(1-\sqrt{1-V})\geq V$, and the upper bound follows from $A\geq1-V$.
+
+Here is a physical attaining family. Write $B(p)=\operatorname{diag}(1-p,p)$ and fix
+$$
+ P=\operatorname{diag}(3/4,1/4),\quad Q=\operatorname{diag}(1/4,3/4),\quad
+ \rho=P\otimes B(p),\quad\sigma=Q\otimes B(w),\quad C=\operatorname{Tr}_E.
+ \tag{754.7}
+$$
+The original retained channel is also $\operatorname{Tr}_E$, and the environmental encoder merges both labels. Direct substitution in the ordinary Petz formula gives $Y=\bar\rho=P\otimes B(w)$, $\Delta_C=0$, and
+$$
+ d=D(B(p)\Vert B(w)),\qquad
+ V=1-\left(\sqrt{pw}+\sqrt{(1-p)(1-w)}\right)^2.
+ \tag{754.8}
+$$
+For $d>0$, take $p=1$ and $w=e^{-d}$. The reference is faithful, the source is supported on it, and (754.8) gives equality in (754.2). For faithful approximation at the same exact $d$, let $p\uparrow1$ and choose the unique $w(p)\in(0,p)$ with $D(B(p)\Vert B(w(p)))=d$. Existence and uniqueness follow from the endpoint values $+\infty,0$ and
+$$
+ \frac{\partial}{\partial w}D(B(p)\Vert B(w))=\frac{w-p}{w(1-w)}<0.
+$$
+These roots satisfy $w(p)\to e^{-d}$. Indeed, a limit at zero forces the entropy to diverge, and a limit at one gives $D(B(p)\Vert B(w))\leq p\log(p/w)\to0$ because $w<p$. Every interior subsequential limit solves $-\log w=d$. Formula (754.8) now proves convergence to the envelope. At $d=0$, choose $p=w=1/2$, giving faithful states and $V=0$. $\square$
+
+## 755. An exact spectral tail criterion for entropy preservation
+
+For the overlap laws (754.3), put $s_{ij}=a_{ij}/b_{ij}$ on $b_{ij}>0$ and $\phi(s)=s\log s-s+1$, with $\phi(0)=1$. For $M>0$ define
+$$
+ T_M=\sum_{b_{ij}>0}b_{ij}\phi(s_{ij})\mathbf1_{\{s_{ij}>e^M\}},\qquad
+ c_M=\max_{0\leq s\leq e^M}\frac{\phi(s)}{(\sqrt s-1)^2}.
+ \tag{755.1}
+$$
+The quotient has its continuous value $2$ at $s=1$, so $c_M<\infty$. Atoms with $b_{ij}=0$ contribute zero throughout.
+
+**Theorem 755.1 (necessary and sufficient spectral tail condition).** For any triangular sequence of actual cell data indexed by $N\to\infty$,
+$$
+ Nd_N\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ \tau_N\longrightarrow0\quad\text{and}\quad
+ \lim_{M\to\infty}\limsup_{N\to\infty}NT_{M,N}=0.
+ \tag{755.2}
+$$
+For every fixed $M>0$, the right side can equivalently be replaced by $\tau_N\to0$ together with $NT_{M,N}\to0$.
+
+**Proof.** Normalization of the two overlap laws gives
+$$
+ d=\sum_{b_{ij}>0}b_{ij}\phi(s_{ij}),\qquad
+ H^2=\sum_{b_{ij}>0}b_{ij}(\sqrt{s_{ij}}-1)^2.
+$$
+Splitting at $e^M$ and using (754.6) gives the finite bounds
+$$
+ T_M\leq d\leq c_MH^2+T_M\leq2c_MV+T_M.
+ \tag{755.3}
+$$
+The matched criterion of Theorem 750.1 follows from its explicit inequalities
+$$
+ 1-(1-V)^{N/4}\leq\tau_N\leq\sqrt{1-(1-V)^{2N}}\leq\sqrt{2NV}.
+ \tag{755.4}
+$$
+Thus $\tau_N\to0$ is equivalent to $NV_N\to0$. If $Nd_N\to0$, (754.2) and $T_M\leq d$ prove every asserted condition. Conversely, matched convergence and (755.3) imply $\limsup_NNd_N\leq\limsup_NNT_{M,N}$ for each fixed $M$. Letting $M\to\infty$ proves (755.2). The same inequality proves sufficiency of the fixed-threshold formulation. Its necessity again follows from $T_M\leq d$. $\square$
+
+These spectral ratios compare the source with its actual decoded source. The overlap laws are auxiliary finite probability laws determined by the two spectral resolutions. The identities above include coherent sources and singular supports. Section 756 supplies faithful examples in which every fixed positive spectral tail carries the entire limiting entropy charge.
+
+## 756. The full triangular region and the actual three-label deficiency
+
+**Theorem 756.1 (attainable region and collective limits).** The set of finite limits of $(Nd_N,NV_N)$ for actual cell families is exactly
+$$
+ \mathcal A=\{(\lambda,z):0\leq\lambda<\infty,\ 0\leq z\leq\lambda\}.
+ \tag{756.1}
+$$
+Every point is attained within the faithful two-qubit family (754.7), with its fixed $P,Q$ and three distinct physical labels $\rho_N,\sigma_N,Y_N$. For this family define
+$$
+ \delta_N=\inf_{\mathcal K\ {\rm CPTP}}\max_{X\in\{\rho_N,\sigma_N,Y_N\}}
+ \tfrac12\|\mathcal K((CX)^{\otimes N})-X^{\otimes N}\|_1.
+ \tag{756.2}
+$$
+Then, for all $p_N,w_N\in(0,1)$,
+$$
+ \tau_N=\operatorname{TV}(\operatorname{Bin}(N,p_N),\operatorname{Bin}(N,w_N)),\qquad
+ \tfrac12\tau_N\leq\delta_N\leq\tfrac12\tau_N+e^{-N/8}.
+ \tag{756.3}
+$$
+
+**Proof of the region and its realizations.** Necessity follows from $0\leq NV\leq Nd$ in (754.2). In (754.7), the retained tensor factors of $\rho_N$ and $Y_N$ coincide. Their environmental laws conditional on their success counts are both uniform, proving the equality in (756.3).
+
+Suppose first that $\lambda>0$, $0<z<\lambda$, and $z/\lambda\ne1/2$. The continuous function
+$$
+ R(x)=\frac{(\sqrt x-1)^2}{x\log x-x+1},\qquad
+ R(0+)=1,\quad R(1)=1/2,\quad R(+\infty)=0
+ \tag{756.4}
+$$
+provides $x\in(0,\infty)\setminus\{1\}$ with $R(x)=z/\lambda$, by the intermediate value theorem on $(0,1)$ or $(1,\infty)$. Set $b=\lambda/\phi(x)$, $a=xb$, $p_N=a/N$, and $w_N=b/N$ for sufficiently large $N$. Taylor expansion of the complementary probabilities gives
+$$
+ Nd_N\longrightarrow a\log(a/b)+b-a=\lambda,\qquad
+ NV_N\longrightarrow(\sqrt a-\sqrt b)^2=z.
+ \tag{756.5}
+$$
+Each binomial law converges in total variation to its Poisson law. To see this directly, its mass at each fixed integer $k$ converges to $e^{-a}a^k/k!$ or $e^{-b}b^k/k!$, and Markov's inequality bounds the tail above $K$ by $a/(K+1)$ or $b/(K+1)$ uniformly in $N$. Finite truncation followed by $K\to\infty$ proves the claim. Consequently,
+$$
+ \tau_N\longrightarrow\operatorname{TV}(\operatorname{Poi}(a),\operatorname{Poi}(b)),\qquad
+ \delta_N\longrightarrow\tfrac12\operatorname{TV}(\operatorname{Poi}(a),\operatorname{Poi}(b)).
+ \tag{756.6}
+$$
+For the upper edge $z=\lambda>0$, take $p_N=N^{-2}$ and $w_N=\lambda/N$. Formula (754.8) gives $(Nd_N,NV_N)\to(\lambda,\lambda)$. The source count converges in total variation to a point mass at zero, and the other count converges to $\operatorname{Poi}(\lambda)$. Thus $\tau_N\to1-e^{-\lambda}$ and $\delta_N\to(1-e^{-\lambda})/2$.
+
+For the lower edge $z=0<\lambda$, take $p_N=N^{-2}$ and $w_N=N^{-2}e^{-\lambda N}$. The rare entropy term is exactly $p_N\log(p_N/w_N)=\lambda/N$, and the complementary term is $O(N^{-2})$. Also $V_N\leq(\sqrt{p_N}-\sqrt{w_N})^2+(\sqrt{1-p_N}-\sqrt{1-w_N})^2=O(N^{-2})$. Hence $(Nd_N,NV_N)\to(\lambda,0)$. A union bound gives $\tau_N\leq N(p_N+w_N)\to0$, so $\delta_N\to0$. For every fixed $M>0$, the rare ratio is eventually above $e^M$ and the complementary ratio is below one. Therefore
+$$
+ T_{M,N}=p_N\lambda N-p_N+w_N,\qquad NT_{M,N}\longrightarrow\lambda.
+ \tag{756.7}
+$$
+At $(\lambda,z)=(0,0)$, choose $p_N=N^{-2}$ and $w_N=2N^{-2}$. Direct expansion gives $Nd_N,NV_N\to0$, and the same union bound gives $\tau_N,\delta_N\to0$.
+
+For the remaining line $z=\lambda/2$ with $\lambda>0$, take $w_N=1/2$ and $p_N=1/2+s_N$, where $s_N=\sqrt{\lambda/(2N)}$. Then
+$$
+ d_N=2s_N^2+O(s_N^4),\qquad
+ V_N=\frac{1-\sqrt{1-4s_N^2}}2=s_N^2+O(s_N^4).
+ \tag{756.8}
+$$
+The count likelihood ratio increases strictly with the count $k$ and equals one at the real threshold $k=Nc(s_N)$, where
+$$
+ c(s)=\frac{-\log(1-2s)}{\log(1+2s)-\log(1-2s)}=\frac12+\frac s2+O(s^2).
+$$
+Choose the next integer threshold. Its standardized positions under the fair and biased laws tend respectively to $\sqrt{\lambda/2}$ and $-\sqrt{\lambda/2}$. The binomial central limit theorem for parameters tending to $1/2$ applies because the variances grow linearly and the centered summands are bounded. Subtracting the two upper-tail probabilities gives, with $\Phi$ the standard normal distribution function,
+$$
+ \tau_N\longrightarrow2\Phi(\sqrt{\lambda/2})-1,\qquad
+ \delta_N\longrightarrow\Phi(\sqrt{\lambda/2})-\tfrac12.
+ \tag{756.9}
+$$
+Every construction has $0<p_N,w_N<1$ and $p_N\ne w_N$ eventually. Choose any distinct interior probabilities for the finitely many earlier indices. All states remain faithful, the retained marginals remain exactly $P,Q$, and the ordinary benchmark remains the actual $Y_N$ in (754.8).
+
+**Proof of the common reverse bounds and their attainment.** Since $C\rho_N=CY_N=P$, every common reverse channel has the same output on the source and benchmark inputs. The triangle inequality gives $\delta_N\geq\tau_N/2$ for arbitrary quantum outputs.
+
+An attaining asymptotic channel measures the retained string in its diagonal basis and preserves that string. Count its zeros. If the count exceeds $N/2$, attach the full environmental string with law $(B(p_N)^{\otimes N}+B(w_N)^{\otimes N})/2$. Implement this mixture by one fair coin selecting one of the two whole product laws. For the other retained strings, attach $B(w_N)^{\otimes N}$. This measurement and preparation rule defines one CPTP channel for all three labels.
+
+Under $P^{\otimes N}$ the zero frequency has mean $3/4$, and under $Q^{\otimes N}$ it has mean $1/4$. Hoeffding's inequality bounds each classification error by $\varepsilon_N=e^{-N/8}$. Using the midpoint branch everywhere on the $P$ input would give exactly $(\rho_N^{\otimes N}+Y_N^{\otimes N})/2$, whose distance to each endpoint is $\tau_N/2$. Switching branches on a set of probability at most $\varepsilon_N$ increases either distance by at most $\varepsilon_N$. On the $Q$ input the environmental preparation agrees with the reference outside a set of probability at most $\varepsilon_N$. This proves (756.3), establishes all the deficiency limits above, and exhibits their common physical decoder. $\square$
+
+The source conventions used here are §§742, 744–745 and 750–753 of Theory pin `29834186d9cae32dceaccd6dd56838b573cfa09d`. The checked main pin is `ed8db186920094d80f326bff59b0096234650e7d`, with mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. These proofs concern the actual removed forward Umegaki loss, the specified matched cell decoder, and the physical three-label experiments defined above.
+
+## 追加锚（本行以下为增补区）

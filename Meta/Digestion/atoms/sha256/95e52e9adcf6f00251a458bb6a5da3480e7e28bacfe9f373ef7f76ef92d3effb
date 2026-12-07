@@ -1,0 +1,11 @@
+## 754. The sharp entropy envelope for actual cell decoding
+
+Use the structured reference and actual cell channels $C,D$ of §§744–751. Write $\bar\rho=DC\rho$, let $\mathsf P$ be the root projection of (750.1), and put
+$$
+ d=\Delta-\Delta_C=D(\rho\Vert\bar\rho),\qquad
+ V=\|(I-\mathsf P)\sqrt\rho\|_2^2,\qquad
+ \tau_N=\tfrac12\|\rho^{\otimes N}-\bar\rho^{\otimes N}\|_1.
+ \tag{754.1}
+$$
+All logarithms are natural. The identity for $d$ includes the coherence charge in (745.4). Indeed, finite pinching gives $\operatorname{supp}\rho\subseteq\operatorname{supp}(\bigoplus_jX_j)$, and $X_j\leq R_{g(j)}$ gives $\operatorname{supp}\rho\subseteq\operatorname{supp}\bar\rho$. Taking the expectation of $\log\bar\rho-\log\sigma$ cell by cell gives $D(C\rho\Vert C\sigma)$, proving (754.1) after cancellation of the retained entropy term.
+
