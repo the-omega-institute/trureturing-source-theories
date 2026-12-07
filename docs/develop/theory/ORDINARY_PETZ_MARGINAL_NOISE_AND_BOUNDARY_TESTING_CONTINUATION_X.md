@@ -1593,3 +1593,137 @@ physical conditional testing theorem.
 [Theory #651](https://github.com/the-omega-institute/trureturing-source-theories/pull/651)
 
 ## 追加锚（本行以下为增补区）
+
+## 783. A geometric bound with a polarized ancillary null
+
+Let $q,s>0$ with $q^2+s^2<1$, and put
+$$
+Q_\pm=(I+qZ\pm sX)/2,\qquad \tau_m=(I-mZ)/2,\qquad 0<m<1.
+$$
+Write $\ell=\sqrt{q^2+s^2}$, $d=(1-\ell^2)/4$ and
+$$
+h(q,s)=q\,\frac{\operatorname{atanh}\ell}{\ell}
+              -\operatorname{atanh}q.
+$$
+The nulls and alternatives on two retained qubits are
+$P_\pm\otimes\tau_m$ and $Q_0\otimes Q_\pm$, respectively,
+where $P_\pm,Q_0$ are the faithful qubit family of §773.
+They have two noncommuting nulls and two noncommuting alternatives.
+
+**Theorem 783.1 (Strict deletion gap at fixed spectrum and angle).**
+At each fixed $0<\epsilon<1$, deleting either alternative
+increases the asymptotic exponent per copy by at least
+$m h(q,s)>0$ in the following sense. The liminf of the difference
+between the deleted and joint exponents, divided by $N$,
+is at least $m h(q,s)$. This holds for the retained experiment
+and for the actual ordinary Petz label erasure of §780 with both
+nulls appending $B(p_N)$ and both alternatives appending $B(w_N)$.
+
+**Proof.** The positive geometric mean is
+$$
+G=Q_+\mathbin{\#}Q_-=
+\sqrt{\frac{1-q^2-s^2}{1-q^2}}\,(I+qZ)/2 .
+$$
+This matrix satisfies $GQ_+^{-1}G=Q_-$, which determines the
+unique positive solution by conjugating with $Q_+^{-1/2}$.
+For positive $A,B$ write $C=A^{-1/2}BA^{-1/2}$.
+The inequality $(I+C)/2\ge C^{1/2}$ proves
+$(A+B)/2\ge A\mathbin{\#}B$. The square-root formula factors
+over tensor powers. Hence for every collective effect the
+maximum of its two alternative costs is bounded below by its
+cost against $(Q_0\otimes G)^{\otimes N}$.
+
+The two relevant logarithms are
+$$
+\log G=\tfrac12\log d\,I+\operatorname{atanh}(q)Z,\qquad
+\log Q_\pm=\tfrac12\log d\,I+
+  \frac{\operatorname{atanh}\ell}{\ell}(qZ\pm sX).
+$$
+Since $\operatorname{Tr}(\tau_m Z)=-m$ and
+$\operatorname{Tr}(\tau_m X)=0$, replacing $Q_\pm$ by $G$
+decreases the entropy from either null by $m h(q,s)$.
+The increase of $\operatorname{atanh}(x)/x$ on $(0,1)$ gives
+strict positivity. The geometric alternative is subnormalized
+by one scalar per copy, so its binary fixed-error formula is
+the formula for its normalized density with a rate shift.
+Using one null constraint gives the resulting joint upper bound
+on the exponent. After deleting either alternative, the two
+remaining binary comparisons have the same relative entropy
+and variance under conjugation by $Z$ on the first qubit.
+The finite-null union in §773 supplies the matching common test
+at their binary rate. The shared ordinary Petz reverse returns
+both alternatives exactly and has $N$-copy null error at most
+$1/N$. The finite sandwich of §774 transfers both bounds to
+the full experiment. $\square$
+[Geometric-mean testing comparison in Mosonyi, Szilágyi and Weiner](https://arxiv.org/abs/2011.04645v2)
+
+## 784. A nonzero deletion loss at a vanishing rotation
+
+Fix $0<\ell_0<1$ and $\kappa>0$. In §783 use
+$$
+q_N=\ell_0\cos\theta_N,\qquad s_N=\ell_0\sin\theta_N,\qquad
+\theta_N=\kappa N^{-1/4},
+$$
+starting at sufficiently large $N$. The two alternatives keep
+the fixed eigenvalues $(1\pm\ell_0)/2$.
+
+**Theorem 784.1 (Polarized rotation obstruction).** At every
+fixed $0<\epsilon<1$, the liminf of the difference between
+the deleted and joint exponents divided by $\sqrt N$ is at least
+$$
+m\kappa^2\,\frac{\ell_0/(1-\ell_0^2)-\operatorname{atanh}\ell_0}{2}>0 .
+\tag{784.1}
+$$
+The assertion includes the actual recovered and unrecovered
+physical experiments of §783.
+
+**Proof.** The geometric cost comparison in §783 holds at
+each $N$. Expanding its exact entropy difference gives
+$$
+h(q_N,s_N)
+=\frac{\ell_0/(1-\ell_0^2)-\operatorname{atanh}\ell_0}{2}
+             \,\theta_N^2+O(\theta_N^4).
+$$
+The scalar on the right is positive by strict increase of the
+integrand in $\operatorname{atanh}\ell_0
+=\int_0^{\ell_0}(1-x^2)^{-1}dx$. The normalized geometric
+alternative and each deleted alternative tend to the same
+faithful diagonal ancilla, with the first-qubit reference fixed.
+Their binary relative variances tend to the common positive
+limit
+$$
+V_0=v_q+(1-m^2)(\operatorname{atanh}m+
+                            \operatorname{atanh}\ell_0)^2.
+$$
+This follows by taking the variance of the diagonal log difference
+in the limiting $\tau_m$ and adding the core variance of §773.
+
+For the two moving binary pairs Li's finite Berry--Esseen
+bounds have a uniform constant. The positive eigenvalues of
+the fixed source and both normalized alternative families
+stay bounded below. Thus the positive-source overlap
+log ratios, and their third absolute centered moments, are
+uniformly bounded. The product variance is at least $v_q>0$.
+Li's Theorem 5 consequently gives a uniform $O(\log N)$
+remainder at error levels in a compact subset of $(0,1)$.
+[Li, Theorem 5](https://arxiv.org/html/1208.1400v3#Thmtheorem5)
+
+After passing from the geometric binary pair to the joint
+upper bound and applying the two-null union to the deletion
+lower bound, the terms of order $\sqrt N$ from the variances
+agree in the limit. Their entropy difference is
+$N m h(q_N,s_N)$. Divide by $\sqrt N$ to obtain (784.1).
+The $1/N$ error shift in the physical common-reversal sandwich
+is within the same compact error interval, so the physical
+comparison gives the identical limit bound. $\square$
+
+The tracial ancillary null of §782 gives coincidence for this
+same vanishing angle. The polarized result above is an upper
+obstruction on the joint exponent with a matching deleted
+binary expansion. The exact joint coefficient remains open.
+The independent Codex CLI proof supplied the faithful family,
+the finite geometric-mean calculation and symbolic replay.
+These statements are ordinary mathematical proofs.
+[Theory #652](https://github.com/the-omega-institute/trureturing-source-theories/pull/652)
+
+## 追加锚（本行以下为增补区）

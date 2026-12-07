@@ -1,0 +1,16 @@
+## 783. A geometric bound with a polarized ancillary null
+
+Let $q,s>0$ with $q^2+s^2<1$, and put
+$$
+Q_\pm=(I+qZ\pm sX)/2,\qquad \tau_m=(I-mZ)/2,\qquad 0<m<1.
+$$
+Write $\ell=\sqrt{q^2+s^2}$, $d=(1-\ell^2)/4$ and
+$$
+h(q,s)=q\,\frac{\operatorname{atanh}\ell}{\ell}
+              -\operatorname{atanh}q.
+$$
+The nulls and alternatives on two retained qubits are
+$P_\pm\otimes\tau_m$ and $Q_0\otimes Q_\pm$, respectively,
+where $P_\pm,Q_0$ are the faithful qubit family of §773.
+They have two noncommuting nulls and two noncommuting alternatives.
+
