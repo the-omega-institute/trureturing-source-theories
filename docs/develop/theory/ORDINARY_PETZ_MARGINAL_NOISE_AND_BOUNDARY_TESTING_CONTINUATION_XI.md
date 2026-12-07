@@ -1491,3 +1491,76 @@ The spectral-window criterion now gives $e_c=e+o(t)$. If the discarded environme
 For instance, a window of $n$ equal eigenvalues $(1-1/\log n)/n$ and one higher eigenvalue $1/\log n$ satisfies both the mass and rank conditions while its condition number tends to infinity. This application places no rate restriction on the growth of $n$ relative to the entropy loss.
 
 ## 追加锚（本行以下为增补区）
+
+## 847. An environment-independent tangent bound at small retained population
+
+Use the qubit setting of §837. Put $a=\lambda_{\min}(P)$, $b=1-a$, $D=\log(b/a)$ and $\gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1)$.
+
+**Lemma 847.1 (One-entry surcharge on the resonant band).** Suppose $D\ge40$. In the notation of §§838 and 845, order the environment weights as $x\ge y$, and set
+$$
+\delta_a=\frac{4a}{b(D-8)-12}.
+$$
+For every $x,y>0$ in this order one has $S\le C+x\delta_a\,\operatorname{diag}(1,0)$. For $\lambda=|\log(x/y)|$ outside $[D-8,D+6]$, one can use $S\le C$.
+
+*Proof.* The off-band claim follows from §845. By homogeneity take $x=1$ on the remaining band. Then $\lambda\ge32$, $b>99/100$, $y=\exp(-\lambda)$ and $a\le \exp(6)y<405y$. Also $\lambda\sqrt y\le32\exp(-16)<1/250000$ by monotonicity for $\lambda\ge32$. Thus
+$$
+m_1\le(a+by)/2\le203 y\le\frac{\sqrt y}{100\lambda},
+\qquad
+lA_1\le\frac{a+\sqrt y}{\lambda}\le\frac{101\sqrt y}{100\lambda}.
+$$
+Both quantities are nonnegative, so $|v_1|\le101\sqrt y/(100\lambda)$. The formula for $m_2$ gives $\lambda m_2\le\lambda/(D+\lambda)\le46/86<54/100$. Since $\lambda l=1-y$, it follows that $\lambda d>1/3$.
+
+The identity $v_1+v_2=-d$ gives
+$$
+S_{12}=-v_1-v_1^2/d,\qquad
+S_{22}=l+m_1-2lA_1+v_1^2/d\le2/\lambda .
+$$
+For the last estimate use $m_1\le\sqrt y/(100\lambda)$ and $v_1^2/d\le3(101/100)^2y/\lambda$ with $y\le\exp(-32)$. In particular $C_{22}-S_{22}\ge b/2-2/\lambda>1/3$. Also $|v_1|/d<1/100$ and $|S_{12}|\le103\sqrt y/(100\lambda)$. The two terms that reduce the first diagonal in the Schur complement satisfy
+$$
+\frac{v_1^2}{d}+\frac{|S_{12}|^2}{C_{22}-S_{22}}
+\le\frac{y}{\lambda}\left[3(101/100)^2+\frac{3(103/100)^2}{32}\right]
+<\frac{4y}{\lambda}.
+$$
+
+Apply $z(\cosh z+2)\ge3\sinh z$ from §845 to the arithmetic and logarithmic means of $a,by$. This gives $C_{11}-m_1\ge(\sqrt a-\sqrt{by})^2/3$. Put $u=4/\lambda$. Since $b-3u>0$, completing the square gives
+$$
+uy-\frac{(\sqrt a-\sqrt{by})^2}{3}
+\le\frac{au}{b-3u}\le\delta_a .
+$$
+This pays for the Schur complement of the remaining diagonal. Restoring the factor $x$ proves the assertion. $\square$
+
+**Theorem 847.2 (Tangent bound for arbitrary faithful environment spectra).** Let $D\ge40$ and assume the separated angle and distinct positive eigenvalues of §837. The supremum of the positive-loss limiting ordinary Petz score over the physical tangents of Theorem 837.1 satisfies
+$$
+2+4\gamma
+\ \le\
+\sup\lim_{q,t\downarrow0}\frac{\|A-\mathcal R_B(P)\|_1^2}{\Delta}
+\ \le\
+2+4\gamma+4\delta_a
+\ <\ 6-3a.
+$$
+The environment may have any finite dimension and any faithful spectrum. The gap between the two bounds is $O(a/D)$ uniformly in the retained angle. The bounds refer to the tangent coefficients at fixed retained and environment data.
+
+*Proof.* In the source and contrast part of the dual in Theorem 837.2, the arithmetic weights for all retained entries contribute at most $\operatorname{Tr}((P\otimes\tau)W^2)/2\le1/2$. Real phases for $Q_1$ give the matrix $S$ of the lemma for each pair. The two opposite orientations of a pair with $x_m>x_n$ have their retained off-diagonal entries exchanged and conjugated by Hermiticity. Thus the factor of $1/2$ cancels for the surcharge on that pair. Equal environment weights require no surcharge by Lemma 845.1. The total surcharge is bounded by
+$$
+\delta_a\sum_{m,n:\,x_m>x_n}x_m|W_{01}^{mn}|^2
+\le\delta_a\sum_m x_m=\delta_a ,
+$$
+since each row of $W_{01}$ has squared norm at most one. The same contraction gives coherent cost at most $\gamma\le b$ as in §839. Now apply Theorem 837.2 and use $b(D-8)-12>16$ to bound $\delta_a<a/4$. The lower bound is the physical tangent on a binary tracial environment in Theorem 839.1. $\square$
+
+## 848. Repeated testing on the attaining Petz tangent
+
+**Proposition 848.1 (Power on the $N\Delta$ scale).** Use the attaining physical tangent of Theorem 839.1 with a binary tracial environment. Let the two hypotheses on each copy be $\mathcal R_B(P)$ under the null and $A$ under the alternative. For any sequence $q,t\downarrow0$, $N\to\infty$ with $N\Delta\to s\in(0,\infty)$, the product of the single-copy binary projection measurement in the proof of Theorem 839.1 has limiting optimal power at size $\alpha\in(0,1)$ equal to
+$$
+\Phi\bigl(\Phi^{-1}(\alpha)+\sqrt{s(2+4\gamma)}\bigr),
+$$
+where $\Phi$ is the standard Gaussian distribution function. With equal priors the limiting success probability attained by these measurements is $\Phi(\sqrt{s(2+4\gamma)}/2)$.
+
+*Proof.* Let $W=R\otimes J$ be the attaining Hermitian unitary from Theorem 839.1 and use the measurement with effects $(I\pm W)/2$. The common baseline $P\otimes I_2/2$ gives probability $1/2$ for the positive outcome since $\operatorname{Tr}J=0$. Let $p_0,p_1$ be its probabilities under the null and alternative. The sign of $W$ is chosen so that $p_1>p_0$ for small positive $t$. The attaining property and Theorem 837.1 give $p_0,p_1\to1/2$ and
+$$
+p_1-p_0=\tfrac12\sqrt{\Delta(2+4\gamma)}+o(\sqrt\Delta).
+$$
+For $N$ copies the likelihood ratio is increasing in the count of positive outcomes. The Neyman–Pearson rule therefore thresholds this count and randomizes at a tie if needed. Under either hypothesis it is binomial with variance asymptotic to $N/4$. The binomial central limit theorem with probabilities tending to $1/2$ gives the limiting normal tails after centering at $Np_0$ and rescaling by $\sqrt N/2$. The centered mean under the alternative tends to $\sqrt{s(2+4\gamma)}$. Continuity and strict increase of the null limit distribution give convergence of the standardized size-$\alpha$ threshold to $\Phi^{-1}(1-\alpha)$ and vanishing tie probability. This proves the power formula. For equal priors the maximum difference of the two normal tails is attained at the midpoint of their means. The centered binomial distribution functions converge uniformly to those continuous limits, so maximizing the finite-$N$ tail difference has that same limit. The resulting success probability is $\Phi(\sqrt{s(2+4\gamma)}/2)$. $\square$
+
+The tangent comparison and testing transfer are derived from the physical constructions in §§837–839 and the logarithmic-mean estimates in §845.
+
+## 追加锚（本行以下为增补区）

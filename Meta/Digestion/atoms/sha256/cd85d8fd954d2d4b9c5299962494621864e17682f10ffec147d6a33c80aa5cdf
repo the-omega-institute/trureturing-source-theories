@@ -1,0 +1,33 @@
+**Lemma 847.1 (One-entry surcharge on the resonant band).** Suppose $D\ge40$. In the notation of §§838 and 845, order the environment weights as $x\ge y$, and set
+$$
+\delta_a=\frac{4a}{b(D-8)-12}.
+$$
+For every $x,y>0$ in this order one has $S\le C+x\delta_a\,\operatorname{diag}(1,0)$. For $\lambda=|\log(x/y)|$ outside $[D-8,D+6]$, one can use $S\le C$.
+
+*Proof.* The off-band claim follows from §845. By homogeneity take $x=1$ on the remaining band. Then $\lambda\ge32$, $b>99/100$, $y=\exp(-\lambda)$ and $a\le \exp(6)y<405y$. Also $\lambda\sqrt y\le32\exp(-16)<1/250000$ by monotonicity for $\lambda\ge32$. Thus
+$$
+m_1\le(a+by)/2\le203 y\le\frac{\sqrt y}{100\lambda},
+\qquad
+lA_1\le\frac{a+\sqrt y}{\lambda}\le\frac{101\sqrt y}{100\lambda}.
+$$
+Both quantities are nonnegative, so $|v_1|\le101\sqrt y/(100\lambda)$. The formula for $m_2$ gives $\lambda m_2\le\lambda/(D+\lambda)\le46/86<54/100$. Since $\lambda l=1-y$, it follows that $\lambda d>1/3$.
+
+The identity $v_1+v_2=-d$ gives
+$$
+S_{12}=-v_1-v_1^2/d,\qquad
+S_{22}=l+m_1-2lA_1+v_1^2/d\le2/\lambda .
+$$
+For the last estimate use $m_1\le\sqrt y/(100\lambda)$ and $v_1^2/d\le3(101/100)^2y/\lambda$ with $y\le\exp(-32)$. In particular $C_{22}-S_{22}\ge b/2-2/\lambda>1/3$. Also $|v_1|/d<1/100$ and $|S_{12}|\le103\sqrt y/(100\lambda)$. The two terms that reduce the first diagonal in the Schur complement satisfy
+$$
+\frac{v_1^2}{d}+\frac{|S_{12}|^2}{C_{22}-S_{22}}
+\le\frac{y}{\lambda}\left[3(101/100)^2+\frac{3(103/100)^2}{32}\right]
+<\frac{4y}{\lambda}.
+$$
+
+Apply $z(\cosh z+2)\ge3\sinh z$ from §845 to the arithmetic and logarithmic means of $a,by$. This gives $C_{11}-m_1\ge(\sqrt a-\sqrt{by})^2/3$. Put $u=4/\lambda$. Since $b-3u>0$, completing the square gives
+$$
+uy-\frac{(\sqrt a-\sqrt{by})^2}{3}
+\le\frac{au}{b-3u}\le\delta_a .
+$$
+This pays for the Schur complement of the remaining diagonal. Restoring the factor $x$ proves the assertion. $\square$
+
