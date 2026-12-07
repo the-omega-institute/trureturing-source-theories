@@ -3561,3 +3561,62 @@ $$
 by the source estimate in Theorem 881.1. The pinched source root differs from the product root $\sqrt P V_0$ by $O(ta)$ on the main block and agrees on the tail. The normalized reference estimate in Theorem 881.1 gives $\|V-V_0\|_2=O(\sqrt{\mathscr E})$. Combining the three terms and using $\mathscr E\le C\Delta$ bounds $\|F_A-\sqrt P V\|_2^2$ by $C\Delta$. The constants are uniform over the compact chart data in Corollary 879.2. Use $F_A$ as the physical purification factor in that corollary, with the same label-independent product Petz channel. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 882. Poisson insufficiency near the interior product state
+
+**Theorem 882.1 (A physical measurement separates the interior from the boundary count).** In the scalar family of Theorem 880.1 let $d\to0$ and $Nd\to\infty$, and fix $b>0$. Take the two faithful labels $w_\pm=1\pm b/\sqrt{Nd}$. Write $m=\langle u,P^{-1}u\rangle$ and $\kappa=2m/\|P^{-1}u\|^2$. The reverse deficiency from $\operatorname{Pois}(Np(w_\pm))$ to $A(w_\pm)^{\otimes N}$ obeys
+$$
+\liminf \delta_{\mathrm{rev}}\ge \Phi(2b/\sqrt m)-\Phi(b\sqrt\kappa)>0 ,
+$$
+where $\Phi$ is the standard normal distribution function and the trace-distance convention is half the trace norm. The same lower bound holds with $\operatorname{Bin}(N,p(w_\pm))$ in place of the Poisson counts. Thus a common reverse channel for the count used at the boundary cannot be uniform across a physical interval containing these interior labels.
+
+*Proof.* At $w=1$ the state is the faithful product background $A_1=cP\oplus dP$. Its derivative $G$ has zero diagonal environment blocks and upper cross block $-x_*P|v\rangle\langle u|$. Let $L_d$ be the Hermitian symmetric logarithmic derivative at $A_1$, defined by $A_1 L_d+L_d A_1=2G$. It is off diagonal between the environment windows. In the retained eigenbasis of $P$ write its eigenvalues as $p_i$. The quantum Fisher information $\mathcal I_d=\operatorname{Tr}(A_1 L_d^2)$ satisfies
+$$
+\frac{\mathcal I_d}{d}
+=\frac{4x_*^2}{d}
+ \sum_{i,j}\frac{p_i^2|\langle i,v\rangle|^2|\langle j,u\rangle|^2}{cp_i+dp_j}
+\longrightarrow \frac4m .
+$$
+Here the limit uses $x_*^2=cd/(\pi m)$ and $\pi=\langle v,Pv\rangle$. The same Sylvester entry denominators show that $\|L_d/\sqrt d\|_\infty$ is uniformly bounded. Measure the observable $L_d/\sqrt d$ on every physical copy and declare the positive label when the sum of the outcomes is positive. Its mean under $w=1+\theta/\sqrt{Nd}$ is exactly $\theta\mathcal I_d/(d\sqrt N)$. Indeed the mean at $A_1$ is zero, the family is affine in $w$, and $\operatorname{Tr}GL_d=\mathcal I_d$. Its variance is $\mathcal I_d/d-O(1/N)$ since $L_d^2$ is environment block diagonal and hence orthogonal to $G$ in trace. Bounded outcomes and the positive limiting variance give the triangular-array central limit theorem, so this physical decision has equal-prior success tending to $\Phi(2b/\sqrt m)$.
+
+The fixed boundary effect has probability $p(w)=\kappa_d d w$ with $\kappa_d=2m/Z_*\to\kappa$ by the kernel formula of §876. For the Poisson pair the central mean $N\kappa_d d$ tends to infinity and the standardized mean shifts tend to $\pm b\sqrt\kappa$. The jitter-and-round argument in the proof of Corollary 878.3 gives total variation convergence of the standardized jittered counts to the two normal shifts and recovers the counts by rounding. It follows that the equal-prior optimal count success tends to $\Phi(b\sqrt\kappa)$. The same holds for the binomial pair by the total variation bound of Theorem 880.1. Composing any common reverse channel with the physical decision changes each success probability by at most its normalized trace error, yielding the asserted lower bound. Finally $\|P^{-1}u\|^2\ge m^2$ by Cauchy–Schwarz, hence $\kappa\le2/m<4/m$. $\square$
+
+## 追加锚（本行以下为增补区）
+
+## 883. Count insufficiency throughout the faithful interior
+
+**Theorem 883.1 (An interior information gap at every fixed label).** Use the scalar physical family of §880. Let $w_0\in(0,2)$, $d\to0$, $Nd\to\infty$, and $b>0$. For labels $w=w_0\pm b/\sqrt{Nd}$, define
+$$
+z=1-w_0,\qquad G=|u\rangle\langle u|/m,\qquad L=P-z^2G,\qquad
+J(w_0)=4/m+\operatorname{Tr}(L S_L^2),
+$$
+where $LS_L+S_LL=4zG$ defines the Hermitian $S_L$. The reverse deficiency from the fixed boundary count, whether binomial or Poisson, to the physical product experiment has
+$$
+\liminf\delta_{\rm rev}\ge
+\Phi(b\sqrt{J(w_0)})-\Phi(b\sqrt{\kappa/w_0})>0,
+\qquad J(w_0)-\kappa/w_0\ge1/m .
+$$
+Here $m,\kappa$ are as in §882. The estimates for the local comparisons are uniform when the given center $w_0$ ranges over a fixed compact subset of $(0,2)$.
+
+*Proof.* Put $F_d=(x_*/\sqrt d)P|v\rangle\langle u|$ and $F=\lim_{d\to0} F_d$, so $F^*P^{-1}F=G$. The high and low spectral blocks of $A(w_0)$ have a block diagonalizing unitary with upper-right block $-\sqrt d\,z(cP)^{-1}F_d+O(d^{3/2})$ and the opposite adjoint in its lower-left block. The high block of the graph is obtained by solving its Sylvester graph equation with diagonal floors on $cP$ and the size $O(d)$ for the tail block. Equivalently, for the low graph $T$ its equation is $cP T+\sqrt d\, zF_d=T(dP+\sqrt d\,z F_d^*T)$ and the small solution is $T=-\sqrt d\,z(cP)^{-1}F_d+O(d^{3/2})$. Its normalized frame gives the asserted unitary, with diagonal blocks $I+O(d)$. In this basis the high reference block of the physical state is $P+O(d)$ and the low block divided by $d$ converges to $L>0$. The low complement is positive because $P-G\ge0$ and $|z|<1$. Transform the derivative of $A(w)$ at $w_0$ using this fixed frame. Its upper-right block divided by $\sqrt d$ tends to $-F$. Its upper diagonal block is $O(d)$ and its lower diagonal block divided by $d$ tends to $2zG$, by multiplication with the low graph column.
+
+Let $\mathbb L_d$ be the SLD of the physical state at $w_0$, using the Sylvester convention of §882. In the rotated frame its high diagonal is $O(d)$, its upper-right divided by $\sqrt d$ tends to $-2P^{-1}F$, and its low block tends to $S_L$. These follow by continuity of the finite-dimensional Sylvester inverse on the displayed spectral floors, rescaling the low equation by $d$. The information $\mathcal I_d=\operatorname{Tr}A(w_0)\mathbb L_d^2$ obeys $\mathcal I_d/d\to J(w_0)$, with the high contribution of the mixed square equal to $4\operatorname{Tr}(F^*P^{-1}F)=4/m$. The low contribution of the mixed square is $O(d^2)$.
+
+For the boundary effect write $a=P^{-1}u$ and $E_a=|a\rangle\langle a|/\|a\|^2$. Its kernel vector in the original physical environment order is proportional to $(-\sqrt d\,(cP)^{-1}F_da,a)$. Hence in the rotated frame its upper-right projection block divided by $\sqrt d$ tends to $-w_0P^{-1}F E_a$, by the preceding graph change. With $A=A(w_0)$ and $p=p(w_0)$, the binary score observable is
+$$
+K_E=\frac{p'(w_0)}{p(1-p)}(E_*-pI).
+$$
+It is the orthogonal projection of $\mathbb L_d$ onto the real line spanned by $E_*-pI$ for the inner product $\operatorname{Re}\operatorname{Tr}(A H_1H_2)$ on Hermitian observables. Indeed the score has zero mean, its inner product with $E_*$ is $p'(w_0)$ by the SLD identity, and the centered projector has squared norm $p(1-p)$. Consequently the difference between the quantum and binary classical informations equals $\operatorname{Tr}A(\mathbb L_d-K_E)^2$. The classical multiplier tends to $1/w_0$ by $p(w)=\kappa_d dw$. The mixed block of the score difference divided by $\sqrt d$ therefore tends to $-P^{-1}F(2I-E_a)$. In the block diagonal state, the high trace of the square of that mixed block alone contributes at least
+$$
+\liminf \frac{\operatorname{Tr}A(\mathbb L_d-K_E)^2}{d}
+\ge\|P^{-1/2}F(2I-E_a)\|_2^2\ge\operatorname{Tr}G=1/m .
+$$
+The last inequality uses $(2I-E_a)^2\ge I$. The binary information divided by $d$ tends to $\kappa/w_0$. More precisely, the high contribution of the mixed residual is $\operatorname{Tr}(G(2I-E_a)^2)=4/m-3\kappa/2$ since $\operatorname{Tr}(GE_a)=m/\|a\|^2$. The high diagonal of the residual is $O(d)$, and its low diagonal tends to $S_L-E_a/w_0$. Thus the same calculation gives the identity
+$$
+J(w_0)-\kappa/w_0
+=4/m-3\kappa/2+\operatorname{Tr}\bigl(L(S_L-E_a/w_0)^2\bigr).
+$$
+
+Measure $\mathbb L_d$ on each copy, with the center $w_0$ given. Its mean under $w_0+\theta/\sqrt{Nd}$ is exactly $\theta\mathcal I_d/\sqrt{Nd}$ by affinity. Its variance is $\mathcal I_d+o(d)$. In fact the square of the score has mixed blocks $O(\sqrt d)$ and bounded diagonal blocks, so its trace pairing with the derivative of $A$ in the rotated basis is $O(d)$. The squared mean is $O(d/N)$. The outcomes are bounded uniformly because the SLD has uniformly bounded norm. Their centered third moment is $O(d)$ by boundedness and the variance bound. Thus the Berry–Esseen error for the sum is $O(1/\sqrt{Nd})$. The sign of the sum gives equal-prior binary success tending to $\Phi(b\sqrt{J(w_0)})$. The binomial and Poisson success tends to $\Phi(b\sqrt{\kappa/w_0})$ by the same jitter-and-round argument as §882, using center intensity $N\kappa_d d w_0$. The normalized trace error of any common reverse channel bounds the difference of these two successes. Each floor and coefficient estimate above is uniform on compact sets of centers, proving the assertion. $\square$
+
+## 追加锚（本行以下为增补区）
