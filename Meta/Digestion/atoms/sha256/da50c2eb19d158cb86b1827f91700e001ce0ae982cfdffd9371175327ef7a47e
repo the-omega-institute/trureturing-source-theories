@@ -1,0 +1,10 @@
+## 784. A nonzero deletion loss at a vanishing rotation
+
+Fix $0<\ell_0<1$ and $\kappa>0$. In §783 use
+$$
+q_N=\ell_0\cos\theta_N,\qquad s_N=\ell_0\sin\theta_N,\qquad
+\theta_N=\kappa N^{-1/4},
+$$
+starting at sufficiently large $N$. The two alternatives keep
+the fixed eigenvalues $(1\pm\ell_0)/2$.
+

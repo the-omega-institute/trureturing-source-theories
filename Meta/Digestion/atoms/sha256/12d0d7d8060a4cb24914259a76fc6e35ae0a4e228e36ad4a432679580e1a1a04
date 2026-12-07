@@ -1,0 +1,47 @@
+**Theorem 783.1 (Strict deletion gap at fixed spectrum and angle).**
+At each fixed $0<\epsilon<1$, deleting either alternative
+increases the asymptotic exponent per copy by at least
+$m h(q,s)>0$ in the following sense. The liminf of the difference
+between the deleted and joint exponents, divided by $N$,
+is at least $m h(q,s)$. This holds for the retained experiment
+and for the actual ordinary Petz label erasure of §780 with both
+nulls appending $B(p_N)$ and both alternatives appending $B(w_N)$.
+
+**Proof.** The positive geometric mean is
+$$
+G=Q_+\mathbin{\#}Q_-=
+\sqrt{\frac{1-q^2-s^2}{1-q^2}}\,(I+qZ)/2 .
+$$
+This matrix satisfies $GQ_+^{-1}G=Q_-$, which determines the
+unique positive solution by conjugating with $Q_+^{-1/2}$.
+For positive $A,B$ write $C=A^{-1/2}BA^{-1/2}$.
+The inequality $(I+C)/2\ge C^{1/2}$ proves
+$(A+B)/2\ge A\mathbin{\#}B$. The square-root formula factors
+over tensor powers. Hence for every collective effect the
+maximum of its two alternative costs is bounded below by its
+cost against $(Q_0\otimes G)^{\otimes N}$.
+
+The two relevant logarithms are
+$$
+\log G=\tfrac12\log d\,I+\operatorname{atanh}(q)Z,\qquad
+\log Q_\pm=\tfrac12\log d\,I+
+  \frac{\operatorname{atanh}\ell}{\ell}(qZ\pm sX).
+$$
+Since $\operatorname{Tr}(\tau_m Z)=-m$ and
+$\operatorname{Tr}(\tau_m X)=0$, replacing $Q_\pm$ by $G$
+decreases the entropy from either null by $m h(q,s)$.
+The increase of $\operatorname{atanh}(x)/x$ on $(0,1)$ gives
+strict positivity. The geometric alternative is subnormalized
+by one scalar per copy, so its binary fixed-error formula is
+the formula for its normalized density with a rate shift.
+Using one null constraint gives the resulting joint upper bound
+on the exponent. After deleting either alternative, the two
+remaining binary comparisons have the same relative entropy
+and variance under conjugation by $Z$ on the first qubit.
+The finite-null union in §773 supplies the matching common test
+at their binary rate. The shared ordinary Petz reverse returns
+both alternatives exactly and has $N$-copy null error at most
+$1/N$. The finite sandwich of §774 transfers both bounds to
+the full experiment. $\square$
+[Geometric-mean testing comparison in Mosonyi, Szilágyi and Weiner](https://arxiv.org/abs/2011.04645v2)
+

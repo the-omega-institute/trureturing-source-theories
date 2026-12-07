@@ -1,0 +1,59 @@
+**Theorem 784.1 (Polarized rotation obstruction).** At every
+fixed $0<\epsilon<1$, the liminf of the difference between
+the deleted and joint exponents divided by $\sqrt N$ is at least
+$$
+m\kappa^2\,\frac{\ell_0/(1-\ell_0^2)-\operatorname{atanh}\ell_0}{2}>0 .
+\tag{784.1}
+$$
+The assertion includes the actual recovered and unrecovered
+physical experiments of §783.
+
+**Proof.** The geometric cost comparison in §783 holds at
+each $N$. Expanding its exact entropy difference gives
+$$
+h(q_N,s_N)
+=\frac{\ell_0/(1-\ell_0^2)-\operatorname{atanh}\ell_0}{2}
+             \,\theta_N^2+O(\theta_N^4).
+$$
+The scalar on the right is positive by strict increase of the
+integrand in $\operatorname{atanh}\ell_0
+=\int_0^{\ell_0}(1-x^2)^{-1}dx$. The normalized geometric
+alternative and each deleted alternative tend to the same
+faithful diagonal ancilla, with the first-qubit reference fixed.
+Their binary relative variances tend to the common positive
+limit
+$$
+V_0=v_q+(1-m^2)(\operatorname{atanh}m+
+                            \operatorname{atanh}\ell_0)^2.
+$$
+This follows by taking the variance of the diagonal log difference
+in the limiting $\tau_m$ and adding the core variance of §773.
+
+For the two moving binary pairs Li's finite Berry--Esseen
+bounds have a uniform constant. The positive eigenvalues of
+the fixed source and both normalized alternative families
+stay bounded below. Thus the positive-source overlap
+log ratios, and their third absolute centered moments, are
+uniformly bounded. The product variance is at least $v_q>0$.
+Li's Theorem 5 consequently gives a uniform $O(\log N)$
+remainder at error levels in a compact subset of $(0,1)$.
+[Li, Theorem 5](https://arxiv.org/html/1208.1400v3#Thmtheorem5)
+
+After passing from the geometric binary pair to the joint
+upper bound and applying the two-null union to the deletion
+lower bound, the terms of order $\sqrt N$ from the variances
+agree in the limit. Their entropy difference is
+$N m h(q_N,s_N)$. Divide by $\sqrt N$ to obtain (784.1).
+The $1/N$ error shift in the physical common-reversal sandwich
+is within the same compact error interval, so the physical
+comparison gives the identical limit bound. $\square$
+
+The tracial ancillary null of §782 gives coincidence for this
+same vanishing angle. The polarized result above is an upper
+obstruction on the joint exponent with a matching deleted
+binary expansion. The exact joint coefficient remains open.
+The independent Codex CLI proof supplied the faithful family,
+the finite geometric-mean calculation and symbolic replay.
+These statements are ordinary mathematical proofs.
+[Theory #652](https://github.com/the-omega-institute/trureturing-source-theories/pull/652)
+
