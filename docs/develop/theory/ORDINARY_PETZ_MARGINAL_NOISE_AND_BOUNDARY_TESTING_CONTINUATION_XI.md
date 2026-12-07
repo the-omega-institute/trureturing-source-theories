@@ -2993,3 +2993,67 @@ and optimal equal-prior success tending to $\Phi(\sqrt{2\mu})$. The collective e
 *Proof.* The product trace comparisons in Theorem 870.1 hold for transcript probabilities of every protocol. Its common unitary conjugation is a per-copy operation. It is therefore enough to apply the estimates from Theorem 854.1 to the pair $A_0,U_\delta A_0U_\delta^*$. The two numerical hypotheses used in that proof are $\sin^2\delta=o(d)$ and $Np_n\sin^2\delta\to2\mu$. The first follows from $\delta\sim2s/n$ and $s^2/d=O(h^2)$. For clarity, the relative likelihood deviations of all single-copy measurements tend uniformly to zero by the bound $O(|\delta|/\sqrt d+\delta^2/d)$ on the source-normalized operator difference. The symmetric logarithmic derivative estimate of Theorem 854.1 bounds its information by $4p_n\sin^2\delta+o(\delta^2)$. Augment each chosen measurement by the independent conditional coin of that proof to bring its null likelihood variance to a common value of this order. The martingale log likelihood limit then has variance $8\mu$ and null and alternative means $-4\mu,4\mu$. This gives the upper bound for every feedback strategy, by forgetting those coins. The three-outcome measurement formed by the balanced active vectors and the inactive space attains the same Gaussian limit. Indeed its shifted active outcome probabilities are $p_n/2\pm p_n(1-2\epsilon_n)\sin\delta\cos\delta$, and the other probability is unchanged. The binomial variance and likelihood expansion give the Gaussian power curve. The strict comparison follows from the disk and square integration inequality in Theorem 854.1 at $x=\sqrt{2\mu}$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 871. Rate-free entropy comparison for mixed reference tails
+
+**Lemma 871.1 (Positive remainder for a block logarithm).** Let
+$$
+\mathcal B=\begin{pmatrix}M&V\\V^*&D\end{pmatrix}>0,\qquad
+\mathcal B_0=M\oplus D .
+$$
+For $\xi>0$ put $A_\xi=M+\xi I$, $D_\xi=D+\xi I$, and $E_\xi=V D_\xi^{-1}V^*$. There is a Loewner lower bound
+$$
+\log\mathcal B_0-\log\mathcal B
+\ \ge\
+\int_0^\infty
+\begin{pmatrix}
+A_\xi^{-1}E_\xi A_\xi^{-1}&-A_\xi^{-1}V D_\xi^{-1}\\
+-D_\xi^{-1}V^* A_\xi^{-1}&0
+\end{pmatrix}d\xi .
+$$
+
+*Proof.* Write $F_\xi=A_\xi-E_\xi$, which is positive by the Schur complement. Set $G_\xi=A_\xi^{-1}E_\xi F_\xi^{-1/2}$ and $W_\xi=F_\xi^{-1/2}V D_\xi^{-1}$. The Schur inverse formula and the twice-iterated resolvent identity give
+$$
+(\mathcal B+\xi I)^{-1}-(\mathcal B_0+\xi I)^{-1}
+-\begin{pmatrix}
+A_\xi^{-1}E_\xi A_\xi^{-1}&-A_\xi^{-1}V D_\xi^{-1}\\
+-D_\xi^{-1}V^* A_\xi^{-1}&0
+\end{pmatrix}
+=
+\begin{pmatrix}G_\xi\\-W_\xi^*\end{pmatrix}
+\begin{pmatrix}G_\xi\\-W_\xi^*\end{pmatrix}^{*}.
+$$
+Indeed the top diagonal difference after subtraction is $G_\xi G_\xi^*$, the off-diagonal remainder is $-G_\xi W_\xi$, and the bottom diagonal difference is $W_\xi^*W_\xi$. Integrate to get the logarithm formula. At fixed faithful matrices all displayed integrals converge, by a positive spectral floor at zero and decay of order at least $\xi^{-2}$ at infinity. $\square$
+
+**Theorem 871.2 (Sharp pure-bridge coefficient without a depth condition).** Use the physical states of §865 with the source cross block described in Proposition 866.2 and with zero fixed main-window energy. Then for arbitrary positive sources of that form and all relative rates of $t,h,r\downarrow0$, along positive loss,
+$$
+\limsup\frac{e^2}{\Delta}\le4\gamma,\qquad
+\gamma=\frac{\|Pv\|^2}{\langle v,Pv\rangle}.
+$$
+The coefficient is attained. The dimension and smallest eigenvalue of the reference tail may vary arbitrarily within the hypotheses of §865.
+
+*Proof.* Let $S=c\tau_t$ be the exact product main density and write $A=A_0+Z$ with $A_0=P\otimes(S\oplus H_D)$ and $Z$ the added off-diagonal source part. The reference has the pinched form $B_0=Q\otimes(S\oplus H_D)$. Because $\operatorname{Tr}(Z\log B_0)=0$ and both retained marginals agree with their respective product marginals, the actual loss satisfies
+$$
+\Delta=E_A+\operatorname{Tr}\bigl(A(\log B_0-\log B)\bigr),
+\qquad E_A=D(A\Vert A_0).
+$$
+The reference logarithms differ only on the active space $vG\oplus uD$, where after dividing both reference matrices by $1-q$ the blocks are as in Lemma 871.1 with $M=h^2 S$, $D=H_D$ and $V=thJ_r\sqrt{H_D}$. The compression of the actual source to this space is positive. Its upper diagonal block is $\pi S$ with $\pi=\langle v,Pv\rangle$, and its cross block is $X_{vu}$, the retained $v,u$ entry of the added source block $X$. Thus it pairs nonnegatively with the positive remainder in Lemma 871.1. In the notation of Theorem 868.1, the upper diagonal of the displayed lower bound gives $\mathscr B$ on tracing against $\pi S$. Its mixed blocks give $-2\operatorname{Re}\sum_{ij}\overline{k_{ij}}\langle v,X_{ij}u\rangle$. These are precisely the corresponding Schur integrals evaluated in the eigenbases of $S,H_D$. The full pinched entropy estimate gives $E_A\ge\mathscr Q(X)$, so
+$$
+\Delta\ge\mathscr E(X)
+$$
+with the joint quadratic of Theorem 868.1.
+
+The scalar estimates and the normalized-root bound of Theorem 868.1 hold before applying its rate hypothesis. They give
+$$
+e\le\left[2\sqrt{c\bigl(\gamma(1+9/\ell_*)+1/\ell_*\bigr)}
+     +C(t+h)\right]\sqrt{\mathscr E(X)},
+\qquad
+\ell_*=\min_{ij}\{\log(s_i/d_j)-a_P\}\longrightarrow\infty ,
+$$
+where $s_i,d_j$ are the spectra of $S,H_D$ and $a_P=\log(\lambda_{\max}(P)/\lambda_{\min}(P))$. In particular the filtered root energy is bounded by the completed energy for every spectrum, as shown there by $g-f^2/\ell\ge c_0\rho^2$. The new exact entropy bound and $c\to1$ yield the asserted coefficient. Sharpness follows from the scalar construction with $X=0$ in Theorem 865.1. $\square$
+
+**Corollary 871.3 (Arbitrary physical source coherence throughout the fixed-main-data chart).** Use the states of §865 with fixed main perturbations and add an arbitrary physical source cross block with its adjoint as in Proposition 866.2. Then $\limsup e^2/\Delta\le6$ on the positive-loss sequences covered by that chart.
+
+*Proof.* The main-window energy is fixed. If it is positive, then $c\mathcal E_G+E_D$ is bounded below, so Proposition 866.2 gives the result. If it is zero, apply Theorem 871.2 and $\gamma\le\|P\|_\infty\le1$. $\square$
+
+## 追加锚（本行以下为增补区）

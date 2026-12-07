@@ -1,0 +1,29 @@
+**Lemma 871.1 (Positive remainder for a block logarithm).** Let
+$$
+\mathcal B=\begin{pmatrix}M&V\\V^*&D\end{pmatrix}>0,\qquad
+\mathcal B_0=M\oplus D .
+$$
+For $\xi>0$ put $A_\xi=M+\xi I$, $D_\xi=D+\xi I$, and $E_\xi=V D_\xi^{-1}V^*$. There is a Loewner lower bound
+$$
+\log\mathcal B_0-\log\mathcal B
+\ \ge\
+\int_0^\infty
+\begin{pmatrix}
+A_\xi^{-1}E_\xi A_\xi^{-1}&-A_\xi^{-1}V D_\xi^{-1}\\
+-D_\xi^{-1}V^* A_\xi^{-1}&0
+\end{pmatrix}d\xi .
+$$
+
+*Proof.* Write $F_\xi=A_\xi-E_\xi$, which is positive by the Schur complement. Set $G_\xi=A_\xi^{-1}E_\xi F_\xi^{-1/2}$ and $W_\xi=F_\xi^{-1/2}V D_\xi^{-1}$. The Schur inverse formula and the twice-iterated resolvent identity give
+$$
+(\mathcal B+\xi I)^{-1}-(\mathcal B_0+\xi I)^{-1}
+-\begin{pmatrix}
+A_\xi^{-1}E_\xi A_\xi^{-1}&-A_\xi^{-1}V D_\xi^{-1}\\
+-D_\xi^{-1}V^* A_\xi^{-1}&0
+\end{pmatrix}
+=
+\begin{pmatrix}G_\xi\\-W_\xi^*\end{pmatrix}
+\begin{pmatrix}G_\xi\\-W_\xi^*\end{pmatrix}^{*}.
+$$
+Indeed the top diagonal difference after subtraction is $G_\xi G_\xi^*$, the off-diagonal remainder is $-G_\xi W_\xi$, and the bottom diagonal difference is $W_\xi^*W_\xi$. Integrate to get the logarithm formula. At fixed faithful matrices all displayed integrals converge, by a positive spectral floor at zero and decay of order at least $\xi^{-2}$ at infinity. $\square$
+
