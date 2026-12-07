@@ -1,0 +1,38 @@
+**Corollary 413.1 (Failure of a quadratic deficit price).**
+In Theorem 412.1, fix $\eta=\pi/2$, $e^{i\chi}=(3+4i)/5$ and
+$\phi=-\pi/2$. For $0<r\le1/4$ take
+$c_r=(1-r^2)/(1+r^2)$ and $s_r=2r/(1+r^2)$.
+With $\rho_0=Q_+$, the exact change is
+$$
+\Delta(\rho_r)-\Delta(\rho_0)
+=-\frac{8257503}{18747872}s_r^2-\frac3{22}c_rs_r<-r/5,
+$$
+whereas
+$$
+\|\rho_r-\rho_0\|_2^2=\frac{49}{242}s_r^2<r^2,\qquad
+D_{\rm rel}(\rho_r\Vert\rho_0)=\frac{21\log2}{22}s_r^2<3r^2 .
+$$
+No finite multiple of either squared distance controls the deficit
+drop in a neighborhood of this base.
+
+**Proof.** The deficit identity is (411.1) with the endpoint
+values of §412. Since $c_rs_r/r\ge480/289$, its linear term exceeds
+$r/5$ in magnitude. The squared difference of the rank-one
+projections on the rotating block is $2s_r^2$. The rotation moves
+mass $(7/22)s_r^2$ between reference eigenvalues of ratio eight
+and leaves the spectral entropy fixed. This gives the entropy
+distance and the claimed inequalities. The phases $\phi=\pm\pi/2$
+have identical spectra, diagonals and one-mode marginals, and their
+deficits differ by $(3/11)c_rs_r$. $\square$
+
+The exact phase formula extends the double-edge obstruction of
+continuation IV §250. Section 413 concerns the deficit at an actual
+coherent-block base. The marginal-eigenpinch problem in IV §254 uses
+a different base. The independent Codex CLI proof and exact replay
+checked the signed matrices, the logarithm enclosure, and the
+rational circle identities. A separate matrix replay checked
+the real-power formula. These are ordinary proofs. The determinant
+inequality for arbitrary blocks and Wu's unrestricted conjecture
+remain open.
+[Wu v1, Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54)
+

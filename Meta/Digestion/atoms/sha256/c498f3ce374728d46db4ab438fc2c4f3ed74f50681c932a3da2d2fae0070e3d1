@@ -1,0 +1,44 @@
+## 411. Exact phase dependence at a double occupation interface
+
+Use Wu's original unhalved energy (3.54)–(3.55) in the occupation
+normalization of continuation III (142.1). Take three CAR modes, with
+occupation indices $0,\ldots,7$ in binary order. With
+$e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$, use
+$$
+J_1=e\otimes I\otimes I,\quad
+J_2=Z\otimes e\otimes I,\quad
+J_3=Z\otimes Z\otimes e .
+$$
+For real $p>1$ put $\theta=1/p$, $p'=p/(p-1)$, and fix finite
+$b_j\ge0$ with cap $\beta=\max_j b_j$. Write $t_j=e^{b_j/p}$,
+$\gamma_j=pp'/(2(1+e^{b_j}))$, and
+$D=\bigotimes_j \operatorname{diag}(1,e^{b_j})/(1+e^{b_j})$.
+Define the directed mixed trace
+$M_{a,b}(\rho;J)=\operatorname{Tr}(\rho^aJ\rho^bJ^*)$ and the
+actual trace-one deficit $\Delta=\sum_j E_j-\alpha_p(\beta)D_{\rm rel}(\rho\Vert D)$, where
+$$
+E_j=\gamma_j\Big[
+\operatorname{Tr}\rho(e^{b_j}J_jJ_j^*+J_j^*J_j)
+-t_j^{p-1}M_{1-\theta,\theta}(\rho;J_j)
+-t_jM_{\theta,1-\theta}(\rho;J_j)\Big].
+$$
+Here $\alpha_p$ is Wu's coefficient in (3.55).
+For $G=D^{1/(2p)}$ and $\rho=(GXG)^p/\operatorname{Tr}(GXG)^p$,
+the original positive-observable deficit is
+$\operatorname{Tr}(GXG)^p\,\Delta(\rho)$.
+[Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+Let $A$ be a positive semidefinite block on $(0,5,3)$ and
+$B_\phi=l I+(h-l)vv^*$ on $(2,7)$, where $h\ge l\ge0$ and
+$v=(c,e^{i\phi}s)$ with $c,s\ge0$, $c^2+s^2=1$.
+The other blocks are the singletons $1,4,6$. Normalize the
+combined density $\rho_\phi$ to trace one by requiring the sum
+of the specified block traces to be one. Let $Q_+,Q_-$ replace
+$B_\phi$ by $\operatorname{diag}(h,l)$ and
+$\operatorname{diag}(l,h)$ respectively. Put
+$d_\pm=\Delta(Q_\pm)$ and
+$$
+z=t_2^{p-1}(h^\theta-l^\theta)(A^{1-\theta})_{5,0}
+  +t_2(h^{1-\theta}-l^{1-\theta})(A^\theta)_{5,0}.
+$$
+

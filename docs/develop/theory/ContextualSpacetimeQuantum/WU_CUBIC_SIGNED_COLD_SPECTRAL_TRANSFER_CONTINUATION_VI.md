@@ -1447,3 +1447,183 @@ $$
 Indeed, conditioned on warm occupation, the two normalized cold densities equal $d_R$. Their positive cold roots are proportional to $\operatorname{diag}(1,R)$, and the warm root weights satisfy $a_1=2a_0$. Thus $s=a_0/(1+R^3)^{1/3}$. Equality in the transverse comparison forces $Y=P(Y)$. Conversely, each $sQ_{R,I}$ in the stated tube has zero full deficit by homogeneity and the Gibbs identity. For example $V=I$ and $0<|s-c|\le10^{-6}c/(2R)$ keep the state in the tube. At the center scale $c=0$ the tube consists only of $Y=0$.
 
 ## 追加锚（本行以下为增补区）
+
+## 411. Exact phase dependence at a double occupation interface
+
+Use Wu's original unhalved energy (3.54)–(3.55) in the occupation
+normalization of continuation III (142.1). Take three CAR modes, with
+occupation indices $0,\ldots,7$ in binary order. With
+$e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$, use
+$$
+J_1=e\otimes I\otimes I,\quad
+J_2=Z\otimes e\otimes I,\quad
+J_3=Z\otimes Z\otimes e .
+$$
+For real $p>1$ put $\theta=1/p$, $p'=p/(p-1)$, and fix finite
+$b_j\ge0$ with cap $\beta=\max_j b_j$. Write $t_j=e^{b_j/p}$,
+$\gamma_j=pp'/(2(1+e^{b_j}))$, and
+$D=\bigotimes_j \operatorname{diag}(1,e^{b_j})/(1+e^{b_j})$.
+Define the directed mixed trace
+$M_{a,b}(\rho;J)=\operatorname{Tr}(\rho^aJ\rho^bJ^*)$ and the
+actual trace-one deficit $\Delta=\sum_j E_j-\alpha_p(\beta)D_{\rm rel}(\rho\Vert D)$, where
+$$
+E_j=\gamma_j\Big[
+\operatorname{Tr}\rho(e^{b_j}J_jJ_j^*+J_j^*J_j)
+-t_j^{p-1}M_{1-\theta,\theta}(\rho;J_j)
+-t_jM_{\theta,1-\theta}(\rho;J_j)\Big].
+$$
+Here $\alpha_p$ is Wu's coefficient in (3.55).
+For $G=D^{1/(2p)}$ and $\rho=(GXG)^p/\operatorname{Tr}(GXG)^p$,
+the original positive-observable deficit is
+$\operatorname{Tr}(GXG)^p\,\Delta(\rho)$.
+[Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+Let $A$ be a positive semidefinite block on $(0,5,3)$ and
+$B_\phi=l I+(h-l)vv^*$ on $(2,7)$, where $h\ge l\ge0$ and
+$v=(c,e^{i\phi}s)$ with $c,s\ge0$, $c^2+s^2=1$.
+The other blocks are the singletons $1,4,6$. Normalize the
+combined density $\rho_\phi$ to trace one by requiring the sum
+of the specified block traces to be one. Let $Q_+,Q_-$ replace
+$B_\phi$ by $\operatorname{diag}(h,l)$ and
+$\operatorname{diag}(l,h)$ respectively. Put
+$d_\pm=\Delta(Q_\pm)$ and
+$$
+z=t_2^{p-1}(h^\theta-l^\theta)(A^{1-\theta})_{5,0}
+  +t_2(h^{1-\theta}-l^{1-\theta})(A^\theta)_{5,0}.
+$$
+
+**Theorem 411.1 (Physical two-block reduction).** For every such
+complex state, including degenerate or singular blocks, the exact deficit is
+$$
+\Delta(\rho_\phi)=c^2d_++s^2d_-+
+                  2\gamma_2cs\operatorname{Re}(e^{-i\phi}z).
+\tag{411.1}
+$$
+The minimum over $c,s,\phi$ is the minimum eigenvalue of
+$$
+H=\begin{pmatrix}d_+&\gamma_2\bar z\\ \gamma_2 z&d_-\end{pmatrix}.
+$$
+All these mixtures have nonnegative deficit exactly when
+$d_+d_-\ge\gamma_2^2|z|^2$.
+If $d_+>0$ and $z\ne0$, then
+$s\le\min(1/2,d_+/(4\gamma_2|z|))$ yields
+$\Delta(\rho_\phi)\ge d_+/4$ for every phase. For $z=0$ all
+mixtures have nonnegative deficit.
+
+**Proof.** Each block is an independent set of occupations. The
+only ordered interface with two edges of the same mode is
+$2\to0$ and $7\to5$ under $J_2$, with respective signs $+1,-1$.
+The power diagonals of $B_\phi$ agree with those of the endpoint
+permutations in expectation with weights $c^2,s^2$ for every
+positive power. Every rank-one interface is reproduced by this
+average. At the double interface the additional term in
+$M_{a,b}$ is
+$-2\operatorname{Re}((A^a)_{5,0}(B_\phi^b)_{2,7})$.
+Since $(B_\phi^b)_{2,7}=(h^b-l^b)cs e^{-i\phi}$, the two mixed
+traces contribute the last term of (411.1).
+The affine energy terms and the Gibbs field depend linearly on
+the diagonal. Spectral entropy is the same for all three states.
+This proves (411.1) with the original signed energy.
+
+Each endpoint has just the one coherent block $A$ and is covered
+by continuation IV Theorem 249.1, so $d_\pm\ge0$. The vectors
+$(c,e^{i\phi}s)$ exhaust the unit vectors up to a common phase.
+The Rayleigh quotient gives the minimum and the principal-minor
+criterion. In the stated weak-coupling range
+$c^2d_+\ge3d_+/4$ and $2\gamma_2cs|z|\le d_+/2$.
+All positive powers extend continuously to the singular endpoints.
+$\square$
+
+## 412. An unequal-temperature family with a uniform positive margin
+
+**Theorem 412.1 (Full phase family).** At $p=3$ and root odds
+$(2,2,16)$, let $P_A$ project onto
+$(1,e^{i\eta},e^{i\chi})/\sqrt3$ on $(0,5,3)$, and
+$P_B$ project onto $(c,e^{i\phi}s)$ on $(2,7)$.
+Then the faithful three-mode density
+$$
+\rho=(I_8+7(P_A+P_B))/22
+$$
+satisfies $\Delta(\rho)>59/100$ for all phases and
+$c,s\ge0$, $c^2+s^2=1$.
+
+**Proof.** The projections are orthogonal and the spectrum is
+$8/22$ twice and $1/22$ six times. The unnormalized cubic root is
+$F=I+P_A+P_B$ with $F^2=I+3(P_A+P_B)$. The rates are
+$\gamma_1=\gamma_2=1/4$, $\gamma_3=9/(4\cdot4097)$ and
+$\alpha=255/(1456\log2)$. In (411.1),
+$\gamma_2z=(3/44)e^{i\eta}$. Multiplying the endpoint powers
+against the three signed jumps gives the following endpoint energies
+and empty occupations.
+
+| Endpoint | $(E_1,E_2,E_3)$ | $(q_1,q_2,q_3)$ |
+| --- | --- | --- |
+| $Q_+$ | $(81/88,15/44,234063/180268)$ | $(47/66,13/33,20/33)$ |
+| $Q_-$ | $(15/44,15/44,19719/32776)$ | $(13/33,13/33,19/66)$ |
+
+The power diagonals of $A$ are independent of its phases, so these
+endpoint values cover all $\eta,\chi$. The resulting $d_\pm=a_\pm+C$
+are given by
+$$
+a_+=\frac{92509797}{131235104},\qquad
+a_-=\frac{8676819}{32808776},\qquad
+C=\frac{255}{1456}
+\left(\frac{\log22-2\log9-\log4097}{\log2}+\frac{174}{11}\right).
+$$
+For $1\le x\le2$ and $u=(x-1)/(x+1)$, the partial sum
+$S=2\sum_{k=0}^{79}u^{2k+1}/(2k+1)$ satisfies
+$S\le\log x\le S+2u^{161}/(161(1-u^2))$.
+Reducing by powers of two gives
+$3393/10000<C<3394/10000$ by rational arithmetic.
+The lower diagonal entries of $H-(59/100)I$ obtained with this
+bound are
+$$
+a=\frac{37255722767}{82021940000},\qquad
+b=\frac{564573571}{41010970000}.
+$$
+Both are positive and
+$ab-(3/44)^2=5396099600738690957/3363799320681800000000>0$.
+Thus the phase minimum is strictly greater than $59/100$.
+$\square$
+
+## 413. A linear phase contribution with quadratic displacement
+
+**Corollary 413.1 (Failure of a quadratic deficit price).**
+In Theorem 412.1, fix $\eta=\pi/2$, $e^{i\chi}=(3+4i)/5$ and
+$\phi=-\pi/2$. For $0<r\le1/4$ take
+$c_r=(1-r^2)/(1+r^2)$ and $s_r=2r/(1+r^2)$.
+With $\rho_0=Q_+$, the exact change is
+$$
+\Delta(\rho_r)-\Delta(\rho_0)
+=-\frac{8257503}{18747872}s_r^2-\frac3{22}c_rs_r<-r/5,
+$$
+whereas
+$$
+\|\rho_r-\rho_0\|_2^2=\frac{49}{242}s_r^2<r^2,\qquad
+D_{\rm rel}(\rho_r\Vert\rho_0)=\frac{21\log2}{22}s_r^2<3r^2 .
+$$
+No finite multiple of either squared distance controls the deficit
+drop in a neighborhood of this base.
+
+**Proof.** The deficit identity is (411.1) with the endpoint
+values of §412. Since $c_rs_r/r\ge480/289$, its linear term exceeds
+$r/5$ in magnitude. The squared difference of the rank-one
+projections on the rotating block is $2s_r^2$. The rotation moves
+mass $(7/22)s_r^2$ between reference eigenvalues of ratio eight
+and leaves the spectral entropy fixed. This gives the entropy
+distance and the claimed inequalities. The phases $\phi=\pm\pi/2$
+have identical spectra, diagonals and one-mode marginals, and their
+deficits differ by $(3/11)c_rs_r$. $\square$
+
+The exact phase formula extends the double-edge obstruction of
+continuation IV §250. Section 413 concerns the deficit at an actual
+coherent-block base. The marginal-eigenpinch problem in IV §254 uses
+a different base. The independent Codex CLI proof and exact replay
+checked the signed matrices, the logarithm enclosure, and the
+rational circle identities. A separate matrix replay checked
+the real-power formula. These are ordinary proofs. The determinant
+inequality for arbitrary blocks and Wu's unrestricted conjecture
+remain open.
+[Wu v1, Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+## 追加锚（本行以下为增补区）
