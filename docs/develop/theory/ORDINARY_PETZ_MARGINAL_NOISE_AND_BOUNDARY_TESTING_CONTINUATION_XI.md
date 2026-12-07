@@ -432,3 +432,38 @@ The equality uses the rank-one retained projection $Q_1$ and $P>0$. Cauchy–Sch
 For the numerical constant, the second moment of the logistic weight gives $1-k\le a^2/24$. For $v<1$, $-\log v\le (1-v)/\sqrt v$ by $\sinh y\ge y$, so $J(v)\le v/(6(1+k))$. The bound also holds at $v=1$ by continuity. For $p\ge1/6$, $a\le\log 5<2$, hence $k\ge5/6$ and the asserted coefficient for $e^2/(4\Delta)$ is at most $5/6+1/3+13/60+1/11<419/280$. For $1/8\le p\le1/6$, one has $v\le9/20$, $k\ge3/4$ by $a\le\log9<9/4$, and $\sqrt{2p_0}/6\le9/40$. This gives $7/8+1/3+9/40+3/70<419/280$. For $1/10\le p\le1/8$ use $v\le2/5$, the same bound on $k$, and the same square-root bound. The coefficient is then at most $9/10+1/3+9/40+4/105=419/280$. Multiplying by four finishes the proof. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 828. Ordered spectra and the shared Hardy budget in §§826–827
+
+The spectral conventions for Theorems 826.1 and 827.2 are $0<p\le p_0=1-p$ and $0<q\le q_0=1-q$. In particular the assumed positive lower bound is on the smaller source eigenvalue, so $P\ge pI$. For an unordered positive qubit spectrum, order it first and use its associated projections. The scalar application in §826 starts each column at its smaller frequency $\log(p/q_j)$, so its pole ratio is $\sqrt{p_0/p}\ge1$ as required by Lemma 824.1. The application in §827 starts at its larger frequency and uses the separate calculation with $v=\sqrt{p/p_0}$ there.
+
+**Lemma 828.1 (One Hardy remainder for two compact selected doublets).** In the supported partial-trace model of §§805 and 823, suppose the four retained frequencies form two groups with representatives $h_j$ and frequencies $h_j,h_j+\delta$, $j=0,1$. The internal difference $\delta$ may have either sign and is bounded. Let $h_1-h_0=b\to+\infty$ and $0<\Delta\to0$. For each fixed $T$, select the nearest group as in §824 and retain its positive joint eigenpairs with $|\beta-h_j|\le T$. The union of the two sets has total full two-frequency Hardy energy at most $\mathcal R+o(\Delta)$, where $\mathcal R=\Delta-\mathcal L$ is the single physical remainder of §817. The estimate holds in arbitrary varying finite dimensions.
+
+*Proof.* Write $U_{j,i}$ for the two source amplitudes in group $j$ at one joint pair and $U_j^C$ for their sum. The discarded grouped source estimate of §824 gives
+$$
+\sum_{\text{unselected }j}|U_j^C|^2=O(\Delta/b).
+$$
+For the present placements of the groups, the proof of that estimate uses the scaled bases $1,(e^{iL\delta t}-1)/(L\delta)$ and their common phase shifts by $4096$, with $L=4096/b$. The diagonal Gram lower bound uses $|L\delta|\le1/100$, and integration by parts uses absolute separation of the representatives. The native-phase shift cancellation replaces each coefficient by its product with the difference between the cell and native phases. The two cell phase differences of any unselected group each have squared integral at least one on the shift interval, and differ from one another by at most $2|L\delta|$. These are exactly the ingredients in §824 for the bound on the discarded grouped source and its scaled slope, with either sign of $\delta$. They apply to groups defined by reference columns as well as source rows, because the full source amplitude on a positive pair is the sum over the four cells. On a zero-reference column it vanishes by support inclusion, so the unshifted estimate works there.
+
+On a positive pair selecting $j$ put $x=\beta-h_j$ and $\omega=h_{1-j}-h_j=\pm b$. In either Hardy integral the full entry of Lemma 817.1, after demodulation by $h_j$, is
+$$
+\begin{aligned}
+F_j^{(\theta)}(t)&+U_{1-j}^C e^{itx}
+ -e^{it\omega}\bigl(B_0+B_1e^{it\delta}\bigr),\\
+F_j^{(\theta)}(t)
+&=U_j^C e^{itx}
+ -U_{j,0}e^{-\theta x}
+ -U_{j,1}e^{\theta(\delta-x)}e^{it\delta},\\
+B_0&=U_{1-j,0}e^{\theta(\omega-x)},\qquad
+B_1=U_{1-j,1}e^{\theta(\omega+\delta-x)} .
+\end{aligned}
+$$
+For $\theta=0$ use the lower weight of §817 truncated to $|t|\ge\varepsilon>0$. For $\theta=1/4$ use its full quarter weight. No bound on the individual tilted outside coefficients $B_0,B_1$ is needed. The native coefficient $U_{1-j}^C$ can be deleted with weighted norm $o(\sqrt\Delta)$ over the union at fixed $\varepsilon$, by the discarded grouped source estimate and integrability of the weights. The positive-pair budget for the original functions follows under faithful regularization and Fatou as in Lemma 817.1.
+
+For either weight, the compact span with nodes $0,\delta,x$ has the three Newton divided differences as a stable basis. Coincident nodes use derivatives. The diagonal Gram has a uniform positive lower bound on $|\delta|\le M$ and $|x|\le T$, since the basis is continuous in the two parameters and its leading Taylor orders are $0,1,2$. The unshifted outside span has the stable basis $1,(e^{it\delta}-1)/\delta$ with the same uniform lower-bound argument. The cross Gram between the compact basis and the outside basis multiplied by $e^{it\omega}$ tends to zero uniformly. Indeed the products of the unshifted basis functions with the weight form a compact family in $L^1(dt)$ by their polynomial bounds in time, continuity, and integrability against the two weights. A finite net and the Riemann–Lebesgue lemma give the uniform decay at both signs of $\omega$. Consequently the total weighted squared norm after deleting the outside native coefficient bounds $(1-o(1))$ times the compact squared norm for either group and both weights. Summation on the disjoint selected sets of positive pairs uses the one original budget $\mathcal R$. The relative Gram error is uniform in the coefficients and the number of joint eigenpairs.
+
+The compact lower function $F_j^{(0)}$ vanishes at zero. As in §824, the uniform Newton Gram estimate on a fixed interval away from zero bounds its basis coefficients, and the uniformly bounded first derivatives near zero bound the deleted energy by $O_{M,T}(\varepsilon)$ times its energy on that interval. Taking the sequence limit at fixed $\varepsilon$ and then removing the truncation gives the assertion for the sum of the full compact group energies. $\square$
+
+This supplies the simultaneous budget used in §§826–827, including the quarter boundary when the other group is at the higher representative. The two-flag family of Proposition 826.2 has the stated ordering and its exact matrix and entropy calculations apply directly.
+
+## 追加锚（本行以下为增补区）
