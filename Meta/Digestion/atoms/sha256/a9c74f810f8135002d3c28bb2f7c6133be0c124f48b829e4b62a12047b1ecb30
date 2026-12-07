@@ -1,0 +1,41 @@
+**Theorem 416.1 (Converse).** In three dimensions the isospectral
+ensemble on $L\oplus\operatorname{span}\{|3\rangle\}$ satisfying
+(415.3) for all $x>0$ exists exactly when the $F_\lambda$
+commute. For simple spectrum this is equivalent to $A$ having
+an eigenvector entirely in $L$.
+
+**Proof.** Sufficiency is the construction of Theorem 415.1.
+For necessity, the case of at most two distinct eigenvalues
+already has commuting effects. With simple spectrum the powers
+zero, one and two recover the three spectral projections
+by interpolation. Thus the expected compressed sampled
+projections are exactly the $F_\lambda$. If one effect vanishes,
+its original eigenvector is the spectator and the other two
+effects are complementary projections on $L$. Otherwise all
+three are nonzero rank one. For each eigenvalue, test the
+expected compressed projection on a vector perpendicular to
+its rank-one effect. Positivity forces each sampled compressed
+projection for that eigenvalue to have the same supporting
+line whenever it is nonzero, almost surely. Each sampled block
+has two nonzero orthogonal compressed projections. Thus two
+of the three lines are orthogonal and their effects are diagonal
+in that basis. The third is their complement in $I_L$ and
+commutes as well.
+
+An eigenvector in $L$ yields one full rank-one projection
+and the other compressed vectors lie in its orthogonal
+line. Conversely, if all three eigenvectors have nonzero
+spectator components, then the inner product of each pair of
+compressed vectors is minus the product of those components,
+with the first conjugated. None vanishes and no pair is
+orthogonal. Three nonzero commuting rank-one effects summing
+to $I_L$ must contain two orthogonal lines, a contradiction.
+$\square$
+
+The Fourier block of §414 violates the criterion. Theorem
+415.1 proves the original inequality on the commuting-compression
+class. The determinant for general three-level $A$ remains open.
+The independent Codex CLI proof supplies the exact reduction and
+replay. These are ordinary mathematical proofs.
+[Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+

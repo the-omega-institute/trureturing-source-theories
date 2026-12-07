@@ -1692,3 +1692,114 @@ above uses this geometry in the actual CAR interface.
 [Oszmaniec et al., arXiv:1609.06139v2](https://arxiv.org/abs/1609.06139v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 415. Commuting spectral compression resolves the two-level class
+
+Use the physical three-mode interface and actual deficits of §411.
+Let $P$ compress the block $A$ to $L=\operatorname{span}\{|0\rangle,|5\rangle\}$.
+For each distinct eigenvalue $\lambda$ of $A$, let $F_\lambda$
+be its spectral projection compressed to $L$. Write
+$g=c_*(p)-\alpha_p(\beta)>0$ for the strict gap of continuation III
+Lemma 143.1 at the actual thermal tuple.
+
+**Theorem 415.1 (Commuting compression).** If all $F_\lambda$
+commute, then for every real $p>1$, every finite physical thermal
+tuple and every actual block $B_\phi$ of §411,
+$$
+\Delta(\rho_\phi)\ge gD_{\rm rel}(\rho_\phi\Vert D).
+\tag{415.1}
+$$
+This covers every $A$ with at most two spectral values, including
+singular blocks and arbitrary complex eigenvectors. With
+$R_\pm=D_{\rm rel}(Q_\pm\Vert D)$ and the entries of $H$ from §411,
+the stronger determinant inequality is
+$$
+H\ge g\,\operatorname{diag}(R_+,R_-),\qquad
+(d_+-gR_+)(d_--gR_-)\ge\gamma_2^2|z|^2 .
+\tag{415.2}
+$$
+Equality of the original deficit is possible only at the actual
+Gibbs density.
+
+**Proof.** Choose a common orthonormal eigenbasis $f_1,f_2$ of the
+compressed effects and append $f_3=|3\rangle$. For a completed
+eigenbasis $u_k$ of $A$, with repeated eigenvalues listed with
+multiplicity, the probabilities $|\langle f_i,u_k\rangle|^2$
+form a bistochastic matrix. Decompose it into permutations and
+assign the eigenvalues to $f_1,f_2,f_3$ accordingly. The random
+isospectral block $A_\omega$ is block diagonal on
+$L\oplus\operatorname{span}\{|3\rangle\}$.
+For any $x>0$ the two expected compressed powers and spectator
+entries satisfy
+$$
+\mathbb E\,P A_\omega^x P^*=PA^xP^*,\qquad
+\mathbb E(A_\omega^x)_{3,3}=(A^x)_{3,3}.
+\tag{415.3}
+$$
+The compressed power on the right is diagonal in $f_1,f_2$
+because it is $\sum_\lambda\lambda^x F_\lambda$. The diagonal
+identities are the permutation marginals in the chosen basis.
+
+Keep $B_\phi$ and every other block identical in this replacement.
+The affine energy and Gibbs fields agree in expectation by their
+occupation diagonals. Every mixed trace either uses separate
+power diagonals or uses the double-interface entry of the
+compressed power against the fixed power of $B_\phi$. This is
+the signed expansion of §411. Hence the energy agrees in
+expectation for each mode, and relative entropy agrees because
+the spectrum is preserved. Each replacement has at most the
+off-diagonal pairs $(0,5)$ and $(2,7)$, both with difference $101$.
+The fixed-difference inequality of continuation III Theorem
+145.1 applied to each replacement gives (415.1).
+
+With two distinct eigenvalues the compressed effects are
+$F$ and $I_L-F$, so they commute. Finally the full phase
+Rayleigh quotient from §411 and the relative-entropy averaging
+identity there give (415.2). Strict positivity of $g$ and the
+zero set of relative entropy give the equality assertion.
+$\square$
+
+## 416. Exact criterion for the all-power interpolation
+
+**Theorem 416.1 (Converse).** In three dimensions the isospectral
+ensemble on $L\oplus\operatorname{span}\{|3\rangle\}$ satisfying
+(415.3) for all $x>0$ exists exactly when the $F_\lambda$
+commute. For simple spectrum this is equivalent to $A$ having
+an eigenvector entirely in $L$.
+
+**Proof.** Sufficiency is the construction of Theorem 415.1.
+For necessity, the case of at most two distinct eigenvalues
+already has commuting effects. With simple spectrum the powers
+zero, one and two recover the three spectral projections
+by interpolation. Thus the expected compressed sampled
+projections are exactly the $F_\lambda$. If one effect vanishes,
+its original eigenvector is the spectator and the other two
+effects are complementary projections on $L$. Otherwise all
+three are nonzero rank one. For each eigenvalue, test the
+expected compressed projection on a vector perpendicular to
+its rank-one effect. Positivity forces each sampled compressed
+projection for that eigenvalue to have the same supporting
+line whenever it is nonzero, almost surely. Each sampled block
+has two nonzero orthogonal compressed projections. Thus two
+of the three lines are orthogonal and their effects are diagonal
+in that basis. The third is their complement in $I_L$ and
+commutes as well.
+
+An eigenvector in $L$ yields one full rank-one projection
+and the other compressed vectors lie in its orthogonal
+line. Conversely, if all three eigenvectors have nonzero
+spectator components, then the inner product of each pair of
+compressed vectors is minus the product of those components,
+with the first conjugated. None vanishes and no pair is
+orthogonal. Three nonzero commuting rank-one effects summing
+to $I_L$ must contain two orthogonal lines, a contradiction.
+$\square$
+
+The Fourier block of §414 violates the criterion. Theorem
+415.1 proves the original inequality on the commuting-compression
+class. The determinant for general three-level $A$ remains open.
+The independent Codex CLI proof supplies the exact reduction and
+replay. These are ordinary mathematical proofs.
+[Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+## 追加锚（本行以下为增补区）
