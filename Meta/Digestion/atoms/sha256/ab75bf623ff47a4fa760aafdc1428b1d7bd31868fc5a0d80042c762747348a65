@@ -1,0 +1,30 @@
+**Corollary 864.3 (Coefficient six for the coherent-tail chart).** Along every positive-loss sequence in Theorem 864.1, $\limsup e^2/\Delta\le6$.
+
+*Proof.* For $D_P=\log((1-a)/a)<7$, where $a=\lambda_{\min}(P)$, Theorem 829.1 applies to the full nonlinear family. For $7\le D_P\le11$ the common Hermitian contraction bound of Theorem 862.1 gives the main dual budget $\operatorname{Tr}((B_*\otimes\tau)W_{GG}^2)$ for a Hermitian contraction $W$ on the total space. Here $B_*\ge R_v=|Pv\rangle\langle Pv|/\pi$ and $\operatorname{Tr}B_*=3/2$. When $D_P\ge11$, order each environment pair so $x\ge y$. The surcharge of Lemma 861.1 uses $x|Z_{01}|^2$ in that orientation, which after pairing with its adjoint orientation sums to at most $\sum_{m,n}x_m|W^{mn}_{01}|^2$ for $W_{GG}$. Equal weights can use either orientation, and the diagonal environment pairs have the factor $1/2$ of the ordered-pair sum. This is bounded by the full row sum $\operatorname{Tr}((P_0\otimes\tau)W_{GG}^2)$. The arithmetic terms give the $P/2$ budget as in §838. The main coherence term is bounded by the $R_v$ budget upon enlarging the output projection $Q_0$ to the identity. Thus in this range the main dual budget uses $B_*=P/2+R_v+(49a/50)P_0$. It dominates $R_v$ and has trace $1/2+\gamma+49a/50\le3/2-a/50$, since $\gamma=\operatorname{Tr}R_v\le1-a$.
+
+The half trace pairing of the cross residual with $W$ is bounded in absolute value by
+$$
+\sqrt{\pi\|M(\kappa)\|_2^2}
+\sqrt{\operatorname{Tr}((R_v\otimes\tau)W_{GD}W_{DG})}.
+$$
+Indeed, apply Hilbert–Schmidt Cauchy–Schwarz to the matrix element $\langle u|W_{DG}P|v\rangle\sqrt{\tau}$ and then enlarge its output projection to the identity. The first factor is bounded by the square root of the tail energy by Lemma 864.2. Apply Cauchy–Schwarz jointly to the main and tail budgets. Their total dual cost is at most
+$$
+\operatorname{Tr}((B_*\otimes\tau)(W_{GG}^2+W_{GD}W_{DG}))\le3/2
+$$
+by $W^2\le I$. Trace norm is the supremum over these Hermitian contractions of the full trace pairing. Squaring that pairing multiplies the squared half-trace bound by four. The expansions therefore give the coefficient six whenever the leading loss is bounded below after division by $t^2$.
+
+It remains to consider subsequences where that leading loss tends to zero. Here $\mathcal E_G=0$. The completed-square energy of §837 forces $K=0$, $H_0=H_1=:H_*$ and $F=P\otimes H_*$. Thus for $\tau_t=\tau+tH_*$ the pinched pair is a product pair with common environment density $(1-r)\tau_t\oplus r\sigma$. If $J=0$ the loss is zero. If $J\ne0$, low leading energy tending to zero requires $\kappa\to\infty$, since the tail integrals are strictly positive uniformly for bounded $\kappa$.
+
+In this case the source has zero pairing with the mixed logarithm difference because the only mixed reference coupling joins distinct environment labels. Each diagonal logarithm contribution is nonnegative by the block inverse formula. Its low diagonal is at least the second-order resolvent term, without an error of either sign. In an eigenbasis of $\tau_t$ with eigenvalues $x_i(t)$, the lower bound on the loss is therefore
+$$
+\pi t^2(1-r)\sum_{i,j}|J_{ij}(t)|^2 I(y_j,\kappa(1-r)x_i(t)).
+$$
+The eigenvalues $x_i(t)$ stay on a fixed positive compact interval and the squared entries sum to the fixed positive $\|J\|_2^2$. The formula of Lemma 864.2 gives $\Delta\ge c t^2\log(\kappa)/\kappa$ eventually.
+
+The normalized root difference from the pinched root is $O(t/\sqrt\kappa)$ in operator norm on this subsequence. For the mixed row use $\|C_G\|=O(\sqrt r)$ and integrate $t\sqrt r\sqrt\xi/((h^2+\xi)(r+\xi))$, giving $O(t\sqrt r/(h+\sqrt r))$. The high diagonal bound improves to $O(t^2\sqrt r)$ because only the high tail columns couple. On the low diagonal after dividing by $h$ the integral is bounded by a constant times
+$$
+ t^2 h\int_0^\infty\frac{\sqrt\xi}{(h^2+\xi)^2}\frac{r}{r+\xi}\,d\xi
+ \le C t^2 r/h^2 .
+$$
+Since the pinched return is exactly $A$, the root-product expansion gives $e=O(t/\sqrt\kappa)$. Consequently $e^2/\Delta\to0$ in this degenerating case. This covers all positive-loss subsequences. $\square$
+

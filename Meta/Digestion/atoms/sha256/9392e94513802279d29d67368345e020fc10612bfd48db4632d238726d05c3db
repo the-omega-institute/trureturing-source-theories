@@ -1,0 +1,65 @@
+**Theorem 864.1 (Uniform nonlinear expansion with leading cross-window coherence).** With the physical loss and the ordinary Petz residual of §843, one has
+$$
+\begin{aligned}
+\Delta &=t^2\left(\mathcal E_G+\pi\sum_{i,j}|J_{ij}|^2 I(y_j,\kappa x_i)\right)+o(t^2),\\
+\mathcal R &=t\begin{pmatrix}
+\mathcal T_G & -P|v\rangle\langle u|\otimes\sqrt{\tau}\, M(\kappa)\\
+-\big(P|v\rangle\langle u|\otimes\sqrt{\tau}\, M(\kappa)\big)^* &0
+\end{pmatrix}+o_1(t).
+\end{aligned}
+$$
+The remainders hold for all relative rates of $q,r,t$. For a finite positive limit of $\kappa$, the matrix $M(\kappa)$ retains a first-order cross-window residual whenever $J\ne0$.
+
+*Proof.* In the following resolvent computations the $v$-tail block is decoupled, and $L_G$ and $C_G$ denote the low main block and the row of $C$ with range in $G$. Put $H_\xi=H+\xi I$, $L_\xi=h^2 L_G+\xi I$ and
+$$
+D_\xi=L_\xi-t^2h^2 C_GH_\xi^{-1}C_G^* .
+$$
+We have $C_G^*C_G\le C_1 H$ for a fixed constant $C_1$, hence $C_GH_\xi^{-1}C_G^*\le C_1 I$. Also $L_G$ has a fixed positive floor. Thus $D_\xi\ge(1-C_2t^2)L_\xi$. The resolvent difference for the coupled block and its pinching has high diagonal $t^2h^2H_\xi^{-1}C_G^* D_\xi^{-1}C_GH_\xi^{-1}$, low diagonal $D_\xi^{-1}-L_\xi^{-1}$, and upper off-diagonal $-th H_\xi^{-1}C_G^*D_\xi^{-1}$. Its low diagonal equals
+$$
+t^2h^2 L_\xi^{-1}C_GH_\xi^{-1}C_G^* L_\xi^{-1}
+$$
+plus a positive error bounded in Loewner order by $O(t^2)$ times that expression. This follows by expanding the inverse of $I-t^2h^2L_\xi^{-1/2} C_GH_\xi^{-1}C_G^* L_\xi^{-1/2}$.
+
+For the logarithm integrate the resolvent difference with weight one to obtain $\log B^{\rm d}-\log B$ for the pinched reference $B^{\rm d}$. The high source block is bounded above by a constant times $H$. Using $C_G^*C_G\le C_1 H$ and $D_\xi^{-1}\le C_3(h^2+\xi)^{-1}I$, the high diagonal trace is bounded by a constant times
+$$
+t^2h^2\int_0^\infty \frac1{h^2+\xi}
+ \sum_k\frac{\nu_k^2}{(\nu_k+\xi)^2}\,d\xi
+=O\big(t^2h^2(1+|\log h|)\big),
+$$
+where the finitely many eigenvalues $\nu_k$ of $H$ have a uniform upper bound. The source off-diagonal block pairs with the mixed resolvent only on $G$. There the factors are bounded by constants times $(1+\xi)^{-1}$ and $(h^2+\xi)^{-1}$. Replacing the source and the main factors by their values at $t=0$ gives trace error $O(t^2h(1+|\log h|))$ by the resolvent identities. The resulting first-order pairing vanishes. The unperturbed high-to-low source block on $G$ is $(1-r)\langle u,Pv\rangle\tau$. In the $\tau$ eigenbasis its pairing with the linear lower-left resolvent has a common scalar multiplier on $K_{ii}$, because for $a_i=(1-r)x_i$ the substitution $\xi=a_i z$ gives
+$$
+a_i\int_0^\infty\frac{d\xi}{(a_i+\xi)(h^2a_i+\xi)}
+ =\int_0^\infty\frac{dz}{(1+z)(h^2+z)} .
+$$
+The sum vanishes by $\operatorname{Tr}K=0$.
+
+For the low diagonal divide by $t^2$ and substitute $\xi=h^2z$. The two factors involving $L_G$ now have bounded norm times $(1+z)^{-1}$. With the uniform bound on $C_GH_\xi^{-1}C_G^*$, replacing the source and main-window coefficients by their values at $t=0$ causes $O(t)$ integrated error. The contribution of $K$ converges to $\pi\operatorname{Tr}(K\tau^{-1}K^*)$ by dominated convergence and the trace identity for $D\log_\tau$. The contribution of $J$, paired with the source low block $\pi(1-r)\tau$, is
+$$
+\pi(1-r)\sum_{i,j}|J_{ij}|^2 I(y_j,\kappa(1-r)x_i).
+$$
+Replacing $1-r$ by one changes this by $O(r)$ uniformly in $\kappa$. Indeed the two denominators in the integrals are within a multiplicative factor $1/(1-r)$ and all integrals are bounded by $1/y_j$. The pinched logarithm supplies the main BKM expression as in §837, with the factor $1-r$, and the product tail supplies zero. This proves the loss formula.
+
+For the square root integrate the same resolvent difference with weight $-\sqrt{\xi}/\pi_{\rm circ}$, where $\pi_{\rm circ}$ denotes the circle constant. The high diagonal correction has norm $O(t^2)$ because
+$$
+\|H_\xi^{-1}C_G^*\|^2
+ \le C_4\left((1+\xi)^{-2}+r(r+\xi)^{-2}\right)
+$$
+and $h^2/(h^2+\xi)\le1$. The low diagonal correction after dividing the low row by $h$ also has norm $O(t^2)$, since the factor to integrate is bounded by $C_5 t^2 h\sqrt{\xi}/(h^2+\xi)^2$. In the normalized lower-left row, replacing $D_\xi^{-1}$ by $L_\xi^{-1}$ and the main matrices by their values at $t=0$ gives $O(t^2)$ error. To see the uniformity, bound the resolvent variations relative to $(h^2+\xi)^{-1}$ by $O(t)$ and use
+$$
+\int_0^\infty \xi^{-1/2}\|C_G H_\xi^{-1}\|\,d\xi=O(1).
+$$
+The last bound follows by applying the integral to the two column blocks with respective scales $1$ and $\sqrt r$ and floors of order $1$ and $r$. The remaining divided difference in each entry is the coupling divided by the sum of the two square roots of the corresponding diagonal eigenvalues. On $G$ the normalized coefficient converges to the one in §837. From the low main row to the high tail column it gives
+$$
+\sqrt{1-r}\,J_{ij}/(\sqrt{\kappa(1-r)x_i}+\sqrt{y_j})
+=M_{ij}(\kappa)+o(1)
+$$
+uniformly in $\kappa$. The transposed mixed row carries the extra factor $h$ and contributes $o(t)$.
+
+For the exact product put $S_0=(1-r)\tau\oplus r\sigma$ and $V_0=I\otimes\sqrt{S_0}$. The estimates for $V=Q^{-1/2}\sqrt B$ give
+$$
+V=V_0+t\big((V_1\oplus0)+X_\kappa\big)+o(t),
+\qquad
+(X_\kappa)_{GD}=|v\rangle\langle u|\otimes M(\kappa)
+$$
+in operator norm, where $V_1$ is from §837 and the remaining environment blocks of $X_\kappa$ are zero. Here replacing the main factor $\sqrt{1-r}$ by one costs $o(t)$. Since $V_0^*PV_0=P\otimes S_0$, the linear return is $V_0^*P(V_1\oplus0+X_\kappa)+(V_1\oplus0+X_\kappa)^*PV_0$. The $GG$ return uses $V_1$ alone and combines with the source variation to give $\mathcal T_G$ in the limit. The $GD$ return is $\sqrt{1-r}\,P|v\rangle\langle u|\otimes\sqrt{\tau}M(\kappa)$ and the $DG$ return is its adjoint. The linear $DD$ block vanishes. The remaining quadratic error is $O(t^2)$ in trace norm because dimensions are fixed and $V-V_0=O(t)$. $\square$
+
