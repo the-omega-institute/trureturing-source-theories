@@ -1,0 +1,89 @@
+**Theorem 423.1 (Strict positivity transverse to the disk).**
+For the fully nonzero frame, for every fixed real $p>1$ and
+every finite thermal tuple there is an explicit strictly
+positive radius in $u$ on which $\Delta\ge(g/2)R$.
+Uniformly for all real $p>1$, thermal odds in $[1,2]$,
+and $0\le u\le1/4$, one has
+
+$$
+H\ge\tfrac1{12}\operatorname{diag}(R(Q_+),R(Q_-))
+           +\tfrac{4327}{2295000}I .
+$$
+
+The strictly positive $u$ examples lie outside the disk of
+§419 by Theorem 421.1. For every complex frame the range
+$0\le u\le1/5$ has the analogous bound with scalar
+$179093/297360000$.
+
+**Proof.** A lower bound on $c_*$ valid at every tuple is
+$2/(1+e^\beta)$ with $\beta=\max_j b_j$. Indeed, for binary
+Gibbs law $(a,1-a)$ with $a\le1/2$ and binary mass $q$, put
+$x=(1-a)q/a$, $y=1-q$ and $\xi=1/p$. Cauchy–Schwarz applied
+to the integrals of the two power derivatives gives
+
+$$
+(x^\xi-y^\xi)(x^{1-\xi}-y^{1-\xi})
+\ge 4\xi(1-\xi)(\sqrt x-\sqrt y)^2 .
+$$
+
+In the energy normalization of III §143 this yields energy
+at least $2a(1-a)(F_0-F_1)^2$, where
+$F_0=\sqrt{q/a}$ and $F_1=\sqrt{(1-q)/(1-a)}$.
+The entropy variational formula as the infimum of
+$\sum_i\mu_i[F_i^2\log(F_i^2/s)-F_i^2+s]$ and
+$\mu\le2(1-a)(1/2,1/2)$ bound the Gibbs entropy by
+$2(1-a)$ times the uniform entropy. The latter is at most
+$(F_0-F_1)^2/2$ by III §143. This gives the coefficient
+$2a$ in each coordinate and the stated minimum. Also
+$\alpha^{-1}=\beta[\coth(\beta/(2p))+\coth(\beta/(2p'))]/(pp')
+\ge2$, where $p'=p/(p-1)$ and the zero-temperature-parameter
+value follows by continuity. Thus $c_*\ge2/3$ and
+$\alpha\le1/2$ over the uniform thermal cap.
+
+A density with occupation masses $q>r$ at $0,6$ has entropy
+at least $(q-r)^2/[2(q+r)]$. Dephase and group those two
+occupations by the relative entropy chain rule. Conditional
+on the group the Gibbs probability of occupation $0$ is at
+most $1/2$, since $D_6/D_0=e^{b_1+b_2}\ge1$. Move that
+reference probability up to $1/2$ and use the binary bound
+$D_{\mathrm{bin}}(v\Vert1/2)\ge2(v-1/2)^2$ from its second
+derivative. This proves the floor, which increases with $q$.
+
+In the §421 frame, the plane compression of
+$U\operatorname{diag}(-1,0,1)U^\ast$ has characteristic
+polynomial $z^2-1/3$ because the singleton row has uniform
+squared moduli. Its singleton diagonal is zero. Therefore
+$\widehat A$ has eigenvalues $m(1\pm u/\sqrt3),m$. With
+$L(v)=(1+v)\log(1+v)+(1-v)\log(1-v)$,
+
+$$
+C(A)=m[L(u)-L(u/\sqrt3)]\le (2m/3)u^2/(1-u^2).
+$$
+
+The inequality follows by integrating $L'(v)=2\operatorname{atanh}v$.
+The mass at zero is at least $m$ since the positive row
+rotation in §421 makes the zero diagonal of the centered
+block nonnegative. The preceding entropy floor is thus
+$L_0=529/6375$ after pinching. Equation (422.1) gives
+$\Delta\ge(g/2)R$ whenever
+$u^2\le3gL_0/[2m(c_*+\alpha)+3gL_0]$.
+Under the uniform cap, subtracting $R/12$ from $\Delta$
+leaves at least $(R(\widehat\rho)-7C(A))/12$.
+For $u\le1/4$, insert $C(A)\le97/11250$ and $L_0$ to
+obtain the first strict constant.
+
+For an arbitrary frame and $u\le1/5$, occupation zero has
+mass at least $4m/5$. This gives the floor $131769/2065000$.
+Convexity of $x\log x$ at trace $3m$ gives
+$C(A)\le m L(u)\le m u^2/(1-u^2)\le97/12000$.
+Substituting in the same difference proves the second constant.
+The phase Rayleigh quotient gives both matrix conclusions.
+$\square$
+
+The fixed-XOR inequality and the disk separation are reused
+from the earlier volumes. The spectrum-varying entropy estimate
+and the explicit physical families were proved and replayed in
+a Codex CLI research pass. General three-level spectra outside
+the disk remain an open case.
+[Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
+
