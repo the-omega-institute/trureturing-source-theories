@@ -1,0 +1,29 @@
+**Corollary 774.1 (Physical entropy-center separation with two
+binding alternatives).** Extend both nulls and both alternatives
+by a physical environmental bit $L$ that the encoder erases,
+keeping $RF$. Put $p_N=N^{-2}$ and
+$w_N=p_N\exp(-cN^{3/2})$ for fixed $c>0$ and $N\ge2$.
+The full nulls append $B(p_N)$ and the full alternatives append
+$B(w_N)$. Relative to either actual alternative, the ordinary
+Petz decoder reappends $B(w_N)$. The optimal full exponent has
+the same second-order expansion (773.1). Both physical null rows
+have entropy center $ND_*+c\sqrt N+o(\sqrt N)$ against either
+alternative. Each recovered null row has center $ND_*$, so the
+full entropy-centered coefficient is $x_\epsilon-c$ and the
+recovered coefficient is $x_\epsilon$.
+
+**Proof.** The actual Petz formula for tracing a product label
+returns the specified label state for either reference. The
+decoder returns both alternatives exactly and changes each
+$N$-copy null by half trace distance at most $N|p_N-w_N|\le1/N$.
+At every type-II budget the full optimal maximum rejection is
+bounded above by the compressed optimum by forward simulation.
+The adjoint of the common reverse maps a full test to a compressed
+test at the same two costs and increases its maximum rejection
+by at most $1/N$. Hence the limiting rejection curves and their
+inverses agree. Product additivity of the actual relative
+entropy gives the common physical center, since
+$D(B(p_N)\Vert B(w_N))=c/\sqrt N+O(N^{-2})$.
+The recovered model tensors the same bit onto all labels and has
+the retained entropy centers exactly. $\square$
+

@@ -1,0 +1,15 @@
+## 772. The sharp coefficient for globally pure actual-cell sources
+
+Use the cells of §§744 and 750. Let $\rho=|\psi\rangle\langle\psi|$
+be a globally pure supported source. In a label $j$ write $\psi_j$
+for its component, $t_j=\|\psi_j\|^2$, and $a_j$ for the conditional
+decoder weight. Set
+$$
+R_g=\sum_{j\in g}|\psi_j\rangle\langle\psi_j|,\qquad
+T_g=\sum_{j\in g}\sqrt{a_j}\,|\psi_j\rangle\langle\psi_j|,\qquad
+V=1-\sum_g\operatorname{Tr}T_g^2.
+$$
+The actual output of the matched decoder is
+$\bar\rho=\bigoplus_j a_jR_{g(j)}$. Write $d=D(\rho\Vert\bar\rho)$
+and let $W$ be its relative entropy variance.
+

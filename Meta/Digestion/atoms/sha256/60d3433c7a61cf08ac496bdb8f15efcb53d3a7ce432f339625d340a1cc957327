@@ -1,0 +1,67 @@
+**Theorem 772.1 (Pure source coefficient).** Uniformly over finite
+dimensions, cells and weights, every such sequence with $NV\to0$
+and $\limsup NW\le K$ satisfies
+$$
+\limsup_{N\to\infty}\frac{Nd}{\sqrt{NV}}\le\sqrt{K/2}
+$$
+on positive $V$ indices. For every $K>0$ there is equality with
+a fixed faithful retained marginal and a pure state entangled across
+the decoded label and its internal space.
+
+**Proof.** Let $j_*$ maximize $t_j$, write $t_{j_*}=1-e$, and put
+$g_*=g(j_*)$. The triangle inequality and $\sum_{j\in g}a_j=1$ give
+$$
+1-V\le\sum_g\Big(\sum_{j\in g}\sqrt{a_j}\,t_j\Big)^2
+ \le\sum_jt_j^2\le\max_jt_j.
+$$
+Thus $e\le V$. Also $1-V\le(1-e)^2+e^2$, so
+$e\le V/2+O(V^2)$ as $V\downarrow0$, with a uniform remainder. The
+triangle inequality also gives
+$\sqrt{1-V}\le \sqrt{a_{j_*}}(1-e)+e$. Consequently $a_{j_*}=1-O(V)$.
+
+Let $u=\psi_{j_*}/\sqrt{1-e}$ and let $v$ be a unit top eigenvector
+of $R_{g_*}$ with eigenvalue $r$. The decomposition
+$R_{g_*}=(1-e)|u\rangle\langle u|+B$ has $B\ge0$ and
+$\|B\|_{\rm op}\le e$. Rayleigh's inequality gives $r\ge1-e$. By
+projecting the eigenvector equation onto $u^\perp$, we obtain
+$\|(I-|u\rangle\langle u|)v\|\le e/(1-e)$.
+
+In the source spectral overlap law the atom $(j,k)$ carries mass
+$|\langle v_{gk},\psi_j\rangle|^2$ and log likelihood
+$L=-\log(a_jr_{gk})$, where $v_{gk}$ is an eigenvector of $R_g$
+with eigenvalue $r_{gk}$. Positive source mass has positive
+$a_jr_{gk}$ by support inclusion. The atom $(j_*,v)$ has likelihood
+$L=O(V)$, since $a_{j_*}r=1-O(V)$. Its complement has mass at most
+$e+e^2/(1-e)\le V/2+O(V^2)$. Fix a positive cutoff $M$. For all
+sufficiently small $V$, the positive tail $h=\Pr\{L>M\}$ lies in this
+complement. The contribution to the expectation from $L\le M$
+is $O_M(V)$. The mean and variance of the law are $d$ and $W$.
+Covariance with the tail indicator gives
+$$
+(1-h)d\le O_M(V)+\sqrt{Wh(1-h)}.
+$$
+Multiply by $N/\sqrt{NV}$ to obtain the asserted coefficient.
+
+For attainment take a retained qubit $R$, an internal qubit $F$,
+and a two-label register $L$. Choose $0<b<1$ and
+$\phi_0=\sqrt b\,|00\rangle+\sqrt{1-b}\,|11\rangle$ on $RF$.
+Put $\phi_1=(I\otimes X_F)\phi_0$, using the Pauli flip $X_F$.
+The vectors are orthogonal with the same faithful retained marginal.
+For $t=N^{-2}$, $w=\exp(-\sqrt{KN})$, take
+$$
+\psi_N=\sqrt{1-t}\,\phi_0\otimes|0\rangle
+            +\sqrt t\,\phi_1\otimes|1\rangle,\qquad
+\sigma_N=Q_{RF}\otimes\operatorname{diag}(1-w,w),
+$$
+where $Q_{RF}$ is a fixed faithful state whose $R$ marginal differs
+from that of $\phi_0$. The encoder traces $L$, and its ordinary Petz
+map relative to $\sigma_N$ reappends $\operatorname{diag}(1-w,w)$.
+The two nonzero source overlap atoms have masses $(1-t,t)$ and
+decoded eigenvalues $((1-w)(1-t),wt)$. The projected root gives
+$$
+V=1-(1-w)(1-t)^2-wt^2\sim2t.
+$$
+The first log likelihood is $O(t)$ and the second is
+$\sqrt{KN}+2\log N$. Thus $NW\to K$ and
+$Nd/\sqrt{NV}\to\sqrt{K/2}$. $\square$
+

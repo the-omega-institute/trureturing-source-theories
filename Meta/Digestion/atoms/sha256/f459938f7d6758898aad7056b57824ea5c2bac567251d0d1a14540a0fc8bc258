@@ -1,0 +1,11 @@
+**Corollary 772.2 (Mixed retained factor with a pure environmental
+factor).** Under trace-and-reappend erasure of a label with arbitrary
+positive weights, sources $P\otimes|\psi\rangle\langle\psi|$
+obey the same sharp coefficient. In this product case the relative
+logarithm on the source cancels the common retained factor, and
+the projected root includes the factor $\sqrt P$ of squared
+Hilbert–Schmidt norm one. Therefore $d,W,V$ are the pure-label
+quantities. Two labels with probabilities $(1-t,t)$ in the vector
+and decoder weights $(1-w,w)$, using the scales in Theorem 772.1,
+attain the coefficient since $V\sim2t$.
+

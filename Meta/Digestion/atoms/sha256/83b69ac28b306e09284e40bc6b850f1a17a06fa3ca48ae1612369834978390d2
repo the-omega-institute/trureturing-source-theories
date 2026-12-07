@@ -1,0 +1,22 @@
+## 773. Two actual alternative labels change the second-order optimum
+
+Let $X,Z$ be Pauli matrices on a qubit $R$. Fix faithful states
+$$
+P_\pm=(I+rZ\pm tX)/2,\qquad Q=(I+qZ)/2,
+$$
+where $0<q<1$, $rt\ne0$, and $r^2+t^2<1$. The two null states
+fail to commute with each other and with $Q$. Conjugation by $Z$
+exchanges them and fixes $Q$. Write $D_q=D(P_\pm\Vert Q)$ and
+$v_q=V(P_\pm\Vert Q)>0$ for their common relative entropy and
+variance. Faithfulness and $P_\pm\ne Q$ imply positive variance,
+since a scalar log difference would give $P_\pm=Q$.
+
+On a retained classical bit $F$, let $U=B(1/2)$ and
+$B(s)=\operatorname{diag}(1-s,s)$. Fix $0<s<1/2$ and put
+$$
+D_c=-\log(2\sqrt{s(1-s)}),\qquad
+\gamma=\tfrac12\log((1-s)/s),\qquad D_*=D_q+D_c .
+$$
+The retained nulls are $P_\pm\otimes U$ and the two alternatives
+are $Q\otimes B(s)$ and $Q\otimes B(1-s)$.
+

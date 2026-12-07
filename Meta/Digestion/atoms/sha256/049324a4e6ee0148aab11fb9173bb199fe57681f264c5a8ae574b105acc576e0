@@ -1,0 +1,73 @@
+**Theorem 773.1 (Exact composite second-order law).** At fixed
+$0<\epsilon<1$, let $\beta_N(\epsilon)$ be the smallest maximum
+type-II error over the two $N$-copy alternatives, among tests with
+type-I error at most $\epsilon$ on each $N$-copy null. Then
+$$
+-\log\beta_N(\epsilon)=ND_*+\sqrt N\,x_\epsilon+o(\sqrt N),
+\qquad
+\Pr\{G_q-\gamma|G|\le x_\epsilon\}=\epsilon,
+\tag{773.1}
+$$
+where $G_q\sim N(0,v_q)$ and $G\sim N(0,1)$ are independent.
+Removing either alternative strictly increases the second-order
+coefficient, which becomes $\sqrt{v_q+\gamma^2}\,\Phi^{-1}(\epsilon)$.
+
+**Proof.** At the target type-II budget
+$b_N=\exp(-ND_*-\sqrt N x)$, consider the minimum maximum type-I
+error. Twirl the test by flipping every flag bit. The two nulls are
+fixed and the alternatives are exchanged. Pinch on the flag string.
+The resulting optimum equals the optimum with the one alternative
+$Q^{\otimes N}\otimes\nu_N$, where $\nu_N$ is the equally weighted
+mixture of the two product flag laws. Indeed, a test against the
+mixture can be symmetrized to give identical costs for both alternatives.
+
+Write $U_N$ for the uniform flag law and $S_N$ for the number of zero
+flags minus the number of one flags. The likelihood ratio is
+$$
+R_N(y)=\frac{\nu_N(y)}{U_N(y)}=e^{-ND_c}\cosh(\gamma S_N(y)).
+$$
+A flag-conditioned test at budget $b_N/R_N(y)$ against $Q^{\otimes N}$
+has rate $ND_q+\sqrt N\,u_N(y)$ with
+$$
+u_N(y)=x+\frac{\log\cosh(\gamma S_N(y))}{\sqrt N}.
+$$
+For either fixed qubit null let $\alpha_N(u)$ be the least type-I
+error against $Q^{\otimes N}$ at budget $\exp(-ND_q-\sqrt N\,u)$.
+Li's binary second-order theorem gives
+$\alpha_N(u)\to\Phi(u/\sqrt{v_q})$ for every real $u$. Monotonicity,
+the continuity of the limit and its two tail limits make the
+convergence uniform on $\mathbb R$. The two binary error functions
+are equal by the $Z$ conjugation.
+[Li, Theorem 2](https://arxiv.org/html/1208.1400v3#Thmtheorem2)
+
+For achievability at flag $y$, take one binary effect for each
+null at the smaller budget $\delta b_N/(2R_N(y))$. With $A_y$
+their sum, use $A_y(A_y+\delta I)^{-1}$. This effect dominates
+each constituent effect divided by $1+\delta$, since
+$A\mapsto I-\delta(A+\delta I)^{-1}$ is operator monotone, and
+it is bounded above by $A_y/\delta$. The flag-conditioned cost
+is therefore at most $b_N/R_N(y)$ and each null rejection is at most
+$\alpha_N(u_N(y)+\log(2/\delta)/\sqrt N)+\delta$.
+Integrating over flags gives the direct bound.
+
+For the converse let $\beta_y$ denote the conditional cost of any
+feasible test. The expectation of $R_N(y)\beta_y$ under $U_N$ is
+at most $b_N$. For every $\eta>0$, outside a set of $U_N$ mass at most
+$e^{-\eta}$, the conditional cost is at most $e^\eta b_N/R_N(y)$.
+The rejection on either null is therefore bounded below by
+$\mathbb E_{U_N}\alpha_N(u_N(y)-\eta/\sqrt N)-e^{-\eta}$.
+Choose $\delta=N^{-1}$ and $\eta=2\log N$. Uniform binary convergence,
+$S_N/\sqrt N\Rightarrow G$ and
+$|\log\cosh z-|z||\le\log 2$ give both bounds the common limit
+$\mathbb E\Phi((x+\gamma|G|)/\sqrt{v_q})$. This is the continuous,
+strictly increasing distribution function in (773.1), so inversion
+gives the stated exponent.
+
+With one alternative the ratio is $e^{-ND_c\pm\gamma S_N(y)}$.
+The same conditional direct and converse bounds replace $|G|$
+by a signed $G$. For every real $x$ the two-alternative rejection
+limit is strictly larger, since $\gamma|G|\ge\gamma G$ with
+strict inequality for $G<0$ and $\Phi$ is strictly increasing.
+This proves the strict second-order loss at every fixed $\epsilon$.
+$\square$
+
