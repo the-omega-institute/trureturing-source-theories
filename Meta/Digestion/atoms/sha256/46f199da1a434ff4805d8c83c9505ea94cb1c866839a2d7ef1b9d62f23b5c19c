@@ -1,0 +1,120 @@
+## 768. Provenance, independent audit, validation and remaining scope
+
+The source proof is the local note *Triangular likelihood geometry and
+operational limits of matched Petz recovery*, dated 7 December 2026,
+`proof.txt`, SHA-256
+`d74888e67c394e7e36e58bb090fe701350491ae3b68330a10bc1254b692fd84a`.
+The present continuation independently audits and renders its substantive
+results. In particular it checks the $t=-\infty,0,+\infty$ classification
+endpoints, the full-versus-removed variance distinction, the fixed
+$3/4:1/4$ retained proportions, the fair whole-row mixture and half-distance
+deficiency factor, the negative entropy-center shift, and the exact-budget
+$r=1$ plateau. Section 766 explicitly retains both the Taylor remainder
+$O(r_N^{3/2}/\sqrt N)$ and the tilted-window error in its moderate-deviation
+proof; neither is replaced by an inadequate $O(\log N)$ single-mass bound.
+
+The sibling `../owner/petz-hidden-steins-shift.txt`, SHA-256
+`5063befab2eedbdefb3f77a4b198613a7a41ef6af7ae9ee8a2088abf9bcae890`,
+independently derives the binary fixed-type-I hidden shift. Its
+$w_N=p_N\exp[-\gamma/(\sqrt N p_N)]$ with $p_N=N^{-2}$ is exactly
+(765.1) with $\gamma=c_*$. Its retained variance, denoted $W$ there,
+is $v_0$ here. Its no-occurrence weights $a_N,b_N$ are our
+$\pi_p,\pi_w$, and its squeeze is exactly (765.6), including the
+$\alpha/\pi_p$ argument and the $\pi_w$ factor. Its proposed extra
+alternative is not used to prove our two-null/one-alternative example;
+that example is proved directly above. No general noncommuting composite
+Stein front follows from either argument.
+
+The immutable source reads were checked locally, with lazy fetching and
+optional Git locks disabled; there was no remote access. All six exact
+blob lengths and SHA-256 values matched `source-provenance.json`:
+
+| Pinned source | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Theory, Ordinary Petz continuation IX | 220521 | `fd46478868057b5727a4af71834022652e5ec70b6f244219b268da0fdd358bd9` |
+| Theory, Jacobi KMS Active Label Cutoff | 413905 | `944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077` |
+| Theory, Yang State Order Regulator Independence | 103834 | `5163c315cecfa4202ff07734fd249e78232506449de0ba9818cbf6cdbf844934` |
+| Main, `PetzBenchmarkDecoder.lean` | 25763 | `a496b9d1e2dc66703eee222a078e39ab586e9c2acae44f23bb41f8be8014f3b9` |
+| Main, `PetzFixedMarginalNoise.lean` | 26881 | `c85ba168f5f2a891a2276c9e4f90ea90bd00c10af7f8ff32509885d1f448eebc` |
+| Main, `lake-manifest.json` | 3573 | `7195531ee8b74c6bc0de837e98b848be01b6de88b44901b1e0eadaa93737f21c` |
+
+The Theory pin in this table is
+`87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db`; the main pin is
+`b998d096698276e072f2952749bac47d03849c46`. The latter manifest was
+read back to verify the exact mathlib pin
+`56a005855ea17e0b0958f73ec801ae140b0a1679`.
+[Ordinary decoder and benchmark transport](https://github.com/the-omega-institute/trureturing/blob/b998d096698276e072f2952749bac47d03849c46/D5/S3/Quantum/Recovery/LocalCompression/PetzBenchmarkDecoder.lean)
+and
+[faithful fixed-marginal noise](https://github.com/the-omega-institute/trureturing/blob/b998d096698276e072f2952749bac47d03849c46/D5/S3/Quantum/Recovery/LocalCompression/PetzFixedMarginalNoise.lean)
+supply the main-library context, not formal proofs of these triangular
+results.
+
+Prior-result attribution is essential. Theory IX §§754–756 already
+establish the actual-cell entropy identity, sharp entropy envelope,
+spectral-tail criterion, full two-coordinate region, faithful fixed
+marginals, Poisson/Gaussian pair distances, entropy escape at $z=0$, and
+the three-label common reverse bounds. Theory IX §§757–761 treats a
+separate credited recovered-reference scalar optimization, preparation
+ranks and cubic/fourth-order transfer; none of that is claimed anew.
+The additions here are the complete three-coordinate surface, the
+bounded-variance covariance control and sharp entropy frontier, the
+actual entropy-centered fixed-error and moderate testing obstructions,
+and the attained exact-budget curve in the divergent-count regime.
+
+At the same immutable Theory pin,
+[Jacobi KMS Active Label Cutoff](https://github.com/the-omega-institute/trureturing-source-theories/blob/87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md),
+especially §§2–3, 15, 27–28, 47 and 52–56, already addresses connected
+Gibbs/Petz labels, correlated scores, physical entropy drifts and a binary
+error-level switch. Its actual fermionic Gaussian recovery and arithmetic
+mixture spectrum are different physical objects. The commuting examples
+here do not solve its unrestricted critical two-alternative optimum or
+its remaining common-block operator problem.
+[Yang State Order Regulator Independence](https://github.com/the-omega-institute/trureturing-source-theories/blob/87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db/docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md),
+especially §§8, 10, 12 and 14–16, already records norm recovery without
+entropy convergence, boundary Poisson Stein laws and observed-clock
+calibration curves and plateaux. Its fixed ambient split-Ising/type-III
+states, reverse-null orientation and Poisson clocks differ from our
+forward-null moving faithful Bernoulli tensor powers. No regulator
+independence, interior Green-surface formula or unresolved Yang
+test-operator identity is settled here.
+
+The pre-existing finite replay `replay.py`, SHA-256
+`9c8011337e23296f62a331f3a547662b260e1afa9a960383e54f3ed7c7b9c7b0`,
+records 423 passing assertions in `replay.log` and `replay.json`.
+Their SHA-256 values are respectively
+`6e4133f723b6ede24d37db3040a3c30aea28bae37585fb9f4e414804dd85ef20`
+and `16086c0cc4acc71db31045afbd797b1fe105c35fab23fd77c99e189d538c3d8d`.
+The source manifest's SHA-256 is
+`1e3e6075d9e7025a1cd3338b495ad4fd832286d4bd072d197154ff7bd7b9ce58`.
+It records the exact local blob access described above. The replay uses
+75-digit `mpmath` and logarithmic reference probabilities for rare-event
+identities, so exact positive probabilities are not replaced by numerical
+zero. Its matrix checks use 20 faithful four-by-four physical pairs and
+eight noncommuting auxiliary pairs; the other checks cover the surface,
+frontier, covariance bounds, Poisson/Gaussian distances, three-label
+decoder, centered CDF gap, finite optimal count-space tests and feasible
+rules approaching the exponent curve. The finite composite linear
+programs have $N=4,6,8$. The exponent-curve examples have $r=0.2,0.6$
+and $N=10^4,10^6,10^8$; these examples do not themselves certify the
+analytic endpoints or universal optimality.
+
+For this audit the seven numerical check routines were also re-executed
+without invoking the replay's artifact-writing entry point or provenance
+writer. Their 419 finite assertions passed; the four original provenance
+assertions were instead covered by the independent exact-blob and
+manifest checks above. This re-execution is a check of the supplied
+replay, not an independent numerical implementation. Numerical matrix
+residuals, LP success and sampled convergence are consistency evidence;
+the general inequalities, classification and optimal asymptotics rest
+on the proofs in §§762–767.
+
+Only the covariance statement uses noncommuting overlap laws. These are
+pairwise spectral auxiliary laws; they need not come from a common POVM
+and do not furnish simultaneous scores for multiple alternatives. All
+joint-score and testing-optimality statements above use the explicitly
+commuting physical models, where dephasing is sufficient. No general
+quantum multivariate CLT or composite Stein theorem is inferred.
+Sharpness of the general-cell $\sqrt2$ coefficient, noncommuting analogues
+of the complete surface or composite testing laws, finer moving-budget
+transition scales and finite-$N$ prefactors for M2 remain unproved here.
+

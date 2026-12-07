@@ -1,0 +1,62 @@
+**Theorem 766.1 (attained optimal moderate expansion).** At the exact budget
+$\alpha_N$, the binary and the displayed composite optimum both obey
+$$
+\begin{aligned}
+ H_N(\alpha_N)&=ND_0-\sqrt{2v_0}\,b_N+o(b_N),\\
+ \min_i D(\rho_{i,N}^{\otimes N}\Vert\sigma_N^{\otimes N})
+      &=ND_0+c_*b_N+o(b_N),\\
+ \frac{H_N(\alpha_N)-\min_i D(\rho_{i,N}^{\otimes N}\Vert
+                                  \sigma_N^{\otimes N})}{b_N}
+      &\longrightarrow-\sqrt{2v_0}-c_*.
+\end{aligned}                                                    \tag{766.2}
+$$
+The minimum has one term in the binary case. The recovered optimum has
+coefficient $-\sqrt{2v_0}$ at center $ND_0$.
+
+**Proof.** For each fixed $a>0$, the retained score satisfies
+$$
+ \log\Pr_P\{T_N-ND_0\leq-a\sqrt{Nr_N}\}
+       =-\frac{a^2}{2v_0}r_N+o(r_N).                \tag{766.3}
+$$
+Here is a proof that also covers arbitrarily slowly growing $r_N$.
+The threshold corresponds to a retained zero frequency
+$q_N=3/4-a\sqrt{r_N/N}/(2\log3)$, up to lattice rounding. Chernoff
+bounds give the upper bound with exponent $ND(B(q_N)\Vert B(3/4))$.
+For the lower bound tilt to the Bernoulli law of parameter $q_N$ and
+sum a window of width a fixed positive multiple of $\sqrt N$ immediately
+below its mean. Its tilted probability is bounded below, by the binomial
+CLT, while the log change of density across the window is $O(\sqrt{r_N})$.
+Taylor expansion gives
+$$
+ ND(B(q_N)\Vert B(3/4))
+  =\frac{a^2}{2v_0}r_N+O(r_N^{3/2}/\sqrt N).
+$$
+Both this Taylor remainder and the tilted-window error are $o(r_N)$.
+Lattice rounding is harmless. This avoids an $O(\log N)$ single-mass
+error, which would not suffice for slowly growing $r_N$.
+
+Take the score threshold $ND_0-(1+\eta)\sqrt{2v_0}\,b_N$, for fixed
+$\eta>0$. Its null rejection is below $\alpha_N$ for all sufficiently
+large $N$, so (765.11) gives the achievable retained exponent bound.
+For the converse use $A=ND_0-(1-\eta)\sqrt{2v_0}\,b_N$ in the second
+inequality of (765.11). Its lower-tail probability is exponentially
+larger than $\alpha_N$, and the logarithm of the bracket has size
+$O(r_N)=o(b_N)$. Let $\eta\downarrow0$. Feasible thresholds with
+$\eta=\eta_N\downarrow0$ can be chosen by a diagonal argument, so the
+coefficient is attained by actual tests, not merely bounded.
+
+For either original null, $\log\pi_p=O(N^{-1})$ and
+$-\log\pi_w=o(1)$. Replacing $\alpha_N$ by $\alpha_N/\pi_p$ changes
+its negative logarithm to $r_N+\log\pi_p=r_N+o(1)$.
+The exact squeeze (765.6) therefore transfers both sides of the retained
+optimal expansion, including the composite converse, with no comparison
+of the absolute simulation error to $\alpha_N$.
+Finally $\log(p_N/w_N)=c_*Nb_N$, so the first null's removed entropy
+is $c_*b_N+o(b_N)$ and the second's is $2c_*b_N+o(b_N)$.
+This proves (766.2). $\square$
+
+Here $NW_N\sim c_*^2Nb_N^2=c_*^2N^2r_N$ for the first null. Thus neither
+this theorem nor §765 contradicts the bounded-$NW$ result of §764.
+The exact conditioning argument, rather than a rate-blind trace-distance
+estimate, is what controls an exponentially small type I budget.
+

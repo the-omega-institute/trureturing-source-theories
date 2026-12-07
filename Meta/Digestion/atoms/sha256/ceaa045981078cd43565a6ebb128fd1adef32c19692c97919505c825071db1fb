@@ -1,0 +1,21 @@
+# Ordinary Petz marginal noise and boundary testing — continuation X
+
+> **Permanent source contract.** The atomizer is `generic-v1`. This
+> manuscript is a reference input containing ordinary mathematical
+> proofs and finite computational checks. Formalization and freezing are
+> recorded in the main repository. Once published, its existing text
+> and numbering remain fixed; additions and corrections follow the
+> final append anchor in new numbered sections.
+
+This volume begins at §762. Its physical model, root-projection variance,
+entropy-tail criterion and three-label decoder authority are those of
+[Continuation IX, §§754–756](https://github.com/the-omega-institute/trureturing-source-theories/blob/87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IX.md#754-the-sharp-entropy-envelope-for-actual-cell-decoding),
+at immutable Theory revision `87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db`.
+Continuation IX ends at §761; none of its sections is replaced here.
+The main-library pin is `b998d096698276e072f2952749bac47d03849c46`, with
+mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` as recorded in that
+main commit's manifest. All logarithms are natural. Entropies and scores
+are in nats, likelihood variances in squared nats, and statistical distance
+is one half of trace norm. These are ordinary analytic proofs; the pins
+are provenance, not a claim of new kernel verification.
+

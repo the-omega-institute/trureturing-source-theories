@@ -1,0 +1,22 @@
+## 767. A sharp type-I exponent curve when the rare count diverges
+
+Model M2 keeps (762.1) but chooses a different regime. Let
+$a_N\to\infty$, $a_N=o(N)$, $\theta>0$, and put
+$$
+ p_N=\frac{a_N}{N},\qquad
+ w_N=p_N\exp\!\left(-\theta\frac{N}{a_N}\right).
+                                                               \tag{767.1}
+$$
+The example $a_N=\sqrt N$ is explicit. Every finite-index state is
+faithful after harmless early-index adjustments. In this regime
+$$
+ d_N\to\theta,\qquad NV_N\sim a_N\to\infty,
+ \qquad\tau_N\to1,\qquad\delta_N\to\tfrac12.         \tag{767.2}
+$$
+Indeed source counts concentrate near $a_N$, whereas the alternative mean
+is $a_Ne^{-\theta N/a_N}=o(a_N)$. That mean need not tend to zero; no
+Poisson-zero approximation is assumed. Separating the counts at $a_N/2$
+proves $\tau_N\to1$, and (763.2) gives the deficiency limit.
+This is outside the matched-convergence regime of §§765–766 and outside
+the finite-triple surface of §762.
+

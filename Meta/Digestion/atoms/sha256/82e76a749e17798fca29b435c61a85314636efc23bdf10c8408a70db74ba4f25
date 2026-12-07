@@ -1,0 +1,52 @@
+## 762. The complete finite entropy, root-variance and likelihood-variance surface
+
+Keep exactly the faithful two-qubit experiment of (754.7)–(754.8):
+$$
+\begin{aligned}
+ P&=\operatorname{diag}(3/4,1/4),&
+ Q&=\operatorname{diag}(1/4,3/4),&
+ B(p)&=\operatorname{diag}(1-p,p),\\
+ \rho(p)&=P\otimes B(p),&
+ \sigma(w)&=Q\otimes B(w),&
+ C&=\operatorname{Tr}_E,\\
+ D_w(X)&=X\otimes B(w),&
+ Y(w)&=D_wC\rho=P\otimes B(w).
+\end{aligned}                                                    \tag{762.1}
+$$
+At every finite index, $0<p,w<1$. The environmental encoder merges its two
+labels. Direct substitution in the ordinary, zero-rotation Petz formula
+for $C$ and $\sigma(w)$ gives literally $D_w$. In particular
+$D_wC\sigma=\sigma$, $C\rho=CY=P$, and $C\sigma=Q$. Thus the retained
+marginals remain fixed, distinct and faithful. We use both physical pairs
+$(\rho,\sigma)$ and $(Y,\sigma)$ with this same reference; the removed
+pair is $(\rho,Y)$.
+
+Define the actual removed entropy, affinity, root-projection variance,
+one-copy score parameters, and removed log-likelihood variance by
+$$
+\begin{aligned}
+ d&=D(\rho\Vert\sigma)-D(P\Vert Q)
+   =D(\rho\Vert Y)=D(B(p)\Vert B(w)),\\
+ A&=\sqrt{pw}+\sqrt{(1-p)(1-w)},\qquad V=1-A^2,\\
+ c&=\log\frac{1-p}{1-w},\qquad
+ \ell=\log\frac{p(1-w)}{w(1-p)},\qquad
+ W=p(1-p)\ell^2.
+\end{aligned}                                                    \tag{762.2}
+$$
+Here $V$ is the root-projection variance of §754; it is not $W$. For a row
+of $N$ copies and $K\sim\operatorname{Bin}(N,p)$, the removed score is
+$$
+ S_N=Nc+\ell K,\qquad \mathbb E_\rho S_N=Nd,
+ \qquad\operatorname{Var}_\rho S_N=NW.                 \tag{762.3}
+$$
+The full $\rho:\sigma$ score adds an independent retained score $T_N$.
+Its retained mean and variance per copy are exactly
+$$
+ D_0=D(P\Vert Q)=\frac{\log3}{2},\qquad
+ v_0=\operatorname{Var}_P\log(P/Q)=\frac34(\log3)^2.
+                                                               \tag{762.4}
+$$
+For example $T_N=(2J-N)\log3$ with $J\sim\operatorname{Bin}(N,3/4)$.
+The full variance is $N(v_0+W)$; bounded $NW$ below always refers to the
+removed score, not to this full variance.
+

@@ -1,0 +1,100 @@
+**Theorem 762.1 (complete finite triple classification).** Suppose all three
+limits
+$$
+ \lambda=\lim_{N\to\infty}Nd_N,\qquad
+ z=\lim_{N\to\infty}NV_N,\qquad
+ u=\lim_{N\to\infty}NW_N
+                                                               \tag{762.5}
+$$
+are finite. Set
+$$
+ F(t)=\frac{t}{1-e^{-t/2}},\quad F(0)=2,\qquad
+ G(t)=\frac{t-1+e^{-t}}{(1-e^{-t/2})^2},\quad G(0)=2.
+                                                               \tag{762.6}
+$$
+Both functions are strictly increasing on $\mathbb R$, with endpoint
+values $F(-\infty)=0$, $G(-\infty)=1$, and $F(+\infty)=G(+\infty)=+\infty$.
+The set of attainable finite triples, in the order $(\lambda,z,u)$, is
+exactly
+$$
+ \{(0,0,u):u\geq0\}
+ \ \cup\
+ \{(zG(t),z,zF(t)^2):z>0,\ -\infty\leq t<+\infty\}.
+                                                               \tag{762.7}
+$$
+For $z>0$, the values of $z,u$ uniquely determine $\lambda$. The Gaussian
+line is $u=4z$, $\lambda=2z$; the endpoint $u=0$, $z>0$ has $\lambda=z$.
+In particular bounded limiting removed variance rules out every
+$(\lambda,0)$ with $\lambda>0$ from the larger two-coordinate region
+of Theorem 756.1.
+
+**Proof.** The exact identity
+$$
+ V=\bigl(\sqrt{p(1-w)}-\sqrt{w(1-p)}\bigr)^2          \tag{762.8}
+$$
+implies that $V\to0$ forces $p-w\to0$. Extract a subsequence with a common
+limit of $p,w$. At an interior limit, Taylor expansions, uniform on compact
+interior intervals, give
+$$
+ d\sim\frac{(p-w)^2}{2w(1-w)},\qquad
+ V\sim\frac{(p-w)^2}{4w(1-w)},\qquad
+ W\sim\frac{(p-w)^2}{w(1-w)}.                       \tag{762.9}
+$$
+When $z>0$ this gives $\lambda=2z,u=4z$. A common limit at one reduces
+to a limit at zero by complementing both environmental bits; the three
+quantities and the score laws are invariant under this simultaneous
+relabeling.
+
+At a common zero limit put $a_N=Np$, $b_N=Nw$ and $t_N=\log(p/w)$.
+Conjugating the two square-root differences in (762.8) shows, uniformly
+in their ratio,
+$$
+ NV=(\sqrt{a_N}-\sqrt{b_N})^2(1+o(1)).              \tag{762.10}
+$$
+Indeed the ratio of the unsquared differences is
+$(\sqrt p+\sqrt w)/(\sqrt{p(1-w)}+\sqrt{w(1-p)})\to1$.
+Pass to a further subsequence with an extended-real limit for $t_N$.
+If $t_N\to t\ne0$ is finite and $z>0$, then
+$$
+ a_N\to a=\frac{z}{(1-e^{-t/2})^2},\qquad
+ b_N\to b=ae^{-t},\qquad
+ Nd\to at+b-a=zG(t),\quad NW\to at^2=zF(t)^2.
+                                                               \tag{762.11}
+$$
+The complementary probabilities contribute $b-a$ to the entropy limit.
+If $t_N\to0$, expansion in $(p-w)/w\to0$, including the complementary
+term, gives $d/V\to2$ and $W/V\to4$ whenever $NV\to z>0$.
+If $t_N\to+\infty$, (762.10) forces $a_N\to z$ and $NW\to+\infty$,
+which is excluded. If $t_N\to-\infty$, it forces $b_N\to z$,
+$a_N=b_Ne^{t_N}\to0$, and $a_Nt_N^2,a_Nt_N\to0$. Hence $u=0$,
+$\lambda=z$. For $z=0$, the finite inequality (764.5) below gives
+$\lambda=0$ whenever $NW$ stays bounded.
+
+To check uniqueness and the analytic endpoints, write $x=e^{-t/2}$.
+Away from zero the numerator determining the sign of $F'(t)$ is
+$1-e^{-t/2}(1+t/2)>0$. Also
+$$
+ \frac{dG}{dx}=\frac{2(x-x^{-1}-2\log x)}{(1-x)^3}<0
+ \quad(x\ne1).                                      \tag{762.12}
+$$
+The numerator inside the parentheses vanishes at one and has derivative
+$(x-1)^2/x^2$. The continuous expansions are
+$F(t)=2+t/2+O(t^2)$ and $G(t)=2+t/3+O(t^2)$.
+As $t\to-\infty$ their limits are $0,1$; as $t\to+\infty$ they are
+asymptotic to $t,t-1$. Strict monotonicity of $F$ now fixes $t$ from
+$u/z$ and fixes $\lambda$ on every subsequence. This also covers sequences
+whose probabilities have no common limit before subsequence extraction.
+
+For attainment with $z>0$ and finite $t\ne0$, use $p=a/N,w=b/N$ from
+(762.11). At $t=0$, use $w=1/2,p=1/2+\sqrt{z/N}$. At $t=-\infty$,
+use $p=N^{-2},w=z/N$. For $(0,0,u)$ with $u>0$, use
+$$
+ p=N^{-2},\qquad w=p\exp(-\sqrt{uN});\qquad
+ NV\sim N^{-1},\quad Nd\sim\sqrt{u/N},\quad NW\to u.
+                                                               \tag{762.13}
+$$
+For $u=0$, use $p=N^{-3},w=2N^{-3}$. Replace only finitely many early
+indices by distinct interior probabilities when necessary. Every
+realization has the exact $P,Q,C,D_w,Y$ of (762.1), and the three physical
+labels are faithful and eventually distinct. $\square$
+

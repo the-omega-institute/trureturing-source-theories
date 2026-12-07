@@ -1,0 +1,58 @@
+**Theorem 764.1 (overlap covariance bound).** Every such finite pair obeys
+$$
+ d\leq-2\log A+\sqrt{W(A^{-2}-1)}.                 \tag{764.3}
+$$
+For an actual-cell triangular row, writing $u_N=NW_N$, $z_N=NV_N$, it follows
+that
+$$
+ Nd_N\leq-2N\log(1-V_N)
+       +\sqrt{u_Nz_N\frac{2-V_N}{(1-V_N)^2}}.        \tag{764.4}
+$$
+Consequently bounded $NW_N$ and matched recovery $\tau_N\to0$ imply
+$Nd_N\to0$ throughout this actual-cell scope, and hence
+$NT_{M,N}\to0$ for every fixed $M>0$ in §755.
+On the specific two-qubit family the stronger finite bound is
+$$
+ Nd_N\leq-N\log(1-V_N)+\sqrt{\frac{u_Nz_N}{1-V_N}}.  \tag{764.5}
+$$
+If $z_N\to0$ and $\limsup u_N\leq K<\infty$, then
+$$
+ \limsup_{\substack{N\to\infty\\ z_N>0}}
+ \frac{Nd_N}{\sqrt{z_N}}\leq\sqrt K.                \tag{764.6}
+$$
+Indices with $z_N=0$ have $d_N=0$. For every $K>0$ the leading constant
+one in (764.6) is attained within the faithful fixed-marginal family.
+
+**Proof.** Put $f=e^{-L/2}$, $h=-2\log A$ and
+$q_{ij}=\sqrt{a_{ij}b_{ij}}/A$. Then
+$\mathbb E_af=A$ and $\mathbb E_af^2\leq1$; the inequality allows decoded
+mass outside positive source atoms. Jensen gives $d\geq h$, while
+$$
+ 0\leq D(q\Vert a)=-\tfrac12\mathbb E_qL-\log A
+ \quad\Longrightarrow\quad\mathbb E_qL\leq h.
+$$
+Thus $\operatorname{Cov}_a(L,f)=A(\mathbb E_qL-d)\leq A(h-d)$.
+Cauchy–Schwarz and $\operatorname{Var}_af\leq1-A^2$ give (764.3).
+Apply it at one copy and multiply by $N$:
+$$
+ Nd_N\leq-2N\log A_N
+   +\sqrt{(NW_N)N(A_N^{-2}-1)}.                    \tag{764.7}
+$$
+Here $A_N$ denotes the one-copy affinity in row $N$, not a tensor-product
+affinity. This is at least as strong as applying (764.3) to the entire
+product: $A_N^{-2N}-1\geq N(A_N^{-2}-1)$.
+The cell inequality $A_N\geq1-V_N$ of (754.5) gives (764.4).
+The matched criterion is $\tau_N\to0$ if and only if $z_N\to0$, so both
+terms in (764.4) vanish when $u_N$ is bounded. The spectral-tail conclusion
+then follows from $T_{M,N}\leq d_N$; this is a sufficient condition for
+entropy preservation, not a replacement for the necessary and sufficient
+criterion of §755.
+
+For (762.1), $A_N^2=1-V_N$ exactly, proving (764.5).
+Divide by $\sqrt{z_N}$ and use
+$-N\log(1-V_N)=z_N(1+o(1))$ to obtain (764.6).
+Take $p=N^{-2},w=p\exp(-\sqrt{KN})$ in (762.13). It gives
+$NW\to K$ and $Nd/\sqrt{NV}\to\sqrt K$, proving sharpness.
+No sharpness claim is made for the $\sqrt2$ coefficient implicit in the
+broader cell estimate. $\square$
+

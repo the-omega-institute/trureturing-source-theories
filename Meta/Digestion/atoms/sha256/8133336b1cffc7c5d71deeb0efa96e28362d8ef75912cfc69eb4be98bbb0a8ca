@@ -1,0 +1,99 @@
+**Theorem 767.1 (attained exact-budget exponent curve).** For a fixed $r>0$
+impose the exact type I budget $\alpha_N=e^{-ra_N}$ on the binary
+$\rho_N^{\otimes N}:\sigma_N^{\otimes N}$ experiment. Then the optimum
+over all collective effects satisfies
+$$
+ \lim_{N\to\infty}\frac{H_N(\alpha_N)}{N}
+       =D_0+\theta t_r,\qquad
+ \begin{cases}
+  1-t_r+t_r\log t_r=r,\quad 0<t_r<1,&0<r<1,\\
+  t_r=0,&r\geq1.
+ \end{cases}                                                    \tag{767.3}
+$$
+For $0<r<1$ the explicit branch is
+$$
+ t_r=\frac{r-1}{\mathcal W_{-1}((r-1)/e)},            \tag{767.4}
+$$
+where $\mathcal W_{-1}$ is the negative real Lambert branch, not the
+likelihood variance $W$. The curve is continuous, strictly decreasing
+for $0<r<1$, and has plateau $D_0$ at $r=1$ and above. Its $r=0$
+endpoint is also attained: if $\alpha_N\to0$ and
+$-\log\alpha_N=o(a_N)$, then $H_N(\alpha_N)/N\to D_0+\theta$.
+
+**Proof.** Define $I(t)=1-t+t\log t$ on $0<t<1$, with continuous values
+$I(0)=1$, $I(1)=0$. Its derivative is $\log t<0$, proving existence,
+uniqueness and the endpoints of $t_r$. Substitution proves (767.4).
+For a source count $K\sim\operatorname{Bin}(N,a_N/N)$ and fixed $0<t<1$,
+Stirling's formula and the binomial Chernoff bound give
+$$
+\begin{aligned}
+ \log\Pr_p(K\leq ta_N)&=-a_NI(t)+o(a_N),\\
+ \log\Pr_p(K=\lfloor ta_N\rfloor)&=-a_NI(t)+o(a_N).
+\end{aligned}                                                    \tag{767.5}
+$$
+Errors $O(a_N^2/N+\log a_N)$ are $o(a_N)$; integer rounding contributes
+only a lower-order term. Under the alternative, for any integers
+$k_N/a_N\to t>0$,
+$$
+ -\frac1N\log\Pr_w(K=k_N)\to\theta t,\qquad
+ -\frac1N\log\Pr_w(K\geq k_N)\to\theta t.          \tag{767.6}
+$$
+For example the count likelihood identity is
+$\Pr_p(K=k)/\Pr_w(K=k)=\exp(Nc_N+\ell_N k)$.
+Here $Nc_N=O(a_N)=o(N)$, $\ell_Na_N/N\to\theta$, and the source
+single mass has logarithm $O(a_N)=o(N)$. This gives the first limit.
+Alternatively, and for the matching tail upper bound, expand
+$ND(B(k_N/N)\Vert B(w_N))$: its leading term is $\theta tN$ and
+the remainder is $o(N)$. Chernoff plus the first tail mass prove the
+second limit. These arguments allow a divergent alternative mean.
+
+For $0<r<1$, choose integer thresholds $k_N/a_N\to t_r$ from below,
+slowly enough that $\Pr_p(K<k_N)\leq\alpha_N/2$. This is possible
+because $I(t)>r$ for $t<t_r$, and the finite Chernoff errors can be
+absorbed by the slowly decreasing margin. Independently use a retained
+likelihood test with rejection at most $\alpha_N/2$. Its exponent divided
+by $N$ tends to $D_0$, since $ra_N+\log2\to\infty$ and is $o(N)$, as
+proved in §766. Accept the full null exactly when both tests accept.
+The union bound enforces the exact budget and independence multiplies
+the alternative costs. Equation (767.6) gives the attained lower bound
+$D_0+\theta t_r$ for the optimal exponent. For $r\geq1$, ignoring $E$
+attains $D_0$.
+
+For the converse at $0<r<1$, fix $t\in(t_r,1)$ and
+$k_N=\lfloor ta_N\rfloor$. Its source probability is
+$m_N=\exp(-a_NI(t)+o(a_N))$, so $\alpha_N/m_N\to0$.
+Conditional on $K=k_N$, environmental strings are uniform under both
+hypotheses. Averaging an arbitrary dephased effect over them gives a
+retained effect with rejection at most $\alpha_N/m_N\to0$.
+Such a retained effect has alternative acceptance at least
+$\exp[-N(D_0+o(1))]$ at the exponential scale. To see this directly,
+on $\{T_N\leq N(D_0+\eta)\}$ its accepted null mass is $1-o(1)$ by
+the law of large numbers, so change of measure gives the lower bound
+$e^{-N(D_0+\eta)}(1-o(1))$. Multiply by the alternative probability
+of the count from (767.6), then let $\eta\downarrow0$. Thus
+$\limsup H_N/N\leq D_0+\theta t$; send $t\downarrow t_r$.
+For $r\geq1$, every fixed $0<t<1$ has $I(t)<1\leq r$, so the same
+argument followed by $t\downarrow0$ gives $\limsup H_N/N\leq D_0$.
+This includes the exact boundary $r=1$ without assuming an error-budget
+slack at that boundary.
+
+At the $r=0$ endpoint, choose $t_N\uparrow1$ so slowly that
+$a_N(1-t_N)^2$ dominates $-\log\alpha_N$ and tends to infinity.
+A finite binomial Chernoff bound makes the environmental rejection at
+most $\alpha_N/2$; a retained test at budget $\alpha_N/2$ has rate
+$D_0$. Equation (767.6), now with $k_N/a_N\to1$, gives attainment
+of $D_0+\theta$. Conversely the full source likelihood divided by $N$
+converges in probability to $D_0+\theta$, since $K/a_N\to1$,
+$\ell_Na_N/N\to\theta$, and $c_N\to0$. Change of measure on its
+upper typical event bounds every feasible exponent by $D_0+\theta$.
+This proves the endpoint and the theorem. $\square$
+
+The actual entropy rate tends to $D_0+\theta$. Thus every fixed positive
+$r$ incurs a strict constraint-dependent loss below that rate, culminating
+in the plateau at $r=1$. This is a binary forward-null moving-pair theorem
+for the displayed physical Petz family. It is not a fixed-error Poisson
+staircase, a clock-calibration law, or a composite M2 theorem. Standard
+Bernoulli large-deviation tools underlie the proof; no claim of literature
+priority is made for those tools or for the general mechanism of a rare
+entropy charge.
+

@@ -1,0 +1,29 @@
+## 763. Likelihood laws and the operational three-label limits
+
+For (762.1), let $\tau_N$ be the error of the matched product decoder on
+the source and let $\delta_N$ be the optimal common reverse deficiency:
+$$
+\begin{aligned}
+ \tau_N&=\tfrac12\|\rho_N^{\otimes N}-Y_N^{\otimes N}\|_1
+       =\operatorname{TV}(\operatorname{Bin}(N,p_N),
+                          \operatorname{Bin}(N,w_N)),\\
+ \delta_N&=\inf_{\mathcal K\ {\rm CPTP}}
+   \max_{X\in\{\rho_N,\sigma_N,Y_N\}}
+    \tfrac12\|\mathcal K((CX)^{\otimes N})-X^{\otimes N}\|_1.
+\end{aligned}                                                    \tag{763.1}
+$$
+The infimum permits arbitrary joint reverse channels on the retained row.
+Theorem 756.1 gives the exact finite bounds
+$$
+ \frac{\tau_N}{2}\leq\delta_N\leq\frac{\tau_N}{2}+e^{-N/8}.
+                                                               \tag{763.2}
+$$
+For clarity, the lower bound uses $C\rho=CY=P$. For the upper bound,
+measure the retained diagonal string and classify its zero frequency
+against $1/2$. On the $P$ branch preserve that string and attach one fair
+mixture of the two **entire** environmental product laws; on the $Q$
+branch attach $B(w)^{\otimes N}$. Each retained classification error is
+at most $e^{-N/8}$. The midpoint has distance $\tau_N/2$ from either
+endpoint. This is one common CPTP channel for the three whole-row labels,
+not a per-site mixture or a restriction to environment-only reversal.
+

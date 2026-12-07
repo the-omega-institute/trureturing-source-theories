@@ -1,0 +1,16 @@
+## 766. Optimal exponentially vanishing type I in the matched-recovery regime
+
+Let $r_N\to\infty$ with $r_N=o(N)$, and define
+$$
+ \alpha_N=e^{-r_N},\qquad b_N=\sqrt{Nr_N},\qquad
+ p_N=N^{-2},\qquad w_N=p_N e^{-c_*Nb_N}.             \tag{766.1}
+$$
+Use either the binary null $P\otimes B(p_N)$, or the two whole-row nulls
+$P\otimes B(p_N)$ and $P\otimes B(2p_N)$, against the single common
+alternative $Q\otimes B(w_N)$. These are new triangular choices of
+parameters in (762.1), not the parameters of M2 in §767.
+All states are faithful; the ordinary decoder, fixed $P,Q$, and benchmark
+are unchanged. The product decoder error is still $O(N^{-1})$ on each
+null, and the common deficiency on the displayed finite label set tends
+to zero.
+
