@@ -1,0 +1,70 @@
+**Theorem 909.1 (The sharp coefficient for a single main flag).** Use the physical reference of Theorem 907.1 with exact retained marginal $Q$, one main flag, and $V=t\sqrt{s}\binom{G}{F}$. On the source allow $A=\left(\begin{smallmatrix}A_M&X\\X^*&A_T\end{smallmatrix}\right)$ with $\operatorname{Tr}A_T=r$, supported on $B$, and with faithful retained density $P$ in a fixed compact set. Suppose $X=0$ or $G=0$. Let $K=\limsup r/s<\infty$ and $\eta_{\rm op}=\|M^{-1/2}VN^{-1/2}\|$, using the supported inverse. If either $\Delta\to0$ or $\eta_{\rm op}\sqrt{r/s}\to0$, then along positive loss
+$
+\limsup\frac{e^2}{\Delta}\le
+4 g(K)\limsup\frac{\|PL\|^2}{\langle L,PL\rangle},
+\qquad
+g(x)=\frac{(\sqrt x-1)^2}{x-1-\log x},\quad g(0)=0,\quad g(1)=\tfrac12 .
+$
+Here $L$ is the retained low unit vector, $e$ is the trace norm error of the actual ordinary Petz return, and $\Delta$ is the actual Umegaki loss. For each $0<K<\infty$ and each fixed faithful $P$ the coefficient is attained, also with a nonzero source cross block and a forward-only reference. The same actual Petz channel gives common finite-copy recovery under the hypotheses of §907.
+
+*Proof.* Write $R=M\oplus N$, $H=(1+s)B$, $c=1-r$, $m=cs$, $\ell=\log(1/r)$ and $\Lambda=\log(1/s)$. Work on the positive support of $R$, which contains the support of $H$. Interpret any fixed-data Schur integral at a singular reference endpoint by replacing $H$ by $(1-\varepsilon)H+\varepsilon R$ and passing to the limit. The support of $A$ is included in that of $H$. The loss converges by lower semicontinuity and its upper bound $\Delta-\log(1-\varepsilon)$, and the principal Schur terms below are continuous in the bridge at fixed $R$. Both reference marginals equal $Q$ in this limit. Put $\bar B=R/(1+s)$ and let $A^d=A_M\oplus A_T$.
+
+The tail $N\le2\operatorname{diag}(A_0,s B_0)$ has eigenvalues $\beta\le(1+s)r$ by its trace. The main source block satisfies $A_M=P+O(r)$ on its single flag. The principal integral uses $\phi(\xi)=A_M^{1/2}(M+\xi I)^{-1}V$, with raw energy $T=\int\|\phi(\xi)(N+\xi I)^{-1/2}\|_2^2d\xi$ and linear term $k=\int\phi(\xi)(N+\xi I)^{-1}d\xi$. All inverses are on the supported spaces. Split only the actual positive tail spectral columns at $s e^{-\sqrt\ell}$, with projections $E_+,E_-$. Write $T_{f,+},T_{f,-},T_g$ for the diagonal integrals of the incoming forward and reverse rows. In particular
+$
+T_{f,+}=t^2 (P_M)_{LL}\sum_{\beta\ {\rm shallow}} |F_\beta|^2 I(\beta,m),
+\quad P_M=A_M/c,\quad
+ I(y,z)=z\int_0^\infty\frac{d\xi}{(y+\xi)(z+\xi)^2}.
+$
+
+When $X=0$, the physical entropy chain rule of §907 gives the nonnegative baseline loss $\bar\Delta$. Lemma 871.1 pairs the principal quadratic with $A_M$ and contributes a positive remainder. On deep columns the main source floor dominates a fixed positive fraction of both diagonal energies. On shallow columns the scalar integral comparison of §896 bounds the forward-reverse mixed term by $C\sqrt{(1+\sqrt\ell)T_{f,+}}\,t\sqrt s\|G\|$. Since $T_g\ge c_0t^2s\ell\|G\|^2$, this costs $o(T_{f,+}+T_g)$. Thus $\Delta\ge\bar\Delta+(1-o(1))T_{f,+}+c_1(T_{f,-}+T_g)$ for some fixed $c_1>0$. Here and below squared root and trace residual estimates for the baseline are those in §907.
+
+When $G=0$, retain the exact supported source penalty in §889. Put $S=\operatorname{supp}N$, $Y_X=A_M^{-1/2}X$ and $\mu=\|Y_X\|_2^2$. The logarithmic penalty can be bounded below by
+$
+L_0=-\log N_S-\Lambda P_S P_L P_S-C_0 I_S
+$
+where $P_L$ acts on the physical low tail coordinates and $C_0$ is fixed by the main source floor and compactness. Its floor is $\ell-O(1)$. In fact $N\le2r\operatorname{diag}(1,s)$ implies this by adding a scalar to both sides of the log order and compressing to $S$ before taking the limit. The supported Gibbs bound follows from the faithful estimate of §889 by the small spectral block limit of §905. The exact main marginal decomposition adds a nonnegative $cD(P_M\Vert P)$. Together with Lemma 871.1 this gives
+$
+\Delta\ge \mathcal H+\operatorname{Tr}(Y_X L_0 Y_X^*)+T-2\Re\operatorname{Tr}(Y_X^*k).
+$
+The same Gibbs estimate controls the baseline tail factor difference by $C(\mathcal H+\mu)$ in squared Hilbert–Schmidt norm. It bounds $c\|P_M-P\|_1$ by $C\sqrt{r(\mathcal H+\mu)}$. Thus the trace residual for $A^d,\bar B$ is at most $C\sqrt{r(\mathcal H+\mu)}$.
+
+Set $J=\log m-\log N_S$ and $\delta=\sqrt{r e^{\sqrt\ell}}$. The physical low compression of $N$ gives $\|P_LE_+\|\le\delta$, since $E_+\le e^{\sqrt\ell}N/s$. The off-diagonal block of $L_0$ in the actual spectral split has norm at most $\Lambda\delta=o(1)$. Lower $L_0$ by its block diagonal minus the identity, calling the result $L'$. It still has floor $\ell-O(1)$. Its deep block is $L_D=J_D+\Lambda(I-W)-C_1 I$, where $W=E_-P_LE_-$ on the deep space and $C_1=O(1)$ includes the scalar $\log c$. Let $U=A_M^{1/2}M^{-1}V$, the initial forward profile, and put $Z=UE_-$. We have $UP_L=0$ and
+$
+\|ZW^{1/2}\|_2=\|ZP_L\|_2\le \delta\|UE_+\|_2\le C\delta\sqrt{T_{f,+}}.
+$
+The last estimate follows by integrating the squared forward profile on $[0,m]$, since every $\beta=O(m)$. On the shallow columns $k_+$ has squared norm $O((1+\sqrt\ell)T_{f,+})$ by the scalar ratio of §896. Its fit with $L'^{-1}$ consumes $o(T_{f,+})$.
+
+The deep integrals are $T_{f,-}=\operatorname{Tr}(ZJ_D Z^*)+O(\|Z\|_2^2)$ and $k_-=ZJ_D+O_2(\|Z\|_2)$, by integrating the profile $m/(m+\xi)$ on the positive eigenvalues. Define $\lambda=\Lambda-C_1$ and $D_1=\lambda Z-\Lambda ZW$. For the leading deep fit, $ZJ_D=ZL_D-D_1$, so the exact completed difference is
+$
+\operatorname{Tr}(ZJ_D Z^*)-\|(ZJ_D)L_D^{-1/2}\|_2^2
+=\Re\operatorname{Tr}(Z D_1^*)-\|D_1 L_D^{-1/2}\|_2^2.
+$
+For $a=\sqrt\ell-O(1)>0$, inverse order and scalar functional calculus on $0\le W\le I$ give
+$
+\|Z L_D^{-1/2}\|_2^2\le \frac{\|Z\|_2^2}{a+\Lambda}
++\frac{\Lambda\|ZW^{1/2}\|_2^2}{a(a+\Lambda)}.
+$
+The term $\Re\operatorname{Tr}(Z D_1^*)$ is $\lambda\|Z\|_2^2-\Lambda\|ZW^{1/2}\|_2^2$. Expanding the squared norm of $D_1 L_D^{-1/2}$, the cross term and the term quadratic in $ZW$ cost at most $C(1+\ell)^2(\delta\|Z\|_2\sqrt{T_{f,+}}+\delta^2T_{f,+})$, using the floor of $L_D$. The inverse correction in the displayed estimate obeys the same bound. Every fixed power of $\ell$ times $\delta$ tends to zero. The coefficient left on $\|Z\|_2^2$ is at least $\lambda-\lambda^2/(a+\Lambda)$, comparable to $\min(\sqrt\ell,\Lambda)$ for large $\ell,\Lambda$. Moreover $\|ZJ_D L_D^{-1}\|_2=O(\|Z\|_2+\delta\sqrt{T_{f,+}})$ by its expression as $Z-D_1L_D^{-1}$. Hence the errors in the actual linear term and raw integral cost $O(\|Z\|_2^2+\delta^2T_{f,+})$, which the retained energies absorb.
+
+Completing both source squares therefore retains $(1-o(1))T_{f,+}$, a fixed positive multiple of $\min(\sqrt\ell,\Lambda)\|Z\|_2^2$, and the entire centred source norm with weight $L'$, in addition to $\mathcal H$. The centres have squared norm $o(\Delta)$ by the shallow norm estimate and the deep centre bound. The floor of $L'$ now gives $\mu=o(\Delta)$. Since $X$ has main rank at most two, $A-A^d$ costs $o(\sqrt\Delta)$ in trace norm. The deep linear forward root also costs $o(\sqrt\Delta)$, since its squared norm after main row normalization is at most $C\|Z\|_2^2$.
+
+To obtain the sharp normalized trace estimate in both cases, let $U_B=\sqrt H-\sqrt R$ and let $Y$ be its linear Sylvester term. For either main coordinate $i$, with diagonal entry $m_i$ of $M$ and $v_i=(H-R)e_i$, the mixed Sylvester equation gives
+$
+U_Be_i=(\sqrt H+\sqrt{m_i})^{-1}v_i,\qquad
+Ye_i=(\sqrt R+\sqrt{m_i})^{-1}v_i .
+$
+In particular $\|U_B e_L-Ye_L\|\le \|U_B\|\,\|Ye_L\|/\sqrt m$. The endpoint estimate $\|U_B\|_2\le2\sqrt2\|Y\|_2$ holds even at a singular endpoint. Along $H_u=R+u(H-R)\ge(1-u)R$ the squared Hilbert–Schmidt norm of the root derivative is bounded by the quadratic of $(L_{H_u}+R_{H_u})^{-1}$ on $H-R$, where $L_A,R_A$ are left and right multiplication by $A$. This follows entrywise from $(\sqrt x+\sqrt y)^2\ge x+y$. Inverse comparison with $R$ bounds the quadratic by $2\|Y\|_2^2/(1-u)$. Integration proves the estimate.
+
+Write $x_f=\|Ye_L\|/\sqrt s$ and $u_g=t\|G\|$. The Sylvester denominators and the retained energy estimates give $x_f=O(\sqrt\Delta)$ in either case and $\|Y\|_2/\sqrt s\le C(x_f+u_g)$. The supported bridge order $V^*M^{-1}V\le\eta_{\rm op}^2N$, compressed to the physical high and low spaces and traced, gives $x_f\le C\eta_{\rm op}\sqrt{r/s}$ and $u_g\le C\eta_{\rm op}\sqrt r$. Positivity gives $\eta_{\rm op}\le1$. Hence $\|U_B\|_2/\sqrt s=o(1)$ in the stated regimes and the main forward column error after normalization is $o(\sqrt\Delta)$. The reverse normalized main row costs $O(\sqrt s\,u_g)=o(\sqrt{T_g})$ by its exact column identity and the reverse logarithmic budget.
+
+The ordinary amplitude bound $\|\sqrt A-\sqrt P Q^{-1/2}\sqrt B\|_2^2\le C_2\Delta$ follows from §889 using $A/2,B/2$ as a tail pair and a separate main flag of mass $1/2$ with retained source $P$. In that application the tail source cross block is zero, and its Gibbs budget is exactly $\Delta/2$. Faithful mixing with fixed $Q$ and the supported entropy limit give the same amplitude bound on the boundary. When $X=0$, the pinched reference has loss at most $\Delta$, so the triangle inequality bounds the difference of the physical Petz factors at $B$ and $\bar B$ by $O(\sqrt\Delta)$ in Hilbert–Schmidt norm. When $G=0$, the endpoint estimate gives $\|U_B\|_2/\sqrt s=O(x_f)=O(\sqrt\Delta)$, which directly bounds the same difference.
+
+The weighted Petz factor increment is also $o(1)$ by the endpoint bound. Hence its quadratic Gram term is $o(\sqrt\Delta)$, and the linear product against the baseline tail costs $O(\sqrt{r\Delta})$ since the baseline tail has squared factor norm $r$. The leading residual is the rank-one shallow main-to-tail forward term and its adjoint. Its norm is $2\sqrt c\,\|PL\|\,\|E_+Y e_L\|/\sqrt s$,. The exact scalar ratio
+$
+\frac{(\sqrt m+\sqrt\beta)^{-2}}{I(\beta,m)}
+=g(\beta/m)
+$
+converts its squared norm to at most $4c\|PL\|^2 g((1+s)r/m)T_{f,+}/(P_M)_{LL}$. For monotonicity put $v=\sqrt x$. The derivative with respect to $v$ has the sign of $(v-1)(v-v^{-1}-2\log v)$, which is positive off $v=1$. This proves the upper bound. The ordinary amplitude estimate at the actual reference gives the common product bound by tensoring purifications as in §879. The supported amplitude estimate uses faithful mixing preserving $Q$ and the same entropy limit.
+
+For attainment take $r=Ks$, $t=s$, two environment flags and $N=r\operatorname{diag}(1,s)$. Use the sole forward edge $t\sqrt{sr}$ between the main low and tail high coordinates. The reference is positive and has exact marginal $Q$. Use the product source of blocks $cP,rP$. The baseline loss vanishes. Its actual Schur top contribution divided by $t^2$ tends to $P_{LL}K I(K,1)$. The bottom contribution is $O(rt^2)$ before division, since the tail source is of mass $r$ and the two active diagonals are comparable to $s$. The relative Schur error is $O(t^2)$ times the principal quadratic. The sole forward linear root gives $e/t\to 2\|PL\|\sqrt K/(1+\sqrt K)$, attaining the coefficient. To have nonzero source coherence, add $X=(t/\ell)|L\rangle\langle H_{\rm ret}|$ where $H_{\rm ret}$ is the high tail coordinate. The relative source perturbation is $O(t/(\ell\sqrt r))=o(1)$, so positivity and the exact retained marginal hold. Its entropy increase over the block diagonal source is $O(\ell\|X\|_2^2)$. This follows by integrating the trace entropy Hessian along the source segment, whose resolvent is bounded by a fixed multiple of the block diagonal source resolvent, and then computing its mixed divided differences between scales $1$ and $r$. The reference mixed log row is $O(t)$ by its two-by-two resolvent and the comparable scales $m,r$. Thus the change in loss is $O(t^2/\ell)$, while $\|X\|_1=o(t)$. This proves attainment with the nonzero source cross block. $\square$
+
