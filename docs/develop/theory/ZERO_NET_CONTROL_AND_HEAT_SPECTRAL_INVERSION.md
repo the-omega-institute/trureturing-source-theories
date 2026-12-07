@@ -4792,3 +4792,165 @@ incorporate the audit refinements. The deterministic cutoff and exact
 stationary trace identity are the same verified inputs as in §§56–57.
 
 ## 追加锚（本行以下为增补区）
+## 62. Exact Hodge counting with two omitted coordinates
+
+Fix $k\ge2$ labelled hidden vertices of mass $m>0$, one port of
+mass $m_0>0$, a common attachment conductance $a>0$, a positive
+port ground, and a common hidden ground $g\ge0$. The hidden
+graph is a matching $F$ with known conductance $c>0$ on every
+present edge. Its unknown size is in $\{0,\ldots,n\}$, where
+$n=\lfloor k/2\rfloor$. The stiffness is positive definite:
+a zero of its energy must vanish first at the grounded port and
+then at every attached vertex. The graph without reservoirs
+is connected with $k+1$ vertices and $k+|F|$ edges, so its degree-one
+Hodge kernel has dimension $|F|$. Positive mass and conductance
+scalings in the incidence matrix preserve its rank.
+
+Let $\lambda=(a+g)/m$, $\beta=2c/m$ and put
+$D(t)=e^{-\lambda t}(1-e^{-\beta t})/(2m)$.
+The port and hidden constant subspace is independent of the
+matching by §22. On its orthogonal complement the normalized
+stiffness is $\lambda I+(c/m)\sum_{\{i,j\}\in F}d_{ij}d_{ij}^\ast$
+with $d_{ij}=e_i-e_j$. These difference vectors are mutually
+orthogonal with squared norm two. Including the physical
+mass factors, the full heat matrix therefore satisfies
+
+$$
+H_F(t)-H_\varnothing(t)=-D(t)\sum_{\{i,j\}\in F}d_{ij}d_{ij}^\ast .
+\tag{62.1}
+$$
+
+For a selected set of coordinates one positive heat age reveals
+its active vertices and its internal matching edges through the
+diagonal and off-diagonal differences. These data also determine
+the full selected heat and resolvent matrices, since the latter
+replace $D(t)$ by its positive Laplace transform.
+
+Let $w_r=k!/((k-2r)!\,2^r r!)$ and $T_k=\sum_{r=0}^n w_r$,
+with $T_0=T_1=1$. These count size-$r$ and all labelled
+matchings, respectively.
+
+**Theorem 62.1 (Exact adaptive minimax Betti-count error).**
+With at most $k-2$ distinct hidden coordinate sensors the
+minimum worst-case probability of reporting the wrong Hodge
+count is $R_k=T_{k-2}/T_k$. The hidden matching is fixed before
+the private seed. The lower bound permits adaptive sensors and
+all exact heat and resolvent data on selected coordinates.
+Uniform omission of one unordered pair, one heat age, and the
+decoder below attain the same error on every matching.
+
+**Proof.** Use the uniform prior on all $T_k$ matchings,
+independent of each private seed. Fix the seed and pad early
+stops to $k-2$ queries. Conditional on any previous signature,
+compatible matchings are exchangeable on unused labels. After
+relabeling the next chosen vertex by its query position, the
+conditional law of its active indicator and any connection to
+a previous vertex is the same for every choice. Induction gives
+the same signature law for adaptive and fixed-order revelation.
+All exact data are functions of the signature by (62.1).
+With a fixed measured set, an active measured vertex whose
+partner remains unqueried precludes an edge between the two
+omitted vertices. Otherwise each matching on the measured set
+has exactly two completions, given by isolated omitted vertices
+or an extra edge. Those completions have equal prior weight
+and different counts, giving optimal prior risk $T_{k-2}/T_k$.
+
+For attainment put $C=\binom{k}{2}$, $A_r=\binom{k-2r}{2}$ and
+$z=C R_k$. When a measured active vertex has an unqueried partner,
+the exact count is the number of measured internal edges plus
+the number of such vertices. Otherwise, with $j$ internal edges,
+return $j+1$ with probability
+
+$$
+q_j=\frac{\sum_{r=0}^{j}w_r(z-r)}{w_j A_j},
+\qquad 0\le j<n .
+$$
+
+The formulas $\sum_r r w_r=C T_{k-2}$ and
+$w_r A_r=(r+1)w_{r+1}$ show that $z$ is the weighted mean
+of both $r$ and $A_r$. Every lower prefix has mean of $r$
+at most $z$ and mean of $A_r$ at least $z$. Its numerator
+therefore lies between zero and
+$\sum_{r\le j}w_r(A_r-r)=w_j A_j$. For a fixed matching
+of size $r$, the omitted pair is two isolated vertices with
+probability $A_r/C$ or an edge with probability $r/C$.
+The error is $[A_r q_r+r(1-q_{r-1})]/C$, with boundary zero
+terms omitted. Consecutive prefix sums and
+$w_{r-1}A_{r-1}=r w_r$ give numerator $z-r+r=z$.
+The full prefix sum is zero, giving the same formula at $r=n$.
+Thus every fixed matching attains the prior lower bound. $\square$
+
+**Corollary 62.2 (Two adjacent Hodge counts).**
+Under the promise $|F|\in\{r,r+1\}$ with $0\le r<n$, the
+same experiment has exact minimax error $AB/(A+B)$, where
+$A=\binom{k-2r}{2}/\binom{k}{2}$ and $B=(r+1)/\binom{k}{2}$.
+
+**Proof.** Under the uniform prior within each size, the
+overlapping signature is an internal matching of size $r$
+without cross endpoints. It occurs with probabilities $A,B$,
+respectively. Its conditional law is the uniform $r$-matching
+on the measured labels under both sizes. Exchangeability gives
+the same result for adaptive selection. If the decoder reports
+$r+1$ with average probability $u$ there, the two errors are
+at least $Au$ and $B(1-u)$. Uniform omission and
+$u=B/(A+B)$ give equality for every matching at each size.
+The case $r=0$ recovers §22. $\square$
+
+## 63. The exact bounded-error transition and its physical scale
+
+**Theorem 63.1 (Sharp entrywise heat noise threshold).**
+Allow entrywise absolute errors bounded by $\delta$ in the
+physical heat matrix at a known age $t>0$. For each input the
+errors are fixed on the full labelled matrix before the seed.
+With $k-2$ coordinate sensors the exact minimax risk is $R_k$
+for $\delta<D(t)/2$ and $n/(n+1)$ for $\delta\ge D(t)/2$.
+If the experiment may use all heat ages with the same uniform
+error budget, replace $D(t)$ by
+
+$$
+D_*=\frac{\beta}{2m(\lambda+\beta)}
+     \left(\frac{\lambda}{\lambda+\beta}\right)^{\lambda/\beta},
+\qquad t_*=\frac{\log(1+\beta/\lambda)}{\beta}.
+$$
+
+The age $t_*$ alone attains that result.
+
+**Proof.** Below half the gap, thresholding the subtracted
+diagonals at $-D(t)/2$ and off-diagonals at $D(t)/2$ recovers
+the exact signature. Zero error is permitted, so Theorem 62.1
+gives the matching lower bound. At or above half the gap,
+start from the empty heat matrix, subtract $D(t)/2$ on the
+hidden diagonal and add $D(t)/2$ on the hidden off-diagonal.
+Equation (62.1) places this one matrix within the budget of
+every input, including the complete port data. This is a
+seed-independent error construction for each matching. All
+$n+1$ counts give the same transcript. Some count must be
+reported with probability at most $1/(n+1)$ and uniform
+guessing achieves that value at every count. Differentiation
+gives $e^{-\beta t_*}=\lambda/(\lambda+\beta)$ and the unique
+maximum $D(t_*)=D_*$. The same common reported curve at every
+age has uniform error at most $D_*/2$. Below this budget one
+can use $t_*$ and use the noiseless enlarged experiment for the
+lower bound. $\square$
+
+**Corollary 63.2 (Uniform heat near-collision at positive conductance).**
+With $m,m_0,c,g$ and the port ground fixed, let $a\to\infty$.
+All conductances on present graph edges are at least $c$ once
+$a\ge c$, while $D_*\sim c/[e\,m(a+g)]$. The full labelled
+heat curves then approach each other uniformly in entrywise
+distance even though the Hodge counts range from $0$ to $n$.
+At any fixed positive absolute noise budget, the eventual
+risk is $n/(n+1)$ even with all labelled coordinates and ages.
+
+**Proof.** In the maximum formula,
+$(1+\beta/\lambda)^{-\lambda/\beta}\to e^{-1}$. Equation
+(62.1) bounds every pairwise entry difference by $D_*$.
+The midpoint curve from Theorem 63.1 uses the entire labelled
+matrix and gives the stated risk bound with every sensor. $\square$
+
+The matching-count proofs extend the physical family of §22.
+Independent Codex CLI replay covers each individual matching
+and omitted pair through $k=9$, exact decoder probabilities
+through $k=100$, and rational physical fixtures.
+
+## 追加锚（本行以下为增补区）

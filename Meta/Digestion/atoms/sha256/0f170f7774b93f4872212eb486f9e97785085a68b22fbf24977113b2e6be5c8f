@@ -1,0 +1,20 @@
+**Corollary 63.2 (Uniform heat near-collision at positive conductance).**
+With $m,m_0,c,g$ and the port ground fixed, let $a\to\infty$.
+All conductances on present graph edges are at least $c$ once
+$a\ge c$, while $D_*\sim c/[e\,m(a+g)]$. The full labelled
+heat curves then approach each other uniformly in entrywise
+distance even though the Hodge counts range from $0$ to $n$.
+At any fixed positive absolute noise budget, the eventual
+risk is $n/(n+1)$ even with all labelled coordinates and ages.
+
+**Proof.** In the maximum formula,
+$(1+\beta/\lambda)^{-\lambda/\beta}\to e^{-1}$. Equation
+(62.1) bounds every pairwise entry difference by $D_*$.
+The midpoint curve from Theorem 63.1 uses the entire labelled
+matrix and gives the stated risk bound with every sensor. $\square$
+
+The matching-count proofs extend the physical family of §22.
+Independent Codex CLI replay covers each individual matching
+and omitted pair through $k=9$, exact decoder probabilities
+through $k=100$, and rational physical fixtures.
+

@@ -1,0 +1,16 @@
+**Corollary 62.2 (Two adjacent Hodge counts).**
+Under the promise $|F|\in\{r,r+1\}$ with $0\le r<n$, the
+same experiment has exact minimax error $AB/(A+B)$, where
+$A=\binom{k-2r}{2}/\binom{k}{2}$ and $B=(r+1)/\binom{k}{2}$.
+
+**Proof.** Under the uniform prior within each size, the
+overlapping signature is an internal matching of size $r$
+without cross endpoints. It occurs with probabilities $A,B$,
+respectively. Its conditional law is the uniform $r$-matching
+on the measured labels under both sizes. Exchangeability gives
+the same result for adaptive selection. If the decoder reports
+$r+1$ with average probability $u$ there, the two errors are
+at least $Au$ and $B(1-u)$. Uniform omission and
+$u=B/(A+B)$ give equality for every matching at each size.
+The case $r=0$ recovers §22. $\square$
+
