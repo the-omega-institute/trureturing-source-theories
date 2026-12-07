@@ -1,0 +1,8 @@
+# Ordinary Petz marginal noise and boundary testing — continuation XI
+
+> **Permanent source contract.** The atomizer is `generic-v1`. This manuscript contains ordinary mathematical proofs. The main repository records formalization and freezing. New numbered sections follow the final append anchor.
+
+This continuation begins at §823 and uses the physical model, separation bounds and Hardy identity of Continuation X §§805–822 at Theory revision `e9e5fab2d29bb2959d47daa78239b202db878a52`. The main-library pin is `0037ae00bd990aacced5c7a6f73191447d3a502d`, with Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. All logarithms are natural. [Continuation X](https://github.com/the-omega-institute/trureturing-source-theories/blob/e9e5fab2d29bb2959d47daa78239b202db878a52/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_X.md)
+
+The trace localization and simultaneous-collapse bound in §823 are analytic deductions. The external boundary input is Yang's identity for the Umegaki deficit and the vanishing of the Schwarz defects for a partial-trace adjoint. [Tai-Hsuan Yang, *Quantum data processing equality*, arXiv:2609.33815v2, Theorem II.1 and Appendix A](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+

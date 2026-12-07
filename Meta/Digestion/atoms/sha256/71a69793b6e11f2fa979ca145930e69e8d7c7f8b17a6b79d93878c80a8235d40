@@ -1,0 +1,46 @@
+**Theorem 823.2 (Coefficient six in simultaneous collapse with unrestricted log-odds difference).** For any sequence of such states with $a,b\to+\infty$ and $0<\Delta\to0$,
+$$
+\limsup \frac{e^2}{\Delta}\le6.
+$$
+The finite environment dimension, source rank and joint coherence can vary without a uniform bound.
+
+*Proof.* First fix a bound $|\delta|\le M$ along the sequence. Use the central group $C=\{00,11\}$ at $g_0$ and the low and high singleton representatives $g_0-a,g_0+b$. Their minimum spacing $d=\min(a,b)$ tends to infinity. The notation $D_0,D_1,D_-,D_+$, $D_{J,C}$ and $H_i$ is from Continuation X §§812–815. The physical difference $\Delta-\mathcal L$ is $\mathcal R$.
+
+The lower-boundary estimate of Theorem 812.1 applies once $|\delta|1024/d\le 1/100$, so the norm of the discarded group source array is $O(\sqrt{\Delta/d})$. For the logistic comparison, use the four scalar coordinates of Proposition 812.2 with the central coefficients $D_C=D_0+D_1$ and $\delta D_1$. On $|\delta|\le M$ the two central functions $1,(e^{it\delta}-1)/\delta$, with derivative value $it$ at zero, form a continuous family with uniformly positive Gram matrices. Indeed each pair is independent on the full real line and the parameter interval is compact. Their pairings with each singleton vanish uniformly as $d\to\infty$ by decay of the logistic Fourier transform $k$ and of $k'$, as in Proposition 812.2. The other off-diagonal singleton entry vanishes as well. Consequently $\|D_C\|_2+\|\delta D_1\|_2+\|D_-\|_2+\|D_+\|_2=O_M(\sqrt\Delta)$, and the total energy of the central block and the two singletons is at most $\mathcal L+o(\Delta)$. The central block energy is exactly
+$$
+\|D_0+k(\delta)D_1\|_2^2+(1-k(\delta)^2)\|D_1\|_2^2 .
+$$
+For $\delta=0$ the expression gives $\|D_C\|_2^2$.
+
+The group trace expansion of Theorem 813.1 holds with this bounded $\delta$. In its proof the array bounds just established replace the limit from Proposition 812.2, and the low-reference error uses $|e^{\delta/2}-1|\le e^{M/2}|\delta|/2$ in the discarded slope estimate. At $R=1$ the discarded group source and low reference amplitudes therefore have norm $o(\sqrt\Delta)$, and each high reference array has norm $O_M(\sqrt\Delta)$. For the central and lower groups, their high-reference masks on positive source rows satisfy $\beta_{ab}\le g_0-d/2$. Selection of the low group gives $\beta_{ab}\le g_0-a/2$. Thus Lemma 822.1 with $T=I$ makes all three terms negligible in trace norm. Set $G=D_{J,+}-H_+$ and $w=\|G\|_2$. Then
+$$
+e/2\le w+\|XD_{J,C}\|_1+o(\sqrt\Delta),\qquad
+w^2+\|D_0+k(\delta)D_1\|_2^2\le\mathcal L+o(\Delta).
+$$
+The second estimate uses that $G=D_++o(\sqrt\Delta)$ in Hilbert–Schmidt norm by the discarded source and low reference estimates for the high singleton.
+
+We localize the central trace. Fix small $h>0$ such that $hM\le 1/100$ and set $T=1024/h$. For selected central pairs with $x<-T$, Lemma 822.1 and the central group norm bound give an $O_M(e^{-T/2})\sqrt\Delta$ trace contribution. For $x>T$, the lower boundary functions of Lemma 817.1 apply for bounded $\delta$ because its outside cells are the two discarded singletons, with the same source and reference estimates. On $[h,2h]$ rescale time by $h$ and use the Gram bound $I/128$ for $1,(e^{it\delta}-1)/(h\delta),e^{itx}$ from the estimates of Theorem 812.1, since $hx>1024$ and $|h\delta|\le 1/100$. With $A_i=\sqrt{\lambda_a}z_i$ and $A_C=A_0+A_1$, the three coefficients are $(-A_C,-h\delta A_1,A_C)$. Because the weight is bounded below by a positive constant times $h^{-2}$, this gives
+$$
+\sum_{J=\{C\},\,x>T}\bigl(|A_C|^2+h^2|\delta A_1|^2\bigr)
+\le O(h)\bigl(\mathcal R+o(\Delta)\bigr).
+$$
+Here the little-oh is for fixed $h$. The discrepancy obeys $|D_C|\le |A_C|+e^{-x/2}e^{M/2}|\delta A_1|/2$ for $x>T$. For a smooth cutoff $\chi$ equal to one on $[-T,T]$, between zero and one everywhere and supported in $[-2T,2T]$, these tail bounds and Hölder give
+$$
+\limsup\frac{\|XD_{J,C}-X\mathcal M_\chi(D_C)\|_1}{\sqrt\Delta}
+\le C_M\left(e^{-T/2}+\sqrt h+e^{-T/2}/\sqrt h\right).
+$$
+For large enough $d$ the whole support of this multiplier selects the central group. Here $C_M$ is independent of $h$.
+
+For fixed $h$, Lemma 823.1 with $Z=(1-k(\delta))D_1$ shows that $X\mathcal M_\chi(D_C)$ differs from $X\mathcal M_\chi(D_0+k(\delta)D_1)$ by $o(\sqrt\Delta)$. This follows since $(1-k(\delta))/\delta$ is bounded with continuous value at zero and $\|\delta D_1\|_2=O_M(\sqrt\Delta)$. At exact coalescence $Z=0$. The multiplier is a contraction in Hilbert–Schmidt norm, so the logistic budget above and Hölder give $w^2+\|XD_{J,C}\|_1^2\le\mathcal L+o(\Delta)$ after taking the sequence limit followed by $h\downarrow0$.
+
+For the Hardy budget use the exact two-cell resolvent identity of Lemma 820.1. On the compact support of $\chi$, set $r=e^{-x/2}$, $u=e^{\delta/2}$, $c=(1-u)D_1$ and $w_r(s)=(1+s)/(1+rs)$. With the probability measure $d\nu(s)=2s(1+s)^{-3}\,ds$, write $m(r)=\int w_r\,d\nu$ and $\alpha(r,u)=(\int w_r(s)/(u+s)\,d\nu(s))/m(r)$. Pointwise Cauchy–Schwarz in the resolvent representation gives
+$$
+m(r)|D_C+\alpha(r,u)c|^2
+\le \int w_r(s)\left|D_C+\frac{c}{u+s}\right|^2\,d\nu(s)=\mathcal E.
+$$
+Here $\mathcal E$ is the sum of the full lower and quarter Hardy energies of the selected group at that pair. The uniform truncation needed to sum $\mathcal E$ on the compact support is the argument of Theorem 821.2. In detail, the three Newton divided differences in frequencies $0,\delta,x$ extend continuously to coincident nodes. Their Taylor expansions in time start at distinct orders $0,1,2$ with nonzero leading coefficients. They therefore have uniformly positive Gram matrix on a fixed interval away from zero over the compact $(\delta,x)$ range. Their derivatives on a neighborhood of zero are uniformly bounded. Since the lower function vanishes at zero, its deleted lower energy on $|t|<\epsilon$ is at most a constant times $\epsilon$ times its energy on the fixed interval. Apply Lemma 817.1 on the compact selected set and take the sequence limit then $\epsilon\downarrow0$ to bound the sum of $\mathcal E$ by $\mathcal R+o(\Delta)$.
+
+The singleton bound of Theorem 818.1 gives $m(r)\ge 3/(2+r^2)$. In the trace dual of $X\mathcal M_\chi(D_C+\alpha(r,u)c)$ the complementary weight is accordingly bounded by $(2\lambda_a+e^{g_0}\mu_b)/3$. The row and column square sums of a contraction are at most one and $|\chi|\le1$, so the trace norm squared is at most $((2+e^{g_0})/3)(\mathcal R+o(\Delta))$. The error $X\mathcal M_{\chi\alpha(r,u)}(c)$ is $o(\sqrt\Delta)$ by Lemma 823.1. Indeed $c$ is the stated scalar multiple of the physical rare discrepancy, its Hilbert–Schmidt norm is $O_M(\sqrt\Delta)$, and the multiplier has uniform first and second derivative bounds since $r,u$ range over compact positive intervals. This argument uses $p,q\to0$. Thus $v=\|XD_{J,C}\|_1$ satisfies $v^2\le\mathcal R+o(\Delta)$ after taking the sequence limit and then $h\downarrow0$.
+
+Combine the Hardy and logistic bounds to get $w^2+2v^2\le\Delta+o(\Delta)$. The trace expansion and $(w+v)^2\le(3/2)(w^2+2v^2)$ give the claim for bounded $\delta$. For a sequence with unrestricted $\delta$, extract a subsequence attaining the limsup and then one with $\delta$ convergent in the extended real line. A finite limit uses the bounded case, a negative infinite limit uses Theorem 818.1, and a positive infinite limit uses Theorem 822.2. This proves the asserted bound for the full simultaneous collapse. $\square$
+
