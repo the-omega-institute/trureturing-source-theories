@@ -1157,3 +1157,76 @@ For the pinched part, expand the normalized trace of $A'\log A'$ and the product
 Finally the quadratic energy is $\Delta(1+o(1))$. The comparison of §840 is homogeneous in each environment pair of weights and unchanged by the normalized trace and common rescaling. It bounds the first-order residual against that energy for arbitrary dimensions. The trace remainder is $o(\sqrt\Delta)$, completing the proof. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 842. Eliminating the dimension condition at bounded environment conditioning
+
+For a positive retained marginal $Q$ and a positive joint matrix $G$, define the normalized square root
+$$
+\mathcal N_Q(G)=Q^{-1/2}\sqrt{Q^{1/2}G Q^{1/2}} .
+$$
+
+**Lemma 842.1 (Uniform Schatten continuity of the normalized square root).** Fix $0<m<M<\infty$. Suppose $Q$ is a qubit density with eigenvalues $1-q,q$. For matrices $mI\le G,\widetilde G\le MI$ on any common environment there is a constant depending only on $m,M$ such that, for all sufficiently small $q>0$,
+$$
+\|\mathcal N_Q(G)-\mathcal N_Q(\widetilde G)\|_1
+\le C\|G-\widetilde G\|_1 .
+$$
+The same inequality holds in normalized trace norm, uniformly in dimension.
+
+*Proof.* Work in the basis of $Q$ and write $G=\bigl(\begin{smallmatrix}L_0&K^*\\K&L_1\end{smallmatrix}\bigr)$, $h=\sqrt{q/(1-q)}$. The positive matrix inside the square root, divided by $1-q$, has blocks $L_0,hK^*,hK,h^2L_1$. The graph operator $J$ solves
+$$
+J=(K+h^2 L_1 J-h^2J K^*J)L_0^{-1}.
+$$
+On an operator ball of fixed radius the map is a contraction with constant at most $1/2$ for small $h$, uniformly over these $G$. Differences of graph solutions obey the same contraction estimate in $1$-norm after the changes in the coefficients are separated. Each such coefficient change is bounded by $C\|G-\widetilde G\|_1$, including the inverse of $L_0$ by the resolvent identity. Thus $J$ is uniformly trace-Lipschitz.
+
+Set $N_0=(I+h^2J^*J)^{-1/2}$, $N_1=(I+h^2 JJ^*)^{-1/2}$ and denote the two graph compressions by $D_0,h^2D_1$. They are uniformly trace-Lipschitz as functions of $G$ before the extra factor $h^2$, by their product formulas from §841. Since $J=K L_0^{-1}+O_\infty(h^2)$, $D_0=L_0+O_\infty(h^2)$ and $D_1=L_1-KL_0^{-1}K^*+O_\infty(h^2)$. The Schur complement is at least $mI$ by minimizing the quadratic form of $G$ in the upper variable. Therefore both $D_j$ have a fixed positive floor.
+
+Put $Y_j=N_j\sqrt{D_j}N_j$. Graph conjugation of the square root and row normalization give the exact block formula
+$$
+\mathcal N_Q(G)=
+\begin{pmatrix}
+Y_0+h^3J^*Y_1J & hY_0J^*-h^2J^*Y_1\\
+JY_0-hY_1J & h JY_0J^*+Y_1
+\end{pmatrix}.
+$$
+All matrix factors are bounded in operator norm and uniformly trace-Lipschitz. For the square roots and inverse square roots this follows by the resolvent formula on their fixed spectral domains. Coefficients in the formula are uniformly bounded, so the norm estimate follows from the ideal inequality. Dividing each trace norm by the same dimension factor preserves the result. $\square$
+
+**Theorem 842.2 (Full ordinary Petz bound at bounded reference condition number).** Keep the separated-angle hypotheses of Theorem 841.1 on the small reference eigenvalue, positive loss, source spectral gap and floor, and retained angle. Suppose $\operatorname{cond}(B_{00}/(1-q))\le R$. There is no restriction on the growth of the finite environment dimensions. If the source population condition of §840 holds eventually for this $R$, then
+$$
+\frac{e^2}{\Delta}\le 2+4\frac{\operatorname{Tr}(P^2Q_1)}{\operatorname{Tr}(PQ_1)}+o(1).
+$$
+
+*Proof.* Work first in the trace normalized by $d=d_E$. Put $t=\sqrt\Delta$, $S=d B_{00}/(1-q)$, $X=\sqrt{d A}$ and $V=Q^{-1/2}\sqrt{d B}$. By §832 the two roots are within $O(t)$ in normalized $2$-norm of $\sqrt P\otimes\sqrt{S_*}$ and $I\otimes\sqrt{S_*}$ for the same rescaled environment state $S_*$. The block $V_{00}$ is positive and $S=V_{00}^2+V_{01}V_{01}^*$. The Powers–Størmer inequality gives $\|\sqrt S-V_{00}\|_2^2\le\|S-V_{00}^2\|_1=\|V_{01}\|_2^2=O(t^2)$. Thus write
+$$
+X=\sqrt P\otimes\sqrt S+E_X,\qquad
+V=I\otimes\sqrt S+E_V,qquad
+\|E_X\|_2+\|E_V\|_2=O(t).
+$$
+The two product roots have uniform operator bounds and $S$ has spectrum in $[1/R,R]$.
+
+Choose $\delta=t^{1/3}$. Take an environment projection $b$ spanning the left singular directions above $\delta$ of each of the four environment blocks of each defect $E_X,E_V$. Let $g=I-b$, $d_g=\operatorname{rank}g$, and $\beta=\operatorname{rank}b/d=O(t^2/\delta^2)=O(t^{4/3})$. This follows by counting singular values with the normalized Hilbert–Schmidt bounds. All good rows of the defects, and in particular their good-by-good blocks, have operator norm $O(\delta)$.
+
+Apply to both states the environment channel
+$$
+D\longmapsto gDg+\operatorname{Tr}(bD)I_g/d_g ,
+$$
+with output the good subspace. It is completely positive and trace preserving, and therefore preserves both retained marginals exactly. Denote the resulting states and loss by $A_c,B_c,\Delta_c$, so $0\le\Delta_c\le\Delta$ by data processing. Write $a_b$ and $b_b$ for the retained partial traces of $bX^2b/d$ and $bVV^*b/d$. These matrices are positive with traces $O(\beta+t^2)$, by the two root decompositions. In the original $d$ scaling, the source added by the channel is $(d/d_g)a_b\otimes I_g$ and the normalized reference matrix added is $(d/d_g)b_b\otimes I_g$. Their operator and normalized $2$-norms are $O(\beta+t^2)$. The first normalized reference diagonal becomes $S_c=gSg$ plus a nonnegative scalar multiple of $I_g$, so its condition number is at most $R$. This also gives a uniform floor and upper bound in the $d$ scaling.
+
+The compressed source and normalized reference matrix have perturbations around $P\otimes S_c$ and $I\otimes S_c$ with operator norm $O(\delta)$ and normalized $2$-norm $O(t)$. To see this, write the compressed quadratic products using the good rows of $X$ and $V$. The products of the bounded base and defect rows have the required estimates, and products of two defect rows are bounded by $O(\delta)$ times the $2$-norm of a defect row. Add the two scalar-environment terms and account for $S_c-gSg=O(\beta+t^2)$. The exact trace conditions in §837 hold with this chart since the marginals were preserved. The proof of Theorem 841.1 from the graph equation onward uses only these operator and normalized $2$ bounds on perturbations and the rescaled base floors. In particular, using $O(\delta)$ in place of $O(\rho)$ and keeping $t=\sqrt\Delta$ from the original pair, it gives
+$$
+\Delta_c=\mathcal E_c+o(t^2),\qquad
+A_c-\mathcal R_{B_c}(P)=\mathcal T_c+o_1(t)
+$$
+in physical units. The Taylor estimates still hold if $\Delta_c$ is smaller than $\Delta$. The normalized trace is still divided by $d$ and is the physical trace after scaling, and $\operatorname{Tr}(S_c)/d=1$. Applying the comparison of §840 in this chart gives
+$\|\mathcal T_c\|_1^2\le(2+4\gamma)\mathcal E_c$ for the physical trace norm and $\gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1)$. Hence $e_c^2\le(2+4\gamma)\Delta+o(t^2)$, including when $\mathcal E_c=0$.
+
+It remains to verify that the channel changes the actual recovery trace error by $o(t)$. For $X^2$ and $V^*P V$ the difference from their retained good-by-good blocks has normalized $1$-norm $O(\beta+t\sqrt\beta+t^2)$. In the product-root contribution this uses the rank and bounded operator norm of the blocks touching $b$. For a linear defect term use its $O(t)$ normalized $2$-norm and the rank bound in each block touching $b$. The remaining quadratic terms have $1$-norm $O(t^2)$ by Hölder. This proves trace proximity of $A$ and the embedded $A_c$ after also adding the trace sent back to $g$.
+
+For the recovered output, the good block of the original product is $V_{gg}^*P V_{gg}+V_{bg}^*P V_{bg}$. The second term has $1$-norm $O(\beta+t^2)$ from the base and defect decompositions. The compressed normalized reference matrix is
+$$
+G_c=V_{gg}V_{gg}^*+V_{gb}V_{gb}^*+(d/d_g)b_b\otimes I_g.
+$$
+The last two terms have $1$-norm $O(\beta+t^2)$. The matrix $G_v=V_{gg}V_{gg}^*$ has a fixed floor and upper bound because $V_{gg}$ is within $O(\delta)$ in operator norm of $I\otimes(g\sqrt Sg)$. The matrix $G_c$ has the same floor and a uniform upper bound, using the operator estimate on the good rows of $V$. The product $Q^{1/2}V_{gg}$ is positive, so $\mathcal N_Q(G_v)=V_{gg}$. Lemma 842.1 gives $\|\mathcal N_Q(G_c)-V_{gg}\|_1=O(\beta+t^2)$, and the two normalized roots have bounded operator norms. Their recovery products therefore differ by $O(\beta+t^2)$ in $1$-norm. All estimates are in the normalized norm of the rescaled matrices, which equals the physical norm after undoing the scaling.
+
+Together these estimates give $|e-e_c|=o(t)$ since $\beta=O(t^{4/3})$. Combining with the compressed bound proves the assertion. $\square$
+
+## 追加锚（本行以下为增补区）

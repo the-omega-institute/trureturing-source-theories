@@ -1,0 +1,7 @@
+## 842. Eliminating the dimension condition at bounded environment conditioning
+
+For a positive retained marginal $Q$ and a positive joint matrix $G$, define the normalized square root
+$$
+\mathcal N_Q(G)=Q^{-1/2}\sqrt{Q^{1/2}G Q^{1/2}} .
+$$
+

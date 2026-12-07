@@ -1,0 +1,25 @@
+**Lemma 842.1 (Uniform Schatten continuity of the normalized square root).** Fix $0<m<M<\infty$. Suppose $Q$ is a qubit density with eigenvalues $1-q,q$. For matrices $mI\le G,\widetilde G\le MI$ on any common environment there is a constant depending only on $m,M$ such that, for all sufficiently small $q>0$,
+$$
+\|\mathcal N_Q(G)-\mathcal N_Q(\widetilde G)\|_1
+\le C\|G-\widetilde G\|_1 .
+$$
+The same inequality holds in normalized trace norm, uniformly in dimension.
+
+*Proof.* Work in the basis of $Q$ and write $G=\bigl(\begin{smallmatrix}L_0&K^*\\K&L_1\end{smallmatrix}\bigr)$, $h=\sqrt{q/(1-q)}$. The positive matrix inside the square root, divided by $1-q$, has blocks $L_0,hK^*,hK,h^2L_1$. The graph operator $J$ solves
+$$
+J=(K+h^2 L_1 J-h^2J K^*J)L_0^{-1}.
+$$
+On an operator ball of fixed radius the map is a contraction with constant at most $1/2$ for small $h$, uniformly over these $G$. Differences of graph solutions obey the same contraction estimate in $1$-norm after the changes in the coefficients are separated. Each such coefficient change is bounded by $C\|G-\widetilde G\|_1$, including the inverse of $L_0$ by the resolvent identity. Thus $J$ is uniformly trace-Lipschitz.
+
+Set $N_0=(I+h^2J^*J)^{-1/2}$, $N_1=(I+h^2 JJ^*)^{-1/2}$ and denote the two graph compressions by $D_0,h^2D_1$. They are uniformly trace-Lipschitz as functions of $G$ before the extra factor $h^2$, by their product formulas from §841. Since $J=K L_0^{-1}+O_\infty(h^2)$, $D_0=L_0+O_\infty(h^2)$ and $D_1=L_1-KL_0^{-1}K^*+O_\infty(h^2)$. The Schur complement is at least $mI$ by minimizing the quadratic form of $G$ in the upper variable. Therefore both $D_j$ have a fixed positive floor.
+
+Put $Y_j=N_j\sqrt{D_j}N_j$. Graph conjugation of the square root and row normalization give the exact block formula
+$$
+\mathcal N_Q(G)=
+\begin{pmatrix}
+Y_0+h^3J^*Y_1J & hY_0J^*-h^2J^*Y_1\\
+JY_0-hY_1J & h JY_0J^*+Y_1
+\end{pmatrix}.
+$$
+All matrix factors are bounded in operator norm and uniformly trace-Lipschitz. For the square roots and inverse square roots this follows by the resolvent formula on their fixed spectral domains. Coefficients in the formula are uniformly bounded, so the norm estimate follows from the ideal inequality. Dividing each trace norm by the same dimension factor preserves the result. $\square$
+
