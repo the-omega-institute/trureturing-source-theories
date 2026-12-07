@@ -3234,3 +3234,47 @@ These diagonal bounds follow from positivity of the diagonal resolvent differenc
 Combining the forward residual bound with the negligible reverse and perpendicular source components gives $e\le(2\sqrt\gamma+o(1))\sqrt{\mathscr E}$, which proves the assertion. If $V_f=0$, the forward source term has only its weighted quadratic and is also negligible at the same scale. The attaining sequence in §865 has $V_b=0$ and belongs to this chart. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 876. A Poisson experiment at the positivity boundary
+
+**Theorem 876.1 (Support opening and failure of uniform Gaussian comparison).** Use the physical scalar states of Theorem 872.1, with $Ns^2/n^2\to\lambda\in(0,\infty)$. Define
+$$
+m=\langle u,P^{-1}u\rangle,\quad
+\kappa_0=\pi m,\quad x_*=\sqrt{cd/\kappa_0},\quad
+a_*=n(1-x_*/(cs)).
+$$
+Here $a_*$ is the left endpoint of the physical positivity interval. For $\eta\in[0,L]$ with fixed finite $L$, take the labels
+$$
+a_{n,\eta}=a_*+\frac{h}{n}(\eta+1/n).
+$$
+The states at all these labels are faithful and have retained marginal $P$. The product experiment converges in both deficiencies, uniformly on $\eta\in[0,L]$, to the classical Poisson experiment of means
+$$
+\omega\eta,\qquad
+\omega=\frac{2\lambda\pi m^2}{\sqrt{\kappa_0}\,\|P^{-1}u\|^2}>0 .
+$$
+For the widening interval $[-M_n,M_n]$ with $M_n=-a_*-h/n^2$, every state is faithful eventually. If $L\ge1$, the deficiency from the pure Gaussian experiment of §874 to the physical experiment on this interval has limit inferior at least $(1-e^{-\omega})/2$, in the convention of half the trace norm.
+
+*Proof.* Use environment block order. The source diagonal is $cP\oplus dP$ and the upper mixed block is $x P|v\rangle\langle u|$ with $x=cs(1-a/n)$. Its Schur complement on the tail is $dP-(x^2\pi/c)|u\rangle\langle u|$. Positivity is exactly $|x|\le x_*$, and is strict in the interior. At $x=x_*$ write $A_*$ for the rank-three boundary state. A kernel vector is
+$$
+w_*=\bigl(-x_*m v/c,\ P^{-1}u\bigr),\qquad
+Z_*=\|w_*\|^2 .
+$$
+Let $E_*$ be its unit-vector projection. At an inward displacement $a-a_*$ the probability of $E_*$ is exactly
+$$
+p(a)=\frac{2x_*s\pi m^2}{n Z_*}(a-a_*).
+$$
+Indeed its expectation at the endpoint vanishes and the mixed block changes by $-cs(a-a_*)P|v\rangle\langle u|/n$. The linear pairing with the kernel vector gives the displayed formula. As $s\sim h\sqrt d/c$, this proves $Np(a_{n,\eta})\to\omega\eta$ uniformly on the compact interval.
+
+We compare the actual source at these labels to the orthogonally supported mixture
+$$
+L_{n,\eta}=(1-p(a_{n,\eta}))A_*+p(a_{n,\eta})E_* .
+$$
+Put $w=1-x/x_*$, so $0<w=O(h^2/n^2)$ uniformly. Then $p(a)$ is bounded above and below by positive constants times $dw$, using the same exact formula. The difference of the actual state from $A_*$ has only environment cross blocks, of Hilbert–Schmidt size $O(\sqrt d\,w)$. To handle this difference at the kernel, split the space into the two high eigenvectors of $A_*$ and its two-dimensional low spectral subspace. The high eigenvalues have a positive uniform floor, and the other positive eigenvalue is of order $d$. To see these facts, the block Schur congruence takes $A_*$ to the direct sum of $cP$ and its rank-one tail Schur complement. The multiplier and its inverse are uniformly bounded, and the positive eigenvalue of that complement is a fixed positive multiple of $d$. The low eigenvectors have main component $O(\sqrt d)$, by solving their upper eigenvector equation using the main spectral floor. The low-to-low compression of the difference from $A_*$ is consequently $O(dw)$ in Hilbert–Schmidt norm. The same bounds hold for $A(a)-L_{n,\eta}$, since adding the mixture correction has norm $O(dw)$, and its kernel-to-kernel entry is zero by definition of $p(a)$.
+
+In this common spectral basis, the relative operator $L_{n,\eta}^{-1/2}(A(a)-L_{n,\eta})L_{n,\eta}^{-1/2}$ has norm $O(\sqrt w)$. For entries meeting the kernel, use the respective high-to-low and low-to-low bounds divided by $\sqrt{dw}$ and by $\sqrt{d\cdot dw}$. For all other entries the normalized errors are $O(w)$ using the positive floors above. Thus the Sylvester bound of Theorem 869.1 applies with background $L_{n,\eta}$. On entries meeting the high subspace the denominator has a positive floor and the numerator has squared norm $O(dw^2)$. On low-to-low entries with at least one nonkernel index the denominator has floor of order $d$ and the squared norm is $O(d^2w^2)$. The remaining entry vanishes exactly. Hence the one-copy squared Hilbert–Schmidt root error is $O(dw^2)$ uniformly. Since $Nd=O(n^2/h^2)$, the product trace error tends to zero.
+
+The mixture product experiment is exactly equivalent to the binomial count with parameters $N,p(a)$. The channel to the count measures $E_*$ on each copy. The channel back uses the count to choose uniformly the occupied positions, puts $E_*$ in these positions, and puts $A_*$ in the others. This reproduces the mixture product. The binomial-to-Poisson total variation bound is $Np(a)^2$, tending to zero uniformly, and Poisson laws converge uniformly here as their bounded means converge, by the coupling for a change of mean. Counts exceeding $N$ can be mapped to a fixed output in the reverse channel. This proves the two-way Poisson limit.
+
+For the final claim the entire interval $[-M_n,M_n]$ lies strictly inside the positivity interval $[a_*,2n-a_*]$, and it contains the labels $a_{n,0},a_{n,1}$ for all large $n$. Their Gaussian states have normalized trace distance tending to zero because their label separation is $h/n$. The physical trace distance has limit inferior at least $1-e^{-\omega}$ by the two Poisson laws. Any common channel from the Gaussian experiment must preserve their vanishing distance up to twice its maximal approximation error, by contractivity and the triangle inequality. This proves the claimed deficiency lower bound. Partial trace is constant on the physical interval since changing the mixed environment block leaves it unchanged. $\square$
+
+## 追加锚（本行以下为增补区）
