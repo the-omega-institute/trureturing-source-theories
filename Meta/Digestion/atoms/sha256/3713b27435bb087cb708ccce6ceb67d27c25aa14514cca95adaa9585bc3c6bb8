@@ -1,0 +1,4 @@
+**Corollary 809.2 (Growing source rank and flat reference conditionals).** In Theorem 809.1, if $r=\operatorname{rank}A$ and $r h=o(d)$, the source spectral mass hypothesis is automatic for a suitable threshold. In particular, block-diagonal qubit references with this rank and conditional norm scaling give asymptotic coefficient at most four.
+
+*Proof.* Choose $R=\sqrt{d\max(1,rh)}$ and $\tau=2h/R$. Then $R=o(d)$ and $w_\tau\le r\tau\to0$. This also applies to the scalar case with its specified $h$. $\square$
+

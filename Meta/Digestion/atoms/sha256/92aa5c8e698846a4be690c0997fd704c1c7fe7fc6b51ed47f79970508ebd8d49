@@ -1,0 +1,21 @@
+**Theorem 808.1 (Trace residual from the amplified reference terms).** One has the finite bounds
+$$
+\begin{aligned}
+\|D_J\|_2 &\le\sqrt{\Delta/\gamma},\
+\|H_R\|_2&\le\sqrt m\bigl(\sqrt{\Delta/\gamma}+\sqrt{K\Delta}\bigr),\
+\bigl\|A-S^*S-(XD_J+D_J^*X-XH_R-H_R^*X)\bigr\|_1
+&\le 2\sqrt m(1+\sqrt R)\sqrt{K\Delta}+m\Delta/\gamma .
+\end{aligned}
+$$
+Along sequences with $0<\Delta\to0$, bounded $m$ and $d\to\infty$, suppose $\liminf e^2/\Delta\ge c>4$. Then for every $R>0$ with $R=o(d)$,
+$$
+\liminf \frac{\|XH_R+H_R^*X\|_1}{2\sqrt\Delta}
+\ge\frac{\sqrt c}{2}-1 .
+$$
+
+*Proof.* Theorem 805.1 gives $\sum_{a,b,l\notin J(a,b)}|a_l|^2\le K\Delta$. The separated logistic Gram estimate in Theorem 807.1 gives $\sum_{a,b,l}|d_l|^2\le\Delta/\gamma$. Each $J(a,b)$ has at most one element. Cauchy–Schwarz within each entry gives $\|D\|_2^2\le m\Delta/\gamma$. The array of all retained $b_l$ terms in the definition of $H_R$ has Euclidean norm at most $\sqrt{\Delta/\gamma}+\sqrt{K\Delta}$, using $b_l=a_l-d_l$. Summing within an entry costs at most $\sqrt m$. The entries of $D-D_J+H_R$ consist of the discarded source terms minus the discarded reference terms with $\mu_b e^{f_l}\le R\lambda_a$. The latter squared Euclidean mass is at most $RK\Delta$. Thus $\|D-D_J+H_R\|_2\le\sqrt m(1+\sqrt R)\sqrt{K\Delta}$. Substitute this into
+$$
+A-S^*S=XD+D^*X-D^*D,
+$$
+and use $\|X\|_2=1$. For the limit, $\gamma\to1$, $K=O(1/d)$, and the displayed trace remainder is $o(\sqrt\Delta)$. The contribution of $XD_J+D_J^*X$ is at most $2\sqrt{\Delta/\gamma}$. $\square$
+

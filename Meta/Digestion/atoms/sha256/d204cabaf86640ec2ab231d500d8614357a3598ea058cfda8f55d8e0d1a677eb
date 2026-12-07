@@ -1,0 +1,42 @@
+**Theorem 809.1 (Conditional reference coherence and an asymptotic coefficient four).** Suppose the retained reference has rank two and distinct eigenvalues $q_0,q_1$. Write $Q_j$ for its two retained spectral projections, $t_j=\operatorname{Tr}_{\rm ret}(P Q_j)$ and $s_B=\|Q_0YQ_1\|_2^2$. Put
+$$
+h=\max_j \|Q_j B Q_j\|_\infty/q_j\in(0,1].
+$$
+For $\ell>1$ and $R\tau\ge\ell h$ one has
+$$
+\|L_\tau H_R\|_2^2
+\le \frac{4s_B}{(1-\ell^{-1/2})^2}
+     \left(\frac{t_0}{q_0}+\frac{t_1}{q_1}\right).
+$$
+Suppose $d\to\infty$, $0<\Delta\to0$ and the thresholds obey $R=o(d)$, $R\tau\ge2h$ and $w_\tau\to0$. If
+$$
+s_B\left(\frac{t_0}{q_0}+\frac{t_1}{q_1}\right)=o(\Delta),
+$$
+then $\limsup e^2/\Delta\le4$. Block-diagonal references in the retained reference basis satisfy the coherence condition exactly, including noncommuting source and reference joint matrices.
+
+*Proof.* Within the retained cell $(k,j)$ contributing to $f_l$, the reference amplitude is the matrix
+$$
+C_{kj}=\sqrt{p_k/q_j}\,P_kQ_jY.
+$$
+A nonzero entry of the masked cell contributing to $L_\tau H_R$ has $\lambda_a>\tau$ and $\mu_b e^{f_l}>R\lambda_a$. Since $e^{f_l}=p_k/q_j$ and $p_k\le1$, it has $\mu_b>\ell h q_j$. Deleting entries decreases the Hilbert–Schmidt norm. There are at most four retained cells even if some frequencies coincide. Cauchy–Schwarz over cells then gives
+$$
+\|L_\tau H_R\|_2^2
+\le4\sum_{k,j}\|C_{kj}\mathbf 1_{(\ell h q_j,\infty)}(B)\|_2^2
+=4\sum_j\frac{t_j}{q_j}
+   \operatorname{Tr}\bigl(Q_j B\mathbf 1_{(\ell h q_j,\infty)}(B)\bigr).
+$$
+The equality uses $Q_jP_kQ_j=\operatorname{Tr}_{\rm ret}(P_kQ_j)Q_j$ for the one-dimensional retained projection $Q_j$. It also holds when $P$ has a single nonzero eigenvalue or a repeated eigenvalue, using its spectral projections.
+
+In the lifted range of $Q_j$, $\|Q_jYQ_j\|_\infty\le\sqrt{h q_j}$. Indeed $(Q_jYQ_j)^2\le Q_j B Q_j$ and the latter has operator norm at most $h q_j$. For an eigenvector $v_b$ of $B$ with $\mu_b>\ell h q_j$, the equation
+$$
+(\sqrt{\mu_b}I-Q_jYQ_j)Q_jv_b=Q_jY(I-Q_j)v_b
+$$
+therefore gives
+$$
+\mu_b\|Q_jv_b\|^2\le
+ (1-\ell^{-1/2})^{-2}\|Q_jY(I-Q_j)v_b\|^2.
+$$
+Sum over the indicated eigenvectors for each $j$. Both off-diagonal blocks of the Hermitian root have squared Hilbert–Schmidt norm $s_B$, proving the finite bound. In the stated limit, split $XH_R=XL_\tau H_R+X(I-L_\tau)H_R$. The bounds above and in Theorem 808.1 give $\|XH_R\|_1=o(\sqrt\Delta)$. Apply the trace residual estimate with $R=o(d)$. $\square$
+
+If $Q=I_2/2$ on its retained support, put $h=2\|B\|_\infty$. The bound $\mu_b e^{f_l}\le h$ makes $L_\tau H_R=0$ whenever $R\tau\ge h$. The same asymptotic conclusion holds with these thresholds and $w_\tau\to0$.
+

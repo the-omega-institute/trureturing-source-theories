@@ -1,0 +1,15 @@
+## 808. Reference amplification in the trace residual
+
+Use the supported finite partial-trace setting of §§805 and 807. Put $X=\sqrt A$, $Y=\sqrt B$, $S=P^{1/2}Q^{-1/2}Y$, $D=X-S$ and $e=\|A-S^*S\|_1$. All retained operators are lifted by the environment identity. Use the joint eigenbases, distinct retained frequencies $f_l$, entries $z_l$ and sets $J(a,b)$ from those sections. For each entry write
+$$
+a_l=\sqrt{\lambda_a}\,z_l,\qquad
+b_l=e^{f_l/2}\sqrt{\mu_b}\,z_l,\qquad
+d_l=a_l-b_l .
+$$
+In particular, the matrix $D$ has entries $\sum_l d_l$ in the mixed joint eigenbases. Let $D_J$ have entries $\sum_{l\in J(a,b)} d_l$. For $R>0$, let $H_R$ have entries
+$$
+(H_R)_{ab}=\sum_{l\notin J(a,b)} b_l\,
+  \mathbf 1_{\mu_b e^{f_l}>R\lambda_a}.
+$$
+The sum keeps the complex phases of the reference terms. As in §807, assume $\gamma=1-(m-1)k(d)>0$ and use the constant $K$ of §805.
+

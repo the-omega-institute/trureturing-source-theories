@@ -1,0 +1,12 @@
+**Proposition 810.1 (A faithful commuting family).** There are faithful retained qubit examples with $d\to\infty$, $\Delta\to0$ and $\|P_0 H_R\|_2^2/\Delta\to1$ for every $0<R=o(d)$, while the actual ordinary Petz score tends to zero.
+
+*Proof.* Write $\epsilon=e^{-d}$, $w=e^{-d/2}$, $p_0=(1+\epsilon)^{-1}$ and $p_1=\epsilon p_0$. Use $P=\operatorname{diag}(p_0,p_1)$ and $Q=I_2/2$. Both joint states are diagonal in two retained and two flag coordinates. In retained row zero, use reference flag law $(w,1-w)$ and source flag law $(\epsilon w,1-\epsilon w)$. In retained row one, use uniform flags in both states. Their two retained frequencies are $f_0=\log(2p_0)$ and $f_1=f_0-d$. The first flag in row zero has native frequency $f_1$, physical retained component $f_0$ and reference amplification $e^d$. All other flags are assigned to the frequency of their own row. Consequently $H_R$ has one nonzero diagonal entry $\sqrt{p_0w}$ for $R<e^d$. On this entry $X$ has value $\sqrt{p_0\epsilon w}$. The Petz return has the source retained marginals with the original reference flag conditionals. Thus
+$$
+\begin{aligned}
+\Delta&=p_0\left[-d\epsilon w+(1-\epsilon w)
+         \log\frac{1-\epsilon w}{1-w}\right]\sim p_0w,\
+e&=2p_0 w(1-\epsilon).
+\end{aligned}
+$$
+In particular $e^2/\Delta\to0$ and $\|XH_R\|_1/\sqrt\Delta\to0$. $\square$
+

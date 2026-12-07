@@ -1,0 +1,14 @@
+**Corollary 808.2 (Localization to the dominant retained row).** Assume the sequence in Theorem 808.1 has retained rank two with smaller source population $p\to0$. Let $P_0$ denote the dominant source retained projection. For $\tau\ge0$ let $L_\tau=\mathbf 1_{(\tau,\infty)}(A)$ and write $w_\tau=\operatorname{Tr}A(I-L_\tau)$. If $w_\tau\to0$ for the chosen sequence of thresholds, then
+$$
+\liminf\frac{\|P_0L_\tau H_R\|_2}{\sqrt\Delta}
+\ge\frac{\sqrt c}{2}-1.
+$$
+
+*Proof.* Schatten Hölder gives $\|X(I-L_\tau)H_R\|_1\le\sqrt{w_\tau}\|H_R\|_2$. Insert $P_0+(I-P_0)$ between $X$ and $L_\tau$ in the other product. Since $\|XP_0\|_2=\sqrt{1-p}$ and $\|X(I-P_0)\|_2=\sqrt p$, this gives
+$$
+\frac12\|XH_R+H_R^*X\|_1
+\le \sqrt{1-p}\|P_0L_\tau H_R\|_2
+   +(\sqrt p+\sqrt{w_\tau})\|H_R\|_2 .
+$$
+Theorem 808.1 bounds the last norm by $O(\sqrt\Delta)$. $\square$
+
