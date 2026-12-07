@@ -1,0 +1,14 @@
+**Proposition 833.3 (A positive-loss family at the angular-contrast scale).** Fix $0<p<1/2$ and distinct faithful environment states $\tau_0,\tau_1$. There are faithful joint states with opposite retained alignment approached as $s,q\to0$ for which $\Delta=s^2 d_p$ exactly, where
+$$
+d_p=p_0D(\tau_0\Vert\tau_1)+pD(\tau_1\Vert\tau_0)>0 .
+$$
+The angular contrast in Theorem 833.2 divided by $\sqrt\Delta$ has a positive limit. The actual Petz score converges to
+$$
+\frac{4\|p_0\tau_0-p\tau_1-(p_0-p)\sqrt{\tau_1}\sqrt{\tau_0}\|_1^2}{d_p}
+\le4.
+$$
+
+*Proof.* Let $P_i$ be the retained coordinate projections with normalized basis $|i\rangle$, and take $Q_0,Q_1$ onto $s|0\rangle+\sqrt{1-s^2}|1\rangle$ and $\sqrt{1-s^2}|0\rangle-s|1\rangle$. Set $A=p_0P_0\otimes\tau_0+pP_1\otimes\tau_1$ and $B=q_0Q_0\otimes\tau_1+qQ_1\otimes\tau_0$. Both are faithful and their retained traces are the desired marginals. Taking each block logarithm gives the true entropy loss as the sum of $p_i\operatorname{Tr}(P_iQ_j)D(\tau_i\Vert\tau_{1-j})$. The terms with different environment states have weights $s^2p_i$, giving the exact formula. In the source basis $Z_i=\sqrt{\tau_i}$, so the normalized angular contrast tends to $\|\sqrt{\tau_0}-\sqrt{\tau_1}\|_2/\sqrt{d_p}>0$.
+
+In the reference basis, the return has off-diagonal block $\langle q_0,Pq_1\rangle\sqrt{\tau_1}\sqrt{\tau_0}$, since the factors $q_j$ cancel from the two reference square roots and the inverse marginal. Subtracting from the source gives off-diagonal block $s\sqrt{1-s^2}$ times the matrix inside the trace norm in the assertion. Each diagonal difference is $O(s^2)$ in trace norm. The Hermitian matrix with only the two off-diagonal blocks $T,T^*$ has trace norm $2\|T\|_1$, so the limit follows. With $X_i=\sqrt{\tau_i}$ the matrix in question is $p_0(X_0-X_1)X_0+pX_1(X_0-X_1)$, of trace norm at most $\|X_0-X_1\|_2$. Each relative entropy in $d_p$ is at least $\|X_0-X_1\|_2^2$. For faithful states this last inequality follows by Jensen applied to their mixed spectral probability law, giving $D(\tau_i\Vert\tau_{1-i})\ge -2\log\operatorname{Tr}(X_0X_1)\ge 2-2\operatorname{Tr}(X_0X_1)$. Thus the limiting coefficient is at most four. $\square$
+

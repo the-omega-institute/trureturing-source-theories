@@ -1,0 +1,10 @@
+## 833. The angle and conditional-root contrast near a retained alignment
+
+Use the reference-collapse setting of §830 with $p$ in a compact subinterval of $(0,1/2)$. Let $\sigma$ be a permutation of $\{0,1\}$ for which $\|P_{1-\sigma(j)}Q_j\|_\infty\to0$ for both $j$. Put
+$$
+s=\|P_{1-\sigma(0)}Q_0\|_\infty,\qquad
+\eta=\|P_0Q_0P_1\|_\infty=s\sqrt{1-s^2},\qquad
+Z_i=p_i^{-1/2}X_{ii}.
+$$
+The $X_{ii}$ are the environment blocks of the physical root $X=\sqrt A$ in the retained source basis. Thus $Z_i$ are positive operators on the same environment.
+
