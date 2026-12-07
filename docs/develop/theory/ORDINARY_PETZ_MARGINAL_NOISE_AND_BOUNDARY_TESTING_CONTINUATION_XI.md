@@ -3658,3 +3658,35 @@ For $D_P<7$ apply Theorem 829.1. The true loss tends to zero here because $\Delt
 Finally use the same Schur purification factor as in Corollary 881.2 with this $A_T$. Its squared distance from $\sqrt{A^d}$ is $o(\mathscr E)$. The main source root differs from the main product baseline by $O(ta)$ and the tail source root differs from $\sqrt P V_T$ in squared norm by at most $2\Delta_T$. The normalized reference root estimate gives $\|V-V_0\|_2=O(\sqrt{\mathscr E})$. Therefore the squared purification error is $O(\Delta_T+\mathscr E)=O(\Delta)$ uniformly in the compact data. Tensoring as in Corollary 879.2 gives the asserted common reverse deficiency. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 885. Singular tail sources under an upper order bound
+
+**Theorem 885.1 (The tail recovery loss pays for the reverse Schur term).** In Theorem 884.1 it suffices to assume $0\le A_T\le C_*R_T$, with the same trace and retained marginal $rP$. The coefficient-six and common finite-copy recovery bounds hold even if $A_T$ has a kernel.
+
+*Proof.* The tail reference is faithful. Its isolated loss and recovery factor are unchanged by replacing the retained reference weights by equal weights, exactly as in Theorem 884.1. The supported version of the logistic comparison in Continuation X, Theorem 807.1 gives
+$$
+\|\sqrt{A_T}-G_T\|_2^2\le2\Delta_T,\qquad G_T=\sqrt P\,\sqrt{R_T}.
+$$
+This estimate includes singular tail sources. The source entropy estimate across the two windows still holds. For Lemma 867.1 one may first restrict its background to the support of $A^d=A_G\oplus A_T$, since positivity implies that $X$ vanishes on the kernel of $A_T$. Equivalently its Schur determinant formula uses positive resolvent parameter and applies directly to this supported pair. In the integral the upper bound $A_T\le C_*R_T$ still gives the lower resolvent estimate used in §884.
+
+The positive reference Schur remainder of Lemma 871.1 still gives the full bottom term $\operatorname{Tr}A_T W_\xi^*W_\xi$ up to the same cost $Ct^2\|X\|_2^2$. To bound this bottom term write
+$$
+\|W_\xi\sqrt{A_T}\|_2^2
+\ge \tfrac12\|W_\xi G_T^*\|_2^2
+   -\|W_\xi(\sqrt{A_T}-G_T^*)\|_2^2 .
+$$
+This is the squared triangle estimate in Hilbert–Schmidt space. As in Theorem 884.1, $\int W_\xi^*W_\xi\,d\xi\le Ct^2 I$ on the tail, an estimate using only the reference and its bridge norms. Consequently the integrated last term is at most $Ct^2\|\sqrt{A_T}-G_T^*\|_2^2\le 2Ct^2\Delta_T$. The first term is paired with $G_T^*G_T\ge p_{\min} R_T$. The reverse-column bound of §881 in the separate tail eigenbases therefore yields
+$$
+\int\operatorname{Tr}A_T W_\xi^*W_\xi\,d\xi
+\ge c_b t^2\|b_b\|_2^2-Ct^2\Delta_T
+$$
+with a uniform positive $c_b$. This proof of the reverse payment uses the isolated tail loss through the actual Petz amplitude, and applies regardless of how the source tail support intersects the reverse bridge.
+
+The rest of the scalar completion and graph estimates of §881 are independent of the omitted lower order bound. They give an energy $\mathscr E$ as in §884, now using the reverse budget just proved. Hence
+$$
+\Delta\ge(1-Ct^2)\Delta_T+(1-o(1))\mathscr E,
+\qquad \|X\|_1=o(\sqrt{\mathscr E}).
+$$
+The isolated tail trace residual still costs at most $2\sqrt{2r\Delta_T}$, by the first root estimate. The proof of the trace bound in Theorem 884.1 now applies with $(1-Ct^2)\Delta_T$ in the lower bound, which yields the same limiting coefficient. For the common product recovery the Schur purification factor of Corollary 881.2 exists for any positive source, including a singular one. The same root estimates still give squared error $O(\Delta_T+\mathscr E)=O(\Delta)$, and hence the same tensorized bound. $\square$
+
+## 追加锚（本行以下为增补区）
