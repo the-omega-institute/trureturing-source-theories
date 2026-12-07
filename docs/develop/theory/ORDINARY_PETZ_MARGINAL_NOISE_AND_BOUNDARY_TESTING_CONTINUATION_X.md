@@ -1302,3 +1302,179 @@ the actual-cell tail estimates and the matched testing experiment
 in §§769–774. Lean formalization remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 778. The spectral mean of two noncommuting alternative rows
+
+Let $X,Z$ denote Pauli matrices. On a qubit take
+$$
+Q_\pm=\kappa A_\pm,\qquad
+ A_\pm=\exp(a(\pm k X+\sqrt{1-k^2}Z)),\qquad
+ \kappa=(2\cosh a)^{-1},
+$$
+with $a>0$ and $0<k<1$. The two faithful alternatives do not
+commute and are exchanged by conjugation by $Z$.
+Use the exact whole-row mixture
+$$
+C_N=\tfrac12(A_+^{\otimes N}+A_-^{\otimes N})
+$$
+and let $\mu_N$ be the uniform spectral law of
+$N^{-1/2}\log C_N$, counting multiplicities.
+
+**Theorem 778.1 (Spectral mean).** The laws $\mu_N$ are tight with
+uniformly integrable first moments. Every weak subsequential limit
+$\mu$ has
+$$
+\int z\,d\mu(z)=\operatorname{arsinh}(k\sinh a)\sqrt{2/\pi}.
+\tag{778.1}
+$$
+For a centered Gaussian pair $(G_+,G_-)$ with the covariance
+matrix of $(\log A_+,\log A_-)$ under normalized trace, the mean
+of $\max(G_+,G_-)$ is $ak\sqrt{2/\pi}$, strictly smaller than (778.1).
+
+**Proof.** Set $B=A_+^{-1/2}A_-A_+^{-1/2}$. It is positive with
+determinant one. Its half trace is
+$\cosh^2 a-(1-2k^2)\sinh^2 a=1+2k^2\sinh^2 a$.
+Hence its eigenvalues are $e^\delta,e^{-\delta}$ with
+$\delta=2\operatorname{arsinh}(k\sinh a)$. By congruence,
+$$
+C_N=(A_+^{1/2})^{\otimes N}
+        \tfrac12(I+B^{\otimes N})(A_+^{1/2})^{\otimes N}.
+$$
+The outer factors have determinant one. Taking logarithms of
+determinants gives the uniform spectral mean
+$$
+\int z\,d\mu_N(z)=N^{-1/2}\,
+    \mathbb E\log\cosh(\delta S_N/2),
+$$
+where $S_N$ is the sum of $N$ independent fair signs. The linear
+term in $\log((1+e^{\delta S_N})/2)$ has zero expectation.
+The binomial central limit theorem, the bounded second moments
+of $S_N/\sqrt N$, and
+$0\le |x|-\log\cosh x\le\log 2$ give the limit (778.1).
+
+For positive tails, the number of eigenvalues of $C_N$ above $u$
+is at most the sum of the counts above $u$ in its two summands
+before averaging. Intersect the spectral subspaces in which the
+two summands are bounded above by $u$ and apply the min–max
+principle. For the negative tail use $C_N\ge A_+^{\otimes N}/2$.
+The individual log spectra are $aS_N$ with the fair binomial
+multiplicities. The sign-sum Gaussian tail estimate therefore gives
+uniform second moments for $N^{-1/2}\log C_N$, also across the
+bounded shift $(\log 2)/\sqrt N$ in the negative tail.
+This proves tightness and uniform integrability.
+The Gaussian difference $G_+-G_-$ has variance $4a^2k^2$.
+The expression for its absolute first moment gives the mean of the
+maximum. Strict convexity of $\sinh$ on $(0,\infty)$ gives
+$\sinh(ka)<k\sinh a$, proving the claimed strict difference.
+$\square$
+
+## 779. Two noncommuting nulls and two noncommuting alternatives
+
+Use a second qubit with faithful nulls $P_\pm$ and reference $Q$
+as in §773. Thus $P_\pm$ are exchanged by a reflection fixing
+$Q$, and their common relative entropy and variance against
+$Q$ are $D_q,v_q>0$. On the qubit of §778 use $I/2$ in the
+nulls. The two retained nulls are $P_\pm\otimes I/2$, and the
+two retained alternatives are $Q\otimes Q_\pm$. Both pairs
+are noncommuting. All four row-to-alternative entropies are
+$$
+D_*=D_q+\log\cosh a.
+$$
+
+**Theorem 779.1 (Second-order obstruction for the actual joint test).**
+Along any subsequence with $\mu_N\Rightarrow\mu$, the optimal maximum
+type-I error at the common type-II budget
+$\exp(-ND_*-\sqrt N\,x)$ converges to
+$$
+F_\mu(x)=\int\Phi((x+z)/\sqrt{v_q})\,d\mu(z).
+\tag{779.1}
+$$
+This is the distribution function of $G_q-Z_\mu$ with
+$G_q\sim N(0,v_q)$, $Z_\mu\sim\mu$ independent. Its inverse
+gives the same subsequence's second-order exponents at all
+$0<\epsilon<1$. The mean of this law is the negative of
+(778.1) on every subsequence. In particular the two-score
+Gaussian prescription $G_q-\max(G_+,G_-)$ cannot give the
+joint optimum at every fixed error level, even though its
+two marginal binary variances and the trace covariance have
+the stated values.
+
+**Proof.** Twirl by the reflection on the alternative qubit and
+then pinch on the eigenbasis of $C_N$. The twirl fixes each
+null and exchanges the alternatives. The average alt row is
+$Q^{\otimes N}\otimes\kappa^N C_N$. Its spectrum on the second
+factor has ratio to the uniform null weights
+$\exp(-N\log\cosh a+\sqrt N\,z)$ with $z\sim\mu_N$.
+A conditional effect at this eigenvector has permitted cost
+$\exp(-ND_q-\sqrt N(x+z))$ against $Q^{\otimes N}$.
+
+The fixed-pair binary rejection functions of §773 converge
+uniformly in the second-order parameter to $\Phi(u/\sqrt{v_q})$.
+For each eigenvector use two conditional binary effects at
+$\delta/2$ times its permitted cost. For their sum $A$, the effect
+$A(A+\delta I)^{-1}$ has cost at most the permitted cost and
+rejects either null with probability at most
+$\alpha_N(x+z+\log(2/\delta)/\sqrt N)+\delta$. The effects can
+be twirled by the second-factor reflection, preserving the
+conditional average costs and null errors. For the converse,
+outside a uniform spectral set of probability $e^{-\eta}$,
+the conditional cost of any feasible effect is at most $e^\eta$
+times its permitted cost, by Markov's inequality under the
+uniform null weights. Thus the average null rejection is
+at least $\int \alpha_N(x+z-\eta/\sqrt N)\,d\mu_N(z)-e^{-\eta}$.
+As in §773 take $\delta=N^{-1}$ and $\eta=2\log N$ and the two
+bounds converge to (779.1). Its CDF is continuous and strictly
+increasing because $v_q>0$. Inversion gives the exponent.
+The mean follows from Theorem 778.1. $\square$
+[Li, Theorem 2](https://arxiv.org/html/1208.1400v3#Thmtheorem2)
+
+**Corollary 779.2 (Both alternatives contribute).** Removing
+either alternative gives the single-alternative second-order law
+$N(0,v_q+a^2)$ for the two-null test. On every subsequence of
+Theorem 779.1 the joint coefficient is everywhere at most the
+single-alternative coefficient and strictly smaller on a nonempty
+open interval of $0<\epsilon<1$.
+
+**Proof.** Condition on the removed mixture's remaining
+eigenbasis. Its spectral law is now the fair sign law
+$aS_N/\sqrt N\Rightarrow N(0,a^2)$, so the same conditional
+argument gives the claimed Gaussian. A joint constraint
+can only decrease the exponent. The inverse CDFs are continuous,
+and their integrals give the means, which differ strictly by
+(778.1). Hence the coefficients differ strictly on some open
+interval. Reflection exchanges the two deletions. $\square$
+
+## 780. Actual common recovery and the entropy center
+
+Append a physical label bit $L$ and erase it, keeping the two
+qubits of §779. The ordinary Petz formula gives a common decoder
+when both alternatives append $B(w_N)$, where
+$B(w)=\operatorname{diag}(1-w,w)$. Take both nulls to append
+$B(p_N)$ with $p_N=N^{-2}$ and
+$w_N=p_N e^{-cN^{3/2}}$ for fixed $c>0$ and $N\ge2$.
+
+**Corollary 780.1 (Preservation of subsequential laws).** The
+full and retained optimal test have the same subsequential
+second-order rejection laws of Theorem 779.1. Every full
+row-to-alternative entropy center shifts by $c\sqrt N+o(\sqrt N)$
+relative to the retained center, so the full entropy-centered
+exponents shift by $-c$ along each such subsequence.
+
+**Proof.** The common decoder returns both alternatives exactly.
+For either null its $N$-copy trace distance in the half-norm
+convention is at most $N|p_N-w_N|\le1/N$. Forward simulation
+and the adjoint of the common reverse give the pointwise
+rejection sandwich of §774 at the same two costs. The four
+relative entropies are products across the erased bit, which
+contributes $D(B(p_N)\Vert B(w_N))=c/\sqrt N+O(N^{-2})$.
+$\square$
+
+The determinant computation and the spectral obstruction concern
+the physical reflected family above. The limiting spectral law
+$\mu$ itself remains to be determined. The composite alternatives
+use sums of whole-row tensor powers. The fixed-pair binary
+asymptotic theorem enters on the first qubit, after conditioning.
+These are ordinary mathematical proofs.
+[Mosonyi, Szilágyi and Weiner, arXiv:2011.04645v2](https://arxiv.org/abs/2011.04645v2)
+
+## 追加锚（本行以下为增补区）

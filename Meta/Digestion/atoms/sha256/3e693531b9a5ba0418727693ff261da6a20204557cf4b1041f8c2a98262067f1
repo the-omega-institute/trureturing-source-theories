@@ -1,0 +1,9 @@
+## 780. Actual common recovery and the entropy center
+
+Append a physical label bit $L$ and erase it, keeping the two
+qubits of §779. The ordinary Petz formula gives a common decoder
+when both alternatives append $B(w_N)$, where
+$B(w)=\operatorname{diag}(1-w,w)$. Take both nulls to append
+$B(p_N)$ with $p_N=N^{-2}$ and
+$w_N=p_N e^{-cN^{3/2}}$ for fixed $c>0$ and $N\ge2$.
+
