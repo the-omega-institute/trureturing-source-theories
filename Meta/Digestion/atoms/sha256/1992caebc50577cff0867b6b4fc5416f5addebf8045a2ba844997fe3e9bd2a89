@@ -1,0 +1,31 @@
+**Corollary 787.1 (Separation from a computational-basis readout).**
+At coalescing angles in Theorem 786.1, let $E_{\mathrm{diag},N}$
+be the optimum exponent when the ancillary computational-basis
+string is measured first. Subsequent tests can use the entire
+string and can act collectively on the core. Then
+
+$$
+E_{\mathrm{joint},N}-E_{\mathrm{diag},N}
+=\frac N2\log\frac{1-q_N^2}{1-\ell_0^2}+o(\sqrt N).
+$$
+
+At $\theta_N=\kappa N^{-1/4}$ the difference divided by
+$\sqrt N$ converges to $\ell_0^2\kappa^2/[2(1-\ell_0^2)]$.
+This remains true after the physical erasure and common reverse
+of Corollary 786.2.
+
+**Proof.** Such a test is exactly an effect diagonal in the
+ancillary computational basis, with arbitrary effect blocks on
+the core. Both alternatives have the same diagonal ancillary
+density $D_N^{\otimes N}$, where $D_N=(I+q_NZ)/2$.
+All nulls and the resulting single alternative commute with
+computational-basis dephasing on that register, so the unrestricted
+binary-reference optimum for $D_N$ already admits a diagonal
+effect. Since $G_N$ is $D_N$ multiplied by
+$\sqrt{(1-\ell_0^2)/(1-q_N^2)}$, the log-cost shift of the
+geometric optimum is exact at each $N$. Theorem 786.1 and its
+proof identify the joint exponent with that geometric optimum
+to $o(\sqrt N)$. The common reverse acts on the label bit and
+commutes with the ancillary readout, so the same finite
+acceptance sandwich applies. $\square$
+

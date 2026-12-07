@@ -1,0 +1,38 @@
+**Theorem 786.1 (Attainment at coalescing angles).** At every
+sequence of angles $\theta_N\to0$ in §784,
+
+$$
+E_{\mathrm{del},N}-E_{\mathrm{joint},N}
+=N m h(q_N,s_N)+o(\sqrt N).
+\tag{786.1}
+$$
+
+In particular the limit of the deletion gap divided by
+$\sqrt N$ at $\theta_N=\kappa N^{-1/4}$ is
+$mJ(\ell_0)\kappa^2$ at every fixed error level. Among coalescing
+angles, the deletion gap is $o(\sqrt N)$ if and only if
+$\theta_N=o(N^{-1/4})$.
+
+**Proof.** Use (785.1) with $L=\sqrt N\,u_N$,
+$u_N=\min(N^{1/8},|c_N|^{-1/2})$, taking the second term to
+be $+\infty$ if $c_N=0$. Take
+$K=\lfloor\sqrt{\log u_N}\rfloor$ for large $N$.
+Then $u_N\to\infty$, $|c_N|u_N\to0$, and
+$e^{b_NK}(K+1)/u_N\to0$ because $b_N$ is bounded.
+The two geometric optima in (785.1) have identical expansions
+through order $\sqrt N$. Indeed the normalized geometric
+reference is faithful uniformly near $\theta_N=0$, its two
+binary pairs have the same variance with positive limit $V_0$
+from §784, and the two-null union of §773 costs only
+$O(\log N)$ in exponent with an additional $O(N^{-1})$
+rejection adjustment. The scalar for the subnormalized
+alternative gives the exact rate shift. The vanishing shift
+$\delta$ changes the normal quantile by $o(1)$.
+The uniform binary expansion of §784 also applies after
+deletion. Its variance has the same limit and its entropy
+exceeds the geometric entropy by $m h(q_N,s_N)$ exactly.
+Subtract the expansions and use $h(q_N,s_N)
+=J(\ell_0)\theta_N^2+O(\theta_N^4)$ with $J(\ell_0)>0$.
+$\square$
+[Li, Theorem 5](https://arxiv.org/html/1208.1400v3#Thmtheorem5)
+

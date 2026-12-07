@@ -1727,3 +1727,202 @@ These statements are ordinary mathematical proofs.
 [Theory #652](https://github.com/the-omega-institute/trureturing-source-theories/pull/652)
 
 ## 追加锚（本行以下为增补区）
+## 785. A collective test for the geometric alternative
+
+Use the two faithful nulls and two faithful alternatives of §783.
+Allow $q$ and $s$ to vary with the number of copies. Put
+$a=\operatorname{atanh}m$, $b=\operatorname{atanh}q$ and
+$c=\operatorname{arsinh}(s/\sqrt{1-q^2-s^2})$. Let
+$\beta_{G,N}(\epsilon)$ be the two-null testing optimum at
+rejection level $\epsilon$ against the subnormalized reference
+$(Q_0\otimes G)^{\otimes N}$. Write $\beta_{\mathrm{joint},N}$
+for the optimum against the two original alternatives.
+
+**Theorem 785.1 (Finite collective geometric comparison).**
+For every integer $K\ge0$ and every $L>0$, put
+
+$$
+\eta=\frac{e^{bK}(K+1)\sqrt N}{L},
+\qquad \delta=e^{-2a(K+1)}+4\eta .
+$$
+
+If $\delta<\epsilon<1$, then
+
+$$
+\beta_{G,N}(\epsilon)
+\le \beta_{\mathrm{joint},N}(\epsilon)
+\le e^{|c|L}\beta_{G,N}(\epsilon-\delta).
+\tag{785.1}
+$$
+
+**Proof.** The first inequality is the geometric-mean comparison
+of §783. For the reverse bound let $J_x,J_z$ be the sums of the
+respective Pauli operators on the ancillary qubits. Write
+$H=e^{bJ_z}$. The direct one-qubit identities
+
+$$
+G=\sqrt d\,e^{bZ},\qquad
+Q_\pm=\sqrt d\,e^{bZ/2}e^{\pm cX}e^{bZ/2},
+\qquad d=(1-q^2-s^2)/4
+$$
+
+hold because $\sinh c=s/(2\sqrt d)$ and
+$\sqrt d\cosh c\,e^{\pm b}=(1\pm q)/2$. Thus the
+ancillary reference for the equal mixture of the two whole-row
+alternatives is $d^{N/2}H^{1/2}\cosh(cJ_x)H^{1/2}$.
+
+Decompose the ancillary tensor power into its total-spin
+representations, writing $n=2j\le N$ in a spin-$j$ summand.
+On each summand $J_z$ has eigenvalues $-n+2r$, $0\le r\le n$.
+Let $P$ keep $r\le K$ in every summand, with identity on
+multiplicities, and let $\Pi=1_{[-L,L]}(J_x)$. The conditional
+ancillary null weights on a spin summand are proportional to
+$e^{-2ar}$. The excluded weight is zero if $n\le K$ and otherwise is
+
+$$
+e^{-2a(K+1)}\,\frac{1-e^{-2a(n-K)}}{1-e^{-2a(n+1)}}
+\le e^{-2a(K+1)} .
+$$
+
+For a normalized $J_z$ weight vector $v_r$, the two ladder
+coefficients of $J_x v_r$ are
+$\sqrt{(r+1)(n-r)}$ and $\sqrt{r(n-r+1)}$. In particular
+$\|J_x v_r\|^2=n+2r(n-r)\le N(1+2r)$. By the spectral
+bound $1-\Pi\le J_x^2/L^2$, the squared norm of
+$(1-\Pi)P$ is at most its squared Hilbert–Schmidt norm on an
+individual spin summand, bounded by
+$\sum_{r=0}^{K}N(1+2r)/L^2=N(K+1)^2/L^2$.
+The same bound holds in operator norm on the direct sum.
+
+Define $V=H^{-1/2}\Pi H^{1/2}P$. On the $n$ summand
+$\|H^{-1/2}\|\le e^{bn/2}$ and
+$\|H^{1/2}P\|\le e^{-bn/2+bK}$. Since $H$ commutes
+with $P$, this gives $\|V-P\|\le\eta$. Consequently
+$W=V/(1+\eta)$ is a contraction with $\|W-P\|\le2\eta$.
+For any test effect $T$ on the core and ancilla define the
+collective effect $\widetilde T=(I\otimes W)T(I\otimes W^\ast)$.
+Its difference from $(I\otimes P)T(I\otimes P)$ has norm
+at most $4\eta$. Each null commutes with $I\otimes P$, so
+its acceptance loss in passing from $T$ to $\widetilde T$
+is at most $\delta$.
+
+Finally, the identity $H^{1/2}V=\Pi H^{1/2}P$ and the
+spectral bound $\Pi\cosh(cJ_x)\Pi\le e^{|c|L}\Pi$ give
+
+$$
+W^\ast H^{1/2}\cosh(cJ_x)H^{1/2}W\le e^{|c|L}H.
+$$
+
+Tensoring the positive core reference and including $d^{N/2}$
+shows that the mixture cost of $\widetilde T$ is at most
+$e^{|c|L}$ times the geometric cost of $T$. Average $\widetilde T$
+with its conjugate by the product of all ancillary $Z$ operators.
+This preserves both null costs and assigns the mixture cost to
+each alternative. Take $T$ attaining
+$\beta_{G,N}(\epsilon-\delta)$. $\square$
+
+## 786. The exact polarized deletion coefficient
+
+Take the fixed positive polarization $m$ and fixed alternative
+spectrum $(1\pm\ell_0)/2$ of §784. Define $J(\ell_0)$ to be
+$[\ell_0/(1-\ell_0^2)-\operatorname{atanh}\ell_0]/2$.
+Write $E_{\mathrm{del},N}$ and $E_{\mathrm{joint},N}$ for the
+negative logs of the deletion and joint optima at fixed
+$\epsilon\in(0,1)$.
+
+**Theorem 786.1 (Attainment at coalescing angles).** At every
+sequence of angles $\theta_N\to0$ in §784,
+
+$$
+E_{\mathrm{del},N}-E_{\mathrm{joint},N}
+=N m h(q_N,s_N)+o(\sqrt N).
+\tag{786.1}
+$$
+
+In particular the limit of the deletion gap divided by
+$\sqrt N$ at $\theta_N=\kappa N^{-1/4}$ is
+$mJ(\ell_0)\kappa^2$ at every fixed error level. Among coalescing
+angles, the deletion gap is $o(\sqrt N)$ if and only if
+$\theta_N=o(N^{-1/4})$.
+
+**Proof.** Use (785.1) with $L=\sqrt N\,u_N$,
+$u_N=\min(N^{1/8},|c_N|^{-1/2})$, taking the second term to
+be $+\infty$ if $c_N=0$. Take
+$K=\lfloor\sqrt{\log u_N}\rfloor$ for large $N$.
+Then $u_N\to\infty$, $|c_N|u_N\to0$, and
+$e^{b_NK}(K+1)/u_N\to0$ because $b_N$ is bounded.
+The two geometric optima in (785.1) have identical expansions
+through order $\sqrt N$. Indeed the normalized geometric
+reference is faithful uniformly near $\theta_N=0$, its two
+binary pairs have the same variance with positive limit $V_0$
+from §784, and the two-null union of §773 costs only
+$O(\log N)$ in exponent with an additional $O(N^{-1})$
+rejection adjustment. The scalar for the subnormalized
+alternative gives the exact rate shift. The vanishing shift
+$\delta$ changes the normal quantile by $o(1)$.
+The uniform binary expansion of §784 also applies after
+deletion. Its variance has the same limit and its entropy
+exceeds the geometric entropy by $m h(q_N,s_N)$ exactly.
+Subtract the expansions and use $h(q_N,s_N)
+=J(\ell_0)\theta_N^2+O(\theta_N^4)$ with $J(\ell_0)>0$.
+$\square$
+[Li, Theorem 5](https://arxiv.org/html/1208.1400v3#Thmtheorem5)
+
+**Corollary 786.2 (Fixed-angle rate and physical recovery).**
+At fixed faithful $q,s>0$, the normalized deletion gap
+$(E_{\mathrm{del},N}-E_{\mathrm{joint},N})/N$ converges to
+$m h(q,s)$. Both this limit and (786.1) apply to the full and
+recovered ordinary Petz experiments with the erased label of
+§780.
+
+**Proof.** At a fixed angle take $L=N^{5/8}$ and
+$K=\lfloor\sqrt{\log N}\rfloor$. Then $\delta\to0$
+and $|c|L=o(N)$, so (785.1) fixes the joint per-copy rate
+at the geometric relative entropy by the finite-null binary
+comparison. The deleted entropy differs by $m h(q,s)$.
+For the physical experiment use the common ordinary Petz reverse
+of §780. It returns both alternatives exactly and changes
+each $N$-copy null acceptance by at most $1/N$. The
+pointwise error sandwich transfers both expansions because
+their binary estimates hold on compact error intervals.
+$\square$
+
+These statements concern the fixed-spectrum polarized model.
+The finite estimate gives a collective test by contracting a
+test for the geometric reference. Its proof uses total spin
+and exact matrix inequalities.
+
+## 787. Exact cost of measuring the computational basis first
+
+**Corollary 787.1 (Separation from a computational-basis readout).**
+At coalescing angles in Theorem 786.1, let $E_{\mathrm{diag},N}$
+be the optimum exponent when the ancillary computational-basis
+string is measured first. Subsequent tests can use the entire
+string and can act collectively on the core. Then
+
+$$
+E_{\mathrm{joint},N}-E_{\mathrm{diag},N}
+=\frac N2\log\frac{1-q_N^2}{1-\ell_0^2}+o(\sqrt N).
+$$
+
+At $\theta_N=\kappa N^{-1/4}$ the difference divided by
+$\sqrt N$ converges to $\ell_0^2\kappa^2/[2(1-\ell_0^2)]$.
+This remains true after the physical erasure and common reverse
+of Corollary 786.2.
+
+**Proof.** Such a test is exactly an effect diagonal in the
+ancillary computational basis, with arbitrary effect blocks on
+the core. Both alternatives have the same diagonal ancillary
+density $D_N^{\otimes N}$, where $D_N=(I+q_NZ)/2$.
+All nulls and the resulting single alternative commute with
+computational-basis dephasing on that register, so the unrestricted
+binary-reference optimum for $D_N$ already admits a diagonal
+effect. Since $G_N$ is $D_N$ multiplied by
+$\sqrt{(1-\ell_0^2)/(1-q_N^2)}$, the log-cost shift of the
+geometric optimum is exact at each $N$. Theorem 786.1 and its
+proof identify the joint exponent with that geometric optimum
+to $o(\sqrt N)$. The common reverse acts on the label bit and
+commutes with the ancillary readout, so the same finite
+acceptance sandwich applies. $\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,83 @@
+**Theorem 785.1 (Finite collective geometric comparison).**
+For every integer $K\ge0$ and every $L>0$, put
+
+$$
+\eta=\frac{e^{bK}(K+1)\sqrt N}{L},
+\qquad \delta=e^{-2a(K+1)}+4\eta .
+$$
+
+If $\delta<\epsilon<1$, then
+
+$$
+\beta_{G,N}(\epsilon)
+\le \beta_{\mathrm{joint},N}(\epsilon)
+\le e^{|c|L}\beta_{G,N}(\epsilon-\delta).
+\tag{785.1}
+$$
+
+**Proof.** The first inequality is the geometric-mean comparison
+of §783. For the reverse bound let $J_x,J_z$ be the sums of the
+respective Pauli operators on the ancillary qubits. Write
+$H=e^{bJ_z}$. The direct one-qubit identities
+
+$$
+G=\sqrt d\,e^{bZ},\qquad
+Q_\pm=\sqrt d\,e^{bZ/2}e^{\pm cX}e^{bZ/2},
+\qquad d=(1-q^2-s^2)/4
+$$
+
+hold because $\sinh c=s/(2\sqrt d)$ and
+$\sqrt d\cosh c\,e^{\pm b}=(1\pm q)/2$. Thus the
+ancillary reference for the equal mixture of the two whole-row
+alternatives is $d^{N/2}H^{1/2}\cosh(cJ_x)H^{1/2}$.
+
+Decompose the ancillary tensor power into its total-spin
+representations, writing $n=2j\le N$ in a spin-$j$ summand.
+On each summand $J_z$ has eigenvalues $-n+2r$, $0\le r\le n$.
+Let $P$ keep $r\le K$ in every summand, with identity on
+multiplicities, and let $\Pi=1_{[-L,L]}(J_x)$. The conditional
+ancillary null weights on a spin summand are proportional to
+$e^{-2ar}$. The excluded weight is zero if $n\le K$ and otherwise is
+
+$$
+e^{-2a(K+1)}\,\frac{1-e^{-2a(n-K)}}{1-e^{-2a(n+1)}}
+\le e^{-2a(K+1)} .
+$$
+
+For a normalized $J_z$ weight vector $v_r$, the two ladder
+coefficients of $J_x v_r$ are
+$\sqrt{(r+1)(n-r)}$ and $\sqrt{r(n-r+1)}$. In particular
+$\|J_x v_r\|^2=n+2r(n-r)\le N(1+2r)$. By the spectral
+bound $1-\Pi\le J_x^2/L^2$, the squared norm of
+$(1-\Pi)P$ is at most its squared Hilbert–Schmidt norm on an
+individual spin summand, bounded by
+$\sum_{r=0}^{K}N(1+2r)/L^2=N(K+1)^2/L^2$.
+The same bound holds in operator norm on the direct sum.
+
+Define $V=H^{-1/2}\Pi H^{1/2}P$. On the $n$ summand
+$\|H^{-1/2}\|\le e^{bn/2}$ and
+$\|H^{1/2}P\|\le e^{-bn/2+bK}$. Since $H$ commutes
+with $P$, this gives $\|V-P\|\le\eta$. Consequently
+$W=V/(1+\eta)$ is a contraction with $\|W-P\|\le2\eta$.
+For any test effect $T$ on the core and ancilla define the
+collective effect $\widetilde T=(I\otimes W)T(I\otimes W^\ast)$.
+Its difference from $(I\otimes P)T(I\otimes P)$ has norm
+at most $4\eta$. Each null commutes with $I\otimes P$, so
+its acceptance loss in passing from $T$ to $\widetilde T$
+is at most $\delta$.
+
+Finally, the identity $H^{1/2}V=\Pi H^{1/2}P$ and the
+spectral bound $\Pi\cosh(cJ_x)\Pi\le e^{|c|L}\Pi$ give
+
+$$
+W^\ast H^{1/2}\cosh(cJ_x)H^{1/2}W\le e^{|c|L}H.
+$$
+
+Tensoring the positive core reference and including $d^{N/2}$
+shows that the mixture cost of $\widetilde T$ is at most
+$e^{|c|L}$ times the geometric cost of $T$. Average $\widetilde T$
+with its conjugate by the product of all ancillary $Z$ operators.
+This preserves both null costs and assigns the mixture cost to
+each alternative. Take $T$ attaining
+$\beta_{G,N}(\epsilon-\delta)$. $\square$
+
