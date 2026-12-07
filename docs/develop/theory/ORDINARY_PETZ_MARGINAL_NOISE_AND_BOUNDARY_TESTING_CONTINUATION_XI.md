@@ -2716,7 +2716,7 @@ M_s=(A_G+sI)^{-1/2}X(A_D+sI)^{-1}X^*(A_G+sI)^{-1/2}.
 $$
 We have $0\le M_s<I$, so $-\log\det(I-M_s)\ge\operatorname{Tr}M_s$. The scalar antiderivative also applies at zero eigenvalues by continuity of $x\log x$ and integrability of $\log s$ at zero. The BKM resolvent formula gives the last assertion by summing the two off-diagonal blocks. $\square$
 
-**Theorem 867.2 (Vanishing score below the reference scale).** In the setting of Proposition 866.2 suppose the fixed main-window energy is zero. Write $S=c\tau_t$ for the exact product main density of Theorem 865.1, so $A_0=P\otimes(S\oplus H_D)$. Let $d_*$ be the largest eigenvalue among tail columns of $H_D$ with nonzero coupling to the reference low main block, using $d_*=0$ if all such couplings vanish. Assume $d_*/h^2\to0$. The source can have arbitrary physical cross block $X$ between the environment windows. Along every positive-loss sequence,
+**Theorem 867.2 (Vanishing score below the reference scale).** Use the physical states of §865 with the source cross block described in Proposition 866.2. Assume the fixed main-window energy is zero. Write $S=c\tau_t$ for the exact product main density of Theorem 865.1, so $A_0=P\otimes(S\oplus H_D)$. Let $d_*$ be the largest eigenvalue among tail columns of $H_D$ with nonzero coupling to the reference low main block, using $d_*=0$ if all such couplings vanish. Assume $d_*/h^2\to0$. The source can have arbitrary physical cross block $X$ between the environment windows. Along every positive-loss sequence,
 $$
 \frac{e^2}{\Delta}\longrightarrow0.
 $$
