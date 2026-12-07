@@ -1904,3 +1904,64 @@ For the Bayesian terminal function use $g(x)=\max(p_0,p_1e^x)$ and truncate it a
 The sets of the two decision probabilities are convex after allowing initial independent randomization. For finite partitions their convex combinations can be run on a common refinement. After taking closures these sets are compact subsets of $[0,1]^2$. Their support functions in directions of opposite signs are the Bayesian decision optimizations, with a complement of the decision for the reversed signs. Directions of the same sign are optimized by constant decisions. Thus the Bayesian convergence gives convergence of all support functions and convergence of the closed sets in Hausdorff distance. At a fixed size $\alpha\in(0,1)$ the upper envelope converges. For the lower bound an $o(1)$ excess of size is removed by mixing with constant null acceptance, at power cost $o(1)$. This proves the stated power characterization. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 858. Information and continuity across critical backgrounds
+
+Keep the notation of §§855–857. Write $Q_u=|u\rangle\langle u|$ and $\mathcal J_P(H)=(PH+HP)/2$.
+
+**Proposition 858.1 (Sharp likelihood second-moment rate).** Define
+$$
+C_\kappa=4\pi+\frac{\pi^2}{\kappa}
+  \operatorname{Tr}\!\left[Q_u\mathcal J_P^{-1}(Q_u)\right].
+$$
+The supremum of the conditional likelihood second-moment cumulant at order two over all actions of §856 is $C_\kappa$. It is attained by a finite physical action in the limit of the one-copy experiment, and a constant action attains the moment $\exp(tC_\kappa)$ at time $t$. The reverse likelihood has the same maximal rate. If one starts each copy by measuring the active projection, the rate instead is $4\pi+\pi^2/(\kappa(1-\pi))$. At fixed faithful $P$ the difference is strict exactly when $[P,Q_u]\ne0$.
+
+*Proof.* For one rate triple the cumulant integrand is $(b-a)^2/a$, with continuous representation $m(e^\ell-1)^2/\ell^2$ on the action closure. Let $H=\pi\operatorname{Tr}(Q_u\Gamma)$ and $A_*=\kappa\operatorname{Tr}(P\Gamma)+D$. Then
+$$
+\frac{(b-a)^2}{a}
+ =\frac{H^2(2\delta+1)^2}{A_*+H\delta^2}
+ \le4H+\frac{H^2}{A_*}.
+$$
+For $H>0$ equality holds at $\delta=2A_*/H$. The upper bound is maximized at $D=0$. The zero signal case contributes zero.
+
+Put $L=\mathcal J_P^{-1}(Q_u)$. For any positive effect $\Gamma$,
+$$
+|\operatorname{Tr}(Q_u\Gamma)|^2
+ =|\operatorname{Re}\operatorname{Tr}(P L\Gamma)|^2
+ \le\operatorname{Tr}(P\Gamma)\operatorname{Tr}(P L\Gamma L).
+$$
+Sum over the action and use $\int\Gamma\,d\mu\le I$. The result is at most $C_\kappa$, since $\operatorname{Tr}(PL^2)=\operatorname{Tr}(Q_uL)$. The spectral projections of $L$ form a complete tail decomposition and make the last Cauchy–Schwarz step an equality. Give each its optimizing displacement, omitting its contribution if $H=0$. The physical construction in §856 and shrinking to strict slack approximate this action. Constant repetition of the limiting action gives the stated exponential moment. The relabeling $\delta\mapsto-1-\delta$ exchanges $a,b$ and proves the reverse statement.
+
+After an active-sector measurement, the inactive state is identical under both hypotheses, and the only tail direction available in the active block is $u$. The one-dimensional resource version of the same rate proof gives its claimed optimum with background $\kappa\langle u,Pu\rangle$ and signal $\pi$. If the two rates agree, the binary tail measurement $(Q_u,I-Q_u)$ must attain the SLD inequality above. Its contribution from $I-Q_u$ on the left vanishes, so equality forces $(I-Q_u)L=0$ by faithfulness. Thus $L$ is a scalar multiple of $Q_u$, and $Q_u=\mathcal J_P(L)$ forces $P$ to commute with $Q_u$. Conversely, in that commuting case the binary measurement attains the bound. $\square$
+
+**Theorem 858.2 (Continuous interpolation of critical feedback).** At fixed faithful $P,u,v$ and $N\Delta_s\to\lambda\in(0,\infty)$, the optimal limiting Bayesian value of Theorem 857.1 is continuous and nonincreasing in $\kappa\in(0,\infty)$. At $\kappa\downarrow0$ it tends to the pure-pair value of Theorem 851.2. At $\kappa\to\infty$ it tends to the Gaussian value with log likelihood means $\mp2\lambda$ and variance $4\lambda$ from Theorem 854.1. The two endpoint limits and continuity are uniform over priors, and the fixed positive-size power has the same continuity and endpoints.
+
+*Proof.* If $0<\kappa_1<\kappa_2$, any rate pair at $\kappa_2$ is obtained at $\kappa_1$ by replacing $D$ with $D+(\kappa_2-\kappa_1)\operatorname{Tr}(P\Gamma)$. This preserves the triple, hence $\mathcal K_{\kappa_2}\subseteq\mathcal K_{\kappa_1}$ after closure. Every feasible control at the larger background is therefore feasible at the smaller one, proving monotonicity.
+
+For any sequence $\kappa_j\to\kappa_*$ in the compactified interval, choose $s_j\downarrow0$ so small that $r_j=\kappa_j s_j^2\to0$ and the physical optimal Bayesian value at $N_j$ copies differs by at most $1/j$ from its limiting value for $\kappa_j$. This choice uses Theorem 857.1 on the auxiliary sequence for each fixed $\kappa_j$, with $N_j$ chosen on the scale $N_j\pi s_j^2\to\lambda$. We can also require $|N_j\Delta_{s_j}-\lambda|\le1/j$ by taking $s_j$ smaller if needed. If $0<\kappa_*<\infty$, Theorem 857.1 applies to this diagonal sequence and identifies its limit as the value for $\kappa_*$. If $\kappa_*=0$, then $r_j=o(\pi s_j^2)$ and Theorem 852.1 applies. If $\kappa_*=\infty$, then $s_j^2=o(r_j)$ and Theorem 854.1 applies. The null and alternative likelihood tilt in all three comparisons identifies the Bayesian value for arbitrary priors. For the Gaussian endpoint, the proof of Theorem 854.1 gives the asserted distributional limits with uniformly integrable likelihood ratios, so it gives all priors by thresholding. Every Bayesian value is uniformly Lipschitz in the prior, being the supremum of affine success probabilities with slopes in $[-1,1]$. Thus these limits hold uniformly over priors. The resulting convergence of support functions yields the power claims at each fixed interior size by the decision-set argument in §857. $\square$
+
+**Proposition 858.3 (Fourth-moment affinity bound without a remainder).** In Lemma 855.1 one may take $f-c_s\ge c\mathbb E_0|L-1|^4$ for a constant uniform over all small $s$ on the critical scale.
+
+*Proof.* Use the matrices $X,Y$ of Lemma 855.1 and let $T=A^{-1/2}U_s A^{1/2}$ so $Y=XT$. Write $U_s=I+(t_s-1)\Pi+sJ$, where $t_s=\sqrt{1-s^2}$ and $J^2=-\Pi$. Put $E=A^{-1/2}\Pi A^{1/2}$ and $K=A^{-1/2}J A^{1/2}$. The norm of $E$ is bounded because $\Pi$ preserves environment labels. The norm of $sK$ is bounded by the critical scaling. For $L>0$ with $L\ne1$ the exact resolvent is
+$$
+(T-LI)^{-1}
+=\frac{I-E}{1-L}
+ +\frac{(t_s-L)E-sK}{(t_s-L)^2+s^2}.
+$$
+Indeed the active and complementary projections are $E,I-E$, and $K^2=-E$. The active denominator equals $(1-L)^2+2L(1-t_s)$ and is at least $(1-L)^2$. As $L$ lies in a compact positive interval, the resolvent norm is at most $C/|1-L|^2$. From $Y-LX=X(T-LI)$ and $\|X\|_2^2=p$ we obtain $\|Y-LX\|_2^2\ge cp|L-1|^4$. The same inequality is trivial at $L=1$. Apply the affinity identity of Lemma 855.1 and sum over outcomes. $\square$
+
+## 追加锚（本行以下为增补区）
+
+## 859. Strict improvement over the Gaussian endpoint
+
+**Theorem 859.1 (The critical curve lies strictly above the Gaussian curve).** For every finite $\kappa>0$, every $\lambda>0$ and every nondegenerate prior, the critical adaptive value of Theorem 857.1 is strictly larger than the Gaussian endpoint value in Theorem 858.2. The same strict inequality holds for the optimal power at each fixed interior size.
+
+*Proof.* Put $t=\lambda/\pi$ and $x_*=\log(p_0/p_1)$. The Gaussian action with variance rate $4\pi$ is feasible by taking $\Gamma=Q_u$, $D=0$ and letting the displacement tend to infinity. It gives a Gaussian null increment of mean $-2\pi h$ and variance $4\pi h$ over any block of length $h$. A second feasible action with $\Gamma=Q_u$, $D=0$ and displacement zero gives two positive rates $a=\kappa(1-\pi)$ and $b=a+\pi$. Its null log likelihood is a Poisson process of rate $a$ with positive jump $\ell=\log(b/a)$ and deterministic drift $-(b-a)$.
+
+Take $0<h<t$ small and keep the Gaussian action until time $t-h$. Consider initial log likelihood for the last block in the fixed interval $I=[x_*-3\ell/4,x_*-\ell/2]$. If the last block uses the Poisson action and it has exactly one jump, then the final log likelihood exceeds $x_*+\ell/8$ for $h(b-a)\le\ell/8$. The Bayesian terminal payoff is always at least $p_0$. This one-jump event therefore gives an excess above $p_0$ of at least $a h e^{-ah}p_0(e^{\ell/8}-1)$ uniformly on $I$. Under a Gaussian last block, an excess is possible only when its increment is at least $\ell/2$. Cauchy–Schwarz with the bounded exponential second moment and the Gaussian tail shows that the expected excess is $O(\exp(-c/h))$ uniformly on $I$. For small $h$ the Poisson block is strictly better throughout $I$.
+
+The initial Gaussian action assigns positive null probability to $I$. Choose the Poisson action on that event and keep the Gaussian action otherwise. This is a two-block protocol in Theorem 857.1 and strictly improves the all-Gaussian Bayesian value.
+
+The critical set of decision probabilities contains the Gaussian set because the Gaussian action is feasible. Suppose their concave upper power envelopes agreed at some interior size. A supporting slope of the critical envelope there is finite and positive. Finiteness holds at interior points. A zero slope would force the envelope to plateau at power one by monotonicity and the constant-rejection decision at size one, which is ruled out at each smaller size by the reverse moment bound of §855 or Proposition 858.1. The common point would then give equality of the two support values for that positive slope, contradicting the strict Bayesian improvement for the corresponding prior. $\square$
+
+## 追加锚（本行以下为增补区）
