@@ -1,0 +1,7 @@
+## 838. A rational obstruction to an arithmetic bound for the coupled pair
+
+For one ordered environment pair in §837 let $x,y$ be its two eigenvalues, $a=p_0\le p_1=b$, $l=L(x,y)$, $m_1=L(ax,by)$, $m_2=L(bx,ay)$ and $d=l-m_1-m_2$. In a retained basis with real nonnegative mixed projection entry put $A_1=(a\sqrt x+b\sqrt y)/(\sqrt x+\sqrt y)$, $A_2=1-A_1$, and $v_i=m_i-l A_i$. The part of the dual in §837 coming from the two off-diagonal retained entries is represented, before its common factor $1/2$, by
+$$
+S=\operatorname{diag}(m_1,m_2)+vv^*/d.
+$$
+

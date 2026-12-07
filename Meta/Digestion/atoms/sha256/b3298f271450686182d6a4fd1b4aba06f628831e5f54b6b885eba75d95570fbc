@@ -1,0 +1,13 @@
+## 837. The physical tangent at a separated retained angle
+
+Let $P$ be a faithful qubit density with distinct eigenvalues $p_0,p_1$ and rank-one spectral projections $P_0,P_1$. Let $u,v$ be orthonormal retained vectors, $Q_0=|u\rangle\langle u|$, $Q_1=|v\rangle\langle v|$, and choose an orthonormal eigenbasis of $P$. Assume $\eta=|(Q_1)_{01}|>0$. Write $\pi_j=\operatorname{Tr}(P Q_j)$, $\pi=\pi_1$. For a faithful environment state $\tau$, let $Z=\sqrt\tau$, and let $x_m$ be its eigenvalues in an orthonormal basis. Relative to $(u,v)$ put
+$$
+A=P\otimes\tau+tF,\qquad
+B=\begin{pmatrix}
+q_0(\tau+tH_0)&t\sqrt{q_0q}\,K^*\\
+t\sqrt{q_0q}\,K&q(\tau+tH_1)
+\end{pmatrix},
+\qquad q_0=1-q .
+$$
+Here $F,H_0,H_1$ are Hermitian, $\operatorname{Tr}_E F=0$, $\operatorname{Tr}H_j=0$ and $\operatorname{Tr}K=0$. For fixed bounded perturbations these are faithful states for small $t$ and all $0<q<1/2$. Positivity of $B$ follows by congruence with the square root of $q_0Q_0+qQ_1$. Write $H=Q_0\otimes H_0+Q_1\otimes H_1$.
+

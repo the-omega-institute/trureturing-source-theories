@@ -1,0 +1,66 @@
+**Theorem 837.1 (Uniform separated-angle expansion with physical marginal constraints).** As $q,t\downarrow0$ at arbitrary relative rates, the relative entropy loss and the ordinary Petz residual satisfy
+$$
+\begin{aligned}
+\Delta&=t^2\mathcal E+o(t^2),\\
+A-\mathcal R_B(P)&=t\mathcal T+o_1(t),\\
+\mathcal E
+ &=\tfrac12 g_{P\otimes\tau}(F,F)
+ -\operatorname{Tr}F\sum_j Q_j\otimes D\log_\tau[H_j]
+ +\tfrac12\sum_j\pi_j g_\tau(H_j,H_j)
+ +\pi\operatorname{Tr}(K\tau^{-1}K^*),\\
+\mathcal T&=F-(I\otimes Z)P V_1-V_1^*P(I\otimes Z),\\
+V_1&=\sum_j Q_j\otimes D\sqrt\tau[H_j]+|v\rangle\langle u|\otimes K Z^{-1}.
+\end{aligned}
+$$
+Here $P$ in retained operators is lifted by the identity, $g_D(G,G)=\operatorname{Tr}G D\log_D[G]$, and $o_1(t)$ is in trace norm. The remainders are uniform with fixed positive lower bounds for the eigenvalues of $P,\tau$ and fixed bounds on the perturbations. In particular, a lower bound on the smallest eigenvalues of the two normalized reference diagonal blocks and separation of the retained angle put arbitrary sequences from §832 into this model with $t=\sqrt\Delta$ and bounded perturbations.
+
+*Proof.* For the two expansions write $h=\sqrt{q/q_0}$ and divide $B$ by $q_0$. Its two spectral subspaces are the graph of $hG$ and its orthogonal complement, where
+$$
+tK+h^2(\tau+tH_1)G
+=G(\tau+tH_0)+h^2 t G K^*G .
+$$
+As in §835, the graph equation has a smooth solution near zero with $G=tK(\tau+tH_0)^{-1}+O(h^2t)$ uniformly. The compressed matrices are $D_0$ and $h^2 D_1$, with
+$$
+D_0=\tau+tH_0+O(h^2t^2),\qquad
+D_1=\tau+tH_1-t^2K\tau^{-1}K^*+O((h^2+t)t^2).
+$$
+The second formula follows by compressing to the normalized graph columns $(-hG^*,I)^\intercal(I+h^2GG^*)^{-1/2}$. The two compressed densities before the factor $h^2$ have uniform positive floors. Applying square roots gives $Q^{-1/2}\sqrt B=I\otimes Z+tV_1+O_1((h+t)t)$. Expanding its product with $P$ proves the residual formula.
+
+Write $B^{\rm d}$ for $B$ with the off-diagonal blocks removed. The upper diagonal block of $\log B-\log B^{\rm d}$ is $O(h^2(1+|\log h|)t^2)$ and the lower diagonal block is
+$$
+-t^2D\log_\tau[K\tau^{-1}K^*]+O((h^2(1+|\log h|)+t)t^2).
+$$
+These estimates follow by applying $\log$ to the two compressed densities and conjugating back. The off-diagonal block is $O(h(1+|\log h|)t)$, with Taylor remainder after its linear term of size $O(h(1+|\log h|)t^2)$. To verify the latter estimate, use the graph isometries and the two logarithms $\log D_0$, $2\log h+\log D_1$. Each cross block has an explicit factor $hG$ or $hG^*$, and the factors remaining after the explicit $h$ have two bounded derivatives in $t$ up to $O(1+|\log h|)$. The implicit equation for $G$ and uniform floors give these derivative bounds on a fixed neighborhood of $t=0$.
+
+In an eigenbasis of $\tau$, the diagonal environment entries of the lower off-diagonal derivative at $t=0$ are
+$$
+h K_{mm}\frac{\log(h^2 x_m)-\log x_m}{h^2x_m-x_m}.
+$$
+Their trace against $\tau$ is a scalar multiple of $\operatorname{Tr}K$ and hence vanishes. The other off-diagonal derivative is its adjoint. This removes the potentially leading contribution from the generally nonzero retained off-diagonal block of $P\otimes\tau$. The pairing of $tF$ with the off-diagonal term is $O(h(1+|\log h|)t^2)$. The upper and lower diagonal formulas and $\operatorname{Tr}(\tau D\log_\tau[J])=\operatorname{Tr}J$ now give
+$$
+\operatorname{Tr}A(\log B^{\rm d}-\log B)
+=t^2\pi\operatorname{Tr}(K\tau^{-1}K^*)+o(t^2).
+$$
+
+For the pinched loss, subtracting the marginal term cancels the scalar logarithms of $q_0,q$. At $A=P\otimes\tau$ the first-order terms vanish by $\operatorname{Tr}_E F=0$ and $\operatorname{Tr}H_j=0$. Expand the von Neumann entropy term and $\log(\tau+tH_j)$ to second order. The identity
+$\operatorname{Tr}(\tau D^2\log_\tau[H_j,H_j])=-g_\tau(H_j,H_j)$ follows by differentiating $\operatorname{Tr}((\tau+tH_j)D\log_{\tau+tH_j}[H_j])=\operatorname{Tr}H_j$. This yields the three pinched terms in $\mathcal E$, and adding the coherent energy proves the assertion.
+
+For the final claim, put $t=\sqrt\Delta$ and apply the common-root estimate in Proposition 832.1. For $V=Q^{-1/2}\sqrt B$ the normalized reference matrix is $VV^*$, so it is within $O(t)$ of $I\otimes\tau_*$ for the common-root density $\tau_*$. The joint source is within $O(t)$ of $P\otimes\tau_*$ by squaring the source-root estimate. Use the first normalized reference condition to replace $\tau_*$ by an exact density $\tau$ at distance $O(t)$ and with a fixed floor. The normalized reference blocks and joint source now have precisely the stated form with bounded $F,H_j,K$ and exact trace constraints. The fixed floors bound the dimensions and make the preceding Taylor estimates uniform. $\square$
+
+For each ordered environment pair put
+$$
+l=L(x_m,x_n),\quad M_{ik}=L(p_i x_m,p_k x_n),\quad
+A_{ik}=\frac{\sqrt{x_m}p_i+\sqrt{x_n}p_k}{\sqrt{x_m}+\sqrt{x_n}},\quad
+d=l-M_{01}-M_{10}>0 .
+$$
+The strict inequality follows by strict concavity of the logarithmic mean on nonproportional positive pairs. Let $q_{ik}=(Q_1)_{ik}$ and let $W$ be a Hermitian contraction on the joint space. Use $W_{ik}^{mn}$ for its entries in the retained and environment eigenbases and $T_W=\langle u|WP|v\rangle$ for the indicated environment operator. Define
+$$
+\begin{aligned}
+\mathcal D(P,Q_1,\tau,W)
+={}&\tfrac12\sum_{m,n}\left[
+\sum_{i,k}M_{ik}|W_{ik}^{mn}|^2+
+\frac{\left|\sum_{i\ne k}\overline{W_{ik}^{mn}}(M_{ik}-lA_{ik})q_{ik}/\eta\right|^2}{d}
+\right]+\frac{\operatorname{Tr}(\tau T_W^*T_W)}{\pi}.
+\end{aligned}
+$$
+

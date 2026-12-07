@@ -866,3 +866,171 @@ $$
 Thus $F_\rho\to\ell+D(\ell-2u)/2=1/2$. The conditional eigenvalues are always at least $1/4$. The sharpness follows by first taking $\varepsilon\to0$ at fixed $\rho$, and then taking the supremum over $\rho$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 837. The physical tangent at a separated retained angle
+
+Let $P$ be a faithful qubit density with distinct eigenvalues $p_0,p_1$ and rank-one spectral projections $P_0,P_1$. Let $u,v$ be orthonormal retained vectors, $Q_0=|u\rangle\langle u|$, $Q_1=|v\rangle\langle v|$, and choose an orthonormal eigenbasis of $P$. Assume $\eta=|(Q_1)_{01}|>0$. Write $\pi_j=\operatorname{Tr}(P Q_j)$, $\pi=\pi_1$. For a faithful environment state $\tau$, let $Z=\sqrt\tau$, and let $x_m$ be its eigenvalues in an orthonormal basis. Relative to $(u,v)$ put
+$$
+A=P\otimes\tau+tF,\qquad
+B=\begin{pmatrix}
+q_0(\tau+tH_0)&t\sqrt{q_0q}\,K^*\\
+t\sqrt{q_0q}\,K&q(\tau+tH_1)
+\end{pmatrix},
+\qquad q_0=1-q .
+$$
+Here $F,H_0,H_1$ are Hermitian, $\operatorname{Tr}_E F=0$, $\operatorname{Tr}H_j=0$ and $\operatorname{Tr}K=0$. For fixed bounded perturbations these are faithful states for small $t$ and all $0<q<1/2$. Positivity of $B$ follows by congruence with the square root of $q_0Q_0+qQ_1$. Write $H=Q_0\otimes H_0+Q_1\otimes H_1$.
+
+**Theorem 837.1 (Uniform separated-angle expansion with physical marginal constraints).** As $q,t\downarrow0$ at arbitrary relative rates, the relative entropy loss and the ordinary Petz residual satisfy
+$$
+\begin{aligned}
+\Delta&=t^2\mathcal E+o(t^2),\\
+A-\mathcal R_B(P)&=t\mathcal T+o_1(t),\\
+\mathcal E
+ &=\tfrac12 g_{P\otimes\tau}(F,F)
+ -\operatorname{Tr}F\sum_j Q_j\otimes D\log_\tau[H_j]
+ +\tfrac12\sum_j\pi_j g_\tau(H_j,H_j)
+ +\pi\operatorname{Tr}(K\tau^{-1}K^*),\\
+\mathcal T&=F-(I\otimes Z)P V_1-V_1^*P(I\otimes Z),\\
+V_1&=\sum_j Q_j\otimes D\sqrt\tau[H_j]+|v\rangle\langle u|\otimes K Z^{-1}.
+\end{aligned}
+$$
+Here $P$ in retained operators is lifted by the identity, $g_D(G,G)=\operatorname{Tr}G D\log_D[G]$, and $o_1(t)$ is in trace norm. The remainders are uniform with fixed positive lower bounds for the eigenvalues of $P,\tau$ and fixed bounds on the perturbations. In particular, a lower bound on the smallest eigenvalues of the two normalized reference diagonal blocks and separation of the retained angle put arbitrary sequences from §832 into this model with $t=\sqrt\Delta$ and bounded perturbations.
+
+*Proof.* For the two expansions write $h=\sqrt{q/q_0}$ and divide $B$ by $q_0$. Its two spectral subspaces are the graph of $hG$ and its orthogonal complement, where
+$$
+tK+h^2(\tau+tH_1)G
+=G(\tau+tH_0)+h^2 t G K^*G .
+$$
+As in §835, the graph equation has a smooth solution near zero with $G=tK(\tau+tH_0)^{-1}+O(h^2t)$ uniformly. The compressed matrices are $D_0$ and $h^2 D_1$, with
+$$
+D_0=\tau+tH_0+O(h^2t^2),\qquad
+D_1=\tau+tH_1-t^2K\tau^{-1}K^*+O((h^2+t)t^2).
+$$
+The second formula follows by compressing to the normalized graph columns $(-hG^*,I)^\intercal(I+h^2GG^*)^{-1/2}$. The two compressed densities before the factor $h^2$ have uniform positive floors. Applying square roots gives $Q^{-1/2}\sqrt B=I\otimes Z+tV_1+O_1((h+t)t)$. Expanding its product with $P$ proves the residual formula.
+
+Write $B^{\rm d}$ for $B$ with the off-diagonal blocks removed. The upper diagonal block of $\log B-\log B^{\rm d}$ is $O(h^2(1+|\log h|)t^2)$ and the lower diagonal block is
+$$
+-t^2D\log_\tau[K\tau^{-1}K^*]+O((h^2(1+|\log h|)+t)t^2).
+$$
+These estimates follow by applying $\log$ to the two compressed densities and conjugating back. The off-diagonal block is $O(h(1+|\log h|)t)$, with Taylor remainder after its linear term of size $O(h(1+|\log h|)t^2)$. To verify the latter estimate, use the graph isometries and the two logarithms $\log D_0$, $2\log h+\log D_1$. Each cross block has an explicit factor $hG$ or $hG^*$, and the factors remaining after the explicit $h$ have two bounded derivatives in $t$ up to $O(1+|\log h|)$. The implicit equation for $G$ and uniform floors give these derivative bounds on a fixed neighborhood of $t=0$.
+
+In an eigenbasis of $\tau$, the diagonal environment entries of the lower off-diagonal derivative at $t=0$ are
+$$
+h K_{mm}\frac{\log(h^2 x_m)-\log x_m}{h^2x_m-x_m}.
+$$
+Their trace against $\tau$ is a scalar multiple of $\operatorname{Tr}K$ and hence vanishes. The other off-diagonal derivative is its adjoint. This removes the potentially leading contribution from the generally nonzero retained off-diagonal block of $P\otimes\tau$. The pairing of $tF$ with the off-diagonal term is $O(h(1+|\log h|)t^2)$. The upper and lower diagonal formulas and $\operatorname{Tr}(\tau D\log_\tau[J])=\operatorname{Tr}J$ now give
+$$
+\operatorname{Tr}A(\log B^{\rm d}-\log B)
+=t^2\pi\operatorname{Tr}(K\tau^{-1}K^*)+o(t^2).
+$$
+
+For the pinched loss, subtracting the marginal term cancels the scalar logarithms of $q_0,q$. At $A=P\otimes\tau$ the first-order terms vanish by $\operatorname{Tr}_E F=0$ and $\operatorname{Tr}H_j=0$. Expand the von Neumann entropy term and $\log(\tau+tH_j)$ to second order. The identity
+$\operatorname{Tr}(\tau D^2\log_\tau[H_j,H_j])=-g_\tau(H_j,H_j)$ follows by differentiating $\operatorname{Tr}((\tau+tH_j)D\log_{\tau+tH_j}[H_j])=\operatorname{Tr}H_j$. This yields the three pinched terms in $\mathcal E$, and adding the coherent energy proves the assertion.
+
+For the final claim, put $t=\sqrt\Delta$ and apply the common-root estimate in Proposition 832.1. For $V=Q^{-1/2}\sqrt B$ the normalized reference matrix is $VV^*$, so it is within $O(t)$ of $I\otimes\tau_*$ for the common-root density $\tau_*$. The joint source is within $O(t)$ of $P\otimes\tau_*$ by squaring the source-root estimate. Use the first normalized reference condition to replace $\tau_*$ by an exact density $\tau$ at distance $O(t)$ and with a fixed floor. The normalized reference blocks and joint source now have precisely the stated form with bounded $F,H_j,K$ and exact trace constraints. The fixed floors bound the dimensions and make the preceding Taylor estimates uniform. $\square$
+
+For each ordered environment pair put
+$$
+l=L(x_m,x_n),\quad M_{ik}=L(p_i x_m,p_k x_n),\quad
+A_{ik}=\frac{\sqrt{x_m}p_i+\sqrt{x_n}p_k}{\sqrt{x_m}+\sqrt{x_n}},\quad
+d=l-M_{01}-M_{10}>0 .
+$$
+The strict inequality follows by strict concavity of the logarithmic mean on nonproportional positive pairs. Let $q_{ik}=(Q_1)_{ik}$ and let $W$ be a Hermitian contraction on the joint space. Use $W_{ik}^{mn}$ for its entries in the retained and environment eigenbases and $T_W=\langle u|WP|v\rangle$ for the indicated environment operator. Define
+$$
+\begin{aligned}
+\mathcal D(P,Q_1,\tau,W)
+={}&\tfrac12\sum_{m,n}\left[
+\sum_{i,k}M_{ik}|W_{ik}^{mn}|^2+
+\frac{\left|\sum_{i\ne k}\overline{W_{ik}^{mn}}(M_{ik}-lA_{ik})q_{ik}/\eta\right|^2}{d}
+\right]+\frac{\operatorname{Tr}(\tau T_W^*T_W)}{\pi}.
+\end{aligned}
+$$
+
+**Theorem 837.2 (Exact variational criterion after doubling the environment).** At fixed $P,Q_1$ as above, the supremum of the positive-loss limiting ordinary Petz score in Theorem 837.1 over finite faithful environments and tangents equals
+$$
+4\sup_{\tau,W=W^*,\,\|W\|_\infty\le1}\mathcal D(P,Q_1,\tau,W).
+$$
+For any one test on an environment of dimension $d_E$, its value on the right is a lower bound realized by a physical tangent on dimension $2d_E$. The reference eigenvalue can tend to zero at any positive rate. The supremum over contractions can be taken over Hermitian unitaries.
+
+*Proof.* Diagonalize $P$ and $\tau$. In a given environment pair, put $h_j=(H_j)_{mn}$ and $\delta h=h_1-h_0$. Completing the square in the first three energy terms of Theorem 837.1 yields
+$$
+\tfrac12\sum_{i,k}\frac{|G_{ik}|^2}{M_{ik}}+
+\frac{\eta^2d}{2l^2}|\delta h|^2,\qquad
+G_{ik}=F_{ik}-M_{ik}H_{ik}/l.
+$$
+Indeed the common part $h_0I$ cancels after using $M_{ii}=p_i l$. The conditional contrast costs $\pi/l-\sum M_{ik}|q_{ik}|^2/l^2$. For a qubit rank-one projection $q_{ii}(1-q_{ii})=\eta^2$ and $|q_{01}|^2=|q_{10}|^2=\eta^2$, giving the displayed contrast cost. Diagonal divided differences for the square-root derivative give the source and conditional part of the residual as
+$$
+G_{ik}+(M_{ik}/l-A_{ik})q_{ik}\delta h .
+$$
+The correction vanishes for $i=k$. The common part again cancels. Each ordered environment pair has its reversed conjugate block, and the weights and residual coefficients obey the same symmetry. The dual cost of pairing these residuals with $W/2$ is therefore exactly the ordered-pair sum in $\mathcal D$ before trace constraints. It is attained by the Riesz representatives in $G$ and $\delta h$, which satisfy Hermiticity under the same symmetry.
+
+The coherent energy is $\pi\|K Z^{-1}\|_2^2$ and its half trace functional is the real part of $\operatorname{Tr}(T_W Z K Z^{-1})$, with a sign determined by the source-minus-return residual. Before imposing $\operatorname{Tr}K=0$ its dual cost is $\operatorname{Tr}(\tau T_W^* T_W)/\pi$. The physical trace constraint would subtract $|\operatorname{Tr}(\tau T_W)|^2/\pi$. Thus $\mathcal D$ bounds the full physical dual. For arbitrary regular sequences at fixed limiting retained data, the uniform expansion also gives the upper estimate along the corresponding tangents.
+
+To realize the preconstraint cost of a fixed test, first choose the Riesz representatives in the unconstrained energy coordinates $G,\delta h,K$. Recover $F$ from $G$ by taking $H_0=0,H_1=(\delta h)_{mn}$. The coherent sign can be absorbed in $K$. This gives finite perturbations with energy $\mathcal D$ and tested half residual $\mathcal D$. If $\mathcal D=0$ the lower inequality is immediate. For positive $\mathcal D$, tensor $\tau$ with $I_2/2$, tensor each perturbation with $J/2$ where $J=\operatorname{diag}(1,-1)$, and tensor the test with $J$. All physical trace constraints hold because $\operatorname{Tr}J=0$. The two equal-weight flags preserve the energy and tested residual by homogeneity of divided differences, or by evaluating the two blocks at parameters $t$ and $-t$. The doubled model is faithful for sufficiently small $t$ and Theorem 837.1 gives positive loss and limiting score at least $4\mathcal D$. Taking suprema proves equality. A Hermitian contraction is a convex combination of Hermitian unitaries in its spectral basis. Convexity of the quadratic cost $\mathcal D$ then gives the last claim. $\square$
+
+## 追加锚（本行以下为增补区）
+
+## 838. A rational obstruction to an arithmetic bound for the coupled pair
+
+For one ordered environment pair in §837 let $x,y$ be its two eigenvalues, $a=p_0\le p_1=b$, $l=L(x,y)$, $m_1=L(ax,by)$, $m_2=L(bx,ay)$ and $d=l-m_1-m_2$. In a retained basis with real nonnegative mixed projection entry put $A_1=(a\sqrt x+b\sqrt y)/(\sqrt x+\sqrt y)$, $A_2=1-A_1$, and $v_i=m_i-l A_i$. The part of the dual in §837 coming from the two off-diagonal retained entries is represented, before its common factor $1/2$, by
+$$
+S=\operatorname{diag}(m_1,m_2)+vv^*/d.
+$$
+
+**Proposition 838.1 (Failure of the small-population arithmetic surcharge).** There are $0<a<1/1297$ and faithful environment weights for which
+$$
+S\nleq C,\qquad
+C=\operatorname{diag}((ax+by)/2,(bx+ay)/2)+a(x+y)I/2 .
+$$
+This comparison would have bounded the entire source and conditional part of the physical dual by $1/2+a$ under a shared Hermitian contraction. The exact coherent term of Theorem 837.2 still enters the physical variational problem.
+
+*Proof.* By homogeneity use $a=1/2048$, $b=2047/2048$ and $(x,y)=(1,16)$. The density weights can be recovered by dividing both $x,y$ by $17$. We have
+$$
+l=\frac{15}{4\log2},\quad
+m_1=\frac{32751}{2048(15\log2-j)},\quad
+m_2=\frac{2031}{2048(7\log2-j)},\quad
+A_1=\frac{8189}{10240},\qquad j=\log(2048/2047).
+$$
+For $\log z$, $z>1$, set $r=(z-1)/(z+1)$ and use the rational sum $2\sum_{k=0}^{N}r^{2k+1}/(2k+1)$ with positive error bounded above by $2r^{2N+3}/((2N+3)(1-r^2))$. This follows by integrating the geometric series. Taking $(r,N)=(1/3,8)$ for $\log 2$ and $(1/4095,2)$ for $j$ gives the following rational enclosures.
+$$
+5410106<10^6l<5410107,\quad
+1538148<10^6m_1<1538149,\quad
+204409<10^6m_2<204410 .
+$$
+For $w=(3/20,1)^\intercal$ these imply $w^*v<-129744/10^5$ and $d<366756/10^5$. Also $d>0$. Inserting the lower endpoints of $m_1,m_2$ and the exact rational $C$ in the quadratic expression gives
+$$
+w^*(S-C)w\ \,>\ \,
+\frac{9\cdot1538148}{400\cdot10^6}+\frac{204409}{10^6}
++\frac{(129744/10^5)^2}{366756/10^5}
+-\frac{9}{400}C_{11}-C_{22}
+\ \,>\ \,
+\frac1{100}.
+$$
+The last inequality is rational.
+
+For the stated implication of the comparison, combine its arithmetic terms with $M_{ii}=p_i L(x,y)\le p_i(x+y)/2$. After summing both orientations, the arithmetic weights are bounded by $\operatorname{Tr}((P\otimes\tau)W^2)/2\le1/2$. The additional off-diagonal weights are bounded by $a$ because each off-diagonal block of the contraction has norm at most one and $\operatorname{Tr}\tau=1$. The counterexample is for this particular ordered-pair comparison. The exact criterion from Theorem 837.2 includes the shared contraction and the coherence cost. $\square$
+
+## 追加锚（本行以下为增补区）
+
+## 839. The sharp separated-angle tangent on equal environment eigenspaces
+
+Keep $P,Q_1,\tau$ from §837 and put $\gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1)$.
+
+**Theorem 839.1 (Sharp separated-angle coefficient for commuting environment perturbations).** Suppose the perturbations in Theorem 837.1 commute with the unperturbed environment operator. Thus $[F,I\otimes\tau]=0$, and $H_0,H_1,K$ commute with $\tau$. Then every positive-loss tangent has limiting ordinary Petz score at most
+$$
+2+4\gamma.
+$$
+The coefficient is attained at every such retained pair by a faithful source and reference perturbation on a two-dimensional tracial environment. In that case every environment perturbation commutes with $\tau$. The upper bound also holds for regular separated-angle sequences with an exactly tracial first normalized reference conditional and a uniform spectral floor.
+
+*Proof.* The full source and reference commute with $I\otimes\tau$. Their Petz residual commutes with it as well. A Hermitian contraction attaining its trace norm can be chosen in this commutant by using the sign of the residual. All contributing environment pairs in the dual of Theorem 837.2 therefore have $x_m=x_n=x$.
+
+Choose phases so that $q_{01}/\eta=q_{10}/\eta=1$ and set $L_P=L(p_0,p_1)$. On one such environment pair, the off-diagonal part of the source and contrast dual, before the common factor $1/2$, is represented by
+$$
+x\left[L_P I+\frac{1/2-L_P}{2}\mathbf 1\mathbf 1^*\right]\le\frac{x}{2}I,
+\qquad \mathbf 1=(1,1)^\intercal.
+$$
+The larger eigenvalue is $x/2$, with eigenvector $\mathbf 1$. The retained diagonal weights are $p_i x$. Summing shows that the source and contrast dual is at most $\operatorname{Tr}((P\otimes\tau)W^2)/2\le1/2$. For the coherent part, $T_W=\langle u|W P|v\rangle$ has operator norm at most $\|P v\|$, so its dual cost is at most $\|P v\|^2/\pi=\gamma$. The upper bound follows from the common test. For the asserted regular sequences, select the first normalized reference conditional as $\tau$ in the last paragraph of Theorem 837.1. An exactly tracial choice makes the same upper bound applicable to every bounded perturbation from that expansion.
+
+For attainment, start with the scalar environment $\tau=1$ and allow the preconstraint tangent of Theorem 837.2. Choose $v,u$ real in the retained eigenbasis, and let $R$ be a real symmetric orthogonal matrix taking $P v/\|P v\|$ to $u$. Such a matrix is a reflection across a line or the identity. Its two off-diagonal entries coincide, so it uses only the eigendirection with eigenvalue $x/2$ above. The retained diagonal and off-diagonal dual then attain $\operatorname{Tr}(P R^2)/2=1/2$. Also $\langle u|R P|v\rangle=\|P v\|$, which attains the coherent cost $\gamma$. The realization by two opposite, equal-weight flags in Theorem 837.2 transfers this same test and cost to a physical tangent with environment $I_2/2$. The upper bound forces equality in the limiting score. $\square$
+
+## 追加锚（本行以下为增补区）
