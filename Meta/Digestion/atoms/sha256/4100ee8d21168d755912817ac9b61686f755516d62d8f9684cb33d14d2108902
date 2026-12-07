@@ -1,0 +1,16 @@
+**Corollary 881.2 (Common product recovery for coherent sources).** The conclusion of Corollary 879.2 holds also for the coherent sources of Theorem 881.1 under the corresponding common-reference and compactness hypotheses.
+
+*Proof.* In the original environment order write $A_T=P\otimes D$ and form the Schur factor
+$$
+F_A=
+\begin{pmatrix}
+\sqrt{A_G}&A_G^{-1/2}X\\
+0&\sqrt{A_T-X^*A_G^{-1}X}
+\end{pmatrix}.
+$$
+The physical source is $F_A^*F_A$ by block multiplication, and the bottom square root exists by positivity of its Schur complement. If $0\le C\le D_0$, then $\|\sqrt{D_0}-\sqrt C\|_2^2\le\operatorname{Tr}(D_0-C)$ because square root is operator monotone and $\operatorname{Tr}(\sqrt{D_0}\sqrt C)\ge\operatorname{Tr}C$. Applying this inequality on the tail gives
+$$
+\|F_A-\sqrt{A^d}\|_2^2\le2\|A_G^{-1/2}X\|_2^2=o(\mathscr E)
+$$
+by the source estimate in Theorem 881.1. The pinched source root differs from the product root $\sqrt P V_0$ by $O(ta)$ on the main block and agrees on the tail. The normalized reference estimate in Theorem 881.1 gives $\|V-V_0\|_2=O(\sqrt{\mathscr E})$. Combining the three terms and using $\mathscr E\le C\Delta$ bounds $\|F_A-\sqrt P V\|_2^2$ by $C\Delta$. The constants are uniform over the compact chart data in Corollary 879.2. Use $F_A$ as the physical purification factor in that corollary, with the same label-independent product Petz channel. $\square$
+

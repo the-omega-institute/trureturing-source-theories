@@ -1,0 +1,74 @@
+**Theorem 881.1 (Relative coefficient six with two-way tails and a coherent source).** Allow all the variable main and tail data of Theorem 879.1 and add any physical source cross block $X$ and its adjoint as in Theorem 877.2. Then along every positive-loss sequence as $t,h,r\to0$, $\limsup e^2/\Delta\le6$. The estimate holds for arbitrary tail dimension and spectral depth and along arbitrary relative rates of vanishing main and bridge energies.
+
+*Proof.* Rebase the main background as in Theorem 879.1 and use its notation $a,\widehat\tau,S,\mathcal E_G,\mathcal T_G$. Let $A^d=A_G\oplus(P\otimes D)$ and let $B_m$ have both bridges omitted. The entropy loss splits as
+$$
+\Delta=\Delta_m+D(A\Vert A^d)+\operatorname{Tr}A(\log B_m-\log B),\qquad
+\Delta_m=t^2c\mathcal E_G+o(t^2a^2),
+$$
+where $\Delta_m$ uses $A^d,B_m$. This is an identity before the asymptotic estimate since $\log B_m$ is environment block diagonal. In the entropy calculation divide the references by the common scalar $1-q$. Apply the graph diagonalization of Theorem 837.1 to the main block of $B_m/(1-q)$. In the new coordinates its two blocks are $H'\oplus h^2L'$ with uniform positive floors on $H',L'$. The unitary change of basis has off-diagonal blocks $O(th a)$ and diagonal blocks $I+O(t^2h^2a^2)$. Indeed the graph in §837 is $hG$ with $G=O(t\|K_0\|_2)$, and the diagonal blocks come from the graph normalizations. Also $H'-S=O(ta)$ and $L'-S=O(ta)$ by the estimates there. Write $A_G'$ and $X'$ for the source blocks in these coordinates. The main floor and all trace expressions are preserved. The tail reference block is $\operatorname{diag}(D,h^2D)$ and the tail source remains $P\otimes D$.
+
+Index the tail columns separately in the two retained directions using an eigenbasis of $D$. Write $\beta_j$ for a reference tail eigenvalue, either $d_j$ or $h^2d_j$, and $V_j$ for the matching column of the full rotated bridge including its factor $th$. Let $M$ denote the rotated reference main block. Put
+$$
+z_j=(A_G')^{-1/2}X'_j,\qquad
+f_j(\xi)=(A_G')^{1/2}(M+\xi I)^{-1}V_j,\qquad
+T_j=\int_0^\infty\frac{\|f_j(\xi)\|^2}{\beta_j+\xi}\,d\xi,\qquad
+k_j=\int_0^\infty\frac{f_j(\xi)}{\beta_j+\xi}\,d\xi .
+$$
+Lemma 867.1 bounds the source entropy from below by $\sum_j\ell_j\|z_j\|^2$ with $\ell_j=\log(1/d_j)-C_0$ for a fixed $C_0$. In the source spectral basis the divided difference between a main eigenvalue $b$ and a tail eigenvalue $p_i d_j$ is at least $\ell_j/b$ by the main floor. This weight is independent of the retained tail index, so the bound remains valid in the reference tail basis. Write $\ell_*=\min_j\ell_j$, which tends to infinity.
+
+Use the inverse factorization in Lemma 871.1 on the entire main–tail split. The top quadratic and the linear mixed term give precisely $\sum_j(T_j-2\operatorname{Re}\langle z_j,k_j\rangle)$. In the remaining positive block factorization use the notation $G_\xi,W_\xi$ of that lemma. Completing the mixed term against the top term paired with $A_G'\ge c_0 I$ costs at most $C\int\|W_\xi(X')^*\|_2^2\,d\xi$, retaining the bottom term. This cost is at most $Ct^2\|X'\|_2^2$. In fact the Schur inverse is at most $C(M+\xi I)^{-1}$ by relative bridge order. In the original coordinates this inverse is at most a constant times the inverse of $\operatorname{diag}(S,h^2(S+ctH^\#))+\xi I$. The forward and reverse bridge columns respectively give the operator upper bounds $Ct^2D(D+\xi I)^{-2}$ and $Ct^2h^2D(h^2D+\xi I)^{-2}$ for the two diagonal forms of $W_\xi^*W_\xi$. Their integrals are bounded by $Ct^2 I$. The full operator bound follows from the two-term square inequality. The retained bottom term is at least $c_b t^2\|b_b\|_2^2$ for a uniform $c_b>0$, where $b_b=J_b\sqrt D$. Indeed, use $P\otimes D\ge p_{\min}(I\otimes D)$ and bound the Schur inverse below by $(M+\xi I)^{-1}$. In each reverse column its principal high component has norm at least a fixed multiple of $th\|(b_b)_j\|$. Restrict its integral to $0\le\xi\le h^2d_j$. The high resolvent has a fixed lower bound there, and the integral of $h^2d_j/(h^2d_j+\xi)^2$ over that interval is $1/2$. Thus
+$$
+\Delta\ge\Delta_m+c_b t^2\|b_b\|_2^2+
+\sum_j\bigl(\ell_j\|z_j\|^2+T_j-2\operatorname{Re}\langle z_j,k_j\rangle\bigr)
+-Ct^2\|X'\|_2^2 . \tag{1}
+$$
+
+First evaluate the terms in (1) using the principal component of each $V_j$, namely its low-main component for forward columns and its high-main component for reverse columns. Use a superscript $0$ for these quantities. For a principal block at scale $b=h^2$ or $b=1$ let $u_j=f_j^0(0)$. Its finite spectral interval and the main source floor give
+$$
+\|f_j^0(\xi)\|\asymp \frac{b}{b+\xi}\|u_j\|,\qquad
+\|f_j^0(\xi)-u_j\|\le C(\xi/b)\|u_j\|\quad(0\le\xi\le b).
+$$
+For $\beta_j\le b$ and $K_j=\log(b/\beta_j)$, splitting the integrals at $b$ then gives
+$$
+T_j^0=\|u_j\|^2(K_j+O(1)),\qquad
+k_j^0=u_j K_j+O(\|u_j\|).
+$$
+The estimates use $\int_0^b \xi/[b(\beta_j+\xi)]\,d\xi\le1$ and the stated decay after $b$. In addition $(\|k_j^0\|^2/T_j^0)\le C(1+\max(0,\log(b/\beta_j)))$ whenever $T_j^0>0$. To check this for $\beta_j\le b$, the scalar integral for the square of the curve is bounded below by $c(1+K_j)$ after dividing by $\|u_j\|^2$, by integrating separately up to $b$ and on $[b,2b]$. If $\beta_j\ge b$, the square integral has lower bound $c b/\beta_j$ by restricting to $[0,b]$. The unsquared integral is at most $C(b/\beta_j)(1+\log(\beta_j/b))$ by splitting at $b,\beta_j$. Its squared ratio to the lower bound is bounded uniformly. These statements are vacuous for zero coupling.
+
+For a forward column put $K_j=\max(0,\log(h^2/d_j))$. Call it shallow for $K_j\le\sqrt{\ell_*}$. In these columns the loss of retaining the full two terms $T_j^0+\ell_j\|z_j\|^2$ after the mixed pairing is relative $o(1)$ by Cauchy–Schwarz and $\|k_j^0\|^2/(\ell_j T_j^0)=o(1)$ uniformly. Let $S$ have eigenvalues $s_i$, and write $(b_f)_{ij}=(J_f\sqrt D)_{ij}$. The principal top term here is
+$$
+T_j^0=(1+O(ta))t^2 E_{f,j},\qquad
+E_{f,j}=\pi\sum_i |(b_f)_{ij}|^2 I(d_j,h^2s_i).
+$$
+For the comparison, the diagonal graph block multiplying the principal bridge is $I+O(t^2h^2a^2)$, the low block of $A_G'$ is $\pi S+O(ta)$, and $L'=S+O(ta)$. The difference of the outer resolvent sandwiches of the main source is at most $Cta/(h^2+\xi)^2$ in operator norm by the resolvent identity. The background sandwich has a lower floor of this order without the factor $ta$. Pair with the positive column form and integrate as in §879.
+
+For deep forward columns, complete exactly about the center $k_j^0/\ell_j$. Their remaining coefficient satisfies
+$$
+T_j^0-\|k_j^0\|^2/\ell_j
+\ge \|u_j\|^2\left[\frac{K_j(\ell_j-K_j)}{\ell_j}-C_1\right].
+$$
+Here $\ell_j-K_j=\Lambda-C_0$ with $\Lambda=\log(1/h^2)\to\infty$. The bracket grows uniformly since $K_j>\sqrt{\ell_*}$ and $K_j(\ell_j-K_j)/\ell_j$ is at least half the smaller of its two positive factors $K_j,\ell_j-K_j$. Denote the displayed lower bound by $R_j$. Then $\|k_j^0/\ell_j\|=O(\|u_j\|)=o(\sqrt{R_j})$ uniformly on deep columns. Also $\|u_j\|\asymp t\|(b_f)_j\|/h$, which controls the normalized forward linear root on these columns.
+
+For reverse columns, $K_j=\log(1/(h^2d_j))=\ell_j+\Lambda+C_0$ and $\|u_j\|=O(th\|(b_b)_j\|)$. The possibly negative completed coefficient satisfies
+$$
+T_j^0-\|k_j^0\|^2/\ell_j
+\ge-C\|u_j\|^2[1+\Lambda+(1+\Lambda)^2/\ell_j]
+=-o(t^2\|(b_b)_j\|^2)
+$$
+uniformly. Thus the bottom term in (1) pays this deficit while retaining a uniform positive cost proportional to $R_j=c_b t^2\|(b_b)_j\|^2$. The center is $O(th(1+\Lambda)\|(b_b)_j\|)=o(\sqrt{R_j})$. On shallow columns write $R_j=T_j^0$.
+
+Let $\mathscr E$ be the sum of $t^2c\mathcal E_G$, the $R_j$, the shallow source energies $\ell_j\|z_j\|^2$, and the deep and reverse centered energies $\ell_j\|z_j-k_j^0/\ell_j\|^2$. These quantities give a lower bound $(1-o(1))\mathscr E$ on the principal right-hand side of (1) before the term $-Ct^2\|X'\|_2^2$. The centered estimates and all center bounds give $\|X'\|_2=o(\sqrt{\mathscr E})$. Since the main rank is fixed the same estimate holds in trace norm. For each principal column $T_j^0\le C(1+\log(1/d_j))R_j$. This is immediate in the shallow case, follows from the growing completed coefficient in the deep case, and uses $h^2(1+\Lambda)=O(1)$ in the reverse case.
+
+We now estimate the omitted opposite main components. Their column norms are at most $Ct^2h^2a\|(b_f)_j\|$ and $Ct^2h^2a\|(b_b)_j\|$, respectively, by the off-diagonal graph bound. Their quadratic contribution $T_j^1$ and squared integrated linear norm $\|k_j^1\|^2$ are bounded respectively by
+$$
+Ct^4a^2 d_j\|(J_{f/b})_j\|^2 (1+\log(1/d_j))^k,\qquad k=1,2 .
+$$
+Use the previous integral estimates at the opposite scale. For forward columns that scale is one and $\beta_j=d_j$. For reverse columns it is $h^2$ and $\beta_j=h^2d_j$, so the loss of $h^{-2}$ in the linear curve cancels the $h^2$ in the omitted column norm. The cross term in the top quadratic is bounded by $2\sum_j\sqrt{T_j^0 T_j^1}$. Using the bound on $T_j^0/R_j$ and Cauchy–Schwarz over the columns makes this $o(ta\sqrt{\mathscr E})$, since $d(1+\log(1/d))^2$ tends uniformly to zero for $0<d\le r$ and both $J$ have bounded Hilbert–Schmidt norms. The same moment bound gives $\bigl(\sum_j\|k_j^1\|^2\bigr)^{1/2}=o(ta)$. Its pairing with the $z_j$ is $o(\mathscr E)$ by the bound on $X'$. The quadratic terms $T_j^1$ are nonnegative. Thus (1) yields $\Delta\ge(1-o(1))\mathscr E$.
+
+For the recovery return to the original retained basis. The relative weighted Sylvester argument of §879 bounds the nonlinear recovery remainder by $o(\sqrt{\mathscr E})$. Indeed the diagonal perturbation and the normalized linear square-root term have Hilbert–Schmidt size bounded by a constant times
+$$
+ta+t\left(\sum_j\|(b_f)_j\|^2/(h+\sqrt{d_j})^2\right)^{1/2}
++t\|b_b\|_2 .
+$$
+Each term is $O(\sqrt{\mathscr E})$ by the retained energies just established, and this sum tends to zero by bounded perturbations. The deep forward columns cost $o(\sqrt{\mathscr E})$ by their growing coefficient and the bounded main rank. The reverse linear return gains $h+\sqrt r$ as in §879, and the source cross norm is $o(\sqrt{\mathscr E})$. The main residual and the shallow forward cross term are therefore the only leading terms. Their common half-trace dual budgets are those of Corollary 864.3 at $\widehat\tau$. The main energy is $t^2c\mathcal E_G$ and the shallow forward budget uses $t^2\sum_{j\ {\rm shallow}}E_{f,j}=(1+o(1))\sum_{j\ {\rm shallow}}R_j$. The total dual budget is at most $3/2$, by squaring the same Hermitian contraction. When $D_P<7$ Theorem 829.1 applies directly: the loss tends to zero by the uniform log perturbation order and $D(A\Vert A^d)\to0$ by the vanishing tail mass. For the latter, the entropy increase under a binary pinching is at most the binary entropy of the pinching probabilities, by purifying the state and adjoining the two-outcome record. This proves $e\le(\sqrt6+o(1))\sqrt\Delta$ on all the asserted sequences. $\square$
+
