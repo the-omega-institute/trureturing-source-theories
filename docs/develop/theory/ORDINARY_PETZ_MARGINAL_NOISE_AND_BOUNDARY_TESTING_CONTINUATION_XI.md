@@ -4105,3 +4105,76 @@ The leading forward high-tail root on the main low rows has size at most $Ct\|f_
 The baseline tail error and the change of marginal from $P_G$ to $P$ are negligible by Theorem 889.1. The remainder of the trace proof and the common purification argument is exactly the one of Theorem 890.1. For $D_P\le7$ and losses not tending to zero use the same vanishing absolute error bound as there. These arguments preserve the original relative recovery estimate and prove both conclusions. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 892. Joint completion of the two flag logarithms
+
+**Theorem 892.1 (Coefficient six under a mass-weighted separation condition).** In Theorem 891.1 replace the hypothesis $\epsilon_h(1+\Lambda)^2=O(1)$ by
+$$
+\epsilon_h\longrightarrow0,\qquad r\epsilon_h(1+\Lambda)^2\longrightarrow0 .
+$$
+The coefficient-six and common finite-copy recovery conclusions hold. In particular $\epsilon_h(1+\Lambda)^2$ may diverge.
+
+*Proof.* The flag eigenvalues, rotations, reverse Schur payment, and weighted square-root argument in §891 use only $\epsilon_h\to0$. In the entropy calculation keep the two source columns of a flag together. The original lower logarithmic penalty from §889 is $\operatorname{diag}(\ell_a,\ell_b)$, with $\ell_a=\log(1/a_j)-C_0$ and $\ell_b=\log(1/b_j)-C_0$. In spectral tail coordinates its matrix is
+$$
+L=U_j^*\operatorname{diag}(\ell_a,\ell_b)U_j.
+$$
+Throughout this proof $\ell_*$ is the minimum of all these weights and grows without bound. If $a_j\ge b_j$, the additive rotation comparison in §891 still works, since $h\sqrt{b_j/a_j}|\log(b_j/a_j)|=O(h)$. We treat only $b_j>a_j$ below.
+
+Use $k_+,k_-$ for the two linear integrals of the principal main graph components in one flag and put $k=(k_+,k_-)$. If $x$ is the matrix of weighted source columns in the same flag, the exact completion of its logarithmic penalty is
+$$
+\operatorname{Tr}(xLx^*)-2\operatorname{Re}\operatorname{Tr}(x k^*)
+=\|(x-kL^{-1})L^{1/2}\|_2^2-\operatorname{Tr}(k L^{-1} k^*).
+$$
+We compare only the subtracted centre energy with the scalar completion of §891. Put $l=\ell_a-\ell_b=\log(b_j/a_j)\in[0,\Lambda]$ eventually, $d=l/(\ell_a\ell_b)$, and let $\theta$ be the bound on the off-diagonal entry of $U_j$ from §891. Then
+$$
+\operatorname{Tr}(k L^{-1}k^*)-
+\left(\|k_+\|^2/\ell_a+\|k_-\|^2/\ell_b\right)
+\le d\bigl(\theta^2\|k_+\|^2+2\theta\|k_+\|\|k_-\|\bigr).
+$$
+Indeed the diagonal entries of $L^{-1}-\operatorname{diag}(1/\ell_a,1/\ell_b)$ are $d|s_j|^2$ and $-d|s_j|^2$, and its off-diagonal entry has modulus at most $d\theta$.
+
+For this comparison use the size parameters $H=t\|f_j\|/h$ and $V=t h\|g_j\|$. Write $A,B$ for the norms of the forward and reverse pieces of $k_+$, and $C,D$ for those of $k_-$. The spectral bounds in §891 give
+$$
+B\le C_1 \ell_a\theta V,\qquad
+C\le C_1 \ell_b\theta H,\qquad
+D\le C_1(\ell_b+\Lambda)V.
+$$
+The respective high-main curves have scale one, with logarithmic depths $\ell_a+O(1)$ and $\ell_b+\Lambda+O(1)$. The low-main curve in the low column has depth $\ell_b+O(1)$ and its zero-resolvent norm is at most $C_1\theta H$. Also $V^2\le C_1 h^2 R_{b,j}$ and $\theta^2 H^2\le C_1(\epsilon_h+r)R_{f,j}$ by the scalar budgets of §891.
+
+For the low-main curve in the high column, if $\beta_j^+\le h^2$, put $K=\log(h^2/\beta_j^+)$ and $m=1+K$. We have $K=\ell_b+l-\Lambda+O(1)\le\ell_b+O(1)$, and $A\le C_2mH$. In deep columns $R_{f,j}\ge c_2 K\Lambda H^2/\ell_a$ by the growing completed coefficient of §891, where $m\asymp K$. In shallow columns $R_{f,j}=T_L\ge c_2mH^2$ from its low-main resolvent integral. If instead $\beta_j^+\ge h^2$, write $x_0=h^2/\beta_j^+\le1$. Splitting the integral at $h^2$ and $\beta_j^+$ gives
+$$
+A\le C_2x_0(1+\log(1/x_0))H,\qquad R_{f,j}\ge c_2x_0 H^2 .
+$$
+The latter follows by integrating the square over $[0,h^2]$. In this regime $\theta^2\le C_2 b_j x_0$ since $\beta_j^+\asymp a_j$.
+
+These estimates make the added centre cost negligible. We give the component bounds to account for arbitrary ratios of the bridge sizes. For the forward terms,
+$$
+\theta^2 d A^2+\theta d A C
+\le C_3(\epsilon_h+r)R_{f,j}.
+$$
+When $\beta_j^+\le h^2$, the left side is at most $C\theta^2(l/\ell_a)m H^2$, since $m\le C\ell_b$, and in deep columns use $l\le\Lambda$. When $\beta_j^+\ge h^2$, the diagonal part is at most $C\theta^2 R_{f,j}$ by boundedness of $x_0(1+\log(1/x_0))^2$. The mixed part is at most $C b_jR_{f,j}$ by $\theta^2\le Cb_jx_0$ and boundedness of $x_0(1+\log(1/x_0))$. For the reverse terms,
+$$
+\theta^2 d B^2+\theta d B D
+\le C_4 h^2(1+\Lambda)^2 R_{b,j},
+$$
+using $\ell_a/\ell_b=1+l/\ell_b$, $\theta=O(1)$ and $\ell_b\ge1$. The cross part of the high diagonal square is covered by doubling the two pure bounds. In the off-diagonal term, $A/\ell_a\le C_5\sqrt{R_{f,j}}$ in all regimes, so
+$$
+\theta d A D\le C_5 h(1+\Lambda)^2\sqrt{R_{f,j}R_{b,j}}.
+$$
+For the other mixed term use $\theta H\le C_5\sqrt{\epsilon_h+r}\sqrt{R_{f,j}}$ to get
+$$
+\theta d B C\le C_5 h(1+\Lambda)\sqrt{R_{f,j}R_{b,j}} .
+$$
+All coefficients tend to zero. This proves that using the exact rotated weight changes the subtracted centre energy by at most $o(R_{f,j}+R_{b,j})$, uniformly in the flag. The uncentered shallow energy used in §891 can be recast in centred form here. In those shallow high columns $\|k_+\|^2/\ell_a=o(R_{f,j}+R_{b,j})$ by §891, so the same forward and reverse budgets are retained.
+
+The fitted centre remains negligible in unweighted norm. The diagonal inverse gives terms bounded by $A/\ell_a+B/\ell_a+C/\ell_b+D/\ell_b$. The first is $o(\sqrt{R_{f,j}})$ by the shallow ratio of §891 or the growing deep coefficient, the third is bounded by $C\theta H$, and the two reverse terms are $O((1+\Lambda)V)$. The correction to the centre has size at most $C\theta d(A+B+C+D)$. Here $A/\ell_b\le C H$ when $\beta_j^+\le h^2$ and $A/\ell_b\le C\sqrt{R_{f,j}}$ otherwise. Also $B/\ell_b\le C(1+\Lambda)\theta V$, $d\le1/\ell_b$, and the preceding bounds apply to the remaining terms. Consequently the centre costs $o(\sqrt{R_{f,j}+R_{b,j}})$. The centred source penalty controls the unweighted square by the factor $1/\ell_*$, since the spectrum of $L$ is $\{\ell_a,\ell_b\}$. This again proves $\mu=o(\mathscr E)$.
+
+To restore the off-diagonal main graph terms, the proof of §891 needs only the four vanishing moments listed there. For the one that involves both logarithmic depths, when $b_j>a_j$ we have
+$$
+b_j\theta^2(1+\log(1/a_j))^2
+\le C\left[b_j(1+\log(1/b_j))^2+
+r\epsilon_h\Lambda^2\right]\longrightarrow0
+$$
+uniformly. The other moments vanish as before. The same weighted Cauchy–Schwarz argument restores all graph terms with cost $o(\mathscr E)$. This proves the loss bound of §891 under the stated hypotheses. Its sharp trace estimate and common purification argument then give both conclusions. $\square$
+
+## 追加锚（本行以下为增补区）
