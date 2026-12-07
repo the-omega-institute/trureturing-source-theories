@@ -1,0 +1,16 @@
+## 160. Exact Pell concatenation loss and closed phase repetitions
+
+Retain the literal matrices and full offline recurrence of §§152–159,
+including merged Theory [#631](https://github.com/the-omega-institute/trureturing-source-theories/pull/631).
+Write $F=\mathbb Q(\sqrt2)$ with its positive real embedding and
+$\theta=\sqrt2-1$. All letter costs remain in $F$. For the original
+min-plus word map $T_w$, put
+$$
+L_w(A)=\mu(A)-\mu(T_w(A)),\qquad
+\ell(w)=\min_{A\in\mathcal B_4}L_w(A),\qquad
+\mathcal B_4=\{A\in\mathbb R^3:\mu(A)=0,\ \max A-\min A\le4\}.
+$$
+Thus $\ell$ has exactly the real initial-row minimization of §157;
+the physical score still starts from $A=0$ and takes the free terminal
+minimum. The integer $K$ below is a Pell index, not the payoff field.
+

@@ -1,0 +1,15 @@
+**Sources and scope.** The independent native worker's
+`../q61/proof.txt` supplied the physical upper bound and compactness
+positivity; Lemma 158.1 supplies the literal attaining edge. The
+comparison argument above sharpens these to the exact full-game
+minimum. Tom Meyerovitch and Aidan Young,
+*Rationality and computability of the covering radius for sofic
+shifts*, [arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1),
+§4 [equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) and
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1),
+provide the external offline objective and general question.
+All zero-start finite-word endpoint costs and displayed Pell losses lie in $F$;
+the spectral constants involving $\sqrt3$ in §§154,158–159 do not
+enlarge the payoff field. This appendix gives no improved pressure
+modulus. The arbitrary-graph field-membership question remains open.
+

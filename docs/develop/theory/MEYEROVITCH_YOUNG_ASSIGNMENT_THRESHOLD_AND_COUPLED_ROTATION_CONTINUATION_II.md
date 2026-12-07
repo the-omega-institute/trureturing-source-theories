@@ -3414,3 +3414,152 @@ bound nor a resolution of Question 6.1 for arbitrary primitive
 graph pairs is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 160. Exact Pell concatenation loss and closed phase repetitions
+
+Retain the literal matrices and full offline recurrence of §§152–159,
+including merged Theory [#631](https://github.com/the-omega-institute/trureturing-source-theories/pull/631).
+Write $F=\mathbb Q(\sqrt2)$ with its positive real embedding and
+$\theta=\sqrt2-1$. All letter costs remain in $F$. For the original
+min-plus word map $T_w$, put
+$$
+L_w(A)=\mu(A)-\mu(T_w(A)),\qquad
+\ell(w)=\min_{A\in\mathcal B_4}L_w(A),\qquad
+\mathcal B_4=\{A\in\mathbb R^3:\mu(A)=0,\ \max A-\min A\le4\}.
+$$
+Thus $\ell$ has exactly the real initial-row minimization of §157;
+the physical score still starts from $A=0$ and takes the free terminal
+minimum. The integer $K$ below is a Pell index, not the payoff field.
+
+**Theorem 160.1 (A range bound for the full three-state game).**
+For any nonempty word $w=X_{\delta_1}\cdots X_{\delta_N}$, let
+$s_0=0$, $s_t=\sum_{j=1}^t\delta_j$, and
+$R=\max_{0\le t\le N}s_t-\min_{0\le t\le N}s_t$.
+For every initial row $A\in\mathbb R^3$,
+$$
+L_w(A)\ge\frac{(R-1)_+}{3},\qquad
+\ell(w)\ge\frac{(R-1)_+}{3}.
+\tag{160.1}
+$$
+
+Proof. Start a comparison row $C$ at exactly $A$. In each letter keep
+all transitions within $\{0,1\}$ and only the diagonal at state 2.
+These restricted path families give
+$T_w(A)_j\le C_{N,j}$ in every column. Consequently
+$L_w(A)\ge\mu(C_0)-\mu(C_N)$, independently of the second projective
+coordinate and of any spread restriction.
+
+For a comparison step write $x=C_1-C_0$,
+$a=\max(0,-\delta)$, $b=\min(1,1-\delta)$,
+$p=(a-x)_+$ and $q=(x-b)_+$. The literal matrix gives
+$$
+C'=(C_0-\delta/3-p,\ C_1+2\delta/3-q,\ C_2-\delta/3),
+$$
+so
+$$
+\mu(C)-\mu(C')=\frac{\operatorname{dist}(x,[a,b])}{3},
+\qquad x'=\operatorname{clip}(x,[a,b])+\delta.
+$$
+In particular the third candidate is its diagonal even when state 2
+would improve the actual first two columns. Put $z_t=x_t-s_t$.
+Then
+$$
+z_t=\operatorname{proj}_{I_t}(z_{t-1}),\qquad
+I_t=[\max(-s_{t-1},-s_t),\ \min(1-s_{t-1},1-s_t)],
+$$
+and
+$$
+\mu(C_0)-\mu(C_N)=\frac13\sum_{t=1}^N|z_t-z_{t-1}|.
+$$
+Every $I_t$ is nonempty since $|\delta_t|<1$. For each prefix index
+$i$, choose an adjacent $t\in\{i,i+1\}\cap\{1,\ldots,N\}$.
+Then $z_t\in[-s_i,1-s_i]$. Choose such indices $t_-,t_+$ for
+the minimum and maximum prefix levels. If $R>1$, these indices are
+distinct and
+$$
+z_{t_-}-z_{t_+}\ge-\min_i s_i-(1-\max_i s_i)=R-1.
+$$
+Total variation proves (160.1); for $R\le1$, nonnegative mean loss
+suffices. All comparisons are between offline path minima, with every
+physical Bob edge retained in $T_w$. $\square$
+
+**Theorem 160.2 (Optimal Pell loss and exact repeated endpoints).**
+For odd $n\ge3$, set
+$$
+(1+\sqrt2)^n=a_n+b_n\sqrt2,\qquad K=b_n,\qquad
+\varepsilon_n=\theta^n=K\sqrt2-a_n>0.
+$$
+Let $u_n$ consist of $K-1$ tight forward rotation letters from zero:
+choose $\delta_t=\theta$ when $s_{t-1}+\theta<1$, and
+$\delta_t=\theta-1$ otherwise. Put
+$$
+v=X_\theta,\qquad w_n=u_nv,\qquad
+c_n=w_nX_{\theta-1}X_{-\theta}.
+$$
+Then
+$$
+\ell(u_n)=\ell(v)=0,\qquad
+\ell(w_n)=\ell(c_n)=\frac{\varepsilon_n}{3}>0.
+\tag{160.2}
+$$
+The original all-zero row attains these minima. More precisely,
+$$
+T_{w_n}(0)=\left(-\frac{1+\varepsilon_n}{3},
+\frac{2-\varepsilon_n}{3},-\frac{1+\varepsilon_n}{3}\right),
+\tag{160.3}
+$$
+and for every integer $m\ge1$,
+$$
+T_{c_n^m}(0)=-\frac{m\varepsilon_n}{3}(1,1,1),\qquad
+W(c_n^m)=-\frac{m\varepsilon_n}{3},\qquad
+\ell(c_n^m)=\frac{m\varepsilon_n}{3}.
+\tag{160.4}
+$$
+
+Proof. Pell conjugation gives
+$K\theta=a_n-K+\varepsilon_n$, with
+$0<\varepsilon_n<\theta$. Therefore
+$$
+s_t=\{t\theta\}\in[0,1)\quad(0\le t<K),\qquad
+s_{K-1}=1-\theta+\varepsilon_n,\qquad s_K=1+\varepsilon_n.
+$$
+The prefix range is exactly $1+\varepsilon_n$, so (160.1) gives
+$L_{w_n}(A)\ge\varepsilon_n/3$ for every starting row.
+Equivalently, its comparison row has $z_1\ge0$ and
+$z_K\le-\varepsilon_n$. From zero, every step of $u_n$ is tight
+under (152.2), and the genuine final edge of Lemma 158.1 gives
+(160.3), of mean $-\varepsilon_n/3$ and phase $(1,0)$.
+This proves equality for $w_n$. Each factor $u_n,v$ separately
+preserves the mean from zero, proving its zero minimum.
+
+The two original connector letters move
+$(1,0)\to(\theta,0)\to(0,0)$ under the closed guards and preserve
+the mean. Thus $T_{c_n}(0)=-(\varepsilon_n/3)(1,1,1)$.
+Additive homogeneity proves the endpoint and score formulas in
+(160.4). For an arbitrary starting row, each occurrence of $w_n$
+loses at least $\varepsilon_n/3$ by (160.1), while every connector
+step has nonnegative loss. This proves the matching lower bound
+for $c_n^m$, attained from zero. Finally
+$$
+\varepsilon_n=\frac1{a_n+\sqrt2K}\longrightarrow0.
+$$
+Hence these closed phase blocks have strictly positive exact losses
+tending to zero. Repetition returns the phase to zero while retaining
+the accumulated negative scalar score. $\square$
+
+**Sources and scope.** The independent native worker's
+`../q61/proof.txt` supplied the physical upper bound and compactness
+positivity; Lemma 158.1 supplies the literal attaining edge. The
+comparison argument above sharpens these to the exact full-game
+minimum. Tom Meyerovitch and Aidan Young,
+*Rationality and computability of the covering radius for sofic
+shifts*, [arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1),
+§4 [equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) and
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1),
+provide the external offline objective and general question.
+All zero-start finite-word endpoint costs and displayed Pell losses lie in $F$;
+the spectral constants involving $\sqrt3$ in §§154,158–159 do not
+enlarge the payoff field. This appendix gives no improved pressure
+modulus. The arbitrary-graph field-membership question remains open.
+
+## 追加锚（本行以下为增补区）
