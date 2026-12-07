@@ -1,0 +1,6 @@
+## 795. The size of the error for growing phase grids
+
+Keep the parameters, the two null constraints and the critical
+angle of §794. Write $k_N$ for the number of equally spaced
+azimuths on row $N$.
+
