@@ -1,0 +1,23 @@
+**Corollary 796.2 (An explicit fixed-grid coefficient).**
+For a fixed equally spaced grid of $k\ge3$ phases, the
+normalized liminf in Theorem 796.1 is at least
+$m\ell^2\kappa^2\log 2/[64 k^2(1-\ell^2)]$.
+
+**Proof.** In the same construction use $P(z)=1-z^k$,
+$\rho=1/(4k\sqrt D)$ and $\eta=1/(128 k^2D)$.
+On each translated disk,
+$|1-(1+\sqrt\Delta z/T)^k|\le e^{1/4}/4<1/2$.
+For $|z/T|\ge\rho$, writing $v=|z/T|$ gives
+$\log^+|1-(1+\sqrt\Delta z/T)^k|
+\le\log 2+k\log(1+\sqrt D v)\le20 k^2D v^2$.
+Also $\log(1+|z|^k)\le k|z|^2$ for all $z$.
+These constants give the preceding two Gaussian estimates
+with $c=2\eta\log 2<\rho^2/4$. Substitute this $c$ and
+$D=(1+\ell)/(1-\ell)$ in the lower bound. $\square$
+
+The finite tensor factorization and explicit grid filter
+were developed in an independent Codex CLI proof. The
+missing-arc criterion uses polynomial approximation on
+a sector together with the same physical collective test.
+[Runge's theorem](https://mathworld.wolfram.com/RungesTheorem.html)
+

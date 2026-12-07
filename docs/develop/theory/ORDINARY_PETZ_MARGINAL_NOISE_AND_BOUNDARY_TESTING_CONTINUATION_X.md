@@ -2779,3 +2779,216 @@ of §780 contributes another $o(\sqrt N/h^2)$ by the same
 comparison at shifted rejection levels. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 796. Angular coverage of arbitrary phase sets
+
+Use the two physical nulls and whole-row alternatives of
+§§783, 789 and 792 at $\theta_N=\kappa N^{-1/4}$. Fix the
+parameters $0<m\le1$, $0<\ell<1$, $\kappa>0$ and
+$0<\epsilon<1$. Let $S_N$ be any nonempty compact set
+of sampled azimuths, with largest empty open arc of
+length $g_N$ and restricted testing exponent
+$E_{S_N,N}(\epsilon)$.
+
+**Theorem 796.1 (Sharp angular coverage at the critical angle).**
+The full-circle second order holds for the restricted
+experiment exactly when $g_N\to0$:
+
+$$
+E_{S_N,N}(\epsilon)-E_{\mathrm{circ},N}(\epsilon)
+        =o(\sqrt N)\quad\Longleftrightarrow\quad g_N\to0.
+$$
+
+If $g_N\ge g>0$ along a subsequence, the normalized excess
+along that subsequence has strictly positive lower limit
+bounded below by a constant depending on $g$ and the fixed
+experiment. The statement also holds for the common recovered
+experiment of §780.
+
+**Proof.** If $g_N<\pi$, every directional support function
+of the convex hull of the sampled unit directions is at
+least $\cos(g_N/2)$. Thus the hull contains the disk of that
+radius. Use the proof of Theorem 794.1 with
+$s'=s\cos(g_N/2)$, applying a finite convex combination
+to each target point on the smaller circle. The same
+centered weights give the uniform operator bound with
+exponential cost $C_\ell N(s^2-s'^2)$.
+The rest of the circle comparison gives an exponent excess
+at most $C_\ell Ns^2\sin^2(g_N/2)+O(\log^2(2N))$.
+As $Ns^2=O(\sqrt N)$, this proves sufficiency.
+
+For necessity rotate a fixed missing arc on the subsequence
+to the direction of $1$ in the complex plane. Azimuth rotations
+preserve both nulls and the circle reference. After reducing
+the length of the missing arc if needed, every observed
+direction lies on the closed unit arc with azimuth in
+$[g/4,2\pi-g/4]$. Choose a compact circular sector $K$
+with radial interval $[1/2,3/2]$ and angular interval
+$[g/8,2\pi-g/8]$. The observed unit arc has a fixed
+positive distance from the boundary of $K$. The complement
+of $K$ is connected and $0$ lies outside $K$.
+Polynomial Runge approximation applied to $z^{-3}$ on $K$
+gives a polynomial $P(z)=1-z^3Q(z)$ satisfying
+$|P|\le1/2$ throughout $K$. In particular
+$P(0)=1$ and its first two nonconstant Taylor coefficients
+vanish. The same polynomial works for every phase set
+after the chosen rotation.
+
+In the ancillary order $Z=-1,+1$, put
+$A=(1-q)/2$, $t=s/(1-q)$, $d=(1-\ell^2)/4$ and
+$\Delta=d/A^2$. The ancillary alternative at zero phase
+has the triangular factorization
+
+$$
+Q_{0,\mathrm{anc}}=A S^*S,\qquad
+S=\begin{pmatrix}1&t\\0&\sqrt\Delta\end{pmatrix},
+\qquad G_{\rm circ}=A\operatorname{diag}(1,\Delta).
+$$
+
+Let $e_r$ be the normalized excitation vector on a spin
+summand of degree $n$. Encode $w=\sum_r w_r e_r$ by
+$F_w(z)=\sum_r w_r\sqrt{\binom n r}\,z^r=U_w(\sqrt n z)$.
+The action of $S^{\otimes n}$ on the symmetric power
+replaces the polynomial argument by $t+\sqrt\Delta z$.
+Thus, writing $T=\sqrt n\,t$, the norm and the expectation
+of the phase alternative obey
+
+$$
+\begin{aligned}
+\|w\|^2&=\sum_j R_n(j)j!|[z^j]U_w|^2,\\
+\frac{\langle w,Q_\phi^{\otimes n}w\rangle}{A^n}
+ &=\sum_j R_n(j)j!
+      |[z^j]U_w(T e^{i\phi}+\sqrt\Delta z)|^2,\qquad
+R_n(j)=\prod_{i=0}^{j-1}(1-i/n)^{-1}.
+\end{aligned}
+$$
+
+One may choose the sign of $\phi$ by the coherent
+coordinate convention. Reflection of the circular sector
+covers the opposite convention. The identity follows
+also by expanding $S^{\otimes n}e_r$ in the normalized
+excitation basis. For degree $J<n/2$, the factors
+$R_n(j)$ lie between one and $e^{C J^2/n}$ for $j\le J$
+by the logarithm of the product. The sum with factors
+$R_n(j)$ removed is exactly the squared Gaussian norm
+$\int_{\mathbb C}|U(z)|^2 e^{-|z|^2}d^2z/\pi$.
+
+Choose a fixed sufficiently small $\eta>0$ and set
+$L=\lfloor\eta T^2\rfloor$, $p_T(z)=P(z/T)^L$.
+There is a constant $B$ with
+$\log^+|P(w)|\le B|w|^2$ for all $w$, from the cubic
+contact at zero and polynomial growth at infinity.
+Hence $z^r(p_T(z)-1)$ tends to zero in Gaussian norm
+for every fixed $r$. Indeed it tends to zero pointwise
+and its square times the Gaussian is bounded by a
+fixed polynomial times $e^{-|z|^2/2}$ as soon as
+$2\eta B\le1/2$.
+
+Choose $\rho>0$ so that
+$e^{i\phi}+\sqrt\Delta z/T\in K$ for every observed
+phase and $|z|\le\rho T$. This choice is uniform
+because $\Delta$ is bounded above by
+$D=(1+\ell)/(1-\ell)$ and the observed arc lies in
+the interior of $K$. Inside that disk the squared
+modulus of the polynomial factor is at most $2^{-2L}$.
+Outside the disk,
+
+$$
+\log^+|P(e^{i\phi}+\sqrt\Delta z/T)|
+ \le B(\rho^{-1}+\sqrt D)^2|z/T|^2 .
+$$
+
+Decreasing $\eta$ again leaves at least half the
+Gaussian exponent in the outer region. Reserve a
+quarter of it for integrating the fixed factor
+$|T e^{i\phi}+\sqrt\Delta z|^{2r}$. The resulting
+Gaussian squared norm of
+$(T e^{i\phi}+\sqrt\Delta z)^r p_T(T e^{i\phi}+\sqrt\Delta z)$
+is bounded by a fixed polynomial in $T$ times
+$e^{-cT^2}$, with $c=\min(2\eta\log 2,\rho^2/4)>0$.
+All choices are uniform over the observed arc.
+
+Keep spins $n\ge\alpha N$, with $0<\alpha<m$, and
+excitations $0\le r\le K_0$ for a fixed integer $K_0$.
+Let $\Pi$ be this projection. On each retained spin send
+$e_r$ to the vector with coherent polynomial
+$\sqrt{\binom n r}z^r p_{\sqrt n t}(\sqrt n z)$.
+Use zero on the complement and identity on multiplicities.
+The degree is $O(n t^2)$ and the finite-spin comparison
+therefore costs $e^{O(N t^4)}=e^{O(1)}$.
+The Gaussian convergence above implies that the resulting
+map converges to $\Pi$ in operator norm, uniformly
+on the retained spins. Dividing by one plus its distance
+from $\Pi$ gives a contraction $W$ with
+$\|W-\Pi\|=o(1)$.
+
+The actual spin blocks of the alternative and the circle
+reference have the same determinant factor $d^{(N-n)/2}$.
+This is the determinant factor in the tensor power
+decomposition into symmetric powers. The squared
+Gaussian norm bound bounds every retained diagonal
+of $W^*Q_\phi^{\otimes N}W$ by the reference diagonal
+times $\exp(-c\alpha Nt^2+O_{K_0}(\log N))$.
+Here $\Delta$ stays uniformly positive, so the
+fixed factors $\Delta^r$ only change the constant.
+Cauchy–Schwarz bounds a positive matrix by its diagonal
+times dimension $K_0+1$. This gives the same operator
+estimate on the retained subspace, with that factor
+included in the error term.
+
+The null mass outside $\Pi$ is at most
+$\delta_{K_0}+e^{-(m-\alpha)^2N/2}$, where
+$\delta_{K_0}=\exp[-2(K_0+1)\operatorname{atanh}m]$
+for $m<1$ and is zero for $m=1$. The conditional
+excitation law is geometric and the small-spin
+bound follows by measuring the sum of the $Z$ signs,
+as in §§785 and 794. Conjugate the reference test
+by $W$ and its adjoint, tensoring with the unchanged
+core operations. The two null constraints remain
+satisfied if the reference rejection level is decreased
+by $\delta_{K_0}+o(1)$. In fact $\Pi$ commutes with
+both nulls and replacing $\Pi$ by $W$ changes each
+acceptance by at most $2\|W-\Pi\|$.
+The bound on the alternative costs and the uniform
+reference law of §§792–794 now give
+
+$$
+\liminf\frac{E_{S_N,N}(\epsilon)-E_{\mathrm{circ},N}(\epsilon)}
+                  {\sqrt N}
+ \ \ge\ \frac{c\alpha\ell^2\kappa^2}{(1-\ell)^2}
+    +\sqrt {V_0}\,[\Phi^{-1}(\epsilon-\delta_{K_0})
+                         -\Phi^{-1}(\epsilon)]
+$$
+
+along the chosen subsequence. Here $V_0$ is the limiting
+reference variance. First increase the fixed $K_0$,
+then let $\alpha$ increase to $m$. This gives a uniform
+strictly positive lower bound. The common recovery of
+§780 preserves the actual phase alternatives and adds
+an acceptance shift of at most $1/N$, which vanishes
+in the same reference comparison. $\square$
+
+**Corollary 796.2 (An explicit fixed-grid coefficient).**
+For a fixed equally spaced grid of $k\ge3$ phases, the
+normalized liminf in Theorem 796.1 is at least
+$m\ell^2\kappa^2\log 2/[64 k^2(1-\ell^2)]$.
+
+**Proof.** In the same construction use $P(z)=1-z^k$,
+$\rho=1/(4k\sqrt D)$ and $\eta=1/(128 k^2D)$.
+On each translated disk,
+$|1-(1+\sqrt\Delta z/T)^k|\le e^{1/4}/4<1/2$.
+For $|z/T|\ge\rho$, writing $v=|z/T|$ gives
+$\log^+|1-(1+\sqrt\Delta z/T)^k|
+\le\log 2+k\log(1+\sqrt D v)\le20 k^2D v^2$.
+Also $\log(1+|z|^k)\le k|z|^2$ for all $z$.
+These constants give the preceding two Gaussian estimates
+with $c=2\eta\log 2<\rho^2/4$. Substitute this $c$ and
+$D=(1+\ell)/(1-\ell)$ in the lower bound. $\square$
+
+The finite tensor factorization and explicit grid filter
+were developed in an independent Codex CLI proof. The
+missing-arc criterion uses polynomial approximation on
+a sector together with the same physical collective test.
+[Runge's theorem](https://mathworld.wolfram.com/RungesTheorem.html)
+
+## 追加锚（本行以下为增补区）
