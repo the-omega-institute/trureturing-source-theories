@@ -1,0 +1,74 @@
+**Theorem 797.1 (Angular bound at simultaneous collapse).** For every fixed $\epsilon>0$, as $p,q\to0$ in the sector $s\ge\epsilon$, uniformly in joint dimension, source rank and supported roots,
+$$
+
+\frac{e^2}{\Delta}\le 7+\sqrt{1+8s^2}+o_\epsilon(1).
+
+$$
+In particular if $\epsilon\le s\le1-\epsilon$, the simultaneous-collapse coefficient is strictly below ten. The bound includes complex environment blocks with no fixed spectrum or rank assumptions.
+
+*Proof.* Use the supported logistic Fourier estimate and opposite blocks of Continuation IX §728. Remove the common phase of each cell. For a cell write $M=C+xA+yB$ for its Fourier mean, where $x=k(\log(p_0/p)),y=k(\log(q_0/q))$. Its centered endpoint is $(1-x)A+(1-y)B$. The energy splits exactly into the squared norm of all means, denoted $\|M_{\rm all}\|_2^2$, plus the centered energies $E_+,E_-$ of the opposite pairs $(00,11)$, $(10,01)$. Their sum is at most $\Delta$. In these pairs select the $p_0$ column. Set $Z=X_{01}$, $W=Y_{01}$, $a=\|Z\|_2$, and $b=s\sqrt{p_0/q}\,\|W\|_2$.
+
+The plus pair has $A$-norm $sa$ at each cell. Its $B$-norms are $b,r b$ with $r=\sqrt{pq/(p_0q_0)}\to0$. For this pair the mutual kernel is $z_+=k(\log(p_0/p)+\log(q_0/q))\to0$. Its centered energy satisfies
+$$
+
+E_+\ge (1-x^2-y^2-|z_+-xy|)\bigl(2s^2a^2+(1+r^2)b^2\bigr).
+
+$$
+Indeed each square term is multiplied by $1-x^2$ or $1-y^2$, and the mixed term is bounded in absolute value by $|z_+-xy|$ times the sum of these unweighted square terms by $2uv\le u^2+v^2$. Since $s\ge\epsilon$, this proves $a,b=O_\epsilon(\sqrt{\Delta})$, uniformly over all roots. Using the same estimate on the mixed term in both directions, and $r,x,y,z_+\to0$, gives
+$$
+
+E_+=2s^2 a^2+b^2+o_\epsilon(\Delta).
+
+$$
+
+For the minus pair the $A$-norm at each cell is $ca$. Its two $B$-norms are $c\sqrt{p_0/q_0}\|W\|_2$ and $c\sqrt{p/q}\|W\|_2$. After substitution for $b$, both are $O_\epsilon((\sqrt p+\sqrt q)\sqrt{\Delta})$. The mutual kernel $k(\log(p_0/p)-\log(q_0/q))$ is bounded by one, including at coalescence. Thus both its quadratic and mixed $B$ terms are $o_\epsilon(\Delta)$. The centered energy is $E_-=2c^2a^2+o_\epsilon(\Delta)$, so
+$$
+
+E_++E_-=2a^2+b^2+o_\epsilon(\Delta).
+
+$$
+
+Let $N$ be the pair of centered endpoint blocks in the selected column. The two central $A$-norms are at most $sa,ca$. In the plus selected block the $B$-norm is at most $b$, and the minus $B$-norm is $o_\epsilon(\sqrt\Delta)$. The triangle inequality within each gives
+$$
+
+\|N\|_2^2\le (sa+b)^2+c^2a^2+o_\epsilon(\Delta)
+             \le \lambda_s(2a^2+b^2)+o_\epsilon(\Delta),
+\qquad \lambda_s=\frac{3+\sqrt{1+8s^2}}4.
+
+$$
+This is the larger eigenvalue of the real symmetric matrix with diagonal $1/2,1$ and off-diagonal $s/\sqrt2$ acting on $(\sqrt2a,b)$. No relative phase or alignment hypothesis is required in the norm bound.
+
+At $t=0$, the selected column discrepancy is the sum of $N$ and the selected means. Its squared norm is bounded by $(1+\lambda_s)\bigl(\|M_{\rm all}\|_2^2+2a^2+b^2\bigr)+o_\epsilon(\Delta)$, by Cauchy–Schwarz and the fact that the selected means have squared norm at most $\|M_{\rm all}\|_2^2$. The total energy bound therefore gives $\|D_0\|_2^2\le(1+\lambda_s)\Delta+o_\epsilon(\Delta)$. For $D_1$ use the full endpoint estimate $\|D_1\|_2^2\le (2+1/\sqrt2)\Delta$. The weighted trace estimate in Continuation IX §735 yields $e^2/\Delta\le4(1+\lambda_s)+o_\epsilon(1)$. For an explicit check of the uniform remainder, put
+
+$$
+\alpha=x^2+y^2+|z_+-xy|,\qquad d=1-\alpha,\qquad
+h=p/p_0+q/q_0.
+$$
+
+For sufficiently small $p,q$ one has $d\ge1/2$ and the plus-pair lower bound gives $2s^2a^2+(1+r^2)b^2\le\Delta/d$. Hence the estimates above can be taken as
+
+$$
+\begin{aligned}
+|E_++E_--(2a^2+b^2)|&\le\mu\Delta,\\
+\|N\|_2^2&\le\lambda_s(2a^2+b^2)+\nu\Delta,\\
+\mu&=\frac{\alpha+r^2}{d}
+       +\frac{x^2+h+2\sqrt h}{\epsilon^2d},&
+\nu&=\frac{\sqrt{2h}+h}{\epsilon^2d}.
+\end{aligned}
+$$
+
+Here $|z_--xy|\le1$ is enough for the minus pair, including $z_-=1$. The two small minus-pair weights after substitution are exactly $(c/s)\sqrt{q/q_0}\,b$ and $(c/s)\sqrt{p/p_0}\,b$. Thus neither $\mu$ nor $\nu$ requires a bound on $p/q$, and both tend to zero uniformly on $s\ge\epsilon$. More explicitly, the preceding Cauchy–Schwarz and column-weight steps give
+
+$$
+\frac{\|D_0\|_2^2}{\Delta}
+ \le(1+\lambda_s)(1+\mu+\nu/\lambda_s),\qquad
+\frac{e^2}{\Delta}
+ \le4\left[\sqrt{(1+\lambda_s)(1+\mu+\nu/\lambda_s)}
+                  +\sqrt{pK_0}\right]^2,
+\quad K_0=2+1/\sqrt2.
+$$
+
+Since $1\le\lambda_s\le3/2$, these are uniform bounds after division by the true $\Delta$, irrespective of its rate of decay, every matrix and all dimensions. $\square$
+
+The result uses the true supported entropy integral from Continuation I §90 and the physical selected columns of Continuation IX §735. The angular argument is a repo-derived continuation of those coordinates; an independent Codex audit checked the signed rows, arbitrary relative collapse rates, the entropy-normalized remainders and the two-by-two eigenvalue identity. It restricts the simultaneous-collapse branch of Open Problem 8.1. [Yang, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2)
+
