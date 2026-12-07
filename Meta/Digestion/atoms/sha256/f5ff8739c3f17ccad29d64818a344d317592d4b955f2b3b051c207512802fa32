@@ -33,8 +33,11 @@ third moment is at most $max(q_3,1/2)$.
 The rescaled entropy term is at least
 $Q-1/(4m)$, where $Q=(q_1+q_2)/4+q_3$,
 by the upper entropy bound $S\le3\log 2$.
-Using $Q-max(q_3,1/2)\ge7/64$, the rescaled coefficient
-is strictly below $1/25+1/16-7/64=-11/1600<-1/200$.
+The exact counts in §425 give $q_1=q_3+11/48$ and
+$q_2=13/24$, so $Q=5q_3/4+37/192$. When $q_3\le1/2$
+one has $Q-1/2\ge 7/64$ by $q_3>1/3$. When $q_3\ge1/2$
+one has $Q-q_3\ge 61/192$. The rescaled coefficient
+is therefore strictly below $1/25+1/16-7/64=-11/1600<-1/200$.
 The phase Rayleigh representation gives the matrix
 claim. Thus the actual all-exponent positivity of
 Theorem 428.1 coexists on this range with failure of
