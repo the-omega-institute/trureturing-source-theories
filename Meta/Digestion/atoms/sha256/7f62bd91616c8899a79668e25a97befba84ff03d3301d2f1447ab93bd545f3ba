@@ -1,0 +1,91 @@
+**Theorem 434.1 (The first loss occurs at the third moment).**
+For $1\le m\le6/5$, every $K_n$ with $n\ne3$ is positive
+definite on the full strip. For each allowed spectrum and
+rotation $(a,t)$ there is a unique threshold $\tau(a,t)$
+in this band. The matrix $K_3$ is positive definite for
+$m<\tau(a,t)$, singular positive semidefinite at the
+threshold, and indefinite for $m>\tau(a,t)$. The threshold
+decreases strictly with $a$ and increases strictly with $t$.
+Its extreme values satisfy
+
+$$
+1.15191387<\tau(101/100,0)<1.15191388,\qquad
+1.17808242<\tau(99/100,1/20)<1.17808243.
+$$
+
+In particular all moment tests hold strictly on the whole
+strip for $1\le m\le1.15191387$. At $m=1.15191388$ take
+$a=101/100,t=0$ and the real occupation frame. With
+$q=471319/10^6$, the vector
+$v=((1-q^2)/(1+q^2),-2q/(1+q^2))$ has rescaled
+third moment below $-10^{-9}$.
+
+**Proof.** Use the rescaled table in §429 with its literal
+signed off-diagonal $o$. Write its two diagonal entries
+after the exact entropy subtraction as $x,y$ and put
+$F(m,a,t)=xy-o^2$ for index three. This is a smooth function
+of the three parameters on a neighborhood of the closed
+domain in the theorem. The frame uses the quantities
+$z=\cos(4\arctan t)$ and $w=\sin(4\arctan t)$,
+with $z'=-4w/(1+t^2)$ and $w'=4z/(1+t^2)$.
+The exact entropy derivative is $S'(a)=\log((28-a)/a)/48$.
+The first diagonal block mass is
+$d_0=12+2z+w(14-a)/\sqrt3$. These identities allow
+direct interval evaluation of $F$ and its derivatives.
+
+The whole tail $n\ge5$ has an analytic bound. The physical
+$J_3$ edge retained in §430 has overlap at least $1/2$.
+Since $\log2<25/36$ and $\log(28-a)>329/100$, here
+$\beta<10$ and the gap ratio exceeds $1329/1000$.
+Its rescaled contribution is greater than
+$(4096/4097)(5/96)(1329/1000)^{10}$, with the same lower
+bound for every later index. Also
+$d_0=14C^2+10S^2+2CS(14-a)/\sqrt3<16$ from
+$S\le40/401<1/10$ and $\sqrt3>5/3$. In each phase
+the entropy cost is less than
+$(167/192)(4096/4095)$, by $q_3\le(d_0+10)/48$ and
+$S(a)>\zeta$. The edge lower bound exceeds that cost
+by more than $1/50$ by rational comparison.
+
+Use outward interval arithmetic as in §429 for the
+remaining checks. At each accepted box for $n=1,2,4$,
+bound the two diagonal entries and determinant strictly
+above zero. The closed bisection cover of
+$[1,6/5]\times[99/100,101/100]\times[0,1/20]$
+uses 40 boxes. For index three, separately check
+$F(1,a,t)>0$ and $F(6/5,a,t)<0$ using eight closed boxes
+on the two faces.
+
+In the full-domain derivative check evaluate the table
+with value intervals and three partial-derivative
+intervals, using the product, quotient and chain rules.
+The leaves require the two diagonals, $-F_m$ and $F_t$
+strictly positive. They also require $-F_a$ strictly
+positive whenever the value interval for $F$ contains
+zero. Start with the full box and bisect a failing box
+along a longest normalized side, normalizing the
+three widths by $1/5$, $2$ and $1/20$, respectively.
+The complete cover has 10,556 accepted boxes and maximum
+depth 18. Each condition has a strictly positive
+rational lower margin. Evaluating the same table
+at the four rational endpoints displayed in the
+theorem gives the signs $+,-,+,-$, respectively.
+The final stated witness follows by evaluating
+$c^2x+s^2y-2cso$, where $c=(1-q^2)/(1+q^2)$ and
+$s=2q/(1+q^2)$, at the earliest upper endpoint.
+
+Since $F_m<0$ and the endpoint signs are strict,
+each fixed $(a,t)$ has a unique root. The positive
+diagonals imply the stated matrix signs. The implicit
+function theorem gives $\tau_a=-F_a/F_m<0$ and
+$\tau_t=-F_t/F_m>0$, using the certified derivatives
+at the roots. This places both extrema at the specified
+corners and proves the whole-strip claims. $\square$
+
+The moment indices in this theorem are those of the actual
+signed deficit. The all-exponent positivity of the deficit
+on the same states follows from §429. The finite certificates
+use rational intervals and include all complex phases through
+the exact two-dimensional Rayleigh representation.
+[Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
+
