@@ -1,0 +1,24 @@
+**Theorem 412.1 (Full phase family).** At $p=3$ and root odds
+$(2,2,16)$, let $P_A$ project onto
+$(1,e^{i\eta},e^{i\chi})/\sqrt3$ on $(0,5,3)$, and
+$P_B$ project onto $(c,e^{i\phi}s)$ on $(2,7)$.
+Then the faithful three-mode density
+$$
+\rho=(I_8+7(P_A+P_B))/22
+$$
+satisfies $\Delta(\rho)>59/100$ for all phases and
+$c,s\ge0$, $c^2+s^2=1$.
+
+**Proof.** The projections are orthogonal and the spectrum is
+$8/22$ twice and $1/22$ six times. The unnormalized cubic root is
+$F=I+P_A+P_B$ with $F^2=I+3(P_A+P_B)$. The rates are
+$\gamma_1=\gamma_2=1/4$, $\gamma_3=9/(4\cdot4097)$ and
+$\alpha=255/(1456\log2)$. In (411.1),
+$\gamma_2z=(3/44)e^{i\eta}$. Multiplying the endpoint powers
+against the three signed jumps gives the following endpoint energies
+and empty occupations.
+
+| Endpoint | $(E_1,E_2,E_3)$ | $(q_1,q_2,q_3)$ |
+| --- | --- | --- |
+| $Q_+$ | $(81/88,15/44,234063/180268)$ | $(47/66,13/33,20/33)$ |
+| $Q_-$ | $(15/44,15/44,19719/32776)$ | $(13/33,13/33,19/66)$ |

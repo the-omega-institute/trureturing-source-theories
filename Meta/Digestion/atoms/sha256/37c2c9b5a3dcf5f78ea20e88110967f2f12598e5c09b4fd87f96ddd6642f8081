@@ -1,0 +1,42 @@
+**Theorem 411.1 (Physical two-block reduction).** For every such
+complex state, including degenerate or singular blocks, the exact deficit is
+$$
+\Delta(\rho_\phi)=c^2d_++s^2d_-+
+                  2\gamma_2cs\operatorname{Re}(e^{-i\phi}z).
+\tag{411.1}
+$$
+The minimum over $c,s,\phi$ is the minimum eigenvalue of
+$$
+H=\begin{pmatrix}d_+&\gamma_2\bar z\\ \gamma_2 z&d_-\end{pmatrix}.
+$$
+All these mixtures have nonnegative deficit exactly when
+$d_+d_-\ge\gamma_2^2|z|^2$.
+If $d_+>0$ and $z\ne0$, then
+$s\le\min(1/2,d_+/(4\gamma_2|z|))$ yields
+$\Delta(\rho_\phi)\ge d_+/4$ for every phase. For $z=0$ all
+mixtures have nonnegative deficit.
+
+**Proof.** Each block is an independent set of occupations. The
+only ordered interface with two edges of the same mode is
+$2\to0$ and $7\to5$ under $J_2$, with respective signs $+1,-1$.
+The power diagonals of $B_\phi$ agree with those of the endpoint
+permutations in expectation with weights $c^2,s^2$ for every
+positive power. Every rank-one interface is reproduced by this
+average. At the double interface the additional term in
+$M_{a,b}$ is
+$-2\operatorname{Re}((A^a)_{5,0}(B_\phi^b)_{2,7})$.
+Since $(B_\phi^b)_{2,7}=(h^b-l^b)cs e^{-i\phi}$, the two mixed
+traces contribute the last term of (411.1).
+The affine energy terms and the Gibbs field depend linearly on
+the diagonal. Spectral entropy is the same for all three states.
+This proves (411.1) with the original signed energy.
+
+Each endpoint has just the one coherent block $A$ and is covered
+by continuation IV Theorem 249.1, so $d_\pm\ge0$. The vectors
+$(c,e^{i\phi}s)$ exhaust the unit vectors up to a common phase.
+The Rayleigh quotient gives the minimum and the principal-minor
+criterion. In the stated weak-coupling range
+$c^2d_+\ge3d_+/4$ and $2\gamma_2cs|z|\le d_+/2$.
+All positive powers extend continuously to the singular endpoints.
+$\square$
+
