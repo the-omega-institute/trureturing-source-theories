@@ -3072,3 +3072,105 @@ The three likelihood-ratio classes are also a sharp
 lower bound for a lossless measurement on this pair.
 
 ## 追加锚（本行以下为增补区）
+
+## 433. The cost of binary outcomes under classical feedback
+
+Keep the physical states $\rho_+,\rho_-$ from Theorem 432.1.
+At each site allow an arbitrary single-copy binary POVM
+depending on all preceding classical outcomes and a private
+random seed. The class has a fixed number of copies and
+retains classical memory between sites. Put
+
+$$
+b_*=\min_{0\le s\le1}\left[
+ (1/6)^s(1/48)^{1-s}+(5/6)^s(47/48)^{1-s}
+\right],\qquad c_*=\frac{13}{16}+\frac{\sqrt2}{12}.
+$$
+
+**Theorem 433.1 (Exact error exponent of binary feedback).**
+The optimal equal-prior error exponent in this class is
+$-\log b_*<-\log c_*$. Repeating the effect projecting
+onto $v_+$ attains $-\log b_*$. For every such protocol
+and every $N$, its error is at least
+$b_*^N e^{-2(\log 8)\sqrt N}/4$.
+
+**Proof.** The common eigenbasis of the pair makes any
+single-copy binary POVM a stochastic map of the sufficient
+three-outcome experiment. The diagonal effect probabilities
+on the first two eigenspaces give its first two entries.
+For the third entry, average the effect against the
+normalized common outside block. This works separately
+at every history and for every value of the seed.
+
+For each fixed $s$, the Chernoff coefficient
+$\sum_y p_y^s q_y^{1-s}$ is concave in the stochastic map
+by concavity of the weighted geometric mean. A binary
+stochastic map of three points is a convex combination
+of the deterministic maps. Besides constant or
+uninformative maps, they split the first or the second
+outcome from the other two, with possible output relabeling.
+The minima over $s$ of those two nontrivial coefficients
+coincide by exchanging the hypotheses. Both are $b_*$.
+Thus every binary map has coefficient at least $b_*$
+at every $s$.
+
+The minimum defining $b_*$ is attained at an interior
+$s$, since the two Bernoulli laws are distinct and
+Hölder gives a coefficient strictly below one in the
+interior. At that minimizer, merging the two inputs
+with distinct likelihood ratios strictly increases their
+coefficient by strict Hölder. The full ternary coefficient
+at that $s$ is at least its minimum $c_*$. This minimum
+occurs at $1/2$ by symmetry and convexity of the coefficient
+as a function of $s$. Hence $b_*>c_*$.
+
+Fix the seed. At each history $h$ write $p_h,q_h$ for
+the two local laws, and choose $s_h$ minimizing their
+coefficient $c_h$. Their supports coincide. When they
+are distinct, the minimizer is interior by the same
+strict Hölder argument and the first derivative vanishes.
+When they agree choose $s_h=1/2$. Define a law on the
+whole observation tree using the conditional probabilities
+
+$$
+r_h(y)=p_h(y)^{s_h}q_h(y)^{1-s_h}/c_h
+$$
+
+on this common support. Under this law the conditional
+mean of $\ell_h(y)=\log(p_h(y)/q_h(y))$ is zero, by the
+first derivative condition or equality of the laws.
+Each $\ell_h$ has absolute value at most $\log 8$ since
+each output ratio is a weighted average of the three
+input likelihood ratios.
+
+Along the tilted random path the sums
+$\sum_h (1-s_h)\ell_h$ and $\sum_h s_h\ell_h$ are both
+martingales with variance at most $N(\log 8)^2$.
+On a set of tilted probability at least $1/2$, both
+are bounded in absolute value by $2(\log 8)\sqrt N$,
+by Chebyshev and the union bound. On that set the
+ratios of the two original path laws to the tilted
+path law are respectively
+
+$$
+\left(\prod_h c_h\right)\exp\left(\sum_h (1-s_h)\ell_h\right),
+\qquad
+\left(\prod_h c_h\right)\exp\left(-\sum_h s_h\ell_h\right).
+$$
+
+Their minimum is at least $b_*^N e^{-2(\log 8)\sqrt N}$.
+Half the integral of the minimum is the optimal
+conditional equal-prior error, giving the claimed
+lower bound. Averaging over the independent seed
+preserves the bound. For the repeated $v_+$ effect,
+the product Chernoff upper bound is $b_*^N/2$ and
+the lower bound just proved applies. $\square$
+
+The fixed-horizon binary feedback implication agrees
+with the controlled-sensing result of Nitinawarat, Atia
+and Veeravalli. The reduction here uses the actual
+signed-moment pair and covers the entire family of
+binary POVMs with the explicit finite-copy lower bound.
+[Controlled Sensing for Multihypothesis Testing, v6](https://arxiv.org/abs/1205.0858v6)
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,14 @@
+## 433. The cost of binary outcomes under classical feedback
+
+Keep the physical states $\rho_+,\rho_-$ from Theorem 432.1.
+At each site allow an arbitrary single-copy binary POVM
+depending on all preceding classical outcomes and a private
+random seed. The class has a fixed number of copies and
+retains classical memory between sites. Put
+
+$$
+b_*=\min_{0\le s\le1}\left[
+ (1/6)^s(1/48)^{1-s}+(5/6)^s(47/48)^{1-s}
+\right],\qquad c_*=\frac{13}{16}+\frac{\sqrt2}{12}.
+$$
+
