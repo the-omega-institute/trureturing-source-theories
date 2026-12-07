@@ -1,0 +1,24 @@
+**Corollary 786.2 (Fixed-angle rate and physical recovery).**
+At fixed faithful $q,s>0$, the normalized deletion gap
+$(E_{\mathrm{del},N}-E_{\mathrm{joint},N})/N$ converges to
+$m h(q,s)$. Both this limit and (786.1) apply to the full and
+recovered ordinary Petz experiments with the erased label of
+§780.
+
+**Proof.** At a fixed angle take $L=N^{5/8}$ and
+$K=\lfloor\sqrt{\log N}\rfloor$. Then $\delta\to0$
+and $|c|L=o(N)$, so (785.1) fixes the joint per-copy rate
+at the geometric relative entropy by the finite-null binary
+comparison. The deleted entropy differs by $m h(q,s)$.
+For the physical experiment use the common ordinary Petz reverse
+of §780. It returns both alternatives exactly and changes
+each $N$-copy null acceptance by at most $1/N$. The
+pointwise error sandwich transfers both expansions because
+their binary estimates hold on compact error intervals.
+$\square$
+
+These statements concern the fixed-spectrum polarized model.
+The finite estimate gives a collective test by contracting a
+test for the geometric reference. Its proof uses total spin
+and exact matrix inequalities.
+

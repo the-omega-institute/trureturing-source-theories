@@ -1,0 +1,11 @@
+## 785. A collective test for the geometric alternative
+
+Use the two faithful nulls and two faithful alternatives of §783.
+Allow $q$ and $s$ to vary with the number of copies. Put
+$a=\operatorname{atanh}m$, $b=\operatorname{atanh}q$ and
+$c=\operatorname{arsinh}(s/\sqrt{1-q^2-s^2})$. Let
+$\beta_{G,N}(\epsilon)$ be the two-null testing optimum at
+rejection level $\epsilon$ against the subnormalized reference
+$(Q_0\otimes G)^{\otimes N}$. Write $\beta_{\mathrm{joint},N}$
+for the optimum against the two original alternatives.
+

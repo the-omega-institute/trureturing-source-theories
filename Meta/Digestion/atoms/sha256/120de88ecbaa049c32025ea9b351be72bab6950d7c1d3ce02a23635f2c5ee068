@@ -1,0 +1,9 @@
+## 786. The exact polarized deletion coefficient
+
+Take the fixed positive polarization $m$ and fixed alternative
+spectrum $(1\pm\ell_0)/2$ of §784. Define $J(\ell_0)$ to be
+$[\ell_0/(1-\ell_0^2)-\operatorname{atanh}\ell_0]/2$.
+Write $E_{\mathrm{del},N}$ and $E_{\mathrm{joint},N}$ for the
+negative logs of the deletion and joint optima at fixed
+$\epsilon\in(0,1)$.
+
