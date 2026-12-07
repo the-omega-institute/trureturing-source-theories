@@ -1,0 +1,11 @@
+**Corollary 801.5 (Nontrivial binary risk in the original critical window).** For (801.15), suppose $t\downarrow0$ and $N_t\Delta_t\to\ell\in(0,\infty)$. The native optimal equal-prior Bayes error tends to
+
+$$
+\Phi(-\sqrt{\ell/2})<\frac12.
+\tag{801.19}
+$$
+
+For every prescribed $\zeta>0$, (801.12) supplies a finite per-copy output dimension, eventually uniform over the label laws with the same $c_0$, whose compressed optimal risk has lower limit at least (801.19) and upper limit at most (801.19) plus $\zeta$.
+
+Proof. Measuring the orthogonal labels and, conversely, preparing the known $s_z$ at each label give exact binary equivalence to the classical laws $w_z$ and $w_z(1+tz)$. Equation (801.17) gives $N_t\delta_t\to\ell$ and $N_tv t^2\to2\ell$. Their one-copy log likelihood has reference/source means $\mp vt^2/2+O(vt^3)$ and variances $vt^2(1+O(t))$, with absolute centered increments $O(t)$. The triangular-array Lindeberg theorem gives sum limits $\mathcal N(-\ell,2\ell)$ and $\mathcal N(\ell,2\ell)$. The exact threshold-zero likelihood test yields (801.19), including moving finite label laws. Forward data processing cannot improve the native risk, while the common reverse with half-trace error at most $\zeta$ increases the risk of that test by at most $\zeta$. This proves the risk bounds. In this class $N_tD(P_t\Vert Q_t)\to0$, so the retained-only binary risk tends to $1/2$; the preserved native experiment is not already trivial on the retained system. $\square$
+

@@ -3425,3 +3425,297 @@ The supplied exact replay was rerun byte-for-byte locally under Python 3.12.13 a
 This section is a repo-derived continuation of Continuation IX §§727–741 and Continuation I §90 at Theory revision `051ff8ce4579af5313adf0fc16964137af96b980`. The column/coherence derivation and fixture were supplied separately from §§798–799 and independently audited here. The positive-root budget, complex pairing, uniform centering estimate and full endpoint bound are reused antecedents. Continuation I §98 instead requires angle control at the loss scale and loss tending to zero. No optimality of eight or nine, global literature priority, new universal coefficient below ten, or new Lean theorem is asserted. The Lean baseline `401a22d3f86164522ccece0f05f96416b1618c28` was read only.
 
 ## 追加锚（本行以下为增补区）
+
+## 801. Upper-likelihood joint-root compression with varying conditional references
+
+This section extends the fixed-conditional-reference root criterion of Continuation IX §§750–751 to varying conditional references. The comparison is at Theory revision `051ff8ce4579af5313adf0fc16964137af96b980`; the accompanying native reference pin is `401a22d3f86164522ccece0f05f96416b1618c28`. The statements below are ordinary finite-dimensional mathematics. They do not assert a new global ordinary-Petz score constant, existence of a score above six, literature priority, or formal acceptance. The distinction between the binary obstruction in Continuation II §188.1 and the conditional three-state obstruction in §188.2 remains in force.
+
+Use natural logarithms, full trace norm, half-trace distance $d(u,v)=\|u-v\|_1/2$, and root fidelity $F(u,v)=\|\sqrt u\sqrt v\|_1$. An encoder acts separately and identically on each copy. Reverse deficiency takes the infimum over one common CPTP channel for every hypothesis and permits collective channels acting on the retained and compressed systems. A product reverse therefore gives an upper bound on that deficiency. No assertion of environmental-only reverse authority is made.
+
+Let $R,K$ have dimensions at most two and $k$, respectively, set $H=R\otimes K$, and let $A$ be a finite orthogonal label space. Suppose the actual lifted physical states satisfy
+
+$$
+\sigma=\bigoplus_j w_js_j,\qquad w_j>0,\quad \sum_jw_j=1,
+\qquad \operatorname{Tr}s_j=1,\qquad
+0\le\rho\le M\sigma,\quad \operatorname{Tr}\rho=1,
+\quad 1\le M<\infty.
+\tag{801.1}
+$$
+
+The matrices $s_j$ act on $H$. They may be noncommuting, have different supports, and have arbitrarily small positive eigenvalues. The source may be singular and have coherent off-diagonal label blocks. This is a hypothesis on the actual Stinespring lift, as in §742, rather than permission to substitute a reference. Write
+
+$$
+P=\operatorname{Tr}_{KA}\rho,\quad Q=\operatorname{Tr}_{KA}\sigma,
+\quad B=Q^{-1/2}PQ^{-1/2},\quad
+Y=\sqrt\sigma(B\otimes I_{KA})\sqrt\sigma,
+\quad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{801.2}
+$$
+
+All inverse powers are support inverses. On the retained support $0\le B\le MI$. For a partition into nonempty cells $g$, the environmental Kraus operators $I_K\otimes|g(j)\rangle\langle j|$ give a CPTP encoder $C=\operatorname{id}_R\otimes T$ on every input matrix. Put
+
+$$
+X_j=\rho_{jj},\quad R_g=\sum_{j\in g}X_j,\quad
+W_g=\sum_{j\in g}w_j,\quad S_g=\sum_{j\in g}\frac{w_j}{W_g}s_j.
+$$
+
+Its actual outputs and recomputed ordinary return are
+
+$$
+\rho_C=\bigoplus_gR_g,\quad \sigma_C=\bigoplus_gW_gS_g,
+\quad (Y_C)_g=W_g\sqrt{S_g}(B\otimes I_K)\sqrt{S_g}.
+\tag{801.3}
+$$
+
+Both retained marginals stay exactly $P,Q$. On block-diagonal supported outputs the completed ordinary reference Petz reverse has branches
+
+$$
+(\mathcal R_C Z)_j=\frac{w_j}{W_g}\sqrt{s_j}S_g^{-1/2}
+ Z_gS_g^{-1/2}\sqrt{s_j},\qquad j\in g.
+\tag{801.4}
+$$
+
+On all outputs use the CP map in §742.4, with complementary reset $\operatorname{Tr}[(I-\operatorname{supp}\sigma_C)Z]\sigma$. The supported Kraus adjoint products sum to $\operatorname{supp}\sigma_C$, proving CPTP normalization. Since $\operatorname{supp}s_j\subseteq\operatorname{supp}S_g$, support cancellation gives
+
+$$
+\mathcal R_C\sigma_C=\sigma,\qquad
+\mathcal R_CY_C=Y,\qquad 0\le\Delta_C\le\Delta.
+\tag{801.5}
+$$
+
+Here $\Delta_C=D(\rho_C\Vert\sigma_C)-D(P\Vert Q)$. These exact reverse identities are instances of §742.5. In general $C(Y)\ne Y_C$.
+
+**Theorem 801.1 (Upper-likelihood transfer of two root distortions).** Let $L=\sqrt\rho$, $A_j=L_{jj}/\sqrt{w_j}$, $T_j=\sqrt{s_j}$, and let $A_g,T_g$ be their weighted means with weights $w_j/W_g$. Define the ordered-pair root coherence and variances by
+
+$$
+\begin{aligned}
+G_\rho&=\sum_{i\ne j}\|L_{ij}\|_2^2,\\
+V_\rho&=G_\rho+\sum_g\sum_{j\in g}w_j\|A_j-A_g\|_2^2,\\
+V_\sigma&=\sum_g\sum_{j\in g}w_j\|T_j-T_g\|_2^2,\\
+W&=V_\rho+MV_\sigma,\qquad
+ a=(\sqrt{V_\rho}+\sqrt{MV_\sigma})^2\le2W.
+\end{aligned}
+\tag{801.6}
+$$
+
+For every positive integer $N$ the same product reverse satisfies
+
+$$
+\begin{aligned}
+F(\rho,\mathcal R_C\rho_C)&\ge(1-a)_+,\\
+d\bigl(\rho^{\otimes N},(\mathcal R_C\rho_C)^{\otimes N}\bigr)
+&\le\sqrt{1-(1-a)_+^{2N}}
+\le\min\{1,2\sqrt{NW}\},\\
+d\bigl((CY)^{\otimes N},Y_C^{\otimes N}\bigr)
+&\le\min\{1,\sqrt{2MNV_\sigma}\}.
+\end{aligned}
+\tag{801.7}
+$$
+
+The reference and recomputed benchmark are reversed exactly at every $N$. Thus binary forward deficiency is zero, binary reverse deficiency is bounded by the source bound in (801.7), and the actual three-state forward and reverse deficiencies are bounded by the last and second bounds, respectively.
+
+Proof. As a comparison map only, split each output block $Z_g$ into blocks $(w_j/W_g)Z_g$, and call this CPTP map $D_0$. Put $\bar\rho=D_0\rho_C$ and $K=\sqrt{\bar\rho}$. Let $\Pi$ be the Hilbert–Schmidt projection onto block-diagonal matrices with $j$-block $\sqrt{w_j/W_g}Z_g$. As in §750,
+
+$$
+V_\rho=\|(I-\Pi)L\|_2^2=1-\sum_g\|H_g\|_2^2,
+\qquad H_g=\sum_{j\in g}\sqrt{w_j/W_g}L_{jj}.
+$$
+
+Operator Cauchy–Schwarz and $L^2=\rho$ give
+
+$$
+0\le H_g^2\le\sum_{j\in g}L_{jj}^2\le R_g.
+$$
+
+Since $H_g\ge0$, square-root monotonicity gives $H_g\le\sqrt{R_g}$. Consequently
+
+$$
+\operatorname{Tr}LK=\sum_g\operatorname{Tr}H_g\sqrt{R_g}
+\ge1-V_\rho,\qquad \|L-K\|_2^2\le2V_\rho.
+\tag{801.8}
+$$
+
+The identical argument applied to $\sigma$ and $D_0\sigma_C$ gives
+
+$$
+\sum_jw_j\|\sqrt{s_j}-\sqrt{S_g}\|_2^2\le2V_\sigma.
+\tag{801.9}
+$$
+
+An amplitude $U$ of the actual reversed source is block-diagonal, with
+
+$$
+U_j=\sqrt{w_j/W_g}\sqrt{s_j}S_g^{-1/2}\sqrt{R_g},
+\qquad UU^*=\mathcal R_C\rho_C,\quad \|U\|_2=1.
+$$
+
+Indeed $R_g\le MW_gS_g$, so it is supported on $S_g$ and the completion reset vanishes. For $D_j=\sqrt{s_j}-\sqrt{S_g}$, both $D_j$ and $\sqrt{R_g}$ are supported on $S_g$. Hence
+
+$$
+\begin{aligned}
+\|U-K\|_2^2
+&=\sum_j\frac{w_j}{W_g}
+\operatorname{Tr}\bigl[D_j^2S_g^{-1/2}R_gS_g^{-1/2}\bigr]\\
+&\le M\sum_jw_j\|D_j\|_2^2\le2MV_\sigma.
+\end{aligned}
+\tag{801.10}
+$$
+
+This is the upper-likelihood step: it uses $S_g^{-1/2}R_gS_g^{-1/2}\le MW_g\operatorname{supp}S_g$, with no inverse norm estimate or eigenvalue floor. The two positive matrices inside the trace need not commute. The triangle inequality, (801.8), and (801.10) give $\|L-U\|_2\le\sqrt{2V_\rho}+\sqrt{2MV_\sigma}$. For normalized amplitudes, $F\ge\operatorname{Re}\operatorname{Tr}L^*U=1-\|L-U\|_2^2/2$. Tensor multiplicativity and $d\le\sqrt{1-F^2}$ prove the source bound, using $a\le2W$ and Bernoulli's inequality when it is nontrivial.
+
+For the forward benchmark let $\bar Y=D_0Y_C$. Amplitudes of $Y,\bar Y$ have respective $j$-blocks
+
+$$
+\sqrt{w_j}\sqrt{s_j}\sqrt{B\otimes I_K},\qquad
+\sqrt{w_j}\sqrt{S_g}\sqrt{B\otimes I_K}.
+$$
+
+Both amplitudes have squared norm one because $\sigma$ and $D_0\sigma_C$ have retained marginal $Q$. Their squared distance is at most $2MV_\sigma$ by (801.9) and $B\le MI$. Thus $F(Y,\bar Y)\ge(1-MV_\sigma)_+$. Tensorize and apply $C^{\otimes N}$, using $C\bar Y=Y_C$, to obtain the last bound in (801.7). This proves the theorem, including singular supports and coherent sources. $\square$
+
+**Theorem 801.2 (Label-count independent paired-root quantization).** Assume $\Delta>0$. Choose Hermitian baselines $A^0,T^0$ and at most $J\ge1$ centers $c_\ell$ in the real direct sum of two Hermitian matrix spaces on $H$. All may depend on the datum. Put
+
+$$
+Z_j=\frac{(A_j-A^0,\sqrt M(T_j-T^0))}{\sqrt\Delta},\quad
+ d_j=\min_\ell\|Z_j-c_\ell\|_2,\quad
+ U(L)=\sum_jw_jd_j^2\mathbf1_{\{d_j>L\}}.
+\tag{801.11}
+$$
+
+For every $L,\varepsilon>0$ there is an actual label encoder above satisfying
+
+$$
+\frac W\Delta\le h:=\frac{G_\rho}\Delta+\varepsilon^2+U(L),
+\qquad
+\dim E'\le kJ\left[
+\left\lceil\left(1+\frac{2L}{\varepsilon}\right)^{8k^2}\right\rceil+1
+\right].
+\tag{801.12}
+$$
+
+Proof. Assign each label to a nearest center with a fixed tie rule. The paired-root real space has dimension $2(\dim H)^2\le8k^2$. Cover its radius-$L$ displacement ball by an $\varepsilon$-net of at most $(1+2L/\varepsilon)^{8k^2}$ points. Use the net cells and one tail cell per center. Representatives are center plus net point in central cells and the center in the tail. Weighted means minimize squared distance, giving total within-cell variance at most $\varepsilon^2+U(L)$. Multiplication by $\Delta$ and addition of $G_\rho$ give (801.12). Count occupied cells and multiply by $k$ for the output dimension. Only classical labels are grouped: no noncommuting root coordinate is measured. $\square$
+
+For a family with fixed $k,J,M$, sufficient hypotheses are $G_{\rho,n}/\Delta_n\to0$ and $\lim_{L\to\infty}\sup_nU_n(L)=0$. For any prescribed $\zeta>0$ and finite $U_*>0$, choosing $h\le\zeta^2/(4U_*)$ supplies one finite output dimension eventually for every $N\Delta_n\le U_*$. The binary reverse error is then at most $\zeta$ and the three-state forward error at most $\sqrt{2U_*h}$. The dimension depends on the requested error. There is no assertion that a single fixed dimension has vanishing error in every family.
+
+A genuinely supplied strict score is also preserved. Let $e=\|\rho-Y\|_1$ and suppose $e^2>(6+\eta)\Delta>0$. With $\gamma_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$ and $h\le\gamma_\eta^2/16$, (801.5) and the one-copy source bound yield
+
+$$
+e_C\ge e-\|\rho-\mathcal R_C\rho_C\|_1
+\ge e-4\sqrt W>\sqrt{6+\eta/2}\sqrt\Delta.
+$$
+
+If $\Delta_C=0$, supported ordinary Petz equality for the compressed partial trace would give $\rho_C=Y_C$, a contradiction. Therefore $\Delta_C>0$ and $e_C^2/\Delta_C>6+\eta/2$. This conditional implication supplies no strict-score seed.
+
+**Theorem 801.3 (Additive true entropy removal for varying references).** Let $\rho^d=\bigoplus_jX_j$ and $c=D(\rho\Vert\rho^d)$. Then
+
+$$
+\begin{aligned}
+\Delta-\Delta_C
+=c+\sum_g\left\{
+\sum_{j\in g}\operatorname{Tr}X_j\bigl(\log X_j-\log(w_js_j)\bigr)
+-\operatorname{Tr}R_g\bigl(\log R_g-\log(W_gS_g)\bigr)
+\right\}.
+\end{aligned}
+\tag{801.13}
+$$
+
+Every bracket is nonnegative. There is also the exact identity
+
+$$
+\Delta-\Delta_C=D(\rho\Vert D_0\rho_C)
++\sum_j\operatorname{Tr}X_j\bigl(\log S_g-\log s_j\bigr).
+\tag{801.14}
+$$
+
+The second term can have either sign. Neither root distortion in (801.6) is being identified with an entropy loss.
+
+Proof. Finite pinching implies $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho^d$; moreover $X_j\le R_g$ implies $\operatorname{supp}\rho\subseteq\operatorname{supp}D_0\rho_C$. All logarithms in the displayed expectations are therefore finite on the relevant supports. A zero source block contributes zero; an entire zero-source cell contributes zero. Block diagonality of $\log\sigma$ and the unchanged retained subtraction give (801.13) directly. For $t_g=\operatorname{Tr}R_g>0$, normalize the source cell by $t_g$ and its reference by $W_g$. The bracket is $t_g$ times relative-entropy data-processing loss under discarding its label, since the scalar term $t_g\log(t_g/W_g)$ cancels. This proves nonnegativity without commutation assumptions.
+
+Finally the $j$-block logarithm of $D_0\rho_C$ is $\log R_g+\log(w_j/W_g)$ on its support. Subtracting its expectation from (801.13) gives (801.14). On a singular $s_j$, $\log s_j$ here means its supported logarithm evaluated against the supported $X_j$, not a finite full-space matrix logarithm. Thus §751.1 extends unchanged only when the conditional references are constant within cells; its reference-log cancellation fails in general. $\square$
+
+**Proposition 801.4 (A faithful, noncommuting class with simultaneous spectral collapse).** Let $(w_j,z_j)$ be any finite symmetric probability law on $[-1,1]$ with $v=\mathbb Ez^2\ge c_0>0$. For $0<t\le1/4$ put
+
+$$
+\psi_z=\frac{(tz,1)^{\mathsf t}}{\sqrt{1+t^2z^2}},\quad
+s_z=(1-t^4)|\psi_z\rangle\langle\psi_z|+\frac{t^4}{2}I_2,
+\quad
+\sigma_t=\bigoplus_jw_js_{z_j},\quad
+\rho_t=\bigoplus_jw_j(1+tz_j)s_{z_j}.
+\tag{801.15}
+$$
+
+These states are faithful, $\rho_t\le2\sigma_t$, and their source label weights differ from the reference weights. The normalized source conditional at a given label equals that label's reference conditional, but varies across labels. Thus the common source conditional hypothesis of Continuation III §198 is absent. Distinct conditional references are noncommuting, and their smaller eigenvalue is $t^4/2$.
+
+Set $c_t=(1-t^4)\mathbb E[z^2/(1+t^2z^2)]$, $d_t=t^2c_t$, and $q_t=t^4/2+d_t$. Symmetry gives the actual retained states and exact true loss
+
+$$
+Q_t=\begin{pmatrix}q_t&0\\0&1-q_t\end{pmatrix},\quad
+P_t=\begin{pmatrix}q_t&d_t\\d_t&1-q_t\end{pmatrix},\quad
+\Delta_t=\delta_t-D(P_t\Vert Q_t),\quad
+\delta_t=\mathbb E[(1+tz)\log(1+tz)].
+\tag{801.16}
+$$
+
+Uniformly over these laws as $t\downarrow0$,
+
+$$
+\delta_t=\frac v2t^2+O(vt^4),\quad
+D(P_t\Vert Q_t)=O_{c_0}(t^4\log(1/t)),\quad
+\Delta_t=\frac v2t^2+o_{c_0}(t^2)\ge\frac{c_0t^2}{4}
+\quad\text{eventually}.
+\tag{801.17}
+$$
+
+Proof. The formulas in (801.16) follow by taking the actual label averages. The joint entropy is exactly the label divergence because source and reference conditionals agree within each label. Symmetric scalar Taylor expansion gives the formula for $\delta_t$. For small $t$, $c_t\ge c_0/2$, $c_0t^2/2\le q_t\le2t^2$, and $d_t\le t^2$. With $H_t=P_t-Q_t$, one has $-\epsilon_tQ_t\le H_t\le\epsilon_tQ_t$, where $\epsilon_t=d_t/\sqrt{q_t(1-q_t)}\le2t$. The BKM form is
+
+$$
+J_{\rm BKM}(Q_t,H_t)
+=\frac{2d_t^2\log((1-q_t)/q_t)}{1-2q_t}.
+$$
+
+For completeness, the entropy Hessian along $Q_t+uH_t$ is the integral of $\operatorname{Tr}H_t(A+sI)^{-1}H_t(A+sI)^{-1}$ over $s>0$. If $0\le X\le Y$, then
+
+$$
+\operatorname{Tr}(HYHY)-\operatorname{Tr}(HXHX)
+=\operatorname{Tr}[H(Y-X)HY]+\operatorname{Tr}[HXH(Y-X)]\ge0,
+$$
+
+since $H(Y-X)H$ and $HXH$ are positive. Inversion of the relative bounds after adding $sI$, followed by rescaling $s$, bounds that Hessian between $J_{\rm BKM}(Q_t,H_t)/(1+\epsilon_t)$ and $J_{\rm BKM}(Q_t,H_t)/(1-\epsilon_t)$. Integrating with weight $1-u$ gives
+
+$$
+0\le D(P_t\Vert Q_t)
+\le\frac{J_{\rm BKM}(Q_t,H_t)}{2(1-\epsilon_t)}
+=O_{c_0}(t^4\log(1/t)).
+$$
+
+This proves (801.17), with the actual retained entropy subtracted. Both retained spectra collapse at order $t^2$, and the conditional reference spectrum collapses at order $t^4$.
+
+Let $\Pi_1=|1\rangle\langle1|$. The two eigenvalues of $s_z$ and the projector formula give $\|\sqrt{s_z}-\Pi_1\|_2\le2t$. Since the source is label diagonal, $G_\rho=0$ and $A_j=\sqrt{1+tz_j}\sqrt{s_{z_j}}$, so $\|A_j-\Pi_1\|_2\le4t$. Taking $M=2$, $A^0=T^0=\Pi_1$, $J=1$, and center zero gives
+
+$$
+\|Z_j\|_2^2\le\frac{24t^2}{\Delta_t}\le\frac{96}{c_0}
+\quad\text{eventually}.
+\tag{801.18}
+$$
+
+Thus the root tail vanishes for $L\ge\sqrt{96/c_0}$. Formula (801.12) gives a finite dimension for any prescribed error, uniformly in the original label count and these collapsing spectra. If labels $z=+1,-1$ occur, a unit vector orthogonal to $\psi_{+1}$ has expectation $t^4/2$ in $s_{+1}$ and expectation $(1-t^4)4t^2/(1+t^2)^2+t^4/2$ in $s_{-1}$. Their ratio diverges, ruling out a common two-sided relative-order anchor with a constant independent of $t$. This verifies a scope extension beyond such anchored reference classes. $\square$
+
+**Corollary 801.5 (Nontrivial binary risk in the original critical window).** For (801.15), suppose $t\downarrow0$ and $N_t\Delta_t\to\ell\in(0,\infty)$. The native optimal equal-prior Bayes error tends to
+
+$$
+\Phi(-\sqrt{\ell/2})<\frac12.
+\tag{801.19}
+$$
+
+For every prescribed $\zeta>0$, (801.12) supplies a finite per-copy output dimension, eventually uniform over the label laws with the same $c_0$, whose compressed optimal risk has lower limit at least (801.19) and upper limit at most (801.19) plus $\zeta$.
+
+Proof. Measuring the orthogonal labels and, conversely, preparing the known $s_z$ at each label give exact binary equivalence to the classical laws $w_z$ and $w_z(1+tz)$. Equation (801.17) gives $N_t\delta_t\to\ell$ and $N_tv t^2\to2\ell$. Their one-copy log likelihood has reference/source means $\mp vt^2/2+O(vt^3)$ and variances $vt^2(1+O(t))$, with absolute centered increments $O(t)$. The triangular-array Lindeberg theorem gives sum limits $\mathcal N(-\ell,2\ell)$ and $\mathcal N(\ell,2\ell)$. The exact threshold-zero likelihood test yields (801.19), including moving finite label laws. Forward data processing cannot improve the native risk, while the common reverse with half-trace error at most $\zeta$ increases the risk of that test by at most $\zeta$. This proves the risk bounds. In this class $N_tD(P_t\Vert Q_t)\to0$, so the retained-only binary risk tends to $1/2$; the preserved native experiment is not already trivial on the retained system. $\square$
+
+**Proposition 801.6 (Why the conditional three-state obstruction is not a binary proof).** For any supported native pair, actual retained states $P,Q$, and integer $N$, discarding the entire environment has unrestricted binary reverse deficiency at most $F(P,Q)^N$. Indeed, measure an equal-prior Helstrom test on $P^{\otimes N},Q^{\otimes N}$ and prepare the corresponding full native product state. If its conditional test errors are $a,b$, the two half-trace simulation errors are at most $a,b$. Their maximum is at most $a+b=2R^*\le F(P,Q)^N$. Appended label factors do not change this argument. Hence that deficiency vanishes whenever $N(1-F(P,Q))\to\infty$.
+
+Continuation II (188.15) does not assert retained contiguity. The Gram estimate in its three-state construction compares $H_0,H_1$, whose quantum core is common, and does not directly compare $\Sigma,H_1$, whose quantum cores differ. Removing $H_0$ therefore removes the proved comparison. This observation is a limitation of that proof route, not a strict-seed counterexample: no strict-score sequence with the escape property is constructed. The unconditional below-six binary multiscale obstruction of §188.1 and the sharp Fisher fractions of §189 are unchanged. No existence or exclusion of above-six seeds, solution of $C(2)=6$, or unrestricted conditional binary obstruction is claimed. $\square$
+
+The new quantitative step is (801.10), combined with paired-root quantization and the actual varying-reference entropy identity (801.13). The root projection argument itself is credited to §§750–751, the exact ordinary reverse transport to §742, and the experiment/deficiency conventions and multiscale distinction to Continuation II §§187–189. Relative to the fixed-reference bound, the broader sufficient criterion has an additional $MV_\sigma$ term and a paired-coordinate covering exponent; it is not an improvement of its sharp constants or a necessity theorem. Standard inputs are CPTP/Stinespring calculus, supported Umegaki data processing and Petz equality, square-root monotonicity, Schatten inequalities, fidelity tensorization and fidelity–trace inequalities, finite-dimensional volume covering, and Lindeberg's theorem.
+
+The source proof `compression/proof.txt` has SHA-256 `0968eba385b9b577a68a8effe077c185847159511652492a1fcc6f1d48301886`; its archived `replay.py` has SHA-256 `26171e28bd983c44cf5fffa0fe4db720afc721fcfe33a3dac7a5d509acfeb6a5`. An independent review reran it without modification in a private directory: all 79 checks passed, reproducing `exact-replay.json` byte for byte with SHA-256 `81dd76adc0c5cab832fe30d89a9b099869da894e12c212f16eb3099e90f0b001`. The exact faithful fixture has $V_\rho=29401/510050$, $V_\sigma=1/50$, and actual ordinary-Petz source half-trace error $228096/1275125$. A separately written standard-library rational replay adds 46 checks on coherent singular sources, noncommuting source/reference blocks, and different singular conditional supports, including (801.8), (801.10), exact reference/benchmark transport, and additive entropy removal. These finite checks supplement the proofs above; they do not certify universal theorems, a critical limit by themselves, Lean verification, or official acceptance. The draft and evidence are private artifacts, with no shared repository changes or external mutation.
+
+## 追加锚（本行以下为增补区）
