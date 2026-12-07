@@ -529,3 +529,78 @@ $$
 The same series gives $\log2\ge L_2$ and $\log3\ge L_3$. At $v=1/36$, substituting $\log36\ge2(L_2+L_3)$ into $k=2v\log(1/v)/(1-v^2)$ bounds $w$ above by $1016111952/1438153675<707/1000<1/\sqrt2$. The gap in the displayed score bound is uniformly positive on $1/36\le v\le1/3$. This interval is exactly $1/1297\le p\le1/10$, and Theorem 827.2 handles $p\ge1/10$. Passing to subsequences in these two ranges covers the stated sequences. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 830. Reference collapse with commuting marginals and the scalar dual limit
+
+Use the finite supported partial-trace model of §§823 and 828. Suppose $p$ stays bounded away from zero, $q\to0$, and the true Umegaki loss satisfies $0<\Delta\to0$. In this section the qubit populations are ordered, so $p$ and $q$ are their respective smaller eigenvalues. Keep the physical column discrepancies $D_j=XQ_j-P^{1/2}Q_jY/\sqrt{q_j}$ with $X=\sqrt A$ and $Y=\sqrt B$.
+
+**Theorem 830.1 (Full reference-collapse bound with commuting retained marginals).** If $[P,Q]=0$ along the sequence, let $\pi_j=\operatorname{Tr}_{\rm ret}(P Q_j)$. Then
+$$
+\frac{e^2}{\Delta}\le 2+4\pi_1+o(1)\le 6-4p+o(1).
+$$
+The joint states may have arbitrary complex coherence, singular supports and varying environment dimensions.
+
+*Proof.* Each column has only one nonzero physical cell, at frequency $g_j=\log(\pi_j/q_j)$, because the marginals commute. This holds also for a scalar source marginal by taking its eigenbasis to be the reference basis. The representative gap $g_1-g_0$ tends to infinity since $\pi_j\ge p$. The single-frequency instances of the trace localization and Hardy estimates in §§826–828 therefore apply. In particular both projected column traces admit compact modular cutoffs at $g_j$ with a vanishing normalized trace tail, and their compact Hardy energies together are at most $\mathcal R+o(\Delta)$.
+
+The full-group logistic budgets satisfy
+$$
+\|D_0Q_0\|_2^2+\|D_1Q_1\|_2^2+\|D_1Q_0\|_2^2
+\le\mathcal L+o(\Delta).
+$$
+This is the same pointwise right-projection identity as in §827, with a single scalar phase in each group. The opposite cross term $XD_0Q_1$ is negligible by §826. The quadratic term in the recovery expansion is $O(\Delta)$ in trace norm.
+
+At a compact selected joint pair of column $j$, put $r=\exp((g_j-\beta)/2)$. The Hardy field after scaling the resolvent variable by $r$ is the constant scalar $D_j$, with weight $w_r(s)\,d\nu(s)$ of §827. Write this scalar as half its logistic coefficient plus half its integral against the probability measure $\nu$. For a trace contraction $W$, pair the compact traces with $WQ_j$. Lemma 827.1 moves $Q_j$ inside the full logistic coefficients with an $O_T(\Delta)$ trace error, so their budget is $\|D_0Q_0\|_2^2+\|D_1Q_1\|_2^2$. The Hardy integral uses the original selected entries and the one Hardy remainder.
+
+Let $t_j=\|XWQ_j\|_2^2$. The complementary weight for column $j$ is at most
+$$
+\frac13 t_j+\frac16\sqrt{\pi_jt_j}.
+$$
+Indeed the logistic half contributes $1/4$ times the source weight, and the Hardy half contributes $(1+2r)/12$ times that weight. The term with $r$ uses $\lambda r=e^{g_j/2}\sqrt{\lambda\mu}$ and $\sum\mu|(WQ_j)_{mn}|^2\le q_j$, as in §827. Summing over $j$ gives at most $1/2$, since $t_0+t_1\le1$ and $\pi_0+\pi_1=1$. The coherent cross test has weight at most $\pi_1$, because the range projection of $P^{1/2}Q_1$ is $Q_1$. Its energy is the third, orthogonal logistic contribution above. Cauchy–Schwarz in the direct sum gives the bound for $e/2$ after taking the sequence limit and removing the cutoffs. Multiplication by four proves the stated result. $\square$
+
+## 831. A physical limit at the excess of the independent scalar dual
+
+For $r>0$ and $u>1$ let $T(r,u)=\mathbf1^*(K+H)^{-1}\mathbf1$, where $K$ has diagonal entries one and off-diagonal entry $k(2\log u)$, and
+$$
+H_{ij}=\int_0^\infty
+       \frac{2t\,dt}{(1+t)(r_i+t)(r_j+t)},\qquad
+(r_0,r_1)=(r,ru).
+$$
+This is the squared dual constant for the sum of two freely variable amplitudes in the exact scalar logistic and Hardy form. At $p_0=1-p$, $v=\sqrt{p/p_0}$ and $u=1/v$, the independent scalar test with column weights $(p_0,p)$ and coherent weight $p_0$ has value
+$$
+C_{\mathrm{sc}}(p)=p_0+p_0T(v,1/v)+pT(1,1/v).
+$$
+
+**Proposition 831.1 (A sharp positive excess in the scalar test).** As $p\downarrow0$,
+$$
+C_{\mathrm{sc}}(p)=\frac32+
+ (1+o(1))\frac{p}{\log(1/p)}.
+$$
+For each fixed $p$, faithful binary-flag data with $q,\Delta\to0$ and positive $\Delta$ realize the column test weights and the two limiting ratios in this formula. Their full ordinary Petz score tends to $4p_0$. The excess is for the auxiliary scalar dual in which the two cell amplitudes are free.
+
+*Proof.* Put $l=\log(1/v)$, so $k=2vl/(1-v^2)$. The diagonal Hardy entry at a pole $x$ is $m(x)=2(x-1-\log x)/(x-1)^2$ with $m(1)=1$. For the poles $(v,1)$, the off-diagonal Hardy entry equals $\Theta_v$ of §827, giving $k+\Theta_v=2+2v(1-k)/(1-v)$. Put $A_*=1+m(v)$ and $C_*=k+\Theta_v$. The lower diagonal entry of the full matrix is $2$. The Schur complement evaluation of its dual gives
+$$
+T(v,1/v)=\frac12+\frac{(1-C_*/2)^2}{A_*-C_*^2/2}.
+$$
+The numerator is $(1+o(1))v^2$ and the denominator is $(2+o(1))l$. For the poles $(1,1/v)$ the diagonal entries of the full matrix are $2$ and $1+O(v)$. Its off-diagonal entry is $k+\Theta_{1/v}=O(vl)$ by $\Theta_\xi-k=2(1-k)/(1-\xi)$. Thus $T(1,1/v)=3/2+O(vl)$. Substituting in $C_{\mathrm{sc}}$ gives the result because $p=p_0v^2$, $v l^2\to0$, and $\log(1/p)\sim2l$.
+
+For the physical realization, use the two conditional references $B_\pm$ and the equal flag probabilities of Proposition 826.2 with $P=pQ_0+p_0Q_1$. Let $W$ swap the two retained coordinate lines on each flag. Then $\|XWQ_0\|_2^2=p_0$, $\|XWQ_1\|_2^2=p$, and $\|Q_1XWQ_0\|_2^2=p_0$. The conditional reference eigenvectors converge to the two retained coordinate vectors. The smaller reference eigenvalue is $z\sim q$. In the low group the nonvanishing weight of $WQ_0$ couples the source population $p_0$ with reference eigenvalue $1-z$. For the dim representative $\log(p/q_0)$ the pole pair tends to $(v,1)$. In the high group $WQ_1$ couples source population $p$ with reference eigenvalue $z$ and the pole pair tends to $(1,1/v)$ with representative $\log(p/q)$. The half-flag factors cancel from all eigenvalue ratios. The other matrix entries of these test columns have total squared modulus tending to zero, and their native frequencies leave these compact groups. Thus the limiting selected trace weights at the two pole pairs are precisely $p_0,p$.
+
+The entropy computation of Proposition 826.2 gives $\Delta/t^2\to p_0$ with the swapped source populations. The projected root residual remains $O(t^2)$, and the amplified Hermitian term has trace norm $(2p_0+o(1))t$, by the same explicit qubit square-root formula. The full score therefore tends to $4p_0$. $\square$
+
+## 832. Normalized roots in the two retained bases
+
+**Proposition 832.1 (Common environment root at a separated retained angle).** Assume the setting of §830, with the smaller source eigenvalue in a fixed compact subinterval of $(0,1/2)$. Put $N=P^{-1/2}X$ and $V=Q^{-1/2}Y$. Then
+$$
+\|N-V\|_2+\sum_i\|[N,P_i]\|_2+\sum_j\|[N,Q_j]\|_2=O(\sqrt\Delta).
+$$
+If the retained matrix element $|\langle p_0,Q_1p_1\rangle|$ in a source eigenbasis is bounded below by a positive constant, there is an environment density $\tau$ for each datum with
+$$
+\|N-I\otimes\sqrt\tau\|_2+\|V-I\otimes\sqrt\tau\|_2=O(\sqrt\Delta).
+$$
+All constants are uniform in the environment dimension and its spectral floors.
+
+*Proof.* The full logistic group bound of §826, with the internal distance bounded away from zero, gives $\|D_{ij}\|_2=O(\sqrt\Delta)$ for each cell because its two-frequency matrix has a uniformly positive smallest eigenvalue. Summing cells yields $\|X-P^{1/2}Q^{-1/2}Y\|_2=O(\sqrt\Delta)$, so the source floor gives $\|N-V\|_2=O(\sqrt\Delta)$. The exact identity $D_{ij}-P_iD_j=[X,P_i]Q_j$ gives the source commutators. Multiplication by $P^{-1/2}$ preserves their order. The physical bound $\|Q_1YQ_0\|_2=O(\sqrt{q\Delta})$ of §826 yields $\|[V,Q_j]\|_2=O(\sqrt\Delta)$ after multiplying by the retained inverse square-root weights on the corresponding rows. The commutators for $N$ follow from the difference estimate.
+
+Pinch $N$ in the source basis to obtain $P_0\otimes Z_0+P_1\otimes Z_1$, where $Z_i=p_i^{-1/2}X_{ii}$ are positive. The removed blocks have norm $O(\sqrt\Delta)$ by the first commutator bounds. The squared Hilbert–Schmidt norm of the pinched matrix's commutator with $Q_1$ is exactly $2|\langle p_0,Q_1p_1\rangle|^2\|Z_0-Z_1\|_2^2$. Thus the assumed angle bound gives $\|Z_0-Z_1\|_2=O(\sqrt\Delta)$. With $Z=(Z_0+Z_1)/2$, both $N$ and $V$ are within $O(\sqrt\Delta)$ of $I\otimes Z$. Since $\|X\|_2=1$ and $X=P^{1/2}N$, it follows that $\|Z\|_2=1+O(\sqrt\Delta)$. For all sufficiently late data use $\tau=Z^2/\|Z\|_2^2$ to obtain the claimed estimate. $\square$
+
+## 追加锚（本行以下为增补区）

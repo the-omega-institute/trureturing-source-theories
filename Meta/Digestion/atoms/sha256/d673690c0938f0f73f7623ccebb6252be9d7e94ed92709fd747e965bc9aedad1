@@ -1,0 +1,23 @@
+**Theorem 830.1 (Full reference-collapse bound with commuting retained marginals).** If $[P,Q]=0$ along the sequence, let $\pi_j=\operatorname{Tr}_{\rm ret}(P Q_j)$. Then
+$$
+\frac{e^2}{\Delta}\le 2+4\pi_1+o(1)\le 6-4p+o(1).
+$$
+The joint states may have arbitrary complex coherence, singular supports and varying environment dimensions.
+
+*Proof.* Each column has only one nonzero physical cell, at frequency $g_j=\log(\pi_j/q_j)$, because the marginals commute. This holds also for a scalar source marginal by taking its eigenbasis to be the reference basis. The representative gap $g_1-g_0$ tends to infinity since $\pi_j\ge p$. The single-frequency instances of the trace localization and Hardy estimates in §§826–828 therefore apply. In particular both projected column traces admit compact modular cutoffs at $g_j$ with a vanishing normalized trace tail, and their compact Hardy energies together are at most $\mathcal R+o(\Delta)$.
+
+The full-group logistic budgets satisfy
+$$
+\|D_0Q_0\|_2^2+\|D_1Q_1\|_2^2+\|D_1Q_0\|_2^2
+\le\mathcal L+o(\Delta).
+$$
+This is the same pointwise right-projection identity as in §827, with a single scalar phase in each group. The opposite cross term $XD_0Q_1$ is negligible by §826. The quadratic term in the recovery expansion is $O(\Delta)$ in trace norm.
+
+At a compact selected joint pair of column $j$, put $r=\exp((g_j-\beta)/2)$. The Hardy field after scaling the resolvent variable by $r$ is the constant scalar $D_j$, with weight $w_r(s)\,d\nu(s)$ of §827. Write this scalar as half its logistic coefficient plus half its integral against the probability measure $\nu$. For a trace contraction $W$, pair the compact traces with $WQ_j$. Lemma 827.1 moves $Q_j$ inside the full logistic coefficients with an $O_T(\Delta)$ trace error, so their budget is $\|D_0Q_0\|_2^2+\|D_1Q_1\|_2^2$. The Hardy integral uses the original selected entries and the one Hardy remainder.
+
+Let $t_j=\|XWQ_j\|_2^2$. The complementary weight for column $j$ is at most
+$$
+\frac13 t_j+\frac16\sqrt{\pi_jt_j}.
+$$
+Indeed the logistic half contributes $1/4$ times the source weight, and the Hardy half contributes $(1+2r)/12$ times that weight. The term with $r$ uses $\lambda r=e^{g_j/2}\sqrt{\lambda\mu}$ and $\sum\mu|(WQ_j)_{mn}|^2\le q_j$, as in §827. Summing over $j$ gives at most $1/2$, since $t_0+t_1\le1$ and $\pi_0+\pi_1=1$. The coherent cross test has weight at most $\pi_1$, because the range projection of $P^{1/2}Q_1$ is $Q_1$. Its energy is the third, orthogonal logistic contribution above. Cauchy–Schwarz in the direct sum gives the bound for $e/2$ after taking the sequence limit and removing the cutoffs. Multiplication by four proves the stated result. $\square$
+

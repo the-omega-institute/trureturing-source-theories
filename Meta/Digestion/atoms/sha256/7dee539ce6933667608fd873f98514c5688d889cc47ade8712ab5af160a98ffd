@@ -1,0 +1,4 @@
+## 830. Reference collapse with commuting marginals and the scalar dual limit
+
+Use the finite supported partial-trace model of §§823 and 828. Suppose $p$ stays bounded away from zero, $q\to0$, and the true Umegaki loss satisfies $0<\Delta\to0$. In this section the qubit populations are ordered, so $p$ and $q$ are their respective smaller eigenvalues. Keep the physical column discrepancies $D_j=XQ_j-P^{1/2}Q_jY/\sqrt{q_j}$ with $X=\sqrt A$ and $Y=\sqrt B$.
+
