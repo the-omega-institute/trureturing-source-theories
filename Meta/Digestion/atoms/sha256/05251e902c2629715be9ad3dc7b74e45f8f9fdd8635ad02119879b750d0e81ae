@@ -1,0 +1,31 @@
+**Proposition 782.2 (Mean across the angle scales).** Set
+$m_N=\int z\,d\mu_N(z)$ and $b_N=\delta_N\sqrt N$.
+If $b_N\to0$ with $\delta_N>0$, then
+$m_N\sim \delta_N^2\sqrt N/8$.
+If $b_N\to b\in(0,\infty)$, then
+$$
+m_N/\delta_N\to b^{-1}\mathbb E\log\cosh(bG/2),
+\qquad G\sim N(0,1).
+$$
+If $b_N\to\infty$, then $m_N/\delta_N\to1/\sqrt{2\pi}$.
+
+**Proof.** The exact expression is
+$m_N=N^{-1/2}\mathbb E\log\cosh(b_N S_N/(2\sqrt N))$.
+At zero, Taylor's estimate with fourth-power remainder applies
+also globally after increasing the constant. The fourth moments
+of $S_N/\sqrt N$ are at most three, and its second moment is one.
+For the middle regime use the binomial central limit together
+with the uniform second moment bound and
+$\log\cosh(u)\le |u|$. For $b_N\to\infty$, apply
+$|\log\cosh(u)-|u||\le\log 2$ and convergence of the first
+absolute moment. $\square$
+
+The noncommuting tensor sums in this calculation are the actual
+mixtures of §§778–780. The total-spin comparison gives
+asymptotic coincidence for every vanishing rotation, including
+rotations of order $N^{-1/4}$. The fixed nonzero rotation spectral
+law remains open. These results are ordinary mathematical
+consequences of the qubit tensor representation and the
+physical conditional testing theorem.
+[Theory #651](https://github.com/the-omega-institute/trureturing-source-theories/pull/651)
+
