@@ -1,0 +1,41 @@
+**Theorem 879.1 (Relative coefficient-six bound with variable main perturbations).** In the chart of Theorem 877.2 take the environment-pinched source $A=A^d$. Allow the main perturbations $F,H_0,H_1,K_0$ to vary in bounded sets subject to the same physical trace constraints. Keep the fixed faithful $P,\tau$ and the fixed separated retained angle. Let the two bridges vary independently with uniformly bounded Hilbert–Schmidt norms for $J_f,J_b$. Along every positive-loss sequence with $t,h,r\to0$, the score satisfies $\limsup e^2/\Delta\le6$. The conclusion is uniform in tail dimension and spectral depth and holds when the main energy and both bridge energies tend to zero together.
+
+*Proof.* Absorb the common product tangent by setting $\widehat\tau=\tau+tH_0$, $S=c\widehat\tau$, $F^\#=F-P\otimes H_0$, and $H^\#=H_1-H_0$. Put $a^2=\|F^\#\|_2^2+\|H^\#\|_2^2+\|K_0\|_2^2$. Let $\mathcal E_G,\mathcal T_G$ be the main energy and residual from Theorem 837.1 at $\widehat\tau$ for $(F^\#,0,H^\#,K_0)$. The completed squares in §837 give $c_1 a^2\le\mathcal E_G\le c_2 a^2$ for uniform positive constants. Indeed the kernel after fixing the high conditional tangent to zero is trivial, and the background ranges over a compact set of faithful densities. When $a>0$, use Theorem 837.1 with small parameter $ta$ and perturbations divided by $a$. Its estimates are uniform for bounded normalized perturbations and a compact faithful background by the uniform resolvent bounds on the main matrices. If only the main coupling is present, the full loss is therefore $t^2 c\mathcal E_G+o(t^2a^2)$, and the residual is $tc\mathcal T_G$ on the main block up to $o_1(ta)$. The tail is exactly recovered in this comparison. These statements hold with zero errors at $a=0$.
+
+Use the scale $\mathcal B=B/(1-q)$. Let $R$ be its retained-block pinching, and let $W_m,W_f,W_b$ be the main, forward and reverse couplings in $\mathcal B=R+W_m+W_f+W_b$, including their adjoints and the factors $th$. Write $R_\xi=(R+\xi I)^{-1}$ and
+$$
+T_i=\int_0^\infty\operatorname{Tr}(A^d R_\xi W_i R_\xi W_i R_\xi)\,d\xi,
+\qquad i=m,f,b .
+$$
+Each $T_i$ is nonnegative. The linear log terms of $W_f,W_b$ have zero pairing with $A^d$. The mixed quadratic terms also pair to zero. A main–bridge product changes the environment window, and the two bridge supports are disjoint. The relative operator norm of $W_m+W_f+W_b$ at $R$ is $O(t)$ by the same cancellation of the tail inverse square roots as in §877. The resolvent estimate in Theorem 877.2 bounds the absolute log remainder by $Ct(T_m+T_f+T_b)$. With the two bridges omitted the bound is $Ct T_m$. On the fixed main space $T_m\le C t^2\|K_0\|_2^2$. In fact the low diagonal trace uses $h^2/(h^2+\xi)^2$ as an integrable majorant, up to a constant, and the high diagonal trace uses $h^2/[(1+\xi)^2(h^2+\xi)]$. Subtract the exact loss with only the main coupling, keeping the bridge quadratics. This gives
+$$
+\Delta\ge (1-o(1))\,t^2c\mathcal E_G+(1-Ct)(T_f+T_b).
+$$
+
+Write $b_f=J_f\sqrt D$, $b_b=J_b\sqrt D$, and let $s_i,d_j$ be the eigenvalues of $S,D$. With $\pi=\langle v,Pv\rangle$ define
+$$
+E_f=\pi\sum_{i,j}|(b_f)_{ij}|^2 I(d_j,h^2s_i),
+\qquad
+M_{ij}=\frac{(b_f)_{ij}}{\sqrt{d_j}+h\sqrt{s_i}},
+$$
+with the kernel of §864. The low main diagonal contribution to $T_f$ is at least $(1-Cta)t^2 E_f$. To see this, its outer resolvent sandwich of the source is $L_\xi^{-1}A_{vv,G}L_\xi^{-1}$ with $L_\xi=h^2(S+ctH^\#)+\xi I$. The corresponding sandwich with background $\pi S$ and resolvent $(h^2 S+\xi I)^{-1}$ has lower floor $c_3/(h^2+\xi)^2$. The resolvent identity and $\|A_{vv,G}-\pi S\|_\infty\le Cta$ bound the operator norm difference by $Cta/(h^2+\xi)^2$. The remaining factor $b_f(D+\xi I)^{-1}b_f^*$ is positive. In the background eigenbases the integral gives exactly $t^2E_f$. For the reverse bridge, the low tail diagonal term of $T_b$ is bounded below by $c_4t^2\|b_b\|_2^2$. On each tail column restrict to $0\le\xi\le h^2d_j$, use the main high resolvent lower floor on this interval, and integrate $h^2d_j/(h^2d_j+\xi)^2$ to obtain $1/2$. Consequently, writing $E=c\mathcal E_G+E_f+\|b_b\|_2^2$, we have both $\Delta\ge c_5t^2 E$ and $\Delta\ge (1-o(1))t^2(c\mathcal E_G+E_f)$.
+
+For the recovery product we need a relative square-root remainder. Let $J=\sqrt{\mathcal B}-\sqrt R$, let $Y$ be the linear Sylvester term at $R$, and put $R_h=\operatorname{diag}(I,h^{-1}I)$ in the retained order. Since $R_h$ commutes with $R$, the eigenbasis calculation in Lemma 877.1 for the equation with right-hand side $-J^2$ gives
+$$
+\|R_h(J-Y)\|_2\le\|R_hJ^2 R^{-1/2}\|_2
+\le\|R_hJ\|_2\|JR^{-1/2}\|_\infty
+\le Ct\|R_hJ\|_2.
+$$
+The last step uses the dimension-free relative Hilbert–Schmidt estimate in Lemma 877.1 and bounded relative Hilbert–Schmidt norm $O(t)$ of the total coupling. Absorption gives $\|R_h(J-Y)\|_2\le Ct\|R_hY\|_2$.
+
+The three linear Sylvester contributions have normalized Hilbert–Schmidt bounds $Cta$, $Ct\sqrt{E_f}$, and $Ct\|b_b\|_2$, respectively. For the forward term the lower retained row is $tM$ up to $O_2(t^2a\sqrt{E_f})$. In the tail eigenbasis the resolvent identity bounds the error per column by $Ct^2a\|(b_f)_{\cdot j}\|_2/(h+\sqrt{d_j})$ by the square-root integral of §865. In the fixed main spectral interval the squared sum of these column bounds is at most $C t^4a^2 E_f$ by Lemma 864.2. The transposed row carries a factor $h$. For the reverse term the entry denominator is $\sqrt{s_i}+h\sqrt{d_j}$. Its upper retained row is thus $O_2(th\|b_b\|_2)$, and its lower retained row is $O_2(t\|b_b\|_2)$ and lies in the tail.
+
+Write $V_0=I\otimes\sqrt{S\oplus D}$ and $V=Q^{-1/2}\sqrt B$. The retained pinched term $R_h\sqrt R-V_0$ has Hilbert–Schmidt norm $O(ta)$ and is supported on the main space. The preceding estimates give $\|V-V_0\|_2=O(t\sqrt E)$, with $E=O(1)$. In $V^*PV$ the quadratic term and the relative Sylvester remainder cost $o_1(t\sqrt E)$ by Schatten Hölder. The linear term of the reverse bridge is also $o_1(t\sqrt E)$. Its upper row is suppressed by $h$, and its lower tail row meets $\sqrt D$, of operator norm at most $\sqrt r$, in multiplication by $V_0^*P$. This last product has rank bounded by the main rank, so its Hilbert–Schmidt bound also bounds its trace norm up to a fixed factor. The main linear term gives the residual $tc\mathcal T_G$ up to $o_1(ta)$ by comparison with the main-only expansion above. The remaining leading residual is the forward cross block $-t P|v\rangle\langle u|\otimes\sqrt S M$ and its adjoint.
+
+For the fixed retained data with $D_P<7$, Theorem 829.1 applies since $\Delta\to0$. Otherwise use the common contraction estimate of Corollary 864.3 at $\widehat\tau$. For a Hermitian contraction $U$, the main half-trace cost has squared dual budget $c\operatorname{Tr}((B_*\otimes\widehat\tau)U_{GG}^2)$ against energy $c\mathcal E_G$. The forward half-trace cost has squared dual budget $c\operatorname{Tr}((R_v\otimes\widehat\tau)U_{GD}U_{DG})$ against energy $E_f$. Their sum is at most $3/2$ since $R_v\le B_*$, $\operatorname{Tr}B_*\le3/2$, and $U^2\le I$. It follows that
+$$
+e\le \sqrt6\,t\sqrt{c\mathcal E_G+E_f}+o(t\sqrt E)
+\le (\sqrt6+o(1))\sqrt\Delta .
+$$
+The relative scale for the error includes the reverse quadratic even when it is larger than the main and forward energies. $\square$
+
