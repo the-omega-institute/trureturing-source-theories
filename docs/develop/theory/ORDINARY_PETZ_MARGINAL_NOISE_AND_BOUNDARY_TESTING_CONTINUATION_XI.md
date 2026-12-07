@@ -955,7 +955,7 @@ For any one test on an environment of dimension $d_E$, its value on the right is
 *Proof.* Diagonalize $P$ and $\tau$. In a given environment pair, put $h_j=(H_j)_{mn}$ and $\delta h=h_1-h_0$. Completing the square in the first three energy terms of Theorem 837.1 yields
 $$
 \tfrac12\sum_{i,k}\frac{|G_{ik}|^2}{M_{ik}}+
-\frac{\eta^2d}{2l^2}|\delta h|^2,qquad
+\frac{\eta^2d}{2l^2}|\delta h|^2,\qquad
 G_{ik}=F_{ik}-M_{ik}H_{ik}/l.
 $$
 Indeed the common part $h_0I$ cancels after using $M_{ii}=p_i l$. The conditional contrast costs $\pi/l-\sum M_{ik}|q_{ik}|^2/l^2$. For a qubit rank-one projection $q_{ii}(1-q_{ii})=\eta^2$ and $|q_{01}|^2=|q_{10}|^2=\eta^2$, giving the displayed contrast cost. Diagonal divided differences for the square-root derivative give the source and conditional part of the residual as
