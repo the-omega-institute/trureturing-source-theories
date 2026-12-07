@@ -3503,3 +3503,361 @@ No assertion is made that an arbitrary physical pair admits (744.1) or
 compression problem is solved.
 
 ## 追加锚（本行以下为增补区）
+
+## 750. A sharp square-root criterion without a source floor
+
+**Theorem 750.1 (lost root energy and matched product reversal).** Work with the actual structured reference, environmental cell encoder $C$, and environmental decoder $D$ of §§744–745, at Theory revision `896bdaec2d1514994bb59e5960af9338197662e9`. The source is any state supported on the reference, including singular sources and coherences between different labels or types. Keep the original retained marginals $P,Q$, ordinary benchmarks $Y,Y_C$, and true loss $\Delta$ of §742. Write $\bar\rho=DC\rho$, $L=\sqrt\rho$, and $a_j=w_j/W_g$ for $j\in g$.
+
+Let $\mathsf P$ be the Hilbert–Schmidt orthogonal projection onto block-diagonal matrices whose $j$-block in a cell $g$ is $\sqrt{a_j}Z_g$, with one common matrix $Z_g$ per cell. Define
+$$
+ L_g=\sum_{j\in g}\sqrt{a_j}L_{jj},\qquad
+ (\mathsf PL)_{jj}=\sqrt{a_j}L_g,\qquad
+ V=\|(I-\mathsf P)L\|_2^2
+   =1-\sum_g\|L_g\|_2^2.
+ \tag{750.1}
+$$
+For root fidelity $F=\|\sqrt\rho\sqrt{\bar\rho}\|_1$,
+$$
+ 1-V\leq F\leq(1-V)^{1/4},\qquad
+ \frac V4\leq1-F\leq V.
+ \tag{750.2}
+$$
+Consequently, with $d(A,B)=\frac12\|A-B\|_1$,
+$$
+ 1-(1-V)^{N/4}
+ \leq d(\rho^{\otimes N},\bar\rho^{\otimes N})
+ \leq\sqrt{1-(1-V)^{2N}}
+ \leq\min\{1,\sqrt{2NV}\}.
+ \tag{750.3}
+$$
+For any sequence of such data and positive integers $N$, the error of the specified decoder $D^{\otimes N}$ tends to zero if and only if $NV\to0$. The constants $1/4$ and $1$ in (750.2) are both asymptotically sharp within physical retained-qubit experiments.
+
+**Proof.** The formula for $\mathsf P$ follows by orthogonal projection onto the unit vector $(\sqrt{a_j})_{j\in g}$ in each cell. Put $K=\sqrt{\bar\rho}$. By (744.5),
+$$
+ K_{jj}=\sqrt{a_j}\sqrt{R_g},\qquad K_{ij}=0\quad(i\ne j),
+$$
+so $K\in\operatorname{ran}\mathsf P$. Operator Cauchy–Schwarz and positivity of the principal blocks of $L^2=\rho$ give
+$$
+ 0\leq L_g^2
+ \leq\sum_{j\in g}L_{jj}^2
+ \leq\sum_{j\in g}(L^2)_{jj}=R_g.
+ \tag{750.4}
+$$
+Here $L_g\geq0$, since every $L_{jj}\geq0$. Operator monotonicity of the square root therefore implies $L_g\leq\sqrt{R_g}$, and hence $K\geq\mathsf PL\geq0$.
+
+Set $\alpha=\operatorname{Tr}LK$. Orthogonality, the preceding order relation, and Hilbert–Schmidt Cauchy–Schwarz imply
+$$
+ 1-V=\operatorname{Tr}(\mathsf PL)^2
+ \leq\operatorname{Tr}(\mathsf PL)K=\alpha
+ \leq\|\mathsf PL\|_2\|K\|_2=\sqrt{1-V}.
+ \tag{750.5}
+$$
+Certainly $F\geq\alpha$. Choose a unitary $U$ attaining $|\operatorname{Tr}LKU|=F$, extending a polar partial isometry on the kernel if necessary. Factoring the trace into two Hilbert–Schmidt factors gives
+$$
+ \begin{aligned}
+ F^2
+ &=\left|\operatorname{Tr}
+ (\rho^{1/4}\bar\rho^{1/4})
+ (\bar\rho^{1/4}U\rho^{1/4})\right|^2\\
+ &\leq\operatorname{Tr}LK\,
+       \operatorname{Tr}L U^*KU
+ \leq\alpha.
+ \end{aligned}
+ \tag{750.6}
+$$
+The last step uses $\|L\|_2=\|K\|_2=1$. Combining (750.5)–(750.6) proves the first pair of bounds in (750.2). The second follows from $(1-V)^{1/4}\leq1-V/4$. Tensor multiplicativity of root fidelity and $1-F\leq d\leq\sqrt{1-F^2}$ prove (750.3). Its lower bound is at least $1-e^{-NV/4}$, proving necessity of $NV\to0$; its upper bound proves sufficiency.
+
+For sharpness take $R=E=\mathbb C^2$, merge both environmental labels, and use the faithful reference
+$$
+ \sigma_t=\frac{I_R}{2}\otimes
+       \operatorname{diag}(1-t^2,t^2),\qquad 0<t<1/4.
+$$
+Define
+$$
+ q_t=(1-t)\sqrt{1-t^2}+t^2,\qquad
+ r_t=(1-t)(1-t^2)+t^3.
+$$
+For $\rho_t^-=(I_R/2)\otimes|\psi_t\rangle\langle\psi_t|$, where
+$|\psi_t\rangle=\sqrt{1-t}|0\rangle+\sqrt t|1\rangle$, direct evaluation of (750.1) and the fidelity gives
+$$
+ 1-V_t^-=q_t^2,\qquad (F_t^-)^2=r_t,
+ \qquad
+ V_t^-=2t+O(t^2),\quad 1-F_t^-=t/2+O(t^2).
+$$
+Thus $(1-F_t^-)/V_t^-\to1/4$. For the diagonal source
+$$
+ \rho_t^+=(1-t)|00\rangle\langle00|+t|11\rangle\langle11|,
+$$
+the same reference and actual encoder give
+$$
+ 1-V_t^+=r_t,\qquad F_t^+=q_t,
+ \qquad V_t^+=t+O(t^2),\quad 1-F_t^+=t+O(t^2),
+$$
+so $(1-F_t^+)/V_t^+\to1$. In both cases $\bar\rho_t$ is the actual ordinary return for the retained partial trace, and both retained marginals have rank two. $\square$
+
+The equivalence in Theorem 750.1 concerns this matched product decoder. It is not a lower bound on all common collective reverse channels. The distinction is already substantive in §§691, 694, 709, 721 and 725, and will be exact again in §753.
+
+## 751. Coherent root variance, true entropy and finite output dimension
+
+**Theorem 751.1 (exact support and entropy accounting).** In the setting of Theorem 750.1, no positive lower bound on the source eigenvalues is required. One has
+$$
+ \operatorname{supp}\rho\subseteq\operatorname{supp}\bar\rho,
+ \qquad
+ \Delta-\Delta_C=D(\rho\Vert\bar\rho).
+ \tag{751.1}
+$$
+In particular, the expression in (745.4) is exactly $D(\rho\Vert\bar\rho)$, including the pinching charge $D(\rho\Vert\rho^d)$. The following are equivalent:
+$$
+ \Delta=\Delta_C,qquad \rho=\bar\rho,qquad V=0.
+ \tag{751.2}
+$$
+
+**Proof.** Positivity gives $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho^d$, for example by the finite pinching inequality. Also $X_j\leq R_g$ for every $j\in g$. Since $a_j>0$ and $\bar\rho_{jj}=a_jR_g$, these facts prove the support inclusion in (751.1).
+
+All logarithmic expectations below are consequently finite on their relevant supports. Within a cell the block logarithms obey
+$$
+ \log(a_jR_g)-\log(w_j\eta_a)
+ =\log R_g-\log(W_g\eta_a).
+$$
+This is a difference of logarithms; commutation of $R_g$ and $\eta_a$ is unnecessary. Summing its expectation against $X_j$ gives
+$$
+ \begin{aligned}
+ D(\rho\Vert\sigma)-D(\rho\Vert\bar\rho)
+ &=\sum_g\operatorname{Tr}R_g
+             \bigl(\log R_g-\log(W_g\eta_a)\bigr)\\
+ &=D(\rho_C\Vert\sigma_C).
+ \end{aligned}
+$$
+Subtracting the unchanged retained term $D(P\Vert Q)$ proves (751.1). Expanding $D(\rho\Vert\bar\rho)$ first across the label pinching and then across each cell gives precisely (745.4). Equality in relative entropy gives $\rho=\bar\rho$, while (750.2) gives the equivalence with $V=0$. $\square$
+
+The support conventions cover the boundary exactly. A zero reference eigenvalue is omitted, since a supported source has no component there. A positive-reference label with $X_j=0$ is retained in the cell weights: its decoded block may become positive when another label in that cell has nonzero source mass. If $R_g=0$, all source diagonal blocks in that cell, and all their cross blocks, vanish; the entire cell contributes zero. Singular $\eta_a$ are treated on their supports. None of these cases requires $\operatorname{supp}\bar\rho\subseteq\operatorname{supp}\rho$ or finiteness of $D(\bar\rho\Vert\rho)$.
+
+**Theorem 751.2 (coherent root variance and a floor-free dimension criterion).** Put
+$$
+ S_j=\frac{L_{jj}}{\sqrt{w_j}},\qquad
+ S_g=\sum_{j\in g}\frac{w_j}{W_g}S_j,\qquad
+ \Gamma=\sum_{i\ne j}\|L_{ij}\|_2^2.
+$$
+The sum defining $\Gamma$ uses ordered pairs, including different types. Then
+$$
+ V=\Gamma+\sum_g\sum_{j\in g}w_j\|S_j-S_g\|_2^2.
+ \tag{751.3}
+$$
+Suppose $\Delta>0$. Choose any Hermitian baseline $S_a^0$ supported on $\eta_a$, and at most $J$ Hermitian centers $c_{a,\ell}$ per type. Define
+$$
+ Z_j=\frac{S_j-S_a^0}{\sqrt\Delta},\qquad
+ d_j=\min_{1\leq\ell\leq J}\|Z_j-c_{a,\ell}\|_2,\qquad
+ U_{\rm r}(s)=\sum_jw_jd_j^2\mathbf1_{\{d_j>s\}}.
+ \tag{751.4}
+$$
+For every $s,\varepsilon>0$, there is a partition, implemented by the same Kraus construction as §744, such that
+$$
+ \frac V\Delta\leq
+ h:=\frac\Gamma\Delta+\varepsilon^2+U_{\rm r}(s),\qquad
+ \dim E'\leq rkJ\left[
+ \left\lceil\left(1+\frac{2s}{\varepsilon}\right)^{4k^2}\right\rceil+1
+ \right].
+ \tag{751.5}
+$$
+Both retained marginals and the recomputed ordinary benchmark are preserved exactly, and $D$ returns the reference and benchmark exactly.
+
+**Proof.** Orthogonality of all matrix blocks, followed by the weighted variance identity in each cell, proves (751.3). Each $S_j$ is Hermitian on $\operatorname{supp}\eta_a$, a real Hilbert space of dimension at most $(2k)^2$. Assign labels to nearest centers, breaking ties consistently. Cover the radius-$s$ ball of displacements about each center by an $\varepsilon$-net with at most $(1+2s/\varepsilon)^{4k^2}$ points. Use the resulting central cells and one tail cell per center. The center plus the net point is a representative for a central cell; the center itself is a tail representative. Since a weighted mean minimizes squared distance,
+$$
+ \sum_g\sum_{j\in g}w_j\|Z_j-Z_g\|_2^2
+ \leq\varepsilon^2+U_{\rm r}(s).
+$$
+Equation (751.3) and the count of occupied cells give (751.5). The channels are actual label grouping and weighted splitting, so (744.3)–(744.5) apply without alteration. $\square$
+
+For the intrinsic form of this distortion, let $L^0$ have $j$-block $\sqrt{w_j}S_a^0$ and zero cross blocks, and put $A=(L-L^0)/\sqrt\Delta$. Since $L^0\in\operatorname{ran}\mathsf P$,
+$$
+ \frac V\Delta
+ =\|(I-\mathsf P)A\|_2^2
+ =\|A\|_2^2-\|\mathsf PA\|_2^2
+ =\frac\Gamma\Delta+
+       \sum_g\sum_{j\in g}w_j\|Z_j-Z_g\|_2^2.
+ \tag{751.6}
+$$
+Thus for a prescribed sequence of partitions, vanishing matched product error and $\liminf N\Delta>0$ force this normalized distortion to vanish. Conversely, it suffices when $N\Delta$ is bounded. The moving-center tail hypothesis is a sufficient construction of small distortion; it is not asserted to be necessary.
+
+There are two simultaneous quantitative consequences. First, (750.2) gives
+$$
+ \|\rho-\bar\rho\|_1\leq2\sqrt{2V},\qquad
+ d(\rho^{\otimes N},\bar\rho^{\otimes N})
+ \leq\min\{1,\sqrt{2Uh}\}quad(N\Delta\leq U).
+ \tag{751.7}
+$$
+Second, fix the strict-score margin of §743 and write
+$\gamma_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If
+$$
+ e^2>(6+\eta)\Delta>0,\qquad h\leq\gamma_\eta^2/8,
+ \tag{751.8}
+$$
+then $e_C\geq e-2\sqrt{2V}>\sqrt{6+\eta/2}\sqrt\Delta$. Equality in data processing excludes $\Delta_C=0$, so the actual compressed score satisfies $e_C^2/\Delta_C>6+\eta/2$.
+
+In particular, for a family with fixed $r,k,J$, the conditions
+$$
+ \Gamma_n/\Delta_n\longrightarrow0,\qquad
+ \lim_{s\to\infty}\sup_n U_{{\rm r},n}(s)=0
+ \tag{751.9}
+$$
+give, for each prescribed $\zeta>0$, finite $U>0$ and fixed strict-score margin, one finite dimension bound with simultaneous source reverse error at most $\zeta$ for all $N\Delta_n\leq U$ and all sufficiently large $n$, while preserving that score margin as in (751.8). Choose $h\leq\min\{\zeta^2/(2U),\gamma_\eta^2/8\}$ in (751.5). No source floor appears. The dimension may depend on the desired error; a single fixed dimension with vanishing error is not claimed. This positive criterion does not remove the need for a substantive tail assumption highlighted by §748.
+
+## 752. A physical two-by-two separation at an opening source support
+
+**Theorem 752.1 (collision control does not replace root control).** Let $R=E=\mathbb C^2$, use the retained partial trace as the original channel, and take $\sigma=I_4/4$. In environmental block order let
+$$
+ (\rho_t)_{00}=\operatorname{diag}(1/2-t,t),\qquad
+ (\rho_t)_{11}=\operatorname{diag}(1/2,0),\qquad
+ (\rho_t)_{01}=0,\qquad 0<t<1/4.
+ \tag{752.1}
+$$
+Merge the two environmental labels. Then, exactly,
+$$
+ P_t=\operatorname{diag}(1-t,t),\qquad Q=I_R/2,\qquad
+ C\rho_t=CY_t=Y_{C,t}=P_t,
+$$
+$$
+ Y_t=\bar\rho_t=P_t\otimes I_E/2,\qquad
+ \Delta_{C,t}=0.
+ \tag{752.2}
+$$
+The defect, true loss and lost root energy are
+$$
+ \begin{aligned}
+ E_{C,t}&=4t^2,\\
+ \Delta_t
+ &=t\log2+(1/2-t)\log(1-2t)-(1-t)\log(1-t)\\
+ &=t\log2+O(t^2),\\
+ V_t&=\frac t2+
+       \frac12\left(\sqrt{1/2-t}-\sqrt{1/2}\right)^2
+     =\frac{1-\sqrt{1-2t}}2.
+ \end{aligned}
+ \tag{752.3}
+$$
+Hence
+$$
+ \frac{E_{C,t}}{\Delta_t}\longrightarrow0,
+ \qquad
+ \frac{V_t}{\Delta_t}\longrightarrow\frac1{2\log2}>0.
+ \tag{752.4}
+$$
+The same separation holds with a source faithful on the full physical product at every $t$.
+
+**Proof.** The reference has the structure of §744 with one type, $F_a=\mathbb C$, $\eta_a=I_R/2$, and $w_0=w_1=1/2$. Thus $C$ discards the environment and $D$ inserts a fair environmental label. Computing the ordinary return from the actual $P_t,Q,\sigma$ gives (752.2).
+
+The four diagonal entries of $\rho_t-Y_t$ are $-t/2,t/2,t/2,-t/2$. Since $Q_\sigma(H)=4\|H\|_2^2$, (745.2) gives $E_{C,t}=4t^2$. Directly subtracting $D(P_t\Vert I_R/2)$ from $D(\rho_t\Vert I_4/4)$ gives the displayed $\Delta_t$. Equivalently it is exactly $D(\rho_t\Vert Y_t)$ by (751.1). For the two-label root projection,
+$$
+ V_t=\frac12\|(\sqrt{\rho_t})_{00}
+                         -(\sqrt{\rho_t})_{11}\|_2^2,
+$$
+which gives (752.3) and then (752.4).
+
+For an explicit strictly positive version, replace only the rare retained-coordinate masses by
+$$
+ (\rho_t^{\rm f})_{00}=\operatorname{diag}(1/2-t,t-t^2),
+ \qquad
+ (\rho_t^{\rm f})_{11}=\operatorname{diag}(1/2,t^2).
+ \tag{752.5}
+$$
+Every diagonal entry is positive, and its retained marginal is still exactly $P_t$. Consequently (752.2) remains exact with the same actual $Y_t,Y_{C,t}$, not a frozen surrogate. Writing $H_2(t)=-t\log t-(1-t)\log(1-t)$, direct calculation gives
+$$
+ \begin{aligned}
+ \Delta_t^{\rm f}&=\Delta_t-tH_2(t)\sim t\log2,\\
+ E_{C,t}^{\rm f}&=4t^2(1-2t+2t^2),\\
+ V_t^{\rm f}&=V_t-t\sqrt{t-t^2}\sim t/2,\\
+ d(\rho_t^{\rm f},\rho_t)&=t^2.
+ \end{aligned}
+ \tag{752.6}
+$$
+This proves the faithful separation as well. Its best source floor relative to $\sigma$ is $4t^2$, which tends to zero. $\square$
+
+This is a counterexample to removing the common floor from §747 while retaining only $E_C=o(\Delta)$. It does not contradict §747 itself or the root criterion of §750. It is also outside the strict-super-six class: in (752.1), $e_t=2t$ and $e_t^2/\Delta_t\to0$.
+
+## 753. Exact critical reverse deficiency and an attaining collective decoder
+
+**Theorem 753.1 (the three-label Poisson limit).** For the actual physical experiment of §752, let $t\downarrow0$ and $Nt\to\nu\in(0,\infty)$. Then
+$$
+ d(\rho_t^{\otimes N},Y_t^{\otimes N})
+ \longrightarrow1-e^{-\nu/2}.
+ \tag{753.1}
+$$
+Define the common reverse deficiency, in half trace norm, by
+$$
+ \delta_N(t)=\inf_{\mathcal K\ {\rm CPTP}}
+ \max_{X\in\{\rho_t,\sigma,Y_t\}}
+ d\!\left(\mathcal K((CX)^{\otimes N}),X^{\otimes N}\right).
+ \tag{753.2}
+$$
+The infimum allows all collective joint reverse channels and uses one channel for all three labels. Its exact limit is
+$$
+ \delta_N(t)\longrightarrow\frac{1-e^{-\nu/2}}2.
+ \tag{753.3}
+$$
+An explicit physical decoder attains this limit. Equivalently, if $N\Delta_t\to\lambda\in(0,\infty)$, the two limits are $1-e^{-\lambda/(2\log2)}$ and $(1-e^{-\lambda/(2\log2)})/2$. All these conclusions also hold for the faithful source (752.5), with its true loss $\Delta_t^{\rm f}$.
+
+**Proof.** All states here are diagonal, so their half trace distances are total variations of their physical joint laws. Conditional on retained value $0$, the source environmental probabilities are
+$$
+ \left(\frac{1/2-t}{1-t},\frac{1/2}{1-t}\right)
+ =\left(\frac12-\frac{t}{2(1-t)},
+         \frac12+\frac{t}{2(1-t)}\right).
+$$
+Replace this conditional law by a fair coin, leaving the retained law $P_t$ and the deterministic first environmental label at retained value $1$ unchanged. Call the resulting state $\widetilde\rho_t$. Relative entropy bounded by the classical chi-square divergence gives
+$$
+ D(\rho_t\Vert\widetilde\rho_t)
+ \leq\frac{t^2}{1-t},\qquad
+ d(\rho_t^{\otimes N},\widetilde\rho_t^{\otimes N})
+ \leq\epsilon_{N,t}:=\sqrt{\frac{Nt^2}{2(1-t)}}\longrightarrow0.
+ \tag{753.4}
+$$
+The second inequality is Pinsker's inequality with natural logarithms.
+
+The retained string has the same law under $\widetilde\rho_t^{\otimes N}$ and $Y_t^{\otimes N}$. If it contains $K$ ones, the former has a deterministic environmental label at those $K$ positions, whereas the latter has independent fair labels there. Their other conditional environmental labels coincide. The conditional total variation is exactly $1-2^{-K}$. Averaging $K\sim\operatorname{Bin}(N,t)$ gives the finite identity
+$$
+ d(\widetilde\rho_t^{\otimes N},Y_t^{\otimes N})
+ =\mathbb E(1-2^{-K})=1-(1-t/2)^N.
+ \tag{753.5}
+$$
+The true distance differs from (753.5) by at most $\epsilon_{N,t}$, proving (753.1).
+
+For the lower bound in (753.3), the compressed source and ordinary benchmark are exactly the same state $P_t^{\otimes N}$. Every common channel therefore gives the same output $\Omega_N$ on those two labels. The triangle inequality yields, at every finite $N,t$,
+$$
+ \delta_N(t)\geq\frac12d(\rho_t^{\otimes N},Y_t^{\otimes N}).
+ \tag{753.6}
+$$
+This bound applies to arbitrary quantum outputs and all collective CPTP maps.
+
+To attain the limit, measure the compressed retained string $x\in\{0,1\}^N$, preserve that classical string, and let $K(x)$ be its number of ones. On the event $K(x)\leq N/4$, draw one fair global coin. On its first outcome prepare the whole environmental string from the actual conditional law of $\rho_t^{\otimes N}$ given $x$; on its second prepare it from the conditional law of $Y_t^{\otimes N}$ given $x$. In the first branch the environmental labels are independent with the biased probabilities above at retained zeros and the first label deterministically at retained ones. In the second branch they are all fair. The single coin mixes the two whole conditional laws. On $K(x)>N/4$, prepare independent fair environmental labels. These measurement and preparation rules define one CPTP channel $\mathcal K_{N,t}$ on every input.
+
+If the sparse branch were used on every string, the output on $P_t^{\otimes N}$ would be the exact midpoint
+$$
+ M_N=\tfrac12(\rho_t^{\otimes N}+Y_t^{\otimes N}).
+$$
+Switching to the dense branch changes that output by at most
+$$
+ \alpha_{N,t}=\Pr_{\operatorname{Bin}(N,t)}(K>N/4)\leq4t.
+$$
+Thus each source or benchmark reconstruction error is at most $d(\rho_t^{\otimes N},Y_t^{\otimes N})/2+4t$. On the reference input $(I_R/2)^{\otimes N}$ the dense branch is precisely the correct reference conditional preparation. Its error is at most
+$$
+ \beta_N=\Pr_{\operatorname{Bin}(N,1/2)}(K\leq N/4)
+ \leq4/N,
+$$
+by Chebyshev's inequality. Consequently
+$$
+ \frac12d(\rho_t^{\otimes N},Y_t^{\otimes N})
+ \leq\delta_N(t)
+ \leq\max\left\{
+ \frac12d(\rho_t^{\otimes N},Y_t^{\otimes N})+4t,\frac4N
+ \right\}.
+ \tag{753.7}
+$$
+Equations (753.1) and (753.7) prove the exact limiting optimum and its attainment by the displayed decoder. This reverse channel uses the retained string and is allowed joint authority; no environment-only claim is involved. The matched environmental product decoder instead returns $Y_t^{\otimes N}$ on the source and has the larger limit (753.1).
+
+Finally, (752.6) and the tensor triangle inequality give
+$$
+ d((\rho_t^{\rm f})^{\otimes N},\rho_t^{\otimes N})\leq Nt^2\longrightarrow0.
+$$
+The compressed three-label experiment, reference and ordinary benchmark are exactly unchanged. Thus both its pair distance and its optimal common deficiency differ from the supported versions by at most $Nt^2$; the same decoder attains the limit. Since $\Delta_t^{\rm f}/t\to\log2$, the stated true-loss parametrization also follows. $\square$
+
+These proofs extend the actual cell experiment of §§743–749. They retain its benchmark and Umegaki loss throughout. A local in-memory replay checked 45 exact rational identities for the two quadratic defects in §752, the faithful perturbation distance, and the finite binomial identity (753.5); the general support, entropy, fidelity, dimension and limit assertions are proved above. The positive compression statement remains conditional on the root tail hypothesis and, for score transfer, on an actual strict-super-six input. No existence of such an input or solution of unrestricted compression is asserted.
+
+## 追加锚（本行以下为增补区）

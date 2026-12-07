@@ -1,0 +1,70 @@
+**Theorem 751.2 (coherent root variance and a floor-free dimension criterion).** Put
+$$
+ S_j=\frac{L_{jj}}{\sqrt{w_j}},\qquad
+ S_g=\sum_{j\in g}\frac{w_j}{W_g}S_j,\qquad
+ \Gamma=\sum_{i\ne j}\|L_{ij}\|_2^2.
+$$
+The sum defining $\Gamma$ uses ordered pairs, including different types. Then
+$$
+ V=\Gamma+\sum_g\sum_{j\in g}w_j\|S_j-S_g\|_2^2.
+ \tag{751.3}
+$$
+Suppose $\Delta>0$. Choose any Hermitian baseline $S_a^0$ supported on $\eta_a$, and at most $J$ Hermitian centers $c_{a,\ell}$ per type. Define
+$$
+ Z_j=\frac{S_j-S_a^0}{\sqrt\Delta},\qquad
+ d_j=\min_{1\leq\ell\leq J}\|Z_j-c_{a,\ell}\|_2,\qquad
+ U_{\rm r}(s)=\sum_jw_jd_j^2\mathbf1_{\{d_j>s\}}.
+ \tag{751.4}
+$$
+For every $s,\varepsilon>0$, there is a partition, implemented by the same Kraus construction as §744, such that
+$$
+ \frac V\Delta\leq
+ h:=\frac\Gamma\Delta+\varepsilon^2+U_{\rm r}(s),\qquad
+ \dim E'\leq rkJ\left[
+ \left\lceil\left(1+\frac{2s}{\varepsilon}\right)^{4k^2}\right\rceil+1
+ \right].
+ \tag{751.5}
+$$
+Both retained marginals and the recomputed ordinary benchmark are preserved exactly, and $D$ returns the reference and benchmark exactly.
+
+**Proof.** Orthogonality of all matrix blocks, followed by the weighted variance identity in each cell, proves (751.3). Each $S_j$ is Hermitian on $\operatorname{supp}\eta_a$, a real Hilbert space of dimension at most $(2k)^2$. Assign labels to nearest centers, breaking ties consistently. Cover the radius-$s$ ball of displacements about each center by an $\varepsilon$-net with at most $(1+2s/\varepsilon)^{4k^2}$ points. Use the resulting central cells and one tail cell per center. The center plus the net point is a representative for a central cell; the center itself is a tail representative. Since a weighted mean minimizes squared distance,
+$$
+ \sum_g\sum_{j\in g}w_j\|Z_j-Z_g\|_2^2
+ \leq\varepsilon^2+U_{\rm r}(s).
+$$
+Equation (751.3) and the count of occupied cells give (751.5). The channels are actual label grouping and weighted splitting, so (744.3)–(744.5) apply without alteration. $\square$
+
+For the intrinsic form of this distortion, let $L^0$ have $j$-block $\sqrt{w_j}S_a^0$ and zero cross blocks, and put $A=(L-L^0)/\sqrt\Delta$. Since $L^0\in\operatorname{ran}\mathsf P$,
+$$
+ \frac V\Delta
+ =\|(I-\mathsf P)A\|_2^2
+ =\|A\|_2^2-\|\mathsf PA\|_2^2
+ =\frac\Gamma\Delta+
+       \sum_g\sum_{j\in g}w_j\|Z_j-Z_g\|_2^2.
+ \tag{751.6}
+$$
+Thus for a prescribed sequence of partitions, vanishing matched product error and $\liminf N\Delta>0$ force this normalized distortion to vanish. Conversely, it suffices when $N\Delta$ is bounded. The moving-center tail hypothesis is a sufficient construction of small distortion; it is not asserted to be necessary.
+
+There are two simultaneous quantitative consequences. First, (750.2) gives
+$$
+ \|\rho-\bar\rho\|_1\leq2\sqrt{2V},\qquad
+ d(\rho^{\otimes N},\bar\rho^{\otimes N})
+ \leq\min\{1,\sqrt{2Uh}\}quad(N\Delta\leq U).
+ \tag{751.7}
+$$
+Second, fix the strict-score margin of §743 and write
+$\gamma_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If
+$$
+ e^2>(6+\eta)\Delta>0,\qquad h\leq\gamma_\eta^2/8,
+ \tag{751.8}
+$$
+then $e_C\geq e-2\sqrt{2V}>\sqrt{6+\eta/2}\sqrt\Delta$. Equality in data processing excludes $\Delta_C=0$, so the actual compressed score satisfies $e_C^2/\Delta_C>6+\eta/2$.
+
+In particular, for a family with fixed $r,k,J$, the conditions
+$$
+ \Gamma_n/\Delta_n\longrightarrow0,\qquad
+ \lim_{s\to\infty}\sup_n U_{{\rm r},n}(s)=0
+ \tag{751.9}
+$$
+give, for each prescribed $\zeta>0$, finite $U>0$ and fixed strict-score margin, one finite dimension bound with simultaneous source reverse error at most $\zeta$ for all $N\Delta_n\leq U$ and all sufficiently large $n$, while preserving that score margin as in (751.8). Choose $h\leq\min\{\zeta^2/(2U),\gamma_\eta^2/8\}$ in (751.5). No source floor appears. The dimension may depend on the desired error; a single fixed dimension with vanishing error is not claimed. This positive criterion does not remove the need for a substantive tail assumption highlighted by §748.
+

@@ -1,0 +1,91 @@
+**Theorem 750.1 (lost root energy and matched product reversal).** Work with the actual structured reference, environmental cell encoder $C$, and environmental decoder $D$ of §§744–745, at Theory revision `896bdaec2d1514994bb59e5960af9338197662e9`. The source is any state supported on the reference, including singular sources and coherences between different labels or types. Keep the original retained marginals $P,Q$, ordinary benchmarks $Y,Y_C$, and true loss $\Delta$ of §742. Write $\bar\rho=DC\rho$, $L=\sqrt\rho$, and $a_j=w_j/W_g$ for $j\in g$.
+
+Let $\mathsf P$ be the Hilbert–Schmidt orthogonal projection onto block-diagonal matrices whose $j$-block in a cell $g$ is $\sqrt{a_j}Z_g$, with one common matrix $Z_g$ per cell. Define
+$$
+ L_g=\sum_{j\in g}\sqrt{a_j}L_{jj},\qquad
+ (\mathsf PL)_{jj}=\sqrt{a_j}L_g,\qquad
+ V=\|(I-\mathsf P)L\|_2^2
+   =1-\sum_g\|L_g\|_2^2.
+ \tag{750.1}
+$$
+For root fidelity $F=\|\sqrt\rho\sqrt{\bar\rho}\|_1$,
+$$
+ 1-V\leq F\leq(1-V)^{1/4},\qquad
+ \frac V4\leq1-F\leq V.
+ \tag{750.2}
+$$
+Consequently, with $d(A,B)=\frac12\|A-B\|_1$,
+$$
+ 1-(1-V)^{N/4}
+ \leq d(\rho^{\otimes N},\bar\rho^{\otimes N})
+ \leq\sqrt{1-(1-V)^{2N}}
+ \leq\min\{1,\sqrt{2NV}\}.
+ \tag{750.3}
+$$
+For any sequence of such data and positive integers $N$, the error of the specified decoder $D^{\otimes N}$ tends to zero if and only if $NV\to0$. The constants $1/4$ and $1$ in (750.2) are both asymptotically sharp within physical retained-qubit experiments.
+
+**Proof.** The formula for $\mathsf P$ follows by orthogonal projection onto the unit vector $(\sqrt{a_j})_{j\in g}$ in each cell. Put $K=\sqrt{\bar\rho}$. By (744.5),
+$$
+ K_{jj}=\sqrt{a_j}\sqrt{R_g},\qquad K_{ij}=0\quad(i\ne j),
+$$
+so $K\in\operatorname{ran}\mathsf P$. Operator Cauchy–Schwarz and positivity of the principal blocks of $L^2=\rho$ give
+$$
+ 0\leq L_g^2
+ \leq\sum_{j\in g}L_{jj}^2
+ \leq\sum_{j\in g}(L^2)_{jj}=R_g.
+ \tag{750.4}
+$$
+Here $L_g\geq0$, since every $L_{jj}\geq0$. Operator monotonicity of the square root therefore implies $L_g\leq\sqrt{R_g}$, and hence $K\geq\mathsf PL\geq0$.
+
+Set $\alpha=\operatorname{Tr}LK$. Orthogonality, the preceding order relation, and Hilbert–Schmidt Cauchy–Schwarz imply
+$$
+ 1-V=\operatorname{Tr}(\mathsf PL)^2
+ \leq\operatorname{Tr}(\mathsf PL)K=\alpha
+ \leq\|\mathsf PL\|_2\|K\|_2=\sqrt{1-V}.
+ \tag{750.5}
+$$
+Certainly $F\geq\alpha$. Choose a unitary $U$ attaining $|\operatorname{Tr}LKU|=F$, extending a polar partial isometry on the kernel if necessary. Factoring the trace into two Hilbert–Schmidt factors gives
+$$
+ \begin{aligned}
+ F^2
+ &=\left|\operatorname{Tr}
+ (\rho^{1/4}\bar\rho^{1/4})
+ (\bar\rho^{1/4}U\rho^{1/4})\right|^2\\
+ &\leq\operatorname{Tr}LK\,
+       \operatorname{Tr}L U^*KU
+ \leq\alpha.
+ \end{aligned}
+ \tag{750.6}
+$$
+The last step uses $\|L\|_2=\|K\|_2=1$. Combining (750.5)–(750.6) proves the first pair of bounds in (750.2). The second follows from $(1-V)^{1/4}\leq1-V/4$. Tensor multiplicativity of root fidelity and $1-F\leq d\leq\sqrt{1-F^2}$ prove (750.3). Its lower bound is at least $1-e^{-NV/4}$, proving necessity of $NV\to0$; its upper bound proves sufficiency.
+
+For sharpness take $R=E=\mathbb C^2$, merge both environmental labels, and use the faithful reference
+$$
+ \sigma_t=\frac{I_R}{2}\otimes
+       \operatorname{diag}(1-t^2,t^2),\qquad 0<t<1/4.
+$$
+Define
+$$
+ q_t=(1-t)\sqrt{1-t^2}+t^2,\qquad
+ r_t=(1-t)(1-t^2)+t^3.
+$$
+For $\rho_t^-=(I_R/2)\otimes|\psi_t\rangle\langle\psi_t|$, where
+$|\psi_t\rangle=\sqrt{1-t}|0\rangle+\sqrt t|1\rangle$, direct evaluation of (750.1) and the fidelity gives
+$$
+ 1-V_t^-=q_t^2,\qquad (F_t^-)^2=r_t,
+ \qquad
+ V_t^-=2t+O(t^2),\quad 1-F_t^-=t/2+O(t^2).
+$$
+Thus $(1-F_t^-)/V_t^-\to1/4$. For the diagonal source
+$$
+ \rho_t^+=(1-t)|00\rangle\langle00|+t|11\rangle\langle11|,
+$$
+the same reference and actual encoder give
+$$
+ 1-V_t^+=r_t,\qquad F_t^+=q_t,
+ \qquad V_t^+=t+O(t^2),\quad 1-F_t^+=t+O(t^2),
+$$
+so $(1-F_t^+)/V_t^+\to1$. In both cases $\bar\rho_t$ is the actual ordinary return for the retained partial trace, and both retained marginals have rank two. $\square$
+
+The equivalence in Theorem 750.1 concerns this matched product decoder. It is not a lower bound on all common collective reverse channels. The distinction is already substantive in §§691, 694, 709, 721 and 725, and will be exact again in §753.
+
