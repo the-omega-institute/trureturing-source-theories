@@ -1,0 +1,98 @@
+**Theorem 868.1 (Sharp coefficient with a logarithmic rate condition).** Use the physical states of §865 with source cross block as in Proposition 866.2 and zero main-window energy. Let $d_{\min}$ be the smallest eigenvalue among tail columns with nonzero coupling to the reference low main block. If all the couplings vanish use $d_{\min}=1$. Define
+$$
+\Lambda=\log(1/h^2),\qquad
+\kappa=1+\frac{\log(1/d_{\min})}{\Lambda}.
+$$
+If $t^2\kappa\to0$, then along positive-loss sequences
+$$
+\limsup\frac{e^2}{\Delta}\le4\gamma,
+\qquad
+\gamma=\frac{\|Pv\|^2}{\langle v,Pv\rangle}.
+$$
+The source coherence is arbitrary subject to positivity. The bound is attained in this class at the fixed retained data.
+
+*Proof.* Write $s_i$ for the eigenvalues of the exact main density $S=c\tau_t$, $d_j$ for those of $H_D$, and $b=J_r\sqrt{H_D}$. Put $\pi=\langle v,Pv\rangle$, $a_P=\log(\lambda_{\max}(P)/\lambda_{\min}(P))$, and $\ell_{ij}=\log(s_i/d_j)-a_P$. The minimum $\ell_*$ of these numbers over the full tail tends to infinity. Each block $X_{ij}$ acts between two retained qubits. By Lemma 867.1 and the scalar divided differences in bases diagonalizing $P,S,H_D$, the source entropy obeys
+$$
+D(A\Vert A_0)\ge\mathscr Q(X)
+=\sum_{i,j}\frac{\ell_{ij}}{s_i}\operatorname{Tr}(X_{ij}^*P^{-1}X_{ij}).
+$$
+Indeed the divided difference at $p_as_i,p_bd_j$ is at least $\ell_{ij}/(p_as_i)$ once $d_j<p_as_i/p_b$.
+
+Use the scalar kernels
+$$
+f(y)=\frac{-\log y}{1-y},\qquad
+g(y)=\frac{-\log y-1+y}{(1-y)^2},\qquad
+\rho(y)=\frac{1}{1+\sqrt y},
+$$
+with continuous values at unity. For $y_{ij}=d_j/(h^2s_i)$ and $a_{ij}=tb_{ij}/h$ set $k_{ij}=a_{ij} f(y_{ij})/s_i$. The pure reference energy and the joint quadratic are
+$$
+\mathscr B
+=\pi\sum_{i,j}\frac{|a_{ij}|^2}{s_i}g(y_{ij})=t^2 E_D,
+\qquad
+\mathscr E(X)=\mathscr Q(X)+\mathscr B
+-2\operatorname{Re}\sum_{i,j}\overline{k_{ij}}\langle v,X_{ij}u\rangle .
+$$
+Here $E_D$ uses the exact main density as in the zero main-energy proof of Theorem 865.1.
+
+We first check the scalar inequalities used to estimate the joint quadratic. For $\ell=\Lambda-\log y-a_P\ge8$ let $F_{\ell,y}(z)=\ell|z|^2-2f(y)\operatorname{Re}z+g(y)$. When $0<y\le1$, put $K=-\log y$ and $w=\sqrt y$. Direct substitution gives
+$$
+\frac{(f-\rho)^2}{g-\rho^2}
+=\frac{(K-1+w)^2}{K-2+2w}\le K+1 .
+$$
+At $y=1$ the expression is interpreted continuously. The inequality follows from $K-3+4w-w^2\ge0$, whose left side is zero at $w=1$ and has derivative $-2(1-w)^2/w$. Since $\ell\ge K+2$ eventually, completion of the square gives $|z-\rho|^2\le F_{\ell,y}(z)$. In this range also $f^2/g\le K+2$, since $K-2+(K+2)e^{-K}\ge0$ by differentiation. When $y\ge1$, Lemma 864.2 gives $\rho^2\le g$. The bound $f\le2\rho$ follows from $\log y\le2(\sqrt y-1)$. Hence $f^2/g\le4$ and the exact dual squared norm of the functional $z-\rho$ on this completed quadratic is bounded by
+$$
+\frac1\ell+\frac{(\rho-f/\ell)^2}{g-f^2/\ell}
+\le\frac1\ell+\frac1{1-4/\ell}
+\le1+\frac9\ell .
+$$
+This uses $0\le\rho-f/\ell\le\rho$. In both ranges the resulting inequality is $|z-\rho|^2\le(1+9/\ell)F_{\ell,y}(z)$.
+
+On active columns the bounds on $f^2/g$ imply
+$$
+1-\frac{f(y_{ij})^2}{\ell_{ij}g(y_{ij})}\ge\frac{1}{C\kappa}
+$$
+for a uniform $C$. For $y\le1$ use $\ell-K=\Lambda-a_P$ and $\ell\le\log(1/d_{\min})+C$ there. For $y\ge1$ use $\ell\ge8$. Inactive columns have $a_{ij}=k_{ij}=0$. Cauchy–Schwarz applied to the cross term in $\mathscr E$ gives
+$$
+\mathscr Q(X)+\mathscr B\le C\kappa\,\mathscr E(X).
+$$
+
+For the residual, write $X_{ij}=z_{ij}P|v\rangle\langle u|+X^\perp_{ij}$ in the orthogonal splitting for the retained $P^{-1}$ inner product. Thus $z_{ij}=\langle v,X_{ij}u\rangle/\pi$. The leading recovered cross block has entries $T_{ij}=P|v\rangle\langle u|\,a_{ij}\rho(y_{ij})$. The scalar inequality applied to $z_{ij}/a_{ij}$ bounds the parallel difference. When $a_{ij}=0$ the same bound follows directly from $\ell_{ij}|z_{ij}|^2$. For any rectangular scalar matrix $Z$, the Schatten product inequality gives $\|Z\|_1^2\le c\sum_{i,j}|Z_{ij}|^2/s_i$ because $\|\sqrt S\|_2^2=c$. The same inequality for $X^\perp$ using $A_G^{1/2}$ gives a trace-norm budget $c/\ell_*$ for the perpendicular energy $\mathscr Q(X^\perp)$. Since $\|P|v\rangle\langle u|\|_1^2=\pi\gamma$, the parallel budget is $c\gamma(1+9/\ell_*)$. Adding the two trace norms and applying Cauchy–Schwarz in the two energies gives
+$$
+2\|X-T\|_1\le
+2\sqrt{c\big(\gamma(1+9/\ell_*)+1/\ell_*\big)}\sqrt{\mathscr E(X)}.
+$$
+
+It remains to transfer the joint quadratic to the physical entropy and recovery. As in Theorem 865.1, write
+$$
+A_\xi=h^2 S+\xi I,\quad D_\xi=H_D+\xi I,\quad
+F_\xi=A_\xi-t^2h^2 bD_\xi^{-1}b^* .
+$$
+Then $(1-Ct^2)A_\xi\le F_\xi\le A_\xi$. The first positive Schur term of the low diagonal logarithm gives $\Delta_0\ge\mathscr B$ exactly. In the cross logarithm use $F_\xi^{-1}thbD_\xi^{-1}$ under the integral. Replacing $F_\xi^{-1}$ by $A_\xi^{-1}$ gives the entries $k_{ij}|v\rangle\langle u|$. The remainder on column $j$ has norm bounded by
+$$
+Ct^3h\|b_{\cdot j}\|_2
+\int_0^\infty\frac{d\xi}{(h^2+\xi)(d_j+\xi)} .
+$$
+The scalar kernels are comparable when their argument is multiplied by a factor from a fixed compact interval of positive numbers. This follows from their resolvent formulas, or from their positive continuous values and asymptotics at zero and infinity. The $s_i$ lie on such an interval. Dividing the squared estimate by a column weight comparable to $\ell_{ij}$ and using the bounds on $f^2/(\ell g)$ therefore gives squared $\mathscr Q$-dual norm at most $Ct^4\mathscr B$ after summing the columns. Only active columns contribute to this estimate. It follows that
+$$
+\Delta\ge\mathscr E(X)-Ct^2\sqrt{\mathscr Q(X)\mathscr B}
+\ge(1-Ct^2\kappa)\mathscr E(X).
+$$
+
+To bound the root error uniformly at the completed energy scale, first observe that $g-f^2/\ell\ge c_0\rho^2$ for a positive fixed $c_0$. When $y\ge1$ use $f^2/g\le4$, $\ell\ge8$ and $g\ge\rho^2$. When $y\le1$, the explicit formula for $g$ gives $g\ge c_1(1+K)$ and the gap factor is at least $(\Lambda-a_P-2)/(\Lambda-a_P+K)$. Their product stays bounded below as $\Lambda\to\infty$. Minimizing the joint quadratic in the source entries now gives
+$$
+\sigma^2:=\sum_{i,j}\frac{|a_{ij}\rho(y_{ij})|^2}{s_i}
+\le C\mathscr E(X).
+$$
+If $M_{ij}=b_{ij}/(\sqrt{d_j}+h\sqrt{s_i})$, then $\sigma=t\|M\|_2$ and $\|M\|_2^2$ is comparable to $\sum_j\|b_{\cdot j}\|_2^2/(h+\sqrt{d_j})^2$. The normalized mixed-root row differs from $tM$ by $O(t^2\sigma)$ in Hilbert–Schmidt norm. Integrate the Schur replacement of $F_\xi^{-1}$ columnwise with square-root weight, using the bound $Ct^2/(h^2+\xi)$ for the resolvent difference. The reversed row has norm $O(h\sigma)$. For the high diagonal trace deficit the bound $Ct^2\sum_j\|b_{\cdot j}\|_2^2/\sqrt{d_j}$ is at most $Ct(h+\sqrt r)\sigma$ by Cauchy–Schwarz, since $\sum_j\|b_{\cdot j}\|_2^2/d_j=\|J_r\|_2^2$ is uniformly bounded. The normalized low diagonal trace deficit is bounded by $C\sigma^2$, using the squared-denominator integral in Theorem 865.1. Finally $\sigma=O(t)$ by the same bound on $J_r$. Expanding the return around the product root gives
+$$
+\|\mathcal R_B(P)-A_0-(T+T^*)\|_1\le C(t+h)\sigma .
+$$
+The product uses the exact $S$ and gives the stated $T$, and the quadratic terms are bounded by the squared Hilbert–Schmidt norm of the root perturbation. Combining this estimate with the trace-norm budget yields
+$$
+e\le\left[
+2\sqrt{c\big(\gamma(1+9/\ell_*)+1/\ell_*\big)}
++C(t+h)
+\right]\sqrt{\mathscr E(X)} .
+$$
+The rate hypothesis proves the asserted bound. The scalar $X=0$ example with $h^2/r\to0$ from Theorem 865.1 has bounded $\kappa$ and attains $4\gamma$. $\square$
+

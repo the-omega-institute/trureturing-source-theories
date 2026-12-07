@@ -1,0 +1,19 @@
+**Proposition 868.2 (Rate on the scalar entropy cancellation sequence).** In the scalar-tail example of the same model take $J_r=1$, $h=e^{-n}$, $r=d=e^{-n^2}$, $t=h^2$, $c=1-d$ and
+$$
+k=th\sqrt d\,\frac{\log(h^2c/d)}{h^2c-d},
+\qquad
+X=\frac{ck}{n^2}P|v\rangle\langle u| .
+$$
+Then the physical score satisfies $n^3e^2/\Delta\to8\gamma$.
+
+*Proof.* The source is faithful eventually since the normalized Schur coupling is $O(h)$. Let $s$ be the positive sine of the rotation that diagonalizes the active reference block with diagonal $h^2c,d$ and off-diagonal $th\sqrt d$. Let $\lambda_+,\lambda_-$ be its eigenvalues and $L=\log(\lambda_+/\lambda_-)$. The two eigenvalue formulas give $s\sim h\sqrt d/c$, $L=n^2-2n+O(1)$ and $k=sL+o(s)$. The last statement also follows from the relative eigenvalue shifts $\log(\lambda_+/(h^2c))=O(s^2)$ and $\log(d/\lambda_-)=O(t^2+s^2)$, and from $th\sqrt d/(h^2c-d)=s(1+O(s^2))$.
+
+In the log-determinant proof of Lemma 867.1 the full integral equals the quadratic term times $1+O(h^2)$ because the operator in the determinant has norm $O(h^2)$ uniformly in the resolvent parameter. The pinched logarithmic divided difference for a main eigenvalue $a=cp_i$ and tail eigenvalue $dp_j$ is $n^2/a+O(1)$. Hence the source cost is $c\pi k^2/n^2+O(s^2)$. The actual mixed reference log entry is $s\sqrt{1-s^2}\,L=k+o(s)$, and the trace pairing is $2c\pi k^2/n^2+o(s^2)$. The diagonal reference cost is $c\pi s^2 L+O(s^2)$, since the high tail diagonal contributes only $O(d(t^2+s^2 L))=o(s^2)$. This gives $\Delta=c\pi s^2(L-L^2/n^2)+O(s^2)\sim2c\pi n s^2$.
+
+The normalized low-main root cross entry is
+$$
+s\sqrt{1-s^2}(\sqrt{\lambda_+}-\sqrt{\lambda_-})/h
+=s\sqrt c+o(s/n).
+$$
+The reverse row has error $O(hs)$ and the two diagonal corrections are $O(s^2+th s)$ by the root estimates in Theorem 867.2. Expanding the product for the actual return, its cross block is $csP|v\rangle\langle u|+o_1(s/n)$ and its diagonal correction is $o_1(s/n)$. The source cross coefficient is $ck/n^2=cs(1-2/n+o(1/n))$. Therefore $e\sim4cs\|Pv\|/n$, giving the limit. $\square$
+
