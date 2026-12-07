@@ -1,0 +1,9 @@
+## 414. A trine obstruction at the double occupation interface
+
+In the physical setting of §411 let $P$ compress the block on
+$(0,5,3)$ to its two interface coordinates $(0,5)$. For three
+distinct positive eigenvalues $\lambda_i$, use the Fourier eigenvectors
+$u_i=(1,\omega^i,\omega^{2i})/\sqrt3$ in this block, where
+$\omega=e^{2\pi i/3}$ and $i\in\{0,1,2\}$.
+Let $A=\sum_i\lambda_i|u_i\rangle\langle u_i|$.
+
