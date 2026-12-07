@@ -4214,3 +4214,80 @@ $$
 All four scalar weights tend uniformly to zero because $\theta_j$ is bounded, $a_j\theta_j^2\le C h^2 b_j$, and $\sup_{0<x\le r}x(1+\log(1/x))^2\to0$. The Hilbert–Schmidt bounds on the bridges and $ta=O(\sqrt{\mathscr E})$ give a combined linear error of norm $o(\sqrt{\mathscr E})$. Its pairing with the weighted source columns costs $o(\mathscr E)$ since their squared norm is $\mu=o(\mathscr E)$ by §892. The four mixed quadratic terms with the principal curves cost $o(\mathscr E)$ by Cauchy–Schwarz over the integrals and the flags using the selected depth factors. The squared quadratic of the sum of the error curves is nonnegative. This yields the same lower bound on $\Delta$ as in §892. The normalized root and product factor estimates in §891 already use only $\epsilon_h\to0$ and now give the asserted conclusions. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 894. Coherent reference tails without a common flag basis
+
+**Lemma 894.1 (Compressed square-root resolvent integral).** Let $N,D>0$ on a finite-dimensional Hilbert space, with $cD\le N\le CD$ for $0<c\le C<\infty$. Let $\Pi$ be any orthogonal projection commuting with $D$. Then
+$$
+\int_0^\infty \|\Pi\sqrt N(N+\xi I)^{-1}v\|^2\,d\xi
+\ \ge\ c_0\|v\|^2\qquad(v\in\operatorname{ran}\Pi)
+$$
+for a constant $c_0>0$ depending only on $c,C$.
+
+*Proof.* Operator monotonicity of the logarithm gives $\|\log N-\log D\|\le K$, where $K=\max(|\log c|,|\log C|)$. Put $\xi=e^y$ and $k(y)=1/(2\cosh(y/2))$. Multiplication of the integrand vector by $e^{y/2}$ gives $\Pi k(y-\log N)v$. Under the unitary Fourier transform in $y$ this becomes $\widehat k(s)\Pi N^{-is}v$ by spectral calculus. The Duhamel formula for the difference of unitary exponentials gives $\|N^{-is}-D^{-is}\|\le K|s|$. Since $\Pi D^{-is}v=D^{-is}v$, the transformed vector has norm at least $|\widehat k(s)|\|v\|/2$ for $|s|\le 1/(2(1+K))$. The function $\widehat k$ is continuous and has strictly positive value at zero since $k$ is positive and integrable. Plancherel therefore gives the asserted lower bound with dimension-independent constant. $\square$
+
+**Theorem 894.2 (Coefficient six for a deep coherent tail).** Keep the main and source hypotheses of Theorem 890.1. In the reference tail of $B/(1-q)$ take
+$$
+N=\begin{pmatrix}
+A_0 & h A_0^{1/2}K^* B_0^{1/2}\\
+h B_0^{1/2}K A_0^{1/2} & h^2 B_0
+\end{pmatrix},
+\quad
+A_0,B_0>0,\quad
+\operatorname{Tr}A_0=\operatorname{Tr}B_0=r.
+$$
+Assume $\|K\|\le\kappa<1$ and $\operatorname{Tr}(B_0^{1/2}K A_0^{1/2})=0$. The forward bridge from the high retained tail space to the low main space is $th J_f A_0^{1/2}$. The reverse bridge from the low retained tail space to the high main space is $th J_b B_0^{1/2}$. The Hilbert–Schmidt norms of $J_f,J_b$ are uniformly bounded. If $\|A_0\|/h^2\to0$, the coefficient-six and common finite-copy recovery conclusions of Theorem 890.1 hold without simultaneous diagonalization of the tail blocks.
+
+*Proof.* Write $D=\operatorname{diag}(A_0,h^2 B_0)$ and let $\Pi_L$ project onto the low retained tail space. We have $(1-\kappa)D\le N\le(1+\kappa)D$. The actual retained marginal is $rQ$ by the trace constraint. Theorem 889.1 and log monotonicity with the upper comparison give the independent $\mathcal H$ and the source penalty with operator
+$$
+L=\operatorname{diag}(-\log A_0,-\log B_0)-C_0 I.
+$$
+Its least eigenvalue $\ell_*$ goes to infinity. The actual marginal split and the baseline tail and marginal estimates are those of §§888–889. Denote the original forward and reverse bridge factors by $F=J_f A_0^{1/2}$ and $G=J_b B_0^{1/2}$. The reference bridge $V$ satisfies $V^*(M+\xi I)^{-1}V\le Ct^2D\le Ct^2N$ by the main resolvent order and the two factors above. The Schur mixed error is therefore bounded by $Ct^2\|X\|_2^2$ as in §891.
+
+For the bottom term use the baseline factor $G_T$ and the squared triangle estimate of §891. Its error is at most $Ct^2(\mathcal H+\mu)$ by §889. For $\xi\le1$, the main inverse lower bound on the original high main projection eliminates the forward bridge from the lower bound for the baseline contribution. The resulting integrand is at least $c t^2$ times the squared Hilbert–Schmidt norm of $\Pi_L\sqrt N(N+\xi I)^{-1}G^*$, with the columns of $G^*$ in the low retained tail space. Here $h$ in the bridge cancels $h^{-1}$ from the row normalization. By Lemma 894.1 the integral over all $\xi$ is bounded below by $c_0\|G\|_2^2$. The integral over $\xi>1$ is bounded by $\|N\|\|G\|_2^2$ since $\|\sqrt N(N+\xi I)^{-1}\|\le\sqrt{\|N\|}/\xi$. Thus we retain $R_b=c_b t^2\|G\|_2^2$ for a fixed $c_b>0$.
+
+Rotate the main graph and retain its diagonal blocks on the incoming curves. In original tail coordinates let $u$ and $v$ be the low and high principal main resolvent curves at zero in the weighted source metric. They have support on the high and low tail spaces respectively. Their sizes satisfy $\|u\|_2\asymp t\|F\|_2/h$ and $\|v\|_2\le Ct h\|G\|_2$. For the first comparison use the fixed floor of the main source and the invertible diagonal block of the main graph rotation on the low main input. Write
+$$
+\Lambda=\log(1/h^2),\qquad J_N=\log(h^2)I-\log N,
+\qquad J_D=\log(h^2)I-\log D.
+$$
+Both depths are positive for small parameters since $\|N\|/h^2\to0$. Their operator-norm difference is at most a constant by log monotonicity. Use the two-scale integrals of §890 on each spectral column of $N$. Their linear integral $k$ and raw quadratic $T$ satisfy
+$$
+\begin{aligned}
+\|k-uJ_N-v(J_N+\Lambda I)\|_2&\le C(\|u\|_2+\|v\|_2),\\
+\big|T-\operatorname{Tr}[(u+v)J_N(u+v)^*]-\Lambda\|v\|_2^2\big|
+&\le C(\|u\|_2+\|v\|_2)^2.
+\end{aligned}
+$$
+These bounds follow by squaring and summing the uniform linear errors and summing the quadratic errors in the spectral basis. They hold even when the number of spectral columns increases. Replacing $J_N$ by $J_D$ costs the same displayed errors by the operator-norm bound. In the leading raw quadratic the mixed term now vanishes because $J_D$ is block diagonal and $u,v$ have disjoint column supports.
+
+Complete the source square exactly with $L$ as in §892. For each eigenvalue $\alpha$ of $A_0$, the forward leading completed coefficient on that column of $u$ is
+$$
+K_\alpha-\frac{K_\alpha^2}{K_\alpha+\Lambda-C_0}
+=\frac{K_\alpha(\Lambda-C_0)}{K_\alpha+\Lambda-C_0},
+\qquad K_\alpha=\log(h^2/\alpha).
+$$
+These coefficients tend uniformly to infinity since $\min_\alpha K_\alpha\to\infty$ and $\Lambda\to\infty$. Keep half their quadratic sum as $R_f$. On a low physical tail column of eigenvalue $\beta$ of $B_0$, the reverse leading coefficient is
+$$
+-\frac{(K_\beta+\Lambda)(\Lambda+C_0)}{K_\beta-C_0},
+\qquad K_\beta=\log(1/\beta),
+$$
+whose negative contribution is bounded by $C(1+\Lambda)^2\|v\|_2^2=o(R_b)$. The leading fitted center $k_0L^{-1}$ for $k_0=uJ_D+v(J_D+\Lambda I)$ has norm at most $C(\|u\|_2+(1+\Lambda)\|v\|_2)$. The replacement of $k_0$ by $k$ in the completed constant thus costs at most $C(\|u\|_2+\|v\|_2)(\|u\|_2+(1+\Lambda)\|v\|_2)$. This is $o(R_f+R_b)$ because $\|u\|_2^2=o(R_f)$ and $(1+\Lambda)^2\|v\|_2^2=o(R_b)$, with zero terms interpreted by the associated bounds. The exact center is also $o(\sqrt{R_f+R_b})$. Let $\mathscr E$ be the main energy, $R_f+R_b$, and the centered source energy. Since $L\ge\ell_* I$, we again have $\mu=o(\mathscr E)$.
+
+To restore the opposite main graph blocks, for a spectral column of $N$ of eigenvalue $\gamma$ write $m_\gamma=1+\log(h^2/\gamma)$. The scale bounds of §890 and the integral estimate of §893 give its principal raw quadratic $T^0_\gamma\le C m_\gamma(\|u_\gamma\|^2+(1+\Lambda)\|v_\gamma\|^2)$. In particular $\sum_\gamma T^0_\gamma/m_\gamma\le C(R_f+R_b)$. The omitted opposite main curves have zero-resolvent norm bounds $Ct^2 a h^2\|F_\gamma\|$ at scale one and $Ct^2 a\|G_\gamma\|$ at scale $h^2$, where $F,G$ are extended by zero to the other physical tail space and $a$ is the rebased main perturbation size. The squared norm of their combined linear integrals plus $\sum_\gamma m_\gamma T^1_\gamma$ for their combined raw quadratic is at most
+$$
+Ct^4a^2\big(\|F(I+J_N)\|_2^2+\|G(I+J_N)\|_2^2\big).
+$$
+Indeed the depth at scale one is $m_\gamma+\Lambda$ with $h^2(m_\gamma+\Lambda)\le C m_\gamma$, and the other depth is $m_\gamma$. The two norms on the right tend uniformly to zero. Replace $J_N$ by $J_D$ using the bounded log difference and $\|F\|_2+\|G\|_2=O(\sqrt r)$. For $J_D$ the claim follows from the Hilbert–Schmidt bounds and
+$$
+\sup_{0<x\le r} \sqrt x(1+\log(1/x))\longrightarrow0,
+$$
+since $0<\log(h^2/\alpha)\le\log(1/\alpha)$ on the forward block. Cauchy–Schwarz with the reciprocal depths on $T^0_\gamma$ gives $o(\mathscr E)$ for the quadratic crossing. The linear crossing has the same bound by $\mu=o(\mathscr E)$ and $ta=O(\sqrt{\mathscr E})$. We obtain $\Delta\ge(1-Ct^2)\mathcal H+(1-o(1))\mathscr E$.
+
+For the normalized root take the baseline with the retained pinching of the main block and the full physical tail $N$. Use the commuting weight $h^{-1}I$ on the whole tail and the original retained row weight on the main. Its conversion to actual rows is a contraction on the tail. The relative Hilbert–Schmidt perturbation is $O(t)$ by the bridge factorizations and $N\asymp D$, so the weighted Sylvester remainder estimate of §891 applies. The forward linear root has weighted norm $O(t\|F\|_2/h)=o(\sqrt{R_f})$, by the denominator at least a constant times $h$. The reverse linear root has main-row norm $O(th\|G\|_2)$ and tail-row norm $O(t\|G\|_2)$ by its high main denominator. The latter's linear return is multiplied by the normalized baseline tail root. This has operator norm $O(\sqrt r)$ by the order $Q^{-1/2}B_TQ^{-1/2}\le C\operatorname{diag}(A_0,B_0)$. Hence the reverse linear return is $o(\sqrt{R_b})$. Only the main term contributes at leading order, and the main half-trace dual budget of §864 at $P_G$ is at most $3/2$. The baseline tail and marginal replacements use §889. The remaining estimates, including the bounded $D_P$ cases and the same common product recovery channel, follow as in §891. $\square$
+
+**Corollary 894.3 (Coefficient six for arbitrary positive flag mass ratios).** In Theorem 891.1 drop the assumption on $\epsilon_h$. Both conclusions hold.
+
+*Proof.* Partition the physical flags into $a_j\le h^2\sqrt r$ and its complement. In the first group $\|A_0\|/h^2\le\sqrt r$ and $\|B_0\|\le r$, so the deep estimates of Theorem 894.2 apply. In the second group $h^2b_j/a_j\le\sqrt r$, so use the estimates of §§892–893. Apply the actual-marginal and Gibbs split once to the whole physical tail. Its log-weight bound is block diagonal in the two groups, and the entropy square completions are a sum over the groups. Neither group requires a separate marginal constraint for these estimates. For the bottom contribution first replace the full source tail by the comparison with $G_T$, paying $Ct^2(\mathcal H+\mu)$ once. The comparison term $\int\|W_\xi G_T^*\|_2^2\,d\xi$ then sums over groups since $G_T^*G_T$ is block diagonal on the physical flags. The graph estimates sum in the same flag decomposition. In each group the opposite main graph component of the forward bridge is high-main, and that of the reverse bridge is low-main, by their original main supports. Thus the separate graph estimates apply with constants independent of the total number of flags. For the square-root perturbation take the respective commuting row weights on the two groups as one block diagonal row weight. Only the main block and the shallow forward terms from the second group contribute to the leading trace error. The contraction in Corollary 864.3 therefore gives the same shared $3/2$ budget. The product recovery argument uses the same common physical reference on the entire tail. $\square$
+
+## 追加锚（本行以下为增补区）
