@@ -1,0 +1,29 @@
+**Theorem 73.1 (The specified-support minimax exponent).** Under the finite-support and $H_T=o(T)$ hypotheses of §72, without (72.4) and without any lower bound on the positive prior weights,
+
+$$
+\log R_{\rm supp}^*(\mathcal S_T)=-e_TT+o(T).
+\tag{73.2}
+$$
+
+**Proof.** The support projection from §71 is a single physical binary effect. Its null error is zero and its alternative error is at most $\exp[-E_{{\rm car},T}T+O_{h,m}(H_T)]$. Equation (72.3) gives
+
+$$
+R_{\rm supp}^*(\mathcal S_T)\le\exp[-e_TT+o(T)].
+\tag{73.3}
+$$
+
+For the lower bound, retain only the two actual states at the minimizing pair $(M_T^*,N_T^*)$. For their rank-one sector mixtures, the original overlap estimate (72.7) and the inequality $K\ge\frac12\operatorname{Tr}(\rho_{M_T^*,\mathcal S_T}\rho_{N_T^*,\mathcal S_T})$ give an equal-prior Bayes error at least
+
+$$
+\frac14\kappa^B e^{-e_TT}.
+\tag{73.4}
+$$
+
+The maximum conditional error of any test on the full specified supports is at least its equal-prior error on these two states. Hence (73.4) implies the reverse inequality in (73.2). The argument uses the supports as sets and therefore does not see their prior masses. $\square$
+
+The finite-time constants in §71 depend only on $h$ and the fixed bound $m$. The scale condition is explicit: it is exactly $B+\log(T+1)\le\delta_{h,m}T$, and the long block needed for the $r$-th divided difference follows from this condition rather than from an unlisted regularity assumption. The Perron estimates are (71.7) and (71.8), with negative exponents; the Newton factor has diagonal $1$ in $G$ and $S_z(x_k)>0$ in $U$, so its inverse contributes a positive conditioning cost, as in (71.16), never an improved exponent.
+
+These sections concern finite supports of uniformly bounded cardinality. They do not assert a theorem for general Borel supports, for growing support cardinality, or for several unrelated carriers whose gaps are only of order $T^{-1/2}$ without the scale selection above. All states and all tests remain on the original segmented physical path space; normalized columns and carrier arcs are proof devices only.
+
+The continuation is pinned to Theory commit `40c1cf250875dcfee55af10d6f5efa6c0ee02cfd`, reusing the exact physical definitions and §§68–70 of `STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md`, together with base §§13, 14, 45, 64, and 67. The Newton identity (71.15) is the ordinary product rule for divided differences and remains valid for every ordering of distinct nodes; repeated-node limits are not needed because the support points are deduplicated, while the bounds are uniform as gaps tend to zero.
+

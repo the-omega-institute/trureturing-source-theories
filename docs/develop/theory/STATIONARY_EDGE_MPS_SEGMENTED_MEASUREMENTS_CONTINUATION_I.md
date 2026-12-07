@@ -678,3 +678,325 @@ The original source search also identified `D5.S3.Combinatorics.Graph.Pressure.M
 A Codex CLI worker developed the three-edge bridge and tangent-secant proof. The rational replay checks all nine endpoint log-constraint ranks, the augmented stochastic rank at four band matrices, and the secant Gram identities, chart norms and Perron constants. The pin and verification hashes are recorded with the persistent proof.
 
 ## 追加锚（本行以下为增补区）
+
+## 71. A uniform finite-time estimate for every bounded support size
+
+**Theorem 71.1 (A separation-free finite-time bound).** Retain the physical matrices, endpoint sectors, original mixture operators, and common floor $F_{\mathcal S}(q)$ of §§68–70. Fix $h\in(0,1]$ and an integer $m\ge1$. After identical physical matrices have been merged, let each of the two independent priors have at most $m$ positive-weight support points. Put
+
+$$
+H= B+\log(T+1),\qquad E=E_{\rm pair}(h),
+$$
+
+and let $e(M,N)=-2\log\rho(\sqrt{M\circ N})$. There are constants $\delta_{h,m}>0$ and $C_{h,m}<\infty$ such that, for every positive block supply with $T=\sum_b\ell_b$ and
+
+$$
+H\le \delta_{h,m}T,
+\tag{71.1}
+$$
+
+the following estimates hold for every $q>0$:
+
+$$
+F_{\mathcal S}(q)\le \frac{q^2}{4}\exp[-ET+C_{h,m}H].
+\tag{71.2}
+$$
+
+The direct sum of the actual null-support projections is a real collective binary effect. Its null error is zero, and its error on every positive-weight alternative state is at most
+
+$$
+\min\{1,\exp[-ET+C_{h,m}H]\}.
+\tag{71.3}
+$$
+
+In particular, if $B=o(T)$, then (71.1) holds eventually and, for every fixed $s\ge0$,
+
+$$
+F_{\mathcal S}(e^{-sT})\le \exp[-(E+2s)T+o(T)].
+\tag{71.4}
+$$
+
+No minimum separation between points in either support is assumed, and the constants are independent of all positive atom weights.
+
+**Proof.** Choose $\delta_{h,m}$ below $1/2$ and, when $m\ge2$, below $1/[2(3(m-1)+2)]$. Since $B\le H\le\delta_{h,m}T$, one block has length at least $T/B\ge1/\delta_{h,m}$; hence it contains the fixed window of $w=3(m-1)+2$ edges. For $m=1$ no window is needed. This is the only long-block requirement.
+
+For a positive path coordinate of a normalized endpoint column, its logarithm is one half of a sum of at most $T$ logarithms of matrix entries minus one half of the logarithm of the corresponding endpoint-power normalizer. The same formula differentiates the normalizer, which is a positive sum. Thus, in every fixed physical chart and uniformly in the endpoint tuple,
+
+$$
+\left|\partial_t^j u_z(M(t))_x\right|
+ \le C_j(T+1)^j u_z(M(t))_x,
+\qquad 0\le j\le m-1.
+\tag{71.5}
+$$
+
+The product rule and positivity give, for independent chart variables,
+
+$$
+\left|\partial_t^j\partial_s^kR_z(M(t),N(s))\right|
+ \le C_{j,k}(T+1)^{j+k}R_z(M(t),N(s)),
+\qquad 0\le j,k\le m-1.
+\tag{71.6}
+$$
+
+The two Perron estimates used below have the following signs. If $G=\sqrt{M\circ N}$, then
+
+$$
+R_z(M,N)\le D^B\rho(G)^T
+       =D^B\exp[-e(M,N)T/2],
+\qquad D=\frac{3b}{a^2}.
+\tag{71.7}
+$$
+
+For two matrices in the same physical circle, the positive-matrix contraction from §69 gives
+
+$$
+R_z(M,N)\le (3/a)^B
+ \exp\!\left[-c\|M-N\|_F^2(T-B)/2\right],
+\qquad c=\frac{a}{8b}.
+\tag{71.8}
+$$
+
+Thus a larger Perron exponent makes an overlap smaller; no estimate with the opposite sign is used.
+
+We next give the gap-free cluster frame. The three-edge bridge column $\Phi_{kj}(M)$ and the injective differential in §68 imply that, at every physical angle, some ratio of two positive bridge coordinates has nonzero derivative. The compact physical circles therefore admit finitely many inner chart intervals on which a selected ratio
+
+$$
+g(t)=\frac{\text{amplitude of }w_1}{\text{amplitude of }w_0}
+\tag{71.9}
+$$
+
+is a smooth coordinate, with its inverse derivatives through order $m-1$ uniformly bounded. The ratio is unchanged when the bridge column is normalized. At $h=1$ the two labels are first identified; at $h<1$ the two orientation circles have a fixed positive separation, and the constants and $\delta_{h,m}$ are chosen below that separation.
+
+Consider a cluster of $r+1$ distinct support points in one such chart, with $0\le r\le m-1$, and write $x_i=g(t_i)$. In the long window choose two three-edge paths $w_0,w_1$ and, for $j=0,\ldots,r$, choose the word with the first $j$ bridges equal to $w_1$ and the remaining bridges equal to $w_0$, with both connectors and all exterior records fixed compatibly. These $r+1$ coordinate sets are disjoint. Let $b_j$ be the unit vector obtained by copying the normalized reference restriction at an anchor $t_0$ from the $j=0$ set to the $j$-th set. Then $(b_j)_{j=0}^r$ is orthonormal and
+
+$$
+\langle b_j,u_z(M(t))\rangle=S_z(t)g(t)^j,
+\qquad 0<S_z(t)\le1.
+\tag{71.10}
+$$
+
+The lower bound on $S_z$ is uniform in all endpoint sectors. To see this, put $A=(M(t)+M(t_0))/2$ and $d=\|M(t)-M(t_0)\|_F$. For every entry,
+
+$$
+\frac{\sqrt{M_{ij}(t)M_{ij}(t_0)}}{A_{ij}}
+ =\sqrt{1-\left(\frac{M_{ij}(t)-M_{ij}(t_0)}{2A_{ij}}\right)^2}
+ \ge e^{-C d^2},
+\tag{71.11}
+$$
+
+because all entries lie in the compact interval $[a/3,b/3]$. Hence $G^\ell\ge e^{-C\ell d^2}A^\ell$ entrywise, and every positive power of $A$ has entries at least $a/3$. Sum one compatible exterior connector pair in the selected block and use one positive endpoint-power contribution in every other block. Empty exterior pieces are handled by their matching endpoint. The factors $3^{-B}$ cancel against the endpoint normalizers in the normalized columns. The fixed window contributes only a constant depending on $m$, and the remaining factors give
+
+$$
+S_z(t)\ge \exp[-C_{h,m}(B+Td^2)] .
+\tag{71.12}
+$$
+
+The same positive-sum argument and (71.5) give
+
+$$
+|\partial_x^kS_z(x)|\le C_{h,m}(T+1)^k,
+\qquad 0\le k\le m-1,
+\tag{71.13}
+$$
+
+after changing from $t$ to the $g$-coordinate.
+
+For distinct nodes define the divided-difference columns
+
+$$
+v_k=[x_0,\ldots,x_k]u_z,
+\qquad 0\le k\le r,
+\tag{71.14}
+$$
+
+where the divided difference is taken in the coordinate $x=g(t)$. Projecting to the $b_j$'s and using the Newton product rule gives
+
+$$
+\begin{aligned}
+\langle b_j,v_k\rangle
+ &= [x_0,\ldots,x_k](S_z(x)x^j)\\
+ &=\sum_{\ell=0}^k [x_0,\ldots,x_\ell](x^j)\,[x_\ell,\ldots,x_k]S_z .
+\end{aligned}
+\tag{71.15}
+$$
+
+Let $G_{j\ell}=[x_0,\ldots,x_\ell](x^j)$ and $U_{\ell k}=[x_\ell,\ldots,x_k]S_z$. Then the projected matrix is $GU$. The matrix $G$ is lower triangular with diagonal one. Its entries and the entries of its inverse are bounded by a constant depending only on $m$: divided differences of $x^j$ are complete homogeneous polynomials, so this bound does not contain a reciprocal node gap. The matrix $U$ is upper triangular with diagonal $S_z(x_k)$. By (71.12) its diagonal inverse is at most $\exp[C_{h,m}(B+Td^2)]$, while (71.13) bounds all its off-diagonal entries by $C_{h,m}(T+1)^m$. Writing $U=D_0(I+N)$ with $D_0=\operatorname{diag}(S_z(x_0),\ldots,S_z(x_r))$ and $N$ strictly upper triangular, the finite identity
+
+$$
+U^{-1}=(I-N+N^2-\cdots+(-N)^r)D_0^{-1}
+\tag{71.16}
+$$
+
+gives
+
+$$
+\sigma_{\min}([v_0,\ldots,v_r])
+ \ge \exp[-C_{h,m}(B+\log(T+1)+Td^2)] .
+\tag{71.17}
+$$
+
+The physical matrix has at least this smallest singular value because orthogonal projection is a contraction. This proves the finite cluster estimate without a minimum separation between the $x_i$'s. For $r=0$ it is simply the unit-column estimate.
+
+It remains to join the clusters. Set $\varepsilon=\sqrt{H/T}$ and $R_j=K^j\varepsilon$ for $0\le j\le m$, where $K>1$ will be fixed. In each physical class form the graph on its actual support with an edge when the Frobenius distance is at most $R_j$. There are at most $m-1$ mergers as $j$ increases, so some adjacent pair $j,j+1$ has the same partition. Every cluster at scale $j$ has diameter at most $(m-1)R_j$, and distinct clusters are more than $R_{j+1}$ apart. Select the stable index independently in the null and alternative classes. The associated angular carriers remain within $(m-1)R_j$ of their support points, hence are separated by at least $R_{j+1}/2$ when $K>4m$. The choice of $\delta_{h,m}$ makes all these carriers lie in the selected charts.
+
+For each cluster use the orthonormal frame obtained from (71.14). Its synthesis normalization costs at most
+
+$$
+\exp[C_{h,m}(H+TR_j^2)] .
+\tag{71.18}
+$$
+
+Between two different clusters in one class, apply (71.6) to the divided differences and then (71.8) on their carriers. Since $T-B\ge T/2$ under (71.1), the raw off-diagonal block is bounded by
+
+$$
+\exp\!\left[C_{h,m}H-c' T R_{j+1}^2\right]
+\tag{71.19}
+$$
+
+for a $c'=c'(h,m)>0$. Choose $K$ so large that the negative term in (71.19) dominates the two costs in (71.18), and then choose $\delta_{h,m}$ small enough for the preceding chart and long-block requirements. The block row sums are at most $1/2$. Consequently the full within-class Gram matrix $H_{i,z}$ satisfies
+
+$$
+H_{i,z}\ge I/2,
+\qquad \|H_{i,z}^{-1/2}\|\le\sqrt2 .
+\tag{71.20}
+$$
+
+For a null carrier and an alternative carrier, (71.7), (71.6), and the same normalization estimate, now with $TR_j^2\le K^{2m}H$, give every cross-cluster entry the bound
+
+$$
+\exp[-ET/2+C_{h,m}H].
+\tag{71.21}
+$$
+
+There are at most $m^2$ entries per sector and $9^B$ endpoint sectors. Write the full orthonormal synthesis matrices as $U_{i,z}$ after applying the within-class inverse square roots. Their ranges are the physical mixture supports, so $\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})=\|U_{0,z}^*U_{1,z}\|_{\rm HS}^2$. Equations (71.20)–(71.21) therefore imply
+
+$$
+\sum_z\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})
+ \le \exp[-ET+C_{h,m}H].
+\tag{71.22}
+$$
+
+The positive eigenvectors of the original mixtures lie in these actual support spans. Since
+
+$$
+\frac{\lambda\mu}{(\lambda+\mu+q)^2}\le\frac14,
+\tag{71.23}
+$$
+
+with the original endpoint masses and atom weights retained, (71.22) gives (71.2). The null effect $\Pi_0=\bigoplus_z\Pi_{0,z}$ has zero null error. An alternative state in sector $z$ is a positive rank-one operator supported in $\Pi_{1,z}$ and bounded by that projection, so its error is bounded by (71.22), proving (71.3). Finally, $\log(T+1)\le H$ and (71.1) imply (71.4) when $B=o(T)$. $\square$
+
+## 72. Migrating minimizing frames and the attainable floor exponent
+
+**Theorem 72.1 (The floor exponent for migrating supports).** Let the two finite supports now depend on $T$, still with at most $m$ points each, and assume $H_T=B_T+\log(T+1)=o(T)$. Write
+
+$$
+e_T=\min\{e(M,N):M\in\operatorname{supp}\pi_{0,T},\ N\in\operatorname{supp}\pi_{1,T}\}.
+\tag{72.1}
+$$
+
+Choose an attaining pair $(M_T^*,N_T^*)$ and put
+
+$$
+\alpha_T=\pi_{0,T}(\{M_T^*\}),qquad
+\beta_T=\pi_{1,T}(\{N_T^*\}).
+\tag{72.2}
+$$
+
+The cluster carriers selected in the proof of §71 have a minimum cross-pair exponent $E_{{\rm car},T}$. The Perron root is simple and positive throughout the compact entry band. Its logarithm composed with the entrywise geometric mean is smooth with uniformly bounded first derivatives on a neighborhood of the band. The carrier diameter estimate therefore gives
+
+$$
+E_{{\rm car},T}=e_T+O_{h,m}\!\left(\sqrt{H_T/T}\right).
+\tag{72.3}
+$$
+
+If
+
+$$
+-\log(\alpha_T\beta_T)=o(T),
+\tag{72.4}
+$$
+
+then, for each fixed $s\ge0$,
+
+$$
+\log F_{\mathcal S_T}(e^{-sT})=-(e_T+2s)T+o(T).
+\tag{72.5}
+$$
+
+If $e_T\to e_\infty$, this reads $\log F_{\mathcal S_T}(e^{-sT})=-(e_\infty+2s)T+o(T)$. The hypothesis (72.4) concerns the actual minimizing atoms; it can be replaced by the weaker condition that the total masses of clusters containing a minimizing pair have product $\exp[-o(T)]$.
+
+**Proof.** Apply §71 with the carrier minimum in place of the global minimum. From (72.3), its upper bound at $q=e^{-sT}$ is
+
+$$
+\log F_{\mathcal S_T}(e^{-sT})
+ \le -(e_T+2s)T+O_{h,m}(\sqrt{H_TT}+H_T).
+\tag{72.6}
+$$
+
+For the reverse inequality use the unnormalized physical vectors at the actual pair $(M_T^*,N_T^*)$. The Perron lower estimate from §70 is
+
+$$
+\sum_z|\langle v_{M_T^*,z},v_{N_T^*,z}\rangle|^2
+ \ge \kappa^B e^{-e_TT},
+\qquad \kappa=\frac{a^4}{9b^2}.
+\tag{72.7}
+$$
+
+This is the original stationary overlap, including one factor $1/3$ per true block; no normalized support column occurs in (72.7). Since all positive eigenvalues of the trace-one mixtures are at most one, for $0<q\le1$,
+
+$$
+F_{\mathcal S_T}(q)\ge\frac{q^2}{9}\operatorname{Tr}(A_T\mathsf B_T).
+\tag{72.8}
+$$
+
+Independence of the priors and restriction to the two atoms in (72.2) give
+
+$$
+\operatorname{Tr}(A_T\mathsf B_T)
+ \ge \alpha_T\beta_T\,\kappa^B e^{-e_TT}.
+\tag{72.9}
+$$
+
+Equations (72.4), (72.8), and (72.9) yield the reverse of (72.6) up to $o(T)$. Because $H_T=o(T)$, also $\sqrt{H_TT}=o(T)$, proving (72.5). The cluster-mass variant follows by integrating (72.7) over the two minimizing clusters; the carrier diameter makes their pair exponent $e_T+o(1)$. $\square$
+
+## 73. Specified-support minimax without a mass restriction and exact scope
+
+For the specified finite supports define the classwise minimax error on the original supplied states by
+
+$$
+R_{\rm supp}^*(\mathcal S_T)=\inf_{0\le P\le I}\max\!\left\{
+\sup_{M\in\operatorname{supp}\pi_{0,T}}\operatorname{Tr}\bigl(\rho_{M,\mathcal S_T}(I-P)\bigr),
+\sup_{N\in\operatorname{supp}\pi_{1,T}}\operatorname{Tr}\bigl(\rho_{N,\mathcal S_T}P\bigr)
+\right\}.
+\tag{73.1}
+$$
+
+**Theorem 73.1 (The specified-support minimax exponent).** Under the finite-support and $H_T=o(T)$ hypotheses of §72, without (72.4) and without any lower bound on the positive prior weights,
+
+$$
+\log R_{\rm supp}^*(\mathcal S_T)=-e_TT+o(T).
+\tag{73.2}
+$$
+
+**Proof.** The support projection from §71 is a single physical binary effect. Its null error is zero and its alternative error is at most $\exp[-E_{{\rm car},T}T+O_{h,m}(H_T)]$. Equation (72.3) gives
+
+$$
+R_{\rm supp}^*(\mathcal S_T)\le\exp[-e_TT+o(T)].
+\tag{73.3}
+$$
+
+For the lower bound, retain only the two actual states at the minimizing pair $(M_T^*,N_T^*)$. For their rank-one sector mixtures, the original overlap estimate (72.7) and the inequality $K\ge\frac12\operatorname{Tr}(\rho_{M_T^*,\mathcal S_T}\rho_{N_T^*,\mathcal S_T})$ give an equal-prior Bayes error at least
+
+$$
+\frac14\kappa^B e^{-e_TT}.
+\tag{73.4}
+$$
+
+The maximum conditional error of any test on the full specified supports is at least its equal-prior error on these two states. Hence (73.4) implies the reverse inequality in (73.2). The argument uses the supports as sets and therefore does not see their prior masses. $\square$
+
+The finite-time constants in §71 depend only on $h$ and the fixed bound $m$. The scale condition is explicit: it is exactly $B+\log(T+1)\le\delta_{h,m}T$, and the long block needed for the $r$-th divided difference follows from this condition rather than from an unlisted regularity assumption. The Perron estimates are (71.7) and (71.8), with negative exponents; the Newton factor has diagonal $1$ in $G$ and $S_z(x_k)>0$ in $U$, so its inverse contributes a positive conditioning cost, as in (71.16), never an improved exponent.
+
+These sections concern finite supports of uniformly bounded cardinality. They do not assert a theorem for general Borel supports, for growing support cardinality, or for several unrelated carriers whose gaps are only of order $T^{-1/2}$ without the scale selection above. All states and all tests remain on the original segmented physical path space; normalized columns and carrier arcs are proof devices only.
+
+The continuation is pinned to Theory commit `40c1cf250875dcfee55af10d6f5efa6c0ee02cfd`, reusing the exact physical definitions and §§68–70 of `STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md`, together with base §§13, 14, 45, 64, and 67. The Newton identity (71.15) is the ordinary product rule for divided differences and remains valid for every ordering of distinct nodes; repeated-node limits are not needed because the support points are deduplicated, while the bounds are uniform as gaps tend to zero.
+
+## 追加锚（本行以下为增补区）
