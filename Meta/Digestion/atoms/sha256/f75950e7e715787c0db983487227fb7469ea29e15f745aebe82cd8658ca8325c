@@ -1,0 +1,123 @@
+**Theorem 896.1 (Coefficient six throughout the coherent-tail chart).** In Theorem 894.2 drop the hypothesis $\|A_0\|/h^2\to0$. Keep the fixed relative coherence bound $\|K\|\le\kappa<1$, the actual retained marginals, and all main, source and bridge assumptions of that theorem. The asymptotic ordinary Petz estimate $\limsup e^2/\Delta\le6$ holds on positive loss. The common finite-copy recovery estimate of Corollary 879.2 holds under its stated hypotheses. The conclusion allows arbitrary noncommuting $A_0,B_0,K$ and arbitrary simultaneous shallow and deep tail spectra.
+
+*Proof.* Write $s=h^2$, $\Lambda=\log(1/s)$, $D=\operatorname{diag}(A_0,sB_0)$, and let $P_H,P_L$ be the physical high and low retained tail projections. As in §894, $N\asymp D$, the source logarithmic penalty is $L=\operatorname{diag}(-\log A_0,-\log B_0)-C_0I$, and $L\ge\ell I$ for $\ell=\log(1/r)-C_0\to\infty$. Use Theorems 888.1 and 889.1 once on the actual joint states. They give the independent Gibbs energy $\mathcal H$, the source mass $\mu=\|x\|_2^2$ with $x$ the weighted source cross block, and the estimates on the baseline Petz factor and retained marginal. The bottom Schur payment in §894 uses only $\|N\|\to0$ when restricting Lemma 894.1 to $\xi\le1$. It therefore gives $R_b=c_b t^2\|G\|_2^2$ on the whole tail, where $F=J_f A_0^{1/2}$ and $G=J_b B_0^{1/2}$ are extended by zero to the other physical retained space. The Schur mixed error remains $Ct^2(\mathcal H+\mu)$ by the order $V_{\rm br}^*(M+\xi I)^{-1}V_{\rm br}\le Ct^2D$. Here $V_{\rm br}$ denotes the entire reference bridge.
+
+In the main graph coordinates keep the diagonal blocks of the rotation on the incoming bridges. Let $U,V$ be the zero-resolvent weighted main curves of the principal forward and reverse bridges, with $U=UP_H$ and $V=VP_L$. The two main scales of §890 give $\|U\|_2\asymp t\|F\|_2/h$ and $\|V\|_2\le Ct h\|G\|_2$. All curve estimates below use the same positive main source metric, whose upper and lower spectral bounds are fixed. Let
+$$
+d=\sqrt\ell,\qquad E_S=\mathbf1_{[s e^{-d},\infty)}(N),\qquad E_D=I-E_S,\qquad J=\log(s)I-\log N,\quad J_0=\log(s)I-\log D.
+$$
+Operator log comparison gives $\|J-J_0\|\le C$. Write $U_D=UE_D$ and use $T_S$ for the forward raw quadratic integrated over $E_S$. The forward linear integral is $k_S+k_D$, with the two terms supported on $E_S$ and $E_D$. Denote the full reverse linear integral by $k_b$.
+
+For a scale $z$ put $a_z(\beta)=\int z/(z+\xi)\,d\xi/(\beta+\xi)$ and $b_z(\beta)=\int [z/(z+\xi)]^2\,d\xi/(\beta+\xi)$, with both integrals over the nonnegative real axis. With $x_0=\beta/z$, the ratio $a_z^2/b_z$ equals $\log^2 x_0/(x_0-1-\log x_0)$ and is at most $2+\log_+(1/x_0)$. For $x_0\ge1$ use $e^x-1-x\ge x^2/2$ for $x\ge0$. For $x_0=e^{-x}$ with $x\ge0$, the difference $(x+2)(x-1+e^{-x})-x^2=x-2+(x+2)e^{-x}$ is nonnegative by its derivative. Also $b_z(\beta)\gtrsim\min(1,z/\beta)$ by integrating up to the smaller of the two scales when $\beta\le z$ and up to $z$ when $\beta\ge z$. Diagonalizing the fixed low main resolvent window at scales comparable to $s$ and using the two spectral bounds of the main source metric gives
+$$
+\|k_S\|_2^2\le C(1+d)T_S,\qquad
+\|U E_S m(N)\|_2^2\le C T_S,\qquad m(\beta)=\min(1,\sqrt{s/\beta}).
+$$
+The comparison here only bounds the errors. In $T_S$ itself keep the actual forward resolvent and its exact kernel at the rebased main eigenvalues.
+
+Let $B_{\log}=-\log B_0$ and extend operators on the physical low space by zero when adjacent to $P_L$. The identity $P_LNP_L=sB_0$ implies
+$$
+\|U_D P_L (1+B_{\log})^{1/2}\|_2
+=\|U E_S P_L(1+B_{\log})^{1/2}\|_2\le C\delta\sqrt{T_S},
+\qquad \delta^2=e^d r(1+\log(1/r))\to0.
+$$
+The equality uses $UP_L=0$. For the inequality insert $m(N)m(N)^{-1}$ on $E_S$ and use $E_S m(N)^{-2}\le e^d N/s$. The squared operator norm left after the insertion is bounded by $e^d\|B_0(1+B_{\log})\|$. This gives the estimate even if individual eigenvalues of $B_0$ have arbitrarily large logarithms.
+
+On $E_D$, the two-scale integrals give $k_D=U_DJ+E_f$, with $\|E_f\|_2\le C\|U_D\|_2$ and $E_f=E_f E_D$. The forward quadratic on that part is $\operatorname{Tr}(U_D J U_D^*)+O(\|U_D\|_2^2)$. These follow from the low curve at zero by splitting the integral at $s$, using its relative variation $O(\xi/s)$ below $s$ and decay $O(s/\xi)$ above $s$.
+
+Set
+$$
+R_N=(-\log N-C_0I)^{-1},\qquad R_0=(-\log D-C_0I)^{-1},\qquad
+L^{-1}=R_0+P_L M_L P_L,\qquad
+M_L=\frac{\Lambda}{(B_{\log}-C_0I)(B_{\log}+(\Lambda-C_0)I)}.
+$$
+The last fraction denotes functional calculus on the low space. Both log resolvents have norm $O(1/\ell)$. The resolvent identity and $\|U_D J R_N\|_2\le C\|U_D\|_2$ give
+$$
+\|U_D J(R_0-R_N)\|_2\le C\ell^{-1}\|U_D\|_2,\qquad
+\big|\operatorname{Tr}(U_DJ(R_0-R_N)J U_D^*)\big|
+\le C\|U_D\|_2^2 .
+$$
+For the second estimate use $R_0 J E_D=(I+O_{\mathrm{op}}(\ell^{-1}))R_N J E_D$, which follows from $R_0=R_N+R_0(R_N^{-1}-R_0^{-1})R_N$. There is no dimension factor. For the remaining correction, $J P_L=P_L B_{\log}+(J-J_0)P_L$, $M_L\le C/\ell$, and $B_{\log}^2 M_L\le C(1+B_{\log})$. Thus
+$$
+\|k_D P_L M_L^{1/2}\|_2
+\le C(\delta\sqrt{T_S}+\ell^{-1/2}\|U_D\|_2),\qquad
+\|k_D P_L M_L\|_2
+\le C(\delta\sqrt{T_S}+\ell^{-1}\|U_D\|_2).
+$$
+The same latter bound holds with $M_L$ replaced by $(B_{\log}-C_0I)^{-1}$. It follows that $\|k_D L^{-1}\|_2\le C(\|U_D\|_2+\delta\sqrt{T_S})$ and, since $R_N$ commutes with the actual spectral split,
+$$
+\|k_D L^{-1} E_S\|_2\le C(\ell^{-1}\|U_D\|_2+\delta\sqrt{T_S}).
+$$
+In this estimate $E_fR_NE_S=0$, and its terms with $R_0-R_N$ and $M_L$ are covered by the bounds above.
+
+The leading deep forward completed quadratic for $R_N$ is exactly the functional calculus of
+$$
+j-\frac{j^2}{j+\Lambda-C_0}=\frac{j(\Lambda-C_0)}{j+\Lambda-C_0},\qquad j\ge d .
+$$
+It is bounded below by a fixed multiple of $\min(d,\Lambda)\|U_D\|_2^2$ for small parameters. The correction to the completed term from $E_f$ and $R_0-R_N$ is $O(\|U_D\|_2^2)$. The correction from $M_L$ costs $O(\delta^2 T_S+\ell^{-1}\|U_D\|_2^2)$. Keep $R_D'=c_1\min(d,\Lambda)\|U_D\|_2^2$ for a sufficiently small absolute $c_1>0$. The shallow fitted energy costs $O((1+d)T_S/\ell)=o(T_S)$. The deep-shallow crossing costs at most
+$$
+C\sqrt{1+d}\sqrt{T_S}\,(\ell^{-1}\|U_D\|_2+\delta\sqrt{T_S})=o(T_S+R_D').
+$$
+Consequently the entire forward completed quadratic retains $(1-o(1))(T_S+R_D')$. Its fitted centre has norm $o(\sqrt{T_S+R_D'})$, by the deep centre bound and $\|k_S L^{-1}\|_2\le C\sqrt{1+d}\sqrt{T_S}/\ell$.
+
+For the reverse curve all eigenvalues of $N$ are small on its main scale one. Its linear integral is $k_b=V(-\log D)+E_b$, with $\|E_b\|_2\le C\|V\|_2$, and its raw quadratic is $\operatorname{Tr}(V(-\log D)V^*)+O(\|V\|_2^2)$. This is the one-scale integral estimate followed by the bounded log difference. In the physical low coordinates its leading completed coefficient at an eigenvalue $b$ of $B_{\log}$ is
+$$
+(b+\Lambda)-\frac{(b+\Lambda)^2}{b-C_0}=-\frac{(b+\Lambda)(\Lambda+C_0)}{b-C_0}.
+$$
+For $b\ge\ell+C_0$ this is bounded below by $-C(1+\Lambda)^2$, so the bound sums in squared Hilbert–Schmidt norm. The error from $E_b$ obeys the same bound since $\|V(-\log D)L^{-1}\|_2\le C(1+\Lambda)\|V\|_2$. Thus the reverse deficit is $o(R_b)$ and its fitted centre is $o(\sqrt{R_b})$.
+
+The shallow forward-reverse raw crossing has size at most $C\sqrt{1+d}\sqrt{T_S}\|V\|_2$, by the same bound on $a_s^2/b_s$ and bounded reverse curve. The shallow fitted crossing is bounded by $C\sqrt{1+d}\sqrt{T_S}(1+\Lambda)\|V\|_2$, which is negligible. In these two estimates when $E_S\neq0$, $s e^{-d}\le\|N\|\le Cr$ implies $d=O(\sqrt{1+\Lambda})$. For a deep eigenvector $e_\beta$ of $N$, let $f_\beta(\xi)$ and $g_\beta(\xi)$ be the two principal curves on that column. The fixed main spectral windows and source metric give
+$$
+\|f_\beta(\xi)\|\le C\frac{s}{s+\xi}\|Ue_\beta\|,
+\qquad
+\|g_\beta(\xi)-Ve_\beta\|\le C\min(\xi,1)\|Ve_\beta\|.
+$$
+The second bound follows by multiplying the high main resolvent identity at zero by the source root, using its fixed condition number. Therefore replacing $g_\beta(\xi)$ by $Ve_\beta$ in the raw crossing costs at most
+$$
+C\|Ue_\beta\|\|Ve_\beta\|
+\int_0^\infty \frac{s}{s+\xi}\frac{\min(\xi,1)}{\beta+\xi}\,d\xi
+\le C s(1+\Lambda)\|Ue_\beta\|\|Ve_\beta\|.
+$$
+On $[0,s]$ the integrand is at most one. On $[s,1]$ it is at most $s/\xi$, and above one it is at most $s/\xi^2$. Summing in the orthonormal actual tail spectral basis by Cauchy–Schwarz gives an error $O(s(1+\Lambda)\|U_D\|_2\|V\|_2)$. The remaining term is exactly $2\operatorname{Re}\operatorname{Tr}(k_D V^*)$. This estimate uses $Ve_\beta$ itself, with the physical low projection in its definition. Its difference with the fitted crossing pairs $k_D$ with $V-k_b L^{-1}=-(\Lambda+C_0)V(B_{\log}-C_0I)^{-1}-E_b L^{-1}$. The deep low-block inverse estimate and the bound on $\|k_D L^{-1}\|_2$ show that the difference is at most
+$$
+C(1+\Lambda)\|V\|_2(\|U_D\|_2+\delta\sqrt{T_S})=o(T_S+R_D'+R_b).
+$$
+We used $\|V\|_2^2\le CsR_b$ and $h(1+\Lambda)^m\to0$ for fixed $m$. Complete the full source square using $k=k_S+k_D+k_b$. The exact centre has norm $o(\sqrt{\mathscr E})$, where $\mathscr E$ is the main energy, the retained $T_S+R_D'+R_b$, and the squared centred source energy with weight $L$. Since $L\ge\ell I$, this yields $\mu=o(\mathscr E)$.
+
+For graph restoration use weight one on each shallow column and $1+j$ on each deep column of $J$ with eigenvalue $j$. The principal raw quadratic divided by these weights sums to $O(T_S+R_D'+R_b)$. For the deep part this follows from the scale integrals and $(1+\Lambda)\|V\|_2^2=O(R_b)$. For the shallow part the reverse raw quadratic is $O((1+\Lambda+d)\|V\|_2^2)$ and the forward part is $T_S$. Here $a$ is the rebased main perturbation size. The off-diagonal blocks of the main graph unitary have operator norm $O(th a)$ by §881. They send the incoming $thF$ to the high main scale and the incoming $thG$ to the low main scale. For every actual spectral column this gives opposite-curve bounds
+$$
+Ct^2a s\|F e_\beta\|\,\frac{1}{1+\xi},
+\qquad
+Ct^2a\|G e_\beta\|\,\frac{s}{s+\xi}
+$$
+after the main resolvent and source root. Put $D_z(\beta)=1+\log_+(z/\beta)$. Integrating the scale factor $z/(z+\xi)$ or its square against $d\xi/(\beta+\xi)$ costs at most $C D_z(\beta)$ in either case. With weight $w_\beta=1$ on shallow columns and $1+j$ on deep columns, the squared linear error plus $w_\beta$ times the raw quadratic error is consequently at most
+$$
+Ct^4a^2\left[
+s^2\big(D_1(\beta)^2+w_\beta D_1(\beta)\big)\|Fe_\beta\|^2
++\big(D_s(\beta)^2+w_\beta D_s(\beta)\big)\|Ge_\beta\|^2
+\right].
+$$
+The two-term square inequality covers any alignment between the two error curves. On a deep column $w_\beta=D_s(\beta)\le D_1(\beta)$, and summation in the orthonormal spectral basis gives the weighted Hilbert–Schmidt norms below. For the deep error, its raw quadratic multiplied by the selected weight and its squared linear integral sum to at most
+$$
+Ct^4a^2\left[s^2\|F(1-\log N)E_D\|_2^2+\|G(1+J)E_D\|_2^2\right]=o(t^2a^2).
+$$
+The integral depths are $1+j+\Lambda$ and $1+j$, respectively. Replace the two logarithms by their counterparts for $D$, at bounded operator-norm cost. On the physical support of $F$ the logarithm is $\log A_0$, and on the physical support of $G$ the depth is $-\log B_0$. Both weighted norms tend to zero from the bridge factorizations and $\sup_{0<x\le r}\sqrt{x}(1+\log(1/x))\to0$. For the shallow error the integral depths are at most $C(1+\Lambda+d)$ and $C(1+d)$, respectively. Use $\|F\|_2+\|G\|_2=O(\sqrt r)$ and $d=O(\sqrt{1+\Lambda})$ when the subspace is present. The factor $s$ on the first error and $(1+d)\sqrt r\to0$ on the second again give $o(t^2a^2)$. Cauchy–Schwarz with reciprocal depth weights, $\mu=o(\mathscr E)$, and $ta=O(\sqrt{\mathscr E})$ now restore the graph terms. We obtain the lower bound $\Delta\ge(1-Ct^2)\mathcal H+(1-o(1))\mathscr E$.
+
+For the normalized root take the same commuting weight as in §894, equal to $h^{-1}I$ on the entire physical tail and the retained weight on the main baseline. Its conversion to the actual rows has norm at most one on the tail. The relative perturbation is $O(t)$ in Hilbert–Schmidt norm by $N\asymp D$, so this gives the uniform Sylvester remainder by §891. The weighted linear root also tends to zero in Hilbert–Schmidt norm. For the forward part its quotient in each spectral column is bounded by $Ct\|F_\beta\|/\sqrt\beta$ and $\|F N^{-1/2}\|_2$ is uniformly bounded by the relative order and the factorization of $F$. The reverse and main parts are $O(t)$ directly. In a tail spectral column of eigenvalue $\beta$, the weighted forward term is bounded by $Ct\|F_\beta\|/(h+\sqrt\beta)$ on both the main and tail rows. Its shallow square sum is $O(T_S)$ by the preceding lower bound on the real kernel. Its deep square sum is $O(\|U_D\|_2^2)=o(R_D')$. All the forward tail rows in the linear return meet one baseline normalized tail root with operator norm $O(\sqrt r)$, by the relative order $Q^{-1/2}B_TQ^{-1/2}\le C\operatorname{diag}(A_0,B_0)$. The reverse root terms are controlled as in §894, with the same $\sqrt r$ factor for the tail-row return and an $h$ factor for the main-row return. Thus only the main and shallow forward main-row terms remain at leading order. Write $\pi=\langle v_{\rm ret},P_G v_{\rm ret}\rangle$ for the retained low population and let $s_i$ be the eigenvalues of the rebased main reference block. The outer resolvent comparison of §881 is uniform over tail columns and gives
+$$
+T_S=(1+O(ta))\,t^2\pi\sum_{i,\ \beta\in\mathscr S}|F_{i\beta}|^2 I(\beta,h^2s_i),
+$$
+where $\mathscr S$ denotes the shallow spectral columns including multiplicities. The reference sandwich of the main source is of order $(h^2+\xi)^{-2}$ before including the bridge factors, and the main graph correction to it has relative size $O(ta)$. The forward main-row half-trace pairing is the Hilbert–Schmidt pairing of the Sylvester coefficients $tF_{i\beta}/(h\sqrt{s_i}+\sqrt\beta)$ with the compression of the same test to the shallow columns and the low retained main row, after the main multiplier from §864. Lemma 864.2 pays its squared energy from $T_S$. More explicitly, write the shallow forward part of the linear return as a map from $\mathscr S$ to the main space,
+$$
+(P_G|v_{\rm ret}\rangle\otimes\sqrt{c\,\widehat\tau})\,X,
+\qquad X_{i\beta}=\frac{tF_{i\beta}}{h\sqrt{s_i}+\sqrt\beta},
+$$
+up to the relative main errors of §881, with $c=1-r$. The Hermitian adjoint supplies the other block of the return. The half-trace pairing with a single Hermitian contraction $W$ is therefore bounded by
+$$
+\sqrt{\pi}\|X\|_2\,
+\frac{\|(\langle v_{\rm ret}|P_G\otimes\sqrt{c\,\widehat\tau})W_{G\mathscr S}\|_2}{\sqrt{\pi}}
+\le \sqrt{(1+o(1))T_S}\,
+\sqrt{\operatorname{Tr}((R_v\otimes\widehat\tau) W_{G\mathscr S}W_{\mathscr S G})}.
+$$
+The first inequality uses one Hilbert–Schmidt pairing over all shallow coordinates, and the last bound uses $c\le1$ and Lemma 864.2. Any orthonormal actual tail spectral basis gives this same contraction block. The main squared dual cost uses $B_*\otimes\widehat\tau$ against $W_{GG}^2$, with $R_v\le B_*$ and $\operatorname{Tr}B_*\le3/2$. The sum is at most $3/2$ since both blocks use one full-space contraction $W$. The baseline and actual-marginal errors use §889 as before. For the bounded $D_P$ cases use the reduction in §891. The same weighted normalized root and source-factor estimates give squared purification distance $O(\Delta)$ to the common actual Petz factor. Its product recovery estimate follows as in Corollary 879.2. $\square$
+
