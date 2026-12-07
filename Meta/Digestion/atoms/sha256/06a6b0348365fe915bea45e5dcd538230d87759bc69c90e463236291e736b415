@@ -1,0 +1,60 @@
+**Theorem 790.1 (Uniform deletion law through the pure endpoint).**
+For $0<\theta\to0$ the deletion and joint exponents obey
+
+$$
+E_{\mathrm{del},N}(\epsilon)-E_{\mathrm{joint},N}(\epsilon)
+=Nm h(q,s)
++O\!\left(\sqrt N\,\theta\sqrt{\log(e/\theta)}+\log(2N)\right).
+\tag{790.1}
+$$
+
+The constant is uniform in $m\in[0,1]$ and $\epsilon$ in
+any compact subinterval of $(0,1)$. At $\theta=0$ the gap
+vanishes exactly. For arbitrary sequences $\theta_N\to0$,
+$m_N\in[0,1]$, the gap is $o(\sqrt N)$ if and only if
+$m_N\sqrt N\,\theta_N^2\to0$. If this product tends to a finite
+$\xi$, the gap divided by $\sqrt N$ tends to $J(\ell)\xi$
+with $J$ from §786.
+
+**Proof.** The overlap log-likelihood moment bound in §788
+extends to semidefinite nulls. Extract its classical law on
+pairs of eigenvectors with weight $\lambda_i|\langle v_i,w_j\rangle|^2$.
+The reference eigenvalues have a fixed positive lower bound.
+In fixed dimension the third absolute null-log moment is uniformly
+bounded by summing $\lambda_i|\log\lambda_i|^3$, with zero
+contribution from $\lambda_i=0$. Centering preserves uniform
+boundedness, and the core contributes variance at least $v_q$.
+Li's finite bounds and the same two-effect construction in §788
+thus give the uniform binary and two-null expansions for the
+normalized geometric and deleted reference. The geometric scalar
+shifts only the exponent center.
+
+Let $A=\operatorname{atanh}m$ and $B=\operatorname{atanh}\ell$.
+For $m<1$ the deleted ancillary log difference has nonconstant
+part $-(A+B\cos\theta)Z-B\sin\theta X$. The geometric one
+has nonconstant part $-(A+b)Z$. The variances are respectively
+
+$$
+(1-m^2)(A+B\cos\theta)^2+B^2\sin^2\theta,\qquad
+(1-m^2)(A+b)^2 .
+$$
+
+These extend continuously to $m=1$ because in the overlap
+law the vanishing eigenvalue contributes zero in the limit.
+Their difference is $O(\theta^2)$ uniformly in $m$:
+$B\cos\theta-b=O(\theta^2)$ and
+$(1-m^2)\operatorname{atanh}m$ is bounded. Their entropy
+centers differ by $m h(q,s)$ as in §783, including at $m=1$.
+
+Set $u=\sqrt{2\log(1/|c|)}$ for sufficiently small nonzero
+$|c|$. The quantile Lipschitz bound on a compact error interval
+and (789.1) bound $E_{G,N}-E_{\mathrm{joint},N}$ by
+$|c|L+O(\sqrt N\,\delta_u+\log(2N))$. Now $|c|=O(\theta)$
+and $\delta_u=9|c|$. Subtract the two binary comparisons to
+obtain (790.1). Since $h(q,s)=J(\ell)\theta^2+O(\theta^4)$
+with $J(\ell)>0$, dividing by $\sqrt N$ gives both limits.
+The common ordinary Petz reverse of §780 transfers the
+expansion to the full model, using the same per-null acceptance
+shift of at most $1/N$ uniformly in $m$. $\square$
+[Li, Theorem 5](https://arxiv.org/html/1208.1400v3#Thmtheorem5)
+

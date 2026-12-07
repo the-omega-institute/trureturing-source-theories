@@ -1,0 +1,43 @@
+**Corollary 791.1 (Common test with unknown polarization).**
+Impose both core null constraints of §773 for every
+$m\in[m_-,m_+]\subseteq[0,1]$. At a coalescing angle the
+joint exponent for these simultaneous constraints satisfies
+
+$$
+E_{\mathrm{joint},N}^{[m_-,m_+]}(\epsilon)
+=E_{G,N}^{\{m_-\}}(\epsilon)
++O\!\left(\sqrt N\,\theta\sqrt{\log(e/\theta)}+\log(2N)\right).
+\tag{791.1}
+$$
+
+The geometric comparison at the right is exact for the interval
+at every $N$. The computational-basis-first exponent is also
+exactly its value at $m_-$ and obeys the scalar separation of
+§787 with the same uniform remainder as (791.1).
+
+**Proof.** First consider the normalized diagonal geometric
+reference. Dephase on the ancillary string and twirl on the
+core symmetry exchanging the nulls. The constraints at each
+$m$ equal the single acceptance requirement against the core
+mixture $(P_+^{\otimes N}+P_-^{\otimes N})/2$ and $\tau_m^{\otimes N}$.
+At the single parameter $m_-$ an optimal test is a binary
+Neyman–Pearson test with a common multiplier. Conditional on
+the ancillary string, it tests the same two core states with
+threshold proportional to the ratio of the reference string
+probability to the null string probability at $m_-$. If $m_-<1$,
+this ratio decreases in the number of ones. Core acceptance is
+nonincreasing in the threshold. In fact, applying the two
+variational inequalities for the optimizing effects at distinct
+thresholds first orders their reference costs, and then their
+null acceptances. At a shared threshold choose the same core
+effect, including the same randomization on the zero eigenspace.
+The resulting conditional null acceptance is nondecreasing in
+the number of ones. This binomial count increases stochastically
+with $m$, so the same test meets every null constraint in the
+interval. At $m_-=1$ the interval is a singleton. This proves the
+exact equality of the geometric optima. Scalar rescaling gives
+the corresponding equality for the computational-basis-first
+experiment. Applying (789.1) with its polarization-independent
+cutoff proves (791.1), and the scalar identity of §787 gives the
+readout gap. $\square$
+
