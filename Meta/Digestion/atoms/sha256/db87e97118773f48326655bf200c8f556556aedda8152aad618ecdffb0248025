@@ -1,0 +1,31 @@
+**Corollary 782.1 (Coalescing reflections).** Keep $a>0$ fixed
+in §778 and allow the angle parameter $k_N\in[0,1]$ to vary.
+Then
+$$
+\mu_N\Rightarrow N(0,a^2)\quad\Longleftrightarrow\quad k_N\to0.
+\tag{782.1}
+$$
+The same condition is necessary and sufficient for convergence
+of the two-alternative test of §779 to the single-alternative
+second-order rejection curve at every fixed rate $x$.
+It remains necessary and sufficient in the full label-erasure
+experiment of §780.
+
+**Proof.** With
+$\delta_N=2\operatorname{arsinh}(k_N\sinh a)$,
+Theorem 781.1 gives distance at most $\sqrt3\,\delta_N$
+to the fair binomial spectral law of the one alternative.
+The binomial central limit theorem proves sufficiency.
+For necessity, any subsequence with $k_N\to k_*>0$ has a
+further weak spectral limit, by the uniform tail proof of
+§778. The determinant mean identity there also holds
+for varying $k_N$ and gives mean
+$\operatorname{arsinh}(k_*\sinh a)\sqrt{2/\pi}>0$.
+The uniform second moment bound excludes convergence to the
+centered Gaussian along this subsequence. The conditional
+formula (779.1) works for the varying eigenbases, so the same
+nonzero mean obstructs convergence to the single-alternative
+rejection curve. The label erasure comparison of §780 is uniform
+over all type-II budgets and leaves this statement valid.
+$\square$
+

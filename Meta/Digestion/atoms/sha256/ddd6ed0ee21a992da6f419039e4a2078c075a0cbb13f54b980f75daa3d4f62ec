@@ -1,0 +1,39 @@
+**Theorem 781.1 (Total-spin transport bound).** With the same
+weights in two lists $A_i,B_i$ and $\delta=\max_i d_{\rm T}(A_i,B_i)$,
+$$
+W_2(\mu_N(A),\mu_N(B))\le \sqrt3\,\delta
+\tag{781.1}
+$$
+for every $N\ge1$. In particular the estimate holds for the
+two-row mixture in §778 and the single row $A_+^{\otimes N}$
+by taking both comparison matrices equal to $A_+$.
+
+**Proof.** Let $J_x,J_y,J_z$ be the sums of the three corresponding
+Pauli operators over the $N$ sites and put
+$\Lambda=J_x^2+J_y^2+J_z^2$. The Pauli commutator relations show
+that $\Lambda$ commutes with all $J_i$. Every positive determinant-one
+qubit matrix is an exponential of a real linear combination of
+Pauli matrices. Its tensor power therefore preserves each
+$\Lambda$ eigenspace.
+
+In the eigenspace with eigenvalue $\lambda$, any unit real
+linear combination $J_u$ of the $J_i$ has norm at most
+$\sqrt\lambda$. Indeed for every vector $v$ in that eigenspace,
+$\|\sum u_iJ_i v\|^2\le\sum_i\|J_i v\|^2=\lambda\|v\|^2$.
+Apply this to the logarithm of
+$(A_i^{-1/2}B_i A_i^{-1/2})^{\otimes N}$.
+By congruence, on the same subspace one obtains
+$$
+e^{-\delta\sqrt\lambda} A_i^{\otimes N}
+ \le B_i^{\otimes N}\le
+e^{\delta\sqrt\lambda} A_i^{\otimes N}.
+$$
+Sum with the same weights. Ordered eigenvalues of the two sums
+on each subspace have log differences at most
+$\delta\sqrt\lambda$ by the min–max principle.
+Match them in that order and use dimensions as mixture weights.
+The normalized trace of $\Lambda$ is $3N$ because each one-site
+Pauli square is the identity and every cross-site term has zero
+trace. Averaging the squared normalized differences proves
+(781.1). $\square$
+

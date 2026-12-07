@@ -1478,3 +1478,118 @@ These are ordinary mathematical proofs.
 [Mosonyi, Szilágyi and Weiner, arXiv:2011.04645v2](https://arxiv.org/abs/2011.04645v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 781. Uniform spectral stability from total spin
+
+For positive $2\times2$ matrices of determinant one, write
+$$
+d_{\rm T}(A,B)=\|\log(A^{-1/2}BA^{-1/2})\|_{\rm op}.
+$$
+For a list $A_i$ of such matrices with fixed probability weights
+$w_i$, let $\mu_N(A)$ denote the uniform spectral law of
+$N^{-1/2}\log(\sum_i w_i A_i^{\otimes N})$.
+
+**Theorem 781.1 (Total-spin transport bound).** With the same
+weights in two lists $A_i,B_i$ and $\delta=\max_i d_{\rm T}(A_i,B_i)$,
+$$
+W_2(\mu_N(A),\mu_N(B))\le \sqrt3\,\delta
+\tag{781.1}
+$$
+for every $N\ge1$. In particular the estimate holds for the
+two-row mixture in §778 and the single row $A_+^{\otimes N}$
+by taking both comparison matrices equal to $A_+$.
+
+**Proof.** Let $J_x,J_y,J_z$ be the sums of the three corresponding
+Pauli operators over the $N$ sites and put
+$\Lambda=J_x^2+J_y^2+J_z^2$. The Pauli commutator relations show
+that $\Lambda$ commutes with all $J_i$. Every positive determinant-one
+qubit matrix is an exponential of a real linear combination of
+Pauli matrices. Its tensor power therefore preserves each
+$\Lambda$ eigenspace.
+
+In the eigenspace with eigenvalue $\lambda$, any unit real
+linear combination $J_u$ of the $J_i$ has norm at most
+$\sqrt\lambda$. Indeed for every vector $v$ in that eigenspace,
+$\|\sum u_iJ_i v\|^2\le\sum_i\|J_i v\|^2=\lambda\|v\|^2$.
+Apply this to the logarithm of
+$(A_i^{-1/2}B_i A_i^{-1/2})^{\otimes N}$.
+By congruence, on the same subspace one obtains
+$$
+e^{-\delta\sqrt\lambda} A_i^{\otimes N}
+ \le B_i^{\otimes N}\le
+e^{\delta\sqrt\lambda} A_i^{\otimes N}.
+$$
+Sum with the same weights. Ordered eigenvalues of the two sums
+on each subspace have log differences at most
+$\delta\sqrt\lambda$ by the min–max principle.
+Match them in that order and use dimensions as mixture weights.
+The normalized trace of $\Lambda$ is $3N$ because each one-site
+Pauli square is the identity and every cross-site term has zero
+trace. Averaging the squared normalized differences proves
+(781.1). $\square$
+
+## 782. The exact coalescence criterion at second order
+
+**Corollary 782.1 (Coalescing reflections).** Keep $a>0$ fixed
+in §778 and allow the angle parameter $k_N\in[0,1]$ to vary.
+Then
+$$
+\mu_N\Rightarrow N(0,a^2)\quad\Longleftrightarrow\quad k_N\to0.
+\tag{782.1}
+$$
+The same condition is necessary and sufficient for convergence
+of the two-alternative test of §779 to the single-alternative
+second-order rejection curve at every fixed rate $x$.
+It remains necessary and sufficient in the full label-erasure
+experiment of §780.
+
+**Proof.** With
+$\delta_N=2\operatorname{arsinh}(k_N\sinh a)$,
+Theorem 781.1 gives distance at most $\sqrt3\,\delta_N$
+to the fair binomial spectral law of the one alternative.
+The binomial central limit theorem proves sufficiency.
+For necessity, any subsequence with $k_N\to k_*>0$ has a
+further weak spectral limit, by the uniform tail proof of
+§778. The determinant mean identity there also holds
+for varying $k_N$ and gives mean
+$\operatorname{arsinh}(k_*\sinh a)\sqrt{2/\pi}>0$.
+The uniform second moment bound excludes convergence to the
+centered Gaussian along this subsequence. The conditional
+formula (779.1) works for the varying eigenbases, so the same
+nonzero mean obstructs convergence to the single-alternative
+rejection curve. The label erasure comparison of §780 is uniform
+over all type-II budgets and leaves this statement valid.
+$\square$
+
+**Proposition 782.2 (Mean across the angle scales).** Set
+$m_N=\int z\,d\mu_N(z)$ and $b_N=\delta_N\sqrt N$.
+If $b_N\to0$ with $\delta_N>0$, then
+$m_N\sim \delta_N^2\sqrt N/8$.
+If $b_N\to b\in(0,\infty)$, then
+$$
+m_N/\delta_N\to b^{-1}\mathbb E\log\cosh(bG/2),
+\qquad G\sim N(0,1).
+$$
+If $b_N\to\infty$, then $m_N/\delta_N\to1/\sqrt{2\pi}$.
+
+**Proof.** The exact expression is
+$m_N=N^{-1/2}\mathbb E\log\cosh(b_N S_N/(2\sqrt N))$.
+At zero, Taylor's estimate with fourth-power remainder applies
+also globally after increasing the constant. The fourth moments
+of $S_N/\sqrt N$ are at most three, and its second moment is one.
+For the middle regime use the binomial central limit together
+with the uniform second moment bound and
+$\log\cosh(u)\le |u|$. For $b_N\to\infty$, apply
+$|\log\cosh(u)-|u||\le\log 2$ and convergence of the first
+absolute moment. $\square$
+
+The noncommuting tensor sums in this calculation are the actual
+mixtures of §§778–780. The total-spin comparison gives
+asymptotic coincidence for every vanishing rotation, including
+rotations of order $N^{-1/4}$. The fixed nonzero rotation spectral
+law remains open. These results are ordinary mathematical
+consequences of the qubit tensor representation and the
+physical conditional testing theorem.
+[Theory #651](https://github.com/the-omega-institute/trureturing-source-theories/pull/651)
+
+## 追加锚（本行以下为增补区）

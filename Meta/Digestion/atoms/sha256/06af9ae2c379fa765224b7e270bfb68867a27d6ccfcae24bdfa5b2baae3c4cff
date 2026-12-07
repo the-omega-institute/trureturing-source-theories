@@ -1,0 +1,10 @@
+## 781. Uniform spectral stability from total spin
+
+For positive $2\times2$ matrices of determinant one, write
+$$
+d_{\rm T}(A,B)=\|\log(A^{-1/2}BA^{-1/2})\|_{\rm op}.
+$$
+For a list $A_i$ of such matrices with fixed probability weights
+$w_i$, let $\mu_N(A)$ denote the uniform spectral law of
+$N^{-1/2}\log(\sum_i w_i A_i^{\otimes N})$.
+
