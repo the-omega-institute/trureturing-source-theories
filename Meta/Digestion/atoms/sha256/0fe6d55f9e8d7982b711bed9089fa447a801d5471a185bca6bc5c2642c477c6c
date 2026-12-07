@@ -1,0 +1,70 @@
+**Theorem 825.1 (Strict coefficient below six at uniform source collapse).** Along every sequence with $a\to0$, $b\to+\infty$ and $0<\Delta\to0$, the actual ordinary Petz error satisfies
+$$
+\limsup\frac{e^2}{\Delta}
+\le 4\left(1+\frac{C}{1+C}\right)<6,\qquad
+C=\frac12+\frac{\sqrt2}{3}.
+$$
+The conclusion allows arbitrary finite environment dimensions, joint ranks and complex coherences. It includes exact equality of the two source eigenvalues.
+
+*Proof.* Put $S=P^{1/2}Q^{-1/2}Y$. The two full cell discrepancies in column group $j$ are
+$$
+D_{kj}=XP_kQ_j-\sqrt{p_k/q_j}\,P_kQ_jY,\qquad
+D_j^C=D_{0j}+D_{1j}.
+$$
+Use nearest group selection as in §824. Let $D_{J,j}$ denote the group discrepancy on its selected joint pairs. Write $\mathcal L$ for the physical logistic energy and $\mathcal R=\Delta-\mathcal L$ for the Hardy remainder.
+
+The doublet estimates in Theorem 824.2 apply to the two present frequency groups with signed internal gap $-a$ and representative distance $b$. Their source estimates depend on the two scaled gaps through their absolute values. In particular, with $L=4096/b$ and with $A_{kj}=\sqrt{\lambda_m}\langle u_m,P_kQ_jv_n\rangle$, the squared discarded grouped source norm is $O(L\Delta)$ and the sum of $L^2|a A_{1j}|^2$ on discarded groups is $O(L\Delta)$. The logistic Gram in coordinates $(D_j^C,-aD_{1j})$ has diagonal limit $(1,1/12)$ in each group, by the second moment of the logistic weight. Its off-diagonal blocks tend to zero by decay of the logistic Fourier transform and its first two derivatives. Consequently, with
+$$
+\Sigma=\frac1{12}\sum_{j=0}^1\|aD_{1j}\|_2^2,
+$$
+one has
+$$
+\|D_0^C\|_2^2+\|D_1^C\|_2^2+\Sigma\le\mathcal L+o(\Delta).
+$$
+Uniform coercivity in these coordinates gives $\|D_j^C\|_2+\|aD_{1j}\|_2=O(\sqrt\Delta)$, including the zero slope when $a=0$.
+
+For the low group the discarded reference and trace estimates of Theorem 824.2 apply. In detail, the nonamplified discarded reference has Hilbert–Schmidt norm $o(\sqrt\Delta)$ because its entrywise multiplier on the source grouped amplitude and slope is bounded by $e^{-b/4}$ times a bounded factor. The amplified discarded low reference has norm $O(\sqrt\Delta)$ by the masked discrepancy and source bounds and lies on $\beta\le g_0-b/2$ on positive pairs. Lemma 822.1 makes its trace contribution $o(\sqrt\Delta)$. Keep the full high discrepancy $D_1^C$. The Gram difference identity for $A-S^*S$ gives
+$$
+e/2\le w+v+o(\sqrt\Delta),\qquad
+w=\|D_1^C\|_2,\quad v=\|XD_{J,0}\|_1 ,
+$$
+since $\|X-S\|_2=O(\sqrt\Delta)$.
+
+The low group trace and energy can be restricted to compact $x=\beta-g_0$ up to vanishing tail errors in the normalized trace norm. Here the tail calculation of §824 is used with the other representative at $b$. For $x<-T$, Lemma 822.1 gives a bound $O(e^{-T/2}\sqrt\Delta)$. For $x>T=4096/h$ and a fixed small $h>0$, selection of the low group gives $x\le b/2$. Thus on rescaled time in $[1,2]$ the native frequency $hx$ is at least $4096$ from both group representatives $0,hb$, for all sufficiently late data. The Gram bound for the two normalized doublets and the native exponential used in §824 gives $O(h\Delta)$ for the sum of $|A_0^C|^2+h^2|a A_{10}|^2$ there, where $A_0^C=A_{00}+A_{10}$. The resulting trace error is $O((\sqrt h+e^{-T/2}/\sqrt h)\sqrt\Delta)$ because the discrepancy is bounded by the grouped source plus $O(e^{-x/2}|aA_{10}|)$.
+
+On the compact selected set, the proof of the Hardy estimate in §824 applies with the other group at $+b$. The divided-difference spans for the high oscillatory group and the bounded frequencies are asymptotically orthogonal in the two weighted spaces by uniform Riemann–Lebesgue decay. The native coefficient from the discarded group gives an $o(\sqrt\Delta)$ error for fixed lower-boundary truncation. Removing this truncation on the compact surviving group gives a sum of full two-frequency Hardy energies at most $\mathcal R+o(\Delta)$. These arguments use the original positive pairs under the supported faithful regularization of Lemma 817.1. The group estimates at zero reference eigenvalues are the supported estimates of §824. The order is the sequence limit, removal of the lower-boundary truncation for fixed compact range, and then $h\downarrow0$ for the trace tails.
+
+To allocate the derivative budget, let $J=[X,P_1]=XP_1-P_1X$. In the source retained basis $J^*J$ is block diagonal with two blocks of equal trace, given by the products of a single off-diagonal block of $X$ and its adjoint in the two orders. Therefore
+$$
+\|JQ_0\|_2^2=\|JQ_1\|_2^2=\frac12\|J\|_2^2 ,
+$$
+because the environment partial trace of $J^*J$ is a scalar on the retained qubit. The physical relation
+$$
+D_{1j}=P_1D_j^C+JQ_j
+$$
+implies $\|aD_{1j}-aJQ_j\|_2=o(\sqrt\Delta)$. Hence the squared slope norms of the two column groups differ by $o(\Delta)$. Set $u=e^{-a/2}$ and $c=(1-u)D_{10}$ on the full mixed eigenpairs of the low group. Since $(1-u)/a\to1/2$ with the continuous convention at zero, the logistic slope cost satisfies
+$$
+\Sigma=\tfrac23\|c\|_2^2+o(\Delta).
+$$
+
+On the compact selected set use Lemma 820.1 with $r=e^{-x/2}$. The Hardy energy there is
+$$
+\mathcal E=\int w_r(s)\left|D_0^C+\frac{c}{u+s}\right|^2d\nu(s),
+\qquad
+w_r(s)=\frac{1+s}{1+rs},\quad
+d\nu(s)=\frac{2s}{(1+s)^3}ds .
+$$
+Let $\theta_u=\int(u+s)^{-1}d\nu(s)$. The grouped discrepancy is the integral of the displayed field against $\nu$ minus $\theta_u c$. Weighted Cauchy–Schwarz gives
+$$
+|D_0^C|^2\le
+\left(\frac13+\frac{2r}{3}+\frac32\theta_u^2\right)
+\left(\mathcal E+\frac23|c|^2\right).
+$$
+Indeed $\int w_r^{-1}d\nu=(1+2r)/3$. Also $\theta_u\to1/3$ as $u\to1$. For any contraction $W$ the row and column square sums give $\sum|W_{mn}|^2\lambda_m\le1$ and $\sum|W_{mn}|^2\mu_n\le1$. Since $\lambda_m r=e^{g_0/2}\sqrt{\lambda_m\mu_n}$, the complementary trace weight is bounded by $1/3+(2/3)e^{g_0/2}+(3/2)\theta_u^2=C+o(1)$. Taking the trace dual, using the compact Hardy bound and the slope allocation, and removing the trace tails gives
+$$
+v^2\le C(\mathcal R+\Sigma)+o(\Delta).
+$$
+The logistic estimate gives $w^2+v^2\le\mathcal L-\Sigma+o(\Delta)$ by Hilbert–Schmidt contraction of the selection and $\|X\|_2=1$. Adding the two estimates yields $w^2+(1+C^{-1})v^2\le\Delta+o(\Delta)$. The weighted scalar Cauchy–Schwarz bound on $(w+v)^2$ proves the theorem. The strict inequality follows from $C<1$. $\square$
+
+In particular, there is a dimension-independent neighborhood of $(a,q,\Delta)=(0,0,0)$ on the positive-loss sector with a uniform strict score gap below six. To see this, set the score threshold at the midpoint between six and the displayed constant. A datum exceeding that threshold in every such neighborhood would give a sequence contradicting Theorem 825.1.
+
