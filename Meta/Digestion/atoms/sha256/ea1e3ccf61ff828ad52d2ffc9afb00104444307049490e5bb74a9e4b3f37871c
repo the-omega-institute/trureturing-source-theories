@@ -1,0 +1,8 @@
+## 426. Strict all-exponent positivity with a negative moment
+
+Use the faithful nonflat strip of §425, with its entire range
+of spectra, frames, phases and $B$ mixing strengths. Now put
+the actual Gibbs odds at $(8^m,8^m,4096^m)$ with arbitrary
+real $m\ge6$, so $\beta=12m\log 2$. Keep the physical signed
+energy and the coefficients $C_n$ of §424.
+

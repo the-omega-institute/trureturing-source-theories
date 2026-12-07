@@ -2427,3 +2427,124 @@ remains open.
 [Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
 
 ## 追加锚（本行以下为增补区）
+## 426. Strict all-exponent positivity with a negative moment
+
+Use the faithful nonflat strip of §425, with its entire range
+of spectra, frames, phases and $B$ mixing strengths. Now put
+the actual Gibbs odds at $(8^m,8^m,4096^m)$ with arbitrary
+real $m\ge6$, so $\beta=12m\log 2$. Keep the physical signed
+energy and the coefficients $C_n$ of §424.
+
+**Theorem 426.1 (Cold half-line and moment compensation).**
+For every density in this strip, every real $m\ge6$ and
+every real $p>1$,
+
+$$
+\Delta_p>\frac{33}{140}\alpha_p(\beta),\qquad
+e^{\beta/2}C_{\lfloor2m\rfloor}<-\frac1{20}.
+$$
+
+The first bound is a strict lower bound on the entire
+phase matrix, and the second is a strict negative upper
+bound on the corresponding moment matrix. In particular
+the actual signed determinant is positive on this entire
+cold half-line.
+
+**Proof.** Write $q_j$ for the occupation probability
+$\operatorname{Tr}(\rho J_jJ_j^\ast)$ and put
+$Q=(q_1+q_2)/4+q_3$, $S_\rho=-\operatorname{Tr}\rho\log\rho$.
+The exact entropy is
+$R=\beta Q-S_\rho+\zeta$, where
+$\zeta=2\log(1+e^{-\beta/4})+\log(1+e^{-\beta})$.
+By the occupation counts of §425,
+$q_1=q_3+11/48$, $q_2=13/24$ and $Q=5q_3/4+37/192$.
+The squared top eigenvector entry in occupation zero is
+at least $1/2$, so its diagonal mass in units of $1/48$
+is greater than $13$. It follows that $q_3>1/3$ and
+$q_1,q_2>1/2$. The eigenvalue ratio is below $32$.
+Also $\operatorname{Tr}\rho^2\le4312601/11520000<3/8$
+by the explicit eigenvalues in §425. Jensen and the entropy
+maximum in dimension eight give
+$\log(8/3)<S_\rho\le3\log 2$.
+
+Put $N=\lfloor2m\rfloor$. In the rescaled moments
+$e^{\beta/2}T_N$, the absolute normalized gap for modes $1,2$
+is at most $1/3$ because
+$|\log(\lambda_i/\lambda_k)|<5\log2$. Their aggregate
+contribution is at most $2^{9m/2}3^{-2N}<9\cdot3^{-m}$.
+Here Cauchy–Schwarz bounds
+$\sum\sqrt{\lambda_i\lambda_k}P_{jik}$ by
+$\sqrt{q_j(1-q_j)}\le1/2$ for each mode. For mode $3$
+put $r=1/2+2N/\beta$, which lies in $(1/2,1)$.
+Using $\log(1+u)\le u$ on the gap factor, its contribution
+is at most $\sum\lambda_i^r\lambda_k^{1-r}P_{3ik}$.
+Weighted arithmetic-geometric mean bounds this by
+$r q_3+(1-r)(1-q_3)\le\max(q_3,1/2)$.
+Meanwhile the rescaled entropy term is
+$R/[\beta(1-e^{-\beta})]\ge Q-1/(4m)$.
+Since $Q-\max(q_3,1/2)\ge7/64$, we obtain
+
+$$
+e^{\beta/2}C_N<-7/64+1/24+1/81=-287/5184<-1/20.
+$$
+
+For positivity recombine the original two negative mixed
+terms in each mode. Let $\theta=1/p$, $p'=p/(p-1)$,
+$F_j=2E_j/(pp')$ and
+$H_\theta(x)=(1-e^{-\theta x})(1-e^{-(1-\theta)x})$.
+Hölder with the finite measure of weights $P_{jik}$ gives
+$\sum\lambda_i^{1-\theta}\lambda_k^\theta P_{jik}
+\le q_j^{1-\theta}(1-q_j)^\theta$, and likewise with
+the exponents exchanged. Thus the physical energy satisfies
+
+$$
+F_j\ge \frac{q_j}{1+e^{-b_j}}
+       H_\theta\bigl(b_j+\log(q_j/(1-q_j))\bigr).
+$$
+
+By symmetry take $\theta\le1/2$, and write
+$H=H_\theta(\beta)$, $\epsilon=e^{-\beta/8}$ and
+$u=e^{-\beta}$. For $j=1,2$ the positive log-odds shift
+can be omitted in the lower bound by monotonicity. On
+the $\theta$ factor compare $\beta/4$ with $\beta$ by
+concavity, gaining a factor $1/4$. The other factor
+contributes at least $1-\epsilon$, and the Gibbs factor
+at least $1-\epsilon^2$. Thus
+$(F_1+F_2)/H\ge(q_1+q_2)(1-\epsilon-\epsilon^2)/4$.
+For mode $3$ a negative log-odds shift has magnitude at
+most $\log2$. Concavity on both factors gives
+$H_\theta(\beta-\ell)/H\ge(1-\ell/\beta)^2$
+for such a shift of magnitude $\ell$. Since $2q_3\ell
+\le\log2$ when $q_3<1/2$, this gives in both cases
+$F_3/H\ge q_3-q_3u-\log2/\beta$.
+
+Put $G_0=\sum_j F_j/H$. Expanding the last two bounds
+and the exact entropy gives
+
+$$
+\beta[(1-u)G_0-R/\beta]>
+\log(4/3)-\{\zeta+\beta[(\epsilon+\epsilon^2)/2+3u]\}.
+$$
+
+The braces are less than $1/20$. Indeed
+$\zeta\le2\epsilon^2+u$, and each $\beta e^{-c\beta}$
+in the braces decreases from $\beta_0=72\log2>48$.
+At $\beta_0$, use $\epsilon=2^{-9}$, $u=2^{-72}$ and
+$\beta_0<252/5$ for the rational bound
+$(252/5)[(2^{-9}+2^{-18})/2+3\cdot2^{-72}]
++2\cdot2^{-18}+2^{-72}<1/20$.
+Since $\log(4/3)>2/7$, the centered bracket exceeds $33/140$.
+Finally $\alpha_p=(pp'/2)H/[\beta(1-u)]$ makes the
+actual deficit exactly $\alpha_p\beta[(1-u)G_0-R/\beta]$.
+Both bounds hold for every $B$ mixing and phase, so their
+Rayleigh quotients give the claimed strict matrix inequalities.
+The positive coefficients in (424.1) show that the aggregate
+of the other moments pays the negative term and retains
+the stated deficit surplus. $\square$
+
+The effective cold bounds are analytic on the full half-line.
+The Codex CLI replay verifies the rational constants, the
+signed spectral table and a separate physical phase fixture.
+[Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
+
+## 追加锚（本行以下为增补区）
