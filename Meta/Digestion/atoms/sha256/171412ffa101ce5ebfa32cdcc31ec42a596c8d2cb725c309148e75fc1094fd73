@@ -1,0 +1,20 @@
+**Lemma 833.1 (The two cells whose overlaps vanish at alignment).** Write $i_j=1-\sigma(j)$. The discrepancy of each cell $(i_j,j)$ satisfies
+$$
+D_{i_jj}
+=\sqrt{p_{i_j}}\,
+  (P_{i_j}Q_jP_{1-i_j})\otimes(Z_{i_j}-Z_{1-i_j})
+  +O_{S_2}(s\sqrt\Delta).
+$$
+In the leading term the first factor denotes the retained qubit operator and the second acts on the environment. In particular
+$$
+\|D_{i_jj}\|_2
+=\sqrt{p_{i_j}}\eta\|Z_0-Z_1\|_2+o(\sqrt\Delta).
+$$
+The two leading matrices are adjoints up to the ratio of their source square-root populations.
+
+*Proof.* In the notation of Proposition 832.1, let $N_{\mathrm d}=\sum_i P_i\otimes Z_i$. The proposition and its commutator estimate give $\|N-N_{\mathrm d}\|_2+\|V-N_{\mathrm d}\|_2=O(\sqrt\Delta)$. The physical expression is exactly
+$$
+D_{ij}=P^{1/2}(NP_iQ_j-P_iQ_jV).
+$$
+For a cell with overlap $s$, replacing $N,V$ by $N_{\mathrm d}$ gives Hilbert–Schmidt error $O(s\sqrt\Delta)$ by multiplication with $P_iQ_j$. The surviving commutator is $P^{1/2}[N_{\mathrm d},P_iQ_j]$, which in the source blocks gives the stated tensor. The two off-diagonal retained factors have norm $\eta$. Because $Q_0+Q_1=I$, the two factors of the surviving cells have opposite adjoint signs. The opposite signs of their environment differences cancel these signs, giving the adjoint relation. $\square$
+

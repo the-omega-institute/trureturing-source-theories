@@ -604,3 +604,89 @@ All constants are uniform in the environment dimension and its spectral floors.
 Pinch $N$ in the source basis to obtain $P_0\otimes Z_0+P_1\otimes Z_1$, where $Z_i=p_i^{-1/2}X_{ii}$ are positive. The removed blocks have norm $O(\sqrt\Delta)$ by the first commutator bounds. The squared Hilbert–Schmidt norm of the pinched matrix's commutator with $Q_1$ is exactly $2|\langle p_0,Q_1p_1\rangle|^2\|Z_0-Z_1\|_2^2$. Thus the assumed angle bound gives $\|Z_0-Z_1\|_2=O(\sqrt\Delta)$. With $Z=(Z_0+Z_1)/2$, both $N$ and $V$ are within $O(\sqrt\Delta)$ of $I\otimes Z$. Since $\|X\|_2=1$ and $X=P^{1/2}N$, it follows that $\|Z\|_2=1+O(\sqrt\Delta)$. For all sufficiently late data use $\tau=Z^2/\|Z\|_2^2$ to obtain the claimed estimate. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 833. The angle and conditional-root contrast near a retained alignment
+
+Use the reference-collapse setting of §830 with $p$ in a compact subinterval of $(0,1/2)$. Let $\sigma$ be a permutation of $\{0,1\}$ for which $\|P_{1-\sigma(j)}Q_j\|_\infty\to0$ for both $j$. Put
+$$
+s=\|P_{1-\sigma(0)}Q_0\|_\infty,\qquad
+\eta=\|P_0Q_0P_1\|_\infty=s\sqrt{1-s^2},\qquad
+Z_i=p_i^{-1/2}X_{ii}.
+$$
+The $X_{ii}$ are the environment blocks of the physical root $X=\sqrt A$ in the retained source basis. Thus $Z_i$ are positive operators on the same environment.
+
+**Lemma 833.1 (The two cells whose overlaps vanish at alignment).** Write $i_j=1-\sigma(j)$. The discrepancy of each cell $(i_j,j)$ satisfies
+$$
+D_{i_jj}
+=\sqrt{p_{i_j}}\,
+  (P_{i_j}Q_jP_{1-i_j})\otimes(Z_{i_j}-Z_{1-i_j})
+  +O_{S_2}(s\sqrt\Delta).
+$$
+In the leading term the first factor denotes the retained qubit operator and the second acts on the environment. In particular
+$$
+\|D_{i_jj}\|_2
+=\sqrt{p_{i_j}}\eta\|Z_0-Z_1\|_2+o(\sqrt\Delta).
+$$
+The two leading matrices are adjoints up to the ratio of their source square-root populations.
+
+*Proof.* In the notation of Proposition 832.1, let $N_{\mathrm d}=\sum_i P_i\otimes Z_i$. The proposition and its commutator estimate give $\|N-N_{\mathrm d}\|_2+\|V-N_{\mathrm d}\|_2=O(\sqrt\Delta)$. The physical expression is exactly
+$$
+D_{ij}=P^{1/2}(NP_iQ_j-P_iQ_jV).
+$$
+For a cell with overlap $s$, replacing $N,V$ by $N_{\mathrm d}$ gives Hilbert–Schmidt error $O(s\sqrt\Delta)$ by multiplication with $P_iQ_j$. The surviving commutator is $P^{1/2}[N_{\mathrm d},P_iQ_j]$, which in the source blocks gives the stated tensor. The two off-diagonal retained factors have norm $\eta$. Because $Q_0+Q_1=I$, the two factors of the surviving cells have opposite adjoint signs. The opposite signs of their environment differences cancel these signs, giving the adjoint relation. $\square$
+
+**Theorem 833.2 (A reference-collapse bound controlled by the angular contrast).** Under the assumptions above put $v=\sqrt{p/p_0}$, $k=k(\log(p_0/p))$ as in §807. Then the full ordinary Petz trace error satisfies
+$$
+\frac e{2\sqrt\Delta}
+\le
+\sqrt{\tfrac12+p_{\sigma(1)}}+
+\frac{1-k}{(1-v)\sqrt{p_0}}\,
+       \frac{\eta\|Z_0-Z_1\|_2}{\sqrt\Delta}
++o(1).
+$$
+Consequently $\eta\|Z_0-Z_1\|_2=o(\sqrt\Delta)$ gives $e^2/\Delta\le2+4p_{\sigma(1)}+o(1)<6$ in the limsup sense. It suffices that $s=o(\sqrt\Delta)$ even when the two conditional root operators differ by a fixed amount. The proof allows arbitrary finite varying environments and supported singular joint states.
+
+*Proof.* For each reference group use the cell $(\sigma(j),j)$ as the Hardy anchor with frequency $g_j=\log(p_{\sigma(j)}/q_j)$. Write $D_{\mathrm a,j}$ and $D_{\mathrm b,j}$ for the anchor discrepancy and the other discrepancy of group $j$, respectively. The representative shift from §§826–828 is bounded. Use their compact frequency cutoffs and shared Hardy budget on the two disjoint sets. The other-to-anchor pole ratio $\xi_j$ is $v$ for a bright anchor and $1/v$ for a dim anchor. On a compact joint pair put $r=\exp((g_j-\beta)/2)$. The Hardy field from Lemma 820.1 after scaling its variable by $r$ is $F=D_{\mathrm a,j}+(1+s')D_{\mathrm b,j}/(\xi_j+s')$ in the variable $s'$, with weight $w_r\,d\nu$ of §829. Define
+$$
+M_j=D_{\mathrm a,j}+k D_{\mathrm b,j},\qquad
+c_j=1-\frac{\Theta_{\xi_j}+k}{2}
+=-\frac{\xi_j}{1-\xi_j}(1-k),
+$$
+where $\Theta_\xi$ is the scalar integral of §829. The exact scalar decomposition is
+$$
+D_j=\tfrac12 M_j+\tfrac12\int F\,d\nu+c_j D_{\mathrm b,j}.
+$$
+Use the same decomposition entrywise on each compact cutoff. The full projected logistic form for each reference group is
+$$
+\|M_j Q_j\|_2^2+(1-k^2)\|D_{\mathrm b,j}Q_j\|_2^2 .
+$$
+By §827 the two projected logistic forms and $\|D_1Q_0\|_2^2$ have total energy at most $\mathcal L+o(\Delta)$. The latter pays for the actual coherent cross term, while the opposite cross term has trace norm $o(\sqrt\Delta)$. The quadratic recovery term is $O(\Delta)$.
+
+Pair the compact projected column with $WQ_j$ for one Hermitian contraction $W$. Lemma 827.1 moves the right projection through the logistic combination $M_j$ at $O_T(\Delta)$ trace error since each full group has bounded logistic cost relative to $\Delta$. The compact Hardy functional uses the original selected amplitudes and contributes from the one shared budget $\mathcal R$. The dual weights of the two halves sum for group $j$ to at most
+$$
+\frac13 t_j+\frac16\sqrt{p_{\sigma(j)}t_j},\qquad t_j=\|XWQ_j\|_2^2,
+$$
+by the same weight computation as in §830. More explicitly $\lambda r=e^{g_j/2}\sqrt{\lambda\mu}$ and the physical reference test mass is at most $q_j$. Summing gives at most $1/2$ because the two anchor populations sum to one and $t_0+t_1\le1$. The coherent cross term has complementary weight at most $\operatorname{Tr}(Q_1P^2)/\operatorname{Tr}(Q_1P)=p_{\sigma(1)}+o(1)$ by alignment and the positive source floor. Thus the two half functionals and the coherent term give a total trace bound $(\sqrt{1/2+p_{\sigma(1)}}+o(1))\sqrt\Delta$ by direct-sum Cauchy–Schwarz.
+
+For the other term, $\|X\|_2=1$ and the compact entrywise cutoff is a contraction in Hilbert–Schmidt norm. Its absolute tested contribution is bounded by $\sum_j |c_j|\|D_{\mathrm b,j}\|_2$. By Lemma 833.1 and $p=p_0v^2$ this bound equals
+$$
+\frac{1-k}{1-v}(\sqrt{p_0}+v\sqrt p)\,\eta\|Z_0-Z_1\|_2+o(\sqrt\Delta)
+=\frac{1-k}{(1-v)\sqrt{p_0}}\,\eta\|Z_0-Z_1\|_2+o(\sqrt\Delta).
+$$
+The bound is independent of the compact cutoff. Taking the sequence limit at fixed cutoff and then removing the trace tails proves the inequality. Finally $\|Z_i\|_2\le1$ follows from $\|P_iX\|_2^2=p_i$, giving the last sufficient condition. $\square$
+
+**Proposition 833.3 (A positive-loss family at the angular-contrast scale).** Fix $0<p<1/2$ and distinct faithful environment states $\tau_0,\tau_1$. There are faithful joint states with opposite retained alignment approached as $s,q\to0$ for which $\Delta=s^2 d_p$ exactly, where
+$$
+d_p=p_0D(\tau_0\Vert\tau_1)+pD(\tau_1\Vert\tau_0)>0 .
+$$
+The angular contrast in Theorem 833.2 divided by $\sqrt\Delta$ has a positive limit. The actual Petz score converges to
+$$
+\frac{4\|p_0\tau_0-p\tau_1-(p_0-p)\sqrt{\tau_1}\sqrt{\tau_0}\|_1^2}{d_p}
+\le4.
+$$
+
+*Proof.* Let $P_i$ be the retained coordinate projections with normalized basis $|i\rangle$, and take $Q_0,Q_1$ onto $s|0\rangle+\sqrt{1-s^2}|1\rangle$ and $\sqrt{1-s^2}|0\rangle-s|1\rangle$. Set $A=p_0P_0\otimes\tau_0+pP_1\otimes\tau_1$ and $B=q_0Q_0\otimes\tau_1+qQ_1\otimes\tau_0$. Both are faithful and their retained traces are the desired marginals. Taking each block logarithm gives the true entropy loss as the sum of $p_i\operatorname{Tr}(P_iQ_j)D(\tau_i\Vert\tau_{1-j})$. The terms with different environment states have weights $s^2p_i$, giving the exact formula. In the source basis $Z_i=\sqrt{\tau_i}$, so the normalized angular contrast tends to $\|\sqrt{\tau_0}-\sqrt{\tau_1}\|_2/\sqrt{d_p}>0$.
+
+In the reference basis, the return has off-diagonal block $\langle q_0,Pq_1\rangle\sqrt{\tau_1}\sqrt{\tau_0}$, since the factors $q_j$ cancel from the two reference square roots and the inverse marginal. Subtracting from the source gives off-diagonal block $s\sqrt{1-s^2}$ times the matrix inside the trace norm in the assertion. Each diagonal difference is $O(s^2)$ in trace norm. The Hermitian matrix with only the two off-diagonal blocks $T,T^*$ has trace norm $2\|T\|_1$, so the limit follows. With $X_i=\sqrt{\tau_i}$ the matrix in question is $p_0(X_0-X_1)X_0+pX_1(X_0-X_1)$, of trace norm at most $\|X_0-X_1\|_2$. Each relative entropy in $d_p$ is at least $\|X_0-X_1\|_2^2$. For faithful states this last inequality follows by Jensen applied to their mixed spectral probability law, giving $D(\tau_i\Vert\tau_{1-i})\ge -2\log\operatorname{Tr}(X_0X_1)\ge 2-2\operatorname{Tr}(X_0X_1)$. Thus the limiting coefficient is at most four. $\square$
+
+## 追加锚（本行以下为增补区）
