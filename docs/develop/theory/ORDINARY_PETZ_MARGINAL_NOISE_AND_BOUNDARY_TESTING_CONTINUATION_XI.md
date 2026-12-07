@@ -1823,3 +1823,84 @@ A finite schedule of blocks can choose its displacement from a fixed finite set 
 *Proof.* In the rotated model, the two active diagonal weights under the null are $\pi(1-r_s)$ and $(1-\pi)r_s$. The alternatives are these weights on the rotated vectors, since the source has zero off-diagonal entry between the two environment labels. The projection probabilities divided by $\pi s^2$ therefore tend to $(1-\pi)\beta+x^2$ and $(1-\pi)\beta+(1-x)^2$. The binomial-to-Poisson limit gives convergence in total variation. For finitely many displacement choices this convergence holds uniformly, so conditional replacement and induction on the blocks give the same statement for the whole count transcript. Contractivity transfers the count law to the original physical experiment. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 856. The one-step likelihood operator at the critical scale
+
+Keep $P,u,v,\pi,\beta$ fixed as in §855 and set $\kappa=\pi\beta$. Use the rotated one-copy pair $A,B$ of that section. Write $\|\cdot\|_P^2$ for the squared norm induced by $P$. The logarithm of the likelihood ratio under the null changes by $\log(b/a)$ when an outcome has null and alternative probabilities $a,b$. For a bounded smooth function $F$ of the log likelihood, let
+$$
+T_sF(x)=\sup_{\rm POVM}\mathbb E_0 F(x+\log(b/a)).
+$$
+For two positive rates define
+$$
+K_F(x;a,b)=a\left[F(x+\log(b/a))-F(x)-(b/a-1)F'(x)\right].
+$$
+The subtracted terms sum to zero for any complete POVM. The definition extends by zero when both rates are zero.
+
+Let $\Gamma$ range over trace-one positive matrices on the retained qubit, put $h(\Gamma)=\langle u,\Gamma u\rangle$, and for $\delta\in\mathbb R$, $D\ge0$ set
+$$
+a=\kappa\operatorname{Tr}(P\Gamma)+D+\pi h(\Gamma)\delta^2,\qquad
+b=\kappa\operatorname{Tr}(P\Gamma)+D+\pi h(\Gamma)(\delta+1)^2.
+$$
+Let $\mathcal K$ be the closure of the resulting triples $(\Gamma,\ell,m)$ with $\ell=\log(b/a)$ and $m=a\ell^2$. Both $\ell$ and $m$ are bounded. A feasible action is a nonnegative measure $\mu$ on $\mathcal K$ with $\int\Gamma\,d\mu\le I$. Define
+$$
+\begin{aligned}
+G_F(x,\ell)&=\frac{F(x+\ell)-F(x)-(e^\ell-1)F'(x)}{\ell^2}\quad(\ell\ne0),\\
+G_F(x,0)&=\tfrac12(F''(x)-F'(x)),\qquad
+\mathcal L_\mu F(x)=\int mG_F(x,\ell)\,d\mu .
+\end{aligned}
+$$
+
+**Theorem 856.1 (Exact generator for all single-copy effects).** For each bounded $C^3$ function with bounded derivatives through order three,
+$$
+\frac{T_sF(x)-F(x)}{s^2}\longrightarrow\sup_\mu\mathcal L_\mu F(x)
+$$
+uniformly in $x$. For each $x$ the supremum is attained by an action supported on at most five triples. An atom with $\ell=0$ and $m>0$ contributes Gaussian variance $m$ times its action mass.
+
+*Proof.* Write $i_g,i_b$ for the two environment isometries from the retained qubit and put $J=|u\rangle\langle v|$. For an arbitrary positive effect $M$ define $\Gamma=i_b^*Mi_b$. Its null probability is
+$$
+a_s=(1-r_s)\|M^{1/2}i_g\sqrt P\|_2^2+r_s\operatorname{Tr}(P\Gamma).
+$$
+Its alternative probability differs by $O(s^2a_s)$ from
+$$
+b'_s=(1-r_s)\|M^{1/2}(i_g+s i_bJ)\sqrt P\|_2^2+r_s\operatorname{Tr}(P\Gamma).
+$$
+In the bright columns of the rotated amplitude, the approximation drops a diagonal correction of norm at most $Cs^2\sqrt G$, where $G=\operatorname{Tr}(M i_gi_g^*)$. In the tail columns it drops a rotation of norm at most $Cs\sqrt{r_sG}+Cs^2\sqrt{r_sH}$ with $H=\operatorname{Tr}(M i_bi_b^*)$. The retained state is faithful and $r_s$ is comparable to $s^2$. Thus the two dropped norms are $O(s^2\sqrt{a_s})$. The exact and approximate amplitudes have norms $O(\sqrt{a_s})$ by Lemma 855.1, giving the probability estimate.
+
+The derivative in $b$ of $K_F(x;a,b)$ vanishes at $b=a$. Its second derivative is bounded by $C/a$ on the compact ratio interval supplied by Lemma 855.1, enlarged by a fixed factor to include $b'_s/a_s$. Therefore replacing $b_s$ by $b'_s$ changes the summand by at most $Cs^2(|b_s-a_s|+s^2a_s)$. The sum is $O(s^3)$ by the one-step chi-square bound of §855 and Cauchy–Schwarz. The estimates also hold for matrix densities of general POVMs.
+
+Divide the approximate probabilities by $s^2(1-r_s)$ and put $\kappa_s=r_s/((1-r_s)s^2)$. In the real Hilbert space of matrices, decompose $M^{1/2}i_g\sqrt P/s$ into its projection $\delta Y$ on $Y=M^{1/2}i_bJ\sqrt P$ and its orthogonal remainder of squared norm $D$. Then $\|Y\|_2^2=\pi h(\Gamma)$ and the two rates are exactly the displayed rate formula with $\kappa_s$ in place of $\kappa$. If $Y=0$ the rates agree and the effect contributes zero. Normalizing a nonzero $\Gamma$ by its trace puts that trace into the action mass. The tail effects of a full POVM sum to $I$, and the feasible action permits an inequality so that unused tail mass can be omitted.
+
+In the normalized rates, the background term is at least $\kappa_s\lambda_{\min}(P)$, and $\ell$ is bounded uniformly in $\delta,D$. Moreover $m$ is at most a constant times $(b-a)^2/(a+b)\le C\pi h(\Gamma)$. This proves compactness of $\mathcal K$. The replacement of $\kappa_s$ by $\kappa$ changes the generator by $o(1)$ uniformly. Indeed it changes each rate by $O(|\kappa_s-\kappa|)$ for trace-one directions, and the first derivatives of $K_F$ are bounded uniformly on the compact ratio interval by homogeneity. The action mass is at most two. These estimates prove the upper bound, with a uniform error on bounded sets of $C^3$ functions and derivatives.
+
+Conversely take a finite collection of unnormalized $\Gamma_i$ with $\sum_i\Gamma_i\le I$ and finite $\delta_i,D_i$. Decompose each $\Gamma_i$ as $\sum_k|y_{ik}\rangle\langle y_{ik}|$. Make one effect for index $i$ by summing the rank-one effects with vectors $(s\delta_i\langle u,y_{ik}\rangle v,y_{ik})$ in the two environment blocks, plus a bright-only positive term of norm squared $s^2D_i$ in the $P$ metric. This gives the asserted scaled rates. First multiply all these effects by $1-\epsilon$ with $\epsilon>0$ to make the tail sum strictly below $I$. Their bright and cross blocks vanish with $s$, so the sum is below $I$ for all small $s$. Complete by one effect. Its probability tends to one and its alternative-minus-null probability is $O(s^2)$, giving a contribution $O(s^4)$. Send $\epsilon$ to zero. Atoms in the closure of the rate triples are approximated by finite displacements and background rates. A measure on this compact set is approximated by finite sums, shrinking the sums by a factor tending to one to preserve the matrix bound. This proves the lower bound. Uniformity in $x$ follows because the functions $G_F(x,\cdot)$ are uniformly bounded and equicontinuous in $\ell$ when the first three derivatives of $F$ are bounded. Finally the feasible measure set is compact, and conic Carathéodory preserves the four real coordinates of $\int\Gamma\,d\mu$ and the single real payoff using at most five atoms. The formula at $\ell=0$ gives the Gaussian variance. $\square$
+
+## 857. The exact finite-horizon sequential experiment
+
+For a feasible action $\mu$ of §856, let $P_t^\mu$ be the translation semigroup of the real Lévy process with generator $\mathcal L_\mu$. More explicitly, its variance rate is the mass of $m\,d\mu$ at $\ell=0$, its jump measure has mass $m\,d\mu/\ell^2$ at nonzero $\ell$, and its drift uses the compensation $e^\ell-1$ in §856. With the usual linear compensation $\ell$ on the bounded jump support, the drift is minus half the variance rate minus the integral of $(e^\ell-1-\ell)m/\ell^2$ over nonzero $\ell$. The Lévy–Khintchine formula applies because $\int m\,d\mu$ is uniformly bounded and the jump support is bounded. For each finite deterministic partition of $[0,t]$, one may choose an action at each boundary based on the previous increments. Under the null the next increment has law $P_h^\mu$, for the chosen action and the block length $h$. Its exponential has expectation one. Under the alternative use the corresponding exponential tilt.
+
+**Theorem 857.1 (Controlled Lévy value of critical feedback).** For every nondegenerate prior $p_0,p_1$ and $N\Delta_s\to\lambda>0$ in §855, the optimal sequential single-copy Bayesian success converges to
+$$
+\sup_{\rm finite\ partitions,\ causal\ actions}
+   \mathbb E_0 \max(p_0,p_1 e^{X_t}),\qquad t=\lambda/\pi,
+$$
+where $X_t$ is the sum of the controlled Lévy increments. The limiting power at each fixed interior size is the upper power envelope of the closure of the decision-probability pairs of these experiments. The physical realization and the converse both allow arbitrary retained $P$ as in §855.
+
+*Proof.* First take any bounded Lipschitz terminal payoff $g$ on the log likelihood. Write $V(t,x)$ for the corresponding controlled Lévy value at initial coordinate $x$. Every fixed schedule with chosen actions, and its optimized value, has the same spatial Lipschitz bound as $g$. In fact a protocol for one starting point can be run at a different starting point with the same choices as functions of the increments. The drift and conditional variance over a block of length $h$ are bounded by $Ch$ uniformly in the actions. Inserting an extra partition boundary while remembering the original action preserves a protocol. Truncating after such a boundary changes its expected payoff by at most $C(\sqrt h+h)$ over a removed interval of length $h$, by the martingale variance bound and the drift bound. The zero action is feasible, so $V$ is also nondecreasing in time.
+
+For each fixed action, $V(t+h)\ge P_h^\mu V(t)$ as functions of the initial coordinate. To see this, restrict the state after the first increment to a compact interval. Select near-optimal continuations for finitely many centers there, using the uniform spatial Lipschitz bound to control nearby states. A common refinement of their deterministic partitions runs every selected continuation. Boundedness controls the tails, and the approximation tends to zero. Convolve this inequality in space with a nonnegative smooth compactly supported mollifier of width $\epsilon$, obtaining $V_\epsilon(t+h)\ge P_h^\mu V_\epsilon(t)$. The spatial derivatives are bounded uniformly in time for fixed $\epsilon$. For these smooth functions,
+$$
+P_h^\mu F=F+h\mathcal L_\mu F+O_\epsilon(h^{3/2}+h^2)
+$$
+uniformly over actions. This follows by integrating the generator and bounding its spatial Lipschitz constant using the bounded derivatives in the formula of §856, then using $\mathbb E|X_z|\le C(\sqrt z+z)$. It follows that for $h=s^2$,
+$$
+T_s V_\epsilon(t)\le V_\epsilon(t+h)+o_\epsilon(h)
+$$
+uniformly in time on bounded intervals, by the upper generator estimate of Theorem 856.1. Iterate using monotonicity of $T_s$ and its invariance under adding constants. The initial mollification differs from $g$ by $O(\epsilon)$. When $Nh\to t$, first send $s$ to zero and then $\epsilon$ to zero to get the upper bound $V(t,x)$.
+
+For the lower bound fix a finite deterministic partition. A finite atomic action of finite rates and strict matrix slack can be implemented by the completed POVM of Theorem 856.1. For this fixed POVM repeated at every step in one block, the characteristic function of each log increment has infinitesimal expansion $1+h\mathcal L_\mu(e^{i\xi\cdot})(0)+o(h)$. This is the same single-copy calculation with the centered test $e^{i\xi x}$. Its repeated kernel converges weakly to $P_z^\mu$ on a block of length tending to $z>0$. Such finite physical actions are dense among feasible actions, by approximating measures and shrinking slightly to preserve the matrix bound. The characteristic exponent is continuous in the action, so the limiting kernels vary weakly continuously. By compactness, on each fixed block a finite set of physical actions approximates the supremum uniformly on functions of a fixed bound and Lipschitz constant, using the bounded Lipschitz distance of the translation kernels. The continuation functions for the finite partition have these bounds. Work backwards over the partition, replacing its finitely many kernels by the repeated physical measurements. Round block lengths to discrete lengths summing to $N$, which leaves every positive block limit intact. This gives the lower bound for that partition. Taking the supremum over partitions gives $T_s^N g(x)\to V(t,x)$.
+
+For the Bayesian terminal function use $g(x)=\max(p_0,p_1e^x)$ and truncate it at height $M$. The truncation is bounded and Lipschitz. The original likelihood ratios have uniformly bounded second moment on bounded horizons by §855. Under each Lévy action the cumulant at two is $\int m(e^\ell-1)^2/\ell^2\,d\mu$, with continuous value at zero. It is uniformly bounded, so the conditional product gives the same uniform second-moment bound for controlled likelihood ratios. The truncation costs $O(1/M)$ at $x=0$ under all policies. This proves the Bayesian statement with $t=\lambda/\pi$, since $\Delta_s\sim\pi s^2$. The physical approximation from Theorem 853.1 transfers the conclusion.
+
+The sets of the two decision probabilities are convex after allowing initial independent randomization. For finite partitions their convex combinations can be run on a common refinement. After taking closures these sets are compact subsets of $[0,1]^2$. Their support functions in directions of opposite signs are the Bayesian decision optimizations, with a complement of the decision for the reversed signs. Directions of the same sign are optimized by constant decisions. Thus the Bayesian convergence gives convergence of all support functions and convergence of the closed sets in Hausdorff distance. At a fixed size $\alpha\in(0,1)$ the upper envelope converges. For the lower bound an $o(1)$ excess of size is removed by mixing with constant null acceptance, at power cost $o(1)$. This proves the stated power characterization. $\square$
+
+## 追加锚（本行以下为增补区）
