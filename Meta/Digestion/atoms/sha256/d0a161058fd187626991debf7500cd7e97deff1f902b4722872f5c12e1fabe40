@@ -1,0 +1,93 @@
+**Theorem 76.1 (Exact rates for growing finite supports).** Fix $h\in(0,1]$. Let the supports and positive weights vary with $T$, with at most $m_T$ atoms in either class, and suppose
+
+$$
+L_T=A_h^{m_T}\bigl(B_T+m_T\log(T+1)\bigr)=o(T).
+\tag{76.1}
+$$
+
+Define $e_T$ as in Theorem 74.1 and choose an actual attaining pair $(M_T^*,N_T^*)$. If its masses satisfy
+
+$$
+\alpha_T=\pi_{0,T}(\{M_T^*\}),\qquad
+\beta_T=\pi_{1,T}(\{N_T^*\}),\qquad
+-\log(\alpha_T\beta_T)=o(T),
+\tag{76.2}
+$$
+
+then, for every fixed $s\ge0$,
+
+$$
+\begin{aligned}
+\log F_{\mathcal S_T}(e^{-sT})&=-(e_T+2s)T+o(T),\\
+\log K_{\mathcal S_T}&=-e_TT+o(T),\\
+\log R_{\rm Bayes}^*(\pi_{0,T},\pi_{1,T};\mathcal S_T)&=-e_TT+o(T).
+\end{aligned}
+\tag{76.3}
+$$
+
+The remainder for $\log(F_{\mathcal S_T}(q)/q^2)$ is uniform over $0<q\le1$. Condition (76.2) may instead be imposed on the product of the total masses of the two greedy clusters containing an attaining pair. Without either mass condition, the specified-support minimax risk of (73.1) still satisfies
+
+$$
+\log R_{\rm supp}^*(\mathcal S_T)=-e_TT+o(T).
+\tag{76.4}
+$$
+
+All conclusions apply, in particular, to (75.1), including $m_T\sim c_0\log T$. If $e_T\to e_\infty$, it may be replaced by $e_\infty$ in these logarithmic identities.
+
+**Proof.** Condition (76.1) implies (74.1) eventually, $B_T=o(T)$, and shrinking carrier diameters. Equations (74.2)–(74.3) give
+
+$$
+\mathcal P_{T,m_T}
+\le\exp[-e_TT+C_h\{L_T+\sqrt{TL_T}\}]
+=\exp[-e_TT+o(T)].
+\tag{76.5}
+$$
+
+For the reverse estimates, use the unnormalized physical vectors. The Perron lower bound (70.5), for the actual true lengths, is
+
+$$
+\sum_z|\langle v_{M,z},v_{N,z}\rangle|^2
+=\prod_b\frac19\sum_{i,j}(G(M,N)^{\ell_b})_{ij}^2
+\ge\kappa^{B_T}e^{-e(M,N)T},\qquad
+\kappa=\frac{a^4}{9b^2}.
+\tag{76.6}
+$$
+
+It retains one original stationary factor $1/3$ per block in each vector. Independence of the original priors and (76.2) yield
+
+$$
+\operatorname{Tr}(A_T\mathsf B_T)
+\ge\alpha_T\beta_T\kappa^{B_T}e^{-e_TT}
+=\exp[-e_TT-o(T)].
+\tag{76.7}
+$$
+
+Since the original mixtures have trace one, all their positive eigenvalues are at most one. Thus, uniformly for $0<q\le1$,
+
+$$
+F_{\mathcal S_T}(q)\ge\frac{q^2}{9}\operatorname{Tr}(A_T\mathsf B_T),\qquad
+K_{\mathcal S_T}\ge\frac12\operatorname{Tr}(A_T\mathsf B_T).
+\tag{76.8}
+$$
+
+The any-effect inequality (70.10) and the actual support test give
+
+$$
+\frac12K_{\mathcal S_T}\le R_{\rm Bayes}^*
+\le\frac12\mathcal P_{T,m_T}.
+\tag{76.9}
+$$
+
+Combining (76.5)–(76.9) proves (76.3), including the uniform statement in $q$.
+
+For the cluster-mass variant, all actual pairs in the two clusters containing $(M_T^*,N_T^*)$ have exponent $e_T+O_h(\sqrt{L_T/T})$, by their diameter bound and the Lipschitz estimate used in (74.2). Integrate (76.6) over that product of clusters. Their total mass product $\exp[-o(T)]$ gives the same (76.7). Individual constituent atom masses need not satisfy (76.2).
+
+Finally, the support test proves the upper bound in (76.4) without any weight assumption. For its lower bound retain just the two actual states at $(M_T^*,N_T^*)$, now with Dirac within-class priors and equal hypothesis probabilities. Equations (76.6), (76.8), and the lower half of (76.9) give their Bayes error at least
+
+$$
+\frac14\kappa^{B_T}e^{-e_TT}.
+\tag{76.10}
+$$
+
+The maximum conditional error of any effect on the full specified supports is at least its equal-prior error on this pair. Taking the infimum proves (76.4). This argument uses the supports as sets and is independent of their original masses. The matching floor, energy, and original-prior Bayes conclusions retain the mass hypothesis stated above; no conclusion for arbitrary Borel supports is asserted. $\square$
+
