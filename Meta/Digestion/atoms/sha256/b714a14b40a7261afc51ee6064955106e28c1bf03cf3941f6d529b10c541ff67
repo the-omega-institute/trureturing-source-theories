@@ -1,0 +1,56 @@
+**Theorem 421.1 (Open set of strict comparison failures).**
+Take the real orthogonal frame with rows
+
+$$
+(1/\sqrt2,0,1/\sqrt2),\quad
+(-1/\sqrt6,\sqrt{2/3},1/\sqrt6),\quad
+(1/\sqrt3,1/\sqrt3,-1/\sqrt3),
+$$
+
+and multiply its first two rows by the rotation with first row
+$(C,S)$ and second row $(-S,C)$, where $C=399/401$ and $S=40/401$.
+The rotated frame has every entry nonzero. For any distinct
+nonnegative eigenvalues and any strictly increasing real $f$,
+this frame gives $z-M>(f(\lambda_3)-f(\lambda_1))/40$.
+For the physical weight and worst phase with equal mixing in
+$B$, every comparison of Theorem 419.1 has deficit exceeding
+the original deficit by more than
+$\gamma_2(f(\lambda_3)-f(\lambda_1))/40$.
+The failure persists in a neighborhood in the complex frames.
+
+**Proof.** Write $d=f(\lambda_2)-f(\lambda_1)$, $e=f(\lambda_3)-
+f(\lambda_2)$ and $B_f=d+e$. Since $C>\sqrt3S>0$ all entries
+of the rotated frame are nonzero. Its third row remains uniform
+and $a_2=2S^2/3$. The plane moment for pair $13$ is at most
+$B_f/6$. In the other two pairs the coordinate-$0$ mass of
+eigenvalue $2$ is at most $a_2$, so their combined moment
+is at most $B_f\sqrt2 S/3$. The unrotated moment is
+$\sqrt3 B_f/6$, with row-$5$ minus row-$0$ difference
+$(d-e)/3$ for the diagonal of $f(A)$. Direct rotation gives
+$z=(C^2-S^2)\sqrt3 B_f/6+CS(d-e)/3$. Hence
+
+$$
+\frac{z-M}{B_f}
+\ge \frac{(C^2-S^2)\sqrt3-2CS-1-2\sqrt2S}{6}
+> \frac{90269}{3216020}>\frac1{40}.
+$$
+
+The strict rational bound uses $\sqrt3>17/10$ and
+$\sqrt2<3/2$. With $h>l$ the physical weight is strictly
+increasing for every finite tuple and real $p>1$. The least
+possible comparison cross term at equal mixing is
+$-\gamma_2 M$ and the true one is $-\gamma_2 z$ at phase $\pi$.
+Their endpoint terms agree in expectation. Continuity gives
+the neighborhood assertion. For example, use $p=3$,
+root odds $(2,2,16)$, $A$ eigenvalues $(1,8,27)/48$,
+$B$ eigenvalues $(1,8)/48$ and three singleton masses $1/48$.
+This is a faithful physical witness. Its deficit is positive
+in the exact replay of the cubic phase family. The strict
+obstruction concerns the isospectral comparison, with the
+generic sign of the Wu determinant still open. $\square$
+
+The weighted-moment disk and its physical consequences were
+developed in an independent Codex CLI research pass. Exact rational
+and complex-radical calculations replay the displayed examples and
+the signed CAR identity in the cubic instance.
+

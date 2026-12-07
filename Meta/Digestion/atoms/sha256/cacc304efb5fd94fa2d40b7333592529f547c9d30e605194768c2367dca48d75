@@ -1,0 +1,62 @@
+**Theorem 420.1 (Weighted criterion and balanced spectral diagonals).**
+The comparison with fixed power diagonals preserves the actual
+double-interface term exactly if and only if $|z|\le M$. When this
+holds, the signed CAR deficit obeys $\Delta\ge gR$ for every
+mixing strength and phase of $B$. Equivalently the phase matrix
+$H$ of §411 satisfies
+
+$$
+H\ge g\operatorname{diag}(R_+,R_-),\qquad
+(d_+-gR_+)(d_--gR_-)\ge\gamma_2^2 |z|^2.
+$$
+
+In particular these conclusions hold whenever
+$(A^x)_{00}=(A^x)_{55}$ for every $x>0$, for all real $p>1$
+and all finite physical thermal tuples. This class includes
+noncommuting compressed spectral effects and non-Fourier frames.
+
+**Proof.** By §411 the only extra signed mixed term is the
+$J_2$ term proportional to
+$\operatorname{Re}(e^{-i\phi}z)$. Matching its complex moment
+matches it for every phase. The ensemble from Theorem 419.1
+preserves all other mixed and affine terms in expectation
+through the power diagonals, and preserves spectral entropy
+through isospectrality. Each comparison has its only possible
+coherences on $0\!-\!5$ and $2\!-\!7$. Both have XOR $101$,
+so the actual signed fixed-XOR bound of III §145 gives
+$\Delta\ge gR$ under averaging. The phase Rayleigh quotient
+then gives the matrix inequality and its determinant.
+
+For simple spectrum the balanced power diagonals mean $a_i=b_i$,
+hence $a_i=(1-q_i)/2$. Taking $x=q_3/2$ maximizes each
+square root separately, giving
+
+$$
+M=(q_3D_{12}+q_2D_{13}+q_1D_{23})/2
+=a_1D_{12}+a_3D_{23}.
+$$
+
+With $r_i=(u_i)_5\overline{(u_i)_0}$ for the three normalized
+spectral vectors, row orthogonality gives $\sum_i r_i=0$ and
+$|r_i|=a_i$. Thus $z=-D_{12}r_1+D_{23}r_3$, which lies in the
+disk by the triangle inequality. Repeated spectra are covered
+by §415. A singleton $B$ spectrum gives $f=0$.
+
+For a concrete frame, take its first two rows to be
+$(\sqrt3,2,\sqrt5)/\sqrt{12}$ and
+$(\sqrt3,2i,-(3+4i)/\sqrt5)/\sqrt{12}$. They have unit norm
+and inner product zero, so they extend to a unitary. Their
+squared moduli are $a=b=(1/4,1/3,5/12)$ and the third row
+has squared moduli $q=(1/2,1/3,1/6)$. The simple-spectrum
+compression fails the commutativity criterion of §416 since
+every spectral vector has nonzero third coordinate. The
+nonuniform moduli exclude a Fourier frame. For strictly
+increasing $f$ the triangle inequality is strict because
+the three lengths $a_i<1/2$ form a nondegenerate triangle.
+The endpoints of $I$ and the maximum of $F$ are continuous
+in the frame parameters, as is seen by parametrizing $I$
+by a fixed unit interval. Hence the disk inclusion persists
+on an open neighborhood at each fixed strictly increasing
+physical weight. $\square$
+[Wu, arXiv:2610.33686v1, Remark 3.15 and (3.54)](https://arxiv.org/abs/2610.33686v1)
+
