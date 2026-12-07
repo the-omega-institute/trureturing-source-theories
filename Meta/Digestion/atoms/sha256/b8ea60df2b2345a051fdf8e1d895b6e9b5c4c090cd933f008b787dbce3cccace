@@ -1,0 +1,41 @@
+**Theorem 174.2 (Exact full nine-letter low-temperature profile).** For the full physical example of Theorem 152.1,
+with the all-zero initial Bob row and free terminal minimum, as $\beta\to\infty$,
+
+$$
+\boxed{\ P(\beta)-\log\Lambda
+=(1+o(1))(P_\uparrow(\beta)-\log\Lambda)
+=(1+o(1))\frac{2\lambda}{3\Lambda}\sum_{n\ge2}e^{-ab_n-\beta\theta^n/3}.\ }
+\tag{174.1}
+$$
+
+More explicitly, with the unchanged constants and phase of §168,
+
+$$
+\begin{gathered}
+L=\log\tau,\quad C_\ast=\sqrt{\frac{\log3}{3\sqrt2}},\quad C_u=C_\ast\cosh(L/2),\quad
+D_\ast=\frac{2\lambda}{3\Lambda},\quad H_\beta=C_\ast\sqrt\beta,\\
+x_\beta=\log_\tau\sqrt{\frac{2\sqrt2\beta}{3a}},\quad
+m_\beta=\lfloor x_\beta\rfloor,\quad s_\beta=x_\beta-m_\beta,\\
+\boxed{\ P(\beta)-\log\Lambda=(D_\ast+o(1))
+\left[e^{-H_\beta\cosh(Ls_\beta)}+e^{-H_\beta\cosh(L(1-s_\beta))}\right].\ }
+\end{gathered}
+\tag{174.2}
+$$
+
+The relative error is uniform in $s_\beta\in[0,1)$, including its half-integer switch.
+Thus the full excess is $e^{-\Theta(\sqrt\beta)}$, and its exact logarithmic envelopes are
+
+$$
+\liminf_{\beta\to\infty}\frac{-\log(P(\beta)-\log\Lambda)}{\sqrt\beta}=C_\ast,\qquad
+\limsup_{\beta\to\infty}\frac{-\log(P(\beta)-\log\Lambda)}{\sqrt\beta}=C_u.
+\tag{174.3}
+$$
+
+Proof. Equations (173.1) and Lemma 174.1 give $z_\beta-\Lambda=(2/3+o(1))S_\beta$.
+By Theorem 172.1, $P-\log\Lambda=(2/(3\Lambda)+o(1))S_\beta$.
+Substitution of (167.4), (168.1), and the uniform two-term estimate (168.2) proves (174.1)–(174.2).
+The logarithm of a two-term positive sum differs from the logarithm of its larger term by at most $\log2$.
+The phases $x_\beta=m$ and $m+1/2$, obtained respectively at
+$\beta_m=(3a/(2\sqrt2))\tau^{2m}$ and $\beta'_m=(3a/(2\sqrt2))\tau^{2m+1}$,
+attain the lower and upper envelope constants. This proves (174.3). $\square$
+

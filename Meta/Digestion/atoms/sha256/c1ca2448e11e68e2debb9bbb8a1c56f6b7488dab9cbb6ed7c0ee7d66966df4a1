@@ -1,0 +1,51 @@
+**Theorem 172.1 (Full-band spectral reduction).** For all sufficiently large $\beta$, the full weighted operator
+$A_\beta=B+E_\beta$ on $\ell^\infty(\Omega)$ has exactly one spectral point in $|z|\ge R_1$.
+It is a simple real eigenvalue $z_\beta>\Lambda$, and the actual zero-start, free-terminal pressure is $P(\beta)=\log z_\beta$.
+
+Proof. For $(z-A_\beta)u=v$, put $c=\langle F,u\rangle$. The complementary and Perron equations are
+
+$$
+u=U_\beta(z)(R_Q(z)v+cF),\qquad
+[z-\Lambda-\alpha_\beta(z)]c
+=\langle F,v\rangle+\langle F,E_\beta U_\beta(z)R_Q(z)v\rangle,
+\quad \alpha_\beta(z)=\langle F,E_\beta U_\beta(z)F\rangle.
+\tag{172.1}
+$$
+
+These identities hold also at $z=\Lambda$: $R_Q$ is the inverse on $\ker\Pi$ and $\Pi R_Q=0$,
+so $\Pi U_\beta=\Pi$. By (171.2), $|\alpha_\beta(z)|\le KS_\beta$ uniformly in $|z|\ge R_1$.
+A fixed circle of radius less than $\Lambda-R_1$ about $\Lambda$ encloses a disk in $|z|>R_1$. Rouché's theorem gives exactly one zero,
+counting multiplicity, of $z-\Lambda-\alpha_\beta(z)$ inside the circle.
+Outside the circle its distance term dominates $KS_\beta$, so (172.1) gives the resolvent everywhere else in this region.
+The zero is real by conjugation and satisfies $z_\beta-\Lambda=O(S_\beta)$.
+It produces a rank-one simple pole: at $v=F$ the scalar numerator is exactly one,
+and $\langle F,U_\beta(z)F\rangle=1$. Thus the pole cannot cancel.
+
+The upper-only language of §166 is contained in the full language and has row growth
+$e^{P_\uparrow(\beta)}>\Lambda$. Hence the spectral radius of $A_\beta$ exceeds $\Lambda$;
+the unique outside spectral point is consequently $z_\beta>\Lambda$.
+Its Riesz projection $\Pi_\beta$ satisfies, for any fixed $R_2\in(R_1,\Lambda)$ and each fixed large $\beta$,
+
+$$
+A_\beta^n=z_\beta^n\Pi_\beta+O_\beta(R_2^n)\quad\text{in bounded operator norm}.
+\tag{172.2}
+$$
+
+This follows from the spectral radius formula on the complementary invariant subspace.
+In particular $\Pi_\beta=\lim_nz_\beta^{-n}A_\beta^n$ is positive.
+Its coefficient $(\Pi_\beta\mathbf1)(o,o)$ must be strictly positive: otherwise the full row sum at $(o,o)$
+would be $O_\beta(R_2^n)$, contradicting comparison with the upper-only row sum of exponential rate greater than $\Lambda$.
+This argument requires no irreducibility involving off-square states.
+
+Every labelled word has a unique physical path from $(o,o)$, and all labels, including coincident targets, are counted.
+The weighted row sum $(A_\beta^n\mathbf1)(o,o)$ is therefore $\sum_{|w|=n}e^{-\beta D(w;0)}$.
+The band bound gives $-D(w;0)-4\le W(w)\le-D(w;0)$, so
+
+$$
+e^{-4\beta}(A_\beta^n\mathbf1)(o,o)\le\sum_{|w|=n}e^{\beta W(w)}
+\le(A_\beta^n\mathbf1)(o,o).
+\tag{172.3}
+$$
+
+Taking $n\to\infty$ at fixed $\beta$, (172.2) proves $P(\beta)=\log z_\beta$ with exactly the prescribed endpoints. $\square$
+

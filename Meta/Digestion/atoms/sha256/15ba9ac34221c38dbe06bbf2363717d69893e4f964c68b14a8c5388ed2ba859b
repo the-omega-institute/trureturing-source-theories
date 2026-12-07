@@ -1,0 +1,12 @@
+**Proposition 170.2 (Optimal defect count and finite-word gap order).** Three strict losses can occur in a four-letter continuation with arbitrarily small total loss from an actual reachable state. From the prescribed zero row there are full words of increasing length $M$ with four strict losses, two genuine exits from the square, and total mean loss $O(M^{-1})$.
+
+**Proof.** Use signed Pell indices $q_n$ from §167, and put $\epsilon_1=\theta^{n+1}$, $\epsilon_2=\theta^n$. The tight graph reaches $(\theta-\epsilon_1,\theta-\epsilon_2)$ by using the two indices $1-q_{n+1}$ and $1-q_n$. The four letters $X_{-\theta},Y_{-\theta},X_{1-\theta},X_\theta$ then have phases
+$$
+(0,\theta-\epsilon_2+\epsilon_1),\qquad
+(\epsilon_2-\epsilon_1,0),\qquad
+(1-\theta+\epsilon_2-\epsilon_1,0),\qquad (1,0).
+$$
+Their losses are $\epsilon_1/3,(\epsilon_2-\epsilon_1)/3,0$, and $(\epsilon_2-\epsilon_1)/3$, so the total tends to zero.
+
+For the second assertion first reach $(0,1)$ by two positive tight $Y$ moves. With $\epsilon=\theta^n$ and $y=1$, move in $X$ along a shortest tight path to the index $1-q_n$. Its phase is $\theta-\epsilon$. The next $X_{-\theta}$ gives $(0,1+\epsilon)$ with loss $\epsilon/3$. The literal letter $I$ gives $(0,1)$ with another loss $\epsilon/3$. These two updates follow by taking the minima in all three columns of the original matrices. Repeat the excursion twice. Its full word length is $M_n=2+2(|1-q_n|+2)$ and its exact mean loss is $4\epsilon/3$. Since $b_n\theta^n\to1/(2\sqrt2)$, the product of the length and loss tends to $4/(3\sqrt2)$. $\square$
+

@@ -1,0 +1,31 @@
+**Lemma 174.1 (The surviving Perron pairing).** Splitting square-source defects into upper and lower clips,
+$\langle F,E_{\rm up,\beta}F\rangle=(2S_\beta+h_b)/3$ and
+$\langle F,E_{\rm low,\beta}F\rangle=o(S_\beta)$.
+
+Proof. For one upper $X$ clip the target has acted Perron value $f(b)=1$ and unchanged transverse value.
+Since $F=f\otimes f/6$ and $\sum f^2=6$, its entire pairing is
+$(2S_\beta+h_b)/6$. The second coordinate gives the same contribution, proving the exact upper formula.
+For a lower $X$ clip with source index $i$ and decrement $u=\theta$ or $1-\theta$, put respectively
+$q=1-i$ or $q=-1-i$. Then $\varepsilon=u-\phi(i)=\{q\theta\}>0$ and $|i|\ge|q|-1$;
+the root $o$ is included with $i=0$, whereas $b$ cannot be a lower source.
+At square targets the transverse index changes from $j$ to $j+q$, with literal output $b$ when their sum has index zero.
+The duplicate endpoints change only a uniform constant in the bound
+
+$$
+\sum_{j\in\mathbb Z}r^{|j|+|j+q|}
+=r^{|q|}\left(|q|+1+\frac{2r^2}{1-r^2}\right).
+$$
+
+Off-square targets have $F=0$. Hence the lower pairing, in both axes, is bounded by
+$K\sum_{q\ne0}(|q|+1)r^{2|q|}e^{-\beta\{q\theta\}/3}$.
+Write $\tau^n=a_n+b_n\sqrt2$ as in §167. For $b_n\le|q|<b_{n+1}$, Lemma 167.1 gives
+$\{q\theta\}\ge\theta^n$. Summing the geometric tails bounds this last expression by
+$K\sum_{n\ge1}(b_n+1)e^{-2ab_n-\beta\theta^n/3}$.
+The exact formula for $b_n$ rewrites its exponent as
+$\sqrt2 C_\ast\sqrt\beta\cosh(L(n-\widetilde x_\beta))+O(1)$,
+where $L=\log\tau$ and $\widetilde x_\beta=\log_\tau\sqrt{\sqrt2\beta/(3a)}$.
+Also $b_n+1\le K\sqrt\beta\,\tau^{|n-\widetilde x_\beta|}$ for large $\beta$.
+Grouping by integer distance from $\widetilde x_\beta$ and using the exponential growth of the hyperbolic cosine
+therefore bounds the sum by $O(\sqrt\beta\,e^{-\sqrt2 C_\ast\sqrt\beta})$.
+This is $o(S_\beta)$ by (168.1)–(168.2) and $\sqrt2 C_\ast>C_u$. $\square$
+

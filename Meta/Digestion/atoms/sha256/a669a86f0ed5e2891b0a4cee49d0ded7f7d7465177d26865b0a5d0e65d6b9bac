@@ -1,0 +1,30 @@
+**Corollary 174.3 (Exponential relative suppression of the extra paths).** There are constants $c,C>0$ such that for all sufficiently large $\beta$,
+$$
+0\le P(\beta)-P_\uparrow(\beta)
+\le C e^{-c\sqrt\beta}\bigl(P_\uparrow(\beta)-\log\Lambda\bigr).
+$$
+
+**Proof.** Evaluate the scalar estimates at each of the two dominant real spectral parameters, which are at least $\Lambda$. A normalized tight factor $B^n/z^{n+1}$ has uniformly bounded norm by the complementary estimate. The normalized projection term $\Lambda^n\Pi/z^{n+1}$ also has bounded norm. Choose $M=J=\lfloor\alpha\sqrt\beta\rfloor$ with a sufficiently small fixed $\alpha>0$. The complementary resolvent tail at $M$ then decays as $O((R'/\Lambda)^M)$. In the fourfold norm estimate the retained time sums have at most $(M+1)^4$ terms. A term containing a projection costs $O(S_\beta)$, while any other term has total four-defect loss at least $1/[108(4(M+1)+1)]$. Its weighted norm is bounded by the corresponding exponential penalty times the normalized tight row counts and the bounded clip multiplicities. These estimates give $\|H^4\|=O(e^{-c_0\sqrt\beta})$ for some $c_0>0$.
+
+In the scalar connected terms of orders one through three, the normalized tight factors likewise give at most a polynomial prefactor in $M$. The transverse tail is bounded by $O(S_\beta r^J)$ per choice of the times, and terms containing a projection are $O(S_\beta^2)$. For bounded transverse indices, each reference candidate advantage has the form $u+v\theta$ with $|u|,|v|\le J+M+4$. This uses the phase formula $\{j\theta\}=j\theta-\lfloor j\theta\rfloor$, the literal endpoints and the one-letter increments. Its nonzero magnitude is therefore at least $1/[4(J+M+4)]$. The fixed-margin case of the first-two-defect bound costs at least $1/[36(J+M+4)]$ in mean loss. Choose $\alpha$ so that $1/(72\alpha)>C_u$. The other case contributes $O(S_{2\beta}+h_b(2\beta))$ per time choice. By (168.2) and $\sqrt2\,C_*>C_u$, both terms are $O(S_\beta e^{-c_1\sqrt\beta})$ after the polynomial time count, for some $c_1>0$. The single lower pairing has the same faster order, and the inverse remainder costs $O(S_\beta\|H^4\|)$.
+
+The calculation also applies to the positive-only operator by restriction of the paths. Both dominant scalar displacements are therefore $(2S_\beta+h_b)/3+O(S_\beta e^{-c\sqrt\beta})$. The logarithm has bounded derivative near $\Lambda$, and (168.1) identifies $S_\beta$ up to a bounded factor with the positive-only pressure excess. Inclusion of the physical words gives the nonnegative lower bound. $\square$
+
+This closes the full-language modulus gap recorded in §169 for this specified primitive nine-letter example:
+repeated lower clips and genuine off-square excursions affect only the relative $o(1)$ term.
+Its original offline horizon maximum and limiting value remain exactly zero, as proved in §152.
+The external problem is Meyerovitch–Young, *Rationality and computability of the covering radius for sofic shifts*,
+[arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1), §4 [equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1).
+The result here concerns one fixed payoff assignment in $\mathbb Q(\sqrt2)$; it supplies neither an exact-value algorithm
+nor a field-membership theorem for arbitrary primitive graph pairs. The real pressure constants do not change the payoff field.
+
+The literal model and selected Pell profile, including their source credit, are inherited from §§152–169.
+The full-band argument above unifies and independently audits the owner drafts `square-pressure-proof.txt` and
+`full-pressure-extension.txt`; no separate square-pressure theorem is needed.
+At the stated main pin, `Q61AssignmentGuards.endpointScores_spec`, `matrixMinimum_eq_inf`, and `assignment_certificate`
+anchor respectively the offline endpoint recurrence, free terminal minimum, and assignment interpretation.
+The new full-pressure theorem is proved here mathematically; no new Lean build or kernel verification is asserted.
+
+Exact arithmetic in $\mathbb Q(\sqrt2)$ checked all 6,561 four-letter words, including 1,376 with outside-square visits. Further checks covered 150 near-tie words, the actual minimizing-parent equalities for small-loss words, both sharpness constructions in Proposition 170.2, and four explicit two-loss reentries from the prescribed zero row. The replay script has SHA-256 `a19ff6f2247aa6961d349696cc47d94160861fb12058fddb08a9e06fbd235868`. These checks cover finite instances of the literal row updates. The pressure proof uses the estimates above.
+

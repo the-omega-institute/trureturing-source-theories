@@ -1,0 +1,52 @@
+**Lemma 173.1 (Double charge and connected suppression).** Uniformly for $z$ in a fixed neighborhood of $\Lambda$
+contained in $|z|>R_1$, and for $k=1,2,3$,
+$\langle F,E_\beta(R_Q(z)E_\beta)^kF\rangle=o(S_\beta)$.
+
+Proof. Truncating each $R_Q$ series at $n=M$ costs $O(S_\beta q^{M+1})$, $q=R'/R_1<1$,
+because the initial functional $\langle F,E_\beta\,\cdot\,\rangle$ has norm $O(S_\beta)$.
+In the finite expansion, every term with an internal $\Pi$ is $O_M(S_\beta^2)$ by (171.2).
+It remains to bound the nonnegative sums
+$\langle F,E_\beta B^{n_1}E_\beta\cdots B^{n_k}E_\beta F\rangle$, $0\le n_l\le M$.
+After the second defect all remaining factors have bounded norm depending only on $M$.
+Thus it suffices to bound the first two defects against a bounded final test function.
+
+Suppose the first defect acts in $X$, and the other source index is $j$, either root being allowed at index zero.
+The part $|j|>J$ is at most $K_MS_\beta T_J$, where
+$T_J=\sum_{|j|>J}f(j)\to0$, by the reflection estimate used in (171.2) and the fixed subsequent word count.
+For $|j|\le J$, a first upper defect has exact postphase $(1,\phi(j))$, independent of its acted source index.
+A first lower defect of size $\varepsilon$ has postphase $(0,\phi(j)+\varepsilon)$;
+use reference $(0,\phi(j))$. In row representatives the latter error is $(0,0,\varepsilon)$, up to a common constant.
+At each intervening actual tight step the three nonnegative corrections in (170.1) sum to zero. Each correction vanishes, so the actual row follows its diagonal shift even if other predecessors tie. Define the formal reference by adding the same diagonal shifts. The difference holds componentwise throughout the gap, and the formal translate may leave the square.
+
+For the attempted second letter, each reference advantage has the form
+$g_{pj}=R_j-R_p-m_e(p,j)$; the actual correction in column $j$ is the maximum of its actual advantages,
+including the diagonal zero. As the bounded transverse source, intervening tight word, and second letter vary,
+all reference advantages form a finite set. Choose $\delta_{J,M}>0$ no larger than the absolute value of every nonzero
+member (choose one if all vanish). After a first upper, any second defect costs at least $\delta_{J,M}/3$.
+After a first lower, either $\varepsilon\ge\delta_{J,M}/3$, so the first already costs at least $\delta_{J,M}/9$,
+or every actual advantage differs from its reference by $0$ or $\pm\varepsilon$ with $\varepsilon<\delta_{J,M}/3$.
+In the latter case a positive reference advantage gives a second loss at least $2\delta_{J,M}/9$;
+a negative one stays negative; a zero one can become positive only by exactly $\varepsilon$.
+If no positive reference advantage occurs at a lossy column, the second total mean loss is therefore at least
+$\varepsilon/3$, and the two weights together are at most $e^{-2\beta\varepsilon/3}$.
+This includes $n=0$ when the first lower already leaves the square. For $n>0$, an off-square first target has no tight continuation.
+The $Y$ case is the coordinate swap.
+
+The cases with a fixed positive loss contribute $O_{J,M}(e^{-c_{J,M}\beta})$ by summability of $F$ and the finite word count.
+In the double-charge case, summing the first lower source weight by reflection bounds the contribution by
+$K_{J,M}(S_{2\beta}+h_{2\beta}(b))=o(S_\beta)$.
+Consequently each connected scalar, divided by $S_\beta$, has upper absolute limit at most
+$Kq^{M+1}+K_MT_J$ as $\beta\to\infty$.
+Take $\beta\to\infty$ first with $J,M$ fixed, then $J\to\infty$ with $M$ fixed, and finally $M\to\infty$.
+This proves the lemma without interchanging a growing cutoff with the low-temperature limit. $\square$
+
+Since $\|H_\beta^4\|=o(1)$ and $U_\beta=O(1)$, the inverse in (171.1) also gives
+$U_\beta=I+H_\beta+H_\beta^2+H_\beta^3+o(1)$ in operator norm.
+Multiplying its remainder on the left by $\langle F,E_\beta\,\cdot\,\rangle$ makes it $o(S_\beta)$.
+Thus at the actual spectral zero,
+
+$$
+z_\beta-\Lambda=\langle F,E_\beta F\rangle+o(S_\beta).
+\tag{173.1}
+$$
+

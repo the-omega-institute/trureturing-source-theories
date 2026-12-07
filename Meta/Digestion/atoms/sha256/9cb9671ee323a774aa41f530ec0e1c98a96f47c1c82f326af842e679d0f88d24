@@ -1,0 +1,21 @@
+## 170. Actual minimizing-parent shadowing in the full physical band
+
+Continue §§152–169 of *Meyerovitch–Young assignment threshold and coupled rotation, continued II*, at Theory
+`87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db`. The interpretation is pinned to main
+`b998d096698276e072f2952749bac47d03849c46` and its Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+Retain all nine literal letters, all three Bob predecessors, both literal endpoints, and the actual recurrence
+$A(0)=0$, $A(k+1)_j=\min_i(A(k)_i+M_{e_k}(i,j))$, $W(w)=\min_jA(|w|)_j$.
+Put $\theta=\sqrt2-1$, $\tau=1+\sqrt2$, $r=3^{-1/2}$, $a=(\log3)/2$,
+$\lambda=4/\sqrt3$, $\Lambda=1+2\lambda$. No initial profile is optimized in this pressure.
+
+Write $M_e=m_e+\mathbf1d_e^T$, with the zero-diagonal base matrices of §165 and $\sum_jd_{e,j}=0$.
+For an arbitrary initial row define the actual column corrections and total mean loss by
+
+$$
+c_{j,k}=A(k)_j-\min_i(A(k)_i+m_{e_k}(i,j))\ge0,\qquad
+A(k+1)_j=A(k)_j+d_{e_k,j}-c_{j,k},\qquad D(w;A(0))=\frac13\sum_{k,j}c_{j,k}.
+\tag{170.1}
+$$
+
+A defect means a step with $\sum_jc_{j,k}>0$; exact ties have zero loss.
+
