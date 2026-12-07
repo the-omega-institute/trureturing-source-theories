@@ -1,0 +1,28 @@
+## 802. Necessary simultaneous collapse at coefficient ten
+
+Use the supported finite-channel convention of Continuation IX §§727–741.
+Thus $\Phi$ is finite-dimensional CPTP,
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$,
+$P=\Phi(\rho)$, and $Q=\Phi(\sigma)$ has rank at most two. Put
+
+
+$$
+\widehat\rho=\sigma^{1/2}\Phi^*(Q^{-1/2}PQ^{-1/2})\sigma^{1/2},\qquad
+e=\|\rho-\widehat\rho\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{802.1}
+$$
+
+
+The inverse is the support inverse, the trace norm is full, and logarithms
+are natural. When both retained ranks are two, write their ordered spectra
+as $(p_0,p)=(1-p,p)$, $(q_0,q)=(1-q,q)$, and set
+
+
+$$
+u=\log(p_0/p),\quad v=\log(q_0/q),\quad
+x=k(u),\quad y=k(v),\quad \omega=\max(x,y),\quad
+k(t)=\frac{t/2}{\sinh(t/2)},\quad k(0)=1.
+$$
+
+
