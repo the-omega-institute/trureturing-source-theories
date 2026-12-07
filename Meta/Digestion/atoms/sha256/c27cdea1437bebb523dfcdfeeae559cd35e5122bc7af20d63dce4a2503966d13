@@ -1,0 +1,29 @@
+**Proposition 177.1 (Physical sharp count).** A complete three-state
+Bob game with three Alice loop letters has uniquely optimal
+assignments that do not commute. The physical zero start realizes
+three strict column losses, and one assigned shadow retains every
+selected minimizing parent.
+
+**Proof.** Let $\epsilon=(\sqrt2-1)/10$ and set
+$h=(0,-\epsilon,-2\epsilon)$. In source-to-target notation use
+the permutations $(1,0,2)$, $(1,2,0)$, $(2,1,0)$ in image-list
+order. Their successive compositions are $f_t$, starting at the
+identity and ending at the identity at time three. At step $t$ put
+$A_t(u,v)=h_v-h_u+w_t(u,v)$. Set $w_t=0$ on the preferred
+assignment and on the single extra edge $(f_{t-1}(i),f_t(j))$.
+Set $w_t=1$ everywhere else. Choose $(i,j)=(1,2),(0,2),(0,1)$
+in that order. The permutation is uniquely optimal, since in
+transported labels each extra zero edge lacks a return zero edge.
+The matrices give literal complete Bob moves.
+
+In transported labels the physical zero input is $(0,\epsilon,2\epsilon)$
+after subtracting $h$. The three extra edges successively replace the
+upper value by $\epsilon$, then zero, then replace the middle value by
+zero. Each is one strict loss of $\epsilon$. The constant zero row in
+these coordinates is an exact shadow, where the three extra edges tie.
+In original labels the final row is $h$ and the free-endpoint score
+is $-2\epsilon$. The mixed matrix difference on rows and columns
+$0,1$ equals $2,2,-1$ respectively in the three matrices. Thus no
+single letter-independent matrix plus per-letter row and column
+potentials represents all three. $\square$
+

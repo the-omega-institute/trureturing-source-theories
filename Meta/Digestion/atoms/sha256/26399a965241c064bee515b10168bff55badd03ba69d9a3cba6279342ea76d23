@@ -1,0 +1,13 @@
+**Proposition 177.2 (Product tightness can miss selected parents).**
+For two Bob states take the three complete letters
+$$
+A_k=egin{pmatrix}0&1\\-k\epsilon&0end{pmatrix},qquad k=1,2,3 .
+$$
+Every product has assignment cost zero, since $(-3\epsilon,0)$
+is simultaneously tight. Yet the word $A_1A_2A_3$ from zero
+has successive first scores $-\epsilon,-2\epsilon,-3\epsilon$
+and unchanged second score. The three actual strict parents would
+require the same shadow difference to equal three distinct numbers.
+This separates the wordwise product criterion from preservation of
+selected parents. Both Alice and Bob can be primitive.
+

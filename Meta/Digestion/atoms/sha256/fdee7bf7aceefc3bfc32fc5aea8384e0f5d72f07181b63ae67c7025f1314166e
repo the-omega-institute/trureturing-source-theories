@@ -1,0 +1,22 @@
+**Corollary 176.1 (Physical primitive pairs).** In the offline game
+of Meyerovitch–Young, let the payoffs belong to $F$ and let Bob's
+graph be primitive. Choose an integer $k\ge1$ with positive
+$k$-th adjacency power for Bob. Form the finite alphabet of matrix
+products of legal Alice $k$-edge walks, keeping each block's
+source, target and constituent labels. Theorem 175.1 applies to
+the blocked trajectories from the prescribed physical zero row
+for every Alice start. For $F=\mathbb Q(\sqrt2)$ the admissible
+loss scale is inverse linear in the number of blocks.
+
+**Proof.** In one step put $+\infty$ on missing Bob transitions
+and take the least payoff among parallel legal Bob edges with the
+same endpoints. Minimizing the total cost over full Bob responses
+gives exactly the min-plus recurrence. Each $k$-step matrix is
+finite because each pair of Bob vertices has a legal $k$-edge walk.
+A blocked update therefore has a finite perfect assignment. The
+final free Bob endpoint is still the minimum of the final row.
+For a remainder of fewer than $k$ edges, use the original
+recurrence on that row. The statement counts losses of block
+assignments, with individual assignments available whenever the
+literal letters already have finite matchings. $\square$
+
