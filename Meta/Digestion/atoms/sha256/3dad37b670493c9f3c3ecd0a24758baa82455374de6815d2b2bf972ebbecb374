@@ -1,0 +1,14 @@
+**Proposition 848.1 (Power on the $N\Delta$ scale).** Use the attaining physical tangent of Theorem 839.1 with a binary tracial environment. Let the two hypotheses on each copy be $\mathcal R_B(P)$ under the null and $A$ under the alternative. For any sequence $q,t\downarrow0$, $N\to\infty$ with $N\Delta\to s\in(0,\infty)$, the product of the single-copy binary projection measurement in the proof of Theorem 839.1 has limiting optimal power at size $\alpha\in(0,1)$ equal to
+$$
+\Phi\bigl(\Phi^{-1}(\alpha)+\sqrt{s(2+4\gamma)}\bigr),
+$$
+where $\Phi$ is the standard Gaussian distribution function. With equal priors the limiting success probability attained by these measurements is $\Phi(\sqrt{s(2+4\gamma)}/2)$.
+
+*Proof.* Let $W=R\otimes J$ be the attaining Hermitian unitary from Theorem 839.1 and use the measurement with effects $(I\pm W)/2$. The common baseline $P\otimes I_2/2$ gives probability $1/2$ for the positive outcome since $\operatorname{Tr}J=0$. Let $p_0,p_1$ be its probabilities under the null and alternative. The sign of $W$ is chosen so that $p_1>p_0$ for small positive $t$. The attaining property and Theorem 837.1 give $p_0,p_1\to1/2$ and
+$$
+p_1-p_0=\tfrac12\sqrt{\Delta(2+4\gamma)}+o(\sqrt\Delta).
+$$
+For $N$ copies the likelihood ratio is increasing in the count of positive outcomes. The Neyman–Pearson rule therefore thresholds this count and randomizes at a tie if needed. Under either hypothesis it is binomial with variance asymptotic to $N/4$. The binomial central limit theorem with probabilities tending to $1/2$ gives the limiting normal tails after centering at $Np_0$ and rescaling by $\sqrt N/2$. The centered mean under the alternative tends to $\sqrt{s(2+4\gamma)}$. Continuity and strict increase of the null limit distribution give convergence of the standardized size-$\alpha$ threshold to $\Phi^{-1}(1-\alpha)$ and vanishing tie probability. This proves the power formula. For equal priors the maximum difference of the two normal tails is attained at the midpoint of their means. The centered binomial distribution functions converge uniformly to those continuous limits, so maximizing the finite-$N$ tail difference has that same limit. The resulting success probability is $\Phi(\sqrt{s(2+4\gamma)}/2)$. $\square$
+
+The tangent comparison and testing transfer are derived from the physical constructions in §§837–839 and the logarithmic-mean estimates in §845.
+

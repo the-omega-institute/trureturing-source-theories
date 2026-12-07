@@ -1,0 +1,4 @@
+## 847. An environment-independent tangent bound at small retained population
+
+Use the qubit setting of §837. Put $a=\lambda_{\min}(P)$, $b=1-a$, $D=\log(b/a)$ and $\gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1)$.
+

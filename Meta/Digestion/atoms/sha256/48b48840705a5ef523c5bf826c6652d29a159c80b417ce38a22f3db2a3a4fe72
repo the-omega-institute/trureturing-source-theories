@@ -1,0 +1,18 @@
+**Theorem 847.2 (Tangent bound for arbitrary faithful environment spectra).** Let $D\ge40$ and assume the separated angle and distinct positive eigenvalues of §837. The supremum of the positive-loss limiting ordinary Petz score over the physical tangents of Theorem 837.1 satisfies
+$$
+2+4\gamma
+\ \le\
+\sup\lim_{q,t\downarrow0}\frac{\|A-\mathcal R_B(P)\|_1^2}{\Delta}
+\ \le\
+2+4\gamma+4\delta_a
+\ <\ 6-3a.
+$$
+The environment may have any finite dimension and any faithful spectrum. The gap between the two bounds is $O(a/D)$ uniformly in the retained angle. The bounds refer to the tangent coefficients at fixed retained and environment data.
+
+*Proof.* In the source and contrast part of the dual in Theorem 837.2, the arithmetic weights for all retained entries contribute at most $\operatorname{Tr}((P\otimes\tau)W^2)/2\le1/2$. Real phases for $Q_1$ give the matrix $S$ of the lemma for each pair. The two opposite orientations of a pair with $x_m>x_n$ have their retained off-diagonal entries exchanged and conjugated by Hermiticity. Thus the factor of $1/2$ cancels for the surcharge on that pair. Equal environment weights require no surcharge by Lemma 845.1. The total surcharge is bounded by
+$$
+\delta_a\sum_{m,n:\,x_m>x_n}x_m|W_{01}^{mn}|^2
+\le\delta_a\sum_m x_m=\delta_a ,
+$$
+since each row of $W_{01}$ has squared norm at most one. The same contraction gives coherent cost at most $\gamma\le b$ as in §839. Now apply Theorem 837.2 and use $b(D-8)-12>16$ to bound $\delta_a<a/4$. The lower bound is the physical tangent on a binary tracial environment in Theorem 839.1. $\square$
+
