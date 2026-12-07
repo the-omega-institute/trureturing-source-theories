@@ -1,0 +1,4 @@
+## 798. The loss-scale approach to orthogonal retained lines
+
+Keep the physical setting of Theorem 797.1: a finite CPTP map, supported densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, rank-two retained marginals with ordered spectra $(p_0,p)=(1-p,p)$ and $(q_0,q)=(1-q,q)$, the true Umegaki loss $\Delta>0$, and the full trace error $e$ of the actual ordinary Petz return. Use natural logarithms and support inverses. In the mixed retained bases write $U=\left(\begin{smallmatrix}c&-s\\s&c\end{smallmatrix}\right)$ with $c,s\ge0$ and $c^2+s^2=1$. Thus $c$ is the overlap of the dominant retained lines, whereas the angle variable $\delta$ of Continuation I §98 is $s$. All limits below allow varying finite dimensions, source ranks and singular supported joint roots.
+

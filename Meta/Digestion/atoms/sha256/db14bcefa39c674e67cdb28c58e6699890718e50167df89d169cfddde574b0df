@@ -1,0 +1,12 @@
+## 799. The rare-population constraint at aligned collapse
+
+Use the physical convention of §798 and suppose $p,q\to0$, $s\to0$, with $\Delta>0$. Put $r=\sqrt{pq_0/(p_0q)}$. For $t\in(0,\infty)\setminus\{1\}$ define
+
+$$
+z_t=k(2\log t),\qquad
+L(t)=\frac12+
+\frac{\left(1-z_t(1+t)/2\right)^2}
+{1+t^2-z_t^2(1+t)^2/2},
+\qquad L(1)=\frac57,\quad L(\infty)=\frac12.
+$$
+
