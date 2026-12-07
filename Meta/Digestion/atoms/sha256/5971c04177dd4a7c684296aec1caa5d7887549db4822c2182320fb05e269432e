@@ -1,0 +1,4 @@
+**Corollary 871.3 (Arbitrary physical source coherence throughout the fixed-main-data chart).** Use the states of §865 with fixed main perturbations and add an arbitrary physical source cross block with its adjoint as in Proposition 866.2. Then $\limsup e^2/\Delta\le6$ on the positive-loss sequences covered by that chart.
+
+*Proof.* The main-window energy is fixed. If it is positive, then $c\mathcal E_G+E_D$ is bounded below, so Proposition 866.2 gives the result. If it is zero, apply Theorem 871.2 and $\gamma\le\|P\|_\infty\le1$. $\square$
+
