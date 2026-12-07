@@ -1,0 +1,52 @@
+**Theorem 160.1 (A range bound for the full three-state game).**
+For any nonempty word $w=X_{\delta_1}\cdots X_{\delta_N}$, let
+$s_0=0$, $s_t=\sum_{j=1}^t\delta_j$, and
+$R=\max_{0\le t\le N}s_t-\min_{0\le t\le N}s_t$.
+For every initial row $A\in\mathbb R^3$,
+$$
+L_w(A)\ge\frac{(R-1)_+}{3},\qquad
+\ell(w)\ge\frac{(R-1)_+}{3}.
+\tag{160.1}
+$$
+
+Proof. Start a comparison row $C$ at exactly $A$. In each letter keep
+all transitions within $\{0,1\}$ and only the diagonal at state 2.
+These restricted path families give
+$T_w(A)_j\le C_{N,j}$ in every column. Consequently
+$L_w(A)\ge\mu(C_0)-\mu(C_N)$, independently of the second projective
+coordinate and of any spread restriction.
+
+For a comparison step write $x=C_1-C_0$,
+$a=\max(0,-\delta)$, $b=\min(1,1-\delta)$,
+$p=(a-x)_+$ and $q=(x-b)_+$. The literal matrix gives
+$$
+C'=(C_0-\delta/3-p,\ C_1+2\delta/3-q,\ C_2-\delta/3),
+$$
+so
+$$
+\mu(C)-\mu(C')=\frac{\operatorname{dist}(x,[a,b])}{3},
+\qquad x'=\operatorname{clip}(x,[a,b])+\delta.
+$$
+In particular the third candidate is its diagonal even when state 2
+would improve the actual first two columns. Put $z_t=x_t-s_t$.
+Then
+$$
+z_t=\operatorname{proj}_{I_t}(z_{t-1}),\qquad
+I_t=[\max(-s_{t-1},-s_t),\ \min(1-s_{t-1},1-s_t)],
+$$
+and
+$$
+\mu(C_0)-\mu(C_N)=\frac13\sum_{t=1}^N|z_t-z_{t-1}|.
+$$
+Every $I_t$ is nonempty since $|\delta_t|<1$. For each prefix index
+$i$, choose an adjacent $t\in\{i,i+1\}\cap\{1,\ldots,N\}$.
+Then $z_t\in[-s_i,1-s_i]$. Choose such indices $t_-,t_+$ for
+the minimum and maximum prefix levels. If $R>1$, these indices are
+distinct and
+$$
+z_{t_-}-z_{t_+}\ge-\min_i s_i-(1-\max_i s_i)=R-1.
+$$
+Total variation proves (160.1); for $R\le1$, nonnegative mean loss
+suffices. All comparisons are between offline path minima, with every
+physical Bob edge retained in $T_w$. $\square$
+

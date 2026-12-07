@@ -1,0 +1,64 @@
+**Theorem 160.2 (Optimal Pell loss and exact repeated endpoints).**
+For odd $n\ge3$, set
+$$
+(1+\sqrt2)^n=a_n+b_n\sqrt2,\qquad K=b_n,\qquad
+\varepsilon_n=\theta^n=K\sqrt2-a_n>0.
+$$
+Let $u_n$ consist of $K-1$ tight forward rotation letters from zero:
+choose $\delta_t=\theta$ when $s_{t-1}+\theta<1$, and
+$\delta_t=\theta-1$ otherwise. Put
+$$
+v=X_\theta,\qquad w_n=u_nv,\qquad
+c_n=w_nX_{\theta-1}X_{-\theta}.
+$$
+Then
+$$
+\ell(u_n)=\ell(v)=0,\qquad
+\ell(w_n)=\ell(c_n)=\frac{\varepsilon_n}{3}>0.
+\tag{160.2}
+$$
+The original all-zero row attains these minima. More precisely,
+$$
+T_{w_n}(0)=\left(-\frac{1+\varepsilon_n}{3},
+\frac{2-\varepsilon_n}{3},-\frac{1+\varepsilon_n}{3}\right),
+\tag{160.3}
+$$
+and for every integer $m\ge1$,
+$$
+T_{c_n^m}(0)=-\frac{m\varepsilon_n}{3}(1,1,1),\qquad
+W(c_n^m)=-\frac{m\varepsilon_n}{3},\qquad
+\ell(c_n^m)=\frac{m\varepsilon_n}{3}.
+\tag{160.4}
+$$
+
+Proof. Pell conjugation gives
+$K\theta=a_n-K+\varepsilon_n$, with
+$0<\varepsilon_n<\theta$. Therefore
+$$
+s_t=\{t\theta\}\in[0,1)\quad(0\le t<K),\qquad
+s_{K-1}=1-\theta+\varepsilon_n,\qquad s_K=1+\varepsilon_n.
+$$
+The prefix range is exactly $1+\varepsilon_n$, so (160.1) gives
+$L_{w_n}(A)\ge\varepsilon_n/3$ for every starting row.
+Equivalently, its comparison row has $z_1\ge0$ and
+$z_K\le-\varepsilon_n$. From zero, every step of $u_n$ is tight
+under (152.2), and the genuine final edge of Lemma 158.1 gives
+(160.3), of mean $-\varepsilon_n/3$ and phase $(1,0)$.
+This proves equality for $w_n$. Each factor $u_n,v$ separately
+preserves the mean from zero, proving its zero minimum.
+
+The two original connector letters move
+$(1,0)\to(\theta,0)\to(0,0)$ under the closed guards and preserve
+the mean. Thus $T_{c_n}(0)=-(\varepsilon_n/3)(1,1,1)$.
+Additive homogeneity proves the endpoint and score formulas in
+(160.4). For an arbitrary starting row, each occurrence of $w_n$
+loses at least $\varepsilon_n/3$ by (160.1), while every connector
+step has nonnegative loss. This proves the matching lower bound
+for $c_n^m$, attained from zero. Finally
+$$
+\varepsilon_n=\frac1{a_n+\sqrt2K}\longrightarrow0.
+$$
+Hence these closed phase blocks have strictly positive exact losses
+tending to zero. Repetition returns the phase to zero while retaining
+the accumulated negative scalar score. $\square$
+
