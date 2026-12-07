@@ -1,0 +1,5 @@
+Consider a sequence of actual supported finite CPTP data in Stinespring partial-trace coordinates, with simple positive retained qubit marginals $P,Q$. Write their log odds as $a=\log(p_0/p)$ and $b=\log(q_0/q)$, with $p_0=1-p$, $q_0=1-q$. Put $g_0=\log(p_0/q_0)$. The frequencies of cells $00,11,10,01$ are respectively $g_0,g_0+b-a,g_0-a,g_0+b$. Assume $0<\Delta\to0$, and one of the following conditions.
+
+- $a,b\to\infty$ and $b-a\to0$. Group $00,11$ at representative $g_0$ and use the other two cells as singletons.
+- $a,b,a-b\to\infty$. Treat the four cells as singletons.
+
