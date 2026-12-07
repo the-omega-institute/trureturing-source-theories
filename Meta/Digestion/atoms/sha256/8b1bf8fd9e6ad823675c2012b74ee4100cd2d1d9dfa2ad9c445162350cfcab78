@@ -1,0 +1,18 @@
+## 792. An exact reference for a continuum of ancillary phases
+
+Keep the faithful core of §773 and let the common ancillary null
+be $\tau_m=(I-mZ)/2$ with $0<m\le1$. For fixed Bloch length
+$\ell\in(0,1)$, set $q=\ell\cos\theta\ge0$ and
+$s=\ell\sin\theta\ge0$. The alternative for azimuth
+$\phi\in[0,2\pi)$ has the same core $Q_0$ and ancillary density
+
+$$
+Q_\phi=(I+qZ+s(\cos\phi X+\sin\phi Y))/2.
+$$
+
+Each alternative repeats the same $\phi$ at every site.
+Use the parameters $d,b,c$ of §789 and put
+$\gamma=\log\cosh c$ and $G_{\mathrm{circ}}=\sqrt d\,e^{(b-\gamma)Z}$.
+In the reference experiment $G_{\mathrm{circ}}$ is
+subnormalized and is tensored with the same core.
+
