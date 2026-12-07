@@ -1,0 +1,13 @@
+## 779. Two noncommuting nulls and two noncommuting alternatives
+
+Use a second qubit with faithful nulls $P_\pm$ and reference $Q$
+as in §773. Thus $P_\pm$ are exchanged by a reflection fixing
+$Q$, and their common relative entropy and variance against
+$Q$ are $D_q,v_q>0$. On the qubit of §778 use $I/2$ in the
+nulls. The two retained nulls are $P_\pm\otimes I/2$, and the
+two retained alternatives are $Q\otimes Q_\pm$. Both pairs
+are noncommuting. All four row-to-alternative entropies are
+$$
+D_*=D_q+\log\cosh a.
+$$
+

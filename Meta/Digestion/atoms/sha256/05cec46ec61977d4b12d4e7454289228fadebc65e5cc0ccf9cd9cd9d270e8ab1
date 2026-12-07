@@ -1,0 +1,17 @@
+## 778. The spectral mean of two noncommuting alternative rows
+
+Let $X,Z$ denote Pauli matrices. On a qubit take
+$$
+Q_\pm=\kappa A_\pm,\qquad
+ A_\pm=\exp(a(\pm k X+\sqrt{1-k^2}Z)),\qquad
+ \kappa=(2\cosh a)^{-1},
+$$
+with $a>0$ and $0<k<1$. The two faithful alternatives do not
+commute and are exchanged by conjugation by $Z$.
+Use the exact whole-row mixture
+$$
+C_N=\tfrac12(A_+^{\otimes N}+A_-^{\otimes N})
+$$
+and let $\mu_N$ be the uniform spectral law of
+$N^{-1/2}\log C_N$, counting multiplicities.
+

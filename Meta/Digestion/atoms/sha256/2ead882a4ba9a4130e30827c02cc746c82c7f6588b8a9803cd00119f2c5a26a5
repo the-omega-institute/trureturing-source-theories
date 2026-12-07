@@ -1,0 +1,48 @@
+**Theorem 778.1 (Spectral mean).** The laws $\mu_N$ are tight with
+uniformly integrable first moments. Every weak subsequential limit
+$\mu$ has
+$$
+\int z\,d\mu(z)=\operatorname{arsinh}(k\sinh a)\sqrt{2/\pi}.
+\tag{778.1}
+$$
+For a centered Gaussian pair $(G_+,G_-)$ with the covariance
+matrix of $(\log A_+,\log A_-)$ under normalized trace, the mean
+of $\max(G_+,G_-)$ is $ak\sqrt{2/\pi}$, strictly smaller than (778.1).
+
+**Proof.** Set $B=A_+^{-1/2}A_-A_+^{-1/2}$. It is positive with
+determinant one. Its half trace is
+$\cosh^2 a-(1-2k^2)\sinh^2 a=1+2k^2\sinh^2 a$.
+Hence its eigenvalues are $e^\delta,e^{-\delta}$ with
+$\delta=2\operatorname{arsinh}(k\sinh a)$. By congruence,
+$$
+C_N=(A_+^{1/2})^{\otimes N}
+        \tfrac12(I+B^{\otimes N})(A_+^{1/2})^{\otimes N}.
+$$
+The outer factors have determinant one. Taking logarithms of
+determinants gives the uniform spectral mean
+$$
+\int z\,d\mu_N(z)=N^{-1/2}\,
+    \mathbb E\log\cosh(\delta S_N/2),
+$$
+where $S_N$ is the sum of $N$ independent fair signs. The linear
+term in $\log((1+e^{\delta S_N})/2)$ has zero expectation.
+The binomial central limit theorem, the bounded second moments
+of $S_N/\sqrt N$, and
+$0\le |x|-\log\cosh x\le\log 2$ give the limit (778.1).
+
+For positive tails, the number of eigenvalues of $C_N$ above $u$
+is at most the sum of the counts above $u$ in its two summands
+before averaging. Intersect the spectral subspaces in which the
+two summands are bounded above by $u$ and apply the min–max
+principle. For the negative tail use $C_N\ge A_+^{\otimes N}/2$.
+The individual log spectra are $aS_N$ with the fair binomial
+multiplicities. The sign-sum Gaussian tail estimate therefore gives
+uniform second moments for $N^{-1/2}\log C_N$, also across the
+bounded shift $(\log 2)/\sqrt N$ in the negative tail.
+This proves tightness and uniform integrability.
+The Gaussian difference $G_+-G_-$ has variance $4a^2k^2$.
+The expression for its absolute first moment gives the mean of the
+maximum. Strict convexity of $\sinh$ on $(0,\infty)$ gives
+$\sinh(ka)<k\sinh a$, proving the claimed strict difference.
+$\square$
+

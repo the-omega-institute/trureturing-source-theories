@@ -1,0 +1,16 @@
+**Corollary 779.2 (Both alternatives contribute).** Removing
+either alternative gives the single-alternative second-order law
+$N(0,v_q+a^2)$ for the two-null test. On every subsequence of
+Theorem 779.1 the joint coefficient is everywhere at most the
+single-alternative coefficient and strictly smaller on a nonempty
+open interval of $0<\epsilon<1$.
+
+**Proof.** Condition on the removed mixture's remaining
+eigenbasis. Its spectral law is now the fair sign law
+$aS_N/\sqrt N\Rightarrow N(0,a^2)$, so the same conditional
+argument gives the claimed Gaussian. A joint constraint
+can only decrease the exponent. The inverse CDFs are continuous,
+and their integrals give the means, which differ strictly by
+(778.1). Hence the coefficients differ strictly on some open
+interval. Reflection exchanges the two deletions. $\square$
+

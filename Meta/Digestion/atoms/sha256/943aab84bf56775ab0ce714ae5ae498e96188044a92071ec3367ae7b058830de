@@ -1,0 +1,24 @@
+**Corollary 780.1 (Preservation of subsequential laws).** The
+full and retained optimal test have the same subsequential
+second-order rejection laws of Theorem 779.1. Every full
+row-to-alternative entropy center shifts by $c\sqrt N+o(\sqrt N)$
+relative to the retained center, so the full entropy-centered
+exponents shift by $-c$ along each such subsequence.
+
+**Proof.** The common decoder returns both alternatives exactly.
+For either null its $N$-copy trace distance in the half-norm
+convention is at most $N|p_N-w_N|\le1/N$. Forward simulation
+and the adjoint of the common reverse give the pointwise
+rejection sandwich of §774 at the same two costs. The four
+relative entropies are products across the erased bit, which
+contributes $D(B(p_N)\Vert B(w_N))=c/\sqrt N+O(N^{-2})$.
+$\square$
+
+The determinant computation and the spectral obstruction concern
+the physical reflected family above. The limiting spectral law
+$\mu$ itself remains to be determined. The composite alternatives
+use sums of whole-row tensor powers. The fixed-pair binary
+asymptotic theorem enters on the first qubit, after conditioning.
+These are ordinary mathematical proofs.
+[Mosonyi, Szilágyi and Weiner, arXiv:2011.04645v2](https://arxiv.org/abs/2011.04645v2)
+

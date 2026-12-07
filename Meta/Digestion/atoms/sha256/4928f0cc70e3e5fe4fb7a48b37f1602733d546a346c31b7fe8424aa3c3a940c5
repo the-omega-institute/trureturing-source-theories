@@ -1,0 +1,47 @@
+**Theorem 779.1 (Second-order obstruction for the actual joint test).**
+Along any subsequence with $\mu_N\Rightarrow\mu$, the optimal maximum
+type-I error at the common type-II budget
+$\exp(-ND_*-\sqrt N\,x)$ converges to
+$$
+F_\mu(x)=\int\Phi((x+z)/\sqrt{v_q})\,d\mu(z).
+\tag{779.1}
+$$
+This is the distribution function of $G_q-Z_\mu$ with
+$G_q\sim N(0,v_q)$, $Z_\mu\sim\mu$ independent. Its inverse
+gives the same subsequence's second-order exponents at all
+$0<\epsilon<1$. The mean of this law is the negative of
+(778.1) on every subsequence. In particular the two-score
+Gaussian prescription $G_q-\max(G_+,G_-)$ cannot give the
+joint optimum at every fixed error level, even though its
+two marginal binary variances and the trace covariance have
+the stated values.
+
+**Proof.** Twirl by the reflection on the alternative qubit and
+then pinch on the eigenbasis of $C_N$. The twirl fixes each
+null and exchanges the alternatives. The average alt row is
+$Q^{\otimes N}\otimes\kappa^N C_N$. Its spectrum on the second
+factor has ratio to the uniform null weights
+$\exp(-N\log\cosh a+\sqrt N\,z)$ with $z\sim\mu_N$.
+A conditional effect at this eigenvector has permitted cost
+$\exp(-ND_q-\sqrt N(x+z))$ against $Q^{\otimes N}$.
+
+The fixed-pair binary rejection functions of §773 converge
+uniformly in the second-order parameter to $\Phi(u/\sqrt{v_q})$.
+For each eigenvector use two conditional binary effects at
+$\delta/2$ times its permitted cost. For their sum $A$, the effect
+$A(A+\delta I)^{-1}$ has cost at most the permitted cost and
+rejects either null with probability at most
+$\alpha_N(x+z+\log(2/\delta)/\sqrt N)+\delta$. The effects can
+be twirled by the second-factor reflection, preserving the
+conditional average costs and null errors. For the converse,
+outside a uniform spectral set of probability $e^{-\eta}$,
+the conditional cost of any feasible effect is at most $e^\eta$
+times its permitted cost, by Markov's inequality under the
+uniform null weights. Thus the average null rejection is
+at least $\int \alpha_N(x+z-\eta/\sqrt N)\,d\mu_N(z)-e^{-\eta}$.
+As in §773 take $\delta=N^{-1}$ and $\eta=2\log N$ and the two
+bounds converge to (779.1). Its CDF is continuous and strictly
+increasing because $v_q>0$. Inversion gives the exponent.
+The mean follows from Theorem 778.1. $\square$
+[Li, Theorem 2](https://arxiv.org/html/1208.1400v3#Thmtheorem2)
+
