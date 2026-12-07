@@ -1,0 +1,25 @@
+**Proposition 858.1 (Sharp likelihood second-moment rate).** Define
+$$
+C_\kappa=4\pi+\frac{\pi^2}{\kappa}
+  \operatorname{Tr}\!\left[Q_u\mathcal J_P^{-1}(Q_u)\right].
+$$
+The supremum of the conditional likelihood second-moment cumulant at order two over all actions of §856 is $C_\kappa$. It is attained by a finite physical action in the limit of the one-copy experiment, and a constant action attains the moment $\exp(tC_\kappa)$ at time $t$. The reverse likelihood has the same maximal rate. If one starts each copy by measuring the active projection, the rate instead is $4\pi+\pi^2/(\kappa(1-\pi))$. At fixed faithful $P$ the difference is strict exactly when $[P,Q_u]\ne0$.
+
+*Proof.* For one rate triple the cumulant integrand is $(b-a)^2/a$, with continuous representation $m(e^\ell-1)^2/\ell^2$ on the action closure. Let $H=\pi\operatorname{Tr}(Q_u\Gamma)$ and $A_*=\kappa\operatorname{Tr}(P\Gamma)+D$. Then
+$$
+\frac{(b-a)^2}{a}
+ =\frac{H^2(2\delta+1)^2}{A_*+H\delta^2}
+ \le4H+\frac{H^2}{A_*}.
+$$
+For $H>0$ equality holds at $\delta=2A_*/H$. The upper bound is maximized at $D=0$. The zero signal case contributes zero.
+
+Put $L=\mathcal J_P^{-1}(Q_u)$. For any positive effect $\Gamma$,
+$$
+|\operatorname{Tr}(Q_u\Gamma)|^2
+ =|\operatorname{Re}\operatorname{Tr}(P L\Gamma)|^2
+ \le\operatorname{Tr}(P\Gamma)\operatorname{Tr}(P L\Gamma L).
+$$
+Sum over the action and use $\int\Gamma\,d\mu\le I$. The result is at most $C_\kappa$, since $\operatorname{Tr}(PL^2)=\operatorname{Tr}(Q_uL)$. The spectral projections of $L$ form a complete tail decomposition and make the last Cauchy–Schwarz step an equality. Give each its optimizing displacement, omitting its contribution if $H=0$. The physical construction in §856 and shrinking to strict slack approximate this action. Constant repetition of the limiting action gives the stated exponential moment. The relabeling $\delta\mapsto-1-\delta$ exchanges $a,b$ and proves the reverse statement.
+
+After an active-sector measurement, the inactive state is identical under both hypotheses, and the only tail direction available in the active block is $u$. The one-dimensional resource version of the same rate proof gives its claimed optimum with background $\kappa\langle u,Pu\rangle$ and signal $\pi$. If the two rates agree, the binary tail measurement $(Q_u,I-Q_u)$ must attain the SLD inequality above. Its contribution from $I-Q_u$ on the left vanishes, so equality forces $(I-Q_u)L=0$ by faithfulness. Thus $L$ is a scalar multiple of $Q_u$, and $Q_u=\mathcal J_P(L)$ forces $P$ to commute with $Q_u$. Conversely, in that commuting case the binary measurement attains the bound. $\square$
+

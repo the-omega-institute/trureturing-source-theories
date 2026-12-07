@@ -1,0 +1,10 @@
+**Proposition 858.3 (Fourth-moment affinity bound without a remainder).** In Lemma 855.1 one may take $f-c_s\ge c\mathbb E_0|L-1|^4$ for a constant uniform over all small $s$ on the critical scale.
+
+*Proof.* Use the matrices $X,Y$ of Lemma 855.1 and let $T=A^{-1/2}U_s A^{1/2}$ so $Y=XT$. Write $U_s=I+(t_s-1)\Pi+sJ$, where $t_s=\sqrt{1-s^2}$ and $J^2=-\Pi$. Put $E=A^{-1/2}\Pi A^{1/2}$ and $K=A^{-1/2}J A^{1/2}$. The norm of $E$ is bounded because $\Pi$ preserves environment labels. The norm of $sK$ is bounded by the critical scaling. For $L>0$ with $L\ne1$ the exact resolvent is
+$$
+(T-LI)^{-1}
+=\frac{I-E}{1-L}
+ +\frac{(t_s-L)E-sK}{(t_s-L)^2+s^2}.
+$$
+Indeed the active and complementary projections are $E,I-E$, and $K^2=-E$. The active denominator equals $(1-L)^2+2L(1-t_s)$ and is at least $(1-L)^2$. As $L$ lies in a compact positive interval, the resolvent norm is at most $C/|1-L|^2$. From $Y-LX=X(T-LI)$ and $\|X\|_2^2=p$ we obtain $\|Y-LX\|_2^2\ge cp|L-1|^4$. The same inequality is trivial at $L=1$. Apply the affinity identity of Lemma 855.1 and sum over outcomes. $\square$
+
