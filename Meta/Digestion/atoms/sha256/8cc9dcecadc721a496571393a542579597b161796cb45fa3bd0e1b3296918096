@@ -1,0 +1,87 @@
+**Theorem 159.1 (A stretched-exponential lower bound).** For the
+pressure $P(\beta)$ of §§154 and 157 on this same literal game,
+$$
+P(\beta)>\log\Lambda\quad(0\le\beta<\infty).
+$$
+There are constants $c,C>0$, independent of $\beta$, such that
+$$
+P(\beta)-\log\Lambda\ge c\exp(-C\sqrt\beta)
+\qquad(\beta\ge1).
+\tag{159.1}
+$$
+
+Proof. Fix an odd $n\ge3$ and the vertices $i,j$ of §158. Put
+$w=\exp(-\beta\varepsilon_n/3)$ and use row adjacency
+$$
+\mathcal A=B+w e_i e_j^*.
+$$
+All edges of $B$ preserve the mean; the added edge has exactly
+the loss of Lemma 158.1. The selected transitions remain
+deterministic as labelled physical transitions: at $i$, the new
+letter $X_\theta$ is absent from the tight menu. Consequently,
+distinct paths from the fixed start $s=(0_0,0_0)$ give distinct
+Alice words, even when their endpoints coincide. Projective
+updates are unaffected by the accumulated additive mean.
+
+For $t>\Lambda=\|B\|$, write $R(t)=(tI-B)^{-1}$. Lemma 158.2
+and the orthogonal projection onto $F$ give
+$$
+R(t)_{j,i}=\frac{\alpha}{t-\Lambda}+E_{j,i}(t),\qquad
+|E_{j,i}(t)|\le\frac1g,\qquad
+\alpha=F_iF_j=\frac{3^{-k/2}}{18}.
+$$
+Choose
+$$
+q=2+g^{-1},\qquad \delta=\frac{w\alpha}{q},\qquad
+t=\Lambda+\delta,\qquad u=R(t)e_i.
+$$
+The convergent Neumann series for $R(t)$ and connectivity of
+the tight graph show that $u$ is strictly positive everywhere.
+It belongs to $\ell^2$, hence is bounded. Moreover,
+$$
+wu_j\ge q-w/g\ge2,\qquad
+(\mathcal A-tI)u=(wu_j-1)e_i\ge0.
+$$
+Positivity therefore gives, pointwise for every $N$,
+$$
+\mathcal A^N\mathbf1\ge
+\frac{\mathcal A^Nu}{\|u\|_\infty}\ge
+\frac{t^Nu}{\|u\|_\infty}.
+$$
+Every selected path stays in the closed guard square. A path
+using the additional edge $m$ times has mean
+$-m\varepsilon_n/3$, starting from the actual zero row. Its
+free terminal minimum is the mean minus $(x+y)/3$, and so is
+at least that mean minus $2/3$. Summing its actual offline
+weight over the distinct words yields
+$$
+Z_N(\beta)\ge e^{-2\beta/3}
+(\mathcal A^N\mathbf1)_s
+\ge e^{-2\beta/3}\frac{u_s}{\|u\|_\infty}t^N.
+$$
+The pressure limit established in §154 now gives
+$P(\beta)\ge\log(\Lambda+\delta)>\log\Lambda$.
+At $\beta=0$, the same estimate applies and also
+$P(0)=\log9$. No start optimization or terminal constraint
+has been introduced.
+
+For $\beta\ge1$, take the least odd $n\ge3$ with
+$b_n\ge\sqrt\beta$. Since $b_3=5$ and successive odd-index
+ratios are less than 6,
+$$
+\sqrt\beta\le b_n\le6\sqrt\beta,\qquad
+\varepsilon_n=\frac{1+\theta^{2n}}{2\sqrt2\,b_n}
+\le\frac{1+\theta^6}{2\sqrt2\,b_n}.
+$$
+Thus $k\le6\sqrt\beta$ and
+$\beta\varepsilon_n\le C_0\sqrt\beta$. It follows that
+$$
+\delta=\frac1{18q}
+\exp\!\left(-\frac{\log3}{2}k
+-\frac{\beta\varepsilon_n}{3}\right)
+\ge c_0 e^{-C\sqrt\beta}.
+$$
+Since $0<\delta<1$,
+$\log(\Lambda+\delta)-\log\Lambda\ge\delta/(\Lambda+1)$,
+proving (159.1). $\square$
+

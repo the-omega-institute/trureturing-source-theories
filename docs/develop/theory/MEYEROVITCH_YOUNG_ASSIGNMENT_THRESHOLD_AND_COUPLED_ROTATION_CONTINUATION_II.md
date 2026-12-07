@@ -3227,3 +3227,190 @@ For any word, $\ell(w)=0$ precisely when it is tight from a start in the guard s
 These estimates concern the graph constructed for the offline objective of Meyerovitch and Young, arXiv:2603.21449v1, §4 (6) and Question 6.1. An independent Codex CLI proof supplied the finite-cell number-field gap and its pressure application. The unimodular cell calculation gives the displayed coefficient, while summing the decaying positive eigenfunction over all effective starts yields the uniform prefactor. A matching finite-temperature lower rate and the general Q6.1 questions remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 158. A physical Pell edge and an elementary spectral gap
+
+Retain the literal nine-letter game, matrices and offline recurrence
+(152.1), with the prescribed all-zero endpoint row, all legal Bob edges
+and the free terminal minimum. The baseline for this append is
+Theory `40c1cf250875dcfee55af10d6f5efa6c0ee02cfd`, §§152–157.
+Write $\theta=\sqrt2-1$, $\lambda=4/\sqrt3$,
+$\Lambda=1+2\lambda$ and $g=\lambda-2>0$.
+
+**Lemma 158.1 (A genuine lossy edge between tight states).** For odd
+$n\ge3$, write
+$$
+(1+\sqrt2)^n=a_n+b_n\sqrt2,\qquad
+\varepsilon_n=\theta^n,\qquad k=b_n-1.
+$$
+At the tight-orbit phase $(x,y)=(\{k\theta\},0)$, the actual letter
+$X_\theta$ sends the projective row to $(1,0)$ and decreases its mean
+by exactly $\varepsilon_n/3$.
+
+Proof. Conjugation gives
+$b_n\theta=a_n-b_n+\varepsilon_n$, so
+$$
+k\theta=(a_n-b_n-1)+(1-\theta+\varepsilon_n),\qquad
+x=1-\theta+\varepsilon_n\in(1-\theta,1).
+$$
+Represent the incoming row as $A=(c,c+x,c)$. In the literal matrix
+for $X_\theta$, before its column shifts, the three column minima
+are $c,c+1-\theta,c$. In particular, column 1 is minimized from
+row 0, strictly below its diagonal candidate $c+x$; the diagonal
+candidates in columns 0 and 2 still minimize. Including the shifts
+$(-\theta,2\theta,-\theta)/3$ yields exactly
+$$
+A'=(c-\theta/3,\ c+1-\theta/3,\ c-\theta/3),\qquad
+\mu(A')-\mu(A)=-\varepsilon_n/3.
+$$
+These are minima over every legal Bob predecessor, so this is an
+edge of the original offline dynamics. Its source violates the
+tight guard $x\le1-\theta$ for $X_\theta$. $\square$
+
+Use the duplicated line $D$ of §154, with vertices
+$(\mathbb Z\setminus\{0\})\cup\{0_0,0_1\}$, whose phases are
+$\{j\theta\}$ at $j\ne0$ and the literal phases 0 and 1 at
+$0_0,0_1$. Thus Lemma 158.1 supplies an additional directed edge
+$$
+i=(k,0_0)\longrightarrow j=(0_1,0_0)
+$$
+within the same physical state space $D\times D$.
+
+**Lemma 158.2 (Spectral gap).** For the tight adjacency
+$B=I+A_D\otimes I+I\otimes A_D$, let
+$F=(f\otimes f)/6$, where $f(0_0)=f(0_1)=1$ and
+$f(j)=2(1/\sqrt3)^{|j|}$ for $j\ne0$, as in §154. Then
+$\|F\|_2=1$, $BF=\Lambda F$, and
+$$
+B|_{F^\perp}\le(\Lambda-g)I.
+$$
+
+Proof. Consider the codimension-one subspace
+$H=\{v:v(0_0)+v(0_1)=0\}$ of $\ell^2(D)$. In its quadratic
+form all couplings from the duplicated zeros to $-1$ and $1$
+cancel. The two remaining half-line forms are at most
+$2\|v\|_2^2$, by $2\operatorname{Re}(\overline a b)
+\le |a|^2+|b|^2$. If some $v\perp f$ had Rayleigh quotient
+greater than 2, every nonzero vector in $\operatorname{span}\{f,v\}$
+would have quotient greater than 2, since $A_Df=\lambda f$ and
+the cross terms vanish. This two-dimensional space intersects
+$H$ nontrivially, a contradiction. Hence $A_D|_{f^\perp}\le2I$.
+Splitting each tensor factor into $\operatorname{span}\{f\}$ and
+$f^\perp$ bounds the top spectrum off $F$ by
+$1+\lambda+2=\Lambda-g$. Finally,
+$$
+\|f\|_2^2=2+8\sum_{m\ge1}3^{-m}=6.
+$$
+This proves the normalization and the gap. $\square$
+
+## 159. Strict finite-temperature excess from the all-zero start
+
+**Theorem 159.1 (A stretched-exponential lower bound).** For the
+pressure $P(\beta)$ of §§154 and 157 on this same literal game,
+$$
+P(\beta)>\log\Lambda\quad(0\le\beta<\infty).
+$$
+There are constants $c,C>0$, independent of $\beta$, such that
+$$
+P(\beta)-\log\Lambda\ge c\exp(-C\sqrt\beta)
+\qquad(\beta\ge1).
+\tag{159.1}
+$$
+
+Proof. Fix an odd $n\ge3$ and the vertices $i,j$ of §158. Put
+$w=\exp(-\beta\varepsilon_n/3)$ and use row adjacency
+$$
+\mathcal A=B+w e_i e_j^*.
+$$
+All edges of $B$ preserve the mean; the added edge has exactly
+the loss of Lemma 158.1. The selected transitions remain
+deterministic as labelled physical transitions: at $i$, the new
+letter $X_\theta$ is absent from the tight menu. Consequently,
+distinct paths from the fixed start $s=(0_0,0_0)$ give distinct
+Alice words, even when their endpoints coincide. Projective
+updates are unaffected by the accumulated additive mean.
+
+For $t>\Lambda=\|B\|$, write $R(t)=(tI-B)^{-1}$. Lemma 158.2
+and the orthogonal projection onto $F$ give
+$$
+R(t)_{j,i}=\frac{\alpha}{t-\Lambda}+E_{j,i}(t),\qquad
+|E_{j,i}(t)|\le\frac1g,\qquad
+\alpha=F_iF_j=\frac{3^{-k/2}}{18}.
+$$
+Choose
+$$
+q=2+g^{-1},\qquad \delta=\frac{w\alpha}{q},\qquad
+t=\Lambda+\delta,\qquad u=R(t)e_i.
+$$
+The convergent Neumann series for $R(t)$ and connectivity of
+the tight graph show that $u$ is strictly positive everywhere.
+It belongs to $\ell^2$, hence is bounded. Moreover,
+$$
+wu_j\ge q-w/g\ge2,\qquad
+(\mathcal A-tI)u=(wu_j-1)e_i\ge0.
+$$
+Positivity therefore gives, pointwise for every $N$,
+$$
+\mathcal A^N\mathbf1\ge
+\frac{\mathcal A^Nu}{\|u\|_\infty}\ge
+\frac{t^Nu}{\|u\|_\infty}.
+$$
+Every selected path stays in the closed guard square. A path
+using the additional edge $m$ times has mean
+$-m\varepsilon_n/3$, starting from the actual zero row. Its
+free terminal minimum is the mean minus $(x+y)/3$, and so is
+at least that mean minus $2/3$. Summing its actual offline
+weight over the distinct words yields
+$$
+Z_N(\beta)\ge e^{-2\beta/3}
+(\mathcal A^N\mathbf1)_s
+\ge e^{-2\beta/3}\frac{u_s}{\|u\|_\infty}t^N.
+$$
+The pressure limit established in §154 now gives
+$P(\beta)\ge\log(\Lambda+\delta)>\log\Lambda$.
+At $\beta=0$, the same estimate applies and also
+$P(0)=\log9$. No start optimization or terminal constraint
+has been introduced.
+
+For $\beta\ge1$, take the least odd $n\ge3$ with
+$b_n\ge\sqrt\beta$. Since $b_3=5$ and successive odd-index
+ratios are less than 6,
+$$
+\sqrt\beta\le b_n\le6\sqrt\beta,\qquad
+\varepsilon_n=\frac{1+\theta^{2n}}{2\sqrt2\,b_n}
+\le\frac{1+\theta^6}{2\sqrt2\,b_n}.
+$$
+Thus $k\le6\sqrt\beta$ and
+$\beta\varepsilon_n\le C_0\sqrt\beta$. It follows that
+$$
+\delta=\frac1{18q}
+\exp\!\left(-\frac{\log3}{2}k
+-\frac{\beta\varepsilon_n}{3}\right)
+\ge c_0 e^{-C\sqrt\beta}.
+$$
+Since $0<\delta<1$,
+$\log(\Lambda+\delta)-\log\Lambda\ge\delta/(\Lambda+1)$,
+proving (159.1). $\square$
+
+**Sources and scope.** Tom Meyerovitch and Aidan Young,
+*Rationality and computability of the covering radius for sofic
+shifts*, [arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1),
+§4 [equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1),
+provide the original offline objective. The matrices, tight graph,
+positive eigenfunction, pressure existence and intercept are inherited
+from §§152–155; the uniform tight count and
+$O(\beta^{-1/2})$ upper estimate are inherited from §§156–157.
+The present additions are the physical Pell edge, the elementary gap
+argument and the positive resolvent subeigenvector giving (159.1).
+A Codex CLI review checked the pinned §§152–157,
+and exact arithmetic in
+$\mathbb Q(\sqrt2)$ independently reproduced all eight supplied
+cases $n=3,5,\ldots,17$, including every column minimum and the
+mean loss. The edge ends at the literal endpoint 1 under the
+original letter; no reset operation is added. The lower rate and
+the preceding upper rate leave a gap. Neither a matching upper
+bound nor a resolution of Question 6.1 for arbitrary primitive
+graph pairs is asserted.
+
+## 追加锚（本行以下为增补区）

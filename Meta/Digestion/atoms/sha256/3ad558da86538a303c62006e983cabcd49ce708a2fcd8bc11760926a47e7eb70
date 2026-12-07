@@ -1,0 +1,21 @@
+**Sources and scope.** Tom Meyerovitch and Aidan Young,
+*Rationality and computability of the covering radius for sofic
+shifts*, [arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1),
+§4 [equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1),
+provide the original offline objective. The matrices, tight graph,
+positive eigenfunction, pressure existence and intercept are inherited
+from §§152–155; the uniform tight count and
+$O(\beta^{-1/2})$ upper estimate are inherited from §§156–157.
+The present additions are the physical Pell edge, the elementary gap
+argument and the positive resolvent subeigenvector giving (159.1).
+A Codex CLI review checked the pinned §§152–157,
+and exact arithmetic in
+$\mathbb Q(\sqrt2)$ independently reproduced all eight supplied
+cases $n=3,5,\ldots,17$, including every column minimum and the
+mean loss. The edge ends at the literal endpoint 1 under the
+original letter; no reset operation is added. The lower rate and
+the preceding upper rate leave a gap. Neither a matching upper
+bound nor a resolution of Question 6.1 for arbitrary primitive
+graph pairs is asserted.
+
