@@ -3115,3 +3115,52 @@ $$
 Choose $b$ large enough that this is at most $1/k$. As in Corollary 872.2, their pure projections can be identified with states within $1/k$ in normalized trace distance of $k$ orthogonal projections. The orthogonal radius is $1-1/k$ by the coordinate measurement and the uniform state. The same lower bound and comparison remain valid in the full Gaussian Hilbert space, since the coordinate measurement may include the complement as an additional outcome. Thus $D_M\ge1-2/k$ eventually for each $k$. The upper bound is one. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 874. Joint widening of the physical cancellation experiment
+
+**Theorem 874.1 (Uniform comparison on simultaneously widening intervals).** In the scalar model of Theorem 872.1, use the explicit physical source $A(a)$ for every label $a\in[-M_n,M_n]$. Let $Ns^2/n^2\to\lambda\in(0,\infty)$ and assume
+$$
+n h(1+M_n/n)^2\longrightarrow0 .
+$$
+Then the two deficiencies to the pure Gaussian experiment with Gram function $\exp(-\pi\lambda(a-b)^2/2)$ tend to zero uniformly over the full interval. Each direction uses one channel for all its labels at that $n$. The marginal after the physical partial trace is the same $P^{\otimes N}$ for every label. If also $M_n\to\infty$, the common reverse deficiency from that marginal tends to one, using half the trace norm.
+
+*Proof.* Write $F_n=1+M_n/n$ and keep $d=e^{-n^2}$, $h=e^{-n}$ and $s\sim h\sqrt d/c$ as in §868. Put
+$$
+\theta(a)=\arcsin(s(1-a/n)),\qquad \delta(a)=\theta(a)-\arcsin s .
+$$
+The arguments of these inverse sines have absolute value at most $s F_n=o(1)$ uniformly. The rotated physical background $U_{\theta(a)}A_0U_{\theta(a)}^*$ has diagonal block differences $O(s^2 F_n^2)$ from $A(a)$ and mixed block difference $O(ds F_n+s^3 F_n^3)$, by the rotation formula from Theorem 870.1. The two states have a common lower bound $(1-o(1))A_0$. Indeed the relative diagonal error is $O(s^2 F_n^2/d)$ and the relative mixed scale is $O(s F_n/\sqrt d)$, both tending to zero. The Sylvester product comparison used in Theorem 870.1 now bounds the $N$-copy trace error by
+$$
+C\sqrt N\bigl(s^2 F_n^2/\sqrt d+ds F_n+s^3 F_n^3\bigr)=o(1).
+$$
+For the first term use $\sqrt N=O(n/s)$ and $s/\sqrt d=O(h)$. For the other terms use $F_n=o((nh)^{-1/2})$ from the hypothesis and the explicit size of $d,s$. Positivity of the actual crossed states also follows directly from the same relative mixed bound. Conjugate the rotated model by the common $U_{\arcsin s}^*$.
+
+We use a common comparison of symmetric tensor vectors with coherent states. Write
+$$
+|z\rangle=e^{-z^2/2}\sum_{l\ge0}\frac{z^l}{\sqrt{l!}}|l\rangle
+$$
+for real $z$ in the number basis. In the symmetric space on $k$ qubits use the isometry into this basis sending the weight-$l$ unit vector to $|l\rangle$. Then the image of $(\sqrt{1-x^2}|0\rangle+x|1\rangle)^{\otimes k}$ differs from $|\sqrt k\,x\rangle$ in squared vector norm by at most $2 k x^4$. Indeed the squared coefficients are binomial and Poisson probabilities of mean $kx^2$, with common signs on their shared support. The sum of squared differences of their square roots is bounded by the sum of absolute probability differences. The total variation bound $kx^4$ follows by comparing each Bernoulli variable of mean $x^2$ with an independent Poisson variable of that mean and taking the sum. The inverse of the symmetric-space isometry, followed by constant replacement on the complement of its range, defines a reverse channel with the same vanishing trace error whenever $k x^4\to0$.
+
+For the channel from the pure limit to the physical experiment, first use a single purification $|\Psi\rangle$ of $A_0$. Suppress the tensor identity on its auxiliary factor. Let $\Pi$ be the active projection, let $K$ be the skew-adjoint generator of its real rotation, and put $p_n=\|\Pi\Psi\|^2=c\pi+d(1-\pi)$. Then $K\Psi$ is orthogonal to $\Psi$ since $\operatorname{Tr}(A_0K)=0$, and its norm is $\sqrt{p_n}$. The rotated purification is
+$$
+U_\delta|\Psi\rangle=|\Psi\rangle+(\cos\delta-1)\Pi|\Psi\rangle+\sin\delta\,K|\Psi\rangle.
+$$
+Its vector distance from $\sqrt{1-p_n\sin^2\delta}\,|\Psi\rangle+\sin\delta\,K|\Psi\rangle$ is $O(\delta^2)$. Both are unit vectors, so the trace error of their $N$-fold pure powers is $O(\sqrt N\,\delta^2)$. This tends to zero uniformly, since $\sup|\delta|\le C sM_n/n$ and $sM_n^2/n=o(1)$. Apply the symmetric-space comparison at $k=N$, $x=\sqrt{p_n}\sin\delta$, and discard the purifying registers. This is one channel from the coherent-state family with amplitudes $z_{n,a}=\sqrt{Np_n}\sin\delta(a)$ to the rotated experiment. Its error vanishes uniformly.
+
+For the other direction use the active count $M$ and spin block $j$ of Theorem 870.1. Replace each spin state by the corresponding rotated highest-weight vector at the same uniform error, and map its symmetric space of $2j$ qubits into the number basis. Its image is uniformly close to the coherent state of amplitude $\sqrt{2j}\sin\delta(a)$ by the same binomial comparison, since $2j\le N$ and $N\sup_a\sin^4\delta(a)=o(1)$. The two amplitudes can be compared before forgetting the block label. The inequality $|\sqrt x-\sqrt y|\le|x-y|/\sqrt y$ for $y>0$, the binomial variance and the magnetic-number argument of Theorem 870.1 give
+$$
+\mathbb E|\sqrt{2j}-\sqrt{Np_n}|
+\le \frac{\mathbb E|M-Np_n|+2\mathbb E(M/2-j)}{\sqrt{Np_n}}
+\le C(1+\sqrt N\,\epsilon_n),
+\qquad \epsilon_n=d(1-\pi)/p_n.
+$$
+The normalized trace distance of two real coherent states is at most the absolute difference of their amplitudes. The averaged amplitude error is bounded by $C(sM_n/n+M_n\epsilon_n)$, which tends to zero. The channel in this direction therefore reaches the same family $|z_{n,a}\rangle$ uniformly.
+
+It remains to compare the coherent labels without a rate condition on convergence of $Ns^2/n^2$. Put $\kappa_n=\sqrt{Np_n}s/n\to\kappa=\sqrt{\pi\lambda}$. The mean value formula for $\sin(\arcsin(s(1-a/n))-\arcsin s)$ shows that
+$$
+\sup_{|a|\le M_n}|z_{n,a}+\kappa_n a|\le C M_n s^2 F_n^2=o(1).
+$$
+For changing the slope, realize the real coherent family in the unitarily equivalent Gaussian representation $g(x)e^{izx}$ in $L^2(\mathbb R,dx)$, where $g$ is the square root of the standard normal density. Both representations have the same Gram function $\exp(-(z-w)^2/2)$, so the span identification is isometric. The Gaussian representation has dense span by Fourier uniqueness, and the coherent vectors span densely by their power series. Dilation $f(x)\mapsto \sqrt r\,f(rx)$ with $r=\kappa/\kappa_n$ changes the slope to $\kappa$ with vector error $\|\sqrt r\,g(r\,\cdot)-g\|_2=o(1)$ independently of the label. The inverse comparison uses inverse dilation. Reflection adjusts the common sign. Composition proves the two uniform deficiencies.
+
+The partial trace of the added cross block vanishes, giving the stated retained output. For $M_n\to\infty$, use the same $k$ separated labels for all large $n$, as in Corollary 873.2. Their limiting lower bound $1-2/k$ on the common reverse deficiency applies to the full interval for each $k$. Letting $k$ grow proves the result. $\square$
+
+## 追加锚（本行以下为增补区）
