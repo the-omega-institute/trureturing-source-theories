@@ -1,0 +1,7 @@
+## 829. Separate Hardy duals for the two reference columns
+
+Use the setting and ordered-spectrum conventions of §§827–828. Write $p_0=1-p$, $v=\sqrt{p/p_0}$, $a=2\log(1/v)$, and $k=k(a)$ with the logistic kernel of §807. Define for $0<v<1$
+$$
+w=\frac{1-k}{(1+k)(1-v)^2}.
+$$
+
