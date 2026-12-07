@@ -1,0 +1,26 @@
+## 168. Perron normalization and a uniform consecutive-Pell profile
+
+Set $S_\beta=S_\beta(r)$ and $d_\beta=t_\beta-\lambda$.
+Dominated convergence gives $S_\beta\to0$ and
+$J_\beta=\sum_{k\ne0}|k|h_\beta(k)r^{|k|}\to0$.
+For every fixed $t>\lambda$, (166.4) tends to zero; hence $d_\beta\to0$.
+Since $z(\lambda)=r$, $z'(\lambda)=-1/2$,
+$t-4z(t)=3(t-\lambda)+O((t-\lambda)^2)$.
+Also $h_b=o(S_\beta)$ by Lemma 167.2. Equation (166.2) first gives
+$d_\beta=O(S_\beta)$, and then
+$$
+0\le S_\beta-S_\beta(z(t_\beta))
+\le(1-z(t_\beta)/r)J_\beta=o(S_\beta).
+$$
+Thus the exact normalizations, including both coordinates, are
+$$
+d_\beta=(1+o(1))S_\beta/3,\qquad
+P_\uparrow(\beta)-\log\Lambda
+=(1+o(1))\frac{2\lambda}{3\Lambda}\mathcal T_\beta.
+\tag{168.1}
+$$
+The one-coordinate residue is $f(b)f(k)/\sum f^2=r^{|k|}/3$.
+The factor $\lambda$ comes from both positive increments in (167.3),
+and the factor 2 from the two coordinate operators; replacing this by a
+single edge with the other coordinate fixed would give a different residue.
+

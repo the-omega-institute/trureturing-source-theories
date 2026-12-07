@@ -1,0 +1,54 @@
+## 165. Physical positive-overshoot renewal from the fixed zero row
+
+This appendix continues §§152–164 at Theory pin
+`29834186d9cae32dceaccd6dd56838b573cfa09d`. Put
+$\theta=\sqrt2-1$, $\tau=1+\sqrt2=\theta^{-1}$,
+$r=3^{-1/2}$, $\lambda=4/\sqrt3$, $\Lambda=1+2\lambda$, and
+$a=(\log3)/2$. Retain the nine letters $I,X_\delta,Y_\delta$,
+$\delta\in\{\theta,\theta-1,-\theta,1-\theta\}$, and the literal matrices
+$$
+M_{X_\delta}=\begin{pmatrix}0&b_\delta&1\\-a_\delta&0&1\\0&1&0\end{pmatrix}
+ +\mathbf1(-\delta,2\delta,-\delta)/3,\qquad
+ a_\delta=\max(0,-\delta),\quad b_\delta=\min(1,1-\delta).
+$$
+Here $Y$ swaps states 1 and 2 in both indices, and
+$M_I=\left(\begin{smallmatrix}0&1&1\\0&0&1\\0&1&0\end{smallmatrix}\right)$.
+Every Bob edge, including every loop and off-diagonal edge, remains legal:
+$$
+T_e(A)_j=\min_{i=0,1,2}(A_i+M_e(i,j)),\quad A(\varnothing)=0,
+\quad W(w)=\min_jT_w(0)_j,\quad\mu(A)=\tfrac13\sum_jA_j.
+\tag{165.1}
+$$
+Write $P(\beta)$ for the full nine-letter pressure of §154.
+The duplicated tight line $D$ has ordinary vertices $k\ne0$ with
+$\phi(k)=\{k\theta\}$ and distinct roots $o=0_0,b=0_1$ with phases 0,1.
+Each root joins $-1,1$; the remaining line edges are unchanged.
+Its row adjacency, also denoted $D$, has $Df=\lambda f$, where
+$f(o)=f(b)=1$, $f(k)=2r^{|k|}$ and $\sum_vf(v)^2=6$.
+
+Select paths from $(o,o)$ by keeping every tight letter, including $I$,
+and every strict upper crossing by either positive increment
+$\delta\in\{\theta,1-\theta\}$ in either coordinate. Lower crossings are
+excluded from this Alice language. The physical Bob minimizations are unchanged.
+For $A=(c,c+x,c+y)$, $0\le x,y\le1$, $x+\delta>1$, the three
+pre-shift column minima for $X_\delta$ are respectively
+$$
+\min(0,x,y)=0,\quad\min(1-\delta,x,y+1)=1-\delta,
+\quad\min(1,x+1,y)=y.
+$$
+Consequently $T_{X_\delta}(A)=(c-\delta/3,c+1-\delta/3,c+y-\delta/3)$:
+its phase is $(1,y)$ and its mean decreases by $(x+\delta-1)/3$.
+The $Y$ calculation is symmetric. Tight moves preserve the mean by §152.
+Thus every selected trajectory stays in the closed square, with its actual
+mean equal to minus the sum of its successive overshoot losses. In particular
+$$
+W(w)=\mu(T_w(0))-(x+y)/3,\qquad
+ e^{-2\beta/3}e^{\beta\mu(T_w(0))}\le e^{\beta W(w)}
+ \le e^{\beta\mu(T_w(0))}.
+\tag{165.2}
+$$
+No mean or endpoint row is restarted. Labels determine the physical path
+from zero; distinct selected labelled paths give distinct Alice words,
+even if two letters have the same output. Let $P_\uparrow(\beta)$ denote
+the pressure of this selected language with the same score $W$.
+

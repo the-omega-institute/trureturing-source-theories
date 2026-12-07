@@ -1,0 +1,34 @@
+**Corollary 169.1 (Full-pressure lower bound and exact selected exponents).** The actual full nine-letter pressure satisfies
+$$
+P(\beta)-\log\Lambda\ge(D_*-o(1))e^{-C_u\sqrt\beta},\qquad
+C_*\approx0.508867,\quad C_u\approx0.559084,\quad D_*\approx0.274009.
+\tag{169.1}
+$$
+For the selected system the constants are exact:
+$$
+\liminf_{\beta\to\infty}\frac{-\log(P_\uparrow(\beta)-\log\Lambda)}{\sqrt\beta}=C_*,
+\quad
+\limsup_{\beta\to\infty}\frac{-\log(P_\uparrow(\beta)-\log\Lambda)}{\sqrt\beta}=C_u.
+\tag{169.2}
+$$
+**Proof.** A nearest integer in (168.2) has distance at most $1/2$, which gives (169.1) by (166.2). The logarithm of the two-term sum differs from its largest term's
+logarithm by at most $\log2$. The subsequences
+$\beta_m=(3a/(2\sqrt2))\tau^{2m}$ and
+$\beta'_m=(3a/(2\sqrt2))\tau^{2m+1}$ have $x_\beta=m,m+1/2$,
+respectively, attaining both extrema. This proves (169.2). $\square$
+The exact pressure of the entire tight/upper-crossing selection is thus
+$\log\Lambda+e^{-\Theta(\sqrt\beta)}$. Optimizing only this selection
+cannot yield a polynomial excess or a lower bound $ce^{-C\beta^\gamma}$
+with $\gamma<1/2$. This is a limitation of this complete selected language.
+For the full language the inherited upper bound, with $K$ from §156, is
+$$
+P(\beta)-\log\Lambda\le
+\inf_{N\ge1}\frac1N\log\!\left[K+(9/\Lambda)^N e^{-\beta/(270N)}\right]
+=O(\beta^{-1/2}),
+\tag{169.3}
+$$
+using §161.4. Neither (169.2) nor a matching stretched-exponential upper
+bound is proved for $P$. Omitted lower crossings can change the other
+coordinate and activate third-state dynamics (§164); no arbitrary-word
+additivity of optimized loss is assumed. The full modulus gap remains.
+

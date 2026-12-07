@@ -3908,3 +3908,369 @@ covering radius for sofic shifts*, arXiv:2603.21449v1, §4(6) and Question 6.1,
 remains the source of the original offline problem.
 
 ## 追加锚（本行以下为增补区）
+
+## 165. Physical positive-overshoot renewal from the fixed zero row
+
+This appendix continues §§152–164 at Theory pin
+`29834186d9cae32dceaccd6dd56838b573cfa09d`. Put
+$\theta=\sqrt2-1$, $\tau=1+\sqrt2=\theta^{-1}$,
+$r=3^{-1/2}$, $\lambda=4/\sqrt3$, $\Lambda=1+2\lambda$, and
+$a=(\log3)/2$. Retain the nine letters $I,X_\delta,Y_\delta$,
+$\delta\in\{\theta,\theta-1,-\theta,1-\theta\}$, and the literal matrices
+$$
+M_{X_\delta}=\begin{pmatrix}0&b_\delta&1\\-a_\delta&0&1\\0&1&0\end{pmatrix}
+ +\mathbf1(-\delta,2\delta,-\delta)/3,\qquad
+ a_\delta=\max(0,-\delta),\quad b_\delta=\min(1,1-\delta).
+$$
+Here $Y$ swaps states 1 and 2 in both indices, and
+$M_I=\left(\begin{smallmatrix}0&1&1\\0&0&1\\0&1&0\end{smallmatrix}\right)$.
+Every Bob edge, including every loop and off-diagonal edge, remains legal:
+$$
+T_e(A)_j=\min_{i=0,1,2}(A_i+M_e(i,j)),\quad A(\varnothing)=0,
+\quad W(w)=\min_jT_w(0)_j,\quad\mu(A)=\tfrac13\sum_jA_j.
+\tag{165.1}
+$$
+Write $P(\beta)$ for the full nine-letter pressure of §154.
+The duplicated tight line $D$ has ordinary vertices $k\ne0$ with
+$\phi(k)=\{k\theta\}$ and distinct roots $o=0_0,b=0_1$ with phases 0,1.
+Each root joins $-1,1$; the remaining line edges are unchanged.
+Its row adjacency, also denoted $D$, has $Df=\lambda f$, where
+$f(o)=f(b)=1$, $f(k)=2r^{|k|}$ and $\sum_vf(v)^2=6$.
+
+Select paths from $(o,o)$ by keeping every tight letter, including $I$,
+and every strict upper crossing by either positive increment
+$\delta\in\{\theta,1-\theta\}$ in either coordinate. Lower crossings are
+excluded from this Alice language. The physical Bob minimizations are unchanged.
+For $A=(c,c+x,c+y)$, $0\le x,y\le1$, $x+\delta>1$, the three
+pre-shift column minima for $X_\delta$ are respectively
+$$
+\min(0,x,y)=0,\quad\min(1-\delta,x,y+1)=1-\delta,
+\quad\min(1,x+1,y)=y.
+$$
+Consequently $T_{X_\delta}(A)=(c-\delta/3,c+1-\delta/3,c+y-\delta/3)$:
+its phase is $(1,y)$ and its mean decreases by $(x+\delta-1)/3$.
+The $Y$ calculation is symmetric. Tight moves preserve the mean by §152.
+Thus every selected trajectory stays in the closed square, with its actual
+mean equal to minus the sum of its successive overshoot losses. In particular
+$$
+W(w)=\mu(T_w(0))-(x+y)/3,\qquad
+ e^{-2\beta/3}e^{\beta\mu(T_w(0))}\le e^{\beta W(w)}
+ \le e^{\beta\mu(T_w(0))}.
+\tag{165.2}
+$$
+No mean or endpoint row is restarted. Labels determine the physical path
+from zero; distinct selected labelled paths give distinct Alice words,
+even if two letters have the same output. Let $P_\uparrow(\beta)$ denote
+the pressure of this selected language with the same score $W$.
+
+## 166. An exact scalar equation on bounded functions
+
+Define, for finite $\beta\ge0$,
+$$
+h_\beta(v)=\sum_{\substack{\delta\in\{\theta,1-\theta\}\\\phi(v)+\delta>1}}
+ e^{-\beta(\phi(v)+\delta-1)/3},\qquad
+h_b=h_\beta(b)=e^{-\beta\theta/3}+e^{-\beta(1-\theta)/3}.
+\tag{166.1}
+$$
+In particular $h_\beta(o)=0$. For $t>\lambda$ put
+$$
+z(t)=\frac{t-\sqrt{t^2-4}}2,\qquad
+S_\beta(z)=\sum_{k\ne0}h_\beta(k)z^{|k|}.
+$$
+**Theorem 166.1.** There is exactly one $t_\beta>\lambda$ satisfying
+$$
+\boxed{\ (t-4z(t))\left(1-\frac{h_b}{2t}\right)
+ =S_\beta(z(t))+\frac{h_b}2\ },\qquad
+P(\beta)\ge P_\uparrow(\beta)=\log(1+2t_\beta).
+\tag{166.2}
+$$
+In particular the selected pressure exists from the specified physical start.
+
+**Proof.** On $\ell^\infty(D)$ the one-coordinate weighted row adjacency is
+$A_\beta=D+h_\beta e_b^*$, where $(h_\beta e_b^*u)(v)=h_\beta(v)u(b)$.
+This aggregates distinct crossing letters, rather than identifying them.
+The function $h_\beta$ is bounded but is not square summable: density of
+$\{k\theta\}$ supplies infinitely many terms bounded below for fixed $\beta$.
+An $\ell^2$ perturbation theorem for this operator would therefore be invalid.
+The identity $D\mathbf1=2\mathbf1+d$, $0\le d\le f$, from §156 yields
+$$
+\|D^m\|_\infty\le2^m+\frac{\|f\|_\infty}{\lambda-2}\lambda^m.
+$$
+Hence $R(t)=\sum_{m\ge0}D^m/t^{m+1}$ converges in bounded operator norm.
+It is positive. Solving $(t-D)g=e_b$, set $s=g(o)+g(b)$.
+The bounded half-line solutions are $g(k)=z^{|k|}s$; the growing solutions
+are excluded because $0<z<1$. The root equations give
+$(t-4z)s=1$ and $t(g(b)-g(o))=1$. Symmetry of each $D^m$ gives
+$$
+R(t)_{b,k}=\frac{z^{|k|}}{t-4z}\ (k\ne0),\qquad
+R(t)_{b,b}=\frac1{2(t-4z)}+\frac1{2t}.
+\tag{166.3}
+$$
+The positive Neumann series justifies absolute row summation against bounded
+$h_\beta$; no square-summability assumption on $h_\beta$ is involved. Thus
+$$
+(R(t)h_\beta)(b)=\frac{S_\beta(z)+h_b/2}{t-4z}+\frac{h_b}{2t}.
+\tag{166.4}
+$$
+This positive power series in $1/t$ is strictly decreasing from infinity
+to zero on $(\lambda,\infty)$: at the left endpoint $z\to r$,
+$t-4z\to0$ and $S_\beta(r)>0$. Its unique value 1 is (166.2).
+For that $t$, $u=R(t)h_\beta$ is bounded, positive, $u(b)=1$, and
+$A_\beta u=tu$. It also has a uniform positive lower bound over $D$.
+Indeed, whenever $x>\theta$, the crossing with increment $1-\theta$
+has weight at least $e^{-\beta(1-\theta)/3}$. For $0<x\le\theta$,
+one tight $\theta$ step reaches such a phase; from $o$ two suffice,
+and $b$ already has a crossing. The Neumann series therefore gives
+$$
+\inf_vu(v)\ge t^{-3}e^{-\beta(1-\theta)/3}>0.
+$$
+On bounded functions on $D^2$ the selected adjacency is exactly
+$B_\beta=I+A_\beta\otimes I+I\otimes A_\beta$.
+The bounded function $v(j,k)=u(j)u(k)$ is bounded below by a positive
+constant and obeys $B_\beta v=(1+2t)v$. Comparing $\mathbf1$ with
+constant multiples of $v$ bounds every row sum of $B_\beta^N$ above and
+below by positive constants times $(1+2t)^N$. Equation (165.2) proves
+the physical pressure formula. Inclusion of languages proves the inequality.
+$\square$
+
+## 167. Exact integer norms, lattice records, and all four source indices
+
+Write $\tau^n=a_n+b_n\sqrt2$ for $n\ge1$; thus $b_n=1,2,5,12,29,\ldots$.
+Conjugation and multiplication by $\tau$ give the exact identities
+$$
+a_n^2-2b_n^2=(-1)^n,\quad b_n\sqrt2-a_n=(-1)^{n+1}\theta^n,
+\quad b_n=\frac{\tau^n-(-1)^n\tau^{-n}}{2\sqrt2},\quad
+b_{n+1}=a_n+b_n=2b_n+b_{n-1}\quad(b_0=0).
+\tag{167.1}
+$$
+Both integer norm cases $+1$ and $-1$ occur; restricting to positive norm,
+or to odd indices, loses every other record. Integer norm zero forces
+$p=q=0$ in $p^2-2q^2=0$. All nonzero integer norm cases, including
+$|p^2-2q^2|\ge2$, are covered by the following sharper record argument.
+
+**Lemma 167.1.** For integers $p,q$ with $0<q<b_{n+1}$,
+$|q\sqrt2-p|\ge\theta^n$, with equality only at $(p,q)=(a_n,b_n)$.
+
+**Proof.** The determinant of $(a_n,b_n),(a_{n+1},b_{n+1})$ is $(-1)^n$,
+so write $(p,q)=u(a_n,b_n)+v(a_{n+1},b_{n+1})$ with $u,v\in\mathbb Z$.
+An error smaller than $\theta^n$ means $|u-v\theta|<1$.
+If $v\ge1$, the upper bound on $q$ forces $u\le-1$; if $v\le-1$,
+positivity of $q$ forces $u\ge1$. Each contradicts that inequality.
+For $v=0$, $u\ge1$ also contradicts it. Equality implies
+$u-v\theta=\pm1$, hence $v=0$, $u=1$, proving the equality assertion.
+$\square$ Thus the successive absolute-error record denominators are exactly
+$b_n$, with gaps $b_{n+1}-b_n=a_n$ and asymptotic logarithmic spacing
+$\log b_{n+1}-\log b_n=\log\tau+O(\tau^{-2n})$.
+
+Put $q_n=(-1)^{n+1}b_n$, $\varepsilon_n=\theta^n$.
+For every $n\ge2$, $\{q_n\theta\}=\varepsilon_n<\theta$.
+All four candidate ordinary source indices $\pm b_n\pm1$ must be checked:
+$$
+\begin{array}{c|c|c|c}
+\text{source }k&\phi(k)&\text{increment}&\text{output phase; mean loss}\\\hline
+q_n-1&1-\theta+\varepsilon_n&\theta&1;\ \varepsilon_n/3\\
+q_n+1&\theta+\varepsilon_n&1-\theta&1;\ \varepsilon_n/3\\
+-q_n-1&1-\theta-\varepsilon_n&\theta&1-\varepsilon_n;\ 0\\
+-q_n+1&\theta-\varepsilon_n&1-\theta&1-\varepsilon_n;\ 0
+\end{array}
+\tag{167.2}
+$$
+The first two are genuine upper crossings; the last two nominated letters
+are tight. This table applies separately in each coordinate, with the other
+coordinate arbitrary. Other menu entries at these vertices remain in
+$h_\beta$; none are deleted. The two crossing source distances are
+$b_n-1,b_n+1$, in either order. Their exact contribution to $S_\beta(r)$ is
+$$
+(r^{b_n-1}+r^{b_n+1})e^{-\beta\varepsilon_n/3}
+=\lambda e^{-ab_n-\beta\theta^n/3}.
+\tag{167.3}
+$$
+There are two crossing letters per coordinate, thus four in $D^2$;
+the four candidate integer indices in (167.2) must not be counted as four
+positive overshoots in a single coordinate.
+
+**Lemma 167.2 (Relative suppression of all other crossings).** As $\beta\to\infty$,
+$$
+S_\beta(r)=(1+o(1))\lambda\mathcal T_\beta,\qquad
+\mathcal T_\beta=\sum_{n\ge2}e^{-ab_n-\beta\theta^n/3}.
+\tag{167.4}
+$$
+**Proof.** Parameterize a strict crossing by $\epsilon_q=\{q\theta\}>0$.
+Its source is $q-1$ for increment $\theta$ if $\epsilon_q<\theta$,
+and $q+1$ for increment $1-\theta$ if $\epsilon_q<1-\theta$.
+Ordinary sources with index zero are excluded here and handled by $h_b$;
+$q=0$ gives only tight boundary equalities. For $q\ne0$, its ordinary
+contribution is at most $\lambda r^{|q|}e^{-\beta\epsilon_q/3}$.
+For $b_n\le|q|<b_{n+1}$, Lemma 167.1 gives $\epsilon_q\ge\theta^n$.
+Writing $|q|=b_n+j$, the sum with $j\ge M$ is at most
+$$
+\frac{2\lambda r^M}{1-r}\sum_{n\ge1}e^{-ab_n-\beta\theta^n/3}.
+\tag{167.5}
+$$
+For fixed $M$, the fractional parts at $1\le j<M$ approach the finitely
+many nonzero values $\{\pm j\theta\}$ as $n\to\infty$. They are bounded
+below uniformly; the wrong sign at $j=0$ has fractional part $1-\theta^n$.
+The finitely many remaining denominators have fixed positive fractional
+parts. Since $\sum_nr^{b_n}<\infty$, all these non-record terms together
+are $O_M(e^{-c_M\beta})$. The $n=1$ contribution is likewise exponential.
+Choosing a Pell denominator within a fixed factor of $\sqrt\beta$ gives
+$\mathcal T_\beta\ge e^{-C\sqrt\beta}$ for large $\beta$. Divide (167.5)
+by $\mathcal T_\beta$, take $\beta\to\infty$, then $M\to\infty$.
+Together with (167.3), this proves the relative assertion. $\square$
+
+## 168. Perron normalization and a uniform consecutive-Pell profile
+
+Set $S_\beta=S_\beta(r)$ and $d_\beta=t_\beta-\lambda$.
+Dominated convergence gives $S_\beta\to0$ and
+$J_\beta=\sum_{k\ne0}|k|h_\beta(k)r^{|k|}\to0$.
+For every fixed $t>\lambda$, (166.4) tends to zero; hence $d_\beta\to0$.
+Since $z(\lambda)=r$, $z'(\lambda)=-1/2$,
+$t-4z(t)=3(t-\lambda)+O((t-\lambda)^2)$.
+Also $h_b=o(S_\beta)$ by Lemma 167.2. Equation (166.2) first gives
+$d_\beta=O(S_\beta)$, and then
+$$
+0\le S_\beta-S_\beta(z(t_\beta))
+\le(1-z(t_\beta)/r)J_\beta=o(S_\beta).
+$$
+Thus the exact normalizations, including both coordinates, are
+$$
+d_\beta=(1+o(1))S_\beta/3,\qquad
+P_\uparrow(\beta)-\log\Lambda
+=(1+o(1))\frac{2\lambda}{3\Lambda}\mathcal T_\beta.
+\tag{168.1}
+$$
+The one-coordinate residue is $f(b)f(k)/\sum f^2=r^{|k|}/3$.
+The factor $\lambda$ comes from both positive increments in (167.3),
+and the factor 2 from the two coordinate operators; replacing this by a
+single edge with the other coordinate fixed would give a different residue.
+
+**Theorem 168.1 (Uniform relative two-term asymptotic).** Put
+$$
+L=\log\tau,\quad C_* =\sqrt{\frac{\log3}{3\sqrt2}},\quad
+C_u=C_*\cosh(L/2)=C_*\sqrt{\frac{1+\sqrt2}{2}},\quad
+D_* =\frac{2\lambda}{3\Lambda},\quad H_\beta=C_*\sqrt\beta,
+$$
+$$
+x_\beta=\log_\tau\sqrt{\frac{2\sqrt2\,\beta}{3a}},\qquad
+m_\beta=\lfloor x_\beta\rfloor,\qquad s_\beta=x_\beta-m_\beta.
+$$
+Then, uniformly in $s_\beta\in[0,1)$, including the switch at $1/2$,
+$$
+\boxed{\ P_\uparrow(\beta)-\log\Lambda
+=(D_*+o(1))\left[e^{-H_\beta\cosh(Ls_\beta)}
++e^{-H_\beta\cosh(L(1-s_\beta))}\right]\ }.
+\tag{168.2}
+$$
+**Proof.** With $A=a/(2\sqrt2)$, the exact exponent is
+$$
+ab_n+\beta\theta^n/3
+=A\tau^n+(\beta/3)\tau^{-n}-A(-1)^n\tau^{-n}
+=H_\beta\cosh(L(n-x_\beta))-A(-1)^n\tau^{-n}.
+\tag{168.3}
+$$
+For $n=m_\beta,m_\beta+1$, the last term is uniformly $O(\beta^{-1/2})$,
+so each of these two summands has relative error $O(\beta^{-1/2})$.
+For every $n\ge2$ its modulus is at most $A\theta^2$.
+A nearest integer to $x_\beta$ has distance at most $1/2$;
+every excluded integer has distance at least 1. Set
+$c_0=\cosh L-\cosh(L/2)>0$, $c_1=\cosh(2L)-\cosh L>0$.
+Convexity gives, for integers $j\ge0$, a gap at distance at least $1+j$
+of at least $c_0+jc_1$ over the nearest exponent. There are at most two
+excluded integers in each such distance band. Their total divided by the
+nearest included summand is at most
+$$
+2e^{2A\theta^2}\frac{e^{-c_0H_\beta}}{1-e^{-c_1H_\beta}}.
+\tag{168.4}
+$$
+This tends to zero uniformly. Thus the Pell sum equals the displayed
+two-term profile times $1+O(\beta^{-1/2})+O(e^{-c_0H_\beta})$.
+At integer $x_\beta$ the pair means $m_\beta,m_\beta+1$; the omitted
+$m_\beta-1$ is still exponentially negligible relative to $m_\beta$.
+At the half-integer switch both retained terms matter; the alternating
+correction in (168.3) changes them only by a uniform relative $o(1)$.
+Finally, the relative error in Lemma 167.2 is uniform over all large real
+$\beta$, by its fixed-$M$ estimate, as is the resolvent normalization
+above. Combining these relative estimates proves (168.2). $\square$
+
+## 169. The full lower bound, the selected obstruction, and source credit
+
+**Corollary 169.1 (Full-pressure lower bound and exact selected exponents).** The actual full nine-letter pressure satisfies
+$$
+P(\beta)-\log\Lambda\ge(D_*-o(1))e^{-C_u\sqrt\beta},\qquad
+C_*\approx0.508867,\quad C_u\approx0.559084,\quad D_*\approx0.274009.
+\tag{169.1}
+$$
+For the selected system the constants are exact:
+$$
+\liminf_{\beta\to\infty}\frac{-\log(P_\uparrow(\beta)-\log\Lambda)}{\sqrt\beta}=C_*,
+\quad
+\limsup_{\beta\to\infty}\frac{-\log(P_\uparrow(\beta)-\log\Lambda)}{\sqrt\beta}=C_u.
+\tag{169.2}
+$$
+**Proof.** A nearest integer in (168.2) has distance at most $1/2$, which gives (169.1) by (166.2). The logarithm of the two-term sum differs from its largest term's
+logarithm by at most $\log2$. The subsequences
+$\beta_m=(3a/(2\sqrt2))\tau^{2m}$ and
+$\beta'_m=(3a/(2\sqrt2))\tau^{2m+1}$ have $x_\beta=m,m+1/2$,
+respectively, attaining both extrema. This proves (169.2). $\square$
+The exact pressure of the entire tight/upper-crossing selection is thus
+$\log\Lambda+e^{-\Theta(\sqrt\beta)}$. Optimizing only this selection
+cannot yield a polynomial excess or a lower bound $ce^{-C\beta^\gamma}$
+with $\gamma<1/2$. This is a limitation of this complete selected language.
+For the full language the inherited upper bound, with $K$ from §156, is
+$$
+P(\beta)-\log\Lambda\le
+\inf_{N\ge1}\frac1N\log\!\left[K+(9/\Lambda)^N e^{-\beta/(270N)}\right]
+=O(\beta^{-1/2}),
+\tag{169.3}
+$$
+using §161.4. Neither (169.2) nor a matching stretched-exponential upper
+bound is proved for $P$. Omitted lower crossings can change the other
+coordinate and activate third-state dynamics (§164); no arbitrary-word
+additivity of optimized loss is assumed. The full modulus gap remains.
+
+**Original problem and attribution.** Tom Meyerovitch and Aidan Young,
+*Rationality and computability of the covering radius for sofic shifts*,
+[arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1), §4,
+[equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6), defines the
+offline limiting value. Its open [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+asks for a finite-time algorithm outputting an exact value for arbitrary
+primitive graph pairs with payoffs in $\mathbb Q(\sqrt2)$, and whether that
+value belongs to the same field. The pinned abstract records only v1,
+submitted 22 March 2026; this appendix makes no general resolution claim.
+All payoff entries here remain in $\mathbb Q(\sqrt2)$; the real spectral
+constants, logarithms and exponentials do not alter that payoff field.
+
+The literal model, guard/assignment reductions, pressure existence,
+intercept, norm-six Perron function and earlier bounds are inherited from
+§§152–164. Credit for the all-upper-crossing renewal, all-parity Pell sum
+and normalized profile belongs to the SSHX flight supplying `q61/proof.txt`
+(SHA-256 `eab53a976749495ebf4b9c048ae3f3769ac61c2764362179bc06fe5ed269567d`).
+The present independent verification supplies the explicit four-index check
+and the uniform relative tail estimate (168.4). Classical best approximation
+is proved directly in Lemma 167.1; no unproved Pell classification is used.
+
+The pinned source inventory is `q61/sources.json`
+(SHA-256 `a3c561d24ee3de65b1338582344fdfbbc45fd25f4f89bbcc42c8ff1e4d90b0f4`).
+All eight repository-file hashes were independently verified at the stated
+Theory pin, main `ed8db186920094d80f326bff59b0096234650e7d` and its manifest's
+Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Main's
+`Q61AssignmentGuards.endpointScores_spec`, `matrixMinimum_eq_inf`, and
+`assignment_certificate` supply the complete-Bob physical interpretation.
+The pinned original HTML has SHA-256
+`584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543`.
+
+The flight's exact replay `q61/replay.py` (SHA-256
+`522842beecb7e5e7a78cb248607a45fd1152fc1c6ad8fe932a62c418f23bc29c`)
+was independently rerun in rational pairs $u+v\sqrt2$, reproducing
+`q61/replay-result.json` (SHA-256
+`e1e44817ea1713de32071ab6194f6b67016f7097a19544352291cc52d92b99e1`).
+It checks 2,916 full-predecessor guards, 612 clipping cases, 1,710 selected
+prefixes including 298 mixed-axis lossy prefixes, both increments and both
+Pell parities through index 12, exact retained-scalar closed repetitions,
+and 13,859 best-approximation denominators. The four-index table was also
+checked exactly for $2\le n\le16$. These are finite replay checks;
+the infinite-series and uniform asymptotic claims follow from the proofs
+above. Numerical renewal diagnostics are auxiliary. No build or new
+Lean/kernel verification is claimed.
+
+## 追加锚（本行以下为增补区）

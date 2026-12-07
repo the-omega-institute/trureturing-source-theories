@@ -1,0 +1,45 @@
+**Original problem and attribution.** Tom Meyerovitch and Aidan Young,
+*Rationality and computability of the covering radius for sofic shifts*,
+[arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1), §4,
+[equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6), defines the
+offline limiting value. Its open [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+asks for a finite-time algorithm outputting an exact value for arbitrary
+primitive graph pairs with payoffs in $\mathbb Q(\sqrt2)$, and whether that
+value belongs to the same field. The pinned abstract records only v1,
+submitted 22 March 2026; this appendix makes no general resolution claim.
+All payoff entries here remain in $\mathbb Q(\sqrt2)$; the real spectral
+constants, logarithms and exponentials do not alter that payoff field.
+
+The literal model, guard/assignment reductions, pressure existence,
+intercept, norm-six Perron function and earlier bounds are inherited from
+§§152–164. Credit for the all-upper-crossing renewal, all-parity Pell sum
+and normalized profile belongs to the SSHX flight supplying `q61/proof.txt`
+(SHA-256 `eab53a976749495ebf4b9c048ae3f3769ac61c2764362179bc06fe5ed269567d`).
+The present independent verification supplies the explicit four-index check
+and the uniform relative tail estimate (168.4). Classical best approximation
+is proved directly in Lemma 167.1; no unproved Pell classification is used.
+
+The pinned source inventory is `q61/sources.json`
+(SHA-256 `a3c561d24ee3de65b1338582344fdfbbc45fd25f4f89bbcc42c8ff1e4d90b0f4`).
+All eight repository-file hashes were independently verified at the stated
+Theory pin, main `ed8db186920094d80f326bff59b0096234650e7d` and its manifest's
+Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Main's
+`Q61AssignmentGuards.endpointScores_spec`, `matrixMinimum_eq_inf`, and
+`assignment_certificate` supply the complete-Bob physical interpretation.
+The pinned original HTML has SHA-256
+`584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543`.
+
+The flight's exact replay `q61/replay.py` (SHA-256
+`522842beecb7e5e7a78cb248607a45fd1152fc1c6ad8fe932a62c418f23bc29c`)
+was independently rerun in rational pairs $u+v\sqrt2$, reproducing
+`q61/replay-result.json` (SHA-256
+`e1e44817ea1713de32071ab6194f6b67016f7097a19544352291cc52d92b99e1`).
+It checks 2,916 full-predecessor guards, 612 clipping cases, 1,710 selected
+prefixes including 298 mixed-axis lossy prefixes, both increments and both
+Pell parities through index 12, exact retained-scalar closed repetitions,
+and 13,859 best-approximation denominators. The four-index table was also
+checked exactly for $2\le n\le16$. These are finite replay checks;
+the infinite-series and uniform asymptotic claims follow from the proofs
+above. Numerical renewal diagnostics are auxiliary. No build or new
+Lean/kernel verification is claimed.
+

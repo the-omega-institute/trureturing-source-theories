@@ -1,0 +1,70 @@
+## 166. An exact scalar equation on bounded functions
+
+Define, for finite $\beta\ge0$,
+$$
+h_\beta(v)=\sum_{\substack{\delta\in\{\theta,1-\theta\}\\\phi(v)+\delta>1}}
+ e^{-\beta(\phi(v)+\delta-1)/3},\qquad
+h_b=h_\beta(b)=e^{-\beta\theta/3}+e^{-\beta(1-\theta)/3}.
+\tag{166.1}
+$$
+In particular $h_\beta(o)=0$. For $t>\lambda$ put
+$$
+z(t)=\frac{t-\sqrt{t^2-4}}2,\qquad
+S_\beta(z)=\sum_{k\ne0}h_\beta(k)z^{|k|}.
+$$
+**Theorem 166.1.** There is exactly one $t_\beta>\lambda$ satisfying
+$$
+\boxed{\ (t-4z(t))\left(1-\frac{h_b}{2t}\right)
+ =S_\beta(z(t))+\frac{h_b}2\ },\qquad
+P(\beta)\ge P_\uparrow(\beta)=\log(1+2t_\beta).
+\tag{166.2}
+$$
+In particular the selected pressure exists from the specified physical start.
+
+**Proof.** On $\ell^\infty(D)$ the one-coordinate weighted row adjacency is
+$A_\beta=D+h_\beta e_b^*$, where $(h_\beta e_b^*u)(v)=h_\beta(v)u(b)$.
+This aggregates distinct crossing letters, rather than identifying them.
+The function $h_\beta$ is bounded but is not square summable: density of
+$\{k\theta\}$ supplies infinitely many terms bounded below for fixed $\beta$.
+An $\ell^2$ perturbation theorem for this operator would therefore be invalid.
+The identity $D\mathbf1=2\mathbf1+d$, $0\le d\le f$, from §156 yields
+$$
+\|D^m\|_\infty\le2^m+\frac{\|f\|_\infty}{\lambda-2}\lambda^m.
+$$
+Hence $R(t)=\sum_{m\ge0}D^m/t^{m+1}$ converges in bounded operator norm.
+It is positive. Solving $(t-D)g=e_b$, set $s=g(o)+g(b)$.
+The bounded half-line solutions are $g(k)=z^{|k|}s$; the growing solutions
+are excluded because $0<z<1$. The root equations give
+$(t-4z)s=1$ and $t(g(b)-g(o))=1$. Symmetry of each $D^m$ gives
+$$
+R(t)_{b,k}=\frac{z^{|k|}}{t-4z}\ (k\ne0),\qquad
+R(t)_{b,b}=\frac1{2(t-4z)}+\frac1{2t}.
+\tag{166.3}
+$$
+The positive Neumann series justifies absolute row summation against bounded
+$h_\beta$; no square-summability assumption on $h_\beta$ is involved. Thus
+$$
+(R(t)h_\beta)(b)=\frac{S_\beta(z)+h_b/2}{t-4z}+\frac{h_b}{2t}.
+\tag{166.4}
+$$
+This positive power series in $1/t$ is strictly decreasing from infinity
+to zero on $(\lambda,\infty)$: at the left endpoint $z\to r$,
+$t-4z\to0$ and $S_\beta(r)>0$. Its unique value 1 is (166.2).
+For that $t$, $u=R(t)h_\beta$ is bounded, positive, $u(b)=1$, and
+$A_\beta u=tu$. It also has a uniform positive lower bound over $D$.
+Indeed, whenever $x>\theta$, the crossing with increment $1-\theta$
+has weight at least $e^{-\beta(1-\theta)/3}$. For $0<x\le\theta$,
+one tight $\theta$ step reaches such a phase; from $o$ two suffice,
+and $b$ already has a crossing. The Neumann series therefore gives
+$$
+\inf_vu(v)\ge t^{-3}e^{-\beta(1-\theta)/3}>0.
+$$
+On bounded functions on $D^2$ the selected adjacency is exactly
+$B_\beta=I+A_\beta\otimes I+I\otimes A_\beta$.
+The bounded function $v(j,k)=u(j)u(k)$ is bounded below by a positive
+constant and obeys $B_\beta v=(1+2t)v$. Comparing $\mathbf1$ with
+constant multiples of $v$ bounds every row sum of $B_\beta^N$ above and
+below by positive constants times $(1+2t)^N$. Equation (165.2) proves
+the physical pressure formula. Inclusion of languages proves the inequality.
+$\square$
+
