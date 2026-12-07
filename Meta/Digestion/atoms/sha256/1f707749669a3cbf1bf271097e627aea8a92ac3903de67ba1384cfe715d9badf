@@ -1,0 +1,14 @@
+## 422. Spectrum-varying compression across the physical interface
+
+Use the signed three-CAR experiment of §411, with $A$ on
+$(0,5,3)$, $B$ on $(2,7)$ and singleton coordinates $1,4,6$.
+Write $R$ for relative entropy from the product thermal density,
+$E=\sum_j E_j$ for the signed energy and $\Delta=E-\alpha R$.
+Let $V=Z\otimes I\otimes Z$ and let
+$\widehat\rho=(\rho+V\rho V)/2$. This replaces $A$ by its
+pinching $\widehat A$ on the plane $(0,5)$ and singleton $3$.
+It fixes $B$ and the other singleton masses. Put
+$C(A)=\operatorname{Tr}(A\log A)-\operatorname{Tr}(\widehat A\log\widehat A)$.
+Let $c_*$ be the exact fixed-XOR coefficient of III §§143–145
+and $g=c_*-\alpha>0$.
+

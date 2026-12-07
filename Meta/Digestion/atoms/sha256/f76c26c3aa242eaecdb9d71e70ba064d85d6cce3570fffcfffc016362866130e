@@ -1,0 +1,40 @@
+**Theorem 422.1 (Entropy cost of the physical reflection).**
+For every real $p>1$ and every finite nonnegative thermal tuple,
+including singular blocks,
+
+$$
+E(\rho)\ge E(\widehat\rho),\qquad
+R(\rho)=R(\widehat\rho)+C(A),\qquad
+\Delta(\rho)\ge g R(\widehat\rho)-\alpha C(A).
+$$
+
+For fixed $B$ eigenvalues and its two diagonal endpoints $Q_\pm$,
+the actual phase matrix $H$ satisfies
+
+$$
+H\ge g\operatorname{diag}(R(\widehat Q_+),R(\widehat Q_-))
+      -\alpha C(A)I.
+\tag{422.1}
+$$
+
+**Proof.** Each mixed energy term is a negative coefficient
+times the jointly concave Lieb trace
+$\operatorname{Tr}(X^a JY^{1-a}J^\ast)$ with $X=Y=\rho$
+and $0<a<1$. Affine terms preserve convexity of $E_j$.
+The reflection conjugates $J_1,J_2,J_3$ to $-J_1,J_2,-J_3$,
+so the jump signs cancel while the actual affine and mixed
+terms remain invariant. Convexity gives $E_j(\widehat\rho)\le
+E_j(\rho)$ term by term. The reflection commutes with the
+thermal density, so the thermal logarithmic field is preserved.
+The entropy cost is $C(A)\ge0$ by entropy concavity. These
+identities extend to singular blocks by continuity.
+
+The only remaining coherences of $\widehat\rho$ are $0$ with
+$5$ and $2$ with $7$, both of XOR $101$. The fixed-XOR
+inequality gives $E(\widehat\rho)\ge c_* R(\widehat\rho)$
+and hence the lower bound. The entropy cost is constant as
+$B$ ranges over its unitary orbit. Its Gibbs field and its
+pinched Gibbs field have the same endpoint affine weights.
+Apply the signed phase Rayleigh quotient of §411 to all
+mixing strengths and phases to obtain (422.1). $\square$
+
