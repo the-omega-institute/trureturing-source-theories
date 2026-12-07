@@ -1,0 +1,23 @@
+**Theorem 813.1 (Trace localization at exponential amplification).** Suppose $0<\Delta\to0$, $d\to\infty$ and $\delta\to0$. For any thresholds $0<R<e^{d/2}$ along the sequence,
+$$
+\begin{aligned}
+\|D_J\|_2&\le(1+o(1))\sqrt\Delta,\
+\|H_R\|_2&\le(\sqrt3+o(1))\sqrt\Delta,\
+\bigl\|A-S^*S-(XD_J+D_J^*X-XH_R-H_R^*X)\bigr\|_1
+&=o(\sqrt\Delta).
+\end{aligned}
+$$
+The bounds are uniform in $R$ on the indicated interval, with arbitrary $V/\Delta$. In particular, if $\liminf e^2/\Delta\ge c>4$, then
+$$
+\liminf\frac{\|XH_R+H_R^*X\|_1}{2\sqrt\Delta}\ge \frac{\sqrt c}{2}-1 .
+$$
+
+*Proof.* The grouped discrepancy array has squared norm at most $(1+o(1))\Delta$ by Proposition 812.2. Its entries sum to the actual $D=X-S$ and $\|D\|_2^2\le(3+o(1))\Delta$. The first bound follows since at most one group is selected. The discarded source array has squared norm $O(\Delta/d)$ by Theorem 812.1. The high reference array is its masked source array minus its masked discrepancy array, which yields the second bound after summing within each joint entry.
+
+It remains to control the unselected reference terms with $\mu_b e^{g_C}\le R\lambda_a$. They vanish when either joint eigenvalue is zero. In the positive case, unselectedness gives $|\beta_{ab}-g_C|\ge d/2$. The threshold $R<e^{d/2}$ forces $\beta_{ab}-g_C\ge d/2$, so the ratio $e^{(g_C-\beta_{ab})/2}$ is at most $e^{-d/4}$. For singletons the reference term is this ratio times the source term. In the central doublet one has exactly
+$$
+B_C=e^{(g_0-\beta_{ab})/2}\sqrt{\lambda_a}
+  \bigl[z_0+z_1+(e^{\delta/2}-1)z_1\bigr].
+$$
+The last summand inside the brackets is controlled by $e^{|\delta|/2}/(2L)$ times $|\delta L z_1|$. The extra squared term in Theorem 812.1 controls this slope on unselected central clusters. Hence the low reference array has norm at most $O(e^{-d/4}(1+L^{-1})\sqrt{\Delta/d})=o(\sqrt\Delta)$, using $L=1024/d$. After summing within each entry the bounds give $\|D-D_J+H_R\|_2=o(\sqrt\Delta)$. The right Gram expansion from §808 and $\|D\|_2^2=O(\Delta)$ give the trace decomposition. The selected linear term has trace norm at most $(2+o(1))\sqrt\Delta$ by Schatten Hölder. $\square$
+

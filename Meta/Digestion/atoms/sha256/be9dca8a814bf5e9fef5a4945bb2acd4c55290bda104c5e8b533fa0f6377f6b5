@@ -1,0 +1,15 @@
+## 811. Cluster perturbation in the physical lower boundary
+
+Use the supported finite partial-trace setting of §805. For each positive retained cell $(k,j)$ put
+$$
+f_{kj}=\log(p_k/q_j),\qquad
+w_{kj}=p_k\operatorname{Tr}_{\rm ret}(P_kQ_j),\qquad
+M_{kj}=P_kQ_j .
+$$
+Partition the cells into clusters $C$, choose distinct representatives $g_C$, and put $z_C(a,b)=\langle u_a,(\sum_{(k,j)\in C}M_{kj})v_b\rangle$. For $\mu_b>0$ choose the nearest representative to $\beta_{ab}$ with a deterministic tie rule. Choose the empty set when $\mu_b=0$. In all source sums take $\lambda_a>0$. Let $d$ be the minimum spacing of the representatives, $L=16/d$, and define
+$$
+V=\sum_{k,j}w_{kj}(f_{kj}-g_{C(k,j)})^2,
+\qquad K=\frac{16(\cosh(8\pi L)-1)}{\pi L},
+\qquad \mathcal B=\left(\sqrt\Delta+\sqrt{3LV/(2\pi)}\right)^2.
+$$
+

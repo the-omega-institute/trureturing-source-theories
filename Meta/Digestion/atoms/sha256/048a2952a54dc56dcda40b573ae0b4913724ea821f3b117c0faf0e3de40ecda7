@@ -1,0 +1,9 @@
+## 813. Ordinary Petz trace residual through the merging doublet
+
+Use the three clusters of §812. In the joint spectral bases put
+$$
+A_C(a,b)=\sqrt{\lambda_a}\sum_{i\in C}z_i,qquad
+B_C(a,b)=\sqrt{\mu_b}\sum_{i\in C}e^{f_i/2}z_i .
+$$
+Thus $B_C$ uses the original cell multipliers. Let $D_J$ be the matrix formed from $A_C-B_C$ at each selected cluster. Choose no cluster when either joint eigenvalue is zero. Put $H_R(a,b)$ equal to the sum of $B_C(a,b)$ over unselected clusters satisfying $\mu_b e^{g_C}>R\lambda_a$. Write $X=\sqrt A$ and $S=P^{1/2}Q^{-1/2}\sqrt B$.
+

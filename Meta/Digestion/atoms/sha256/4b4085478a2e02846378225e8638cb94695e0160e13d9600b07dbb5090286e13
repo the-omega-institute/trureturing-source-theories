@@ -1,0 +1,9 @@
+**Proposition 812.2 (Logistic control of the summed discrepancy and its slope).** Write $D_0,D_1,D_-,D_+$ for the original four physical discrepancy amplitudes from §807. Along any sequence with $d\to\infty$ and $\delta\to0$,
+$$
+(1-o(1))\bigl(\|D_0+D_1\|_2^2+\|D_-\|_2^2+\|D_+\|_2^2\bigr)
++\tfrac1{24}\|\delta D_1\|_2^2\le\Delta .
+$$
+The bounds hold for arbitrary $V/\Delta$.
+
+*Proof.* Demodulate the original logistic comparison by $g_0$. Use the central functions $1,(e^{it\delta}-1)/\delta$ and the two single exponentials. The coefficients are $D_0+D_1,\delta D_1,D_-,D_+$. At $\delta=0$ take the central derivative to be $it$ with coefficient zero. The central Gram converges to $\operatorname{diag}(1,1/12)$ by dominated convergence, using the second moment and the even logistic weight. Pairings of the single exponentials with $1$ and with each other tend to zero by the decay of $k$. For pairings with the central divided difference, use the difference quotient of $k$ and the decay of $k'$ at infinity. This also covers arbitrary separation rates and signed $\delta$. The four-coordinate scalar Gram converges in operator norm, and the same bound applies with Hilbert–Schmidt coefficients by summing over their coordinates. The error depends only on the frequency parameters. The squared logistic norm is at most the true loss by §807. $\square$
+
