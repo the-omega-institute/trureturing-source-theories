@@ -1564,3 +1564,50 @@ For $N$ copies the likelihood ratio is increasing in the count of positive outco
 The tangent comparison and testing transfer are derived from the physical constructions in §§837–839 and the logarithmic-mean estimates in §845.
 
 ## 追加锚（本行以下为增补区）
+
+## 849. Exact Fisher information and sequential power of the attaining tangent
+
+For the doubled physical tangent of Theorem 839.1, write $\rho_* = P\otimes I_2/2$ for the common base, $\mathcal T$ for the first derivative of $A-\mathcal R_B(P)$, and $W=R\otimes J$ for the attaining Hermitian unitary. Here $R$ is the retained reflection and $J$ is the sign on the two environment flags. Put $\mathcal J_\rho(H)=(\rho H+H\rho)/2$.
+
+**Proposition 849.1 (SLD of the Petz residual tangent).** The symmetric logarithmic derivative of $\mathcal T$ at $\rho_*$ is $(1+2\gamma)W$. Its Fisher information is $g=(1+2\gamma)^2$. The projection measurement of $W$ attains $g$. For each fixed $N$, its product measurement attains the joint symmetric logarithmic derivative information $Ng$ of the derivative difference of the two $N$-copy paths.
+
+*Proof.* Work first with the scalar environment before adding the two flags. Let $\pi=\langle v,Pv\rangle$, $r=Pv/\sqrt\pi$ and $G=|r\rangle\langle r|$. The gradient in the test of the quadratic cost in Theorem 837.2 is the residual at the associated Riesz tangent. Indeed, differentiating the squared dual norm of the functional $\operatorname{Tr}(W\mathcal T)/2$ in a direction $H$ gives $\operatorname{Tr}(H\mathcal T)$ at that Riesz tangent. The source and contrast cost on real symmetric retained tests $U$ is $\operatorname{Tr}(PU^2)/2$ by §839. The real and imaginary parts of the off-diagonal entry make separate quadratic contributions, so at $R$ its gradient on Hermitian tests is $(PR+RP)/2$. The coherence cost is $\langle r,U Q_0 U r\rangle$ with gradient $Q_0RG+GRQ_0$ at $R$. The equalities $Rr=\|r\|u$ and $Q_0u=u$ identify this gradient with $RG+GR$.
+
+In the real basis $(u,v)$ put $c=\langle u,Pv\rangle$ and $z=\sqrt{c^2+\pi^2}$. The reflection and its traces are
+$$
+R=z^{-1}\begin{pmatrix}c&\pi\\\pi&-c\end{pmatrix},
+\qquad \operatorname{Tr}(PR)=c/z=\operatorname{Tr}(GR)/\gamma .
+$$
+For two traceless Hermitian $2\times2$ matrices, their anticommutator is their trace pairing times the identity. Applying this to $R$ and $G-\gamma P$ gives $RG+GR=\gamma(RP+PR)$. The scalar residual is therefore $(1+2\gamma)\mathcal J_P(R)$. Multiplication by the signed flag $J/2$ gives $\mathcal T=(1+2\gamma)\mathcal J_{\rho_*}(W)$. Since $W^2=I$, the stated information follows. For its projection measurement the derivative of a probability is the corresponding logarithmic derivative eigenvalue times its baseline probability. This gives the same Fisher information. On $N$ copies the logarithmic derivative of the difference is $(1+2\gamma)\sum_{j=1}^N W^{(j)}$ by differentiation at the common base. The mean of each summand is zero at that base and the copies are independent, giving $Ng$. The product projection resolves this logarithmic derivative. $\square$
+
+**Theorem 849.2 (Optimal local power with classical feedback).** In Proposition 848.1 the limiting optimal power over all sequential single-copy POVMs with classical feedback is $\Phi(\Phi^{-1}(\alpha)+\sqrt{s(2+4\gamma)})$. The limiting optimal equal-prior success is $\Phi(\sqrt{s(2+4\gamma)}/2)$.
+
+*Proof.* Denote the null and alternative states by $\rho_0(t),\rho_1(t)$ along the tangent. Let $L_t$ solve $\mathcal J_{\rho_0(t)}(L_t)=(\rho_1(t)-\rho_0(t))/t$, and put $g_t=\operatorname{Tr}(\rho_0(t)L_t^2)\to g$. The base is faithful. For any chosen single-copy POVM, the likelihood ratio of its outcome is $1+X$ with null mean $\mathbb E_0X=0$, $|X|\le Ct$, and null variance $v\le t^2g_t$. The uniform bound on $X$ follows from $-Ct\rho_0(t)\le\rho_1(t)-\rho_0(t)\le Ct\rho_0(t)$. For an effect $M$, Hilbert–Schmidt Cauchy–Schwarz bounds $|\operatorname{Re}\operatorname{Tr}(\rho_0(t)M L_t)|^2$ by $\operatorname{Tr}(\rho_0(t)M)\operatorname{Tr}(\rho_0(t)L_t M L_t)$. Sum over the effects, or first apply this to every finite partition and then approximate the outcome likelihood in $L^2$.
+
+Conditionally on the previous history, augment the classical data from each POVM by one independent coin, fair under the null and having probabilities $(1\pm\sqrt{t^2g_t-v})/2$ under the alternative. Here $v$ is the null variance for the measurement chosen at that history. The original protocol can be recovered by forgetting the auxiliary coins. Independence conditional on the hypothesis and history makes the augmented likelihood ratio $(1+X)(1+Y)$, where the null variance of the coin ratio minus one is $\mathbb E_0Y^2=t^2g_t-v$. Thus this product minus one has null mean zero, conditional variance $t^2g_t+O(t^4)$, and size $O(t)$, uniformly in history and in the protocol. Taylor expansion gives conditional mean $-t^2g_t/2+O(t^3)$ and variance $t^2g_t+O(t^3)$ for the augmented log likelihood increment under the null.
+
+Write $\mathcal E=(1+2\gamma)/2$ for the energy of the flagged Riesz tangent. As $N\Delta\to s$ we have $Nt^2\to s/\mathcal E$. The centered increments satisfy the martingale central limit theorem because their sizes tend uniformly to zero and the sum of conditional variances tends to $I=s g/\mathcal E$. Hence the augmented log likelihood converges under the null to $\mathcal N(-I/2,I)$. The second moments of the total likelihood ratios are bounded by $(1+O(t^2))^N$ by conditional expectation. This allows likelihood tilting in the limit and gives $\mathcal N(I/2,I)$ under the alternative. The Neyman–Pearson power and the equal-prior success converge to the two Gaussian expressions since both limiting log likelihood laws are continuous. The argument applies to any sequence of sequential protocols, so these quantities bound their limiting optima. Proposition 848.1 gives the matching lower bounds. $\square$
+
+## 850. A collective Stein separation for the same Petz pair
+
+Use $A$ as the null and $\mathcal R_B(P)$ as the alternative. An accepted null has probability at least $1-\alpha$ under $A$ for fixed $\alpha\in(0,1)$. Let $\beta$ be its probability under the alternative. The sequential class of §849 has classical feedback and uses single-copy measurements. The collective class permits any joint POVM.
+
+**Theorem 850.1 (Stein coefficients when $N\Delta\to\infty$).** Along the Riesz tangent of Theorem 839.1 at fixed faithful retained data, the optimal $-\log\beta/(N\Delta)$ tends to $1+2\gamma$ in the sequential class and to
+$$
+(1+2\gamma)\left[1+\left(\frac{\log(b/a)}{2(b-a)}-1\right)|R_{01}|^2\right]
+$$
+in the collective class, where $R_{01}$ is the reflection entry in a source eigenbasis with $a<b$. These limits hold jointly as $t,q\downarrow0$ and $N\Delta\to\infty$. The separation is strict exactly when $[P,R]\ne0$.
+
+*Proof.* For a sequential protocol the one-step log likelihood $\log(dA/d\mathcal R_B(P))$ is $O(t)$ uniformly. Under the null its conditional mean is at most $t^2(g+o(1))/2$ and its conditional variance is $O(t^2)$. Indeed, expanding the logarithm of the likelihood ratio in the reverse orientation under the null gives half its conditional chi-square divergence to leading order. The finite-$t$ information bound in Theorem 849.2 applies with the two states exchanged and has the same limit $g$. The martingale variance for the sum of centered increments is $O(Nt^2)$. Consequently, for every $\epsilon>0$, the total log likelihood is at most $Nt^2(g/2+\epsilon)$ with probability tending to one under the null, uniformly over the protocols. Intersecting with the acceptance event and changing measure gives $\beta\ge(1-\alpha-o(1))\exp(-Nt^2(g/2+\epsilon))$. The product projection gives one-step mean $t^2(g+o(1))/2$ and the same variance bound. Thresholding its log likelihood at $Nt^2(g/2-\epsilon)$ yields null acceptance tending to one and alternative acceptance at most $\exp(-Nt^2(g/2-\epsilon))$. Taking $\epsilon\downarrow0$ and using $\Delta/t^2\to\mathcal E$ gives the sequential coefficient.
+
+Let $D_r$ be the Petz Rényi divergence and denote the alternative by $B_{\rm ret}=\mathcal R_B(P)$. For fixed order $r$ near one write $D_r(A\Vert B_{\rm ret})=t^2 d_r+o(t^2)$. At equal faithful states the first derivative along trace-zero perturbations of the first state vanishes. Taylor expansion in $A-B_{\rm ret}$ at fixed $B_{\rm ret}$ therefore gives this expansion using $B_{\rm ret}\to\rho_*$. The Hessian is continuous in $r$ through one because the matrix powers are locally analytic and the logarithmic numerator vanishes identically at $r=1$ on trace-one matrices. At one, $d_1=g_{\rm BKM,\rho_*}(\mathcal T,\mathcal T)/2$ by the second derivative of Umegaki entropy.
+
+For the collective lower bound on the optimal exponent, the positive spectral projection of $A^{\otimes N}-e^\ell B_{\rm ret}^{\otimes N}$ gives $\beta\le e^{-\ell}$. For $0<r<1$, its type-I error is at most $\exp((1-r)(\ell-ND_r(A\Vert B_{\rm ret})))$ by the trace inequality of Audenaert et al. With $\ell=Nt^2(d_1-\epsilon)$ and $r<1$ sufficiently close to one, the type-I bound tends to zero. Conversely for $1<r\le2$ Petz Rényi data processing applied to the binary decision gives
+$$
+-\log\beta\le ND_r(A\Vert B_{\rm ret})-\frac{r}{r-1}\log(1-\alpha).
+$$
+After division by $Nt^2$, take $r\downarrow1$ in this upper bound. The collective coefficient is $d_1/\mathcal E$. [Audenaert et al., *The Quantum Chernoff Bound*, arXiv:quant-ph/0610027](https://arxiv.org/abs/quant-ph/0610027)
+
+The signed flags preserve both local metrics from the scalar environment. By Proposition 849.1 the scalar derivative is $(1+2\gamma)\mathcal J_P(R)$. In the $P$ eigenbasis its diagonal BKM contributions sum to $(1+2\gamma)^2|R_{00}|^2$. Its two off-diagonal entries contribute $(1+2\gamma)^2 |R_{01}|^2\log(b/a)/(2(b-a))$ from the logarithmic divided difference. Together with $|R_{00}|^2+|R_{01}|^2=1$, this gives the claimed collective coefficient. Since $\log(b/a)>2(b-a)$ for $a<b$ and $a+b=1$, the two coefficients coincide exactly when $R_{01}=0$. $\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,4 @@
+## 850. A collective Stein separation for the same Petz pair
+
+Use $A$ as the null and $\mathcal R_B(P)$ as the alternative. An accepted null has probability at least $1-\alpha$ under $A$ for fixed $\alpha\in(0,1)$. Let $\beta$ be its probability under the alternative. The sequential class of §849 has classical feedback and uses single-copy measurements. The collective class permits any joint POVM.
+
