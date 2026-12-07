@@ -4274,3 +4274,366 @@ above. Numerical renewal diagnostics are auxiliary. No build or new
 Lean/kernel verification is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 170. Actual minimizing-parent shadowing in the full physical band
+
+Continue §§152–169 of *Meyerovitch–Young assignment threshold and coupled rotation, continued II*, at Theory
+`87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db`. The interpretation is pinned to main
+`b998d096698276e072f2952749bac47d03849c46` and its Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+Retain all nine literal letters, all three Bob predecessors, both literal endpoints, and the actual recurrence
+$A(0)=0$, $A(k+1)_j=\min_i(A(k)_i+M_{e_k}(i,j))$, $W(w)=\min_jA(|w|)_j$.
+Put $\theta=\sqrt2-1$, $\tau=1+\sqrt2$, $r=3^{-1/2}$, $a=(\log3)/2$,
+$\lambda=4/\sqrt3$, $\Lambda=1+2\lambda$. No initial profile is optimized in this pressure.
+
+Write $M_e=m_e+\mathbf1d_e^T$, with the zero-diagonal base matrices of §165 and $\sum_jd_{e,j}=0$.
+For an arbitrary initial row define the actual column corrections and total mean loss by
+
+$$
+c_{j,k}=A(k)_j-\min_i(A(k)_i+m_{e_k}(i,j))\ge0,\qquad
+A(k+1)_j=A(k)_j+d_{e_k,j}-c_{j,k},\qquad D(w;A(0))=\frac13\sum_{k,j}c_{j,k}.
+\tag{170.1}
+$$
+
+A defect means a step with $\sum_jc_{j,k}>0$; exact ties have zero loss.
+
+**Lemma 170.1 (Full-word four-loss gap).** For every $M\ge1$, every initial row, and every word of length at most $M$,
+if there are at least four defects then $D(w;A(0))\ge1/[108(M+1)]$.
+
+Proof. Choose an actual minimizing parent $p(k,j)$ for every column at every time, retaining arbitrary tie choices.
+Put $D_j(k)=\sum_{l<k}d_{e_l,j}$ and $C_j(k)=\sum_{l<k}c_{j,l}$. Seek a reference initial row $X$ satisfying
+
+$$
+X_j-X_i\le m_{e_k}(i,j)+D_i(k)-D_j(k)\quad\text{for every }k,i,j,
+\tag{170.2}
+$$
+
+with equality when $i=p(k,j)$, imposed by also including the reversed inequality.
+Each right side is $u+v\theta$ with integers $|u|,|v|\le M+1$: a difference of two shift columns is
+$0$ or $\pm\delta$, and every base entry is among $0,1,-\theta,-(1-\theta),\theta,1-\theta$.
+At $X=A(0)$ the signed deviation from the right side in (170.2) is
+
+$$
+A(k)_j-A(k)_i-m_{e_k}(i,j)+C_j(k)-C_i(k)
+\le c_{j,k}+C_j(k)-C_i(k)\le3D(w;A(0)).
+$$
+
+For a chosen parent the first inequality is equality, and the absolute deviation is at most $3D$,
+so the reversed constraints have this same violation bound.
+A finite difference-constraint system on three variables is feasible unless it has a negative simple directed cycle:
+with no negative cycle, shortest distances from an added zero source give a solution.
+Such a simple cycle has at most three edges and weight $u+v\theta$, $|u|,|v|\le3(M+1)$.
+If nonzero, its integer norm in $\mathbb Z[\sqrt2]$ is nonzero; its conjugate has modulus less than $12(M+1)$.
+Thus a negative cycle has magnitude at least $1/[12(M+1)]$, whereas evaluating its inequalities at $A(0)$ bounds
+that magnitude by $9D$. If $D<1/[108(M+1)]$, (170.2) is therefore feasible.
+
+Take an exact solution $X$. The row $X+D(k)$ is a genuine tight reference trajectory: its diagonal candidates
+are minimal, and the chosen actual parents tie with them. For a nonempty word its initial phase is in the square by (152.2);
+it is only a shadow, not a replacement of the physical start. With $e_j(k)=A(k)_j-X_j-D_j(k)$, the actual minimizing
+parent equality and (170.1) give
+
+$$
+e_j(k+1)=e_{p(k,j)}(k),\qquad e_j(k+1)=e_j(k)-c_{j,k}\le e_j(k).
+\tag{170.3}
+$$
+
+All errors remain among the three initial error values. Rank those distinct values increasingly starting at zero,
+with ties sharing a rank. The initial sum of ranks is at most $0+1+2=3$; it never increases, and each defect lowers it.
+Hence there are at most three defects. The contrapositive proves the stated gap, including off-square states and ties. $\square$
+
+**Proposition 170.2 (Optimal defect count and finite-word gap order).** Three strict losses can occur in a four-letter continuation with arbitrarily small total loss from an actual reachable state. From the prescribed zero row there are full words of increasing length $M$ with four strict losses, two genuine exits from the square, and total mean loss $O(M^{-1})$.
+
+**Proof.** Use signed Pell indices $q_n$ from §167, and put $\epsilon_1=\theta^{n+1}$, $\epsilon_2=\theta^n$. The tight graph reaches $(\theta-\epsilon_1,\theta-\epsilon_2)$ by using the two indices $1-q_{n+1}$ and $1-q_n$. The four letters $X_{-\theta},Y_{-\theta},X_{1-\theta},X_\theta$ then have phases
+$$
+(0,\theta-\epsilon_2+\epsilon_1),\qquad
+(\epsilon_2-\epsilon_1,0),\qquad
+(1-\theta+\epsilon_2-\epsilon_1,0),\qquad (1,0).
+$$
+Their losses are $\epsilon_1/3,(\epsilon_2-\epsilon_1)/3,0$, and $(\epsilon_2-\epsilon_1)/3$, so the total tends to zero.
+
+For the second assertion first reach $(0,1)$ by two positive tight $Y$ moves. With $\epsilon=\theta^n$ and $y=1$, move in $X$ along a shortest tight path to the index $1-q_n$. Its phase is $\theta-\epsilon$. The next $X_{-\theta}$ gives $(0,1+\epsilon)$ with loss $\epsilon/3$. The literal letter $I$ gives $(0,1)$ with another loss $\epsilon/3$. These two updates follow by taking the minima in all three columns of the original matrices. Repeat the excursion twice. Its full word length is $M_n=2+2(|1-q_n|+2)$ and its exact mean loss is $4\epsilon/3$. Since $b_n\theta^n\to1/(2\sqrt2)$, the product of the length and loss tends to $4/(3\sqrt2)$. $\square$
+
+## 171. The tight gap and a full-band inverse on bounded functions
+
+Use the countable invariant state space
+$\Omega=\{(x,y)\in(\mathbb Z+\mathbb Z\theta)^2:\max(0,x,y)-\min(0,x,y)\le4\}$.
+Indeed, the row-spread comparison of §154 applies to the literal matrices (each row has spread less than $4$),
+shift differences lie in $\mathbb Z+\mathbb Z\theta$, and taking a minimum preserves the phase lattice.
+Every zero-loss step starts and ends in $[0,1]^2$ by (152.2).
+That square's phase lattice is exactly $D^2$, where $D$ has ordinary vertices $k\ne0$ of phase $\{k\theta\}$
+and distinct roots $o,b$ of phases $0,1$. Let $C$ be its symmetric adjacency, both roots joined to $-1,1$.
+Define $f(o)=f(b)=1$, $f(k)=2r^{|k|}$, and $F=f\otimes f/6$, extended by zero on $\Omega\setminus D^2$.
+Then $\sum f^2=6$, $\sum F^2=1$, and $F\in\ell^1\cap\ell^\infty$.
+The tight row operator is $B=I+C\otimes I+I\otimes C$ on $D^2$, zero elsewhere.
+Set $\langle F,g\rangle=\sum_{v\in\Omega}F(v)g(v)$ and $\Pi g=F\langle F,g\rangle$.
+
+**Lemma 171.1 (Bounded-function gap and four-defect inverse).** There are $R'<R_1<\Lambda$ such that
+$\|B^n-\Lambda^n\Pi\|_\infty\le K(R')^n$. If $E_\beta$ consists of all positive-loss literal transitions,
+weighted by $e^{-\beta\sum_jc_j/3}$, then, uniformly for complex $|z|\ge R_1$,
+
+$$
+R_Q(z)=\sum_{n\ge0}z^{-n-1}(B^n-\Lambda^n\Pi),\quad
+H_\beta(z)=R_Q(z)E_\beta,\quad
+\|H_\beta(z)^4\|_\infty=o(1),\quad U_\beta(z)=(I-H_\beta(z))^{-1}=O(1).
+\tag{171.1}
+$$
+
+Proof. On $\ell^2(D)$, $C$ is a finite-rank perturbation of line adjacency plus an isolated vertex,
+so its essential spectrum is $[-2,2]$. For a real eigenvalue $t$ outside that interval, the half-line solutions
+are decaying geometric sequences with ratio $\zeta$, $|\zeta|<1$, $t=\zeta+\zeta^{-1}$.
+The two root equations force equal root values, and the equations at $\pm1$ force each half-line amplitude
+to equal their sum. A nonzero eigenvector therefore requires $t=4\zeta$, giving exactly the simple eigenvalues
+$\pm\lambda$; their eigenvectors are $f$ and its bipartite sign change. There are no other spectral points outside
+$[-2,2]$. Tensor splitting now gives $\|B^n-\Lambda^n\Pi\|_2\le R^n$, $R=3+\lambda<\Lambda$.
+The zero block on the rest of $\Omega$ satisfies the same bound, including $n=0$.
+
+For a square vertex $v$, the support of its $B^n$ row is a graph ball of size $O((n+1)^2)$.
+On that ball, Cauchy–Schwarz bounds the absolute row sum of $B^n-\Lambda^n\Pi$ by $K(n+1)R^n$.
+Write $|v|$ for the sum of its absolute ordinary indices, roots having index zero.
+Outside the ball the row is $-\Lambda^nF(v)F(w)$. Since
+$\operatorname{dist}(v,w)\le |v|+|w|+4$, $F(v)\le Kr^{|v|}$, and the index shell of radius $k$ has $O(k+1)$ vertices,
+its absolute tail sum is at most $K(n+1)^3(\Lambda r)^n$, uniformly in $v$.
+For $|v|\ge n-4$ this follows from summability; otherwise sum over $|w|>n-4-|v|$.
+Off-square rows vanish for $n\ge1$, and $n=0$ is bounded directly.
+Choose $\max(R,\Lambda r)<R'<R_1<\Lambda$. Absorbing the polynomials proves the asserted norm gap and convergence of $R_Q$.
+
+Here $\|E_\beta\|_\infty\le9$, but this norm need not tend to zero.
+Write $S_\beta=S_\beta(r)$ and $h_b$ exactly as in (166.1)–(168.1).
+For a square source, an upper $X$ defect of size $\varepsilon$ has postphase $(1,y)$;
+a lower $X_{-u}$ defect, $\varepsilon=u-x>0$, has postphase $(0,y+\varepsilon)$ and loss $\varepsilon/3$,
+even if $y+\varepsilon>1$. The formulas follow by taking all three column minima; $Y$ swaps coordinates.
+Reflection $x\mapsto1-x$ exchanges lower and upper weights with the same positive increment, and preserves $f$,
+including interchange of the two roots. Therefore
+
+$$
+\|\langle F,E_\beta\,\cdot\,\rangle\|\le K(2S_\beta+h_b)=O(S_\beta),\qquad
+\|\Pi E_\beta\|_\infty=O(S_\beta)=o(1).
+\tag{171.2}
+$$
+
+No restriction on the target is needed in this estimate. The Pell profile (168.1)–(168.2) gives
+$h_b=o(S_\beta)$, $S_{2\beta}=o(S_\beta)$ and $e^{-c\beta}=o(S_\beta)$ for every $c>0$;
+for the middle assertion use $\sqrt2 C_\ast>C_u$, with the constants of §168.
+
+Truncate each of the four $R_Q$ series at $n=M$. The norm error in their product is
+$O((R'/R_1)^{M+1})$, uniformly in $\beta,z$, since the other factors are uniformly bounded.
+Expand each retained $B^n-\Lambda^n\Pi$. Any term containing $\Pi$ has a following $E_\beta$ and tends to zero by (171.2).
+Every remaining term is a positive sum over paths with four defects and length at most $4(M+1)$.
+Lemma 170.1 bounds its row sum by
+$9^{4(M+1)}\exp\{-\beta/[108(4(M+1)+1)]\}$.
+For fixed $M$ this tends to zero. Taking $\beta\to\infty$ first, then $M\to\infty$, proves $\|H_\beta^4\|=o(1)$.
+Finally
+$U_\beta=(I+H_\beta+H_\beta^2+H_\beta^3)(I-H_\beta^4)^{-1}$
+is uniformly bounded and analytic throughout $|z|>R_1$ for large $\beta$, and bounded also on its boundary. $\square$
+
+## 172. A simple spectral zero and the prescribed-start pressure
+
+**Theorem 172.1 (Full-band spectral reduction).** For all sufficiently large $\beta$, the full weighted operator
+$A_\beta=B+E_\beta$ on $\ell^\infty(\Omega)$ has exactly one spectral point in $|z|\ge R_1$.
+It is a simple real eigenvalue $z_\beta>\Lambda$, and the actual zero-start, free-terminal pressure is $P(\beta)=\log z_\beta$.
+
+Proof. For $(z-A_\beta)u=v$, put $c=\langle F,u\rangle$. The complementary and Perron equations are
+
+$$
+u=U_\beta(z)(R_Q(z)v+cF),\qquad
+[z-\Lambda-\alpha_\beta(z)]c
+=\langle F,v\rangle+\langle F,E_\beta U_\beta(z)R_Q(z)v\rangle,
+\quad \alpha_\beta(z)=\langle F,E_\beta U_\beta(z)F\rangle.
+\tag{172.1}
+$$
+
+These identities hold also at $z=\Lambda$: $R_Q$ is the inverse on $\ker\Pi$ and $\Pi R_Q=0$,
+so $\Pi U_\beta=\Pi$. By (171.2), $|\alpha_\beta(z)|\le KS_\beta$ uniformly in $|z|\ge R_1$.
+A fixed circle of radius less than $\Lambda-R_1$ about $\Lambda$ encloses a disk in $|z|>R_1$. Rouché's theorem gives exactly one zero,
+counting multiplicity, of $z-\Lambda-\alpha_\beta(z)$ inside the circle.
+Outside the circle its distance term dominates $KS_\beta$, so (172.1) gives the resolvent everywhere else in this region.
+The zero is real by conjugation and satisfies $z_\beta-\Lambda=O(S_\beta)$.
+It produces a rank-one simple pole: at $v=F$ the scalar numerator is exactly one,
+and $\langle F,U_\beta(z)F\rangle=1$. Thus the pole cannot cancel.
+
+The upper-only language of §166 is contained in the full language and has row growth
+$e^{P_\uparrow(\beta)}>\Lambda$. Hence the spectral radius of $A_\beta$ exceeds $\Lambda$;
+the unique outside spectral point is consequently $z_\beta>\Lambda$.
+Its Riesz projection $\Pi_\beta$ satisfies, for any fixed $R_2\in(R_1,\Lambda)$ and each fixed large $\beta$,
+
+$$
+A_\beta^n=z_\beta^n\Pi_\beta+O_\beta(R_2^n)\quad\text{in bounded operator norm}.
+\tag{172.2}
+$$
+
+This follows from the spectral radius formula on the complementary invariant subspace.
+In particular $\Pi_\beta=\lim_nz_\beta^{-n}A_\beta^n$ is positive.
+Its coefficient $(\Pi_\beta\mathbf1)(o,o)$ must be strictly positive: otherwise the full row sum at $(o,o)$
+would be $O_\beta(R_2^n)$, contradicting comparison with the upper-only row sum of exponential rate greater than $\Lambda$.
+This argument requires no irreducibility involving off-square states.
+
+Every labelled word has a unique physical path from $(o,o)$, and all labels, including coincident targets, are counted.
+The weighted row sum $(A_\beta^n\mathbf1)(o,o)$ is therefore $\sum_{|w|=n}e^{-\beta D(w;0)}$.
+The band bound gives $-D(w;0)-4\le W(w)\le-D(w;0)$, so
+
+$$
+e^{-4\beta}(A_\beta^n\mathbf1)(o,o)\le\sum_{|w|=n}e^{\beta W(w)}
+\le(A_\beta^n\mathbf1)(o,o).
+\tag{172.3}
+$$
+
+Taking $n\to\infty$ at fixed $\beta$, (172.2) proves $P(\beta)=\log z_\beta$ with exactly the prescribed endpoints. $\square$
+
+## 173. The first two connected defects, including an off-square second step
+
+**Lemma 173.1 (Double charge and connected suppression).** Uniformly for $z$ in a fixed neighborhood of $\Lambda$
+contained in $|z|>R_1$, and for $k=1,2,3$,
+$\langle F,E_\beta(R_Q(z)E_\beta)^kF\rangle=o(S_\beta)$.
+
+Proof. Truncating each $R_Q$ series at $n=M$ costs $O(S_\beta q^{M+1})$, $q=R'/R_1<1$,
+because the initial functional $\langle F,E_\beta\,\cdot\,\rangle$ has norm $O(S_\beta)$.
+In the finite expansion, every term with an internal $\Pi$ is $O_M(S_\beta^2)$ by (171.2).
+It remains to bound the nonnegative sums
+$\langle F,E_\beta B^{n_1}E_\beta\cdots B^{n_k}E_\beta F\rangle$, $0\le n_l\le M$.
+After the second defect all remaining factors have bounded norm depending only on $M$.
+Thus it suffices to bound the first two defects against a bounded final test function.
+
+Suppose the first defect acts in $X$, and the other source index is $j$, either root being allowed at index zero.
+The part $|j|>J$ is at most $K_MS_\beta T_J$, where
+$T_J=\sum_{|j|>J}f(j)\to0$, by the reflection estimate used in (171.2) and the fixed subsequent word count.
+For $|j|\le J$, a first upper defect has exact postphase $(1,\phi(j))$, independent of its acted source index.
+A first lower defect of size $\varepsilon$ has postphase $(0,\phi(j)+\varepsilon)$;
+use reference $(0,\phi(j))$. In row representatives the latter error is $(0,0,\varepsilon)$, up to a common constant.
+At each intervening actual tight step the three nonnegative corrections in (170.1) sum to zero. Each correction vanishes, so the actual row follows its diagonal shift even if other predecessors tie. Define the formal reference by adding the same diagonal shifts. The difference holds componentwise throughout the gap, and the formal translate may leave the square.
+
+For the attempted second letter, each reference advantage has the form
+$g_{pj}=R_j-R_p-m_e(p,j)$; the actual correction in column $j$ is the maximum of its actual advantages,
+including the diagonal zero. As the bounded transverse source, intervening tight word, and second letter vary,
+all reference advantages form a finite set. Choose $\delta_{J,M}>0$ no larger than the absolute value of every nonzero
+member (choose one if all vanish). After a first upper, any second defect costs at least $\delta_{J,M}/3$.
+After a first lower, either $\varepsilon\ge\delta_{J,M}/3$, so the first already costs at least $\delta_{J,M}/9$,
+or every actual advantage differs from its reference by $0$ or $\pm\varepsilon$ with $\varepsilon<\delta_{J,M}/3$.
+In the latter case a positive reference advantage gives a second loss at least $2\delta_{J,M}/9$;
+a negative one stays negative; a zero one can become positive only by exactly $\varepsilon$.
+If no positive reference advantage occurs at a lossy column, the second total mean loss is therefore at least
+$\varepsilon/3$, and the two weights together are at most $e^{-2\beta\varepsilon/3}$.
+This includes $n=0$ when the first lower already leaves the square. For $n>0$, an off-square first target has no tight continuation.
+The $Y$ case is the coordinate swap.
+
+The cases with a fixed positive loss contribute $O_{J,M}(e^{-c_{J,M}\beta})$ by summability of $F$ and the finite word count.
+In the double-charge case, summing the first lower source weight by reflection bounds the contribution by
+$K_{J,M}(S_{2\beta}+h_{2\beta}(b))=o(S_\beta)$.
+Consequently each connected scalar, divided by $S_\beta$, has upper absolute limit at most
+$Kq^{M+1}+K_MT_J$ as $\beta\to\infty$.
+Take $\beta\to\infty$ first with $J,M$ fixed, then $J\to\infty$ with $M$ fixed, and finally $M\to\infty$.
+This proves the lemma without interchanging a growing cutoff with the low-temperature limit. $\square$
+
+Since $\|H_\beta^4\|=o(1)$ and $U_\beta=O(1)$, the inverse in (171.1) also gives
+$U_\beta=I+H_\beta+H_\beta^2+H_\beta^3+o(1)$ in operator norm.
+Multiplying its remainder on the left by $\langle F,E_\beta\,\cdot\,\rangle$ makes it $o(S_\beta)$.
+Thus at the actual spectral zero,
+
+$$
+z_\beta-\Lambda=\langle F,E_\beta F\rangle+o(S_\beta).
+\tag{173.1}
+$$
+
+## 174. Literal upper pairing and the exact full consecutive-Pell profile
+
+**Lemma 174.1 (The surviving Perron pairing).** Splitting square-source defects into upper and lower clips,
+$\langle F,E_{\rm up,\beta}F\rangle=(2S_\beta+h_b)/3$ and
+$\langle F,E_{\rm low,\beta}F\rangle=o(S_\beta)$.
+
+Proof. For one upper $X$ clip the target has acted Perron value $f(b)=1$ and unchanged transverse value.
+Since $F=f\otimes f/6$ and $\sum f^2=6$, its entire pairing is
+$(2S_\beta+h_b)/6$. The second coordinate gives the same contribution, proving the exact upper formula.
+For a lower $X$ clip with source index $i$ and decrement $u=\theta$ or $1-\theta$, put respectively
+$q=1-i$ or $q=-1-i$. Then $\varepsilon=u-\phi(i)=\{q\theta\}>0$ and $|i|\ge|q|-1$;
+the root $o$ is included with $i=0$, whereas $b$ cannot be a lower source.
+At square targets the transverse index changes from $j$ to $j+q$, with literal output $b$ when their sum has index zero.
+The duplicate endpoints change only a uniform constant in the bound
+
+$$
+\sum_{j\in\mathbb Z}r^{|j|+|j+q|}
+=r^{|q|}\left(|q|+1+\frac{2r^2}{1-r^2}\right).
+$$
+
+Off-square targets have $F=0$. Hence the lower pairing, in both axes, is bounded by
+$K\sum_{q\ne0}(|q|+1)r^{2|q|}e^{-\beta\{q\theta\}/3}$.
+Write $\tau^n=a_n+b_n\sqrt2$ as in §167. For $b_n\le|q|<b_{n+1}$, Lemma 167.1 gives
+$\{q\theta\}\ge\theta^n$. Summing the geometric tails bounds this last expression by
+$K\sum_{n\ge1}(b_n+1)e^{-2ab_n-\beta\theta^n/3}$.
+The exact formula for $b_n$ rewrites its exponent as
+$\sqrt2 C_\ast\sqrt\beta\cosh(L(n-\widetilde x_\beta))+O(1)$,
+where $L=\log\tau$ and $\widetilde x_\beta=\log_\tau\sqrt{\sqrt2\beta/(3a)}$.
+Also $b_n+1\le K\sqrt\beta\,\tau^{|n-\widetilde x_\beta|}$ for large $\beta$.
+Grouping by integer distance from $\widetilde x_\beta$ and using the exponential growth of the hyperbolic cosine
+therefore bounds the sum by $O(\sqrt\beta\,e^{-\sqrt2 C_\ast\sqrt\beta})$.
+This is $o(S_\beta)$ by (168.1)–(168.2) and $\sqrt2 C_\ast>C_u$. $\square$
+
+**Theorem 174.2 (Exact full nine-letter low-temperature profile).** For the full physical example of Theorem 152.1,
+with the all-zero initial Bob row and free terminal minimum, as $\beta\to\infty$,
+
+$$
+\boxed{\ P(\beta)-\log\Lambda
+=(1+o(1))(P_\uparrow(\beta)-\log\Lambda)
+=(1+o(1))\frac{2\lambda}{3\Lambda}\sum_{n\ge2}e^{-ab_n-\beta\theta^n/3}.\ }
+\tag{174.1}
+$$
+
+More explicitly, with the unchanged constants and phase of §168,
+
+$$
+\begin{gathered}
+L=\log\tau,\quad C_\ast=\sqrt{\frac{\log3}{3\sqrt2}},\quad C_u=C_\ast\cosh(L/2),\quad
+D_\ast=\frac{2\lambda}{3\Lambda},\quad H_\beta=C_\ast\sqrt\beta,\\
+x_\beta=\log_\tau\sqrt{\frac{2\sqrt2\beta}{3a}},\quad
+m_\beta=\lfloor x_\beta\rfloor,\quad s_\beta=x_\beta-m_\beta,\\
+\boxed{\ P(\beta)-\log\Lambda=(D_\ast+o(1))
+\left[e^{-H_\beta\cosh(Ls_\beta)}+e^{-H_\beta\cosh(L(1-s_\beta))}\right].\ }
+\end{gathered}
+\tag{174.2}
+$$
+
+The relative error is uniform in $s_\beta\in[0,1)$, including its half-integer switch.
+Thus the full excess is $e^{-\Theta(\sqrt\beta)}$, and its exact logarithmic envelopes are
+
+$$
+\liminf_{\beta\to\infty}\frac{-\log(P(\beta)-\log\Lambda)}{\sqrt\beta}=C_\ast,\qquad
+\limsup_{\beta\to\infty}\frac{-\log(P(\beta)-\log\Lambda)}{\sqrt\beta}=C_u.
+\tag{174.3}
+$$
+
+Proof. Equations (173.1) and Lemma 174.1 give $z_\beta-\Lambda=(2/3+o(1))S_\beta$.
+By Theorem 172.1, $P-\log\Lambda=(2/(3\Lambda)+o(1))S_\beta$.
+Substitution of (167.4), (168.1), and the uniform two-term estimate (168.2) proves (174.1)–(174.2).
+The logarithm of a two-term positive sum differs from the logarithm of its larger term by at most $\log2$.
+The phases $x_\beta=m$ and $m+1/2$, obtained respectively at
+$\beta_m=(3a/(2\sqrt2))\tau^{2m}$ and $\beta'_m=(3a/(2\sqrt2))\tau^{2m+1}$,
+attain the lower and upper envelope constants. This proves (174.3). $\square$
+
+**Corollary 174.3 (Exponential relative suppression of the extra paths).** There are constants $c,C>0$ such that for all sufficiently large $\beta$,
+$$
+0\le P(\beta)-P_\uparrow(\beta)
+\le C e^{-c\sqrt\beta}\bigl(P_\uparrow(\beta)-\log\Lambda\bigr).
+$$
+
+**Proof.** Evaluate the scalar estimates at each of the two dominant real spectral parameters, which are at least $\Lambda$. A normalized tight factor $B^n/z^{n+1}$ has uniformly bounded norm by the complementary estimate. The normalized projection term $\Lambda^n\Pi/z^{n+1}$ also has bounded norm. Choose $M=J=\lfloor\alpha\sqrt\beta\rfloor$ with a sufficiently small fixed $\alpha>0$. The complementary resolvent tail at $M$ then decays as $O((R'/\Lambda)^M)$. In the fourfold norm estimate the retained time sums have at most $(M+1)^4$ terms. A term containing a projection costs $O(S_\beta)$, while any other term has total four-defect loss at least $1/[108(4(M+1)+1)]$. Its weighted norm is bounded by the corresponding exponential penalty times the normalized tight row counts and the bounded clip multiplicities. These estimates give $\|H^4\|=O(e^{-c_0\sqrt\beta})$ for some $c_0>0$.
+
+In the scalar connected terms of orders one through three, the normalized tight factors likewise give at most a polynomial prefactor in $M$. The transverse tail is bounded by $O(S_\beta r^J)$ per choice of the times, and terms containing a projection are $O(S_\beta^2)$. For bounded transverse indices, each reference candidate advantage has the form $u+v\theta$ with $|u|,|v|\le J+M+4$. This uses the phase formula $\{j\theta\}=j\theta-\lfloor j\theta\rfloor$, the literal endpoints and the one-letter increments. Its nonzero magnitude is therefore at least $1/[4(J+M+4)]$. The fixed-margin case of the first-two-defect bound costs at least $1/[36(J+M+4)]$ in mean loss. Choose $\alpha$ so that $1/(72\alpha)>C_u$. The other case contributes $O(S_{2\beta}+h_b(2\beta))$ per time choice. By (168.2) and $\sqrt2\,C_*>C_u$, both terms are $O(S_\beta e^{-c_1\sqrt\beta})$ after the polynomial time count, for some $c_1>0$. The single lower pairing has the same faster order, and the inverse remainder costs $O(S_\beta\|H^4\|)$.
+
+The calculation also applies to the positive-only operator by restriction of the paths. Both dominant scalar displacements are therefore $(2S_\beta+h_b)/3+O(S_\beta e^{-c\sqrt\beta})$. The logarithm has bounded derivative near $\Lambda$, and (168.1) identifies $S_\beta$ up to a bounded factor with the positive-only pressure excess. Inclusion of the physical words gives the nonnegative lower bound. $\square$
+
+This closes the full-language modulus gap recorded in §169 for this specified primitive nine-letter example:
+repeated lower clips and genuine off-square excursions affect only the relative $o(1)$ term.
+Its original offline horizon maximum and limiting value remain exactly zero, as proved in §152.
+The external problem is Meyerovitch–Young, *Rationality and computability of the covering radius for sofic shifts*,
+[arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1), §4 [equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1).
+The result here concerns one fixed payoff assignment in $\mathbb Q(\sqrt2)$; it supplies neither an exact-value algorithm
+nor a field-membership theorem for arbitrary primitive graph pairs. The real pressure constants do not change the payoff field.
+
+The literal model and selected Pell profile, including their source credit, are inherited from §§152–169.
+The full-band argument above unifies and independently audits the owner drafts `square-pressure-proof.txt` and
+`full-pressure-extension.txt`; no separate square-pressure theorem is needed.
+At the stated main pin, `Q61AssignmentGuards.endpointScores_spec`, `matrixMinimum_eq_inf`, and `assignment_certificate`
+anchor respectively the offline endpoint recurrence, free terminal minimum, and assignment interpretation.
+The new full-pressure theorem is proved here mathematically; no new Lean build or kernel verification is asserted.
+
+Exact arithmetic in $\mathbb Q(\sqrt2)$ checked all 6,561 four-letter words, including 1,376 with outside-square visits. Further checks covered 150 near-tie words, the actual minimizing-parent equalities for small-loss words, both sharpness constructions in Proposition 170.2, and four explicit two-loss reentries from the prescribed zero row. The replay script has SHA-256 `a19ff6f2247aa6961d349696cc47d94160861fb12058fddb08a9e06fbd235868`. These checks cover finite instances of the literal row updates. The pressure proof uses the estimates above.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,14 @@
+## 171. The tight gap and a full-band inverse on bounded functions
+
+Use the countable invariant state space
+$\Omega=\{(x,y)\in(\mathbb Z+\mathbb Z\theta)^2:\max(0,x,y)-\min(0,x,y)\le4\}$.
+Indeed, the row-spread comparison of §154 applies to the literal matrices (each row has spread less than $4$),
+shift differences lie in $\mathbb Z+\mathbb Z\theta$, and taking a minimum preserves the phase lattice.
+Every zero-loss step starts and ends in $[0,1]^2$ by (152.2).
+That square's phase lattice is exactly $D^2$, where $D$ has ordinary vertices $k\ne0$ of phase $\{k\theta\}$
+and distinct roots $o,b$ of phases $0,1$. Let $C$ be its symmetric adjacency, both roots joined to $-1,1$.
+Define $f(o)=f(b)=1$, $f(k)=2r^{|k|}$, and $F=f\otimes f/6$, extended by zero on $\Omega\setminus D^2$.
+Then $\sum f^2=6$, $\sum F^2=1$, and $F\in\ell^1\cap\ell^\infty$.
+The tight row operator is $B=I+C\otimes I+I\otimes C$ on $D^2$, zero elsewhere.
+Set $\langle F,g\rangle=\sum_{v\in\Omega}F(v)g(v)$ and $\Pi g=F\langle F,g\rangle$.
+

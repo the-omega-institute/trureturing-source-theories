@@ -1,0 +1,44 @@
+**Lemma 170.1 (Full-word four-loss gap).** For every $M\ge1$, every initial row, and every word of length at most $M$,
+if there are at least four defects then $D(w;A(0))\ge1/[108(M+1)]$.
+
+Proof. Choose an actual minimizing parent $p(k,j)$ for every column at every time, retaining arbitrary tie choices.
+Put $D_j(k)=\sum_{l<k}d_{e_l,j}$ and $C_j(k)=\sum_{l<k}c_{j,l}$. Seek a reference initial row $X$ satisfying
+
+$$
+X_j-X_i\le m_{e_k}(i,j)+D_i(k)-D_j(k)\quad\text{for every }k,i,j,
+\tag{170.2}
+$$
+
+with equality when $i=p(k,j)$, imposed by also including the reversed inequality.
+Each right side is $u+v\theta$ with integers $|u|,|v|\le M+1$: a difference of two shift columns is
+$0$ or $\pm\delta$, and every base entry is among $0,1,-\theta,-(1-\theta),\theta,1-\theta$.
+At $X=A(0)$ the signed deviation from the right side in (170.2) is
+
+$$
+A(k)_j-A(k)_i-m_{e_k}(i,j)+C_j(k)-C_i(k)
+\le c_{j,k}+C_j(k)-C_i(k)\le3D(w;A(0)).
+$$
+
+For a chosen parent the first inequality is equality, and the absolute deviation is at most $3D$,
+so the reversed constraints have this same violation bound.
+A finite difference-constraint system on three variables is feasible unless it has a negative simple directed cycle:
+with no negative cycle, shortest distances from an added zero source give a solution.
+Such a simple cycle has at most three edges and weight $u+v\theta$, $|u|,|v|\le3(M+1)$.
+If nonzero, its integer norm in $\mathbb Z[\sqrt2]$ is nonzero; its conjugate has modulus less than $12(M+1)$.
+Thus a negative cycle has magnitude at least $1/[12(M+1)]$, whereas evaluating its inequalities at $A(0)$ bounds
+that magnitude by $9D$. If $D<1/[108(M+1)]$, (170.2) is therefore feasible.
+
+Take an exact solution $X$. The row $X+D(k)$ is a genuine tight reference trajectory: its diagonal candidates
+are minimal, and the chosen actual parents tie with them. For a nonempty word its initial phase is in the square by (152.2);
+it is only a shadow, not a replacement of the physical start. With $e_j(k)=A(k)_j-X_j-D_j(k)$, the actual minimizing
+parent equality and (170.1) give
+
+$$
+e_j(k+1)=e_{p(k,j)}(k),\qquad e_j(k+1)=e_j(k)-c_{j,k}\le e_j(k).
+\tag{170.3}
+$$
+
+All errors remain among the three initial error values. Rank those distinct values increasingly starting at zero,
+with ties sharing a rank. The initial sum of ranks is at most $0+1+2=3$; it never increases, and each defect lowers it.
+Hence there are at most three defects. The contrapositive proves the stated gap, including off-square states and ties. $\square$
+

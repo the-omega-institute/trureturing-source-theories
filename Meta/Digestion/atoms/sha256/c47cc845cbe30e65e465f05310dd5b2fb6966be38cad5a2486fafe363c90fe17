@@ -1,0 +1,59 @@
+**Lemma 171.1 (Bounded-function gap and four-defect inverse).** There are $R'<R_1<\Lambda$ such that
+$\|B^n-\Lambda^n\Pi\|_\infty\le K(R')^n$. If $E_\beta$ consists of all positive-loss literal transitions,
+weighted by $e^{-\beta\sum_jc_j/3}$, then, uniformly for complex $|z|\ge R_1$,
+
+$$
+R_Q(z)=\sum_{n\ge0}z^{-n-1}(B^n-\Lambda^n\Pi),\quad
+H_\beta(z)=R_Q(z)E_\beta,\quad
+\|H_\beta(z)^4\|_\infty=o(1),\quad U_\beta(z)=(I-H_\beta(z))^{-1}=O(1).
+\tag{171.1}
+$$
+
+Proof. On $\ell^2(D)$, $C$ is a finite-rank perturbation of line adjacency plus an isolated vertex,
+so its essential spectrum is $[-2,2]$. For a real eigenvalue $t$ outside that interval, the half-line solutions
+are decaying geometric sequences with ratio $\zeta$, $|\zeta|<1$, $t=\zeta+\zeta^{-1}$.
+The two root equations force equal root values, and the equations at $\pm1$ force each half-line amplitude
+to equal their sum. A nonzero eigenvector therefore requires $t=4\zeta$, giving exactly the simple eigenvalues
+$\pm\lambda$; their eigenvectors are $f$ and its bipartite sign change. There are no other spectral points outside
+$[-2,2]$. Tensor splitting now gives $\|B^n-\Lambda^n\Pi\|_2\le R^n$, $R=3+\lambda<\Lambda$.
+The zero block on the rest of $\Omega$ satisfies the same bound, including $n=0$.
+
+For a square vertex $v$, the support of its $B^n$ row is a graph ball of size $O((n+1)^2)$.
+On that ball, Cauchy–Schwarz bounds the absolute row sum of $B^n-\Lambda^n\Pi$ by $K(n+1)R^n$.
+Write $|v|$ for the sum of its absolute ordinary indices, roots having index zero.
+Outside the ball the row is $-\Lambda^nF(v)F(w)$. Since
+$\operatorname{dist}(v,w)\le |v|+|w|+4$, $F(v)\le Kr^{|v|}$, and the index shell of radius $k$ has $O(k+1)$ vertices,
+its absolute tail sum is at most $K(n+1)^3(\Lambda r)^n$, uniformly in $v$.
+For $|v|\ge n-4$ this follows from summability; otherwise sum over $|w|>n-4-|v|$.
+Off-square rows vanish for $n\ge1$, and $n=0$ is bounded directly.
+Choose $\max(R,\Lambda r)<R'<R_1<\Lambda$. Absorbing the polynomials proves the asserted norm gap and convergence of $R_Q$.
+
+Here $\|E_\beta\|_\infty\le9$, but this norm need not tend to zero.
+Write $S_\beta=S_\beta(r)$ and $h_b$ exactly as in (166.1)–(168.1).
+For a square source, an upper $X$ defect of size $\varepsilon$ has postphase $(1,y)$;
+a lower $X_{-u}$ defect, $\varepsilon=u-x>0$, has postphase $(0,y+\varepsilon)$ and loss $\varepsilon/3$,
+even if $y+\varepsilon>1$. The formulas follow by taking all three column minima; $Y$ swaps coordinates.
+Reflection $x\mapsto1-x$ exchanges lower and upper weights with the same positive increment, and preserves $f$,
+including interchange of the two roots. Therefore
+
+$$
+\|\langle F,E_\beta\,\cdot\,\rangle\|\le K(2S_\beta+h_b)=O(S_\beta),\qquad
+\|\Pi E_\beta\|_\infty=O(S_\beta)=o(1).
+\tag{171.2}
+$$
+
+No restriction on the target is needed in this estimate. The Pell profile (168.1)–(168.2) gives
+$h_b=o(S_\beta)$, $S_{2\beta}=o(S_\beta)$ and $e^{-c\beta}=o(S_\beta)$ for every $c>0$;
+for the middle assertion use $\sqrt2 C_\ast>C_u$, with the constants of §168.
+
+Truncate each of the four $R_Q$ series at $n=M$. The norm error in their product is
+$O((R'/R_1)^{M+1})$, uniformly in $\beta,z$, since the other factors are uniformly bounded.
+Expand each retained $B^n-\Lambda^n\Pi$. Any term containing $\Pi$ has a following $E_\beta$ and tends to zero by (171.2).
+Every remaining term is a positive sum over paths with four defects and length at most $4(M+1)$.
+Lemma 170.1 bounds its row sum by
+$9^{4(M+1)}\exp\{-\beta/[108(4(M+1)+1)]\}$.
+For fixed $M$ this tends to zero. Taking $\beta\to\infty$ first, then $M\to\infty$, proves $\|H_\beta^4\|=o(1)$.
+Finally
+$U_\beta=(I+H_\beta+H_\beta^2+H_\beta^3)(I-H_\beta^4)^{-1}$
+is uniformly bounded and analytic throughout $|z|>R_1$ for large $\beta$, and bounded also on its boundary. $\square$
+
