@@ -1,0 +1,64 @@
+**Theorem 841.1 (Uniform expansion when $d_E\Delta\to0$).** Consider any sequence with $q\to0$, $0<\Delta\to0$, the smaller source eigenvalue in a compact subset of $(0,1/2)$, and $|(Q_1)_{01}|$ uniformly bounded below in a source eigenbasis. Suppose that $B_{00}/(1-q)$ has condition number at most $R<\infty$ and that $d_E\Delta\to0$. Then with $\rho=\sqrt{d_E\Delta}$ one can use the quadratic energy and first-order residual from §837 in normalized trace, with errors
+$$
+O\big((\rho+h(1+|\log h|))\Delta\big)
+\quad\text{in entropy loss},\qquad
+O\big((\rho+h)\sqrt\Delta\big)
+\quad\text{in trace error of the residual}.
+$$
+The energy and first-order residual are evaluated directly on the rescaled perturbations. The constants are uniform in $d_E$ under the stated retained and condition-number bounds. If the source population condition of §840 holds with this $R$ eventually, the full ordinary Petz score therefore satisfies
+$$
+\frac{e^2}{\Delta}\le 2+4\frac{\operatorname{Tr}(P^2Q_1)}{\operatorname{Tr}(PQ_1)}+o(1).
+$$
+
+*Proof.* In this proof take all Schatten norms and traces normalized by the denominator $d_E$, including on the joint space. They obey the usual ideal and Hölder inequalities, in particular $\|UV\|_1\le\|U\|_2\|V\|_2$. Rescale the joint matrices by $d_E$, writing $A'=d_E A$, $B'=d_E B$. The physical entropy loss and trace error are the corresponding normalized quantities for these matrices. The common logarithmic shift cancels in the difference of logarithms. Put $S=d_E B_{00}/(1-q)$. Then $\operatorname{spec}(S)\subset[1/R,R]$ by normalization and the condition-number bound.
+
+By Proposition 832.1 there is a common positive environment root for the source and normalized reference root, with original Hilbert–Schmidt errors $O(t)$. After rescaling, the two roots $\sqrt{A'}$ and $V=Q^{-1/2}\sqrt{B'}$ are within $O(t)$ of $\sqrt P\otimes\sqrt{S_*}$ and $I\otimes\sqrt{S_*}$ in normalized $2$-norm, where $S_*$ is the rescaled common environment state. Their operator norm errors are $O(\rho)$ because $\|D\|_\infty\le\sqrt{d_E}\|D\|_2$. The block $V_{00}$ has operator norm at most $\sqrt R$ because $(VV^*)_{00}=S$. Thus $\sqrt{S_*}$ and both rescaled roots have uniformly bounded operator norms. Multiplying each root difference by the bounded factors gives $S-S_*=O_2(t)\cap O_\infty(\rho)$, and perturbations
+$$
+A'=P\otimes S+F,\qquad
+B'/(1-q)=
+\begin{pmatrix}
+S+H_0&hK^*\\ hK&h^2(S+H_1)
+\end{pmatrix},
+$$
+where $F,H_0,H_1,K$ are $O_2(t)\cap O_\infty(\rho)$. Indeed the normalized reference matrix is $VV^*$ and the joint source is $(\sqrt{A'})^2$. The choice of $S$ makes $H_0=0$, and the formulas below allow a perturbation $H_0$ of the same size. The trace constraints of §837 hold exactly.
+
+For the separated block logarithm, write $L_0=S+H_0$, $L_1=S+H_1$. The high block is the graph of $hG$ with
+$$
+G=(K+h^2 L_1G-h^2G K^*G)L_0^{-1}.
+$$
+On the operator ball of radius $C\rho$ the displayed map is a contraction for all sufficiently small $h,\rho$, with $C$ fixed by the spectral bounds for $S$. The ideal inequalities applied to the equation give $G=O_\infty(\rho)\cap O_2(t)$. Let $G_1$ solve $G_1S-h^2 S G_1=K$. The inverse in this Sylvester equation is right multiplication by $S^{-1}$ followed by a Neumann series for $h^2 S(\cdot)S^{-1}$. It is bounded in each of the three norms. The difference equation has right-hand side $h^2 H_1G-GH_0-h^2GK^*G$, so
+$$
+G-G_1=O_1(t^2),\qquad G-KS^{-1}=O_2((h^2+\rho)t) .
+$$
+The second estimate also follows directly from the graph equation.
+
+Let $N_0=(I+h^2G^*G)^{-1/2}$ and $N_1=(I+h^2 GG^*)^{-1/2}$. The two graph isometries are $(I,hG)^\intercal N_0$ and $(-hG^*,I)^\intercal N_1$. The compressed matrices of $B'/(1-q)$ are $D_0,h^2 D_1$. Conjugating with these columns gives
+$$
+D_0=L_0+O_1(h^2t^2),\qquad
+D_1=L_1-KS^{-1}K^*+O_1((h^2+\rho)t^2).
+$$
+For the latter formula use
+$D_1=N_1[L_1-GK^*-KG^*+G L_0G^*]N_1$ and the preceding estimate for $G-KS^{-1}$. The same products give $D_0-L_0=O_2(h^2\rho t)$, $D_1-L_1=O_2(\rho t)$, and operator differences $O(h^2\rho^2)$ and $O(\rho^2)$ respectively. One uses $N_j-I=O_1(h^2t^2)\cap O_2(h^2\rho t)\cap O_\infty(h^2\rho^2)$, which follows by applying the scalar inverse square-root function to the positive Gram perturbations. Thus both compressed matrices have uniform rescaled spectral floors.
+
+On bounded positive spectra with a fixed floor, the resolvent formulas for $\log$ and $\sqrt{\cdot}$ bound their first divided differences in each of the three norms. Their second-order remainders are bounded in $1$-norm by a constant times the squared $2$-norm of the perturbation, and in $2$-norm by a constant times the product of its operator and $2$-norms. These assertions follow by two insertions of the perturbation between bounded resolvents, with Hölder and integrable scalar weights. Applying the square root in the compressed blocks and conjugating back, then multiplying rows by the normalized inverse marginal square roots, gives
+$$
+V=I\otimes\sqrt S+
+\sum_j Q_j\otimes D\sqrt S[H_j]+|v\rangle\langle u|\otimes KS^{-1/2}
++O_2((h+\rho)t).
+$$
+For example, the lower-left leading term is $G\sqrt{D_0}$ after dividing the lower row by $h$. The lower compression gives an additional $O_2(ht)$ there, and the upper-right term is $O_2(ht)$. Products of the $O_2(t)$ root errors have $1$-norm $O(t^2)$, proving the residual estimate.
+
+For the logarithm, use $A_j=N_j\log D_jN_j$ and suppress the common scalar $\log(1-q)$. The lower-left block after graph conjugation is exactly
+$$
+hG A_0-hN_1(2\log h+\log D_1)N_1G .
+$$
+Its linear term is $hG_1\log S-h(2\log h+\log S)G_1$. The remainder is $O_1(h(1+|\log h|)t^2)$, since every difference either uses $G-G_1=O_1(t^2)$ or pairs two $O_2(t)$ perturbations with bounded coefficients. The total block is $O_2(h(1+|\log h|)t)$. In the environment eigenbasis, the diagonal entries of $G_1$ satisfy $(G_1)_{mm}=K_{mm}/((1-h^2)S_{mm})$. Hence the trace of the linear off-diagonal log block paired with $S$ vanishes by $\operatorname{Tr}K=0$. Pairing the full block with $F$ costs $O(h(1+|\log h|)t^2)$. The upper log diagonal differs from $\log L_0$ by $O_1(h^2(1+|\log h|)t^2)$. The lower log diagonal differs from $2\log h+\log L_1$ by
+$$
+-D\log_S[K S^{-1}K^*]+O_1((h^2(1+|\log h|)+\rho)t^2).
+$$
+Indeed the rotations contribute $O_1(h^2(1+|\log h|)t^2)$ and the divided-difference bound compares $\log D_1$ to $\log L_1$. Replacing the derivative at $L_1$ with that at $S$ costs $O_1(\rho t^2)$ by one resolvent insertion of $H_1$. Pairing with $P\otimes S$ yields $\pi\operatorname{Tr}(K S^{-1}K^*)$ in the entropy loss by normalized trace, and pairing with $F$ costs $O(\rho t^2)$.
+
+For the pinched part, expand the normalized trace of $A'\log A'$ and the products of the diagonal source blocks with $\log L_j$. The first-order terms vanish as in §837. A third-order term paired with the bounded base uses two perturbations in normalized $2$-norm and the remaining one in operator norm, hence is $O(\rho t^2)$. This follows by three resolvent insertions for the logarithm and by the Hessian formula for the trace entropy. The second-order terms are thus precisely the three pinched terms of §837. Adding the coherent term gives the asserted entropy estimate.
+
+Finally the quadratic energy is $\Delta(1+o(1))$. The comparison of §840 is homogeneous in each environment pair of weights and unchanged by the normalized trace and common rescaling. It bounds the first-order residual against that energy for arbitrary dimensions. The trace remainder is $o(\sqrt\Delta)$, completing the proof. $\square$
+
