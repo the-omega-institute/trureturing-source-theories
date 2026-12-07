@@ -1,0 +1,75 @@
+**Theorem 867.2 (Vanishing score below the reference scale).** Use the physical states of §865 with the source cross block described in Proposition 866.2. Assume the fixed main-window energy is zero. Write $S=c\tau_t$ for the exact product main density of Theorem 865.1, so $A_0=P\otimes(S\oplus H_D)$. Let $d_*$ be the largest eigenvalue among tail columns of $H_D$ with nonzero coupling to the reference low main block, using $d_*=0$ if all such couplings vanish. Assume $d_*/h^2\to0$. The source can have arbitrary physical cross block $X$ between the environment windows. Along every positive-loss sequence,
+$$
+\frac{e^2}{\Delta}\longrightarrow0.
+$$
+The proof is uniform in tail dimension, source rank, the depth of the coupled eigenvalues, and the relative rates of $t,r,h$.
+
+*Proof.* In an eigenbasis of $H_D$ fix the subset of coupled columns, so the reference only mixes $vG$ with $uD_{\rm act}$. Write $D$ for the restriction of $H_D$ to this active tail and $V=thJ_r\sqrt D$ for the coupling on it. The active part of $B/(1-q)$ is
+$$
+\mathcal B=
+\begin{pmatrix}
+h^2 S&V\\ V^*&D
+\end{pmatrix}.
+$$
+The pinched reference equals the product reference with common environment $S\oplus H_D$. Lemma 867.1 bounds the source cost $E_A=D(A\Vert A_0)$ by
+$$
+E_A\ge
+\big\|A_G^{-1/2}X(I\otimes(-\log H_D-C_0))^{1/2}\big\|_2^2,
+\qquad A_G=P\otimes S ,
+$$
+with a fixed $C_0$. Indeed its scalar divided difference at a main eigenvalue $a$ and tail eigenvalue $p_k d_j$ is at least $a^{-1}(-\log d_j-C_0)$ for small $r$, because $a$ and the retained eigenvalues $p_k$ have fixed positive bounds.
+
+The large spectral subspace of $\mathcal B$ has dimension $\dim G$, with spectrum in $[c_1 h^2,c_2 h^2]$ for positive fixed constants. The remaining eigenvalues are at most $d_*$. These facts follow from the min–max bounds on the two principal compressions and $\|V\|\le C t h\sqrt{d_*}$. Write a high spectral frame as $(C_0',T_0)^\intercal$ and its compression as $H'$. The equation $V^*C_0'+DT_0=T_0H'$ gives $\|D^{-1/2}T_0\|\le C t/h$ by right multiplication by $(H')^{-1}$ and absorption of the term with $D$. Thus $\|T_0\|\le C t\sqrt{d_*}/h=o(1)$ and $C_0'$ is invertible. Polar alignment within the high frame and canonical orthogonal completion give a block diagonalizer
+$$
+U=\begin{pmatrix}C&-T^*\\T&E\end{pmatrix},
+\qquad
+C=(I-T^*T)^{1/2},\quad E=(I-TT^*)^{1/2},
+\qquad
+U^*\mathcal B U=H'\oplus D'.
+$$
+The bounds just proved for $T_0$ also hold for $T$.
+
+Set $F=(I+C)^{-1}$ so $E=I-TFT^*$. Then
+$\|D^{-1/2}ED^{1/2}-I\|\le C t^2d_*/h^2$. The exact formula
+$$
+D'=EDE+Th^2ST^*-TVE-EV^*T^*
+$$
+gives $\|D^{-1/2}(D'-D)D^{-1/2}\|=O(t^2)$ by the weighted bound on $T$ and $V D^{-1/2}=thJ_r$. Consequently $\|\log D'-\log D\|=O(t^2)$ by operator monotonicity of the logarithm. Extend $D'$ to the spectator space by $H_D$ there and extend $T$ by zero. In the lower bound for $E_A$ we can use $H=-\log D'-C_3$ in place of $-\log H_D-C_0$ with a larger fixed constant $C_3$. The minimum of $H$ tends to infinity, since $\|D'\|\le(1+O(t^2))r$ on the full tail.
+
+The high equations $h^2SC+VT=CH'$ and $V^*C=TH'-DT$ yield
+$$
+\|V\|_2\le C h^2\|T\|_2,\qquad
+\|H'-h^2S\|_1\le C h^2\|T\|_2^2 .
+$$
+For the second inequality use $\|I-C\|_1\le C\|T\|_2^2$ and the Schatten product bound on $VT$. Applying the resolvent trace estimate after scaling by $h^2$, the operator $U_G=\log H'-(\log h^2)I$ satisfies $\|U_G\|\le C$ and $\|U_G-\log S\|_1\le C\|T\|_2^2$.
+
+On the active tail let $L=(\log h^2)I-\log D'$. Its minimum tends to infinity. Conjugating the logarithm by $U$ gives the low main diagonal $(\log h^2)I+CU_GC-T^*LT$ and cross block $K=CU_GT^*+T^*LE$. The difference of the pinched and actual logarithms on the high tail diagonal is positive by the Schur resolvent. The relative entropy identity therefore gives
+$$
+\Delta\ge E_A-2\operatorname{Re}\operatorname{Tr}(X^*(|v\rangle\langle u|\otimes K))
++\pi\operatorname{Tr}(S T^*L T)-C\|T\|_2^2 ,
+$$
+where $\pi=\langle v,Pv\rangle$ and $K$ is zero on spectators. Put $Y=A_G(|v\rangle\langle u|\otimes K)(I\otimes H^{-1})$. Completing the square in the lower bound for $E_A$ leaves $\|A_G^{-1/2}(X-Y)(I\otimes H)^{1/2}\|_2^2$ and subtracts $\pi\|S^{1/2}KH^{-1/2}\|_2^2$.
+
+On the active space $H-L=\log(1/h^2)-C_3\to\infty$ is scalar and $0<LH^{-1}\le I$ eventually. In the squared-cost subtraction replace $K$ by $T^*L$ at a cost $O(\|T\|_2^2)$. To justify this, write the error as $M T^*$ with $M=CU_G-T^*LT F$. This matrix is bounded in operator norm. Indeed $D'$ is comparable to $D$, so
+$$
+\|T^* L T\|
+\le C (t^2/h^2)\sup_{0<d\le C d_*} d\log(h^2/d)=o(1).
+$$
+The mixed term in the squared norm is bounded by $C\|T\|_2^2$ using $LH^{-1}\le I$ inside its trace, and the square of the error uses $H^{-1}\le I$. It follows that
+$$
+\Delta\ge
+\|A_G^{-1/2}(X-Y)(I\otimes H)^{1/2}\|_2^2+
+\pi\operatorname{Tr}\bigl(S T^*L(H-L)H^{-1}T\bigr)-C\|T\|_2^2 .
+$$
+The minimum of $L(H-L)H^{-1}$ on the active space is at least half the smaller of the two diverging lower bounds for $L$ and $H-L$. Also $\|Y\|_2\le C\|T\|_2$ because $KH^{-1}=T^*LH^{-1}+MT^*H^{-1}$. With the fixed bounds on $A_G$ and $S$ and the diverging minimum of $H$, this proves
+$$
+\Delta\ge L_{\rm eff}(\|X-Y\|_2^2+\|T\|_2^2)
+$$
+for a positive $L_{\rm eff}\to\infty$.
+
+For the Petz return put $N=Q^{-1/2}\sqrt B$. The normalized low main diagonal in $N$ is $(C\sqrt{H'}C+T^*\sqrt{D'}T)/h$, which differs from $\sqrt S$ by $O(\|T\|_2^2)$ in Hilbert–Schmidt norm. Here the scaled square root of $H'$ uses the fixed spectral bounds and the trace bound for $H'-h^2S$. The normalized low-main to high-tail block is $(C\sqrt{H'}T^*-T^*\sqrt{D'}E)/h$ of Hilbert–Schmidt norm $O(\|T\|_2)$. Its adjoint before row normalization gives the high row with extra factor $h$. The high tail diagonal square-root deficit is positive and has trace at most $Ct^2\sum_j\|b_{\cdot j}\|^2/\sqrt{d_j}$ by the same square-root Schur integral as in Theorem 865.1, with $b=J_r\sqrt D$. This is at most $Ct^2\|b\|_2\|J_r\|_2=O(th\|T\|_2)$ by the estimate on $V=thb$. These comparisons give $\|N-I\otimes\sqrt{S\oplus H_D}\|_2\le C\|T\|_2$. The product root has Hilbert–Schmidt norm $\sqrt2$, so the Schatten product bound gives $e\le C\|T\|_2+2\|X\|_1$. The bound on $\|Y\|_2$ and $\operatorname{rank}X\le 2\dim G$ give
+$$
+e\le C(\|X-Y\|_2+\|T\|_2).
+$$
+This and the joint entropy bound prove the limit. When the active space is empty the reference is product, so the source lower bound alone gives the same limit from $e=2\|X\|_1$ and the diverging minimum of $-\log H_D-C_0$. $\square$
+

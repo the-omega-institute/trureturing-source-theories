@@ -1,0 +1,19 @@
+**Lemma 867.1 (Pinched entropy controls the full off-diagonal quadratic).** Let $A_0=A_G\oplus A_D$ be a faithful finite density and let $A=A_0+Z$ be positive with $Z=\bigl(\begin{smallmatrix}0&X\\X^*&0\end{smallmatrix}\bigr)$. Then
+$$
+D(A\Vert A_0)\ \ge\
+\int_0^\infty
+\operatorname{Tr}\bigl((A_G+sI)^{-1}X(A_D+sI)^{-1}X^*\bigr)\,ds .
+$$
+This integral is one half of the BKM quadratic form of $Z$ at $A_0$.
+
+*Proof.* The trace of $Z\log A_0$ vanishes and the two traces are equal. The scalar antiderivative of $\log(x+s)$ therefore gives
+$$
+D(A\Vert A_0)=
+\int_0^\infty[\log\det(A_0+sI)-\log\det(A+sI)]\,ds .
+$$
+At $s>0$ the Schur determinant reduces the integrand to $-\log\det(I-M_s)$ with
+$$
+M_s=(A_G+sI)^{-1/2}X(A_D+sI)^{-1}X^*(A_G+sI)^{-1/2}.
+$$
+We have $0\le M_s<I$, so $-\log\det(I-M_s)\ge\operatorname{Tr}M_s$. The scalar antiderivative also applies at zero eigenvalues by continuity of $x\log x$ and integrability of $\log s$ at zero. The BKM resolvent formula gives the last assertion by summing the two off-diagonal blocks. $\square$
+
