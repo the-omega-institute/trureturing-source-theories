@@ -1,0 +1,35 @@
+**Theorem 63.1 (Sharp entrywise heat noise threshold).**
+Allow entrywise absolute errors bounded by $\delta$ in the
+physical heat matrix at a known age $t>0$. For each input the
+errors are fixed on the full labelled matrix before the seed.
+With $k-2$ coordinate sensors the exact minimax risk is $R_k$
+for $\delta<D(t)/2$ and $n/(n+1)$ for $\delta\ge D(t)/2$.
+If the experiment may use all heat ages with the same uniform
+error budget, replace $D(t)$ by
+
+$$
+D_*=\frac{\beta}{2m(\lambda+\beta)}
+     \left(\frac{\lambda}{\lambda+\beta}\right)^{\lambda/\beta},
+\qquad t_*=\frac{\log(1+\beta/\lambda)}{\beta}.
+$$
+
+The age $t_*$ alone attains that result.
+
+**Proof.** Below half the gap, thresholding the subtracted
+diagonals at $-D(t)/2$ and off-diagonals at $D(t)/2$ recovers
+the exact signature. Zero error is permitted, so Theorem 62.1
+gives the matching lower bound. At or above half the gap,
+start from the empty heat matrix, subtract $D(t)/2$ on the
+hidden diagonal and add $D(t)/2$ on the hidden off-diagonal.
+Equation (62.1) places this one matrix within the budget of
+every input, including the complete port data. This is a
+seed-independent error construction for each matching. All
+$n+1$ counts give the same transcript. Some count must be
+reported with probability at most $1/(n+1)$ and uniform
+guessing achieves that value at every count. Differentiation
+gives $e^{-\beta t_*}=\lambda/(\lambda+\beta)$ and the unique
+maximum $D(t_*)=D_*$. The same common reported curve at every
+age has uniform error at most $D_*/2$. Below this budget one
+can use $t_*$ and use the noiseless enlarged experiment for the
+lower bound. $\square$
+

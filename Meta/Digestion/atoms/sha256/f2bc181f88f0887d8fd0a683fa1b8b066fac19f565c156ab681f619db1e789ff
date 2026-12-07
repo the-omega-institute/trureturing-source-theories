@@ -1,0 +1,50 @@
+**Theorem 62.1 (Exact adaptive minimax Betti-count error).**
+With at most $k-2$ distinct hidden coordinate sensors the
+minimum worst-case probability of reporting the wrong Hodge
+count is $R_k=T_{k-2}/T_k$. The hidden matching is fixed before
+the private seed. The lower bound permits adaptive sensors and
+all exact heat and resolvent data on selected coordinates.
+Uniform omission of one unordered pair, one heat age, and the
+decoder below attain the same error on every matching.
+
+**Proof.** Use the uniform prior on all $T_k$ matchings,
+independent of each private seed. Fix the seed and pad early
+stops to $k-2$ queries. Conditional on any previous signature,
+compatible matchings are exchangeable on unused labels. After
+relabeling the next chosen vertex by its query position, the
+conditional law of its active indicator and any connection to
+a previous vertex is the same for every choice. Induction gives
+the same signature law for adaptive and fixed-order revelation.
+All exact data are functions of the signature by (62.1).
+With a fixed measured set, an active measured vertex whose
+partner remains unqueried precludes an edge between the two
+omitted vertices. Otherwise each matching on the measured set
+has exactly two completions, given by isolated omitted vertices
+or an extra edge. Those completions have equal prior weight
+and different counts, giving optimal prior risk $T_{k-2}/T_k$.
+
+For attainment put $C=\binom{k}{2}$, $A_r=\binom{k-2r}{2}$ and
+$z=C R_k$. When a measured active vertex has an unqueried partner,
+the exact count is the number of measured internal edges plus
+the number of such vertices. Otherwise, with $j$ internal edges,
+return $j+1$ with probability
+
+$$
+q_j=\frac{\sum_{r=0}^{j}w_r(z-r)}{w_j A_j},
+\qquad 0\le j<n .
+$$
+
+The formulas $\sum_r r w_r=C T_{k-2}$ and
+$w_r A_r=(r+1)w_{r+1}$ show that $z$ is the weighted mean
+of both $r$ and $A_r$. Every lower prefix has mean of $r$
+at most $z$ and mean of $A_r$ at least $z$. Its numerator
+therefore lies between zero and
+$\sum_{r\le j}w_r(A_r-r)=w_j A_j$. For a fixed matching
+of size $r$, the omitted pair is two isolated vertices with
+probability $A_r/C$ or an edge with probability $r/C$.
+The error is $[A_r q_r+r(1-q_{r-1})]/C$, with boundary zero
+terms omitted. Consecutive prefix sums and
+$w_{r-1}A_{r-1}=r w_r$ give numerator $z-r+r=z$.
+The full prefix sum is zero, giving the same formula at $r=n$.
+Thus every fixed matching attains the prior lower bound. $\square$
+

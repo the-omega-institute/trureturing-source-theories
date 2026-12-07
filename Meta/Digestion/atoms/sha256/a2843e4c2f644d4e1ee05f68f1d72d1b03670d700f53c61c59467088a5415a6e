@@ -1,0 +1,38 @@
+## 62. Exact Hodge counting with two omitted coordinates
+
+Fix $k\ge2$ labelled hidden vertices of mass $m>0$, one port of
+mass $m_0>0$, a common attachment conductance $a>0$, a positive
+port ground, and a common hidden ground $g\ge0$. The hidden
+graph is a matching $F$ with known conductance $c>0$ on every
+present edge. Its unknown size is in $\{0,\ldots,n\}$, where
+$n=\lfloor k/2\rfloor$. The stiffness is positive definite:
+a zero of its energy must vanish first at the grounded port and
+then at every attached vertex. The graph without reservoirs
+is connected with $k+1$ vertices and $k+|F|$ edges, so its degree-one
+Hodge kernel has dimension $|F|$. Positive mass and conductance
+scalings in the incidence matrix preserve its rank.
+
+Let $\lambda=(a+g)/m$, $\beta=2c/m$ and put
+$D(t)=e^{-\lambda t}(1-e^{-\beta t})/(2m)$.
+The port and hidden constant subspace is independent of the
+matching by §22. On its orthogonal complement the normalized
+stiffness is $\lambda I+(c/m)\sum_{\{i,j\}\in F}d_{ij}d_{ij}^\ast$
+with $d_{ij}=e_i-e_j$. These difference vectors are mutually
+orthogonal with squared norm two. Including the physical
+mass factors, the full heat matrix therefore satisfies
+
+$$
+H_F(t)-H_\varnothing(t)=-D(t)\sum_{\{i,j\}\in F}d_{ij}d_{ij}^\ast .
+\tag{62.1}
+$$
+
+For a selected set of coordinates one positive heat age reveals
+its active vertices and its internal matching edges through the
+diagonal and off-diagonal differences. These data also determine
+the full selected heat and resolvent matrices, since the latter
+replace $D(t)$ by its positive Laplace transform.
+
+Let $w_r=k!/((k-2r)!\,2^r r!)$ and $T_k=\sum_{r=0}^n w_r$,
+with $T_0=T_1=1$. These count size-$r$ and all labelled
+matchings, respectively.
+
