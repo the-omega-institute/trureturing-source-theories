@@ -1926,3 +1926,104 @@ commutes with the ancillary readout, so the same finite
 acceptance sandwich applies. $\square$
 
 ## 追加锚（本行以下为增补区）
+## 788. Finite-error bounds for the moving testing pairs
+
+The comparison in §785 uses $q>0$ as in §783. Here are the
+explicit finite-error estimates that carry it into §§786–787.
+For a positive reference of trace at most one, write the binary
+and two-null testing exponents as $E_{\mathrm{bin},N}$ and
+$E_{\mathrm{two},N}$ when the two binary problems are unitarily
+equivalent. For entropy and variance with this subnormalized
+reference, use its logarithm without an extra normalization.
+
+**Lemma 788.1 (Uniform finite comparison).**
+Suppose row $N$ has two faithful null densities unitarily
+exchanged by a symmetry fixing its common reference. Assume
+the single-copy normalized reference and null eigenvalues
+are bounded uniformly away from zero and the relative
+variance is bounded below by a positive constant. For each
+compact interval of rejection levels in $(0,1)$,
+
+$$
+E_{\mathrm{two},N}(e)=ND_N+\sqrt{NV_N}\,\Phi^{-1}(e)+O(\log N)
+$$
+
+uniformly in the row and in $e$ in that interval.
+
+**Proof.** First normalize the reference. Let $T_N^3$ be the
+third absolute centered moment of the overlap log-likelihood
+in Li's Theorem 5. If all normalized eigenvalues are bounded
+below by $\lambda>0$, the uncentered log-likelihood has absolute
+value at most $|\log\lambda|$. Thus $T_N^3\le(2|\log\lambda|)^3$
+and the variance is also bounded above. Li's explicit finite
+bounds shift the lower quantile argument by
+$-CT_N^3/(\sqrt N V_N^{3/2})$ and the upper argument by
+$(CT_N^3/V_N^{3/2}+2)/\sqrt N$. The additive upper remainder
+is $\log(2^9N^2)$. These shifts are uniformly $O(N^{-1/2})$
+and the inverse normal distribution function is Lipschitz on
+a slightly enlarged compact interval. This proves the uniform
+binary estimate row by row. Restoring the reference trace
+shifts $ND_N$ exactly and leaves $V_N$ unchanged.
+
+For $0<d<e$ take the two optimal binary effects $T_1,T_2$
+at $e-d$. Write $A=T_1+T_2$ and set $T=A(A+dI)^{-1}$.
+Operator monotonicity gives $T\ge T_i/(1+d)$ since
+$0\le T_i\le I$. Its acceptance for null $i$ is consequently
+at least $(1-e+d)/(1+d)\ge1-e$. Since $T\le A/d$,
+its type-II cost is at most $2/d$ times the binary optimum
+at $e-d$. A converse uses either null alone, giving the
+finite sandwich
+
+$$
+E_{\mathrm{bin},N}(e-d)-\log(2/d)
+\le E_{\mathrm{two},N}(e)\le E_{\mathrm{bin},N}(e).
+$$
+
+Taking $d=N^{-1}$ proves the assertion. $\square$
+[Li, Theorem 5 and equation (45)](https://arxiv.org/html/1208.1400v3#Thmtheorem5)
+
+**Corollary 788.2 (An error bound at finite cutoff).**
+In the polarized experiment, on any compact parameter set with
+$q_N$ in $(0,1)$ and the normalized references uniformly faithful,
+and on a compact interval of error levels, there is a constant $C$
+such that whenever both $\epsilon$ and $\epsilon-\delta$ lie
+in that interval,
+
+$$
+0\le E_{G,N}(\epsilon)-E_{\mathrm{joint},N}(\epsilon)
+\le |c|L+C\sqrt N\,\delta+C\log(2N).
+$$
+
+**Proof.** Apply Lemma 788.1 to the two-null geometric reference
+using the first-qubit symmetry and the positive first-qubit
+variance $v_q$ of §773. In the upper bound from (785.1), the
+change from $\epsilon$ to $\epsilon-\delta$ costs at most
+$C\sqrt N\,\delta+C\log(2N)$ by the quantile Lipschitz bound.
+For the deletion experiment the same symmetry and variance
+bound apply. The normalized geometric ancillary density and the
+deleted ancillary density both converge in operator norm to
+$(I+\ell_0Z)/2$ as $\theta_N\to0$. Continuity of the matrix
+logarithm on a uniformly faithful compact set gives the same
+limit for their variances. More explicitly, the limiting
+ancillary log difference is a scalar minus
+$(\operatorname{atanh}m+\operatorname{atanh}\ell_0)Z$.
+Its variance under $\tau_m$ is
+$(1-m^2)(\operatorname{atanh}m+\operatorname{atanh}\ell_0)^2$.
+The core variance adds because the two registers are in a
+product state. Theorem 786.1 then follows with the exact
+relative entropy separation of §783. At a fixed angle one
+can hold $K$ and $L/\sqrt N$ at sufficiently large constants
+so that $\delta<\epsilon/2$, giving a joint exponent
+$ND_G+O(\sqrt N)$. $\square$
+
+For §787 the dephasing acts on the entire ancillary string.
+It fixes both full product nulls and sends both alternatives
+to the same full joint density $Q_0^{\otimes N}\otimes D_N^{\otimes N}$
+in the retained experiment. In the full experiment it also
+keeps the shared appended reference label state. The common
+ordinary reverse changes the acceptance of each null separately
+by at most $N|p_N-w_N|\le1/N$ and preserves both alternatives
+exactly. These are the invariance and uniformity conditions
+needed for the scalar shift in Corollary 787.1.
+
+## 追加锚（本行以下为增补区）

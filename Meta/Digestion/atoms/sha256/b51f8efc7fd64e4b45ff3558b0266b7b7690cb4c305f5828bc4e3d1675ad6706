@@ -1,0 +1,44 @@
+**Corollary 788.2 (An error bound at finite cutoff).**
+In the polarized experiment, on any compact parameter set with
+$q_N$ in $(0,1)$ and the normalized references uniformly faithful,
+and on a compact interval of error levels, there is a constant $C$
+such that whenever both $\epsilon$ and $\epsilon-\delta$ lie
+in that interval,
+
+$$
+0\le E_{G,N}(\epsilon)-E_{\mathrm{joint},N}(\epsilon)
+\le |c|L+C\sqrt N\,\delta+C\log(2N).
+$$
+
+**Proof.** Apply Lemma 788.1 to the two-null geometric reference
+using the first-qubit symmetry and the positive first-qubit
+variance $v_q$ of §773. In the upper bound from (785.1), the
+change from $\epsilon$ to $\epsilon-\delta$ costs at most
+$C\sqrt N\,\delta+C\log(2N)$ by the quantile Lipschitz bound.
+For the deletion experiment the same symmetry and variance
+bound apply. The normalized geometric ancillary density and the
+deleted ancillary density both converge in operator norm to
+$(I+\ell_0Z)/2$ as $\theta_N\to0$. Continuity of the matrix
+logarithm on a uniformly faithful compact set gives the same
+limit for their variances. More explicitly, the limiting
+ancillary log difference is a scalar minus
+$(\operatorname{atanh}m+\operatorname{atanh}\ell_0)Z$.
+Its variance under $\tau_m$ is
+$(1-m^2)(\operatorname{atanh}m+\operatorname{atanh}\ell_0)^2$.
+The core variance adds because the two registers are in a
+product state. Theorem 786.1 then follows with the exact
+relative entropy separation of §783. At a fixed angle one
+can hold $K$ and $L/\sqrt N$ at sufficiently large constants
+so that $\delta<\epsilon/2$, giving a joint exponent
+$ND_G+O(\sqrt N)$. $\square$
+
+For §787 the dephasing acts on the entire ancillary string.
+It fixes both full product nulls and sends both alternatives
+to the same full joint density $Q_0^{\otimes N}\otimes D_N^{\otimes N}$
+in the retained experiment. In the full experiment it also
+keeps the shared appended reference label state. The common
+ordinary reverse changes the acceptance of each null separately
+by at most $N|p_N-w_N|\le1/N$ and preserves both alternatives
+exactly. These are the invariance and uniformity conditions
+needed for the scalar shift in Corollary 787.1.
+

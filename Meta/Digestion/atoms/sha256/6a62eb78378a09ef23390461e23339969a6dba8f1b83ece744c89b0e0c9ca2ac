@@ -1,0 +1,46 @@
+**Lemma 788.1 (Uniform finite comparison).**
+Suppose row $N$ has two faithful null densities unitarily
+exchanged by a symmetry fixing its common reference. Assume
+the single-copy normalized reference and null eigenvalues
+are bounded uniformly away from zero and the relative
+variance is bounded below by a positive constant. For each
+compact interval of rejection levels in $(0,1)$,
+
+$$
+E_{\mathrm{two},N}(e)=ND_N+\sqrt{NV_N}\,\Phi^{-1}(e)+O(\log N)
+$$
+
+uniformly in the row and in $e$ in that interval.
+
+**Proof.** First normalize the reference. Let $T_N^3$ be the
+third absolute centered moment of the overlap log-likelihood
+in Li's Theorem 5. If all normalized eigenvalues are bounded
+below by $\lambda>0$, the uncentered log-likelihood has absolute
+value at most $|\log\lambda|$. Thus $T_N^3\le(2|\log\lambda|)^3$
+and the variance is also bounded above. Li's explicit finite
+bounds shift the lower quantile argument by
+$-CT_N^3/(\sqrt N V_N^{3/2})$ and the upper argument by
+$(CT_N^3/V_N^{3/2}+2)/\sqrt N$. The additive upper remainder
+is $\log(2^9N^2)$. These shifts are uniformly $O(N^{-1/2})$
+and the inverse normal distribution function is Lipschitz on
+a slightly enlarged compact interval. This proves the uniform
+binary estimate row by row. Restoring the reference trace
+shifts $ND_N$ exactly and leaves $V_N$ unchanged.
+
+For $0<d<e$ take the two optimal binary effects $T_1,T_2$
+at $e-d$. Write $A=T_1+T_2$ and set $T=A(A+dI)^{-1}$.
+Operator monotonicity gives $T\ge T_i/(1+d)$ since
+$0\le T_i\le I$. Its acceptance for null $i$ is consequently
+at least $(1-e+d)/(1+d)\ge1-e$. Since $T\le A/d$,
+its type-II cost is at most $2/d$ times the binary optimum
+at $e-d$. A converse uses either null alone, giving the
+finite sandwich
+
+$$
+E_{\mathrm{bin},N}(e-d)-\log(2/d)
+\le E_{\mathrm{two},N}(e)\le E_{\mathrm{bin},N}(e).
+$$
+
+Taking $d=N^{-1}$ proves the assertion. $\square$
+[Li, Theorem 5 and equation (45)](https://arxiv.org/html/1208.1400v3#Thmtheorem5)
+

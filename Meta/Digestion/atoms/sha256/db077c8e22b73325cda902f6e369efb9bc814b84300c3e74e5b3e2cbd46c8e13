@@ -1,0 +1,10 @@
+## 788. Finite-error bounds for the moving testing pairs
+
+The comparison in §785 uses $q>0$ as in §783. Here are the
+explicit finite-error estimates that carry it into §§786–787.
+For a positive reference of trace at most one, write the binary
+and two-null testing exponents as $E_{\mathrm{bin},N}$ and
+$E_{\mathrm{two},N}$ when the two binary problems are unitarily
+equivalent. For entropy and variance with this subnormalized
+reference, use its logarithm without an extra normalization.
+
