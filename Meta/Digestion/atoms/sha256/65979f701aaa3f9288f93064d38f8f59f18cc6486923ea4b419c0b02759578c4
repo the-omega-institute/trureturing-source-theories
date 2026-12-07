@@ -1,0 +1,63 @@
+**Theorem 439.1 (Sharp balanced error asymptotics).**
+At $z=0$, uniformly in $a,t$ and the permitted common occupation phases,
+
+$$
+e_N^{\rm coll}(0)=\mathcal C c_0^N N^{-1/2}
+ \left(1+\frac{\mathcal D}{N}+O(N^{-2})\right),
+\qquad
+\mathcal C=1.173489932777\ldots,\qquad
+\mathcal D=-6.067080997935\ldots.
+$$
+
+There is a single coefficient for all integers $N$.
+
+**Proof.** The sufficient laws from §432 are $(8,1,39)/48$ and
+$(1,8,39)/48$. Under their normalized square-root tilt, a signed
+increment $Y$ has probabilities $v/2,v/2,1-v$ at $1,-1,0$.
+For $S_N=\sum_iY_i$ the exact error identity is
+
+$$
+e_N^{\rm coll}(0)=\frac{c_0^N}{2}\mathbb E q^{|S_N|}.
+$$
+
+With $\varphi(\theta)=1-v+v\cos\theta$, Fourier inversion gives
+
+$$
+\mathbb E q^{|S_N|}=\frac1{2\pi}\int_{-\pi}^{\pi}
+ \varphi(\theta)^N W(\theta)\,d\theta,\qquad
+W(\theta)=\frac{1-q^2}{1-2q\cos\theta+q^2}.
+$$
+
+Here $0<v<1/2$, so $\varphi$ is positive and its unique maximum
+on this interval is one at zero. In a fixed neighborhood of zero,
+
+$$
+\begin{aligned}
+\log\varphi(\theta)
+ &=-\frac{v\theta^2}{2}+\frac{(v-3v^2)\theta^4}{24}+O(\theta^6),\\
+W(\theta)
+ &=\frac{1+q}{1-q}\left(1-\frac{q\theta^2}{(1-q)^2}
+   +O(\theta^4)\right).
+\end{aligned}
+$$
+
+Outside that neighborhood the integral is exponentially small.
+Inside, set $x=\sqrt{Nv}\,\theta$ and first integrate over
+$|x|\le N^{1/10}$. Taylor's theorem bounds the remainder after
+the relative $1/N$ term by $O(N^{-2})$ times
+$(x^4+x^6+x^8)e^{-x^2/4}$. The rest of the neighborhood has a
+Gaussian tail of order $e^{-cN^{1/5}}$. Integration using the
+standard Gaussian second and fourth moments, one and three, gives
+
+$$
+\mathbb E q^{|S_N|}
+=\frac{1+q}{(1-q)\sqrt{2\pi Nv}}
+ \left[1+\frac1N\left(\frac{1-3v}{8v}
+ -\frac{q}{v(1-q)^2}\right)+O(N^{-2})\right].
+$$
+
+This proves the formula. The positive zero-increment probability
+makes the lattice span one and aperiodic. The error is literally the
+same scalar function of $N$ for all the nuisance parameters, which
+proves uniformity. $\square$
+

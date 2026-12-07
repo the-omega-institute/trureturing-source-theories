@@ -1,0 +1,117 @@
+**Theorem 436.1 (Stable signs and a binary converse).**
+Uniformly on $\mathcal Z$ and the full $a,t$ strip,
+
+$$
+\langle v_{+,z},K_3v_{+,z}\rangle>\frac{11}{500},\qquad
+\langle v_{-,z},K_3v_{-,z}\rangle<-\frac1{500}.
+$$
+
+Every sequential protocol with a binary POVM at each round, with
+arbitrary terminal decoding, has error
+
+$$
+e_N^{\rm bin}(z)\ge\frac14 B^N e^{-2(\log8)\sqrt N}.
+$$
+
+Its limsup error exponent is at most $-\log B$, less than the collective
+exponent by more than $19/1000$. Moreover
+
+$$
+\frac{e_N^{\rm bin}(z)}{e_N^{\rm coll}(z)}
+\ge\frac12\left(\frac{18981}{18620}\right)^N
+ e^{-2(\log8)\sqrt N}
+>\frac12 e^{(19/1000)N-(25/6)\sqrt N}.
+$$
+
+In particular the errors are strictly separated for every $N\ge50000$.
+Every pair with $0<|z|\le1/5000$ is noncommuting.
+
+**Proof.** First $\|K_3\|<7$ uniformly. All density eigenvalue ratios
+are at most $2701/99$, whose logarithm is less than $10/3$, and
+$99/10<\beta<10$. Thus the absolute normalized gaps of the rescaled
+kernel in §429 are below $3/5$ for the two warm modes and $7/5$ for
+the cold mode. The warm prefactor is $2^{27/5}<48$ and the cold
+prefactor is one. For each CAR jump, Cauchy–Schwarz gives
+
+$$
+\sum_{i,k}\sqrt{\lambda_i\lambda_k}
+ |\langle u_i,J_ju_k\rangle|^2
+\le\sqrt{q_j(1-q_j)}\le\frac12.
+$$
+
+The positive energy phase matrix $E$ therefore has norm less than
+$48(3/5)^6+(7/5)^6/2=187633/31250<7$. The entropy phase matrix
+$D$ is diagonal and nonnegative. The identity
+$R=\beta Q-S+\zeta$ from §429, with $Q\le3/2$, $S\ge0$ and
+$\zeta<1/3$, gives $R<46/3$. Since $e^{-\beta}<1/4096$,
+its rescaled norm is less than
+$(46/3)/[(99/10)(4095/4096)]<2$.
+The inequalities $-\|D\|I\le E-D\le\|E\|I$ prove the norm bound.
+
+Write $c_z=\cos\theta$, $d_z=\sin\theta$ and
+$\delta=\theta-\pi/4$. Then
+$|\sin\delta|\le|z|/\sqrt2$ and
+$\|v_{\pm,z}v_{\pm,z}^{\ast}-v_{\pm,0}v_{\pm,0}^{\ast}\|_1
+=2|\sin\delta|$. Each moment changes by less than
+$14|z|/\sqrt2<1/500$. Theorem 431.1 bounds the balanced minus
+expectation below $-1/250$. Its positive diagonal bounds and
+$o>(c_++c_-)/2+1/250$ bound the balanced plus expectation above
+$3/125$. This proves both stated signs. The active matrices have
+opposite nonzero off-diagonal entries and diagonal difference
+$7z/48$, so their commutator is nonzero when $0<|z|<1$.
+
+For the statistical bound put $d=7|\sin\delta|\le1/1000$.
+The active balanced blocks are at least $I_2/48$, and their
+perturbations have norm $(7/48)|\sin\delta|$. Hence
+
+$$
+(1-d)\rho_{\pm,0}\le\rho_{\pm,z}\le(1+d)\rho_{\pm,0}.
+$$
+
+Every binary outcome coefficient is consequently at least
+$(1-d)b_*$, where $b_*$ is from Theorem 433.1. For an elementary
+strict estimate set $f(u)=[8^u+47(40/47)^u]/48$. Convexity and
+$f'(1/2)<0$ give
+$f(u)\ge f(1/2)+f'(1/2)/2>19/20$ on $[0,1]$.
+The last comparison follows from rational enclosures of the two
+radicals and logarithms. Thus every such coefficient exceeds $B$.
+
+Here is the sequential converse in a form also used in §437.
+At a history $h$, write $p_h,q_h$ for the local laws and choose
+$u_h$ minimizing $c_h(u)=\sum_y p_h(y)^u q_h(y)^{1-u}$.
+Both state orders $\rho_{+,z}\le8\rho_{-,z}$ and
+$\rho_{-,z}\le8\rho_{+,z}$ hold. Discarding zero effects, all
+outcome likelihood ratios are therefore in $[1/8,8]$. If the laws
+differ, the endpoint derivatives of $c_h$ are strictly negative
+at zero and strictly positive at one, so its minimizer is interior.
+For equal laws choose $u_h=1/2$. Under the normalized conditional tilt
+
+$$
+r_h(y)=\frac{p_h(y)^{u_h}q_h(y)^{1-u_h}}{c_h(u_h)},\qquad
+\ell_h=\log(p_h/q_h),
+$$
+
+the conditional mean of $\ell_h$ is zero. The two sums
+$\sum_h(1-u_h)\ell_h$ and $\sum_hu_h\ell_h$ are centered
+martingales with variance at most $N(\log8)^2$ each.
+Chebyshev and the union bound place both absolute values below
+$2(\log8)\sqrt N$ on a set of tilted probability at least $1/2$.
+The two original path densities relative to the tilt are
+
+$$
+\left(\prod_hc_h(u_h)\right)e^{\sum_h(1-u_h)\ell_h},\qquad
+\left(\prod_hc_h(u_h)\right)e^{-\sum_hu_h\ell_h}.
+$$
+
+If every local coefficient is at least $b$, half the integral of
+the smaller density is at least $b^Ne^{-2(\log8)\sqrt N}/4$.
+Conditioning on the seed and then averaging preserves this bound.
+Take $b=B$ to obtain the binary converse.
+
+Finally $C(z)<931/1000$ on $\mathcal Z$, using
+$\sqrt2<99/70$. Thus
+$\log[B/C(z)]>\log(18981/18620)>361/18981>19/1000$.
+Use $\log8<25/12$ for the error ratio. At $N=50000$ its displayed
+exponent exceeds $16$ since $\sqrt{50000}<224$, and it increases
+thereafter. $\square$
+

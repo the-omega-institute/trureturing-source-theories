@@ -1,0 +1,21 @@
+## 435. The exact Chernoff law for the physical conjugate pair
+
+Keep the block $A$, the singleton masses and the occupation frame of
+§425. Their common sum $T$ acts outside occupations $(2,7)$ and has
+trace $13/16$. For $-1\le z\le1$ put
+
+$$
+c_z=\sqrt{(1+z)/2},\qquad d_z=\sqrt{(1-z)/2},\qquad
+v_{\pm,z}=c_z|2\rangle\pm d_z|7\rangle,\qquad
+\rho_{\pm,z}=T\oplus\frac{I_2+7v_{\pm,z}v_{\pm,z}^{\ast}}{48}.
+$$
+
+Thus $z$ is the imbalance of the $(2,7)$ block. All statements include
+the entire $a,t$ strip of §431. A common permitted occupation phase
+conjugates both states and the moment witnesses together. Set
+
+$$
+c_0=\frac{13}{16}+\frac{\sqrt2}{12},\qquad
+\kappa=1-c_0=\frac{9-4\sqrt2}{48},\qquad C(z)=c_0+\kappa z^2.
+$$
+

@@ -1,0 +1,9 @@
+## 439. The balanced lattice prefactor and its first correction
+
+Set $q=1/\sqrt8$ and $v=\sqrt2/(12c_0)$. Define
+
+$$
+\mathcal C=\frac{1+q}{2(1-q)\sqrt{2\pi v}},\qquad
+\mathcal D=\frac{1-3v}{8v}-\frac{q}{v(1-q)^2}.
+$$
+

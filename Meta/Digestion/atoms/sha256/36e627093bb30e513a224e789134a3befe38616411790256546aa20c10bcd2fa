@@ -1,0 +1,42 @@
+## 440. Sources, replay and scope of the extension
+
+Sections 435–439 were drafted by a separate Codex theory checking seat
+from the Wu worker's proof and exact replay and the independent
+noncommuting fidelity-gap draft on 7 December 2026. The source baseline
+is theory commit `3091c9c8f26520eb889c1ee1ee3e9d4d77ace38b`.
+The balanced exponent, exact risk and binary feedback theorem are reused
+from §§432–433. The moment margins are reused from §431, while §434
+retains its separate threshold statement. The finite-outcome argument
+uses the Wu worker's amplitude pair with squared overlap $s=z^2$.
+[Pinned theory volume](https://github.com/the-omega-institute/trureturing-source-theories/blob/3091c9c8f26520eb889c1ee1ee3e9d4d77ace38b/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VI.md)
+
+The worker replay passed rational logarithm and radical enclosures,
+the norm and binary-gap constants, a rational noncommuting physical
+block, exact balanced risks through $N=256$, and a separate
+$\mathbb Q(\sqrt2)$ tilted identity through $N=24$. The checking seat
+also replayed the overlap and fidelity identities and the explicit
+uniform constants of §437. The proofs above supply the asymptotic and
+sequential arguments. The interval cover behind §431 is a pinned
+input and was not independently rerun in this extension.
+
+At main commit `04811c0157ebaf6a743945d1ac29cfb8fadf49a8`, the
+existing Bhattacharyya module supplies general classical iid affinity
+bounds, and the Chernoff module supplies a zero criterion. Neither is
+an acceptance certificate for these quantum or sharp lattice claims.
+No Lean formalization or compilation is asserted.
+[Bhattacharyya module](https://github.com/the-omega-institute/trureturing/blob/04811c0157ebaf6a743945d1ac29cfb8fadf49a8/D5/S3/Estimation/BhattacharyyaExponent.lean)
+[Chernoff zero criterion](https://github.com/the-omega-institute/trureturing/blob/04811c0157ebaf6a743945d1ac29cfb8fadf49a8/D5/S3/Estimation/ErrorExponents/ChernoffInformationZeroCriterion.lean)
+
+The quantum Chernoff theorem, measurement data processing, fidelity
+comparison and classical sharp-asymptotic methods are established
+results. The new statements here are the explicit physical-family
+deductions and coefficients. The classical-feedback converse is also
+consistent with the established controlled-sensing theory.
+[Nitinawarat, Atia and Veeravalli, Controlled Sensing for Multihypothesis Testing](https://arxiv.org/abs/1205.0858v6)
+
+The all-exponent positivity on these states remains the result of §429.
+These discrimination statements do not prove the unrestricted signed
+Wu determinant conjecture. That broader problem remains open in this
+manuscript.
+[Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
+

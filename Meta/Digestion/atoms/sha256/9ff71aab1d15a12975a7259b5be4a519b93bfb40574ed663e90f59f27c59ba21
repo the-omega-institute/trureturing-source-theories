@@ -1,0 +1,14 @@
+## 437. A fidelity gap for every finite outcome budget
+
+Use exactly the pair $\rho_{\pm,z}$ above and the closed band
+$\mathcal Z_{\ast}=\{z\in\mathbb R\mid1/10000\le|z|\le1/5000\}$.
+Put $s=z^2$, $s_0=1/10^8$, $s_1=1/(25\cdot10^6)$ and $L=\log8$.
+Define the positive constants
+
+$$
+d_{\ast}=\frac{(9-4\sqrt2)^2s_0(1-s_1)}{864},\qquad
+\varepsilon=\frac{d_{\ast}}{2L},\qquad
+g=\min\left\{\frac{d_{\ast}}2,
+ \frac{\sqrt2(1-s_1)d_{\ast}^2}{96}\right\}.
+$$
+

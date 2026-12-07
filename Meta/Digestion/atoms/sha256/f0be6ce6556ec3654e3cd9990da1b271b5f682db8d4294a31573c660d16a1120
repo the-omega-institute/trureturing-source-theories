@@ -1,0 +1,5 @@
+## 438. A globally binary signed-counter measurement
+
+Return to $z=0$ and put $\Pi_{\pm}=v_{\pm,0}v_{\pm,0}^{\ast}$,
+$\Pi_0=I-\Pi_+-\Pi_-$ and $D_N=\sum_{i=1}^N(\Pi_+-\Pi_-)^{(i)}$.
+

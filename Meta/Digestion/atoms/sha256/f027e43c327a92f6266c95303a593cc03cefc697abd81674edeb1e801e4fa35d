@@ -1,0 +1,35 @@
+**Theorem 438.1 (A parity-preserving binary Helstrom measurement).**
+The two projectors
+
+$$
+E_+=\mathbf1_{[0,\infty)}(D_N),\qquad
+E_-=\mathbf1_{(-\infty,0)}(D_N)
+$$
+
+attain the collective optimal error for every $N$. They admit a
+coherent signed-counter realization with a single final binary readout.
+
+**Proof.** In a common eigenbasis the product likelihood ratio is
+$8^d$, where $d$ is the eigenvalue of $D_N$. Thus the sign test is
+the Helstrom test, with either assignment on ties. On a counter with
+labels $-N,\ldots,N$ let $S_+,S_-$ be inverse cyclic shifts and use
+
+$$
+V_i=\Pi_+^{(i)}\otimes S_+
+   +\Pi_-^{(i)}\otimes S_-
+   +\Pi_0^{(i)}\otimes I.
+$$
+
+These are unitaries. Starting at zero, every reachable partial count
+lies between $-i$ and $i$, so no cyclic wrap occurs during the $N$
+updates. The final sign measurement induces precisely $E_+,E_-$.
+Occupations $2=010$ and $7=111$ both have odd fermion parity.
+The projectors, controlled shifts with an even ancilla, and induced
+measurement therefore preserve parity. $\square$
+
+The source states and this implementation require coherence between
+particle numbers one and three. The counter retains quantum memory
+until its final readout. Measuring the three local phase outcomes and
+decoding their count gives the same risk, as in §432. The global binary
+readout therefore coexists with the binary classical-feedback gap.
+
