@@ -1,0 +1,16 @@
+**Theorem 25.2 (Exact inverse thresholds and their cluster interval).** For any positive real tolerance $\epsilon$ define
+
+$$
+K_{\le}(\epsilon)=\min\{N\ge1\mid L_N-L\le\epsilon\},\qquad
+K_{<}(\epsilon)=\min\{N\ge1\mid L_N-L<\epsilon\}.
+\tag{25.13}
+$$
+
+Both minima are finite. Set $E_{\mathrm B}=h/2-L$ and $E_9=(4h+D_0)/9-L$. Then $E_{\mathrm B}>E_9>E_1>E_2>\cdots>0$. The following table gives every inverse cutoff, including the initial exceptions.
+
+| Cutoff | Condition for $K_{\le}(\epsilon)$ | Condition for $K_{<}(\epsilon)$ |
+| --- | --- | --- |
+| $1$ | $E_{\mathrm B}\le\epsilon$ | $E_{\mathrm B}<\epsilon$ |
+| $9$ | $E_9\le\epsilon<E_{\mathrm B}$ | $E_9<\epsilon\le E_{\mathrm B}$ |
+| $10$ | $E_1\le\epsilon<E_9$ | $E_1<\epsilon\le E_9$ |
+| $m_n$, $n\ge2$ | $E_n\le\epsilon<E_{n-1}$ | $E_n<\epsilon\le E_{n-1}$ |

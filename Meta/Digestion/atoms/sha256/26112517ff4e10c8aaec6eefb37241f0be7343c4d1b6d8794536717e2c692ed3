@@ -1,0 +1,90 @@
+**Theorem 25.1 (Every cutoff cluster value).** The complete set of subsequential limits as integer $N$ tends to infinity is
+
+$$
+\operatorname{Acc}_{N\to\infty}N^2(L_N-L)
+=\left[\frac{D}{4\sqrt2},\frac{D(17+12\sqrt2)}{4\sqrt2}\right]
+=[\mathcal A,\lambda^2\mathcal A].
+\tag{25.3}
+$$
+
+Both endpoints and every intervening real number occur. Thus the ratio of the limsup to the liminf is $17+12\sqrt2$, and there is no constant $C$ with $L_N-L\sim C/N^2$.
+
+Proof. Define
+
+$$
+(p_0,q_0)=(0,1),\qquad
+(p_{n+1},q_{n+1})=(p_n+q_n,4p_n+5q_n),\qquad
+\ell_n=p_n/q_n,\quad z_n=q_nb-p_n,\quad m_n=2q_n-p_n.
+\tag{25.4}
+$$
+
+Induction using $4b^2+4b=1$ and $1-4b=\rho$ gives
+
+$$
+q_n^2-4p_nq_n-4p_n^2=1,\qquad z_n=b\rho^n\in(0,1).
+\tag{25.5}
+$$
+
+Consequently $p_n=\lfloor q_nb\rfloor$ and $\ell_n$ is reduced. The upper fraction $u_n=q_n/[4(p_n+q_n)]$ satisfies
+
+$$
+\ell_n<b<u_n,\qquad
+q_n^2-4p_n(p_n+q_n)=1,\qquad
+q_n-4(p_n+q_n)b=4bz_n>0.
+\tag{25.6}
+$$
+
+Its mediant with $\ell_n$ is exactly $\ell_{n+1}$ and lies below $b$ by (25.5). This proves exhaustiveness of the records as follows. For reduced Farey neighbors $p/q<r/s$ with $rq-ps=1$, any reduced $x/y$ strictly between them has positive integers $A=ry-sx$ and $B=qx-py$ and satisfies $(x,y)=A(p,q)+B(r,s)$. Hence $y\ge q+s$, with equality only for the mediant. Apply this to the two fractions in (25.6). Every rational strictly improving $\ell_n$ while remaining below $b$ has reduced denominator at least $q_{n+1}$. Reduction only lowers a candidate denominator. The new record occurs at $q_{n+1}$ itself. Starting from $\ell_0=0$, induction therefore lists every strict record of $\lfloor qb\rfloor/q$, over all positive denominators.
+
+The order of these records persists under the physical cutoff. For each positive integer $q$, the change in $\lfloor qb\rfloor$ when $q$ increases by one is either zero or one. Thus $d(q)=2q-\lfloor qb\rfloor$ strictly increases. A shortest positive-excess subword of $q$ macros in the argument of §21 has $\lfloor qb\rfloor-1$ letters $A$ and $q-\lfloor qb\rfloor+1$ letters $B$. It starts and ends at a $B$ guard. It retains every intervening pad and omits the final $B_2$. Its physical length is exactly
+
+$$
+2(q-\lfloor qb\rfloor+1)+(\lfloor qb\rfloor-1)-1
+=2q-\lfloor qb\rfloor=d(q).
+\tag{25.7}
+$$
+
+This is the activation length used in (25.2). Therefore
+
+$$
+s_N=\ell_n\quad\hbox{for }m_n\le N\le m_{n+1}-1.
+\tag{25.8}
+$$
+
+For $N=1$ the maximum is also zero. The first pairs $(p_n,q_n,m_n)$ are $(0,1,2)$, $(1,5,9)$, $(6,29,52)$, $(35,169,303)$ and $(204,985,1766)$. For the full game the first $F(\ell_1)$ plateau starts at $10$, since $N=9$ has the separate value above. The next complete plateaus are $52\le N\le302$ and $303\le N\le1765$. A new record is already active at $N=m_{n+1}$. It persists at $N=m_{n+1}+1$. [Physical obstruction and attaining mechanical words, §21](#21-exact-finite-cutoff-pressure-of-the-two-letter-paths)
+
+For $n\ge1$ put $E_n=F(\ell_n)-L$. Direct subtraction gives
+
+$$
+F(s)-F(b)=\frac{D(b-s)}{(2-s)c},\qquad
+E_n=\frac{Dz_n}{cm_n}>0.
+\tag{25.9}
+$$
+
+These errors strictly decrease to zero. The exact Pell identity
+
+$$
+(q_n+2p_n)+q_nt=(1+t)\lambda^n,\qquad
+(q_n+2p_n)^2-2q_n^2=-1
+\tag{25.10}
+$$
+
+implies $q_{n+1}/q_n\to\lambda$ and $\ell_n\to b$. Rationalizing the latter difference gives
+
+$$
+q_n^2(b-\ell_n)
+=\frac{1}{2\bigl(t+(q_n+2p_n)/q_n\bigr)}\longrightarrow\frac1{4t}.
+\tag{25.11}
+$$
+
+Since $m_n/q_n=2-\ell_n\to c$, (25.9) yields
+
+$$
+m_n^2E_n\longrightarrow\mathcal A,\qquad
+\frac{m_{n+1}}{m_n}\longrightarrow\lambda,\qquad
+(m_{n+1}-1)^2E_n\longrightarrow\lambda^2\mathcal A.
+\tag{25.12}
+$$
+
+For any sequence of cutoffs tending to infinity, its plateau index tends to infinity and $1\le N/m_n\le(m_{n+1}-1)/m_n$. Thus every finite accumulation value lies in the interval in (25.3), and the same bounds exclude divergence. Conversely choose any $1<x<\lambda$ and set $N_n=\lfloor xm_n\rfloor$. Eventually this cutoff lies in plateau $n$ and $N_n^2(L_{N_n}-L)\to\mathcal A x^2$. The endpoint choices are $N_n=m_n$ and $N_n=m_{n+1}-1$. The image of $[1,\lambda]$ under $x\mapsto\mathcal A x^2$ is the entire interval in (25.3). This proves the no-gap assertion. $\square$
+

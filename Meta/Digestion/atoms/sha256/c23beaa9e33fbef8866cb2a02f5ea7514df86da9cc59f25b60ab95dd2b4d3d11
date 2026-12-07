@@ -1,0 +1,46 @@
+**Theorem 25.2 (Exact inverse thresholds and their cluster interval).** For any positive real tolerance $\epsilon$ define
+
+$$
+K_{\le}(\epsilon)=\min\{N\ge1\mid L_N-L\le\epsilon\},\qquad
+K_{<}(\epsilon)=\min\{N\ge1\mid L_N-L<\epsilon\}.
+\tag{25.13}
+$$
+
+Both minima are finite. Set $E_{\mathrm B}=h/2-L$ and $E_9=(4h+D_0)/9-L$. Then $E_{\mathrm B}>E_9>E_1>E_2>\cdots>0$. The following table gives every inverse cutoff, including the initial exceptions.
+
+| Cutoff | Condition for $K_{\le}(\epsilon)$ | Condition for $K_{<}(\epsilon)$ |
+| --- | --- | --- |
+| $1$ | $E_{\mathrm B}\le\epsilon$ | $E_{\mathrm B}<\epsilon$ |
+| $9$ | $E_9\le\epsilon<E_{\mathrm B}$ | $E_9<\epsilon\le E_{\mathrm B}$ |
+| $10$ | $E_1\le\epsilon<E_9$ | $E_1<\epsilon\le E_9$ |
+| $m_n$, $n\ge2$ | $E_n\le\epsilon<E_{n-1}$ | $E_n<\epsilon\le E_{n-1}$ |
+
+In particular, for $n\ge2$ the exact equality boundary has
+
+$$
+K_{\le}(E_n)=m_n,\qquad K_{<}(E_n)=m_{n+1}.
+\tag{25.14}
+$$
+
+At $E_2$, these values are $52$ and $303$. At the initial error $E_1$ they are $10$ and $52$. As positive $\epsilon$ tends to zero,
+
+$$
+\begin{aligned}
+\operatorname{Acc}_{\epsilon\downarrow0}\epsilon K_{\le}(\epsilon)^2
+&=\operatorname{Acc}_{\epsilon\downarrow0}\epsilon K_{<}(\epsilon)^2
+=[\mathcal A,\lambda^2\mathcal A],\\
+\operatorname{Acc}_{\epsilon\downarrow0}\sqrt\epsilon K_{\le}(\epsilon)
+&=\operatorname{Acc}_{\epsilon\downarrow0}\sqrt\epsilon K_{<}(\epsilon)
+=[\sqrt{\mathcal A},\lambda\sqrt{\mathcal A}].
+\end{aligned}
+\tag{25.15}
+$$
+
+These sets remain the same if tolerances are restricted to positive elements of $\mathbb Q(\sqrt2)$. Neither inverse convention admits an equivalent $C/\sqrt\epsilon$ with a constant $C$.
+
+Proof. The staircase and the exceptional values give the table directly. The first strict comparison follows from $h-2D_0>0$, the second from $D_0-A_0=a/6>0$, and the rest from the strict increase of $\ell_n$. On the $n$th small-tolerance interval, the normalized quantity is $\epsilon m_n^2$. Its two limiting endpoint values are $E_nm_n^2\to\mathcal A$ and $E_{n-1}m_n^2\to\lambda^2\mathcal A$. These bounds capture every possible cluster value. For any $1<r<\lambda^2$, take $\epsilon_n=rE_n$. Since $E_{n-1}/E_n\to\lambda^2$, these tolerances eventually belong to the required open interval for both conventions, and $\epsilon_nm_n^2\to r\mathcal A$. For the endpoints, $\epsilon=E_n$ yields the lower endpoint for $K_{\le}$ and the upper endpoint for $K_{<}$. Tolerances $(1+1/n)E_n$ give the lower endpoint for $K_{<}$, and $(1-1/n)E_{n-1}$ give the upper endpoint for $K_{\le}$ for all sufficiently large $n$. Square roots give the second interval. To stay in the payoff field, replace a real $r$ by rational $r_n\to r$ inside $(1,\lambda^2)$. Each $E_n$ already belongs to that field, as do the stated endpoint-approaching tolerances. $\square$
+
+The new conclusions are the exhaustive Farey record description, exact persistence at physical activation lengths, the full no-gap cluster interval and the inverse threshold laws. They are deductions from the repository's exposed six-edge construction and exact staircase. The archived exact replay checks all denominators and physical cutoffs through $2000$, the activation examples at $9$ and $52$, and literal zero-row scores for the first two positive record slopes. These finite checks accompany the all-index arguments above. No Lean verification is asserted. [Intrinsic pressure, §18](#18-the-exact-pressure-avoiding-all-rank-one-products) · [Full-family equality, §24](#24-exact-full-game-pressure-at-every-finite-cutoff)
+
+The inverse cost measures required physical cutoff length. The unrestricted value of this same game remains $V=h/2$ by §17. The interval of normalized limits is a different object from the value of an input game. Its containing numbers outside the payoff field gives no conclusion about universal field membership or an exact algorithm for the original question. [Meyerovitch and Young v1, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
