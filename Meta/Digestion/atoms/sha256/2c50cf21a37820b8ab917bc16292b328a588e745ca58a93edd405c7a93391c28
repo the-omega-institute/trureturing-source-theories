@@ -1,0 +1,29 @@
+**Theorem 755.1 (necessary and sufficient spectral tail condition).** For any triangular sequence of actual cell data indexed by $N\to\infty$,
+$$
+ Nd_N\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ \tau_N\longrightarrow0\quad\text{and}\quad
+ \lim_{M\to\infty}\limsup_{N\to\infty}NT_{M,N}=0.
+ \tag{755.2}
+$$
+For every fixed $M>0$, the right side can equivalently be replaced by $\tau_N\to0$ together with $NT_{M,N}\to0$.
+
+**Proof.** Normalization of the two overlap laws gives
+$$
+ d=\sum_{b_{ij}>0}b_{ij}\phi(s_{ij}),\qquad
+ H^2=\sum_{b_{ij}>0}b_{ij}(\sqrt{s_{ij}}-1)^2.
+$$
+Splitting at $e^M$ and using (754.6) gives the finite bounds
+$$
+ T_M\leq d\leq c_MH^2+T_M\leq2c_MV+T_M.
+ \tag{755.3}
+$$
+The matched criterion of Theorem 750.1 follows from its explicit inequalities
+$$
+ 1-(1-V)^{N/4}\leq\tau_N\leq\sqrt{1-(1-V)^{2N}}\leq\sqrt{2NV}.
+ \tag{755.4}
+$$
+Thus $\tau_N\to0$ is equivalent to $NV_N\to0$. If $Nd_N\to0$, (754.2) and $T_M\leq d$ prove every asserted condition. Conversely, matched convergence and (755.3) imply $\limsup_NNd_N\leq\limsup_NNT_{M,N}$ for each fixed $M$. Letting $M\to\infty$ proves (755.2). The same inequality proves sufficiency of the fixed-threshold formulation. Its necessity again follows from $T_M\leq d$. $\square$
+
+These spectral ratios compare the source with its actual decoded source. The overlap laws are auxiliary finite probability laws determined by the two spectral resolutions. The identities above include coherent sources and singular supports. Section 756 supplies faithful examples in which every fixed positive spectral tail carries the entire limiting entropy charge.
+

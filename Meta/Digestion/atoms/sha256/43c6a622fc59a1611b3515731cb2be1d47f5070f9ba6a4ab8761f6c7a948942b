@@ -1,0 +1,10 @@
+## 755. An exact spectral tail criterion for entropy preservation
+
+For the overlap laws (754.3), put $s_{ij}=a_{ij}/b_{ij}$ on $b_{ij}>0$ and $\phi(s)=s\log s-s+1$, with $\phi(0)=1$. For $M>0$ define
+$$
+ T_M=\sum_{b_{ij}>0}b_{ij}\phi(s_{ij})\mathbf1_{\{s_{ij}>e^M\}},\qquad
+ c_M=\max_{0\leq s\leq e^M}\frac{\phi(s)}{(\sqrt s-1)^2}.
+ \tag{755.1}
+$$
+The quotient has its continuous value $2$ at $s=1$, so $c_M<\infty$. Atoms with $b_{ij}=0$ contribute zero throughout.
+
