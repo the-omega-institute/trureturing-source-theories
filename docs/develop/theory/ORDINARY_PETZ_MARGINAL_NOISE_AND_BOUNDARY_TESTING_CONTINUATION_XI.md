@@ -4659,3 +4659,39 @@ The projection $E$ consists of both retained directions on $e_3$, supporting bot
 Any projection reducing both $N$ and the physical retained projections and containing the actual two bridge ranges contains both retained directions on $e_1$. Apply $N$ to the two supported directions on $e_3$ and take the opposite retained projections to obtain those on $e_1$. Thus its active relative coherence is at least $\kappa$. Taking $r=h^2=e^{-n^2}$, $\kappa=1-e^{-n^3}$ and $t=n^{-1}$ satisfies the hypotheses of this theorem and violates the logarithmic rate of Theorem 899.1 for every such reducing projection. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 901. Degenerating comparison with the pinched tail
+
+**Corollary 901.1 (Coefficient six with increasing relative mixing).** In Theorem 900.1 allow the lower comparison $N\ge c N_{\mathrm p}$ to vary with $0<c\le1$. Set $\rho=1/c$, $\Omega=\omega_E+\log\rho$, and let $\eta$ measure the actual bridge as in that theorem. Assume
+$$
+\omega_E+\rho=o\!\left(\min\{\log(1/r),\log(1/h^2)\}\right),\qquad
+\eta\sqrt{\Omega}\longrightarrow0 .
+$$
+Then both conclusions of Theorem 900.1 hold, including the uniform common finite-copy bound and the extension to supported singular reference states.
+
+*Proof.* Use the notation of §900. The operator log comparison with $D'$ now costs $C\Omega$. The inactive block still matches $N_{\mathrm p}$ there, and the active comparison orbit of a low input stays in the low physical space. Proposition 895.1 and the same orbit proof therefore retain $R_b=c_b t^2\|G\|_2^2/\Omega$ after restricting the integral to $\xi\le1$, since $r\Omega\to0$. The actual Schur upper comparison uses $\eta$ as before.
+
+Write $m_0=\omega_E+\rho$ and use depth $d=\sqrt{m_0\ell}$ in the active spectral split of $N_{\mathrm p}$, with $\ell=\log(1/r)-C_0$ and $\Lambda=\log(1/h^2)$. Then $m_0=o(m)$ for $m=\min(d,\Lambda)$ and $d=o(\ell)$. When the shallow subspace is present, $h^2e^{-d}\le 2r$ implies $d=o(\Lambda)$. Thus the active completion of §897 with the new reverse budget is valid, since the log error on $E$ has size $O(\omega_E)$ and the reverse squared amplitude obeys $\|V\|_2^2\le C h^2\Omega R_b$. In the notation of §900, denote the sum of retained energies before including the mixed shallow increment by $\mathscr P$. The deep energy $R_D'$ is a fixed positive constant times $m\|UE_D\|_2^2$.
+
+The relative norm of $W=N-N_{\mathrm p}$ in the $N_{\mathrm p}$ coordinates is at most one, since it is an off-diagonal part of a positive two-block matrix with normalized diagonal blocks equal to identity. Tracking $R\le \rho R_{\mathrm p}$ in the two comparison proofs of §900 gives
+$$
+\|\delta k(f)\|_2^2\le C\rho Z(f),\qquad
+0\le T_N(f)-T_{\mathrm p}(f)\le C\rho Z(f).
+$$
+For $q=f_D+g+f_{\rm err}$, the estimates there give
+$$
+\rho Z(q)\le C\rho\left(\|UE_D\|_2^2+h^2\Omega R_b+t^4a^2 r\right)=o(\mathscr P).
+$$
+Here $\rho=o(m)$, $h^2\rho\Omega\to0$ and $ta=O(\sqrt{\mathscr P})$. Put $I_S=T_N(f_S)-T_{\mathrm p}(f_S)\ge0$. Cauchy–Schwarz in the positive quadratic comparison gives
+$$
+T_N(f_S+q)-T_{\mathrm p}(f_S+q)\ge I_S-o(\mathscr P+I_S).
+$$
+This keeps the actual shallow energy even when $I_S/T_S^{\mathrm p}$ is unbounded.
+
+The unweighted pinched centre has the stronger bound $\sqrt\rho\,\|k_{\mathrm p}L^{-1}\|_2=o(\sqrt{\mathscr P})$. For the deep centre use $C\|UE_D\|_2+C\delta\sqrt{T_S^{\mathrm p}}$ from §897 with $\rho=o(m)$ and $\delta^2=e^d r(1+\log(1/r))$. The shallow centre costs at most $C\sqrt{1+d}\sqrt{T_S^{\mathrm p}}/\ell$, and $\rho(1+d)/\ell^2\to0$. The reverse centre costs $C(1+\Lambda)\sqrt{h^2\Omega R_b}$, and multiplying by $\sqrt\rho$ still gives $o(\sqrt{R_b})$. The graph correction has unweighted linear-integral norm $o(\sqrt{\mathscr P})$ and is then multiplied by $L^{-1}$, of norm at most $1/\ell$. The actual change in the linear integral has norm $O(\sqrt{\rho\mathscr P})$. The fitted-energy change is therefore $o(\mathscr P)$ by the centre bound and $\rho/\ell\to0$. The actual centre still tends to zero relative to $\sqrt{\mathscr P}$. Completing the full source square gives $\Delta\ge(1-o(1))(\mathcal H+\mathscr E)$ with the main, deep and reverse energies, actual shallow energy $T_N(f_S)$ and global centred source penalty in $\mathscr E$.
+
+The final root estimates in §900 use the actual shallow energy and relative bridge size. The absolute weighted remainder and quadratic return cost $C\eta\sqrt{\Omega\mathscr E}$ as in §§897–898, and the reverse linear suppression and purification row rotation are valid because $(h+\sqrt r)\sqrt\Omega\to0$ and $t\sqrt\Omega\to0$. No upper comparison of $T_N(f_S)$ to $T_S^{\mathrm p}$ is needed. The single full-space trace contraction yields the same coefficient and the common physical channel yields the same tensorized bound. The supported regularization preserves $c$ and the measured hypotheses, so §900 gives the singular case.
+
+For an example with degenerating comparison for the specified split, in §900 choose $\zeta=(1-c)\sqrt{1-\kappa}$ instead of its fixed quarter fraction. In the $D$-normalized coordinates the inactive $e_1$ retained pair has eigenvalues $1\pm\kappa$, and the cross block to $e_3$ is $\zeta$ times the two-coordinate interchange. Thus the relative cross-block norm is exactly $1-c$ and the optimal lower comparison with $N_{\mathrm p}$ for this $E$ is $c$. Take $r=h^2=e^{-n^2}$, $\kappa=1-e^{-n^3}$, $c=1/n$ and $t=n^{-2}$. The active comparison has $\omega_E=1$, and $\eta=O(t\sqrt n)$ by $N\ge cN_{\mathrm p}$. The main and bridge choices of §900 preserve positivity and the two actual marginals, and the isolated second flag again gives positive loss. Here $\Omega=1+\log n$ and both rate hypotheses hold. $\square$
+
+## 追加锚（本行以下为增补区）
