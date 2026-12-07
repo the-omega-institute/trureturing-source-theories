@@ -1,0 +1,37 @@
+**Theorem 417.1 (Fourier positivity).** Let $U$ be the
+three-dimensional Fourier unitary of §414 and let $W$ be any
+diagonal unitary. For every $A=WU\operatorname{diag}(\lambda_i)U^*W^*$
+with $\lambda_i\ge0$, the inequality (415.1) and the strengthened
+determinant (415.2) hold for every physical real $p>1$, finite
+thermal tuple, and actual $B_\phi$ and singleton masses of §411.
+
+**Proof.** Rearrange the three values $f_i=f(\lambda_i)$ increasingly,
+and put $M=f_3-f_1$. Fourier orthogonality gives
+$$
+|z|^2=\frac{f_1^2+f_2^2+f_3^2-f_1f_2-f_1f_3-f_2f_3}{9}
+=\frac{M^2-(f_2-f_1)(f_3-f_2)}9\le M^2/9.
+$$
+The diagonal unitary only changes the phase of $z$.
+Every positive power of $A$ has uniform occupation diagonals.
+
+Choose the singleton eigenvalue with probability $1/3$ for
+each of the three eigenvalues. Assign the two remaining
+eigenvalues to the plane vectors
+$(|0\rangle\pm\eta|5\rangle)/\sqrt2$ in descending order,
+where $|\eta|=1$. This is an isospectral ensemble with the correct
+power diagonals and mean weighted off-diagonal entry
+$$
+\frac{\eta}{6}\big[(f_2-f_1)+(f_3-f_1)+(f_3-f_2)\big]
+=\eta M/3.
+$$
+Mix opposite values of $\eta$ in the direction of $z$ to attain
+$z$, using the preceding bound. The case $z=0$ uses equal opposite
+phases, which also works if $M=0$. The power diagonals preserve
+all one-edge mixed traces and the Gibbs field. The double
+interface uses the single weighted moment $z$, which is also
+preserved. The spectrum preserves entropy. Keeping the actual
+$B_\phi$ and the singleton masses, each comparison state has the
+single fixed difference $101$. Apply continuation III Theorem
+145.1 and average. This proves (415.1) for all phases and strengths.
+The Rayleigh quotient of §411 then gives (415.2). $\square$
+

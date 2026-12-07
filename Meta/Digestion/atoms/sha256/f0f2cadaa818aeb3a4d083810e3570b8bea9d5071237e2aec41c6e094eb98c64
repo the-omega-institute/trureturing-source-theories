@@ -1,0 +1,10 @@
+## 417. The weighted interface moment on the full Fourier family
+
+For fixed $B$ spectrum $h,l$ and physical parameters as in §411,
+define the increasing function
+$$
+f(x)=t_2^{p-1}(h^{1/p}-l^{1/p})x^{1-1/p}
+ +t_2(h^{1-1/p}-l^{1-1/p})x^{1/p}.
+$$
+Thus the actual phase coupling is $z=(f(A))_{5,0}$.
+
