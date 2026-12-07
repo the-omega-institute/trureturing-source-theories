@@ -2035,3 +2035,102 @@ $$
 *Proof.* Use the same Hermitian contraction in the dual of §837 for both terms. The arithmetic pair weights contribute at most $1/2$ to the dual as in Theorem 847.2. The sum of the added terms in Lemma 860.1 is at most $9a/10$, since opposite orientations exchange the off-diagonal entries and the rows of the contraction block have squared norm at most one. The coherence cost is at most $\gamma$. Multiply the resulting bound by four and use $\gamma\le b$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 861. A rational certificate for the remaining one-sided comparison above eleven
+
+**Lemma 861.1 (Uniform tangent comparison for $D\ge11$).** In the notation and orientation of Lemma 860.1, if $D\ge11$ then
+$$
+S\le C+\frac{49a}{50}\,x\operatorname{diag}(1,0).
+$$
+Consequently the supremum of the separated-angle tangent score is at most $6-2a/25$ at these retained populations.
+
+*Proof.* Use §845 off the band $D-8\le\lambda\le D+6$ and normalize $x=1$, $y=e^{-\lambda}$ on the band. Put $w=\sqrt y$, $g(z)=(1-e^{-z})/z$ for $z>0$ with $g(0)=1$, and $\rho=49/50$. In this proof $b>999/1000$. When $\lambda\le D$, write $t=D-\lambda$ so $m_1=by g(t)$, $0\le t\le8$, and define the signed coefficient $Q=-\lambda v_1/w$. Then
+$$
+Q=b[(1-w)(1+w e^{-t})-\lambda w g(t)],
+\qquad
+\lambda d\ge D/(D+\lambda)-y-\lambda m_1.
+$$
+If $Q>0$ and $Q w<\lambda d$, the identities in §860 imply
+$$
+S_{22}\le l-|v_1|,\qquad
+|S_{12}|=|v_1|(1-|v_1|/d).
+$$
+For the target surcharge $\rho a$, the available first diagonal after subtracting $m_1$, divided by $y$, is
+$$
+b\big[(\rho+1/2)e^{-t}+1/2-g(t)\big].
+$$
+This is at least $b\rho/(1+3\rho)$ by the logarithmic-mean deficit inequality of §847 and completion of the square. The bracket is increasing for $t\ge3$, since its derivative is positive exactly when $e^t>(\rho+1/2)t^2+t+1$. The last inequality and its first two derivative comparisons follow at $t=3$ from $e^3>20$ and then persist.
+
+For $3\le\lambda\le10$ use the $448$ intervals $[L,U]$ given by $L=3+j/64$, $U=L+1/64$, $0\le j<448$. Set $T=11-U$. The bounds on each interval are
+$$
+\begin{aligned}
+d_-&=\frac{11}{11+U}-w_{\max}^2(1+U g(T)),&
+d_+&=1-\frac{998}{1000}\frac{L}{2L+8},\\
+Q_-&=b_0(1-w_{\max}-U w_{\max}g(T)),&
+Q_+&=1-w_{\min}(1-e^{-T}+L g(8)),\\
+H_-&=b_0/2-g(L)+Q_-w_{\min}/U,\qquad
+& b_0&=999/1000,\quad w_{\min}=e^{-U/2},\quad w_{\max}=e^{-L/2}.
+\end{aligned}
+$$
+Here $d_-\le\lambda d\le d_+$, $Q_-\le Q\le Q_+$ and $H_-\le C_{22}-S_{22}$. For the upper bound on $\lambda d$ use $b-ay>998/1000$ and $D+\lambda\le2\lambda+8$. The lower bounds $Q_->0$ and $Q_+w_{\max}<d_-$ justify the preceding sign conditions. Thus the total first-diagonal Schur loss divided by $y$ is at most
+$$
+\frac{Q_+^2}{L d_-}
++\frac{Q_+^2(1-Q_- w_{\min}/d_+)^2}{L^2 H_-}.
+$$
+The following rational calculation verifies the sign conditions and bounds this loss by $999/1000$ of the available lower budget on every interval. It uses only the positive exponential series and a geometric bound on its remaining terms.
+
+```python
+from fractions import Fraction as Q
+
+def exp_minus(z):
+    term = partial = Q(1)
+    for i in range(1, 33):
+        term *= z / i
+        partial += term
+    remainder = term * z / 33 / (1 - z / 34)
+    return 1 / (partial + remainder), 1 / partial
+
+def g_bounds(z):
+    lower, upper = exp_minus(z)
+    return (1 - upper) / z, (1 - lower) / z
+
+b0, rho = Q(999, 1000), Q(49, 50)
+g8_lo, _ = g_bounds(Q(8))
+for j in range(448):
+    L = 3 + Q(j, 64)
+    U = L + Q(1, 64)
+    T = 11 - U
+    w_min, _ = exp_minus(U / 2)
+    _, w_max = exp_minus(L / 2)
+    t_lo, t_hi = exp_minus(T)
+    _, gT_hi = g_bounds(T)
+    _, gL_hi = g_bounds(L)
+    d_lo = 11 / (11 + U) - w_max**2 * (1 + U * gT_hi)
+    d_hi = 1 - Q(998, 1000) * L / (2 * L + 8)
+    q_lo = b0 * (1 - w_max - U * w_max * gT_hi)
+    q_hi = 1 - w_min * (1 - t_hi + L * g8_lo)
+    margin = b0 / 2 - gL_hi + q_lo * w_min / U
+    assert d_lo > 0 and 0 < q_lo <= q_hi and margin > 0
+    assert q_hi * w_max < d_lo
+    ratio = q_lo * w_min / d_hi
+    loss = q_hi**2 / (L * d_lo)
+    loss += q_hi**2 * (1 - ratio)**2 / (L**2 * margin)
+    if T >= 3:
+        budget = b0 * ((rho + Q(1, 2)) * t_lo + Q(1, 2) - gT_hi)
+    else:
+        budget = b0 * rho / (1 + 3 * rho)
+    assert loss < Q(999, 1000) * budget
+```
+
+For $\lambda\ge10$ and $\lambda\le D$, $m_1\le by$, $Q\in(0,1]$, and $y+\lambda m_1\le11e^{-10}$. Hence $(\lambda d)^{-1}\le(1002/1000)(1+\lambda/D)$ and $|v_1|/d<1$. The same Schur loss divided by $y$ is at most
+$$
+\frac{1002}{1000}(1/\lambda+1/D)+\frac1{\lambda^2(b/2-1/\lambda)}
+<\frac{22}{100}.
+$$
+This is below the uniform budget $b\rho/(1+3\rho)$.
+
+For $D\le\lambda\le D+6$, write $t'=\lambda-D$. In this case $m_1=a g(t')$. Also $\lambda m_1/w\le17e^{-11/2}\sinh(3)/3<1/4$, while $\lambda l A_1\ge b(1-w)w$. Thus $v_1<0$. Since $\lambda g(6)>1$, subtracting $\lambda m_1$ from $\lambda l A_1\le a+w$ gives $\lambda|v_1|\le w$. The estimate for $\lambda d$ still holds, with $y+\lambda m_1\le18e^{-11}$. Since $D/(D+\lambda)\ge11/28$, now $(\lambda d)^{-1}\le(1001/1000)(1+\lambda/D)$ and again $|v_1|/d<1$. The analogous Schur loss is less than $(21/100)y$, below the uniform budget $yb\rho/(1+3\rho)$ from completion of the square. This concludes the comparison in every case.
+
+Finally apply the ordered-pair summation of Corollary 860.2 with the new surcharge $\rho a$. The limiting score is bounded by $2+4\gamma+4\rho a\le6-2a/25$. $\square$
+
+## 追加锚（本行以下为增补区）
