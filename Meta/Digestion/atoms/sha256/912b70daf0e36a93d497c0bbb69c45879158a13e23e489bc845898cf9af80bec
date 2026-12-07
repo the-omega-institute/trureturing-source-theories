@@ -1,0 +1,27 @@
+**Lemma 158.2 (Spectral gap).** For the tight adjacency
+$B=I+A_D\otimes I+I\otimes A_D$, let
+$F=(f\otimes f)/6$, where $f(0_0)=f(0_1)=1$ and
+$f(j)=2(1/\sqrt3)^{|j|}$ for $j\ne0$, as in §154. Then
+$\|F\|_2=1$, $BF=\Lambda F$, and
+$$
+B|_{F^\perp}\le(\Lambda-g)I.
+$$
+
+Proof. Consider the codimension-one subspace
+$H=\{v:v(0_0)+v(0_1)=0\}$ of $\ell^2(D)$. In its quadratic
+form all couplings from the duplicated zeros to $-1$ and $1$
+cancel. The two remaining half-line forms are at most
+$2\|v\|_2^2$, by $2\operatorname{Re}(\overline a b)
+\le |a|^2+|b|^2$. If some $v\perp f$ had Rayleigh quotient
+greater than 2, every nonzero vector in $\operatorname{span}\{f,v\}$
+would have quotient greater than 2, since $A_Df=\lambda f$ and
+the cross terms vanish. This two-dimensional space intersects
+$H$ nontrivially, a contradiction. Hence $A_D|_{f^\perp}\le2I$.
+Splitting each tensor factor into $\operatorname{span}\{f\}$ and
+$f^\perp$ bounds the top spectrum off $F$ by
+$1+\lambda+2=\Lambda-g$. Finally,
+$$
+\|f\|_2^2=2+8\sum_{m\ge1}3^{-m}=6.
+$$
+This proves the normalization and the gap. $\square$
+

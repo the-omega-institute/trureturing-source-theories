@@ -1,0 +1,39 @@
+**Lemma 158.1 (A genuine lossy edge between tight states).** For odd
+$n\ge3$, write
+$$
+(1+\sqrt2)^n=a_n+b_n\sqrt2,\qquad
+\varepsilon_n=\theta^n,\qquad k=b_n-1.
+$$
+At the tight-orbit phase $(x,y)=(\{k\theta\},0)$, the actual letter
+$X_\theta$ sends the projective row to $(1,0)$ and decreases its mean
+by exactly $\varepsilon_n/3$.
+
+Proof. Conjugation gives
+$b_n\theta=a_n-b_n+\varepsilon_n$, so
+$$
+k\theta=(a_n-b_n-1)+(1-\theta+\varepsilon_n),\qquad
+x=1-\theta+\varepsilon_n\in(1-\theta,1).
+$$
+Represent the incoming row as $A=(c,c+x,c)$. In the literal matrix
+for $X_\theta$, before its column shifts, the three column minima
+are $c,c+1-\theta,c$. In particular, column 1 is minimized from
+row 0, strictly below its diagonal candidate $c+x$; the diagonal
+candidates in columns 0 and 2 still minimize. Including the shifts
+$(-\theta,2\theta,-\theta)/3$ yields exactly
+$$
+A'=(c-\theta/3,\ c+1-\theta/3,\ c-\theta/3),\qquad
+\mu(A')-\mu(A)=-\varepsilon_n/3.
+$$
+These are minima over every legal Bob predecessor, so this is an
+edge of the original offline dynamics. Its source violates the
+tight guard $x\le1-\theta$ for $X_\theta$. $\square$
+
+Use the duplicated line $D$ of §154, with vertices
+$(\mathbb Z\setminus\{0\})\cup\{0_0,0_1\}$, whose phases are
+$\{j\theta\}$ at $j\ne0$ and the literal phases 0 and 1 at
+$0_0,0_1$. Thus Lemma 158.1 supplies an additional directed edge
+$$
+i=(k,0_0)\longrightarrow j=(0_1,0_0)
+$$
+within the same physical state space $D\times D$.
+

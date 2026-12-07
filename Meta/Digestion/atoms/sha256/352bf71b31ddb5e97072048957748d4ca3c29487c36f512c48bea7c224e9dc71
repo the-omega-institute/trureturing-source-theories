@@ -1,0 +1,9 @@
+## 158. A physical Pell edge and an elementary spectral gap
+
+Retain the literal nine-letter game, matrices and offline recurrence
+(152.1), with the prescribed all-zero endpoint row, all legal Bob edges
+and the free terminal minimum. The baseline for this append is
+Theory `40c1cf250875dcfee55af10d6f5efa6c0ee02cfd`, §§152–157.
+Write $\theta=\sqrt2-1$, $\lambda=4/\sqrt3$,
+$\Lambda=1+2\lambda$ and $g=\lambda-2>0$.
+
