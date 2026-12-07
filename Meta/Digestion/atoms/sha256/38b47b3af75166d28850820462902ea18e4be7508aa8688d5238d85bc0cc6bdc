@@ -1,0 +1,35 @@
+**Theorem 770.1 (Sharp general coefficient).** In the full actual-cell
+setting of Theorem 769.1, put $d=D(\rho\Vert\bar\rho)$ and
+$W=\operatorname{Tr}\rho(\log\rho-\log\bar\rho-dI)^2$ with spectral
+logarithms evaluated on the respective supports. For every sequence
+with $NV\to0$ and $\limsup NW\le K<\infty$,
+$$
+\limsup_{N\to\infty}\frac{Nd}{\sqrt{NV}}\le \sqrt K
+\tag{770.1}
+$$
+on the indices with $V>0$. The remaining indices have $d=0$.
+For every $K>0$ the faithful retained two-qubit family of §764 attains
+equality with $NW\to K$.
+
+**Proof.** In the auxiliary pairwise overlap law,
+$\mathbb E_aL=d$ and $\operatorname{Var}_aL=W$ by §764. For each fixed
+$M>0$, the ratio
+$$
+\frac{t\log t-t+1}{(\sqrt t-1)^2},\qquad 0\le t\le e^M,
+$$
+extends continuously at $0,1$ with values $1,2$ and has a finite bound
+$C_M$. This controls the entropy integrand $a\log(a/b)-a+b$ off
+$\{L>M\}$, including atoms with $a=0<b$. On $\{L>M\}$ the integrand
+is at most $aL$. Writing $h=\mathbb P_a\{L>M\}$ and applying
+Cauchy–Schwarz to the centered indicator gives
+$$
+d\le 2C_M V+d h+\sqrt{W h(1-h)} .
+\tag{770.2}
+$$
+Here we used $\sum(\sqrt a-\sqrt b)^2=2(1-A)\le 2V$.
+At fixed $M$, (769.1) gives $h\to0$. After rearranging (770.2) and
+multiplying by $N/\sqrt{NV}$, the term $2C_M\sqrt{NV}$ tends to zero.
+The remaining limsup is at most $\sqrt K/(1-e^{-M/4})$.
+Send $M$ to infinity. The family of §764 supplies the matching lower
+bound and IX §754 handles $V=0$. $\square$
+
