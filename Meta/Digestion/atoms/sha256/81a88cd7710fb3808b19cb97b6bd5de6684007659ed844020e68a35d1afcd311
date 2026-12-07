@@ -1,4 +1,4 @@
-**Theorem 840.2 (Sharp finite-environment tangent coefficient in this regime).** Keep the fixed retained data of §837. Under $L(p_0,1-p_0)\le 1/J_R$ and $\lambda_{\max}(\tau)/\lambda_{\min}(\tau)\le R$, every positive-loss tangent of Theorem 837.1 has limiting score at most
+**Theorem 840.2 (Sharp finite-environment tangent coefficient in this regime).** Keep the fixed retained data of §837, ordered so that $p_0=\lambda_{\min}(P)$. Under $L(p_0,1-p_0)\le 1/J_R$ and $\lambda_{\max}(\tau)/\lambda_{\min}(\tau)\le R$, every positive-loss tangent of Theorem 837.1 has limiting score at most
 $$
 2+4\gamma\le 6-4p_0,\qquad \gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1).
 $$

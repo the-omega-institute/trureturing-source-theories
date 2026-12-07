@@ -1078,7 +1078,7 @@ Replacing $\delta^2$ by one decreases this expression. Its resulting value follo
 
 For $z>0$, $F(z)\ge1/(8\cosh z)\ge1/(8C)$. The first inequality is equivalent to $3z+\tanh z\ge8\tanh(z/2)$. With $u=\tanh(z/2)$, use $z=2\operatorname{artanh}u\ge2u+2u^3/3$ and $\tanh z=2u/(1+u^2)$. The definition of $J_R$ and $\Lambda\le1/J_R$ give $\varepsilon\le1/(8C)$, which proves the Schur complement nonnegative. At $z=0$ the exact matrix has eigenvalues $1/2,\Lambda$, while the arithmetic matrix is $I/2$. Finally $\Lambda=(b-a)/\log(b/a)\le 1/\log(b/a)$ proves the population condition. $\square$
 
-**Theorem 840.2 (Sharp finite-environment tangent coefficient in this regime).** Keep the fixed retained data of §837. Under $L(p_0,1-p_0)\le 1/J_R$ and $\lambda_{\max}(\tau)/\lambda_{\min}(\tau)\le R$, every positive-loss tangent of Theorem 837.1 has limiting score at most
+**Theorem 840.2 (Sharp finite-environment tangent coefficient in this regime).** Keep the fixed retained data of §837, ordered so that $p_0=\lambda_{\min}(P)$. Under $L(p_0,1-p_0)\le 1/J_R$ and $\lambda_{\max}(\tau)/\lambda_{\min}(\tau)\le R$, every positive-loss tangent of Theorem 837.1 has limiting score at most
 $$
 2+4\gamma\le 6-4p_0,\qquad \gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1).
 $$
