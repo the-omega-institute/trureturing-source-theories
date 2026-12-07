@@ -1,0 +1,9 @@
+## 843. Spectral-window reduction and cross-window coherence
+
+Let $A,B$ be joint states with retained qubit marginals $P,Q$. Write $Q=(1-q)Q_0+qQ_1$, $0<q<1/2$, and let $\tau=B_{00}/(1-q)$ be the first normalized reference block in a basis for $Q$. Put
+$$
+t=\sqrt{\Delta},\qquad X=\sqrt{A},\qquad V=Q^{-1/2}\sqrt B,\qquad
+\mathcal R=A-V^*PV,\qquad e=\|\mathcal R\|_1 .
+$$
+Retained operators act by tensoring with the environment identity. Environment projections also denote their joint lifts. Norms and traces are ordinary unless an explicitly normalized norm is used after a rescaling.
+

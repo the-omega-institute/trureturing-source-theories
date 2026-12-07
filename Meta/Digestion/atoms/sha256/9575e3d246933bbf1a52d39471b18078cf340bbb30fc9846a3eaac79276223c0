@@ -1,0 +1,65 @@
+**Theorem 843.1 (Exact leading spectral-window criterion).** Keep the separated-angle hypotheses of §842 on $P,Q,\Delta$ and let $q,t\to0$ with $t>0$. Suppose the spectral projection $g$ of $\tau$ onto $[a,Ra]$ satisfies $\epsilon=\operatorname{Tr}((I-g)\tau)\to0$ for some $a>0$ along each pair and some common $1\le R<\infty$. There is an environment CPTP channel with output supported on a subprojection of $g$ that preserves both marginals, gives $\Delta_c\le\Delta$, and satisfies
+$$
+\operatorname{cond}(\tau_c)\le R,\qquad
+e_c=\|g\mathcal Rg\|_1+o(t).
+$$
+For this channel, $e_c=e+o(t)$ if and only if $\|g\mathcal R(I-g)\|_1=o(t)$. Consequently, under the latter condition and the source threshold of §840 for $R$,
+$$
+\frac{e^2}{\Delta}\le 2+4\frac{\operatorname{Tr}(P^2Q_1)}{\operatorname{Tr}(PQ_1)}+o(1).
+$$
+
+*Proof.* By Proposition 832.1 the two roots are within $O(t)$ in Hilbert–Schmidt norm of $\sqrt P\otimes Z_*$ and $I\otimes Z_*$ for a common positive environment root $Z_*$. Write $Z=\sqrt\tau$. The block $V_{00}$ is positive and $\tau=V_{00}^2+V_{01}V_{01}^*$, since $VV^*=Q^{-1/2}B Q^{-1/2}$. The Powers–Størmer bound gives $\|Z-V_{00}\|_2\le\|V_{01}\|_2=O(t)$, so
+$$
+X=\sqrt P\otimes Z+E,\qquad V=I\otimes Z+U,\qquad \|E\|_2+\|U\|_2=O(t).
+$$
+In particular $\|\mathcal R\|_1=O(t)$ by the quadratic expansions and cancellation of their common product part. Since $Z$ commutes with $g$, the tail diagonal of this residual satisfies
+$$
+\|(I-g)\mathcal R(I-g)\|_1=O(t\sqrt{\epsilon}+t^2)=o(t).
+$$
+
+Let $d_g=\operatorname{rank}g$. The window and its mass imply
+$d_g a\ge(1-\epsilon)/R$ and $d_g Ra\le R$. Put $\delta=t^{1/3}$. Inside $g$, let $k$ span the left singular directions above $\delta$ in each of the four environment blocks of $\sqrt{d_g}\,gU$. This includes the full domain of each block. Its rank fraction $\beta=\operatorname{rank}(k)/d_g$ is $O(t^2/\delta^2)=o(1)$. Set $h=g-k$ and $b=I-h$. The good rows of $\sqrt{d_g}\,U$ relative to $h$ have operator norm $O(\delta)$. Also the mass lost from the window is $\operatorname{Tr}(k\tau)\le R\beta$. In the window the operator norm of $Z$ is $O(d_g^{-1/2})$, so the linear terms of $g\mathcal R g$ touching $k$ have trace norm $O(t\sqrt\beta)$ by the rank bound and their Hilbert–Schmidt norm $O(t/\sqrt{d_g})$. The quadratic terms cost $O(t^2)$. Thus
+$$
+\|g\mathcal Rg-h\mathcal Rh\|_1=O(t\sqrt\beta+t^2)=o(t).
+$$
+
+Write $\tau_h=h\tau h$ on the good subspace and $\mu=\operatorname{Tr}(b\tau)=\epsilon+O(\beta)=o(1)$. Use the environment channel
+$$
+D\longmapsto hDh+\operatorname{Tr}(bD)\,\frac{\tau_h}{1-\mu}.
+$$
+This map is completely positive and trace preserving. It gives $\tau_c=\tau_h/(1-\mu)$, with condition number at most $R$ by compression of the window. Both qubit marginals are preserved exactly, so data processing gives $0\le\Delta_c\le\Delta$.
+
+Let $a_b=\operatorname{Tr}_E(bA b)$ and $b_b=\operatorname{Tr}_E(bVV^* b)$ be the two discarded retained matrices, the second in normalized reference coordinates. Expanding their roots against the common bounded-mass products gives
+$$
+\|a_b-\mu P\|_1+\|b_b-\mu I\|_1=O(t\sqrt\mu+t^2)=o(t).
+$$
+Indeed, the two compressed base rows have Hilbert–Schmidt norms bounded by $\sqrt\mu$ and $\sqrt{2\mu}$ respectively. Partial trace is trace-norm contractive on the Hermitian errors. Also $\|hAh-P\otimes\tau_h\|_1=O(t)$. Consequently $(1-\mu)A_c=hAh+o_1(t)$, where $o_1$ denotes an error in trace norm on the good subspace.
+
+In reference coordinates, set $G_v=V_{hh}V_{hh}^*$, so the compressed reference matrix is
+$$
+G_c=G_v+V_{hb}V_{hb}^*+b_b\otimes\frac{\tau_h}{1-\mu}.
+$$
+The base part of $V_{hb}$ has no columns outside $g$ and the part with columns in $k$ has squared Hilbert–Schmidt norm $O(\beta)$ by the window bounds. Therefore $\|V_{hb}\|_2^2=O(\beta+t^2)$. The same bound holds for $\|V_{bh}\|_2^2$. Moreover
+$$
+\|G_v-I\otimes\tau_h\|_1=O(t+\beta)
+$$
+because the compressed product root has square $I\otimes (hZh)^2$, with difference from $I\otimes\tau_h$ given by the positive product through $k$. Using the estimate for $b_b-\mu I$ now gives
+$$
+\left\|G_c-\frac{G_v}{1-\mu}\right\|_1
+=O(\beta+t^2+t\sqrt\mu+\mu(t+\beta))=o(t).
+$$
+Here $\beta=O(t^{4/3})$ is essential for the reference-root comparison. The eigenvalues of $d_g G_v$ stay between fixed positive constants, since $\sqrt{d_g}\,V_{hh}$ is within $O(\delta)$ in operator norm of $I\otimes \sqrt{d_g}\,hZh$ and the latter has uniformly positive spectrum. The same uniform spectral interval, enlarged by fixed constants, covers $d_g G_c$ and $d_g G_v/(1-\mu)$. The lower bound for $G_c$ follows from positivity of the added terms. The upper bound follows from the good-row bounds for $U$, the bounded scaled window rows of $Z$, and $\|b_b\|_\infty=O(\mu+t\sqrt\mu+t^2)$.
+
+The identity $\mathcal N_Q(G_v)=V_{hh}$ follows from positivity of $Q^{1/2}V_{hh}$, with $\mathcal N_Q$ as in Lemma 842.1. Apply that lemma to the two rescaled matrices $d_g G_c,d_g G_v/(1-\mu)$. Their normalized roots have uniformly bounded operator norms in the rescaling, so the corresponding recovery products have normalized trace difference $o(t)$. Undoing the scale gives
+$$
+(1-\mu)\mathcal R_{B_c}(P)=V_{hh}^*P V_{hh}+o_1(t)
+=h(V^*PV)h+o_1(t),
+$$
+where the last step uses $\|V_{bh}\|_2^2=O(\beta+t^2)$. Combine the source and recovery estimates to get $(1-\mu)e_c=\|h\mathcal Rh\|_1+o(t)=\|g\mathcal Rg\|_1+o(t)$. Since the latter norm is $O(t)$ and $\mu=o(1)$, this gives the claimed equality.
+
+For the criterion, write $H=g\mathcal Rg$ and $J=g\mathcal R(I-g)$. If $\|J\|_1=o(t)$, the bound for the tail diagonal gives $e=\|H\|_1+o(t)$. Conversely, for $0\le\lambda\le1$, the test with good diagonal $(1-\lambda^2)\operatorname{sign}H$, bad diagonal zero, and upper off-diagonal $\lambda$ times a polar partial isometry for $J$, has operator norm at most one. Indeed its absolute quadratic form is bounded by that of the scalar matrix with entries $1-\lambda^2,\lambda,\lambda,0$, whose largest eigenvalue is one. Hence
+$$
+e\ge (1-\lambda^2)\|H\|_1+2\lambda\|J\|_1.
+$$
+Taking $\lambda=1$ gives $2\|J\|_1\le e$. If $e>0$, taking $\lambda=\|J\|_1/e$ and using $\|H\|_1\le e$ gives $\|J\|_1^2\le e(e-\|H\|_1)$. The inequality also holds when $e=0$. Since $e=O(t)$, this proves the converse. Finally apply Theorem 842.2 to the compressed pairs with positive $\Delta_c$, using the same retained data and $\Delta_c\le\Delta$. If $\Delta_c=0$, the equality case of data processing gives $e_c=0$. The trace comparison proves the last inequality in both cases. $\square$
+

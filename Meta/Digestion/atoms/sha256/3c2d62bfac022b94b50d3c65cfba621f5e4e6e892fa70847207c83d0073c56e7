@@ -1,0 +1,35 @@
+**Lemma 844.1 (Arithmetic domination at extreme spectral ratios).** Suppose $0<a\le1/1297$. The exact pair satisfies
+$$
+S\le\operatorname{diag}((ax+by)/2,(bx+ay)/2)
+\qquad\text{if}\qquad
+|\log(x/y)|\ge 2D .
+$$
+
+*Proof.* By homogeneity and interchange of the two entries take $x=1$ and $y=e^{-\lambda}$ with $\lambda\ge2D$. Let $l=L(1,y)$, $m_1=L(a,by)$, $m_2=L(b,ay)$ and $d=l-m_1-m_2$. The exact expressions are
+$$
+l=\frac{1-y}{\lambda},\qquad
+m_1=\frac{a-by}{\lambda-D},\qquad
+m_2=\frac{b-ay}{\lambda+D},\qquad
+d=\frac{D[(b-a)(1+y)\lambda-(1-y)D]}{\lambda(\lambda^2-D^2)} .
+$$
+In this parameter range $D>7$, $b-a>19/20$, and
+$d\ge (9/20)D/\lambda^2$. The diagonal terms satisfy $m_1\le2a/\lambda$, $m_2\le b/\lambda$.
+
+For the rank-one term $vv^*/d$ of §838 use $A_1=a+(b-a)\sqrt{y}/(1+\sqrt{y})$, $A_2=1-A_1$ and $v_i=m_i-lA_i$. Subtracting $a l$ and $b l$ from the two means gives
+$$
+m_1-a l=\frac{(a-b)y\lambda+aD(1-y)}{\lambda(\lambda-D)},\qquad
+m_2-b l=\frac{(b-a)y\lambda-bD(1-y)}{\lambda(\lambda+D)} .
+$$
+The functions $\lambda e^{-\lambda}$ and $\lambda e^{-\lambda/2}$ decrease for $\lambda\ge2D$. Thus $\lambda y\le2D(a/b)^2$ and $\lambda\sqrt y\le2D a/b$. Applying these bounds and $l\le1/\lambda$ gives
+$$
+|v_1|\le D(2a+4(a/b)^2+2a/b)/\lambda^2\le5 a D/\lambda^2,\qquad
+|v_2|\le D(b+2(a/b)^2+2a/b)/\lambda^2\le2 b D/\lambda^2 .
+$$
+The last inequalities use $a\le1/1297$. Relative to the positive diagonal $J=\operatorname{diag}(a,b)$, the norm of the source matrix is therefore bounded by
+$$
+\|J^{-1/2} S J^{-1/2}\|_\infty
+\le\frac2\lambda+\frac{20(25a+4b)}9\frac{D}{\lambda^2}
+\le\frac{1+(5/9)(25a+4b)}{D}<\frac12 .
+$$
+The last inequality follows from $25a+4b=4+21a$ and $D>7$. Since the required arithmetic matrix is at least $J/2$, the claim follows. $\square$
+

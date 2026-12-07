@@ -1,0 +1,25 @@
+**Proposition 843.2 (Vanishing spectral mass with leading cross-window error).** Fix a faithful qubit marginal $P$ at a separated angle to orthonormal retained vectors $u,v$. Let $\pi=\langle v,Pv\rangle$ and $\gamma=\langle v,P^2v\rangle/\pi$. There are faithful joint states on a two-dimensional environment with $P,Q$ as in Theorem 843.1, a one-eigenvalue window of $\tau$ of mass $1-r$, and $\Delta\to0$, for which
+$$
+\frac{e^2}{\Delta}\longrightarrow4\gamma .
+$$
+The tail mass $r$ can tend to zero faster than any prescribed power of $\Delta$. Every environment channel that annihilates the cross-window matrix unit sends the pair to product states with a shared environment factor and gives zero recovery error.
+
+*Proof.* Take $Q=(1-q)|u\rangle\langle u|+q|v\rangle\langle v|$ and orthonormal environment vectors $g_0,b_0$. Put $\tau=\operatorname{diag}(1-r,r)$ in that order, $A=P\otimes\tau$, and $B=Q\otimes\tau$ plus the entry $s\sqrt{(1-q)qr(1-r)}$ between $u\otimes b_0$ and $v\otimes g_0$, with its adjoint. Here $0<s,r<1$, and the trace and the retained marginals remain exact since the perturbation is across distinct environment vectors. Positivity follows from the determinant of the perturbed two-by-two block.
+
+Put $z=q(1-r)/((1-q)r)$ and take $s,r,z\to0$. After dividing the perturbed block by $(1-q)r$ it has matrix
+$$
+C=\begin{pmatrix}1&s\sqrt z\\s\sqrt z&z\end{pmatrix}.
+$$
+The larger eigenvalue is $1+O(s^2z)$, the smaller is $z(1-s^2)$ divided by the larger, and the squared angle of the corresponding rotation from the coordinate basis is $O(s^2 z)$. These follow from the characteristic polynomial and the formula for the spectral projection of a two-by-two Hermitian matrix. Thus relative to $\operatorname{diag}(0,\log z)$, the two diagonal corrections to the logarithm are $O(s^2 z(1+|\log z|))$ and $\log(1-s^2)+O(s^2 z(1+|\log z|))$. The off-diagonal correction has zero pairing with $A$ because the perturbed block joins distinct environment coordinates. Since the product pair has zero loss, $\Delta/s^2\to\pi$.
+
+The positive square root of $C$ is $(C+\sqrt{\det C}\,I)/\sqrt{\operatorname{Tr} C+2\sqrt{\det C}}$. Its first and second diagonal entries, after dividing the corresponding rows of $\sqrt B$ by the marginal square roots, differ from the product diagonals $\sqrt{r}$ and $\sqrt{1-r}$ by $O(s^2)$. This follows directly by comparing the formula at $s$ and at zero, using $\sqrt{1-s^2}=1+O(s^2)$. The row $v\otimes g_0$, column $u\otimes b_0$ entry of $V$ equals
+$$
+\frac{s\sqrt{1-r}}{\sqrt{1+z+2\sqrt{z(1-s^2)}}}=s+o(s).
+$$
+The transposed entry has the extra factor $\sqrt{q/(1-q)}$ and is $o(s)$. It follows that $V^*PV-A$ equals $s$ times
+$$
+P|v\rangle\langle u|\otimes|g_0\rangle\langle b_0|
++|u\rangle\langle v|P\otimes|b_0\rangle\langle g_0|
+$$
+up to $o(s)$ in trace norm. The displayed matrix has trace norm $2\|Pv\|$ by its two off-diagonal environment blocks. This gives the limit $4\gamma$. For example, take $r=\exp(-1/s^2)$ and $q=r^2s^2$. Then $r=o(\Delta^N)$ for every fixed $N>0$. An environment channel annihilating $|g_0\rangle\langle b_0|$ removes precisely the only nonproduct entries of $B$. The two output states are $P\otimes\Phi(\tau)$ and $Q\otimes\Phi(\tau)$, so ordinary recovery is exact. $\square$
+

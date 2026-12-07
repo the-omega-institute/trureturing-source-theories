@@ -1230,3 +1230,156 @@ The last two terms have $1$-norm $O(\beta+t^2)$. The matrix $G_v=V_{gg}V_{gg}^*$
 Together these estimates give $|e-e_c|=o(t)$ since $\beta=O(t^{4/3})$. Combining with the compressed bound proves the assertion. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 843. Spectral-window reduction and cross-window coherence
+
+Let $A,B$ be joint states with retained qubit marginals $P,Q$. Write $Q=(1-q)Q_0+qQ_1$, $0<q<1/2$, and let $\tau=B_{00}/(1-q)$ be the first normalized reference block in a basis for $Q$. Put
+$$
+t=\sqrt{\Delta},\qquad X=\sqrt{A},\qquad V=Q^{-1/2}\sqrt B,\qquad
+\mathcal R=A-V^*PV,\qquad e=\|\mathcal R\|_1 .
+$$
+Retained operators act by tensoring with the environment identity. Environment projections also denote their joint lifts. Norms and traces are ordinary unless an explicitly normalized norm is used after a rescaling.
+
+**Theorem 843.1 (Exact leading spectral-window criterion).** Keep the separated-angle hypotheses of §842 on $P,Q,\Delta$ and let $q,t\to0$ with $t>0$. Suppose the spectral projection $g$ of $\tau$ onto $[a,Ra]$ satisfies $\epsilon=\operatorname{Tr}((I-g)\tau)\to0$ for some $a>0$ along each pair and some common $1\le R<\infty$. There is an environment CPTP channel with output supported on a subprojection of $g$ that preserves both marginals, gives $\Delta_c\le\Delta$, and satisfies
+$$
+\operatorname{cond}(\tau_c)\le R,\qquad
+e_c=\|g\mathcal Rg\|_1+o(t).
+$$
+For this channel, $e_c=e+o(t)$ if and only if $\|g\mathcal R(I-g)\|_1=o(t)$. Consequently, under the latter condition and the source threshold of §840 for $R$,
+$$
+\frac{e^2}{\Delta}\le 2+4\frac{\operatorname{Tr}(P^2Q_1)}{\operatorname{Tr}(PQ_1)}+o(1).
+$$
+
+*Proof.* By Proposition 832.1 the two roots are within $O(t)$ in Hilbert–Schmidt norm of $\sqrt P\otimes Z_*$ and $I\otimes Z_*$ for a common positive environment root $Z_*$. Write $Z=\sqrt\tau$. The block $V_{00}$ is positive and $\tau=V_{00}^2+V_{01}V_{01}^*$, since $VV^*=Q^{-1/2}B Q^{-1/2}$. The Powers–Størmer bound gives $\|Z-V_{00}\|_2\le\|V_{01}\|_2=O(t)$, so
+$$
+X=\sqrt P\otimes Z+E,\qquad V=I\otimes Z+U,\qquad \|E\|_2+\|U\|_2=O(t).
+$$
+In particular $\|\mathcal R\|_1=O(t)$ by the quadratic expansions and cancellation of their common product part. Since $Z$ commutes with $g$, the tail diagonal of this residual satisfies
+$$
+\|(I-g)\mathcal R(I-g)\|_1=O(t\sqrt{\epsilon}+t^2)=o(t).
+$$
+
+Let $d_g=\operatorname{rank}g$. The window and its mass imply
+$d_g a\ge(1-\epsilon)/R$ and $d_g Ra\le R$. Put $\delta=t^{1/3}$. Inside $g$, let $k$ span the left singular directions above $\delta$ in each of the four environment blocks of $\sqrt{d_g}\,gU$. This includes the full domain of each block. Its rank fraction $\beta=\operatorname{rank}(k)/d_g$ is $O(t^2/\delta^2)=o(1)$. Set $h=g-k$ and $b=I-h$. The good rows of $\sqrt{d_g}\,U$ relative to $h$ have operator norm $O(\delta)$. Also the mass lost from the window is $\operatorname{Tr}(k\tau)\le R\beta$. In the window the operator norm of $Z$ is $O(d_g^{-1/2})$, so the linear terms of $g\mathcal R g$ touching $k$ have trace norm $O(t\sqrt\beta)$ by the rank bound and their Hilbert–Schmidt norm $O(t/\sqrt{d_g})$. The quadratic terms cost $O(t^2)$. Thus
+$$
+\|g\mathcal Rg-h\mathcal Rh\|_1=O(t\sqrt\beta+t^2)=o(t).
+$$
+
+Write $\tau_h=h\tau h$ on the good subspace and $\mu=\operatorname{Tr}(b\tau)=\epsilon+O(\beta)=o(1)$. Use the environment channel
+$$
+D\longmapsto hDh+\operatorname{Tr}(bD)\,\frac{\tau_h}{1-\mu}.
+$$
+This map is completely positive and trace preserving. It gives $\tau_c=\tau_h/(1-\mu)$, with condition number at most $R$ by compression of the window. Both qubit marginals are preserved exactly, so data processing gives $0\le\Delta_c\le\Delta$.
+
+Let $a_b=\operatorname{Tr}_E(bA b)$ and $b_b=\operatorname{Tr}_E(bVV^* b)$ be the two discarded retained matrices, the second in normalized reference coordinates. Expanding their roots against the common bounded-mass products gives
+$$
+\|a_b-\mu P\|_1+\|b_b-\mu I\|_1=O(t\sqrt\mu+t^2)=o(t).
+$$
+Indeed, the two compressed base rows have Hilbert–Schmidt norms bounded by $\sqrt\mu$ and $\sqrt{2\mu}$ respectively. Partial trace is trace-norm contractive on the Hermitian errors. Also $\|hAh-P\otimes\tau_h\|_1=O(t)$. Consequently $(1-\mu)A_c=hAh+o_1(t)$, where $o_1$ denotes an error in trace norm on the good subspace.
+
+In reference coordinates, set $G_v=V_{hh}V_{hh}^*$, so the compressed reference matrix is
+$$
+G_c=G_v+V_{hb}V_{hb}^*+b_b\otimes\frac{\tau_h}{1-\mu}.
+$$
+The base part of $V_{hb}$ has no columns outside $g$ and the part with columns in $k$ has squared Hilbert–Schmidt norm $O(\beta)$ by the window bounds. Therefore $\|V_{hb}\|_2^2=O(\beta+t^2)$. The same bound holds for $\|V_{bh}\|_2^2$. Moreover
+$$
+\|G_v-I\otimes\tau_h\|_1=O(t+\beta)
+$$
+because the compressed product root has square $I\otimes (hZh)^2$, with difference from $I\otimes\tau_h$ given by the positive product through $k$. Using the estimate for $b_b-\mu I$ now gives
+$$
+\left\|G_c-\frac{G_v}{1-\mu}\right\|_1
+=O(\beta+t^2+t\sqrt\mu+\mu(t+\beta))=o(t).
+$$
+Here $\beta=O(t^{4/3})$ is essential for the reference-root comparison. The eigenvalues of $d_g G_v$ stay between fixed positive constants, since $\sqrt{d_g}\,V_{hh}$ is within $O(\delta)$ in operator norm of $I\otimes \sqrt{d_g}\,hZh$ and the latter has uniformly positive spectrum. The same uniform spectral interval, enlarged by fixed constants, covers $d_g G_c$ and $d_g G_v/(1-\mu)$. The lower bound for $G_c$ follows from positivity of the added terms. The upper bound follows from the good-row bounds for $U$, the bounded scaled window rows of $Z$, and $\|b_b\|_\infty=O(\mu+t\sqrt\mu+t^2)$.
+
+The identity $\mathcal N_Q(G_v)=V_{hh}$ follows from positivity of $Q^{1/2}V_{hh}$, with $\mathcal N_Q$ as in Lemma 842.1. Apply that lemma to the two rescaled matrices $d_g G_c,d_g G_v/(1-\mu)$. Their normalized roots have uniformly bounded operator norms in the rescaling, so the corresponding recovery products have normalized trace difference $o(t)$. Undoing the scale gives
+$$
+(1-\mu)\mathcal R_{B_c}(P)=V_{hh}^*P V_{hh}+o_1(t)
+=h(V^*PV)h+o_1(t),
+$$
+where the last step uses $\|V_{bh}\|_2^2=O(\beta+t^2)$. Combine the source and recovery estimates to get $(1-\mu)e_c=\|h\mathcal Rh\|_1+o(t)=\|g\mathcal Rg\|_1+o(t)$. Since the latter norm is $O(t)$ and $\mu=o(1)$, this gives the claimed equality.
+
+For the criterion, write $H=g\mathcal Rg$ and $J=g\mathcal R(I-g)$. If $\|J\|_1=o(t)$, the bound for the tail diagonal gives $e=\|H\|_1+o(t)$. Conversely, for $0\le\lambda\le1$, the test with good diagonal $(1-\lambda^2)\operatorname{sign}H$, bad diagonal zero, and upper off-diagonal $\lambda$ times a polar partial isometry for $J$, has operator norm at most one. Indeed its absolute quadratic form is bounded by that of the scalar matrix with entries $1-\lambda^2,\lambda,\lambda,0$, whose largest eigenvalue is one. Hence
+$$
+e\ge (1-\lambda^2)\|H\|_1+2\lambda\|J\|_1.
+$$
+Taking $\lambda=1$ gives $2\|J\|_1\le e$. If $e>0$, taking $\lambda=\|J\|_1/e$ and using $\|H\|_1\le e$ gives $\|J\|_1^2\le e(e-\|H\|_1)$. The inequality also holds when $e=0$. Since $e=O(t)$, this proves the converse. Finally apply Theorem 842.2 to the compressed pairs with positive $\Delta_c$, using the same retained data and $\Delta_c\le\Delta$. If $\Delta_c=0$, the equality case of data processing gives $e_c=0$. The trace comparison proves the last inequality in both cases. $\square$
+
+**Proposition 843.2 (Vanishing spectral mass with leading cross-window error).** Fix a faithful qubit marginal $P$ at a separated angle to orthonormal retained vectors $u,v$. Let $\pi=\langle v,Pv\rangle$ and $\gamma=\langle v,P^2v\rangle/\pi$. There are faithful joint states on a two-dimensional environment with $P,Q$ as in Theorem 843.1, a one-eigenvalue window of $\tau$ of mass $1-r$, and $\Delta\to0$, for which
+$$
+\frac{e^2}{\Delta}\longrightarrow4\gamma .
+$$
+The tail mass $r$ can tend to zero faster than any prescribed power of $\Delta$. Every environment channel that annihilates the cross-window matrix unit sends the pair to product states with a shared environment factor and gives zero recovery error.
+
+*Proof.* Take $Q=(1-q)|u\rangle\langle u|+q|v\rangle\langle v|$ and orthonormal environment vectors $g_0,b_0$. Put $\tau=\operatorname{diag}(1-r,r)$ in that order, $A=P\otimes\tau$, and $B=Q\otimes\tau$ plus the entry $s\sqrt{(1-q)qr(1-r)}$ between $u\otimes b_0$ and $v\otimes g_0$, with its adjoint. Here $0<s,r<1$, and the trace and the retained marginals remain exact since the perturbation is across distinct environment vectors. Positivity follows from the determinant of the perturbed two-by-two block.
+
+Put $z=q(1-r)/((1-q)r)$ and take $s,r,z\to0$. After dividing the perturbed block by $(1-q)r$ it has matrix
+$$
+C=\begin{pmatrix}1&s\sqrt z\\s\sqrt z&z\end{pmatrix}.
+$$
+The larger eigenvalue is $1+O(s^2z)$, the smaller is $z(1-s^2)$ divided by the larger, and the squared angle of the corresponding rotation from the coordinate basis is $O(s^2 z)$. These follow from the characteristic polynomial and the formula for the spectral projection of a two-by-two Hermitian matrix. Thus relative to $\operatorname{diag}(0,\log z)$, the two diagonal corrections to the logarithm are $O(s^2 z(1+|\log z|))$ and $\log(1-s^2)+O(s^2 z(1+|\log z|))$. The off-diagonal correction has zero pairing with $A$ because the perturbed block joins distinct environment coordinates. Since the product pair has zero loss, $\Delta/s^2\to\pi$.
+
+The positive square root of $C$ is $(C+\sqrt{\det C}\,I)/\sqrt{\operatorname{Tr} C+2\sqrt{\det C}}$. Its first and second diagonal entries, after dividing the corresponding rows of $\sqrt B$ by the marginal square roots, differ from the product diagonals $\sqrt{r}$ and $\sqrt{1-r}$ by $O(s^2)$. This follows directly by comparing the formula at $s$ and at zero, using $\sqrt{1-s^2}=1+O(s^2)$. The row $v\otimes g_0$, column $u\otimes b_0$ entry of $V$ equals
+$$
+\frac{s\sqrt{1-r}}{\sqrt{1+z+2\sqrt{z(1-s^2)}}}=s+o(s).
+$$
+The transposed entry has the extra factor $\sqrt{q/(1-q)}$ and is $o(s)$. It follows that $V^*PV-A$ equals $s$ times
+$$
+P|v\rangle\langle u|\otimes|g_0\rangle\langle b_0|
++|u\rangle\langle v|P\otimes|b_0\rangle\langle g_0|
+$$
+up to $o(s)$ in trace norm. The displayed matrix has trace norm $2\|Pv\|$ by its two off-diagonal environment blocks. This gives the limit $4\gamma$. For example, take $r=\exp(-1/s^2)$ and $q=r^2s^2$. Then $r=o(\Delta^N)$ for every fixed $N>0$. An environment channel annihilating $|g_0\rangle\langle b_0|$ removes precisely the only nonproduct entries of $B$. The two output states are $P\otimes\Phi(\tau)$ and $Q\otimes\Phi(\tau)$, so ordinary recovery is exact. $\square$
+
+## 追加锚（本行以下为增补区）
+
+## 844. The exact tangent bound on separated environment spectral windows
+
+Use the two-entry matrix $S$ of §838 with smaller source eigenvalue $a$, larger eigenvalue $b=1-a$, and write $D=\log(b/a)>0$.
+
+**Lemma 844.1 (Arithmetic domination at extreme spectral ratios).** Suppose $0<a\le1/1297$. The exact pair satisfies
+$$
+S\le\operatorname{diag}((ax+by)/2,(bx+ay)/2)
+\qquad\text{if}\qquad
+|\log(x/y)|\ge 2D .
+$$
+
+*Proof.* By homogeneity and interchange of the two entries take $x=1$ and $y=e^{-\lambda}$ with $\lambda\ge2D$. Let $l=L(1,y)$, $m_1=L(a,by)$, $m_2=L(b,ay)$ and $d=l-m_1-m_2$. The exact expressions are
+$$
+l=\frac{1-y}{\lambda},\qquad
+m_1=\frac{a-by}{\lambda-D},\qquad
+m_2=\frac{b-ay}{\lambda+D},\qquad
+d=\frac{D[(b-a)(1+y)\lambda-(1-y)D]}{\lambda(\lambda^2-D^2)} .
+$$
+In this parameter range $D>7$, $b-a>19/20$, and
+$d\ge (9/20)D/\lambda^2$. The diagonal terms satisfy $m_1\le2a/\lambda$, $m_2\le b/\lambda$.
+
+For the rank-one term $vv^*/d$ of §838 use $A_1=a+(b-a)\sqrt{y}/(1+\sqrt{y})$, $A_2=1-A_1$ and $v_i=m_i-lA_i$. Subtracting $a l$ and $b l$ from the two means gives
+$$
+m_1-a l=\frac{(a-b)y\lambda+aD(1-y)}{\lambda(\lambda-D)},\qquad
+m_2-b l=\frac{(b-a)y\lambda-bD(1-y)}{\lambda(\lambda+D)} .
+$$
+The functions $\lambda e^{-\lambda}$ and $\lambda e^{-\lambda/2}$ decrease for $\lambda\ge2D$. Thus $\lambda y\le2D(a/b)^2$ and $\lambda\sqrt y\le2D a/b$. Applying these bounds and $l\le1/\lambda$ gives
+$$
+|v_1|\le D(2a+4(a/b)^2+2a/b)/\lambda^2\le5 a D/\lambda^2,\qquad
+|v_2|\le D(b+2(a/b)^2+2a/b)/\lambda^2\le2 b D/\lambda^2 .
+$$
+The last inequalities use $a\le1/1297$. Relative to the positive diagonal $J=\operatorname{diag}(a,b)$, the norm of the source matrix is therefore bounded by
+$$
+\|J^{-1/2} S J^{-1/2}\|_\infty
+\le\frac2\lambda+\frac{20(25a+4b)}9\frac{D}{\lambda^2}
+\le\frac{1+(5/9)(25a+4b)}{D}<\frac12 .
+$$
+The last inequality follows from $25a+4b=4+21a$ and $D>7$. Since the required arithmetic matrix is at least $J/2$, the claim follows. $\square$
+
+**Theorem 844.2 (Sharp tangent coefficient for a union of separated spectral windows).** Fix the retained data of §837 with $a\le1/1297$. Suppose there is a finite $R\ge1$ such that $L(a,b)\le1/J_R$ as in §840. Assume the environment spectrum is contained in a finite union of intervals $[u_j,Ru_j]$ with $u_j>0$, ordered so that $u_{j+1}/(Ru_j)\ge(b/a)^2$. Then every positive-loss tangent of §837 has limiting score at most
+$$
+2+4\gamma,\qquad
+\gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1).
+$$
+The bound is independent of the number of windows or their total condition number. The coefficient is attained with two equal-weight flags for every prescribed faithful environment spectrum satisfying the window hypothesis, after doubling that spectrum and dividing the eigenvalues by two.
+
+*Proof.* Within a window the pair ratios are at most $R$, so Lemma 840.1 gives the arithmetic bound. Across windows the larger eigenvalue divided by the smaller is at least $(b/a)^2$, so Lemma 844.1 gives the same bound. In the exact dual of §837 the retained diagonal coefficients already satisfy the arithmetic bound. Summing ordered environment pairs gives source and contrast cost at most $1/2$ for every common Hermitian contraction. The coherent cost is at most $\gamma$, as in Theorem 840.2. This proves the bound.
+
+For sharpness, choose a real symmetric orthogonal retained test taking $Pv/\|Pv\|$ to $u$, as in §839, and tensor it with the environment identity. Only equal eigenvalue pairs contribute to this preconstraint test. Its source and contrast cost is exactly $1/2$ and its coherent cost is exactly $\gamma$, since the normalized environment weights sum to one. The two equal-weight flag construction of Theorem 837.2 realizes both costs by physical perturbations with the exact retained trace constraints. The common factor of two in the environment spectrum changes no spectral ratio. $\square$
+
+## 追加锚（本行以下为增补区）
