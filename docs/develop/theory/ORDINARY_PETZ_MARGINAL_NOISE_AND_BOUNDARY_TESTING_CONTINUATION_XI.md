@@ -376,7 +376,13 @@ In particular if $p\ge1/10$ eventually, its asymptotic score is at most $419/70<
 $$
 D_{ij}=XP_iQ_j-\sqrt{p_i/q_j}P_iQ_jY
 $$
-in the two column groups, so $D_j=D_{0j}+D_{1j}$. Denote by $K$ the scalar logistic matrix with diagonal entries one and off-diagonal entries $k$. Order the cells inside each group by decreasing frequency. Let $\mathcal L_{\parallel}$ be the sum of the two group logistic forms on the projected coefficients $D_{ij}Q_j$. Set $\mathcal L_\perp=\|D_1Q_0\|_2^2$. Right multiplication by $Q_j$ and by $I-Q_j$ is an orthogonal decomposition in Hilbert–Schmidt norm. The two cross coefficients $D_{i1}Q_0$ have orthogonal left supports $P_i$, so their logistic form is exactly $\|D_1Q_0\|_2^2$. By the separated logistic estimate of §824 and §826,
+in the two column groups, so $D_j=D_{0j}+D_{1j}$. Denote by $K$ the scalar logistic matrix with diagonal entries one and off-diagonal entries $k$. Order the cells inside each group by decreasing frequency. Let $F_j^{\mathrm{log}}(t)=e^{itg_j}(D_{0j}+e^{-ita}D_{1j})$. By §807 the full logistic energy is the integral of $\|F_0^{\mathrm{log}}(t)+F_1^{\mathrm{log}}(t)\|_2^2$ against $w(t)\,dt=\pi(\cosh(2\pi t)+1)^{-1}dt$. The phases depend only on the retained frequencies. The full energy of group $j$ is the integral of $\|F_j^{\mathrm{log}}(t)\|_2^2$ against the same weight, with no selection of joint eigenpairs. For every $t$,
+$$
+\|F_j^{\mathrm{log}}(t)\|_2^2
+=\|F_j^{\mathrm{log}}(t)Q_j\|_2^2+
+\|F_j^{\mathrm{log}}(t)(I-Q_j)\|_2^2.
+$$
+In the high group $j=1$, $D_{i1}Q_0=-\sqrt{p_i/q}\,P_iQ_1YQ_0$. Its two terms have orthogonal left supports. Hence for every $t$ the last summand for that group equals $\|D_1Q_0\|_2^2$. Since $\int w(t)dt=1$, its energy is $\mathcal L_\perp=\|D_1Q_0\|_2^2$. Write $\mathcal L_\parallel$ for the sum of the two integrals with $Q_j$ on the right. These are the two full projected $K$ forms. The two full group energies sum to at most $\mathcal L+o(\Delta)$ by the separated logistic estimate of §824 and §826, so
 $$
 \mathcal L_{\parallel}+\mathcal L_\perp\le\mathcal L+o(\Delta).
 $$
