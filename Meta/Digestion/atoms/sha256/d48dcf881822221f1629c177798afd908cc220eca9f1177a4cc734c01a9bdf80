@@ -1,0 +1,6 @@
+# Ordinary Petz marginal noise and boundary testing — continuation XII
+
+> The atomizer is `generic-v1`. This volume contains ordinary mathematical proofs. The main library records their formalization and freezing. New sections follow the final append anchor.
+
+This continuation starts at §907 and uses the physical conventions and scalar integrals of Continuation XI at Theory revision `fa71f2c56a66464183d46dd5110a89e72fd650a8`. The results below are deductions from the supported relative-entropy and square-root calculations in that volume. [Continuation XI](https://github.com/the-omega-institute/trureturing-source-theories/blob/fa71f2c56a66464183d46dd5110a89e72fd650a8/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XI.md)
+
