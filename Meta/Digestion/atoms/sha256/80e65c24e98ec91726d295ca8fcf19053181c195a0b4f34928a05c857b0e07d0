@@ -1,0 +1,11 @@
+**Theorem 844.2 (Sharp tangent coefficient for a union of separated spectral windows).** Fix the retained data of §837 with $a\le1/1297$. Suppose there is a finite $R\ge1$ such that $L(a,b)\le1/J_R$ as in §840. Assume the environment spectrum is contained in a finite union of intervals $[u_j,Ru_j]$ with $u_j>0$, ordered so that $u_{j+1}/(Ru_j)\ge(b/a)^2$. Then every positive-loss tangent of §837 has limiting score at most
+$$
+2+4\gamma,\qquad
+\gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1).
+$$
+The bound is independent of the number of windows or their total condition number. The coefficient is attained with two equal-weight flags for every prescribed faithful environment spectrum satisfying the window hypothesis, after doubling that spectrum and dividing the eigenvalues by two.
+
+*Proof.* Within a window the pair ratios are at most $R$, so Lemma 840.1 gives the arithmetic bound. Across windows the larger eigenvalue divided by the smaller is at least $(b/a)^2$, so Lemma 844.1 gives the same bound. In the exact dual of §837 the retained diagonal coefficients already satisfy the arithmetic bound. Summing ordered environment pairs gives source and contrast cost at most $1/2$ for every common Hermitian contraction. The coherent cost is at most $\gamma$, as in Theorem 840.2. This proves the bound.
+
+For sharpness, choose a real symmetric orthogonal retained test taking $Pv/\|Pv\|$ to $u$, as in §839, and tensor it with the environment identity. Only equal eigenvalue pairs contribute to this preconstraint test. Its source and contrast cost is exactly $1/2$ and its coherent cost is exactly $\gamma$, since the normalized environment weights sum to one. The two equal-weight flag construction of Theorem 837.2 realizes both costs by physical perturbations with the exact retained trace constraints. The common factor of two in the environment spectrum changes no spectral ratio. $\square$
+

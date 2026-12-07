@@ -1,0 +1,4 @@
+## 844. The exact tangent bound on separated environment spectral windows
+
+Use the two-entry matrix $S$ of §838 with smaller source eigenvalue $a$, larger eigenvalue $b=1-a$, and write $D=\log(b/a)>0$.
+
