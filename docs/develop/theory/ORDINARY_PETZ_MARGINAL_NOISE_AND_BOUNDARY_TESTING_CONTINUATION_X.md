@@ -1,0 +1,852 @@
+# Ordinary Petz marginal noise and boundary testing — continuation X
+
+> **Permanent source contract.** The atomizer is `generic-v1`. This
+> manuscript is a reference input containing ordinary mathematical
+> proofs and finite computational checks. Formalization and freezing are
+> recorded in the main repository. Once published, its existing text
+> and numbering remain fixed; additions and corrections follow the
+> final append anchor in new numbered sections.
+
+This volume begins at §762. Its physical model, root-projection variance,
+entropy-tail criterion and three-label decoder authority are those of
+[Continuation IX, §§754–756](https://github.com/the-omega-institute/trureturing-source-theories/blob/87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IX.md#754-the-sharp-entropy-envelope-for-actual-cell-decoding),
+at immutable Theory revision `87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db`.
+Continuation IX ends at §761; none of its sections is replaced here.
+The main-library pin is `b998d096698276e072f2952749bac47d03849c46`, with
+mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` as recorded in that
+main commit's manifest. All logarithms are natural. Entropies and scores
+are in nats, likelihood variances in squared nats, and statistical distance
+is one half of trace norm. These are ordinary analytic proofs; the pins
+are provenance, not a claim of new kernel verification.
+
+## 762. The complete finite entropy, root-variance and likelihood-variance surface
+
+Keep exactly the faithful two-qubit experiment of (754.7)–(754.8):
+$$
+\begin{aligned}
+ P&=\operatorname{diag}(3/4,1/4),&
+ Q&=\operatorname{diag}(1/4,3/4),&
+ B(p)&=\operatorname{diag}(1-p,p),\\
+ \rho(p)&=P\otimes B(p),&
+ \sigma(w)&=Q\otimes B(w),&
+ C&=\operatorname{Tr}_E,\\
+ D_w(X)&=X\otimes B(w),&
+ Y(w)&=D_wC\rho=P\otimes B(w).
+\end{aligned}                                                    \tag{762.1}
+$$
+At every finite index, $0<p,w<1$. The environmental encoder merges its two
+labels. Direct substitution in the ordinary, zero-rotation Petz formula
+for $C$ and $\sigma(w)$ gives literally $D_w$. In particular
+$D_wC\sigma=\sigma$, $C\rho=CY=P$, and $C\sigma=Q$. Thus the retained
+marginals remain fixed, distinct and faithful. We use both physical pairs
+$(\rho,\sigma)$ and $(Y,\sigma)$ with this same reference; the removed
+pair is $(\rho,Y)$.
+
+Define the actual removed entropy, affinity, root-projection variance,
+one-copy score parameters, and removed log-likelihood variance by
+$$
+\begin{aligned}
+ d&=D(\rho\Vert\sigma)-D(P\Vert Q)
+   =D(\rho\Vert Y)=D(B(p)\Vert B(w)),\\
+ A&=\sqrt{pw}+\sqrt{(1-p)(1-w)},\qquad V=1-A^2,\\
+ c&=\log\frac{1-p}{1-w},\qquad
+ \ell=\log\frac{p(1-w)}{w(1-p)},\qquad
+ W=p(1-p)\ell^2.
+\end{aligned}                                                    \tag{762.2}
+$$
+Here $V$ is the root-projection variance of §754; it is not $W$. For a row
+of $N$ copies and $K\sim\operatorname{Bin}(N,p)$, the removed score is
+$$
+ S_N=Nc+\ell K,\qquad \mathbb E_\rho S_N=Nd,
+ \qquad\operatorname{Var}_\rho S_N=NW.                 \tag{762.3}
+$$
+The full $\rho:\sigma$ score adds an independent retained score $T_N$.
+Its retained mean and variance per copy are exactly
+$$
+ D_0=D(P\Vert Q)=\frac{\log3}{2},\qquad
+ v_0=\operatorname{Var}_P\log(P/Q)=\frac34(\log3)^2.
+                                                               \tag{762.4}
+$$
+For example $T_N=(2J-N)\log3$ with $J\sim\operatorname{Bin}(N,3/4)$.
+The full variance is $N(v_0+W)$; bounded $NW$ below always refers to the
+removed score, not to this full variance.
+
+**Theorem 762.1 (complete finite triple classification).** Suppose all three
+limits
+$$
+ \lambda=\lim_{N\to\infty}Nd_N,\qquad
+ z=\lim_{N\to\infty}NV_N,\qquad
+ u=\lim_{N\to\infty}NW_N
+                                                               \tag{762.5}
+$$
+are finite. Set
+$$
+ F(t)=\frac{t}{1-e^{-t/2}},\quad F(0)=2,\qquad
+ G(t)=\frac{t-1+e^{-t}}{(1-e^{-t/2})^2},\quad G(0)=2.
+                                                               \tag{762.6}
+$$
+Both functions are strictly increasing on $\mathbb R$, with endpoint
+values $F(-\infty)=0$, $G(-\infty)=1$, and $F(+\infty)=G(+\infty)=+\infty$.
+The set of attainable finite triples, in the order $(\lambda,z,u)$, is
+exactly
+$$
+ \{(0,0,u):u\geq0\}
+ \ \cup\
+ \{(zG(t),z,zF(t)^2):z>0,\ -\infty\leq t<+\infty\}.
+                                                               \tag{762.7}
+$$
+For $z>0$, the values of $z,u$ uniquely determine $\lambda$. The Gaussian
+line is $u=4z$, $\lambda=2z$; the endpoint $u=0$, $z>0$ has $\lambda=z$.
+In particular bounded limiting removed variance rules out every
+$(\lambda,0)$ with $\lambda>0$ from the larger two-coordinate region
+of Theorem 756.1.
+
+**Proof.** The exact identity
+$$
+ V=\bigl(\sqrt{p(1-w)}-\sqrt{w(1-p)}\bigr)^2          \tag{762.8}
+$$
+implies that $V\to0$ forces $p-w\to0$. Extract a subsequence with a common
+limit of $p,w$. At an interior limit, Taylor expansions, uniform on compact
+interior intervals, give
+$$
+ d\sim\frac{(p-w)^2}{2w(1-w)},\qquad
+ V\sim\frac{(p-w)^2}{4w(1-w)},\qquad
+ W\sim\frac{(p-w)^2}{w(1-w)}.                       \tag{762.9}
+$$
+When $z>0$ this gives $\lambda=2z,u=4z$. A common limit at one reduces
+to a limit at zero by complementing both environmental bits; the three
+quantities and the score laws are invariant under this simultaneous
+relabeling.
+
+At a common zero limit put $a_N=Np$, $b_N=Nw$ and $t_N=\log(p/w)$.
+Conjugating the two square-root differences in (762.8) shows, uniformly
+in their ratio,
+$$
+ NV=(\sqrt{a_N}-\sqrt{b_N})^2(1+o(1)).              \tag{762.10}
+$$
+Indeed the ratio of the unsquared differences is
+$(\sqrt p+\sqrt w)/(\sqrt{p(1-w)}+\sqrt{w(1-p)})\to1$.
+Pass to a further subsequence with an extended-real limit for $t_N$.
+If $t_N\to t\ne0$ is finite and $z>0$, then
+$$
+ a_N\to a=\frac{z}{(1-e^{-t/2})^2},\qquad
+ b_N\to b=ae^{-t},\qquad
+ Nd\to at+b-a=zG(t),\quad NW\to at^2=zF(t)^2.
+                                                               \tag{762.11}
+$$
+The complementary probabilities contribute $b-a$ to the entropy limit.
+If $t_N\to0$, expansion in $(p-w)/w\to0$, including the complementary
+term, gives $d/V\to2$ and $W/V\to4$ whenever $NV\to z>0$.
+If $t_N\to+\infty$, (762.10) forces $a_N\to z$ and $NW\to+\infty$,
+which is excluded. If $t_N\to-\infty$, it forces $b_N\to z$,
+$a_N=b_Ne^{t_N}\to0$, and $a_Nt_N^2,a_Nt_N\to0$. Hence $u=0$,
+$\lambda=z$. For $z=0$, the finite inequality (764.5) below gives
+$\lambda=0$ whenever $NW$ stays bounded.
+
+To check uniqueness and the analytic endpoints, write $x=e^{-t/2}$.
+Away from zero the numerator determining the sign of $F'(t)$ is
+$1-e^{-t/2}(1+t/2)>0$. Also
+$$
+ \frac{dG}{dx}=\frac{2(x-x^{-1}-2\log x)}{(1-x)^3}<0
+ \quad(x\ne1).                                      \tag{762.12}
+$$
+The numerator inside the parentheses vanishes at one and has derivative
+$(x-1)^2/x^2$. The continuous expansions are
+$F(t)=2+t/2+O(t^2)$ and $G(t)=2+t/3+O(t^2)$.
+As $t\to-\infty$ their limits are $0,1$; as $t\to+\infty$ they are
+asymptotic to $t,t-1$. Strict monotonicity of $F$ now fixes $t$ from
+$u/z$ and fixes $\lambda$ on every subsequence. This also covers sequences
+whose probabilities have no common limit before subsequence extraction.
+
+For attainment with $z>0$ and finite $t\ne0$, use $p=a/N,w=b/N$ from
+(762.11). At $t=0$, use $w=1/2,p=1/2+\sqrt{z/N}$. At $t=-\infty$,
+use $p=N^{-2},w=z/N$. For $(0,0,u)$ with $u>0$, use
+$$
+ p=N^{-2},\qquad w=p\exp(-\sqrt{uN});\qquad
+ NV\sim N^{-1},\quad Nd\sim\sqrt{u/N},\quad NW\to u.
+                                                               \tag{762.13}
+$$
+For $u=0$, use $p=N^{-3},w=2N^{-3}$. Replace only finitely many early
+indices by distinct interior probabilities when necessary. Every
+realization has the exact $P,Q,C,D_w,Y$ of (762.1), and the three physical
+labels are faithful and eventually distinct. $\square$
+
+## 763. Likelihood laws and the operational three-label limits
+
+For (762.1), let $\tau_N$ be the error of the matched product decoder on
+the source and let $\delta_N$ be the optimal common reverse deficiency:
+$$
+\begin{aligned}
+ \tau_N&=\tfrac12\|\rho_N^{\otimes N}-Y_N^{\otimes N}\|_1
+       =\operatorname{TV}(\operatorname{Bin}(N,p_N),
+                          \operatorname{Bin}(N,w_N)),\\
+ \delta_N&=\inf_{\mathcal K\ {\rm CPTP}}
+   \max_{X\in\{\rho_N,\sigma_N,Y_N\}}
+    \tfrac12\|\mathcal K((CX)^{\otimes N})-X^{\otimes N}\|_1.
+\end{aligned}                                                    \tag{763.1}
+$$
+The infimum permits arbitrary joint reverse channels on the retained row.
+Theorem 756.1 gives the exact finite bounds
+$$
+ \frac{\tau_N}{2}\leq\delta_N\leq\frac{\tau_N}{2}+e^{-N/8}.
+                                                               \tag{763.2}
+$$
+For clarity, the lower bound uses $C\rho=CY=P$. For the upper bound,
+measure the retained diagonal string and classify its zero frequency
+against $1/2$. On the $P$ branch preserve that string and attach one fair
+mixture of the two **entire** environmental product laws; on the $Q$
+branch attach $B(w)^{\otimes N}$. Each retained classification error is
+at most $e^{-N/8}$. The midpoint has distance $\tau_N/2$ from either
+endpoint. This is one common CPTP channel for the three whole-row labels,
+not a per-site mixture or a restriction to environment-only reversal.
+
+**Theorem 763.1 (all finite-triple operational limits).** For every sequence
+with a finite triple as in Theorem 762.1 the following conclusions hold.
+
+If $z>0$, $0<u<\infty$ and $u\ne4z$, let $t\ne0$ and $a,b$ be as in
+(762.11). Under the source and the benchmark respectively,
+$$
+ S_N\ \Rightarrow\ t\operatorname{Pois}(a)+b-a,
+ \qquad
+ S_N\ \Rightarrow\ t\operatorname{Pois}(b)+b-a.
+                                                               \tag{763.3}
+$$
+In particular $S_N-Nd_N\Rightarrow t(\operatorname{Pois}(a)-a)$ under
+the source, and
+$$
+ \tau_N\to\operatorname{TV}(\operatorname{Pois}(a),\operatorname{Pois}(b)),
+ \qquad
+ \delta_N\to\tfrac12\operatorname{TV}(\operatorname{Pois}(a),
+                                      \operatorname{Pois}(b)).  \tag{763.4}
+$$
+If $z>0$ and $u=4z$, then
+$$
+\begin{aligned}
+ S_N&\Rightarrow\mathcal N(2z,4z) &&\text{under the source},\\
+ S_N&\Rightarrow\mathcal N(-2z,4z)&&\text{under the benchmark},\\
+ \tau_N&\to2\Phi(\sqrt z)-1,&
+ \delta_N&\to\Phi(\sqrt z)-\tfrac12.
+\end{aligned}                                                    \tag{763.5}
+$$
+If $z>0$ and $u=0$, then under the source $S_N\to z$ in $L^2$, and
+$$
+ \tau_N\to1-e^{-z},\qquad\delta_N\to\frac{1-e^{-z}}2. \tag{763.6}
+$$
+There is no finite real benchmark score limit in this case: benchmark
+nonzero rare counts have scores escaping to $-\infty$.
+If $z=0$ and $u<\infty$, then $\tau_N,\delta_N\to0$ and
+$S_N\to0$ in source probability, even when $u>0$.
+
+**Proof.** In the non-Gaussian case the necessity proof forces the same
+finite rare intensities $a,b$ on every subsequence, after a simultaneous
+bit complement if needed. The count laws converge in total variation to
+their Poisson laws: each fixed mass converges, and the first moments give
+uniform tail truncation. Also $\ell\to t$ and $Nc\to b-a$. This proves
+(763.3)–(763.4), including the assertion for arbitrary sequences rather
+than just the displayed realizations.
+
+On the Gaussian line the maximal centered one-copy removed score tends
+to zero in every interior or boundary-local subsequence. The total source
+variance tends to $4z$; under the benchmark the total variance does too,
+while its mean tends to $-2z$. The bounded-increment triangular CLT gives
+the two normal laws. The likelihood is monotone in the count, so the
+zero-score threshold has standardized positions $-\sqrt z,+\sqrt z$.
+Equivalently use
+$\tau_N=\mathbb E_\rho(1-e^{-S_N})_+$ and the bounded continuous function
+$(1-e^{-s})_+$ in the source normal limit. Either calculation yields
+(763.5), followed by (763.2).
+
+At $u=0,z>0$, the rare intensities tend to $0,z$, respectively. The
+source count tends to zero and the benchmark count to $\operatorname{Pois}(z)$;
+its zero mass is exactly the limiting overlap $e^{-z}$. The source mean
+and variance converge to $z,0$, proving $L^2$ convergence and (763.6).
+At $z=0$, the matched criterion of §755 gives $\tau_N\to0$.
+Faithfulness gives the exact identity
+$$
+ \mathbb E_\rho|1-e^{-S_N}|=2\tau_N.                \tag{763.7}
+$$
+On $|S_N|>\epsilon$ the integrand is bounded below by the positive
+constant $\min(1-e^{-\epsilon},e^\epsilon-1)$. Thus $S_N\to0$ in
+probability. The construction (762.13) has variance tending to $u$ despite
+this probability limit: its squared scores fail uniform integrability
+when $u>0$. Bounded total variance alone is not a triangular CLT
+hypothesis. $\square$
+
+The Poisson pair distances, Gaussian distance formula and endpoint
+(763.6) are inherited mechanisms of §756. Their placement on the complete
+three-coordinate surface, and the score-law classification for every
+sequence with those coordinates, are the additions here.
+
+## 764. Covariance control and the sharp bounded-variance entropy frontier
+
+This section first returns to the broader actual-cell setting of §§754–755,
+including supported, noncommuting sources. Write $\bar\rho=DC\rho$ and
+use exactly its pairwise Nussbaum–Szkoła overlap laws
+$$
+ a_{ij}=r_i|\langle u_i,v_j\rangle|^2,\qquad
+ b_{ij}=s_j|\langle u_i,v_j\rangle|^2
+                                                               \tag{764.1}
+$$
+from spectral resolutions of $\rho,\bar\rho$. Source support is contained
+in decoded support. On positive source atoms set $L=\log(a/b)$, and set
+$$
+ d=\mathbb E_aL=D(\rho\Vert\bar\rho),\qquad
+ W=\operatorname{Var}_aL
+   =\operatorname{Tr}\rho(\log\rho-\log\bar\rho-dI)^2,
+ \qquad A=\sum_{ij}\sqrt{a_{ij}b_{ij}}>0.            \tag{764.2}
+$$
+Logarithms are taken on the relevant supports; zero source atoms do not
+enter source expectations. Expanding the square and tracing its spectral
+cross terms proves the variance identity without commutation.
+
+**Theorem 764.1 (overlap covariance bound).** Every such finite pair obeys
+$$
+ d\leq-2\log A+\sqrt{W(A^{-2}-1)}.                 \tag{764.3}
+$$
+For an actual-cell triangular row, writing $u_N=NW_N$, $z_N=NV_N$, it follows
+that
+$$
+ Nd_N\leq-2N\log(1-V_N)
+       +\sqrt{u_Nz_N\frac{2-V_N}{(1-V_N)^2}}.        \tag{764.4}
+$$
+Consequently bounded $NW_N$ and matched recovery $\tau_N\to0$ imply
+$Nd_N\to0$ throughout this actual-cell scope, and hence
+$NT_{M,N}\to0$ for every fixed $M>0$ in §755.
+On the specific two-qubit family the stronger finite bound is
+$$
+ Nd_N\leq-N\log(1-V_N)+\sqrt{\frac{u_Nz_N}{1-V_N}}.  \tag{764.5}
+$$
+If $z_N\to0$ and $\limsup u_N\leq K<\infty$, then
+$$
+ \limsup_{\substack{N\to\infty\\ z_N>0}}
+ \frac{Nd_N}{\sqrt{z_N}}\leq\sqrt K.                \tag{764.6}
+$$
+Indices with $z_N=0$ have $d_N=0$. For every $K>0$ the leading constant
+one in (764.6) is attained within the faithful fixed-marginal family.
+
+**Proof.** Put $f=e^{-L/2}$, $h=-2\log A$ and
+$q_{ij}=\sqrt{a_{ij}b_{ij}}/A$. Then
+$\mathbb E_af=A$ and $\mathbb E_af^2\leq1$; the inequality allows decoded
+mass outside positive source atoms. Jensen gives $d\geq h$, while
+$$
+ 0\leq D(q\Vert a)=-\tfrac12\mathbb E_qL-\log A
+ \quad\Longrightarrow\quad\mathbb E_qL\leq h.
+$$
+Thus $\operatorname{Cov}_a(L,f)=A(\mathbb E_qL-d)\leq A(h-d)$.
+Cauchy–Schwarz and $\operatorname{Var}_af\leq1-A^2$ give (764.3).
+Apply it at one copy and multiply by $N$:
+$$
+ Nd_N\leq-2N\log A_N
+   +\sqrt{(NW_N)N(A_N^{-2}-1)}.                    \tag{764.7}
+$$
+Here $A_N$ denotes the one-copy affinity in row $N$, not a tensor-product
+affinity. This is at least as strong as applying (764.3) to the entire
+product: $A_N^{-2N}-1\geq N(A_N^{-2}-1)$.
+The cell inequality $A_N\geq1-V_N$ of (754.5) gives (764.4).
+The matched criterion is $\tau_N\to0$ if and only if $z_N\to0$, so both
+terms in (764.4) vanish when $u_N$ is bounded. The spectral-tail conclusion
+then follows from $T_{M,N}\leq d_N$; this is a sufficient condition for
+entropy preservation, not a replacement for the necessary and sufficient
+criterion of §755.
+
+For (762.1), $A_N^2=1-V_N$ exactly, proving (764.5).
+Divide by $\sqrt{z_N}$ and use
+$-N\log(1-V_N)=z_N(1+o(1))$ to obtain (764.6).
+Take $p=N^{-2},w=p\exp(-\sqrt{KN})$ in (762.13). It gives
+$NW\to K$ and $Nd/\sqrt{NV}\to\sqrt K$, proving sharpness.
+No sharpness claim is made for the $\sqrt2$ coefficient implicit in the
+broader cell estimate. $\square$
+
+**Theorem 764.2 (exact finite-limit frontier).** Fix $z>0$ and $K\geq0$.
+The largest limiting entropy $\lambda$ among the finite triples of
+(762.1) with $NV\to z$ and $\lim NW\leq K$ is
+$$
+ \Lambda(z,K)=zG\!\left(F^{-1}\!\left(\sqrt{K/z}\right)\right).
+                                                               \tag{764.8}
+$$
+At $K=0$ use $F^{-1}(0)=-\infty$, so $\Lambda(z,0)=z$.
+The frontier is attained, and $\Lambda(z,4z)=2z$. The same upper bound
+holds when only $\limsup NW\leq K$ is specified and $Nd$ has a limit.
+For fixed $K>0$, in the iterated limit of triangular limits followed by
+$z\downarrow0$, with $s=\sqrt{K/z}$,
+$$
+ \Lambda(z,K)=\sqrt{Kz}-z+O(zs e^{-s/2}).             \tag{764.9}
+$$
+
+**Proof.** Both $F,G$ strictly increase. The surface (762.7) therefore
+puts the maximum at $F(t)=\sqrt{K/z}$, including its $K=0$ endpoint,
+and its explicit realizations attain it. For a limsup bound extract a
+convergent variance subsequence; (764.5) bounds the entropy, and the
+same classification applies. As $s\to\infty$,
+$F^{-1}(s)=s+O(se^{-s/2})$ and $G(t)=t-1+O(te^{-t/2})$, proving
+(764.9). The correction $-z$ concerns this exact limiting frontier; it
+is not a uniform second-term assertion for arbitrary finite-$N$ paths.
+The uniform leading statement is (764.6). $\square$
+
+The scaling by $N$ is essential. For any $\lambda>0$, the faithful choice
+$$
+ p=N^{-2},\qquad w=p e^{-\lambda N}
+$$
+has $Nd\to\lambda$, $NV\to0$, and $W\to\lambda^2$ but $NW\to\infty$.
+This is the entropy escape already present at the lower edge in §756.
+Bounded one-copy $W$ does not suffice. Bounded $NW$ without matched
+convergence does not suffice either, as any $z>0$ finite triple shows.
+
+## 765. A hidden entropy shift and the actual fixed-error Stein optimum
+
+Fix $c_*>0$. Model M0 uses, at every $N\geq2$,
+$$
+ p_N=N^{-2},\qquad w_N=p_N e^{-c_*N^{3/2}},           \tag{765.1}
+$$
+with precisely (762.1). The same $\sigma(w_N)$ is the alternative for
+both the original $(\rho,\sigma)$ and the recovered $(Y,\sigma)$
+experiment. Exact positivity of $w_N$ is part of the definition.
+A union bound and direct score calculation give
+$$
+\begin{aligned}
+ \tau_N&\leq N(p_N+w_N)=O(N^{-1}),&\delta_N&\to0,\\
+ Nd_N&=c_*\sqrt N+o(1),&NV_N&\sim N^{-1},&
+ NW_N&\sim c_*^2N^2.
+\end{aligned}                                                    \tag{765.2}
+$$
+On $K=0$, whose source probability is $1-O(N^{-1})$, the removed score
+is $Nc_N=O(N^{-1})$. It vanishes in source probability, while its mean
+is asymptotic to $c_*\sqrt N$.
+
+**Theorem 765.1 (entropy-centered spectrum separation).** Write $L_N$ and
+$L_N^Y$ for the full original and recovered scores, under their respective
+source laws. Then
+$$
+ \frac{L_N-\mathbb E_\rho L_N}{\sqrt N}
+       \Rightarrow\mathcal N(-c_*,v_0),\qquad
+ \frac{L_N^Y-\mathbb E_Y L_N^Y}{\sqrt N}
+       \Rightarrow\mathcal N(0,v_0).                \tag{765.3}
+$$
+The limiting Kolmogorov distance between these centered laws is exactly
+$$
+ 2\Phi\!\left(\frac{c_*}{2\sqrt{v_0}}\right)-1>0.   \tag{765.4}
+$$
+
+**Proof.** Add the retained CLT to
+$S_N/\sqrt N\to0$ in probability and subtract
+$\mathbb E S_N/\sqrt N\to c_*$. The limiting CDF difference is
+$\Phi((x+c_*)/\sqrt{v_0})-\Phi(x/\sqrt{v_0})$; its maximum occurs at
+$x=-c_*/2$ and equals (765.4). Convergence to continuous CDFs is uniform,
+so this is also the limit of the finite-$N$ Kolmogorov distances.
+There is no conflict with zero finite-$N$ centered means: uniform
+integrability fails. $\square$
+
+To pass from this spectrum observation to an actual optimal testing
+statement, an effect accepts the null. Define
+$$
+ \beta_N(\alpha)=\min_{0\leq T\leq I\,:
+          \,1-\operatorname{Tr}(T\rho_N^{\otimes N})\leq\alpha}
+          \operatorname{Tr}(T\sigma_N^{\otimes N}),\qquad
+ H_N(\alpha)=-\log\beta_N(\alpha),                  \tag{765.5}
+$$
+and use superscript $R$ for the retained $P^{\otimes N}:Q^{\otimes N}$
+experiment. Dephasing preserves all costs, so arbitrary collective
+quantum effects reduce exactly to classical effects in these models.
+
+**Lemma 765.2 (exact all-zero conditioning squeeze).** For every $p,w$,
+put $\pi_p=(1-p)^N$, $\pi_w=(1-w)^N$. For $0<\alpha<\pi_p$,
+$$
+ \pi_w\,\beta_N^R(\alpha/\pi_p)
+       \leq\beta_N(\alpha)\leq\beta_N^R(\alpha).
+                                                               \tag{765.6}
+$$
+
+**Proof.** On the environmental all-zero word, average the dephased full
+effect to obtain a retained effect. Its conditional null rejection is at
+most $\alpha/\pi_p$, and the alternative mass of this slice is $\pi_w$.
+Discarding the other nonnegative alternative costs gives the lower bound.
+Ignoring the environment gives the upper bound. In exponent form,
+$$
+ H_N^R(\alpha)\leq H_N(\alpha)
+    \leq H_N^R(\alpha/\pi_p)-\log\pi_w.             \tag{765.7}
+$$
+In particular the signs and normalization of both conditioning factors
+are fixed. $\square$
+
+Model M1 is genuinely composite: take the two distinct whole-row nulls
+$$
+ \rho_{1,N}=P\otimes B(N^{-2}),\qquad
+ \rho_{2,N}=P\otimes B(2N^{-2}),\qquad
+ \sigma_N=Q\otimes B(w_N),                         \tag{765.8}
+$$
+with $w_N$ from (765.1). Its type I cost is the maximum rejection over
+the two null powers; its type II cost uses the single displayed
+alternative. Each compressed null is $P$ and the same $D_w$ decodes
+both to $Y=P\otimes B(w_N)$. The lower bound in (765.6) holds for each
+null separately, and its upper bound holds simultaneously by ignoring
+$E$. This is a two-null/one-alternative whole-row experiment; convexifying
+these whole-row null powers does not change either cost. Per-copy
+adversarial switching is a different experiment.
+
+**Theorem 765.3 (fixed-error optimum and its hidden center shift).** For every
+fixed $\epsilon\in(0,1)$, both M0 and M1 have the actual optimum
+$$
+ H_N(\epsilon)=ND_0+\sqrt{Nv_0}\,\Phi^{-1}(\epsilon)
+                         +o(\sqrt N).              \tag{765.9}
+$$
+Their respective actual entropy centers are
+$$
+\begin{aligned}
+ D(\rho_N^{\otimes N}\Vert\sigma_N^{\otimes N})
+     &=ND_0+c_*\sqrt N+o(\sqrt N) &&\text{in M0},\\
+ \min_{i=1,2}D(\rho_{i,N}^{\otimes N}\Vert\sigma_N^{\otimes N})
+     &=ND_0+c_*\sqrt N+o(\sqrt N) &&\text{in M1}.
+\end{aligned}                                                    \tag{765.10}
+$$
+Thus, at these entropy centers, both optimal second-order coefficients
+are $\sqrt{v_0}\Phi^{-1}(\epsilon)-c_*$. The recovered experiment has
+center $ND_0$ and coefficient $\sqrt{v_0}\Phi^{-1}(\epsilon)$.
+The fixed first-order testing rate remains $D_0$.
+
+**Proof.** The retained CLT gives
+$H_N^R(\epsilon)=ND_0+\sqrt{Nv_0}\Phi^{-1}(\epsilon)+o(\sqrt N)$.
+For a direct threshold proof, a score $L$ satisfies
+$$
+ \beta\leq e^{-A}\quad\text{if }\Pr_P(L<A)\leq\epsilon,
+ \qquad
+ \beta\geq e^{-A}\bigl(\Pr_P(L\leq A)-\epsilon\bigr)
+                                                               \tag{765.11}
+$$
+for the optimum in the second inequality whenever its bracket is positive.
+Place $A$ on either side of the limiting normal quantile and shrink the
+separation. This proof also covers moving errors tending to $\epsilon$
+by monotone bracketing and continuity of $\Phi^{-1}$.
+In M0 and for each null in M1, $\pi_p\to1$, $\pi_w\to1$ and
+$-\log\pi_w=o(1)$. The squeeze proves (765.9) for the true full optima.
+The second null has removed entropy $2c_*\sqrt N+o(\sqrt N)$; the
+first has $c_*\sqrt N+o(\sqrt N)$, proving (765.10). $\square$
+
+If $Y$ is included, M1 has four physical labels. Formula (763.2) applies
+separately to each specified three-label triple; it is not a four-label
+midpoint formula. Nevertheless $D_w^{\otimes N}$ itself has error
+$O(N^{-1})$ on all four labels, exactly recovers the reference and $Y$,
+and therefore proves vanishing common deficiency on that set.
+A small simulation error controls bounded testing risks at common error
+levels. It does not control an unbounded logarithm's mean or justify
+replacing one actual entropy center by another.
+
+## 766. Optimal exponentially vanishing type I in the matched-recovery regime
+
+Let $r_N\to\infty$ with $r_N=o(N)$, and define
+$$
+ \alpha_N=e^{-r_N},\qquad b_N=\sqrt{Nr_N},\qquad
+ p_N=N^{-2},\qquad w_N=p_N e^{-c_*Nb_N}.             \tag{766.1}
+$$
+Use either the binary null $P\otimes B(p_N)$, or the two whole-row nulls
+$P\otimes B(p_N)$ and $P\otimes B(2p_N)$, against the single common
+alternative $Q\otimes B(w_N)$. These are new triangular choices of
+parameters in (762.1), not the parameters of M2 in §767.
+All states are faithful; the ordinary decoder, fixed $P,Q$, and benchmark
+are unchanged. The product decoder error is still $O(N^{-1})$ on each
+null, and the common deficiency on the displayed finite label set tends
+to zero.
+
+**Theorem 766.1 (attained optimal moderate expansion).** At the exact budget
+$\alpha_N$, the binary and the displayed composite optimum both obey
+$$
+\begin{aligned}
+ H_N(\alpha_N)&=ND_0-\sqrt{2v_0}\,b_N+o(b_N),\\
+ \min_i D(\rho_{i,N}^{\otimes N}\Vert\sigma_N^{\otimes N})
+      &=ND_0+c_*b_N+o(b_N),\\
+ \frac{H_N(\alpha_N)-\min_i D(\rho_{i,N}^{\otimes N}\Vert
+                                  \sigma_N^{\otimes N})}{b_N}
+      &\longrightarrow-\sqrt{2v_0}-c_*.
+\end{aligned}                                                    \tag{766.2}
+$$
+The minimum has one term in the binary case. The recovered optimum has
+coefficient $-\sqrt{2v_0}$ at center $ND_0$.
+
+**Proof.** For each fixed $a>0$, the retained score satisfies
+$$
+ \log\Pr_P\{T_N-ND_0\leq-a\sqrt{Nr_N}\}
+       =-\frac{a^2}{2v_0}r_N+o(r_N).                \tag{766.3}
+$$
+Here is a proof that also covers arbitrarily slowly growing $r_N$.
+The threshold corresponds to a retained zero frequency
+$q_N=3/4-a\sqrt{r_N/N}/(2\log3)$, up to lattice rounding. Chernoff
+bounds give the upper bound with exponent $ND(B(q_N)\Vert B(3/4))$.
+For the lower bound tilt to the Bernoulli law of parameter $q_N$ and
+sum a window of width a fixed positive multiple of $\sqrt N$ immediately
+below its mean. Its tilted probability is bounded below, by the binomial
+CLT, while the log change of density across the window is $O(\sqrt{r_N})$.
+Taylor expansion gives
+$$
+ ND(B(q_N)\Vert B(3/4))
+  =\frac{a^2}{2v_0}r_N+O(r_N^{3/2}/\sqrt N).
+$$
+Both this Taylor remainder and the tilted-window error are $o(r_N)$.
+Lattice rounding is harmless. This avoids an $O(\log N)$ single-mass
+error, which would not suffice for slowly growing $r_N$.
+
+Take the score threshold $ND_0-(1+\eta)\sqrt{2v_0}\,b_N$, for fixed
+$\eta>0$. Its null rejection is below $\alpha_N$ for all sufficiently
+large $N$, so (765.11) gives the achievable retained exponent bound.
+For the converse use $A=ND_0-(1-\eta)\sqrt{2v_0}\,b_N$ in the second
+inequality of (765.11). Its lower-tail probability is exponentially
+larger than $\alpha_N$, and the logarithm of the bracket has size
+$O(r_N)=o(b_N)$. Let $\eta\downarrow0$. Feasible thresholds with
+$\eta=\eta_N\downarrow0$ can be chosen by a diagonal argument, so the
+coefficient is attained by actual tests, not merely bounded.
+
+For either original null, $\log\pi_p=O(N^{-1})$ and
+$-\log\pi_w=o(1)$. Replacing $\alpha_N$ by $\alpha_N/\pi_p$ changes
+its negative logarithm to $r_N+\log\pi_p=r_N+o(1)$.
+The exact squeeze (765.6) therefore transfers both sides of the retained
+optimal expansion, including the composite converse, with no comparison
+of the absolute simulation error to $\alpha_N$.
+Finally $\log(p_N/w_N)=c_*Nb_N$, so the first null's removed entropy
+is $c_*b_N+o(b_N)$ and the second's is $2c_*b_N+o(b_N)$.
+This proves (766.2). $\square$
+
+Here $NW_N\sim c_*^2Nb_N^2=c_*^2N^2r_N$ for the first null. Thus neither
+this theorem nor §765 contradicts the bounded-$NW$ result of §764.
+The exact conditioning argument, rather than a rate-blind trace-distance
+estimate, is what controls an exponentially small type I budget.
+
+## 767. A sharp type-I exponent curve when the rare count diverges
+
+Model M2 keeps (762.1) but chooses a different regime. Let
+$a_N\to\infty$, $a_N=o(N)$, $\theta>0$, and put
+$$
+ p_N=\frac{a_N}{N},\qquad
+ w_N=p_N\exp\!\left(-\theta\frac{N}{a_N}\right).
+                                                               \tag{767.1}
+$$
+The example $a_N=\sqrt N$ is explicit. Every finite-index state is
+faithful after harmless early-index adjustments. In this regime
+$$
+ d_N\to\theta,\qquad NV_N\sim a_N\to\infty,
+ \qquad\tau_N\to1,\qquad\delta_N\to\tfrac12.         \tag{767.2}
+$$
+Indeed source counts concentrate near $a_N$, whereas the alternative mean
+is $a_Ne^{-\theta N/a_N}=o(a_N)$. That mean need not tend to zero; no
+Poisson-zero approximation is assumed. Separating the counts at $a_N/2$
+proves $\tau_N\to1$, and (763.2) gives the deficiency limit.
+This is outside the matched-convergence regime of §§765–766 and outside
+the finite-triple surface of §762.
+
+**Theorem 767.1 (attained exact-budget exponent curve).** For a fixed $r>0$
+impose the exact type I budget $\alpha_N=e^{-ra_N}$ on the binary
+$\rho_N^{\otimes N}:\sigma_N^{\otimes N}$ experiment. Then the optimum
+over all collective effects satisfies
+$$
+ \lim_{N\to\infty}\frac{H_N(\alpha_N)}{N}
+       =D_0+\theta t_r,\qquad
+ \begin{cases}
+  1-t_r+t_r\log t_r=r,\quad 0<t_r<1,&0<r<1,\\
+  t_r=0,&r\geq1.
+ \end{cases}                                                    \tag{767.3}
+$$
+For $0<r<1$ the explicit branch is
+$$
+ t_r=\frac{r-1}{\mathcal W_{-1}((r-1)/e)},            \tag{767.4}
+$$
+where $\mathcal W_{-1}$ is the negative real Lambert branch, not the
+likelihood variance $W$. The curve is continuous, strictly decreasing
+for $0<r<1$, and has plateau $D_0$ at $r=1$ and above. Its $r=0$
+endpoint is also attained: if $\alpha_N\to0$ and
+$-\log\alpha_N=o(a_N)$, then $H_N(\alpha_N)/N\to D_0+\theta$.
+
+**Proof.** Define $I(t)=1-t+t\log t$ on $0<t<1$, with continuous values
+$I(0)=1$, $I(1)=0$. Its derivative is $\log t<0$, proving existence,
+uniqueness and the endpoints of $t_r$. Substitution proves (767.4).
+For a source count $K\sim\operatorname{Bin}(N,a_N/N)$ and fixed $0<t<1$,
+Stirling's formula and the binomial Chernoff bound give
+$$
+\begin{aligned}
+ \log\Pr_p(K\leq ta_N)&=-a_NI(t)+o(a_N),\\
+ \log\Pr_p(K=\lfloor ta_N\rfloor)&=-a_NI(t)+o(a_N).
+\end{aligned}                                                    \tag{767.5}
+$$
+Errors $O(a_N^2/N+\log a_N)$ are $o(a_N)$; integer rounding contributes
+only a lower-order term. Under the alternative, for any integers
+$k_N/a_N\to t>0$,
+$$
+ -\frac1N\log\Pr_w(K=k_N)\to\theta t,\qquad
+ -\frac1N\log\Pr_w(K\geq k_N)\to\theta t.          \tag{767.6}
+$$
+For example the count likelihood identity is
+$\Pr_p(K=k)/\Pr_w(K=k)=\exp(Nc_N+\ell_N k)$.
+Here $Nc_N=O(a_N)=o(N)$, $\ell_Na_N/N\to\theta$, and the source
+single mass has logarithm $O(a_N)=o(N)$. This gives the first limit.
+Alternatively, and for the matching tail upper bound, expand
+$ND(B(k_N/N)\Vert B(w_N))$: its leading term is $\theta tN$ and
+the remainder is $o(N)$. Chernoff plus the first tail mass prove the
+second limit. These arguments allow a divergent alternative mean.
+
+For $0<r<1$, choose integer thresholds $k_N/a_N\to t_r$ from below,
+slowly enough that $\Pr_p(K<k_N)\leq\alpha_N/2$. This is possible
+because $I(t)>r$ for $t<t_r$, and the finite Chernoff errors can be
+absorbed by the slowly decreasing margin. Independently use a retained
+likelihood test with rejection at most $\alpha_N/2$. Its exponent divided
+by $N$ tends to $D_0$, since $ra_N+\log2\to\infty$ and is $o(N)$, as
+proved in §766. Accept the full null exactly when both tests accept.
+The union bound enforces the exact budget and independence multiplies
+the alternative costs. Equation (767.6) gives the attained lower bound
+$D_0+\theta t_r$ for the optimal exponent. For $r\geq1$, ignoring $E$
+attains $D_0$.
+
+For the converse at $0<r<1$, fix $t\in(t_r,1)$ and
+$k_N=\lfloor ta_N\rfloor$. Its source probability is
+$m_N=\exp(-a_NI(t)+o(a_N))$, so $\alpha_N/m_N\to0$.
+Conditional on $K=k_N$, environmental strings are uniform under both
+hypotheses. Averaging an arbitrary dephased effect over them gives a
+retained effect with rejection at most $\alpha_N/m_N\to0$.
+Such a retained effect has alternative acceptance at least
+$\exp[-N(D_0+o(1))]$ at the exponential scale. To see this directly,
+on $\{T_N\leq N(D_0+\eta)\}$ its accepted null mass is $1-o(1)$ by
+the law of large numbers, so change of measure gives the lower bound
+$e^{-N(D_0+\eta)}(1-o(1))$. Multiply by the alternative probability
+of the count from (767.6), then let $\eta\downarrow0$. Thus
+$\limsup H_N/N\leq D_0+\theta t$; send $t\downarrow t_r$.
+For $r\geq1$, every fixed $0<t<1$ has $I(t)<1\leq r$, so the same
+argument followed by $t\downarrow0$ gives $\limsup H_N/N\leq D_0$.
+This includes the exact boundary $r=1$ without assuming an error-budget
+slack at that boundary.
+
+At the $r=0$ endpoint, choose $t_N\uparrow1$ so slowly that
+$a_N(1-t_N)^2$ dominates $-\log\alpha_N$ and tends to infinity.
+A finite binomial Chernoff bound makes the environmental rejection at
+most $\alpha_N/2$; a retained test at budget $\alpha_N/2$ has rate
+$D_0$. Equation (767.6), now with $k_N/a_N\to1$, gives attainment
+of $D_0+\theta$. Conversely the full source likelihood divided by $N$
+converges in probability to $D_0+\theta$, since $K/a_N\to1$,
+$\ell_Na_N/N\to\theta$, and $c_N\to0$. Change of measure on its
+upper typical event bounds every feasible exponent by $D_0+\theta$.
+This proves the endpoint and the theorem. $\square$
+
+The actual entropy rate tends to $D_0+\theta$. Thus every fixed positive
+$r$ incurs a strict constraint-dependent loss below that rate, culminating
+in the plateau at $r=1$. This is a binary forward-null moving-pair theorem
+for the displayed physical Petz family. It is not a fixed-error Poisson
+staircase, a clock-calibration law, or a composite M2 theorem. Standard
+Bernoulli large-deviation tools underlie the proof; no claim of literature
+priority is made for those tools or for the general mechanism of a rare
+entropy charge.
+
+## 768. Provenance, independent audit, validation and remaining scope
+
+The source proof is the local note *Triangular likelihood geometry and
+operational limits of matched Petz recovery*, dated 7 December 2026,
+`proof.txt`, SHA-256
+`d74888e67c394e7e36e58bb090fe701350491ae3b68330a10bc1254b692fd84a`.
+The present continuation independently audits and renders its substantive
+results. In particular it checks the $t=-\infty,0,+\infty$ classification
+endpoints, the full-versus-removed variance distinction, the fixed
+$3/4:1/4$ retained proportions, the fair whole-row mixture and half-distance
+deficiency factor, the negative entropy-center shift, and the exact-budget
+$r=1$ plateau. Section 766 explicitly retains both the Taylor remainder
+$O(r_N^{3/2}/\sqrt N)$ and the tilted-window error in its moderate-deviation
+proof; neither is replaced by an inadequate $O(\log N)$ single-mass bound.
+
+The sibling `../owner/petz-hidden-steins-shift.txt`, SHA-256
+`5063befab2eedbdefb3f77a4b198613a7a41ef6af7ae9ee8a2088abf9bcae890`,
+independently derives the binary fixed-type-I hidden shift. Its
+$w_N=p_N\exp[-\gamma/(\sqrt N p_N)]$ with $p_N=N^{-2}$ is exactly
+(765.1) with $\gamma=c_*$. Its retained variance, denoted $W$ there,
+is $v_0$ here. Its no-occurrence weights $a_N,b_N$ are our
+$\pi_p,\pi_w$, and its squeeze is exactly (765.6), including the
+$\alpha/\pi_p$ argument and the $\pi_w$ factor. Its proposed extra
+alternative is not used to prove our two-null/one-alternative example;
+that example is proved directly above. No general noncommuting composite
+Stein front follows from either argument.
+
+The immutable source reads were checked locally, with lazy fetching and
+optional Git locks disabled; there was no remote access. All six exact
+blob lengths and SHA-256 values matched `source-provenance.json`:
+
+| Pinned source | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Theory, Ordinary Petz continuation IX | 220521 | `fd46478868057b5727a4af71834022652e5ec70b6f244219b268da0fdd358bd9` |
+| Theory, Jacobi KMS Active Label Cutoff | 413905 | `944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077` |
+| Theory, Yang State Order Regulator Independence | 103834 | `5163c315cecfa4202ff07734fd249e78232506449de0ba9818cbf6cdbf844934` |
+| Main, `PetzBenchmarkDecoder.lean` | 25763 | `a496b9d1e2dc66703eee222a078e39ab586e9c2acae44f23bb41f8be8014f3b9` |
+| Main, `PetzFixedMarginalNoise.lean` | 26881 | `c85ba168f5f2a891a2276c9e4f90ea90bd00c10af7f8ff32509885d1f448eebc` |
+| Main, `lake-manifest.json` | 3573 | `7195531ee8b74c6bc0de837e98b848be01b6de88b44901b1e0eadaa93737f21c` |
+
+The Theory pin in this table is
+`87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db`; the main pin is
+`b998d096698276e072f2952749bac47d03849c46`. The latter manifest was
+read back to verify the exact mathlib pin
+`56a005855ea17e0b0958f73ec801ae140b0a1679`.
+[Ordinary decoder and benchmark transport](https://github.com/the-omega-institute/trureturing/blob/b998d096698276e072f2952749bac47d03849c46/D5/S3/Quantum/Recovery/LocalCompression/PetzBenchmarkDecoder.lean)
+and
+[faithful fixed-marginal noise](https://github.com/the-omega-institute/trureturing/blob/b998d096698276e072f2952749bac47d03849c46/D5/S3/Quantum/Recovery/LocalCompression/PetzFixedMarginalNoise.lean)
+supply the main-library context, not formal proofs of these triangular
+results.
+
+Prior-result attribution is essential. Theory IX §§754–756 already
+establish the actual-cell entropy identity, sharp entropy envelope,
+spectral-tail criterion, full two-coordinate region, faithful fixed
+marginals, Poisson/Gaussian pair distances, entropy escape at $z=0$, and
+the three-label common reverse bounds. Theory IX §§757–761 treats a
+separate credited recovered-reference scalar optimization, preparation
+ranks and cubic/fourth-order transfer; none of that is claimed anew.
+The additions here are the complete three-coordinate surface, the
+bounded-variance covariance control and sharp entropy frontier, the
+actual entropy-centered fixed-error and moderate testing obstructions,
+and the attained exact-budget curve in the divergent-count regime.
+
+At the same immutable Theory pin,
+[Jacobi KMS Active Label Cutoff](https://github.com/the-omega-institute/trureturing-source-theories/blob/87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md),
+especially §§2–3, 15, 27–28, 47 and 52–56, already addresses connected
+Gibbs/Petz labels, correlated scores, physical entropy drifts and a binary
+error-level switch. Its actual fermionic Gaussian recovery and arithmetic
+mixture spectrum are different physical objects. The commuting examples
+here do not solve its unrestricted critical two-alternative optimum or
+its remaining common-block operator problem.
+[Yang State Order Regulator Independence](https://github.com/the-omega-institute/trureturing-source-theories/blob/87f4ef7fb7dc0c993ba217ffdec70c8dc479c1db/docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md),
+especially §§8, 10, 12 and 14–16, already records norm recovery without
+entropy convergence, boundary Poisson Stein laws and observed-clock
+calibration curves and plateaux. Its fixed ambient split-Ising/type-III
+states, reverse-null orientation and Poisson clocks differ from our
+forward-null moving faithful Bernoulli tensor powers. No regulator
+independence, interior Green-surface formula or unresolved Yang
+test-operator identity is settled here.
+
+The pre-existing finite replay `replay.py`, SHA-256
+`9c8011337e23296f62a331f3a547662b260e1afa9a960383e54f3ed7c7b9c7b0`,
+records 423 passing assertions in `replay.log` and `replay.json`.
+Their SHA-256 values are respectively
+`6e4133f723b6ede24d37db3040a3c30aea28bae37585fb9f4e414804dd85ef20`
+and `16086c0cc4acc71db31045afbd797b1fe105c35fab23fd77c99e189d538c3d8d`.
+The source manifest's SHA-256 is
+`1e3e6075d9e7025a1cd3338b495ad4fd832286d4bd072d197154ff7bd7b9ce58`.
+It records the exact local blob access described above. The replay uses
+75-digit `mpmath` and logarithmic reference probabilities for rare-event
+identities, so exact positive probabilities are not replaced by numerical
+zero. Its matrix checks use 20 faithful four-by-four physical pairs and
+eight noncommuting auxiliary pairs; the other checks cover the surface,
+frontier, covariance bounds, Poisson/Gaussian distances, three-label
+decoder, centered CDF gap, finite optimal count-space tests and feasible
+rules approaching the exponent curve. The finite composite linear
+programs have $N=4,6,8$. The exponent-curve examples have $r=0.2,0.6$
+and $N=10^4,10^6,10^8$; these examples do not themselves certify the
+analytic endpoints or universal optimality.
+
+For this audit the seven numerical check routines were also re-executed
+without invoking the replay's artifact-writing entry point or provenance
+writer. Their 419 finite assertions passed; the four original provenance
+assertions were instead covered by the independent exact-blob and
+manifest checks above. This re-execution is a check of the supplied
+replay, not an independent numerical implementation. Numerical matrix
+residuals, LP success and sampled convergence are consistency evidence;
+the general inequalities, classification and optimal asymptotics rest
+on the proofs in §§762–767.
+
+Only the covariance statement uses noncommuting overlap laws. These are
+pairwise spectral auxiliary laws; they need not come from a common POVM
+and do not furnish simultaneous scores for multiple alternatives. All
+joint-score and testing-optimality statements above use the explicitly
+commuting physical models, where dephasing is sufficient. No general
+quantum multivariate CLT or composite Stein theorem is inferred.
+Sharpness of the general-cell $\sqrt2$ coefficient, noncommuting analogues
+of the complete surface or composite testing laws, finer moving-budget
+transition scales and finite-$N$ prefactors for M2 remain unproved here.
+
+## 追加锚（本行以下为增补区）

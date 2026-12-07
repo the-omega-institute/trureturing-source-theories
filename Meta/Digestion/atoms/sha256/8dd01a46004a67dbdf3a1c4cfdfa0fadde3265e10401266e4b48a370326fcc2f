@@ -1,0 +1,35 @@
+**Lemma 765.2 (exact all-zero conditioning squeeze).** For every $p,w$,
+put $\pi_p=(1-p)^N$, $\pi_w=(1-w)^N$. For $0<\alpha<\pi_p$,
+$$
+ \pi_w\,\beta_N^R(\alpha/\pi_p)
+       \leq\beta_N(\alpha)\leq\beta_N^R(\alpha).
+                                                               \tag{765.6}
+$$
+
+**Proof.** On the environmental all-zero word, average the dephased full
+effect to obtain a retained effect. Its conditional null rejection is at
+most $\alpha/\pi_p$, and the alternative mass of this slice is $\pi_w$.
+Discarding the other nonnegative alternative costs gives the lower bound.
+Ignoring the environment gives the upper bound. In exponent form,
+$$
+ H_N^R(\alpha)\leq H_N(\alpha)
+    \leq H_N^R(\alpha/\pi_p)-\log\pi_w.             \tag{765.7}
+$$
+In particular the signs and normalization of both conditioning factors
+are fixed. $\square$
+
+Model M1 is genuinely composite: take the two distinct whole-row nulls
+$$
+ \rho_{1,N}=P\otimes B(N^{-2}),\qquad
+ \rho_{2,N}=P\otimes B(2N^{-2}),\qquad
+ \sigma_N=Q\otimes B(w_N),                         \tag{765.8}
+$$
+with $w_N$ from (765.1). Its type I cost is the maximum rejection over
+the two null powers; its type II cost uses the single displayed
+alternative. Each compressed null is $P$ and the same $D_w$ decodes
+both to $Y=P\otimes B(w_N)$. The lower bound in (765.6) holds for each
+null separately, and its upper bound holds simultaneously by ignoring
+$E$. This is a two-null/one-alternative whole-row experiment; convexifying
+these whole-row null powers does not change either cost. Per-copy
+adversarial switching is a different experiment.
+

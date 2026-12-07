@@ -1,0 +1,35 @@
+**Theorem 765.1 (entropy-centered spectrum separation).** Write $L_N$ and
+$L_N^Y$ for the full original and recovered scores, under their respective
+source laws. Then
+$$
+ \frac{L_N-\mathbb E_\rho L_N}{\sqrt N}
+       \Rightarrow\mathcal N(-c_*,v_0),\qquad
+ \frac{L_N^Y-\mathbb E_Y L_N^Y}{\sqrt N}
+       \Rightarrow\mathcal N(0,v_0).                \tag{765.3}
+$$
+The limiting Kolmogorov distance between these centered laws is exactly
+$$
+ 2\Phi\!\left(\frac{c_*}{2\sqrt{v_0}}\right)-1>0.   \tag{765.4}
+$$
+
+**Proof.** Add the retained CLT to
+$S_N/\sqrt N\to0$ in probability and subtract
+$\mathbb E S_N/\sqrt N\to c_*$. The limiting CDF difference is
+$\Phi((x+c_*)/\sqrt{v_0})-\Phi(x/\sqrt{v_0})$; its maximum occurs at
+$x=-c_*/2$ and equals (765.4). Convergence to continuous CDFs is uniform,
+so this is also the limit of the finite-$N$ Kolmogorov distances.
+There is no conflict with zero finite-$N$ centered means: uniform
+integrability fails. $\square$
+
+To pass from this spectrum observation to an actual optimal testing
+statement, an effect accepts the null. Define
+$$
+ \beta_N(\alpha)=\min_{0\leq T\leq I\,:
+          \,1-\operatorname{Tr}(T\rho_N^{\otimes N})\leq\alpha}
+          \operatorname{Tr}(T\sigma_N^{\otimes N}),\qquad
+ H_N(\alpha)=-\log\beta_N(\alpha),                  \tag{765.5}
+$$
+and use superscript $R$ for the retained $P^{\otimes N}:Q^{\otimes N}$
+experiment. Dephasing preserves all costs, so arbitrary collective
+quantum effects reduce exactly to classical effects in these models.
+

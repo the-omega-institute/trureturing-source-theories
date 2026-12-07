@@ -1,0 +1,21 @@
+## 765. A hidden entropy shift and the actual fixed-error Stein optimum
+
+Fix $c_*>0$. Model M0 uses, at every $N\geq2$,
+$$
+ p_N=N^{-2},\qquad w_N=p_N e^{-c_*N^{3/2}},           \tag{765.1}
+$$
+with precisely (762.1). The same $\sigma(w_N)$ is the alternative for
+both the original $(\rho,\sigma)$ and the recovered $(Y,\sigma)$
+experiment. Exact positivity of $w_N$ is part of the definition.
+A union bound and direct score calculation give
+$$
+\begin{aligned}
+ \tau_N&\leq N(p_N+w_N)=O(N^{-1}),&\delta_N&\to0,\\
+ Nd_N&=c_*\sqrt N+o(1),&NV_N&\sim N^{-1},&
+ NW_N&\sim c_*^2N^2.
+\end{aligned}                                                    \tag{765.2}
+$$
+On $K=0$, whose source probability is $1-O(N^{-1})$, the removed score
+is $Nc_N=O(N^{-1})$. It vanishes in source probability, while its mean
+is asymptotic to $c_*\sqrt N$.
+

@@ -1,0 +1,77 @@
+**Theorem 763.1 (all finite-triple operational limits).** For every sequence
+with a finite triple as in Theorem 762.1 the following conclusions hold.
+
+If $z>0$, $0<u<\infty$ and $u\ne4z$, let $t\ne0$ and $a,b$ be as in
+(762.11). Under the source and the benchmark respectively,
+$$
+ S_N\ \Rightarrow\ t\operatorname{Pois}(a)+b-a,
+ \qquad
+ S_N\ \Rightarrow\ t\operatorname{Pois}(b)+b-a.
+                                                               \tag{763.3}
+$$
+In particular $S_N-Nd_N\Rightarrow t(\operatorname{Pois}(a)-a)$ under
+the source, and
+$$
+ \tau_N\to\operatorname{TV}(\operatorname{Pois}(a),\operatorname{Pois}(b)),
+ \qquad
+ \delta_N\to\tfrac12\operatorname{TV}(\operatorname{Pois}(a),
+                                      \operatorname{Pois}(b)).  \tag{763.4}
+$$
+If $z>0$ and $u=4z$, then
+$$
+\begin{aligned}
+ S_N&\Rightarrow\mathcal N(2z,4z) &&\text{under the source},\\
+ S_N&\Rightarrow\mathcal N(-2z,4z)&&\text{under the benchmark},\\
+ \tau_N&\to2\Phi(\sqrt z)-1,&
+ \delta_N&\to\Phi(\sqrt z)-\tfrac12.
+\end{aligned}                                                    \tag{763.5}
+$$
+If $z>0$ and $u=0$, then under the source $S_N\to z$ in $L^2$, and
+$$
+ \tau_N\to1-e^{-z},\qquad\delta_N\to\frac{1-e^{-z}}2. \tag{763.6}
+$$
+There is no finite real benchmark score limit in this case: benchmark
+nonzero rare counts have scores escaping to $-\infty$.
+If $z=0$ and $u<\infty$, then $\tau_N,\delta_N\to0$ and
+$S_N\to0$ in source probability, even when $u>0$.
+
+**Proof.** In the non-Gaussian case the necessity proof forces the same
+finite rare intensities $a,b$ on every subsequence, after a simultaneous
+bit complement if needed. The count laws converge in total variation to
+their Poisson laws: each fixed mass converges, and the first moments give
+uniform tail truncation. Also $\ell\to t$ and $Nc\to b-a$. This proves
+(763.3)–(763.4), including the assertion for arbitrary sequences rather
+than just the displayed realizations.
+
+On the Gaussian line the maximal centered one-copy removed score tends
+to zero in every interior or boundary-local subsequence. The total source
+variance tends to $4z$; under the benchmark the total variance does too,
+while its mean tends to $-2z$. The bounded-increment triangular CLT gives
+the two normal laws. The likelihood is monotone in the count, so the
+zero-score threshold has standardized positions $-\sqrt z,+\sqrt z$.
+Equivalently use
+$\tau_N=\mathbb E_\rho(1-e^{-S_N})_+$ and the bounded continuous function
+$(1-e^{-s})_+$ in the source normal limit. Either calculation yields
+(763.5), followed by (763.2).
+
+At $u=0,z>0$, the rare intensities tend to $0,z$, respectively. The
+source count tends to zero and the benchmark count to $\operatorname{Pois}(z)$;
+its zero mass is exactly the limiting overlap $e^{-z}$. The source mean
+and variance converge to $z,0$, proving $L^2$ convergence and (763.6).
+At $z=0$, the matched criterion of §755 gives $\tau_N\to0$.
+Faithfulness gives the exact identity
+$$
+ \mathbb E_\rho|1-e^{-S_N}|=2\tau_N.                \tag{763.7}
+$$
+On $|S_N|>\epsilon$ the integrand is bounded below by the positive
+constant $\min(1-e^{-\epsilon},e^\epsilon-1)$. Thus $S_N\to0$ in
+probability. The construction (762.13) has variance tending to $u$ despite
+this probability limit: its squared scores fail uniform integrability
+when $u>0$. Bounded total variance alone is not a triangular CLT
+hypothesis. $\square$
+
+The Poisson pair distances, Gaussian distance formula and endpoint
+(763.6) are inherited mechanisms of §756. Their placement on the complete
+three-coordinate surface, and the score-law classification for every
+sequence with those coordinates, are the additions here.
+

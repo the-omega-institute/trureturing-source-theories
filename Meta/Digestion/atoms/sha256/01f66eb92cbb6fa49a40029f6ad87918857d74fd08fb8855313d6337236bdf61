@@ -1,0 +1,39 @@
+## 768. Provenance, independent audit, validation and remaining scope
+
+The source proof is the local note *Triangular likelihood geometry and
+operational limits of matched Petz recovery*, dated 7 December 2026,
+`proof.txt`, SHA-256
+`d74888e67c394e7e36e58bb090fe701350491ae3b68330a10bc1254b692fd84a`.
+The present continuation independently audits and renders its substantive
+results. In particular it checks the $t=-\infty,0,+\infty$ classification
+endpoints, the full-versus-removed variance distinction, the fixed
+$3/4:1/4$ retained proportions, the fair whole-row mixture and half-distance
+deficiency factor, the negative entropy-center shift, and the exact-budget
+$r=1$ plateau. Section 766 explicitly retains both the Taylor remainder
+$O(r_N^{3/2}/\sqrt N)$ and the tilted-window error in its moderate-deviation
+proof; neither is replaced by an inadequate $O(\log N)$ single-mass bound.
+
+The sibling `../owner/petz-hidden-steins-shift.txt`, SHA-256
+`5063befab2eedbdefb3f77a4b198613a7a41ef6af7ae9ee8a2088abf9bcae890`,
+independently derives the binary fixed-type-I hidden shift. Its
+$w_N=p_N\exp[-\gamma/(\sqrt N p_N)]$ with $p_N=N^{-2}$ is exactly
+(765.1) with $\gamma=c_*$. Its retained variance, denoted $W$ there,
+is $v_0$ here. Its no-occurrence weights $a_N,b_N$ are our
+$\pi_p,\pi_w$, and its squeeze is exactly (765.6), including the
+$\alpha/\pi_p$ argument and the $\pi_w$ factor. Its proposed extra
+alternative is not used to prove our two-null/one-alternative example;
+that example is proved directly above. No general noncommuting composite
+Stein front follows from either argument.
+
+The immutable source reads were checked locally, with lazy fetching and
+optional Git locks disabled; there was no remote access. All six exact
+blob lengths and SHA-256 values matched `source-provenance.json`:
+
+| Pinned source | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Theory, Ordinary Petz continuation IX | 220521 | `fd46478868057b5727a4af71834022652e5ec70b6f244219b268da0fdd358bd9` |
+| Theory, Jacobi KMS Active Label Cutoff | 413905 | `944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077` |
+| Theory, Yang State Order Regulator Independence | 103834 | `5163c315cecfa4202ff07734fd249e78232506449de0ba9818cbf6cdbf844934` |
+| Main, `PetzBenchmarkDecoder.lean` | 25763 | `a496b9d1e2dc66703eee222a078e39ab586e9c2acae44f23bb41f8be8014f3b9` |
+| Main, `PetzFixedMarginalNoise.lean` | 26881 | `c85ba168f5f2a891a2276c9e4f90ea90bd00c10af7f8ff32509885d1f448eebc` |
+| Main, `lake-manifest.json` | 3573 | `7195531ee8b74c6bc0de837e98b848be01b6de88b44901b1e0eadaa93737f21c` |

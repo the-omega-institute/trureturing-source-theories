@@ -1,0 +1,47 @@
+**Theorem 765.3 (fixed-error optimum and its hidden center shift).** For every
+fixed $\epsilon\in(0,1)$, both M0 and M1 have the actual optimum
+$$
+ H_N(\epsilon)=ND_0+\sqrt{Nv_0}\,\Phi^{-1}(\epsilon)
+                         +o(\sqrt N).              \tag{765.9}
+$$
+Their respective actual entropy centers are
+$$
+\begin{aligned}
+ D(\rho_N^{\otimes N}\Vert\sigma_N^{\otimes N})
+     &=ND_0+c_*\sqrt N+o(\sqrt N) &&\text{in M0},\\
+ \min_{i=1,2}D(\rho_{i,N}^{\otimes N}\Vert\sigma_N^{\otimes N})
+     &=ND_0+c_*\sqrt N+o(\sqrt N) &&\text{in M1}.
+\end{aligned}                                                    \tag{765.10}
+$$
+Thus, at these entropy centers, both optimal second-order coefficients
+are $\sqrt{v_0}\Phi^{-1}(\epsilon)-c_*$. The recovered experiment has
+center $ND_0$ and coefficient $\sqrt{v_0}\Phi^{-1}(\epsilon)$.
+The fixed first-order testing rate remains $D_0$.
+
+**Proof.** The retained CLT gives
+$H_N^R(\epsilon)=ND_0+\sqrt{Nv_0}\Phi^{-1}(\epsilon)+o(\sqrt N)$.
+For a direct threshold proof, a score $L$ satisfies
+$$
+ \beta\leq e^{-A}\quad\text{if }\Pr_P(L<A)\leq\epsilon,
+ \qquad
+ \beta\geq e^{-A}\bigl(\Pr_P(L\leq A)-\epsilon\bigr)
+                                                               \tag{765.11}
+$$
+for the optimum in the second inequality whenever its bracket is positive.
+Place $A$ on either side of the limiting normal quantile and shrink the
+separation. This proof also covers moving errors tending to $\epsilon$
+by monotone bracketing and continuity of $\Phi^{-1}$.
+In M0 and for each null in M1, $\pi_p\to1$, $\pi_w\to1$ and
+$-\log\pi_w=o(1)$. The squeeze proves (765.9) for the true full optima.
+The second null has removed entropy $2c_*\sqrt N+o(\sqrt N)$; the
+first has $c_*\sqrt N+o(\sqrt N)$, proving (765.10). $\square$
+
+If $Y$ is included, M1 has four physical labels. Formula (763.2) applies
+separately to each specified three-label triple; it is not a four-label
+midpoint formula. Nevertheless $D_w^{\otimes N}$ itself has error
+$O(N^{-1})$ on all four labels, exactly recovers the reference and $Y$,
+and therefore proves vanishing common deficiency on that set.
+A small simulation error controls bounded testing risks at common error
+levels. It does not control an unbounded logarithm's mean or justify
+replacing one actual entropy center by another.
+

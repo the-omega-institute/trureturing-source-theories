@@ -1,0 +1,22 @@
+## 764. Covariance control and the sharp bounded-variance entropy frontier
+
+This section first returns to the broader actual-cell setting of §§754–755,
+including supported, noncommuting sources. Write $\bar\rho=DC\rho$ and
+use exactly its pairwise Nussbaum–Szkoła overlap laws
+$$
+ a_{ij}=r_i|\langle u_i,v_j\rangle|^2,\qquad
+ b_{ij}=s_j|\langle u_i,v_j\rangle|^2
+                                                               \tag{764.1}
+$$
+from spectral resolutions of $\rho,\bar\rho$. Source support is contained
+in decoded support. On positive source atoms set $L=\log(a/b)$, and set
+$$
+ d=\mathbb E_aL=D(\rho\Vert\bar\rho),\qquad
+ W=\operatorname{Var}_aL
+   =\operatorname{Tr}\rho(\log\rho-\log\bar\rho-dI)^2,
+ \qquad A=\sum_{ij}\sqrt{a_{ij}b_{ij}}>0.            \tag{764.2}
+$$
+Logarithms are taken on the relevant supports; zero source atoms do not
+enter source expectations. Expanding the square and tracing its spectral
+cross terms proves the variance identity without commutation.
+

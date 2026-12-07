@@ -1,0 +1,35 @@
+**Theorem 764.2 (exact finite-limit frontier).** Fix $z>0$ and $K\geq0$.
+The largest limiting entropy $\lambda$ among the finite triples of
+(762.1) with $NV\to z$ and $\lim NW\leq K$ is
+$$
+ \Lambda(z,K)=zG\!\left(F^{-1}\!\left(\sqrt{K/z}\right)\right).
+                                                               \tag{764.8}
+$$
+At $K=0$ use $F^{-1}(0)=-\infty$, so $\Lambda(z,0)=z$.
+The frontier is attained, and $\Lambda(z,4z)=2z$. The same upper bound
+holds when only $\limsup NW\leq K$ is specified and $Nd$ has a limit.
+For fixed $K>0$, in the iterated limit of triangular limits followed by
+$z\downarrow0$, with $s=\sqrt{K/z}$,
+$$
+ \Lambda(z,K)=\sqrt{Kz}-z+O(zs e^{-s/2}).             \tag{764.9}
+$$
+
+**Proof.** Both $F,G$ strictly increase. The surface (762.7) therefore
+puts the maximum at $F(t)=\sqrt{K/z}$, including its $K=0$ endpoint,
+and its explicit realizations attain it. For a limsup bound extract a
+convergent variance subsequence; (764.5) bounds the entropy, and the
+same classification applies. As $s\to\infty$,
+$F^{-1}(s)=s+O(se^{-s/2})$ and $G(t)=t-1+O(te^{-t/2})$, proving
+(764.9). The correction $-z$ concerns this exact limiting frontier; it
+is not a uniform second-term assertion for arbitrary finite-$N$ paths.
+The uniform leading statement is (764.6). $\square$
+
+The scaling by $N$ is essential. For any $\lambda>0$, the faithful choice
+$$
+ p=N^{-2},\qquad w=p e^{-\lambda N}
+$$
+has $Nd\to\lambda$, $NV\to0$, and $W\to\lambda^2$ but $NW\to\infty$.
+This is the entropy escape already present at the lower edge in §756.
+Bounded one-copy $W$ does not suffice. Bounded $NW$ without matched
+convergence does not suffice either, as any $z>0$ finite triple shows.
+
