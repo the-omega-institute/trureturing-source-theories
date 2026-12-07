@@ -1,0 +1,40 @@
+**Theorem 430.1 (Strict positivity of all moments from index six).**
+On the same full strip, if $1\le m\le7/5$, then every integer
+$n\ge6$ satisfies $M_n\succ e^{-\beta/2}I/20$.
+
+**Proof.** Retain the edge of $J_3$ from singleton occupation 1
+into the top eigenstate on occupations $(0,5,3)$. Its squared
+overlap is at least $1/2$ as in §425. The rescaled
+contribution to $T_n$ is greater than
+
+$$
+\frac{519/100}{96(1+2^{-12})}
+                  \left(\frac{215}{168}\right)^{2n}.
+$$
+
+Here $\sqrt{28-a}>519/100$, $\log(28-a)>329/100$ and
+$\beta<294/25$, so $1+\log(28-a)/\beta>215/168$.
+Since $q_3\le17/24$, one has $Q\le69/64$. With
+$S>33/25$, $\zeta\le1/4+2^{-12}$ and $u\le2^{-12}$,
+the rescaled entropy subtraction is at most
+
+$$
+\frac{69/64-(33/25-1/4-2^{-12})/(294/25)}{1-2^{-12}} .
+$$
+
+The numerator is positive. If the actual numerator were
+negative the same upper bound would hold directly.
+Subtracting this rational bound from the retained
+edge already exceeds $1/20$ at $n=6$ and grows with
+$n$. All other moment contributions are nonnegative before
+subtracting the entropy. Applying the resulting scalar
+bound to every phase vector proves the matrix bound.
+$\square$
+
+The endpoint margin and extended negative moment certificate
+come from an independent Codex CLI proof and an exact owner
+replay of the interval cover. The tail estimate is analytic
+and uses the same physical spectral table. This reduces any
+earlier sign change on this strip to indices one through five.
+[Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
+

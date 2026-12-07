@@ -1,0 +1,36 @@
+**Theorem 431.1 (A single negative index with positive diagonal tests).**
+At $m=6/5$ and for every allowed $a,t$, the two diagonal
+entries of $e^{\beta/2}M_3$ exceed $1/100$. The equal-weight
+phase vector with opposite signs in the real occupation frame
+has expectation below $-1/250$. For every other integer
+$n\ge1$, $M_n\succ e^{-\beta/2}I/20$.
+The same statements hold after arbitrary permitted occupation
+phases, with the corresponding phase rotation of the witness.
+
+**Proof.** Use the exact rescaled table and entropy subtraction
+of §429. For $n=1,\ldots,5$, use the closed $24$-cell uniform
+partition of $[99/100,101/100]$ and the closed $80$-cell uniform
+partition of $[0,1/20]$. Compute both diagonal intervals
+$c_+,c_-$ with the exact entropy subtraction, enclosing
+$S(a)$ by its endpoint values on each cell. In the real frame
+the equal-weight opposite-sign expectation is $(c_++c_-)/2-o$.
+Use the same logarithm, exponential, radical and arithmetic
+interval rules as in §429. For $n=3$ the rational lower bound
+on $\min(c_+^{\rm lower},c_-^{\rm lower},[o-(c_++c_-)/2]^{\rm lower})$
+over the $1920$ boxes exceeds $7/1000$. The separate lower bound
+on the smaller diagonal exceeds $1/100$. For indices
+$1,2,4,5$, respectively, the lower bound on the smaller
+diagonal minus the upper off-diagonal modulus exceeds
+$2,1/4,9/100,9/20$. For $n\ge6$ apply Theorem 430.1.
+The unit phase from a change of occupation frame conjugates
+the matrix by a diagonal unitary and rotates the witness.
+$\square$
+
+In particular the two unmixed endpoint states each have all
+moments positive, while their equal-weight coherent phase
+vector has exactly one negative moment. The same physical
+deficit has the all-exponent lower bound of Theorem 429.1.
+The proof identifies the signed $J_2$ double interface as
+the term that separates the diagonal tests from the actual
+matrix condition.
+

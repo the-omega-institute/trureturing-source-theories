@@ -2736,3 +2736,238 @@ sharp sign transition of the moments on this strip remain open.
 [Wu v1](https://arxiv.org/abs/2610.33686v1)
 
 ## 追加锚（本行以下为增补区）
+
+## 429. Strict compensation of a negative physical spectral moment
+
+Keep the faithful spectrum, rotation range, complex phases and CAR
+jumps of §425. Let the actual Gibbs odds be $(8^m,8^m,4096^m)$,
+with $\beta=12m\log 2$, as in §§426–428. Let $H_p$ be the signed
+deficit matrix and $M_n$ the actual moment phase matrix in §424.
+
+**Theorem 429.1 (Uniform margin including the exponent endpoints).**
+For every real $m\ge1$ and $1<p<\infty$,
+
+$$
+H_p\succ \frac{19}{50}\alpha_p(\beta) I.
+$$
+
+Both $p\downarrow1$ and $p\to\infty$ give the same finite endpoint
+matrix, with $H_1=H_\infty\succ(19/100) I$.
+
+**Proof.** The entropy of the actual spectrum is
+$S(a)=\log48-[a\log a+(28-a)\log(28-a)+16\log8]/48$.
+It increases on $99/100\le a\le101/100$ by differentiation.
+The logarithm intervals from §425 give $33/25<S(a)<4/3$
+throughout this range.
+
+Put $b=\beta/4$, $u=e^{-\beta}$ and
+$\zeta=2\log(1+e^{-b})+\log(1+u)$. The exact entropy identity
+of §426 is $R=b(q_1+q_2)+\beta q_3-S+\zeta$.
+The endpoint ratio bound in Theorem 427.1 gives a per-mode
+energy divided by $\alpha_p$ of at least
+$bq_j-b/(1+e^b)$ for $j=1,2$. These modes have $q_j>1/2$
+and their shifted gaps are below $\beta$ as in §428.
+If $q_3\le1/2$, the third bound in the concave regime is at least
+$\beta q_3-\beta/(1+e^\beta)-(\log 2)/3$. This uses
+$q_3\log((1-q_3)/q_3)\le(\log2)/3$ since $q_3>1/3$.
+If $q_3\ge1/2$, the heat-factor ratio is at least one and
+the third bound is at least $\beta q_3-2\beta/(1+e^\beta)$.
+Consequently the deficit divided by $\alpha_p$ is at least
+
+$$
+S-\zeta-\frac{2b}{1+e^b}-\frac{\log 2}{3}
+        -\frac{2\beta}{1+e^\beta}.
+$$
+
+The function $x/(1+e^x)$ decreases for $x\ge2$, and $\zeta$
+decreases in $m$. The total subtracted loss is maximized at
+$m=1$, where it is
+$2\log(9/8)+\log(4097/4096)+2(3\log2)/9+
+(\log2)/3+2(12\log2)/4097<47/50$ by the same rational
+logarithm enclosures. The resulting lower bound $S_{\min}-47/50$
+strictly exceeds $19/50$ and is uniform in $p$.
+The allowed phase vector exhausts the unit vectors in the
+phase matrix, giving the strict matrix bound.
+
+For $\vartheta=1/p$, each actual spectral bracket divided
+by $\vartheta(1-\vartheta)$ has a continuous endpoint value.
+For the two strictly positive weights $x,y$, the bracket
+$x+y-x^{1-\vartheta}y^\vartheta-x^\vartheta y^{1-\vartheta}$
+gives the limit $(x-y)\log(x/y)$ by differentiation.
+Taking the finite spectral sums gives the same two energy
+limits, and $\alpha_p\to1/2$ at either end. The fixed
+uniform surplus survives the limits. $\square$
+
+**Theorem 429.2 (A negative moment throughout the extended cold range).**
+For each real $m\ge7/5$, define
+
+$$
+n(m)=
+\begin{cases}
+4 & 7/5\le m<3/2,\\
+\lfloor2m\rfloor+1 & 3/2\le m<6,\\
+\lfloor2m\rfloor & m\ge6.
+\end{cases}
+$$
+
+On the entire physical strip at that scale,
+$M_{n(m)}\prec -e^{-\beta/2}I/1000$. The margin can be
+increased to $e^{-\beta/2}/100$ for $m\ge3/2$.
+In particular, if $w_n=4(\beta/2)^{2n}S_n((1-2/p)^2)/(2n)!$,
+the phase matrix of the remaining moment series exceeds
+$[(19/50)\alpha_p+w_{n(m)}e^{-\beta/2}/1000] I$.
+
+**Proof.** Apply the actual moment table of §425 with the
+rescaled mass-unit kernel
+
+$$
+k_j(x,y)=\frac{e^{(\beta-b_j)/2}\sqrt{xy}}{1+e^{-b_j}}
+       \left(\frac{b_j+\log(x/y)}{\beta}\right)^{2n},
+\qquad (b_1,b_2,b_3)=(\beta/4,\beta/4,\beta).
+$$
+
+The two endpoint energy entries $T_+,T_-$ and the signed
+off-diagonal entry $o$ are those given by the table with
+this kernel. On the endpoint with mass $h=8$ or $h=1$
+on occupation 2, the entropy subtraction is
+$(Q_h-S(a)/\beta+\zeta/\beta)/(1-u)$, with
+$Q_h=5(d_0+h+2)/(4\cdot48)+37/192$ and
+$d_0=\sum_i a_i x_i$ in the notation of §425.
+The entropy subtraction is diagonal in the phase matrix,
+and the table's signed double interface gives its off-diagonal
+entry $o$, up to the unit scalar from the occupation phases.
+
+Enclose this table by outward rational intervals on a grid of
+denominator $10^{30}$. Use the radical frame of §425, bounded
+with the integer square root, and the 45-term logarithm series
+and geometric tail there. For $\exp x$ with $x\ge0$, halve
+the argument to $y\le1$, use the degree 40 Taylor polynomial
+with upper error $(y^{41}/41!)/(1-y/42)$, then square back.
+For $x<0$ use the reciprocal. When an even power interval
+crosses zero its lower endpoint is zero.
+
+For each closed slab $[k/2,(k+1)/2]$, $k=3,\ldots,11$, use index
+$n=k+1$. Keep the full closed interval for $a$. Cover $t$ by
+eight equal closed cells of $[0,1/20]$. Bisect the scale slab
+until each product box has strictly positive lower bound on
+$Q_h-S_{\max}/\beta$ for both endpoints, and
+
+$$
+\max_h (T_h-Q_h+S_{\max}/\beta)^{\rm upper}
+                       + |o|^{\rm upper}<-1/100 .
+$$
+
+Dropping the positive $\zeta$ and the denominator in the
+entropy cost only increases the moment upper bound. The
+box counts in increasing $k$ are
+$336,152,128,128,128,128,128,128,128$.
+
+For the leading closed slab $[7/5,3/2]$ use $n=4$ and
+sixteen equal $t$ cells. Bound $\zeta$ below by
+$2v/(1+v)+u/(1+u)$, $v=e^{-\beta/4}$, by differentiating
+$\log(1+x)-x/(1+x)$. Again the lower entropy cost before
+division by $1-u$ is strictly positive. For upper diagonal
+bounds $x,y$ after that subtraction, and upper off-diagonal
+modulus $w$, accept each box when
+
+$$
+(x+y)/2+\sqrt{((x-y)/2)^2+w^2}<-1/1000.
+$$
+
+This is the largest eigenvalue formula and is increasing
+in each diagonal and in the off-diagonal modulus. There
+are 656 accepted boxes in the leading slab, with a maximum
+scale bisection depth of eight. The outward bounds are
+computed for each closed box, so the endpoint choices of
+$n(m)$ are covered. The compact calculation checks the
+actual table for each interval and covers all phase vectors.
+For $m\ge6$, the analytic bound of §426 gives the stronger
+margin $e^{-\beta/2}/20$ at $\lfloor2m\rfloor$.
+
+Finally the moment identity (424.1) converges absolutely
+for each finite $\beta$, including the endpoint weights
+$S_n(1)=n$. Subtracting the negative term from $H_p$ and
+applying Theorem 429.1 gives the remaining-series bound.
+$\square$
+
+## 430. A finite index reduction near the hot end
+
+**Theorem 430.1 (Strict positivity of all moments from index six).**
+On the same full strip, if $1\le m\le7/5$, then every integer
+$n\ge6$ satisfies $M_n\succ e^{-\beta/2}I/20$.
+
+**Proof.** Retain the edge of $J_3$ from singleton occupation 1
+into the top eigenstate on occupations $(0,5,3)$. Its squared
+overlap is at least $1/2$ as in §425. The rescaled
+contribution to $T_n$ is greater than
+
+$$
+\frac{519/100}{96(1+2^{-12})}
+                  \left(\frac{215}{168}\right)^{2n}.
+$$
+
+Here $\sqrt{28-a}>519/100$, $\log(28-a)>329/100$ and
+$\beta<294/25$, so $1+\log(28-a)/\beta>215/168$.
+Since $q_3\le17/24$, one has $Q\le69/64$. With
+$S>33/25$, $\zeta\le1/4+2^{-12}$ and $u\le2^{-12}$,
+the rescaled entropy subtraction is at most
+
+$$
+\frac{69/64-(33/25-1/4-2^{-12})/(294/25)}{1-2^{-12}} .
+$$
+
+The numerator is positive. If the actual numerator were
+negative the same upper bound would hold directly.
+Subtracting this rational bound from the retained
+edge already exceeds $1/20$ at $n=6$ and grows with
+$n$. All other moment contributions are nonnegative before
+subtracting the entropy. Applying the resulting scalar
+bound to every phase vector proves the matrix bound.
+$\square$
+
+The endpoint margin and extended negative moment certificate
+come from an independent Codex CLI proof and an exact owner
+replay of the interval cover. The tail estimate is analytic
+and uses the same physical spectral table. This reduces any
+earlier sign change on this strip to indices one through five.
+[Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
+
+## 431. The first obstruction can require coherence
+
+**Theorem 431.1 (A single negative index with positive diagonal tests).**
+At $m=6/5$ and for every allowed $a,t$, the two diagonal
+entries of $e^{\beta/2}M_3$ exceed $1/100$. The equal-weight
+phase vector with opposite signs in the real occupation frame
+has expectation below $-1/250$. For every other integer
+$n\ge1$, $M_n\succ e^{-\beta/2}I/20$.
+The same statements hold after arbitrary permitted occupation
+phases, with the corresponding phase rotation of the witness.
+
+**Proof.** Use the exact rescaled table and entropy subtraction
+of §429. For $n=1,\ldots,5$, use the closed $24$-cell uniform
+partition of $[99/100,101/100]$ and the closed $80$-cell uniform
+partition of $[0,1/20]$. Compute both diagonal intervals
+$c_+,c_-$ with the exact entropy subtraction, enclosing
+$S(a)$ by its endpoint values on each cell. In the real frame
+the equal-weight opposite-sign expectation is $(c_++c_-)/2-o$.
+Use the same logarithm, exponential, radical and arithmetic
+interval rules as in §429. For $n=3$ the rational lower bound
+on $\min(c_+^{\rm lower},c_-^{\rm lower},[o-(c_++c_-)/2]^{\rm lower})$
+over the $1920$ boxes exceeds $7/1000$. The separate lower bound
+on the smaller diagonal exceeds $1/100$. For indices
+$1,2,4,5$, respectively, the lower bound on the smaller
+diagonal minus the upper off-diagonal modulus exceeds
+$2,1/4,9/100,9/20$. For $n\ge6$ apply Theorem 430.1.
+The unit phase from a change of occupation frame conjugates
+the matrix by a diagonal unitary and rotates the witness.
+$\square$
+
+In particular the two unmixed endpoint states each have all
+moments positive, while their equal-weight coherent phase
+vector has exactly one negative moment. The same physical
+deficit has the all-exponent lower bound of Theorem 429.1.
+The proof identifies the signed $J_2$ double interface as
+the term that separates the diagonal tests from the actual
+matrix condition.
+
+## 追加锚（本行以下为增补区）
