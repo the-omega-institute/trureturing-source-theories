@@ -1,0 +1,32 @@
+**Proposition 826.2 (A faithful two-flag family with a leading coherent residual).** Fix $0<p<1/2$. There are faithful joint qubit and binary flag states at every $0<q<1/2$ and $0<t<1$, with retained marginals $P=\operatorname{diag}(p_0,p)$ and $Q=\operatorname{diag}(q_0,q)$, for which, as $q,t\to0$,
+$$
+\frac{\Delta}{t^2}\to p,\qquad
+\frac{\|Q_1YQ_0\|_2^2}{q\Delta}\to\frac1p,\qquad
+\frac{\|G\|_1}{\sqrt\Delta}\to0,\qquad
+\frac{e^2}{\Delta}\to4p .
+$$
+Thus the amplified coherent term alone can carry the leading trace error at a fixed, strictly nonuniform source spectrum.
+
+*Proof.* Use two orthogonal equiprobable flags with conditional source $P$ in both flags and conditional references
+$$
+B_\pm=\begin{pmatrix}q_0&\pm\sqrt{qq_0}\,t\\
+\pm\sqrt{qq_0}\,t&q\end{pmatrix}.
+$$
+Then $A=P/2\oplus P/2$ and $B=B_+/2\oplus B_-/2$. Their retained marginals are exactly $P,Q$ and their joint matrices are faithful by the positive determinants. Both conditional references have smaller eigenvalue $z$ with
+$$
+q-z=\frac{2qq_0 t^2}{\sqrt{(1-2q)^2+4qq_0t^2}+1-2q}.
+$$
+Thus $(q-z)/(qt^2)\to1$ and $z/q\to1$. If $s^2$ is the squared overlap of the small reference eigenvector with the first retained coordinate, then $s^2=(q-z)/(1-2z)=O(qt^2)$. Computing the true loss with the two equally weighted flags gives
+$$
+\Delta=p_0\log\frac{q_0}{1-z}+p\log\frac qz
+ +(p_0-p)s^2\log\frac{1-z}{z}.
+$$
+The first and last terms are $O(qt^2)$ and $O(qt^2|\log q|)$, respectively, and the middle term is $(p+o(1))t^2$.
+
+Set $d=\sqrt{qq_0(1-t^2)}$. The positive square root of $B_\pm$ is $(B_\pm+dI)/\sqrt{1+2d}$ by its characteristic equation. Therefore $\|Q_1YQ_0\|_2^2=qq_0t^2/(1+2d)$. The matrix $H$ has zero diagonal in both flags and off-diagonal entries of modulus $p\sqrt{q_0}\,t/(2\sqrt{1+2d})$, so $\|H\|_1/t\to2p$. The projected discrepancies under multiplication by $X$ are diagonal, with entries equal to $p_j(1-(q_j+d)/\sqrt{q_j(1+2d)})/2$ in each flag. The square-root identity gives
+$$
+1-\frac{(q_j+d)^2}{q_j(1+2d)}
+=\frac{q_{1-j}t^2}{1+2d}.
+$$
+All diagonal discrepancies are thus $O(t^2)$ and $\|G\|_1=o(\sqrt\Delta)$. The first conclusion of Theorem 826.1 shows that $A-YP_QY$ differs from $-H$ by $o(\sqrt\Delta)$. This gives the claimed score limit. $\square$
+

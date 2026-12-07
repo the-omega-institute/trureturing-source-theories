@@ -1,0 +1,8 @@
+## 826. The coherent cross term in reference collapse
+
+Use the model of §823 with $p_0=1-p$, $q_0=1-q$, and $X=\sqrt A$, $Y=\sqrt B$. Suppose $p\ge p_*>0$, $q\to0$, and $0<\Delta\to0$. For each retained reference projection $Q_j$ define the full column discrepancy $D_j=XQ_j-P^{1/2}Q_jY/\sqrt{q_j}$. Define the Hermitian matrices
+$$
+G=X(D_0Q_0+D_1Q_1)+(D_0Q_0+D_1Q_1)^*X,\qquad
+H=\frac{XP^{1/2}Q_1YQ_0+Q_0YQ_1P^{1/2}X}{\sqrt q}.
+$$
+
