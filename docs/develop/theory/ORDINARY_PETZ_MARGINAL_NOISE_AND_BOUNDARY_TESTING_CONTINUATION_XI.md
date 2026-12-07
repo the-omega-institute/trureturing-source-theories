@@ -1965,3 +1965,73 @@ The initial Gaussian action assigns positive null probability to $I$. Choose the
 The critical set of decision probabilities contains the Gaussian set because the Gaussian action is feasible. Suppose their concave upper power envelopes agreed at some interior size. A supporting slope of the critical envelope there is finite and positive. Finiteness holds at interior points. A zero slope would force the envelope to plateau at power one by monotonicity and the constant-rejection decision at size one, which is ruled out at each smaller size by the reverse moment bound of §855 or Proposition 858.1. The common point would then give equality of the two support values for that positive slope, contradicting the strict Bayesian improvement for the corresponding prior. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 860. A larger small-population range for the exact tangent bound
+
+Use the qubit and environment data of §837 and write $a=\lambda_{\min}(P)$, $b=1-a$, $D=\log(b/a)$ and $\gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1)$.
+
+**Lemma 860.1 (A uniform Schur estimate for $D\ge14$).** For $D\ge14$ the pair matrix $S$ of §838 satisfies, in the orientation $x\ge y$,
+$$
+S\le C+\frac{9a}{10}\,x\operatorname{diag}(1,0),\qquad
+C=\operatorname{diag}((ax+by)/2,(bx+ay)/2).
+$$
+If $\lambda=|\log(x/y)|$ is less than $8$, the comparison holds with no added diagonal term.
+
+*Proof.* The estimates of §845 cover the complement of $D-8\le\lambda\le D+6$. On that band use $x=1$, $y=e^{-\lambda}$ by homogeneity. Then $\lambda\ge6$ and $b>999/1000$. Write $w=\sqrt y$. The logarithmic-mean formula for $m_1$ gives
+$$
+\frac{\lambda m_1}{w}=\lambda\sqrt{ab}\,
+  \frac{\sinh((D-\lambda)/2)}{(D-\lambda)/2}
+ \le 20e^{-7}\frac{\sinh4}{4}<\frac18 .
+$$
+Use the continuous value at $D=\lambda$. The bound follows because $(D+6)e^{-D/2}$ decreases for $D\ge14$, $\sqrt{ab}\le e^{-D/2}$ and $\sinh t/t$ increases for $t\ge0$. The identity $\lambda l A_1=(1-w)(a+bw)$ shows $\lambda l A_1\ge(1-w)bw$ and $w<1/20$. Hence $v_1=m_1-lA_1<0$. Also
+$$
+|v_1|\le\begin{cases}
+w/\lambda&\lambda\le D,\\
+(102/100)w/\lambda&\lambda\ge D.
+\end{cases}
+$$
+For the first bound use $a\le b w^2$. For the second use $a/w\le e^{-(D-6)/2}\le e^{-4}<2/100$.
+
+The exact formula $m_2=(b-ay)/(D+\lambda)$ gives
+$$
+\lambda d\ge D/(D+\lambda)-y-\lambda m_1 .
+$$
+For $\lambda\le D$, the error $y+\lambda m_1$ is less than $1/400+1/160$. As $D/(D+\lambda)\ge1/2$, it follows that
+$$
+\frac1{\lambda d}\le\frac{102}{100}(1+\lambda/D).
+$$
+For $\lambda\ge D$, use $y<10^{-6}$ and $\lambda m_1<1/8000$ to obtain $\lambda d>41/100$. In both cases $|v_1|/d<1$. By $v_1+v_2=-d$ we have
+$$
+|S_{12}|=|v_1|\bigl|1-|v_1|/d\bigr|\le|v_1|,
+\qquad S_{22}=l-m_1+2v_1+v_1^2/d\le l.
+$$
+In particular $C_{22}-S_{22}\ge b/2-1/\lambda>0$.
+
+The loss on the first diagonal in the Schur complement is bounded by $U y$, where one can take
+$$
+U=\begin{cases}
+ \dfrac{102}{100}(1/\lambda+1/D)
+       +\dfrac{1}{\lambda^2(b/2-1/\lambda)}
+   &\lambda\le D,\\[6pt]
+ \dfrac{(102/100)^2}{(41/100)\lambda}
+       +\dfrac{(102/100)^2}{\lambda^2(b/2-1/\lambda)}
+   &\lambda\ge D .
+\end{cases}
+$$
+This bounds $v_1^2/d+|S_{12}|^2/(C_{22}-S_{22})$. When $6\le\lambda<8$, the first line gives $U<327/1000$ by its maximum at $\lambda=6$, $D=14$, $b=999/1000$. Also $D-\lambda\ge6$, so $m_1\le by/6$ and $C_{11}-m_1\ge by/3>Uy$. This proves the comparison with no added diagonal term. When $8\le\lambda\le D$, the first line at $\lambda=8$, $D=14$, $b=999/1000$ gives $U<243/1000$. For $\lambda\ge D$, the second line at $\lambda=14$, $b=999/1000$ gives $U<1/5$.
+
+It remains to pay at most $(243/1000)y$ in the Schur complement. As in §847, $C_{11}-m_1\ge(\sqrt a-\sqrt{by})^2/3$. With $u=243/1000$, completion of the square gives
+$$
+uy-\frac{(\sqrt a-\sqrt{by})^2}{3}
+ \le\frac{au}{b-3u}<\frac{9a}{10}.
+$$
+This gives the first diagonal surcharge. Restoring the factor $x$ proves the assertion. $\square$
+
+**Corollary 860.2 (Separated-angle tangent coefficient below six).** At fixed retained data as in §837 with $D\ge14$, the supremum of the positive-loss limiting score over every finite faithful environment and all physical tangents is at most
+$$
+2+4\gamma+\frac{18a}{5}\ \le\ 6-\frac{2a}{5}.
+$$
+
+*Proof.* Use the same Hermitian contraction in the dual of §837 for both terms. The arithmetic pair weights contribute at most $1/2$ to the dual as in Theorem 847.2. The sum of the added terms in Lemma 860.1 is at most $9a/10$, since opposite orientations exchange the off-diagonal entries and the rows of the contraction block have squared norm at most one. The coherence cost is at most $\gamma$. Multiply the resulting bound by four and use $\gamma\le b$. $\square$
+
+## 追加锚（本行以下为增补区）

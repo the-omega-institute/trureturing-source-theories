@@ -1,0 +1,4 @@
+## 860. A larger small-population range for the exact tangent bound
+
+Use the qubit and environment data of §837 and write $a=\lambda_{\min}(P)$, $b=1-a$, $D=\log(b/a)$ and $\gamma=\operatorname{Tr}(P^2Q_1)/\operatorname{Tr}(PQ_1)$.
+
