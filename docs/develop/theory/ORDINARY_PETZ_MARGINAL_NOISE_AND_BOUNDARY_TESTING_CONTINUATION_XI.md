@@ -3561,3 +3561,24 @@ $$
 by the source estimate in Theorem 881.1. The pinched source root differs from the product root $\sqrt P V_0$ by $O(ta)$ on the main block and agrees on the tail. The normalized reference estimate in Theorem 881.1 gives $\|V-V_0\|_2=O(\sqrt{\mathscr E})$. Combining the three terms and using $\mathscr E\le C\Delta$ bounds $\|F_A-\sqrt P V\|_2^2$ by $C\Delta$. The constants are uniform over the compact chart data in Corollary 879.2. Use $F_A$ as the physical purification factor in that corollary, with the same label-independent product Petz channel. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 882. Poisson insufficiency near the interior product state
+
+**Theorem 882.1 (A physical measurement separates the interior from the boundary count).** In the scalar family of Theorem 880.1 let $d\to0$ and $Nd\to\infty$, and fix $b>0$. Take the two faithful labels $w_\pm=1\pm b/\sqrt{Nd}$. Write $m=\langle u,P^{-1}u\rangle$ and $\kappa=2m/\|P^{-1}u\|^2$. The reverse deficiency from $\operatorname{Pois}(Np(w_\pm))$ to $A(w_\pm)^{\otimes N}$ obeys
+$$
+\liminf \delta_{\mathrm{rev}}\ge \Phi(2b/\sqrt m)-\Phi(b\sqrt\kappa)>0 ,
+$$
+where $\Phi$ is the standard normal distribution function and the trace-distance convention is half the trace norm. The same lower bound holds with $\operatorname{Bin}(N,p(w_\pm))$ in place of the Poisson counts. Thus a common reverse channel for the count used at the boundary cannot be uniform across a physical interval containing these interior labels.
+
+*Proof.* At $w=1$ the state is the faithful product background $A_1=cP\oplus dP$. Its derivative $G$ has zero diagonal environment blocks and upper cross block $-x_*P|v\rangle\langle u|$. Let $L_d$ be the Hermitian symmetric logarithmic derivative at $A_1$, defined by $A_1 L_d+L_d A_1=2G$. It is off diagonal between the environment windows. In the retained eigenbasis of $P$ write its eigenvalues as $p_i$. The quantum Fisher information $\mathcal I_d=\operatorname{Tr}(A_1 L_d^2)$ satisfies
+$$
+\frac{\mathcal I_d}{d}
+=\frac{4x_*^2}{d}
+ \sum_{i,j}\frac{p_i^2|\langle i,v\rangle|^2|\langle j,u\rangle|^2}{cp_i+dp_j}
+\longrightarrow \frac4m .
+$$
+Here the limit uses $x_*^2=cd/(\pi m)$ and $\pi=\langle v,Pv\rangle$. The same Sylvester entry denominators show that $\|L_d/\sqrt d\|_\infty$ is uniformly bounded. Measure the observable $L_d/\sqrt d$ on every physical copy and declare the positive label when the sum of the outcomes is positive. Its mean under $w=1+\theta/\sqrt{Nd}$ is exactly $\theta\mathcal I_d/(d\sqrt N)$. Indeed the mean at $A_1$ is zero, the family is affine in $w$, and $\operatorname{Tr}GL_d=\mathcal I_d$. Its variance is $\mathcal I_d/d-O(1/N)$ since $L_d^2$ is environment block diagonal and hence orthogonal to $G$ in trace. Bounded outcomes and the positive limiting variance give the triangular-array central limit theorem, so this physical decision has equal-prior success tending to $\Phi(2b/\sqrt m)$.
+
+The fixed boundary effect has probability $p(w)=\kappa_d d w$ with $\kappa_d=2m/Z_*\to\kappa$ by the kernel formula of §876. For the Poisson pair the central mean $N\kappa_d d$ tends to infinity and the standardized mean shifts tend to $\pm b\sqrt\kappa$. The jitter-and-round comparison of Corollary 878.3 applies to this pair and makes its equal-prior optimal success tend to $\Phi(b\sqrt\kappa)$. The same holds for the binomial pair by the total variation bound of Theorem 880.1. Composing any common reverse channel with the physical decision changes each success probability by at most its normalized trace error, yielding the asserted lower bound. Finally $\|P^{-1}u\|^2\ge m^2$ by Cauchy–Schwarz, hence $\kappa\le2/m<4/m$. $\square$
+
+## 追加锚（本行以下为增补区）
