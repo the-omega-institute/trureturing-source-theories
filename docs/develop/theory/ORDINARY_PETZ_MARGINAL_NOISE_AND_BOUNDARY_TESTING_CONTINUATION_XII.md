@@ -171,3 +171,87 @@ converts its squared norm to at most $4c\|PL\|^2 g((1+s)r/m)T_{f,+}/(P_M)_{LL}$.
 For attainment take $r=Ks$, $t=s$, two environment flags and $N=r\operatorname{diag}(1,s)$. Use the sole forward edge $t\sqrt{sr}$ between the main low and tail high coordinates. The reference is positive and has exact marginal $Q$. Use the product source of blocks $cP,rP$. The baseline loss vanishes. Its actual Schur top contribution divided by $t^2$ tends to $P_{LL}K I(K,1)$. The bottom contribution is $O(rt^2)$ before division, since the tail source is of mass $r$ and the two active diagonals are comparable to $s$. The relative Schur error is $O(t^2)$ times the principal quadratic. The sole forward linear root gives $e/t\to 2\|PL\|\sqrt K/(1+\sqrt K)$, attaining the coefficient. To have nonzero source coherence, add $X=(t/\ell)|L\rangle\langle H_{\rm ret}|$ where $H_{\rm ret}$ is the high tail coordinate. The relative source perturbation is $O(t/(\ell\sqrt r))=o(1)$, so positivity and the exact retained marginal hold. Its entropy increase over the block diagonal source is $O(\ell\|X\|_2^2)$. This follows by integrating the trace entropy Hessian along the source segment, whose resolvent is bounded by a fixed multiple of the block diagonal source resolvent, and then computing its mixed divided differences between scales $1$ and $r$. The reference mixed log row is $O(t)$ by its two-by-two resolvent and the comparable scales $m,r$. Thus the change in loss is $O(t^2/\ell)$, while $\|X\|_1=o(t)$. This proves attainment with the nonzero source cross block. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 910. Source coherence with both directions of reference coupling
+
+**Theorem 910.1 (The sharp coefficient under a reverse spectral condition).** Use the single-main-flag model of Theorem 909.1, with both reference rows $F,G$ and with an arbitrary supported source cross block $X$. In particular $r,s\to0$, $K=\limsup r/s<\infty$, both retained marginals are exact, and $P$ is in a fixed compact set of faithful qubit densities. Retain the physical input supports of $F,G$. Write $N$ for the reference tail in the normalization of §909 and $P_L$ for its physical low retained projection. For $G\ne0$ set
+$
+a_G=\frac1{\|G\|^2}\int_0^1
+   \|P_L\sqrt N(N+\xi I)^{-1}G^*\|^2\,d\xi,\qquad
+b_G=(1-\eta_{\rm op}^2)a_G .
+$
+Assume $\eta_{\rm op}<1$ and $s(1+\log(1/s))/b_G\to0$, and assume either $\Delta\to0$ or $\eta_{\rm op}\sqrt{r/s}\to0$. On positive loss,
+$
+\limsup\frac{e^2\langle L,PL\rangle}{\Delta\|PL\|^2}\le 4g(K)
+$
+with $g,L$ as in §909. For sequences on which $G=0$ use Theorem 909.1. The common product recovery conclusion of §909 holds. At each $0<K<\infty$ and each faithful fixed $P$, the bound is attained with $F,G,X$ all nonzero.
+
+*Proof.* Put $c=1-r$, $m=cs$, $\Lambda=\log(1/s)$ and $\ell=\log(1/r)$. Use the positive support $S=\operatorname{supp}N$ for the tail matrices. Positivity and the measured reference order give the support of the reference as the main flag plus $S$. As in §909 set $Y_X=A_M^{-1/2}X$, $\mu=\|Y_X\|_2^2$, and let $C=A_T-Y_X^*Y_X\ge0$ be the source Schur complement. The physical Gibbs penalty of §889 is $\mathcal H$ with tail input $C$. Its proof gives $\|\sqrt C-G_T^*\|_2^2\le C_2\mathcal H$, where $G_T=\sqrt P Q^{-1/2}\sqrt{B_T}$. This is the adjoint form of the bound obtained by comparing $\sqrt C$ to $\sqrt Z$ and then to the tail factor in §889. The supported version follows by faithful mixing preserving $Q$ and the small spectral block limit from §905. The same proof gives the lower entropy penalty $\operatorname{Tr}(Y_X L_0Y_X^*)$ with
+$
+L_0=-\log N_S-\Lambda P_S P_LP_S-C_0I_S\ge (\ell-O(1))I_S
+$
+as in §909.
+
+For $\xi>0$, write $R_M=(M+\xi I)^{-1}$, $R_N=(N+\xi I)^{-1}$, $S_\xi=M+\xi I-VR_NV^*$ and $W_\xi=S_\xi^{-1/2}VR_N$ in Lemma 871.1. The positive remainder there is the Gram of the column $\binom{G_\xi}{-W_\xi^*}$, where $G_\xi$ is the main-side factor in that lemma. Pairing with $A$ and completing its source block gives exactly
+$
+\left\|A_M^{1/2}\big(G_\xi-A_M^{-1}XW_\xi^*\big)\right\|_2^2
+   +\|W_\xi\sqrt C\|_2^2 .
+$
+Also $\int_0^\infty W_\xi^*W_\xi\,d\xi\le\eta_{\rm op}^2(1-\eta_{\rm op}^2)^{-1}I_S$. Indeed $S_\xi\ge(1-\eta_{\rm op}^2)(M+\xi I)$ and $V^*R_M V\le\eta_{\rm op}^2N_S$. Integrate $N_S R_N^2$ on $S$. The triangle inequality squared and the Gibbs comparison imply
+$
+ \mathcal H+\int_0^\infty\|W_\xi\sqrt C\|_2^2d\xi
+ \ge c_1\left(\mathcal H+(1-\eta_{\rm op}^2)
+   \int_0^\infty\|W_\xi G_T^*\|_2^2d\xi\right)
+$
+for a fixed $c_1>0$. For $0\le\xi\le1$ the inverse $S_\xi^{-1}$ is at least $R_M$, which dominates a fixed positive multiple of the main high projection. The fixed spectral lower bound of $P$ gives $G_T^*G_T\ge c_2s^{-1}\sqrt N P_L\sqrt N$. Thus the last integral is at least $c_3 a_G t^2\|G\|^2$. We retain
+$
+R_b=b_Gt^2\|G\|^2
+$
+with a fixed positive coefficient, along with the Gibbs budget. All estimates here use the true reference and source.
+
+For the principal quadratic $T$ and linear term $k$ of §909, let $U=A_M^{1/2}M^{-1}V_f$ and $U_b=A_M^{1/2}M^{-1}V_b$, where $V_f,V_b$ are the two rows as embedded in the main space. Their profiles are $m/(m+\xi)$ and $c/(c+\xi)$, respectively. Put $\theta=s(1+\Lambda)/b_G$ and $d=\sqrt\ell+\ell\sqrt\theta$. Then $d\to\infty$, $d=o(\ell)$, and
+$
+\frac{s(1+\Lambda)^2}{b_G\min(d,\Lambda)}\longrightarrow0 .
+$
+Indeed if the minimum is $d$, use $d\ge\ell\sqrt\theta$ and $\Lambda\le\ell+O(1)$. For the other minimum use $\theta\to0$. Split the actual positive eigenvalues at $s e^{-d}$ and write $E_+,E_-$ for the shallow and deep projections. Put $\delta=\sqrt{r e^d}$. The physical low compression gives $\|P_LE_+\|\le\delta$ and the off-diagonal block of $L_0$ in this split is at most $\Lambda\delta=o(1)$. Replace $L_0$ from below by its block diagonal minus the identity, denoted by $L'$. The floor of $L'$ is $\ell-O(1)$.
+
+Write $T_{f,+}$ for the shallow forward energy. Since $\|U_b E_+\|_2\le\delta\|U_b\|_2$, the shallow reverse raw energy and the squared norm of its linear term divided by the floor of $L'$ are $O(\ell\delta^2\|U_b\|_2^2)$. This uses $\log(1/\beta)\le\Lambda+d=O(\ell)$ on the shallow columns in the scalar reverse integrals. Both errors are $o(R_b)$, since $\|U_b\|_2^2\le Cs R_b/b_G$. The mixed raw term is bounded by the product of the square roots of the corresponding raw energies. The shallow forward linear term has squared norm $O((1+d)T_{f,+})$ by §896. Completing the shallow square therefore retains $(1-o(1))T_{f,+}-o(R_b)$ and the centred shallow norm. The shallow centre has squared norm $o(T_{f,+}+R_b)$.
+
+On the deep columns put $Z=UE_-$, $Y=U_bE_-$, $J_D=E_-(\log m-\log N_S)E_-$, and $W=E_-P_LE_-$. The deep block of the penalty is $L_D=J_D+\Lambda(I-W)-C_4I$, with $C_4$ bounded. Integrating the two profiles first up to $m$, then from $m$ to $c$, and then above $c$, gives the leading terms
+$
+k_0=(Z+Y)J_D+\Lambda Y,\qquad
+T_0=\operatorname{Tr}((Z+Y)J_D(Z+Y)^*)+\Lambda\|Y\|_2^2.
+$
+The linear error is $O_2(\|Z\|_2+\|Y\|_2)$ and the raw error is $O((\|Z\|_2+\|Y\|_2)^2)$. To see this, below $m$ replace both profiles by one with error bounded by $C\xi/m$. From $m$ to $c$, replace the forward profile by zero and the reverse by one with error at most $C(m/\xi+\xi/c)$. In the integrals against $(\beta+\xi)^{-1}$ these errors are bounded uniformly. The full profiles give integrable tails above $c$.
+
+Let $D_1=(Z+Y)L_D-k_0$. The physical row supports imply
+$
+D_1=(\Lambda-C_4)Z-(\Lambda+C_4)Y+D_2,\qquad
+\|D_2\|_2\le C\Lambda\delta\big(\sqrt{T_{f,+}}+\|U_b\|_2\big).
+$
+Indeed $\|ZW^{1/2}\|_2=\|ZP_L\|_2\le\delta\|UE_+\|_2\le C\delta\sqrt{T_{f,+}}$, and $Y(I-W)=U_bE_+P_LE_-$. Here the bound on $\|UE_+\|_2$ uses the forward integral on $[0,m]$, since $\|N\|=O(s)$. The completed leading expression is exactly
+$
+T_0-\|k_0 L_D^{-1/2}\|_2^2
+ =\Re\operatorname{Tr}((Z+Y)D_1^*)-\Lambda\Re\operatorname{Tr}(ZY^*)
+   -\|D_1 L_D^{-1/2}\|_2^2 .
+$
+For $a=d-O(1)>0$, inverse comparison with $aI+\Lambda(I-W)$ yields
+$
+\|Z L_D^{-1/2}\|_2^2\le
+  \frac{\|Z\|_2^2}{a+\Lambda}
+  +\frac{\Lambda}{a(a+\Lambda)}\|ZW^{1/2}\|_2^2.
+$
+The pure $Z$ contribution consequently has coefficient at least
+$\Lambda-C_4-(\Lambda-C_4)^2/(a+\Lambda)$, comparable to $\min(d,\Lambda)$. The inverse mixed term and the mixed scalar terms have bound $C(1+\Lambda)\|Z\|_2\|Y\|_2$, by the floor of $L_D$ and $\Lambda\le\ell+O(1)$. The pure $Y$ deficit is at most $C(1+\Lambda)\|Y\|_2^2$. The $D_2$ terms and the leakage in the inverse bound cost $o(T_{f,+}+\min(d,\Lambda)\|Z\|_2^2+R_b)$, because every fixed power of $\ell$ times $\delta$ tends to zero and $\|U_b\|_2^2=O(s R_b/b_G)$. The same conclusion holds for the mixed and pure $Y$ costs, by the rate for $d$ and Cauchy–Schwarz with a vanishing relative parameter. Finally $\|k_0L_D^{-1}\|_2\le C(\|Z\|_2+\|Y\|_2+\delta\sqrt{T_{f,+}})$ by $k_0=(Z+Y)L_D-D_1$. Thus replacing the leading integrals by their actual values has negligible cost against the retained energies.
+
+After the completions, the entropy loss pays $(1-o(1))T_{f,+}$, fixed positive multiples of $\mathcal H$, $R_b$ and $\min(d,\Lambda)\|Z\|_2^2$, and the two centred source norms in their weights $L'$. The centre estimates and the floor give $\mu=o(\Delta)$. Hence $A-A^d$ has trace norm $o(\sqrt\Delta)$, using the fixed main rank. The Gibbs comparison bounds the baseline trace residual of $A^d,\bar B$ by $O(\sqrt{r(\mathcal H+\mu)})$.
+
+Use the exact root endpoint and main column identities of §909. They give $x_f=\|Y_{\rm root} e_L\|/\sqrt s=O(\sqrt\Delta)$, where $Y_{\rm root}$ is the full linear Sylvester term on the reference. Its deep forward part is $o(\sqrt\Delta)$ after normalization. The physical bridge order gives $x_f\le C\eta_{\rm op}\sqrt{r/s}$ and $t\|G\|\le C\eta_{\rm op}\sqrt r$, so the weighted root increment is $o(1)$ in either stated regime. The normalized reverse main column costs $O(t\sqrt s\|G\|)=o(\sqrt{R_b})$. The increment is also $O(\sqrt\Delta)$ in Hilbert–Schmidt norm. For this last estimate use the physical amplitude bound from §909 at $A,B$, the baseline Gibbs bound at $A^d,\bar B$, and $\|\sqrt A-\sqrt{A^d}\|_2=O(\sqrt\mu)$. The latter follows from the same endpoint estimate applied to the source, whose linear Sylvester term has bounded inverse denominator on the main flag. The product against the baseline tail and the quadratic Gram term consequently cost $o(\sqrt\Delta)$. The remaining shallow forward term has precisely the scalar ratio $g(\beta/m)$ from §909. Since $\beta/m\le(1+s)r/m$, it gives the asserted sharp coefficient. The same ordinary amplitude bound gives the common product conclusion directly.
+
+For attainment keep the two flags, $r=Ks$, $t=s$, and the source of §909 with its nonzero cross block $X=(t/\ell)|L\rangle\langle H_{\rm tail}|$. Add the reverse edge of amplitude $t\sqrt{sr}$ between the main high and tail low coordinates. The two reference edges have disjoint pairs of endpoints and preserve the exact marginal $Q$. For the reverse row $a_G=(1+sr)^{-1}$, and $\eta_{\rm op}=O(t)$. The reverse Schur terms are $O(t^2sr(1+\log(1/(sr))))+O(t^2r)=o(t^2)$ on the pinched source. The source cross block pairs only with the original forward edge in the reference logarithm. Its entropy correction is $O(t^2/\ell)$ as in §909. On the return the reverse edge is negligible at order $t$ by the root estimates just proved. Thus the two limits that attain the sharp coefficient in §909 hold with all three blocks nonzero. $\square$
+
+**Corollary 910.2 (A spectral test on the reverse row).** For $G\ne0$ let $p_j$ be the masses of $G^*/\|G\|$ in the positive spectral bands $(e^{-j-1},e^{-j}]$ of $N$, with $j\ge0$ and $r$ sufficiently small. Then $a_G\ge(4\sqrt e)^{-1}\sum_j p_j^2$, where $e$ in this constant is the base of the natural logarithm. In particular, if $G$ meets at most $n$ such bands and $(1-\eta_{\rm op}^2)^{-1}n\,s(1+\log(1/s))\to0$, the spectral rate of Theorem 910.1 holds. A bound on the number of positive eigenvalues seen by $G$ gives the same sufficient rate.
+
+*Proof.* The vector $G^*/\|G\|$ is in the physical low space and in the support of $N$. Test the projected resolvent against this vector. Its scalar value is a nonnegative sum of the functions $\sqrt\beta/(\beta+\xi)$ with weights given by its spectral masses. In the square keep only pairs in the same band. For such a pair $\beta,\gamma$, integration on $[0,\min(\beta,\gamma)]\subset[0,1]$ gives at least $\min(\beta,\gamma)/(4\sqrt{\beta\gamma})\ge1/(4\exp(1/2))$. Sum the weights and apply Cauchy–Schwarz to the occupied bands. $\square$
+
+## 追加锚（本行以下为增补区）
