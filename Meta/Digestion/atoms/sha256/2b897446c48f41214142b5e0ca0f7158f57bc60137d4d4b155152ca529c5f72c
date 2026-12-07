@@ -1,0 +1,17 @@
+**Proposition 906.1 (The shorted operator gives a criterion up to absolute factors).** Use the setting of §905 and write $K=\ker N$, working on the support of $D$. Assume $K\ne0$ and $N_{\rm p}=D$. Define $Q_K=(P_KD^{-1}P_K|_K)^{-1}$ and let $\Gamma$ be the maximum of
+$$
+\big\|\log N_S-P_S\log D\,P_S\big\|,\qquad
+\|P_S\log D\,P_K\|,\qquad
+\big\|P_K\log D\,P_K-\log Q_K\big\|.
+$$
+For any fixed $C>0$, the infimum of the global cost $b(H)$ in §905 over positive definite completions on $K$ with $H\le CD$ satisfies
+$$
+\Gamma-\log(1+C)-\log_+ C\ \le\ \inf_H b(H)\
+\le\ 2\Gamma+\log_+(1/C)+\log(1+C).
+$$
+Here $\log_+x=\max(0,\log x)$. There is also a split-independent lower estimate whenever $E$ reduces $D$ and the retained projections and $(I-E)N(I-E)=D_{I-E}$. In this case $b(H)+b_E(H)$ is at least $\|P_K\log D\,P_K-\log Q_K\|-\log C$ for every allowed $H$.
+
+*Proof.* The Schur complement of $D_{SS}$ shows that $H\le CD$ is equivalent to $H|_K\le C Q_K$. Operator concavity of $\log$ applied to the compression of $D^{-1}$ gives $\log Q_K\le P_K\log D\,P_K$. Also $D\le(N+H)_{\rm p}\le(1+C)D$ under $N_{\rm p}=D$, so replacing the pinched logarithm by $\log D$ costs at most $\log(1+C)$. In $S\oplus K$, the logarithm of $N+H$ is $\log N_S\oplus\log H|_K$. The first two terms in $\Gamma$ are block compressions of its difference from $\log D$. For the third, the lower right block of $\log D-\log(N+H)$ is at least $P_K\log D\,P_K-\log Q_K-(\log C)I$. This proves the lower estimate. With $H|_K=\min(C,1)Q_K$, the block diagonal difference has norm at most $\Gamma+\log_+(1/C)$, and the off-diagonal block matrix has norm at most $\Gamma$. This proves the upper estimate.
+
+For the last claim, the inactive pinched block of $N+H$ is at least $D_{I-E}$. On the active block its logarithm is at least $\log\widehat D_E-b_E I$, where $\widehat D_E\ge D_E$. Hence $\log(N+H)_{\rm p}\ge\log D-b_E I$. The definition of $b$ and compression to $K$ imply $\log H|_K\ge P_K\log D\,P_K-(b+b_E)I$. Combine this with $\log H|_K\le\log Q_K+(\log C)I$ and the positivity just proved. $\square$
+
