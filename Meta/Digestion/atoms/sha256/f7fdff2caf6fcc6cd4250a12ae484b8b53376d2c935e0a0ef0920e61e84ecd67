@@ -1,0 +1,18 @@
+# Zero-net control and heat spectral inversion, continuation I
+
+Author: The Omega Institute
+License: CC-BY-4.0
+
+This continuation uses the physical hidden-matching family and the
+collocated heat response proved in [§§62–63 of the first volume](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#62-exact-hodge-counting-with-two-omitted-coordinates).
+Let $k$ be the number of hidden vertices and let the number left
+unmeasured be $t$, so the strategy uses at most $k-t$ distinct
+coordinates. The unknown parameter is the matching $F$ and the
+target is its cardinality, which is the degree-one Hodge kernel
+dimension. Each physical input is chosen before the private seed.
+Let $R_{k,t}$ be the infimum of the maximum count error over all
+physical matchings. The exact heat and resolvent data on queried
+coordinates are equivalent to their active vertices and internal
+matching edges. The upper bounds below use one fixed positive
+heat age.
+
