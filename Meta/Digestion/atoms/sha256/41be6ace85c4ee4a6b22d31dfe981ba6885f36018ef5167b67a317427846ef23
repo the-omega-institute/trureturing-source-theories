@@ -1,0 +1,10 @@
+## 796. Angular coverage of arbitrary phase sets
+
+Use the two physical nulls and whole-row alternatives of
+§§783, 789 and 792 at $\theta_N=\kappa N^{-1/4}$. Fix the
+parameters $0<m\le1$, $0<\ell<1$, $\kappa>0$ and
+$0<\epsilon<1$. Let $S_N$ be any nonempty compact set
+of sampled azimuths, with largest empty open arc of
+length $g_N$ and restricted testing exponent
+$E_{S_N,N}(\epsilon)$.
+
