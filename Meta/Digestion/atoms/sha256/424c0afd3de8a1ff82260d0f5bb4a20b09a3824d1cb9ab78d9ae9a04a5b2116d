@@ -1,0 +1,69 @@
+**Theorem 792.1 (Finite full-circle comparison).**
+Let $\beta_{\mathrm{circ},N}$ be the optimum maximum type-II
+cost over every $\phi$ and let $\beta_{*,N}$ be the optimum
+against the single reference $G_{\mathrm{circ}}^{\otimes N}$.
+Both use the same two core null constraints. For an integer
+$K\ge0$ put $\delta=e^{-2(K+1)\operatorname{atanh}m}$, with
+$\delta=0$ at $m=1$. If $\delta<\epsilon$, then
+
+$$
+\beta_{*,N}(\epsilon)\le\beta_{\mathrm{circ},N}(\epsilon)
+\le e^{2K\gamma}(1+N\tanh^2 c)^K\,
+                  \beta_{*,N}(\epsilon-\delta).
+\tag{792.1}
+$$
+
+**Proof.** Average an arbitrary test over conjugation by the
+common azimuth rotation on all ancillary sites. Both null
+costs are invariant, and the averaged test has a constant
+cost in $\phi$ equal to the original cost averaged over
+the circle. Thus the optimum equals the one against the
+uniform average of the alternative tensor powers. The
+ancillary part of this average is
+
+$$
+d^{N/2}H^{1/2}\mathcal P_Z(e^{cJ_x})H^{1/2},\qquad H=e^{bJ_z},
+$$
+
+where $\mathcal P_Z$ is dephasing by the total-$J_z$ spectral
+projections. The factorization is the one-qubit exponential
+identity of §785 followed by tensor products.
+
+In each spin summand with $n=2j$, use the weight vector of
+excitation $r$, of $J_z$ weight $-n+2r$. The representation on
+this summand is the symmetric subspace of $n$ qubits, and its
+weight vector is the normalized uniform sum of strings with
+$r$ excitations. Expanding the tensor power of the two-by-two
+matrix with diagonal $\cosh c$ and off-diagonal $\sinh c$ gives
+the diagonal value
+
+$$
+\langle r|e^{cJ_x}|r\rangle
+=(\cosh c)^n
+\sum_{l=0}^{\min(r,n-r)}
+    \binom rl\binom{n-r}l(\tanh c)^{2l}.
+$$
+
+For each string the $l$ swapped excitations and $l$ swapped
+unoccupied sites can be chosen independently. Division by
+the number of strings yields this same count in the matrix
+element. The azimuth dephasing makes the average diagonal in
+these weights within each summand, with identity on the
+multiplicity space. Thus its ratio to
+$G_{\mathrm{circ}}^{\otimes N}$ there lies between one and
+$e^{2r\gamma}(1+N\tanh^2 c)^r$, using
+$n=-J_z+2r$ on this weight and bounding
+$\binom{n-r}{l}$ by $N^l$.
+
+The lower endpoint holds on all weights, giving the converse
+by positive operator order. The projection onto $r\le K$
+commutes with the reference and both nulls. Its discarded
+mass under either null is at most $\delta$ by the geometric
+spin weights of §785, with zero mass discarded when $m=1$.
+Compress an optimizing reference test at rejection level
+$\epsilon-\delta$ to this projection. It retains rejection
+at most $\epsilon$ and its new cost bound against the averaged
+reference is the upper endpoint for $r\le K$. Azimuth
+symmetrization converts the average bound into the same
+bound for every alternative. $\square$
+

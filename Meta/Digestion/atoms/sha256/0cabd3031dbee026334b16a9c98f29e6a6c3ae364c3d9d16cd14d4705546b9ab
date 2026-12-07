@@ -1,0 +1,80 @@
+**Theorem 793.1 (Uniform fixed-error expansion and critical loss).**
+For $m\in[m_0,1]$ with any fixed $m_0>0$, angle
+$\theta\in[0,\pi/2]$ and error levels in a compact subset of
+$(0,1)$, the full-circle exponent satisfies
+
+$$
+E_{\mathrm{circ},N}
+=ND_*+\sqrt{NV_*}\,\Phi^{-1}(\epsilon)+O(\log^2(2N)).
+$$
+
+If $\theta_N\to0$ and $m$ is fixed, the difference between
+the two-reflection and full-circle exponents is
+
+$$
+E_{\mathrm{pair},N}-E_{\mathrm{circ},N}
+=mN\log\cosh(c_N)+o(\sqrt N).
+$$
+
+At $\theta_N=\kappa N^{-1/4}$, division by $\sqrt N$
+therefore gives $m\ell^2\kappa^2/[2(1-\ell^2)]$.
+The same full-circle expansion to $o(\sqrt N)$ holds for
+the $k_N$ equally spaced phases whenever
+$k_N^2/(\sqrt N\,\theta_N)\to\infty$ for positive angles.
+In particular $k_N/N^{1/8}\to\infty$ suffices at the critical angle.
+
+**Proof.** Take $K$ to be a sufficiently large constant
+times $\log(2N)$ in (792.1). The exponent cost is
+$O(\log^2(2N))$ and the null adjustment is $O(N^{-1})$,
+uniformly in the stated parameters. Normalized reference
+eigenvalues have a uniform positive lower bound. The
+overlap third moment is uniformly bounded and the core
+variance bounded below as in §790, including $m=1$.
+The two-null union estimate of §788 therefore gives the
+first formula. For the reference of §789 the scalar
+log shift in the ancillary log density here is
+$-\gamma Z$. Its expectation under $\tau_m$ is $m\gamma$,
+so this reference has entropy smaller by $m\gamma$.
+As $\theta_N\to0$, $\gamma_N\to0$ and the two variances
+converge to the same value. Apply the uniform pair law
+of §§786 and 790 to subtract the two expansions. Finally
+$\gamma_N=\ell^2\theta_N^2/[2(1-\ell^2)]+O(\theta_N^4)$.
+
+For the phase grid place $\phi$ between consecutive tested
+angles $\psi_0,\psi_1$, at relative position $u\in[0,1]$.
+Write $A=Q_{\psi_0}$, $B=Q_{\psi_1}$ and
+$\Delta=\psi_1-\psi_0$ in the circular lift. The chord
+$(1-u)A+uB$ differs from $Q_\phi$ by $O(s\Delta^2)$ in
+operator norm by the uniform second derivative in $\phi$.
+For $X=A^{-1/2}BA^{-1/2}$, the weighted geometric mean is
+$A\#_u B=A^{1/2}X^u A^{1/2}$. The eigenvalues of $X$ lie
+in a compact interval of $(0,\infty)$ depending only on
+$\ell$. Taylor's theorem for $x^u$ there gives
+$\|X^u-I-u(X-I)\|\le C_\ell\|X-I\|^2$ uniformly in $u$.
+Because $\|X-I\|\le C_\ell s\Delta$, the geometric mean
+differs from the chord by $O_\ell(s^2\Delta^2)$.
+Its smallest eigenvalue is bounded below uniformly
+from the compact spectral bounds on $A,X$. Consequently
+$Q_\phi\preceq e^{C_\ell s\Delta^2}(A\#_u B)$.
+The geometric mean factors over tensor powers, and the
+scalar inequality $x^u\le(1-u)+ux$ gives the positive
+operator inequality
+
+$$
+(A\#_u B)^{\otimes N}
+\preceq (1-u)A^{\otimes N}+uB^{\otimes N}.
+$$
+
+This uses two whole-row alternatives from the grid.
+Thus the full-circle worst cost is at most
+$e^{C_\ell Ns/k_N^2}$ times the grid worst cost.
+Containment gives the other cost inequality, and the
+exponents differ by at most $C_\ell Ns/k_N^2=o(\sqrt N)$
+under the stated phase count.
+
+The physical full and recovered experiments of §780 obey
+the same comparisons to $o(\sqrt N)$. All alternatives
+share the actual appended reference label and the common
+reverse preserves each of them. The per-null acceptance
+error remains at most $1/N$. $\square$
+

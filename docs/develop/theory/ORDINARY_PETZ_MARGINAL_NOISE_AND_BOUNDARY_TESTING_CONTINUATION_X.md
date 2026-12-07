@@ -2224,3 +2224,180 @@ cutoff proves (791.1), and the scalar identity of §787 gives the
 readout gap. $\square$
 
 ## 追加锚（本行以下为增补区）
+## 792. An exact reference for a continuum of ancillary phases
+
+Keep the faithful core of §773 and let the common ancillary null
+be $\tau_m=(I-mZ)/2$ with $0<m\le1$. For fixed Bloch length
+$\ell\in(0,1)$, set $q=\ell\cos\theta\ge0$ and
+$s=\ell\sin\theta\ge0$. The alternative for azimuth
+$\phi\in[0,2\pi)$ has the same core $Q_0$ and ancillary density
+
+$$
+Q_\phi=(I+qZ+s(\cos\phi X+\sin\phi Y))/2.
+$$
+
+Each alternative repeats the same $\phi$ at every site.
+Use the parameters $d,b,c$ of §789 and put
+$\gamma=\log\cosh c$ and $G_{\mathrm{circ}}=\sqrt d\,e^{(b-\gamma)Z}$.
+In the reference experiment $G_{\mathrm{circ}}$ is
+subnormalized and is tensored with the same core.
+
+**Theorem 792.1 (Finite full-circle comparison).**
+Let $\beta_{\mathrm{circ},N}$ be the optimum maximum type-II
+cost over every $\phi$ and let $\beta_{*,N}$ be the optimum
+against the single reference $G_{\mathrm{circ}}^{\otimes N}$.
+Both use the same two core null constraints. For an integer
+$K\ge0$ put $\delta=e^{-2(K+1)\operatorname{atanh}m}$, with
+$\delta=0$ at $m=1$. If $\delta<\epsilon$, then
+
+$$
+\beta_{*,N}(\epsilon)\le\beta_{\mathrm{circ},N}(\epsilon)
+\le e^{2K\gamma}(1+N\tanh^2 c)^K\,
+                  \beta_{*,N}(\epsilon-\delta).
+\tag{792.1}
+$$
+
+**Proof.** Average an arbitrary test over conjugation by the
+common azimuth rotation on all ancillary sites. Both null
+costs are invariant, and the averaged test has a constant
+cost in $\phi$ equal to the original cost averaged over
+the circle. Thus the optimum equals the one against the
+uniform average of the alternative tensor powers. The
+ancillary part of this average is
+
+$$
+d^{N/2}H^{1/2}\mathcal P_Z(e^{cJ_x})H^{1/2},\qquad H=e^{bJ_z},
+$$
+
+where $\mathcal P_Z$ is dephasing by the total-$J_z$ spectral
+projections. The factorization is the one-qubit exponential
+identity of §785 followed by tensor products.
+
+In each spin summand with $n=2j$, use the weight vector of
+excitation $r$, of $J_z$ weight $-n+2r$. The representation on
+this summand is the symmetric subspace of $n$ qubits, and its
+weight vector is the normalized uniform sum of strings with
+$r$ excitations. Expanding the tensor power of the two-by-two
+matrix with diagonal $\cosh c$ and off-diagonal $\sinh c$ gives
+the diagonal value
+
+$$
+\langle r|e^{cJ_x}|r\rangle
+=(\cosh c)^n
+\sum_{l=0}^{\min(r,n-r)}
+    \binom rl\binom{n-r}l(\tanh c)^{2l}.
+$$
+
+For each string the $l$ swapped excitations and $l$ swapped
+unoccupied sites can be chosen independently. Division by
+the number of strings yields this same count in the matrix
+element. The azimuth dephasing makes the average diagonal in
+these weights within each summand, with identity on the
+multiplicity space. Thus its ratio to
+$G_{\mathrm{circ}}^{\otimes N}$ there lies between one and
+$e^{2r\gamma}(1+N\tanh^2 c)^r$, using
+$n=-J_z+2r$ on this weight and bounding
+$\binom{n-r}{l}$ by $N^l$.
+
+The lower endpoint holds on all weights, giving the converse
+by positive operator order. The projection onto $r\le K$
+commutes with the reference and both nulls. Its discarded
+mass under either null is at most $\delta$ by the geometric
+spin weights of §785, with zero mass discarded when $m=1$.
+Compress an optimizing reference test at rejection level
+$\epsilon-\delta$ to this projection. It retains rejection
+at most $\epsilon$ and its new cost bound against the averaged
+reference is the upper endpoint for $r\le K$. Azimuth
+symmetrization converts the average bound into the same
+bound for every alternative. $\square$
+
+## 793. The separation between two phases and a full circle
+
+Write $E_{\mathrm{circ},N}=-\log\beta_{\mathrm{circ},N}$.
+For one null core label write $D_*$ and $V_*$ for its
+single-copy relative entropy and variance against
+$Q_0\otimes G_{\mathrm{circ}}$, with the scalar included in
+the entropy. These are independent of the choice of core
+null label by the core symmetry.
+
+**Theorem 793.1 (Uniform fixed-error expansion and critical loss).**
+For $m\in[m_0,1]$ with any fixed $m_0>0$, angle
+$\theta\in[0,\pi/2]$ and error levels in a compact subset of
+$(0,1)$, the full-circle exponent satisfies
+
+$$
+E_{\mathrm{circ},N}
+=ND_*+\sqrt{NV_*}\,\Phi^{-1}(\epsilon)+O(\log^2(2N)).
+$$
+
+If $\theta_N\to0$ and $m$ is fixed, the difference between
+the two-reflection and full-circle exponents is
+
+$$
+E_{\mathrm{pair},N}-E_{\mathrm{circ},N}
+=mN\log\cosh(c_N)+o(\sqrt N).
+$$
+
+At $\theta_N=\kappa N^{-1/4}$, division by $\sqrt N$
+therefore gives $m\ell^2\kappa^2/[2(1-\ell^2)]$.
+The same full-circle expansion to $o(\sqrt N)$ holds for
+the $k_N$ equally spaced phases whenever
+$k_N^2/(\sqrt N\,\theta_N)\to\infty$ for positive angles.
+In particular $k_N/N^{1/8}\to\infty$ suffices at the critical angle.
+
+**Proof.** Take $K$ to be a sufficiently large constant
+times $\log(2N)$ in (792.1). The exponent cost is
+$O(\log^2(2N))$ and the null adjustment is $O(N^{-1})$,
+uniformly in the stated parameters. Normalized reference
+eigenvalues have a uniform positive lower bound. The
+overlap third moment is uniformly bounded and the core
+variance bounded below as in §790, including $m=1$.
+The two-null union estimate of §788 therefore gives the
+first formula. For the reference of §789 the scalar
+log shift in the ancillary log density here is
+$-\gamma Z$. Its expectation under $\tau_m$ is $m\gamma$,
+so this reference has entropy smaller by $m\gamma$.
+As $\theta_N\to0$, $\gamma_N\to0$ and the two variances
+converge to the same value. Apply the uniform pair law
+of §§786 and 790 to subtract the two expansions. Finally
+$\gamma_N=\ell^2\theta_N^2/[2(1-\ell^2)]+O(\theta_N^4)$.
+
+For the phase grid place $\phi$ between consecutive tested
+angles $\psi_0,\psi_1$, at relative position $u\in[0,1]$.
+Write $A=Q_{\psi_0}$, $B=Q_{\psi_1}$ and
+$\Delta=\psi_1-\psi_0$ in the circular lift. The chord
+$(1-u)A+uB$ differs from $Q_\phi$ by $O(s\Delta^2)$ in
+operator norm by the uniform second derivative in $\phi$.
+For $X=A^{-1/2}BA^{-1/2}$, the weighted geometric mean is
+$A\#_u B=A^{1/2}X^u A^{1/2}$. The eigenvalues of $X$ lie
+in a compact interval of $(0,\infty)$ depending only on
+$\ell$. Taylor's theorem for $x^u$ there gives
+$\|X^u-I-u(X-I)\|\le C_\ell\|X-I\|^2$ uniformly in $u$.
+Because $\|X-I\|\le C_\ell s\Delta$, the geometric mean
+differs from the chord by $O_\ell(s^2\Delta^2)$.
+Its smallest eigenvalue is bounded below uniformly
+from the compact spectral bounds on $A,X$. Consequently
+$Q_\phi\preceq e^{C_\ell s\Delta^2}(A\#_u B)$.
+The geometric mean factors over tensor powers, and the
+scalar inequality $x^u\le(1-u)+ux$ gives the positive
+operator inequality
+
+$$
+(A\#_u B)^{\otimes N}
+\preceq (1-u)A^{\otimes N}+uB^{\otimes N}.
+$$
+
+This uses two whole-row alternatives from the grid.
+Thus the full-circle worst cost is at most
+$e^{C_\ell Ns/k_N^2}$ times the grid worst cost.
+Containment gives the other cost inequality, and the
+exponents differ by at most $C_\ell Ns/k_N^2=o(\sqrt N)$
+under the stated phase count.
+
+The physical full and recovered experiments of §780 obey
+the same comparisons to $o(\sqrt N)$. All alternatives
+share the actual appended reference label and the common
+reverse preserves each of them. The per-null acceptance
+error remains at most $1/N$. $\square$
+
+## 追加锚（本行以下为增补区）

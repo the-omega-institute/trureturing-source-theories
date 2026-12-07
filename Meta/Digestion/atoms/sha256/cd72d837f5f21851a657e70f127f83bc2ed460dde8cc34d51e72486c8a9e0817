@@ -1,0 +1,9 @@
+## 793. The separation between two phases and a full circle
+
+Write $E_{\mathrm{circ},N}=-\log\beta_{\mathrm{circ},N}$.
+For one null core label write $D_*$ and $V_*$ for its
+single-copy relative entropy and variance against
+$Q_0\otimes G_{\mathrm{circ}}$, with the scalar included in
+the entropy. These are independent of the choice of core
+null label by the core symmetry.
+
