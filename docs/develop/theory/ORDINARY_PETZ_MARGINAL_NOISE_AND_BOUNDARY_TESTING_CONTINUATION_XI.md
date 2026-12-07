@@ -3730,3 +3730,73 @@ with the same energy and relative normalized-root estimates. The common dual bud
 For $D_P<7$ the bound of Theorem 829.1 gives coefficient six on subsequences with loss tending to zero. On any subsequence bounded away from zero, the recovery error itself tends to zero. In fact $\|V-V_0\|_2=O(t)$ by the relative root and linear column estimates, the baseline main residual is $O(ta)$, and the baseline tail residual is at most $2r$. Positivity gives $\|X\|_1\le\sqrt{(1-r)r}$ by Schur factorization and Schatten Hölder. The product formula for the return now gives $e\to0$. This covers all positive-loss sequences and does not use any rate assumption forcing $\Delta_T$ to vanish. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 887. The tail Gibbs comparison without source order bounds
+
+**Lemma 887.1 (A source split preserving the depth penalty and the tail root budget).** Let $P>0$ be a retained qubit density, let $R_T=\operatorname{diag}(H_D,L_D)$ with both conditionals faithful and of trace $r$, and let $A=\left(\begin{smallmatrix}A_G&X\\X^*&A_T\end{smallmatrix}\right)\ge0$, with $A_G\ge m I$ for a fixed $m>0$. Assume $\operatorname{Tr}_D A_T=rP$. Write
+$$
+M_X=X^*A_G^{-1}X,\quad C=A_T-M_X,\quad Z=\exp(\log R_T+\log P),\quad
+\mathcal H=D_{\rm u}(C\Vert Z)+r-\operatorname{Tr}Z ,
+$$
+where $P$ is lifted to the tail and $D_{\rm u}(C\Vert Z)=\operatorname{Tr}[C(\log C-\log Z)-C+Z]$. Let $A^d=A_G\oplus A_T$, and let $\Delta_T$ be the isolated tail loss in §884. Then $\mathcal H\ge0$ and
+$$
+\begin{aligned}
+\Delta_T+D(A\Vert A^d)&\ge
+\mathcal H+\operatorname{Tr}M_X(\log m\,I-\log R_T-\log P),\\
+\|\sqrt{A_T}-\sqrt P\sqrt{R_T}\|_2^2&\le C_1(\mathcal H+\operatorname{Tr}M_X).
+\end{aligned}
+$$
+The second inequality has an absolute constant. There is no source order restriction.
+
+*Proof.* Use the Schur factor $F_A$ of Corollary 881.2, with lower diagonal $\sqrt C$. The matrices $A=F_A^*F_A$ and $F_AF_A^*$ have equal spectra, and the environment pinching of $F_AF_A^*$ is
+$$
+(A_G+A_G^{-1/2}XX^*A_G^{-1/2})\oplus C.
+$$
+Pinching can only decrease the trace of $x\log x$. By convexity of the trace entropy and the floor on $A_G$, the increase in its high block is at least $(1+\log m)\operatorname{Tr}M_X$. Thus
+$$
+\operatorname{Tr}A\log A-\operatorname{Tr}A_G\log A_G
+\ge \operatorname{Tr} C\log C+(1+\log m)\operatorname{Tr}M_X .
+$$
+Since $\operatorname{Tr}A_T\log P=r\operatorname{Tr}P\log P$, the sum of losses on the left of the first claim is the left side of this inequality minus $\operatorname{Tr}A_T\log Z$. Substitute $A_T=C+M_X$ and $\operatorname{Tr}C=r-\operatorname{Tr}M_X$ to obtain the result. For singular source blocks, positivity makes $A$ supported on the support of $A^d$, so the same trace identity holds. Golden–Thompson gives $z_0:=\operatorname{Tr}Z\le\operatorname{Tr}P R_T=r$, and nonnegativity of $D_{\rm u}$ gives $\mathcal H\ge0$.
+
+For the second claim, first $\|\sqrt{A_T}-\sqrt C\|_2^2\le\operatorname{Tr}M_X$ by the ordered root inequality in Corollary 881.2. Also $\|\sqrt C-\sqrt Z\|_2^2\le D_{\rm u}(C\Vert Z)$. To verify the latter, diagonalize $C,Z$ in separate bases. Their trace expressions are weighted by the squared basis overlaps, and the scalar inequality is $(\sqrt x-\sqrt y)^2\le x\log(x/y)-x+y$ for $x\ge0$, $y>0$.
+
+It remains to compare $\sqrt Z$ with the actual Petz factor. Let $P_Z$ be the retained marginal of $Z/z_0$ and use reference $R_T/(2r)$ with retained marginal $I/2$. The true normalized tail loss of $Z/z_0$ is
+$$
+\Delta_Z=\log(r/z_0)-D(P_Z\Vert P)\ge0,
+$$
+by the exact identity for $\log Z$. The two-frequency logistic bound used in Theorem 884.1 applies to this pair, with its actual $P_Z$, to give
+$$
+\|\sqrt Z-\sqrt{z_0/r}\sqrt{P_Z}\sqrt{R_T}\|_2^2
+\le2z_0\Delta_Z\le2(r-z_0).
+$$
+The final inequality uses $z_0\log(r/z_0)\le r-z_0$. Because $\operatorname{Tr}_D R_T=rI$, the squared Hilbert–Schmidt distance from the second factor to $\sqrt P\sqrt{R_T}$ equals $r\|\sqrt{z_0/r}\sqrt{P_Z}-\sqrt P\|_2^2$. The triangle inequality bounds this by
+$$
+2z_0\|\sqrt{P_Z}-\sqrt P\|_2^2 + 2(\sqrt r-\sqrt{z_0})^2
+\le 4(r-z_0).
+$$
+Use the scalar trace comparison just proved and $D(P_Z\Vert P)\le\log(r/z_0)$. Combining the distances proves the root budget. $\square$
+
+**Theorem 887.2 (Coefficient six for arbitrary physical tails with fixed retained marginal).** In Theorem 884.1 omit both order comparisons on $A_T$. Assume only that $A_T\ge0$, $\operatorname{Tr}_D A_T=rP$, and the complete source with cross block $X$ is physical. Keep arbitrary faithful reference tail conditionals $H_D,L_D$ of trace $r$, and the same two bridge factorizations and uniform Hilbert–Schmidt bounds. Then the coefficient-six bound and the common finite-copy recovery bound hold along all relative rates of $t,h,r\to0$.
+
+*Proof.* Use the exact loss split of Theorem 884.1 before estimating its source-cross term. Replace the isolated tail loss and the source pinching cost together by Lemma 887.1. In the separate eigenbases of $H_D,L_D$, its first estimate gives the full source penalty with weights
+$$
+\ell_j=\log(1/d_j)-C_0
+$$
+and also retains the nonnegative budget $\mathcal H$. Indeed $\log P\le\log(p_{\max})I$, so $\operatorname{Tr}M_X(\log m\,I-\log R_T-\log P)$ is at least $\sum_j\ell_j\|z_j\|^2$ with $z_j=(A_G')^{-1/2}X'_j$ in the main graph coordinates of §881. There is no weakening of the logarithmic coefficient.
+
+In the Schur factorization of the reference, the mixed term still costs at most $Ct^2\|X\|_2^2$ by the uniform reference-only integral $\int W_\xi^*W_\xi\le Ct^2 I$. For the retained bottom term use the proof of Theorem 885.1 with the new tail root budget. Namely the comparison of $\sqrt{A_T}$ to $G_T=\sqrt P\sqrt{R_T}$, and $G_T^*G_T\ge p_{\min}R_T$, give
+$$
+\int\operatorname{Tr} A_T W_\xi^*W_\xi\,d\xi
+\ge c_b t^2\|b_b\|_2^2-Ct^2(\mathcal H+\operatorname{Tr}M_X).
+$$
+The independent reverse payment again uses the separate reverse columns of the physical bridge. The other reference terms and their principal and opposite graph components are exactly those estimated in §881 in the separate tail bases. Its square completions, shallow and deep cutoff, and graph estimates therefore give the same energy $\mathscr E$. The source center bounds give $\operatorname{Tr}M_X=o(\mathscr E)$ and $\|X\|_1=o(\sqrt{\mathscr E})$. In detail, the centered terms cost at most $C\mathscr E/\ell_*$ in the unweighted squared norm, and the centers in the deep and reverse columns are negligible at their retained column energies. Thus all the Schur error terms are absorbed and
+$$
+\Delta\ge (1-Ct^2)\mathcal H+(1-o(1))\mathscr E .
+$$
+
+The main and shallow forward recovery terms again use the common half-trace budget of Corollary 864.3. The relative root remainder, reverse and deep forward terms are negligible at scale $\sqrt{\mathscr E}$, since their root estimates did not use a source tail order bound. The isolated tail trace error is at most $C\sqrt{r(\mathcal H+\operatorname{Tr}M_X)}$ by the second part of Lemma 887.1 and the equal physical factor norms $\sqrt r$. This vanishes relative to $\sqrt{\mathcal H+\mathscr E}$. The common dual estimate proves coefficient six for $D_P\ge7$. For $D_P<7$, use Theorem 829.1 on small-loss subsequences and $e\to0$ on subsequences bounded away from zero, as in §886. The latter proof uses only trace mass and the reference bridge bounds.
+
+Finally, the Schur purification factor of Corollary 881.2 differs from the pinched source root by at most $2\operatorname{Tr}M_X$ in squared Hilbert–Schmidt norm. The main root estimate and the new tail root estimate give squared distance to the common ordinary Petz factor at most $C(\mathcal H+\mathscr E)\le C'\Delta$. All estimates are uniform in the compact chart data of Corollary 879.2. Tensoring gives its stated common finite-copy recovery bound. $\square$
+
+## 追加锚（本行以下为增补区）

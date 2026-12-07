@@ -1,0 +1,22 @@
+**Theorem 887.2 (Coefficient six for arbitrary physical tails with fixed retained marginal).** In Theorem 884.1 omit both order comparisons on $A_T$. Assume only that $A_T\ge0$, $\operatorname{Tr}_D A_T=rP$, and the complete source with cross block $X$ is physical. Keep arbitrary faithful reference tail conditionals $H_D,L_D$ of trace $r$, and the same two bridge factorizations and uniform Hilbert–Schmidt bounds. Then the coefficient-six bound and the common finite-copy recovery bound hold along all relative rates of $t,h,r\to0$.
+
+*Proof.* Use the exact loss split of Theorem 884.1 before estimating its source-cross term. Replace the isolated tail loss and the source pinching cost together by Lemma 887.1. In the separate eigenbases of $H_D,L_D$, its first estimate gives the full source penalty with weights
+$$
+\ell_j=\log(1/d_j)-C_0
+$$
+and also retains the nonnegative budget $\mathcal H$. Indeed $\log P\le\log(p_{\max})I$, so $\operatorname{Tr}M_X(\log m\,I-\log R_T-\log P)$ is at least $\sum_j\ell_j\|z_j\|^2$ with $z_j=(A_G')^{-1/2}X'_j$ in the main graph coordinates of §881. There is no weakening of the logarithmic coefficient.
+
+In the Schur factorization of the reference, the mixed term still costs at most $Ct^2\|X\|_2^2$ by the uniform reference-only integral $\int W_\xi^*W_\xi\le Ct^2 I$. For the retained bottom term use the proof of Theorem 885.1 with the new tail root budget. Namely the comparison of $\sqrt{A_T}$ to $G_T=\sqrt P\sqrt{R_T}$, and $G_T^*G_T\ge p_{\min}R_T$, give
+$$
+\int\operatorname{Tr} A_T W_\xi^*W_\xi\,d\xi
+\ge c_b t^2\|b_b\|_2^2-Ct^2(\mathcal H+\operatorname{Tr}M_X).
+$$
+The independent reverse payment again uses the separate reverse columns of the physical bridge. The other reference terms and their principal and opposite graph components are exactly those estimated in §881 in the separate tail bases. Its square completions, shallow and deep cutoff, and graph estimates therefore give the same energy $\mathscr E$. The source center bounds give $\operatorname{Tr}M_X=o(\mathscr E)$ and $\|X\|_1=o(\sqrt{\mathscr E})$. In detail, the centered terms cost at most $C\mathscr E/\ell_*$ in the unweighted squared norm, and the centers in the deep and reverse columns are negligible at their retained column energies. Thus all the Schur error terms are absorbed and
+$$
+\Delta\ge (1-Ct^2)\mathcal H+(1-o(1))\mathscr E .
+$$
+
+The main and shallow forward recovery terms again use the common half-trace budget of Corollary 864.3. The relative root remainder, reverse and deep forward terms are negligible at scale $\sqrt{\mathscr E}$, since their root estimates did not use a source tail order bound. The isolated tail trace error is at most $C\sqrt{r(\mathcal H+\operatorname{Tr}M_X)}$ by the second part of Lemma 887.1 and the equal physical factor norms $\sqrt r$. This vanishes relative to $\sqrt{\mathcal H+\mathscr E}$. The common dual estimate proves coefficient six for $D_P\ge7$. For $D_P<7$, use Theorem 829.1 on small-loss subsequences and $e\to0$ on subsequences bounded away from zero, as in §886. The latter proof uses only trace mass and the reference bridge bounds.
+
+Finally, the Schur purification factor of Corollary 881.2 differs from the pinched source root by at most $2\operatorname{Tr}M_X$ in squared Hilbert–Schmidt norm. The main root estimate and the new tail root estimate give squared distance to the common ordinary Petz factor at most $C(\mathcal H+\mathscr E)\le C'\Delta$. All estimates are uniform in the compact chart data of Corollary 879.2. Tensoring gives its stated common finite-copy recovery bound. $\square$
+

@@ -1,0 +1,44 @@
+**Lemma 887.1 (A source split preserving the depth penalty and the tail root budget).** Let $P>0$ be a retained qubit density, let $R_T=\operatorname{diag}(H_D,L_D)$ with both conditionals faithful and of trace $r$, and let $A=\left(\begin{smallmatrix}A_G&X\\X^*&A_T\end{smallmatrix}\right)\ge0$, with $A_G\ge m I$ for a fixed $m>0$. Assume $\operatorname{Tr}_D A_T=rP$. Write
+$$
+M_X=X^*A_G^{-1}X,\quad C=A_T-M_X,\quad Z=\exp(\log R_T+\log P),\quad
+\mathcal H=D_{\rm u}(C\Vert Z)+r-\operatorname{Tr}Z ,
+$$
+where $P$ is lifted to the tail and $D_{\rm u}(C\Vert Z)=\operatorname{Tr}[C(\log C-\log Z)-C+Z]$. Let $A^d=A_G\oplus A_T$, and let $\Delta_T$ be the isolated tail loss in §884. Then $\mathcal H\ge0$ and
+$$
+\begin{aligned}
+\Delta_T+D(A\Vert A^d)&\ge
+\mathcal H+\operatorname{Tr}M_X(\log m\,I-\log R_T-\log P),\\
+\|\sqrt{A_T}-\sqrt P\sqrt{R_T}\|_2^2&\le C_1(\mathcal H+\operatorname{Tr}M_X).
+\end{aligned}
+$$
+The second inequality has an absolute constant. There is no source order restriction.
+
+*Proof.* Use the Schur factor $F_A$ of Corollary 881.2, with lower diagonal $\sqrt C$. The matrices $A=F_A^*F_A$ and $F_AF_A^*$ have equal spectra, and the environment pinching of $F_AF_A^*$ is
+$$
+(A_G+A_G^{-1/2}XX^*A_G^{-1/2})\oplus C.
+$$
+Pinching can only decrease the trace of $x\log x$. By convexity of the trace entropy and the floor on $A_G$, the increase in its high block is at least $(1+\log m)\operatorname{Tr}M_X$. Thus
+$$
+\operatorname{Tr}A\log A-\operatorname{Tr}A_G\log A_G
+\ge \operatorname{Tr} C\log C+(1+\log m)\operatorname{Tr}M_X .
+$$
+Since $\operatorname{Tr}A_T\log P=r\operatorname{Tr}P\log P$, the sum of losses on the left of the first claim is the left side of this inequality minus $\operatorname{Tr}A_T\log Z$. Substitute $A_T=C+M_X$ and $\operatorname{Tr}C=r-\operatorname{Tr}M_X$ to obtain the result. For singular source blocks, positivity makes $A$ supported on the support of $A^d$, so the same trace identity holds. Golden–Thompson gives $z_0:=\operatorname{Tr}Z\le\operatorname{Tr}P R_T=r$, and nonnegativity of $D_{\rm u}$ gives $\mathcal H\ge0$.
+
+For the second claim, first $\|\sqrt{A_T}-\sqrt C\|_2^2\le\operatorname{Tr}M_X$ by the ordered root inequality in Corollary 881.2. Also $\|\sqrt C-\sqrt Z\|_2^2\le D_{\rm u}(C\Vert Z)$. To verify the latter, diagonalize $C,Z$ in separate bases. Their trace expressions are weighted by the squared basis overlaps, and the scalar inequality is $(\sqrt x-\sqrt y)^2\le x\log(x/y)-x+y$ for $x\ge0$, $y>0$.
+
+It remains to compare $\sqrt Z$ with the actual Petz factor. Let $P_Z$ be the retained marginal of $Z/z_0$ and use reference $R_T/(2r)$ with retained marginal $I/2$. The true normalized tail loss of $Z/z_0$ is
+$$
+\Delta_Z=\log(r/z_0)-D(P_Z\Vert P)\ge0,
+$$
+by the exact identity for $\log Z$. The two-frequency logistic bound used in Theorem 884.1 applies to this pair, with its actual $P_Z$, to give
+$$
+\|\sqrt Z-\sqrt{z_0/r}\sqrt{P_Z}\sqrt{R_T}\|_2^2
+\le2z_0\Delta_Z\le2(r-z_0).
+$$
+The final inequality uses $z_0\log(r/z_0)\le r-z_0$. Because $\operatorname{Tr}_D R_T=rI$, the squared Hilbert–Schmidt distance from the second factor to $\sqrt P\sqrt{R_T}$ equals $r\|\sqrt{z_0/r}\sqrt{P_Z}-\sqrt P\|_2^2$. The triangle inequality bounds this by
+$$
+2z_0\|\sqrt{P_Z}-\sqrt P\|_2^2 + 2(\sqrt r-\sqrt{z_0})^2
+\le 4(r-z_0).
+$$
+Use the scalar trace comparison just proved and $D(P_Z\Vert P)\le\log(r/z_0)$. Combining the distances proves the root budget. $\square$
+
