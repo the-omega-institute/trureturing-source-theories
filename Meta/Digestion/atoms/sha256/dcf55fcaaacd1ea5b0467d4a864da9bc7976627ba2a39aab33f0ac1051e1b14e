@@ -1,0 +1,103 @@
+**Theorem 179.1 (Exact leading coefficient from a finite cycle ratio).** For each cyclic critical component $i$, let $\sigma_i\in\{+1,-1\}$ be its cycle sign and put $\mu_i=\min_C|\sum_{e\in C}d_e|/|C|>0$, where $C$ ranges over its directed simple cycles. Form a finite two-level graph with vertices $(i,0),(i,1)$ for every critical component, including acyclic singletons. Each original edge $e$ from component $i$ to component $j$ gives a horizontal edge $(i,b)\to(j,b)$ at each level $b$, of cost $c_e$ and benefit zero. Each cyclic component also has a zero-cost traversal edge of benefit $1/\mu_i$, from level zero to level one for $\sigma_i=+1$, and in the reverse direction for $\sigma_i=-1$. For total cost $c(D)$ and benefit $b(D)$ define
+
+$$
+\Gamma=\min_{D\text{ directed simple cycle},\ b(D)>0}\frac{c(D)}{b(D)}.
+\tag{179.2}
+$$
+
+The minimum exists, is positive, and is exactly computable in $K$. With a remainder constant depending only on the fixed finite input and fixed interior dual solution,
+
+$$
+V_R=\Lambda-\frac{\Gamma}{2R}+O(R^{-2})\qquad(R\to\infty,\ R\in K).
+\tag{179.3}
+$$
+
+Every minimizing positive-benefit cycle supplies one legal offline Alice schedule from the prescribed start whose literal score rate has this accuracy.
+
+*Proof.* Interior optimality puts zero in the convex hull of the slopes of the active cycle lines defining $\Lambda$. Every active cycle is critical, and the sign hypothesis excludes zero shift. Thus critical cycles of both signs exist. Strong connectivity of Alice gives horizontal routes between their components in both directions. Their two traversal edges and these routes form a positive-benefit closed walk, whose simple-cycle decomposition contains a positive-benefit cycle. Such a cycle must traverse both upward and downward. If its cost were zero, all its horizontal edges would be critical. A closed walk cannot leave and return to a component in the critical condensation DAG, so all its vertices would belong to one component. Its sole traversal edge has only one direction, making closure with positive benefit impossible. Therefore every candidate has positive cost. Finite enumeration and exact arithmetic and order in $K$ compute $\Gamma>0$.
+
+Put $z=x+d_e-x'$ at each physical step, $C=\sum c_e$, $Z=\sum|z|$, and $\delta=1/2-|h|>0$. The exact signed identity is
+
+$$
+m'-m=\Lambda+U(w)-U(v)+h(x'-x)-c_e+hz-|z|/2.
+\tag{179.4}
+$$
+
+Consequently every length-$n$ word has $F\le n\Lambda-(C+\delta Z)+B_R$, where $B_R$ is uniform over words and horizons at fixed $R$. Indeed, $U$ and $hx$ telescope and $F=m-|x|/2$ has bounded terminal correction. This is precisely the physical loss identity in the predecessor. [Continuation I §97, equation (97.13)](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#97-oriented-cycle-drift-finite-physical-search-and-the-critical-width-dichotomy)
+
+All cycle sums of the two-level edge weight $c-\Gamma b$ are nonnegative. Shortest-path distances from an auxiliary source with zero edges to every vertex give a potential $\Phi$ satisfying
+
+$$
+c-\Gamma b\ge\Phi(\mathrm{target})-\Phi(\mathrm{source}).
+\tag{179.5}
+$$
+
+The sign follows directly from the shortest-path inequality $\Phi(\mathrm{target})\le\Phi(\mathrm{source})+c-\Gamma b$. Interpolate $\Phi_i(y)$ affinely between its two endpoint values, with $y=(x+R)/W\in[0,1]$. For an original horizontal edge the endpoint inequalities interpolate to $c_e\ge\Phi_j(y)-\Phi_i(y)$. Replacing $y$ by the physical $y'$ in the target potential incurs an error at most a fixed constant divided by $W$, because $|x'-x|\le|d_e|$.
+
+Split a physical word at each noncritical edge and at every critical edge between distinct components. Each remaining piece uses only internal critical edges. In a cyclic component $i$, let its length be $\ell$, endpoints be $y,y'$, and total clipping be $Z_i$. Deleting simple cycles leaves a simple path of uniformly bounded length and shift. The deleted cycles have sign $\sigma_i$ and total length at most their absolute total shift divided by $\mu_i$. Since the piece's total shift is $W(y'-y)+\sum z$, there is a fixed $K_0$ such that
+
+$$
+\ell\le\frac{W\sigma_i(y'-y)}{\mu_i}+K_0(1+Z_i).
+\tag{179.6}
+$$
+
+For motion in direction $\sigma_i$, the traversal inequality (179.5) and affine interpolation give $\Gamma\sigma_i(y'-y)/\mu_i+\Phi_i(y')-\Phi_i(y)\le0$. For opposite motion, (179.6) bounds $|y'-y|$ by a fixed multiple of $(1+Z_i)/W$, so the same expression is at most that order. Combining with (179.6) gives
+
+$$
+0\ge\frac{\Gamma\ell}{W}+\Phi_i(y')-\Phi_i(y)-O((1+Z_i)/W).
+\tag{179.7}
+$$
+
+Every constant here is independent of width, horizon and piece. An acyclic critical component is a singleton without a critical loop, so its internal pieces have length zero.
+
+Let $k$ count noncritical edges and let $a$ count critical components. Between two noncritical edges the critical path crosses at most $a-1$ components. The split edges and internal pieces therefore number $O(k+1)$. Sum (179.7) and the horizontal inequalities, charging the extra $\Gamma/W$ for each split edge to the error. The potentials telescope, giving a fixed $K_1$ with
+
+$$
+C\ge\frac{\Gamma n}{W}+\Phi_{i_n}(y_n)-\Phi_{i_0}(y_0)-\frac{K_1(k+1+Z)}{W}.
+\tag{179.8}
+$$
+
+There is a positive slack edge, since otherwise the whole strongly connected Alice graph would be one critical component containing both cycle signs. Let $c_0>0$ be the least positive slack. For $L=C+\delta Z$ we have $k\le L/c_0$ and $Z\le L/\delta$. Boundedness of $\Phi$ now yields a fixed $K_2\ge0$ and fixed $K_3\ge0$ such that, for $W\ge1$,
+
+$$
+(1+K_2/W)L\ge\Gamma n/W-K_3.
+\tag{179.9}
+$$
+
+Taking the maximum literal score and then $n\to\infty$ at fixed $W$ removes $B_R$ and $K_3$. Thus the width-independent constants give the coefficient itself through
+
+$$
+\Lambda-V_R\ge\frac{\Gamma}{W+K_2}
+=\frac{\Gamma}{W}-\frac{\Gamma K_2}{W(W+K_2)}.
+\tag{179.10}
+$$
+
+For the reverse bound choose a minimizing cycle $D$ and rotate it to start with a traversal. For every traversal in component $i$ choose a physical simple cycle attaining $\mu_i$, rooted at a fixed vertex. Realize the horizontal edges by their indicated original Alice edges, inserting fixed directed critical paths inside each component to join the required endpoints and roots. These insertions have zero slack. Include one fixed initial path from the prescribed Alice start. All connector shifts and chosen-cycle prefix shifts have bounds independent of $R$.
+
+Choose a fixed margin $M$ greater than the absolute connector-shift bounds plus all chosen-cycle prefix-shift bounds, all $|d_i|$, and one, where $d_i\ne0$ is a chosen cycle's total shift. The initial connector ends at $x=O(1)$. At a positive traversal repeat its cycle the greatest nonnegative number of times whose endpoint is at most $R-M$. At a negative traversal repeat the greatest number whose endpoint is at least $-R+M$. For all sufficiently large widths these targets lie ahead. The endpoint differs from the target by less than $|d_i|$. The margin keeps every intermediate cycle and connector step within the physical band, so all steps are uncut.
+
+Traversal directions alternate because horizontal edges preserve level. After the first traversal each traversal starts within a fixed distance of the opposite boundary. Its length is therefore $W/\mu_i+O(1)$. After the first circuit every circuit has length $Wb(D)+O(1)$ and exactly $c(D)$ slack, with errors uniform over circuits and widths. The initial circuit and unfinished final circuit have bounded contributions at each fixed width. For a fixed $K_4\ge0$ the resulting schedule and (179.4) give, at all sufficiently large $W$,
+
+$$
+\Lambda-V_R\le\frac{c(D)}{Wb(D)-K_4}
+=\frac{\Gamma}{W}+O(W^{-2}).
+\tag{179.11}
+$$
+
+The repetition counts use the deterministic mathematical prefix row, which is determined in advance by Alice's word and the initial zero row. They require no observation of Bob's chosen walk. Equations (179.10)–(179.11) prove the asserted expansion and legal offline attainment to that accuracy. $\square$
+
+*Illustrative ring.* Take four Alice vertices in a directed ring, each with one loop. The loop shifts alternate $+1,-1,+1,-1$, with $t_e=0$, and each ring edge has $d_e=0$, $t_e=-1$. Alice is primitive. Choose $h=0$, $\Lambda=0$ and $U=0$. The four loops are the critical components, all have $\mu_i=1$, and each ring edge has slack one. A circuit traversing at all four vertices has cost four and benefit four. Any positive-benefit cycle needs at least one ring edge between consecutive traversals, giving $\Gamma=1$. Traversing at only one opposite-sign pair requires at least one full ring per two traversals and has ratio at least two. Thus restricting the coefficient to two components would give the wrong answer.
+
+For integer $R\ge1$ the physical differences are integers and the exact value in this example is
+
+$$
+V_R=-\frac1{2R+1}.
+\tag{179.12}
+$$
+
+Between consecutive ring edges there are at most $2R$ uncut loops. Every clipped loop loses $1/2$ in mean. If a word has $k$ ring edges and $s$ clipped loops, then $n\le(2R+1)k+s+2R$ and its mean loss is $k+s/2\ge(n-2R)/(2R+1)$. The terminal correction is bounded at fixed radius, proving the upper value bound. From zero first reach the boundary in the starting loop's direction. Thereafter take a ring edge, traverse the full width at its new vertex, and repeat. Each $2R+1$ steps cost exactly one in mean. This gives the reverse bound with both Bob endpoints free.
+
+The owner proof `radius-proof.txt` and exact replay `radius-replay.py` are retained in `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-dec07-round45/`. Their SHA-256 hashes are `2e1dad206aedbebffc78d0cbb204bf40c600fda4885d5fac3daa182547745dbe` and `f4e377c1b50d3bcfd8b3512a9920dd9f2e1eab5e423cdaf4951cc4e6a190a1a8`. The scratch numbering 99 and 99.1 is published here as 179 and 179.1. The replay uses twice the physical matrices to keep integer rows and divides the attained rate by two. It checks 1,280 Alice words and 655,360 complete Bob walks at radii $1,2,3,5,12$, and obtains the rates $-1/3,-1/5,-1/7,-1/11,-1/25$.
+
+This repo-derived ordinary proof refines the predecessor's separated-component asymptotic. One Codex implementation writer independently checked the supplied argument, its potential sign, uniform error accounting, physical construction and endpoint normalization using the local `theory-volume-template` and `codex-theory-ingest` skills. The replay is finite corroboration of the ring example. Unrestricted field membership and exact finite-radius values for the general separated class remain outstanding. No Lean or kernel verification is claimed. The offline game and original exact-value question retain Meyerovitch and Young's attribution. [Original equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) · [Continuation I §97](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#97-oriented-cycle-drift-finite-physical-search-and-the-critical-width-dichotomy)
+
