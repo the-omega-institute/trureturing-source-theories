@@ -3916,3 +3916,71 @@ The difference from the second amplitude to $G_T$ has squared norm exactly $r\|\
 For the marginal estimate, $\|C-Z\|_1\le2\sqrt{r\mathcal H}$ by comparing the two roots and using their trace masses at most $r$. Also $\|zP_Z-rP\|_1\le(\sqrt2+1)\sqrt{r(r-z)}$ by Pinsker, $D(P_Z\Vert P)\le\log(r/z)$ and $z\log(r/z)\le r-z$. Partial trace contracts the first trace distance. Adding the marginal of $M_X$ costs $\mu\le\sqrt{r\mu}$ because $0\le M_X\le A_T$. Cauchy–Schwarz in the three quantities $D_{\rm u}(C\Vert Z),r-z,\mu$ gives $C_0$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 890. Two-way bridges with coherent reference flags
+
+**Theorem 890.1 (Coefficient six for coherent reference tails in a common flag basis).** Keep the variable main and physical source assumptions of Theorem 888.1, including arbitrary source tail and cross-window coherence and the total retained marginal $P$. In the reference tail choose any finite flag weights $d_j>0$ of sum $r$. In each flag, the tail block of $B/(1-q)$ is
+$$
+N_j=d_j\begin{pmatrix}1&h\overline{k_j}\\ hk_j&h^2\end{pmatrix},
+\qquad |k_j|\le \kappa<1,\qquad \sum_j d_j k_j=0 .
+$$
+The complex $k_j$ and the weights can vary. Keep the two main-to-tail bridges of Theorem 881.1 with columns $(b_f)_j=\sqrt{d_j}(J_f)_j$ and $(b_b)_j=\sqrt{d_j}(J_b)_j$ in the original retained order. The bridge factors have uniformly bounded Hilbert–Schmidt norms. Then along arbitrary relative rates of $t,h,r\to0$ the actual ordinary Petz score has $\limsup e^2/\Delta\le6$ on positive loss, and the common finite-copy recovery of Corollary 879.2 holds in its stated compact chart.
+
+*Proof.* The reference tail has actual retained marginal $rQ$ by the zero sum in the statement. Before the bridges are added use Theorem 889.1 on the physical reference tail $B_T=(1-q)\bigoplus_j N_j$, with the total $P$. The exact marginal subtraction is that of Theorem 888.1 with $\Psi_T$ as in §889. The actual source main marginal is $P_G=P+O(r)$. With $D$ diagonal of eigenvalues $d_j$, the tail is comparable in operator order to $Q\otimes D$, with constants $1-\kappa,1+\kappa$. Therefore
+$$
+\log B_T-\log Q\le I\otimes\log D+C_0 I .
+$$
+The entropy inequality of §889 gives the source column weights $\ell_j=\log(1/d_j)-C_1$ and the independent nonnegative budget $\mathcal H$. The weights are scalar within each retained flag, and hence unchanged by rotating the retained basis separately at every flag. The same theorem bounds the tail recovery-factor error squared by $C(\mathcal H+\mu)$, and the retained marginal mismatch by $C\sqrt{r(\mathcal H+\mu)}$, where $\mu=\operatorname{Tr}M_X$. This gives all baseline bounds used below.
+
+Rotate the main reference by its graph unitary of §881. The main floor and its upper and lower retained scales remain bounded multiples of $1,h^2$. Independently diagonalize each $N_j$. Its high eigenvalue is $\beta_j^+=d_j(1+O(h^2))$ and its low eigenvalue is $\beta_j^-=h^2 d_j\theta_j$, where $\theta_j$ is bounded above and below by fixed positive constants. Its unitary has diagonal entries $1+O(h^2)$ and off-diagonal entries $O(h)$. These statements follow from the spectral gap and determinant $h^2d_j^2(1-|k_j|^2)$.
+
+In the reference Schur factorization of Lemma 871.1, let $V$ denote the full bridge, $N=\bigoplus_j N_j$, and $M$ the main reference block. In the original tail basis the comparison of the inverse main block with its retained pinching gives $V^*(M+\xi I)^{-1}V\le Ct^2\,\operatorname{diag}(D,h^2D)\le Ct^2N$. Indeed the forward column has factor $h^2/(h^2+\xi)$ and the reverse column factor $h^2/(1+\xi)$, and the two-term square inequality bounds the mixed blocks. The Schur inverse is comparable to the unperturbed main inverse by the same order. Hence $\int W_\xi^*W_\xi\le Ct^2I$, integrating $N(N+\xi I)^{-2}$. The mixed Schur remainder therefore costs at most $Ct^2\|X\|_2^2$ as before.
+
+On each flag the ordinary baseline tail factor is $G_T=\sqrt P Q^{-1/2}\sqrt{B_T}$. Its square $G_T^*G_T$ is at least a fixed positive multiple of $d_j I$ on that flag. Indeed $Q^{-1/2}B_T Q^{-1/2}\ge(1-\kappa)d_j I$, so both squared singular-value matrices of $Q^{-1/2}\sqrt{B_T}$ have this floor per flag. The root estimate of §889 and the argument of §885 therefore lower-bound the integrated bottom term by a fixed multiple of its trace against $I\otimes D$, up to $Ct^2(\mathcal H+\mu)$. In the low tail column of flag $j$, the bridge into the original high main block is $th(b_b)_j(1+O(h^2))$. The forward bridge there lies in the original low main block, so the diagonal main inverse lower bound makes these contributions nonnegative separately. Restricting the reverse column integral to $0\le\xi\le \beta_j^-$ gives the same positive budget $R_{b,j}=c_b t^2\|(b_b)_j\|^2$ as in §881, since $\beta_j^-\asymp h^2d_j$. This calculation is in the original main retained order and does not require that the two bridge sizes be comparable.
+
+It remains to complete the source columns with the principal top quadratic and linear mixed terms. In the main graph rotation, for the moment keep only its diagonal blocks on the incoming bridges. In one tail spectral column with eigenvalue $\beta$, write its main weighted resolvent curve as $f(\xi)=f_L(\xi)+f_H(\xi)$, the low and high main parts. Set $u=f_L(0),v=f_H(0)$. Uniformly in the curve, the scale bounds of §881 give $\|f_s(\xi)\|\le C b_s/(b_s+\xi)\|f_s(0)\|$ for $b_L=h^2,b_H=1$. The approximation at zero has error at most $C\xi\|f_s(0)\|/b_s$ for $0\le\xi\le b_s$. Although the two curves need not be orthogonal in the source metric, these estimates apply by the main source floor. When $\beta\le h^2$, put $K=\log(h^2/\beta)$ and $\Lambda=\log(1/h^2)$. Splitting at $h^2$ and $1$ gives
+$$
+\begin{aligned}
+k&=\int_0^\infty f(\xi)\frac{d\xi}{\beta+\xi}
+  =K(u+v)+\Lambda v+O(\|u\|+\|v\|),\\
+T&=\int_0^\infty\|f(\xi)\|^2\frac{d\xi}{\beta+\xi}
+  =K\|u+v\|^2+\Lambda\|v\|^2+O((\|u\|+\|v\|)^2).
+\end{aligned}
+$$
+On $[0,h^2]$ the comparison curve is $u+v$, and the error integrates to $O(\|u\|+\|v\|)$ because it is bounded by $C\xi/h^2$ times that norm. On $[h^2,1]$ the comparison curve is $v$ and the errors have factors $h^2/\xi$ and $\xi$. Their integrals against $(\beta+\xi)^{-1}$ are bounded. After $1$ the tails are integrable by the resolvent decay. These observations give the analogous squared estimate as well.
+
+For a high tail column, $u$ is proportional in norm to $t\|(b_f)_j\|/h$, and $\|v\|\le Ct h^2\|(b_b)_j\|$ by the tail rotation. Put $\ell_*=\min_j\ell_j\to\infty$. Call the high column deep when $\log(h^2/\beta_j^+)>\sqrt{\ell_*}$, and shallow otherwise.
+
+In a deep high column $K+\Lambda=\ell_j+O(1)$. Substituting the two-scale formulas into $T-\|k\|^2/\ell_j$ cancels the leading terms in $\|v\|^2$ and $\operatorname{Re}\langle u,v\rangle$. The result is bounded below by
+$$
+\|u\|^2\,\frac{K(\ell_j-K)}{\ell_j}-C(\|u\|+\|v\|)^2 .
+$$
+Here $\ell_j-K=\Lambda+O(1)$, so the positive coefficient grows uniformly. Keep, for instance, half this growing coefficient times $\|u\|^2$ as the forward budget $R_{f,j}$. The negative $C\|v\|^2$ costs $o(R_{b,j})$. The center $k/\ell_j$ is bounded by $C(\|u\|+\|v\|)$ and thus negligible at scale $\sqrt{R_{f,j}+R_{b,j}}$.
+
+In a shallow high column, ignore the high main curve temporarily and use the top quadratic $T_L$ for the low main curve. As in §881, its linear squared norm divided by $\ell_j T_L$ is $o(1)$, because its positive log depth is at most $\sqrt{\ell_*}$. The high main curve has quadratic and squared linear norm divided by $\ell_j$ bounded by $C\|v\|^2(1+\log(1/d_j))$. In shallow columns $\log(1/d_j)\le \Lambda+\sqrt{\ell_*}+C$, and $\ell_*\le\log(1/d_j)+C$, hence $\log(1/d_j)\le C(1+\Lambda)$. Consequently its contributions cost $o(R_{b,j})$ and the cross top quadratic is $o(T_L+R_{b,j})$ by Cauchy–Schwarz. Keep $R_{f,j}=T_L$. Its main outer resolvent comparison in §881 gives
+$$
+T_L=(1+o(1))t^2\,\langle v_{\rm ret},P_Gv_{\rm ret}\rangle
+\sum_i |(b_f)_{ij}|^2 I(\beta_j^+,h^2s_i),
+$$
+where $v_{\rm ret}$ is the low retained unit vector. The factors $1+O(h^2)$ from the flag rotation are included in the relative error. This pays the actual normalized forward linear root in these columns, since Lemma 864.2 applies to $\beta_j^+$. It also shows, together with the deep estimate, that all columns satisfy
+$$
+t^2\|(b_f)_j\|^2\le C(h^2+r)R_{f,j}.
+$$
+
+In a low tail column, the high main curve is the reverse bridge with $\|v\|\le Ct h\|(b_b)_j\|$. The low main curve is the rotated forward term, with $\|u\|\le Ct\|(b_f)_j\|$. Now $K=\ell_j+O(1)$. Substitution into the same two-scale formulas shows that the completed coefficient is bounded below by
+$$
+-C\left[(1+\Lambda+\Lambda^2/\ell_j)\|v\|^2
+ +(1+\Lambda)\|u\|\|v\|+\|u\|^2\right].
+$$
+This includes the $O(\|u\|+\|v\|)$ error in the linear integral, since $\ell_j$ grows uniformly. The three terms are $o(R_{f,j}+R_{b,j})$ by the previous forward bound and $h(1+\Lambda)\to0$. Its fitted center is bounded by $C(\|u\|+(1+\Lambda)\|v\|)$ and is likewise negligible. The centered source energy in both completed cases remains $\ell_j$ times the squared distance to the center. Shallow columns retain their full uncentered source weights up to $1-o(1)$.
+
+Let $\mathscr E$ be the main energy $t^2c\mathcal E_G$, all the retained column energies, and their centered or uncentered source energies. The preceding estimates give $\mu=o(\mathscr E)$. Restore the off-diagonal blocks of the main graph rotation. Their column sizes from each original bridge are at most $Ct^2h^2 a\sqrt{d_j}\|(J_{f/b})_j\|$ by §881. At the opposite scale their integrated quadratic and squared linear norm are bounded by $Ct^4a^2 d_j(\|(J_f)_j\|+\|(J_b)_j\|)^2(1+\log(1/d_j))^k$, for $k=1,2$ respectively. For the low main scale the factor $h^2$ cancels its inverse. At the high scale a possible additional $\Lambda$ is absorbed by the $h^2$ in the amplitude. The principal raw quadratic in either column is at most $C(1+\log(1/d_j))(R_{f,j}+R_{b,j})$ by the displayed two-scale formulas and the shallow integral bounds. Thus the same moment bound $\sup_{0<d\le r}d(1+\log(1/d))^2\to0$ gives $o(\mathscr E)$ errors by Cauchy–Schwarz, including the linear pairing with the source. We obtain
+$$
+\Delta\ge(1-Ct^2)\mathcal H+(1-o(1))\mathscr E .
+$$
+
+For the weighted square-root expansion, rotate only the tail by the flag unitary $U_T$. The reference baseline becomes diagonal in each retained scale on the main and in each flag on the tail. The row weight $\widetilde R_h$ that is one on the high and $h^{-1}$ on the low rows commutes with that baseline. The map from the rotated normalized rows to the actual normalized rows has bounded operator norm, because $R_hU_T\widetilde R_h^{-1}$ is uniformly bounded by the $O(h)$ rotation. Thus the weighted Sylvester estimate from §879 gives a relative remainder in the actual rows as well. The main perturbation and the normalized forward high-tail row have Hilbert–Schmidt size $O(\sqrt{\mathscr E})$. The adjoint forward row carries an additional $h$. The reverse low-tail row has normalized size $O(t\|b_b\|_2)$ and its linear return is suppressed by $\sqrt r$ from multiplication by the baseline tail root, whose operator norm is $O(\sqrt r)$ by the relative order. The rotated forward low-tail row has size $O(t\|b_f\|_2)$ and the rotated reverse high-tail row has size $O(th^2\|b_b\|_2)$, both negligible at scale $\sqrt{\mathscr E}$. These size bounds follow directly from the Sylvester denominators, which are the sums of the two square roots at the respective scales. The main linear term and the shallow forward high-tail row are therefore the only leading terms. In the latter, the right flag rotation can be retained in the Hermitian test as a unitary identification of the high-tail columns. Its half-trace bound is the forward half-trace budget of Corollary 864.3 with the kernel $I(\beta_j^+,h^2s_i)$. Both budgets use one contraction on the whole space and sum to at most $3/2$.
+
+The source cross norm, the baseline tail residual, and the retained marginal replacement $P_G$ by $P$ are negligible at scale $\sqrt{\mathcal H+\mathscr E}$ by Theorems 888.1 and 889.1. This proves coefficient six when $D_P>7$. In the remaining range apply Theorem 829.1 on small-loss subsequences and use $e\to0$ on subsequences bounded away from zero, as in §886. Finally the same weighted normalized root bound and the Schur purification factor give squared distance $O(\mathcal H+\mathscr E)$ to the common actual Petz factor. Tensoring proves the stated common recovery bound. $\square$
+
+## 追加锚（本行以下为增补区）
