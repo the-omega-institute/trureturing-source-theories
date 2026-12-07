@@ -1,0 +1,4 @@
+## 822. The opposite separated collapse
+
+Let $A,B$ be supported finite joint states as in §805 with simple positive qubit marginals $P,Q$. Use the notation of §815 and assume $a,b,b-a\to+\infty$ and $0<\Delta\to0$. The frequencies $f_{10},f_{00},f_{11},f_{01}$ are strictly ordered for all sufficiently late data, with minimum spacing $d=\min(a,b-a)\to\infty$. Use nearest-frequency selection, empty on zero joint eigenvalues. Let $D_i$ be the full discrepancy of cell $i$, $D_{J,i}$ its selected matrix, and $H_i$ its unselected reference amplitude on entries with $\mu_b e^{f_i}>\lambda_a$, as in §808 with $R=1$. Set $X=\sqrt A$ and $Y=\sqrt B$.
+
