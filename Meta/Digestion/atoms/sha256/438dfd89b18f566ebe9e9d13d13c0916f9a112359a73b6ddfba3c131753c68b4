@@ -1,0 +1,4 @@
+## 827. A joint bound for the projected columns and the coherent term
+
+Use the supported partial-trace model of §823 and the column discrepancies of §826. Write $p_0=1-p$, $q_0=1-q$, and let $Q_j$ denote the physical retained reference projections also on the joint space. Assume a fixed positive lower bound for $p$ and let $q,\,\Delta\to0$ with positive $\Delta$. Use the bright representative $g_j=\log(p_0/q_j)$ in each reference column group. The other frequency in it is $g_j-a$, where $a=\log(p_0/p)$ stays bounded.
+

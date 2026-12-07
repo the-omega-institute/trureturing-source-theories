@@ -1,0 +1,9 @@
+**Lemma 827.1 (Moving a right projection through a compact modular cutoff).** Let $A,B$ be positive finite matrices, $X=\sqrt A$, $Y=\sqrt B$, and let $E$ be an orthogonal projection. For a real representative $g$, let $\mathcal M_\chi$ be the entrywise multiplier $\chi(\log(\lambda_m/\mu_n)-g)$ on positive joint eigenpairs of $A,B$, zero otherwise. Let $\chi$ be of class $C_c^3(\mathbb R)$ and put $\psi(x)=e^{x/2}\chi(x)$, using $\psi(x)=\int\widehat\psi(t)e^{itx}dt$. Then for any matrix $Z$,
+$$
+\|X\mathcal M_\chi(Z)E-X\mathcal M_\chi(ZE)\|_1
+\le e^{g/2}\|Z\|_2\|[Y,E]\|_2
+\int_{\mathbb R}\!\sqrt{1+4t^2}\,|\widehat\psi(t)|dt .
+$$
+
+*Proof.* On the positive joint eigenpairs, transfer the square-root weight by $X\mathcal M_\chi(Z)=e^{g/2}\mathcal M_\psi(ZY)$. With support powers the difference in the displayed estimate is the Fourier integral of $e^{g/2-itg}A^{it}Z[YB^{-it},E]$ against $\widehat\psi(t)dt$. At zero the function of $Y$ giving $YB^{-it}$ has value zero, and on the positive line it is $s^{1-2it}$. Its derivative has modulus $\sqrt{1+4t^2}$, so it is Lipschitz on the full nonnegative half-line with that constant. In the eigenbasis of $Y$ this bounds the Hilbert–Schmidt commutator of $YB^{-it}$ with $E$ by $\sqrt{1+4t^2}\|[Y,E]\|_2$. Hölder gives the stated estimate and three integrations by parts give the integrability of its Fourier weight. $\square$
+
