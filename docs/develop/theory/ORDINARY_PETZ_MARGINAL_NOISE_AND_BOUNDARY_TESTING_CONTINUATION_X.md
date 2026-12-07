@@ -4384,3 +4384,117 @@ On the terms omitted from $T(R)$, the reference weight is at most $R\lambda_a$. 
 $\liminf B_{\rm far}/\sqrt\Delta\ge(\sqrt c/2-1)/\sqrt M$. The truncation bound and $RK\to0$ give the claimed tail estimate. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 808. Reference amplification in the trace residual
+
+Use the supported finite partial-trace setting of §§805 and 807. Put $X=\sqrt A$, $Y=\sqrt B$, $S=P^{1/2}Q^{-1/2}Y$, $D=X-S$ and $e=\|A-S^*S\|_1$. All retained operators are lifted by the environment identity. Use the joint eigenbases, distinct retained frequencies $f_l$, entries $z_l$ and sets $J(a,b)$ from those sections. For each entry write
+$$
+a_l=\sqrt{\lambda_a}\,z_l,\qquad
+b_l=e^{f_l/2}\sqrt{\mu_b}\,z_l,\qquad
+d_l=a_l-b_l .
+$$
+In particular, the matrix $D$ has entries $\sum_l d_l$ in the mixed joint eigenbases. Let $D_J$ have entries $\sum_{l\in J(a,b)} d_l$. For $R>0$, let $H_R$ have entries
+$$
+(H_R)_{ab}=\sum_{l\notin J(a,b)} b_l\,
+  \mathbf 1_{\mu_b e^{f_l}>R\lambda_a}.
+$$
+The sum keeps the complex phases of the reference terms. As in §807, assume $\gamma=1-(m-1)k(d)>0$ and use the constant $K$ of §805.
+
+**Theorem 808.1 (Trace residual from the amplified reference terms).** One has the finite bounds
+$$
+\begin{aligned}
+\|D_J\|_2 &\le\sqrt{\Delta/\gamma},\
+\|H_R\|_2&\le\sqrt m\bigl(\sqrt{\Delta/\gamma}+\sqrt{K\Delta}\bigr),\
+\bigl\|A-S^*S-(XD_J+D_J^*X-XH_R-H_R^*X)\bigr\|_1
+&\le 2\sqrt m(1+\sqrt R)\sqrt{K\Delta}+m\Delta/\gamma .
+\end{aligned}
+$$
+Along sequences with $0<\Delta\to0$, bounded $m$ and $d\to\infty$, suppose $\liminf e^2/\Delta\ge c>4$. Then for every $R>0$ with $R=o(d)$,
+$$
+\liminf \frac{\|XH_R+H_R^*X\|_1}{2\sqrt\Delta}
+\ge\frac{\sqrt c}{2}-1 .
+$$
+
+*Proof.* Theorem 805.1 gives $\sum_{a,b,l\notin J(a,b)}|a_l|^2\le K\Delta$. The separated logistic Gram estimate in Theorem 807.1 gives $\sum_{a,b,l}|d_l|^2\le\Delta/\gamma$. Each $J(a,b)$ has at most one element. Cauchy–Schwarz within each entry gives $\|D\|_2^2\le m\Delta/\gamma$. The array of all retained $b_l$ terms in the definition of $H_R$ has Euclidean norm at most $\sqrt{\Delta/\gamma}+\sqrt{K\Delta}$, using $b_l=a_l-d_l$. Summing within an entry costs at most $\sqrt m$. The entries of $D-D_J+H_R$ consist of the discarded source terms minus the discarded reference terms with $\mu_b e^{f_l}\le R\lambda_a$. The latter squared Euclidean mass is at most $RK\Delta$. Thus $\|D-D_J+H_R\|_2\le\sqrt m(1+\sqrt R)\sqrt{K\Delta}$. Substitute this into
+$$
+A-S^*S=XD+D^*X-D^*D,
+$$
+and use $\|X\|_2=1$. For the limit, $\gamma\to1$, $K=O(1/d)$, and the displayed trace remainder is $o(\sqrt\Delta)$. The contribution of $XD_J+D_J^*X$ is at most $2\sqrt{\Delta/\gamma}$. $\square$
+
+**Corollary 808.2 (Localization to the dominant retained row).** Assume the sequence in Theorem 808.1 has retained rank two with smaller source population $p\to0$. Let $P_0$ denote the dominant source retained projection. For $\tau\ge0$ let $L_\tau=\mathbf 1_{(\tau,\infty)}(A)$ and write $w_\tau=\operatorname{Tr}A(I-L_\tau)$. If $w_\tau\to0$ for the chosen sequence of thresholds, then
+$$
+\liminf\frac{\|P_0L_\tau H_R\|_2}{\sqrt\Delta}
+\ge\frac{\sqrt c}{2}-1.
+$$
+
+*Proof.* Schatten Hölder gives $\|X(I-L_\tau)H_R\|_1\le\sqrt{w_\tau}\|H_R\|_2$. Insert $P_0+(I-P_0)$ between $X$ and $L_\tau$ in the other product. Since $\|XP_0\|_2=\sqrt{1-p}$ and $\|X(I-P_0)\|_2=\sqrt p$, this gives
+$$
+\frac12\|XH_R+H_R^*X\|_1
+\le \sqrt{1-p}\|P_0L_\tau H_R\|_2
+   +(\sqrt p+\sqrt{w_\tau})\|H_R\|_2 .
+$$
+Theorem 808.1 bounds the last norm by $O(\sqrt\Delta)$. $\square$
+
+## 809. A bound from reference coherence
+
+**Theorem 809.1 (Conditional reference coherence and an asymptotic coefficient four).** Suppose the retained reference has rank two and distinct eigenvalues $q_0,q_1$. Write $Q_j$ for its two retained spectral projections, $t_j=\operatorname{Tr}_{\rm ret}(P Q_j)$ and $s_B=\|Q_0YQ_1\|_2^2$. Put
+$$
+h=\max_j \|Q_j B Q_j\|_\infty/q_j\in(0,1].
+$$
+For $\ell>1$ and $R\tau\ge\ell h$ one has
+$$
+\|L_\tau H_R\|_2^2
+\le \frac{4s_B}{(1-\ell^{-1/2})^2}
+     \left(\frac{t_0}{q_0}+\frac{t_1}{q_1}\right).
+$$
+Suppose $d\to\infty$, $0<\Delta\to0$ and the thresholds obey $R=o(d)$, $R\tau\ge2h$ and $w_\tau\to0$. If
+$$
+s_B\left(\frac{t_0}{q_0}+\frac{t_1}{q_1}\right)=o(\Delta),
+$$
+then $\limsup e^2/\Delta\le4$. Block-diagonal references in the retained reference basis satisfy the coherence condition exactly, including noncommuting source and reference joint matrices.
+
+*Proof.* Within the retained cell $(k,j)$ contributing to $f_l$, the reference amplitude is the matrix
+$$
+C_{kj}=\sqrt{p_k/q_j}\,P_kQ_jY.
+$$
+A nonzero entry of the masked cell contributing to $L_\tau H_R$ has $\lambda_a>\tau$ and $\mu_b e^{f_l}>R\lambda_a$. Since $e^{f_l}=p_k/q_j$ and $p_k\le1$, it has $\mu_b>\ell h q_j$. Deleting entries decreases the Hilbert–Schmidt norm. There are at most four retained cells even if some frequencies coincide. Cauchy–Schwarz over cells then gives
+$$
+\|L_\tau H_R\|_2^2
+\le4\sum_{k,j}\|C_{kj}\mathbf 1_{(\ell h q_j,\infty)}(B)\|_2^2
+=4\sum_j\frac{t_j}{q_j}
+   \operatorname{Tr}\bigl(Q_j B\mathbf 1_{(\ell h q_j,\infty)}(B)\bigr).
+$$
+The equality uses $Q_jP_kQ_j=\operatorname{Tr}_{\rm ret}(P_kQ_j)Q_j$ for the one-dimensional retained projection $Q_j$. It also holds when $P$ has a single nonzero eigenvalue or a repeated eigenvalue, using its spectral projections.
+
+In the lifted range of $Q_j$, $\|Q_jYQ_j\|_\infty\le\sqrt{h q_j}$. Indeed $(Q_jYQ_j)^2\le Q_j B Q_j$ and the latter has operator norm at most $h q_j$. For an eigenvector $v_b$ of $B$ with $\mu_b>\ell h q_j$, the equation
+$$
+(\sqrt{\mu_b}I-Q_jYQ_j)Q_jv_b=Q_jY(I-Q_j)v_b
+$$
+therefore gives
+$$
+\mu_b\|Q_jv_b\|^2\le
+ (1-\ell^{-1/2})^{-2}\|Q_jY(I-Q_j)v_b\|^2.
+$$
+Sum over the indicated eigenvectors for each $j$. Both off-diagonal blocks of the Hermitian root have squared Hilbert–Schmidt norm $s_B$, proving the finite bound. In the stated limit, split $XH_R=XL_\tau H_R+X(I-L_\tau)H_R$. The bounds above and in Theorem 808.1 give $\|XH_R\|_1=o(\sqrt\Delta)$. Apply the trace residual estimate with $R=o(d)$. $\square$
+
+If $Q=I_2/2$ on its retained support, put $h=2\|B\|_\infty$. The bound $\mu_b e^{f_l}\le h$ makes $L_\tau H_R=0$ whenever $R\tau\ge h$. The same asymptotic conclusion holds with these thresholds and $w_\tau\to0$.
+
+**Corollary 809.2 (Growing source rank and flat reference conditionals).** In Theorem 809.1, if $r=\operatorname{rank}A$ and $r h=o(d)$, the source spectral mass hypothesis is automatic for a suitable threshold. In particular, block-diagonal qubit references with this rank and conditional norm scaling give asymptotic coefficient at most four.
+
+*Proof.* Choose $R=\sqrt{d\max(1,rh)}$ and $\tau=2h/R$. Then $R=o(d)$ and $w_\tau\le r\tau\to0$. This also applies to the scalar case with its specified $h$. $\square$
+
+## 810. A large amplified mass with a vanishing Petz score
+
+**Proposition 810.1 (A faithful commuting family).** There are faithful retained qubit examples with $d\to\infty$, $\Delta\to0$ and $\|P_0 H_R\|_2^2/\Delta\to1$ for every $0<R=o(d)$, while the actual ordinary Petz score tends to zero.
+
+*Proof.* Write $\epsilon=e^{-d}$, $w=e^{-d/2}$, $p_0=(1+\epsilon)^{-1}$ and $p_1=\epsilon p_0$. Use $P=\operatorname{diag}(p_0,p_1)$ and $Q=I_2/2$. Both joint states are diagonal in two retained and two flag coordinates. In retained row zero, use reference flag law $(w,1-w)$ and source flag law $(\epsilon w,1-\epsilon w)$. In retained row one, use uniform flags in both states. Their two retained frequencies are $f_0=\log(2p_0)$ and $f_1=f_0-d$. The first flag in row zero has native frequency $f_1$, physical retained component $f_0$ and reference amplification $e^d$. All other flags are assigned to the frequency of their own row. Consequently $H_R$ has one nonzero diagonal entry $\sqrt{p_0w}$ for $R<e^d$. On this entry $X$ has value $\sqrt{p_0\epsilon w}$. The Petz return has the source retained marginals with the original reference flag conditionals. Thus
+$$
+\begin{aligned}
+\Delta&=p_0\left[-d\epsilon w+(1-\epsilon w)
+         \log\frac{1-\epsilon w}{1-w}\right]\sim p_0w,\
+e&=2p_0 w(1-\epsilon).
+\end{aligned}
+$$
+In particular $e^2/\Delta\to0$ and $\|XH_R\|_1/\sqrt\Delta\to0$. $\square$
+
+## 追加锚（本行以下为增补区）
