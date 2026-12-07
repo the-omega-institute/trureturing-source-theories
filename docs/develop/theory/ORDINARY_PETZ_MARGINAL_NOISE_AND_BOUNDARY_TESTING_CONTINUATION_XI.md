@@ -1752,3 +1752,74 @@ For attainment, measure the active sector and within it the balanced vectors $(v
 For the strict inequality put $x=\sqrt\lambda>0$. The square of $2\Phi(x)-1$ is $(2/\pi_{\rm circ})$ times the integral of $\exp(-(u^2+v^2)/2)$ on $[0,x]^2$, where $\pi_{\rm circ}$ is the circle constant. This square is strictly contained in the quadrant disk of radius $\sqrt2\,x$. The integral over that disk with the same factor equals $1-e^{-x^2}$. Comparing gives $\Phi(x)<(1+\sqrt{1-e^{-x^2}})/2$. The collective limit follows from Theorem 853.1. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 855. A strict gap at the critical tail scale
+
+Use the physical pair of Theorem 853.1 at fixed faithful retained state $P$ and fixed $u,v$. Write $\pi=\langle v,Pv\rangle$ and assume $r_s/(\pi s^2)\to\beta\in(0,\infty)$ and $N\Delta_s\to\lambda\in(0,\infty)$. For the estimates below set $A=P\otimes\tau_{r_s}$ and $B=U_s A U_s^*$. Their product experiment differs from the physical source and return by $o(1)$ in trace norm by Theorem 853.1. Write
+$$
+c_s=\operatorname{Tr}(A U_s)
+=1-\bigl(1-\sqrt{1-s^2}\bigr)\operatorname{Tr}(A\Pi),
+$$
+where $\Pi$ projects on the two-dimensional active subspace. Then $c_s^N\to e^{-\lambda/2}$.
+
+**Lemma 855.1 (Affinity cost of a likelihood jump).** For any single-copy POVM, let $L$ be the square root of its alternative-to-null likelihood ratio and let $f=\mathbb E_0 L$ be its affinity. There are constants, uniform in the POVM and all small $s$, such that $L$ is bounded above and below by positive constants and
+$$
+f\ge c_s,\qquad
+f-c_s\ge c\,\mathbb E_0 |L-1|^4-C s^4,\qquad
+\mathbb E_0|L-1|^2=O(s^2).
+$$
+
+*Proof.* For an effect $M$ use Hilbert–Schmidt vectors $X=M^{1/2}\sqrt A$ and $Y=M^{1/2}U_s\sqrt A$. Put $p=\|X\|_2^2$, $q=\|Y\|_2^2$ and $d=|\sqrt{q/p}-1|$ when $p>0$. The two matrices $A^{-1/2}U_s^{\pm1}A^{1/2}$ have bounded norms since their cross-environment entries are $O(s/\sqrt{r_s})$ and the remaining entries are bounded. Taking inverses gives two-sided bounds on $q/p$.
+
+Use subscripts $g,b$ to denote columns in the good and tail environment spaces. Write $G=\operatorname{Tr}(M(I\otimes|g\rangle\langle g|))$ and $H=\operatorname{Tr}(M(I\otimes|b_0\rangle\langle b_0|))$. Faithfulness gives $p$ comparable to $G+r_sH$ and $\|X_b\|_2^2$ comparable to $r_sH$. The rotation gives
+$$
+\|Y_g-X_g\|_2\le C(s\sqrt H+s^2\sqrt G),\qquad
+\|Y_b-X_b\|_2\le C\sqrt{r_s}(s\sqrt G+s^2\sqrt H)
+\le C s^2\sqrt p .
+$$
+Thus $\|Y-X\|_2\le C(\|X_b\|_2+s^2\sqrt p)$. It is at least $d\sqrt p$ by the reverse triangle inequality. Consequently
+$$
+\|Y_b-LX_b\|_2\ge d\|X_b\|_2-\|Y_b-X_b\|_2
+\ge (c d^2-C s^2)\sqrt p ,
+$$
+using boundedness of $d$. The identity
+$$
+\sqrt{pq}-\operatorname{Re}\operatorname{Tr}(X^*Y)=\frac{\|Y-LX\|_2^2}{2L}
+$$
+bounds this gap below by $cpd^4-Cs^4p$ upon squaring the positive part. Summing over the effects gives the second claim and the identity also gives the first. General POVMs follow by applying the same estimates to their positive matrix densities with respect to the trace measure. Finally $\mathbb E_0 d^2=2(1-f)\le2(1-c_s)=O(s^2)$. $\square$
+
+**Theorem 855.2 (Strict gap for adaptive single-copy tests).** At the critical scale of this section, the limiting supremum of Bayesian success over sequential single-copy POVMs with arbitrary classical feedback is strictly less than the collective limit for every fixed prior assigning positive probability to both hypotheses. At each fixed size $0<\alpha<1$, their limiting supremum power is strictly less than the collective curve of Theorem 851.1.
+
+*Proof.* For a sequential protocol let $R_j$ be the likelihood ratio of its transcript after $j$ copies, with $R_0=1$. Let $f_j$ be the conditional affinity of the next POVM on the history up to time $j-1$. Then the final affinity $\mathcal A_N=\mathbb E_0\sqrt{R_N}$ satisfies
+$$
+\mathcal A_N-c_s^N
+=\sum_{j=1}^N c_s^{N-j}\mathbb E_0\!\left[\sqrt{R_{j-1}}(f_j-c_s)\right].
+$$
+All summands are nonnegative. For prior probabilities $p_0,p_1>0$, the classical Bayesian success is at most $(1+\sqrt{1-4p_0p_1\mathcal A_N^2})/2$ by Cauchy–Schwarz. The pure pair of Theorem 851.1 has this value at affinity $e^{-\lambda/2}$. If a sequence of protocols attained that limit, then $\mathcal A_N-c_s^N\to0$. Let $d_j$ denote $|L-1|$ for the $j$th outcome and let $\mathbb E_{j-1}$ mean conditional null expectation. By Lemma 855.1 and the telescoping identity,
+$$
+\sum_j\mathbb E_0\!\left[\sqrt{R_{j-1}}\mathbb E_{j-1}d_j^4\right]\longrightarrow0.
+$$
+Here the discarded remainder is $O(Ns^4)$ since $\mathbb E_0\sqrt{R_{j-1}}\le1$, and the weights $c_s^{N-j}$ are uniformly bounded below.
+
+The bounds on the single-copy likelihood ratio and its second moment also show that both conditional chi-square divergences are $O(s^2)$ uniformly in every history. In particular $\mathbb E_0 R_j^{-1}\le(1+Cs^2)^j$. For any $\eta>0$, restrict first to $R_{j-1}\ge\eta$ to remove the square-root weight there. The complementary sum is at most $C\eta Ns^2$, since $\mathbb E_{j-1}d_j^4\le Cs^2$ and $\mathbb P_0(R_{j-1}<\eta)\le C\eta$. Letting $\eta\downarrow0$ gives $\sum_j\mathbb E_0d_j^4\to0$. Also $\sum_j\mathbb E_0d_j^3\to0$ by Cauchy–Schwarz and $\sum_j\mathbb E_0d_j^2=O(1)$.
+
+Let $Z_j=L^2-1$ be the next likelihood deviation and $v_j=\mathbb E_{j-1}Z_j^2$. Put $h_s=8(1-c_s)$ so that $Nh_s\to4\lambda$. Since $Z_j^2=4d_j^2+O(d_j^3)$, we have $v_j\le h_s+C\mathbb E_{j-1}d_j^3$. Augment the classical transcript as in Theorem 849.2 by one coin per copy whose likelihood deviation under the null is a fair sign times $\sqrt{(h_s-v_j)_+}$. It is independent of the original next outcome conditional on the preceding history and hypothesis. Future measurements use the original history. The augmented likelihood deviation has conditional variance $\max(h_s,v_j)+O(s^4)$ and conditional mean zero. Its third absolute moments have vanishing sum in expectation because $|Z_j|\le C d_j$ and the coin is $O(s)$. All its likelihood factors lie in a fixed compact subinterval of $(0,\infty)$.
+
+The conditional log likelihood drifts and variances can now be summed using Taylor expansion with a bounded third-order remainder on this interval. The sums converge in probability to $-2\lambda$ and $4\lambda$ respectively, since $\sum_j(v_j-h_s)_+\to0$ in $L^1$ and $Ns^4\to0$. The sum of centered third moments in absolute value tends to zero as well, giving the martingale Lindeberg condition. The null log likelihood converges to $\mathcal N(-2\lambda,4\lambda)$. The total likelihood ratios have bounded second moments by the conditional variance bounds, so the alternative limit is $\mathcal N(2\lambda,4\lambda)$ by tilting. The resulting Gaussian Bayesian success bounds that of the original protocol because the coins can be forgotten. Its affinity is $e^{-\lambda/2}$, and its Cauchy–Schwarz bound on Bayesian success is strict since the continuous Gaussian likelihood ratio cannot have only two values, as equality would require. This contradicts attainment of the collective value. Applying the contradiction to an approximating sequence of optimizers proves a strict gap in the limiting supremum.
+
+The pure ROC has a finite positive supporting slope at every $0<\alpha<e^{-\lambda}$. That slope corresponds to a nondegenerate prior, so the strict Bayesian bound implies strict power separation there. For $e^{-\lambda}\le\alpha<1$, the pure curve has power one. But $\mathbb E_1 R_N^{-2}=\mathbb E_0R_N^{-1}\le C$ implies that an event of null acceptance probability at least $1-\alpha$ has alternative acceptance probability at least $(1-\alpha)^2/C$. The same estimate holds for randomized tests by including their randomization in the transcript. Thus the gap is strict at these sizes too. The trace approximation in Theorem 853.1 transfers the comparisons to the actual Petz pair. At any fixed size, a change of size by $o(1)$ leaves the strict Bayesian supporting-line bound or the reverse chi-square bound applicable. $\square$
+
+**Proposition 855.3 (Poisson experiments from displaced readout).** For fixed real $x$, measuring the projection onto
+$$
+-xs(v\otimes g)+\sqrt{1-x^2s^2}\,(u\otimes b_0)
+$$
+on every copy gives a count that converges in total variation to a Poisson law under each hypothesis. The respective means are
+$$
+\lambda\bigl((1-\pi)\beta+x^2\bigr),\qquad
+\lambda\bigl((1-\pi)\beta+(1-x)^2\bigr).
+$$
+A finite schedule of blocks can choose its displacement from a fixed finite set using earlier block counts, with the same limiting conditional Poisson laws multiplied by the corresponding block fractions.
+
+*Proof.* In the rotated model, the two active diagonal weights under the null are $\pi(1-r_s)$ and $(1-\pi)r_s$. The alternatives are these weights on the rotated vectors, since the source has zero off-diagonal entry between the two environment labels. The projection probabilities divided by $\pi s^2$ therefore tend to $(1-\pi)\beta+x^2$ and $(1-\pi)\beta+(1-x)^2$. The binomial-to-Poisson limit gives convergence in total variation. For finitely many displacement choices this convergence holds uniformly, so conditional replacement and induction on the blocks give the same statement for the whole count transcript. Contractivity transfers the count law to the original physical experiment. $\square$
+
+## 追加锚（本行以下为增补区）
