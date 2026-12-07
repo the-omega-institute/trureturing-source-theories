@@ -1,0 +1,33 @@
+**Theorem 801.2 (Label-count independent paired-root quantization).** Assume $\Delta>0$. Choose Hermitian baselines $A^0,T^0$ and at most $J\ge1$ centers $c_\ell$ in the real direct sum of two Hermitian matrix spaces on $H$. All may depend on the datum. Put
+
+$$
+Z_j=\frac{(A_j-A^0,\sqrt M(T_j-T^0))}{\sqrt\Delta},\quad
+ d_j=\min_\ell\|Z_j-c_\ell\|_2,\quad
+ U(L)=\sum_jw_jd_j^2\mathbf1_{\{d_j>L\}}.
+\tag{801.11}
+$$
+
+For every $L,\varepsilon>0$ there is an actual label encoder above satisfying
+
+$$
+\frac W\Delta\le h:=\frac{G_\rho}\Delta+\varepsilon^2+U(L),
+\qquad
+\dim E'\le kJ\left[
+\left\lceil\left(1+\frac{2L}{\varepsilon}\right)^{8k^2}\right\rceil+1
+\right].
+\tag{801.12}
+$$
+
+Proof. Assign each label to a nearest center with a fixed tie rule. The paired-root real space has dimension $2(\dim H)^2\le8k^2$. Cover its radius-$L$ displacement ball by an $\varepsilon$-net of at most $(1+2L/\varepsilon)^{8k^2}$ points. Use the net cells and one tail cell per center. Representatives are center plus net point in central cells and the center in the tail. Weighted means minimize squared distance, giving total within-cell variance at most $\varepsilon^2+U(L)$. Multiplication by $\Delta$ and addition of $G_\rho$ give (801.12). Count occupied cells and multiply by $k$ for the output dimension. Only classical labels are grouped: no noncommuting root coordinate is measured. $\square$
+
+For a family with fixed $k,J,M$, sufficient hypotheses are $G_{\rho,n}/\Delta_n\to0$ and $\lim_{L\to\infty}\sup_nU_n(L)=0$. For any prescribed $\zeta>0$ and finite $U_*>0$, choosing $h\le\zeta^2/(4U_*)$ supplies one finite output dimension eventually for every $N\Delta_n\le U_*$. The binary reverse error is then at most $\zeta$ and the three-state forward error at most $\sqrt{2U_*h}$. The dimension depends on the requested error. There is no assertion that a single fixed dimension has vanishing error in every family.
+
+A genuinely supplied strict score is also preserved. Let $e=\|\rho-Y\|_1$ and suppose $e^2>(6+\eta)\Delta>0$. With $\gamma_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$ and $h\le\gamma_\eta^2/16$, (801.5) and the one-copy source bound yield
+
+$$
+e_C\ge e-\|\rho-\mathcal R_C\rho_C\|_1
+\ge e-4\sqrt W>\sqrt{6+\eta/2}\sqrt\Delta.
+$$
+
+If $\Delta_C=0$, supported ordinary Petz equality for the compressed partial trace would give $\rho_C=Y_C$, a contradiction. Therefore $\Delta_C>0$ and $e_C^2/\Delta_C>6+\eta/2$. This conditional implication supplies no strict-score seed.
+

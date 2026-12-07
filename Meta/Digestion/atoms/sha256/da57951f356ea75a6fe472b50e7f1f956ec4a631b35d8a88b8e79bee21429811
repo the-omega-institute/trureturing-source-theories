@@ -1,0 +1,67 @@
+**Proposition 801.4 (A faithful, noncommuting class with simultaneous spectral collapse).** Let $(w_j,z_j)$ be any finite symmetric probability law on $[-1,1]$ with $v=\mathbb Ez^2\ge c_0>0$. For $0<t\le1/4$ put
+
+$$
+\psi_z=\frac{(tz,1)^{\mathsf t}}{\sqrt{1+t^2z^2}},\quad
+s_z=(1-t^4)|\psi_z\rangle\langle\psi_z|+\frac{t^4}{2}I_2,
+\quad
+\sigma_t=\bigoplus_jw_js_{z_j},\quad
+\rho_t=\bigoplus_jw_j(1+tz_j)s_{z_j}.
+\tag{801.15}
+$$
+
+These states are faithful, $\rho_t\le2\sigma_t$, and their source label weights differ from the reference weights. The normalized source conditional at a given label equals that label's reference conditional, but varies across labels. Thus the common source conditional hypothesis of Continuation III §198 is absent. Distinct conditional references are noncommuting, and their smaller eigenvalue is $t^4/2$.
+
+Set $c_t=(1-t^4)\mathbb E[z^2/(1+t^2z^2)]$, $d_t=t^2c_t$, and $q_t=t^4/2+d_t$. Symmetry gives the actual retained states and exact true loss
+
+$$
+Q_t=\begin{pmatrix}q_t&0\\0&1-q_t\end{pmatrix},\quad
+P_t=\begin{pmatrix}q_t&d_t\\d_t&1-q_t\end{pmatrix},\quad
+\Delta_t=\delta_t-D(P_t\Vert Q_t),\quad
+\delta_t=\mathbb E[(1+tz)\log(1+tz)].
+\tag{801.16}
+$$
+
+Uniformly over these laws as $t\downarrow0$,
+
+$$
+\delta_t=\frac v2t^2+O(vt^4),\quad
+D(P_t\Vert Q_t)=O_{c_0}(t^4\log(1/t)),\quad
+\Delta_t=\frac v2t^2+o_{c_0}(t^2)\ge\frac{c_0t^2}{4}
+\quad\text{eventually}.
+\tag{801.17}
+$$
+
+Proof. The formulas in (801.16) follow by taking the actual label averages. The joint entropy is exactly the label divergence because source and reference conditionals agree within each label. Symmetric scalar Taylor expansion gives the formula for $\delta_t$. For small $t$, $c_t\ge c_0/2$, $c_0t^2/2\le q_t\le2t^2$, and $d_t\le t^2$. With $H_t=P_t-Q_t$, one has $-\epsilon_tQ_t\le H_t\le\epsilon_tQ_t$, where $\epsilon_t=d_t/\sqrt{q_t(1-q_t)}\le2t$. The BKM form is
+
+$$
+J_{\rm BKM}(Q_t,H_t)
+=\frac{2d_t^2\log((1-q_t)/q_t)}{1-2q_t}.
+$$
+
+For completeness, the entropy Hessian along $Q_t+uH_t$ is the integral of $\operatorname{Tr}H_t(A+sI)^{-1}H_t(A+sI)^{-1}$ over $s>0$. If $0\le X\le Y$, then
+
+$$
+\operatorname{Tr}(HYHY)-\operatorname{Tr}(HXHX)
+=\operatorname{Tr}[H(Y-X)HY]+\operatorname{Tr}[HXH(Y-X)]\ge0,
+$$
+
+since $H(Y-X)H$ and $HXH$ are positive. Inversion of the relative bounds after adding $sI$, followed by rescaling $s$, bounds that Hessian between $J_{\rm BKM}(Q_t,H_t)/(1+\epsilon_t)$ and $J_{\rm BKM}(Q_t,H_t)/(1-\epsilon_t)$. Integrating with weight $1-u$ gives
+
+$$
+0\le D(P_t\Vert Q_t)
+\le\frac{J_{\rm BKM}(Q_t,H_t)}{2(1-\epsilon_t)}
+=O_{c_0}(t^4\log(1/t)).
+$$
+
+This proves (801.17), with the actual retained entropy subtracted. Both retained spectra collapse at order $t^2$, and the conditional reference spectrum collapses at order $t^4$.
+
+Let $\Pi_1=|1\rangle\langle1|$. The two eigenvalues of $s_z$ and the projector formula give $\|\sqrt{s_z}-\Pi_1\|_2\le2t$. Since the source is label diagonal, $G_\rho=0$ and $A_j=\sqrt{1+tz_j}\sqrt{s_{z_j}}$, so $\|A_j-\Pi_1\|_2\le4t$. Taking $M=2$, $A^0=T^0=\Pi_1$, $J=1$, and center zero gives
+
+$$
+\|Z_j\|_2^2\le\frac{24t^2}{\Delta_t}\le\frac{96}{c_0}
+\quad\text{eventually}.
+\tag{801.18}
+$$
+
+Thus the root tail vanishes for $L\ge\sqrt{96/c_0}$. Formula (801.12) gives a finite dimension for any prescribed error, uniformly in the original label count and these collapsing spectra. If labels $z=+1,-1$ occur, a unit vector orthogonal to $\psi_{+1}$ has expectation $t^4/2$ in $s_{+1}$ and expectation $(1-t^4)4t^2/(1+t^2)^2+t^4/2$ in $s_{-1}$. Their ratio diverges, ruling out a common two-sided relative-order anchor with a constant independent of $t$. This verifies a scope extension beyond such anchored reference classes. $\square$
+

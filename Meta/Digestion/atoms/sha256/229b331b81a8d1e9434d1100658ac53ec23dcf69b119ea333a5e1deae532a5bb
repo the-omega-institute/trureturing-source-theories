@@ -1,0 +1,27 @@
+**Theorem 801.3 (Additive true entropy removal for varying references).** Let $\rho^d=\bigoplus_jX_j$ and $c=D(\rho\Vert\rho^d)$. Then
+
+$$
+\begin{aligned}
+\Delta-\Delta_C
+=c+\sum_g\left\{
+\sum_{j\in g}\operatorname{Tr}X_j\bigl(\log X_j-\log(w_js_j)\bigr)
+-\operatorname{Tr}R_g\bigl(\log R_g-\log(W_gS_g)\bigr)
+\right\}.
+\end{aligned}
+\tag{801.13}
+$$
+
+Every bracket is nonnegative. There is also the exact identity
+
+$$
+\Delta-\Delta_C=D(\rho\Vert D_0\rho_C)
++\sum_j\operatorname{Tr}X_j\bigl(\log S_g-\log s_j\bigr).
+\tag{801.14}
+$$
+
+The second term can have either sign. Neither root distortion in (801.6) is being identified with an entropy loss.
+
+Proof. Finite pinching implies $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho^d$; moreover $X_j\le R_g$ implies $\operatorname{supp}\rho\subseteq\operatorname{supp}D_0\rho_C$. All logarithms in the displayed expectations are therefore finite on the relevant supports. A zero source block contributes zero; an entire zero-source cell contributes zero. Block diagonality of $\log\sigma$ and the unchanged retained subtraction give (801.13) directly. For $t_g=\operatorname{Tr}R_g>0$, normalize the source cell by $t_g$ and its reference by $W_g$. The bracket is $t_g$ times relative-entropy data-processing loss under discarding its label, since the scalar term $t_g\log(t_g/W_g)$ cancels. This proves nonnegativity without commutation assumptions.
+
+Finally the $j$-block logarithm of $D_0\rho_C$ is $\log R_g+\log(w_j/W_g)$ on its support. Subtracting its expectation from (801.13) gives (801.14). On a singular $s_j$, $\log s_j$ here means its supported logarithm evaluated against the supported $X_j$, not a finite full-space matrix logarithm. Thus §751.1 extends unchanged only when the conditional references are constant within cells; its reference-log cancellation fails in general. $\square$
+

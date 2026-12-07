@@ -1,0 +1,59 @@
+## 801. Upper-likelihood joint-root compression with varying conditional references
+
+This section extends the fixed-conditional-reference root criterion of Continuation IX §§750–751 to varying conditional references. The comparison is at Theory revision `051ff8ce4579af5313adf0fc16964137af96b980`; the accompanying native reference pin is `401a22d3f86164522ccece0f05f96416b1618c28`. The statements below are ordinary finite-dimensional mathematics. They do not assert a new global ordinary-Petz score constant, existence of a score above six, literature priority, or formal acceptance. The distinction between the binary obstruction in Continuation II §188.1 and the conditional three-state obstruction in §188.2 remains in force.
+
+Use natural logarithms, full trace norm, half-trace distance $d(u,v)=\|u-v\|_1/2$, and root fidelity $F(u,v)=\|\sqrt u\sqrt v\|_1$. An encoder acts separately and identically on each copy. Reverse deficiency takes the infimum over one common CPTP channel for every hypothesis and permits collective channels acting on the retained and compressed systems. A product reverse therefore gives an upper bound on that deficiency. No assertion of environmental-only reverse authority is made.
+
+Let $R,K$ have dimensions at most two and $k$, respectively, set $H=R\otimes K$, and let $A$ be a finite orthogonal label space. Suppose the actual lifted physical states satisfy
+
+$$
+\sigma=\bigoplus_j w_js_j,\qquad w_j>0,\quad \sum_jw_j=1,
+\qquad \operatorname{Tr}s_j=1,\qquad
+0\le\rho\le M\sigma,\quad \operatorname{Tr}\rho=1,
+\quad 1\le M<\infty.
+\tag{801.1}
+$$
+
+The matrices $s_j$ act on $H$. They may be noncommuting, have different supports, and have arbitrarily small positive eigenvalues. The source may be singular and have coherent off-diagonal label blocks. This is a hypothesis on the actual Stinespring lift, as in §742, rather than permission to substitute a reference. Write
+
+$$
+P=\operatorname{Tr}_{KA}\rho,\quad Q=\operatorname{Tr}_{KA}\sigma,
+\quad B=Q^{-1/2}PQ^{-1/2},\quad
+Y=\sqrt\sigma(B\otimes I_{KA})\sqrt\sigma,
+\quad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{801.2}
+$$
+
+All inverse powers are support inverses. On the retained support $0\le B\le MI$. For a partition into nonempty cells $g$, the environmental Kraus operators $I_K\otimes|g(j)\rangle\langle j|$ give a CPTP encoder $C=\operatorname{id}_R\otimes T$ on every input matrix. Put
+
+$$
+X_j=\rho_{jj},\quad R_g=\sum_{j\in g}X_j,\quad
+W_g=\sum_{j\in g}w_j,\quad S_g=\sum_{j\in g}\frac{w_j}{W_g}s_j.
+$$
+
+Its actual outputs and recomputed ordinary return are
+
+$$
+\rho_C=\bigoplus_gR_g,\quad \sigma_C=\bigoplus_gW_gS_g,
+\quad (Y_C)_g=W_g\sqrt{S_g}(B\otimes I_K)\sqrt{S_g}.
+\tag{801.3}
+$$
+
+Both retained marginals stay exactly $P,Q$. On block-diagonal supported outputs the completed ordinary reference Petz reverse has branches
+
+$$
+(\mathcal R_C Z)_j=\frac{w_j}{W_g}\sqrt{s_j}S_g^{-1/2}
+ Z_gS_g^{-1/2}\sqrt{s_j},\qquad j\in g.
+\tag{801.4}
+$$
+
+On all outputs use the CP map in §742.4, with complementary reset $\operatorname{Tr}[(I-\operatorname{supp}\sigma_C)Z]\sigma$. The supported Kraus adjoint products sum to $\operatorname{supp}\sigma_C$, proving CPTP normalization. Since $\operatorname{supp}s_j\subseteq\operatorname{supp}S_g$, support cancellation gives
+
+$$
+\mathcal R_C\sigma_C=\sigma,\qquad
+\mathcal R_CY_C=Y,\qquad 0\le\Delta_C\le\Delta.
+\tag{801.5}
+$$
+
+Here $\Delta_C=D(\rho_C\Vert\sigma_C)-D(P\Vert Q)$. These exact reverse identities are instances of §742.5. In general $C(Y)\ne Y_C$.
+

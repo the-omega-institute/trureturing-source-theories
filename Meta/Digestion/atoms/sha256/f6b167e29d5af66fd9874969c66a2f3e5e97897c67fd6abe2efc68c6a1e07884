@@ -1,0 +1,87 @@
+**Theorem 801.1 (Upper-likelihood transfer of two root distortions).** Let $L=\sqrt\rho$, $A_j=L_{jj}/\sqrt{w_j}$, $T_j=\sqrt{s_j}$, and let $A_g,T_g$ be their weighted means with weights $w_j/W_g$. Define the ordered-pair root coherence and variances by
+
+$$
+\begin{aligned}
+G_\rho&=\sum_{i\ne j}\|L_{ij}\|_2^2,\\
+V_\rho&=G_\rho+\sum_g\sum_{j\in g}w_j\|A_j-A_g\|_2^2,\\
+V_\sigma&=\sum_g\sum_{j\in g}w_j\|T_j-T_g\|_2^2,\\
+W&=V_\rho+MV_\sigma,\qquad
+ a=(\sqrt{V_\rho}+\sqrt{MV_\sigma})^2\le2W.
+\end{aligned}
+\tag{801.6}
+$$
+
+For every positive integer $N$ the same product reverse satisfies
+
+$$
+\begin{aligned}
+F(\rho,\mathcal R_C\rho_C)&\ge(1-a)_+,\\
+d\bigl(\rho^{\otimes N},(\mathcal R_C\rho_C)^{\otimes N}\bigr)
+&\le\sqrt{1-(1-a)_+^{2N}}
+\le\min\{1,2\sqrt{NW}\},\\
+d\bigl((CY)^{\otimes N},Y_C^{\otimes N}\bigr)
+&\le\min\{1,\sqrt{2MNV_\sigma}\}.
+\end{aligned}
+\tag{801.7}
+$$
+
+The reference and recomputed benchmark are reversed exactly at every $N$. Thus binary forward deficiency is zero, binary reverse deficiency is bounded by the source bound in (801.7), and the actual three-state forward and reverse deficiencies are bounded by the last and second bounds, respectively.
+
+Proof. As a comparison map only, split each output block $Z_g$ into blocks $(w_j/W_g)Z_g$, and call this CPTP map $D_0$. Put $\bar\rho=D_0\rho_C$ and $K=\sqrt{\bar\rho}$. Let $\Pi$ be the Hilbert–Schmidt projection onto block-diagonal matrices with $j$-block $\sqrt{w_j/W_g}Z_g$. As in §750,
+
+$$
+V_\rho=\|(I-\Pi)L\|_2^2=1-\sum_g\|H_g\|_2^2,
+\qquad H_g=\sum_{j\in g}\sqrt{w_j/W_g}L_{jj}.
+$$
+
+Operator Cauchy–Schwarz and $L^2=\rho$ give
+
+$$
+0\le H_g^2\le\sum_{j\in g}L_{jj}^2\le R_g.
+$$
+
+Since $H_g\ge0$, square-root monotonicity gives $H_g\le\sqrt{R_g}$. Consequently
+
+$$
+\operatorname{Tr}LK=\sum_g\operatorname{Tr}H_g\sqrt{R_g}
+\ge1-V_\rho,\qquad \|L-K\|_2^2\le2V_\rho.
+\tag{801.8}
+$$
+
+The identical argument applied to $\sigma$ and $D_0\sigma_C$ gives
+
+$$
+\sum_jw_j\|\sqrt{s_j}-\sqrt{S_g}\|_2^2\le2V_\sigma.
+\tag{801.9}
+$$
+
+An amplitude $U$ of the actual reversed source is block-diagonal, with
+
+$$
+U_j=\sqrt{w_j/W_g}\sqrt{s_j}S_g^{-1/2}\sqrt{R_g},
+\qquad UU^*=\mathcal R_C\rho_C,\quad \|U\|_2=1.
+$$
+
+Indeed $R_g\le MW_gS_g$, so it is supported on $S_g$ and the completion reset vanishes. For $D_j=\sqrt{s_j}-\sqrt{S_g}$, both $D_j$ and $\sqrt{R_g}$ are supported on $S_g$. Hence
+
+$$
+\begin{aligned}
+\|U-K\|_2^2
+&=\sum_j\frac{w_j}{W_g}
+\operatorname{Tr}\bigl[D_j^2S_g^{-1/2}R_gS_g^{-1/2}\bigr]\\
+&\le M\sum_jw_j\|D_j\|_2^2\le2MV_\sigma.
+\end{aligned}
+\tag{801.10}
+$$
+
+This is the upper-likelihood step: it uses $S_g^{-1/2}R_gS_g^{-1/2}\le MW_g\operatorname{supp}S_g$, with no inverse norm estimate or eigenvalue floor. The two positive matrices inside the trace need not commute. The triangle inequality, (801.8), and (801.10) give $\|L-U\|_2\le\sqrt{2V_\rho}+\sqrt{2MV_\sigma}$. For normalized amplitudes, $F\ge\operatorname{Re}\operatorname{Tr}L^*U=1-\|L-U\|_2^2/2$. Tensor multiplicativity and $d\le\sqrt{1-F^2}$ prove the source bound, using $a\le2W$ and Bernoulli's inequality when it is nontrivial.
+
+For the forward benchmark let $\bar Y=D_0Y_C$. Amplitudes of $Y,\bar Y$ have respective $j$-blocks
+
+$$
+\sqrt{w_j}\sqrt{s_j}\sqrt{B\otimes I_K},\qquad
+\sqrt{w_j}\sqrt{S_g}\sqrt{B\otimes I_K}.
+$$
+
+Both amplitudes have squared norm one because $\sigma$ and $D_0\sigma_C$ have retained marginal $Q$. Their squared distance is at most $2MV_\sigma$ by (801.9) and $B\le MI$. Thus $F(Y,\bar Y)\ge(1-MV_\sigma)_+$. Tensorize and apply $C^{\otimes N}$, using $C\bar Y=Y_C$, to obtain the last bound in (801.7). This proves the theorem, including singular supports and coherent sources. $\square$
+
