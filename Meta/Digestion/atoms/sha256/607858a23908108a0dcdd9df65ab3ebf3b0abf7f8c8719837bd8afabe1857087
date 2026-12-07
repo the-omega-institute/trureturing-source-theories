@@ -1,0 +1,16 @@
+## 178. Provenance and scope of the coupled estimate
+
+The offline recurrence and Question 6.1 are from Meyerovitch and
+Young, arXiv:2603.21449v1. Section 161 treats product assignments
+for the nine-letter graph. Sections 170–174 prove the sharper
+defect count for its common-diagonal model. Theorem 175.1 uses
+time-dependent transported labels to retain actual minimizing
+parents for varying permutations. The assignment ceiling and
+closed guard reduction for complete three-state Bob are in
+Theorem 2.2 of the original volume. Its Theorem 22.1 gives the
+exact-output obstruction for a representation with decidable
+zero comparison. Universal field membership in Question 6.1 and
+Lean formalization of the present estimate remain outstanding.
+[Original question](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) ·
+[Exact-output obstruction](https://github.com/the-omega-institute/trureturing-source-theories/pull/68)
+

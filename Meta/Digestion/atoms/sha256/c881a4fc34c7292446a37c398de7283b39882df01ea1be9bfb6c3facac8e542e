@@ -1,0 +1,21 @@
+**Proposition 176.2 (Finite-word criterion).** In Theorem 175.1
+write $A_w$ for the min-plus product and $c_w$ for the sum of the
+chosen assignment costs of its letters. The word admits a
+zero-loss trajectory from some row if and only if the minimum
+assignment cost of $A_w$ equals $c_w$.
+
+**Proof.** The composed assigned paths provide an assignment of
+cost at most $c_w$ in the product. Every product assignment
+bounds the sum of output scores minus input scores from above.
+Thus zero loss implies equality. Conversely, at equality the
+composed assignment realizes the product minimum and its chosen
+paths realize the corresponding entries of $A_w$. The
+difference inequalities making that product assignment minimize
+each output column have no negative cycle, since such a cycle
+would improve the assignment by a cyclic exchange. Choose its
+shortest-path potentials as the initial row. The total loss
+along this row is zero, and every intermediate column loss
+is nonnegative. Each is therefore zero. This criterion allows
+arbitrary initial rows. At the fixed zero row the actual
+recurrence checks whether the word is tight there. $\square$
+

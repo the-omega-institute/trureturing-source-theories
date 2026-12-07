@@ -1,0 +1,11 @@
+## 175. Minimizing-parent shadowing with changing assignments
+
+Let $F$ be a number field of degree $s$ in a fixed real embedding.
+Let $\mathcal A$ be a finite alphabet of $n\times n$ min-plus matrices
+with entries in $F\cup\{+\infty\}$. Assume each matrix $A$ has a finite
+perfect assignment. Choose a minimum-cost assignment $\pi_A$ from
+output columns to input rows and write $a_A(j)=A(\pi_A(j),j)$.
+Take an integer $q\ge1$ clearing the denominators of the finite
+entries into the ring of integers of $F$. Let $B\ge1$ bound the
+absolute values of all conjugates of those scaled entries.
+

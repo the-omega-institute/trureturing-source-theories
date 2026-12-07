@@ -4637,3 +4637,190 @@ The new full-pressure theorem is proved here mathematically; no new Lean build o
 Exact arithmetic in $\mathbb Q(\sqrt2)$ checked all 6,561 four-letter words, including 1,376 with outside-square visits. Further checks covered 150 near-tie words, the actual minimizing-parent equalities for small-loss words, both sharpness constructions in Proposition 170.2, and four explicit two-loss reentries from the prescribed zero row. The replay script has SHA-256 `a19ff6f2247aa6961d349696cc47d94160861fb12058fddb08a9e06fbd235868`. These checks cover finite instances of the literal row updates. The pressure proof uses the estimates above.
 
 ## 追加锚（本行以下为增补区）
+
+## 175. Minimizing-parent shadowing with changing assignments
+
+Let $F$ be a number field of degree $s$ in a fixed real embedding.
+Let $\mathcal A$ be a finite alphabet of $n\times n$ min-plus matrices
+with entries in $F\cup\{+\infty\}$. Assume each matrix $A$ has a finite
+perfect assignment. Choose a minimum-cost assignment $\pi_A$ from
+output columns to input rows and write $a_A(j)=A(\pi_A(j),j)$.
+Take an integer $q\ge1$ clearing the denominators of the finite
+entries into the ring of integers of $F$. Let $B\ge1$ bound the
+absolute values of all conjugates of those scaled entries.
+
+**Theorem 175.1 (Coupled assignment shadowing).** For a word of
+length $m\ge1$, let $x^t_j=\min_i(x^{t-1}_i+A_t(i,j))$ and set
+$$
+d_t(j)=x^{t-1}_{\pi_{A_t}(j)}+a_{A_t}(j)-x^t_j,\qquad
+L=\frac1n\sum_{t,j}d_t(j).
+$$
+Choose any actual minimizing predecessor in every column at every
+step, with all ties allowed. If
+$$
+L<\frac{1}{q n[n(2m+1)B]^{s-1}},
+\tag{175.1}
+$$
+there is a second trajectory for the same word on which all chosen
+actual predecessors and all assigned predecessors minimize. One
+can take its initial row in $F^n$. Also one can take an initial
+row at distance at most $nL$ in sup norm from $x^0$, with the
+same field guarantee when $x^0\in F^n$.
+The actual word has at most $n(n-1)/2$ strictly positive $d_t(j)$,
+counted across time and columns. Along the assigned permutations,
+the deviations from the second trajectory are nonincreasing and
+take values in the original set of deviations.
+
+**Proof.** Transport an initial label and an offset to each
+column by the successive assigned permutations. Thus $k_0(j)=j$,
+$b_0(j)=0$, and
+$$
+k_t(j)=k_{t-1}(\pi_{A_t}(j)),\qquad
+b_t(j)=b_{t-1}(\pi_{A_t}(j))+a_{A_t}(j).
+$$
+The formal assigned row starting from $y$ at time $t$ is
+$z^t_j=y_{k_t(j)}+b_t(j)$. At $y=x^0$, denote the correction $z^t_j-x^t_j$ by
+$C_{k_t(j)}(t)$. Each $C_i$ starts at zero and is nondecreasing,
+with $\sum_i C_i(m)=nL$.
+
+Ask that $z^t_j\le z^{t-1}_i+A_t(i,j)$ for all finite candidates,
+and impose equality for the selected actual minimizing parent in
+each column. These are difference inequalities in the $n$ initial
+labels. Their weights consist of at most $2m+1$ signed literal
+entries. At $y=x^0$, each inequality with initial-label tail $u$
+and head $v$ has violation at most $C_v(t_v)-C_u(t_u)$, at
+the respective times of its two candidates. The same bound holds
+for the reversed half of a selected equality because that
+predecessor minimizes on the actual trajectory. Every vertex in a
+simple directed constraint cycle occurs once as a head and once
+as a tail. Its net correction is bounded by $C_i(m)$, even when
+the two times differ. Hence the magnitude of a negative simple
+cycle is at most $nL$.
+
+A negative simple cycle has length at most $n$. Its scaled weight
+is a nonzero algebraic integer whose other conjugates have absolute
+value at most $n(2m+1)B$. Its absolute value in the chosen embedding
+is therefore at least $[n(2m+1)B]^{-(s-1)}$ by the integer norm.
+The upper bound $qnL$ contradicts (175.1). Shortest-path potentials
+give a feasible row in $F^n$. To obtain a nearby row, subtract the
+differences of $x^0$ from the inequality weights and add a zero source.
+The same head and tail calculation applies along each simple path.
+The starting vertex contributes at most zero and the ending vertex
+at most its $C_i(m)$. Each shortest-path correction lies in $[-nL,0]$.
+
+On a feasible second trajectory $z$, put $h^t_j=x^t_j-z^t_j$.
+The selected actual minimizing parent copies its previous
+deviation into $h^t_j$. The assigned parent gives
+$h^t_j=h^{t-1}_{\pi_{A_t}(j)}-d_t(j)$. Thus in the transported
+labels every deviation retains one of its initial values and
+never increases. Rank the distinct initial values in increasing
+order from zero. The sum of the initial ranks is at most
+$n(n-1)/2$, even with repeats. Every positive $d_t(j)$ reduces
+the sum by at least one. This proves the bound. $\square$
+
+## 176. Primitive graph blocking and the tight-word test
+
+**Corollary 176.1 (Physical primitive pairs).** In the offline game
+of Meyerovitch–Young, let the payoffs belong to $F$ and let Bob's
+graph be primitive. Choose an integer $k\ge1$ with positive
+$k$-th adjacency power for Bob. Form the finite alphabet of matrix
+products of legal Alice $k$-edge walks, keeping each block's
+source, target and constituent labels. Theorem 175.1 applies to
+the blocked trajectories from the prescribed physical zero row
+for every Alice start. For $F=\mathbb Q(\sqrt2)$ the admissible
+loss scale is inverse linear in the number of blocks.
+
+**Proof.** In one step put $+\infty$ on missing Bob transitions
+and take the least payoff among parallel legal Bob edges with the
+same endpoints. Minimizing the total cost over full Bob responses
+gives exactly the min-plus recurrence. Each $k$-step matrix is
+finite because each pair of Bob vertices has a legal $k$-edge walk.
+A blocked update therefore has a finite perfect assignment. The
+final free Bob endpoint is still the minimum of the final row.
+For a remainder of fewer than $k$ edges, use the original
+recurrence on that row. The statement counts losses of block
+assignments, with individual assignments available whenever the
+literal letters already have finite matchings. $\square$
+
+**Proposition 176.2 (Finite-word criterion).** In Theorem 175.1
+write $A_w$ for the min-plus product and $c_w$ for the sum of the
+chosen assignment costs of its letters. The word admits a
+zero-loss trajectory from some row if and only if the minimum
+assignment cost of $A_w$ equals $c_w$.
+
+**Proof.** The composed assigned paths provide an assignment of
+cost at most $c_w$ in the product. Every product assignment
+bounds the sum of output scores minus input scores from above.
+Thus zero loss implies equality. Conversely, at equality the
+composed assignment realizes the product minimum and its chosen
+paths realize the corresponding entries of $A_w$. The
+difference inequalities making that product assignment minimize
+each output column have no negative cycle, since such a cycle
+would improve the assignment by a cyclic exchange. Choose its
+shortest-path potentials as the initial row. The total loss
+along this row is zero, and every intermediate column loss
+is nonnegative. Each is therefore zero. This criterion allows
+arbitrary initial rows. At the fixed zero row the actual
+recurrence checks whether the word is tight there. $\square$
+
+## 177. A strict-loss witness with incompatible optimal assignments
+
+**Proposition 177.1 (Physical sharp count).** A complete three-state
+Bob game with three Alice loop letters has uniquely optimal
+assignments that do not commute. The physical zero start realizes
+three strict column losses, and one assigned shadow retains every
+selected minimizing parent.
+
+**Proof.** Let $\epsilon=(\sqrt2-1)/10$ and set
+$h=(0,-\epsilon,-2\epsilon)$. In source-to-target notation use
+the permutations $(1,0,2)$, $(1,2,0)$, $(2,1,0)$ in image-list
+order. Their successive compositions are $f_t$, starting at the
+identity and ending at the identity at time three. At step $t$ put
+$A_t(u,v)=h_v-h_u+w_t(u,v)$. Set $w_t=0$ on the preferred
+assignment and on the single extra edge $(f_{t-1}(i),f_t(j))$.
+Set $w_t=1$ everywhere else. Choose $(i,j)=(1,2),(0,2),(0,1)$
+in that order. The permutation is uniquely optimal, since in
+transported labels each extra zero edge lacks a return zero edge.
+The matrices give literal complete Bob moves.
+
+In transported labels the physical zero input is $(0,\epsilon,2\epsilon)$
+after subtracting $h$. The three extra edges successively replace the
+upper value by $\epsilon$, then zero, then replace the middle value by
+zero. Each is one strict loss of $\epsilon$. The constant zero row in
+these coordinates is an exact shadow, where the three extra edges tie.
+In original labels the final row is $h$ and the free-endpoint score
+is $-2\epsilon$. The mixed matrix difference on rows and columns
+$0,1$ equals $2,2,-1$ respectively in the three matrices. Thus no
+single letter-independent matrix plus per-letter row and column
+potentials represents all three. $\square$
+
+**Proposition 177.2 (Product tightness can miss selected parents).**
+For two Bob states take the three complete letters
+$$
+A_k=egin{pmatrix}0&1\\-k\epsilon&0end{pmatrix},qquad k=1,2,3 .
+$$
+Every product has assignment cost zero, since $(-3\epsilon,0)$
+is simultaneously tight. Yet the word $A_1A_2A_3$ from zero
+has successive first scores $-\epsilon,-2\epsilon,-3\epsilon$
+and unchanged second score. The three actual strict parents would
+require the same shadow difference to equal three distinct numbers.
+This separates the wordwise product criterion from preservation of
+selected parents. Both Alice and Bob can be primitive.
+
+## 178. Provenance and scope of the coupled estimate
+
+The offline recurrence and Question 6.1 are from Meyerovitch and
+Young, arXiv:2603.21449v1. Section 161 treats product assignments
+for the nine-letter graph. Sections 170–174 prove the sharper
+defect count for its common-diagonal model. Theorem 175.1 uses
+time-dependent transported labels to retain actual minimizing
+parents for varying permutations. The assignment ceiling and
+closed guard reduction for complete three-state Bob are in
+Theorem 2.2 of the original volume. Its Theorem 22.1 gives the
+exact-output obstruction for a representation with decidable
+zero comparison. Universal field membership in Question 6.1 and
+Lean formalization of the present estimate remain outstanding.
+[Original question](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) ·
+[Exact-output obstruction](https://github.com/the-omega-institute/trureturing-source-theories/pull/68)
+
+## 追加锚（本行以下为增补区）
