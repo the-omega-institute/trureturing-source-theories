@@ -346,3 +346,83 @@ $$
 All diagonal discrepancies are thus $O(t^2)$ and $\|G\|_1=o(\sqrt\Delta)$. The first conclusion of Theorem 826.1 shows that $A-YP_QY$ differs from $-H$ by $o(\sqrt\Delta)$. This gives the claimed score limit. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 827. A joint bound for the projected columns and the coherent term
+
+Use the supported partial-trace model of §823 and the column discrepancies of §826. Write $p_0=1-p$, $q_0=1-q$, and let $Q_j$ denote the physical retained reference projections also on the joint space. Assume a fixed positive lower bound for $p$ and let $q,\,\Delta\to0$ with positive $\Delta$. Use the bright representative $g_j=\log(p_0/q_j)$ in each reference column group. The other frequency in it is $g_j-a$, where $a=\log(p_0/p)$ stays bounded.
+
+**Lemma 827.1 (Moving a right projection through a compact modular cutoff).** Let $A,B$ be positive finite matrices, $X=\sqrt A$, $Y=\sqrt B$, and let $E$ be an orthogonal projection. For a real representative $g$, let $\mathcal M_\chi$ be the entrywise multiplier $\chi(\log(\lambda_m/\mu_n)-g)$ on positive joint eigenpairs of $A,B$, zero otherwise. Let $\chi$ be of class $C_c^3(\mathbb R)$ and put $\psi(x)=e^{x/2}\chi(x)$, using $\psi(x)=\int\widehat\psi(t)e^{itx}dt$. Then for any matrix $Z$,
+$$
+\|X\mathcal M_\chi(Z)E-X\mathcal M_\chi(ZE)\|_1
+\le e^{g/2}\|Z\|_2\|[Y,E]\|_2
+\int_{\mathbb R}\!\sqrt{1+4t^2}\,|\widehat\psi(t)|dt .
+$$
+
+*Proof.* On the positive joint eigenpairs, transfer the square-root weight by $X\mathcal M_\chi(Z)=e^{g/2}\mathcal M_\psi(ZY)$. With support powers the difference in the displayed estimate is the Fourier integral of $e^{g/2-itg}A^{it}Z[YB^{-it},E]$ against $\widehat\psi(t)dt$. At zero the function of $Y$ giving $YB^{-it}$ has value zero, and on the positive line it is $s^{1-2it}$. Its derivative has modulus $\sqrt{1+4t^2}$, so it is Lipschitz on the full nonnegative half-line with that constant. In the eigenbasis of $Y$ this bounds the Hilbert–Schmidt commutator of $YB^{-it}$ with $E$ by $\sqrt{1+4t^2}\|[Y,E]\|_2$. Hölder gives the stated estimate and three integrations by parts give the integrability of its Fourier weight. $\square$
+
+**Theorem 827.2 (Reference collapse with source eigenvalue at least one tenth).** Put $v=\sqrt{p/p_0}$, $k=k(2\log(1/v))$ as in §807, and
+$$
+J(v)=\left(\frac{v}{1-v}\right)^2\frac{1-k}{1+k},
+\qquad J(1)=\frac1{12}.
+$$
+Then the actual ordinary Petz error satisfies
+$$
+\frac{e^2}{4\Delta}\le
+p_0+\frac13+J(v)+\frac{\sqrt{2p_0}}6+o(1).
+$$
+In particular if $p\ge1/10$ eventually, its asymptotic score is at most $419/70<6$. The conclusion is dimension independent and allows arbitrary joint coherence and singular joint states.
+
+*Proof.* Use the four physical cell discrepancies
+$$
+D_{ij}=XP_iQ_j-\sqrt{p_i/q_j}P_iQ_jY
+$$
+in the two column groups, so $D_j=D_{0j}+D_{1j}$. Denote by $K$ the scalar logistic matrix with diagonal entries one and off-diagonal entries $k$. Order the cells inside each group by decreasing frequency. Let $\mathcal L_{\parallel}$ be the sum of the two group logistic forms on the projected coefficients $D_{ij}Q_j$. Set $\mathcal L_\perp=\|D_1Q_0\|_2^2$. Right multiplication by $Q_j$ and by $I-Q_j$ is an orthogonal decomposition in Hilbert–Schmidt norm. The two cross coefficients $D_{i1}Q_0$ have orthogonal left supports $P_i$, so their logistic form is exactly $\|D_1Q_0\|_2^2$. By the separated logistic estimate of §824 and §826,
+$$
+\mathcal L_{\parallel}+\mathcal L_\perp\le\mathcal L+o(\Delta).
+$$
+The quadratic term in the ordinary recovery is $O(\Delta)$, and §826 gives $\|XD_0Q_1\|_1=o(\sqrt\Delta)$. We may bound the half trace error by the supremum over Hermitian contractions $W$ of the absolute trace pairing with $X(D_0Q_0+D_1Q_1+D_1Q_0)$, up to $o(\sqrt\Delta)$.
+
+Choose for both groups smooth cutoffs $\chi(x)=1$ on $[-T,T]$, supported on $[-2T,2T]$, with $0\le\chi\le1$. Use $x=\beta-g_j$ in group $j$ and call its multiplier $\mathcal M_j$. The trace localization proof of §826 applies after this bounded change of representatives. It gives
+$$
+\lim_{T\to\infty}\limsup
+ \frac{\sum_j\|X(D_j-\mathcal M_j(D_j))Q_j\|_1}{\sqrt\Delta}=0.
+$$
+The same proof gives a bound of $\mathcal R+o(\Delta)$ for the two full Hardy energies summed on the disjoint compact selected sets at fixed $T$. The supports of the cutoffs lie in those selected sets for large $b$, regardless of the bounded internal gap $a$. Use the sequence limit at fixed $T$ and fixed lower Hardy truncation first. Removing the truncation on the compact sets and then sending $T\to\infty$ gives the stated Hardy and trace estimates.
+
+On a compact selected pair write $r=e^{-(\beta-g_j)/2}$, and use $s$ as the rescaled resolvent integration variable. Since the group's poles are $r,rv$, its Hardy energy in the notation of Lemma 820.1 is
+$$
+\mathcal E=\int w_r(s)|F(s)|^2d\nu(s),\qquad
+F(s)=D_{0j}+\frac{1+s}{v+s}D_{1j},\quad
+w_r(s)=\frac{1+s}{1+rs},\quad d\nu(s)=\frac{2s}{(1+s)^3}ds .
+$$
+Suppress the joint entry indices in this formula. Put $\Theta=\int(1+s)/(v+s)\,d\nu(s)$ and $\ell=(1/2,1-\Theta/2)$ in the decreasing-frequency order. Then
+$$
+D_j=\ell(D_{0j},D_{1j})+\tfrac12\int F\,d\nu.
+$$
+The logistic cost of this linear functional is $\ell K^{-1}\ell^*=\tfrac14+J(v)$ for $v<1$. Indeed partial fractions give
+$$
+\Theta=\frac{2(1-v+v\log v)}{(1-v)^2},\qquad
+1-\Theta/2-k/2=-\frac{v}{1-v}(1-k).
+$$
+At $v=1$ the logistic matrix is rank one and $\ell=(1/2,1/2)$ has cost $1/4$ on its range. The displayed formula still bounds that cost with the continuous upper value $J(1)=1/12$. In all cases the Hardy cost is $\tfrac14\int w_r^{-1}d\nu=(1+2r)/12$.
+
+Apply the decomposition to pair $X\mathcal M_j(D_j)$ with $WQ_j$. The Hardy functional here uses the original unprojected arrays on the compact selected sets. For the logistic functional let $Z_j=\ell(D_{0j},D_{1j})$ as a full matrix of joint entries. The bounded cost $\tfrac14+J(v)$ and the full group logistic estimate imply $\|Z_j\|_2=O(\sqrt\Delta)$. Also $\|[Y,Q_j]\|_2=O(\sqrt{q\Delta})$ by the physical coherent block bound in §826. Lemma 827.1, twice with $E=Q_j$ and input $Z_j$ or $Z_jQ_j$, shows that replacing $Z_j$ by $Z_jQ_j$ in this logistic functional changes the tested value by $O_T(\Delta)$ uniformly in $W$. This uses $e^{g_j/2}=O(q^{-1/2})$. Thus the logistic costs come from the projected arrays, with total budget at most $\mathcal L_\parallel$. The Hardy costs have budget at most $\mathcal R+o(\Delta)$. This accounts for the energies separately before taking the trace supremum.
+
+The complementary weight of the two tested column functionals is bounded by
+$$
+\sum_{j,m,n}|\chi(\beta_{mn}-g_j)(WQ_j)_{mn}|^2
+\left[\left(\tfrac13+J(v)\right)\lambda_m+\frac{e^{g_j/2}}6\sqrt{\lambda_m\mu_n}\right].
+$$
+Writing $t_j=\|XWQ_j\|_2^2$ gives $t_0+t_1\le1$. The column estimate $\sum_{m,n}\mu_n|(WQ_j)_{mn}|^2\le q_j$ and scalar Cauchy–Schwarz bound the mixed term for group $j$ by $\sqrt{p_0t_j}/6$. Thus the total weight is at most $1/3+J(v)+\sqrt{2p_0}/6$.
+
+For the coherent functional $XD_1Q_0$ let $E_1$ project onto the range of the retained lift $P^{1/2}Q_1$. Its logistic Hilbert–Schmidt budget is precisely $\mathcal L_\perp$. Its complementary weight is $\|E_1 XWQ_0\|_2^2$, which is bounded by
+$$
+\operatorname{Tr}(AE_1)=\operatorname{Tr}_{\rm ret}(PE_1)
+=\frac{\operatorname{Tr}_{\rm ret}(Q_1P^2)}{\operatorname{Tr}_{\rm ret}(Q_1P)}
+\le p_0 .
+$$
+The equality uses the rank-one retained projection $Q_1$ and $P>0$. Cauchy–Schwarz in the direct sum of the projected logistic, coherent logistic, and compact Hardy forms now gives the asserted bound. Their total energy is at most $\Delta+o(\Delta)$. The cutoff errors vanish in the order of limits above.
+
+For the numerical constant, the second moment of the logistic weight gives $1-k\le a^2/24$. For $v<1$, $-\log v\le (1-v)/\sqrt v$ by $\sinh y\ge y$, so $J(v)\le v/(6(1+k))$. The bound also holds at $v=1$ by continuity. For $p\ge1/6$, $a\le\log 5<2$, hence $k\ge5/6$ and the asserted coefficient for $e^2/(4\Delta)$ is at most $5/6+1/3+13/60+1/11<419/280$. For $1/8\le p\le1/6$, one has $v\le9/20$, $k\ge3/4$ by $a\le\log9<9/4$, and $\sqrt{2p_0}/6\le9/40$. This gives $7/8+1/3+9/40+3/70<419/280$. For $1/10\le p\le1/8$ use $v\le2/5$, the same bound on $k$, and the same square-root bound. The coefficient is then at most $9/10+1/3+9/40+4/105=419/280$. Multiplying by four finishes the proof. $\square$
+
+## 追加锚（本行以下为增补区）
