@@ -1,0 +1,4 @@
+## 828. Ordered spectra and the shared Hardy budget in §§826–827
+
+The spectral conventions for Theorems 826.1 and 827.2 are $0<p\le p_0=1-p$ and $0<q\le q_0=1-q$. In particular the assumed positive lower bound is on the smaller source eigenvalue, so $P\ge pI$. For an unordered positive qubit spectrum, order it first and use its associated projections. The scalar application in §826 starts each column at its smaller frequency $\log(p/q_j)$, so its pole ratio is $\sqrt{p_0/p}\ge1$ as required by Lemma 824.1. The application in §827 starts at its larger frequency and uses the separate calculation with $v=\sqrt{p/p_0}$ there.
+
