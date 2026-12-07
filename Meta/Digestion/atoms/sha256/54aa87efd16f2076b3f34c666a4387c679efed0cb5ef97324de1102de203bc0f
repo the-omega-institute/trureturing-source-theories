@@ -1,0 +1,22 @@
+**Corollary 898.1 (Coefficient six under a measured relative bridge bound).** In Corollary 897.1 let $M_0$ be the retained pinching of the reference main block of $B/(1-q)$ and let $\mathcal V$ be the actual main-to-tail bridge of $B/(1-q)$. Replace the second rate condition by
+$$
+\eta\sqrt{\omega}\longrightarrow0,\qquad
+\eta=t+\|M_0^{-1/2}\mathcal V N^{-1/2}\|_2 .
+$$
+Then both the coefficient-six conclusion and the uniform common finite-copy recovery estimate hold. This condition applies to some physical families for which $t\sqrt{\omega/(1-\kappa)}$ diverges.
+
+*Proof.* The main reference $M$ is relatively comparable to $M_0$ by the main chart, with fixed constants. Hence
+$$
+\mathcal V^*(M+\xi I)^{-1}\mathcal V
+\le C\mathcal V^*M_0^{-1}\mathcal V\le C\eta^2 N
+$$
+for every $\xi\ge0$. The second inequality uses the operator norm bounded by the Hilbert–Schmidt norm in the definition of $\eta$. The same estimate holds in the graph coordinates by unitary conjugation on the main space. Thus the Schur comparison and its integrated remainder form cost $C\eta^2(\mathcal H+\mu)$ by the same calculation as in §897. The reference still has $N\ge(1-\kappa)D$. Proposition 895.1 and the restriction to $\xi\le1$ supply the same reverse budget $R_b=c_b t^2\|G\|_2^2/\omega$ after that global comparison. The log comparison, actual low-marginal bound, square completion, graph restoration and their vanishing coefficients in §897 use only the first rate condition and the actual bridges. They therefore give the same $\Delta\ge(1-o(1))(\mathcal H+\mathscr E)$.
+
+Take the baseline $M_0\oplus N$ for the normalized root. Its relative Hilbert–Schmidt perturbation is $O(\eta)$, because its two off-diagonal blocks have relative norm bounded by $\eta$ and the main relative perturbation is $O(t)$. In the physical retained order the forward bridge lies in the low main rows of $\mathcal V$ and the reverse bridge in the high main rows. Projecting $M_0^{-1/2}\mathcal V N^{-1/2}$ onto the low main rows gives
+$$
+t\|F N^{-1/2}\|_2\le C\eta
+$$
+since the low block of $M_0$ is comparable to $h^2 I$ and the bridge there is $thF$. Thus the absolute bound for the weighted forward linear root is $C\eta$, by its column denominator at least $\sqrt\beta$ for each actual tail eigenvalue $\beta$. The absolute bounds for the main and reverse linear roots are $O(t)$ as in §897. The energy-compatible bound for their sum remains $O(\sqrt{\omega\mathscr E})$, including the $O(\sqrt{\omega R_b})$ reverse contribution. The weighted Sylvester remainder and quadratic return are consequently bounded by $C\eta\sqrt{\omega\mathscr E}=o(\sqrt{\mathscr E})$. The linear reverse return gains $h+\sqrt r$ as before. The main and shallow contributions use the same Hermitian contraction and actual trace kernel of §896. This proves the same coefficient-six estimate. The main source and reference baseline factors meet the uniform bounds in §897. Its purification row rotation still has operator norm $O(t)$ and cancels the same reverse block, with error $O(t\sqrt{\omega\mathscr E})=o(\sqrt{\mathscr E})$. The common product return therefore has the same uniform finite-copy bound.
+
+For a strict physical example, take a three-dimensional tail environment, put $A_0=B_0=r I_3/3$, and let $K=\kappa\operatorname{diag}(1,-1,0)$ in its environment basis. The retained coherence trace vanishes. Choose a one-label reference main block $(1-r)\operatorname{diag}(1,h^2)$ and choose both bridge factors to have their input supported on the third environment vector, with fixed nonzero Hilbert–Schmidt norms. On this tail flag the reference is diagonal with entries $r/3,h^2 r/3$. The two relative bridge blocks therefore have sizes comparable to $t$, with constants independent of $\kappa$. The other tail flags have no bridge. Taking $r=h^2=e^{-n^2}$, $\kappa=1-e^{-n}$ and $t=n^{-1}$ gives $\omega=1+n$, $\eta=O(n^{-1})$ and the two rate conditions of this corollary. The original sufficient quantity $t\sqrt{\omega/(1-\kappa)}$ diverges. The relative bridge norm tends to zero, so the complete reference is faithful for large $n$. Its actual retained marginal is $Q=\operatorname{diag}(1,h^2)/(1+h^2)$ since the bridges connect distinct environment labels. As physical source take the product of a fixed faithful retained density from the main chart and an environment density of mass $1-r$ on the main label and mass $r/3$ on each tail label. This gives the exact other retained marginal and has zero source cross block. $\square$
+
