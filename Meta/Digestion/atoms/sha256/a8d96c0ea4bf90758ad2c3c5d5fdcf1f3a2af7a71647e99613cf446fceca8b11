@@ -1,0 +1,10 @@
+**Proposition 805.3 (Sharp separation order with a physical retained qubit).** The factor of order $1/d$ in the discarded source mass, squared Hellinger bound and truncated phase bound cannot be replaced by $o(1/d)$ uniformly. Each has a faithful commuting example on one retained qubit and two flags.
+
+*Proof.* Let $d>0$, $p=(1+e^d)^{-1}$, $P=\operatorname{diag}(1-p,p)$ and $Q=I_2/2$. The retained frequencies are $f_0=\log(2(1-p))$ and $f_1=\log(2p)$, separated by $d$. Make the joint states diagonal in retained and flag labels. In retained row zero let the two states have the same uniform conditional flag law. In retained row one use source conditional law $(1/2,1/2)$ and reference conditional law $(e^{-\alpha d}/2,1-e^{-\alpha d}/2)$. Both states are faithful for every $d>0$ and $\alpha>0$. The retained marginals are exactly $P,Q$, and the true loss is
+$$
+\Delta=\frac p2\left(\alpha d-\log(2-e^{-\alpha d})\right).
+$$
+On the first flag in row one, of source mass $p/2$, the native log ratio is $f_1+\alpha d$, while its only nonzero retained component lies at $f_1$. Take $\alpha=1$. The nearest retained frequency on that event is $f_0$. The second flag of that row has native log ratio $f_1-\log(2-e^{-d})$ and is assigned to $f_1$. Row zero is assigned to $f_0$. In the common diagonal eigenbasis the discarded source mass and $H^2(W,V)$ both equal $p/2$. Their ratio to $\Delta/d$ tends to one. Take $\alpha=1/3$ for the phase bound. On the first flag the nearest retained frequency is $f_1$, and $L|\beta-f_1|=(16/d)(d/3)=16/3$. The truncated phase cost is at least $p/2$, so its ratio to $\Delta/d$ has lower limit at least three. $\square$
+
+[Yang v2, Eq. (II.5)](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1) · [Nussbaum and Szkoła, arXiv:quant-ph/0607216](https://arxiv.org/abs/quant-ph/0607216)
+

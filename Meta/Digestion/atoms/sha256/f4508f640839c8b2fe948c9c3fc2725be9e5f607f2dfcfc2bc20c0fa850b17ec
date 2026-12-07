@@ -1,0 +1,47 @@
+**Theorem 805.1 (Separation on the physical joint spectral pairs).** The actual Umegaki loss controls both
+$$
+\sum_{a,b}\lambda_a\sum_{l\notin J(a,b)}|z_l|^2\le K\Delta,
+$$
+and
+$$
+\sum_{a,b:\mu_b>0}\lambda_a |z|^2
+\min\{L^2|\beta_{ab}-f_{j(a,b)}|^2,1\}
+\le 32mK\Delta.
+$$
+When $d\ge128\pi$, the bound $\cosh x-1\le x^2$ on $[0,1]$ gives $K\le 16384\pi/d$. The first bound is independent of both Hilbert-space dimensions, the number of retained frequencies and the eigenvalue floor.
+
+*Proof.* For faithful data, Yang's Eq. (II.5), the left boundary of Continuation I (90.4), gives
+$$
+\Delta\ge \int_{L}^{4L} w_-(t)
+\| A^{1/2+it} B^{-it}-\sqrt A P^{it}Q^{-it}\|_2^2\,dt,
+\qquad w_-(t)=\frac{\pi}{\cosh(2\pi t)-1}.
+$$
+The adjoint of partial trace is a star homomorphism. For faithful data the entry in $(u_a,v_b)$ is $\sqrt{\lambda_a}g(t)$, where $g(t)=z e^{it\beta_{ab}}-\sum_l z_l e^{it f_l}$. For supported data, use the same boundary inequality on the two faithful mixtures with the normalized joint identity. Their joint and retained eigenbases can be kept fixed. The two relative entropies converge by joint convexity and lower semicontinuity. In each entry with $\lambda_a>0$, terms from the zero eigenspace of $P$ have identically zero coefficient. When $\mu_b=0$, support inclusion gives $z=0$, so the native term is identically zero during this approximation. When $\mu_b>0$, the finite phases converge. Take the limit on the fixed interval determined by the original frequencies before using frequency separation. On that interval the restricted integral inequality holds in the limit with $g(t)=-\sum_l z_l e^{it f_l}$ for $\mu_b=0$. Write $E=\int_L^{4L}|g(t)|^2\,dt$ and $R=\sum_{l\notin J(a,b)}|z_l|^2$ for each pair.
+
+For the frequency estimate, use the tent function $w(t)=\max(1-2|t-3L/2|/L,0)$ on $[L,2L]$. Its Fourier integral is
+$$
+\int w(t)e^{i\omega t}\,dt
+=\frac L2 e^{3i\omega L/2}
+\left(\frac{\sin(\omega L/4)}{\omega L/4}\right)^2.
+$$
+This follows by convolving two intervals of length $L/2$. Order the frequencies increasingly. The diagonal Gram entry is $L/2$. The sum of the absolute off-diagonal entries in each row is bounded by $32/(Ld^2)$, using $|f_l-f_r|\ge d|l-r|$ and $\sum_{n\ge1}1/n^2\le2$. The inequality $2|c_lc_r|\le |c_l|^2+|c_r|^2$ therefore gives
+$$
+\int_L^{2L}\left|\sum_l c_l e^{itf_l}\right|^2dt
+\ge\int_L^{2L}w(t)\left|\sum_l c_l e^{itf_l}\right|^2dt
+\ge\left(\frac L2-\frac{32}{Ld^2}\right)\sum_l|c_l|^2
+\ge\frac L4\sum_l|c_l|^2.
+$$
+
+For $\mu_b>0$, the difference $g(t+s)-e^{is\beta_{ab}}g(t)$ cancels the native term. If $l\ne j(a,b)$, then $|\beta_{ab}-f_l|\ge d/2$ by the closest-frequency rule. Hence $\int_L^{2L}|e^{is f_l}-e^{is\beta_{ab}}|^2ds\ge 2L-8/d\ge L$. Apply the previous estimate with $c_l=z_l(e^{isf_l}-e^{is\beta_{ab}})$ and integrate $s$ over the same interval. The result is at least $L^2 R/4$. On the other hand, the shifted differences have integrated square at most $4LE$, since both the untranslated and translated intervals lie in $[L,4L]$. Thus $R\le16E/L$. For $\mu_b=0$, apply the separated-frequency estimate directly to $g$ to obtain $R\le 4E/L$. Summing over the joint eigenpair with weights $\lambda_a$, and bounding $w_-$ from below at $4L$, proves the first bound.
+
+For $\mu_b>0$ and $j=j(a,b)$, the exact sum for $z$ gives
+$$
+z(e^{it\beta_{ab}}-e^{it f_j})
+=g(t)+\sum_{l\ne j} z_l(e^{it f_l}-e^{it f_j}).
+$$
+Its squared integral over $[L,2L]$ is at most $2E+8L(m-1)R$. For real $x$,
+$$
+\int_1^2|e^{ixt}-1|^2dt\ge \frac14\min\{x^2,1\}.
+$$
+For $|x|\le1$, use $|e^{iy}-1|\ge 2|y|/\pi$ on $|y|\le2$ and $\int_1^2 t^2dt=7/3$. For $1\le|x|\le2$, the cosine on $[1,4]$ is at most $\cos1$ and the left side is at least $2(1-\cos1)>1/4$. For $|x|\ge2$, the absolute sinc at $|x|/2$ is at most $\sin1<7/8$, using monotonicity on $[1,\pi]$ and the bound $1/\pi$ beyond it. Direct integration then gives the same lower bound $1/4$. After scaling to $[L,2L]$ and using $R\le16E/L$, the second assertion follows from $4(2+128(m-1))/16\le32m$. $\square$
+

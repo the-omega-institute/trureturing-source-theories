@@ -1,0 +1,27 @@
+**Theorem 807.1 (A necessary amplification condition for large scores).** For every supported finite datum in this setting,
+$$
+\frac e2\le\sqrt{\Delta/\gamma}+\sqrt m\bigl(\sqrt{K\Delta}+B_{\rm far}\bigr).
+$$
+For $R>0$, let $T(R)$ be the submass of $B_{\rm far}^2$ with $\mu_b e^{f_l}>R\lambda_a$. Then $B_{\rm far}^2\le RK\Delta+T(R)$. In particular, consider any sequence of positive-loss data with $m\le M$, $d\to\infty$ and $\liminf e^2/\Delta\ge c>4$. For every choice of $R=o(d)$,
+$$
+\liminf\frac{T(R)}{\Delta}\ge\frac{(\sqrt c/2-1)^2}{M}.
+$$
+For retained reference rank at most two one can take $M=4$, giving a necessary condition at score six.
+
+*Proof.* Write $X=\sqrt A$, $Y=\sqrt B$, and $S=P^{1/2}Q^{-1/2}Y$. Then $X^*X=A$, $S^*S$ is the actual ordinary return, and both amplitudes have Hilbert–Schmidt norm one. The Gram difference and Schatten Hölder yield $e\le2\|X-S\|_2$. Use the logistic comparison energy
+$$
+\mathcal L=\int_{\mathbb R}\frac{\pi}{\cosh(2\pi t)+1}
+\bigl\|X P^{it}Q^{-it}-P^{1/2+it}Q^{-1/2-it}Y\bigr\|_2^2\,dt
+\le\Delta .
+$$
+For faithful states the comparison in Continuation I (90.5) and the nonnegative remainder (93.5) apply in every dimension. The contour proof is a sum over Hilbert–Schmidt coordinates of the bounded analytic function $f(z)=X-A^{1/2-z}P^zQ^{-z}B^z$ and uses only $f(0)=0$ and the true boundary identity. For supported states use the faithful identity mixtures from §805. On the retained support of $Q$, the inverse of $Q$ stays bounded for each fixed datum. The zero-$P$ cells have vanishing amplitudes from both roots. The two comparison amplitudes of the approximants each have Hilbert–Schmidt norm one, so the integrable logistic weight allows passage to the limit. Use support powers in the resulting expression.
+
+The entry in the joint eigenpair $(u_a,v_b)$ has coefficients $D_l=(\sqrt{\lambda_a}-e^{f_l/2}\sqrt{\mu_b})z_l$ and phases $e^{it f_l}$. The terms involving the zero spectral projection of $P$ vanish since $X$ is supported on the lifted support of $P$. The Fourier correlation is $k(f_l-f_r)$. Its diagonal entries equal one, and the absolute value of an off-diagonal entry is at most $k(d)$ because $k$ is even and decreases on $[0,\infty)$. Expanding the quadratic form and applying $2|D_lD_r|\le |D_l|^2+|D_r|^2$ gives
+$$
+\sum_{a,b,l}|D_l|^2\le\Delta/\gamma .
+$$
+On each joint pair there is at most one selected mode, so the matrix whose entries are the selected coefficients has norm at most $\sqrt{\Delta/\gamma}$. For the remaining matrix, apply Cauchy–Schwarz in $l$ and the triangle inequality to the two root terms of $D_l$. The source amplitude contributes at most $\sqrt{mK\Delta}$ by Theorem 805.1. The reference amplitude contributes at most $\sqrt m B_{\rm far}$. Their sum with the selected matrix is $X-S$, proving the first bound.
+
+On the terms omitted from $T(R)$, the reference weight is at most $R\lambda_a$. Their total mass is at most $RK\Delta$ by the same theorem. Since $\gamma\to1$ and $K=O(1/d)$ for bounded $m$, the first estimate forces
+$\liminf B_{\rm far}/\sqrt\Delta\ge(\sqrt c/2-1)/\sqrt M$. The truncation bound and $RK\to0$ give the claimed tail estimate. $\square$
+

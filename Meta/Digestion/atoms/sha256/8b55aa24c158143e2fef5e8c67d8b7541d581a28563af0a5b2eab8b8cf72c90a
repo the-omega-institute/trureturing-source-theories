@@ -1,0 +1,8 @@
+## 807. Reference amplification required for large ordinary Petz scores
+
+Use the physical setting of §805 and the ordinary Petz return for the retained partial trace. Its full trace error is $e=\|A-\sqrt B Q^{-1/2}P Q^{-1/2}\sqrt B\|_1$. Extend the definitions of $z_l$ to all joint eigenpairs, and set $J(a,b)=\varnothing$ when either joint eigenvalue is zero. Put $k(d)=(d/2)/\sinh(d/2)$ and assume $\gamma=1-(m-1)k(d)>0$. Define a reference-weighted mass on discarded components by
+$$
+B_{\rm far}^2
+=\sum_{a,b}\sum_{l\notin J(a,b)}\mu_b e^{f_l}|z_l|^2 .
+$$
+
