@@ -3563,3 +3563,348 @@ enlarge the payoff field. This appendix gives no improved pressure
 modulus. The arbitrary-graph field-membership question remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 161. Full-alphabet assignment identity and the arithmetic gap
+
+Retain the literal nine-letter game, all three Bob predecessors, the closed
+guards and the offline recurrence of §§152–160, at Theory pin
+`3b87b440ca7d4f71bff13f9909fd0ad2570d1bee`,
+*MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II*.
+Put (F=mathbb Q(sqrt2)), (	heta=sqrt2-1), and
+(mathcal D={	heta,	heta-1,-	heta,1-	heta}).  For
+(a=( -delta)_+) and (b=min(1,1-delta)), the four (X)-matrices are
+
+$$
+M_X(delta)=
+\begin{pmatrix}0&b&1\\-a&0&1\\0&1&0\end{pmatrix}
+ +\begin{pmatrix}-delta/3&2delta/3&-delta/3\
+-delta/3&2delta/3&-delta/3\\-delta/3&2delta/3&-delta/3
+\end{pmatrix},
+$$
+
+where the second matrix is the displayed column shift; (M_Y(delta)) is
+obtained by exchanging Bob states (1,2), and
+(M_I=left(\begin{smallmatrix}0&1&1\\0&0&1\\0&1&0\end{smallmatrix}\right)).
+Products are min-plus products.  For a word (w), write
+(T_w(A)=A M_w), (mu(A)=(A_0+A_1+A_2)/3),
+
+$$
+L_w(A)=mu(A)-mu(T_w(A)),qquad
+\ell(w)=\min_{\substack{\mu(A)=0\\\max A-\min A\le4}}L_w(A).
+$$
+
+The physical score remains (W(w)=min_jT_w(0)_j): the initial row is the
+actual zero row and the terminal minimum is free.  Translation of a row does
+not change (L_w).
+
+**Theorem 161.1 (six-assignment identity).**  For every nonempty word over
+the full nine-letter alphabet, let
+
+$$
+p(w)=\min_{\pi\in S_3}\sum_{j=0}^2M_w(\pi(j),j).
+$$
+
+Then
+
+$$
+\boxed{\ \ell(w)=-p(w)/3\ },
+\tag{161.1}
+$$
+
+and the minimum is attained by a centered row in (F^3) of spread at most
+one.  This is a finite-word identity, not an infinite-horizon algorithm.
+
+**Proof.** For every row (A) and permutation (pi), summing one candidate
+in each column gives
+
+$$
+\sum_jT_w(A)_j\le\sum_iA_i+\sum_jM_w(\pi(j),j),
+$$
+
+so (L_w(A)ge-p(w)/3).  Fix a minimizing (pi).  The inequalities
+
+$$
+A_{\pi(j)}-A_i\le M_w(i,j)-M_w(\pi(j),j)qquad(i,j=0,1,2)
+\tag{161.2}
+$$
+
+are feasible: a negative directed cycle would replace the assigned rows on
+its columns and produce a cheaper permutation.  Deleting cycles reduces every
+cycle to a simple one, so shortest-path distances from a zero source satisfy
+(161.2).  They lie in (F), every assigned candidate wins (ties allowed), and
+the preceding inequality is an equality.  For each column the difference of
+any two entries of (M_w) is at most one: this holds for one letter because
+the column shift cancels, and induction through min-plus multiplication keeps
+it true.  Hence a row satisfying (161.2) whose coordinate exceeds the minimum
+by more than one could win no assigned column.  The attaining row therefore
+has spread at most one; centering it proves (161.1) in the permitted set.
+\(□\)
+
+The exact field arithmetic also gives a uniform positive-word gap.  Directly
+expanding the nine literal letters shows that every (3M_w(i,j)) has integer
+coefficients bounded by (7n,2n) for (|w|=n).  Thus, whenever
+(ell(w)>0),
+
+$$
+9\ell(w)=r+s\sqrt2\ne0,qquad |r|\le21n,quad |s|\le6n.
+$$
+
+Its conjugate has modulus (<(21+6sqrt2)n<30n).  The nonzero integer norm
+therefore gives the replay-certified constant
+
+$$
+\boxed{\ \ell(w)>\frac1{270n}\quad(\ell(w)>0).\ }
+\tag{161.3}
+$$
+
+Consequently the unchanged tight-word count (K\Lambda^n) from §156 gives,
+for the pressure of §§154 and 157 and every (n\ge1,
+
+$$
+0\le P(\beta)-\log\Lambda
+\le\frac1n\log\!\left[K+\left(\frac9\Lambda\right)^n
+e^{-\beta/(270n)}\right],qquad \Lambda=1+\frac8{\sqrt3}.
+\tag{161.4}
+$$
+
+This uses the original zero start and free terminal minimum.  It is only a
+finite-word arithmetic refinement; no pressure exponent is asserted.
+
+## 162. Closed interval selection and the exact low-loss threshold
+
+For (w=X_{\delta_1}\cdots X_{\delta_N}), put
+(s_0=0), (s_t=sum_{jle t}\delta_j), and use the closed guard intervals
+
+$$
+I_0=[0,1],qquad
+I_t=[\max(-s_{t-1},-s_t),\ \min(1-s_{t-1},1-s_t)]quad(1\le t\le N).
+\tag{162.1}
+$$
+
+Define
+
+$$
+V(w)=\min_{z_0\in I_0,\ z_t\in I_t}
+\sum_{t=1}^N|z_t-z_{t-1}|.
+\tag{162.2}
+$$
+
+The intervals are nonempty because every (|\delta_t|<1).  Starting with
+(J_0=I_0,v_0=0), write (I_t=[l,u]), (J_{t-1}=[L,U]), and update
+
+$$
+\begin{array}{c|c|c}
+\text{condition}&J_t&v_t\\ \hline
+l>U&\{l\}&v_{t-1}+l-U\\
+u<L&\{u\}&v_{t-1}+L-u\\
+\text{otherwise}&I_t\cap J_{t-1}&v_{t-1}.
+\end{array}
+\tag{162.3}
+$$
+
+Then (V(w)=v_N), and a minimizing (z_0) is recovered by choosing an
+endpoint in (J_N) and projecting backwards through the stored intervals.
+All endpoints and values lie in (F).  This is the exact linear-time
+selection rule, with no open-endpoint convention.
+
+**Theorem 162.1 (low-loss identity).**  For every such (X)-word,
+
+$$
+\ell(w)\ge V(w)/3,qquad
+V(w)\le1\Longrightarrow\ell(w)=V(w)/3.
+\tag{162.4}
+$$
+
+More generally equality holds whenever a minimizing projected chain has total
+upward correction
+(U=\sum_t(z_t-z_{t-1})_+\le1).  Hence, for (0\le\eta\le1/3),
+
+$$
+\ell(w)\le\eta\quad\Longleftrightarrow\quad V(w)\le3\eta.
+\tag{162.5}
+$$
+
+**Proof.** Retain only the legal edges inside Bob states (0,1), together
+with the diagonal edge at state (2).  This restricted computation is a
+componentwise upper bound for the full min-plus product.  With
+(x=C_1-C_0), (a=(-\delta)_+), (b=min(1,1-\delta)),
+(p=(a-x)_+), and (q=(x-b)_+), its exact update is
+
+$$
+C'=\bigl(C_0-\delta/3-p,\ C_1+2\delta/3-q,\ C_2-\delta/3\bigr),quad
+x'=\operatorname{clip}_{[a,b]}(x)+\delta,quad
+\mu(C)-\mu(C')=(p+q)/3.
+\tag{162.6}
+$$
+
+Subtracting (s_t) turns this into projection onto (162.1), so every full
+trajectory loses at least (V/3).  Conversely choose a minimizing chain,
+start the actual row at ((0,z_0,0)), and write (y=C_2-C_0).  As long as
+(0\le y\le1), the minima over **all three** Bob predecessors are
+
+$$
+\min(0,x-a,y)=-p,quad
+\min(b,x,y+1)=x-q,quad
+\min(1,x+1,y)=y.
+\tag{162.7}
+$$
+
+Thus (162.6) is the full physical update, (y) increases by (p), and the
+closed guards give (x_t=s_t+z_t\in[0,1]).  If (U\le1), induction keeps
+(y_t=\sum_{j\le t}p_j\in[0,1]), so the actual loss is (V/3).  Centering
+((0,z_0,0)) gives a permitted row of spread at most one and does not change
+the loss.  The projection dynamic program above is the standard identity
+(C_t(z)=v_t+\operatorname{dist}(z,J_t)); the interval projection inequality
+proves it inductively and proves that the reconstructed chain attains (V).
+All inequalities are closed, including (U=1). $\square$
+
+The minimization in (ell) is auxiliary.  In the pressure,
+(W(w)=\min_jT_w(0)_j) still starts at the actual zero row and keeps the free
+terminal minimum; it is not replaced by the (z_0) selected above.
+
+## 163. Two tight blocks and the closed-guard concatenation formula
+
+For an (X)-word (u), call it tight if some (x_0) satisfies the closed
+guards (0\le x_0+s_t\le1) at every prefix (the second coordinate may be any
+point of ([0,1])).  Equivalently, with
+(R(u)=\max_t s_t-\min_t s_t), including (s_0),
+
+$$
+R(u)\le1,qquad
+J_u=[-\min_t s_t,\ 1-\max_t s_t]\ne\varnothing.
+\tag{163.1}
+$$
+
+**Theorem 163.1 (two-tight-block formula).**  If (u) and (v) are any two
+individually tight (X)-words and (R=R(uv)), then
+
+$$
+\boxed{\ \ell(uv)=\frac{(R-1)_+}{3}\ }.
+\tag{163.2}
+$$
+
+No endpoint bit, reset, or intermediate optimized row is inserted.
+
+**Proof.** The interval intersection for the first block is (J_u); for the
+second it is
+
+$$
+J_v=[-\min(s_{|u|}+\text{prefix}(v)),\ 1-\max(s_{|u|}+\text{prefix}(v))].
+$$
+
+Their distance is ((R-1)_+).  Choose the initial point of (J_u) nearest
+to (J_v).  It stays fixed through (u), and projection through (v) moves
+monotonically to the nearest point of (J_v), so (V(uv)=\operatorname{dist}
+(J_u,J_v)=(R-1)_+).  Since the two ranges have length at most one and share
+the join level, (V(uv)\le1); Theorem 162.1 gives (163.2).  Conversely any
+scalar path satisfying the closed guards must visit the two extremal prefix
+levels, so its variation is at least (R-1). $\square$
+
+## 164. Exact third-state onset in a ten-letter return word
+
+The physical return mechanism behind the witness is also exact.  For odd
+(n\ge3), write ((1+\sqrt2)^n=a+K\sqrt2),
+(\varepsilon=\theta^n=K\sqrt2-a>0).  Let (w_n) be the inherited
+(K)-letter forward rotation word (first (K-1) tight increments, then
+(X_\theta)), let (operatorname{inv}(w_n)) reverse the letters and negate
+their increments, and put (h_n=w_n\operatorname{inv}(w_n)).  For every
+(m\ge1) with (m\varepsilon\le1), the full physical product gives
+
+$$
+V(h_n^m)=2m\varepsilon,quad \ell(h_n^m)=2m\varepsilon/3,quad
+T_{h_n^m}(0)=(-m\varepsilon,-m\varepsilon,0),quad
+W(h_n^m)=-m\varepsilon.
+\tag{164.1}
+$$
+
+The nominal displacement is zero and the nominal prefix range is
+(1+\varepsilon), independently of (m).  The inverse of the (mK)-letter
+forward (Y)-rotation from phase ((0,m\varepsilon)) follows the same closed
+guards back to ((0,0)), preserving the mean.  Therefore this is a literal
+connector, not a scalar reset; appending it produces a closed phase with loss
+(2m\varepsilon/3) and the same accumulated zero-start score.
+
+Here is the finite witness where the third state first changes the scalar
+answer.  Set
+
+$$
+\varepsilon=5\sqrt2-7=5\theta-2,quad
+w=X_\theta X_\theta X_{\theta-1}X_\theta X_\theta,quad
+r=X_{-\theta}X_{-\theta}X_{1-\theta}X_{-\theta}X_{-\theta},quad h=wr.
+$$
+
+**Theorem 164.1 (third-state onset).** For every integer (m\ge1), the
+full min-plus product over all three Bob predecessors is
+
+$$
+M_{h^m}=\begin{pmatrix}
+-m\varepsilon&-m\varepsilon&1-(m-1)\varepsilon\\
+-m\varepsilon&-m\varepsilon&1-(m-1)\varepsilon\\
+-m\varepsilon&-m\varepsilon&\min(0,1-(m-1)\varepsilon)
+\end{pmatrix},
+\tag{164.2}
+$$
+
+and
+
+$$
+\ell(h^m)=\frac{2m\varepsilon+((m-1)\varepsilon-1)_+}{3},qquad
+V(h^m)=2m\varepsilon,qquad W(h^m)=-m\varepsilon.
+\tag{164.3}
+$$
+
+The original zero row attains the displayed mean loss, with projective phase
+((0,\min(m\varepsilon,1+\varepsilon))).  The positive third-state term in
+(164.3) begins exactly at (m=16).
+
+**Proof.** Literal five-letter multiplication gives
+
+$$
+3M_w=\begin{pmatrix}-1-\varepsilon&2-\varepsilon&2-\varepsilon\\
+-1-\varepsilon&2-\varepsilon&2-\varepsilon\\
+-1-\varepsilon&2-\varepsilon&-1-\varepsilon\end{pmatrix},quad
+3M_r=\begin{pmatrix}1-2\varepsilon&1-2\varepsilon&4+\varepsilon\\
+-2-2\varepsilon&-2-2\varepsilon&2-\theta\\
+1-2\varepsilon&1-2\varepsilon&1+\varepsilon\end{pmatrix}.
+$$
+
+Multiplying these matrices, the first two columns are (-\varepsilon) in
+every row.  In the third column the first two rows compare
+(3,4-\theta-\varepsilon,3), while the last compares
+(3,4-\theta-\varepsilon,0); since
+(4-\theta-\varepsilon=6(1-\theta)>3),
+
+$$
+M_h=\begin{pmatrix}-\varepsilon&-\varepsilon&1\\
+-\varepsilon&-\varepsilon&1\\
+-\varepsilon&-\varepsilon&0\end{pmatrix}.
+\tag{164.4}
+$$
+
+Multiplication of (164.2) by (164.4) proves (164.2) by induction.  Its least
+assignment cost is
+(-2m\varepsilon+\min(0,1-(m-1)\varepsilon)), so Theorem 161.1 gives the
+formula for (ell); taking column minima at the actual zero row gives the
+phase and (W).  The interval projection through the peak and return gives
+(V(h^m)=2m\varepsilon) for every (m), while the extra term is precisely a
+path using Bob state (2) in (164.4).  Finally
+
+$$
+14\varepsilon<1<15\varepsilon
+$$
+
+because (sqrt2<99/70) and (sqrt2>106/75), respectively.  Hence the
+positive part first appears at (m-1=15), i.e. (m=16). $\square$
+
+The exact arithmetic replay uses rational pairs (a+b\sqrt2), no
+floating point or solver, and retains all three Bob predecessors.  It checks
+7,380 full-alphabet assignment words (lengths (1)–(4)), 1,364 scalar
+(X)-words (lengths (1)–(5)), 3,364 two-tight-block pairs, independent
+all-path samples, Pell returns for (n=3,5,7,9), and (164.2) for (1\le m\le64),
+with the first extra loss at (m=16).  These are ordinary exact proofs and
+finite replay, not a solution of general Q6.1 and not a claim about the
+pressure exponent.  Meyerovitch–Young, *Rationality and computability of the
+covering radius for sofic shifts*, arXiv:2603.21449v1, §4(6) and Question 6.1,
+remains the source of the original offline problem.
+
+## 追加锚（本行以下为增补区）

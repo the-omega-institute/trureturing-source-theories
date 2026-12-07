@@ -1,0 +1,25 @@
+**Theorem 163.1 (two-tight-block formula).**  If (u) and (v) are any two
+individually tight (X)-words and (R=R(uv)), then
+
+$$
+\boxed{\ \ell(uv)=\frac{(R-1)_+}{3}\ }.
+\tag{163.2}
+$$
+
+No endpoint bit, reset, or intermediate optimized row is inserted.
+
+**Proof.** The interval intersection for the first block is (J_u); for the
+second it is
+
+$$
+J_v=[-\min(s_{|u|}+\text{prefix}(v)),\ 1-\max(s_{|u|}+\text{prefix}(v))].
+$$
+
+Their distance is ((R-1)_+).  Choose the initial point of (J_u) nearest
+to (J_v).  It stays fixed through (u), and projection through (v) moves
+monotonically to the nearest point of (J_v), so (V(uv)=\operatorname{dist}
+(J_u,J_v)=(R-1)_+).  Since the two ranges have length at most one and share
+the join level, (V(uv)\le1); Theorem 162.1 gives (163.2).  Conversely any
+scalar path satisfying the closed guards must visit the two extremal prefix
+levels, so its variation is at least (R-1). $\square$
+

@@ -1,0 +1,73 @@
+**Theorem 161.1 (six-assignment identity).**  For every nonempty word over
+the full nine-letter alphabet, let
+
+$$
+p(w)=\min_{\pi\in S_3}\sum_{j=0}^2M_w(\pi(j),j).
+$$
+
+Then
+
+$$
+\boxed{\ \ell(w)=-p(w)/3\ },
+\tag{161.1}
+$$
+
+and the minimum is attained by a centered row in (F^3) of spread at most
+one.  This is a finite-word identity, not an infinite-horizon algorithm.
+
+**Proof.** For every row (A) and permutation (pi), summing one candidate
+in each column gives
+
+$$
+\sum_jT_w(A)_j\le\sum_iA_i+\sum_jM_w(\pi(j),j),
+$$
+
+so (L_w(A)ge-p(w)/3).  Fix a minimizing (pi).  The inequalities
+
+$$
+A_{\pi(j)}-A_i\le M_w(i,j)-M_w(\pi(j),j)qquad(i,j=0,1,2)
+\tag{161.2}
+$$
+
+are feasible: a negative directed cycle would replace the assigned rows on
+its columns and produce a cheaper permutation.  Deleting cycles reduces every
+cycle to a simple one, so shortest-path distances from a zero source satisfy
+(161.2).  They lie in (F), every assigned candidate wins (ties allowed), and
+the preceding inequality is an equality.  For each column the difference of
+any two entries of (M_w) is at most one: this holds for one letter because
+the column shift cancels, and induction through min-plus multiplication keeps
+it true.  Hence a row satisfying (161.2) whose coordinate exceeds the minimum
+by more than one could win no assigned column.  The attaining row therefore
+has spread at most one; centering it proves (161.1) in the permitted set.
+\(□\)
+
+The exact field arithmetic also gives a uniform positive-word gap.  Directly
+expanding the nine literal letters shows that every (3M_w(i,j)) has integer
+coefficients bounded by (7n,2n) for (|w|=n).  Thus, whenever
+(ell(w)>0),
+
+$$
+9\ell(w)=r+s\sqrt2\ne0,qquad |r|\le21n,quad |s|\le6n.
+$$
+
+Its conjugate has modulus (<(21+6sqrt2)n<30n).  The nonzero integer norm
+therefore gives the replay-certified constant
+
+$$
+\boxed{\ \ell(w)>\frac1{270n}\quad(\ell(w)>0).\ }
+\tag{161.3}
+$$
+
+Consequently the unchanged tight-word count (K\Lambda^n) from §156 gives,
+for the pressure of §§154 and 157 and every (n\ge1,
+
+$$
+0\le P(\beta)-\log\Lambda
+\le\frac1n\log\!\left[K+\left(\frac9\Lambda\right)^n
+e^{-\beta/(270n)}\right],qquad \Lambda=1+\frac8{\sqrt3}.
+\tag{161.4}
+$$
+
+This uses the original zero start and free terminal minimum.  It is only a
+finite-word arithmetic refinement; no pressure exponent is asserted.
+
