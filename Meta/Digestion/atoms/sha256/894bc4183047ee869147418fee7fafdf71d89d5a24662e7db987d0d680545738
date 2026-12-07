@@ -1,0 +1,32 @@
+**Proposition 866.2 (Source coherence at nonvanishing leading energy).** In the growing-tail setting of Theorem 865.1, let $A_0$ denote its source. Fix the source diagonal environment blocks and add any cross environment block $X$ and its adjoint to give a positive source $A$. If $c\mathcal E_G+E_D$ is bounded below by a positive constant along the sequence, the physical score for $(A,B)$ satisfies $\limsup e^2/\Delta\le6$. The added $X$ can vary arbitrarily subject to positivity.
+
+*Proof.* The perturbation $Z=A-A_0$ has zero retained marginal. Put $E_A=D(A\Vert A_0)$ and denote the loss for $(A_0,B)$ by $\Delta_0$. The exact entropy identity is
+$$
+\Delta=\Delta_0+E_A-\operatorname{Tr}(Z\log B).
+$$
+Positivity of $A$ and Cauchy–Schwarz for its two diagonal blocks give $A\le2A_0$. Thus $A_s=A_0+sZ\le2A_0$ for $0\le s<1$. The logarithmic resolvent formula gives $g_{A_s}(Z,Z)\ge g_{A_0}(Z,Z)/2$. For each resolvent parameter the quadratic form in Hilbert–Schmidt coordinates is the tensor product of the resolvent with its transpose. These tensor products respect the order of the positive factors. Integrating the bound for $2A_0$ gives the factor $1/2$ by homogeneity. The linear term vanishes because $Z$ is off diagonal in the environment splitting. Taylor integration and continuity at $s=1$ give $E_A\ge g_{A_0}(Z,Z)/4$. With the main spectrum bounded below and tail eigenvalues at most $r$, each divided difference of $\log$ between these blocks is eventually at least a fixed multiple of $\log(1/r)$. It follows that
+$$
+\|Z\|_1\le C_4\sqrt{E_A/\log(1/r)} .
+$$
+Here the rank of either relative off-diagonal block is at most $2m$, so the trace norm bound follows from Hilbert–Schmidt control.
+
+For the reference cross logarithm use the Schur inverse of Theorem 864.1 on the fixed low main space. The low-main to high-tail block has a column estimate, apart from a constant times $t\|(J_r)_{\cdot j}\|$, given by
+$$
+h\sqrt{d_j}\int_0^\infty
+ \frac{d\xi}{(h^2+\xi)(d_j+\xi)}.
+$$
+For $a_j=d_j/h^2$ this factor is $\sqrt{a_j}\log(a_j)/(a_j-1)$ with continuous value one at equality. It is bounded uniformly on the positive line. The high-main to high-tail block has, apart from a constant times $t^2\|(J_r)_{\cdot j}\|$, factor at most
+$$
+\sqrt{d_j}\int_0^\infty\frac{d\xi}{(1+\xi)(d_j+\xi)} ,
+$$
+where we used $h^2/(h^2+\xi)\le1$. This is also uniformly bounded. The low tail is decoupled. Squaring and summing the columns therefore bounds the cross logarithm in Hilbert–Schmidt norm by $O(t)$. By Hilbert–Schmidt duality,
+$$
+|\operatorname{Tr}(Z\log B)|\le C_5 t\sqrt{E_A/\log(1/r)} .
+$$
+The hypothesis and the entropy expansion of Theorem 865.1 give $\Delta_0\ge C_6t^2$ eventually. The last pairing is then $o(1)(\Delta_0+E_A)$ by the arithmetic-geometric mean inequality, so $\Delta\ge(1-o(1))(\Delta_0+E_A)$. The Petz return depends only on $P,B$ and is the same for both sources. Consequently
+$$
+e\le e_0+C_4\sqrt{E_A/\log(1/r)}
+ \le (\sqrt6+o(1))\sqrt{\Delta_0+E_A}
+$$
+by Theorem 865.1 and Cauchy–Schwarz in the two energies. This completes the proof. $\square$
+
