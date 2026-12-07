@@ -1,0 +1,61 @@
+**Theorem 900.1 (The coefficient-six bound under tail mixing).** In Theorem 899.1 replace the reducing hypothesis on $N$ by the following condition. The projection $E$ reduces the physical retained projections and $D$, and $F=FE$, $G=GE$. Put
+$$
+N_{\mathrm p}=ENE+(I-E)N(I-E).
+$$
+Require $N\ge c N_{\mathrm p}$ for a fixed $c>0$. Use the comparison $(1-\kappa_E)D_E\le ENE\le2D_E$ and its $\omega_E$ as before, but measure the actual bridge by $\eta=t+\|M_0^{-1/2}\mathcal V N^{-1/2}\|_2$ on the reference support. Under the two rate conditions of Theorem 899.1 with this $\eta$, the actual ordinary Petz coefficient is asymptotically at most six. The common finite-copy recovery bound holds with a constant independent of the inactive spectrum. The conclusions include supported singular references.
+
+*Proof.* Start with faithful matrices. All Gibbs, tail and marginal estimates are applied to the actual reference with tail $N$, using $N\le2D$ from positivity. The measured bridge bound with $N$ gives the global Schur comparison as in §898. The reverse payment uses the actual compressed resolvent. To bound it, let $D' = D_E\oplus N_{I-E}$ on the split by $E$. The pinching upper order $N\le2N_{\mathrm p}$ and the assumed lower order imply $\|\log N-\log N_{\mathrm p}\|\le C$. The active order gives $\|\log N_{\mathrm p}-\log D'\|\le C\omega_E$. For a vector $v$ in the active low space, $(D')^{iu}v$ stays in that low space for every real $u$. Thus the Plancherel proof of Lemma 894.1 compares $\Pi_L N^{iu}v$ to a unitary orbit supported in the low space, and gives the same lower squared-integral order $1/\omega_E$ by Proposition 895.1. This argument uses the low-space invariance of the comparison orbit for that input. It applies even when the inactive block of $D'$ has physical retained coherence. After removing $\xi>1$ and comparing against the actual baseline factor as in §899, retain $R_b=c_b t^2\|G\|_2^2/\omega_E$.
+
+Let $R=(N+\xi I)^{-1}$, $R_{\mathrm p}=(N_{\mathrm p}+\xi I)^{-1}$, and $W=N-N_{\mathrm p}$. For a main-side bridge curve $f(\xi)=f(\xi)E$ define its linear term and raw quadratic using $R$ or $R_{\mathrm p}$, writing
+$$
+k_i(f)=\int_0^\infty f(\xi)R_i\,d\xi,\qquad
+T_i(f)=\int_0^\infty\operatorname{Tr}(f(\xi)R_i f(\xi)^*)\,d\xi,
+\qquad
+Z(f)=\int_0^\infty\|f(\xi)R_{\mathrm p}N_{\mathrm p}^{1/2}\|_2^2\,d\xi .
+$$
+Use $i=N,\mathrm p$ with $R_N=R$. The relative operator norm of $N_{\mathrm p}^{-1/2} W N_{\mathrm p}^{-1/2}$ is bounded by a constant depending only on the pinching comparison. The resolvent identity gives
+$$
+\|k_N(f)-k_{\mathrm p}(f)\|_2\le C\sqrt{Z(f)}.
+$$
+Indeed, pair the integral of $fR_{\mathrm p} W R$ with an arbitrary Hilbert–Schmidt test, insert the relative factor of $W$, and apply Cauchy–Schwarz in $\xi$. The first factor is $Z(f)^{1/2}$. The second is bounded by a constant times the Hilbert–Schmidt norm of the test, since $\int_0^\infty R N_{\mathrm p} R\,d\xi\le C\int_0^\infty R N R\,d\xi=CI$. The second resolvent identity
+$$
+R=R_{\mathrm p}-R_{\mathrm p}W R_{\mathrm p}+R_{\mathrm p}W R W R_{\mathrm p}
+$$
+shows that $T_N(f)-T_{\mathrm p}(f)$ is a positive quadratic form in $f$. The linear term vanishes because $R_{\mathrm p}$ preserves $E$ and $EWE=0$. Moreover $W R W\le C N_{\mathrm p}$ by $R\le C R_{\mathrm p}$ and the relative norm of $W$, so
+$$
+0\le T_N(f)-T_{\mathrm p}(f)\le C Z(f).
+$$
+In particular its mixed pairings satisfy Cauchy–Schwarz with the same quadratic form.
+
+In the actual main graph coordinates split the principal forward curve by the active spectral projections of $N_{\mathrm p}$ at the cutoff of §897, using $\omega_E$. Write it as $f_S+f_D$ and let $g$ be the principal reverse curve. The low and high zero-resolvent curves are $U,V$ as in §896. Denote the shallow forward raw energy for $N_{\mathrm p}$ by $T_S^{\mathrm p}$ and the deep forward retained energy by $R_D'$. The estimates in §§896–899 apply to these *forms* with $N_{\mathrm p}$, using the physical lower penalty $L$ and the already retained actual reverse payment. Indeed the only tail upper bounds used in the active calculus are those of $D_E,N_E$ and $r$, and the inactive source penalty has zero centre. They give the completed lower bound with forward energies $T_S^{\mathrm p},R_D'$ and reverse energy $R_b$, with negligible centre in unweighted Hilbert–Schmidt norm. Denote by $\mathscr P$ the sum of these energies and the main energy. Restoring the opposite main graph curves for $N_{\mathrm p}$ changes the raw energy by $o(\mathscr P)$ from below and changes the linear integral by $o(\sqrt{\mathscr P})$, by the reciprocal depth estimate of §896. Hence the full pinched linear term $k_{\mathrm p}$ satisfies $\|k_{\mathrm p}L^{-1}\|_2=o(\sqrt{\mathscr P})$, and its completed lower bound retains all those energies.
+
+For the new comparison, on a spectral column of $N_{\mathrm p}$ of eigenvalue $\beta$, the scalar kernel in $Z$ is $\beta/(\beta+\xi)^2$. Integrating the square of the low curve against it costs at most $C\min(1,h^2/\beta)$ times its squared zero-resolvent size. Use its integral one and, if $\beta\ge h^2$, the upper bound $1/\beta$ together with the low-scale square decay. Thus $Z(f_S)\le C T_S^{\mathrm p}$ by the actual shallow kernel and $Z(f_D)\le C\|UE_D\|_2^2=o(R_D')$. The high curve has $Z(g)\le C\|V\|_2^2=o(R_b)$ by its bounded amplitude and $h^2\omega_E\to0$. If $f_{\rm err}$ denotes the graph errors, their amplitudes from §896 and the same kernel of integral one give
+$$
+Z(f_{\rm err})\le Ct^4a^2(h^4\|F\|_2^2+\|G\|_2^2)=o(\mathscr P).
+$$
+These bounds sum over an orthonormal spectral basis with dimension-independent constants.
+
+Apply the positive raw difference to $f=f_S+f_D+g+f_{\rm err}$. Cauchy–Schwarz in that quadratic form yields
+$$
+T_N(f)-T_{\mathrm p}(f)\ge T_N(f_S)-T_{\mathrm p}(f_S)-o(\mathscr P),
+\qquad T_N(f_S)\le C T_S^{\mathrm p}.
+$$
+The same estimates give $\|\delta k\|_2=O(\sqrt{\mathscr P})$ for $\delta k=k_N(f)-k_{\mathrm p}(f)$. Its correction to the fitted energy is bounded in modulus by
+$$
+2\|\delta k\|_2\|k_{\mathrm p}(f)L^{-1}\|_2+\|\delta k\|_2^2/\ell=o(\mathscr P)
+$$
+with $\ell$ the global lower bound of $L$. The unweighted actual centre changes by $O(\sqrt{\mathscr P}/\ell)$. Completing the actual source square therefore retains the *actual* shallow forward energy $T_N(f_S)$, the deep and reverse budgets, and the entire centred source penalty. Together with the main energy these give a lower bound $\mathscr E$ with $\mu=o(\mathscr E)$ and $\Delta\ge(1-o(1))(\mathcal H+\mathscr E)$.
+
+For the normalized root use the actual tail $N$ and the measured relative Sylvester remainder of §898. Decompose the forward bridge into $F E_S+F E_D$ using the active spectral split of $N_{\mathrm p}$. The deep part has weighted linear root norm bounded by $Ct\|F E_D\|_2/h=O(\|UE_D\|_2)=o(\sqrt{R_D'})$, because each actual square-root denominator is at least a fixed multiple of $h$. For $F E_S$ express the Sylvester coefficients in the full actual tail eigenbasis of $N$. The main sandwich comparison of §881 and Lemma 864.2 pay the resulting forward root from $T_N(f_S)$, with the exact actual kernel. Its half-trace pairing uses the whole main-to-tail block of a single Hermitian contraction $W_{\rm test}$, in that orthonormal tail basis. The main cost uses $W_{\rm test,GG}^2$, and the main compression of $W_{\rm test}^2$ dominates its sum with the tail-block product. Thus the dual budget remains $3/2$. All tail-row linear suppressions and the purification rotation of §897 use the actual global normalized baseline, whose tail block is of order $\sqrt r$ in operator norm. The nonlinear remainder is $o(\sqrt{\mathscr E})$ by the same measured hypothesis as in §898. This proves both conclusions for faithful references.
+
+For a singular reference use the regularization of §899. Its added diagonal tail commutes with $E$, has the same actual marginal, and preserves $N\ge cN_{\mathrm p}$ with $c$ replaced by $\min(c,1)$. The local active comparison is preserved, and the measured bridge size has the same uniform bound as in §899. To see the latter, positivity of the full reference gives $\mathcal V\ker N=0$. Insert a positive scalar regularization on both sides of $N_\varepsilon\ge(1-\varepsilon)N$, take the inverse order, and sandwich by $\mathcal V,\mathcal V^*$. Let the scalar regularization vanish. This gives $\mathcal V N_\varepsilon^{-1}\mathcal V^*\le(1-\varepsilon)^{-1}\mathcal V N^+ \mathcal V^*$, where $N^+$ is the supported inverse. This argument works for any original reference support. Thus loss continuity on each supported pair, continuity of the Petz return, and the uniform one-sided loss comparison again transfer both conclusions.
+
+For a strict example choose $A_0=B_0=rI_3/3$ and, in the environment basis $e_1,e_2,e_3$, use
+$$
+K=\begin{pmatrix}\kappa&0&\zeta\\0&-\kappa&0\\\zeta&0&0\end{pmatrix},
+\qquad \zeta=\tfrac14\sqrt{1-\kappa}.
+$$
+The projection $E$ consists of both retained directions on $e_3$, supporting both nonzero bridge factors. It reduces $D$ and the physical retained projections. The pinched active block is diagonal, so $\kappa_E=0$. The opposite inactive diagonal coherences give exact trace zero. In the coordinates normalized by $D^{-1/2}$ the inactive pinching has lower bound $(1-\kappa)I$ and the active part is the identity. Hence the norm of the cross block relative to both pinched blocks is at most $\zeta/\sqrt{1-\kappa}=1/4$. In particular $N\ge(3/4)N_{\mathrm p}>0$. Choosing the main product block and the fixed supported bridges as in §898 gives a faithful physical reference with $\eta=O(t)$ and the exact marginal $Q$. A product source with the same environment masses, as in §898, has exact retained marginal $P$. Its data-processing loss is positive. The isolated second flag of its ordinary Petz return, after division by $r/3$, has determinant $\det(P)(1-\kappa^2)$ by the relative block determinant identity, while the corresponding source determinant is $\det(P)$.
+
+Any projection reducing both $N$ and the physical retained projections and containing the actual two bridge ranges contains both retained directions on $e_1$. Apply $N$ to the two supported directions on $e_3$ and take the opposite retained projections to obtain those on $e_1$. Thus its active relative coherence is at least $\kappa$. Taking $r=h^2=e^{-n^2}$, $\kappa=1-e^{-n^3}$ and $t=n^{-1}$ satisfies the hypotheses of this theorem and violates the logarithmic rate of Theorem 899.1 for every such reducing projection. $\square$
+
