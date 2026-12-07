@@ -1,0 +1,23 @@
+**Theorem 776.1 (Necessary variance cost).** Under these two
+conditions,
+$$
+\liminf_{N\to\infty} NWV\ge c^2 .
+\tag{776.1}
+$$
+For globally pure actual-cell sources the lower bound is $2c^2$.
+The pure-source bound also applies to the product class of
+Corollary 772.2.
+
+**Proof.** At fixed $M>0$, let $h=\Pr\{L>M\}$. From §770,
+$$
+d(1-h)\le 2C_MV+\sqrt{Wh(1-h)},\qquad
+h\le V(1-e^{-M/4})^{-2}.
+$$
+The two assumptions give $V/d\to0$ and $h\to0$. Divide by $d$,
+square the resulting lower bound on the square-root term for large
+$N$, and use $Nd^2\to c^2$. This gives (776.1) after sending $M$
+to infinity. For the pure case §772 gives
+$h\le V/2+O(V^2)$ and replaces $2C_MV$ by another $O_M(V)$ term.
+This yields $2c^2$. The tensor cancellation of Corollary 772.2
+extends this calculation to its product class. $\square$
+

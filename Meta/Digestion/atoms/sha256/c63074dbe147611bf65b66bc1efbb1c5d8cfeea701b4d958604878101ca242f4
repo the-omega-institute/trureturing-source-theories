@@ -1,0 +1,7 @@
+## 776. Sharp variance cost of a hidden entropy-center shift
+
+Use actual-cell recovery and the quantities $d,W,V$ of §770. A shift
+of $c\sqrt N$ in the $N$-copy entropy center means
+$\sqrt N d\to c>0$. The condition $NV\to0$ gives vanishing matched
+recovery error.
+
