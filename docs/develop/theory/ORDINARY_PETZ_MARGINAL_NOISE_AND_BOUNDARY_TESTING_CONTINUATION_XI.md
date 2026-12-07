@@ -4288,6 +4288,29 @@ For the normalized root take the baseline with the retained pinching of the main
 
 **Corollary 894.3 (Coefficient six for arbitrary positive flag mass ratios).** In Theorem 891.1 drop the assumption on $\epsilon_h$. Both conclusions hold.
 
-*Proof.* Partition the physical flags into $a_j\le h^2\sqrt r$ and its complement. In the first group $\|A_0\|/h^2\le\sqrt r$ and $\|B_0\|\le r$, so the deep estimates of Theorem 894.2 apply. In the second group $h^2b_j/a_j\le\sqrt r$, so use the estimates of §§892–893. Apply the actual-marginal and Gibbs split once to the whole physical tail. Its log-weight bound is block diagonal in the two groups, and the entropy square completions are a sum over the groups. Neither group requires a separate marginal constraint for these estimates. For the bottom contribution first replace the full source tail by the comparison with $G_T$, paying $Ct^2(\mathcal H+\mu)$ once. The comparison term $\int\|W_\xi G_T^*\|_2^2\,d\xi$ then sums over groups since $G_T^*G_T$ is block diagonal on the physical flags. The graph estimates sum in the same flag decomposition. In each group the opposite main graph component of the forward bridge is high-main, and that of the reverse bridge is low-main, by their original main supports. Thus the separate graph estimates apply with constants independent of the total number of flags. For the square-root perturbation take the respective commuting row weights on the two groups as one block diagonal row weight. Only the main block and the shallow forward terms from the second group contribute to the leading trace error. The contraction in Corollary 864.3 therefore gives the same shared $3/2$ budget. The product recovery argument uses the same common physical reference on the entire tail. $\square$
+*Proof.* Partition the physical flags into $a_j\le h^2\sqrt r$ and its complement, with tail projections $E_1,E_2$. Then $\|A_0 E_1\|/h^2\le\sqrt r$, $\|B_0 E_1\|\le r$, and $h^2b_j/a_j\le\sqrt r$ in the second group. Use the deep estimates of Theorem 894.2 on the first group and the separated estimates of §§892–893 on the second group inside the original physical experiment.
+
+Apply the actual-marginal and Gibbs split once to the whole tail, using global trace balance and zero retained coherence. The individual groups can have different masses and nonzero retained coherence. The baseline comparison for the bottom contribution also uses the whole source tail and pays $Ct^2(\mathcal H+\mu)$ once. Apply Lemma 894.1 on the entire unperturbed tail to retain the payment $R_b=c_b t^2\|G\|_2^2$. This payment splits as $R_b=\sum_i c_b t^2\|GE_i\|_2^2$. Choose the fixed $c_b$ small enough for both local estimates.
+
+In the graph coordinates for the main and original coordinates for the tail, write $x_i=xE_i$ for the weighted source matrix, $k_i=kE_i$ for the principal linear integral, and $T_i$ for the principal raw quadratic of group $i$. The spectral calculus of the tail preserves both groups. Use the original logarithmic penalty as $L$, with the following lower comparison in the separated flags with $a_j\ge b_j$. On those flags one may use the diagonal logarithmic weights in spectral coordinates, decreased by a fixed constant as in §892, and rotate this lower penalty back to the physical coordinates. This choice still gives a lower bound on the global source penalty. Since $L$ commutes with $E_i$, the fitted-centre penalty satisfies
+$$
+\operatorname{Tr}(xLx^*)-2\operatorname{Re}\operatorname{Tr}(xk^*)+\sum_i T_i
+=\sum_{i=1}^2\left(\|(x_i-k_iL^{-1})L^{1/2}\|_2^2+
+T_i-\operatorname{Tr}(k_iL^{-1}k_i^*)\right).
+$$
+In particular the inverse introduces no cross term between the two groups. The deep estimate uses only log comparison and the upper spectral bounds on that group. The separated argument uses the exact two-column completion for $b_j>a_j$ and the bounded rotation-weight comparison for $a_j\ge b_j$. Thus the completed terms and their portion of $R_b$ retain the respective forward and reverse energies with uniform $o(1)$ relative losses. The squared norms of the fitted centres sum over the groups and are $o(\mathscr E)$ for the single energy $\mathscr E$ consisting of the main energy and all retained tail and centred source energies. This gives $\mu=o(\mathscr E)$.
+
+Restore the main graph terms on the full tail using the two groups' integral estimates. The original main supports put the forward graph error in the high main block and the reverse graph error in the low main block. In each group the Hilbert–Schmidt bounds on the bridge factors make the weighted quadratic crossings and the pairing with $x_i$ cost $o(\mathscr E)$, as in §893 and the proof of Theorem 894.2. There is one main energy and one lower bound
+$$
+\Delta\ge (1-Ct^2)\mathcal H+(1-o(1))\mathscr E.
+$$
+
+For the square-root perturbation assemble the commuting row weights from the two groups into one weight on the baseline. The deep forward and both groups' reverse returns are negligible at scale $\sqrt{\mathscr E}$. Let $S$ consist of the separated group's shallow forward spectral columns after the unitary identification of §891, and let $G$ in the subscripts below denote the main space. The leading trace estimate uses one Hermitian contraction $W$ on the full space. The main squared dual budget of Corollary 864.3 uses $W_{GG}^2$ with $B_*$ at the actual $P_G$. The shallow forward budget uses $W_{GS}W_{SG}$ with $R_v\le B_*$. Consequently their sum is bounded by
+$$
+\operatorname{Tr}\!\left((B_*\otimes\widehat\tau)
+[W_{GG}^2+W_{GS}W_{SG}]\right)
+\le \operatorname{Tr} B_*\le 3/2,
+$$
+where $\widehat\tau$ is the rebased main environment density and the compression of $W^2$ to the main space dominates the bracket. Cauchy–Schwarz against the retained energies gives the same coefficient six, with the bounded $D_P$ and remaining marginal estimates handled as in §891. Combining the weighted root and source-factor bounds uses one actual common physical reference, so the product recovery estimate follows as in §891. $\square$
 
 ## 追加锚（本行以下为增补区）
