@@ -1,0 +1,15 @@
+**Lemma 823.1 (Compact frequency suppression of a physical rare discrepancy).** Let $X=\sqrt A$, $Y=\sqrt B$, and $Z$ be any scalar multiple of the full physical cell discrepancy $D_1=XP_1Q_1-\sqrt{p/q}\,P_1Q_1Y$. Put $x=\beta_{ab}-g_0=\log(\lambda_a/\mu_b)-g_0$ on the positive joint eigenpairs. Define $\mathcal M_\psi$ to multiply an entry there by $\psi(x)$ and to set the other entries to zero. If $\psi$ is twice continuously differentiable with compact support, then
+$$
+\|X\mathcal M_\psi(Z)\|_1
+\le\left(\sqrt p\,\|\widehat\psi\|_{L^1}
++e^{g_0/2}\sqrt q\,\|\widehat{e^{x/2}\psi}\|_{L^1}\right)\|Z\|_2 .
+$$
+Use the Fourier normalization $\psi(x)=\int_{\mathbb R}\widehat\psi(t)e^{itx}\,dt$. The two Fourier norms are bounded uniformly on any fixed compact support with uniform bounds on the function and its first two derivatives.
+
+*Proof.* On the two positive joint supports the multiplier is the Fourier average of $N\mapsto e^{-itg_0}A^{it}NB^{-it}$. Thus its trace-norm operator bound is $\|\widehat\psi\|_{L^1}$, including the support compressions. The same holds for $e^{x/2}\psi$. Splitting the full $Z$ on the right gives
+$$
+X\mathcal M_\psi(Z)
+=\mathcal M_\psi(XZQ_0)+e^{g_0/2}\mathcal M_{e^{x/2}\psi}(ZQ_1Y).
+$$
+The second identity uses the exact entrywise relation $\sqrt{\lambda_a}=e^{(x+g_0)/2}\sqrt{\mu_b}$. The source term in $D_1Q_0$ vanishes since $Q_1Q_0=0$. Hence $ZQ_0=P_1ZQ_0$, and $\|XZQ_0\|_1\le\sqrt p\,\|Z\|_2$. Also $\|ZQ_1Y\|_1\le\|Z\|_2\sqrt q$. The Fourier bound follows by the triangle inequality. The uniformity of the Fourier norms follows from the direct $L^1$ estimate at low frequency and two integrations by parts at high frequency. $\square$
+

@@ -1,0 +1,4 @@
+## 823. The simultaneous qubit collapse
+
+Consider supported, finite joint states $A,B$ with retained qubit marginals $P,Q$. Use their positive population pairs $(p_0,p)$ and $(q_0,q)$ and write $a=\log(p_0/p)$, $b=\log(q_0/q)$, $\delta=b-a$, and $g_0=\log(p_0/q_0)$. Define the true loss $\Delta=D(A\Vert B)-D(P\Vert Q)$ and the ordinary Petz trace error $e=\|A-\sqrt BQ^{-1/2}PQ^{-1/2}\sqrt B\|_1$. The retained operators in joint products are lifted by the environment identity.
+
