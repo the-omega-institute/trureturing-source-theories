@@ -1803,3 +1803,99 @@ replay. These are ordinary mathematical proofs.
 [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
 
 ## 追加锚（本行以下为增补区）
+
+## 417. The weighted interface moment on the full Fourier family
+
+For fixed $B$ spectrum $h,l$ and physical parameters as in §411,
+define the increasing function
+$$
+f(x)=t_2^{p-1}(h^{1/p}-l^{1/p})x^{1-1/p}
+ +t_2(h^{1-1/p}-l^{1-1/p})x^{1/p}.
+$$
+Thus the actual phase coupling is $z=(f(A))_{5,0}$.
+
+**Theorem 417.1 (Fourier positivity).** Let $U$ be the
+three-dimensional Fourier unitary of §414 and let $W$ be any
+diagonal unitary. For every $A=WU\operatorname{diag}(\lambda_i)U^*W^*$
+with $\lambda_i\ge0$, the inequality (415.1) and the strengthened
+determinant (415.2) hold for every physical real $p>1$, finite
+thermal tuple, and actual $B_\phi$ and singleton masses of §411.
+
+**Proof.** Rearrange the three values $f_i=f(\lambda_i)$ increasingly,
+and put $M=f_3-f_1$. Fourier orthogonality gives
+$$
+|z|^2=\frac{f_1^2+f_2^2+f_3^2-f_1f_2-f_1f_3-f_2f_3}{9}
+=\frac{M^2-(f_2-f_1)(f_3-f_2)}9\le M^2/9.
+$$
+The diagonal unitary only changes the phase of $z$.
+Every positive power of $A$ has uniform occupation diagonals.
+
+Choose the singleton eigenvalue with probability $1/3$ for
+each of the three eigenvalues. Assign the two remaining
+eigenvalues to the plane vectors
+$(|0\rangle\pm\eta|5\rangle)/\sqrt2$ in descending order,
+where $|\eta|=1$. This is an isospectral ensemble with the correct
+power diagonals and mean weighted off-diagonal entry
+$$
+\frac{\eta}{6}\big[(f_2-f_1)+(f_3-f_1)+(f_3-f_2)\big]
+=\eta M/3.
+$$
+Mix opposite values of $\eta$ in the direction of $z$ to attain
+$z$, using the preceding bound. The case $z=0$ uses equal opposite
+phases, which also works if $M=0$. The power diagonals preserve
+all one-edge mixed traces and the Gibbs field. The double
+interface uses the single weighted moment $z$, which is also
+preserved. The spectrum preserves entropy. Keeping the actual
+$B_\phi$ and the singleton masses, each comparison state has the
+single fixed difference $101$. Apply continuation III Theorem
+145.1 and average. This proves (415.1) for all phases and strengths.
+The Rayleigh quotient of §411 then gives (415.2). $\square$
+
+## 418. A sharp limitation of weighted interpolation
+
+**Theorem 418.1 (Weighted moment obstruction).** In the same
+coordinates take the three eigenvectors
+$$
+u_1=(1/\sqrt2,-1/\sqrt6,1/\sqrt3),\quad
+u_2=(0,\sqrt{2/3},1/\sqrt3),\quad
+u_3=(1/\sqrt2,1/\sqrt6,-1/\sqrt3)
+$$
+with distinct eigenvalues $\lambda_1<\lambda_2<\lambda_3$.
+Among isospectral ensembles supported on the interface plane
+and its singleton, preserving all power diagonals in expectation
+forces
+$$
+|\mathbb E(f(A_\omega))_{5,0}|\le(f_3-f_1)/6 .
+$$
+The bound is attained in the comparison class, while the actual
+moment is $\sqrt3(f_3-f_1)/6$.
+
+**Proof.** Three-point interpolation from powers zero, one and
+two recovers the spectral diagonals. The eigenvalue $\lambda_2$
+is assigned to the singleton with probability $1/3$. Its
+projector has zero diagonal at coordinate $0$ in the actual
+block. Thus whenever $\lambda_2$ lies in the comparison plane,
+its rank-one projector must be supported on coordinate $5$,
+so both plane eigendirections are coordinate lines and their
+weighted moment is zero. Otherwise the plane eigenvalues are
+$\lambda_1,\lambda_3$, and their greatest off-diagonal modulus
+is $(f_3-f_1)/2$. Multiplying by $1/3$ proves the bound.
+It is attained by choosing each singleton with probability
+$1/3$, using a balanced plane when $\lambda_2$ is the singleton
+and placing $\lambda_2$ at coordinate $5$ otherwise. This gives
+the stated eigenvectors' spectral diagonals, while direct
+multiplication gives their actual weighted moment. $\square$
+
+For a faithful original witness take $p=3$, root odds $(2,2,16)$,
+$A$ spectrum $(1,8,27)/48$, $h=8/48$, $l=1/48$, and singleton
+masses $1/48$. Then $f_3-f_1=11/12$.
+At $c=s=1/\sqrt2$ and $\phi=\pi$, the actual deficit is below
+the mean of these diagonal-preserving comparisons by at least
+$11(\sqrt3-1)/288$. Their endpoint deficits and entropy agree
+in expectation, and (411.1) identifies the difference.
+The unrestricted determinant sign remains open. Theorems
+417.1 and 418.1 use ordinary mathematical proof and exact
+replay of the physical interface.
+[Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+## 追加锚（本行以下为增补区）
