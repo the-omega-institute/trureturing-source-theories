@@ -1,0 +1,70 @@
+**Theorem 824.2 (Coefficient six for source-only collapse).** For any sequence in the finite supported partial-trace model with $p\to0$, $\liminf q>0$ and $0<\Delta\to0$, the full trace error of the actual ordinary Petz recovery obeys $\limsup e^2/\Delta\le6$. More precisely, if $q\ge q_*>0$ eventually, then $\limsup e^2/\Delta\le6-4c_*$ with $c_*=\min\{1/12,(7/24)\sqrt{q_* /(1-q_*)}\}$. This holds for arbitrary finite environment dimensions and joint ranks, including sequences with pure retained source states.
+
+*Proof.* Use $X=\sqrt A$, $Y=\sqrt B$, and the mixed joint eigenbases of Continuation X §805. Write $A_{kj}=\sqrt{\lambda_a}z_{kj}$ and $B_{kj}=e^{f_{kj}/2}\sqrt{\mu_b}z_{kj}$ for the entrywise source and reference amplitudes, with $z_{kj}=\langle u_a,P_kQ_jv_b\rangle$. Put $D_{kj}=A_{kj}-B_{kj}$. A superscript $C$ denotes the sum over a group's two cells, so $A^C_k=A_{k0}+A_{k1}$ and likewise for $B,D$. Select the nearest group representative to $\beta=\log\lambda_a-\log\mu_b$ on the positive pairs, and select no group at zero joint eigenvalues. Fix a deterministic tie rule. We give the estimates for $p>0$ first.
+
+*Discarded source amplitudes.* Set $L=4096/a$ and $\epsilon=bL$. For late data $|\epsilon|\le1/100$. On scaled time $s\in[1,2]$ a group is described by the functions $1,\phi_\epsilon(s)=(e^{i\epsilon s}-1)/\epsilon$ and the other group by their common phase shift at distance $4096$. At $\epsilon=0$ use $\phi_0(s)=is$. Each diagonal Gram block dominates $I/64$ by Continuation X Theorem 812.1. For any cross pairing, integration by parts bounds its absolute value by $12/4096$: each factor is bounded by two and has derivative bounded by one, giving endpoint sum at most eight and integral of the derivative at most four. The full Gram dominates $I/128$ since two such cross entries per row cost at most $24/4096$.
+
+Apply this Gram bound to the shift difference of the lower-boundary function on $s,v\in[1,2]$, as in Theorem 812.1. The shift subtracts the native term and replaces the two source coefficients of a group by $A_{kj}m_{kj}(v)$, where
+$$
+m_{kj}(v)=e^{iL(f_{kj}-g_0)v}-e^{iL(\beta-g_0)v}.
+$$
+If the group is unselected on a positive pair, both scaled frequencies lie at distance at least $2048-1/100$ from the scaled native frequency. Thus $\int_1^2|m_{kj}|^2dv\ge1$ by integration of the exponential. Also $|m_{k1}-m_{k0}|\le|\epsilon|v$. Applying the Gram bound first in $s$ controls
+$$
+\int_1^2\bigl(|A_{k0}m_{k0}+A_{k1}m_{k1}|^2+|\epsilon A_{k1}m_{k1}|^2\bigr)dv
+$$
+by a constant times the original squared lower-boundary norm on $[1,4]$ in scaled time. The relation
+$A^C_k m_{k0}=A_{k0}m_{k0}+A_{k1}m_{k1}-A_{k1}(m_{k1}-m_{k0})$
+then controls $|A^C_k|^2+|\epsilon A_{k1}|^2$ by the same energy up to a universal constant. When the reference eigenvalue vanishes, support inclusion makes the native source entry zero, and the unshifted Gram gives the estimate for both groups. Summing and using the physical lower-boundary weight, which is at least a fixed positive multiple of $L^{-2}$ on $[L,4L]$, gives
+$$
+\sum_{\text{unselected } k}\left(|A^C_k|^2+L^2|b A_{k1}|^2\right)=O(L\Delta).
+$$
+The sum is over joint pairs and both groups. The supported lower integral is obtained as in §805, with its zero-reference case.
+
+*Logistic array budget.* Within either group use the uniformly coercive coordinates $1,(e^{itb}-1)/b$ for $0\le b\le M$, as in Theorem 823.2. Cross-group pairings tend to zero uniformly. They are values of $k$, first difference quotients, or second difference quotients across distances at least $a-2M$. The explicit logistic Fourier transform and its first two derivatives decay at infinity. Thus the sum of the full individual group logistic energies is at most $\mathcal L+o(\Delta)$, and
+$$
+\sum_k(\|D^C_k\|_2^2+\|bD_{k1}\|_2^2)=O_M(\Delta).
+$$
+In particular, the squared norm of the total root discrepancy is $O_M(\Delta)$.
+
+*Trace localization.* With $S=P^{1/2}Q^{-1/2}Y$, let $D=X-S$. Let $D_{J,k}$ retain the full group discrepancy at selected entries, and $H_k$ retain its reference amplitude at unselected entries with $\mu_b e^{g_k}>\lambda_a$, where $\mu_b$ here denotes the joint reference eigenvalue. Each $H_k$ has norm $O_M(\sqrt\Delta)$, because it is the masked source amplitude minus the masked discrepancy. The other discarded reference amplitudes vanish on zero joint eigenvalues. On positive pairs their representative satisfies $\beta\ge g_k+a/2$. The exact group reference amplitude there satisfies
+$$
+|B^C_k|\le e^{-a/4}\bigl(|A^C_k|+\tfrac12 e^{M/2}|b A_{k1}|\bigr).
+$$
+The discarded source bound therefore gives $\|D-\sum_k(D_{J,k}-H_k)\|_2=o(\sqrt\Delta)$. Both amplified terms have $\beta\le g_0-a/2$ on positive source rows. The selected low group also obeys this inequality. Lemma 822.1 with $T=I$ makes all three terms negligible in the source-weighted trace norm. The Gram identity $A-S^*S=XD+D^*X-D^*D$ now yields
+$$
+e/2\le \|XD_{J,0}\|_1+o(\sqrt\Delta).
+$$
+
+Set $x=\beta-g_0$ and fix small $h>0$ with $hM\le1/100$. The selected high group with $x<-4096/h$ contributes $O_M(e^{-2048/h})\sqrt\Delta$ by Lemma 822.1. For $x>4096/h$, use the lower-boundary window $[h,2h]$. On rescaled time the two groups and the native exponential have pairwise representative gaps at least $4096$ for late data. The same integration-by-parts bounds as above, now for block sizes two, two and one, give a uniform positive Gram lower bound. Indeed a row sum of cross entries is at most $4\cdot12/4096<1/64$, and each diagonal block dominates $I/64$. The actual lower-boundary coefficients include $-A_0^C,-hb A_{01}$. The weight on the window has minimum at least $c h^{-2}$ for a universal $c>0$. Consequently the upper tail satisfies
+$$
+\sum_{J=0,\,x>4096/h}\left(|A_0^C|^2+h^2|bA_{01}|^2\right)
+=O(h\Delta).
+$$
+Since $|D^C_0|\le |A_0^C|+e^{-x/2}e^{M/2}|bA_{01}|/2$ on that tail, its trace contribution is $O_M(\sqrt h+e^{-2048/h}/\sqrt h)\sqrt\Delta$. It suffices to bound the trace of the high group on each fixed compact interval $|x|\le T$ before sending $T=4096/h$ to infinity.
+
+*Hardy energy on the compact high group.* On its selected positive pairs, the terms of the actual lower and quarter boundary functions in the high frequencies $0,b,x$, after demodulation by $g_0$, are
+$$
+F_\vartheta(t)=A_0^C e^{itx}
+ -A_{00}e^{-\vartheta x}
+ -A_{01}e^{\vartheta(b-x)}e^{itb},
+\qquad \vartheta=0,1/4 .
+$$
+Replacing the native coefficient $A_0^C+A_1^C$ by $A_0^C$ has weighted error $o(\sqrt\Delta)$ on the lower boundary truncated at $|t|\ge\varepsilon>0$ and on the full quarter boundary. This follows from the discarded grouped source norm and integrability of both indicated weights. The remaining terms of the actual functions are in the low group at frequencies $-a,-a+b$. The coefficients of that group may be kept without a separate smallness estimate.
+
+For either of the two weights, the high span has the stable Newton basis of the exponential at nodes $0,b,x$, using derivatives at repeated nodes. The low span has the stable basis $e^{-iat}$ times $1,(e^{itb}-1)/b$. The diagonal Gram matrices of these bases are uniformly positive definite on the compact parameters $(b,x)$, as follows from their distinct leading Taylor orders and the positivity of the weights on an interval. Cross pairings tend to zero uniformly as $a\to\infty$. Before multiplication by $e^{\pm iat}$ the pairwise products form a compact family in the weighted $L^1$ space, by dominated convergence and polynomial bounds in time from the divided-difference formula. Approximate the family by a finite net and apply the Riemann–Lebesgue lemma. Thus the total squared norm bounds $(1-o(1))$ times the high squared norm, uniformly in all coefficients. The same conclusion holds after summing over the selected compact pairs. For supported singular states apply the faithful regularization of Lemma 817.1 to the exact nonnegative Hardy integrals on the original positive joint pairs. The argument therefore bounds the sum of the truncated lower and full quarter norms of the displayed functions by $\mathcal R+o(\Delta)$.
+
+On the compact range, $F_0(0)=0$. Its Newton coefficients are bounded by its norm on a fixed interval away from zero, with a uniform constant, and the basis derivatives are uniformly bounded on a neighborhood of zero. Thus the deleted lower energy on $|t|<\varepsilon$ is $O_{M,T}(\varepsilon)$ times the lower energy there measured on the fixed interval. First take the sequence limit then $\varepsilon\downarrow0$. The sum of the full high Hardy energies is at most $\mathcal R+o(\Delta)$. By Lemma 820.1 the energy at each pair is the resolvent integral in Lemma 824.1 with $r=e^{-x/2}$ and $u=e^{b/2}$. The formula of Lemma 820.1 uses the two scalar frequencies and holds for the full bounded range of $b$.
+
+*Trace duality.* Restrict the full high group logistic energy to the same compact selected entries. It is nonnegative and the preceding budget bounds it by $\mathcal L+o(\Delta)$. With the Hardy bound, Lemma 824.1 gives pointwise
+$$
+\frac{|D^C_0|^2}{(17+q_0r^2)/12-c_*}\le E .
+$$
+For any contraction $W$, Cauchy–Schwarz in the trace dual bounds the squared pairing of $W$ with the compact part of $XD_{J,0}$ by $(\Delta+o(\Delta))$ times
+$$
+\sum_{a,b}|W_{ab}|^2\left(\frac{17\lambda_a+p_0\mu_b}{12}-c_*\lambda_a\right)
+\le\frac{17+p_0}{12}-c_* .
+$$
+Here $c(u)\ge c_*$, $q_0 r^2\lambda_a=p_0\mu_b$, and the squared row and column sums of a contraction are at most one. Take the supremum over $W$, the sequence limit for fixed $h$, and then $h\downarrow0$ in the two tail bounds. This gives $\limsup\|XD_{J,0}\|_1^2/\Delta\le3/2-c_*$ and the asserted score bound by the Hermitian trace expansion.
+
+Finally, when a datum has singular $P$, replace $A$ by $(1-\tau)A+\tau B$ at fixed $B$, choosing $\tau>0$ separately for each such datum. Its retained source spectrum becomes positive and the support inclusion persists. Both the true loss and the actual ordinary Petz error are continuous under this mixture for each fixed supported datum. Taking $\tau$ small enough to preserve the loss and error up to $o(\Delta)$ and $o(\sqrt\Delta)$, respectively, preserves the normalized limsup and $p\to0$. This proves the claim for sequences that include pure retained source states. $\square$
+

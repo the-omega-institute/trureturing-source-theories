@@ -1,0 +1,8 @@
+## 824. Collapse of the retained source with a noncollapsing reference
+
+Use the finite supported partial-trace model of §823. The smaller retained source eigenvalue tends to zero, the smaller retained reference eigenvalue is bounded away from zero, and the true loss tends to zero through positive values. We first work with a positive retained source spectrum. Put $b=\log(q_0/q)$, $a=\log(p_0/p)$, and write the two groups of retained frequencies as
+$$
+g_k,\ g_k+b,\qquad g_k=\log(p_k/q_0),\quad k=0,1 .
+$$
+Thus $g_0-g_1=a\to\infty$ and $0\le b\le M$ for one fixed $M$. Group 0 is the high source row, and group 1 is the low source row.
+
