@@ -1,0 +1,9 @@
+**Lemma 894.1 (Compressed square-root resolvent integral).** Let $N,D>0$ on a finite-dimensional Hilbert space, with $cD\le N\le CD$ for $0<c\le C<\infty$. Let $\Pi$ be any orthogonal projection commuting with $D$. Then
+$$
+\int_0^\infty \|\Pi\sqrt N(N+\xi I)^{-1}v\|^2\,d\xi
+\ \ge\ c_0\|v\|^2\qquad(v\in\operatorname{ran}\Pi)
+$$
+for a constant $c_0>0$ depending only on $c,C$.
+
+*Proof.* Operator monotonicity of the logarithm gives $\|\log N-\log D\|\le K$, where $K=\max(|\log c|,|\log C|)$. Put $\xi=e^y$ and $k(y)=1/(2\cosh(y/2))$. Multiplication of the integrand vector by $e^{y/2}$ gives $\Pi k(y-\log N)v$. Under the unitary Fourier transform in $y$ this becomes $\widehat k(s)\Pi N^{-is}v$ by spectral calculus. The Duhamel formula for the difference of unitary exponentials gives $\|N^{-is}-D^{-is}\|\le K|s|$. Since $\Pi D^{-is}v=D^{-is}v$, the transformed vector has norm at least $|\widehat k(s)|\|v\|/2$ for $|s|\le 1/(2(1+K))$. The function $\widehat k$ is continuous and has strictly positive value at zero since $k$ is positive and integrable. Plancherel therefore gives the asserted lower bound with dimension-independent constant. $\square$
+
