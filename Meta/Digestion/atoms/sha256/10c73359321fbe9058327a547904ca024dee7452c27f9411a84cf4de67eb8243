@@ -1,0 +1,9 @@
+## 427. A bound from the two endpoint exponents
+
+Use the physical signed spin jumps, product Gibbs reference and
+normalization of §§411 and 424. Write $b_j$ for the logarithm of
+the Gibbs odds at mode $j$, $q_j=\operatorname{Tr}\rho J_jJ_j^*$,
+and $x_j=b_j+\log(q_j/(1-q_j))$. Let $\rho$ be faithful and
+suppose $x_j>0$ for every mode. Write $R$ for the actual Gibbs
+relative entropy and $\alpha_p$ for the coefficient in (3.54).
+
