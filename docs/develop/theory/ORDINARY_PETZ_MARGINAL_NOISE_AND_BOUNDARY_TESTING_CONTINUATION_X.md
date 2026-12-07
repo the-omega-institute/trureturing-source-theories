@@ -3719,3 +3719,348 @@ The new quantitative step is (801.10), combined with paired-root quantization an
 The source proof `compression/proof.txt` has SHA-256 `0968eba385b9b577a68a8effe077c185847159511652492a1fcc6f1d48301886`; its archived `replay.py` has SHA-256 `26171e28bd983c44cf5fffa0fe4db720afc721fcfe33a3dac7a5d509acfeb6a5`. An independent review reran it without modification in a private directory: all 79 checks passed, reproducing `exact-replay.json` byte for byte with SHA-256 `81dd76adc0c5cab832fe30d89a9b099869da894e12c212f16eb3099e90f0b001`. The exact faithful fixture has $V_\rho=29401/510050$, $V_\sigma=1/50$, and actual ordinary-Petz source half-trace error $228096/1275125$. A separately written standard-library rational replay adds 46 checks on coherent singular sources, noncommuting source/reference blocks, and different singular conditional supports, including (801.8), (801.10), exact reference/benchmark transport, and additive entropy removal. These finite checks supplement the proofs above; they do not certify universal theorems, a critical limit by themselves, Lean verification, or official acceptance. The draft and evidence are private artifacts, with no shared repository changes or external mutation.
 
 ## 追加锚（本行以下为增补区）
+
+## 802. Necessary simultaneous collapse at coefficient ten
+
+Use the supported finite-channel convention of Continuation IX §§727–741.
+Thus $\Phi$ is finite-dimensional CPTP,
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$,
+$P=\Phi(\rho)$, and $Q=\Phi(\sigma)$ has rank at most two. Put
+
+
+$$
+\widehat\rho=\sigma^{1/2}\Phi^*(Q^{-1/2}PQ^{-1/2})\sigma^{1/2},\qquad
+e=\|\rho-\widehat\rho\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{802.1}
+$$
+
+
+The inverse is the support inverse, the trace norm is full, and logarithms
+are natural. When both retained ranks are two, write their ordered spectra
+as $(p_0,p)=(1-p,p)$, $(q_0,q)=(1-q,q)$, and set
+
+
+$$
+u=\log(p_0/p),\quad v=\log(q_0/q),\quad
+x=k(u),\quad y=k(v),\quad \omega=\max(x,y),\quad
+k(t)=\frac{t/2}{\sinh(t/2)},\quad k(0)=1.
+$$
+
+
+**Theorem 802.1 (Necessary collapse and a finite-loss gap).** Every such
+datum with $\Delta>0$ satisfies
+
+
+$$
+\frac{e^2}{\Delta}\le 10-\frac32\min(\Delta,1).
+\tag{802.2}
+$$
+
+
+Consequently, for every sequence of such data with positive losses and
+$e_n^2/\Delta_n\to10$, both retained ranks are eventually two and
+
+
+$$
+p_n\longrightarrow0,\qquad q_n\longrightarrow0,\qquad
+\Delta_n\longrightarrow0.
+\tag{802.3}
+$$
+
+
+Dimensions, source ranks and joint spectral floors may vary. This is a
+necessity statement and does not assert that a sequence approaching ten
+exists. No corresponding statement for unrestricted retained rank is made.
+
+*Proof.* Work first with both retained ranks two. In the mixed bases of
+IX §735, use the actual amplitudes
+
+
+$$
+S=UX,\qquad T=Yq^{-1/2}Up^{1/2},\qquad D=S-T,
+$$
+
+
+where the diagonal matrices in this display have entries $p_0,p$ and
+$q_0,q$, respectively; $X,Y$ are the positive dilated roots.
+The products $`SS^*,TT^*`$ are the actual dilated source and ordinary
+return. Write $S_j,T_j,D_j$ for their physical source columns and
+$a_j=\|D_j\|_2$. The column masses and full endpoint budget are
+
+
+$$
+\|S_j\|_2^2=\|T_j\|_2^2=p_j,\qquad
+a_0^2+a_1^2\le K\Delta,\qquad
+K\le K_0:=2+1/\sqrt2,\quad
+K\le\frac{3+\omega}{1+\omega}.
+\tag{802.4}
+$$
+
+
+These are IX §§727–728, 735 and 741, using the actual supported Fourier
+integral, whose energy is at most the true loss in (802.1).
+
+The selected-column comparison in IX Lemma 740.1 extends from its stated
+square to $0\le x,y\le\xi:=17/50$. Indeed, keep its notation
+$\lambda=(3-x)/2$, $A,B,C,l,r,F$, and $Z=1-(x-y)^2$.
+The exact identities there remain
+
+
+$$
+\begin{aligned}
+F''(z)&=-8\lambda^2(B+C),\\
+F(0)&=(3-x)^2(1-y)\mathcal P,\qquad
+F(Z)=(x-y)^2F(0),\\
+\mathcal P&=x\bigl((1-x)^2-y^2\bigr)
+ +(4-x)y(1-x^2-y^2).
+\end{aligned}
+\tag{802.5}
+$$
+
+
+Here $A=(1-x)(2+3x-x^2)>0$,
+$B=(1-y)[(1-x)+(5-x)y]/2>0$, and
+$C=(3-x)(1-y^2)/2>0$. Moreover
+
+
+$$
+(1-x)^2-y^2\ge1-2\xi=\frac8{25},\qquad
+1-x^2-y^2\ge1-2\xi^2=\frac{961}{1250}.
+$$
+
+
+Thus $\mathcal P\ge0$; it can vanish at $x=y=0$, which causes no
+problem. The physical projection Gram inequality gives $0\le z\le Z$.
+Concavity of $F$, followed by exactly the weighted Cauchy–Schwarz and
+square completion of IX §740, proves the centered coefficient
+$(3-x)/2$ on this larger square. Restoring each selected mean and
+summing the two opposite pairs gives
+
+
+$$
+a_0^2\le A_*\Delta,\qquad A_*:=\frac{5-x}{2}.
+\tag{802.6}
+$$
+
+
+On $\omega<\xi$, take $L=2/5$. Then
+$`A_*+L\ge273/100>K_0`$. If $d=a_0^2/\Delta$, (802.4),
+(802.6) and IX Lemma 735.1 imply
+
+
+$$
+\frac e{2\sqrt\Delta}
+ \le\sqrt{p_0d}+\sqrt{p(A_*+L-d)}
+ \le\sqrt{A_*}+\sqrt{pL}.
+\tag{802.7}
+$$
+
+
+For the last step, use
+$`\sqrt{A_*+L-d}\le\sqrt{A_*-d}+\sqrt L`$ and apply
+Cauchy–Schwarz to the two terms containing $`d,A_*-d`$.
+Since $k(4)>4/9>\xi$, this sector has $u>4$. The exact formula
+$x=u e^{-u/2}/(1-e^{-u})$ gives
+
+
+$$
+p=\frac1{1+e^u}\le e^{-u}\le\frac{x^2}{u^2}<\frac{x^2}{16}.
+\tag{802.8}
+$$
+
+
+Consequently (802.7) is at most
+$f(x)=\sqrt{(5-x)/2}+x/\sqrt{40}$. The elementary concavity
+inequality $\sqrt{1-x/5}\le1-x/10$ gives the useful explicit gap
+
+
+$$
+\begin{aligned}
+f(x)^2
+ &=\frac52-\frac x2+\frac{x^2}{40}
+       +\frac x2\sqrt{1-x/5}
+ \le\frac52-\frac{x^2}{40},\\
+\frac{e^2}{\Delta}&\le10-\frac{x^2}{10}.
+\end{aligned}
+\tag{802.9}
+$$
+
+
+If $\omega\ge\xi$, (802.4) gives instead
+$e^2/\Delta\le4(3+\xi)/(1+\xi)=668/67<10$.
+Rank-one retained sources have coefficient at most eight; support inclusion
+also forces this case when the retained reference has rank one. Hence any
+sequence approaching ten is eventually in the rank-two sector
+$\omega<\xi$. Equation (802.9) forces $x\to0$, so (802.8)
+forces $p\to0$ and therefore $u\to\infty$.
+
+To prove reference collapse, suppose along a subsequence that
+$y\ge\eta>0$. Since $y<\xi$, $v$ stays in a bounded interval.
+Both $z_+=k(u+v)$ and $z_-=k(u-v)$ tend to zero. In either opposite
+pair concatenate the two nonconstant source blocks and reference blocks.
+Put
+
+
+$$
+U=2\|A_0\|_2^2,\qquad W=\|B_0\|_2^2+\|B_1\|_2^2,\qquad
+H=(1-x^2)U+(1-y^2)W.
+$$
+
+
+The two source norms are equal. The centered energy is
+$E_c=H+2(z-xy)r$, with $|r|\le\sqrt{UW}$. Define
+
+
+$$
+\varepsilon=
+\max_{\nu\in\{+,-\}}
+\frac{|z_\nu-xy|}{\sqrt{(1-x^2)(1-y^2)}}\longrightarrow0.
+$$
+
+
+The denominator is at least $1-\xi^2=2211/2500$. Thus
+$E_c\ge(1-\varepsilon)H$. For the selected centered cell,
+the triangle inequality and weighted Cauchy–Schwarz give
+
+
+$$
+\begin{aligned}
+\|N\|_2^2
+&\le\left(\frac{1-x}{2(1+x)}+\frac{1-y}{1+y}\right)H
+ =:\ell H,\\
+\ell&\le\frac32-\frac{2\eta}{1+\eta}.
+\end{aligned}
+\tag{802.10}
+$$
+
+
+This uses $\|A_0\|_2=\sqrt{U/2}$ and
+$\|B_0\|_2\le\sqrt W$, so it requires neither a nonzero block nor
+any bound on the physical weights $h,h'$. Restoring the selected means,
+then summing both pairs, gives for $\varepsilon<1$
+
+
+$$
+\frac{a_0^2}{\Delta}\le1+\frac\ell{1-\varepsilon},\qquad
+\frac{e^2}{\Delta}
+\le4\left[\sqrt{p_0\left(1+\frac\ell{1-\varepsilon}\right)}
+             +\sqrt{pK_0}\right]^2.
+\tag{802.11}
+$$
+
+
+As $p\to0$, its limit superior is at most
+$10-8\eta/(1+\eta)<10$, a contradiction. This proves $y\to0$,
+equivalently $q\to0$.
+
+It remains to justify the loss conclusion and the finite assertion (802.2).
+The symmetric product identity must be applied within each *physical
+column*. For the rectangular maps in (802.4), it is exactly
+
+
+$$
+S_jS_j^*-T_jT_j^*
+=\tfrac12\bigl[D_j(S_j+T_j)^*+(S_j+T_j)D_j^*\bigr].
+$$
+
+
+Schatten Hölder and the parallelogram identity therefore give
+
+
+$$
+0\le a_j^2\le4p_j,\qquad
+e\le\sum_{j=0}^1 a_j\sqrt{4p_j-a_j^2}.
+\tag{802.12}
+$$
+
+
+Only the inequality for the sum is asserted: different column errors can
+cancel. No column orthogonality or positivity of their cross products is
+assumed. Applying the same identity to the full normalized amplitudes
+also gives $e^2\le a(4-a)$, where $a=a_0^2+a_1^2$, and always
+$e\le2$.
+
+Here is a uniform finite consequence. It suffices to treat $0<\Delta\le1$,
+since for $\Delta\ge1$, $e^2/\Delta\le4/\Delta\le4<17/2$.
+The rank-one case has score at most eight, so already satisfies (802.2).
+If $\omega\ge\xi$, (802.4) gives $a\le(5/2)\Delta$.
+For $\Delta\le4/5$, monotonicity of $a(4-a)$ up to $a=2$ gives
+
+
+$$
+\frac{e^2}{\Delta}\le10-\frac{25}{4}\Delta.
+$$
+
+
+For $4/5<\Delta\le1$, use $e^2/\Delta\le4/\Delta<5$.
+Both bounds imply (802.2).
+
+Finally suppose $\omega<\xi$, and set $d_j=a_j^2/\Delta$.
+If $d_0<1$, (802.8), $K_0<4$, and the ordinary weighted trace
+bound give
+
+
+$$
+\frac{e^2}{\Delta}
+ \le4\bigl(\sqrt{p_0d_0}+\sqrt{pK_0}\bigr)^2
+ <4(1+17/100)^2<6,
+$$
+
+
+which is sufficient. If $d_0\ge1$, use
+$\sqrt{1-t}\le1-t/2$ on $t=d_0\Delta/(4p_0)\in[0,1]$
+in the dominant term of (802.12), and bound the other term as in §735.
+Equations (802.7)–(802.9) give
+
+
+$$
+\begin{aligned}
+\frac e{2\sqrt\Delta}
+&\le\sqrt{p_0d_0}+\sqrt{pd_1}
+       -\frac{d_0^{3/2}\Delta}{8\sqrt{p_0}}
+ \le\sqrt{5/2}-\frac\Delta8,\\
+\frac{e^2}{\Delta}
+&\le10-\sqrt{5/2}\,\Delta+\frac{\Delta^2}{16}
+ \le10-\frac32\Delta.
+\end{aligned}
+$$
+
+
+The last comparison uses $\Delta\le1$ and
+$\sqrt{5/2}>25/16$, since $640>625$. This completes the proof of
+(802.2), and hence also forces $\Delta_n\to0$ in (802.3). In particular,
+whenever $e^2/\Delta>668/67$, the explicit consequences are
+
+
+$$
+p\le\frac58\left(10-\frac{e^2}{\Delta}\right),\qquad
+\Delta\le\frac23\left(10-\frac{e^2}{\Delta}\right).
+\tag{802.13}
+$$
+
+
+The reference estimate (802.11) supplies the separate quantitative
+subsequence obstruction needed for $q\to0$. $\square$
+
+Thus the simultaneous-collapse hypotheses in §§797–800 are necessary for
+any hypothetical sequence approaching ten in the retained-rank-two problem.
+The angular and endpoint restrictions there may then be applied with their
+own additional hypotheses. The surviving angles and relative rates are subject to the additional
+restrictions in §§797–800. The coefficient-six problem remains open.
+
+The antecedents are in
+Theory pin `e88a8d66573ad2180ac270ae8bcd5a9da27e9384`, Continuation I §90,
+Continuation IX §§727–741, and Continuation X §§797–801. The owner's
+`crossdomain-dec07-round46/necessary-collapse.txt` supplied the three-step
+collapse argument. This independent audit supplies the explicit source
+gap (802.9), quantitative reference obstruction (802.11), and finite-loss
+gap (802.2), while retaining its actual-Petz and true-loss scope. The Lean
+baseline `d7a2f59f8473949f7d68720cc0bed3f7d89af7e7` was read only, including
+PetzSupportedLinearRank, PetzRetainedQubitPairing and the supported strip
+definitions. Exact symbolic replay checks (802.5), rational constants and
+the columnwise symmetric identities on a faithful complex fixture.
+These supplement the paper proof; they are not a Lean proof or official
+acceptance. No shared repository was changed.
+
+## 追加锚（本行以下为增补区）
