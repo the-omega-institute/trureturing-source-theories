@@ -1,0 +1,4 @@
+## 849. Exact Fisher information and sequential power of the attaining tangent
+
+For the doubled physical tangent of Theorem 839.1, write $\rho_* = P\otimes I_2/2$ for the common base, $\mathcal T$ for the first derivative of $A-\mathcal R_B(P)$, and $W=R\otimes J$ for the attaining Hermitian unitary. Here $R$ is the retained reflection and $J$ is the sign on the two environment flags. Put $\mathcal J_\rho(H)=(\rho H+H\rho)/2$.
+
