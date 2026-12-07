@@ -1,0 +1,7 @@
+**Corollary 860.2 (Separated-angle tangent coefficient below six).** At fixed retained data as in §837 with $D\ge14$, the supremum of the positive-loss limiting score over every finite faithful environment and all physical tangents is at most
+$$
+2+4\gamma+\frac{18a}{5}\ \le\ 6-\frac{2a}{5}.
+$$
+
+*Proof.* Use the same Hermitian contraction in the dual of §837 for both terms. The arithmetic pair weights contribute at most $1/2$ to the dual as in Theorem 847.2. The sum of the added terms in Lemma 860.1 is at most $9a/10$, since opposite orientations exchange the off-diagonal entries and the rows of the contraction block have squared norm at most one. The coherence cost is at most $\gamma$. Multiply the resulting bound by four and use $\gamma\le b$. $\square$
+
