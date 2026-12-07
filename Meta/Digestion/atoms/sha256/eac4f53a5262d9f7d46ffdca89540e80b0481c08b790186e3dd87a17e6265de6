@@ -1,0 +1,24 @@
+**Corollary 743.2 (relative strict-score transfer).**  Fix $\eta>0$ and
+set
+$$
+ \gamma_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}>0 .
+$$
+If
+$$
+ \Delta>0,\qquad e^2>(6+\eta)\Delta,\qquad E_C\leq h\Delta,
+ \qquad \sqrt h\leq\gamma_\eta ,
+ \tag{743.4}
+$$
+then
+$$
+ \Delta_C>0,\qquad \frac{e_C^2}{\Delta_C}>6+\eta/2 .
+ \tag{743.5}
+$$
+Indeed, (742.5), contractivity, and (743.2) give
+$e_C\geq e-\sqrt{E_C}>
+\sqrt{6+\eta/2}\sqrt\Delta>0$.  If $\Delta_C=0$, equality in data
+processing for the compressed partial trace gives $\rho_C=Y_C$, a
+contradiction.  Dividing by the actual $0<\Delta_C\leq\Delta$ proves
+(743.5).  The criterion is conditional on the physical input and on the
+bound for $E_C$.
+

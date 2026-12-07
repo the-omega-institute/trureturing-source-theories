@@ -3012,3 +3012,494 @@ If the retained source has rank one, the supported rank-one endpoint bound used 
 These are repo-derived refinements of §§735 and 738–739 at Theory revision `fd2b9512d8ca51461b0de77028f425d2d278c5bc`, using the owner-supplied derivation. Following the theory-volume-template append convention, the single Codex CLI implementation seat prepared the manuscript and replayed the polynomial identities and scalar reductions by local exact arithmetic. The optimal uniform coefficient and the coefficient-six question remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 742. Physical convention and the actual ordinary return
+
+Let $\Phi$ be a finite-dimensional CPTP map whose retained output support
+has dimension at most two.  Let $\rho_{\rm n},\sigma_{\rm n}$ be supported
+states, with
+$\operatorname{supp}\rho_{\rm n}\subseteq\operatorname{supp}\sigma_{\rm n}$.
+Choose one Stinespring isometry $V$ for $\Phi$, and set
+$$
+ \rho=V\rho_{\rm n}V^*,\qquad \sigma=V\sigma_{\rm n}V^*,
+ \qquad
+ P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma .
+$$
+After restricting the retained support, $\rho,\sigma$ are states on
+$R\otimes E$, with $\dim R\le 2$, and $P=\Phi(\rho_{\rm n})$,
+$Q=\Phi(\sigma_{\rm n})$.  Define
+$$
+ B=Q^{-1/2}PQ^{-1/2},\qquad
+ Y=\sigma^{1/2}(B\otimes I_E)\sigma^{1/2},
+$$
+$$
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+ e=\|\rho-Y\|_1 .
+ \tag{742.1}
+$$
+Isometric functional calculus gives
+$Y=V\bigl(\sigma_{\rm n}^{1/2}\Phi^*(B)\sigma_{\rm n}^{1/2}\bigr)V^*$.
+Thus $e$ and $\Delta$ are the native quantities, with the actual
+ordinary Petz return represented in the same dilation.
+
+Let $T:E\to E'$ be any environmental CPTP map and put
+$C=I_R\otimes T$.  Write
+$$
+ \rho_C=C\rho,\quad \sigma_C=C\sigma,\quad
+ Y_C=\sigma_C^{1/2}(B\otimes I_{E'})\sigma_C^{1/2},
+$$
+$$
+ \Delta_C=D(\rho_C\Vert\sigma_C)-D(P\Vert Q),\qquad
+ e_C=\|\rho_C-Y_C\|_1 .
+ \tag{742.2}
+$$
+Since $\operatorname{Tr}_{E'}C=\operatorname{Tr}_E$ on every operator,
+both retained marginals remain exactly $P,Q$, and data processing gives
+$$
+ 0\leq\Delta_C\leq\Delta .
+ \tag{742.3}
+$$
+Every $\Delta$ in this appendix is this true Umegaki loss.
+
+For $s_C=\operatorname{supp}\sigma_C$, the supported completion of the
+ordinary reverse channel is
+$$
+ {\cal R}_C(X)=
+ \sigma^{1/2}C^*\!\left(\sigma_C^{-1/2}X\sigma_C^{-1/2}\right)\sigma^{1/2}
+ +\operatorname{Tr}\!\bigl((I-s_C)X\bigr)\sigma .
+ \tag{742.4}
+$$
+The first term has trace $\operatorname{Tr}(s_CX)$, and the reset term
+has the complementary trace, so ${\cal R}_C$ is CPTP.  It satisfies
+$$
+ {\cal R}_C(\sigma_C)=\sigma,\qquad {\cal R}_C(Y_C)=Y .
+ \tag{742.5}
+$$
+The second identity follows by cancelling the support inverse roots and
+using $C^*(B\otimes I_{E'})=B\otimes I_E$.  No environmental-only
+decoder authority, and no identity $C(Y)=Y_C$, is used here.
+
+## 743. Exact quantum quadratic defect and the decoder inequality
+
+For a positive $S$ on its support define
+$$
+ J_S(X)=S^{1/2}XS^{1/2},\qquad
+ Q_S(X)=\operatorname{Tr}\!\left(X^*S^{-1/2}XS^{-1/2}\right)
+       =\left\|S^{-1/4}XS^{-1/4}\right\|_2^2 .
+$$
+The same notation applies to rectangular blocks with the corresponding
+left and right support weights.  The **source quadratic defect** of $C$
+is
+$$
+ E_C=Q_\sigma(\rho)-Q_{\sigma_C}(C\rho).
+ \tag{743.1}
+$$
+
+**Lemma 743.1 (rank-uniform decoder inequality).**  For every finite CPTP
+$C$ and supported $\rho$,
+$$
+ E_C\geq0,\qquad
+ Q_\sigma\!\left(\rho-{\cal R}_CC\rho\right)\leq E_C,\qquad
+ \left\|\rho-{\cal R}_CC\rho\right\|_1^2\leq E_C .
+ \tag{743.2}
+$$
+There is no rank factor, eigenvalue floor, or retained-likelihood factor.
+
+**Proof.** Restrict input and output to
+$\operatorname{supp}\sigma$ and $\operatorname{supp}\sigma_C$, and
+regard $C$ as a Hilbert–Schmidt map $N$.  With
+$L_S(X)=SX$, $R_S(X)=XS$, and $J_S=(L_SR_S)^{1/2}$, Schwarz for
+the unital adjoint gives
+$$
+ NL_\sigma N^*\leq L_{\sigma_C},\qquad
+ NR_\sigma N^*\leq R_{\sigma_C}.                       \tag{743.3}
+$$
+The positive block
+$\begin{bmatrix}L_\sigma&J_\sigma\\J_\sigma&R_\sigma\end{bmatrix}$
+therefore maps to a block below
+$\begin{bmatrix}L_{\sigma_C}&J_{\sigma_C}\\J_{\sigma_C}&R_{\sigma_C}\end{bmatrix}$.
+For positive commuting $A,D$, the Schur complement gives
+$$
+ Z\leq A^{1/2}(A^{-1/2}DA^{-1/2})^{1/2}A^{1/2}
+ \quad\text{whenever}\quad
+ \begin{bmatrix}A&Z\\Z&D\end{bmatrix}\geq0 .
+$$
+With $A=L_{\sigma_C}$, $D=R_{\sigma_C}$, this yields
+$NJ_\sigma N^*\leq J_{\sigma_C}$.  Hence
+$$
+ W=J_{\sigma_C}^{-1/2}NJ_\sigma^{1/2}
+$$
+is a contraction.  Put $K=W^*W$ and
+$A=J_\sigma^{-1/2}(\rho)$.  Direct multiplication gives
+$$
+ J_\sigma^{-1/2}({\cal R}_CC\rho)=KA,\qquad
+ E_C=\langle A,(I-K)A\rangle .
+$$
+The reset term vanishes on $C\rho$, which is supported on
+$\sigma_C$.  Since $0\leq K\leq I$,
+$\|(I-K)A\|_2^2\leq\langle A,(I-K)A\rangle$, proving the quadratic
+bound and $E_C\geq0$.  Finally, for $H=\rho-{\cal R}_CC\rho$,
+$$
+ \|\sigma^{1/4}H\sigma^{1/4}\|_1
+ \leq \|\sigma^{1/4}\|_4^2\|H\|_2
+ =\|H\|_2 ,
+$$
+and $H$'s weighted Hilbert–Schmidt norm is bounded by $E_C^{1/2}$.
+This proves (743.2). $\square$
+
+**Corollary 743.2 (relative strict-score transfer).**  Fix $\eta>0$ and
+set
+$$
+ \gamma_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}>0 .
+$$
+If
+$$
+ \Delta>0,\qquad e^2>(6+\eta)\Delta,\qquad E_C\leq h\Delta,
+ \qquad \sqrt h\leq\gamma_\eta ,
+ \tag{743.4}
+$$
+then
+$$
+ \Delta_C>0,\qquad \frac{e_C^2}{\Delta_C}>6+\eta/2 .
+ \tag{743.5}
+$$
+Indeed, (742.5), contractivity, and (743.2) give
+$e_C\geq e-\sqrt{E_C}>
+\sqrt{6+\eta/2}\sqrt\Delta>0$.  If $\Delta_C=0$, equality in data
+processing for the compressed partial trace gives $\rho_C=Y_C$, a
+contradiction.  Dividing by the actual $0<\Delta_C\leq\Delta$ proves
+(743.5).  The criterion is conditional on the physical input and on the
+bound for $E_C$.
+
+## 744. Structured reference cores and exact ordinary benchmark transport
+
+Assume the physical environment has
+$$
+ E=\bigoplus_{a=1}^r(F_a\otimes L_a),\qquad \dim F_a=k_a\leq k ,
+$$
+and the **actual lifted reference** has the product-over-label form
+$$
+ \sigma=\bigoplus_{a=1}^r b_a\,\eta_a\otimes\omega_a ,
+ \qquad b_a>0,\quad \sum_a b_a=1,                       \tag{744.1}
+$$
+where $\eta_a$ is a state on $R\otimes F_a$ and $\omega_a$ a state on
+$L_a$.  The $\eta_a$ may be singular, noncommuting, or entangled with
+the retained qubit.  The source $\rho$ is arbitrary on
+$\operatorname{supp}\sigma$, including all within-type and cross-type
+label coherences.
+
+Diagonalize each $\omega_a$, omit zero eigenvalues, and write
+$j=(a,s)$, $w_j=b_a\lambda_{a,s}>0$, with
+$\iota_j:F_a\hookrightarrow E$.  Then
+$$
+ \sigma_{jj}=w_j\eta_a,\qquad \sigma_{ij}=0\ (i\ne j),\qquad
+ X_j=\rho_{jj}.
+$$
+Partition the labels of each type into nonempty cells $g$, and set
+$$
+ W_g=\sum_{j\in g}w_j,\qquad R_g=\sum_{j\in g}X_j .
+$$
+Let $\iota'_g:F_a\hookrightarrow E'$, with
+$E'=\bigoplus_g F_a$, and define
+$$
+ L_j=\iota'_g\iota_j^*,\qquad
+ T(X)=\sum_jL_jXL_j^* .                                  \tag{744.2}
+$$
+After a fixed-state extension on unused directions, $T$ is CPTP.  Its
+lift $C=I_R\otimes T$ preserves both retained marginals exactly and
+$$
+ \rho_C=\bigoplus_g R_g,\qquad
+ \sigma_C=\bigoplus_g W_g\eta_a .                         \tag{744.3}
+$$
+
+The environmental reverse channel is given by
+$$
+ M_j=\sqrt{\frac{w_j}{W_{g(j)}}}\,
+       \iota_j(\iota'_{g(j)})^*,\qquad
+ D(X)=\sum_jM_jXM_j^*.                                    \tag{744.4}
+$$
+The $M_j$ form a CPTP Kraus family.  On the actual supported outputs,
+$D$ agrees with ${\cal R}_C$, including singular $\eta_a$, and
+$$
+ \bar\rho:=D\rho_C,\quad
+ \bar\rho_{jj}=\frac{w_j}{W_{g(j)}}R_{g(j)},\qquad
+ D\sigma_C=\sigma,\quad D Y_C=Y,\quad C Y=Y_C .            \tag{744.5}
+$$
+The last equality is special to (744.1)–(744.2): summing the input
+$j$-blocks of $Y$ in a cell recomputes the output ordinary benchmark
+exactly. Thus forward simulation preserves $P,Q$ and the **actual**
+ordinary benchmark, and the decoder returns the actual benchmark and
+reference exactly. No transported surrogate benchmark is substituted.
+
+## 745. Exact conditional collision variance and true Umegaki accounting
+
+For $j=(a,s)$, define the positive Hermitian conditional matrix
+$$
+ H_j=\eta_a^{-1/4}\frac{X_j}{w_j}\eta_a^{-1/4},\qquad
+ H_g=\sum_{j\in g}\frac{w_j}{W_g}H_j ,
+$$
+and the (ordered-pair) source coherence energy
+$$
+ \Omega=\sum_{i\ne j}
+ \left\|(w_i\eta_{a_i})^{-1/4}\rho_{ij}
+        (w_j\eta_{a_j})^{-1/4}\right\|_2^2 .              \tag{745.1}
+$$
+
+**Theorem 745.1 (exact source conditional variance).**  For the encoder
+and decoder in §744,
+$$
+ E_C
+ =\Omega+\sum_g\sum_{j\in g}w_j\|H_j-H_g\|_2^2
+ =Q_\sigma(\rho-\bar\rho),                               \tag{745.2}
+$$
+and consequently
+$$
+ \|\rho-\bar\rho\|_1^2
+ \leq \Omega+\sum_g\sum_{j\in g}w_j\|H_j-H_g\|_2^2 .       \tag{745.3}
+$$
+
+**Proof.** Blockwise Hilbert–Schmidt orthogonality gives
+$$
+ Q_\sigma(\rho)=\Omega+\sum_jw_j\|H_j\|_2^2,\qquad
+ Q_{\sigma_C}(\rho_C)=\sum_gW_g\|H_g\|_2^2 .
+$$
+Subtracting and using the weighted variance identity in each cell yields
+(745.2).  The diagonal blocks of $\rho-\bar\rho$ have whitened
+coordinates $\sqrt{w_j}(H_j-H_g)$, while its off-diagonal blocks are
+the coherences in (745.1); applying Lemma 743.1 proves (745.3).
+$\square$
+
+The quadratic defect is not the entropy loss.  Let
+$$
+ \rho^d=\bigoplus_jX_j,\quad c=D(\rho\Vert\rho^d),\quad
+ t_j=\operatorname{Tr}X_j,\quad t_g=\sum_{j\in g}t_j ,
+$$
+and, when the denominator is nonzero, $u_j=X_j/t_j$,
+$u_g=R_g/t_g$.  Then the **true removed Umegaki loss** is exactly
+$$
+ \Delta-\Delta_C
+ =c+\sum_{g:t_g>0}t_g
+ D\!\left(\left(\frac{t_j}{t_g}\right)_{j\in g}
+ \middle\Vert\left(\frac{w_j}{W_g}\right)_{j\in g}\right)
+ +\sum_{g:t_g>0}\sum_{j\in g}t_jD(u_j\Vert u_g)
+ \geq0 .                                                  \tag{745.4}
+$$
+Finite pinching gives the required support inclusion; expanding the
+block logarithms makes the common $\eta_a$ terms cancel inside each
+cell, leaving the two classical/quantum conditional charges and $c$.
+Equation (745.4) is a separate exact identity and is not identified with
+(745.2).
+
+## 746. Conditional quadratic-tail compression and its dimension
+
+Assume $\Delta>0$.  Choose any Hermitian baseline $H_a^0$ on
+$\operatorname{supp}\eta_a$, and put
+$$
+ Z_j=\frac{H_j-H_a^0}{\sqrt\Delta}.                       \tag{746.1}
+$$
+The baseline may move with the datum and need not commute with $\eta_a$.
+For each type choose at most $J\ge1$ Hermitian centers
+$c_{a,1},\ldots,c_{a,J}$.  Assign each label to a nearest center,
+break ties once and for all, and let
+$$
+ d_j=\|Z_j-c_{a,\ell(j)}\|_2,\qquad
+ U(L)=\sum_jw_jd_j^2\,\mathbf 1_{\{d_j>L\}},\qquad L>0.    \tag{746.2}
+$$
+This is a conditional tail about moving centers; small reference
+eigenvalues alone are neither retained nor discarded.
+
+**Theorem 746.1 (finite conditional quadratic-tail compressor).**  For
+every $L,\varepsilon>0$, the labels admit a partition into cells for
+which the channel of §744 obeys
+$$
+ \frac{E_C}{\Delta}\leq
+ h:=\frac{\Omega}{\Delta}+\varepsilon^2+U(L),              \tag{746.3}
+$$
+and
+$$
+ \dim E'\leq
+ rkJ\left[
+ \left\lceil\left(1+\frac{2L}{\varepsilon}\right)^{4k^2}\right\rceil+1
+ \right].                                                 \tag{746.4}
+$$
+Only occupied cells are used, so the actual output dimension may be
+smaller.
+
+**Proof.** On the real Hilbert space of Hermitian matrices supported on
+$\eta_a$, whose dimension is $h_a^2$ with
+$h_a=\operatorname{rank}\eta_a\leq2k$, cover the radius-$L$ ball by
+an $\varepsilon$-net of at most
+$(1+2L/\varepsilon)^{h_a^2}$ points.  For every center, labels within
+distance $L$ are assigned to the corresponding net cell; all remaining
+labels assigned to that center form one tail cell, retaining the center
+index.  A representative for a central cell is center plus net point,
+and a tail representative is the center.  Since the weighted mean
+minimizes squared distance,
+$$
+ \sum_g\sum_{j\in g}w_j\|Z_j-Z_g\|_2^2
+ \leq \varepsilon^2\sum_{\rm central\ j}w_j+U(L)
+ \leq \varepsilon^2+U(L).
+$$
+Substitution in (745.2) proves (746.3), and the count of cells, multiplied
+by $\dim F_a\leq k$, gives (746.4).  The construction is a classical
+label partition implemented by environmental Kraus operators; it never
+measures the noncommuting $H_j$'s. $\square$
+
+Combining Theorems 743.2 and 746.1 gives the following conditional
+statement: if a physical datum has $e^2>(6+\eta)\Delta>0$ and the
+right side of (746.3) is at most $\gamma_\eta^2$, then the compressed
+actual score satisfies
+$$
+ \Delta_C>0,\qquad e_C^2/\Delta_C>6+\eta/2,
+ \tag{746.5}
+$$
+with the explicit dimension (746.4).
+
+For a family with fixed $r,k,J$, a sufficient uniform-tail hypothesis is
+$$
+ \lim_{L\to\infty}\sup_n
+ \sum_j w_{n,j}d_{n,j}^2\mathbf1_{\{d_{n,j}>L\}}=0,\qquad
+ \frac{\Omega_n}{\Delta_n}\longrightarrow0 .              \tag{746.6}
+$$
+It permits finitely many arbitrarily distant rare centers.  For every
+fixed relative error $a>0$, it then supplies a finite dimension bound
+independent of $n$ with $E_C/\Delta_n\leq a^2$, after choosing
+$\varepsilon$, $L$, and then $n$.  This is a sufficient criterion,
+not a necessary characterization.
+
+## 747. Repeated experiments at bounded $N\Delta$
+
+**Theorem 747.1 (relative-floor collective transfer).**  Suppose, in
+addition to the setting of §743, that
+$$
+ \rho\geq m\sigma\qquad\text{for some fixed }0<m\leq1 .    \tag{747.1}
+$$
+With $\bar\rho={\cal R}_CC\rho$, root fidelity obeys
+$$
+ F(\rho,\bar\rho)\geq
+ \left(1-\frac{E_C}{8m}\right)_+ .                        \tag{747.2}
+$$
+Consequently the product decoder recovers the source on $N$ copies with
+$$
+ \frac12\left\|\rho^{\otimes N}-\bar\rho^{\otimes N}\right\|_1
+ \leq
+ \sqrt{1-\left(1-\frac{E_C}{8m}\right)_+^{2N}}
+ \leq \min\!\left(1,\sqrt{\frac{NE_C}{4m}}\right).         \tag{747.3}
+$$
+It recovers $\sigma^{\otimes N}$ and $Y^{\otimes N}$ exactly from
+$\sigma_C^{\otimes N}$ and $Y_C^{\otimes N}$, respectively.
+
+**Proof.** Since $\bar\rho\geq m\sigma$, every
+$A_t=\bar\rho+t(\rho-\bar\rho)$ satisfies $A_t\geq m\sigma$.  The
+square-root derivative $U_t$, defined by
+$\sqrt{A_t}U_t+U_t\sqrt{A_t}=\rho-\bar\rho$, obeys
+$$
+ \|U_t\|_2^2\leq\frac14Q_{A_t}(\rho-\bar\rho)
+ \leq\frac{E_C}{4m}.
+$$
+Integrating gives
+$\|\sqrt\rho-\sqrt{\bar\rho}\|_2^2\leq E_C/(4m)$.  Since both states
+have trace one,
+$$
+ \operatorname{Tr}\sqrt\rho\sqrt{\bar\rho}
+ =1-\tfrac12\|\sqrt\rho-\sqrt{\bar\rho}\|_2^2 ,
+$$
+which proves (747.2), after clipping at zero.  Tensor multiplicativity
+of fidelity and the fidelity–trace inequality give the first bound in
+(747.3); Bernoulli's inequality and clipping give the second. $\square$
+
+For the structural compressor, $E_C\leq h\Delta$ from (746.3).  Hence
+for every $N$ with $N\Delta\leq U<\infty$,
+$$
+ \frac12\left\|\rho^{\otimes N}-\bar\rho^{\otimes N}\right\|_1
+ \leq\min\!\left(1,\sqrt{\frac{Uh}{4m}}\right).             \tag{747.4}
+$$
+Forward simulation preserves the two marginals and the actual benchmark
+exactly by (744.3) and (744.5); the reverse statement concerns the same
+ordinary Umegaki benchmark.  Any finite decision problem with losses in
+$[0,1]$ changes by at most the half-trace error in (747.4).
+
+If (746.6) holds for a family, $\Omega_n/\Delta_n\to0$, and (747.1)
+holds with common $m$, then every prescribed $\zeta>0$ and finite
+$U$ admit one finite output dimension bound for all sufficiently large
+$n$ and all $N\Delta_n\leq U$, with error at most $\zeta$.  The
+dimension may depend on $\zeta$; this does not assert one fixed
+dimension with vanishing error for every family.
+
+## 748. Why the conditional tail hypothesis is substantive
+
+The relative floor alone does not imply (746.6).  In the bounded-core
+class, take one core $\eta$, labels
+$$
+ a_i=M^{-2i},\quad b=\frac{a_M^2}{2M},\quad
+ \beta_{i,+}=\beta_{i,-}=\frac{b}{2a_i^2},\quad
+ \beta_0=1-\sum_i\frac b{a_i^2},
+$$
+and source multipliers $x_{i,\pm}=\pm a_i,\ x_0=0$, so
+$\alpha_j=\beta_j(1+x_j)$.  Then
+$$
+ \rho\geq(1-M^{-2})\sigma,\qquad
+ v_M=\sum_j\beta_jx_j^2=\frac{a_M^2}{2},
+$$
+while, for the true scalar loss $\delta_M=D(\alpha\Vert\beta)$,
+$$
+ \frac{v_M}{2}\leq\delta_M
+ \leq\frac{v_M}{2(1-a_1^2)},\qquad
+ \frac{\delta_M}{v_M/2}\longrightarrow1 .                 \tag{748.1}
+$$
+After normalization by $\sqrt{\delta_M}$, every fixed tail threshold
+eventually contains all levels $i\leq M-1$, and
+$$
+ \sum_j\beta_j\|Z_j\|_2^2\mathbf1_{\{\|Z_j\|_2>L\}}
+ \longrightarrow 2
+ \quad\text{for every fixed }L.                            \tag{748.2}
+$$
+Thus even a relative operator-norm perturbation tending to zero does not
+give the required conditional uniform integrability.
+
+Moreover, for any partition into at most $q$ cells, with
+$B_g=\sum_{j\in g}\beta_j$ and
+$\mu_g=\sum_{j\in g}\beta_jx_j$,
+$$
+ \sum_g\frac{\mu_g^2}{B_g}
+ \leq\frac{2qb}{(1-M^{-2})^2},\qquad
+ E_C\geq\left(M-\frac{2q}{(1-M^{-2})^2}\right)b .           \tag{748.3}
+$$
+Since $\delta_M\sim Mb$, every fixed-$q$ compression has a
+nonvanishing relative quadratic defect.  This is the multiscale
+boundary already identified in Continuation II §188, recorded here to
+show exactly why (746.6) is an additional hypothesis.  These examples
+have score at most two; they are not strict-super-six witnesses.
+
+## 749. Exact finite replay and scope
+
+The read-only `../petz/replay.py` uses only Python
+`Fraction` arithmetic (no floating point, solver, build, or network).
+Its existing `../petz/exact-replay.json` records status `passed` with
+$81$ checks.  The faithful fixture has a noncommuting core and retained
+source coherence; the singular fixture verifies support handling.  The
+checks include:
+
+- CPTP normalization of the environmental encoder and decoder;
+- exact preservation of both retained marginals;
+- exact recomputation and reverse transport of the ordinary benchmark;
+- the identity (745.2), the residual bound, and a positive relative floor;
+- the below-six §724 corner audit; and
+- the exact rational multiscale enclosures behind (748.1)–(748.3).
+
+These finite fixtures audit algebra and support conventions only.  They do
+not prove the universal net, entropy, or fidelity statements, and they do
+not provide a strict-super-six input.
+
+The result established here is therefore conditional and scoped: for a
+physical retained-qubit pair having the structured reference form
+(744.1), coherent energy and conditional variance controlled by (746.3),
+and, for the collective statement, a common relative floor (747.1), the
+explicit CPTP encoder has the dimension bound (746.4), preserves the
+actual ordinary benchmark and both retained marginals. Its exact removed Umegaki loss is given by (745.4), and
+transfers source reconstruction through the bounded window $N\Delta=O(1)$.
+No assertion is made that an arbitrary physical pair admits (744.1) or
+(746.6), that a strict-super-six seed exists, or that the unrestricted
+compression problem is solved.
+
+## 追加锚（本行以下为增补区）

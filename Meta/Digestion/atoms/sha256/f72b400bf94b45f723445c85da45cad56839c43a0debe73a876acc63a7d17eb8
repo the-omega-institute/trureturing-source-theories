@@ -1,0 +1,60 @@
+## 744. Structured reference cores and exact ordinary benchmark transport
+
+Assume the physical environment has
+$$
+ E=\bigoplus_{a=1}^r(F_a\otimes L_a),\qquad \dim F_a=k_a\leq k ,
+$$
+and the **actual lifted reference** has the product-over-label form
+$$
+ \sigma=\bigoplus_{a=1}^r b_a\,\eta_a\otimes\omega_a ,
+ \qquad b_a>0,\quad \sum_a b_a=1,                       \tag{744.1}
+$$
+where $\eta_a$ is a state on $R\otimes F_a$ and $\omega_a$ a state on
+$L_a$.  The $\eta_a$ may be singular, noncommuting, or entangled with
+the retained qubit.  The source $\rho$ is arbitrary on
+$\operatorname{supp}\sigma$, including all within-type and cross-type
+label coherences.
+
+Diagonalize each $\omega_a$, omit zero eigenvalues, and write
+$j=(a,s)$, $w_j=b_a\lambda_{a,s}>0$, with
+$\iota_j:F_a\hookrightarrow E$.  Then
+$$
+ \sigma_{jj}=w_j\eta_a,\qquad \sigma_{ij}=0\ (i\ne j),\qquad
+ X_j=\rho_{jj}.
+$$
+Partition the labels of each type into nonempty cells $g$, and set
+$$
+ W_g=\sum_{j\in g}w_j,\qquad R_g=\sum_{j\in g}X_j .
+$$
+Let $\iota'_g:F_a\hookrightarrow E'$, with
+$E'=\bigoplus_g F_a$, and define
+$$
+ L_j=\iota'_g\iota_j^*,\qquad
+ T(X)=\sum_jL_jXL_j^* .                                  \tag{744.2}
+$$
+After a fixed-state extension on unused directions, $T$ is CPTP.  Its
+lift $C=I_R\otimes T$ preserves both retained marginals exactly and
+$$
+ \rho_C=\bigoplus_g R_g,\qquad
+ \sigma_C=\bigoplus_g W_g\eta_a .                         \tag{744.3}
+$$
+
+The environmental reverse channel is given by
+$$
+ M_j=\sqrt{\frac{w_j}{W_{g(j)}}}\,
+       \iota_j(\iota'_{g(j)})^*,\qquad
+ D(X)=\sum_jM_jXM_j^*.                                    \tag{744.4}
+$$
+The $M_j$ form a CPTP Kraus family.  On the actual supported outputs,
+$D$ agrees with ${\cal R}_C$, including singular $\eta_a$, and
+$$
+ \bar\rho:=D\rho_C,\quad
+ \bar\rho_{jj}=\frac{w_j}{W_{g(j)}}R_{g(j)},\qquad
+ D\sigma_C=\sigma,\quad D Y_C=Y,\quad C Y=Y_C .            \tag{744.5}
+$$
+The last equality is special to (744.1)–(744.2): summing the input
+$j$-blocks of $Y$ in a cell recomputes the output ordinary benchmark
+exactly. Thus forward simulation preserves $P,Q$ and the **actual**
+ordinary benchmark, and the decoder returns the actual benchmark and
+reference exactly. No transported surrogate benchmark is substituted.
+

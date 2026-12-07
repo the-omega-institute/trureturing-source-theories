@@ -1,0 +1,14 @@
+The read-only `../petz/replay.py` uses only Python
+`Fraction` arithmetic (no floating point, solver, build, or network).
+Its existing `../petz/exact-replay.json` records status `passed` with
+$81$ checks.  The faithful fixture has a noncommuting core and retained
+source coherence; the singular fixture verifies support handling.  The
+checks include:
+
+- CPTP normalization of the environmental encoder and decoder;
+- exact preservation of both retained marginals;
+- exact recomputation and reverse transport of the ordinary benchmark;
+- the identity (745.2), the residual bound, and a positive relative floor;
+- the below-six §724 corner audit; and
+- the exact rational multiscale enclosures behind (748.1)–(748.3).
+

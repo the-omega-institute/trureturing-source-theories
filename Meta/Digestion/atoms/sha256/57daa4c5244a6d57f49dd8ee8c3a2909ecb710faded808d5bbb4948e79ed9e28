@@ -1,0 +1,52 @@
+**Lemma 743.1 (rank-uniform decoder inequality).**  For every finite CPTP
+$C$ and supported $\rho$,
+$$
+ E_C\geq0,\qquad
+ Q_\sigma\!\left(\rho-{\cal R}_CC\rho\right)\leq E_C,\qquad
+ \left\|\rho-{\cal R}_CC\rho\right\|_1^2\leq E_C .
+ \tag{743.2}
+$$
+There is no rank factor, eigenvalue floor, or retained-likelihood factor.
+
+**Proof.** Restrict input and output to
+$\operatorname{supp}\sigma$ and $\operatorname{supp}\sigma_C$, and
+regard $C$ as a Hilbert–Schmidt map $N$.  With
+$L_S(X)=SX$, $R_S(X)=XS$, and $J_S=(L_SR_S)^{1/2}$, Schwarz for
+the unital adjoint gives
+$$
+ NL_\sigma N^*\leq L_{\sigma_C},\qquad
+ NR_\sigma N^*\leq R_{\sigma_C}.                       \tag{743.3}
+$$
+The positive block
+$\begin{bmatrix}L_\sigma&J_\sigma\\J_\sigma&R_\sigma\end{bmatrix}$
+therefore maps to a block below
+$\begin{bmatrix}L_{\sigma_C}&J_{\sigma_C}\\J_{\sigma_C}&R_{\sigma_C}\end{bmatrix}$.
+For positive commuting $A,D$, the Schur complement gives
+$$
+ Z\leq A^{1/2}(A^{-1/2}DA^{-1/2})^{1/2}A^{1/2}
+ \quad\text{whenever}\quad
+ \begin{bmatrix}A&Z\\Z&D\end{bmatrix}\geq0 .
+$$
+With $A=L_{\sigma_C}$, $D=R_{\sigma_C}$, this yields
+$NJ_\sigma N^*\leq J_{\sigma_C}$.  Hence
+$$
+ W=J_{\sigma_C}^{-1/2}NJ_\sigma^{1/2}
+$$
+is a contraction.  Put $K=W^*W$ and
+$A=J_\sigma^{-1/2}(\rho)$.  Direct multiplication gives
+$$
+ J_\sigma^{-1/2}({\cal R}_CC\rho)=KA,\qquad
+ E_C=\langle A,(I-K)A\rangle .
+$$
+The reset term vanishes on $C\rho$, which is supported on
+$\sigma_C$.  Since $0\leq K\leq I$,
+$\|(I-K)A\|_2^2\leq\langle A,(I-K)A\rangle$, proving the quadratic
+bound and $E_C\geq0$.  Finally, for $H=\rho-{\cal R}_CC\rho$,
+$$
+ \|\sigma^{1/4}H\sigma^{1/4}\|_1
+ \leq \|\sigma^{1/4}\|_4^2\|H\|_2
+ =\|H\|_2 ,
+$$
+and $H$'s weighted Hilbert–Schmidt norm is bounded by $E_C^{1/2}$.
+This proves (743.2). $\square$
+

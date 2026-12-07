@@ -1,0 +1,59 @@
+**Theorem 746.1 (finite conditional quadratic-tail compressor).**  For
+every $L,\varepsilon>0$, the labels admit a partition into cells for
+which the channel of §744 obeys
+$$
+ \frac{E_C}{\Delta}\leq
+ h:=\frac{\Omega}{\Delta}+\varepsilon^2+U(L),              \tag{746.3}
+$$
+and
+$$
+ \dim E'\leq
+ rkJ\left[
+ \left\lceil\left(1+\frac{2L}{\varepsilon}\right)^{4k^2}\right\rceil+1
+ \right].                                                 \tag{746.4}
+$$
+Only occupied cells are used, so the actual output dimension may be
+smaller.
+
+**Proof.** On the real Hilbert space of Hermitian matrices supported on
+$\eta_a$, whose dimension is $h_a^2$ with
+$h_a=\operatorname{rank}\eta_a\leq2k$, cover the radius-$L$ ball by
+an $\varepsilon$-net of at most
+$(1+2L/\varepsilon)^{h_a^2}$ points.  For every center, labels within
+distance $L$ are assigned to the corresponding net cell; all remaining
+labels assigned to that center form one tail cell, retaining the center
+index.  A representative for a central cell is center plus net point,
+and a tail representative is the center.  Since the weighted mean
+minimizes squared distance,
+$$
+ \sum_g\sum_{j\in g}w_j\|Z_j-Z_g\|_2^2
+ \leq \varepsilon^2\sum_{\rm central\ j}w_j+U(L)
+ \leq \varepsilon^2+U(L).
+$$
+Substitution in (745.2) proves (746.3), and the count of cells, multiplied
+by $\dim F_a\leq k$, gives (746.4).  The construction is a classical
+label partition implemented by environmental Kraus operators; it never
+measures the noncommuting $H_j$'s. $\square$
+
+Combining Theorems 743.2 and 746.1 gives the following conditional
+statement: if a physical datum has $e^2>(6+\eta)\Delta>0$ and the
+right side of (746.3) is at most $\gamma_\eta^2$, then the compressed
+actual score satisfies
+$$
+ \Delta_C>0,\qquad e_C^2/\Delta_C>6+\eta/2,
+ \tag{746.5}
+$$
+with the explicit dimension (746.4).
+
+For a family with fixed $r,k,J$, a sufficient uniform-tail hypothesis is
+$$
+ \lim_{L\to\infty}\sup_n
+ \sum_j w_{n,j}d_{n,j}^2\mathbf1_{\{d_{n,j}>L\}}=0,\qquad
+ \frac{\Omega_n}{\Delta_n}\longrightarrow0 .              \tag{746.6}
+$$
+It permits finitely many arbitrarily distant rare centers.  For every
+fixed relative error $a>0$, it then supplies a finite dimension bound
+independent of $n$ with $E_C/\Delta_n\leq a^2$, after choosing
+$\varepsilon$, $L$, and then $n$.  This is a sufficient criterion,
+not a necessary characterization.
+

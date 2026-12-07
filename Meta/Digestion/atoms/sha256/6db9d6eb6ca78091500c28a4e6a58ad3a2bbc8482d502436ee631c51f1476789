@@ -1,0 +1,45 @@
+**Theorem 745.1 (exact source conditional variance).**  For the encoder
+and decoder in §744,
+$$
+ E_C
+ =\Omega+\sum_g\sum_{j\in g}w_j\|H_j-H_g\|_2^2
+ =Q_\sigma(\rho-\bar\rho),                               \tag{745.2}
+$$
+and consequently
+$$
+ \|\rho-\bar\rho\|_1^2
+ \leq \Omega+\sum_g\sum_{j\in g}w_j\|H_j-H_g\|_2^2 .       \tag{745.3}
+$$
+
+**Proof.** Blockwise Hilbert–Schmidt orthogonality gives
+$$
+ Q_\sigma(\rho)=\Omega+\sum_jw_j\|H_j\|_2^2,\qquad
+ Q_{\sigma_C}(\rho_C)=\sum_gW_g\|H_g\|_2^2 .
+$$
+Subtracting and using the weighted variance identity in each cell yields
+(745.2).  The diagonal blocks of $\rho-\bar\rho$ have whitened
+coordinates $\sqrt{w_j}(H_j-H_g)$, while its off-diagonal blocks are
+the coherences in (745.1); applying Lemma 743.1 proves (745.3).
+$\square$
+
+The quadratic defect is not the entropy loss.  Let
+$$
+ \rho^d=\bigoplus_jX_j,\quad c=D(\rho\Vert\rho^d),\quad
+ t_j=\operatorname{Tr}X_j,\quad t_g=\sum_{j\in g}t_j ,
+$$
+and, when the denominator is nonzero, $u_j=X_j/t_j$,
+$u_g=R_g/t_g$.  Then the **true removed Umegaki loss** is exactly
+$$
+ \Delta-\Delta_C
+ =c+\sum_{g:t_g>0}t_g
+ D\!\left(\left(\frac{t_j}{t_g}\right)_{j\in g}
+ \middle\Vert\left(\frac{w_j}{W_g}\right)_{j\in g}\right)
+ +\sum_{g:t_g>0}\sum_{j\in g}t_jD(u_j\Vert u_g)
+ \geq0 .                                                  \tag{745.4}
+$$
+Finite pinching gives the required support inclusion; expanding the
+block logarithms makes the common $\eta_a$ terms cancel inside each
+cell, leaving the two classical/quantum conditional charges and $c$.
+Equation (745.4) is a separate exact identity and is not identified with
+(745.2).
+

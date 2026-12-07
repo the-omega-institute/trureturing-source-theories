@@ -1,0 +1,45 @@
+## 748. Why the conditional tail hypothesis is substantive
+
+The relative floor alone does not imply (746.6).  In the bounded-core
+class, take one core $\eta$, labels
+$$
+ a_i=M^{-2i},\quad b=\frac{a_M^2}{2M},\quad
+ \beta_{i,+}=\beta_{i,-}=\frac{b}{2a_i^2},\quad
+ \beta_0=1-\sum_i\frac b{a_i^2},
+$$
+and source multipliers $x_{i,\pm}=\pm a_i,\ x_0=0$, so
+$\alpha_j=\beta_j(1+x_j)$.  Then
+$$
+ \rho\geq(1-M^{-2})\sigma,\qquad
+ v_M=\sum_j\beta_jx_j^2=\frac{a_M^2}{2},
+$$
+while, for the true scalar loss $\delta_M=D(\alpha\Vert\beta)$,
+$$
+ \frac{v_M}{2}\leq\delta_M
+ \leq\frac{v_M}{2(1-a_1^2)},\qquad
+ \frac{\delta_M}{v_M/2}\longrightarrow1 .                 \tag{748.1}
+$$
+After normalization by $\sqrt{\delta_M}$, every fixed tail threshold
+eventually contains all levels $i\leq M-1$, and
+$$
+ \sum_j\beta_j\|Z_j\|_2^2\mathbf1_{\{\|Z_j\|_2>L\}}
+ \longrightarrow 2
+ \quad\text{for every fixed }L.                            \tag{748.2}
+$$
+Thus even a relative operator-norm perturbation tending to zero does not
+give the required conditional uniform integrability.
+
+Moreover, for any partition into at most $q$ cells, with
+$B_g=\sum_{j\in g}\beta_j$ and
+$\mu_g=\sum_{j\in g}\beta_jx_j$,
+$$
+ \sum_g\frac{\mu_g^2}{B_g}
+ \leq\frac{2qb}{(1-M^{-2})^2},\qquad
+ E_C\geq\left(M-\frac{2q}{(1-M^{-2})^2}\right)b .           \tag{748.3}
+$$
+Since $\delta_M\sim Mb$, every fixed-$q$ compression has a
+nonvanishing relative quadratic defect.  This is the multiscale
+boundary already identified in Continuation II §188, recorded here to
+show exactly why (746.6) is an additional hypothesis.  These examples
+have score at most two; they are not strict-super-six witnesses.
+
