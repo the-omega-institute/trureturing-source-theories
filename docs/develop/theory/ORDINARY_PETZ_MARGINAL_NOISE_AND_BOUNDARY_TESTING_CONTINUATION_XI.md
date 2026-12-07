@@ -4015,16 +4015,44 @@ on high and low columns respectively. Their common minimum $\ell_*$ tends to inf
 
 The mixed Schur remainder is controlled as in §890. Indeed the reference-only bound on $V^*(M+\xi I)^{-1}V$ is $Ct^2\bigoplus_j\operatorname{diag}(a_j,h^2b_j)\le Ct^2 N$. It follows from the bridge factors $\sqrt{a_j},\sqrt{b_j}$, the two main resolvent scales, and Cauchy–Schwarz on the two contributions. The relative Hilbert–Schmidt norm of the bridge is $O(t)$ by the same factorizations and the lower comparison of $N$ with its diagonal. Thus $\int W_\xi^*W_\xi\,d\xi\le Ct^2I$, with $W_\xi$ the Schur remainder factor of Lemma 871.1. The cost of its mixed term is at most $Ct^2\|X\|_2^2$.
 
-For the reverse payment use the baseline factor $G_T=\sqrt P Q^{-1/2}\sqrt{B_T}$ in the bottom term, up to the cost $Ct^2(\mathcal H+\mu)$ by Theorem 889.1 and the squared triangle estimate of §885. A bound on each flag by a scalar multiple of $\operatorname{diag}(a_j,b_j)$ in its spectral basis is unnecessary. Instead compare the main inverse from below by its original retained diagonal scales and keep its high-main contribution. On flag $j$ this keeps the reverse bridge $th g_j$ paired with the original low retained vector $v_{\rm ret}$. In the resulting squared tail factor one can use the lower floor of $P$ and keep just the original low row of $R_h\sqrt{N_j}(N_j+\xi I)^{-1}v_{\rm ret}$, where $R_h=\operatorname{diag}(1,h^{-1})$. For $0\le\xi\le\beta_j^-$ this row has modulus
+For the reverse payment write $N_\xi=N+\xi I$ and $F_\xi=M+\xi I-VN_\xi^{-1}V^*$. Then $W_\xi=F_\xi^{-1/2}VN_\xi^{-1}$. For the baseline factor $G_T=\sqrt P Q^{-1/2}\sqrt{B_T}$ the squared triangle inequality gives
+
+$$
+\int\operatorname{Tr}A_T W_\xi^*W_\xi\,d\xi
+\ge \tfrac12\int\|W_\xi G_T^*\|_2^2\,d\xi
+-\operatorname{Tr}\!\left[(\sqrt{A_T}-G_T^*)^*
+  \left(\int W_\xi^*W_\xi\,d\xi\right)(\sqrt{A_T}-G_T^*)\right].
+$$
+
+The error is at most $Ct^2(\mathcal H+\mu)$ by Theorem 889.1 and $\|\sqrt{A_T}-G_T^*\|_2=\|\sqrt{A_T}-G_T\|_2$. Let $\Pi_H$ be the original high main projection. For $\xi\le1$, the inverse order $F_\xi^{-1}\ge(M+\xi I)^{-1}\ge c\Pi_H$ follows from the retained diagonal comparison for $M$. Apply it by congruence with $VN_\xi^{-1}G_T^*$. Since $G_T^*G_T\ge p_{\min}\sqrt N R_h^2\sqrt N$, this gives
+
+$$
+\|W_\xi G_T^*\|_2^2
+\ge c p_{\min}\bigl\|R_h\sqrt N N_\xi^{-1} V^*\Pi_H\bigr\|_2^2
+\ge c p_{\min} t^2 h^2\sum_j\|g_j\|^2
+ \left|\langle v_{\rm ret}, R_h\sqrt{N_j}(N_j+\xi I)^{-1}v_{\rm ret}\rangle\right|^2 .
+$$
+
+The last step keeps only the original low row in each flag. The forward bridge is absent from $V^*\Pi_H$. For $0\le\xi\le\beta_j^-$ the retained row has modulus
 $$
 h^{-1}\sum_{\sigma=\pm}
 \frac{\sqrt{\beta_j^\sigma}}{\beta_j^\sigma+\xi}
 |\langle v_{\rm ret},e_{j,\sigma}\rangle|^2
 \ \ge\ \frac{c}{h\sqrt{\beta_j^-}} .
 $$
-The two summands have the same sign, and $|\langle v_{\rm ret},e_{j,-}\rangle|$ is bounded below. Integrating on the indicated interval retains $R_{b,j}=c_bt^2\|g_j\|^2$ with a fixed $c_b>0$. The original forward bridge is supported on the low main output and does not enter this high-main lower bound.
+The two summands have the same sign, and $|\langle v_{\rm ret},e_{j,-}\rangle|$ is bounded below. Integrate each nonnegative summand over its own interval $[0,\beta_j^-]$ to retain $R_{b,j}=c_bt^2\|g_j\|^2$ with a fixed $c_b>0$. The estimate uses no spectral order lower bound on the physical source tail.
 
-Rotate both the main graph and the flags for the entropy calculation. Temporarily keep only the diagonal blocks of the main graph rotation on the incoming bridges as in §890. For the weighted main curve $f_L(\xi)+f_H(\xi)$ of a tail spectral column, put $u=f_L(0)$ and $v=f_H(0)$. For $\beta\le h^2$ use the two-scale formula of §890 with $K=\log(h^2/\beta)$. The integral of the curve is $Ku+(K+\Lambda)v+O(\|u\|+\|v\|)$ and its squared integral is $K\|u+v\|^2+\Lambda\|v\|^2+O((\|u\|+\|v\|)^2)$.
+Rotate both the main graph and the flags for the entropy calculation. Temporarily keep only the diagonal blocks of the main graph rotation on the incoming bridges as in §890. For the weighted main curve $f_L(\xi)+f_H(\xi)$ of a tail spectral column, put $u=f_L(0)$ and $v=f_H(0)$. For $\beta\le h^2$ use the two-scale formula of §890 with $K=\log(h^2/\beta)$ and $L=K+\Lambda$. The linear integral $k$ has leading term $Ku+Lv$ with error $O(\|u\|+\|v\|)$. The top quadratic $T$ has leading term $K\|u+v\|^2+\Lambda\|v\|^2$. At source weight $\ell$ the following is the completed coefficient after subtracting $\|k\|^2/\ell$:
+
+$$
+\frac{K(\ell-K)}{\ell}\|u\|^2
++\frac{2K(\ell-L)}{\ell}\operatorname{Re}\langle u,v\rangle
++\frac{L(\ell-L)}{\ell}\|v\|^2
++O\!\left((\|u\|+\|v\|)^2+
+\frac{\|Ku+Lv\|}{\ell}(\|u\|+\|v\|)\right).
+$$
+
+This follows by expanding the norm square and using $\ell\ge1$ for small $r$. In deep high columns $L=\ell_{a,j}+O(1)$, so the error is $O((\|u\|+\|v\|)^2)$. In low columns $K=\ell_{b,j}+O(1)$, so the extra error from the linear integral has size at most $C(\Lambda/\ell_{b,j})\|v\|(\|u\|+\|v\|)$, which is covered by the displayed low-column deficit below.
 
 In a high tail column $\|u\|\asymp t\|f_j\|/h$ and $\|v\|\le Ct h\theta_j\|g_j\|$. For deep columns $K>\sqrt{\ell_*}$, one has $K+\Lambda=\ell_{a,j}+O(1)$. The leading mixed terms cancel in the completed quadratic exactly as in §890. The retained forward budget $R_{f,j}$ is a uniformly growing multiple of $\|u\|^2$, and the negative $O(\|v\|^2)$ is $o(R_{b,j})$. Both fitted-center terms are negligible in unweighted norm at their retained scales. For shallow high columns the low-main linear squared norm divided by $\ell_{a,j}$ is $o(T_L)$, with $T_L$ its top quadratic. The high-main contaminant has quadratic and weighted linear squared costs bounded by $C\|v\|^2(1+\log(1/a_j))$. Shallowness implies $\log(1/a_j)\le C(1+\Lambda)$ as in §890, so these costs and mixed terms are negligible relative to $T_L+R_{b,j}$. Retain $R_{f,j}=T_L$ in this case. Its low-main resolvent comparison uses the actual $\beta_j^+$, with the flag projection factor $1+O(\epsilon_h)$, so it pays the same forward trace budget from §864. Also, by Lemma 864.2 in shallow columns and the growing coefficient in deep columns,
 $$
@@ -4052,7 +4080,25 @@ $$
 \Delta\ge(1-Ct^2)\mathcal H+(1-o(1))\mathscr E .
 $$
 
-For the normalized root, rotate the tail only and use a commuting row weight whose values are $1+\sqrt{\rho_j}$ on its high flag eigenvector and $h^{-1}$ on its low eigenvector, with the original $R_h$ on the main rows. Multiplication into the actual normalized rows is uniformly bounded. Indeed the actual row weight of the high eigenvector is at most $C(1+\theta_j/h)\le C(1+\sqrt{\rho_j})$, and that of the low eigenvector is at most $C h^{-1}$. The weighted Sylvester bound of §879 in the rotated coordinates therefore controls the relative remainder in the actual rows. It applies because the main and bridge perturbations have relative Hilbert–Schmidt norm $O(t)$ at the baseline consisting of the retained pinching of the main block and the coherent tail.
+For the normalized root, rotate the tail only and use a commuting row weight $T_h$ with values $1+\sqrt{\rho_j}$ on its high flag eigenvector and $h^{-1}$ on its low eigenvector, with the original $R_h$ on the main rows. If $U_j=\left(\begin{smallmatrix}c_j&-\overline{s_j}\\s_j&c_j\end{smallmatrix}\right)$ is the flag unitary, the left multiplier from the weighted spectral rows to the actual normalized rows is the block
+
+$$
+R_h U_j T_{h,j}^{-1}
+=\begin{pmatrix}
+c_j/(1+\sqrt{\rho_j})&-h\overline{s_j}\\
+s_j/(h(1+\sqrt{\rho_j}))&c_j
+\end{pmatrix}.
+$$
+
+Since $|s_j|\le C h\sqrt{\rho_j}$, its operator norm is uniformly bounded. The per-flag weights themselves can diverge. To see why the Sylvester remainder is nevertheless uniform, write $R$ for the rotated baseline, $W$ for the perturbation, $J=\sqrt{R+W}-\sqrt R$, and $Y$ for the linear Sylvester term, all in the rotated coordinates. The main and bridge factorizations give $\|R^{-1/2}WR^{-1/2}\|_2\le Ct$, as in the Schur estimate above. Lemma 877.1 gives $\|J R^{-1/2}\|_\infty\le Ct$. Since $T_h$ commutes with $R$, the entrywise Sylvester estimate of §879 gives
+
+$$
+\|T_h(J-Y)\|_2\le\|T_h J^2 R^{-1/2}\|_2
+\le Ct\|T_h J\|_2
+\le Ct\bigl(\|T_h Y\|_2+\|T_h(J-Y)\|_2\bigr).
+$$
+
+Absorb the last term. The multiplier just displayed and the right unitary then give the same relative remainder in the actual rows, with constant independent of the largest flag ratio.
 
 The leading forward high-tail root on the main low rows has size at most $Ct\|f_j\|/(h+\sqrt{a_j})$, against $R_{f,j}$. Its tail adjoint row gains $h(1+\sqrt{\rho_j})\le h+\sqrt{\epsilon_h}$. The rotated forward low-tail root is at most $Ct\sqrt{\rho_j}\|f_j\|$ in either weighted row, negligible by the bound against $(\epsilon_h+r)R_{f,j}$. The reverse high-tail contamination is at most $Ct(h\sqrt{\epsilon_h}+\epsilon_h)\|g_j\|$ in either row. The reverse principal low-tail row is $O(t\|g_j\|)$ and its linear return gains $\sqrt r$ from the baseline normalized tail factor, as in §890. Its main high adjoint row is $O(th\|g_j\|)$. Thus only the main and shallow high-tail forward terms can contribute at leading order. The left row change is the identity on the main part, and its remaining right unitary identification with the spectral tail leaves the single contraction budget in Corollary 864.3 unchanged. Its sum is at most $3/2$.
 
