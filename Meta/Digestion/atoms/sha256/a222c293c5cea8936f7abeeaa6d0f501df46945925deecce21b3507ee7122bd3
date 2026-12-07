@@ -1,0 +1,154 @@
+**Theorem 20.1 (Sharp quadratic rate for the full game).**
+There is $C_R<\infty$ such that for every $N\ge1$,
+
+$$
+\frac{h-2A_0}{192(N+2)^2}
+\ \le\ L_N-L\ \le\ \frac{C_R}{N^2},
+\qquad h=R-b,\quad A_0=1/3-b.
+$$
+
+The upper bound also holds for the upper limiting rate of each
+physical path passing the length-$N$ tests. In particular the
+upper bound allows the macros $C,D$ as well as $A,B$.
+
+**Proof.** The lower bound is Theorem 19.1. Write $v_e=w_e/t$
+for the normalized centered fee in §18, where
+$t=(h-2A_0)/(2-b)>0$. Then
+
+$$
+v_B=b,\qquad v_A=-(1-b),\qquad v_C\le v_D<-2b .
+$$
+
+Take $0<\delta\le\min(1-3b,-2b-v_D)$. The finite proof of
+§18 in fact gives, for every complete macro word with
+nonconstant product,
+
+$$
+\sum_e v_e\le C-\delta\,\#\{C,D\},\qquad C=4+6b.
+\tag{20.1}
+$$
+
+To see the strict margin, before the first $BBB$ the number
+of $B$ macros is at most twice the number of other macros
+plus two. Each other macro contributes at most $-2b-\delta$.
+Including the first $BBB$ adds $3b$. In the varying-coordinate
+potential proof for the suffix, each $C,D$ step has potential
+change at least $-2b$. Thus such steps have a surplus of at
+least $\delta$ over their normalized fee. The full potential
+change is bounded above by $4+b$. The same counting estimate
+handles a word with no $BBB$. This proves (20.1).
+
+We next bound the range of the second coordinate after a long
+substring using only $A,B$. The first step makes both coordinates
+nonnegative, and the formulas (18.1) give $0\le y\le1$ after the
+second step. On $[0,1]$ subsequent $A,B$ steps clip the
+translation by $b-1,b$, respectively, to $[0,1]$. For $r$ such
+steps write $\sigma_j=jb-\#A\text{ in the first }j\text{ steps}$
+for the cumulative translations, including $\sigma_0=0$.
+If the output has positive range, its diameter over $[0,1]$ is
+
+$$
+1-\left(\max_{0\le j\le r}\sigma_j-
+           \min_{0\le j\le r}\sigma_j\right).
+\tag{20.2}
+$$
+
+Indeed the composition is continuous, piecewise affine and
+nondecreasing. Its derivative is one precisely on the interior
+of the interval where all prefix translations remain in $[0,1]$.
+A clipping plateau at any step makes the later derivative zero.
+Integrating the derivative gives (20.2), with zero diameter
+when the interval has zero length. The positive diameter is
+bounded by the largest empty circular gap among the $r+1$
+points $jb$ modulo one, since the interval of real values
+$\sigma_j$ projects to an arc containing the sample.
+
+For a direct gap bound write
+$p_n+q_n\sqrt2=(1+\sqrt2)^{2n+1}$, $n\ge0$.
+The integers $p_n,q_n$ are odd and coprime, since
+$p_n^2-2q_n^2=-1$. The rational $(p_n-q_n)/(2q_n)$ has
+reduced denominator $q_n$ and is within $1/q_n^2$ of $b$.
+Also $q_{n+1}=2p_n+3q_n<6q_n$. Choose the largest
+$q_n\le r$ for $r\ge1$. The first $q_n$ sample points
+are within $1/q_n$ of their partners on the uniform
+$q_n$-grid. The largest empty gap is at most
+$3/q_n\le18/r$. It follows that an $A,B$ substring of
+length $\ell\ge3$ has $y$ output diameter at most
+$18/(\ell-2)$ over all finite incoming rows. If it ends
+in $B$ and $\ell\ge3$, its output $x$ is exactly
+$a+1/2$ for all incoming rows. The first $A$ or $B$
+gives $x\ge a$ by its column differences, the second
+gives $x\ge2a>1/2$, and every subsequent one retains
+that lower bound.
+
+Fix an integer $K$ with $\delta(K+1)>3C+1$. Put
+$m=\lfloor N/4\rfloor$, taking $N$ large enough that
+$m\ge12(K+1)$. Group successive macros into blocks of $m$.
+The reset loop is forbidden. Call a block good if it has
+at most $K$ occurrences of $C,D$. Each other block has
+centered normalized fee at most $-(2C+1)$ by (20.1),
+because its physical length is at most $N$.
+
+Each good block contains an $A,B$ substring of length at
+least $(m-K)/(K+1)$. There are no three consecutive $A$
+macros under these tests. The first $A$ sends $y$ to
+$[0,b]$, the second sends it to zero and gives $x\ge2a$,
+and the third therefore has constant projective output.
+Choose a cut at the last $B$ in the long $A,B$ substring.
+Its preceding $A,B$ substring inside the same block has
+length $\ell\ge(m-K)/(K+1)-2$, so $\ell-2\ge
+m/[2(K+1)]$. This cut has output $x=a+1/2$ and its $y$
+output lies in an interval $I$ of diameter at most $D/m$,
+where $D=36(K+1)$. The interval is a property of the
+substring applied to arbitrary finite incoming rows.
+Choose any one point $\bar y\in I$, using the closed
+range interval if an endpoint is a limit.
+
+Consider consecutive good blocks. The word from the start
+of the first chosen substring through the second cut has
+physical length at most $4m\le N$, so it has nonconstant
+projective product. Choose an affine interval of incoming
+rows as in §18 on which the final output varies. At both
+cuts the first coordinate is fixed. The second coordinate
+varies, since losing all projective variation at the
+earlier cut would make the final output constant. The
+potential argument of §18 starts at that cut with the
+surviving $y$ coordinate, and ends with the $y$ coordinate
+at the next cut. It therefore gives
+
+$$
+\sum_{\text{between cuts}}v_e
+\le y_{\mathrm{next}}-y_{\mathrm{old}}
+\le\bar y_{\mathrm{next}}-\bar y_{\mathrm{old}}+2D/m .
+\tag{20.3}
+$$
+
+A different input witness is allowed for each neighboring
+pair because both endpoint ranges have diameter at most
+$D/m$ and refer to the same fixed substrings.
+
+On a maximal consecutive run of good blocks the
+$\bar y$ differences telescope and cost at most one,
+as the selected coordinates lie in $[0,1]$. The initial
+and final pieces of the run each cost at most $C$ by
+(20.1). Its entire centered fee is thus at most
+$2C+1$ plus $2D/m$ per link between good blocks. There
+are at most one more good runs than bad blocks. Each
+bad block pays the entire constant $2C+1$, so the total
+centered normalized fee through $J$ whole blocks is at
+most $2C+1+2DJ/m$. A final partial block has physical
+length at most $2m$ and cost at most $C$ by (20.1).
+An unfinished final $B$ adds one bounded term. The
+constant zero-state Bob walk is legal, so the offline
+score is bounded above by these same fees. Physical
+time per complete block is at least $m$. The upper
+limiting excess rate is at most $2tD/m^2=O_R(N^{-2})$.
+For the finitely many smaller $N$ enlarge $C_R$ using
+the full value $V$ of §17. $\square$
+
+The proof applies the exact finite window conditions to the
+physical words and retains an arbitrary initial Bob score row
+in the projective witness. The factor obstruction is for this
+primitive Q6.1 family.
+[Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+

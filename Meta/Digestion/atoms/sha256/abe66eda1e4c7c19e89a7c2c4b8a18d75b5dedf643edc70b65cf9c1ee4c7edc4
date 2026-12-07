@@ -1,0 +1,6 @@
+## 20. Sharp convergence of the finite physical factor tests
+
+Use $L_N$, $L$, $a$, $b$ and the six-edge game of §§18–19, with
+each $B$ macro taking two physical steps. All constants below can
+depend on the fixed reward parameter $R\ge1$.
+
