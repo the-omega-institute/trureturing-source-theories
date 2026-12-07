@@ -690,3 +690,131 @@ $$
 In the reference basis, the return has off-diagonal block $\langle q_0,Pq_1\rangle\sqrt{\tau_1}\sqrt{\tau_0}$, since the factors $q_j$ cancel from the two reference square roots and the inverse marginal. Subtracting from the source gives off-diagonal block $s\sqrt{1-s^2}$ times the matrix inside the trace norm in the assertion. Each diagonal difference is $O(s^2)$ in trace norm. The Hermitian matrix with only the two off-diagonal blocks $T,T^*$ has trace norm $2\|T\|_1$, so the limit follows. With $X_i=\sqrt{\tau_i}$ the matrix in question is $p_0(X_0-X_1)X_0+pX_1(X_0-X_1)$, of trace norm at most $\|X_0-X_1\|_2$. Each relative entropy in $d_p$ is at least $\|X_0-X_1\|_2^2$. For faithful states this last inequality follows by Jensen applied to their mixed spectral probability law, giving $D(\tau_i\Vert\tau_{1-i})\ge -2\log\operatorname{Tr}(X_0X_1)\ge 2-2\operatorname{Tr}(X_0X_1)$. Thus the limiting coefficient is at most four. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 834. The source off-diagonal BKM defect with its retained trace constraint
+
+For positive scalars use the continuous logarithmic mean $L(x,y)=(x-y)/(\log x-\log y)$. Let $a+b=1$, $a,b>0$,. Set $\ell=L(a,b)$ and define
+$$
+M(x,y)=L(ax,by),\qquad
+R(x,y)=\partial_x M(1,1)x+\partial_y M(1,1)y,qquad
+C(x,y)=\frac{1+4a}{12}x+\frac{1+4b}{12}y.
+$$
+
+**Lemma 834.1 (Affine bound for the logarithmic-mean Schur complement).** For all $x,y>0$,
+$$
+(M-\ell\sqrt{xy})^2\le(R-M)(C-M).
+$$
+Here $R\ge M$, with strict inequality when $x\ne y$, and $C\ge M$. The affine majorant $C$ touches the continuous Schur complement $M+(M-\ell\sqrt{xy})^2/(R-M)$ with matching first derivatives at $x=y$.
+
+*Proof.* Both sides are homogeneous and invariant under swapping $(a,x)$ with $(b,y)$. First assume $a<b$, put $y=1$ and write $D=\log(b/a)>0$, $u=(\ell-a)/D$ and $\beta=(1+4a)/12$. Let $M_r=M(r,1)$, so $R(r,1)=\ell+u(r-1)$ and $C(r,1)=1/2+\beta(r-1)$. The integral $M(x,y)=\int_0^1 a^s b^{1-s} x^s y^{1-s}\,ds$ proves $R\ge M$ and strictness off the diagonal by the weighted arithmetic-geometric mean inequality. Differentiating $(D-\log r)M_r=b-ar$ at $r=1$, and writing $h=\ell-2u>0$, gives
+$$
+M_1=\ell,\quad M'_1=u,\quad M''_1=-h/D,\quad
+M'''_1=(-3h/D-3u+2\ell)/D .
+$$
+The quotient in the Schur complement extends analytically at one because its numerator and denominator vanish to order two with nonzero denominator coefficient. Its value there is $hD/2$ and its first derivative is $(hD/2)(1/D+(\ell/6-u)/h)$, by the second-order Taylor expansion of $M_r-\ell\sqrt r$ and the third-order expansion of $R-M$. Using $D\ell=b-a$ and $Du=\ell-a$ gives value $1/2$ and derivative $\beta$ for the full Schur complement.
+
+Set $r=t^2$, and abbreviate $R=R(t^2,1)$, $C=C(t^2,1)$. Define the polynomials $P(t)=RC-\ell^2t^2$ and $Q(t)=(R+C-2\ell t)(b-at^2)$. Let $H(t)=P(t)(D-2\log t)-Q(t)$. At $t=1$ it has a zero of order at least four, by the value and slope of the Schur complement and the double zero of $R-M$. At $T=\sqrt{b/a}>1$ both terms in $H$ vanish.
+
+Write $P(t)=P_0+P_2t^2+P_4t^4$. Its coefficients satisfy $P_0=(\ell-u)(1/2-\beta)$, $P_4=u\beta$ and $P_2\ge-\ell^2$. The integral defining $M$ gives $u/\ell\le1/2$ by pairing $s$ with $1-s$ under the decreasing weight $a^s b^{1-s}$. Also
+$$
+\frac{Du}{\ell}=1-\frac{D}{e^D-1}\ge\frac{D}{D+2}\ge\frac12\tanh(D/2)=\frac{D\ell}{2}.
+$$
+The first inequality uses $e^D-1\ge D+D^2/2$. For the second, use $\tanh(D/2)\le\min(D/2,1)$ and split at $D=2$. Thus $u\ge\ell^2/2$. Since $\beta\ge1/12$, $1/2-\beta\ge1/4$ and $\ell-u\ge\ell/2$, we obtain $144P_0P_4\ge3\ell^3/4>\ell^4$ from $\ell\le1/2$. Thus $24P_0+4P_2t^2+24P_4t^4>0$ for $t>0$. The degree of $Q$ is at most four and direct differentiation gives
+$$
+H^{(5)}(t)=-2t^{-5}(24P_0+4P_2t^2+24P_4t^4)<0.
+$$
+The Hermite remainder at the nodes $1,1,1,1,T$ yields $H(t)=H^{(5)}(\xi)(t-1)^4(t-T)/5!$ for a positive $\xi$ between the nodes and $t$. It follows that $H(t)/(D-2\log t)>0$ for $t\notin\{1,T\}$. The ratio is exactly $RC-\ell^2t^2-(R+C-2\ell t)M(t^2,1)$. Continuity treats $1,T$. Expanding this expression gives the desired inequality. Since $R-M>0$ off the diagonal it also proves $C\ge M$ there. On the diagonal $C=1/2\ge\ell$. When $a=b$, continuity of $M$, $R$ and $C$ in $(a,b)$ proves the inequality. In that case $M_r-\ell\sqrt r=O((r-1)^2)$ and $R-M_r$ still has a strict quadratic zero, so the quotient has zero value and derivative at one. The value and derivative of $M_r$ are then $1/2$ and $1/4$. Homogeneity gives the matching derivative in the other variable. $\square$
+
+**Theorem 834.2 (The constrained BKM sector and its trace error).** Let $\tau_0,\tau_1$ be faithful density matrices on any common finite environment, with eigenvalues $x_m,y_n$ and orthonormal eigenvectors $u_m,v_n$. For an arbitrary environment matrix $J$ let $J_{mn}=\langle u_m,Jv_n\rangle$, $z=\operatorname{Tr}J$, and
+$$
+E_J=\sum_{m,n}\frac{|J_{mn}|^2}{L(a x_m,b y_n)}-\frac{|z|^2}{\ell}.
+$$
+For every environment test matrix $W$,
+$$
+\left|\operatorname{Tr}W^*(J-z\sqrt{\tau_0}\sqrt{\tau_1})\right|^2
+\le E_J
+\left[
+\frac{1+4a}{12}\operatorname{Tr}(\tau_0 WW^*)+
+\frac{1+4b}{12}\operatorname{Tr}(\tau_1 W^*W)
+\right].
+$$
+In particular the squared trace norm of this sector is at most $E_J/2$.
+
+*Proof.* Put $U_{mn}=\langle u_m,v_n\rangle$, $g_{mn}=\sqrt{x_m y_n}$, $M_{mn}=M(x_m,y_n)$ and $R_{mn}=R(x_m,y_n)$. The marginal trace is $z=\sum\overline{U_{mn}}J_{mn}$. The two normalized spectra and unitarity of $U$ give $\sum R_{mn}|U_{mn}|^2=\ell$, while $d=\sum M_{mn}|U_{mn}|^2\le\ell$. If $d<\ell$, invert the positive quadratic form $M^{-1}-UU^*/\ell$ on vectorized entries. Its inverse is $M+MUU^*M/(\ell-d)$. For the test functional on $J-zgU$, let $c=\langle gU,W\rangle$ in the Hilbert–Schmidt inner product. Its exact dual cost is
+$$
+\sum M_{mn}|W_{mn}|^2-\ell|c|^2+
+\frac{|\langle (M-\ell g)U,W\rangle|^2}{\ell-d}.
+$$
+Use Cauchy–Schwarz with weight $R-M$ and $\sum(R-M)|U|^2=\ell-d$. Lemma 834.1 bounds the fractional term by $\sum(C-M)|W|^2$. Terms with $R=M$ have $M-\ell g=0$. If $d=\ell$, equality in the weighted arithmetic-geometric bound gives $gU=MU/\ell$ on the support of $U$. The energy is then exactly $\sum |J-zgU|^2/M$ by expansion, so Cauchy–Schwarz gives the smaller dual cost $\sum M|W|^2\le\sum C|W|^2$. In both cases evaluate the affine weight in the two eigenbases, and take the supremum over contractions for the trace norm. $\square$
+
+## 追加锚（本行以下为增补区）
+
+## 835. The physical Petz tangent at a regular retained alignment
+
+Keep the qubit partial trace and ordered retained reference eigenvalues $q_0=1-q,q_1=q$ of §833. In the retained reference basis write
+$$
+B=\begin{pmatrix}q_0\tau_0&\sqrt{qq_0}\,K^*\\
+\sqrt{qq_0}\,K&q\tau_1\end{pmatrix},\qquad
+A=\begin{pmatrix}a\tau_0+E_0&J\\J^*&b\tau_1+E_1\end{pmatrix},
+$$
+where $a=\operatorname{Tr}A_{00}$, $b=\operatorname{Tr}A_{11}=1-a$ and the $E_j$ have zero trace. The normalized conditionals $\tau_j$ are density matrices and $z=\operatorname{Tr}J$ is the off-diagonal entry of the source marginal $P$.
+
+**Theorem 835.1 (Regular reference collapse at angle of order the square root of the loss).** Suppose $q\to0$, $\Delta>0$ tends to zero, and the smaller source eigenvalue tends to $p_*\in(0,1/2)$. Assume both normalized reference conditionals have eigenvalues at least a fixed $\epsilon>0$ and $s=O(\sqrt\Delta)$ at one of the retained alignments in §833. Then
+$$
+\frac{e^2}{\Delta}\le 4+2b+o(1).
+$$
+In particular the limiting bound is at most $6-2p_*$. The relative rates of $q$ and $\Delta$ are arbitrary. The two faithful conditionals can be different and can fail to commute.
+
+*Proof.* Put $t=\sqrt\Delta$, $h=\sqrt{q/q_0}$. Proposition 832.1 and Theorem 826.1 give $\|X-P^{1/2}V\|_2=O(t)$ and $\|Y_{10}\|_2=O(\sqrt q\,t)$ for $V=Q^{-1/2}Y$. From $B=Y^2$ and $\|Y\|_\infty\le1$ we obtain $\|K\|_2=O(t)$. Also $z=O(s)=O(t)$ by the retained alignment. In what follows the retained source blocks stay bounded below, and the floor $\epsilon$ also bounds the environment dimension. All estimates can therefore be taken in Hilbert–Schmidt norm or trace norm with constants depending only on the floors.
+
+Here is the block expansion, including its dependence on $h$. Write $B/q_0=\bigl(\begin{smallmatrix}\tau_0&hK^*\\hK&h^2\tau_1\end{smallmatrix}\bigr)$. Its upper spectral subspace is the graph of $hG$, with
+$$
+K+h^2\tau_1G=G\tau_0+h^2GK^*G,qquad
+G=K\tau_0^{-1}+O(h^2\|K\|_2).
+$$
+The equation has a unique small solution by the implicit function theorem, since at $h=0$ its derivative in $G$ is right multiplication by $-\tau_0$. The constants are uniform on the compact set of faithful conditionals and the formula for the remainder follows from the equation and $G=O(\|K\|_2)$. The graph and its orthogonal complement have isometries $(I,hG)^\intercal(I+h^2G^*G)^{-1/2}$ and $(-hG^*,I)^\intercal(I+h^2GG^*)^{-1/2}$. The graph compression is $H=\tau_0+O(h^2\|K\|_2^2)$. The complementary compression is $h^2S$, where
+$$
+S=(I+h^2GG^*)^{-1/2}
+[\tau_1-GK^*-KG^*+G\tau_0G^*]
+(I+h^2GG^*)^{-1/2}
+=\tau_1-K\tau_0^{-1}K^*+O(h^2\|K\|_2^2).
+$$
+Both $H,S$ are faithful with a uniform floor for small $h,t$.
+
+Applying the square root in the two compressions and conjugating back gives
+$$
+V_{00}=\sqrt{\tau_0}+O(h^2t^2),\qquad
+V_{11}=\sqrt{\tau_1}+O(t^2),\qquad
+V_{10}=K\tau_0^{-1/2}+O(ht),\qquad V_{01}=O(ht).
+$$
+For instance the leading lower-left term of the square root of $B/q_0$ comes from $hG\sqrt H$, which becomes $K\tau_0^{-1/2}+O(h^2t)$ upon dividing by $h$. The lower compression contributes $O(ht)$ after this division. The two diagonal estimates follow from the bounds on $H,S$ and the quadratic graph rotations. Now $\|X-P^{1/2}V\|_2=O(t)$ and $z=O(t)$ imply $A=\operatorname{diag}(a\tau_0,b\tau_1)+O(t)$, by approximating $X$ by $\operatorname{diag}(\sqrt{a\tau_0},\sqrt{b\tau_1})$ and squaring. In particular $E_0,E_1,J=O(t)$.
+
+For the logarithm use the same graph and the two blocks $\log H$, $2\log h+\log S$, plus the scalar $\log q_0$. Relative to $B^{\rm d}=\operatorname{diag}(q_0\tau_0,q\tau_1)$ the upper log diagonal differs by $O(h^2(1+|\log h|)t^2)$, the lower log diagonal differs by $-D\log_{\tau_1}[K\tau_0^{-1}K^*]+O(h^2(1+|\log h|)t^2+t^4)$, and the log off-diagonal block is $O(h(1+|\log h|)t)$. These follow by multiplying the two graph isometries with their log blocks and Taylor expanding the logarithm of $S$ on the uniform floor. The log off-diagonal block pairs with $J=O(t)$, so it is $o(t^2)$ in the loss. Using $\operatorname{Tr}\tau_1D\log_{\tau_1}[F]=\operatorname{Tr}F$, we obtain
+$$
+\operatorname{Tr}A(\log B^{\rm d}-\log B)=b\operatorname{Tr}K\tau_0^{-1}K^*+o(t^2).
+$$
+
+For $F$ Hermitian let $g_D(F,F)=\operatorname{Tr} F\,D\log_D[F]$. The pinched loss is
+$$
+D(A\Vert B^{\rm d})-D(P\Vert Q)
+=\operatorname{Tr}A\log A-\operatorname{Tr}P\log P-\sum_j\operatorname{Tr}A_{jj}\log\tau_j.
+$$
+Taylor expansion at $A^{\rm d}_*=\operatorname{diag}(a\tau_0,b\tau_1)$ and $P^{\rm d}_*=\operatorname{diag}(a,b)$ gives zero constant and linear terms. The off-diagonal divided differences are reciprocals of logarithmic means, and the marginal off-diagonal is $z$. The eigenvalue floors bound the third-order remainders uniformly. Consequently,
+$$
+\Delta=\tfrac12 g_{a\tau_0}(E_0,E_0)+\tfrac12 g_{b\tau_1}(E_1,E_1)+E_J+
+b\operatorname{Tr}K\tau_0^{-1}K^*+o(t^2),
+$$
+with $E_J$ as in Theorem 834.2. These four terms are nonnegative.
+
+The Petz return is $V^*PV$. The diagonal leading residuals are $E_0,E_1$ and its upper-right leading residual is
+$$
+J-z\sqrt{\tau_0}\sqrt{\tau_1}-b\tau_0^{-1/2}K^*\sqrt{\tau_1}.
+$$
+The trace norm of the error in this expansion is $o(t)$ by the expansion of $V$ and $z=O(t)$. Take a Hermitian contraction as the trace test and write its diagonal blocks as $W_0,W_1$ and its upper-right block as $U$. Let $x=\operatorname{Tr}\tau_0 UU^*$ and $y=\operatorname{Tr}\tau_1 U^*U$. In the dual expression for $e/2$, the diagonal terms have combined squared dual cost at most $(a\operatorname{Tr}\tau_0W_0^2+b\operatorname{Tr}\tau_1W_1^2)/2$. This follows from the divided-difference formula and the upper bound of the logarithmic mean by the arithmetic mean. The off-diagonal source term has squared dual cost at most $(1+4a)x/12+(1+4b)y/12$ by Theorem 834.2. The coherent reference term has squared dual cost $by$ by Hilbert–Schmidt Cauchy–Schwarz in $K\tau_0^{-1/2}$. Since the square of the Hermitian test is at most the identity, the sum of these three costs is at most
+$$
+\tfrac12(1-ax-by)+\tfrac{1+4a}{12}x+\tfrac{1+4b}{12}y+by
+\le 1+b/2.
+$$
+Here $0\le x,y\le1$ and the two affine coefficients sum to $1/2$. Direct-sum Cauchy–Schwarz uses the four energies above and yields the desired bound. $\square$
+
+## 追加锚（本行以下为增补区）

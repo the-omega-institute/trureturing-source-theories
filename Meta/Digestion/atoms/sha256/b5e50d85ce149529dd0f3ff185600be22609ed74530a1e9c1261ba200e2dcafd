@@ -1,0 +1,9 @@
+## 834. The source off-diagonal BKM defect with its retained trace constraint
+
+For positive scalars use the continuous logarithmic mean $L(x,y)=(x-y)/(\log x-\log y)$. Let $a+b=1$, $a,b>0$,. Set $\ell=L(a,b)$ and define
+$$
+M(x,y)=L(ax,by),\qquad
+R(x,y)=\partial_x M(1,1)x+\partial_y M(1,1)y,qquad
+C(x,y)=\frac{1+4a}{12}x+\frac{1+4b}{12}y.
+$$
+

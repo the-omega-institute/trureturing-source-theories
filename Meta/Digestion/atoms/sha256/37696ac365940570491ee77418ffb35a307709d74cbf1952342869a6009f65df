@@ -1,0 +1,22 @@
+**Theorem 834.2 (The constrained BKM sector and its trace error).** Let $\tau_0,\tau_1$ be faithful density matrices on any common finite environment, with eigenvalues $x_m,y_n$ and orthonormal eigenvectors $u_m,v_n$. For an arbitrary environment matrix $J$ let $J_{mn}=\langle u_m,Jv_n\rangle$, $z=\operatorname{Tr}J$, and
+$$
+E_J=\sum_{m,n}\frac{|J_{mn}|^2}{L(a x_m,b y_n)}-\frac{|z|^2}{\ell}.
+$$
+For every environment test matrix $W$,
+$$
+\left|\operatorname{Tr}W^*(J-z\sqrt{\tau_0}\sqrt{\tau_1})\right|^2
+\le E_J
+\left[
+\frac{1+4a}{12}\operatorname{Tr}(\tau_0 WW^*)+
+\frac{1+4b}{12}\operatorname{Tr}(\tau_1 W^*W)
+\right].
+$$
+In particular the squared trace norm of this sector is at most $E_J/2$.
+
+*Proof.* Put $U_{mn}=\langle u_m,v_n\rangle$, $g_{mn}=\sqrt{x_m y_n}$, $M_{mn}=M(x_m,y_n)$ and $R_{mn}=R(x_m,y_n)$. The marginal trace is $z=\sum\overline{U_{mn}}J_{mn}$. The two normalized spectra and unitarity of $U$ give $\sum R_{mn}|U_{mn}|^2=\ell$, while $d=\sum M_{mn}|U_{mn}|^2\le\ell$. If $d<\ell$, invert the positive quadratic form $M^{-1}-UU^*/\ell$ on vectorized entries. Its inverse is $M+MUU^*M/(\ell-d)$. For the test functional on $J-zgU$, let $c=\langle gU,W\rangle$ in the Hilbert–Schmidt inner product. Its exact dual cost is
+$$
+\sum M_{mn}|W_{mn}|^2-\ell|c|^2+
+\frac{|\langle (M-\ell g)U,W\rangle|^2}{\ell-d}.
+$$
+Use Cauchy–Schwarz with weight $R-M$ and $\sum(R-M)|U|^2=\ell-d$. Lemma 834.1 bounds the fractional term by $\sum(C-M)|W|^2$. Terms with $R=M$ have $M-\ell g=0$. If $d=\ell$, equality in the weighted arithmetic-geometric bound gives $gU=MU/\ell$ on the support of $U$. The energy is then exactly $\sum |J-zgU|^2/M$ by expansion, so Cauchy–Schwarz gives the smaller dual cost $\sum M|W|^2\le\sum C|W|^2$. In both cases evaluate the affine weight in the two eigenbases, and take the supremum over contractions for the trace norm. $\square$
+
