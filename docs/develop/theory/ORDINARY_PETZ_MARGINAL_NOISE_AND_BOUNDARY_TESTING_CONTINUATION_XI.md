@@ -260,3 +260,89 @@ The logistic estimate gives $w^2+v^2\le\mathcal L-\Sigma+o(\Delta)$ by Hilbert�
 In particular, there is a dimension-independent neighborhood of $(a,q,\Delta)=(0,0,0)$ on the positive-loss sector with a uniform strict score gap below six. To see this, set the score threshold at the midpoint between six and the displayed constant. A datum exceeding that threshold in every such neighborhood would give a sequence contradicting Theorem 825.1.
 
 ## 追加锚（本行以下为增补区）
+
+## 826. The coherent cross term in reference collapse
+
+Use the model of §823 with $p_0=1-p$, $q_0=1-q$, and $X=\sqrt A$, $Y=\sqrt B$. Suppose $p\ge p_*>0$, $q\to0$, and $0<\Delta\to0$. For each retained reference projection $Q_j$ define the full column discrepancy $D_j=XQ_j-P^{1/2}Q_jY/\sqrt{q_j}$. Define the Hermitian matrices
+$$
+G=X(D_0Q_0+D_1Q_1)+(D_0Q_0+D_1Q_1)^*X,\qquad
+H=\frac{XP^{1/2}Q_1YQ_0+Q_0YQ_1P^{1/2}X}{\sqrt q}.
+$$
+
+**Theorem 826.1 (Bound for the projected columns and coherent residual).** Put $u=\sqrt{p_0/p}$, $c(u)=\min\{1/12,7/(24u)\}$, and $\alpha(p)=(17+2p_0p)/12-c(u)$. Along every sequence as above,
+$$
+\begin{aligned}
+\|A-YP_QY-(G-H)\|_1&=o(\sqrt\Delta),\qquad
+P_Q=Q^{-1/2}PQ^{-1/2},\\
+\frac{\|G\|_1}{2\sqrt\Delta}&\le\sqrt{\alpha(p)}+o(1),\\
+\frac{\|H\|_1}{2\sqrt\Delta}&\le
+\sqrt{\operatorname{Tr}_{\rm ret}(P^2Q_1)}\,\frac{\|Q_1YQ_0\|_2}{\sqrt{q\Delta}} .
+\end{aligned}
+$$
+In particular the ordinary Petz score has limsup at most $35/6$ when $\|Q_1YQ_0\|_2^2=o(q\Delta)$. This includes references commuting with $Q$. No uniform joint ranks or spectral floors are required.
+
+*Proof.* Group by reference column with the smaller representative $h_j=\log(p/q_j)$ and the two frequencies $h_j,h_j+a$, where $a=\log(p_0/p)$ is bounded by the lower bound on $p$. The representative difference is $b=\log(q_0/q)\to\infty$. For each group let $D_{J,j}$ be its selected part in the mixed joint eigenbasis, with nearest-representative selection and the empty selection when a joint eigenvalue is zero.
+
+The two-doublet source and logistic estimates of Theorem 824.2 apply with representative distance $b$ and internal gap $a$. If $A_{ij}$ and $B_{ij}$ are the source and reference amplitudes of the respective cell, they give a discarded grouped source array of norm $O(\sqrt{\Delta/b})$ and a discarded source slope array of norm $O(\sqrt{b\Delta})$. Here the slope is $a$ times the coefficient of the larger frequency. The full grouped discrepancies have norm $O(\sqrt\Delta)$, and the two full group logistic energies sum to at most $\mathcal L+o(\Delta)$. The estimates depend on the bounded internal gap and the escaping representative distance. The placement of the groups in source rows or reference columns leaves the scalar Gram estimates valid. On zero-reference columns the same lower-boundary estimate follows from support inclusion as in §824.
+
+Write $S=P^{1/2}Q^{-1/2}Y$ and $D=X-S=D_0+D_1$. The Gram expansion $A-S^*S=XD+D^*X-D^*D$ has quadratic term $O(\Delta)$ in trace norm. The physical cross blocks satisfy
+$$
+D_1Q_0=-P^{1/2}Q_1YQ_0/\sqrt q,\qquad
+D_0Q_1=-P^{1/2}Q_0YQ_1/\sqrt{q_0}.
+$$
+The source floor and group norm bound give $\|Q_1YQ_0\|_2\le\sqrt{q/p}\|D_1\|_2=O(\sqrt{q\Delta})$. By Hermiticity of $Y$, the opposite root block has the same Hilbert–Schmidt norm. Thus $\|XD_0Q_1\|_1=O(\sqrt{q\Delta})$, which yields the first assertion. The last assertion follows by Schatten Hölder from $\|XP^{1/2}Q_1\|_2^2=\operatorname{Tr}_{\rm ret}(P^2Q_1)$.
+
+We bound the projected columns jointly. On positive pairs, the reference amplitude discarded from group $j$ at $\beta\ge h_j+b/2$ is bounded entrywise by $e^{-b/4}$ times the sum of the absolute grouped source coefficient and a fixed multiple of the absolute source slope. Its full norm is therefore $o(\sqrt\Delta)$, with the zero joint cases as in §824. The remaining amplified part has Hilbert–Schmidt norm $O(\sqrt\Delta)$ by its representation as masked grouped source minus masked discrepancy. On positive source rows its frequency satisfies $\beta\le h_j-b/2$. Lemma 822.1 with the physical projection $Q_j$ bounds its projected trace norm by
+$$
+e^{h_j/2-b/4}\sqrt{\operatorname{Tr}(BQ_j)}\,O(\sqrt\Delta)
+=\sqrt p\,e^{-b/4}O(\sqrt\Delta).
+$$
+Consequently $\|X(D_j-D_{J,j})Q_j\|_1=o(\sqrt\Delta)$ for each $j$. The weighted trace bound applies to the projection on the right for any positive $B$, including $B$ with coherent blocks.
+
+For each selected group set $x_j=\beta-h_j$. The negative tail $x_j<-T$ has projected trace contribution $O(e^{-T/2}\sqrt\Delta)$ by Lemma 822.1, using $e^{h_j}q_j=p$. On $x_j>T=4096/h$ use the five-coordinate lower-boundary window argument of §824 for fixed small $h>0$. In the lower group selection gives $x_j\le b/2$. In the upper group the other representative is below the selected one. Thus the three scaled representatives have the required separations from the native frequency over each positive tail. The bound $O(h\Delta)$ for the squared grouped source and $h$-scaled slope implies a trace tail $O((\sqrt h+e^{-T/2}/\sqrt h)\sqrt\Delta)$ by the same reference-to-source amplitude estimate and Hölder. This proves compact trace localization for both projected columns, with the sequence limit taken first.
+
+For the two compact selected sets, restrict the positive Hardy integrals from Lemma 817.1 to their disjoint union. In each set use the compact Hardy decoupling of Theorem 824.2, with the other group shifted by $+b$ or $-b$. Its uniform Riemann–Lebesgue estimate applies to both signs. The disjoint sets share the same Hardy budget $\mathcal R$. The full compact Hardy energies are obtained by first taking the sequence limit at fixed lower-boundary truncation and then removing the truncation. Adding the corresponding nonnegative restricted logistic energies gives a sum of two-frequency energies $E$ at most $\Delta+o(\Delta)$ for fixed $T$.
+
+On the compact selected pairs of each group use Lemma 824.1 with $r_j=e^{-x_j/2}$ and $u=\sqrt{p_0/p}$. Its reference probability parameter is $u^2/(1+u^2)=p_0$. The pointwise bound on the selected grouped discrepancy is therefore $|D_{J,j}|^2\le ((17+p_0r_j^2)/12-c(u))E$. In the trace dual of the sum pair the $j$th group's $XD_{J,j}$ with $WQ_j$ for a single contraction $W$. Weighted Cauchy–Schwarz over both selected sets bounds the squared pairing by the preceding total energy times
+$$
+\sum_j\sum_{J=j}|(WQ_j)_{mn}|^2
+\left[
+  \left(\frac{17}{12}-c(u)\right)\lambda_m
+  +\frac{p_0e^{h_j}}{12}\mu_n
+\right].
+$$
+For each fixed source row, summing on all reference columns and then over $j$ gives $\sum_j\|Q_jW^*u_m\|^2\le1$. For a fixed reference column, the source row sum for group $j$ is at most $\|Q_jv_n\|^2$, so its reference-weighted total contributes at most $p_0e^{h_j}q_j/12$. This bounds the complementary weight by $\alpha(p)$. Taking the supremum over $W$ and removing the trace tails gives the claimed bound for $G$, since adding an adjoint costs at most a factor of two. Finally $\alpha(p)\le35/24$ and the coherence hypothesis makes $H=o(\sqrt\Delta)$ in trace norm. $\square$
+
+**Proposition 826.2 (A faithful two-flag family with a leading coherent residual).** Fix $0<p<1/2$. There are faithful joint qubit and binary flag states at every $0<q<1/2$ and $0<t<1$, with retained marginals $P=\operatorname{diag}(p_0,p)$ and $Q=\operatorname{diag}(q_0,q)$, for which, as $q,t\to0$,
+$$
+\frac{\Delta}{t^2}\to p,\qquad
+\frac{\|Q_1YQ_0\|_2^2}{q\Delta}\to\frac1p,\qquad
+\frac{\|G\|_1}{\sqrt\Delta}\to0,\qquad
+\frac{e^2}{\Delta}\to4p .
+$$
+Thus the amplified coherent term alone can carry the leading trace error at a fixed, strictly nonuniform source spectrum.
+
+*Proof.* Use two orthogonal equiprobable flags with conditional source $P$ in both flags and conditional references
+$$
+B_\pm=\begin{pmatrix}q_0&\pm\sqrt{qq_0}\,t\\
+\pm\sqrt{qq_0}\,t&q\end{pmatrix}.
+$$
+Then $A=P/2\oplus P/2$ and $B=B_+/2\oplus B_-/2$. Their retained marginals are exactly $P,Q$ and their joint matrices are faithful by the positive determinants. Both conditional references have smaller eigenvalue $z$ with
+$$
+q-z=\frac{2qq_0 t^2}{\sqrt{(1-2q)^2+4qq_0t^2}+1-2q}.
+$$
+Thus $(q-z)/(qt^2)\to1$ and $z/q\to1$. If $s^2$ is the squared overlap of the small reference eigenvector with the first retained coordinate, then $s^2=(q-z)/(1-2z)=O(qt^2)$. Computing the true loss with the two equally weighted flags gives
+$$
+\Delta=p_0\log\frac{q_0}{1-z}+p\log\frac qz
+ +(p_0-p)s^2\log\frac{1-z}{z}.
+$$
+The first and last terms are $O(qt^2)$ and $O(qt^2|\log q|)$, respectively, and the middle term is $(p+o(1))t^2$.
+
+Set $d=\sqrt{qq_0(1-t^2)}$. The positive square root of $B_\pm$ is $(B_\pm+dI)/\sqrt{1+2d}$ by its characteristic equation. Therefore $\|Q_1YQ_0\|_2^2=qq_0t^2/(1+2d)$. The matrix $H$ has zero diagonal in both flags and off-diagonal entries of modulus $p\sqrt{q_0}\,t/(2\sqrt{1+2d})$, so $\|H\|_1/t\to2p$. The projected discrepancies under multiplication by $X$ are diagonal, with entries equal to $p_j(1-(q_j+d)/\sqrt{q_j(1+2d)})/2$ in each flag. The square-root identity gives
+$$
+1-\frac{(q_j+d)^2}{q_j(1+2d)}
+=\frac{q_{1-j}t^2}{1+2d}.
+$$
+All diagonal discrepancies are thus $O(t^2)$ and $\|G\|_1=o(\sqrt\Delta)$. The first conclusion of Theorem 826.1 shows that $A-YP_QY$ differs from $-H$ by $o(\sqrt\Delta)$. This gives the claimed score limit. $\square$
+
+## 追加锚（本行以下为增补区）
