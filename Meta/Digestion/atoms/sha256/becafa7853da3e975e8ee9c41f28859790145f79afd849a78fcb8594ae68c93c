@@ -1,0 +1,31 @@
+## 749. Exact finite replay and scope
+
+The read-only `../petz/replay.py` uses only Python
+`Fraction` arithmetic (no floating point, solver, build, or network).
+Its existing `../petz/exact-replay.json` records status `passed` with
+$81$ checks.  The faithful fixture has a noncommuting core and retained
+source coherence; the singular fixture verifies support handling.  The
+checks include:
+
+- CPTP normalization of the environmental encoder and decoder;
+- exact preservation of both retained marginals;
+- exact recomputation and reverse transport of the ordinary benchmark;
+- the identity (745.2), the residual bound, and a positive relative floor;
+- the below-six §724 corner audit; and
+- the exact rational multiscale enclosures behind (748.1)–(748.3).
+
+These finite fixtures audit algebra and support conventions only.  They do
+not prove the universal net, entropy, or fidelity statements, and they do
+not provide a strict-super-six input.
+
+The result established here is therefore conditional and scoped: for a
+physical retained-qubit pair having the structured reference form
+(744.1), coherent energy and conditional variance controlled by (746.3),
+and, for the collective statement, a common relative floor (747.1), the
+explicit CPTP encoder has the dimension bound (746.4), preserves the
+actual ordinary benchmark and both retained marginals. Its exact removed Umegaki loss is given by (745.4), and
+transfers source reconstruction through the bounded window $N\Delta=O(1)$.
+No assertion is made that an arbitrary physical pair admits (744.1) or
+(746.6), that a strict-super-six seed exists, or that the unrestricted
+compression problem is solved.
+

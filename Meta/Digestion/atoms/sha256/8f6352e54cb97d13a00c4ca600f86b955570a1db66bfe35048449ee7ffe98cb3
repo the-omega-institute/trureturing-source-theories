@@ -1,0 +1,57 @@
+**Theorem 747.1 (relative-floor collective transfer).**  Suppose, in
+addition to the setting of §743, that
+$$
+ \rho\geq m\sigma\qquad\text{for some fixed }0<m\leq1 .    \tag{747.1}
+$$
+With $\bar\rho={\cal R}_CC\rho$, root fidelity obeys
+$$
+ F(\rho,\bar\rho)\geq
+ \left(1-\frac{E_C}{8m}\right)_+ .                        \tag{747.2}
+$$
+Consequently the product decoder recovers the source on $N$ copies with
+$$
+ \frac12\left\|\rho^{\otimes N}-\bar\rho^{\otimes N}\right\|_1
+ \leq
+ \sqrt{1-\left(1-\frac{E_C}{8m}\right)_+^{2N}}
+ \leq \min\!\left(1,\sqrt{\frac{NE_C}{4m}}\right).         \tag{747.3}
+$$
+It recovers $\sigma^{\otimes N}$ and $Y^{\otimes N}$ exactly from
+$\sigma_C^{\otimes N}$ and $Y_C^{\otimes N}$, respectively.
+
+**Proof.** Since $\bar\rho\geq m\sigma$, every
+$A_t=\bar\rho+t(\rho-\bar\rho)$ satisfies $A_t\geq m\sigma$.  The
+square-root derivative $U_t$, defined by
+$\sqrt{A_t}U_t+U_t\sqrt{A_t}=\rho-\bar\rho$, obeys
+$$
+ \|U_t\|_2^2\leq\frac14Q_{A_t}(\rho-\bar\rho)
+ \leq\frac{E_C}{4m}.
+$$
+Integrating gives
+$\|\sqrt\rho-\sqrt{\bar\rho}\|_2^2\leq E_C/(4m)$.  Since both states
+have trace one,
+$$
+ \operatorname{Tr}\sqrt\rho\sqrt{\bar\rho}
+ =1-\tfrac12\|\sqrt\rho-\sqrt{\bar\rho}\|_2^2 ,
+$$
+which proves (747.2), after clipping at zero.  Tensor multiplicativity
+of fidelity and the fidelity–trace inequality give the first bound in
+(747.3); Bernoulli's inequality and clipping give the second. $\square$
+
+For the structural compressor, $E_C\leq h\Delta$ from (746.3).  Hence
+for every $N$ with $N\Delta\leq U<\infty$,
+$$
+ \frac12\left\|\rho^{\otimes N}-\bar\rho^{\otimes N}\right\|_1
+ \leq\min\!\left(1,\sqrt{\frac{Uh}{4m}}\right).             \tag{747.4}
+$$
+Forward simulation preserves the two marginals and the actual benchmark
+exactly by (744.3) and (744.5); the reverse statement concerns the same
+ordinary Umegaki benchmark.  Any finite decision problem with losses in
+$[0,1]$ changes by at most the half-trace error in (747.4).
+
+If (746.6) holds for a family, $\Omega_n/\Delta_n\to0$, and (747.1)
+holds with common $m$, then every prescribed $\zeta>0$ and finite
+$U$ admit one finite output dimension bound for all sufficiently large
+$n$ and all $N\Delta_n\leq U$, with error at most $\zeta$.  The
+dimension may depend on $\zeta$; this does not assert one fixed
+dimension with vanishing error for every family.
+

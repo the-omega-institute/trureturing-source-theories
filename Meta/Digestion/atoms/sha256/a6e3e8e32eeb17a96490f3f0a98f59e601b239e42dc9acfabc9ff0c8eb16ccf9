@@ -1,0 +1,66 @@
+## 742. Physical convention and the actual ordinary return
+
+Let $\Phi$ be a finite-dimensional CPTP map whose retained output support
+has dimension at most two.  Let $\rho_{\rm n},\sigma_{\rm n}$ be supported
+states, with
+$\operatorname{supp}\rho_{\rm n}\subseteq\operatorname{supp}\sigma_{\rm n}$.
+Choose one Stinespring isometry $V$ for $\Phi$, and set
+$$
+ \rho=V\rho_{\rm n}V^*,\qquad \sigma=V\sigma_{\rm n}V^*,
+ \qquad
+ P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma .
+$$
+After restricting the retained support, $\rho,\sigma$ are states on
+$R\otimes E$, with $\dim R\le 2$, and $P=\Phi(\rho_{\rm n})$,
+$Q=\Phi(\sigma_{\rm n})$.  Define
+$$
+ B=Q^{-1/2}PQ^{-1/2},\qquad
+ Y=\sigma^{1/2}(B\otimes I_E)\sigma^{1/2},
+$$
+$$
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+ e=\|\rho-Y\|_1 .
+ \tag{742.1}
+$$
+Isometric functional calculus gives
+$Y=V\bigl(\sigma_{\rm n}^{1/2}\Phi^*(B)\sigma_{\rm n}^{1/2}\bigr)V^*$.
+Thus $e$ and $\Delta$ are the native quantities, with the actual
+ordinary Petz return represented in the same dilation.
+
+Let $T:E\to E'$ be any environmental CPTP map and put
+$C=I_R\otimes T$.  Write
+$$
+ \rho_C=C\rho,\quad \sigma_C=C\sigma,\quad
+ Y_C=\sigma_C^{1/2}(B\otimes I_{E'})\sigma_C^{1/2},
+$$
+$$
+ \Delta_C=D(\rho_C\Vert\sigma_C)-D(P\Vert Q),\qquad
+ e_C=\|\rho_C-Y_C\|_1 .
+ \tag{742.2}
+$$
+Since $\operatorname{Tr}_{E'}C=\operatorname{Tr}_E$ on every operator,
+both retained marginals remain exactly $P,Q$, and data processing gives
+$$
+ 0\leq\Delta_C\leq\Delta .
+ \tag{742.3}
+$$
+Every $\Delta$ in this appendix is this true Umegaki loss.
+
+For $s_C=\operatorname{supp}\sigma_C$, the supported completion of the
+ordinary reverse channel is
+$$
+ {\cal R}_C(X)=
+ \sigma^{1/2}C^*\!\left(\sigma_C^{-1/2}X\sigma_C^{-1/2}\right)\sigma^{1/2}
+ +\operatorname{Tr}\!\bigl((I-s_C)X\bigr)\sigma .
+ \tag{742.4}
+$$
+The first term has trace $\operatorname{Tr}(s_CX)$, and the reset term
+has the complementary trace, so ${\cal R}_C$ is CPTP.  It satisfies
+$$
+ {\cal R}_C(\sigma_C)=\sigma,\qquad {\cal R}_C(Y_C)=Y .
+ \tag{742.5}
+$$
+The second identity follows by cancelling the support inverse roots and
+using $C^*(B\otimes I_{E'})=B\otimes I_E$.  No environmental-only
+decoder authority, and no identity $C(Y)=Y_C$, is used here.
+

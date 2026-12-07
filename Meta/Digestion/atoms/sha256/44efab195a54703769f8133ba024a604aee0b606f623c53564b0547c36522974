@@ -1,0 +1,18 @@
+## 746. Conditional quadratic-tail compression and its dimension
+
+Assume $\Delta>0$.  Choose any Hermitian baseline $H_a^0$ on
+$\operatorname{supp}\eta_a$, and put
+$$
+ Z_j=\frac{H_j-H_a^0}{\sqrt\Delta}.                       \tag{746.1}
+$$
+The baseline may move with the datum and need not commute with $\eta_a$.
+For each type choose at most $J\ge1$ Hermitian centers
+$c_{a,1},\ldots,c_{a,J}$.  Assign each label to a nearest center,
+break ties once and for all, and let
+$$
+ d_j=\|Z_j-c_{a,\ell(j)}\|_2,\qquad
+ U(L)=\sum_jw_jd_j^2\,\mathbf 1_{\{d_j>L\}},\qquad L>0.    \tag{746.2}
+$$
+This is a conditional tail about moving centers; small reference
+eigenvalues alone are neither retained nor discarded.
+

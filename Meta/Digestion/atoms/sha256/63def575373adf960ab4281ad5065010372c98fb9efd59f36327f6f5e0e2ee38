@@ -1,0 +1,14 @@
+## 745. Exact conditional collision variance and true Umegaki accounting
+
+For $j=(a,s)$, define the positive Hermitian conditional matrix
+$$
+ H_j=\eta_a^{-1/4}\frac{X_j}{w_j}\eta_a^{-1/4},\qquad
+ H_g=\sum_{j\in g}\frac{w_j}{W_g}H_j ,
+$$
+and the (ordered-pair) source coherence energy
+$$
+ \Omega=\sum_{i\ne j}
+ \left\|(w_i\eta_{a_i})^{-1/4}\rho_{ij}
+        (w_j\eta_{a_j})^{-1/4}\right\|_2^2 .              \tag{745.1}
+$$
+

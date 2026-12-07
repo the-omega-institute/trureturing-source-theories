@@ -1,0 +1,16 @@
+## 743. Exact quantum quadratic defect and the decoder inequality
+
+For a positive $S$ on its support define
+$$
+ J_S(X)=S^{1/2}XS^{1/2},\qquad
+ Q_S(X)=\operatorname{Tr}\!\left(X^*S^{-1/2}XS^{-1/2}\right)
+       =\left\|S^{-1/4}XS^{-1/4}\right\|_2^2 .
+$$
+The same notation applies to rectangular blocks with the corresponding
+left and right support weights.  The **source quadratic defect** of $C$
+is
+$$
+ E_C=Q_\sigma(\rho)-Q_{\sigma_C}(C\rho).
+ \tag{743.1}
+$$
+
