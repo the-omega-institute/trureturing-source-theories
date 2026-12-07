@@ -4,7 +4,7 @@ $$
 $$
 The tail mass $r$ can tend to zero faster than any prescribed power of $\Delta$. Every environment channel that annihilates the cross-window matrix unit sends the pair to product states with a shared environment factor and gives zero recovery error.
 
-*Proof.* Take orthonormal environment vectors $g_0,b_0$, $\tau=\operatorname{diag}(1-r,r)$ in that order, $A=P\otimes\tau$, and $B=Q\otimes\tau$ plus the entry $s\sqrt{(1-q)qr(1-r)}$ between $u\otimes b_0$ and $v\otimes g_0$, with its adjoint. Here $0<s,r<1$, and the trace and the retained marginals remain exact since the perturbation is across distinct environment vectors. Positivity follows from the determinant of the perturbed two-by-two block.
+*Proof.* Take $Q=(1-q)|u\rangle\langle u|+q|v\rangle\langle v|$ and orthonormal environment vectors $g_0,b_0$. Put $\tau=\operatorname{diag}(1-r,r)$ in that order, $A=P\otimes\tau$, and $B=Q\otimes\tau$ plus the entry $s\sqrt{(1-q)qr(1-r)}$ between $u\otimes b_0$ and $v\otimes g_0$, with its adjoint. Here $0<s,r<1$, and the trace and the retained marginals remain exact since the perturbation is across distinct environment vectors. Positivity follows from the determinant of the perturbed two-by-two block.
 
 Put $z=q(1-r)/((1-q)r)$ and take $s,r,z\to0$. After dividing the perturbed block by $(1-q)r$ it has matrix
 $$

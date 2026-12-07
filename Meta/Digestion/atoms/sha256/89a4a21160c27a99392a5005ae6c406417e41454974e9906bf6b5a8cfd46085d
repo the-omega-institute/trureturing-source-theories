@@ -5,5 +5,5 @@ $$
 t=\sqrt{\Delta},\qquad X=\sqrt{A},\qquad V=Q^{-1/2}\sqrt B,\qquad
 \mathcal R=A-V^*PV,\qquad e=\|\mathcal R\|_1 .
 $$
-Retained operators act by tensoring with the environment identity. Environment projections also denote their joint lifts. In this section all norms and traces are ordinary, including in intermediate rescalings.
+Retained operators act by tensoring with the environment identity. Environment projections also denote their joint lifts. Norms and traces are ordinary unless an explicitly normalized norm is used after a rescaling.
 

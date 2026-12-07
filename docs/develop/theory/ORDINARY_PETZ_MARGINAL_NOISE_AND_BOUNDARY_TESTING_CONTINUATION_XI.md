@@ -1238,7 +1238,7 @@ $$
 t=\sqrt{\Delta},\qquad X=\sqrt{A},\qquad V=Q^{-1/2}\sqrt B,\qquad
 \mathcal R=A-V^*PV,\qquad e=\|\mathcal R\|_1 .
 $$
-Retained operators act by tensoring with the environment identity. Environment projections also denote their joint lifts. In this section all norms and traces are ordinary, including in intermediate rescalings.
+Retained operators act by tensoring with the environment identity. Environment projections also denote their joint lifts. Norms and traces are ordinary unless an explicitly normalized norm is used after a rescaling.
 
 **Theorem 843.1 (Exact leading spectral-window criterion).** Keep the separated-angle hypotheses of §842 on $P,Q,\Delta$ and let $q,t\to0$ with $t>0$. Suppose the spectral projection $g$ of $\tau$ onto $[a,Ra]$ satisfies $\epsilon=\operatorname{Tr}((I-g)\tau)\to0$ for some $a>0$ along each pair and some common $1\le R<\infty$. There is an environment CPTP channel with output supported on a subprojection of $g$ that preserves both marginals, gives $\Delta_c\le\Delta$, and satisfies
 $$
@@ -1303,7 +1303,7 @@ For the criterion, write $H=g\mathcal Rg$ and $J=g\mathcal R(I-g)$. If $\|J\|_1=
 $$
 e\ge (1-\lambda^2)\|H\|_1+2\lambda\|J\|_1.
 $$
-If $\|J\|_1/t$ stays bounded below on a subsequence, a small positive fixed $\lambda$ yields a gap of order $t$ since $\|H\|_1=O(t)$. This proves the equivalence. Finally apply Theorem 842.2 to the compressed pairs with positive $\Delta_c$, using the same retained data and $\Delta_c\le\Delta$. If $\Delta_c=0$, the equality case of data processing gives $e_c=0$. The trace comparison proves the last inequality in both cases. $\square$
+Taking $\lambda=1$ gives $2\|J\|_1\le e$. If $e>0$, taking $\lambda=\|J\|_1/e$ and using $\|H\|_1\le e$ gives $\|J\|_1^2\le e(e-\|H\|_1)$. The inequality also holds when $e=0$. Since $e=O(t)$, this proves the converse. Finally apply Theorem 842.2 to the compressed pairs with positive $\Delta_c$, using the same retained data and $\Delta_c\le\Delta$. If $\Delta_c=0$, the equality case of data processing gives $e_c=0$. The trace comparison proves the last inequality in both cases. $\square$
 
 **Proposition 843.2 (Vanishing spectral mass with leading cross-window error).** Fix a faithful qubit marginal $P$ at a separated angle to orthonormal retained vectors $u,v$. Let $\pi=\langle v,Pv\rangle$ and $\gamma=\langle v,P^2v\rangle/\pi$. There are faithful joint states on a two-dimensional environment with $P,Q$ as in Theorem 843.1, a one-eigenvalue window of $\tau$ of mass $1-r$, and $\Delta\to0$, for which
 $$
@@ -1311,7 +1311,7 @@ $$
 $$
 The tail mass $r$ can tend to zero faster than any prescribed power of $\Delta$. Every environment channel that annihilates the cross-window matrix unit sends the pair to product states with a shared environment factor and gives zero recovery error.
 
-*Proof.* Take orthonormal environment vectors $g_0,b_0$, $\tau=\operatorname{diag}(1-r,r)$ in that order, $A=P\otimes\tau$, and $B=Q\otimes\tau$ plus the entry $s\sqrt{(1-q)qr(1-r)}$ between $u\otimes b_0$ and $v\otimes g_0$, with its adjoint. Here $0<s,r<1$, and the trace and the retained marginals remain exact since the perturbation is across distinct environment vectors. Positivity follows from the determinant of the perturbed two-by-two block.
+*Proof.* Take $Q=(1-q)|u\rangle\langle u|+q|v\rangle\langle v|$ and orthonormal environment vectors $g_0,b_0$. Put $\tau=\operatorname{diag}(1-r,r)$ in that order, $A=P\otimes\tau$, and $B=Q\otimes\tau$ plus the entry $s\sqrt{(1-q)qr(1-r)}$ between $u\otimes b_0$ and $v\otimes g_0$, with its adjoint. Here $0<s,r<1$, and the trace and the retained marginals remain exact since the perturbation is across distinct environment vectors. Positivity follows from the determinant of the perturbed two-by-two block.
 
 Put $z=q(1-r)/((1-q)r)$ and take $s,r,z\to0$. After dividing the perturbed block by $(1-q)r$ it has matrix
 $$
