@@ -1,0 +1,169 @@
+**Theorem 800.1 (Physical coherence sector).** If
+
+$$
+q\le p,\qquad \omega\le\frac1{100},\qquad s_B\ge10000pq,
+$$
+
+then $e^2\le9\Delta$, strictly when $\Delta>0$. Along any sequence with $p,q\to0$, $\Delta>0$, $q\le p$ and $pq/s_B\to0$,
+
+$$
+\limsup\frac{e^2}{\Delta}\le8.
+$$
+
+More generally, retain simultaneous collapse and $pq/s_B\to0$, and suppose
+
+$$
+\limsup\frac{q/q_0}{p/p_0}\le M<\infty,
+\qquad M\ge0.
+$$
+
+Then the last coefficient can be replaced by
+
+$$
+C(M)=\max\left(8,10-\frac4{M+1}\right)<10.
+$$
+
+These bounds are uniform over finite dimensions, source ranks, complex root blocks and retained angles; they do not require $\Delta\to0$.
+
+*Proof.* Rephase $U$ to $\left(\begin{smallmatrix}c&-s\\s&c\end{smallmatrix}\right)$, and use rows in the $Q$ basis and columns in the $P$ basis. With retained matrices lifted by the environment identity,
+
+$$
+S=UX,\qquad T=Yq^{-1/2}Up^{1/2},\qquad D=S-T.
+$$
+
+The products $SS^*$ and $TT^*$ are the actual dilated source and ordinary return. After removal of each cell's global phase, the Fourier amplitude is $C_{ij}+e^{it\alpha}A_{ij}+e^{it\beta}B_{ij}$, with coefficients exactly as in Continuation IX §728. Its physical energy $I$ is at most the true loss $\Delta$, by Continuation I §90.
+
+In either opposite pair list its $p_0$ cell first. Section 735 gives
+
+$$
+\begin{gathered}
+\|A_0\|_2=\|A_1\|_2=a,\quad
+\|B_0\|_2=hb,\quad\|B_1\|_2=h'b,\\
+\operatorname{Re}\langle A_0,B_0\rangle=hR,\quad
+\operatorname{Re}\langle A_1,B_1\rangle=h'R,\quad |R|\le ab.
+\end{gathered}
+$$
+
+For $Z=X_{01}$ and $W=Y_{01}$ the plus pair $(00,11)$ has $a=s\sqrt{s_A}$, $b=s\sqrt{s_B}$, $R=s^2\operatorname{Re}\operatorname{Tr}(ZW)$ and $(h,h')=(\sqrt{p_0/q},\sqrt{p/q_0})$. The minus pair $(10,01)$ has $a=c\sqrt{s_A}$, $b=c\sqrt{s_B}$, $R=-c^2\operatorname{Re}\operatorname{Tr}(ZW^*)$ and $(h,h')=(\sqrt{p_0/q_0},\sqrt{p/q})$. The two generally different complex cross terms are retained.
+
+Put $\tau=h'/h$, $z=k(2\log\tau)\in[0,1]$ and
+
+$$
+E_0=2a^2+(h^2+h'^2)b^2+2z(h+h')R,\qquad
+V(\tau)=\max\left(1,\frac12+\frac1{1+\tau^2}\right).
+$$
+
+The selected uncentered norm obeys
+
+$$
+\|A_0+B_0\|_2^2\le V(\tau)E_0.
+$$
+
+At $z=0$, bound the norm by $(a+hb)^2$ and use weighted Cauchy–Schwarz with weights $2,1+\tau^2$. At $z=1$, $E_0=\|A_0+B_0\|_2^2+\|A_1+B_1\|_2^2$. Affinity in $z$ proves the inequality throughout the interval without division by energy. In particular $\tau\ge1$ gives coefficient one.
+
+For the plus pair there is a second improvement. Put
+
+$$
+\varepsilon=\sqrt{pq/s_B}<\frac14,\qquad
+H(\varepsilon)=\frac{(1+\varepsilon)^2}{1-4\varepsilon}.
+$$
+
+The positive-root budget $s_A\le p_0p$ of Continuation IX Lemma 731.1 gives $a/(hb)\le\varepsilon$, whenever $s\ne0$. Also $\tau\le1$. Writing $v=hb$, one gets
+
+$$
+\|A_0+B_0\|_2^2\le(1+\varepsilon)^2v^2,\qquad
+E_0\ge v^2-2(1+\tau)av\ge(1-4\varepsilon)v^2.
+$$
+
+Thus the plus-pair coefficient is at most $H(\varepsilon)$. At $s=0$ all its nonconstant blocks vanish, so the same undivided conclusion holds.
+
+For centering, concatenate the two $A$ blocks and the two $B$ blocks and set $L=xA+yB$, $M=C+L$. The centered energy is $E_c=E_0-\|L\|_2^2$ and the selected centered endpoint is $N=A_0+B_0-L_0$. The estimate already proved in Continuation IX §736 is
+
+$$
+\|L\|_2^2\le\eta E_0,\qquad \eta=\frac{11}{2}\omega^2.
+$$
+
+Indeed its coefficient is $(x+y)^2/[2(1+z)]+(x-y)^2/[2(1-z)]$ when $z<1$. The slope bound $|k'|\le k/2$ between frequency moduli and $1-k(u)\ge u^2/(24+u^2)$ give $(x-y)^2/(1-z)\le7\omega^2$, by separating $|u|\le2$ and $|u|\ge2$; the first summand is at most $2\omega^2$. At $z=1$ one has $x=y$, $L=x(A+B)$, so coincidence is included.
+
+Consequently, if $\|A_0+B_0\|_2^2\le\Lambda E_0$ and $\eta<1$, then
+
+$$
+\|N\|_2^2\le\lambda E_c,\qquad
+\lambda=\frac{(\sqrt\Lambda+\sqrt\eta)^2}{1-\eta}.
+$$
+
+This follows by the triangle inequality and $E_c\ge(1-\eta)E_0$. If $E_c=0$, then $E_0=N=0$, so the conclusion is still valid. Use this for both pairs with
+
+$$
+\tau_-^2=\frac{pq_0}{p_0q},\qquad
+\Lambda=\max\bigl(H(\varepsilon),V(\tau_-)\bigr).
+$$
+
+Cauchy–Schwarz restores each selected mean with factor $1+\lambda$. Both full paired energies sum to $I\le\Delta$. The old full endpoint bound and the physical column masses of Continuation IX §§727, 735 therefore give
+
+$$
+\begin{gathered}
+\|D_0\|_2^2\le(1+\lambda)\Delta,\quad
+\|D_1\|_2^2\le K_0\Delta,\quad K_0=2+1/\sqrt2,\\
+\|S_j\|_2^2=\|T_j\|_2^2=p_j,\qquad
+e\le2\sum_j\sqrt{p_j}\,\|D_j\|_2,\\
+e^2\le4\left[\sqrt{p_0(1+\lambda)}+\sqrt{pK_0}\right]^2\Delta.
+\end{gathered}
+$$
+
+Every comparison is undivided in $\Delta$, including zero loss.
+
+Under the finite hypotheses, $\tau_-\ge1$, $\varepsilon\le1/100$, and $\eta\le11/20000$. Hence
+
+$$
+\Lambda\le\frac{10201}{9600}<\left(\frac{26}{25}\right)^2,
+\quad\sqrt\eta<\frac3{125},\quad
+\lambda<\frac{(133/125)^2}{1-11/20000}
+=\frac{566048}{499725}<\frac65.
+$$
+
+Also $s_B\le q_0q$ implies $p\le q_0/10000\le1/10000$. Since $\sqrt{11/5}<89/60$ and $\sqrt{K_0}<5/3$, the bracket in the trace estimate is strictly smaller than $89/60+1/60=3/2$. This proves coefficient nine.
+
+At simultaneous collapse $\omega,\eta,\varepsilon\to0$. Under $q\le p$ one has $\tau_-\ge1$, so $\Lambda,\lambda\to1$ and the coefficient tends to eight. More generally, writing $w=(q/q_0)/(p/p_0)=1/\tau_-^2$, the limit superior of both $\Lambda$ and $\lambda$ is at most $\max(1,1/2+M/(1+M))$. The finite parameter estimate gives exactly $C(M)$. $\square$
+
+In each opposite pair the asymptotic selected centered coefficient is therefore at most one under the coefficient-eight hypotheses; under the finite hypotheses it is at most $6/5$. The general bounded-odds sector has an asymptotic margin at least $\min(1/2,1/(M+1))$ below the factor $3/2$ of Continuation IX Lemma 740.1. This excludes that selected-pair equality mechanism in the stated sector. It does not classify equality for the true entropy/trace ratio. The physical family of IX §737 has $q/p\to\infty$ and escapes the bounded-odds hypothesis.
+
+An exact rational fixture shows the finite sector is nonempty with noncommuting retained marginals and genuinely complex cross terms. Take a retained qubit and environment qubit, $t=2^{-16}$, and
+
+$$
+\begin{gathered}
+Z=\begin{pmatrix}0&(1+i)/5\\(2+i)/5&0\end{pmatrix},\qquad
+W=\begin{pmatrix}0&(2-i)/7\\(1+3i)/7&0\end{pmatrix},\\
+X_{\rm raw}=\begin{pmatrix}I&2tZ\\2tZ^*&3tI\end{pmatrix},\quad
+Y_{\rm raw}=\begin{pmatrix}I&tW\\tW^*&2tI\end{pmatrix},\quad
+U=\begin{pmatrix}3/5&-4/5\\4/5&3/5\end{pmatrix},\\
+N_X=2+506t^2/25,\quad N_Y=2+422t^2/49,\qquad
+X=X_{\rm raw}/\sqrt{N_X},\quad Y=Y_{\rm raw}/\sqrt{N_Y},\\
+A=(U\otimes I)X^2(U^*\otimes I),\qquad B=Y^2.
+\end{gathered}
+$$
+
+The roots are strictly positive: their Schur complements are $3tI-4t^2Z^*Z>0$ and $2tI-t^2W^*W>0$. Their squared partial traces are diagonal because the cross blocks have zero trace. Direct exact calculation gives
+
+$$
+p=\frac{239}{107374182653},\quad
+q=\frac{37}{38264254130},\quad
+s_A=\frac{14}{107374182653},\quad
+s_B=\frac3{84181359086},\quad
+\frac{s_B}{10000pq}=\frac{322122547959}{194546000}>1.
+$$
+
+Here $q<p<1/10000$, and $2^{24}\le p_0/p,q_0/q\le2^{34}$. For either retained ratio $R$ in that interval,
+
+$$
+k(\log R)=\frac{\log R}{\sqrt R(1-1/R)}
+\le\frac{34}{4096(1-2^{-24})}
+=\frac{8192}{986895}<\frac1{100}.
+$$
+
+This uses only $\log2<1$ and rational comparisons, without numerical logarithms. The retained marginals are $U\operatorname{diag}(p_0,p)U^*$ and $\operatorname{diag}(q_0,q)$ and do not commute. Moreover $\operatorname{Re}\operatorname{Tr}(ZW)=3/35$ and $\operatorname{Re}\operatorname{Tr}(ZW^*)=6/35$. The actual pair parameters satisfy $R_+\sqrt{N_XN_Y}/t^2=96/875$ and $R_-\sqrt{N_XN_Y}/t^2=-108/875$. Their opposite signs and distinct magnitudes rule out an accidental real or common-cross-term specialization.
+
+The supplied exact replay was rerun byte-for-byte locally under Python 3.12.13 and SymPy 1.14.0, exited zero, and reproduced its supplied JSON exactly. It checks root positivity, retained marginals, the actual ordinary Petz amplitude $TT^*=Y(Q^{-1/2}PQ^{-1/2}\otimes I)Y$, both column masses, both complex pairings, centering identities and finite rational constants. A separate exact check also verified the fixture by positive leading principal minors and recovered the fractions above. These are algebra and physical-realization checks; they do not compute the logarithmic entropy loss or provide Lean acceptance.
+
+This section is a repo-derived continuation of Continuation IX §§727–741 and Continuation I §90 at Theory revision `051ff8ce4579af5313adf0fc16964137af96b980`. The column/coherence derivation and fixture were supplied separately from §§798–799 and independently audited here. The positive-root budget, complex pairing, uniform centering estimate and full endpoint bound are reused antecedents. Continuation I §98 instead requires angle control at the loss scale and loss tending to zero. No optimality of eight or nine, global literature priority, new universal coefficient below ten, or new Lean theorem is asserted. The Lean baseline `401a22d3f86164522ccece0f05f96416b1618c28` was read only.
+
