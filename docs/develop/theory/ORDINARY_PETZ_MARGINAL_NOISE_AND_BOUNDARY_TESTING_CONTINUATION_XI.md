@@ -3866,3 +3866,53 @@ To estimate the trace residual, evaluate the Petz return first at $P_G$. Its dis
 For the common recovery estimate, the source Schur purification is within a squared distance $O(\mu)$ of the pinched source root. On the main its root differs from $\sqrt{P_G}(I\otimes\sqrt S)$ by $O(ta)$ in Hilbert–Schmidt norm. Replacing $P_G$ there by $P$ costs $O(\|P_G-P\|_1)$ since both retained spectra have uniform floors. On the tail the root bound with the total $P$ applies already. Combining these with the original relative normalized reference root estimate gives squared purification error $O(\mathcal H+\mathscr E)=O(\Delta)$. The channel uses the common reference and the actual retained source of each label, exactly as in Corollary 879.2. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 889. The Gibbs budget for a coherent reference tail
+
+**Theorem 889.1 (An order-free Gibbs budget with actual retained reference coherence).** Let the retained space have dimension $d$ and let $B_T>0$ be an arbitrary reference tail of trace $r$, with retained marginal $rQ$. Let $P>0$ be a retained density and let $A=\left(\begin{smallmatrix}A_G&X\\X^*&A_T\end{smallmatrix}\right)\ge0$, with $A_G\ge mI$ and $\operatorname{Tr}A_T=r$. The joint operators $P,Q$ below are lifted by the identity. Set
+$$
+\begin{aligned}
+A^d&=A_G\oplus A_T,\qquad M_X=X^*A_G^{-1}X,\qquad C=A_T-M_X,\qquad \mu=\operatorname{Tr}M_X,\\
+Z&=\exp(\log B_T+\log P-\log Q),\qquad z=\operatorname{Tr}Z,\qquad
+\mathcal H=D_{\rm u}(C\Vert Z)+r-z,\\
+\Psi_T&=\operatorname{Tr}A_T(\log A_T-\log B_T-\log P+\log Q),\qquad
+G_T=\sqrt P\,Q^{-1/2}\sqrt{B_T}.
+\end{aligned}
+$$
+Then $0<z\le r$, $\mathcal H\ge0$, and
+$$
+\begin{aligned}
+\Psi_T+D(A\Vert A^d)
+&\ge\mathcal H+\operatorname{Tr}M_X(\log m\,I-\log B_T-\log P+\log Q),\\
+\|\sqrt{A_T}-G_T\|_2^2&\le C_d(\mathcal H+\mu),\\
+\|\operatorname{Tr}_D A_T-rP\|_1&\le C_0\sqrt{r(\mathcal H+\mu)} .
+\end{aligned}
+$$
+The first right-hand side is at least $\mathcal H+\mu\log(m/(dr))$. The constants have no dependence on joint spectral floors, retained spectral floors, or tail dimension.
+
+*Proof.* Write $P_Z=\operatorname{Tr}_D(Z/z)$. Both $Z/z$ and $B_T/r$ are physical states. Their true data-processing loss is
+$$
+\begin{aligned}
+\Delta_Z&=D(Z/z\Vert B_T/r)-D(P_Z\Vert Q)\\
+&=\log(r/z)+\operatorname{Tr}P_Z(\log P-\log Q)
+-\operatorname{Tr}P_Z(\log P_Z-\log Q)\\
+&=\log(r/z)-D(P_Z\Vert P)\ge0.
+\end{aligned}
+$$
+This gives both $z\le r$ and the Gibbs marginal bound without a commutativity hypothesis. The Schur factor switch in Lemma 887.1 gives
+$$
+\operatorname{Tr}A\log A-\operatorname{Tr}A_G\log A_G
+\ge\operatorname{Tr}C\log C+(1+\log m)\mu .
+$$
+Now $\Psi_T+D(A\Vert A^d)$ is the trace difference on the left minus $\operatorname{Tr}A_T\log Z$. Substitute $A_T=C+M_X$ and $\operatorname{Tr}C=r-\mu$ to obtain the first estimate. This works on the source support when the source is singular. To bound its penalty from below, the retained spectral-block pinching in an eigenbasis of $Q$ gives $B_T\le d\,\operatorname{diag}_Q B_T$. Each diagonal block has trace $rq_i$ and hence is at most $rq_i I$. Therefore $B_T\le dr Q$ on the joint space. Operator monotonicity of the logarithm gives $\log B_T-\log Q\le\log(dr)I$. Also $\log P\le0$, which proves the claimed penalty bound.
+
+For the root estimate, use the logistic comparison for the actual pair $(Z/z,B_T/r)$ as in Continuation X, Theorem 807.1. Its distinct retained frequencies are $\log(p_i^{(Z)}/q_j)$, at most $d^2$ in number, with coincident frequencies grouped. The frozen point evaluation $ \texttt{PetzLogisticEvaluation.weighted\_evaluation}$ bounds the value of an exponential sum at zero in squared norm by its number of frequencies times the logistic quadratic. Apply it to each mixed joint eigenpair of the two amplitudes and sum. Scaling by $z$ gives
+$$
+\|\sqrt Z-\sqrt{z/r}\sqrt{P_Z}\,Q^{-1/2}\sqrt{B_T}\|_2^2
+\le d^2 z\Delta_Z\le d^2(r-z).
+$$
+The difference from the second amplitude to $G_T$ has squared norm exactly $r\|\sqrt{z/r}\sqrt{P_Z}-\sqrt P\|_2^2$, since $\operatorname{Tr}_D[Q^{-1/2}B_TQ^{-1/2}]=rI$. The same trace-root inequality and scalar calculation as in Lemma 887.1 bound this by $4(r-z)$. Finally $\|\sqrt{A_T}-\sqrt C\|_2^2\le\mu$ and $\|\sqrt C-\sqrt Z\|_2^2\le D_{\rm u}(C\Vert Z)$ as in that lemma. Combining these gives the uniform root bound.
+
+For the marginal estimate, $\|C-Z\|_1\le2\sqrt{r\mathcal H}$ by comparing the two roots and using their trace masses at most $r$. Also $\|zP_Z-rP\|_1\le(\sqrt2+1)\sqrt{r(r-z)}$ by Pinsker, $D(P_Z\Vert P)\le\log(r/z)$ and $z\log(r/z)\le r-z$. Partial trace contracts the first trace distance. Adding the marginal of $M_X$ costs $\mu\le\sqrt{r\mu}$ because $0\le M_X\le A_T$. These estimates give the last inequality. $\square$
+
+## 追加锚（本行以下为增补区）
