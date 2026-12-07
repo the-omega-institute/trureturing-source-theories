@@ -1518,3 +1518,98 @@ $B$ repetition.
 [Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
 
 ## 追加锚（本行以下为增补区）
+
+## 23. Exact equality with the two-letter value through cutoff fifty-one
+
+Keep the original six physical edges, $R\ge1$ in
+$\mathbb Q(\sqrt2)$, and the prescribed zero start with free
+Bob terminal. Use $a=\sqrt2-1$, $b=a/2$, $h=R-b$,
+$A_0=1/3-b$ and $D_0=(1-a)/3$.
+
+**Theorem 23.1 (The second full-game cutoff plateau).**
+For every integer $10\le N\le51$,
+
+$$
+L_N=L_N^{AB}=\frac{4h+A_0}{9}.
+$$
+
+The period $(B_1B_2)^4 A$ attains this rate. Put
+$\lambda=(4h+A_0)/9$ and
+$\gamma=(2h+5A_0-9D_0)/9>0$. For every finite admissible
+physical prefix of length $n$ at any cutoff $N\ge10$,
+its actual offline score is at most
+$\lambda n-\gamma e+C_R$, where $e$ counts the letters
+$C,D$ and $C_R$ is independent of the prefix. In particular
+an attaining subsequence has $e/n\to0$.
+
+**Proof.** In addition to the rank-one factor $B^5$ from §22,
+each of the eight products
+
+$$
+B^i E B^{5-i},\qquad E\in\{C,D\},\quad i=1,2,3,4,
+$$
+
+is rank one. Here the physical factor starting at the first
+$B_1$ and ending at the last $B_1$ has length ten. The
+intervening pads are absorbed by the guard matrices.
+For a direct product check, let $X=a+1/2$. The common
+projective row of each normalized product is $(X,1)$
+except for $B^4DB$, whose common row is $(3a-1/2,1)$.
+These values result from applying (18.1) to the three
+projective rows of the first $B$. After the first $B$,
+$x\ge a$ and $y\ge b$. If $i\ge2$, the input to $E$ has
+$x\ge2a>1-a$ and $y\ge ib$, so $E$ preserves $y$.
+If $i=1$, it only increases the incoming $y$ after
+clipping at one. In every case the remaining $B$ steps
+make $y=1$ because $5b>1$. For $i=1,2$ there are at
+least three final $B$ steps, which fix $x=X$. For
+$i=3,4$ the initial $B$ steps already fix $x=X$.
+Applying $E$ and the remaining $B$ steps to this
+fixed value gives exactly the two displayed values.
+Equal projective rows give the rank-one claim.
+
+A finite prefix of complete macros has $s+1$ runs of
+$B$, counting empty runs, where $s$ is its number of
+non-$B$ letters. Each run length $b_j$ is at most four.
+At each $C$ or $D$ separator the two adjacent lengths
+sum to at most four. Otherwise, since each is at most
+four, a suffix of one and a prefix of the other supply
+one of the eight forbidden words. Set $d_j=4-b_j$.
+The two adjacent deficits at each such separator sum
+to at least four. Each $d_j$ is counted at most twice.
+Thus $\sum_jd_j\ge2e$ and the total number $B'$
+of complete $B$ macros obeys
+
+$$
+B'\le4(s+1)-2e=4A'+2e+4,
+$$
+
+where $A'$ counts the $A$ macros. The constant
+zero-state Bob walk bounds the actual offline score by
+$hB'+A_0A'+D_0 e$. Subtract $\lambda$ times the
+physical length $2B'+A'+e$ of these macros. Since
+$h-2\lambda>0$, insert the run bound. The coefficient
+of $A'$ cancels, leaving at most
+$4(h-2\lambda)-\gamma e$. At $R=1$ the numerator
+of $\gamma$ is $7/6-\sqrt2/2>0$ and it increases
+with $R$. If the prefix ends halfway through $B$,
+the diagonal fee of that extra edge changes the
+centered bound by a constant. This proves the
+finite bound with the actual free terminal.
+
+For $10\le N\le51$, §21 gives $s_N=1/5$.
+Its periodic mechanical word is a cyclic shift
+of $B^4A$, and the shift with four initial $B$
+macros attains from the literal zero row as in
+§21. Its actual limiting rate is $\lambda$.
+The finite bound gives equality. Dividing its
+strict surcharge by $n$ gives the assertion
+on attaining subsequences. $\square$
+
+The eight products can be checked by exact min-plus
+multiplication in $\mathbb Q(\sqrt2)$, retaining the physical
+pads. The plateau and the frequency bound concern the
+specified primitive six-edge family of Question 6.1.
+[Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）
