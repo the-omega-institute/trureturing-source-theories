@@ -1,0 +1,9 @@
+## 794. The sharp number of sampled azimuths at the critical angle
+
+Use the physical experiment and its common recovered experiment in
+§§780 and 792–793. Fix $0<m\le 1$, $0<\ell <1$, $\kappa >0$ and a
+rejection level $0<\epsilon <1$. Take $\theta_N=\kappa N^{-1/4}$
+and write $E_{k,N}$ for the exponent of the $k$ equally spaced
+whole-row phases. A common rotation of the grid is immaterial.
+The fixed-grid excess has order $\sqrt N$ for every fixed $k$.
+
