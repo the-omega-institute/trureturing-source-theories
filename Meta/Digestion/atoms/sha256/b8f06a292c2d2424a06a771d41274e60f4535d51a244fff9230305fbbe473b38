@@ -1,0 +1,24 @@
+**Lemma 817.1 (Selected central boundary functions).** On a positive joint eigenpair selecting $g_0$, put $x=\beta_{ab}-g_0$, $A_i=\sqrt{\lambda_a}z_i(a,b)$, and $A_C=\sum_{i\in C}A_i$. Use
+$$
+F_-(t)=A_C e^{itx}-\sum_{i\in C} A_i e^{it(f_i-g_0)},\qquad
+F_0(t)=A_C e^{itx}-\sum_{i\in C} A_i e^{(f_i-g_0-x)/4}e^{it(f_i-g_0)}.
+$$
+For every fixed $\epsilon>0$,
+$$
+\sum_{a,b:\,J=\{g_0\}}
+\left[\int_{|t|\ge\epsilon}\kappa_-(t)|F_-(t)|^2dt+
+\int_{\mathbb R}\kappa_0(t)|F_0(t)|^2dt\right]
+\le\mathcal R+o(\Delta).
+$$
+The error may depend on $\epsilon$. The lower integral alone satisfies the same bound on any fixed finite collection of compact intervals away from zero.
+
+*Proof.* In the exact Hardy identity (93.5) the two nonnegative contributions with weights $\kappa_-,\kappa_0$ are applied to $f(it)$ and $f(1/4+it)$, where $f(z)=X-A^{1/2-z}P^zQ^{-z}B^z$. For a faithful datum, multiplication on the left by $A^{it}$ and on the right by $B^{-it}$ turns the $(a,b)$ entries into
+$$
+\sqrt{\lambda_a}\langle u_a,v_b\rangle e^{it\beta_{ab}}
+-\sum_i A_i e^{\theta(f_i-\beta_{ab})}e^{itf_i},
+\qquad \theta\in\{0,1/4\}.
+$$
+The retained $P,Q$ operators are lifted throughout. For supported data with singular joint states, mix both states with the normalized joint identity and keep their eigenbases. The entropies converge and the logistic comparison converges by the norm-one amplitude bound from §807. Restrict the nonnegative Hardy integrals to the original positive joint eigenpairs. Their entries converge pointwise and Fatou gives the required inequality for those entries before discarding any cell. In particular neither a log of zero nor a bound on the approximants' frequency gaps is needed.
+
+On rows selecting the central cluster all outside cells are singletons. Their source array has norm $o(\sqrt\Delta)$ by Theorem 805.1 in the separated case and Theorem 812.1 in the merging case. Each corresponding reference array has norm $O(\sqrt\Delta)$, since the singleton discrepancies obey the grouped logistic bounds in §815 and a reference coefficient equals its source coefficient minus its discrepancy. For the quarter-boundary terms, the squared norm of the tilted outside array is at most the product of the source and reference array norms. This follows from $|A_i e^{(f_i-\beta_{ab})/4}|^2=|A_i||B_i|$. The tilted outside norm is therefore $o(\sqrt\Delta)$. The difference between the full native coefficient and $A_C$ is the sum of the outside source coefficients. Dropping the outside terms thus changes the joint weighted $L^2$ norm by $o(\sqrt\Delta)$, using integrability of $\kappa_-$ away from zero and of $\kappa_0$ on the full line. Demodulate by $g_0$ to obtain the stated functions. Since $0\le\mathcal R\le\Delta$, squaring the norm bound gives the result. $\square$
+

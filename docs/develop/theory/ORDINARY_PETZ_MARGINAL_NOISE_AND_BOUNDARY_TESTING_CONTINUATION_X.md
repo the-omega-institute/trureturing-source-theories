@@ -4724,3 +4724,116 @@ $$
 It follows that $\|XH_+\|_1=o(\sqrt\Delta)$, and Theorem 815.1 bounds the selected contribution by $(2+o(1))\sqrt\Delta$ in trace norm. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 817. The Hardy remainder on the selected central group
+
+Use the two qubit collapse regimes of Theorem 815.1. Let $\mathcal L$ be the original logistic comparison energy, put $\mathcal R=\Delta-\mathcal L$, and set
+$$
+\kappa_-(t)=2\pi\operatorname{csch}^2(2\pi t),\qquad
+\kappa_0(t)=2\pi\operatorname{sech}^2(2\pi t).
+$$
+Use the selected and high-amplification arrays of §815. Let $D_{J,0}$ be the part of the selected discrepancy corresponding to representative $g_0$. In the separated case this is the cell $00$. In the merging case it is the sum of cells $00,11$.
+
+**Lemma 817.1 (Selected central boundary functions).** On a positive joint eigenpair selecting $g_0$, put $x=\beta_{ab}-g_0$, $A_i=\sqrt{\lambda_a}z_i(a,b)$, and $A_C=\sum_{i\in C}A_i$. Use
+$$
+F_-(t)=A_C e^{itx}-\sum_{i\in C} A_i e^{it(f_i-g_0)},\qquad
+F_0(t)=A_C e^{itx}-\sum_{i\in C} A_i e^{(f_i-g_0-x)/4}e^{it(f_i-g_0)}.
+$$
+For every fixed $\epsilon>0$,
+$$
+\sum_{a,b:\,J=\{g_0\}}
+\left[\int_{|t|\ge\epsilon}\kappa_-(t)|F_-(t)|^2dt+
+\int_{\mathbb R}\kappa_0(t)|F_0(t)|^2dt\right]
+\le\mathcal R+o(\Delta).
+$$
+The error may depend on $\epsilon$. The lower integral alone satisfies the same bound on any fixed finite collection of compact intervals away from zero.
+
+*Proof.* In the exact Hardy identity (93.5) the two nonnegative contributions with weights $\kappa_-,\kappa_0$ are applied to $f(it)$ and $f(1/4+it)$, where $f(z)=X-A^{1/2-z}P^zQ^{-z}B^z$. For a faithful datum, multiplication on the left by $A^{it}$ and on the right by $B^{-it}$ turns the $(a,b)$ entries into
+$$
+\sqrt{\lambda_a}\langle u_a,v_b\rangle e^{it\beta_{ab}}
+-\sum_i A_i e^{\theta(f_i-\beta_{ab})}e^{itf_i},
+\qquad \theta\in\{0,1/4\}.
+$$
+The retained $P,Q$ operators are lifted throughout. For supported data with singular joint states, mix both states with the normalized joint identity and keep their eigenbases. The entropies converge and the logistic comparison converges by the norm-one amplitude bound from §807. Restrict the nonnegative Hardy integrals to the original positive joint eigenpairs. Their entries converge pointwise and Fatou gives the required inequality for those entries before discarding any cell. In particular neither a log of zero nor a bound on the approximants' frequency gaps is needed.
+
+On rows selecting the central cluster all outside cells are singletons. Their source array has norm $o(\sqrt\Delta)$ by Theorem 805.1 in the separated case and Theorem 812.1 in the merging case. Each corresponding reference array has norm $O(\sqrt\Delta)$, since the singleton discrepancies obey the grouped logistic bounds in §815 and a reference coefficient equals its source coefficient minus its discrepancy. For the quarter-boundary terms, the squared norm of the tilted outside array is at most the product of the source and reference array norms. This follows from $|A_i e^{(f_i-\beta_{ab})/4}|^2=|A_i||B_i|$. The tilted outside norm is therefore $o(\sqrt\Delta)$. The difference between the full native coefficient and $A_C$ is the sum of the outside source coefficients. Dropping the outside terms thus changes the joint weighted $L^2$ norm by $o(\sqrt\Delta)$, using integrability of $\kappa_-$ away from zero and of $\kappa_0$ on the full line. Demodulate by $g_0$ to obtain the stated functions. Since $0\le\mathcal R\le\Delta$, squaring the norm bound gives the result. $\square$
+
+## 818. Coefficient six for one-sided separated log odds
+
+**Theorem 818.1 (Separated asymptotic coefficient six).** For every sequence of supported qubit-retained data as in the separated case of Theorem 815.1, namely $a,b,a-b\to\infty$ and $0<\Delta\to0$,
+$$
+\limsup\frac{e^2}{\Delta}\le6.
+$$
+The bound is uniform over varying finite environment dimensions, source ranks, complex coherences and joint spectral floors.
+
+*Proof.* The selected central coefficient is $D_{J,0}=A_0(1-r)$ with $r=e^{-x/2}$. Its two scalar Hardy energies at unit amplitude add up to
+$$
+\Phi(x)=\int \kappa_-(t)|e^{itx}-1|^2dt+
+             \int \kappa_0(t)|e^{itx}-e^{-x/4}|^2dt
+       =x-2+2e^{-x/2}.
+$$
+Indeed the first integral is $x\coth(x/4)-4$, by expanding $\operatorname{csch}^2$ on the positive half-line and using the partial fraction expansion of $\coth$. The Fourier transform of the second weight is $(x/2)/\sinh(x/4)$, from the substitution $y=\exp(4\pi t)$ and the beta integral, and the weight has mass two. The sum simplifies by $\cosh(x/4)-e^{-x/4}=\sinh(x/4)$. At zero use continuity.
+
+For $r>0$,
+$$
+\Phi(x)=2(r-1-\log r)
+=2(r-1)^2\int_0^1\frac{s}{1+s(r-1)}ds
+\ge\frac{3(r-1)^2}{1+2r}
+\ge\frac{3(r-1)^2}{2+r^2}.
+$$
+The first inequality uses Jensen with density $2s$, whose mean is $2/3$. The second uses $2+r^2-(1+2r)=(r-1)^2$.
+
+The same lower bound with an extra factor $1-\eta$ holds for the sum with the lower integral truncated to $|t|\ge\epsilon$, for any $0<\eta<1$ and sufficiently small fixed $\epsilon>0$. To verify this uniformly, choose $h>0$ so small that $h\kappa_-(2h)>3$. On $[h,2h]$, for $|x|\ge4/h$, direct integration gives $\int_h^{2h}|e^{itx}-1|^2dt\ge h$. This window alone bounds the right-hand side since $3(r-1)^2/(2+r^2)\le3$. On the remaining compact interval the deleted contribution is at most $C\epsilon x^2$, using $|e^{itx}-1|\le |tx|$. The ratio of $3(r-1)^2/(2+r^2)$ to $x^2$ extends continuously with a positive value at zero and has a positive minimum on the compact interval. Choose $\epsilon\le h$ to obtain the desired relative inequality.
+
+Lemma 817.1 and then $\eta\downarrow0$ give the asymptotic estimate
+$$
+\sum_{J=\{g_0\}}\frac{3|D_{J,0}(a,b)|^2}{2+r^2}
+\le\mathcal R+o(\Delta).
+$$
+Here the assertion means that the limsup of the difference divided by $\Delta$ is at most zero. By trace duality and weighted Cauchy–Schwarz, for any matrix contraction $W$ the pairing with $XD_{J,0}$ is bounded by the square root of this sum times
+$$
+\left(\sum_{a,b}|W_{ab}|^2\frac{2\lambda_a+e^{g_0}\mu_b}{3}\right)^{1/2}
+\le\left(\frac{2+e^{g_0}}{3}\right)^{1/2}.
+$$
+The row and column square sums of a contraction are at most one. As $g_0\to0$ this gives $\|XD_{J,0}\|_1^2\le\mathcal R+o(\Delta)$.
+
+The selected cells below $g_0$ each have a successor with midpoint tending to $-\infty$. Nearest-representative selection bounds $\beta_{ab}$ above by that midpoint, so Lemma 814.1 makes their source-weighted trace contributions $o(\sqrt\Delta)$. Let $G=D_{J,+}-H_+$ where $D_{J,+}$ is the selected upper-cell discrepancy. Their spectral masks are disjoint. The array energy argument of §815, keeping the logistic energy, gives
+$$
+\|G\|_2^2+\|D_{J,0}\|_2^2\le\mathcal L+o(\Delta).
+$$
+Indeed the logistic Gram differs from the identity by $o(1)$, and replacing the masked upper discrepancy by the masked upper reference amplitude changes the array by the discarded source amplitude of norm $o(\sqrt\Delta)$. With $v=\|XD_{J,0}\|_1$ and $w=\|G\|_2$, Hölder gives $w^2+2v^2\le\Delta+o(\Delta)$. The actual trace expansion of Theorem 815.1 gives $e/2\le w+v+o(\sqrt\Delta)$. The two-term inequality $(w+v)^2\le(3/2)(w^2+2v^2)$ proves the theorem. $\square$
+
+## 819. An explicit strict gap for the merging regime
+
+**Lemma 819.1 (Uniform central evaluation).** Put $M=1024$, $h=1/(10000M)$ and
+$$
+K=\max\left(\sqrt{864000\cdot32\pi e}\,h^{-3/2},
+              2\sqrt{128}\,\kappa_-(2)^{-1/2}\right),
+\qquad I=[h,2h]\cup[1,2].
+$$
+For $|\delta|\le1/100$, every real $x$, and complex $U,V$, let $F(t)=U(e^{itx}-1)-V(e^{it\delta}-1)$. Then
+$$
+\frac{|F(-i/2)|}{1+e^{x/2}}\le K
+\left(\int_I\kappa_-(t)|F(t)|^2dt\right)^{1/2}.
+$$
+
+*Proof.* For $|x|\le M$, rescale $t=hs$ and use the three Newton divided differences of $e^{i\theta s}$ at the node list $(0,h\delta,hx)$, indexed by order $j=0,1,2$. The original exponentials lie in their span, also when some nodes coincide, by the Newton formula. On $[1,2]$ the corresponding zero-node functions are $1,is,-s^2/2$. Their Gram has determinant $1/8640$ and trace less than $5$, so its smallest eigenvalue is at least $1/216000$. The simplex formula for each divided difference bounds its difference from the zero-node value by $2^{j+1}Mh/j!$ pointwise for $j=1,2$, and the order-zero difference vanishes. The norm of the perturbation of the synthesis map is at most $8Mh$. Thus its squared smallest singular value is at least $1/864000$.
+
+At $s=-i/(2h)$ the same simplex formula bounds the order-$j$ evaluation divided by $1+e^{x/2}$ by $e^{1/2}(2h)^{-j}/j!$. The Euclidean norm of these three evaluations is at most $e^{1/2}h^{-2}$. Also $\kappa_-(2h)\ge1/(32\pi h^2)$ by $\sinh(4\pi h)\le 8\pi h$. Combining these facts with the Gram bound and the time rescaling proves the first constant in $K$.
+
+For $|x|\ge M$, use $1,(e^{it\delta}-1)/\delta,e^{itx}$ on $[1,2]$, taking the divided difference at zero by continuity. The two central functions have Gram at least $I/64$ by the calculation in §812.1 and the two mixed terms have magnitudes at most $2/M$ and $4/M$ by integration by parts. Their full Gram is at least $I/128$. In these coordinates the coefficients of $F$ are $(-U,-\delta V,U)$. The normalized evaluation is at most $|U|+|\delta V|$, using $|e^{\delta/2}-1|\le|\delta|$ and $|e^{x/2}-1|\le1+e^{x/2}$. This proves the second constant. $\square$
+
+**Theorem 819.2 (Merging asymptotic gap).** In the merging case of Theorem 815.1,
+$$
+\limsup\frac{e^2}{\Delta}
+\le 8-\frac{4}{1+4K^2},
+$$
+with the explicit $K$ of Lemma 819.1.
+
+*Proof.* The selected central group satisfies $D_{J,0}=e^{-x/2}F_-(-i/2)$ by direct substitution, using $U=A_C$ and $V=A_1$ in the lemma. Define $C$ entrywise on the selected central mask by $C=D_{J,0}/(1+e^{-x/2})$, and zero elsewhere. Lemmas 817.1 and 819.1 give $\|C\|_2^2\le K^2(\mathcal R+o(\Delta))$. The entrywise relation $X D_{J,0}=X C+e^{g_0/2}C Y$ therefore gives
+$$
+\|X D_{J,0}\|_1^2\le (4K^2+o(1))\mathcal R+o(\Delta)
+$$
+by Schatten Hölder and $g_0\to0$. The selected lowest cluster contributes $o(\sqrt\Delta)$ in trace norm by the midpoint bound and Lemma 814.1. Proposition 812.2 bounds the squared grouped discrepancy array by $(1+o(1))\mathcal L$, so the same disjoint-array argument as in Theorem 818.1 gives $\|G\|_2^2+\|D_{J,0}\|_2^2\le\mathcal L+o(\Delta)$ for $G=D_{J,+}-H_+$. Put $v=\|X D_{J,0}\|_1$ and $w=\|G\|_2$. Then $w^2+(1+1/(4K^2))v^2\le\Delta+o(\Delta)$. The trace expansion and weighted Cauchy–Schwarz yield the asserted coefficient. $\square$
+
+## 追加锚（本行以下为增补区）

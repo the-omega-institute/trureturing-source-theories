@@ -1,0 +1,9 @@
+## 817. The Hardy remainder on the selected central group
+
+Use the two qubit collapse regimes of Theorem 815.1. Let $\mathcal L$ be the original logistic comparison energy, put $\mathcal R=\Delta-\mathcal L$, and set
+$$
+\kappa_-(t)=2\pi\operatorname{csch}^2(2\pi t),\qquad
+\kappa_0(t)=2\pi\operatorname{sech}^2(2\pi t).
+$$
+Use the selected and high-amplification arrays of §815. Let $D_{J,0}$ be the part of the selected discrepancy corresponding to representative $g_0$. In the separated case this is the cell $00$. In the merging case it is the sum of cells $00,11$.
+
