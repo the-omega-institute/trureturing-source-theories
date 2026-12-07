@@ -1,0 +1,11 @@
+## 410. The Gibbs scale in the transverse tube
+
+The scale $c$ in Theorem 409.1 centers the relative tube. In its equality proof, the conclusion $P(Y)=cQ_{R,I}$ uses that letter for a second scale. The precise consequence of equality in the pinched deficit is
+
+$$
+P(Y)=sQ_{R,I}
+\quad\text{for some }s\ge0.
+$$
+
+Indeed, conditioned on warm occupation, the two normalized cold densities equal $d_R$. Their positive cold roots are proportional to $\operatorname{diag}(1,R)$, and the warm root weights satisfy $a_1=2a_0$. Thus $s=a_0/(1+R^3)^{1/3}$. Equality in the transverse comparison forces $Y=P(Y)$. Conversely, each $sQ_{R,I}$ in the stated tube has zero full deficit by homogeneity and the Gibbs identity. For example $V=I$ and $0<|s-c|\le10^{-6}c/(2R)$ keep the state in the tube. At the center scale $c=0$ the tube consists only of $Y=0$.
+
