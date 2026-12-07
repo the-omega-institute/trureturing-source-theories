@@ -1,0 +1,22 @@
+**Theorem 837.2 (Exact variational criterion after doubling the environment).** At fixed $P,Q_1$ as above, the supremum of the positive-loss limiting ordinary Petz score in Theorem 837.1 over finite faithful environments and tangents equals
+$$
+4\sup_{\tau,W=W^*,\,\|W\|_\infty\le1}\mathcal D(P,Q_1,\tau,W).
+$$
+For any one test on an environment of dimension $d_E$, its value on the right is a lower bound realized by a physical tangent on dimension $2d_E$. The reference eigenvalue can tend to zero at any positive rate. The supremum over contractions can be taken over Hermitian unitaries.
+
+*Proof.* Diagonalize $P$ and $\tau$. In a given environment pair, put $h_j=(H_j)_{mn}$ and $\delta h=h_1-h_0$. Completing the square in the first three energy terms of Theorem 837.1 yields
+$$
+\tfrac12\sum_{i,k}\frac{|G_{ik}|^2}{M_{ik}}+
+\frac{\eta^2d}{2l^2}|\delta h|^2,qquad
+G_{ik}=F_{ik}-M_{ik}H_{ik}/l.
+$$
+Indeed the common part $h_0I$ cancels after using $M_{ii}=p_i l$. The conditional contrast costs $\pi/l-\sum M_{ik}|q_{ik}|^2/l^2$. For a qubit rank-one projection $q_{ii}(1-q_{ii})=\eta^2$ and $|q_{01}|^2=|q_{10}|^2=\eta^2$, giving the displayed contrast cost. Diagonal divided differences for the square-root derivative give the source and conditional part of the residual as
+$$
+G_{ik}+(M_{ik}/l-A_{ik})q_{ik}\delta h .
+$$
+The correction vanishes for $i=k$. The common part again cancels. Each ordered environment pair has its reversed conjugate block, and the weights and residual coefficients obey the same symmetry. The dual cost of pairing these residuals with $W/2$ is therefore exactly the ordered-pair sum in $\mathcal D$ before trace constraints. It is attained by the Riesz representatives in $G$ and $\delta h$, which satisfy Hermiticity under the same symmetry.
+
+The coherent energy is $\pi\|K Z^{-1}\|_2^2$ and its half trace functional is the real part of $\operatorname{Tr}(T_W Z K Z^{-1})$, with a sign determined by the source-minus-return residual. Before imposing $\operatorname{Tr}K=0$ its dual cost is $\operatorname{Tr}(\tau T_W^* T_W)/\pi$. The physical trace constraint would subtract $|\operatorname{Tr}(\tau T_W)|^2/\pi$. Thus $\mathcal D$ bounds the full physical dual. For arbitrary regular sequences at fixed limiting retained data, the uniform expansion also gives the upper estimate along the corresponding tangents.
+
+To realize the preconstraint cost of a fixed test, first choose the Riesz representatives in the unconstrained energy coordinates $G,\delta h,K$. Recover $F$ from $G$ by taking $H_0=0,H_1=(\delta h)_{mn}$. The coherent sign can be absorbed in $K$. This gives finite perturbations with energy $\mathcal D$ and tested half residual $\mathcal D$. If $\mathcal D=0$ the lower inequality is immediate. For positive $\mathcal D$, tensor $\tau$ with $I_2/2$, tensor each perturbation with $J/2$ where $J=\operatorname{diag}(1,-1)$, and tensor the test with $J$. All physical trace constraints hold because $\operatorname{Tr}J=0$. The two equal-weight flags preserve the energy and tested residual by homogeneity of divided differences, or by evaluating the two blocks at parameters $t$ and $-t$. The doubled model is faithful for sufficiently small $t$ and Theorem 837.1 gives positive loss and limiting score at least $4\mathcal D$. Taking suprema proves equality. A Hermitian contraction is a convex combination of Hermitian unitaries in its spectral basis. Convexity of the quadratic cost $\mathcal D$ then gives the last claim. $\square$
+

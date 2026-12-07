@@ -1,0 +1,17 @@
+**Theorem 839.1 (Sharp separated-angle coefficient for commuting environment perturbations).** Suppose the perturbations in Theorem 837.1 commute with the unperturbed environment operator. Thus $[F,I\otimes\tau]=0$, and $H_0,H_1,K$ commute with $\tau$. Then every positive-loss tangent has limiting ordinary Petz score at most
+$$
+2+4\gamma.
+$$
+The coefficient is attained at every such retained pair by a faithful source and reference perturbation on a two-dimensional tracial environment. In that case every environment perturbation commutes with $\tau$. The upper bound also holds for regular separated-angle sequences with an exactly tracial first normalized reference conditional and a uniform spectral floor.
+
+*Proof.* The full source and reference commute with $I\otimes\tau$. Their Petz residual commutes with it as well. A Hermitian contraction attaining its trace norm can be chosen in this commutant by using the sign of the residual. All contributing environment pairs in the dual of Theorem 837.2 therefore have $x_m=x_n=x$.
+
+Choose phases so that $q_{01}/\eta=q_{10}/\eta=1$ and set $L_P=L(p_0,p_1)$. On one such environment pair, the off-diagonal part of the source and contrast dual, before the common factor $1/2$, is represented by
+$$
+x\left[L_P I+\frac{1/2-L_P}{2}\mathbf 1\mathbf 1^*\right]\le\frac{x}{2}I,
+\qquad \mathbf 1=(1,1)^\intercal.
+$$
+The larger eigenvalue is $x/2$, with eigenvector $\mathbf 1$. The retained diagonal weights are $p_i x$. Summing shows that the source and contrast dual is at most $\operatorname{Tr}((P\otimes\tau)W^2)/2\le1/2$. For the coherent part, $T_W=\langle u|W P|v\rangle$ has operator norm at most $\|P v\|$, so its dual cost is at most $\|P v\|^2/\pi=\gamma$. The upper bound follows from the common test. For the asserted regular sequences, select the first normalized reference conditional as $\tau$ in the last paragraph of Theorem 837.1. An exactly tracial choice makes the same upper bound applicable to every bounded perturbation from that expansion.
+
+For attainment, start with the scalar environment $\tau=1$ and allow the preconstraint tangent of Theorem 837.2. Choose $v,u$ real in the retained eigenbasis, and let $R$ be a real symmetric orthogonal matrix taking $P v/\|P v\|$ to $u$. Such a matrix is a reflection across a line or the identity. Its two off-diagonal entries coincide, so it uses only the eigendirection with eigenvalue $x/2$ above. The retained diagonal and off-diagonal dual then attain $\operatorname{Tr}(P R^2)/2=1/2$. Also $\langle u|R P|v\rangle=\|P v\|$, which attains the coherent cost $\gamma$. The realization by two opposite, equal-weight flags in Theorem 837.2 transfers this same test and cost to a physical tangent with environment $I_2/2$. The upper bound forces equality in the limiting score. $\square$
+
