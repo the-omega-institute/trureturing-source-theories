@@ -3816,3 +3816,53 @@ The main and shallow forward recovery terms again use the common half-trace budg
 Finally, the Schur purification factor of Corollary 881.2 differs from the pinched source root by at most $2\operatorname{Tr}M_X$ in squared Hilbert–Schmidt norm. The main root estimate and the new tail root estimate give squared distance to the common ordinary Petz factor at most $C(\mathcal H+\mathscr E)\le C'\Delta$. All estimates are uniform in the compact chart data of Corollary 879.2. Tensoring gives its stated common finite-copy recovery bound. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 888. Different retained marginals on the source windows
+
+**Theorem 888.1 (Coefficient six with an unrestricted physical source tail).** Use the reference of Theorem 887.2, with fixed faithful main background $\tau$, bounded variable main reference perturbations, arbitrary faithful tail conditionals of trace $r$, and both bridges with their bounded Hilbert–Schmidt factorizations. Let the total source have fixed faithful retained marginal $P$ and let its tail $A_T$ be any positive block of trace $r$. Write $P_G$ for the actual retained marginal of $A_G/c$, where $c=1-r$. Assume the main source has the form $A_G=c(P_G\otimes\tau+tF)$, with $F$ bounded and $\operatorname{Tr}_G F=0$. Keep the fixed separated angle for the total retained $P$, and permit arbitrary cross block $X$ making the complete source physical. Along arbitrary relative rates $t,h,r\to0$ with positive loss the actual Petz score has $\limsup e^2/\Delta\le6$. The common finite-copy recovery estimate of Corollary 879.2 also holds with its compactness and common-reference hypotheses.
+
+*Proof.* The cross block disappears under partial trace, so $cP_G+\operatorname{Tr}_D A_T=P$. In particular $P_G=P+O(r)$ and its spectral floor and separated angle are uniform for small parameters. Rebase the main data as in §879 using $P_G$ in the source. Let $\Delta_{G}$ be the isolated main loss with actual main marginal $P_G$, including its factor $c$. Its expansion is $t^2c\mathcal E_G+o(t^2a^2)$ as in that theorem, uniformly in the moving marginal. Omit the reference bridges temporarily, calling this reference $B_m$. Define
+$$
+\Psi_T=\operatorname{Tr}A_T(\log A_T-\log R_T)-\operatorname{Tr}A_T\log P .
+$$
+The exact loss after omitting the bridges is
+$$
+D(A\Vert B_m)-D(P\Vert Q)
+=D(A\Vert A^d)+\Delta_G+cD(P_G\Vert P)+\Psi_T .
+$$
+Indeed the reference tail is $QR_T$. The main marginal subtraction is $cD(P_G\Vert Q)$, and the sum of the main and tail retained terms involving $\log Q$ cancels its total trace against $P$. The remaining terms in $\log P$ give $cD(P_G\Vert P)$ and the displayed tail expression. The term $cD(P_G\Vert P)$ is nonnegative.
+
+Use $M_X,C,Z,\mathcal H$ from Lemma 887.1, with the total $P$ in $Z=\exp(\log R_T+\log P)$. The proof of that lemma gives
+$$
+\Psi_T+D(A\Vert A^d)
+\ge\mathcal H+\operatorname{Tr}M_X(\log m\,I-\log R_T-\log P),
+\qquad
+\|\sqrt{A_T}-\sqrt P\sqrt{R_T}\|_2^2\le C_1(\mathcal H+\operatorname{Tr}M_X).
+$$
+In its entropy proof, $\Psi_T+D(A\Vert A^d)$ is exactly the entropy difference after subtracting $\operatorname{Tr}A_T\log Z$. Its proof of the root bound uses the actual marginal $P_Z$ of the normalized Gibbs state, the fixed total $P$, and $\operatorname{Tr}_D R_T=rI$. Neither proof here uses a relation between $P$ and the tail marginal.
+
+The lost mass in the tail Gibbs comparison also pays for the change of retained marginal. To see this let $z_0=\operatorname{Tr}Z$ and $\mu=\operatorname{Tr}M_X\le r$. Since $\operatorname{Tr} C=r-\mu\le r$ and $z_0\le r$,
+$$
+\|C-Z\|_1\le2\sqrt r\,\|\sqrt C-\sqrt Z\|_2\le2\sqrt{r\mathcal H}.
+$$
+Also data processing for the normalized Gibbs pair as in §887 gives $D(P_Z\Vert P)\le\log(r/z_0)$. Pinsker and $z_0\log(r/z_0)\le r-z_0$ yield
+$$
+\|z_0 P_Z-rP\|_1\le z_0\sqrt{2\log(r/z_0)}+r-z_0
+\le(\sqrt2+1)\sqrt{r(r-z_0)}.
+$$
+Contract partial trace on $C-Z$, add $\|M_X\|_1=\mu$, and use $c(P_G-P)=rP-\operatorname{Tr}_D A_T$. This proves
+$$
+\|P_G-P\|_1\le C_2\sqrt{r(\mathcal H+\mu)}
+$$
+uniformly.
+
+The reference Schur factorization and the proof of Theorem 887.2 now apply with the same logarithmic weights and reverse term. The main graph rotation does not change the floor of $A_G$. Use $P_G$ in its main and shallow forward energy, since the main source block is $\langle v,P_Gv\rangle S+O(ta)$ in its low retained part. The top quadratic and the linear reference terms from the full reference are computed in the same separate tail spectral bases. The bottom reverse term uses the root budget with $P$, so it independently supplies $c_b t^2\|b_b\|_2^2$ up to $Ct^2(\mathcal H+\mu)$. The source center estimates are unchanged, giving $\mu=o(\mathscr E)$ and $\|X\|_1=o(\sqrt{\mathscr E})$ for the completed energy with actual $P_G$ in its main terms. The nonnegative $cD(P_G\Vert P)$ can be dropped. Thus
+$$
+\Delta\ge(1-Ct^2)\mathcal H+(1-o(1))\mathscr E .
+$$
+
+To estimate the trace residual, evaluate the Petz return first at $P_G$. Its distance from the actual return at $P$ is at most $\|P_G-P\|_1$, by contractivity of the physical Petz channel. In the leading main and shallow forward terms the common half-trace budget is now Corollary 864.3 at $P_G$. The tail baseline recovered at $P$ costs at most $C\sqrt{r(\mathcal H+\mu)}$, as in §887. Replacing that tail baseline by the one at $P_G$ costs at most $r\|P_G-P\|_1$, since $V_T^*(\cdot)V_T/r$ is a channel on the tail. Thus both replacements and the tail residual are negligible at the scale $\sqrt{\mathcal H+\mathscr E}$. If $D_P>7$, then $D_{P_G}\ge7$ eventually, and the main and shallow common budget proves coefficient six. If $D_P\le7$, use Theorem 829.1 for small-loss subsequences, with the actual $P$. For losses bounded away from zero the same $e\to0$ argument as in §886 applies, now also using $\|P_G-P\|_1=O(r)$.
+
+For the common recovery estimate, the source Schur purification is within a squared distance $O(\mu)$ of the pinched source root. On the main its root differs from $\sqrt{P_G}(I\otimes\sqrt S)$ by $O(ta)$ in Hilbert–Schmidt norm. Replacing $P_G$ there by $P$ costs $O(\|P_G-P\|_1)$ since both retained spectra have uniform floors. On the tail the root bound with the total $P$ applies already. Combining these with the original relative normalized reference root estimate gives squared purification error $O(\mathcal H+\mathscr E)=O(\Delta)$. The channel uses the common reference and the actual retained source of each label, exactly as in Corollary 879.2. $\square$
+
+## 追加锚（本行以下为增补区）
