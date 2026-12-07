@@ -1,0 +1,32 @@
+**Theorem 424.1 (A sufficient comparison for all real exponents).**
+With $q=(1-2\theta)^2$ and $S_n(q)=\sum_{l=0}^{n-1}q^l$, the
+actual deficit is
+
+$$
+\Delta_p=4\sum_{n\ge1}\frac{(\beta/2)^{2n}}{(2n)!}S_n(q)C_n.
+\tag{424.1}
+$$
+
+If $C_1\ge\delta\ge0$ and every other $C_n$ is nonnegative, then
+$\Delta_p\ge\beta^2\delta/2$ simultaneously for every real $p>1$.
+
+**Proof.** Expanding the two directed mixed traces in the spectral
+basis gives the energy per ordered pair with $x=A_j\lambda_i$ and
+$y=\lambda_k$ as
+
+$$
+\frac{P_{jik}[x+y-x^\theta y^{1-\theta}-x^{1-\theta}y^\theta]}
+     {2\theta(1-\theta)(1+A_j)}.
+$$
+
+The squared modulus retains the physical signs through the matrix
+element of $J_j$. The bracket is
+$2\sqrt{xy}[\cosh(d_{jik}/2)-\cosh((1-2\theta)d_{jik}/2)]$.
+The reference coefficient is
+$[\cosh(\beta/2)-\cosh((1-2\theta)\beta/2)]/
+  [2\theta(1-\theta)\beta\sinh(\beta/2)]$.
+Expanding the hyperbolic cosines and using
+$(1-q^n)/(1-q)=S_n(q)$ gives (424.1). The spectral sum is finite
+and each series is absolutely convergent. All scalar coefficients
+in (424.1) are positive and $S_1=1$. $\square$
+

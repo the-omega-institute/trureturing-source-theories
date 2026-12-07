@@ -2240,3 +2240,190 @@ the disk remain an open case.
 [Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
 
 ## 追加锚（本行以下为增补区）
+## 424. Spectral moments of the signed physical energy
+
+Use the signed physical normalization of §411. Let $A_j=e^{b_j}$,
+$\beta=\max_j b_j>0$ and $\theta=1/p$, where $p>1$. For a faithful
+density with eigenpairs $(\lambda_i,u_i)$ set
+$d_{jik}=\log(A_j\lambda_i/\lambda_k)$ and
+$P_{jik}=|\langle u_i,J_j u_k\rangle|^2$. Define
+
+$$
+T_n=\sum_{j,i,k}\frac{\sqrt{A_j\lambda_i\lambda_k}}{1+A_j}
+          (d_{jik}/\beta)^{2n}P_{jik},
+\qquad
+C_n=T_n-\frac{R}{2\beta\sinh(\beta/2)} .
+$$
+
+**Theorem 424.1 (A sufficient comparison for all real exponents).**
+With $q=(1-2\theta)^2$ and $S_n(q)=\sum_{l=0}^{n-1}q^l$, the
+actual deficit is
+
+$$
+\Delta_p=4\sum_{n\ge1}\frac{(\beta/2)^{2n}}{(2n)!}S_n(q)C_n.
+\tag{424.1}
+$$
+
+If $C_1\ge\delta\ge0$ and every other $C_n$ is nonnegative, then
+$\Delta_p\ge\beta^2\delta/2$ simultaneously for every real $p>1$.
+
+**Proof.** Expanding the two directed mixed traces in the spectral
+basis gives the energy per ordered pair with $x=A_j\lambda_i$ and
+$y=\lambda_k$ as
+
+$$
+\frac{P_{jik}[x+y-x^\theta y^{1-\theta}-x^{1-\theta}y^\theta]}
+     {2\theta(1-\theta)(1+A_j)}.
+$$
+
+The squared modulus retains the physical signs through the matrix
+element of $J_j$. The bracket is
+$2\sqrt{xy}[\cosh(d_{jik}/2)-\cosh((1-2\theta)d_{jik}/2)]$.
+The reference coefficient is
+$[\cosh(\beta/2)-\cosh((1-2\theta)\beta/2)]/
+  [2\theta(1-\theta)\beta\sinh(\beta/2)]$.
+Expanding the hyperbolic cosines and using
+$(1-q^n)/(1-q)=S_n(q)$ gives (424.1). The spectral sum is finite
+and each series is absolutely convergent. All scalar coefficients
+in (424.1) are positive and $S_1=1$. $\square$
+
+## 425. A nonflat three-CAR family at fixed temperature
+
+Set the Gibbs odds to $(8,8,4096)$ and let
+$x=(a,8,28-a)$ for $a\in[99/100,101/100]$.
+For $t\in[0,1/20]$ set $C=(1-t^2)/(1+t^2)$,
+$S=2t/(1+t^2)$. Let $U(t)$ be the frame of §421 with this
+row rotation. On $(0,5,3)$ take the spectrum $x/48$ in that
+frame, with arbitrary additional diagonal occupation phases.
+On $(2,7)$ take $B=(I+7vv^\ast)/48$ with
+$v=(c,e^{i\phi}s)$, $c^2+s^2=1$, and take the three singleton
+masses to be $1/48$.
+
+**Theorem 425.1 (Uniform signed determinant on the nonflat strip).**
+For every such density and every real $p>1$, the actual phase
+matrix in §411 satisfies
+
+$$
+H_p\ge \frac{42849}{62500}I,\qquad
+H_p\ge \frac1{10}\operatorname{diag}(R(Q_+),R(Q_-))
+                +\frac{1181}{15625} I .
+$$
+
+This includes the former $(1,8,27)/48$ frame at the fully nonzero
+rotation $t=1/20$, which lies strictly outside the comparison disk.
+
+**Proof.** For the real frame let $a_i,b_i,q_i$ be its squared
+entries in the respective rows $0,5,3$ and $r_i$ the product of its
+entries in rows $0,5$. In particular $q_i=1/3$. Write
+$k_j(x,y)=\sqrt{A_jxy}[\log(A_jx/y)/\beta]^{2n}/(1+A_j)$
+in mass units before dividing by $48$, and put
+
+$$
+F_i=a_i k_1(x_i,1)+b_i k_1(1,x_i)+q_i k_2(1,x_i)
+             +a_i k_3(x_i,1)+b_i k_3(1,x_i).
+$$
+
+The endpoint and mixed entries of $T_n$ are
+
+$$
+\begin{aligned}
+48 T_n^+={}&\sum_i[F_i+q_i k_1(x_i,1)+a_i k_2(x_i,8)
+                    +b_i k_2(x_i,1)+q_i k_3(8,x_i)]
+                    +k_1(8,1)+k_2(1,1)+k_3(1,1),\\
+48 T_n^-={}&\sum_i[F_i+q_i k_1(x_i,8)+a_i k_2(x_i,1)
+                    +b_i k_2(x_i,8)+q_i k_3(1,x_i)]
+                    +k_1(1,1)+k_2(1,1)+k_3(1,8),\\
+48 o_n={}&\sum_i r_i[k_2(x_i,1)-k_2(x_i,8)].
+\end{aligned}
+$$
+
+These formulas follow by expanding the occupation edges of §411.
+In particular the double interface is $|0\rangle\langle2|
+-|5\rangle\langle7|$, so its high-$B$ spectral weight has
+mixed term $-2r_i cs\cos\phi$. The other edge contributions
+give the displayed one-variable terms. Diagonal occupation
+phases only multiply the off-diagonal matrix entry by a unit
+scalar and hence preserve every matrix bound.
+
+For the endpoint with mass $h\in\{8,1\}$ on occupation $2$,
+let $d_0=\sum_i a_i x_i$, $d_5=\sum_i b_i x_i$ and
+$(q_1,q_2,q_3)=(d_0+13+h,d_0+2+d_5,d_0+h+2)/48$.
+The exact entropy is
+
+$$
+R_h=\frac{\sum_i x_i\log x_i+8\log8}{48}-\log48+
+2\log9+\log4097
+-3\log2(1-q_1)-3\log2(1-q_2)-12\log2(1-q_3),
+$$
+
+where $\log2$ in the last terms is the constant $\log(2)$.
+Thus $C_n$ is the phase Rayleigh quotient of the matrix $M_n$
+with diagonal $T_n^\pm-R_{8,1}/[2\beta\sinh(\beta/2)]$ and
+off-diagonal $o_n$.
+
+A finite rational interval calculation gives the following
+uniform enclosing bounds.
+
+| $n$ | Lower bound on both diagonal entries | Upper bound on $|o_n|$ |
+| --- | --- | --- |
+| 1 | $11/500$ | $1/2500$ |
+| 2 | $37/10000$ | $103/100000$ |
+| 3 | $17/10000$ | $61/100000$ |
+
+Here is the reconstruction of the certificate. Cover the rectangle
+by the closed products of $20$ intervals of width $1/1000$ in $a$
+and $20$ intervals of width $1/400$ in $t$. Set $z=C^2-S^2$,
+$w=2CS$. Use the endpoint values in decreasing and increasing
+order respectively, since $z=\cos(4\arctan t)$ and
+$w=\sin(4\arctan t)$ there. Compute the row weights as
+
+$$
+\begin{aligned}
+a_i&=(1/3+z/6-w/(2\sqrt3),\ (1-z)/3,\ 1/3+z/6+w/(2\sqrt3))_i,\\
+b_i&=(1/3-z/6+w/(2\sqrt3),\ (1+z)/3,\ 1/3-z/6-w/(2\sqrt3))_i,\\
+r_i&=(-w/6-z/(2\sqrt3),\ w/3,\ -w/6+z/(2\sqrt3))_i.
+\end{aligned}
+$$
+
+Substitute in the displayed entry formulas using outward interval
+rounding to the grid of denominator $10^{30}$. For square roots
+use integer square roots and add one grid unit to the upper end.
+For logarithms of rational endpoints reduce $v=2^j u$ with
+$1\le u\le2$, then enclose $\log u$ by the first $45$ terms of
+$2\sum_{l\ge0} z_0^{2l+1}/(2l+1)$, $z_0=(u-1)/(u+1)$,
+with upper remainder $2z_0^{91}/[91(1-z_0^2)]$.
+Monotonicity handles the interval log endpoints. The rational
+comparisons on the $400$ boxes give the table and
+$\max(R_8,R_1)<1207/200<61/10$. Subtracting the off-diagonal
+bounds gives $M_1\ge I/50$, $M_2\ge I/400$ and $M_3\ge I/1000$.
+
+For $n\ge4$, retain the actual $J_3$ edge from singleton $1$
+to occupation $0$ in the top $A$ eigenvector. This squared
+target overlap is $1/2+CS/\sqrt3-S^2/3\ge1/2$. The same log
+enclosures give $69/100<\log2<347/500$ and
+$\log x_3\ge\log(2699/100)>329/100$. Hence
+$\log x_3/\beta>79/200$. Its contribution alone gives
+
+$$
+T_n>\frac{64\cdot5}{4097\cdot96}(279/200)^8,\qquad
+\frac{R}{2\beta\sinh(\beta/2)}<\frac{1952}{169533}.
+$$
+
+Here $\sinh(\beta/2)=4095/128$. The first rational bound
+exceeds the second by more than $1/10000$. This proves
+positivity of every remaining $M_n$, including the infinite
+tail. Applying (424.1) and retaining the first moment gives
+$H_p\ge\beta^2I/100\ge (42849/62500)I$. Subtract the entropy
+diagonal divided by ten and use the preceding bound $61/10$
+to obtain the remaining scalar $1181/15625$. The signed
+determinant follows through the two-by-two principal minors.
+$\square$
+
+The moment criterion and the exact $400$-box replay were
+developed in a Codex CLI research pass. The spectral kernel
+identity is already present in the main repository. The
+general determinant over arbitrary spectra and temperatures
+remains open.
+[Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
+
+## 追加锚（本行以下为增补区）
