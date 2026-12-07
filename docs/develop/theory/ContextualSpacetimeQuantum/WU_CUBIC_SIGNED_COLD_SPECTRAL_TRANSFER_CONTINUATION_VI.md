@@ -2971,3 +2971,104 @@ the term that separates the diagonal tests from the actual
 matrix condition.
 
 ## 追加锚（本行以下为增补区）
+
+## 432. Phase measurement and discrimination of the moment sign
+
+Keep $m=6/5$, any fixed admissible $a,t$, and the real
+occupation frame of §431. Let $\rho_+$ and $\rho_-$ have
+the same block $A$ and the same singleton masses. In block
+$(2,7)$ use the respective vectors
+$v_\pm=(|2\rangle\pm|7\rangle)/\sqrt2$ in the formula
+$B=(I+7vv^*)/48$. A change of occupation frame rotates the
+basis vectors for the following measurement accordingly.
+
+**Theorem 432.1 (An exact phase experiment for the signed moment).**
+The states have identical occupation diagonals, spectra and
+relative entropy against the physical product Gibbs reference.
+The third signed moment is positive at $\rho_+$ and negative
+at $\rho_-$. The respective outcome laws of the measurement
+$\{|v_+\rangle\langle v_+|,|v_-\rangle\langle v_-|,
+I-|v_+\rangle\langle v_+|-|v_-\rangle\langle v_-|\}$ are
+
+$$
+ P=(1/6,1/48,13/16),\qquad Q=(1/48,1/6,13/16).
+$$
+
+A common preparation channel recovers the density matrices
+exactly from these laws. This measurement has the minimum
+number of outcomes among measurements permitting a common
+exact preparation of the pair.
+
+For $N$ copies the minimum equal-prior error is
+
+$$
+\Pr\{2K<M\}+\tfrac12\Pr\{2K=M\},\qquad
+M\sim{\rm Bin}(N,3/16),\qquad K\mid M\sim {\rm Bin}(M,8/9).
+$$
+
+In particular its exponent is $-\log(13/16+\sqrt2/12)$.
+Any measurement diagonal in the product occupation basis
+has error $1/2$ at every $N$.
+
+**Proof.** The diagonal entries of each $B$ are $9/96$.
+Its eigenvalues are $8/48$ and $1/48$. The logarithm of
+the Gibbs reference is occupation diagonal, so the
+entropy and its reference pairing agree. In (25) the
+equal-weight expectations of the rescaled third moment
+are $(c_++c_-)/2\pm o$. Theorem 431.1 gives strictly
+positive diagonals and $o>(c_++c_-)/2+1/250$.
+This determines the two signs.
+
+The two projectors onto $v_\pm$ diagonalize both states on
+their common two-dimensional block. Outside it the common
+positive block has trace $13/16$. Use the corresponding
+pure states and the normalized outside block as the
+preparations for the three outcomes. They give the exact
+pair with a single choice of preparations.
+
+For minimality, take a common eigenbasis of the two states
+refining these three subspaces. The two faithful laws on it
+have likelihood ratios $8,1/8,1$ and every one of these
+values occurs at positive weight. Every POVM on the pair
+implements a stochastic map from this basis law through
+its diagonal effects. If it permitted common exact
+preparation then measuring the prepared outputs in the
+same basis would reverse that map on both laws.
+By the log-sum inequality, relative entropy contracts in
+each direction. Exact reversal forces equality, which
+requires the input likelihood ratio to be constant on
+the positive incoming weights of each measurement outcome.
+Each of the three ratio classes therefore needs an outcome.
+
+Measuring the three-outcome experiment on every site and
+preparing its tensor products are reverse exact channels
+on the pair. Thus the classical optimum on the outcome
+rows is also the quantum optimum. Under $P$, $M$ counts
+the first two outcomes and $K$ counts the first one. The
+likelihood ratio is $8^{\,2K-M}$ and the two laws exchange
+their first two labels. The likelihood-ratio test with
+equal splitting of ties gives the displayed error.
+
+The upper bound on the error is half the $N$th power of the
+Bhattacharyya coefficient $\sum_x\sqrt{P_xQ_x}
+=13/16+\sqrt2/12$. For the matching exponential lower bound,
+normalize these three weights to a probability law. Under
+its tensor power the count difference has conditional law
+$2{\rm Bin}(M,1/2)-M$, where the count $M$ still has a
+binomial law with a fixed success probability in $(0,1)$.
+Its probability of being even is bounded below on large
+$N$. Given even $M$, the central binomial probability
+is at least $1/(M+1)\ge1/(N+1)$, since the central mass
+is the largest. On ties the original likelihood-ratio cost
+is exactly the tilted probability multiplied by the
+$N$th power of the coefficient. This gives the same
+exponential lower bound. Occupation-diagonal measurements
+give equal probabilities on the two tensor states since
+their occupation diagonals agree. $\square$
+
+Thus this phase measurement transfers the signed-moment
+separation into an exact finite-copy statistical comparison.
+The three likelihood-ratio classes are also a sharp
+lower bound for a lossless measurement on this pair.
+
+## 追加锚（本行以下为增补区）
