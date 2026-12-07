@@ -1,0 +1,111 @@
+**Theorem 804.1 (The coefficient ten cannot be approached).** There is a universal $\epsilon>0$ such that every finite-dimensional CPTP map $\Phi$ and supported pair of densities $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ with $\operatorname{rank}\Phi(\sigma)\le2$ obey
+$$
+\bigl\|\rho-\sigma^{1/2}\Phi^*(Q^{-1/2}P Q^{-1/2})\sigma^{1/2}\bigr\|_1^2
+\le(10-\epsilon)\bigl(D(\rho\Vert\sigma)-D(P\Vert Q)\bigr),
+\qquad P=\Phi(\rho),\quad Q=\Phi(\sigma).
+$$
+No numerical value of $\epsilon$ is asserted.
+
+*Proof.* Suppose that positive-loss scores tend to ten. By §803 there is an actual two-classical-flag sequence, preserving both retained marginals, with compressed loss $\Delta_T\sim\Delta$, compressed score tending to ten, and $h^2/\Delta\to1/10$. Thus $\Delta_T/h^2\to10$. Pass to one of the two angle endpoints and keep flag $+$, whose probability tends to $1/2$ in both states. In the source and reference retained eigenbases let $X_f,Y_f$ be the actual positive roots of the flag blocks. The physical estimates established in §803 give
+$$
+\begin{gathered}
+(X_f)_{00},(Y_f)_{00}\longrightarrow1/\sqrt2,
+\qquad (X_f)_{11},(Y_f)_{11}\longrightarrow0,\\
+|(X_f)_{01}|/h\longrightarrow1/\sqrt2,\qquad
+|(Y_f)_{01}|=
+\begin{cases}O(\sqrt q\,h),&s\to1,\\O(h),&s\to0.\end{cases}
+\end{gathered}
+$$
+Set $i=0$ on the orthogonal arm and $i=1$ on the aligned arm. Then $u=U_{i0}\to0$, $h/u\to0$, and on the aligned arm $p/q\to0$.
+
+We may make both four-dimensional joint states faithful while preserving $P,Q$ exactly. Apply the same flag channel
+$$
+\mathcal D_\eta(T)=(1-\eta)T+\eta\operatorname{Tr}(T)I_2/2
+$$
+to each state. On the joint pair this gives
+$$
+A_\eta=(1-\eta)A+\eta P\otimes I_2/2,
+\qquad B_\eta=(1-\eta)B+\eta Q\otimes I_2/2.
+$$
+Both are faithful since $P,Q$ have rank two. The flag blocks remain classical. Joint convexity and lower semicontinuity imply $D(A_\eta\Vert B_\eta)\to D(A\Vert B)$ at each fixed datum, so the loss converges. The ordinary Petz return converges because $Q^{-1/2}$ is fixed and square roots are continuous. Choose $\eta$ separately at each member so that changes in loss and error are $o(h^2)$ and $o(h)$, and the root-entry changes are $o(h)$ and, on the orthogonal arm, $o(\sqrt q\,h)$ for the reference off-diagonal. All displayed profiles are preserved. The weights are chosen separately for each datum. Suppress $\eta$ thereafter.
+
+Write $A_f=X_f^2$, $B_f=Y_f^2$ for the chosen flag, and use $A,B$ for the full faithful joint pair in common retained coordinates. The positive lower boundary of Continuation I (90.4) gives, for every fixed interval $I=[a,2a]$ with $a>0$,
+$$
+\Delta_T\ge\int_I w_-(t)
+\bigl\|A^{1/2+it}B^{-it}-\sqrt A\,P^{it}Q^{-it}\bigr\|_2^2\,dt,
+\qquad w_-(t)=\frac{\pi}{\cosh(2\pi t)-1}.
+\tag{804.1}
+$$
+Here retained operators are lifted by the flag identity. The sign and order follow directly from $f(z)=\sqrt A-A^{1/2-z}P^zQ^{-z}B^z$: multiplying $f(it)$ on the left by $A^{it}$ and on the right by $B^{-it}$ yields the difference in (804.1). These multipliers are unitary.
+
+Let $v$ be the top eigenvector of $A_f$ in its $P$ basis, with $v_0>0$, and let $w$ be the eigenvector of $B_f$ in its $Q$ basis belonging to eigenvalue $\mu_i$, with $w_i>0$. Label the reference eigenvalues from the larger one. Since the root spectral gaps tend to $1/\sqrt2$,
+$$
+v_0\to1,\quad |v_1|/h\to1,\quad w_i\to1,
+\qquad
+|w_{1-i}|=
+\begin{cases}O(\sqrt q\,h),&s\to1,\\O(h),&s\to0.\end{cases}
+$$
+The top eigenvalue $\lambda$ of $A_f$ tends to $1/2$. These estimates also hold for $i=1$, the small reference eigenvalue: the gap from the other reference eigenvalue stays bounded below.
+
+Take the $(v,w)$ matrix entry in (804.1), divide by $\sqrt\lambda$, and cancel $\exp(it\log(p_0/q_i))$. The resulting scalar function is exactly
+$$
+g(t)=b_1e^{it\kappa}-\sum_{k,j=0}^1 b_{kj}e^{it f_{kj}},
+\quad b_{kj}=\overline{v_k}\,U_{jk}\,w_j,
+\quad f_{kj}=\log(p_k/q_j)-\log(p_0/q_i).
+\tag{804.2}
+$$
+The eigenbases have been rephased so that $U$ is real; with general phases the appropriate conjugate of $U$ appears. Also
+$$
+\kappa=\log(\lambda/\mu_i)-\log(p_0/q_i),\qquad
+b_1=\langle v,U^*w\rangle=\sum_{k,j}b_{kj}.
+$$
+The last equality is exact, since the two boundary operators agree at $t=0$. Put $a_p=\log(p_0/p)$ and $a_q=\log(q_0/q)$; both tend to infinity.
+
+On the orthogonal arm ($i=0$), the central coefficient $b_0=b_{00}\sim u$ has $h/b_0\to0$. The coefficient $d=b_{10}$ at frequency $-a_p$ has $|d|/h\to1$. The other two terms have coefficients $o(h)$, irrespective of their frequencies.
+
+On the aligned arm ($i=1$), the central coefficient is $b_0=b_{01}\sim u$. There are two possible leading satellites: $d_1=b_{11}$ at frequency $-a_p$, with $|d_1|/h\to1$, and $d_2=b_{00}=O(h)$ at frequency $-a_q$. The fourth coefficient is $o(h)$. The two displayed frequencies escape and separate because
+$$
+a_p-a_q=\log\frac{p_0q}{p q_0}\longrightarrow+\infty.
+$$
+It is harmless if $d_2=o(h)$. Thus, on either arm, for one or two separated escaping frequencies $f_\nu$,
+$$
+g(t)=b_1e^{it\kappa}-b_0-\sum_\nu d_\nu e^{itf_\nu}+r(t),
+\quad \sup_{t\in I}|r(t)|=o(h),\quad
+b_1-b_0=O(h),\quad |b_0|/h\to\infty,
+\tag{804.3}
+$$
+where each $d_\nu=O(h)$ and at least one has modulus asymptotic to $h$.
+
+The entropy bound and $\Delta_T=O(h^2)$ imply $\|g\|_{L^2(I)}=O_I(h)$, since $\lambda\to1/2$ and $w_-$ has a positive minimum on $I$. Equation (804.3) gives
+$$
+\|e^{it\kappa}-1\|_{L^2(I)}=O_I(h/|b_0|)\longrightarrow0.
+$$
+This forces $\kappa\to0$: on a compact set of nonzero real frequencies the norm has a positive minimum, and as $|\kappa|\to\infty$ its squared norm tends to $2|I|$. Near zero it is bounded below by a positive multiple of $|\kappa|$. Hence $\kappa=O_I(h/|b_0|)$, and Taylor expansion gives
+$$
+\frac{b_1e^{it\kappa}-b_0}{h}
+=\frac{b_1-b_0}{h}+it\frac{b_1\kappa}{h}+o(1)
+\quad\hbox{in }L^2(I),
+\tag{804.4}
+$$
+with bounded affine coefficients. The remainder is bounded by a constant times $|b_1|\kappa^2/h=O_I(h/|b_0|)\to0$.
+
+Direct integration shows that each escaping exponential has inner products tending to zero against $1,t$, and distinct satellites have mutual inner product tending to zero. Expanding the squared norm in (804.3)–(804.4) consequently yields
+$$
+\liminf\frac1{h^2}\int_I|g(t)|^2\,dt\ge|I|.
+\tag{804.5}
+$$
+Indeed the satellite energy is $|I|\sum_\nu|d_\nu/h|^2+o(1)$, at least $|I|+o(1)$, while the affine contribution has nonnegative squared norm. Bounded coefficients suffice; their convergence is unnecessary.
+
+The spectral matrix-entry factor in (804.1) is $\lambda\to1/2$, so (804.5) implies
+$$
+\liminf\frac{\Delta_T}{h^2}
+\ge\frac{|I|}{2}\min_{t\in I}w_-(t)
+=\frac{a\pi}{2(\cosh(4\pi a)-1)}.
+\tag{804.6}
+$$
+Take $a=1/4096$. The elementary bound $\cosh x-1\le x^2$ for $0\le x\le1$ makes the last expression at least $128/\pi>10$, contradicting $\Delta_T/h^2\to10$. Thus no supported finite sequence has score tending to ten. The universal bound ten is Continuation IX Theorem 741.1, so its supremum over positive-loss data is strictly below ten. At zero loss the supported endpoint bound gives zero error. This proves the theorem. $\square$
+
+The positive boundary formula (804.1) is the lower term of Yang’s exact identity in Theorem II.1, equation (II.5). The partial-trace adjoint is a unital star homomorphism, so its two Schwarz defects vanish by Appendix A. With $f(z)=\sqrt A-\Gamma(\bar z)^*$, the formula agrees with Continuation I (90.4). The proof uses the original boundary identity and the physical two-outcome reduction in §803. [Yang, arXiv:2609.33815v2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+
+An independent Codex review checked the signed cell expansion, preservation of both marginals, the flag root estimates, datum-dependent faithful regularization and the two frequency cases. Its analytic and numerical replays checked the interval constant and the entropy identity. The antecedents are Continuation I §90, IX §§727–741 and X §§797–802.
+
