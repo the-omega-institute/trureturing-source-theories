@@ -1,0 +1,4 @@
+## 797. An angular restriction on the simultaneous-collapse coefficient
+
+Work in the physical coordinates of Continuation IX §§727–735 at Theory revision `051ff8ce4579af5313adf0fc16964137af96b980`, using the supported entropy integral of Continuation I §90 at the same revision. Let $\Phi$ be finite-dimensional CPTP with densities satisfying $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $P=\Phi(\rho)$, $Q=\Phi(\sigma)$, and assume both have rank two. Let $p_0=1-p$, $p$ and $q_0=1-q$, $q$ be their respective ordered spectra. In this section $e=\|\rho-\mathcal R_{\sigma,\Phi}(P)\|_1$ is the full trace norm of the actual ordinary Petz error, and $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)>0$ is the true Umegaki loss; logarithms are natural. In the mixed bases of Continuation IX §§727–735 use an overlap matrix $U$ rephased to entries $c,-s,s,c$, where $c,s\ge0$ and $c^2+s^2=1$.
+
