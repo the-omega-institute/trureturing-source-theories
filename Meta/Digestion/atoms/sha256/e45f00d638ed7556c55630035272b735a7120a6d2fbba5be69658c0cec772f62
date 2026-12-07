@@ -1,0 +1,69 @@
+**Theorem 789.1 (A single cutoff for all polarizations).**
+For $u\ge2$ put $L=8e^{b_*+1}u\sqrt N$ and
+$\delta_u=9e^{-u^2/2}$. If $\delta_u<\epsilon<1$, then
+
+$$
+\beta_{G,N}(\epsilon)\le\beta_{\mathrm{joint},N}(\epsilon)
+\le e^{|c|L}\beta_{G,N}(\epsilon-\delta_u).
+\tag{789.1}
+$$
+
+The collective transformation of the test is independent of
+every null label and its polarization.
+
+**Proof.** In a spin-$j$ summand put $n=2j$. The $J_z$ weights
+are $-n,-n+2,\ldots,n$. At least half have absolute value at
+least $n/2$, since an open interval of length $n$ contains at
+most $\lceil n/2\rceil$ points of this spacing. For $m<1$
+the conditional law of the absolute weight is the uniform law
+on this grid tilted by $\cosh(\operatorname{atanh}(m)|J_z|)$.
+This nondecreasing tilt can only increase the probability
+of the upper set $|J_z|\ge n/2$. At $m=1$ the law is concentrated
+at the lowest weight on each summand of positive null mass.
+Therefore the null probability of a spin with
+$n>2(mN+u\sqrt N)$ is at most twice the probability of
+$|J_z|>mN+u\sqrt N$. Measuring $J_z$ under the product null
+has the distribution of a sum of independent signs of mean
+$-m$. Hoeffding's bound gives
+
+$$
+\Pr_m\{n>2(mN+u\sqrt N)\}\le4e^{-u^2/2}.
+\tag{789.2}
+$$
+
+Define $P$ to keep the entire summand when $n\le4u\sqrt N$.
+Otherwise keep the first $K_n+1$ lowest $J_z$ weights, where
+$K_n=\lceil4u^2N/n\rceil$. On a summand satisfying
+$n\le2(mN+u\sqrt N)$ and $n>4u\sqrt N$, one has $mN>n/4$.
+Thus $mK_n\ge u^2$ and the conditional mass outside $P$ is at
+most $\exp(-2u^2)$ by the geometric null tail in §785 and
+$\operatorname{atanh}m\ge m$. The same conclusion holds at the
+pure endpoint because $P$ includes the lowest weight. In
+particular every null gives the complement of $P$ mass at
+most $4e^{-u^2/2}+e^{-2u^2}$.
+
+Write $\Pi=1_{[-L,L]}(J_x)$ and $H=e^{bJ_z}$. On the smaller
+spins $\Pi=P=I$. On a larger spin let $P_k$ be the projection
+onto weights with excitation $r\le k$. The two weighted shifts
+in the ladder formula of §785 each have norm on $P_k$ at most
+$\sqrt{n(k+1)}$. Each application of $J_x$ enlarges this
+support by at most one. For an integer $p\ge1$ these facts give
+
+$$
+\|(I-\Pi)P_k\|\le L^{-p}\|J_x^pP_k\|
+\le \left(\frac{2\sqrt{n(k+p)}}L\right)^p.
+$$
+
+Take $k=K_n$ and $p=K_n+1$. Then
+$n(K_n+p)\le8u^2N+3n\le11u^2N$. The ratio in parentheses
+is at most $e^{-(b_*+1)}$. In the contraction
+$V=H^{-1/2}\Pi H^{1/2}P$, the norm of $V-P$ on this
+summand is therefore at most
+$e^{bK_n-(b_*+1)(K_n+1)}\le e^{-u^2}$, since $K_n\ge4u^2$.
+With the same normalization and twirl as in §785, the
+acceptance loss is at most $4e^{-u^2/2}+e^{-2u^2}+4e^{-u^2}$
+and the alternative cost grows by at most $e^{|c|L}$. This
+gives (789.1) by the geometric converse. Finite dimensional
+compactness supplies an optimal test even for a continuum
+of simultaneous null constraints. $\square$
+

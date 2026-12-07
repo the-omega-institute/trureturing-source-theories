@@ -1,0 +1,16 @@
+## 789. A collective cutoff uniform in the null polarization
+
+Use the ancillary reference pair $Q_\pm$ of §783 with fixed Bloch
+length $\ell\in(0,1)$ and $q=\ell\cos\theta\ge0$,
+$s=\ell\sin\theta$. Put $b_*=\operatorname{atanh}\ell$,
+$b=\operatorname{atanh}q$, $c=\operatorname{arsinh}(s/\sqrt{1-\ell^2})$
+and $d=(1-\ell^2)/4$. Every ancillary null is
+$\tau_m^{\otimes N}$, where $\tau_m=(I-mZ)/2$ and
+$m$ can range over $[0,1]$. The core is any finite system.
+The two alternatives share the same core density $S_N$ and
+use ancillary densities $Q_+^{\otimes N}$ and $Q_-^{\otimes N}$.
+Nulls may have different core densities and polarizations. Let
+$\beta_{G,N}$ and $\beta_{\mathrm{joint},N}$ be the two optima
+with the same simultaneous null constraints, using $S_N\otimes G^{\otimes N}$
+for the geometric reference.
+

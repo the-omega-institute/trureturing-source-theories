@@ -2027,3 +2027,200 @@ exactly. These are the invariance and uniformity conditions
 needed for the scalar shift in Corollary 787.1.
 
 ## 追加锚（本行以下为增补区）
+## 789. A collective cutoff uniform in the null polarization
+
+Use the ancillary reference pair $Q_\pm$ of §783 with fixed Bloch
+length $\ell\in(0,1)$ and $q=\ell\cos\theta\ge0$,
+$s=\ell\sin\theta$. Put $b_*=\operatorname{atanh}\ell$,
+$b=\operatorname{atanh}q$, $c=\operatorname{arsinh}(s/\sqrt{1-\ell^2})$
+and $d=(1-\ell^2)/4$. Every ancillary null is
+$\tau_m^{\otimes N}$, where $\tau_m=(I-mZ)/2$ and
+$m$ can range over $[0,1]$. The core is any finite system.
+The two alternatives share the same core density $S_N$ and
+use ancillary densities $Q_+^{\otimes N}$ and $Q_-^{\otimes N}$.
+Nulls may have different core densities and polarizations. Let
+$\beta_{G,N}$ and $\beta_{\mathrm{joint},N}$ be the two optima
+with the same simultaneous null constraints, using $S_N\otimes G^{\otimes N}$
+for the geometric reference.
+
+**Theorem 789.1 (A single cutoff for all polarizations).**
+For $u\ge2$ put $L=8e^{b_*+1}u\sqrt N$ and
+$\delta_u=9e^{-u^2/2}$. If $\delta_u<\epsilon<1$, then
+
+$$
+\beta_{G,N}(\epsilon)\le\beta_{\mathrm{joint},N}(\epsilon)
+\le e^{|c|L}\beta_{G,N}(\epsilon-\delta_u).
+\tag{789.1}
+$$
+
+The collective transformation of the test is independent of
+every null label and its polarization.
+
+**Proof.** In a spin-$j$ summand put $n=2j$. The $J_z$ weights
+are $-n,-n+2,\ldots,n$. At least half have absolute value at
+least $n/2$, since an open interval of length $n$ contains at
+most $\lceil n/2\rceil$ points of this spacing. For $m<1$
+the conditional law of the absolute weight is the uniform law
+on this grid tilted by $\cosh(\operatorname{atanh}(m)|J_z|)$.
+This nondecreasing tilt can only increase the probability
+of the upper set $|J_z|\ge n/2$. At $m=1$ the law is concentrated
+at the lowest weight on each summand of positive null mass.
+Therefore the null probability of a spin with
+$n>2(mN+u\sqrt N)$ is at most twice the probability of
+$|J_z|>mN+u\sqrt N$. Measuring $J_z$ under the product null
+has the distribution of a sum of independent signs of mean
+$-m$. Hoeffding's bound gives
+
+$$
+\Pr_m\{n>2(mN+u\sqrt N)\}\le4e^{-u^2/2}.
+\tag{789.2}
+$$
+
+Define $P$ to keep the entire summand when $n\le4u\sqrt N$.
+Otherwise keep the first $K_n+1$ lowest $J_z$ weights, where
+$K_n=\lceil4u^2N/n\rceil$. On a summand satisfying
+$n\le2(mN+u\sqrt N)$ and $n>4u\sqrt N$, one has $mN>n/4$.
+Thus $mK_n\ge u^2$ and the conditional mass outside $P$ is at
+most $\exp(-2u^2)$ by the geometric null tail in §785 and
+$\operatorname{atanh}m\ge m$. The same conclusion holds at the
+pure endpoint because $P$ includes the lowest weight. In
+particular every null gives the complement of $P$ mass at
+most $4e^{-u^2/2}+e^{-2u^2}$.
+
+Write $\Pi=1_{[-L,L]}(J_x)$ and $H=e^{bJ_z}$. On the smaller
+spins $\Pi=P=I$. On a larger spin let $P_k$ be the projection
+onto weights with excitation $r\le k$. The two weighted shifts
+in the ladder formula of §785 each have norm on $P_k$ at most
+$\sqrt{n(k+1)}$. Each application of $J_x$ enlarges this
+support by at most one. For an integer $p\ge1$ these facts give
+
+$$
+\|(I-\Pi)P_k\|\le L^{-p}\|J_x^pP_k\|
+\le \left(\frac{2\sqrt{n(k+p)}}L\right)^p.
+$$
+
+Take $k=K_n$ and $p=K_n+1$. Then
+$n(K_n+p)\le8u^2N+3n\le11u^2N$. The ratio in parentheses
+is at most $e^{-(b_*+1)}$. In the contraction
+$V=H^{-1/2}\Pi H^{1/2}P$, the norm of $V-P$ on this
+summand is therefore at most
+$e^{bK_n-(b_*+1)(K_n+1)}\le e^{-u^2}$, since $K_n\ge4u^2$.
+With the same normalization and twirl as in §785, the
+acceptance loss is at most $4e^{-u^2/2}+e^{-2u^2}+4e^{-u^2}$
+and the alternative cost grows by at most $e^{|c|L}$. This
+gives (789.1) by the geometric converse. Finite dimensional
+compactness supplies an optimal test even for a continuum
+of simultaneous null constraints. $\square$
+
+## 790. The testing transition with moving polarization
+
+Return to the fixed faithful core $P_\pm,Q_0$ of §773
+with core variance $v_q>0$. In each row take both nulls
+with the same $m\in[0,1]$.
+
+**Theorem 790.1 (Uniform deletion law through the pure endpoint).**
+For $0<\theta\to0$ the deletion and joint exponents obey
+
+$$
+E_{\mathrm{del},N}(\epsilon)-E_{\mathrm{joint},N}(\epsilon)
+=Nm h(q,s)
++O\!\left(\sqrt N\,\theta\sqrt{\log(e/\theta)}+\log(2N)\right).
+\tag{790.1}
+$$
+
+The constant is uniform in $m\in[0,1]$ and $\epsilon$ in
+any compact subinterval of $(0,1)$. At $\theta=0$ the gap
+vanishes exactly. For arbitrary sequences $\theta_N\to0$,
+$m_N\in[0,1]$, the gap is $o(\sqrt N)$ if and only if
+$m_N\sqrt N\,\theta_N^2\to0$. If this product tends to a finite
+$\xi$, the gap divided by $\sqrt N$ tends to $J(\ell)\xi$
+with $J$ from §786.
+
+**Proof.** The overlap log-likelihood moment bound in §788
+extends to semidefinite nulls. Extract its classical law on
+pairs of eigenvectors with weight $\lambda_i|\langle v_i,w_j\rangle|^2$.
+The reference eigenvalues have a fixed positive lower bound.
+In fixed dimension the third absolute null-log moment is uniformly
+bounded by summing $\lambda_i|\log\lambda_i|^3$, with zero
+contribution from $\lambda_i=0$. Centering preserves uniform
+boundedness, and the core contributes variance at least $v_q$.
+Li's finite bounds and the same two-effect construction in §788
+thus give the uniform binary and two-null expansions for the
+normalized geometric and deleted reference. The geometric scalar
+shifts only the exponent center.
+
+Let $A=\operatorname{atanh}m$ and $B=\operatorname{atanh}\ell$.
+For $m<1$ the deleted ancillary log difference has nonconstant
+part $-(A+B\cos\theta)Z-B\sin\theta X$. The geometric one
+has nonconstant part $-(A+b)Z$. The variances are respectively
+
+$$
+(1-m^2)(A+B\cos\theta)^2+B^2\sin^2\theta,\qquad
+(1-m^2)(A+b)^2 .
+$$
+
+These extend continuously to $m=1$ because in the overlap
+law the vanishing eigenvalue contributes zero in the limit.
+Their difference is $O(\theta^2)$ uniformly in $m$:
+$B\cos\theta-b=O(\theta^2)$ and
+$(1-m^2)\operatorname{atanh}m$ is bounded. Their entropy
+centers differ by $m h(q,s)$ as in §783, including at $m=1$.
+
+Set $u=\sqrt{2\log(1/|c|)}$ for sufficiently small nonzero
+$|c|$. The quantile Lipschitz bound on a compact error interval
+and (789.1) bound $E_{G,N}-E_{\mathrm{joint},N}$ by
+$|c|L+O(\sqrt N\,\delta_u+\log(2N))$. Now $|c|=O(\theta)$
+and $\delta_u=9|c|$. Subtract the two binary comparisons to
+obtain (790.1). Since $h(q,s)=J(\ell)\theta^2+O(\theta^4)$
+with $J(\ell)>0$, dividing by $\sqrt N$ gives both limits.
+The common ordinary Petz reverse of §780 transfers the
+expansion to the full model, using the same per-null acceptance
+shift of at most $1/N$ uniformly in $m$. $\square$
+[Li, Theorem 5](https://arxiv.org/html/1208.1400v3#Thmtheorem5)
+
+## 791. A polarization interval as a nuisance parameter
+
+**Corollary 791.1 (Common test with unknown polarization).**
+Impose both core null constraints of §773 for every
+$m\in[m_-,m_+]\subseteq[0,1]$. At a coalescing angle the
+joint exponent for these simultaneous constraints satisfies
+
+$$
+E_{\mathrm{joint},N}^{[m_-,m_+]}(\epsilon)
+=E_{G,N}^{\{m_-\}}(\epsilon)
++O\!\left(\sqrt N\,\theta\sqrt{\log(e/\theta)}+\log(2N)\right).
+\tag{791.1}
+$$
+
+The geometric comparison at the right is exact for the interval
+at every $N$. The computational-basis-first exponent is also
+exactly its value at $m_-$ and obeys the scalar separation of
+§787 with the same uniform remainder as (791.1).
+
+**Proof.** First consider the normalized diagonal geometric
+reference. Dephase on the ancillary string and twirl on the
+core symmetry exchanging the nulls. The constraints at each
+$m$ equal the single acceptance requirement against the core
+mixture $(P_+^{\otimes N}+P_-^{\otimes N})/2$ and $\tau_m^{\otimes N}$.
+At the single parameter $m_-$ an optimal test is a binary
+Neyman–Pearson test with a common multiplier. Conditional on
+the ancillary string, it tests the same two core states with
+threshold proportional to the ratio of the reference string
+probability to the null string probability at $m_-$. If $m_-<1$,
+this ratio decreases in the number of ones. Core acceptance is
+nonincreasing in the threshold. In fact, applying the two
+variational inequalities for the optimizing effects at distinct
+thresholds first orders their reference costs, and then their
+null acceptances. At a shared threshold choose the same core
+effect, including the same randomization on the zero eigenspace.
+The resulting conditional null acceptance is nondecreasing in
+the number of ones. This binomial count increases stochastically
+with $m$, so the same test meets every null constraint in the
+interval. At $m_-=1$ the interval is a singleton. This proves the
+exact equality of the geometric optima. Scalar rescaling gives
+the corresponding equality for the computational-basis-first
+experiment. Applying (789.1) with its polarization-independent
+cutoff proves (791.1), and the scalar identity of §787 gives the
+readout gap. $\square$
+
+## 追加锚（本行以下为增补区）
