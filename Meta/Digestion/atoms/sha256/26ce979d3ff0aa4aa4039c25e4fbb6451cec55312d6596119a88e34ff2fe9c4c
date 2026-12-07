@@ -1,0 +1,25 @@
+**Lemma 834.1 (Affine bound for the logarithmic-mean Schur complement).** For all $x,y>0$,
+$$
+(M-\ell\sqrt{xy})^2\le(R-M)(C-M).
+$$
+Here $R\ge M$, with strict inequality when $x\ne y$, and $C\ge M$. The affine majorant $C$ touches the continuous Schur complement $M+(M-\ell\sqrt{xy})^2/(R-M)$ with matching first derivatives at $x=y$.
+
+*Proof.* Both sides are homogeneous and invariant under swapping $(a,x)$ with $(b,y)$. First assume $a<b$, put $y=1$ and write $D=\log(b/a)>0$, $u=(\ell-a)/D$ and $\beta=(1+4a)/12$. Let $M_r=M(r,1)$, so $R(r,1)=\ell+u(r-1)$ and $C(r,1)=1/2+\beta(r-1)$. The integral $M(x,y)=\int_0^1 a^s b^{1-s} x^s y^{1-s}\,ds$ proves $R\ge M$ and strictness off the diagonal by the weighted arithmetic-geometric mean inequality. Differentiating $(D-\log r)M_r=b-ar$ at $r=1$, and writing $h=\ell-2u>0$, gives
+$$
+M_1=\ell,\quad M'_1=u,\quad M''_1=-h/D,\quad
+M'''_1=(-3h/D-3u+2\ell)/D .
+$$
+The quotient in the Schur complement extends analytically at one because its numerator and denominator vanish to order two with nonzero denominator coefficient. Its value there is $hD/2$ and its first derivative is $(hD/2)(1/D+(\ell/6-u)/h)$, by the second-order Taylor expansion of $M_r-\ell\sqrt r$ and the third-order expansion of $R-M$. Using $D\ell=b-a$ and $Du=\ell-a$ gives value $1/2$ and derivative $\beta$ for the full Schur complement.
+
+Set $r=t^2$, and abbreviate $R=R(t^2,1)$, $C=C(t^2,1)$. Define the polynomials $P(t)=RC-\ell^2t^2$ and $Q(t)=(R+C-2\ell t)(b-at^2)$. Let $H(t)=P(t)(D-2\log t)-Q(t)$. At $t=1$ it has a zero of order at least four, by the value and slope of the Schur complement and the double zero of $R-M$. At $T=\sqrt{b/a}>1$ both terms in $H$ vanish.
+
+Write $P(t)=P_0+P_2t^2+P_4t^4$. Its coefficients satisfy $P_0=(\ell-u)(1/2-\beta)$, $P_4=u\beta$ and $P_2\ge-\ell^2$. The integral defining $M$ gives $u/\ell\le1/2$ by pairing $s$ with $1-s$ under the decreasing weight $a^s b^{1-s}$. Also
+$$
+\frac{Du}{\ell}=1-\frac{D}{e^D-1}\ge\frac{D}{D+2}\ge\frac12\tanh(D/2)=\frac{D\ell}{2}.
+$$
+The first inequality uses $e^D-1\ge D+D^2/2$. For the second, use $\tanh(D/2)\le\min(D/2,1)$ and split at $D=2$. Thus $u\ge\ell^2/2$. Since $\beta\ge1/12$, $1/2-\beta\ge1/4$ and $\ell-u\ge\ell/2$, we obtain $144P_0P_4\ge3\ell^3/4>\ell^4$ from $\ell\le1/2$. Thus $24P_0+4P_2t^2+24P_4t^4>0$ for $t>0$. The degree of $Q$ is at most four and direct differentiation gives
+$$
+H^{(5)}(t)=-2t^{-5}(24P_0+4P_2t^2+24P_4t^4)<0.
+$$
+The Hermite remainder at the nodes $1,1,1,1,T$ yields $H(t)=H^{(5)}(\xi)(t-1)^4(t-T)/5!$ for a positive $\xi$ between the nodes and $t$. It follows that $H(t)/(D-2\log t)>0$ for $t\notin\{1,T\}$. The ratio is exactly $RC-\ell^2t^2-(R+C-2\ell t)M(t^2,1)$. Continuity treats $1,T$. Expanding this expression gives the desired inequality. Since $R-M>0$ off the diagonal it also proves $C\ge M$ there. On the diagonal $C=1/2\ge\ell$. When $a=b$, continuity of $M$, $R$ and $C$ in $(a,b)$ proves the inequality. In that case $M_r-\ell\sqrt r=O((r-1)^2)$ and $R-M_r$ still has a strict quadratic zero, so the quotient has zero value and derivative at one. The value and derivative of $M_r$ are then $1/2$ and $1/4$. Homogeneity gives the matching derivative in the other variable. $\square$
+

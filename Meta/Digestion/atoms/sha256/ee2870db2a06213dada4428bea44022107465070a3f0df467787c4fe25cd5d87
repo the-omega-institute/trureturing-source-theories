@@ -1,0 +1,58 @@
+**Theorem 835.1 (Regular reference collapse at angle of order the square root of the loss).** Suppose $q\to0$, $\Delta>0$ tends to zero, and the smaller source eigenvalue tends to $p_*\in(0,1/2)$. Assume both normalized reference conditionals have eigenvalues at least a fixed $\epsilon>0$ and $s=O(\sqrt\Delta)$ at one of the retained alignments in §833. Then
+$$
+\frac{e^2}{\Delta}\le 4+2b+o(1).
+$$
+In particular the limiting bound is at most $6-2p_*$. The relative rates of $q$ and $\Delta$ are arbitrary. The two faithful conditionals can be different and can fail to commute.
+
+*Proof.* Put $t=\sqrt\Delta$, $h=\sqrt{q/q_0}$. Proposition 832.1 and Theorem 826.1 give $\|X-P^{1/2}V\|_2=O(t)$ and $\|Y_{10}\|_2=O(\sqrt q\,t)$ for $V=Q^{-1/2}Y$. From $B=Y^2$ and $\|Y\|_\infty\le1$ we obtain $\|K\|_2=O(t)$. Also $z=O(s)=O(t)$ by the retained alignment. In what follows the retained source blocks stay bounded below, and the floor $\epsilon$ also bounds the environment dimension. All estimates can therefore be taken in Hilbert–Schmidt norm or trace norm with constants depending only on the floors.
+
+Here is the block expansion, including its dependence on $h$. Write $B/q_0=\bigl(\begin{smallmatrix}\tau_0&hK^*\\hK&h^2\tau_1\end{smallmatrix}\bigr)$. Its upper spectral subspace is the graph of $hG$, with
+$$
+K+h^2\tau_1G=G\tau_0+h^2GK^*G,qquad
+G=K\tau_0^{-1}+O(h^2\|K\|_2).
+$$
+The equation has a unique small solution by the implicit function theorem, since at $h=0$ its derivative in $G$ is right multiplication by $-\tau_0$. The constants are uniform on the compact set of faithful conditionals and the formula for the remainder follows from the equation and $G=O(\|K\|_2)$. The graph and its orthogonal complement have isometries $(I,hG)^\intercal(I+h^2G^*G)^{-1/2}$ and $(-hG^*,I)^\intercal(I+h^2GG^*)^{-1/2}$. The graph compression is $H=\tau_0+O(h^2\|K\|_2^2)$. The complementary compression is $h^2S$, where
+$$
+S=(I+h^2GG^*)^{-1/2}
+[\tau_1-GK^*-KG^*+G\tau_0G^*]
+(I+h^2GG^*)^{-1/2}
+=\tau_1-K\tau_0^{-1}K^*+O(h^2\|K\|_2^2).
+$$
+Both $H,S$ are faithful with a uniform floor for small $h,t$.
+
+Applying the square root in the two compressions and conjugating back gives
+$$
+V_{00}=\sqrt{\tau_0}+O(h^2t^2),\qquad
+V_{11}=\sqrt{\tau_1}+O(t^2),\qquad
+V_{10}=K\tau_0^{-1/2}+O(ht),\qquad V_{01}=O(ht).
+$$
+For instance the leading lower-left term of the square root of $B/q_0$ comes from $hG\sqrt H$, which becomes $K\tau_0^{-1/2}+O(h^2t)$ upon dividing by $h$. The lower compression contributes $O(ht)$ after this division. The two diagonal estimates follow from the bounds on $H,S$ and the quadratic graph rotations. Now $\|X-P^{1/2}V\|_2=O(t)$ and $z=O(t)$ imply $A=\operatorname{diag}(a\tau_0,b\tau_1)+O(t)$, by approximating $X$ by $\operatorname{diag}(\sqrt{a\tau_0},\sqrt{b\tau_1})$ and squaring. In particular $E_0,E_1,J=O(t)$.
+
+For the logarithm use the same graph and the two blocks $\log H$, $2\log h+\log S$, plus the scalar $\log q_0$. Relative to $B^{\rm d}=\operatorname{diag}(q_0\tau_0,q\tau_1)$ the upper log diagonal differs by $O(h^2(1+|\log h|)t^2)$, the lower log diagonal differs by $-D\log_{\tau_1}[K\tau_0^{-1}K^*]+O(h^2(1+|\log h|)t^2+t^4)$, and the log off-diagonal block is $O(h(1+|\log h|)t)$. These follow by multiplying the two graph isometries with their log blocks and Taylor expanding the logarithm of $S$ on the uniform floor. The log off-diagonal block pairs with $J=O(t)$, so it is $o(t^2)$ in the loss. Using $\operatorname{Tr}\tau_1D\log_{\tau_1}[F]=\operatorname{Tr}F$, we obtain
+$$
+\operatorname{Tr}A(\log B^{\rm d}-\log B)=b\operatorname{Tr}K\tau_0^{-1}K^*+o(t^2).
+$$
+
+For $F$ Hermitian let $g_D(F,F)=\operatorname{Tr} F\,D\log_D[F]$. The pinched loss is
+$$
+D(A\Vert B^{\rm d})-D(P\Vert Q)
+=\operatorname{Tr}A\log A-\operatorname{Tr}P\log P-\sum_j\operatorname{Tr}A_{jj}\log\tau_j.
+$$
+Taylor expansion at $A^{\rm d}_*=\operatorname{diag}(a\tau_0,b\tau_1)$ and $P^{\rm d}_*=\operatorname{diag}(a,b)$ gives zero constant and linear terms. The off-diagonal divided differences are reciprocals of logarithmic means, and the marginal off-diagonal is $z$. The eigenvalue floors bound the third-order remainders uniformly. Consequently,
+$$
+\Delta=\tfrac12 g_{a\tau_0}(E_0,E_0)+\tfrac12 g_{b\tau_1}(E_1,E_1)+E_J+
+b\operatorname{Tr}K\tau_0^{-1}K^*+o(t^2),
+$$
+with $E_J$ as in Theorem 834.2. These four terms are nonnegative.
+
+The Petz return is $V^*PV$. The diagonal leading residuals are $E_0,E_1$ and its upper-right leading residual is
+$$
+J-z\sqrt{\tau_0}\sqrt{\tau_1}-b\tau_0^{-1/2}K^*\sqrt{\tau_1}.
+$$
+The trace norm of the error in this expansion is $o(t)$ by the expansion of $V$ and $z=O(t)$. Take a Hermitian contraction as the trace test and write its diagonal blocks as $W_0,W_1$ and its upper-right block as $U$. Let $x=\operatorname{Tr}\tau_0 UU^*$ and $y=\operatorname{Tr}\tau_1 U^*U$. In the dual expression for $e/2$, the diagonal terms have combined squared dual cost at most $(a\operatorname{Tr}\tau_0W_0^2+b\operatorname{Tr}\tau_1W_1^2)/2$. This follows from the divided-difference formula and the upper bound of the logarithmic mean by the arithmetic mean. The off-diagonal source term has squared dual cost at most $(1+4a)x/12+(1+4b)y/12$ by Theorem 834.2. The coherent reference term has squared dual cost $by$ by Hilbert–Schmidt Cauchy–Schwarz in $K\tau_0^{-1/2}$. Since the square of the Hermitian test is at most the identity, the sum of these three costs is at most
+$$
+\tfrac12(1-ax-by)+\tfrac{1+4a}{12}x+\tfrac{1+4b}{12}y+by
+\le 1+b/2.
+$$
+Here $0\le x,y\le1$ and the two affine coefficients sum to $1/2$. Direct-sum Cauchy–Schwarz uses the four energies above and yields the desired bound. $\square$
+

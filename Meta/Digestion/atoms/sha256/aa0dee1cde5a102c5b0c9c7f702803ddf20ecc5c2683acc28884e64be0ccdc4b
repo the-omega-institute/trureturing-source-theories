@@ -1,0 +1,10 @@
+## 835. The physical Petz tangent at a regular retained alignment
+
+Keep the qubit partial trace and ordered retained reference eigenvalues $q_0=1-q,q_1=q$ of §833. In the retained reference basis write
+$$
+B=\begin{pmatrix}q_0\tau_0&\sqrt{qq_0}\,K^*\\
+\sqrt{qq_0}\,K&q\tau_1\end{pmatrix},\qquad
+A=\begin{pmatrix}a\tau_0+E_0&J\\J^*&b\tau_1+E_1\end{pmatrix},
+$$
+where $a=\operatorname{Tr}A_{00}$, $b=\operatorname{Tr}A_{11}=1-a$ and the $E_j$ have zero trace. The normalized conditionals $\tau_j$ are density matrices and $z=\operatorname{Tr}J$ is the off-diagonal entry of the source marginal $P$.
+
