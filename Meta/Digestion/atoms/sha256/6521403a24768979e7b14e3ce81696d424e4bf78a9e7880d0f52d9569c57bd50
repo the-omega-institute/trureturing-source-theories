@@ -1,0 +1,94 @@
+**Theorem 409.1 (Uniform complex transverse tube).**
+
+Let (Z_w=Z\otimes I), (P(Y)=(Y+Z_wYZ_w)/2), and
+
+$$
+\mathcal K=\{W=W^*:P(W)=0\},qquad
+H_R(A)[W,W]=D^2F_R(A)[W,W].
+$$
+
+Define the compact derivative constant
+
+$$
+K_*=1+\sup\left|\partial_RH_R(Q_{R,V}+E)[W,W]\right|,           \tag{409.1}
+$$
+
+where (16\le R\le17), (V\in U(2)), (\|E\|_{\rm op}\le10^{-6}),
+(W\in\mathcal K), and (\|W\|_2=1).  The roots stay positive on this
+compact set, hence (K_*<\infty).  Set
+
+$$
+\delta_* =\min(1,K_*^{-1}),qquad I_*=[16,16+\delta_*].
+$$
+
+The endpoint is defined by this compact derivative supremum; no numerical
+estimate for (K_*) is being substituted.  For every (R\in I_*), every
+(c>0), every (V\in U(2)), and every Hermitian (Y) with
+
+$$
+\|Y-cQ_{R,V}\|_{\rm op}\le10^{-6}c,
+$$
+
+one has (Y>0) and
+
+$$
+F_R(Y)\ge F_R(P(Y))+5c\|Y-P(Y)\|_2^2\ge0.                \tag{409.2}
+$$
+
+This covers arbitrary complex cold (U(2)) orbits and all complex Hermitian
+tube directions in (mathcal K), with no cold-marginal restriction.  The
+relative tube is faithful up to homogeneity: (Y\ge(1-10^{-6})cI), so (c)
+may be arbitrarily small even though the normalized state retains the lower
+bound
+
+$$
+\lambda_{\min}(\rho)\ge
+{(1-10^{-6})^3\over4(2(16+\delta_*)+10^{-6})^3}.
+$$
+
+For (c=0), the only admissible observable is (Y=0), with equality.
+
+**Proof.**  Continuation VI §406 gives the exact signed complex estimate
+
+$$
+H_{16}(A)[W,W]\ge12\|W\|_2^2
+$$
+
+for (\|A-Q_{16,V}\|_{\rm op}\le10^{-6}), all (V\in U(2)), and every
+(W\in\mathcal K), including the signed cross term and all four complex
+entries.  By (409.1) and the mean-value estimate, for (R\in I_*), the
+corresponding unit direction has Hessian at least
+(12-K_*(R-16)\ge11).  Homogeneity gives (11c\|W\|_2^2) around
+(cQ_{R,V}).
+
+Take (W=Y-P(Y)).  Since (P(Q_{R,V})=Q_{R,V}) and (P) is operator-norm
+contractive, the segment (P(Y)+sW) remains in the relative tube.  The map
+(s\mapsto F_R(P(Y)+sW)) is even under (Z_w)-conjugation, because (D_R)
+and (J_c) are fixed while (J_w) changes sign.  Integrating its Hessian
+therefore gives the first comparison in (409.2), in fact with (11/2) in
+place of (5).
+
+The equality issue here is separate: equality in this first comparison holds
+exactly when W=0; W=0 suffices for equality there.  To identify equality of
+the full deficit, write (P(Y)=A_0\oplus A_1) and (a_i^3=\operatorname{Tr}(A_i^3)).  The exact entropy chain splits into the two conditional cold
+one-mode deficits and a warm binary term.  Wu's one-mode Theorem 3.1, in the
+strict cubic form of Lemma 35.3, makes each cold bracket nonnegative.  Schatten
+Holder bounds the warm traces by the root qubit expression, and (A_2>A_R)
+for (R\ge16) gives
+
+$$
+\bigl[E_2-A_2D\bigr]+(A_2-A_R)D\ge0.
+$$
+
+Equality forces both conditional cold roots to be (d_R) and (a_1=2a_0),
+hence (P(Y)=cQ_{R,I}); together with the first comparison this says that
+the full deficit vanishes exactly on the Gibbs ray
+
+$$
+Y=cQ_{R,I},qquad c\ge0.
+$$
+
+The result is a local off-slice extension of the §37 cold-marginal certificate
+and the §406 (R=16) tube.  It does not assert the unrestricted four-root
+inequality or Wu's Conjecture 3.14 outside this tube.
+

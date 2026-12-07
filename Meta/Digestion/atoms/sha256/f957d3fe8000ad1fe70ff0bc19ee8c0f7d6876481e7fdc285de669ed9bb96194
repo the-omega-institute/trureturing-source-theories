@@ -1,0 +1,55 @@
+**Theorem 408.1 (Exact cold-orbit law).**
+
+For every finite (R\ge16), with (u=|V_{01}|^2),
+
+$$
+\Delta_R(\rho_{R,V})=c_Ru^2,qquad
+c_R={9R(R-1)^2\over4(R^2-R+1)^2},                         \tag{408.1}
+$$
+
+and consequently, for every (c\ge0),
+
+$$
+F_R(cQ_{R,V})=c^3N_Rc_R|V_{01}|^4.                       \tag{408.2}
+$$
+
+On (16\le R\le17), (c_R) is decreasing since
+
+$$
+{d\over dR}\log c_R
+={-(R+1)(R^2-3R+1)\over R(R-1)(R^2-R+1)}<0,
+$$
+
+so (c_R\ge c_{17}=1088/8281>13/100), while
+(c_{16}=8100/58081).  The exact rational replay checks (408.1), the
+linear cancellation, both endpoint values, the derivative sign, and the
+last strict bound at (R=16,17).
+
+**Proof.**  Cold diagonal phases commute with (d_R), preserve the Gibbs
+field and energies, and only multiply (J_c) by a phase.  It is therefore
+enough to use a real rotation with (\sin^2\theta=u).  In cold root scale,
+
+$$
+Y_c=V\operatorname {diag}(1,R)V^T,qquad T_c=1+R^3,qquad
+\rho_c=Y_c^3/T_c.
+$$
+
+Direct multiplication of the two directed, signed terms in Wu (3.54) gives
+
+$$
+E_R(\rho_c;e)=
+{9u(R-1)^2(R^2+Ru-R+1)\over4(R^2-R+1)^2}.                 \tag{408.3}
+$$
+
+The spectrum is fixed and
+
+$$
+(\rho_c)_{11}-(d_R)_{11}=-{u(R^3-1)\over R^3+1},qquad
+D(\rho_c\|d_R)-D(d_R\|d_R)
+={3u(R^3-1)\log R\over R^3+1}.                           \tag{408.4}
+$$
+
+The warm factor is exactly Gibbs, so its energy and entropy contributions
+vanish.  Subtracting (A_R) times (408.4) from (408.3) cancels the term
+linear in (u), leaving (408.1).  The warm factor is diagonal, so conjugation by $Z$ fixes it in both directed terms.
+

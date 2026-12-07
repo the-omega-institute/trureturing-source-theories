@@ -1246,3 +1246,191 @@ Here $P(Y)$ is the cold orbit root at $|V_{01}|^2=1/2$. The square Hilbert–Sch
 The original signed cubic question and exponent are Wu's, arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55). A Codex CLI worker derived the two-chart rational certificate on Theory revision `f2b1799bcdc3b72212d4f4946c0d9d967a8bd997`. The native exact replay was repeated independently. The proof is local to the stated physical root orbit at odds $(2,16)$. The all-state cubic problem and formal coverage remain open. [Exact replay](../../wu-cold-orbit-transverse-20261207/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 408. The exact cold-rotation law at variable odds
+
+Keep the occupation order (00,01,10,11), the cap
+(\beta=3\log R), exponent (s=3), and Wu's exact coefficient
+
+$$
+A_R={3(R^2-1)\over4(R^2+R+1)\log R}.
+$$
+
+Thus the deficit is exactly the one in Wu (3.54), with ordinary trace,
+complete Gibbs relative entropy, and the exact warm/cold temperatures (odds 2 and R),
+using the two literal signed CAR jumps
+
+$$
+J_w=e\otimes I,qquad J_c=Z\otimes e,qquad
+e=|0\rangle\langle1|,quad Z=\operatorname {diag}(1,-1),
+$$
+
+with the normalization of §402. Put
+
+$$
+d_t={\operatorname {diag}(1,t^3)\over1+t^3},quad
+D_R=d_2\otimes d_R,quad N_R=9(1+R^3),quad
+Q_R=\operatorname {diag}(1,R,2,2R).
+$$
+
+For a positive root observable (Y), set (T=\operatorname {Tr}(Y^3)),
+(\rho=Y^3/T), and let (F_R(Y)=T\Delta_R(\rho)).  This is homogeneous
+of degree three and is the exact Wu functional.  Write
+
+$$
+Q_{R,V}=(I\otimes V)Q_R(I\otimes V^*),qquad
+\rho_{R,V}=d_2\otimes Vd_RV^*,qquad V\in U(2).
+$$
+
+**Theorem 408.1 (Exact cold-orbit law).**
+
+For every finite (R\ge16), with (u=|V_{01}|^2),
+
+$$
+\Delta_R(\rho_{R,V})=c_Ru^2,qquad
+c_R={9R(R-1)^2\over4(R^2-R+1)^2},                         \tag{408.1}
+$$
+
+and consequently, for every (c\ge0),
+
+$$
+F_R(cQ_{R,V})=c^3N_Rc_R|V_{01}|^4.                       \tag{408.2}
+$$
+
+On (16\le R\le17), (c_R) is decreasing since
+
+$$
+{d\over dR}\log c_R
+={-(R+1)(R^2-3R+1)\over R(R-1)(R^2-R+1)}<0,
+$$
+
+so (c_R\ge c_{17}=1088/8281>13/100), while
+(c_{16}=8100/58081).  The exact rational replay checks (408.1), the
+linear cancellation, both endpoint values, the derivative sign, and the
+last strict bound at (R=16,17).
+
+**Proof.**  Cold diagonal phases commute with (d_R), preserve the Gibbs
+field and energies, and only multiply (J_c) by a phase.  It is therefore
+enough to use a real rotation with (\sin^2\theta=u).  In cold root scale,
+
+$$
+Y_c=V\operatorname {diag}(1,R)V^T,qquad T_c=1+R^3,qquad
+\rho_c=Y_c^3/T_c.
+$$
+
+Direct multiplication of the two directed, signed terms in Wu (3.54) gives
+
+$$
+E_R(\rho_c;e)=
+{9u(R-1)^2(R^2+Ru-R+1)\over4(R^2-R+1)^2}.                 \tag{408.3}
+$$
+
+The spectrum is fixed and
+
+$$
+(\rho_c)_{11}-(d_R)_{11}=-{u(R^3-1)\over R^3+1},qquad
+D(\rho_c\|d_R)-D(d_R\|d_R)
+={3u(R^3-1)\log R\over R^3+1}.                           \tag{408.4}
+$$
+
+The warm factor is exactly Gibbs, so its energy and entropy contributions
+vanish.  Subtracting (A_R) times (408.4) from (408.3) cancels the term
+linear in (u), leaving (408.1).  The warm factor is diagonal, so conjugation by $Z$ fixes it in both directed terms.
+
+## 409. Complex transverse stability on an interval of odds
+
+**Theorem 409.1 (Uniform complex transverse tube).**
+
+Let (Z_w=Z\otimes I), (P(Y)=(Y+Z_wYZ_w)/2), and
+
+$$
+\mathcal K=\{W=W^*:P(W)=0\},qquad
+H_R(A)[W,W]=D^2F_R(A)[W,W].
+$$
+
+Define the compact derivative constant
+
+$$
+K_*=1+\sup\left|\partial_RH_R(Q_{R,V}+E)[W,W]\right|,           \tag{409.1}
+$$
+
+where (16\le R\le17), (V\in U(2)), (\|E\|_{\rm op}\le10^{-6}),
+(W\in\mathcal K), and (\|W\|_2=1).  The roots stay positive on this
+compact set, hence (K_*<\infty).  Set
+
+$$
+\delta_* =\min(1,K_*^{-1}),qquad I_*=[16,16+\delta_*].
+$$
+
+The endpoint is defined by this compact derivative supremum; no numerical
+estimate for (K_*) is being substituted.  For every (R\in I_*), every
+(c>0), every (V\in U(2)), and every Hermitian (Y) with
+
+$$
+\|Y-cQ_{R,V}\|_{\rm op}\le10^{-6}c,
+$$
+
+one has (Y>0) and
+
+$$
+F_R(Y)\ge F_R(P(Y))+5c\|Y-P(Y)\|_2^2\ge0.                \tag{409.2}
+$$
+
+This covers arbitrary complex cold (U(2)) orbits and all complex Hermitian
+tube directions in (mathcal K), with no cold-marginal restriction.  The
+relative tube is faithful up to homogeneity: (Y\ge(1-10^{-6})cI), so (c)
+may be arbitrarily small even though the normalized state retains the lower
+bound
+
+$$
+\lambda_{\min}(\rho)\ge
+{(1-10^{-6})^3\over4(2(16+\delta_*)+10^{-6})^3}.
+$$
+
+For (c=0), the only admissible observable is (Y=0), with equality.
+
+**Proof.**  Continuation VI §406 gives the exact signed complex estimate
+
+$$
+H_{16}(A)[W,W]\ge12\|W\|_2^2
+$$
+
+for (\|A-Q_{16,V}\|_{\rm op}\le10^{-6}), all (V\in U(2)), and every
+(W\in\mathcal K), including the signed cross term and all four complex
+entries.  By (409.1) and the mean-value estimate, for (R\in I_*), the
+corresponding unit direction has Hessian at least
+(12-K_*(R-16)\ge11).  Homogeneity gives (11c\|W\|_2^2) around
+(cQ_{R,V}).
+
+Take (W=Y-P(Y)).  Since (P(Q_{R,V})=Q_{R,V}) and (P) is operator-norm
+contractive, the segment (P(Y)+sW) remains in the relative tube.  The map
+(s\mapsto F_R(P(Y)+sW)) is even under (Z_w)-conjugation, because (D_R)
+and (J_c) are fixed while (J_w) changes sign.  Integrating its Hessian
+therefore gives the first comparison in (409.2), in fact with (11/2) in
+place of (5).
+
+The equality issue here is separate: equality in this first comparison holds
+exactly when W=0; W=0 suffices for equality there.  To identify equality of
+the full deficit, write (P(Y)=A_0\oplus A_1) and (a_i^3=\operatorname{Tr}(A_i^3)).  The exact entropy chain splits into the two conditional cold
+one-mode deficits and a warm binary term.  Wu's one-mode Theorem 3.1, in the
+strict cubic form of Lemma 35.3, makes each cold bracket nonnegative.  Schatten
+Holder bounds the warm traces by the root qubit expression, and (A_2>A_R)
+for (R\ge16) gives
+
+$$
+\bigl[E_2-A_2D\bigr]+(A_2-A_R)D\ge0.
+$$
+
+Equality forces both conditional cold roots to be (d_R) and (a_1=2a_0),
+hence (P(Y)=cQ_{R,I}); together with the first comparison this says that
+the full deficit vanishes exactly on the Gibbs ray
+
+$$
+Y=cQ_{R,I},qquad c\ge0.
+$$
+
+The result is a local off-slice extension of the §37 cold-marginal certificate
+and the §406 (R=16) tube.  It does not assert the unrestricted four-root
+inequality or Wu's Conjecture 3.14 outside this tube.
+
+## 追加锚（本行以下为增补区）
