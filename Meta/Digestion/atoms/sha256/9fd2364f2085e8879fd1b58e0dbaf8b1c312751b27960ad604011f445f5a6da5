@@ -1,0 +1,10 @@
+## 432. Phase measurement and discrimination of the moment sign
+
+Keep $m=6/5$, any fixed admissible $a,t$, and the real
+occupation frame of §431. Let $\rho_+$ and $\rho_-$ have
+the same block $A$ and the same singleton masses. In block
+$(2,7)$ use the respective vectors
+$v_\pm=(|2\rangle\pm|7\rangle)/\sqrt2$ in the formula
+$B=(I+7vv^*)/48$. A change of occupation frame rotates the
+basis vectors for the following measurement accordingly.
+
