@@ -1,0 +1,19 @@
+**Lemma 814.1 (One-sided frequency bound in trace norm).** For every projection $E$ commuting with $B$,
+$$
+\|XH E\|_1\le e^{u/2}\|H E\|_2
+                 \bigl(\operatorname{Tr}BE\bigr)^{1/2}.
+$$
+
+*Proof.* Use the Cauchy characteristic function
+$$
+e^{-|s|/2}
+=\frac1{2\pi}\int_{\mathbb R}\frac{e^{its}}{t^2+1/4}\,dt .
+$$
+The integral weight has mass one. On the two positive joint supports, multiplication of an entry by $e^{-|\beta_{ab}-u|/2}$ is therefore a probability average of the maps $M\mapsto e^{-itu}A^{it}M B^{-it}$. These maps are contractions for the trace norm, with powers taken on the corresponding supports.
+
+Apply the average to $\Pi_A H E Y$, where $\Pi_A$ is the support projection of $A$. The support condition depends only on the pair of eigenvalues. Multiplication by $E$ preserves it because $E$ acts within reference eigenspaces. For every nonzero entry, $\beta_{ab}-u\le0$, so
+$$
+e^{u/2}\sqrt{\mu_b}\,e^{-|\beta_{ab}-u|/2}=\sqrt{\lambda_a}.
+$$
+The resulting matrix after the factor $e^{u/2}$ is $XHE$. Schatten Hölder bounds $\|\Pi_A H E Y\|_1$ by $\|HE\|_2(\operatorname{Tr}BE)^{1/2}$. $\square$
+

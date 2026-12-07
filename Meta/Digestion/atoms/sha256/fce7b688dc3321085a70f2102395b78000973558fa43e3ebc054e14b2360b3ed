@@ -1,0 +1,8 @@
+**Corollary 815.2 (Necessary upper-cell mass at score six).** If $\liminf e^2/\Delta\ge6$ under the conditions of Theorem 815.1, then
+$$
+\liminf\frac{\|H_+\|_2^2}{\Delta}\ge\frac{2-\sqrt3}{4}.
+$$
+If $e^2/\Delta\to8$, the normalized squared norms of $D_J$ and $H_+$ each converge to $1/2$.
+
+*Proof.* Pass to a subsequence on which $\|H_+\|_2/\sqrt\Delta$ converges to $v\in[0,1]$. Theorem 815.1 gives the upper score bound $4(\sqrt{1-v^2}+v)^2$ along this subsequence. For it to be at least six, one must have $v^2(1-v^2)\ge1/16$, giving the stated lower endpoint. At score eight, equality in the two-term Cauchy–Schwarz estimate forces both normalized squared norms to converge to $1/2$. $\square$
+
