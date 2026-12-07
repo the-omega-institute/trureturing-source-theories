@@ -1,0 +1,15 @@
+**Corollary 813.2 (Conditional coherence bound through the doublet).** Use the simple reference spectrum and the quantities $h,s_B,t_j$ of Theorem 809.1. In the setting of Theorem 813.1, suppose
+$$
+s_B\left(\frac{t_0}{q_0}+\frac{t_1}{q_1}\right)=o(\Delta),\qquad
+\operatorname{rank}(A)h=o(e^{d/2}).
+$$
+Then $\limsup e^2/\Delta\le4$. In particular the coherence hypothesis holds for references block diagonal in the retained reference basis.
+
+*Proof.* Take $R=e^{d/2}/2$ and $\tau=2h e^{|\delta|}/R$. Then $w_\tau\le \operatorname{rank}(A)\tau=o(1)$. For a high reference term in a row with $\lambda_a>\tau$, every cell $i=(k,j)$ of the group satisfies $\mu_b e^{f_i}>e^{-|\delta|}R\tau=2h$. Since $p_k\le1$, one has $\mu_b>2h q_j$. The four-cell estimate and conditional square-root leakage calculation of Theorem 809.1 therefore give
+$$
+\|L_\tau H_R\|_2^2
+\le \frac{4s_B}{(1-2^{-1/2})^2}\left(\frac{t_0}{q_0}+\frac{t_1}{q_1}\right)
+=o(\Delta).
+$$
+The remaining source rows contribute at most $\sqrt{w_\tau}\|H_R\|_2=o(\sqrt\Delta)$ after multiplication by $X$. Thus $\|XH_R\|_1=o(\sqrt\Delta)$, and the trace decomposition gives the result. $\square$
+

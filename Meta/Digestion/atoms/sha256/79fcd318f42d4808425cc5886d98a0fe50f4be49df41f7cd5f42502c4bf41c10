@@ -1,0 +1,36 @@
+**Theorem 812.1 (Discarded source mass for a merging doublet).** Put $L=1024/d$ and assume $|\delta|L\le1/100$. With nearest representative selection as in §811, the sum
+$$
+sum_{a:lambda_a>0,,b}lambda_a
+left(sum_{C {
+m unselected}} |z_C(a,b)|^2
++mathbf 1_{{0 {
+m unselected}}}|delta L z_1(a,b)|^2
+ight)
+$$
+is at most
+$$
+\frac{3072}{Lw_-(4L)}\Delta .
+$$
+In particular the discarded clustered source mass is $O(\Delta/d)$ as $d\to\infty$, uniformly in the environment dimension and independently of the ratio $V/\Delta$. The result includes $\delta=0$.
+
+*Proof.* Work in scaled time $x=t/L$ and demodulate by $g_0$. Set $\epsilon=\delta L$ and $\phi_\epsilon(x)=(e^{i\epsilon x}-1)/\epsilon$, with $\phi_0(x)=ix$. A coefficient pair $c_0,c_1$ contributes the function $(c_0+c_1)+\epsilon c_1\phi_\epsilon(x)$. On $[1,2]$, the Gram matrix of $1,ix$ has determinant $1/12$ and trace $10/3$. Its smallest eigenvalue is at least $1/40$. The uniform bound $|\phi_\epsilon(x)-ix|\le2|\epsilon|$ makes the smallest Gram eigenvalue of $1,\phi_\epsilon$ at least $(1/\sqrt{40}-1/50)^2\ge1/64$.
+
+The frequencies of the other two modes in scaled time have distance at least $1024$ from zero and from each other. Integrating by parts on $[1,2]$, the off-block pairings involving $1$ are at most $2/1024$ and those involving $\phi_\epsilon$ at most $4/1024$. Here $|\phi_\epsilon(x)|\le x$ and $|\phi_\epsilon'(x)|=1$. The off-diagonal pairing of the other two modes is at most $2/1024$. The maximum off-block absolute row sum is at most $8/1024$. The complete Gram matrix therefore dominates $I/128$ in these coordinates. At $\delta=0$ its extra coordinate is zero.
+
+Let $F(x)$ be the scaled lower-boundary mismatch in a joint entry, before the factor $\sqrt{\lambda_a}$. For $\mu_b>0$ the shift difference on $x,s\in[1,2]$ cancels the native term. Its retained coefficients up to a common sign are
+$$
+c_i(s)=z_i\bigl(e^{iL(f_i-g_0)s}-e^{iL(\beta_{ab}-g_0)s}\bigr)=z_i m_i(s).
+$$
+Writing $E=\int_1^4|F(x)|^2dx$, the shift difference has squared integral at most $4E$. The Gram bound controls the integral in $s$ of
+$$
+|c_0+c_1|^2+|\epsilon c_1|^2+|c_-|^2+|c_+|^2
+$$
+by $512E$. Each unselected representative has scaled distance at least $512$ from the native frequency. Both central frequencies have scaled distance at least $512-1/100$ when the central cluster is unselected. For these frequencies $\int_1^2|m_i(s)|^2ds\ge1$. In the central unselected case use
+$$
+(z_0+z_1)m_0=c_0+c_1-z_1(m_1-m_0),\qquad
+|m_1-m_0|\le |\epsilon|s.
+$$
+After integration over $s\in[1,2]$, $|z_0+z_1|^2+|\epsilon z_1|^2$ is at most
+$2\int |c_0+c_1|^2+(17/3)\int |\epsilon c_1|^2$.
+Each unselected singleton is controlled by its squared coefficient integral. Their total cost is at most $3072 E$. For $\mu_b=0$ the same bound follows directly from the Gram estimate on $[1,2]$, since the native amplitude vanishes. Summing with weights $\lambda_a$ and using $Lw_-(4L)\sum\lambda_a E\le\Delta$ from §805 proves the claim. $\square$
+

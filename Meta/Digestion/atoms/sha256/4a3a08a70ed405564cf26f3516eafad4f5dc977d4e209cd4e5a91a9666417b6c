@@ -1,0 +1,4 @@
+## 812. The central doublet as its two frequencies merge
+
+In the retained-qubit case with simple positive marginal spectra let the central cells be $00$ and $11$. Write their frequencies as $g_0$ and $g_0+\delta$, and the other two as $g_-$ and $g_+$. Use the three cluster representatives $g_-,g_0,g_+$ and let $d$ be their minimum spacing. Coefficients at cells of zero overlap are taken as zero. In the notation of §805 write $z_0,z_1,z_-,z_+$ for the four joint entries. The central coefficient is $z_0+z_1$.
+

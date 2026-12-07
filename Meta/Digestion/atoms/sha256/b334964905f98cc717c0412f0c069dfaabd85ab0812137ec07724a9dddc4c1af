@@ -1,0 +1,11 @@
+**Theorem 811.1 (Variance bound for clustered retained frequencies).** With at least two clusters, the total discarded source mass
+$$
+\sum_{a,b}\lambda_a\sum_{C\ {
+m unselected}}|z_C(a,b)|^2
+$$
+is at most $K\mathcal B$. In particular it is $O(\Delta/d+V/d^2)$ as $d\to\infty$, with a universal constant. If each cluster contains at most one $k$ for each given $j$, the two physical source experiments of Corollary 805.2 with the grouped labels have squared Hellinger distance at most $mK\mathcal B/2$, where $m$ is the number of clusters.
+
+*Proof.* Let $X=\sqrt A$. The operators $X M_{kj}$ are mutually Hilbert–Schmidt orthogonal and have squared norms $w_{kj}$, by the retained partial trace and the orthogonality of the spectral projections. Replacing the phase $e^{itf_{kj}}$ by $e^{itg_C}$ in the lower-boundary mismatch therefore costs squared Hilbert–Schmidt norm at most $t^2V$. On $[L,4L]$ the bound $w_-(t)t^2\le1/(2\pi)$ follows from $\cosh x-1\ge x^2/2$. The positive lower-boundary estimate of §805 and the weighted triangle inequality bound the resulting energy by $\mathcal B$. The shift cancellation argument on this interval from Theorem 805.1 applies to the cluster representatives, including the zero-$\mu_b$ entries, and gives the claimed mass bound.
+
+For the instrument, let $M_C=\sum_{(k,j)\in C}M_{kj}$. In $M_CM_C^*$ the cross terms with different $j$ vanish. The cell condition ensures equality of the source indices at any remaining terms. Thus $\sum_C M_CM_C^*=\Pi_P$. The Kraus operators $M_C^*$, completed by $I-\Pi_P$, give the first instrument between the joint eigenbasis measurements. The second experiment uses the nearest group of the actual native frequency. The difference of the two arrays of square roots is bounded as in Corollary 805.2 by $m$ times the discarded mass. $\square$
+

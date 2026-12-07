@@ -4498,3 +4498,137 @@ $$
 In particular $e^2/\Delta\to0$ and $\|XH_R\|_1/\sqrt\Delta\to0$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 811. Cluster perturbation in the physical lower boundary
+
+Use the supported finite partial-trace setting of §805. For each positive retained cell $(k,j)$ put
+$$
+f_{kj}=\log(p_k/q_j),\qquad
+w_{kj}=p_k\operatorname{Tr}_{\rm ret}(P_kQ_j),\qquad
+M_{kj}=P_kQ_j .
+$$
+Partition the cells into clusters $C$, choose distinct representatives $g_C$, and put $z_C(a,b)=\langle u_a,(\sum_{(k,j)\in C}M_{kj})v_b\rangle$. For $\mu_b>0$ choose the nearest representative to $\beta_{ab}$ with a deterministic tie rule. Choose the empty set when $\mu_b=0$. In all source sums take $\lambda_a>0$. Let $d$ be the minimum spacing of the representatives, $L=16/d$, and define
+$$
+V=\sum_{k,j}w_{kj}(f_{kj}-g_{C(k,j)})^2,
+\qquad K=\frac{16(\cosh(8\pi L)-1)}{\pi L},
+\qquad \mathcal B=\left(\sqrt\Delta+\sqrt{3LV/(2\pi)}\right)^2.
+$$
+
+**Theorem 811.1 (Variance bound for clustered retained frequencies).** With at least two clusters, the total discarded source mass
+$$
+\sum_{a,b}\lambda_a\sum_{C\ {
+m unselected}}|z_C(a,b)|^2
+$$
+is at most $K\mathcal B$. In particular it is $O(\Delta/d+V/d^2)$ as $d\to\infty$, with a universal constant. If each cluster contains at most one $k$ for each given $j$, the two physical source experiments of Corollary 805.2 with the grouped labels have squared Hellinger distance at most $mK\mathcal B/2$, where $m$ is the number of clusters.
+
+*Proof.* Let $X=\sqrt A$. The operators $X M_{kj}$ are mutually Hilbert–Schmidt orthogonal and have squared norms $w_{kj}$, by the retained partial trace and the orthogonality of the spectral projections. Replacing the phase $e^{itf_{kj}}$ by $e^{itg_C}$ in the lower-boundary mismatch therefore costs squared Hilbert–Schmidt norm at most $t^2V$. On $[L,4L]$ the bound $w_-(t)t^2\le1/(2\pi)$ follows from $\cosh x-1\ge x^2/2$. The positive lower-boundary estimate of §805 and the weighted triangle inequality bound the resulting energy by $\mathcal B$. The shift cancellation argument on this interval from Theorem 805.1 applies to the cluster representatives, including the zero-$\mu_b$ entries, and gives the claimed mass bound.
+
+For the instrument, let $M_C=\sum_{(k,j)\in C}M_{kj}$. In $M_CM_C^*$ the cross terms with different $j$ vanish. The cell condition ensures equality of the source indices at any remaining terms. Thus $\sum_C M_CM_C^*=\Pi_P$. The Kraus operators $M_C^*$, completed by $I-\Pi_P$, give the first instrument between the joint eigenbasis measurements. The second experiment uses the nearest group of the actual native frequency. The difference of the two arrays of square roots is bounded as in Corollary 805.2 by $m$ times the discarded mass. $\square$
+
+**Proposition 811.2 (Transfer to the ordinary Petz trace residual).** Suppose the number of clusters is bounded, $d\to\infty$, $0<\Delta\to0$, $V=o(\Delta)$ and $\max_{k,j}|f_{kj}-g_{C(k,j)}|$ stays bounded. For every positive threshold $R=o(d)$, the asymptotic $o(\sqrt\Delta)$ trace residual expansion and the asymptotic necessary amplification condition of Theorem 808.1 hold for the cluster representatives, with its two amplitude arrays formed from $z_C$. The residual is that of the actual ordinary return.
+
+*Proof.* With $Y=\sqrt B$, write the two original cell amplitudes as $X M_{kj}$ and $e^{f_{kj}/2}M_{kj}Y$. Each family is separately orthogonal in Hilbert–Schmidt norm and both families have the same squared cell masses $w_{kj}$. For the reference family this follows by taking the retained trace against $Q$ and using the orthogonality of the $P_k$ and of the $Q_j$. Replacing the time phase of each cell by its cluster phase therefore costs at most $2|t|\sqrt V$ in Hilbert–Schmidt norm. The logistic weight has second moment $1/12$, obtained from the second derivative of its Fourier transform $k$ at zero. The grouped comparison has square-root energy at most $\sqrt\Delta+\sqrt{V/3}$. Separation of the representatives bounds the squared array norm of the grouped discrepancies by this energy divided by $1-(m-1)k(d)$ for sufficiently large $d$.
+
+Next replace the reference multiplier inside each cluster by $e^{g_C/2}$. Put $\omega=\max |f_{kj}-g_C|$. The squared change in the grouped array, and separately in the total endpoint, is at most $e^\omega V/4$. This follows from the reference cell orthogonality and $|e^{(g_C-f_{kj})/2}-1|\le e^{\omega/2}|g_C-f_{kj}|/2$. The new amplitudes thus have a common exponential multiplier within each cluster. Their full separated discrepancy array has norm at most $(1+o(1))\sqrt\Delta$. The discarded grouped source mass is $O(\Delta/d)$ by Theorem 811.1. The mask decomposition in Theorem 808.1 now applies to these amplitudes with $R=o(d)$. Write $S$ and $\widetilde S$ for the actual and modified reference endpoints. We have $\|S\|_2=1$ and $\|\widetilde S-S\|_2=o(\sqrt\Delta)$, so $\|\widetilde S\|_2\le1+o(1)$. Schatten Hölder bounds the trace-norm change in the ordinary Gram by $(\|S\|_2+\|\widetilde S\|_2)\|\widetilde S-S\|_2=o(\sqrt\Delta)$. The actual ordinary return therefore obeys the claimed expansion. $\square$
+
+## 812. The central doublet as its two frequencies merge
+
+In the retained-qubit case with simple positive marginal spectra let the central cells be $00$ and $11$. Write their frequencies as $g_0$ and $g_0+\delta$, and the other two as $g_-$ and $g_+$. Use the three cluster representatives $g_-,g_0,g_+$ and let $d$ be their minimum spacing. Coefficients at cells of zero overlap are taken as zero. In the notation of §805 write $z_0,z_1,z_-,z_+$ for the four joint entries. The central coefficient is $z_0+z_1$.
+
+**Theorem 812.1 (Discarded source mass for a merging doublet).** Put $L=1024/d$ and assume $|\delta|L\le1/100$. With nearest representative selection as in §811, the sum
+$$
+sum_{a:lambda_a>0,,b}lambda_a
+left(sum_{C {
+m unselected}} |z_C(a,b)|^2
++mathbf 1_{{0 {
+m unselected}}}|delta L z_1(a,b)|^2
+ight)
+$$
+is at most
+$$
+\frac{3072}{Lw_-(4L)}\Delta .
+$$
+In particular the discarded clustered source mass is $O(\Delta/d)$ as $d\to\infty$, uniformly in the environment dimension and independently of the ratio $V/\Delta$. The result includes $\delta=0$.
+
+*Proof.* Work in scaled time $x=t/L$ and demodulate by $g_0$. Set $\epsilon=\delta L$ and $\phi_\epsilon(x)=(e^{i\epsilon x}-1)/\epsilon$, with $\phi_0(x)=ix$. A coefficient pair $c_0,c_1$ contributes the function $(c_0+c_1)+\epsilon c_1\phi_\epsilon(x)$. On $[1,2]$, the Gram matrix of $1,ix$ has determinant $1/12$ and trace $10/3$. Its smallest eigenvalue is at least $1/40$. The uniform bound $|\phi_\epsilon(x)-ix|\le2|\epsilon|$ makes the smallest Gram eigenvalue of $1,\phi_\epsilon$ at least $(1/\sqrt{40}-1/50)^2\ge1/64$.
+
+The frequencies of the other two modes in scaled time have distance at least $1024$ from zero and from each other. Integrating by parts on $[1,2]$, the off-block pairings involving $1$ are at most $2/1024$ and those involving $\phi_\epsilon$ at most $4/1024$. Here $|\phi_\epsilon(x)|\le x$ and $|\phi_\epsilon'(x)|=1$. The off-diagonal pairing of the other two modes is at most $2/1024$. The maximum off-block absolute row sum is at most $8/1024$. The complete Gram matrix therefore dominates $I/128$ in these coordinates. At $\delta=0$ its extra coordinate is zero.
+
+Let $F(x)$ be the scaled lower-boundary mismatch in a joint entry, before the factor $\sqrt{\lambda_a}$. For $\mu_b>0$ the shift difference on $x,s\in[1,2]$ cancels the native term. Its retained coefficients up to a common sign are
+$$
+c_i(s)=z_i\bigl(e^{iL(f_i-g_0)s}-e^{iL(\beta_{ab}-g_0)s}\bigr)=z_i m_i(s).
+$$
+Writing $E=\int_1^4|F(x)|^2dx$, the shift difference has squared integral at most $4E$. The Gram bound controls the integral in $s$ of
+$$
+|c_0+c_1|^2+|\epsilon c_1|^2+|c_-|^2+|c_+|^2
+$$
+by $512E$. Each unselected representative has scaled distance at least $512$ from the native frequency. Both central frequencies have scaled distance at least $512-1/100$ when the central cluster is unselected. For these frequencies $\int_1^2|m_i(s)|^2ds\ge1$. In the central unselected case use
+$$
+(z_0+z_1)m_0=c_0+c_1-z_1(m_1-m_0),\qquad
+|m_1-m_0|\le |\epsilon|s.
+$$
+After integration over $s\in[1,2]$, $|z_0+z_1|^2+|\epsilon z_1|^2$ is at most
+$2\int |c_0+c_1|^2+(17/3)\int |\epsilon c_1|^2$.
+Each unselected singleton is controlled by its squared coefficient integral. Their total cost is at most $3072 E$. For $\mu_b=0$ the same bound follows directly from the Gram estimate on $[1,2]$, since the native amplitude vanishes. Summing with weights $\lambda_a$ and using $Lw_-(4L)\sum\lambda_a E\le\Delta$ from §805 proves the claim. $\square$
+
+**Proposition 812.2 (Logistic control of the summed discrepancy and its slope).** Write $D_0,D_1,D_-,D_+$ for the original four physical discrepancy amplitudes from §807. Along any sequence with $d\to\infty$ and $\delta\to0$,
+$$
+(1-o(1))\bigl(\|D_0+D_1\|_2^2+\|D_-\|_2^2+\|D_+\|_2^2\bigr)
++\tfrac1{24}\|\delta D_1\|_2^2\le\Delta .
+$$
+The bounds hold for arbitrary $V/\Delta$.
+
+*Proof.* Demodulate the original logistic comparison by $g_0$. Use the central functions $1,(e^{it\delta}-1)/\delta$ and the two single exponentials. The coefficients are $D_0+D_1,\delta D_1,D_-,D_+$. At $\delta=0$ take the central derivative to be $it$ with coefficient zero. The central Gram converges to $\operatorname{diag}(1,1/12)$ by dominated convergence, using the second moment and the even logistic weight. Pairings of the single exponentials with $1$ and with each other tend to zero by the decay of $k$. For pairings with the central divided difference, use the difference quotient of $k$ and the decay of $k'$ at infinity. This also covers arbitrary separation rates and signed $\delta$. The four-coordinate scalar Gram converges in operator norm, and the same bound applies with Hilbert–Schmidt coefficients by summing over their coordinates. The error depends only on the frequency parameters. The squared logistic norm is at most the true loss by §807. $\square$
+
+**Example 812.3 (Cluster variance larger than the true loss).** Let $a=n$, $b=n+1/n$ be the source and reference retained log odds, and take their eigenbases at a fixed angle with nonzero sine and cosine. Use $A=P\otimes\tau'$ and $B=Q\otimes\tau$, with $\tau=I_2/2$ and $\tau'=\operatorname{diag}(1/2+p^2,1/2-p^2)$, where $p=(1+e^n)^{-1}$. The actual loss is $D(\tau'\Vert\tau)\sim2p^4$. At representative $g_0=f_{00}$ the cluster variance is $p\operatorname{Tr}_{\rm ret}(P_1Q_1)/n^2$. Thus $V/\Delta\to\infty$ while the hypotheses of both merging-doublet bounds hold. The three grouped labels still admit the physical instrument of Theorem 811.1 because the two central cells use distinct reference projections.
+
+## 追加锚（本行以下为增补区）
+
+## 813. Ordinary Petz trace residual through the merging doublet
+
+Use the three clusters of §812. In the joint spectral bases put
+$$
+A_C(a,b)=\sqrt{\lambda_a}\sum_{i\in C}z_i,qquad
+B_C(a,b)=\sqrt{\mu_b}\sum_{i\in C}e^{f_i/2}z_i .
+$$
+Thus $B_C$ uses the original cell multipliers. Let $D_J$ be the matrix formed from $A_C-B_C$ at each selected cluster. Choose no cluster when either joint eigenvalue is zero. Put $H_R(a,b)$ equal to the sum of $B_C(a,b)$ over unselected clusters satisfying $\mu_b e^{g_C}>R\lambda_a$. Write $X=\sqrt A$ and $S=P^{1/2}Q^{-1/2}\sqrt B$.
+
+**Theorem 813.1 (Trace localization at exponential amplification).** Suppose $0<\Delta\to0$, $d\to\infty$ and $\delta\to0$. For any thresholds $0<R<e^{d/2}$ along the sequence,
+$$
+\begin{aligned}
+\|D_J\|_2&\le(1+o(1))\sqrt\Delta,\
+\|H_R\|_2&\le(\sqrt3+o(1))\sqrt\Delta,\
+\bigl\|A-S^*S-(XD_J+D_J^*X-XH_R-H_R^*X)\bigr\|_1
+&=o(\sqrt\Delta).
+\end{aligned}
+$$
+The bounds are uniform in $R$ on the indicated interval, with arbitrary $V/\Delta$. In particular, if $\liminf e^2/\Delta\ge c>4$, then
+$$
+\liminf\frac{\|XH_R+H_R^*X\|_1}{2\sqrt\Delta}\ge \frac{\sqrt c}{2}-1 .
+$$
+
+*Proof.* The grouped discrepancy array has squared norm at most $(1+o(1))\Delta$ by Proposition 812.2. Its entries sum to the actual $D=X-S$ and $\|D\|_2^2\le(3+o(1))\Delta$. The first bound follows since at most one group is selected. The discarded source array has squared norm $O(\Delta/d)$ by Theorem 812.1. The high reference array is its masked source array minus its masked discrepancy array, which yields the second bound after summing within each joint entry.
+
+It remains to control the unselected reference terms with $\mu_b e^{g_C}\le R\lambda_a$. They vanish when either joint eigenvalue is zero. In the positive case, unselectedness gives $|\beta_{ab}-g_C|\ge d/2$. The threshold $R<e^{d/2}$ forces $\beta_{ab}-g_C\ge d/2$, so the ratio $e^{(g_C-\beta_{ab})/2}$ is at most $e^{-d/4}$. For singletons the reference term is this ratio times the source term. In the central doublet one has exactly
+$$
+B_C=e^{(g_0-\beta_{ab})/2}\sqrt{\lambda_a}
+  \bigl[z_0+z_1+(e^{\delta/2}-1)z_1\bigr].
+$$
+The last summand inside the brackets is controlled by $e^{|\delta|/2}/(2L)$ times $|\delta L z_1|$. The extra squared term in Theorem 812.1 controls this slope on unselected central clusters. Hence the low reference array has norm at most $O(e^{-d/4}(1+L^{-1})\sqrt{\Delta/d})=o(\sqrt\Delta)$, using $L=1024/d$. After summing within each entry the bounds give $\|D-D_J+H_R\|_2=o(\sqrt\Delta)$. The right Gram expansion from §808 and $\|D\|_2^2=O(\Delta)$ give the trace decomposition. The selected linear term has trace norm at most $(2+o(1))\sqrt\Delta$ by Schatten Hölder. $\square$
+
+**Corollary 813.2 (Conditional coherence bound through the doublet).** Use the simple reference spectrum and the quantities $h,s_B,t_j$ of Theorem 809.1. In the setting of Theorem 813.1, suppose
+$$
+s_B\left(\frac{t_0}{q_0}+\frac{t_1}{q_1}\right)=o(\Delta),\qquad
+\operatorname{rank}(A)h=o(e^{d/2}).
+$$
+Then $\limsup e^2/\Delta\le4$. In particular the coherence hypothesis holds for references block diagonal in the retained reference basis.
+
+*Proof.* Take $R=e^{d/2}/2$ and $\tau=2h e^{|\delta|}/R$. Then $w_\tau\le \operatorname{rank}(A)\tau=o(1)$. For a high reference term in a row with $\lambda_a>\tau$, every cell $i=(k,j)$ of the group satisfies $\mu_b e^{f_i}>e^{-|\delta|}R\tau=2h$. Since $p_k\le1$, one has $\mu_b>2h q_j$. The four-cell estimate and conditional square-root leakage calculation of Theorem 809.1 therefore give
+$$
+\|L_\tau H_R\|_2^2
+\le \frac{4s_B}{(1-2^{-1/2})^2}\left(\frac{t_0}{q_0}+\frac{t_1}{q_1}\right)
+=o(\Delta).
+$$
+The remaining source rows contribute at most $\sqrt{w_\tau}\|H_R\|_2=o(\sqrt\Delta)$ after multiplication by $X$. Thus $\|XH_R\|_1=o(\sqrt\Delta)$, and the trace decomposition gives the result. $\square$
+
+## 追加锚（本行以下为增补区）
