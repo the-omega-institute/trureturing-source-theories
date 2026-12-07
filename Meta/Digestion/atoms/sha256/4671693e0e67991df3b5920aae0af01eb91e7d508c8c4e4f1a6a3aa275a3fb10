@@ -1,0 +1,85 @@
+**Theorem 753.1 (the three-label Poisson limit).** For the actual physical experiment of §752, let $t\downarrow0$ and $Nt\to\nu\in(0,\infty)$. Then
+$$
+ d(\rho_t^{\otimes N},Y_t^{\otimes N})
+ \longrightarrow1-e^{-\nu/2}.
+ \tag{753.1}
+$$
+Define the common reverse deficiency, in half trace norm, by
+$$
+ \delta_N(t)=\inf_{\mathcal K\ {\rm CPTP}}
+ \max_{X\in\{\rho_t,\sigma,Y_t\}}
+ d\!\left(\mathcal K((CX)^{\otimes N}),X^{\otimes N}\right).
+ \tag{753.2}
+$$
+The infimum allows all collective joint reverse channels and uses one channel for all three labels. Its exact limit is
+$$
+ \delta_N(t)\longrightarrow\frac{1-e^{-\nu/2}}2.
+ \tag{753.3}
+$$
+An explicit physical decoder attains this limit. Equivalently, if $N\Delta_t\to\lambda\in(0,\infty)$, the two limits are $1-e^{-\lambda/(2\log2)}$ and $(1-e^{-\lambda/(2\log2)})/2$. All these conclusions also hold for the faithful source (752.5), with its true loss $\Delta_t^{\rm f}$.
+
+**Proof.** All states here are diagonal, so their half trace distances are total variations of their physical joint laws. Conditional on retained value $0$, the source environmental probabilities are
+$$
+ \left(\frac{1/2-t}{1-t},\frac{1/2}{1-t}\right)
+ =\left(\frac12-\frac{t}{2(1-t)},
+         \frac12+\frac{t}{2(1-t)}\right).
+$$
+Replace this conditional law by a fair coin, leaving the retained law $P_t$ and the deterministic first environmental label at retained value $1$ unchanged. Call the resulting state $\widetilde\rho_t$. Relative entropy bounded by the classical chi-square divergence gives
+$$
+ D(\rho_t\Vert\widetilde\rho_t)
+ \leq\frac{t^2}{1-t},\qquad
+ d(\rho_t^{\otimes N},\widetilde\rho_t^{\otimes N})
+ \leq\epsilon_{N,t}:=\sqrt{\frac{Nt^2}{2(1-t)}}\longrightarrow0.
+ \tag{753.4}
+$$
+The second inequality is Pinsker's inequality with natural logarithms.
+
+The retained string has the same law under $\widetilde\rho_t^{\otimes N}$ and $Y_t^{\otimes N}$. If it contains $K$ ones, the former has a deterministic environmental label at those $K$ positions, whereas the latter has independent fair labels there. Their other conditional environmental labels coincide. The conditional total variation is exactly $1-2^{-K}$. Averaging $K\sim\operatorname{Bin}(N,t)$ gives the finite identity
+$$
+ d(\widetilde\rho_t^{\otimes N},Y_t^{\otimes N})
+ =\mathbb E(1-2^{-K})=1-(1-t/2)^N.
+ \tag{753.5}
+$$
+The true distance differs from (753.5) by at most $\epsilon_{N,t}$, proving (753.1).
+
+For the lower bound in (753.3), the compressed source and ordinary benchmark are exactly the same state $P_t^{\otimes N}$. Every common channel therefore gives the same output $\Omega_N$ on those two labels. The triangle inequality yields, at every finite $N,t$,
+$$
+ \delta_N(t)\geq\frac12d(\rho_t^{\otimes N},Y_t^{\otimes N}).
+ \tag{753.6}
+$$
+This bound applies to arbitrary quantum outputs and all collective CPTP maps.
+
+To attain the limit, measure the compressed retained string $x\in\{0,1\}^N$, preserve that classical string, and let $K(x)$ be its number of ones. On the event $K(x)\leq N/4$, draw one fair global coin. On its first outcome prepare the whole environmental string from the actual conditional law of $\rho_t^{\otimes N}$ given $x$; on its second prepare it from the conditional law of $Y_t^{\otimes N}$ given $x$. In the first branch the environmental labels are independent with the biased probabilities above at retained zeros and the first label deterministically at retained ones. In the second branch they are all fair. The single coin mixes the two whole conditional laws. On $K(x)>N/4$, prepare independent fair environmental labels. These measurement and preparation rules define one CPTP channel $\mathcal K_{N,t}$ on every input.
+
+If the sparse branch were used on every string, the output on $P_t^{\otimes N}$ would be the exact midpoint
+$$
+ M_N=\tfrac12(\rho_t^{\otimes N}+Y_t^{\otimes N}).
+$$
+Switching to the dense branch changes that output by at most
+$$
+ \alpha_{N,t}=\Pr_{\operatorname{Bin}(N,t)}(K>N/4)\leq4t.
+$$
+Thus each source or benchmark reconstruction error is at most $d(\rho_t^{\otimes N},Y_t^{\otimes N})/2+4t$. On the reference input $(I_R/2)^{\otimes N}$ the dense branch is precisely the correct reference conditional preparation. Its error is at most
+$$
+ \beta_N=\Pr_{\operatorname{Bin}(N,1/2)}(K\leq N/4)
+ \leq4/N,
+$$
+by Chebyshev's inequality. Consequently
+$$
+ \frac12d(\rho_t^{\otimes N},Y_t^{\otimes N})
+ \leq\delta_N(t)
+ \leq\max\left\{
+ \frac12d(\rho_t^{\otimes N},Y_t^{\otimes N})+4t,\frac4N
+ \right\}.
+ \tag{753.7}
+$$
+Equations (753.1) and (753.7) prove the exact limiting optimum and its attainment by the displayed decoder. This reverse channel uses the retained string and is allowed joint authority; no environment-only claim is involved. The matched environmental product decoder instead returns $Y_t^{\otimes N}$ on the source and has the larger limit (753.1).
+
+Finally, (752.6) and the tensor triangle inequality give
+$$
+ d((\rho_t^{\rm f})^{\otimes N},\rho_t^{\otimes N})\leq Nt^2\longrightarrow0.
+$$
+The compressed three-label experiment, reference and ordinary benchmark are exactly unchanged. Thus both its pair distance and its optimal common deficiency differ from the supported versions by at most $Nt^2$; the same decoder attains the limit. Since $\Delta_t^{\rm f}/t\to\log2$, the stated true-loss parametrization also follows. $\square$
+
+These proofs extend the actual cell experiment of §§743–749. They retain its benchmark and Umegaki loss throughout. A local in-memory replay checked 45 exact rational identities for the two quadratic defects in §752, the faithful perturbation distance, and the finite binomial identity (753.5); the general support, entropy, fidelity, dimension and limit assertions are proved above. The positive compression statement remains conditional on the root tail hypothesis and, for score transfer, on an actual strict-super-six input. No existence of such an input or solution of unrestricted compression is asserted.
+

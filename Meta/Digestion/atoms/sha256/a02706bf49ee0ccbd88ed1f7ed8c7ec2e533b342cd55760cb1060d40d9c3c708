@@ -1,0 +1,69 @@
+**Theorem 752.1 (collision control does not replace root control).** Let $R=E=\mathbb C^2$, use the retained partial trace as the original channel, and take $\sigma=I_4/4$. In environmental block order let
+$$
+ (\rho_t)_{00}=\operatorname{diag}(1/2-t,t),\qquad
+ (\rho_t)_{11}=\operatorname{diag}(1/2,0),\qquad
+ (\rho_t)_{01}=0,\qquad 0<t<1/4.
+ \tag{752.1}
+$$
+Merge the two environmental labels. Then, exactly,
+$$
+ P_t=\operatorname{diag}(1-t,t),\qquad Q=I_R/2,\qquad
+ C\rho_t=CY_t=Y_{C,t}=P_t,
+$$
+$$
+ Y_t=\bar\rho_t=P_t\otimes I_E/2,\qquad
+ \Delta_{C,t}=0.
+ \tag{752.2}
+$$
+The defect, true loss and lost root energy are
+$$
+ \begin{aligned}
+ E_{C,t}&=4t^2,\\
+ \Delta_t
+ &=t\log2+(1/2-t)\log(1-2t)-(1-t)\log(1-t)\\
+ &=t\log2+O(t^2),\\
+ V_t&=\frac t2+
+       \frac12\left(\sqrt{1/2-t}-\sqrt{1/2}\right)^2
+     =\frac{1-\sqrt{1-2t}}2.
+ \end{aligned}
+ \tag{752.3}
+$$
+Hence
+$$
+ \frac{E_{C,t}}{\Delta_t}\longrightarrow0,
+ \qquad
+ \frac{V_t}{\Delta_t}\longrightarrow\frac1{2\log2}>0.
+ \tag{752.4}
+$$
+The same separation holds with a source faithful on the full physical product at every $t$.
+
+**Proof.** The reference has the structure of §744 with one type, $F_a=\mathbb C$, $\eta_a=I_R/2$, and $w_0=w_1=1/2$. Thus $C$ discards the environment and $D$ inserts a fair environmental label. Computing the ordinary return from the actual $P_t,Q,\sigma$ gives (752.2).
+
+The four diagonal entries of $\rho_t-Y_t$ are $-t/2,t/2,t/2,-t/2$. Since $Q_\sigma(H)=4\|H\|_2^2$, (745.2) gives $E_{C,t}=4t^2$. Directly subtracting $D(P_t\Vert I_R/2)$ from $D(\rho_t\Vert I_4/4)$ gives the displayed $\Delta_t$. Equivalently it is exactly $D(\rho_t\Vert Y_t)$ by (751.1). For the two-label root projection,
+$$
+ V_t=\frac12\|(\sqrt{\rho_t})_{00}
+                         -(\sqrt{\rho_t})_{11}\|_2^2,
+$$
+which gives (752.3) and then (752.4).
+
+For an explicit strictly positive version, replace only the rare retained-coordinate masses by
+$$
+ (\rho_t^{\rm f})_{00}=\operatorname{diag}(1/2-t,t-t^2),
+ \qquad
+ (\rho_t^{\rm f})_{11}=\operatorname{diag}(1/2,t^2).
+ \tag{752.5}
+$$
+Every diagonal entry is positive, and its retained marginal is still exactly $P_t$. Consequently (752.2) remains exact with the same actual $Y_t,Y_{C,t}$, not a frozen surrogate. Writing $H_2(t)=-t\log t-(1-t)\log(1-t)$, direct calculation gives
+$$
+ \begin{aligned}
+ \Delta_t^{\rm f}&=\Delta_t-tH_2(t)\sim t\log2,\\
+ E_{C,t}^{\rm f}&=4t^2(1-2t+2t^2),\\
+ V_t^{\rm f}&=V_t-t\sqrt{t-t^2}\sim t/2,\\
+ d(\rho_t^{\rm f},\rho_t)&=t^2.
+ \end{aligned}
+ \tag{752.6}
+$$
+This proves the faithful separation as well. Its best source floor relative to $\sigma$ is $4t^2$, which tends to zero. $\square$
+
+This is a counterexample to removing the common floor from §747 while retaining only $E_C=o(\Delta)$. It does not contradict §747 itself or the root criterion of §750. It is also outside the strict-super-six class: in (752.1), $e_t=2t$ and $e_t^2/\Delta_t\to0$.
+

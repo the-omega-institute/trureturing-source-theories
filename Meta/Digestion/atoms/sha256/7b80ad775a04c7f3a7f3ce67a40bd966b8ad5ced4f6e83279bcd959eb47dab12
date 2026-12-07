@@ -1,0 +1,33 @@
+**Theorem 751.1 (exact support and entropy accounting).** In the setting of Theorem 750.1, no positive lower bound on the source eigenvalues is required. One has
+$$
+ \operatorname{supp}\rho\subseteq\operatorname{supp}\bar\rho,
+ \qquad
+ \Delta-\Delta_C=D(\rho\Vert\bar\rho).
+ \tag{751.1}
+$$
+In particular, the expression in (745.4) is exactly $D(\rho\Vert\bar\rho)$, including the pinching charge $D(\rho\Vert\rho^d)$. The following are equivalent:
+$$
+ \Delta=\Delta_C,qquad \rho=\bar\rho,qquad V=0.
+ \tag{751.2}
+$$
+
+**Proof.** Positivity gives $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho^d$, for example by the finite pinching inequality. Also $X_j\leq R_g$ for every $j\in g$. Since $a_j>0$ and $\bar\rho_{jj}=a_jR_g$, these facts prove the support inclusion in (751.1).
+
+All logarithmic expectations below are consequently finite on their relevant supports. Within a cell the block logarithms obey
+$$
+ \log(a_jR_g)-\log(w_j\eta_a)
+ =\log R_g-\log(W_g\eta_a).
+$$
+This is a difference of logarithms; commutation of $R_g$ and $\eta_a$ is unnecessary. Summing its expectation against $X_j$ gives
+$$
+ \begin{aligned}
+ D(\rho\Vert\sigma)-D(\rho\Vert\bar\rho)
+ &=\sum_g\operatorname{Tr}R_g
+             \bigl(\log R_g-\log(W_g\eta_a)\bigr)\\
+ &=D(\rho_C\Vert\sigma_C).
+ \end{aligned}
+$$
+Subtracting the unchanged retained term $D(P\Vert Q)$ proves (751.1). Expanding $D(\rho\Vert\bar\rho)$ first across the label pinching and then across each cell gives precisely (745.4). Equality in relative entropy gives $\rho=\bar\rho$, while (750.2) gives the equivalence with $V=0$. $\square$
+
+The support conventions cover the boundary exactly. A zero reference eigenvalue is omitted, since a supported source has no component there. A positive-reference label with $X_j=0$ is retained in the cell weights: its decoded block may become positive when another label in that cell has nonzero source mass. If $R_g=0$, all source diagonal blocks in that cell, and all their cross blocks, vanish; the entire cell contributes zero. Singular $\eta_a$ are treated on their supports. None of these cases requires $\operatorname{supp}\bar\rho\subseteq\operatorname{supp}\rho$ or finiteness of $D(\bar\rho\Vert\rho)$.
+
