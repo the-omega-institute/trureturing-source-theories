@@ -467,3 +467,65 @@ The compact lower function $F_j^{(0)}$ vanishes at zero. As in §824, the unifor
 This supplies the simultaneous budget used in §§826–827, including the quarter boundary when the other group is at the higher representative. The two-flag family of Proposition 826.2 has the stated ordering and its exact matrix and entropy calculations apply directly.
 
 ## 追加锚（本行以下为增补区）
+
+## 829. Separate Hardy duals for the two reference columns
+
+Use the setting and ordered-spectrum conventions of §§827–828. Write $p_0=1-p$, $v=\sqrt{p/p_0}$, $a=2\log(1/v)$, and $k=k(a)$ with the logistic kernel of §807. Define for $0<v<1$
+$$
+w=\frac{1-k}{(1+k)(1-v)^2}.
+$$
+
+**Theorem 829.1 (Reference collapse with a smaller positive source threshold).** Suppose $q\to0$, $0<\Delta\to0$, and $p\ge1/1297$ eventually. Then the full ordinary Petz score satisfies $\limsup e^2/\Delta<6$. On $1/36\le v\le1/3$ the sharper bound is
+$$
+\frac{e^2}{4\Delta}\le \frac32-p\,\frac{1-2w^2}{1+2w}+o(1).
+$$
+The bound holds with arbitrary varying finite joint dimensions, complex coherence and singular supports.
+
+*Proof.* Use the compact trace localization, the physical projected logistic allocation, and the shared Hardy budget of §§826–828. In particular the two column Hardy energies may be used alongside $\mathcal L_\parallel$, while the cross term $D_1Q_0$ has the separate logistic budget $\mathcal L_\perp=\|D_1Q_0\|_2^2$. For a trace contraction $W$, put $t_j=\|XWQ_j\|_2^2$. Then $t_0+t_1\le1$. In the notation of §827, the cross functional has complementary weight $\|E_1XWQ_0\|_2^2\le\min(t_0,p_0)$, where $E_1$ is the projection onto the range of $P^{1/2}Q_1$. We keep this joint dependence on the trace test.
+
+We use the scalar Hardy representation in §827 with a constant integral coefficient $\gamma$. Anchor at either pole $r$ and let $\xi$ be the ratio of the other pole to this pole. In this order the field is $F(s)=D_{\rm anchor}+(1+s)D_{\rm other}/(\xi+s)$, so the sum is $\ell D+\gamma\int F\,d\nu$ with $\ell=(1-\gamma,1-\gamma\Theta_\xi)$ and $\Theta_\xi=\int(1+s)/(\xi+s)d\nu$. By the partial fractions and logistic calculation in §827,
+$$
+\Theta_\xi-k=\frac{2(1-k)}{1-\xi},\qquad
+\ell K^{-1}\ell^*=(1-\gamma)^2+
+\frac{1-k}{1+k}\left(1-\frac{2\gamma}{1-\xi}\right)^2.
+$$
+The identity holds for both $\xi=v$ and $\xi=v^{-1}$ because the scalar logistic kernel is even. The Hardy complementary weight for this functional is $\gamma^2(1+2r)/3$. On a fixed compact cutoff the scalar logistic combination is a full matrix of Hilbert–Schmidt norm $O(\sqrt\Delta)$. Lemma 827.1 transfers the right projection inside this logistic combination with trace error $O_T(\Delta)$ as in Theorem 827.2. Thus its energy is the projected column logistic energy. The Hardy part still uses the original two cell amplitudes on the selected compact set, so it has the shared budget of Lemma 828.1.
+
+For column zero anchor at the brighter pole, with $\xi=v$ and representative $\log(p_0/q_0)$. For column one anchor at the dimmer pole, with $\xi=v^{-1}$ and representative $\log(p/q)$. These choices shift a compact cutoff only by bounded $a$ and do not alter the localization limit. In column zero choose
+$$
+\gamma=\frac12-\frac{vw}{1+2w},
+\qquad
+A=(1-\gamma)^2+w(1-v-2\gamma)^2+\frac{\gamma^2}3 .
+$$
+Then its complementary weight in the trace test is at most $At_0+(2/3)\gamma^2\sqrt{p_0t_0}$. This uses $\lambda r=e^{\log(p_0/q_0)/2}\sqrt{\lambda\mu}$ on positive pairs and $\sum\mu|(WQ_0)_{mn}|^2\le q_0$. In column one choose integral coefficient $1/2$. The preceding scalar formula with $\xi=v^{-1}$ gives the logistic cost $1/4+w$, so the complementary weight is at most $(1/3+w)t_1+\sqrt{pt_1}/6$ by $\sum\mu|(WQ_1)_{mn}|^2\le q$. Both reference estimates use the physical projectors on the trace tests and apply without commutation with $B$.
+
+Direct-sum Cauchy–Schwarz and the one physical energy budget therefore bound $e^2/(4\Delta)$, up to vanishing errors, by the maximum on $0\le t\le1$ of
+$$
+\Phi(t)=\min(t,p_0)+At+(1/3+w)(1-t)
+       +\frac23\gamma^2\sqrt{p_0t}+\frac16\sqrt{p(1-t)}.
+$$
+Here $t=t_0$ and replacing $t_1$ by $1-t_0$ increases the upper bound. The argument uses fixed compact cutoffs before taking the sequence limit and then removes them as in Theorem 827.2. All displayed dual costs stay bounded on a fixed positive $v$ interval separated from one.
+
+The choice of $\gamma$ gives
+$$
+(1-\gamma)^2+\gamma^2+w(1-v-2\gamma)^2
+   =\frac12+\frac{wv^2}{1+2w}.
+$$
+The derivative at $p_0$ of $\Phi(t)-\min(t,p_0)$ equals $1/12+wv^2/(1+2w)-\gamma^2/3-w$. For $v\le1/3$, one has $(1-v)/2\le\gamma\le1/2$ and $w\ge1/13$. To prove the latter, write $l=-\log v$, use $\sinh l\ge l+l^3/6$ to obtain $(1-k)/(1+k)\ge l^2/(12+l^2)$, and use $l\ge1-v$. Hence the derivative is at most $1/12-1/27-(8/9)/13<0$. If $w\le707/1000$, it is also at least $-w>-1$. By concavity the maximum of $\Phi$ occurs at $p_0$. Inserting $p_0v^2=p$ gives
+$$
+\Phi(p_0)=\frac32-p\,\frac{1-2w^2}{1+2w}.
+$$
+
+For the bound on $w$, set $z=(1-v)/(1+v)$. The exact formula $k=(1-z^2)\operatorname{arctanh}(z)/z$ gives
+$$
+1-k=\sum_{m=1}^\infty \frac{2z^{2m}}{(2m-1)(2m+1)}.
+$$
+The quantity $w$ is $(1+z)^2$ times $(1-k)/z^2$ divided by $4(1+k)$. All factors in this expression are nondecreasing in $z$, so on $v\ge1/36$ it is at most its value at $v=1/36$. Define the rational lower bounds
+$$
+L_2=2\left(\frac13+\frac{1}{3\cdot3^3}+\frac{1}{5\cdot3^5}\right),\qquad
+L_3=2\left(\frac12+\frac{1}{3\cdot2^3}
+                  +\frac{1}{5\cdot2^5}+\frac{1}{7\cdot2^7}\right).
+$$
+The same series gives $\log2\ge L_2$ and $\log3\ge L_3$. At $v=1/36$, substituting $\log36\ge2(L_2+L_3)$ into $k=2v\log(1/v)/(1-v^2)$ bounds $w$ above by $1016111952/1438153675<707/1000<1/\sqrt2$. The gap in the displayed score bound is uniformly positive on $1/36\le v\le1/3$. This interval is exactly $1/1297\le p\le1/10$, and Theorem 827.2 handles $p\ge1/10$. Passing to subsequences in these two ranges covers the stated sequences. $\square$
+
+## 追加锚（本行以下为增补区）
