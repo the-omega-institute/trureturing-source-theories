@@ -1,0 +1,14 @@
+**Proposition 904.2 (Sharp dimension order of the comparison gap).** Let $N$ be positive and let $N_{\mathrm p}$ be its two-block pinching, with the same support of rank $d>0$. If $c$ is the best lower relative comparison and $b=\|\log N-\log N_{\mathrm p}\|$ on the support, then
+$$
+-\log(c(2-c))\le \operatorname{Tr}(\log N_{\mathrm p}-\log N)\le db .
+$$
+The linear dimension order of the exponent is attained with bounded $b$ by a rank-one cross block.
+
+*Proof.* The common support reduces the two pinching projections. Whiten on the support by $N_{\mathrm p}^{-1/2}$, so that the diagonal blocks are identities and the cross block is an operator $T$. Each singular value $\sigma_j$ of $T$ gives a pair $1\pm\sigma_j$ of eigenvalues, with identity eigenvalues on any remaining directions. Thus $c=1-\|T\|$ and
+$$
+\operatorname{Tr}(\log N_{\mathrm p}-\log N)
+=-\log\det(N_{\mathrm p}^{-1/2}N N_{\mathrm p}^{-1/2})
+=-\sum_j\log(1-\sigma_j^2).
+$$
+Every summand is nonnegative and the largest is $-\log(c(2-c))$. The trace upper bound follows from the operator norm. The rank-one $2n$-coordinate spine above has $-\log c=n\log2$ and uniformly bounded $b$, giving the claimed dimension order. $\square$
+

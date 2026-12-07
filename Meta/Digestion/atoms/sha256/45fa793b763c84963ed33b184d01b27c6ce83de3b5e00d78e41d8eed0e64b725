@@ -1,0 +1,51 @@
+**Theorem 904.1 (Coefficient six under an intrinsic logarithmic comparison).** In Theorem 903.1 replace the two lower relative-order conditions by equality of the supports of $N$ and $N_{\mathrm p}$, and equality of the supports of $N_E$ and $D_E$. Define on the respective common supports
+$$
+b=\|\log N-\log N_{\mathrm p}\|,\qquad b_E=\|\log N_E-\log D_E\|,\qquad\Omega=1+b+b_E .
+$$
+Keep the two rate conditions of §903 with this $\Omega$ and the measured actual bridge $\eta$. Then the same asymptotic coefficient six and uniform common finite-copy recovery hold, including supported singular references. There are faithful physical mixed-depth families with both bridges nonzero and $b,b_E$ bounded where the logarithmic costs of both optimal lower relative comparisons exceed the scales in the rates.
+
+*Proof.* First assume faithfulness. The pinching upper bound $N\le2N_{\mathrm p}$ always holds, and all actual Gibbs, marginal and measured Schur estimates of §903 continue to apply. The low input orbit comparison there costs $C\Omega$ since $D'$ agrees with $N_{\mathrm p}$ off the active block and $\|\log N_{\mathrm p}-\log D'\|=b_E$. Thus the actual reverse payment is $R_b=c_b t^2\|G\|_2^2/\Omega$ as before.
+
+Use the positive resolvent differences $A_N,A_{\mathrm p}$ from §903. The bounds needed there now read
+$$
+0\le\int A_N=\log 2\,I+\log N_{\mathrm p}-\log N\le(\log 2+b)I,\qquad
+\int A_{\mathrm p}=(\log 2)I .
+$$
+They give the same actual-energy bound for the shallow linear change. The full raw difference on active curves remains positive, with
+$$
+0\le\int_0^\infty E(R-R_{\mathrm p})E\,d\xi\le bE .
+$$
+For the linear comparison on the other curves use the same positive differences. For each $z>0$ the scalar profile $z/(z+\xi)$ lies between zero and one. It follows that
+$$
+-(\log 2)I\le a_z(N)-a_z(N_{\mathrm p})\le(\log 2+b)I .
+$$
+This gives the bound $C\Omega H_q$ for their integrated linear change, with the notation of §903. In the pinched completion the log comparison on the active block is exactly $b_E$. Its low leakage estimate uses $P_LN_EP_L=s(B_0)_E$ and its graph moments reduce to those of the physical factors through the active log comparison. The unused source columns retain their positive penalty. The reverse amplitude is paid by $R_b$ with $\Omega$. The root bounds use the actual measured bridge size and the actual shallow energy. Thus the estimates of §903 hold with the new $\Omega$.
+
+For a supported singular reference use the faithful mixing of §900. The added positive diagonal tail $J_*$ commutes with $E$, so pinching commutes with the mixing. We verify the only new limiting estimate,
+$$
+\log\big((1-\varepsilon)N+\varepsilon J_*\big)
+-\log\big((1-\varepsilon)N_{\mathrm p}+\varepsilon J_*\big)
+\ \longrightarrow\
+(\log N_S-\log (N_{\mathrm p})_S)\oplus0
+$$
+on $S\oplus S^\perp$, where $S$ is the common support. At fixed data, for either $H=N$ or $N_{\mathrm p}$ the low spectral subspace of $(1-\varepsilon)H+\varepsilon J_*$ has projection within $O(\varepsilon)$ of that on $S^\perp$. This follows by the resolvent identity on a circle about zero of radius smaller than the positive spectral floor of $H_S$. The corresponding near-identity unitary identification in the two-block decomposition differs from identity by $O(\varepsilon)$. Under this identification the small block is $\varepsilon(J_*)_{S^\perp}+O(\varepsilon^2)$ and the large block tends in norm to $H_S$. To see the small-block estimate, the low spectral graph over $S^\perp$ has norm $O(\varepsilon)$, so both its two insertions into $H$ and its first-order insertions into $\varepsilon J_*$ cost $O(\varepsilon^2)$. Its logarithm therefore equals $(\log\varepsilon)I+\log(J_*)_{S^\perp}+O(\varepsilon)$. Conjugating back costs at most $O(\varepsilon(1+|\log\varepsilon|))$ in norm. Subtracting the two expansions gives the asserted convergence.
+
+Apply the same convergence on $E$ to $N_E,D_E$, with the diagonal active part of $J_*$. Their common support gives convergence of the active log cost as well. For each datum choose the mixing small enough that the two log costs increase by at most an arbitrarily small absolute amount. The actual bridge and marginal bounds pass as in §900 since positivity forces the bridge to annihilate the original kernel of $N$. The uniform one-sided loss bound and continuity of the actual Petz factor then transfer both conclusions, with fixed-label limits and the label supremum taken as in §899.
+
+We construct the strict physical family. First consider the dimension-$n$ positive diagonal matrix $A=\operatorname{diag}(4^{-j})_{j=0}^{n-1}$ and the positive vector $w$ with $w_j=\sqrt{4^{-j}p_j}$, where $p_j=2^{-j}/\sum_{i=0}^{n-1}2^{-i}$. Put $c=2^{-n}$ and $\kappa=1-c$. The positive block pair $\begin{pmatrix}A&\kappa ww^*\\\kappa ww^*&A\end{pmatrix}$ has optimal relative lower comparison $c$ to $A\oplus A$, since $A^{-1/2}w$ is a unit vector. Yet its logarithm differs from $\log(A\oplus A)$ by a uniformly bounded operator. Indeed a fixed Hadamard unitary diagonalizes it into $A+\kappa ww^*$ and $A-\kappa ww^*$. The plus block lies between $A$ and $2A$. For the minus block the resolvent rank-one identity gives
+$$
+\log A-\log(A-\kappa ww^*)=
+\int_0^\infty \frac{\kappa R_A w w^* R_A}{1-\kappa w^*R_A w}\,d\xi,
+\qquad R_A=(A+\xi I)^{-1}.
+$$
+Writing $a_j=4^{-j}$, the denominator equals $c+\kappa\sum_j p_j\xi/(a_j+\xi)$. On $[a_{k+1},a_k]$ it is at least a constant times $p_k$. After multiplying the vector $R_A w$ by $\sqrt{a_k/p_k}$, its $j$th entry is bounded by $C2^{-|j-k|/2}$. For $j\le k$ use the denominator $a_j$, and for $j\ge k$ use $\xi\ge a_k/4$. On $[0,a_{n-1}]$ the same estimate holds with $k=n-1$ from $c\asymp p_{n-1}$. Thus each of these intervals contributes entries bounded by $C2^{-(|i-k|+|j-k|)/2}$. Summing first in $j$ and then $k$ bounds the absolute row sums uniformly. For $\xi\ge1$ the denominator is at least one half and the integrand entries are bounded by $C\xi^{-2}|w_i w_j|$, whose integrated row sums are uniformly bounded. This proves the dimension-independent log bound. Overall scalar multiplication does not change the log difference.
+
+Embed two copies of the pair on physical high spaces $\mathcal X,\mathcal X'$ and physical low spaces $\mathcal Y,\mathcal Y'$, all from orthogonal environment spaces of dimension $n$. Add a further tail label $e_*$ and set $r=s=e^{-\sqrt n}$. On $\mathcal Y,\mathcal Y'$ take the conditional $B_0=\alpha A$ on each space with $\alpha=r/(8\operatorname{Tr} A)$. On $\mathcal X,\mathcal X'$ take the conditional $A_0=s\alpha A$ on each space. In the other retained block on each space use scalar diagonal fillers of trace $r/8$. Assign the remaining positive mass of each conditional to $e_*$. The relative contraction is
+$$
+K=\kappa\big(|u_{\mathcal Y}\rangle\langle u_{\mathcal X}|
++|u_{\mathcal Y'}\rangle\langle u_{\mathcal X'}|\big),\qquad u=A^{-1/2}w.
+$$
+Both off-diagonal pairs have zero environmental trace. Let $E$ contain both physical retained directions on $\mathcal X,\mathcal X',\mathcal Y'$ and $e_*$. One rank-one pair crosses $E$, the other is internal to it. Each is the displayed positive block pair scaled by $s\alpha$. Consequently both $b$ and $b_E$ are bounded, while the optimal relative comparison of each of the two pairs in the theorem equals $c$.
+
+The active high columns on $\mathcal X$ have eigenvalues at most $sr/8$, whereas the high column on $e_*$ has mass comparable to $r=s$. Choose the normalized forward factor with nonzero components on the first $\mathcal X$ column and on $e_*$, and the reverse factor on $e_*$. Use the main product block of §898 and take $t=c=2^{-n}$. The relative lower comparison to the physical block diagonal gives $\eta=O(t/\sqrt c)$, so the full reference is faithful for large $n$. The zero coherence trace and the distinct main and tail labels give its exact marginal $Q$. A fixed faithful retained source $P$ in the chart tensored with a positive environment density diagonal in the chosen labels, with main mass $1-r$, gives its exact marginal $P$. Its main-to-tail cross block is zero. For the latter, the reverse bridge is an isolated two-coordinate reference block on the main high and tail low $e_*$ coordinates, with positive off-diagonal amplitude. Its ordinary Petz return has a nonzero cross entry on this pair by the calculation of §899, whereas the source cross entry vanishes. Here $\Omega=O(1)$ and $\eta\sqrt\Omega\to0$. But the relative-order logarithmic costs for the chosen split are both $n\log2$, which exceed the scales $\log(1/r)=\log(1/s)=\sqrt n$. $\square$
+
