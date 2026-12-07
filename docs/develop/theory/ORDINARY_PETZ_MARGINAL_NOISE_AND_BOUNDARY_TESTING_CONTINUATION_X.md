@@ -2662,3 +2662,120 @@ from §780 and hence have the same second-order criterion.
 $\square $
 
 ## 追加锚（本行以下为增补区）
+
+## 795. The size of the error for growing phase grids
+
+Keep the parameters, the two null constraints and the critical
+angle of §794. Write $k_N$ for the number of equally spaced
+azimuths on row $N$.
+
+**Theorem 795.1 (Matching rate over a growing range of grids).**
+If $3\le k_N=o(N^{1/4}/\log N)$, there are positive constants
+$c_1,c_2$ depending on the fixed experiment such that for all
+sufficiently large $N$,
+
+$$
+c_1\frac{\sqrt N}{k_N^2}
+\ \le\ E_{k_N,N}-E_{\mathrm{circ},N}\
+\le\ c_2\frac{\sqrt N}{k_N^2}.
+$$
+
+The same result holds for the physical and common recovered
+experiments of §780.
+
+**Proof.** The upper bound follows from Theorem 794.1 since
+$k_N^2\log^2 N=o(\sqrt N)$. For the lower bound use the same
+polynomial on the same spin summands, now with $h=k_N$,
+$\eta=1/(8h)$, $\alpha=a/h^2$, and $a=1/1024$.
+These parameters satisfy the cost estimates of §794 uniformly:
+$(1+2\eta)^h\le e^{1/4}<3/2$ and
+$(\log 2)/\eta^2+h/\eta<72h^2$, so $\alpha$ is below one
+eighth the reciprocal of the latter constant. Thus (794.3)
+holds with $A_h=a\log 2/h^2$.
+
+Set $M=n u^2$ on each retained spin $n\ge mN/2$, and
+let $L=\lfloor aM/h^2\rfloor$. Uniformly over these spins
+$M$ is of order $\sqrt N$, $L$ tends to infinity and
+$L\ge aM/(2h^2)$ for all sufficiently large $N$. Use
+$K=\lceil C_m\log N\rceil$ with a fixed $C_m$ large enough
+for the geometric null tail to be at most $N^{-1}$
+when $m<1$. At $m=1$ there is no excitation tail.
+We next show that the resulting filtered test has an
+additional null error $o(1/h^2)$.
+
+For $r\le K$ and $j\le L$, we have $r+hj\le n/2$ for
+large $N$. The exact squared coefficient in (794.1) is
+bounded by
+
+$$
+\left[
+  (e L/j)^2\left(\frac{2(r+hj)}{M}\right)^h
+\right]^j .
+\tag{795.1}
+$$
+
+Indeed, the ratio $\binom n r/\binom n{r+hj}$ is the
+product of $hj$ factors $(r+i)/(n-r-i+1)$, each
+at most $2(r+hj)/n$. The other factor in (794.1) supplies
+$u^{-2hj}$ and the binomial estimate for $\binom Lj$.
+
+If $hj\le r$, the base in (795.1) is at most
+$e^2a^2 M^2 h^{-4}(4r/M)^h\le C r^3/(h^4 M)$.
+We used $4r/M\le1$ and $h\ge3$. The base tends uniformly
+to zero, and summing its powers costs at most twice
+this bound.
+
+If $hj>r$, the base in (795.1) is at most
+$e^2(4h)^h a^2 h^{-4}(j/M)^{h-2}$.
+For $j\le\sqrt L$, insert $j/M\le\sqrt a/(h\sqrt M)$.
+The base is then at most
+
+$$
+e^2 a h^{-2}(4\sqrt a)^h M^{-(h-2)/2}
+ \ \le\ \frac{C}{h^4\sqrt M}.
+$$
+
+Here $4\sqrt a=1/8$ and $h^2 8^{-h}$ is bounded.
+Again the sum of the powers is at most twice the
+bound. For $j>\sqrt L$, the base is at most
+$e^2(4a/h)^h\le e^{-h}$. Its tail sums to at most
+$2e^{-c\sqrt M}$, since $h\sqrt L\ge\sqrt{aM/2}$.
+It follows that uniformly on each retained spin
+
+$$
+h^4\sum_{r\le K}\|(B-I)e_r\|^2
+ \ \le\ C\left(\frac{(K+1)^4}{M}
+             +\frac{K+1}{\sqrt M}
+             +h^4(K+1)e^{-c\sqrt M}\right)\longrightarrow0.
+$$
+
+The last limit uses $h^2=o(M/\log^2 N)$.
+The same bound controls the squares of the entries of
+$V-P$ because the upward transitions are attenuated
+by $H^{-1/2}BH^{1/2}$. Hence $\|W-P\|=o(1/h^2)$
+by the construction in §794. Both discarded null tails
+are $o(1/h^2)$, and the common acceptance adjustment
+$\delta_N$ has this same order.
+
+Apply the exact conjugation of §794. The logarithmic
+prefactor from summing the squared column norms is now
+$O(\log^2 N)$ because $K=O(\log N)$. The other factor
+$2K\gamma$ is also $O(\log^2 N)$. This bounds the grid
+cost by the reference testing cost at
+$\epsilon-\delta_N$ times
+
+$$
+\exp\left(-\frac{a\log 2}{h^2}\frac{mNu^2}{2}
+               +O(\log^2 N)\right).
+$$
+
+The reference exponent changes by at most
+$O(\sqrt N\,\delta_N+\log^2 N)$ by its uniform
+fixed-error expansion. Both losses are $o(\sqrt N/h^2)$.
+As $Nu^2/\sqrt N$ has the positive limit given in §794,
+the lower coefficient can be chosen strictly positive.
+The $1/N$ shift in null acceptance for the common reverse
+of §780 contributes another $o(\sqrt N/h^2)$ by the same
+comparison at shifted rejection levels. $\square$
+
+## 追加锚（本行以下为增补区）
