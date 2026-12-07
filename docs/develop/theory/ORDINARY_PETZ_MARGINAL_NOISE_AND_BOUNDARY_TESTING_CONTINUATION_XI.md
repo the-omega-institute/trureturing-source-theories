@@ -3423,3 +3423,42 @@ for a uniform constant $C$. The forward deficiency is zero. In particular, if $N
 *Proof.* Use $\sqrt{A_\theta}$ and $\sqrt{P_\theta}V$ as Hilbert–Schmidt unit vectors, with $P_\theta$ acting on the retained component. For a matrix $M$ the vector $\sum_i e_i\otimes M^*e_i$ in the tensor product of a copy of the row space with the physical space has physical marginal $M^*M$. Thus the two vectors purify the physical source and its ordinary Petz return, and their inner product has real part $1-\|\sqrt{A_\theta}-\sqrt{P_\theta}V\|_2^2/2$. On the fixed main space the source root differs from $\sqrt{P_\theta}V_0$ by $O_2(ta)$ by the uniform source floor and a Sylvester estimate. On the tail they agree exactly. The relative estimate of Theorem 879.1 bounds $\|V-V_0\|_2$ by $Ct\sqrt E$ and bounds $t^2 E$ by $C\Delta_\theta$. For these estimates the constants depend only on the stated compact data and the Hilbert–Schmidt bounds. The absolute overlap is therefore at least $(1-C\Delta_\theta)_+$. Tensoring the purifications and taking their physical marginals bounds their normalized trace distance by $\sqrt{1-(1-C\Delta_\theta)_+^{2N}}$. The channel used on the retained copies is $\mathcal R_B^{\otimes N}$, independent of the label. Partial trace supplies the exact forward channel. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 880. Poisson equivalence throughout the vanishing relative boundary layer
+
+**Theorem 880.1 (Common Poisson reconstruction by the small eigenvalue).** Take the scalar physical source family of Theorem 876.1, put $w=1-x/x_*$, and let $A(w)$ denote its state at inward displacement $w$. Write $p(w)=\operatorname{Tr}(E_*A(w))$ for the probability of its fixed boundary kernel effect. For $0\le w\le W$ with $W\to0$, the physical $N$-copy experiment and the Poisson experiment of means $Np(w)$ have both deficiencies tending to zero, uniformly in $N\ge1$. The boundary state at $w=0$ is included. In the faithful labels of §878 this replaces its widening hypothesis by $(h^2/n^2)(1+L_n)\to0$.
+
+*Proof.* Write $d$ for the source tail mass and $c=1-d$. In environment order the family has diagonal $cP\oplus dP$ and upper cross block $\sqrt d(1-w)F$, where $F=(x_*/\sqrt d)P|v\rangle\langle u|$ is smooth in $d$ near zero. Write $\lambda(w)$ for the smallest eigenvalue, $E(w)$ for its rank-one eigenprojection, and $S(w)=(A(w)-\lambda(w)E(w))/(1-\lambda(w))$. There is a fixed $w_0>0$ such that, on $[0,w_0]$ for small $d$, one has
+$$
+\lambda(0)=0,\qquad c_0 d\le\lambda'(w)\le C_0d,\qquad |\lambda''(w)|\le C_0d .
+$$
+Indeed for a low eigenvalue $dy$ the rescaled Schur matrix is
+$$
+P-yI-(1-w)^2 F^*(cP-dyI)^{-1}F .
+$$
+At $w=d=0$ its determinant has two distinct roots, zero and the positive eigenvalue of the boundary tail Schur complement after division by $d$. The implicit function theorem gives uniformly smooth roots in a neighborhood. At zero the derivative of the small eigenvalue is $p'(0)$ by the simple-eigenvalue derivative identity for $A(w)$. The explicit expression in Theorem 876.1 gives $p(w)=\kappa dw$, where $\kappa$ is bounded above and below by fixed positive constants. These facts prove the derivative bounds and imply that $\lambda(w)/p(w)$, extended at zero with value one, is $1+O(W)$ and has uniformly bounded Lipschitz constant.
+
+The square roots of the two conditional states obey
+$$
+\|\sqrt{E(w)}-\sqrt{E(z)}\|_2\le C|w-z|,\qquad
+\|\sqrt{S(w)}-\sqrt{S(z)}\|_2\le C\sqrt d\,|w-z| .
+$$
+To verify the first estimate, choose the normalized low eigenvector from the kernel of the rescaled Schur matrix, whose other eigenvalue stays bounded away from zero. Its main component is obtained by multiplication by $-\sqrt d(1-w)(cP-dyI)^{-1}F$. This gives a uniformly bounded derivative of the normalized projection and applies to the other low projection as well. The other low eigenvalue is of order $d$ and has derivative $O(d)$ by the second implicit branch. Its contribution to the derivative of $\sqrt{S(w)}$ is $O(\sqrt d)$. For the high spectral cluster, use the contour formula with a fixed contour around its positive spectrum and separated from zero. Since $\|A'(w)\|_2=O(\sqrt d)$, differentiating its resolvent gives the same $O(\sqrt d)$ bound for this part of the square root. Multiplication by $(1-\lambda(w))^{-1/2}$ adds an $O(d)$ derivative. These estimates prove the two inequalities, including at $w=0$.
+
+The forward channel measures $E_*$ and counts successes. It gives $\operatorname{Bin}(N,p(w))$. The binomial-to-Poisson total variation bound $(1-e^{-Np})p$ tends to zero uniformly in $N$ because $p\le C dW$. Use the same bound with $p$ replaced by $\lambda(w)$ below. [Barbour and Hall, *On the rate of Poisson convergence*](https://doi.org/10.1017/S0305004100061806)
+
+For the reverse channel first convert $\operatorname{Pois}(Np(w))$ to $\operatorname{Pois}(N\lambda(w))$. Assume $W>0$ and put $\varepsilon=\sqrt W$. Given $K\sim\operatorname{Pois}(N\kappa dw)$, estimate $w$ by projecting $K/(N\kappa d)$ to $[0,W]$. Denote the estimate by $\widehat w$. Its mean square error is at most $w/(N\kappa d)$. Retain each of the $K$ counts independently with probability
+$$
+r(\widehat w)=(1-2\varepsilon)\frac{\lambda(\widehat w)}{p(\widehat w)} .
+$$
+For sufficiently small $W$, these probabilities belong to $[1/2,1-\varepsilon]$. The ideal thinning with true probability $r(w)$ would yield a Poisson count of mean $(1-2\varepsilon)N\lambda(w)$. Conditional on $K$, the two binomial thinnings have total variation distance bounded by $C\sqrt{K/\varepsilon}\,|\widehat w-w|$, by the product Bernoulli affinity and the Lipschitz bound on $r$. Averaging and applying Cauchy–Schwarz gives $Cw/\sqrt\varepsilon$. Apply Lemma 878.1 to undo the common factor $1-2\varepsilon$. This costs $O(\sqrt\varepsilon)$ independently of the mean. For $W=0$ both experiments are constant.
+
+For a count $k\le N$ in the next step, use its spectral estimate $z$ obtained by projecting $k/N$ to $\lambda([0,W])$ and inverting $\lambda$. Place $E(z)$ at a uniformly chosen $k$-subset of the $N$ positions, and $S(z)$ on the others. For counts exceeding $N$, use any fixed preparation. Under an ideal binomial count $K'\sim\operatorname{Bin}(N,\lambda(w))$, the preparation with true parameter $w$ instead of $z$ gives exactly $A(w)^{\otimes N}$. The conditional trace error in the half-trace norm is at most
+$$
+C\sqrt{Nd+k}\,|z-w|
+$$
+by tensoring the conditional positive roots, using the two root bounds, and then mixing over the positions. The spectral estimate has mean squared error at most $Cw/(Nd)$ by the derivative bound and the binomial variance. Since $\mathbb E(Nd+K')\le C Nd$, the mean error is $O(\sqrt w)$ by Cauchy–Schwarz. Replacing the binomial input by its Poisson comparison adds $O(dW)$ by contractivity, completing the reverse proof.
+
+In the labels of §878 the exact identity $w=(cs h/(x_*n^2))(\eta+1/n)$ gives $w=O((h^2/n^2)(L_n+1/n))$ uniformly, since $s\sim h\sqrt d/c$ and $x_*\asymp\sqrt d$. The means $Np(w)$ are $\omega_n(\eta+1/n)$ as before, and the common rescaling of Lemma 878.1 and the vanishing additive shift give the same limit with means $\omega\eta$. This proves the enlarged faithful layer at the original sample scale. $\square$
+
+## 追加锚（本行以下为增补区）
