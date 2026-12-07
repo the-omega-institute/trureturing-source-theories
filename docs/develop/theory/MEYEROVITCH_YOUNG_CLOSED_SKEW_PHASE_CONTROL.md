@@ -674,3 +674,201 @@ This continuation develops the supplied research note `critical-return-count-gro
 This section uses §14's finite/unbounded return classification and the exact terminal graph of Theorem 9.2 only for the fixed arithmetic condition on the original four-rectangle zero-start orbit. It makes no claim about general Question 6.1, no claim for arbitrary input games or trajectories, and no external priority claim. Existing authorship and licenses remain as attributed in §12. General Q6.1 and formalization of this continuation remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+## 16. Reward and elapsed time for the partially shared rotation
+
+Put $a=\sqrt2-1$, $b=a/2$, and $K=\mathbb Q(\sqrt2)$.
+Consider the closed skew from §2 with the following literal guards
+and translations.
+
+| Guard | Source rectangle | Translation |
+| --- | --- | --- |
+| $B$ | $[0,1/2]\times[0,1-b]$ | $(a,b)$ |
+| $A$ | $[0,1/2]\times[1-b,1]$ | $(a,b-1)$ |
+| $C$ | $[1/2,1-a]\times[0,1]$ | $(a,0)$ |
+| $D$ | $[1-a,1]\times[0,1]$ | $(a-1,0)$ |
+
+Refine these rectangles by finitely many cuts in $K$. Each refined
+cell $Q_s$ has a finite nonempty menu of scalar rewards $r_{so}\in K$
+and positive integer physical durations $d_{so}$. The options share
+the same guard and translation on the cell. At a shared boundary
+allow all indicated closed lifts.
+
+**Theorem 16.1 (Exact weighted rate on assignment-tight paths).**
+Writing $v_s$ for the area of $Q_s$, the largest assignment-tight
+rate per physical step is the exact element of $K$
+
+$$
+U=\max_{(o_s)_s}
+\frac{\sum_s v_s r_{s o_s}}{\sum_s v_s d_{s o_s}}.
+\tag{16.1}
+$$
+
+It is attained from every literal start in the square with free
+terminal vertex. For every positive rational $\epsilon$ one can
+compute a uniform constant bounding excess above $(U+\epsilon)$
+times duration on all finite assignment-tight segments.
+
+**Proof.** The marginal of every stationary closed skew law is
+Haar by §2. The same is true after refining by the closed menu
+labels and projecting. Boundaries have Haar measure zero. At price
+$t$ the stationary mean excess per macro is at most
+
+$$
+H(t)=\sum_s v_s\max_o(r_{so}-t d_{so}).
+$$
+
+The largest ratio in (16.1) is its unique zero. This follows by
+maximizing the numerator of reward minus price times duration
+independently in each cell, and using the positive denominators.
+A selector maximizing the excess at $U$ gives stationary mean
+exactly zero. Empirical measures of successive shifts have
+stationary limit points on the compact closed path space.
+This proves attainment and a uniform sublinear upper bound on
+excess for arbitrary finite tight segments. For the latter bound,
+arbitrarily long violating segments could be continued and
+averaged to give a stationary law with positive excess.
+
+One can test finite tight words by pulling back each closed
+rectangular constraint along its prefix translations. This gives
+finite weak linear inequalities over $K$. Let $A_j$ be the maximum
+excess over all length-$j$ macro words feasible from some literal
+start. The search for the first $j$ with $A_j\le\epsilon j$ terminates
+by the uniform upper bound. Decompose an arbitrary word into those
+blocks and one short remainder. The duration of a block is at least
+its macro count, so this gives the claimed bound by including the
+maximum absolute excess of a remainder. For the physical game,
+the terminal minimum and any unfinished petal contribute bounded
+ends as described below. $\square$
+
+For the actual realization, take complete three-state Bob, with
+payoff rows recording the source and columns the destination.
+The offline score row starts at $(0,0,0)$ and updates by
+$F_M(w)_j=\min_i(w_i+M_{ij})$, with terminal score $\min_j w_j$.
+This recursion follows from conditioning legal full walks on their
+last edge. For a guard $Q=[l_1,u_1]\times[l_2,u_2]$ and translation
+$\delta=(\delta_1,\delta_2)$, put $\delta_0=0$ and
+$c_j=\delta_j-(\delta_1+\delta_2)/3$. The physical matrix is
+
+$$
+M_Q(i,j)=r+c_j+
+\begin{pmatrix}
+0&u_1&u_2\\ -l_1&0&1\\-l_2&1&0
+\end{pmatrix}_{ij}.
+$$
+
+The diagonal candidates show that the mean score increment is at
+most $r$. They all minimize exactly on the guard in projective
+coordinates $x=w_1-w_0,\ y=w_2-w_0$, and then those coordinates
+translate by $\delta$. The additional two pair comparisons are
+$|x-y|\le1$, already implied by the square. The free Bob terminal
+correction to the accumulated reward is bounded there. An arbitrary
+positive duration is realized by padding on private Alice vertices.
+The padding matrix has zero diagonal and constant positive
+off-diagonal entries larger than the common reachable score spread.
+Each padding step fixes the score row exactly. A finite matrix's
+output spread is bounded by the largest within-row difference of
+its entries, by comparing the predecessor minimizing each column.
+This gives a computable common bound on all reachable score rows
+and on any unfinished petal.
+
+## 17. An intrinsic obstruction to replacing the reset-free rate
+
+**Theorem 17.1 (Three distinct rates in one primitive game).**
+There is a six-edge primitive Alice game with two vertices, complete
+three-state Bob, payoff field $K$, a prescribed Alice start and free
+ends, with the following three rates at reward parameter $R=2$.
+
+$$
+U=\frac{38-8\sqrt2}{47}
+\ <\
+L=\frac{84-20\sqrt2}{69}
+\ <\
+V=\frac{5-\sqrt2}{4}.
+$$
+
+Here $U$ is the assignment-tight rate, $L$ is attained by a physical
+path every nonempty finite contiguous word of which has a min-plus
+product that cannot be written as $u_i+v_j$, and $V$ is the exact
+unrestricted game value. All three constructions and strict comparisons hold for
+every $R\in K$ with $R\ge1$ using the formulas below.
+
+**Proof.** Use the guard matrices above with reward $R$ for $B$
+and zero for $A,C,D$. At Alice's vertex $P$ take loops for $A,C,D$
+and a reset loop of constant matrix $-1$. Split the $B$ macro into
+an edge $P\to P'$ of matrix $M_B$ and an edge $P'\to P$ of padding
+matrix with zero diagonal and off-diagonal value $8$. This gives
+six physical edges. Both graphs are primitive. The score spread
+after any of the guard edges is less than four by the preceding
+row bound, so the padding is the identity on reachable rows.
+The $B$ macro has duration two and the other guard macros have
+duration one. Put $p_B=(1-b)/2$. Theorem 16.1 gives
+$U=R p_B/(1+p_B)$.
+
+For the exact full value let $h=R-a/2$ and $v=h/2$.
+Bob's constant state-zero walk gives an upper score $nv+v$ at
+every horizon $n$. In fact the state-zero diagonal fee on
+$P\to P'$ is $2v$, the fee on $P'\to P$ is zero and every
+loop fee is at most $v$. These are edgewise upper bounds by
+$v$ plus the potential difference for potentials $0,v$.
+Repeating the $B$ macro from zero has $w_0=kh$ after
+$k$ macros with $x,y\ge0$. The exact updates on these
+iterates are $x'=a+\min(x,1/2)$ and $y'=b+\min(y,1-b)$.
+Thus the free-end value is at least $nv$ by stopping after the
+first edge of the next macro at odd horizons. This proves
+$V=v$, including when the named reset loop is forbidden.
+Every closed comparison with a price in $K$ uses exact
+quadratic arithmetic for this family.
+
+For the strictly separated path, play three $B$ macros from
+zero to reach $x_*=1/2+a,\ y=3b$. Thereafter play $B$ for
+$0<y<1-b$ and $A$ for $1-b<y<1$. The literal zero-start
+orbit never reaches a seam by irrationality. Substitution
+in the matrices gives unique minimizing predecessor list
+$(0,0,2)$ off the seams, keeps $x=x_*$ and updates $y$ by
+$b$ modulo one. The state-zero gains are $R-a/2$ and
+$1/3-a/2$ on the two branches, respectively. State zero
+is the free terminal minimum. The branch frequencies are
+$1-b,b$, giving the rate
+
+$$
+L=\frac{R(1-b)-a/3}{2-b}.
+$$
+
+Every finite factor on this path carries the incoming second
+projective coordinate with coefficient one under a small
+enough perturbation, by the strict predecessors and the
+identity padding. For a factor meeting the initial three
+macros a small positive perturbation of $y$ is carried by
+the uncapped update throughout that finite prefix. It can be
+chosen small enough to preserve all later strict inequalities
+in the factor. A rank-one min-plus matrix would send every
+incoming row to a single projective row, so no such factor
+has rank one. The inequalities follow from $R\ge1$ and
+$0<b<1/4$:
+
+$$
+L-U=\frac{R(1-b)/(3-b)-a/3}{2-b}>0,
+\qquad
+V-L=\frac{Rb-a/3+ab/2}{2(2-b)}>0 .
+$$
+
+The $B$ matrix's three principal mixed differences have distinct
+positive absolute values $1/2,1-b,2$. A common-toll matrix has at
+most two nonzero absolute mixed differences, including after row and
+column offsets and permutations. The tight skew has dense actual
+zero-start orbits by §2 and displacements generating two independent
+dense additive coordinate groups. The exhibited off-guard branch
+collapses the first coordinate and keeps an interval in the second.
+Its rate exceeds (16.1) by a fixed positive amount, so assignment-tight
+tails cannot bound all physical paths avoiding rank-one products.
+$\square$
+
+The weighted rate uses the Haar result already present in this
+volume. The strict obstruction and the six-edge family were proved
+and replayed in a Codex CLI research pass. The supremal rate over
+all intrinsic rank-one-avoiding paths and unrestricted Question 6.1
+remain open.
+[Meyerovitch and Young v1, Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）

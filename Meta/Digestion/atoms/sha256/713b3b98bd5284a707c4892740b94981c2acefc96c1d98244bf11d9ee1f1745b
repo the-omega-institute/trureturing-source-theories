@@ -1,0 +1,12 @@
+## 16. Reward and elapsed time for the partially shared rotation
+
+Put $a=\sqrt2-1$, $b=a/2$, and $K=\mathbb Q(\sqrt2)$.
+Consider the closed skew from §2 with the following literal guards
+and translations.
+
+| Guard | Source rectangle | Translation |
+| --- | --- | --- |
+| $B$ | $[0,1/2]\times[0,1-b]$ | $(a,b)$ |
+| $A$ | $[0,1/2]\times[1-b,1]$ | $(a,b-1)$ |
+| $C$ | $[1/2,1-a]\times[0,1]$ | $(a,0)$ |
+| $D$ | $[1-a,1]\times[0,1]$ | $(a-1,0)$ |
