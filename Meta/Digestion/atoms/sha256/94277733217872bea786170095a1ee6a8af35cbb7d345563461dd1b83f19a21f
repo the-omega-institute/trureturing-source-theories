@@ -1,0 +1,47 @@
+**Theorem 851.1 (Two-way local comparison for the rare cross-window pair).** If $s\downarrow0$ and $N\Delta_s\to\lambda\in(0,\infty)$, the binary experiment on $A_s^{\otimes N},B_{{\rm ret},s}^{\otimes N}$ converges in both randomization deficiencies to the pure-state pair
+$$
+|0\rangle,\qquad c|0\rangle+\sqrt{1-c^2}|1\rangle,\qquad c=e^{-\lambda/2}.
+$$
+In particular the optimal equal-prior success probability tends to $(1+\sqrt{1-e^{-\lambda}})/2$. With $A_s$ as null the limiting optimal power at size $\alpha\in(0,1)$ is
+$$
+\begin{cases}
+(c\sqrt{\alpha}+\sqrt{1-c^2}\sqrt{1-\alpha})^2,&\alpha\le c^2,\\
+1,&\alpha>c^2.
+\end{cases}
+$$
+
+*Proof.* Write $g,b_0$ for the unit environment vectors of weights $1-r_s,r_s$. Define the isometry $J_0x=x\otimes g$ on the retained space and the isometry $J_s$ by
+$$
+J_su=u\otimes g,\qquad
+J_sv=\sqrt{1-s^2}\,v\otimes g+s\,u\otimes b_0 .
+$$
+The source differs from $J_0PJ_0^*$ by trace distance at most $2Nr_s$ on $N$ copies, by conditioning on the event that every environment flag is $g$.
+
+Put $z=q_s(1-r_s)/((1-q_s)r_s)$ and $d_s=\sqrt{1+z+2\sqrt{z(1-s^2)}}$. In the cross-window two-by-two block, the entries in the $v\otimes g$ row of $V_s=Q_s^{-1/2}\sqrt{B_s}$ at $v\otimes g,u\otimes b_0$ are, respectively,
+$$
+\frac{\sqrt{1-r_s}\,(\sqrt z+\sqrt{1-s^2})}{d_s},
+\qquad \frac{s\sqrt{1-r_s}}{d_s}.
+$$
+The other row of this block has entries $\sqrt{r_s}(1+\sqrt{z(1-s^2)})/d_s$ on its diagonal and $s\sqrt{r_s z}/d_s$ off its diagonal. The untouched diagonal entries are $\sqrt{1-r_s}$ at $u\otimes g$ and $\sqrt{r_s}$ at $v\otimes b_0$. These formulas follow from the square root used in Proposition 843.2. As $z=O(r_s s^2)$, they give $\|V_s^*-J_sJ_0^*\|_2=o(s)$. The two purification amplitudes $V_s^*\sqrt{P\otimes I}$ and $J_s\sqrt P J_0^*$ have unit Hilbert–Schmidt norm and differ by $o(s)$. Thus the root fidelity of the return and $J_sPJ_s^*$ is at least $1-o(s^2)$. Root fidelity tensorizes, so their trace-norm difference on $N$ copies tends to zero.
+
+The overlap operator between the two product isometries is
+$$
+C_N=(J_0^*J_s)^{\otimes N}=(I-\delta_s Q_1)^{\otimes N},
+\qquad
+\delta_s=1-\sqrt{1-s^2}.
+$$
+In the state $P^{\otimes N}$ its spectral distribution is that of $(1-\delta_s)^M$, where $M$ has the binomial law with $N$ trials of probability $\pi$. This follows by multiplying the expectations of the commuting coordinate projections on different copies, which does not require $[P,Q_1]=0$. The law of large numbers and $N\pi\delta_s\to\lambda/2$ give convergence in probability to $c$. Boundedness then gives
+$$
+\|(C_N-cI)\sqrt{P^{\otimes N}}\|_2+
+\|(\sqrt{I-C_N^2}-\sqrt{1-c^2}I)\sqrt{P^{\otimes N}}\|_2\ \longrightarrow\ 0 .
+$$
+
+Use the polar decomposition on the complement of the image of $J_0^{\otimes N}$ to write $J_s^{\otimes N}=J_0^{\otimes N}C_N+K_N\sqrt{I-C_N^2}$. The partial isometry $K_N$ can be extended on the kernel to an isometry into this complement, whose dimension is at least $2^N$. The two summands have orthogonal ranges. Define $J'_N=c J_0^{\otimes N}+\sqrt{1-c^2}K_N$. The preceding norm convergence and Hilbert–Schmidt Hölder imply
+$$
+\|J_s^{\otimes N}P^{\otimes N}(J_s^{\otimes N})^*
+       -J'_N P^{\otimes N}(J'_N)^*\|_1\ \longrightarrow\ 0 .
+$$
+The images of $J_0^{\otimes N}$ and $K_N$ identify the resulting two states with the pure flag pair tensored with $P^{\otimes N}$. Appending $P^{\otimes N}$ and applying the isometry gives a forward channel. The inverse on its image, with constant replacement on the orthogonal complement and a partial trace of the retained factor, gives a backward channel. The trace estimates give vanishing error in both directions on both hypotheses.
+
+The pure pair gives the stated Helstrom success. For size at most $c^2$, its power is attained by projecting on $\sqrt\alpha\,|0\rangle+\sqrt{1-\alpha}\,|1\rangle$. The upper bound follows by applying Cauchy–Schwarz to an arbitrary binary effect and its complement. If their rejection probabilities are $p_0,p_1$, this gives $c\le\sqrt{p_0p_1}+\sqrt{(1-p_0)(1-p_1)}$, which gives the bound for $p_0\le\alpha\le c^2$. Projection on the alternative itself suffices at larger size. The trace estimates bound the error in both probabilities uniformly, and the pure-pair curve is continuous on $(0,1)$. $\square$
+

@@ -1611,3 +1611,69 @@ After division by $Nt^2$, take $r\downarrow1$ in this upper bound. The collectiv
 The signed flags preserve both local metrics from the scalar environment. By Proposition 849.1 the scalar derivative is $(1+2\gamma)\mathcal J_P(R)$. In the $P$ eigenbasis its diagonal BKM contributions sum to $(1+2\gamma)^2|R_{00}|^2$. Its two off-diagonal entries contribute $(1+2\gamma)^2 |R_{01}|^2\log(b/a)/(2(b-a))$ from the logarithmic divided difference. Together with $|R_{00}|^2+|R_{01}|^2=1$, this gives the claimed collective coefficient. Since $\log(b/a)>2(b-a)$ for $a<b$ and $a+b=1$, the two coefficients coincide exactly when $R_{01}=0$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 851. The rare cross-window residual as a pure binary experiment
+
+Use the faithful states of Proposition 843.2 with a fixed retained state $P>0$, $r_s=\exp(-1/s^2)$ and $q_s=r_s^2s^2$. Write $\pi=\langle v,Pv\rangle$, $A_s$ for the source, $B_s$ for the reference, and $B_{{\rm ret},s}=\mathcal R_{B_s}(P)$ for the return. The entropy loss satisfies $\Delta_s\sim\pi s^2$.
+
+**Theorem 851.1 (Two-way local comparison for the rare cross-window pair).** If $s\downarrow0$ and $N\Delta_s\to\lambda\in(0,\infty)$, the binary experiment on $A_s^{\otimes N},B_{{\rm ret},s}^{\otimes N}$ converges in both randomization deficiencies to the pure-state pair
+$$
+|0\rangle,\qquad c|0\rangle+\sqrt{1-c^2}|1\rangle,\qquad c=e^{-\lambda/2}.
+$$
+In particular the optimal equal-prior success probability tends to $(1+\sqrt{1-e^{-\lambda}})/2$. With $A_s$ as null the limiting optimal power at size $\alpha\in(0,1)$ is
+$$
+\begin{cases}
+(c\sqrt{\alpha}+\sqrt{1-c^2}\sqrt{1-\alpha})^2,&\alpha\le c^2,\\
+1,&\alpha>c^2.
+\end{cases}
+$$
+
+*Proof.* Write $g,b_0$ for the unit environment vectors of weights $1-r_s,r_s$. Define the isometry $J_0x=x\otimes g$ on the retained space and the isometry $J_s$ by
+$$
+J_su=u\otimes g,\qquad
+J_sv=\sqrt{1-s^2}\,v\otimes g+s\,u\otimes b_0 .
+$$
+The source differs from $J_0PJ_0^*$ by trace distance at most $2Nr_s$ on $N$ copies, by conditioning on the event that every environment flag is $g$.
+
+Put $z=q_s(1-r_s)/((1-q_s)r_s)$ and $d_s=\sqrt{1+z+2\sqrt{z(1-s^2)}}$. In the cross-window two-by-two block, the entries in the $v\otimes g$ row of $V_s=Q_s^{-1/2}\sqrt{B_s}$ at $v\otimes g,u\otimes b_0$ are, respectively,
+$$
+\frac{\sqrt{1-r_s}\,(\sqrt z+\sqrt{1-s^2})}{d_s},
+\qquad \frac{s\sqrt{1-r_s}}{d_s}.
+$$
+The other row of this block has entries $\sqrt{r_s}(1+\sqrt{z(1-s^2)})/d_s$ on its diagonal and $s\sqrt{r_s z}/d_s$ off its diagonal. The untouched diagonal entries are $\sqrt{1-r_s}$ at $u\otimes g$ and $\sqrt{r_s}$ at $v\otimes b_0$. These formulas follow from the square root used in Proposition 843.2. As $z=O(r_s s^2)$, they give $\|V_s^*-J_sJ_0^*\|_2=o(s)$. The two purification amplitudes $V_s^*\sqrt{P\otimes I}$ and $J_s\sqrt P J_0^*$ have unit Hilbert–Schmidt norm and differ by $o(s)$. Thus the root fidelity of the return and $J_sPJ_s^*$ is at least $1-o(s^2)$. Root fidelity tensorizes, so their trace-norm difference on $N$ copies tends to zero.
+
+The overlap operator between the two product isometries is
+$$
+C_N=(J_0^*J_s)^{\otimes N}=(I-\delta_s Q_1)^{\otimes N},
+\qquad
+\delta_s=1-\sqrt{1-s^2}.
+$$
+In the state $P^{\otimes N}$ its spectral distribution is that of $(1-\delta_s)^M$, where $M$ has the binomial law with $N$ trials of probability $\pi$. This follows by multiplying the expectations of the commuting coordinate projections on different copies, which does not require $[P,Q_1]=0$. The law of large numbers and $N\pi\delta_s\to\lambda/2$ give convergence in probability to $c$. Boundedness then gives
+$$
+\|(C_N-cI)\sqrt{P^{\otimes N}}\|_2+
+\|(\sqrt{I-C_N^2}-\sqrt{1-c^2}I)\sqrt{P^{\otimes N}}\|_2\ \longrightarrow\ 0 .
+$$
+
+Use the polar decomposition on the complement of the image of $J_0^{\otimes N}$ to write $J_s^{\otimes N}=J_0^{\otimes N}C_N+K_N\sqrt{I-C_N^2}$. The partial isometry $K_N$ can be extended on the kernel to an isometry into this complement, whose dimension is at least $2^N$. The two summands have orthogonal ranges. Define $J'_N=c J_0^{\otimes N}+\sqrt{1-c^2}K_N$. The preceding norm convergence and Hilbert–Schmidt Hölder imply
+$$
+\|J_s^{\otimes N}P^{\otimes N}(J_s^{\otimes N})^*
+       -J'_N P^{\otimes N}(J'_N)^*\|_1\ \longrightarrow\ 0 .
+$$
+The images of $J_0^{\otimes N}$ and $K_N$ identify the resulting two states with the pure flag pair tensored with $P^{\otimes N}$. Appending $P^{\otimes N}$ and applying the isometry gives a forward channel. The inverse on its image, with constant replacement on the orthogonal complement and a partial trace of the retained factor, gives a backward channel. The trace estimates give vanishing error in both directions on both hypotheses.
+
+The pure pair gives the stated Helstrom success. For size at most $c^2$, its power is attained by projecting on $\sqrt\alpha\,|0\rangle+\sqrt{1-\alpha}\,|1\rangle$. The upper bound follows by applying Cauchy–Schwarz to an arbitrary binary effect and its complement. If their rejection probabilities are $p_0,p_1$, this gives $c\le\sqrt{p_0p_1}+\sqrt{(1-p_0)(1-p_1)}$, which gives the bound for $p_0\le\alpha\le c^2$. Projection on the alternative itself suffices at larger size. The trace estimates bound the error in both probabilities uniformly, and the pure-pair curve is continuous on $(0,1)$. $\square$
+
+**Theorem 851.2 (Single-copy feedback attains the rare-window curve).** For the states and scaling of Theorem 851.1, sequential single-copy POVMs with classical feedback attain the same limiting power at every size and the same limiting Bayesian success for every fixed prior.
+
+*Proof.* First consider the isometric pair $J_0 P J_0^*, J_s P J_s^*$. On each copy measure the projection on the active subspace spanned by $v\otimes g,u\otimes b_0$. Both hypotheses give probability $\pi$ for it. Outside this subspace their conditional states agree. Inside, the conditional pure vectors are $v\otimes g$ and $\sqrt{1-s^2}\,v\otimes g+s\,u\otimes b_0$. On every active copy apply the single-copy Helstrom measurement with the current posterior weights $p,q$. Write $\rho_0,\rho_1$ for its two pure states, $H=p\rho_0-q\rho_1$, and $S=p\rho_0+q\rho_1$. The eigenvalues of $H$ are $\ell_\pm=(p-q\pm d)/2$, where $d=\sqrt{1-4pq(1-s^2)}$. Since $\operatorname{Tr}S=1$ and $\operatorname{Tr}(SH)=p-q$, the two probabilities of the Helstrom outcomes under the prior mixture are $\ell_+/d$ and $-\ell_-/d$. After either outcome the absolute posterior bias is $d$. Therefore each active trial multiplies the product of the posterior probabilities by $1-s^2$.
+
+Let $p_*,1-p_*$ be the initial weights. The number $M$ of active trials has the same binomial law under both hypotheses. The final Bayesian success on the isometric model is
+$$
+\mathbb E\!\left[\frac{1+\sqrt{1-4p_*(1-p_*)(1-s^2)^M}}2\right]
+\ \longrightarrow\ \frac{1+\sqrt{1-4p_*(1-p_*)e^{-\lambda}}}2 .
+$$
+This is the collective pure-pair limit. The product trace estimates of Theorem 851.1 allow the same protocol on the original states with vanishing error in both decision probabilities.
+
+For $0<\alpha<c^2$, the optimum of the pure-pair power curve has a finite positive supporting slope. The corresponding prior gives a Helstrom operator with one strictly positive and one strictly negative eigenvalue, so the supported point of the two-state decision set is unique. By the two-way comparison, every subsequential limit of physical decision probabilities belongs to this compact decision set. The feedback protocols attaining each supported Bayes value must therefore converge to its unique supported point. A protocol whose size exceeds $\alpha$ by $o(1)$ can mix with constant null acceptance to meet $\alpha$ at power cost $o(1)$. For $\alpha\ge c^2$, the curve follows by taking sizes increasing to $c^2$ from below. $\square$
+
+## 追加锚（本行以下为增补区）
