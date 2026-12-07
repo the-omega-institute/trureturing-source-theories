@@ -1,0 +1,4 @@
+## 851. The rare cross-window residual as a pure binary experiment
+
+Use the faithful states of Proposition 843.2 with a fixed retained state $P>0$, $r_s=\exp(-1/s^2)$ and $q_s=r_s^2s^2$. Write $\pi=\langle v,Pv\rangle$, $A_s$ for the source, $B_s$ for the reference, and $B_{{\rm ret},s}=\mathcal R_{B_s}(P)$ for the return. The entropy loss satisfies $\Delta_s\sim\pi s^2$.
+

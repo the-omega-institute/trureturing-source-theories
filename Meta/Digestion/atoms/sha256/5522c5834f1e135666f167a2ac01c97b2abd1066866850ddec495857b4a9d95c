@@ -1,0 +1,13 @@
+**Theorem 851.2 (Single-copy feedback attains the rare-window curve).** For the states and scaling of Theorem 851.1, sequential single-copy POVMs with classical feedback attain the same limiting power at every size and the same limiting Bayesian success for every fixed prior.
+
+*Proof.* First consider the isometric pair $J_0 P J_0^*, J_s P J_s^*$. On each copy measure the projection on the active subspace spanned by $v\otimes g,u\otimes b_0$. Both hypotheses give probability $\pi$ for it. Outside this subspace their conditional states agree. Inside, the conditional pure vectors are $v\otimes g$ and $\sqrt{1-s^2}\,v\otimes g+s\,u\otimes b_0$. On every active copy apply the single-copy Helstrom measurement with the current posterior weights $p,q$. Write $\rho_0,\rho_1$ for its two pure states, $H=p\rho_0-q\rho_1$, and $S=p\rho_0+q\rho_1$. The eigenvalues of $H$ are $\ell_\pm=(p-q\pm d)/2$, where $d=\sqrt{1-4pq(1-s^2)}$. Since $\operatorname{Tr}S=1$ and $\operatorname{Tr}(SH)=p-q$, the two probabilities of the Helstrom outcomes under the prior mixture are $\ell_+/d$ and $-\ell_-/d$. After either outcome the absolute posterior bias is $d$. Therefore each active trial multiplies the product of the posterior probabilities by $1-s^2$.
+
+Let $p_*,1-p_*$ be the initial weights. The number $M$ of active trials has the same binomial law under both hypotheses. The final Bayesian success on the isometric model is
+$$
+\mathbb E\!\left[\frac{1+\sqrt{1-4p_*(1-p_*)(1-s^2)^M}}2\right]
+\ \longrightarrow\ \frac{1+\sqrt{1-4p_*(1-p_*)e^{-\lambda}}}2 .
+$$
+This is the collective pure-pair limit. The product trace estimates of Theorem 851.1 allow the same protocol on the original states with vanishing error in both decision probabilities.
+
+For $0<\alpha<c^2$, the optimum of the pure-pair power curve has a finite positive supporting slope. The corresponding prior gives a Helstrom operator with one strictly positive and one strictly negative eigenvalue, so the supported point of the two-state decision set is unique. By the two-way comparison, every subsequential limit of physical decision probabilities belongs to this compact decision set. The feedback protocols attaining each supported Bayes value must therefore converge to its unique supported point. A protocol whose size exceeds $\alpha$ by $o(1)$ can mix with constant null acceptance to meet $\alpha$ at power cost $o(1)$. For $\alpha\ge c^2$, the curve follows by taking sizes increasing to $c^2$ from below. $\square$
+
