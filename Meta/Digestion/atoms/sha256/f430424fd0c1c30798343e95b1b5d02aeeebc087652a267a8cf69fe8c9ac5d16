@@ -1,0 +1,74 @@
+**Theorem 164.1 (third-state onset).** For every integer (m\ge1), the
+full min-plus product over all three Bob predecessors is
+
+$$
+M_{h^m}=\begin{pmatrix}
+-m\varepsilon&-m\varepsilon&1-(m-1)\varepsilon\\
+-m\varepsilon&-m\varepsilon&1-(m-1)\varepsilon\\
+-m\varepsilon&-m\varepsilon&\min(0,1-(m-1)\varepsilon)
+\end{pmatrix},
+\tag{164.2}
+$$
+
+and
+
+$$
+\ell(h^m)=\frac{2m\varepsilon+((m-1)\varepsilon-1)_+}{3},qquad
+V(h^m)=2m\varepsilon,qquad W(h^m)=-m\varepsilon.
+\tag{164.3}
+$$
+
+The original zero row attains the displayed mean loss, with projective phase
+((0,\min(m\varepsilon,1+\varepsilon))).  The positive third-state term in
+(164.3) begins exactly at (m=16).
+
+**Proof.** Literal five-letter multiplication gives
+
+$$
+3M_w=\begin{pmatrix}-1-\varepsilon&2-\varepsilon&2-\varepsilon\\
+-1-\varepsilon&2-\varepsilon&2-\varepsilon\\
+-1-\varepsilon&2-\varepsilon&-1-\varepsilon\end{pmatrix},quad
+3M_r=\begin{pmatrix}1-2\varepsilon&1-2\varepsilon&4+\varepsilon\\
+-2-2\varepsilon&-2-2\varepsilon&2-\theta\\
+1-2\varepsilon&1-2\varepsilon&1+\varepsilon\end{pmatrix}.
+$$
+
+Multiplying these matrices, the first two columns are (-\varepsilon) in
+every row.  In the third column the first two rows compare
+(3,4-\theta-\varepsilon,3), while the last compares
+(3,4-\theta-\varepsilon,0); since
+(4-\theta-\varepsilon=6(1-\theta)>3),
+
+$$
+M_h=\begin{pmatrix}-\varepsilon&-\varepsilon&1\\
+-\varepsilon&-\varepsilon&1\\
+-\varepsilon&-\varepsilon&0\end{pmatrix}.
+\tag{164.4}
+$$
+
+Multiplication of (164.2) by (164.4) proves (164.2) by induction.  Its least
+assignment cost is
+(-2m\varepsilon+\min(0,1-(m-1)\varepsilon)), so Theorem 161.1 gives the
+formula for (ell); taking column minima at the actual zero row gives the
+phase and (W).  The interval projection through the peak and return gives
+(V(h^m)=2m\varepsilon) for every (m), while the extra term is precisely a
+path using Bob state (2) in (164.4).  Finally
+
+$$
+14\varepsilon<1<15\varepsilon
+$$
+
+because (sqrt2<99/70) and (sqrt2>106/75), respectively.  Hence the
+positive part first appears at (m-1=15), i.e. (m=16). $\square$
+
+The exact arithmetic replay uses rational pairs (a+b\sqrt2), no
+floating point or solver, and retains all three Bob predecessors.  It checks
+7,380 full-alphabet assignment words (lengths (1)–(4)), 1,364 scalar
+(X)-words (lengths (1)–(5)), 3,364 two-tight-block pairs, independent
+all-path samples, Pell returns for (n=3,5,7,9), and (164.2) for (1\le m\le64),
+with the first extra loss at (m=16).  These are ordinary exact proofs and
+finite replay, not a solution of general Q6.1 and not a claim about the
+pressure exponent.  Meyerovitch–Young, *Rationality and computability of the
+covering radius for sofic shifts*, arXiv:2603.21449v1, §4(6) and Question 6.1,
+remains the source of the original offline problem.
+

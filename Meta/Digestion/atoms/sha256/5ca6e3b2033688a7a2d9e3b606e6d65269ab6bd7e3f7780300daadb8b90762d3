@@ -1,0 +1,13 @@
+## 163. Two tight blocks and the closed-guard concatenation formula
+
+For an (X)-word (u), call it tight if some (x_0) satisfies the closed
+guards (0\le x_0+s_t\le1) at every prefix (the second coordinate may be any
+point of ([0,1])).  Equivalently, with
+(R(u)=\max_t s_t-\min_t s_t), including (s_0),
+
+$$
+R(u)\le1,qquad
+J_u=[-\min_t s_t,\ 1-\max_t s_t]\ne\varnothing.
+\tag{163.1}
+$$
+

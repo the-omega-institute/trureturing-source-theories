@@ -1,0 +1,33 @@
+## 161. Full-alphabet assignment identity and the arithmetic gap
+
+Retain the literal nine-letter game, all three Bob predecessors, the closed
+guards and the offline recurrence of §§152–160, at Theory pin
+`3b87b440ca7d4f71bff13f9909fd0ad2570d1bee`,
+*MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II*.
+Put (F=mathbb Q(sqrt2)), (	heta=sqrt2-1), and
+(mathcal D={	heta,	heta-1,-	heta,1-	heta}).  For
+(a=( -delta)_+) and (b=min(1,1-delta)), the four (X)-matrices are
+
+$$
+M_X(delta)=
+\begin{pmatrix}0&b&1\\-a&0&1\\0&1&0\end{pmatrix}
+ +\begin{pmatrix}-delta/3&2delta/3&-delta/3\
+-delta/3&2delta/3&-delta/3\\-delta/3&2delta/3&-delta/3
+\end{pmatrix},
+$$
+
+where the second matrix is the displayed column shift; (M_Y(delta)) is
+obtained by exchanging Bob states (1,2), and
+(M_I=left(\begin{smallmatrix}0&1&1\\0&0&1\\0&1&0\end{smallmatrix}\right)).
+Products are min-plus products.  For a word (w), write
+(T_w(A)=A M_w), (mu(A)=(A_0+A_1+A_2)/3),
+
+$$
+L_w(A)=mu(A)-mu(T_w(A)),qquad
+\ell(w)=\min_{\substack{\mu(A)=0\\\max A-\min A\le4}}L_w(A).
+$$
+
+The physical score remains (W(w)=min_jT_w(0)_j): the initial row is the
+actual zero row and the terminal minimum is free.  Translation of a row does
+not change (L_w).
+

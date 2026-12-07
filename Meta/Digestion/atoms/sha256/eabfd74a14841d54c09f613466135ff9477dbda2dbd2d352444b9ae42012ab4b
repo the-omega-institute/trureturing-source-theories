@@ -1,0 +1,37 @@
+## 162. Closed interval selection and the exact low-loss threshold
+
+For (w=X_{\delta_1}\cdots X_{\delta_N}), put
+(s_0=0), (s_t=sum_{jle t}\delta_j), and use the closed guard intervals
+
+$$
+I_0=[0,1],qquad
+I_t=[\max(-s_{t-1},-s_t),\ \min(1-s_{t-1},1-s_t)]quad(1\le t\le N).
+\tag{162.1}
+$$
+
+Define
+
+$$
+V(w)=\min_{z_0\in I_0,\ z_t\in I_t}
+\sum_{t=1}^N|z_t-z_{t-1}|.
+\tag{162.2}
+$$
+
+The intervals are nonempty because every (|\delta_t|<1).  Starting with
+(J_0=I_0,v_0=0), write (I_t=[l,u]), (J_{t-1}=[L,U]), and update
+
+$$
+\begin{array}{c|c|c}
+\text{condition}&J_t&v_t\\ \hline
+l>U&\{l\}&v_{t-1}+l-U\\
+u<L&\{u\}&v_{t-1}+L-u\\
+\text{otherwise}&I_t\cap J_{t-1}&v_{t-1}.
+\end{array}
+\tag{162.3}
+$$
+
+Then (V(w)=v_N), and a minimizing (z_0) is recovered by choosing an
+endpoint in (J_N) and projecting backwards through the stored intervals.
+All endpoints and values lie in (F).  This is the exact linear-time
+selection rule, with no open-endpoint convention.
+

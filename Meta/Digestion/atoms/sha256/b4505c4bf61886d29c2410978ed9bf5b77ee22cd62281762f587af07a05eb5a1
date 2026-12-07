@@ -1,0 +1,33 @@
+## 164. Exact third-state onset in a ten-letter return word
+
+The physical return mechanism behind the witness is also exact.  For odd
+(n\ge3), write ((1+\sqrt2)^n=a+K\sqrt2),
+(\varepsilon=\theta^n=K\sqrt2-a>0).  Let (w_n) be the inherited
+(K)-letter forward rotation word (first (K-1) tight increments, then
+(X_\theta)), let (operatorname{inv}(w_n)) reverse the letters and negate
+their increments, and put (h_n=w_n\operatorname{inv}(w_n)).  For every
+(m\ge1) with (m\varepsilon\le1), the full physical product gives
+
+$$
+V(h_n^m)=2m\varepsilon,quad \ell(h_n^m)=2m\varepsilon/3,quad
+T_{h_n^m}(0)=(-m\varepsilon,-m\varepsilon,0),quad
+W(h_n^m)=-m\varepsilon.
+\tag{164.1}
+$$
+
+The nominal displacement is zero and the nominal prefix range is
+(1+\varepsilon), independently of (m).  The inverse of the (mK)-letter
+forward (Y)-rotation from phase ((0,m\varepsilon)) follows the same closed
+guards back to ((0,0)), preserving the mean.  Therefore this is a literal
+connector, not a scalar reset; appending it produces a closed phase with loss
+(2m\varepsilon/3) and the same accumulated zero-start score.
+
+Here is the finite witness where the third state first changes the scalar
+answer.  Set
+
+$$
+\varepsilon=5\sqrt2-7=5\theta-2,quad
+w=X_\theta X_\theta X_{\theta-1}X_\theta X_\theta,quad
+r=X_{-\theta}X_{-\theta}X_{1-\theta}X_{-\theta}X_{-\theta},quad h=wr.
+$$
+

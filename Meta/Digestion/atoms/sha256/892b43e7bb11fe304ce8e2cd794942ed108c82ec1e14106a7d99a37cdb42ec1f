@@ -1,0 +1,55 @@
+**Theorem 162.1 (low-loss identity).**  For every such (X)-word,
+
+$$
+\ell(w)\ge V(w)/3,qquad
+V(w)\le1\Longrightarrow\ell(w)=V(w)/3.
+\tag{162.4}
+$$
+
+More generally equality holds whenever a minimizing projected chain has total
+upward correction
+(U=\sum_t(z_t-z_{t-1})_+\le1).  Hence, for (0\le\eta\le1/3),
+
+$$
+\ell(w)\le\eta\quad\Longleftrightarrow\quad V(w)\le3\eta.
+\tag{162.5}
+$$
+
+**Proof.** Retain only the legal edges inside Bob states (0,1), together
+with the diagonal edge at state (2).  This restricted computation is a
+componentwise upper bound for the full min-plus product.  With
+(x=C_1-C_0), (a=(-\delta)_+), (b=min(1,1-\delta)),
+(p=(a-x)_+), and (q=(x-b)_+), its exact update is
+
+$$
+C'=\bigl(C_0-\delta/3-p,\ C_1+2\delta/3-q,\ C_2-\delta/3\bigr),quad
+x'=\operatorname{clip}_{[a,b]}(x)+\delta,quad
+\mu(C)-\mu(C')=(p+q)/3.
+\tag{162.6}
+$$
+
+Subtracting (s_t) turns this into projection onto (162.1), so every full
+trajectory loses at least (V/3).  Conversely choose a minimizing chain,
+start the actual row at ((0,z_0,0)), and write (y=C_2-C_0).  As long as
+(0\le y\le1), the minima over **all three** Bob predecessors are
+
+$$
+\min(0,x-a,y)=-p,quad
+\min(b,x,y+1)=x-q,quad
+\min(1,x+1,y)=y.
+\tag{162.7}
+$$
+
+Thus (162.6) is the full physical update, (y) increases by (p), and the
+closed guards give (x_t=s_t+z_t\in[0,1]).  If (U\le1), induction keeps
+(y_t=\sum_{j\le t}p_j\in[0,1]), so the actual loss is (V/3).  Centering
+((0,z_0,0)) gives a permitted row of spread at most one and does not change
+the loss.  The projection dynamic program above is the standard identity
+(C_t(z)=v_t+\operatorname{dist}(z,J_t)); the interval projection inequality
+proves it inductively and proves that the reconstructed chain attains (V).
+All inequalities are closed, including (U=1). $\square$
+
+The minimization in (ell) is auxiliary.  In the pressure,
+(W(w)=\min_jT_w(0)_j) still starts at the actual zero row and keeps the free
+terminal minimum; it is not replaced by the (z_0) selected above.
+
