@@ -1,0 +1,26 @@
+## 856. The one-step likelihood operator at the critical scale
+
+Keep $P,u,v,\pi,\beta$ fixed as in §855 and set $\kappa=\pi\beta$. Use the rotated one-copy pair $A,B$ of that section. Write $\|\cdot\|_P^2$ for the squared norm induced by $P$. The logarithm of the likelihood ratio under the null changes by $\log(b/a)$ when an outcome has null and alternative probabilities $a,b$. For a bounded smooth function $F$ of the log likelihood, let
+$$
+T_sF(x)=\sup_{\rm POVM}\mathbb E_0 F(x+\log(b/a)).
+$$
+For two positive rates define
+$$
+K_F(x;a,b)=a\left[F(x+\log(b/a))-F(x)-(b/a-1)F'(x)\right].
+$$
+The subtracted terms sum to zero for any complete POVM. The definition extends by zero when both rates are zero.
+
+Let $\Gamma$ range over trace-one positive matrices on the retained qubit, put $h(\Gamma)=\langle u,\Gamma u\rangle$, and for $\delta\in\mathbb R$, $D\ge0$ set
+$$
+a=\kappa\operatorname{Tr}(P\Gamma)+D+\pi h(\Gamma)\delta^2,\qquad
+b=\kappa\operatorname{Tr}(P\Gamma)+D+\pi h(\Gamma)(\delta+1)^2.
+$$
+Let $\mathcal K$ be the closure of the resulting triples $(\Gamma,\ell,m)$ with $\ell=\log(b/a)$ and $m=a\ell^2$. Both $\ell$ and $m$ are bounded. A feasible action is a nonnegative measure $\mu$ on $\mathcal K$ with $\int\Gamma\,d\mu\le I$. Define
+$$
+\begin{aligned}
+G_F(x,\ell)&=\frac{F(x+\ell)-F(x)-(e^\ell-1)F'(x)}{\ell^2}\quad(\ell\ne0),\\
+G_F(x,0)&=\tfrac12(F''(x)-F'(x)),\qquad
+\mathcal L_\mu F(x)=\int mG_F(x,\ell)\,d\mu .
+\end{aligned}
+$$
+

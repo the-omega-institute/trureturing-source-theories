@@ -1,0 +1,24 @@
+**Theorem 856.1 (Exact generator for all single-copy effects).** For each bounded $C^3$ function with bounded derivatives through order three,
+$$
+\frac{T_sF(x)-F(x)}{s^2}\longrightarrow\sup_\mu\mathcal L_\mu F(x)
+$$
+uniformly in $x$. For each $x$ the supremum is attained by an action supported on at most five triples. An atom with $\ell=0$ and $m>0$ contributes Gaussian variance $m$ times its action mass.
+
+*Proof.* Write $i_g,i_b$ for the two environment isometries from the retained qubit and put $J=|u\rangle\langle v|$. For an arbitrary positive effect $M$ define $\Gamma=i_b^*Mi_b$. Its null probability is
+$$
+a_s=(1-r_s)\|M^{1/2}i_g\sqrt P\|_2^2+r_s\operatorname{Tr}(P\Gamma).
+$$
+Its alternative probability differs by $O(s^2a_s)$ from
+$$
+b'_s=(1-r_s)\|M^{1/2}(i_g+s i_bJ)\sqrt P\|_2^2+r_s\operatorname{Tr}(P\Gamma).
+$$
+In the bright columns of the rotated amplitude, the approximation drops a diagonal correction of norm at most $Cs^2\sqrt G$, where $G=\operatorname{Tr}(M i_gi_g^*)$. In the tail columns it drops a rotation of norm at most $Cs\sqrt{r_sG}+Cs^2\sqrt{r_sH}$ with $H=\operatorname{Tr}(M i_bi_b^*)$. The retained state is faithful and $r_s$ is comparable to $s^2$. Thus the two dropped norms are $O(s^2\sqrt{a_s})$. The exact and approximate amplitudes have norms $O(\sqrt{a_s})$ by Lemma 855.1, giving the probability estimate.
+
+The derivative in $b$ of $K_F(x;a,b)$ vanishes at $b=a$. Its second derivative is bounded by $C/a$ on the compact ratio interval supplied by Lemma 855.1, enlarged by a fixed factor to include $b'_s/a_s$. Therefore replacing $b_s$ by $b'_s$ changes the summand by at most $Cs^2(|b_s-a_s|+s^2a_s)$. The sum is $O(s^3)$ by the one-step chi-square bound of §855 and Cauchy–Schwarz. The estimates also hold for matrix densities of general POVMs.
+
+Divide the approximate probabilities by $s^2(1-r_s)$ and put $\kappa_s=r_s/((1-r_s)s^2)$. In the real Hilbert space of matrices, decompose $M^{1/2}i_g\sqrt P/s$ into its projection $\delta Y$ on $Y=M^{1/2}i_bJ\sqrt P$ and its orthogonal remainder of squared norm $D$. Then $\|Y\|_2^2=\pi h(\Gamma)$ and the two rates are exactly the displayed rate formula with $\kappa_s$ in place of $\kappa$. If $Y=0$ the rates agree and the effect contributes zero. Normalizing a nonzero $\Gamma$ by its trace puts that trace into the action mass. The tail effects of a full POVM sum to $I$, and the feasible action permits an inequality so that unused tail mass can be omitted.
+
+In the normalized rates, the background term is at least $\kappa_s\lambda_{\min}(P)$, and $\ell$ is bounded uniformly in $\delta,D$. Moreover $m$ is at most a constant times $(b-a)^2/(a+b)\le C\pi h(\Gamma)$. This proves compactness of $\mathcal K$. The replacement of $\kappa_s$ by $\kappa$ changes the generator by $o(1)$ uniformly. Indeed it changes each rate by $O(|\kappa_s-\kappa|)$ for trace-one directions, and the first derivatives of $K_F$ are bounded uniformly on the compact ratio interval by homogeneity. The action mass is at most two. These estimates prove the upper bound, with a uniform error on bounded sets of $C^3$ functions and derivatives.
+
+Conversely take a finite collection of unnormalized $\Gamma_i$ with $\sum_i\Gamma_i\le I$ and finite $\delta_i,D_i$. Decompose each $\Gamma_i$ as $\sum_k|y_{ik}\rangle\langle y_{ik}|$. Make one effect for index $i$ by summing the rank-one effects with vectors $(s\delta_i\langle u,y_{ik}\rangle v,y_{ik})$ in the two environment blocks, plus a bright-only positive term of norm squared $s^2D_i$ in the $P$ metric. This gives the asserted scaled rates. First multiply all these effects by $1-\epsilon$ with $\epsilon>0$ to make the tail sum strictly below $I$. Their bright and cross blocks vanish with $s$, so the sum is below $I$ for all small $s$. Complete by one effect. Its probability tends to one and its alternative-minus-null probability is $O(s^2)$, giving a contribution $O(s^4)$. Send $\epsilon$ to zero. Atoms in the closure of the rate triples are approximated by finite displacements and background rates. A measure on this compact set is approximated by finite sums, shrinking the sums by a factor tending to one to preserve the matrix bound. This proves the lower bound. Uniformity in $x$ follows because the functions $G_F(x,\cdot)$ are uniformly bounded and equicontinuous in $\ell$ when the first three derivatives of $F$ are bounded. Finally the feasible measure set is compact, and conic Carathéodory preserves the four real coordinates of $\int\Gamma\,d\mu$ and the single real payoff using at most five atoms. The formula at $\ell=0$ gives the Gaussian variance. $\square$
+
