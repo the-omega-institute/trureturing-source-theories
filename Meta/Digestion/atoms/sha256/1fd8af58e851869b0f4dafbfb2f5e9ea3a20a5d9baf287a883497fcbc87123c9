@@ -1,0 +1,135 @@
+**Theorem 18.1 (Exact intrinsic reset-free rate).**
+The largest limiting rate of an infinite rank-one-avoiding
+physical path is
+
+$$
+L=\frac{R(1-b)-a/3}{2-b}.
+$$
+
+In fact every finite rank-one-avoiding word has offline score
+at most $L$ times its physical length plus a constant depending
+only on $R$. The path in Theorem 17.1 attains $L$.
+
+**Proof.** We use $A,B,C,D$ for the four completed guard
+macros. The reset loop itself has rank one, so it is absent.
+Each padding after $B$ acts as the identity on every score
+row that can exit its first edge, for arbitrary incoming
+finite scores, by the within-row spread bound of §17.
+Products of completed macros therefore have exactly the
+same action on finite rows as their unpadded matrices.
+An unfinished last $B$ edge contributes one bounded term,
+so we first use only completed macros.
+
+For any incoming finite score row, the output of a guard
+matrix has projective coordinates $x=w_1-w_0\ge0$ and
+$y=w_2-w_0\ge0$. Indeed its state-zero column is the
+entrywise smallest of its three columns, as is seen from
+the four rectangles and offsets in §16. Both output
+coordinates are less than four by the spread bound.
+For a nonnegative incoming pair $(x,y)$ the projective
+maps take the following exact form. Write
+$l_C=1/2$, $l_D=1-a$, $u_C=1-a$, $u_D=1$,
+$d_C=a$, $d_D=a-1$, and $z_+=\max(z,0)$.
+
+$$
+\begin{aligned}
+B(x,y)&=(a+\min(x,1/2),\ b+\min(y,1-b)),\\
+A(x,y)&=(a+\min(x,1/2)+(1-b-y)_+,\ \min(b,(y+b-1)_+)),\\
+e(x,y)&=(d_e+\min(x,u_e)+(l_e-x)_+,\ \min(y,1)+(l_e-x)_+),
+\qquad e=C,D.
+\end{aligned}
+\tag{18.1}
+$$
+
+To obtain these formulas, remove the scalar reward and
+the prescribed column shifts before taking the column minima.
+The first is $\min(0,x-l_1,y-l_2)$, the second is
+$\min(u_1,x,y+1)=\min(u_1,x)$ and the third is
+$\min(u_2,x+1,y)=\min(u_2,y)$, using $x,y\ge0$ and
+$u_1,u_2\le1$.
+
+For an arbitrary finite min-plus matrix, the map on finite
+incoming rows is projectively constant exactly when the
+matrix has rank one. For the converse choose a finite
+incoming row with one strictly lowest coordinate and the
+other coordinates sufficiently high that the chosen matrix
+row supplies every column minimum. A constant projective
+output therefore forces every matrix row to have the same
+projective coordinates. For a word with nonconstant output
+choose two finite incoming rows with different outputs and
+the line segment joining them. All prefix maps on the
+segment are continuous piecewise affine. Choose an open
+subinterval on which all prefix coordinates are affine
+and the terminal output varies. No intermediate output
+can be constant on this subinterval.
+
+After any occurrence of $BBB$, the projective $x$ coordinate
+is exactly $a+1/2$ for every incoming row. For the first
+$B$, column differences give $x\ge a$ even without a
+nonnegative incoming pair. The second gives $x\ge2a>1/2$,
+and the third gives the asserted constant. Hence after
+the first $BBB$ the nonconstant subinterval just chosen
+has variation only in $y$. After that, each prefix has
+exactly one varying coordinate on the subinterval. This
+follows directly from (18.1). A variation in $y$ can
+move to $x$ only through the underflow branch of $A$,
+where the new $y$ is zero. A variation in $x$ can move
+to $y$ only through the underflow branch of $C$ or $D$,
+where the new $x$ is constant. The remaining branches
+preserve the varying coordinate or erase it. Erasure
+is excluded by nonconstancy of the terminal output. A
+fixed coordinate may lie on a boundary of two formulas,
+where they have identical values. A varying coordinate
+can be taken in one affine piece by restricting the
+subinterval.
+
+For a prefix on this subinterval put $\Phi=y$ if the
+varying coordinate is $y$ and $\Phi=x/2-b$ if it is $x$.
+The actual zero-state Bob diagonal fees for $A,B,C,D$ are
+$A_0=1/3-b$, $h$, $C_0=-a/3$, and $D_0=(1-a)/3$.
+Let $w_e$ be fee minus $L$ times the macro duration and put
+
+$$
+t=\frac{h-2A_0}{2-b}>0 .
+$$
+
+Then $w_B=bt$ and $w_A=-(1-b)t$. The other two obey
+$w_C\le w_D\le-2bt$. The last inequality follows from
+$L-D_0-2bt=(22\sqrt2-28)/69$ at $R=1$ and its positive
+slope $(1-3b)/(2-b)$ in $R$.
+
+On every surviving step after the first $BBB$ one has
+$w_e/t\le\Phi_{\mathrm{new}}-\Phi_{\mathrm{old}}$.
+For a surviving $y$ coordinate the $B$ branch increases
+$\Phi$ by $b$, the nonconstant $A$ branch decreases it
+by $1-b$, and $C,D$ add a nonnegative amount. For a
+surviving $x$ coordinate, $B$ increases it by $a$,
+$A$ by at least $a$ and $C$ by $a$. The $D$ branch
+decreases it by $1-a$, whose cost in $\Phi$ is at most
+$2b$ since $(1-a)/2\le a$. For the switch from $y$ to $x$
+in $A$, one has $y\le1-b$ and $x_{\mathrm{new}}\ge a$,
+so $x_{\mathrm{new}}/2-b-y\ge-(1-b)$. For a switch
+from $x$ to $y$ in $e=C$ or $D$, one has $x\le l_e$
+and $y_{\mathrm{new}}\ge l_e-x$. Thus
+$y_{\mathrm{new}}-x/2+b\ge b-l_e/2\ge-2b$.
+These comparisons also cover limiting values of each
+affine piece. Since $\Phi$ is bounded, the sum of the
+centered diagonal fees after the first $BBB$ is bounded
+above independently of the word.
+
+Before the first $BBB$, a prefix with no such factor has
+at most twice as many $B$ macros as other macros, plus
+two. Its total centered fee is at most $2bt$ by the bounds
+on $w_e$. Including the three $B$ macros costs another
+$3bt$. If there is no $BBB$, the prefix estimate applies
+to the entire word. Bob's path that stays in state zero
+is legal for the entire physical horizon and its fee
+gives an upper bound on the offline optimum. This proves
+the uniform finite upper bound. The path of §17 attains
+$L$ and avoids every rank-one factor. $\square$
+
+Closed comparisons for the intrinsic pressure of this
+family now reduce to a sign in $K$. The result retains the
+actual elapsed durations, including the physical padding.
+[Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+

@@ -1,0 +1,9 @@
+## 18. The exact pressure avoiding all rank-one products
+
+Use the literal six-edge game of Theorem 17.1, with prescribed
+start $P$ and $R\in K$, $R\ge1$. A word avoids rank one when
+every nonempty contiguous physical factor has a min-plus product
+that cannot be written in the form $u_i+v_j$. Keep the free
+Bob endpoints and elapsed physical time. Write
+$a=\sqrt2-1$, $b=a/2$ and $h=R-b$.
+
