@@ -1,0 +1,70 @@
+**Theorem 437.1 (A collective advantage over all classical feedback).**
+Allow an arbitrary finite-outcome POVM at each round of the sequential
+protocol in §436. The number of outcomes may vary with the history
+and with $N$. Uniformly on $\mathcal Z_{\ast}$ and the $a,t$ strip,
+
+$$
+e_N^{\rm fin}(z)\ge\frac14\bigl(C(z)+g\bigr)^N
+ e^{-2L\sqrt N}.
+$$
+
+Every such sequence of protocols has limsup error exponent at most
+$-\log(C(z)+g)<-\log C(z)$. The exponent gap is uniformly at least
+$\log(1+g)>0$.
+
+**Proof.** For any single-copy POVM let $p,q$ be its outcome laws and
+$c(u)=\sum_jp_j^u q_j^{1-u}$. Measurement data processing for the
+Petz power trace gives $c(u)\ge q_z(u)$ for $0<u<1$, with the
+endpoints following by continuity. Also $c(u)\le1$ and
+$|c'(u)|\le L$ by the likelihood-ratio bound in §436.
+
+The measurement affinity is at least the root fidelity,
+$c(1/2)\ge\|\sqrt{\rho_{+,z}}\sqrt{\rho_{-,z}}\|_1$.
+Indeed choose a unitary $U$ attaining the trace norm of
+$\sqrt{\rho_{+,z}}\sqrt{\rho_{-,z}}$, insert the POVM resolution
+between its two square roots, and apply Hilbert–Schmidt
+Cauchy–Schwarz to each term
+$\operatorname{Tr}U\sqrt{\rho_{+,z}}E_j\sqrt{\rho_{-,z}}$.
+For the two active blocks, the trace-plus-determinant formula gives
+
+$$
+F_s=\frac{39+\sqrt{32+49s}}{48},\qquad
+Q_s=C(z)=\frac{39+4\sqrt2+(9-4\sqrt2)s}{48}.
+$$
+
+The common block adds its trace to the root fidelity. Directly
+
+$$
+32+49s-\bigl(4\sqrt2+(9-4\sqrt2)s\bigr)^2
+=(9-4\sqrt2)^2s(1-s).
+$$
+
+Rationalizing the difference, the sum of the two radical expressions
+in the denominator is at most $18$. Hence
+$F_s-Q_s\ge d_{\ast}$ on $[s_0,s_1]$.
+For $|u-1/2|\le\varepsilon$ the derivative bound implies
+$c(u)\ge Q_s+d_{\ast}/2$. Outside this interval,
+
+$$
+\begin{aligned}
+q_z(u)-Q_s
+&=\frac{\sqrt2}{12}(1-s)
+ \bigl[\cosh(L(u-1/2))-1\bigr]\\
+&\ge\frac{\sqrt2}{24}(1-s_1)L^2\varepsilon^2
+=\frac{\sqrt2(1-s_1)d_{\ast}^2}{96}.
+\end{aligned}
+$$
+
+Thus $c(u)\ge Q_s+g$ for every POVM and every $u\in[0,1]$,
+independently of its outcome count. Apply the sequential converse
+proved in §436 with $b=C(z)+g$. Since $C(z)\le1$, the exponent
+gap is at least $\log(1+g)$. $\square$
+
+The power-trace data processing and the fidelity comparison are
+standard inputs. The explicit block calculation makes their gap
+uniform on this physical band. At $z=0$ the root fidelity equals
+$C(0)$, so this argument gives no all-outcome gap there. The stronger
+binary conclusion of §436 still holds on the whole $\mathcal Z$.
+[Petz, Quasi-entropies for finite quantum systems](https://doi.org/10.1016/0034-4877(86)90067-4)
+[Fuchs and Caves, Mathematical techniques for quantum communication theory](https://arxiv.org/abs/quant-ph/9604001)
+

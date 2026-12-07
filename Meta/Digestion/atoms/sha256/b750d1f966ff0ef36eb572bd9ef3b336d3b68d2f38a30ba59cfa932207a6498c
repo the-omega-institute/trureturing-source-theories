@@ -1,0 +1,9 @@
+## 436. A signed band with a uniform binary feedback gap
+
+Fix $m=6/5$, $\beta=(72/5)\log2$ and $K_3=e^{\beta/2}M_3$.
+The moment matrix is the actual phase matrix of §§425 and 429.
+Write $\mathcal Z=\{z\in\mathbb R\mid |z|\le1/5000\}$ and
+$B=18981/20000$. A sequential protocol below measures one fresh copy
+at each of its $N$ rounds, retains classical memory, and may choose
+its POVM using the preceding outcomes and an independent private seed.
+

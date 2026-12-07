@@ -3272,3 +3272,419 @@ the exact two-dimensional Rayleigh representation.
 [Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
 
 ## 追加锚（本行以下为增补区）
+
+## 435. The exact Chernoff law for the physical conjugate pair
+
+Keep the block $A$, the singleton masses and the occupation frame of
+§425. Their common sum $T$ acts outside occupations $(2,7)$ and has
+trace $13/16$. For $-1\le z\le1$ put
+
+$$
+c_z=\sqrt{(1+z)/2},\qquad d_z=\sqrt{(1-z)/2},\qquad
+v_{\pm,z}=c_z|2\rangle\pm d_z|7\rangle,\qquad
+\rho_{\pm,z}=T\oplus\frac{I_2+7v_{\pm,z}v_{\pm,z}^{\ast}}{48}.
+$$
+
+Thus $z$ is the imbalance of the $(2,7)$ block. All statements include
+the entire $a,t$ strip of §431. A common permitted occupation phase
+conjugates both states and the moment witnesses together. Set
+
+$$
+c_0=\frac{13}{16}+\frac{\sqrt2}{12},\qquad
+\kappa=1-c_0=\frac{9-4\sqrt2}{48},\qquad C(z)=c_0+\kappa z^2.
+$$
+
+**Theorem 435.1 (The collective exponent on the full mixing interval).**
+The two states have equal occupation diagonals, spectra and relative
+entropy against the product Gibbs reference. Their optimal equal-prior
+error $e_N^{\rm coll}(z)$ under arbitrary joint measurements satisfies
+
+$$
+-\lim_{N\to\infty}\frac{\log e_N^{\rm coll}(z)}{N}=-\log C(z),
+\qquad e_N^{\rm coll}(z)\le\frac12 C(z)^N.
+$$
+
+**Proof.** Each active block has eigenvalues $8/48,1/48$ and the two
+high-eigenvalue projectors have squared overlap $z^2$. Consequently
+
+$$
+q_z(u)=\operatorname{Tr}\rho_{+,z}^{u}\rho_{-,z}^{1-u}
+=\frac{39+9z^2+(8^u+8^{1-u})(1-z^2)}{48}.
+$$
+
+The common block contributes its trace without changing its eigenframe.
+For $|z|<1$ convexity and reflection about $u=1/2$ give the unique minimum
+$C(z)$. The quantum Chernoff theorem, including its matching converse,
+gives the exponent and the finite-copy upper bound. At $z=\pm1$ the
+states coincide and the conclusion follows directly. Equality of the
+diagonals and spectra gives equality of entropy and of the pairing with
+the occupation-diagonal Gibbs logarithm, hence of relative entropy.
+$\square$
+[Audenaert et al., The Quantum Chernoff Bound](https://doi.org/10.1103/PhysRevLett.98.160501)
+[Nussbaum and Szkoła, The Chernoff lower bound](https://arxiv.org/abs/quant-ph/0607216)
+
+## 436. A signed band with a uniform binary feedback gap
+
+Fix $m=6/5$, $\beta=(72/5)\log2$ and $K_3=e^{\beta/2}M_3$.
+The moment matrix is the actual phase matrix of §§425 and 429.
+Write $\mathcal Z=\{z\in\mathbb R\mid |z|\le1/5000\}$ and
+$B=18981/20000$. A sequential protocol below measures one fresh copy
+at each of its $N$ rounds, retains classical memory, and may choose
+its POVM using the preceding outcomes and an independent private seed.
+
+**Theorem 436.1 (Stable signs and a binary converse).**
+Uniformly on $\mathcal Z$ and the full $a,t$ strip,
+
+$$
+\langle v_{+,z},K_3v_{+,z}\rangle>\frac{11}{500},\qquad
+\langle v_{-,z},K_3v_{-,z}\rangle<-\frac1{500}.
+$$
+
+Every sequential protocol with a binary POVM at each round, with
+arbitrary terminal decoding, has error
+
+$$
+e_N^{\rm bin}(z)\ge\frac14 B^N e^{-2(\log8)\sqrt N}.
+$$
+
+Its limsup error exponent is at most $-\log B$, less than the collective
+exponent by more than $19/1000$. Moreover
+
+$$
+\frac{e_N^{\rm bin}(z)}{e_N^{\rm coll}(z)}
+\ge\frac12\left(\frac{18981}{18620}\right)^N
+ e^{-2(\log8)\sqrt N}
+>\frac12 e^{(19/1000)N-(25/6)\sqrt N}.
+$$
+
+In particular the errors are strictly separated for every $N\ge50000$.
+Every pair with $0<|z|\le1/5000$ is noncommuting.
+
+**Proof.** First $\|K_3\|<7$ uniformly. All density eigenvalue ratios
+are at most $2701/99$, whose logarithm is less than $10/3$, and
+$99/10<\beta<10$. Thus the absolute normalized gaps of the rescaled
+kernel in §429 are below $3/5$ for the two warm modes and $7/5$ for
+the cold mode. The warm prefactor is $2^{27/5}<48$ and the cold
+prefactor is one. For each CAR jump, Cauchy–Schwarz gives
+
+$$
+\sum_{i,k}\sqrt{\lambda_i\lambda_k}
+ |\langle u_i,J_ju_k\rangle|^2
+\le\sqrt{q_j(1-q_j)}\le\frac12.
+$$
+
+The positive energy phase matrix $E$ therefore has norm less than
+$48(3/5)^6+(7/5)^6/2=187633/31250<7$. The entropy phase matrix
+$D$ is diagonal and nonnegative. The identity
+$R=\beta Q-S+\zeta$ from §429, with $Q\le3/2$, $S\ge0$ and
+$\zeta<1/3$, gives $R<46/3$. Since $e^{-\beta}<1/4096$,
+its rescaled norm is less than
+$(46/3)/[(99/10)(4095/4096)]<2$.
+The inequalities $-\|D\|I\le E-D\le\|E\|I$ prove the norm bound.
+
+Write $c_z=\cos\theta$, $d_z=\sin\theta$ and
+$\delta=\theta-\pi/4$. Then
+$|\sin\delta|\le|z|/\sqrt2$ and
+$\|v_{\pm,z}v_{\pm,z}^{\ast}-v_{\pm,0}v_{\pm,0}^{\ast}\|_1
+=2|\sin\delta|$. Each moment changes by less than
+$14|z|/\sqrt2<1/500$. Theorem 431.1 bounds the balanced minus
+expectation below $-1/250$. Its positive diagonal bounds and
+$o>(c_++c_-)/2+1/250$ bound the balanced plus expectation above
+$3/125$. This proves both stated signs. The active matrices have
+opposite nonzero off-diagonal entries and diagonal difference
+$7z/48$, so their commutator is nonzero when $0<|z|<1$.
+
+For the statistical bound put $d=7|\sin\delta|\le1/1000$.
+The active balanced blocks are at least $I_2/48$, and their
+perturbations have norm $(7/48)|\sin\delta|$. Hence
+
+$$
+(1-d)\rho_{\pm,0}\le\rho_{\pm,z}\le(1+d)\rho_{\pm,0}.
+$$
+
+Every binary outcome coefficient is consequently at least
+$(1-d)b_*$, where $b_*$ is from Theorem 433.1. For an elementary
+strict estimate set $f(u)=[8^u+47(40/47)^u]/48$. Convexity and
+$f'(1/2)<0$ give
+$f(u)\ge f(1/2)+f'(1/2)/2>19/20$ on $[0,1]$.
+The last comparison follows from rational enclosures of the two
+radicals and logarithms. Thus every such coefficient exceeds $B$.
+
+Here is the sequential converse in a form also used in §437.
+At a history $h$, write $p_h,q_h$ for the local laws and choose
+$u_h$ minimizing $c_h(u)=\sum_y p_h(y)^u q_h(y)^{1-u}$.
+Both state orders $\rho_{+,z}\le8\rho_{-,z}$ and
+$\rho_{-,z}\le8\rho_{+,z}$ hold. Discarding zero effects, all
+outcome likelihood ratios are therefore in $[1/8,8]$. If the laws
+differ, the endpoint derivatives of $c_h$ are strictly negative
+at zero and strictly positive at one, so its minimizer is interior.
+For equal laws choose $u_h=1/2$. Under the normalized conditional tilt
+
+$$
+r_h(y)=\frac{p_h(y)^{u_h}q_h(y)^{1-u_h}}{c_h(u_h)},\qquad
+\ell_h=\log(p_h/q_h),
+$$
+
+the conditional mean of $\ell_h$ is zero. The two sums
+$\sum_h(1-u_h)\ell_h$ and $\sum_hu_h\ell_h$ are centered
+martingales with variance at most $N(\log8)^2$ each.
+Chebyshev and the union bound place both absolute values below
+$2(\log8)\sqrt N$ on a set of tilted probability at least $1/2$.
+The two original path densities relative to the tilt are
+
+$$
+\left(\prod_hc_h(u_h)\right)e^{\sum_h(1-u_h)\ell_h},\qquad
+\left(\prod_hc_h(u_h)\right)e^{-\sum_hu_h\ell_h}.
+$$
+
+If every local coefficient is at least $b$, half the integral of
+the smaller density is at least $b^Ne^{-2(\log8)\sqrt N}/4$.
+Conditioning on the seed and then averaging preserves this bound.
+Take $b=B$ to obtain the binary converse.
+
+Finally $C(z)<931/1000$ on $\mathcal Z$, using
+$\sqrt2<99/70$. Thus
+$\log[B/C(z)]>\log(18981/18620)>361/18981>19/1000$.
+Use $\log8<25/12$ for the error ratio. At $N=50000$ its displayed
+exponent exceeds $16$ since $\sqrt{50000}<224$, and it increases
+thereafter. $\square$
+
+## 437. A fidelity gap for every finite outcome budget
+
+Use exactly the pair $\rho_{\pm,z}$ above and the closed band
+$\mathcal Z_{\ast}=\{z\in\mathbb R\mid1/10000\le|z|\le1/5000\}$.
+Put $s=z^2$, $s_0=1/10^8$, $s_1=1/(25\cdot10^6)$ and $L=\log8$.
+Define the positive constants
+
+$$
+d_{\ast}=\frac{(9-4\sqrt2)^2s_0(1-s_1)}{864},\qquad
+\varepsilon=\frac{d_{\ast}}{2L},\qquad
+g=\min\left\{\frac{d_{\ast}}2,
+ \frac{\sqrt2(1-s_1)d_{\ast}^2}{96}\right\}.
+$$
+
+**Theorem 437.1 (A collective advantage over all classical feedback).**
+Allow an arbitrary finite-outcome POVM at each round of the sequential
+protocol in §436. The number of outcomes may vary with the history
+and with $N$. Uniformly on $\mathcal Z_{\ast}$ and the $a,t$ strip,
+
+$$
+e_N^{\rm fin}(z)\ge\frac14\bigl(C(z)+g\bigr)^N
+ e^{-2L\sqrt N}.
+$$
+
+Every such sequence of protocols has limsup error exponent at most
+$-\log(C(z)+g)<-\log C(z)$. The exponent gap is uniformly at least
+$\log(1+g)>0$.
+
+**Proof.** For any single-copy POVM let $p,q$ be its outcome laws and
+$c(u)=\sum_jp_j^u q_j^{1-u}$. Measurement data processing for the
+Petz power trace gives $c(u)\ge q_z(u)$ for $0<u<1$, with the
+endpoints following by continuity. Also $c(u)\le1$ and
+$|c'(u)|\le L$ by the likelihood-ratio bound in §436.
+
+The measurement affinity is at least the root fidelity,
+$c(1/2)\ge\|\sqrt{\rho_{+,z}}\sqrt{\rho_{-,z}}\|_1$.
+Indeed choose a unitary $U$ attaining the trace norm of
+$\sqrt{\rho_{+,z}}\sqrt{\rho_{-,z}}$, insert the POVM resolution
+between its two square roots, and apply Hilbert–Schmidt
+Cauchy–Schwarz to each term
+$\operatorname{Tr}U\sqrt{\rho_{+,z}}E_j\sqrt{\rho_{-,z}}$.
+For the two active blocks, the trace-plus-determinant formula gives
+
+$$
+F_s=\frac{39+\sqrt{32+49s}}{48},\qquad
+Q_s=C(z)=\frac{39+4\sqrt2+(9-4\sqrt2)s}{48}.
+$$
+
+The common block adds its trace to the root fidelity. Directly
+
+$$
+32+49s-\bigl(4\sqrt2+(9-4\sqrt2)s\bigr)^2
+=(9-4\sqrt2)^2s(1-s).
+$$
+
+Rationalizing the difference, the sum of the two radical expressions
+in the denominator is at most $18$. Hence
+$F_s-Q_s\ge d_{\ast}$ on $[s_0,s_1]$.
+For $|u-1/2|\le\varepsilon$ the derivative bound implies
+$c(u)\ge Q_s+d_{\ast}/2$. Outside this interval,
+
+$$
+\begin{aligned}
+q_z(u)-Q_s
+&=\frac{\sqrt2}{12}(1-s)
+ \bigl[\cosh(L(u-1/2))-1\bigr]\\
+&\ge\frac{\sqrt2}{24}(1-s_1)L^2\varepsilon^2
+=\frac{\sqrt2(1-s_1)d_{\ast}^2}{96}.
+\end{aligned}
+$$
+
+Thus $c(u)\ge Q_s+g$ for every POVM and every $u\in[0,1]$,
+independently of its outcome count. Apply the sequential converse
+proved in §436 with $b=C(z)+g$. Since $C(z)\le1$, the exponent
+gap is at least $\log(1+g)$. $\square$
+
+The power-trace data processing and the fidelity comparison are
+standard inputs. The explicit block calculation makes their gap
+uniform on this physical band. At $z=0$ the root fidelity equals
+$C(0)$, so this argument gives no all-outcome gap there. The stronger
+binary conclusion of §436 still holds on the whole $\mathcal Z$.
+[Petz, Quasi-entropies for finite quantum systems](https://doi.org/10.1016/0034-4877(86)90067-4)
+[Fuchs and Caves, Mathematical techniques for quantum communication theory](https://arxiv.org/abs/quant-ph/9604001)
+
+## 438. A globally binary signed-counter measurement
+
+Return to $z=0$ and put $\Pi_{\pm}=v_{\pm,0}v_{\pm,0}^{\ast}$,
+$\Pi_0=I-\Pi_+-\Pi_-$ and $D_N=\sum_{i=1}^N(\Pi_+-\Pi_-)^{(i)}$.
+
+**Theorem 438.1 (A parity-preserving binary Helstrom measurement).**
+The two projectors
+
+$$
+E_+=\mathbf1_{[0,\infty)}(D_N),\qquad
+E_-=\mathbf1_{(-\infty,0)}(D_N)
+$$
+
+attain the collective optimal error for every $N$. They admit a
+coherent signed-counter realization with a single final binary readout.
+
+**Proof.** In a common eigenbasis the product likelihood ratio is
+$8^d$, where $d$ is the eigenvalue of $D_N$. Thus the sign test is
+the Helstrom test, with either assignment on ties. On a counter with
+labels $-N,\ldots,N$ let $S_+,S_-$ be inverse cyclic shifts and use
+
+$$
+V_i=\Pi_+^{(i)}\otimes S_+
+   +\Pi_-^{(i)}\otimes S_-
+   +\Pi_0^{(i)}\otimes I.
+$$
+
+These are unitaries. Starting at zero, every reachable partial count
+lies between $-i$ and $i$, so no cyclic wrap occurs during the $N$
+updates. The final sign measurement induces precisely $E_+,E_-$.
+Occupations $2=010$ and $7=111$ both have odd fermion parity.
+The projectors, controlled shifts with an even ancilla, and induced
+measurement therefore preserve parity. $\square$
+
+The source states and this implementation require coherence between
+particle numbers one and three. The counter retains quantum memory
+until its final readout. Measuring the three local phase outcomes and
+decoding their count gives the same risk, as in §432. The global binary
+readout therefore coexists with the binary classical-feedback gap.
+
+## 439. The balanced lattice prefactor and its first correction
+
+Set $q=1/\sqrt8$ and $v=\sqrt2/(12c_0)$. Define
+
+$$
+\mathcal C=\frac{1+q}{2(1-q)\sqrt{2\pi v}},\qquad
+\mathcal D=\frac{1-3v}{8v}-\frac{q}{v(1-q)^2}.
+$$
+
+**Theorem 439.1 (Sharp balanced error asymptotics).**
+At $z=0$, uniformly in $a,t$ and the permitted common occupation phases,
+
+$$
+e_N^{\rm coll}(0)=\mathcal C c_0^N N^{-1/2}
+ \left(1+\frac{\mathcal D}{N}+O(N^{-2})\right),
+\qquad
+\mathcal C=1.173489932777\ldots,\qquad
+\mathcal D=-6.067080997935\ldots.
+$$
+
+There is a single coefficient for all integers $N$.
+
+**Proof.** The sufficient laws from §432 are $(8,1,39)/48$ and
+$(1,8,39)/48$. Under their normalized square-root tilt, a signed
+increment $Y$ has probabilities $v/2,v/2,1-v$ at $1,-1,0$.
+For $S_N=\sum_iY_i$ the exact error identity is
+
+$$
+e_N^{\rm coll}(0)=\frac{c_0^N}{2}\mathbb E q^{|S_N|}.
+$$
+
+With $\varphi(\theta)=1-v+v\cos\theta$, Fourier inversion gives
+
+$$
+\mathbb E q^{|S_N|}=\frac1{2\pi}\int_{-\pi}^{\pi}
+ \varphi(\theta)^N W(\theta)\,d\theta,\qquad
+W(\theta)=\frac{1-q^2}{1-2q\cos\theta+q^2}.
+$$
+
+Here $0<v<1/2$, so $\varphi$ is positive and its unique maximum
+on this interval is one at zero. In a fixed neighborhood of zero,
+
+$$
+\begin{aligned}
+\log\varphi(\theta)
+ &=-\frac{v\theta^2}{2}+\frac{(v-3v^2)\theta^4}{24}+O(\theta^6),\\
+W(\theta)
+ &=\frac{1+q}{1-q}\left(1-\frac{q\theta^2}{(1-q)^2}
+   +O(\theta^4)\right).
+\end{aligned}
+$$
+
+Outside that neighborhood the integral is exponentially small.
+Inside, set $x=\sqrt{Nv}\,\theta$ and first integrate over
+$|x|\le N^{1/10}$. Taylor's theorem bounds the remainder after
+the relative $1/N$ term by $O(N^{-2})$ times
+$(x^4+x^6+x^8)e^{-x^2/4}$. The rest of the neighborhood has a
+Gaussian tail of order $e^{-cN^{1/5}}$. Integration using the
+standard Gaussian second and fourth moments, one and three, gives
+
+$$
+\mathbb E q^{|S_N|}
+=\frac{1+q}{(1-q)\sqrt{2\pi Nv}}
+ \left[1+\frac1N\left(\frac{1-3v}{8v}
+ -\frac{q}{v(1-q)^2}\right)+O(N^{-2})\right].
+$$
+
+This proves the formula. The positive zero-increment probability
+makes the lattice span one and aperiodic. The error is literally the
+same scalar function of $N$ for all the nuisance parameters, which
+proves uniformity. $\square$
+
+## 440. Sources, replay and scope of the extension
+
+Sections 435–439 were drafted by a separate Codex theory checking seat
+from the Wu worker's proof and exact replay and the independent
+noncommuting fidelity-gap draft on 7 December 2026. The source baseline
+is theory commit `3091c9c8f26520eb889c1ee1ee3e9d4d77ace38b`.
+The balanced exponent, exact risk and binary feedback theorem are reused
+from §§432–433. The moment margins are reused from §431, while §434
+retains its separate threshold statement. The finite-outcome argument
+uses the Wu worker's amplitude pair with squared overlap $s=z^2$.
+[Pinned theory volume](https://github.com/the-omega-institute/trureturing-source-theories/blob/3091c9c8f26520eb889c1ee1ee3e9d4d77ace38b/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VI.md)
+
+The worker replay passed rational logarithm and radical enclosures,
+the norm and binary-gap constants, a rational noncommuting physical
+block, exact balanced risks through $N=256$, and a separate
+$\mathbb Q(\sqrt2)$ tilted identity through $N=24$. The checking seat
+also replayed the overlap and fidelity identities and the explicit
+uniform constants of §437. The proofs above supply the asymptotic and
+sequential arguments. The interval cover behind §431 is a pinned
+input and was not independently rerun in this extension.
+
+At main commit `04811c0157ebaf6a743945d1ac29cfb8fadf49a8`, the
+existing Bhattacharyya module supplies general classical iid affinity
+bounds, and the Chernoff module supplies a zero criterion. Neither is
+an acceptance certificate for these quantum or sharp lattice claims.
+No Lean formalization or compilation is asserted.
+[Bhattacharyya module](https://github.com/the-omega-institute/trureturing/blob/04811c0157ebaf6a743945d1ac29cfb8fadf49a8/D5/S3/Estimation/BhattacharyyaExponent.lean)
+[Chernoff zero criterion](https://github.com/the-omega-institute/trureturing/blob/04811c0157ebaf6a743945d1ac29cfb8fadf49a8/D5/S3/Estimation/ErrorExponents/ChernoffInformationZeroCriterion.lean)
+
+The quantum Chernoff theorem, measurement data processing, fidelity
+comparison and classical sharp-asymptotic methods are established
+results. The new statements here are the explicit physical-family
+deductions and coefficients. The classical-feedback converse is also
+consistent with the established controlled-sensing theory.
+[Nitinawarat, Atia and Veeravalli, Controlled Sensing for Multihypothesis Testing](https://arxiv.org/abs/1205.0858v6)
+
+The all-exponent positivity on these states remains the result of §429.
+These discrimination statements do not prove the unrestricted signed
+Wu determinant conjecture. That broader problem remains open in this
+manuscript.
+[Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
+
+## 追加锚（本行以下为增补区）

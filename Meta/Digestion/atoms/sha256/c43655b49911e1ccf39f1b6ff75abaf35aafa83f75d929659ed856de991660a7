@@ -1,0 +1,29 @@
+**Theorem 435.1 (The collective exponent on the full mixing interval).**
+The two states have equal occupation diagonals, spectra and relative
+entropy against the product Gibbs reference. Their optimal equal-prior
+error $e_N^{\rm coll}(z)$ under arbitrary joint measurements satisfies
+
+$$
+-\lim_{N\to\infty}\frac{\log e_N^{\rm coll}(z)}{N}=-\log C(z),
+\qquad e_N^{\rm coll}(z)\le\frac12 C(z)^N.
+$$
+
+**Proof.** Each active block has eigenvalues $8/48,1/48$ and the two
+high-eigenvalue projectors have squared overlap $z^2$. Consequently
+
+$$
+q_z(u)=\operatorname{Tr}\rho_{+,z}^{u}\rho_{-,z}^{1-u}
+=\frac{39+9z^2+(8^u+8^{1-u})(1-z^2)}{48}.
+$$
+
+The common block contributes its trace without changing its eigenframe.
+For $|z|<1$ convexity and reflection about $u=1/2$ give the unique minimum
+$C(z)$. The quantum Chernoff theorem, including its matching converse,
+gives the exponent and the finite-copy upper bound. At $z=\pm1$ the
+states coincide and the conclusion follows directly. Equality of the
+diagonals and spectra gives equality of entropy and of the pairing with
+the occupation-diagonal Gibbs logarithm, hence of relative entropy.
+$\square$
+[Audenaert et al., The Quantum Chernoff Bound](https://doi.org/10.1103/PhysRevLett.98.160501)
+[Nussbaum and Szkoła, The Chernoff lower bound](https://arxiv.org/abs/quant-ph/0607216)
+
