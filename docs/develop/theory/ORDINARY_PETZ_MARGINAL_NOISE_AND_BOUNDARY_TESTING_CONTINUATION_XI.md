@@ -2445,3 +2445,131 @@ The bound also holds for unbounded global reference conditioning when the spectr
 *Proof.* In the proof of Theorem 842.2, the compression, Taylor remainder and trace approximation hold using the spectral and angle hypotheses of that theorem. In the compressed chart the exact tangent energy and residual obey $\|\mathcal T_c\|_1^2\le6\mathcal E_c$ by Corollary 863.1. To justify the inequality directly for any finite chart, take that chart as fixed perturbation data of §837. For positive energy the limiting tangent score is exactly the ratio in question. For zero energy the linear residual vanishes by the completed-square representation in §837. The constant is uniform in the chart, and the Taylor estimates from §842 give $e_c^2\le6\Delta_c+o(\Delta)$ even at smaller compressed loss. The channel preserves both marginals, so $\Delta_c\le\Delta$ and $|e-e_c|=o(\sqrt\Delta)$ as in §842. This proves the bounded-condition assertion. For the spectral-window assertion use the channel and the residual criterion of §843.1, which reduce to the bounded-condition assertion while preserving the leading full recovery error. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 864. A nonlinearly coherent tail coupled to a regular main window
+
+Let $P$ be a fixed faithful retained qubit with distinct eigenvalues. Let $u,v$ be orthonormal retained vectors at a separated angle as in §837, and put $\pi=\langle v,Pv\rangle$. Use a fixed orthogonal environment sum $G\oplus D$ with faithful densities $\tau$ on $G$ and $\sigma$ on $D$. Let $F,H_0,H_1,K$ be fixed main-window perturbations satisfying all the constraints of §837. Let $J:D\to G$ be arbitrary. Take $t,r,q\downarrow0$, write $h=\sqrt{q/(1-q)}$ and $\kappa=h^2/r$, and let
+$$
+A=(1-r)(P\otimes\tau+tF)\oplus rP\otimes\sigma .
+$$
+In retained order $(u,v)$ let the reference be
+$$
+\frac B{1-q}=\begin{pmatrix}H&th C^*\\ th C &h^2 L\end{pmatrix},
+\qquad
+\begin{aligned}
+H&=(1-r)(\tau+tH_0)\oplus r\sigma,\\
+L&=(1-r)(\tau+tH_1)\oplus r\sigma,\\
+C&=\begin{pmatrix}(1-r)K&\sqrt{r(1-r)}\,J\\0&0\end{pmatrix}.
+\end{aligned}
+$$
+The retained marginals are $P$ and $Q=(1-q)Q_0+qQ_1$. These are faithful states for small $t$. For $B$, the normalized off-diagonal operator $L^{-1/2}CH^{-1/2}$ has uniformly bounded norm because its range is in $G$. The Schur complement therefore proves positivity after scaling.
+
+For $y>0,z\ge0$, define
+$$
+I(y,z)=\int_0^\infty\frac{ds}{(1+s)^2(y+zs)} .
+$$
+In eigenbases with $\tau$ eigenvalues $x_i$ and $\sigma$ eigenvalues $y_j$, set $M_{ij}(\kappa)=J_{ij}/(\sqrt{\kappa x_i}+\sqrt{y_j})$. Denote by $\mathcal E_G,\mathcal T_G$ the main-window energy and residual of Theorem 837.1.
+
+**Theorem 864.1 (Uniform nonlinear expansion with leading cross-window coherence).** With the physical loss and the ordinary Petz residual of §843, one has
+$$
+\begin{aligned}
+\Delta &=t^2\left(\mathcal E_G+\pi\sum_{i,j}|J_{ij}|^2 I(y_j,\kappa x_i)\right)+o(t^2),\\
+\mathcal R &=t\begin{pmatrix}
+\mathcal T_G & -P|v\rangle\langle u|\otimes\sqrt{\tau}\, M(\kappa)\\
+-\big(P|v\rangle\langle u|\otimes\sqrt{\tau}\, M(\kappa)\big)^* &0
+\end{pmatrix}+o_1(t).
+\end{aligned}
+$$
+The remainders hold for all relative rates of $q,r,t$. For a finite positive limit of $\kappa$, the matrix $M(\kappa)$ retains a first-order cross-window residual whenever $J\ne0$.
+
+*Proof.* In the following resolvent computations the $v$-tail block is decoupled, and $L_G$ and $C_G$ denote the low main block and the row of $C$ with range in $G$. Put $H_\xi=H+\xi I$, $L_\xi=h^2 L_G+\xi I$ and
+$$
+D_\xi=L_\xi-t^2h^2 C_GH_\xi^{-1}C_G^* .
+$$
+We have $C_G^*C_G\le C_1 H$ for a fixed constant $C_1$, hence $C_GH_\xi^{-1}C_G^*\le C_1 I$. Also $L_G$ has a fixed positive floor. Thus $D_\xi\ge(1-C_2t^2)L_\xi$. The resolvent difference for the coupled block and its pinching has high diagonal $t^2h^2H_\xi^{-1}C_G^* D_\xi^{-1}C_GH_\xi^{-1}$, low diagonal $D_\xi^{-1}-L_\xi^{-1}$, and upper off-diagonal $-th H_\xi^{-1}C_G^*D_\xi^{-1}$. Its low diagonal equals
+$$
+t^2h^2 L_\xi^{-1}C_GH_\xi^{-1}C_G^* L_\xi^{-1}
+$$
+plus a positive error bounded in Loewner order by $O(t^2)$ times that expression. This follows by expanding the inverse of $I-t^2h^2L_\xi^{-1/2} C_GH_\xi^{-1}C_G^* L_\xi^{-1/2}$.
+
+For the logarithm integrate the resolvent difference with weight one to obtain $\log B^{\rm d}-\log B$ for the pinched reference $B^{\rm d}$. The high source block is bounded above by a constant times $H$. Using $C_G^*C_G\le C_1 H$ and $D_\xi^{-1}\le C_3(h^2+\xi)^{-1}I$, the high diagonal trace is bounded by a constant times
+$$
+t^2h^2\int_0^\infty \frac1{h^2+\xi}
+ \sum_k\frac{\nu_k^2}{(\nu_k+\xi)^2}\,d\xi
+=O\big(t^2h^2(1+|\log h|)\big),
+$$
+where the finitely many eigenvalues $\nu_k$ of $H$ have a uniform upper bound. The source off-diagonal block pairs with the mixed resolvent only on $G$. There the factors are bounded by constants times $(1+\xi)^{-1}$ and $(h^2+\xi)^{-1}$. Replacing the source and the main factors by their values at $t=0$ gives trace error $O(t^2h(1+|\log h|))$ by the resolvent identities. The resulting first-order pairing vanishes. The unperturbed high-to-low source block on $G$ is $(1-r)\langle u,Pv\rangle\tau$. In the $\tau$ eigenbasis its pairing with the linear lower-left resolvent has a common scalar multiplier on $K_{ii}$, because for $a_i=(1-r)x_i$ the substitution $\xi=a_i z$ gives
+$$
+a_i\int_0^\infty\frac{d\xi}{(a_i+\xi)(h^2a_i+\xi)}
+ =\int_0^\infty\frac{dz}{(1+z)(h^2+z)} .
+$$
+The sum vanishes by $\operatorname{Tr}K=0$.
+
+For the low diagonal divide by $t^2$ and substitute $\xi=h^2z$. The two factors involving $L_G$ now have bounded norm times $(1+z)^{-1}$. With the uniform bound on $C_GH_\xi^{-1}C_G^*$, replacing the source and main-window coefficients by their values at $t=0$ causes $O(t)$ integrated error. The contribution of $K$ converges to $\pi\operatorname{Tr}(K\tau^{-1}K^*)$ by dominated convergence and the trace identity for $D\log_\tau$. The contribution of $J$, paired with the source low block $\pi(1-r)\tau$, is
+$$
+\pi(1-r)\sum_{i,j}|J_{ij}|^2 I(y_j,\kappa(1-r)x_i).
+$$
+Replacing $1-r$ by one changes this by $O(r)$ uniformly in $\kappa$. Indeed the two denominators in the integrals are within a multiplicative factor $1/(1-r)$ and all integrals are bounded by $1/y_j$. The pinched logarithm supplies the main BKM expression as in §837, with the factor $1-r$, and the product tail supplies zero. This proves the loss formula.
+
+For the square root integrate the same resolvent difference with weight $-\sqrt{\xi}/\pi_{\rm circ}$, where $\pi_{\rm circ}$ denotes the circle constant. The high diagonal correction has norm $O(t^2)$ because
+$$
+\|H_\xi^{-1}C_G^*\|^2
+ \le C_4\left((1+\xi)^{-2}+r(r+\xi)^{-2}\right)
+$$
+and $h^2/(h^2+\xi)\le1$. The low diagonal correction after dividing the low row by $h$ also has norm $O(t^2)$, since the factor to integrate is bounded by $C_5 t^2 h\sqrt{\xi}/(h^2+\xi)^2$. In the normalized lower-left row, replacing $D_\xi^{-1}$ by $L_\xi^{-1}$ and the main matrices by their values at $t=0$ gives $O(t^2)$ error. To see the uniformity, bound the resolvent variations relative to $(h^2+\xi)^{-1}$ by $O(t)$ and use
+$$
+\int_0^\infty \xi^{-1/2}\|C_G H_\xi^{-1}\|\,d\xi=O(1).
+$$
+The last bound follows by applying the integral to the two column blocks with respective scales $1$ and $\sqrt r$ and floors of order $1$ and $r$. The remaining divided difference in each entry is the coupling divided by the sum of the two square roots of the corresponding diagonal eigenvalues. On $G$ the normalized coefficient converges to the one in §837. From the low main row to the high tail column it gives
+$$
+\sqrt{1-r}\,J_{ij}/(\sqrt{\kappa(1-r)x_i}+\sqrt{y_j})
+=M_{ij}(\kappa)+o(1)
+$$
+uniformly in $\kappa$. The transposed mixed row carries the extra factor $h$ and contributes $o(t)$.
+
+For the exact product put $S_0=(1-r)\tau\oplus r\sigma$ and $V_0=I\otimes\sqrt{S_0}$. The estimates for $V=Q^{-1/2}\sqrt B$ give
+$$
+V=V_0+t\big((V_1\oplus0)+X_\kappa\big)+o(t),
+\qquad
+(X_\kappa)_{GD}=|v\rangle\langle u|\otimes M(\kappa)
+$$
+in operator norm, where $V_1$ is from §837 and the remaining environment blocks of $X_\kappa$ are zero. Here replacing the main factor $\sqrt{1-r}$ by one costs $o(t)$. Since $V_0^*PV_0=P\otimes S_0$, the linear return is $V_0^*P(V_1\oplus0+X_\kappa)+(V_1\oplus0+X_\kappa)^*PV_0$. The $GG$ return uses $V_1$ alone and combines with the source variation to give $\mathcal T_G$ in the limit. The $GD$ return is $\sqrt{1-r}\,P|v\rangle\langle u|\otimes\sqrt{\tau}M(\kappa)$ and the $DG$ return is its adjoint. The linear $DD$ block vanishes. The remaining quadratic error is $O(t^2)$ in trace norm because dimensions are fixed and $V-V_0=O(t)$. $\square$
+
+**Lemma 864.2 (Tail energy pays the full root coefficient).** For $y>0,z\ge0$,
+$$
+I(y,z)\ge(\sqrt y+\sqrt z)^{-2}.
+$$
+
+*Proof.* For $u=z/y>0$ with $u\ne1$, direct integration gives $yI(y,z)=(1-u+u\log u)/(1-u)^2$. Subtract $1/(1+\sqrt u)^2$ and multiply by $(1-u)^2$. The numerator is $2\sqrt u(1-\sqrt u+\sqrt u\log\sqrt u)$, nonnegative by $x\log x-x+1\ge0$. Continuity covers $u=0,1$. $\square$
+
+**Corollary 864.3 (Coefficient six for the coherent-tail chart).** Along every positive-loss sequence in Theorem 864.1, $\limsup e^2/\Delta\le6$.
+
+*Proof.* For $D_P=\log((1-a)/a)<7$, where $a=\lambda_{\min}(P)$, Theorem 829.1 applies to the full nonlinear family. For $7\le D_P\le11$ the common Hermitian contraction bound of Theorem 862.1 gives the main dual budget $\operatorname{Tr}((B_*\otimes\tau)W_{GG}^2)$ for a Hermitian contraction $W$ on the total space. Here $B_*\ge R_v=|Pv\rangle\langle Pv|/\pi$ and $\operatorname{Tr}B_*=3/2$. When $D_P\ge11$, order each environment pair so $x\ge y$. The surcharge of Lemma 861.1 uses $x|Z_{01}|^2$ in that orientation, which after pairing with its adjoint orientation sums to at most $\sum_{m,n}x_m|W^{mn}_{01}|^2$ for $W_{GG}$. Equal weights can use either orientation, and the diagonal environment pairs have the factor $1/2$ of the ordered-pair sum. This is bounded by the full row sum $\operatorname{Tr}((P_0\otimes\tau)W_{GG}^2)$. The arithmetic terms give the $P/2$ budget as in §838. The main coherence term is bounded by the $R_v$ budget upon enlarging the output projection $Q_0$ to the identity. Thus in this range the main dual budget uses $B_*=P/2+R_v+(49a/50)P_0$. It dominates $R_v$ and has trace $1/2+\gamma+49a/50\le3/2-a/50$, since $\gamma=\operatorname{Tr}R_v\le1-a$.
+
+The half trace pairing of the cross residual with $W$ is bounded in absolute value by
+$$
+\sqrt{\pi\|M(\kappa)\|_2^2}
+\sqrt{\operatorname{Tr}((R_v\otimes\tau)W_{GD}W_{DG})}.
+$$
+Indeed, apply Hilbert–Schmidt Cauchy–Schwarz to the matrix element $\langle u|W_{DG}P|v\rangle\sqrt{\tau}$ and then enlarge its output projection to the identity. The first factor is bounded by the square root of the tail energy by Lemma 864.2. Apply Cauchy–Schwarz jointly to the main and tail budgets. Their total dual cost is at most
+$$
+\operatorname{Tr}((B_*\otimes\tau)(W_{GG}^2+W_{GD}W_{DG}))\le3/2
+$$
+by $W^2\le I$. Trace norm is the supremum over these Hermitian contractions of the full trace pairing. Squaring that pairing multiplies the squared half-trace bound by four. The expansions therefore give the coefficient six whenever the leading loss is bounded below after division by $t^2$.
+
+It remains to consider subsequences where that leading loss tends to zero. Here $\mathcal E_G=0$. The completed-square energy of §837 forces $K=0$, $H_0=H_1=:H_*$ and $F=P\otimes H_*$. Thus for $\tau_t=\tau+tH_*$ the pinched pair is a product pair with common environment density $(1-r)\tau_t\oplus r\sigma$. If $J=0$ the loss is zero. If $J\ne0$, low leading energy tending to zero requires $\kappa\to\infty$, since the tail integrals are strictly positive uniformly for bounded $\kappa$.
+
+In this case the source has zero pairing with the mixed logarithm difference because the only mixed reference coupling joins distinct environment labels. Each diagonal logarithm contribution is nonnegative by the block inverse formula. Its low diagonal is at least the second-order resolvent term, without an error of either sign. In an eigenbasis of $\tau_t$ with eigenvalues $x_i(t)$, the lower bound on the loss is therefore
+$$
+\pi t^2(1-r)\sum_{i,j}|J_{ij}(t)|^2 I(y_j,\kappa(1-r)x_i(t)).
+$$
+The eigenvalues $x_i(t)$ stay on a fixed positive compact interval and the squared entries sum to the fixed positive $\|J\|_2^2$. The formula of Lemma 864.2 gives $\Delta\ge c t^2\log(\kappa)/\kappa$ eventually.
+
+The normalized root difference from the pinched root is $O(t/\sqrt\kappa)$ in operator norm on this subsequence. For the mixed row use $\|C_G\|=O(\sqrt r)$ and integrate $t\sqrt r\sqrt\xi/((h^2+\xi)(r+\xi))$, giving $O(t\sqrt r/(h+\sqrt r))$. The high diagonal bound improves to $O(t^2\sqrt r)$ because only the high tail columns couple. On the low diagonal after dividing by $h$ the integral is bounded by a constant times
+$$
+ t^2 h\int_0^\infty\frac{\sqrt\xi}{(h^2+\xi)^2}\frac{r}{r+\xi}\,d\xi
+ \le C t^2 r/h^2 .
+$$
+Since the pinched return is exactly $A$, the root-product expansion gives $e=O(t/\sqrt\kappa)$. Consequently $e^2/\Delta\to0$ in this degenerating case. This covers all positive-loss subsequences. $\square$
+
+## 追加锚（本行以下为增补区）

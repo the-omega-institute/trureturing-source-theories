@@ -1,0 +1,7 @@
+**Lemma 864.2 (Tail energy pays the full root coefficient).** For $y>0,z\ge0$,
+$$
+I(y,z)\ge(\sqrt y+\sqrt z)^{-2}.
+$$
+
+*Proof.* For $u=z/y>0$ with $u\ne1$, direct integration gives $yI(y,z)=(1-u+u\log u)/(1-u)^2$. Subtract $1/(1+\sqrt u)^2$ and multiply by $(1-u)^2$. The numerator is $2\sqrt u(1-\sqrt u+\sqrt u\log\sqrt u)$, nonnegative by $x\log x-x+1\ge0$. Continuity covers $u=0,1$. $\square$
+
