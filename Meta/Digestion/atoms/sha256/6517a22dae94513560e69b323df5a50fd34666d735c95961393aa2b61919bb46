@@ -1,0 +1,44 @@
+**Theorem 836.1 (Sharp orientation-dependent regular bound).** Keep the setting of Theorem 835.1 and suppose the reference line $Q_1$ approaches the larger source eigenline, so $a\to p_*<1/2$ and $b\to1-p_*$. Then $\limsup e^2/\Delta\le 6-4p_*$. This constant is the supremum over the regular families in Theorem 835.1, even with a common two-dimensional classical environment and with the conditionals uniformly bounded away from zero. The bound on the normalized angle may depend on the family.
+
+*Proof of the upper bound.* Keep the joint dual costs from Theorem 835.1. Their sum is at most
+$$
+\tfrac12+\tfrac{1-2a}{12}x+\tfrac{1+10b}{12}y
+\le \tfrac12+b
+$$
+because $a\le1/2$ for all sufficiently late data and $0\le x,y\le1$. The second inequality uses $a+b=1$. Direct-sum Cauchy–Schwarz therefore bounds the full score by $2+4b+o(1)$.
+
+*Proof of sharpness.* Put $a=p_*$, $b=1-a$, choose $0<\rho<1/2$, and use the binary environment conditionals and test
+$$
+\tau_0=\tfrac12\operatorname{diag}(1+\rho,1-\rho),\qquad
+\tau_1=\tfrac12\operatorname{diag}(1-\rho,1+\rho),\qquad
+W=\operatorname{diag}(1,-1).
+$$
+Use $B$ from Theorem 835.1 with $K=\varepsilon K_0$ and
+$K_0=-\sqrt{\tau_1}W\sqrt{\tau_0}$. Its trace is zero since the two products of conditional eigenvalues are equal. The diagonal entries of the source are exactly $a\tau_0,b\tau_1$, and its upper-right block is $\varepsilon J_0$ specified below. For fixed $\rho$, all data are faithful for sufficiently small $\varepsilon$. For $B$ this follows also by congruence with $Q^{1/2}$ from the positivity of the normalized two-by-two block matrix, independently of $q$. The trace-zero condition for $K_0$ gives the exact retained reference $Q=\operatorname{diag}(1-q,q)$. The exact source off-diagonal marginal is $\varepsilon\operatorname{Tr}J_0$.
+
+Put $\ell=L(a,b)$ and
+$$
+m_+=\tfrac12 L(a(1+\rho),b(1-\rho)),\qquad
+m_-=\tfrac12 L(a(1-\rho),b(1+\rho)),\qquad
+d=m_++m_-.
+$$
+Strictness in the tangent bound for the logarithmic mean gives $d<\ell$ for $\rho>0$. In the two diagonal environment entries take the real vectors $\mathbf 1=(1,1)^\intercal$, $w=(1,-1)^\intercal$, and put $M=\operatorname{diag}(m_+,m_-)$. Define $J_0$ to have the two components of the vector $(M^{-1}-\mathbf 1\mathbf 1^*/\ell)^{-1}w$ on the two flags. The operator $(\operatorname{Tr}J_0)\sqrt{\tau_0}\sqrt{\tau_1}$ is orthogonal to $W$. The exact constrained dual calculation of Theorem 834.2 gives the source energy and its tested residual as the same positive scalar
+$$
+F_\rho=d+\frac{(m_+-m_-)^2}{\ell-d}.
+$$
+Furthermore $b\operatorname{Tr}K_0\tau_0^{-1}K_0^*=b$, and the coherent reference residual paired with $W$ is also $b$ with the chosen sign. Indeed $-b\tau_0^{-1/2}K_0^*\sqrt{\tau_1}=bW\tau_1$.
+
+Apply the block and entropy expansions from the proof of Theorem 835.1 with small parameter $\varepsilon$. Those expansions require only the explicitly verified conditions $K,J,E_j=O(\varepsilon)$ and the fixed floors, and hence yield, along any $q=q(\varepsilon)\to0$,
+$$
+\Delta=\varepsilon^2(F_\rho+b)+o(\varepsilon^2),\qquad
+e/2\ge \varepsilon(F_\rho+b)+o(\varepsilon).
+$$
+For the second bound use the Hermitian contraction with off-diagonal blocks $W$ and zero diagonal. It follows that the actual score has liminf at least $4(F_\rho+b)$. The norm angle from opposite alignment is $O(\varepsilon)=O(\sqrt\Delta)$ for every fixed $\rho$, by perturbing the two retained eigenprojections with the fixed gap $b-a>0$.
+
+To finish take $\rho\downarrow0$ across these families. With $u=\partial_x L(ax,b)|_{x=1}$ and $D=\log(b/a)$ as in Lemma 834.1, expansion in $r=(1+\rho)/(1-\rho)$ gives
+$$
+m_\pm=\ell/2\pm(2u-\ell)\rho/2+M''_1\rho^2+O(\rho^3),
+\qquad M''_1=(2u-\ell)/D.
+$$
+Thus $F_\rho\to\ell+D(\ell-2u)/2=1/2$. The conditional eigenvalues are always at least $1/4$. The sharpness follows by first taking $\varepsilon\to0$ at fixed $\rho$, and then taking the supremum over $\rho$. $\square$
+
