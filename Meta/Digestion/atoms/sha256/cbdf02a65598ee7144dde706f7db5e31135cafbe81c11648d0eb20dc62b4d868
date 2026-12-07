@@ -11,7 +11,14 @@ $$
 \int\operatorname{Tr} A_T W_\xi^*W_\xi\,d\xi
 \ge c_b t^2\|b_b\|_2^2-Ct^2(\mathcal H+\operatorname{Tr}M_X).
 $$
-The independent reverse payment again uses the separate reverse columns of the physical bridge. The other reference terms and their principal and opposite graph components are exactly those estimated in §881 in the separate tail bases. Its square completions, shallow and deep cutoff, and graph estimates therefore give the same energy $\mathscr E$. The source center bounds give $\operatorname{Tr}M_X=o(\mathscr E)$ and $\|X\|_1=o(\sqrt{\mathscr E})$. In detail, the centered terms cost at most $C\mathscr E/\ell_*$ in the unweighted squared norm, and the centers in the deep and reverse columns are negligible at their retained column energies. Thus all the Schur error terms are absorbed and
+The independent reverse payment again uses the separate reverse columns of the physical bridge. The other reference terms and their principal and opposite graph components are exactly those estimated in §881 in the separate tail bases. Its square completions, shallow and deep cutoff, and graph estimates therefore give the same energy $\mathscr E$. To state the uniform absorption explicitly, put $\ell_*=\min_j\ell_j\ge \log(1/r)-C_0$ and $\Lambda=\log(1/h^2)$. The centered terms cost at most $C\mathscr E/\ell_*$ in unweighted squared norm. For deep forward columns, the fitted center is $O(\|u_j\|)$ and its retained energy bounds $\|u_j\|^2$ times $\frac12\min\{\sqrt{\ell_*},\Lambda-C_0\}-C_2$, which grows uniformly. For reverse columns the fitted center is $O(th(1+\Lambda)\|(b_b)_j\|_2)$ against energy $c_bt^2\|(b_b)_j\|_2^2$. These are the separate bounds of §881. Summing them gives
+$$
+\operatorname{Tr}M_X=\sum_j\|z_j\|^2
+\le C\left(\ell_*^{-1}+
+\big[\tfrac12\min\{\sqrt{\ell_*},\Lambda-C_0\}-C_2\big]^{-1}
++h^2(1+\Lambda)^2\right)\mathscr E=o(\mathscr E)
+$$
+for sufficiently small parameters. The fixed main dimension and bounded main source norm give $\|X\|_1=o(\sqrt{\mathscr E})$. Thus all the Schur error terms are absorbed and
 $$
 \Delta\ge (1-Ct^2)\mathcal H+(1-o(1))\mathscr E .
 $$

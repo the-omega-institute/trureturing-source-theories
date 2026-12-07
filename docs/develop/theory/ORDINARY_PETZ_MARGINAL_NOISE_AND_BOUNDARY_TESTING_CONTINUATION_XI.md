@@ -3757,15 +3757,24 @@ $$
 \operatorname{Tr}A\log A-\operatorname{Tr}A_G\log A_G
 \ge \operatorname{Tr} C\log C+(1+\log m)\operatorname{Tr}M_X .
 $$
-Since $\operatorname{Tr}A_T\log P=r\operatorname{Tr}P\log P$, the sum of losses on the left of the first claim is the left side of this inequality minus $\operatorname{Tr}A_T\log Z$. Substitute $A_T=C+M_X$ and $\operatorname{Tr}C=r-\operatorname{Tr}M_X$ to obtain the result. For singular source blocks, positivity makes $A$ supported on the support of $A^d$, so the same trace identity holds. Golden–Thompson gives $z_0:=\operatorname{Tr}Z\le\operatorname{Tr}P R_T=r$, and nonnegativity of $D_{\rm u}$ gives $\mathcal H\ge0$.
+By the definition in §884,
+$$
+\Delta_T=\operatorname{Tr}A_T(\log A_T-\log R_T)-r\operatorname{Tr}P\log P.
+$$
+Since $\operatorname{Tr}A_T\log P=r\operatorname{Tr}P\log P$, adding $D(A\Vert A^d)$ cancels the term $\operatorname{Tr}A_T\log A_T$. The sum of losses is the left side of the preceding trace inequality minus $\operatorname{Tr}A_T\log Z$. Substitute $A_T=C+M_X$ and $\operatorname{Tr}C=r-\operatorname{Tr}M_X$ to obtain the result. For singular source blocks, positivity makes $A$ supported on the support of $A^d$, so the same trace identity holds. Golden–Thompson gives $z_0:=\operatorname{Tr}Z\le\operatorname{Tr}P R_T=r$, and nonnegativity of $D_{\rm u}$ gives $\mathcal H\ge0$.
 
 For the second claim, first $\|\sqrt{A_T}-\sqrt C\|_2^2\le\operatorname{Tr}M_X$ by the ordered root inequality in Corollary 881.2. Also $\|\sqrt C-\sqrt Z\|_2^2\le D_{\rm u}(C\Vert Z)$. To verify the latter, diagonalize $C,Z$ in separate bases. Their trace expressions are weighted by the squared basis overlaps, and the scalar inequality is $(\sqrt x-\sqrt y)^2\le x\log(x/y)-x+y$ for $x\ge0$, $y>0$.
 
 It remains to compare $\sqrt Z$ with the actual Petz factor. Let $P_Z$ be the retained marginal of $Z/z_0$ and use reference $R_T/(2r)$ with retained marginal $I/2$. The true normalized tail loss of $Z/z_0$ is
 $$
-\Delta_Z=\log(r/z_0)-D(P_Z\Vert P)\ge0,
+\begin{aligned}
+\Delta_Z&=D(Z/z_0\Vert R_T/(2r))-D(P_Z\Vert I/2)\\
+&=\bigl[\log(2r/z_0)+\operatorname{Tr}P_Z\log P\bigr]
+-\bigl[\log 2+\operatorname{Tr}P_Z\log P_Z\bigr]\\
+&=\log(r/z_0)-D(P_Z\Vert P)\ge0 .
+\end{aligned}
 $$
-by the exact identity for $\log Z$. The two-frequency logistic bound used in Theorem 884.1 applies to this pair, with its actual $P_Z$, to give
+The last inequality is data processing under the partial trace, whose two images are $P_Z$ and $I/2$. For this pair the logistic comparison energy of Continuation X, Theorem 807.1, is at most $\Delta_Z$. In each mixed joint eigenpair the discrepancy of the two recovery amplitudes is the sum of the two retained-frequency coefficients. Their logistic quadratic has Gram matrix with diagonal one and real off-diagonal $k\ge0$. The squared sum is at most $2/(1+k)$ times this quadratic, since the sum mode has eigenvalue $1+k$. At coincident frequencies the single grouped coefficient is controlled with constant one. Summing the entries bounds the squared difference of the normalized amplitudes by $2\Delta_Z$ with no joint eigenvalue or frequency separation constant. Scaling by $z_0$ gives
 $$
 \|\sqrt Z-\sqrt{z_0/r}\sqrt{P_Z}\sqrt{R_T}\|_2^2
 \le2z_0\Delta_Z\le2(r-z_0).
@@ -3790,7 +3799,14 @@ $$
 \int\operatorname{Tr} A_T W_\xi^*W_\xi\,d\xi
 \ge c_b t^2\|b_b\|_2^2-Ct^2(\mathcal H+\operatorname{Tr}M_X).
 $$
-The independent reverse payment again uses the separate reverse columns of the physical bridge. The other reference terms and their principal and opposite graph components are exactly those estimated in §881 in the separate tail bases. Its square completions, shallow and deep cutoff, and graph estimates therefore give the same energy $\mathscr E$. The source center bounds give $\operatorname{Tr}M_X=o(\mathscr E)$ and $\|X\|_1=o(\sqrt{\mathscr E})$. In detail, the centered terms cost at most $C\mathscr E/\ell_*$ in the unweighted squared norm, and the centers in the deep and reverse columns are negligible at their retained column energies. Thus all the Schur error terms are absorbed and
+The independent reverse payment again uses the separate reverse columns of the physical bridge. The other reference terms and their principal and opposite graph components are exactly those estimated in §881 in the separate tail bases. Its square completions, shallow and deep cutoff, and graph estimates therefore give the same energy $\mathscr E$. To state the uniform absorption explicitly, put $\ell_*=\min_j\ell_j\ge \log(1/r)-C_0$ and $\Lambda=\log(1/h^2)$. The centered terms cost at most $C\mathscr E/\ell_*$ in unweighted squared norm. For deep forward columns, the fitted center is $O(\|u_j\|)$ and its retained energy bounds $\|u_j\|^2$ times $\frac12\min\{\sqrt{\ell_*},\Lambda-C_0\}-C_2$, which grows uniformly. For reverse columns the fitted center is $O(th(1+\Lambda)\|(b_b)_j\|_2)$ against energy $c_bt^2\|(b_b)_j\|_2^2$. These are the separate bounds of §881. Summing them gives
+$$
+\operatorname{Tr}M_X=\sum_j\|z_j\|^2
+\le C\left(\ell_*^{-1}+
+\big[\tfrac12\min\{\sqrt{\ell_*},\Lambda-C_0\}-C_2\big]^{-1}
++h^2(1+\Lambda)^2\right)\mathscr E=o(\mathscr E)
+$$
+for sufficiently small parameters. The fixed main dimension and bounded main source norm give $\|X\|_1=o(\sqrt{\mathscr E})$. Thus all the Schur error terms are absorbed and
 $$
 \Delta\ge (1-Ct^2)\mathcal H+(1-o(1))\mathscr E .
 $$
