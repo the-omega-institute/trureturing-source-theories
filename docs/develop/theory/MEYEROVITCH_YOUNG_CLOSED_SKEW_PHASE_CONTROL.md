@@ -1017,3 +1017,119 @@ actual elapsed durations, including the physical padding.
 [Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
 
 ## 追加锚（本行以下为增补区）
+## 19. Finite factor tests strictly overestimate the intrinsic pressure
+
+In the game of §18 let $L_N$ be the supremal limiting offline
+rate of infinite physical paths from $P$ with no rank-one factor
+of physical length at most $N$. Thus the intrinsic condition
+of §18 imposes the tests for every $N$ simultaneously.
+
+**Theorem 19.1 (Physical periodic separation at every finite length).**
+For every $N\ge1$ and $R\ge1$, a periodic physical path from
+$P$ satisfies all factor tests through length $N$ and has rate
+strictly above $L$. In particular, with $h=R-b$ and $A_0=1/3-b$,
+
+$$
+L_N-L\ \ge\ \frac{h-2A_0}{192(N+2)^2}.
+$$
+
+There is also an upper bound $L_N\le L+O_R(N^{-1})$ as
+$N\to\infty$.
+
+**Proof.** Put $m=N+2$ and $\eta=1/(24m^2)$. For any rational
+$p/q\in[0,1]$ with $1\le q\le m$, the polynomial
+$f(z)=4z^2+4z-1$ is nonzero there with absolute value at
+least $q^{-2}$. Since $f(b)=0$ and $|f'|\le12$ on $[0,1]$,
+the distance from $b$ is at least $1/(12q^2)$. In particular
+there is no such rational in $[b-\eta,b]$. Choose a rational
+$s\in(b-\eta,b-\eta/2)$.
+
+Use the periodic rotation code at step $s$, initially at zero.
+Write $A$ when a step of that rotation crosses the seam and
+$B$ otherwise. These are legal physical macros, with the $B$
+padding retained. Every length-$m$ macro factor of this periodic
+word occurs in the strict two-branch rotation of §17 at step $b$.
+Indeed the rotation code lines for $m$ steps have boundaries
+$-js$ modulo one for $0\le j\le m$. Their circular order is
+constant as the step runs from $s$ to $b$, since a collision
+would give a rational step with denominator at most $m$.
+The word on each interval of phases is therefore constant,
+with boundary words equal to the word on one adjacent interval
+by the half-open convention. The strict $b$ orbit in §17
+visits every open interval, so it realizes every one of these
+words. A physical factor of length at most $N$ in the
+periodic path fits inside a window of at most $m$ macros.
+It occurs as a physical factor on the rank-one-avoiding
+path of §17, including when it begins or ends in padding.
+
+The physical score along the periodic path is exact.
+For an actual second coordinate $y$ the two updates are
+$\min(1,y+b)$ on $B$ and $\min(b,(y+b-1)_+)$ on $A$ by
+(18.1). Both maps increase weakly in $y$ and in the step
+parameter. At step $s$ the same updates give the actual
+rotation coordinate because the actions are chosen by its
+seam. Starting both coordinates at zero and using $b>s$,
+induction shows that the physical coordinate is at least
+the rotation coordinate. At each $A$ step the latter is
+at least $1-s>1-b$. The physical $A$ step therefore has no
+underflow loss in the state-zero fee. The $B$ step likewise
+earns its full state-zero fee, and state zero gives the
+free terminal minimum because both projective coordinates
+are nonnegative. Thus the actual rate is
+
+$$
+F(s)=\frac{(1-s)h+s A_0}{2-s}.
+$$
+
+For $s<b$, use $F(b)=L$ and
+$-F'(s)=(h-2A_0)/(2-s)^2\ge(h-2A_0)/4$. Since
+$b-s>\eta/2$, this proves the displayed lower bound.
+
+For the upper bound take $N\ge2$, and group completed
+macros into blocks of $\lfloor N/2\rfloor$ macros, with
+a final bounded remainder. The reset loop is forbidden
+even at $N=1$. Each full block has physical length at most
+$N$ and has nonconstant projective product. The proof of
+§18 bounds the centered zero-state Bob fee for each such
+block by a constant depending only on $R$, independent of
+the score row at its start. Summing those bounds and
+using the legal constant Bob walk gives the upper bound.
+$\square$
+
+**Corollary 19.2 (Nonregular language of intrinsic avoidance).**
+The language of finite completed macro words whose physical
+products avoid rank one is nonregular.
+
+**Proof.** Give each macro its actual zero-state diagonal fee
+and its physical duration. The supremal infinite rate of these
+fees on avoiding words equals $L$. This follows from the fee
+bound proved in §18 and the attaining path from §17. We show
+that no eventually periodic avoiding word can attain the
+same fee rate. If its periodic tail has no $BBB$, the counting
+bound of §18 is strict at positive frequency, since
+$w_e<-2bt$ for every non-$B$ macro. Otherwise there is a
+first $BBB$ at finite time. In the bounded potential proof
+of §18 every $C$ or $D$ step after it has a uniform positive
+surplus in the inequality for the potential. In fact
+$w_C/t\le w_D/t<-2b$ while every such potential change is
+at least $-2b$. A periodic tail with any $C$ or $D$ therefore
+has strictly smaller fee rate. For a periodic tail of $A,B$,
+the centered rate can vanish only if the frequency of $A$
+is exactly the irrational $b$, which is impossible.
+
+A regular prefix-closed language is recognized by a finite
+automaton with all surviving states accepting. Its maximal
+asymptotic edge fee divided by elapsed duration is attained
+by reaching and repeating a maximum-ratio cycle, since
+cycle erasure bounds the excess contributed by the remaining
+simple path. The maximum here would have to equal $L$ by
+the attained infinite rate and the uniform finite bound.
+The absence of an eventually periodic attaining word
+contradicts that conclusion. $\square$
+
+This obstruction uses the intrinsic rank-one condition on
+physical words. The full original game value remains the
+exact number of Theorem 17.1.
+[Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）
