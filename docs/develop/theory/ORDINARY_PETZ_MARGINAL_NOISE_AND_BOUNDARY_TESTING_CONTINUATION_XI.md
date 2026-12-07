@@ -1383,3 +1383,111 @@ The bound is independent of the number of windows or their total condition numbe
 For sharpness, choose a real symmetric orthogonal retained test taking $Pv/\|Pv\|$ to $u$, as in §839, and tensor it with the environment identity. Only equal eigenvalue pairs contribute to this preconstraint test. Its source and contrast cost is exactly $1/2$ and its coherent cost is exactly $\gamma$, since the normalized environment weights sum to one. The two equal-weight flag construction of Theorem 837.2 realizes both costs by physical perturbations with the exact retained trace constraints. The common factor of two in the environment spectrum changes no spectral ratio. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 845. Arithmetic comparison away from the resonant environment ratio
+
+Use the exact pair matrix $S$ of §838, with $a=p_0\in(0,1/2)$, $b=1-a$, $k=b-a$, $D=\log(b/a)$ and $\lambda=|\log(x/y)|$. Put $C=\operatorname{diag}((ax+by)/2,(bx+ay)/2)$.
+
+**Lemma 845.1 (Middle-ratio Schur estimate).** If $D-\lambda\ge8k$, then $S\le C$. At $x=y$ the same comparison holds for every $a\in(0,1/2)$.
+
+*Proof.* Normalize $xy=1$ and order $x=e^z,y=e^{-z}$ with $z=\lambda/2\ge0$. Write $c=\cosh z$, $l=\sinh(z)/z$, $u=\tanh(z/2)$ and $U=2c$. At $z=0$, the arithmetic diagonal is $I/2$ and the exact pair eigenvalues are $1/2,L(a,b)$ as in §840. For $z>0$, change to the orthonormal sum and difference basis. The two matrices take the form
+$$
+S'=\begin{pmatrix}l/2&-klu/2\\-klu/2&lk^2u^2/2+\xi\end{pmatrix},
+\qquad
+C'=\begin{pmatrix}c/2&-k\sinh z/2\\-k\sinh z/2&c/2\end{pmatrix},
+$$
+where
+$$
+\xi=\frac{l[m_1(1+ku)^2+m_2(1-ku)^2]-4m_1m_2}{2d}.
+$$
+For $D>\lambda$, inserting $m_1=(b e^{-z}-a e^z)/(D-\lambda)$ and $m_2=(b e^z-a e^{-z})/(D+\lambda)$ gives
+$$
+d=\frac{D(Dl-kU)}{D^2-\lambda^2},\qquad
+\xi=\frac{2k}{D(Dl-kU)}
+\left[\frac{Dl(2-abU(U-2))}{U+2}-k\right].
+$$
+These expressions follow by using $m_1+m_2=l-d$ and $u^2=(U-2)/(U+2)$ in the preceding fraction. All denominators in the displayed formulas for $d,\xi$ are positive by $d>0$ and $D>\lambda$.
+
+We show $\xi\le2k/((c+1)(D-\lambda))$. Clearing the positive denominators makes this equivalent to
+$$
+(U+2)[D(2u-ku^2)-k\lambda]+abDl(D-\lambda)U(U-2)\ge0.
+$$
+The second term is nonnegative. For the first, put $\psi(s)=s\coth(s/2)$. For $s\ge\lambda$ one has $\psi'(s)\ge\tanh(s/4)\ge u$. In fact, with $w=s/2$, subtracting $\tanh(w/2)$ from $\psi'(s)$ gives $(\sinh w-w)/\sinh^2 w$. Thus $2u\psi(s)-su^2$ is nondecreasing on this interval, and its value at $\lambda$ equals $\lambda$ by the double-angle identity. Since $k=\tanh(D/2)$, multiplying this comparison at $D$ by $k$ proves the first term nonnegative.
+
+The first diagonal entry of $C'-S'$ is $(c-l)/2>0$. Its Schur complement is at least $F(z)-\xi$, where
+$$
+F(z)=\frac{1-2u/z}{2(c-l)} .
+$$
+Indeed, before subtracting $\xi$ the Schur complement is $c/2-lk^2u^2/2-k^2(\sinh z-lu)^2/[2(c-l)]$. Replacing $k^2$ by one decreases it to $F(z)$, using $u\sinh z=c-1$. The inequality $F(z)\ge1/[4(c+1)]$ is equivalent to $z(\cosh z+2)\ge3\sinh z$. The power series of the difference has nonnegative coefficients, including zero coefficients at $z$ and $z^3$. Finally $D-\lambda\ge8k$ gives $\xi\le1/[4(c+1)]$. This proves the Schur complement nonnegative. $\square$
+
+**Proposition 845.2 (Extreme ratios and exact resonance).** If $\lambda\ge D+6$, then $S\le(269/300) C$. At the resonant ratio $x/y=b/a$, the inequality $S\le C$ fails for every $a\in(0,1/2)$.
+
+*Proof.* For the first assertion take $x=1,y=e^{-\lambda}$ and write $s_0=\lambda-D\ge6$, $g(s)=\int_0^1 e^{-s v}\,dv$, and $\theta=e^{-\lambda/2}/(1+e^{-\lambda/2})$. Then $m_1=ag(\lambda-D)$, $m_2=bg(\lambda+D)$ and $l=g(\lambda)$. The vector $v$ in the rank-one term is $w+lk\theta(-1,1)^\mathsf T$, where $w=(m_1-al,m_2-bl)^\mathsf T$. Integration over $[0,\infty)$ bounds the positive differences by
+$$
+0\le w_1\le\frac{aD}{\lambda(\lambda-D)},\qquad
+0\le-w_2\le\frac{bD}{\lambda(\lambda+D)} .
+$$
+Also
+$$
+d\ge\frac{D(k\lambda-D)}{\lambda(\lambda^2-D^2)} .
+$$
+To see this, extend the integral of $e^{-\lambda v}(1-ae^{Dv}-be^{-Dv})$ from $[0,1]$ to $[0,\infty)$. The additional integrand is negative, since $ae^{Dv}+be^{-Dv}$ equals one at $v=1$ and increases thereafter. The resulting integral is the displayed lower bound.
+
+Use the squared weighted norm $\|w\|_{p^{-1}}^2=|w_1|^2/a+|w_2|^2/b$. The elementary identities $D/k\le D+2$ and $D(1-k^2)/k\le2$ follow from $e^D-1\ge D$ and $\sinh D\ge D$. Consequently
+$$
+\frac{\|w\|_{p^{-1}}^2}{d}
+\le\frac{D[(k\lambda-D)^2+(1-k^2)\lambda^2]}
+{\lambda(\lambda^2-D^2)(k\lambda-D)}
+\le\frac1{2s_0}+\frac2{s_0(s_0-2)}
+\le\frac16 .
+$$
+Here the first term uses $k\lambda-D\le k\lambda$ and $\lambda+D\ge2D$. The second uses $k\lambda-D\ge k(s_0-2)$ and $\lambda/(\lambda+D)\le1$. Likewise $l\le1/\lambda$, $\theta^2\le e^{-\lambda}$, and $k/(b^2 D)=(1-e^{-2D})/D\le2$ give
+$$
+\frac{l^2k^2\theta^2}{ab\,d}
+\le4e^{-s_0}\frac{s_0}{s_0-2}\le6e^{-6}<\frac3{200}.
+$$
+The diagonal of means is at most $C/3$, since $m_1\le a/6$ and $m_2\le b/6$. Also $C\ge\operatorname{diag}(a,b)/2$. By the triangle inequality for the weighted vector norm,
+$$
+\|C^{-1/2}SC^{-1/2}\|_\infty
+\le\frac13+2\left(\sqrt{\tfrac16}+\sqrt{\tfrac3{200}}\right)^2
+=\frac{269}{300}.
+$$
+
+For resonance take $x=1,y=a/b$. Then $m_1=C_{11}=a$, $A_1=\sqrt{ab}$ and $l=L(a,b)/b$. Thus $v_1=\sqrt{a/b}(\sqrt{ab}-L(a,b))\ne0$ by strict logarithmic–geometric mean inequality for unequal positive inputs. Since $d>0$, the first diagonal of $S$ exceeds $C_{11}$. $\square$
+
+**Corollary 845.3 (Improved population threshold).** If $\operatorname{cond}(\tau)\le R$ and $D\ge\log R+8(1-2a)$, the sharp tangent coefficient in Theorem 840.2 remains $2+4\gamma$. The nonlinear bound in Theorem 842.2 holds under this population condition and its other hypotheses. In particular the explicit sufficient condition is $a\le(1+e^8R)^{-1}$. For the separated windows of Theorem 844.2 one may impose this population condition inside the windows and replace the cross-window spacing by $e^6 b/a$.
+
+*Proof.* Apply Lemma 845.1 on within-window ordered pairs, and Proposition 845.2 across windows in the tangent assertion. The summations and sharpness in §§840 and 844 then apply. The proof of §842.2 uses the population condition only for this arithmetic comparison on the compressed environment. Bounded conditioning is preserved by that compression, so the improved condition gives the nonlinear bound as well. $\square$
+
+## 追加锚（本行以下为增补区）
+
+## 846. A Ky Fan criterion for full nonlinear spectral-window recovery
+
+Use the notation of Theorem 843.1, including $Z=\sqrt\tau$, the spectral window $g$ of mass $1-\epsilon$, $t=\sqrt\Delta$, and the root defects
+$$
+E=\sqrt A-\sqrt P\otimes Z,\qquad U=(Q^{-1/2}\sqrt B)-I\otimes Z .
+$$
+For $j\ge0$, let $\vartheta_j$ denote the sum of the largest $\min(j,\operatorname{rank}g)$ eigenvalues of $g\tau g$ on the window. Set $\vartheta_0=0$.
+
+**Lemma 846.1 (Exact weighted cross-window norm).** If $D:(I-g)E_{\mathrm{env}}\to gE_{\mathrm{env}}$ has rank at most $j$, then
+$$
+\|\sqrt{g\tau g}\,D\|_1\le\sqrt{\vartheta_j}\,\|D\|_2 .
+$$
+For a domain of dimension at least $\min(j,\operatorname{rank}g)$ this is the optimal coefficient.
+
+*Proof.* Restrict the domain to the support of $|D|$, of dimension at most $j$. In trace duality a rectangular contraction $W$ with the same domain and codomain as $D$ has $\|\sqrt{g\tau g}\,W\|_2^2=\operatorname{Tr}(g\tau g\,WW^*)\le\vartheta_j$. The inequality follows by diagonalizing $g\tau g$, since $0\le WW^*\le I$ and $\operatorname{Tr}(WW^*)\le j$. For equality choose $W$ to be an isometry from a subspace of dimension $\min(j,\operatorname{rank}g)$ onto the top eigenspace and set $D=\sqrt{g\tau g}\,W$ divided by its Hilbert–Schmidt norm. Trace pairing against $W$ then equals $\sqrt{\vartheta_j}$. The zero coefficient case is immediate. $\square$
+
+**Theorem 846.2 (Full bound with negligible effective tail rank).** Keep the separated-angle and spectral-window assumptions of Theorem 843.1. Suppose each of the four retained blocks of each of $gE(I-g)$ and $gU(I-g)$ can be approximated in Hilbert–Schmidt norm by a rank at most $j$ matrix, with sum of the eight approximation errors $o(t)$. If $\vartheta_j\to0$, then the compression of Theorem 843.1 satisfies $e=e_c+o(t)$. In particular this applies if $\operatorname{rank}(I-g)/\operatorname{rank}g\to0$. Under the population hypothesis of Corollary 845.3 for $R$, these nonlinear sequences satisfy
+$$
+\frac{e^2}{\Delta}\le 2+4\gamma+o(1).
+$$
+
+*Proof.* In the expression $\mathcal R=X^2-V^*PV$, expand $X=\sqrt P\otimes Z+E$, $V=I\otimes Z+U$. The common product cancels. Terms quadratic in the defects have trace norm $O(t^2)$ by §843. In the good-row, bad-column block, the linear terms with a factor of $Z$ on the bad side have trace norm $O(t\sqrt\epsilon)$ by Hilbert–Schmidt Hölder and $\|(I-g)Z\|_2=\sqrt\epsilon$. The remaining linear terms have a factor of the window root on the left, and their retained blocks are finite linear combinations of the eight rectangular matrices in the hypothesis after this multiplication. For each, the trace error from replacing its defect by the approximation is at most the Hilbert–Schmidt approximation error, since $\|gZ\|_2\le1$. The low-rank contributions are bounded by $O(t\sqrt{\vartheta_j})$ by Lemma 846.1. Thus
+$$
+\|g\mathcal R(I-g)\|_1=O\big(t\sqrt\epsilon+t\sqrt{\vartheta_j}+t^2\big)+o(t)=o(t).
+$$
+The spectral-window criterion now gives $e_c=e+o(t)$. If the discarded environment has rank $j$, the eight rectangular blocks already have rank at most $j$. The window eigenvalues are at most $R/\operatorname{rank}g$, so the stated rank ratio implies $\vartheta_j\to0$. Finally, the compressed problem has condition number at most $R$ and unchanged retained data. Corollary 845.3 applies with $\Delta_c\le\Delta$ and gives the asserted limit, with exact recovery on zero-loss compressed data. $\square$
+
+For instance, a window of $n$ equal eigenvalues $(1-1/\log n)/n$ and one higher eigenvalue $1/\log n$ satisfies both the mass and rank conditions while its condition number tends to infinity. This application places no rate restriction on the growth of $n$ relative to the entropy loss.
+
+## 追加锚（本行以下为增补区）

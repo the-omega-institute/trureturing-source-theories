@@ -1,0 +1,4 @@
+**Corollary 845.3 (Improved population threshold).** If $\operatorname{cond}(\tau)\le R$ and $D\ge\log R+8(1-2a)$, the sharp tangent coefficient in Theorem 840.2 remains $2+4\gamma$. The nonlinear bound in Theorem 842.2 holds under this population condition and its other hypotheses. In particular the explicit sufficient condition is $a\le(1+e^8R)^{-1}$. For the separated windows of Theorem 844.2 one may impose this population condition inside the windows and replace the cross-window spacing by $e^6 b/a$.
+
+*Proof.* Apply Lemma 845.1 on within-window ordered pairs, and Proposition 845.2 across windows in the tangent assertion. The summations and sharpness in §§840 and 844 then apply. The proof of §842.2 uses the population condition only for this arithmetic comparison on the compressed environment. Bounded conditioning is preserved by that compression, so the improved condition gives the nonlinear bound as well. $\square$
+

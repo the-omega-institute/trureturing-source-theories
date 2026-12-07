@@ -1,0 +1,35 @@
+**Proposition 845.2 (Extreme ratios and exact resonance).** If $\lambda\ge D+6$, then $S\le(269/300) C$. At the resonant ratio $x/y=b/a$, the inequality $S\le C$ fails for every $a\in(0,1/2)$.
+
+*Proof.* For the first assertion take $x=1,y=e^{-\lambda}$ and write $s_0=\lambda-D\ge6$, $g(s)=\int_0^1 e^{-s v}\,dv$, and $\theta=e^{-\lambda/2}/(1+e^{-\lambda/2})$. Then $m_1=ag(\lambda-D)$, $m_2=bg(\lambda+D)$ and $l=g(\lambda)$. The vector $v$ in the rank-one term is $w+lk\theta(-1,1)^\mathsf T$, where $w=(m_1-al,m_2-bl)^\mathsf T$. Integration over $[0,\infty)$ bounds the positive differences by
+$$
+0\le w_1\le\frac{aD}{\lambda(\lambda-D)},\qquad
+0\le-w_2\le\frac{bD}{\lambda(\lambda+D)} .
+$$
+Also
+$$
+d\ge\frac{D(k\lambda-D)}{\lambda(\lambda^2-D^2)} .
+$$
+To see this, extend the integral of $e^{-\lambda v}(1-ae^{Dv}-be^{-Dv})$ from $[0,1]$ to $[0,\infty)$. The additional integrand is negative, since $ae^{Dv}+be^{-Dv}$ equals one at $v=1$ and increases thereafter. The resulting integral is the displayed lower bound.
+
+Use the squared weighted norm $\|w\|_{p^{-1}}^2=|w_1|^2/a+|w_2|^2/b$. The elementary identities $D/k\le D+2$ and $D(1-k^2)/k\le2$ follow from $e^D-1\ge D$ and $\sinh D\ge D$. Consequently
+$$
+\frac{\|w\|_{p^{-1}}^2}{d}
+\le\frac{D[(k\lambda-D)^2+(1-k^2)\lambda^2]}
+{\lambda(\lambda^2-D^2)(k\lambda-D)}
+\le\frac1{2s_0}+\frac2{s_0(s_0-2)}
+\le\frac16 .
+$$
+Here the first term uses $k\lambda-D\le k\lambda$ and $\lambda+D\ge2D$. The second uses $k\lambda-D\ge k(s_0-2)$ and $\lambda/(\lambda+D)\le1$. Likewise $l\le1/\lambda$, $\theta^2\le e^{-\lambda}$, and $k/(b^2 D)=(1-e^{-2D})/D\le2$ give
+$$
+\frac{l^2k^2\theta^2}{ab\,d}
+\le4e^{-s_0}\frac{s_0}{s_0-2}\le6e^{-6}<\frac3{200}.
+$$
+The diagonal of means is at most $C/3$, since $m_1\le a/6$ and $m_2\le b/6$. Also $C\ge\operatorname{diag}(a,b)/2$. By the triangle inequality for the weighted vector norm,
+$$
+\|C^{-1/2}SC^{-1/2}\|_\infty
+\le\frac13+2\left(\sqrt{\tfrac16}+\sqrt{\tfrac3{200}}\right)^2
+=\frac{269}{300}.
+$$
+
+For resonance take $x=1,y=a/b$. Then $m_1=C_{11}=a$, $A_1=\sqrt{ab}$ and $l=L(a,b)/b$. Thus $v_1=\sqrt{a/b}(\sqrt{ab}-L(a,b))\ne0$ by strict logarithmic–geometric mean inequality for unequal positive inputs. Since $d>0$, the first diagonal of $S$ exceeds $C_{11}$. $\square$
+

@@ -1,0 +1,32 @@
+**Lemma 845.1 (Middle-ratio Schur estimate).** If $D-\lambda\ge8k$, then $S\le C$. At $x=y$ the same comparison holds for every $a\in(0,1/2)$.
+
+*Proof.* Normalize $xy=1$ and order $x=e^z,y=e^{-z}$ with $z=\lambda/2\ge0$. Write $c=\cosh z$, $l=\sinh(z)/z$, $u=\tanh(z/2)$ and $U=2c$. At $z=0$, the arithmetic diagonal is $I/2$ and the exact pair eigenvalues are $1/2,L(a,b)$ as in §840. For $z>0$, change to the orthonormal sum and difference basis. The two matrices take the form
+$$
+S'=\begin{pmatrix}l/2&-klu/2\\-klu/2&lk^2u^2/2+\xi\end{pmatrix},
+\qquad
+C'=\begin{pmatrix}c/2&-k\sinh z/2\\-k\sinh z/2&c/2\end{pmatrix},
+$$
+where
+$$
+\xi=\frac{l[m_1(1+ku)^2+m_2(1-ku)^2]-4m_1m_2}{2d}.
+$$
+For $D>\lambda$, inserting $m_1=(b e^{-z}-a e^z)/(D-\lambda)$ and $m_2=(b e^z-a e^{-z})/(D+\lambda)$ gives
+$$
+d=\frac{D(Dl-kU)}{D^2-\lambda^2},\qquad
+\xi=\frac{2k}{D(Dl-kU)}
+\left[\frac{Dl(2-abU(U-2))}{U+2}-k\right].
+$$
+These expressions follow by using $m_1+m_2=l-d$ and $u^2=(U-2)/(U+2)$ in the preceding fraction. All denominators in the displayed formulas for $d,\xi$ are positive by $d>0$ and $D>\lambda$.
+
+We show $\xi\le2k/((c+1)(D-\lambda))$. Clearing the positive denominators makes this equivalent to
+$$
+(U+2)[D(2u-ku^2)-k\lambda]+abDl(D-\lambda)U(U-2)\ge0.
+$$
+The second term is nonnegative. For the first, put $\psi(s)=s\coth(s/2)$. For $s\ge\lambda$ one has $\psi'(s)\ge\tanh(s/4)\ge u$. In fact, with $w=s/2$, subtracting $\tanh(w/2)$ from $\psi'(s)$ gives $(\sinh w-w)/\sinh^2 w$. Thus $2u\psi(s)-su^2$ is nondecreasing on this interval, and its value at $\lambda$ equals $\lambda$ by the double-angle identity. Since $k=\tanh(D/2)$, multiplying this comparison at $D$ by $k$ proves the first term nonnegative.
+
+The first diagonal entry of $C'-S'$ is $(c-l)/2>0$. Its Schur complement is at least $F(z)-\xi$, where
+$$
+F(z)=\frac{1-2u/z}{2(c-l)} .
+$$
+Indeed, before subtracting $\xi$ the Schur complement is $c/2-lk^2u^2/2-k^2(\sinh z-lu)^2/[2(c-l)]$. Replacing $k^2$ by one decreases it to $F(z)$, using $u\sinh z=c-1$. The inequality $F(z)\ge1/[4(c+1)]$ is equivalent to $z(\cosh z+2)\ge3\sinh z$. The power series of the difference has nonnegative coefficients, including zero coefficients at $z$ and $z^3$. Finally $D-\lambda\ge8k$ gives $\xi\le1/[4(c+1)]$. This proves the Schur complement nonnegative. $\square$
+
