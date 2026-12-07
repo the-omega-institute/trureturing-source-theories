@@ -12,7 +12,16 @@ $$
 $$
 For $\delta=0$ the expression gives $\|D_C\|_2^2$.
 
-The group trace expansion of Theorem 813.1 holds with this bounded $\delta$. In its proof the array bounds just established replace the limit from Proposition 812.2, and the low-reference error uses $|e^{\delta/2}-1|\le e^{M/2}|\delta|/2$ in the discarded slope estimate. At $R=1$ the discarded group source and low reference amplitudes therefore have norm $o(\sqrt\Delta)$, and each high reference array has norm $O_M(\sqrt\Delta)$. For the central and lower groups, their high-reference masks on positive source rows satisfy $\beta_{ab}\le g_0-d/2$. Selection of the low group gives $\beta_{ab}\le g_0-a/2$. Thus Lemma 822.1 with $T=I$ makes all three terms negligible in trace norm. Set $G=D_{J,+}-H_+$ and $w=\|G\|_2$. Then
+For bounded $\delta$ the trace decomposition follows directly from the group masks. Write $D=X-S$, where $S=P^{1/2}Q^{-1/2}Y$. The three full group discrepancies sum to $D$, so $\|D\|_2=O_M(\sqrt\Delta)$. Let $D_J$ sum the selected discrepancies and let $H$ sum the amplified reference amplitudes $H_i$ over the three groups. Their Hilbert–Schmidt norms are $O_M(\sqrt\Delta)$. For $D_J$ this follows from the full group estimates. For each $H_i$, write the masked reference array as the masked source array minus the masked discrepancy array. The resulting bound uses Theorem 812.1 and the full group estimates.
+
+The difference $D-D_J+H$ consists of the discarded source arrays and the discarded reference arrays with $\mu_b e^{g_i}\le\lambda_a$. The latter are zero on zero joint eigenvalues. On other entries of those arrays, unselectedness gives $\beta_{ab}\ge g_i+d/2$. The reference amplitude is at most $e^{-d/4}$ times the source amplitude for a singleton. In the central group its absolute value is at most
+$$
+e^{-d/4}\bigl(|A_0+A_1|+\tfrac12 e^{M/2}|\delta A_1|\bigr),
+\qquad A_i=\sqrt{\lambda_a}z_i.
+$$
+Theorem 812.1 bounds the two terms on unselected central pairs in Hilbert–Schmidt norm by $O(\sqrt{\Delta/d})$ and $O(\sqrt{d\Delta})$, respectively. Thus $\|D-D_J+H\|_2=o(\sqrt\Delta)$, and $A-S^*S=XD+D^*X-D^*D$ gives the linear trace expansion with an $o(\sqrt\Delta)$ remainder.
+
+For the central and lower groups, their high-reference masks on positive source rows satisfy $\beta_{ab}\le g_0-d/2$. Selection of the low group gives $\beta_{ab}\le g_0-a/2$. Thus Lemma 822.1 with $T=I$ makes all three terms negligible in trace norm. Set $G=D_{J,+}-H_+$ and $w=\|G\|_2$. Then
 $$
 e/2\le w+\|XD_{J,C}\|_1+o(\sqrt\Delta),\qquad
 w^2+\|D_0+k(\delta)D_1\|_2^2\le\mathcal L+o(\Delta).
