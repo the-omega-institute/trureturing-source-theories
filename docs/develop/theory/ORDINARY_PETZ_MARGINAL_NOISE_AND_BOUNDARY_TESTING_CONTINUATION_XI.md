@@ -214,7 +214,7 @@ $$
 $$
 Uniform coercivity in these coordinates gives $\|D_j^C\|_2+\|aD_{1j}\|_2=O(\sqrt\Delta)$, including the zero slope when $a=0$.
 
-For the low group the discarded reference and trace estimates of Theorem 824.2 apply. In detail, the nonamplified discarded reference has Hilbert–Schmidt norm $o(\sqrt\Delta)$ because its entrywise multiplier on the source grouped amplitude and slope is bounded by $e^{-b/4}$ times a bounded factor. The amplified discarded low reference has norm $O(\sqrt\Delta)$ by the masked discrepancy and source bounds and lies on $\beta\le g_0-b/2$ on positive pairs. Lemma 822.1 makes its trace contribution $o(\sqrt\Delta)$. Keep the full high discrepancy $D_1^C$. The Gram difference identity for $A-S^*S$ gives
+For the low group the discarded reference and trace estimates of Theorem 824.2 apply. In detail, the nonamplified discarded reference has Hilbert–Schmidt norm $o(\sqrt\Delta)$ because its entrywise multiplier on the source grouped amplitude and slope is bounded by $e^{-b/4}$ times a bounded factor. On positive joint pairs, an unselected low group requires $\beta\ge g_0+b/2$ and its amplification would require $\beta<g_0$. Thus its amplified part contributes zero there. It also contributes zero after multiplication by $X$ on zero-source rows, and its reference amplitude vanishes on zero-reference columns. Keep the full high discrepancy $D_1^C$. The Gram difference identity for $A-S^*S$ gives
 $$
 e/2\le w+v+o(\sqrt\Delta),\qquad
 w=\|D_1^C\|_2,\quad v=\|XD_{J,0}\|_1 ,
