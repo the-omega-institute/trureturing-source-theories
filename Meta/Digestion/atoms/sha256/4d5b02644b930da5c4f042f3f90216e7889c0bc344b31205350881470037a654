@@ -1,0 +1,9 @@
+## 855. A strict gap at the critical tail scale
+
+Use the physical pair of Theorem 853.1 at fixed faithful retained state $P$ and fixed $u,v$. Write $\pi=\langle v,Pv\rangle$ and assume $r_s/(\pi s^2)\to\beta\in(0,\infty)$ and $N\Delta_s\to\lambda\in(0,\infty)$. For the estimates below set $A=P\otimes\tau_{r_s}$ and $B=U_s A U_s^*$. Their product experiment differs from the physical source and return by $o(1)$ in trace norm by Theorem 853.1. Write
+$$
+c_s=\operatorname{Tr}(A U_s)
+=1-\bigl(1-\sqrt{1-s^2}\bigr)\operatorname{Tr}(A\Pi),
+$$
+where $\Pi$ projects on the two-dimensional active subspace. Then $c_s^N\to e^{-\lambda/2}$.
+

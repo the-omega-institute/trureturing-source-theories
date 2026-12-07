@@ -1,0 +1,13 @@
+**Proposition 855.3 (Poisson experiments from displaced readout).** For fixed real $x$, measuring the projection onto
+$$
+-xs(v\otimes g)+\sqrt{1-x^2s^2}\,(u\otimes b_0)
+$$
+on every copy gives a count that converges in total variation to a Poisson law under each hypothesis. The respective means are
+$$
+\lambda\bigl((1-\pi)\beta+x^2\bigr),\qquad
+\lambda\bigl((1-\pi)\beta+(1-x)^2\bigr).
+$$
+A finite schedule of blocks can choose its displacement from a fixed finite set using earlier block counts, with the same limiting conditional Poisson laws multiplied by the corresponding block fractions.
+
+*Proof.* In the rotated model, the two active diagonal weights under the null are $\pi(1-r_s)$ and $(1-\pi)r_s$. The alternatives are these weights on the rotated vectors, since the source has zero off-diagonal entry between the two environment labels. The projection probabilities divided by $\pi s^2$ therefore tend to $(1-\pi)\beta+x^2$ and $(1-\pi)\beta+(1-x)^2$. The binomial-to-Poisson limit gives convergence in total variation. For finitely many displacement choices this convergence holds uniformly, so conditional replacement and induction on the blocks give the same statement for the whole count transcript. Contractivity transfers the count law to the original physical experiment. $\square$
+

@@ -1,0 +1,26 @@
+**Lemma 855.1 (Affinity cost of a likelihood jump).** For any single-copy POVM, let $L$ be the square root of its alternative-to-null likelihood ratio and let $f=\mathbb E_0 L$ be its affinity. There are constants, uniform in the POVM and all small $s$, such that $L$ is bounded above and below by positive constants and
+$$
+f\ge c_s,\qquad
+f-c_s\ge c\,\mathbb E_0 |L-1|^4-C s^4,\qquad
+\mathbb E_0|L-1|^2=O(s^2).
+$$
+
+*Proof.* For an effect $M$ use Hilbert–Schmidt vectors $X=M^{1/2}\sqrt A$ and $Y=M^{1/2}U_s\sqrt A$. Put $p=\|X\|_2^2$, $q=\|Y\|_2^2$ and $d=|\sqrt{q/p}-1|$ when $p>0$. The two matrices $A^{-1/2}U_s^{\pm1}A^{1/2}$ have bounded norms since their cross-environment entries are $O(s/\sqrt{r_s})$ and the remaining entries are bounded. Taking inverses gives two-sided bounds on $q/p$.
+
+Use subscripts $g,b$ to denote columns in the good and tail environment spaces. Write $G=\operatorname{Tr}(M(I\otimes|g\rangle\langle g|))$ and $H=\operatorname{Tr}(M(I\otimes|b_0\rangle\langle b_0|))$. Faithfulness gives $p$ comparable to $G+r_sH$ and $\|X_b\|_2^2$ comparable to $r_sH$. The rotation gives
+$$
+\|Y_g-X_g\|_2\le C(s\sqrt H+s^2\sqrt G),\qquad
+\|Y_b-X_b\|_2\le C\sqrt{r_s}(s\sqrt G+s^2\sqrt H)
+\le C s^2\sqrt p .
+$$
+Thus $\|Y-X\|_2\le C(\|X_b\|_2+s^2\sqrt p)$. It is at least $d\sqrt p$ by the reverse triangle inequality. Consequently
+$$
+\|Y_b-LX_b\|_2\ge d\|X_b\|_2-\|Y_b-X_b\|_2
+\ge (c d^2-C s^2)\sqrt p ,
+$$
+using boundedness of $d$. The identity
+$$
+\sqrt{pq}-\operatorname{Re}\operatorname{Tr}(X^*Y)=\frac{\|Y-LX\|_2^2}{2L}
+$$
+bounds this gap below by $cpd^4-Cs^4p$ upon squaring the positive part. Summing over the effects gives the second claim and the identity also gives the first. General POVMs follow by applying the same estimates to their positive matrix densities with respect to the trace measure. Finally $\mathbb E_0 d^2=2(1-f)\le2(1-c_s)=O(s^2)$. $\square$
+
