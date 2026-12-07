@@ -1,0 +1,4 @@
+## 841. A nonlinear Petz limit with growing environment dimension
+
+Use the partial-trace setup of §837 with reference marginal eigenvalues $(1-q,q)$ and physical blocks $B_{jk}$ in the retained reference basis. Let $d_E$ be the environment dimension. Put $t=\sqrt{\Delta}$ and $h=\sqrt{q/(1-q)}$.
+
