@@ -1,0 +1,4 @@
+## 873. Uniform comparison on a compact interval of cancellation labels
+
+In the forward-channel constructions of §§870 and 872, use a single purification $|\Psi_0\rangle$ of the common background $A_0$. For a rotation angle $\delta_i$ the purification is $(U_{\delta_i}\otimes I)|\Psi_0\rangle$. This specifies the common purifying coordinates and gives the overlaps $\operatorname{Tr}(A_0 U_{\delta_i}^*U_{\delta_j})$ used there.
+
