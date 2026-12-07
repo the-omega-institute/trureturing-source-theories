@@ -2548,3 +2548,188 @@ signed spectral table and a separate physical phase fixture.
 [Wu v1, Remark 3.15](https://arxiv.org/abs/2610.33686v1)
 
 ## 追加锚（本行以下为增补区）
+
+## 427. A bound from the two endpoint exponents
+
+Use the physical signed spin jumps, product Gibbs reference and
+normalization of §§411 and 424. Write $b_j$ for the logarithm of
+the Gibbs odds at mode $j$, $q_j=\operatorname{Tr}\rho J_jJ_j^*$,
+and $x_j=b_j+\log(q_j/(1-q_j))$. Let $\rho$ be faithful and
+suppose $x_j>0$ for every mode. Write $R$ for the actual Gibbs
+relative entropy and $\alpha_p$ for the coefficient in (3.54).
+
+**Theorem 427.1 (Exponent-uniform occupation bound).** Define
+
+$$
+D_j=
+\begin{cases}
+(q_j-1/(1+e^{b_j})) x_j,&x_j\le\beta,\\
+\displaystyle
+\frac{\beta(1-e^{-\beta})q_j}{1+e^{-b_j}}
+\left(\frac{1-e^{-x_j/2}}{1-e^{-\beta/2}}\right)^2,
+ & x_j\ge\beta .
+\end{cases}
+$$
+
+For every real $p>1$ the unhalved signed deficit obeys
+$\Delta_p/\alpha_p\ge \sum_j D_j-R$.
+
+**Proof.** Set $\vartheta=1/p$ and
+$h_\vartheta(x)=(1-e^{-\vartheta x})(1-e^{-(1-\vartheta)x})$.
+Apply weighted Hölder to the physical spectral table
+$|\langle u_i,J_j u_l\rangle|^2$ in §424. For its sums
+weighted by $\lambda_i$ and $\lambda_l$ the values are
+respectively $q_j$ and $1-q_j$. Thus the two negative
+mixed-power terms in the signed energy are bounded above
+by $q_j^{1-\vartheta}(1-q_j)^\vartheta$ and
+$q_j^\vartheta(1-q_j)^{1-\vartheta}$, before multiplication
+by their respective Gibbs factors. Factoring the
+resulting energy bound, then using
+$\alpha_p=(pp'/2)h_\vartheta(\beta)/[\beta(1-e^{-\beta})]$,
+gives the per-mode lower bound on energy divided by
+$\alpha_p$ of
+$\beta(1-e^{-\beta})q_j h_\vartheta(x_j)/
+[(1+e^{-b_j})h_\vartheta(\beta)]$.
+
+For $x>0$ and $t>0$ let
+$g(t)=\log(1-e^{-tx})-\log(1-e^{-t\beta})$.
+Its second derivative is
+
+$$
+g''(t)=
+\frac{\beta^2}{4\sinh^2(t\beta/2)}
+-\frac{x^2}{4\sinh^2(tx/2)}.
+$$
+
+The function $y/\sinh(ty/2)$ strictly decreases in $y>0$,
+since $z\cosh z-\sinh z$ is positive for $z>0$ by its
+derivative $z\sinh z$. Therefore $g(t)+g(1-t)$ is concave
+when $x\le\beta$ and convex when $x\ge\beta$. Its continuous
+extension to $[0,1]$ is symmetric. Its minimum is at the
+endpoints in the concave case and at $1/2$ in the convex
+case. Exponentiating gives the respective factors
+
+$$
+\frac{x(1-e^{-x})}{\beta(1-e^{-\beta})},
+qquad
+\left(\frac{1-e^{-x/2}}{1-e^{-\beta/2}}\right)^2.
+$$
+
+In the first case,
+$q_j(1-e^{-x_j})/(1+e^{-b_j})=q_j-1/(1+e^{b_j})$.
+Subtracting the actual relative entropy proves the bound.
+$\square$
+
+## 428. The full intermediate temperature range on the three-mode strip
+
+Use precisely the faithful family of §425 and its rescaled
+Gibbs odds $(8^m,8^m,4096^m)$ from §426.
+
+**Theorem 428.1 (Strict all-exponent positivity for every real scale at least one).**
+For every real $m\ge1$, every real $p>1$ and every state
+in the full physical strip, $\Delta_p>\alpha_p/50$.
+In particular the complex phase matrix satisfies
+$H_p\succ(\alpha_p/50) I$ over all these scales.
+
+**Proof.** Let $B_0=3\log 2$, $b=mB_0$, and $\beta=4b$,
+so $b_1=b_2=b$ and $b_3=\beta$.
+Use the occupation counts of §§425–426. The diagonal
+mass $48\rho_{00}$ is greater than $13$ and at most $24$.
+This follows from the top eigenvector overlap of at least
+$1/2$ and from the sum of the first two rotated diagonal
+entries in that block being $24$. The mass $48\rho_{22}$
+lies in $[1,8]$. Hence $1/3<q_3<1$, $1/2<q_1\le15/16$
+and $q_2=13/24$. In particular $0<x_1,x_2<\beta$
+because $\log 15<3B_0$.
+
+Put $\pi=1/(1+e^b)$ and $v=e^{-\beta}$. For the first two
+modes, Theorem 427.1 yields $D_j\ge bq_j-b\pi$, because
+$q_j>\pi$ and their log-odds shifts are positive.
+The function $b/(1+e^b)$ decreases for $b\ge B_0$
+as $b>1+e^{-b}$ there. The warm-mode loss is
+accordingly at most $2 B_0/9$.
+
+If $q_3\le1/2$, put $L=\log((1-q_3)/q_3)$.
+Here $0<x_3=\beta-L\le\beta$ and Theorem 427.1 gives
+$D_3\ge\beta q_3-\beta v-q_3L$.
+The function $q\log((1-q)/q)$ decreases on $[1/3,1/2]$,
+as its derivative is $\log((1-q)/q)-1/(1-q)<0$.
+Thus $q_3L\le(\log 2)/3$. If $q_3\ge1/2$, then
+$h_\vartheta(x_3)\ge h_\vartheta(\beta)$ directly, so
+$D_3\ge\beta q_3(1-v)/(1+v)\ge\beta q_3-2\beta v$.
+Both cases allow a loss of $(\log 2)/3+2\beta v$.
+
+Write $S=-\operatorname{Tr}\rho\log\rho$. The exact
+entropy is $R=b(q_1+q_2)+\beta q_3-S+\zeta$, where
+$\zeta=2\log(1+e^{-b})+\log(1+v)$.
+The spectrum of the strip gives
+$\operatorname{Tr}\rho^2<3/8$ and Jensen yields
+$S>\log(8/3)$. Since $\beta e^{-\beta}$ decreases
+for $\beta\ge4 B_0$, the total loss satisfies
+
+$$
+\begin{aligned}
+\zeta+2 B_0/9+(\log 2)/3+2\beta v
+&\le \tfrac14+\tfrac1{4096}+\tfrac7{15}
+       +\tfrac7{30}+\tfrac{84}{5\cdot4096}\\
+&=\tfrac{3909}{4096}.
+\end{aligned}
+$$
+
+Here $\log 2<7/10$. The first three terms of the
+positive atanh series for $\log(8/3)$ give the
+lower bound $473230/483153$. The difference exceeds
+$1/50$. Theorem 427.1 proves the claim for each
+physical state. The stated matrix bound follows because
+the $B$ eigenvector and its phase exhaust the unit vectors
+of the phase Rayleigh quotient. $\square$
+
+**Theorem 428.2 (A negative moment already at scale four).**
+On the same entire strip at every real $m\ge4$, the actual
+moment at $n=\lfloor2m\rfloor$ satisfies
+$M_n\prec -(1/200)e^{-\beta/2}I$.
+
+**Proof.** Rescale the moments by $e^{\beta/2}$ as in
+§426. For all spectral pairs,
+$|\log(\lambda_i/\lambda_l)|<(24/5)\log 2$.
+This follows from $(2701/99)^5<2^{24}$.
+The first two modes together contribute at most
+
+$$
+2^{9m/2}\left(\tfrac14+\tfrac2{5m}\right)^{2n}.
+$$
+
+Indeed the warm Gibbs prefactor is at most $2^{9m/2}$
+and each mode's sum of the square-root weights is at most
+$1/2$ by Cauchy–Schwarz and its two occupation marginals.
+On each interval $n/2\le m<(n+1)/2$, with $n\ge8$, the
+displayed bound increases with $m$. Its logarithmic
+derivative is at least
+$(9/2)\log 2-(8/5)/(m/4+2/5)>0$, since $n\le2m$.
+At the right endpoint the ratio in parentheses is
+at most $61/180$. The resulting upper bound
+$2^{9(n+1)/4}(61/180)^{2n}$ decreases for $n\ge8$
+because $2^{9/4}(61/180)^2<1$. At $n=8$, using
+$2^{1/4}<6/5$, it is less than $1/25$.
+
+For the third mode retain the argument of §426 unchanged.
+The normalized gap is positive and
+$1/2+2n/\beta<1$, since $\log 2>2/3$. The rescaled
+third moment is at most $max(q_3,1/2)$.
+The rescaled entropy term is at least
+$Q-1/(4m)$, where $Q=(q_1+q_2)/4+q_3$,
+by the upper entropy bound $S\le3\log 2$.
+Using $Q-max(q_3,1/2)\ge7/64$, the rescaled coefficient
+is strictly below $1/25+1/16-7/64=-11/1600<-1/200$.
+The phase Rayleigh representation gives the matrix
+claim. Thus the actual all-exponent positivity of
+Theorem 428.1 coexists on this range with failure of
+the coefficientwise positivity criterion. $\square$
+
+The original signed-spin statement is Wu v1, Remark 3.15.
+The strip and normalization are those of §§424–426.
+The original arbitrary signed physical inequality and the
+sharp sign transition of the moments on this strip remain open.
+[Wu v1](https://arxiv.org/abs/2610.33686v1)
+
+## 追加锚（本行以下为增补区）

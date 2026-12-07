@@ -1,0 +1,62 @@
+**Theorem 427.1 (Exponent-uniform occupation bound).** Define
+
+$$
+D_j=
+\begin{cases}
+(q_j-1/(1+e^{b_j})) x_j,&x_j\le\beta,\\
+\displaystyle
+\frac{\beta(1-e^{-\beta})q_j}{1+e^{-b_j}}
+\left(\frac{1-e^{-x_j/2}}{1-e^{-\beta/2}}\right)^2,
+ & x_j\ge\beta .
+\end{cases}
+$$
+
+For every real $p>1$ the unhalved signed deficit obeys
+$\Delta_p/\alpha_p\ge \sum_j D_j-R$.
+
+**Proof.** Set $\vartheta=1/p$ and
+$h_\vartheta(x)=(1-e^{-\vartheta x})(1-e^{-(1-\vartheta)x})$.
+Apply weighted Hölder to the physical spectral table
+$|\langle u_i,J_j u_l\rangle|^2$ in §424. For its sums
+weighted by $\lambda_i$ and $\lambda_l$ the values are
+respectively $q_j$ and $1-q_j$. Thus the two negative
+mixed-power terms in the signed energy are bounded above
+by $q_j^{1-\vartheta}(1-q_j)^\vartheta$ and
+$q_j^\vartheta(1-q_j)^{1-\vartheta}$, before multiplication
+by their respective Gibbs factors. Factoring the
+resulting energy bound, then using
+$\alpha_p=(pp'/2)h_\vartheta(\beta)/[\beta(1-e^{-\beta})]$,
+gives the per-mode lower bound on energy divided by
+$\alpha_p$ of
+$\beta(1-e^{-\beta})q_j h_\vartheta(x_j)/
+[(1+e^{-b_j})h_\vartheta(\beta)]$.
+
+For $x>0$ and $t>0$ let
+$g(t)=\log(1-e^{-tx})-\log(1-e^{-t\beta})$.
+Its second derivative is
+
+$$
+g''(t)=
+\frac{\beta^2}{4\sinh^2(t\beta/2)}
+-\frac{x^2}{4\sinh^2(tx/2)}.
+$$
+
+The function $y/\sinh(ty/2)$ strictly decreases in $y>0$,
+since $z\cosh z-\sinh z$ is positive for $z>0$ by its
+derivative $z\sinh z$. Therefore $g(t)+g(1-t)$ is concave
+when $x\le\beta$ and convex when $x\ge\beta$. Its continuous
+extension to $[0,1]$ is symmetric. Its minimum is at the
+endpoints in the concave case and at $1/2$ in the convex
+case. Exponentiating gives the respective factors
+
+$$
+\frac{x(1-e^{-x})}{\beta(1-e^{-\beta})},
+qquad
+\left(\frac{1-e^{-x/2}}{1-e^{-\beta/2}}\right)^2.
+$$
+
+In the first case,
+$q_j(1-e^{-x_j})/(1+e^{-b_j})=q_j-1/(1+e^{b_j})$.
+Subtracting the actual relative entropy proves the bound.
+$\square$
+

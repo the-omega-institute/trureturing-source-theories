@@ -1,0 +1,59 @@
+**Theorem 428.1 (Strict all-exponent positivity for every real scale at least one).**
+For every real $m\ge1$, every real $p>1$ and every state
+in the full physical strip, $\Delta_p>\alpha_p/50$.
+In particular the complex phase matrix satisfies
+$H_p\succ(\alpha_p/50) I$ over all these scales.
+
+**Proof.** Let $B_0=3\log 2$, $b=mB_0$, and $\beta=4b$,
+so $b_1=b_2=b$ and $b_3=\beta$.
+Use the occupation counts of §§425–426. The diagonal
+mass $48\rho_{00}$ is greater than $13$ and at most $24$.
+This follows from the top eigenvector overlap of at least
+$1/2$ and from the sum of the first two rotated diagonal
+entries in that block being $24$. The mass $48\rho_{22}$
+lies in $[1,8]$. Hence $1/3<q_3<1$, $1/2<q_1\le15/16$
+and $q_2=13/24$. In particular $0<x_1,x_2<\beta$
+because $\log 15<3B_0$.
+
+Put $\pi=1/(1+e^b)$ and $v=e^{-\beta}$. For the first two
+modes, Theorem 427.1 yields $D_j\ge bq_j-b\pi$, because
+$q_j>\pi$ and their log-odds shifts are positive.
+The function $b/(1+e^b)$ decreases for $b\ge B_0$
+as $b>1+e^{-b}$ there. The warm-mode loss is
+accordingly at most $2 B_0/9$.
+
+If $q_3\le1/2$, put $L=\log((1-q_3)/q_3)$.
+Here $0<x_3=\beta-L\le\beta$ and Theorem 427.1 gives
+$D_3\ge\beta q_3-\beta v-q_3L$.
+The function $q\log((1-q)/q)$ decreases on $[1/3,1/2]$,
+as its derivative is $\log((1-q)/q)-1/(1-q)<0$.
+Thus $q_3L\le(\log 2)/3$. If $q_3\ge1/2$, then
+$h_\vartheta(x_3)\ge h_\vartheta(\beta)$ directly, so
+$D_3\ge\beta q_3(1-v)/(1+v)\ge\beta q_3-2\beta v$.
+Both cases allow a loss of $(\log 2)/3+2\beta v$.
+
+Write $S=-\operatorname{Tr}\rho\log\rho$. The exact
+entropy is $R=b(q_1+q_2)+\beta q_3-S+\zeta$, where
+$\zeta=2\log(1+e^{-b})+\log(1+v)$.
+The spectrum of the strip gives
+$\operatorname{Tr}\rho^2<3/8$ and Jensen yields
+$S>\log(8/3)$. Since $\beta e^{-\beta}$ decreases
+for $\beta\ge4 B_0$, the total loss satisfies
+
+$$
+\begin{aligned}
+\zeta+2 B_0/9+(\log 2)/3+2\beta v
+&\le \tfrac14+\tfrac1{4096}+\tfrac7{15}
+       +\tfrac7{30}+\tfrac{84}{5\cdot4096}\\
+&=\tfrac{3909}{4096}.
+\end{aligned}
+$$
+
+Here $\log 2<7/10$. The first three terms of the
+positive atanh series for $\log(8/3)$ give the
+lower bound $473230/483153$. The difference exceeds
+$1/50$. Theorem 427.1 proves the claim for each
+physical state. The stated matrix bound follows because
+the $B$ eigenvector and its phase exhaust the unit vectors
+of the phase Rayleigh quotient. $\square$
+
