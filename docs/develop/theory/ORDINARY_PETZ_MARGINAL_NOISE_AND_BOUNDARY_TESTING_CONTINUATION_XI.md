@@ -2573,3 +2573,69 @@ $$
 Since the pinched return is exactly $A$, the root-product expansion gives $e=O(t/\sqrt\kappa)$. Consequently $e^2/\Delta\to0$ in this degenerating case. This covers all positive-loss subsequences. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 865. Coherent recovery with a growing tail and a conditioning test
+
+Keep the fixed faithful retained qubit and the fixed separated angle of §864. Write $c=1-r$ and let $D$ be any finite tail space with faithful positive operator $H_D$ of trace $r$. In the states of §864 replace $r\sigma$ by $H_D$ and the upper-right environment block $\sqrt{cr}J$ of $C$ by $J_r\sqrt{H_D}$. The operator $J_r:D\to G$ may vary with all parameters and has uniformly bounded Hilbert–Schmidt norm. The main-window data are fixed. The source and reference have the same retained marginals as before. The Schur estimate follows from the identity $J_r\sqrt{H_D}\,H_D^{-1}\sqrt{H_D}J_r^*=J_rJ_r^*$.
+
+**Theorem 865.1 (Coefficient six uniformly in tail dimension and conditioning).** For the above families, let $t,r,q\downarrow0$ at arbitrary relative rates. Along positive-loss sequences the score satisfies $\limsup e^2/\Delta\le6$. If the main-window energy vanishes, the stronger bound is $4\gamma$ for $\gamma=\|Pv\|^2/\langle v,Pv\rangle$. The stronger bound is sharp at the fixed retained data.
+
+*Proof.* Set $\pi=\langle v,Pv\rangle$ and $h=\sqrt{q/(1-q)}$. In eigenbases of $\tau,H_D$ write $x_i,d_j$ for their eigenvalues and $b_{ij}$ for the entries of $J_r\sqrt{H_D}$. Define the kernel $I$ as in §864, and put
+$$
+M_{ij}=\frac{b_{ij}}{\sqrt{d_j}+h\sqrt{c x_i}},
+\qquad
+E_D=\pi\sum_{i,j}|b_{ij}|^2 I(d_j,h^2 c x_i).
+$$
+By Lemma 864.2 and $I(d,z)\le1/d$, we have $\pi\|M\|_2^2\le E_D\le\pi\|J_r\|_2^2$.
+
+The logarithmic proof of Theorem 864.1 carries over on the fixed low main space. In the high diagonal trace use $A_{\rm high}\le C_1 H$ and $D_\xi^{-1}\le C_2(h^2+\xi)^{-1}I$. The tail contribution before integration is bounded by a constant times
+$$
+\frac{t^2h^2}{h^2+\xi}
+ \sum_j\frac{\|b_{\cdot j}\|^2d_j}{(d_j+\xi)^2}.
+$$
+The sum is bounded by $\|J_r\|_2^2$ on $0\le\xi\le1$ and by $\|J_r\|_2^2/\xi^2$ on $\xi\ge1$. The latter uses $d_j\le r\le1$. The resulting trace is $O(t^2h^2(1+|\log h|))$. For the low trace use $\xi=h^2z$ and $C_GH_\xi^{-1}C_G^*\le C_3 I$. Both outer resolvents act on the fixed space $G$, so the replacements of the main source and reference data by their values at $t=0$ give $O(t)$ integrated error after dividing by $t^2$. The resulting tail integral is precisely $E_D$. The mixed logarithm pairs only on $G$ and has the same cancellation as in Theorem 864.1. The pinched loss is $c$ times the main pinched loss. Thus $\Delta=t^2(c\mathcal E_G+E_D)+o(t^2)$, with the error uniform in the tail.
+
+For the normalized lower-left square-root block integrate each tail column separately. The change of the low factor after replacing $D_\xi^{-1}$ by $(h^2 c\tau+\xi I)^{-1}$ is bounded by $C_4 t/(h^2+\xi)$. The scalar identity
+$$
+\frac1{\pi_{\rm circ}}\int_0^\infty
+  \frac{\sqrt{\xi}\,d\xi}{(h^2+\xi)(d+\xi)}
+  =\frac1{h+\sqrt d}
+$$
+gives a column error bounded by $C_5t^2\|b_{\cdot j}\|/(h+\sqrt{d_j})$ from replacing the actual column by $tM_{\cdot j}$. Squaring and summing gives Hilbert–Schmidt error $O(t^2\sqrt{E_D})$ because the $x_i$ remain in a fixed positive interval. The adjoint retained row has the extra factor $h$. For the high diagonal correction the square-root resolvent expression is negative semidefinite, and its trace norm is bounded by the sum of a fixed main contribution $O(t^2)$ and a tail contribution bounded by
+$$
+C_6t^2\sum_j\|b_{\cdot j}\|^2
+ \int_0^\infty\frac{h^2}{h^2+\xi}\frac{\sqrt{\xi}}{(d_j+\xi)^2}\,d\xi
+ \le C_7 t^2\sqrt r\,\|J_r\|_2^2 .
+$$
+This controls the entire high diagonal correction, including its environment cross block. The normalized low diagonal correction is supported on $G$ and has Hilbert–Schmidt norm $O(t^2)$. The main square-root coefficients are as in Theorem 837.1 with factor $\sqrt c$.
+
+With $V_0=I\otimes\sqrt{c\tau\oplus H_D}$ we have $\|V_0\|_2=\sqrt2$ and $\|V-V_0\|_2=O(t)$. Expanding the return with the Schatten product inequality therefore yields an $o_1(t)$ error uniformly in the tail. Its source-minus-return coefficients divided by $t$ are $c\mathcal T_G$ on $GG$, $-\sqrt c\,P|v\rangle\langle u|\otimes\sqrt{\tau}M$ on $GD$, the adjoint on $DG$, and zero on $DD$. For leading energies bounded below, use the proof of Corollary 864.3 with energy components $c\mathcal E_G,E_D$. Their dual budgets are bounded by $c$ times the corresponding main and cross budgets there. As before, Theorem 829.1 covers $D_P<7$.
+
+If $\mathcal E_G=0$, the completed squares of §837 give $K=0$, $H_0=H_1=:H_*$ and $F=P\otimes H_*$. Use the exact pinched product environment $c\tau_t\oplus H_D$, where $\tau_t=\tau+tH_*$. Redefine $M,E_D$ with the eigenvalues and basis of $\tau_t$. The mixed logarithm has zero trace pairing with the product source. The diagonal corrections are positive, and the quadratic low term gives the exact lower bound $\Delta\ge t^2 E_D$.
+
+For the square root the mixed-row error improves to $O(t^3\sqrt{E_D})$ since only the Schur inverse has to be replaced. There is now no high diagonal contribution from $G$ as a column space. Its tail contribution is $O(t^2(h+\sqrt r)\sqrt{E_D})$ by Cauchy–Schwarz in
+$$
+\sum_j\frac{\|b_{\cdot j}\|^2}{\sqrt{d_j}}
+ \le
+ \left(\sum_j\frac{\|b_{\cdot j}\|^2}{(h+\sqrt{d_j})^2}\right)^{1/2}
+ \left(\sum_j\frac{\|b_{\cdot j}\|^2(h+\sqrt{d_j})^2}{d_j}\right)^{1/2}.
+$$
+For the normalized low diagonal use
+$$
+h\int_0^\infty\frac{\sqrt{\xi}}{(h^2+\xi)^2(d+\xi)}\,d\xi
+ \le C_8\min(d^{-1},h^{-2})
+ \le \frac{4C_8}{(h+\sqrt d)^2}.
+$$
+The first bound follows by replacing $1/(d+\xi)$ by $1/d$ and by $1/\xi$ in turn. It gives trace norm $O(t^2E_D)$ for this semidefinite correction. The root differs from the pinched root by its leading mixed row plus $o_2(t\sqrt{E_D})$. The product inequality then gives a trace-norm remainder $o_1(t\sqrt{E_D})$. For every Hermitian contraction the half-trace pairing of the main cross term is at most $t\sqrt{c\gamma E_D}$ by the cross estimate of Corollary 864.3. This yields the asserted upper bound even when $E_D$ vanishes. If $E_D=0$ exactly the coupling is zero and the sequence has zero loss at that parameter. Sharpness follows from the single scalar bridge of §864 with $q/r\to0$, whose residual has norm asymptotic to $2t\|Pv\|$ and loss asymptotic to $\pi t^2$. $\square$
+
+**Proposition 865.2 (Uniform conditioning can preserve the score while suppressing both defects).** In the scalar bridge used for sharpness above, write $\Phi$ for any environment CPTP map, allowed to vary with $t,r,q$. If $\operatorname{cond}(\Phi(\operatorname{diag}(1-r,r)))\le R$ on its support for fixed $R$, the trace error recomputed from the output pair satisfies $e_\Phi=O_R(t\sqrt r)$. There exists a fixed such channel with $e_\Phi/e\to0$, $\Delta_\Phi/\Delta\to0$, and $e_\Phi^2/\Delta_\Phi\to4\gamma$.
+
+*Proof.* Set $S_0=\operatorname{diag}(1-r,r)$ and $G_B=Q^{-1/2}BQ^{-1/2}$. The normalized reference has $(1-t)I\otimes S_0\le G_B\le(1+t)I\otimes S_0$ and $\|G_B-I\otimes S_0\|_1=2t\sqrt{r(1-r)}$. After the channel the order bounds and trace-norm bound persist. Put $S=\Phi(S_0)$ and rescale the output normalized reference by the rank of $S$. Its spectrum and that of the rescaled $I\otimes S$ lie between fixed positive bounds determined by $R$. Lemma 842.1 gives the trace-norm continuity of the normalized roots on this interval uniformly in $q$ and dimension. Their operator norms are bounded by the square roots of the normalized reference norms, so their recovery products have the same trace-norm Lipschitz bound up to a fixed factor. Undo the scaling in the trace norm. The source after the channel is $P\otimes S$, giving the stated error estimate.
+
+For the specific channel use dephasing in the two eigenspaces of $X_\theta=e^{i\theta}|g\rangle\langle d|+e^{-i\theta}|d\rangle\langle g|$. It sends $S_0$ to $I/2$ and $|g\rangle\langle d|$ to $e^{-i\theta}X_\theta/2$. The output pair is exactly the physical model of §837 with amplitude $s=t\sqrt{r(1-r)}$, environment density $I/2$, and sole perturbation $K=e^{-i\theta}X_\theta/2$. Hence $\Delta_\Phi\sim\pi s^2$ and $e_\Phi/s$ tends to the trace norm of
+$$
+e^{-i\theta}P|v\rangle\langle u|+e^{i\theta}|u\rangle\langle v|P.
+$$
+Here $X_\theta/2$ has trace norm one. Choose $\theta$ with $e^{-i\theta}\langle u,Pv\rangle$ real. In basis $(u,v)$ the displayed retained matrix has trace $2e^{-i\theta}\langle u,Pv\rangle$ and determinant $-\pi^2$. Its trace norm is $2\sqrt{|\langle u,Pv\rangle|^2+\pi^2}=2\|Pv\|$. The two defect ratios and the score limit now follow from the scalar input asymptotics. $\square$
+
+## 追加锚（本行以下为增补区）
