@@ -1,0 +1,13 @@
+## 771. Source and scope of the tail estimate
+
+The actual decoder, root projection, and affinity inequalities are
+from IX §§744, 750, 754. Section 764 proved the coefficient $\sqrt2$
+bound in this scope and gave the attaining family for the coefficient
+one in its faithful two-qubit subclass. The likelihood-tail calculation
+in §769 is the additional operator estimate. Its use of the overlap
+law is pairwise and spectral. The sharp coefficient concerns entropy
+loss and its variance for the actual decoded state. The results here
+are ordinary mathematical proofs. Lean formalization of the positive
+tail and its entropy consequence remains outstanding.
+[Preceding Theory delivery](https://github.com/the-omega-institute/trureturing-source-theories/pull/645)
+

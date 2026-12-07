@@ -850,3 +850,128 @@ of the complete surface or composite testing laws, finer moving-budget
 transition scales and finite-$N$ prefactors for M2 remain unproved here.
 
 ## 追加锚（本行以下为增补区）
+
+## 769. A uniform positive likelihood tail for actual cell recovery
+
+Use the actual reference, environmental encoder $C$, and decoder $D$ of
+IX §§744–745 and the root projection $\mathsf P$ of IX §750. The source
+$\rho$ is any state supported on that reference. Write
+$\bar\rho=DC\rho$, $X=\sqrt\rho$, $Y=\sqrt{\bar\rho}$,
+$V=\|X-\mathsf PX\|_2^2$, and $A=\operatorname{Tr}XY$.
+For the source spectral overlap law in (754.3), let
+$L=\log(a/b)$ on the source support. The dimensions, the conditional cell
+weights, and the spectra may vary.
+
+**Theorem 769.1 (Positive likelihood tail).** For every $M>0$,
+$$
+\mathbb P_a\{L>M\}\le \frac{V}{(1-e^{-M/4})^2}.
+\tag{769.1}
+$$
+
+**Proof.** In each cell $g$, write $a_j$ for its conditional label
+weights and $R_g=\sum_{j\in g}\rho_{jj}$. Define
+$T_g=\sum_{j\in g}\sqrt{a_j}X_{jj}$ and $E_g=\sqrt{R_g}-T_g$.
+The conditional square inequality $T_g^2\le R_g$ gives
+$0\le E_g\le\sqrt{R_g}$. The $j$-block of $B=Y-\mathsf PX$ is
+$\sqrt{a_j}E_g$. From IX §754,
+$$
+\sum_g\operatorname{Tr}\sqrt{R_g}E_g=1-A\le V .
+\tag{769.2}
+$$
+
+Choose source eigenvectors $u_i$ with eigenvalues $p_i$ and an internal
+eigenbasis $e_k$ of each $R_g$, with eigenvalues $r_k$. The associated
+decoded eigenvectors are $|j,e_k\rangle$ with eigenvalues $q_{jk}=a_jr_k$.
+On the Hilbert–Schmidt space let $\mathcal H_M$ keep exactly the matrix
+entries in these left and right bases for which $p_i>e^M q_{jk}>0$.
+Support inclusion gives
+$$
+\|\mathcal H_M X\|_2^2=\mathbb P_a\{L>M\},\qquad
+\|\mathcal H_M Y\|_2\le e^{-M/2}\|\mathcal H_M X\|_2.
+\tag{769.3}
+$$
+
+Fix $g,k$ with $r_k>0$. For a vector $z$ in the common internal space,
+the squared projection norm of the columns $\sqrt{a_j}|j,z\rangle$ is
+the quadratic form of a positive operator $Q_{gk}$. Each source spectral
+projector below is bounded by $I$ and by $\rho/(e^M a_j r_k)$:
+$$
+\langle z,Q_{gk}z\rangle
+=\sum_{j\in g}a_j
+ \langle j,z|\mathbf 1_{(e^M a_jr_k,\infty)}(\rho)|j,z\rangle,\qquad
+0\le Q_{gk}\le I,\quad Q_{gk}\le e^{-M}R_g/r_k .
+$$
+Since $Q_{gk}\le \sqrt{Q_{gk}}$, operator monotonicity of the square root
+gives $Q_{gk}\le e^{-M/2}\sqrt{R_g}/\sqrt{r_k}$.
+
+On the support of $R_g$ set $U_g=R_g^{-1/4}E_gR_g^{-1/4}$.
+Then $0\le U_g\le I$ and $U_g^2\le U_g$. Use the last bound on
+$Q_{gk}$ at $z=E_ge_k$ and sum the columns:
+$$
+\begin{aligned}
+\|\mathcal H_MB\|_2^2
+ &\le e^{-M/2}\sum_{g,l,k}\frac{\sqrt{r_l}}{\sqrt{r_k}}
+                  |(E_g)_{lk}|^2\\
+ &=e^{-M/2}\sum_{g,l}r_l(U_g^2)_{ll}\\
+ &\le e^{-M/2}\sum_g\operatorname{Tr}(\sqrt{R_g}E_g)
+ \le e^{-M/2}V .
+\end{aligned}
+$$
+All indices in this sum are on the corresponding supports. The zero
+eigenvalue columns of $E_g$ vanish by $0\le E_g\le\sqrt{R_g}$.
+Apply $\mathcal H_M$ to $X-Y=(X-\mathsf PX)-B$ and use (769.3).
+This gives $(1-e^{-M/2})\|\mathcal H_M X\|_2
+\le(1+e^{-M/4})\sqrt V$. Cancellation and squaring prove (769.1).
+$\square$
+
+## 770. The sharp entropy coefficient at vanishing lost root energy
+
+**Theorem 770.1 (Sharp general coefficient).** In the full actual-cell
+setting of Theorem 769.1, put $d=D(\rho\Vert\bar\rho)$ and
+$W=\operatorname{Tr}\rho(\log\rho-\log\bar\rho-dI)^2$ with spectral
+logarithms evaluated on the respective supports. For every sequence
+with $NV\to0$ and $\limsup NW\le K<\infty$,
+$$
+\limsup_{N\to\infty}\frac{Nd}{\sqrt{NV}}\le \sqrt K
+\tag{770.1}
+$$
+on the indices with $V>0$. The remaining indices have $d=0$.
+For every $K>0$ the faithful retained two-qubit family of §764 attains
+equality with $NW\to K$.
+
+**Proof.** In the auxiliary pairwise overlap law,
+$\mathbb E_aL=d$ and $\operatorname{Var}_aL=W$ by §764. For each fixed
+$M>0$, the ratio
+$$
+\frac{t\log t-t+1}{(\sqrt t-1)^2},\qquad 0\le t\le e^M,
+$$
+extends continuously at $0,1$ with values $1,2$ and has a finite bound
+$C_M$. This controls the entropy integrand $a\log(a/b)-a+b$ off
+$\{L>M\}$, including atoms with $a=0<b$. On $\{L>M\}$ the integrand
+is at most $aL$. Writing $h=\mathbb P_a\{L>M\}$ and applying
+Cauchy–Schwarz to the centered indicator gives
+$$
+d\le 2C_M V+d h+\sqrt{W h(1-h)} .
+\tag{770.2}
+$$
+Here we used $\sum(\sqrt a-\sqrt b)^2=2(1-A)\le 2V$.
+At fixed $M$, (769.1) gives $h\to0$. After rearranging (770.2) and
+multiplying by $N/\sqrt{NV}$, the term $2C_M\sqrt{NV}$ tends to zero.
+The remaining limsup is at most $\sqrt K/(1-e^{-M/4})$.
+Send $M$ to infinity. The family of §764 supplies the matching lower
+bound and IX §754 handles $V=0$. $\square$
+
+## 771. Source and scope of the tail estimate
+
+The actual decoder, root projection, and affinity inequalities are
+from IX §§744, 750, 754. Section 764 proved the coefficient $\sqrt2$
+bound in this scope and gave the attaining family for the coefficient
+one in its faithful two-qubit subclass. The likelihood-tail calculation
+in §769 is the additional operator estimate. Its use of the overlap
+law is pairwise and spectral. The sharp coefficient concerns entropy
+loss and its variance for the actual decoded state. The results here
+are ordinary mathematical proofs. Lean formalization of the positive
+tail and its entropy consequence remains outstanding.
+[Preceding Theory delivery](https://github.com/the-omega-institute/trureturing-source-theories/pull/645)
+
+## 追加锚（本行以下为增补区）

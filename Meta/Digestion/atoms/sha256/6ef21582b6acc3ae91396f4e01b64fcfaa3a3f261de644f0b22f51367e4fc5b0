@@ -1,0 +1,11 @@
+## 769. A uniform positive likelihood tail for actual cell recovery
+
+Use the actual reference, environmental encoder $C$, and decoder $D$ of
+IX §§744–745 and the root projection $\mathsf P$ of IX §750. The source
+$\rho$ is any state supported on that reference. Write
+$\bar\rho=DC\rho$, $X=\sqrt\rho$, $Y=\sqrt{\bar\rho}$,
+$V=\|X-\mathsf PX\|_2^2$, and $A=\operatorname{Tr}XY$.
+For the source spectral overlap law in (754.3), let
+$L=\log(a/b)$ on the source support. The dimensions, the conditional cell
+weights, and the spectra may vary.
+
