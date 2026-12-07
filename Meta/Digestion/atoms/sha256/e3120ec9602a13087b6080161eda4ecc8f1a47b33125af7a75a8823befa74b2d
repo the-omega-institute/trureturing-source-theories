@@ -1,0 +1,108 @@
+**Theorem 21.1 (Exact staircase at the physical cutoff).**
+For every integer $N\ge1$ and $R\in K$ with $R\ge1$,
+
+$$
+s_N=\max\bigl(\{0\}\cup\{p(q)/q:d(q)\le N\}\bigr),
+\qquad
+L_N^{AB}=\frac{(1-s_N)h+s_N A_0}{2-s_N}.
+$$
+
+A periodic physical path from literal zero attains the
+value. The maximum is a finite calculation with exact
+quadratic arithmetic. For $N\ge2$,
+
+$$
+\frac{D}{8N^2}<L_N^{AB}-L<\frac{12D}{N^2}.
+$$
+
+**Proof.** The $A,B$ guard matrices each have every row and
+column spread less than four. Therefore the padding matrix
+with diagonal zero and off-diagonal eight is absorbed on
+either side of either guard matrix in the min-plus product.
+It is itself non-rank-one. A factor that begins and ends at
+a $B$ guard can omit the last padding edge, so the shortest
+physical realization of that macro factor has duration
+$2\#B+\#A-1$.
+
+After the first $B$ matrix the possible $y$ range over all
+finite incoming rows is $[b,1+b]$. This follows by taking
+the smallest and largest row differences of columns two
+and zero, both achieved by isolating one input row. After
+the first $A$ matrix the range is $[0,b]$. For either next
+letter, the exact maps (18.1) take $[b,1+b]$ to the same
+range as $[b,1]$. Thus after two letters the scalar $y$
+range equals that from the clipped interval model starting
+at $[0,1]$. All subsequent $y$ updates are independent of
+$x$. The last $B$ of a word of length at least three fixes
+$x=a+1/2$, by the $x\ge2a$ bound after the first two
+letters. The scalar range formula (20.2) therefore shows
+that a word ending in $B$ has rank-one product exactly
+when the oscillation of the cumulative increments
+$b-\mathbf 1_{\{A\}}$ exceeds one. Equality at one is
+excluded by irrationality. For the ending-$B$ words of
+length one or two this equivalence follows by direct
+multiplication. For a word ending in $A$, only the
+implication from rank one to oscillation above one is
+needed. Oscillation below one gives a varying $y$ from
+inputs with $x=a+1/2$ by (20.2), which excludes rank one.
+
+If a $q$-macro window contains fewer than $p(q)$ letters
+$A$, it has total increment greater than one. Choose a
+shortest contiguous subword with increment greater than
+one. Both ends are $B$, since dropping an endpoint $A$
+would increase the increment. If its length is $k$,
+removing its last $B$ shows that its increment lies in
+$(1,1+b]$. Its $A$ count is therefore $p(k)-1$, and the
+ending-$B$ criterion gives a rank-one product. Its
+physical length from first to last guard is $d(k)\le d(q)$,
+since $d$ increases with $q$. Thus the factor tests force
+at least $p(q)$ letters $A$ in every $q$-window with
+$d(q)\le N$. The limiting lower frequency of $A$ is at
+least $s_N$. The diagonal fee from the legal constant
+Bob walk bounds the offline score. Its rate is at most
+$F(s_N)$, with $F(s)=((1-s)h+sA_0)/(2-s)$ strictly
+decreasing. A terminal partial $B$ affects only a bounded
+term.
+
+For attainment follow the periodic mechanical word of
+step $s_N$ from phase zero. In a $k$-factor its $A$ count
+is $\lfloor ks_N\rfloor$ or $\lceil ks_N\rceil$. Every
+forward increment at step $b$ is greater than $-1$ since
+$s_N<b$. If a physical factor is rank one, absorption of
+padding and the scalar necessary condition give an
+oscillation greater than one. It must come from a forward
+increment greater than one. Its shortest subword has
+$A$ count $p(k)-1$ and physical length $d(k)$ by the
+preceding argument. If this length is at most $N$, the
+definition of $s_N$ gives $k s_N\ge p(k)$, contradicting
+mechanical balance. The periodic path therefore passes
+all tested lengths, including factors straddling padding.
+Its actual $y$ at step $b$ dominates the mechanical phase
+at step $s_N$ by monotonicity of both clipped maps. At an
+$A$ step this phase is at least $1-s_N>1-b$, so the
+actual score has no underflow loss. The full $B$ score
+is $h$ and both projective coordinates stay nonnegative.
+The score is the actual state-zero fee at every physical
+prefix, giving rate $F(s_N)$.
+
+For the bounds, the root polynomial $4x^2+4x-1$ implies
+$b-p/q\ge1/(4\sqrt2\,q^2)$ for each eligible fraction.
+A maximizing denominator satisfies $q<N/(2-b)$ for
+$N\ge2$, since $d(q)>(2-b)q$. Use the identity
+$F(s)-F(b)=D(b-s)/[(2-s)(2-b)]$ to obtain the lower
+constant. For the upper constant use the Pell fractions
+in §20. In reduced numerator notation their recurrence is
+$(p,q)\mapsto(p+q,4p+5q)$ from $(0,1)$. Their durations
+$2q-p$ increase by a factor less than six. The last one
+with duration at most $N$ has $q>N/12$, and its error
+below $b$ is less than $1/(4q^2)$. It is eligible for
+$s_N$. Since $(2-b)^2>3$, the same rate identity gives
+the upper constant. $\square$
+
+The explicit first slopes are $0$ for $N\le8$, $1/5$ for
+$9\le N\le51$, and $6/29$ for $52\le N\le302$. The exact
+Codex CLI replay checks the staircase through $N=2000$.
+The lower bound also strengthens the full game's lower
+bound in §20, whose upper bound includes the $C,D$ macros.
+[Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+

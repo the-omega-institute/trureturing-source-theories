@@ -1,0 +1,10 @@
+## 21. Exact finite cutoff pressure of the two-letter paths
+
+Restrict Alice in the physical six-edge game to the $A$ loop
+and the two-edge $B$ macro, starting at $P$. A finite horizon
+may stop after the first $B$ edge. Let $L_N^{AB}$ be the
+supremal upper limiting rate when every physical factor of
+length at most $N$ has a non-rank-one product. Set
+$D=h-2A_0=R-2/3+b>0$, $p(q)=\lfloor qb\rfloor$ and
+$d(q)=2q-p(q)$ for integers $q\ge1$.
+
