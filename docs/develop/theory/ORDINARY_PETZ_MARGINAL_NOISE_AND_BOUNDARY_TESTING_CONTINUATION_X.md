@@ -1212,3 +1212,93 @@ mathematical proofs awaiting Lean formalization.
 [Ke Li, arXiv:1208.1400v3](https://arxiv.org/abs/1208.1400v3)
 
 ## 追加锚（本行以下为增补区）
+
+## 776. Sharp variance cost of a hidden entropy-center shift
+
+Use actual-cell recovery and the quantities $d,W,V$ of §770. A shift
+of $c\sqrt N$ in the $N$-copy entropy center means
+$\sqrt N d\to c>0$. The condition $NV\to0$ gives vanishing matched
+recovery error.
+
+**Theorem 776.1 (Necessary variance cost).** Under these two
+conditions,
+$$
+\liminf_{N\to\infty} NWV\ge c^2 .
+\tag{776.1}
+$$
+For globally pure actual-cell sources the lower bound is $2c^2$.
+The pure-source bound also applies to the product class of
+Corollary 772.2.
+
+**Proof.** At fixed $M>0$, let $h=\Pr\{L>M\}$. From §770,
+$$
+d(1-h)\le 2C_MV+\sqrt{Wh(1-h)},\qquad
+h\le V(1-e^{-M/4})^{-2}.
+$$
+The two assumptions give $V/d\to0$ and $h\to0$. Divide by $d$,
+square the resulting lower bound on the square-root term for large
+$N$, and use $Nd^2\to c^2$. This gives (776.1) after sending $M$
+to infinity. For the pure case §772 gives
+$h\le V/2+O(V^2)$ and replaces $2C_MV$ by another $O_M(V)$ term.
+This yields $2c^2$. The tensor cancellation of Corollary 772.2
+extends this calculation to its product class. $\square$
+
+## 777. Attainment for the same two-alternative testing law
+
+**Theorem 777.1 (Physical attainment at arbitrary rare-label scales).**
+Prescribe $c>0$ and any sequence $0<p_N<1$ with $Np_N\to0$.
+The actual two-alternative experiment of §774 has a mixed-label
+realization with $V\sim p_N$ and $NWV\to c^2$, and a coherent pure-label
+realization with $V\sim2p_N$ and $NWV\to2c^2$. In each case common
+ordinary Petz recovery returns both alternatives exactly and has
+vanishing null error. The original optimal testing exponent still
+satisfies (773.1). The full entropy-centered coefficient for each
+row and alternative is $x_\epsilon-c$.
+
+**Proof.** Put $\ell_N=c/(p_N\sqrt N)$. For mixed labels, the
+null label state is $B(p_N)$ and both references append $B(w_N)$
+with $w_N=p_Ne^{-\ell_N}$. The two likelihood values are
+$\ell_N$ and $\log((1-p_N)/(1-w_N))=O(p_N)$, with respective
+probabilities $p_N$ and $1-p_N$. Thus
+$$
+d=c/\sqrt N+O(p_N),\qquad W\sim p_N\ell_N^2,\qquad V\sim p_N.
+$$
+The last relation follows by squaring the root affinity
+$\sqrt{(1-p_N)(1-w_N)}+\sqrt{p_Nw_N}$. The null product error
+is at most $Np_N$.
+
+For coherent labels use
+$|\psi_N\rangle=\sqrt{1-p_N}|0\rangle+\sqrt{p_N}|1\rangle$
+for both null labels and append $B(w_N)$ to both alternatives
+with $w_N=e^{-\ell_N}$. Now $w_N=o(p_N)$, since
+$p_N\sqrt N\log(1/p_N)\to0$. To see the latter, use $p_N\le1/N$
+eventually and the increase of $u\log(1/u)$ on $(0,e^{-1})$.
+The log likelihoods of the actual decoded pair are
+$\ell_N$ and $-\log(1-w_N)$ with the same probabilities as above.
+This gives $d=c/\sqrt N+o(N^{-1/2})$ and $W\sim p_N\ell_N^2$.
+The projected root calculation gives
+$$
+V=1-\big((1-p_N)\sqrt{1-w_N}+p_N\sqrt{w_N}\big)^2\sim2p_N.
+$$
+The null product error is at most $\sqrt{N(p_N+w_N)}$ by the
+pure-state fidelity bound. Indeed the one-copy squared fidelity
+is $(1-p_N)(1-w_N)+p_Nw_N\ge1-p_N-w_N$.
+
+Both choices have the original retained labels and the actual
+trace-and-reappend ordinary Petz decoder. The finite common
+reversal comparison of §774 transfers the same curve and its
+inverse. Additivity of relative entropy gives the stated shifts
+against both references. Finally $p_N\ell_N=c/\sqrt N$ gives
+the two attained limits of $NWV$. $\square$
+
+The bound $2c^2$ in the globally pure class is attained by the
+entangled family of §772 with $t=p_N$ and $w_N=e^{-\ell_N}$.
+In that family the two decoded eigenvalues are
+$(1-w_N)(1-p_N)$ and $w_Np_N$. The correction
+$\log(1/p_N)$ to the large likelihood is $o(\ell_N)$, so
+$\sqrt N d\to c$, $W\sim p_N\ell_N^2$ and $V\sim2p_N$.
+Theorems 776.1 and 777.1 are ordinary mathematical consequences of
+the actual-cell tail estimates and the matched testing experiment
+in §§769–774. Lean formalization remains outstanding.
+
+## 追加锚（本行以下为增补区）
