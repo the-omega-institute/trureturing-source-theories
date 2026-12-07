@@ -1,0 +1,8 @@
+**Corollary 863.2 (Full error for regular separated angles at bounded reference condition number).** Keep the hypotheses of Theorem 842.2 on reference collapse, loss, positive source floor and spectral gap, separated retained angle, and the bound $\operatorname{cond}(B_{00}/(1-q))\le R$. Then
+$$
+\limsup e^2/\Delta\le6 .
+$$
+The bound also holds for unbounded global reference conditioning when the spectral-window hypotheses of Theorem 843.1 and its condition $\|g\mathcal R(I-g)\|_1=o(\sqrt\Delta)$ apply.
+
+*Proof.* In the proof of Theorem 842.2, the compression, Taylor remainder and trace approximation hold using the spectral and angle hypotheses of that theorem. In the compressed chart the exact tangent energy and residual obey $\|\mathcal T_c\|_1^2\le6\mathcal E_c$ by Corollary 863.1. To justify the inequality directly for any finite chart, take that chart as fixed perturbation data of §837. For positive energy the limiting tangent score is exactly the ratio in question. For zero energy the linear residual vanishes by the completed-square representation in §837. The constant is uniform in the chart, and the Taylor estimates from §842 give $e_c^2\le6\Delta_c+o(\Delta)$ even at smaller compressed loss. The channel preserves both marginals, so $\Delta_c\le\Delta$ and $|e-e_c|=o(\sqrt\Delta)$ as in §842. This proves the bounded-condition assertion. For the spectral-window assertion use the channel and the residual criterion of §843.1, which reduce to the bounded-condition assertion while preserving the leading full recovery error. $\square$
+

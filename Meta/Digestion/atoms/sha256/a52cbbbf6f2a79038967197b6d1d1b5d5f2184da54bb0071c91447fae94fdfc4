@@ -1,0 +1,11 @@
+## 862. The shared contraction on the intermediate retained spectrum
+
+Use the data of §837, with $a=p_0<b=p_1$, $D=\log(b/a)$, and choose phases so that $q_{01}/\eta=q_{10}/\eta=1$. Set
+$$
+r=Pv/\sqrt{\langle v,Pv\rangle},\qquad
+\gamma=\|r\|^2,\qquad e=r/\sqrt\gamma,\qquad E=|e\rangle\langle e|,
+\qquad
+B_*=\frac P2+rr^*+\frac{1-\gamma}{2} I+\frac{Q_0-E}{12}.
+$$
+The trace of $B_*$ is $3/2$ and $B_*-rr^*\ge P/4$. Indeed $rr^*\le P$ by weighted Cauchy–Schwarz. For $\gamma\ge1/3$ use $E/12\le P/(12\gamma)\le P/4$. For $\gamma<1/3$ the scalar reserve dominates $E/12$.
+

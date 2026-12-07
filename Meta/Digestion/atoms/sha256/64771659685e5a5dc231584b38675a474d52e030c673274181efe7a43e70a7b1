@@ -1,0 +1,281 @@
+**Theorem 862.1 (A common matrix majorant through the intermediate populations).** Suppose $7\le D\le11$. For any pair of positive environment weights $x,y$ and any complex retained matrix $Z$,
+$$
+\begin{aligned}
+\sum_{i,k}M_{ik}|Z_{ik}|^2
+&+\frac{\big|\sum_{i\ne k}\overline{Z_{ik}}(M_{ik}-lA_{ik})\big|^2}{d}
++y|\langle u,Zr\rangle|^2+x|\langle r,Zu\rangle|^2\\
+&\le x\operatorname{Tr}(B_*ZZ^*)+y\operatorname{Tr}(B_*Z^*Z).
+\end{aligned}
+$$
+Here $M_{ik},l,A_{ik},d$ are the pair coefficients of §837.
+
+*Proof.* By homogeneity and simultaneous reversal of the environment pair and adjoint of $Z$, take $x=1$, $y=e^{-\lambda}$. First let $\lambda\ge21$. Then $s_0=\lambda-D\ge10$. The proof of Proposition 845.2 improves the source-pair estimate there to
+$$
+\|C^{-1/2} S C^{-1/2}\|
+\le\frac{2}{s_0}
+ +2\left[\sqrt{\frac1{2s_0}+\frac2{s_0(s_0-2)}}+
+           \sqrt{\frac{4e^{-s_0}s_0}{s_0-2}}\right]^2 <\frac12,
+$$
+where $C=\operatorname{diag}((a+by)/2,(b+ay)/2)$. Each displayed term decreases for $s_0\ge10$. At $s_0=10$ the two terms under square roots are bounded by $(11/40)^2$ and $(1/50)^2$. The retained diagonal terms are $p_i l$, and $l\le(1+y)/4$. The entire source and contrast form is therefore bounded by $x\operatorname{Tr}(PZZ^*)/4+y\operatorname{Tr}(PZ^*Z)/4$. The two coherent terms use at most the same two trace terms with $rr^*$ in place of $P/4$. The inequality follows from $B_*-rr^*\ge P/4$.
+
+For $0\le\lambda\le21$ put $N=1+y$ and normalize
+$$
+\mu=l/N,\quad m_1=M_{01}/N,\quad m_2=M_{10}/N,\quad d_0=\mu-m_1-m_2,\quad
+w=\mu A_{01}-m_1,\quad V=4w(d_0-w)/d_0 .
+$$
+We have $d_0>0$ by the strict logarithmic-mean inequality of §837. Since $A_{01}+A_{10}=1$, the normalized source and contrast form equals
+$$
+\sum_{i,k}\mu A_{ik}|Z_{ik}|^2-\frac V4|Z_{01}-Z_{10}|^2 .
+$$
+This follows by expanding the single contrast square, whose two coefficients before division by $d_0$ are $-w$ and $-(d_0-w)$.
+
+Choose the real eigenbasis phases and the sign of $u$ so $v=(\cos\vartheta,\sin\vartheta)$ and $u=(-\sin\vartheta,\cos\vartheta)$. Put $T=e^\mathsf T v>0$ and $C_0=e^\mathsf T u$. Let $S_0$ be the real reflection interchanging $e$ and $u$, set $K_0=(E-Q_0)/T$ and $J=S_0K_0$. The ordered basis $(I,S_0,K_0,J)$ is Frobenius orthogonal with each squared norm two. Define
+$$
+\begin{gathered}
+\kappa=(1-y)/N,\quad H=1/2-\mu,\quad h=\tanh(\lambda/4),
+\quad \beta=\kappa/2-\mu h,\quad t=1-\gamma,\\
+U=t+H,\quad L_0=1+H,\quad
+A_0=H(2\gamma-1)+\gamma-1/6,\quad
+F_0=\kappa/6-\beta(2\gamma-1),\quad K_1=\kappa\gamma+\beta .
+\end{gathered}
+$$
+In this basis the matrix of the right side minus the left side, divided by $N$, is
+$$
+\begin{pmatrix}
+U+\gamma T^2 & H C_0 & A_0 T & \kappa\gamma T C_0\\
+H C_0 & U & 0 & F_0 T\\
+A_0 T & 0 & L_0 & K_1 C_0\\
+\kappa\gamma T C_0 & F_0 T & K_1 C_0 & U+\gamma C_0^2+V
+\end{pmatrix}.
+$$
+For verification, in the original real basis $(I,\operatorname{diag}(1,-1),X,\operatorname{diag}(1,-1)X)$ with $X$ the coordinate exchange, the $P/2$ arithmetic cost minus the normalized source form has diagonal $(H,H,H,H+V)$ and off-diagonal entries $(a-b)H$ in position $12$ and $(a-b)\beta$ in position $34$. Changing basis uses $(a-b)(S_0)_{00}=C_0$ and $(a-b)(K_0)_{00}=(2\gamma-1)T$, which follow from the coordinates of $e,u,v$. For $Z=zI+h_0 S_0+k K_0+jJ$, the coherent slack from $rr^*$ is
+$$
+\gamma\left(|Tz+k+C_0j|^2+y|Tz+k-C_0j|^2\right)/N .
+$$
+The shift of the arithmetic cost is from $Q_0-E=-TK_0$. Expanding these three contributions and the scalar reserve gives the displayed matrix. The real entries represent the Hermitian quadratic form on complex coefficient vectors as well.
+
+Take the Schur complement of the positive diagonal block $\operatorname{diag}(U,L_0)$ and put
+$$
+\begin{aligned}
+Q&=L_0-A_0^2/L_0,& J_0&=U-F_0^2/U+V,\\
+J_1&=L_0-K_1^2/L_0+V,& R_0&=\kappa\gamma-HF_0/U-A_0K_1/L_0.
+\end{aligned}
+$$
+Its remaining entries are $(U-H^2/U)C_0^2+QT^2$, $J_0T^2+J_1C_0^2$, and $R_0TC_0$ off the diagonal. Because $U>H\ge0$ and $T^2+C_0^2=1$, the inequalities $Q>0$, $J_0>0$, $QJ_1-R_0^2>0$ suffice. They contain only $D,\lambda,t$ with $7\le D\le11$, $0\le\lambda\le21$, and $a\le t\le b$. The last constraint follows because $\gamma$ is a weighted average of $a,b$.
+
+The exact interval replay below verifies all three inequalities throughout that domain. Two cancellations used in the replay can be checked directly. Write $z=\sqrt y$ and $K_1-L_0=-3(1-\kappa)/2+2\mu z/(1+z)-\kappa t$. Then
+$$
+\begin{aligned}
+J_1&=3(1-\kappa)+2\kappa t+4\mu a h-4m_1
+         -(K_1-L_0)^2/L_0-4w^2/d_0,\\
+R_0&=\frac{\mu(\kappa-h)-\kappa t}{6L_0}
+       +t[-2\beta+F_0/U+(1+2H)K_1/L_0].
+\end{aligned}
+$$
+The expression $\kappa-h=2z(1-z)/[(1+z)(1+y)]$ avoids subtracting two near-unit quantities. The replay also uses $\kappa^2\le6H$, obtained from $\operatorname{atanh}\kappa\ge\kappa/(1-\kappa^2/3)$ termwise in the power series and $\mu=\kappa/(2\operatorname{atanh}\kappa)$. The identity extends to $\lambda=0$ by continuity. The replay uses endpoints in units of $2^{-90}$, Taylor remainder bounds and integer outward rounding. Each subdivision covers its parent box. It terminates with $4446$ accepted terminal boxes.
+
+```python
+from fractions import Fraction
+from functools import lru_cache
+
+Q = 1 << 90
+
+
+class Interval:
+    def __init__(self, lo, hi=None):
+        self.lo = lo
+        self.hi = lo if hi is None else hi
+
+    def __add__(self, other):
+        if isinstance(other, int):
+            other = point(other)
+        return Interval(self.lo + other.lo, self.hi + other.hi)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Interval(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-other)
+
+    def __rsub__(self, other):
+        return -self + other
+
+    def __mul__(self, other):
+        if isinstance(other, int):
+            other = point(other)
+        products = (
+            self.lo * other.lo, self.lo * other.hi,
+            self.hi * other.lo, self.hi * other.hi,
+        )
+        return Interval(min(products) // Q, -(-max(products) // Q))
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        if isinstance(other, int):
+            other = point(other)
+        assert other.lo > 0
+        return self * Interval(Q * Q // other.hi, -(-Q * Q // other.lo))
+
+    def square(self):
+        lo = 0 if self.lo <= 0 <= self.hi else min(self.lo**2, self.hi**2)
+        hi = max(self.lo**2, self.hi**2)
+        return Interval(lo // Q, -(-hi // Q))
+
+
+def point(n):
+    return Interval(n * Q)
+
+
+ONE = point(1)
+HALF = ONE / 2
+
+
+@lru_cache(maxsize=200000)
+def exp_endpoint(z):
+    if z < 0:
+        return ONE / exp_endpoint(-z)
+    # Taylor on [0,1/16], then undo the range reduction.
+    n = max(0, (16 * z // Q).bit_length())
+    x = Interval(z) / (1 << n)
+    term = partial = ONE
+    for j in range(1, 21):
+        term = term * x / j
+        partial = partial + term
+    tail = term * x / 21 * 2
+    out = Interval(partial.lo, partial.hi + tail.hi)
+    for _ in range(n):
+        out = out.square()
+    return out
+
+
+def exp_interval(x):
+    return Interval(exp_endpoint(x.lo).lo, exp_endpoint(x.hi).hi)
+
+
+@lru_cache(maxsize=100000)
+def g_endpoint(z):
+    # g(z)=int_0^1 exp(-zt)dt is decreasing for all real z.
+    if abs(z) < Q // 64:
+        x = Interval(-z)
+        term = partial = ONE
+        for j in range(1, 13):
+            term = term * x / (j + 1)
+            partial = partial + term
+        tail = (max(abs(term.lo), abs(term.hi)) * abs(z)) // Q + 2
+        return Interval(partial.lo - tail, partial.hi + tail)
+    if z > 0:
+        return (1 - exp_endpoint(-z)) / Interval(z)
+    return (exp_endpoint(-z) - 1) / Interval(-z)
+
+
+def g_interval(x):
+    return Interval(g_endpoint(x.hi).lo, g_endpoint(x.lo).hi)
+
+
+@lru_cache(maxsize=100000)
+def source_bounds(dlo, dhi, llo, lhi):
+    D = Interval(dlo, dhi)
+    lam = Interval(llo, lhi)
+    odds = exp_interval(-D)
+    a = odds / (1 + odds)
+    b = 1 - a
+    root_y = exp_interval(-lam / 2)
+    y = exp_interval(-lam)
+    denom = 1 + y
+    # Using 1/(1+y) and its decreasing counterpart preserves positivity.
+    kappa = (1 - y) / denom
+    kappa.lo = max(0, kappa.lo)
+    # mu=tanh(lambda/2)/lambda decreases with lambda.
+    mu_min = g_endpoint(lhi) / (1 + exp_endpoint(-lhi))
+    mu_max = g_endpoint(llo) / (1 + exp_endpoint(-llo))
+    mu = Interval(mu_min.lo, mu_max.hi)
+    H = HALF - mu
+    H.lo = max(H.lo, (kappa.square() / 6).lo, 0)
+    m1 = a * g_interval(lam - D) / denom
+    m2 = b * g_interval(lam + D) / denom
+    d = mu - m1 - m2
+    if d.lo <= 0:
+        return None
+    w = mu * ((a + b * root_y) / (1 + root_y)) - m1
+    V = 4 * w * (d - w) / d
+    alternative = d - (2 * w - d).square() / d
+    V = Interval(max(V.lo, alternative.lo), min(V.hi, alternative.hi))
+    th = (1 - root_y) / (1 + root_y)
+    beta = kappa / 2 - mu * th
+    return a, b, kappa, H, beta, V, root_y, y, mu, m1, w, d, th
+
+
+def test_box(box):
+    dlo, dhi, llo, lhi, tlo, thi = box
+    tb = source_bounds(dlo, dhi, llo, lhi)
+    if tb is None:
+        return False, box
+    a, b, kappa, H, beta, V, root_y, y, mu, m1, w, d, th = tb
+    tlo, thi = max(tlo, a.lo), min(thi, b.hi)
+    if tlo > thi:
+        return True, box
+    box = dlo, dhi, llo, lhi, tlo, thi
+    t = Interval(tlo, thi)
+    gamma = 1 - t
+    U = t + H
+    L0 = 1 + H
+    A = H * (2 * gamma - 1) + gamma - ONE / 6
+    F = kappa / 6 - beta * (2 * gamma - 1)
+    K = kappa * gamma + beta
+    q = L0 - A.square() / L0
+    j0 = U - F.square() / U + V
+    j1 = L0 - K.square() / L0 + V
+    rem = kappa * gamma - H * F / U - A * K / L0
+    # In J1, the terms linear in the root of the environmental ratio cancel.
+    one_minus_kappa = 2*y/(1+y)
+    gap_K = -3*one_minus_kappa/2 + 2*mu*root_y/(1+root_y) - kappa*t
+    tight_j1 = 3*one_minus_kappa + 2*kappa*t + 4*mu*a*th - 4*m1
+    tight_j1 = tight_j1 - gap_K.square()/L0 - 4*w.square()/d
+    j1 = Interval(max(j1.lo,tight_j1.lo), min(j1.hi,tight_j1.hi))
+    kappa_minus_th = 2 * root_y * (1-root_y) / ((1+root_y)*(1+y))
+    tight_rem = (mu*kappa_minus_th-kappa*t)/(6*L0)
+    tight_rem = tight_rem + t*(-2*beta + F/U + (1+2*H)*K/L0)
+    rem = Interval(max(rem.lo,tight_rem.lo), min(rem.hi,tight_rem.hi))
+    return q.lo > 0 and j0.lo > 0 and (q*j1 - rem.square()).lo > 0, box
+
+
+def midpoint(lo, hi):
+    return (lo + hi) // 2
+
+
+def split(box):
+    dlo, dhi, llo, lhi, tlo, thi = box
+    # Use a relative scale in the angular reserve and in the near-equal ratio.
+    weights = (
+        Fraction(dhi-dlo, Q),
+        Fraction(lhi-llo, max(Q//16, llo)),
+        Fraction(thi-tlo, max(Q//8, tlo)),
+    )
+    index = 2 * max(range(3), key=weights.__getitem__)
+    split_point = midpoint(box[index], box[index+1])
+    assert box[index] < split_point < box[index+1]
+    return (
+        (*box[:index+1], split_point, *box[index+2:]),
+        (*box[:index], split_point, *box[index+1:]),
+    )
+
+
+stack = [(7 * Q, 11 * Q, 0, 21 * Q, 0, Q)]
+count = 0
+terms = 0
+while stack:
+    count += 1
+    proved, box = test_box(stack.pop())
+    if proved:
+        terms += 1
+    else:
+        stack.extend(split(box))
+    assert count < 100000
+print("All boxes certified. Terminal boxes:", terms, "visits:", count, flush=True)
+```
+
+This proves the matrix inequality on the compact range and on the analytic tail. $\square$
+
