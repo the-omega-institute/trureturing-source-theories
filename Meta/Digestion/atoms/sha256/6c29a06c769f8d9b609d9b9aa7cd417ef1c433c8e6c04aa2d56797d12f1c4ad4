@@ -1,0 +1,16 @@
+## 775. Provenance and range
+
+The actual cells and their projection come from §§744 and 750.
+Section 770 gives the sharp coefficient one for general sources.
+Section 772 establishes the smaller coefficient for pure sources
+and provides an entangled attaining family. Sections 773–774
+extend the commuting example of §§765–768. The externally
+attested binary input is Ke Li, *Second-order asymptotics for
+quantum hypothesis testing*, Annals of Statistics 42 (2014),
+Theorem 2. The conditional collective effects use the actual qubit
+nulls and the two retained flag laws. The alternative symmetry
+here is a flag flip. The Jacobi KMS critical-angle theorems use
+different physical hypotheses. These new statements are ordinary
+mathematical proofs awaiting Lean formalization.
+[Ke Li, arXiv:1208.1400v3](https://arxiv.org/abs/1208.1400v3)
+

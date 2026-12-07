@@ -975,3 +975,240 @@ tail and its entropy consequence remains outstanding.
 [Preceding Theory delivery](https://github.com/the-omega-institute/trureturing-source-theories/pull/645)
 
 ## 追加锚（本行以下为增补区）
+
+## 772. The sharp coefficient for globally pure actual-cell sources
+
+Use the cells of §§744 and 750. Let $\rho=|\psi\rangle\langle\psi|$
+be a globally pure supported source. In a label $j$ write $\psi_j$
+for its component, $t_j=\|\psi_j\|^2$, and $a_j$ for the conditional
+decoder weight. Set
+$$
+R_g=\sum_{j\in g}|\psi_j\rangle\langle\psi_j|,\qquad
+T_g=\sum_{j\in g}\sqrt{a_j}\,|\psi_j\rangle\langle\psi_j|,\qquad
+V=1-\sum_g\operatorname{Tr}T_g^2.
+$$
+The actual output of the matched decoder is
+$\bar\rho=\bigoplus_j a_jR_{g(j)}$. Write $d=D(\rho\Vert\bar\rho)$
+and let $W$ be its relative entropy variance.
+
+**Theorem 772.1 (Pure source coefficient).** Uniformly over finite
+dimensions, cells and weights, every such sequence with $NV\to0$
+and $\limsup NW\le K$ satisfies
+$$
+\limsup_{N\to\infty}\frac{Nd}{\sqrt{NV}}\le\sqrt{K/2}
+$$
+on positive $V$ indices. For every $K>0$ there is equality with
+a fixed faithful retained marginal and a pure state entangled across
+the decoded label and its internal space.
+
+**Proof.** Let $j_*$ maximize $t_j$, write $t_{j_*}=1-e$, and put
+$g_*=g(j_*)$. The triangle inequality and $\sum_{j\in g}a_j=1$ give
+$$
+1-V\le\sum_g\Big(\sum_{j\in g}\sqrt{a_j}\,t_j\Big)^2
+ \le\sum_jt_j^2\le\max_jt_j.
+$$
+Thus $e\le V$. Also $1-V\le(1-e)^2+e^2$, so
+$e\le V/2+O(V^2)$ as $V\downarrow0$, with a uniform remainder. The
+triangle inequality also gives
+$\sqrt{1-V}\le \sqrt{a_{j_*}}(1-e)+e$. Consequently $a_{j_*}=1-O(V)$.
+
+Let $u=\psi_{j_*}/\sqrt{1-e}$ and let $v$ be a unit top eigenvector
+of $R_{g_*}$ with eigenvalue $r$. The decomposition
+$R_{g_*}=(1-e)|u\rangle\langle u|+B$ has $B\ge0$ and
+$\|B\|_{\rm op}\le e$. Rayleigh's inequality gives $r\ge1-e$. By
+projecting the eigenvector equation onto $u^\perp$, we obtain
+$\|(I-|u\rangle\langle u|)v\|\le e/(1-e)$.
+
+In the source spectral overlap law the atom $(j,k)$ carries mass
+$|\langle v_{gk},\psi_j\rangle|^2$ and log likelihood
+$L=-\log(a_jr_{gk})$, where $v_{gk}$ is an eigenvector of $R_g$
+with eigenvalue $r_{gk}$. Positive source mass has positive
+$a_jr_{gk}$ by support inclusion. The atom $(j_*,v)$ has likelihood
+$L=O(V)$, since $a_{j_*}r=1-O(V)$. Its complement has mass at most
+$e+e^2/(1-e)\le V/2+O(V^2)$. Fix a positive cutoff $M$. For all
+sufficiently small $V$, the positive tail $h=\Pr\{L>M\}$ lies in this
+complement. The contribution to the expectation from $L\le M$
+is $O_M(V)$. The mean and variance of the law are $d$ and $W$.
+Covariance with the tail indicator gives
+$$
+(1-h)d\le O_M(V)+\sqrt{Wh(1-h)}.
+$$
+Multiply by $N/\sqrt{NV}$ to obtain the asserted coefficient.
+
+For attainment take a retained qubit $R$, an internal qubit $F$,
+and a two-label register $L$. Choose $0<b<1$ and
+$\phi_0=\sqrt b\,|00\rangle+\sqrt{1-b}\,|11\rangle$ on $RF$.
+Put $\phi_1=(I\otimes X_F)\phi_0$, using the Pauli flip $X_F$.
+The vectors are orthogonal with the same faithful retained marginal.
+For $t=N^{-2}$, $w=\exp(-\sqrt{KN})$, take
+$$
+\psi_N=\sqrt{1-t}\,\phi_0\otimes|0\rangle
+            +\sqrt t\,\phi_1\otimes|1\rangle,\qquad
+\sigma_N=Q_{RF}\otimes\operatorname{diag}(1-w,w),
+$$
+where $Q_{RF}$ is a fixed faithful state whose $R$ marginal differs
+from that of $\phi_0$. The encoder traces $L$, and its ordinary Petz
+map relative to $\sigma_N$ reappends $\operatorname{diag}(1-w,w)$.
+The two nonzero source overlap atoms have masses $(1-t,t)$ and
+decoded eigenvalues $((1-w)(1-t),wt)$. The projected root gives
+$$
+V=1-(1-w)(1-t)^2-wt^2\sim2t.
+$$
+The first log likelihood is $O(t)$ and the second is
+$\sqrt{KN}+2\log N$. Thus $NW\to K$ and
+$Nd/\sqrt{NV}\to\sqrt{K/2}$. $\square$
+
+**Corollary 772.2 (Mixed retained factor with a pure environmental
+factor).** Under trace-and-reappend erasure of a label with arbitrary
+positive weights, sources $P\otimes|\psi\rangle\langle\psi|$
+obey the same sharp coefficient. In this product case the relative
+logarithm on the source cancels the common retained factor, and
+the projected root includes the factor $\sqrt P$ of squared
+Hilbert–Schmidt norm one. Therefore $d,W,V$ are the pure-label
+quantities. Two labels with probabilities $(1-t,t)$ in the vector
+and decoder weights $(1-w,w)$, using the scales in Theorem 772.1,
+attain the coefficient since $V\sim2t$.
+
+## 773. Two actual alternative labels change the second-order optimum
+
+Let $X,Z$ be Pauli matrices on a qubit $R$. Fix faithful states
+$$
+P_\pm=(I+rZ\pm tX)/2,\qquad Q=(I+qZ)/2,
+$$
+where $0<q<1$, $rt\ne0$, and $r^2+t^2<1$. The two null states
+fail to commute with each other and with $Q$. Conjugation by $Z$
+exchanges them and fixes $Q$. Write $D_q=D(P_\pm\Vert Q)$ and
+$v_q=V(P_\pm\Vert Q)>0$ for their common relative entropy and
+variance. Faithfulness and $P_\pm\ne Q$ imply positive variance,
+since a scalar log difference would give $P_\pm=Q$.
+
+On a retained classical bit $F$, let $U=B(1/2)$ and
+$B(s)=\operatorname{diag}(1-s,s)$. Fix $0<s<1/2$ and put
+$$
+D_c=-\log(2\sqrt{s(1-s)}),\qquad
+\gamma=\tfrac12\log((1-s)/s),\qquad D_*=D_q+D_c .
+$$
+The retained nulls are $P_\pm\otimes U$ and the two alternatives
+are $Q\otimes B(s)$ and $Q\otimes B(1-s)$.
+
+**Theorem 773.1 (Exact composite second-order law).** At fixed
+$0<\epsilon<1$, let $\beta_N(\epsilon)$ be the smallest maximum
+type-II error over the two $N$-copy alternatives, among tests with
+type-I error at most $\epsilon$ on each $N$-copy null. Then
+$$
+-\log\beta_N(\epsilon)=ND_*+\sqrt N\,x_\epsilon+o(\sqrt N),
+\qquad
+\Pr\{G_q-\gamma|G|\le x_\epsilon\}=\epsilon,
+\tag{773.1}
+$$
+where $G_q\sim N(0,v_q)$ and $G\sim N(0,1)$ are independent.
+Removing either alternative strictly increases the second-order
+coefficient, which becomes $\sqrt{v_q+\gamma^2}\,\Phi^{-1}(\epsilon)$.
+
+**Proof.** At the target type-II budget
+$b_N=\exp(-ND_*-\sqrt N x)$, consider the minimum maximum type-I
+error. Twirl the test by flipping every flag bit. The two nulls are
+fixed and the alternatives are exchanged. Pinch on the flag string.
+The resulting optimum equals the optimum with the one alternative
+$Q^{\otimes N}\otimes\nu_N$, where $\nu_N$ is the equally weighted
+mixture of the two product flag laws. Indeed, a test against the
+mixture can be symmetrized to give identical costs for both alternatives.
+
+Write $U_N$ for the uniform flag law and $S_N$ for the number of zero
+flags minus the number of one flags. The likelihood ratio is
+$$
+R_N(y)=\frac{\nu_N(y)}{U_N(y)}=e^{-ND_c}\cosh(\gamma S_N(y)).
+$$
+A flag-conditioned test at budget $b_N/R_N(y)$ against $Q^{\otimes N}$
+has rate $ND_q+\sqrt N\,u_N(y)$ with
+$$
+u_N(y)=x+\frac{\log\cosh(\gamma S_N(y))}{\sqrt N}.
+$$
+For either fixed qubit null let $\alpha_N(u)$ be the least type-I
+error against $Q^{\otimes N}$ at budget $\exp(-ND_q-\sqrt N\,u)$.
+Li's binary second-order theorem gives
+$\alpha_N(u)\to\Phi(u/\sqrt{v_q})$ for every real $u$. Monotonicity,
+the continuity of the limit and its two tail limits make the
+convergence uniform on $\mathbb R$. The two binary error functions
+are equal by the $Z$ conjugation.
+[Li, Theorem 2](https://arxiv.org/html/1208.1400v3#Thmtheorem2)
+
+For achievability at flag $y$, take one binary effect for each
+null at the smaller budget $\delta b_N/(2R_N(y))$. With $A_y$
+their sum, use $A_y(A_y+\delta I)^{-1}$. This effect dominates
+each constituent effect divided by $1+\delta$, since
+$A\mapsto I-\delta(A+\delta I)^{-1}$ is operator monotone, and
+it is bounded above by $A_y/\delta$. The flag-conditioned cost
+is therefore at most $b_N/R_N(y)$ and each null rejection is at most
+$\alpha_N(u_N(y)+\log(2/\delta)/\sqrt N)+\delta$.
+Integrating over flags gives the direct bound.
+
+For the converse let $\beta_y$ denote the conditional cost of any
+feasible test. The expectation of $R_N(y)\beta_y$ under $U_N$ is
+at most $b_N$. For every $\eta>0$, outside a set of $U_N$ mass at most
+$e^{-\eta}$, the conditional cost is at most $e^\eta b_N/R_N(y)$.
+The rejection on either null is therefore bounded below by
+$\mathbb E_{U_N}\alpha_N(u_N(y)-\eta/\sqrt N)-e^{-\eta}$.
+Choose $\delta=N^{-1}$ and $\eta=2\log N$. Uniform binary convergence,
+$S_N/\sqrt N\Rightarrow G$ and
+$|\log\cosh z-|z||\le\log 2$ give both bounds the common limit
+$\mathbb E\Phi((x+\gamma|G|)/\sqrt{v_q})$. This is the continuous,
+strictly increasing distribution function in (773.1), so inversion
+gives the stated exponent.
+
+With one alternative the ratio is $e^{-ND_c\pm\gamma S_N(y)}$.
+The same conditional direct and converse bounds replace $|G|$
+by a signed $G$. For every real $x$ the two-alternative rejection
+limit is strictly larger, since $\gamma|G|\ge\gamma G$ with
+strict inequality for $G<0$ and $\Phi$ is strictly increasing.
+This proves the strict second-order loss at every fixed $\epsilon$.
+$\square$
+
+## 774. Common Petz recovery preserves this law and shifts its center
+
+**Corollary 774.1 (Physical entropy-center separation with two
+binding alternatives).** Extend both nulls and both alternatives
+by a physical environmental bit $L$ that the encoder erases,
+keeping $RF$. Put $p_N=N^{-2}$ and
+$w_N=p_N\exp(-cN^{3/2})$ for fixed $c>0$ and $N\ge2$.
+The full nulls append $B(p_N)$ and the full alternatives append
+$B(w_N)$. Relative to either actual alternative, the ordinary
+Petz decoder reappends $B(w_N)$. The optimal full exponent has
+the same second-order expansion (773.1). Both physical null rows
+have entropy center $ND_*+c\sqrt N+o(\sqrt N)$ against either
+alternative. Each recovered null row has center $ND_*$, so the
+full entropy-centered coefficient is $x_\epsilon-c$ and the
+recovered coefficient is $x_\epsilon$.
+
+**Proof.** The actual Petz formula for tracing a product label
+returns the specified label state for either reference. The
+decoder returns both alternatives exactly and changes each
+$N$-copy null by half trace distance at most $N|p_N-w_N|\le1/N$.
+At every type-II budget the full optimal maximum rejection is
+bounded above by the compressed optimum by forward simulation.
+The adjoint of the common reverse maps a full test to a compressed
+test at the same two costs and increases its maximum rejection
+by at most $1/N$. Hence the limiting rejection curves and their
+inverses agree. Product additivity of the actual relative
+entropy gives the common physical center, since
+$D(B(p_N)\Vert B(w_N))=c/\sqrt N+O(N^{-2})$.
+The recovered model tensors the same bit onto all labels and has
+the retained entropy centers exactly. $\square$
+
+## 775. Provenance and range
+
+The actual cells and their projection come from §§744 and 750.
+Section 770 gives the sharp coefficient one for general sources.
+Section 772 establishes the smaller coefficient for pure sources
+and provides an entangled attaining family. Sections 773–774
+extend the commuting example of §§765–768. The externally
+attested binary input is Ke Li, *Second-order asymptotics for
+quantum hypothesis testing*, Annals of Statistics 42 (2014),
+Theorem 2. The conditional collective effects use the actual qubit
+nulls and the two retained flag laws. The alternative symmetry
+here is a flag flip. The Jacobi KMS critical-angle theorems use
+different physical hypotheses. These new statements are ordinary
+mathematical proofs awaiting Lean formalization.
+[Ke Li, arXiv:1208.1400v3](https://arxiv.org/abs/1208.1400v3)
+
+## 追加锚（本行以下为增补区）
