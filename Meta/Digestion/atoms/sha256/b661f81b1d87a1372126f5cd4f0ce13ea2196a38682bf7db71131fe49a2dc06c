@@ -1,0 +1,4 @@
+## 825. Reference collapse at a nearly uniform retained source
+
+Keep the finite supported partial-trace model of §823. Use $X=\sqrt A$, $Y=\sqrt B$, and write the retained spectra as $(p_0,p)$ and $(q_0,q)$ with projections $P_0,P_1$ and $Q_0,Q_1$. The source log odds are $a=\log(p_0/p)$ and the reference log odds are $b=\log(q_0/q)$. In this section the column groups $j=0,1$ have representatives $g_j=\log(p_0/q_j)$ and two frequencies $g_j,g_j-a$. Their gap is $g_1-g_0=b$.
+
