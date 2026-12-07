@@ -2,5 +2,7 @@
 
 Use the six physical edges of §17 and the actual free-terminal
 Bob score from the prescribed zero start. Let $s_N$ be the
-rational slope in Theorem 21.1.
+rational slope in Theorem 21.1. Write $a=\sqrt2-1$,
+$b=a/2$, $h=R-b$, $A_0=1/3-b$, $C_0=-a/3$ and
+$D_0=(1-a)/3$ as in §23.
 

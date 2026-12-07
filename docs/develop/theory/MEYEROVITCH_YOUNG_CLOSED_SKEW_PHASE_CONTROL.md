@@ -1618,7 +1618,9 @@ specified primitive six-edge family of Question 6.1.
 
 Use the six physical edges of §17 and the actual free-terminal
 Bob score from the prescribed zero start. Let $s_N$ be the
-rational slope in Theorem 21.1.
+rational slope in Theorem 21.1. Write $a=\sqrt2-1$,
+$b=a/2$, $h=R-b$, $A_0=1/3-b$, $C_0=-a/3$ and
+$D_0=(1-a)/3$ as in §23.
 
 **Theorem 24.1 (All finite cutoffs in the six-edge family).**
 For every $R\ge1$ in $\mathbb Q(\sqrt2)$ and every integer
@@ -1720,20 +1722,27 @@ $$
 \gamma_N=(2r_E+1)\lambda-r_Eh-D_0 .
 $$
 
-The coefficient $h-2\lambda$ is positive. To see
-$\gamma_N>0$, both rates
-$(r_Ah+A_0)/(2r_A+1)$ and
-$(r_Eh+D_0)/(2r_E+1)$ increase with their respective
-count ratios. As $\delta_N$ increases, the first
-ratio $r_A$ decreases and the second $r_E$ increases.
-It suffices to compare the rates at $\delta_\infty$.
-The numerator of their difference with positive
-denominators is
-$(r_A-r_E)h+(2r_E+1)A_0-(2r_A+1)D_0$.
-At $R=1$ this is $8/3-11\sqrt 2/6>0$ and its
-slope in $R$ is positive. An unfinished physical
-$B$ edge contributes a bounded endpoint term.
-This proves the stated finite upper bound.
+The coefficient $h-2\lambda$ is positive since
+$h-2A_0=R-2/3+b>0$. Also $h-2D_0=R-2/3+a/6>0$.
+For $X=A_0,D_0$ the derivative of
+$(rh+X)/(2r+1)$ with respect to $r$ is
+$(h-2X)/(2r+1)^2>0$. As $\delta_N$ increases,
+$r_A$ decreases and $r_E$ increases. It suffices
+to compare the rates at $\delta_\infty$. There the
+numerator of their difference is
+
+$$
+(r_A-r_E)h+(2r_E+1)A_0-(2r_A+1)D_0
+=3a(R-1)+8/3-11\sqrt2/6>0.
+$$
+
+This shows $\gamma_N>0$. The constant zero-state
+Bob path is available through the final physical edge.
+If the prefix ends with $B_1$ and omits $B_2$, its
+bound gains $h$ and its duration increases by one,
+so the centered bound increases by exactly $h-\lambda$.
+This proves the stated finite upper bound including
+the free terminal.
 
 The two-letter mechanical period in §21 passes
 every physical test at cutoff $N$ and attains
