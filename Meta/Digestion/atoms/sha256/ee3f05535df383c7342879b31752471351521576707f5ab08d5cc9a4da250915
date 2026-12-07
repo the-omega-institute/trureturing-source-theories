@@ -1,0 +1,18 @@
+**Lemma 819.1 (Uniform central evaluation).** Put $M=1024$, $h=1/(10000M)$ and
+$$
+K=\max\left(\sqrt{864000\cdot32\pi e}\,h^{-3/2},
+              2\sqrt{128}\,\kappa_-(2)^{-1/2}\right),
+\qquad I=[h,2h]\cup[1,2].
+$$
+For $|\delta|\le1/100$, every real $x$, and complex $U,V$, let $F(t)=U(e^{itx}-1)-V(e^{it\delta}-1)$. Then
+$$
+\frac{|F(-i/2)|}{1+e^{x/2}}\le K
+\left(\int_I\kappa_-(t)|F(t)|^2dt\right)^{1/2}.
+$$
+
+*Proof.* For $|x|\le M$, rescale $t=hs$ and use the three Newton divided differences of $e^{i\theta s}$ at the node list $(0,h\delta,hx)$, indexed by order $j=0,1,2$. The original exponentials lie in their span, also when some nodes coincide, by the Newton formula. On $[1,2]$ the corresponding zero-node functions are $1,is,-s^2/2$. Their Gram has determinant $1/8640$ and trace less than $5$, so its smallest eigenvalue is at least $1/216000$. The simplex formula for each divided difference bounds its difference from the zero-node value by $2^{j+1}Mh/j!$ pointwise for $j=1,2$, and the order-zero difference vanishes. The norm of the perturbation of the synthesis map is at most $8Mh$. Thus its squared smallest singular value is at least $1/864000$.
+
+At $s=-i/(2h)$ the same simplex formula bounds the order-$j$ evaluation divided by $1+e^{x/2}$ by $e^{1/2}(2h)^{-j}/j!$. The Euclidean norm of these three evaluations is at most $e^{1/2}h^{-2}$. Also $\kappa_-(2h)\ge1/(32\pi h^2)$ by $\sinh(4\pi h)\le 8\pi h$. Combining these facts with the Gram bound and the time rescaling proves the first constant in $K$.
+
+For $|x|\ge M$, use $1,(e^{it\delta}-1)/\delta,e^{itx}$ on $[1,2]$, taking the divided difference at zero by continuity. The two central functions have Gram at least $I/64$ by the calculation in §812.1 and the two mixed terms have magnitudes at most $2/M$ and $4/M$ by integration by parts. Their full Gram is at least $I/128$. In these coordinates the coefficients of $F$ are $(-U,-\delta V,U)$. The normalized evaluation is at most $|U|+|\delta V|$, using $|e^{\delta/2}-1|\le|\delta|$ and $|e^{x/2}-1|\le1+e^{x/2}$. This proves the second constant. $\square$
+

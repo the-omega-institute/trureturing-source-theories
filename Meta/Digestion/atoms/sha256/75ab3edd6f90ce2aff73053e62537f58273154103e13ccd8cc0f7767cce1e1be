@@ -1,0 +1,13 @@
+**Theorem 819.2 (Merging asymptotic gap).** In the merging case of Theorem 815.1,
+$$
+\limsup\frac{e^2}{\Delta}
+\le 8-\frac{4}{1+4K^2},
+$$
+with the explicit $K$ of Lemma 819.1.
+
+*Proof.* The selected central group satisfies $D_{J,0}=e^{-x/2}F_-(-i/2)$ by direct substitution, using $U=A_C$ and $V=A_1$ in the lemma. Define $C$ entrywise on the selected central mask by $C=D_{J,0}/(1+e^{-x/2})$, and zero elsewhere. Lemmas 817.1 and 819.1 give $\|C\|_2^2\le K^2(\mathcal R+o(\Delta))$. The entrywise relation $X D_{J,0}=X C+e^{g_0/2}C Y$ therefore gives
+$$
+\|X D_{J,0}\|_1^2\le (4K^2+o(1))\mathcal R+o(\Delta)
+$$
+by Schatten Hölder and $g_0\to0$. The selected lowest cluster contributes $o(\sqrt\Delta)$ in trace norm by the midpoint bound and Lemma 814.1. Proposition 812.2 bounds the squared grouped discrepancy array by $(1+o(1))\mathcal L$, so the same disjoint-array argument as in Theorem 818.1 gives $\|G\|_2^2+\|D_{J,0}\|_2^2\le\mathcal L+o(\Delta)$ for $G=D_{J,+}-H_+$. Put $v=\|X D_{J,0}\|_1$ and $w=\|G\|_2$. Then $w^2+(1+1/(4K^2))v^2\le\Delta+o(\Delta)$. The trace expansion and weighted Cauchy–Schwarz yield the asserted coefficient. $\square$
+
