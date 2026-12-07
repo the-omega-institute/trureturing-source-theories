@@ -1627,3 +1627,68 @@ remain open.
 [Wu v1, Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54)
 
 ## 追加锚（本行以下为增补区）
+
+## 414. A trine obstruction at the double occupation interface
+
+In the physical setting of §411 let $P$ compress the block on
+$(0,5,3)$ to its two interface coordinates $(0,5)$. For three
+distinct positive eigenvalues $\lambda_i$, use the Fourier eigenvectors
+$u_i=(1,\omega^i,\omega^{2i})/\sqrt3$ in this block, where
+$\omega=e^{2\pi i/3}$ and $i\in\{0,1,2\}$.
+Let $A=\sum_i\lambda_i|u_i\rangle\langle u_i|$.
+
+**Theorem 414.1 (Obstruction to isospectral pair interpolation).**
+For every real $p>1$ with $p\ne2$, no distribution of isospectral
+blocks each supported on at most one off-diagonal occupation pair
+reproduces both $PA^{1/p}P^*$ and $PA^{1-1/p}P^*$ in expectation.
+On the three compressed eigenprojections the linear functional
+in the proof has an exact gap $1-\sqrt3/2$ from this interpolation
+class. At $p=3$ the example is physically normalized by taking
+$\lambda_i=(i+1)^3/72$ and assigning the remaining trace $1/2$
+to positive endpoint eigenvalues and singleton masses of §411.
+
+**Proof.** The compressed eigenprojections of the Fourier block
+are $M_i=(2/3)E_i$, where $E_i$ projects onto
+$(1,\omega^i)/\sqrt2$. Distinct directions have absolute overlap
+$1/2$. The linear functional
+$$
+\mathcal F(M_0,M_1,M_2)=\sum_i\operatorname{Tr}(E_iM_i)
+$$
+therefore takes the value $2$.
+
+For an isospectral comparison block let $N_i$ be its compressed
+eigenprojections. If its coherent pair is $(0,5)$, the two nonzero
+$N_i,N_j$ are orthogonal rank-one projections with $N_i+N_j=I$.
+Thus $\mathcal F(N)=1+\operatorname{Tr}((E_i-E_j)N_i)$, which
+is at most $1+\sqrt3/2$. The two eigenvalues of $E_i-E_j$ are
+$\pm\sqrt{1-|\langle e_i,e_j\rangle|^2}=\pm\sqrt3/2$, where
+$e_\ell=(1,\omega^\ell)/\sqrt2$. Equality in the comparison
+class is attained by choosing $N_i$ as its positive spectral
+projection and assigning the third eigenvalue to the spectator.
+For any other coherent pair all $N_i$ are diagonal in $(0,5)$,
+so $\mathcal F(N)=\tfrac12\sum_i\operatorname{Tr}N_i=1$.
+The upper bound persists under arbitrary mixing.
+
+For $a=1/p$, $b=1-1/p$, the three functions $1,x^a,x^b$
+are linearly independent on any three distinct positive points.
+Indeed the derivative of a nonconstant linear combination
+has at most one positive zero, since after removing its positive
+monomial factor it is affine in $x^{|a-b|}$. Rolle's theorem
+then gives the claim, and constant combinations are immediate.
+The compressed spectral projections are therefore recovered
+linearly from $I$, $PA^aP^*$ and $PA^bP^*$. Preserving both
+powers in expectation at fixed spectrum would preserve every
+$M_i$, contradicting the strict functional gap. $\square$
+
+The two powers in Theorem 414.1 contain the actual interface
+diagonals and the two coherences in $z$ of §411. The theorem
+excludes their simultaneous isospectral interpolation by one
+occupation pair. Determining the determinant sign using only
+the combined scalar deficit remains open.
+The compressed Fourier block is the standard qubit trine
+positive operator-valued measure. Its relation to projective
+simulability is literature-attested. The power-moment obstruction
+above uses this geometry in the actual CAR interface.
+[Oszmaniec et al., arXiv:1609.06139v2](https://arxiv.org/abs/1609.06139v2)
+
+## 追加锚（本行以下为增补区）
