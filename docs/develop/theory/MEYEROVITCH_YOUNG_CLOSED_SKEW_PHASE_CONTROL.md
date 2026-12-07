@@ -1413,3 +1413,108 @@ bound in §20, whose upper bound includes the $C,D$ macros.
 [Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
 
 ## 追加锚（本行以下为增补区）
+
+## 22. The first finite cutoff separates the full and two-letter games
+
+Keep the six physical edges and free Bob endpoints of §17.
+Let $h=R-b$, $A_0=1/3-b$ and $D_0=(1-a)/3$ as in §§18 and 21.
+
+**Theorem 22.1 (Exact full-game value at the first nontrivial cutoff).**
+For every $R\in\mathbb Q(\sqrt2)$ with $R\ge1$, the full game has
+$L_N=h/2$ for $1\le N\le 8$ and
+$L_9=(4h+D_0)/9$. At cutoff nine the period
+$(B_1B_2)^4D$ attains this value from the literal zero score row
+and has an actual limiting rate over all physical horizons.
+At that cutoff the two-letter value is smaller by $a/54>0$.
+
+**Proof.** The constant zero-state Bob walk bounds the score
+by the sum of the four diagonal macro fees, with a bounded
+final correction for an unfinished $B$. The rank-one reset
+edge is forbidden even at cutoff one. Each one-step macro
+fee is strictly below $h/2$ for $R\ge1$. The $B$ macro costs
+two physical steps and pays $h$. Its straight repetition
+attains $h/2$ at every cutoff up to eight by Theorem 21.1.
+
+The factor containing five consecutive $B_1$ edges from
+the first $B_1$ through the fifth has length nine and is
+rank one. The padding is the identity on these products,
+and the $B^5$ rank-one criterion follows from §21 since
+$5b>1$. Thus in any finite prefix at cutoff nine the number
+of completed $B$ macros is at most $4(j+1)$, where $j$ is
+the number of one-step macros. Each of those one-step fees
+is at most $D_0$ since $D_0-A_0=a/6>0$ and $D_0-C_0=1/3$.
+For $\lambda=(4h+D_0)/9$, the centered diagonal fee on
+$b'$ completed $B$ macros and $j$ one-step macros is at most
+$(h-2\lambda)(b'-4j)$. This is bounded above uniformly in
+the length since $h-2\lambda=(h-2D_0)/9>0$.
+
+To check the attaining period, consider its nine cyclic
+factors of length nine. Its shorter factors lie inside these,
+and multiplying on either side of a rank-one matrix by a
+finite min-plus matrix preserves rank one. It suffices to
+check the nine maximal factors. The padding $B_2$ has
+diagonal zero and off-diagonal eight. It is absorbed on
+either side of $B_1$ or $D$ since each corresponding row
+and column span is less than eight. The nine products
+therefore reduce to $B^i D B^{4-i}$ for $i=0,\ldots,4$.
+The scalar fee in each matrix can be removed for a
+projective computation. The normalized matrices are
+
+$$
+N_B=
+\begin{pmatrix}
+0&a+1/2&1\\
+0&a&1+b\\
+0&a+1&b
+\end{pmatrix},\qquad
+N_D=
+\begin{pmatrix}
+0&a&1\\
+a-1&a-1&1\\
+0&a&0
+\end{pmatrix}.
+$$
+
+For $N_B^i N_D N_B^{4-i}$, the column difference
+$M(j,2)-M(j,0)$ in rows $j=0,2$ is as follows.
+
+| $i$ | Row $0$ | Row $2$ |
+| --- | --- | --- |
+| $0$ | $1$ | $4b$ |
+| $1$ | $1$ | $4b$ |
+| $2$ | $1$ | $4b$ |
+| $3$ | $1$ | $4b$ |
+| $4$ | $1$ | $4b$ |
+
+For the first row, either initial letter sends $y$ to one.
+Subsequent $B$ steps send every input $y\ge1$ to one.
+An interior $D$ can only increase that input, and a final
+$D$ preserves it since the preceding four $B$ steps set
+$x=a+1/2>1-a$. If
+$D$ is first, its row $2$ gives $y=0$, and four $B$ steps
+give $4b$. If $B$ is first, its row $2$ gives $(x,y)=(a+1,b)$.
+At each possible subsequent position of $D$, the incoming
+$x$ is at least $a+1/2>1-a$. Formula (18.1) then preserves
+$y$ through $D$. The four $B$ steps together give $4b$.
+Thus the displayed minor difference is $1-4b=3-2\sqrt2>0$
+in every cyclic factor. All shorter factors pass as well.
+
+For the literal zero-score start and across all completed
+periods, the $B$ steps add exactly $h$ to the state-zero
+score and make both projective coordinates nonnegative.
+Four such steps give $x=a+1/2$, regardless of the incoming
+nonnegative coordinates. The $D$ step therefore adds
+exactly $D_0$ to the state-zero score. That score remains
+the free-terminal minimum. Bounded end corrections show
+that the score divided by physical length tends to
+$\lambda$. Theorem 21.1 gives $L_9^{AB}=(4h+A_0)/9$.
+Their difference is $(D_0-A_0)/9=a/54$. $\square$
+
+The exact rank-one test reads the same min-plus matrices
+as the offline game. In particular projecting the full
+finite cutoffs onto the $A,B$ subclass loses the value
+already at the first cutoff that excludes unrestricted
+$B$ repetition.
+[Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）

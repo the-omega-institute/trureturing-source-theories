@@ -1,0 +1,66 @@
+**Theorem 22.1 (Exact full-game value at the first nontrivial cutoff).**
+For every $R\in\mathbb Q(\sqrt2)$ with $R\ge1$, the full game has
+$L_N=h/2$ for $1\le N\le 8$ and
+$L_9=(4h+D_0)/9$. At cutoff nine the period
+$(B_1B_2)^4D$ attains this value from the literal zero score row
+and has an actual limiting rate over all physical horizons.
+At that cutoff the two-letter value is smaller by $a/54>0$.
+
+**Proof.** The constant zero-state Bob walk bounds the score
+by the sum of the four diagonal macro fees, with a bounded
+final correction for an unfinished $B$. The rank-one reset
+edge is forbidden even at cutoff one. Each one-step macro
+fee is strictly below $h/2$ for $R\ge1$. The $B$ macro costs
+two physical steps and pays $h$. Its straight repetition
+attains $h/2$ at every cutoff up to eight by Theorem 21.1.
+
+The factor containing five consecutive $B_1$ edges from
+the first $B_1$ through the fifth has length nine and is
+rank one. The padding is the identity on these products,
+and the $B^5$ rank-one criterion follows from §21 since
+$5b>1$. Thus in any finite prefix at cutoff nine the number
+of completed $B$ macros is at most $4(j+1)$, where $j$ is
+the number of one-step macros. Each of those one-step fees
+is at most $D_0$ since $D_0-A_0=a/6>0$ and $D_0-C_0=1/3$.
+For $\lambda=(4h+D_0)/9$, the centered diagonal fee on
+$b'$ completed $B$ macros and $j$ one-step macros is at most
+$(h-2\lambda)(b'-4j)$. This is bounded above uniformly in
+the length since $h-2\lambda=(h-2D_0)/9>0$.
+
+To check the attaining period, consider its nine cyclic
+factors of length nine. Its shorter factors lie inside these,
+and multiplying on either side of a rank-one matrix by a
+finite min-plus matrix preserves rank one. It suffices to
+check the nine maximal factors. The padding $B_2$ has
+diagonal zero and off-diagonal eight. It is absorbed on
+either side of $B_1$ or $D$ since each corresponding row
+and column span is less than eight. The nine products
+therefore reduce to $B^i D B^{4-i}$ for $i=0,\ldots,4$.
+The scalar fee in each matrix can be removed for a
+projective computation. The normalized matrices are
+
+$$
+N_B=
+\begin{pmatrix}
+0&a+1/2&1\\
+0&a&1+b\\
+0&a+1&b
+\end{pmatrix},\qquad
+N_D=
+\begin{pmatrix}
+0&a&1\\
+a-1&a-1&1\\
+0&a&0
+\end{pmatrix}.
+$$
+
+For $N_B^i N_D N_B^{4-i}$, the column difference
+$M(j,2)-M(j,0)$ in rows $j=0,2$ is as follows.
+
+| $i$ | Row $0$ | Row $2$ |
+| --- | --- | --- |
+| $0$ | $1$ | $4b$ |
+| $1$ | $1$ | $4b$ |
+| $2$ | $1$ | $4b$ |
+| $3$ | $1$ | $4b$ |
+| $4$ | $1$ | $4b$ |
