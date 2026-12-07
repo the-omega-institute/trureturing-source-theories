@@ -1,0 +1,135 @@
+**Theorem 24.1 (All finite cutoffs in the six-edge family).**
+For every $R\ge1$ in $\mathbb Q(\sqrt2)$ and every integer
+$N\ge10$,
+
+$$
+L_N=L_N^{AB}=\frac{(1-s_N)h+s_N A_0}{2-s_N}.
+$$
+
+The periodic mechanical word from §21 attains this rate at
+the physical durations. For each such $N$ there is also a
+strict surcharge per $C$ or $D$ in the uniform upper bound
+on the actual score of any admissible prefix.
+
+**Proof.** Fix $N$ and choose an optimizing pair
+$p_*=\lfloor q_*b\rfloor>0$ in Theorem 21.1.
+Take $q_*$ to be the least denominator having this
+numerator, so $q_*=\lceil p_*/b\rceil$. This choice preserves
+eligibility since $d(q)=2q-\lfloor qb\rfloor$ increases,
+and improves the ratio if the original denominator was
+larger. Write
+
+$$
+\delta_N=5-q_*/p_*,
+\qquad \delta_\infty=5-1/b=3-2\sqrt 2 .
+$$
+
+The eligible ratio $1/5$ at cutoff nine and irrationality
+give $0\le\delta_N<\delta_\infty$.
+
+Write the complete physical prefix as alternating runs of
+$B$ and single letters from $\{A,C,D\}$, allowing empty runs.
+As in §23 the run lengths $b_j$ are at most four, and their
+deficits $d_j=4-b_j$ satisfy $d_j+d_{j+1}\ge4$ across
+each $C$ or $D$. Within a block of runs separated solely by
+$A$, consider any $p$ consecutive runs for $1\le p\le p_*$.
+Set $q_p=\lceil p/b\rceil$. Then $\lfloor q_pb\rfloor=p$
+and $d(q_p)\le d(q_*)\le N$. If these runs have at least
+$q_p-p+1$ copies of $B$, their span has a $q_p$-macro
+window with at most $p-1$ letters $A$. The shortest
+positive-excess subword argument of §21 supplies a
+rank-one physical factor of length at most $d(q_p)$.
+Thus the sum of their deficits is at least $5p-q_p$.
+
+In particular a block of $p_*$ runs has deficit at least
+$\delta_N p_*$. Split any block of $\ell$ runs separated
+by $A$ into these full blocks and one remainder $p<p_*$.
+For $p>0$ the remainder deficit is at least
+$5p-q_p>\delta_\infty p-1\ge\delta_Np-1$.
+An empty remainder has no cost. We obtain the uniform
+bound $\delta_N\ell-1$ on any such block's deficit.
+
+Now partition the whole run sequence into maximal
+blocks separated internally by $A$. Count the blocks
+having length at least two by $r$, and count all $A$
+letters by $A'$. In each of the $r$ blocks discard its
+two boundary runs for the interior estimate above.
+For a block of length $\ell$ the interior then has
+deficit at least $\delta_N(\ell-1)-(1+\delta_N)$.
+All $A$ separators occur inside these $r$ blocks,
+so the total interior deficit is at least
+$\delta_N A'-(1+\delta_N)r$.
+
+On the remaining runs, retain the edges across
+$C,D$ separators. The resulting graph consists of
+chains and isolated runs. Let $e$ count its edges
+and $o$ count the chains with an odd number of edges.
+In a chain with $k$ edges, alternate edges give a
+matching of size $\lceil k/2\rceil$. Every matched
+edge contributes at least four to the sum of its
+two endpoint deficits. The sum of the boundary
+deficits is therefore at least $2e+2o$.
+Between consecutive blocks counted by $r$ lies at
+least one distinct chain, and each even chain has
+at least two edges. Hence $r-1\le(e+o)/2$.
+Combining the interior and boundary bounds gives
+
+$$
+\sum_j d_j\ge
+\delta_N A'+\frac{3-\delta_N}{2}e-(1+\delta_N).
+$$
+
+The omitted coefficient of $o$ is $(3-\delta_N)/2>0$.
+There are $A'+e+1$ original runs, yielding a uniform
+bound on the number $B'$ of complete $B$ macros,
+
+$$
+B'\le r_A A'+r_E e+5+\delta_N,
+\qquad r_A=4-\delta_N,\quad r_E=(5+\delta_N)/2 .
+$$
+
+Put $\lambda=(r_A h+A_0)/(2r_A+1)$, which equals the
+formula in the theorem. The legal constant Bob walk
+bounds the score by $hB'+A_0A'+D_0 e$. Subtracting
+$\lambda(2B'+A'+e)$ and applying the count bound gives
+$(h-2\lambda)(5+\delta_N)-\gamma_N e$ with
+
+$$
+\gamma_N=(2r_E+1)\lambda-r_Eh-D_0 .
+$$
+
+The coefficient $h-2\lambda$ is positive since
+$h-2A_0=R-2/3+b>0$. Also $h-2D_0=R-2/3+a/6>0$.
+For $X=A_0,D_0$ the derivative of
+$(rh+X)/(2r+1)$ with respect to $r$ is
+$(h-2X)/(2r+1)^2>0$. As $\delta_N$ increases,
+$r_A$ decreases and $r_E$ increases. It suffices
+to compare the rates at $\delta_\infty$. There the
+numerator of their difference is
+
+$$
+(r_A-r_E)h+(2r_E+1)A_0-(2r_A+1)D_0
+=3a(R-1)+8/3-11\sqrt2/6>0.
+$$
+
+This shows $\gamma_N>0$. The constant zero-state
+Bob path is available through the final physical edge.
+If the prefix ends with $B_1$ and omits $B_2$, its
+bound gains $h$ and its duration increases by one,
+so the centered bound increases by exactly $h-\lambda$.
+This proves the stated finite upper bound including
+the free terminal.
+
+The two-letter mechanical period in §21 passes
+every physical test at cutoff $N$ and attains
+$\lambda$ from zero with the actual terminal
+minimum. Together the bounds give the formula
+at every $N\ge10$. $\square$
+
+The cutoffs $N\le9$ are given by §22, so the
+entire finite-cutoff sequence of the primitive
+six-edge family is now explicit. Every cutoff
+admits exact comparisons in the ordered
+quadratic field, including equality.
+[Meyerovitch and Young, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
