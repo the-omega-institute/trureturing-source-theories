@@ -1,0 +1,40 @@
+**Proposition 895.1 (Sharp order of the compressed reverse resolvent bound).** In Lemma 894.1 write $M=\max(|\log c|,|\log C|)$. Its lower bound can be taken at least $c_1/(1+M)$ with an absolute $c_1>0$. For the physical tails in Theorem 894.2 as $\kappa\uparrow1$, the smallest squared norm of the compressed resolvent on a unit low retained input can have order $1/\log(1/(1-\kappa))$, even under the deep-tail and exact retained-marginal conditions. An actual reverse bridge in the same tail family attains this order in the bottom Schur contribution relative to its squared bridge budget.
+
+*Proof.* With $k$ and the unitary transform of Lemma 894.1, take an absolute $s_0\in(0,1/2]$ so that $|\widehat k(s)|\ge|\widehat k(0)|/2$ for $|s|\le s_0$. Keep the interval $|s|\le s_0/(1+M)$ in the Plancherel integral. On this interval both the Fourier weight and the norm of the compressed unitary on a unit vector have positive absolute lower bounds. This gives $c_1/(1+M)$.
+
+For the matching order, take $N_*=\operatorname{diag}(e^{-j})_{0\le j<n}$ and the unit vector $v=n^{-1/2}(1,\ldots,1)$. Compress to its span and use the orthogonal complement as the high space. For $\phi(x)=x/(2\sinh(x/2))$ with $\phi(0)=1$, scalar integration gives
+$$
+\int_0^\infty
+\big|\langle v,\sqrt{N_*}(N_*+\xi I)^{-1}v\rangle\big|^2\,d\xi
+=\frac{1}{n^2}\sum_{i,j=0}^{n-1}\phi(i-j).
+$$
+Indeed for positive unequal $\lambda,\mu$ the integral of
+$\sqrt{\lambda\mu}/[(\lambda+\xi)(\mu+\xi)]$ is
+$\log(\lambda/\mu)/(2\sinh(\log(\lambda/\mu)/2))$, with continuous value one at equality. The sum is between $1/n$ and $C/n$ because all terms are positive and $\sum_{j\in\mathbb Z}\phi(j)<\infty$.
+
+Let $A_*$ be the high principal block and $d_*=\langle v,N_*v\rangle$ the low scalar block. If $w$ is the high-to-low off-diagonal column in the block decomposition, its relative coherence squared is $\kappa_n^2=w^*A_*^{-1}w/d_*$. The exact low Schur complement gives
+$$
+1-\kappa_n^2=\frac{1}{d_*\langle v,N_*^{-1}v\rangle}\asymp n^2e^{-n}.
+$$
+Here the first scalar factor is of order $1/n$ and the inverse moment is of order $e^n/n$ by their geometric sums. Thus $\log(1/(1-\kappa_n))\asymp n$.
+
+To obtain a physical tail with equal high and low environment dimensions, add $n-2$ positive uncoupled low directions of eigenvalue $d_*/n^2$ each. Let $d_{\mathrm{tot}}$ be the trace of this extended low block and put $h^2=d_{\mathrm{tot}}/\operatorname{Tr}A_*\asymp1/n$. Identify the high and low environment spaces by taking the high basis vector paired with $v$ orthogonal to the unique coupled high vector $w$. This makes the retained off-diagonal trace vanish. Scale the entire tail operator by $n^{-2}$, put $A_0=n^{-2}A_*$, and take $B_0$ to be the extended low block divided by $h^2n^2$. Then $\operatorname{Tr}A_0=\operatorname{Tr}B_0=r\to0$ and $\|A_0\|/h^2=O(1/n)$. Padding leaves the compressed resolvent norm on $v$ unchanged, and overall scaling leaves its $\xi$ integral unchanged by substitution. Relative coherence is also unchanged. This realizes the upper bound of the same logarithmic order on physical tails.
+
+For the actual bottom contribution, keep this $N$ and take a two-dimensional retained main block, with one environment label. Use the product reference main block $M=(1-r)\operatorname{diag}(1,h^2)$ in the normalization of $B/(1-q)$. Let $u$ be the unit high main vector and choose the reverse bridge $V=th g\,|u\rangle\langle v|$, with $g^2=\langle v,B_0v\rangle$. This is $J_b=|u\rangle\langle v|$ on the low physical tail, of Hilbert–Schmidt norm one, and $J_f=0$. The reference bridge has zero retained partial trace since it connects orthogonal environment labels. The relative reference bridge bound is $O(t/\sqrt{1-\kappa_n})$ by $N\ge(1-\kappa_n)\operatorname{diag}(A_0,h^2B_0)$. Choose positive $t=t_n\to0$ with $t_n/\sqrt{1-\kappa_n}\to0$. The full reference is then faithful, and its relative normalization has exact retained marginal $Q$.
+
+Fix a faithful retained source $P$ as in the main chart. On the tail choose the actual source block $A_T=G_T^*G_T$ with $G_T=\sqrt P Q^{-1/2}\sqrt{B_T}$. Its trace is $r$ since $B_T$ has retained marginal $rQ$. Take source cross block zero and source main block $(1-r)P_G$, with $P_G=(P-\operatorname{Tr}_D A_T)/(1-r)$. This is faithful for small $r$ and gives exact total retained marginal $P$. It fits the one-environment-label main chart with source perturbation zero.
+
+With $F_\xi=M+\xi I-V(N+\xi I)^{-1}V^*$ as in §891 and $W_\xi=F_\xi^{-1/2}V(N+\xi I)^{-1}$, the actual bottom contribution is
+$$
+\int_0^\infty\operatorname{Tr}(A_T W_\xi^*W_\xi)\,d\xi
+=t^2 h^2 g^2 \int_0^\infty
+\langle u,F_\xi^{-1}u\rangle
+\|G_T(N+\xi I)^{-1}v\|^2\,d\xi .
+$$
+The high main coefficient is bounded above uniformly in $\xi$ and below by a positive constant for $\xi\le1$, using the rank-one high main Schur correction and the choice of $t_n$. Write $S_\xi=\sqrt N(N+\xi I)^{-1}$ and let $\Pi_H,\Pi_L$ be the physical retained tail projections. The fixed positive spectral bounds on $P$ give
+$$
+h^2\|G_T(N+\xi I)^{-1}v\|^2
+\asymp h^2\|\Pi_H S_\xi v\|^2+\|\Pi_L S_\xi v\|^2 .
+$$
+The full uncompressed integral is $\int_0^\infty\|S_\xi v\|^2\,d\xi=1$ by spectral calculus. The low compressed integral has order $1/n$ by the computed sum. Its part over $\xi>1$ has size at most $\|N\|=O(n^{-2})$. Since $h^2\asymp1/n$, the actual bottom contribution is bounded above and below by constant multiples of $t^2g^2/n$. This proves the stated sharpness for the reverse Schur payment. $\square$
+
