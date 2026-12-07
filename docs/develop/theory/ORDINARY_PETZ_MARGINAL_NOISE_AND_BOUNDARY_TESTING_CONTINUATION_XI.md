@@ -3164,3 +3164,73 @@ For changing the slope, realize the real coherent family in the unitarily equiva
 The partial trace of the added cross block vanishes, giving the stated retained output. For $M_n\to\infty$, use the same $k$ separated labels for all large $n$, as in Corollary 873.2. Their limiting lower bound $1-2/k$ on the common reverse deficiency applies to the full interval for each $k$. Letting $k$ grow proves the result. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 875. Two directions of reference coupling at a product background
+
+**Theorem 875.1 (Two-way bridge bound at arbitrary spectral depth).** Let $P$ be a fixed faithful retained qubit and let $u,v$ be an orthonormal pair as in §865. On the fixed main space take $S=c\tau_t$ with uniformly positive spectral bounds and trace $c=1-r$. On the finite tail space take $D>0$ of trace $r$, with arbitrary dimension and smallest eigenvalue. The source is $A=A_0+X+X^*$ with $A_0=P\otimes(S\oplus D)$ and arbitrary physical cross block $X$ between the environment windows. In the reference $B/(1-q)$ take the product pinching with retained diagonal blocks $S\oplus D$ and $h^2(S\oplus D)$, where $q=h^2/(1+h^2)$. Add the two disjoint bridges
+$$
+V_f=th J_f\sqrt D\ \text{from }uD\text{ to }vG,\qquad
+V_b=th J_b\sqrt D\ \text{from }vD\text{ to }uG .
+$$
+Assume both $J_f,J_b$ have bounded Hilbert–Schmidt norm. Then for all relative rates of $t,h,r\downarrow0$, along positive loss,
+$$
+\limsup \frac{e^2}{\Delta}\le4\gamma,\qquad
+\gamma=\frac{\|Pv\|^2}{\langle v,Pv\rangle}.
+$$
+The coefficient is sharp over this chart. With only $V_b$ present, the ratio tends to zero.
+
+*Proof.* The two active reference subspaces are orthogonal and the relative norm of each off-diagonal bridge from its product diagonal is $O(t)$. Hence the reference is faithful eventually. Partial trace of either cross block vanishes, so the source and reference have retained marginals $P$ and $Q$ respectively. Denote $\pi_v=\langle v,Pv\rangle$, $\pi_u=\langle u,Pu\rangle$, the eigenvalues of $S,D$ by $s_i,d_j$, and set $b_f=J_f\sqrt D$, $b_b=J_b\sqrt D$. Write $\ell_{ij}=\log(s_i/d_j)-a_P$ with $a_P$ from Theorem 868.1 and $\ell_*=\min_{ij}\ell_{ij}\to\infty$. By Lemma 867.1 the pinched-source entropy lower bound is the same $\mathscr Q(X)$ as in §868.
+
+In each environment block use the retained inner product $\operatorname{Tr}(Y^*P^{-1}Z)$. The directions $P|v\rangle\langle u|$ and $P|u\rangle\langle v|$ are orthogonal because their right vectors are orthogonal. Their squared norms are $\pi_v,\pi_u$. Decompose $X$ in these directions with scalar components $z_{f,ij},z_{b,ij}$ and a perpendicular component $X^\perp$. The source term $\mathscr Q$ splits exactly accordingly. The loss is $D(A\Vert A_0)+\operatorname{Tr}(A(\log B_0-\log B))$ with the pinched product reference $B_0$. The two logarithmic corrections are supported on the separate active spaces.
+
+On $vG\oplus uD$, use Lemma 871.1 paired with the positive source compression. The first diagonal term and linear mixed pairing, combined with the forward source component, give exactly the parallel completed energy $\mathscr E_f$ of §868. Here and below the perpendicular and reverse source costs are kept separate from $\mathscr E_f$. With $\sigma_f=t\|M_f\|_2$ and $(M_f)_{ij}=(b_f)_{ij}/(\sqrt{d_j}+h\sqrt{s_i})$, §868 gives $\sigma_f^2\le C\mathscr E_f$ and
+$$
+2\|X_f-T_f\|_1\le 2\sqrt{c\gamma(1+9/\ell_*)}\sqrt{\mathscr E_f},
+\qquad (T_f)_{ij}=t\sqrt{s_i}(M_f)_{ij}P|v\rangle\langle u|.
+$$
+Here $X_f$ is the forward projection of $X$.
+
+On $uG\oplus vD$, keep both of the second-order diagonal terms in the reference logarithm. Let $A_\xi=S+\xi I$, $D_\xi=h^2D+\xi I$, $E_\xi=V_bD_\xi^{-1}V_b^*$, and $F_\xi=A_\xi-E_\xi$. Then $(1-Ct^2)A_\xi\le F_\xi\le A_\xi$. The inverse identity in Lemma 871.1 gives the top quadratic and the additional top diagonal $G_\xi G_\xi^*$ with $G_\xi=A_\xi^{-1}E_\xi F_\xi^{-1/2}$. The bottom inverse difference is $W_\xi^*W_\xi$ with $W_\xi=F_\xi^{-1/2}V_bD_\xi^{-1}$. It is bounded below by its quadratic version with $F_\xi^{-1}$ replaced by $A_\xi^{-1}$. The nonlinear mixed remainder is $-G_\xi W_\xi$. We can retain the stated lower bound for the bottom diagonal and absorb the nonlinear mixed remainder into the additional top term. In detail,
+$$
+\int_0^\infty W_\xi^*W_\xi\,d\xi\le Ct^2 I
+$$
+by $F_\xi^{-1}\le C/(1+\xi)$, $J_b^*J_b\le CI$ and $h^2d_j\int_0^\infty(h^2 d_j+\xi)^{-2}d\xi=1$. Pair the mixed remainder with $X_{uv}$, the retained $u,v$ entry of $X$. Cauchy–Schwarz with $S^{1/2}G_\xi$ and $W_\xi X_{uv}^* S^{-1/2}$, followed by completion against $\pi_u\int\|S^{1/2}G_\xi\|_2^2$, gives a loss at most $Ct^2\|X_{uv}\|_2^2$.
+
+To evaluate the reverse quadratic, put $y=h^2d_j/s_i$, $a=th(b_b)_{ij}$ for each $(i,j)$, and use $f,g$ of §868. Its top diagonal trace is $\pi_u |a|^2g(y)/s_i$, and the linear mixed coefficient is $a f(y)/s_i$. The bottom quadratic trace is
+$$
+\pi_v\frac{t^2|(b_b)_{ij}|^2}{s_i}
+\int_0^\infty\frac{dx}{(1+x)^2(1+yx)}.
+$$
+These are obtained by substituting $\xi=s_i x$ and $\xi=h^2d_j x$ on the respective diagonal terms. Let $\mathscr E_b$ be their sum with the reverse source cost and its signed linear pairing. Completing in each $z_{b,ij}$ gives center $a f(y)/\ell_{ij}$ and residual coefficient
+$$
+\pi_u\frac{|a|^2}{s_i}\left(g(y)-f(y)^2/\ell_{ij}\right)
++\pi_v\frac{t^2|(b_b)_{ij}|^2}{s_i}
+\int_0^\infty\frac{dx}{(1+x)^2(1+yx)}.
+$$
+The integral tends to one uniformly because $y\le C h^2 r$. Set $\Lambda=\log(1/h^2)$ and $K=-\log y=\ell_{ij}+\Lambda+a_P$. For all sufficiently small parameters $g(y)\ge K-1$ and $f(y)\le K+1$, so
+$$
+g(y)-f(y)^2/\ell_{ij}
+\ge-(\Lambda+a_P+3)-(\Lambda+a_P+1)^2/\ell_{ij}.
+$$
+Multiplying this bound by $h^2$ gives $o(1)$ uniformly in $i,j$. Thus $\mathscr E_b$ controls $\sigma_b^2=t^2\|b_b\|_2^2$ and the whole reverse weighted squared distance to its center. The center has Hilbert–Schmidt norm at most $C h(1+\Lambda)\sigma_b$, using the formula and $\ell_*\ge1$ eventually. This and the weighted distances give $\|X_b\|_1=o(\sqrt{\mathscr E_b})$ because the main dimension is fixed. The perpendicular source cost gives $\|X^\perp\|_1\le C\sqrt{\mathscr Q(X^\perp)/\ell_*}$. Also $X_{uv}$ depends only on the reverse component, since the other retained directions are orthogonal to $P|u\rangle\langle v|$. Consequently for $\mathscr E=\mathscr E_f+\mathscr E_b+\mathscr Q(X^\perp)$ the preceding entropy bounds yield
+$$
+\Delta\ge\mathscr E-Ct^2\|X_{uv}\|_2^2\ge (1-o(1))\mathscr E .
+$$
+
+It remains to compare the recovered state, for which the two square-root blocks are still separate before multiplication by $P$. The forward normalized root, with the root correction measured in Hilbert–Schmidt norm, has total defect $O(\sigma_f)$ from the corresponding product root. Its leading returned cross block is $T_f$ and the error in the return around that product is $O((t+h)\sigma_f)$ by the proof of Theorem 868.1. The reverse mixed root in its upper row has norm $O(h\sigma_b)$ and in its lower row after division by $h$ has norm $O(\sigma_b)$. Indeed the integral weight for the mixed resolvent is $\sqrt{\xi}$ and each column uses
+$$
+\int_0^\infty\frac{\sqrt{\xi}\,d\xi}{(1+\xi)(h^2d_j+\xi)}
+=\frac{\pi_{\rm circ}}{1+h\sqrt{d_j}}.
+$$
+Here $\pi_{\rm circ}$ is the circle constant. The main diagonal square-root correction has trace norm $O(t^2h^2\|b_b\|_2^2)$, using the integral with $(1+\xi)^{-2}(h^2d_j+\xi)^{-1}$. The tail diagonal correction after division by $h$ has trace norm at most
+$$
+C t^2h\sum_j\|(b_b)_{\cdot j}\|_2^2
+       \int_0^\infty\frac{\sqrt{\xi}\,d\xi}{(h^2d_j+\xi)^2}
+\le C t^2\sum_j \|(b_b)_{\cdot j}\|_2^2/\sqrt{d_j}
+\le Ct\sigma_b .
+$$
+These diagonal bounds follow from positivity of the diagonal resolvent differences and $F_\xi^{-1}\le C/(1+\xi)$. The final inequality uses $\sum_j\|(b_b)_{\cdot j}\|_2^2/d_j=\|J_b\|_2^2$. In the return product the reverse lower mixed row meets the product root on the tail, which has operator norm at most $\sqrt r$. The upper mixed row contributes $O(h\sigma_b)$ there by Schatten Hölder. Therefore the reverse linear return correction has trace norm $O((t+h+\sqrt r)\sigma_b)$, including the diagonal corrections. The quadratic mixed products of the two normalized-root defects cost $O((\sigma_f+\sigma_b)^2)=O(t(\sigma_f+\sigma_b))$. The full return is consequently $A_0+T_f+T_f^*$ up to $o(\sqrt{\mathscr E})$ in trace norm.
+
+Combining the forward residual bound with the negligible reverse and perpendicular source components gives $e\le(2\sqrt\gamma+o(1))\sqrt{\mathscr E}$, which proves the assertion. If $V_f=0$, the forward source term has only its weighted quadratic and is also negligible at the same scale. The attaining sequence in §865 has $V_b=0$ and belongs to this chart. $\square$
+
+## 追加锚（本行以下为增补区）
