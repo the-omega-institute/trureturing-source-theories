@@ -1,0 +1,51 @@
+**Corollary 75.1 (A uniform logarithmic-cardinality regime).** Fix $h\in(0,1]$, $0<\epsilon\le1$, and $C_0<\infty$. Choose any
+
+$$
+0<c_0\le\frac{\epsilon}{4\log A_h}.
+$$
+
+Uniformly over all supplies and priors with
+
+$$
+B_T\le C_0T^{1-\epsilon},\qquad
+1\le m_T\le c_0\log(T+1),
+\tag{75.1}
+$$
+
+condition (74.1) holds for all sufficiently large $T$, and
+
+$$
+\begin{aligned}
+A_h^{m_T}&\le(T+1)^{\epsilon/4},\\
+L_T:=A_h^{m_T}\bigl(B_T+m_T\log(T+1)\bigr)
+&=O_{h,\epsilon,C_0}(T^{1-\epsilon/2})=o(T).
+\end{aligned}
+\tag{75.2}
+$$
+
+Consequently, for every $q>0$,
+
+$$
+F_{\mathcal S_T}(q)
+\le\frac{q^2}{4}\exp[-ET+O_{h,\epsilon,C_0}(T^{1-\epsilon/2})],
+\tag{75.3}
+$$
+
+with the same overlap correction for the real collective support test and for $K_{\mathcal S_T}$. The carrier refinement gives
+
+$$
+E_{{\rm car},T}=e_T+O_{h,\epsilon,C_0}(T^{-\epsilon/4}).
+\tag{75.4}
+$$
+
+In particular, $m_T=\lfloor c_0\log(T+1)\rfloor$ is allowed and satisfies $m_T\sim c_0\log T$. The factor $A_h^{m_T}$ has the displayed polynomial growth; the full overlap correction $\exp(C_hL_T)$ is subexponential.
+
+**Proof.** The first line of (75.2) follows by exponentiation. The second is bounded by a fixed constant times
+
+$$
+T^{1-3\epsilon/4}+T^{\epsilon/4}\log^2(T+1)
+=O_\epsilon(T^{1-\epsilon/2}).
+$$
+
+Both terms obey this bound for $0<\epsilon\le1$. Thus $L_T/T\to0$ uniformly in (75.1), proving eventual (74.1). Apply (74.2)–(74.3). $\square$
+

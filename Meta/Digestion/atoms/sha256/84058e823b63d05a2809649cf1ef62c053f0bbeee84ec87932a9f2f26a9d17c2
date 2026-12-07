@@ -1,0 +1,22 @@
+**Theorem 77.1 (Growth in separated carriers).** Suppose each class has at most $m$ distinct atoms and has a partition into clusters with shortest carrier arcs in the inner charts of §74. Write $d$ for the largest physical diameter of these arcs and $\gamma$ for the smallest distance between distinct carriers in the same class. If neither class has two carriers, the separation condition below is vacuous. Assume that a true block has length at least $3(m-1)+2$ and, for a sufficiently large $K_h$, that
+$$
+(T-B)\gamma^2\ge K_h(H_m+Td^2).
+$$
+The actual range projections, common floor, energy and support test satisfy (74.3) with
+$$
+\mathcal P_{T,m}=\exp[-E_{\rm car}T+C_h(H_m+Td^2)].
+$$
+The constants depend only on the fixed contrast. In particular, for finitely many shrinking carriers tending to distinct limiting centers in each class, $m=o(T/\log(T+1))$, $B=o(T)$, and one sufficiently long block, the conclusions of Theorem 76.1 hold with the same prior-mass hypotheses.
+
+Proof. For each cluster the true window and (74.4)–(74.13) give its frame in the original sector. Between distinct same-class carriers, (74.8) and (74.17) give the normalized block estimate
+$$
+\exp[C_h(H_m+Td^2)-c_h(T-B)\gamma^2].
+$$
+The separation condition makes this at most $e^{-3H_m}$, so each full same-class Gram is bounded below by $I/2$. Across classes the first bound in (74.17) and the normalization factors give
+$$
+\sum_z\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})
+\le\exp[-E_{\rm car}T+C_h(H_m+Td^2)].
+$$
+Apply (74.19) to the original eigenvalues and the same physical support effect to the supplied states. In the stated asymptotic regime the carrier diameters tend to zero, the within-class gaps are bounded below, and $H_m+Td^2=o(T)$. Consequently the finite separation condition holds eventually. Lipschitz dependence of the pair exponent gives $e_T-E_{\rm car}=O_h(d)$, and the Dirac or weighted lower estimates of §76 retain their exact mass scopes. A single true block of length $T$ meets the length condition, for example with $m=\lfloor T^\alpha\rfloor$ for any fixed $0<\alpha<1$. $\square$
+
+

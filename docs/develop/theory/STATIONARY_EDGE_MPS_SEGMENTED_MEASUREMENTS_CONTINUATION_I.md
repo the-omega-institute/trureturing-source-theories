@@ -1000,3 +1000,407 @@ These sections concern finite supports of uniformly bounded cardinality. They do
 The continuation is pinned to Theory commit `40c1cf250875dcfee55af10d6f5efa6c0ee02cfd`, reusing the exact physical definitions and §§68–70 of `STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md`, together with base §§13, 14, 45, 64, and 67. The Newton identity (71.15) is the ordinary product rule for divided differences and remains valid for every ordering of distinct nodes; repeated-node limits are not needed because the support points are deduplicated, while the bounds are uniform as gaps tend to zero.
 
 ## 追加锚（本行以下为增补区）
+
+## 74. A finite-time bound with constants uniform in support cardinality
+
+**Theorem 74.1 (The growing-support bound).** Retain the physical preparations, independent priors, true stationary blocks, and original operators of (68.1)–(68.3). Fix $h\in(0,1]$. There are constants $A_h>1$, $C_h<\infty$, and $\delta_h>0$, independent of the integer $m\ge1$, with the following property. Suppose each prior has at most $m$ distinct physical atoms of positive weight, and put
+
+$$
+H_m=B+m\log(T+1),\qquad L_m=A_h^mH_m.
+$$
+
+The **growing-support scale condition** is
+
+$$
+\boxed{\quad A_h^m\bigl(B+m\log(T+1)\bigr)\le\delta_hT.\quad}
+\tag{74.1}
+$$
+
+Under (74.1), there are physical carrier unions $\mathcal C_0,\mathcal C_1$ containing the respective supports such that, with
+
+$$
+e_T=\min_{M\in\operatorname{supp}\pi_0,\,N\in\operatorname{supp}\pi_1}e(M,N),
+\qquad E_{\rm car}=\min_{\mathcal C_0\times\mathcal C_1}e(M,N),
+$$
+
+$$
+E\le E_{\rm car}\le e_T,\qquad
+0\le e_T-E_{\rm car}\le C_h\sqrt{L_m/T}.
+\tag{74.2}
+$$
+
+For the actual sector range projections, define
+
+$$
+\mathcal P_{T,m}=\exp[-E_{\rm car}T+C_hL_m].
+$$
+
+Then
+
+$$
+\sum_z\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})\le\mathcal P_{T,m},\qquad
+F_{\mathcal S}(q)\le\frac{q^2}{4}\mathcal P_{T,m}\quad(q>0),\qquad
+K_{\mathcal S}\le\mathcal P_{T,m}.
+\tag{74.3}
+$$
+
+The single real collective effect $\Pi_0=\bigoplus_z\Pi_{0,z}$, taken to be zero on unused physical words, has zero error on every supported null state and error at most $\min(1,\mathcal P_{T,m})$ on every supported alternative state. Every upper bound remains valid with $E$ in place of $E_{\rm car}$. There is no restriction on the positive atom weights or on within-support gaps.
+
+**Proof.** Throughout the proof, constants denoted by $c_h,C_h$ depend only on $h$, and not on $m$, the supply, endpoints, nodes, or weights. Final constants are fixed after their finitely many required enlargements or decreases.
+
+The physical circles in (68.12) are embedded analytic circles. At $h=1$ identify the two alternative orientation labels before forming supports. At $h<1$ different orientation components in a given class have a positive physical separation. The injective differential of the normalized three-edge $0\to0$ bridge column, proved in §68, implies that at every angle some ratio of two positive, unnormalized bridge amplitudes has nonzero derivative. Consequently there is a finite atlas of inner intervals, contained compactly in larger intervals, with coordinate
+
+$$
+x=g(t)=\frac{\operatorname{amp}_M(w_1)}{\operatorname{amp}_M(w_0)},
+\qquad |x|\le X_h,
+\tag{74.4}
+$$
+
+where $w_0,w_1$ are distinct three-edge $0\to0$ paths. The analytic inverse function theorem gives an analytic inverse $t=t(x)$. On a common complex neighborhood of the inner intervals, all nine functions $\log M_{ij}(x)$ have holomorphic extensions and satisfy
+
+$$
+|\log M_{ij}(\zeta)-\log M_{ij}(x)|\le C_h|\zeta-x|.
+\tag{74.5}
+$$
+
+Indeed, first choose each inverse on a larger interval where $g'$ stays nonzero, then shrink its complex neighborhood; compactness of the inner intervals and finiteness of the atlas give uniform neighborhoods and bounds. Thus no bound on a derivative of increasing order is being assumed.
+
+Here is an all-order estimate on the actual normalized path columns. In sector $z$, write $p_\omega(x)$ for the product of the $T$ transition entries on a legal path tuple and
+
+$$
+W_z(x)=\sum_\omega p_\omega(x)
+=\prod_b(M(x)^{\ell_b})_{i_bj_b},\qquad
+u_{z,\omega}(x)=\sqrt{p_\omega(x)/W_z(x)}.
+$$
+
+On $|\zeta-x|\le c_h/(T+1)$, (74.5) makes every $p_\omega(\zeta)/p_\omega(x)$ uniformly close to one. Positivity at real $x$ gives the same relative bound for $W_z(\zeta)/W_z(x)$. Choosing $c_h$ smaller makes the analytic square-root branches agree with the positive real columns and gives
+
+$$
+\left|\frac{u_{z,\omega}(\zeta)}{u_{z,\omega}(x)}-1\right|\le\frac14.
+\tag{74.6}
+$$
+
+Illegal coordinates vanish identically. If $S(x)$ is any fixed nonzero positive linear combination of the legal coordinates, (74.6) also gives $|S(\zeta)/S(x)-1|\le1/4$. Hence $1/S$ is analytic there and bounded by $2/S(x)$. For two independent chart variables complexify the overlap bilinearly as $\sum_\omega u_{z,\omega}(\zeta)u_{z,\omega}(\eta)$; on real variables this is $R_z$. Cauchy's inequalities therefore give, for every $k,l\ge0$, with $Q_T=C_h(T+1)\ge1$,
+
+$$
+\frac{|\partial_x^ku_{z,\omega}(x)|}{k!}\le2Q_T^ku_{z,\omega}(x),\qquad
+\frac{|\partial_x^k\partial_y^lR_z(x,y)|}{k!l!}\le4Q_T^{k+l}R_z(x,y).
+\tag{74.7}
+$$
+
+The same argument gives $|(1/S)^{(k)}(x)|/k!\le2Q_T^k/S(x)$. The integral formula for divided differences, whose simplex has volume $1/k!$, now yields
+
+$$
+\begin{aligned}
+|[x_0,\ldots,x_k](1/S)|&\le2Q_T^k\sup_I S^{-1},\\
+|[x_0,\ldots,x_k]_x[y_0,\ldots,y_l]_yR_z|
+&\le4Q_T^{k+l}\sup_{I\times J}R_z.
+\end{aligned}
+\tag{74.8}
+$$
+
+Here $I,J$ are the real coordinate intervals spanned by the corresponding nodes. These are mixed derivatives and divided differences of the actual independently varying path columns, including their endpoint normalizers.
+
+We next establish a cluster estimate. Suppose $r+1\le m$ atoms lie on a short carrier arc of physical diameter $d$ in one inner chart. For $r\ge1$ use a window of $3r+2$ edges in one actual block: a connector into $0$, $r$ consecutive three-edge $0\to0$ bridges, and a connector out of $0$. For $j=0,\ldots,r$, prescribe $w_1$ on the first $j$ bridges and $w_0$ on the others. Leave all exterior records represented. These path sets are disjoint and canonically identified by replacing their prescribed bridges. Copy the normalized restriction of a reference column on the $j=0$ set to obtain orthonormal, nonnegative probes $b_0,\ldots,b_r$. Exactly,
+
+$$
+\langle b_j,u_z(x)\rangle=S_z(x)x^j,\qquad 0<S_z(x)\le1.
+\tag{74.9}
+$$
+
+Uniformly on the carrier,
+
+$$
+S_z(x)\ge\exp[-C_h(B+r+Td^2)].
+\tag{74.10}
+$$
+
+To check the stationary and length details, let $M_*$ be the reference matrix and $\overline M=(M+M_*)/2$. Entrywise,
+$\sqrt{M_{ij}M_{*,ij}}\ge e^{-C_h\|M-M_*\|_F^2}\overline M_{ij}$, by the identity in (71.11). The normalizing factors $W_z\le1$ and the reference restriction norm are at most one; thus $S_z$ is at least the restricted sum of products of these geometric-mean entries. If the selected block has $p$ edges before the window and $q$ after it, its contribution for $\overline M$ is exactly
+
+$$
+(\overline M^{q+1})_{i0}
+\left(\prod_{e\in w_0}\overline M_e\right)^r
+(\overline M^{p+1})_{0j}\ge(a/3)^{3r+2}.
+$$
+
+Each unchanged block contributes at least $a/3$. This proves (74.10), since every positive power of $\overline M$ has all entries at least $a/3$. The formula includes $p=0$ or $q=0$ and represents all exterior records. The physical stationary factors $3^{-B}$ cancel only in the normalized columns used in this estimate.
+
+Let $V=[v_0,\ldots,v_r]$ with $v_k=[x_0,\ldots,x_k]u_z$. These columns span the original cluster columns. Their probe matrix is $G_vU_S$, where
+
+$$
+(G_v)_{j\ell}=[x_0,\ldots,x_\ell]x^j,\qquad
+(U_f)_{ij}=\begin{cases}[x_i,\ldots,x_j]f,&i\le j,\\0,&i>j.\end{cases}
+$$
+
+The Newton product rule gives the exact reciprocity
+
+$$
+U_fU_g=U_{fg},\qquad U_S^{-1}=U_{1/S}.
+\tag{74.11}
+$$
+
+The lower triangular $G_v$ has diagonal one; row $j$ of $G_v^{-1}$ consists of the monomial coefficients of $\prod_{i<j}(x-x_i)$, with row sum at most $(1+X_h)^j$. By (74.8) and (74.10),
+
+$$
+\|(G_vU_S)^{-1}\|
+\le2(r+1)^2(1+X_h)^rQ_T^r
+\exp[C_h(B+r+Td^2)]
+\le\exp[C_h(H_m+Td^2)].
+\tag{74.12}
+$$
+
+Projection to the probes is a contraction, so this proves
+
+$$
+\sigma_{\min}(V)\ge e^{-C_h(H_m+Td^2)},\qquad
+\|(V^*V)^{-1/2}\|\le e^{C_h(H_m+Td^2)}.
+\tag{74.13}
+$$
+
+For a singleton use its unit column directly. In particular, the inverse contributes a positive conditioning cost, with no factor $m$ multiplying $Td^2$.
+
+It remains to choose and join the clusters uniformly. Set $\varepsilon=\sqrt{H_m/T}$. In each class start with singleton clusters and merge any two clusters $A,B$ satisfying
+
+$$
+\operatorname{dist}(A,B)\le K_h\bigl(\max(d_A,d_B)+\varepsilon\bigr),
+\tag{74.14}
+$$
+
+where $d_A,d_B$ are their physical support diameters. Put $Q_h=K_h+2$. A merge satisfies
+$d_{A\cup B}\le Q_h\max(d_A,d_B)+K_h\varepsilon$, and consequently
+$d_{A\cup B}+\varepsilon\le Q_h(\max(d_A,d_B)+\varepsilon)$. There are at most $m-1$ merges in a class. Thus every intermediate cluster satisfies
+
+$$
+d_A+\varepsilon\le Q_h^{m-1}\varepsilon.
+\tag{74.15}
+$$
+
+Choose $K_h$ below as a fixed constant, then $A_h\ge\max(2,Q_h^2)$ and $\delta_h$ sufficiently small. Condition (74.1) makes every merger threshold smaller than the separation of different orientation components, and puts every cluster and its shortest containing arc in one inner chart. On these short circular arcs the carrier diameter equals the support diameter: the largest angular gap between points on the containing interval is attained at its support endpoints, and chord length is increasing on an arc shorter than a semicircle. Every carrier point is therefore within $d_A$ of a support point. At termination, distinct cluster carriers satisfy
+
+$$
+\operatorname{dist}(\mathcal C_A,\mathcal C_B)
+> (K_h-2)\bigl(\max(d_A,d_B)+\varepsilon\bigr).
+\tag{74.16}
+$$
+
+The required long block follows from the same condition. Take $\delta_h\le1/3$. Then $T/B\ge A_h^m/\delta_h\ge3m$, so an actual block has at least $3(m-1)+2$ edges. Also $B\le T/2$. No artificial subdivision of a true block is used.
+
+The two overlap bounds needed to join the frames are
+
+$$
+R_z(M,N)\le D^B e^{-e(M,N)T/2},\qquad
+R_z(M,N)\le(3/a)^B e^{-c\|M-N\|_F^2(T-B)/2},
+\quad c=\frac a{8b}.
+\tag{74.17}
+$$
+
+The first is the Perron estimate (71.7), with its negative exponent. The second follows from the two-step substochastic deficit calculation in §69 for any two matrices in the entry band; it applies also to opposite orientations.
+
+Use (74.8) on two cluster carriers and normalize their divided-difference frames using (74.13). Their same-class off-diagonal Gram block has norm at most
+
+$$
+\exp\!\left[C_hH_m+C_hT(d_A^2+d_B^2)
+-c_hT\operatorname{dist}(\mathcal C_A,\mathcal C_B)^2\right].
+\tag{74.18}
+$$
+
+All dimensions and factors $Q_T^{2m}$ cost only $C_hm\log(T+1)$. The constants in (74.18) were fixed before choosing $K_h$. By (74.16) and $T\varepsilon^2=H_m$, a sufficiently large fixed $K_h$ makes (74.18) at most $e^{-3H_m}$. Block row sums are at most $m e^{-3H_m}<1/2$, since $H_m\ge m\log2$. Hence the concatenated orthonormal cluster frames $X_{i,z}$ have Grams $J_{i,z}\ge I/2$.
+
+Across classes, the first bound in (74.17), (74.8), (74.13), and (74.15) give every cross-frame entry an upper bound
+$\exp[-E_{\rm car}T/2+C_hA_h^mH_m]$. The full orthonormal frames are $O_{i,z}=X_{i,z}J_{i,z}^{-1/2}$, with $\|J_{i,z}^{-1/2}\|\le\sqrt2$. Their ranges are the actual physical mixture ranges, so
+
+$$
+\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})
+=\|O_{0,z}^*O_{1,z}\|_{\rm HS}^2.
+$$
+
+There are at most $m^2$ cross entries and exactly $9^B$ endpoint tuples. Squaring and summing, and fixing a larger $C_h$, proves the first assertion of (74.3).
+
+For clarity, the floor being bounded is still exactly
+
+$$
+F_{\mathcal S}(q)=\sum_{z,i,j}
+\frac{q^2\lambda_{z,i}\mu_{z,j}|\langle a_{z,i},b_{z,j}\rangle|^2}
+{(\lambda_{z,i}+\mu_{z,j}+q)^2},
+\tag{74.19}
+$$
+
+with the actual mixture eigenvectors, stationary endpoint masses, positive atom weights, and one common $q$. The inequality $\lambda\mu/(\lambda+\mu+q)^2\le1/4$ proves its upper bound for every $q>0$. The null support effect has zero null error, and
+$|v_{N,z}\rangle\langle v_{N,z}|\le\Pi_{1,z}$ for every supported alternative. Its error and $K_{\mathcal S}\le\operatorname{Tr}(\mathsf B\Pi_0)$ are therefore bounded by the same projection overlap. All matrices and projections are real.
+
+Finally, (74.15) bounds the distance from every carrier point to its support by $Q_h^{m-1}\sqrt{H_m/T}\le\sqrt{L_m/T}$. The positive Perron root is simple, and $e(M,N)$ has uniformly bounded first derivatives on the compact positive entry band. Comparing a minimizing carrier pair with nearby actual support points gives (74.2). This completes the proof. $\square$
+
+## 75. Logarithmically growing supports under power-sublinear block counts
+
+**Corollary 75.1 (A uniform logarithmic-cardinality regime).** Fix $h\in(0,1]$, $0<\epsilon\le1$, and $C_0<\infty$. Choose any
+
+$$
+0<c_0\le\frac{\epsilon}{4\log A_h}.
+$$
+
+Uniformly over all supplies and priors with
+
+$$
+B_T\le C_0T^{1-\epsilon},\qquad
+1\le m_T\le c_0\log(T+1),
+\tag{75.1}
+$$
+
+condition (74.1) holds for all sufficiently large $T$, and
+
+$$
+\begin{aligned}
+A_h^{m_T}&\le(T+1)^{\epsilon/4},\\
+L_T:=A_h^{m_T}\bigl(B_T+m_T\log(T+1)\bigr)
+&=O_{h,\epsilon,C_0}(T^{1-\epsilon/2})=o(T).
+\end{aligned}
+\tag{75.2}
+$$
+
+Consequently, for every $q>0$,
+
+$$
+F_{\mathcal S_T}(q)
+\le\frac{q^2}{4}\exp[-ET+O_{h,\epsilon,C_0}(T^{1-\epsilon/2})],
+\tag{75.3}
+$$
+
+with the same overlap correction for the real collective support test and for $K_{\mathcal S_T}$. The carrier refinement gives
+
+$$
+E_{{\rm car},T}=e_T+O_{h,\epsilon,C_0}(T^{-\epsilon/4}).
+\tag{75.4}
+$$
+
+In particular, $m_T=\lfloor c_0\log(T+1)\rfloor$ is allowed and satisfies $m_T\sim c_0\log T$. The factor $A_h^{m_T}$ has the displayed polynomial growth; the full overlap correction $\exp(C_hL_T)$ is subexponential.
+
+**Proof.** The first line of (75.2) follows by exponentiation. The second is bounded by a fixed constant times
+
+$$
+T^{1-3\epsilon/4}+T^{\epsilon/4}\log^2(T+1)
+=O_\epsilon(T^{1-\epsilon/2}).
+$$
+
+Both terms obey this bound for $0<\epsilon\le1$. Thus $L_T/T\to0$ uniformly in (75.1), proving eventual (74.1). Apply (74.2)–(74.3). $\square$
+
+## 76. Matching migrating exponents and the weight-independent minimax scope
+
+**Theorem 76.1 (Exact rates for growing finite supports).** Fix $h\in(0,1]$. Let the supports and positive weights vary with $T$, with at most $m_T$ atoms in either class, and suppose
+
+$$
+L_T=A_h^{m_T}\bigl(B_T+m_T\log(T+1)\bigr)=o(T).
+\tag{76.1}
+$$
+
+Define $e_T$ as in Theorem 74.1 and choose an actual attaining pair $(M_T^*,N_T^*)$. If its masses satisfy
+
+$$
+\alpha_T=\pi_{0,T}(\{M_T^*\}),\qquad
+\beta_T=\pi_{1,T}(\{N_T^*\}),\qquad
+-\log(\alpha_T\beta_T)=o(T),
+\tag{76.2}
+$$
+
+then, for every fixed $s\ge0$,
+
+$$
+\begin{aligned}
+\log F_{\mathcal S_T}(e^{-sT})&=-(e_T+2s)T+o(T),\\
+\log K_{\mathcal S_T}&=-e_TT+o(T),\\
+\log R_{\rm Bayes}^*(\pi_{0,T},\pi_{1,T};\mathcal S_T)&=-e_TT+o(T).
+\end{aligned}
+\tag{76.3}
+$$
+
+The remainder for $\log(F_{\mathcal S_T}(q)/q^2)$ is uniform over $0<q\le1$. Condition (76.2) may instead be imposed on the product of the total masses of the two greedy clusters containing an attaining pair. Without either mass condition, the specified-support minimax risk of (73.1) still satisfies
+
+$$
+\log R_{\rm supp}^*(\mathcal S_T)=-e_TT+o(T).
+\tag{76.4}
+$$
+
+All conclusions apply, in particular, to (75.1), including $m_T\sim c_0\log T$. If $e_T\to e_\infty$, it may be replaced by $e_\infty$ in these logarithmic identities.
+
+**Proof.** Condition (76.1) implies (74.1) eventually, $B_T=o(T)$, and shrinking carrier diameters. Equations (74.2)–(74.3) give
+
+$$
+\mathcal P_{T,m_T}
+\le\exp[-e_TT+C_h\{L_T+\sqrt{TL_T}\}]
+=\exp[-e_TT+o(T)].
+\tag{76.5}
+$$
+
+For the reverse estimates, use the unnormalized physical vectors. The Perron lower bound (70.5), for the actual true lengths, is
+
+$$
+\sum_z|\langle v_{M,z},v_{N,z}\rangle|^2
+=\prod_b\frac19\sum_{i,j}(G(M,N)^{\ell_b})_{ij}^2
+\ge\kappa^{B_T}e^{-e(M,N)T},\qquad
+\kappa=\frac{a^4}{9b^2}.
+\tag{76.6}
+$$
+
+It retains one original stationary factor $1/3$ per block in each vector. Independence of the original priors and (76.2) yield
+
+$$
+\operatorname{Tr}(A_T\mathsf B_T)
+\ge\alpha_T\beta_T\kappa^{B_T}e^{-e_TT}
+=\exp[-e_TT-o(T)].
+\tag{76.7}
+$$
+
+Since the original mixtures have trace one, all their positive eigenvalues are at most one. Thus, uniformly for $0<q\le1$,
+
+$$
+F_{\mathcal S_T}(q)\ge\frac{q^2}{9}\operatorname{Tr}(A_T\mathsf B_T),\qquad
+K_{\mathcal S_T}\ge\frac12\operatorname{Tr}(A_T\mathsf B_T).
+\tag{76.8}
+$$
+
+The any-effect inequality (70.10) and the actual support test give
+
+$$
+\frac12K_{\mathcal S_T}\le R_{\rm Bayes}^*
+\le\frac12\mathcal P_{T,m_T}.
+\tag{76.9}
+$$
+
+Combining (76.5)–(76.9) proves (76.3), including the uniform statement in $q$.
+
+For the cluster-mass variant, all actual pairs in the two clusters containing $(M_T^*,N_T^*)$ have exponent $e_T+O_h(\sqrt{L_T/T})$, by their diameter bound and the Lipschitz estimate used in (74.2). Integrate (76.6) over that product of clusters. Their total mass product $\exp[-o(T)]$ gives the same (76.7). Individual constituent atom masses need not satisfy (76.2).
+
+Finally, the support test proves the upper bound in (76.4) without any weight assumption. For its lower bound retain just the two actual states at $(M_T^*,N_T^*)$, now with Dirac within-class priors and equal hypothesis probabilities. Equations (76.6), (76.8), and the lower half of (76.9) give their Bayes error at least
+
+$$
+\frac14\kappa^{B_T}e^{-e_TT}.
+\tag{76.10}
+$$
+
+The maximum conditional error of any effect on the full specified supports is at least its equal-prior error on this pair. Taking the infimum proves (76.4). This argument uses the supports as sets and is independent of their original masses. The matching floor, energy, and original-prior Bayes conclusions retain the mass hypothesis stated above; no conclusion for arbitrary Borel supports is asserted. $\square$
+
+## 77. Larger supports in separated shrinking carriers
+
+**Theorem 77.1 (Growth in separated carriers).** Suppose each class has at most $m$ distinct atoms and has a partition into clusters with shortest carrier arcs in the inner charts of §74. Write $d$ for the largest physical diameter of these arcs and $\gamma$ for the smallest distance between distinct carriers in the same class. If neither class has two carriers, the separation condition below is vacuous. Assume that a true block has length at least $3(m-1)+2$ and, for a sufficiently large $K_h$, that
+$$
+(T-B)\gamma^2\ge K_h(H_m+Td^2).
+$$
+The actual range projections, common floor, energy and support test satisfy (74.3) with
+$$
+\mathcal P_{T,m}=\exp[-E_{\rm car}T+C_h(H_m+Td^2)].
+$$
+The constants depend only on the fixed contrast. In particular, for finitely many shrinking carriers tending to distinct limiting centers in each class, $m=o(T/\log(T+1))$, $B=o(T)$, and one sufficiently long block, the conclusions of Theorem 76.1 hold with the same prior-mass hypotheses.
+
+Proof. For each cluster the true window and (74.4)–(74.13) give its frame in the original sector. Between distinct same-class carriers, (74.8) and (74.17) give the normalized block estimate
+$$
+\exp[C_h(H_m+Td^2)-c_h(T-B)\gamma^2].
+$$
+The separation condition makes this at most $e^{-3H_m}$, so each full same-class Gram is bounded below by $I/2$. Across classes the first bound in (74.17) and the normalization factors give
+$$
+\sum_z\operatorname{Tr}(\Pi_{0,z}\Pi_{1,z})
+\le\exp[-E_{\rm car}T+C_h(H_m+Td^2)].
+$$
+Apply (74.19) to the original eigenvalues and the same physical support effect to the supplied states. In the stated asymptotic regime the carrier diameters tend to zero, the within-class gaps are bounded below, and $H_m+Td^2=o(T)$. Consequently the finite separation condition holds eventually. Lipschitz dependence of the pair exponent gives $e_T-E_{\rm car}=O_h(d)$, and the Dirac or weighted lower estimates of §76 retain their exact mass scopes. A single true block of length $T$ meets the length condition, for example with $m=\lfloor T^\alpha\rfloor$ for any fixed $0<\alpha<1$. $\square$
+
+
+## 追加锚（本行以下为增补区）
