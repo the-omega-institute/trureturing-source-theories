@@ -1,0 +1,76 @@
+**Theorem 180.1 (Closed equality with an endpoint cap).** Fix $h\in\{-1/2,1/2\}$ and set
+
+$$
+\Lambda_h=\max_C\frac{\sum_{e\in C}(t_e-hd_e)}{|C|},
+\tag{180.4}
+$$
+
+where $C$ ranges over directed simple Alice cycles. There are computable $U(v),c_e\in K$ with $c_e\ge0$ such that
+
+$$
+t_e-hd_e=\Lambda_h+U(w)-U(v)-c_e\qquad(e\colon v\to w).
+\tag{180.5}
+$$
+
+Call an edge critical when $c_e=0$. The literal game value satisfies $V\le\Lambda_h$. Equality is decidable by a finite family of closed linear inequality systems over $K$. If equality holds, a finite legal connector followed by infinite repetition of a single simple directed critical cycle attains $\Lambda_h$ from the actual zero row. If equality fails, a strictly positive rational $\epsilon$ can be computed with $V\le\Lambda_h-\epsilon$.
+
+For $h=1/2$, enumerate the simple directed cycles of critical edges. On each such cycle introduce one real variable $s_v\in[-B,B]$ per cycle vertex and impose, for every cycle edge $e\colon v\to w$,
+
+$$
+s_v\ge l_e,\qquad s_w\le s_v+d_e,\qquad s_w\le u_e+d_e.
+\tag{180.6}
+$$
+
+Equality holds exactly when one system is feasible. For $h=-1/2$, apply the same test to the reflected data $y=-x$, $[\widetilde l_e,\widetilde u_e]=[-u_e,-l_e]$, $\widetilde d_e=-d_e$ and $\widetilde t_e=t_e$. Every comparison is closed, including guard endpoints and equality in the cycle constraints.
+
+Proof. The construction of the potential in §97.5 applies to the tilted edge weights in (180.4). Subtract $\Lambda_h$ and take maximum path weights from a fixed root. Every cycle has nonpositive weight, so a maximizing path can be chosen simple. Appending an edge gives (180.5). Every maximizing cycle has only critical edges, since its total slack is zero. [Continuation I, Theorem 97.5](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#97-oriented-cycle-drift-finite-physical-search-and-the-critical-width-dichotomy)
+
+Put $z_e=x+d_e-x'=x-p_e(x)$. Substitution in (180.2) gives the endpoint form of (97.13), valid for these arbitrary individual guards,
+
+$$
+m'-m=\Lambda_h+U(w)-U(v)+h(x'-x)-\bigl(c_e+|z_e|/2-hz_e\bigr).
+\tag{180.7}
+$$
+
+The bracket is nonnegative. The terms $U$, $hx$ and the physical terminal correction $-|x|/2$ are bounded. Summation proves $V\le\Lambda_h$ uniformly over all legal physical words. The convergence argument in §97.5 uses only a uniform bound on row spread, finite matrix entries and primitive Alice connectors. Those bounds hold here with row spread at most $B$, so it gives the same limiting-value and prescribed-start convention.
+
+For $h=1/2$ the exact one-step loss in the bracket is
+
+$$
+\ell_e(x)=c_e+\max(0,-z_e)=c_e+\max(0,l_e-x).
+\tag{180.8}
+$$
+
+Thus a step has zero loss exactly when it is critical and $x\ge l_e$. On that closed domain its update is the monotone continuous function
+
+$$
+F_e(x)=\min(x,u_e)+d_e.
+\tag{180.9}
+$$
+
+Suppose (180.6) is feasible. At a cycle vertex choose a virtual row of mean zero and difference $s_v$. Whenever a subsequent actual difference is at least the corresponding $s_v$, the current edge has zero loss and monotonicity gives $x'=F_e(x)\ge F_e(s_v)\ge s_w$. This induction gives an infinite zero-loss repetition of the cycle from the virtual row. Equation (180.7) makes its physical free-terminal score $n\Lambda_h+O(1)$, including incomplete periods.
+
+This virtual row is used only to prove attainment by the same physical word. Prepend any fixed legal Alice connector from $v_0$ to its starting vertex and let $A^*$ be the actual row after that connector. For every min-plus matrix product $M_w$ and finite rows $A,C$,
+
+$$
+\|A M_w-C M_w\|_\infty\le\|A-C\|_\infty.
+\tag{180.10}
+$$
+
+Indeed coordinatewise bounds $C-r\mathbf1\le A\le C+r\mathbf1$ persist under the column minima and scalar translation. Applying them in both directions proves (180.10). Taking the terminal minimum preserves the same bound. With $A=A^*$ and $C$ the virtual row, the difference is a fixed constant independent of the repeated length. The connector followed by that cycle therefore attains the cap from literal zero. No observation of Bob's response is used.
+
+Conversely suppose an infinite zero-loss path exists with initial difference in $[-B,B]$. For each Alice vertex visited infinitely often let $s_v$ be the limsup of the incoming differences along those visits. Fix such a vertex $w$ and a subsequence of its visits tending to $s_w$. Finitely many incoming edges are available, so one incoming edge $e\colon v\to w$ occurs along a further infinite subsequence. Its predecessor $v$ is also visited infinitely often. Compactness gives a further subsequence of its input differences converging to some $r\le s_v$. Zero loss gives $c_e=0$ and $r\ge l_e$. Continuity then gives $s_w=F_e(r)\le F_e(s_v)$. Thus $s_v\ge l_e$ and $s_w\le F_e(s_v)$, exactly the three constraints in (180.6). Choose one such predecessor edge for each infinitely visited vertex. Iterating predecessors in this finite set yields a simple directed cycle, and its inherited $s_v$ satisfy its system. This proves the required reduction from an arbitrary persistent tight path to one simple cycle.
+
+Feasibility is an exact finite computation. Add a reference variable $s_*=0$. The bounds and (180.6) are difference constraints with constants in $K$. The finite negative-cycle test decides consistency, and shortest-path labels give a solution in $K$ whenever one exists. Thus feasibility over the reals and over $K$ agree for these systems.
+
+It remains to prove a strict and computable alternative when every system fails. Then no infinite zero-loss path exists from any vertex and any difference in $[-B,B]$. There must be a common finite length $N$ for which no length-$N$ zero-loss path exists from that compact set. Otherwise, choose zero-loss words of arbitrarily large length. Finite branching permits a subsequence with every fixed finite edge prefix constant, and compactness permits convergence of their initial differences. The update maps and the zero-loss conditions are closed, so the limiting prefixes form an infinite zero-loss path, a contradiction.
+
+For this $N$, minimize the total loss over all legal length-$N$ words and all initial differences in $[-B,B]$. Each word gives a continuous piecewise-affine function on a compact interval. Its minimum is positive, and the minimum $\delta_N$ over the finite word family is also positive. Exact subdivision at all pulled-back clipping cuts computes these minima in $K$. Enumerating $N$ until $\delta_N>0$ terminates. Every consecutive length-$N$ block of every physical path loses at least $\delta_N$, and the remaining losses are nonnegative. Summing (180.7) yields
+
+$$
+V\le\Lambda_h-\delta_N/N.
+\tag{180.11}
+$$
+
+Choose any rational $0<\epsilon<\delta_N/N$ by exact order comparisons in $K$. This proves the effective strict gap. Finally reflection preserves the literal mean and terminal minimum and takes $h=-1/2$ to the proved case. $\square$
+

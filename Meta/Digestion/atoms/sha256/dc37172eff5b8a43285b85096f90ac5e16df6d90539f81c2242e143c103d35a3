@@ -1,0 +1,30 @@
+## 180. A simple-cycle certificate at an endpoint supporting slope
+
+Assume Alice has a finite primitive directed multigraph, a prescribed start $v_0$ and free terminal vertex. Parallel edges retain their identities. Bob has the complete two-vertex directed graph with both loops and both endpoints free. Every Alice edge has an actual finite payoff matrix over $K=\mathbb Q(\sqrt2)$ in its positive real embedding and has physical duration one. Alice fixes her whole word before Bob chooses his responding walk. For a legal word start the physical row at $A=(0,0)$ and use
+
+$$
+A'_j=\min_{i=0,1}(A_i+Q_e(i,j)),\qquad
+x=A_0-A_1,\qquad m=(A_0+A_1)/2,\qquad W=m-|x|/2.
+\tag{180.1}
+$$
+
+This is the original offline score and the convention of Continuation I §97. The new result concerns equality with a specified endpoint supporting cap. [Meyerovitch and Young v1, §4, Equations (6) and (7)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Continuation I, §97](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#97-oriented-cycle-drift-finite-physical-search-and-the-critical-width-dichotomy)
+
+First assume each nonconstant projective map preserves orientation. Write its exact normal form from (97.3) as
+
+$$
+p_e(x)=\operatorname{clip}_{[l_e,u_e]}(x),\qquad
+x'=p_e(x)+d_e,\qquad
+m'-m=t_e-\tfrac12|x-p_e(x)|,
+\tag{180.2}
+$$
+
+where $l_e,u_e,d_e,t_e\in K$ and $l_e\le u_e$. Constant projective maps are included by taking $l_e=u_e$ and the same exact gain formula. Fix
+
+$$
+B=1+\max_e\max\{|l_e+d_e|,|u_e+d_e|\}.
+\tag{180.3}
+$$
+
+Then zero and every projective output belong to $[-B,B]$.
+
