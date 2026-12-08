@@ -1,0 +1,11 @@
+## 951. Exact paired rows and the sharp directional coefficient six for retained qubits
+
+This supplement continues §950 at Theory source commit
+`69eacc033862f38d3803d6489944bf867ee127d6`. All spaces are finite
+dimensional, logarithms are natural, and the trace norm is the full trace
+norm. The retained space is $H=\mathbb C^2$. The pairing below evaluates
+§950's directional amplitude gap: its optimal universal coefficient is
+$3/2$, and the optimal physical directional trace coefficient is six
+when the actual retained marginal is prescribed. Sharpness with the
+additional environmental marginal prescribed is not established here.
+

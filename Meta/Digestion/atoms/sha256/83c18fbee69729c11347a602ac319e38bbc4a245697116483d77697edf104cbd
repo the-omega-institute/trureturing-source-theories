@@ -1,0 +1,24 @@
+**Zero loss, scope and provenance.** The exact zero-directional-loss
+conclusions of Theorem 950.1 are unchanged: $\mathcal E=0$ implies
+$\Delta_t=a_t=e_t=0$ throughout the positive line, and imposing both
+marginals forces $V=0$. No value is assigned to $0/0$.
+
+All new upper improvements concern derivatives at product references.
+For every fixed positive-loss tuple and every $\sigma>0$, the actual
+finite-$t$ ratios are eventually bounded by $\beta_Q+\sigma$ and
+$4\beta_Q+\sigma$, respectively. The neighborhood may depend on the
+tuple. A common radius, or a uniform finite-$\eta$ upper improvement
+for varying nontracial tuples, does not follow from these Taylor
+expansions. Theorem 949.1's finite-loss coefficients two and eight
+remain available; Proposition 951.3 supplies finite-instance lower
+examples, not a uniform finite-$\eta$ upper theorem. The fixed-tuple
+fidelity and common-processing consequences of Corollary 950.4 may
+use $\beta_Q$ in place of $c_2$, with the same qualifications.
+
+GPT Pro supplied the exact paired argument. Independent Codex CLI review
+checked the Gram identity, physical weights, complex reduction, and all sign
+cases against the pinned manuscript. Physical sharpness is inherited from Proposition
+944.6 with the marginal clarification (951.9); the rectangular
+conversion is Theorem 950.5. These are manuscript proofs, with no Lean
+verification, freezing, official acceptance or external priority claim.
+

@@ -1,0 +1,112 @@
+**Lemma 951.1 (Exact Gram identity and paired scalar bound).** In
+$\mathcal H=L^2([0,\infty),ds/(1+s))$, put $h_v(s)=v/(s+v)$ and
+$$
+\begin{gathered}
+G(p,q)=\int_0^\infty\frac{ds}{(1+s)(s+p)(s+q)},\qquad
+G_0(p,q)=\int_0^\infty\frac{ds}{(s+p)(s+q)},\\
+\gamma(x)=\frac{\sqrt x\log x}{x-1},\qquad\gamma(1)=1.
+\end{gathered}
+$$
+For $p,q>0$,
+$$
+(1+\sqrt p)(1+\sqrt q)G(p,q)
+ =G_0(p,q)+2G(\sqrt p,\sqrt q).
+\tag{951.1}
+$$
+Consequently the resolvent row with reading coordinates $a,b$, namely
+$z_1=a\sqrt p(1+\sqrt p)$ and $z_2=b\sqrt q(1+\sqrt q)$, has energy
+$$
+\begin{aligned}
+\int_0^\infty\left|\frac{z_1}{s+p}+\frac{z_2}{s+q}\right|^2
+ \frac{ds}{1+s}
+ &=\mathfrak T_{\gamma(q/p)}(a,b;p,q),\\
+\mathfrak T_\theta(a,b;p,q)
+ &:=|a|^2+|b|^2+2\theta\operatorname{Re}(\bar a b)
+       +2\|a h_{\sqrt p}+b h_{\sqrt q}\|_{\mathcal H}^2.
+\end{aligned}
+\tag{951.2}
+$$
+Take two rows with poles $(p,xp)$ and $(p^{-1},xp^{-1})$ and
+coordinates $(a,b)$ and $(a',c)$, where $|a|=|a'|$. If $N$ is the sum
+of their squared readings and $T$ the sum of their energies, then
+$$
+\boxed{\quad N\le\frac{3}{2+\gamma(x)}T\le\frac32T.\quad}
+\tag{951.3}
+$$
+The universal paired constant $3/2$ is sharp; optimality of the displayed
+refinement for each fixed $x$ is not asserted.
+
+*Proof.* Partial fractions give, with continuous values at coincidences,
+$$
+F(u)=\frac{\log u}{u-1},\quad F(1)=1,\qquad
+G(p,q)=\frac{F(p)-F(q)}{q-p},\qquad
+G_0(p,q)=\frac{\log(q/p)}{q-p}.
+$$
+To check the square-root arguments in (951.1), set $u=\sqrt p$,
+$v=\sqrt q$. Direct substitution of this explicit $F$ gives
+$$
+(1+u)(1+v)[F(u^2)-F(v^2)]-2\log(v/u)
+ =2(u+v)[F(u)-F(v)].
+$$
+Division by $v^2-u^2$ proves (951.1). Continuity includes $p=q$,
+$p=1$ and $q=1$. Multiplying its entries by $\sqrt{pq}$ gives
+(951.2), since $\sqrt{pq}G_0(p,q)=\gamma(q/p)$ and
+$\sqrt{pq}G(\sqrt p,\sqrt q)=\langle h_{\sqrt p},h_{\sqrt q}\rangle$.
+In particular the unweighted diagonal entry is one.
+
+If $a=a'=0$, (951.2) gives $T\ge N$. Otherwise rotate the rows
+independently and divide by the common magnitude, obtaining coordinates
+$(1,b)$ and $(1,c)$. Interchange the rows so that their first poles are
+$p\ge1$ and $p^{-1}$. First replace the cross coefficient in (951.2)
+by the auxiliary value zero, keeping all functions fixed. To show
+$3T_0-2N\ge0$, the contribution of the first row is
+$$
+J_p(b)=1+|b|^2-4\operatorname{Re}b
+              +6\|h_{\sqrt p}+b h_{\sqrt{xp}}\|_{\mathcal H}^2.
+$$
+Writing $b=u+iv$ adds exactly
+$v^2(1+6\|h_{\sqrt{xp}}\|_{\mathcal H}^2)\ge0$ to $J_p(u)$;
+the same holds for $c$. It therefore suffices to treat real $b,c$.
+
+If $b,c\ge0$, cross terms in both squared norms are nonnegative, and
+$$
+\begin{gathered}
+m(p):=1+2\|h_{\sqrt p}\|_{\mathcal H}^2
+ =\frac{p\log p-p+1}{(\sqrt p-1)^2},\quad m(1)=2,\\
+m(p)+m(p^{-1})
+ =\frac{(1+\sqrt p)\log p}{\sqrt p-1}\ge4.
+\end{gathered}
+$$
+The last inequality follows from
+$\log u\ge2(u-1)/(u+1)$ for $u\ge1$, with its limiting value at one.
+Thus $T_0\ge4+b^2+c^2$, and
+$3T_0-2N\ge(b-2)^2+(c-2)^2$.
+
+If $b\ge0$ and $c<0$, then $h_{\sqrt p}\ge h_1$ pointwise and
+$\|h_1\|_{\mathcal H}^2=1/2$. Hence
+$J_p(b)\ge(b-2)^2$, while
+$J_{p^{-1}}(c)\ge1+c^2-4c>0$.
+
+Finally let $b=-d<0$, allowing either sign of $c$. Set
+$g(s)=2/[3(1+s)^2]$. In $\mathcal H$,
+$$
+\langle h_{\sqrt p},g\rangle\ge2/9,\qquad
+\langle h_{\sqrt{xp}},g\rangle\le1/3,\qquad \|g\|^2=1/9.
+$$
+The inequality $\|f\|^2\ge2\operatorname{Re}\langle f,g\rangle-\|g\|^2$
+gives $\|h_{\sqrt p}-d h_{\sqrt{xp}}\|^2\ge1/3-2d/3$.
+Therefore $J_p(-d)\ge3+d^2$, whereas
+$J_{p^{-1}}(c)\ge(c-2)^2-3$. Their sum is nonnegative.
+These cases exhaust all real signs, proving $T_0\ge2N/3$.
+
+Here $0<\gamma(x)\le1$: writing $x=e^{2u}$ gives
+$\gamma(x)=u/\sinh u$, with value one at zero. At auxiliary coefficient
+one, (951.2) gives $T_1\ge N$. Affinity in that coefficient now yields
+$$
+T=(1-\gamma)T_0+\gamma T_1\ge\frac{2+\gamma}{3}N.
+$$
+At $p=1$, $x\downarrow0$, and coordinates $(1,2)$ in both rows,
+each reading is nine and each energy tends to six, proving universal
+sharpness. No inverse Gram matrix or extra confluent direction is used.
+$\square$
+
