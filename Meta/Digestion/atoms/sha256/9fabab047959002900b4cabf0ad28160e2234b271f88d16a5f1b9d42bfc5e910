@@ -1,0 +1,34 @@
+### Corollary 55.4. The physical grounded flux index has the same obstruction
+
+On these same physical graphs, include one ground-current coordinate for each positive finite ground. More precisely put
+
+$$
+H_1^g=L^2(0,1)\oplus\mathbb C^{\{i:g_i>0\}},\qquad
+d_gu=\bigl(u',(\sqrt{g_i}u_i)_{g_i>0}\bigr),\qquad
+L_1^g=d_gd_g^*.
+\tag{55.17}
+$$
+
+The domain of $d_g$ is that in (55.1), $L_g=d_g^*d_g$, and for every $t>0$ the actual heat supertrace is
+
+$$
+\operatorname{Tr}e^{-tL_g}-\operatorname{Tr}e^{-tL_1^g}
+=\begin{cases}1,&p=A,\\0,&p=B_\varepsilon.
+\end{cases} \tag{55.18}
+$$
+
+Theorem 55.2 therefore also forbids uniform bounded-error recovery of this binary index from the scalar resolvent queries specified there. The positive eigenvalue in Proposition 55.3 is paired in the scalar and grounded flux spectra.
+
+Proof. The form domain is dense, and its form norm is exactly the graph norm of the closed operator $d_g$. Thus $d_g^*d_g=L_g$. Integration by parts shows that an adjoint kernel vector has constant edge field $\zeta$ and endpoint balances
+
+$$
+-\zeta+\mathbf1_{\{g_1>0\}}\sqrt{g_1}z_1=0,\qquad
+\zeta+\mathbf1_{\{g_2>0\}}\sqrt{g_2}z_2=0.
+$$
+
+For $A$ these force $\zeta=0$. For $B_\varepsilon$ the ungrounded left endpoint first forces $\zeta=0$, and the right balance then forces $z_2=0$. Thus both flux kernels are zero. The scalar kernels have dimensions one and zero, respectively, as noted above. Polar decomposition pairs all positive eigenvalues with multiplicities. Lemma 18.1 gives a trace-class scalar resolvent and hence a finite scalar heat trace for $t>0$; pairing and the finite kernels give the same property for the flux heat trace. Their difference is precisely the kernel-dimension difference (55.18). The two index labels are $1-G$ on this family, so (55.10) transfers by relabelling. $\square$
+
+The proof source for this section is the author-pipeline note `metric-ground-noise-obstruction.txt`, with its companion `metric-ground-noise-replay.txt`. This append was audited and written by a Codex CLI worker against Theory revision `af95dc92348afb8c70e6ce55fbb279529a04cea3`. The audit checked the physical determinant, the sign and half-line estimate, the eigenvalue and critical-scale expansions, and the seed-independent adaptive coupling; a separate symbolic and high-precision replay supports the algebra and asymptotics. The replay is numerical evidence, not a substitute for the proofs above. No Lean/kernel verification or external priority claim is made.
+
+The family retains a uniform positive gap in every nonzero $j_i$, and even in every nonzero physical $g_i$, but loses the lower bound on $h_1$. It therefore explains why that ground gap alone cannot replace all additional restrictions in a uniform noisy ground-count theorem. It leaves exact spectral recovery intact: (55.5) separates each actual pair at every positive shift, while (55.15) identifies the nonuniform near-zero scale. The observation model here consists of scalar trace queries with arbitrary bounded additive tables; it does not include separate mass measurements or direct observations of the flux heat supertrace.
+

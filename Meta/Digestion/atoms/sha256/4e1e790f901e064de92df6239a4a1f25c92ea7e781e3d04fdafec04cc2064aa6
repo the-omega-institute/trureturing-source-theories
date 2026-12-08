@@ -1,0 +1,15 @@
+## 55. A ground gap alone does not give uniform noisy ground-count recovery
+
+All observations in this section are of the raw scalar resolvent trace $T(s)=\operatorname{Tr}(s+L_g)^{-1}$ at positive real shifts $s$. The physical masses and ground conductances are unknown parameters, not additional observed data. We construct a family on one fixed unit interval with conductivity and heat-capacity density both one. Its two endpoints have positive finite dynamic masses $m_1,m_2$ and finite ground conductances $g_1,g_2\ge0$. Thus
+
+$$
+\begin{aligned}
+H_0&=L^2(0,1)\oplus\mathbb C^2,\qquad
+\|u\|_{H_0}^2=\int_0^1|u(r)|^2\,dr+m_1|u_1|^2+m_2|u_2|^2,\\
+\mathcal D(q_g)&=\{(u,u_1,u_2):u\in H^1(0,1),\ u(0)=u_1,\ u(1)=u_2\},\\
+q_g(u)&=\int_0^1|u'(r)|^2\,dr+g_1|u_1|^2+g_2|u_2|^2.
+\end{aligned} \tag{55.1}
+$$
+
+The associated nonnegative self-adjoint operator is $L_g$. Every graph here has $(V,E,\beta_1)=(2,1,0)$; the binary label to be recovered is $G=\#\{i:g_i>0\}$. The proof below uses the physical trace identity of Lemma 18.1 and supplies the remaining calculations, including the flux index, within this section.
+

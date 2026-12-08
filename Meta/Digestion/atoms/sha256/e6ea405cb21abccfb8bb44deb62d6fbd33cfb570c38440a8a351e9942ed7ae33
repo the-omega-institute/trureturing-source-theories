@@ -1,0 +1,54 @@
+### Theorem 55.2. Fixed-band noise and arbitrary finite adaptive positive queries
+
+An admissible error table is a deterministic Borel function $\eta:(0,\infty)\to\mathbb R$ with $|\eta(s)|\le\delta$, where $\delta>0$ is fixed. A query returns $T_g(s)+\eta(s)$. Thus a repeated query reads the same table entry. A procedure may choose its positive shifts and stopping decision adaptively from its observed history and an independent private seed. Assume the procedure is measurable.
+
+On every prescribed band $s\ge s_*>0$, for sufficiently small single $\varepsilon>0$ the two candidates $A,B_\varepsilon$ admit one common response function within error $\delta$ of each trace. Their worst binary ground-count error is therefore at least $1/2$, even if arbitrarily many band queries are allowed.
+
+With no prescribed frequency floor, let $\Pi$ be any such procedure which stops after finitely many positive queries almost surely on the noiseless $A$ transcript. For every $0<\kappa<1$, there are a single $B_\varepsilon$ and an admissible error table $\eta_B$, both chosen before the private seed is drawn, such that
+
+$$
+\mathbb P_{A,0}\{\widehat G\ne0\}
++\mathbb P_{B_\varepsilon,\eta_B}\{\widehat G\ne1\}\ge1-\kappa.
+\tag{55.10}
+$$
+
+In particular, over the physical family $\mathcal C=\{A\}\cup\{B_\varepsilon:0<\varepsilon<1/2\}$, the minimax binary error is
+
+$$
+\inf_{\Pi}\ \sup_{p\in\mathcal C}\ \sup_{\substack{\eta\ \mathrm{Borel}\\|\eta(s)|\le\delta\ \forall s>0}}
+\mathbb P_{p,\eta}\{\widehat G\ne G(p)\}=\frac12,
+\tag{55.11}
+$$
+
+where the infimum may be restricted to procedures stopping almost surely under every admissible input and table. No positive uniform bounded-error tolerance gives reliable binary recovery on this family by almost surely finite adaptive positive queries.
+
+Proof. For the fixed band choose $\varepsilon$ so that $C_{s_*}\varepsilon\le2\delta$. On that band use the common response
+
+$$
+Y(s)=\tfrac12\bigl(T_A(s)+T_{B_\varepsilon}(s)\bigr).
+$$
+
+The two error tables $Y-T_A$ and $Y-T_{B_\varepsilon}$ have magnitude at most $\delta$ there; extend each by zero below $s_*$. They are fixed functions, and the same seed produces identical full band transcripts and outputs. The sum of the two binary error probabilities is at least one. This proves the fixed-band assertion, independently of the number of readings.
+
+For unrestricted positive queries, run $\Pi$ conceptually against the exact $A$ oracle. If its finite query list is $s_1,\ldots,s_N$, put $S_{\min}=\min_i s_i$, and put $S_{\min}=+\infty$ if $N=0$. Since $N<\infty$ and every queried shift is positive almost surely, $S_{\min}>0$ almost surely. Thus one can choose a deterministic $s_*>0$, depending on $\Pi$ and $\kappa$ but not on its realized seed, such that
+
+$$
+\mathbb P_{A,0}(\mathcal E)\ge1-\kappa,\qquad
+\mathcal E=\{S_{\min}\ge s_*\}.
+\tag{55.12}
+$$
+
+Next choose one $0<\varepsilon<1/2$ with $C_{s_*}\varepsilon\le\delta$, and fix
+
+$$
+\eta_A(s)=0,\qquad
+\eta_B(s)=\begin{cases}
+T_A(s)-T_{B_\varepsilon}(s),&s\ge s_*,\\
+0,&0<s<s_*.
+\end{cases} \tag{55.13}
+$$
+
+These are admissible Borel tables, chosen once for all seeds. Couple the two runs with the same private seed. On $\mathcal E$, induction on the noiseless $A$ transcript shows that each next query, its reply, and the stopping decision agree: the query remains at or above $s_*$ and (55.13) makes its $B_\varepsilon$ reply exactly $T_A(s)$. This includes $N=0$. Hence the final outputs agree on $\mathcal E$, although the true labels are different. Their two error indicators sum to at least one there. Integrating over the common seed proves (55.10). For procedures not terminating on some other transcript, count nontermination as failure; the same lower bound still holds.
+
+For every procedure and every $\kappa>0$, its supremum error over $\mathcal C$ and the admissible tables is at least $(1-\kappa)/2$. Taking $\kappa\downarrow0$ proves the lower bound $1/2$ in (55.11). A fair private coin guessing $G=0$ or $G=1$, without queries, attains the upper bound. The alternative $\varepsilon$ may depend on the procedure, $\delta$ and $\kappa$; it never depends on the realized private seed. This is a uniform minimax assertion over the family, not a claim that every fixed known pair remains indistinguishable when arbitrarily small shifts are available. $\square$
+
