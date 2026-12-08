@@ -1,0 +1,38 @@
+**Proposition 959.2 (A rank constraint beyond the row and column marginals).**
+Suppose $m\le n<2m$, and write the block rows of a coisometry as
+$(X,V)$ and $(Y,W)$. For $0<s<1$ set $p=1-s^2$ and let
+
+$$
+v_0=\frac{\|V\|_2^2}{m},\qquad
+w_0=\frac{\|W-sX\|_2^2}{m},\qquad
+\alpha=1+\sqrt{2/p}+s^2/p,\qquad \beta=(1+s)/p.
+$$
+
+Then every such coisometry satisfies
+
+$$
+ \alpha\sqrt{v_0}+\beta\sqrt{w_0}\ge\sqrt{2-n/m}.
+\tag{959.2}
+$$
+
+In particular $2(\alpha^2 v_0+\beta^2 w_0)\ge2-n/m$ is a necessary
+linear inequality in the normalized block Gram. It also applies after
+any common unitary rotation of the two retained block rows.
+
+*Proof.* The $2m$ by $n$ matrix $T$ with row blocks $X,Y/\sqrt p$ has
+rank at most $n$. Consequently
+$\|I-TT^*\|_2\ge\sqrt{2m-n}$. The coisometry identities give
+$XX^*=I-VV^*$, $XY^*=-VW^*$ and $YY^*=I-WW^*$. Every block is a
+contraction. The top diagonal defect of $TT^*$ has Hilbert–Schmidt
+norm at most $\|V\|_2$ and the two off-diagonal defects together have
+norm at most $\sqrt{2/p}\|V\|_2$. For the last diagonal block write
+
+$$
+ WW^*-s^2I=(WW^*-s^2XX^*)-s^2 VV^*.
+$$
+
+The norm of the first term is at most $(1+s)\|W-sX\|_2$. Combine the
+block estimates by the triangle inequality and divide by $\sqrt m$
+to obtain (959.2). The linear inequality follows from Cauchy–Schwarz.
+A unitary on the retained output preserves coisometry. $\square$
+

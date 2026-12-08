@@ -1,0 +1,49 @@
+**Corollary 959.3 (A strict gap for a positive three-block objective).**
+For $23/16\le n/m<2$, there is a positive definite real $3$ by $3$
+matrix $K_0$ for which maximization over (959.1) strictly exceeds
+maximization over physical coisometries. Its physical objective gap
+is at least $(2m-n)/(49m)$. Here the objective is the real pairing
+of $K_0$ with the first three blocks of $\Gamma$ in row order.
+
+*Proof.* Set $s=3/4$, $p=7/16$, $\rho=2/s=8/3$ and
+
+$$
+ K_0=\begin{pmatrix}19&-8/3&1\\-8/3&98/9&-8/3\\1&-8/3&1\end{pmatrix}.
+$$
+
+Its Schur complement at the last diagonal entry is
+$\operatorname{diag}(18,34/9)$. Define the nonnegative Gram quantities
+$P_1=\|A+C+\rho B\|_2^2/m$ and $P_2=\|B+D\|_2^2/m$ using any
+Gram realization of (959.1). The row marginal gives
+$\Gamma_{11}+\Gamma_{22}=1$, $\Gamma_{33}+\Gamma_{44}=1$ and
+$\Gamma_{13}+\Gamma_{24}=0$. Direct expansion shows that the
+objective equals $22-P_1-2P_2$.
+
+For orthonormal scalar row vectors $x,y\in\mathbb C^2$, take the Gram
+of the four rows
+
+$$
+ a=(x-\sqrt p\,y)/\sqrt2,\quad b=-sx/\sqrt2,\quad
+ c=(x+\sqrt p\,y)/\sqrt2,\quad d=sx/\sqrt2.
+$$
+
+Its row marginal is $I_2$. Rotating the retained rows gives blocks
+$(x,0)$ and $(\sqrt p\,y,sx)$, from which its column marginal is
+$\operatorname{diag}(1+p,1-p)$. Thus it satisfies (959.1). It has
+$P_1=P_2=0$ and attains the relaxed maximum $22$.
+
+For a physical coisometry use the same rotation, writing
+$X=(A+C)/\sqrt2$, $V=(B+D)/\sqrt2$, $Y=(C-A)/\sqrt2$ and
+$W=(D-B)/\sqrt2$. Then
+$\|V\|_2=\sqrt{mP_2/2}$ and
+$\|W-sX\|_2\le\|V\|_2+(\sqrt2/\rho)\sqrt{mP_1}$.
+For these parameters $\beta=4$, $\sqrt{2/p}<9/4$ and $s^2/p<4/3$.
+As $\beta\sqrt2/\rho<9/4$, substituting in (959.2) gives
+$\sqrt{2m-n}\le7\sqrt{m(P_1+2P_2)}$. Therefore the physical
+objective is at most $22-(2m-n)/(49m)$. $\square$
+
+The matrix $K_0$ in Corollary 959.3 is an abstract positive objective
+on the same block Gram space as (958.3). Its construction leaves open
+the exact intermediate-multiplicity optimum for the specific physical
+Petz matrices $R\mathbf E^{-1}R^{\mathsf T}$.
+
