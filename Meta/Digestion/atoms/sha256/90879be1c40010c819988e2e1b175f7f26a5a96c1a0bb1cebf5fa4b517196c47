@@ -1,0 +1,10 @@
+## 932. Two rare quantum labels in the bounded-main physical chart
+
+This append is based on Theory revision `f9b05087824dc579bbd8bc4a38a39b4ae5fb764d`. It uses the physical chart and ordinary Petz convention of §931, the active bridge of §920, and the inherited Hermitian expander and complex-matrix commutator gap of Continuation IV §367. The expander construction and its authorship remain with the sources cited there. The uniform square-root estimate below is also derived explicitly, following `petz-expander-finite-copy-independent-proof-audit.txt`. This section combines those inputs with the two-sign construction in `petz-two-rare-quantum-labels-derivation.txt`.
+
+All traces are ordinary, unnormalized matrix traces, all logarithms are natural, and all spaces are finite dimensional. Write
+$$
+ \operatorname{Aff}(X,Y)=\operatorname{Tr}\sqrt X\sqrt Y
+$$
+for the square-root affinity of densities. This affinity is multiplicative and nondecreasing under CPTP maps. It is the Hilbert–Schmidt inner product of the positive square roots. Trace errors below include the factor $1/2$.
+
