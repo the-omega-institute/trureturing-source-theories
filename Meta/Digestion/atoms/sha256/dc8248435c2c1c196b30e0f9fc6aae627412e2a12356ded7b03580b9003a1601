@@ -1,0 +1,24 @@
+## 938. Symmetric resonant bridges: exact loss, evacuation and coefficient four
+
+Continue after §937 at Theory pin `01d6d8dc17f71160079e846aca001581b36615e3`.
+All spaces below are finite dimensional, with no uniform dimension or rank bound.
+Use natural logarithms, Umegaki relative entropy $D$, and the full trace norm $\|\cdot\|_1$.
+Let $\mathcal E=\mathrm{id}_H\otimes\mathcal E_E$ be an environmental pinching,
+and let $Q,\tau$ be faithful densities with $\mathcal E_E(\tau)=\tau$.
+For any density $A=\mathcal E(A)$ set $P=\operatorname{Tr}_E A$ and
+$$
+ B_0=Q\otimes\tau,\quad R_0=P\otimes\tau,\quad
+ U=U^*,\quad \|U\|<1,\quad [U,B_0]=0,\quad
+ \mathcal E(U)=0,\quad \mathcal E(U^2)=U^2,
+ \qquad B=B_0^{1/2}(I+U)B_0^{1/2}.
+$$
+These conditions allow arbitrary interacting bridges between two environmental blocks:
+there $U$ has off-diagonal form and $U^2$ is block diagonal.
+They also allow any number of blocks whenever the displayed symmetry conditions hold;
+no decomposition into disjoint partial involutions is required.
+Write the actual ordinary Petz return and physical loss as
+$$
+ R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt B,\qquad
+ \Delta=D(A\Vert B)-D(P\Vert Q),\qquad e=\|A-R\|_1.
+$$
+

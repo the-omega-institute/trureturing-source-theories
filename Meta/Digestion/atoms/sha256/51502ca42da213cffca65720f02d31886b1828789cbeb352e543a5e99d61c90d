@@ -1,0 +1,48 @@
+**Theorem 938.1 (Exact split and bridge comparison).** The reference $B$ is faithful,
+$\mathcal E(B)=B_0$, $\operatorname{Tr}_E B=Q$, and
+$$
+ C:=\log B_0-\mathcal E(\log B)=-\tfrac12\log(I-U^2)\ge0,\qquad
+ x:=D(A\Vert R_0),\quad J:=\operatorname{Tr}AC,\quad W:=\operatorname{Tr}R_0C,
+ \qquad \Delta=x+J.
+ \tag{938.1}
+$$
+Put $T=\sqrt{I+U}$ and
+$$
+ a=f(U^2),\qquad
+ f(t)=\frac{\sqrt{1+\sqrt t}+\sqrt{1-\sqrt t}}2\quad(0\le t<1).
+$$
+Then the true return, without requiring $[P,Q]=0$ or $[R_0,U]=0$, satisfies
+$$
+ R=TR_0T,\qquad \mathcal E(T)=a\ge e^{-C/4},\qquad
+ \|R-R_0\|_1^2\le4[1-(\operatorname{Tr}R_0a)^2]\le2W,
+ \qquad e\le\sqrt{2x}+\sqrt{2W}.
+ \tag{938.2}
+$$
+
+*Proof.* Pinching is a bimodule map over its fixed algebra. Thus
+$\mathcal E(U^{2j})=U^{2j}$ and $\mathcal E(U^{2j+1})=U^{2j}\mathcal E(U)=0$.
+The norm-convergent logarithm and square-root series give
+$\mathcal E\log(I+U)=\frac12\log(I-U^2)$ and $\mathcal E(T)=f(U^2)$.
+Commutation with $B_0$ gives the logarithm identity in (938.1).
+Also $\mathcal E(B)=B_0$, and environmental pinching preserves the retained partial trace;
+hence $B$ is a faithful density with the asserted marginal.
+Since $A$ is pinched, $\operatorname{Tr}A\log B=\operatorname{Tr}A\mathcal E(\log B)$.
+The tensor logarithm identity yields
+$D(A\Vert B_0)-D(P\Vert Q)=D(A\Vert P\otimes\tau)$, proving the exact split.
+For singular $P$, positivity and $\operatorname{Tr}_E A=P$ imply
+$\operatorname{supp}A\subseteq\operatorname{supp}P\otimes E=\operatorname{supp}R_0$.
+All occurrences of $\log P$ and $\log R_0$ are restricted to their supports;
+the entropies here are finite, and no faithful approximation of $P$ is needed.
+
+Since $\sqrt B=T\sqrt{B_0}=\sqrt{B_0}T$,
+$\sqrt{B_0}(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt{B_0}=R_0$ gives $R=TR_0T$.
+The matrices $T\sqrt{R_0}$ and $\sqrt{R_0}$ vectorize to unit purifications
+of $R$ and $R_0$: $\operatorname{Tr}R_0U=0$ ensures unit norm of the former.
+Their overlap is $q=\operatorname{Tr}R_0T=\operatorname{Tr}R_0a\in[0,1]$.
+Pure-state trace distance and partial-trace contraction give $4(1-q^2)$.
+For $u=\sqrt{1-t}$, $f(t)^2=(1+u)/2\ge\sqrt u$, so
+$f(t)\ge(1-t)^{1/8}$, equivalently $a\ge e^{-C/4}$.
+Thus $1-q\le W/4$ and $4(1-q^2)\le8(1-q)\le2W$.
+Finally full-norm quantum Pinsker gives $\|A-R_0\|_1^2\le2x$;
+the triangle inequality proves the last assertion. $\square$
+
