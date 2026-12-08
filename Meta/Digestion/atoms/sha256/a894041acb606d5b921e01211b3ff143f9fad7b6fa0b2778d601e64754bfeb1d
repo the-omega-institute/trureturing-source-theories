@@ -1,0 +1,18 @@
+**Lemma 912.1 (A projected resolvent and the square-root commutator).** Let $N\ge0$ be finite dimensional, $P_L$ an orthogonal projection, and $u$ a unit vector in $\operatorname{ran}P_L\cap\operatorname{supp}N$. Use the supported inverse in $m_{-1}=\langle u,N^{-1}u\rangle$, and set
+$
+a(u)=\int_0^1\|P_L\sqrt N(N+\xi I)^{-1}u\|^2\,d\xi .
+$
+Then
+$
+ 1-a(u)\le16\,m_{-1}\|[P_L,\sqrt N]\|_2^2+\|N\|.
+$
+
+*Proof.* Put $S_0=\sqrt N$ and $f_\xi(x)=x/(x^2+\xi)$. The supported integral $\int_0^\infty\|f_\xi(S_0)u\|^2d\xi$ equals one by scalar integration. Its part above one is at most $\|N\|$. Since $P_Lu=u$, the squared norm outside the projection is $\|[P_L,f_\xi(S_0)]u\|^2$. In an eigenbasis of $S_0$ with eigenvalues $x_i$ the entries of this commutator are $[P_L,S_0]_{ij}$ times the divided differences of $f_\xi$. For each $x_j>0$,
+$
+ x_j^2\int_0^\infty
+ \left|\frac{f_\xi(x_i)-f_\xi(x_j)}{x_i-x_j}\right|^2\,d\xi\le16.
+$
+When $x_i\in[x_j/2,2x_j]$, use the average derivative on the segment and the $L^2(d\xi)$ bound
+$\|\partial_xf_\xi(x)\|_{L^2(d\xi)}\le1/x$, which follows from
+$|\partial_x f_\xi(x)|\le1/(x^2+\xi)$. The coincident case uses the derivative. Outside this range $|x_i-x_j|\ge x_j/2$ and $\|f_\xi(x)\|_{L^2(d\xi)}\le1$ for every $x\ge0$, including zero. This proves the divided-difference estimate. For each output coordinate apply Cauchy–Schwarz over $j$ with the factors $u_j/x_j$ and $x_j[P_L,S_0]_{ij}$ times the divided difference. The coordinates with $x_j=0$ vanish in $u$. Sum over the output coordinates and integrate to obtain the bound. $\square$
+
