@@ -913,3 +913,52 @@ by tracing on the physical low tail. Thus the Hilbert–Schmidt norm squared of 
 *Proof.* Choose $a>0$ with $\sqrt{q+\eta}-a>\sqrt{q+\eta/2}$. First choose a fixed degree making $Cj^{-1/2}<a/2$, then take $r$ small enough to have $C\sqrt{jr}<a/2$. Isometric decoding and the triangle inequality give a compressed residual at least $\|A-R\|_1-a\sqrt\Delta>0$. Hence $\Delta'>0$ by Petz equality. Divide by $\sqrt{\Delta'}\le\sqrt\Delta$ and square. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 922. Coherent sources with a degenerating main spectrum
+
+**Lemma 922.1 (A joint Gibbs bound for the bridge and the root).** Let $H=(1+s)B$ have the physical retained marginal $\operatorname{diag}(1,s)$ and the environmental main-tail decomposition of §921. Both reference bridges are between opposite retained coordinates. Allow arbitrary supported source coherence, and keep $r/s\le K_0$ and a compact faithful set of retained source states $P$. Write $H_0$ for the environmental pinching of $H$ and $D_s=\operatorname{diag}(1,s)$. Then, uniformly as $s\to0$,
+$$
+ \|V_f/s\|_2^2+\|V_g/\sqrt s\|_2^2
+ +\|(\sqrt H-\sqrt{H_0})D_s^{-1/2}\|_2^2
+ \le C\Delta .
+$$
+The estimate is independent of the joint spectral floors and dimensions.
+
+*Proof.* Use Theorem 913.1 on the whole density $B$ with mass parameter one. The supported Gibbs variational bound gives $\Delta\ge-\log z\ge1-z$ for $z=\operatorname{Tr}\exp_{\operatorname{supp}B}(\log B+\log P-\log Q)$. Indeed the difference between $\Delta$ and $-\log z$ is the relative entropy to the normalized Gibbs state on that support. Consequently the physical high-low block of $S=\sqrt H$ has Hilbert–Schmidt norm at most $C\sqrt{s\Delta}$. Next apply the same argument to the environmentally pinched pair $A^d,B^d$. Its exact retained marginals remain $P,Q$. Its loss $\bar\Delta$ is at most $\Delta$ by data processing. Thus the high-low block of $\sqrt{H_0}$ has the same bound.
+
+Write $\mathcal P$ for retained pinching. For any positive $K$ write its square root in the retained order as $\left(\begin{smallmatrix}U&Z\\Z^*&V\end{smallmatrix}\right)$. Then the diagonal blocks of $\mathcal P K$ are $U^2+ZZ^*$ and $V^2+Z^*Z$. Powers–Størmer bounds the squared Hilbert–Schmidt distance of their roots from $U,V$ by $\|Z\|_2^2$ each. Including the off-diagonal blocks gives
+$$
+ \|\sqrt K-\sqrt{\mathcal P K}\|_2^2\le4\|Z\|_2^2 .
+$$
+The two reference bridges cross the retained coordinates, so $\mathcal P H=\mathcal P H_0$. Apply this estimate to both matrices and multiply the difference of their roots by $D_s^{-1/2}$ on the right. This gives the third term of the asserted budget.
+
+To bound the physical bridges expand $H=S^2$. In the forward block from main low to tail high the two terms have Hilbert–Schmidt norms bounded respectively by
+$$
+ \|P_{\rm main,L}S P_L\|\|P_LSP_H\|_2,\qquad
+ \|P_LSP_H\|_2\|P_H S P_{\rm tail,H}\| .
+$$
+The first operator factor is bounded by $\sqrt{s}$ by the total low trace, and the second by $\sqrt r$ by the physical high tail trace. The analogous reverse factors are bounded by $1$ and $\sqrt{sr}$. These bounds follow directly from $\|S E\|_2^2=\operatorname{Tr}(E H E)$ for each physical projection $E$, and the operator norm is at most the Hilbert–Schmidt norm. Insert the Gibbs bound on $P_LSP_H$ and use $r\le K_0s$. The supported Gibbs bound and the positive square root estimates include singular references. $\square$
+
+**Theorem 922.2 (Relative compression of the full coherent residual without a spectral floor).** Keep the bounded-rank product main data of Theorem 921.1 and allow an arbitrary physical source cross block $X$ supported as part of $A$ on $B$. For every degree $j\ge1$ there is a physical environmental compression and isometric decoder of dimension at most $n+6nj+4n+1$ with both exact retained marginals and $\Delta'\le\Delta$. For every positive loss the decoded residual satisfies
+$$
+ \|(A-R)-\mathcal J(A'-R')\|_1
+ \le C\big(j^{-1/2}+r^{1/4}\big)\sqrt\Delta .
+$$
+The constants depend only on a bound for $n$, on $K_0$, and on the retained source set. For a finite family with a common reference, the same channels work for all $m$ labels with dimension at most $n+6nj+4nm+1$. In particular a fixed strict score excess can be preserved with a dimension bound independent of the positive main spectral floor, the tail dimension and the loss.
+
+*Proof.* Use the two sets of reference columns of §921 and add both physical environmental components of the range of $X^*$. This adds at most $4n$ directions because the joint main dimension is $2n$. For a finite common family keep this span for every source. The environment compression uses the same erasure flag construction and isometric decoding as in §918. It preserves the whole source cross block after decoding and leaves the main block unchanged. Keeping additional directions does not affect the exact polynomial and rational column identities of §921, since those identities only require that the indicated vectors lie in the kept subspace. Both retained marginals and the bridge directions are exact. As in §918, data processing gives loss monotonicity and preserves support. The estimates below apply to the original and the compressed chart.
+
+Write $\bar R$ for the return at the environmentally pinched reference. Use $A^d$ for the environmentally pinched source. Their loss $\bar\Delta$ is at most $\Delta$. The proof of §921 for a block-diagonal pair gives $\|A^d-\bar R\|_1\le C\sqrt{r\Delta}$. In particular it uses only the main product form and the tail mass identity. The full residual can be written as the exact source coherence $X+X^*$, the baseline $A^d-\bar R$, and the return difference $\bar R-R$. The first term is preserved by the chosen compression.
+
+For the return difference use the physical factors $G=\sqrt H D_s^{-1/2}\sqrt P$ and $\bar G=\sqrt{H_0}D_s^{-1/2}\sqrt P$. Lemma 922.1 gives $\|G-\bar G\|_2\le C\sqrt\Delta$ for the coherent source. Thus the tail Gram contribution to the return difference costs $O(\sqrt{r\Delta})$, since both tail factors have squared norm $r$. The main quadratic term costs $O(\Delta)$. Compare the remaining main linear term with its decoded compressed counterpart as in §921. The matched resolvent columns give error $C\|v_i^\nu\|/(j\sqrt{m_i^\nu})$. The main baseline factor supplies weights $\sqrt{c d_i}$ in high and $\sqrt{c d_i/s}$ in low, leaving the trace error bounded by $(C/j)(\|V_g\|_2+\|V_f/s\|_2)\le(C/j)\sqrt\Delta$ by Lemma 922.1. The compressed baseline, tail and quadratic estimates use $\Delta'\le\Delta$. With the exact source coherence this proves
+$$
+ \|(A-R)-\mathcal J(A'-R')\|_1
+ \le C(j^{-1}+\sqrt r+\sqrt\Delta)\sqrt\Delta .
+$$
+In particular the estimate needs no lower bound on the compressed loss. At zero compressed loss the nonnegative budgets vanish and the compressed Petz residual is zero.
+
+For the same kept space the absolute estimate of §921 still applies. Reverse-bridge removal and the polynomial approximation of the forward main columns concern only the reference. The source fidelity bound from the success Kraus operator of §918 uses only the kept main environment, whose source mass is $1-r$. Thus the absolute residual error is at most $C(\sqrt r+j^{-1})$ for bounded $n$, even with coherent sources. Split at $\Delta=j^{-1}+\sqrt r$. Below the split use the relative estimate and above it use the absolute one. Their combination bounds the normalized error by $C\sqrt{j^{-1}+\sqrt r}$, proving the displayed result.
+
+For a strict squared-score margin $q+\eta$ choose a fixed $a>0$ with $\sqrt{q+\eta}-a>\sqrt{q+\eta/2}$. Fix $j$ large and then take $r$ small enough that the relative error is less than $a$. Isometric decoding gives a strictly positive compressed residual with norm at least $\|A-R\|_1-a\sqrt\Delta$. Petz equality excludes $\Delta'=0$ in that case. Divide by $\sqrt{\Delta'}\le\sqrt\Delta$ and square. $\square$
+
+## 追加锚（本行以下为增补区）

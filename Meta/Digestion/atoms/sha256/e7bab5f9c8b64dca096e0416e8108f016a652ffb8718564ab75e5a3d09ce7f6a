@@ -1,0 +1,23 @@
+**Lemma 922.1 (A joint Gibbs bound for the bridge and the root).** Let $H=(1+s)B$ have the physical retained marginal $\operatorname{diag}(1,s)$ and the environmental main-tail decomposition of §921. Both reference bridges are between opposite retained coordinates. Allow arbitrary supported source coherence, and keep $r/s\le K_0$ and a compact faithful set of retained source states $P$. Write $H_0$ for the environmental pinching of $H$ and $D_s=\operatorname{diag}(1,s)$. Then, uniformly as $s\to0$,
+$$
+ \|V_f/s\|_2^2+\|V_g/\sqrt s\|_2^2
+ +\|(\sqrt H-\sqrt{H_0})D_s^{-1/2}\|_2^2
+ \le C\Delta .
+$$
+The estimate is independent of the joint spectral floors and dimensions.
+
+*Proof.* Use Theorem 913.1 on the whole density $B$ with mass parameter one. The supported Gibbs variational bound gives $\Delta\ge-\log z\ge1-z$ for $z=\operatorname{Tr}\exp_{\operatorname{supp}B}(\log B+\log P-\log Q)$. Indeed the difference between $\Delta$ and $-\log z$ is the relative entropy to the normalized Gibbs state on that support. Consequently the physical high-low block of $S=\sqrt H$ has Hilbert–Schmidt norm at most $C\sqrt{s\Delta}$. Next apply the same argument to the environmentally pinched pair $A^d,B^d$. Its exact retained marginals remain $P,Q$. Its loss $\bar\Delta$ is at most $\Delta$ by data processing. Thus the high-low block of $\sqrt{H_0}$ has the same bound.
+
+Write $\mathcal P$ for retained pinching. For any positive $K$ write its square root in the retained order as $\left(\begin{smallmatrix}U&Z\\Z^*&V\end{smallmatrix}\right)$. Then the diagonal blocks of $\mathcal P K$ are $U^2+ZZ^*$ and $V^2+Z^*Z$. Powers–Størmer bounds the squared Hilbert–Schmidt distance of their roots from $U,V$ by $\|Z\|_2^2$ each. Including the off-diagonal blocks gives
+$$
+ \|\sqrt K-\sqrt{\mathcal P K}\|_2^2\le4\|Z\|_2^2 .
+$$
+The two reference bridges cross the retained coordinates, so $\mathcal P H=\mathcal P H_0$. Apply this estimate to both matrices and multiply the difference of their roots by $D_s^{-1/2}$ on the right. This gives the third term of the asserted budget.
+
+To bound the physical bridges expand $H=S^2$. In the forward block from main low to tail high the two terms have Hilbert–Schmidt norms bounded respectively by
+$$
+ \|P_{\rm main,L}S P_L\|\|P_LSP_H\|_2,\qquad
+ \|P_LSP_H\|_2\|P_H S P_{\rm tail,H}\| .
+$$
+The first operator factor is bounded by $\sqrt{s}$ by the total low trace, and the second by $\sqrt r$ by the physical high tail trace. The analogous reverse factors are bounded by $1$ and $\sqrt{sr}$. These bounds follow directly from $\|S E\|_2^2=\operatorname{Tr}(E H E)$ for each physical projection $E$, and the operator norm is at most the Hilbert–Schmidt norm. Insert the Gibbs bound on $P_LSP_H$ and use $r\le K_0s$. The supported Gibbs bound and the positive square root estimates include singular references. $\square$
+

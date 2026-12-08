@@ -1,0 +1,22 @@
+**Theorem 922.2 (Relative compression of the full coherent residual without a spectral floor).** Keep the bounded-rank product main data of Theorem 921.1 and allow an arbitrary physical source cross block $X$ supported as part of $A$ on $B$. For every degree $j\ge1$ there is a physical environmental compression and isometric decoder of dimension at most $n+6nj+4n+1$ with both exact retained marginals and $\Delta'\le\Delta$. For every positive loss the decoded residual satisfies
+$$
+ \|(A-R)-\mathcal J(A'-R')\|_1
+ \le C\big(j^{-1/2}+r^{1/4}\big)\sqrt\Delta .
+$$
+The constants depend only on a bound for $n$, on $K_0$, and on the retained source set. For a finite family with a common reference, the same channels work for all $m$ labels with dimension at most $n+6nj+4nm+1$. In particular a fixed strict score excess can be preserved with a dimension bound independent of the positive main spectral floor, the tail dimension and the loss.
+
+*Proof.* Use the two sets of reference columns of §921 and add both physical environmental components of the range of $X^*$. This adds at most $4n$ directions because the joint main dimension is $2n$. For a finite common family keep this span for every source. The environment compression uses the same erasure flag construction and isometric decoding as in §918. It preserves the whole source cross block after decoding and leaves the main block unchanged. Keeping additional directions does not affect the exact polynomial and rational column identities of §921, since those identities only require that the indicated vectors lie in the kept subspace. Both retained marginals and the bridge directions are exact. As in §918, data processing gives loss monotonicity and preserves support. The estimates below apply to the original and the compressed chart.
+
+Write $\bar R$ for the return at the environmentally pinched reference. Use $A^d$ for the environmentally pinched source. Their loss $\bar\Delta$ is at most $\Delta$. The proof of §921 for a block-diagonal pair gives $\|A^d-\bar R\|_1\le C\sqrt{r\Delta}$. In particular it uses only the main product form and the tail mass identity. The full residual can be written as the exact source coherence $X+X^*$, the baseline $A^d-\bar R$, and the return difference $\bar R-R$. The first term is preserved by the chosen compression.
+
+For the return difference use the physical factors $G=\sqrt H D_s^{-1/2}\sqrt P$ and $\bar G=\sqrt{H_0}D_s^{-1/2}\sqrt P$. Lemma 922.1 gives $\|G-\bar G\|_2\le C\sqrt\Delta$ for the coherent source. Thus the tail Gram contribution to the return difference costs $O(\sqrt{r\Delta})$, since both tail factors have squared norm $r$. The main quadratic term costs $O(\Delta)$. Compare the remaining main linear term with its decoded compressed counterpart as in §921. The matched resolvent columns give error $C\|v_i^\nu\|/(j\sqrt{m_i^\nu})$. The main baseline factor supplies weights $\sqrt{c d_i}$ in high and $\sqrt{c d_i/s}$ in low, leaving the trace error bounded by $(C/j)(\|V_g\|_2+\|V_f/s\|_2)\le(C/j)\sqrt\Delta$ by Lemma 922.1. The compressed baseline, tail and quadratic estimates use $\Delta'\le\Delta$. With the exact source coherence this proves
+$$
+ \|(A-R)-\mathcal J(A'-R')\|_1
+ \le C(j^{-1}+\sqrt r+\sqrt\Delta)\sqrt\Delta .
+$$
+In particular the estimate needs no lower bound on the compressed loss. At zero compressed loss the nonnegative budgets vanish and the compressed Petz residual is zero.
+
+For the same kept space the absolute estimate of §921 still applies. Reverse-bridge removal and the polynomial approximation of the forward main columns concern only the reference. The source fidelity bound from the success Kraus operator of §918 uses only the kept main environment, whose source mass is $1-r$. Thus the absolute residual error is at most $C(\sqrt r+j^{-1})$ for bounded $n$, even with coherent sources. Split at $\Delta=j^{-1}+\sqrt r$. Below the split use the relative estimate and above it use the absolute one. Their combination bounds the normalized error by $C\sqrt{j^{-1}+\sqrt r}$, proving the displayed result.
+
+For a strict squared-score margin $q+\eta$ choose a fixed $a>0$ with $\sqrt{q+\eta}-a>\sqrt{q+\eta/2}$. Fix $j$ large and then take $r$ small enough that the relative error is less than $a$. Isometric decoding gives a strictly positive compressed residual with norm at least $\|A-R\|_1-a\sqrt\Delta$. Petz equality excludes $\Delta'=0$ in that case. Divide by $\sqrt{\Delta'}\le\sqrt\Delta$ and square. $\square$
+
