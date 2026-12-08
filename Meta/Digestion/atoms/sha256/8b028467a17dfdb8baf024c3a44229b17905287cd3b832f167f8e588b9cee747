@@ -1,0 +1,7 @@
+## 979. All retained spectra through concave reciprocal interpolation
+
+This append extends §978 at Theory revision `e3feb77e5f65f068eb29814ec1868886c777dcd0`
+to every faithful retained-qubit spectrum. Use ordinary traces, natural logarithms
+and the full trace norm. The source retains the physical product restriction
+$A=P\otimes\tau$; this restriction matters for the scope of the result.
+
