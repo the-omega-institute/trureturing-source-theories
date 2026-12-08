@@ -1,0 +1,22 @@
+**Supplementary scope and attribution.** The single-hit lower bound
+also permits arbitrary finite classical output flags with each coherent
+sector of dimension at most $K$: the supported tracial transpose is
+formed sectorwise, its composite Kraus ranks are at most $K$, and the
+(932.10)–(932.13) proof still applies. This remark does not change the
+total-dimension resource convention in (934.4)–(934.5).
+The exact physical losses and score calibration remain (932.2)–(932.3),
+so $N\Delta_r\to\lambda D_*$; this is experiment reconstruction.
+Joint recomputation of the ordinary Petz return from $\Phi(B^{\otimes N})$
+and its retained reference is a separate question: no identity with
+$\Phi(R^{\otimes N})$, score preservation or loss preservation is asserted.
+The position and mark-width converses now match the charged storage bound
+for unrestricted relative growth; no sharper finite-resource tradeoff is asserted.
+The inherited expander input and attribution are IV §§367,370; the
+retained-traceless, Bell-overlap and variance arguments are VI §§516–518.
+The joint lifting, charged rare storage, opposite-sign variance adaptation
+and coherent excitation truncation are repo-derived analytic arguments
+from `joint-rare-window-codex.txt`, with its Section 6 corrected here.
+The count-conditioned PGM location argument is from the named location brief,
+with the supported metric and counting estimates independently derived here. No external
+priority, independent approval, Lean verification or freezing is claimed.
+
