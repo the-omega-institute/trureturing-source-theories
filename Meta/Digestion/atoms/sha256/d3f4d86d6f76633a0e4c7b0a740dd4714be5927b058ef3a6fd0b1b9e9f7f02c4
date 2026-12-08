@@ -1,0 +1,39 @@
+### 986.2 Screened rows and the physical test column
+
+On $\lambda\le\sqrt q$, put $s_0=\max(1,r)$; then
+$t/s_0\ge\sqrt h\,q^{-1/4}$. For small absolute $q_0$,
+$\log((1+t)/(1+s_0))\ge L/8$, and on $[s_0,t]$ one has $h_t\ge1/2$ and
+$\int_{s_0}^\infty h_r^2\,dw/(1+w)\le r^2/(2s_0^2)\le1/2$.
+The triangle inequality squared gives the second row estimate
+
+$$
+ \frac{|v|^2}{4}\log\frac{1+t}{1+s_0}
+ \le2\|u h_r+v h_t\|_{\mathcal K}^2+|u|^2
+ \le(1+(1-\gamma)^{-1})E.
+ \tag{986.13}
+$$
+
+The PSD transfer therefore gives $\|\Pi C_H\|_2^2\le c\Delta/L$ for
+$\Pi=\mathbf1_{(0,\sqrt q]}(T)$. For a single contraction $W_0\in M$,
+take the physical column $W=(W_0Z,0)^{\mathsf T}$. It is in the Tomita core and
+
+$$
+ \|W\|_2\le1,\quad \|T^{1/2}W\|_2^2
+ =\operatorname{tr}(B_{LL}W_0W_0^*)\le q,\quad
+ \|(1-\Pi)W\|_2^2\le\sqrt q,\quad
+ \langle W,C_H\rangle=\operatorname{tr}(W_0^*bKZ).
+ \tag{986.14}
+$$
+
+Cauchy–Schwarz on $\Pi,1-\Pi$, (986.12), and $L^1/M$ duality give
+$\|bKZ\|_1\le c(L^{-1/2}+q^{1/4})\sqrt\Delta$.
+With $D_H=(bK,0)^{\mathsf T}$ and output columns $U_L,U_H$ of $U$,
+the off-diagonal $L^1$ block identity and Hölder give
+
+$$
+ \delta_H:=\|D_HU^*+UD_H^*\|_1
+ \le2|\psi_H|\|bKZ\|_1+2\sqrt p\,\|D_H\|_2
+ \le c(L^{-1/2}+q^{1/4}+\sqrt p)\sqrt\Delta.
+ \tag{986.15}
+$$
+

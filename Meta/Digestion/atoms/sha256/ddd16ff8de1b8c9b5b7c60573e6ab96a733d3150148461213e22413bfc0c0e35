@@ -1,0 +1,55 @@
+### 986.4 Large loss and large low-source mass: the actual $L^1$ squares
+
+Write $k=\|K\|_2$ and $e_0=\|E_0\|_2$. First $H^2\le Z^2$ implies
+$H\le Z$, whence $\operatorname{tr}(HZ)\ge\operatorname{tr}(H^2)=h-k^2$.
+Consequently
+
+$$
+ k^2+\|F_0\|_2^2=2h-2\sqrt h\operatorname{tr}(HZ)
+ \le2h(1-\sqrt h)+2\sqrt h k^2\le3q,
+ \qquad e\le2\left[\sqrt{\frac\Delta{1-\gamma^2}}
+                         +\sqrt{\frac{3(1-p)q}{h}}\right].
+ \tag{986.19}
+$$
+
+Here $k^2\le q$ and (986.12) were used. For $\Delta>\sqrt q$ its relative
+error over $2\sqrt\Delta$ is $O(\gamma^2+q^{1/4})=O(L^{-1/2})$.
+For the remaining large-$p$ branch put $\eta=\sqrt{q/h}$ and
+
+$$
+ \begin{gathered}
+ S_0=\sqrt h Z,\quad Y_0=-\eta E_0,\qquad
+ H_0=(H^2+KK^*+K^*K+E_0^2)^{1/2},\\
+ H_0^2=Z^2-S^2+E_0^2
+       =hZ^2-\sqrt q(ZE_0+E_0Z)
+       =S_0^2+S_0Y_0+Y_0S_0.
+ \end{gathered}\tag{986.20}
+$$
+
+Each square and mixed product here is in $L^1(M)$, and every root is in
+$L^2(M)$ with the stated homogeneity. Thus Lemma 986.4 applies:
+$\|H_0-S_0\|_2\le2\eta e_0$. Also $H_0\ge H$, and the positive pairing gives
+$\|H_0-H\|_2^2\le\operatorname{tr}(H_0^2-H^2)=e_0^2+2k^2$. Therefore
+$\|F_0\|_2\le(1+2\eta)e_0+\sqrt2 k$.
+The largest eigenvalue of
+$\left(\begin{smallmatrix}(1+2\eta)^2&\sqrt2(1+2\eta)\\
+\sqrt2(1+2\eta)&3\end{smallmatrix}\right)$ is $K_\eta^2\le6+3\sqrt3$
+(the exact formula is XV (983.2)). For $0<p<1$ this proves
+$v_2\le K_\eta\eta\sqrt{(1-p)/p}\,u_2$.
+Let $c_0=\operatorname{Re}\langle C_L,C_H\rangle$. The bare transferred energy
+gives $\Delta\ge u_2^2+v_2^2+2\gamma c_0$. If $c_0\le0$, then
+$\|C\|_2^2\le\Delta$; otherwise use $c_0\le u_2v_2$ and
+$r/(1+r^2)$ increasing for $0\le r\le1$ to obtain, with
+$\beta=\min(1,K_\eta\eta\sqrt{(1-p)/p})$,
+
+$$
+ e^2\le4\frac{1+\beta^2+2\beta}{1+\beta^2+2\gamma\beta}\Delta
+ \le4(1+2\beta)\Delta.
+ \tag{986.21}
+$$
+
+For $qL<p<1$, $\beta\le\sqrt{6+3\sqrt3}/\sqrt{hL}$, proving (986.3).
+For $p=1$, $C_H=0$ and the row bound gives $e\le2\sqrt\Delta$.
+These branches exhaust pure sources and finite losses; at zero loss, (986.12)
+gives $C_L=C_H=0$ and $R=A$.
+

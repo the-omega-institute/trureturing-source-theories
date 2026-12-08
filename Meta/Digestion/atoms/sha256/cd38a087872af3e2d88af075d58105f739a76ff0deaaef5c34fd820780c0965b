@@ -1,0 +1,45 @@
+**Lemma 986.3 (Reusable positive relative-modular integral).**
+Let $T$ be positive injective selfadjoint, and let orthonormal $z_1,z_2$ in
+$\operatorname{Dom}T^{1/2}$ satisfy (986.6), with any $q_1,q_2>0$.
+For $\|\psi\|=1$, $z=\sum_i\psi_i z_i$, assume
+$\int|\log\lambda|\,d\mu_z<\infty$. Then
+
+$$
+ \begin{aligned}
+ \mathcal D_T&:=\sum_i|\psi_i|^2\log q_i-\langle z,\log T\,z\rangle\\
+ &=\int_0^\infty\left[\langle z,(s+T)^{-1}z\rangle
+                    -\sum_i\frac{|\psi_i|^2}{s+q_i}\right]ds\\
+ &=\int_0^\infty\sum_{ij}\bar\psi_i\psi_j
+       \int\frac{(\lambda-q_i)(\lambda-q_j)}
+       {(s+\lambda)(s+q_i)(s+q_j)}\,d\mu_{ij}(\lambda)\,ds\ \ge0.
+ \end{aligned}\tag{986.7}
+$$
+
+Both $s$-integrands agree and are nonnegative. In Lemma 986.2, finite true loss
+gives log-integrability and $\mathcal D_T=\Delta$.
+
+*Proof.* Set $\nu_0=\mu_{11}+\mu_{22}$. Radon–Nikodym gives
+$d\mu_{ij}=m_{ij}\,d\nu_0$, with $m\succeq0$ and $\operatorname{Tr}_2m=1$
+almost everywhere. Indeed every scalar quadratic measure is positive;
+apply this on a countable dense set of coefficient vectors. The kernel in
+the last line of (986.7) is a real outer product divided by $s+\lambda$.
+Thus its contraction with $m$ and $\psi$ is nonnegative. Its entries grow
+at most $C_s(1+\lambda)$; (986.6) and PSD Cauchy–Schwarz ensure integrability.
+The exact scalar identity
+
+$$
+ \frac{(\lambda-q_i)(\lambda-q_j)}{(s+\lambda)(s+q_i)(s+q_j)}
+ =\frac1{s+\lambda}+\frac{\lambda-s-q_i-q_j}{(s+q_i)(s+q_j)}
+ \tag{986.8}
+$$
+
+and the two moments prove equality of the integrands. Integrate first over
+$[a,b]\subset(0,\infty)$. Subtracting the reference $(s+1)^{-1}$ within each
+probability measure makes the logarithmic primitive have absolute value
+at most $|\log\lambda|$. Dominated convergence as $a\downarrow0,b\uparrow\infty$
+gives the first line of (986.7); monotone convergence applies to its positive
+remainder. In the physical application $\log^+\lambda\le\lambda$ is integrable
+by the first moment; finite Araki entropy then gives $\log^-$ integrability.
+Also $D(P\Vert Q)=-\sum_i|\psi_i|^2\log q_i$ for pure $P$.
+No environmental entropy is subtracted. $\square$
+

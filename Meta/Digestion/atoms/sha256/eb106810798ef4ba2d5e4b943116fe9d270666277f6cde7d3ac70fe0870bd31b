@@ -1,0 +1,34 @@
+**Theorem 986.1 (Uniform ordinary-Petz collapse, including type III).**
+There are absolute $C<\infty$ and $q_0\in(0,1/2)$ such that, for every von Neumann
+algebra $M$, the following holds. Let $\tau$ be a normal state on $M$,
+$N=\mathbb M_2\overline\otimes M$, $0<q<q_0$, $h=1-q$,
+$Q=\operatorname{diag}(q,h)$, and $P$ any retained density matrix. Let $B$ be
+the $L^1(N)$ density of a normal state with both actual marginals
+
+$$
+ B(x\otimes1)=\operatorname{Tr}_2(Qx),\qquad B(1\otimes y)=\tau(y).
+ \tag{986.1}
+$$
+
+Put $A=P\otimes h_\tau$, $D=Q\otimes h_\tau$ and
+
+$$
+ R=B^{1/2}(Q^{-1/2}PQ^{-1/2}\otimes1)B^{1/2},\quad
+ \Delta=D_{\rm Araki}(A\Vert B)-D(P\Vert Q)<\infty,\quad
+ e=\|R-A\|_1,\quad L=\log(1/q).
+ \tag{986.2}
+$$
+
+Then $R$ is the ordinary Petz return for restriction to the retained algebra,
+$\operatorname{tr}R=1$, $\Delta\ge0$, and
+
+$$
+ e\le2(1+C L^{-1/2})\sqrt\Delta.
+ \tag{986.3}
+$$
+
+No environmental dimension, spectral-floor or positive-loss assumption is imposed.
+Singular normal states and $\Delta=o(q)$ are included. If $\mathcal C_{\rm vN}(q)$
+is the supremum of $e^2/\Delta$ over these data with $\Delta>0$, then
+$\lim_{q\downarrow0}\mathcal C_{\rm vN}(q)=4$.
+

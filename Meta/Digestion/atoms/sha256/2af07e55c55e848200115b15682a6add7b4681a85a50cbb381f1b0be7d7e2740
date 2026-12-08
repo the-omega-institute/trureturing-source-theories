@@ -1,0 +1,27 @@
+### 986.6 Literature, scope and verification boundary
+
+| Source | Precise use and status |
+| --- | --- |
+| [H1] F. Hiai, *Quantum f-divergences in von Neumann algebras I. Standard f-divergences*, [arXiv:1805.02050v1](https://arxiv.org/abs/1805.02050v1), §2.1 (2.1)–(2.2), §2.2, Thm. 4.1(i),(ii),(iv), App. A.1 | `literature-attested`: supported relative Tomita convention, entropy functional calculus, lower semicontinuity, convexity, data processing and Haagerup realization. |
+| [H2] F. Hiai, *Lectures on Selected Topics in von Neumann Algebras*, [arXiv:2004.02383](https://arxiv.org/abs/2004.02383), Thm. 3.12/Lem. 3.15; Prop. 4.10/Thm. 4.12; Def. 11.6, Prop. 11.20, Thm. 11.22, Prop. 11.24/11.29, Thm. 11.30, Rem. 11.31 | `literature-attested`: standard-cone continuity, measurable closed-product algebra, Haagerup functional/cyclicity/Hölder/duality/positive pairing/standard form/corners, respectively. |
+| H. Araki, *Relative entropy for states of von Neumann algebras II*, Publ. RIMS **13** (1977), 173–192, [DOI:10.2977/prims/1195190105](https://doi.org/10.2977/prims/1195190105), §2 | `literature-attested`: original nonfaithful relative-modular construction underlying [H1, §2.1]. |
+| XV at the displayed merged revision, (980.5)–(980.7), (981.4)–(981.9), (983.2)–(983.13), §985 | `repo-derived`: scalar coefficients and finite strategy; the actual measure transfer and Haagerup square arguments are proved here. |
+| Yang, *Quantum data processing equality*, [arXiv:2609.33815v2 §V.3](https://arxiv.org/html/2609.33815v2#S5.SS3) | `literature-attested`: explicitly raises general von Neumann boundary-identity extension; supplies motivation, not this quantitative theorem. |
+
+This is a matched-marginal **product-source** theorem for the retained inclusion
+$\mathbb M_2\hookrightarrow\mathbb M_2\overline\otimes M$. It proves neither Yang's
+entire boundary equality nor an assertion for arbitrary normal maps or correlated
+sources. The exact coefficient four away from retained collapse remains open here.
+The upper theorem uses both physical marginals: (986.14) uses the retained one,
+and (986.16),(986.20) use the environmental one. The proof claims no broad priority.
+
+Owner inputs: `petz-arbitrary-von-neumann-collapse-owner-proof.txt`
+(SHA-256 `65584e0e64aa5ba573d23dae1dd457254ea9e384f287beb300bf8cf74ba696c9`),
+`petz-uniform-quantum-collapse-owner-proof.txt`
+(`eef43da5ed6ada39d2bb1799eacfab695c12a8cd8fb06d8847cc17699cc4ce83`), and supplied
+`oracle/von-neumann-audit.txt` (`afb08e63740010ae83971585697794034cd96461f64224c855bcef8c669f0340`).
+The audit did not verify the finite row package; this manuscript supplies that
+transfer and all listed analytic closures. Its core-trace language is corrected
+here. No new independent full-proof review, formalization or official acceptance
+is claimed; finite computations do not replace the infinite-dimensional proof.
+

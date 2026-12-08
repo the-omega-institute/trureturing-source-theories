@@ -1,0 +1,25 @@
+**Lemma 986.4 (Second root inequality in Haagerup $L^2$).**
+If $S_0,H_0\in L^2(M)_+$, $Y_0=Y_0^*\in L^2(M)$ and
+$H_0^2=S_0^2+S_0Y_0+Y_0S_0$ in $L^1(M)$, then
+$\|H_0-S_0\|_2\le2\|Y_0\|_2$.
+
+*Proof.* Put $A_0=|S_0+Y_0|$. In the measurable algebra,
+$A_0^2=H_0^2+Y_0^2$, so $A_0\ge H_0$; also $A_0\ge S_0+Y_0$.
+These elements belong to $L^2$ by homogeneity and their $L^1$ squares.
+The positive $L^2$ pairing gives
+$\operatorname{tr}(S_0A_0)\ge\operatorname{tr}(S_0(S_0+Y_0))$ and
+$\operatorname{tr}(H_0A_0)\ge\operatorname{tr}(H_0^2)$. Hence
+
+$$
+ \begin{aligned}
+ \|A_0-S_0\|_2^2
+ &=\operatorname{tr}(A_0^2+S_0^2)-2\operatorname{tr}(S_0A_0)
+ \le\operatorname{tr}(Y_0^2),\\
+ \|A_0-H_0\|_2^2
+ &\le\operatorname{tr}(A_0^2-H_0^2)=\operatorname{tr}(Y_0^2).
+ \end{aligned}\tag{986.9}
+$$
+
+Triangle inequality proves the claim using finite Haagerup pairings, without
+a core trace, inverse Sylvester map or modulus-Lipschitz assertion. $\square$
+

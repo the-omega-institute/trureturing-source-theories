@@ -1,0 +1,49 @@
+### 986.5 Donald splitting, supported limit and sharpness
+
+For a mixed retained $P=\sum_jw_jP_j$ use its positive eigenvalues and
+orthogonal pure projectors. Put $A_j=P_j\otimes h_\tau$. The exact Donald identity is
+
+$$
+ \sum_jw_jD_{\rm Araki}(A_j\Vert B)
+ =D_{\rm Araki}(A\Vert B)+\sum_jw_jD_{\rm Araki}(A_j\Vert A),\qquad
+ D_{\rm Araki}(A_j\Vert A)=-\log w_j.
+ \tag{986.22}
+$$
+
+Here is a direct supported-graph verification for this use, so no finite entropy
+of $\tau$ is presumed. On the $j$th right column $\xi_A=\sqrt{w_j}\xi_{A_j}$;
+the graph (986.5) therefore gives
+$\Delta_{B,A}|_{\mathcal H P_j}=w_j^{-1}T_0|_{\mathcal H P_j}$.
+The columns reduce these operators, so the logarithmic expectation is
+$D(A\Vert B)=\sum_jw_j[D(A_j\Vert B)+\log w_j]$.
+Their positive logarithmic parts are finite by (986.6); finiteness of the
+left side forces every positively weighted component entropy finite.
+This proves (986.22) without an infinity cancellation. The retained Donald
+identity has exactly the same $-\log w_j$ terms. Subtracting gives
+$\Delta(P)=\sum_jw_j\Delta(P_j)$. Linearity of $R$ and scalar Jensen then give
+$e(P)\le\sum_jw_je(P_j)\le2(1+CL^{-1/2})\sqrt{\Delta(P)}$.
+
+For arbitrary $\tau$, let $s=s(\tau)$. Positivity and the second marginal give
+$B=(I_2\otimes s)B(I_2\otimes s)$, so first pass to $sMs$, on which $\tau$
+is faithful; this corner is $\sigma$-finite even if $M$ is not.
+For singular $B$ of finite loss take $B_\varepsilon=(1-\varepsilon)B+\varepsilon D$.
+It is faithful there, preserves both exact marginals, and convexity in the
+second argument, data processing and lower semicontinuity [H1, Thm. 4.1] give
+
+$$
+ 0\le\Delta_\varepsilon\le(1-\varepsilon)\Delta,\qquad
+ \Delta_\varepsilon\longrightarrow\Delta,
+ \quad D_{\rm Araki}(A\Vert D)=D(P\Vert Q).
+ \tag{986.23}
+$$
+
+The standard-cone Powers–Størmer estimate [H2, Thm. 3.12, Lem. 3.15] gives
+$\|B_\varepsilon^{1/2}-B^{1/2}\|_2^2\le\|B_\varepsilon-B\|_1\to0$.
+For fixed $q$, $X=Q^{-1/2}PQ^{-1/2}\otimes1$ is bounded, and Hölder gives
+$\|R_\varepsilon-R\|_1\le2\|X\|\|B_\varepsilon^{1/2}-B^{1/2}\|_2\to0$.
+Thus (986.3) passes with unchanged constants. No continuity of modular logarithms or approximation of type III by matrices is used.
+Finally the exact two-flag family XV (985.19), equivalently (983.19)–(983.21),
+has both marginals, $q=\delta/(1+\delta)$, $t^2=\delta^r$ for any fixed $r>0$,
+$\Delta\sim\delta^r$ and $e^2/\Delta\to4$. It belongs to the present class;
+together with the uniform upper bound this proves the supremum limit. $\square$
+

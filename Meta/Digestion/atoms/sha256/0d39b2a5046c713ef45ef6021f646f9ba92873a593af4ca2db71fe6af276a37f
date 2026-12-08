@@ -1,0 +1,72 @@
+### 986.1 Proof of Theorem 986.1: normalization and scalar-to-measure transfer
+
+First assume $\tau,B$ faithful and $P=|\psi\rangle\langle\psi|$.
+Identify the first right column with $L^2(M)^2$ and set
+
+$$
+ \begin{gathered}
+ B^{1/2}=\begin{pmatrix}S&K\\K^*&H\end{pmatrix},\quad
+ E_0=S-\sqrt q Z,\quad F_0=H-\sqrt h Z,\quad
+ p=|\psi_L|^2,\ a=\psi_L/\sqrt q,\ b=\psi_H/\sqrt h,\\
+ U=\binom{\psi_LZ}{\psi_HZ},\quad
+ V=B^{1/2}\binom{a1}{b1},\quad
+ C_L=a\binom{E_0}{K^*},\quad C_H=b\binom K{F_0},\quad C=C_L+C_H=V-U,\\
+ UU^*=A,\quad VV^*=R,\quad
+ \|U\|_2^2=\|V\|_2^2=\operatorname{tr}R
+ =\operatorname{tr}\bigl(B(Q^{-1/2}PQ^{-1/2}\otimes1)\bigr)=1.
+ \end{gathered}\tag{986.10}
+$$
+
+The last equality uses the first marginal and **unnormalized** retained trace;
+the same formula normalizes $R$ for arbitrary $P$.
+Pairing with a bounded joint observable identifies its adjoint as the
+$B$-Petz transpose of the retained inclusion; thus (986.2) is the ordinary
+return. Data processing for this inclusion gives $\Delta\ge0$ [H1, Thm. 4.1(iv)].
+Hölder gives $e\le2\|C\|_2$ and also
+$R-A=CU^*+UC^*+CC^*$ in $L^1(N)$.
+
+By (986.4), $C_i=\psi_i(q_i^{-1/2}T^{1/2}-1)z_i$.
+Let $d\eta_{ij}=\langle C_i,E_T(d\lambda)C_j\rangle$, $\nu=\eta_{LL}+\eta_{HH}$
+and $d\eta_{ij}=n_{ij}\,d\nu$; $\nu$ is finite and
+$n\succeq0$, $\operatorname{Tr}_2n=1$ almost everywhere (the zero measure is harmless).
+Define $\ell(t)=\log t/(t-1)$, continuously at $1$, and
+
+$$
+ \begin{gathered}
+ F(s,t)=\frac{\ell(s)-\ell(t)}{t-s}
+       =\int_0^\infty\frac{dw}{(1+w)(w+s)(w+t)},\quad J(r,t)=rtF(r,t),\\
+ I(t)=\frac{t}{1-t}+\frac{t^2\log t}{(1-t)^2},\quad I(1)=\tfrac12,\quad
+ J(t,t)=I(t),\quad h_c(w)=c/(w+c),\quad\mathcal K=L^2(dw/(1+w)),\\
+ r=\sqrt{q/\lambda},\quad t=\sqrt{h/\lambda},\quad
+ \gamma=\frac{2rt\log(t/r)}{t^2-r^2}
+        =\frac{x}{\sinh x},\quad x=\tfrac12\log(h/q),\\
+ G(\lambda)=\begin{pmatrix}1+2I(r)&\gamma+2J(r,t)\\
+                            \gamma+2J(r,t)&1+2I(t)\end{pmatrix},\qquad
+ \Delta=\int\bigl(G_{LL}n_{LL}+G_{HH}n_{HH}
+                       +2G_{LH}\operatorname{Re}n_{LH}\bigr)\,d\nu.
+ \end{gathered}\tag{986.11}
+$$
+
+Every coefficient follows from (986.7): use
+$(\lambda-q_i)\psi_i z_i=\sqrt{q_i}(\sqrt\lambda+\sqrt{q_i})C_i$
+in spectral calculus, without dividing at $\lambda=q_i$.
+After $s=\lambda w$, the coefficient is
+$rt(1+r)(1+t)F(r^2,t^2)=\gamma+2J(r,t)$; its diagonal limit is $1+2I(r)$.
+This is exactly XV (980.5), its following coefficient calculation, and (980.7),
+with relative spectral variable $\lambda$ and all removable values continuous.
+Factor each PSD $n$ into at most two scalar Gram rows $(u,v)$.
+Their energies are
+$E=|u|^2+|v|^2+2\gamma\operatorname{Re}(\bar uv)+2\|u h_r+v h_t\|_{\mathcal K}^2$.
+Thus each scalar quadratic inequality transfers pointwise and then by integration.
+Tonelli applies to the positive resolvent remainder and Gram term; (986.7)
+proves their finite total. In particular, writing $u_2=\|C_L\|_2$, $v_2=\|C_H\|_2$,
+
+$$
+ \begin{gathered}
+ E\ge(1-\gamma)(|u|^2+|v|^2),\qquad
+ E\ge|v+\gamma u|^2+(1-\gamma^2)|u|^2,\\
+ u_2^2+v_2^2\le\Delta/(1-\gamma),\quad
+ u_2^2\le\Delta/(1-\gamma^2),\quad \|C\|_2^2\le2\Delta/(1-\gamma).
+ \end{gathered}\tag{986.12}
+$$
+

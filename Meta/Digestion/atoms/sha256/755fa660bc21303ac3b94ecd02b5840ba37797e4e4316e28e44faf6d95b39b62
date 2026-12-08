@@ -1,0 +1,7 @@
+# Ordinary Petz Marginal Noise and Boundary Testing — Continuation XVI
+
+> Machine contract: `generic-v1`; locators are computed from these bytes.
+> This reference-input volume is append-only after publication: preserve
+> existing text and numbering; place corrections after the final append anchor.
+> Ordinary mathematical proof is asserted, not Lean/kernel verification or freezing.
+
