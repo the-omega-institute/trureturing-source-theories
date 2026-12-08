@@ -1,0 +1,6 @@
+## 965. Sharp failure of the normalized Sylvester experiment under spectral collapse
+
+Use the actual both-marginal model (952.1), and the normalized
+Sylvester return $\widehat R$ of Theorem 963.3. Write $T$ for
+half-trace distance.
+
