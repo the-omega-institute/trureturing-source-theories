@@ -18,7 +18,7 @@ $$
 f(x)=-\langle\psi,\log M(x)\psi\rangle.
 \tag{997.1}
 $$
-The angle is strictly increasing on the open interval of faithful conditionals.
+The angle is strictly increasing on the open interval of faithful conditionals. Its range on the full interval is $[-\arccos\sqrt a,\arccos\sqrt a]$. The sine in (997.1) uses the actual angle difference throughout that range.
 
 *Proof.* Put $z=Q^{-1/2}\psi$. A returned flag has its original probability precisely when $z^{\mathsf T}M_i z=1$. With the specified basis the upper diagonal entry of every $M_i$ equals $a=\|z\|^{-2}$, and trace one fixes the other diagonal. Conversely start with $M(x_0)>0$ and set $\psi=\sqrt{M(x_0)}e_0/\sqrt a$. This produces $z=e_0/\sqrt a$ and balances every flag. Cayley–Hamilton gives $\sqrt{M(x)}=(M(x)+r(x)I)/\sqrt{1+2r(x)}$, so the returned vector is exactly $\phi(x)$. Direct sums of pure-state trace norms and the entropy expression give (997.1). Differentiating on the interior yields $\beta'(x)=(1+(1-a)/r(x))/(1+2r(x))>0$. $\square$
 

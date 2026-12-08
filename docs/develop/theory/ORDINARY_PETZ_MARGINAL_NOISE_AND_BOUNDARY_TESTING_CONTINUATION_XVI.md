@@ -2132,7 +2132,7 @@ $$
 f(x)=-\langle\psi,\log M(x)\psi\rangle.
 \tag{997.1}
 $$
-The angle is strictly increasing on the open interval of faithful conditionals.
+The angle is strictly increasing on the open interval of faithful conditionals. Its range on the full interval is $[-\arccos\sqrt a,\arccos\sqrt a]$. The sine in (997.1) uses the actual angle difference throughout that range.
 
 *Proof.* Put $z=Q^{-1/2}\psi$. A returned flag has its original probability precisely when $z^{\mathsf T}M_i z=1$. With the specified basis the upper diagonal entry of every $M_i$ equals $a=\|z\|^{-2}$, and trace one fixes the other diagonal. Conversely start with $M(x_0)>0$ and set $\psi=\sqrt{M(x_0)}e_0/\sqrt a$. This produces $z=e_0/\sqrt a$ and balances every flag. Cayley–Hamilton gives $\sqrt{M(x)}=(M(x)+r(x)I)/\sqrt{1+2r(x)}$, so the returned vector is exactly $\phi(x)$. Direct sums of pure-state trace norms and the entropy expression give (997.1). Differentiating on the interior yields $\beta'(x)=(1+(1-a)/r(x))/(1+2r(x))>0$. $\square$
 
@@ -2197,7 +2197,7 @@ $$
 G_q(P,M)=\langle\psi,[\log Q-\log M+D(\log)_Q[M-Q]]\psi\rangle
 \tag{998.4}
 $$
-over all pure qubit sources and balanced conditionals with smaller eigenvalue exactly $\ell_q$. The minimum converges to $2L$. There are faithful two-flag realizations with both actual marginals for which the rare weight $v=q^3$ and the full entropy loss obey $\Delta/v\to 2L$.
+over all pure qubit sources and balanced conditionals with smaller eigenvalue exactly $\ell_q$. This is a closed subset of the compact product of the unit source sphere and the unitary orbit with the specified eigenvalues. Both eigenvalues are positive, so $G_q$ is continuous there. The minimum converges to $2L$. There are faithful two-flag realizations with both actual marginals for which the rare weight $v=q^3$ and the full entropy loss obey $\Delta/v\to 2L$.
 
 *Proof.* The positive ordered-resolvent remainder of Theorem 994.1 gives $G_q\ge0$. Positivity of the logarithm derivative and $M-Q\succeq-Q$ give $D(\log)_Q[M-Q]\succeq-I$. Writing $W$ for the actual source probability at the lower eigenvalue of $M$ yields
 $$
@@ -2211,5 +2211,16 @@ $$
 on every bounded sequence, since the upper conditional eigenvalue tends to one. Theorem 998.1 therefore gives $\liminf G_q\ge2L$. For the matching upper bound choose $p=q^{3/2}/2$ and attain (998.1). Then $W\sim2q^{3/2}$, and the same direct estimates of the logarithm and derivative show $G_q\to2L$.
 
 For the physical realization use this attaining $M$ in a flag of weight $v=q^3$, and use $C=(Q-vM)/(1-v)$ in the other flag. For small $q$, $C\succeq(q/2)I$ and both conditional matrices have trace one. The true retained mean is $Q$ and the environmental marginal is $\operatorname{diag}(v,1-v)$. The second flag is balanced because the first flag and the mean are balanced. After the mean cancels the logarithm derivatives, the full loss is $vG_q(P,M)+(1-v)G_q(P,C)$. The positive resolvent formula gives $G_q(P,C)=O(v^2/q^2)=o(v)$. Together these give $\Delta/v\to2L$. $\square$
+
+**Corollary 998.3 (Copy thresholds for the attaining experiment).** Use the two-flag family chosen for the upper bound in Theorem 998.2 and fix $L\in(0,\infty)$. If $Nv\to a\in(0,\infty)$, then
+$$
+q^{-3/4}D_N\longrightarrow \sqrt2\,\mathbb E_{K\sim\operatorname{Pois}(a)}\sqrt K,
+\qquad N\Delta\longrightarrow 2La .
+$$
+If $Nv q^{3/2}\to b\in(0,\infty)$, then $D_N\to\sqrt{1-e^{-2b}}$.
+
+*Proof.* Use $\theta_{i,q}=1-|\langle\psi,\phi_{i,q}\rangle|^2$ as in Theorem 994.1. The rare vector $\sqrt M z$ has component at the lower conditional eigenline of magnitude at most $\sqrt{\ell_q}\|z\|$, and $\|z\|=O(1)$ because $p=q^{3/2}/2$. Thus its angle sine from $\psi$ differs from that of the upper conditional eigenline by $O(\sqrt{\ell_q})$. By Theorem 998.1 that latter sine is asymptotic to $\sqrt2 q^{3/4}$. Hence $\theta_{1,q}\sim 2q^{3/2}$. In the common flag, the mixed Sylvester equation for $\sqrt C-\sqrt Q$ and $C\succeq(q/2)I$ give $\|\sqrt C-\sqrt Q\|_2=O(v/\sqrt q)$ and $\theta_{0,q}=O(v^2/q)$ by applying the difference to $z$.
+
+By Theorem 995.1 the trace distance is the expectation of $\sqrt{1-(1-\theta_{1,q})^K(1-\theta_{0,q})^{N-K}}$ for the common binomial count $K\sim\operatorname{Bin}(N,v)$. If $Nv\to a$, then $N\theta_{0,q}/q^{3/2}=O(v/q^{5/2})\to0$. At each fixed count the summand divided by $q^{3/4}$ tends to $\sqrt{2K}$. The squared scaled summand is bounded above by $(K\theta_{1,q}+N\theta_{0,q})/q^{3/2}$, whose expectations stay bounded. This gives uniform integrability of the scaled summand, so total-variation convergence of the count gives the first limit. If $Nv q^{3/2}\to b$, then $Nv\to\infty$ and $K/(Nv)\to1$ in probability by the binomial variance. Together with $N\theta_{0,q}=O(v/q^{5/2})\to0$ this makes the squared conditional overlap tend to $e^{-2b}$ in probability. The trace summand is bounded by one, which gives the second limit. $\square$
 
 ## 追加锚（本行以下为增补区）

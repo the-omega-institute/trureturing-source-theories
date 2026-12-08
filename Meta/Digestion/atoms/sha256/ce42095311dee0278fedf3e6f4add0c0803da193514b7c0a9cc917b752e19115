@@ -7,7 +7,7 @@ $$
 G_q(P,M)=\langle\psi,[\log Q-\log M+D(\log)_Q[M-Q]]\psi\rangle
 \tag{998.4}
 $$
-over all pure qubit sources and balanced conditionals with smaller eigenvalue exactly $\ell_q$. The minimum converges to $2L$. There are faithful two-flag realizations with both actual marginals for which the rare weight $v=q^3$ and the full entropy loss obey $\Delta/v\to 2L$.
+over all pure qubit sources and balanced conditionals with smaller eigenvalue exactly $\ell_q$. This is a closed subset of the compact product of the unit source sphere and the unitary orbit with the specified eigenvalues. Both eigenvalues are positive, so $G_q$ is continuous there. The minimum converges to $2L$. There are faithful two-flag realizations with both actual marginals for which the rare weight $v=q^3$ and the full entropy loss obey $\Delta/v\to 2L$.
 
 *Proof.* The positive ordered-resolvent remainder of Theorem 994.1 gives $G_q\ge0$. Positivity of the logarithm derivative and $M-Q\succeq-Q$ give $D(\log)_Q[M-Q]\succeq-I$. Writing $W$ for the actual source probability at the lower eigenvalue of $M$ yields
 $$
