@@ -1,0 +1,70 @@
+## Physical chart and provenance
+
+This volume continues [XII §§935–937](https://github.com/the-omega-institute/trureturing-source-theories/blob/01d6d8dc17f71160079e846aca001581b36615e3/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md#935-nonproduct-cq-references-quantum-output-obstruction-to-ordinary-petz-recomputation).
+The exact read-only source pin is `01d6d8dc17f71160079e846aca001581b36615e3`.
+Theorem 939.2 strengthens the collective classification to MATCHED necessity
+and sufficiency for commuting-output joint environmental CPTP encoders,
+at arbitrary relative growth of $m_N$ and $N$, without sector or location flags.
+It does not assert that classification for general noncommuting outputs.
+
+This is mathematical reference input, not the formal truth ledger. Proofs below
+are finite-dimensional mathematical proofs, not Lean verification, freezing or
+official acceptance. The proofs were derived against the supplied matched-threshold
+and untagged-width briefs and pinned XII, with supplementary exact/numerical tests.
+
+Use natural logarithms, ordinary traces and $T(u,v)=\|u-v\|_1/2$.
+On $H=\mathbb C^2$, with high/low basis $(|1\rangle,|2\rangle)$, set
+$P=|2\rangle\langle2|$, $Q_s=\operatorname{diag}(1,s)/(1+s)$, $z=1/2$.
+For every finite integer $m\ge2$ and $s>0$, define exactly as in XII §935:
+$$
+\eta=m^{-2},\quad w=(1-\eta)/m,\quad a_i=2^{-i-2},\quad
+\mu=w\sum_{i=1}^m a_i,\quad v=w\sum_{i=1}^m a_i^2,\quad a_0=1-v,
+$$
+$$
+W_i=w\begin{pmatrix}a_i^2&za_i\\za_i&1\end{pmatrix}\ (1\le i\le m),\qquad
+W_0=\begin{pmatrix}a_0&-z\mu\\-z\mu&\eta\end{pmatrix}
+ =:\begin{pmatrix}\alpha_0&\beta_0\\\beta_0&d_0\end{pmatrix}.
+$$
+Write $W_i=(\begin{smallmatrix}\alpha_i&\beta_i\\\beta_i&d_i\end{smallmatrix})$ for every $i$.
+All effects are positive definite and sum to $I$: indeed $a_0\ge95/96$ and
+$\rho_m=z^2\mu^2/(a_0\eta)<1/63$, so the pad determinant is positive too.
+Put $b_i=\sqrt{Q_s}W_i\sqrt{Q_s}$,
+$b=\bigoplus_{i=0}^m b_i$, $t=\bigoplus_{i=0}^m d_iP$.
+For $0<p<1$, the actual one-copy reference, source and return are
+$$
+B=(1-p)Q_s\oplus pb,\qquad A=(1-p)P\oplus pt,\qquad R=\mathcal R_B(P),
+\quad \mathcal R_b(u)=\sqrt b\,(q^{-1/2}u q^{-1/2}\otimes I)\sqrt b,
+$$
+where $q=\operatorname{Tr}_E b$ in the last definition. Thus $A,B$ are densities,
+$A$ is supported on $B$, and their marginals are $P,Q_s$. The source is fixed;
+no auxiliary label experiment or altered entropy replaces it.
+
+The true one-copy entropy loss, with $T_i=\operatorname{diag}(1,\sqrt s)W_i
+\operatorname{diag}(1,\sqrt s)$, is exactly
+$$
+\Delta=D(A\|B)-D(P\|Q_s)=p\delta_{m,s},\qquad
+\delta_{m,s}=\sum_i d_i\log d_i-\sum_i d_i\langle2|\log T_i|2\rangle+\log s.
+$$
+At fixed $m$, its limit is
+$\delta_m^0=(1-\eta)\log(4/3)+\eta[-\log(1-\rho_m)]$.
+Indeed the small eigenvalue of $T_i$ is
+$s(d_i-\beta_i^2/\alpha_i)+O(s^2)$, and its high-eigenvector overlap with
+$|2\rangle$ is $O(s)$; hence the displayed $\log s$ cancels exactly.
+This also proves the cited fixed-$m$ entropy limit without uniform spectral floors.
+
+For $N$ copies put $P_N=P^{\otimes N}$ and $H_+=P_N^\perp$.
+Every encoder $C=\operatorname{id}_{H^{\otimes N}}\otimes C_E$ has output
+dimension at most $K\ge1$; every decoder $D$ below acts on the environment only.
+Define the exact, trace-one comparisons
+$$
+E_N(C)=T(C(R^{\otimes N}),\mathcal R_{C(B^{\otimes N})}(P_N)),\qquad
+F_N(C,D)=T(R^{\otimes N},D\mathcal R_{C(B^{\otimes N})}(P_N)).
+$$
+The recomputation uses marginal $Q_s^{\otimes N}$, also for singular compressed
+references. Decoders may mix all sectors and return into the full original
+environment $(\mathbb C^{m+2})^{\otimes N}$; they cannot change retained marginals.
+“Measured” means that the output densities $C_E(|e\rangle\langle e|)$ for all
+environmental words commute. Simultaneous diagonalization gives probabilities
+$q_{ye}\ge0$, $\sum_yq_{ye}=1$, with at most $K$ symbols. All records count in $K$.
+There is no preserved subset, singleton location, or external classical record.
+
