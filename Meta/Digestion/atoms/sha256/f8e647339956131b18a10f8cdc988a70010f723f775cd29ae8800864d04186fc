@@ -1,0 +1,7 @@
+**Scope and sources 937.5.** These are the two stated return comparisons on a physical chart with
+$N\Delta_N\to\lambda\log(4/3)$, and environmental channels fixing the retained system throughout.
+The polynomial-scale criterion is complete in its stated regime; no classification at general relative scales is asserted.
+The spectrum, rank/Ky Fan proof, matching erasure calculation and exact overflow recomputation were checked
+from §935 and the supplied `petz-untagged-collective-probe.txt`; §934's different converse is not required.
+This repo-derived manuscript makes no external-priority, Lean-verification, freezing or official-acceptance claim.
+

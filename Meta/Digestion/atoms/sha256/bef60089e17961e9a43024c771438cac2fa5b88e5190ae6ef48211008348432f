@@ -1,0 +1,37 @@
+**Theorem 937.3 (Exact overflow storage).** For every integer $0\le r\le N$, there is a collective
+encoder, and an environmental decoder for the second comparison, with both errors at most
+$$
+ t_r=\Pr\{\operatorname{Bin}(N,p_N)>r\}
+$$
+and exact charged output dimension
+$$
+ K(r)=\sum_{j=0}^r\binom Nj(m_N+1)^j+\mathbf1_{\{r<N\}}.
+$$
+This construction holds at every positive $s_N$, with no inverse-continuity estimate.
+
+*Proof.* Keep each environmental basis word with at most $r$ non-core positions as its own orthogonal
+symbol; send every remaining word to one overflow symbol, and dephase off-diagonal matrix units.
+The overflow symbol is used exactly when $r<N$; in particular $K(0)=2$ for $N\ge1$ and
+$K(N)=(m_N+2)^N$. This storage construction is separate from the one-dimensional erasure channel.
+Write the unnormalized cq blocks as $B_N^{\otimes N}=\sum_eB_e\otimes|e\rangle\langle e|$ and
+$R_N^{\otimes N}=\sum_eR_e\otimes|e\rangle\langle e|$, and set
+$$
+ L=(Q_{s_N}^{\otimes N})^{-1/2}P_N(Q_{s_N}^{\otimes N})^{-1/2},\qquad
+ R_e=\sqrt{B_e}L\sqrt{B_e}.
+$$
+By (935.4) and the core identity,
+$$
+ \operatorname{Tr}R_e=\operatorname{Tr}LB_e=\prod_{\ell=1}^Nv(e_\ell),\qquad
+ v(c)=1-p_N,\quad v(i)=p_Nd_i.
+$$
+Thus the number of non-core positions has exactly the binomial law used in $t_r$.
+Every kept block $B_e$ is unchanged, so recomputation gives its original $R_e$ exactly.
+On overflow, the two blocks are $\sum_{e\ {
+m bad}}R_e$ and
+$\sqrt{\sum_{e\ {
+m bad}}B_e}\,L\sqrt{\sum_{e\ {
+m bad}}B_e}$.
+Each is positive of trace exactly $t_r$, so half their trace-norm difference is at most $t_r$.
+Decoding kept symbols to their words and overflow to any fixed word leaves the same good blocks;
+the two remaining positive remainders still have trace $t_r$. This proves both bounds. $\square$
+

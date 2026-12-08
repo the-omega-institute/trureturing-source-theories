@@ -1,0 +1,19 @@
+## 937. Collective environmental memory: retained spectrum and exact overflow storage
+
+Continue the physical one-core chart of §§935–936 at Theory pin `f31e3ba13fba399785bd2e1133aaa88805ed43ab`.
+Here memory means the total dimension $K_N\ge1$ of a joint environmental output, including all records.
+Every encoder and decoder in this section fixes the entire retained space $H^{\otimes N}$.
+Write $P_N=P^{\otimes N}$, $p_N=\lambda/N$ for large $N$, and choose any integers $m_N\to\infty$.
+The reference, source and return are exactly $B_N,A_N,R_N$ of §936.1, not approximations.
+For an environmental CPTP encoder $\mathcal C_N$ of cap $K_N$, define the first comparison
+$$
+ E_N(\mathcal C_N)=d_{\rm tr}\!\left(\mathcal C_N(R_N^{\otimes N}),
+ \mathcal R_{\mathcal C_N(B_N^{\otimes N})}(P_N)\right).
+$$
+The second comparison, with environmental CPTP decoder $\mathcal D_N$, is
+$$
+ F_N(\mathcal C_N,\mathcal D_N)=d_{\rm tr}\!\left(R_N^{\otimes N},
+ \mathcal D_N\mathcal R_{\mathcal C_N(B_N^{\otimes N})}(P_N)\right).
+$$
+All compared states have trace one, even when the compressed reference is singular.
+
