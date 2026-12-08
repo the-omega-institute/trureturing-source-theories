@@ -1,0 +1,88 @@
+**Theorem 457.2 (an analytic obstruction for every $p\ne2$).**
+For every fixed real $p>1$, $p\ne2$, there are finite
+$n\ge3$, strictly positive finite temperatures, the exact cap (457.1),
+and a faithful nonproduct diagonal suffix for which the transverse
+Hessian has at least two negative real directions, for every choice of
+exchange signs. More quantitatively, at any fixed $n=m+1\ge3$ the
+sufficient open sector
+
+$$
+|2/p-1|^2>\frac3{2n-1}
+\tag{457.10}
+$$
+
+contains such examples. In particular, for three modes it suffices that
+$p>5+\sqrt{15}$ or $1<p<5-\sqrt{15}$.
+
+*Proof.* Fix $h>0$. Choose an integer $m\ge2$ with
+$(2m+1)h^2>3$. Since $k\to h^2$ as $L\downarrow0$, one can fix a
+strictly positive $L$ with $k>3/(2m+1)$. Give every suffix mode the
+same half-temperature $M>L$, write $v=e^M$, and retain $\beta=2M$.
+Choose the star-of-origin root weights
+
+$$
+d_{\mathbf0}=1,\qquad
+d_z=v\quad(|z|=1),\qquad
+d_z=1\quad(|z|\ge2),\qquad
+S_d=mv^2+2^m-m.
+\tag{457.11}
+$$
+
+They are faithful at every finite $M$. A square through the origin
+and two weight-one vertices has opposite-corner products $1$ and
+$v^2$, so the suffix is nonproduct.
+
+Take only $w_{\mathbf0}$ nonzero. Every edge incident to $\mathbf0$
+has $\delta=1/v$, $x=0$ and $F(0)=1$. Also
+
+$$
+\frac{\pi_{\mathbf0}}{q_{\mathbf0}}
+=\frac{(1+v^2)^m}{mv^2+2^m-m}.
+$$
+
+Consequently, independently of all signs, its exact coefficient is
+
+$$
+\mathcal Q_\pi(w)=Q_{\mathbf0\mathbf0}(M)|w_{\mathbf0}|^2,
+\qquad
+Q_{\mathbf0\mathbf0}(M)
+=P\left(1+\frac{2mv^2}{1+v^2}\right)
+-\alpha_p^*(2M)
+ \left[\Gamma+
+ 2\log\frac{(1+v^2)^m}{mv^2+2^m-m}\right].
+\tag{457.12}
+$$
+
+The exact cap coefficient satisfies
+
+$$
+\alpha_p^*(2M)
+=\frac c{2M}
+ \frac{\cosh M-\cosh(hM)}{\sinh M}
+\sim\frac c{2M},
+\qquad
+\log\frac{\pi_{\mathbf0}}{q_{\mathbf0}}
+=2(m-1)M-\log m+o(1).
+\tag{457.13}
+$$
+
+At fixed $p,L,m$, therefore,
+
+$$
+\lim_{M\to\infty}Q_{\mathbf0\mathbf0}(M)
+=c\{(2m+1)S-2(m-1)\}
+=c\{3-(2m+1)k\}<0.
+\tag{457.14}
+$$
+
+The coefficient is strictly negative at all sufficiently large finite
+$M$. Thus both $\operatorname{Re}w_{\mathbf0}$ and
+$\operatorname{Im}w_{\mathbf0}$ have Hessian value
+$2Q_{\mathbf0\mathbf0}(M)<0$. The strict inequality persists under
+small perturbations of the physical temperatures, $p$ and positive
+root weights, always recomputing the exact cap as in (457.1).
+Continuity of the maximum suffices when several modes tie for the largest inverse temperature.
+This gives an open analytic negative sector. For each fixed $p\ne2$,
+any integer $n>(1+3/h^2)/2$ permits this construction. Solving (457.10)
+at $n=3$ gives the displayed intervals. $\square$
+

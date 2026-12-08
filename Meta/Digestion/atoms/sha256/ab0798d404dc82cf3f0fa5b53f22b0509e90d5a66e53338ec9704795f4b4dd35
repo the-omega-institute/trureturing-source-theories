@@ -1,0 +1,108 @@
+## 457. Faithful correlated transverse obstructions at every nonquadratic exponent
+
+This append complements §456, using §§453–455 of
+[Continuation VII](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VII.md)
+at immutable Theory revision
+<code>8776ef3814c8e4e5b57ff87e72a6e88e82af4915</code>.
+The uniform Loewner comparison in §456 gives, for each fixed finite
+system, an exponent interval about $p=2$ valid for every faithful
+correlated diagonal suffix, without a suffix spectral floor.
+The interval may depend on the dimension, actual temperatures and cap.
+Here every fixed $p\ne2$ admits a negative transverse coefficient in
+sufficiently many modes at suitably chosen positive temperatures and finite inverse-temperature cap.
+
+Jinsong Wu's *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54),
+supplies the signed-spin model, original functionals, prescribed
+coefficient and author-open question. Our obstruction concerns monotonicity
+under the weighted root compression used in the transverse proof route.
+The finite witness below has a strictly positive original global deficit,
+so it supplies no counterexample to (3.54).
+
+Use ordinary trace and natural logarithms. Fix $n=m+1$, positive finite
+half-temperatures $L,M_1,\ldots,M_m$, arbitrary exchange signs
+$\varepsilon_{ik}\in\{-1,1\}$, and exactly the physical common cap
+
+$$
+\begin{gathered}
+t=e^L,\qquad v_j=e^{M_j},\qquad
+\beta=2\max(L,M_1,\ldots,M_m),\\
+1<p<\infty,\quad p'=\frac p{p-1},\quad h=|2/p-1|,\quad
+r=1+h,\quad s=1-h,\quad c=\frac2{1-h^2},\\
+\alpha=\alpha_p^*(\beta)
+=\frac{pp'}{\beta}
+ \frac{\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\sinh(\beta/2)},\\
+T=\operatorname{diag}(1,t),\qquad
+q_z=\prod_{j=1}^m\frac{v_j^{2z_j}}{1+v_j^2},\qquad
+D=\frac{T^2}{1+t^2}\otimes\operatorname{diag}(q_z).
+\end{gathered}
+\tag{457.1}
+$$
+
+Thus the actual biases are $2L,2M_j$ and the model parameters obey
+$\mu_1^4=e^{2L}$, $\mu_{j+1}^4=e^{2M_j}$, all in $[1,e^\beta]$.
+In the literal forward Jordan–Wigner frame set
+$e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$,
+$J_i=(\prod_{k<i:\,\varepsilon_{ki}=-1}Z_k)e_i$,
+$Q_i=J_iJ_i^\ast$, $a_1=t^{-2}$ and $a_{j+1}=v_j^{-2}$.
+The scalar rate ratios $a_i$ are distinct from the Gibbs law $q$.
+Retain the original positive-root functionals, including the mass term:
+
+$$
+\begin{aligned}
+\mathcal E_p(X)
+ &=\sum_{i=1}^n\frac c{1+a_i}
+ \left[\operatorname{Tr}X^2\{Q_i+a_i(I-Q_i)\}
+ -a_i^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^\ast
+ -a_i^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^\ast\right],\\
+\mathcal U(X)
+ &=\operatorname{Tr}X^2(\log X^2-\log D)-n_X\log n_X,
+ \qquad n_X=\operatorname{Tr}X^2,\\
+\Phi(X)&=\mathcal E_p(X)-\alpha\mathcal U(X),\qquad
+\Delta_p(\rho)=\mathcal E_p(\sqrt\rho)
+                  -\alpha D_{\rm rel}(\rho\Vert D)
+ =\frac{\Phi(X)}{n_X}\quad
+ \left(\rho=\frac{X^2}{n_X}\right).
+\end{aligned}
+\tag{457.2}
+$$
+
+Replacing $2/p-1$ by its absolute value exchanges the two mixed traces.
+Every power and logarithm in (457.2) is the exact spectral function;
+neither the finite functional nor its normalization is replaced by a
+Taylor polynomial.
+For the corresponding original positive observable, write
+
+$$
+C_\varepsilon|b\rangle
+=(-1)^{\sum_{i<k:\,\varepsilon_{ik}=-1}b_ib_k}|b\rangle,
+\qquad
+x_\rho=C_\varepsilon D^{-1/(2p)}\rho^{1/p}
+                    D^{-1/(2p)}C_\varepsilon>0.
+$$
+
+The diagonal Wick-frame conjugation commutes with $D$.
+The physical change of variables in (455.15), with an optional positive
+scalar normalization, identifies the sign of $\Delta_p(\rho)$ with
+Wu's original deficit in (3.54). In particular a faithful density in
+this section gives a positive invertible observable of the original
+signed-spin model.
+
+Allow arbitrary $d_z>0$, without a product assumption, and write
+
+$$
+\begin{gathered}
+S_d=\sum_zd_z^2,\quad \pi_z=\frac{d_z^2}{S_d},\quad
+B=\bigoplus_zd_zT,\quad
+K(w)=\begin{pmatrix}0&w\\\overline w&0\end{pmatrix},\quad
+H(w)=\bigoplus_zK(w_z),\\
+R_w=\sum_z|w_z|^2,\qquad N=(1+t^2)S_d,\qquad N_w=N+2R_w.
+\end{gathered}
+\tag{457.3}
+$$
+
+The entries $w_z$ are independent complex variables.
+The exact root-positivity condition is
+$|w_z|^2<t d_z^2$ for every $z$.
+

@@ -1,0 +1,97 @@
+**Proposition 457.4 (an exact rational three-mode witness).**
+Take
+
+$$
+\begin{gathered}
+u=\frac65,\quad p=12,\quad p'=\frac{12}{11},\quad
+h=\frac56,\quad r=\frac{11}6,\quad s=\frac16,\quad c=\frac{72}{11},\\
+t=u^6,\quad v_1=v_2=v=u^{60},\quad
+L=6\log u,\quad M_1=M_2=M=60\log u,\quad
+\beta=120\log u,\\
+(d_{00},d_{10},d_{01},d_{11})=(1,v,v,1),\\
+\pi=\frac{(1,v^2,v^2,1)}{2(1+v^2)},\qquad
+q=\frac{(1,v^2,v^2,v^4)}{(1+v^2)^2}.
+\end{gathered}
+\tag{457.16}
+$$
+
+The actual $\mu_i^4$ are $u^{12},u^{120},u^{120}$; the latter two
+equal $e^\beta$. The data are strictly positive-temperature, faithful
+and nonproduct. For every one of the eight three-mode sign patterns,
+the coefficient of $|w_{00}|^2$ satisfies
+
+$$
+Q_{00}
+=P\left(1+\frac{4v^2}{1+v^2}\right)
+-\alpha\left[\Gamma+2\log\frac{1+v^2}{2}\right]
+<-\frac{276}{275}<-1.
+\tag{457.17}
+$$
+
+The same example works at the conjugate exponent $p=12/11$.
+The real Hessian is less than $-2$ on each of the two coordinate
+directions $\operatorname{Re}w_{00}$ and $\operatorname{Im}w_{00}$.
+
+*Proof.* The two edges through $00$ have $x=0$. Their actual
+conditional probabilities at $00$ agree with their Gibbs conditional
+probabilities, so both conditional log-ratios there are zero.
+Nevertheless $\pi_{00}/q_{00}=(1+v^2)/2>1$. This is a concrete
+correlation potential missed by replacing the global log-ratio with
+a sum of conditional log-ratios.
+
+All quantities in the following display are rational:
+
+$$
+\begin{gathered}
+k=\frac{u(u^5-1)^2}{(u^6-1)^2}
+ =\frac{648954030}{962922961},\qquad
+S=\frac{313968931}{962922961},\\
+R_\beta=\frac{v+v^{-1}-u^{50}-u^{-50}}{v-v^{-1}},\qquad
+C=\frac{t+1}{10(t-1)}=\frac{62281}{310310},\\
+\alpha=\frac{cR_\beta}{120\log u},\qquad
+\Gamma=12\log u\,\frac{t+1}{t-1}.
+\end{gathered}
+\tag{457.18}
+$$
+
+Here $C$ is only the displayed rational scalar, not the cap
+half-temperature used in §456. Since $u^4>2$,
+
+$$
+\log\frac{1+v^2}{2}
+>120\log u-\log2>116\log u.
+$$
+
+Using also $1+4v^2/(1+v^2)<5$ in (457.17) gives
+
+$$
+Q_{00}<c\left[5S-R_\beta\left(C+\frac{29}{15}\right)\right].
+\tag{457.19}
+$$
+
+Integer cross multiplication verifies
+
+$$
+S<\frac{49}{150},\qquad R_\beta>\frac{67}{80},\qquad C>\frac15.
+$$
+
+It follows, entirely with rational arithmetic, that
+
+$$
+Q_{00}
+<c\left[\frac{49}{30}
+ -\frac{67}{80}\left(\frac15+\frac{29}{15}\right)\right]
+=\frac{72}{11}\left(-\frac{23}{150}\right)
+=-\frac{276}{275}.
+\tag{457.20}
+$$
+
+No floating-point eigenvalue or transcendental numerical bound enters
+this sign proof. The more precise rational upper bound (457.19) is
+approximately $-1.041308719838038$; evaluation of the actual coefficient
+gives $Q_{00}=-1.0594399584941745209563764236024467\ldots$.
+The two mixed energy traces exchange under $p\leftrightarrow p'$,
+and each sign-dependent edge off-diagonal term vanishes when only
+$w_{00}$ is nonzero. This proves all the assertions. $\square$
+
+

@@ -1,0 +1,39 @@
+**Proposition 457.3 (the cold sufficient boundary, including equality).**
+Fix $m\ge2$ and $h^2=3/(2m+1)$. Use (457.11), but let
+$L=M^{-1}$ and take $M>1$, so that the exact cap is still $\beta=2M$.
+Then
+
+$$
+\lim_{M\to\infty}\frac{M Q_{\mathbf0\mathbf0}(M)}c=\log m-2.
+\tag{457.15}
+$$
+
+For $2\le m\le7$, equivalently $3\le n\le8$, this coefficient is
+negative at all sufficiently large finite $M$, so the equality
+$|2/p-1|^2=3/(2n-1)$ also yields obstructions. For $m\ge8$ this
+particular equality scaling is eventually positive.
+
+*Proof.* Along this path,
+
+$$
+\begin{gathered}
+k=h^2+O(M^{-2}),\qquad \Gamma=4+O(M^{-2}),\\
+\alpha_p^*(2M)=\frac c{2M}
+ \{1+O(e^{-(1-h)M})\},\qquad
+1+\frac{2mv^2}{1+v^2}=2m+1+O(e^{-2M}),\\
+\log\frac{\pi_{\mathbf0}}{q_{\mathbf0}}
+=2(m-1)M-\log m+O(e^{-2M}).
+\end{gathered}
+$$
+
+In (457.12) the constant
+$c\{3-(2m+1)h^2\}$ vanishes. The surviving order $M^{-1}$ term is
+$c(\log m-2)/M$, and all remaining terms are $o(M^{-1})$.
+This proves (457.15). The elementary bounds $8/3<e<11/4$ imply
+$7<e^2<8$. For completeness, the exponential series gives
+$e>1+1+1/2+1/6=8/3$ and
+$e<8/3+(1/24)/(1-1/5)=87/32<11/4$.
+Thus $\log m-2$ has exactly the stated signs for integer $m\ge2$.
+The positive case classifies this scaling only; it is no necessity
+statement about other families on the equality boundary. $\square$
+

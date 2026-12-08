@@ -1,0 +1,119 @@
+**Lemma 457.1 (the actual correlated coefficient and its global entropy field).**
+Put
+
+$$
+\begin{gathered}
+k=\frac{\cosh(hL)-1}{\cosh L-1},\quad S=1-k,\quad P=cS,\quad
+\Gamma=2L\coth(L/2),\\
+W_{0j}=\frac2{1+v_j^{-2}},\quad
+W_{1j}=\frac{2v_j^{-2}}{1+v_j^{-2}},\quad
+F(x)=\frac{1-e^{-x}\{k\cosh(hx)+h\sinh(hx)\}}{S}.
+\end{gathered}
+\tag{457.4}
+$$
+
+On a suffix edge in direction $j$, with other bits $u$, let
+$z_0=(u,j=0)$ and $z_1=(u,j=1)$, and define
+
+$$
+\begin{gathered}
+\delta_j(u)=\frac{d_{z_0}}{d_{z_1}}
+          =\sqrt{\frac{\pi_{z_0}}{\pi_{z_1}}},
+\qquad x_j(u)=\log(v_j\delta_j(u)),\qquad
+w_{u,j}=(w_{z_0},w_{z_1})^{\mathsf T},\\
+A_j(u)=P
+\begin{pmatrix}
+W_{0j}F(x_j(u))&
+-\varepsilon_{1,j+1}\sqrt{W_{0j}W_{1j}}\cosh(hx_j(u))\\
+-\varepsilon_{1,j+1}\sqrt{W_{0j}W_{1j}}\cosh(hx_j(u))&
+W_{1j}F(-x_j(u))
+\end{pmatrix}.
+\end{gathered}
+\tag{457.5}
+$$
+
+At every fixed faithful base,
+
+$$
+\begin{aligned}
+\Phi(B+H(w))-\Phi(B)
+ &=\mathcal Q_\pi(w)+O(R_w^2),\\
+\mathcal Q_\pi(w)
+ &=(P-\alpha\Gamma)R_w
+ +\sum_{j,u}w_{u,j}^\ast A_j(u)w_{u,j}
+ -2\alpha\sum_z|w_z|^2\log\frac{\pi_z}{q_z}.
+\end{aligned}
+\tag{457.6}
+$$
+
+The real Hessian is twice this Hermitian coefficient, with identical
+real and imaginary quadratic forms. In particular the last potential
+in (457.6) is the global $\log(\pi_z/q_z)$, even when each edge through
+a given vertex has its Gibbs conditional odds.
+
+*Proof.* For $a\in\mathbb R$, the off-diagonal linear and diagonal
+quadratic terms of $(dT+K(w))^a$ are respectively
+$d^{a-1}\ell_aK(w)$ and
+$d^{a-2}|w|^2\operatorname{diag}(U_a,V_a)$, where
+
+$$
+\begin{gathered}
+\ell_a=\frac{t^a-1}{t-1},\qquad
+U_a=\frac{t^a-1-a(t-1)}{(t-1)^2},\qquad
+V_a=\frac{1-t^a+at^{a-1}(t-1)}{(t-1)^2},\\
+\ell_r\ell_s=S,\qquad U_r+t^sV_r=k+h,\qquad
+U_s+t^rV_s=k-h,\\
+U_r+U_s+t^{-r}V_r+t^{-s}V_s=(1+t^{-2})k.
+\end{gathered}
+\tag{457.7}
+$$
+
+The formulas follow by expanding the two exact eigenvalues
+$d-|w|^2/[d(t-1)]+O(|w|^4)$ and
+$td+|w|^2/[d(t-1)]+O(|w|^4)$ and their spectral projections.
+Substitution in the prefix jump gives coefficient $P$ on every block.
+
+For a suffix edge take $X_0=d_{z_0}T+K(w_{z_0})$,
+$X_1=d_{z_1}T+K(w_{z_1})$ and
+$E_j=\operatorname{diag}(1,\varepsilon_{1,j+1})$.
+Earlier suffix parity strings are scalar on this edge and cancel
+between its jump and adjoint. Its exact energy is
+
+$$
+\frac c{1+v_j^{-2}}
+\left[\operatorname{Tr}X_0^2+v_j^{-2}\operatorname{Tr}X_1^2
+-v_j^{-r}\operatorname{Tr}X_0^sE_jX_1^rE_j
+-v_j^{-s}\operatorname{Tr}X_0^rE_jX_1^sE_j\right].
+\tag{457.8}
+$$
+
+Common scaling of $d_{z_0},d_{z_1}$ cancels from every quadratic
+coefficient, since $r+s=2$. The identities (457.7) then give
+(457.5), using the actual ratio $\delta_j(u)$ separately on each
+edge. The mixed term is proportional to
+$\operatorname{Re}(\overline w_{z_0}w_{z_1})$, with the displayed
+sign; no complex quadrature or spectator factor has been discarded.
+
+For $f(y)=y^2\log y^2$, the trace coefficient in block $z$ is
+
+$$
+\frac{f'(td_z)-f'(d_z)}{d_z(t-1)}
+=4\log d_z+\frac{4tL}{t-1}+2.
+$$
+
+The reference-field coefficient is
+$2\log q_z+2L-2\log(1+t^2)$, and the mass term subtracts
+$2(\log N+1)$. Hence the entropy coefficient is exactly
+
+$$
+4\log d_z+\frac{4tL}{t-1}+2
+-\{2\log q_z+2L-2\log(1+t^2)\}
+-2(\log N+1)
+=\Gamma+2\log\frac{\pi_z}{q_z}.
+\tag{457.9}
+$$
+
+This proves (457.6). Analyticity at $B>0$ and conjugation by the prefix
+$Z$, which preserves (457.2) and sends $H$ to $-H$, remove odd degrees
+and give the stated quartic remainder. $\square$
+
