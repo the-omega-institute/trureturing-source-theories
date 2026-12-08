@@ -587,3 +587,190 @@ actual $B$-eigenbasis and the exact loss (949.5), which hold for every
 faithful $B$ with the retained marginal specified above. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 953. Sharp collective testing at a finite accumulated Petz loss
+
+Use the finite product-source setting of Theorem 952.1 and write
+$T(U,V)=\|U-V\|_1/2$. The sample size is $N$, and all one-copy states
+and spectra may depend on $N$. The relative radius is
+$\eta=\|D^{-1/2}(B-D)D^{-1/2}\|_{\mathrm{op}}$.
+
+**Theorem 953.1 (Exact collective critical curve).** For every sequence
+with $\eta\to0$ and $N\Delta\to\lambda\in(0,\infty)$,
+
+$$
+\limsup_{N\to\infty} T(A^{\otimes N},R^{\otimes N})
+\le \sqrt{1-e^{-3\lambda/2}}.
+\tag{953.1}
+$$
+
+For each $\lambda>0$ there is a sequence of real two-qubit tuples
+attaining equality in (953.1) as a limit. Its source has a pure retained
+factor and the fixed tracial environmental factor. The reference has the
+exact retained marginal $Q$ throughout. The resulting joint Helstrom
+measurement has limiting equal-prior success
+$(1+\sqrt{1-e^{-3\lambda/2}})/2$.
+
+*Proof of the upper bound.* Vectorize the normalized amplitudes $M_0,M_B$
+of (952.1) to purify $A,R$. The real part of their inner product is
+$1-\mathfrak a^2/2$. Tensoring the purifications and applying trace-distance
+contraction yields
+
+$$
+T(A^{\otimes N},R^{\otimes N})
+\le\sqrt{1-\max(0,1-\mathfrak a^2/2)^{2N}}.
+$$
+
+Theorem 952.1 gives $\mathfrak a^2\le(3/2+O(\eta))\Delta$ with an absolute
+constant. Taking the limit gives (953.1).
+
+*Physical family.* Fix $p,\delta\in(0,1)$ and put
+
+$$
+\begin{gathered}
+\psi=(\sqrt{1-p},\sqrt p)^{\mathsf T},\quad P=\psi\psi^{\mathsf T},
+\quad Q=\operatorname{diag}(\delta,1)/(1+\delta),\quad \tau=I_2/2,\\
+w=(1-p)^{-1/2},\quad w_2=p^{-1/2},\quad
+W=\begin{pmatrix}0&w\\w&w_2\end{pmatrix},\quad X=\sigma_x,\\
+B=Q\otimes I_2/2+(t/2)(Q^{1/2}WQ^{1/2})\otimes X.
+\end{gathered}
+$$
+
+The radius is $|t|\|W\|_{\mathrm{op}}$. The reference is faithful when
+this is below one, and $\operatorname{Tr}_E B=Q$ by $\operatorname{Tr}X=0$.
+In the environmental $X$-basis let $s\in\{-1,1\}$ be the block sign. Set
+
+$$
+u(r)=\sqrt{Q+rQ^{1/2}WQ^{1/2}}\,Q^{-1/2}\psi,
+\qquad
+m=\langle\psi,W\psi\rangle=3\sqrt p,
+\qquad
+\phi(r)=u(r)/\sqrt{1+rm}.
+$$
+
+The two blocks of $A$ have weight $1/2$ and retained vector $\psi$. The
+corresponding blocks of $R$ are $u(st)u(st)^{\mathsf T}/2$. In particular
+$\|u(r)\|^2=1+rm$ and their conditional retained vectors are $\phi(st)$.
+The mixed Sylvester equation gives
+
+$$
+u'(0)=\left(\frac{\sqrt\delta\,w\sqrt p}{1+\sqrt\delta},
+              \frac{w\sqrt{1-p}}{1+\sqrt\delta}+\frac{w_2\sqrt p}{2}
+        \right)^{\mathsf T}.
+$$
+
+Let $b_{\delta,p}=\|u'(0)\|^2$ and
+$h_{\delta,p}=\|(I-P)u'(0)\|^2$. The exact normalization gives
+$\langle\psi,u'(0)\rangle=m/2$, so at fixed $p$ as $\delta\downarrow0$,
+
+$$
+b_{\delta,p}\longrightarrow\frac94,
+\qquad h_{\delta,p}=b_{\delta,p}-\frac{m^2}{4}
+       \longrightarrow\frac94(1-p).
+\tag{953.2}
+$$
+
+For the true loss let $E_{\delta,p}$ be the $D$-output quadratic form
+of (952.5) on the direction $(B-D)/t$. In the $X$-basis the two signs
+have the same energy. Each block is obtained from
+$\operatorname{diag}(\delta,1)$ by multiplying both the reference and
+direction by $1/[2(1+\delta)]$. Scaling the integration variable by
+that factor cancels all powers of it. Explicitly,
+
+$$
+\begin{aligned}
+ E_{\delta,p}=\int_0^\infty\Bigg[
+ &\frac{\delta w^2p}{(x+\delta)(x+1)^2}
+ +\frac{\delta w^2(1-p)}{(x+1)(x+\delta)^2}\\
+ &+\frac{2\sqrt\delta\,w w_2\sqrt{p(1-p)}}{(x+\delta)(x+1)^2}
+ +\frac{w_2^2p}{(x+1)^3}\Bigg]dx.
+\end{aligned}
+\tag{953.3}
+$$
+
+The first and third terms integrate to zero in the limit at fixed $p$
+since the common reciprocal denominator has integral
+$O(1+\log(1/\delta))$. For the second term put $x=\delta y$ and apply
+dominated convergence with the integrable majorant $(1+y)^{-2}$ after
+extracting $w^2(1-p)$. The last term integrates to $w_2^2p/2$. Thus
+$E_{\delta,p}\to3/2$. By (952.5),
+$\Delta/(t^2E_{\delta,p})\to1$ as the radius vanishes.
+
+*Exact collective test and attaining sequence.* Under $A$ let
+$s_1,\ldots,s_N$ be independent fair signs. Define
+
+$$
+L_N=\prod_{i=1}^N(1+s_i t m),\qquad
+G_N=\prod_{i=1}^N |\langle\psi,\phi(s_i t)\rangle|^2.
+$$
+
+In each sign block the two conditional states are pure with a weight
+ratio $L_N$ and squared overlap $G_N$. The trace norm of a weighted
+rank-one difference $|a\rangle\langle a|-l|b\rangle\langle b|$ for unit
+vectors is $\sqrt{(1+l)^2-4l|\langle a,b\rangle|^2}$, by its two
+eigenvalues on their span and continuity in the collinear case. Hence
+
+$$
+T(A^{\otimes N},R^{\otimes N})
+=\tfrac12\,\mathbb E\sqrt{(1+L_N)^2-4L_NG_N}.
+\tag{953.4}
+$$
+
+The optimum test measures the environmental signs and then the positive
+spectral projection of the weighted conditional difference.
+
+At each fixed $(\delta,p)$ set $t=\sqrt{\lambda/(NE_{\delta,p})}$.
+The loss sandwich gives $N\Delta\to\lambda$. The normalized conditional
+vector has orthogonal derivative $(I-P)u'(0)$, so
+$|\langle\psi,\phi(st)\rangle|^2=1-t^2h_{\delta,p}+O_{\delta,p}(|t|^3)$
+for both signs. Therefore $G_N\to e^{-\lambda h_{\delta,p}/E_{\delta,p}}$
+uniformly over sign strings. Expanding the log likelihood and applying
+the sign central limit theorem gives
+
+$$
+\log L_N\ \xrightarrow{\mathrm{law}}\ \sqrt v Z-v/2,
+\qquad v=\lambda m^2/E_{\delta,p},\qquad Z\sim\mathcal N(0,1).
+$$
+
+The integrand in (953.4) is bounded by $1+L_N$, and
+$\mathbb E L_N^2=(1+t^2m^2)^N$ stays bounded. This justifies convergence
+of the expectations. Taking $\delta\downarrow0$ at fixed $p$ gives
+$v\to6p\lambda$ and $\lambda h_{\delta,p}/E_{\delta,p}\to
+\frac32(1-p)\lambda$. Then $p\downarrow0$ makes the limiting lognormal
+likelihood converge to one in $L^2$ and the squared overlap converge to
+$e^{-3\lambda/2}$. Equation (953.4) gives equality in (953.1).
+
+To obtain a single attaining sequence, select $p_j\downarrow0$ and for
+each $j$ select $\delta_j>0$ small enough that the fixed-parameter
+limiting distance is within $1/j$ of the upper curve. Choose increasing
+thresholds $N_j$ such that for every $N\ge N_j$ at these fixed parameters,
+the distance is within $1/j$ of its limit, the relative radius is below
+$1/j$, and $|N\Delta-\lambda|<1/j$. Use the $j$-th pair when
+$N_j\le N<N_{j+1}$. This retains the exact physical marginal and permits
+the unbounded $w_2$ along the sequence. $\square$
+
+**Corollary 953.2 (Loss of testing power under either register trace).**
+The attaining sequence can be chosen so that the environmental-only
+half-trace distance tends to zero and the retained-only half-trace
+distance tends to $1-e^{-3\lambda/2}$. Both are strictly smaller than
+the joint distance for every $\lambda>0$.
+
+*Proof.* The environmental distance is $\frac12\mathbb E|1-L_N|$.
+In the same ordered limits the lognormal likelihood converges to one in
+$L^2$. The retained-only one-copy comparison is $P$ versus
+$S_t=(u(t)u(t)^{\mathsf T}+u(-t)u(-t)^{\mathsf T})/2$. At fixed parameters,
+$S_t=P+O(t^2)$, the orthogonal diagonal is $h_{\delta,p}t^2+O(|t|^3)$,
+and the off-diagonal is $O(t^2)$ by cancellation of the linear term.
+The smaller eigenvalue is $h_{\delta,p}t^2+O(|t|^3)$ and a diagonalization
+in the $P$ basis uses a unitary $U_t=I+O(t^2)$ by the unit spectral gap.
+For the diagonal state $D_t$ in that basis, the vectorized square root
+of $D_t$ and its rotation by $U_t$ have overlap with real part
+$1-\frac12\operatorname{Tr}D_t(U_t-I)^*(U_t-I)\ge1-O(t^4)$.
+Thus the $N$-copy half-trace distance between $S_t$ and $D_t$ tends to zero
+at fixed $\delta,p$ since $Nt^4\to0$. Comparing $P^{\otimes N}$ to
+$D_t^{\otimes N}$ exactly gives $1-(1-\lambda_{\min}(S_t))^N$, which tends
+to $1-e^{-\lambda h_{\delta,p}/E_{\delta,p}}$. Take the limits in (953.2)
+and (953.3). The threshold choices can include the two reduced distances
+alongside the joint distance. $\square$
+
+## 追加锚（本行以下为增补区）
