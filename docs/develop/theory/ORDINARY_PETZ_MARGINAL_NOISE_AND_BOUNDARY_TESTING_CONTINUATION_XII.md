@@ -312,3 +312,66 @@ The star gap is at least $c' r\|E\|^2$. To prove that, write the traceless parts
 Finally consider the physical pinched reference $\bar B=(M\oplus N)/(1+s)$ and the same source $A$ with arbitrary allowed cross block $X$. The baseline loss $\bar\Delta$ obeys $\bar\Delta\ge\mathcal H+(\ell-O(1))\mu$ by §889 and the main marginal identity from §909. In particular $\mathcal H\ge r-\operatorname{Tr}Z$. The relative reference comparison gives $|\Delta-\bar\Delta|\le-\log(1-\eta_{\rm op})=o(\alpha)$ by log monotonicity and exact retained marginals, so $\bar\Delta/\Delta\to1$ uniformly. Section 889 bounds the trace residual of $A^d,\bar B$ by $C\sqrt{r(\mathcal H+\mu)}$. The discarded source cross block has trace norm $O(\sqrt\mu)$ by its fixed main rank. Both terms are $o(\sqrt\Delta)$. The amplification in $Q^{-1/2}$ is at most $O(s^{-1/2})$, whereas $\|B-\bar B\|_1=O(ts)$ by its two rows. Powers–Størmer and the Gram product inequality give $\|\mathcal R_B(P)-\mathcal R_{\bar B}(P)\|_1=O(\sqrt t)=o(\sqrt\alpha)$. This proves the claimed uniform ratio. As an explicit coherent source take $A_T=B_T$, $A_M=P-rQ$ and $X=t\sqrt{s}\,|H_M\rangle G$. The exact marginal follows since the main and tail labels differ. The relative source cross norm tends to zero by the floor $\alpha e^{-(n-1)}/(1+s)$ of its tail for large $n$, so this source is positive as well. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 912. A commutator bound for the reverse entropy contribution
+
+**Lemma 912.1 (A projected resolvent and the square-root commutator).** Let $N\ge0$ be finite dimensional, $P_L$ an orthogonal projection, and $u$ a unit vector in $\operatorname{ran}P_L\cap\operatorname{supp}N$. Use the supported inverse in $m_{-1}=\langle u,N^{-1}u\rangle$, and set
+$
+a(u)=\int_0^1\|P_L\sqrt N(N+\xi I)^{-1}u\|^2\,d\xi .
+$
+Then
+$
+ 1-a(u)\le16\,m_{-1}\|[P_L,\sqrt N]\|_2^2+\|N\|.
+$
+
+*Proof.* Put $S_0=\sqrt N$ and $f_\xi(x)=x/(x^2+\xi)$. The supported integral $\int_0^\infty\|f_\xi(S_0)u\|^2d\xi$ equals one by scalar integration. Its part above one is at most $\|N\|$. Since $P_Lu=u$, the squared norm outside the projection is $\|[P_L,f_\xi(S_0)]u\|^2$. In an eigenbasis of $S_0$ with eigenvalues $x_i$ the entries of this commutator are $[P_L,S_0]_{ij}$ times the divided differences of $f_\xi$. For each $x_j>0$,
+$
+ x_j^2\int_0^\infty
+ \left|\frac{f_\xi(x_i)-f_\xi(x_j)}{x_i-x_j}\right|^2\,d\xi\le16.
+$
+When $x_i\in[x_j/2,2x_j]$, use the average derivative on the segment and the $L^2(d\xi)$ bound
+$\|\partial_xf_\xi(x)\|_{L^2(d\xi)}\le1/x$, which follows from
+$|\partial_x f_\xi(x)|\le1/(x^2+\xi)$. The coincident case uses the derivative. Outside this range $|x_i-x_j|\ge x_j/2$ and $\|f_\xi(x)\|_{L^2(d\xi)}\le1$ for every $x\ge0$, including zero. This proves the divided-difference estimate. For each output coordinate apply Cauchy–Schwarz over $j$ with the factors $u_j/x_j$ and $x_j[P_L,S_0]_{ij}$ times the divided difference. The coordinates with $x_j=0$ vanish in $u$. Sum over the output coordinates and integrate to obtain the bound. $\square$
+
+**Theorem 912.2 (A joint reverse budget up to the saturated reference).** Use the physical single-main-flag model of §910 with $r,s\to0$, $K=\limsup r/s<\infty$, and compact faithful retained source marginals. Allow $\eta_{\rm op}\le1$, including a singular reference at $\eta_{\rm op}=1$, with the actual source supported on the reference. Write $\Gamma=r-\operatorname{Tr}Z$ for the physical tail Gibbs partition gap of §889, using the supported Gibbs exponential if needed. For a nonzero reverse edge define
+$
+ b=\min\!\left\{1,\ a_G+\frac{\Gamma}{t^2\|G\|^2}\right\}.
+$
+Assume $s(1+\log(1/s))/b\to0$ and either $\Delta\to0$ or $\eta_{\rm op}\sqrt{r/s}\to0$. Then the sharp bound of §910,
+$
+\limsup\frac{e^2\langle L,PL\rangle}{\Delta\|PL\|^2}\le4g(K),
+$
+and its common product recovery conclusion hold with arbitrary supported source cross block. In particular the spectral condition $s(1+\log(1/s))/a_G\to0$ is sufficient independently of the reference margin.
+
+The rate involving $b$ is automatic in either of two cases. One case has $P$ diagonal in the physical retained basis. In the other, $P$ is any state in the prescribed compact set and the tail $N$ is invariant under $\sigma_z\otimes U_{\rm env}$ for some environmental unitary $U_{\rm env}$, with $\sigma_z=P_H-P_L$ on the retained space. Within these classes the coefficient is attained with both reference directions and nonzero source coherence as in §910.
+
+*Proof.* In the positive remainder of Lemma 871.1 use the exact source Schur complement $C=A_T-X^*A_M^{-1}X$. Its contribution includes $\operatorname{Tr}C W_\xi^*W_\xi$ as proved in §910. The inverse order $S_\xi^{-1}\ge R_M$ allows this term to be bounded below by
+$\|W_{0,\xi}\sqrt C\|_2^2$ with $W_{0,\xi}=R_M^{1/2}V R_N$. The relative bridge order $V^*R_M V\le\eta_{\rm op}^2 N$ gives
+$
+ \int_0^\infty W_{0,\xi}^*W_{0,\xi}\,d\xi\le I_S
+$
+on the positive tail support. The Gibbs comparison for $\sqrt C$ in §910 and the triangle inequality now give a fixed positive multiple of
+$\mathcal H+\int\|W_{0,\xi}G_T^*\|_2^2d\xi$ from $\mathcal H+\int\|W_{0,\xi}\sqrt C\|_2^2d\xi$. In the last integral $R_M$ on $[0,1]$ dominates a constant times the main high projection, and the physical low weight of $Q^{-1/2}$ cancels the factor $s$ of the squared reverse bridge. Thus this integral is at least $c a_Gt^2\|G\|^2$. Since $\mathcal H\ge\Gamma$, a fixed positive fraction of the resulting lower bound retains both $\mathcal H$ and $b t^2\|G\|^2$.
+
+At $\eta_{\rm op}=1$ apply the preceding inequality with the reference replaced by its mixture of weight $\varepsilon$ with $\bar B=(M\oplus N)/(1+s)$. The bridge rows are scaled by $1-\varepsilon$, with $Q,N$ and the source fixed. The principal Schur terms and the retained lower bound converge at fixed data. Lower semicontinuity and the loss upper bound $\Delta-\log(1-\varepsilon)$ imply convergence to the actual supported loss. Thus the lower entropy estimate is valid at the endpoint. With the retained reverse budget $b t^2\|G\|^2$, the shallow and deep square completion of §910 applies with this $b$ in its cutoff $d=\sqrt\ell+\ell\sqrt{s(1+\Lambda)/b}$. The proof there uses the lower estimate on the reverse budget and the physical source penalty. The exact root estimates and amplitude comparison of §§909–910 give the asserted sharp and product bounds, including the saturated endpoint. A zero reverse edge uses the one-way result of §909.
+
+For diagonal $P$ write the physical Gibbs gap in terms of $N$ and $\lambda=\log(p_L/(sp_H))$. Its exact expression is
+$
+ \Gamma=p_H\big(\operatorname{Tr}N e^{\lambda P_L}
+              -\operatorname{Tr}e^{\log N+\lambda P_L}\big).
+$
+The identity for the first term uses both physical conditional traces. The dyadic Trotter product and the Araki–Lieb–Thirring trace inequality with exponent two give
+$\operatorname{Tr}e^{\log N+\lambda P_L}\le
+\operatorname{Tr}(\sqrt N\,e^{\lambda P_L/2})^2$. Indeed for $A=e^{(\log N)/(2m)},D=e^{\lambda P_L/(2m)}$ the trace of $(D^{1/2}AD^{1/2})^{2m}$ is at most that of $(D A^2 D)^m$. Iterate from $m=2$ and pass to the Trotter limit. The difference from the first term is exactly half the squared Hilbert–Schmidt norm of the commutator of $\sqrt N$ with $e^{\lambda P_L/2}$. Consequently
+$
+ \Gamma\ge\tfrac12 p_H(e^{\lambda/2}-1)^2\|[P_L,\sqrt N]\|_2^2
+       \ge \frac{c'}s\|[P_L,\sqrt N]\|_2^2
+$
+uniformly on the compact set for small $s$. For singular $N$ the inequality follows by adding $\varepsilon I$ and using the supported exponential limit of §905.
+
+If the phase invariance holds, the partition function at $P$ equals that at $\sigma_z P\sigma_z$ by conjugation with $\sigma_z\otimes U_{\rm env}$. Lieb's trace exponential concavity in $P\otimes I$ gives a partition function at the diagonal part at least as large as these two values. For singular $N$, apply the same argument to $N+\varepsilon I$ before taking the supported limit. The two physical diagonal populations are unchanged by this dephasing. Thus the same lower bound on $\Gamma$ holds for every $P$ in this case.
+
+If $a_G\ge1/2$, the reverse budget already has $b\ge1/2$. Otherwise take $u=G^*/\|G\|$. Lemma 912.1 and $\|N\|=O(r)$ imply $\|[P_L,\sqrt N]\|_2^2 m_{-1}\ge c''>0$. The positive reference Schur comparison at zero gives
+$t^2 s\|G\|^2 m_{-1}/c\le1$ where $c=1-r$. Therefore $\Gamma\ge c'''t^2\|G\|^2$ in the low $a_G$ branch, and $b$ has a positive uniform lower bound. As $s\log(1/s)\to0$, this verifies the required rate. The attaining family of §910 has a retained-diagonal reference tail, so it obeys the phase invariance for every faithful $P$, as well as the diagonal case when $P$ is taken diagonal. $\square$
+
+## 追加锚（本行以下为增补区）
