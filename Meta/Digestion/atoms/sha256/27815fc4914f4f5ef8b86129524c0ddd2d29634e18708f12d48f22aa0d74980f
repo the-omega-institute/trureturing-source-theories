@@ -1,0 +1,25 @@
+**Proposition 933.2 (Common-core marked-Poisson comparison).** Let a separately labelled family have states $\sigma_\theta=(1-p)\gamma\oplus p\zeta_\theta$, with the same known normalized core density $\gamma$ and the same $p$ for every label. The normalized quantum marks $\zeta_\theta$ may have arbitrary finite dimension and arbitrary noncommutation. Its $N$-copy experiment is exactly equivalent in both directions to
+$$
+ \mathcal B_\theta=\bigoplus_{k=0}^N
+   {N\choose k}p^k(1-p)^{N-k}\zeta_\theta^{\otimes k}.
+ \tag{933.8}
+$$
+On the countable direct sum of mark tensor powers, define
+$$
+ \mathcal P_\theta=\bigoplus_{k\ge0}
+   e^{-Np}\frac{(Np)^k}{k!}\zeta_\theta^{\otimes k},
+ \qquad \zeta_\theta^{\otimes0}=1.
+ \tag{933.9}
+$$
+There are common CPTP simulations between the original experiment and (933.9) with half-trace error at most $\min\{1,Np^2\}$ in either direction, uniformly in all labels, priors and mark dimensions. In particular this error tends to zero when $p\le\kappa r$, $Nr\le L$ and $r\to0$.
+
+*Proof.* Measure the core/rare sector at every position, order the rare factors by their original positions, and discard the core factors. This preserves the states and gives (933.8). Conditional on $k$, every subset of $k$ positions has the same probability $1/{N\choose k}$. Conversely draw that subset uniformly, insert $N-k$ copies of $\gamma$, and permute the $k$ ordered quantum marks into the chosen positions. The resulting state is exactly $\sigma_\theta^{\otimes N}$. These operations are common CPTP channels, with the quantum marks untouched.
+
+For one trial, the total variation distance between $\operatorname{Bern}(p)$ and $\operatorname{Pois}(p)$ is $p(1-e^{-p})\le p^2$. Indeed their common probability mass is $(1-p)+pe^{-p}$. Couple $N$ independent pairs with this mismatch probability. The probability of any mismatch is at most $Np^2$, so summing the coordinates proves
+$$
+ \operatorname{TV}(\operatorname{Bin}(N,p),\operatorname{Pois}(Np))\le Np^2.
+$$
+Embed (933.8) in the countable carrier of (933.9). Every normalized block is the same $\zeta_\theta^{\otimes k}$ in both states. Their half-trace distance is therefore exactly the total variation distance of the count laws. For a forward simulation use the exact count reduction and this inclusion. For a reverse simulation measure the count, use the exact restoration channel for $k\le N$, and prepare any fixed normalized output for $k>N$. This defines a CPTP channel on the whole carrier. Its action on $\mathcal B_\theta$ is exact, so contractivity bounds its error on $\mathcal P_\theta$ by $Np^2$. Finally $Np^2\le\kappa^2 Lr$. $\square$
+
+The common-core hypothesis in Proposition 933.2 must be checked for the selected labels. In Theorem 933.1 the normalized source cores $\alpha_\ell$ and return cores $\sqrt\beta(T_\ell\otimes I)\sqrt\beta$ can differ. Proposition 933.2 applies to any subfamily whose normalized core agrees across its labels. The full source-and-return family always has the comparison (933.5).
+

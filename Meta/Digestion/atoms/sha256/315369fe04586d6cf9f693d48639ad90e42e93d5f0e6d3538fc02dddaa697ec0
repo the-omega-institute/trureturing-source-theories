@@ -1,0 +1,4 @@
+## 933. Finite-family quantization of a semi-classical physical rare tail
+
+Use Continuation XII §§920, 925 and 931 at Theory pin `f9b05087824dc579bbd8bc4a38a39b4ae5fb764d`. This section gives a finite-family experiment comparison in the physical product-reference rare-tail chart. Its companion §932 concerns the fixed-two-label quantum-tail obstruction. Throughout, trace norms are unnormalized and simulation errors use half trace norm.
+
