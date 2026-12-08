@@ -1,0 +1,98 @@
+**Theorem 452.2 (precise joint crossover).** Consider any sequence
+$a_n\to0$, $\delta_n\to0$ with $0<\delta_n\le1$, and put
+$h_n=|a_n|$, $p_n=2/(1+a_n)$. Eventually $\delta_n<1/2$; there define
+
+$$
+y_n=-\log(2\delta_n),\qquad
+\mathfrak r_n=\frac{h_n^2y_n}{\delta_n},\qquad
+E_{00}=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+$$
+
+For each fixed sign, the following statements hold. They are also uniform
+over the two signs.
+
+If $\mathfrak r_n$ is bounded, then
+
+$$
+\mathbf A_{a_n,\delta_n}^{\varepsilon}
+ =\mathbf A_2^{\varepsilon}+\frac85\mathfrak r_n E_{00}+o(1)
+\quad\text{in operator norm}.
+\tag{452.7}
+$$
+
+The boundedness hypothesis here means: for every fixed $0\le M<\infty$ the
+error tends uniformly to zero over $0\le h\le\eta$,
+$0<\delta\le\eta$, $\mathfrak r\le M$ as $\eta\downarrow0$.
+In particular, if $\mathfrak r_n\to r\in[0,\infty)$, the limiting
+matrix is
+
+$$
+\begin{pmatrix}(26+8r)/5&-8\varepsilon/5\\
+                 -8\varepsilon/5&14/5\end{pmatrix},
+\quad
+\lambda_\pm(r)=4+\frac45r
+ \mathbin{\pm}\frac25\sqrt{(3+2r)^2+16}.
+\tag{452.8}
+$$
+
+If $\mathfrak r_n\to\infty$, then
+
+$$
+A_0\to\infty,\qquad A_1\to\frac{14}{5},\qquad
+\frac{|C_\varepsilon|^2}{A_0}\to0,\qquad
+\lambda_{\min}(\mathbf A_{a_n,\delta_n}^{\varepsilon})\to\frac{14}{5},
+\quad\lambda_{\max}(\mathbf A_{a_n,\delta_n}^{\varepsilon})\to\infty.
+\tag{452.9}
+$$
+
+There is no condition on the behavior of $h_ny_n$ in (452.9).
+For arbitrary joint sequences, even when $\mathfrak r_n$ oscillates,
+$\lambda_{\min}(\mathbf A_{a_n,\delta_n}^{\varepsilon})
+-\lambda_-(\mathfrak r_n)\to0$, where $\lambda_-(\infty)=14/5$.
+
+*Proof.* If $\mathfrak r\le M$, then
+$h^2y^2=\mathfrak r\delta y\to0$, since
+$\delta y=ye^{-y}/2\to0$. Thus $hy\to0$. In (452.4),
+
+$$
+\begin{aligned}
+\delta^{-1}h\sinh(hy)
+ &=\mathfrak r\bigl(1+O(h^2y^2)\bigr),\\
+\delta^{-1}k\cosh(hy)&=O(\mathfrak r/y)=o(1).
+\end{aligned}
+$$
+
+Together with $P,c\to2$, the first line proves
+$A_0=26/5+(8/5)\mathfrak r+o(1)$, uniformly for bounded
+$\mathfrak r$. The uniform estimate on $A_1$ in (452.6) gives
+$A_1=14/5+O(h^2)$, and $P\cosh(hy)\to2$ gives
+$C_\varepsilon=-8\varepsilon/5+o(1)$. This proves (452.7);
+direct diagonalization gives (452.8).
+
+If $\mathfrak r\to\infty$, (452.5) and $T\ge\mathfrak r$ imply
+$A_0\to\infty$, while $A_1=14/5+O(h^2)$ still applies.
+When $hy\le1$, $|C_\varepsilon|$ is bounded, so
+$|C_\varepsilon|^2/A_0\to0$. When $hy>1$, (452.4)–(452.5) give
+
+$$
+\frac{|C_\varepsilon|^2}{A_0}
+ \le C\frac{\delta\cosh^2(hy)}{h\sinh(hy)}
+ \le C\frac{\delta e^{hy}}h
+ \le C y e^{-3y/4}\longrightarrow0.
+\tag{452.10}
+$$
+
+Here $1/h<y$ and $h\le1/4$ eventually. For $A_0>A_1$,
+
+$$
+0\le A_1-\lambda_{\min}(\mathbf A)
+ =\frac{2|C_\varepsilon|^2}
+ {A_0-A_1+\sqrt{(A_0-A_1)^2+4|C_\varepsilon|^2}}
+ \le\frac{|C_\varepsilon|^2}{A_0-A_1}\to0.
+$$
+
+This proves (452.9). Finally every sequence of nonnegative
+$\mathfrak r_n$ has a subsequence converging in $[0,\infty]$;
+applying the two already proved regimes to each such subsequence
+proves the assertion for oscillating $\mathfrak r_n$. $\square$
+

@@ -1,0 +1,51 @@
+## 452. A uniform one-sided energy Hessian bound and the joint spectral crossover
+
+This section continues §451 as read at Theory commit
+`423fdf154f2c6de222acb1a40502c745fe5f18d6`. Its source is the supplied
+8 December 2026 `wu-one-sided-crossover.txt` argument, independently
+checked and expanded below. The finite signed-spin functional and sharp
+coefficient retain their attribution to Jinsong Wu, *Sharp Logarithmic
+Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+Remark 3.15, (3.54)–(3.55), [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+The estimates below are derived within the physical class of §451.
+
+Use ordinary trace and natural logarithms. Keep exactly the two jumps,
+temperatures and Gibbs reference of (451.1):
+
+$$
+J_1=|0\rangle\langle1|\otimes I,\qquad
+J_2=\operatorname{diag}(1,\varepsilon)\otimes|0\rangle\langle1|,
+\quad\varepsilon\in\{-1,1\},\qquad
+\beta_1=\beta_2=\beta=\log4,\quad
+D=\operatorname{diag}(1,4,4,16)/25.
+$$
+
+In particular $\varepsilon=-1$ is the literal CAR sign. Let
+$a=2/p-1$, $h=|a|$, $L=\log2$, $c=2/(1-a^2)$,
+$k=4(\cosh(aL)-1)$ and $P=c(1-k)$. For $0<\delta\le1$ use
+$B_\delta=\operatorname{diag}(\delta,1,2\delta,2)$ and the full complex
+class $H(w)$ in (451.3): its only independent entries are
+$H_{02}=w_0$ and $H_{13}=w_1$, where $w_0,w_1\in\mathbb C$ are arbitrary.
+
+Write $\mathbf A_{a,\delta}^{\varepsilon}$ for the Hermitian matrix of
+(451.5), and $\mathbf A_2^{\varepsilon}$ for its value at $a=0$:
+
+$$
+\begin{gathered}
+\mathbf A_{a,\delta}^{\varepsilon}
+ =\begin{pmatrix}A_0&C_\varepsilon\\C_\varepsilon&A_1\end{pmatrix},
+\qquad
+\mathbf A_2^{\varepsilon}
+ =\frac15\begin{pmatrix}26&-8\varepsilon\\-8\varepsilon&14\end{pmatrix},
+\qquad \operatorname{spec}(\mathbf A_2^{\varepsilon})=\{2,6\},\\
+\mathcal E_p(B_\delta+tH(w))-\mathcal E_p(B_\delta)
+ =t^2w^*\mathbf A_{a,\delta}^{\varepsilon}w+O_{p,\delta,w}(t^4).
+\tag{452.1}
+\end{gathered}
+$$
+
+These matrices represent half the real energy Hessian: on real and
+imaginary amplitudes the real Hessian is two copies of
+$2\mathbf A_{a,\delta}^{\varepsilon}$. The mixed term is exactly
+$2C_\varepsilon\operatorname{Re}(w_0\overline w_1)$.
+

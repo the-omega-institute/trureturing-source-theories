@@ -1,0 +1,105 @@
+**Theorem 452.1 (uniform one-sided relative comparison).** There exist
+absolute constants $0<C<\infty$ and $0<h_0\le1/4$, with $Ch_0^2\le1/2$,
+such that, for every real $a$ with $|a|\le h_0$, every
+$0<\delta\le1$, both $\varepsilon\in\{-1,1\}$ and every
+$w\in\mathbb C^2$, with $p=2/(1+a)$,
+
+$$
+w^*\mathbf A_{a,\delta}^{\varepsilon}w
+ \ge (1-Ca^2)w^*\mathbf A_2^{\varepsilon}w.
+\tag{452.2}
+$$
+
+Thus the constants are independent of the suffix spectral floor,
+the sign, the complex phases and the side from which $p$ approaches two.
+
+*Proof.* Every coefficient is even in $a$. From the nonnegative cosh
+series and $4(\cosh L-1)=1$, for $0\le h\le1$ one has
+
+$$
+0\le k=4\sum_{m\ge1}\frac{L^{2m}h^{2m}}{(2m)!}\le h^2.
+$$
+
+Consequently, for $h\le1/4$,
+$2\le P\le c\le32/15$, and $|P-2|+|c-2|\le C_0h^2$ with an
+absolute constant. Constants in this proof may be enlarged finitely many times.
+
+Put $x=\log(2\delta)$. On the compact rectangle
+$|a|\le1/4$, $-4\le x\le L$, the exact formulas are even analytic
+in $a$ and have uniformly bounded second $a$ derivatives. Taylor's
+formula therefore gives
+
+$$
+\|\mathbf A_{a,\delta}^{\varepsilon}-\mathbf A_2^{\varepsilon}\|
+ \le C_Bh^2\qquad(-4\le x\le L).
+\tag{452.3}
+$$
+
+The remaining region is $x=-y$, $y\ge4$, so
+$\delta=e^{-y}/2$. Since $a\sinh(ax)=-h\sinh(hy)$, the exact
+formulas become
+
+$$
+\begin{aligned}
+A_0&=P+\frac{8c}{5}
+       +\frac{4c}{5\delta}[h\sinh(hy)-k\cosh(hy)],\\
+A_1&=P+\frac{2c}{5}
+       -\frac{4c\delta}{5}[k\cosh(hy)+h\sinh(hy)],\\
+C_\varepsilon&=-\frac{4\varepsilon P}{5}\cosh(hy).
+\tag{452.4}
+\end{aligned}
+$$
+
+The elementary bound $\tanh u\ge\min(u,1)/2$ for $u\ge0$ gives
+$h\tanh(hy)\ge2h^2\ge2k$: for $hy\le1$ use $y\ge4$, and for
+$hy\ge1$ use $h\le1/4$. Thus
+
+$$
+h\sinh(hy)-k\cosh(hy)\ge\tfrac12h\sinh(hy).
+$$
+
+For $h>0$ put $T=\delta^{-1}h\sinh(hy)>0$ and
+$\mathbf D=\mathbf A_{a,\delta}^{\varepsilon}-\mathbf A_2^{\varepsilon}$.
+Because $P,c\ge2$, (452.4) implies
+
+$$
+D_{00}\ge\frac45T.
+\tag{452.5}
+$$
+
+Using $\sinh u\le ue^u$ and $\cosh u-1\le u^2e^u/2$, one also obtains
+
+$$
+\begin{gathered}
+|D_{11}|\le C_1h^2,\qquad
+|D_{01}|\le C_2h^2(1+y^2)e^{hy},\\
+\frac{|D_{01}|^2}{D_{00}}
+ \le C_3h^2\frac{\delta(1+y^2)^2e^{2hy}}{y}
+ \le C_4h^2.
+\tag{452.6}
+\end{gathered}
+$$
+
+For the first bound, the only spectral factor needed is
+$\delta(1+y)e^{hy}\le(1+y)e^{-3y/4}/2$, which is bounded.
+For the ratio use $h\sinh(hy)\ge h^2y$ and
+$\delta e^{2hy}\le e^{-y/2}/2$; hence the last constant is finite
+on $y\ge4$. These estimates cover both bounded and unbounded $hy$.
+
+Choose $M\ge C_1+C_4$. The lower right Schur complement of
+$\mathbf D+Mh^2 I$ is nonnegative, since its first diagonal
+entry is at least $D_{00}>0$ and its second is at least $C_4h^2$.
+Thus $\mathbf D+Mh^2I\succeq0$ on this region. Enlarge $M$ to
+cover (452.3). At $h=0$ the matrices are equal. Finally
+$\mathbf A_2^{\varepsilon}\succeq2I$ gives
+
+$$
+\mathbf A_{a,\delta}^{\varepsilon}
+ \succeq\mathbf A_2^{\varepsilon}-Mh^2I
+ \succeq(1-Mh^2/2)\mathbf A_2^{\varepsilon}.
+$$
+
+Set $C=M/2$ and shrink $h_0$ if necessary to ensure $Ch_0^2\le1/2$.
+The Schur argument uses the modulus of the mixed coefficient and
+therefore proves the assertion on all of $\mathbb C^2$. $\square$
+
