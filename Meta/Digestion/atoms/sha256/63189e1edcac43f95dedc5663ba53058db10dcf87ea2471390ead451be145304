@@ -1,0 +1,55 @@
+### Proposition 56.2. Exact pairing of a simple lowest eigenvalue
+
+There are $\varepsilon_0>0$ and a real analytic function $a(\varepsilon)$ near zero such that $0<a(\varepsilon)<1/2$ for $0<\varepsilon<\varepsilon_0$ and the two physical operators $L_{A_\varepsilon}$ and $L_{B_{\varepsilon,a(\varepsilon)}}$ have exactly the same simple lowest eigenvalue $\lambda_\varepsilon>0$. More explicitly,
+
+$$
+\begin{aligned}
+a(\varepsilon)&=\varepsilon-\frac79\varepsilon^2+O(\varepsilon^3),\\
+\lambda_\varepsilon&=\frac{\varepsilon}{3}-\frac{37}{81}\varepsilon^2+O(\varepsilon^3).
+\end{aligned} \tag{56.7}
+$$
+
+All other scalar eigenvalues stay outside a fixed neighborhood of zero. Both continued scalar traces have residue one at the common negative shift $s=-\lambda_\varepsilon$.
+
+Proof. The determinants, rather than the entries involving $\sqrt a$, are analytic in $(s,\varepsilon,a)$ near zero. At the nonphysical boundary point $\varepsilon=a=0$ they agree with
+
+$$
+\mathcal D_0(s)=s(s+2H(s)+1)(s+1),\qquad
+\mathcal D_0'(0)=3.
+\tag{56.8}
+$$
+
+At the origin, $\partial_\varepsilon\mathcal D_A=1$, whereas $\partial_\varepsilon\mathcal D_B=0$ and $\partial_a\mathcal D_B=1$. The analytic implicit function theorem first gives the unique nearby simple zero
+
+$$
+s_A(\varepsilon)=-\varepsilon/3+O(\varepsilon^2)
+$$
+
+of $\mathcal D_A$. Apply it a second time to $F(\varepsilon,a)=\mathcal D_B(s_A(\varepsilon),\varepsilon,a)$. Here $F_a(0,0)=1$ and $F_\varepsilon(0,0)=-1$, so there is a unique analytic $a(\varepsilon)$ with $a(0)=0$ and $a'(0)=1$ for which $F=0$. Reality follows from the real coefficients and uniqueness. In particular this choice is physical for sufficiently small positive $\varepsilon$.
+
+For completeness, $H(s)=1+s/3-s^2/45+O(s^3)$ gives the joint second-order expansions
+
+$$
+\begin{aligned}
+\mathcal D_A&=3s+\varepsilon+\tfrac{14}{3}s^2
+                  +\tfrac{17}{3}\varepsilon s+O((|s|+|\varepsilon|)^3),\\
+\mathcal D_B&=3s+a+\tfrac{14}{3}s^2+5\varepsilon s
+                  +\tfrac43as+3a\varepsilon-2a^2
+                  +O((|s|+|\varepsilon|+|a|)^3).
+\end{aligned} \tag{56.9}
+$$
+
+Substituting $s=s_A=-\varepsilon/3+b\varepsilon^2+O(\varepsilon^3)$ into the first line gives $b=37/81$. Substitution into the second gives the coefficient $-7/9$ of $\varepsilon^2$ in $a$, proving (56.7).
+
+Choose a fixed small complex disk about zero contained in $|s|<\pi^2$. Analytic division by the common root gives, after shrinking the disk and the parameter interval,
+
+$$
+\mathcal D_i(s,\varepsilon)=(s-s_A(\varepsilon))U_i(s,\varepsilon),
+\qquad U_i(0,0)=3,
+\tag{56.10}
+$$
+
+with both $U_i$ analytic and nonvanishing on that disk, uniformly for the chosen parameters. One formula for $U_i$ is the integral of $\partial_s\mathcal D_i$ along the segment from $s_A$ to $s$. At $\varepsilon=0$ both units are $(s+2H+1)(s+1)$, so their nonvanishing follows by continuity on a smaller closed disk. There are no other determinant zeros there.
+
+Each actual physical graph is connected and has a positive ground at vertex $3$. Vanishing form energy forces a common constant temperature and then forces that constant to vanish. The scalar kernel is therefore zero. The compact metric graph with its finitely many dynamic coordinates has compact resolvent, so its nonnegative spectrum is strictly positive. The edge Dirichlet problem is invertible in the chosen disk. A null vector of the current matrix at $s_A$ consequently extends to an actual eigenfunction, or equivalently (56.5) has a spectral pole there because $r_D$ is analytic. The simple determinant zero makes its trace residue one and hence its eigenvalue multiplicity one. Any smaller positive eigenvalue would give another determinant zero between $s_A$ and zero, which (56.10) excludes. The same argument excludes all other eigenvalues in a fixed sufficiently small neighborhood of zero. Thus $\lambda_\varepsilon=-s_A(\varepsilon)$ has all the asserted properties. The analytic boundary point was used only to construct physical members; it was not treated as a physical operator. $\square$
+

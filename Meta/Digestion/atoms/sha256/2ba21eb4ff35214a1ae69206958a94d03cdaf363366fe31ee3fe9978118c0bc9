@@ -1,0 +1,4 @@
+## 56. Matched lowest poles and full-response noise on finite-ground paths
+
+This section strengthens the noisy obstruction in §55 by using two already grounded physical graphs with the same simple lowest scalar eigenvalue. Their raw scalar resolvent traces are uniformly close on the entire positive shift axis, including shifts tending to zero. The underlying rooted path and its physical first Betti number are the same. The differing labels are the number of positive finite grounds and the grounded flux index of §54. No statement of §§52–55 is changed.
+

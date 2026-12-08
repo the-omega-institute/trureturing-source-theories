@@ -2730,3 +2730,334 @@ The proof source for this section is the author-pipeline note `metric-ground-noi
 The family retains a uniform positive gap in every nonzero $j_i$, and even in every nonzero physical $g_i$, but loses the lower bound on $h_1$. It therefore explains why that ground gap alone cannot replace all additional restrictions in a uniform noisy ground-count theorem. It leaves exact spectral recovery intact: (55.5) separates each actual pair at every positive shift, while (55.15) identifies the nonuniform near-zero scale. The observation model here consists of scalar trace queries with arbitrary bounded additive tables; it does not include separate mass measurements or direct observations of the flux heat supertrace.
 
 ## 追加锚（本行以下为增补区）
+
+## 56. Matched lowest poles and full-response noise on finite-ground paths
+
+This section strengthens the noisy obstruction in §55 by using two already grounded physical graphs with the same simple lowest scalar eigenvalue. Their raw scalar resolvent traces are uniformly close on the entire positive shift axis, including shifts tending to zero. The underlying rooted path and its physical first Betti number are the same. The differing labels are the number of positive finite grounds and the grounded flux index of §54. No statement of §§52–55 is changed.
+
+### Proposition 56.1. A positive connector and its exact physical determinant
+
+Take the labelled path $1\!-!2\!-!3$, rooted at vertex $3$, with two edges of length one. On edge $12$ put $c_{12}=\rho_{12}=1$, and on edge $23$ put $c_{23}=\rho_{23}=\varepsilon>0$. Both diffusivities $c_e/\rho_e$ and both effective lengths are one. The vertex parameters of two candidates are
+
+$$
+\begin{aligned}
+A_\varepsilon:&\quad (m_1,m_2,m_3)=(1,1,1),
+ & (g_1,g_2,g_3)&=(0,0,1),\\
+B_{\varepsilon,a}:&\quad (m_1,m_2,m_3)=(a^{-1},(2-a)^{-1},1),
+ & (g_1,g_2,g_3)&=\left(0,\frac{(1-a)^2}{2-a},1\right),
+\qquad 0<a<\tfrac12.
+\end{aligned} \tag{56.1}
+$$
+
+Thus $G(A_\varepsilon)=1$ and $G(B_{\varepsilon,a})=2$. Every mass is positive and finite, every edge parameter is positive, and all grounds other than the displayed zero grounds are positive and finite. For $\varepsilon<1/2$, every positive physical ground is at least $1/8$ and every positive normalized ground $j_v=g_v/m_v$ is at least $1/4$. All upper incidence totals are at most three, whereas no positive uniform lower bound on all incidence totals is claimed.
+
+Write, as functions of the shift $s$,
+
+$$
+H(s)=\sqrt s\coth\sqrt s,\qquad
+K(s)=\sqrt s\operatorname{csch}\sqrt s,\qquad
+C(s,\varepsilon)=s+1+\varepsilon H(s).
+\tag{56.2}
+$$
+
+Both $H$ and $K$ have single-valued analytic continuations near zero, with $H(0)=K(0)=1$ and $H^2-K^2=s$. Put $\alpha=1/m_1$, $\beta=1/m_2$, $p=s+j_1+\alpha H$, and let $d$ be the determinant of the normalized current matrix for edge $12$ alone. The determinant of the full normalized current matrix is exactly
+
+$$
+\mathcal D=dC+\beta p\bigl[\varepsilon H(s+1)+\varepsilon^2s\bigr].
+\tag{56.3}
+$$
+
+In particular, putting $d_0=s(s+2H+1)$,
+
+$$
+\begin{aligned}
+\mathcal D_A(s,\varepsilon)
+ &=d_0C+(s+H)\bigl[\varepsilon H(s+1)+\varepsilon^2s\bigr],\\
+\mathcal D_B(s,\varepsilon,a)
+ &=[d_0+a(1-a)^2H]C
+ +(2-a)(s+aH)\bigl[\varepsilon H(s+1)+\varepsilon^2s\bigr].
+\end{aligned} \tag{56.4}
+$$
+
+For the actual scalar operators associated with (52.1), their raw traces satisfy
+
+$$
+T_i(s)=\operatorname{Tr}(s+L_i)^{-1}
+ =2r_D(s)+\partial_s\log\mathcal D_i(s),\qquad
+r_D(s)=\sum_{n\ge1}\frac1{s+\pi^2n^2}
+ =\frac{H(s)-1}{2s},\qquad s>0.
+\tag{56.5}
+$$
+
+Proof. The unnormalized physical current matrix and its mass normalization are
+
+$$
+\begin{aligned}
+N(s)&=\begin{pmatrix}
+sm_1+g_1+H&-K&0\\
+-K&sm_2+g_2+(1+\varepsilon)H&-\varepsilon K\\
+0&-\varepsilon K&s+1+\varepsilon H
+\end{pmatrix},\\
+M(s)&=W^{-1/2}N(s)W^{-1/2}
+ =\begin{pmatrix}
+p&-\sqrt{\alpha\beta}K&0\\
+-\sqrt{\alpha\beta}K&s+j_2+\beta(1+\varepsilon)H&-\varepsilon\sqrt\beta K\\
+0&-\varepsilon\sqrt\beta K&C
+\end{pmatrix},\qquad W=\operatorname{diag}(m_1,m_2,1).
+\end{aligned} \tag{56.6}
+$$
+
+The factor $\varepsilon$ on the connector comes from $\sqrt{c_{23}\rho_{23}}=\varepsilon$, rather than from its diffusivity, which remains one. The connector adds $\varepsilon\beta H$ to the middle diagonal. Expanding the determinant gives
+
+$$
+\det M=dC+\varepsilon\beta HpC-\varepsilon^2\beta K^2p
+ =dC+\beta p[\varepsilon H(s+1)+\varepsilon^2s].
+$$
+
+For $A$, $(\alpha,\beta,j_1,j_2)=(1,1,0,0)$, so $d=d_0$. For $B$ these parameters are $(a,2-a,0,(1-a)^2)$, so §55's two-vertex calculation gives $d=d_0+a(1-a)^2H$. This proves (56.4).
+
+For either edge, imposing Dirichlet values gives the operator $-\partial_r^2$ in its constant-density Hilbert space, with eigenvalues $\pi^2n^2$. Constant rescaling of that Hilbert norm does not change the eigenvalues or their multiplicities. The two Dirichlet traces in (56.5) are therefore identical between candidates. The physical trace identity of Theorem 52.1 gives the remaining logarithmic derivative. Indeed $\det N=m_1m_2\mathcal D$, and the positive mass factor is independent of $s$ for each fixed graph, including when $a$ is subsequently chosen as a function of $\varepsilon$. Its logarithmic derivative in $s$ is zero.
+
+Finally, the incidence totals are $(1,1+\varepsilon,\varepsilon)$ for $A$, and $(a,(2-a)(1+\varepsilon),\varepsilon)$ for $B$. The stated bounds and positive-ground gaps follow directly from (56.1). $\square$
+
+### Proposition 56.2. Exact pairing of a simple lowest eigenvalue
+
+There are $\varepsilon_0>0$ and a real analytic function $a(\varepsilon)$ near zero such that $0<a(\varepsilon)<1/2$ for $0<\varepsilon<\varepsilon_0$ and the two physical operators $L_{A_\varepsilon}$ and $L_{B_{\varepsilon,a(\varepsilon)}}$ have exactly the same simple lowest eigenvalue $\lambda_\varepsilon>0$. More explicitly,
+
+$$
+\begin{aligned}
+a(\varepsilon)&=\varepsilon-\frac79\varepsilon^2+O(\varepsilon^3),\\
+\lambda_\varepsilon&=\frac{\varepsilon}{3}-\frac{37}{81}\varepsilon^2+O(\varepsilon^3).
+\end{aligned} \tag{56.7}
+$$
+
+All other scalar eigenvalues stay outside a fixed neighborhood of zero. Both continued scalar traces have residue one at the common negative shift $s=-\lambda_\varepsilon$.
+
+Proof. The determinants, rather than the entries involving $\sqrt a$, are analytic in $(s,\varepsilon,a)$ near zero. At the nonphysical boundary point $\varepsilon=a=0$ they agree with
+
+$$
+\mathcal D_0(s)=s(s+2H(s)+1)(s+1),\qquad
+\mathcal D_0'(0)=3.
+\tag{56.8}
+$$
+
+At the origin, $\partial_\varepsilon\mathcal D_A=1$, whereas $\partial_\varepsilon\mathcal D_B=0$ and $\partial_a\mathcal D_B=1$. The analytic implicit function theorem first gives the unique nearby simple zero
+
+$$
+s_A(\varepsilon)=-\varepsilon/3+O(\varepsilon^2)
+$$
+
+of $\mathcal D_A$. Apply it a second time to $F(\varepsilon,a)=\mathcal D_B(s_A(\varepsilon),\varepsilon,a)$. Here $F_a(0,0)=1$ and $F_\varepsilon(0,0)=-1$, so there is a unique analytic $a(\varepsilon)$ with $a(0)=0$ and $a'(0)=1$ for which $F=0$. Reality follows from the real coefficients and uniqueness. In particular this choice is physical for sufficiently small positive $\varepsilon$.
+
+For completeness, $H(s)=1+s/3-s^2/45+O(s^3)$ gives the joint second-order expansions
+
+$$
+\begin{aligned}
+\mathcal D_A&=3s+\varepsilon+\tfrac{14}{3}s^2
+                  +\tfrac{17}{3}\varepsilon s+O((|s|+|\varepsilon|)^3),\\
+\mathcal D_B&=3s+a+\tfrac{14}{3}s^2+5\varepsilon s
+                  +\tfrac43as+3a\varepsilon-2a^2
+                  +O((|s|+|\varepsilon|+|a|)^3).
+\end{aligned} \tag{56.9}
+$$
+
+Substituting $s=s_A=-\varepsilon/3+b\varepsilon^2+O(\varepsilon^3)$ into the first line gives $b=37/81$. Substitution into the second gives the coefficient $-7/9$ of $\varepsilon^2$ in $a$, proving (56.7).
+
+Choose a fixed small complex disk about zero contained in $|s|<\pi^2$. Analytic division by the common root gives, after shrinking the disk and the parameter interval,
+
+$$
+\mathcal D_i(s,\varepsilon)=(s-s_A(\varepsilon))U_i(s,\varepsilon),
+\qquad U_i(0,0)=3,
+\tag{56.10}
+$$
+
+with both $U_i$ analytic and nonvanishing on that disk, uniformly for the chosen parameters. One formula for $U_i$ is the integral of $\partial_s\mathcal D_i$ along the segment from $s_A$ to $s$. At $\varepsilon=0$ both units are $(s+2H+1)(s+1)$, so their nonvanishing follows by continuity on a smaller closed disk. There are no other determinant zeros there.
+
+Each actual physical graph is connected and has a positive ground at vertex $3$. Vanishing form energy forces a common constant temperature and then forces that constant to vanish. The scalar kernel is therefore zero. The compact metric graph with its finitely many dynamic coordinates has compact resolvent, so its nonnegative spectrum is strictly positive. The edge Dirichlet problem is invertible in the chosen disk. A null vector of the current matrix at $s_A$ consequently extends to an actual eigenfunction, or equivalently (56.5) has a spectral pole there because $r_D$ is analytic. The simple determinant zero makes its trace residue one and hence its eigenvalue multiplicity one. Any smaller positive eigenvalue would give another determinant zero between $s_A$ and zero, which (56.10) excludes. The same argument excludes all other eigenvalues in a fixed sufficiently small neighborhood of zero. Thus $\lambda_\varepsilon=-s_A(\varepsilon)$ has all the asserted properties. The analytic boundary point was used only to construct physical members; it was not treated as a physical operator. $\square$
+
+### Theorem 56.3. Sharp uniform comparison on every positive shift
+
+From now on set $B_\varepsilon=B_{\varepsilon,a(\varepsilon)}$ and
+
+$$
+\Delta_\varepsilon(s)=T_{B_\varepsilon}(s)-T_{A_\varepsilon}(s),\qquad
+Q(s)=\frac{H(s)(1+s-H(s))}{s(s+2H(s)+1)}.
+\tag{56.11}
+$$
+
+The function $Q$ extends analytically to zero, and
+
+$$
+\begin{aligned}
+&\sup_{s>0}\left|\frac{\Delta_\varepsilon(s)}{\varepsilon}-Q'(s)\right|
+ \longrightarrow0,\\
+&0<c\varepsilon\le\sup_{s>0}|\Delta_\varepsilon(s)|\le C\varepsilon
+ \qquad(0<\varepsilon<\varepsilon_1),\\
+&Q(s)=\frac29-\frac{17}{405}s+O(s^2)\quad(s\to0),\qquad
+ Q(s)\longrightarrow0\quad(s\to+\infty).
+\end{aligned} \tag{56.12}
+$$
+
+Here $c,C,\varepsilon_1>0$ are absolute constants for this fixed family. In particular the exact first-order supremum is
+
+$$
+\lim_{\varepsilon\downarrow0}\varepsilon^{-1}\sup_{s>0}|\Delta_\varepsilon(s)|
+ =\sup_{s\ge0}|Q'(s)|\in(0,\infty).
+\tag{56.13}
+$$
+
+On the small-shift scale, for each compact set of $u\ge0$,
+
+$$
+\begin{aligned}
+\varepsilon T_{A_\varepsilon}(u\varepsilon),
+\varepsilon T_{B_\varepsilon}(u\varepsilon)
+ &\longrightarrow\frac1{u+1/3},\\
+\frac{\Delta_\varepsilon(u\varepsilon)}{\varepsilon}
+ &\longrightarrow-\frac{17}{405},
+\end{aligned} \tag{56.14}
+$$
+
+uniformly on that set. Values at $u=0$ mean continuous endpoint extensions of the traces for each fixed physical $\varepsilon$, not an additional allowed observation shift.
+
+Proof. The common Dirichlet terms in (56.5) cancel. Near zero, (56.10) cancels the entire common pole, including its residue:
+
+$$
+\Delta_\varepsilon(s)=\partial_s\log\frac{U_B(s,\varepsilon)}{U_A(s,\varepsilon)}.
+\tag{56.15}
+$$
+
+The right side is analytic jointly near $(s,\varepsilon)=(0,0)$ and vanishes for $\varepsilon=0$. Its magnitude is therefore $O(\varepsilon)$ uniformly on a fixed real neighborhood of zero. On each positive compact interval away from zero, (56.4) and positivity give the same conclusion, with all necessary parameter and shift derivatives. This argument uses exact equality of the root locations; matching only the leading term $\lambda\sim\varepsilon/3$ would not cancel the pole and would not justify this bound.
+
+We give the separate estimate needed for an unbounded shift axis. For $s\ge1$, hyperbolic differentiation gives $H=O(s^{1/2})$, $H'=O(s^{-1/2})$. From (56.4), with $a=O(\varepsilon)$, the exact determinant difference is
+
+$$
+R:=\mathcal D_B-\mathcal D_A
+ =a(1-a)^2HC+(1-a)[s-(1-a)H]
+       [\varepsilon H(s+1)+\varepsilon^2s].
+\tag{56.16}
+$$
+
+Consequently, uniformly for small positive $\varepsilon$,
+
+$$
+|R|\le C\varepsilon s^{5/2},\qquad
+|R'|\le C\varepsilon s^{3/2},\qquad
+|\mathcal D_A'|\le Cs^2,\qquad s\ge1.
+\tag{56.17}
+$$
+
+Every edge contribution in the normalized current matrix is positive semidefinite on $s>0$: the unscaled two-endpoint block has eigenvalues $H\pm K>0$. The grounds are nonnegative, so $M_i(s)\succeq sI$ and $\mathcal D_i(s)\ge s^3$. Using (56.17),
+
+$$
+\left|\Delta_\varepsilon(s)\right|
+ =\left|\frac{R'}{\mathcal D_B}
+       -\frac{\mathcal D_A'R}{\mathcal D_A\mathcal D_B}\right|
+ \le C\varepsilon s^{-3/2}\qquad(s\ge1).
+\tag{56.18}
+$$
+
+This proves the uniform upper bound across all positive shifts.
+
+Differentiate (56.4) along the paired family at $\varepsilon=0$, using $a'(0)=1$. Direct cancellation gives
+
+$$
+\left.\partial_\varepsilon(\mathcal D_B-\mathcal D_A)\right|_{\varepsilon=0}
+ =H(s)(s+1)(1+s-H(s)).
+$$
+
+Division by $\mathcal D_0=s(s+2H+1)(s+1)$ and differentiation in $s$ prove, for every fixed $s>0$,
+
+$$
+\left.\partial_\varepsilon\Delta_\varepsilon(s)\right|_{\varepsilon=0}=Q'(s).
+\tag{56.19}
+$$
+
+The analyticity in (56.15) extends this identity to zero and makes the normalized convergence uniform on every compact interval $[0,R]$. Expansion of $H$ gives the displayed Taylor series for $Q$; in particular $Q'(0)=-17/405\ne0$. At infinity the same hyperbolic formulas give
+
+$$
+Q(s)=s^{-1/2}+O(s^{-1}),\qquad
+Q'(s)=-\tfrac12s^{-3/2}+O(s^{-2}).
+$$
+
+Together with (56.18), this makes both $\Delta_\varepsilon/\varepsilon$ and $Q'$ uniformly small on $s\ge R$ when $R$ is large. Combining the compact interval convergence with these tails proves the full uniform convergence in (56.12). Uniform convergence implies (56.13); its limit is finite by continuity and the tail bound, and positive because $Q'(0)\ne0$. This proves the sharp lower bound as well. No pointwise sign assertion for every shift is needed.
+
+Finally (56.5) and (56.10) give
+
+$$
+T_i(s)=\frac1{s+\lambda_\varepsilon}
+          +2r_D(s)+\frac{\partial_sU_i(s,\varepsilon)}{U_i(s,\varepsilon)}
+$$
+
+near zero, with the last two terms uniformly bounded. Combining this with (56.7) proves the first line of (56.14). The analytic expansion (56.15) gives $\Delta_\varepsilon(s)=\varepsilon Q'(s)+O(\varepsilon^2)$ uniformly near zero. Set $s=u\varepsilon$ to obtain the second line, with an $O(\varepsilon)$ remainder after division by $\varepsilon$, uniformly for bounded $u\ge0$. Thus the $1/\varepsilon$ singular behavior of the individual traces cancels from their difference even on this critical scale. $\square$
+
+### Theorem 56.4. Minimax error with the entire noisy trace and the exact lowest eigenvalue
+
+Fix any absolute additive noise level $\delta>0$. A candidate is any member of
+
+$$
+\mathcal C=\{A_\varepsilon,B_\varepsilon:0<\varepsilon<\varepsilon_1\}.
+$$
+
+Give a measurable randomized procedure the entire function $Y(s)=T_p(s)+\eta(s)$ on $s>0$, as well as the exact scalar lowest eigenvalue $\lambda_{\min}(L_p)$. The error table is a deterministic continuous function with $\sup_{s>0}|\eta(s)|\le\delta$, chosen before the procedure's private seed. Then the minimax probability of an incorrect binary ground count is exactly
+
+$$
+\inf_\Pi\ \sup_{p\in\mathcal C}
+\sup_{\substack{\eta\ \mathrm{continuous}\\\sup_{s>0}|\eta(s)|\le\delta}}
+\mathbb P_{p,\eta}\{\widehat G\ne G(p)\}=\frac12.
+\tag{56.20}
+$$
+
+The same equality holds if all bounded Borel error tables are allowed. It therefore also applies to procedures accessing the function through adaptive positive queries, with no finite-query or positive-frequency-floor restriction.
+
+Proof. Choose one sufficiently small $\varepsilon>0$ so that $\sup_{s>0}|T_{B_\varepsilon}(s)-T_{A_\varepsilon}(s)|\le2\delta$, as permitted by (56.12). This choice can be made before specifying the procedure or drawing its seed. On the entire positive axis put
+
+$$
+Y(s)=\tfrac12[T_{A_\varepsilon}(s)+T_{B_\varepsilon}(s)],\qquad
+\eta_A(s)=\tfrac12\Delta_\varepsilon(s),\qquad
+\eta_B(s)=-\tfrac12\Delta_\varepsilon(s).
+\tag{56.21}
+$$
+
+These are two admissible continuous deterministic error tables. Both experiments provide exactly the same function $Y$ and exactly the same numerical side datum $\lambda_\varepsilon$. Couple them with the same private seed. Their outputs agree, whereas their true labels are $1$ and $2$, so their error indicators sum to at least one. The sum of their error probabilities is at least one and their maximum is at least $1/2$. This proves the lower bound even with full function access; there is no stopping-time qualification. A fair private coin guessing $1$ or $2$ attains error $1/2$ for every candidate and table, proving equality. The proof uses continuous tables, so enlarging the adversary to Borel tables preserves both bounds. $\square$
+
+### Corollary 56.5. Transfer to the actual finite-ground flux complex
+
+Use the physical flux spaces and derivative of Theorem 54.1, including a current coordinate for every positive finite ground. For the present path they are
+
+$$
+H_1^g=L^2((0,1),dr)\oplus L^2((0,1),\varepsilon\,dr)
+                \oplus\mathbb C^{\Gamma},\qquad
+d_gu=(u_{12}',u_{23}',(\sqrt{g_v}u_v)_{v\in\Gamma}).
+\tag{56.22}
+$$
+
+With $L_g=d_g^*d_g$ and $L_1^g=d_gd_g^*$, the two scalar kernels both vanish, while
+
+$$
+\begin{aligned}
+\dim\ker L_{1,A_\varepsilon}^g&=0,&
+\operatorname{Tr}e^{-tL_{A_\varepsilon}}-\operatorname{Tr}e^{-tL_{1,A_\varepsilon}^g}&=0,\\
+\dim\ker L_{1,B_\varepsilon}^g&=1,&
+\operatorname{Tr}e^{-tL_{B_\varepsilon}}-\operatorname{Tr}e^{-tL_{1,B_\varepsilon}^g}&=-1
+\qquad(t>0).
+\end{aligned} \tag{56.23}
+$$
+
+The common simple scalar lowest eigenvalue $\lambda_\varepsilon$ is the simple lowest positive flux eigenvalue in both candidates. Thus the minimax error (56.20) also holds for recovery of the binary flux zero multiplicity or the binary grounded heat supertrace from the specified scalar data and side datum.
+
+Proof. Here $(V,E)=(3,2)$ and $G=1,2$. Theorem 54.1 gives scalar kernel dimension zero, flux kernel dimension $E+G-V=G-1$, and heat supertrace $V-E-G=1-G$. It also pairs all positive eigenvalues with multiplicity, with finite heat traces. An explicit kernel check keeps track of the connector weight. Orient both edges towards vertex $3$ and write $J_{12}=\zeta_{12}$, $J_{23}=\varepsilon\zeta_{23}$ for a constant flux field. The ungrounded vertex $1$ forces $J_{12}=0$. In $A$, vertex $2$ then forces $J_{23}=0$, and the ground balance at $3$ forces its ground coordinate to vanish. In $B$, the remaining balances are
+
+$$
+-J_{23}+\sqrt{g_2}z_2=0,\qquad J_{23}+z_3=0.
+$$
+
+The flux kernel is therefore spanned by $(\zeta_{12},\zeta_{23};z_2,z_3)=(0,\varepsilon^{-1};g_2^{-1/2},-1)$, a legitimate finite-norm vector for each physical $\varepsilon>0$. This verifies the zero multiplicities directly. Relabelling $G$ by $G-1$ or $1-G$ transfers the two-experiment argument without changing its error. In $B$ the flux operator also has its zero eigenvalue; $\lambda_\varepsilon$ is its lowest positive eigenvalue, not its lowest eigenvalue. $\square$
+
+The family has one fixed rooted topology, with $(V,E,\beta_1)=(3,2,0)$ throughout. Its positive-ground gaps and upper normalized parameter bounds do not supply the missing lower bound in (53.2): $h_3=\varepsilon$ in both candidates and $h_1=a(\varepsilon)$ in $B$ tend to zero. The connector coefficients tend to zero and $m_{1,B}$ tends to infinity, but neither is zero or infinite at a physical member. No hard clamp, omitted dynamic mass, disconnected physical graph, or ungrounded scalar zero mode is used. The boundary values $\varepsilon=a=0$ are analytic devices, not a claimed limiting physical operator. Theorem 52.1 still separates the exact full traces by their different ground counts; for all sufficiently small physical $\varepsilon$, (56.12) also proves their separation quantitatively. One common lowest eigenvalue does not assert isospectrality.
+
+The noise conclusion concerns adversarial absolute additive response errors that may differ between the two hypotheses but are each fixed independently of all private randomness. It does not assert the corresponding impossibility for a specified stochastic noise law or for observations of the masses, ground conductances, or flux heat trace. The lowest-eigenvalue side datum is exact and is already included in the impossibility statement.
+
+The proof source is the author-pipeline note `metric-paired-ground-owner.txt`. This section was independently audited and written by a Codex CLI worker against Theory revision `03a180946e56065fd99164c6b631ee71c1e634be`, using §§52–55 and the repository's append template. The audit derived the actual three-vertex mass normalization, the determinant identity, both analytic implicit-function steps, uniform pole cancellation and the large-shift tail, the first-order and critical-scale limits, and the finite-ground Hodge transfer. A local symbolic and high-precision replay supports the algebra and asymptotics; its sampled shifts do not prove a continuum supremum or exact equality of eigenvalues. Those assertions are proved above. This worker did not rely on the separately dispatched metric seat, use another worker, run Lean, or modify the repository. No Lean/kernel verification or external priority claim is made.
+
+## 追加锚（本行以下为增补区）

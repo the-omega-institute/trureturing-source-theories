@@ -1,0 +1,30 @@
+### Theorem 56.4. Minimax error with the entire noisy trace and the exact lowest eigenvalue
+
+Fix any absolute additive noise level $\delta>0$. A candidate is any member of
+
+$$
+\mathcal C=\{A_\varepsilon,B_\varepsilon:0<\varepsilon<\varepsilon_1\}.
+$$
+
+Give a measurable randomized procedure the entire function $Y(s)=T_p(s)+\eta(s)$ on $s>0$, as well as the exact scalar lowest eigenvalue $\lambda_{\min}(L_p)$. The error table is a deterministic continuous function with $\sup_{s>0}|\eta(s)|\le\delta$, chosen before the procedure's private seed. Then the minimax probability of an incorrect binary ground count is exactly
+
+$$
+\inf_\Pi\ \sup_{p\in\mathcal C}
+\sup_{\substack{\eta\ \mathrm{continuous}\\\sup_{s>0}|\eta(s)|\le\delta}}
+\mathbb P_{p,\eta}\{\widehat G\ne G(p)\}=\frac12.
+\tag{56.20}
+$$
+
+The same equality holds if all bounded Borel error tables are allowed. It therefore also applies to procedures accessing the function through adaptive positive queries, with no finite-query or positive-frequency-floor restriction.
+
+Proof. Choose one sufficiently small $\varepsilon>0$ so that $\sup_{s>0}|T_{B_\varepsilon}(s)-T_{A_\varepsilon}(s)|\le2\delta$, as permitted by (56.12). This choice can be made before specifying the procedure or drawing its seed. On the entire positive axis put
+
+$$
+Y(s)=\tfrac12[T_{A_\varepsilon}(s)+T_{B_\varepsilon}(s)],\qquad
+\eta_A(s)=\tfrac12\Delta_\varepsilon(s),\qquad
+\eta_B(s)=-\tfrac12\Delta_\varepsilon(s).
+\tag{56.21}
+$$
+
+These are two admissible continuous deterministic error tables. Both experiments provide exactly the same function $Y$ and exactly the same numerical side datum $\lambda_\varepsilon$. Couple them with the same private seed. Their outputs agree, whereas their true labels are $1$ and $2$, so their error indicators sum to at least one. The sum of their error probabilities is at least one and their maximum is at least $1/2$. This proves the lower bound even with full function access; there is no stopping-time qualification. A fair private coin guessing $1$ or $2$ attains error $1/2$ for every candidate and table, proving equality. The proof uses continuous tables, so enlarging the adversary to Borel tables preserves both bounds. $\square$
+
