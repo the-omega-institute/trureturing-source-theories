@@ -1,0 +1,29 @@
+**Corollary 955.2 (Finite relative radius and collective sharpness).**
+In (952.1), require both marginals and $[B,I_H\otimes\tau]=0$. For an
+absolute constant $C$,
+
+$$
+\mathfrak a^2\le(1+C\eta)\Delta,
+\qquad \mathfrak e^2\le4(1+C\eta)\Delta.
+\tag{955.4}
+$$
+
+The uniform coefficient in the limit $\eta\to0$ is sharp. For $N\Delta$
+converging to any $\lambda>0$ and $\eta\to0$, the sharp upper collective
+half-trace curve is $\sqrt{1-e^{-\lambda}}$ over this class, with arbitrary
+retained spectra in the upper bound.
+
+*Proof.* Apply (955.1) to $V=B-D$ and the additive amplitude comparison
+from §952. The normalized vectorizations of the amplitudes have
+purification overlap with real part $1-\mathfrak a^2/2$. By taking their
+$N$-fold products and tracing out the purifying register,
+
+$$
+T(A^{\otimes N},R^{\otimes N})^2
+\le1-\max\{0,1-\mathfrak a^2/2\}^{2N}.
+$$
+
+Together with (955.4), this gives the claimed curve. Equations
+(954.7)–(954.8) and Corollary 954.2 supply the physical attaining
+sequences. $\square$
+

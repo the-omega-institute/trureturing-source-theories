@@ -1015,3 +1015,114 @@ uses the sum of squares of the rational row readings. The displayed
 intervals give the claimed strict inequality. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 955. Exact coefficient four for perturbations preserving the environmental eigenspaces
+
+**Theorem 955.1 (Sharp bound under environmental commutation).** Use
+(950.1)–(950.2) and require both partial traces of $V$ to vanish. Suppose
+$[V,I_H\otimes\tau]=0$. Then
+
+$$
+b\le\mathcal E,
+\qquad \|L\|_1^2\le4\mathcal E.
+\tag{955.1}
+$$
+
+Both coefficients are sharp over this class, already with a tracial
+qubit environment. In particular (955.1) covers any faithful tracial
+$\tau$ with arbitrary joint directions preserving both marginals.
+
+*Proof.* If the retained spectrum is scalar, combine the coincident
+poles in every row. The single-pole estimate gives $b\le\mathcal E$.
+Otherwise write $R=\delta^{-1/2}>1$ and $\gamma=\gamma_Q$. Adopt the
+coordinates of (954.3)–(954.4). Commutation with $I_H\otimes\tau$
+forces every nonzero row to have $\tau_r=\tau_l$, so the same-retained
+argument of $h$ is one. The cross-retained argument is $R$ in the
+small-eigenvalue row and $R^{-1}$ in the large-eigenvalue row.
+
+In the real part of the cross product, (954.6) strengthens to the
+signed pairing
+
+$$
+\operatorname{Re}(\overline{a_H(r,l)}z_H(r,l))
+=-R^{-1}\operatorname{Re}(\overline{a_L(l,r)}z_L(l,r)).
+\tag{955.2}
+$$
+
+For a fixed source vector, put $d=V_{Hr;Hl}$, $f=V_{Hr;Ll}$ and
+$$
+D_0=\bigl(\sqrt{\tau_r}+\sqrt{\tau_l}\bigr)
+    \bigl(\sqrt{q_H\tau_r}+\sqrt{q_L\tau_l}\bigr).
+$$
+The forward complex product from (954.3) is
+$p_\alpha\bar\psi_{\alpha H}\psi_{\alpha L}\bar d f/(q_H\sqrt{q_L}D_0)$.
+In the reverse low row the diagonal matrix entry is $-\bar d$ and the
+cross entry is $\bar f$. Its complex product is
+$-p_\alpha\bar\psi_{\alpha L}\psi_{\alpha H}d\bar f/(q_L\sqrt{q_H}D_0)$.
+The first is $-R^{-1}$ times the conjugate of the second, which proves
+(955.2) also when either source coordinate vanishes.
+
+In $L^2(ds/(1+s))$ put $J(w)=\langle h_1,h_w\rangle$. For $w>0$,
+$w\ne1$, direct partial fractions give
+
+$$
+J(w)=\frac{w}{w-1}\left(1-\frac{\log w}{w-1}\right),
+\qquad J(w)+J(w^{-1})=1.
+\tag{955.3}
+$$
+
+At $w=1$ use the continuous value $1/2$. Define $u=2J(R)$, so
+$1\le u\le2$ by $h_1\le h_R\le1$ and
+$\int h_1(s)\,ds/(1+s)=1$. The loss minus squared reading in a row is
+
+$$
+ |a|^2+2\|h_w\|^2|z|^2+2(\gamma-1+2J(w))\operatorname{Re}(\bar a z),
+$$
+
+using $2\|h_1\|^2=1$. Pair the high row $(r,l)$ with the low row $(l,r)$
+using (955.2). After summing, the only cross terms are in the low rows,
+with coefficient $2K$, where
+
+$$
+K=(1+R^{-1})(u-1)+(1-R^{-1})\gamma.
+$$
+
+Since $0\le\gamma\le1$ and $u\ge1$, we have $K\ge0$. Also $K\le u$ because
+$K-u\le-(1-R^{-1})(1-\gamma)$ by $u\le2$. Cauchy–Schwarz gives
+$u^2\le2\|h_R\|^2$. Thus the low-row form
+$|a|^2+2\|h_R\|^2|z|^2+2K\operatorname{Re}(\bar a z)$ is positive
+semidefinite. The high-row diagonal terms are nonnegative. Summing
+proves $b\le\mathcal E$. The trace inequality follows from
+$\|L\|_1\le2\sqrt b$, and the attaining family (954.7) commutes with
+$I_H\otimes\tau$ and gives the two limits in (954.8). $\square$
+
+**Corollary 955.2 (Finite relative radius and collective sharpness).**
+In (952.1), require both marginals and $[B,I_H\otimes\tau]=0$. For an
+absolute constant $C$,
+
+$$
+\mathfrak a^2\le(1+C\eta)\Delta,
+\qquad \mathfrak e^2\le4(1+C\eta)\Delta.
+\tag{955.4}
+$$
+
+The uniform coefficient in the limit $\eta\to0$ is sharp. For $N\Delta$
+converging to any $\lambda>0$ and $\eta\to0$, the sharp upper collective
+half-trace curve is $\sqrt{1-e^{-\lambda}}$ over this class, with arbitrary
+retained spectra in the upper bound.
+
+*Proof.* Apply (955.1) to $V=B-D$ and the additive amplitude comparison
+from §952. The normalized vectorizations of the amplitudes have
+purification overlap with real part $1-\mathfrak a^2/2$. By taking their
+$N$-fold products and tracing out the purifying register,
+
+$$
+T(A^{\otimes N},R^{\otimes N})^2
+\le1-\max\{0,1-\mathfrak a^2/2\}^{2N}.
+$$
+
+Together with (955.4), this gives the claimed curve. Equations
+(954.7)–(954.8) and Corollary 954.2 supply the physical attaining
+sequences. $\square$
+
+## 追加锚（本行以下为增补区）
