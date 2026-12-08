@@ -1,0 +1,115 @@
+**Corollary 443.2 (spectral low weight and entropy of the actual fast marginal).**
+Under Theorem 443.1 the actual $\sigma=\rho_F$ has an eventually simple
+top eigenvalue. With $z=1-\lambda_{\max}(\sigma)$ and $Q=\sum_Fq_j$,
+
+$$
+z=Q+o(\sqrt{ab}),\qquad
+S(\sigma)=\sum_Ft_jq_j+o(\beta\sqrt{ab}).
+\tag{443.26}
+$$
+
+A more informative entropy identity, valid under the same hypotheses, is
+
+$$
+\begin{aligned}
+S(\sigma)&=z\log(1/b)+O(b),\\
+S(\sigma)-\sum_Ft_jq_j
+ &=\log(1/b)(z-Q)+O(b).
+\end{aligned}
+\tag{443.27}
+$$
+
+**Proof.** Use the empty-prefix rerun on the actual $\sigma$, with the
+same actual cap and upper bound $\Delta_F=o(a)$. It yields $z=O(b)$.
+Now $\rho_H=(1-z)P$, $\ell=z$, $D=1$, $h=L=0$; each active block in
+(443.15) is one dimensional, so $K_j=B_j=0$. To make the exact reduced
+lower bound explicit, the physical identities are
+
+$$
+\begin{aligned}
+D(\sigma\Vert D_F)
+ &=-S(\sigma)+\sum_F[t_j\operatorname{Tr}\sigma Q_j^F+\log(1+q_j)],\\
+\Delta_F(\sigma)&=\alpha S(\sigma)+\sum_FR_j^{\rm red}(\sigma),
+\end{aligned}
+\tag{443.28}
+$$
+
+where $R_j^{\rm red}$ is exactly (443.7) for $\sigma,J_j^F$.
+For the actual spectral low matrix and its pinching, (443.17) gives the
+following finite-parameter lower bound, before any asymptotic error or
+local cancellation:
+
+$$
+\frac{\Delta_F}{c_p}\ge
+ -\frac g\beta(1-z)\log(1-z)
+ +\frac g\beta\left[
+ \sum_{j\in\mathcal C}\ell_j\log(1/\ell_j)
+ +\ell_0\log(1/\ell_0)-z\log m\right]
+ +\sum_F\frac{R_j^{\rm red}}{c_p}.
+\tag{443.29}
+$$
+
+This retains the full physical entropy. The high term is exact; the only
+pinching allowance is $z\log m$, and the remainder conditional entropy
+was dropped with its correct nonnegative sign. Thus (443.24) in this
+rerun retains the unused low-spectral entropy payment $c\ell_0$ and
+all critical gaps. Noncritical remainders are bounded below by $-o(a)$
+using precisely (443.23) and the $N_+$ estimate, regardless of their
+occupation rate. It follows that
+
+$$
+\ell_0=z-\sum_{\mathcal C}\ell_j=o(a),\qquad
+\sum_{\mathcal C}\Phi_\theta(\ell_j,q_j)=o(a).
+\tag{443.30}
+$$
+
+These statements hold globally by the same subsequence argument.
+For $x,y\ge0$ one has the quantitative gap
+
+$$
+\Phi_\theta(x,y)\ge
+ \theta(1-\theta)\frac{(x-y)^2}{\max(x,y)},
+\tag{443.31}
+$$
+
+with zero contribution at $x=y=0$. For $x>y>0$, integrate each
+power derivative on $[y,x]$ and bound it below by its value at $x$;
+symmetry and continuity give the other cases. Cauchy–Schwarz therefore
+implies
+
+$$
+\left|\sum_{\mathcal C}(\ell_j-q_j)\right|^2
+ \le\frac{z+Q}{\theta(1-\theta)}
+       \sum_{\mathcal C}\Phi_\theta(\ell_j,q_j)
+ \le Cb\sum_{\mathcal C}\Phi_\theta(\ell_j,q_j)=o(ab).
+\tag{443.32}
+$$
+
+Empty critical sets and zero terms need no division. Since
+$\sum_{F\setminus\mathcal C}q_j=O(a/\beta)=o(a)$ and
+$a\le\sqrt{ab}$, (443.30)–(443.32) prove $z-Q=o(\sqrt{ab})$.
+This is an estimate of spectral $z$ from the unused entropy and critical
+gaps, not an inference from near-cap occupation.
+
+Every low eigenvalue is at most $Cb$ in fixed dimension. Writing each as
+$b$ times a bounded number, with $0\log0=0$, gives
+$S(\sigma)=z\log(1/b)+O(b)$; the top-eigenvalue contribution is $O(z)$.
+Moreover $q_j\le b$ and
+
+$$
+\sum_F[t_j-\log(1/b)]q_j
+ =\sum_Fq_j\log(b/q_j)=O(b),
+$$
+
+because $x\log(1/x)$ is bounded on $[0,1]$. This proves (443.27).
+Finally $\log(1/b)=O(\beta)$ and
+$b/(\beta\sqrt{ab})=\sqrt R/\beta\to0$, so (443.26) follows. $\square$
+
+For calibration, the exact Gibbs density $D\otimes D_F$ has every literal
+signed energy and its deficit equal to zero, while
+$1-\lambda_{\max}(D_F)=Q+O(b^2)$ and
+$S(D_F)=\sum_Ft_jq_j+O(b+\beta b^2)$. Thus the actual fast entropy
+may be of order $\beta b$. When $R$ is bounded, (443.26) recovers the
+$o(a)$ and $o(\beta a)$ errors of §442. For unbounded $R$, the claimed
+errors are exactly those in (443.26)–(443.27). The full finite-temperature signed Wu positivity question remains open.
+
