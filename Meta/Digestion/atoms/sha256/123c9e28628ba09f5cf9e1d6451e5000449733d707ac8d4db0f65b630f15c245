@@ -1,0 +1,101 @@
+**Proposition 927.4 (Exact failure of the individual weighted-column extension).** There is a faithful family with an environmentally block diagonal source satisfying (927.1)–(927.2) with $L=0$, main environmental dimension two, and tail environmental dimension one, for which a coherent main block and a high-to-high bridge make the individual estimate (926.9) fail uniformly. Its original physical dimension is six, and its resonant reference block has dimension three.
+
+*Proof.* Fix $d,p\in(0,1)$ and $\zeta\in(0,1)$, for example $\zeta=1/2$. Choose
+$$
+ 0<s<\min\{1,1/d,\sqrt{1-\zeta^2}\},\qquad
+ c=\frac1{1+sd},\qquad r=csd,\qquad\eta=s.
+$$
+Use main environmental vectors $u_0,u_1$ and a tail vector $u_t$. On the main retained diagonal put
+$$
+ D_H=\operatorname{diag}(sd,1-sd),\qquad
+ D_L=\operatorname{diag}(1-d,d),\qquad
+ M_d=c\operatorname{diag}(D_H,sD_L),
+$$
+and put $N=rD_s$. Define the physical coordinate vectors
+$$
+ e_H=|H\rangle\otimes u_0,\quad
+ e_L=|L\rangle\otimes u_1,\quad
+ e_t=|H\rangle\otimes u_t,
+$$
+and add two real Hermitian edges by setting
+$$
+ H=M_d\oplus N
+       +r\eta(|e_H\rangle\langle e_L|+|e_L\rangle\langle e_H|)
+       +r\zeta(|e_H\rangle\langle e_t|+|e_t\rangle\langle e_H|).
+ \tag{927.28}
+$$
+The three indicated diagonal entries all equal $r$. In the ordered resonant block $(e_H,e_L,e_t)$,
+$$
+ H_{\rm res}=r(I+W),\qquad
+ W=\begin{pmatrix}0&\eta&\zeta\\\eta&0&0\\\zeta&0&0\end{pmatrix},
+ \qquad q^2=\eta^2+\zeta^2<1.
+ \tag{927.29}
+$$
+The eigenvalues of $W$ are $0,\pm q$. The remaining three diagonal entries of $H$ are $c(1-sd)$ on $|H\rangle u_1$, $cs(1-d)$ on $|L\rangle u_0$, and $rs$ on $|L\rangle u_t$, all positive. Thus $H$ and $B=H/(1+s)$ are faithful. The trace of $H$ is $1+s$.
+
+Both off-diagonal edges join different environmental vectors. Their environmental traces vanish. The first edge lies within the main environment and the second joins main to tail. Consequently the exact retained main and tail marginals are $cD_s,rD_s$, and the actual retained reference is $Q$. Also $c=1-r$, $r/s=cd\le d$, and $c\to1$. The main block is retained coherent for every $s>0$. The bridge $V$ has a nonzero high-to-high entry $r\zeta$. This locates the family outside the first two reference classes of Theorem 927.1. Its normalized high eigenvalue $sd$ tends to zero, so it also falls outside the third class for every fixed $\mu>0$ as $s\to0$.
+
+Let $H_{\rm diag}=M_d\oplus N$ be the full coordinate diagonal and put
+$$
+ P=\operatorname{diag}(p,1-p),\qquad
+ A=(\sqrt P D_s^{-1/2})H_{\rm diag}(D_s^{-1/2}\sqrt P).
+ \tag{927.30}
+$$
+The retained marginal of $H_{\rm diag}$ is $D_s$, so $A$ is a density with actual retained marginal $P$. Its main and tail marginals are $cP,rP$, hence its environmental masses are exactly $c,r$. It is diagonal, faithful and supported on $B$. Thus $A=A^d$ and (927.2) holds with $L=0$. The fixed $P$ belongs to a compact faithful set. In the resonant block the three source diagonal entries are
+$$
+ pr,\qquad (1-p)r/s,\qquad pr.
+$$
+There are no source asymptotic assumptions in this construction.
+
+The coordinate diagonal reference has zero loss for this source, since $A_{ii}/(H_{\rm diag})_{ii}$ equals $p$ or $(1-p)/s$ according to the retained sector. More explicitly,
+$$
+ D(A\Vert H_{\rm diag}/(1+s))=D(P\Vert Q).
+$$
+The diagonal and actual references differ only on the resonant block, where $H_{\rm diag}=rI$. Therefore the actual loss is exactly
+$$
+ \Delta=-\operatorname{Tr}A_{\rm res}\log(I+W).
+$$
+Functional calculus on the three eigenvalues gives
+$$
+ \log(I+W)
+ =\frac{\operatorname{atanh}q}{q}W
+       +\frac{\log(1-q^2)}{2q^2}W^2.
+$$
+The source is diagonal and $W$ has zero diagonal, while $\operatorname{diag}W^2=(q^2,\eta^2,\zeta^2)$. Hence
+$$
+ \Delta
+ =r\,\frac{-\log(1-q^2)}{2q^2}
+       \left[p(q^2+\zeta^2)+(1-p)\frac{\eta^2}{s}\right].
+ \tag{927.31}
+$$
+In particular
+$$
+ \frac\Delta s\longrightarrow
+       dp[-\log(1-\zeta^2)]>0.
+ \tag{927.32}
+$$
+This verifies positive actual loss and $\Delta=\Theta(s)$.
+
+The main block has the orthonormal eigenvectors and eigenvalues
+$$
+ e_\pm=\frac{e_H\pm e_L}{\sqrt2},\qquad
+ \lambda_\pm=r(1\pm s)>0.
+$$
+With the exact weight used in (926.9),
+$$
+ \widehat D=\operatorname{diag}(D_H,D_L),\qquad
+ w(e_\pm)^2=\frac{sd+d/s}{2},\qquad
+ \|Ve_\pm\|=\frac{r\zeta}{\sqrt2}.
+$$
+Thus the physically normalized weighted numerator is exactly
+$$
+ \sqrt c\,\frac{w(e_\pm)\|Ve_\pm\|}{\sqrt{\lambda_\pm}}
+       =\frac{\zeta cd}{2}
+          \sqrt{\frac{1+s^2}{1\pm s}}
+       \longrightarrow\frac{\zeta d}{2}>0.
+ \tag{927.33}
+$$
+Its ratio to $\sqrt\Delta$ diverges as $s^{-1/2}$. Since $c$ stays bounded away from zero, the numerator without $\sqrt c$ has the same positive limit. There is therefore no uniform constant in an extension of (926.9) to arbitrary coherent main blocks with arbitrary high-to-high bridges, even at fixed main rank two, fixed faithful retained $P$, and zero source coherence.
+
+The failure scope is the individual weighted-column estimate and the proof strategy that uses it for each main eigenvector. This family has environmental dimension three. The identity environmental channel and decoder give exact compression at dimension three and physical joint dimension six, preserve the actual returns, and have zero residual-comparison error for every $s$. A general compression obstruction would require a separate argument involving growing environmental dimension or a restriction on allowable channels. The arbitrary-bridge problem with coherent $M$ and arbitrarily small positive high spectrum remains open. The third class supplies the direct-method conclusion under a positive high support bound. $\square$
+

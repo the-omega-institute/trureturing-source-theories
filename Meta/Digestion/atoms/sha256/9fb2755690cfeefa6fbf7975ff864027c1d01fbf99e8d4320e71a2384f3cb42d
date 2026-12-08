@@ -1,0 +1,6 @@
+Retained operators are lifted by the environmental identity. Let $P_{M,\nu},P_{T,\nu}$ denote the physical sector projections, and let $P_\nu=P_{M,\nu}+P_{T,\nu}$. Assume one of the following three reference conditions:
+
+1. $[M,P_{M,L}]=0$, with all four blocks $P_{T,\mu}VP_{M,\nu}$ allowed.
+2. $P_{T,H}VP_{M,H}=0$, with arbitrary retained coherence in $M$ and all other three bridge blocks allowed.
+3. $M$ has arbitrary retained coherence and all four bridge blocks are allowed, with $D_H=c^{-1}P_{M,H}MP_{M,H}$ satisfying $D_H\ge\mu\operatorname{supp}D_H$ for a fixed $\mu>0$. Here $D_H$ is the normalized high environmental density. Its exact kernel is allowed. The normalized low density $D_L=(cs)^{-1}P_{M,L}MP_{M,L}$ is arbitrary positive semidefinite, with no spectral lower bound.
+

@@ -1,0 +1,4 @@
+## 927. Physical compression with additional reference bridges and controlled source coherence
+
+This section continues §§909, 913 and 921–926 of the manuscript at source revision `0167435fb8dd93cbc20a44742a73ab8fd3662614`. The ordinary amplitude comparison and the Gibbs cross-root estimate are the inputs from §§909 and 913. The rational column construction is the one in §§921 and 926. The additional bridge estimates and the boundary example are derived here. The source coherence condition below is an explicit hypothesis on the original source. Every estimate concerns the actual finite-parameter states and their actual marginals.
+
