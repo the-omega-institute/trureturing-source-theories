@@ -1,0 +1,20 @@
+## 950. A uniform directional amplitude gap at retained dimension two and the sharp rectangular Gram-to-trace factor
+
+This supplement continues §§946–949 at Theory source commit
+`74ce0542b5644cf5670c26d982d7bce27a9f8c1b`. All spaces are finite
+dimensional, logarithms are natural, and every trace norm is the full trace
+norm. The retained space in the physical results is genuinely
+$H=\mathbb C^2$; real symmetric data are included. No extra retained
+multiplicities or source-orthogonal padding directions are introduced.
+
+There is an absolute, unevaluated constant $c_2<2$ such that the squared
+ordinary-Petz amplitude derivative is at most $c_2$ times the actual
+quadratic loss coefficient, uniformly over every faithful environmental
+state and every environmental dimension. Hermiticity couples the two
+actual directional rows and prevents saturation of the free two-pole
+constant two. Independently, a rectangular Gram tangent has an exact
+trace conversion factor given by two Ky Fan eigenvalue sums. Combining
+the results gives the physical rectangular trace bound $4c_2\kappa$.
+The constant $c_2$ is not identified as optimal or assigned the value
+$3/2$; no equality $C(2)=6$ is established.
+

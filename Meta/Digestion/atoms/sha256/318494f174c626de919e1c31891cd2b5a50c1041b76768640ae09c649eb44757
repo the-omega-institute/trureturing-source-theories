@@ -1,0 +1,22 @@
+**Provenance.** The scalar localization uses Corollary 948.6, the
+normalized correlation (948.19), and the large-pole limits of Theorem
+946.2. Independent Codex CLI and GPT Pro reviews checked the reverse
+integral estimates. The exact product-basis pairing is given in
+(950.11)–(950.18). The independent CLI proof also supplies the
+rectangular trace estimate.
+
+The new uniform statement is about directional coefficients:
+$\sup b/\mathcal E\le c_2<2$ over genuine retained qubits. Each
+Taylor expansion and the small-$t$ consequences are at a fixed faithful
+tuple. A common finite-$t$ radius over collapsing spectra, an improved
+uniform finite-relative-perturbation theorem for varying tuples, and
+sharpness of the physical qubit constant are not proved here. The
+finite-loss bounds of Theorem 949.1, including singular finite-loss
+$B$ and exact recovery at zero actual loss, remain available with
+coefficients two and eight. The sharpness in Theorem 949.2 allows
+retained dimension $k+M\to\infty$ and therefore is consistent with
+this gap. The fidelity and tensor conclusions above concern the
+actual ordinary return and common processing, with no tensor-sharpness
+claim. These are manuscript proofs, without a Lean verification,
+freezing, official acceptance, or an external priority claim.
+

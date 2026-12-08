@@ -1,0 +1,103 @@
+**Theorem 950.1 (Uniform directional gap, actual marginals, and zero loss).**
+Let $P$ be any density on $H=\mathbb C^2$, let $Q>0$ be a density on
+$H$, and let $\tau>0$ be any density on an arbitrary finite-dimensional
+environment $E$. Let $V=V^*$ satisfy $\operatorname{Tr}_E V=0$, and put
+$$
+\begin{gathered}
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad B_t=D+tV,\\
+R_t=\sqrt{B_t}\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt{B_t},\\
+\Delta_t=D(A\Vert B_t)-D(P\Vert Q)
+        =\operatorname{Tr}A(\log D-\log B_t),\\
+M_0=\sqrt A,\qquad M_t=\sqrt{B_t}D^{-1/2}\sqrt A,\qquad
+ a_t^2=\|M_t-M_0\|_2^2,\qquad e_t=\|A-R_t\|_1.
+\end{gathered}
+\tag{950.1}
+$$
+Throughout, $t$ is real and sufficiently small that $B_t>0$; for example
+$|t|\|D^{-1/2}VD^{-1/2}\|_{\mathrm{op}}<1$ suffices. Then $B_t$ is
+a density with the exact retained marginal $Q$. If additionally
+$\operatorname{Tr}_H V=0$, its environmental marginal is exactly $\tau$
+for every such $t$. The conclusions hold throughout the larger class
+with only the retained marginal prescribed, and hence with both exact
+marginals prescribed simultaneously.
+
+Let $S=S^*$ solve the Sylvester equation
+$\sqrt D S+S\sqrt D=V$, and define
+$$
+\begin{aligned}
+U&=S D^{-1/2}\sqrt A
+  =S(Q^{-1/2}\sqrt P\otimes I_E),\qquad b=\|U\|_2^2,\\
+\mathcal E&=\int_0^\infty
+ \operatorname{Tr}A G_D(s)V G_D(s)V G_D(s)\,ds,\qquad
+ G_D(s)=(s+D)^{-1},\\
+L&=U\sqrt A+\sqrt A U^*.
+\end{aligned}
+\tag{950.2}
+$$
+There is an absolute $\varepsilon_0>0$, independent of $P,Q,\tau,V$
+and $\dim E$, for which, with $c_2=2-\varepsilon_0$,
+$$
+\boxed{\quad b\le c_2\mathcal E,\qquad
+             \|L\|_1^2\le4c_2\mathcal E<8\mathcal E
+             \quad(\mathcal E>0).\quad}
+\tag{950.3}
+$$
+At each fixed tuple,
+$$
+\begin{gathered}
+\Delta_t=t^2\mathcal E+O(t^3),\qquad
+ a_t^2=t^2b+O(t^3),\qquad R_t=A+tL+O(t^2),\\
+\lim_{t\to0,\ t\ne0}\frac{a_t^2}{\Delta_t}
+ =\frac b{\mathcal E}\le c_2,\qquad
+\lim_{t\to0,\ t\ne0}\frac{e_t^2}{\Delta_t}
+ =\frac{\|L\|_1^2}{\mathcal E}\le4c_2\quad(\mathcal E>0).
+\end{gathered}
+\tag{950.4}
+$$
+In this case $\Delta_t>0$ for all sufficiently small nonzero $t$.
+Singular $P$, arbitrary retained/environmental coherences, and
+noncommuting $P,Q$ are allowed.
+
+The first derivative $\Delta'_0$ is zero for every admissible $V$;
+it is $\mathcal E=\Delta''_0/2$ that controls these ratios. If
+$\mathcal E=0$, then $\Delta_t=a_t=e_t=0$ for every $t$ on the line
+for which $B_t>0$. No quotient $0/0$ is assigned a value. With both
+marginals prescribed, $\mathcal E=0$ forces $V=0$ in retained dimension
+two. Thus every nonzero direction in that subclass has positive
+quadratic loss.
+
+*Directional identities and exact zero coefficient.* The integrated
+linear cancellation (949.4), with $X=tV$, uses
+$\operatorname{Tr}_E V=0$ and is valid for arbitrary faithful $\tau$;
+its integrand need not vanish pointwise. The exact identity (949.5) is
+$$
+\Delta_t=t^2\int_0^\infty
+ \operatorname{Tr}A G_D(s)V G_{B_t}(s)V G_D(s)\,ds.
+\tag{950.5}
+$$
+At a fixed faithful $D$, the integrals and matrix derivatives are
+well defined. For $|t|\|D^{-1/2}VD^{-1/2}\|\le\theta<1$,
+$G_{B_t}(s)\preceq(1-\theta)^{-1}G_D(s)$ for every $s\ge0$.
+Dominated convergence gives the coefficient $\mathcal E$ in (950.2).
+Analyticity at this fixed tuple gives the expansions in (950.4).
+The Sylvester derivative gives $U=M'_0$ with the displayed factor
+order; no commutation of $P,Q$ is used.
+
+The nonnegative integrand for $\mathcal E$ is
+$\|G_D(s)^{1/2}VG_D(s)\sqrt A\|_2^2$. If its integral vanishes,
+continuity gives $VG_D(s)\sqrt A=0$ for every $s>0$. Substitution
+in the exact identity (950.5) gives $\Delta_t=0$ along the whole
+positive line. The finite-loss estimate $a_t^2\le2\Delta_t$ in
+Theorem 949.1 then gives $M_t=M_0$ and $R_t=A$. In particular $U=L=0$.
+This argument does not assume that a zero Hessian is generally enough
+for exact recovery; it uses the specific positive resolvent identity.
+
+For the additional claim under both marginals, the large-$s$ limit
+also gives $V\sqrt A=0$. Faithfulness of $\tau$ implies that $V$
+annihilates $\operatorname{supp}P\otimes E$. If $P$ has rank two,
+then $V=0$. If $P$ has rank one, Hermiticity and $\dim H=2$ force
+$V=P^\perp\otimes T$ for a Hermitian $T$; now
+$\operatorname{Tr}_H V=T=0$. Without that second marginal a nonzero
+zero-loss direction can exist, so strict positivity is not asserted in
+the larger class. The amplitude gap is proved below.
+

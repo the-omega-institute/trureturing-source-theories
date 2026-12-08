@@ -1,0 +1,45 @@
+**Corollary 950.4 (Fidelity and common processing, with the same physical scope).**
+Use root fidelity
+$F_{\mathrm r}(C,D)=\|\sqrt C\sqrt D\|_1$ and squared fidelity
+$F(C,D)=F_{\mathrm r}(C,D)^2$. The actual retained marginal gives
+$M_tM_t^*=R_t$ and $\|M_0\|_2=\|M_t\|_2=1$. Hence their normalized
+purifications have overlap
+$\zeta_t=\operatorname{Tr}(M_0^*M_t)$ and
+$$
+ \operatorname{Re}\zeta_t=1-a_t^2/2,\qquad
+ F_{\mathrm r}(A,R_t)\ge|\zeta_t|\ge\max\{0,1-a_t^2/2\}.
+\tag{950.20}
+$$
+If $\mathcal E>0$, it follows that
+$$
+ \limsup_{t\to0}\frac{1-F_{\mathrm r}(A,R_t)}{\Delta_t}
+ \le\frac{c_2}{2},\qquad
+ \limsup_{t\to0}\frac{1-F(A,R_t)}{\Delta_t}\le c_2.
+\tag{950.21}
+$$
+More explicitly, for every $\sigma>0$ and each fixed faithful tuple
+there is $t_0>0$ such that $0<|t|<t_0$ implies
+$a_t^2\le(c_2+\sigma)\Delta_t$. With
+$\gamma_t=\max\{0,1-(c_2+\sigma)\Delta_t/2\}$, for every
+integer $N\ge1$ and every common CPTP map $\Lambda_N$,
+$$
+\begin{aligned}
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R_t^{\otimes N})\|_1
+ &\le2\sqrt{1-\gamma_t^{2N}}\\
+ &\le\min\{2,2\sqrt{N(c_2+\sigma)\Delta_t}\}.
+\end{aligned}
+\tag{950.22}
+$$
+The purification argument uses $|\zeta_t|^N$, not
+$\operatorname{Re}(\zeta_t^N)$. If $\mathcal E=0$, both fidelities
+are exactly one and all these distances vanish. Neither faithfulness
+of $P$ nor the optional second marginal changes the conclusions.
+
+*Proof.* Equation (950.20) follows from normalized Gram factors and
+Uhlmann's variational formula. For small $t$, it gives
+$1-F_{\mathrm r}\le a_t^2/2$ and
+$1-F\le a_t^2-a_t^4/4\le a_t^2$. Use (950.4), then compare the
+normalized tensor purifications and apply partial trace and the common
+CPTP map. The elementary power bound gives the second line of (950.22).
+$\square$
+

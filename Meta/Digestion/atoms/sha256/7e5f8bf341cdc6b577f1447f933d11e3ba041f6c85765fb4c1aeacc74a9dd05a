@@ -1,0 +1,193 @@
+**Lemma 950.3 (Both actual physical rows and their reverse escape cost).**
+Choose eigenvectors $Qe_j=q_je_j$, $j=1,2$, and
+$\tau f_l=\tau_l f_l$, retaining every environmental multiplicity.
+Write $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$
+and $\psi_{\alpha j}=\langle e_j,\psi_\alpha\rangle$.
+Only indices with $p_\alpha>0$ need be retained. In the product
+basis $e_j\otimes f_l$, write $V_{ar;jl}$ for the corresponding
+matrix entry and put
+$$
+i=(\alpha,l,r,a),\quad
+ d_{jl}=q_j\tau_l,\quad \lambda=q_a\tau_r,\quad
+ z_j=V_{ar;jl}\psi_{\alpha j}.
+$$
+The exact contributions to the directional coefficients in (950.2) are
+$$
+\begin{aligned}
+\mathcal E_i&=p_\alpha\tau_l\int_0^\infty
+ \left|\sum_{j=1}^2\frac{z_j}{s+d_{jl}}\right|^2
+                                      \frac{ds}{s+q_a\tau_r},\\
+b_i&=p_\alpha\tau_l\left|\sum_{j=1}^2
+ \frac{z_j}{\sqrt{d_{jl}}(\sqrt{q_a\tau_r}+\sqrt{d_{jl}})}\right|^2,
+\qquad \mathcal E=\sum_i\mathcal E_i,\quad b=\sum_i b_i.
+\end{aligned}
+\tag{950.11}
+$$
+They follow by expanding the integral defining $\mathcal E$ and the
+Sylvester derivative in the product eigenbasis of $D$. Equivalently,
+first take $t\to0$ in (950.5), and then expand at $D$. No eigenbasis
+of $B_t$, continuous or otherwise, is involved. There is no factor
+$\tau_l$ in $z_j$; that source factor is already outside both rows.
+
+Let $b$ in the following row formulas denote the retained index other
+than $a$ (not the scalar amplitude coefficient in (950.2)), and set
+$$
+y=\tau_l/\tau_r,\qquad x=q_b/q_a,\qquad
+\widetilde z_j=V_{al;jr}\psi_{\alpha j},\qquad
+\iota(i)=(\alpha,r,l,a).
+$$
+After rescaling the physical integration variable by $\lambda$, BOTH
+forward and reverse rows are exactly
+$$
+\begin{aligned}
+\mathcal E_i
+ &=\frac{p_\alpha\tau_l}{\lambda^2}
+   \int_0^\infty\left|\frac{z_a}{s+y}+\frac{z_b}{s+xy}\right|^2
+                                              \frac{ds}{s+1},\\
+b_i
+ &=\frac{p_\alpha\tau_l}{\lambda^2}
+   \left|\frac{z_a}{\sqrt y(1+\sqrt y)}
+        +\frac{z_b}{\sqrt{xy}(1+\sqrt{xy})}\right|^2,\\
+\mathcal E_{\iota(i)}
+ &=\frac{p_\alpha\tau_r}{\lambda^2}
+   \int_0^\infty\left|\frac{\widetilde z_a}{s+1}
+                     +\frac{\widetilde z_b}{s+x}\right|^2
+                                              \frac{ds}{s+y},\\
+b_{\iota(i)}
+ &=\frac{p_\alpha\tau_r}{\lambda^2}
+   \left|\frac{\widetilde z_a}{1+\sqrt y}
+       +\frac{\widetilde z_b}{\sqrt x(\sqrt y+\sqrt x)}\right|^2.
+\end{aligned}
+\tag{950.12}
+$$
+In particular, the reverse output eigenvalue is $q_a\tau_l=\lambda y$,
+and its two input poles are $q_a\tau_r=\lambda$ and
+$q_b\tau_r=\lambda x$. The Jacobian in the reverse measure cancels:
+$d(\lambda s)/(\lambda s+\lambda y)=ds/(s+y)$; the squared
+resolvent sum supplies precisely $\lambda^{-2}$.
+
+Hermiticity gives
+$\widetilde z_a=\overline{V_{ar;al}}\psi_{\alpha a}$, so
+$|\widetilde z_a|=|z_a|$, even for complex source coordinates.
+If that coordinate vanishes both entries vanish. When it is nonzero,
+the remaining reverse coefficient is exactly the single scalar
+$w=\widetilde z_b/\widetilde z_a$. Minimizing over all complex $w$
+only enlarges the physical choices and gives the rigorous lower bound
+$$
+\begin{gathered}
+\mathcal E_{\iota(i)}\ge
+ \frac{p_\alpha\tau_r|z_a|^2}{\lambda^2}I(y,x),\\
+I(y,x)=\inf_{w\in\mathbb C}\int_0^\infty
+ \left|\frac1{1+s}+\frac{w}{x+s}\right|^2\frac{ds}{s+y}.
+\end{gathered}
+\tag{950.13}
+$$
+The reverse coefficient need not be independently realizable for every
+$w$; an infimum over the larger set is a valid lower bound. There are
+no additional source poles in dimension two.
+
+Both reverse regimes satisfy
+$$
+ I(y,x)\longrightarrow\infty
+ \quad\text{if }y\to0\text{ and either }x\to0\text{ or }x\to\infty.
+\tag{950.14}
+$$
+For $x\to0$, put $u=\max(x,y)<1/4$ and restrict the Gram integral
+to $J=[u,1/2]$. Its entries for $(1+s)^{-1},(x+s)^{-1}$ satisfy
+$$
+G_{11}^J\ge\frac29\log\frac1{2u},\qquad
+ |G_{12}^J|\le\frac1u,\qquad G_{22}^J\ge\frac1{27u^2}.
+$$
+The last estimate uses $[u,2u]\subset J$. Schur minimization, valid
+also over complex $w$, gives
+$$
+ I(y,x)\ge G_{11}^J-\frac{|G_{12}^J|^2}{G_{22}^J}
+          \ge\frac29\log\frac1{2u}-27\longrightarrow\infty.
+\tag{950.15}
+$$
+This is uniform in $x/y$, which is unrestricted.
+
+For $x\to\infty$, write $w'=w/x$, so the second summand is
+$w'/(1+s/x)$. If $|w'|\le1/2$, on $[y,1/4]$ the absolute value
+of the sum is at least $4/5-1/2=3/10$. If $|w'|>1/2$, on
+$[8,x]$ it is at least $1/4-1/9=5/36$. Thus, for
+$y<1/4$ and $x>8$,
+$$
+ I(y,x)\ge\min\left\{
+ \frac9{100}\log\frac{1/4+y}{2y},\quad
+ \frac{25}{1296}\log\frac{x+y}{8+y}\right\}\longrightarrow\infty.
+\tag{950.16}
+$$
+These two alternatives use the same rescaled variable $w'$, including
+in the small-coefficient case. They are uniform over the optimizing
+complex coefficient and all relative escape rates.
+
+The map $\iota$ is an involution on the full finite row-label set;
+in particular it is injective. The source label $\alpha$ and its weight
+$p_\alpha$ are identical in the two rows. Degeneracies cause no problem:
+choose a product eigenbasis of $D$ once, retaining each label. Fixed
+points $l=r$ are also included, but cannot be nearly extremal, since
+their same-level normalized input pole equals one. This proves the
+actual reverse-row identification, including the weights and integration
+measure required to connect the scalar obstruction with physical loss.
+$\square$
+
+*Completion of the proof of Theorem 950.1: a uniform epsilon window.*
+Every row in (950.11) obeys $b_i\le2\mathcal E_i$ by (949.7).
+Rows with $\mathcal E_i=0$ have $b_i=0$ and may be omitted.
+We claim that there is an absolute $\delta\in(0,1]$ such that
+$$
+ b_i>(2-\delta)\mathcal E_i
+ \quad\Longrightarrow\quad
+ \mathcal E_{\iota(i)}\ge2\mathcal E_i.
+\tag{950.17}
+$$
+If no such window existed, choose a sequence of physical rows with
+$b_i/\mathcal E_i\to2$ and
+$\mathcal E_{\iota(i)}<2\mathcal E_i$. For their forward normalized
+scalar row in (950.12), the two poles are $y,xy$. Lemma 950.2 forces
+both to zero, their ratio to separate, and
+$$
+ \frac{|z_a|^2}{y\,E((y,xy),z)}\longrightarrow\frac12.
+$$
+In particular $z_a\ne0$ eventually. Along a subsequence,
+$x\to0$ or $x\to\infty$. Dividing (950.13) by the exact forward
+energy gives
+$$
+\frac{\mathcal E_{\iota(i)}}{\mathcal E_i}
+ \ge\frac{|z_a|^2}{y\,E((y,xy),z)}I(y,x)
+ \longrightarrow\infty,
+\tag{950.18}
+$$
+a contradiction in either reverse regime. The environmental prefactor
+cancels exactly because $\tau_l/y=\tau_r$; the source weight cancels
+as well. The window in (950.17) is therefore independent of every
+physical dimension, spectral floor and source weight.
+
+For completeness, a contradiction proof at the level of the total
+quotient now requires no compactness of physical matrices. If total
+quotients approached two, rescale $V$ to normalize each total
+$\mathcal E=1$. For the fixed window $\delta$, the loss mass outside
+$\mathcal N=\{i:b_i>(2-\delta)\mathcal E_i\}$ would tend to zero.
+But injectivity of $\iota$ and (950.17) give
+$$
+ 2\sum_{i\in\mathcal N}\mathcal E_i
+ \le\sum_{i\in\mathcal N}\mathcal E_{\iota(i)}
+ \le\mathcal E,
+$$
+so that at least half the loss mass lies outside $\mathcal N$, a
+contradiction. Quantitatively the same argument gives
+$$
+\begin{aligned}
+b&\le2\sum_{\mathcal N}\mathcal E_i
+ +(2-\delta)\left(\mathcal E-\sum_{\mathcal N}\mathcal E_i\right)\\
+ &\le(2-\delta/2)\mathcal E.
+\end{aligned}
+\tag{950.19}
+$$
+Take $\varepsilon_0=\delta/2$ and $c_2=2-\delta/2$. If $Q$ is scalar,
+every actual row has only one pole and already satisfies
+$b_i\le\mathcal E_i$; this case is included. Finally
+$\|L\|_1\le2\|U\|_2\|\sqrt A\|_2=2\sqrt b$ by Schatten Hölder.
+This proves (950.3)–(950.4). $\square$
+

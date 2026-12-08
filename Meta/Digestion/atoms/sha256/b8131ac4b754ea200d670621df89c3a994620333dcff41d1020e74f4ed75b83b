@@ -1,0 +1,37 @@
+**Theorem 950.5 (Exact abstract rectangular Gram-to-trace constant).**
+For positive semidefinite matrices $C_F,C_G$ on spaces of dimensions
+$h,g$, let $r=\min(h,g)$ and let $\mathrm{KF}_r(C)$ be the sum of its
+largest $r$ eigenvalues, appending zeros if necessary. Define
+$$
+ \kappa=\mathrm{KF}_r(C_F)+\mathrm{KF}_r(C_G).
+$$
+For arbitrary $U_0:G\to F$ and $U_1:F\to G$,
+$$
+\boxed{\quad
+ \|U_0\sqrt{C_G}+\sqrt{C_F}U_1^*\|_1^2
+ \le\kappa\bigl(\|U_0\|_2^2+\|U_1\|_2^2\bigr).
+ \quad}
+\tag{950.23}
+$$
+The coefficient $\kappa$ is exact and sharp for this abstract linear
+map, including singular $C_F,C_G$.
+
+*Proof.* Trace duality tests the left-hand matrix against contractions
+$T:G\to F$. Cauchy–Schwarz on the direct sum of the two
+Hilbert–Schmidt spaces bounds the squared absolute pairing by
+$$
+ (\|U_0\|_2^2+\|U_1\|_2^2)
+ \left(\|T\sqrt{C_G}\|_2^2+\|T^*\sqrt{C_F}\|_2^2\right).
+$$
+The second factor is
+$\operatorname{Tr}C_G T^*T+\operatorname{Tr}C_F TT^*\le\kappa$:
+both positive contractions have rank at most $r$. Supremizing proves
+the bound. To prove sharpness, choose $T$ to map the top-$r$
+eigenvectors of $C_G$ isometrically onto the top-$r$ eigenvectors of
+$C_F$, and vanish on the complementary input subspace. Set
+$U_0=T\sqrt{C_G}$ and $U_1=T^*\sqrt{C_F}$. Their total squared
+Hilbert–Schmidt norm is $\kappa$, and the trace pairing of their
+output with $T$ equals $\kappa$. The upper bound already proved
+forces its trace norm to equal $\kappa$. If $\kappa=0$, the map is
+zero and the assertion is immediate. $\square$
+
