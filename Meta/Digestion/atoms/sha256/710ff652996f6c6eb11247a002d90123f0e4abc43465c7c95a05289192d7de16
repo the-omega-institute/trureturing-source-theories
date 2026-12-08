@@ -1,4 +1,0 @@
-## 995. Exact tensor criteria for common flag probabilities
-
-Let the retained dimension be finite. Consider conditional reference densities $M_i$ with positive flag probabilities $w_i$, true retained mean $Q=\sum_iw_iM_i>0$, and environment $\tau=\operatorname{diag}(w_i)$. The full reference is $B=\bigoplus_iw_iM_i$. Take a pure retained source $P=|\psi\rangle\langle\psi|$, the product source $A=P\otimes\tau$, and the ordinary return $R=\bigoplus_iw_i|\phi_i\rangle\langle\phi_i|$, where $\phi_i=\sqrt{M_i}Q^{-1/2}\psi$. Suppose $\|\phi_i\|=1$ for all $i$, so $A$ and $R$ have the same actual flag distribution. Put $X_i=|\langle\psi,\phi_i\rangle|^2\in[0,1]$, $m_k=\sum_iw_i X_i^k$, and $D_N=\|A^{\otimes N}-R^{\otimes N}\|_1/2$.
-
