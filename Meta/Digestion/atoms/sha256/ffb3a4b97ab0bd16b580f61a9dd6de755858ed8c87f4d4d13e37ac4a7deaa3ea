@@ -1,0 +1,65 @@
+**Corollary 985.2 (Normal type-I extension with the same constants).**
+Theorem 985.1 also holds when $E$ is any Hilbert space and $B,\tau$ are
+normal density operators, with the same finite true loss (985.1).
+The limiting optimal coefficient remains four.
+
+*Proof.* Positivity reduces to the separable support $E_0=\operatorname{supp}\tau$.
+Choose increasing finite-rank spectral projections $P_n\uparrow I_{E_0}$
+strongly and embed into $\widehat E=E_0\oplus\mathbb C*$, where $*$ is a new
+unit vector. The environmental compression with erasure flag is the
+trace-preserving completely positive map
+
+$$
+\Phi_n(X)=P_nXP_n+\operatorname{Tr}[(I-P_n)X]|*\rangle\langle*|.
+\tag{985.20}
+$$
+
+Its adjoint is normal and unital. Its output is supported on the finite
+space $P_nE_0\oplus\mathbb C*$. Set $B_n=(\mathrm{id}\otimes\Phi_n)(B)$,
+$\tau_n=\Phi_n(\tau)$ and $A_n=P\otimes\tau_n$. Trace preservation and
+locality give exactly $\operatorname{Tr}_{\widehat E}B_n=Q$ and
+$\operatorname{Tr}_{\mathsf H}B_n=\tau_n$. Data processing yields
+
+$$
+0\le\Delta_n=D(A_n\Vert B_n)-D(P\Vert Q)\le\Delta.
+\tag{985.21}
+$$
+
+On the common space, extend the originals by zero on $*$. For every
+trace-class density $S$, strong finite-rank cutoffs satisfy
+$\|S-P_nSP_n\|_1\to0$. In the joint case use $I_{\mathsf H}\otimes P_n$;
+the erased tail block is positive with trace exactly the missing mass.
+Consequently $A_n\to A$ and $B_n\to B$ in trace norm. Powers–Størmer and
+Schatten Hölder, with $M=Q^{-1/2}PQ^{-1/2}\otimes I_{\widehat E}$, give
+
+$$
+\|\sqrt{B_n}-\sqrt B\|_2^2\le\|B_n-B\|_1,\qquad
+\|R_n-R\|_1\le2\|M\|\,\|\sqrt{B_n}-\sqrt B\|_2\longrightarrow0.
+\tag{985.22}
+$$
+
+Here both roots have Hilbert–Schmidt norm one and $\|M\|\le1/q<\infty$
+at each fixed $q$. Apply the finite bound to $B_n,A_n$, use
+$\Delta_n\le\Delta$, and pass to the limit. Neither entropy convergence
+nor a simultaneous $n,q$ limit is required. The constants stay absolute
+for every $q\in(0,q_0)$, and (985.19) still proves sharpness. $\square$
+
+*Scope and provenance.* The first marginal supplies the relative trace
+moment (985.8) and normalization; the second supplies the operator
+cancellation (985.11). This closes the arbitrary quantum-environment
+retained-collapse boundary, including $p_L=O(q)$ and $\Delta=o(q)$.
+The exact finite coefficient four away from retained spectral collapse,
+correlated sources $A\ne P\otimes\tau$, and general channels remain open.
+The normal density-operator extension concerns $\mathcal B(E)$ only;
+an arbitrary semifinite extension is a separate following step, not a
+claim of this append.
+
+The finite argument is the owner's `petz-uniform-quantum-collapse-owner-proof.txt`
+(SHA-256 `eef43da5ed6ada39d2bb1799eacfab695c12a8cd8fb06d8847cc17699cc4ce83`).
+The supplied Pro audit `oracle/quantum-audit.txt`
+(SHA-256 `46697514738f9f759bf3a57cb35ed2a48f43f4a04ffc69ef4fd27da995af0459`)
+checked its new finite mechanism, conditional on the cited XV inputs;
+the editor checked those inputs at the displayed Theory pin and
+independently checked the type-I compression above. This is a manuscript
+proof with explicit inherited inputs, not a Lean or official acceptance claim.
+
