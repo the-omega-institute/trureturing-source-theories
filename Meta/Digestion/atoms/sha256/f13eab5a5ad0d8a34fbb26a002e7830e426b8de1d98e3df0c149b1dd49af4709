@@ -1,0 +1,10 @@
+**Corollary 924.2 (Singular main conditionals).** Theorem 924.1 holds if $D_H,D_L$ are arbitrary positive semidefinite density operators, with the same error and dimension bounds, for every fixed supported source or finite common family.
+
+*Proof.* On the given main environment choose a faithful density operator $D_*$ and replace $D_H,D_L$ by $(1-\epsilon)D_\nu+\epsilon D_*$. More explicitly, $B_\epsilon=(1-\epsilon)B+\epsilon B_*$, where $B_*$ has the product main conditionals $D_*,D_*$, the same physical tail and zero environmental bridges. This keeps both reference block masses and the actual reference marginal $Q$. It scales both physical bridges by $1-\epsilon$ and contains the support of each source. For each source, lower semicontinuity of relative entropy and operator monotonicity of the logarithm applied to $B_\epsilon\ge(1-\epsilon)B$ give
+$$
+ D(A\Vert B_\epsilon)\longrightarrow D(A\Vert B).
+$$
+For the upper bound one may add a positive scalar identity to both ordered matrices and then take its scalar to zero in the trace paired with $A$. The resulting upper bound is $D(A\Vert B_\epsilon)\le D(A\Vert B)-\log(1-\epsilon)$.
+
+Apply Theorem 924.1 with the chosen degree $j$ to each $B_\epsilon$. For the fixed finite source and reference dimensions pass to a subsequence with constant compressed dimension. The environmental CPTP compressors and isometric environmental decoders have a convergent subsequence by compactness of the trace-preserving Choi matrices and of the finite-dimensional isometries. For a finite family use the common pair from the theorem and the same subsequence for every label. The limiting maps preserve the exact retained marginals. Lower semicontinuity at the compressed pair gives $\Delta'\le\liminf_{\epsilon\to0}\Delta_\epsilon'\le\Delta$ and hence support. The ordinary Petz return is continuous at these references since $Q$ is fixed and faithful and the matrix square root is continuous. Passing to the limit in the decoded residual estimate proves the assertion, and the strict-margin conclusion follows with the same choices of $j$ and $r$. $\square$
+

@@ -999,3 +999,180 @@ where $E_M$ includes the main joint space. Therefore the rational column compari
 For completeness the absolute estimate on the same space is unchanged. Positivity pays $\operatorname{Tr}V_g^*(cD_H)^{-1}V_g\le sr$. Reverse removal by the endpoint root estimate therefore costs $O(\sqrt r)$ with the physical weight, including at saturation. With the reverse bridge removed, the main high root columns agree after decoding, and the normalized main low root columns are $\sqrt c\,\sqrt J E$. The matched forward powers give error $O(\sqrt n/j)$ by §918 and the two tail factors cost $O(\sqrt r)$. The source estimate again uses its main mass $c$ in the success Kraus operator. Splitting at $\Delta=j^{-1}+\sqrt r$ as in §922 proves the relative result. Loss monotonicity and the score transfer are independent of the main product assumption. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 924. Compression without a bounded main similarity multiplier
+
+**Theorem 924.1 (Uniform compression for independently degenerating main conditionals).** Keep every hypothesis of Theorem 923.1 except the bound on $\widehat D^{-1/2}(P\otimes I)\widehat D^{1/2}$. Thus
+$$
+ M=c\operatorname{diag}(D_H,sD_L),\qquad c=1-r,\qquad
+ \widehat D=\operatorname{diag}(D_H,D_L),
+$$
+where $D_H,D_L$ are arbitrary faithful density operators on the same main environment of dimension $n$. Their spectra may degenerate independently, and they need not commute. The source main block is arbitrary of mass $c$, with arbitrary supported main-tail coherence. Keep the physical tail conditions, both opposite-retained reference bridges, exact retained marginals, $r/s\le K_0$, and the fixed compact faithful set of retained sources $P$.
+
+For all sufficiently small $r,s$ and each $j\ge1$ there are an environmental CPTP compression $\mathcal C$ and an isometric environmental decoder $\mathcal J$ with environment dimension at most $n+6nj+4n+1$. They preserve both retained marginals and satisfy $\Delta'\le\Delta$. At every positive loss,
+$$
+ \big\|(A-R)-\mathcal J(A'-R')\big\|_1
+ \le C\big(j^{-1/2}+r^{1/4}\big)\sqrt\Delta .
+$$
+Here $R,R'$ are the actual ordinary Petz returns. The constant depends only on a bound for $n$, on $K_0$ and on the retained source set. It is independent of both main spectral floors and of any comparison between $D_H,D_L$. For $m$ source labels with a common reference, the same channels work with dimension at most $n+6nj+4nm+1$. A saturated reference is allowed for supported sources. Consequently all strict-score transfer conclusions of §923 hold in this class without the similarity hypothesis.
+
+*Proof.* Put $H=(1+s)B$, $D_s=\operatorname{diag}(1,s)$, and let $H_0=M\oplus N$ be the environmental pinching of $H$. All retained operators below are lifted by the environmental identity. Write $A^d=A_M\oplus A_T$, $\bar B=H_0/(1+s)$ and $\bar R=\mathcal R_{\bar B}(P)$. Environmental data processing gives $\bar\Delta=\Delta(A^d,\bar B)\le\Delta$.
+
+First obtain a main commutator estimate from this pinched loss. Let $\rho_M=A_M/c$, $\rho_T=A_T/r$, $\sigma_M=B_M/c$, $\sigma_T=B_T/r$, and let $P_M,P_T$ be the retained marginals of $\rho_M,\rho_T$. The physical marginal identities give $cP_M+rP_T=P$ and retained marginal $Q$ for both $\sigma_M,\sigma_T$. Hence
+$$
+ \bar\Delta=cf_M+rf_T,\qquad
+ f_\nu=D(\rho_\nu\Vert\sigma_\nu)
+       -\operatorname{Tr}P_\nu(\log P-\log Q),
+$$
+and data processing gives the explicit comparison
+$$
+ f_\nu=
+ \big[D(\rho_\nu\Vert\sigma_\nu)-D(P_\nu\Vert Q)\big]
+       +D(P_\nu\Vert P)
+ \ge D(P_\nu\Vert P)\ge0 .
+$$
+On the main space put $Y=P\otimes I$. Since
+$\sigma_M=(Q\otimes I)\widehat D$ and $Q\otimes I$ commutes with $\widehat D$, Gibbs variational comparison gives
+$$
+ \begin{aligned}
+ z&=\operatorname{Tr}\exp(\log\widehat D+\log Y),\\
+ f_M&=D\!\left(\rho_M\middle\Vert
+       z^{-1}\exp(\log\widehat D+\log Y)\right)-\log z
+       \ge-\log z .
+ \end{aligned}
+$$
+In particular the tail term cannot cancel this main cost.
+
+We give the required trace comparison explicitly. For positive definite $a,b$, the standard Araki–Lieb–Thirring trace inequality at exponent two gives, for every integer $k\ge1$,
+$$
+ \operatorname{Tr}\!\left[(b^{1/2}ab^{1/2})^{2k}\right]
+ \le\operatorname{Tr}\!\left[(ba^2b)^k\right].
+$$
+Define
+$$
+ T_k=\operatorname{Tr}\!\left[
+       \left(Y^{1/(2k)}\widehat D^{1/k}Y^{1/(2k)}\right)^k
+       \right].
+$$
+Take $a=\widehat D^{1/(2k)}$ and $b=Y^{1/(2k)}$ in the trace inequality. Its two sides are $T_{2k}$ and $T_k$, so $T_{2k}\le T_k$. The Lie product formula gives $T_{2^\ell}\to z$. Cyclicity of trace and $\operatorname{Tr}D_H=\operatorname{Tr}D_L=1$ now give
+$$
+ \begin{aligned}
+ z&\le T_2
+   =\operatorname{Tr}\!\left[
+       \left(\widehat D^{1/2}Y^{1/2}\right)^2\right]
+   \le T_1=\operatorname{Tr}(\widehat D Y)=1,\\
+ 1-z&\ge1-T_2
+   =\tfrac12\big\|[\widehat D^{1/2},Y^{1/2}]\big\|_2^2 .
+ \end{aligned}
+$$
+The square in $T_2$ is the square of the matrix product inside the trace. The last identity follows by expanding the commutator norm and using cyclicity. Thus
+$$
+ \Delta\ge\bar\Delta\ge-c\log z
+ \ge c(1-z)
+ \ge\frac c2\big\|[\widehat D^{1/2},Y^{1/2}]\big\|_2^2 .
+$$
+Since $\|Y^{1/2}\|\le1$ and
+$[\widehat D^{1/2},Y]=[\widehat D^{1/2},Y^{1/2}]Y^{1/2}
++Y^{1/2}[\widehat D^{1/2},Y^{1/2}]$, this proves
+$$
+ \big\|[\widehat D^{1/2},Y]\big\|_2
+ \le\sqrt{8\bar\Delta/c}\le\sqrt{8\Delta/c} .
+$$
+This uses neither a main spectral floor nor a relative order between the two conditionals.
+
+Use exactly the kept spaces of §923. The forward-only arrow has main low corner $D_L$, and its power columns contribute at most $2nj$ tail environmental directions. For each eigenvector $e_i^\nu$ of the main high or low block, put
+$$
+ s_H=1,\qquad s_L=s,\qquad
+ m_i^\nu=c s_\nu d_i^\nu,\qquad
+ q_i^\nu(x)=\frac{m_i^\nu}{m_i^\nu+x}.
+$$
+Write $X$ for the source main-tail block. Keep the two environmental components of the tail projections of
+$(q_i^\nu(H))^b v_i^\nu$ for $0\le b\le j-1$, where $v_i^\nu$ is the actual bridge column. These contribute at most $4nj$ directions. Keep also both environmental components of the range of the source cross block $X^*$, adding at most $4n$ directions. Keep the entire main environment and use the erasure flag and isometric decoder of §918. For a finite family include these source directions for every label. This proves the stated dimension counts, preserves the source cross blocks exactly after decoding, and preserves the main blocks and both retained marginals. Data processing gives $\Delta'\le\Delta$ and preserves source support.
+
+Lemma 922.1 applies to the present reference for the same reason as in §923. Its whole-reference argument uses only the physical traces, the compact faithful retained source set and the opposite retained endpoints of the bridges. In particular
+$$
+ \|V_f/s\|_2^2+\|V_g/\sqrt s\|_2^2
+ +\|(\sqrt H-\sqrt{H_0})D_s^{-1/2}\|_2^2
+ \le C\Delta .
+$$
+Apply this also to the compressed pair with $\Delta'$. The preceding main Gibbs argument applies there with $\bar\Delta'\le\Delta'\le\Delta$, since its main reference block and retained $P$ are identical.
+
+For clarity compare the physical main linear terms directly. Let $E_M$ include the main joint space, and put $U=(\sqrt H-\sqrt{H_0})E_M$. The factors $G=\sqrt H D_s^{-1/2}\sqrt P$ and $\bar G=\sqrt{H_0}D_s^{-1/2}\sqrt P$ give the main linear Gram term, before its adjoint, as
+$$
+ L=\sqrt c\,U D_s^{-1/2}Y\widehat D^{1/2}E_M^* .
+$$
+Commute $Y$ to the right and write
+$L_0=\sqrt c\,U D_s^{-1/2}\widehat D^{1/2}Y E_M^*$. Schatten Hölder, the main commutator estimate and Lemma 922.1 give
+$$
+ \|L-L_0\|_1
+ \le\sqrt c\,\|U D_s^{-1/2}\|_2
+             \|[Y,\widehat D^{1/2}]\|_2
+ \le C\Delta .
+$$
+The compressed commutation costs $C\Delta'\le C\Delta$. No similarity multiplier occurs.
+
+Let $\iota$ be the decoded joint inclusion. The matched rational powers and the root identity of §921 give, for the main root difference columns $u_i^\nu=Ue_i^\nu$ and their decoded compressed columns,
+$$
+ \|u_i^\nu-\iota(u_i^\nu)'\|_2
+ \le\frac{C\|v_i^\nu\|}{j\sqrt{m_i^\nu}} .
+$$
+Indeed the preserved powers are applied to the same scale-adapted function
+$\sqrt m/(\sqrt m+\sqrt x)$ and its degree-$(j-1)$ approximant from §921. After commutation, the column weight in $L_0$ is $\sqrt{c d_i^\nu/s_\nu}$. The cancellation is exact:
+$$
+ \frac{\sqrt{c d_i^\nu/s_\nu}}{\sqrt{m_i^\nu}}
+ =\frac1{s_\nu} .
+$$
+Summing the $2n$ column comparisons, using $\|Y\|\le1$ and the bridge budget, proves
+$$
+ \|L_0-\mathcal J(L_0')\|_1
+ \le\frac Cj\big(\|V_g\|_2+\|V_f/s\|_2\big)
+ \le\frac Cj\sqrt\Delta .
+$$
+
+The remaining comparisons are those of §§922–923. The pinched main baseline $A_M-\bar R_M$ cancels exactly after decoding. On the tail, the decomposition $f_T$ above, the normalized tail Petz estimate and Pinsker give
+$$
+ \|A_T-\bar R_T\|_1
+ \le Cr\sqrt{f_T}\le C\sqrt{r\Delta} .
+$$
+The analogous compressed estimate uses $\Delta'$. Both physical tail Gram factors have squared norm $r$, so their contribution to the return difference is $O(\sqrt{r\Delta})$ by Lemma 922.1 and Schatten Hölder. The main quadratic Gram term is $O(\Delta)$. Combining these estimates with the exact source coherence and the linear comparisons yields
+$$
+ \big\|(A-R)-\mathcal J(A'-R')\big\|_1
+ \le C\big(j^{-1}+\sqrt r+\sqrt\Delta\big)\sqrt\Delta .
+$$
+All compressed errors use $\Delta'\le\Delta$, including zero compressed loss. Petz equality gives a zero compressed residual in that case.
+
+For the same kept space the absolute comparison in §923 is unchanged. Positivity gives
+$\operatorname{Tr}V_g^*(cD_H)^{-1}V_g\le sr$, so reverse removal costs $O(\sqrt r)$ in the weighted physical root norm. The forward-only high columns agree, and the low columns before multiplication by $\sqrt P$ are $\sqrt c\,\sqrt J E$. The kept forward powers compare them to error $C\sqrt n/j$. The two tail factors cost $O(\sqrt r)$. Thus the source and return root fidelities obey
+$$
+ \mathsf F(A,\mathcal J(A'))\ge1-r,\qquad
+ \mathsf F(R,\mathcal J(R'))\ge1-C(r+n/j^2),
+$$
+and for bounded $n$ the absolute residual comparison is
+$$
+ \big\|(A-R)-\mathcal J(A'-R')\big\|_1
+ \le C(\sqrt r+j^{-1}) .
+$$
+Split at $\Delta=j^{-1}+\sqrt r$. Below the split use the relative comparison and above it use the absolute comparison. Both give normalized error at most
+$C\sqrt{j^{-1}+\sqrt r}\le C(j^{-1/2}+r^{1/4})$, as claimed.
+
+In particular, whenever the right side below is positive, isometric decoding and Petz equality give $\Delta'>0$ and
+$$
+ \frac{\|A'-R'\|_1}{\sqrt{\Delta'}}
+ \ge\frac{\|A-R\|_1}{\sqrt\Delta}
+       -C(j^{-1/2}+r^{1/4}) .
+$$
+For any fixed $q\ge0$ and $\eta>0$, choose the degree so that $Cj^{-1/2}$ is smaller than half the gap between $\sqrt{q+\eta}$ and $\sqrt{q+\eta/2}$. Then take $r$ small enough for the other half. Every squared score at least $q+\eta$ transfers to one strictly above $q+\eta/2$, with the stated bounded dimensions. All entropy and root estimates used here hold on the actual reference support, as in §§922–923, so saturation requires no additional hypothesis. The trace inequality is standard Araki–Lieb–Thirring combined with the Lie product formula, applied here to this retained-block-diagonal Petz main reference. $\square$
+
+The finite-dimensional dyadic comparison used above is available as `RefinedBMV.trace_mul_two_pow_le`. Its unitary triangularization proof applies scalar Jensen to the diagonal of the column Gram matrix and therefore gives the comparison for each positive integer power. The limit is the matrix instance of `NormedSpace.trotter_product`. [Dyadic trace powers](https://github.com/the-omega-institute/trureturing/blob/4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83/D5/S3/Quantum/Analysis/RefinedBMVTracePower.lean) · [Lie–Trotter limit](https://github.com/the-omega-institute/trureturing/blob/4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83/D5/S3/Quantum/Analysis/TrotterProduct.lean)
+
+**Corollary 924.2 (Singular main conditionals).** Theorem 924.1 holds if $D_H,D_L$ are arbitrary positive semidefinite density operators, with the same error and dimension bounds, for every fixed supported source or finite common family.
+
+*Proof.* On the given main environment choose a faithful density operator $D_*$ and replace $D_H,D_L$ by $(1-\epsilon)D_\nu+\epsilon D_*$. More explicitly, $B_\epsilon=(1-\epsilon)B+\epsilon B_*$, where $B_*$ has the product main conditionals $D_*,D_*$, the same physical tail and zero environmental bridges. This keeps both reference block masses and the actual reference marginal $Q$. It scales both physical bridges by $1-\epsilon$ and contains the support of each source. For each source, lower semicontinuity of relative entropy and operator monotonicity of the logarithm applied to $B_\epsilon\ge(1-\epsilon)B$ give
+$$
+ D(A\Vert B_\epsilon)\longrightarrow D(A\Vert B).
+$$
+For the upper bound one may add a positive scalar identity to both ordered matrices and then take its scalar to zero in the trace paired with $A$. The resulting upper bound is $D(A\Vert B_\epsilon)\le D(A\Vert B)-\log(1-\epsilon)$.
+
+Apply Theorem 924.1 with the chosen degree $j$ to each $B_\epsilon$. For the fixed finite source and reference dimensions pass to a subsequence with constant compressed dimension. The environmental CPTP compressors and isometric environmental decoders have a convergent subsequence by compactness of the trace-preserving Choi matrices and of the finite-dimensional isometries. For a finite family use the common pair from the theorem and the same subsequence for every label. The limiting maps preserve the exact retained marginals. Lower semicontinuity at the compressed pair gives $\Delta'\le\liminf_{\epsilon\to0}\Delta_\epsilon'\le\Delta$ and hence support. The ordinary Petz return is continuous at these references since $Q$ is fixed and faithful and the matrix square root is continuous. Passing to the limit in the decoded residual estimate proves the assertion, and the strict-margin conclusion follows with the same choices of $j$ and $r$. $\square$
+
+## 追加锚（本行以下为增补区）
