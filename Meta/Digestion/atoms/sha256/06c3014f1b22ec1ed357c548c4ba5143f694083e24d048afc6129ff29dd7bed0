@@ -1,0 +1,43 @@
+**Proposition 54.2 (An explicit four-edge hard-clamp unitary).** In a different boundary model, hard-clamped vertices have value zero and have no dynamic coordinate. Consider the path
+
+$$
+p_0\xrightarrow{e_1}p_1\xrightarrow{e_2}p_2
+       \xrightarrow{e_3}p_3\xrightarrow{e_4}p_4
+\tag{54.5}
+$$
+
+with $p_0,p_4$ clamped. Give all four edges length, conductivity and density one, and the three internal vertices dynamic mass one and zero finite ground. Identify $p_0,p_4$ to one clamped vertex $q_0$, obtaining the simple cycle with oriented edges $q_0\to q_1\to q_2\to q_3\to q_0$. The scalar operators are unitarily equivalent, although their underlying cycle counts are $0$ and $1$, and their clamp counts are $2$ and $1$.
+
+Proof. Both scalar Hilbert spaces are explicitly $L^2(0,1)^4\oplus\mathbb C^3$. With the displayed orientations the unitary is
+
+$$
+U(u_1,u_2,u_3,u_4;a_1,a_2,a_3)
+       =(u_1,u_2,u_3,u_4;a_1,a_2,a_3),
+\tag{54.6}
+$$
+
+where edge $e_i$ of the path maps to edge $q_{i-1}\to q_i$ of the cycle, with $q_4=q_0$. Its inverse is the same coordinate identification. In both graphs the form domain is exactly the edgewise $H^1$ vectors with
+
+$$
+u_1(0)=u_4(1)=0,\qquad
+u_1(1)=u_2(0)=a_1,\qquad
+u_2(1)=u_3(0)=a_2,\qquad
+u_3(1)=u_4(0)=a_3,
+\tag{54.7}
+$$
+
+and the form is $\sum_{i=1}^4\int_0^1|u_i'|^2\,dr$. Hence $U$ preserves the Hilbert inner product and form, and $L_{\rm cycle}U=UL_{\rm path}$ with the corresponding operator domains. For the relative derivative $d_Du=(u_i')_{i=1}^4$, the identity unitary on $L^2(0,1)^4$ also intertwines $d_D$. Its scalar kernel is zero. Edgewise constant fluxes satisfy only the three internal balances, whose matrix in both models is
+
+$$
+B_{\rm dyn}=\begin{pmatrix}
+1&-1&0&0\\0&1&-1&0\\0&0&1&-1
+\end{pmatrix}.
+\tag{54.8}
+$$
+
+Thus each relative flux kernel is $\mathbb C(1,1,1,1)$, of dimension one. This preserves the relative Hodge invariant, as unitary equivalence requires, while the original underlying counts differ. The hard-clamp pair is outside (52.1), where every vertex has positive dynamic mass and every ground is finite. $\square$
+
+The proof source for §§52–54 is `metric-mixed-ground-trace-proof.txt` from the author pipeline. This continuation was independently checked and written by a Codex CLI worker against Theory revision `af95dc92348afb8c70e6ce55fbb279529a04cea3`, especially Lemma 18.1 and §§34,37–47,49–51. The vertical-line means supply the mixed-ground length argument; §§43–45 supply the unchanged finite-sample bound. Sections 49–51 concern additional local observations on a specific parallel-edge family and make no general individual-incidence inverse claim.
+
+For external background, Olaf Post, [*Spectral analysis of metric graphs and related spaces*, arXiv:0712.1507v2](https://arxiv.org/abs/0712.1507v2), §3 and Theorem 4.3, treats edgewise metric-graph Laplacians and their cohomological index. Michał Ławniczak, Pavel Kurasov, Szymon Bauch, Małgorzata Białous, Vitalii Yunko and Leszek Sirko, [*Hearing Euler characteristic of graphs*, arXiv:2007.10654v1](https://arxiv.org/abs/2007.10654v1), §I and the Appendix, treats standard Kirchhoff quantum graphs and Euler-characteristic recovery using finitely many low eigenenergies. These original texts were checked; their arXiv histories list v2 and v1, respectively, as the latest versions at that check. Their scalar Hilbert spaces are edge-only, whereas (52.1) includes dynamic vertex masses and mixed finite grounds; their results are background rather than proofs of this extension. No external priority, minimal sample count, effective noise modulus, graph-isomorphism recovery or Lean/kernel verification is asserted.
+

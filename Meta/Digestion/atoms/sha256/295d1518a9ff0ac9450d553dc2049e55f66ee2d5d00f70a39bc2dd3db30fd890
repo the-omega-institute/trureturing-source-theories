@@ -1,0 +1,21 @@
+## 52. Scalar spectral recovery with mixed finite grounds
+
+Extend the physical model of §34 by finite conductances $g_v\ge0$ to ground, allowing zero and positive grounds on the same graph. Every vertex retains its positive dynamic mass. The graph is connected and has at least one edge; loops retain both incidences and parallel edges remain separate. In the physical heat Hilbert space and on its continuous-temperature form domain, put
+
+$$
+\begin{aligned}
+H_0&=\bigoplus_eL^2((0,\ell_e),\rho_e\,dr)
+          \oplus\mathbb C^V,\qquad
+\|u\|_{H_0}^2=\sum_e\int_0^{\ell_e}\rho_e|u_e|^2\,dr
+                        +\sum_vm_v|u_v|^2,\\
+q_g(u)&=\sum_e\int_0^{\ell_e}c_e|u_e'|^2\,dr
+                         +\sum_vg_v|u_v|^2,\\
+A_e&=\ell_e\sqrt{\rho_e/c_e},\qquad
+ d_{e,v}=\sqrt{c_e\rho_e}/m_v,\qquad
+ h_v=\sum_{e\ni v}d_{e,v},\qquad j_v=g_v/m_v,\\
+G&=\#\{v:g_v>0\},\qquad V_0=V-G.
+\end{aligned} \tag{52.1}
+$$
+
+Here $c_e,\rho_e,\ell_e,m_v$ are positive, and $L_g$ is the nonnegative self-adjoint operator associated with $q_g$. Thus $h_v>0$ at every physical vertex. The count $G$ refers to finite grounds, not to Dirichlet clamps.
+

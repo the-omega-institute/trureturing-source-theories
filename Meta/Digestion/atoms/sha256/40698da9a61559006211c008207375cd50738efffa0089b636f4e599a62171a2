@@ -1,0 +1,47 @@
+**Theorem 53.1 (Finite exact samples and uniform noisy counts).** Keep the count bounds of §43 and the unchanged bound
+
+$$
+L_*=(2V_{\max}+3)^{2E_{\max}},\qquad
+M_*=(4V_{\max}+2)L_*.
+\tag{53.1}
+$$
+
+Any $M_*$ distinct positive raw scalar resolvent readings, at shifts $s_i=x_i^2$, determine the exact invariants of Theorem 52.1 on physical graphs with arbitrary finite mixed grounds. This exact assertion requires no class-wide upper bounds on lengths, incidences or grounds. On the compact surrogate of (43.1) with $0\le j_v\le j_{\max}<\infty$, every such fixed design has a Borel decoder and a positive uniform additive error tolerance for $E,V,\beta_1$, including the zero-incidence closure. If in addition
+
+$$
+h_v\ge h_{\min}>0,\qquad
+j_v\in\{0\}\cup[j_{\min},j_{\max}],\qquad j_{\min}>0,
+\tag{53.2}
+$$
+
+the same assertion holds jointly for $G$. The gap is in $j_v=g_v/m_v$. No lower bound on individual conductivities, masses or incidences is imposed.
+
+Proof. Define $S,N,P$ exactly as in (44.1), now using $M_p$ from (52.3). The added term in $N$ is $S\operatorname{diag}(j_v)$. It has polynomial degree zero in $x$ and exponents already in (44.3). Hence the entry degree remains at most two, the determinant degree at most $2V$, and (44.2) holds verbatim:
+
+$$
+F=P'/P-(V-1)S'/S-E/x.
+\tag{53.3}
+$$
+
+Here $S,P>0$ on $x>0$. The exact comparison numerator (44.5), with these grounded determinants, therefore still has polynomial degree at most $4V_{\max}+1$ and at most $L_*$ distinct real exponents. Lemma 45.1 bounds its real zeros by $M_*-1$ unless it vanishes identically. Agreement at $M_*$ distinct positive nodes forces full-response equality, and Theorem 52.1 supplies the invariants. Both loop incidences and every parallel-edge factor in $S$ are retained. Thus neither the bound nor the real-zero argument in §§43–45 needs enlargement.
+
+For noise, let $K^g$ be the finite disjoint union of the compact parameter sets of §37.2 with $j\in[0,j_{\max}]^V$. The raw sample map
+
+$$
+\Phi(p)=(F_p(x_i)/(2x_i))_{i=1}^{M_*}
+\tag{53.4}
+$$
+
+is continuous by $M_p(x_i)\succeq x_i^2I$. For each nonempty count class $c=(V,E)$, its image $Y_c$ is compact. The exact implication just proved and Theorem 52.1 on the entire surrogate make distinct count images disjoint. There are finitely many, so, if at least two occur,
+
+$$
+\delta=\min_{c\ne c'}\operatorname{dist}_\infty(Y_c,Y_{c'})>0.
+\tag{53.5}
+$$
+
+Return the first nearest image in a fixed ordering. Distance to each compact image is continuous, so this finite rule is Borel. If each raw reading error is at most $\delta/4$, the true image is within $\delta/4$ and any other count image is at least $3\delta/4$ away. This gives the claimed counts and their connected-topology value $\beta_1=E-V+1$. A single possible count class needs only the constant decoder.
+
+Under (53.2), restrict $K^g$ by those closed conditions and instead label its compact classes by $c=(V,E,G)$. A fixed ground pattern is closed because of the gap in $j$; a fixed ground count is a finite union of such sets. Every $h_v$ stays positive, so (52.9) separates differing $G$ labels even at zero individual incidences. The same compact-image and nearest-image proof applies. $\square$
+
+The labels at zero incidence are the original topology labels, as in §37.2; no limiting physical operator is asserted. The tolerance depends on the compact bounds and chosen nodes and is not quantified here. The design has only positive real shifts. The count bound is sufficient, not asserted minimal, and no exact pairing of roots or bounded-error recovery of individual physical coefficients follows.
+

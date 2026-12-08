@@ -1,0 +1,44 @@
+**Theorem 54.1 (The flux complex with finite ground currents).** For the actual physical model (52.1), let $\Gamma=\{v:g_v>0\}$ and
+
+$$
+H_1^g=\bigoplus_eL^2((0,\ell_e),c_e\,dr)\oplus\mathbb C^{\Gamma},\qquad
+d_gu=((u_e')_e,(\sqrt{g_v}u_v)_{v\in\Gamma})
+\tag{54.1}
+$$
+
+with domain the continuous-temperature form domain in $H_0$. Then $L_g=d_g^*d_g$ and, writing $L_1^g=d_gd_g^*$,
+
+$$
+\begin{aligned}
+\dim\ker L_g&=\mathbf1_{\{G=0\}},\\
+\dim\ker L_1^g&=E+G-V+\mathbf1_{\{G=0\}},\\
+\operatorname{Tr}e^{-tL_g}-\operatorname{Tr}e^{-tL_1^g}
+ &=V-E-G\qquad(t>0).
+\end{aligned} \tag{54.2}
+$$
+
+All positive spectral multiplicities pair. Therefore the scalar spectrum determines the entire degree-one spectrum for this flux complex, including its zero multiplicity.
+
+Proof. Density follows by edge-interior approximation and arbitrarily narrow endpoint interpolations realizing independent vertex values. The squared graph norm of $d_g$ is the closed form norm squared $\|u\|_{H_0}^2+q_g(u)$, so $d_g$ is closed and densely defined and its squared norm is $q_g$. Orient each edge and let $n_{e,v}$ be $-1$ at its initial endpoint and $+1$ at its terminal endpoint. For $\zeta_e\in H^1(0,\ell_e)$ put $b_v(\zeta)=\sum_{e\ni v}n_{e,v}c_e\zeta_e(v)$, summing both incidences of a loop. Integration by parts gives
+
+$$
+\begin{aligned}
+\mathcal D(d_g^*)&=\bigoplus_eH^1(0,\ell_e)\oplus\mathbb C^{\Gamma},\\
+(d_g^*(\zeta,z))_e&=-(c_e/\rho_e)\zeta_e',\\
+(d_g^*(\zeta,z))_v&=
+ \bigl(b_v(\zeta)+\mathbf1_{\{v\in\Gamma\}}\sqrt{g_v}z_v\bigr)/m_v.
+\end{aligned} \tag{54.3}
+$$
+
+There is no incidence-balance condition on the full adjoint domain; it is a kernel condition. Interior tests in $\ker d_g^*$ make each $\zeta_e$ constant. Independent vertex values then impose
+
+$$
+B J+I=0,\qquad J_e=c_e\zeta_e,\qquad
+I_v=\sqrt{g_v}z_v\ (v\in\Gamma),\quad I_v=0\ (v\notin\Gamma),
+\tag{54.4}
+$$
+
+where $B$ is the oriented vertex-edge incidence matrix. These are actual edge and ground current variables. Since the graph is connected, $\operatorname{rank}B=V-1$ and $\operatorname{ran}B$ is the zero-sum subspace. Adding one or more ground columns $\sqrt{g_v}\mathbf e_v$ raises the rank to $V$. The kernel dimension of this $V$ by $(E+G)$ matrix is precisely the second line of (54.2). The kernel of $d_g$ consists of constants on the connected graph that vanish at every positive ground, giving its first line. Polar decomposition pairs the positive spectra with multiplicities. The scalar resolvent is trace class by the grounded version of Lemma 18.1, and its heat trace is finite for $t>0$. Pairing and the finite kernels give the supertrace and the spectral assertion, using the recovered $E,V,G$. $\square$
+
+The ground coordinates in (54.1) are essential: omitting them changes the factorization of the finite-ground form. At $G=0$, this reduces to §19. This theorem concerns actual physical parameters, not arbitrary surrogate points.
+
