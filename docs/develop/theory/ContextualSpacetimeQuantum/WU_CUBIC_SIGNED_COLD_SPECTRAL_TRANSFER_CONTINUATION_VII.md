@@ -3455,3 +3455,387 @@ Wu's established crossing-$p=2$ and tracial cases, and §448's full finite-syste
 a local two-qubit calculation does not supply the missing arbitrary-sign, all-input proof.
 
 ## 追加锚（本行以下为增补区）
+
+## 452. A uniform one-sided energy Hessian bound and the joint spectral crossover
+
+This section continues §451 as read at Theory commit
+`423fdf154f2c6de222acb1a40502c745fe5f18d6`. Its source is the supplied
+8 December 2026 `wu-one-sided-crossover.txt` argument, independently
+checked and expanded below. The finite signed-spin functional and sharp
+coefficient retain their attribution to Jinsong Wu, *Sharp Logarithmic
+Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+Remark 3.15, (3.54)–(3.55), [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+The estimates below are derived within the physical class of §451.
+
+Use ordinary trace and natural logarithms. Keep exactly the two jumps,
+temperatures and Gibbs reference of (451.1):
+
+$$
+J_1=|0\rangle\langle1|\otimes I,\qquad
+J_2=\operatorname{diag}(1,\varepsilon)\otimes|0\rangle\langle1|,
+\quad\varepsilon\in\{-1,1\},\qquad
+\beta_1=\beta_2=\beta=\log4,\quad
+D=\operatorname{diag}(1,4,4,16)/25.
+$$
+
+In particular $\varepsilon=-1$ is the literal CAR sign. Let
+$a=2/p-1$, $h=|a|$, $L=\log2$, $c=2/(1-a^2)$,
+$k=4(\cosh(aL)-1)$ and $P=c(1-k)$. For $0<\delta\le1$ use
+$B_\delta=\operatorname{diag}(\delta,1,2\delta,2)$ and the full complex
+class $H(w)$ in (451.3): its only independent entries are
+$H_{02}=w_0$ and $H_{13}=w_1$, where $w_0,w_1\in\mathbb C$ are arbitrary.
+
+Write $\mathbf A_{a,\delta}^{\varepsilon}$ for the Hermitian matrix of
+(451.5), and $\mathbf A_2^{\varepsilon}$ for its value at $a=0$:
+
+$$
+\begin{gathered}
+\mathbf A_{a,\delta}^{\varepsilon}
+ =\begin{pmatrix}A_0&C_\varepsilon\\C_\varepsilon&A_1\end{pmatrix},
+\qquad
+\mathbf A_2^{\varepsilon}
+ =\frac15\begin{pmatrix}26&-8\varepsilon\\-8\varepsilon&14\end{pmatrix},
+\qquad \operatorname{spec}(\mathbf A_2^{\varepsilon})=\{2,6\},\\
+\mathcal E_p(B_\delta+tH(w))-\mathcal E_p(B_\delta)
+ =t^2w^*\mathbf A_{a,\delta}^{\varepsilon}w+O_{p,\delta,w}(t^4).
+\tag{452.1}
+\end{gathered}
+$$
+
+These matrices represent half the real energy Hessian: on real and
+imaginary amplitudes the real Hessian is two copies of
+$2\mathbf A_{a,\delta}^{\varepsilon}$. The mixed term is exactly
+$2C_\varepsilon\operatorname{Re}(w_0\overline w_1)$.
+
+**Theorem 452.1 (uniform one-sided relative comparison).** There exist
+absolute constants $0<C<\infty$ and $0<h_0\le1/4$, with $Ch_0^2\le1/2$,
+such that, for every real $a$ with $|a|\le h_0$, every
+$0<\delta\le1$, both $\varepsilon\in\{-1,1\}$ and every
+$w\in\mathbb C^2$, with $p=2/(1+a)$,
+
+$$
+w^*\mathbf A_{a,\delta}^{\varepsilon}w
+ \ge (1-Ca^2)w^*\mathbf A_2^{\varepsilon}w.
+\tag{452.2}
+$$
+
+Thus the constants are independent of the suffix spectral floor,
+the sign, the complex phases and the side from which $p$ approaches two.
+
+*Proof.* Every coefficient is even in $a$. From the nonnegative cosh
+series and $4(\cosh L-1)=1$, for $0\le h\le1$ one has
+
+$$
+0\le k=4\sum_{m\ge1}\frac{L^{2m}h^{2m}}{(2m)!}\le h^2.
+$$
+
+Consequently, for $h\le1/4$,
+$2\le P\le c\le32/15$, and $|P-2|+|c-2|\le C_0h^2$ with an
+absolute constant. Constants in this proof may be enlarged finitely many times.
+
+Put $x=\log(2\delta)$. On the compact rectangle
+$|a|\le1/4$, $-4\le x\le L$, the exact formulas are even analytic
+in $a$ and have uniformly bounded second $a$ derivatives. Taylor's
+formula therefore gives
+
+$$
+\|\mathbf A_{a,\delta}^{\varepsilon}-\mathbf A_2^{\varepsilon}\|
+ \le C_Bh^2\qquad(-4\le x\le L).
+\tag{452.3}
+$$
+
+The remaining region is $x=-y$, $y\ge4$, so
+$\delta=e^{-y}/2$. Since $a\sinh(ax)=-h\sinh(hy)$, the exact
+formulas become
+
+$$
+\begin{aligned}
+A_0&=P+\frac{8c}{5}
+       +\frac{4c}{5\delta}[h\sinh(hy)-k\cosh(hy)],\\
+A_1&=P+\frac{2c}{5}
+       -\frac{4c\delta}{5}[k\cosh(hy)+h\sinh(hy)],\\
+C_\varepsilon&=-\frac{4\varepsilon P}{5}\cosh(hy).
+\tag{452.4}
+\end{aligned}
+$$
+
+The elementary bound $\tanh u\ge\min(u,1)/2$ for $u\ge0$ gives
+$h\tanh(hy)\ge2h^2\ge2k$: for $hy\le1$ use $y\ge4$, and for
+$hy\ge1$ use $h\le1/4$. Thus
+
+$$
+h\sinh(hy)-k\cosh(hy)\ge\tfrac12h\sinh(hy).
+$$
+
+For $h>0$ put $T=\delta^{-1}h\sinh(hy)>0$ and
+$\mathbf D=\mathbf A_{a,\delta}^{\varepsilon}-\mathbf A_2^{\varepsilon}$.
+Because $P,c\ge2$, (452.4) implies
+
+$$
+D_{00}\ge\frac45T.
+\tag{452.5}
+$$
+
+Using $\sinh u\le ue^u$ and $\cosh u-1\le u^2e^u/2$, one also obtains
+
+$$
+\begin{gathered}
+|D_{11}|\le C_1h^2,\qquad
+|D_{01}|\le C_2h^2(1+y^2)e^{hy},\\
+\frac{|D_{01}|^2}{D_{00}}
+ \le C_3h^2\frac{\delta(1+y^2)^2e^{2hy}}{y}
+ \le C_4h^2.
+\tag{452.6}
+\end{gathered}
+$$
+
+For the first bound, the only spectral factor needed is
+$\delta(1+y)e^{hy}\le(1+y)e^{-3y/4}/2$, which is bounded.
+For the ratio use $h\sinh(hy)\ge h^2y$ and
+$\delta e^{2hy}\le e^{-y/2}/2$; hence the last constant is finite
+on $y\ge4$. These estimates cover both bounded and unbounded $hy$.
+
+Choose $M\ge C_1+C_4$. The lower right Schur complement of
+$\mathbf D+Mh^2 I$ is nonnegative, since its first diagonal
+entry is at least $D_{00}>0$ and its second is at least $C_4h^2$.
+Thus $\mathbf D+Mh^2I\succeq0$ on this region. Enlarge $M$ to
+cover (452.3). At $h=0$ the matrices are equal. Finally
+$\mathbf A_2^{\varepsilon}\succeq2I$ gives
+
+$$
+\mathbf A_{a,\delta}^{\varepsilon}
+ \succeq\mathbf A_2^{\varepsilon}-Mh^2I
+ \succeq(1-Mh^2/2)\mathbf A_2^{\varepsilon}.
+$$
+
+Set $C=M/2$ and shrink $h_0$ if necessary to ensure $Ch_0^2\le1/2$.
+The Schur argument uses the modulus of the mixed coefficient and
+therefore proves the assertion on all of $\mathbb C^2$. $\square$
+
+**Theorem 452.2 (precise joint crossover).** Consider any sequence
+$a_n\to0$, $\delta_n\to0$ with $0<\delta_n\le1$, and put
+$h_n=|a_n|$, $p_n=2/(1+a_n)$. Eventually $\delta_n<1/2$; there define
+
+$$
+y_n=-\log(2\delta_n),\qquad
+\mathfrak r_n=\frac{h_n^2y_n}{\delta_n},\qquad
+E_{00}=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+$$
+
+For each fixed sign, the following statements hold. They are also uniform
+over the two signs.
+
+If $\mathfrak r_n$ is bounded, then
+
+$$
+\mathbf A_{a_n,\delta_n}^{\varepsilon}
+ =\mathbf A_2^{\varepsilon}+\frac85\mathfrak r_n E_{00}+o(1)
+\quad\text{in operator norm}.
+\tag{452.7}
+$$
+
+The boundedness hypothesis here means: for every fixed $0\le M<\infty$ the
+error tends uniformly to zero over $0\le h\le\eta$,
+$0<\delta\le\eta$, $\mathfrak r\le M$ as $\eta\downarrow0$.
+In particular, if $\mathfrak r_n\to r\in[0,\infty)$, the limiting
+matrix is
+
+$$
+\begin{pmatrix}(26+8r)/5&-8\varepsilon/5\\
+                 -8\varepsilon/5&14/5\end{pmatrix},
+\quad
+\lambda_\pm(r)=4+\frac45r
+ \mathbin{\pm}\frac25\sqrt{(3+2r)^2+16}.
+\tag{452.8}
+$$
+
+If $\mathfrak r_n\to\infty$, then
+
+$$
+A_0\to\infty,\qquad A_1\to\frac{14}{5},\qquad
+\frac{|C_\varepsilon|^2}{A_0}\to0,\qquad
+\lambda_{\min}(\mathbf A_{a_n,\delta_n}^{\varepsilon})\to\frac{14}{5},
+\quad\lambda_{\max}(\mathbf A_{a_n,\delta_n}^{\varepsilon})\to\infty.
+\tag{452.9}
+$$
+
+There is no condition on the behavior of $h_ny_n$ in (452.9).
+For arbitrary joint sequences, even when $\mathfrak r_n$ oscillates,
+$\lambda_{\min}(\mathbf A_{a_n,\delta_n}^{\varepsilon})
+-\lambda_-(\mathfrak r_n)\to0$, where $\lambda_-(\infty)=14/5$.
+
+*Proof.* If $\mathfrak r\le M$, then
+$h^2y^2=\mathfrak r\delta y\to0$, since
+$\delta y=ye^{-y}/2\to0$. Thus $hy\to0$. In (452.4),
+
+$$
+\begin{aligned}
+\delta^{-1}h\sinh(hy)
+ &=\mathfrak r\bigl(1+O(h^2y^2)\bigr),\\
+\delta^{-1}k\cosh(hy)&=O(\mathfrak r/y)=o(1).
+\end{aligned}
+$$
+
+Together with $P,c\to2$, the first line proves
+$A_0=26/5+(8/5)\mathfrak r+o(1)$, uniformly for bounded
+$\mathfrak r$. The uniform estimate on $A_1$ in (452.6) gives
+$A_1=14/5+O(h^2)$, and $P\cosh(hy)\to2$ gives
+$C_\varepsilon=-8\varepsilon/5+o(1)$. This proves (452.7);
+direct diagonalization gives (452.8).
+
+If $\mathfrak r\to\infty$, (452.5) and $T\ge\mathfrak r$ imply
+$A_0\to\infty$, while $A_1=14/5+O(h^2)$ still applies.
+When $hy\le1$, $|C_\varepsilon|$ is bounded, so
+$|C_\varepsilon|^2/A_0\to0$. When $hy>1$, (452.4)–(452.5) give
+
+$$
+\frac{|C_\varepsilon|^2}{A_0}
+ \le C\frac{\delta\cosh^2(hy)}{h\sinh(hy)}
+ \le C\frac{\delta e^{hy}}h
+ \le C y e^{-3y/4}\longrightarrow0.
+\tag{452.10}
+$$
+
+Here $1/h<y$ and $h\le1/4$ eventually. For $A_0>A_1$,
+
+$$
+0\le A_1-\lambda_{\min}(\mathbf A)
+ =\frac{2|C_\varepsilon|^2}
+ {A_0-A_1+\sqrt{(A_0-A_1)^2+4|C_\varepsilon|^2}}
+ \le\frac{|C_\varepsilon|^2}{A_0-A_1}\to0.
+$$
+
+This proves (452.9). Finally every sequence of nonnegative
+$\mathfrak r_n$ has a subsequence converging in $[0,\infty]$;
+applying the two already proved regimes to each such subsequence
+proves the assertion for oscillating $\mathfrak r_n$. $\square$
+
+**Corollary 452.3 (critical scale and the nonuniform upper reference).**
+For $h\to0^+$ and $\delta\to0^+$ set $\ell=\log(1/h)$.
+If $\delta/(h^2\ell)\to d\in(0,\infty)$, then
+$\mathfrak r\to2/d$, so (452.8) holds with $r=2/d$ and the exact
+excess in the first diagonal entry is $16/(5d)$.
+If $\delta/(h^2\ell)\to\infty$, then $\mathfrak r\to0$ and
+$\mathbf A\to\mathbf A_2$. If $\delta/(h^2\ell)\to0$, then
+$\mathfrak r\to\infty$ and (452.9) holds.
+
+In particular the path $\delta=a^2=h^2$ has
+$y=2\ell-L$, $\mathfrak r=2\ell-L\to\infty$ and
+
+$$
+\begin{gathered}
+A_0=\frac{16}{5}\ell+\frac{26}{5}
+       -\frac85(2L^2+L)+o(1),\qquad
+A_1\to\frac{14}{5},\qquad C_\varepsilon\to-\frac{8\varepsilon}{5},\\
+\frac{w^*\mathbf A_{a,h^2}^{\varepsilon}w}
+ {w^*\mathbf A_2^{\varepsilon}w}
+ \sim\frac8{13}\ell\longrightarrow\infty
+ \quad\text{for }w=(1,0).
+\tag{452.11}
+\end{gathered}
+$$
+
+The uniform lower comparison (452.2) and this failure of every uniform
+finite upper comparison therefore coexist.
+
+*Proof.* If $\delta/(h^2\ell)\to d\in(0,\infty)$, then
+$y=2\ell-\log\ell-\log(2d)+o(1)$ and
+$\mathfrak r=h^2y/\delta\to2/d$.
+If the ratio tends to infinity, then eventually $\delta\ge h^2\ell$,
+so $0<y\le2\ell$ and $\mathfrak r\le2h^2\ell/\delta\to0$.
+If the ratio tends to zero, then eventually $\delta\le h^2\ell$,
+so $y\ge2\ell-\log(2\ell)$ and
+$\mathfrak r\ge(2-o(1))h^2\ell/\delta\to\infty$.
+Equation (452.11) is (451.9), or follows directly by expanding (452.4)
+with $h^2y^3\to0$ and $k=2L^2h^2+O(h^4)$. $\square$
+
+The physical compression and normalization can be recorded without a
+change of class. Put $R_w=|w_0|^2+|w_1|^2$, $N=5(1+\delta^2)$,
+$N_t=N+2t^2R_w$ and
+$\rho_t=(B_\delta+tH(w))^2/N_t$. For every fixed $\delta>0$ and $w$,
+all $|t|\sqrt{R_w}<\delta$ give faithful roots. The weighted prefix
+trace kills $H(w)$ exactly, so the genuine compression has
+$\tau_\delta=\operatorname{diag}(\delta^2,1)/(1+\delta^2)$ and weight
+$b_t=N/N_t$. As in (451.14), homogeneity gives
+
+$$
+N_t[ E_p(\rho_t)-b_tE_p^W(\tau_\delta)]
+ =\mathcal E_p(B_\delta+tH(w))-\mathcal E_p(B_\delta).
+\tag{452.12}
+$$
+
+Thus the half-Hessian of this actual energy remainder is
+$\mathbf A_{a,\delta}^{\varepsilon}/N$ for both exponents, and the
+same relative comparison holds. At the common normalized base and
+direction $B_\delta/\sqrt N$, $H(w)/\sqrt N$, the homogeneous half-Hessian
+is also $\mathbf A/N$. All spectral constants (452.8)–(452.11) refer to
+$\mathbf A$ itself; in particular the joint limit $14/5$ becomes
+$14/25$ after this common division by $N\to5$.
+For completeness, the coefficient of $t^2$ in the standalone
+density-normalized energy $E_p(\rho_t)$ is instead
+
+$$
+\frac1Nw^*\bigl(\mathbf A_{a,\delta}^{\varepsilon}
+              -2E_p^W(\tau_\delta)I\bigr)w.
+\tag{452.13}
+$$
+
+This formula accounts explicitly for the moving mass factor in that
+different curvature convention. No spectrum-independent radius for
+the finite-$t$ Taylor remainder is needed or asserted.
+
+The exact sharp coefficient at the actual cap is still
+
+$$
+\alpha_p^*(\log4)
+ =\frac{pp'\sinh((\log4)/(2p))\sinh((\log4)/(2p'))}
+ {\log4\,\sinh((\log4)/2)}
+ =\frac{P}{6\log2}.
+$$
+
+The energy Hessian comparison is not a proof of the full sharp deficit
+inequality. The local positive-deficit statements proved in §451 retain
+their stated radii and scopes.
+
+The relationship to Wu v1 is the following precise implication. Remark
+3.15 asks for (3.54), with (3.55), for **every** finite signed-spin
+system, **every** choice of its commutation signs, every collection
+$1\le\mu_j^4\le e^\beta$ with finite $\beta$, every $1<s<\infty$
+and every positive invertible observable $x$ in its signed-spin algebra:
+
+$$
+\mathcal E_{s,\tau_n^\varepsilon}(x)
+ \ge\alpha_s^*(\beta)\operatorname{Ent}_{s,\tau_n^\varepsilon}(x),
+\qquad
+\alpha_s^*(\beta)
+ =\frac{ss'\sinh(\beta/(2s))\sinh(\beta/(2s'))}
+ {\beta\sinh(\beta/2)},\quad \alpha_s^*(0)=\tfrac12.
+$$
+
+In the physical density convention this is
+$E_s(\rho)\ge\alpha_s^*(\beta)D(\rho\Vert\bigotimes_jd_{t_j})$
+for every positive invertible density, with
+$t_j=\log\mu_j^4\in[0,\beta]$. Wu states that the universal
+finite-system assertion implies Conjecture 3.14, namely, for every
+$q$-Araki-Woods Ornstein-Uhlenbeck semigroup with
+$\beta=\log\|A\|<\infty$, every $1<u\le v<\infty$ and time $t\ge0$,
+
+$$
+\|\Phi_t\|_{u\to v}\le1
+ \quad\Longleftrightarrow\quad
+e^{-2t}\le\frac{B_u(\beta)}{B_v(\beta)},\qquad
+B_u(\beta)=\frac{\sinh(\beta/(2u'))}{\sinh(\beta/(2u))},
+\quad B_u(0)=u-1.
+$$
+
+Wu already proves the crossing range $u\le2\le v$ and the tracial
+case. The argument here addresses the four real dimensions of independent
+complex suffix-bit-preserving prefix coherences in a two-qubit system
+at the fixed temperatures $\log4$, for either literal sign. It supplies
+neither arbitrary transverse Hermitian directions nor arbitrary inputs,
+dimensions, sign patterns or temperatures. Consequently it neither
+proves nor refutes the remaining universal (3.54)–(3.55) assertion or
+the exact-time conjecture. The failed upper reference is an energy
+Hessian obstruction and is not a counterexample to either external claim.
+
+## 追加锚（本行以下为增补区）

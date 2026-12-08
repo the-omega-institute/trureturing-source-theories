@@ -1,0 +1,128 @@
+**Corollary 452.3 (critical scale and the nonuniform upper reference).**
+For $h\to0^+$ and $\delta\to0^+$ set $\ell=\log(1/h)$.
+If $\delta/(h^2\ell)\to d\in(0,\infty)$, then
+$\mathfrak r\to2/d$, so (452.8) holds with $r=2/d$ and the exact
+excess in the first diagonal entry is $16/(5d)$.
+If $\delta/(h^2\ell)\to\infty$, then $\mathfrak r\to0$ and
+$\mathbf A\to\mathbf A_2$. If $\delta/(h^2\ell)\to0$, then
+$\mathfrak r\to\infty$ and (452.9) holds.
+
+In particular the path $\delta=a^2=h^2$ has
+$y=2\ell-L$, $\mathfrak r=2\ell-L\to\infty$ and
+
+$$
+\begin{gathered}
+A_0=\frac{16}{5}\ell+\frac{26}{5}
+       -\frac85(2L^2+L)+o(1),\qquad
+A_1\to\frac{14}{5},\qquad C_\varepsilon\to-\frac{8\varepsilon}{5},\\
+\frac{w^*\mathbf A_{a,h^2}^{\varepsilon}w}
+ {w^*\mathbf A_2^{\varepsilon}w}
+ \sim\frac8{13}\ell\longrightarrow\infty
+ \quad\text{for }w=(1,0).
+\tag{452.11}
+\end{gathered}
+$$
+
+The uniform lower comparison (452.2) and this failure of every uniform
+finite upper comparison therefore coexist.
+
+*Proof.* If $\delta/(h^2\ell)\to d\in(0,\infty)$, then
+$y=2\ell-\log\ell-\log(2d)+o(1)$ and
+$\mathfrak r=h^2y/\delta\to2/d$.
+If the ratio tends to infinity, then eventually $\delta\ge h^2\ell$,
+so $0<y\le2\ell$ and $\mathfrak r\le2h^2\ell/\delta\to0$.
+If the ratio tends to zero, then eventually $\delta\le h^2\ell$,
+so $y\ge2\ell-\log(2\ell)$ and
+$\mathfrak r\ge(2-o(1))h^2\ell/\delta\to\infty$.
+Equation (452.11) is (451.9), or follows directly by expanding (452.4)
+with $h^2y^3\to0$ and $k=2L^2h^2+O(h^4)$. $\square$
+
+The physical compression and normalization can be recorded without a
+change of class. Put $R_w=|w_0|^2+|w_1|^2$, $N=5(1+\delta^2)$,
+$N_t=N+2t^2R_w$ and
+$\rho_t=(B_\delta+tH(w))^2/N_t$. For every fixed $\delta>0$ and $w$,
+all $|t|\sqrt{R_w}<\delta$ give faithful roots. The weighted prefix
+trace kills $H(w)$ exactly, so the genuine compression has
+$\tau_\delta=\operatorname{diag}(\delta^2,1)/(1+\delta^2)$ and weight
+$b_t=N/N_t$. As in (451.14), homogeneity gives
+
+$$
+N_t[ E_p(\rho_t)-b_tE_p^W(\tau_\delta)]
+ =\mathcal E_p(B_\delta+tH(w))-\mathcal E_p(B_\delta).
+\tag{452.12}
+$$
+
+Thus the half-Hessian of this actual energy remainder is
+$\mathbf A_{a,\delta}^{\varepsilon}/N$ for both exponents, and the
+same relative comparison holds. At the common normalized base and
+direction $B_\delta/\sqrt N$, $H(w)/\sqrt N$, the homogeneous half-Hessian
+is also $\mathbf A/N$. All spectral constants (452.8)–(452.11) refer to
+$\mathbf A$ itself; in particular the joint limit $14/5$ becomes
+$14/25$ after this common division by $N\to5$.
+For completeness, the coefficient of $t^2$ in the standalone
+density-normalized energy $E_p(\rho_t)$ is instead
+
+$$
+\frac1Nw^*\bigl(\mathbf A_{a,\delta}^{\varepsilon}
+              -2E_p^W(\tau_\delta)I\bigr)w.
+\tag{452.13}
+$$
+
+This formula accounts explicitly for the moving mass factor in that
+different curvature convention. No spectrum-independent radius for
+the finite-$t$ Taylor remainder is needed or asserted.
+
+The exact sharp coefficient at the actual cap is still
+
+$$
+\alpha_p^*(\log4)
+ =\frac{pp'\sinh((\log4)/(2p))\sinh((\log4)/(2p'))}
+ {\log4\,\sinh((\log4)/2)}
+ =\frac{P}{6\log2}.
+$$
+
+The energy Hessian comparison is not a proof of the full sharp deficit
+inequality. The local positive-deficit statements proved in §451 retain
+their stated radii and scopes.
+
+The relationship to Wu v1 is the following precise implication. Remark
+3.15 asks for (3.54), with (3.55), for **every** finite signed-spin
+system, **every** choice of its commutation signs, every collection
+$1\le\mu_j^4\le e^\beta$ with finite $\beta$, every $1<s<\infty$
+and every positive invertible observable $x$ in its signed-spin algebra:
+
+$$
+\mathcal E_{s,\tau_n^\varepsilon}(x)
+ \ge\alpha_s^*(\beta)\operatorname{Ent}_{s,\tau_n^\varepsilon}(x),
+\qquad
+\alpha_s^*(\beta)
+ =\frac{ss'\sinh(\beta/(2s))\sinh(\beta/(2s'))}
+ {\beta\sinh(\beta/2)},\quad \alpha_s^*(0)=\tfrac12.
+$$
+
+In the physical density convention this is
+$E_s(\rho)\ge\alpha_s^*(\beta)D(\rho\Vert\bigotimes_jd_{t_j})$
+for every positive invertible density, with
+$t_j=\log\mu_j^4\in[0,\beta]$. Wu states that the universal
+finite-system assertion implies Conjecture 3.14, namely, for every
+$q$-Araki-Woods Ornstein-Uhlenbeck semigroup with
+$\beta=\log\|A\|<\infty$, every $1<u\le v<\infty$ and time $t\ge0$,
+
+$$
+\|\Phi_t\|_{u\to v}\le1
+ \quad\Longleftrightarrow\quad
+e^{-2t}\le\frac{B_u(\beta)}{B_v(\beta)},\qquad
+B_u(\beta)=\frac{\sinh(\beta/(2u'))}{\sinh(\beta/(2u))},
+\quad B_u(0)=u-1.
+$$
+
+Wu already proves the crossing range $u\le2\le v$ and the tracial
+case. The argument here addresses the four real dimensions of independent
+complex suffix-bit-preserving prefix coherences in a two-qubit system
+at the fixed temperatures $\log4$, for either literal sign. It supplies
+neither arbitrary transverse Hermitian directions nor arbitrary inputs,
+dimensions, sign patterns or temperatures. Consequently it neither
+proves nor refutes the remaining universal (3.54)–(3.55) assertion or
+the exact-time conjecture. The failed upper reference is an energy
+Hessian obstruction and is not a counterexample to either external claim.
+
