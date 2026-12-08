@@ -1,0 +1,428 @@
+**Theorem 929.1 (Full bridge compression with bounded main environment and controlled source coherence).** Let the retained space be a qubit with coordinates $H,L$, and let the environment be $\mathcal E_M\oplus\mathcal E_T$, where $1\le n=\dim\mathcal E_M\le n_0$ and the tail dimension is arbitrary. Put
+$$
+ D_s=\operatorname{diag}(1,s),\qquad Q=D_s/(1+s),\qquad 0<s<1,
+$$
+and write the reference density in environmental block order as
+$$
+ H=(1+s)B=\begin{pmatrix}M&V^*\\V&N\end{pmatrix}\ge0,
+ \qquad H_0=M\oplus N,\qquad c=1-r.
+ \tag{929.1}
+$$
+Assume the exact physical identities
+$$
+ \operatorname{Tr}_{\rm env}M=cD_s,\qquad
+ \operatorname{Tr}_{\rm env}N=rD_s,\qquad
+ c\ge c_0>0,\qquad 0\le r\le K_0s.
+ \tag{929.2}
+$$
+The block $M$ may have arbitrary retained coherence. All four physical blocks $P_{T,\mu}VP_{M,\nu}$, with $\mu,\nu\in\{H,L\}$, are allowed. The positive spectra of $M,N,H$ and their physical diagonal blocks have no lower bound. Exact kernels and saturated references are allowed.
+
+Fix a compact set $\mathcal K$ of faithful qubit densities and a finite $L\ge0$. Consider a fixed family of $m\ge1$ source densities, each satisfying
+$$
+ \operatorname{supp}A\subseteq\operatorname{supp}B,\qquad
+ \operatorname{Tr}A_M=c,\qquad \operatorname{Tr}A_T=r,\qquad
+ \operatorname{Tr}_{\rm env}A=P\in\mathcal K,
+$$
+with environmental blocks and coherence condition
+$$
+ A=\begin{pmatrix}A_M&X\\X^*&A_T\end{pmatrix},\qquad
+ A^d=A_M\oplus A_T,\qquad
+ \|\sqrt A-\sqrt{A^d}\|_2\le L\sqrt\Delta,
+ \quad \Delta=D(A\Vert B)-D(P\Vert Q).
+ \tag{929.3}
+$$
+For every integer $j\ge1$ and sufficiently small $s$, one environmental CPTP compressor $\mathcal C$ and one isometric environmental decoder $\mathcal J$ work for the whole family, with
+$$
+ d_j\le n+8nj+4nm+1,\qquad
+ \dim\mathcal H'=2d_j\le2n+16nj+8nm+2.
+ \tag{929.4}
+$$
+The reference part of the kept space depends only on $B$, its splitting and $j$. The source part retains the cross spans of the fixed family. Both retained marginals, both sector masses, and the reference identities (929.2) are exact after compression. Put
+$$
+ \begin{aligned}
+ A'&=\mathcal C(A),\qquad B'=\mathcal C(B),\\
+ R&=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt B,\qquad
+ R'=\mathcal R_{B'}(P),\\
+ \Delta'&=D(A'\Vert B')-D(P\Vert Q),\qquad
+ E_{\rm res}=\|(A-R)-\mathcal J(A'-R')\|_1.
+ \end{aligned}
+$$
+Then $0\le\Delta'\le\Delta$, and the same maps satisfy
+$$
+ \begin{aligned}
+ E_{\rm res}&\le C(j^{-1}+\sqrt r+\sqrt\Delta)\sqrt\Delta
+          &&(0\le\Delta\le1),\\
+ E_{\rm res}&\le C(j^{-1}+\sqrt r)
+          &&(\Delta\ge0),\\
+ E_{\rm res}&\le C\sqrt{j^{-1}+\sqrt r}\,\sqrt\Delta
+       \le C(j^{-1/2}+r^{1/4})\sqrt\Delta
+          &&(\Delta\ge0).
+ \end{aligned}
+ \tag{929.5}
+$$
+The constants depend only on $n_0,K_0,c_0,\mathcal K,L$. They are independent of every positive reference spectral floor, tail dimension, loss and number of labels. The absolute and fidelity constants can be chosen independently of $L$. For root fidelity,
+$$
+ \mathsf F(A,\mathcal J(A'))\ge1-r,\qquad
+ \mathsf F(R,\mathcal J(R'))\ge1-C(r+j^{-2}).
+ \tag{929.6}
+$$
+
+*Proof.* We first establish estimates applicable to every bridge orientation. Fix a source label for the estimates, while all reference constructions below are common to the labels. Write
+$$
+ S=\sqrt H,\qquad S_0=\sqrt{H_0},\qquad U=S-S_0,\qquad
+ Y=\sqrt M,\qquad \bar B=H_0/(1+s).
+$$
+Environmental pinching gives
+$$
+ 0\le\bar\Delta
+ :=D(A^d\Vert\bar B)-D(P\Vert Q)\le\Delta.
+$$
+For $r>0$, define $\rho_M=A_M/c$, $\rho_T=A_T/r$, $\sigma_M=M/[c(1+s)]$, $\sigma_T=N/[r(1+s)]$, with retained source marginals $P_M,P_T$. Each $\sigma_\nu$ has retained marginal $Q$, and $cP_M+rP_T=P$. Exact entropy subtraction gives
+$$
+ \begin{aligned}
+ \bar\Delta&=cf_M+rf_T,\\
+ f_\nu&=D(\rho_\nu\Vert\sigma_\nu)-D(P_\nu\Vert Q)
+                 +D(P_\nu\Vert P)\ge0.
+ \end{aligned}
+ \tag{929.7}
+$$
+The finite-dimensional support inclusion implies $A\le uB$ for some finite $u$, and pinching supplies the corresponding conditional support inclusions. Thus all displayed entropies are finite on their indicated supports.
+
+The supported amplitude estimate from the proof of §909, applied to $(A,B)$ and $(A^d,\bar B)$, gives
+$$
+ \|\sqrt A-\sqrt P D_s^{-1/2}S\|_2\le C\sqrt\Delta,\qquad
+ \|\sqrt{A^d}-\sqrt P D_s^{-1/2}S_0\|_2\le C\sqrt{\bar\Delta}.
+$$
+The triangle inequality, (929.3), compact faithfulness of $P$, and adjoint invariance give
+$$
+ \|D_s^{-1/2}U\|_2=\|UD_s^{-1/2}\|_2\le C\sqrt\Delta.
+ \tag{929.8}
+$$
+The mass-one Gibbs comparison in §913 applies because $B$ and $\bar B$ have actual marginal $Q$. To check the loss bound, form the supported Gibbs operator $Z_B=\exp_{\operatorname{supp}B}(\log B+\log P-\log Q)$ and put $z_B=\operatorname{Tr}Z_B$. The Gibbs identity is $\Delta=D(A\Vert Z_B/z_B)-\log z_B$. Section 913 gives $z_B\le1$, so $1-z_B\le-\log z_B\le\Delta$. The same calculation for $(A^d,\bar B)$ pays its Gibbs gap by $\bar\Delta$. Consequently
+$$
+ \|P_LSP_H\|_2+\|P_LS_0P_H\|_2\le C\sqrt{s\Delta}.
+ \tag{929.9}
+$$
+Here $P_\nu=P_{M,\nu}+P_{T,\nu}$. Both inequalities hold with all four reference bridges present.
+
+Let $L_0=P_{M,L}$ and $H_M=P_{M,H}$. Write
+$$
+ M_d=c\operatorname{diag}(D_H,sD_L),\qquad
+ \widehat D=\operatorname{diag}(D_H,D_L),\qquad
+ B_0=L_0YL_0,\qquad Z=H_MYL_0.
+$$
+Both $D_H,D_L$ are environmental densities, possibly singular. The physical low trace and (929.9) imply
+$$
+ 0\le B_0\le\sqrt{cs}\,I,\qquad
+ \|Z\|_2\le C\sqrt{s\Delta},\qquad
+ \|[Y,L_0]\|_2\le C\sqrt{s\Delta}.
+ \tag{929.10}
+$$
+The blockwise Powers–Størmer calculation in (927.9) uses only these facts and yields
+$$
+ \|(Y-\sqrt{M_d})D_s^{-1/2}\|_2
+ =\|D_s^{-1/2}(Y-\sqrt{M_d})\|_2\le C\sqrt\Delta.
+ \tag{929.11}
+$$
+Indeed each squared diagonal root error is at most $\|Z\|_2^2$, and the off-diagonal errors have the same scale. Restricting the amplitude estimate at $(A^d,\bar B)$ to the main block now gives
+$$
+ \|\sqrt{A_M}-\sqrt c\sqrt P\widehat D^{1/2}\|_2\le C\sqrt\Delta.
+$$
+Comparison with the adjoint through $\sqrt{A_M}$, and expansion of $[P,T]$ through $[\sqrt P,T]$, prove
+$$
+ \|[P,\widehat D^{1/2}]\|_2\le C\sqrt\Delta.
+ \tag{929.12}
+$$
+The lower bound on $c$ is absorbed in $C$.
+
+The full low-input bridge has the physical small scale
+$$
+ \|VL_0\|_2\le Cs\sqrt\Delta\qquad(\Delta\le1).
+ \tag{929.13}
+$$
+To verify every output component, squaring $S$ gives
+$$
+ P_{T,H}VL_0=P_{T,H}(S_{HH}S_{HL}+S_{HL}S_{LL})L_0.
+$$
+The two diagonal factors used here have norms at most $\sqrt r$ and $\sqrt s$, by the physical high tail and total low traces. Equation (929.9) and $r\le K_0s$ bound this expression by $Cs\sqrt\Delta$. For the low output, environmental block diagonality of $(S_0)_{LL}$ gives the exact identity
+$$
+ \begin{aligned}
+ P_{T,L}VL_0
+ &=P_{T,L}S_{LH}S_{HL}L_0
+   +P_{T,L}\big(S_{LL}^2-(S_0)_{LL}^2\big)L_0,\\
+ S_{LL}^2-(S_0)_{LL}^2
+ &=S_{LL}U_{LL}+U_{LL}(S_0)_{LL}.
+ \end{aligned}
+$$
+The first term costs $Cs\Delta$. Each diagonal root factor in the second line has norm at most $\sqrt s$, and (929.8) bounds $\|U_{LL}\|_2$ by $C\sqrt{s\Delta}$. This proves (929.13).
+
+The full high-input bridge satisfies
+$$
+ \|VH_M\|_2\le C\sqrt\Delta.
+ \tag{929.14}
+$$
+Use $H-H_0=SU+US_0$ and take its tail-main block. The first term has norm at most $\sqrt{(1+s)r}\,\|UH_M\|_2$. In the second term split $YH_M$ into its physical high and low components. Their operator norms are at most $\sqrt c$ and $\sqrt{cs}$, and (929.8) bounds $U$ on the two input sectors by $C\sqrt\Delta$ and $C\sqrt{s\Delta}$. This proves (929.14), including the high-to-high bridge.
+
+Positivity also gives, for every main vector $x$,
+$$
+ \|Vx\|\le\sqrt{\|N\|}\,\|Yx\|,\qquad
+ \|N\|\le(1+s)r.
+ \tag{929.15}
+$$
+For each unit tail vector $z$, positivity bounds $|\langle z,Vx\rangle|^2$ by $\langle x,Mx\rangle\langle z,Nz\rangle$. Taking the supremum proves (929.15) directly, including kernels.
+
+We next construct a basis adapted to the low spectrum of $Y$. This construction uses reference data alone. Set
+$$
+ \epsilon_n=\frac1{8n+4}.
+$$
+There is a $\tau\in[2\sqrt s,3\sqrt s]$ at distance at least $\epsilon_n\sqrt s$ from $\operatorname{spec}Y$. Indeed $Y$ has at most $2n$ eigenvalues counted with multiplicity, and the union of the open intervals of radius $\epsilon_n\sqrt s$ about them has length at most $4n\epsilon_n\sqrt s<\sqrt s$. Choose one such $\tau$ by a fixed reference-only rule, and put
+$$
+ F=1_{[0,\tau)}(Y),\qquad T=FL_0F\big|_{\operatorname{ran}F}.
+$$
+Across $F$ and $I-F$ the spectral separation is at least $2\epsilon_n\sqrt s$. In a $Y$ eigenbasis, the entries of $FL_0(I-F)$ are the corresponding commutator entries divided by eigenvalue differences. Thus
+$$
+ \|FL_0(I-F)\|_2\le C_n\sqrt\Delta,\qquad
+ T-T^2=FL_0(I-F)L_0F\ge0,
+ \quad \|T-T^2\|\le C_n\Delta.
+ \tag{929.16}
+$$
+Round the positive contraction $T$ at $1/2$ and define
+$$
+ F_L=1_{[1/2,1]}(T),\qquad F_H=F-F_L.
+$$
+These are orthogonal projections inside $F$, defined for every reference. Choose a fixed $\delta>0$, depending only on the allowed constants, so that the right side of the last inequality in (929.16) is at most $3/16$ whenever $\Delta\le\delta$. We also require $\delta\le1$. For such a loss, the spectrum of $T$ is contained in $[0,1/4]\cup[3/4,1]$, and its distance from $\{0,1\}$ is at most $2C_n\Delta$. For unit vectors in the indicated ranges this gives
+$$
+ \|H_Me\|\le C_n\sqrt\Delta\quad(e\in\operatorname{ran}F_L),\qquad
+ \|L_0e\|\le C_n\sqrt\Delta\quad(e\in\operatorname{ran}F_H).
+ \tag{929.17}
+$$
+For example $\|L_0e\|^2=\langle e,Te\rangle$ on $F$, which proves both assertions.
+
+Let $Y_F=FYF|_{\operatorname{ran}F}$. Since $F$ commutes with $Y$,
+$$
+ [Y_F,T]=F[Y,L_0]F.
+$$
+In a $T$ eigenbasis, the two spectral groups have separation at least $1/2$. Dividing the cross entries by their $T$ eigenvalue differences proves
+$$
+ \|[Y_F,F_L]\|_2\le2\|[Y_F,T]\|_2\le C_n\sqrt{s\Delta}.
+$$
+Define the positive operator on $F$
+$$
+ \overline Y=F_HYF_H+F_LYF_L.
+$$
+Then
+$$
+ \|\overline Y\|\le3\sqrt s,\qquad
+ \|Y_F-\overline Y\|\le C_n\sqrt{s\Delta},\qquad
+ \|Y_F^2-\overline Y^2\|\le C_n s\sqrt\Delta.
+ \tag{929.18}
+$$
+The last bound follows from the exact difference-of-squares expansion and $\|Y_F\|,\|\overline Y\|\le3\sqrt s$.
+
+Choose an orthonormal eigenbasis of $\overline Y$ compatible with $F_H,F_L$. For a basis vector $e$ with eigenvalue $b\ge0$, put $a=\|H_Me\|$ and $\ell=\|L_0e\|$. Equations (929.18) give
+$$
+ 0\le b\le3\sqrt s,\qquad
+ \|Ye-be\|\le C_n\sqrt{s\Delta},\qquad
+ \|(M-b^2)e\|\le C_n s\sqrt\Delta.
+ \tag{929.19}
+$$
+For any unit vector obeying the middle bound, including these adapted vectors, the exact physical diagonal identities give
+$$
+ \begin{aligned}
+ w(e)^2&:=\|\widehat D^{1/2}D_s^{-1/2}e\|^2
+   =c^{-1}\big(\|YH_Me\|^2+s^{-2}\|YL_0e\|^2\big),\\
+ \|YP_{M,\nu}e\|&\le b\|P_{M,\nu}e\|+C_n\sqrt{s\Delta},\\
+ w(e)&\le C_n\left[b(a+\ell/s)+\sqrt{\Delta/s}\right].
+ \end{aligned}
+ \tag{929.20}
+$$
+The middle line follows by commuting $Y$ past the physical projection and using (929.10) and (929.19).
+
+Embed main and tail vectors in the original joint space and define
+$$
+ R_e=Ve+(M-b^2)e=(H-b^2)e.
+$$
+For an adapted vector in $F_L$, (929.15), (929.17) and (929.20) imply
+$$
+ \|VH_Me\|\le C\sqrt r\,\|YH_Me\|
+ \le C_n\sqrt r\big(ba+\sqrt{s\Delta}\big)
+ \le C_n s\sqrt\Delta.
+$$
+Combining this with (929.13) and (929.19) yields $\|R_e\|\le C_n s\sqrt\Delta$. For an adapted vector in $F_H$, (929.15) and $\|Ye\|\le3\sqrt s$ give $\|Ve\|\le C s$. The defect in (929.19) is at most $C_n s$ when $\Delta\le\delta$. Equations (929.13)–(929.14) give additionally $\|R_e\|\le C_n\sqrt\Delta$. Hence
+$$
+ \begin{aligned}
+ \|R_e\|&\le C_n s\sqrt\Delta &&(e\in F_L),\\
+ \|R_e\|&\le C_n\min\{s,\sqrt\Delta\} &&(e\in F_H),\\
+ (a+\ell/s)\|R_e\|&\le C_n\sqrt\Delta &&(e\in F_L\cup F_H).
+ \end{aligned}
+ \tag{929.21}
+$$
+For the last line, use the first bound on $F_L$. On $F_H$, use the $\sqrt\Delta$ bound for the factor $a$, and the $s$ bound together with $\ell\le C_n\sqrt\Delta$ for the factor $\ell/s$.
+
+We now specify both rational sets. First take an actual orthonormal eigenbasis $u_i$ of $M$ on its positive support, with eigenvalues $\lambda_i>0$. Keep both environmental components of the tail projections of
+$$
+ \left(\frac{\lambda_i}{\lambda_i+H}\right)^k Vu_i,
+ \qquad 0\le k<j.
+ \tag{929.22}
+$$
+There are at most $2n$ vectors $u_i$, giving at most $4nj$ tail environmental directions. For every adapted basis vector $e$ above with $b>0$, also keep both environmental components of the tail projections of
+$$
+ \left(\frac{b^2}{b^2+H}\right)^k R_e,
+ \qquad 0\le k<j.
+ \tag{929.23}
+$$
+There are at most $2n$ such vectors, giving at most another $4nj$ directions. Each set consists of powers through degree $j-1$ in its own rational variable. Both sets are part of the same kept space.
+
+Keep the whole main environment. For each of the $m$ sources keep both environmental components of $\operatorname{ran}X^*$, which costs at most $4n$ directions per source. Let $\Pi$ be the resulting environmental projection. Compress its orthogonal complement to one flag using the environmental map
+$$
+ \mathcal C_E(T)=\Pi T\Pi+
+       \operatorname{Tr}((I-\Pi)T)|*\rangle\langle*|.
+ \tag{929.24}
+$$
+The flag is in the compressed tail. Decode by including the kept space and mapping the flag to a fixed unit vector in the discarded environment. If the complement is zero, omit the flag and use the identity. This gives a CPTP compressor and an isometric decoder, and proves (929.4). For $r=0$, positivity removes the tail and both source and reference cross blocks, and the identity on the main environment proves all conclusions directly.
+
+The main blocks and source cross blocks survive decoding exactly. The environmental channel preserves the full retained marginals and each sector marginal. In particular the compressed tail reference still has actual retained marginal $rD_s$ in unnormalized coordinates. Applying the channel to $A\le uB$ preserves support inclusion. Entropy data processing yields $0\le\Delta'\le\Delta$. Compression commutes with environmental main-tail pinching. Affinity monotonicity, as proved in Lemma 927.2, gives
+$$
+ \|\sqrt{A'}-\sqrt{(A')^d}\|_2
+ \le\|\sqrt A-\sqrt{A^d}\|_2\le L\sqrt\Delta.
+ \tag{929.25}
+$$
+Thus the compressed versions of (929.7)–(929.14) hold with upper bounds expressed in the original $\Delta$. Their conditional and Gibbs losses are at most $\Delta'\le\Delta$. This verifies every coherence hypothesis used for the compressed estimates.
+
+Let $E_M$ denote the joint main inclusion and let $\iota$ be the decoded joint isometry. Set
+$$
+ \mathscr E=SE_M-\iota S'E_M,
+ \qquad S'=\sqrt{(1+s)B'}.
+$$
+Positivity gives $V\ker M=0$, so $H$ and its compressed version have zero root columns at these embedded kernel vectors. The $k=0$ columns in (929.22) retain the entire bridge range, since the positive $u_i$ span the complement of that kernel. Every $R_e$ in (929.23) is therefore fully kept, including its main component. Its compressed vector is exactly $(H'-b^2)e$.
+
+Each matched rational step solves $(q+H)y=qx$ with $q>0$. The input and the solution lie in the kept joint space, and projection gives the compressed equation. The flag is uncoupled and has zero component. Positivity of $q+H'$ gives uniqueness. Induction proves exact matching of both sets through degree $j-1$.
+
+For completeness, the uniform polynomial error used here is $A/j$ for one absolute constant $A$. For
+$$
+ \varphi(z)=\frac{\sqrt z}{\sqrt z+\sqrt{1-z}},
+$$
+the substitution $z=(1+\cos\theta)/2$ gives $f(\theta)=\cos(\theta/2)/(\cos(\theta/2)+\sin(\theta/2))$ on $[0,\pi]$. This function has bounded second derivative and finite endpoint first derivatives. Two integrations by parts bound its cosine coefficients by $A_0/k^2$. The cosine tail from $k=j$ is at most $A_1/j$ for $j\ge2$, and the constant approximation treats $j=1$. The cosine truncation is a polynomial of degree at most $j-1$ in $z$.
+
+The exact identities
+$$
+ (S-\sqrt{\lambda_i})u_i=(S+\sqrt{\lambda_i})^{-1}Vu_i,
+ \qquad
+ (S-b)e=(S+b)^{-1}R_e
+$$
+and their compressed versions, together with
+$$
+ \frac{q^{1/2}}{q^{1/2}+\sqrt x}
+       =\varphi\left(\frac q{q+x}\right),
+$$
+therefore give
+$$
+ \|\mathscr E u_i\|\le\frac{2A\|Vu_i\|}{j\sqrt{\lambda_i}},
+ \qquad
+ \|\mathscr E e\|\le\frac{2A\|R_e\|}{jb}\quad(b>0).
+ \tag{929.26}
+$$
+The factor two accounts for the two approximation remainders. The matched polynomial terms cancel exactly. All these estimates remain valid in the final enlarged kept space.
+
+The first set and (929.15) give, for every loss,
+$$
+ \|\mathscr E\|_{\rm op}\le\|\mathscr E\|_2
+       \le C\sqrt{nr}/j,
+ \qquad \|\mathscr EF\|_{\rm op}\le C\sqrt{nr}/j.
+ \tag{929.27}
+$$
+Here the Hilbert–Schmidt sum has at most $2n$ nonzero columns. For the adapted soft basis, multiply the first term $C_n b(a+\ell/s)$ in (929.20) by the second estimate in (929.26), and use (929.21). Multiply the additive term $C_n\sqrt{\Delta/s}$ by (929.27) and use $r/s\le K_0$. This proves
+$$
+ w(e)\|\mathscr E e\|\le C_n\sqrt\Delta/j
+ \quad\text{for every adapted soft basis vector}.
+ \tag{929.28}
+$$
+At $b=0$ the first term in (929.20) is zero, so (929.27) alone proves the same bound. This includes a zero eigenvalue of $\overline Y$ whose vector has a nonzero main defect.
+
+Complete this basis by actual $Y$ eigenvectors in $I-F$. For such a unit vector $e$ write $Ye=be$, $b\ge\tau\ge2\sqrt s$, $a=\|H_Me\|$, $\ell=\|L_0e\|$. The physical low equation is
+$$
+ (b-B_0)L_0e=Z^*H_Me.
+$$
+Since $B_0\le\sqrt{cs}\,I\le\sqrt s\,I$, it follows that
+$$
+ b\ell\le2\|Z\|a\le C\sqrt{s\Delta}\,a.
+ \tag{929.29}
+$$
+Equation (929.20) holds for this exact eigenvector as well. The first estimate in (929.26) applies with $\lambda=b^2$. Its additive weighted term costs $C_n\sqrt\Delta/j$ by $\|Ve\|/b\le C\sqrt r$. For its other term it suffices to bound $(a+\ell/s)\|Ve\|$. The contribution of $VL_0e$ is at most
+$$
+ Cs\sqrt\Delta\,(a+\ell/s)\ell\le2C\sqrt\Delta.
+$$
+The high contribution with coefficient $a$ is bounded by (929.14). For the remaining high contribution, (929.15), the exact eigenvector equation, and (929.10) give
+$$
+ \begin{aligned}
+ \frac\ell s\|VH_Me\|
+ &\le C\sqrt r\,\frac\ell s
+          \big(ba+\sqrt{s\Delta}\big)\\
+ &\le C\sqrt{r/s}\,\sqrt\Delta\,(a^2+\ell)
+ \le C\sqrt\Delta.
+ \end{aligned}
+ \tag{929.30}
+$$
+This proves (929.28) for every hard basis vector too. The adapted soft vectors and the hard exact eigenvectors together form one orthonormal basis of the whole main joint space. Their weighted errors have been established for $\Delta\le\delta$.
+
+We now compare the actual residuals. Put
+$$
+ G=SD_s^{-1/2}\sqrt P,\qquad
+ \bar G=S_0D_s^{-1/2}\sqrt P,
+ \qquad R=GG^*,\qquad \bar R=\bar G\bar G^*.
+$$
+Equation (929.8) bounds $\|G-\bar G\|_2$ by $C\sqrt\Delta$. The actual main input factors each have squared norm $c$ and the tail input factors each have squared norm $r$. For example
+$$
+ \|GP_T\|_2^2
+ =\operatorname{Tr}\big(PD_s^{-1/2}ND_s^{-1/2}\big)=r.
+$$
+These identities also hold for $\bar G$ and for the compressed factors. Consequently each tail Gram increment costs $C\sqrt{r\Delta}$ and each quadratic main increment costs $C\Delta$.
+
+The main linear increment before adding its adjoint is exactly
+$$
+ \mathcal L=UE_MD_s^{-1/2}P D_s^{-1/2}Y E_M^*.
+$$
+Equations (929.8), (929.11) and Schatten Hölder replace $D_s^{-1/2}Y$ by $\sqrt c\,\widehat D^{1/2}$ at cost $C\Delta$. Equation (929.12) commutes $P$ past $\widehat D^{1/2}$ at the same cost. The resulting expression is
+$$
+ \mathcal L_0=\sqrt c\,UE_MD_s^{-1/2}\widehat D^{1/2}PE_M^*.
+ \tag{929.31}
+$$
+The compressed replacements cost $C\Delta$ using (929.25). The main baseline $Y$ is unchanged. Thus the decoded difference in (929.31) contains $\mathscr E$ with coefficient $D_s^{-1/2}\widehat D^{1/2}P$. For each vector $e$ of the combined basis, its coefficient row has norm at most
+$$
+ \|P\widehat D^{1/2}D_s^{-1/2}e\|\le w(e).
+$$
+Summing the rank-one trace norms over at most $2n$ vectors and using (929.28) gives
+$$
+ \|\mathcal L_0-\mathcal J(\mathcal L_0')\|_1
+       \le C_n\sqrt\Delta/j\qquad(\Delta\le\delta).
+ \tag{929.32}
+$$
+This calculation accounts for the order of every retained and environmental factor in the coherent case.
+
+The pinched main source residual cancels exactly because the full main environment is kept. Each source cross block also cancels exactly by construction. To bound the pinched tail residual, use (929.7). Choose $\varepsilon>0$ so that the trace-norm $\varepsilon$ neighborhood of $\mathcal K$ among densities is compact and faithful. If $\|P_T-P\|_1\le\varepsilon$, apply the supported amplitude estimate to $(\rho_T,\sigma_T)$ with actual retained source marginal $P_T$. Its trace residual is bounded by the square root of its conditional loss. The Petz channel for $\sigma_T$ is trace preserving because $Q$ is faithful. Its contractivity and Pinsker pay the input change $P_T\mapsto P$. Therefore
+$$
+ \|A_T-\bar R_T\|_1\le Cr\sqrt{f_T}\le C\sqrt{r\Delta}.
+ \tag{929.33}
+$$
+If $\|P_T-P\|_1>\varepsilon$, then $D(P_T\Vert P)\ge\varepsilon^2/2$ and the trivial estimate $2r$ proves the same bound. This covers singular conditional source marginals. The compressed tail obeys the same argument, with its own conditional states and loss at most $\Delta$.
+
+Combining (929.32)–(929.33), their adjoints, the tail Gram increments and the main quadratic increments proves
+$$
+ E_{\rm res}\le C(j^{-1}+\sqrt r+\sqrt\Delta)\sqrt\Delta
+       \qquad(\Delta\le\delta).
+ \tag{929.34}
+$$
+Every bound is undivided and includes $\Delta'=0$.
+
+The first rational set also supplies the absolute estimate and fidelities for the same maps. Equation (929.27), followed by the actual physical input weight, gives
+$$
+ \|G_M-\iota G_M'\|_2
+ \le\frac{C\sqrt{nr/s}}j\le C\sqrt n/j.
+ \tag{929.35}
+$$
+Embed the compressed auxiliary input space by the same decoder. The two tail factors each have norm $\sqrt r$, so their difference has norm at most $2\sqrt r$. These normalized return factors are purifications of $R$ and $\mathcal J(R')$ with squared distance at most $C(n/j^2+r)$. Hence their root fidelity is at least $1-C(n/j^2+r)$ and their trace difference is at most $C(\sqrt n/j+\sqrt r)$. The kept-projection Kraus operator has source success mass $\operatorname{Tr}A\Pi\ge c$, giving source root fidelity at least $c$ and source trace error at most $2\sqrt{1-c^2}\le C\sqrt r$. For bounded $n$ this proves (929.6) and the absolute estimate in (929.5). This argument uses positivity and the first rational set, so its constants are independent of $L$.
+
+For $\delta\le\Delta\le1$, write $d=j^{-1}+\sqrt r$. The absolute estimate implies $E_{\rm res}\le C d\le C\delta^{-1/2}d\sqrt\Delta$. Together with (929.34) this proves the first line of (929.5) throughout $0\le\Delta\le1$, with an enlarged allowed constant. For $d\le1$, split at $\Delta=d$. The small-loss estimate gives $E_{\rm res}/\sqrt\Delta\le C(d+\sqrt d)\le2C\sqrt d$ below this point. The absolute estimate gives $E_{\rm res}/\sqrt\Delta\le Cd/\sqrt\Delta\le C\sqrt d$ above it. For $1<d\le2$, split at $\Delta=1$ and use $d+1\le3\sqrt d$ and $d\le\sqrt2\sqrt d$. At zero loss, Petz equality gives both residuals zero, also following from the undivided estimates. Finally $\sqrt{j^{-1}+\sqrt r}\le j^{-1/2}+r^{1/4}$. This proves (929.5).
+
+The threshold, rounded projections, adapted basis and both rational sets were defined for every reference before choosing a verification case. These reference constructions contain no source loss or source label. The source contribution to the kept space consists of the cross spans of the fixed family. Smallness of $\Delta$ was used to verify the estimates for those same maps. All identities at zero eigenvalues were treated on the actual physical space, and every resolvent used a strictly positive scalar shift. This completes the proof. $\square$
+
