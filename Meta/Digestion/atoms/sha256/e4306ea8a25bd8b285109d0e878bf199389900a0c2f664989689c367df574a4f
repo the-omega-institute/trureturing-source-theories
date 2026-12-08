@@ -1,0 +1,16 @@
+**Proposition 992.4 (Physical examples and the sharp collective profile).** The two-value class in Corollary 992.2 includes a faithful retained-qubit experiment with a noncommuting source and a strictly negative real spectral weight of Theorem 38.1. It also includes a retained-qutrit example with nontracial $Q$ and scalar environmental commutant. In the two-value class the linear coefficient four, the nonlinear one-copy profile $4(1-e^{-\Delta})$, and the finite-copy profile in (992.1) are sharp in the limits specified below.
+
+*Proof.* For the first example take two flags of weights $4/7,3/7$ and conditional qubit densities with Bloch vectors $(3/10,0,2/5)$ and $(-2/5,0,3/10)$. Their normalized eigenvalues are $3/4,1/4$. Their true mean $Q$ is diagonal with entries $19/28,9/28$. Take $P$ to be the pure state of $(1,-1)/\sqrt2$. For the joint reference eigenvalue $3/7$ in flag one and the product reference eigenvalue $(9/28)(4/7)$, the real spectral weight is
+$$
+\frac47\left(\frac12\cdot\frac1{10}-\frac12\cdot\frac3{10}\right)=-\frac2{35}.
+$$
+All four joint reference eigenvalues are distinct, and all four product reference eigenvalues are distinct. The two spectral projectors here are therefore the full projectors at their stated values.
+
+For the quantum qutrit example take a qubit environment of state $I/2$ and $M=I/4+\Pi/2$, where $\Pi$ projects onto $(|0,0\rangle+|1,1\rangle)/\sqrt2$ on the first two retained levels. Its environmental marginal is $I_E$. The retained mean is $\operatorname{diag}(3/8,3/8,1/4)$. Any environmental Hermitian matrix commuting with $M$ must preserve the maximally entangled line and is therefore scalar. A source superposing levels $0$ and $2$ does not commute with this retained mean.
+
+For sharpness use the two-flag experiment of Proposition 990.3 with $\kappa=1$. Take $0<|t|<1$ and $P=|e_0\rangle\langle e_0|$. The conditionals $D_\pm=Q\pm t\sqrt{qh}X$ have the same two eigenvalues $\lambda_\pm$, with $\lambda_++\lambda_-=1$. In each flag the ordinary return has the original weight and is pure, with amplitude $D_\pm^{1/2}e_0/\sqrt q$. The squared magnitude of the coefficient at $e_1$ in either flag is
+$$
+b_q(t)^2=\frac{t^2h}{(\sqrt{\lambda_+}+\sqrt{\lambda_-})^2}.
+$$
+This follows from the degree-one interpolation of the square root. For each $N$ the half trace distance is exactly $\sqrt{1-(1-b_q(t)^2)^N}$, since every flag word has the same squared overlap. At fixed $t$, $q\downarrow0$ gives $b_q(t)^2\to t^2$ and $\Delta\to-\log(1-t^2)$ by Proposition 990.3. Thus the finite-copy and nonlinear one-copy bounds are attained in the limit for every fixed prescribed positive limiting loss, and the linear coefficient is sharp by letting $t\to0$. The same formula at $t_N^2=\lambda/N$, $q_N\downarrow0$, gives the limit $\sqrt{1-e^{-\lambda}}$ for $\lambda>0$. Indeed the normalized radial transforms converge to one at these parameters by the compact bound and weak convergence in Proposition 990.3, so $N\Delta\to\lambda$. The exact $b_q(t)$ formula gives $N b_{q_N}(t_N)^2\to\lambda$. $\square$
+
