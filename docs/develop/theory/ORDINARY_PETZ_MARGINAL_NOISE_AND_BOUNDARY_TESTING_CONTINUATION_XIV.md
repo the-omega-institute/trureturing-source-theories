@@ -2702,3 +2702,200 @@ Taking a prior average and optimizing the decision rule gives the
 risk estimate, as in Theorem 963.3. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 965. Sharp failure of the normalized Sylvester experiment under spectral collapse
+
+Use the actual both-marginal model (952.1), and the normalized
+Sylvester return $\widehat R$ of Theorem 963.3. Write $T$ for
+half-trace distance.
+
+**Theorem 965.1 (Sharp collective separation at collapsing retained spectra).**
+If $q_{\min}(Q)\to0$, $\eta\to0$ and $N\Delta\to\lambda\in(0,\infty)$
+in the physical both-marginal setting, then
+
+$$
+\limsup T(R^{\otimes N},\widehat R^{\otimes N})
+\le \sqrt{1-e^{-4\lambda}}.
+$$
+
+For every such $\lambda$ there is a faithful finite-dimensional
+family satisfying both actual marginals for which the limit equals
+this upper bound. The example uses a pure retained source.
+In particular, an error modulus for comparison to $\widehat R$
+that tends to zero with $\eta$ uniformly over the spectra fails
+at bounded nonzero $N\Delta$.
+
+*Proof of the upper bound.* Theorem 954.1 bounds the squared norms of
+both $M_B-M_0$ and $U=SD^{-1/2}\sqrt A$ by $(1+o(1))\Delta$ in
+this regime. For $U$ use the directional part of that theorem and
+$\mathcal E_D\le(1+\eta)\Delta$. The marginal cancellation in Theorem
+963.3 gives $\|M_0+U\|_2^2=1+\|U\|_2^2$, so normalizing it costs
+$O(\Delta)$ in Hilbert–Schmidt norm. Hence
+$\|M_B-\widehat M\|_2\le(2+o(1))\sqrt\Delta$. For unit amplitudes
+$1-|\langle M_B,\widehat M\rangle|^2\le
+\|M_B-\widehat M\|_2^2$. The absolute overlaps multiply under
+tensor powers. The pure-state half-trace formula and partial trace
+give the claimed upper limit.
+
+*Construction of the environment.* Let $\epsilon\downarrow0$ with
+$\epsilon\le10^{-3}$, and set
+$s=e^{-\pi/\epsilon}$, $r=1-s$ and $n=\lceil s^{-2}\rceil$.
+Let $J$ be the upper shift in dimension $n$ and use the coefficients
+$c_k$ of $(1-z)^{i\epsilon}$. Define
+
+$$
+Y=\frac{\operatorname{diag}(16^{j-n})_{j=1}^n}
+        {\left(\sum_{j=1}^n16^{2(j-n)}\right)^{1/2}},
+\qquad
+T_0=\sum_{k=0}^{n-1}c_k J^k,
+\qquad
+\widetilde T=T_0+\sum_{k=1}^{n-1}16^{-k}\overline{c_k}(J^*)^k .
+$$
+
+The matrix $\widetilde X=Y\widetilde T$ is Hermitian by the geometric
+choice of $Y$. The binomial product gives $|c_k|\le2\epsilon/k$
+for $k\ge1$. Relative to $Y$, conjugating by $Y^{-1/2}$ on both
+sides of $\widetilde X$ inserts $16^{-k/2}$ into each forward and
+backward coefficient. Thus
+$\|Y^{-1/2}\widetilde X Y^{-1/2}-I\|\le4\epsilon\log(4/3)$,
+and $\widetilde X>0$. Put $X=\widetilde X/\sqrt{\operatorname{Tr}\widetilde X^2}$.
+
+The analytic functions $(1-z)^{\pm i\epsilon}$ have sup norms
+at most $e^{\pi\epsilon/2}$ on the disk. The polynomial functional
+calculus for the nilpotent shift has the same bound for their
+truncated expansions, by the contraction inequality applied first
+to radial dilates and then by continuity. The two truncated
+expansions are inverses because $J^n=0$. Adding the backward
+coefficients costs at most $2\epsilon\log(16/15)$. It follows that
+$\widetilde T\widetilde T^*=I+O(\epsilon)$ in norm with absolute
+constant. Since $\operatorname{Tr}Y^2=1$, the normalization of
+$\widetilde X$ is also $1+O(\epsilon)$. Consequently,
+
+$$
+\operatorname{Tr}X^2=\operatorname{Tr}Y^2=1,
+\qquad Y^{-1}X^2Y^{-1}=I+O(\epsilon).
+\tag{965.1}
+$$
+
+For the normalized geometric vector $u$ proportional to
+$(1,r,\ldots,r^{n-1})^{\mathsf T}$, one has
+$\|J^ku-r^ku\|\le\sqrt{k}\,r^n$ because the discrepancy is
+supported on the last $k$ entries. The resulting norm error
+in evaluating $T_0u$ is bounded by
+$4\epsilon\sqrt n\,r^n+2\epsilon r^n/[n(1-r)]$, including the
+tail of the scalar series. This is $O(\epsilon)$ as $ns\ge s^{-1}$.
+Since $(1-r)^{i\epsilon}=-1$, the same estimate holds for
+$(Y^{-1}X)u+u$. The inverse of $Y^{-1}X$ has bounded norm by
+(965.1). Therefore
+
+$$
+C u=-u+O(\epsilon),\qquad C=X^{-1}Y .
+\tag{965.2}
+$$
+
+*Physical marginals and loss.* Let $m=\lambda_{\min}(Y)$ and take
+any $0<q\le(m\epsilon^2/100)^4$. Set $b=q^{3/2}$ and $q_H=1-q$.
+Take $Q=\operatorname{diag}(q,q_H)$, $P=|H\rangle\langle H|$, and
+$\tau=b|0\rangle\langle0|\oplus(1-b)Y^2$. Set $K=X^2-Y^2$ and define
+the physical joint state through the retained blocks
+
+$$
+\begin{aligned}
+B_{LL}&=qb|0\rangle\langle0|\oplus q(1-b)X^2,\\
+B_{HH}&=q_Hb|0\rangle\langle0|\oplus(1-b)(q_HY^2-qK),\\
+B_{LH}&=|w\rangle\langle0|,\qquad B_{HL}=B_{LH}^*,\\
+w&=\epsilon\sqrt{qq_Hb(1-b)}\,Yu.
+\end{aligned}
+$$
+
+The trace of $K$ and the environmental trace of the off-diagonal
+block are zero. Summing the diagonal blocks gives exactly $\tau$,
+and the retained marginal is exactly $Q$. Relative to $D=Q\otimes\tau$,
+the normalized diagonal displacement has norm $O(\epsilon)$ by
+(965.1). The normalized off-diagonal block has norm $\epsilon$.
+Thus $B$ is faithful for sufficiently small $\epsilon$ and its
+relative radius is $O(\epsilon)$.
+
+The subspace $\mathcal V=(|L\rangle\otimes\mathbb C^n)
+\oplus\mathbb C|H,0\rangle$ reduces $B$. Its physical block is
+
+$$
+G=\begin{pmatrix} Z^2&tZg\\ tg^* Z&t^2\end{pmatrix},
+\qquad
+Z=\sqrt{q(1-b)}X,\quad t=\sqrt{q_H b},\quad g=\epsilon C u.
+$$
+
+The range of $q$ gives $t/\lambda_{\min}(Z)=O(\epsilon^2)$.
+The actual return on $\mathcal V$ is $b|v\rangle\langle v|$,
+with $v=\sqrt G e_0/t$ and $e_0$ the last coordinate in this block.
+Writing the square root with blocks $K_1,k,k^*,d$ gives
+$K_1^2=Z^2-kk^*$, $(K_1+dI)k=tZg$ and $\|k\|^2+d^2=t^2$.
+The first and last equations give $K_1\succeq
+\sqrt{1-(t/\lambda_{\min}(Z))^2}\,Z$ by operator monotonicity.
+They also give $\|K_1-Z\|=O(t^2/\lambda_{\min}(Z))$, by the
+integral solution of the Sylvester equation for $K_1-Z$.
+The middle equation now yields $k/t=g+O(\epsilon^3)$ and
+$d/t=\sqrt{1-\|k/t\|^2}$. The conditional normalized Sylvester
+vector on $\mathcal V$ is
+
+$$
+\widehat v=
+\frac{(\epsilon J_1u,1)^{\mathsf T}}
+ {\sqrt{1+\epsilon^2\|J_1u\|^2}},
+\qquad
+J_1=(\sqrt{q(1-b)}Y+tI)^{-1}\sqrt{q(1-b)}Y .
+$$
+
+This is the exact entrywise Sylvester formula. We have
+$J_1=I+O(\epsilon^2)$, so (965.2) gives
+
+$$
+1-|\langle v,\widehat v\rangle|^2
+=(4+O(\epsilon))\epsilon^2 .
+\tag{965.3}
+$$
+
+Indeed the first components are $-\epsilon u+O(\epsilon^2)$ and
+$\epsilon u+O(\epsilon^3)$, and both final coordinates are positive
+and equal to $1-\epsilon^2/2+O(\epsilon^3)$.
+
+To compute the loss use the one-pole energy identity (952.8).
+The input column $|H,0\rangle$ is the only source column of the
+cross displacement. Its Sylvester reading squared is
+$b\epsilon^2\|J_1u\|^2$. All ratios of its input pole to its
+output poles in $D$ are $O(\epsilon^2)$. For the debt function
+$h_x(z)=x/(x+z)$ one has
+$\|h_x\|_{L^2(dz/(1+z))}^2\le x$. The column energy is therefore
+$b\epsilon^2(1+O(\epsilon^2))$. The other source columns lie in
+the $H$ environmental background. Their displacement is
+$-(1-b)qK$ with relative norm $O(\epsilon q)$ by (965.1).
+For a displacement of relative norm $e$ the quadratic loss
+is at most $e^2$ times the source mass, by the resolvent estimate
+following (963.5). The background energy is thus
+$O(\epsilon^2 q^2)=o(\epsilon^2b)$. These source terms are
+disjoint. Equation (952.5) proves
+$\Delta=(1+O(\epsilon))b\epsilon^2$.
+
+*Collective lower bound.* The original return assigns probability
+$b$ to $\mathcal V$. The normalized Sylvester return assigns
+probability $b(1+O(\epsilon^2))$ there, since its heralded
+amplitude before global normalization has squared norm
+$b(1+\epsilon^2\|J_1u\|^2)$ and the normalization cost is
+$O(\Delta)$. Apply the channel preserving $\mathcal V$ and
+sending its complement to a fixed flag. The two resulting
+experiments have conditional states $v,\widehat v$ on
+$\mathcal V$. Replacing the second flag probability by the first
+costs $O(\sqrt{Nb\epsilon^4})=o(1)$ in $N$ copies. Indeed the
+squared Hellinger error of the Bernoulli laws is $O(b\epsilon^4)$,
+and comparison of their unit square-root vectors under tensor
+products gives this estimate for the classical total variation.
+
+With equal probabilities the flagged half-trace distance is exactly
+$\mathbb E\sqrt{1-|\langle v,\widehat v\rangle|^{2J_N}}$ for
+$J_N\sim\operatorname{Bin}(N,b)$. Take $N$ with $N\Delta\to\lambda$.
+Then $\epsilon^2J_N\to\lambda$ in probability by its mean and
+variance. Equation (965.3) and bounded convergence in probability
+give the lower limit $\sqrt{1-e^{-4\lambda}}$. The upper limit proved
+above applies to the full unflagged states. $\square$
+
+## 追加锚（本行以下为增补区）
