@@ -1,0 +1,7 @@
+**Provenance.** This repo-derived proof uses the physical loss identities of §944
+and compares with the Gibbs-source hierarchy in I §77. Independent Codex CLI and
+GPT Pro reviews checked the Gram limits and the physical star construction.
+The limiting dual norm for row $i$ is $i-1/2$. The sharp coefficient follows
+from the largest row. The three-pole inequality for general bounded spectral
+ratios remains open.
+

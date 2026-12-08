@@ -1,0 +1,52 @@
+**Theorem 945.1 (Uniform separated-spectrum finite-loss estimate).** Fix
+$k\ge2$. Let $Q>0$ be a retained density with exactly $k$ distinct eigenvalues
+$0<q_1<\cdots<q_k$, with arbitrary positive multiplicities, and set
+$$
+\delta=\max_{1\le j<k}\frac{q_j}{q_{j+1}},\qquad
+\ell=\log(1/\delta),\qquad
+\varepsilon=\eta+\ell^{-1/2}.
+\tag{945.1}
+$$
+Let $P$ be any retained density, including a singular density. For any
+environment of dimension $m\ge1$, put
+$$
+\begin{gathered}
+A=P\otimes I_E/m,\qquad D=Q\otimes I_E/m,\qquad
+H_B=B-D,\\
+\operatorname{Tr}_E B=Q,\qquad
+\eta=\|D^{-1/2}H_BD^{-1/2}\|_{\mathrm{op}}<1.
+\end{gathered}
+\tag{945.2}
+$$
+Here $B$ is a joint density with arbitrary joint coherence; no commutation,
+pinching or classical-flag hypothesis is imposed. In particular
+$B\ge(1-\eta)D>0$. Define the actual ordinary Petz return, true finite loss,
+and error by
+$$
+\begin{gathered}
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q),\qquad e=\|A-R\|_1,\\
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+ a^2=\|M_1-M_0\|_2^2.
+\end{gathered}
+\tag{945.3}
+$$
+Uniformly over $P,B,m$, multiplicities and the absolute spectral scale,
+$$
+\begin{aligned}
+a^2&\le\left(k-\tfrac12+O_k(\eta+\ell^{-1/2})\right)\Delta,\\
+e^2&\le\left(4k-2+O_k(\eta+\ell^{-1/2})\right)\Delta
+\end{aligned}
+\qquad(\eta\to0,\ \delta\to0).
+\tag{945.4}
+$$
+A concrete, deliberately coarse version is as follows: if
+$\eta\le1/4$ and $\ell\ge(48k)^2$, set
+$$
+K_k=k-\tfrac12+128k^2(\eta+\ell^{-1/2}).
+$$
+Then $a^2\le K_k\Delta$ and $e^2\le4K_k\Delta$.
+At zero loss $R=A$. In particular the one-copy coefficient tends uniformly
+to ten when $k=3$. This is a theorem in the separated tracial product
+class; it does not assert a global three-pole or rank-three constant.
+

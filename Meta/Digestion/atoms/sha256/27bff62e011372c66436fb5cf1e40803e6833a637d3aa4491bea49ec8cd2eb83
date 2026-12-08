@@ -1,0 +1,15 @@
+## 945. Sharp finite-loss recovery along completely separated retained spectra
+
+This supplement is read against Theory source commit
+`401f768e02f0efc2d8e9cce8f4e2f06bde0dee94`, specifically
+[§944](#944-a-sharp-two-pole-row-theorem-and-finite-loss-ordinary-petz-recovery)
+and [I §77](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#77-exact-fixed-vector-coefficient-in-the-retained-hierarchy).
+It extends the finite-loss product-source argument of §944 along completely
+separated spectra. The number of distinct retained eigenvalues, rather than
+the retained dimension, controls the coefficient. The source here is the
+actual tracial product source, whereas I §77 concerns an optimized Gibbs
+source at a fixed retained vector. The two statements have different
+hypotheses even though their supremal hierarchical coefficients agree.
+All spaces are finite dimensional. Logarithms are natural, traces are
+ordinary, and the trace norm is the full trace norm.
+
