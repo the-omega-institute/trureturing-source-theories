@@ -1,0 +1,85 @@
+### Proposition 56.1. A positive connector and its exact physical determinant
+
+Take the labelled path $1\!-!2\!-!3$, rooted at vertex $3$, with two edges of length one. On edge $12$ put $c_{12}=\rho_{12}=1$, and on edge $23$ put $c_{23}=\rho_{23}=\varepsilon>0$. Both diffusivities $c_e/\rho_e$ and both effective lengths are one. The vertex parameters of two candidates are
+
+$$
+\begin{aligned}
+A_\varepsilon:&\quad (m_1,m_2,m_3)=(1,1,1),
+ & (g_1,g_2,g_3)&=(0,0,1),\\
+B_{\varepsilon,a}:&\quad (m_1,m_2,m_3)=(a^{-1},(2-a)^{-1},1),
+ & (g_1,g_2,g_3)&=\left(0,\frac{(1-a)^2}{2-a},1\right),
+\qquad 0<a<\tfrac12.
+\end{aligned} \tag{56.1}
+$$
+
+Thus $G(A_\varepsilon)=1$ and $G(B_{\varepsilon,a})=2$. Every mass is positive and finite, every edge parameter is positive, and all grounds other than the displayed zero grounds are positive and finite. For $\varepsilon<1/2$, every positive physical ground is at least $1/8$ and every positive normalized ground $j_v=g_v/m_v$ is at least $1/4$. All upper incidence totals are at most three, whereas no positive uniform lower bound on all incidence totals is claimed.
+
+Write, as functions of the shift $s$,
+
+$$
+H(s)=\sqrt s\coth\sqrt s,\qquad
+K(s)=\sqrt s\operatorname{csch}\sqrt s,\qquad
+C(s,\varepsilon)=s+1+\varepsilon H(s).
+\tag{56.2}
+$$
+
+Both $H$ and $K$ have single-valued analytic continuations near zero, with $H(0)=K(0)=1$ and $H^2-K^2=s$. Put $\alpha=1/m_1$, $\beta=1/m_2$, $p=s+j_1+\alpha H$, and let $d$ be the determinant of the normalized current matrix for edge $12$ alone. The determinant of the full normalized current matrix is exactly
+
+$$
+\mathcal D=dC+\beta p\bigl[\varepsilon H(s+1)+\varepsilon^2s\bigr].
+\tag{56.3}
+$$
+
+In particular, putting $d_0=s(s+2H+1)$,
+
+$$
+\begin{aligned}
+\mathcal D_A(s,\varepsilon)
+ &=d_0C+(s+H)\bigl[\varepsilon H(s+1)+\varepsilon^2s\bigr],\\
+\mathcal D_B(s,\varepsilon,a)
+ &=[d_0+a(1-a)^2H]C
+ +(2-a)(s+aH)\bigl[\varepsilon H(s+1)+\varepsilon^2s\bigr].
+\end{aligned} \tag{56.4}
+$$
+
+For the actual scalar operators associated with (52.1), their raw traces satisfy
+
+$$
+T_i(s)=\operatorname{Tr}(s+L_i)^{-1}
+ =2r_D(s)+\partial_s\log\mathcal D_i(s),\qquad
+r_D(s)=\sum_{n\ge1}\frac1{s+\pi^2n^2}
+ =\frac{H(s)-1}{2s},\qquad s>0.
+\tag{56.5}
+$$
+
+Proof. The unnormalized physical current matrix and its mass normalization are
+
+$$
+\begin{aligned}
+N(s)&=\begin{pmatrix}
+sm_1+g_1+H&-K&0\\
+-K&sm_2+g_2+(1+\varepsilon)H&-\varepsilon K\\
+0&-\varepsilon K&s+1+\varepsilon H
+\end{pmatrix},\\
+M(s)&=W^{-1/2}N(s)W^{-1/2}
+ =\begin{pmatrix}
+p&-\sqrt{\alpha\beta}K&0\\
+-\sqrt{\alpha\beta}K&s+j_2+\beta(1+\varepsilon)H&-\varepsilon\sqrt\beta K\\
+0&-\varepsilon\sqrt\beta K&C
+\end{pmatrix},\qquad W=\operatorname{diag}(m_1,m_2,1).
+\end{aligned} \tag{56.6}
+$$
+
+The factor $\varepsilon$ on the connector comes from $\sqrt{c_{23}\rho_{23}}=\varepsilon$, rather than from its diffusivity, which remains one. The connector adds $\varepsilon\beta H$ to the middle diagonal. Expanding the determinant gives
+
+$$
+\det M=dC+\varepsilon\beta HpC-\varepsilon^2\beta K^2p
+ =dC+\beta p[\varepsilon H(s+1)+\varepsilon^2s].
+$$
+
+For $A$, $(\alpha,\beta,j_1,j_2)=(1,1,0,0)$, so $d=d_0$. For $B$ these parameters are $(a,2-a,0,(1-a)^2)$, so §55's two-vertex calculation gives $d=d_0+a(1-a)^2H$. This proves (56.4).
+
+For either edge, imposing Dirichlet values gives the operator $-\partial_r^2$ in its constant-density Hilbert space, with eigenvalues $\pi^2n^2$. Constant rescaling of that Hilbert norm does not change the eigenvalues or their multiplicities. The two Dirichlet traces in (56.5) are therefore identical between candidates. The physical trace identity of Theorem 52.1 gives the remaining logarithmic derivative. Indeed $\det N=m_1m_2\mathcal D$, and the positive mass factor is independent of $s$ for each fixed graph, including when $a$ is subsequently chosen as a function of $\varepsilon$. Its logarithmic derivative in $s$ is zero.
+
+Finally, the incidence totals are $(1,1+\varepsilon,\varepsilon)$ for $A$, and $(a,(2-a)(1+\varepsilon),\varepsilon)$ for $B$. The stated bounds and positive-ground gaps follow directly from (56.1). $\square$
+

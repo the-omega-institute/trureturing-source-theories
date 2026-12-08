@@ -1,0 +1,39 @@
+### Corollary 56.5. Transfer to the actual finite-ground flux complex
+
+Use the physical flux spaces and derivative of Theorem 54.1, including a current coordinate for every positive finite ground. For the present path they are
+
+$$
+H_1^g=L^2((0,1),dr)\oplus L^2((0,1),\varepsilon\,dr)
+                \oplus\mathbb C^{\Gamma},\qquad
+d_gu=(u_{12}',u_{23}',(\sqrt{g_v}u_v)_{v\in\Gamma}).
+\tag{56.22}
+$$
+
+With $L_g=d_g^*d_g$ and $L_1^g=d_gd_g^*$, the two scalar kernels both vanish, while
+
+$$
+\begin{aligned}
+\dim\ker L_{1,A_\varepsilon}^g&=0,&
+\operatorname{Tr}e^{-tL_{A_\varepsilon}}-\operatorname{Tr}e^{-tL_{1,A_\varepsilon}^g}&=0,\\
+\dim\ker L_{1,B_\varepsilon}^g&=1,&
+\operatorname{Tr}e^{-tL_{B_\varepsilon}}-\operatorname{Tr}e^{-tL_{1,B_\varepsilon}^g}&=-1
+\qquad(t>0).
+\end{aligned} \tag{56.23}
+$$
+
+The common simple scalar lowest eigenvalue $\lambda_\varepsilon$ is the simple lowest positive flux eigenvalue in both candidates. Thus the minimax error (56.20) also holds for recovery of the binary flux zero multiplicity or the binary grounded heat supertrace from the specified scalar data and side datum.
+
+Proof. Here $(V,E)=(3,2)$ and $G=1,2$. Theorem 54.1 gives scalar kernel dimension zero, flux kernel dimension $E+G-V=G-1$, and heat supertrace $V-E-G=1-G$. It also pairs all positive eigenvalues with multiplicity, with finite heat traces. An explicit kernel check keeps track of the connector weight. Orient both edges towards vertex $3$ and write $J_{12}=\zeta_{12}$, $J_{23}=\varepsilon\zeta_{23}$ for a constant flux field. The ungrounded vertex $1$ forces $J_{12}=0$. In $A$, vertex $2$ then forces $J_{23}=0$, and the ground balance at $3$ forces its ground coordinate to vanish. In $B$, the remaining balances are
+
+$$
+-J_{23}+\sqrt{g_2}z_2=0,\qquad J_{23}+z_3=0.
+$$
+
+The flux kernel is therefore spanned by $(\zeta_{12},\zeta_{23};z_2,z_3)=(0,\varepsilon^{-1};g_2^{-1/2},-1)$, a legitimate finite-norm vector for each physical $\varepsilon>0$. This verifies the zero multiplicities directly. Relabelling $G$ by $G-1$ or $1-G$ transfers the two-experiment argument without changing its error. In $B$ the flux operator also has its zero eigenvalue; $\lambda_\varepsilon$ is its lowest positive eigenvalue, not its lowest eigenvalue. $\square$
+
+The family has one fixed rooted topology, with $(V,E,\beta_1)=(3,2,0)$ throughout. Its positive-ground gaps and upper normalized parameter bounds do not supply the missing lower bound in (53.2): $h_3=\varepsilon$ in both candidates and $h_1=a(\varepsilon)$ in $B$ tend to zero. The connector coefficients tend to zero and $m_{1,B}$ tends to infinity, but neither is zero or infinite at a physical member. No hard clamp, omitted dynamic mass, disconnected physical graph, or ungrounded scalar zero mode is used. The boundary values $\varepsilon=a=0$ are analytic devices, not a claimed limiting physical operator. Theorem 52.1 still separates the exact full traces by their different ground counts; for all sufficiently small physical $\varepsilon$, (56.12) also proves their separation quantitatively. One common lowest eigenvalue does not assert isospectrality.
+
+The noise conclusion concerns adversarial absolute additive response errors that may differ between the two hypotheses but are each fixed independently of all private randomness. It does not assert the corresponding impossibility for a specified stochastic noise law or for observations of the masses, ground conductances, or flux heat trace. The lowest-eigenvalue side datum is exact and is already included in the impossibility statement.
+
+The proof source is the author-pipeline note `metric-paired-ground-owner.txt`. This section was independently audited and written by a Codex CLI worker against Theory revision `03a180946e56065fd99164c6b631ee71c1e634be`, using §§52–55 and the repository's append template. The audit derived the actual three-vertex mass normalization, the determinant identity, both analytic implicit-function steps, uniform pole cancellation and the large-shift tail, the first-order and critical-scale limits, and the finite-ground Hodge transfer. A local symbolic and high-precision replay supports the algebra and asymptotics; its sampled shifts do not prove a continuum supremum or exact equality of eigenvalues. Those assertions are proved above. This worker did not rely on the separately dispatched metric seat, use another worker, run Lean, or modify the repository. No Lean/kernel verification or external priority claim is made.
+
