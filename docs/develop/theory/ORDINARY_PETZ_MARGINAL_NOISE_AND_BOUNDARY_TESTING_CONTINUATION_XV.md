@@ -1583,3 +1583,442 @@ asymptotic bound does not claim a sequence attaining six. No Lean/kernel or
 frozen-status claim is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 980. Finite six for every retained-qubit product source
+
+This append extends §§978–979 at immutable Theory revision
+`ae912559a7a808f56e0dc03987463bad9c9728a0`.
+Use ordinary traces, natural logarithms and the full trace norm.
+The argument retains the exact finite energy and one common Hermitian
+contraction. A reciprocal transform of the row coefficient supplies the
+new source budget.
+
+**Theorem 980.1 (Finite product-source coefficient six).**
+Let $H=\mathbb C^2$, let $Q>0$ be a density on $H$, and let
+$\tau\succeq0$ be a density on any finite-dimensional environment $E$.
+Let $P\succeq0$ be any density on $H$. Let $B\succeq0$ be a joint
+density with actual retained marginal $\operatorname{Tr}_E B=Q$.
+Define
+
+$$
+\begin{gathered}
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad
+\mathfrak e=\|R-A\|_1,\\
+0<q_1\le q_2,\quad q_1+q_2=1,\quad
+x=\tfrac12\log(q_2/q_1),\quad
+\gamma=\frac{x}{\sinh x},\quad K=\frac2{1+\gamma},
+\end{gathered}
+\tag{980.1}
+$$
+
+where $\gamma=1$ at $q_1=q_2$. Relative entropy uses its usual support
+convention. Then $\mathfrak e^2\le6\Delta$. More precisely,
+
+$$
+\begin{aligned}
+0<\gamma<\tfrac13&\quad\Longrightarrow\quad
+\mathfrak e^2\le
+\left(6-\frac{4\gamma}{9}+\frac{q_1}{3q_2}\right)\Delta
+\le\left(6-\frac\gamma9\right)\Delta,\\
+\gamma\ge\tfrac13&\quad\Longrightarrow\quad
+\mathfrak e^2\le\frac8{1+\gamma}\Delta\le6\Delta.
+\end{aligned}
+\tag{980.2}
+$$
+
+These bounds include singular $B,\tau$, mixed or singular complex $P$,
+and zero loss. Every finite environmental dimension and spectrum is
+allowed. The source environment may differ from
+$\sigma=\operatorname{Tr}_H B$. Taking $\sigma=\tau$ prescribes both
+actual marginals. The assertion holds at every finite displacement.
+
+*Proof.* First assume $B,\tau>0$ and $q_1<q_2$.
+Resolve $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$,
+$\tau=\sum_l\tau_l|l\rangle\langle l|$ and
+$B=\sum_y\lambda_y|v_y\rangle\langle v_y|$.
+Retain every orthonormal label at repeated eigenvalues. Define the
+rectangular source and returned amplitudes columnwise.
+
+$$
+\begin{gathered}
+U_{\alpha,l}=\sqrt{p_\alpha\tau_l}\,\psi_\alpha\otimes|l\rangle,
+\qquad
+V_{\alpha,l}=\sqrt{p_\alpha}\sqrt B
+ (Q^{-1/2}\psi_\alpha\otimes|l\rangle),\\
+C=V-U,\qquad W=U+V,\qquad
+UU^\dagger=A,\quad VV^\dagger=R,\quad
+\|U\|_2^2=\|V\|_2^2=1.
+\end{gathered}
+\tag{980.3}
+$$
+
+The actual marginal gives the returned normalization
+$\|V\|_2^2=\operatorname{Tr}[B(Q^{-1/2}PQ^{-1/2}\otimes I_E)]
+=\operatorname{Tr}P=1$.
+
+Set $X=B-D$. Product logarithms and the second-order resolvent identity
+give the exact finite energy
+
+$$
+\Delta=\int_0^\infty\operatorname{Tr}
+A(s+D)^{-1}X(s+B)^{-1}X(s+D)^{-1}\,ds.
+\tag{980.4}
+$$
+
+Indeed, the logarithm expansion has this quadratic term and the linear
+term $-\int_0^\infty\operatorname{Tr}A(s+D)^{-1}X(s+D)^{-1}\,ds$.
+On environment label $l$, substitute $s=\tau_l u$ in the latter integral.
+The remaining retained expression contains
+$\sum_lX_{ll}=\operatorname{Tr}_E X=0$, so its integral vanishes.
+This uses the integrated marginal identity.
+
+For each row $(y,\alpha,l)$, put
+
+$$
+\begin{gathered}
+a_l=\sqrt{q_1\tau_l},\qquad b_l=\sqrt{q_2\tau_l},\qquad
+Y_y=\sqrt{\lambda_y},\qquad
+z_i=X((\Pi_i\psi_\alpha)\otimes|l\rangle),\\
+u=\frac{\langle v_y,z_1\rangle}{a_l(Y_y+a_l)},\qquad
+v=\frac{\langle v_y,z_2\rangle}{b_l(Y_y+b_l)},\qquad
+r=a_l/Y_y,\quad t=b_l/Y_y,\\
+h_s(w)=\frac{s}{w+s},\qquad
+\mathcal H=L^2((0,\infty),dw/(1+w)),\\
+E_{y,\alpha,l}=|u|^2+|v|^2+2\gamma\operatorname{Re}(\bar u v)
+                  +2\|u h_r+v h_t\|_{\mathcal H}^2.
+\end{gathered}
+\tag{980.5}
+$$
+
+Here $\Pi_i$ are the retained eigenprojections. The mixed Sylvester
+identity $\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=X$
+gives the amplitude reading in (980.6). To verify the energy in (980.5),
+use the physical eigenbasis of $B$ for the middle resolvent in (980.4).
+Writing $X_i=\langle v_y,z_i\rangle$ and suppressing $y,l$, one obtains the
+row contribution before its weight $p_\alpha\tau_l$ as
+
+$$
+\int_0^\infty\frac{1}{s+Y^2}
+ \left|\frac{X_1}{s+a^2}+\frac{X_2}{s+b^2}\right|^2 ds.
+$$
+
+Substitute $s=Y^2 w$ and the definitions of $u,v$. With
+$L(x)=\log(x)/(x-1)$, continuously extended at $1$, put
+
+$$
+F(x,y)=\int_0^\infty \frac{dw}{(1+w)(w+x)(w+y)}
+      =\frac{L(x)-L(y)}{y-x}.
+$$
+
+The coefficient of $2\operatorname{Re}(\bar u v)$ is
+$rt(1+r)(1+t)F(r^2,t^2)$. Since $L(x^2)=2L(x)/(1+x)$, subtraction gives
+
+$$
+(1+r)(1+t)F(r^2,t^2)-2F(r,t)
+=\frac{2[(1-r)L(r)+(t-1)L(t)]}{t^2-r^2}
+=\frac{2\log(t/r)}{t^2-r^2}.
+$$
+
+Multiplying by $rt$ gives $\gamma+2J(r,t)$ because
+$J(r,t)=rt F(r,t)$. The coincident-pole limit yields the two diagonal
+entries $1+2I(r)$ and $1+2I(t)$. This proves the energy identity for
+arbitrary positive $B$ and gives the two readings from (978.3)–(978.4).
+
+$$
+C_{y,\alpha,l}=\sqrt{p_\alpha\tau_l}(u+v),\qquad
+\Delta=\sum_{y,\alpha,l}p_\alpha\tau_l E_{y,\alpha,l}.
+\tag{980.6}
+$$
+
+Both expressions use the single weight $p_\alpha\tau_l$.
+They hold for complex $u,v$ at the actual finite $B$.
+Define
+
+$$
+\begin{gathered}
+I(t)=\|h_t\|_{\mathcal H}^2
+=\frac{t}{1-t}+\frac{t^2\log t}{(1-t)^2},\qquad I(1)=\tfrac12,\\
+J(r,t)=\langle h_r,h_t\rangle_{\mathcal H},\qquad
+G_{y,l}=\begin{pmatrix}
+1+2I(r)&\gamma+2J(r,t)\\
+\gamma+2J(r,t)&1+2I(t)
+\end{pmatrix},\\
+k_{y,l}=(1,1)G_{y,l}^{-1}(1,1)^{\mathsf T},\qquad
+|u+v|^2\le k_{y,l}E_{y,\alpha,l},\qquad
+0<k_{y,l}\le K\le2.
+\end{gathered}
+\tag{980.7}
+$$
+
+The bare Gram has eigenvalues $1+\gamma$ and $1-\gamma$, so $G_{y,l}>0$
+and its inverse gives this Cauchy–Schwarz bound.
+
+Fix one Hermitian contraction $T$ on $H\otimes E$. Hermiticity cancels
+the real cross terms in $C^\dagger TW$. Weighted Cauchy–Schwarz and
+(980.6)–(980.7) give
+
+$$
+\begin{aligned}
+\operatorname{Tr}T(R-A)&=\operatorname{Re}\operatorname{Tr}C^\dagger TW,\\
+|\operatorname{Tr}T(R-A)|^2&\le\Delta D_T,\qquad
+D_T=\sum_{y,\alpha,l}k_{y,l}|(TW)_{y,\alpha,l}|^2.
+\end{aligned}
+\tag{980.8}
+$$
+
+The same $T$ acts on every row and source column. For $\gamma\ge1/3$,
+(980.7) gives $\|C\|_2^2\le K\Delta$. Schatten Hölder and (980.3) give
+$\mathfrak e\le(\|U\|_2+\|V\|_2)\|C\|_2=2\|C\|_2$.
+This proves the second line of (980.2).
+
+Assume henceforth $0<\gamma<1/3$. Put
+$\eta=\sqrt{q_1/q_2}$ and $z=\lambda_y/(q_2\tau_l)$, so
+$t=z^{-1/2}$ and $r=\eta t$. We reuse the exact cutoff facts from
+(979.5)–(979.7) and the small-$z$ argument preceding (979.10):
+
+$$
+\begin{aligned}
+z\ge\tfrac19&\quad\Longrightarrow\quad
+k\le1+f(z)-\frac{4\gamma}{9},\\
+z\le\tfrac19&\quad\Longrightarrow\quad
+k<\frac75-\frac{4\gamma}{9},\qquad
+f(z)=\frac1{1+2I(z^{-1/2})}.
+\end{aligned}
+\tag{980.9}
+$$
+
+Here is their precise input. Monotonicity of $x/\sinh x$ and
+$128\log2/255>256/765>1/3$ give $\eta<1/16$.
+For $z\ge1/9$, $t\le3$, $r<3/16$ and
+
+$$
+J(r,t)\le J(3/16,3)
+=\frac15\left[\frac{16}{13}\log(16/3)-\frac12\log3\right]
+<\frac{207}{650}<\frac13.
+$$
+
+The exact logarithm certificates in §979 give $3/4<I(3)<1$.
+Thus $G=\left(\begin{smallmatrix}a&c\\c&b\end{smallmatrix}\right)$ has
+$a,b\ge1$, $\gamma\le c<1$ and $b<3$.
+Lowering $a$ to $1$ and then $c$ to $\gamma$ increases
+$k=(a+b-2c)/(ab-c^2)$, by the derivatives displayed in §979.
+Equation (979.7) then gives $k\le1+1/b-4\gamma/9$, the first line
+of (980.9). For $z\le1/9$, simultaneous pole scaling increases the
+debt Gram, using the measure $d\,dw/(1+dw)$ at scale $d\ge1$.
+Hence $k(z)\le k(1/9)$. At the cutoff, $I(3)>3/4$ gives
+$f(1/9)<2/5$, proving the second line.
+
+For $0\le a<3$, define $j(a)=a/(3-a)$. The needed transform is
+
+$$
+\Phi(z)=j(1+f(z))
+=\frac12+\frac{3/2}{1+4I(z^{-1/2})}.
+\tag{980.10}
+$$
+
+We prove its concavity. Write
+
+$$
+g(z)=1+4I(z^{-1/2})
+=1+4\int_0^\infty\frac{H_w(z)}{1+w}\,dw,
+\qquad H_w(z)=(1+w\sqrt z)^{-2}.
+$$
+
+Each reciprocal $1/H_w=1+2w\sqrt z+w^2z$ is concave. Therefore
+$H_w''\ge2(H_w')^2/H_w$. View the constant $1$ in $g$ as an extra
+atom, with value $1$ and zero derivatives. Let $\mu$ assign mass $1$
+to that atom and density $4/(1+w)$ to $w>0$. Integration and weighted
+Cauchy–Schwarz give
+
+$$
+g''\ge2\int\frac{(H')^2}{H}\,d\mu
+\ge\frac{2(g')^2}{g},\qquad
+(1/g)''=\frac{2(g')^2-gg''}{g^3}\le0.
+\tag{980.11}
+$$
+
+On compact positive $z$ intervals, $H_w$ and its first two derivatives
+are $O(w^{-2})$ at infinity and bounded near $w=0$. These bounds
+justify both differentiations under the integral with weight $(1+w)^{-1}$.
+Thus $\Phi$ is concave. The values $I(1)=1/2$ and
+$I'(1)=2\int_0^\infty w(1+w)^{-4}\,dw=1/3$ give
+
+$$
+\Phi(1)=1,\qquad \Phi'(1)=\tfrac19,\qquad
+\Phi(z)\le\frac89+\frac z9\quad(z>0).
+\tag{980.12}
+$$
+
+Since $j'(a)=3/(3-a)^2\ge1/3$ for $0\le a<3$, the first line
+of (980.9) yields $j(k)\le\Phi(z)-4\gamma/27$ when $z\ge1/9$.
+For $z\le1/9$, its second line yields
+$j(k)<j(7/5)-4\gamma/27=7/8-4\gamma/27$.
+As $7/8<8/9$, every row therefore satisfies
+
+$$
+\frac{k_{y,l}}{3-k_{y,l}}
+\le\frac89-\frac{4\gamma}{27}
+       +\frac{\lambda_y}{9q_2\tau_l}.
+\tag{980.13}
+$$
+
+For complex scalars $\xi,\zeta$ and $0\le k<3$, the exact square identity is
+
+$$
+\frac{3k}{3-k}|\xi|^2+3|\zeta|^2-k|\xi+\zeta|^2
+=\left|\frac{k\xi-(3-k)\zeta}{\sqrt{3-k}}\right|^2\ge0.
+\tag{980.14}
+$$
+
+Apply it row by row to $\xi=(TU)_{y,\alpha,l}$ and
+$\zeta=(TV)_{y,\alpha,l}$. Keep the same contraction $T$. Equations
+(980.3) and (980.8) give
+
+$$
+D_T\le3J_U+3\|TV\|_2^2\le3J_U+3,\qquad
+J_U=\sum_{y,\alpha,l}\frac{k_{y,l}}{3-k_{y,l}}
+                   |(TU)_{y,\alpha,l}|^2.
+\tag{980.15}
+$$
+
+Set $c_0=8/9-4\gamma/27>0$. Summing (980.13) with the source
+columns gives
+
+$$
+\begin{aligned}
+J_U&\le c_0\operatorname{Tr}(AT^2)
+ +\frac1{9q_2}\sum_{y,\alpha,l}\lambda_y p_\alpha
+   |\langle v_y,T(\psi_\alpha\otimes|l\rangle)\rangle|^2\\
+&=c_0\operatorname{Tr}(AT^2)
+ +\frac{\operatorname{Tr}[BT(P\otimes I_E)T]}{9q_2}\\
+&\le\frac89-\frac{4\gamma}{27}+\frac1{9q_2}
+=1-\frac{4\gamma}{27}+\frac{q_1}{9q_2}.
+\end{aligned}
+\tag{980.16}
+$$
+
+The source weight $\tau_l$ cancels the denominator $\tau_l$ in
+(980.13). The resulting trace uses every environmental label.
+The last bound uses $P\preceq I$, $T(P\otimes I_E)T\preceq T^2\preceq I$
+and $\operatorname{Tr}A=\operatorname{Tr}B=1$.
+Equations (980.15)–(980.16) imply
+
+$$
+D_T\le6-\frac{4\gamma}{9}+\frac{q_1}{3q_2}
+\le6-\frac\gamma9.
+\tag{980.17}
+$$
+
+Indeed $q_1/q_2=e^{-2x}\le e^{-x}\le x/\sinh x=\gamma$,
+where the last comparison is $1-e^{-2x}\le2x$.
+Trace-norm duality over Hermitian contractions in (980.8) now proves
+the first line of (980.2), including zero loss.
+
+At $q_1=q_2$, combine the identical input poles as in §978.
+Then $E=(1+2I(r))|u+v|^2$ and $K=1$.
+The bare bound above gives $\mathfrak e^2\le4\Delta$.
+Zero eigenvalues of $P$ carry zero source weight throughout.
+Every complex phase remains in the Hermitian forms and square identity.
+
+For general finite-loss $B,\tau$, use the support regularization from
+Theorem 978.1, also used in §979. Let $\sigma=\operatorname{Tr}_H B$.
+Positivity supports $B$ on $H\otimes\operatorname{supp}\sigma$.
+Finite loss gives $\operatorname{supp}(P\otimes\tau)\subseteq
+\operatorname{supp}B$, hence $\operatorname{supp}\tau\subseteq
+\operatorname{supp}\sigma$. On this environmental support put
+
+$$
+\tau_\varepsilon=(1-\varepsilon)\tau+\varepsilon\sigma,\qquad
+B_\varepsilon=(1-\varepsilon)B+\varepsilon(Q\otimes\sigma),\qquad
+A_\varepsilon=P\otimes\tau_\varepsilon.
+\tag{980.18}
+$$
+
+For $0<\varepsilon<1$, both $\tau_\varepsilon$ and $B_\varepsilon$
+are faithful there. The actual marginals of $B_\varepsilon$ stay
+$Q,\sigma$. If $\sigma=\tau$, the source environment stays fixed too.
+Joint convexity and
+$D(P\otimes\sigma\Vert Q\otimes\sigma)=D(P\Vert Q)$ give
+$0\le\Delta_\varepsilon\le(1-\varepsilon)\Delta$.
+Joint lower semicontinuity gives
+$\Delta\le\liminf_{\varepsilon\downarrow0}\Delta_\varepsilon$.
+Thus $\Delta_\varepsilon\to\Delta$. Square-root continuity gives
+$R_\varepsilon\to R$, and $A_\varepsilon\to A$.
+The coefficients depend only on the fixed $Q$. Passing to the limit
+proves (980.2) for all the stated supports. $\square$
+
+**Corollary 980.2 (Source-eigenvalue refinement).**
+Under Theorem 980.1, set $p_{\max}=\lambda_{\max}(P)$. If $0<\gamma<1/3$,
+then
+
+$$
+\mathfrak e^2\le
+\left[6-\frac{4\gamma}{9}
+       +\frac{p_{\max}/q_2-1}{3}\right]\Delta.
+\tag{980.19}
+$$
+
+For full-rank $P$, this lowers the first coefficient in (980.2) by
+$(1-p_{\max})/(3q_2)>0$.
+
+*Proof.* The same Hermitian contraction satisfies
+$T(P\otimes I_E)T\preceq p_{\max}T^2\preceq p_{\max}I$.
+Hence $\operatorname{Tr}[BT(P\otimes I_E)T]\le p_{\max}$.
+Keeping this value in (980.16) gives
+$J_U\le8/9-4\gamma/27+p_{\max}/(9q_2)$.
+Equation (980.15) yields
+$D_T\le17/3-4\gamma/9+p_{\max}/(3q_2)$, which equals the coefficient
+in (980.19). Apply (980.8) and trace-norm duality.
+Regularization (980.18) fixes $P,Q$ and passes this bound to singular
+data. Subtracting this coefficient from the first one in (980.2) gives
+$(1-p_{\max})/(3q_2)$. $\square$
+
+This proves the finite coefficient-six upper bound for the product-source
+part of [Question 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources).
+It covers the remaining range identified after §979,
+$0<\gamma<1/4$ and $169\gamma^2/7776<\Delta<1/2$.
+**Corollary 980.3 (Sharp finite product-source constant).**
+The supremum of $\mathfrak e^2/\Delta$ over the product sources of
+Theorem 980.1 with $\Delta>0$ is exactly $6$. This is already the
+supremum for faithful $P,B$ and $E=\mathbb C^2$.
+
+*Proof.* Theorem 980.1 gives the upper bound. Proposition 944.6 of
+[Continuation XIII §944](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#944-a-sharp-two-pole-row-theorem-and-finite-loss-ordinary-petz-recovery)
+provides a sequence with $A=P\otimes I_2/2$, faithful physical $B$,
+and exactly $\operatorname{Tr}_E B=Q$. Its retained spectrum collapses
+along strictly positive references, with positive finite loss at every
+point. Equation (944.23) gives $\mathfrak e^2/\Delta\to6$. The
+faithful-source approximation at the end of Proposition 944.6 keeps
+the product structure and the same reference marginal and ratio limit.
+Thus the same lower bound applies to both classes. $\square$
+
+These statements give the lower bound $C(2)\ge6$ for the
+[general Question 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources).
+The bound $C(2)\le6$ for arbitrary supported joint sources and all
+finite CPTP maps with output reference rank two remains open. The
+source factor $\tau_l$ in (980.16) is specific to product sources.
+
+The independent Codex CLI worker in research attempt
+`6b18297cc4a5d40eded14cc6/attempt-1` derived the complete argument in
+`finite-six-proof.txt`. Its SHA-256 is
+`1e4adada156addb5d98080e306f9c719fd5e7f7830d290aff95b6b7694238570`.
+The exact replay `verify_finite_six.py` has SHA-256
+`1a70ff5c9dc6e5801f9c0cf5abf4326c9c86c59ad89a7305f2b48dbaaa196f31`.
+The finite energy, source columns and common-contraction identity come
+from §978. The cutoff estimates come from §979 as identified above.
+The support regularization is the Theory owner's argument in §978.
+The worker derived the transformed reciprocal budget (980.10)–(980.17).
+The manuscript editor checked and transcribed that deduction,
+verified Corollary 980.2 by the same trace bound, and paired the bound
+with Proposition 944.6 for Corollary 980.3.
+
+These are repo-derived ordinary proofs. Running the supplied replay
+with SymPy 1.14.0 passed all 28 exact symbolic and rational checks.
+They cover the inverse Gram algebra, reciprocal differential identities,
+tangent values, complex square identity and rational cutoff constants.
+An additional exact symbolic check verified the refined coefficient and
+its improvement. The integral, trace and support arguments appear above.
+
+## 追加锚（本行以下为增补区）
