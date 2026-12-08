@@ -1,0 +1,35 @@
+**Corollary 945.3 (The finite-copy estimate actually implied).** Use a valid
+finite amplitude constant $K$ from Theorem 945.1, for example its displayed
+$K_k$ in the specified range. Set
+$$
+c=\operatorname{Tr}(M_0^*M_1),\qquad
+\operatorname{Re}c=1-a^2/2,\qquad
+\gamma=\max\{0,1-K\Delta/2\}.
+$$
+Then the root fidelity obeys $F(A,R)\ge|c|\ge\gamma$. For every integer
+$N\ge1$ and common CPTP map $\Lambda_N$,
+$$
+\begin{aligned}
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+ &\le2\sqrt{1-\gamma^{2N}}\\
+ &\le\min\{2,\,2\sqrt{NK\Delta}\}.
+\end{aligned}
+\tag{945.22}
+$$
+Here $R^{\otimes N}$ is the ordinary return from $P^{\otimes N}$ for
+reference $B^{\otimes N}$ under the tensor partial trace.
+In particular $NK\Delta\to0$ implies vanishing error under all such
+processing. No tensor sharpness assertion is made at nonvanishing total
+loss.
+
+*Proof.* Vectorization of $M_0,M_1$ gives unit purifications of $A,R$ by
+(945.15); their overlap is $c$. Normalization gives its real part, and
+the amplitude estimate gives $\operatorname{Re}c\ge1-K\Delta/2$.
+The tensor purification overlap has modulus $|c|^N$. Its pure-state
+trace distance is $2\sqrt{1-|c|^{2N}}$; partial trace and $\Lambda_N$
+contract this quantity. Bernoulli's inequality proves the second line
+when $K\Delta\le2$; otherwise the bound by two suffices.
+Tensor products commute with the square roots and inverses in (945.3),
+proving the stated return formula. This argument uses $|c|^N$, not an
+assumed sign for $\operatorname{Re}(c^N)$. $\square$
+

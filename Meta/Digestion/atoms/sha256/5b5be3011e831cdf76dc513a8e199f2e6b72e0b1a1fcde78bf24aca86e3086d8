@@ -1,0 +1,166 @@
+**Theorem 945.4 (Sharp product-star witnesses, with optional matching of both
+marginals).** For every $k\ge2$ there are physical instances of
+Theorem 945.1 with exactly $k$ distinct retained eigenvalues,
+$\eta\to0$, $\delta\to0$ and $\Delta>0$ such that
+$$
+\frac{a^2}{\Delta}\longrightarrow k-\tfrac12,\qquad
+\frac{e^2}{\Delta}\longrightarrow4k-2.
+\tag{945.23}
+$$
+The references are faithful. The sources may be chosen pure on the
+retained system or faithful. The same limits can be attained with both
+$\operatorname{Tr}_E B=Q$ and $\operatorname{Tr}_H B=I_2/2$.
+Thus ten is sharp for $k=3$ in the separated tracial product class,
+even under this additional environmental marginal condition.
+
+*Proof.* For $0<\rho<1$ work first on an active retained space of dimension
+$k$, and put
+$$
+\begin{gathered}
+x_j=\rho^j\quad(0\le j<k),\qquad
+T=\operatorname{diag}(x_0,\ldots,x_{k-1}),\qquad
+Z=\operatorname{Tr}T,\qquad Q=T/Z,\\
+\psi=k^{-1/2}(1,\ldots,1)^T,\qquad P=|\psi\rangle\langle\psi|,\\
+F_{00}=1,\quad F_{0j}=F_{j0}=1\ (j\ge1),\quad
+F_{jl}=0\ (j,l\ge1),\qquad V=T^{1/2}FT^{1/2},\\
+M_\pm=T\pm tV,\qquad
+B=\frac{M_+\oplus M_-}{2Z},\qquad
+A=\tfrac12(P\oplus P),\qquad D=\tfrac1{2Z}(T\oplus T).
+\end{gathered}
+\tag{945.24}
+$$
+The direct sums specify the two orthogonal environment flags. For
+$0<t\|F\|_{\mathrm{op}}<1$, $B$ is a faithful density, its retained
+marginal is exactly $Q$, and
+$\eta=t\|F\|_{\mathrm{op}}$. The adjacent retained ratio is $\delta=\rho$.
+The conditional matrices $M_\pm/Z$ need not individually have trace one;
+no individual flag is renormalized.
+
+Set $K_\pm=\sqrt{M_\pm}T^{-1/2}$ and $v_\pm=K_\pm\psi$.
+The actual return and loss are exactly
+$$
+\begin{gathered}
+R=\tfrac12\bigl(|v_+\rangle\langle v_+|
+                     \oplus|v_-\rangle\langle v_-|\bigr),\\
+\Delta=\langle\psi,
+ [\log T-\tfrac12(\log M_++\log M_-)]\psi\rangle.
+\end{gathered}
+\tag{945.25}
+$$
+Both the $Z$ and flag scalar logarithms cancel in this formula. In
+particular it is the true ordinary loss, not a Gibbs-optimized loss.
+
+At every fixed $\rho>0$, the square roots and logarithms are analytic
+near $t=0$. The Sylvester derivative gives
+$$
+(K_+'(0))_{ab}=\frac{\sqrt{x_a}}{\sqrt{x_a}+\sqrt{x_b}}F_{ab},
+\qquad K_-'(0)=-K_+'(0).
+$$
+For $h_\rho=K_+'(0)\psi$ this reads
+$$
+\begin{aligned}
+(h_\rho)_0&=\frac1{\sqrt k}
+ \left(\frac12+\sum_{j=1}^{k-1}\frac1{1+\sqrt{x_j}}\right),\\
+(h_\rho)_j&=\frac{\sqrt{x_j}}{\sqrt k(1+\sqrt{x_j})}\quad(j\ge1),\\
+h_\rho&\longrightarrow\frac{k-1/2}{\sqrt k}e_0
+ \quad(\rho\downarrow0).
+\end{aligned}
+\tag{945.26}
+$$
+The two normalized global factors in (945.15) yield
+$$
+\lim_{t\to0}\frac{a^2}{t^2}=\|h_\rho\|^2,\qquad
+\lim_{t\to0}\frac e{|t|}
+ =\||h_\rho\rangle\langle\psi|+|\psi\rangle\langle h_\rho|\|_1
+ =2\|h_\rho\|.
+\tag{945.27}
+$$
+For the last equality, $h_\rho,\psi$ are real and $\|\psi\|=1$;
+the two possibly nonzero eigenvalues are
+$\langle\psi,h_\rho\rangle\pm\|h_\rho\|$. Individual returned flag
+masses need not equal one half, and that fact does not alter the global
+trace-norm calculation.
+
+For completeness we compute the actual loss coefficient, including all
+reverse rows. Write $G=(T+sI)^{-1}$ and
+$G_\pm=(M_\pm+sI)^{-1}$. Applying the second resolvent identity to
+both signs in (945.25) cancels the linear terms and gives exactly
+$$
+\Delta=\frac{t^2}{2}\int_0^\infty
+ \langle\psi,G V(G_++G_-)V G\psi\rangle\,ds.
+\tag{945.28}
+$$
+Thus at fixed $\rho>0$,
+$$
+\begin{aligned}
+C_\rho:=\lim_{t\to0}\frac\Delta{t^2}
+ &=\int_0^\infty\langle\psi,G V G V G\psi\rangle\,ds\\
+ &=\frac1k\int_0^\infty\left\{
+ \frac1{s+1}\left(\frac1{s+1}
+       +\sum_{j=1}^{k-1}\frac{\sqrt{x_j}}{s+x_j}\right)^2
+ +\sum_{j=1}^{k-1}\frac{x_j}{(s+x_j)(s+1)^2}
+ \right\}\,ds.
+\end{aligned}
+\tag{945.29}
+$$
+The fixed positive $T$ and its relative order bounds justify dominated
+convergence in (945.28). The first term of (945.29) is the top row and
+the displayed sum contains every other nonzero row. By (945.7), its
+first integral tends to $1/2+(k-1)$. Each reverse-row integral is
+$$
+x_j\int_0^\infty\frac{ds}{(s+x_j)(s+1)^2}
+ =x_j\frac{x_j-1-\log x_j}{(x_j-1)^2}\longrightarrow0.
+$$
+Consequently
+$$
+C_\rho\longrightarrow\frac{k-1/2}{k}>0,\qquad
+\|h_\rho\|^2\longrightarrow\frac{(k-1/2)^2}{k}.
+\tag{945.30}
+$$
+This explicitly supplies the ordinary-loss normalization required for
+sharpness, including the factor from the two flags. Equations
+(945.27)–(945.30) prove
+$$
+\lim_{\rho\downarrow0}\lim_{t\to0}\frac{a^2}{\Delta}=k-\tfrac12,
+\qquad
+\lim_{\rho\downarrow0}\lim_{t\to0}\frac{e^2}{\Delta}=4k-2.
+\tag{945.31}
+$$
+To obtain finite instances, fix any $\rho_n\downarrow0$ and then choose
+$t_n>0$ sufficiently small at each fixed $\rho_n$, with
+$t_n\|F\|<1/n$, so that the ratios approach their directional values
+and $\Delta>0$. No uniform Taylor expansion in a collapsing eigenvalue
+is assumed.
+
+For the optional second marginal, adjoin one retained vector $e_*$ at
+the top eigenvalue, replace $T$ by $\widetilde T=T\oplus1$ and $F$ by
+$\widetilde F=F\oplus(-1)$, and extend $\psi$ by zero. Use (945.24)
+with these replacements and $\widetilde Z=Z+1$. There are still exactly
+$k$ distinct eigenvalues; only the largest multiplicity has changed.
+The perturbation now has
+$$
+\operatorname{Tr}(\widetilde T\widetilde F)=1-1=0,
+$$
+so both reference flag masses are exactly one half and
+$\operatorname{Tr}_H B=I_2/2=\operatorname{Tr}_H A$.
+The retained marginal is still exactly $Q=\widetilde T/\widetilde Z$.
+On the active source subspace the $K_\pm$ and (945.25)–(945.30) are
+unchanged: the normalizing scalar again cancels. The same sharp limits
+therefore hold with both marginals matched.
+
+Finally at each finite positive-loss tuple replace the retained source
+by $(1-\epsilon)P+\epsilon I/\dim H$ for sufficiently small
+$\epsilon>0$. The loss in (945.17) is linear in $P$, the ordinary return
+is linear in $P$, and the trace norm and the amplitude norm are
+continuous. Hence positive loss and both limiting ratios persist along
+a suitable choice $\epsilon_n\downarrow0$. The reference and both of
+its marginals are unaffected. This proves the faithful-source version.
+$\square$
+
+**Provenance.** This repo-derived proof uses the physical loss identities of §944
+and compares with the Gibbs-source hierarchy in I §77. Independent Codex CLI and
+GPT Pro reviews checked the Gram limits and the physical star construction.
+The limiting dual norm for row $i$ is $i-1/2$. The sharp coefficient follows
+from the largest row. The three-pole inequality for general bounded spectral
+ratios remains open.
+

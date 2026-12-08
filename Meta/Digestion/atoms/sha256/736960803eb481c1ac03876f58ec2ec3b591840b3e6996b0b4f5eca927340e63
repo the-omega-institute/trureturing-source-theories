@@ -1,0 +1,254 @@
+**Lemma 945.2 (Mixed-row dual norm, with its row index).** Let
+$0<d_1<\cdots<d_k$, with adjacent ratios at most $\delta$, and pair the
+physical row value $\lambda$ with the ascending pole $d_i$ by
+$(1-\eta)d_i\le\lambda\le(1+\eta)d_i$. On the span of
+$f_j(s)=(s+d_j)^{-1}$, give a vector $f$ the squared norm
+$$
+\|f\|_\lambda^2=\int_0^\infty\frac{|f(s)|^2}{s+\lambda}\,ds,
+$$
+and define the complex linear functional
+$$
+\mathcal L_\lambda\left(\sum_jc_j f_j\right)
+ =\sum_j\frac{c_j}{\sqrt{d_j}(\sqrt\lambda+\sqrt{d_j})}.
+\tag{945.5}
+$$
+Its exact squared dual norm $C_i(\mathbf d,\lambda)$ satisfies
+$$
+C_i(\mathbf d,\lambda)
+ =i-\tfrac12+O_k(\eta+\ell^{-1/2}).
+\tag{945.6}
+$$
+Thus the limiting row constants are $1/2,3/2,\ldots,k-1/2$.
+The maximum is $k-1/2$; that value is not the limit in every row.
+With the numerical hypotheses of Theorem 945.1, the absolute error in
+(945.6) is at most $128k^2(\eta+\ell^{-1/2})$.
+
+*Proof.* Scaling $s$ and every pole by $d_i$ multiplies both the squared
+functional and its comparison energy by $d_i^{-2}$. We may therefore take
+$d_i=1$ and $1-\eta\le\lambda\le1+\eta$. Work first in
+$\mathcal H=L^2((0,\infty),ds/(1+s))$. There are $i-1$ low poles
+$r_j<1$, one aligned pole, and $h=k-i$ high poles
+$1<z_1<\cdots<z_h$. Every low pole is at most $\delta$, every high pole
+is at least $1/\delta$, and successive ratios remain separated.
+
+Use the low functions $u_j=\sqrt{r_j}/(s+r_j)$ and the aligned function
+$u_*=\sqrt2/(s+1)$. Direct integration gives
+$$
+\begin{aligned}
+\|u_j\|_{\mathcal H}^2
+ &=\frac{1-r_j+r_j\log r_j}{(1-r_j)^2}=1+O(r_j\log(1/r_j)),\\
+|\langle u_j,u_l\rangle_{\mathcal H}|
+ &\le\frac{\sqrt{r_jr_l}\log(r_l/r_j)}{r_l-r_j}
+ \quad(r_j<r_l),\\
+\|u_*\|_{\mathcal H}^2&=1,\qquad
+|\langle u_j,u_*\rangle_{\mathcal H}|
+ =O(\sqrt{r_j}\log(1/r_j)).
+\end{aligned}
+\tag{945.7}
+$$
+For example the first formula is obtained by differentiating
+$\int_0^\infty[(s+1)(s+r)]^{-1}ds=\log(1/r)/(1-r)$.
+The low-low bound follows by dropping the factor $(s+1)^{-1}$ and
+integrating two simple resolvents. Hence its right side is
+$O(\sqrt\delta\,\ell)$, uniformly over all separated low pairs.
+The weighted $L^1$ norms that will also be used are
+$$
+\|u_j\|_{L^1(ds/(1+s))}
+ =\frac{\sqrt{r_j}\log(1/r_j)}{1-r_j}\le1,
+\qquad
+\|u_*\|_{L^1(ds/(1+s))}=\sqrt2.
+\tag{945.8}
+$$
+The first inequality is $t\le2\sinh(t/2)$ with $t=\log(1/r_j)$.
+
+For the high poles set
+$$
+\begin{gathered}
+V_z(s)=\frac z{s+z},\qquad I_z=\mathbf1_{[0,z]},\\
+L_1=\log(1+z_1),\qquad
+L_j=\log(1+z_j)-\log(1+z_{j-1})\quad(j\ge2),\\
+v_1=V_{z_1}/\sqrt{L_1},\qquad
+v_j=(V_{z_j}-V_{z_{j-1}})/\sqrt{L_j}\quad(j\ge2).
+\end{gathered}
+\tag{945.9}
+$$
+For $z\ge1$,
+$$
+\|V_z-I_z\|_{\mathcal H}^2
+ \le\int_0^z\frac{s^2}{z^2(1+s)}\,ds
+      +\int_z^\infty\frac{z^2}{s^2(1+s)}\,ds\le1.
+\tag{945.10}
+$$
+Replacing each $V$ by $I$ in (945.9) gives exactly orthonormal disjoint
+interval functions. Moreover $L_1\ge\ell$ and
+$L_j\ge\ell-\log2\ge\ell/2$ for $\ell\ge2$. Each replacement error is
+at most $2/\sqrt{L_j}=O(\ell^{-1/2})$. Also
+$\|v_j\|_\infty\le1/\sqrt{L_j}$, since the $V_z$ increase in $z$ and
+lie between zero and one. Equations (945.8) and (945.10) therefore
+control all cross terms with the low and aligned functions. These
+functions form a basis of the full $k$-pole span, including every high
+pole. Its Gram matrix satisfies
+$$
+G_1=I_k+O_k(\ell^{-1/2}).
+\tag{945.11}
+$$
+There is no omitted high-pole contribution to the span.
+
+For the actual row measure, pointwise comparison gives
+$$
+\frac1{1+\eta}G_1\le G_\lambda\le\frac1{1-\eta}G_1.
+\tag{945.12}
+$$
+In the same basis the functional coordinates $b_\lambda$ are
+$$
+\begin{gathered}
+\mathcal L_\lambda(u_j)=\frac1{\sqrt\lambda+\sqrt{r_j}},\qquad
+\mathcal L_\lambda(u_*)=\frac{\sqrt2}{\sqrt\lambda+1},\\
+\mathcal L_\lambda(V_z)=\frac{\sqrt z}{\sqrt\lambda+\sqrt z}\in[0,1].
+\end{gathered}
+\tag{945.13}
+$$
+The high coordinates, including differences in (945.9), are
+$O(\ell^{-1/2})$. Thus, uniformly over the whole row interval,
+$$
+\begin{aligned}
+b_\lambda
+ &=b_0+O_k(\eta+\ell^{-1/2}),\\
+b_0&=(\underbrace{1,\ldots,1}_{i-1},\ 1/\sqrt2,
+             \underbrace{0,\ldots,0}_{k-i}),\\
+C_i(\mathbf d,\lambda)
+ &=b_\lambda^*G_\lambda^{-1}b_\lambda
+ =\|b_0\|^2+O_k(\eta+\ell^{-1/2})
+ =i-\tfrac12+O_k(\eta+\ell^{-1/2}).
+\end{aligned}
+\tag{945.14}
+$$
+This also proves the assertion for complex coefficients: it is the exact
+dual norm in a finite-dimensional complex Hilbert space.
+
+Here are constants for the quantitative assertion. For $\ell\ge4$,
+(945.7)–(945.10) bound each entry of $G_1-I_k$ by
+$12/\sqrt\ell$, so $E_0:=12k/\sqrt\ell$ bounds its operator norm.
+Indeed the high replacement errors are at most $3/\sqrt\ell$; their
+Gram errors are at most $6/\sqrt\ell+9/\ell\le11/\sqrt\ell$.
+The low and remaining cross errors are bounded respectively by
+$4\delta\ell$, $2\sqrt\delta\ell$,
+$2\sqrt2\sqrt\delta\ell$, and $2/\sqrt\ell$, all within the stated
+entry bound. If $\ell\ge(48k)^2$ and $\eta\le1/4$, then $E_0\le1/4$,
+$$
+\|G_\lambda^{-1}-I_k\|_{\mathrm{op}}\le2(E_0+\eta),\qquad
+\|b_\lambda-b_0\|\le2\sqrt k\,\varepsilon,\qquad
+\|b_\lambda\|\le2\sqrt k.
+$$
+The first estimate follows directly from (945.12) and the eigenvalue
+bounds $1-E_0\le G_1\le1+E_0$. The other two follow from (945.13),
+$|\sqrt\lambda-1|\le\eta$, and $\sqrt\delta\le\ell^{-1/2}$.
+Consequently
+$$
+|b_\lambda^*G_\lambda^{-1}b_\lambda-\|b_0\|^2|
+ \le8k(E_0+\eta)+6k\varepsilon
+ \le128k^2\varepsilon.
+$$
+This proves the explicit bound. $\square$
+
+*Proof of Theorem 945.1.* We reproduce the physical normalization and
+finite-entropy argument, since an abstract row estimate alone does not
+identify the ordinary loss. The partial-trace Petz map is trace preserving:
+$$
+\operatorname{Tr}R
+ =\operatorname{Tr}[(Q^{-1/2}PQ^{-1/2})\operatorname{Tr}_E B]=1.
+$$
+Thus the specific, correctly ordered factors in (945.3) satisfy
+$$
+M_0M_0^*=A,\qquad M_1M_1^*=R,\qquad
+\|M_0\|_2^2=\|M_1\|_2^2=1.
+\tag{945.15}
+$$
+In particular $D^{-1/2}AD^{-1/2}=Q^{-1/2}PQ^{-1/2}\otimes I_E$;
+one must not commute $D^{-1/2}$ with $\sqrt A$.
+
+Product logarithms, interpreted on the support of $P$, give
+$$
+D(A\Vert D)=D(P\Vert Q),\qquad
+\Delta=\operatorname{Tr}A(\log D-\log B).
+$$
+Write $G_D(s)=(D+sI)^{-1}$ and $G_B(s)=(B+sI)^{-1}$. The exact second
+resolvent identity and the exact marginal cancellation are
+$$
+\begin{aligned}
+G_B-G_D&=-G_DH_BG_D+G_DH_BG_BH_BG_D,\\
+\operatorname{Tr}A G_DH_BG_D
+ &=\frac1m\operatorname{Tr}_H[g_sPg_s\operatorname{Tr}_E H_B]=0,
+ \qquad g_s=(Q/m+sI_H)^{-1}.
+\end{aligned}
+\tag{945.16}
+$$
+Integrating the logarithmic resolvent formula therefore yields the true
+finite loss, with no Taylor remainder or auxiliary denominator:
+$$
+\boxed{\displaystyle
+\Delta=\int_0^\infty
+ \operatorname{Tr}A G_D(s)H_BG_B(s)H_BG_D(s)\,ds.}
+\tag{945.17}
+$$
+Its integrand is $\|G_B(s)^{1/2}H_BG_D(s)\sqrt A\|_2^2$.
+Faithfulness controls the integral near zero, and its decay is $O(s^{-3})$
+at infinity. All coherence of $B$ remains inside its physical resolvent.
+
+Let $d_j=q_j/m$ and let $\Pi_j$ be the full spectral projections of $D$.
+Choose an orthonormal eigenbasis $v_r$ of the actual $B$, with eigenvalues
+$\lambda_r$, and write $P=\sum_\alpha p_\alpha
+|\psi_\alpha\rangle\langle\psi_\alpha|$. Choose an environment basis
+$(e_\beta)$. For each $r,\alpha,\beta$ put
+$$
+c_j=\langle v_r,H_B\Pi_j(\psi_\alpha\otimes e_\beta)\rangle.
+$$
+With $S=\sqrt B-\sqrt D$, the mixed Sylvester identity is
+$$
+\sqrt B S+S\sqrt D=H_B,\qquad
+\langle v_r,S\Pi_j u\rangle
+ =\frac{\langle v_r,H_B\Pi_j u\rangle}
+        {\sqrt{\lambda_r}+\sqrt{d_j}}.
+\tag{945.18}
+$$
+Consequently the actual amplitude and actual loss have the exact,
+same-coefficient row decompositions
+$$
+\begin{aligned}
+a^2&=\sum_{\alpha,\beta,r}\frac{p_\alpha}{m}
+ \left|\sum_{j=1}^k
+ \frac{c_j}{\sqrt{d_j}(\sqrt{\lambda_r}+\sqrt{d_j})}\right|^2,\\
+\Delta&=\sum_{\alpha,\beta,r}\frac{p_\alpha}{m}
+ \int_0^\infty\frac1{s+\lambda_r}
+ \left|\sum_{j=1}^k\frac{c_j}{s+d_j}\right|^2ds.
+\end{aligned}
+\tag{945.19}
+$$
+Each $c_j$ already sums the entire input multiplicity at that pole. The
+source weights are exactly $p_\alpha/m$, and there are no discarded
+cross terms within a row.
+
+Order the eigenvalues of $D,B$ increasingly with multiplicity. By
+$(1-\eta)D\le B\le(1+\eta)D$ and min–max,
+$$
+(1-\eta)d_r^\uparrow\le\lambda_r^\uparrow
+ \le(1+\eta)d_r^\uparrow.
+\tag{945.20}
+$$
+Pair row $r$ with the pole $d_{i(r)}=d_r^\uparrow$. This uses eigenvalue
+comparison only and assumes no alignment of the two eigenbases.
+Lemma 945.2 bounds that row by $i(r)-1/2+O_k(\varepsilon)$, hence by
+$k-1/2+O_k(\varepsilon)$. Summation in (945.19), with its nonnegative
+weights, proves the amplitude bound. Finally
+$$
+R-A=(M_1-M_0)M_1^*+M_0(M_1-M_0)^*,\qquad e\le2a
+\tag{945.21}
+$$
+by Schatten Hölder and (945.15). This proves every assertion, including
+zero loss and singular $P$, without an inverse of $P$ or a spectral-floor
+assumption. In fact zero loss implies $a=0$ for every $\eta<1$, even
+outside the quantitative smallness range: (945.19) forces each
+positive-weight row rational function to vanish identically, so linear
+independence of its distinct simple poles forces all its $c_j$ to vanish.
+$\square$
+

@@ -1238,3 +1238,527 @@ coherent nontracial environment and the optimal constant at fixed positive relat
 perturbation remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 945. Sharp finite-loss recovery along completely separated retained spectra
+
+This supplement is read against Theory source commit
+`401f768e02f0efc2d8e9cce8f4e2f06bde0dee94`, specifically
+[§944](#944-a-sharp-two-pole-row-theorem-and-finite-loss-ordinary-petz-recovery)
+and [I §77](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#77-exact-fixed-vector-coefficient-in-the-retained-hierarchy).
+It extends the finite-loss product-source argument of §944 along completely
+separated spectra. The number of distinct retained eigenvalues, rather than
+the retained dimension, controls the coefficient. The source here is the
+actual tracial product source, whereas I §77 concerns an optimized Gibbs
+source at a fixed retained vector. The two statements have different
+hypotheses even though their supremal hierarchical coefficients agree.
+All spaces are finite dimensional. Logarithms are natural, traces are
+ordinary, and the trace norm is the full trace norm.
+
+**Theorem 945.1 (Uniform separated-spectrum finite-loss estimate).** Fix
+$k\ge2$. Let $Q>0$ be a retained density with exactly $k$ distinct eigenvalues
+$0<q_1<\cdots<q_k$, with arbitrary positive multiplicities, and set
+$$
+\delta=\max_{1\le j<k}\frac{q_j}{q_{j+1}},\qquad
+\ell=\log(1/\delta),\qquad
+\varepsilon=\eta+\ell^{-1/2}.
+\tag{945.1}
+$$
+Let $P$ be any retained density, including a singular density. For any
+environment of dimension $m\ge1$, put
+$$
+\begin{gathered}
+A=P\otimes I_E/m,\qquad D=Q\otimes I_E/m,\qquad
+H_B=B-D,\\
+\operatorname{Tr}_E B=Q,\qquad
+\eta=\|D^{-1/2}H_BD^{-1/2}\|_{\mathrm{op}}<1.
+\end{gathered}
+\tag{945.2}
+$$
+Here $B$ is a joint density with arbitrary joint coherence; no commutation,
+pinching or classical-flag hypothesis is imposed. In particular
+$B\ge(1-\eta)D>0$. Define the actual ordinary Petz return, true finite loss,
+and error by
+$$
+\begin{gathered}
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q),\qquad e=\|A-R\|_1,\\
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+ a^2=\|M_1-M_0\|_2^2.
+\end{gathered}
+\tag{945.3}
+$$
+Uniformly over $P,B,m$, multiplicities and the absolute spectral scale,
+$$
+\begin{aligned}
+a^2&\le\left(k-\tfrac12+O_k(\eta+\ell^{-1/2})\right)\Delta,\\
+e^2&\le\left(4k-2+O_k(\eta+\ell^{-1/2})\right)\Delta
+\end{aligned}
+\qquad(\eta\to0,\ \delta\to0).
+\tag{945.4}
+$$
+A concrete, deliberately coarse version is as follows: if
+$\eta\le1/4$ and $\ell\ge(48k)^2$, set
+$$
+K_k=k-\tfrac12+128k^2(\eta+\ell^{-1/2}).
+$$
+Then $a^2\le K_k\Delta$ and $e^2\le4K_k\Delta$.
+At zero loss $R=A$. In particular the one-copy coefficient tends uniformly
+to ten when $k=3$. This is a theorem in the separated tracial product
+class; it does not assert a global three-pole or rank-three constant.
+
+**Lemma 945.2 (Mixed-row dual norm, with its row index).** Let
+$0<d_1<\cdots<d_k$, with adjacent ratios at most $\delta$, and pair the
+physical row value $\lambda$ with the ascending pole $d_i$ by
+$(1-\eta)d_i\le\lambda\le(1+\eta)d_i$. On the span of
+$f_j(s)=(s+d_j)^{-1}$, give a vector $f$ the squared norm
+$$
+\|f\|_\lambda^2=\int_0^\infty\frac{|f(s)|^2}{s+\lambda}\,ds,
+$$
+and define the complex linear functional
+$$
+\mathcal L_\lambda\left(\sum_jc_j f_j\right)
+ =\sum_j\frac{c_j}{\sqrt{d_j}(\sqrt\lambda+\sqrt{d_j})}.
+\tag{945.5}
+$$
+Its exact squared dual norm $C_i(\mathbf d,\lambda)$ satisfies
+$$
+C_i(\mathbf d,\lambda)
+ =i-\tfrac12+O_k(\eta+\ell^{-1/2}).
+\tag{945.6}
+$$
+Thus the limiting row constants are $1/2,3/2,\ldots,k-1/2$.
+The maximum is $k-1/2$; that value is not the limit in every row.
+With the numerical hypotheses of Theorem 945.1, the absolute error in
+(945.6) is at most $128k^2(\eta+\ell^{-1/2})$.
+
+*Proof.* Scaling $s$ and every pole by $d_i$ multiplies both the squared
+functional and its comparison energy by $d_i^{-2}$. We may therefore take
+$d_i=1$ and $1-\eta\le\lambda\le1+\eta$. Work first in
+$\mathcal H=L^2((0,\infty),ds/(1+s))$. There are $i-1$ low poles
+$r_j<1$, one aligned pole, and $h=k-i$ high poles
+$1<z_1<\cdots<z_h$. Every low pole is at most $\delta$, every high pole
+is at least $1/\delta$, and successive ratios remain separated.
+
+Use the low functions $u_j=\sqrt{r_j}/(s+r_j)$ and the aligned function
+$u_*=\sqrt2/(s+1)$. Direct integration gives
+$$
+\begin{aligned}
+\|u_j\|_{\mathcal H}^2
+ &=\frac{1-r_j+r_j\log r_j}{(1-r_j)^2}=1+O(r_j\log(1/r_j)),\\
+|\langle u_j,u_l\rangle_{\mathcal H}|
+ &\le\frac{\sqrt{r_jr_l}\log(r_l/r_j)}{r_l-r_j}
+ \quad(r_j<r_l),\\
+\|u_*\|_{\mathcal H}^2&=1,\qquad
+|\langle u_j,u_*\rangle_{\mathcal H}|
+ =O(\sqrt{r_j}\log(1/r_j)).
+\end{aligned}
+\tag{945.7}
+$$
+For example the first formula is obtained by differentiating
+$\int_0^\infty[(s+1)(s+r)]^{-1}ds=\log(1/r)/(1-r)$.
+The low-low bound follows by dropping the factor $(s+1)^{-1}$ and
+integrating two simple resolvents. Hence its right side is
+$O(\sqrt\delta\,\ell)$, uniformly over all separated low pairs.
+The weighted $L^1$ norms that will also be used are
+$$
+\|u_j\|_{L^1(ds/(1+s))}
+ =\frac{\sqrt{r_j}\log(1/r_j)}{1-r_j}\le1,
+\qquad
+\|u_*\|_{L^1(ds/(1+s))}=\sqrt2.
+\tag{945.8}
+$$
+The first inequality is $t\le2\sinh(t/2)$ with $t=\log(1/r_j)$.
+
+For the high poles set
+$$
+\begin{gathered}
+V_z(s)=\frac z{s+z},\qquad I_z=\mathbf1_{[0,z]},\\
+L_1=\log(1+z_1),\qquad
+L_j=\log(1+z_j)-\log(1+z_{j-1})\quad(j\ge2),\\
+v_1=V_{z_1}/\sqrt{L_1},\qquad
+v_j=(V_{z_j}-V_{z_{j-1}})/\sqrt{L_j}\quad(j\ge2).
+\end{gathered}
+\tag{945.9}
+$$
+For $z\ge1$,
+$$
+\|V_z-I_z\|_{\mathcal H}^2
+ \le\int_0^z\frac{s^2}{z^2(1+s)}\,ds
+      +\int_z^\infty\frac{z^2}{s^2(1+s)}\,ds\le1.
+\tag{945.10}
+$$
+Replacing each $V$ by $I$ in (945.9) gives exactly orthonormal disjoint
+interval functions. Moreover $L_1\ge\ell$ and
+$L_j\ge\ell-\log2\ge\ell/2$ for $\ell\ge2$. Each replacement error is
+at most $2/\sqrt{L_j}=O(\ell^{-1/2})$. Also
+$\|v_j\|_\infty\le1/\sqrt{L_j}$, since the $V_z$ increase in $z$ and
+lie between zero and one. Equations (945.8) and (945.10) therefore
+control all cross terms with the low and aligned functions. These
+functions form a basis of the full $k$-pole span, including every high
+pole. Its Gram matrix satisfies
+$$
+G_1=I_k+O_k(\ell^{-1/2}).
+\tag{945.11}
+$$
+There is no omitted high-pole contribution to the span.
+
+For the actual row measure, pointwise comparison gives
+$$
+\frac1{1+\eta}G_1\le G_\lambda\le\frac1{1-\eta}G_1.
+\tag{945.12}
+$$
+In the same basis the functional coordinates $b_\lambda$ are
+$$
+\begin{gathered}
+\mathcal L_\lambda(u_j)=\frac1{\sqrt\lambda+\sqrt{r_j}},\qquad
+\mathcal L_\lambda(u_*)=\frac{\sqrt2}{\sqrt\lambda+1},\\
+\mathcal L_\lambda(V_z)=\frac{\sqrt z}{\sqrt\lambda+\sqrt z}\in[0,1].
+\end{gathered}
+\tag{945.13}
+$$
+The high coordinates, including differences in (945.9), are
+$O(\ell^{-1/2})$. Thus, uniformly over the whole row interval,
+$$
+\begin{aligned}
+b_\lambda
+ &=b_0+O_k(\eta+\ell^{-1/2}),\\
+b_0&=(\underbrace{1,\ldots,1}_{i-1},\ 1/\sqrt2,
+             \underbrace{0,\ldots,0}_{k-i}),\\
+C_i(\mathbf d,\lambda)
+ &=b_\lambda^*G_\lambda^{-1}b_\lambda
+ =\|b_0\|^2+O_k(\eta+\ell^{-1/2})
+ =i-\tfrac12+O_k(\eta+\ell^{-1/2}).
+\end{aligned}
+\tag{945.14}
+$$
+This also proves the assertion for complex coefficients: it is the exact
+dual norm in a finite-dimensional complex Hilbert space.
+
+Here are constants for the quantitative assertion. For $\ell\ge4$,
+(945.7)–(945.10) bound each entry of $G_1-I_k$ by
+$12/\sqrt\ell$, so $E_0:=12k/\sqrt\ell$ bounds its operator norm.
+Indeed the high replacement errors are at most $3/\sqrt\ell$; their
+Gram errors are at most $6/\sqrt\ell+9/\ell\le11/\sqrt\ell$.
+The low and remaining cross errors are bounded respectively by
+$4\delta\ell$, $2\sqrt\delta\ell$,
+$2\sqrt2\sqrt\delta\ell$, and $2/\sqrt\ell$, all within the stated
+entry bound. If $\ell\ge(48k)^2$ and $\eta\le1/4$, then $E_0\le1/4$,
+$$
+\|G_\lambda^{-1}-I_k\|_{\mathrm{op}}\le2(E_0+\eta),\qquad
+\|b_\lambda-b_0\|\le2\sqrt k\,\varepsilon,\qquad
+\|b_\lambda\|\le2\sqrt k.
+$$
+The first estimate follows directly from (945.12) and the eigenvalue
+bounds $1-E_0\le G_1\le1+E_0$. The other two follow from (945.13),
+$|\sqrt\lambda-1|\le\eta$, and $\sqrt\delta\le\ell^{-1/2}$.
+Consequently
+$$
+|b_\lambda^*G_\lambda^{-1}b_\lambda-\|b_0\|^2|
+ \le8k(E_0+\eta)+6k\varepsilon
+ \le128k^2\varepsilon.
+$$
+This proves the explicit bound. $\square$
+
+*Proof of Theorem 945.1.* We reproduce the physical normalization and
+finite-entropy argument, since an abstract row estimate alone does not
+identify the ordinary loss. The partial-trace Petz map is trace preserving:
+$$
+\operatorname{Tr}R
+ =\operatorname{Tr}[(Q^{-1/2}PQ^{-1/2})\operatorname{Tr}_E B]=1.
+$$
+Thus the specific, correctly ordered factors in (945.3) satisfy
+$$
+M_0M_0^*=A,\qquad M_1M_1^*=R,\qquad
+\|M_0\|_2^2=\|M_1\|_2^2=1.
+\tag{945.15}
+$$
+In particular $D^{-1/2}AD^{-1/2}=Q^{-1/2}PQ^{-1/2}\otimes I_E$;
+one must not commute $D^{-1/2}$ with $\sqrt A$.
+
+Product logarithms, interpreted on the support of $P$, give
+$$
+D(A\Vert D)=D(P\Vert Q),\qquad
+\Delta=\operatorname{Tr}A(\log D-\log B).
+$$
+Write $G_D(s)=(D+sI)^{-1}$ and $G_B(s)=(B+sI)^{-1}$. The exact second
+resolvent identity and the exact marginal cancellation are
+$$
+\begin{aligned}
+G_B-G_D&=-G_DH_BG_D+G_DH_BG_BH_BG_D,\\
+\operatorname{Tr}A G_DH_BG_D
+ &=\frac1m\operatorname{Tr}_H[g_sPg_s\operatorname{Tr}_E H_B]=0,
+ \qquad g_s=(Q/m+sI_H)^{-1}.
+\end{aligned}
+\tag{945.16}
+$$
+Integrating the logarithmic resolvent formula therefore yields the true
+finite loss, with no Taylor remainder or auxiliary denominator:
+$$
+\boxed{\displaystyle
+\Delta=\int_0^\infty
+ \operatorname{Tr}A G_D(s)H_BG_B(s)H_BG_D(s)\,ds.}
+\tag{945.17}
+$$
+Its integrand is $\|G_B(s)^{1/2}H_BG_D(s)\sqrt A\|_2^2$.
+Faithfulness controls the integral near zero, and its decay is $O(s^{-3})$
+at infinity. All coherence of $B$ remains inside its physical resolvent.
+
+Let $d_j=q_j/m$ and let $\Pi_j$ be the full spectral projections of $D$.
+Choose an orthonormal eigenbasis $v_r$ of the actual $B$, with eigenvalues
+$\lambda_r$, and write $P=\sum_\alpha p_\alpha
+|\psi_\alpha\rangle\langle\psi_\alpha|$. Choose an environment basis
+$(e_\beta)$. For each $r,\alpha,\beta$ put
+$$
+c_j=\langle v_r,H_B\Pi_j(\psi_\alpha\otimes e_\beta)\rangle.
+$$
+With $S=\sqrt B-\sqrt D$, the mixed Sylvester identity is
+$$
+\sqrt B S+S\sqrt D=H_B,\qquad
+\langle v_r,S\Pi_j u\rangle
+ =\frac{\langle v_r,H_B\Pi_j u\rangle}
+        {\sqrt{\lambda_r}+\sqrt{d_j}}.
+\tag{945.18}
+$$
+Consequently the actual amplitude and actual loss have the exact,
+same-coefficient row decompositions
+$$
+\begin{aligned}
+a^2&=\sum_{\alpha,\beta,r}\frac{p_\alpha}{m}
+ \left|\sum_{j=1}^k
+ \frac{c_j}{\sqrt{d_j}(\sqrt{\lambda_r}+\sqrt{d_j})}\right|^2,\\
+\Delta&=\sum_{\alpha,\beta,r}\frac{p_\alpha}{m}
+ \int_0^\infty\frac1{s+\lambda_r}
+ \left|\sum_{j=1}^k\frac{c_j}{s+d_j}\right|^2ds.
+\end{aligned}
+\tag{945.19}
+$$
+Each $c_j$ already sums the entire input multiplicity at that pole. The
+source weights are exactly $p_\alpha/m$, and there are no discarded
+cross terms within a row.
+
+Order the eigenvalues of $D,B$ increasingly with multiplicity. By
+$(1-\eta)D\le B\le(1+\eta)D$ and min–max,
+$$
+(1-\eta)d_r^\uparrow\le\lambda_r^\uparrow
+ \le(1+\eta)d_r^\uparrow.
+\tag{945.20}
+$$
+Pair row $r$ with the pole $d_{i(r)}=d_r^\uparrow$. This uses eigenvalue
+comparison only and assumes no alignment of the two eigenbases.
+Lemma 945.2 bounds that row by $i(r)-1/2+O_k(\varepsilon)$, hence by
+$k-1/2+O_k(\varepsilon)$. Summation in (945.19), with its nonnegative
+weights, proves the amplitude bound. Finally
+$$
+R-A=(M_1-M_0)M_1^*+M_0(M_1-M_0)^*,\qquad e\le2a
+\tag{945.21}
+$$
+by Schatten Hölder and (945.15). This proves every assertion, including
+zero loss and singular $P$, without an inverse of $P$ or a spectral-floor
+assumption. In fact zero loss implies $a=0$ for every $\eta<1$, even
+outside the quantitative smallness range: (945.19) forces each
+positive-weight row rational function to vanish identically, so linear
+independence of its distinct simple poles forces all its $c_j$ to vanish.
+$\square$
+
+**Corollary 945.3 (The finite-copy estimate actually implied).** Use a valid
+finite amplitude constant $K$ from Theorem 945.1, for example its displayed
+$K_k$ in the specified range. Set
+$$
+c=\operatorname{Tr}(M_0^*M_1),\qquad
+\operatorname{Re}c=1-a^2/2,\qquad
+\gamma=\max\{0,1-K\Delta/2\}.
+$$
+Then the root fidelity obeys $F(A,R)\ge|c|\ge\gamma$. For every integer
+$N\ge1$ and common CPTP map $\Lambda_N$,
+$$
+\begin{aligned}
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+ &\le2\sqrt{1-\gamma^{2N}}\\
+ &\le\min\{2,\,2\sqrt{NK\Delta}\}.
+\end{aligned}
+\tag{945.22}
+$$
+Here $R^{\otimes N}$ is the ordinary return from $P^{\otimes N}$ for
+reference $B^{\otimes N}$ under the tensor partial trace.
+In particular $NK\Delta\to0$ implies vanishing error under all such
+processing. No tensor sharpness assertion is made at nonvanishing total
+loss.
+
+*Proof.* Vectorization of $M_0,M_1$ gives unit purifications of $A,R$ by
+(945.15); their overlap is $c$. Normalization gives its real part, and
+the amplitude estimate gives $\operatorname{Re}c\ge1-K\Delta/2$.
+The tensor purification overlap has modulus $|c|^N$. Its pure-state
+trace distance is $2\sqrt{1-|c|^{2N}}$; partial trace and $\Lambda_N$
+contract this quantity. Bernoulli's inequality proves the second line
+when $K\Delta\le2$; otherwise the bound by two suffices.
+Tensor products commute with the square roots and inverses in (945.3),
+proving the stated return formula. This argument uses $|c|^N$, not an
+assumed sign for $\operatorname{Re}(c^N)$. $\square$
+
+**Theorem 945.4 (Sharp product-star witnesses, with optional matching of both
+marginals).** For every $k\ge2$ there are physical instances of
+Theorem 945.1 with exactly $k$ distinct retained eigenvalues,
+$\eta\to0$, $\delta\to0$ and $\Delta>0$ such that
+$$
+\frac{a^2}{\Delta}\longrightarrow k-\tfrac12,\qquad
+\frac{e^2}{\Delta}\longrightarrow4k-2.
+\tag{945.23}
+$$
+The references are faithful. The sources may be chosen pure on the
+retained system or faithful. The same limits can be attained with both
+$\operatorname{Tr}_E B=Q$ and $\operatorname{Tr}_H B=I_2/2$.
+Thus ten is sharp for $k=3$ in the separated tracial product class,
+even under this additional environmental marginal condition.
+
+*Proof.* For $0<\rho<1$ work first on an active retained space of dimension
+$k$, and put
+$$
+\begin{gathered}
+x_j=\rho^j\quad(0\le j<k),\qquad
+T=\operatorname{diag}(x_0,\ldots,x_{k-1}),\qquad
+Z=\operatorname{Tr}T,\qquad Q=T/Z,\\
+\psi=k^{-1/2}(1,\ldots,1)^T,\qquad P=|\psi\rangle\langle\psi|,\\
+F_{00}=1,\quad F_{0j}=F_{j0}=1\ (j\ge1),\quad
+F_{jl}=0\ (j,l\ge1),\qquad V=T^{1/2}FT^{1/2},\\
+M_\pm=T\pm tV,\qquad
+B=\frac{M_+\oplus M_-}{2Z},\qquad
+A=\tfrac12(P\oplus P),\qquad D=\tfrac1{2Z}(T\oplus T).
+\end{gathered}
+\tag{945.24}
+$$
+The direct sums specify the two orthogonal environment flags. For
+$0<t\|F\|_{\mathrm{op}}<1$, $B$ is a faithful density, its retained
+marginal is exactly $Q$, and
+$\eta=t\|F\|_{\mathrm{op}}$. The adjacent retained ratio is $\delta=\rho$.
+The conditional matrices $M_\pm/Z$ need not individually have trace one;
+no individual flag is renormalized.
+
+Set $K_\pm=\sqrt{M_\pm}T^{-1/2}$ and $v_\pm=K_\pm\psi$.
+The actual return and loss are exactly
+$$
+\begin{gathered}
+R=\tfrac12\bigl(|v_+\rangle\langle v_+|
+                     \oplus|v_-\rangle\langle v_-|\bigr),\\
+\Delta=\langle\psi,
+ [\log T-\tfrac12(\log M_++\log M_-)]\psi\rangle.
+\end{gathered}
+\tag{945.25}
+$$
+Both the $Z$ and flag scalar logarithms cancel in this formula. In
+particular it is the true ordinary loss, not a Gibbs-optimized loss.
+
+At every fixed $\rho>0$, the square roots and logarithms are analytic
+near $t=0$. The Sylvester derivative gives
+$$
+(K_+'(0))_{ab}=\frac{\sqrt{x_a}}{\sqrt{x_a}+\sqrt{x_b}}F_{ab},
+\qquad K_-'(0)=-K_+'(0).
+$$
+For $h_\rho=K_+'(0)\psi$ this reads
+$$
+\begin{aligned}
+(h_\rho)_0&=\frac1{\sqrt k}
+ \left(\frac12+\sum_{j=1}^{k-1}\frac1{1+\sqrt{x_j}}\right),\\
+(h_\rho)_j&=\frac{\sqrt{x_j}}{\sqrt k(1+\sqrt{x_j})}\quad(j\ge1),\\
+h_\rho&\longrightarrow\frac{k-1/2}{\sqrt k}e_0
+ \quad(\rho\downarrow0).
+\end{aligned}
+\tag{945.26}
+$$
+The two normalized global factors in (945.15) yield
+$$
+\lim_{t\to0}\frac{a^2}{t^2}=\|h_\rho\|^2,\qquad
+\lim_{t\to0}\frac e{|t|}
+ =\||h_\rho\rangle\langle\psi|+|\psi\rangle\langle h_\rho|\|_1
+ =2\|h_\rho\|.
+\tag{945.27}
+$$
+For the last equality, $h_\rho,\psi$ are real and $\|\psi\|=1$;
+the two possibly nonzero eigenvalues are
+$\langle\psi,h_\rho\rangle\pm\|h_\rho\|$. Individual returned flag
+masses need not equal one half, and that fact does not alter the global
+trace-norm calculation.
+
+For completeness we compute the actual loss coefficient, including all
+reverse rows. Write $G=(T+sI)^{-1}$ and
+$G_\pm=(M_\pm+sI)^{-1}$. Applying the second resolvent identity to
+both signs in (945.25) cancels the linear terms and gives exactly
+$$
+\Delta=\frac{t^2}{2}\int_0^\infty
+ \langle\psi,G V(G_++G_-)V G\psi\rangle\,ds.
+\tag{945.28}
+$$
+Thus at fixed $\rho>0$,
+$$
+\begin{aligned}
+C_\rho:=\lim_{t\to0}\frac\Delta{t^2}
+ &=\int_0^\infty\langle\psi,G V G V G\psi\rangle\,ds\\
+ &=\frac1k\int_0^\infty\left\{
+ \frac1{s+1}\left(\frac1{s+1}
+       +\sum_{j=1}^{k-1}\frac{\sqrt{x_j}}{s+x_j}\right)^2
+ +\sum_{j=1}^{k-1}\frac{x_j}{(s+x_j)(s+1)^2}
+ \right\}\,ds.
+\end{aligned}
+\tag{945.29}
+$$
+The fixed positive $T$ and its relative order bounds justify dominated
+convergence in (945.28). The first term of (945.29) is the top row and
+the displayed sum contains every other nonzero row. By (945.7), its
+first integral tends to $1/2+(k-1)$. Each reverse-row integral is
+$$
+x_j\int_0^\infty\frac{ds}{(s+x_j)(s+1)^2}
+ =x_j\frac{x_j-1-\log x_j}{(x_j-1)^2}\longrightarrow0.
+$$
+Consequently
+$$
+C_\rho\longrightarrow\frac{k-1/2}{k}>0,\qquad
+\|h_\rho\|^2\longrightarrow\frac{(k-1/2)^2}{k}.
+\tag{945.30}
+$$
+This explicitly supplies the ordinary-loss normalization required for
+sharpness, including the factor from the two flags. Equations
+(945.27)–(945.30) prove
+$$
+\lim_{\rho\downarrow0}\lim_{t\to0}\frac{a^2}{\Delta}=k-\tfrac12,
+\qquad
+\lim_{\rho\downarrow0}\lim_{t\to0}\frac{e^2}{\Delta}=4k-2.
+\tag{945.31}
+$$
+To obtain finite instances, fix any $\rho_n\downarrow0$ and then choose
+$t_n>0$ sufficiently small at each fixed $\rho_n$, with
+$t_n\|F\|<1/n$, so that the ratios approach their directional values
+and $\Delta>0$. No uniform Taylor expansion in a collapsing eigenvalue
+is assumed.
+
+For the optional second marginal, adjoin one retained vector $e_*$ at
+the top eigenvalue, replace $T$ by $\widetilde T=T\oplus1$ and $F$ by
+$\widetilde F=F\oplus(-1)$, and extend $\psi$ by zero. Use (945.24)
+with these replacements and $\widetilde Z=Z+1$. There are still exactly
+$k$ distinct eigenvalues; only the largest multiplicity has changed.
+The perturbation now has
+$$
+\operatorname{Tr}(\widetilde T\widetilde F)=1-1=0,
+$$
+so both reference flag masses are exactly one half and
+$\operatorname{Tr}_H B=I_2/2=\operatorname{Tr}_H A$.
+The retained marginal is still exactly $Q=\widetilde T/\widetilde Z$.
+On the active source subspace the $K_\pm$ and (945.25)–(945.30) are
+unchanged: the normalizing scalar again cancels. The same sharp limits
+therefore hold with both marginals matched.
+
+Finally at each finite positive-loss tuple replace the retained source
+by $(1-\epsilon)P+\epsilon I/\dim H$ for sufficiently small
+$\epsilon>0$. The loss in (945.17) is linear in $P$, the ordinary return
+is linear in $P$, and the trace norm and the amplitude norm are
+continuous. Hence positive loss and both limiting ratios persist along
+a suitable choice $\epsilon_n\downarrow0$. The reference and both of
+its marginals are unaffected. This proves the faithful-source version.
+$\square$
+
+**Provenance.** This repo-derived proof uses the physical loss identities of §944
+and compares with the Gibbs-source hierarchy in I §77. Independent Codex CLI and
+GPT Pro reviews checked the Gram limits and the physical star construction.
+The limiting dual norm for row $i$ is $i-1/2$. The sharp coefficient follows
+from the largest row. The three-pole inequality for general bounded spectral
+ratios remains open.
+
+## 追加锚（本行以下为增补区）
