@@ -1,0 +1,65 @@
+**Proposition 983.3 (Four is attained on and below the critical loss scale).**
+The exact normalized family (981.10) also attains four with
+$\Delta\asymp q_L$ and with $\Delta=o(q_L)$. Specifically, take
+
+$$
+\begin{gathered}
+Q=\frac{\operatorname{diag}(\delta,1)}{1+\delta},\quad
+\tau=I_2/2,\quad P=|L\rangle\langle L|,\qquad
+M_\pm=\begin{pmatrix}\delta&\pm t\sqrt\delta\\
+                         \pm t\sqrt\delta&1\end{pmatrix},\\
+B=\frac{M_+\oplus M_-}{2(1+\delta)},\qquad
+0<\delta,t\le\tfrac12.
+\end{gathered}
+\tag{983.19}
+$$
+
+For every fixed $r>0$, setting $t^2=\delta^r$ and taking
+$\delta\downarrow0$ gives
+
+$$
+\Delta\sim\delta^r,\qquad q_L\sim\delta,\qquad
+\frac{\mathfrak e^2}{\Delta}\longrightarrow4.
+\tag{983.20}
+$$
+
+In particular $r=1$ gives $\Delta/q_L\to1$, and $r>1$ gives
+$\Delta=o(q_L)$. Faithful sources can retain the same limits.
+
+*Proof.* Each $M_\pm$ has positive determinant $\delta(1-t^2)$,
+trace $1+\delta$, and their sum is $2\operatorname{diag}(\delta,1)$.
+Thus normalization and both actual marginals are exact. Equations
+(981.11)–(981.14) give, uniformly on the stated parameter range,
+
+$$
+\begin{gathered}
+\mathfrak e^2=
+\frac{4t^2}{1+\delta+2\sqrt{\delta(1-t^2)}},\qquad
+\Delta=\log\delta-\langle L,\log M_+\,L\rangle,\\
+\Delta=t^2\left[1+O\bigl(t^2+
+                   \delta(1+|\log\delta|)\bigr)\right].
+\end{gathered}
+\tag{983.21}
+$$
+
+For clarity the spectral identity behind the last estimate is
+$\Delta=-\log(1-t^2)+\log\lambda_+
+-w\log(\lambda_+/\lambda_-)$, where
+$\lambda_- =\delta(1-t^2)/\lambda_+$,
+$\lambda_+-1=\delta t^2/(\lambda_+-\delta)$ and
+$w=\delta t^2/[\delta t^2+(\lambda_+-\delta)^2]\le4\delta t^2$.
+Also $\lambda_+-\delta\ge1/2$, proving the stated uniform error.
+Substitution gives (983.20).
+
+For an explicit faithful source take
+$P_\varepsilon=(1-\varepsilon)P+\varepsilon I_H/2$ with
+$\varepsilon=t^4\delta^2$. The source embedding and the Petz map
+are channels, so $|\mathfrak e(P_\varepsilon)-\mathfrak e(P)|
+\le2\varepsilon$. The high-source loss is
+$\Delta_H=-\log\lambda_++w\log(\lambda_+/\lambda_-)
+=O(\delta t^2(1+|\log\delta|))$ and is nonnegative by data
+processing. Loss linearity then gives
+$\Delta(P_\varepsilon)/\Delta(P)\to1$; also
+$\varepsilon/t\to0$. Both actual marginals stay fixed. These
+are lower sequences attaining four, without a strict excess. $\square$
+

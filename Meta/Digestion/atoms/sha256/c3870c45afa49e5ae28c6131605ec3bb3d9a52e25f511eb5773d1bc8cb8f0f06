@@ -1,0 +1,216 @@
+**Theorem 983.1 (Exact finite source-sensitive upper estimate).**
+For eigenvalues $0<q_L\le q_H$ of $Q$, with $q_L+q_H=1$, set
+
+$$
+\begin{gathered}
+\eta=\sqrt{q_L/q_H},\qquad
+\gamma=\frac{2\eta\log(1/\eta)}{1-\eta^2},\qquad
+\gamma=1\ \text{at }\eta=1,\\
+p_j=\operatorname{Tr}(P\Pi_j),\qquad
+m=\frac{|P_{LH}|}{\sqrt{p_Lp_H}}\in[0,1]
+\quad(p_Lp_H>0),\\
+a_\eta=1+2\eta,\qquad
+K_\eta^2=
+\frac{a_\eta^2+3+\sqrt{(a_\eta^2-3)^2+8a_\eta^2}}2,\\
+\theta=\eta\sqrt{p_H/p_L},\qquad
+\beta=\min\{1,K_\eta\theta\}.
+\end{gathered}
+\tag{983.2}
+$$
+
+For $p_Lp_H>0$, every finite instance (983.1) obeys
+
+$$
+\boxed{\quad
+\mathfrak e^2\le
+4\frac{1+\beta^2+2m\beta}
+       {1+\beta^2+2\gamma m\beta}\,\Delta.
+\quad}
+\tag{983.3}
+$$
+
+If $p_Lp_H=0$, if $[P,Q]=0$, or if $Q=I_H/2$, then
+$\mathfrak e^2\le4\Delta$. The formula is invariant under phases of
+the retained eigenbasis and includes mixed, singular and complex $P$,
+singular $\tau$, and finite-loss singular $B$.
+
+*Proof.* First restrict to $\operatorname{supp}\tau$ and assume $B>0$
+there. Resolve $P=\sum_\alpha s_\alpha|\psi_\alpha\rangle
+\langle\psi_\alpha|$ and use an eigenbasis $|l\rangle$ of $\tau$.
+Keep all the columns from (982.9):
+
+$$
+\begin{gathered}
+U_{\alpha,l}=\sqrt{s_\alpha\tau_l}\,
+\psi_\alpha\otimes|l\rangle,\qquad
+V_{\alpha,l}=\sqrt{s_\alpha}\sqrt B
+(Q^{-1/2}\psi_\alpha\otimes|l\rangle),\\
+C=V-U=C_L+C_H,\qquad
+(C_j)_{\alpha,l}=\sqrt{s_\alpha}(\sqrt B-\sqrt D)
+(q_j^{-1/2}\Pi_j\psi_\alpha\otimes|l\rangle),\\
+UU^\dagger=A,\quad VV^\dagger=R,\qquad
+\|U\|_2^2=\|V\|_2^2=1.
+\end{gathered}
+\tag{983.4}
+$$
+
+The last equality uses $\operatorname{Tr}_E B=Q$. These input splits
+need not be orthogonal. Write
+
+$$
+\begin{gathered}
+\sqrt B=\begin{pmatrix}S&K\\K^\dagger&L\end{pmatrix},\qquad
+Z=\sqrt\tau,\qquad E_0=S-\sqrt{q_L}Z,\quad
+F_0=L-\sqrt{q_H}Z,\\
+e_0=\|E_0\|_2,\qquad k=\|K\|_2,\qquad
+S^2+KK^\dagger+K^\dagger K+L^2=Z^2.
+\end{gathered}
+\tag{983.5}
+$$
+
+The last identity is the second actual marginal. We recall the
+noncommutative inverse Sylvester argument (982.5)–(982.7), since its
+uniformity is essential. Put $L_0=\sqrt{q_H}Z$,
+$H_0=(L^2+KK^\dagger+K^\dagger K+E_0^2)^{1/2}$ and $G_0=H_0-L_0$.
+For $\mathcal S(X)=L_0X+XL_0$ one has
+
+$$
+\begin{gathered}
+H_0^2-L_0^2=-\eta(L_0E_0+E_0L_0),\qquad
+-\eta E_0=G_0+X_0,\\
+X_0=\mathcal S^{-1}(G_0^2)
+=\int_0^\infty e^{-tL_0}G_0^2e^{-tL_0}\,dt\succeq0,\\
+\operatorname{Tr}(G_0X_0)\ge-\operatorname{Tr}(L_0X_0)
+=-\tfrac12\|G_0\|_2^2.
+\end{gathered}
+\tag{983.6}
+$$
+
+Here $G_0\succeq-L_0$; the trace comparison uses positivity, not
+commutativity. Pairing the second identity with $G_0$ gives
+$\|G_0\|_2\le2\eta e_0$. Also $H_0\succeq L$, so
+$\|H_0-L\|_2^2\le\operatorname{Tr}(H_0^2-L^2)=e_0^2+2k^2$.
+Consequently
+
+$$
+\|F_0\|_2\le a_\eta e_0+\sqrt2\,k.
+\tag{983.7}
+$$
+
+There is no bound on $\|\mathcal S^{-1}\|$ in this argument and no
+environmental spectral floor in its conclusion.
+
+Set $u=\|C_L\|_2$, $v=\|C_H\|_2$ and
+$h=\operatorname{Re}\operatorname{Tr}(C_L^\dagger C_H)$.
+Summing the complete physical columns yields
+
+$$
+\begin{gathered}
+u^2=\frac{p_L}{q_L}(e_0^2+k^2),\qquad
+v^2=\frac{p_H}{q_H}(\|F_0\|_2^2+k^2),\\
+\operatorname{Tr}(C_L^\dagger C_H)
+=\frac{P_{HL}}{\sqrt{q_Lq_H}}
+  \operatorname{Tr}(E_0K+KF_0),\qquad |h|\le m u v.
+\end{gathered}
+\tag{983.8}
+$$
+
+The cross identity follows directly from the two block columns
+$(E_0,K^\dagger)^{\mathsf T}$ and $(K,F_0)^{\mathsf T}$.
+Hilbert–Schmidt Cauchy–Schwarz proves its bound, with the actual
+coherence $P_{HL}$ still present. The largest eigenvalue of
+
+$$
+\begin{pmatrix}a_\eta^2&a_\eta\sqrt2\\
+                a_\eta\sqrt2&3\end{pmatrix}
+$$
+
+is $K_\eta^2$. Thus (983.7)–(983.8) give
+
+$$
+v\le K_\eta\theta u.
+\tag{983.9}
+$$
+
+No division by $e_0$ or $k$ is used; if $u=0$ and $p_L>0$,
+(983.7) forces $v=0$ as well.
+
+Apply the exact finite two-pole loss identity (982.10)–(982.11).
+In its physical $B$ eigenbasis, with row $i=(y,\alpha,l)$, its input
+coordinates satisfy
+$(C_L)_i=\sqrt{s_\alpha\tau_l}\,u_i$ and
+$(C_H)_i=\sqrt{s_\alpha\tau_l}\,v_i$. Its energy is
+
+$$
+\Delta=\sum_i s_\alpha\tau_l\left[
+|u_i|^2+|v_i|^2+2\gamma\operatorname{Re}(\overline{u_i}v_i)
++2\|u_i h_{r_i}+v_i h_{t_i}\|_{L^2(dw/(1+w))}^2\right].
+\tag{983.10}
+$$
+
+Here $h_t(w)=t/(w+t)$, $r_i=\sqrt{q_L\tau_l/\lambda_y}$ and
+$t_i=\sqrt{q_H\tau_l/\lambda_y}$, with $\lambda_y$ the output
+eigenvalue of $B$. This is the original finite displacement identity,
+with its single source weight on each row. Dropping only its
+nonnegative last term gives
+
+$$
+\Delta\ge u^2+v^2+2\gamma h,\qquad
+\|C\|_2^2=u^2+v^2+2h.
+\tag{983.11}
+$$
+
+If $h\le0$, then $\|C\|_2^2\le\Delta$. If $h>0$, the ratio of
+the two right sides increases with $h/(u^2+v^2)$. Since
+$r/(1+r^2)$ increases up to $r=1$ and has global maximum $1/2$,
+(983.8)–(983.9) imply
+
+$$
+\frac{h}{u^2+v^2}\le\frac{m\beta}{1+\beta^2},\qquad
+\|C\|_2^2\le
+\frac{1+\beta^2+2m\beta}{1+\beta^2+2\gamma m\beta}\,\Delta.
+\tag{983.12}
+$$
+
+Finally Schatten Hölder on the same normalized $U,V$ gives
+
+$$
+\mathfrak e
+\le\|CU^\dagger\|_1+\|VC^\dagger\|_1
+\le2\|C\|_2,
+\tag{983.13}
+$$
+
+proving (983.3). This does not replace the source columns by
+independently optimized weights or signs.
+
+If $P$ commutes with a nondegenerate $Q$, its spectral source columns
+can be chosen along $L,H$. Each row then has only one input coordinate,
+so its exact energy dominates its displacement squared. This proves
+the asserted four, including $p_Lp_H=0$. If $Q=I_H/2$, the poles
+coincide, and the bare energy is $|u_i+v_i|^2$, again giving four.
+
+For singular $\tau$, positivity and $\operatorname{Tr}_H B=\tau$
+support $B$ on $H\otimes\operatorname{supp}\tau$: its zero diagonal
+mass on the orthogonal complement forces the corresponding rows and
+columns to vanish. Restrict to that support. For finite-loss singular
+$B$, put $B_\varepsilon=(1-\varepsilon)B+\varepsilon D$.
+Both actual marginals and $P$ remain fixed. Joint convexity and data
+processing, followed by lower semicontinuity, give
+
+$$
+0\le\Delta_\varepsilon\le(1-\varepsilon)\Delta,\qquad
+\Delta_\varepsilon\longrightarrow\Delta.
+\tag{983.14}
+$$
+
+Square-root continuity gives convergence of $V,C_L,C_H,R$ on this
+fixed support. The constants in (983.3) depend only on $P,Q$, so all
+the upper conclusions pass to the limit. Zero source eigenvalues
+simply have zero column weight. Zero loss gives $R=A$.
+If a singular retained $Q$ is included with a supported inverse and
+finite defining entropies, impose $\operatorname{supp}P\subseteq
+\operatorname{supp}Q$. Its additional qubit case has rank one:
+$P=Q$ and both marginals force $B=Q\otimes\tau=A=R$, with zero
+loss. No difference of infinite entropies is used. $\square$
+

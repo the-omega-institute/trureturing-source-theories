@@ -1,0 +1,195 @@
+**Theorem 983.4 (Two actual flags obstruct root-fidelity coefficient one).**
+There are faithful $Q,\tau,B$ with both actual marginals, and pure
+coherent $P$, for which
+
+$$
+2\bigl(1-F(A,R)\bigr)>\Delta,
+\qquad F(A,R)=\|\sqrt A\sqrt R\|_1.
+\tag{983.22}
+$$
+
+The violation persists as $\Delta\downarrow0$. It concerns even the
+minimum distance between normalized purifications, since that squared
+distance is $2(1-F(A,R))$. For this same family,
+$\mathfrak e^2/\Delta\to0$.
+
+*Proof.* Take $q\downarrow0$, $v=q^3$, and in the environment flag
+basis set
+
+$$
+\begin{gathered}
+Q=\operatorname{diag}(q,1-q),\qquad
+X=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix},\qquad
+Y=\frac{Q-vX}{1-v},\qquad \tau=\operatorname{diag}(v,1-v),\\
+B=vX\oplus(1-v)Y,\qquad
+\psi=\frac{(2\sqrt q,1)^{\mathsf T}}{\sqrt{1+4q}},\qquad
+P=|\psi\rangle\langle\psi|,\qquad A=P\otimes\tau.
+\end{gathered}
+\tag{983.23}
+$$
+
+For $0<q<1/2$, $Q\succeq qI_H$ and $\|X\|=3/4$.
+For all sufficiently small $q$, $Q-vX\succeq(q-v\|X\|)I_H
+\succeq(q/2)I_H$. Thus $Y$, $Q$, $B$ and $\tau$ are faithful;
+$\operatorname{Tr}Y=1$. Direct calculation gives
+
+$$
+\operatorname{Tr}_E B=vX+(1-v)Y=Q,\qquad
+\operatorname{Tr}_H B=\operatorname{diag}(v,1-v)=\tau.
+\tag{983.24}
+$$
+
+For $M=X,Y$ define $\phi_M=\sqrt M Q^{-1/2}\psi$.
+The actual ordinary return, including its flag weights, is
+
+$$
+R=v|\phi_X\rangle\langle\phi_X|
+ \oplus(1-v)|\phi_Y\rangle\langle\phi_Y|,\qquad
+v\|\phi_X\|^2+(1-v)\|\phi_Y\|^2=1.
+\tag{983.25}
+$$
+
+The trace identity follows from (983.24). Put
+$c_M(q)=\langle\psi,\phi_M\rangle$.
+The matrix $\sqrt X$ has positive real entries and both source
+coordinates are positive, so $c_X(q)>0$.
+We next prove $\phi_Y-\psi=O(v/q)$, which also implies $c_Y(q)>0$
+for small $q$. Direct-sum fidelity is therefore exactly
+
+$$
+\begin{gathered}
+F(A,R)=v c_X(q)+(1-v)c_Y(q),\\
+2(1-F(A,R))=
+v\|\phi_X-\psi\|^2+(1-v)\|\phi_Y-\psi\|^2.
+\end{gathered}
+\tag{983.26}
+$$
+
+The equality uses both unit traces in (983.25), not a normalization
+of each returned block.
+
+Here are bounds on the common flag at the actual small eigenvalue.
+Write $H_q=Y-Q=v(Q-X)/(1-v)$, so $\|H_q\|=O(v)$.
+For $Q_s=(Q+sI_H)^{-1}$ and $Y_s=(Y+sI_H)^{-1}$, the exact
+logarithmic Bregman remainder is
+
+$$
+\begin{gathered}
+G_Q(M)=\log Q-\log M+D\log_Q(M-Q),\qquad
+D\log_Q(H)=\int_0^\infty Q_s H Q_s\,ds,\\
+G_Q(Y)=\int_0^\infty Q_s H_q Y_s H_q Q_s\,ds\succeq0,\qquad
+\|G_Q(Y)\|=O(v^2/q^2).
+\end{gathered}
+\tag{983.27}
+$$
+
+Indeed $Q\succeq qI_H$, $Y\succeq(q/2)I_H$, and the integral of
+$(q+s)^{-2}(q/2+s)^{-1}$ is $O(q^{-2})$. In Hilbert–Schmidt norm,
+the mixed Sylvester identity
+
+$$
+\sqrt Y(\sqrt Y-\sqrt Q)+(\sqrt Y-\sqrt Q)\sqrt Q=H_q
+$$
+
+has inverse norm at most $(\sqrt{q/2}+\sqrt q)^{-1}$.
+For example, pair it with $\sqrt Y-\sqrt Q$ and use the positive
+eigenvalue floors of the two roots. It gives
+$\|\sqrt Y-\sqrt Q\|_2=O(v/\sqrt q)$ and consequently
+$\|\phi_Y-\psi\|=O(v/q)$. Thus the common flag contributes
+$O(v^2/q^2)=o(v)$ both to (983.26) and to the loss below.
+
+For the loss, cancellation of the flag logarithms first gives
+$\Delta=\langle\psi,[\log Q-v\log X-(1-v)\log Y]\psi\rangle$.
+The exact affine identity $v(X-Q)+(1-v)(Y-Q)=0$ then gives
+
+$$
+\Delta=v\langle\psi,G_Q(X)\psi\rangle
+       +(1-v)\langle\psi,G_Q(Y)\psi\rangle.
+\tag{983.28}
+$$
+
+This cancellation is at the true retained marginal, with the source
+coherences unchanged.
+
+Since $Q^{-1/2}\psi\to(2,1)^{\mathsf T}$ and $\psi\to|H\rangle$,
+the rare-flag constants follow from
+
+$$
+\begin{gathered}
+\sqrt X=\frac14
+\begin{pmatrix}\sqrt3+1&\sqrt3-1\\
+                \sqrt3-1&\sqrt3+1\end{pmatrix},\qquad
+\sqrt X\binom21=\frac14\binom{3\sqrt3+1}{3\sqrt3-1},\\
+M:=\lim\|\phi_X\|^2=\tfrac72,\qquad
+c:=\lim c_X(q)=\frac{3\sqrt3-1}{4},\qquad
+u_*:=\lim\|\phi_X-\psi\|^2
+=M+1-2c=5-\frac{3\sqrt3}{2}.
+\end{gathered}
+\tag{983.29}
+$$
+
+For completeness, the diagonal terms of
+$\langle\psi,D\log_Q(X-Q)\psi\rangle$ tend respectively to
+$2$ and $-1/2$. Its off-diagonal term equals
+
+$$
+\frac{\sqrt q}{1+4q}
+\frac{\log(1-q)-\log q}{1-2q}
+=O(\sqrt q\,|\log q|),
+$$
+
+so it tends to zero. Also $\langle\psi,\log Q\,\psi\rangle\to0$
+and $\langle H,\log X\,H\rangle=\tfrac12\log(3/16)$.
+Therefore
+
+$$
+\frac{\Delta}{v}\longrightarrow
+d:=\frac32+\frac12\log\frac{16}{3}>0,\qquad
+\frac{2(1-F(A,R))}{\Delta}\longrightarrow\frac{u_*}{d}>1.
+\tag{983.30}
+$$
+
+The strict comparison has an exact rational certificate. Since
+$3<49/16$, one has $\sqrt3<7/4$. The positive exponential series
+gives
+
+$$
+e^{17/10}>
+\sum_{j=0}^{6}\frac{(17/10)^j}{j!}
+=\frac{3933851989}{720000000}
+=\frac{16}{3}+\frac{93851989}{720000000}
+>\frac{16}{3}.
+\tag{983.31}
+$$
+
+Thus $\log(16/3)<17/10$, and
+$7-3\sqrt3>7/4>17/10>\log(16/3)$.
+This proves $u_*-d=(7-3\sqrt3-\log(16/3))/2>0$ and hence
+(983.22) for every sufficiently small positive $q$.
+For normalized purifications, Uhlmann's variational identity gives
+minimum squared distance $2-2F$; (983.22) therefore cannot be repaired
+by choosing better purifications of these same states.
+
+The trace error behaves differently. For any vector $\phi$,
+
+$$
+\bigl\||\phi\rangle\langle\phi|-P\bigr\|_1
+\le(\|\phi\|+1)\|\phi-\psi\|.
+$$
+
+The rare vectors in (983.29) stay bounded. Applying this inequality
+to the two actual blocks in (983.25) gives
+$\mathfrak e=O(v)+O(v/q)=O(v/q)$ and hence
+
+$$
+\frac{\mathfrak e^2}{\Delta}
+=O(v/q^2)=O(q)\longrightarrow0.
+\tag{983.32}
+$$
+
+Here $p_L=4q/(1+4q)=O(q)$ and $\Delta\sim dq^3=o(q)$.
+The family lies on the complementary source boundary of Corollary
+983.2 but supplies no single-copy trace coefficient-four
+counterexample. It rules out a proof through the global intermediate
+estimate $F(A,R)\ge1-\Delta/2$. $\square$
+

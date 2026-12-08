@@ -3167,3 +3167,882 @@ This delivery is a mathematical manuscript append. No Lean/kernel
 verification, freezing, ingestion or official acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 983. Source-sensitive finite recovery and a flagged obstruction beyond the collapse window
+
+This append uses the shared Theory pin
+`07e2d05c0af925630170bef88a56b0ec126a1d9a`, XV §§980–982.
+It first records the independently derived finite source-sensitive
+estimate of research seat `9953e8fac619305df032ad8f/attempt-1` and its
+complementary source/loss boundary. It then proves the obstruction in
+the separately supplied `petz-two-flag-fidelity-obstruction.txt`,
+including the full Poisson experiment and its sharp large-window
+error exponent. The obstruction concerns ordinary Petz root fidelity
+and an extension of Theorem 981.3; it does not contradict that theorem
+on its stated window. No existing manuscript bytes or claims are changed.
+
+Use natural logarithms, ordinary traces and the full trace norm for
+single-copy error. Write half trace norm explicitly for collective
+state-simulation and binary discrimination. Throughout the finite
+upper estimates, the retained space is $H=\mathbb C^2$, the environment
+$E$ is any finite-dimensional space, and
+
+$$
+\begin{gathered}
+Q>0,\quad P\succeq0,\quad\tau\succeq0,\qquad
+\operatorname{Tr}_E B=Q,\quad\operatorname{Tr}_H B=\tau,\\
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad
+\mathfrak e=\|R-A\|_1.
+\end{gathered}
+\tag{983.1}
+$$
+
+All four inputs are densities. Both displayed marginals are actual
+marginals of $B$. There is no bound on $\dim E$, environmental
+condition number, source rank or positive loss, and no relative-order
+band. Complex source coherences are retained.
+
+**Theorem 983.1 (Exact finite source-sensitive upper estimate).**
+For eigenvalues $0<q_L\le q_H$ of $Q$, with $q_L+q_H=1$, set
+
+$$
+\begin{gathered}
+\eta=\sqrt{q_L/q_H},\qquad
+\gamma=\frac{2\eta\log(1/\eta)}{1-\eta^2},\qquad
+\gamma=1\ \text{at }\eta=1,\\
+p_j=\operatorname{Tr}(P\Pi_j),\qquad
+m=\frac{|P_{LH}|}{\sqrt{p_Lp_H}}\in[0,1]
+\quad(p_Lp_H>0),\\
+a_\eta=1+2\eta,\qquad
+K_\eta^2=
+\frac{a_\eta^2+3+\sqrt{(a_\eta^2-3)^2+8a_\eta^2}}2,\\
+\theta=\eta\sqrt{p_H/p_L},\qquad
+\beta=\min\{1,K_\eta\theta\}.
+\end{gathered}
+\tag{983.2}
+$$
+
+For $p_Lp_H>0$, every finite instance (983.1) obeys
+
+$$
+\boxed{\quad
+\mathfrak e^2\le
+4\frac{1+\beta^2+2m\beta}
+       {1+\beta^2+2\gamma m\beta}\,\Delta.
+\quad}
+\tag{983.3}
+$$
+
+If $p_Lp_H=0$, if $[P,Q]=0$, or if $Q=I_H/2$, then
+$\mathfrak e^2\le4\Delta$. The formula is invariant under phases of
+the retained eigenbasis and includes mixed, singular and complex $P$,
+singular $\tau$, and finite-loss singular $B$.
+
+*Proof.* First restrict to $\operatorname{supp}\tau$ and assume $B>0$
+there. Resolve $P=\sum_\alpha s_\alpha|\psi_\alpha\rangle
+\langle\psi_\alpha|$ and use an eigenbasis $|l\rangle$ of $\tau$.
+Keep all the columns from (982.9):
+
+$$
+\begin{gathered}
+U_{\alpha,l}=\sqrt{s_\alpha\tau_l}\,
+\psi_\alpha\otimes|l\rangle,\qquad
+V_{\alpha,l}=\sqrt{s_\alpha}\sqrt B
+(Q^{-1/2}\psi_\alpha\otimes|l\rangle),\\
+C=V-U=C_L+C_H,\qquad
+(C_j)_{\alpha,l}=\sqrt{s_\alpha}(\sqrt B-\sqrt D)
+(q_j^{-1/2}\Pi_j\psi_\alpha\otimes|l\rangle),\\
+UU^\dagger=A,\quad VV^\dagger=R,\qquad
+\|U\|_2^2=\|V\|_2^2=1.
+\end{gathered}
+\tag{983.4}
+$$
+
+The last equality uses $\operatorname{Tr}_E B=Q$. These input splits
+need not be orthogonal. Write
+
+$$
+\begin{gathered}
+\sqrt B=\begin{pmatrix}S&K\\K^\dagger&L\end{pmatrix},\qquad
+Z=\sqrt\tau,\qquad E_0=S-\sqrt{q_L}Z,\quad
+F_0=L-\sqrt{q_H}Z,\\
+e_0=\|E_0\|_2,\qquad k=\|K\|_2,\qquad
+S^2+KK^\dagger+K^\dagger K+L^2=Z^2.
+\end{gathered}
+\tag{983.5}
+$$
+
+The last identity is the second actual marginal. We recall the
+noncommutative inverse Sylvester argument (982.5)–(982.7), since its
+uniformity is essential. Put $L_0=\sqrt{q_H}Z$,
+$H_0=(L^2+KK^\dagger+K^\dagger K+E_0^2)^{1/2}$ and $G_0=H_0-L_0$.
+For $\mathcal S(X)=L_0X+XL_0$ one has
+
+$$
+\begin{gathered}
+H_0^2-L_0^2=-\eta(L_0E_0+E_0L_0),\qquad
+-\eta E_0=G_0+X_0,\\
+X_0=\mathcal S^{-1}(G_0^2)
+=\int_0^\infty e^{-tL_0}G_0^2e^{-tL_0}\,dt\succeq0,\\
+\operatorname{Tr}(G_0X_0)\ge-\operatorname{Tr}(L_0X_0)
+=-\tfrac12\|G_0\|_2^2.
+\end{gathered}
+\tag{983.6}
+$$
+
+Here $G_0\succeq-L_0$; the trace comparison uses positivity, not
+commutativity. Pairing the second identity with $G_0$ gives
+$\|G_0\|_2\le2\eta e_0$. Also $H_0\succeq L$, so
+$\|H_0-L\|_2^2\le\operatorname{Tr}(H_0^2-L^2)=e_0^2+2k^2$.
+Consequently
+
+$$
+\|F_0\|_2\le a_\eta e_0+\sqrt2\,k.
+\tag{983.7}
+$$
+
+There is no bound on $\|\mathcal S^{-1}\|$ in this argument and no
+environmental spectral floor in its conclusion.
+
+Set $u=\|C_L\|_2$, $v=\|C_H\|_2$ and
+$h=\operatorname{Re}\operatorname{Tr}(C_L^\dagger C_H)$.
+Summing the complete physical columns yields
+
+$$
+\begin{gathered}
+u^2=\frac{p_L}{q_L}(e_0^2+k^2),\qquad
+v^2=\frac{p_H}{q_H}(\|F_0\|_2^2+k^2),\\
+\operatorname{Tr}(C_L^\dagger C_H)
+=\frac{P_{HL}}{\sqrt{q_Lq_H}}
+  \operatorname{Tr}(E_0K+KF_0),\qquad |h|\le m u v.
+\end{gathered}
+\tag{983.8}
+$$
+
+The cross identity follows directly from the two block columns
+$(E_0,K^\dagger)^{\mathsf T}$ and $(K,F_0)^{\mathsf T}$.
+Hilbert–Schmidt Cauchy–Schwarz proves its bound, with the actual
+coherence $P_{HL}$ still present. The largest eigenvalue of
+
+$$
+\begin{pmatrix}a_\eta^2&a_\eta\sqrt2\\
+                a_\eta\sqrt2&3\end{pmatrix}
+$$
+
+is $K_\eta^2$. Thus (983.7)–(983.8) give
+
+$$
+v\le K_\eta\theta u.
+\tag{983.9}
+$$
+
+No division by $e_0$ or $k$ is used; if $u=0$ and $p_L>0$,
+(983.7) forces $v=0$ as well.
+
+Apply the exact finite two-pole loss identity (982.10)–(982.11).
+In its physical $B$ eigenbasis, with row $i=(y,\alpha,l)$, its input
+coordinates satisfy
+$(C_L)_i=\sqrt{s_\alpha\tau_l}\,u_i$ and
+$(C_H)_i=\sqrt{s_\alpha\tau_l}\,v_i$. Its energy is
+
+$$
+\Delta=\sum_i s_\alpha\tau_l\left[
+|u_i|^2+|v_i|^2+2\gamma\operatorname{Re}(\overline{u_i}v_i)
++2\|u_i h_{r_i}+v_i h_{t_i}\|_{L^2(dw/(1+w))}^2\right].
+\tag{983.10}
+$$
+
+Here $h_t(w)=t/(w+t)$, $r_i=\sqrt{q_L\tau_l/\lambda_y}$ and
+$t_i=\sqrt{q_H\tau_l/\lambda_y}$, with $\lambda_y$ the output
+eigenvalue of $B$. This is the original finite displacement identity,
+with its single source weight on each row. Dropping only its
+nonnegative last term gives
+
+$$
+\Delta\ge u^2+v^2+2\gamma h,\qquad
+\|C\|_2^2=u^2+v^2+2h.
+\tag{983.11}
+$$
+
+If $h\le0$, then $\|C\|_2^2\le\Delta$. If $h>0$, the ratio of
+the two right sides increases with $h/(u^2+v^2)$. Since
+$r/(1+r^2)$ increases up to $r=1$ and has global maximum $1/2$,
+(983.8)–(983.9) imply
+
+$$
+\frac{h}{u^2+v^2}\le\frac{m\beta}{1+\beta^2},\qquad
+\|C\|_2^2\le
+\frac{1+\beta^2+2m\beta}{1+\beta^2+2\gamma m\beta}\,\Delta.
+\tag{983.12}
+$$
+
+Finally Schatten Hölder on the same normalized $U,V$ gives
+
+$$
+\mathfrak e
+\le\|CU^\dagger\|_1+\|VC^\dagger\|_1
+\le2\|C\|_2,
+\tag{983.13}
+$$
+
+proving (983.3). This does not replace the source columns by
+independently optimized weights or signs.
+
+If $P$ commutes with a nondegenerate $Q$, its spectral source columns
+can be chosen along $L,H$. Each row then has only one input coordinate,
+so its exact energy dominates its displacement squared. This proves
+the asserted four, including $p_Lp_H=0$. If $Q=I_H/2$, the poles
+coincide, and the bare energy is $|u_i+v_i|^2$, again giving four.
+
+For singular $\tau$, positivity and $\operatorname{Tr}_H B=\tau$
+support $B$ on $H\otimes\operatorname{supp}\tau$: its zero diagonal
+mass on the orthogonal complement forces the corresponding rows and
+columns to vanish. Restrict to that support. For finite-loss singular
+$B$, put $B_\varepsilon=(1-\varepsilon)B+\varepsilon D$.
+Both actual marginals and $P$ remain fixed. Joint convexity and data
+processing, followed by lower semicontinuity, give
+
+$$
+0\le\Delta_\varepsilon\le(1-\varepsilon)\Delta,\qquad
+\Delta_\varepsilon\longrightarrow\Delta.
+\tag{983.14}
+$$
+
+Square-root continuity gives convergence of $V,C_L,C_H,R$ on this
+fixed support. The constants in (983.3) depend only on $P,Q$, so all
+the upper conclusions pass to the limit. Zero source eigenvalues
+simply have zero column weight. Zero loss gives $R=A$.
+If a singular retained $Q$ is included with a supported inverse and
+finite defining entropies, impose $\operatorname{supp}P\subseteq
+\operatorname{supp}Q$. Its additional qubit case has rank one:
+$P=Q$ and both marginals force $B=Q\otimes\tau=A=R$, with zero
+loss. No difference of infinite entropies is used. $\square$
+
+**Corollary 983.2 (Complementary source and loss boundaries).**
+For sequences of (983.1) with $\Delta>0$, if
+
+$$
+\frac{q_L}{q_H}\longrightarrow0,\qquad
+\frac{q_Lp_H}{q_Hp_L}\longrightarrow0,
+\tag{983.15}
+$$
+
+then $\limsup\mathfrak e^2/\Delta\le4$. No comparison of
+$\Delta$ with $q_L$ is needed. More quantitatively, any instance
+with $\mathfrak e^2/\Delta\ge4+\epsilon$, $\epsilon>0$, must have
+$p_Lp_H>0$, $[P,Q]\ne0$ and
+
+$$
+p_L\le\frac{64K_\eta^2}{\epsilon^2}
+             \frac{q_L}{q_H}p_H,\qquad
+K_\eta^2\le6+3\sqrt3.
+\tag{983.16}
+$$
+
+Independently, whenever
+$\Gamma_\epsilon(\gamma):=\sqrt{1+\epsilon/4}
+-(1-\gamma^2)^{-1/2}>0$, it must also have
+
+$$
+\Delta\le
+\frac{3p_H(q_L/q_H)}{\Gamma_\epsilon(\gamma)^2}.
+\tag{983.17}
+$$
+
+Thus a persistent excess above four along $q_L\to0$ requires
+simultaneously $p_L=O(q_L)$ and $\Delta=O(q_L)$, with a
+noncommuting source. A search for such an excess can be reduced to
+pure coherent sources approaching the high retained eigenstate.
+These necessary conditions do not decide the simultaneous boundary
+or exclude a finite witness away from spectral collapse.
+
+*Proof.* The explicit formula for $K_\eta$ is bounded on $0<\eta\le1$;
+its maximum is at $a_\eta=3$ and equals $6+3\sqrt3$ after squaring.
+Under (983.15), $\beta\to0$, so (983.3) proves the first conclusion,
+uniformly over $m\in[0,1]$. Also its multiplier divided by four is
+at most $1+2\beta$. Hence an excess $\epsilon$ requires
+$\epsilon\le8\beta\le8K_\eta\eta\sqrt{p_H/p_L}$, proving
+(983.16). Theorem 981.1, specifically (981.3), gives
+
+$$
+\sqrt{1+\epsilon/4}\le(1-\gamma^2)^{-1/2}
+  +\sqrt{\frac{3p_Hq_L}{q_H\Delta}}.
+$$
+
+When the stated difference is positive this proves (983.17).
+For fixed $\epsilon>0$, it is positive for all sufficiently
+collapsing spectra, since $\gamma\to0$ and $q_H\to1$.
+
+For the pure-source reduction first take $B,\tau>0$. For fixed
+$Q,\tau,B$, the loss is linear in $P$:
+
+$$
+\begin{gathered}
+H_{\rm loss}=\log Q+
+\operatorname{Tr}(\tau\log\tau)I_H
+-\operatorname{Tr}_E[(I_H\otimes\tau)\log B],\qquad
+\Delta(P)=\operatorname{Tr}(PH_{\rm loss}),\\
+P=\sum_j t_jP_j\quad(P_j\text{ pure})
+\ \Longrightarrow\quad
+\mathfrak e(P)^2\le\sum_jt_j\mathfrak e(P_j)^2,\qquad
+\Delta(P)=\sum_jt_j\Delta(P_j).
+\end{gathered}
+\tag{983.18}
+$$
+
+Linearity of the return and convexity of the squared trace norm
+prove the inequality. Every loss is nonnegative, and zero-loss
+components have zero error. Consequently an excess of a fixed size
+for a mixed source furnishes at least that excess for a pure
+component. For singular finite-loss $B$, every spectral component
+$P_j\otimes\tau$ is supported in $\operatorname{supp}A\subseteq
+\operatorname{supp}B$; the same linear loss and convexity argument
+therefore applies. The upper bounds just proved apply to those pure
+instances with the same $Q,\tau,B$. By (983.16) their low source
+mass is $O(q_L)$, so their projectors approach $\Pi_H$ in trace norm.
+This reduction neither bounds the environment nor replaces its
+spectrum by a tracial one. $\square$
+
+**Proposition 983.3 (Four is attained on and below the critical loss scale).**
+The exact normalized family (981.10) also attains four with
+$\Delta\asymp q_L$ and with $\Delta=o(q_L)$. Specifically, take
+
+$$
+\begin{gathered}
+Q=\frac{\operatorname{diag}(\delta,1)}{1+\delta},\quad
+\tau=I_2/2,\quad P=|L\rangle\langle L|,\qquad
+M_\pm=\begin{pmatrix}\delta&\pm t\sqrt\delta\\
+                         \pm t\sqrt\delta&1\end{pmatrix},\\
+B=\frac{M_+\oplus M_-}{2(1+\delta)},\qquad
+0<\delta,t\le\tfrac12.
+\end{gathered}
+\tag{983.19}
+$$
+
+For every fixed $r>0$, setting $t^2=\delta^r$ and taking
+$\delta\downarrow0$ gives
+
+$$
+\Delta\sim\delta^r,\qquad q_L\sim\delta,\qquad
+\frac{\mathfrak e^2}{\Delta}\longrightarrow4.
+\tag{983.20}
+$$
+
+In particular $r=1$ gives $\Delta/q_L\to1$, and $r>1$ gives
+$\Delta=o(q_L)$. Faithful sources can retain the same limits.
+
+*Proof.* Each $M_\pm$ has positive determinant $\delta(1-t^2)$,
+trace $1+\delta$, and their sum is $2\operatorname{diag}(\delta,1)$.
+Thus normalization and both actual marginals are exact. Equations
+(981.11)–(981.14) give, uniformly on the stated parameter range,
+
+$$
+\begin{gathered}
+\mathfrak e^2=
+\frac{4t^2}{1+\delta+2\sqrt{\delta(1-t^2)}},\qquad
+\Delta=\log\delta-\langle L,\log M_+\,L\rangle,\\
+\Delta=t^2\left[1+O\bigl(t^2+
+                   \delta(1+|\log\delta|)\bigr)\right].
+\end{gathered}
+\tag{983.21}
+$$
+
+For clarity the spectral identity behind the last estimate is
+$\Delta=-\log(1-t^2)+\log\lambda_+
+-w\log(\lambda_+/\lambda_-)$, where
+$\lambda_- =\delta(1-t^2)/\lambda_+$,
+$\lambda_+-1=\delta t^2/(\lambda_+-\delta)$ and
+$w=\delta t^2/[\delta t^2+(\lambda_+-\delta)^2]\le4\delta t^2$.
+Also $\lambda_+-\delta\ge1/2$, proving the stated uniform error.
+Substitution gives (983.20).
+
+For an explicit faithful source take
+$P_\varepsilon=(1-\varepsilon)P+\varepsilon I_H/2$ with
+$\varepsilon=t^4\delta^2$. The source embedding and the Petz map
+are channels, so $|\mathfrak e(P_\varepsilon)-\mathfrak e(P)|
+\le2\varepsilon$. The high-source loss is
+$\Delta_H=-\log\lambda_++w\log(\lambda_+/\lambda_-)
+=O(\delta t^2(1+|\log\delta|))$ and is nonnegative by data
+processing. Loss linearity then gives
+$\Delta(P_\varepsilon)/\Delta(P)\to1$; also
+$\varepsilon/t\to0$. Both actual marginals stay fixed. These
+are lower sequences attaining four, without a strict excess. $\square$
+
+**Theorem 983.4 (Two actual flags obstruct root-fidelity coefficient one).**
+There are faithful $Q,\tau,B$ with both actual marginals, and pure
+coherent $P$, for which
+
+$$
+2\bigl(1-F(A,R)\bigr)>\Delta,
+\qquad F(A,R)=\|\sqrt A\sqrt R\|_1.
+\tag{983.22}
+$$
+
+The violation persists as $\Delta\downarrow0$. It concerns even the
+minimum distance between normalized purifications, since that squared
+distance is $2(1-F(A,R))$. For this same family,
+$\mathfrak e^2/\Delta\to0$.
+
+*Proof.* Take $q\downarrow0$, $v=q^3$, and in the environment flag
+basis set
+
+$$
+\begin{gathered}
+Q=\operatorname{diag}(q,1-q),\qquad
+X=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix},\qquad
+Y=\frac{Q-vX}{1-v},\qquad \tau=\operatorname{diag}(v,1-v),\\
+B=vX\oplus(1-v)Y,\qquad
+\psi=\frac{(2\sqrt q,1)^{\mathsf T}}{\sqrt{1+4q}},\qquad
+P=|\psi\rangle\langle\psi|,\qquad A=P\otimes\tau.
+\end{gathered}
+\tag{983.23}
+$$
+
+For $0<q<1/2$, $Q\succeq qI_H$ and $\|X\|=3/4$.
+For all sufficiently small $q$, $Q-vX\succeq(q-v\|X\|)I_H
+\succeq(q/2)I_H$. Thus $Y$, $Q$, $B$ and $\tau$ are faithful;
+$\operatorname{Tr}Y=1$. Direct calculation gives
+
+$$
+\operatorname{Tr}_E B=vX+(1-v)Y=Q,\qquad
+\operatorname{Tr}_H B=\operatorname{diag}(v,1-v)=\tau.
+\tag{983.24}
+$$
+
+For $M=X,Y$ define $\phi_M=\sqrt M Q^{-1/2}\psi$.
+The actual ordinary return, including its flag weights, is
+
+$$
+R=v|\phi_X\rangle\langle\phi_X|
+ \oplus(1-v)|\phi_Y\rangle\langle\phi_Y|,\qquad
+v\|\phi_X\|^2+(1-v)\|\phi_Y\|^2=1.
+\tag{983.25}
+$$
+
+The trace identity follows from (983.24). Put
+$c_M(q)=\langle\psi,\phi_M\rangle$.
+The matrix $\sqrt X$ has positive real entries and both source
+coordinates are positive, so $c_X(q)>0$.
+We next prove $\phi_Y-\psi=O(v/q)$, which also implies $c_Y(q)>0$
+for small $q$. Direct-sum fidelity is therefore exactly
+
+$$
+\begin{gathered}
+F(A,R)=v c_X(q)+(1-v)c_Y(q),\\
+2(1-F(A,R))=
+v\|\phi_X-\psi\|^2+(1-v)\|\phi_Y-\psi\|^2.
+\end{gathered}
+\tag{983.26}
+$$
+
+The equality uses both unit traces in (983.25), not a normalization
+of each returned block.
+
+Here are bounds on the common flag at the actual small eigenvalue.
+Write $H_q=Y-Q=v(Q-X)/(1-v)$, so $\|H_q\|=O(v)$.
+For $Q_s=(Q+sI_H)^{-1}$ and $Y_s=(Y+sI_H)^{-1}$, the exact
+logarithmic Bregman remainder is
+
+$$
+\begin{gathered}
+G_Q(M)=\log Q-\log M+D\log_Q(M-Q),\qquad
+D\log_Q(H)=\int_0^\infty Q_s H Q_s\,ds,\\
+G_Q(Y)=\int_0^\infty Q_s H_q Y_s H_q Q_s\,ds\succeq0,\qquad
+\|G_Q(Y)\|=O(v^2/q^2).
+\end{gathered}
+\tag{983.27}
+$$
+
+Indeed $Q\succeq qI_H$, $Y\succeq(q/2)I_H$, and the integral of
+$(q+s)^{-2}(q/2+s)^{-1}$ is $O(q^{-2})$. In Hilbert–Schmidt norm,
+the mixed Sylvester identity
+
+$$
+\sqrt Y(\sqrt Y-\sqrt Q)+(\sqrt Y-\sqrt Q)\sqrt Q=H_q
+$$
+
+has inverse norm at most $(\sqrt{q/2}+\sqrt q)^{-1}$.
+For example, pair it with $\sqrt Y-\sqrt Q$ and use the positive
+eigenvalue floors of the two roots. It gives
+$\|\sqrt Y-\sqrt Q\|_2=O(v/\sqrt q)$ and consequently
+$\|\phi_Y-\psi\|=O(v/q)$. Thus the common flag contributes
+$O(v^2/q^2)=o(v)$ both to (983.26) and to the loss below.
+
+For the loss, cancellation of the flag logarithms first gives
+$\Delta=\langle\psi,[\log Q-v\log X-(1-v)\log Y]\psi\rangle$.
+The exact affine identity $v(X-Q)+(1-v)(Y-Q)=0$ then gives
+
+$$
+\Delta=v\langle\psi,G_Q(X)\psi\rangle
+       +(1-v)\langle\psi,G_Q(Y)\psi\rangle.
+\tag{983.28}
+$$
+
+This cancellation is at the true retained marginal, with the source
+coherences unchanged.
+
+Since $Q^{-1/2}\psi\to(2,1)^{\mathsf T}$ and $\psi\to|H\rangle$,
+the rare-flag constants follow from
+
+$$
+\begin{gathered}
+\sqrt X=\frac14
+\begin{pmatrix}\sqrt3+1&\sqrt3-1\\
+                \sqrt3-1&\sqrt3+1\end{pmatrix},\qquad
+\sqrt X\binom21=\frac14\binom{3\sqrt3+1}{3\sqrt3-1},\\
+M:=\lim\|\phi_X\|^2=\tfrac72,\qquad
+c:=\lim c_X(q)=\frac{3\sqrt3-1}{4},\qquad
+u_*:=\lim\|\phi_X-\psi\|^2
+=M+1-2c=5-\frac{3\sqrt3}{2}.
+\end{gathered}
+\tag{983.29}
+$$
+
+For completeness, the diagonal terms of
+$\langle\psi,D\log_Q(X-Q)\psi\rangle$ tend respectively to
+$2$ and $-1/2$. Its off-diagonal term equals
+
+$$
+\frac{\sqrt q}{1+4q}
+\frac{\log(1-q)-\log q}{1-2q}
+=O(\sqrt q\,|\log q|),
+$$
+
+so it tends to zero. Also $\langle\psi,\log Q\,\psi\rangle\to0$
+and $\langle H,\log X\,H\rangle=\tfrac12\log(3/16)$.
+Therefore
+
+$$
+\frac{\Delta}{v}\longrightarrow
+d:=\frac32+\frac12\log\frac{16}{3}>0,\qquad
+\frac{2(1-F(A,R))}{\Delta}\longrightarrow\frac{u_*}{d}>1.
+\tag{983.30}
+$$
+
+The strict comparison has an exact rational certificate. Since
+$3<49/16$, one has $\sqrt3<7/4$. The positive exponential series
+gives
+
+$$
+e^{17/10}>
+\sum_{j=0}^{6}\frac{(17/10)^j}{j!}
+=\frac{3933851989}{720000000}
+=\frac{16}{3}+\frac{93851989}{720000000}
+>\frac{16}{3}.
+\tag{983.31}
+$$
+
+Thus $\log(16/3)<17/10$, and
+$7-3\sqrt3>7/4>17/10>\log(16/3)$.
+This proves $u_*-d=(7-3\sqrt3-\log(16/3))/2>0$ and hence
+(983.22) for every sufficiently small positive $q$.
+For normalized purifications, Uhlmann's variational identity gives
+minimum squared distance $2-2F$; (983.22) therefore cannot be repaired
+by choosing better purifications of these same states.
+
+The trace error behaves differently. For any vector $\phi$,
+
+$$
+\bigl\||\phi\rangle\langle\phi|-P\bigr\|_1
+\le(\|\phi\|+1)\|\phi-\psi\|.
+$$
+
+The rare vectors in (983.29) stay bounded. Applying this inequality
+to the two actual blocks in (983.25) gives
+$\mathfrak e=O(v)+O(v/q)=O(v/q)$ and hence
+
+$$
+\frac{\mathfrak e^2}{\Delta}
+=O(v/q^2)=O(q)\longrightarrow0.
+\tag{983.32}
+$$
+
+Here $p_L=4q/(1+4q)=O(q)$ and $\Delta\sim dq^3=o(q)$.
+The family lies on the complementary source boundary of Corollary
+983.2 but supplies no single-copy trace coefficient-four
+counterexample. It rules out a proof through the global intermediate
+estimate $F(A,R)\ge1-\Delta/2$. $\square$
+
+**Theorem 983.5 (Marked Poisson limit and failure of a global tensor modulus).**
+For the exact family (983.23), let $N=N(q)$ be positive integers
+with $Nv\to a\in(0,\infty)$, equivalently $N\Delta\to\ell=ad$.
+Define
+
+$$
+\begin{gathered}
+\chi=\frac{c^2}{M}\in(0,1),\qquad
+a_k=e^{-a}\frac{a^k}{k!},\qquad
+b_k=e^{-Ma}\frac{(Ma)^k}{k!},\\
+\mathcal D(a)=\frac12\sum_{k=0}^\infty
+\sqrt{(a_k+b_k)^2-4a_kb_k\chi^k}.
+\end{gathered}
+\tag{983.33}
+$$
+
+Then the actual ordinary-decoder source error has the full limit
+
+$$
+\frac12\|A^{\otimes N}-R^{\otimes N}\|_1
+\longrightarrow\mathcal D(a).
+\tag{983.34}
+$$
+
+Writing
+
+$$
+w_*:=M-c^2=\frac{28+6\sqrt3}{16},\qquad
+\kappa_0=\frac{w_*}{d}>1,
+\tag{983.35}
+$$
+
+one has $\mathcal D(a)\ge1-e^{-aw_*}=1-e^{-\kappa_0\ell}$.
+Consequently for every
+$\ell>\log2/(\kappa_0-1)$,
+
+$$
+\mathcal D(\ell/d)>\sqrt{1-e^{-\ell}}.
+\tag{983.36}
+$$
+
+Thus the modulus of Theorem 981.3 in its window $q_L=o(\Delta)$
+cannot be extended to all both-marginal finite sequences merely from
+$N\Delta\to\ell$. The assertion concerns the specified ordinary
+decoder, rather than a lower bound on optimized reverse deficiency.
+
+*Proof.* Put
+$M_q=\|\phi_X\|^2$, $T_q=\|\phi_Y\|^2$,
+$\chi_q=|c_X(q)|^2/M_q$ and
+$\zeta_q=|c_Y(q)|^2/T_q$.
+The rare return probability is $vM_q$, not $v$. From (983.25),
+the bulk return probability is $(1-v)T_q=1-vM_q$.
+Also $M_q\to M$, $\chi_q\to\chi$, $T_q\to1$, and
+
+$$
+1-\zeta_q
+=\frac{\|(I_H-P)\phi_Y\|^2}{T_q}
+=O(v^2/q^2),\qquad
+N(1-\zeta_q)=O(v/q^2)\longrightarrow0.
+\tag{983.37}
+$$
+
+For a fixed flag string with $k$ rare flags, both conditional states
+are pure and their squared overlap is
+$\chi_q^k\zeta_q^{N-k}$. The total weights for its count are
+
+$$
+\alpha_{N,k}=\binom Nk v^k(1-v)^{N-k},\qquad
+\beta_{N,k}=\binom Nk(vM_q)^k(1-vM_q)^{N-k}.
+\tag{983.38}
+$$
+
+For unit vectors $x,y$ and weights $A_0,B_0\ge0$, the exact
+two-dimensional trace formula is
+
+$$
+\bigl\|A_0|x\rangle\langle x|
+       -B_0|y\rangle\langle y|\bigr\|_1
+=\sqrt{(A_0+B_0)^2-4A_0B_0|\langle x,y\rangle|^2}.
+\tag{983.39}
+$$
+
+Its compression has trace $A_0-B_0$ and determinant
+$-A_0B_0(1-|\langle x,y\rangle|^2)$, giving the formula,
+including coincident vectors and zero weights by continuity.
+Add the orthogonal flag blocks and group strings by $k$.
+Homogeneity of (983.39) gives the exact finite expression
+
+$$
+\frac12\|A^{\otimes N}-R^{\otimes N}\|_1
+=\frac12\sum_{k=0}^N
+\sqrt{(\alpha_{N,k}+\beta_{N,k})^2
+ -4\alpha_{N,k}\beta_{N,k}\chi_q^k\zeta_q^{N-k}}.
+\tag{983.40}
+$$
+
+The two binomial count laws converge in total variation to the
+Poisson laws $(a_k)$ and $(b_k)$. This follows, for example, from
+the elementary binomial-to-Poisson bound of order $Np^2$, here
+with $p=v$ and $p=vM_q$, together with convergence of their means.
+For each fixed $k$, (983.37) makes
+$\chi_q^k\zeta_q^{N-k}\to\chi^k$. The sum over $k>K$ in
+(983.40) is bounded by half the combined binomial tail; the same
+bound holds with the two Poisson tails in (983.33).
+First pass to the limit on $0\le k\le K$, then let $K\to\infty$.
+This proves (983.34), with no lost bulk-overlap or tail term.
+
+The limit can also be realized as an explicit countably flagged
+experiment: on each two-dimensional block choose unit vectors
+$x_k,y_k$ with squared overlap $\chi^k$, and take states
+$\bigoplus_k a_k|x_k\rangle\langle x_k|$ and
+$\bigoplus_k b_k|y_k\rangle\langle y_k|$.
+Their half trace distance is exactly $\mathcal D(a)$.
+
+To obtain the lower bound, measure the support projection
+$\Pi=P\otimes I_E$ of $A$. Its one-copy rejection probability on
+$R$ is exactly
+
+$$
+\begin{aligned}
+s_q&=\operatorname{Tr}((I-\Pi)R)\\
+&=v\bigl(M_q-|c_X(q)|^2\bigr)
+ +(1-v)\bigl(T_q-|c_Y(q)|^2\bigr)
+=v(w_*+o(1)).
+\end{aligned}
+\tag{983.41}
+$$
+
+The last equality uses the common-flag estimate $O(v^2/q^2)=o(v)$.
+The tensor support test accepts $A^{\otimes N}$ with certainty and
+$R^{\otimes N}$ with probability $(1-s_q)^N\to e^{-aw_*}$.
+Its classical separation gives
+$\mathcal D(a)\ge1-e^{-aw_*}$.
+
+The exponent is strictly larger than one by rational inequalities:
+$3>25/9$ implies $\sqrt3>5/3$, so
+
+$$
+w_*>\frac{19}{8}>\frac{47}{20}>d,
+\qquad \kappa_0>\frac{95}{94}>1.
+\tag{983.42}
+$$
+
+The last bound on $d$ uses (983.31); the middle rational gap is
+$1/40$. For $x=e^{-\ell}\in(0,1)$,
+$1-\sqrt{1-x}=x/(1+\sqrt{1-x})\ge x/2$.
+If $(\kappa_0-1)\ell>\log2$, then
+$e^{-\kappa_0\ell}<e^{-\ell}/2
+\le1-\sqrt{1-e^{-\ell}}$, proving (983.36).
+In particular $\ell>94\log2$ is a sufficient explicit window.
+
+The ordinary Petz channel maps $P$ to $R$ and $Q$ exactly to $B$;
+its tensor power therefore has source-label error (983.34) and
+zero reference-label error on the binary experiments of §981.
+This is a physical decoder statement with true marginals. Here
+$q_L=q$ and $\Delta\sim dq^3$, so $q_L=o(\Delta)$ fails.
+The counterexample is to removing that hypothesis, not to (981.16)
+as stated. $\square$
+
+**Theorem 983.6 (Sharp large-window exponent and prefactor).**
+For the limiting experiment (983.33),
+
+$$
+1-\mathcal D(a)\sim e^{-aw_*}\qquad(a\to\infty).
+\tag{983.43}
+$$
+
+Its optimal equal-prior discrimination error, in loss units
+$\ell=ad$, consequently satisfies
+
+$$
+p_{\rm err}^*(\ell)
+=\frac{1-\mathcal D(\ell/d)}2
+\sim\frac12e^{-\kappa_0\ell},\qquad
+\lim_{\ell\to\infty}-\frac1\ell\log p_{\rm err}^*(\ell)
+=\kappa_0>1.
+\tag{983.44}
+$$
+
+The prefactor of the trace-distance complement is one. These are
+large-window asymptotics of the Poisson limit: first take
+$q\downarrow0$, $Nv\to a$ for fixed $a$, then $a\to\infty$.
+No unproved uniform interchange of these two limits is asserted.
+
+*Proof.* Since $\sum_k(a_k+b_k)=2$, rationalizing every summand gives
+
+$$
+\begin{gathered}
+1-\mathcal D(a)=\sum_{k=0}^\infty b_k\chi^k L_k(a),\\
+L_k(a)=\frac{2a_k}{a_k+b_k+
+ \sqrt{(a_k+b_k)^2-4a_kb_k\chi^k}},\qquad 0\le L_k(a)\le1.
+\end{gathered}
+\tag{983.45}
+$$
+
+The upper bound follows from the square root being at least
+$|a_k-b_k|$. The weights before $L_k$ sum exactly to
+
+$$
+\sum_k b_k\chi^k=e^{-a(M-c^2)}=e^{-aw_*}.
+\tag{983.46}
+$$
+
+After division by this sum they are the probabilities of a Poisson
+variable $K_a$ with mean $ac^2$. Chebyshev's inequality gives
+$K_a/a\to c^2$ in probability. At that count the likelihood ratio is
+
+$$
+\log\frac{a_{K_a}}{b_{K_a}}
+=(M-1)a-K_a\log M.
+\tag{983.47}
+$$
+
+Its limiting drift per unit $a$ is strictly positive, with exact
+certificates. The same bound $\sqrt3>5/3$ gives
+$c^2=(28-6\sqrt3)/16<9/8$, and
+
+$$
+e^{3/2}>\sum_{j=0}^4\frac{(3/2)^j}{j!}
+=\frac{563}{128}=\frac72+\frac{115}{128}>\frac72=M.
+\tag{983.48}
+$$
+
+Thus $\log M<3/2$ and
+$(M-1)-c^2\log M>5/2-(9/8)(3/2)=13/16$.
+It follows that $b_{K_a}/a_{K_a}\to0$ in probability.
+Dividing the expression for $L_{K_a}$ by $a_{K_a}$, and using
+$0\le\chi^{K_a}\le1$, now gives $L_{K_a}(a)\to1$ in probability.
+Its boundedness in (983.45) implies convergence of its expectation
+to one. Equations (983.45)–(983.46) prove (983.43).
+The equal-prior Helstrom identity proves (983.44). $\square$
+
+*Sources, attribution and scope.* Theorem 983.1, the complementary
+source/loss boundary and pure-source reduction in Corollary 983.2,
+and the critical-scale extension in Proposition 983.3 come from the
+independent research seat's supplied proof
+`petz/runner/9953e8fac619305df032ad8f/attempt-1/proof.txt`
+(SHA-256 `31715e8aad67a690ae33b499195b4d3541e8915b2703f766913f163b9922f2d4`).
+That proof uses the exact finite row identity and inverse Sylvester
+estimate already in §§980–982; the inverse Sylvester ingredient
+retains the attribution recorded in §982. This append reproduces
+the source-sensitive inference without assigning that earlier
+ingredient to the new research seat.
+
+The flagged construction, root-fidelity obstruction, marked Poisson
+limit, support test and large-window exponent are supplied in
+`petz-two-flag-fidelity-obstruction.txt`
+(SHA-256 `49c6d79da7226c43d1bb69ad68a00033e8a0a7c0faf4854414ad623bccc44d2f`).
+The manuscript editor checks and expands those proofs here, including
+the exact finite count formula, both rational exponential sums and
+the order of limits. This is a proof-source handoff, not a claim of
+independent multi-seat agreement or a literature priority claim.
+
+The shared pinned XV file is
+`ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md`
+(SHA-256 `487eefb072745cca7c3143e2a48350e764362dc341fecc81fcf9c3cccddcd284`).
+Its bytes were checked against the shared pin. The research seat's
+main-library read pin is
+`6456d7c2a7eb1008949bae0dcdd1f8a0fb06f696`; its reported library
+search and numerical replays are not substituted for the mathematical
+proofs above. In particular an unsquared trace-norm bound with
+constant four is not a squared-loss coefficient-four theorem.
+
+Independent Pro review verified the flag weights, Poisson convergence and
+large-window exponent. Its question about source and reference marginals
+is resolved by the hypotheses of (981.1). They prescribe both reference
+marginals and use the product source $P\otimes\tau$ for arbitrary $P$.
+
+The established single-copy baseline remains $4\le C_{\rm pair}<6$
+from Theorem 982.1. Neither an unrestricted finite upper coefficient
+four nor a strict single-copy physical quotient above four is proved
+here. The flagged family instead has (983.32), despite its strict
+root-fidelity obstruction and collective modulus violation. The
+results concern product sources, both actual marginals and the
+ordinary Petz return; no optimized reverse-deficiency lower bound or
+general-channel conclusion is inferred. This is a mathematical
+manuscript append prepared under `theory-volume-template`; no
+repository edits, builds, worktrees, ingestion, Lean/kernel
+verification, freezing or official acceptance are claimed.
+
+## 追加锚（本行以下为增补区）
