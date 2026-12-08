@@ -1,0 +1,11 @@
+**Verification boundary.** The check covers the exact transfer
+asymptotics, short-support separation, entire-versus-pole
+independence, physical derivative identity, integrable vertical-line
+domination, DC coercivity, analytic local fiber and fixed-interval
+inverse bounds. Source bytes and hashes were checked separately.
+It is ordinary mathematical verification, with no reported
+numerical determinant certification, Lean/kernel verification,
+fresh build, ingestion result, frozen declaration or official
+acceptance. Publication placement and repository checks are not
+represented as completed by this draft.
+

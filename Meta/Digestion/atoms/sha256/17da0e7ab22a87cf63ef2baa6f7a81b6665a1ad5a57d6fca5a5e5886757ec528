@@ -1,0 +1,25 @@
+**Corollary 65.5 (Exact two-input error floor).** Fix any two distinct
+parameters $z_1,z_2$ in (65.4), and reveal the common graph and this
+two-input class. From the prescribed full heat matrices the minimax
+expected absolute error for the named impedance is exactly
+$|z_1-z_2|/2$. The minimax error probability for identifying which
+input was used is exactly $1/2$. The pair is chosen before any
+private seed. These statements still hold if the readings from
+this prescribed finite age list are ordered adaptively, repeated
+or stopped early.
+
+*Proof.* Both inputs give precisely the same deterministic full
+data vector, and hence the same transcript under any such policy.
+The triangle inequality gives the absolute-loss lower bound,
+attained by the midpoint of the two target values. The two
+identification error probabilities sum to one; a fair guess
+attains maximum error $1/2$. Private randomization does not
+alter either argument. $\square$
+
+Any larger parameter class containing the pair inherits the lower
+bounds. Bounded adversarial measurement noise cannot remove them,
+because zero noise is admissible. This is not a lower bound for
+a freely chosen adaptive or randomized age policy whose possible
+queries extend beyond the finite list. No sampling-noise law is
+implicit in the statement.
+

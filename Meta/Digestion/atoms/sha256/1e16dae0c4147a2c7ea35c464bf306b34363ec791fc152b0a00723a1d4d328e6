@@ -1,0 +1,51 @@
+**Lemma 65.3 (Joint functional independence and node selection).**
+The $M+1$ functions $f_{i,rq},\psi$ are linearly independent
+on every nonempty open interval in $(0,\infty)$. There exist
+distinct rational $h_1^0,\ldots,h_n^0\in(1,2)$ such that
+
+$$
+E=\begin{pmatrix}
+\bigl(f_{i,rq}(h_j^0)\bigr)_{(i,rq),j}\\
+\bigl(\psi(h_j^0)\bigr)_j
+\end{pmatrix}
+\quad\hbox{has }\det E\ne0 .
+\tag{65.16}
+$$
+
+*Proof.* A relation among the $f_{i,rq}$ on an open real interval
+holds for every complex $h$ by entire continuation. After the
+substitution $v=t_i-u$, it is the Laplace transform in $h$ of the
+compactly supported integrable function
+
+$$
+b(v)=v\sum_{i:\,v<t_i}\ \sum_{r\le q}
+             \gamma_{i,rq}a_{rq}(t_i-v),\qquad 0<v<t_m .
+\tag{65.17}
+$$
+
+All its moments vanish by differentiating the entire transform at
+$h=0$. Polynomial density on $[0,t_m]$ implies that the signed
+measure $b(v)\,dv$ is zero. For $t_{m-1}<v<t_m$, taking $t_0=0$
+if $m=1$, only the last age contributes to (65.17). Divide by
+$v>0$ and put $u=t_m-v$. Lemma 65.2 on
+$(0,t_m-t_{m-1})$ forces every $\gamma_{m,rq}$ to vanish.
+Descending through the ages gives every coefficient zero.
+
+By (65.9),
+$A_{r_\star r_\star}(s_\star)>0$, also at $s_\star=0$.
+Thus $\psi$ has a genuine double pole at $h=-s_\star$.
+In a relation with the entire heat functions, continuation to
+$\mathbb C\setminus\{-s_\star\}$ and comparison of the principal
+part force the coefficient of $\psi$ to be zero. The heat
+independence just proved removes the others.
+
+The evaluation vectors of these $n$ independent functions span
+$\mathbb R^n$ on any open positive interval; otherwise a nonzero
+linear functional annihilating their span would give a forbidden
+relation. Select $n$ spanning evaluations in $(1,2)$. They are
+distinct, since repeated columns cannot be independent.
+The determinant remains nonzero under small changes of the nodes,
+so density permits rational choices. This is an exact existence
+argument, not a numerical certification of an unreported matrix.
+$\square$
+

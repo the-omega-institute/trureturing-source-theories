@@ -1,0 +1,74 @@
+### 65.2. Exact core transfers and short-support independence
+
+For an interval of length $L$ with conductivity and density one, put
+
+$$
+H_L(s)=\sqrt s\,\coth(L\sqrt s),\qquad
+J_L(s)=\sqrt s\,\operatorname{csch}(L\sqrt s),\qquad
+D_L(s)=
+\begin{pmatrix}H_L(s)&-J_L(s)\\-J_L(s)&H_L(s)\end{pmatrix}.
+\tag{65.6}
+$$
+
+Use the square root with positive real part on $\operatorname{Re}s>0$;
+at zero $H_L(0)=J_L(0)=1/L$. Solving $-u''+su=0$ with the
+endpoint temperatures prescribed gives precisely this conormal
+matrix. Multiplying both conductivity and density by $\varepsilon$
+multiplies $D_L$ by $\varepsilon$. With unit vertex masses, exact
+assembly gives
+
+$$
+N_g(s)=sI+\operatorname{diag}(g)+
+             \sum_e\iota_e^*D_e(s)\iota_e,\qquad Z_g(s)=N_g(s)^{-1},
+\tag{65.7}
+$$
+
+where $\iota_e$ takes the two endpoint values. For endpoint data $x$,
+the edge energy identity is
+
+$$
+x^*D_e(s)x=\int_e c_e|u'_e|^2\,dx+s\int_e\rho_e|u_e|^2\,dx.
+\tag{65.8}
+$$
+
+Consequently $\operatorname{Re}D_e(s)\succeq0$ and, on
+$\operatorname{Re}s=\sigma>0$ with nonnegative real grounds,
+$\operatorname{Re}N_g(s)\succeq\sigma I$ and
+$\|N_g(s)^{-1}\|\le\sigma^{-1}$. Here real part of a matrix means
+its Hermitian real part. Also $\operatorname{Re}H_L(s)\ge0$.
+
+Take the core star $C$ consisting of $c,v_1,\ldots,v_p$ and the arms
+$cv_r$ in Theorem 65.1, with every core ground one. Write $Z^C,K_C$
+for its physical responses and define
+
+$$
+\begin{aligned}
+P_r(s)&=s+1+H_{L_r}(s),\\
+d(s)&=s+1+\sum_rH_{L_r}(s)-\sum_r\frac{J_{L_r}(s)^2}{P_r(s)},\\
+Z^C(s;v_r,c)&=\frac{J_{L_r}(s)}{P_r(s)d(s)},\\
+A_{rq}(s)&=J_1(s)^2 Z^C(s;v_r,c)Z^C(s;v_q,c),\quad r\le q.
+\end{aligned}
+\tag{65.9}
+$$
+
+The third identity is exact Schur inversion. It is strictly positive
+for real $s\ge0$: $J_{L_r}>0$, $P_r>0$ and the positive definite
+core current matrix has positive Schur complement $d$. As
+$s\to+\infty$,
+
+$$
+\begin{aligned}
+J_L(s)&=2s^{1/2}e^{-L\sqrt s}(1+o(1)),\\
+P_r(s)&=s(1+O(s^{-1/2})),\qquad d(s)=s(1+O(s^{-1/2})),\\
+Z^C(s;v_r,c)&=2s^{-3/2}e^{-L_r\sqrt s}(1+o(1)),\\
+A_{rq}(s)&=16s^{-2}e^{-D_{rq}\sqrt s}(1+o(1)),\qquad
+D_{rq}=2+L_r+L_q .
+\end{aligned}
+\tag{65.10}
+$$
+
+The numbers $D_{rq}$ for $r\le q$ are pairwise distinct. Indeed
+$3^{r-1}+3^{q-1}$ has either two ternary digits equal to one or
+one digit equal to two, with no carries. The uniqueness of ternary
+expansion identifies the unordered pair.
+

@@ -1,0 +1,21 @@
+# Sharp sensor and frequency counts for Betti recovery on metric graphs, continuation I
+
+> **Permanent source contract.** This volume uses the local Theory
+> new-volume format and the atomizer <code>generic-v1</code>. Claim
+> addresses are determined from manuscript bytes. Once published, the
+> introductory text and existing claims remain unchanged; corrections
+> and additions belong after the final append anchor. This manuscript
+> is reference input, not a formalization ledger. Its ordinary analytic
+> proofs have not been verified by the Lean kernel; formal coverage is
+> determined by the main repository's verified declarations.
+
+This volume continues [§64 of the original volume](METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md#64-exact-finite-age-one-port-aliases-on-a-common-physical-metric-star),
+merged at Theory commit
+<code>c336e667e393eeeb36774a72297f92e44f579c3c</code>.
+The physical definitions and recovery boundaries of
+[§63](METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md#63-physical-heat-recovery-on-a-fixed-metric-graph-with-finite-robin-grounds)
+were checked at the antecedent pin
+<code>2a7dc0efbbdac101344b051f97e7da7bd1f851d3</code>.
+Numbering continues with §65; no predecessor text or attribution is
+replaced.
+
