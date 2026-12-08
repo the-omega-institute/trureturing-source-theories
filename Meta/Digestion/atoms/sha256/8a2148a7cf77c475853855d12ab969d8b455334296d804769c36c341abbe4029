@@ -1,0 +1,104 @@
+**Theorem 84.3 (Weighted lower bound in an original endpoint sector).** Let $H_\delta$ be uniform angular probability on this circle, or the full physical Haar prior obtained from normalized Haar on $O(2)$ and pushed to distinct matrices. Let $A_\delta=\int\rho_\delta\,dH_\delta$. In the original endpoint sector $z=((0,0),\ldots,(0,0))$, for $B\le T/12$ and integer $0\le m\le T/6$,
+
+$$
+\lambda_{m+1}(A_{\delta,z})
+\ge\exp\left[-C\left\{B+(m+1)\log\frac{\mathrm eT}{m+1}+\log(T+1)\right\}\right].
+\tag{84.15}
+$$
+
+Eigenvalues are in decreasing order. These are the unnormalized original sector eigenvalues, including the actual stationary and prior masses. The constant $C$ is independent of the supply, $T,B,m$, and can be uniform over $\delta\in[0,1]$. For a fixed mixture of uniform component measures with arbitrary positive component weights, the same conclusion holds with $C$ allowed to depend on those weights.
+
+**Proof.** First allocate only actual windows. Since
+
+$$
+\sum_b\lfloor\ell_b/3\rfloor\ge(T-2B)/3\ge5T/18,
+$$
+
+choose integers $k_b\ge0$ with $3k_b\le\ell_b$ and $\sum_bk_b=m$. Place these $m$ consecutive three-edge windows at the starts of the corresponding true blocks. The remaining suffix lengths are $L_b=\ell_b-3k_b$.
+
+Fix a global order of the selected windows. For $j=0,\ldots,m$, let $\Omega_j$ consist of paths using $w_1$ in the first $j$ windows and $w_0$ in the others; all suffix paths from $0$ to $0$ are free. These path sets are disjoint. Put
+
+$$
+M_*=M_\delta(0),\qquad Z_*=\prod_b(M_*^{L_b})_{00}>0.
+$$
+
+On $\Omega_j$, take the vector $b_j$ whose coordinates are the reference suffix amplitude products divided by $\sqrt{Z_*}$. Copy the same suffix vector between the different $\Omega_j$. Thus the $b_j$ are nonnegative orthonormal vectors in this actual endpoint sector. Direct legal-path summation gives exactly
+
+$$
+\begin{aligned}
+\langle b_j,v_z(t)\rangle&=S(t)g_\delta(t)^j,\\
+S(t)&=3^{-B/2}M_\delta(t)_{00}^{3m/2}
+\frac{\prod_b(G(M_\delta(t),M_*)^{L_b})_{00}}{\sqrt{Z_*}}.
+\end{aligned}
+\tag{84.16}
+$$
+
+Zeroth powers are the identity, so the formula includes $L_b=0$ and $m=0$. In particular no stationary factor is introduced or removed at a selected window boundary.
+
+Next bound the positive weight. For scalar entries $p,q\in[a/3,b/3]$, set $x=(p-q)/(p+q)$. Then $|x|<1/2$ and
+
+$$
+-\log\frac{2\sqrt{pq}}{p+q}
+=-\tfrac12\log(1-x^2)\le x^2
+\le\frac9{4a^2}(p-q)^2.
+$$
+
+Writing $C_F=9/(4a^2)$ and $\overline M=(M+M_*)/2$, we obtain entrywise
+
+$$
+G(M,M_*)\ge e^{-C_F\|M-M_*\|_F^2}\overline M.
+$$
+
+The matrix $\overline M$ is column stochastic with entries at least $a/3$. Its positive powers have $00$ entry at least $a/3$, while the zeroth power has that entry one. Also $Z_*\le1$. Positivity of multiplication and (84.16) therefore give, for $|t|\le\tau$,
+
+$$
+\begin{aligned}
+S(t)^2&\ge3^{-B}(a/3)^{3m+2B}
+ e^{-2C_FT\|M_\delta(t)-M_*\|_F^2}\\
+&\ge3^{-B}(a/3)^{3m+2B}e^{-D_\delta T\tau^2},
+\qquad D_\delta=\frac{9r^2(1+\delta)^2}{a^2}.
+\end{aligned}
+\tag{84.17}
+$$
+
+The last step uses $\|M_\delta'(t)\|_F=\sqrt2r(1+\delta)$. This pays $O(m)$ for selected windows, $O(B)$ for true endpoints and $O(T\tau^2)$ for displacement, without fixing every suffix path.
+
+We need a scalar moment estimate, with its conditioning dependence. For $I=[x_c-d,x_c+d]$, $d>0$, set $H=3\max(1,(1+|x_c|)/d)$. For real or complex coefficients,
+
+$$
+\int_I\left|\sum_{j=0}^mc_jx^j\right|^2dx
+\ge\frac{2d}{(m+1)(2m+1)}H^{-2m}\sum_{j=0}^m|c_j|^2.
+\tag{84.18}
+$$
+
+To prove this, use Legendre polynomials $P_j$ with squared $L^2(-1,1)$ norm $2/(2j+1)$. Their recurrence bounds the sum of absolute coefficients by $3^j$: with bases $j=0,1$, the next sum is at most $2\cdot3^j+3^{j-1}\le3^{j+1}$. Thus the coefficient $\ell^1$ norm of the orthonormal polynomial
+
+$$
+q_j(x)=\sqrt{\frac{2j+1}{2d}}\,P_j((x-x_c)/d)
+$$
+
+is at most $\sqrt{(2j+1)/(2d)}H^j$. Expand the polynomial in the $q_j$ basis. Cauchy–Schwarz bounds its coefficient $\ell^2$ norm squared by its $L^2(I)$ norm squared times
+
+$$
+\sum_{j=0}^m\frac{2j+1}{2d}H^{2j}
+\le\frac{(m+1)(2m+1)}{2d}H^{2m},
+$$
+
+proving (84.18). The Legendre orthogonality and norm follow from Rodrigues' formula by integration by parts; no physical Gram bound is assumed here.
+
+Finally restore the actual prior density. The chosen chart has angular density $w/\pi$. For single-circle Haar $w=1$; for full physical Haar $w=1/2$ before merging and $w=1$ after merging at $\delta=1$. Other components add positive operators. For any unit coefficient vector $c$, let $b(c)=\sum_{j=0}^mc_jb_j$. Equations (84.14), (84.16)–(84.18) and $dt\ge dx/L_g$ give
+
+$$
+\begin{aligned}
+\langle b(c),A_{\delta,z}b(c)\rangle
+&\ge\frac{w}{\pi L_g}\,3^{-B}(a/3)^{3m+2B}
+ e^{-D_\delta T\tau^2}
+ \frac{2d}{(m+1)(2m+1)}H^{-2m}.
+\end{aligned}
+\tag{84.19}
+$$
+
+This bounds the least eigenvalue of an $(m+1)$-dimensional compression of the original positive operator. Min–max therefore lower-bounds $\lambda_{m+1}(A_{\delta,z})$ by the same expression.
+
+Decrease $\tau_0$ to at most $1/4$ and choose $\tau=\tau_0\sqrt{(m+1)/T}\le\tau_0$. Then $d$ is bounded above and below by fixed positive multiples of $\sqrt{(m+1)/T}$, $H\le C_0\sqrt{T/(m+1)}$, and $T\tau^2=\tau_0^2(m+1)$. Take logarithms of (84.19) and absorb the fixed chart constants, $r$, the polynomial factors and $d$ to obtain (84.15). Uniformity follows from the uniform chart constants and $w\in\{1/2,1\}$. For arbitrary fixed $w>0$, absorb $|\log w|$ into $C$. $\square$
+

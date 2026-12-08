@@ -1,0 +1,4 @@
+## 84. Positive physical analytic quadrature and the unavoidable full-Gram barrier
+
+This append extends the approximation and conditioning discussion of §83.6 at Theory commit [`a7b3339f93a21346679b419a6676164d15fba675`][84-pin]. It proves quadratic complex growth with an $r^2$ constant, positive exponentially accurate physical quadrature with $O(T)$ nodes for every Borel prior, a matching linear node requirement for fixed physical Haar priors, and exponential ill-conditioning of actual linear-size node Grams. The Haar lower bound concerns unnormalized eigenvalues with their original physical weights. The obstruction concerns a method requiring the inverse of the full node Gram; it is not a physical counterexample to the original floor assertion. Existing statements retain their hypotheses. The general fixed-Borel intermediate band, including general fixed Haar at prescribed contrast, remains open. All proofs below are ordinary mathematical proofs.
+

@@ -1,0 +1,53 @@
+**Theorem 84.2 (Exponential trace accuracy with linearly many nodes).** Let $\pi$ be any Borel probability measure on one physical circle. For every integer $n\ge0$, there are at most $2n+1$ nodes in $\operatorname{supp}\pi$ and strictly positive weights summing to one, after deleting zero weights, whose actual physical mixture $A_n$ satisfies, simultaneously for every $0<y\le1$,
+
+$$
+\left\|\int\rho_\delta(t)\,d\pi(t)-A_n\right\|_1
+\le\frac{4e^{k_\delta Ty^2-2(n+1)y}}{1-e^{-2y}}.
+\tag{84.8}
+$$
+
+For both physical orientations, construct the quadratures conditionally on each component of positive mass and restore its original mass. There are at most $2(2n+1)$ nodes per hypothesis and the same error bound. At $\delta=1$ work on the merged physical circle. The estimate is uniform in every true supply: it requires no restriction on $B$, the longest block, prior density, or support entropy.
+
+**Proof.** The operator Fourier coefficients on the period-$\pi$ circle are
+
+$$
+R_k=\frac1\pi\int_0^\pi\rho_\delta(t)e^{-2ikt}\,dt.
+$$
+
+For $k>0$ shift the contour downward, and for $k<0$ upward. Holomorphy, periodicity and (84.4) give $\|R_k\|_1\le e^{k_\delta Ty^2-2|k|y}$. Absolute convergence then gives, for $P_n(t)=\sum_{|k|\le n}R_ke^{2ikt}$,
+
+$$
+\sup_t\|\rho_\delta(t)-P_n(t)\|_1
+\le\frac{2e^{k_\delta Ty^2-2(n+1)y}}{1-e^{-2y}}.
+\tag{84.9}
+$$
+
+The mean of the moment curve $(\cos2t,\sin2t,\ldots,\cos2nt,\sin2nt)\in\mathbb R^{2n}$ belongs to the convex hull of its compact support image. Carathéodory's theorem gives at most $2n+1$ support nodes with nonnegative weights summing to one and matching all these moments. For $n=0$, any support point suffices. Delete zero weights. The integrals of $P_n$ cancel exactly. The original probability measure and the positive atomic probability measure each contribute one remainder (84.9), proving (84.8). Restoring the original component masses cannot increase this error. $\square$
+
+For every fixed $\alpha>0$ and fixed $y\in(0,1]$, it suffices to take
+
+$$
+n+1\ge\frac{\alpha+k_\delta y^2}{2y}T
++\frac1{2y}\log\frac4{1-e^{-2y}}
+\tag{84.10}
+$$
+
+to make the trace error at most $e^{-\alpha T}$. The choice $y=\min(1,\sqrt{\alpha/k_\delta})$ gives the following sufficient leading coefficient of $T$ in $n$:
+
+$$
+\begin{cases}
+\sqrt{k_\delta\alpha},&0<\alpha\le k_\delta,\\
+(\alpha+k_\delta)/2,&\alpha\ge k_\delta.
+\end{cases}
+\tag{84.11}
+$$
+
+The original prior is neither shrunk nor moved. Its auxiliary quadrature may depend on $T$ and can be chosen by its moment conditions independently of the individual block lengths. For independent hypothesis priors use their independent quadratures. If both trace errors are at most $e^{-\alpha T}$, Theorem 83.2 gives for the original common floor
+
+$$
+|F_{A,C}(q)-F_{A_n,C_n}(q)|\le\frac2{\mathrm e}q e^{-\alpha T}.
+\tag{84.12}
+$$
+
+Thus $\alpha=E$ suffices to transfer a suitable approximating floor upper bound to the target exponent $E+s$. Theorem 84.2 supplies the accuracy, not the missing weighted cross-spectrum estimate.
+

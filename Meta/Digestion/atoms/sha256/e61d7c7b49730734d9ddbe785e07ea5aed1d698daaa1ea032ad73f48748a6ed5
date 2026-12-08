@@ -1,0 +1,6 @@
+**Corollary 84.7 (Scope of the inverse-Gram obstruction).** For fixed physical Haar, $B=o(T)$ and every fixed $\alpha>0$, no positive physical atomic approximation can simultaneously have trace error at most $e^{-\alpha T+o(T)}$ and a subexponential inverse of its full normalized path Gram in an original endpoint sector.
+
+**Proof.** Corollary 84.4 forces a positive linear node count. Restrict to one orientation and, if necessary, a linear-size subset, and apply Theorem 84.6 and principal-submatrix interlacing. The least Gram eigenvalue is exponentially small, or zero. $\square$
+
+The obstruction uses actual uniformly gapped physical states, shared frames and true blocks. It strengthens a rank-only abstract diagnostic by combining weighted eigenvalue lower bounds in an actual sector with a conditioning upper bound for actual path vectors. It excludes this full inverse-Gram route. A weighted or regularized argument may still work: spectral weights can compensate small Gram modes, and Corollary 84.5 alone does not identify cross-hypothesis overlap of the surviving modes. No harmful common weighted mode has been constructed.
+

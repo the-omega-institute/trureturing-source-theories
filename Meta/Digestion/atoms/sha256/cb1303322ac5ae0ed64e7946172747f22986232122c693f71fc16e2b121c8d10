@@ -1,0 +1,30 @@
+### 84.4. Actual Haar-sector eigenvalues with their original weights
+
+Use physical vertices $0,1,2$ and the genuine frame
+
+$$
+u=\frac{(1,-1,0)}{\sqrt2},\qquad v=\frac{(1,1,-2)}{\sqrt6}.
+$$
+
+The legal three-edge $0$-to-$0$ loops $w_0=(0,0,0,0)$ and $w_1=(0,1,0,0)$ have amplitude ratio
+
+$$
+g_\delta(t)=\frac{\sqrt{M_\delta(t)_{10}M_\delta(t)_{01}}}{M_\delta(t)_{00}}.
+$$
+
+At zero, $M'_{00}=-r(1+\delta)/3$ and $M'_{10}=M'_{01}=2r(1+\delta)/3$, whence
+
+$$
+(\log g_\delta)'(0)=\frac{r(1+\delta)}3
+\left(\frac1{M_{10}}+\frac1{M_{01}}+\frac1{M_{00}}\right)>0.
+\tag{84.13}
+$$
+
+By continuity and compactness in $\delta\in[0,1]$, choose uniform $\tau_0>0$ and $0<c_g\le L_g<\infty$ with $c_g\le g_\delta'(t)\le L_g$ on $|t|\le\tau_0$. Also $0<g_\delta(t)\le b/a$ on the real circle. For $0<\tau\le\tau_0$ write
+
+$$
+I_\tau=g_\delta([-\tau,\tau])=[x_c-d,x_c+d],\qquad
+c_g\tau\le d\le L_g\tau,\qquad |x_c|\le b/a.
+\tag{84.14}
+$$
+
