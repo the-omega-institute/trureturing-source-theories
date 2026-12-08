@@ -1,0 +1,78 @@
+**Corollary 979.2 (Uniform asymptotic six and exact finite coefficient-six regions).**
+For all data of Theorem 979.1,
+
+$$
+\mathfrak e^2\le(\sqrt6+2\sqrt\Delta)^2\Delta.
+\tag{979.12}
+$$
+
+Consequently every sequence with $0<\Delta_n\to0$ satisfies
+$\limsup_n\mathfrak e_n^2/\Delta_n\le6$, even when the dimensions, all spectra
+and all sources vary. Moreover $\mathfrak e^2\le6\Delta$ in each exact region
+
+$$
+\gamma\ge\frac14,\qquad \Delta\ge\frac12,\qquad
+0\le\Delta\le\frac{169}{7776}\gamma^2.
+\tag{979.13}
+$$
+
+*Proof.* For $\gamma<1/3$, keep the same amplitudes and the same contraction:
+
+$$
+\operatorname{Tr}T(R-A)
+=2\operatorname{Re}\operatorname{Tr}C^\dagger TU+\operatorname{Tr}C^\dagger TC.
+$$
+
+The weighted row estimate (979.4) bounds the first term in absolute value by
+$2\sqrt{S_U\Delta}$; the second is at most $\|C\|_2^2\le K\Delta$.
+Using (979.11) and optimizing $T$ gives the stronger estimate
+
+$$
+\mathfrak e\le[2\sqrt{s_\gamma}+K\sqrt\Delta]\sqrt\Delta.
+\tag{979.14}
+$$
+
+Since $s_\gamma\le3/2$ and $K\le2$, this proves (979.12) on this sector;
+the bare bound $4K\le6$ covers the other sector. For the small-loss region,
+concavity of the square root gives
+$2\sqrt{s_\gamma}\le\sqrt6-13\gamma/(18\sqrt6)$.
+The condition $\Delta\le169\gamma^2/7776$ implies
+$K\sqrt\Delta\le2\sqrt\Delta\le13\gamma/(18\sqrt6)$, proving six exactly.
+
+For $1/4\le\gamma<1/3$, use the stronger budget before the last
+comparison in (979.11). The bound $q_1/q_2<1/256$ gives
+$S_U\le3/2+1/3072-1/9<7/5$, while $S_V\le K\le8/5$.
+Thus $(\sqrt{S_U}+\sqrt{S_V})^2\le2(S_U+S_V)\le6$, and
+$\gamma\ge1/3$ follows from the bare Gram.
+
+For $\Delta\ge2/3$, use $\mathfrak e\le2$. For $1/2\le\Delta<2/3$, put
+$a^2=\|C\|_2^2\le K\Delta\le2\Delta<2$. Vectorizing the normalized $U,V$
+gives purifications of $A,R$ with real overlap $1-a^2/2$. The pure-state
+trace formula and partial-trace contraction, as in (976.18), give
+$\mathfrak e^2\le4a^2-a^4$. Since $4u-u^2$ increases on $[0,2]$,
+
+$$
+\mathfrak e^2\le8\Delta-4\Delta^2\le6\Delta.
+$$
+
+Theorem 978.1's exact simultaneous regularization passes (979.14) to singular
+data; the purification estimate then applies directly at the limit. All
+boundary equalities in (979.13) and $\Delta=0$ are included. $\square$
+
+The continuous reciprocal interpolation, the $\gamma$ improvement and the
+$C=V-U$ remainder argument are reconstructed from the supplied
+`petz-all-spectrum-owner-proof.txt`. The exact finite rows, mixed-source weights
+and common-contraction trace budget are inherited from §978, whose research
+flight is `6b1816c51895e85dc8cc8ed6`; its simultaneous support regularization is
+due to the Theory owner. GPT Pro separately checked the concavity, common dilation in Loewner order, and the off-diagonal Gram improvement. An independent Codex CLI calculation gave a separate finite coefficient-six sector. The present deductions are repo-derived ordinary proofs.
+
+The coefficients above are upper bounds; neither attainment nor optimality is
+asserted. The three finite-six regions leave this argument's remaining range
+$0<\gamma<1/4$, $169\gamma^2/7776<\Delta<1/2$. The product-source condition is a
+restriction on physical inputs, so these results do not settle the original
+[Question 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources)
+asserting $C(2)=6$ for general supported inputs and all finite CPTP maps with
+output reference rank two. That general question remains open here; the
+asymptotic bound does not claim a sequence attaining six. No Lean/kernel or
+frozen-status claim is made.
+
