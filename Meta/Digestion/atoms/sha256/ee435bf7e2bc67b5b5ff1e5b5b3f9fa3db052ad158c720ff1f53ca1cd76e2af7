@@ -1,0 +1,114 @@
+**Theorem 948.2 (The exact anchored constant for every pole count).**
+For $k\ge1$ and a positive multiset
+$\mathbf d=(1,d_1,\ldots,d_{k-1})$ define
+$$
+\begin{gathered}
+V(\mathbf d)=\left\{\frac{p(s)}{(s+1)\prod_{j=1}^{k-1}(s+d_j)}:
+                                         \deg p\le k-1\right\},\\
+E_1(f)=\int_0^\infty\frac{|f(s)|^2}{s+1}\,ds,\qquad
+\mathcal L_1(f)=\frac1\pi\int_0^\infty
+                            \frac{f(s)}{\sqrt s(s+1)}\,ds,\\
+C_k^*(\mathbf d)=\|\mathcal L_1|_{(V(\mathbf d),E_1)}\|_*^2,
+\qquad \mathsf K_k=\sup_{d_1,\ldots,d_{k-1}>0}C_k^*(\mathbf d).
+\end{gathered}
+\tag{948.20}
+$$
+Then, with all confluent directions retained,
+$$
+\boxed{\mathsf K_k=k-\tfrac12},\qquad
+|\mathcal L_1(f)|^2\le(k-\tfrac12)E_1(f).
+\tag{948.21}
+$$
+Here $\mathsf K_3$ is the $K_3$ of (946.10); the notation
+$\mathsf K_k$ distinguishes this exact anchored supremum from the
+coarse finite-loss coefficient called $K_k$ in Theorem 945.1.
+
+*Proof.* First assume the $k$ poles are distinct, and put $n=k-1$.
+For $n\ge1$ use the real functions from §§946–947,
+$$
+\begin{gathered}
+g(x)=\int_0^\infty\frac{ds}{(s+1)^2(s+x)},\qquad
+\ell(x)=\frac1{\sqrt x(1+\sqrt x)},\\
+\psi_j=f_{d_j}-2g(d_j)f_1,\qquad
+v_j=\ell(d_j)-g(d_j),\qquad
+\mathfrak m(x)=\sqrt x[\ell(x)-g(x)].
+\end{gathered}
+\tag{948.22}
+$$
+The functions $\psi_j$ are orthogonal to $f_1$ in
+$\mathcal H=L^2(ds/(1+s))$, and $\mathcal L_1(\psi_j)=v_j$.
+Let $R_0$ be their Gram, and let $K_0$ be the unweighted Gram of the
+$f_{d_j}$. The multiplier is precisely the analytic multiplier in
+Lemma 947.1. Its proof, and the duality proof of Theorem 947.2, apply
+to any finite number of terms. Explicitly, for real $a_j$ and real
+$u\in C_c^\infty(0,\infty)$, that lemma gives a $Y$ with
+$$
+\begin{aligned}
+\int_0^\infty u(s)\sum_j a_j\mathfrak m(d_j)f_{d_j}(s)\,ds
+ &=\int_0^\infty Y(s)\sum_j a_j\psi_j(s)\,ds,\\
+\left|\int_0^\infty Y\sum_j a_j\psi_j\,ds\right|
+ &\le\|u\|_0\left\|\sum_j a_j\psi_j\right\|_{\mathcal H}.
+\end{aligned}
+\tag{948.23}
+$$
+This uses both $\int Yf_1=0$ and
+$\int(1+s)Y^2\,ds\le\int u^2\,ds$. Taking the supremum over
+the dense smooth unit ball proves
+$$
+R_0\succeq D_{\mathfrak m}K_0D_{\mathfrak m},\qquad
+D_{\mathfrak m}=\operatorname{diag}(\mathfrak m(d_j)).
+\tag{948.24}
+$$
+This comparison extends to complex coefficients because its matrices
+are real symmetric: the Hermitian quadratic form at $a=x+iy$ is the
+sum of the real forms at $x$ and $y$.
+
+For complex $a$ set $x_j=\mathfrak m(d_j)a_j$ and
+$h(s)=\sum_jx_jf_{d_j}(s)$. By Theorem 948.1,
+$$
+\left|\sum_j a_jv_j\right|^2
+=|\mathcal U(h)|^2\le n\|h\|_0^2
+\le n\left\|\sum_j a_j\psi_j\right\|_{\mathcal H}^2.
+\tag{948.25}
+$$
+There is no division by $\mathfrak m(d_j)$ and no sign assumption on
+$v_j$. Orthogonal decomposition along the anchor, for which
+$E_1(f_1)=\mathcal L_1(f_1)=1/2$, gives the Schur identity
+$$
+C_k(\mathbf d)=\frac12+v^TR_0^{-1}v\le\frac12+n.
+\tag{948.26}
+$$
+For $n\ge2$ one may replace $n$ in (948.25) by the strictly smaller
+unweighted dual norm in (948.3), so (948.26) is strict for every
+finite distinct configuration with $k\ge3$. For $k=1$, the anchor
+alone has constant $1/2$.
+
+At a finite positive collision use the polynomial-numerator basis
+$$
+\frac{s^j}{(s+1)\prod_{i=1}^{k-1}(s+d_i)},\qquad 0\le j\le k-1.
+\tag{948.27}
+$$
+It remains linearly independent. On any compact positive parameter
+set its Gram and functional coordinates are continuous by dominated
+convergence, and its Gram is positive definite. Thus $C_k^*$ is
+continuous there and the non-strict bound (948.21) follows from
+approximation by distinct poles. This includes coincidences at the
+anchor. It retains the dimension $k$, unlike specializing a
+simple-pole matrix before inversion.
+
+To prove sharpness for $k\ge2$, take $d_j=\varepsilon^j$,
+$1\le j\le k-1$, and use the basis
+$f_1,\sqrt{d_1}f_{d_1},\ldots,\sqrt{d_{k-1}}f_{d_{k-1}}$.
+As $\varepsilon\downarrow0$, its weighted Gram and functional
+coordinates tend respectively to
+$$
+\operatorname{diag}(1/2,1,\ldots,1),\qquad(1/2,1,\ldots,1)^T.
+\tag{948.28}
+$$
+Indeed $d\int ds/[(s+1)(s+d)^2]\to1$,
+$\sqrt d\,g(d)\to0$, and low-low cross Grams are bounded by the
+unweighted expression (948.19), which tends to zero. The readings
+are $\sqrt d\,\ell(d)=(1+\sqrt d)^{-1}\to1$.
+The limiting squared dual norm is $1/2+(k-1)$, proving (948.21).
+$\square$
+

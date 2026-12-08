@@ -1,0 +1,58 @@
+**Corollary 948.6 (finite-loss bound without a relative-order assumption).**
+Use the tracial product source, true partial trace, and ordinary recovery
+of (946.29)–(946.30). Suppose the retained reference $Q>0$ has at
+most $k$ distinct eigenvalues. For every joint density $B$ with
+$\operatorname{Tr}_E B=Q$ and finite actual loss,
+$$
+a^2\le k\Delta,\qquad e^2\le4k\Delta .
+$$
+The purification comparison (946.35) holds with $k$. When $\eta<1$,
+one can use the smaller of $k$ and the explicit small-perturbation
+bound $L_k(\eta)$.
+
+**Proof.** First consider full-rank $B$. For an unanchored scalar row,
+replace $m$ of Lemma 947.1 by
+$m_{\mathrm{free}}(z)=(1+\sqrt z)^{-1}$ on the principal branch.
+At $t=-s<0$ one has
+$(1-t)|m_{\mathrm{free}}(t+i0)|^2=1$. At $0<t<1$ the expression is
+$(1-\sqrt t)/(1+\sqrt t)\le1$, and at $t\ge1$ it is nonpositive.
+For the Cauchy transform $H(z)=\int_0^\infty u(s)/(s+z)\,ds$ of a real
+test function $u\in C_c^\infty(0,\infty)$ as in (947.3), the product
+$Q_{\mathrm{free}}=m_{\mathrm{free}}H$ is bounded at zero because the
+support of $u$ is separated from zero. The product is
+$O(|z|^{-3/2})$ at infinity. Thus the upper semicircle integral
+of $(1-z)Q_{\mathrm{free}}^2$ still vanishes in the limit,
+as does the outer arc in the representation around the cut.
+The proof of (947.4) gives the same contraction, with
+$m_{\mathrm{free}}(d)H(d)$ as the reading. It follows, by testing
+against arbitrary real smooth compactly supported functions and extending
+by density, that the weighted Gram of the simple poles $f_{d_j}$
+dominates the unweighted Gram of $m_{\mathrm{free}}(d_j)f_{d_j}$.
+The same inequality holds over complex scalars. The unweighted
+interpolation result applies because
+$\ell(d)=m_{\mathrm{free}}(d)/\sqrt d$. This proves
+$|\mathcal L_1(f)|^2\le kE_1(f)$ with arbitrary positive input poles.
+The scalar bound is sharp. For $d_j=\varepsilon^j$, the basis
+$\sqrt{d_j} f_{d_j}$ has weighted Gram tending to the identity
+and readings tending to one. Each diagonal converges after scaling its
+integration variable and the off-diagonals are bounded by their
+unweighted correlations, which vanish.
+
+In each physical row (946.34), scale $s$ and the input poles by the
+actual eigenvalue $\lambda_\ell$ of $B$. The squared reading and energy
+both scale by $\lambda_\ell^{-2}$. The unanchored estimate bounds the
+actual row independently of its input poles. Summing proves the first
+bound and $e\le2a$ proves the second. The tensor estimate follows from
+the same normalized purification overlap as in (946.35).
+
+For singular $B$ with finite loss, use
+$B_\varepsilon=(1-\varepsilon)B+\varepsilon D$. Its true marginal
+is $Q$. Lower semicontinuity bounds the limit inferior of
+$D(A\Vert B_\varepsilon)$ below by $D(A\Vert B)$. From
+$B_\varepsilon+\delta I\ge(1-\varepsilon)(B+\delta I)$ and
+operator monotonicity of the logarithm, take $\delta\downarrow0$ on
+the support of $A$ to obtain
+$D(A\Vert B_\varepsilon)\le D(A\Vert B)-\log(1-\varepsilon)$.
+The loss therefore converges, and square-root continuity passes the
+bounds to $B$. $\square$
+

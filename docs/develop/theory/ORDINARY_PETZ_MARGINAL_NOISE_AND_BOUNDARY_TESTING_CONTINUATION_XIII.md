@@ -2995,3 +2995,767 @@ above is an upper bound. The sharp physical value ten concerns the
 limit in (946.37).
 
 ## 追加锚（本行以下为增补区）
+
+## 948. Exact all-pole reading bounds and sharp ordinary Petz coefficients
+
+This append continues §§945–946 at Theory source commit
+`84512e41320a005bab0ef86a57c2313c35bf60d3`, the analytic contraction
+of §947, and its explicit displacement estimate, Corollary 947.6.
+An explicit positive Cauchy-transform interpolant handles an arbitrary
+finite multiset of poles.
+It proves the sharp unweighted bound needed to extend the anchored
+argument to every fixed number of distinct retained eigenvalues.
+
+All poles are strictly positive, all spaces in the physical statements
+are finite dimensional, logarithms are natural, traces are ordinary,
+and the trace norm is the full trace norm. Spectral multiplicities are
+arbitrary. Coincident scalar interpolation nodes are treated as
+confluent directions; an eigenvalue of a physical matrix is counted
+only once among its distinct poles, regardless of its multiplicity.
+
+**Theorem 948.1 (The exact universal unweighted reading bound).**
+For a positive multiset $\mathbf b=(b_1,\ldots,b_n)$, $n\ge1$, set
+$$
+\begin{gathered}
+f_b(s)=(s+b)^{-1},\qquad
+W(\mathbf b)=\left\{\frac{p(s)}{\prod_{j=1}^n(s+b_j)}:
+                                      \deg p\le n-1\right\},\\
+\mathcal U(f)=\frac1\pi\int_0^\infty\frac{f(s)}{\sqrt s}\,ds,
+\qquad \|f\|_0^2=\int_0^\infty |f(s)|^2\,ds.
+\end{gathered}
+\tag{948.1}
+$$
+Both integrals are well defined on $W(\mathbf b)$. There exists a real
+nonnegative $u_{\mathbf b}\in L^2(0,\infty)$ such that
+$$
+\mathcal U(f)=\int_0^\infty u_{\mathbf b}(s)f(s)\,ds
+\quad(f\in W(\mathbf b)),\qquad
+\|u_{\mathbf b}\|_0^2\le n.
+\tag{948.2}
+$$
+For every finite positive multiset with $n\ge2$ the last inequality is
+strict. Consequently, including complex coefficients and repeated-node
+derivative directions,
+$$
+\|\mathcal U|_{W(\mathbf b)}\|_*^2
+\le\|u_{\mathbf b}\|_0^2\le n,
+\qquad
+\|\mathcal U|_{W(\mathbf b)}\|_*^2<n\quad(n\ge2).
+\tag{948.3}
+$$
+For distinct nodes, if $K_0$ is the $L^2(ds)$ Gram matrix of the $f_{b_j}$
+and $d_j=b_j^{-1/2}$, this says
+$$
+\begin{gathered}
+(K_0)_{ij}=\begin{cases}
+\displaystyle\frac{\log(b_j/b_i)}{b_j-b_i},&i\ne j,\\
+b_i^{-1},&i=j,
+\end{cases}\qquad
+\|\mathcal U|_{W(\mathbf b)}\|_*^2=d^T K_0^{-1}d\le n.
+\end{gathered}
+\tag{948.4}
+$$
+The supremum over distinct positive $n$-tuples is exactly $n$.
+For $n=1$ every node attains the value one. For $n\ge2$ the sharp
+value is a supremum approached through separating logarithmic scales;
+it is not attained at a finite positive multiset.
+
+*Proof: the analytic interpolant and its branches.* Write $r_j=\sqrt{b_j}$
+and define, for $\operatorname{Re}w>0$,
+$$
+\mathcal B(w)=\prod_{j=1}^n\frac{w-r_j}{w+r_j},\qquad
+\Phi(v)=\frac{1-v^2}{2v}\operatorname{Log}\frac{1+v}{1-v},
+\qquad \Phi(0)=1.
+\tag{948.5}
+$$
+Each factor of $\mathcal B$ has modulus strictly less than one in
+this half-plane. For $|v|<1$ the Cayley quotient $(1+v)/(1-v)$ has
+positive real part, so its principal logarithm is analytic there.
+The apparent singularity at zero is removable, and expansion gives
+$$
+\Phi(v)=1-\frac23v^2+O(v^4).
+\tag{948.6}
+$$
+On $\Omega=\mathbb C\setminus(-\infty,0]$ use the principal square
+root and put
+$$
+\mathscr H(z)=\frac{\Phi(\mathcal B(\sqrt z))}{\sqrt z}.
+\tag{948.7}
+$$
+It is holomorphic on $\Omega$ and satisfies Schwarz reflection.
+These choices introduce no branch cut inside $\Omega$.
+At any positive node $b$ of multiplicity $h$ in $\mathbf b$,
+$\mathcal B(\sqrt z)$ has a zero of order $h$. Hence
+$$
+\mathscr H(z)-z^{-1/2}=O((z-b)^{2h}).
+\tag{948.8}
+$$
+In particular, $\mathscr H(b_j)=b_j^{-1/2}$.
+
+*Proof: the two banks of the cut.* For $y>0$ define the continuous,
+unwrapped phase
+$$
+\theta_j(y)=2\arctan(r_j/y)\in(0,\pi),\qquad
+\varphi(y)=\sum_{j=1}^n\theta_j(y).
+\tag{948.9}
+$$
+The identity
+$(iy-r_j)/(iy+r_j)=\exp(i\theta_j(y))$ gives
+$\mathcal B(iy)=\exp(i\varphi(y))$. This uses the continuous phase
+from $n\pi$ to zero, not the principal argument of the product.
+For $v=e^{i\varphi}\ne\pm1$,
+$$
+\frac{1-v^2}{2v}=-i\sin\varphi,\qquad
+\frac{1+v}{1-v}=i\cot(\varphi/2).
+\tag{948.10}
+$$
+The boundary argument of the principal logarithm of the last quotient
+is $\pi/2$ or $-\pi/2$ according to the sign of $\cot(\varphi/2)$.
+Since this sign is the sign of $\sin\varphi$,
+$$
+\operatorname{Re}\Phi(e^{i\varphi})=\frac\pi2|\sin\varphi|.
+\tag{948.11}
+$$
+As $v\to\pm1$ from the closed disk, the function $\Phi$ tends to
+zero: its possible singularities have the form $\delta\log\delta$.
+Thus it has continuous traces also at these points. Because
+$\sqrt{-s+i0}=i\sqrt s$, the upper-cut imaginary part in (948.7) is
+$-\operatorname{Re}\Phi(\mathcal B(i\sqrt s))/\sqrt s$.
+Define
+$$
+u_{\mathbf b}(s):=-\frac1\pi\operatorname{Im}\mathscr H(-s+i0)
+=\frac{|\sin\varphi(\sqrt s)|}{2\sqrt s}\ge0.
+\tag{948.12}
+$$
+The lower trace is its Schwarz conjugate. In particular the sign in
+(948.12) is the sign for a Cauchy transform with denominator $s+z$.
+
+*Proof: endpoint estimates and the Cauchy representation.* Uniformly
+in the closed right half-plane at the respective endpoints,
+$$
+\begin{aligned}
+\mathcal B(w)&=(-1)^n\left(1-2w\sum_jr_j^{-1}+O(w^2)\right)
+                                  &&(w\to0),\\
+\mathcal B(w)&=1-\frac{2\sum_jr_j}{w}+O(w^{-2})
+                                  &&(|w|\to\infty).
+\end{aligned}
+\tag{948.13}
+$$
+Near either $\sigma\in\{1,-1\}$, within the disk,
+$$
+|\Phi(v)|\le C|v-\sigma|(1+|\log|v-\sigma||).
+$$
+Indeed the logarithm's argument has argument bounded by $\pi/2$;
+only its modulus produces the displayed logarithmic growth. The
+nonzero leading coefficients in (948.13) also give comparability of
+$|\mathcal B(w)-(-1)^n|$ with $|w|$ near zero and of
+$|\mathcal B(w)-1|$ with $|w|^{-1}$ near infinity. Consequently,
+uniformly up to either bank of the slit,
+$$
+\begin{aligned}
+\mathscr H(z)&=O(1+|\log|z||)&& (z\to0),\\
+\mathscr H(z)&=O((1+\log|z|)/|z|)&& (|z|\to\infty).
+\end{aligned}
+\tag{948.14}
+$$
+For fixed $d>0$, apply Cauchy's formula to
+$\mathscr H(z)/(z-d)$ around the slit, with inner radius
+$\varepsilon<d/2$ and outer radius $R>2d$. The inner circular integral
+is $O(\varepsilon(1+|\log\varepsilon|))$ and the outer one is
+$O((1+\log R)/R)$, so both vanish. The open-cut traces are continuous,
+including the finitely many points where $\mathcal B(i\sqrt s)=\pm1$.
+Such points therefore contribute no extra term; optional indentations
+there have vanishing integrals because the traces are locally bounded.
+On compact cut intervals the two banks can be taken to their limits
+under the integral. The endpoint bounds in (948.14) dominate the
+remaining integrals by an integrable logarithm near zero and by
+$O((1+\log s)/s^2)$ at infinity. Taking the jump, with the sign in
+(948.12), proves
+$$
+\mathscr H(d)=\int_0^\infty\frac{u_{\mathbf b}(s)}{s+d}\,ds
+\quad(d>0).
+\tag{948.15}
+$$
+Equivalently this holds throughout $\Omega$ by analytic continuation.
+No polynomial or branch-endpoint term remains. Directly from
+(948.9), $\varphi(y)=n\pi-2y\sum_jr_j^{-1}+O(y^3)$ near zero and
+$\varphi(y)=2\sum_jr_j/y+O(y^{-3})$ near infinity. Thus the density
+in (948.12) is $O(1)$ at zero and $O(s^{-1})$ at infinity.
+These bounds also establish its square integrability and the absolute
+convergence of (948.15).
+
+*Proof: phase energy and strictness.* Differentiating the unwrapped
+phase gives the positive function
+$$
+q(y):=-\frac{d\varphi}{d\log y}
+=\sum_{j=1}^n\frac{2r_jy}{r_j^2+y^2}
+=\sum_{j=1}^n\sin\theta_j(y)>0.
+\tag{948.16}
+$$
+For real $A,B$, $|\sin(A+B)|\le|\sin A|+|\sin B|$.
+It follows inductively that $|\sin\varphi(y)|\le q(y)$.
+For $n\ge2$ this inequality is strict at every $y>0$: already for
+$A,B\in(0,\pi)$,
+$$
+|\sin(A+B)|\le\sin A|\cos B|+\sin B|\cos A|
+<\sin A+\sin B,
+$$
+and adding further angles preserves strictness by the preceding sine
+inequality. This proof allows repeated $r_j$.
+
+The map $y\mapsto\varphi(y)$ is a smooth strictly decreasing
+bijection from $(0,\infty)$ to $(0,n\pi)$. With
+$y(v)=\varphi^{-1}(v)$, substitution $s=y^2$ and then $v=\varphi(y)$
+gives
+$$
+\begin{aligned}
+\|u_{\mathbf b}\|_0^2
+&=\frac12\int_0^\infty\sin^2\varphi(y)\,\frac{dy}{y}\\
+&=\frac12\int_0^{n\pi}\frac{\sin^2v}{q(y(v))}\,dv
+\le\frac12\int_0^{n\pi}|\sin v|\,dv=n.
+\end{aligned}
+\tag{948.17}
+$$
+For $n\ge2$ the integrand inequality is strict except at the finitely
+many zeros of $\sin v$, giving strict inequality for the integral.
+For $n=1$ it is an equality, and $u_b(s)=\sqrt b/(s+b)$ has squared
+norm one.
+
+*Proof: confluent interpolation and sharpness.* Differentiate
+(948.15) at a positive node $b$ of multiplicity $h$. Differentiation
+under the integral is justified by the bounds just established and a
+fixed positive neighborhood of $b$. Equation (948.8) yields, for
+$1\le a\le h$,
+$$
+\int_0^\infty\frac{u_{\mathbf b}(s)}{(s+b)^a}\,ds
+=\frac{(-1)^{a-1}}{(a-1)!}
+       \left.\frac{d^{a-1}}{dz^{a-1}}z^{-1/2}\right|_{z=b}
+=\mathcal U((s+b)^{-a}).
+\tag{948.18}
+$$
+The last equality follows either by differentiating
+$\mathcal U(f_b)=b^{-1/2}$ or by its beta integral. For example the
+first three readings are $b^{-1/2}$, $\tfrac12b^{-3/2}$,
+$\tfrac38b^{-5/2}$. Partial fractions show that these jets span
+$W(\mathbf b)$ with its full dimension $n$. This proves (948.2),
+including all repeated nodes. Cauchy–Schwarz proves (948.3) for real or
+complex $f$. For distinct nodes the Gram is positive definite, giving
+(948.4).
+
+Finally the functions $\sqrt{b_j}f_{b_j}$ have unit unweighted norm,
+reading one, and off-diagonal Grams
+$$
+\frac{\sqrt{b_ib_j}\log(b_j/b_i)}{b_j-b_i}.
+\tag{948.19}
+$$
+Take $b_j=\varepsilon^j$, $1\le j\le n$, and
+$\varepsilon\downarrow0$. Every off-diagonal entry tends to zero,
+so the Gram tends to $I_n$ and the squared dual norm tends to $n$.
+Together with (948.3) this proves the exact supremum and its
+nonattainment for $n\ge2$. $\square$
+
+**Theorem 948.2 (The exact anchored constant for every pole count).**
+For $k\ge1$ and a positive multiset
+$\mathbf d=(1,d_1,\ldots,d_{k-1})$ define
+$$
+\begin{gathered}
+V(\mathbf d)=\left\{\frac{p(s)}{(s+1)\prod_{j=1}^{k-1}(s+d_j)}:
+                                         \deg p\le k-1\right\},\\
+E_1(f)=\int_0^\infty\frac{|f(s)|^2}{s+1}\,ds,\qquad
+\mathcal L_1(f)=\frac1\pi\int_0^\infty
+                            \frac{f(s)}{\sqrt s(s+1)}\,ds,\\
+C_k^*(\mathbf d)=\|\mathcal L_1|_{(V(\mathbf d),E_1)}\|_*^2,
+\qquad \mathsf K_k=\sup_{d_1,\ldots,d_{k-1}>0}C_k^*(\mathbf d).
+\end{gathered}
+\tag{948.20}
+$$
+Then, with all confluent directions retained,
+$$
+\boxed{\mathsf K_k=k-\tfrac12},\qquad
+|\mathcal L_1(f)|^2\le(k-\tfrac12)E_1(f).
+\tag{948.21}
+$$
+Here $\mathsf K_3$ is the $K_3$ of (946.10); the notation
+$\mathsf K_k$ distinguishes this exact anchored supremum from the
+coarse finite-loss coefficient called $K_k$ in Theorem 945.1.
+
+*Proof.* First assume the $k$ poles are distinct, and put $n=k-1$.
+For $n\ge1$ use the real functions from §§946–947,
+$$
+\begin{gathered}
+g(x)=\int_0^\infty\frac{ds}{(s+1)^2(s+x)},\qquad
+\ell(x)=\frac1{\sqrt x(1+\sqrt x)},\\
+\psi_j=f_{d_j}-2g(d_j)f_1,\qquad
+v_j=\ell(d_j)-g(d_j),\qquad
+\mathfrak m(x)=\sqrt x[\ell(x)-g(x)].
+\end{gathered}
+\tag{948.22}
+$$
+The functions $\psi_j$ are orthogonal to $f_1$ in
+$\mathcal H=L^2(ds/(1+s))$, and $\mathcal L_1(\psi_j)=v_j$.
+Let $R_0$ be their Gram, and let $K_0$ be the unweighted Gram of the
+$f_{d_j}$. The multiplier is precisely the analytic multiplier in
+Lemma 947.1. Its proof, and the duality proof of Theorem 947.2, apply
+to any finite number of terms. Explicitly, for real $a_j$ and real
+$u\in C_c^\infty(0,\infty)$, that lemma gives a $Y$ with
+$$
+\begin{aligned}
+\int_0^\infty u(s)\sum_j a_j\mathfrak m(d_j)f_{d_j}(s)\,ds
+ &=\int_0^\infty Y(s)\sum_j a_j\psi_j(s)\,ds,\\
+\left|\int_0^\infty Y\sum_j a_j\psi_j\,ds\right|
+ &\le\|u\|_0\left\|\sum_j a_j\psi_j\right\|_{\mathcal H}.
+\end{aligned}
+\tag{948.23}
+$$
+This uses both $\int Yf_1=0$ and
+$\int(1+s)Y^2\,ds\le\int u^2\,ds$. Taking the supremum over
+the dense smooth unit ball proves
+$$
+R_0\succeq D_{\mathfrak m}K_0D_{\mathfrak m},\qquad
+D_{\mathfrak m}=\operatorname{diag}(\mathfrak m(d_j)).
+\tag{948.24}
+$$
+This comparison extends to complex coefficients because its matrices
+are real symmetric: the Hermitian quadratic form at $a=x+iy$ is the
+sum of the real forms at $x$ and $y$.
+
+For complex $a$ set $x_j=\mathfrak m(d_j)a_j$ and
+$h(s)=\sum_jx_jf_{d_j}(s)$. By Theorem 948.1,
+$$
+\left|\sum_j a_jv_j\right|^2
+=|\mathcal U(h)|^2\le n\|h\|_0^2
+\le n\left\|\sum_j a_j\psi_j\right\|_{\mathcal H}^2.
+\tag{948.25}
+$$
+There is no division by $\mathfrak m(d_j)$ and no sign assumption on
+$v_j$. Orthogonal decomposition along the anchor, for which
+$E_1(f_1)=\mathcal L_1(f_1)=1/2$, gives the Schur identity
+$$
+C_k(\mathbf d)=\frac12+v^TR_0^{-1}v\le\frac12+n.
+\tag{948.26}
+$$
+For $n\ge2$ one may replace $n$ in (948.25) by the strictly smaller
+unweighted dual norm in (948.3), so (948.26) is strict for every
+finite distinct configuration with $k\ge3$. For $k=1$, the anchor
+alone has constant $1/2$.
+
+At a finite positive collision use the polynomial-numerator basis
+$$
+\frac{s^j}{(s+1)\prod_{i=1}^{k-1}(s+d_i)},\qquad 0\le j\le k-1.
+\tag{948.27}
+$$
+It remains linearly independent. On any compact positive parameter
+set its Gram and functional coordinates are continuous by dominated
+convergence, and its Gram is positive definite. Thus $C_k^*$ is
+continuous there and the non-strict bound (948.21) follows from
+approximation by distinct poles. This includes coincidences at the
+anchor. It retains the dimension $k$, unlike specializing a
+simple-pole matrix before inversion.
+
+To prove sharpness for $k\ge2$, take $d_j=\varepsilon^j$,
+$1\le j\le k-1$, and use the basis
+$f_1,\sqrt{d_1}f_{d_1},\ldots,\sqrt{d_{k-1}}f_{d_{k-1}}$.
+As $\varepsilon\downarrow0$, its weighted Gram and functional
+coordinates tend respectively to
+$$
+\operatorname{diag}(1/2,1,\ldots,1),\qquad(1/2,1,\ldots,1)^T.
+\tag{948.28}
+$$
+Indeed $d\int ds/[(s+1)(s+d)^2]\to1$,
+$\sqrt d\,g(d)\to0$, and low-low cross Grams are bounded by the
+unweighted expression (948.19), which tends to zero. The readings
+are $\sqrt d\,\ell(d)=(1+\sqrt d)^{-1}\to1$.
+The limiting squared dual norm is $1/2+(k-1)$, proving (948.21).
+$\square$
+
+**Lemma 948.3 (Explicit displacement for all anchored pole spaces).**
+For $f\in V(\mathbf d)$ and $p>0$, use the definitions of (946.19),
+$$
+\mathcal L_p(f)=\frac p\pi\int_0^\infty
+                 \frac{f(s)}{\sqrt s(s+p^2)}\,ds,
+\qquad E_p(f)=\int_0^\infty\frac{|f(s)|^2}{s+p^2}\,ds.
+$$
+Then
+$$
+|\mathcal L_p(f)|^2\le
+\frac{\max\{1,p^2\}}{p^2}
+\left[\sqrt{k-\tfrac12}
+ +\frac{\sqrt{p^2-1-\log(p^2)}}\pi\right]^2E_p(f).
+\tag{948.29}
+$$
+In particular, for $0\le\eta<1$ and $p^2\in[1-\eta,1+\eta]$,
+one may use the uniform coefficient
+$$
+\begin{gathered}
+L_k(\eta)=\frac1{1-\eta}
+ \left[\sqrt{k-\tfrac12}
+       +\frac{\sqrt{-\eta-\log(1-\eta)}}\pi\right]^2,\\
+L_k(0)=k-\tfrac12,\qquad
+L_k(\eta)=k-\tfrac12+
+ \left(k-\tfrac12+\frac{\sqrt{2k-1}}\pi\right)\eta
+ +O_k(\eta^2).
+\end{gathered}
+\tag{948.30}
+$$
+
+*Proof.* Subtract the singular part of the functional, as in
+Corollary 947.6:
+$$
+\mathcal L_p(f)-p^{-1}\mathcal L_1(f)
+=\frac{p^2-1}{\pi p}\int_0^\infty
+       \frac{\sqrt s\,f(s)}{(s+p^2)(s+1)}\,ds.
+\tag{948.31}
+$$
+For $x>0$, elementary partial fractions give
+$$
+\int_0^\infty\frac{s\,ds}{(s+x)^2(s+1)}
+=\frac{x-1-\log x}{(x-1)^2},
+\tag{948.32}
+$$
+with value $1/2$ at $x=1$. Weighted Cauchy–Schwarz in $E_1$ therefore
+bounds (948.31) by
+$\sqrt{p^2-1-\log(p^2)}\sqrt{E_1(f)}/(\pi p)$ in absolute value.
+Combine Theorem 948.2 with
+$E_1(f)\le\max\{1,p^2\}E_p(f)$ to obtain (948.29), also at $p=1$.
+The subtraction is essential: the original singular integral kernel
+alone has infinite dual norm on the full space with energy $E_1$.
+
+For $x\in[1-\eta,1+\eta]$, the factor
+$\max\{1,x\}/x$ is largest at $1-\eta$. The function
+$x-1-\log x$ decreases up to one and increases thereafter, and
+$$
+(1-\eta)-1-\log(1-\eta)
+-[(1+\eta)-1-\log(1+\eta)]
+=\log\frac{1+\eta}{1-\eta}-2\eta\ge0.
+$$
+Thus its maximum also occurs at $1-\eta$. This proves (948.30).
+Expansion of $-\eta-\log(1-\eta)=\eta^2/2+O(\eta^3)$ gives
+the stated one-sided expansion. $\square$
+
+**Theorem 948.4 (Actual finite-loss ordinary Petz bounds for every fixed
+spectral count).** Let $k\ge1$. Let $P$ be any retained density and
+$Q>0$ a retained density with at most $k$ distinct eigenvalues. On an
+environment $E$ of dimension $m\ge1$ let $B$ be a joint density and set
+$$
+\begin{gathered}
+A=P\otimes I_E/m,\qquad D=Q\otimes I_E/m,\qquad H_B=B-D,\\
+\operatorname{Tr}_E B=Q,\qquad
+\eta=\|D^{-1/2}H_BD^{-1/2}\|_{\mathrm{op}}<1,\\
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\qquad
+\Delta=D(A\Vert B)-D(P\Vert Q),\\
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+a^2=\|M_1-M_0\|_2^2,\qquad e=\|A-R\|_1.
+\end{gathered}
+\tag{948.33}
+$$
+Then
+$$
+\boxed{a^2\le L_k(\eta)\Delta,\qquad
+       e^2\le4L_k(\eta)\Delta.}
+\tag{948.34}
+$$
+In particular the bounding coefficients tend to $k-1/2$ and $4k-2$
+as $\eta\downarrow0$, uniformly in dimensions, multiplicities, joint
+coherence, $P$, and the spectral floor of $Q$. Singular $P$ is allowed;
+no commutation or pinching is assumed. At zero loss $R=A$.
+
+With $\gamma=\max\{0,1-L_k(\eta)\Delta/2\}$, every integer $N\ge1$
+and every common CPTP map $\Lambda_N$ also satisfy
+$$
+\begin{aligned}
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+&\le2\sqrt{1-\gamma^{2N}}\\
+&\le\min\{2,2\sqrt{N L_k(\eta)\Delta}\}.
+\end{aligned}
+\tag{948.35}
+$$
+The return $R^{\otimes N}$ is the ordinary return for the tensor
+reference under the tensor partial trace.
+
+*Proof: marginal normalization and true entropy loss.* The marginal
+equality implies $\operatorname{Tr}R=1$. The factor order in (948.33)
+gives $M_0M_0^*=A$, $M_1M_1^*=R$, and
+$\|M_0\|_2=\|M_1\|_2=1$. It does not commute $P$ with $Q$.
+Since $B\ge(1-\eta)D>0$, product logarithms give, also for singular $P$,
+$\Delta=\operatorname{Tr}A(\log D-\log B)$.
+Put $G_D(s)=(D+sI)^{-1}$, $G_B(s)=(B+sI)^{-1}$ and
+$g_s=(Q/m+sI_H)^{-1}$. The exact resolvent identity gives
+$$
+\begin{gathered}
+G_B-G_D=-G_DH_BG_D+G_DH_BG_BH_BG_D,\\
+\operatorname{Tr}A G_DH_BG_D
+=\frac1m\operatorname{Tr}_H[g_sPg_s\operatorname{Tr}_E H_B]=0,\\
+\Delta=\int_0^\infty
+       \operatorname{Tr}A G_DH_BG_BH_BG_D\,ds\ge0.
+\end{gathered}
+\tag{948.36}
+$$
+This is the actual finite loss, not a quadratic replacement. Each
+finite tuple has a positive spectral floor, sufficient for convergence
+near zero; the integrand is $O(s^{-3})$ at infinity. No uniform floor
+is needed.
+
+*Proof: the exact coherent rows and their anchors.* Let $d_j$ be the
+$q\le k$ distinct eigenvalues of $D$, and $\Pi_j$ their full spectral
+projections. Take an independent eigenbasis $v_\ell$ of $B$, with
+eigenvalues $\lambda_\ell>0$, and write
+$P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$.
+For an environment basis vector $e_\beta$, set
+$u=\psi_\alpha\otimes e_\beta$ and
+$z_j=\langle v_\ell,H_B\Pi_j u\rangle$ for that row. The identity
+$$
+\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=H_B
+$$
+and (948.36) give, exactly as in (946.34),
+$$
+\begin{aligned}
+a^2&=\sum_{\alpha,\beta,\ell}\frac{p_\alpha}{m}
+ \left|\sum_{j=1}^q
+ \frac{z_j}{\sqrt{d_j}(\sqrt{\lambda_\ell}+\sqrt{d_j})}\right|^2,\\
+\Delta&=\sum_{\alpha,\beta,\ell}\frac{p_\alpha}{m}
+ \int_0^\infty\frac1{s+\lambda_\ell}
+             \left|\sum_{j=1}^q\frac{z_j}{s+d_j}\right|^2\,ds.
+\end{aligned}
+\tag{948.37}
+$$
+The coefficients $z_j$ include the entire multiplicity at each input
+pole, and retain every coherence inside that row.
+
+Order the eigenvalues of $D$ and $B$ increasingly, with multiplicity.
+Min–max and $(1-\eta)D\le B\le(1+\eta)D$ imply
+$$
+(1-\eta)d_\ell^\uparrow\le\lambda_\ell^\uparrow
+                      \le(1+\eta)d_\ell^\uparrow.
+\tag{948.38}
+$$
+Pair the row with the input pole $a=d_\ell^\uparrow$. This pairs
+ordered eigenvalues and does not align their eigenvectors.
+Scale $s=ax$, $d_j=a\widetilde d_j$ and put
+$p^2=\lambda_\ell/a\in[1-\eta,1+\eta]$. The input poles
+$\widetilde d_j$ now include one. The squared row functional and the
+row energy in (948.37) are respectively $a^{-2}|\mathcal L_p(f)|^2$
+and $a^{-2}E_p(f)$ for
+$f(x)=\sum_jz_j/(x+\widetilde d_j)$.
+Lemma 948.3 bounds the former by $L_q(\eta)$ times the latter.
+Since $L_q(\eta)\le L_k(\eta)$, summation proves the amplitude bound
+in (948.34). No separation assumption entered this comparison.
+Schatten Hölder applied to
+$$
+R-A=(M_1-M_0)M_1^*+M_0(M_1-M_0)^*
+$$
+gives $e\le2a$ and the second bound, including the zero-loss assertion.
+
+Finally let $c=\operatorname{Tr}(M_0^*M_1)$. Unit normalization gives
+$\operatorname{Re}c=1-a^2/2$ and hence $|c|\ge\gamma$.
+Vectorizing the two factors gives normalized purifications with tensor
+overlap of modulus $|c|^N$. Their pure-state trace distance, followed
+by partial trace and $\Lambda_N$, gives the first line of (948.35).
+The bound $1-(1-x)^{2N}\le2Nx$ for $0\le x\le1$, together with the
+trivial distance bound two, gives the second. This uses the modulus
+of the tensor overlap, without assuming it real. $\square$
+
+**Theorem 948.5 (Exact physical small-perturbation optima).** For the
+class (948.33) define
+$$
+\begin{aligned}
+\Gamma_k^{\mathrm{Gram}}&=\lim_{r\downarrow0}\sup\left\{
+ \frac{a^2}{\Delta}:0<\eta\le r,\ \Delta>0\right\},\\
+\Gamma_k&=\lim_{r\downarrow0}\sup\left\{
+ \frac{e^2}{\Delta}:0<\eta\le r,\ \Delta>0\right\}.
+\end{aligned}
+\tag{948.39}
+$$
+The suprema allow all finite dimensions and arbitrary retained
+multiplicities, with at most $k$ distinct retained eigenvalues. Then
+$$
+\boxed{\Gamma_k^{\mathrm{Gram}}=k-\tfrac12,\qquad
+       \Gamma_k=4k-2.}
+\tag{948.40}
+$$
+The values remain the same if exactly $k$ distinct retained eigenvalues
+are required, if $P$ is required faithful, or if the additional exact
+marginal $\operatorname{Tr}_H B=I_E/m$ is imposed. These restrictions
+can be imposed together with arbitrary retained multiplicities.
+
+*Proof.* The upper bounds follow uniformly from (948.30) and (948.34).
+For $k\ge2$ the physical star witnesses of Theorem 945.4 give the
+matching lower bounds. To record their normalization, take
+$$
+\begin{gathered}
+x_j=\rho^j\ (0\le j<k),\quad
+T=\operatorname{diag}(x_0,\ldots,x_{k-1}),\quad Z=\operatorname{Tr}T,
+\quad Q=T/Z,\quad \psi=k^{-1/2}(1,\ldots,1)^T,\\
+P=|\psi\rangle\langle\psi|,\quad
+F_{00}=F_{0j}=F_{j0}=1\ (j\ge1),\quad F_{ij}=0\ (i,j\ge1),\\
+V=T^{1/2}FT^{1/2},\qquad
+B=\frac{(T+tV)\oplus(T-tV)}{2Z},\qquad
+A=\frac{P\oplus P}{2}.
+\end{gathered}
+\tag{948.41}
+$$
+Here $F_{00}=1$ as well as the displayed off-diagonal entries; there
+are two environment levels, and $0<t\|F\|_{\mathrm{op}}<1$.
+Both $B$ and its retained marginal $Q$ are faithful, the retained
+marginal is exact, and $\eta=t\|F\|_{\mathrm{op}}$. The two flag
+blocks are not separately renormalized. For
+$K_\pm=\sqrt{T\pm tV}\,T^{-1/2}$, the return and loss are exactly
+$$
+\begin{gathered}
+R=\tfrac12\left(|K_+\psi\rangle\langle K_+\psi|
+                  \oplus|K_-\psi\rangle\langle K_-\psi|\right),\\
+\Delta=\langle\psi,[\log T-\tfrac12\log(T+tV)
+                                  -\tfrac12\log(T-tV)]\psi\rangle.
+\end{gathered}
+\tag{948.42}
+$$
+At each fixed $\rho>0$ set $h_\rho=K_+'(0)\psi$. Sylvester
+differentiation and the exact logarithmic resolvent formula give
+$$
+\begin{gathered}
+h_\rho\longrightarrow\frac{k-1/2}{\sqrt k}e_0
+                       \quad(\rho\downarrow0),\\
+\lim_{t\to0}a^2/t^2=\|h_\rho\|^2,\qquad
+\lim_{t\to0}e^2/t^2=4\|h_\rho\|^2,\\
+\lim_{t\to0}\Delta/t^2
+=\frac1k\int_0^\infty\left[
+ \frac1{s+1}\left(\frac1{s+1}
+            +\sum_{j=1}^{k-1}\frac{\sqrt{x_j}}{s+x_j}\right)^2
+ +\sum_{j=1}^{k-1}\frac{x_j}{(s+x_j)(s+1)^2}\right]ds
+\longrightarrow\frac{k-1/2}{k}>0.
+\end{gathered}
+\tag{948.43}
+$$
+The last sum includes all reverse rows forced by Hermiticity.
+Each of its integrals is $x_jg(x_j)\to0$. The first integral has
+limit $1/2+(k-1)$ by the same low-pole Gram limits as (948.28).
+For the trace norm, the real Hermitian derivative
+$|h_\rho\rangle\langle\psi|+|\psi\rangle\langle h_\rho|$ has
+possible nonzero eigenvalues $\langle\psi,h_\rho\rangle\pm\|h_\rho\|$,
+so its full trace norm is $2\|h_\rho\|$. This accounts for the factor
+four with the actual flag weights in (948.42).
+
+It follows that the iterated limits, first $t\to0$ at fixed $\rho$
+and then $\rho\downarrow0$, are the two values in (948.40).
+Choose positive finite $t_n$ after each $\rho_n\downarrow0$, so the
+ratios approximate these directional limits, $\Delta_n>0$, and
+$t_n\|F\|<1/n$. This produces actual positive instances with
+$\eta_n\to0$; it uses no Taylor remainder uniform in a collapsing
+spectrum.
+
+For both marginals, replace $T$ by $\widetilde T=T\oplus1$, replace
+$F$ by $\widetilde F=F\oplus(-1)$, extend $\psi$ by zero, and use
+$\widetilde Z=Z+1$. The added vector is source-orthogonal, and
+$$
+\operatorname{Tr}(\widetilde T\widetilde F)=1-1=0.
+$$
+Therefore both environment flag masses are exactly one half and
+$\operatorname{Tr}_H B=I_2/2$. The retained marginal is still exact,
+and still has exactly $k$ distinct eigenvalues: the added eigenvalue
+repeats the anchor. The active source expressions (948.42)–(948.43)
+are unchanged. This argument permits an extra retained multiplicity;
+it does not claim the optional second-marginal optimum at retained
+rank exactly $k$.
+
+At every finite positive-loss instance, replace $P$ by
+$(1-\alpha)P+\alpha I_H/\dim H$ with sufficiently small $\alpha>0$.
+The loss and return are linear in $P$, and the amplitude and trace
+norms are continuous. Positive loss and the approximating quotients
+persist. Neither marginal of $B$ changes, so faithful-source and
+both-marginal witnesses can be chosen simultaneously.
+
+For completeness $k=1$ has an explicit witness satisfying all the
+additional requirements without a spectral limit. Take
+$H=E=\mathbb C^2$, $P=Q=I_2/2$, $A=D=I_4/4$, and
+$$
+B_t=\tfrac14(I_4+t\sigma_z\otimes\sigma_x),\qquad 0<t<1.
+\tag{948.44}
+$$
+The Pauli matrices are traceless Hermitian involutions. Both marginals
+are $I_2/2$, $B_t$ is faithful, $Q$ has exactly one distinct eigenvalue,
+$\eta=t$, and the ordinary return is $R=B_t$. Directly,
+$$
+\Delta=-\tfrac12\log(1-t^2),\quad e=t,\quad
+ a^2=2-\sqrt{1+t}-\sqrt{1-t}.
+\tag{948.45}
+$$
+Thus $a^2/\Delta\to1/2$ and $e^2/\Delta\to2$, as required.
+$\square$
+
+**Provenance.** Independent Codex CLI and GPT Pro reviews checked the
+Blaschke-product interpolation, endpoint estimates, and phase integral.
+The physical sharpness witnesses and actual loss normalization were checked
+against §§945–946 by the independent CLI review. The anchor contraction is Lemma
+947.1, checked through its duality argument rather than assuming a
+three-by-three matrix inequality extends by size alone. The displacement
+calculation is the general form of Corollary 947.6. The exact physical rows,
+normalization, and tensor comparison extend (946.33)–(946.35), and the
+physical lower bounds reuse Theorem 945.4 with their marginal caveat
+preserved. The one-pole endpoint (948.44) supplies the remaining case.
+The constants $k-1/2$ and $4k-2$ are the exact one-copy asymptotic
+coefficients in (948.39) for each fixed spectral count. The explicit
+$L_k(\eta)$ is a valid finite-loss upper bound, not a claim of optimality
+at positive $\eta$. Formula (948.35) is a tensor consequence, not a
+sharp tensor coefficient at nonvanishing total loss. The sharp values
+grow with $k$ and give no universal constant independent of an
+unrestricted number of distinct retained eigenvalues. The source remains
+$P\otimes I_E/m$ and the channel remains the true partial trace throughout.
+
+**Corollary 948.6 (finite-loss bound without a relative-order assumption).**
+Use the tracial product source, true partial trace, and ordinary recovery
+of (946.29)–(946.30). Suppose the retained reference $Q>0$ has at
+most $k$ distinct eigenvalues. For every joint density $B$ with
+$\operatorname{Tr}_E B=Q$ and finite actual loss,
+$$
+a^2\le k\Delta,\qquad e^2\le4k\Delta .
+$$
+The purification comparison (946.35) holds with $k$. When $\eta<1$,
+one can use the smaller of $k$ and the explicit small-perturbation
+bound $L_k(\eta)$.
+
+**Proof.** First consider full-rank $B$. For an unanchored scalar row,
+replace $m$ of Lemma 947.1 by
+$m_{\mathrm{free}}(z)=(1+\sqrt z)^{-1}$ on the principal branch.
+At $t=-s<0$ one has
+$(1-t)|m_{\mathrm{free}}(t+i0)|^2=1$. At $0<t<1$ the expression is
+$(1-\sqrt t)/(1+\sqrt t)\le1$, and at $t\ge1$ it is nonpositive.
+For the Cauchy transform $H(z)=\int_0^\infty u(s)/(s+z)\,ds$ of a real
+test function $u\in C_c^\infty(0,\infty)$ as in (947.3), the product
+$Q_{\mathrm{free}}=m_{\mathrm{free}}H$ is bounded at zero because the
+support of $u$ is separated from zero. The product is
+$O(|z|^{-3/2})$ at infinity. Thus the upper semicircle integral
+of $(1-z)Q_{\mathrm{free}}^2$ still vanishes in the limit,
+as does the outer arc in the representation around the cut.
+The proof of (947.4) gives the same contraction, with
+$m_{\mathrm{free}}(d)H(d)$ as the reading. It follows, by testing
+against arbitrary real smooth compactly supported functions and extending
+by density, that the weighted Gram of the simple poles $f_{d_j}$
+dominates the unweighted Gram of $m_{\mathrm{free}}(d_j)f_{d_j}$.
+The same inequality holds over complex scalars. The unweighted
+interpolation result applies because
+$\ell(d)=m_{\mathrm{free}}(d)/\sqrt d$. This proves
+$|\mathcal L_1(f)|^2\le kE_1(f)$ with arbitrary positive input poles.
+The scalar bound is sharp. For $d_j=\varepsilon^j$, the basis
+$\sqrt{d_j} f_{d_j}$ has weighted Gram tending to the identity
+and readings tending to one. Each diagonal converges after scaling its
+integration variable and the off-diagonals are bounded by their
+unweighted correlations, which vanish.
+
+In each physical row (946.34), scale $s$ and the input poles by the
+actual eigenvalue $\lambda_\ell$ of $B$. The squared reading and energy
+both scale by $\lambda_\ell^{-2}$. The unanchored estimate bounds the
+actual row independently of its input poles. Summing proves the first
+bound and $e\le2a$ proves the second. The tensor estimate follows from
+the same normalized purification overlap as in (946.35).
+
+For singular $B$ with finite loss, use
+$B_\varepsilon=(1-\varepsilon)B+\varepsilon D$. Its true marginal
+is $Q$. Lower semicontinuity bounds the limit inferior of
+$D(A\Vert B_\varepsilon)$ below by $D(A\Vert B)$. From
+$B_\varepsilon+\delta I\ge(1-\varepsilon)(B+\delta I)$ and
+operator monotonicity of the logarithm, take $\delta\downarrow0$ on
+the support of $A$ to obtain
+$D(A\Vert B_\varepsilon)\le D(A\Vert B)-\log(1-\varepsilon)$.
+The loss therefore converges, and square-root continuity passes the
+bounds to $B$. $\square$
+
+## 追加锚（本行以下为增补区）

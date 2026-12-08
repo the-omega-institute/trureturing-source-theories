@@ -1,0 +1,19 @@
+**Provenance.** Independent Codex CLI and GPT Pro reviews checked the
+Blaschke-product interpolation, endpoint estimates, and phase integral.
+The physical sharpness witnesses and actual loss normalization were checked
+against §§945–946 by the independent CLI review. The anchor contraction is Lemma
+947.1, checked through its duality argument rather than assuming a
+three-by-three matrix inequality extends by size alone. The displacement
+calculation is the general form of Corollary 947.6. The exact physical rows,
+normalization, and tensor comparison extend (946.33)–(946.35), and the
+physical lower bounds reuse Theorem 945.4 with their marginal caveat
+preserved. The one-pole endpoint (948.44) supplies the remaining case.
+The constants $k-1/2$ and $4k-2$ are the exact one-copy asymptotic
+coefficients in (948.39) for each fixed spectral count. The explicit
+$L_k(\eta)$ is a valid finite-loss upper bound, not a claim of optimality
+at positive $\eta$. Formula (948.35) is a tensor consequence, not a
+sharp tensor coefficient at nonvanishing total loss. The sharp values
+grow with $k$ and give no universal constant independent of an
+unrestricted number of distinct retained eigenvalues. The source remains
+$P\otimes I_E/m$ and the channel remains the true partial trace throughout.
+

@@ -1,0 +1,127 @@
+**Theorem 948.5 (Exact physical small-perturbation optima).** For the
+class (948.33) define
+$$
+\begin{aligned}
+\Gamma_k^{\mathrm{Gram}}&=\lim_{r\downarrow0}\sup\left\{
+ \frac{a^2}{\Delta}:0<\eta\le r,\ \Delta>0\right\},\\
+\Gamma_k&=\lim_{r\downarrow0}\sup\left\{
+ \frac{e^2}{\Delta}:0<\eta\le r,\ \Delta>0\right\}.
+\end{aligned}
+\tag{948.39}
+$$
+The suprema allow all finite dimensions and arbitrary retained
+multiplicities, with at most $k$ distinct retained eigenvalues. Then
+$$
+\boxed{\Gamma_k^{\mathrm{Gram}}=k-\tfrac12,\qquad
+       \Gamma_k=4k-2.}
+\tag{948.40}
+$$
+The values remain the same if exactly $k$ distinct retained eigenvalues
+are required, if $P$ is required faithful, or if the additional exact
+marginal $\operatorname{Tr}_H B=I_E/m$ is imposed. These restrictions
+can be imposed together with arbitrary retained multiplicities.
+
+*Proof.* The upper bounds follow uniformly from (948.30) and (948.34).
+For $k\ge2$ the physical star witnesses of Theorem 945.4 give the
+matching lower bounds. To record their normalization, take
+$$
+\begin{gathered}
+x_j=\rho^j\ (0\le j<k),\quad
+T=\operatorname{diag}(x_0,\ldots,x_{k-1}),\quad Z=\operatorname{Tr}T,
+\quad Q=T/Z,\quad \psi=k^{-1/2}(1,\ldots,1)^T,\\
+P=|\psi\rangle\langle\psi|,\quad
+F_{00}=F_{0j}=F_{j0}=1\ (j\ge1),\quad F_{ij}=0\ (i,j\ge1),\\
+V=T^{1/2}FT^{1/2},\qquad
+B=\frac{(T+tV)\oplus(T-tV)}{2Z},\qquad
+A=\frac{P\oplus P}{2}.
+\end{gathered}
+\tag{948.41}
+$$
+Here $F_{00}=1$ as well as the displayed off-diagonal entries; there
+are two environment levels, and $0<t\|F\|_{\mathrm{op}}<1$.
+Both $B$ and its retained marginal $Q$ are faithful, the retained
+marginal is exact, and $\eta=t\|F\|_{\mathrm{op}}$. The two flag
+blocks are not separately renormalized. For
+$K_\pm=\sqrt{T\pm tV}\,T^{-1/2}$, the return and loss are exactly
+$$
+\begin{gathered}
+R=\tfrac12\left(|K_+\psi\rangle\langle K_+\psi|
+                  \oplus|K_-\psi\rangle\langle K_-\psi|\right),\\
+\Delta=\langle\psi,[\log T-\tfrac12\log(T+tV)
+                                  -\tfrac12\log(T-tV)]\psi\rangle.
+\end{gathered}
+\tag{948.42}
+$$
+At each fixed $\rho>0$ set $h_\rho=K_+'(0)\psi$. Sylvester
+differentiation and the exact logarithmic resolvent formula give
+$$
+\begin{gathered}
+h_\rho\longrightarrow\frac{k-1/2}{\sqrt k}e_0
+                       \quad(\rho\downarrow0),\\
+\lim_{t\to0}a^2/t^2=\|h_\rho\|^2,\qquad
+\lim_{t\to0}e^2/t^2=4\|h_\rho\|^2,\\
+\lim_{t\to0}\Delta/t^2
+=\frac1k\int_0^\infty\left[
+ \frac1{s+1}\left(\frac1{s+1}
+            +\sum_{j=1}^{k-1}\frac{\sqrt{x_j}}{s+x_j}\right)^2
+ +\sum_{j=1}^{k-1}\frac{x_j}{(s+x_j)(s+1)^2}\right]ds
+\longrightarrow\frac{k-1/2}{k}>0.
+\end{gathered}
+\tag{948.43}
+$$
+The last sum includes all reverse rows forced by Hermiticity.
+Each of its integrals is $x_jg(x_j)\to0$. The first integral has
+limit $1/2+(k-1)$ by the same low-pole Gram limits as (948.28).
+For the trace norm, the real Hermitian derivative
+$|h_\rho\rangle\langle\psi|+|\psi\rangle\langle h_\rho|$ has
+possible nonzero eigenvalues $\langle\psi,h_\rho\rangle\pm\|h_\rho\|$,
+so its full trace norm is $2\|h_\rho\|$. This accounts for the factor
+four with the actual flag weights in (948.42).
+
+It follows that the iterated limits, first $t\to0$ at fixed $\rho$
+and then $\rho\downarrow0$, are the two values in (948.40).
+Choose positive finite $t_n$ after each $\rho_n\downarrow0$, so the
+ratios approximate these directional limits, $\Delta_n>0$, and
+$t_n\|F\|<1/n$. This produces actual positive instances with
+$\eta_n\to0$; it uses no Taylor remainder uniform in a collapsing
+spectrum.
+
+For both marginals, replace $T$ by $\widetilde T=T\oplus1$, replace
+$F$ by $\widetilde F=F\oplus(-1)$, extend $\psi$ by zero, and use
+$\widetilde Z=Z+1$. The added vector is source-orthogonal, and
+$$
+\operatorname{Tr}(\widetilde T\widetilde F)=1-1=0.
+$$
+Therefore both environment flag masses are exactly one half and
+$\operatorname{Tr}_H B=I_2/2$. The retained marginal is still exact,
+and still has exactly $k$ distinct eigenvalues: the added eigenvalue
+repeats the anchor. The active source expressions (948.42)–(948.43)
+are unchanged. This argument permits an extra retained multiplicity;
+it does not claim the optional second-marginal optimum at retained
+rank exactly $k$.
+
+At every finite positive-loss instance, replace $P$ by
+$(1-\alpha)P+\alpha I_H/\dim H$ with sufficiently small $\alpha>0$.
+The loss and return are linear in $P$, and the amplitude and trace
+norms are continuous. Positive loss and the approximating quotients
+persist. Neither marginal of $B$ changes, so faithful-source and
+both-marginal witnesses can be chosen simultaneously.
+
+For completeness $k=1$ has an explicit witness satisfying all the
+additional requirements without a spectral limit. Take
+$H=E=\mathbb C^2$, $P=Q=I_2/2$, $A=D=I_4/4$, and
+$$
+B_t=\tfrac14(I_4+t\sigma_z\otimes\sigma_x),\qquad 0<t<1.
+\tag{948.44}
+$$
+The Pauli matrices are traceless Hermitian involutions. Both marginals
+are $I_2/2$, $B_t$ is faithful, $Q$ has exactly one distinct eigenvalue,
+$\eta=t$, and the ordinary return is $R=B_t$. Directly,
+$$
+\Delta=-\tfrac12\log(1-t^2),\quad e=t,\quad
+ a^2=2-\sqrt{1+t}-\sqrt{1-t}.
+\tag{948.45}
+$$
+Thus $a^2/\Delta\to1/2$ and $e^2/\Delta\to2$, as required.
+$\square$
+
