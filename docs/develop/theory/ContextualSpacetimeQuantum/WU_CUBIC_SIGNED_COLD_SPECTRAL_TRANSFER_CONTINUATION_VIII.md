@@ -2135,3 +2135,559 @@ claim of independent review, Lean/kernel verification, freezing or
 official acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 459. Exact optimized Gibbs-preserving unitary obstruction and a complex two-active-prefix occupation sector
+
+This append is based on Theory revision
+<code>07e2d05c0af925630170bef88a56b0ec126a1d9a</code>, including §458.5
+above. It strengthens the two-real-gauge obstruction of
+[the rank-two and unequal-temperature volume, Proposition 35.6](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md)
+to an attained optimization over every Gibbs-preserving unitary on the
+two-mode space. A faithful, intrinsically complex, four-simple-root
+witness has strictly positive original Wu deficit. An explicit complex
+neighborhood of that witness supplies the missing prefix sign on a
+specified sector, and hence an unconditional occupation extension of
+that sector by (458.24). The general two-active-prefix inequality in
+Proposition 458.5 remains conditional outside independently proved sectors.
+
+The physical model, rates, original inequality and proposed coefficient
+are Jinsong Wu's, *Sharp Logarithmic Sobolev Inequalities for
+q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1).
+The diagonal all-real-exponent theorem of
+[Continuation III, Lemma 143.1](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md),
+the fixed occupation-difference results of its Theorems 144.1–145.1
+(including the two-mode total-parity-commuting sector), its block-product
+result III 85.1, the all-real repeated-middle and four-root thickening
+results, the marginal and parity-rotation sectors, and the compression
+results VII–VIII are retained as predecessors. Neither diagonal
+tensorization nor a one-qubit theorem proves the full noncommutative
+positive-exchange-sign model at arbitrary real exponent. Wu's proved
+quadratic and tracial results are also retained, rather than counted as
+new two-mode results here.
+
+Use ordinary trace, natural logarithms, occupation order $00,01,10,11$,
+$e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$ and matrix units
+$E_{ab}$ indexed from $0$. For finite actual biases $\beta_j\ge0$, set
+
+$$
+\begin{gathered}
+p\in(1,\infty),\quad p'=p/(p-1),\quad t_j=e^{\beta_j/p},\quad
+d_j=\frac{\operatorname{diag}(1,e^{\beta_j})}{1+e^{\beta_j}},\quad
+D=d_1\otimes d_2,\quad \gamma_j=\frac{pp'}{2(1+t_j^p)},\\
+J_1=e\otimes I=E_{02}+E_{13},\qquad
+J_2^-=Z\otimes e=E_{01}-E_{23},\qquad
+J_2^+=I\otimes e=E_{01}+E_{23},\\
+K_J(x)=\tfrac12\{J^\ast J,x\}-J^\ast xJ,\qquad
+L_\pm=\sum_{j=1}^2\left[
+\frac2{1+e^{\beta_j}}K_{J_j^\pm}
++\frac{2e^{\beta_j}}{1+e^{\beta_j}}K_{(J_j^\pm)^\ast}\right],
+\qquad J_1^\pm=J_1.
+\end{gathered}
+\tag{459.1}
+$$
+
+These are the literal forward-string coordinates of III 80.2. A change
+to Wu's recursive frame conjugates the input, reference and jumps
+together; it does not change the generator while keeping its input fixed.
+In two modes the corresponding frame change can use
+$W=\operatorname{diag}(1,1,1,-1)$.
+
+For the embedded $p$-root $M=D^{1/(2p)}xD^{1/(2p)}\succeq0$, put
+$T_M=\operatorname{Tr}M^p$ and $N_j=(J_j^\pm)^\ast J_j^\pm$.
+The $N_j$ are independent of the sign. The original homogeneous
+functionals are
+
+$$
+\begin{aligned}
+E_{\pm,j}(M)=\gamma_j\big[&\operatorname{Tr}M^p\{t_j^p(I-N_j)+N_j\}
+-t_j^{p-1}\operatorname{Tr}M^{p-1}J_j^\pm M(J_j^\pm)^\ast\\
+&-t_j\operatorname{Tr}M J_j^\pm M^{p-1}(J_j^\pm)^\ast\big],\\
+E_\pm(M)&=E_{\pm,1}(M)+E_{\pm,2}(M),\\
+H_D(M)&=\operatorname{Tr}M^p\log M^p-T_M\log T_M
+-\operatorname{Tr}M^p\log D,\\
+\Phi_\pm^B(M)&=E_\pm(M)-\alpha_p^*(B)H_D(M),\\
+\alpha_p^*(B)&=\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}
+{B\sinh(B/2)},\quad \alpha_p^*(0)=\tfrac12,
+\qquad B\ge\max_j\beta_j.
+\end{aligned}
+\tag{459.2}
+$$
+
+The cap $B$ is finite throughout. For $T_M>0$ and $\rho=M^p/T_M$,
+$H_D(M)=T_MD_{\rm rel}(\rho\Vert D)$ and
+$\Phi_\pm^B(M)=T_M\Delta_{\pm,p}^B(\rho)$, where $\Delta$ is the
+original normalized deficit. Thus the joint entropy, true Gibbs field
+and mass subtraction are all retained. The factor $\gamma_j$ includes
+Wu's $pp'/4$ and both physical rate factors in (459.1). Zero eigenvalues
+use continuous positive powers and $0\log0=0$. The inverse sandwich
+$x=D^{-1/(2p)}MD^{-1/(2p)}$ gives the original observable in this frame;
+apply the simultaneous physical frame change when required.
+
+**Proposition 459.1 (attained all-Gibbs-unitary comparison at every real exponent).**
+Assume that $D$ has four distinct eigenvalues. For the nonnegative
+finite biases above, this means $\beta_1,\beta_2>0$ and
+$\beta_1\ne\beta_2$. Write $A=M^{p-1}$ and define
+
+$$
+\begin{aligned}
+z_1(M)&=\gamma_1\big[t_1^{p-1}A_{10}M_{23}+t_1M_{10}A_{23}\big],\\
+z_2(M)&=\gamma_2\big[t_2^{p-1}A_{20}M_{13}+t_2M_{20}A_{13}\big].
+\end{aligned}
+\tag{459.3}
+$$
+
+For every real $p>1$ and every $M\succeq0$,
+
+$$
+\boxed{\inf_{U:\,UD=DU}
+\{\Phi_+^B(UMU^\ast)-\Phi_-^B(M)\}
+=g_p(M):=2\{\operatorname{Re}(z_1-z_2)-|z_1+z_2|\}.}
+\tag{459.4}
+$$
+
+The infimum is attained. In particular a Gibbs-preserving unitary
+satisfying $\Phi_-^B(M)\ge\Phi_+^B(UMU^\ast)$ exists exactly when
+$g_p(M)\le0$.
+
+*Proof.* Simplicity of $D$ makes every such unitary diagonal:
+$U=\operatorname{diag}(e^{i\phi_0},\ldots,e^{i\phi_3})$. For Hermitian
+$A,B$ the matrix-unit identity is
+$\operatorname{Tr}AE_{ab}BE_{dc}=A_{ca}B_{bd}$. The two cross terms
+of each two-transition jump are conjugates. Their products are
+$A_{10}B_{23}$ for the first jump and $A_{20}B_{13}$ for the second.
+Under simultaneous conjugation of $A,B$ both products acquire the same
+phase $\lambda=e^{i(\phi_1+\phi_2-\phi_0-\phi_3)}$. The negative
+exchange sign reverses just the second jump's cross term. The affine
+terms and the self terms of each transition are invariant. Consequently
+there is a common real gauge-invariant $C(M)$ such that
+
+$$
+E_-(M)=C(M)-2\operatorname{Re}(z_1-z_2),\qquad
+E_+(UMU^\ast)=C(M)-2\operatorname{Re}\{\lambda(z_1+z_2)\}.
+\tag{459.5}
+$$
+
+The entropy, Gibbs field and mass are invariant because $UD=DU$.
+Every unit-circle $\lambda$ is realized, so maximizing its real pairing
+with $z_1+z_2$ proves (459.4). If $z_1+z_2\ne0$ an optimizer is
+$U=\operatorname{diag}((z_1+z_2)/|z_1+z_2|,1,1,1)$; if the sum is
+zero every phase optimizes. No integrality of $p$ was used. $\square$
+
+This also locates the signed parity split. If
+$[M,Z\otimes Z]=0$, all four cross-parity entries occurring in (459.3)
+vanish, and $z_1=z_2=0$. General full inputs have cross-parity terms
+with no common favorable sign. Discarding those terms does not follow
+from the established parity-commuting theorem. The simplicity assumption
+on $D$ is essential to the stated optimization domain: no formula for
+the enlarged commutant at a degenerate Gibbs spectrum is asserted here.
+
+**Proposition 459.2 (a physical complex witness with positive original deficit).**
+Fix
+
+$$
+\begin{gathered}
+p=3,\quad t_1=2,\quad t_2=4,\quad
+\beta_1=3\log2,\quad \beta_2=B_0=6\log2,\\
+D=\frac{\operatorname{diag}(1,64,8,512)}{585},\qquad
+\alpha_0=\alpha_3^*(B_0)=\frac{15}{56\log2},\\
+L_-=\tfrac29K_{e\otimes I}+\tfrac{16}9K_{e^\ast\otimes I}
++\tfrac2{65}K_{Z\otimes e}+\tfrac{128}{65}K_{Z\otimes e^\ast},
+\qquad \gamma_1=\tfrac14,\quad\gamma_2=\tfrac9{260},\\
+M_0=\frac1{12}
+\begin{pmatrix}
+6&-1&-1&i\\
+-1&7&-3&2\\
+-1&-3&7&-2\\
+-i&2&-2&8
+\end{pmatrix}.
+\end{gathered}
+\tag{459.6}
+$$
+
+The matrix $M_0$ is positive definite with four distinct eigenvalues
+and cannot be made real by any Gibbs-preserving unitary. Neither local
+tensor factor has a nonscalar Hermitian commutant. Its mass, optimized
+gap, and original deficit satisfy
+
+$$
+\begin{gathered}
+T_0=\operatorname{Tr}M_0^3=\frac{1163}{864},\qquad
+g_3(M_0)=\frac{7028-\sqrt{8927785}}{112320}>\frac1{28},\\
+\inf_{U:\,UD=DU}
+\{\Delta_{+,3}^B(U\rho_0U^\ast)-\Delta_{-,3}^B(\rho_0)\}
+=\frac{7028-\sqrt{8927785}}{151190}>0,
+\qquad \rho_0=M_0^3/T_0,\\
+\Phi_-^B(M_0)>\frac{74677}{4193280}>0
+\qquad\text{for every finite }B\ge B_0.
+\end{gathered}
+\tag{459.7}
+$$
+
+*Proof.* Hermitian diagonal dominance gives
+$I/12\preceq M_0\preceq13I/12$. Its characteristic polynomial is
+
+$$
+\frac{2592u^4-6048u^3+4914u^2-1653u+193}{2592}.
+\tag{459.8}
+$$
+
+Exact Sturm counts are one in each of
+$(1/4,3/10)$, $(9/20,1/2)$, $(11/20,13/20)$ and $(1,11/10)$.
+These four disjoint intervals certify simplicity. Also
+$\operatorname{Im}((M_0)_{01}(M_0)_{13}(M_0)_{30})=1/864$.
+The loop product is invariant under diagonal rephasing, whereas a real
+matrix has a real loop product. For an explicit local-commutant check,
+write a traceless Hermitian local matrix $H$ in the Pauli basis
+$\sigma_x,\sigma_y,Z$. The real parts of entries $01,02,03$ of
+$[M_0,H\otimes I]$ and $[M_0,I\otimes H]$ have coefficient matrices
+
+$$
+\begin{pmatrix}1/4&-1/12&0\\-1/12&0&1/6\\1/12&0&0\end{pmatrix},
+\qquad
+\begin{pmatrix}-1/12&0&1/6\\1/4&-1/12&0\\-1/4&0&0\end{pmatrix}
+\tag{459.9}
+$$
+
+for the first and second sites, respectively. Their determinants are
+$-1/864$ and $-1/288$. Thus both commutator maps are injective on
+traceless Hermitian local matrices. In particular the witness cannot
+be reduced by a local basis change to a one-active occupation algebra.
+
+Exact multiplication in (459.3) gives
+
+$$
+z_1=\frac{19}{864}+\frac{i}{384},\qquad
+z_2=-\frac{29}{3120}+\frac{17i}{12480},\qquad
+z_1+z_2=\frac{713}{56160}+\frac{33i}{8320}.
+\tag{459.10}
+$$
+
+Substitution into (459.4) proves the radical in (459.7). Its strict
+bound follows from $8927785<3000^2$ and
+$(7028-3000)/112320=1007/28080>1/28$. Division by $T_0$ gives the
+normalized formula. The optimizing phase is genuinely nonreal, so the
+optimization includes more than the two real gauges of Proposition 35.6.
+
+To prove positivity of the original deficit, direct multiplication gives
+
+$$
+\begin{gathered}
+\operatorname{diag}M_0^3=(134,329,329,371)/864,\qquad
+E_{-,1}(M_0)=67/128,\quad E_{-,2}(M_0)=10937/12480,\\
+E_-(M_0)=34939/24960,\qquad
+\operatorname{Tr}M_0^3N_1=\operatorname{Tr}M_0^3N_2=175/216.
+\end{gathered}
+\tag{459.11}
+$$
+
+For any nonzero $M\succeq0$, $\rho=M^3/T_M$ has
+$\operatorname{Tr}\rho\log\rho\le0$. Therefore
+$H_D(M)\le-\operatorname{Tr}M^3\log D$; the mass subtraction is
+included in this step. The integer inequality $585^4<2^{37}$ gives
+$\log585<(37/4)\log2$. With the positive diagonal matrix
+$F=(37/4)I-3N_1-6N_2$, $\operatorname{Tr}F=19$, it follows that
+
+$$
+\Phi_-^{B_0}(M)>R(M):=E_-(M)-\frac{15}{56}\operatorname{Tr}M^3F,
+\qquad R(M_0)=\frac{74677}{4193280}.
+\tag{459.12}
+$$
+
+This proves the required strictly positive original deficit, using
+the joint entropy rather than a marginal entropy substitute.
+By (458.9), $\alpha_3^*(B)\le\alpha_0$ for $B\ge B_0$;
+$H_D\ge0$ then gives $\Phi_-^B\ge\Phi_-^{B_0}$. The comparison
+gap is independent of the common cap coefficient. This proves all
+of (459.7). $\square$
+
+In particular the proposed sufficient transfer
+“for every input there is a Gibbs-preserving $U$ with
+$\Phi_-^B(M)\ge\Phi_+^B(UMU^\ast)$” is strictly false, even when
+$U$ is chosen separately for each input. It also fails for every convex
+mixture of the corresponding unitarily transported commuting generators:
+their energies are linear in the generator and their entropy terms
+coincide. This statement concerns generator mixtures, and asserts no
+comparison for mixtures of states or for general nonunitary channels.
+The positive sign in (459.12) distinguishes this obstruction from a
+counterexample to Wu's inequality.
+
+**Theorem 459.3 (a uniform full-dimensional complex prefix sector).**
+For every Hermitian $M$ in the closed ball
+
+$$
+\mathcal B=\{M=M^\ast:\ \|M-M_0\|_F\le10^{-4}\},
+\tag{459.13}
+$$
+
+the matrix is positive definite, has four simple eigenvalues, and is
+intrinsically complex under Gibbs-preserving gauges. At $p=3$, the
+fixed physical biases in (459.6), and every finite $B\ge B_0$,
+
+$$
+\begin{gathered}
+\Phi_-^B(M)>\frac1{200},\qquad
+g_3(M)>\frac1{35},\\
+\Delta_{-,3}^B(M^3/T_M)>\frac1{2700},\qquad
+\inf_{U:\,UD=DU}
+\{\Delta_{+,3}^B(UM^3U^\ast/T_M)-\Delta_{-,3}^B(M^3/T_M)\}
+>\frac2{945}.
+\end{gathered}
+\tag{459.14}
+$$
+
+Thus the sector contains an open set in the real $16$-dimensional space
+of complex Hermitian matrices, including full cross-parity coherence.
+
+*Proof.* Put $R_*=3/2$. For positive $M,N$ of operator norm at most
+$R_*$ and $\eta=\|M-N\|_{\rm op}$, telescoping products gives
+
+$$
+\|M^2-N^2\|_{\rm op}\le2R_*\eta,\qquad
+\|M^3-N^3\|_{\rm op}\le3R_*^2\eta,
+\qquad
+|(M^2)_{ab}M_{cd}-(N^2)_{ab}N_{cd}|\le3R_*^2\eta.
+\tag{459.15}
+$$
+
+For a rank-two norm-one jump $J$, split the difference of
+$\operatorname{Tr}M^2JMJ^\ast$ into the change in the squared factor
+and the change in the linear factor. The trace bounds are
+$4R_*^2\eta$ and $2R_*^2\eta$, respectively. The exchanged-power
+trace has the same bound. Each affine projection trace changes by at
+most $6R_*^2\eta$. Retaining the physical coefficients in (459.6)
+and (459.3) therefore gives
+
+$$
+\begin{aligned}
+|E_-(M)-E_-(N)|&\le\frac{2349}{26}\eta,\\
+\frac{15}{56}|\operatorname{Tr}(M^3-N^3)F|
+&\le\frac{7695}{224}\eta,\\
+|g_3(M)-g_3(N)|&\le4(|z_1(M)-z_1(N)|+|z_2(M)-z_2(N)|)
+\le\frac{1539}{26}\eta.
+\end{aligned}
+\tag{459.16}
+$$
+
+For example the first constant is
+$\frac{27}{2}[\frac14(8+1+4+2)+\frac9{260}(64+1+16+4)]$;
+the second is $\frac{15}{56}\frac{27}{4}\,19$; the last is
+$4\frac{27}{4}[\frac14(4+2)+\frac9{260}(16+4)]$.
+These are uniform product and trace bounds, rather than sampled estimates.
+
+For $M\in\mathcal B$, diagonal dominance of $M_0$ and
+$\|\cdot\|_{\rm op}\le\|\cdot\|_F$ give $M>0$ and
+$\|M\|_{\rm op}<3/2$. Equations (459.12) and (459.16) imply
+
+$$
+\begin{aligned}
+\Phi_-^{B_0}(M)&>
+\frac{74677}{4193280}-\frac{363123}{2912}\frac1{10000}
+=\frac{399773}{74880000}>\frac1{200},\\
+g_3(M)&>\frac1{28}-\frac{1539}{260000}>\frac1{35}.
+\end{aligned}
+\tag{459.17}
+$$
+
+Weyl's inequality and the separated intervals following (459.8) keep
+the roots simple throughout this ball. Telescoping the loop product
+changes it by at most $3R_*^2/10000=27/40000<1/864$, so its imaginary
+part stays nonzero. Cap monotonicity extends the deficit bound to all
+finite $B\ge B_0$. Finally $T_M\le4R_*^3=27/2$ gives the normalized
+bounds in (459.14). $\square$
+
+**Theorem 459.4 (physical occupation extensions of the fixed coherent prefix sector).**
+Fix any finite number $m\ge0$ of suffix modes, any finite cap
+$B\ge6\log2$, and any suffix biases
+$0\le\beta_{2+j}\le B$. The first two biases remain exactly
+$3\log2$ and $6\log2$, with internal prefix sign
+$\varepsilon_{12}=-1$. All prefix-suffix and suffix-suffix signs are
+arbitrary. Every mode has the literal forward jump and physical rates
+
+$$
+J_i=\left(\prod_{\ell<i:\,\varepsilon_{\ell i}=-1}Z_\ell\right)e_i,
+\qquad
+\frac2{1+e^{\beta_i}},\quad\frac{2e^{\beta_i}}{1+e^{\beta_i}}.
+\tag{459.18}
+$$
+
+Choose independently $M_z\in\mathcal B$ for
+$z\in\{0,1\}^m$ and any $\lambda_z\ge0$ with
+$\sum_z\lambda_z=1$. At exponent $p=3$ define, in suffix-block
+coordinates with the prefix tensor factor first,
+
+$$
+\begin{gathered}
+Y=\bigoplus_z\lambda_z^{1/3}M_z,\qquad
+D_{\rm tot}=D\otimes D_S,\qquad
+x=D_{\rm tot}^{-1/6}YD_{\rm tot}^{-1/6},\\
+T_z=\operatorname{Tr}M_z^3,\qquad
+N=\operatorname{Tr}Y^3=\sum_z\lambda_zT_z,\qquad
+\rho=Y^3/N,\qquad
+\mu_z=\lambda_zT_z/N.
+\end{gathered}
+\tag{459.19}
+$$
+
+Here $D_S$ is the product physical suffix Gibbs reference. Then
+
+$$
+\Phi_{-,\mathrm{tot},3}^B(Y)>\frac1{200},\qquad
+\Delta_{-,\mathrm{tot},3}^B(\rho)>\frac1{2700}.
+\tag{459.20}
+$$
+
+The law $\mu$, rather than $\lambda$, is the actual suffix marginal.
+Neither law is required to be a product, and the prefix blocks need
+not be equal. Positive $\lambda_z$ give an original positive invertible
+observable; zero weights give its continuous semidefinite extension.
+For $m=0$ the statement reduces to Theorem 459.3.
+
+*Proof.* Apply Proposition 458.5 at $k=2$ to its square-root coordinate
+
+$$
+X_{458}=Y^{3/2}=\bigoplus_z A_z,\qquad
+A_z=\lambda_z^{1/2}M_z^{3/2},\qquad
+\operatorname{Tr}A_z^2=\lambda_zT_z.
+\tag{459.21}
+$$
+
+The powers in (458.2) are $r=4/3$, $s=2/3$, so the prefix term in
+(458.24) is exactly
+
+$$
+\sum_z[\mathcal E_A(A_z)-\alpha_3^*(B)\mathcal U_A(A_z)]
+=\sum_z\lambda_z\Phi_-^B(M_z)>\frac1{200}.
+\tag{459.22}
+$$
+
+For clarity, every term remaining in that exact identity is
+
+$$
+\sum_{j,u}[\mathscr C_{j,u}-\alpha_{\beta_{2+j}/2}\mathscr U_{j,u}]
++\sum_{j,u}\mathscr H_{j,u}
++\sum_{j,u}(\alpha_{\beta_{2+j}/2}-\alpha_3^*(B))\mathscr U_{j,u}
++\alpha_3^*(B)N\mathfrak B(\mu)\ge0.
+\tag{459.23}
+$$
+
+Here $\alpha_K=\alpha_3^*(2K)$ as in §458, and the suffix edge
+conjugations are the actual
+$W_j=\prod_{i\le2:\,\varepsilon_{i,2+j}=-1}Z_i$.
+The signs, physical rates and true marginal in (459.19) are exactly
+those in Proposition 458.5. Nonnegativity follows from its scalar
+one-qubit theorem, dimension-independent Hölder inequality, coefficient
+ordering and true-marginal entropy identity. No unrestricted two-mode
+prefix theorem is invoked. Since $N\le27/2$, (459.22) proves both
+bounds in (459.20). A common scale $Y\mapsto aY$, $a>0$, multiplies
+the homogeneous deficit by $a^3$ and gives arbitrary original mass;
+the zero input has deficit zero. $\square$
+
+**Proposition 459.5 (exact obstruction lift with the unchanged physical suffix).**
+For the data of Theorem 459.4 change only the internal prefix sign to
+$\varepsilon_{12}=+1$. Keep all temperatures, rates, prefix-suffix
+signs and suffix-suffix signs fixed. For any common prefix unitary
+$U$ with $UD=DU$, set
+$Y_U=\bigoplus_z\lambda_z^{1/3}UM_zU^\ast$. Then
+
+$$
+\begin{aligned}
+\Phi_{+,\mathrm{tot},3}^B(Y_U)-\Phi_{-,\mathrm{tot},3}^B(Y)
+&=\sum_z\lambda_z[\Phi_+^B(UM_zU^\ast)-\Phi_-^B(M_z)]
+>\frac1{35},\\
+\Delta_{+,\mathrm{tot},3}^B(Y_U^3/N)-\Delta_{-,\mathrm{tot},3}^B(\rho)
+&>\frac2{945}.
+\end{aligned}
+\tag{459.24}
+$$
+
+*Proof.* Prefix energies add blockwise. Simplicity of $D$ makes $U$
+diagonal, hence $[U,W_j]=0$ for every physical prefix factor of a suffix
+jump. Both directed edge traces
+$\operatorname{Tr}A_0^sW_jA_1^rW_j^\ast$ and
+$\operatorname{Tr}A_0^rW_jA_1^sW_j^\ast$ are therefore invariant under
+simultaneous conjugation of all blocks by $U$. Changing
+$\varepsilon_{12}$ does not change any $W_j$ or any suffix string.
+The suffix affine terms, block masses, total Gibbs field and spectral
+entropy are invariant as well. Thus the suffix energies and all
+entropy terms cancel exactly, proving the equality in (459.24).
+Each prefix difference is at least $g_3(M_z)>1/35$ by (459.4) and
+(459.14); the weights sum to one. Division by $N\le27/2$ proves the
+second line. $\square$
+
+The lifted comparison concerns a common prefix transport $U\otimes I$.
+It does not claim minimization over every unitary commuting with the
+larger $D_{\rm tot}$, whose spectrum may have additional degeneracies,
+or over unrelated unitaries chosen separately in different suffix blocks.
+The exact cancellation, rather than an assumption of tensor independence,
+is what permits different complex blocks and correlated occupation masses.
+
+**Corollary 459.6 (the physical conjugate exponent).**
+The witness, prefix-sector positivity, normalized optimized obstruction
+and occupation-extension bounds above also hold at $p=3/2$ on the same
+densities. Replace the embedded root $M$ by $M^2$ and the total root
+$Y$ by $Y^2$; keep all physical biases, rates and the cap unchanged.
+
+*Proof.* More generally the conjugate exponent $p'=p/(p-1)$ has
+embedded root $M^{p-1}$, with $(M^{p-1})^{p'}=M^p$ and the same
+density and mass. Its thermal parameter is $t_j^{p-1}$; the two mixed traces
+and their coefficients in (459.2) exchange. The product $pp'$,
+the affine term and $\alpha_p^*(B)=\alpha_{p'}^*(B)$ are unchanged.
+Thus energies, joint entropies and deficits coincide exactly, for both
+sign choices and all the original physical rates. In the occupation
+extension the square-root coordinate $X_{458}=Y^{3/2}$ is also unchanged.
+At $p=3/2$ the original observable is
+$D_{\rm tot}^{-1/3}Y^2D_{\rm tot}^{-1/3}$ in the stated frame.
+Consequently (459.7), (459.14), (459.20) and (459.24) transfer exactly.
+The fixed-root rational bounds use $M$ or $Y$ as the cubic parameter;
+no ball about $M_0^2$ with an independently asserted radius is needed.
+$\square$
+
+The distinction in quantifiers is part of the result. Proposition 459.1
+is an exact comparison identity at every real $1<p<\infty$ with simple
+two-mode Gibbs spectrum. The positive full mixed/complex sector proved
+here has the fixed two actual biases in (459.6), the explicit ball
+(459.13), and only the exponents $3$ and $3/2$. Its occupation extensions
+allow every finite suffix, every suffix bias in $[0,B]$, every cross and
+suffix sign, and every finite cap $B\ge6\log2$. This is an unconditional
+sector application of §458.5. The sign of the first sum of (458.24) for
+arbitrary two-mode blocks, other prefix temperatures or all other real
+exponents is not established by this certificate. The obstruction
+refutes the stated unitary-energy transfer, while the original Wu
+deficit is strictly positive on the displayed sector.
+
+Wu's Remark 3.15 still asks for (3.54) for every finite signed-spin
+system, every sign choice, every finite cap $B$ and
+$1\le\mu_i^4\le e^B$, every real $1<p<\infty$, and every positive
+invertible observable. Conjecture 3.14 retains $\|A\|<\infty$,
+$\beta=\log\|A\|$, all $1<p\le r<\infty$ and the exact criterion
+$e^{-2t}\le B_p(\beta)/B_r(\beta)$, where
+$B_a(\beta)=\sinh(\beta/(2a'))/\sinh(\beta/(2a))$ and
+$B_a(0)=a-1$. The paper already proves $p\le2\le r$ and the tracial
+case. Neither unrestricted assertion is proved by the present sector
+or by the failure of the transfer.
+
+This section transcribes and verifies
+<code>../wu/runner/8e369b2bcf40a1ef9a2a5e84/attempt-1/proof.txt</code>
+(SHA-256 <code>0240ead74ccf82ae70d7f9d5edeafe97bd80d74c440eee03c8b7bfb859981a4d</code>)
+and its exact companion <code>replay.py</code>
+(SHA-256 <code>ee5f390869c4c911e00b5465d9f6e67131e12b51c4368f150605e1b9f4f0f6c7</code>).
+The saved source check records the current arXiv abstract, HTML and source
+archive at 8 December 2026, 17:27 UTC; their submission history identifies
+only v1. The archive member name <code>Arakiv2_copy.tex</code> is not an
+arXiv version claim. The exact replay checks rational products, the
+radical margin, characteristic polynomial and separated Sturm counts,
+the full Laurent phase identity, the general Hermitian power-pair cross
+identity, the local commutator ranks, and all displayed continuity and
+deficit constants. Its literal-generator suffix fixtures cover all four
+cross-sign choices for one suffix and all thirty-two cross/suffix-sign
+choices for two suffixes. Those finite checks supplement the analytic
+proof of the arbitrary-suffix statement; they do not replace its
+quantifiers. The inherited Proposition 35.6 fixture is explicitly
+acknowledged in the replay. Codex prepared this append using the
+generic-v1 Theory volume template conventions. These are ordinary
+mathematical proofs with exact symbolic verification, without a claim
+of independent review, exhaustive external novelty, Lean/kernel
+verification, freezing or official acceptance.
+
+## 追加锚（本行以下为增补区）

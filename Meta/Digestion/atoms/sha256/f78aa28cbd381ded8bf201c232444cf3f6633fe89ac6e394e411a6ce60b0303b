@@ -1,0 +1,130 @@
+**Proposition 459.2 (a physical complex witness with positive original deficit).**
+Fix
+
+$$
+\begin{gathered}
+p=3,\quad t_1=2,\quad t_2=4,\quad
+\beta_1=3\log2,\quad \beta_2=B_0=6\log2,\\
+D=\frac{\operatorname{diag}(1,64,8,512)}{585},\qquad
+\alpha_0=\alpha_3^*(B_0)=\frac{15}{56\log2},\\
+L_-=\tfrac29K_{e\otimes I}+\tfrac{16}9K_{e^\ast\otimes I}
++\tfrac2{65}K_{Z\otimes e}+\tfrac{128}{65}K_{Z\otimes e^\ast},
+\qquad \gamma_1=\tfrac14,\quad\gamma_2=\tfrac9{260},\\
+M_0=\frac1{12}
+\begin{pmatrix}
+6&-1&-1&i\\
+-1&7&-3&2\\
+-1&-3&7&-2\\
+-i&2&-2&8
+\end{pmatrix}.
+\end{gathered}
+\tag{459.6}
+$$
+
+The matrix $M_0$ is positive definite with four distinct eigenvalues
+and cannot be made real by any Gibbs-preserving unitary. Neither local
+tensor factor has a nonscalar Hermitian commutant. Its mass, optimized
+gap, and original deficit satisfy
+
+$$
+\begin{gathered}
+T_0=\operatorname{Tr}M_0^3=\frac{1163}{864},\qquad
+g_3(M_0)=\frac{7028-\sqrt{8927785}}{112320}>\frac1{28},\\
+\inf_{U:\,UD=DU}
+\{\Delta_{+,3}^B(U\rho_0U^\ast)-\Delta_{-,3}^B(\rho_0)\}
+=\frac{7028-\sqrt{8927785}}{151190}>0,
+\qquad \rho_0=M_0^3/T_0,\\
+\Phi_-^B(M_0)>\frac{74677}{4193280}>0
+\qquad\text{for every finite }B\ge B_0.
+\end{gathered}
+\tag{459.7}
+$$
+
+*Proof.* Hermitian diagonal dominance gives
+$I/12\preceq M_0\preceq13I/12$. Its characteristic polynomial is
+
+$$
+\frac{2592u^4-6048u^3+4914u^2-1653u+193}{2592}.
+\tag{459.8}
+$$
+
+Exact Sturm counts are one in each of
+$(1/4,3/10)$, $(9/20,1/2)$, $(11/20,13/20)$ and $(1,11/10)$.
+These four disjoint intervals certify simplicity. Also
+$\operatorname{Im}((M_0)_{01}(M_0)_{13}(M_0)_{30})=1/864$.
+The loop product is invariant under diagonal rephasing, whereas a real
+matrix has a real loop product. For an explicit local-commutant check,
+write a traceless Hermitian local matrix $H$ in the Pauli basis
+$\sigma_x,\sigma_y,Z$. The real parts of entries $01,02,03$ of
+$[M_0,H\otimes I]$ and $[M_0,I\otimes H]$ have coefficient matrices
+
+$$
+\begin{pmatrix}1/4&-1/12&0\\-1/12&0&1/6\\1/12&0&0\end{pmatrix},
+\qquad
+\begin{pmatrix}-1/12&0&1/6\\1/4&-1/12&0\\-1/4&0&0\end{pmatrix}
+\tag{459.9}
+$$
+
+for the first and second sites, respectively. Their determinants are
+$-1/864$ and $-1/288$. Thus both commutator maps are injective on
+traceless Hermitian local matrices. In particular the witness cannot
+be reduced by a local basis change to a one-active occupation algebra.
+
+Exact multiplication in (459.3) gives
+
+$$
+z_1=\frac{19}{864}+\frac{i}{384},\qquad
+z_2=-\frac{29}{3120}+\frac{17i}{12480},\qquad
+z_1+z_2=\frac{713}{56160}+\frac{33i}{8320}.
+\tag{459.10}
+$$
+
+Substitution into (459.4) proves the radical in (459.7). Its strict
+bound follows from $8927785<3000^2$ and
+$(7028-3000)/112320=1007/28080>1/28$. Division by $T_0$ gives the
+normalized formula. The optimizing phase is genuinely nonreal, so the
+optimization includes more than the two real gauges of Proposition 35.6.
+
+To prove positivity of the original deficit, direct multiplication gives
+
+$$
+\begin{gathered}
+\operatorname{diag}M_0^3=(134,329,329,371)/864,\qquad
+E_{-,1}(M_0)=67/128,\quad E_{-,2}(M_0)=10937/12480,\\
+E_-(M_0)=34939/24960,\qquad
+\operatorname{Tr}M_0^3N_1=\operatorname{Tr}M_0^3N_2=175/216.
+\end{gathered}
+\tag{459.11}
+$$
+
+For any nonzero $M\succeq0$, $\rho=M^3/T_M$ has
+$\operatorname{Tr}\rho\log\rho\le0$. Therefore
+$H_D(M)\le-\operatorname{Tr}M^3\log D$; the mass subtraction is
+included in this step. The integer inequality $585^4<2^{37}$ gives
+$\log585<(37/4)\log2$. With the positive diagonal matrix
+$F=(37/4)I-3N_1-6N_2$, $\operatorname{Tr}F=19$, it follows that
+
+$$
+\Phi_-^{B_0}(M)>R(M):=E_-(M)-\frac{15}{56}\operatorname{Tr}M^3F,
+\qquad R(M_0)=\frac{74677}{4193280}.
+\tag{459.12}
+$$
+
+This proves the required strictly positive original deficit, using
+the joint entropy rather than a marginal entropy substitute.
+By (458.9), $\alpha_3^*(B)\le\alpha_0$ for $B\ge B_0$;
+$H_D\ge0$ then gives $\Phi_-^B\ge\Phi_-^{B_0}$. The comparison
+gap is independent of the common cap coefficient. This proves all
+of (459.7). $\square$
+
+In particular the proposed sufficient transfer
+“for every input there is a Gibbs-preserving $U$ with
+$\Phi_-^B(M)\ge\Phi_+^B(UMU^\ast)$” is strictly false, even when
+$U$ is chosen separately for each input. It also fails for every convex
+mixture of the corresponding unitarily transported commuting generators:
+their energies are linear in the generator and their entropy terms
+coincide. This statement concerns generator mixtures, and asserts no
+comparison for mixtures of states or for general nonunitary channels.
+The positive sign in (459.12) distinguishes this obstruction from a
+counterexample to Wu's inequality.
+

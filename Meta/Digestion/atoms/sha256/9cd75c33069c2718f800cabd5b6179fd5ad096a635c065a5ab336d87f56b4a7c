@@ -1,0 +1,88 @@
+## 459. Exact optimized Gibbs-preserving unitary obstruction and a complex two-active-prefix occupation sector
+
+This append is based on Theory revision
+<code>07e2d05c0af925630170bef88a56b0ec126a1d9a</code>, including §458.5
+above. It strengthens the two-real-gauge obstruction of
+[the rank-two and unequal-temperature volume, Proposition 35.6](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md)
+to an attained optimization over every Gibbs-preserving unitary on the
+two-mode space. A faithful, intrinsically complex, four-simple-root
+witness has strictly positive original Wu deficit. An explicit complex
+neighborhood of that witness supplies the missing prefix sign on a
+specified sector, and hence an unconditional occupation extension of
+that sector by (458.24). The general two-active-prefix inequality in
+Proposition 458.5 remains conditional outside independently proved sectors.
+
+The physical model, rates, original inequality and proposed coefficient
+are Jinsong Wu's, *Sharp Logarithmic Sobolev Inequalities for
+q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1).
+The diagonal all-real-exponent theorem of
+[Continuation III, Lemma 143.1](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md),
+the fixed occupation-difference results of its Theorems 144.1–145.1
+(including the two-mode total-parity-commuting sector), its block-product
+result III 85.1, the all-real repeated-middle and four-root thickening
+results, the marginal and parity-rotation sectors, and the compression
+results VII–VIII are retained as predecessors. Neither diagonal
+tensorization nor a one-qubit theorem proves the full noncommutative
+positive-exchange-sign model at arbitrary real exponent. Wu's proved
+quadratic and tracial results are also retained, rather than counted as
+new two-mode results here.
+
+Use ordinary trace, natural logarithms, occupation order $00,01,10,11$,
+$e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$ and matrix units
+$E_{ab}$ indexed from $0$. For finite actual biases $\beta_j\ge0$, set
+
+$$
+\begin{gathered}
+p\in(1,\infty),\quad p'=p/(p-1),\quad t_j=e^{\beta_j/p},\quad
+d_j=\frac{\operatorname{diag}(1,e^{\beta_j})}{1+e^{\beta_j}},\quad
+D=d_1\otimes d_2,\quad \gamma_j=\frac{pp'}{2(1+t_j^p)},\\
+J_1=e\otimes I=E_{02}+E_{13},\qquad
+J_2^-=Z\otimes e=E_{01}-E_{23},\qquad
+J_2^+=I\otimes e=E_{01}+E_{23},\\
+K_J(x)=\tfrac12\{J^\ast J,x\}-J^\ast xJ,\qquad
+L_\pm=\sum_{j=1}^2\left[
+\frac2{1+e^{\beta_j}}K_{J_j^\pm}
++\frac{2e^{\beta_j}}{1+e^{\beta_j}}K_{(J_j^\pm)^\ast}\right],
+\qquad J_1^\pm=J_1.
+\end{gathered}
+\tag{459.1}
+$$
+
+These are the literal forward-string coordinates of III 80.2. A change
+to Wu's recursive frame conjugates the input, reference and jumps
+together; it does not change the generator while keeping its input fixed.
+In two modes the corresponding frame change can use
+$W=\operatorname{diag}(1,1,1,-1)$.
+
+For the embedded $p$-root $M=D^{1/(2p)}xD^{1/(2p)}\succeq0$, put
+$T_M=\operatorname{Tr}M^p$ and $N_j=(J_j^\pm)^\ast J_j^\pm$.
+The $N_j$ are independent of the sign. The original homogeneous
+functionals are
+
+$$
+\begin{aligned}
+E_{\pm,j}(M)=\gamma_j\big[&\operatorname{Tr}M^p\{t_j^p(I-N_j)+N_j\}
+-t_j^{p-1}\operatorname{Tr}M^{p-1}J_j^\pm M(J_j^\pm)^\ast\\
+&-t_j\operatorname{Tr}M J_j^\pm M^{p-1}(J_j^\pm)^\ast\big],\\
+E_\pm(M)&=E_{\pm,1}(M)+E_{\pm,2}(M),\\
+H_D(M)&=\operatorname{Tr}M^p\log M^p-T_M\log T_M
+-\operatorname{Tr}M^p\log D,\\
+\Phi_\pm^B(M)&=E_\pm(M)-\alpha_p^*(B)H_D(M),\\
+\alpha_p^*(B)&=\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}
+{B\sinh(B/2)},\quad \alpha_p^*(0)=\tfrac12,
+\qquad B\ge\max_j\beta_j.
+\end{aligned}
+\tag{459.2}
+$$
+
+The cap $B$ is finite throughout. For $T_M>0$ and $\rho=M^p/T_M$,
+$H_D(M)=T_MD_{\rm rel}(\rho\Vert D)$ and
+$\Phi_\pm^B(M)=T_M\Delta_{\pm,p}^B(\rho)$, where $\Delta$ is the
+original normalized deficit. Thus the joint entropy, true Gibbs field
+and mass subtraction are all retained. The factor $\gamma_j$ includes
+Wu's $pp'/4$ and both physical rate factors in (459.1). Zero eigenvalues
+use continuous positive powers and $0\log0=0$. The inverse sandwich
+$x=D^{-1/(2p)}MD^{-1/(2p)}$ gives the original observable in this frame;
+apply the simultaneous physical frame change when required.
+

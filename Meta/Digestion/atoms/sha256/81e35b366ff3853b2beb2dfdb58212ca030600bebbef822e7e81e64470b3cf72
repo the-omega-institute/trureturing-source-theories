@@ -1,0 +1,84 @@
+**Theorem 459.3 (a uniform full-dimensional complex prefix sector).**
+For every Hermitian $M$ in the closed ball
+
+$$
+\mathcal B=\{M=M^\ast:\ \|M-M_0\|_F\le10^{-4}\},
+\tag{459.13}
+$$
+
+the matrix is positive definite, has four simple eigenvalues, and is
+intrinsically complex under Gibbs-preserving gauges. At $p=3$, the
+fixed physical biases in (459.6), and every finite $B\ge B_0$,
+
+$$
+\begin{gathered}
+\Phi_-^B(M)>\frac1{200},\qquad
+g_3(M)>\frac1{35},\\
+\Delta_{-,3}^B(M^3/T_M)>\frac1{2700},\qquad
+\inf_{U:\,UD=DU}
+\{\Delta_{+,3}^B(UM^3U^\ast/T_M)-\Delta_{-,3}^B(M^3/T_M)\}
+>\frac2{945}.
+\end{gathered}
+\tag{459.14}
+$$
+
+Thus the sector contains an open set in the real $16$-dimensional space
+of complex Hermitian matrices, including full cross-parity coherence.
+
+*Proof.* Put $R_*=3/2$. For positive $M,N$ of operator norm at most
+$R_*$ and $\eta=\|M-N\|_{\rm op}$, telescoping products gives
+
+$$
+\|M^2-N^2\|_{\rm op}\le2R_*\eta,\qquad
+\|M^3-N^3\|_{\rm op}\le3R_*^2\eta,
+\qquad
+|(M^2)_{ab}M_{cd}-(N^2)_{ab}N_{cd}|\le3R_*^2\eta.
+\tag{459.15}
+$$
+
+For a rank-two norm-one jump $J$, split the difference of
+$\operatorname{Tr}M^2JMJ^\ast$ into the change in the squared factor
+and the change in the linear factor. The trace bounds are
+$4R_*^2\eta$ and $2R_*^2\eta$, respectively. The exchanged-power
+trace has the same bound. Each affine projection trace changes by at
+most $6R_*^2\eta$. Retaining the physical coefficients in (459.6)
+and (459.3) therefore gives
+
+$$
+\begin{aligned}
+|E_-(M)-E_-(N)|&\le\frac{2349}{26}\eta,\\
+\frac{15}{56}|\operatorname{Tr}(M^3-N^3)F|
+&\le\frac{7695}{224}\eta,\\
+|g_3(M)-g_3(N)|&\le4(|z_1(M)-z_1(N)|+|z_2(M)-z_2(N)|)
+\le\frac{1539}{26}\eta.
+\end{aligned}
+\tag{459.16}
+$$
+
+For example the first constant is
+$\frac{27}{2}[\frac14(8+1+4+2)+\frac9{260}(64+1+16+4)]$;
+the second is $\frac{15}{56}\frac{27}{4}\,19$; the last is
+$4\frac{27}{4}[\frac14(4+2)+\frac9{260}(16+4)]$.
+These are uniform product and trace bounds, rather than sampled estimates.
+
+For $M\in\mathcal B$, diagonal dominance of $M_0$ and
+$\|\cdot\|_{\rm op}\le\|\cdot\|_F$ give $M>0$ and
+$\|M\|_{\rm op}<3/2$. Equations (459.12) and (459.16) imply
+
+$$
+\begin{aligned}
+\Phi_-^{B_0}(M)&>
+\frac{74677}{4193280}-\frac{363123}{2912}\frac1{10000}
+=\frac{399773}{74880000}>\frac1{200},\\
+g_3(M)&>\frac1{28}-\frac{1539}{260000}>\frac1{35}.
+\end{aligned}
+\tag{459.17}
+$$
+
+Weyl's inequality and the separated intervals following (459.8) keep
+the roots simple throughout this ball. Telescoping the loop product
+changes it by at most $3R_*^2/10000=27/40000<1/864$, so its imaginary
+part stays nonzero. Cap monotonicity extends the deficit bound to all
+finite $B\ge B_0$. Finally $T_M\le4R_*^3=27/2$ gives the normalized
+bounds in (459.14). $\square$
+
