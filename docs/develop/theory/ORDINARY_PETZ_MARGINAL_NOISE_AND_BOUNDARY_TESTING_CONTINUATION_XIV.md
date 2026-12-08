@@ -1126,3 +1126,150 @@ Together with (955.4), this gives the claimed curve. Equations
 sequences. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 956. The exact effect of equal environmental multiplicities on the trace quotient
+
+In the directional product-source setting of §954, let the environmental
+space be $F\oplus G$ with $\dim F=\dim G=k$, where $k\ge1$. Fix positive
+weights $f,g$ with $f+g=1$, and set
+$\tau=\operatorname{diag}(fI_F,gI_G)/k$. The directions in this section
+have a single off-diagonal environmental rectangle $W$ and its adjoint.
+Precisely, $V_{FF}=V_{GG}=0$, $V_{FG}=W$, and $V_{GF}=W^*$, with
+$\operatorname{Tr}_H W=0$. These conditions give both vanishing partial
+traces of $V$.
+
+**Theorem 956.1 (Equal multiplicities preserve the scalar trace optimum).**
+Fix $f,g,Q$ and a pure retained source $P$. The exact supremum of
+$\|L\|_1^2/\mathcal E$ over nonzero complex rectangles $W$ as above is
+independent of $k$. Its value is the supremum for $k=1$. The same equality
+holds when one takes the supremum over all retained densities $P$.
+
+*Proof.* The tangent and the energy in (950.2) are linear in $P$.
+Indeed
+$L=S(Q^{-1/2}P\otimes\sqrt{\tau})+(P Q^{-1/2}\otimes\sqrt{\tau})S$.
+For a pure-state decomposition $P=\sum_i p_iP_i$, triangle inequality
+and weighted Cauchy–Schwarz give
+
+$$
+\frac{\|L(P)\|_1^2}{\mathcal E(P)}
+\le\sum_i p_i\frac{\|L(P_i)\|_1^2}{\mathcal E(P_i)}
+\le\max_i\frac{\|L(P_i)\|_1^2}{\mathcal E(P_i)}.
+$$
+
+For a nonzero rectangle the energy denominators are positive by the
+both-marginal zero-loss assertion in §950. It suffices to prove the claim
+at fixed pure $P=|\psi\rangle\langle\psi|$. Diagonalize $Q$. By choosing
+phases in its eigenbasis, take $\psi$ real. Use the real orthonormal basis
+$(\psi,\psi^\perp)$ for the two retained output coordinates of each block.
+
+Choose a real basis $W_j$ of traceless $2\times2$ matrices for
+$j=1,2,3$ and write $W=\sum_j W_j\otimes X_j$. For $k=1$, write
+$\mathbf E$ for the positive definite real symmetric energy matrix on
+the three coefficients. It is real by the real entrywise Sylvester
+formula and the actual resolvent integral (950.2). For a scalar
+rectangle $W$ the solution in its $FG$ block is
+
+$$
+S(W)_{ij}=\frac{W_{ij}}{\sqrt{fq_i}+\sqrt{gq_j}},\qquad
+C(W)=\sqrt g\,S(W)Q^{-1/2}P+\sqrt f\,P Q^{-1/2}S(W),
+\tag{956.1}
+$$
+
+where the indices of $S(W)$ refer to the $Q$ eigenbasis. Denote by $C_j$
+the matrix $C(W_j)$ expressed in the output basis. There the bottom
+right entry of every $C_j$ vanishes. Let $R$ be the real $3\times3$
+matrix whose $j$-th column gives the other three entries of $C_j$ in
+order $(11,12,21)$.
+
+At multiplicity $k$, both spectral weights of $\tau$ are divided by $k$.
+The Sylvester block scales by $\sqrt k$ and the source square-root
+factors by $1/\sqrt k$. In the energy, scale the integration variable
+by $1/k$. The source scales by $1/k$, the three resolvents scale by $k$
+and the integration measure scales by $1/k$. Thus
+
+$$
+ L_{FG}=\mathcal C(X)=\sum_j C_j\otimes X_j,
+ \qquad\|L\|_1=2\|\mathcal C(X)\|_1,
+ \qquad\mathcal E=k\sum_{i,j}\mathbf E_{ij}
+                       \operatorname{Tr}(X_i^*X_j).
+\tag{956.2}
+$$
+
+Put $K=R\mathbf E^{-1}R^{\mathsf T}$. Trace duality for the square
+matrix $\mathcal C(X)$ uses a unitary $U$ on a $2k$-dimensional space
+by the polar decomposition. Write $U_a$ for its blocks in positions
+$(11,12,21)$. Optimize first over $X$ in the positive energy ellipsoid
+in (956.2), by Hilbert–Schmidt duality. The squared support function
+is computed by applying $\mathbf E^{-1/2}$ to the three dual blocks
+$\sum_a R_{aj}U_a$. Consequently the exact quotient supremum is
+
+$$
+ \frac4k\sup_{U\ \mathrm{unitary}}
+              \sum_{a,b}K_{ab}\operatorname{Tr}(U_a^*U_b).
+\tag{956.3}
+$$
+
+The normalized Gram matrix $G_{ab}=\operatorname{Tr}(U_a^*U_b)/k$
+is positive semidefinite. Unitarity gives its diagonal as
+$(1-s,s,s)$ with $s\in[0,1]$, since the squared Hilbert–Schmidt norms
+in each block row and each block column sum to $k$.
+
+For any fixed such diagonal, every linear functional of $G$ attains
+its maximum on a Gram matrix of rank one. To see this, factor an extreme
+Gram matrix as $Y^*Y$ with $Y$ of full row rank $r$. If $r\ge2$, the
+real vector space of Hermitian $r\times r$ matrices has dimension
+$r^2>3$. There is a nonzero Hermitian matrix $H_0$ for which the three
+columns $y_a$ of $Y$ satisfy $y_a^*H_0y_a=0$. Then
+$Y^*(I\pm\epsilon H_0)Y$ give distinct positive semidefinite Gram
+matrices with the same diagonal for small $\epsilon>0$. Full row rank
+ensures that the two matrices differ. This contradicts extremality,
+and the constraint set is compact.
+
+Every resulting rank-one Gram is realized by the first three entries
+$a,b,c$ of a scalar $2\times2$ unitary. In fact
+$|a|^2=1-s$ and $|b|^2=|c|^2=s$. For $s>0$, complete the unitary by
+$d=-\bar a c/\bar b$. For $s=0$, choose $|d|=1$. The maximum normalized
+objective in (956.3) is therefore bounded by the scalar unitary
+maximum. Conversely, repeating a scalar rectangle as $W\otimes I_k$
+multiplies its trace norm by $k$ and its energy by $k^2$ in (956.2).
+The quotient is unchanged. $\square$
+
+**Corollary 956.2 (A pair of exact real matrix tests).** Use (956.1)
+and let $w\in\mathbb R^3$ be the coefficients of a real scalar
+rectangle. Define real symmetric matrices $M_+$ and $M_-$ by
+
+$$
+ w^{\mathsf T}M_\pm w
+ =\|C(W)\|_2^2\pm2\det C(W)
+ =(C_{11}\pm C_{22})^2+(C_{12}\mp C_{21})^2.
+$$
+
+At fixed pure $P$ the exact supremum in Theorem 956.1 is
+
+$$
+4\max\{\lambda_{\max}(M_+,\mathbf E),\lambda_{\max}(M_-,\mathbf E)\},
+\tag{956.4}
+$$
+
+where the eigenvalues are those of the real generalized symmetric
+eigenproblem. For these data the coefficient is at most four exactly
+when both $\mathbf E-M_+$ and $\mathbf E-M_-$ are positive semidefinite.
+
+*Proof.* For every complex $2\times2$ matrix the trace norm squared is
+its Hilbert–Schmidt norm squared plus twice the modulus of its determinant.
+Rotate the scalar rectangle by an overall phase making the determinant
+of $C(W)$ real and nonnegative. Write the resulting coefficient vector
+as $x+iy$ with real $x,y$. Since the coefficient map is real,
+
+$$
+ \|C(W)\|_1^2=x^{\mathsf T}M_+x+y^{\mathsf T}M_-y,
+ \qquad
+ \mathcal E=x^{\mathsf T}\mathbf E x+y^{\mathsf T}\mathbf E y.
+$$
+
+This gives the upper bound in (956.4). A real generalized eigenvector
+for a largest eigenvalue of either sign attains it, since the absolute
+determinant gives at least the signed determinant for that sign. Apply
+Theorem 956.1 to pass to every balanced multiplicity. $\square$
+
+## 追加锚（本行以下为增补区）

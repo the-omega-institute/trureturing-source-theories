@@ -1,0 +1,38 @@
+**Corollary 956.2 (A pair of exact real matrix tests).** Use (956.1)
+and let $w\in\mathbb R^3$ be the coefficients of a real scalar
+rectangle. Define real symmetric matrices $M_+$ and $M_-$ by
+
+$$
+ w^{\mathsf T}M_\pm w
+ =\|C(W)\|_2^2\pm2\det C(W)
+ =(C_{11}\pm C_{22})^2+(C_{12}\mp C_{21})^2.
+$$
+
+At fixed pure $P$ the exact supremum in Theorem 956.1 is
+
+$$
+4\max\{\lambda_{\max}(M_+,\mathbf E),\lambda_{\max}(M_-,\mathbf E)\},
+\tag{956.4}
+$$
+
+where the eigenvalues are those of the real generalized symmetric
+eigenproblem. For these data the coefficient is at most four exactly
+when both $\mathbf E-M_+$ and $\mathbf E-M_-$ are positive semidefinite.
+
+*Proof.* For every complex $2\times2$ matrix the trace norm squared is
+its Hilbert–Schmidt norm squared plus twice the modulus of its determinant.
+Rotate the scalar rectangle by an overall phase making the determinant
+of $C(W)$ real and nonnegative. Write the resulting coefficient vector
+as $x+iy$ with real $x,y$. Since the coefficient map is real,
+
+$$
+ \|C(W)\|_1^2=x^{\mathsf T}M_+x+y^{\mathsf T}M_-y,
+ \qquad
+ \mathcal E=x^{\mathsf T}\mathbf E x+y^{\mathsf T}\mathbf E y.
+$$
+
+This gives the upper bound in (956.4). A real generalized eigenvector
+for a largest eigenvalue of either sign attains it, since the absolute
+determinant gives at least the signed determinant for that sign. Apply
+Theorem 956.1 to pass to every balanced multiplicity. $\square$
+
