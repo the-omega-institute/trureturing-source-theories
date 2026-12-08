@@ -1,0 +1,22 @@
+**Corollary 448.2 (trace control of the actual prefix reset).**
+For the actual $\sigma=\rho_W$ and $T_U\rho=D_U\otimes\sigma$,
+
+$$
+\|\rho-T_U\rho\|_1\le\min\left\{2,4\sqrt h\right\}
+ \le\min\left\{2,4\sqrt{\frac{\beta\Delta}{B-2C_m}}\right\}.
+\tag{448.15}
+$$
+
+To prove it, normalized vectorizations of $X$ and $Y/\sqrt{b_0}$ have overlap $\sqrt{1-h}$ and purify $\rho$
+and $D_U\otimes\tau$. Their trace distance is at most $2\sqrt h$. Partial trace and the triangle inequality
+then give (448.15) for the true marginal $\sigma$. If $U$ enlarges an original initial prefix $S$, use only
+swaps in $S^c$. The nested root projections give $h_S\le h$, so the same bound holds for the original reset
+$T_S\rho=D_S\otimes\rho_{S^c}$ after undoing the swaps. For $N$ copies and any common channel, the
+corresponding bound is $\min\{2,4\sqrt{N\beta\Delta/(B-2C_m)}\}$: use purification overlap $(1-h_S)^{N/2}$,
+reset contractivity, and $1-(1-h_S)^N\le Nh_S$.
+
+Full finite-system $p=2$ positivity, including repeated cap sites, is already Wu's theorem and requires no
+$B$-gap; at $\beta=0$ its coefficient is $\alpha=1/2$ by continuity. The additional result here is (448.5) and
+its quantitative control of an actual prefix reset. It neither establishes nor claims the sharp
+all-real-exponent inequality.
+

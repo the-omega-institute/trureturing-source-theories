@@ -1,0 +1,8 @@
+## 448. Exact signed quadratic reduction and quantitative prefix stability at p=2
+
+This section uses Lemma 447.1 at Theory commit `3e53f0a94dd830a106acfc90709a9c409b6616fa`. The finite signed-spin
+positivity theorem is due to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), Proposition 3.3 and
+the proof of Corollary 3.11. The result established here is an explicit state-dependent stability estimate for
+a separated prefix.
+

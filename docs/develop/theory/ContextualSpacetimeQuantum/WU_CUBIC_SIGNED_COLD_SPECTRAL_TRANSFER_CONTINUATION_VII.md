@@ -2669,3 +2669,197 @@ site at $t=0$ can have a multiple top eigenvalue, which explains the
 use of eigenvalue tails at arbitrary temperatures. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 448. Exact signed quadratic reduction and quantitative prefix stability at p=2
+
+This section uses Lemma 447.1 at Theory commit `3e53f0a94dd830a106acfc90709a9c409b6616fa`. The finite signed-spin
+positivity theorem is due to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), Proposition 3.3 and
+the proof of Corollary 3.11. The result established here is an explicit state-dependent stability estimate for
+a separated prefix.
+
+**Theorem 448.1 (positive quadratic split and prefix coercivity).**
+Use ordinary trace and natural logarithms on $m$ qubits, arbitrary literal pair signs, and the physical order
+and jumps of (447.1). Set
+
+$$
+q_i=e^{-t_i},\quad r_i=\sqrt{q_i},\quad D=\bigotimes_i d_{t_i},\quad
+\beta=\max_i t_i>0,\quad g=\tanh(\beta/4),\quad\alpha=2g/\beta.
+\tag{448.1}
+$$
+
+All temperatures are finite and nonnegative. For Hermitian $A$ put
+
+$$
+L_i(A)=AJ_i-r_iJ_iA,\qquad F_i(A)=\frac{2\|L_i(A)\|_2^2}{1+q_i}.
+\tag{448.2}
+$$
+
+For every density $\rho$, of any rank, $X=\sqrt\rho$ satisfies exactly $E_i(\rho)=F_i(X)$ for the physical
+energy (447.2) at $p=2$. Write $E_U=\sum_{i\in U}E_i(\rho)$ and $\Delta=\sum_iE_i(\rho)-\alpha D(\rho\Vert
+D)$. Let $U$ be an initial prefix, $W$ its complement, and assume
+
+$$
+C_m=3+m(\log2+2/e),\qquad B>2C_m,\qquad
+t_i\le\beta-B\ (i\in U),\qquad \max_{j\in W}t_j=\beta.
+\tag{448.3}
+$$
+
+An empty $U$ is allowed. In particular, taking all sites below the cutoff leaves every actual cap site in $W$;
+§447.2 permits this physical ordering. Use precisely the root compression of §447.1:
+
+$$
+G=\sqrt{D_U},\quad V=\operatorname{Tr}_U[(G\otimes I)X],\quad
+Y=G\otimes V,\quad Z=X-Y,\quad h=\|Z\|_2^2,\quad
+b_0=\operatorname{Tr}V^2=1-h>0,\quad\tau=V^2/b_0.
+\tag{448.4}
+$$
+
+Here $V\ge0$, and $b_0>0$ follows from $G>0$ and $X\ne0$. Define $\Delta_W(\tau)=\sum_{j\in W}E_j^W(\tau)
+-\alpha D(\tau\Vert D_W)$ with the restricted literal signs and the same $\beta,g,\alpha$. Then
+
+$$
+\Delta\ge b_0\Delta_W(\tau)+\frac{B-2C_m}{\beta}E_U,
+\qquad 0\le h\le E_U\le\frac{\beta\Delta}{B-2C_m},
+\qquad\Delta_W(\tau)\ge0.
+\tag{448.5}
+$$
+
+The state $\tau$ is a root compression; it is generally different from the actual marginal $\rho_W$. No
+replacement of that marginal is implicit.
+
+**Proof.** Root orthogonality means $R(Z):=\operatorname{Tr}_U[(G\otimes I)Z]=0$. For $i\in U$, $L_i(Y)=0$, so
+$E_i(\rho)=F_i(Z)$. For $j\in W$ write $J_j=P_j^U\otimes J_j^W$. Since $[P_j^U,G]=0$,
+
+$$
+L_j(Y)=GP_j^U\otimes(VJ_j^W-r_jJ_j^WV),\qquad
+E_j(\rho)=b_0E_j^W(\tau)+F_j(Z).
+\qquad \sum_iE_i(\rho)=b_0\sum_{j\in W}E_j^W(\tau)+\sum_iF_i(Z).
+\tag{448.6}
+$$
+
+Indeed the two Hilbert–Schmidt cross pairings contract on $U$ to $\operatorname{Tr}_U[GP_j^UZP_j^U]=R(Z)$ and
+$\operatorname{Tr}_U[GP_j^UP_j^UZ]=R(Z)$. Both vanish as complex pairings. Thus (448.6) is an exact sum of
+nonnegative quadratic energies, with every sign retained. Likewise, for every Hermitian $A$ on $W$,
+
+$$
+\operatorname{Tr}\rho(I\otimes A)
+=b_0\operatorname{Tr}\tau A+\operatorname{Tr}Z^2(I\otimes A).
+\tag{448.7}
+$$
+
+The signed kernel projections from §447.1 commute: in each matrix-unit XOR block they either vanish or project
+distinct common bits onto their thermal vectors with the prescribed parity signs. Their joint prefix range is
+$G\otimes\operatorname{Herm}(W)$. Their individual complementary projection costs are bounded by $F_i$, and
+their product projects $X$ to $Y$. Hence $h\le\sum_{i\in U}F_i(X)=E_U$, without a temperature restriction.
+
+The sharper charge is valid for **every Hermitian remainder**, with no positivity assumption on $Z$. In the
+bit-$i$ sectors write $Z=\left(\begin{smallmatrix}A&H\\H^*&K\end{smallmatrix}\right)$ and
+$J_i=\left(\begin{smallmatrix}0&P_i\\0&0\end{smallmatrix}\right)$, and put $K'=P_iKP_i^*$. Block
+multiplication gives
+
+$$
+\tfrac12F_i(Z)=\|H\|_2^2+\frac{\|A-r_iK'\|_2^2}{1+q_i},\qquad
+\operatorname{Tr}Z^2Q_i=\|A\|_2^2+\|H\|_2^2.
+\tag{448.8}
+$$
+
+The charge minus $F_i(Z)/2$ has matrix $\left(\begin{smallmatrix}q_i&r_i\\r_i&-q_i
+\end{smallmatrix}\right)/(1+q_i)$ on $(A,K')$, with largest eigenvalue $\eta_i=\sqrt{q_i/(1+q_i)}$. Since
+$\|A\|_2^2+\|K'\|_2^2\le h$,
+
+$$
+\operatorname{Tr}Z^2Q_i\le\tfrac12F_i(Z)+\eta_i h,
+\qquad 3h+\operatorname{Tr}Z^2(-\log D)
+\le\tfrac12\sum_i t_iF_i(Z)+C_mh.
+\tag{448.9}
+$$
+
+Here $-\log D=\sum_i[t_iQ_i+\log(1+q_i)I]$, $t_i\eta_i\le t_ie^{-t_i/2}\le2/e$, and $\log(1+q_i)\le\log2$.
+This uses the two-sector charge, without a Young-inequality enlargement of the coefficient of $t_iF_i(Z)$.
+
+For $f(x)=x^2\log x^2$, $f(0)=f'(0)=0$ and $f''\le6$ on $(0,1]$. The scalar Taylor bound summed in the two
+spectral bases of the positive contractions $X,Y$ gives $\operatorname{Tr}f(X)\le
+\operatorname{Tr}f(Y)+\operatorname{Tr}f'(Y)Z+3h$. Root orthogonality cancels the $W$ linear term, while the
+$\log D_U$ linear term cancels the cross potential exactly. Using (448.7) yields
+
+$$
+D(\rho\Vert D)\le b_0D(\tau\Vert D_W)+b_0\log b_0
+                         +3h+\operatorname{Tr}Z^2(-\log D).
+\tag{448.10}
+$$
+
+The conventions $x\log x=0$ at zero include singular states. Combining (448.6), (448.9) and (448.10), paid
+once for all modes, gives
+
+$$
+\Delta\ge b_0\Delta_W(\tau)-\alpha b_0\log b_0
+ +\sum_i\left(1-\frac{gt_i}{\beta}\right)F_i(Z)-\alpha C_mh.
+\tag{448.11}
+$$
+
+Every quadratic coefficient is at least $1-g>0$ at finite $\beta$. On $U$ it is at least $B/\beta$. Discard
+the nonnegative $W$ terms and $-b_0\log b_0$, and use $g\le1$, $h\le E_U$ to obtain the first inequality in
+(448.5). No large-$\beta$ hypothesis is needed.
+
+To justify reduced positivity, identify the generator, including its signs. For $Q=JJ^*$ the positive
+Heisenberg generator is
+
+$$
+\mathcal L_{J,q}(A)=\frac{\{Q+q(I-Q),A\}-2JAJ^*-2qJ^*AJ}{1+q}.
+\tag{448.12}
+$$
+
+Wu's recursion (3.24)–(3.27) gives suffix jumps $K_i=e_i\prod_{l>i:\varepsilon_{il}=-1}Z_l$ for this
+generator: the recursion's $\operatorname{diag}(I,u_n)$ adds $Z_n$ to exactly the older jumps with a negative
+edge, and its new last jump is local. With $n_i=|1\rangle\langle1|_i$, set
+$C=\prod_{i<j:\varepsilon_{ij}=-1}(-1)^{n_in_j}$. Then $CD=DC$, $C^2=I$, and $CJ_iC=K_i$. This transports the
+prefix convention to Wu's signed convention, preserving $D$ and entropy. Moreover, for $A=D^{-1/4}XD^{-1/4}$
+direct expansion gives
+
+$$
+\operatorname{Tr}X D^{1/4}\mathcal L_{J_i,q_i}(A)D^{1/4}=F_i(X).
+\tag{448.13}
+$$
+
+Thus Wu's energy has precisely our normalization: $pp'/4=1$ at $p=2$. His parameters are $\mu_i^4=e^{t_i}$, so
+his reference is exactly $D$. Proposition 3.3 asserts, for every finite sign system,
+$\|\Phi_{s(r)}(A)\|_{r,D}\le\|A\|_{2,D}$ for $r\ge2$, where $s(r)=\tfrac12\log\mathcal B_r(\beta)$ and
+$\mathcal B_r(\beta)=\sinh(\beta/(2r'))/\sinh(\beta/(2r))$. The proof of Corollary 3.11 explicitly
+differentiates this finite-spin estimate to obtain $\alpha_2(\mathcal L_m^\varepsilon)\ge2g/\beta$. Indeed the
+right derivative at $r=2$ gives
+
+$$
+\frac{\operatorname{Ent}_{2,D}(A)}4
+ \le s'(2)\mathcal E_{2,D}(A),\qquad 4s'(2)=\frac{\beta}{2g}.
+\tag{448.14}
+$$
+
+Our $A$ has weighted squared norm one, entropy $D(\rho\Vert D)$, and energy $\sum_iF_i(X)$ by (448.13).
+Approximation by $A+\epsilon I$ and finite-dimensional continuity include every positive semidefinite $A$. The
+same argument on $W$ gives $\Delta_W(\tau)\ge0$, with its actual cap still $\beta$. Consequently (448.5)
+follows in full. $\square$
+
+**Corollary 448.2 (trace control of the actual prefix reset).**
+For the actual $\sigma=\rho_W$ and $T_U\rho=D_U\otimes\sigma$,
+
+$$
+\|\rho-T_U\rho\|_1\le\min\left\{2,4\sqrt h\right\}
+ \le\min\left\{2,4\sqrt{\frac{\beta\Delta}{B-2C_m}}\right\}.
+\tag{448.15}
+$$
+
+To prove it, normalized vectorizations of $X$ and $Y/\sqrt{b_0}$ have overlap $\sqrt{1-h}$ and purify $\rho$
+and $D_U\otimes\tau$. Their trace distance is at most $2\sqrt h$. Partial trace and the triangle inequality
+then give (448.15) for the true marginal $\sigma$. If $U$ enlarges an original initial prefix $S$, use only
+swaps in $S^c$. The nested root projections give $h_S\le h$, so the same bound holds for the original reset
+$T_S\rho=D_S\otimes\rho_{S^c}$ after undoing the swaps. For $N$ copies and any common channel, the
+corresponding bound is $\min\{2,4\sqrt{N\beta\Delta/(B-2C_m)}\}$: use purification overlap $(1-h_S)^{N/2}$,
+reset contractivity, and $1-(1-h_S)^N\le Nh_S$.
+
+Full finite-system $p=2$ positivity, including repeated cap sites, is already Wu's theorem and requires no
+$B$-gap; at $\beta=0$ its coefficient is $\alpha=1/2$ by continuity. The additional result here is (448.5) and
+its quantitative control of an actual prefix reset. It neither establishes nor claims the sharp
+all-real-exponent inequality.
+
+## 追加锚（本行以下为增补区）
