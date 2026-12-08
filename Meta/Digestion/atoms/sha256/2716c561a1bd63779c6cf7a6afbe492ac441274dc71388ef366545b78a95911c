@@ -1,0 +1,131 @@
+**Theorem 61.1 (Fixed-mass finite-data ambiguity with a ground-controlled boundary order).** Fix $m\ge1$, distinct rates $0<g_1<\cdots<g_m<d:=3/2$, distinct positive ages $t_1,\ldots,t_k$, and distinct positive shifts $s_1,\ldots,s_\ell$, with $n:=k+\ell\ge1$. Put $r=m+n$. For all sufficiently small $\lambda\in(0,g_1)$ there is a fixed labelled tree and a pair of physical candidates $A=A_{\lambda}$ and $B=B_{\lambda,x}$ with the following properties.
+
+They have the same $V=r+2$ vertices and $E=r+1$ edges, all edge lengths equal to one, all vertex masses equal to one, and identical positive edge conductivities and densities. The central edge has conductivity and density one. Each of the $r$ leaves has a common conductivity and density $\varepsilon>0$. Candidate $A$ has no ground at vertex $1$; candidate $B$ has an additional ground of conductance $x>0$ there. All other ground conductances are positive and finite in both candidates, and may be compensated along the construction.
+
+The scalar operators have the same simple initial spectrum
+$$
+\lambda,g_1,\ldots,g_m,
+\qquad
+\text{and every other scalar eigenvalue is greater than }d.
+\tag{61.1}
+$$
+Their raw scalar traces agree at the prescribed finite queries:
+$$
+Q_A(t_i)=Q_B(t_i)\quad(1\le i\le k),\qquad
+T_A(s_u)=T_B(s_u)\quad(1\le u\le\ell).
+\tag{61.2}
+$$
+Their actual finite-ground flux complexes satisfy
+$$
+G_A=r+1,\quad G_B=r+2,\qquad
+\dim\ker L_{1,A}=r,\quad \dim\ker L_{1,B}=r+1,
+\tag{61.3}
+$$
+and the true grounded superindices are
+$$
+\mathcal I_A=-(r),\qquad \mathcal I_B=-(r+1).
+\tag{61.4}
+$$
+
+At the named degree-one vertex $1$, let $Z_i(s)$ be the physical temperature produced by a unit physical current at shift $s\ge0$ (the endpoint thermal impedance). For each fixed design there is a neighbourhood $0<x<x_0$ such that
+$$
+Z_B(s)<Z_A(s)\qquad(s\ge0).
+\tag{61.5}
+$$
+For every compact interval $I\subset[0,\infty)$ there are design-dependent constants $0<c_I\le C_I<\infty$ with
+$$
+c_Ix\le Z_A(s)-Z_B(s)\le C_Ix
+\qquad(s\in I,\ 0<x<x_I).
+\tag{61.6}
+$$
+Thus the all-shift order is strict, while its compact-shift size is exactly of order $x$.
+
+*Proof.* Use one edge $12$ and attach $r$ labelled leaves to vertex $2$. Let $H(s)=\sqrt{s}\coth\sqrt{s}$ and $K(s)=\sqrt{s}\operatorname{csch}\sqrt{s}$, with their removable values $H(0)=K(0)=1$ and identity $H^2-K^2=s$. Set
+$$
+P(s)=s+H(s),\qquad C_j(s)=s+h_j+\varepsilon H(s),
+$$
+where the $h_j$ are the leaf ground conductances. With central ground conductances $x$ at vertex $1$ and $b$ at vertex $2$, the mass-divided current matrix has the arrowhead determinant
+$$
+\begin{aligned}
+D(s;x,b,h,\varepsilon)
+&=D_c(s;x,b)\prod_{j=1}^{r}C_j(s)\\
+&\quad +(P(s)+x)\left[
+ r\varepsilon H(s)\prod_{j=1}^{r}C_j(s)
+ -\varepsilon^2K(s)^2
+   \sum_{j=1}^{r}\prod_{v\ne j}C_v(s)\right],\\
+D_c(s;x,b)&=(P(s)+x)(P(s)+b)-K(s)^2 .
+\end{aligned}
+\tag{61.7}
+$$
+Direct expansion of the $(r+2)\times(r+2)$ arrowhead matrix gives (61.7); in particular no connector endpoint is omitted. Since the mass matrix is constant in $s$, the raw scalar resolvent identity inherited from §60 is
+$$
+T(s)=(r+1)\,r_D(s)+\partial_s\log D(s),
+\qquad
+r_D(s)=\frac{H(s)-1}{2s}.
+\tag{61.8}
+$$
+The same formula is valid for the physical determinant because all masses are one.
+
+At $\varepsilon=0$, $x=0$, and $b=0$, the central factor is $s(s+2H+1)$. The argument of §58 shows that it has no other zero in $\operatorname{Re}s\ge-d$. For a chosen small $\lambda$, set
+$$
+b_* =\frac{K(-\lambda)^2}{P(-\lambda)}-P(-\lambda)
+     =3\lambda+O(\lambda^2)>0.
+\tag{61.9}
+$$
+Then $D_c(-\lambda;0,b_*)=0$. Since $P(-\lambda)>1/2$ and $b_*=O(\lambda)$, compact analytic convergence and the large-$s$ estimate
+$$
+D(s)=s^{r+2}\bigl(1+O(|s|^{-1/2})\bigr)
+\qquad(\operatorname{Re}s\ge-d)
+\tag{61.10}
+$$
+give exactly one simple central zero near $-\lambda$ and no other zeros in this half-plane after the remaining leaf grounds are chosen near $g_1,\ldots,g_m,h_1,\ldots,h_n$. There are no interval Dirichlet poles there because $\pi^2>d$.
+
+Choose distinct high base grounds $h_{m+1},\ldots,h_r\in(d,d+1)$. After removing the common simple factors at $-\lambda,-g_1,\ldots,-g_m$, the difference of the logarithmic derivatives in (61.8) is holomorphic and $O((1+|s|)^{-3/2})$ on a right vertical line, uniformly in a small complex parameter neighbourhood. The absolutely convergent difference-of-resolvents inversion used in (60.6) therefore supplies a jointly analytic heat-trace extension. At the zero-incidence base, the derivatives with respect to the high grounds are
+$$
+-t_i e^{-h_jt_i},\qquad -(s_u+h_j)^{-2}.
+\tag{61.11}
+$$
+The corresponding $n$ row functions of $h$ are linearly independent, so the high grounds can be chosen so that this Jacobian is invertible.
+
+First use the implicit function theorem to choose $b_A$ and the $m$ low leaf grounds of $A$, with $\varepsilon$ small and positive, so that the $m+1$ roots in (61.1) are exact. Then introduce $x$ for $B$ and solve for $b_B$ and all $r$ leaf grounds using those same $m+1$ root equations and the $n$ equalities in (61.2). The spectral Jacobian has an invertible low-ground diagonal block; its high-ground columns are zero. The remaining block is (61.11), exactly the high-ground Jacobian of §60. Hence the full Jacobian is invertible. At $x=0$ the $B$ branch equals $A$, and for small $x>0$ all masses, lengths, conductivities, densities, and edge topology remain literally unchanged. Only ground conductances move, with the new $x$ at vertex $1$.
+
+For the index, all positive ground-current coordinates are retained. Since $V=r+2$, $E=r+1$, and both candidates have $G>0$, §54 gives
+$$
+\dim\ker L_1=E+G-V=G-1,\qquad
+\mathcal I=V-E-G=1-G,
+$$
+which proves (61.3)--(61.4). This is the actual grounded index; no ground coordinate is discarded and no dynamic vertex is converted into a clamp.
+
+It remains to prove the order of the physical boundary response. At $\varepsilon=0$, $x=0$, and $b=b_*$, differentiating $D_c(-\lambda;0,b(x))=0$ gives
+$$
+b'(0)=-\kappa,\qquad
+\kappa=\frac{K(-\lambda)^2}{P(-\lambda)^2}
+      =1+\frac{b_*}{P(-\lambda)}.
+\tag{61.12}
+$$
+The leaf compensators are decoupled from vertex $1$ at this base. Writing $Z=(N^{-1})_{11}$ for the physical current inverse, its first variation along the branch is
+$$
+Z'_{11}(s)=-Z_{11}(s)^2+\kappa Z_{12}(s)^2
+=-Z_{11}(s)^2\left(
+ 1-\kappa\frac{K(s)^2}{(P(s)+b_*)^2}\right).
+\tag{61.13}
+$$
+For $s\ge0$, $H(s)\ge1$, $K(s)\le1$, $P(s)\ge1$, and $\kappa<1+2b_*<(1+b_*)^2$. Thus (61.13) is strictly negative at every nonnegative shift.
+
+For the full graph, this strict sign persists on every compact shift interval by analytic continuity. For large shifts, the direct $+x$ term dominates the bounded derivatives of the other ground compensators. More explicitly, with $N_{[-1]}$ the deleted-vertex principal block, positivity gives $N_{[-1]}(s)\succeq sI$ for $s>0$, and the Schur inverse yields
+$$
+\left|\frac{Z_{1j}(s)}{Z_{11}(s)}\right|
+\le \frac{K(s)}{s}\qquad(j\ne1).
+\tag{61.14}
+$$
+If $B_0$ bounds the finitely many compensator derivatives in the chosen neighbourhood, then for one fixed design
+$$
+\frac{Z'_{11}(s)}{Z_{11}(s)^2}
+\le -1+\frac{(r+1)B_0K(s)^2}{s^2}
+\le-\frac12
+$$
+for all sufficiently large $s$. Shrinking the parameter neighbourhood gives a uniform $\eta>0$ with
+$-Z'_{11}(s)/Z_{11}(s)^2\ge\eta$ for all $s\ge0$. Integration gives the
+admittance gap $Z_B(s)^{-1}-Z_A(s)^{-1}\ge\eta x$ simultaneously on
+the half-line, which implies (61.5). The compact uniform first variation gives (61.6).
+
