@@ -2863,3 +2863,106 @@ its quantitative control of an actual prefix reset. It neither establishes nor c
 all-real-exponent inequality.
 
 ## 追加锚（本行以下为增补区）
+
+## 449. The signed quadratic prefix split fails at every other real exponent
+
+Use the physical energy (447.2) with ordinary trace and
+$\theta=1/p$ for $p>1$. The two-mode example below tests the
+quadratic split (448.6) at a faithful state and positive temperatures.
+The original sharp hypercontractivity question is Conjecture 3.14
+of Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for
+q-Araki-Woods Ornstein-Uhlenbeck Semigroups*. [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1)
+
+**Proposition 449.1 (Strict failure of the quadratic Taylor lower bound).**
+For every real $p>1$ with $p\ne2$, the two-mode signed model with
+both temperatures $\log4$ has faithful densities arbitrarily close
+to a product prefix reset for which the actual prefix remainder
+is strictly less than its quadratic Taylor term. In the same
+family at $p=2$ the exact split (448.6) holds.
+
+*Proof.* In the ordered two-mode basis $00,01,10,11$ set
+$J_1=e\otimes I$ and $J_2=\operatorname{diag}(1,-1)\otimes e$,
+as in (447.1) with negative commutation sign. For $-1/2<s<2$ let
+
+$$
+N_s=10+5s^2,\qquad
+X_s=\operatorname{diag}(1+2s,1,2-s,2)/\sqrt{N_s},
+\qquad \rho_s=X_s^2 .
+$$
+
+The first-mode root projection in (448.4) sends $X_s$ to
+$Y_s=\operatorname{diag}(1,1,2,2)/\sqrt{N_s}$. Indeed the
+first-mode Gibbs square root is $\operatorname{diag}(1,2)/\sqrt5$,
+and the two prefix blocks of $X_s$ contract against it to
+$\sqrt5 I/\sqrt{N_s}$. Hence $Z_s=X_s-Y_s=
+s\operatorname{diag}(2,0,-1,0)/\sqrt{N_s}$, the projected weight
+is $b_s=10/N_s$, and the reduced source is $\tau=I/2$.
+
+Put $a=2/p$, $c_p=2/[a(2-a)]$, and
+$f_a(u,v)=u^2+v^2-u^av^{2-a}-u^{2-a}v^a$.
+At these temperatures each edge from a zero bit to a one bit
+contributes $4c_pf_a(u,v)/[5N_s]$, with $u$ the zero-bit entry
+of $\sqrt{N_s}X_s$ and $v$ half the one-bit entry. This follows
+from (447.2) since $q_i=1/4$ and the real powers of the root
+give $u^av^{2-a}$ and $u^{2-a}v^a$. The signed jump and its
+adjoint occur together in each mixed trace, so the sign squares
+to one on these diagonal states. The stationary first-mode
+edge contributes zero. The other first-mode edge and the two
+second-mode edges give
+
+$$
+\begin{aligned}
+\mathcal R_p(s)
+&:=N_s[ E_{1,p}(\rho_s)+E_{2,p}(\rho_s)-b_sE_p^W(\tau)]\\
+&=\frac{4c_p}{5}\left[
+ f_a(1+2s,1-s/2)+f_a(1+2s,1/2)+f_a(2-s,1)
+              -5f_a(1,1/2)\right].
+\end{aligned}
+\tag{449.1}
+$$
+
+The last term is the exact second-mode energy of the projection,
+as its two pairs give $f_a(1,1/2)+f_a(2,1)=5f_a(1,1/2)$.
+The Taylor coefficients of (449.1) at zero are
+
+$$
+\begin{aligned}
+\mathcal R_p(s)&=A_p s^2+B_p s^3+O(s^4),\\
+A_p&=10+2c_p[2-a(a-1)2^{a-2}-(2-a)(1-a)2^{-a}],\\
+B_p&=2(1-a)(2^{-a}-2^{a-2}).
+\end{aligned}
+$$
+
+For the first term of (449.1), the coefficients of $s^2,s^3$
+in $f_a(1+2s,1-s/2)$ are $25a(2-a)/4$ and zero.
+For the other varying terms these coefficients follow by
+expanding the powers at $1$ and $2$. The linear terms cancel.
+The coefficient $B_p$ is positive whenever $a\ne1$ since
+$2^{-a}/2^{a-2}=2^{2(1-a)}$. Thus sufficiently small negative
+$s$ give $\mathcal R_p(s)<A_ps^2$. At $a=1$, $f_a(u,v)=(u-v)^2$
+and (449.1) gives $18s^2$ exactly. Any quadratic form of $Z_s$,
+multiplied by $N_s$, would be proportional to $s^2$.
+Moreover $B_p=(\log2)(p-2)^2/2+O((p-2)^3)$ at $p=2$. This
+identifies the obstruction at exponents arbitrarily close to
+two and the vanishing of its first exponent derivative.
+
+For an explicit witness use $p=4$ and $s=-1/10$. Then
+$A_4=(62-5\sqrt2)/3$ and
+
+$$
+\mathcal R_4(-1/10)-A_4/100
+=\frac{27130-5920\sqrt{21}+60125\sqrt2
+             -4160\sqrt{10}-4960\sqrt{210}}{7500}
+< -\frac{156140379317}{750000000000000}<0.
+$$
+
+The rational upper bound follows by enclosing each square root
+between consecutive multiples of $10^{-12}$ and choosing the
+endpoint according to the sign of its coefficient. $\square$
+
+A general real-exponent proof of the finite signed-spin inequality
+(3.54) still requires a bound on the physical mixed-power remainder.
+The example identifies the cubic contribution that any such bound
+must accommodate near this prefix reset.
+
+## 追加锚（本行以下为增补区）
