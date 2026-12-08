@@ -1,0 +1,16 @@
+**Corollary 931.2 (Strict score transfer and common finite-copy comparison).** Under Theorem 931.1, for a label with $\Delta_\ell>0$ and $\|A_\ell-R_\ell\|_1/\sqrt{\Delta_\ell}>a$, one has $\Delta_\ell'>0$ and
+$$
+ \frac{\|A_\ell'-R_\ell'\|_1}{\sqrt{\Delta_\ell'}}
+ \ge\frac{\|A_\ell-R_\ell\|_1}{\sqrt{\Delta_\ell}}-a.
+ \tag{931.28}
+$$
+Thus for every fixed $q\ge0$ and $\eta>0$, every squared score at least $q+\eta$ transfers to a squared score strictly above $q+\eta/2$, in the bounded dimension (931.4). For $k\ge1$ copies, sources and actual returns, separately or together as a fixed label family, admit the common channels $\mathcal C^{\otimes k}$ and $\mathcal J^{\otimes k}$ in both directions with normalized trace error at most
+$$
+ \sqrt{1-\bigl(1-C(r+j^{-2})\bigr)_+^{2k}}.
+ \tag{931.29}
+$$
+
+*Proof.* Isometric decoding preserves trace norm. The triangle inequality in (931.5) makes the compressed residual nonzero under the stated hypothesis. Petz equality therefore excludes $\Delta_\ell'=0$, and $\Delta_\ell'\le\Delta_\ell$ proves (931.28). Choose $a<\sqrt{q+\eta}-\sqrt{q+\eta/2}$. For the decoded experiment use (931.6), multiplicativity of root fidelity, and $\frac12\|\rho-\sigma\|_1\le\sqrt{1-\mathsf F(\rho,\sigma)^2}$. In the compressed experiment sources are exact, and $\mathcal C\mathcal J(R_\ell')=R_\ell'$ because the return is block diagonal between kept space and flag. Fidelity monotonicity gives the same return bound in that direction. Tensoring proves (931.29). $\square$
+
+The removed hypothesis is precisely the source pinching-loss condition of §929 within (931.1)–(931.3). The bounded original main dimension, matched original masses, $r\le K_0s$, compact faithful retained source set, finite label family and isometric decoder remain part of the physical scope. Proposition 927.4 still excludes the individual-eigenvector relative estimate it addresses. Proposition 928.1 still obstructs a dimension bound independent of main rank for isometric residual reconstruction. This theorem supplies no value for the unrestricted global constant $C(2)$.
+

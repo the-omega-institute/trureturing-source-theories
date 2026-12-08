@@ -1,0 +1,6 @@
+## 931. Bounded-main compression with unrestricted source coherence
+
+The prior manuscript is Continuation XII at Theory revision `2d3a56d615bd8ae0c13b14a981a73d27287820d2`. We use the supported amplitude estimate in the proof of §909, Theorem 913.1, the scalar rational approximation of §921, and the absolute compression argument of §§926 and 929. We also use the same-turn §930 derivation in `petz-coherent-source-compression-derivation.txt` as a stated dependency: for every fixed $\nu>0$, arbitrary supported sources with $|P_{HL}|\ge\nu$ admit common projection–erasure compression with environmental dimension at most $2n+8nj+4nm+1$ and decoded residual error $C_\nu(j^{-1/2}+r^{1/4})\sqrt\Delta$. Its reference-selected main space has rank at most $n$. Its construction keeps the original main space, is stable under adding kept environmental directions, and gives the absolute and fidelity bounds stated below. This dependency concerns arbitrary original source coherence. The proof here supplies the missing uniform treatment as $P_{HL}$ tends to zero.
+
+All spaces are finite dimensional, all norms are unnormalized, and logarithms are natural. Retained operators are lifted by the environmental identity. Root fidelity is $\mathsf F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$.
+
