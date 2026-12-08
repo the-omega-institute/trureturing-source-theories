@@ -1,0 +1,13 @@
+**Proposition 991.2 (Any prescribed even order in physical flag coarsening).** For every integer $k\ge1$ there is a retained $(k+2)$-level system with the same three flag probabilities and deterministic coarsening as in Proposition 991.1. The entropy loss removed by the coarsening is
+$$
+\frac{t^{2k+2}}{4(k+1)}+O(t^{2k+4}).
+$$
+Splitting with the original conditional probabilities produces trace error $|\binom{1/2}{k+1}|\,|t|^{k+1}+O(|t|^{k+2})$ between the actual ordinary returns.
+
+*Proof.* Use $Q=I/(k+2)$ and $P=|e_0\rangle\langle e_0|$. Let $X$ be the adjacency matrix of the path $0,\ldots,k$, extended by zero on $e_{k+1}$, and let $Z=|e_k\rangle\langle e_k|-|e_{k+1}\rangle\langle e_{k+1}|$. The conditional references $(I+tH_i)/(k+2)$ with $H_1=X+Z$, $H_2=X-Z$, $H_3=-X$ are faithful for small $|t|$, have trace one and average to $Q$. The merged group has conditional perturbation $X$. Since a path from $0$ to $k$ needs at least $k$ steps and has exactly one walk of that minimal length,
+$$
+(X\pm Z)^j e_0=X^j e_0\quad(0\le j\le k),\qquad
+(X\pm Z)^{k+1}e_0=X^{k+1}e_0\pm e_k .
+$$
+The diagonal unitary alternating signs along the path conjugates $X+Z$ to $-(X-Z)$ and fixes $e_0$. Thus all averaged odd scalar moments vanish. The even moment of order $2j$ is the squared norm of the $j$th vector power applied to $e_0$. At $2k+2$, the two signed perturbations increase its average by one over $X$. The merged group has weight $1/2$, so the log series gives the first formula. The square-root series has first vector difference $\pm\binom{1/2}{k+1}t^{k+1}e_k$. This vector is orthogonal to $e_0$ and its linear contribution to the pure-state difference has trace norm $2|\binom{1/2}{k+1}|\,|t|^{k+1}$. Multiplication by the group's total weight gives the second formula. $\square$
+
