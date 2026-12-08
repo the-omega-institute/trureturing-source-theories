@@ -1,0 +1,26 @@
+**Lemma 446.1 (sharp leading logarithm for one faithful reference).**
+Fix $0<\epsilon\le1/2$, let $\theta\in[\epsilon,1-\epsilon]$, and take $A\ge0$, $N>0$ on the same finite-dimensional space.
+Use $0\log0=0$ and define the unnormalized quantities
+
+$$
+\begin{aligned}
+\mathcal D(A\Vert N)&=\operatorname{Tr}A(\log A-\log N)-\operatorname{Tr}A+\operatorname{Tr}N,\\
+\mathcal G_\theta(A,N)&=\operatorname{Tr}A+\operatorname{Tr}N-\operatorname{Tr}A^\theta N^{1-\theta}-\operatorname{Tr}A^{1-\theta}N^\theta.
+\end{aligned}
+\tag{446.1}
+$$
+
+Both are nonnegative. If $\|A\|/\lambda_{\min}(N)\le e^{H_\beta}$, $0\le H_\beta=O(\beta)$ and $\beta\to\infty$, then
+$\mathcal D(A\Vert N)\le[H_\beta+O_\epsilon(1+\log\beta)]\mathcal G_\theta(A,N)$.
+The error constant may also depend on the fixed bound for $H_\beta/\beta$; the leading coefficient of $H_\beta$ is one.
+
+**Proof.** Put $f(x)=x\log x-x+1$, $f(0)=1$, and $\phi_\theta(x)=(x^\theta-1)(x^{1-\theta}-1)$.
+The scalar bound underlying (445.28) gives $f(x)\le C_\epsilon[1+\log_+x]\phi_\theta(x)$.
+Indeed the ratio is uniformly bounded on $[0,2]$, with limits $1$ at zero and $[2\theta(1-\theta)]^{-1}$ at one; for $x\ge2$, $\phi_\theta(x)\ge(1-2^{-\epsilon})^2x$.
+On $0\le x\le B_\beta=\beta^{2/\epsilon}$ this costs $O_\epsilon(1+\log\beta)$.
+For $B_\beta\le x\le e^{H_\beta}$, $\phi_\theta(x)=x(1-x^{-\theta})(1-x^{-(1-\theta)})\ge x(1-\beta^{-2})^2$ and $f(x)\le x\log x\le H_\beta x$.
+Thus the ratio on the entire interval is at most $H_\beta+O_\epsilon(1+\log\beta)$.
+Diagonalize $A$ and $N$ separately and sum this scalar inequality at $x=a_u/n_v$ with weights $n_v|\langle u,v\rangle|^2$.
+The sums are exactly (446.1), proving the assertion also for singular $A$ and unequal traces.
+For scalar $x\to\infty$, $f(x)/\phi_\theta(x)\sim\log x$ uniformly in the stated exponents, so the leading constant is sharp. $\square$
+

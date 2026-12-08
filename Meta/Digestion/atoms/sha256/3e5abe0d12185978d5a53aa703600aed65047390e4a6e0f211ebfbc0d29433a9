@@ -1,0 +1,7 @@
+## 446. A quadratic mixed remainder and every fixed fast slope above $\mu/2$
+
+This append uses §445 of Theory VII at revision 84512e41320a005bab0ef86a57c2313c35bf60d3.
+The mixed-trace estimate uses the actual high spectral root and the displaced occupation fields from the physical deficit. Independent Codex CLI review supplied the quadratic mixed estimate and the Gibbs endpoint example.
+The physical functional and sharp coefficient retain §445's attribution to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, Remark 3.15, (3.54)–(3.55), [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+The extension below is repo-derived. All earlier manuscript bytes, numbering, authorship and source licenses are preserved.
+
