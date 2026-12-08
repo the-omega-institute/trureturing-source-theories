@@ -1,0 +1,108 @@
+### 66.5. Global recovery, the cofactor cost and the dimension bound
+
+*Proof of Theorem 66.1.* Lemma 66.4 makes every matrix (66.21)
+invertible, with one threshold valid for all ground segments in
+the box. Exact line integration gives
+
+$$
+F_\varepsilon(g)-F_\varepsilon(h)
+ =-\overline J_\varepsilon(g,h)(g-h).
+\tag{66.25}
+$$
+
+Hence the map is injective. The same estimates, or continuity
+and compactness of $C\times C$, bound the inverse norms uniformly
+for each fixed small $\varepsilon$. The forward Lipschitz bound
+follows by bounding $DF_\varepsilon$ on the box. This proves the
+global bi-Lipschitz assertion; invertibility of individual
+Jacobians alone would not have established (66.25)'s lower bound.
+
+To compute its sharp logarithmic inverse constant, set
+
+$$
+x_j=d_j^2,\qquad b_i=1/a_i,\qquad
+S=\sum_{i=1}^n x_i b_i,
+\tag{66.26}
+$$
+
+and let $S_{ij}$ be the sorted cost after deleting row $i$ and
+column $j$. For $n=1$ the empty cost is zero and the empty
+determinant is one. By (66.23), the determinant and each cofactor
+have logarithmic costs $S$ and $S_{ij}$ respectively, uniformly
+over all segments. Polynomial powers of $\varepsilon$ and fixed
+nonzero factors contribute zero after multiplying their logarithms
+by $\varepsilon$. Since the cofactor deleting row $i$ and column
+$j$ gives inverse entry $(j,i)$,
+
+$$
+\varepsilon\log
+ \bigl|(\overline J_\varepsilon(g,h)^{-1})_{ji}\bigr|
+ \longrightarrow E_{ij}:=S-S_{ij}.
+\tag{66.27}
+$$
+
+The finite-dimensional norm has exponent $\max_{i,j}E_{ij}$,
+since its largest entry bounds it above and below up to fixed
+dimension constants. Direct cancellation of the retained sorted
+terms gives the exact formulas
+
+$$
+E_{ij}=\begin{cases}
+ x_i b_i+\displaystyle\sum_{k=i+1}^{j}(x_k-x_{k-1})b_k,
+                                      &i\le j,\\[4pt]
+ x_i b_i+\displaystyle\sum_{k=j}^{i-1}(x_k-x_{k+1})b_k,
+                                      &i>j.
+\end{cases}
+\tag{66.28}
+$$
+
+For example, when $i\le j$, deleting the row and column shifts
+the columns $i,\ldots,j-1$ to rows $i+1,\ldots,j$;
+subtracting those terms from $S$ gives the first line. When
+$i>j$ the columns $j+1,\ldots,i$ shift to the preceding rows,
+giving the second line. This derivation allows $x$ ties.
+
+For fixed $i$, $E_{ij}$ is nondecreasing as $j$ increases:
+before $j=i$ the successive increment is
+$(x_{j+1}-x_j)b_j$, and from $j=i$ onwards it is
+$(x_{j+1}-x_j)b_{j+1}$. Thus a maximum occurs at $j=n$.
+For $i\ge2$,
+
+$$
+E_{i-1,n}-E_{i,n}=x_{i-1}(b_{i-1}-b_i)\ge0.
+\tag{66.29}
+$$
+
+A maximum therefore occurs at $(i,j)=(1,n)$ and equals
+$x_1b_1+\sum_{j=2}^n(x_j-x_{j-1})b_j$, exactly the right
+side of (66.4). Ties may give further maximizers but do not change
+the maximum.
+
+Equations (66.25)–(66.27), uniformly over segments, give the upper
+bound for $\varepsilon\log\mathcal L_\varepsilon$ with this
+exponent. For the matching lower bound, fix any interior ground
+vector. An arbitrarily short displacement in a smallest singular
+direction of its actual derivative stays inside $C$ and gives,
+in the limit of its length, inverse ratio
+$\|DF_\varepsilon(g)^{-1}\|_2$. Lemma 66.4 and the same cofactor
+calculation give precisely the exponent above for this derivative.
+Thus the sharp constant has the limit (66.4), for each modality.
+
+Finally suppose a continuous injection from $C$ into
+$\mathbb R^r$, $r<n$, existed. Restrict to its nonempty open
+interior and pad the observation map by $n-r$ zero coordinates.
+Invariance of domain would make its image open in $\mathbb R^n$,
+while that image lies in a proper coordinate subspace. This is
+impossible. The dimension claim is about continuous scalar
+observation maps, with no assertion about discontinuous encodings
+or arbitrary adaptive information policies. $\square$
+
+If $n=1$ and the only unknown is $o$, the exponent in (66.4) is
+zero. The inverse constants still have polynomial costs, of orders
+$\varepsilon^{-1}$ and $\varepsilon^{-2}$ in the two modalities,
+by Lemma 66.3. If at least one unknown is remote, the displayed
+exponent is strictly positive. A positive-distance tie contributes
+no new increment to $d_j^2-d_{j-1}^2$, while its different hop
+count affects the nonzero polynomial prefactor. The theorem
+specifies the logarithmic exponent, not that prefactor.
+

@@ -883,3 +883,901 @@ acceptance. Publication placement and repository checks are not
 represented as completed by this draft.
 
 ## 追加锚（本行以下为增补区）
+
+## 66. Exactly n early one-port heat ages on a fixed graph, with sharp inverse cost
+
+This batch appends to this continuation at Theory commit
+<code>d42439ed92d0bada49df62728e95d8b5a697595a</code>.
+It keeps the physical model of
+[§63](METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md#63-physical-heat-recovery-on-a-fixed-metric-graph-with-finite-robin-grounds)
+and adds global recovery of finitely many unknown grounds from one
+physical port. The graph is fixed before choosing the early ages.
+The main result is an exact dimension-optimal deterministic design,
+for both instantaneous and cumulative heat, with a sharp logarithmic
+inverse constant. The generic finite-age consequence of complete-curve
+identifiability is included in §66.7 as a companion.
+
+Theorem 63.2 uses all vertex self-responses at one age; Theorem 63.6
+uses one endpoint on its particular one-dimensional calibrated path.
+Theorem 64.1 and Theorem 65.1 instead select a graph after a prescribed
+finite design and construct target-changing aliases. Theorem 65.7 is
+local two-age recovery on a fixed interval, for a first age and a
+nonexceptional later age. The result below gives global compact-box
+recovery on every fixed graph satisfying an explicit distance-and-hop
+condition. These different quantifiers are compatible; none of the
+antecedent statements is replaced.
+
+### 66.1. Physical experiment and the sharp deterministic design
+
+Fix a finite connected labelled compact metric graph, allowing loops
+and parallel edges. Every edge has fixed length $\ell_e>0$,
+conductivity $c_e>0$ and density $\rho_e>0$, and every vertex has a
+fixed positive dynamic mass $m_v$. Use the Hilbert space, matching
+form domain and generator of (63.1)–(63.3), equivalently (65.1).
+Only the grounds at a specified set $U=\{v_1,\ldots,v_n\}$ of $n\ge1$
+distinct vertices are unknown. All other grounds are fixed, finite
+and nonnegative. Choose one observed vertex $o$, which may belong
+to $U$. With $b_v$ having vertex coordinate $1/m_v$ and zero
+elsewhere, the physical readings are
+
+$$
+\begin{aligned}
+f_g(t)&=K_g(t;o,o)=\langle b_o,e^{-tA_g}b_o\rangle,\
+W_g(t)&=\int_0^t f_g(u)\,du,\
+Z_g(s;v,w)&=\langle b_v,(A_g+s)^{-1}b_w\rangle
+             =(N_g(s)^{-1})_{vw}.
+\end{aligned}
+\tag{66.1}
+$$
+
+No mass normalization or finite-network heat replacement is made.
+In particular $K_g(0;v,w)=\delta_{vw}/m_v$, and every distributed
+interval mode remains in the experiment.
+
+Put $L_e=\ell_e\sqrt{\rho_e/c_e}$ and $\gamma_e=\sqrt{c_e\rho_e}$.
+For each vertex $v$, let $d_v$ be the minimum of $\sum_{e\in P}L_e$
+over paths from $o$ to $v$, and let $k_v$ be the fewest edges in
+any path attaining that minimum. Set $(d_o,k_o)=(0,0)$. Positive
+edge lengths imply that a shortest nontrivial path has no loop or
+repeated vertex, although there may be several such paths and
+parallel-edge choices.
+
+**Theorem 66.1 (Exactly n deterministic early readings and their sharp inverse exponent).**
+Suppose the pairs $(d_v,k_v)$, $v\in U$, are pairwise distinct.
+Index $U$ in increasing lexicographic order, so $d_1\le\cdots\le d_n$,
+and, within each distance tie, $k_j$ strictly increases. Fix any
+numbers $0<a_1<\cdots<a_n$ and any full-dimensional compact box
+$C=\prod_{j=1}^n[\underline g_j,\overline g_j]\subset[0,\infty)^n$,
+with finite bounds and $\underline g_j<\overline g_j$.
+There exists $\varepsilon_0>0$, depending on this graph, box and
+chosen $a_i$, such that, for every $0<\varepsilon<\varepsilon_0$,
+each of the two maps
+
+$$
+F^{\mathrm I}_\varepsilon(g)
+   =(f_g(a_i\varepsilon))_{i=1}^n,
+\qquad
+F^{\mathrm C}_\varepsilon(g)
+   =(W_g(a_i\varepsilon))_{i=1}^n
+\tag{66.2}
+$$
+
+is a global bi-Lipschitz embedding of $C$ into $\mathbb R^n$.
+The ages are deterministic and independent of the unknown $g$.
+No numerical formula for $\varepsilon_0$ is asserted.
+For either modality $\nu\in\{\mathrm I,\mathrm C\}$, define the
+sharp inverse Euclidean Lipschitz constant by
+
+$$
+\mathcal L^\nu_\varepsilon
+ =\sup_{\substack{g,h\in C\\g\ne h}}
+ \frac{\|g-h\|_2}
+      {\|F^\nu_\varepsilon(g)-F^\nu_\varepsilon(h)\|_2}.
+\tag{66.3}
+$$
+
+Then both constants obey the exact limit
+
+$$
+\lim_{\varepsilon\downarrow0}
+ \varepsilon\log\mathcal L^\nu_\varepsilon
+ =\frac{d_1^2}{a_1}
+   +\sum_{j=2}^n\frac{d_j^2-d_{j-1}^2}{a_j}.
+\tag{66.4}
+$$
+
+Fewer than $n$ continuous real scalar coordinates cannot identify
+all grounds on $C$. Thus each separate design in (66.2) attains
+the minimal continuous scalar information count. The assertion
+does not require $2n$ readings by combining the modalities.
+
+We prove the theorem in §§66.2–66.5. Repeated distances are permitted;
+the hop condition supplies the additional polynomial separation.
+The limit describes small-age ill-conditioning on the fixed graph,
+not a uniform inverse constant across graphs or a small-noise
+minimax exponent of the kind in (63.17).
+
+### 66.2. A uniform complex walk expansion with dynamic masses
+
+We use the complexified physical space. The square root is principal:
+for $\operatorname{Re}s>0$, write $z=\sqrt s$, so
+$|\arg z|<\pi/4$ and $\operatorname{Re}z\ge |s|^{1/2}/\sqrt2$.
+The estimates below are uniform throughout
+$\operatorname{Re}s\ge1$, $|s|\to\infty$, including vertical lines
+arbitrarily close in angle to the imaginary axis. No continuation
+to a larger resolvent sector is assumed.
+
+**Lemma 66.2 (Shortest distance, minimal hop count and positive coefficient).**
+For each vertex $v$ and each compact ground set,
+
+$$
+Z_g(s;o,v)=C_v s^{-1-k_v/2}e^{-d_v\sqrt s}
+                 \bigl(1+O(|s|^{-1/2})\bigr),
+\qquad \operatorname{Re}s\ge1,
+\tag{66.5}
+$$
+
+uniformly in the ground vector as $|s|\to\infty$.
+For signed grounds the same assertion concerns sufficiently large
+$|s|$ in this region. The coefficient is independent of all grounds:
+
+$$
+C_v=\sum_{\substack{P=(w_0=o,e_1,w_1,\ldots,e_{k_v},w_{k_v}=v)\\
+                L(P)=d_v}}
+       \frac{\prod_{r=1}^{k_v}2\gamma_{e_r}}
+            {\prod_{r=0}^{k_v}m_{w_r}}>0.
+\tag{66.6}
+$$
+
+The sum is over shortest paths with exactly $k_v$ edges,
+distinguishing parallel edges. For $v=o$ it is the zero-edge path,
+giving $C_o=1/m_o$.
+
+*Proof.* Exact interval elimination, as in (63.3), gives an edge
+matrix $\gamma_e z\left(\begin{smallmatrix}\coth(L_ez)&-\operatorname{csch}(L_ez)\\-\operatorname{csch}(L_ez)&\coth(L_ez)\end{smallmatrix}\right)$.
+For a non-loop edge its off-diagonal algebraic magnitude is
+
+$$
+J_e(s)=\gamma_e z\operatorname{csch}(L_ez)
+ =2\gamma_e z e^{-L_ez}
+       \bigl(1+O(e^{-2L_e\operatorname{Re}z})\bigr).
+\tag{66.7}
+$$
+
+Here “magnitude” names the negative off-diagonal coefficient before
+taking an absolute value; $J_e(s)$ itself is complex. A loop has
+both ends at the same vertex and contributes only the diagonal
+$2\gamma_e z\tanh(L_ez/2)$. Assemble $N_g=D_g-J$, taking all
+diagonal terms into $D_g$ and summing the non-loop off-diagonal
+coefficients in $J$. Uniformly on the stated region and compact
+ground sets,
+
+$$
+D_{g,v}(s)=m_vs+O(|s|^{1/2}+1),\qquad
+D_{g,v}(s)^{-1}=(m_vs)^{-1}\bigl(1+O(|s|^{-1/2})\bigr).
+\tag{66.8}
+$$
+
+The expansions of the hyperbolic functions follow directly from
+their convergent geometric series since $\operatorname{Re}z$
+grows uniformly. Thus $\|D_g^{-1}J\|=O(|s|^{-1/2})$, and
+
+$$
+N_g^{-1}=\sum_{q=0}^\infty(D_g^{-1}J)^qD_g^{-1}
+\tag{66.9}
+$$
+
+converges absolutely. Each entry is a sum over walks using
+individual non-loop edges. A fixed $q$-edge walk of thermal length
+$L(P)$ has leading term
+
+$$
+\frac{\prod_{e\in P}2\gamma_e}
+     {\prod_{w\text{ visited in }P}m_w}
+ s^{-1-q/2}e^{-L(P)\sqrt s},
+\tag{66.10}
+$$
+
+with vertex visits counted with multiplicity. Its relative error is
+$O(|s|^{-1/2})$ for each fixed walk. For all walks, bounds from
+(66.7)–(66.8) give
+$C|s|^{-1}(C|s|^{-1/2})^q e^{-L(P)\operatorname{Re}\sqrt s}$,
+and their number is at most exponential in $q$.
+Every $o$–$v$ walk has $L(P)\ge d_v$. Summing all $q>k_v$
+therefore gives
+
+$$
+O\!\left(|s|^{-1-(k_v+1)/2}
+             e^{-d_v\operatorname{Re}\sqrt s}\right).
+\tag{66.11}
+$$
+
+Among the finitely many walks with $q\le k_v$, every walk other
+than those in (66.6) has a strictly greater thermal length.
+Their exponential gap absorbs any fixed difference of powers of
+$|s|$, uniformly in this right half-plane. The leading paths have
+the identical complex factor $s^{-1-k_v/2}e^{-d_v\sqrt s}$;
+their positive real coefficients add. The error bound (66.11)
+is relative to the absolute value of this nonzero factor, which
+justifies the complex relative estimate in (66.5). There is no
+cancellation assumption about complex paths. $\square$
+
+### 66.3. Actual instantaneous derivatives and their Bromwich saddle
+
+**Lemma 66.3 (Uniform physical small-age derivative laws).**
+Define $D_v(t;g)=-\partial_{g_v}f_g(t)$ and
+$H_v(t;g)=-\partial_{g_v}W_g(t)$. For $d_v>0$, put
+
+$$
+p_v=\frac52+2k_v,\qquad
+B_v=\frac{C_v^2}{\sqrt{\pi d_v}\,d_v^{p_v}}.
+\tag{66.12}
+$$
+
+Then, uniformly on every compact ground box,
+
+$$
+\begin{aligned}
+D_v(t;g)&=B_vt^{p_v}e^{-d_v^2/t}(1+o(1)),\
+H_v(t;g)&=\frac{B_v}{d_v^2}t^{p_v+2}e^{-d_v^2/t}(1+o(1)),
+                         &&t\downarrow0.
+\end{aligned}
+\tag{66.13}
+$$
+
+At the observed vertex the corresponding laws are
+$D_o(t;g)=t/m_o^2\,(1+o(1))$ and
+$H_o(t;g)=t^2/(2m_o^2)\,(1+o(1))$.
+
+*Proof.* The bounded ground perturbation is
+$V_h=\sum_{v\in U}h_v\langle b_v,\,\cdot\,\rangle b_v$.
+Duhamel differentiation, with the physical normalization of
+(63.7)–(63.8), gives
+
+$$
+\begin{aligned}
+D_v(t;g)&=\int_0^t K_g(t-u;o,v)K_g(u;v,o)\,du,\
+\int_0^\infty e^{-st}D_v(t;g)\,dt&=Z_g(s;o,v)^2,\
+H_v(t;g)&=\int_0^tD_v(u;g)\,du.
+\end{aligned}
+\tag{66.14}
+$$
+
+These are derivatives in a ground parameter, not time derivatives.
+The first integral is continuous and of at most exponential order,
+uniformly on compact ground sets, including signed ones. For
+nonnegative grounds the generator is nonnegative; a compact signed
+family has a common finite lower bound by bounded perturbation.
+For real $g$ the spectral semigroup is holomorphic in the actual
+time sector $|\arg t|<\pi/2$, with the usual uniform bounds on
+compact subsets or closed smaller sectors after a common shift.
+Only positive real time is needed in the saddle calculation.
+
+Fix $d=d_v>0$, $k=k_v$ and let $x=d/t$, $s_0=x^2$.
+For sufficiently small $t$, this line lies to the right of the
+common spectral growth bound. By (66.5), the Fourier transform of
+the continuous causal function $e^{-s_0t}D_v(t;g)$ is integrable.
+Fourier inversion gives the genuine absolutely convergent Bromwich
+integral
+
+$$
+D_v(t;g)=\frac1{2\pi}\int_{\mathbb R}
+          e^{(x^2+iy)t}Z_g(x^2+iy;o,v)^2\,dy.
+\tag{66.15}
+$$
+
+It inverts the actual distributed-edge heat derivative. Set
+$y=x^{3/2}u$. For each fixed $u$,
+
+$$
+\sqrt{x^2+ix^{3/2}u}
+ =x+\frac{i\sqrt x\,u}{2}+\frac{u^2}{8}
+       +O(x^{-1/2}|u|^3).
+\tag{66.16}
+$$
+
+The imaginary linear term in $-2d\sqrt s$ cancels $iyt$.
+After taking out $C_v^2x^{-5/2-2k}e^{-d^2/t}$, including
+the factor $dy=x^{3/2}du$, the integrand tends to
+$e^{-du^2/4}/(2\pi)$, uniformly in $g$ for each bounded $u$.
+
+For a global domination, set
+$r=|y|/x^2$ and
+$\Phi(r)=\sqrt{(\sqrt{1+r^2}+1)/2}-1$.
+There is a constant $c>0$ such that
+$\Phi(r)\ge cr^2$ on $[0,1]$ and
+$\Phi(r)\ge c\sqrt r$ on $[1,\infty)$: the quotient limits
+at zero and infinity are positive, and the intervening quotients
+are continuous and positive. Since
+$\operatorname{Re}\sqrt{x^2+iy}-x=x\Phi(r)$, for $x\ge1$ this yields
+
+$$
+\operatorname{Re}\sqrt{x^2+ix^{3/2}u}-x
+ \ge\begin{cases}
+ c u^2,& |y|\le x^2,\\
+ c\sqrt{|u|},& |y|\ge x^2.
+ \end{cases}
+\tag{66.17}
+$$
+
+In the second case the direct bound is
+$cx^{3/4}\sqrt{|u|}$, which is stronger. The normalized
+polynomial factor has modulus
+$|(s/x^2)^{-2-k}|\le1$. The complex relative error in (66.5)
+is bounded uniformly on the entire line, tending to zero as
+$x\to\infty$. Thus a constant times
+$e^{-c_d u^2}+e^{-c_d\sqrt{|u|}}$ is an integrable majorant,
+independent of $g$ and large $x$. Uniform dominated convergence
+in (66.15) proves
+
+$$
+D_v(t;g)\sim C_v^2x^{-5/2-2k}e^{-d^2/t}
+       \frac1{2\pi}\int_{\mathbb R}e^{-du^2/4}\,du
+ =\frac{C_v^2}{\sqrt{\pi d}}
+       (t/d)^{5/2+2k}e^{-d^2/t}.
+\tag{66.18}
+$$
+
+This supplies both the actual density law and its constant;
+a logarithmic Tauberian law for a cumulative reading alone would
+not supply this step.
+
+Integration of the uniform equivalent uses
+$\int_0^t u^p e^{-d^2/u}\,du\sim t^{p+2}e^{-d^2/t}/d^2$,
+obtained by substituting $y=d^2/u$ in the exponential tail.
+It proves the second line of (66.13). For $v=o$, strong continuity
+on the finite-dimensional vertex range gives
+$K_g(u;o,o)\to1/m_o$ uniformly in $g$ as $u\downarrow0$.
+Uniformity follows from a compact parameter covering and the
+bounded-perturbation norm estimate, with a common exponential
+factor for signed grounds. Substitute $u=t\theta$ in (66.14)
+and integrate; this gives both asserted root laws. $\square$
+
+### 66.4. All sorted minors and all segment averages at once
+
+For a fixed modality, define positive constants $\beta_j$ and powers
+$q_j$ by
+
+$$
+\begin{array}{c|cc|cc}
+ &\beta_j^{\mathrm I}&q_j^{\mathrm I}
+ &\beta_j^{\mathrm C}&q_j^{\mathrm C}\\ \hline
+ d_j>0&B_j&5/2+2k_j&B_j/d_j^2&9/2+2k_j\\
+ v_j=o&m_o^{-2}&1&(2m_o^2)^{-1}&2
+\end{array}
+\tag{66.19}
+$$
+
+The second row occurs at most once, since only $o$ has distance
+zero. Within every positive-distance tie block the powers $q_j$
+are strictly increasing. For either modality the sign-reversed
+sample Jacobian $J_\varepsilon(g)=-DF_\varepsilon(g)$ satisfies
+
+$$
+(J_\varepsilon(g))_{ij}
+ =\beta_j a_i^{q_j}\varepsilon^{q_j}
+       e^{-d_j^2/(a_i\varepsilon)}(1+o(1)),
+\tag{66.20}
+$$
+
+with the error uniform in $g\in C$.
+
+**Lemma 66.4 (Noncancelling tie blocks, uniformly over segments).**
+Let
+
+$$
+\overline J_\varepsilon(g,h)
+  =\int_0^1J_\varepsilon(h+\theta(g-h))\,d\theta,
+\qquad g,h\in C.
+\tag{66.21}
+$$
+
+Every square minor of $J_\varepsilon(g)$ and of every matrix
+(66.21), with retained rows and columns in their original orders,
+has a nonzero leading term, simultaneously for sufficiently small
+$\varepsilon$. More precisely, retain rows
+$i_1<\cdots<i_r$ and columns $j_1<\cdots<j_r$, and put
+
+$$
+T=\sum_{\ell=1}^r\frac{d_{j_\ell}^2}{a_{i_\ell}}.
+\tag{66.22}
+$$
+
+Then the minor is
+
+$$
+\left(\prod_{\ell=1}^r\beta_{j_\ell}
+                    \varepsilon^{q_{j_\ell}}\right)
+ e^{-T/\varepsilon}\bigl(V+o(1)\bigr),
+\qquad V\ne0,
+\tag{66.23}
+$$
+
+where $V$ depends only on the retained rows, columns and modality.
+The error is uniform over all $g,h\in C$. The same statement holds
+for the actual Jacobians.
+
+*Proof.* Averaging (66.20) preserves its relative error bound,
+since its leading factor is independent of the ground vector and
+the integration interval has mass one. Write $x_\ell=d_{j_\ell}^2$
+and $b_\ell=1/a_{i_\ell}$; the $x_\ell$ are nondecreasing and the
+$b_\ell$ strictly decreasing. If a permutation places $x'>x$ in
+an earlier row and $x$ in a later row, exchanging them decreases
+the cost by $(x'-x)(b_{\mathrm{earlier}}-b_{\mathrm{later}})>0$.
+Consequently the minimum cost is the sorted pairing (66.22).
+Its only ties are permutations within equal-distance column
+blocks. Each such block is assigned the corresponding consecutive
+list of retained rows.
+
+Expand the determinant and factor the product and exponential in
+(66.23). Every nonminimal permutation has a fixed strictly positive
+cost gap, so its normalized contribution tends to zero, uniformly.
+The sum over the minimum-cost permutations is the product, over
+the equal-distance blocks, of the generalized Vandermonde factors
+
+$$
+\det\bigl(a_{i_\ell}^{\,q_{j_m}}\bigr)_{\ell,m\text{ in that block}}.
+\tag{66.24}
+$$
+
+A singleton contributes its one positive entry. In a larger block
+both its positive nodes and its powers are distinct and ordered.
+Such a determinant cannot vanish. Indeed a nontrivial combination
+of $r$ distinct real powers has at most $r-1$ distinct positive
+zeros: divide by the smallest power, differentiate, apply induction
+to the at most $r-1$ remaining distinct powers, and use Rolle's
+theorem. If the derivative vanishes identically, the divided
+combination is a nonzero constant and has no zeros. Singularity
+of (66.24) would give $r$ distinct positive zeros, a contradiction.
+
+Thus the finite sum of minimal permutations has the nonzero
+coefficient $V$, even when no single permutation dominates it.
+The entrywise uniform relative errors perturb this coefficient by
+$o(1)$; they cannot cancel it for sufficiently small $\varepsilon$.
+There are only finitely many minors and two modalities. Take a
+common threshold for all of them and all segments. $\square$
+
+### 66.5. Global recovery, the cofactor cost and the dimension bound
+
+*Proof of Theorem 66.1.* Lemma 66.4 makes every matrix (66.21)
+invertible, with one threshold valid for all ground segments in
+the box. Exact line integration gives
+
+$$
+F_\varepsilon(g)-F_\varepsilon(h)
+ =-\overline J_\varepsilon(g,h)(g-h).
+\tag{66.25}
+$$
+
+Hence the map is injective. The same estimates, or continuity
+and compactness of $C\times C$, bound the inverse norms uniformly
+for each fixed small $\varepsilon$. The forward Lipschitz bound
+follows by bounding $DF_\varepsilon$ on the box. This proves the
+global bi-Lipschitz assertion; invertibility of individual
+Jacobians alone would not have established (66.25)'s lower bound.
+
+To compute its sharp logarithmic inverse constant, set
+
+$$
+x_j=d_j^2,\qquad b_i=1/a_i,\qquad
+S=\sum_{i=1}^n x_i b_i,
+\tag{66.26}
+$$
+
+and let $S_{ij}$ be the sorted cost after deleting row $i$ and
+column $j$. For $n=1$ the empty cost is zero and the empty
+determinant is one. By (66.23), the determinant and each cofactor
+have logarithmic costs $S$ and $S_{ij}$ respectively, uniformly
+over all segments. Polynomial powers of $\varepsilon$ and fixed
+nonzero factors contribute zero after multiplying their logarithms
+by $\varepsilon$. Since the cofactor deleting row $i$ and column
+$j$ gives inverse entry $(j,i)$,
+
+$$
+\varepsilon\log
+ \bigl|(\overline J_\varepsilon(g,h)^{-1})_{ji}\bigr|
+ \longrightarrow E_{ij}:=S-S_{ij}.
+\tag{66.27}
+$$
+
+The finite-dimensional norm has exponent $\max_{i,j}E_{ij}$,
+since its largest entry bounds it above and below up to fixed
+dimension constants. Direct cancellation of the retained sorted
+terms gives the exact formulas
+
+$$
+E_{ij}=\begin{cases}
+ x_i b_i+\displaystyle\sum_{k=i+1}^{j}(x_k-x_{k-1})b_k,
+                                      &i\le j,\\[4pt]
+ x_i b_i+\displaystyle\sum_{k=j}^{i-1}(x_k-x_{k+1})b_k,
+                                      &i>j.
+\end{cases}
+\tag{66.28}
+$$
+
+For example, when $i\le j$, deleting the row and column shifts
+the columns $i,\ldots,j-1$ to rows $i+1,\ldots,j$;
+subtracting those terms from $S$ gives the first line. When
+$i>j$ the columns $j+1,\ldots,i$ shift to the preceding rows,
+giving the second line. This derivation allows $x$ ties.
+
+For fixed $i$, $E_{ij}$ is nondecreasing as $j$ increases:
+before $j=i$ the successive increment is
+$(x_{j+1}-x_j)b_j$, and from $j=i$ onwards it is
+$(x_{j+1}-x_j)b_{j+1}$. Thus a maximum occurs at $j=n$.
+For $i\ge2$,
+
+$$
+E_{i-1,n}-E_{i,n}=x_{i-1}(b_{i-1}-b_i)\ge0.
+\tag{66.29}
+$$
+
+A maximum therefore occurs at $(i,j)=(1,n)$ and equals
+$x_1b_1+\sum_{j=2}^n(x_j-x_{j-1})b_j$, exactly the right
+side of (66.4). Ties may give further maximizers but do not change
+the maximum.
+
+Equations (66.25)–(66.27), uniformly over segments, give the upper
+bound for $\varepsilon\log\mathcal L_\varepsilon$ with this
+exponent. For the matching lower bound, fix any interior ground
+vector. An arbitrarily short displacement in a smallest singular
+direction of its actual derivative stays inside $C$ and gives,
+in the limit of its length, inverse ratio
+$\|DF_\varepsilon(g)^{-1}\|_2$. Lemma 66.4 and the same cofactor
+calculation give precisely the exponent above for this derivative.
+Thus the sharp constant has the limit (66.4), for each modality.
+
+Finally suppose a continuous injection from $C$ into
+$\mathbb R^r$, $r<n$, existed. Restrict to its nonempty open
+interior and pad the observation map by $n-r$ zero coordinates.
+Invariance of domain would make its image open in $\mathbb R^n$,
+while that image lies in a proper coordinate subspace. This is
+impossible. The dimension claim is about continuous scalar
+observation maps, with no assertion about discontinuous encodings
+or arbitrary adaptive information policies. $\square$
+
+If $n=1$ and the only unknown is $o$, the exponent in (66.4) is
+zero. The inverse constants still have polynomial costs, of orders
+$\varepsilon^{-1}$ and $\varepsilon^{-2}$ in the two modalities,
+by Lemma 66.3. If at least one unknown is remote, the displayed
+exponent is strictly positive. A positive-distance tie contributes
+no new increment to $d_j^2-d_{j-1}^2$, while its different hop
+count affects the nonzero polynomial prefactor. The theorem
+specifies the logarithmic exponent, not that prefactor.
+
+### 66.6. Complete-curve identification and immersion
+
+**Proposition 66.5 (Fixed-graph all-time uniqueness).**
+Under the distance-and-hop hypothesis of Theorem 66.1, the full
+scalar curve $f_g(t)$, $t>0$, identifies $g$ globally and its
+parameter differential has zero kernel at every $g$. Both statements
+hold on all of $\mathbb R^n$ if signed grounds are admitted as
+bounded perturbations. Equality on any nonempty open positive-age
+interval already implies equality of the grounds.
+
+*Proof.* For signed grounds the operator remains self-adjoint and
+bounded below. For every fixed pair of ground vectors and sufficiently
+large real $s$, inverse-matrix differentiation and the resolvent
+identity give
+
+$$
+\begin{aligned}
+Z_g(s;o,o)-Z_h(s;o,o)
+ &=\sum_{v\in U}(h_v-g_v)Z_g(s;o,v)Z_h(s;v,o),\
+\partial_{g_v}Z_g(s;o,o)&=-Z_g(s;o,v)^2.
+\end{aligned}
+\tag{66.30}
+$$
+
+If $g\ne h$, choose the unique lexicographically smallest
+$(d_v,k_v)$ with $h_v-g_v\ne0$. By Lemma 66.2 its term has
+leading factor
+$(h_v-g_v)C_v^2s^{-2-k_v}e^{-2d_v\sqrt s}$.
+Any term with greater distance is exponentially smaller, and any
+term with the same distance and larger hop count is smaller by a
+power of $s$. The combination is therefore nonzero. The identical
+argument applied to $\sum_v\xi_vZ_g(s;o,v)^2$ proves that it
+cannot vanish identically for any nonzero real $\xi$.
+
+The physical Laplace identity and (66.14), justified to the right
+of the relevant common lower spectral bound, transfer these two
+conclusions to the full heat curve and its parameter differential.
+Finally, $f_g$ is real analytic for $t>0$, by spectral semigroup
+holomorphy. Equality on an open age interval extends to all positive
+ages by the identity theorem, and then (66.30) applies. $\square$
+
+### 66.7. Generic ages in an arbitrary positive interval: a companion
+
+**Theorem 66.6 (Generic finite instantaneous observations).**
+Assume the same fixed graph and distinct pairs $(d_v,k_v)$.
+Let $I\subset(0,\infty)$ be a nonempty bounded open interval.
+For Lebesgue almost every tuple of $2n+1$ ages in $I$, the map
+
+$$
+g\longmapsto(f_g(t_1),\ldots,f_g(t_{2n+1}))
+\tag{66.31}
+$$
+
+is injective and immersive simultaneously for all $g\in\mathbb R^n$.
+On every compact ground box it is bi-Lipschitz onto its image.
+At any fixed ground vector, almost every tuple of $n$ ages in $I$
+has invertible sample derivative and hence gives local recovery.
+The exceptional set in this last assertion may depend on that vector.
+
+*Proof.* First the response is jointly real analytic in $(g,t)$
+for $t>0$. To see this directly, complexify $g$ near a real base
+point, shift its base generator to be nonnegative, and write the
+Dyson series over the normalized time simplex. Its $r$th term is
+bounded on compact subsets of $\operatorname{Re}t>0$ by a common
+constant times $|t|^r\|V\|^r/r!$. On the interior of the simplex
+the semigroup factors are holomorphic in $t$; its boundary has
+measure zero, and dominated integration gives weak holomorphy.
+The normal convergence and local bounds give joint holomorphy
+of the scalar pairing. Real restrictions prove the assertion.
+
+Here is an explicit incidence proof of the finite-age assertion.
+Let $P$ be a second-countable finite-dimensional parameter manifold
+of dimension $q$, and let $G(z,t)$ be real analytic with no
+identically zero time section. At any incident zero $G(z,t)=0$
+the order in $t$ is a finite integer $r\ge1$:
+$\partial_t^{r-1}G(z,t)=0$ and
+$\partial_t^rG(z,t)\ne0$. For $m$ simultaneous zero ages,
+partition the incidence set by their $m$ orders. For a fixed
+order tuple, at any point in this set the equations
+$\partial_{t_i}^{r_i-1}G(z,t_i)=0$, $1\le i\le m$,
+have an invertible diagonal time derivative matrix. The implicit
+function theorem represents their solution set locally as a
+$C^1$ graph of the $m$ ages over the $z$ variables.
+All incidence points of that order stratum in this neighborhood
+belong to that graph; lower derivative conditions need not be
+solved to obtain this inclusion. Second countability supplies a
+countable subcover for each stratum, and there are countably many
+order tuples. Thus the projection of the incidence set into $I^m$
+is contained in a countable union of local $C^1$ images of
+$q$-dimensional charts. Such images are Lebesgue null when $m>q$,
+by locally Lipschitz chart bounds.
+
+For injectivity take
+$P=\{(g,h)\in\mathbb R^{2n}:g\ne h\}$ and
+$G((g,h),t)=f_g(t)-f_h(t)$. Proposition 66.5 and analyticity
+ensure that no section vanishes identically on $I$; here $q=2n$.
+For immersion take $P=\mathbb R^n\times S^{n-1}$ and
+$G((g,\xi),t)=D_gf_g(t)\xi$; now $q=2n-1$, and again
+Proposition 66.5 excludes identically zero sections. For $n=1$
+the sphere is the two-point zero-dimensional manifold. With
+$m=2n+1$ both bad projections are null. Repeated ages also lie
+in a null set. This proves the simultaneous global assertions.
+
+For a fixed $g$, the $n$ scalar functions
+$t\mapsto\partial_{g_{v_j}}f_g(t)$ are linearly independent
+on $I$. Their evaluation vectors therefore span $\mathbb R^n$;
+otherwise a fixed nonzero vector orthogonal to their span would
+give a vanishing time section. Some $n$-age evaluation determinant
+is nonzero. That determinant is analytic on the connected open
+set $I^n$, so its zero set is null. The inverse function theorem
+gives the last local assertion.
+
+For the compact inverse estimate in (66.31), immersion makes
+the smallest singular value uniformly positive on the compact
+box. Uniform continuity of the derivative gives a common lower
+Lipschitz bound for sufficiently close ground pairs by Taylor
+expansion along their straight segments. For pairs separated by
+a fixed positive distance, the ratio of data distance to ground
+distance has a positive minimum by compactness and injectivity.
+A bounded derivative gives the forward Lipschitz bound. $\square$
+
+This generic design permits any prescribed positive interval,
+including intervals far from zero. Its $2n+1$ sufficient count
+is not an optimal count theorem for this graph family. Theorem
+66.1 proves the optimal count $n$ when sufficiently early ages
+are allowed, and adds their exact logarithmic stability cost.
+The general analytic finite-experiment mechanism in this companion
+is established prior art, as specified in §66.9.
+
+### 66.8. An exact symmetry obstruction when pairs coincide
+
+**Proposition 66.7 (Labelled all-time aliases on identical arms).**
+There is a fixed positive physical metric graph with two unknown
+grounds at vertices with the same $(d_v,k_v)$ such that distinct
+labelled ground vectors have identical observed heat at every
+positive age, and identical cumulative heat and self-impedance.
+
+*Proof.* Take a star observed at its center $o$, with two identical
+arms ending at $u$ and $v$. Give the arms equal positive length,
+conductivity and density, and their leaves equal positive dynamic
+masses. Fix the center mass and ground, and make any additional
+arms and grounds invariant under exchanging these two arms.
+The unitary $T$ that exchanges their edge functions and leaf
+coordinates preserves the physical Hilbert norm and matching
+form domain, fixes $b_o$, and satisfies
+
+$$
+T A_{(g_u,g_v)}T^{-1}=A_{(g_v,g_u)}.
+\tag{66.32}
+$$
+
+For any distinct finite nonnegative $g_u,g_v$, functional calculus
+therefore gives
+
+$$
+\begin{aligned}
+K_{(g_u,g_v)}(t;o,o)&=K_{(g_v,g_u)}(t;o,o),&&t>0,\
+W_{(g_u,g_v)}(t)&=W_{(g_v,g_u)}(t),&&t>0,\
+Z_{(g_u,g_v)}(s;o,o)&=Z_{(g_v,g_u)}(s;o,o),&&s>0.
+\end{aligned}
+\tag{66.33}
+$$
+
+The two unknown leaves both have $(d,k)=(L,1)$. The graph,
+every edge coefficient and every mass are unchanged; only the
+two labelled grounds are swapped. All grounds may be chosen
+strictly positive, and both vectors can lie in a common
+swap-invariant full-dimensional compact box. $\square$
+
+This is an actual all-time symmetry, not just a cancellation of
+the leading asymptotic determinant. Conversely, coincidence of
+some pairs does not by itself prove an alias: subleading path
+data can separate nonsymmetric configurations. The distance-and-hop
+condition is sufficient, and this section does not classify all
+graphs failing it. Unknown edges, unknown masses, changing topology,
+optimal port placement, constrained low-spectrum manifolds, and
+statistical precision for estimating the individual readings are
+separate problems.
+
+### 66.9. Sources, prior art and the verification boundary
+
+The owner-designated mathematical inputs, both dated 9 December
+2026, are <code>instantaneous-sharp-heat-design-owner-proof.txt</code>
+and <code>fixed-graph-heat-recovery-owner-proof.txt</code>, in
+<code>fixed-graph-finite-recovery-and-petz-20261209</code>.
+Their respective SHA-256 values are
+<code>195055c23f4f8754d04cb67356e2062e38dfcb885d32c886c84cb64e648efa03</code>
+and
+<code>2538e0f17224c0d12995766ede44b324f2d6407078553719eb5f9a4d9e843588</code>.
+The first supplies the exact-$n$ instantaneous and cumulative
+design, uniform complex walk estimate, saddle constant and tie-block
+argument; the second, parts A–B, supplies all-time and generic-age
+recovery, and part C supplies the cofactor identities used here.
+These contributions are attributed to those owner sources. The
+publication worker independently rederived their arguments and
+expanded the proofs; editorial verification is not a separate
+priority claim.
+
+At the requested Theory pin
+<code>d42439ed92d0bada49df62728e95d8b5a697595a</code>, the original
+volume containing §§63–64 has Git blob
+<code>f29ff7aaced16ca77c92128e62f776fc53571883</code> and SHA-256
+<code>f5547502aa6cddd089549781635467e0119a96701da78c29b7e177f391102773</code>.
+The present continuation containing §65 has blob
+<code>225c05c6c653ac5e61dbfe291034d8e97cf955fe</code> and SHA-256
+<code>2eab578ccb22fe163a7297c4771edeb608e16bcd4a9c4c5264cd93a51cf629d3</code>.
+The citations above refer to those exact versions. In particular,
+(63.1)–(63.3) supply the dynamic-mass physical normalization,
+(63.7)–(63.8) the actual heat derivative, Theorem 63.2 the
+all-vertex scalar-count benchmark, Theorem 63.6 its calibrated-path
+one-port result, and Proposition 63.8 its all-time endpoint boundary.
+Theorem 64.1 is the existential one-port finite-design alias;
+Theorem 65.1 extends that existential result to full partial-port
+matrices. Its short-support and absolutely convergent Bromwich
+methods are antecedents for the analytic setting, while Theorem
+65.7 gives the complementary local fixed-interval example.
+
+The primary-source comparisons are as follows. A checked abstract
+is identified as such; conclusions from an unexamined full text
+are not attributed to it.
+
+| Source and checked version | Exact role and limits |
+| --- | --- |
+| [E. D. Sontag, *For differential equations with r parameters, 2r+1 experiments are enough for identification*, arXiv:math/0111135v2](https://arxiv.org/abs/math/0111135v2), §§1.1–1.2, Theorems 1–2, Remark 1.2 and §2 | <code>literature-attested</code>: for analytic response maps on a finite-dimensional parameter space, generic full-measure sets of $2r+1$ experiments distinguish all distinguishable parameter pairs. The no-input example explicitly treats experiments differing only in the final observation time; Remark 1.2 includes that time as an experiment coordinate. Thus identification by finitely many sampled times and its generic $2n+1$ mechanism are prior art. This is finite-time sampling of continuous evolution, not a theorem about an arbitrary discrete-time recurrence. The abstract-response Theorem 2 is the relevant comparison for an infinite-dimensional PDE with finitely many parameters; no finite-dimensional state assumption is imposed on this heat operator by analogy. Theorem 66.6 also proves immersion and compact inverse bounds directly. Sontag's general-class sharpness of $2r+1$ does not assert sharpness for this graph family. |
+| [S. Avdonin and J. Bell, *Determining a distributed conductance parameter for a neuronal cable model defined on a tree graph*, Inverse Problems and Imaging 9 (2015), 645–659](https://doi.org/10.3934/ipi.2015.9.645), official publisher abstract | <code>literature-attested</code>: a pre-existing metric-tree diffusion inverse problem, with unique reconstruction of a spatially distributed conductance parameter by the boundary control method. The checked abstract establishes this PDE identification context; it is not evidence for the exact-$n$ one-port dynamic-mass Robin heat-age theorem or its sharp cost here. |
+| [S. Avdonin, P. Kurasov and M. Nowaczyk, *Inverse problems for quantum trees II: Recovering matching conditions for star graphs*, Inverse Problems and Imaging 4 (2010), 579–598](https://doi.org/10.3934/ipi.2010.4.579), official publisher abstract | <code>literature-attested</code>: recovery of a star-graph Schrödinger operator, including its central matching conditions, from the Titchmarsh–Weyl matrix or dynamical response, even a specified reduced principal block. Such full response data differ from $n$ scalar heat ages and from the positive dynamic vertex masses used here. |
+| [S. Avdonin, V. Mikhaylov and K. Nurtazina, *On inverse dynamical and spectral problems for the wave and Schrödinger equations on finite trees. The leaf peeling method*, arXiv:2505.07466v1](https://arxiv.org/html/2505.07466v1), introduction and §2, (2.1)–(2.12) | <code>literature-attested</code>: tree inverse PDE context with edge-only Hilbert space, continuity and internal Kirchhoff conditions, Dirichlet spectral data and a prescribed-value-to-derivative dynamical response. These hypotheses and observations are kept distinct from this fixed-coefficient Robin current-to-temperature heat experiment. |
+| [O. Post, *Spectral analysis of metric graphs and related spaces*, arXiv:0712.1507v2](https://arxiv.org/abs/0712.1507v2), §3, Example 3.10, Remark 3.11 and §4 | <code>literature-attested</code>: metric-graph operators and exact edge/discrete spectral correspondence in their specified edge-only setting. The vertex space in that construction is not a substitute for the positive dynamic masses in (63.1). Its spectral and index results do not supply this finite-age inverse theorem. |
+| Theorems 66.1 and 66.6, Lemmas 66.2–66.4 and Propositions 66.5 and 66.7 | <code>repo-derived</code>: the owner-source fixed-graph recovery results and their proofs as given in this section, with the generic identification framework credited to Sontag. Bounded perturbation calculus, Fourier inversion, Rolle's theorem, rearrangement, cofactor inversion and invariance of domain are standard tools. No <code>suspected-novel</code> priority classification or exhaustive literature claim is made. |
+
+**Production and review provenance.** The local writing context is
+<code>skills/theory-volume-template/SKILL.md</code> with its
+<code>APPEND.md</code> append discipline. One Codex publication
+worker read the owner sources and exact pinned Theory objects,
+checked retained primary originals and official publisher pages,
+rederived the analytic proofs, and prepared this append serially.
+There was no delegated proof or review seat, blind cross-model
+comparison, sshx review, or external referee. Independence means
+checking the supplied reasoning, not independent authorship of its
+results or model-diverse consensus. The separate source-evidence
+artifact records the exact bytes, hashes and retrieval references.
+
+**Verification boundary.** The mathematical check covers the
+right-half-plane relative error, loop and parallel-edge handling,
+addition of shortest-path ties, actual-time saddle inversion and
+its Gaussian constant, uniform integration to cumulative heat,
+all simultaneous segment averages and their sorted tie-block
+minors, the sharp cofactor maximization, the dimension obstruction,
+complete-curve separation, the generic incidence argument and the
+exact branch-permutation alias. A separate finite exact-rational
+cross-check covers 840 cofactor and sorted-assignment cases for
+$1\le n\le7$, including ties; the general identities are proved
+in (66.28)–(66.29), rather than inferred from these cases.
+The arguments in this section are ordinary analytic proofs.
+
+## 追加锚（本行以下为增补区）
+
+## 67. Sharp finite-noise recovery on the same early heat design
+
+**Theorem 67.1 (Deterministic and Gaussian minimax scales).** Take either
+of the two physical $n$-reading designs of §66. Let $\mathcal K$ be its
+fixed full-dimensional compact ground box and let $L_\epsilon$ be the
+sharp Euclidean inverse Lipschitz constant. In the experiment
+$Y=F_\epsilon(g)+Z$, measure error by the expected Euclidean distance
+to $g$. With $Z$ an adversarial vector of norm at most $\delta$, or
+a single isotropic Gaussian vector of standard deviation $\delta$,
+the minimax risk satisfies, for all sufficiently small $\epsilon>0$
+and every $\delta>0$,
+
+$$
+ c\min(1,\delta L_\epsilon)
+ \le \mathfrak R_\epsilon(\delta)
+ \le C\min(1,\delta L_\epsilon).
+\tag{67.1}
+$$
+
+The constants are positive and independent of $\delta,\epsilon$.
+Writing $B=d_1^2/a_1+\sum_{j=2}^n(d_j^2-d_{j-1}^2)/a_j$, if
+$\epsilon\log\delta_\epsilon\to-R$ with $R\in[0,\infty]$, then
+
+$$
+ \lim_{\epsilon\downarrow0}\epsilon\log \mathfrak R_\epsilon(\delta_\epsilon)
+ =-(R-B)_+.
+\tag{67.2}
+$$
+
+*Proof.* Each Jacobian minor and each segment-average minor in §66 has
+the same leading coefficient, sign and scale as the corresponding
+minor at any one interior point $g_0$. This follows from the sorted
+permutation expansion, including its nonzero determinants within
+equal-distance groups. Cofactor inversion therefore gives entrywise
+uniform relative convergence of the inverse segment-average and local
+Jacobian matrices to $J_\epsilon(g_0)^{-1}$, meaning that their
+entries are the corresponding entries of $J_\epsilon(g_0)^{-1}$
+times $1+o(1)$. All entries are nonzero for small $\epsilon$.
+In fixed dimension the operator-norm difference is
+$o(\|J_\epsilon(g_0)^{-1}\|)$, uniformly. Line integration and the
+actual directional derivative at $g_0$ give
+$L_\epsilon\sim\|J_\epsilon(g_0)^{-1}\|$.
+
+For the upper bound take a measurable least-residual fit in
+$\mathcal K$, which exists by compactness and the measurable maximum
+theorem. The data distance between the fit and $g$ is at most
+$2\|Z\|$, by the optimality of the fit and the triangle inequality.
+Thus the error is bounded by $2L_\epsilon\|Z\|$ and by the fixed
+diameter of $\mathcal K$. In the Gaussian case,
+$\mathbb E\|Z\|=\delta\mathbb E\|G\|$ for a standard $n$-dimensional
+Gaussian vector $G$.
+
+Put $r=\operatorname{dist}(g_0,\partial\mathcal K)>0$. Every point in
+the open data ball of radius $r/L_\epsilon$ about $F_\epsilon(g_0)$
+lies in the image of the interior. Indeed the image is compact, its
+interior-parameter image is open, and boundary-parameter images are
+at data distance at least $r/L_\epsilon$. A radial segment inside the
+ball cannot meet a first exit point. Pick a maximal absolute entry of
+$J_\epsilon(g_0)^{-1}$, which is at least
+$\|J_\epsilon(g_0)^{-1}\|/n$. Move along its data-coordinate direction
+for a distance $b=\min(\delta,r/(2L_\epsilon))$. The local inverse
+derivative of the corresponding parameter coordinate keeps the same
+sign and at least a fixed fraction of that entry along the entire
+segment, by the uniform cofactor comparisons. Integrating gives two
+parameters with separation at least $cL_\epsilon b$.
+
+Their midpoint data reply is admissible in the bounded-noise
+experiment, so the triangle inequality gives at least half their
+parameter separation for worst-case expected error. In the Gaussian
+experiment their observation laws have KL divergence
+$b^2/(2\delta^2)\le1/2$. Pinsker's inequality bounds total variation
+by $1/2$. The two-point loss bound, obtained by integrating the
+triangle inequality against the smaller of the two densities, gives
+at least one quarter of their separation as the maximum risk. This
+also holds for randomized estimates. The two physical parameters are
+fixed before any noise or private seed. Combining the bounds gives
+(67.1), and the inverse exponent of §66 then gives (67.2). $\square$
+
+## 追加锚（本行以下为增补区）

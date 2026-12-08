@@ -1,0 +1,75 @@
+**Lemma 66.4 (Noncancelling tie blocks, uniformly over segments).**
+Let
+
+$$
+\overline J_\varepsilon(g,h)
+  =\int_0^1J_\varepsilon(h+\theta(g-h))\,d\theta,
+\qquad g,h\in C.
+\tag{66.21}
+$$
+
+Every square minor of $J_\varepsilon(g)$ and of every matrix
+(66.21), with retained rows and columns in their original orders,
+has a nonzero leading term, simultaneously for sufficiently small
+$\varepsilon$. More precisely, retain rows
+$i_1<\cdots<i_r$ and columns $j_1<\cdots<j_r$, and put
+
+$$
+T=\sum_{\ell=1}^r\frac{d_{j_\ell}^2}{a_{i_\ell}}.
+\tag{66.22}
+$$
+
+Then the minor is
+
+$$
+\left(\prod_{\ell=1}^r\beta_{j_\ell}
+                    \varepsilon^{q_{j_\ell}}\right)
+ e^{-T/\varepsilon}\bigl(V+o(1)\bigr),
+\qquad V\ne0,
+\tag{66.23}
+$$
+
+where $V$ depends only on the retained rows, columns and modality.
+The error is uniform over all $g,h\in C$. The same statement holds
+for the actual Jacobians.
+
+*Proof.* Averaging (66.20) preserves its relative error bound,
+since its leading factor is independent of the ground vector and
+the integration interval has mass one. Write $x_\ell=d_{j_\ell}^2$
+and $b_\ell=1/a_{i_\ell}$; the $x_\ell$ are nondecreasing and the
+$b_\ell$ strictly decreasing. If a permutation places $x'>x$ in
+an earlier row and $x$ in a later row, exchanging them decreases
+the cost by $(x'-x)(b_{\mathrm{earlier}}-b_{\mathrm{later}})>0$.
+Consequently the minimum cost is the sorted pairing (66.22).
+Its only ties are permutations within equal-distance column
+blocks. Each such block is assigned the corresponding consecutive
+list of retained rows.
+
+Expand the determinant and factor the product and exponential in
+(66.23). Every nonminimal permutation has a fixed strictly positive
+cost gap, so its normalized contribution tends to zero, uniformly.
+The sum over the minimum-cost permutations is the product, over
+the equal-distance blocks, of the generalized Vandermonde factors
+
+$$
+\det\bigl(a_{i_\ell}^{\,q_{j_m}}\bigr)_{\ell,m\text{ in that block}}.
+\tag{66.24}
+$$
+
+A singleton contributes its one positive entry. In a larger block
+both its positive nodes and its powers are distinct and ordered.
+Such a determinant cannot vanish. Indeed a nontrivial combination
+of $r$ distinct real powers has at most $r-1$ distinct positive
+zeros: divide by the smallest power, differentiate, apply induction
+to the at most $r-1$ remaining distinct powers, and use Rolle's
+theorem. If the derivative vanishes identically, the divided
+combination is a nonzero constant and has no zeros. Singularity
+of (66.24) would give $r$ distinct positive zeros, a contradiction.
+
+Thus the finite sum of minimal permutations has the nonzero
+coefficient $V$, even when no single permutation dominates it.
+The entrywise uniform relative errors perturb this coefficient by
+$o(1)$; they cannot cancel it for sufficiently small $\varepsilon$.
+There are only finitely many minors and two modalities. Take a
+common threshold for all of them and all segments. $\square$
+

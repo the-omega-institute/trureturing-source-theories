@@ -1,0 +1,23 @@
+## 66. Exactly n early one-port heat ages on a fixed graph, with sharp inverse cost
+
+This batch appends to this continuation at Theory commit
+<code>d42439ed92d0bada49df62728e95d8b5a697595a</code>.
+It keeps the physical model of
+[§63](METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md#63-physical-heat-recovery-on-a-fixed-metric-graph-with-finite-robin-grounds)
+and adds global recovery of finitely many unknown grounds from one
+physical port. The graph is fixed before choosing the early ages.
+The main result is an exact dimension-optimal deterministic design,
+for both instantaneous and cumulative heat, with a sharp logarithmic
+inverse constant. The generic finite-age consequence of complete-curve
+identifiability is included in §66.7 as a companion.
+
+Theorem 63.2 uses all vertex self-responses at one age; Theorem 63.6
+uses one endpoint on its particular one-dimensional calibrated path.
+Theorem 64.1 and Theorem 65.1 instead select a graph after a prescribed
+finite design and construct target-changing aliases. Theorem 65.7 is
+local two-age recovery on a fixed interval, for a first age and a
+nonexceptional later age. The result below gives global compact-box
+recovery on every fixed graph satisfying an explicit distance-and-hop
+condition. These different quantifiers are compatible; none of the
+antecedent statements is replaced.
+

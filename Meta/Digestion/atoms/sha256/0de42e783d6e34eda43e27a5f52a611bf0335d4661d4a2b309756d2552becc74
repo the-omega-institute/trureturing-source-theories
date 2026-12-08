@@ -1,0 +1,13 @@
+**Verification boundary.** The mathematical check covers the
+right-half-plane relative error, loop and parallel-edge handling,
+addition of shortest-path ties, actual-time saddle inversion and
+its Gaussian constant, uniform integration to cumulative heat,
+all simultaneous segment averages and their sorted tie-block
+minors, the sharp cofactor maximization, the dimension obstruction,
+complete-curve separation, the generic incidence argument and the
+exact branch-permutation alias. A separate finite exact-rational
+cross-check covers 840 cofactor and sorted-assignment cases for
+$1\le n\le7$, including ties; the general identities are proved
+in (66.28)–(66.29), rather than inferred from these cases.
+The arguments in this section are ordinary analytic proofs.
+

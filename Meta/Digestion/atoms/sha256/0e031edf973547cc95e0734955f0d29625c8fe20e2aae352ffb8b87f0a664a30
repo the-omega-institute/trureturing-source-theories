@@ -1,0 +1,95 @@
+**Lemma 66.2 (Shortest distance, minimal hop count and positive coefficient).**
+For each vertex $v$ and each compact ground set,
+
+$$
+Z_g(s;o,v)=C_v s^{-1-k_v/2}e^{-d_v\sqrt s}
+                 \bigl(1+O(|s|^{-1/2})\bigr),
+\qquad \operatorname{Re}s\ge1,
+\tag{66.5}
+$$
+
+uniformly in the ground vector as $|s|\to\infty$.
+For signed grounds the same assertion concerns sufficiently large
+$|s|$ in this region. The coefficient is independent of all grounds:
+
+$$
+C_v=\sum_{\substack{P=(w_0=o,e_1,w_1,\ldots,e_{k_v},w_{k_v}=v)\\
+                L(P)=d_v}}
+       \frac{\prod_{r=1}^{k_v}2\gamma_{e_r}}
+            {\prod_{r=0}^{k_v}m_{w_r}}>0.
+\tag{66.6}
+$$
+
+The sum is over shortest paths with exactly $k_v$ edges,
+distinguishing parallel edges. For $v=o$ it is the zero-edge path,
+giving $C_o=1/m_o$.
+
+*Proof.* Exact interval elimination, as in (63.3), gives an edge
+matrix $\gamma_e z\left(\begin{smallmatrix}\coth(L_ez)&-\operatorname{csch}(L_ez)\\-\operatorname{csch}(L_ez)&\coth(L_ez)\end{smallmatrix}\right)$.
+For a non-loop edge its off-diagonal algebraic magnitude is
+
+$$
+J_e(s)=\gamma_e z\operatorname{csch}(L_ez)
+ =2\gamma_e z e^{-L_ez}
+       \bigl(1+O(e^{-2L_e\operatorname{Re}z})\bigr).
+\tag{66.7}
+$$
+
+Here “magnitude” names the negative off-diagonal coefficient before
+taking an absolute value; $J_e(s)$ itself is complex. A loop has
+both ends at the same vertex and contributes only the diagonal
+$2\gamma_e z\tanh(L_ez/2)$. Assemble $N_g=D_g-J$, taking all
+diagonal terms into $D_g$ and summing the non-loop off-diagonal
+coefficients in $J$. Uniformly on the stated region and compact
+ground sets,
+
+$$
+D_{g,v}(s)=m_vs+O(|s|^{1/2}+1),\qquad
+D_{g,v}(s)^{-1}=(m_vs)^{-1}\bigl(1+O(|s|^{-1/2})\bigr).
+\tag{66.8}
+$$
+
+The expansions of the hyperbolic functions follow directly from
+their convergent geometric series since $\operatorname{Re}z$
+grows uniformly. Thus $\|D_g^{-1}J\|=O(|s|^{-1/2})$, and
+
+$$
+N_g^{-1}=\sum_{q=0}^\infty(D_g^{-1}J)^qD_g^{-1}
+\tag{66.9}
+$$
+
+converges absolutely. Each entry is a sum over walks using
+individual non-loop edges. A fixed $q$-edge walk of thermal length
+$L(P)$ has leading term
+
+$$
+\frac{\prod_{e\in P}2\gamma_e}
+     {\prod_{w\text{ visited in }P}m_w}
+ s^{-1-q/2}e^{-L(P)\sqrt s},
+\tag{66.10}
+$$
+
+with vertex visits counted with multiplicity. Its relative error is
+$O(|s|^{-1/2})$ for each fixed walk. For all walks, bounds from
+(66.7)–(66.8) give
+$C|s|^{-1}(C|s|^{-1/2})^q e^{-L(P)\operatorname{Re}\sqrt s}$,
+and their number is at most exponential in $q$.
+Every $o$–$v$ walk has $L(P)\ge d_v$. Summing all $q>k_v$
+therefore gives
+
+$$
+O\!\left(|s|^{-1-(k_v+1)/2}
+             e^{-d_v\operatorname{Re}\sqrt s}\right).
+\tag{66.11}
+$$
+
+Among the finitely many walks with $q\le k_v$, every walk other
+than those in (66.6) has a strictly greater thermal length.
+Their exponential gap absorbs any fixed difference of powers of
+$|s|$, uniformly in this right half-plane. The leading paths have
+the identical complex factor $s^{-1-k_v/2}e^{-d_v\sqrt s}$;
+their positive real coefficients add. The error bound (66.11)
+is relative to the absolute value of this nonzero factor, which
+justifies the complex relative estimate in (66.5). There is no
+cancellation assumption about complex paths. $\square$
+
