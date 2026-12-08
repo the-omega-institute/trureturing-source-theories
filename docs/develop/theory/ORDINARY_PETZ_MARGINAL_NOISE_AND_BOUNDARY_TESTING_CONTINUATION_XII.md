@@ -4265,3 +4265,212 @@ with the supported metric and counting estimates independently derived here. No 
 priority, independent approval, Lean verification or freezing is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 935. Nonproduct cq references: quantum-output obstruction to ordinary-Petz recomputation
+
+This section complements §933 at Theory pin `c74608b3da549dba3c7b74fedf172ca4422c2811`. The product rare reference in Theorem 933.1 gives exact commutation of compression with Petz recomputation. A common classical environmental basis alone does not give that conclusion. Here one physical source and a faithful nonproduct cq reference defeat every fixed environmental output dimension, including arbitrary noncommuting quantum outputs. No assertion of §933 is changed.
+
+Use ordinary traces, natural logarithms, $d_{\rm tr}(u,v)=\|u-v\|_1/2$, and the Hilbert–Schmidt norm $\|\cdot\|_2$. An environmental channel means $C=\operatorname{id}_H\otimes C_E$; it fixes every retained marginal. For a reference $b$ with faithful retained marginal $q$, write
+$$
+ \mathcal R_b(u)=\sqrt b\,(q^{-1/2}u q^{-1/2}\otimes I)\sqrt b.
+$$
+This map is CP and trace preserving, since its trace is $\operatorname{Tr}(u q^{-1/2}q q^{-1/2})$. The encoded original return is $C\mathcal R_b(u)$; the recomputed return is $\mathcal R_{Cb}(u)$. They are different targets even though both have trace one.
+
+**Theorem 935.1 (One physical label, arbitrary quantum output).** Put
+$$
+ z=\tfrac12,\qquad c_*=z\sqrt{1-z^2}=\tfrac{\sqrt3}{4},\qquad
+ b_*=\tfrac z{\sqrt2},\qquad \gamma_*=c_*-b_*=\tfrac{\sqrt3-\sqrt2}{4}>0.
+$$
+For every integer $K\ge1$ and $0<g<\gamma_*$ there exist $m\ge2$ and $s_0>0$ such that, for all $0<s<s_0$, the faithful reference $b_{m,s}$ and supported physical source $t_m$ below, on $H\otimes\mathbb C^{m+1}$ with $H=\mathbb C^2$, have retained marginals $Q_s$ and $P=|2\rangle\langle2|$, and satisfy
+$$
+ d_{\rm tr}(C\mathcal R_b(P),\mathcal R_{Cb}(P))\ge g,\qquad
+ d_{\rm tr}(\mathcal R_b(P),D\mathcal R_{Cb}(P))\ge g
+ \tag{935.1}
+$$
+for every CPTP encoder $C_E:M_{m+1}\to M_K$ and every environmental CPTP decoder $D_E:M_K\to M_{m+1}$. The channels may depend on all parameters. Here $m$ counts reference scales, not source labels. The assertion is existential over physical charts and rules out a floor-independent output bound based only on label count and accuracy for these return comparisons.
+
+*Proof.* Fix $m\ge2$ and define
+$$
+ \eta=m^{-2},\quad w=(1-\eta)/m,\quad a_i=2^{-i-2}\ (1\le i\le m),\quad
+ \mu=w\sum_i a_i,\quad v=w\sum_i a_i^2,\quad a_0=1-v.
+$$
+Use the positive qubit effects
+$$
+ W_i=w\begin{pmatrix}a_i^2&za_i\\za_i&1\end{pmatrix}\ (i\ge1),\qquad
+ W_0=\begin{pmatrix}a_0&-z\mu\\-z\mu&\eta\end{pmatrix},\qquad
+ W_i=\begin{pmatrix}\alpha_i&\beta_i\\\beta_i&d_i\end{pmatrix}.
+ \tag{935.2}
+$$
+They sum to $I_2$. Indeed $\sum a_i<1/4$, $\sum a_i^2<1/48$, $a_0>1-1/(48m)\ge95/96$, and $\mu<1/(4m)$ imply
+$$
+ \rho_m:=\frac{z^2\mu^2}{a_0\eta}<\frac1{64a_0}\le\frac3{190}<\frac1{63}.
+$$
+Thus the pad $W_0$ is positive definite, as are the hard blocks, whose determinants are $w^2a_i^2(1-z^2)>0$. In particular $\alpha_i,d_i>0$ and $\sum\alpha_i=\sum d_i=1$. Set
+$$
+ Q_s=\frac{\operatorname{diag}(1,s)}{1+s},\quad B_i=\sqrt{Q_s}W_i\sqrt{Q_s},\quad
+ b_{m,s}=\sum_{i=0}^m B_i\otimes|i\rangle\langle i|,\quad
+ t_m=\sum_{i=0}^m d_i P\otimes|i\rangle\langle i|.
+ \tag{935.3}
+$$
+Both are densities with the stated marginals. Every $B_i$ is faithful, so $t_m$ is actually supported on $b_{m,s}$; $P$ is not an unattached test input. The reference is nonproduct because its $W_i$ are not scalar multiples of $I_2$.
+
+Put $k_i=\alpha_i d_i-\beta_i^2>0$ and $T_i=(1+s)B_i$. The positive two-by-two square-root identity gives
+$$
+ T_i=\begin{pmatrix}\alpha_i&\sqrt s\beta_i\\\sqrt s\beta_i&sd_i\end{pmatrix},\qquad
+ \sqrt{T_i}=\frac{T_i+\sqrt{s k_i}I}{\sqrt{\alpha_i+sd_i+2\sqrt{s k_i}}}.
+$$
+Squaring verifies the identity using the characteristic equation. The actual return block is $r_i=s^{-1}\sqrt{T_i}P\sqrt{T_i}$, so
+$$
+ \operatorname{Tr}r_i=d_i,\qquad
+ (r_i)_{12}=\frac{\beta_i(\sqrt s\,d_i+\sqrt{k_i})}{\alpha_i+sd_i+2\sqrt{s k_i}}
+ \longrightarrow\frac{\beta_i\sqrt{k_i}}{\alpha_i}.
+ \tag{935.4}
+$$
+Each hard block contributes $wz\sqrt{1-z^2}$ in the limit. The positive pad has trace $\eta$, hence $|(r_0)_{12}|\le\eta/2$. For the real number $c_{m,s}=(\operatorname{Tr}_E\mathcal R_b(P))_{12}$ this proves, at each fixed $m$,
+$$
+ \lim_{s\downarrow0}c_{m,s}\ge c_m:=(1-\eta)c_*-\eta/2,\qquad c_m\longrightarrow c_*.
+ \tag{935.5}
+$$
+Now let $\omega_i=C_E(|i\rangle\langle i|)$ be arbitrary $K$-dimensional densities. No commuting assumption is made; every such ensemble is realized by a measure-and-prepare channel. Define
+$$
+ (1+s)Cb=\begin{pmatrix}A&\sqrt s Z\\\sqrt s Z&sD\end{pmatrix},\qquad
+ A=\sum\alpha_i\omega_i,\quad Z=\sum\beta_i\omega_i=Z^*,\quad D=\sum d_i\omega_i.
+$$
+Writing its positive root as $\left(\begin{smallmatrix}X&\sqrt s M\\\sqrt s M^*&\sqrt s N\end{smallmatrix}\right)$, with $X,N\ge0$, and squaring gives the exact identities
+$$
+ X^2+sMM^*=A,\qquad XM+\sqrt s MN=Z,\qquad M^*M+N^2=D.
+ \tag{935.6}
+$$
+Consequently $\mathcal R_{Cb}(P)=\left(\begin{smallmatrix}MM^*&MN\\NM^*&N^2\end{smallmatrix}\right)$ and its retained off-diagonal is $\operatorname{Tr}MN$.
+
+Fix $m,K$ before taking any limit. Along any sequence $s\downarrow0$ with changing encoders, compactness gives a subsequence on which all $\omega_i$ converge. Since $\|M\|_2^2+\|N\|_2^2=\operatorname{Tr}D=1$, pass to a further subsequence for $M,N$. Positivity and (935.6) give $X\to\sqrt A$ and
+$$
+ \sqrt A M=Z,\qquad M^*M+N^2=D.
+$$
+For $S=\operatorname{supp}A$ and its projection $\Pi$, strict positivity of all $\alpha_i,d_i$ implies $\operatorname{supp}D=S=\operatorname{span}_i\operatorname{supp}\omega_i$, and $Z=\Pi Z\Pi$. Also $M=M\Pi$ and $N=\Pi N\Pi$. Inverses are now defined only on $S$, after the limit, giving
+$$
+ \Pi M=L:=A^{-1/2}Z,\qquad \operatorname{Tr}MN=\operatorname{Tr}LN.
+ \tag{935.7}
+$$
+The component $(I-\Pi)M$ may survive; only its trace contribution vanishes. Neither $\operatorname{supp}Z=S$ nor a uniform positive floor for $A$ is assumed. This handles singular encoder limits without passing an inverse through them.
+
+Split $Z=Z_h+Z_p$, where $Z_h=z\sum_{i\ge1}wa_i\omega_i\ge0$ and $Z_p=-z\mu\omega_0\le0$, and put $A_h=\sum_{i\ge1}wa_i^2\omega_i$, $D_h=\sum_{i\ge1}w\omega_i$. The Gram matrices
+$$
+ \begin{pmatrix}A_h&Z_h\\Z_h&z^2D_h\end{pmatrix}\ge0,\qquad
+ \begin{pmatrix}a_0\omega_0&Z_p\\Z_p&\eta\omega_0\end{pmatrix}\ge0
+$$
+are positive by their scalar blocks and the pad bound. Increasing their upper-left blocks to $A$ and taking Schur complements on $S$ yields $Z_hA^{-1}Z_h\le z^2D_h$, $Z_pA^{-1}Z_p\le\eta\omega_0$. Therefore
+$$
+ \|L\|_2\le h_m:=z\sqrt{1-\eta}+\sqrt\eta.
+ \tag{935.8}
+$$
+Although $L$ need not be normal, it is similar to the Hermitian matrix $A^{-1/4}ZA^{-1/4}$. Trace-norm triangle inequality thus gives
+$$
+ \sum_j|\lambda_j(L)|\le\operatorname{Tr}A^{-1/2}Z_h+\operatorname{Tr}A^{-1/2}|Z_p|.
+$$
+Choose an ordinary orthonormal eigenbasis $e_j$ of $A|_S$, with eigenvalues $\lambda_j>0$, and put $q_i=\langle e_j,\omega_i e_j\rangle\in[0,1]$, $x=\sum_{i\ge1}a_i^2q_i$. Then $\lambda_j\ge wx$. If $x>0$, splitting at $a_i=\sqrt x$ gives
+$$
+ \sum_{a_i\le\sqrt x}a_iq_i\le2\sqrt x,\qquad
+ \sum_{a_i>\sqrt x}a_iq_i\le x/\sqrt x=\sqrt x.
+$$
+For $x=0$ the hard contribution is zero. Hence $\langle e_j,Z_he_j\rangle/\sqrt{\lambda_j}\le3z\sqrt w$. For the pad, $\lambda_j\ge a_0q_0$ and $z\mu\le\sqrt{\eta a_0}$ give a bound $\sqrt\eta\sqrt{q_0}$. Since $\sum_jq_0=1$ and $\dim S\le K$, Cauchy–Schwarz proves
+$$
+ \sum_j|\lambda_j(L)|\le e_{m,K}:=3zK\sqrt w+\sqrt{K\eta}.
+ \tag{935.9}
+$$
+This estimates eigenvalues, not singular values. To control the nonnormal part, take a unitary Schur form $L=UTU^*$ and any Hermitian $V$, writing $V'=U^*VU$. The diagonal part of $\operatorname{Tr}TV'$ is bounded by $(\sum|\lambda_j(L)|)\|V\|_2$. The other part is bounded by $\|L\|_2\|\operatorname{strictlower}V'\|_2$. Hermiticity gives
+$$
+ \|\operatorname{strictlower}V'\|_2^2=\tfrac12(\|V\|_2^2-\sum_j|V'_{jj}|^2)\le\tfrac12\|V\|_2^2,
+$$
+so $|\operatorname{Tr}LV|\le(\sum|\lambda_j(L)|+\|L\|_2/\sqrt2)\|V\|_2$. Applying this to $V=N$ proves the uniform statement
+$$
+ \limsup_{s\downarrow0}\sup_{C_E:M_{m+1}\to M_K}|(\operatorname{Tr}\!{}_E\mathcal R_{Cb}(P))_{12}|
+ \le b_{m,K}:=e_{m,K}+h_m/\sqrt2.
+ \tag{935.10}
+$$
+Indeed a violation supplies a sequence of encoders whose compact subsequential limit contradicts the bound just proved. Thus for fixed $m,K$ every sufficiently small $s$ works for all encoders, including those approaching singular outputs.
+
+For fixed $K$, $b_{m,K}\to b_*$ as $m\to\infty$. Choose a sufficiently large finite $m$ so $c_m-b_{m,K}>g$, then $\varepsilon>0$ so $c_m-b_{m,K}-2\varepsilon\ge g$, and only then choose $s$ small using (935.5), (935.10). The real retained off-diagonal difference is at least $g$. Since $\|\sigma_x\|=1$, trace duality gives $d_{\rm tr}(u,v)\ge|\operatorname{Re}(u_H-v_H)_{12}|$. Every environmental encoder or decoder preserves that retained density. This proves both parts of (935.1), with the factor $1/2$ canceled by the Pauli expectation's factor two. $\square$
+
+**Theorem 935.2 (One-copy core embedding without sector preservation).** Use a one-dimensional core environment and set
+$$
+ B=(1-p)Q_s\oplus pb_{m,s},\qquad A=(1-p)P\oplus pt_m,\qquad R=\mathcal R_B(P),\quad0<p<1.
+$$
+For every fixed total output cap $K$ and $0<g<\gamma_*$ choose $m$ sufficiently large. For every fixed $p$, all sufficiently small $s>0$ satisfy
+$$
+ d_{\rm tr}(CR,\mathcal R_{CB}(P))\ge pg,\qquad d_{\rm tr}(R,D\mathcal R_{CB}(P))\ge pg
+ \tag{935.11}
+$$
+for all environmental encoders on the entire environment into $M_K$, and all environmental decoders. No core, tag or sector preservation is required; the small-$s$ threshold may depend on $p$.
+
+*Proof.* Let the core output be $\omega_c$ and put $C_0=(1-p)\omega_c$. In the scaled block matrix replace $A,Z,D$ by $A_f=C_0+pA$, $Z_f=pZ$, $D_f=C_0+pD$. Repeat the compact-limit argument at fixed $m,K,p$. On $\operatorname{supp}A_f$ it gives $L_f=A_f^{-1/2}Z_f$, $\operatorname{Tr}MN=\operatorname{Tr}L_fN$. The Gram and eigenbasis arguments, using $A_f\ge pA$, give
+$$
+ \|L_f\|_2\le\sqrt p\,h_m,\qquad \sum|\lambda_j(L_f)|\le\sqrt p\,e_{m,K}.
+$$
+Before taking limits, the scaled full reference dominates $\operatorname{diag}(C_0,sC_0)$. Operator monotonicity of the positive square root, followed by its lower diagonal compression, gives $N_s\ge\sqrt{C_0}$, hence $E:=N-\sqrt{C_0}\ge0$ in the limit. Since $\operatorname{Tr}D_f=1$ and $\operatorname{Tr}C_0=1-p$,
+$$
+ \|E\|_2^2\le\operatorname{Tr}N^2-\operatorname{Tr}C_0=p-\|M\|_2^2\le p.
+$$
+Here $\operatorname{Tr}N\sqrt{C_0}\ge\operatorname{Tr}C_0$ follows from $E\ge0$. Also $C_0\le A_f$ implies $\|\sqrt{C_0}A_f^{-1/2}\|\le1$, so trace duality yields
+$$
+ |\operatorname{Tr}L_f\sqrt{C_0}|\le\|Z_f\|_1\le p(\operatorname{Tr}Z_h+\operatorname{Tr}|Z_p|)=2pz\mu.
+$$
+The Schur bound applied to $E$ gives $|\operatorname{Tr}L_fE|\le pb_{m,K}$. Compactness therefore bounds the uniform small-$s$ limsup of the full recomputed retained coherence by $p(b_{m,K}+2z\mu)$. The original coherence is $pc_{m,s}$. Choose $m$ with $c_m-b_{m,K}-2z\mu>g$, then take $s$ sufficiently small. The retained Pauli witness proves (935.11). $\square$
+
+**Proposition 935.3 (Physical entropy drop and protected-sector finite window).** For the source in (935.3), let
+$$
+ \delta_{m,s}=D(t_m\|b_{m,s})-D(P\|Q_s).
+$$
+At fixed $m$, as $s\downarrow0$,
+$$
+ \delta_{m,s}\longrightarrow\delta_m^0=(1-\eta)[-\log(1-z^2)]+\eta[-\log(1-\rho_m)],\qquad
+ \delta_m^0\longrightarrow d_*:=\log(4/3)>0.
+ \tag{935.12}
+$$
+For a product protected core $\beta=Q_s\otimes\gamma_F$, $\alpha=P\otimes\gamma_F$, set $B=(1-p)\beta\oplus pb$, $A=(1-p)\alpha\oplus pt$, $R=\mathcal R_B(P)$. Then the actual partial-trace entropy drop is exactly $\Delta=p\delta_{m,s}$. There are diagonal parameter choices $p_N=\lambda/N$, $m_N\to\infty$, $s_N\downarrow0$, for every fixed $\lambda>0$, such that $N\Delta_N\to\lambda\log(4/3)$ and, for every fixed rare output cap $K$,
+$$
+ \liminf_N\inf_{C_1,\ldots,C_N}
+ d_{\rm tr}\!\left(\bigotimes_{j=1}^NC_jR_N,\ \bigotimes_{j=1}^N\mathcal R_{C_jB_N}(P)\right)
+ \ge\lambda e^{-\lambda}\gamma_*>0.
+ \tag{935.13}
+$$
+The infimum is over sector-preserving product environmental encoders fixing the protected core exactly and having rare output dimension at most $K$. The channels may differ across positions and depend on $N$ and the whole family.
+
+*Proof.* Write $c_i=d_i-\beta_i^2/\alpha_i>0$. The trace and determinant of $T_i$ give eigenvalues $\alpha_i+O(s)$ and $sc_i+O(s^2)$. The squared overlap of $|2\rangle$ with its high eigenspace is $O(s)$ by the eigenvector equation and the nonzero limiting gap. At fixed $m$ this proves
+$$
+ \langle2|\log B_i|2\rangle=\log s+\log c_i-\log(1+s)+o(1).
+$$
+Since $t_i=d_iP$, its relative entropy is $\sum_i d_i\log d_i-\sum_i d_i\langle2|\log B_i|2\rangle$. Subtracting $D(P\|Q_s)=-\log(s/(1+s))$ cancels the divergent term exactly and leaves $\sum_i d_i\log(d_i/c_i)$. Here $c_i=w(1-z^2)$ for hard blocks and $c_0=\eta(1-\rho_m)$ for the pad. The latter contributes between zero and $\eta\log(63/62)$, proving (935.12). Constants in the spectral expansions need not be uniform in $m$.
+
+The product core has zero entropy drop, so the direct-sum relative-entropy identity with matching weights gives $\Delta=p\delta_{m,s}$ exactly. For a general supported protected core with the same marginals the correct formula is instead
+$$
+ \Delta=(1-p)[D(\alpha\|\beta)-D(P\|Q_s)]+p\delta_{m,s}.
+ \tag{935.14}
+$$
+The marginal condition alone does not remove the core term.
+
+For the allowed encoders, direct-sum square roots give the two compared returns exactly as $(1-p)\gamma\oplus p\zeta_j$ and $(1-p)\gamma\oplus p\zeta'_j$, where $\gamma=\mathcal R_\beta(P)$, $\zeta_j=C_j\mathcal R_b(P)$ and $\zeta'_j=\mathcal R_{C_jb}(P)$. Both rare masses are exactly $p$. On each sector having exactly one rare position $j$, measure $\sigma_x$ on its retained qubit; use zero on all other sectors. This block-diagonal observable has norm at most one. Orthogonal sectors and (935.1) give
+$$
+ d_{\rm tr}\!\left(\bigotimes_j C_jR,\bigotimes_j\mathcal R_{C_jB}(P)\right)
+ \ge Np(1-p)^{N-1}g.
+ \tag{935.15}
+$$
+Choose $m_N\to\infty$. After each $m_N$ is fixed, choose $s_N<1/N$ small enough that the uniform return estimates and $|\delta_{m_N,s_N}-\delta_{m_N}^0|$ have errors tending to zero. Equation (935.10) allows this without any uniform spectral floor. If one sequence for every fixed $K$ is desired, impose the estimate at cap $K_N=\max(1,\lfloor m_N^{1/4}\rfloor)$; its bound still tends to $b_*$, and embeds every fixed smaller output cap. With $p_N=\lambda/N$ for sufficiently large $N$, (935.12) gives the entropy limit and $Np_N(1-p_N)^{N-1}\to\lambda e^{-\lambda}$. Apply (935.15) for each $g<\gamma_*$ and let $g\uparrow\gamma_*$. Alternatively, fix a sufficiently large $m$ after $K$; this gives a positive gap with loss limit $\lambda\delta_m^0$. All parameter selections use fixed finite $m$ before $s\downarrow0$, never an interchange of these limits. $\square$
+
+**Scope 935.4 (What the witness and entropy do certify).** Theorem 935.2 removes sector preservation only for the one-copy order-$p$ conclusion. Its threshold can be chosen diagonally when $p=p_N$, but no uniform preassigned $s/p$ rate is asserted. Without accessible tags an order-$p$ coherence discrepancy alone does not prove a nonvanishing $N$-copy gap at bounded $Np$. Thus (935.13) retains its sector and product assumptions; it does not cover collective encoders.
+
+The witness survives every environmental decoder at one copy because such a decoder fixes the retained marginal. The tag test also survives environmental decoders preserving the tags and their masses. No bound has been proved here for sector-mixing collective environmental decoders in (935.13), or for arbitrary joint decoders acting on retained and environmental systems. Such a joint decoder can alter the witness, and for a singleton state can simply prepare the target. These results concern specified encoded-original versus recomputed returns, not unrestricted reverse deficiency of whole experiments. No conclusion from the different two-label quantum mechanism of §932 is imported.
+
+The physical source here has no core residual: $\|A-R\|_1=p\|t-\mathcal R_b(P)\|_1\le2p$. Therefore on the stated chart
+$$
+ \frac{\|A-R\|_1^2}{\Delta}\le\frac{4p}{\delta_{m,s}}\longrightarrow0.
+$$
+A positive finite-window return-comparison gap and a positive ordinary squared Petz score are different targets; this construction achieves the former, not the latter. Moreover $\Delta$ is the actual entropy drop under discarding the full environment. For any environmental compressor, exact marginal preservation gives
+$$
+ \Delta=[D(A\|B)-D(CA\|CB)]+[D(CA\|CB)-D(P\|Q_s)].
+$$
+Both terms are nonnegative by data processing. We computed their sum, not a universal positive lower bound on either term separately; total environmental erasure makes the second zero.
+
+**Sources and verification 935.5.** This is a `repo-derived` full proof adapted from the independently reviewed derivation, *General quantum-output obstruction for an actual ordinary Petz return*, 2026-12-08, persistent artifact `nonproduct-classical-quantum-output-proof.txt`, especially its §§2–9 and 11–12. That review checked the faithful pad, supported source, arbitrary quantum outputs, singular compact limits, Schur estimate, no-sector core bound and physical entropy cancellation; its finite numerical checks are supplementary and are not premises here. The mathematical inputs are standard finite-matrix facts: the spectral theorem and continuous positive square root, operator monotonicity of that root, compactness in fixed dimension, positive block Gram matrices and Schur complements, unitary Schur triangularization, trace duality, Cauchy–Schwarz, direct-sum relative entropy and CPTP data processing. The earlier stochastic-output argument is not used to infer a quantum-output bound. This append preserves the pin's manuscript bytes and numbering, claims no external priority, and makes no claim of Lean verification, freezing or official acceptance.
+
+## 追加锚（本行以下为增补区）

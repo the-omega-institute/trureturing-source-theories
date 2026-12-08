@@ -1,0 +1,10 @@
+## 935. Nonproduct cq references: quantum-output obstruction to ordinary-Petz recomputation
+
+This section complements §933 at Theory pin `c74608b3da549dba3c7b74fedf172ca4422c2811`. The product rare reference in Theorem 933.1 gives exact commutation of compression with Petz recomputation. A common classical environmental basis alone does not give that conclusion. Here one physical source and a faithful nonproduct cq reference defeat every fixed environmental output dimension, including arbitrary noncommuting quantum outputs. No assertion of §933 is changed.
+
+Use ordinary traces, natural logarithms, $d_{\rm tr}(u,v)=\|u-v\|_1/2$, and the Hilbert–Schmidt norm $\|\cdot\|_2$. An environmental channel means $C=\operatorname{id}_H\otimes C_E$; it fixes every retained marginal. For a reference $b$ with faithful retained marginal $q$, write
+$$
+ \mathcal R_b(u)=\sqrt b\,(q^{-1/2}u q^{-1/2}\otimes I)\sqrt b.
+$$
+This map is CP and trace preserving, since its trace is $\operatorname{Tr}(u q^{-1/2}q q^{-1/2})$. The encoded original return is $C\mathcal R_b(u)$; the recomputed return is $\mathcal R_{Cb}(u)$. They are different targets even though both have trace one.
+
