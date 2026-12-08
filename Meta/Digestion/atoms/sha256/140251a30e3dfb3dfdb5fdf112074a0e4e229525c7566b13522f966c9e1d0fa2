@@ -1,0 +1,21 @@
+**Proposition 995.2 (Sharp bounds at prescribed single-copy distance).** Put $\delta=D_1$. Then for every $N\ge1$,
+$$
+\sqrt{1-(1-\delta^2)^N}\le D_N\le 1-(1-\delta)^N.
+\tag{995.2}
+$$
+For each prescribed $0<\delta<1$ and each $N$, the lower bound is attained by a faithful two-flag qubit experiment and the upper bound is approached by faithful three-flag qubit experiments with exactly that $\delta$. Both statements can use a pure source that fails to commute with the retained reference.
+
+*Proof.* Use $U=\sqrt{1-X}$ so that $\mathbb E U=\delta$. With the other coordinates fixed, the function
+$$
+(u_1,\ldots,u_N)\longmapsto\sqrt{1-\prod_j(1-u_j^2)}
+$$
+is a convex function of each $u_j\in[0,1]$. Indeed it has the form $\sqrt{c+d u_j^2}$ with $c,d\ge0$. Successive conditional Jensen steps give the lower bound. Successive use of the chord joining the endpoints in each variable replaces $U$ by a Bernoulli variable on $\{0,1\}$ of mean $\delta$ and gives the upper bound.
+
+For attainment use $Q=\operatorname{diag}(q,h)$ with $h=1-q$ and conditional references
+$$
+M_\pm=Q\pm t\sqrt{qh}\,X,\qquad 0\le t<1,
+$$
+where $X$ interchanges the retained coordinate vectors. Equal weights on opposite signs give mean $Q$. First use $\psi=e_0$. By Proposition 992.4 both flags have the same angle, with sine $b_q(t)=t\sqrt h/(\sqrt{\lambda_+}+\sqrt{\lambda_-})$, where $\lambda_\pm$ are the two eigenvalues of either conditional. This is continuous, starts at zero, and tends to $\sqrt h$ as $t\uparrow1$. Choose $q$ with $\sqrt h>\delta$, then choose $t<1$ giving $b_q(t)=\delta$. For a coherent source take $\psi=(\sqrt{1-\varepsilon},i\sqrt\varepsilon)^{\mathsf T}$ for small positive $\varepsilon$. Its prewhitened vector has pure imaginary relative coherence, hence both returned vectors remain normalized. Conjugation followed by $\operatorname{diag}(1,-1)$ fixes $\psi$, preserves $Q$ and interchanges $M_+$ and $M_-$. It gives equal angles on the two flags. By continuity a fixed $t<1$ with angle above $\delta$ keeps that strict inequality at sufficiently small $\varepsilon$, while the angle is zero at $t=0$. This gives exact lower attainment with a noncommuting source.
+
+For the upper bound take a sequence of faithful pairs as above with common sine $b\to1$, obtainable by $q\downarrow0$, $t\uparrow1$ and, if desired, a sufficiently small positive $\varepsilon$ at each pair. Add a third flag with conditional $Q$ and probability $1-\delta/b$, and give each opposite sign flag probability $\delta/(2b)$. Its actual mean is $Q$ and the returned flag probabilities are preserved. The law of $U$ has exact mean $\delta$ and converges to the Bernoulli law of that mean. The tensor formula then gives the upper limiting value. $\square$
+
