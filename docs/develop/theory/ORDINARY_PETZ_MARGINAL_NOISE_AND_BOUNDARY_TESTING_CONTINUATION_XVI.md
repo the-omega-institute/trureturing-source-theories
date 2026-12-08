@@ -2695,3 +2695,651 @@ The fixed-temperature minimization underlying the second line of (1003.2) is the
 The order-relative entropy comparison in the proof is the BKM estimate of Gao and Rouzé, *Complete Entropic Inequalities for Quantum Markov Chains*, Lemma 2.2. Its coefficient is $\kappa(b)=(b\log b-b+1)/(b-1)^2$ for $b>1$, with limit $1/2$ at one. Applying it to the projected interaction gives (1003.3). [Primary source, arXiv:2102.04146v3](https://arxiv.org/abs/2102.04146v3)
 
 ## 追加锚（本行以下为增补区）
+
+## 1004. Exact fidelity profile on compact annuli and the two-real-flag criterion
+
+Use the balanced pure retained qubit chart of §999, with normalized conditional coordinate $z$, actual mean $u=\mathbb E z$, and $X_a(z,u)=|\langle\phi_a(u),\phi_a(z)\rangle|^2=1-J_a(z,u)$. Put $m_1=\mathbb E X_a(z,u)$. Theorem 995.1 identifies $m_1\ge e^{-\Delta}$ as the condition for the exact Helstrom profile at all copy numbers. At $a=0$, $m_{1,0}$ and $\Delta_0$ will mean the expressions obtained from the explicit limiting functions in §999.
+
+**Theorem 1004.1 (Exact endpoint and eventual profile on every compact annulus).** For every finite flag law with actual complex mean $|u|<1$, the limiting values satisfy $m_{1,0}\ge e^{-\Delta_0}$. At positive finite loss equality holds exactly when $u=0$ and the conditional radii are constant. Fix $0<r_0\le r_1<1$. There exists $a_*(r_0,r_1)>0$ so that for $0<a<a_*$ and $r_0\le|u|\le r_1$, the positive-$a$ quantities satisfy $m_1\ge e^{-\Delta}$ at every finite loss. In particular any asymptotic violation as $a\to0$ has a subsequence with $|u|\to0$ or $|u|\to1$.
+
+*Proof.* Write $d=1-|u|^2$, $s(z)=\sqrt{1-|z|^2}$ and $S=\sqrt d$. The exact mean cancels the affine term in $G_0$ and gives
+$$
+\Delta_0=-2d\,\mathbb E\log\frac{s(z)}S,\qquad
+\mathbb E\langle\phi_0(u),\phi_0(z)\rangle=1-d+S\mathbb E s(z).
+$$
+Jensen's inequality for the logarithm gives $\mathbb E s(z)/S\ge e^{-\Delta_0/(2d)}$. Weighted arithmetic–geometric mean gives $1-d+d e^{-\Delta_0/(2d)}\ge e^{-\Delta_0/2}$, and Cauchy–Schwarz bounds the square of the real mean overlap by $m_{1,0}$. If $0<|u|<1$ and $0<\Delta_0<\infty$, the arithmetic–geometric mean step is strict. If $u=0$ the bound is precisely the arithmetic–geometric mean inequality for $s(z)^2$, so equality holds exactly at constant conditional radii. Infinite loss gives the extended inequality by the zero lower bound.
+
+There are $c>0$ and $a_0>0$ such that throughout the annulus
+$$
+J_a(z,u)\le(1-c)G_a(z,u)\quad(0<a<a_0,\ |z|<1).
+\tag{1004.1}
+$$
+To verify this, rotate so $u=r>0$ and put $z=u+x+iy$. The exact chord identity (999.2) gives
+$$
+G_0-J_0=\frac{r^2}{1-r^2}x^2+r^2y^2+O(|z-u|^3),\qquad
+G_0=\frac{1+r^2}{1-r^2}x^2+y^2+O(|z-u|^3),
+$$
+uniformly on the annulus. For the first formula use the imaginary overlap $r y$ and $s(z)/s(u)-1=-r x/(1-r^2)+O(|z-u|^2)$. Hence the ratio has a strict gap uniformly near the diagonal. Off the diagonal the sum of the two nonnegative terms in (999.2) and the squared-overlap correction vanishes only at $z=u$. On every smaller compact disk this gives a uniform positive relative gap away from the diagonal. The difference estimates of §999.1 transfer both gaps to finite $a$, using the second-derivative estimate with vanishing affine jets on the diagonal. At $|z|$ sufficiently close to one, the logarithmic estimate of §999.1 gives $G_a\ge2$ uniformly for all small $a$, while $J_a\le1$. This proves (1004.1). The exact mean now gives $1-m_1\le(1-c)\Delta$, and $1-e^{-\Delta}\ge\Delta-\Delta^2/2$ proves the claim for $\Delta\le2c$.
+
+For large loss the mean overlap converges uniformly in the flag law to $1-d+S\mathbb E s(z)\ge r_0^2$. Indeed the explicit unit-vector formula is uniformly convergent on the closed disk for $a\downarrow0$. Consequently $m_1\ge r_0^4/4$ for small enough $a$. This proves the exact bound for all $\Delta\ge\log(4/r_0^4)$.
+
+If the intervening compact loss interval had violations at $a_n\to0$, take a subsequence with $u_n\to u$ in the annulus, $\Delta_n\to D>0$, and the conditional laws converging weakly on the closed disk. The limiting mean is $u$ and uniform convergence gives $m_{1,n}\to m_{1,0}$. The spectral logarithm formula in §999.1 gives $\Delta_0\le D$. Indeed its singular term is $-W_a(z,u_n)\log(1-|z|^2)$, with $W_a$ converging uniformly to $d>0$. Truncating this nonnegative logarithm by any fixed finite level gives the lower bound after weak convergence. Send the level to infinity by monotone convergence. The other renormalized terms converge uniformly because $W_a(z,u_n)-(1-|u_n|^2)=O(\sqrt{a_n})$ and the logarithm of the upper eigenvalue is uniformly $O(a_n)$. Subtracting the value at $u_n$ preserves the comparison, and the tangent term averages to zero. If $\Delta_0=0$, strict concavity of the squared radius, or (999.2) integrated, forces the limiting law to be concentrated at $u$, so $m_{1,0}=1>e^{-D}$. If $\Delta_0>0$, the strict endpoint bound gives $m_{1,0}>e^{-\Delta_0}\ge e^{-D}$. Both contradict the violations. $\square$
+
+**Theorem 1004.2 (Two real flags suffice for an exact-profile violation).** Fix $0<a<1$ and $|u|<1$. If a physical finite balanced experiment has $m_1<e^{-\Delta}$, then there is a faithful balanced experiment with two real flags having the same retained mean after phase rotation and also with $m_1<e^{-\Delta}$. In particular strict violations anywhere on the complex disk are equivalent to strict violations of the two-real-flag scalar expression
+$$
+\mathcal H_a(x,u,y)=w f_a(x)+(1-w)f_a(y)-f_a(u)
+ +\log\big[wX_a(x,u)+(1-w)X_a(y,u)\big],\qquad
+w=\frac{y-u}{y-x},
+\tag{1004.2}
+$$
+where $0\le u<1$ and $-1<x<u<y<1$. A zero argument of the logarithm is interpreted as $-\infty$.
+
+*Proof.* The phase rotation makes $u$ and the components of $\phi_a(u)$ real. At any fixed conditional radius $r=|z|$, the conditional spectrum is fixed, so $\log M_a(z)$ is an affine function of $M_a(z)$ by two-point spectral interpolation. At a repeated eigenvalue the entire conditional matrix is scalar and the assertion of affinity on the radius class is automatic. Thus $f_a(z)$ is affine in $\operatorname{Re}z$ at fixed radius. The numerator of $X_a$ in the explicit chart is $|A+Bz|^2$ with real $A,B$ depending only on $r$, and its denominator also depends only on $r$. Hence $X_a$ is affine in $\operatorname{Re}z$ on that radius. Replace a flag $z$ of radius $r>0$ by $\pm r$ with conditional weights $(1\pm\operatorname{Re}z/r)/2$. A zero-radius flag is kept as it is. Summing these replacements preserves the real mean and the exact values of both the loss and $m_1$. The total weights have zero imaginary mean as required. The premise of a strict violation forces finite loss. The support calculation in §999 then gives $r<1$, so every new conditional is faithful.
+
+On the resulting finite real support the set of probability weights with fixed mean is a polytope. Its vertices have at most two nonzero weights, since a support of size at least three admits a nonzero signed perturbation preserving mass and mean and with both signs feasible at small scale. The function $e^{-\Delta}-m_1$ is convex in the weights because $\Delta$ and $m_1$ are affine there. If it is positive it is positive at some vertex. A one-point vertex has zero loss and $m_1=1$, so the witness has exactly two flags. The exact mean fixes their weights as in (1004.2), and the sign of that expression is precisely the sign of $m_1-e^{-\Delta}$. $\square$
+
+**Theorem 1004.3 (Exact all-copy profile near the central mean).** There exist $a_*>0$ and $\eta_*>0$ such that every faithful real two-flag experiment in §999 with
+$$
+0<a<a_*,\qquad |u|<\eta_*
+$$
+satisfies
+$$
+m_1\ge e^{-\Delta},
+\qquad
+D_N\le \sqrt{1-e^{-N\Delta}}
+\quad\text{for every integer }N\ge1.
+$$
+The first inequality is strict for two distinct flags of positive weight. The constants impose no restriction on the conditional eigenvalues or on the positive loss.
+
+*Proof.* Put
+$$
+k=\sqrt{\frac a{1-a}},\qquad s_z=\sqrt{1-z^2}.
+$$
+Then the vectors of §999 become
+$$
+\phi_k(z)=\frac{(s_z+k,z)^{\mathsf T}}
+                   {\sqrt{1+k^2+2ks_z}}.
+$$
+Parameterize the flags and weights by
+$$
+x=v-r,\qquad y=v+r,\qquad
+w=\frac{r+v-u}{2r},
+$$
+where $x<u<y$. Thus $v$ is the midpoint, $r>0$ is the half-span, and the retained mean is exactly $u$. Write
+$$
+H_k(u,v,r)=\Delta+\log m_1.
+$$
+The equality locus at $k=0$ is $u=v=0$. Reflection gives the exact symmetry
+$$
+H_k(-u,-v,r)=H_k(u,v,r).
+\tag{1004.C1}
+$$
+In particular, both normal first derivatives vanish on this locus for every $k>0$.
+
+For the estimates below, write $\psi=\phi_k(u)=(p,q)^{\mathsf T}$, $b=1-a$, and
+$$
+g_z=\sqrt{1-4ab s_z^2},\qquad \lambda_{+,z}=\frac{1+g_z}{2}.
+$$
+The lower spectral weight has the useful exact expression
+$$
+W_k(z,u)
+=p^2-
+ \frac{2abz^2(p^2-q^2)}{g_z(g_z+b-a)}
+-\frac{2\sqrt{ab}\,pqz}{g_z}.
+\tag{1004.C2}
+$$
+Consequently
+$$
+f_k(z,u)
+=-W_k(z,u)\log(ab s_z^2)
+ +(2W_k(z,u)-1)\log\lambda_{+,z}.
+\tag{1004.C3}
+$$
+These formulas will also control conditional spectra approaching zero.
+
+On the symmetric locus the following finite correction retains the radius dependence. Set
+$$
+s=\sqrt{1-r^2},\qquad B_k(r)=H_k(0,0,r).
+$$
+At $u=v=0$,
+$$
+m_1=\frac{(s+k)^2}{1+k^2+2ks}.
+$$
+Equation (1004.C2), with $p=1,q=0$, gives
+$$
+\left|\Delta+\log s^2\right|
+\le Ck^2r^2\bigl(1+|\log k|+|\log s|\bigr).
+\tag{1004.C4}
+$$
+Moreover, exactly,
+$$
+\log m_1-\log s^2
+=
+\log\!\left(
+1+\frac{r^2(k/s)(2+k/s)}{1+k^2+2ks}
+\right).
+\tag{1004.C5}
+$$
+Fix a sufficiently small $\tau>0$. For $k/s\le\tau$, the expression in (1004.C5) is bounded below by $c r^2k/s$. The ratio of the error in (1004.C4) to $r^2k/s$ is at most
+$$
+Cks\bigl(1+|\log k|+|\log s|\bigr)=o(1004.C1)
+$$
+uniformly: $s\ge k/\tau$ bounds $|\log s|$ by $|\log k|$. Hence
+$$
+\boxed{\quad B_k(r)\ge c\,r^2\frac{k}{s}>0
+\quad\text{when }k/s\le\tau,\ k\text{ is sufficiently small}.\quad}
+\tag{1004.C6}
+$$
+
+We next establish positive normal Hessians, including both endpoint radii.
+
+When all flags approach zero, remove the vanishing variance factor
+$$
+\mathcal V=(u-x)(y-u)=r^2-(u-v)^2.
+$$
+For a scalar function $h$, let $h[x,u,y]$ denote its second divided difference. The exact mean gives
+$$
+\Delta=\mathcal V D_k,\qquad
+1-m_1=\mathcal V K_k,
+$$
+where
+$$
+D_k=f_k[x,u,y],\qquad K_k=-X_k[x,u,y],
+\quad X_k(z,u)=|\langle\phi_k(u),\phi_k(z)\rangle|^2.
+$$
+Thus
+$$
+F_k:=\frac{H_k}{\mathcal V}
+=D_k+\frac{\log(1-\mathcal V K_k)}{\mathcal V}.
+\tag{1004.C7}
+$$
+This extends smoothly through $\mathcal V=0$ and $r=0$.
+
+On a fixed small interval, (1004.C2)–(1004.C3) show that
+$$
+f_k(z,u)+p^2\log a
+\longrightarrow -(1-u^2)\log(1-z^2)
+$$
+with all derivatives through order six. The error is $O(k(1+|\log k|))$. The added constant cancels from the divided difference. Hence $F_k\to F_0$ in $C^2$.
+
+Expansion of the limiting elementary formulas gives
+$$
+F_0(u,v,r)
+=u^2-2uv+2v^2
+ +O\bigl((|u|+|v|+r)^4\bigr).
+\tag{1004.C8}
+$$
+Its normal Hessian at the origin is
+$$
+\begin{pmatrix}2&-2\\-2&4\end{pmatrix}>0.
+$$
+By $C^2$ convergence, this Hessian remains uniformly positive for small $u,v,r,k$. Symmetry (1004.C1) eliminates normal linear terms, while (1004.C6) gives $F_k(0,0,r)\ge ck$. Integrating the Hessian along $(u,v)\mapsto t(u,v)$ proves
+$$
+\boxed{\quad
+H_k(u,v,r)\ge
+c\,\mathcal V\bigl(k+u^2+v^2\bigr)>0
+\quad}
+\tag{1004.C9}
+$$
+in this neighborhood. This covers arbitrarily small losses and arbitrarily unbalanced weights.
+
+For radii in a compact subinterval of $(0,1)$, no variance division is needed. At $k=0$, expansion normal to the equality locus gives
+$$
+H_0(u,v,r)
+=A(s)u^2-\frac{2r^2}{s^3}uv
++\frac{2r^2}{s^4}v^2
++O\bigl((u^2+v^2)^2\bigr),
+\tag{1004.C10}
+$$
+where
+$$
+A(s)=2\log s-3+\frac2s+\frac1{s^2}.
+$$
+The determinant of its quadratic-form matrix is
+$$
+\frac{r^2}{s^6}
+\bigl(4s^2\log s-5s^2+4s+1\bigr)>0.
+$$
+Indeed,
+$$
+4s^2\log s-5s^2+4s+1
+=1-s^2+4s(1-s+s\log s)>0
+$$
+for $0<s<1$. Therefore the normal Hessian is positive definite at every nonendpoint radius, uniformly on compact radius intervals.
+
+Equations (1004.C2)–(1004.C3) give $C^2$ convergence $H_k\to H_0$ in these neighborhoods. Combining the positive Hessian, (1004.C1), and (1004.C6) yields
+$$
+H_k(u,v,r)\ge c_I\bigl(k+u^2+v^2\bigr)>0
+\tag{1004.C11}
+$$
+near the equality locus, uniformly for $r$ in any compact interval $I\subset(0,1)$.
+
+The remaining endpoint is $r\to1$. Here the correct normal coordinates are
+$$
+u=sU,\qquad v=s^2V,\qquad k=st,
+\qquad s=\sqrt{1-r^2}.
+\tag{1004.C12}
+$$
+Define
+$$
+\mathcal H_{s,t}(U,V)=H_{st}(sU,s^2V,\sqrt{1-s^2}).
+$$
+On a fixed sufficiently small neighborhood of $U=V=0$,
+$$
+\mathcal H_{s,t}\longrightarrow \mathcal F_t
+\quad\text{in }C^2,
+$$
+uniformly as $s\to0$ and $0\le t\le\tau$, where
+$$
+\begin{aligned}
+\mathcal F_t(U,V)
+={}&
+\log\!\left[
+\frac{(\sqrt{1+2V}+t-U)^2
+     +(\sqrt{1-2V}+t+U)^2}{2}
+\right]\\
+&-\frac12\log(1-4V^2).
+\end{aligned}
+\tag{1004.C13}
+$$
+
+For completeness, the uniformity here includes $t\to0$ arbitrarily fast. The conditional radii are exactly
+$$
+s_x^2=s^2(1+2rV-s^2V^2),\qquad
+s_y^2=s^2(1-2rV-s^2V^2).
+$$
+Substitution in (1004.C2)–(1004.C3) gives the derivative bound
+$$
+\|\mathcal H_{s,t}-\mathcal F_t\|_{C^2}
+\le C\left[
+s+s^2(1+|\log s|)+s^2t|\log t|
+\right].
+\tag{1004.C14}
+$$
+The potentially singular $\log a$ coefficient is
+$\mathbb EW_k-W_k(u,u)=O_{C^2}(s^2t)$, the constant $p^2$ cancels exactly. This explains the last term in (1004.C14).
+
+At $t=0,U=V=0$,
+$$
+D^2_{U,V}\mathcal F_0=
+\begin{pmatrix}2&-2\\-2&4\end{pmatrix}>0.
+\tag{1004.C15}
+$$
+Choose $\tau$, the normal neighborhood, and then $s$ sufficiently small. Equations (1004.C14)–(1004.C15) give a uniformly positive Hessian for $\mathcal H_{s,t}$. Its first derivatives at the origin vanish by (1004.C1). Its value there satisfies (1004.C6), with $r\to1$. Therefore
+$$
+\boxed{\quad
+\mathcal H_{s,t}(U,V)
+\ge c\bigl(t+U^2+V^2\bigr)>0.
+\quad}
+\tag{1004.C16}
+$$
+
+It remains to prove that these neighborhoods exhaust every possible joint-limit failure. This also checks the unbounded-loss case.
+
+Suppose, to the contrary, that a sequence has $k\to0,\ u\to0$ and $H_k\le0$. Pass to limits of $x,y,w$.
+
+If both limiting weights are positive and both limiting flags are interior, then at $u=0,k=0$
+$$
+H_0=\log\mathbb E s_z^2-\mathbb E\log s_z^2\ge0.
+$$
+It is strictly positive unless the radii agree. Unequal radii therefore contradict $H_k\le0$ by continuity. Equal nonzero radii fall under (1004.C11), flags tending to zero fall under (1004.C9).
+
+If just one conditional reaches the boundary while the other remains interior and both weights stay positive, then $\Delta\to\infty$, while $m_1$ stays bounded away from zero. Thus $H_k\to\infty$.
+
+If one weight tends to zero and its flag stays away from zero, the common flag tends to zero. Let $\varepsilon$ be the rare weight. Convexity gives $G_k\ge0$, and the strict limiting pointwise gap
+$$
+G_0(z,0)-J_0(z,0)
+=-\log(1-z^2)-z^2>0
+$$
+gives $G_k\ge(1+c)J_k$ uniformly on the rare flags. Conditional spectral collapse causes no exception: there $G_k\to\infty$ and $J_k\le1$. Meanwhile the common flag has $J_k=O(\varepsilon^2)$. Consequently
+$$
+\Delta\ge(1+c/2)(1-m_1),
+\qquad 1-m_1\to0,
+$$
+which implies $\Delta>-\log m_1$. If the rare flag also tends to zero, (1004.C9) applies.
+
+Only $x\to-1,\ y\to1$ remains. Put
+$$
+P=\frac{s_x+s_y}{2},\qquad
+D=\frac{s_y-s_x}{2},\qquad
+\zeta=P+k+|u|.
+$$
+The exact vector formula gives, uniformly over all relative rates,
+$$
+m_1=
+\bigl((P+k)^2+(u+D)^2\bigr)(1+o(1004.C1))
+\ge c\zeta^2.
+\tag{1004.C17}
+$$
+Also, (1004.C2)–(1004.C3) give
+$$
+\Delta=\mathbb E[W_k(-\log s_z^2)]+o(1004.C1),
+\qquad
+W_k=1+O(k^2+u^2+k|u|).
+\tag{1004.C18}
+$$
+Since $H_k\le0$, (1004.C17) implies
+$$
+\mathbb E[-\log s_z^2]
+=O\bigl(1+\log(1/\zeta)\bigr).
+$$
+Thus the coefficient error in (1004.C18) contributes $o(1004.C1)$. The weights differ from $1/2$ by $O(|u|+P^2)$, whose contribution is also $o(1004.C1)$. Hence
+$$
+\Delta=-\log(s_xs_y)+o(1004.C1).
+\tag{1004.C19}
+$$
+Combining $m_1\le e^{-\Delta}$ with (1004.C17)–(1004.C19), and dividing by $P^2$, yields
+$$
+(1+k/P)^2+(u/P+D/P)^2
+\le (1-D^2/P^2)(1+o(1004.C1)).
+$$
+It follows that
+$$
+k/P\to0,\qquad D/P\to0,\qquad u/P\to0.
+\tag{1004.C20}
+$$
+The identities
+$$
+v=-PD/r,\qquad s^2=P^2+D^2+v^2
+$$
+then imply precisely
+$$
+k/s\to0,\qquad u/s\to0,\qquad v/s^2\to0.
+$$
+These are the coordinates of (1004.C12), so (1004.C16) contradicts $H_k\le0$.
+
+Every convergent subsequence of a violating sequence falls in one of the cases above. Thus a fixed rectangle $0<a<a_*,\ |u|<\eta_*$ has $H_k>0$ for each two-flag experiment of positive loss. Theorem 995.1 gives the assertion for all copy numbers. $\square$
+
+**Theorem 1004.4 (Exact all-copy profile near the unit circle).** There are $a_*>0$ and $u_*<1$ such that, whenever
+$$
+0<a<a_*,\qquad u_*<u<1,\qquad -1<x<u<y<1,
+$$
+the exact scalar sign from (1004.2) satisfies
+$$
+\boxed{\quad
+H_a(x,y,u)\ge
+\frac1{64}(1-u^2)^{1/3}(1-m_1)>0.
+\quad}                                                    \tag{1004.B1}
+$$
+Consequently,
+$$
+D_N\le \sqrt{1-e^{-N\Delta}}
+\qquad\text{for every integer }N\ge1.
+$$
+
+*Proof.* Let
+$$
+b=1-a,\qquad c=\sqrt{ab},\qquad d_0=1-2a,\qquad
+S=\sqrt{1-u^2}.
+$$
+With the balanced chart from §999 set
+$$
+\psi=\phi_a(u),\qquad
+f_a(t)=-\langle\psi,\log M_a(t)\psi\rangle,
+$$
+$$
+G_a(t,u)=f_a(t)-f_a(u)-f_a'(u)(t-u),\qquad
+J_a(t,u)=1-|\langle\psi,\phi_a(t)\rangle|^2.
+$$
+The derivative fixes $\psi=\phi_a(u)$ while varying $t$.
+
+The pointwise bound for the flag loss is
+$$
+\boxed{\quad
+G_a(t,u)-J_a(t,u)\ge
+\frac1{32}S^{2/3}J_a(t,u),\qquad -1<t<1,
+\quad}                                                    \tag{1004.B2}
+$$
+for all sufficiently small $a,S>0$.
+
+For a conditional coordinate $t$, put
+$$
+T=\sqrt{1-t^2},\qquad
+g_t=\sqrt{d_0^2+4c^2t^2},\qquad
+h_t=\frac{1+g_t}{2}.
+$$
+Thus the smaller conditional eigenvalue is $abT^2/h_t$. Write $W_t$ for the source’s probability in its lower eigenspace. The exact spectral formula is
+$$
+f_a(t)=W_tK_t+\mathcal F(t),\qquad
+K_t=-\log(abT^2),\qquad
+\mathcal F(t)=(2W_t-1)\log h_t.                            \tag{1004.B3}
+$$
+
+The lower spectral weight $W_t$ is convex in this regime. Write
+$$
+k=4c\psi_0\psi_1,\qquad
+\ell=d_0(\psi_1^2-\psi_0^2).
+$$
+Then
+$$
+W_t=\frac12-\frac{\ell+kt}{2g_t},
+$$
+and direct differentiation gives
+$$
+W_t''=
+\frac{2c^2}{g_t^5}
+\left[d_0^2(\ell+3kt)-8c^2\ell t^2\right].                 \tag{1004.B4}
+$$
+As $a,S\to0$, one has $\psi\to(0,1)^{\mathsf T}$, hence
+$\ell\to1$, $k\to0$, and $d_0\to1$. The bracket in (1004.B4) therefore tends to $1$, **uniformly over the whole interval $[-1,1]$**. In particular, $W''_t\ge0$ throughout that interval for sufficiently small $a,S$.
+
+Consequently
+$$
+\mathcal R_t:=W_t-W_u-W_u'(t-u)\ge0.                       \tag{1004.B5}
+$$
+Since $K_t>0$, the possibly enormous term $\mathcal R_tK_t$ is nonnegative. We will keep it intact.
+
+The other part of (1004.B3) is uniformly smooth:
+$$
+\sup_{-1\le t\le1}|\mathcal F''(t)|\le Ca.
+$$
+Indeed, $h_t$ stays bounded away from zero, and $\log h_t$ and its first two derivatives are $O(a)$. Thus its tangent remainder satisfies
+$$
+|G_{\mathcal F}(t,u)|\le Ca(t-u)^2.                       \tag{1004.B6}
+$$
+
+At the base coordinate, the exact identities are
+$$
+W_u=\alpha S^2,\qquad W_u'=-\beta S,
+$$
+where
+$$
+\alpha=\frac{b(h_u-a)}{h_ug_u}=b^2+O(aS^2),\qquad
+\beta=\frac{2bc\,d_0u}{g_u^3}=O(\sqrt a),\quad \beta\ge0.
+$$
+Writing $\delta=t-u$, expansion of the product in (1004.B3), without approximating its logarithms, gives
+$$
+\begin{aligned}
+G_a(t,u)
+={}&\alpha\left[
+T^2-S^2+\delta^2+S^2\log\frac{S^2}{T^2}\right]\\
+&-\beta S\delta\log\frac{S^2}{T^2}
++\mathcal R_tK_t+G_{\mathcal F}(t,u).
+\end{aligned}                                             \tag{1004.B7}
+$$
+Here we used the exact identity
+$$
+-2u(t-u)=T^2-S^2+(t-u)^2.
+$$
+
+The corresponding exact angle formula is
+$$
+J_a(t,u)=
+\frac{b^2\left[uT-tS+\sqrt{a/b}\,(u-t)\right]^2}
+     {(1+2cS)(1+2cT)}.                                   \tag{1004.B8}
+$$
+
+We now check all regimes needed for (1004.B2).
+
+If $t$ stays away from $1$, the gap stays positive.
+Consider any joint sequence $a,S\to0$ and $t\to t_0<1$.
+
+The potentially negative logarithmic contributions in (1004.B7) occur only when $T>S$. Their magnitudes are bounded by
+$$
+C\bigl(S^2+\sqrt a\,S\bigr)|\log S|=o(1004.B1).
+$$
+When $T\le S$, those contributions have nonnegative sign, since eventually $t<u$. Together with (1004.B5)–(1004.B7), this yields
+$$
+G_a(t,u)\ge 2(1-t)+o(1004.B1).
+$$
+Formula (1004.B8) gives $J_a(t,u)=1-t^2+o(1004.B1)$. Therefore
+$$
+G_a(t,u)-J_a(t,u)\ge (1-t)^2+o(1004.B1).
+$$
+This also covers $t\to-1$ with arbitrarily fast spectral collapse.
+
+If $t\to1$ and $r=T/S$ stays bounded, the relative gap stays positive.
+For any fixed upper bound $r\le M$, let
+$$
+L(r)=r-1-\log r.
+$$
+Using
+$$
+t-u=-\frac{S^2(r^2-1)}{t+u}
+$$
+in (1004.B7) and factoring $T-S$ in (1004.B8) gives
+$$
+G_a(t,u)-J_a(t,u)
+=
+2b^2S^2L(r)+\mathcal R_tK_t+o\!\left(S^2L(r)\right).       \tag{1004.B9}
+$$
+This expansion is uniform for $0<r\le M$, including both $r\to0$ and $r\to1$.
+
+For completeness, the uniformity follows from
+$$
+(r-1)^2\le C_ML(r),\qquad
+|r^2-1|\,|\log r|\le C_ML(r).
+$$
+These bounds control the cross logarithm in (1004.B7), even when $|\log r|$ diverges. Also,
+$$
+J_a(t,u)=b^2S^2(r-1)^2(1+o(1004.B1))
+$$
+uniformly on that range. Thus, for $t\ne u$,
+$$
+G_a(t,u)-J_a(t,u)\ge c_MJ_a(t,u).
+$$
+At $t=u$, both sides of (1004.B2) vanish.
+
+The final case is $t\to1$ and $T/S\to\infty$.
+This is the higher-small-eigenvalue branch responsible for near equality.
+
+Put $\rho=\sqrt{a/b}$. From (1004.B8),
+$$
+\begin{aligned}
+J_a(t,u)
+={}&b^2T^2-2b^2ST-b^2d_0\rho T^3\\
+&+O\!\left(
+S^2+\sqrt a\,ST^2+ST^3+aT^4+\sqrt a\,T^5
+\right).
+\end{aligned}                                             \tag{1004.B10}
+$$
+In this regime,
+$$
+(t-u)^2=\frac{T^4}{4}+o(T^4).
+$$
+Moreover,
+$$
+S^2\!\left(1+\log\frac TS\right)=o(ST),\qquad
+\sqrt a\,ST^2\log\frac TS=o(\sqrt a\,T^3).
+$$
+Combining (1004.B6), (1004.B7), and (1004.B10) therefore gives
+$$
+\begin{aligned}
+G_a(t,u)-J_a(t,u)
+={}&2b^2ST+b^2d_0\rho T^3+\frac{b^2}{4}T^4\\
+&+\mathcal R_tK_t
++o\!\left(ST+\sqrt a\,T^3+T^4\right).
+\end{aligned}                                             \tag{1004.B11}
+$$
+
+The exact nonnegative term $\mathcal R_tK_t$ contains the unbounded $\log a$ terms.
+
+The asymmetric spectral correction
+$$
+b^2(1-2a)\sqrt{a/b}\,T^3
+$$
+also has positive sign in the present regime. Eventually, (1004.B11) implies
+$$
+G_a-J_a\ge ST+\frac18T^4,\qquad J_a\le2T^2.
+$$
+Hence
+$$
+\frac{G_a-J_a}{J_a}
+\ge \frac{S}{2T}+\frac{T^2}{16}
+\ge \frac1{16}S^{2/3}.                                   \tag{1004.B12}
+$$
+The last inequality follows by distinguishing $T\le S^{1/3}$ and $T\ge S^{1/3}$. Thus $T\asymp S^{1/3}$ is the nontrivial decisive window.
+
+These three cases prove (1004.B2) uniformly. Explicitly, if no sufficiently small joint neighborhood satisfied (1004.B2), a violating sequence with $a,S\to0$ would have a subsequence in one of the three regimes. The first two give a relative gap bounded below independently of $S$, the third gives (1004.B12). Each contradicts violation of the weaker constant $1/32$.
+
+For the two flags let
+$$
+w=\frac{y-u}{y-x},\qquad
+\mathbb E t=wx+(1-w)y=u,
+$$
+and put
+$$
+j=\mathbb E J_a(t,u)=1-m_1.
+$$
+Mean cancellation and (1004.B2) give
+$$
+\Delta=\mathbb E G_a(t,u)
+\ge \left(1+\frac1{32}S^{2/3}\right)j.                    \tag{1004.B13}
+$$
+
+The mean also bounds $j$ uniformly. Let
+$$
+v=\phi_a(1004.B1)=(\sqrt a,\sqrt b)^{\mathsf T}.
+$$
+The vector formula gives
+$$
+\langle v,\phi_a(t)\rangle
+=\frac{a+bt+cT}{\sqrt{1+2cT}}.
+$$
+Using $\sqrt{1+2cT}\le1+cT$,
+$$
+\|\phi_a(t)-v\|^2\le2b(1-t).
+$$
+Therefore
+$$
+\begin{aligned}
+j
+&\le\mathbb E\|\phi_a(t)-\phi_a(u)\|^2\\
+&\le2\mathbb E\|\phi_a(t)-v\|^2
+   +2\|\phi_a(u)-v\|^2\\
+&\le8b(1-u)\le8S^2.                                      \tag{1004.B14}
+\end{aligned}
+$$
+The equality $\mathbb E t=u$ is essential here.
+
+Shrink the neighborhood so that $j\le1/2$ and
+$$
+8S^2\le \frac1{64}S^{2/3}.
+$$
+Since $-\log(1-j)\le j+j^2$, equations (1004.B13)–(1004.B14) imply
+$$
+\begin{aligned}
+H_a
+&=\Delta+\log(1-j)\\
+&\ge \frac1{32}S^{2/3}j-j^2\\
+&\ge \frac1{64}S^{2/3}j.
+\end{aligned}
+$$
+This proves (1004.B1). For two distinct flags straddling $u$, $j>0$, so the exact sign is strictly positive.
+
+Finally, the exact tensor formula gives
+$$
+D_N\le\sqrt{1-m_1^N}
+\le\sqrt{1-e^{-N\Delta}}
+$$
+for every $N$, including copy numbers depending arbitrarily on the collapsing parameters. $\square$
+
+**Corollary 1004.5 (The full balanced disk at every copy number).** There is an absolute $a_0>0$ such that every finite balanced pure-qubit experiment of §999 with $0<a<a_0$, any $|u|<1$ and any finite loss satisfies
+$$
+m_1\ge e^{-\Delta},\qquad D_N\le\sqrt{1-e^{-N\Delta}}\quad(N\ge1).
+$$
+Conditional spectra, probabilities and loss may vary arbitrarily with $a$ and $N$.
+
+*Proof.* For the real two-flag range, take a fixed small central neighborhood from Theorem 1004.3, a fixed boundary neighborhood from Theorem 1004.4, and the intervening compact annulus from Theorem 1004.1. Take the minimum of their three positive $a$ thresholds. This excludes every real two-flag violation. Theorem 1004.2 excludes a strict violation on the complex disk at the same $a$. Theorem 995.1 then gives the stated collective trace bound. $\square$
+
+## 追加锚（本行以下为增补区）

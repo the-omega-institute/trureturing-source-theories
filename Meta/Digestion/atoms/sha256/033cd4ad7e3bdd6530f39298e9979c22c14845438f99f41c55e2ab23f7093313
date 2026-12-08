@@ -1,0 +1,13 @@
+**Theorem 1004.2 (Two real flags suffice for an exact-profile violation).** Fix $0<a<1$ and $|u|<1$. If a physical finite balanced experiment has $m_1<e^{-\Delta}$, then there is a faithful balanced experiment with two real flags having the same retained mean after phase rotation and also with $m_1<e^{-\Delta}$. In particular strict violations anywhere on the complex disk are equivalent to strict violations of the two-real-flag scalar expression
+$$
+\mathcal H_a(x,u,y)=w f_a(x)+(1-w)f_a(y)-f_a(u)
+ +\log\big[wX_a(x,u)+(1-w)X_a(y,u)\big],\qquad
+w=\frac{y-u}{y-x},
+\tag{1004.2}
+$$
+where $0\le u<1$ and $-1<x<u<y<1$. A zero argument of the logarithm is interpreted as $-\infty$.
+
+*Proof.* The phase rotation makes $u$ and the components of $\phi_a(u)$ real. At any fixed conditional radius $r=|z|$, the conditional spectrum is fixed, so $\log M_a(z)$ is an affine function of $M_a(z)$ by two-point spectral interpolation. At a repeated eigenvalue the entire conditional matrix is scalar and the assertion of affinity on the radius class is automatic. Thus $f_a(z)$ is affine in $\operatorname{Re}z$ at fixed radius. The numerator of $X_a$ in the explicit chart is $|A+Bz|^2$ with real $A,B$ depending only on $r$, and its denominator also depends only on $r$. Hence $X_a$ is affine in $\operatorname{Re}z$ on that radius. Replace a flag $z$ of radius $r>0$ by $\pm r$ with conditional weights $(1\pm\operatorname{Re}z/r)/2$. A zero-radius flag is kept as it is. Summing these replacements preserves the real mean and the exact values of both the loss and $m_1$. The total weights have zero imaginary mean as required. The premise of a strict violation forces finite loss. The support calculation in §999 then gives $r<1$, so every new conditional is faithful.
+
+On the resulting finite real support the set of probability weights with fixed mean is a polytope. Its vertices have at most two nonzero weights, since a support of size at least three admits a nonzero signed perturbation preserving mass and mean and with both signs feasible at small scale. The function $e^{-\Delta}-m_1$ is convex in the weights because $\Delta$ and $m_1$ are affine there. If it is positive it is positive at some vertex. A one-point vertex has zero loss and $m_1=1$, so the witness has exactly two flags. The exact mean fixes their weights as in (1004.2), and the sign of that expression is precisely the sign of $m_1-e^{-\Delta}$. $\square$
+

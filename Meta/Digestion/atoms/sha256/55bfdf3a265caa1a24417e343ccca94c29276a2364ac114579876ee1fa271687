@@ -1,0 +1,8 @@
+**Corollary 1004.5 (The full balanced disk at every copy number).** There is an absolute $a_0>0$ such that every finite balanced pure-qubit experiment of §999 with $0<a<a_0$, any $|u|<1$ and any finite loss satisfies
+$$
+m_1\ge e^{-\Delta},\qquad D_N\le\sqrt{1-e^{-N\Delta}}\quad(N\ge1).
+$$
+Conditional spectra, probabilities and loss may vary arbitrarily with $a$ and $N$.
+
+*Proof.* For the real two-flag range, take a fixed small central neighborhood from Theorem 1004.3, a fixed boundary neighborhood from Theorem 1004.4, and the intervening compact annulus from Theorem 1004.1. Take the minimum of their three positive $a$ thresholds. This excludes every real two-flag violation. Theorem 1004.2 excludes a strict violation on the complex disk at the same $a$. Theorem 995.1 then gives the stated collective trace bound. $\square$
+

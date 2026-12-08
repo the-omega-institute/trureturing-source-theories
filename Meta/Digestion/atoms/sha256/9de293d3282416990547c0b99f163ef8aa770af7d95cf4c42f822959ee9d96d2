@@ -1,0 +1,25 @@
+**Theorem 1004.1 (Exact endpoint and eventual profile on every compact annulus).** For every finite flag law with actual complex mean $|u|<1$, the limiting values satisfy $m_{1,0}\ge e^{-\Delta_0}$. At positive finite loss equality holds exactly when $u=0$ and the conditional radii are constant. Fix $0<r_0\le r_1<1$. There exists $a_*(r_0,r_1)>0$ so that for $0<a<a_*$ and $r_0\le|u|\le r_1$, the positive-$a$ quantities satisfy $m_1\ge e^{-\Delta}$ at every finite loss. In particular any asymptotic violation as $a\to0$ has a subsequence with $|u|\to0$ or $|u|\to1$.
+
+*Proof.* Write $d=1-|u|^2$, $s(z)=\sqrt{1-|z|^2}$ and $S=\sqrt d$. The exact mean cancels the affine term in $G_0$ and gives
+$$
+\Delta_0=-2d\,\mathbb E\log\frac{s(z)}S,\qquad
+\mathbb E\langle\phi_0(u),\phi_0(z)\rangle=1-d+S\mathbb E s(z).
+$$
+Jensen's inequality for the logarithm gives $\mathbb E s(z)/S\ge e^{-\Delta_0/(2d)}$. Weighted arithmetic–geometric mean gives $1-d+d e^{-\Delta_0/(2d)}\ge e^{-\Delta_0/2}$, and Cauchy–Schwarz bounds the square of the real mean overlap by $m_{1,0}$. If $0<|u|<1$ and $0<\Delta_0<\infty$, the arithmetic–geometric mean step is strict. If $u=0$ the bound is precisely the arithmetic–geometric mean inequality for $s(z)^2$, so equality holds exactly at constant conditional radii. Infinite loss gives the extended inequality by the zero lower bound.
+
+There are $c>0$ and $a_0>0$ such that throughout the annulus
+$$
+J_a(z,u)\le(1-c)G_a(z,u)\quad(0<a<a_0,\ |z|<1).
+\tag{1004.1}
+$$
+To verify this, rotate so $u=r>0$ and put $z=u+x+iy$. The exact chord identity (999.2) gives
+$$
+G_0-J_0=\frac{r^2}{1-r^2}x^2+r^2y^2+O(|z-u|^3),\qquad
+G_0=\frac{1+r^2}{1-r^2}x^2+y^2+O(|z-u|^3),
+$$
+uniformly on the annulus. For the first formula use the imaginary overlap $r y$ and $s(z)/s(u)-1=-r x/(1-r^2)+O(|z-u|^2)$. Hence the ratio has a strict gap uniformly near the diagonal. Off the diagonal the sum of the two nonnegative terms in (999.2) and the squared-overlap correction vanishes only at $z=u$. On every smaller compact disk this gives a uniform positive relative gap away from the diagonal. The difference estimates of §999.1 transfer both gaps to finite $a$, using the second-derivative estimate with vanishing affine jets on the diagonal. At $|z|$ sufficiently close to one, the logarithmic estimate of §999.1 gives $G_a\ge2$ uniformly for all small $a$, while $J_a\le1$. This proves (1004.1). The exact mean now gives $1-m_1\le(1-c)\Delta$, and $1-e^{-\Delta}\ge\Delta-\Delta^2/2$ proves the claim for $\Delta\le2c$.
+
+For large loss the mean overlap converges uniformly in the flag law to $1-d+S\mathbb E s(z)\ge r_0^2$. Indeed the explicit unit-vector formula is uniformly convergent on the closed disk for $a\downarrow0$. Consequently $m_1\ge r_0^4/4$ for small enough $a$. This proves the exact bound for all $\Delta\ge\log(4/r_0^4)$.
+
+If the intervening compact loss interval had violations at $a_n\to0$, take a subsequence with $u_n\to u$ in the annulus, $\Delta_n\to D>0$, and the conditional laws converging weakly on the closed disk. The limiting mean is $u$ and uniform convergence gives $m_{1,n}\to m_{1,0}$. The spectral logarithm formula in §999.1 gives $\Delta_0\le D$. Indeed its singular term is $-W_a(z,u_n)\log(1-|z|^2)$, with $W_a$ converging uniformly to $d>0$. Truncating this nonnegative logarithm by any fixed finite level gives the lower bound after weak convergence. Send the level to infinity by monotone convergence. The other renormalized terms converge uniformly because $W_a(z,u_n)-(1-|u_n|^2)=O(\sqrt{a_n})$ and the logarithm of the upper eigenvalue is uniformly $O(a_n)$. Subtracting the value at $u_n$ preserves the comparison, and the tangent term averages to zero. If $\Delta_0=0$, strict concavity of the squared radius, or (999.2) integrated, forces the limiting law to be concentrated at $u$, so $m_{1,0}=1>e^{-D}$. If $\Delta_0>0$, the strict endpoint bound gives $m_{1,0}>e^{-\Delta_0}\ge e^{-D}$. Both contradict the violations. $\square$
+
