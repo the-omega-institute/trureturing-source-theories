@@ -1,0 +1,12 @@
+## 989. Finite Petz–Rényi gaps and reversible supported pairs, including infinite entropies
+
+This continuation uses the supported normal-map comparison and positive
+resolvent identity of §987 and the common-cutoff theorem of §988, delivered
+by Theory #883. Those results, including the logistic argument, are not
+reproved. The new point is an exact finite-quantity test for reversibility
+when both Araki entropies can be infinite. The recovery argument below
+checks the upper edge against the actual Faulkner–Hollands v1 text and
+supplies a sign-consistent proof of the needed domination. It does not
+identify this resolvent loss with Yang's full two-boundary expression.
+All logarithms are natural.
+

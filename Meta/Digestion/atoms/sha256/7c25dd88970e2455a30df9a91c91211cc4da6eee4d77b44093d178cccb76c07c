@@ -1,0 +1,69 @@
+### 989.6 A nonfaithful double-infinite experiment on actual type III factors
+
+There is a useful supported tensor identity. For any actual UCP
+experiment and any spectator pair $u,v$ with $s(u)\le s(v)$, let
+$\kappa$ be the probability spectral law of
+$\Delta_{v,u}$ on $\xi_u$. It has no zero atom. Tensor modular
+spectral calculus for the product states and the channel
+$T\,\bar\otimes\,\mathrm{id}$ gives
+
+$$
+g_{\rm product}(s)=\int_{(0,\infty)}\lambda^{-1}
+                g(s/\lambda)\,d\kappa(\lambda),\qquad
+\mathcal L_{\rm product}=\mathcal L_T.
+\tag{989.21}
+$$
+
+The second equality is Tonelli followed by $s=\lambda t$; it holds
+also at infinite loss and needs no finite spectator entropy. UCP
+ensures that the tensor channel exists with the required positivity.
+
+For an explicit example, let $F$ be a $\sigma$-finite type III factor
+with faithful normal state $\eta$, and on $B(\ell^2(\mathbb N_{\ge1}))$
+take faithful diagonal normal states
+
+$$
+u_n=\frac1{\zeta(2)n^2},\qquad
+v_n=\frac{e^{-n^2}}{Z},\qquad Z=\sum_{n\ge1}e^{-n^2}.
+\tag{989.22}
+$$
+
+The relative entropy is infinite: $\log(u_n/v_n)=n^2-2\log n+C$,
+and $\sum u_n n^2=\infty$ whereas $\sum u_n\log n<\infty$.
+Take the actual type III factors and normal inclusion
+
+$$
+\begin{gathered}
+M=M_2\,\bar\otimes\,B(\ell^2)\,\bar\otimes\,F,\qquad
+N=B(\ell^2)\,\bar\otimes\,F,\qquad T(y)=I_2\otimes y,\\
+\rho=p\otimes u\otimes\eta,\qquad
+\sigma=(I_2/2)\otimes v\otimes\eta.
+\end{gathered}
+\tag{989.23}
+$$
+
+Here $s(\rho)=p\otimes1<1=s(\sigma)$ and both actual Araki entropies
+are infinite. Equations (989.18) and (989.21) give
+$\mathcal L_T=\log2$. More concretely, at every $0<r<1$ the
+finite Petz divergence gap is exactly $\log2$, because the spectator
+moment cancels in the logarithmic ratio.
+The ordinary reference transpose is the normal slice
+$R_0(x\otimes y)=\operatorname{Tr}((I_2/2)x)y$, and
+
+$$
+\rho_0\circ R_0=(I_2/2)\otimes u\otimes\eta,\qquad
+\|\rho-\rho_0\circ R_0\|_{M_\ast}=1.
+\tag{989.24}
+$$
+
+The upper bound is the tensor norm bound; evaluation on
+$(2p-I_2)\otimes1$ attains one. Theorem 989.2 also excludes any
+normal UCP map recovering both states exactly. This is an actual
+nonfaithful pair on type III factors, not merely a finite-dimensional
+notation for infinite entropies. All states remain normal; singular
+support here means nonfaithfulness. Conversely, replacing the first
+reference factor $I_2/2$ by $p$ makes the same inclusion reversible
+by the $p$ slice, with $\mathcal L_T=0$ and both entropies still
+infinite. Thus $\infty=\infty$ distinguishes neither case, whereas
+(989.5) and Theorem 989.2 do.
+

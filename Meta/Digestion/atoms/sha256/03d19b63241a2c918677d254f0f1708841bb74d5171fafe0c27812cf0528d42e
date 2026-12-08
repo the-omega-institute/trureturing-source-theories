@@ -1,0 +1,41 @@
+**Theorem 989.2 (Supported sufficiency without finite entropy).** For the
+data (989.1), the following are equivalent:
+
+1. $\mathcal L_T=0$.
+2. $D_r^{\rm P}(\rho\Vert\sigma)=D_r^{\rm P}(\rho_0\Vert\sigma_0)$
+   for one $r\in(0,1)$.
+3. Those Petz divergences agree for every $r\in(0,1)$.
+4. On the spectral cyclic spaces $K_B=\overline{\{f(B)b:f\text{ bounded Borel}\}}$
+   and $K_A$ defined similarly, $V|_{K_B}$ is a unitary $W:K_B\to K_A$ and
+   $Wf(B)b=f(A)a$ for every bounded Borel $f$.
+
+If $T$ is normal UCP, they are also equivalent to:
+
+5. There is a normal UCP map $R:M\to N$ such that
+   $\rho_0\circ R=\rho$ and $\sigma_0\circ R=\sigma$.
+6. Every $\sigma$-rotated Petz transpose on the reference support corners
+   recovers $\rho$, as well as $\sigma$; in particular the ordinary
+   transpose, at rotation zero, recovers both.
+
+Neither faithfulness of $\rho$ nor finiteness of either Araki entropy
+is a hypothesis. For a merely Schwarz map, only assertions 1–4 are
+claimed here.
+
+*Proof of 1–4.* By (989.6) and strict positivity of its weight, equality
+at a single order forces $g=0$; continuity removes the a.e. qualification.
+Conversely $g=0$ implies equality at all orders. The equivalence of
+$\mathcal L_T=0$ and $g=0$, and the resolvent-vector equality, are
+already (987.8)–(987.11). That identity also makes $1-V^\ast V$
+annihilate every $(B+s)^{-1}b$. Their span, together with $b$, is dense
+in $K_B$. The corresponding scalar laws agree by (987.11).
+Approximation in their common $L^2$ law therefore extends the
+resolvent-vector equality to all bounded Borel functions and makes $V$
+unitary between the cyclic spaces. This also extends to any unbounded
+$f$ square-integrable for that law by truncation. Assertion 4 immediately
+implies the resolvent-vector equality. These deductions use the existing
+resolvent theorem, not an entropy derivative. $\square$
+
+The remaining proof is given explicitly in the next two subsections.
+This is Petz sufficiency expressed through the specified matched loss;
+it is not a claim that general von Neumann sufficiency was unknown.
+

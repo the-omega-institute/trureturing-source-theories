@@ -1187,3 +1187,542 @@ $4\log 2$ is a uniform additive bound. The optimal constant remains
 open here.
 
 ## 追加锚（本行以下为增补区）
+
+## 989. Finite Petz–Rényi gaps and reversible supported pairs, including infinite entropies
+
+This continuation uses the supported normal-map comparison and positive
+resolvent identity of §987 and the common-cutoff theorem of §988, delivered
+by Theory #883. Those results, including the logistic argument, are not
+reproved. The new point is an exact finite-quantity test for reversibility
+when both Araki entropies can be infinite. The recovery argument below
+checks the upper edge against the actual Faulkner–Hollands v1 text and
+supplies a sign-consistent proof of the needed domination. It does not
+identify this resolvent loss with Yang's full two-boundary expression.
+All logarithms are natural.
+
+### 989.1 Conventions and the finite Rényi limit
+
+Use a normal unital Schwarz map $T:N\to M$, normal states $\rho,\sigma$
+on $M$, and the actual pullbacks $\rho_0=\rho\circ T$,
+$\sigma_0=\sigma\circ T$. Write
+
+$$
+\begin{gathered}
+p=s(\rho),\quad q=s(\sigma),\quad
+p_0=s(\rho_0),\quad q_0=s(\sigma_0),\qquad p\le q,\\
+a=\xi_\rho,\quad b=\xi_{\rho_0},\quad
+H_\rho=J_MpJ_M H_M,\quad H_0=J_Np_0J_N H_N,\\
+A=\Delta_{\sigma,\rho}|_{H_\rho},\quad
+B=\Delta_{\sigma_0,\rho_0}|_{H_0},\quad V(xb)=T(x)a.
+\end{gathered}
+\tag{989.1}
+$$
+
+The carriers are right supports, not left-and-right corners. Inner products
+are linear in the second variable. The relative Tomita core is
+$S_A(xa)=p x^\ast\xi_\sigma$, with closure $J_M A^{1/2}$, and likewise
+for $B$; see §987 and Hiai [H, §2.1]. In particular $V$ is a contraction,
+$Vb=a$, $V^\ast a=b$, and the comparison is an inequality of closed
+square-root forms. No product of unbounded operators is implicit in it.
+Let $\mu,\nu$ denote the scalar spectral laws of $A,a$ and $B,b$.
+They are probability measures with
+
+$$
+\int\lambda\,d\mu=\sigma(p)\le1,\qquad
+\int\lambda\,d\nu=\sigma_0(p_0)\le1,
+\qquad \mu(\{0\})=\nu(\{0\})=0.
+\tag{989.2}
+$$
+
+Indeed $p\le q$ implies $p_0\le q_0$ by absolute continuity of the
+normal functionals on positive elements. The modular support is
+$qJ_MpJ_M$, so $\mu(\{0\})=0$ is precisely $p\le q$.
+The operators can still have kernels orthogonal to their distinguished
+vectors; invertibility on a whole carrier is not asserted here.
+Set, as in §987,
+
+$$
+g(s)=\langle a,(A+s)^{-1}a\rangle-
+      \langle b,(B+s)^{-1}b\rangle,\qquad
+\mathcal L_T=\int_0^\infty g(s)\,ds.
+\tag{989.3}
+$$
+
+We use the already proved facts that $g$ is continuous and
+$0\le g(s)\le\min(s^{-1},s^{-2})$, and the exact nonnegative
+decomposition (987.8).
+
+**Theorem 989.1 (Limit of finite Petz–Rényi gaps).** For $0<\alpha<1$ put
+
+$$
+m_A(\alpha)=\langle a,A^\alpha a\rangle,\qquad
+m_B(\alpha)=\langle b,B^\alpha b\rangle,
+\qquad
+D_{1-\alpha}^{\rm P}(\rho\Vert\sigma)
+   =-\alpha^{-1}\log m_A(\alpha).
+\tag{989.4}
+$$
+
+These are the standard relative-modular Petz moments and Petz Rényi
+divergences, not sandwiched Rényi divergences. Both divergences in
+the following difference are finite, and
+
+$$
+\boxed{\quad
+\mathcal L_T(\rho,\sigma)=
+\lim_{r\uparrow1}\left[
+D_r^{\rm P}(\rho\Vert\sigma)-D_r^{\rm P}(\rho_0\Vert\sigma_0)
+\right]\quad}\qquad\text{in }[0,\infty].
+\tag{989.5}
+$$
+
+This includes $D_{\rm Araki}(\rho\Vert\sigma)
+=D_{\rm Araki}(\rho_0\Vert\sigma_0)=\infty$.
+
+*Proof.* Equation (989.2), concavity and dominated convergence give
+$0<m_A(\alpha),m_B(\alpha)\le1$ and
+$m_A(\alpha),m_B(\alpha)\to1$ as $\alpha\downarrow0$;
+$1+\lambda$ is a dominating function. Apply the scalar fractional-power
+formula separately to the two finite moments. Equal masses and
+$\lambda/(\lambda+s)=1-s/(\lambda+s)$ give
+
+$$
+m_B(\alpha)-m_A(\alpha)
+=\frac{\sin(\pi\alpha)}{\pi}
+  \int_0^\infty s^\alpha g(s)\,ds.
+\tag{989.6}
+$$
+
+Subtracting here is legitimate because each original fractional-power
+integral is finite. On $(0,1)$, $s^\alpha$ increases to one as
+$\alpha\downarrow0$. On $[1,\infty)$ and $\alpha\le\alpha_\ast<1$,
+the bound $s^\alpha g(s)\le s^{\alpha_\ast-2}$ permits dominated
+convergence. Thus $(m_B-m_A)/\alpha\to\mathcal L_T$, including an
+infinite limit. Finally
+$\log m_B-\log m_A=(m_B-m_A)/\theta_\alpha$ with
+$\theta_\alpha$ between the two moments and tending to one.
+This proves (989.5). No subtraction of limiting infinite entropies
+occurs. $\square$
+
+When the output Araki entropy is finite, this is the usual extended
+entropy difference by §987. Common scalar floors and the log-tail
+profiles of §988 have this same limit. That statement concerns the
+fixed physical experiment; it does not assert convergence for arbitrary
+changing physical states or spatial compressions.
+
+### 989.2 The exact reversible-pair criterion
+
+**Theorem 989.2 (Supported sufficiency without finite entropy).** For the
+data (989.1), the following are equivalent:
+
+1. $\mathcal L_T=0$.
+2. $D_r^{\rm P}(\rho\Vert\sigma)=D_r^{\rm P}(\rho_0\Vert\sigma_0)$
+   for one $r\in(0,1)$.
+3. Those Petz divergences agree for every $r\in(0,1)$.
+4. On the spectral cyclic spaces $K_B=\overline{\{f(B)b:f\text{ bounded Borel}\}}$
+   and $K_A$ defined similarly, $V|_{K_B}$ is a unitary $W:K_B\to K_A$ and
+   $Wf(B)b=f(A)a$ for every bounded Borel $f$.
+
+If $T$ is normal UCP, they are also equivalent to:
+
+5. There is a normal UCP map $R:M\to N$ such that
+   $\rho_0\circ R=\rho$ and $\sigma_0\circ R=\sigma$.
+6. Every $\sigma$-rotated Petz transpose on the reference support corners
+   recovers $\rho$, as well as $\sigma$; in particular the ordinary
+   transpose, at rotation zero, recovers both.
+
+Neither faithfulness of $\rho$ nor finiteness of either Araki entropy
+is a hypothesis. For a merely Schwarz map, only assertions 1–4 are
+claimed here.
+
+*Proof of 1–4.* By (989.6) and strict positivity of its weight, equality
+at a single order forces $g=0$; continuity removes the a.e. qualification.
+Conversely $g=0$ implies equality at all orders. The equivalence of
+$\mathcal L_T=0$ and $g=0$, and the resolvent-vector equality, are
+already (987.8)–(987.11). That identity also makes $1-V^\ast V$
+annihilate every $(B+s)^{-1}b$. Their span, together with $b$, is dense
+in $K_B$. The corresponding scalar laws agree by (987.11).
+Approximation in their common $L^2$ law therefore extends the
+resolvent-vector equality to all bounded Borel functions and makes $V$
+unitary between the cyclic spaces. This also extends to any unbounded
+$f$ square-integrable for that law by truncation. Assertion 4 immediately
+implies the resolvent-vector equality. These deductions use the existing
+resolvent theorem, not an entropy derivative. $\square$
+
+The remaining proof is given explicitly in the next two subsections.
+This is Petz sufficiency expressed through the specified matched loss;
+it is not a claim that general von Neumann sufficiency was unknown.
+
+### 989.3 Reference corners, the primary upper edge, and its sign
+
+First pass to $qMq$ and $q_0Nq_0$ with
+$T_q(x)=qT(x)q$. Since $\sigma(T(q_0))=1$,
+$qT(q_0)q=q$, so this is a normal UCP map unital in the corner units.
+Both reference states are now faithful. The physical $\rho$ and $\rho_0$
+are retained because of $p\le q$ and $p_0\le q_0$.
+The reference left supports reduce the modular operators and contain
+$a,b$, so their scalar laws and $g$ are unchanged. Reconstruct $V$ in
+these corners; it need not be the original uncompressed contraction.
+In this subsection all notation refers to these corners. Now $A$ and
+$B$ are injective on $H_\rho,H_0$, so their imaginary powers are
+unitaries on those carriers. The algebras of the corners are
+$\sigma$-finite, since they admit faithful normal reference states.
+
+Write $\varsigma_{\sigma,M}^t$ and
+$\varsigma_{\sigma_0,N}^t$ for the reference modular automorphisms.
+The normal unital KMS transpose $R_0:M\to N$ is characterized by
+
+$$
+\langle x\xi_{\sigma_0},J_N R_0(h)\xi_{\sigma_0}\rangle
+=\langle T(x)\xi_\sigma,J_M h\xi_\sigma\rangle,
+\qquad
+R_t=\varsigma_{\sigma_0,N}^{t}\circ R_0
+                      \circ\varsigma_{\sigma,M}^{-t}.
+\tag{989.7}
+$$
+
+This is the convention of Faulkner–Hollands [FH, (13)–(14)]. Their
+Lemma 1 gives normality, unitality and 2-positivity for a normal unital
+2-positive $T$. Here $T$ is UCP; apply the same construction to
+matrix amplifications with the faithful product reference state to
+obtain complete positivity of $R_0$, hence of $R_t$.
+The KMS pairing at the identity gives $\sigma_0\circ R_t=\sigma$.
+
+Here is a domain-correct upper-edge formula. Define the reference
+contraction $V_\sigma(x\xi_{\sigma_0})=T(x)\xi_\sigma$ on the full
+corner standard Hilbert spaces, and put
+
+$$
+\begin{gathered}
+P=J_MpJ_M,\qquad P_0=J_Np_0J_N,\qquad
+U=pV_\sigma p_0,\qquad C=J_M U J_N
+   =P(J_MV_\sigma J_N)P_0,\\
+U(p_0x\xi_{\sigma_0})=pT(x)\xi_\sigma,\qquad
+K_t=A^{it}CB^{-it}:H_0\longrightarrow H_\rho,\\
+\Gamma(1/2+it)=K_t b
+=A^{it}J_M UJ_N B^{-it}b.
+\end{gathered}
+\tag{989.8}
+$$
+
+The core support identity $pT(x)=pT(p_0x)$, obtained by taking the
+adjoint of §987's supported comparison identity, proves the displayed
+description of $U$. It is zero on $(1-p_0)H_N$ and is a contraction.
+On the Tomita core, $S_A V=U S_B$; closedness extends this equality to
+$\operatorname{Dom}B^{1/2}$. Consequently
+
+$$
+A^{1/2}V\eta=CB^{1/2}\eta
+\quad(\eta\in\operatorname{Dom}B^{1/2}),\qquad
+K_t=\overline{A^{1/2+it}VB^{-1/2-it}}.
+\tag{989.9}
+$$
+
+The last product is initially defined on the dense inverse-power domain
+in $H_0$ and has the indicated bounded extension. In particular (989.8)
+does not require $b\in\operatorname{Dom}B^{-1/2}$ or a bound
+$\rho\le c\sigma$. This is the top boundary of the contractive strip
+family in [FH, Lemma 3, (43)–(44)]; only its bounded boundary is needed
+below. Strong continuity in $t$ follows from (989.8).
+
+For precision, the primary version checked here is
+*arXiv:2010.05513v1*, submitted 12 October 2020, whose PDF title page
+is dated 13 October 2020, not an unspecified later journal revision.
+Its equation (24) has the last factor $B^{-it}$, as in (989.8).
+The last line of its equation (27) instead prints $B^{it}$.
+One must not substitute that printed sign into (24). The following
+argument proves the needed domination with the sign in (989.8), so
+recovery does not depend on silently repairing a citation.
+
+**Lemma 989.3 (Sign-consistent upper-boundary domination).** For every
+$t\in\mathbb R$ and $h\in M_+$, in the faithful reference corners,
+
+$$
+\gamma_t(h):=\langle K_tb,hK_tb\rangle
+\le (\rho_0\circ R_t)(h).
+\tag{989.10}
+$$
+
+These are normal positive functionals, and the right side is a state.
+No entropy-finiteness assumption is used.
+
+*Proof.* Let $K_\sigma=J_MV_\sigma J_N$. The KMS transpose identity
+at positive squares, equivalently [FH, (25)] at $t=0$, gives for $x\in N$
+
+$$
+\begin{aligned}
+\langle J_Nx\xi_{\sigma_0},R_0(h)J_Nx\xi_{\sigma_0}\rangle
+ &=\langle J_Mh^{1/2}\xi_\sigma,
+          T(x^\ast x)J_Mh^{1/2}\xi_\sigma\rangle\\
+ &\ge\|T(x)J_Mh^{1/2}\xi_\sigma\|^2
+  =\|h^{1/2}K_\sigma J_Nx\xi_{\sigma_0}\|^2.
+\end{aligned}
+\tag{989.11}
+$$
+
+The inequality is Schwarz. For the last equality use that
+$J_Mh^{1/2}J_M$ commutes with $T(x)$ and $J_M\xi_\sigma=\xi_\sigma$.
+The vectors $J_Nx\xi_{\sigma_0}$ are dense because the reference is
+faithful, and every operator in (989.11) is bounded. Hence
+$K_\sigma^\ast hK_\sigma\le R_0(h)$ as a bounded operator inequality.
+Since $P$ commutes with $h$, $C=PK_\sigma P_0$ gives, for $\eta\in H_0$,
+
+$$
+\langle C\eta,hC\eta\rangle\le\langle\eta,R_0(h)\eta\rangle.
+\tag{989.12}
+$$
+
+Relative modular covariance on the right carriers says
+$A^{it}hA^{-it}=\varsigma_{\sigma,M}^t(h)$ and likewise for $B$.
+Apply (989.12) to $\eta=B^{-it}b$ and
+$h$ replaced by $\varsigma_{\sigma,M}^{-t}(h)$. It follows that
+
+$$
+\begin{aligned}
+\gamma_t(h)
+&\le\langle B^{-it}b,
+ R_0(\varsigma_{\sigma,M}^{-t}(h))B^{-it}b\rangle\\
+&=\rho_0\bigl(\varsigma_{\sigma_0,N}^t
+             (R_0(\varsigma_{\sigma,M}^{-t}(h)))\bigr)
+ =\rho_0(R_t(h)).
+\end{aligned}
+\tag{989.13}
+$$
+
+Vector functionals are normal, and $R_t$ is normal UCP, so the last
+functional is a normal state. This proves (989.10), the content of
+[FH, Lemma 2], with the signs and support projections explicit.
+$\square$
+
+As a check on orientation, in finite faithful density matrices (989.8)
+is
+
+$$
+\Gamma(1/2+it)=\sigma^{1/2+it}
+ T(\sigma_0^{-1/2-it}\rho_0^{1/2+it})\rho^{-it}.
+\tag{989.14}
+$$
+
+Schwarz bounds its density by
+$\sigma^{1/2+it}T(\sigma_0^{-1/2-it}\rho_0
+\sigma_0^{-1/2+it})\sigma^{1/2-it}$, exactly the density of
+$\rho_0\circ R_t$ for (989.7). Equation (989.14) is an orientation
+check; (989.8)–(989.13) supply the unbounded and nonfaithful proof.
+
+### 989.4 Completion of recovery and its precise scope
+
+*Proof of Theorem 989.2, recovery assertions.* Suppose $\mathcal L_T=0$.
+Work in the reference corners above and use assertion 4 there. Let
+$b_n=1_{[1/n,n]}(B)b$. Cyclic spectral intertwining, including its
+square-integrable unbounded extension, gives
+
+$$
+K_t b_n=A^{1/2+it}VB^{-1/2-it}b_n=Wb_n\longrightarrow a.
+\tag{989.15}
+$$
+
+Boundedness of $K_t$ and $b_n\to b$ give $K_tb=a$ for every real $t$.
+Lemma 989.3 now says $\rho\le\rho_0\circ R_t$. Both normal
+functionals have mass one, so their positive difference is zero.
+Thus every $R_t$ recovers $\rho$, and it already recovers $\sigma$.
+
+To return to the original algebras, extend a corner transpose by
+
+$$
+\widetilde R_t(x)=R_t(qxq)+\omega(x)(1-q_0),\qquad x\in M,
+\tag{989.16}
+$$
+
+with any normal state $\omega$ on the original $M$. This is normal
+UCP and unital. Since both $\rho_0$ and $\sigma_0$ are supported in
+$q_0$, it recovers the original physical pair.
+Conversely, if a normal UCP $R$ recovers both states, apply the finite
+Petz moment DPI first to $T$ and then to $R$. The opposite inequalities
+give equality at every order in $(0,1)$, hence $\mathcal L_T=0$ by
+(989.6). Again no $\infty-\infty$ is evaluated. This completes all
+equivalences. $\square$
+
+At zero loss the ordinary transpose and every rotation work. For
+positive loss, this theorem supplies no quantitative bound for the
+ordinary transpose. The rotated or averaged recovery inequalities of
+[FH] and the moment-dependent prescribed-rotation estimates of
+Gao–Wilde are distinct results with their own hypotheses. In particular
+no universal ordinary-transpose coefficient $4$ for general normal
+channels follows from this section or from §986's special
+product-source/matched-marginal theorem.
+
+### 989.5 Actual leakage and the necessity of the support hypothesis for the limit
+
+The comparison defect in (987.8) is not just a Schwarz defect.
+For the actual core vector $y=xb$, write $z=xp_0$, so $T(x)p=T(z)p$.
+Its exact splitting is
+
+$$
+\begin{aligned}
+c[y]&=\|B^{1/2}y\|^2-\|A^{1/2}Vy\|^2=c_S[y]+c_p[y],\\
+c_S[y]&=\sigma\bigl(T(zz^\ast)-T(z)T(z)^\ast\bigr),\\
+c_p[y]&=\sigma\bigl(T(z)(1-p)T(z)^\ast\bigr).
+\end{aligned}
+\tag{989.17}
+$$
+
+Both are nonnegative, bounded by the $B$ form, and extend by
+polarization and continuity in its form norm. No Hilbert-norm
+closability or selfadjoint operator $B-V^\ast AV$ is asserted.
+The term $c_p$ is actual support leakage; it can survive even when
+$T$ is a homomorphism, so it cannot be discarded by changing a support
+convention.
+
+For example, take $T:\mathbb C\to M_2$, $T(z)=zI$,
+$\rho=p=|0\rangle\langle0|$, $\sigma=I/2$. Then
+$p<q=I$, $A=1/2$ on $M_2p$, $B=1$, $Vb=p$, and
+
+$$
+c_S[y]=0,\qquad c_p[y]=|y|^2/2,\qquad
+\|y\|^2-\|Vy\|^2=0,\qquad
+g(s)=\frac1{(s+1)(2s+1)},\qquad \mathcal L_T=\log2.
+\tag{989.18}
+$$
+
+Thus the support effect is already present for an actual erasure
+channel with unequal supports satisfying the theorem's hypothesis.
+
+Outside $p\le q$, formula (989.5) can fail even though all the
+displayed Petz divergences at orders below one remain finite. Tensor
+this erasure experiment with the unchanged classical spectator
+
+$$
+u=(\tau,1-\tau,0),\qquad v=(\tau,0,1-\tau),\qquad 0<\tau<1,
+\tag{989.19}
+$$
+
+on $\mathbb C^3$. The input states are $p\otimes u$ and
+$(I/2)\otimes v$, and $T$ acts as the identity on the spectator.
+The actual modular laws are
+$\mu=\tau\delta_{1/2}+(1-\tau)\delta_0$ and
+$\nu=\tau\delta_1+(1-\tau)\delta_0$. Consequently
+
+$$
+\mathcal L_T=\tau\log2,\qquad
+m_A(\alpha)=\tau 2^{-\alpha},\qquad m_B(\alpha)=\tau,
+\qquad D_{1-\alpha}^{\rm P}(\rho\Vert\sigma)
+       -D_{1-\alpha}^{\rm P}(\rho_0\Vert\sigma_0)=\log2.
+\tag{989.20}
+$$
+
+Here the moments tend to $\tau$, not one; this is exactly where the
+normalization in the proof of (989.5) fails. An orthogonal spectator
+has zero moments and infinite Petz divergences themselves. The positive
+resolvent identity and §988 retain their own stated scope without
+$p\le q$. Example (989.20) disproves the unrestricted finite-gap
+limit, not a recovery assertion: an orthogonal output pair can be
+recovered by normal measurement and preparation. No counterexample
+to reversibility is manufactured from mere support failure.
+
+### 989.6 A nonfaithful double-infinite experiment on actual type III factors
+
+There is a useful supported tensor identity. For any actual UCP
+experiment and any spectator pair $u,v$ with $s(u)\le s(v)$, let
+$\kappa$ be the probability spectral law of
+$\Delta_{v,u}$ on $\xi_u$. It has no zero atom. Tensor modular
+spectral calculus for the product states and the channel
+$T\,\bar\otimes\,\mathrm{id}$ gives
+
+$$
+g_{\rm product}(s)=\int_{(0,\infty)}\lambda^{-1}
+                g(s/\lambda)\,d\kappa(\lambda),\qquad
+\mathcal L_{\rm product}=\mathcal L_T.
+\tag{989.21}
+$$
+
+The second equality is Tonelli followed by $s=\lambda t$; it holds
+also at infinite loss and needs no finite spectator entropy. UCP
+ensures that the tensor channel exists with the required positivity.
+
+For an explicit example, let $F$ be a $\sigma$-finite type III factor
+with faithful normal state $\eta$, and on $B(\ell^2(\mathbb N_{\ge1}))$
+take faithful diagonal normal states
+
+$$
+u_n=\frac1{\zeta(2)n^2},\qquad
+v_n=\frac{e^{-n^2}}{Z},\qquad Z=\sum_{n\ge1}e^{-n^2}.
+\tag{989.22}
+$$
+
+The relative entropy is infinite: $\log(u_n/v_n)=n^2-2\log n+C$,
+and $\sum u_n n^2=\infty$ whereas $\sum u_n\log n<\infty$.
+Take the actual type III factors and normal inclusion
+
+$$
+\begin{gathered}
+M=M_2\,\bar\otimes\,B(\ell^2)\,\bar\otimes\,F,\qquad
+N=B(\ell^2)\,\bar\otimes\,F,\qquad T(y)=I_2\otimes y,\\
+\rho=p\otimes u\otimes\eta,\qquad
+\sigma=(I_2/2)\otimes v\otimes\eta.
+\end{gathered}
+\tag{989.23}
+$$
+
+Here $s(\rho)=p\otimes1<1=s(\sigma)$ and both actual Araki entropies
+are infinite. Equations (989.18) and (989.21) give
+$\mathcal L_T=\log2$. More concretely, at every $0<r<1$ the
+finite Petz divergence gap is exactly $\log2$, because the spectator
+moment cancels in the logarithmic ratio.
+The ordinary reference transpose is the normal slice
+$R_0(x\otimes y)=\operatorname{Tr}((I_2/2)x)y$, and
+
+$$
+\rho_0\circ R_0=(I_2/2)\otimes u\otimes\eta,\qquad
+\|\rho-\rho_0\circ R_0\|_{M_\ast}=1.
+\tag{989.24}
+$$
+
+The upper bound is the tensor norm bound; evaluation on
+$(2p-I_2)\otimes1$ attains one. Theorem 989.2 also excludes any
+normal UCP map recovering both states exactly. This is an actual
+nonfaithful pair on type III factors, not merely a finite-dimensional
+notation for infinite entropies. All states remain normal; singular
+support here means nonfaithfulness. Conversely, replacing the first
+reference factor $I_2/2$ by $p$ makes the same inclusion reversible
+by the $p$ slice, with $\mathcal L_T=0$ and both entropies still
+infinite. Thus $\infty=\infty$ distinguishes neither case, whereas
+(989.5) and Theorem 989.2 do.
+
+### 989.7 Sources, attribution, and the remaining boundary problem
+
+| Source | Use and scope checked here |
+| --- | --- |
+| Theory XVI §§987–988, delivered by Theory #883 | Supported form comparison, exact positive resolvent identity and common-cutoff logistic rigidity are antecedents. Their proofs are not repeated or their existing bytes revised. |
+| F. Hiai, *Quantum f-divergences in von Neumann algebras I*, [arXiv:1805.02050v1](https://arxiv.org/abs/1805.02050v1), §2.1, §2.2 and Theorem 4.1 | Supported Tomita graphs, standard spectral divergence conventions and prior normal-Schwarz monotonicity. These are literature results. |
+| T. Faulkner and S. Hollands, *Approximate recoverability and relative entropy II*, [arXiv:2010.05513v1](https://arxiv.org/abs/2010.05513v1), §2.3, Lemmas 1–3, (13)–(14), (23)–(28), (43)–(44) | The full primary v1 PDF and its HTML equations were inspected. Reference compression, normal rotated transpose and the upper-edge domination predate this section. The printed (24)/(27) sign discrepancy is handled by (989.11)–(989.13). The assumption $\rho\le c\sigma$ introduced at (42) is not needed for their Lemma 3 or the bounded edge argument here. |
+| T. Faulkner, S. Hollands, B. Swingle and Y. Wang, [arXiv:2006.08002](https://arxiv.org/abs/2006.08002), Theorem 4, (80)–(82) | Prior subalgebra strip vector and positive upper-edge domination, with the same negative imaginary power at the input. The indicated full-text passages were checked. |
+| L. Gao and M. M. Wilde, [arXiv:2008.01668v2](https://arxiv.org/abs/2008.01668v2), §5, Theorem 5.15 and Corollary 5.16 | Prior general-von-Neumann recovery results. The prescribed-rotation estimates have explicit moment hypotheses; Corollary 5.16 explicitly assumes finite $D(\rho\Vert\sigma)$. Neither sandwiched Rényi results nor that finite-entropy assumption are silently substituted for (989.5). |
+| D. Petz, *Sufficient subalgebras and the relative entropy of states of a v. Neumann algebra* (1986), and *Sufficiency of channels over v. Neumann algebras* (1988) | Classical antecedents of sufficiency, identified also in [FH, references 40–41]. No claim of a first general sufficiency theorem or an independent priority determination is made. |
+| Yang, [arXiv:2609.33815v2](https://arxiv.org/html/2609.33815v2), §V.3 and its two-boundary/surface identities | The full general-von-Neumann boundary identity is a separate problem. A positive resolvent integral and an exact zero criterion do not establish it. |
+
+The input to this independent verification was the supplied
+*modular/runner/6b1856424003616c1908bd53/attempt-1/proof.txt*.
+The finite Rényi limit, support splitting, spectator calculation and
+recovery argument have been checked as ordinary mathematics; the
+bounded KMS argument above resolves rather than suppresses the primary
+sign issue. Mathematical priority for their assembled formulation is
+unestablished. Existing sufficiency and recovery results are credited
+as such. No Lean/kernel verification or official acceptance is asserted.
+
+The unresolved gap is Yang's full boundary/surface equality at the
+original general-von-Neumann quantifiers: identification of the actual
+overlap derivative with this loss, the required boundary regularity,
+and passage through the weighted two-boundary integral have not been
+proved here, even before its supported nonfaithful extension. Finite
+Araki entropy alone does not justify matrix-style boundary $O(t^2)$
+estimates. Arbitrary spatial-exhaustion convergence also needs its own
+proof. These remain open in this continuation; the exact supported
+recovery criterion above does not rest on them. No failed recovery
+claim is replaced by a weakened recovery conclusion.
+
+This is an append-only preparation using *theory-volume-template*,
+with the existing append anchor retained as a boundary and a fresh
+identical anchor below. No repository changes, ingestion, builds or
+new worktree were performed for this preparation.
+
+## 追加锚（本行以下为增补区）

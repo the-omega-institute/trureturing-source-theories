@@ -1,0 +1,52 @@
+### 989.1 Conventions and the finite Rényi limit
+
+Use a normal unital Schwarz map $T:N\to M$, normal states $\rho,\sigma$
+on $M$, and the actual pullbacks $\rho_0=\rho\circ T$,
+$\sigma_0=\sigma\circ T$. Write
+
+$$
+\begin{gathered}
+p=s(\rho),\quad q=s(\sigma),\quad
+p_0=s(\rho_0),\quad q_0=s(\sigma_0),\qquad p\le q,\\
+a=\xi_\rho,\quad b=\xi_{\rho_0},\quad
+H_\rho=J_MpJ_M H_M,\quad H_0=J_Np_0J_N H_N,\\
+A=\Delta_{\sigma,\rho}|_{H_\rho},\quad
+B=\Delta_{\sigma_0,\rho_0}|_{H_0},\quad V(xb)=T(x)a.
+\end{gathered}
+\tag{989.1}
+$$
+
+The carriers are right supports, not left-and-right corners. Inner products
+are linear in the second variable. The relative Tomita core is
+$S_A(xa)=p x^\ast\xi_\sigma$, with closure $J_M A^{1/2}$, and likewise
+for $B$; see §987 and Hiai [H, §2.1]. In particular $V$ is a contraction,
+$Vb=a$, $V^\ast a=b$, and the comparison is an inequality of closed
+square-root forms. No product of unbounded operators is implicit in it.
+Let $\mu,\nu$ denote the scalar spectral laws of $A,a$ and $B,b$.
+They are probability measures with
+
+$$
+\int\lambda\,d\mu=\sigma(p)\le1,\qquad
+\int\lambda\,d\nu=\sigma_0(p_0)\le1,
+\qquad \mu(\{0\})=\nu(\{0\})=0.
+\tag{989.2}
+$$
+
+Indeed $p\le q$ implies $p_0\le q_0$ by absolute continuity of the
+normal functionals on positive elements. The modular support is
+$qJ_MpJ_M$, so $\mu(\{0\})=0$ is precisely $p\le q$.
+The operators can still have kernels orthogonal to their distinguished
+vectors; invertibility on a whole carrier is not asserted here.
+Set, as in §987,
+
+$$
+g(s)=\langle a,(A+s)^{-1}a\rangle-
+      \langle b,(B+s)^{-1}b\rangle,\qquad
+\mathcal L_T=\int_0^\infty g(s)\,ds.
+\tag{989.3}
+$$
+
+We use the already proved facts that $g$ is continuous and
+$0\le g(s)\le\min(s^{-1},s^{-2})$, and the exact nonnegative
+decomposition (987.8).
+

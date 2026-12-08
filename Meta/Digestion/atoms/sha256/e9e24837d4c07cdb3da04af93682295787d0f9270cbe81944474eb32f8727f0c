@@ -1,0 +1,68 @@
+### 989.5 Actual leakage and the necessity of the support hypothesis for the limit
+
+The comparison defect in (987.8) is not just a Schwarz defect.
+For the actual core vector $y=xb$, write $z=xp_0$, so $T(x)p=T(z)p$.
+Its exact splitting is
+
+$$
+\begin{aligned}
+c[y]&=\|B^{1/2}y\|^2-\|A^{1/2}Vy\|^2=c_S[y]+c_p[y],\\
+c_S[y]&=\sigma\bigl(T(zz^\ast)-T(z)T(z)^\ast\bigr),\\
+c_p[y]&=\sigma\bigl(T(z)(1-p)T(z)^\ast\bigr).
+\end{aligned}
+\tag{989.17}
+$$
+
+Both are nonnegative, bounded by the $B$ form, and extend by
+polarization and continuity in its form norm. No Hilbert-norm
+closability or selfadjoint operator $B-V^\ast AV$ is asserted.
+The term $c_p$ is actual support leakage; it can survive even when
+$T$ is a homomorphism, so it cannot be discarded by changing a support
+convention.
+
+For example, take $T:\mathbb C\to M_2$, $T(z)=zI$,
+$\rho=p=|0\rangle\langle0|$, $\sigma=I/2$. Then
+$p<q=I$, $A=1/2$ on $M_2p$, $B=1$, $Vb=p$, and
+
+$$
+c_S[y]=0,\qquad c_p[y]=|y|^2/2,\qquad
+\|y\|^2-\|Vy\|^2=0,\qquad
+g(s)=\frac1{(s+1)(2s+1)},\qquad \mathcal L_T=\log2.
+\tag{989.18}
+$$
+
+Thus the support effect is already present for an actual erasure
+channel with unequal supports satisfying the theorem's hypothesis.
+
+Outside $p\le q$, formula (989.5) can fail even though all the
+displayed Petz divergences at orders below one remain finite. Tensor
+this erasure experiment with the unchanged classical spectator
+
+$$
+u=(\tau,1-\tau,0),\qquad v=(\tau,0,1-\tau),\qquad 0<\tau<1,
+\tag{989.19}
+$$
+
+on $\mathbb C^3$. The input states are $p\otimes u$ and
+$(I/2)\otimes v$, and $T$ acts as the identity on the spectator.
+The actual modular laws are
+$\mu=\tau\delta_{1/2}+(1-\tau)\delta_0$ and
+$\nu=\tau\delta_1+(1-\tau)\delta_0$. Consequently
+
+$$
+\mathcal L_T=\tau\log2,\qquad
+m_A(\alpha)=\tau 2^{-\alpha},\qquad m_B(\alpha)=\tau,
+\qquad D_{1-\alpha}^{\rm P}(\rho\Vert\sigma)
+       -D_{1-\alpha}^{\rm P}(\rho_0\Vert\sigma_0)=\log2.
+\tag{989.20}
+$$
+
+Here the moments tend to $\tau$, not one; this is exactly where the
+normalization in the proof of (989.5) fails. An orthogonal spectator
+has zero moments and infinite Petz divergences themselves. The positive
+resolvent identity and §988 retain their own stated scope without
+$p\le q$. Example (989.20) disproves the unrestricted finite-gap
+limit, not a recovery assertion: an orthogonal output pair can be
+recovered by normal measurement and preparation. No counterexample
+to reversibility is manufactured from mere support failure.
+

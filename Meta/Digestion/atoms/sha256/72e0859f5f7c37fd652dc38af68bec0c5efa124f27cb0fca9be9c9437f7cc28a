@@ -1,0 +1,81 @@
+### 989.3 Reference corners, the primary upper edge, and its sign
+
+First pass to $qMq$ and $q_0Nq_0$ with
+$T_q(x)=qT(x)q$. Since $\sigma(T(q_0))=1$,
+$qT(q_0)q=q$, so this is a normal UCP map unital in the corner units.
+Both reference states are now faithful. The physical $\rho$ and $\rho_0$
+are retained because of $p\le q$ and $p_0\le q_0$.
+The reference left supports reduce the modular operators and contain
+$a,b$, so their scalar laws and $g$ are unchanged. Reconstruct $V$ in
+these corners; it need not be the original uncompressed contraction.
+In this subsection all notation refers to these corners. Now $A$ and
+$B$ are injective on $H_\rho,H_0$, so their imaginary powers are
+unitaries on those carriers. The algebras of the corners are
+$\sigma$-finite, since they admit faithful normal reference states.
+
+Write $\varsigma_{\sigma,M}^t$ and
+$\varsigma_{\sigma_0,N}^t$ for the reference modular automorphisms.
+The normal unital KMS transpose $R_0:M\to N$ is characterized by
+
+$$
+\langle x\xi_{\sigma_0},J_N R_0(h)\xi_{\sigma_0}\rangle
+=\langle T(x)\xi_\sigma,J_M h\xi_\sigma\rangle,
+\qquad
+R_t=\varsigma_{\sigma_0,N}^{t}\circ R_0
+                      \circ\varsigma_{\sigma,M}^{-t}.
+\tag{989.7}
+$$
+
+This is the convention of Faulkner–Hollands [FH, (13)–(14)]. Their
+Lemma 1 gives normality, unitality and 2-positivity for a normal unital
+2-positive $T$. Here $T$ is UCP; apply the same construction to
+matrix amplifications with the faithful product reference state to
+obtain complete positivity of $R_0$, hence of $R_t$.
+The KMS pairing at the identity gives $\sigma_0\circ R_t=\sigma$.
+
+Here is a domain-correct upper-edge formula. Define the reference
+contraction $V_\sigma(x\xi_{\sigma_0})=T(x)\xi_\sigma$ on the full
+corner standard Hilbert spaces, and put
+
+$$
+\begin{gathered}
+P=J_MpJ_M,\qquad P_0=J_Np_0J_N,\qquad
+U=pV_\sigma p_0,\qquad C=J_M U J_N
+   =P(J_MV_\sigma J_N)P_0,\\
+U(p_0x\xi_{\sigma_0})=pT(x)\xi_\sigma,\qquad
+K_t=A^{it}CB^{-it}:H_0\longrightarrow H_\rho,\\
+\Gamma(1/2+it)=K_t b
+=A^{it}J_M UJ_N B^{-it}b.
+\end{gathered}
+\tag{989.8}
+$$
+
+The core support identity $pT(x)=pT(p_0x)$, obtained by taking the
+adjoint of §987's supported comparison identity, proves the displayed
+description of $U$. It is zero on $(1-p_0)H_N$ and is a contraction.
+On the Tomita core, $S_A V=U S_B$; closedness extends this equality to
+$\operatorname{Dom}B^{1/2}$. Consequently
+
+$$
+A^{1/2}V\eta=CB^{1/2}\eta
+\quad(\eta\in\operatorname{Dom}B^{1/2}),\qquad
+K_t=\overline{A^{1/2+it}VB^{-1/2-it}}.
+\tag{989.9}
+$$
+
+The last product is initially defined on the dense inverse-power domain
+in $H_0$ and has the indicated bounded extension. In particular (989.8)
+does not require $b\in\operatorname{Dom}B^{-1/2}$ or a bound
+$\rho\le c\sigma$. This is the top boundary of the contractive strip
+family in [FH, Lemma 3, (43)–(44)]; only its bounded boundary is needed
+below. Strong continuity in $t$ follows from (989.8).
+
+For precision, the primary version checked here is
+*arXiv:2010.05513v1*, submitted 12 October 2020, whose PDF title page
+is dated 13 October 2020, not an unspecified later journal revision.
+Its equation (24) has the last factor $B^{-it}$, as in (989.8).
+The last line of its equation (27) instead prints $B^{it}$.
+One must not substitute that printed sign into (24). The following
+argument proves the needed domination with the sign in (989.8), so
+recovery does not depend on silently repairing a citation.
+

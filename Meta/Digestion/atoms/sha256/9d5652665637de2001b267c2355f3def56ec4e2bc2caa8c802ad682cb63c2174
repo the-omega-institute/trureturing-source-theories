@@ -1,0 +1,58 @@
+**Theorem 989.1 (Limit of finite Petz–Rényi gaps).** For $0<\alpha<1$ put
+
+$$
+m_A(\alpha)=\langle a,A^\alpha a\rangle,\qquad
+m_B(\alpha)=\langle b,B^\alpha b\rangle,
+\qquad
+D_{1-\alpha}^{\rm P}(\rho\Vert\sigma)
+   =-\alpha^{-1}\log m_A(\alpha).
+\tag{989.4}
+$$
+
+These are the standard relative-modular Petz moments and Petz Rényi
+divergences, not sandwiched Rényi divergences. Both divergences in
+the following difference are finite, and
+
+$$
+\boxed{\quad
+\mathcal L_T(\rho,\sigma)=
+\lim_{r\uparrow1}\left[
+D_r^{\rm P}(\rho\Vert\sigma)-D_r^{\rm P}(\rho_0\Vert\sigma_0)
+\right]\quad}\qquad\text{in }[0,\infty].
+\tag{989.5}
+$$
+
+This includes $D_{\rm Araki}(\rho\Vert\sigma)
+=D_{\rm Araki}(\rho_0\Vert\sigma_0)=\infty$.
+
+*Proof.* Equation (989.2), concavity and dominated convergence give
+$0<m_A(\alpha),m_B(\alpha)\le1$ and
+$m_A(\alpha),m_B(\alpha)\to1$ as $\alpha\downarrow0$;
+$1+\lambda$ is a dominating function. Apply the scalar fractional-power
+formula separately to the two finite moments. Equal masses and
+$\lambda/(\lambda+s)=1-s/(\lambda+s)$ give
+
+$$
+m_B(\alpha)-m_A(\alpha)
+=\frac{\sin(\pi\alpha)}{\pi}
+  \int_0^\infty s^\alpha g(s)\,ds.
+\tag{989.6}
+$$
+
+Subtracting here is legitimate because each original fractional-power
+integral is finite. On $(0,1)$, $s^\alpha$ increases to one as
+$\alpha\downarrow0$. On $[1,\infty)$ and $\alpha\le\alpha_\ast<1$,
+the bound $s^\alpha g(s)\le s^{\alpha_\ast-2}$ permits dominated
+convergence. Thus $(m_B-m_A)/\alpha\to\mathcal L_T$, including an
+infinite limit. Finally
+$\log m_B-\log m_A=(m_B-m_A)/\theta_\alpha$ with
+$\theta_\alpha$ between the two moments and tending to one.
+This proves (989.5). No subtraction of limiting infinite entropies
+occurs. $\square$
+
+When the output Araki entropy is finite, this is the usual extended
+entropy difference by §987. Common scalar floors and the log-tail
+profiles of §988 have this same limit. That statement concerns the
+fixed physical experiment; it does not assert convergence for arbitrary
+changing physical states or spatial compressions.
+

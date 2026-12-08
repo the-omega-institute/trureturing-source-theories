@@ -1,0 +1,42 @@
+### 989.4 Completion of recovery and its precise scope
+
+*Proof of Theorem 989.2, recovery assertions.* Suppose $\mathcal L_T=0$.
+Work in the reference corners above and use assertion 4 there. Let
+$b_n=1_{[1/n,n]}(B)b$. Cyclic spectral intertwining, including its
+square-integrable unbounded extension, gives
+
+$$
+K_t b_n=A^{1/2+it}VB^{-1/2-it}b_n=Wb_n\longrightarrow a.
+\tag{989.15}
+$$
+
+Boundedness of $K_t$ and $b_n\to b$ give $K_tb=a$ for every real $t$.
+Lemma 989.3 now says $\rho\le\rho_0\circ R_t$. Both normal
+functionals have mass one, so their positive difference is zero.
+Thus every $R_t$ recovers $\rho$, and it already recovers $\sigma$.
+
+To return to the original algebras, extend a corner transpose by
+
+$$
+\widetilde R_t(x)=R_t(qxq)+\omega(x)(1-q_0),\qquad x\in M,
+\tag{989.16}
+$$
+
+with any normal state $\omega$ on the original $M$. This is normal
+UCP and unital. Since both $\rho_0$ and $\sigma_0$ are supported in
+$q_0$, it recovers the original physical pair.
+Conversely, if a normal UCP $R$ recovers both states, apply the finite
+Petz moment DPI first to $T$ and then to $R$. The opposite inequalities
+give equality at every order in $(0,1)$, hence $\mathcal L_T=0$ by
+(989.6). Again no $\infty-\infty$ is evaluated. This completes all
+equivalences. $\square$
+
+At zero loss the ordinary transpose and every rotation work. For
+positive loss, this theorem supplies no quantitative bound for the
+ordinary transpose. The rotated or averaged recovery inequalities of
+[FH] and the moment-dependent prescribed-rotation estimates of
+Gao–Wilde are distinct results with their own hypotheses. In particular
+no universal ordinary-transpose coefficient $4$ for general normal
+channels follows from this section or from §986's special
+product-source/matched-marginal theorem.
+
