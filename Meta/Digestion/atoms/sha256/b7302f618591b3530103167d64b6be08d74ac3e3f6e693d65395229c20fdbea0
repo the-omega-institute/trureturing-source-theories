@@ -1,0 +1,14 @@
+**Proposition 63.8 (No all-time endpoint alias changing the added ground).** On the fixed-edge star of Theorem 63.6, even allowing other nonnegative grounds to vary, the complete physical heat curve at port $1$ determines its own ground:
+
+$$
+\begin{aligned}
+Z_g(s;1,1)^{-1}&=s+H(s)+g_1-K(s)^2(D(s)^{-1})_{22},\\
+g_1&=\lim_{s\to\infty}\bigl[Z_g(s;1,1)^{-1}-s-H(s)\bigr].
+\end{aligned}
+\tag{63.32}
+$$
+
+*Proof.* Schur complementation of (63.24) gives the first identity. Since $D(s)\succeq sI$, its last term has absolute value at most $K(s)^2/s\to0$. Equality of endpoint heat curves for all positive ages gives equality of their Laplace transforms, hence equality of $g_1$. Equality on any open positive-age interval also suffices, since bounded-port semigroup pairings are analytic there. $\square$
+
+This is an exact all-time uniqueness boundary, not a stable recovery algorithm for the high-frequency limit from finitely many noisy samples.
+

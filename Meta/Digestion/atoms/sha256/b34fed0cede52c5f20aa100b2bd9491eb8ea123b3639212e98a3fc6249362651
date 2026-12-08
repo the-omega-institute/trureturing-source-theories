@@ -1,0 +1,19 @@
+**Corollary 63.7 (Count obstruction and a ground-gap remedy).** On the path of Theorem 63.6, $x=0$ has $G=r+1$ positive grounds and $x>0$ has $G=r+2$. With the actual finite-ground flux complex of §54,
+
+$$
+\begin{array}{c|cc}
+ &x=0&x>0\\ \hline
+\dim\ker L_1&r&r+1\\
+\mathcal I=V-E-G&-r&-(r+1)
+\end{array}
+\tag{63.31}
+$$
+
+The ordinary cycle rank is zero throughout. For every positive bounded-noise radius, binary classification of these two ground-presence strata has minimax error exactly $1/2$ from any fixed finite vector of continuous heat entries, even if the common roots and original scalar trace table are supplied exactly. This includes the one-port reading above and finitely many full all-vertex heat matrices.
+
+Conversely, in a compact box $C$ where each ground is either zero or at least $\eta>0$, different count strata have $d_t$-data distance at least $c_C\eta$. Noise radius $\delta<c_C\eta/2$ therefore permits exact count decoding.
+
+*Proof.* Here $V=r+2$, $E=r+1$ and $G>0$, so (54.2) gives (63.31). For a fixed finite continuous heat vector $F$, continuity permits $x>0$ with $\|F(\gamma(x))-F(\gamma(0))\|_2\le2\delta$. The midpoint is admissible under both inputs, while their labels differ. Their two randomized error probabilities sum to at least one. A fair guess between these two labels attains $1/2$ on this path. For the converse, ground vectors in different count strata differ in at least one coordinate by $\eta$, and (63.6) separates their data by $c_C\eta$. The radius-$\delta$ feasible sets cannot overlap. $\square$
+
+This obstruction concerns a discontinuous count at zero. It is compatible with exact noiseless recovery of all grounds and with a vanishing error for the continuous impedance and fractional inverse targets. It is stated for a fixed finite observation vector and its specified norm; it is not an unstated theorem about every randomized causal heat-query policy.
+

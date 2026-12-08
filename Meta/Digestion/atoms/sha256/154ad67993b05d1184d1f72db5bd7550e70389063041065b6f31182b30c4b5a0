@@ -1,0 +1,27 @@
+**Proposition 63.3 (Target derivatives in physical units).** Fix a named vertex $v_*$ and let
+
+$$
+q_s(g)=Z_g(s;v_*,v_*),\qquad
+(a_s(g))_v:=\partial_{g_v}q_s(g)=-Z_g(s;v_*,v)^2.
+\tag{63.14}
+$$
+
+This holds for every fixed $s>0$, and for $s=0$ on a gap-positive set. For any fixed known load $b\in\mathcal H$, define, where $A_g\succeq\alpha I$ with $\alpha>0$,
+
+$$
+\begin{aligned}
+q_{\mathrm{frac}}(g)&=\langle b,A_g^{-1/2}b\rangle
+ =\frac1\pi\int_0^\infty s^{-1/2}\langle b,(A_g+s)^{-1}b\rangle\,ds,\\
+(a_{\mathrm{frac}}(g))_v&=-\frac1\pi\int_0^\infty
+ s^{-1/2}|\langle b_v,(A_g+s)^{-1}b\rangle|^2\,ds,\\
+\|a_{\mathrm{frac}}(g)\|_2&\le\frac{\|B\|^2\|b\|^2}{2\alpha^{3/2}}.
+\end{aligned}
+\tag{63.15}
+$$
+
+For the physical endpoint load $b=b_{v_*}$ the squared integrand is $Z_g(s;v_*,v)^2$.
+
+*Proof.* Differentiate the resolvent using (63.2), equivalently the inverse $N_g(s)^{-1}$, to obtain (63.14). The spectral theorem gives the fractional integral. Differentiation under it is dominated by a constant times $s^{-1/2}(s+\alpha)^{-2}$, whose integral is $\pi/(2\alpha^{3/2})$. For the vector bound, the Euclidean norm of the vector of squared moduli is at most the sum of those squared moduli, which is bounded by $\|B\|^2\|b\|^2/(s+\alpha)^2$. This proves (63.15). $\square$
+
+These gradients are continuous and bounded on the stated compact sets. Together with (63.6) and a mean-value bound they give a Lipschitz target inverse on an enclosing gap-positive box. For compact constrained sets without such a box, the local chart argument below applies. The gap condition is required for the DC and fractional targets, not for Theorem 63.2. All interval modes remain in (63.15).
+

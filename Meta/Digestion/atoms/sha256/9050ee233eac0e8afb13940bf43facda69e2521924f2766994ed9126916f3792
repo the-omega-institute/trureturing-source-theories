@@ -1,0 +1,22 @@
+**Lemma 63.1 (Actual boundary impedance).** For $s>0$, the physical current-to-temperature matrix is
+
+$$
+\begin{aligned}
+Z_g(s)&=B^*(A_g+s)^{-1}B
+       =\int_0^\infty e^{-st}K_g(t)\,dt=N_g(s)^{-1},\\
+N_g(s)&=s\operatorname{diag}(m)+\operatorname{diag}(g)
+                  +\sum_eJ_e^*D_e(s)J_e,\\
+D_e(s)&=c_ek_e
+ \begin{pmatrix}\coth(k_e\ell_e)&-\operatorname{csch}(k_e\ell_e)\\
+ -\operatorname{csch}(k_e\ell_e)&\coth(k_e\ell_e)\end{pmatrix},
+ \qquad k_e=\sqrt{s\rho_e/c_e}.
+\end{aligned}
+\tag{63.3}
+$$
+
+Here $J_e$ takes the two endpoint temperatures, including both endpoints of a loop. At $s=0$, $D_e(0)=(c_e/\ell_e)\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$; the formula for $Z_g(0)$ holds when $A_g$ has a positive spectral gap.
+
+*Proof.* A unit current vector $f$ couples to the temperature as $\langle Bf,u\rangle$. Solve $-c_eu_e''+s\rho_eu_e=0$ with prescribed endpoint temperatures. Its two conormal currents are precisely $D_e(s)$ times those temperatures. Testing the weak resolvent equation with arbitrary vertex values therefore gives $N_g(s)\theta=f$, including the terms $sm_v\theta_v+g_v\theta_v$. This proves the physical normalization and the inverse in (63.3). The spectral theorem gives the Laplace identity, also at zero when there is a gap. $\square$
+
+The edge matrix $D_e$ is a Dirichlet-to-Neumann matrix. The full $N_g$ also includes dynamic masses and grounds. At a subset $P$ of current ports, the measured impedance is $(N_g^{-1})_{PP}$; its inverse is the Schur complement over the hidden vertices. None of these frequency matrices is the impulse heat matrix $K_g(t)$. In particular, this argument never replaces the distributed-edge heat by $e^{-tN_g(0)}$, and finitely many heat values do not supply a full Dirichlet-to-Neumann function.
+

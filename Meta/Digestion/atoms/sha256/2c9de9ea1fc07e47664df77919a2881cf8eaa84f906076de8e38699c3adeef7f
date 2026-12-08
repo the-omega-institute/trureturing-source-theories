@@ -1,0 +1,4 @@
+## 63. Physical heat recovery on a fixed metric graph with finite Robin grounds
+
+This continuation uses Theory pin `a7b3339f93a21346679b419a6676164d15fba675`, particularly (52.1)–(52.3) and §§54, 60–62. It adds physical vertex impulse observations to the scalar-trace experiment of §61. On a fixed graph, all vertex self-responses at one positive age identify all Robin grounds; on the exact calibrated path of §61, one sufficiently early endpoint self-response suffices. Both statements have sharp deterministic inverse moduli for the actual impedance and a fractional inverse reading. The existing scalar-trace ambiguities and their quantifiers remain unchanged.
+

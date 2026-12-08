@@ -1,0 +1,24 @@
+**Theorem 63.4 (Exact finite-data minimax identity).** Let $S$ be a compact parameter set, $F:S\to\mathbb R^p$ continuous, and $q:S\to\mathbb R$ continuous. Observe $y=F(\theta)+e$ with $\|e\|_2\le\delta$. With expected absolute loss if private randomization is allowed, define
+
+$$
+\begin{aligned}
+\omega_{F,q}(\epsilon)&=\max_{\substack{\theta,\eta\in S\\
+ \|F(\theta)-F(\eta)\|_2\le\epsilon}}|q(\theta)-q(\eta)|,\\
+R_{F,q}(\delta)&=\inf_{\widehat q}\sup_{\theta\in S,\ \|e\|_2\le\delta}
+ \mathbb E|\widehat q(F(\theta)+e)-q(\theta)|
+ =\tfrac12\omega_{F,q}(2\delta).
+\end{aligned}
+\tag{63.16}
+$$
+
+*Proof.* For feasible $y$, the compact set $S_y=\{\theta:\|F(\theta)-y\|_2\le\delta\}$ has target diameter at most $\omega_{F,q}(2\delta)$. Its extreme target values have a midpoint giving the upper bound. This estimator can be taken Borel: the sets expressing existence of a feasible parameter with target at least or at most a fixed level are closed projections from compact $S$, so the extrema are Borel on the closed feasible-data set. Define it arbitrarily elsewhere.
+
+Compactness also supplies a pair attaining $\omega_{F,q}(2\delta)$. Its data midpoint is feasible for both parameters. At that identical reply, any possibly random estimate $T$ satisfies
+
+$$
+\mathbb E|T-q(\theta)|+\mathbb E|T-q(\eta)|
+ \ge|q(\theta)-q(\eta)|.
+$$
+
+Its worst risk is at least half the gap, proving equality. The adversarial error vectors and parameters do not depend on the private seed. $\square$
+
