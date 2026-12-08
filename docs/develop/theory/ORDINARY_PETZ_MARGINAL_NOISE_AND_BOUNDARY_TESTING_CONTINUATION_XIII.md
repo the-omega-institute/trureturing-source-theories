@@ -308,3 +308,219 @@ equal to the exact pinned Git blob. These checks supplement the proofs,
 not their universal quantifiers.
 
 ## 追加锚（本行以下为增补区）
+
+## 942. Source-weighted bridge channels and coefficient four without commuting cost
+
+This append is derived against Theory revision `2bbcd39261082ca86fc1d13e2209f2e6c96fdf47`,
+Continuation XII §938 and Continuation XIII §§939–941. All spaces are finite dimensional.
+Use natural logarithms, Umegaki relative entropy and the full trace norm, so quantum
+Pinsker reads $\|\rho-\sigma\|_1^2\le2D(\rho\Vert\sigma)$.
+Here $T$ denotes a positive likelihood; its square root is the operator called $T$ in §938.
+
+Let $\mathcal E=\mathrm{id}_H\otimes\mathcal E_E$ be an environmental pinching,
+and let $B$ be a faithful density such that
+$$
+ B_0:=\mathcal E(B)=Q\otimes\tau,\qquad
+ \mathcal E_E(\tau)=\tau,\qquad [B,B_0]=0,
+$$
+where $Q,\tau$ are faithful densities. Let $A=\mathcal E(A)$ be any density and set
+$$
+\begin{aligned}
+ P&=\operatorname{Tr}_E A,& R_0&=P\otimes\tau,&
+ T&=B_0^{-1/2}BB_0^{-1/2},\\
+ x&=D(A\Vert R_0),& J&=-\operatorname{Tr}A\log T,&
+ \Delta&=D(A\Vert B)-D(P\Vert Q).
+\end{aligned}
+$$
+Environmental pinching preserves the retained marginal, so $\operatorname{Tr}_E B=Q$.
+Thus the actual ordinary Petz return and its source error are
+$$
+ R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,
+ \qquad e=\|A-R\|_1.
+$$
+No faithfulness of $A$ or $P$ is assumed.
+
+**Theorem 942.1 (Source bridge, exact loss and coefficient six).** The map
+$$
+ \Phi(X)=\sqrt T\,\mathcal E(X)\sqrt T
+$$
+is CPTP, and
+$$
+ \mathcal E(T)=I,\qquad R=\Phi(R_0),\qquad
+ \Delta=x+J,\qquad x,J\ge0. \tag{942.1}
+$$
+At every loss, including zero,
+$$
+ e\le\min\{2,\,2\sqrt{1-e^{-J}}+\sqrt{2x}\}
+ \le\sqrt{6\Delta}. \tag{942.2}
+$$
+Consequently $e^2/\Delta\le6$ whenever $\Delta>0$.
+For every integer $N\ge1$ and every CPTP map $\Lambda_N$ on the joint $N$-copy input,
+the same-channel comparison satisfies
+$$
+\begin{aligned}
+ d_N(\Lambda_N)
+ &:=\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1\\
+ &\le\min\{2,\,2\sqrt{1-e^{-NJ}}+\sqrt{2Nx}\}
+ \le\sqrt{6N\Delta}. \tag{942.3}
+\end{aligned}
+$$
+Here $R^{\otimes N}$ is precisely the ordinary Petz return of $P^{\otimes N}$
+for reference $B^{\otimes N}$ and the retained partial trace; its entropy loss is $N\Delta$.
+
+*Proof.* A pinching is self-adjoint for the trace pairing and a bimodule map
+over its fixed algebra. In particular $B_0^{-1/2}$ lies in that algebra, giving
+$\mathcal E(T)=B_0^{-1/2}\mathcal E(B)B_0^{-1/2}=I$.
+Complete positivity of $\Phi$ is immediate, and for every matrix $X$,
+$$
+ \operatorname{Tr}\Phi(X)
+ =\operatorname{Tr}T\mathcal E(X)
+ =\operatorname{Tr}\mathcal E(T)X=\operatorname{Tr}X.
+$$
+Also $\mathcal E(R_0)=R_0$. The assumed commutation gives
+$\sqrt B=\sqrt T\sqrt{B_0}=\sqrt{B_0}\sqrt T$, so the ordinary return is exactly
+$$
+ R=\sqrt T\bigl[\sqrt{B_0}
+       (Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt{B_0}\bigr]\sqrt T
+   =\sqrt T R_0\sqrt T=\Phi(R_0).
+$$
+This calculation uses neither $[P,Q]=0$ nor $[R_0,T]=0$.
+
+For singular $P$, positivity and $\operatorname{Tr}_E A=P$ imply
+$\operatorname{supp}A\subseteq\operatorname{supp}P\otimes H_E
+=\operatorname{supp}R_0$: for $v\in\ker P$, the nonnegative diagonal
+expectations of $A$ on $v\otimes H_E$ sum to zero, and positivity annihilates
+that whole subspace. Thus $x$ is finite. Entropy expressions use logarithms of
+$A,P,R_0$ on their supports, with $0\log0=0$.
+Commutation also gives $\log B=\log B_0+\log T$, while tensor logarithms give
+$$
+ D(A\Vert B_0)-D(P\Vert Q)=D(A\Vert P\otimes\tau)=x.
+$$
+Subtracting $\operatorname{Tr}A\log T$ proves the exact split.
+
+Since $A$ is fixed by $\mathcal E$,
+$\operatorname{Tr}AT=\operatorname{Tr}A\mathcal E(T)=1$.
+For the spectral resolution $T=\sum_k t_k F_k$, the numbers
+$w_k=\operatorname{Tr}AF_k\ge0$ sum to one and satisfy $\sum_k w_kt_k=1$.
+Scalar logarithmic Jensen gives $J=-\sum_k w_k\log t_k\ge0$.
+Exponential Jensen and Cauchy--Schwarz give
+$$
+ q:=\operatorname{Tr}A\sqrt T
+   =\sum_k w_k e^{(\log t_k)/2}
+   \ge e^{-J/2},\qquad q\le\sqrt{\sum_k w_kt_k}=1. \tag{942.4}
+$$
+Vectorizing $\sqrt A$ and $\sqrt T\sqrt A$ gives unit purifications of
+$A$ and $\Phi(A)=\sqrt T A\sqrt T$ with overlap $q$.
+The pure-state trace formula and partial-trace contraction therefore yield
+$$
+ \|A-\Phi(A)\|_1^2\le4(1-q^2)
+ \le4(1-e^{-J})\le4J. \tag{942.5}
+$$
+Contractivity of the CPTP map $\Phi$ and supported quantum Pinsker give
+$$
+ \|\Phi(A)-R\|_1
+ =\|\Phi(A)-\Phi(R_0)\|_1
+ \le\|A-R_0\|_1\le\sqrt{2x}.
+$$
+The triangle inequality proves the first part of (942.2), and
+$(2\sqrt J+\sqrt{2x})^2\le(4+2)(J+x)$ proves its second part.
+
+The ordinary return tensorizes by its displayed formula. For $N$ copies,
+the tensor purifications of $A^{\otimes N}$ and
+$\Phi^{\otimes N}(A^{\otimes N})$ have overlap $q^N$.
+Their reduced states are thus at distance at most
+$2\sqrt{1-q^{2N}}\le2\sqrt{1-e^{-NJ}}$.
+The remaining comparison to
+$\Phi^{\otimes N}(R_0^{\otimes N})=R^{\otimes N}$ is at most $\sqrt{2Nx}$
+by contraction and $D(A^{\otimes N}\Vert R_0^{\otimes N})=Nx$.
+Apply the triangle inequality, then contract both states by the same $\Lambda_N$.
+The trivial bound two and the preceding scalar Cauchy--Schwarz argument prove
+(942.3). No step divides by $x,J$ or $\Delta$. $\square$
+
+**Theorem 942.2 (Symmetric bridges without commuting cost).** In the setting above,
+assume the symmetric bridge form of §938 is given by
+$$
+\begin{gathered}
+ B=B_0^{1/2}(I+U)B_0^{1/2},\qquad U=U^*,\qquad\|U\|<1,\\
+ [U,B_0]=0,\qquad\mathcal E(U)=0,\qquad\mathcal E(U^2)=U^2.
+\end{gathered}
+$$
+Then $T=I+U$, and with
+$$
+ C=-\tfrac12\log(I-U^2),\qquad a=\mathcal E(\sqrt T)
+$$
+one has
+$$
+ C\ge0,\qquad J=\operatorname{Tr}AC,\qquad
+ a\ge e^{-C/4},\qquad
+ \|A-\Phi(A)\|_1^2\le4(1-e^{-J/2})\le2J. \tag{942.6}
+$$
+In particular, without any assumption $[R_0,C]=0$,
+$$
+ e\le\min\{2,\,2\sqrt{1-e^{-J/2}}+\sqrt{2x}\},
+ \qquad e^2\le4(x+J)=4\Delta. \tag{942.7}
+$$
+For the same $d_N(\Lambda_N)$ as in Theorem 942.1,
+$$
+ d_N(\Lambda_N)
+ \le\min\{2,\,2\sqrt{1-e^{-NJ/2}}+\sqrt{2Nx}\}
+ \le\sqrt{4N\Delta}. \tag{942.8}
+$$
+There is also no requirement $[A,C]=0$ or $[P,Q]=0$.
+
+*Proof.* Bimodularity gives
+$\mathcal E(U^{2j})=U^{2j}$ and $\mathcal E(U^{2j+1})=0$.
+The norm-convergent logarithm and square-root series consequently give
+$$
+ \mathcal E\log(I+U)=\tfrac12\log(I-U^2)=-C,
+ \qquad a=f(U^2),\qquad
+ f(t)=\frac{\sqrt{1+\sqrt t}+\sqrt{1-\sqrt t}}2.
+$$
+Since $A$ is pinched, this proves $J=\operatorname{Tr}AC$.
+For $0\le t<1$, writing $u=\sqrt{1-t}$, scalar AM--GM gives
+$$
+ f(t)^2=\frac{1+u}{2}\ge\sqrt u,
+ \qquad f(t)\ge(1-t)^{1/8}.
+$$
+Functional calculus proves $a\ge e^{-C/4}$.
+Taking the expectation against $A$ gives
+$$
+ q=\operatorname{Tr}A\sqrt T
+   =\operatorname{Tr}Aa
+   \ge\operatorname{Tr}A e^{-C/4}
+   \ge\exp\bigl(-\operatorname{Tr}AC/4\bigr)=e^{-J/4}. \tag{942.9}
+$$
+The last inequality is scalar Jensen in the probability law
+$\operatorname{Tr}AG_c$ of the spectral projections $G_c$ of $C$.
+Substitute (942.9) into $\|A-\Phi(A)\|_1^2\le4(1-q^2)$ to obtain (942.6).
+The second leg remains at most $\sqrt{2x}$ by Theorem 942.1. Hence
+$$
+ e^2\le(\sqrt{2J}+\sqrt{2x})^2\le4(J+x),
+$$
+including $\Delta=0$. Tensoring the same two source purifications gives
+$q^N\ge e^{-NJ/4}$; the remaining Pinsker leg is still $\sqrt{2Nx}$.
+This proves (942.8). $\square$
+
+The noncommuting cost occurs already for two qubits. Take $Q=	au=I_2/2$,
+pinch the environment in its computational basis, and take
+$U=operatorname{diag}(1/2,1/3)otimessigma_x$ and
+$A=R_0=|+
+anglelangle+|otimes	au$. Then $U^2$ has two distinct
+retained eigenvalues, so $[R_0,C]
+e0$. All hypotheses of Theorem 942.2 hold.
+
+XII Theorem 938.1 supplies the symmetric exact split and $age e^{-C/4}$.
+Theorem 942.2 extends the linear bound of XII Theorem 938.3 to arbitrary
+commutation between $R_0$ and $C$. The estimates apply uniformly over finite
+dimensions and faithful $B$, including singular $A,P$ and bridge strengths
+approaching saturation. The same-channel comparisons use the exact
+partial-trace return and apply to each common measurement on the two
+$N$-copy states. The unrestricted retained-rank-two problem remains open.
+
+The proof uses the spectral theorem, scalar Jensen, purification contraction
+and quantum Pinsker. Pinned comparisons include XII Theorems 917.3 and 938.1–938.3,
+IV Theorem 355.1, I Theorem 58.1, VI Theorem 469.1 and XIII §§939–941. These
+identifiers locate the earlier asymptotic, transverse-fibre, centralizer and
+return-recomputation results in the Theory repository.
+
+## 追加锚（本行以下为增补区）

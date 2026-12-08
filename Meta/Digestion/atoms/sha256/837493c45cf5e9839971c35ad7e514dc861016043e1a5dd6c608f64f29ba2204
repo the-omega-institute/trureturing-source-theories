@@ -1,0 +1,31 @@
+## 942. Source-weighted bridge channels and coefficient four without commuting cost
+
+This append is derived against Theory revision `2bbcd39261082ca86fc1d13e2209f2e6c96fdf47`,
+Continuation XII §938 and Continuation XIII §§939–941. All spaces are finite dimensional.
+Use natural logarithms, Umegaki relative entropy and the full trace norm, so quantum
+Pinsker reads $\|\rho-\sigma\|_1^2\le2D(\rho\Vert\sigma)$.
+Here $T$ denotes a positive likelihood; its square root is the operator called $T$ in §938.
+
+Let $\mathcal E=\mathrm{id}_H\otimes\mathcal E_E$ be an environmental pinching,
+and let $B$ be a faithful density such that
+$$
+ B_0:=\mathcal E(B)=Q\otimes\tau,\qquad
+ \mathcal E_E(\tau)=\tau,\qquad [B,B_0]=0,
+$$
+where $Q,\tau$ are faithful densities. Let $A=\mathcal E(A)$ be any density and set
+$$
+\begin{aligned}
+ P&=\operatorname{Tr}_E A,& R_0&=P\otimes\tau,&
+ T&=B_0^{-1/2}BB_0^{-1/2},\\
+ x&=D(A\Vert R_0),& J&=-\operatorname{Tr}A\log T,&
+ \Delta&=D(A\Vert B)-D(P\Vert Q).
+\end{aligned}
+$$
+Environmental pinching preserves the retained marginal, so $\operatorname{Tr}_E B=Q$.
+Thus the actual ordinary Petz return and its source error are
+$$
+ R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,
+ \qquad e=\|A-R\|_1.
+$$
+No faithfulness of $A$ or $P$ is assumed.
+
