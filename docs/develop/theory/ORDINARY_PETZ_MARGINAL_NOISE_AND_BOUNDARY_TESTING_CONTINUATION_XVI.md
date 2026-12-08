@@ -3593,3 +3593,50 @@ Thus (1008.4) is the condition of Theorem 1008.1. The normalized flag formula sh
 The sign condition includes faithful coherent environments. For instance use a qubit environment with $\tau=I_2/2$ and $M$ initially given by the two blocks $M_a(0),M_a(1/2)$ at $a=1/4$. The actual retained marginal is $Q=M_a(1/4)$. Perturb that normalized reference by $\eta Z_R\otimes X_E$, where $Z=\operatorname{diag}(1,-1)$ and $X$ interchanges the two basis vectors. Both actual marginals are preserved, and faithfulness and the strict positive real off-diagonal in the retained eigenbasis persist for sufficiently small $|\eta|>0$. The environmental Pauli coefficients of $M$ include nonzero multiples of $X_E,Z_E$ and hence do not commute. The same example accepts a mixed source obtained by mixing the chart source with a positive amount of $I_2/2$ while keeping some positive weight on the chart source. It therefore has noncommuting averaged square root and actual reference marginal, and satisfies (1008.1).
 
 ## 追加锚（本行以下为增补区）
+
+## 1009. Trace-weighted overlaps and the zero-overlap flags
+
+In the balanced qubit chart of §999 put $R_z=\sqrt{M_a(z)}$, $\psi=\phi_a(u)$, $\alpha_z=\langle\psi,\phi_a(z)\rangle$, and $\ell_z=\operatorname{Tr}R_z$. The flag laws below have their actual mean $u$. All positive-weight conditional matrices are faithful by the finite-loss requirement.
+
+**Proposition 1009.1 (A trace-weighted fidelity certificate).** Set $b_*=\mathbb E(\ell_z\alpha_z)$. This number is real and positive, and
+$$
+\Delta\ge -2\log b_*+2\mathbb E\log \ell_z .
+\tag{1009.1}
+$$
+In particular $m_1\ge e^{-\Delta}$ if
+$$
+b_*^2\le m_1\exp(2\mathbb E\log\ell_z).
+\tag{1009.2}
+$$
+
+*Proof.* For a trace-one qubit matrix, with $d_z=\sqrt{\det M_a(z)}$, the square-root formula gives $\ell_z=\sqrt{1+2d_z}$ and $\ell_z R_z=M_a(z)+d_z I$. Hence the trace-weighted matrix average is $K_*=\mathbb E(\ell_z R_z)=Q+(\mathbb E d_z)I$, where $Q=M_a(u)$. In particular $K_*$ commutes with $L=\sqrt{Q}$. The canonical amplitude is $b_*=\langle\psi,K_*L^{-1}\psi\rangle>0$. Operator log Jensen gives $\mathbb E\log R_z\preceq\log K_*-(\mathbb E\log\ell_z)I$. Since $K_*$ and $L$ commute, scalar log Jensen against the spectral weights of $\psi$ gives $\langle\psi,(\log K_*-\log L)\psi\rangle\le\log b_*$. Combine these two bounds with the actual loss $2\langle\psi,(\log L-\mathbb E\log R_z)\psi\rangle$ to get (1009.1), which gives (1009.2). $\square$
+
+**Corollary 1009.2 (All real pairs with an orthogonal or sufficiently adverse flag).** For a real pair $x<-y$ with $0\le u<y$ and actual mean weights, write $\alpha_x,\alpha_y$ for the real signed overlaps. Then $\alpha_y>0$. With
+$$
+\gamma=\frac{\sqrt2}{2}(1-\log 2),
+$$
+the condition $\alpha_x\le\gamma\alpha_y$ implies $m_1\ge e^{-\Delta}$ and the all-copy bound. In particular this includes every such pair with $\alpha_x=0$ or $\alpha_x<0$. Combined with Corollary 1008.2, any strict violation in the balanced disk for $0<a<1/2$ admits a real witness with $x<-y$, $0<u<y$, and $\alpha_x>\gamma\alpha_y>0$.
+
+*Proof.* The probability $w=(y-u)/(y-x)$ of the left flag satisfies $0<w<1/2$, since $-x>y$. Write $v=1-w$ and $q=\ell_y/\ell_x$. Then $1<q\le\sqrt2$, because $|x|>y$ and $1\le\ell_z\le\sqrt2$. The chart gives $\alpha_y>0$. The exact trace-weighted certificate (1009.2) becomes
+$$
+(wr+vq)^2\le q^{2v}(wr^2+v),\qquad r=\alpha_x/\alpha_y .
+\tag{1009.3}
+$$
+In this expression $wr+vq>0$ because $b_*>0$. For $r\le\gamma$ its ratio to $q^v\sqrt{wr^2+v}$ is at most
+$$
+\sqrt v\,q^w\left(1+\frac{w\gamma}{v q}\right).
+$$
+To bound its logarithm above by zero it suffices by $\log(1+t)\le t$ to show
+$$
+\log q+\frac{\gamma}{v q}\le -\frac{\log v}{2(1-v)}.
+\tag{1009.4}
+$$
+The left is increasing in $q\ge1$ because $\gamma<v$. At $q=\sqrt2$ it is $\frac12\log2+\frac{1-\log2}{2v}$. For $1/2\le v<1$, the needed inequality follows from
+$$
+v\left(-\frac{\log v}{1-v}-\log2\right)
+\ \ge\ \frac{2v}{1+v}-v\log2
+\ \ge\ 1-\log2.
+$$
+The first step is the scalar inequality $-\log v\ge 2(1-v)/(1+v)$, obtained by integrating the derivative of their difference. The middle expression is concave in $v$, so it suffices to check both endpoints of $[1/2,1]$. At $v=1$ it equals $1-\log2$. At $v=1/2$ it is $2/3-(\log2)/2\ge1-\log2$ because $\log2\ge 2/3$, by the same scalar inequality at $v=1/2$. This proves (1009.4) and (1009.3). Proposition 1009.1 and the copy identity of Theorem 995.1 give the conclusions. The combined witness statement uses the faithful real reduction and the central-mean result as in Corollary 1008.2. $\square$
+
+## 追加锚（本行以下为增补区）

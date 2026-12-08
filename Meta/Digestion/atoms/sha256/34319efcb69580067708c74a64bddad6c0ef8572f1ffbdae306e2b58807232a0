@@ -1,0 +1,4 @@
+## 1009. Trace-weighted overlaps and the zero-overlap flags
+
+In the balanced qubit chart of §999 put $R_z=\sqrt{M_a(z)}$, $\psi=\phi_a(u)$, $\alpha_z=\langle\psi,\phi_a(z)\rangle$, and $\ell_z=\operatorname{Tr}R_z$. The flag laws below have their actual mean $u$. All positive-weight conditional matrices are faithful by the finite-loss requirement.
+
