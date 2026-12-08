@@ -3476,3 +3476,56 @@ For the ensemble, $e^{-G_a(z_i,u)}\le X_a(z_i,u)$ for each flag. Averaging and a
 Averaged spectral commutation of §992 already provides an arbitrary-dimensional supplier for the central case with a common conditional spectrum. The pointwise estimate (1006.1) uses the spectral law of each flag separately at $u=0$. The extension above retains unequal conditional radii and controls conditional spectra approaching zero. It is a finite-dimensional proof in the physical chart of §999.
 
 ## 追加锚（本行以下为增补区）
+
+## 1007. The sharp finite-loss and all-copy profile at the central mean
+
+Use the balanced ordinary Petz experiment of §999 with $u=0$. Fix $0<a\le1/2$ and write $b=1-a$. For a flag $z$, define $v=ab|z|^2$ and $d=\sqrt{ab-v}$. The conditional tangent loss $\mathfrak D_a(v)=G_a(z,0)$ and negative log squared overlap $\mathfrak L_a(v)=-\log X_a(z,0)$ are radial. In particular,
+$$
+\mathfrak L_a(v)=-\log\frac{(a+d)^2}{a(1+2d)},\qquad 0\le v<ab .
+\tag{1007.1}
+$$
+
+**Theorem 1007.1 (Exact central Helstrom envelope).** The function $\mathfrak D_a$ is strictly increasing from $[0,ab)$ onto $[0,\infty)$. Define
+$$
+\mathfrak X_a(D)=\exp[-\mathfrak L_a(\mathfrak D_a^{-1}(D))].
+$$
+Every finite balanced flag law at $u=0$ with loss $\Delta$ satisfies
+$$
+m_1\ge\mathfrak X_a(\Delta),\qquad
+D_N\le\sqrt{1-\mathfrak X_a(\Delta)^N}\quad(N\ge1).
+\tag{1007.2}
+$$
+At every $\Delta$ both bounds are attained simultaneously by two equal-probability real flags of opposite sign, with both actual marginals prescribed by the chart. Equality in either bound holds precisely when all positive-weight flags have the same radius. The best constant $C(a)$ for $\Delta\ge -C(a)\log m_1$ and for $D_N\le\sqrt{1-e^{-N\Delta/C(a)}}$ is
+$$
+C(a)=1+2\,\frac{r-1-\log r}{(r-1)^2},\qquad r=\sqrt{b/a},
+\tag{1007.3}
+$$
+with $C(1/2)=2$. The same constant is sharp for each fixed copy number. As $a\downarrow0$, it is $1+2\sqrt a+a(2+\log a)+O(a^{3/2}(1+|\log a|))$. At fixed $a$ and large loss the exact squared-overlap envelope satisfies $\mathfrak X_a(D)=a+2b\,a^{1/(2b)}e^{-D/(2b)}(1+o(1))$.
+
+*Proof.* Since $\phi_a(0)=e_0$ and the flag derivative of $f_a$ vanishes at zero, the logarithmic resolvent formula gives
+$$
+\mathfrak D_a(v)
+=\int_0^\infty
+\left(\frac{b+s}{s^2+s+d^2}-\frac1{a+s}\right)ds.
+$$
+Indeed the first integrand is the $e_0$ diagonal of $(M_a(z)+sI)^{-1}$. On compact subintervals of $v<ab$, differentiation under the integral is justified by a uniform integrable bound, using the positive minimum determinant at bounded $s$ and $O(s^{-3})$ for its differentiated integrand at infinity. With $y=s^2+s$ followed by $y=d^2q$, this gives
+$$
+d^2\mathfrak D'_a(v)
+=\int_0^\infty
+\left(\frac12+\frac{b-\frac12}{\sqrt{1+4d^2q}}\right)
+\frac{dq}{(1+q)^2}.
+\tag{1007.4}
+$$
+This quantity is positive and nonincreasing in $d$, since $b\ge1/2$. As $v\uparrow ab$, the smaller eigenvalue tends to zero and its spectral weight in $e_0$ tends to $b>0$, so $\mathfrak D_a(v)\to\infty$. At $v=0$ its value is zero. Differentiating (1007.1) yields
+$$
+d^2\mathfrak L'_a(v)=\frac{d(b+d)}{(a+d)(1+2d)}.
+$$
+The derivative of the right-hand side with respect to $d$ has the sign of $ab+2ad+(4a-1)d^2$. For $a\ge1/4$ the first term is positive and the other terms are nonnegative. For $a<1/4$, the bound $d^2\le ab$ makes the numerator at least $4a^2b+2ad>0$. Hence $\mathfrak D'_a/\mathfrak L'_a$ is strictly increasing in $v$.
+
+This monotonicity makes $D\mapsto\mathfrak L_a(\mathfrak D_a^{-1}(D))$ strictly concave. Its negative exponential in the definition of $\mathfrak X_a$ is strictly convex, by the scalar exponential composed with the negative of that concave function. For the physical law, $\Delta=\mathbb E \mathfrak D_a(v)$ and $m_1=\mathbb E\mathfrak X_a(\mathfrak D_a(v))$. Jensen gives the first inequality in (1007.2). The product flag law gives the exact half trace norm as the expectation of $\sqrt{1-\prod_{j=1}^N X_a(z_j,0)}$, by the pure-state Helstrom identity in each block. Concavity gives the second inequality, since $\mathbb E\prod_{j=1}^N X_a(z_j,0)=m_1^N$. For $\Delta>0$, equality in the first Jensen step requires a constant $v$ on the positive-weight flags and suffices for the second step as well. The same conclusion holds when $\Delta=0$ because all conditional losses then vanish. For each prescribed $\Delta$, set $v=\mathfrak D_a^{-1}(\Delta)$ and take $z=\pm\sqrt{v/(ab)}$ with equal weights. The resulting mean is exactly zero and the conditional losses and overlaps are constant, so both bounds are attained. The conditional matrices are faithful at every finite $\Delta$.
+
+At the origin, the squared-overlap logarithm has coefficient $r^2/(1+r)^2$ in $|z|^2$, by (1007.1) or the chart. The coefficient of $\mathfrak D_a-\mathfrak L_a$ from (1006.2) is $2r^2(r-1-\log r)/(r^2-1)^2$. Their ratio gives (1007.3) after adding one, and the continuous value at $r=1$ is two. Increasing $\mathfrak D'_a/\mathfrak L'_a$ and integration from zero give $\mathfrak D_a(v)\ge C(a)\mathfrak L_a(v)$, strictly at $v>0$. This gives the stated exponential comparisons using (1007.2). In the equal real pair the quotient $\Delta/(-\log m_1)$ tends to $C(a)$ at small positive $v$, and $D_N=\sqrt{1-m_1^N}$ for every $N$. A larger constant therefore fails for that physical family at any fixed $N$. Expanding $r=\sqrt{(1-a)/a}$ in (1007.3) gives the stated small-$a$ asymptotic.
+
+Finally the smaller eigenvalue is $d^2+O(d^4)$ and its weight is $b+O(d^2)$ as $d\downarrow0$, by the two spectral projections of the conditional matrix. The larger eigenvalue is $1+O(d^2)$. It follows that $\mathfrak D_a=-2b\log d+\log a+o(1)$, while $e^{-\mathfrak L_a}=a+2bd+O(d^2)$ by (1007.1). Inverting the first estimate gives the large-loss expression. $\square$
+
+## 追加锚（本行以下为增补区）
