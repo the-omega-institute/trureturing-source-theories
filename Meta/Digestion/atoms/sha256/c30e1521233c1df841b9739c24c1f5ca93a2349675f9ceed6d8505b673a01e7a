@@ -1,0 +1,52 @@
+**Corollary 455.2 (physical finite local transfer).** For every fixed parameter tuple above there
+is $\eta>0$ such that $\Delta_p(\rho_w)\ge0$ for $R_w<\eta^2$, with equality exactly when
+all $\delta_j=v_j^{-1}$ and $w=0$, where
+$\Delta_p(\rho)=\mathcal E_p(\sqrt\rho)-\alpha D_{\rm rel}(\rho\Vert D)$.
+If $\lambda=\lambda_{\min}(\mathcal Q)>0$, one moreover has
+
+$$
+\Delta_p(\rho_w)\ge m_w\Delta_p^{\rm suf}(\tau)+\frac{\lambda R_w}{2N_w}
+>m_w\Delta_p^{\rm suf}(\tau)\qquad(0<R_w<\eta^2).
+\tag{455.13}
+$$
+
+Here the suffix deficit uses its actual restricted signed jumps, product Gibbs density and
+the same $\alpha$. At each fixed $n,p$, signs, temperatures and cap, a full neighborhood
+of faithful densities around $D$ also has nonnegative deficit, strictly positive off $D$.
+
+*Proof.* The Gibbs prefix contributes zero. On the diagonal product suffix, powers commute
+with all sign factors; the spectator trace factors are one. Entropy is additive, so
+$\Delta_p^{\rm suf}(\tau)=\sum_j\Delta_p^{(j)}(\tau_j)\ge0$, with equality exactly at all
+$\delta_j=v_j^{-1}$, by Wu v1 Theorem 3.1, coefficient ordering and the strict one-mode
+criterion [Continuation III, (153.3)](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md).
+Compression (455.4) and degree-two homogeneity give exactly
+
+$$
+\Phi(B)=N\Delta_p^{\rm suf}(\tau),\qquad
+N_w[\Delta_p(\rho_w)-m_w\Delta_p^{\rm suf}(\tau)]
+=\Phi(B+H(w))-\Phi(B).
+\tag{455.14}
+$$
+
+The quartic remainder proves (455.13) after shrinking $\eta$ to preserve positivity.
+It remains to handle the Gibbs base, including the complex kernel, without inferring a
+finite inequality from a semidefinite Hessian. Apply the existing
+[Theorem 15.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes)
+at this finite $n$, bound $B_{\rm cap}=\beta$, exponent interval $[p,p]$, and actual biases
+$2L,2M_j\in[0,\beta]$. For any faithful density near $D$, set
+
+$$
+X_\rho=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)},\quad c_\rho=\operatorname{Tr}(DX_\rho)>0,\quad
+C|b\rangle=(-1)^{\sum_{i<k:\,\varepsilon_{ik}=-1}b_ib_k}|b\rangle,\quad
+Y_\rho=CX_\rho C/c_\rho.
+\tag{455.15}
+$$
+
+Then $Y_\rho>0$, $\operatorname{Tr}(DY_\rho)=1$, and $\|Y_\rho-I\|_{\rm op}\to0$.
+Since $CD=DC$, (15.2) conjugates the bare jumps to the original Wick frame, and
+$(D^{1/(2p)}Y_\rho D^{1/(2p)})^p=c_\rho^{-p}C\rho C$.
+Its exact deficit (15.3) is therefore $c_\rho^{-p}\Delta_p(\rho)$ with $A_p(\beta)=\alpha$.
+Theorem 15.1 supplies positivity and equality only at $Y_\rho=I$, equivalent to $\rho=D$
+after trace normalization. At the Gibbs product base $\rho_w\to D$, while nonzero $w$
+has a nondiagonal positive root and cannot give $D$. This completes the local transfer. $\square$
+

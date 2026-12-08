@@ -1,0 +1,125 @@
+**Theorem 455.1 (all complex prefix coherences over a product occupation suffix).** Define
+
+$$
+\begin{gathered}
+k=\frac{\cosh(hL)-1}{\cosh L-1},\quad S=1-k,\quad P=cS,\quad \Gamma=2L\coth(L/2),\quad
+F(x)=\frac{1-e^{-x}[k\cosh(hx)+h\sinh(hx)]}{S},\\
+p_j(0)=\frac{\delta_j^2}{1+\delta_j^2},\quad q_j(0)=\frac1{1+v_j^2},\quad
+p_j(1)=1-p_j(0),\quad q_j(1)=1-q_j(0),\\
+W_{0j}=\frac2{1+v_j^{-2}},\quad W_{1j}=\frac{2v_j^{-2}}{1+v_j^{-2}},\quad
+x_j=\log(v_j\delta_j),\quad R_j=\cosh(hx_j),\\
+U_j=F(x_j)-\frac{2\alpha}{PW_{0j}}\log\frac{p_j(0)}{q_j(0)},\quad
+V_j=F(-x_j)-\frac{2\alpha}{PW_{1j}}\log\frac{p_j(1)}{q_j(1)},\\
+H_j=P\operatorname{diag}(\sqrt{W_{0j}},\sqrt{W_{1j}})
+\begin{pmatrix}U_j&-\varepsilon_{1,j+1}R_j\\-\varepsilon_{1,j+1}R_j&V_j\end{pmatrix}
+\operatorname{diag}(\sqrt{W_{0j}},\sqrt{W_{1j}}).
+\end{gathered}\tag{455.5}
+$$
+
+For $u\in\{0,1\}^{m-1}$ let $w_{u,j}=(w_{(u,j=0)},w_{(u,j=1)})^\mathsf T$, inserting the
+$j$th bit in its original position. At fixed data the exact expansion is
+
+$$
+\Phi(B+H(w))-\Phi(B)=\mathcal Q(w)+O(R_w^2),\qquad
+\mathcal Q(w)=(P-\alpha\Gamma)\sum_z|w_z|^2
++\sum_{j=1}^m\sum_u w_{u,j}^*H_jw_{u,j}.
+\tag{455.6}
+$$
+
+Every edge matrix $H_j$ is unshifted: the common prefix slack occurs exactly once.
+The form is positive definite unless every $\delta_j=v_j^{-1}$ and $\beta=2L$.
+In that exceptional case its kernel is exactly the one-complex-dimensional line
+
+$$
+w_z=w_{\mathbf0}\prod_{j=1}^m(\varepsilon_{1,j+1}v_j)^{z_j}.
+\tag{455.7}
+$$
+
+Its complex rank is then $2^m-1$. The real Hessian is twice $\mathcal Q$ and has real
+nullity two in this case. Empty products and edge sums include $n=1$.
+
+*Proof.* We first justify the powers and every physical coefficient. For any real $a$ and $b>0$,
+the off-diagonal linear and diagonal quadratic terms of $(bT+K(w))^a$ are
+$b^{a-1}\ell_aK(w)$ and $b^{a-2}|w|^2\operatorname{diag}(A_a,B_a)$, where
+
+$$
+\ell_a=\frac{t^a-1}{t-1},\quad
+A_a=\frac{t^a-1-a(t-1)}{(t-1)^2},\quad
+B_a=\frac{1-t^a+at^{a-1}(t-1)}{(t-1)^2}.
+\tag{455.8}
+$$
+
+Indeed the eigenvalues are $b-|w|^2/[b(t-1)]+O(|w|^4)$ and
+$tb+|w|^2/[b(t-1)]+O(|w|^4)$; substituting these in
+$f(X)=f(\lambda_-)I+\frac{f(\lambda_+)-f(\lambda_-)}{\lambda_+-\lambda_-}(X-\lambda_-I)$
+with $f(y)=y^a$ proves (455.8). In particular direct substitution gives
+
+$$
+\ell_r\ell_s=S,\quad A_r+t^sB_r=k+h,\quad A_s+t^rB_s=k-h,\quad
+A_r+A_s+t^{-r}B_r+t^{-s}B_s=(1+t^{-2})k.
+\tag{455.9}
+$$
+
+The prefix jump acts separately in each suffix block. Its quadratic coefficient is
+$c[(1+t^{-2})-(1+t^{-2})k]/(1+t^{-2})=P$, independently of $d_z$.
+For a suffix jump $j+1$, fix the other bits $u$. Its earlier suffix signs are a scalar
+$\pm1$ common to that edge's jump and adjoint, so cancel in each trace. The remaining
+prefix unitary is $E_j=\operatorname{diag}(1,\varepsilon_{1,j+1})$.
+Write $d_u=\prod_{k\ne j:u_k=0}\delta_k$,
+$X_0=d_u\delta_jT+K(w_0)$ and $X_1=d_uT+K(w_1)$. This edge's exact energy is
+
+$$
+\frac c{1+v_j^{-2}}\left[\operatorname{Tr}X_0^2+v_j^{-2}\operatorname{Tr}X_1^2
+-v_j^{-r}\operatorname{Tr}X_0^sE_jX_1^rE_j
+-v_j^{-s}\operatorname{Tr}X_0^rE_jX_1^sE_j\right].
+\tag{455.10}
+$$
+
+Since $r+s=2$, every quadratic term in the absolute variables $w_0,w_1$ has total
+$d_u$-power zero. Substitution of (455.8)–(455.9) gives the two diagonal coefficients
+
+$$
+\begin{aligned}
+\frac c{1+v_j^{-2}}[2-(k-h)e^{-rx_j}-(k+h)e^{-sx_j}]&=PW_{0j}F(x_j),\\
+\frac {cv_j^{-2}}{1+v_j^{-2}}[2-(k+h)e^{sx_j}-(k-h)e^{rx_j}]&=PW_{1j}F(-x_j).
+\end{aligned}\tag{455.11}
+$$
+
+The coefficient multiplying $2\operatorname{Re}(\overline w_0w_1)$ is
+$-\varepsilon_{1,j+1}cS(v_j^{-r}\delta_j^{-h}+v_j^{-s}\delta_j^h)/(1+v_j^{-2})
+=-\varepsilon_{1,j+1}P\sqrt{W_{0j}W_{1j}}R_j$.
+All other edges are direct summands. No relation between complex phases was imposed.
+
+For entropy put $p(z)=d_z^2/S_d=\prod_jp_j(z_j)$ and $q(z)=\prod_jq_j(z_j)$.
+For $f(y)=y^2\log y^2$ the trace coefficient on block $z$ is
+$[f'(td_z)-f'(d_z)]/[d_z(t-1)]=4\log d_z+4tL/(t-1)+2$.
+The reference-field coefficient is the sum of its two diagonal entries,
+$2L-2\log(1+t^2)+2\log q(z)$; the mass correction subtracts $2(\log N+1)$.
+Thus the coefficient in $\mathcal U$ is exactly
+
+$$
+4\log d_z+\frac{4tL}{t-1}+2
+-[2L-2\log(1+t^2)+2\log q(z)]-2(\log N+1)
+=\Gamma+2\log\frac{p(z)}{q(z)}
+=\Gamma+2\sum_j\log\frac{p_j(z_j)}{q_j(z_j)}.
+\tag{455.12}
+$$
+
+This proves (455.6), including its single prefix entropy term. Analyticity at $B>0$ and
+conjugation by $\operatorname{diag}(1,-1)\otimes I$, which preserves both functionals and
+sends $H$ to $-H$, give the quartic remainder, uniformly over complex unit directions.
+
+By (453.8), $\alpha\le\alpha_p^*(2L)=P/\Gamma$ and
+$\alpha\le\alpha_p^*(2M_j)$. The unshifted-matrix proof (454.6)–(454.12) uses exactly
+these two bounds: the first controls $g$ on $x\le0$ and the small-$M$ estimate from §453;
+the second is (454.9) in the positive-primitive comparison. It therefore applies verbatim
+with this common cap, without using the added $\kappa$-diagonal of (454.5).
+It gives $U_j,V_j>0$, $U_jV_j>R_j^2$ for $x_j\ne0$, and $U_j=V_j=R_j=1$ at zero.
+Consequently $H_j$ is positive definite off Gibbs and otherwise has rank one with kernel
+$w_1=\varepsilon_{1,j+1}v_jw_0$. Also $P-\alpha\Gamma\ge0$, with equality exactly at
+$\beta=2L$, by strict decrease of $\alpha_p^*(b)$ on $b>0$.
+If one $\delta_j$ is non-Gibbs, its disjoint edges cover every vertex and already give
+positive definiteness; positive prefix slack does likewise. Otherwise a zero must obey
+every edge transport. The hypercube is connected and these scalar transports commute
+around each square, giving exactly (455.7). For $m=0$ only the prefix slack remains. $\square$
+
