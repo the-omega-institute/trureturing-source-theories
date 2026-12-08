@@ -3061,3 +3061,169 @@ The noise conclusion concerns adversarial absolute additive response errors that
 The proof source is the author-pipeline note `metric-paired-ground-owner.txt`. This section was independently audited and written by a Codex CLI worker against Theory revision `03a180946e56065fd99164c6b631ee71c1e634be`, using §§52–55 and the repository's append template. The audit derived the actual three-vertex mass normalization, the determinant identity, both analytic implicit-function steps, uniform pole cancellation and the large-shift tail, the first-order and critical-scale limits, and the finite-ground Hodge transfer. A local symbolic and high-precision replay supports the algebra and asymptotics; its sampled shifts do not prove a continuum supremum or exact equality of eigenvalues. Those assertions are proved above. This worker did not rely on the separately dispatched metric seat, use another worker, run Lean, or modify the repository. No Lean/kernel verification or external priority claim is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 57. All-time heat separation after matching the lowest physical pole
+
+Use the matched pair of §56, with scalar operators $L_{A,\varepsilon},L_{B,\varepsilon}$. Both are the path $1$--$2$--$3$ with unit edge lengths, conductivity and density one on $12$, and conductivity and density $\varepsilon$ on $23$. Their vertex masses and finite ground conductances are
+
+$$
+\begin{aligned}
+m_A&=(1,1,1),&g_A&=(0,0,1),\\
+m_B&=(a^{-1},(2-a)^{-1},1),&
+g_B&=(0,(1-a)^2/(2-a),1).
+\end{aligned}
+\tag{57.1}
+$$
+
+Here $a=a(\varepsilon)=\varepsilon+O(\varepsilon^2)$ is the analytic choice in §56 giving exactly the same simple lowest eigenvalue $\lambda_\varepsilon=\varepsilon/3+O(\varepsilon^2)>0$. Every parameter in (57.1) is physical at each sufficiently small positive $\varepsilon$. Put
+
+$$
+\begin{aligned}
+Q_i(t)&=\operatorname{Tr}e^{-tL_{i,\varepsilon}},&
+T_i(s)&=\operatorname{Tr}(s+L_{i,\varepsilon})^{-1},\\
+h_\varepsilon(t)&=Q_B(t)-Q_A(t),&
+R_\varepsilon(s)&=T_B(s)-T_A(s).
+\end{aligned}
+$$
+
+**Theorem 57.1 (Actual heat traces, uniformly over all positive times).** There are absolute $\varepsilon_0,c,C>0$ such that, for $0<\varepsilon<\varepsilon_0$,
+
+$$
+\begin{aligned}
+|h_\varepsilon(t)|&\le C\varepsilon\min\{\sqrt t,1\}e^{-t/2}
+&& (t>0),\\
+c\varepsilon&\le\sup_{t>0}|h_\varepsilon(t)|\le C\varepsilon.
+\end{aligned}
+\tag{57.2}
+$$
+
+More precisely, uniformly for $0<t\le1$,
+
+$$
+h_\varepsilon(t)
+=-\frac{\varepsilon(1-a(\varepsilon))}{\sqrt\pi}\sqrt t
+  +O(\varepsilon t).
+\tag{57.3}
+$$
+
+The continued resolvent difference is holomorphic across the common slow pole on a neighborhood of $\{\operatorname{Re}s\ge-1/2\}$ and satisfies
+
+$$
+|R_\varepsilon(s)|\le C\varepsilon(1+|s|)^{-3/2}
+\qquad(\operatorname{Re}s\ge-1/2).
+\tag{57.4}
+$$
+
+In particular its positive real values obey
+
+$$
+R_\varepsilon(s)=\int_0^\infty e^{-st}h_\varepsilon(t)\,dt,
+\qquad |R_\varepsilon(s)|\le\frac{C\varepsilon}{s+1/2}
+\quad(s>0).
+\tag{57.5}
+$$
+
+Proof. Write $H(s)=\sqrt s\coth\sqrt s$ and $K(s)=\sqrt s\operatorname{csch}\sqrt s$. Both expressions are even in $\sqrt s$, extend analytically through $s=0$, and are single-valued meromorphic functions of $s$ with possible poles only at $-\pi^2n^2$, $n\ge1$. Thus the negative real axis is not a branch cut for $H,K$; in particular $H(-k^2)=k\cot k$ and $K(-k^2)=k\csc k$ away from their poles.
+
+The physical determinant calculation of §56, also obtained directly by expanding the three-by-three current matrix, is
+
+$$
+\begin{aligned}
+d_0&=s(s+2H+1),& C_0&=s+1+\varepsilon H,\\
+J&=\varepsilon H(s+1)+\varepsilon^2s,\\
+D_A&=d_0C_0+(s+H)J,\\
+D_B&=[d_0+a(1-a)^2H]C_0+(2-a)(s+aH)J.
+\end{aligned}
+\tag{57.6}
+$$
+
+Since the two edge Dirichlet spectra are the same in both graphs, the trace identity (52.3) gives
+
+$$
+T_i(s)=2r_D(s)+D_i'(s)/D_i(s),\qquad
+R_\varepsilon(s)=D_B'(s)/D_B(s)-D_A'(s)/D_A(s).
+\tag{57.7}
+$$
+
+The prime here denotes the $s$ derivative, so no choice of a logarithm is needed. At $\varepsilon=0$, $a=0$, both determinants become
+
+$$
+D_0=s(s+2H+1)(s+1).
+\tag{57.8}
+$$
+
+There are no zeros of $D_0$ in $\operatorname{Re}s\ge-1/2$ other than its simple zero at zero. To check the nontrivial factor, $d_0$ is the current determinant of the ungrounded unit interval with endpoint masses one. Away from the Dirichlet levels, a determinant zero extends by the invertible edge Dirichlet problem to an actual eigenfunction. That self-adjoint operator has one constant zero mode. Its first positive eigenvalue is at least $2/3$: for $d\mu=dr+\delta_0+\delta_1$, of total mass three, the variance identity gives
+
+$$
+\int|u-\bar u|^2\,d\mu
+=\frac16\iint|u(x)-u(y)|^2\,d\mu(x)d\mu(y)
+\le\frac32\int_0^1|u'|^2\,dr.
+$$
+
+The remaining factor $s+1$ and the Dirichlet levels also lie strictly to the left of this half-plane.
+
+For large $|s|$ in that half-plane use the principal square root only to estimate the even functions: $\operatorname{Re}\sqrt s\ge\sqrt{|s|}/2$ for $|s|\ge1$. Hyperbolic differentiation therefore gives $H=O(|s|^{1/2})$, $H'=O(|s|^{-1/2})$. Formula (57.6), with $a=O(\varepsilon)$, yields uniformly
+
+$$
+\begin{aligned}
+D_i&=s^3(1+O(|s|^{-1/2})),&D_i'&=O(|s|^2),\\
+D_B-D_A&=O(\varepsilon|s|^{5/2}),&
+D_B'-D_A'&=O(\varepsilon|s|^{3/2}).
+\end{aligned}
+$$
+
+Consequently the determinants have no large zeros there, and (57.7) is $O(\varepsilon|s|^{-3/2})$. On the remaining compact set outside a small disk about zero, (57.8) is bounded away from zero, so the same perturbation argument excludes every other zero. In the disk, the analytic implicit function theorem and the exact matching give
+
+$$
+D_i=(s+\lambda_\varepsilon)U_i,\qquad
+|U_i|\ge c_0>0,\qquad
+U_B-U_A=O(\varepsilon),\quad U_B'-U_A'=O(\varepsilon).
+$$
+
+Thus the two residue-one poles cancel exactly in (57.7). These local and large-parameter bounds prove (57.4). They also show that every other physical scalar eigenvalue exceeds $1/2$ for small $\varepsilon$. No cancellation of those other poles is required: they and the edge Dirichlet levels stay to the left of the inversion line. A slightly wider half-plane is available because $1/2<2/3$.
+
+Each actual scalar resolvent is trace class by Lemma 18.1 and its grounded extension. Spectral summation then makes $Q_i$ finite and continuous for $t>0$, and Tonelli gives its Laplace transform $T_i$ for real $s>0$, hence also for $\operatorname{Re}s>0$ by absolute convergence. For every $b>0$, the function
+
+$$
+f_b(t)=\mathbf1_{\{t>0\}}e^{-bt}h_\varepsilon(t)
+$$
+
+belongs to $L^1(\mathbb R)$, and its Fourier transform is $R_\varepsilon(b+i\xi)\in L^1(\mathbb R)$. Fourier inversion at each $t>0$, followed by a rectangular contour shift justified by (57.4), gives
+
+$$
+h_\varepsilon(t)=\frac1{2\pi}\int_{\mathbb R}
+e^{(-1/2+i\xi)t}R_\varepsilon(-1/2+i\xi)\,d\xi.
+\tag{57.9}
+$$
+
+Indeed the horizontal integrals vanish like $O(\varepsilon Y^{-3/2})$ for fixed $t,b$ as their heights $Y$ tend to infinity. Absolute integration in (57.9) proves $|h_\varepsilon(t)|\le C\varepsilon e^{-t/2}$. For $0<t\le1$, invert instead on $b=1/t$; (57.4) gives $C\varepsilon b^{-1/2}=C\varepsilon\sqrt t$. Combining the two bounds, and increasing $C$ by a fixed factor on $0<t\le1$, proves the upper bound in (57.2).
+
+For the precise early boundary, the coefficient of $s^{5/2}$ in $D_i$ is the sum of normalized incident totals. These sums are $2+2\varepsilon$ for $A$ and $2+(3-a)\varepsilon$ for $B$. Expanding (57.6) and its derivative one order further gives, uniformly for large $|s|$ with $\operatorname{Re}s\ge1$,
+
+$$
+R_\varepsilon(s)
+=-\frac{\varepsilon(1-a)}2s^{-3/2}
+  +O(\varepsilon|s|^{-2}).
+\tag{57.10}
+$$
+
+Here the power uses the principal branch in the right half-plane. The inverse Laplace transform of $s^{-3/2}$ is $\mathbf1_{\{t>0\}}2\sqrt{t/\pi}$. Subtract that term and invert on $b=1/t$; the remainder has integral at most $C\varepsilon b^{-1}=C\varepsilon t$. This proves (57.3), first for sufficiently small $t$ and then, by (57.2), uniformly for $0<t\le1$. Since $1-a\ge1/2$, a sufficiently small fixed positive $t_*$ in (57.3) gives $|h_\varepsilon(t_*)|\ge c\varepsilon$, proving the lower bound. Formula (57.5) follows from the Laplace identity and (57.2). $\square$
+
+Both time boundaries matter. The difference has continuous extension $h_\varepsilon(0)=0$, while each individual heat trace diverges as $t\downarrow0$; this extension is not a trace of the identity or a subtraction of infinite traces. At the other boundary both scalar heat traces tend to zero. The common contribution $e^{-\lambda_\varepsilon t}$ cancels for every $t$, including $t$ of order $\varepsilon^{-1}$ and larger. In fact $Q_i(t)=e^{-\lambda_\varepsilon t}+O(e^{-t/2})$ uniformly for $t\ge1$: the remaining spectral gap was proved above, and $T_i(1)$ is uniformly bounded by (57.6)–(57.7). Thus (57.2) is an all-time supremum statement, not a positive lower gap at every time. The point $\varepsilon=0$ is used only for analytic determinant calculations, not as a physical member.
+
+**Corollary 57.2 (One pair hides joint noisy heat and resolvent data).** Fix any two positive absolute error tolerances $\delta_H,\delta_R$. There is a single $0<\varepsilon<\varepsilon_0$, chosen independently of a procedure and its private seed, such that the two graphs (57.1) admit identical noisy scalar heat responses at every $t>0$ and identical noisy raw scalar resolvent responses at every $s>0$, within the respective tolerances. This remains true when the exact common lowest eigenvalue is also supplied. On this two-input experiment the minimax binary ground-count error, over deterministic bounded additive error tables and measurable randomized procedures, is exactly $1/2$.
+
+Proof. Choose $\varepsilon$ so that $\|h_\varepsilon\|_\infty\le2\delta_H$ and $\|R_\varepsilon\|_\infty\le2\delta_R$, using (57.2) and (57.5). Set
+
+$$
+Y_H(t)=\tfrac12[Q_A(t)+Q_B(t)],\qquad
+Y_R(s)=\tfrac12[T_A(s)+T_B(s)].
+$$
+
+For each label use the error tables $Y_H-Q_i$ and $Y_R-T_i$. These continuous tables and the physical pair are fixed before the seed is drawn. They satisfy the two bounds separately and give the very same entire response functions. Coupling by the same seed therefore gives identical transcripts under any adaptive interleaving, repeated queries or stopping rule, and even if both full functions are supplied. The two error probabilities sum to at least one because $G_A=1$ and $G_B=2$. A fair guess attains worst error $1/2$.
+
+By Theorem 54.1 the actual grounded flux supertraces are $0$ and $-1$, and the flux zero multiplicities are $0$ and $1$. Relabelling gives the same minimax conclusion for either binary target; the common positive lowest scalar eigenvalue is paired in degree one. These targets are inferred from noisy scalar observations here. Direct flux or supertrace measurements are different observations. $\square$
+
+This section was independently audited and written by a Codex CLI worker from `metric-paired-ground-owner.txt` and `metric-paired-ground-heat-transfer.txt`, against Theory revision `03a180946e56065fd99164c6b631ee71c1e634be`, using Lemma 18.1 and §§52–55 of this volume. The matched §56 is the companion author-pipeline argument, not part of that pinned checkout. The present proof adds a fixed exponential rate, the uniform square-root early bound and coefficient, and the joint midpoint construction. The noise model is bounded additive tables with fixed positive absolute tolerances; it does not assert the same obstruction for specified stochastic noise laws, relative errors or vanishing tolerances. No Lean/kernel verification or external priority claim is made.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,24 @@
+## 57. All-time heat separation after matching the lowest physical pole
+
+Use the matched pair of §56, with scalar operators $L_{A,\varepsilon},L_{B,\varepsilon}$. Both are the path $1$--$2$--$3$ with unit edge lengths, conductivity and density one on $12$, and conductivity and density $\varepsilon$ on $23$. Their vertex masses and finite ground conductances are
+
+$$
+\begin{aligned}
+m_A&=(1,1,1),&g_A&=(0,0,1),\\
+m_B&=(a^{-1},(2-a)^{-1},1),&
+g_B&=(0,(1-a)^2/(2-a),1).
+\end{aligned}
+\tag{57.1}
+$$
+
+Here $a=a(\varepsilon)=\varepsilon+O(\varepsilon^2)$ is the analytic choice in §56 giving exactly the same simple lowest eigenvalue $\lambda_\varepsilon=\varepsilon/3+O(\varepsilon^2)>0$. Every parameter in (57.1) is physical at each sufficiently small positive $\varepsilon$. Put
+
+$$
+\begin{aligned}
+Q_i(t)&=\operatorname{Tr}e^{-tL_{i,\varepsilon}},&
+T_i(s)&=\operatorname{Tr}(s+L_{i,\varepsilon})^{-1},\\
+h_\varepsilon(t)&=Q_B(t)-Q_A(t),&
+R_\varepsilon(s)&=T_B(s)-T_A(s).
+\end{aligned}
+$$
+
