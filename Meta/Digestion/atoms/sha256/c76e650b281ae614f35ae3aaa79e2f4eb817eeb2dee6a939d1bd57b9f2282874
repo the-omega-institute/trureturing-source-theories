@@ -1,0 +1,33 @@
+**Theorem 69.2 (Two early heat ages with completely tied paths).** In Theorem 69.1 take exactly two leaves with $b_1\ne b_2$. Fix any full-dimensional compact box of leaf grounds and any $0<a'_1<a'_2$. For either instantaneous or cumulative heat, the two readings at $a'_1T,a'_2T$ give a global bi-Lipschitz map on the box for sufficiently small $T>0$. The number of readings is minimal among continuous scalar observations. For the sharp Euclidean inverse Lipschitz constant of either design,
+$$
+\lim_{T\downarrow0}T\log L_T=\ell^2/a'_1.
+$$
+
+*Proof.* Put $b_o=\sum_i a_i/m_o$ and $C_i=2a_i/(m_o m_i)$. In the half-plane of §66, the exact leaf elimination gives the transfer
+$$
+Z_g(s;o,i)=Z_g(s;o,o)\frac{a_i z\,\operatorname{csch}(\ell z)}
+                                  {m_i z^2+g_i+a_i z\coth(\ell z)}
+=C_i z^{-3} e^{-\ell z}
+   \left(1-\frac{b_o+b_i}{z}+O(|z|^{-2})\right).
+$$
+Here the leaf corrections to $N_{oo}$ are exponentially small relative to its leading term, and all error estimates are uniform in the box. Squaring and dividing by $C_i^2$, the instantaneous derivative transform is
+$$
+e^{-2\ell z}\left(s^{-3}-2(b_o+b_i)s^{-7/2}+O(|s|^{-4})\right),
+$$
+where the error after multiplication has absolute bound $C|s|^{-4}e^{-2\ell\operatorname{Re}z}$. For cumulative heat divide the whole transform by $s$. Let $A(t),B(t)$ be the inverses of $e^{-2\ell\sqrt s}s^{-\alpha}$ and $e^{-2\ell\sqrt s}s^{-\alpha-1/2}$ with $\alpha=3$ or $4$, respectively. The saddle from §66 applies with either exponent in place of $2+k_v$. It gives
+$$
+A(t)\sim\frac{(t/\ell)^{2\alpha-3/2}}{\sqrt{\pi\ell}}\,e^{-\ell^2/t},
+\qquad
+\frac{B(t)}{A(t)}\sim t/\ell.
+$$
+For the error bound on the contour $s=x^2+ix^{3/2}u$ with $x=\ell/t$, its absolute integrand including $dy$ is bounded by a constant times
+$$
+x^{-2(\alpha+1)+3/2}e^{-\ell^2/t}
+\left(e^{-c_\ell u^2}+e^{-c_\ell\sqrt{|u|}}\right)\,du .
+$$
+This uses $|s|\ge x^2$ and the real-part gap (66.17), uniformly in the grounds. Integration gives $O(t^2 A(t))$. Thus, after dividing its row at age $t$ by $A(t)$ and its column $i$ by $C_i^2$, each local or segment-average sign-reversed Jacobian has entries
+$$
+1-2(b_o+b_i)\frac{B(t)}{A(t)}+O(t^2).
+$$
+At $a'_1T,a'_2T$ the determinant is $-2(b_2-b_1)(a'_2-a'_1)T/\ell+o(T)$, uniformly in all segments. Restoring the factors gives global injectivity and the inverse Lipschitz upper bound by segment integration. The largest cofactor is of order $A(a'_2T)$, and the determinant of the physical Jacobian is of order $T A(a'_1T)A(a'_2T)$. This bounds the average inverse norm by a constant times $1/(T A(a'_1T))$, and gives the same order for the actual inverse derivative at any interior ground. The latter bounds the sharp global constant below. Invariance of domain gives minimality as in §66. $\square$
+

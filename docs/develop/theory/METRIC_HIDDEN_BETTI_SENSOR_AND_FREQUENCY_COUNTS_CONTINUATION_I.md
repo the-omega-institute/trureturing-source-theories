@@ -1781,3 +1781,110 @@ fixed before any noise or private seed. Combining the bounds gives
 (67.1), and the inverse exponent of §66 then gives (67.2). $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 68. Optimal Gaussian recovery within a shrinking heat window
+
+**Theorem 68.1 (Sharp causal risk on a fixed physical graph).** Use the graph, ground box and distinct pairs $(d_j,k_j)$ of §66. Choose either the instantaneous or cumulative self-heat throughout, writing its value as $F_g(t)$. A policy makes $q\ge n$ queries at ages $0<t\le T$. Each reply is $F_g(t)+\delta G$, where $G$ is a fresh independent standard normal. The policy may choose the age as a Borel function of a private seed and of the past replies. Repetitions mean independent replies at the same age. Measure risk by worst-case expected Euclidean ground error, and take its infimum $R(T,q,\delta)$ over policies and estimators.
+
+Write $D=\max_jd_j$ and let $p_*$ be the largest instantaneous or cumulative derivative power from §66 among the vertices at distance $D$. If the distances are pairwise distinct, for all sufficiently small $T>0$ and all $q\ge n,\delta>0$,
+$$
+R(T,q,\delta)\asymp
+\min\!\left(1,\frac{\delta}{\sqrt q}\,T^{-p_*}e^{D^2/T}\right),
+\tag{68.1}
+$$
+with constants independent of $T,q,\delta$. A deterministic design uses $n$ distinct ages with reciprocals $1/T+b_i$ for any fixed distinct nonnegative $b_i$, followed by equal replication up to rounding. In both modalities $p_*=1$ or $2$ at the observed vertex if $D=0$. For $D>0$, $p_*=\tfrac52+2k_*$ for instantaneous heat and $p_*=\tfrac92+2k_*$ for cumulative heat, with $k_*$ the associated number of edges.
+
+For arbitrary distinct pairs $(d_j,k_j)$, including repeated distances, let $q_T\ge n$ and $\delta_T>0$ satisfy $T\log(\delta_T/\sqrt{q_T})\to-r$ for $r\in[0,\infty]$. Then
+$$
+\lim_{T\downarrow0}T\log R(T,q_T,\delta_T)=-(r-D^2)_+.
+\tag{68.2}
+$$
+A deterministic design with $n$ distinct ages also attains this limit.
+
+*Proof.* Choose a deepest vertex with derivative power $p_*$ and vary only its ground from a fixed interior point. The uniform derivative asymptotic of §66 and monotonicity of $t^{p_*}e^{-D^2/t}$ imply
+$$
+\sup_{g,\ 0<t\le T}|\partial_{g_*}F_g(t)|\le C\,T^{p_*}e^{-D^2/T}=:C\,S_*(T).
+$$
+Choose two parameters before the seed is drawn with separation $h=c\min(1,\delta/(\sqrt q S_*(T)))$ in this coordinate. Choose the positive constant $c$ below the distance from the fixed interior point to either endpoint of its coordinate interval. At every history and seed both conditional observation laws use exactly the same policy-selected age. Their conditional KL divergence is bounded by $C^2 h^2 S_*(T)^2/(2\delta^2)$. The chain rule, with the seed included in the transcript and having the same law under both parameters, bounds its KL divergence by $1/2$ after decreasing $c$ if needed. Pinsker and the two-point loss bound in §67 give $R\gtrsim h$. The argument also applies to stopping in at most $q$ queries by using a shared dummy reply after stopping. For the upper bounds below, let each of the $n$ distinct ages be repeated $\lfloor q/n\rfloor$ times. The mean noise vector has independent components with standard deviation at most $\sqrt{2n}\delta/\sqrt q$. A measurable least-residual fit on the box has expected error at most a constant times $\min(1,\delta L_T/\sqrt q)$, where $L_T$ is the inverse Lipschitz constant of the $n$-age design.
+
+For distinct distances, take $t_i=(T^{-1}+b_i)^{-1}$ and set $S_j(T)=T^{p_j}e^{-d_j^2/T}$. The sign-reversed Jacobian, and every segment average, multiplied on the right by $\operatorname{diag}(S_j(T)^{-1})$ converges uniformly to the matrix $(C_j e^{-b_i d_j^2})_{ij}$, with $C_j$ the positive constants of §66. The limit is invertible. Indeed, a nonzero linear combination of $n$ exponentials with distinct real rates has at most $n-1$ distinct real zeros. Divide by its least-rate exponential and apply Rolle's theorem and induction to its derivative, with a nonzero constant as the one-term case. Therefore every averaged Jacobian is invertible for small $T$, with its inverse norm bounded by $C'/\min_j S_j(T)=C'/S_*(T)$. Segment integration then gives the desired global inverse estimate and the upper bound in (68.1).
+
+For distinct pairs with repeated distances, for each integer $m\ge2$ choose fixed multipliers $a_{m,i}=1-(n-i)/(mn)$ for $1\le i\le n$. They are increasing, positive, and at most one. For this fixed $m$, §66 gives injectivity for all sufficiently small $T$ and
+$$
+T\log L_T^{(m)}\longrightarrow
+B_m=d_1^2/a_{m,1}+\sum_{j=2}^n(d_j^2-d_{j-1}^2)/a_{m,j}.
+$$
+Choose a strictly decreasing sequence $\tau_m\downarrow0$ such that for all $0<T\le \tau_m$ that design is injective and $T\log L_T^{(m)}\le B_m+1/m$. For $\tau_{m+1}<T\le\tau_m$ use its ages $a_{m,i}T$. The choices depend only on the known graph, box and window. Since $B_m\to D^2$, this deterministic design has $\limsup T\log L_T\le D^2$. The preceding two-point bound and least-residual fit now give (68.2), with the extended-real value when $r=\infty$. $\square$
+
+## 69. Exact one-port fibres on a fixed equal-length metric star
+
+**Theorem 69.1 (Ground identification on equal thermal arms).** Take a finite star with one observed centre $o$, no other edges, common positive thermal edge length $\ell$, and fixed positive conductivities, densities and vertex masses. Fix the ground at the centre. Write $a_i=\sqrt{c_i\rho_i}$, $b_i=a_i/m_i$, $w_i=a_i^2/m_i$, and $p_i=g_i/m_i$ for each leaf. For a nonnegative labelled leaf ground vector $g$ form the finite atomic measures
+$$
+\mu_b(g)=\sum_{i:\ b_i=b}w_i\delta_{p_i}.
+$$
+Any two such ground vectors have identical one-port heat curves exactly when all their $\mu_b$ are equal. The same criterion holds for cumulative heat curves and one-port positive-shift impedance curves. On the entire nonnegative orthant this experiment is injective on labelled grounds exactly when each group $\{i:b_i=b\}$ has distinct subset sums of its known weights, including the empty subset. At a given ground vector the full curve has injective ground differential exactly when the $p_i$ in each group are pairwise distinct. Thus distinct relaxation coefficients $b_i$ give exact identification and immersion even when every distance and edge count agrees.
+
+*Proof.* Write $z=\sqrt s>0$. The diagonal entry for leaf $i$ in the exact vertex current matrix is $m_i z^2+g_i+a_i z\coth(\ell z)$ and its off-diagonal coupling to $o$ is $-a_i z\operatorname{csch}(\ell z)$. At the centre put $N_{oo}=m_o z^2+g_o+\sum_i a_i z\coth(\ell z)$. Exact elimination of the leaves gives
+$$
+Z_g(s;o,o)^{-1}
+=N_{oo}-(z\operatorname{csch}(\ell z))^2
+   \sum_i \frac{w_i}{z^2+b_i z\coth(\ell z)+p_i}.
+\tag{69.1}
+$$
+The two functions $z^2$ and $z\coth(\ell z)$ satisfy no nonzero polynomial identity with real coefficients on $z>0$. In fact substitution of $X=z^2$, $Y=zC$ in a nonzero $P(X,Y)$ gives a nonzero polynomial in $z,C$ by collecting powers of $C$. Substitute $C=(1+u)/(1-u)$ and clear the denominator to get a nonzero polynomial $Q(z,u)$, since the rational substitution is invertible. If $Q(z,e^{-2\ell z})$ vanished on $z>0$, divide by the lowest exponential with nonzero polynomial coefficient. Its coefficient would be exponentially small as $z\to\infty$ while being a nonzero polynomial, which is impossible.
+
+Equality of the measured curves gives equality of their resolvents by the Laplace transform. Conversely, the positive-shift resolvent determines the continuous heat curve by uniqueness of the Laplace transform, and integrating or differentiating gives the cumulative version. By (69.1) and polynomial independence, equality of the resolvents is equivalent to an identity of rational functions in independent variables $X,Y$:
+$$
+\sum_i \frac{w_i}{X+b_iY+p_i}
+=\sum_i \frac{w_i}{X+b_iY+\widetilde p_i}.
+$$
+Group identical linear factors. On clearing denominators and restricting to the line $X+bY+p=0$, the other distinct factors restrict to nonzero polynomials. Hence the coefficient of $(X+bY+p)^{-1}$ agrees on the two sides for every pair $(b,p)$. This is exactly equality of the weighted measures and it suffices for equality of the curves. If all subset sums in a group are distinct, each mass at each location identifies its labelled subset. If two distinct subset sums coincide, delete the intersection to obtain disjoint nonempty equal-weight subsets. Assign two different positive ground rates to those two sets and exchange their rates to get an identical curve from different labelled grounds on the same graph.
+
+A directional derivative of the sum in (69.1) is a sum with denominators $(X+b_iY+p_i)^2$ and coefficients $-w_i\,\dot g_i/m_i$. The same argument after clearing squared denominators shows that its kernel consists exactly of directions whose coefficients sum to zero within each set of identical $(b_i,p_i)$. Multiplication by the nonvanishing factors when differentiating (69.1) preserves this kernel. Analyticity in the grounds and the Laplace transform transfer the derivative criterion to heat and cumulative heat. $\square$
+
+Take three arms with physical length one, $c_i=\rho_i=m_i=i$ for $i=1,2,3$, and any fixed positive centre mass and ground. The thermal lengths are all one, the $b_i$ all equal one, and the weights are $1,2,3$. The labelled ground vectors $(1,2,6)$ and $(2,4,3)$ both give $\mu_1=3\delta_1+3\delta_2$. The three arms have distinct conductivities and masses, so every physical automorphism fixing the centre also fixes each leaf. This all-time alias arises from equality of subset weights.
+
+**Theorem 69.2 (Two early heat ages with completely tied paths).** In Theorem 69.1 take exactly two leaves with $b_1\ne b_2$. Fix any full-dimensional compact box of leaf grounds and any $0<a'_1<a'_2$. For either instantaneous or cumulative heat, the two readings at $a'_1T,a'_2T$ give a global bi-Lipschitz map on the box for sufficiently small $T>0$. The number of readings is minimal among continuous scalar observations. For the sharp Euclidean inverse Lipschitz constant of either design,
+$$
+\lim_{T\downarrow0}T\log L_T=\ell^2/a'_1.
+$$
+
+*Proof.* Put $b_o=\sum_i a_i/m_o$ and $C_i=2a_i/(m_o m_i)$. In the half-plane of §66, the exact leaf elimination gives the transfer
+$$
+Z_g(s;o,i)=Z_g(s;o,o)\frac{a_i z\,\operatorname{csch}(\ell z)}
+                                  {m_i z^2+g_i+a_i z\coth(\ell z)}
+=C_i z^{-3} e^{-\ell z}
+   \left(1-\frac{b_o+b_i}{z}+O(|z|^{-2})\right).
+$$
+Here the leaf corrections to $N_{oo}$ are exponentially small relative to its leading term, and all error estimates are uniform in the box. Squaring and dividing by $C_i^2$, the instantaneous derivative transform is
+$$
+e^{-2\ell z}\left(s^{-3}-2(b_o+b_i)s^{-7/2}+O(|s|^{-4})\right),
+$$
+where the error after multiplication has absolute bound $C|s|^{-4}e^{-2\ell\operatorname{Re}z}$. For cumulative heat divide the whole transform by $s$. Let $A(t),B(t)$ be the inverses of $e^{-2\ell\sqrt s}s^{-\alpha}$ and $e^{-2\ell\sqrt s}s^{-\alpha-1/2}$ with $\alpha=3$ or $4$, respectively. The saddle from §66 applies with either exponent in place of $2+k_v$. It gives
+$$
+A(t)\sim\frac{(t/\ell)^{2\alpha-3/2}}{\sqrt{\pi\ell}}\,e^{-\ell^2/t},
+\qquad
+\frac{B(t)}{A(t)}\sim t/\ell.
+$$
+For the error bound on the contour $s=x^2+ix^{3/2}u$ with $x=\ell/t$, its absolute integrand including $dy$ is bounded by a constant times
+$$
+x^{-2(\alpha+1)+3/2}e^{-\ell^2/t}
+\left(e^{-c_\ell u^2}+e^{-c_\ell\sqrt{|u|}}\right)\,du .
+$$
+This uses $|s|\ge x^2$ and the real-part gap (66.17), uniformly in the grounds. Integration gives $O(t^2 A(t))$. Thus, after dividing its row at age $t$ by $A(t)$ and its column $i$ by $C_i^2$, each local or segment-average sign-reversed Jacobian has entries
+$$
+1-2(b_o+b_i)\frac{B(t)}{A(t)}+O(t^2).
+$$
+At $a'_1T,a'_2T$ the determinant is $-2(b_2-b_1)(a'_2-a'_1)T/\ell+o(T)$, uniformly in all segments. Restoring the factors gives global injectivity and the inverse Lipschitz upper bound by segment integration. The largest cofactor is of order $A(a'_2T)$, and the determinant of the physical Jacobian is of order $T A(a'_1T)A(a'_2T)$. This bounds the average inverse norm by a constant times $1/(T A(a'_1T))$, and gives the same order for the actual inverse derivative at any interior ground. The latter bounds the sharp global constant below. Invariance of domain gives minimality as in §66. $\square$
+
+**Corollary 69.3 (Exact recovery criterion for the grounded flux index).** Suppose the centre in Theorem 69.1 has fixed positive ground. Its complete one-port heat curve determines the grounded flux index on the full nonnegative leaf-ground orthant if and only if, in every equal-$b_i$ group, any two subsets of equal weight have equal cardinality. There is an all-time ambiguous pair with every positive ground at least one and with no physical automorphism interchanging any arms.
+
+*Proof.* By Theorem 69.1 the data determine the mass at zero in each $\mu_b$. It is the sum of the weights of exactly the ungrounded leaves in that group. It determines the number of ungrounded leaves if the stipulated equal-cardinality property holds. Hence the data determine the number $G$ of positive grounds, including the centre. The corollary uses the actual ground-current complex of [Theorem 54.1](METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md#54-physical-grounded-flux-hodge-pairing-and-the-hard-clamp-boundary). Since the graph is a tree and $G>0$, its grounded flux kernel has dimension $G-1$ and its paired heat supertrace is $1-G$ at every positive age.
+
+If a group has equal-weight subsets of unequal cardinality, delete the common part and assign rates $0$ and $1$ to the two remaining subsets, then interchange these rates. The two configurations produce the same $\mu_b$ in every group but different $G$. In the physical three-arm example following Theorem 69.1, fix the centre ground at one and take leaf grounds $(0,0,3)$ and $(1,2,0)$. Both have $\mu_1=3\delta_0+3\delta_1$, while their total ground counts are $2$ and $3$, their flux kernel dimensions are $1$ and $2$, and their heat supertraces are $-1$ and $-2$. The two means coincide for every instantaneous or cumulative one-port query, so any causal observation policy with the same added noise law under both models has identical transcript laws. Its maximum binary error is at least $1/2$, attained by an independent fair guess. The noiseless complete curve gives the same lower bound. $\square$
+
+Three leaves are minimal for this ambiguity in the star model. After removing the common part of two equal-weight subsets, positivity makes both disjoint subsets nonempty. Unequal cardinalities then require at least three leaves.
+
+These results use the dynamic-mass physical operator of §65 and the walk and contour estimates of §66. The perturbation and statistical arguments in Theorems 68.1, 69.1 and 69.2 received independent ordinary proof review. Corollary 69.3 uses the established grounded flux pairing on the same exact physical fibre.
+
+## 追加锚（本行以下为增补区）
