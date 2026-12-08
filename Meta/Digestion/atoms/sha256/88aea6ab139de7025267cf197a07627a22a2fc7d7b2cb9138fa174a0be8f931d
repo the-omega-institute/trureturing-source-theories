@@ -1,0 +1,37 @@
+### 83.6. The arbitrary-Borel intermediate band remains open
+
+The unresolved general problem asks whether, for every prescribed fixed $h\in(0,1]$, every independent pair of allowed Borel priors, and every true-supply sequence with $B=o(T)$, the original floor obeys
+
+$$
+F_{A_T,C_T}(e^{-sT})\le\exp[-(E_{\rm pair}(h)+s)T+o(T)]
+\qquad\text{for all }0<s<E_{\rm pair}(h),
+\tag{83.32}
+$$
+
+with the required uniform remainder and physical attainment. Alternatively, a negative resolution must supply a strictly admissible same-gap physical counterexample. Base Theorem 45.1 already resolves the full band for sufficiently small fixed contrasts, and base §15 and the subsequent high-$s$ estimates retain their stated resolved subintervals. Sections 68–77 treat finite supports under their quantitative conditions; §§80–81 treat specified shrinking carriers and sufficiently small fixed-support entropy. Theorem 83.7 adds the full-support moving-prior regime (83.26). None of these statements resolves the remaining arbitrary-Borel band at a general prescribed contrast, including the general fixed-Haar question.
+
+Theorem 83.2 would transfer a suitable approximating floor estimate once the total trace error is $e^{-ET+o(T)}$. What is missing for a general physical circle is the simultaneous control of that accuracy and of the approximant's weighted cross spectrum. Theorem 74.1 carries the conditioning cost
+
+$$
+L_T=A_h^{m_T}\bigl(B_T+m_T\log(T+1)\bigr),
+$$
+
+with its stated admissibility condition, and yields a subexponential cost when $L_T=o(T)$. Theorem 77.1 permits larger supports only with its shrinking-carrier, separation, and true-block conditions. Direct use of (83.27) to form an exponentially accurate angular mesh gives exponentially many nodes. Analytic quadrature may improve that approximation problem, but trace accuracy or rank alone does not establish the required Gram or weighted spectral control. No universal lower bound on the node complexity of analytic quadrature is asserted here. Proposition 83.3 deletes the sufficiently small weighted tails; it leaves the retained intermediate spectrum to be estimated. Proposition 82.1 identifies exact ranges for infinite supports, and supplies no comparison of their spectral weights.
+
+An abstract example shows why the unweighted overlap and small rank alone do not settle the issue. On three mutually orthogonal unit vectors $e_0,e_1,e_2$, fix $E>0$, put $w=e^{-ET/2}$, and define
+
+$$
+A=w|e_0\rangle\langle e_0|+(1-w)|e_1\rangle\langle e_1|,
+\qquad
+C=w|e_0\rangle\langle e_0|+(1-w)|e_2\rangle\langle e_2|.
+$$
+
+Then $\operatorname{Tr}(AC)=e^{-ET}$ and the common ambient dimension is three, but at $q=e^{-ET/2}$,
+
+$$
+F_{A,C}(q)=\frac{w^2}{9}=\frac{e^{-ET}}9,
+\tag{83.33}
+$$
+
+which exceeds an upper bound of rate $3E/2$. This example is an abstract spectral diagnostic, not a member of (83.1)–(83.2), and is not a counterexample to (83.32). A negative resolution still requires harmful weighted spectral mass realized by the actual stationary MPS preparations with their original supply and parent-gap constraints. No count pinching, frame resampling, assumed unitary covariance of angle shifts, or renormalization of sector spectra is used in this section.
+

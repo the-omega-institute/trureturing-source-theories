@@ -1,0 +1,49 @@
+**Lemma 83.6 (Actual stationary fixed-pair bounds).** Let $(M_*,N_*)$ attain $e(M_*,N_*)=E$, and write $A_* =\rho_{M_*,\mathcal S}$, $C_* =\rho_{N_*,\mathcal S}$. Put
+
+$$
+\kappa_0=\frac{a^4}{9b^2},\qquad
+\kappa_1=\frac{b^2}{a^2},\qquad
+\Lambda=\frac{81b^2}{a^4},\qquad
+\Upsilon=\frac{9b^2}{a^3}.
+$$
+
+For every true supply,
+
+$$
+\kappa_0^B e^{-ET}\le\operatorname{Tr}(A_*C_*)\le\kappa_1^B e^{-ET}.
+\tag{83.19}
+$$
+
+For $0<q\le1$,
+
+$$
+\frac{q^2}{9}\kappa_0^B e^{-ET}
+\le F_{A_*,C_*}(q)\le\frac{q^2}{4}\Lambda^B e^{-ET},\qquad
+\frac12\kappa_0^B e^{-ET}
+\le K_{A_*,C_*}\le\frac12\Upsilon^B e^{-ET}.
+\tag{83.20}
+$$
+
+The constants are independent of the individual block lengths.
+
+**Proof.** For any physical cross transfer $G$, its entries belong to $[a/3,b/3]$ and its column sums are at most one. Thus its Perron root $\rho$ is at most one. A positive right Perron vector has coordinate ratios at most $b/a$, and comparison with the coordinate vectors gives $(G^\ell)_{ij}\le(b/a)\rho^\ell$. A positive left Perron vector has the same ratio bound. Its eigenvector identity gives every column sum of $G^m$ at least $(a/b)\rho^m$, including $m=0$. Therefore, for every $\ell\ge1$,
+
+$$
+(G^\ell)_{ij}\ge\frac a3\sum_k(G^{\ell-1})_{kj}
+\ge\frac{a^2}{3b}\rho^{\ell-1}
+\ge\frac{a^2}{3b}\rho^\ell.
+\tag{83.21}
+$$
+
+Using (83.2), the squared overlap summed over all true endpoint tuples is exactly
+
+$$
+\sum_z|\langle v_{M,z},v_{N,z}\rangle|^2
+=\prod_b\frac19\sum_{i,j}(G(M,N)^{\ell_b})_{ij}^2.
+\tag{83.22}
+$$
+
+The two Perron bounds give $\kappa_0^B e^{-e(M,N)T}$ and $\kappa_1^B e^{-e(M,N)T}$ as lower and upper bounds, uniformly over physical pairs. This proves (83.19).
+
+Also $(M^\ell)_{ij}\ge a/3$ for $\ell\ge1$, by column stochasticity and the entry bound. Hence $p_z(M),p_z(N)\ge(a/9)^B$, while both masses are at most one. In the fixed-pair spectral sums the numerator $\lambda\mu|\langle a,c\rangle|^2$ equals $|\langle v_{M,z},v_{N,z}\rangle|^2$. Bound the floor denominator above by $9$ and below by $4(a/9)^{2B}$, and the energy denominator above by $2$ and below by $2(a/9)^B$. Equations (83.19)–(83.20) follow, retaining every original stationary factor. $\square$
+

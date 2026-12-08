@@ -1,0 +1,18 @@
+**Corollary 83.4 (Energy continuity).** Suppose $A,C,A',C'$ are trace-one, the span of their supports has dimension at most $d\ge1$, and $0<\delta=\|A-A'\|_1+\|C-C'\|_1\le1$. Then
+
+$$
+|K_{A,C}-K_{A',C'}|
+\le\delta\left[\frac54+\frac1{\mathrm e}\log\frac d\delta\right].
+\tag{83.15}
+$$
+
+At $\delta=0$ the energies are equal. In the physical compression (83.13), a trace error of order $e^{-\alpha T}$, with fixed $\alpha>0$, costs at most $O_\alpha(T+B+\log(T+1))e^{-\alpha T}$ in energy.
+
+**Proof.** The scalar spectral factor in $F(q)$ is at most $q^2/4$. Bessel gives $\sum_{i,j}|\langle a_i,c_j\rangle|^2\le d$, hence $0\le F(q)\le dq^2/4$. Both floors being nonnegative, their absolute difference is also at most $dq^2/4$. Together with Theorem 83.2 it is bounded by
+
+$$
+\min\left\{\frac{dq^2}4,\frac{q\delta}{\mathrm e},\delta\right\}.
+$$
+
+Integrate against $dq/q^2$, using the first bound on $(0,\delta/d)$, the second on $(\delta/d,1)$, and the third on $(1,\infty)$. The three integrals are $\delta/4$, $(\delta/\mathrm e)\log(d/\delta)$, and $\delta$. Termwise integration of the nonnegative spectral sums proves the energy identity in (83.4) and the asserted modulus. The last assertion follows from (83.13); the function on the right of (83.15) is increasing in $\delta\in(0,1]$, so the same order bound holds when the trace error is only bounded above by a constant times $e^{-\alpha T}$. $\square$
+

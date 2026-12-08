@@ -1,0 +1,49 @@
+**Proposition 83.3 (Cutoff with the original spectral weights).** For $\eta>0$ and positive $A,C$, put
+
+$$
+A_{\rm hi}=A\mathbf1_{[\eta,\infty)}(A),\qquad
+C_{\rm hi}=C\mathbf1_{[\eta,\infty)}(C),\qquad
+\tau_A=\operatorname{Tr}(A-A_{\rm hi}),\qquad
+\tau_C=\operatorname{Tr}(C-C_{\rm hi}).
+$$
+
+These retained parts are unnormalized. For every $q>0$,
+
+$$
+\begin{aligned}
+0\le F_{A,C}(q)-F_{A_{\rm hi},C_{\rm hi}}(q)
+&\le\frac q4(\tau_A+\tau_C),\\
+0\le K_{A,C}-K_{A_{\rm hi},C_{\rm hi}}
+&\le\tau_A+\tau_C.
+\end{aligned}
+\tag{83.12}
+$$
+
+**Proof.** The retained eigenvalues and eigenvectors are unchanged, so the retained spectral sums are literally sub-sums of the original ones. For a discarded $A$ eigenvalue use
+
+$$
+\frac{q^2\lambda\mu}{(\lambda+\mu+q)^2}\le\frac{q\lambda}4,
+\qquad
+\frac{\lambda\mu}{\lambda+\mu}\le\lambda.
+$$
+
+The first inequality follows from $(\mu+q)^2\ge4\mu q$. Sum the overlap squares over the positive $C$ eigenvectors using Bessel, then sum the discarded $\lambda$'s. Treat the discarded $C$ eigenvalues symmetrically. Double counting their intersection only enlarges these nonnegative upper bounds. This proves (83.12). $\square$
+
+All physical states in (83.2) have a common exact directed-count compression of dimension at most
+
+$$
+d_T=9^B\binom{T+8}{8},\qquad \log d_T=O(B+\log(T+1)).
+\tag{83.13}
+$$
+
+For each true endpoint tuple group legal paths with the same nine total directed-transition counts, and take the uniform unit vector on each nonempty group. Each physical path vector is constant on each such group. These orthonormal vectors therefore give a single isometric coordinate compression valid for every frame and every prior. This retains coherence between different count vectors; it is not a count measurement or pinching.
+
+For $B=o(T)$, fix $\zeta>0$ and choose $\eta=e^{-(E+\zeta)T}$. There are at most $d_T$ positive eigenvalues per mixture, so
+
+$$
+\tau_A+\tau_C\le2d_T\eta=e^{-(E+\zeta)T+o(T)}.
+\tag{83.14}
+$$
+
+At $q=e^{-sT}$, the discarded floor is consequently at most $e^{-(E+\zeta+s)T+o(T)}$, and the discarded energy is at most $e^{-(E+\zeta)T+o(T)}$. These bounds use the original weights. The retained spectra still require a cross-hypothesis estimate: the cutoff does not imply a subexponential inverse-Gram cost or control the remaining intermediate weighted spectrum.
+
