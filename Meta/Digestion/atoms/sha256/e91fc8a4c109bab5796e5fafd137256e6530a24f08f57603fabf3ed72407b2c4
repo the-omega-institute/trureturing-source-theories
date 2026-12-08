@@ -1,0 +1,4 @@
+## 1006. Pointwise spectral Jensen control near the central retained mean
+
+Use the balanced ordinary Petz chart of §999. Write $X_a(z,u)=1-J_a(z,u)$ and set $K_a(z,u)=G_a(z,u)+\log X_a(z,u)$ whenever $X_a(z,u)>0$.
+
