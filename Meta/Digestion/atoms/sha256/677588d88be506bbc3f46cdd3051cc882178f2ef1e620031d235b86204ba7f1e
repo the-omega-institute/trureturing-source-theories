@@ -1,0 +1,56 @@
+**Proposition 60.3 (Uniform trace scale and calibrated first variation).** Set $R_\lambda=T_B-T_A$, $h_\lambda=Q_B-Q_A$, and $\Delta_\lambda=r\varepsilon(1-a)=3\lambda+O(\lambda^2)$. There are $c,C>0$, depending on the fixed construction, such that
+
+$$
+\begin{aligned}
+|R_\lambda(s)|&\le C\lambda(1+|s|)^{-3/2}
+ &&(\operatorname{Re}s\ge-d),\\
+|h_\lambda(t)|&\le C\lambda\min(\sqrt t,1)e^{-dt}
+ &&(t>0),\\
+c\lambda\le\sup_{s>0}|R_\lambda(s)|&\le C\lambda,\qquad
+c\lambda\le\sup_{t>0}|h_\lambda(t)|\le C\lambda,\\
+R_\lambda(s)&=-\frac{\Delta_\lambda}{2s^{3/2}}
+                  +O(\lambda|s|^{-2}) &&(|s|\to\infty,\ \operatorname{Re}s\ge-d),\\
+h_\lambda(t)&=-\Delta_\lambda\sqrt{t/\pi}+O(\lambda t)
+ &&(0<t\le1).
+\end{aligned}
+\tag{60.14}
+$$
+
+The first line means the holomorphic extension after removal of the common low poles. In particular finite exact matching is compatible with a nonzero full scalar trace difference of uniform order $\lambda$.
+
+Proof. Divide both determinants by their common simple factors $s+\lambda,s+g_j$. The remaining nonvanishing factors coincide at zero and are uniformly bounded away from zero on compact disks about the removed poles. Compact lower bounds elsewhere and analytic parameter estimates give an $O(\lambda)$ logarithmic-derivative difference on the bounded part of the half-plane. The large-$s$ expansion used above gives
+
+$$
+\sum_v(h_{v,B}-h_{v,A})=r\varepsilon(1-a)=\Delta_\lambda,
+\qquad h_{v,i}=m_{v,i}^{-1}\sum_{e\ni v}\sqrt{c_e\rho_e}.
+$$
+
+Changing leaf grounds affects the $s^{-2}$ remainder, not this $s^{-3/2}$ coefficient. Holomorphic bounds on the parameter curve give the factor $\lambda$ in the remainder, since the two logarithmic derivatives agree at zero. This proves the resolvent bounds exactly as in Theorem 58.2. Absolute inversion on a positive line and a contour shift to $\operatorname{Re}s=-d$ give $C\lambda e^{-dt}$. Inversion on $\operatorname{Re}s=1/t$ additionally gives $C\lambda\sqrt t$ for $t\le1$. Subtracting the leading term and using $\mathcal L^{-1}(s^{-3/2})=2\sqrt{t/\pi}$ gives the uniform $O(\lambda t)$ remainder. The two heat upper estimates combine into (60.14), after changing $C$. A sufficiently large fixed positive shift and a sufficiently small fixed heat age give the respective lower bounds because $\Delta_\lambda/\lambda\to3$.
+
+More precisely, let $r_0,h_0$ be the already established functions of Proposition 59.2,
+
+$$
+r_0(s)=3\partial_s\left[\frac{H(s)(1+s-H(s))}{s(s+2H(s)+1)}\right],
+\qquad h_0=\mathcal L^{-1}r_0,
+$$
+
+and set $\eta_j=(b^B_{m+j})'(0)$. The calibrated first variations are
+
+$$
+\begin{aligned}
+r_{\rm cal}(s)&=r_0(s)-\sum_{j=1}^n\frac{\eta_j}{(s+h_j)^2},\\
+h_{\rm cal}(t)&=h_0(t)-t\sum_{j=1}^n\eta_j e^{-h_jt},\\
+J\eta&=-\bigl(h_0(t_1),\ldots,h_0(t_k),r_0(s_1),\ldots,r_0(s_\ell)\bigr)^{\mathsf T}.
+\end{aligned}
+\tag{60.15}
+$$
+
+Indeed the low-ground first derivatives cancel by (60.10), while $a'(0)=r\varepsilon'(0)=3$. The distinct limiting center factors are $(\beta_AP_A)|_0=s+H$ and $(\beta_BP_B)|_0=2s$, so differentiating (60.4) gives
+
+$$
+\left.\partial_\lambda\log(D_B/D_A)\right|_0
+ =\frac{3H(1+s-H)}{s(s+2H+1)}+\sum_j\frac{\eta_j}{s+h_j}.
+$$
+
+Differentiation in $s$ and inversion prove (60.15). The same analytic division and large-$s$ estimates give $R_\lambda=\lambda r_{\rm cal}+O(\lambda^2(1+|s|)^{-3/2})$ and $h_\lambda=\lambda h_{\rm cal}+O(\lambda^2e^{-dt})$ uniformly on the respective domains. The finite rational correction cannot remove the nonzero $s^{-3/2}$ coefficient. For fixed high nodes and design these first variations do not depend on the prescribed low excited block. The Gaussian experiment theorem is still Theorem 59.1, applied to these candidate responses if additional noisy probes are allowed; no new all-policy noiseless conclusion follows from (60.2). $\square$
+

@@ -1,0 +1,46 @@
+**Proposition 60.2 (Named physical boundary and actual grounded indices).** For the pair above, inject a unit physical Laplace-domain current at the same named degree-one vertex $1$, at shift $1$, and measure its temperature $Z_i(1)$. Then
+
+$$
+Z_A(1)\longrightarrow\tfrac12,\qquad
+Z_B(1)=3\lambda+O(\lambda^2),\qquad
+|Z_A(1)-Z_B(1)|\ge\tfrac14
+\tag{60.11}
+$$
+
+after reducing $\lambda_0$. Retaining every positive ground-current coordinate as in §54, the actual ground counts, flux zero multiplicities, and heat supertraces are respectively
+
+$$
+\begin{array}{c|cc}
+ &A_\lambda&B_\lambda\\ \hline
+G&r&r+1\\
+\dim\ker L_0&0&0\\
+\dim\ker L_1&r-1&r\\
+\mathcal I:=\operatorname{Tr}e^{-tL_0}-\operatorname{Tr}e^{-tL_1}&1-r&-r
+\end{array}
+\tag{60.12}
+$$
+
+All positive scalar and flux eigenvalues pair with multiplicity. At every calibrated heat age the $B$ flux heat trace exceeds the $A$ flux heat trace by exactly one.
+
+Proof. Eliminate the leaves at a fixed positive $s$, and put
+
+$$
+\mathcal B_i=s+j_{2,i}+\beta_i(1+r\varepsilon)H
+ -\beta_i\varepsilon^2K^2\sum_j C_{j,i}^{-1},\qquad
+Z_i(s)=(N_i^{-1})_{11}
+ =\frac{\alpha_i\mathcal B_i}{P_i\mathcal B_i-\alpha_i\beta_iK^2}.
+\tag{60.13}
+$$
+
+The factor $\alpha_i=m_{1,i}^{-1}$ follows from $N_i^{-1}=(W_i^{-1}N_i)^{-1}W_i^{-1}$ and is essential for the physical unit-current normalization. For $A$, (60.13) tends to $(s+H)/[s(s+2H+1)]$, whose value at $s=1$ is exactly $1/2$. For $B$, $\mathcal B_B\to s+1+2H$ and $P_B\to s$, giving $Z_B(s)=a/s+O(\lambda^2)$ for each fixed $s>0$. Equation (60.10) proves (60.11). These are positive passive responses of the physical PDE with dynamic vertex balance; temperature evaluation is continuous on its form domain and vertex $1$ remains a degree-one boundary point.
+
+For the flux calculation use
+
+$$
+H_1^\gamma=\bigoplus_eL^2((0,1),c_e\,dr)\oplus\mathbb C^\Gamma,
+\qquad d_\gamma u=((u'_e)_e,(\sqrt{\gamma_v}u_v)_{v\in\Gamma}),
+\quad \Gamma=\{v:\gamma_v>0\}.
+$$
+
+Then $L_0=d_\gamma^*d_\gamma$ is exactly the scalar operator and $L_1=d_\gamma d_\gamma^*$. In the flux kernel the edge fields are constant and the augmented incidence equation is $B_{\rm inc}J+I_\Gamma\operatorname{diag}(\sqrt\gamma)z=0$. Connectedness and at least one positive ground give this matrix rank $V$. Thus $\dim\ker L_1=E+G-V=G-1$; polar decomposition pairs the positive spectra and gives $\mathcal I=V-E-G=1-G$, as in Theorem 54.1. Here $G_A=r$, $G_B=r+1$, proving (60.12). In particular $\operatorname{Tr}e^{-tL_{1,B}}-\operatorname{Tr}e^{-tL_{1,A}}=Q_B(t)-Q_A(t)+1$. The underlying physical first Betti number remains zero in both trees; no ground coordinate or dynamic vertex is removed. $\square$
+

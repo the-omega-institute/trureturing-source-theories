@@ -1,0 +1,14 @@
+**Corollary 60.4 (Finite-query minimax and boundary nonidentifiability).** Supply the exact spectral vector (60.1) and only the exact scalar readings at the prescribed finite sets in (60.2). Even for the known binary pair, the minimax error for identifying $G$, $\dim\ker L_1$, or $\mathcal I$ is $1/2$. The minimax expected absolute loss for the physical boundary target $Z(1)$ is exactly
+
+$$
+\inf_{\widehat Z}\max_{i=A,B}\mathbb E_i|\widehat Z-Z_i(1)|
+ =\frac{|Z_A(1)-Z_B(1)|}{2}\ge\frac18.
+\tag{60.16}
+$$
+
+These conclusions allow private randomness, repeated queries, stopping and adaptive choice within the prescribed sets.
+
+Proof. Every allowed query returns the same value under both candidates. Coupling the private seeds makes the entire transcripts identical, including stopping. Thus the two data laws coincide. Binary error probabilities have sum at least one, with a fair guess attaining worst-case error $1/2$. Under the common output law the triangle inequality gives $\mathbb E|\widehat Z-Z_A(1)|+\mathbb E|\widehat Z-Z_B(1)|\ge|Z_A(1)-Z_B(1)|$; the deterministic midpoint attains equality in the worst-case bound. This proves (60.16), and hence absence of an inverse modulus for this boundary target from these exact finite data.
+
+There is also a bounded-noise consequence for both entire scalar trace tables. Given positive tolerances $\delta_R,\delta_H$, choose $\lambda$ so that the two sup-norm gaps in (60.14) are at most $2\delta_R,2\delta_H$. Supply their midpoint tables. The errors under either model are fixed continuous functions, chosen before the private seed, bounded by the respective tolerances, and zero at every calibrated sample. The complete noisy tables and exact side data coincide, while (60.11) still gives the boundary gap. Thus the worst-case absolute-loss lower bound $1/8$ persists in this different observation experiment, by the same proof. $\square$
+

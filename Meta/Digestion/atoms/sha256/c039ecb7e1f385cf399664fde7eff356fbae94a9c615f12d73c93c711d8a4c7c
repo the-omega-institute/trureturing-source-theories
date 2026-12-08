@@ -1,0 +1,4 @@
+## 60. Exact finite scalar calibration with a physical boundary gap
+
+This section adds exact matching at arbitrary prescribed finite scalar heat ages and resolvent shifts to the initial-spectrum construction of §58. It uses the physical heat space of §52 and the actual finite-ground flux complex of §54. The premises and earlier conclusions are unchanged; all references to §§52–59 are to [Theory revision `4b076e62638806427e76296759b81d5bb6be1a1b`](https://github.com/the-omega-institute/trureturing-source-theories/blob/4b076e62638806427e76296759b81d5bb6be1a1b/docs/develop/theory/METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md).
+

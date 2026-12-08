@@ -3494,3 +3494,278 @@ Thus $M_0$ is positive and finite. Uniform convergence of the standardized gaps 
 The literature status of this append is `repo-derived`, using Lemma 18.1 and §§52,54–57 at Theory revision `d1a5eba8fcfa9f681e050707ad937a81e7546e21`. The owner supplied the analytic general-block and Gaussian proof in `metric-prescribed-low-spectrum-proof.txt`; the finished independent Codex CLI construction in `metric-two-poles-independent-proof.txt` supplies a separate two-pole result and the one-edge gap argument. This Codex CLI preparation is a serial synthesis using the source `theory-volume-template` skill. Supporting evidence supplied by the owner comprises exact symbolic determinant checks for 1–5 connectors and independent mpmath consistency checks, including `metric-prescribed-low-spectrum-replay.txt` at $m=1,2,4$. Finite checks support the algebra; the analytic arguments above establish the universal statements. A GPT Pro audit independently checked the Gaussian simulation and, in a focused follow-up using the distinct limiting center factors, the simultaneous root slopes and the first variation (59.8). No Lean/kernel verification or external priority is claimed. Fresh Gaussian readings in §59 and fixed bounded additive tables in Corollary 58.3 are distinct experiments; direct flux measurements are additional observables.
 
 ## 追加锚（本行以下为增补区）
+
+## 60. Exact finite scalar calibration with a physical boundary gap
+
+This section adds exact matching at arbitrary prescribed finite scalar heat ages and resolvent shifts to the initial-spectrum construction of §58. It uses the physical heat space of §52 and the actual finite-ground flux complex of §54. The premises and earlier conclusions are unchanged; all references to §§52–59 are to [Theory revision `4b076e62638806427e76296759b81d5bb6be1a1b`](https://github.com/the-omega-institute/trureturing-source-theories/blob/4b076e62638806427e76296759b81d5bb6be1a1b/docs/develop/theory/METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md).
+
+**Theorem 60.1 (Exact mixed scalar samples and initial eigenvalues).** Fix $m\ge1$, $0<g_1<\cdots<g_m<d:=3/2$, distinct positive heat ages $t_1,\ldots,t_k$, and distinct positive scalar resolvent shifts $s_1,\ldots,s_\ell$, where $k,\ell\ge0$ and $n:=k+\ell\ge1$. Put $r=m+n$. There is $\lambda_0\in(0,g_1)$ such that, for each $0<\lambda<\lambda_0$, two connected dynamic-mass metric trees $A_\lambda,B_\lambda$ on the same labelled topology have $V=r+2$, $E=r+1$, and exactly the same first $m+1$ scalar eigenvalues
+
+$$
+\lambda,g_1,\ldots,g_m,
+\qquad \text{all simple, with every other scalar eigenvalue greater than }d.
+\tag{60.1}
+$$
+
+Writing $Q_i(t)=\operatorname{Tr}e^{-tL_i}$ and $T_i(s)=\operatorname{Tr}(s+L_i)^{-1}$ for the raw traces on the full edge-plus-dynamic-vertex space, one has exactly
+
+$$
+Q_A(t_j)=Q_B(t_j)\quad(1\le j\le k),\qquad
+T_A(s_u)=T_B(s_u)\quad(1\le u\le\ell).
+\tag{60.2}
+$$
+
+Every edge length and diffusivity is one. All conductivities, densities and vertex masses are strictly positive and finite at each physical member. Grounds are nonnegative and finite; the positive physical grounds and their mass-normalized values have a positive lower bound independent of $\lambda$. Physical masses vary between the candidates. The common values in (60.2) are produced by the construction, rather than being arbitrary prescribed numerical trace values. Constants and $\lambda_0$ may depend on the entire fixed design, including its spacings.
+
+Proof. Attach $r$ labelled leaves $v_j$ to vertex $2$ of the unit edge $12$. On $12$ set $c=\rho=1$; on every leaf edge set $c=\rho=\varepsilon$. Leaf masses are one. With physical ground conductances denoted by $\gamma$, choose
+
+$$
+\begin{aligned}
+A:&\quad (m_1,m_2)=(1,1),
+&& (\gamma_1,\gamma_2,\gamma_{v_j})=(0,0,b^A_j),\\
+B:&\quad (m_1,m_2)=(a^{-1},(2-a)^{-1}),
+&& (\gamma_1,\gamma_2,\gamma_{v_j})=
+       \left(0,\frac{(1-a)^2}{2-a},b^B_j\right).
+\end{aligned}
+\tag{60.3}
+$$
+
+Both candidates use the same $\varepsilon$. Let $H(s)=\sqrt s\coth\sqrt s$, $K(s)=\sqrt s\operatorname{csch}\sqrt s$, with $H(0)=K(0)=1$ and $H^2-K^2=s$. For each candidate put
+
+$$
+\begin{aligned}
+(\alpha_A,\beta_A,j_{2,A})&=(1,1,0),&
+(\alpha_B,\beta_B,j_{2,B})&=(a,2-a,(1-a)^2),\\
+P_i&=s+\alpha_iH,& C_{j,i}&=s+b^i_j+\varepsilon H,\\
+d_A&=s(s+2H+1),&d_B&=d_A+a(1-a)^2H.
+\end{aligned}
+$$
+
+If $N_i(s)$ is the physical current matrix and $W_i=\operatorname{diag}(m_v)$, direct current balance gives
+
+$$
+W_i^{-1}N_i=
+\begin{pmatrix}
+P_i&-\alpha_iK&0\\
+-\beta_iK&s+j_{2,i}+\beta_i(1+r\varepsilon)H&-\beta_i\varepsilon K\mathbf1^{\mathsf T}\\
+0&-\varepsilon K\mathbf1&\operatorname{diag}(C_{j,i})
+\end{pmatrix}.
+$$
+
+The two-by-two determinant before attaching leaves is $d_i$, using $H^2-K^2=s$. Expanding the leaf Schur complement therefore gives the exact determinant
+
+$$
+D_i:=\det(W_i^{-1}N_i)
+=d_i\prod_j C_{j,i}
+ +\beta_iP_i\left[r\varepsilon H\prod_j C_{j,i}
+ -\varepsilon^2K^2\sum_j\prod_{v\ne j}C_{v,i}\right].
+\tag{60.4}
+$$
+
+This polynomial expression retains every endpoint and is analytic in $a,\varepsilon,b$ at zero. By (52.3), equivalently (58.5),
+
+$$
+T_i(s)=(r+1)r_D(s)+\partial_s\log D_i(s),
+\qquad r_D(s)=\frac{H(s)-1}{2s}.
+\tag{60.5}
+$$
+
+Indeed $\det N_i=(\det W_i)D_i$ and the physical mass factor is constant in $s$, even when masses subsequently depend on $\lambda$. Each density-rescaled leaf edge still contributes its full unit-interval Dirichlet trace $r_D$.
+
+Choose distinct high base grounds $h_1,\ldots,h_n\in(d,d+1)$ as specified below, and let $c=(g_1,\ldots,g_m,h_1,\ldots,h_n)$. At the analytic base $p_0$, where $a=\varepsilon=0$ and $b=c$, both determinants equal
+
+$$
+D_0(s)=d_A(s)\prod_{j=1}^r(s+c_j).
+$$
+
+To apply the implicit function theorem to heat constraints, an extension of the actual heat trace is necessary. Fix $b_*>0$. On $\operatorname{Re}s\ge b_*$, $D_0$ has no zeros or Dirichlet poles. This remains true in a small complex parameter neighborhood: compact lower bounds handle bounded $s$, while uniformly at infinity
+
+$$
+D_i(s)=s^{r+2}(1+O(|s|^{-1/2})),\qquad
+\partial_s\log D_i(s)=\frac{r+2}{s}
+ -\frac{\alpha_i+\beta_i+(\beta_i+1)r\varepsilon}{2s^{3/2}}
+ +O(|s|^{-2}).
+$$
+
+The convergent large-$s$ matrix expansion and holomorphic parameter bounds give the same uniform control after parameter differentiation on a smaller neighborhood. In particular $F_i(s;p):=\partial_s\log D_i(s;p)-\partial_s\log D_0(s)$ is jointly holomorphic there and is $O(\|p-p_0\|(1+|s|)^{-3/2})$ on the vertical line. Define, for $t>0$,
+
+$$
+q_i(t;p)=q_0(t)+\frac{1}{2\pi i}
+ \int_{b_*-i\infty}^{b_*+i\infty}e^{st}F_i(s;p)\,ds.
+\tag{60.6}
+$$
+
+Here $q_0$ is the heat trace of the direct sum of the ungrounded unit edge with unit dynamic endpoint masses, $r$ Dirichlet unit intervals, and $r$ scalar atoms at the rates $c_j$. Its resolvent is precisely (60.5) with $D_0$. The integral is absolutely and locally normally convergent in $p$, hence defines a holomorphic extension, real on real parameters. At physical parameters, (60.5) identifies $F_i$ as the Laplace transform of $Q_i-q_0$. These heat traces are continuous for $t>0$ and integrable after multiplication by $e^{-b_*t}$; Fourier inversion with the integrable transform $F_i(b_*+iy;p)$ proves $q_i=Q_i$. Thus (60.6) extends the full metric-graph heat trace. The base is an analytic device, not a physical zero-conductivity or infinite-mass member. Differentiating the normally convergent integral yields
+
+$$
+\left.\partial_{b_j}\partial_s\log D_i\right|_{p_0}
+ =-(s+c_j)^{-2},\qquad
+\left.\partial_{b_j}q_i(t;p)\right|_{p_0}
+ =-t e^{-c_jt}.
+\tag{60.7}
+$$
+
+The high grounds can be chosen so that the $n$ by $n$ matrix
+
+$$
+J_{ij}=-t_i e^{-h_jt_i}\quad(1\le i\le k),\qquad
+J_{k+u,j}=-(s_u+h_j)^{-2}\quad(1\le u\le\ell)
+\tag{60.8}
+$$
+
+is invertible. The row functions of $h$ are independent on every open interval in $(d,d+1)$: an identically vanishing combination continues to the complex plane away from the points $-s_u$, where its double-pole principal parts force all rational coefficients to vanish. The remaining distinct exponentials are independent, by repeated differentiation or the Rolle zero bound. Their evaluation vectors therefore span $\mathbb R^n$, so choose $n$ forming a basis; these nodes are necessarily distinct. For heat-only designs any distinct high nodes work: a nonzero combination of $n$ distinct real exponentials has at most $n-1$ distinct real zeros, by division by one exponential, differentiation, and induction using Rolle's theorem.
+
+Hold $b^A_{m+j}=h_j$ fixed. Set $\Pi=\prod_vc_v>0$ and $F_j=d_A(-g_j)\prod_{v\ne j}(c_v-g_j)\ne0$ for $j\le m$. The nonvanishing uses the one-edge gap from §58: for $0<u\le d$, $H(-u)>1-u/2$, so $-u+2H(-u)+1>3-2u\ge0$. Hence $D_0$ has only the simple zeros $0,-g_1,\ldots,-g_m$ in $\operatorname{Re}s\ge-d$.
+
+First impose $D_A(-\lambda)=D_A(-g_1)=\cdots=D_A(-g_m)=0$ in the variables $(\varepsilon,b^A_1,\ldots,b^A_m)$. At zero the first Jacobian row is $(r\Pi,0,\ldots,0)$ and the lower ground block is $\operatorname{diag}(F_j)$. The analytic implicit function theorem applies. With this analytic $A(\lambda)$ and $\varepsilon(\lambda)$ fixed, impose on $B$
+
+$$
+D_B(-\lambda)=D_B(-g_j)=0\ (1\le j\le m),\qquad
+q_B(t_i)=q_A(t_i),\qquad T_B(s_u)=T_A(s_u)
+\tag{60.9}
+$$
+
+in the $1+m+n$ variables $(a,b^B_1,\ldots,b^B_m,b^B_{m+1},\ldots,b^B_r)$. The spectral rows have first row $(\Pi,0,\ldots,0)$, lower low-ground block $\operatorname{diag}(F_j)$, and zero high-ground columns. By (60.7) the remaining high-ground block is $J$. The full Jacobian is block lower triangular with invertible diagonal blocks, so the analytic implicit function theorem proves all of (60.9) exactly, using the genuine extension (60.6).
+
+Since $D_0'(0)=3\Pi$, $\partial_\varepsilon D_B(0)|_{p_0}=0$, and the $a$ derivative vanishes at $-g_j$, differentiation gives
+
+$$
+\begin{aligned}
+\varepsilon&=3\lambda/r+O(\lambda^2),&a&=3\lambda+O(\lambda^2),\\
+(b^A_j)'(0)&=(b^B_j)'(0)=-3H(-g_j)/r\quad(j\le m),&
+b^B_{m+j}&=h_j+O(\lambda).
+\end{aligned}
+\tag{60.10}
+$$
+
+Thus $b^B_j-b^A_j=O(\lambda^2)$ for $j\le m$. For small positive $\lambda$, $\varepsilon>0$, $0<a<1/2$, and all leaf grounds exceed half their base values. The extra $B$ ground obeys $j_{2,B}\ge1/4$ and $\gamma_{2,B}\ge1/8$, proving the asserted positivity and ground gaps.
+
+Finally these determinant zeros are the entire initial spectrum. The uniform large-$s$ expansion in $\operatorname{Re}s\ge-d$ excludes zeros outside a fixed compact set. On the remaining compact set, convergence to $D_0$ and Rouché's theorem give exactly one simple zero near each listed base zero and no others; (60.9) locates them exactly. There is no Dirichlet level in this half-plane, since $\pi^2>d$. Harmonic extension of current-matrix nullvectors gives actual edge eigenfunctions, and (60.5) gives residue one at each simple zero. Connectedness and a positive ground give scalar kernel zero. This proves (60.1)–(60.2). $\square$
+
+**Proposition 60.2 (Named physical boundary and actual grounded indices).** For the pair above, inject a unit physical Laplace-domain current at the same named degree-one vertex $1$, at shift $1$, and measure its temperature $Z_i(1)$. Then
+
+$$
+Z_A(1)\longrightarrow\tfrac12,\qquad
+Z_B(1)=3\lambda+O(\lambda^2),\qquad
+|Z_A(1)-Z_B(1)|\ge\tfrac14
+\tag{60.11}
+$$
+
+after reducing $\lambda_0$. Retaining every positive ground-current coordinate as in §54, the actual ground counts, flux zero multiplicities, and heat supertraces are respectively
+
+$$
+\begin{array}{c|cc}
+ &A_\lambda&B_\lambda\\ \hline
+G&r&r+1\\
+\dim\ker L_0&0&0\\
+\dim\ker L_1&r-1&r\\
+\mathcal I:=\operatorname{Tr}e^{-tL_0}-\operatorname{Tr}e^{-tL_1}&1-r&-r
+\end{array}
+\tag{60.12}
+$$
+
+All positive scalar and flux eigenvalues pair with multiplicity. At every calibrated heat age the $B$ flux heat trace exceeds the $A$ flux heat trace by exactly one.
+
+Proof. Eliminate the leaves at a fixed positive $s$, and put
+
+$$
+\mathcal B_i=s+j_{2,i}+\beta_i(1+r\varepsilon)H
+ -\beta_i\varepsilon^2K^2\sum_j C_{j,i}^{-1},\qquad
+Z_i(s)=(N_i^{-1})_{11}
+ =\frac{\alpha_i\mathcal B_i}{P_i\mathcal B_i-\alpha_i\beta_iK^2}.
+\tag{60.13}
+$$
+
+The factor $\alpha_i=m_{1,i}^{-1}$ follows from $N_i^{-1}=(W_i^{-1}N_i)^{-1}W_i^{-1}$ and is essential for the physical unit-current normalization. For $A$, (60.13) tends to $(s+H)/[s(s+2H+1)]$, whose value at $s=1$ is exactly $1/2$. For $B$, $\mathcal B_B\to s+1+2H$ and $P_B\to s$, giving $Z_B(s)=a/s+O(\lambda^2)$ for each fixed $s>0$. Equation (60.10) proves (60.11). These are positive passive responses of the physical PDE with dynamic vertex balance; temperature evaluation is continuous on its form domain and vertex $1$ remains a degree-one boundary point.
+
+For the flux calculation use
+
+$$
+H_1^\gamma=\bigoplus_eL^2((0,1),c_e\,dr)\oplus\mathbb C^\Gamma,
+\qquad d_\gamma u=((u'_e)_e,(\sqrt{\gamma_v}u_v)_{v\in\Gamma}),
+\quad \Gamma=\{v:\gamma_v>0\}.
+$$
+
+Then $L_0=d_\gamma^*d_\gamma$ is exactly the scalar operator and $L_1=d_\gamma d_\gamma^*$. In the flux kernel the edge fields are constant and the augmented incidence equation is $B_{\rm inc}J+I_\Gamma\operatorname{diag}(\sqrt\gamma)z=0$. Connectedness and at least one positive ground give this matrix rank $V$. Thus $\dim\ker L_1=E+G-V=G-1$; polar decomposition pairs the positive spectra and gives $\mathcal I=V-E-G=1-G$, as in Theorem 54.1. Here $G_A=r$, $G_B=r+1$, proving (60.12). In particular $\operatorname{Tr}e^{-tL_{1,B}}-\operatorname{Tr}e^{-tL_{1,A}}=Q_B(t)-Q_A(t)+1$. The underlying physical first Betti number remains zero in both trees; no ground coordinate or dynamic vertex is removed. $\square$
+
+**Proposition 60.3 (Uniform trace scale and calibrated first variation).** Set $R_\lambda=T_B-T_A$, $h_\lambda=Q_B-Q_A$, and $\Delta_\lambda=r\varepsilon(1-a)=3\lambda+O(\lambda^2)$. There are $c,C>0$, depending on the fixed construction, such that
+
+$$
+\begin{aligned}
+|R_\lambda(s)|&\le C\lambda(1+|s|)^{-3/2}
+ &&(\operatorname{Re}s\ge-d),\\
+|h_\lambda(t)|&\le C\lambda\min(\sqrt t,1)e^{-dt}
+ &&(t>0),\\
+c\lambda\le\sup_{s>0}|R_\lambda(s)|&\le C\lambda,\qquad
+c\lambda\le\sup_{t>0}|h_\lambda(t)|\le C\lambda,\\
+R_\lambda(s)&=-\frac{\Delta_\lambda}{2s^{3/2}}
+                  +O(\lambda|s|^{-2}) &&(|s|\to\infty,\ \operatorname{Re}s\ge-d),\\
+h_\lambda(t)&=-\Delta_\lambda\sqrt{t/\pi}+O(\lambda t)
+ &&(0<t\le1).
+\end{aligned}
+\tag{60.14}
+$$
+
+The first line means the holomorphic extension after removal of the common low poles. In particular finite exact matching is compatible with a nonzero full scalar trace difference of uniform order $\lambda$.
+
+Proof. Divide both determinants by their common simple factors $s+\lambda,s+g_j$. The remaining nonvanishing factors coincide at zero and are uniformly bounded away from zero on compact disks about the removed poles. Compact lower bounds elsewhere and analytic parameter estimates give an $O(\lambda)$ logarithmic-derivative difference on the bounded part of the half-plane. The large-$s$ expansion used above gives
+
+$$
+\sum_v(h_{v,B}-h_{v,A})=r\varepsilon(1-a)=\Delta_\lambda,
+\qquad h_{v,i}=m_{v,i}^{-1}\sum_{e\ni v}\sqrt{c_e\rho_e}.
+$$
+
+Changing leaf grounds affects the $s^{-2}$ remainder, not this $s^{-3/2}$ coefficient. Holomorphic bounds on the parameter curve give the factor $\lambda$ in the remainder, since the two logarithmic derivatives agree at zero. This proves the resolvent bounds exactly as in Theorem 58.2. Absolute inversion on a positive line and a contour shift to $\operatorname{Re}s=-d$ give $C\lambda e^{-dt}$. Inversion on $\operatorname{Re}s=1/t$ additionally gives $C\lambda\sqrt t$ for $t\le1$. Subtracting the leading term and using $\mathcal L^{-1}(s^{-3/2})=2\sqrt{t/\pi}$ gives the uniform $O(\lambda t)$ remainder. The two heat upper estimates combine into (60.14), after changing $C$. A sufficiently large fixed positive shift and a sufficiently small fixed heat age give the respective lower bounds because $\Delta_\lambda/\lambda\to3$.
+
+More precisely, let $r_0,h_0$ be the already established functions of Proposition 59.2,
+
+$$
+r_0(s)=3\partial_s\left[\frac{H(s)(1+s-H(s))}{s(s+2H(s)+1)}\right],
+\qquad h_0=\mathcal L^{-1}r_0,
+$$
+
+and set $\eta_j=(b^B_{m+j})'(0)$. The calibrated first variations are
+
+$$
+\begin{aligned}
+r_{\rm cal}(s)&=r_0(s)-\sum_{j=1}^n\frac{\eta_j}{(s+h_j)^2},\\
+h_{\rm cal}(t)&=h_0(t)-t\sum_{j=1}^n\eta_j e^{-h_jt},\\
+J\eta&=-\bigl(h_0(t_1),\ldots,h_0(t_k),r_0(s_1),\ldots,r_0(s_\ell)\bigr)^{\mathsf T}.
+\end{aligned}
+\tag{60.15}
+$$
+
+Indeed the low-ground first derivatives cancel by (60.10), while $a'(0)=r\varepsilon'(0)=3$. The distinct limiting center factors are $(\beta_AP_A)|_0=s+H$ and $(\beta_BP_B)|_0=2s$, so differentiating (60.4) gives
+
+$$
+\left.\partial_\lambda\log(D_B/D_A)\right|_0
+ =\frac{3H(1+s-H)}{s(s+2H+1)}+\sum_j\frac{\eta_j}{s+h_j}.
+$$
+
+Differentiation in $s$ and inversion prove (60.15). The same analytic division and large-$s$ estimates give $R_\lambda=\lambda r_{\rm cal}+O(\lambda^2(1+|s|)^{-3/2})$ and $h_\lambda=\lambda h_{\rm cal}+O(\lambda^2e^{-dt})$ uniformly on the respective domains. The finite rational correction cannot remove the nonzero $s^{-3/2}$ coefficient. For fixed high nodes and design these first variations do not depend on the prescribed low excited block. The Gaussian experiment theorem is still Theorem 59.1, applied to these candidate responses if additional noisy probes are allowed; no new all-policy noiseless conclusion follows from (60.2). $\square$
+
+**Corollary 60.4 (Finite-query minimax and boundary nonidentifiability).** Supply the exact spectral vector (60.1) and only the exact scalar readings at the prescribed finite sets in (60.2). Even for the known binary pair, the minimax error for identifying $G$, $\dim\ker L_1$, or $\mathcal I$ is $1/2$. The minimax expected absolute loss for the physical boundary target $Z(1)$ is exactly
+
+$$
+\inf_{\widehat Z}\max_{i=A,B}\mathbb E_i|\widehat Z-Z_i(1)|
+ =\frac{|Z_A(1)-Z_B(1)|}{2}\ge\frac18.
+\tag{60.16}
+$$
+
+These conclusions allow private randomness, repeated queries, stopping and adaptive choice within the prescribed sets.
+
+Proof. Every allowed query returns the same value under both candidates. Coupling the private seeds makes the entire transcripts identical, including stopping. Thus the two data laws coincide. Binary error probabilities have sum at least one, with a fair guess attaining worst-case error $1/2$. Under the common output law the triangle inequality gives $\mathbb E|\widehat Z-Z_A(1)|+\mathbb E|\widehat Z-Z_B(1)|\ge|Z_A(1)-Z_B(1)|$; the deterministic midpoint attains equality in the worst-case bound. This proves (60.16), and hence absence of an inverse modulus for this boundary target from these exact finite data.
+
+There is also a bounded-noise consequence for both entire scalar trace tables. Given positive tolerances $\delta_R,\delta_H$, choose $\lambda$ so that the two sup-norm gaps in (60.14) are at most $2\delta_R,2\delta_H$. Supply their midpoint tables. The errors under either model are fixed continuous functions, chosen before the private seed, bounded by the respective tolerances, and zero at every calibrated sample. The complete noisy tables and exact side data coincide, while (60.11) still gives the boundary gap. Thus the worst-case absolute-loss lower bound $1/8$ persists in this different observation experiment, by the same proof. $\square$
+
+### 60.5. Scope, scaling and sources
+
+The order of quantifiers is: fix the finite ages, shifts and low excited rates; choose the high leaves and a sufficiently small $\lambda$; then construct the pair. Duplicated queries add no constraints. Exact equality is asserted at the fixed scalar samples, not on a continuum or for one pair against every randomized adaptive policy with unrestricted real query points. The supplied spectral data contain eigenvalues and multiplicities, not eigenvectors, boundary residues, physical masses or ground locations. The boundary response and flux measurements are additional observations. There is no contradiction with §§43 and 53: here graph size grows as $V=m+k+\ell+2$.
+
+The family leaves bounded-mass, positive-incidence compact classes: $m_{1,B}\sim(3\lambda)^{-1}$ and $\varepsilon\sim3\lambda/r$. Each individual physical member nevertheless has positive finite masses and positive connector coefficients, with no hard clamps. The construction requires a sufficiently small lowest rate; it does not prescribe a lowest rate bounded away from zero. If unit diffusivity is relaxed, any distinct positive excited rates can be realized: choose $\kappa$ with $\max_jg_j/\kappa<3/2$, apply the theorem to rates $g_j/\kappa,\lambda/\kappa$, ages $\kappa t_i$ and shifts $s_u/\kappa$, then multiply all conductivities and grounds by $\kappa$. This gives $L\mapsto\kappa L$, $Q(t)\mapsto Q(\kappa t)$, $T(s)\mapsto\kappa^{-1}T(s/\kappa)$, and a boundary gap tending to $1/(2\kappa)$ at shift $\kappa$.
+
+This is a `repo-derived` extension of [Theory #858](https://github.com/the-omega-institute/trureturing-source-theories/pull/858), using (52.3), Theorem 54.1 and §§58–59 at the immutable revision linked above. The construction source is `paired-marginal-wu-heat-20261209/heat/runner/89c7b3cb0eac8ae09c1260d5/attempt-1/proof.txt`. For original metric-graph cohomological background see Olaf Post, [*Spectral analysis of metric graphs and related spaces*, arXiv:0712.1507v2](https://arxiv.org/abs/0712.1507v2), §3 and Theorem 4.3; the distinction between its edge-only setting and the present dynamic-mass finite-ground space remains as stated in §54. The new conjunction here is exact finite global scalar matching, the prescribed initial spectrum, differing actual grounded indices, and a nonvanishing physical named-boundary gap; the uniform scale and Gaussian simulation mechanism are inherited and adapted from §§58–59.
+
+Prepared serially by Codex CLI from the supplied analytic proof, using the repository's `theory-volume-template` writing skill. The supplied replay supports the determinant, mixed Jacobian, nonlinear matching and physical boundary normalization numerically; separate symbolic checks of the center determinant and arrowhead formula for one through three leaves also passed. The arguments above, rather than those finite diagnostics, establish the exact statements. No Lean/kernel verification or external priority is asserted.
+
+## 追加锚（本行以下为增补区）
