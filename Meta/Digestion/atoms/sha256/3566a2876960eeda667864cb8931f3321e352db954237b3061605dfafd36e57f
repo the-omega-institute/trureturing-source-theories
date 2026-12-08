@@ -1,0 +1,12 @@
+## 968. Trace reconstruction from a classical record of the cyclic Petz experiment
+
+Use the ensemble (966.1) for fixed $m\ge3$ and $\lambda>0$. Write
+$\rho_k=|\psi_k\rangle\langle\psi_k|$. A reconstruction through a
+classical record is any channel of the form
+$\Phi(\rho)=\sum_x\operatorname{Tr}(M_x\rho)\sigma_x$, with a POVM
+$(M_x)$ and output densities $(\sigma_x)$. The measurement may be
+collective. Integrals give the same model for general outcome spaces.
+Write $\delta_{\rm cl}=\inf_\Phi\max_k T(\Phi(\rho_k),\rho_k)$.
+We use the pure-state posterior operator from accessible fidelity
+with a worst-case half-trace loss. [Fuchs and Sasaki, §3](https://arxiv.org/abs/quant-ph/0302092v3)
+
