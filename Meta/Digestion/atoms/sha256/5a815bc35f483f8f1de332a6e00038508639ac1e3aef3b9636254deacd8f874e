@@ -1,0 +1,88 @@
+**Theorem 947.3 (Sharp ratio bound, collisions, and $K_3=5/2$).**
+Inequality (947.1) holds for every $b,c>0$, including all the confluent
+spaces $V(b,c)$ of (946.4). For each fixed $r\in(0,1]$,
+$$
+\sup_{\tau>0}C_3^*(r\tau,\tau)
+=\lim_{\tau\downarrow0}C_3^*(r\tau,\tau)
+=\frac12+\frac{2}{1+\kappa(r)},\qquad
+\kappa(r)=\frac{\sqrt r\log(1/r)}{1-r},\quad\kappa(1)=1.
+\tag{947.17}
+$$
+By symmetry this describes every fixed positive ratio $c/b$.
+Furthermore,
+$$
+\boxed{K_3=\frac52},\qquad
+\lim_{\delta\downarrow0}C_3(\delta^2,\delta)=\frac52.
+\tag{947.18}
+$$
+Thus (946.45) holds throughout its stated domain and extends by
+confluent continuity.
+
+*Proof.* The unweighted Gram matrix of $\sqrt b f_b,\sqrt c f_c$ is
+$\left(\begin{smallmatrix}1&\rho\\\rho&1\end{smallmatrix}\right)$.
+Cauchy--Schwarz gives $0<\rho\le1$, with equality only at $b=c$.
+Equation (947.5) gives $m(x)=\sqrt x\,v_x$. With
+$v_-=(v_b,-v_c)^T$, (947.15) becomes
+$$
+R_0\succeq
+\begin{pmatrix}v_b^2&\rho v_bv_c\\\rho v_bv_c&v_c^2\end{pmatrix}
+=\frac{1+\rho}{2}vv^T+\frac{1-\rho}{2}v_-v_-^T
+\succeq\frac{1+\rho}{2}vv^T.
+\tag{947.19}
+$$
+No sign assumption on $v_b,v_c$ is involved. Since $R_0>0$ for
+distinct $1,b,c$, set $q=v^TR_0^{-1}v\ge0$ and test (947.19)
+against $R_0^{-1}v$. This gives
+$q\ge(1+\rho)q^2/2$, whence $q\le2/(1+\rho)$, also if
+$q=0$. The anchor Schur identity (946.44) now yields (947.1).
+The real calculation controls complex rows as well, by Theorem 947.2
+or the real Riesz maximizer in (946.2).
+
+At a finite positive collision, the simple-resolvent Gram matrix need
+not remain invertible. Instead use the polynomial-numerator basis
+$s^j/[(s+1)(s+b)(s+c)]$, $j=0,1,2$, from Theorem 946.1.
+Its Gram is positive definite at every positive pair, and both Gram
+and functional coordinates are continuous. Approximate a colliding
+pair by distinct positive poles and pass to the limit in (947.1).
+The continuity of $\rho$ gives the claimed bound for $C_3^*$,
+including $b=c$, either pole equal to one, and $b=c=1$. This
+procedure preserves the derivative directions; specializing a
+singular simple-pole matrix before inversion would not do so.
+
+For $b=r\tau,c=\tau$, $\rho(b,c)=\kappa(r)$ independently of
+$\tau$. The simultaneous small-pole limit in Theorem 946.2 proves
+the reverse inequality for the supremum in (947.17). Explicitly, for
+$0<r<1$ the basis $f_1,\sqrt b f_b,\sqrt c f_c$ has limiting Gram
+and functional coordinates
+$$
+\begin{pmatrix}
+1/2&0&0\\0&1&\kappa(r)\\0&\kappa(r)&1
+\end{pmatrix},\qquad (1/2,1,1)^T.
+\tag{947.20}
+$$
+The low block contributes $2/(1+\kappa(r))$ to the squared dual
+norm. At $r=1$ use the confluent basis
+$f_1,\sqrt\tau f_\tau,\tau^{3/2}f_\tau^2$ instead. Its low
+block and functional tend to
+$$
+\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix},\qquad(1,1/2)^T,
+\tag{947.21}
+$$
+whose squared dual norm is one, and its cross Grams with the anchor
+vanish. This proves (947.17), including the confluent endpoint.
+Attainment here means a supremum approached at the small-pole
+boundary, not a claim that a finite positive pair realizes it.
+
+Finally $\rho>0$ makes the upper bound at most $5/2$. Along the
+separated rays $b=\delta^2,c=\delta$,
+$$
+\rho(\delta^2,\delta)=
+\frac{\sqrt\delta\log(1/\delta)}{1-\delta}\longrightarrow0.
+$$
+Theorem 946.2, or its basis in (946.13), gives limiting Gram
+$\operatorname{diag}(1/2,1,1)$ and functional $(1/2,1,1)^T$.
+Their squared dual norm is $1/2+1+1=5/2$, proving (947.18).
+The Schur identity then proves (946.45). At any fixed positive pair
+(947.1) is strictly below $5/2$; the global sharp value is approached
+through separating small poles. $\square$
+

@@ -1,0 +1,29 @@
+## 947. The sharp three-pole Schur inequality and the ordinary Petz coefficient ten
+
+This supplement continues §946 of this volume at Theory commit
+`84512e41320a005bab0ef86a57c2313c35bf60d3`. It proves the inequality
+left outstanding in Proposition 946.6, with the stronger ratio-dependent
+upper bound
+$$
+C_3^*(b,c)\le\frac12+\frac{2}{1+\rho(b,c)},\qquad
+\rho(b,c)=\begin{cases}
+\displaystyle\frac{\sqrt{bc}\log(c/b)}{c-b},&b\ne c,\\
+1,&b=c.
+\end{cases}
+\tag{947.1}
+$$
+The bound is the exact supremum at every fixed positive ratio, approached
+by sending both nonanchor poles to zero. Letting their ratio also
+separate gives $K_3=5/2$. Consequently the optimal small-relative-
+perturbation coefficients in Theorems 946.4 and 946.5 are $5/2$ for the
+Gram distance and ten for the squared full trace norm. The finite-loss
+estimate retains its $\eta$-dependent coefficient; ten is its sharp
+limit as $\eta\downarrow0$.
+
+All notation, natural logarithms, ordinary traces, and full trace norms
+are as in §946. The results concern at most three distinct retained
+eigenvalues, with arbitrary multiplicities. Statements previously
+recording the sharp inequality as unproved describe the earlier state
+of the argument; the proof below supplies that missing step without
+altering the preceding manuscript.
+

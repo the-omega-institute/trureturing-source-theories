@@ -2483,3 +2483,515 @@ supplied the finite collisions, boundary classification and physical realization
 The sharp scalar question is (946.45).
 
 ## 追加锚（本行以下为增补区）
+
+## 947. The sharp three-pole Schur inequality and the ordinary Petz coefficient ten
+
+This supplement continues §946 of this volume at Theory commit
+`84512e41320a005bab0ef86a57c2313c35bf60d3`. It proves the inequality
+left outstanding in Proposition 946.6, with the stronger ratio-dependent
+upper bound
+$$
+C_3^*(b,c)\le\frac12+\frac{2}{1+\rho(b,c)},\qquad
+\rho(b,c)=\begin{cases}
+\displaystyle\frac{\sqrt{bc}\log(c/b)}{c-b},&b\ne c,\\
+1,&b=c.
+\end{cases}
+\tag{947.1}
+$$
+The bound is the exact supremum at every fixed positive ratio, approached
+by sending both nonanchor poles to zero. Letting their ratio also
+separate gives $K_3=5/2$. Consequently the optimal small-relative-
+perturbation coefficients in Theorems 946.4 and 946.5 are $5/2$ for the
+Gram distance and ten for the squared full trace norm. The finite-loss
+estimate retains its $\eta$-dependent coefficient; ten is its sharp
+limit as $\eta\downarrow0$.
+
+All notation, natural logarithms, ordinary traces, and full trace norms
+are as in §946. The results concern at most three distinct retained
+eigenvalues, with arbitrary multiplicities. Statements previously
+recording the sharp inequality as unproved describe the earlier state
+of the argument; the proof below supplies that missing step without
+altering the preceding manuscript.
+
+**Lemma 947.1 (An anchor-cancelling analytic contraction).** On the plane
+cut along $(-\infty,0]$, use principal square roots and logarithms and put
+$$
+m(z)=\frac{\sqrt z\log z-(z-1)}{(z-1)^2}.
+\tag{947.2}
+$$
+The singularity at one is removable, with $m(1)=0$. For every real
+$u\in C_c^\infty(0,\infty)$ define
+$$
+H(z)=\int_0^\infty\frac{u(s)}{s+z}\,ds,\qquad
+Q(z)=m(z)H(z),\qquad
+Y(s)=-\frac1\pi\operatorname{Im}Q(-s+i0).
+\tag{947.3}
+$$
+Then $Y$ is real,
+$$
+\int_0^\infty(1+s)Y(s)^2\,ds\le\int_0^\infty u(s)^2\,ds,
+\qquad
+\int_0^\infty\frac{Y(s)}{s+d}\,ds=m(d)H(d)\quad(d>0).
+\tag{947.4}
+$$
+In particular, $\int_0^\infty Y(s)f_1(s)\,ds=0$.
+
+*Proof.* Taylor expansion at one gives
+$m(1+x)=-x/24+O(x^2)$. Direct substitution of the function $g$ in
+(946.3) gives, for $t>0$,
+$$
+m(t)=\frac1{1+\sqrt t}-\sqrt t\,g(t)
+     =\sqrt t\,[\ell(t)-g(t)].
+\tag{947.5}
+$$
+We first establish the boundary estimate
+$$
+(1-t)|m(t+i0)|^2\le1\qquad(t\in\mathbb R),
+\tag{947.6}
+$$
+where the value at zero is understood by continuity. For $s>0$ the
+upper boundary value on the cut is
+$$
+m(-s+i0)=
+\frac{1+s-\pi\sqrt s+i\sqrt s\log s}{(1+s)^2}.
+\tag{947.7}
+$$
+Writing $y=\log s$, the elementary inequality
+$$
+\frac{2\pi(1+s)}{\sqrt s}
+=4\pi\cosh(y/2)
+\ge4\pi+\frac\pi2y^2\ge\pi^2+y^2
+\tag{947.8}
+$$
+implies
+$$
+(1+s-\pi\sqrt s)^2+s(\log s)^2\le(1+s)^2.
+$$
+Thus $|m(-s+i0)|\le(1+s)^{-1}$, which implies (947.6) on
+the negative axis. On $0<t<1$, the integral formula for $g$ yields
+$$
+0\le g(t)=\int_0^\infty\frac{ds}{(s+1)^2(s+t)}
+\le\int_0^\infty\frac{ds}{(s+1)(s+t)}
+\le\left(\int_0^\infty f_1^2\,ds
+          \int_0^\infty f_t^2\,ds\right)^{1/2}
+=t^{-1/2}.
+\tag{947.9}
+$$
+Both $1/(1+\sqrt t)$ and $\sqrt t\,g(t)$ belong to $[0,1]$;
+(947.5) gives $|m(t)|\le1$. For $t\ge1$, (947.6) follows from
+$1-t\le0$.
+
+Here are the endpoint and contour justifications. Choose $0<a<A$ with
+$\operatorname{supp}u\subset[a,A]$. Integration by parts gives
+$$
+H(z)=-\int_0^\infty u'(s)\log(s+z)\,ds,\qquad
+\operatorname{Im}H(t+i0)=
+\begin{cases}-\pi u(-t),&t<0,\\0,&t>0.\end{cases}
+\tag{947.10}
+$$
+The logarithmic integral has bounded continuous boundary values; the
+compact smooth support removes endpoint terms. Near zero $H$ is
+analytic and bounded, while uniformly in the slit plane
+$$
+m(z)=1+O\!\left(|z|^{1/2}(1+|\log|z||)\right).
+$$
+Thus $Q$ is bounded at the branch endpoint. For $|z|>2A$, uniformly up
+to either bank of the cut,
+$H(z)=O(|z|^{-1})$, $m(z)=O(|z|^{-1})$, and
+$Q(z)=O(|z|^{-2})$. These estimates justify removing a small semicircle
+at zero and sending an outer semicircle to infinity in the upper
+half-plane. The respective small-arc contributions to the integrals of
+$H^2$ and $(1-z)Q^2$ are $O(\varepsilon)$; the outer-arc contributions
+are $O(R^{-1})$ and $O(R^{-2})$. Boundary convergence away from zero
+follows from (947.10), and all resulting real-axis integrals are
+absolutely convergent. Cauchy's theorem therefore gives
+$$
+\int_{\mathbb R}H(t+i0)^2\,dt=0,\qquad
+\int_{\mathbb R}(1-t)Q(t+i0)^2\,dt=0.
+\tag{947.11}
+$$
+
+Taking real parts, and using that $H,Q$ are real on the positive axis,
+gives the precise weighted identity and contraction
+$$
+\begin{aligned}
+2\pi^2\int_0^\infty(1+s)Y(s)^2\,ds
+&=\int_{\mathbb R}(1-t)|Q(t+i0)|^2\,dt\\
+&\le\int_{\mathbb R}|H(t+i0)|^2\,dt
+=2\pi^2\int_0^\infty u(s)^2\,ds.
+\end{aligned}
+\tag{947.12}
+$$
+In detail, the second identity in (947.11) says that the integrals of
+$(1-t)(\operatorname{Re}Q)^2$ and
+$(1-t)(\operatorname{Im}Q)^2$ are equal. Hence the middle integral
+in (947.12) equals twice the latter. Although $1-t$ is negative on
+$t>1$, $\operatorname{Im}Q(t+i0)=0$ on that entire interval, and
+indeed on all $t>0$. The remaining imaginary-part integral is supported
+on $t=-s<0$, where the weight is $1+s>0$. Thus this use of a signed
+weight is legitimate; it does not assume that $1-t$ defines a positive
+measure on the whole real axis. The inequality in (947.12) is the
+pointwise estimate (947.6) multiplied by $|H|^2$ and integrated. The
+last equality follows from the first identity in (947.11) and
+(947.10).
+
+For completeness the cut representation also has convergent endpoint
+limits. On $0<s<a/2$, $H(-s)$ is real and bounded, so (947.7) gives
+$Y(s)=O(\sqrt s\,|\log s|)$. On $s>2A$, $H(-s)$ is real and
+$O(s^{-1})$, giving $Y(s)=O(s^{-5/2}\log s)$. Between these regions
+the boundary values are bounded. Apply Cauchy's formula to
+$Q(z)/(z-d)$ around the cut, with an inner radius $\varepsilon<d/2$
+and outer radius $R>2d$. The circle contributions are respectively
+$O(\varepsilon)$ and $O(R^{-2})$. Schwarz reflection gives
+$Q(-s-i0)=\overline{Q(-s+i0)}$, so the jump formula, with its sign
+as in (947.3), is
+$$
+Q(d)=-\frac1\pi\int_0^\infty
+             \frac{\operatorname{Im}Q(-s+i0)}{s+d}\,ds
+     =\int_0^\infty\frac{Y(s)}{s+d}\,ds.
+\tag{947.13}
+$$
+The endpoint estimates permit passage to both limits and leave no
+additive polynomial or endpoint term. Finally $Q(1)=m(1)H(1)=0$.
+This proves (947.4). $\square$
+
+**Theorem 947.2 (The Schur kernel comparison).** For distinct positive
+$1,b,c$, let $R_0$ and $v=(v_b,v_c)^T$ be as in Proposition 946.6,
+and define
+$$
+\begin{gathered}
+\psi_x=f_x-2g(x)f_1,\qquad v_x=\ell(x)-g(x),\\
+K_0=\begin{pmatrix}
+1/b&\log(c/b)/(c-b)\\
+\log(c/b)/(c-b)&1/c
+\end{pmatrix},\qquad
+D_m=\operatorname{diag}(m(b),m(c)).
+\end{gathered}
+\tag{947.14}
+$$
+Then, as real symmetric matrices and as complex Hermitian matrices,
+$$
+R_0\succeq D_mK_0D_m.
+\tag{947.15}
+$$
+Here $R_0$ is the $\mathcal H$ Gram matrix of $\psi_b,\psi_c$;
+$K_0$ is the unweighted $L^2(ds)$ Gram matrix of $f_b,f_c$.
+
+*Proof.* For real $a_b,a_c$ and any real smooth compactly supported $u$,
+Lemma 947.1 gives
+$$
+\begin{aligned}
+\int_0^\infty u(s)\sum_{x\in\{b,c\}}a_xm(x)f_x(s)\,ds
+&=\int_0^\infty Y(s)\sum_{x\in\{b,c\}}a_xf_x(s)\,ds\\
+&=\int_0^\infty Y(s)\sum_{x\in\{b,c\}}a_x\psi_x(s)\,ds.
+\end{aligned}
+\tag{947.16}
+$$
+Weighted Cauchy--Schwarz and (947.4) bound its absolute value by
+$$
+\|u\|_{L^2(ds)}
+\left\|\sum_{x\in\{b,c\}}a_x\psi_x\right\|_{\mathcal H}.
+$$
+Real $C_c^\infty(0,\infty)$ is dense in real $L^2(ds)$.
+Taking the supremum over its unit ball and squaring yields
+$a^TD_mK_0D_ma\le a^TR_0a$. This proves (947.15) for real
+coefficients. For a real symmetric matrix $S=R_0-D_mK_0D_m$ and
+$z=x+iy$, with real $x,y$,
+$z^*Sz=x^TSx+y^TSy\ge0$. Thus the same comparison holds for
+all complex coefficients. $\square$
+
+**Theorem 947.3 (Sharp ratio bound, collisions, and $K_3=5/2$).**
+Inequality (947.1) holds for every $b,c>0$, including all the confluent
+spaces $V(b,c)$ of (946.4). For each fixed $r\in(0,1]$,
+$$
+\sup_{\tau>0}C_3^*(r\tau,\tau)
+=\lim_{\tau\downarrow0}C_3^*(r\tau,\tau)
+=\frac12+\frac{2}{1+\kappa(r)},\qquad
+\kappa(r)=\frac{\sqrt r\log(1/r)}{1-r},\quad\kappa(1)=1.
+\tag{947.17}
+$$
+By symmetry this describes every fixed positive ratio $c/b$.
+Furthermore,
+$$
+\boxed{K_3=\frac52},\qquad
+\lim_{\delta\downarrow0}C_3(\delta^2,\delta)=\frac52.
+\tag{947.18}
+$$
+Thus (946.45) holds throughout its stated domain and extends by
+confluent continuity.
+
+*Proof.* The unweighted Gram matrix of $\sqrt b f_b,\sqrt c f_c$ is
+$\left(\begin{smallmatrix}1&\rho\\\rho&1\end{smallmatrix}\right)$.
+Cauchy--Schwarz gives $0<\rho\le1$, with equality only at $b=c$.
+Equation (947.5) gives $m(x)=\sqrt x\,v_x$. With
+$v_-=(v_b,-v_c)^T$, (947.15) becomes
+$$
+R_0\succeq
+\begin{pmatrix}v_b^2&\rho v_bv_c\\\rho v_bv_c&v_c^2\end{pmatrix}
+=\frac{1+\rho}{2}vv^T+\frac{1-\rho}{2}v_-v_-^T
+\succeq\frac{1+\rho}{2}vv^T.
+\tag{947.19}
+$$
+No sign assumption on $v_b,v_c$ is involved. Since $R_0>0$ for
+distinct $1,b,c$, set $q=v^TR_0^{-1}v\ge0$ and test (947.19)
+against $R_0^{-1}v$. This gives
+$q\ge(1+\rho)q^2/2$, whence $q\le2/(1+\rho)$, also if
+$q=0$. The anchor Schur identity (946.44) now yields (947.1).
+The real calculation controls complex rows as well, by Theorem 947.2
+or the real Riesz maximizer in (946.2).
+
+At a finite positive collision, the simple-resolvent Gram matrix need
+not remain invertible. Instead use the polynomial-numerator basis
+$s^j/[(s+1)(s+b)(s+c)]$, $j=0,1,2$, from Theorem 946.1.
+Its Gram is positive definite at every positive pair, and both Gram
+and functional coordinates are continuous. Approximate a colliding
+pair by distinct positive poles and pass to the limit in (947.1).
+The continuity of $\rho$ gives the claimed bound for $C_3^*$,
+including $b=c$, either pole equal to one, and $b=c=1$. This
+procedure preserves the derivative directions; specializing a
+singular simple-pole matrix before inversion would not do so.
+
+For $b=r\tau,c=\tau$, $\rho(b,c)=\kappa(r)$ independently of
+$\tau$. The simultaneous small-pole limit in Theorem 946.2 proves
+the reverse inequality for the supremum in (947.17). Explicitly, for
+$0<r<1$ the basis $f_1,\sqrt b f_b,\sqrt c f_c$ has limiting Gram
+and functional coordinates
+$$
+\begin{pmatrix}
+1/2&0&0\\0&1&\kappa(r)\\0&\kappa(r)&1
+\end{pmatrix},\qquad (1/2,1,1)^T.
+\tag{947.20}
+$$
+The low block contributes $2/(1+\kappa(r))$ to the squared dual
+norm. At $r=1$ use the confluent basis
+$f_1,\sqrt\tau f_\tau,\tau^{3/2}f_\tau^2$ instead. Its low
+block and functional tend to
+$$
+\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix},\qquad(1,1/2)^T,
+\tag{947.21}
+$$
+whose squared dual norm is one, and its cross Grams with the anchor
+vanish. This proves (947.17), including the confluent endpoint.
+Attainment here means a supremum approached at the small-pole
+boundary, not a claim that a finite positive pair realizes it.
+
+Finally $\rho>0$ makes the upper bound at most $5/2$. Along the
+separated rays $b=\delta^2,c=\delta$,
+$$
+\rho(\delta^2,\delta)=
+\frac{\sqrt\delta\log(1/\delta)}{1-\delta}\longrightarrow0.
+$$
+Theorem 946.2, or its basis in (946.13), gives limiting Gram
+$\operatorname{diag}(1/2,1,1)$ and functional $(1/2,1,1)^T$.
+Their squared dual norm is $1/2+1+1=5/2$, proving (947.18).
+The Schur identity then proves (946.45). At any fixed positive pair
+(947.1) is strictly below $5/2$; the global sharp value is approached
+through separating small poles. $\square$
+
+**Corollary 947.4 (The evaluated finite-loss and tensor consequences of
+Theorem 946.4).** Let $P$ be any retained density, $Q>0$ a retained
+density with at most three distinct eigenvalues, and $E$ an environment
+of dimension $m$. Let $B$ be a joint density satisfying
+$$
+\begin{gathered}
+A=P\otimes I_E/m,\qquad D=Q\otimes I_E/m,\qquad
+\operatorname{Tr}_E B=Q,\\
+\eta=\|D^{-1/2}(B-D)D^{-1/2}\|_{\mathrm{op}}<1.
+\end{gathered}
+\tag{947.22}
+$$
+Set, with the indicated factor order,
+$$
+\begin{gathered}
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\qquad
+\Delta=D(A\Vert B)-D(P\Vert Q),\\
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+a^2=\|M_1-M_0\|_2^2,\qquad e=\|A-R\|_1.
+\end{gathered}
+\tag{947.23}
+$$
+In Lemma 946.3 the same coefficient $L_3$ now has the evaluated form
+$$
+\begin{gathered}
+J_\eta=[\sqrt{1-\eta},\sqrt{1+\eta}],\\
+L_3(\eta)=\max_{p\in J_\eta}\max(1,p^2)
+ \left[\sqrt{5/2}+B_3(J_\eta)|p-1|\right]^2,\\
+L_3(0)=5/2,\qquad L_3(\eta)=5/2+O(\eta).
+\end{gathered}
+\tag{947.24}
+$$
+Here $B_3(J)$ is the finite derivative bound defined in (946.20);
+it is not assigned a new numerical value. Then
+$$
+a^2\le L_3(\eta)\Delta,\qquad
+e^2\le4L_3(\eta)\Delta=[10+O(\eta)]\Delta.
+\tag{947.25}
+$$
+These are bounds on the actual finite entropy loss. They are uniform
+in dimension, multiplicities, coherences, $P$, and the spectral floor of
+$Q$. Singular $P$ is allowed. At $\Delta=0$ the ordinary return is exact.
+
+The existing tensor consequence (946.35) holds with this same
+$L_3(\eta)$. Namely, with
+$\gamma=\max\{0,1-L_3(\eta)\Delta/2\}$, every $N\ge1$ and every
+common CPTP map $\Lambda_N$ satisfy
+$$
+\begin{aligned}
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+&\le2\sqrt{1-\gamma^{2N}}\\
+&\le\min\{2,2\sqrt{N L_3(\eta)\Delta}\}.
+\end{aligned}
+\tag{947.26}
+$$
+It compares the tensor powers of the original source and ordinary
+return, followed by the same processing.
+
+*Proof.* Theorem 947.3 evaluates $K_3$ in Lemma 946.3 and Theorem
+946.4. The complex extension in Theorem 947.2 ensures that the scalar
+bound applies to the coherent rows in (946.34). The uniform displacement
+lemma compares the actual row parameter
+$p=\sqrt{\lambda_\ell/a}\in J_\eta$ to its anchor; no Hessian
+replacement of $\Delta$ is made. Summing those rows and applying
+$e\le2a$ gives (947.25). In particular, for $0\le\eta\le3/4$,
+(946.28) reads
+$$
+5/2\le L_3(\eta)
+\le(1+\eta)\left[\sqrt{5/2}
+                    +B_3([1/2,3/2])\eta\right]^2.
+\tag{947.27}
+$$
+The actual marginal condition makes $R$ a density and
+$\|M_0\|_2=\|M_1\|_2=1$. For the purification overlap
+$\zeta=\operatorname{Tr}(M_0^*M_1)$,
+$\operatorname{Re}\zeta=1-a^2/2$, hence $|\zeta|\ge\gamma$.
+The tensor overlap has modulus $|\zeta|^N$. The trace distance of the
+pure purifications, followed by partial trace and $\Lambda_N$, gives
+the first inequality in (947.26); the elementary power bound gives
+the second. This uses $|\zeta|^N$, without assuming the overlap real.
+The one-copy sharp constant ten does not assert tensor sharpness at
+nonvanishing total loss. Nor does (947.25) replace $4L_3(\eta)$ by
+ten at a fixed nonzero $\eta$. $\square$
+
+**Corollary 947.5 (The evaluated physical optimum and access to both
+marginals).** With the precise suprema of (946.37), Theorem 946.5 now
+gives
+$$
+\boxed{\Gamma_3=10,\qquad\Gamma_3^{\mathrm{Gram}}=5/2.}
+\tag{947.28}
+$$
+The same values hold if one requires exactly three distinct retained
+eigenvalues, if one requires faithful $P$, or if one additionally
+requires the exact environment marginal
+$\operatorname{Tr}_H B=I_E/m$. These restrictions can be imposed
+together when arbitrary retained multiplicities are allowed. Thus even
+access to both exact reference marginals $Q$ and $I_E/m$ does not lower
+these optimal uniform asymptotic coefficients within the stated class.
+
+*Proof.* The upper bounds follow from (947.24)--(947.25), uniformly
+over every class in question. For the lower bounds take
+$b_n=\delta_n^2,c_n=\delta_n$, $\delta_n\downarrow0$, and the real
+maximizing rows $z_n=G(b_n,c_n)^{-1}\ell$. Their scalar quotients
+approach $5/2$ by Theorem 947.3. The realization in Theorem 946.5
+makes each row physical. Its order of limits is important: for each
+fixed spectrum and row, take the perturbation parameter $t\to0$ at
+fixed $\varepsilon>0$, and then let $\varepsilon\downarrow0$ to
+remove the reverse-row costs in (946.42). Choose actual finite
+$\varepsilon_n,t_n>0$ diagonally so that the two quotients approximate
+their row values, $\Delta_n>0$, and
+$t_n\|W_n\|_{\mathrm{op}}\to0$. Consequently
+$a_n^2/\Delta_n\to5/2$ and $e_n^2/\Delta_n\to10$.
+Positivity is enforced at every finite tuple by
+$t_n\|W_n\|_{\mathrm{op}}<1$; no uniform Taylor remainder in a
+collapsing spectrum or in $\varepsilon$ is used.
+
+For clarity about the second marginal, the elementary retained-rank-three
+witness has, in the two environment blocks, weights
+$(1\pm t\operatorname{Tr}V/Z)/2$. It has the actual retained marginal
+$Q$, but need not have tracial environment marginal. To impose both,
+use the source-orthogonal padding of Theorem 946.5:
+$$
+T'=\operatorname{diag}(1,b,c,1),\qquad
+V'=V\oplus(-V_{00}),\qquad
+\psi'=\psi_\varepsilon\oplus0,\qquad
+Q'=T'/(Z+1).
+\tag{947.29}
+$$
+Because $V_{11}=V_{22}=0$ in (946.39),
+$\operatorname{Tr}V'=0$. With
+$W'=T'^{-1/2}V'T'^{-1/2}$ and the construction (946.40), both
+$\operatorname{Tr}_E B=Q'$ and $\operatorname{Tr}_H B=I_2/2$
+hold exactly. The new vector carries no source mass, contributes no
+row cost, and repeats the anchor eigenvalue; there are still exactly
+three distinct retained eigenvalues. It preserves the limiting
+quotients. It does not establish the optional second-marginal claim
+at retained rank exactly three.
+
+Finally, at each finite tuple replace $P$ by
+$(1-\alpha)P+\alpha I_H/\dim H$ with sufficiently small $\alpha>0$.
+The loss and ordinary return depend linearly on $P$, and the relevant
+norms are continuous. Positive loss and both quotient approximations
+therefore persist. This operation leaves $B,Q'$ and its two marginal
+equalities unchanged. Taking $\alpha_n$ sufficiently small supplies
+faithful-source witnesses as well. These witnesses prove (947.28) in
+all the stated subclasses. $\square$
+
+**Provenance and scope.** The scalar multiplier and contour-contraction
+argument were supplied in the accompanying `petz-oracle-proof.txt`
+research note and checked here against the pinned definitions. This
+supplement supplies the branch-endpoint, cutoff, signed-weight, and
+complex-coefficient details. Its fixed-ratio and separated-ray lower
+limits reuse Theorem 946.2; its physical realization, optional matched
+environment marginal, and tensor comparison reuse Theorems 946.4--946.5
+and (946.35). This is a mathematical manuscript proof, without a
+literature-priority claim, Lean verification, freezing, or official
+acceptance. It proves the sharp scalar and one-copy asymptotic physical
+constants in the three-distinct-eigenvalue class; no unrestricted
+spectral recovery constant or tensor optimality is asserted.
+
+**Corollary 947.6 (explicit finite-loss coefficient).** In the class of
+Theorem 946.4 let $eta$ denote the actual relative perturbation
+and set
+$$
+L(\eta)=\frac{1}{1-\eta}
+\left[\sqrt{\frac52}+\frac{\sqrt{-\eta-\log(1-\eta)}}\pi\right]^2,
+\qquad 0\le\eta<1.
+$$
+Then $a^2\le L(\eta)\Delta$ and $e^2\le4L(\eta)\Delta$. Equation
+(946.35) holds with $L(\eta)$ in place of $L_3(\eta)$. In particular,
+$L(\eta)=5/2+(5/2+\sqrt5/\pi)\eta+O(\eta^2)$ as $\eta\downarrow0$.
+
+**Proof.** The integral in (946.19) gives
+$$
+\mathcal L_p(f)-p^{-1}\mathcal L_1(f)
+ =\frac{p^2-1}{\pi p}\int_0^\infty
+ \frac{\sqrt s\, f(s)}{(s+p^2)(s+1)}\,ds .
+$$
+Weighted Cauchy–Schwarz in $E_1$ bounds its absolute value by
+$\sqrt{p^2-1-\log(p^2)}\sqrt{E_1(f)}/(\pi p)$ because
+$$
+\int_0^\infty\frac{s}{(s+p^2)^2(s+1)}\,ds
+  =F(p^2)-p^2h(p^2)=g(p^2).
+$$
+The formula is continuous at $p=1$. Applying the anchored bound
+$|\mathcal L_1(f)|^2\le(5/2)E_1(f)$ and
+$E_1(f)\le\max(1,p^2)E_p(f)$ now gives
+$$
+ |\mathcal L_p(f)|^2\le
+ \frac{\max(1,p^2)}{p^2}
+ \left[\sqrt{\frac52}
+   +\frac{\sqrt{p^2-1-\log(p^2)}}{\pi}\right]^2 E_p(f).
+$$
+For $p^2\in[1-\eta,1+\eta]$, both factors of the coefficient attain
+their maximum at $p^2=1-\eta$. For the second factor this follows
+by monotonicity on each side of one and
+$\log((1+\eta)/(1-\eta))\ge2\eta$. Apply the row representation
+(946.34) and the trace and purification estimates in Theorem 946.4.
+The stated expansion follows from the Taylor series of $\log(1-\eta)$.
+$\square$
+
+The same argument converts any anchored bound in $E_1$ into an
+explicit estimate for a displaced row. The finite-$\eta$ coefficient
+above is an upper bound. The sharp physical value ten concerns the
+limit in (946.37).
+
+## 追加锚（本行以下为增补区）

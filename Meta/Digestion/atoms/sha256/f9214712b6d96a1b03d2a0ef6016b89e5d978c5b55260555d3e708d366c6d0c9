@@ -1,0 +1,142 @@
+**Lemma 947.1 (An anchor-cancelling analytic contraction).** On the plane
+cut along $(-\infty,0]$, use principal square roots and logarithms and put
+$$
+m(z)=\frac{\sqrt z\log z-(z-1)}{(z-1)^2}.
+\tag{947.2}
+$$
+The singularity at one is removable, with $m(1)=0$. For every real
+$u\in C_c^\infty(0,\infty)$ define
+$$
+H(z)=\int_0^\infty\frac{u(s)}{s+z}\,ds,\qquad
+Q(z)=m(z)H(z),\qquad
+Y(s)=-\frac1\pi\operatorname{Im}Q(-s+i0).
+\tag{947.3}
+$$
+Then $Y$ is real,
+$$
+\int_0^\infty(1+s)Y(s)^2\,ds\le\int_0^\infty u(s)^2\,ds,
+\qquad
+\int_0^\infty\frac{Y(s)}{s+d}\,ds=m(d)H(d)\quad(d>0).
+\tag{947.4}
+$$
+In particular, $\int_0^\infty Y(s)f_1(s)\,ds=0$.
+
+*Proof.* Taylor expansion at one gives
+$m(1+x)=-x/24+O(x^2)$. Direct substitution of the function $g$ in
+(946.3) gives, for $t>0$,
+$$
+m(t)=\frac1{1+\sqrt t}-\sqrt t\,g(t)
+     =\sqrt t\,[\ell(t)-g(t)].
+\tag{947.5}
+$$
+We first establish the boundary estimate
+$$
+(1-t)|m(t+i0)|^2\le1\qquad(t\in\mathbb R),
+\tag{947.6}
+$$
+where the value at zero is understood by continuity. For $s>0$ the
+upper boundary value on the cut is
+$$
+m(-s+i0)=
+\frac{1+s-\pi\sqrt s+i\sqrt s\log s}{(1+s)^2}.
+\tag{947.7}
+$$
+Writing $y=\log s$, the elementary inequality
+$$
+\frac{2\pi(1+s)}{\sqrt s}
+=4\pi\cosh(y/2)
+\ge4\pi+\frac\pi2y^2\ge\pi^2+y^2
+\tag{947.8}
+$$
+implies
+$$
+(1+s-\pi\sqrt s)^2+s(\log s)^2\le(1+s)^2.
+$$
+Thus $|m(-s+i0)|\le(1+s)^{-1}$, which implies (947.6) on
+the negative axis. On $0<t<1$, the integral formula for $g$ yields
+$$
+0\le g(t)=\int_0^\infty\frac{ds}{(s+1)^2(s+t)}
+\le\int_0^\infty\frac{ds}{(s+1)(s+t)}
+\le\left(\int_0^\infty f_1^2\,ds
+          \int_0^\infty f_t^2\,ds\right)^{1/2}
+=t^{-1/2}.
+\tag{947.9}
+$$
+Both $1/(1+\sqrt t)$ and $\sqrt t\,g(t)$ belong to $[0,1]$;
+(947.5) gives $|m(t)|\le1$. For $t\ge1$, (947.6) follows from
+$1-t\le0$.
+
+Here are the endpoint and contour justifications. Choose $0<a<A$ with
+$\operatorname{supp}u\subset[a,A]$. Integration by parts gives
+$$
+H(z)=-\int_0^\infty u'(s)\log(s+z)\,ds,\qquad
+\operatorname{Im}H(t+i0)=
+\begin{cases}-\pi u(-t),&t<0,\\0,&t>0.\end{cases}
+\tag{947.10}
+$$
+The logarithmic integral has bounded continuous boundary values; the
+compact smooth support removes endpoint terms. Near zero $H$ is
+analytic and bounded, while uniformly in the slit plane
+$$
+m(z)=1+O\!\left(|z|^{1/2}(1+|\log|z||)\right).
+$$
+Thus $Q$ is bounded at the branch endpoint. For $|z|>2A$, uniformly up
+to either bank of the cut,
+$H(z)=O(|z|^{-1})$, $m(z)=O(|z|^{-1})$, and
+$Q(z)=O(|z|^{-2})$. These estimates justify removing a small semicircle
+at zero and sending an outer semicircle to infinity in the upper
+half-plane. The respective small-arc contributions to the integrals of
+$H^2$ and $(1-z)Q^2$ are $O(\varepsilon)$; the outer-arc contributions
+are $O(R^{-1})$ and $O(R^{-2})$. Boundary convergence away from zero
+follows from (947.10), and all resulting real-axis integrals are
+absolutely convergent. Cauchy's theorem therefore gives
+$$
+\int_{\mathbb R}H(t+i0)^2\,dt=0,\qquad
+\int_{\mathbb R}(1-t)Q(t+i0)^2\,dt=0.
+\tag{947.11}
+$$
+
+Taking real parts, and using that $H,Q$ are real on the positive axis,
+gives the precise weighted identity and contraction
+$$
+\begin{aligned}
+2\pi^2\int_0^\infty(1+s)Y(s)^2\,ds
+&=\int_{\mathbb R}(1-t)|Q(t+i0)|^2\,dt\\
+&\le\int_{\mathbb R}|H(t+i0)|^2\,dt
+=2\pi^2\int_0^\infty u(s)^2\,ds.
+\end{aligned}
+\tag{947.12}
+$$
+In detail, the second identity in (947.11) says that the integrals of
+$(1-t)(\operatorname{Re}Q)^2$ and
+$(1-t)(\operatorname{Im}Q)^2$ are equal. Hence the middle integral
+in (947.12) equals twice the latter. Although $1-t$ is negative on
+$t>1$, $\operatorname{Im}Q(t+i0)=0$ on that entire interval, and
+indeed on all $t>0$. The remaining imaginary-part integral is supported
+on $t=-s<0$, where the weight is $1+s>0$. Thus this use of a signed
+weight is legitimate; it does not assume that $1-t$ defines a positive
+measure on the whole real axis. The inequality in (947.12) is the
+pointwise estimate (947.6) multiplied by $|H|^2$ and integrated. The
+last equality follows from the first identity in (947.11) and
+(947.10).
+
+For completeness the cut representation also has convergent endpoint
+limits. On $0<s<a/2$, $H(-s)$ is real and bounded, so (947.7) gives
+$Y(s)=O(\sqrt s\,|\log s|)$. On $s>2A$, $H(-s)$ is real and
+$O(s^{-1})$, giving $Y(s)=O(s^{-5/2}\log s)$. Between these regions
+the boundary values are bounded. Apply Cauchy's formula to
+$Q(z)/(z-d)$ around the cut, with an inner radius $\varepsilon<d/2$
+and outer radius $R>2d$. The circle contributions are respectively
+$O(\varepsilon)$ and $O(R^{-2})$. Schwarz reflection gives
+$Q(-s-i0)=\overline{Q(-s+i0)}$, so the jump formula, with its sign
+as in (947.3), is
+$$
+Q(d)=-\frac1\pi\int_0^\infty
+             \frac{\operatorname{Im}Q(-s+i0)}{s+d}\,ds
+     =\int_0^\infty\frac{Y(s)}{s+d}\,ds.
+\tag{947.13}
+$$
+The endpoint estimates permit passage to both limits and leave no
+additive polynomial or endpoint term. Finally $Q(1)=m(1)H(1)=0$.
+This proves (947.4). $\square$
+

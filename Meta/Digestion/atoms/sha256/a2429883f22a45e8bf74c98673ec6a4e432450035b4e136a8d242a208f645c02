@@ -1,0 +1,46 @@
+**Corollary 947.6 (explicit finite-loss coefficient).** In the class of
+Theorem 946.4 let $eta$ denote the actual relative perturbation
+and set
+$$
+L(\eta)=\frac{1}{1-\eta}
+\left[\sqrt{\frac52}+\frac{\sqrt{-\eta-\log(1-\eta)}}\pi\right]^2,
+\qquad 0\le\eta<1.
+$$
+Then $a^2\le L(\eta)\Delta$ and $e^2\le4L(\eta)\Delta$. Equation
+(946.35) holds with $L(\eta)$ in place of $L_3(\eta)$. In particular,
+$L(\eta)=5/2+(5/2+\sqrt5/\pi)\eta+O(\eta^2)$ as $\eta\downarrow0$.
+
+**Proof.** The integral in (946.19) gives
+$$
+\mathcal L_p(f)-p^{-1}\mathcal L_1(f)
+ =\frac{p^2-1}{\pi p}\int_0^\infty
+ \frac{\sqrt s\, f(s)}{(s+p^2)(s+1)}\,ds .
+$$
+Weighted Cauchy–Schwarz in $E_1$ bounds its absolute value by
+$\sqrt{p^2-1-\log(p^2)}\sqrt{E_1(f)}/(\pi p)$ because
+$$
+\int_0^\infty\frac{s}{(s+p^2)^2(s+1)}\,ds
+  =F(p^2)-p^2h(p^2)=g(p^2).
+$$
+The formula is continuous at $p=1$. Applying the anchored bound
+$|\mathcal L_1(f)|^2\le(5/2)E_1(f)$ and
+$E_1(f)\le\max(1,p^2)E_p(f)$ now gives
+$$
+ |\mathcal L_p(f)|^2\le
+ \frac{\max(1,p^2)}{p^2}
+ \left[\sqrt{\frac52}
+   +\frac{\sqrt{p^2-1-\log(p^2)}}{\pi}\right]^2 E_p(f).
+$$
+For $p^2\in[1-\eta,1+\eta]$, both factors of the coefficient attain
+their maximum at $p^2=1-\eta$. For the second factor this follows
+by monotonicity on each side of one and
+$\log((1+\eta)/(1-\eta))\ge2\eta$. Apply the row representation
+(946.34) and the trace and purification estimates in Theorem 946.4.
+The stated expansion follows from the Taylor series of $\log(1-\eta)$.
+$\square$
+
+The same argument converts any anchored bound in $E_1$ into an
+explicit estimate for a displaced row. The finite-$\eta$ coefficient
+above is an upper bound. The sharp physical value ten concerns the
+limit in (946.37).
+

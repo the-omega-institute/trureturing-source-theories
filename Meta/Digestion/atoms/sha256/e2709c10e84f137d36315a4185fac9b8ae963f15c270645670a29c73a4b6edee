@@ -1,0 +1,76 @@
+**Corollary 947.5 (The evaluated physical optimum and access to both
+marginals).** With the precise suprema of (946.37), Theorem 946.5 now
+gives
+$$
+\boxed{\Gamma_3=10,\qquad\Gamma_3^{\mathrm{Gram}}=5/2.}
+\tag{947.28}
+$$
+The same values hold if one requires exactly three distinct retained
+eigenvalues, if one requires faithful $P$, or if one additionally
+requires the exact environment marginal
+$\operatorname{Tr}_H B=I_E/m$. These restrictions can be imposed
+together when arbitrary retained multiplicities are allowed. Thus even
+access to both exact reference marginals $Q$ and $I_E/m$ does not lower
+these optimal uniform asymptotic coefficients within the stated class.
+
+*Proof.* The upper bounds follow from (947.24)--(947.25), uniformly
+over every class in question. For the lower bounds take
+$b_n=\delta_n^2,c_n=\delta_n$, $\delta_n\downarrow0$, and the real
+maximizing rows $z_n=G(b_n,c_n)^{-1}\ell$. Their scalar quotients
+approach $5/2$ by Theorem 947.3. The realization in Theorem 946.5
+makes each row physical. Its order of limits is important: for each
+fixed spectrum and row, take the perturbation parameter $t\to0$ at
+fixed $\varepsilon>0$, and then let $\varepsilon\downarrow0$ to
+remove the reverse-row costs in (946.42). Choose actual finite
+$\varepsilon_n,t_n>0$ diagonally so that the two quotients approximate
+their row values, $\Delta_n>0$, and
+$t_n\|W_n\|_{\mathrm{op}}\to0$. Consequently
+$a_n^2/\Delta_n\to5/2$ and $e_n^2/\Delta_n\to10$.
+Positivity is enforced at every finite tuple by
+$t_n\|W_n\|_{\mathrm{op}}<1$; no uniform Taylor remainder in a
+collapsing spectrum or in $\varepsilon$ is used.
+
+For clarity about the second marginal, the elementary retained-rank-three
+witness has, in the two environment blocks, weights
+$(1\pm t\operatorname{Tr}V/Z)/2$. It has the actual retained marginal
+$Q$, but need not have tracial environment marginal. To impose both,
+use the source-orthogonal padding of Theorem 946.5:
+$$
+T'=\operatorname{diag}(1,b,c,1),\qquad
+V'=V\oplus(-V_{00}),\qquad
+\psi'=\psi_\varepsilon\oplus0,\qquad
+Q'=T'/(Z+1).
+\tag{947.29}
+$$
+Because $V_{11}=V_{22}=0$ in (946.39),
+$\operatorname{Tr}V'=0$. With
+$W'=T'^{-1/2}V'T'^{-1/2}$ and the construction (946.40), both
+$\operatorname{Tr}_E B=Q'$ and $\operatorname{Tr}_H B=I_2/2$
+hold exactly. The new vector carries no source mass, contributes no
+row cost, and repeats the anchor eigenvalue; there are still exactly
+three distinct retained eigenvalues. It preserves the limiting
+quotients. It does not establish the optional second-marginal claim
+at retained rank exactly three.
+
+Finally, at each finite tuple replace $P$ by
+$(1-\alpha)P+\alpha I_H/\dim H$ with sufficiently small $\alpha>0$.
+The loss and ordinary return depend linearly on $P$, and the relevant
+norms are continuous. Positive loss and both quotient approximations
+therefore persist. This operation leaves $B,Q'$ and its two marginal
+equalities unchanged. Taking $\alpha_n$ sufficiently small supplies
+faithful-source witnesses as well. These witnesses prove (947.28) in
+all the stated subclasses. $\square$
+
+**Provenance and scope.** The scalar multiplier and contour-contraction
+argument were supplied in the accompanying `petz-oracle-proof.txt`
+research note and checked here against the pinned definitions. This
+supplement supplies the branch-endpoint, cutoff, signed-weight, and
+complex-coefficient details. Its fixed-ratio and separated-ray lower
+limits reuse Theorem 946.2; its physical realization, optional matched
+environment marginal, and tensor comparison reuse Theorems 946.4--946.5
+and (946.35). This is a mathematical manuscript proof, without a
+literature-priority claim, Lean verification, freezing, or official
+acceptance. It proves the sharp scalar and one-copy asymptotic physical
+constants in the three-distinct-eigenvalue class; no unrestricted
+spectral recovery constant or tensor optimality is asserted.
+
