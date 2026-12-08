@@ -1,0 +1,104 @@
+**Theorem 83.7 (Smooth full-support priors at every fixed contrast).** Fix $h\in(0,1]$, $\alpha\ge E$, and any sequence of true supplies with $B=o(T)$. There are independent, non-atomic physical frame priors $\pi_{0,T},\pi_{1,T}$ with positive smooth density on every distinct physical orientation circle such that, for every fixed $s\ge0$,
+
+$$
+F_{A_T,C_T}(e^{-sT})\le\exp[-(E+s)T+o(T)].
+\tag{83.23}
+$$
+
+Their actual full-mixture POVM (83.16) satisfies
+
+$$
+\log K_{A_T,C_T}
+=\log R_{\rm Bayes}^*(A_T,C_T)
+=\log R_{\rm Bayes}(P_{0,T},P_{1,T})
+=-ET+o(T).
+\tag{83.24}
+$$
+
+If $S<\infty$ and $\alpha\ge E+S$, these same priors additionally satisfy, uniformly for $0\le s\le S$,
+
+$$
+\log F_{A_T,C_T}(e^{-sT})=-(E+2s)T+o(T).
+\tag{83.25}
+$$
+
+The priors depend on $T$. These conclusions concern their original-prior Bayes experiment, and do not assert a full-family minimax exponent.
+
+**Proof.** Choose an attaining pair $(M_*,N_*)$ as in Lemma 83.6. Let $H_0,H_1$ be normalized physical Haar priors, with both orientations included and the alternative labels merged at $h=1$. Set $\varepsilon_T=e^{-\alpha T}$. In a local physical angular chart about each attaining matrix choose a smooth probability bump $\nu_{i,T}$ supported within angular distance
+
+$$
+w_T\le\frac{\varepsilon_T}{L_h\sqrt{3T/a}},
+\qquad
+\pi_{i,T}=(1-\varepsilon_T)\nu_{i,T}+\varepsilon_T H_i,
+\tag{83.26}
+$$
+
+where $L_h\ge1$ bounds the Frobenius norms of the angular derivatives of all physical matrix curves. For large $T$ these arcs lie in their charts; arcs crossing coordinate seams use real lifts. Each $\pi_{i,T}$ has a positive smooth density on every physical component, and has no atoms. Independently sample one frame from each hypothesis prior, using that frame throughout its entire supplied state.
+
+The needed trace estimate is (81.3), whose stationary normalization can also be checked directly:
+
+$$
+\|\rho_{M,\mathcal S}-\rho_{N,\mathcal S}\|_1
+\le\sqrt{3T/a}\,\|M-N\|_F.
+\tag{83.27}
+$$
+
+Indeed purify by $\Psi_M=\sum_zv_{M,z}\otimes|z\rangle$, of norm one. For each column, the deficit of $G(M,N)$ is
+
+$$
+1-\sum_i\sqrt{M_{ij}N_{ij}}
+=\frac12\sum_i(\sqrt{M_{ij}}-\sqrt{N_{ij}})^2
+\le\frac{3}{8a}\|M-N\|_F^2=:\eta.
+$$
+
+If $\eta<1$, positivity makes the column sums of $G^\ell$ at least $(1-\eta)^\ell$. Sum (83.2) over the actual endpoints, with exactly one factor $1/3$ per block, to get $\langle\Psi_M,\Psi_N\rangle\ge(1-\eta)^T$. The pure-state trace-distance formula and partial-trace contractivity give a bound $2\sqrt{2T\eta}$, which is (83.27). If the right side of (83.27) is at least two, trace one proves the assertion directly; otherwise $\eta<1$ and the preceding argument applies.
+
+By (83.26)–(83.27), each bump mixture is within $\varepsilon_T$ of its central state in trace norm. Adding the Haar background costs at most $2\varepsilon_T$. Thus, for the actual mixtures,
+
+$$
+\delta_T=\|A_T-A_*\|_1+\|C_T-C_*\|_1\le6\varepsilon_T.
+$$
+
+Theorem 83.2 and Lemma 83.6 give the explicit finite bound
+
+$$
+F_{A_T,C_T}(q)
+\le\frac{q^2}{4}\Lambda^B e^{-ET}
++\frac6{\mathrm e}\varepsilon_T q,\qquad 0<q\le1.
+\tag{83.28}
+$$
+
+For $B=o(T)$ this proves (83.23), with uniform remainders on bounded $s$ intervals. If $\alpha\ge E+S$, it gives the stronger upper exponent $E+2s$ uniformly for $0\le s\le S$. Corollary 83.4 in the common physical compression gives
+
+$$
+K_{A_T,C_T}
+\le\frac12\Upsilon^B e^{-ET}
++O_{\alpha,h}\bigl((T+B+\log(T+1))e^{-\alpha T}\bigr)
+=\exp[-ET+o(T)].
+\tag{83.29}
+$$
+
+The bound applies eventually since $\delta_T\le1$. Proposition 83.5 now controls an actual collective POVM formed from $A_T,C_T$.
+
+For matching lower bounds, use the product of the two bump measures, not a fictitious atom at their centers. By uniform continuity of the physical pair exponent, every pair on the two shrinking bump arcs has $e(M,N)\le E+\omega_T$, where $\omega_T\to0$. The lower bound from (83.21)–(83.22) is uniform over all physical pairs. Independence and positivity therefore imply
+
+$$
+\operatorname{Tr}(A_TC_T)
+\ge(1-\varepsilon_T)^2\kappa_0^B e^{-(E+\omega_T)T}
+=\exp[-ET-o(T)].
+\tag{83.30}
+$$
+
+For any trace-one mixtures their positive eigenvalues are at most one, so directly from the original sums
+
+$$
+F_{A_T,C_T}(q)\ge\frac{q^2}{9}\operatorname{Tr}(A_TC_T)
+\quad(0<q\le1),\qquad
+K_{A_T,C_T}\ge\frac12\operatorname{Tr}(A_TC_T).
+\tag{83.31}
+$$
+
+Combine (83.29)–(83.31) with (83.17) to prove (83.24); (83.28) and (83.30)–(83.31) prove (83.25). This works at every fixed contrast, including $h=1$, and requires no additional long-block hypothesis beyond $B=o(T)$.
+
+Although these priors have full support, their guaranteed density lower bound relative to Haar is $\varepsilon_T$, whose reciprocal is exponential in $T$. Applying the Haar Loewner comparison of base §14 with this density bound would therefore introduce an exponential cost. The Bayes conclusions above give no full-family minimax equality and no theorem for fixed Haar priors at arbitrary contrast. $\square$
+

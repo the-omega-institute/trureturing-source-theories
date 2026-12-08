@@ -1,0 +1,57 @@
+**Theorem 83.2 (Dimension-free transfer of the original floor).** Let $A,C,A',C'$ be arbitrary positive operators on the same finite-dimensional Hilbert space, and set
+
+$$
+\delta=\|A-A'\|_1+\|C-C'\|_1.
+$$
+
+For every $q>0$,
+
+$$
+|F_{A,C}(q)-F_{A',C'}(q)|\le\frac q{\mathrm e}\,\delta.
+\tag{83.9}
+$$
+
+If all four operators have norm at most one, the bound improves to $\min(q/\mathrm e,1)\delta$. In particular it applies to the physical trace-one mixtures, with the full trace error over all original sectors and with no endpoint-count factor.
+
+**Proof.** Diagonalization and $\int_0^\infty t e^{-ut}\,dt=u^{-2}$ give the exact identity
+
+$$
+F_{A,C}(q)=q^2\int_0^\infty t e^{-qt}
+\operatorname{Tr}\bigl(f_t(A)f_t(C)\bigr)\,dt.
+\tag{83.10}
+$$
+
+Indeed the spectral summand inside the trace is $\lambda_i\mu_j e^{-t(\lambda_i+\mu_j)}|\langle a_i,c_j\rangle|^2$. Thus (83.10) recovers precisely the denominator $(\lambda_i+\mu_j+q)^2$, including the actual masses in (83.4). Split its trace difference as
+
+$$
+\operatorname{Tr}\bigl((f_t(A)-f_t(A'))f_t(C)\bigr)
++\operatorname{Tr}\bigl(f_t(A')(f_t(C)-f_t(C'))\bigr).
+$$
+
+Trace duality and (83.6) bound the absolute value by $\delta/(\mathrm e t)$. Consequently
+
+$$
+|F_{A,C}(q)-F_{A',C'}(q)|
+\le\frac{q^2\delta}{\mathrm e}\int_0^\infty e^{-qt}\,dt
+=\frac{q\delta}{\mathrm e}.
+$$
+
+For contractions the alternative trace bound is $\delta$, giving $q^2\delta\int_0^\infty t e^{-qt}\,dt=\delta$. Combine the two estimates. No spectral lower bound, inverse Gram matrix, or sector normalization enters the proof. $\square$
+
+For example, suppose a positive physical approximant satisfies, along a true-supply sequence,
+
+$$
+F_{A',C'}(e^{-sT})\le e^{-(E+2s)T+o(T)},\qquad
+\delta\le e^{-\alpha T+o(T)}.
+$$
+
+Then Theorem 83.2 yields
+
+$$
+F_{A,C}(e^{-sT})
+\le e^{-(E+2s)T+o(T)}+e^{-(\alpha+s)T+o(T)}.
+\tag{83.11}
+$$
+
+The accuracy exponent $\alpha\ge E$ suffices for the target upper exponent $E+s$ for every fixed $s\ge0$. If the input remainders are uniform on $0\le s\le S$, the conclusion is uniform there; $\alpha\ge E+S$ suffices for the stronger exponent $E+2s$ throughout that interval. This strengthens the transfer available from Lemma 78.1. It does not construct the needed well-controlled approximants for a general circle prior.
+

@@ -1,0 +1,50 @@
+**Proposition 83.5 (Grouped real binary POVM).** For the actual trace-one mixtures $A,C$, let $S=A+C$, let $\Pi$ project onto $\operatorname{supp}S$, and take $S^{-1/2}$ to be zero on its kernel. The effects
+
+$$
+P_0=S^{-1/2}AS^{-1/2}+(I-\Pi),\qquad
+P_1=S^{-1/2}CS^{-1/2}
+\tag{83.16}
+$$
+
+form a real binary POVM on the original supplied edges, with $P_0$ deciding null. With equal hypothesis probabilities,
+
+$$
+\frac12K_{A,C}\le R_{\rm Bayes}^*(A,C)
+\le R_{\rm Bayes}(P_0,P_1)
+=\frac12\{\operatorname{Tr}(AP_1)+\operatorname{Tr}(CP_0)\}
+\le4K_{A,C}.
+\tag{83.17}
+$$
+
+This is the comparison of [base Proposition 14.1 and §60][83-base], applicable to arbitrary independent Borel priors through their finite physical spectral supports.
+
+**Proof.** Positivity and $P_0+P_1=I$ follow immediately. The matrices are real. For any effect $D$ deciding null, split $\langle a_i,c_j\rangle$ through $D$ and $I-D$. Weighted Cauchy gives
+
+$$
+\frac{\lambda_i\mu_j}{\lambda_i+\mu_j}|\langle a_i,c_j\rangle|^2
+\le\mu_j|\langle a_i,Dc_j\rangle|^2
++\lambda_i|\langle a_i,(I-D)c_j\rangle|^2.
+$$
+
+Bessel and $D^2\le D$, $(I-D)^2\le I-D$ imply $K_{A,C}\le\operatorname{Tr}(CD)+\operatorname{Tr}(A(I-D))$. This also holds for effects mixing endpoint sectors, since the partial Bessel sums are bounded by the global ones. It proves the lower bound in (83.17).
+
+For the upper bound, let $U,V$ have columns $\sqrt{\lambda_i}a_i$, $\sqrt{\mu_j}c_j$ on the positive physical spectral supports, and put
+
+$$
+W=[U,V],\qquad H=W^*W,\qquad
+D_0=\operatorname{diag}(U^*U,V^*V),\qquad H_t=(1-t)D_0+tH.
+$$
+
+Polar decomposition gives $W^*S^{-1/2}W=\sqrt H$. The two trace errors of (83.16) are the squared Hilbert–Schmidt norms of its two off-diagonal blocks; these norms are equal, and either squared norm is the equal-weight Bayes error. For $t<1$, differentiating $\sqrt{H_t}$ gives a Sylvester equation. If $\mathcal L_J$ and $\mathcal R_J$ denote left and right multiplication by $J$ on Hilbert–Schmidt space, then
+
+$$
+\begin{aligned}
+\left\|\frac{d}{dt}\sqrt{H_t}\right\|_{\rm HS}^2
+&\le\langle H-D_0,(\mathcal L_{H_t}+\mathcal R_{H_t})^{-1}(H-D_0)\rangle_{\rm HS}\\
+&\le\frac{2K_{A,C}}{1-t}.
+\end{aligned}
+\tag{83.18}
+$$
+
+The first step uses $(\sqrt x+\sqrt y)^2\ge x+y$. For the second, $H_t\ge(1-t)D_0$ orders the left-plus-right multiplication operators, and their positive inverses reverse that order. In the $D_0$ eigenbasis the two off-diagonal contributions are exactly $2K_{A,C}$, with the original denominators $\lambda_i+\mu_j$. Integration gives $\|\sqrt H-\sqrt{D_0}\|_{\rm HS}^2\le8K_{A,C}$, including singular $H$ by continuity. The two off-diagonal blocks contribute equally to this squared norm, proving the factor $4$ in (83.17). This constructs the measurement from the original mixtures, rather than transferring a surrogate spectral test. $\square$
+

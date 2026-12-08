@@ -1641,3 +1641,499 @@ This applies to non-atomic priors on arbitrarily short nondegenerate arcs and to
 The proposition identifies the obstruction to replacing a finite-node range projection by the actual infinite-support range projection through weak convergence or shrinking carrier width. For each component with span dimension greater than one, priors on arbitrarily short shrinking arcs can converge to a point mass while their ranges continue to equal the full component span. The generalized Borel floor bound remains open at arbitrary fixed contrast. The projection in Theorem 79.2 has an exponentially small allowed null error, while (78.1) controls the exact original spectra. Theorems 80.1 and 81.1 apply with their stated carrier, supply and mass hypotheses.
 
 ## 追加锚（本行以下为增补区）
+
+## 83. Fourier trace-norm transfer, weighted spectral cutoff, and full-support moving priors
+
+This section extends Lemma 78.1 at Theory commit [`4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd`][83-pin] by an additive estimate proportional to the common floor $q$. It also gives a weighted spectral cutoff, an energy continuity modulus, and a physical application with smooth full-support priors that depend on the supply size. The existing statements and their hypotheses are retained. In particular, the intermediate-band assertion for arbitrary independent Borel priors at every prescribed fixed contrast remains open. The arguments below are ordinary finite-dimensional mathematical proofs, without a claim of Lean/kernel verification or official acceptance of that open assertion.
+
+### 83.1. The physical experiment and its original spectra
+
+Retain the physical families and true-supply convention of §68 and [base §§1, 13–15 and 45][83-base]. Thus
+
+$$
+\begin{gathered}
+P=\frac{\mathbf1\mathbf1^{\mathsf T}}3,\qquad Q=I-P,\qquad
+r=\frac1{75},\qquad a=\frac{24}{25},\qquad b=\frac{79}{75},\\
+M(W,\delta)=P+rQ+r(uv^{\mathsf T}+\delta vu^{\mathsf T}),\qquad
+W=(u,v)\in O(2),\qquad \delta\in\{0,h\},\qquad 0<h\le1.
+\end{gathered}
+\tag{83.1}
+$$
+
+Here $h$ is fixed independently of $T$, and the ordered frames of $\mathbf1^\perp$ include both orientations. Write $\mathcal M_0,\mathcal M_h$ for the sets of distinct physical matrices. All entries lie in $[a/3,b/3]$. At $h=1$, push the alternative measure to its single physical circle before computing supports or masses, merging repeated physical labels. The tensors remain $\sqrt{M_{ij}}\,|i\rangle\langle j|$ in the column-transition convention. Their length-one injectivity and parent-gap lower bound $41/81$ are inherited from base §1; they are not consequences of the spectral estimates below.
+
+A true supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ consists of independently stationary blocks with positive integer lengths and $T=\sum_b\ell_b$. Under each hypothesis one frame is shared throughout all true blocks. The null and alternative priors are independent probability measures. For an endpoint tuple $z=((i_b,j_b))_{b=1}^B$, let $v_{M,z}$ have legal-path coordinates $3^{-B/2}\prod_{\text{edges}}\sqrt{M_{x_tx_{t-1}}}$. Then
+
+$$
+\begin{aligned}
+\rho_{M,\mathcal S}&=\bigoplus_z|v_{M,z}\rangle\langle v_{M,z}|,
+&p_z(M)&=\|v_{M,z}\|^2=3^{-B}\prod_b(M^{\ell_b})_{i_bj_b},\\
+\langle v_{M,z},v_{N,z}\rangle
+&=3^{-B}\prod_b(G(M,N)^{\ell_b})_{i_bj_b},
+&G(M,N)_{ij}&=\sqrt{M_{ij}N_{ij}}.
+\end{aligned}
+\tag{83.2}
+$$
+
+There is one stationary factor $1/3$ per true block, and $\operatorname{Tr}\rho_{M,\mathcal S}=1$. Put
+
+$$
+A=\int\rho_{M,\mathcal S}\,d\pi_0(M),\qquad
+C=\int\rho_{N,\mathcal S}\,d\pi_1(N),\qquad
+e(M,N)=-2\log\rho(G(M,N)),\qquad
+E=E_{\rm pair}(h)=\min_{\mathcal M_0\times\mathcal M_h}e(M,N)>0.
+\tag{83.3}
+$$
+
+The minimum is attained by compactness. All logarithms are natural. For the positive eigenpairs $(\lambda_{z,i},a_{z,i})$ of $A_z$ and $(\mu_{z,j},c_{z,j})$ of $C_z$, use exactly
+
+$$
+\begin{aligned}
+F_{A,C}(q)&=\sum_{z,i,j}
+\frac{q^2\lambda_{z,i}\mu_{z,j}|\langle a_{z,i},c_{z,j}\rangle|^2}
+{(\lambda_{z,i}+\mu_{z,j}+q)^2},\qquad q>0,\\
+K_{A,C}&=\sum_{z,i,j}
+\frac{\lambda_{z,i}\mu_{z,j}|\langle a_{z,i},c_{z,j}\rangle|^2}
+{\lambda_{z,i}+\mu_{z,j}}
+=\int_0^\infty F_{A,C}(q)\,\frac{dq}{q^2}.
+\end{aligned}
+\tag{83.4}
+$$
+
+The eigenvalues include their actual endpoint masses and prior weights. The scalar $q$ is common to all sectors. The abstract operator lemmas below use the same formulas without $z$; orthogonality makes them identical to (83.4) for the physical direct sums. Zero eigenvalues contribute zero.
+
+### 83.2. An exact Fourier estimate and transfer to the original floor
+
+**Lemma 83.1 (Fourier trace-ideal estimate).** For any selfadjoint operators $X,Y$ on the same finite-dimensional Hilbert space, the function $g(x)=x e^{-|x|}$ satisfies
+
+$$
+\|g(X)-g(Y)\|_1\le\|X-Y\|_1.
+\tag{83.5}
+$$
+
+Consequently, for $t>0$, $H,J\ge0$, and $f_t(H)=He^{-tH}$,
+
+$$
+\|f_t(H)-f_t(J)\|_1\le\|H-J\|_1,\qquad
+\|f_t(H)\|\le\frac1{\mathrm e t}.
+\tag{83.6}
+$$
+
+If also $\|H\|\le1$, then $\|f_t(H)\|\le1$. Here $\mathrm e$ is Euler's number.
+
+**Proof.** With the convention $\widehat g(\xi)=\int_{\mathbb R}e^{-i\xi x}g(x)\,dx$, differentiate the transform $2/(1+\xi^2)$ of $e^{-|x|}$ to obtain
+
+$$
+\widehat g(\xi)=-\frac{4i\xi}{(1+\xi^2)^2},\qquad
+\frac1{2\pi}\int_{\mathbb R}|\xi|\,|\widehat g(\xi)|\,d\xi
+=\frac2\pi\int_{\mathbb R}\frac{\xi^2}{(1+\xi^2)^2}\,d\xi=1.
+\tag{83.7}
+$$
+
+The last integral is $\pi/2$, by $\xi=\tan\theta$. Both the Fourier inversion integral and its displayed first moment are absolutely convergent. Spectral calculus therefore gives matrix-norm Fourier inversion. Duhamel's identity gives
+
+$$
+\begin{aligned}
+e^{i\xi X}-e^{i\xi Y}
+&=i\xi\int_0^1e^{i\xi(1-u)X}(X-Y)e^{i\xi uY}\,du,\\
+\|e^{i\xi X}-e^{i\xi Y}\|_1
+&\le|\xi|\,\|X-Y\|_1.
+\end{aligned}
+\tag{83.8}
+$$
+
+Integrate this estimate against $|\widehat g|/(2\pi)$ and use (83.7). For positive $H$, $f_t(H)=t^{-1}g(tH)$, so scaling proves the first estimate in (83.6). Maximizing $x e^{-tx}$ on $x\ge0$ proves the second, and $x e^{-tx}\le x$ proves the additional norm bound. The proof allows noncommuting and singular matrices. Its auxiliary complex Fourier integrals do not change the real physical states or effects. $\square$
+
+**Theorem 83.2 (Dimension-free transfer of the original floor).** Let $A,C,A',C'$ be arbitrary positive operators on the same finite-dimensional Hilbert space, and set
+
+$$
+\delta=\|A-A'\|_1+\|C-C'\|_1.
+$$
+
+For every $q>0$,
+
+$$
+|F_{A,C}(q)-F_{A',C'}(q)|\le\frac q{\mathrm e}\,\delta.
+\tag{83.9}
+$$
+
+If all four operators have norm at most one, the bound improves to $\min(q/\mathrm e,1)\delta$. In particular it applies to the physical trace-one mixtures, with the full trace error over all original sectors and with no endpoint-count factor.
+
+**Proof.** Diagonalization and $\int_0^\infty t e^{-ut}\,dt=u^{-2}$ give the exact identity
+
+$$
+F_{A,C}(q)=q^2\int_0^\infty t e^{-qt}
+\operatorname{Tr}\bigl(f_t(A)f_t(C)\bigr)\,dt.
+\tag{83.10}
+$$
+
+Indeed the spectral summand inside the trace is $\lambda_i\mu_j e^{-t(\lambda_i+\mu_j)}|\langle a_i,c_j\rangle|^2$. Thus (83.10) recovers precisely the denominator $(\lambda_i+\mu_j+q)^2$, including the actual masses in (83.4). Split its trace difference as
+
+$$
+\operatorname{Tr}\bigl((f_t(A)-f_t(A'))f_t(C)\bigr)
++\operatorname{Tr}\bigl(f_t(A')(f_t(C)-f_t(C'))\bigr).
+$$
+
+Trace duality and (83.6) bound the absolute value by $\delta/(\mathrm e t)$. Consequently
+
+$$
+|F_{A,C}(q)-F_{A',C'}(q)|
+\le\frac{q^2\delta}{\mathrm e}\int_0^\infty e^{-qt}\,dt
+=\frac{q\delta}{\mathrm e}.
+$$
+
+For contractions the alternative trace bound is $\delta$, giving $q^2\delta\int_0^\infty t e^{-qt}\,dt=\delta$. Combine the two estimates. No spectral lower bound, inverse Gram matrix, or sector normalization enters the proof. $\square$
+
+For example, suppose a positive physical approximant satisfies, along a true-supply sequence,
+
+$$
+F_{A',C'}(e^{-sT})\le e^{-(E+2s)T+o(T)},\qquad
+\delta\le e^{-\alpha T+o(T)}.
+$$
+
+Then Theorem 83.2 yields
+
+$$
+F_{A,C}(e^{-sT})
+\le e^{-(E+2s)T+o(T)}+e^{-(\alpha+s)T+o(T)}.
+\tag{83.11}
+$$
+
+The accuracy exponent $\alpha\ge E$ suffices for the target upper exponent $E+s$ for every fixed $s\ge0$. If the input remainders are uniform on $0\le s\le S$, the conclusion is uniform there; $\alpha\ge E+S$ suffices for the stronger exponent $E+2s$ throughout that interval. This strengthens the transfer available from Lemma 78.1. It does not construct the needed well-controlled approximants for a general circle prior.
+
+### 83.3. Weighted spectral deletion and energy continuity
+
+**Proposition 83.3 (Cutoff with the original spectral weights).** For $\eta>0$ and positive $A,C$, put
+
+$$
+A_{\rm hi}=A\mathbf1_{[\eta,\infty)}(A),\qquad
+C_{\rm hi}=C\mathbf1_{[\eta,\infty)}(C),\qquad
+\tau_A=\operatorname{Tr}(A-A_{\rm hi}),\qquad
+\tau_C=\operatorname{Tr}(C-C_{\rm hi}).
+$$
+
+These retained parts are unnormalized. For every $q>0$,
+
+$$
+\begin{aligned}
+0\le F_{A,C}(q)-F_{A_{\rm hi},C_{\rm hi}}(q)
+&\le\frac q4(\tau_A+\tau_C),\\
+0\le K_{A,C}-K_{A_{\rm hi},C_{\rm hi}}
+&\le\tau_A+\tau_C.
+\end{aligned}
+\tag{83.12}
+$$
+
+**Proof.** The retained eigenvalues and eigenvectors are unchanged, so the retained spectral sums are literally sub-sums of the original ones. For a discarded $A$ eigenvalue use
+
+$$
+\frac{q^2\lambda\mu}{(\lambda+\mu+q)^2}\le\frac{q\lambda}4,
+\qquad
+\frac{\lambda\mu}{\lambda+\mu}\le\lambda.
+$$
+
+The first inequality follows from $(\mu+q)^2\ge4\mu q$. Sum the overlap squares over the positive $C$ eigenvectors using Bessel, then sum the discarded $\lambda$'s. Treat the discarded $C$ eigenvalues symmetrically. Double counting their intersection only enlarges these nonnegative upper bounds. This proves (83.12). $\square$
+
+All physical states in (83.2) have a common exact directed-count compression of dimension at most
+
+$$
+d_T=9^B\binom{T+8}{8},\qquad \log d_T=O(B+\log(T+1)).
+\tag{83.13}
+$$
+
+For each true endpoint tuple group legal paths with the same nine total directed-transition counts, and take the uniform unit vector on each nonempty group. Each physical path vector is constant on each such group. These orthonormal vectors therefore give a single isometric coordinate compression valid for every frame and every prior. This retains coherence between different count vectors; it is not a count measurement or pinching.
+
+For $B=o(T)$, fix $\zeta>0$ and choose $\eta=e^{-(E+\zeta)T}$. There are at most $d_T$ positive eigenvalues per mixture, so
+
+$$
+\tau_A+\tau_C\le2d_T\eta=e^{-(E+\zeta)T+o(T)}.
+\tag{83.14}
+$$
+
+At $q=e^{-sT}$, the discarded floor is consequently at most $e^{-(E+\zeta+s)T+o(T)}$, and the discarded energy is at most $e^{-(E+\zeta)T+o(T)}$. These bounds use the original weights. The retained spectra still require a cross-hypothesis estimate: the cutoff does not imply a subexponential inverse-Gram cost or control the remaining intermediate weighted spectrum.
+
+**Corollary 83.4 (Energy continuity).** Suppose $A,C,A',C'$ are trace-one, the span of their supports has dimension at most $d\ge1$, and $0<\delta=\|A-A'\|_1+\|C-C'\|_1\le1$. Then
+
+$$
+|K_{A,C}-K_{A',C'}|
+\le\delta\left[\frac54+\frac1{\mathrm e}\log\frac d\delta\right].
+\tag{83.15}
+$$
+
+At $\delta=0$ the energies are equal. In the physical compression (83.13), a trace error of order $e^{-\alpha T}$, with fixed $\alpha>0$, costs at most $O_\alpha(T+B+\log(T+1))e^{-\alpha T}$ in energy.
+
+**Proof.** The scalar spectral factor in $F(q)$ is at most $q^2/4$. Bessel gives $\sum_{i,j}|\langle a_i,c_j\rangle|^2\le d$, hence $0\le F(q)\le dq^2/4$. Both floors being nonnegative, their absolute difference is also at most $dq^2/4$. Together with Theorem 83.2 it is bounded by
+
+$$
+\min\left\{\frac{dq^2}4,\frac{q\delta}{\mathrm e},\delta\right\}.
+$$
+
+Integrate against $dq/q^2$, using the first bound on $(0,\delta/d)$, the second on $(\delta/d,1)$, and the third on $(1,\infty)$. The three integrals are $\delta/4$, $(\delta/\mathrm e)\log(d/\delta)$, and $\delta$. Termwise integration of the nonnegative spectral sums proves the energy identity in (83.4) and the asserted modulus. The last assertion follows from (83.13); the function on the right of (83.15) is increasing in $\delta\in(0,1]$, so the same order bound holds when the trace error is only bounded above by a constant times $e^{-\alpha T}$. $\square$
+
+### 83.4. The actual collective measurement
+
+**Proposition 83.5 (Grouped real binary POVM).** For the actual trace-one mixtures $A,C$, let $S=A+C$, let $\Pi$ project onto $\operatorname{supp}S$, and take $S^{-1/2}$ to be zero on its kernel. The effects
+
+$$
+P_0=S^{-1/2}AS^{-1/2}+(I-\Pi),\qquad
+P_1=S^{-1/2}CS^{-1/2}
+\tag{83.16}
+$$
+
+form a real binary POVM on the original supplied edges, with $P_0$ deciding null. With equal hypothesis probabilities,
+
+$$
+\frac12K_{A,C}\le R_{\rm Bayes}^*(A,C)
+\le R_{\rm Bayes}(P_0,P_1)
+=\frac12\{\operatorname{Tr}(AP_1)+\operatorname{Tr}(CP_0)\}
+\le4K_{A,C}.
+\tag{83.17}
+$$
+
+This is the comparison of [base Proposition 14.1 and §60][83-base], applicable to arbitrary independent Borel priors through their finite physical spectral supports.
+
+**Proof.** Positivity and $P_0+P_1=I$ follow immediately. The matrices are real. For any effect $D$ deciding null, split $\langle a_i,c_j\rangle$ through $D$ and $I-D$. Weighted Cauchy gives
+
+$$
+\frac{\lambda_i\mu_j}{\lambda_i+\mu_j}|\langle a_i,c_j\rangle|^2
+\le\mu_j|\langle a_i,Dc_j\rangle|^2
++\lambda_i|\langle a_i,(I-D)c_j\rangle|^2.
+$$
+
+Bessel and $D^2\le D$, $(I-D)^2\le I-D$ imply $K_{A,C}\le\operatorname{Tr}(CD)+\operatorname{Tr}(A(I-D))$. This also holds for effects mixing endpoint sectors, since the partial Bessel sums are bounded by the global ones. It proves the lower bound in (83.17).
+
+For the upper bound, let $U,V$ have columns $\sqrt{\lambda_i}a_i$, $\sqrt{\mu_j}c_j$ on the positive physical spectral supports, and put
+
+$$
+W=[U,V],\qquad H=W^*W,\qquad
+D_0=\operatorname{diag}(U^*U,V^*V),\qquad H_t=(1-t)D_0+tH.
+$$
+
+Polar decomposition gives $W^*S^{-1/2}W=\sqrt H$. The two trace errors of (83.16) are the squared Hilbert–Schmidt norms of its two off-diagonal blocks; these norms are equal, and either squared norm is the equal-weight Bayes error. For $t<1$, differentiating $\sqrt{H_t}$ gives a Sylvester equation. If $\mathcal L_J$ and $\mathcal R_J$ denote left and right multiplication by $J$ on Hilbert–Schmidt space, then
+
+$$
+\begin{aligned}
+\left\|\frac{d}{dt}\sqrt{H_t}\right\|_{\rm HS}^2
+&\le\langle H-D_0,(\mathcal L_{H_t}+\mathcal R_{H_t})^{-1}(H-D_0)\rangle_{\rm HS}\\
+&\le\frac{2K_{A,C}}{1-t}.
+\end{aligned}
+\tag{83.18}
+$$
+
+The first step uses $(\sqrt x+\sqrt y)^2\ge x+y$. For the second, $H_t\ge(1-t)D_0$ orders the left-plus-right multiplication operators, and their positive inverses reverse that order. In the $D_0$ eigenbasis the two off-diagonal contributions are exactly $2K_{A,C}$, with the original denominators $\lambda_i+\mu_j$. Integration gives $\|\sqrt H-\sqrt{D_0}\|_{\rm HS}^2\le8K_{A,C}$, including singular $H$ by continuity. The two off-diagonal blocks contribute equally to this squared norm, proving the factor $4$ in (83.17). This constructs the measurement from the original mixtures, rather than transferring a surrogate spectral test. $\square$
+
+### 83.5. Fixed-pair constants and full-support moving priors
+
+**Lemma 83.6 (Actual stationary fixed-pair bounds).** Let $(M_*,N_*)$ attain $e(M_*,N_*)=E$, and write $A_* =\rho_{M_*,\mathcal S}$, $C_* =\rho_{N_*,\mathcal S}$. Put
+
+$$
+\kappa_0=\frac{a^4}{9b^2},\qquad
+\kappa_1=\frac{b^2}{a^2},\qquad
+\Lambda=\frac{81b^2}{a^4},\qquad
+\Upsilon=\frac{9b^2}{a^3}.
+$$
+
+For every true supply,
+
+$$
+\kappa_0^B e^{-ET}\le\operatorname{Tr}(A_*C_*)\le\kappa_1^B e^{-ET}.
+\tag{83.19}
+$$
+
+For $0<q\le1$,
+
+$$
+\frac{q^2}{9}\kappa_0^B e^{-ET}
+\le F_{A_*,C_*}(q)\le\frac{q^2}{4}\Lambda^B e^{-ET},\qquad
+\frac12\kappa_0^B e^{-ET}
+\le K_{A_*,C_*}\le\frac12\Upsilon^B e^{-ET}.
+\tag{83.20}
+$$
+
+The constants are independent of the individual block lengths.
+
+**Proof.** For any physical cross transfer $G$, its entries belong to $[a/3,b/3]$ and its column sums are at most one. Thus its Perron root $\rho$ is at most one. A positive right Perron vector has coordinate ratios at most $b/a$, and comparison with the coordinate vectors gives $(G^\ell)_{ij}\le(b/a)\rho^\ell$. A positive left Perron vector has the same ratio bound. Its eigenvector identity gives every column sum of $G^m$ at least $(a/b)\rho^m$, including $m=0$. Therefore, for every $\ell\ge1$,
+
+$$
+(G^\ell)_{ij}\ge\frac a3\sum_k(G^{\ell-1})_{kj}
+\ge\frac{a^2}{3b}\rho^{\ell-1}
+\ge\frac{a^2}{3b}\rho^\ell.
+\tag{83.21}
+$$
+
+Using (83.2), the squared overlap summed over all true endpoint tuples is exactly
+
+$$
+\sum_z|\langle v_{M,z},v_{N,z}\rangle|^2
+=\prod_b\frac19\sum_{i,j}(G(M,N)^{\ell_b})_{ij}^2.
+\tag{83.22}
+$$
+
+The two Perron bounds give $\kappa_0^B e^{-e(M,N)T}$ and $\kappa_1^B e^{-e(M,N)T}$ as lower and upper bounds, uniformly over physical pairs. This proves (83.19).
+
+Also $(M^\ell)_{ij}\ge a/3$ for $\ell\ge1$, by column stochasticity and the entry bound. Hence $p_z(M),p_z(N)\ge(a/9)^B$, while both masses are at most one. In the fixed-pair spectral sums the numerator $\lambda\mu|\langle a,c\rangle|^2$ equals $|\langle v_{M,z},v_{N,z}\rangle|^2$. Bound the floor denominator above by $9$ and below by $4(a/9)^{2B}$, and the energy denominator above by $2$ and below by $2(a/9)^B$. Equations (83.19)–(83.20) follow, retaining every original stationary factor. $\square$
+
+**Theorem 83.7 (Smooth full-support priors at every fixed contrast).** Fix $h\in(0,1]$, $\alpha\ge E$, and any sequence of true supplies with $B=o(T)$. There are independent, non-atomic physical frame priors $\pi_{0,T},\pi_{1,T}$ with positive smooth density on every distinct physical orientation circle such that, for every fixed $s\ge0$,
+
+$$
+F_{A_T,C_T}(e^{-sT})\le\exp[-(E+s)T+o(T)].
+\tag{83.23}
+$$
+
+Their actual full-mixture POVM (83.16) satisfies
+
+$$
+\log K_{A_T,C_T}
+=\log R_{\rm Bayes}^*(A_T,C_T)
+=\log R_{\rm Bayes}(P_{0,T},P_{1,T})
+=-ET+o(T).
+\tag{83.24}
+$$
+
+If $S<\infty$ and $\alpha\ge E+S$, these same priors additionally satisfy, uniformly for $0\le s\le S$,
+
+$$
+\log F_{A_T,C_T}(e^{-sT})=-(E+2s)T+o(T).
+\tag{83.25}
+$$
+
+The priors depend on $T$. These conclusions concern their original-prior Bayes experiment, and do not assert a full-family minimax exponent.
+
+**Proof.** Choose an attaining pair $(M_*,N_*)$ as in Lemma 83.6. Let $H_0,H_1$ be normalized physical Haar priors, with both orientations included and the alternative labels merged at $h=1$. Set $\varepsilon_T=e^{-\alpha T}$. In a local physical angular chart about each attaining matrix choose a smooth probability bump $\nu_{i,T}$ supported within angular distance
+
+$$
+w_T\le\frac{\varepsilon_T}{L_h\sqrt{3T/a}},
+\qquad
+\pi_{i,T}=(1-\varepsilon_T)\nu_{i,T}+\varepsilon_T H_i,
+\tag{83.26}
+$$
+
+where $L_h\ge1$ bounds the Frobenius norms of the angular derivatives of all physical matrix curves. For large $T$ these arcs lie in their charts; arcs crossing coordinate seams use real lifts. Each $\pi_{i,T}$ has a positive smooth density on every physical component, and has no atoms. Independently sample one frame from each hypothesis prior, using that frame throughout its entire supplied state.
+
+The needed trace estimate is (81.3), whose stationary normalization can also be checked directly:
+
+$$
+\|\rho_{M,\mathcal S}-\rho_{N,\mathcal S}\|_1
+\le\sqrt{3T/a}\,\|M-N\|_F.
+\tag{83.27}
+$$
+
+Indeed purify by $\Psi_M=\sum_zv_{M,z}\otimes|z\rangle$, of norm one. For each column, the deficit of $G(M,N)$ is
+
+$$
+1-\sum_i\sqrt{M_{ij}N_{ij}}
+=\frac12\sum_i(\sqrt{M_{ij}}-\sqrt{N_{ij}})^2
+\le\frac{3}{8a}\|M-N\|_F^2=:\eta.
+$$
+
+If $\eta<1$, positivity makes the column sums of $G^\ell$ at least $(1-\eta)^\ell$. Sum (83.2) over the actual endpoints, with exactly one factor $1/3$ per block, to get $\langle\Psi_M,\Psi_N\rangle\ge(1-\eta)^T$. The pure-state trace-distance formula and partial-trace contractivity give a bound $2\sqrt{2T\eta}$, which is (83.27). If the right side of (83.27) is at least two, trace one proves the assertion directly; otherwise $\eta<1$ and the preceding argument applies.
+
+By (83.26)–(83.27), each bump mixture is within $\varepsilon_T$ of its central state in trace norm. Adding the Haar background costs at most $2\varepsilon_T$. Thus, for the actual mixtures,
+
+$$
+\delta_T=\|A_T-A_*\|_1+\|C_T-C_*\|_1\le6\varepsilon_T.
+$$
+
+Theorem 83.2 and Lemma 83.6 give the explicit finite bound
+
+$$
+F_{A_T,C_T}(q)
+\le\frac{q^2}{4}\Lambda^B e^{-ET}
++\frac6{\mathrm e}\varepsilon_T q,\qquad 0<q\le1.
+\tag{83.28}
+$$
+
+For $B=o(T)$ this proves (83.23), with uniform remainders on bounded $s$ intervals. If $\alpha\ge E+S$, it gives the stronger upper exponent $E+2s$ uniformly for $0\le s\le S$. Corollary 83.4 in the common physical compression gives
+
+$$
+K_{A_T,C_T}
+\le\frac12\Upsilon^B e^{-ET}
++O_{\alpha,h}\bigl((T+B+\log(T+1))e^{-\alpha T}\bigr)
+=\exp[-ET+o(T)].
+\tag{83.29}
+$$
+
+The bound applies eventually since $\delta_T\le1$. Proposition 83.5 now controls an actual collective POVM formed from $A_T,C_T$.
+
+For matching lower bounds, use the product of the two bump measures, not a fictitious atom at their centers. By uniform continuity of the physical pair exponent, every pair on the two shrinking bump arcs has $e(M,N)\le E+\omega_T$, where $\omega_T\to0$. The lower bound from (83.21)–(83.22) is uniform over all physical pairs. Independence and positivity therefore imply
+
+$$
+\operatorname{Tr}(A_TC_T)
+\ge(1-\varepsilon_T)^2\kappa_0^B e^{-(E+\omega_T)T}
+=\exp[-ET-o(T)].
+\tag{83.30}
+$$
+
+For any trace-one mixtures their positive eigenvalues are at most one, so directly from the original sums
+
+$$
+F_{A_T,C_T}(q)\ge\frac{q^2}{9}\operatorname{Tr}(A_TC_T)
+\quad(0<q\le1),\qquad
+K_{A_T,C_T}\ge\frac12\operatorname{Tr}(A_TC_T).
+\tag{83.31}
+$$
+
+Combine (83.29)–(83.31) with (83.17) to prove (83.24); (83.28) and (83.30)–(83.31) prove (83.25). This works at every fixed contrast, including $h=1$, and requires no additional long-block hypothesis beyond $B=o(T)$.
+
+Although these priors have full support, their guaranteed density lower bound relative to Haar is $\varepsilon_T$, whose reciprocal is exponential in $T$. Applying the Haar Loewner comparison of base §14 with this density bound would therefore introduce an exponential cost. The Bayes conclusions above give no full-family minimax equality and no theorem for fixed Haar priors at arbitrary contrast. $\square$
+
+### 83.6. The arbitrary-Borel intermediate band remains open
+
+The unresolved general problem asks whether, for every prescribed fixed $h\in(0,1]$, every independent pair of allowed Borel priors, and every true-supply sequence with $B=o(T)$, the original floor obeys
+
+$$
+F_{A_T,C_T}(e^{-sT})\le\exp[-(E_{\rm pair}(h)+s)T+o(T)]
+\qquad\text{for all }0<s<E_{\rm pair}(h),
+\tag{83.32}
+$$
+
+with the required uniform remainder and physical attainment. Alternatively, a negative resolution must supply a strictly admissible same-gap physical counterexample. Base Theorem 45.1 already resolves the full band for sufficiently small fixed contrasts, and base §15 and the subsequent high-$s$ estimates retain their stated resolved subintervals. Sections 68–77 treat finite supports under their quantitative conditions; §§80–81 treat specified shrinking carriers and sufficiently small fixed-support entropy. Theorem 83.7 adds the full-support moving-prior regime (83.26). None of these statements resolves the remaining arbitrary-Borel band at a general prescribed contrast, including the general fixed-Haar question.
+
+Theorem 83.2 would transfer a suitable approximating floor estimate once the total trace error is $e^{-ET+o(T)}$. What is missing for a general physical circle is the simultaneous control of that accuracy and of the approximant's weighted cross spectrum. Theorem 74.1 carries the conditioning cost
+
+$$
+L_T=A_h^{m_T}\bigl(B_T+m_T\log(T+1)\bigr),
+$$
+
+with its stated admissibility condition, and yields a subexponential cost when $L_T=o(T)$. Theorem 77.1 permits larger supports only with its shrinking-carrier, separation, and true-block conditions. Direct use of (83.27) to form an exponentially accurate angular mesh gives exponentially many nodes. Analytic quadrature may improve that approximation problem, but trace accuracy or rank alone does not establish the required Gram or weighted spectral control. No universal lower bound on the node complexity of analytic quadrature is asserted here. Proposition 83.3 deletes the sufficiently small weighted tails; it leaves the retained intermediate spectrum to be estimated. Proposition 82.1 identifies exact ranges for infinite supports, and supplies no comparison of their spectral weights.
+
+An abstract example shows why the unweighted overlap and small rank alone do not settle the issue. On three mutually orthogonal unit vectors $e_0,e_1,e_2$, fix $E>0$, put $w=e^{-ET/2}$, and define
+
+$$
+A=w|e_0\rangle\langle e_0|+(1-w)|e_1\rangle\langle e_1|,
+\qquad
+C=w|e_0\rangle\langle e_0|+(1-w)|e_2\rangle\langle e_2|.
+$$
+
+Then $\operatorname{Tr}(AC)=e^{-ET}$ and the common ambient dimension is three, but at $q=e^{-ET/2}$,
+
+$$
+F_{A,C}(q)=\frac{w^2}{9}=\frac{e^{-ET}}9,
+\tag{83.33}
+$$
+
+which exceeds an upper bound of rate $3E/2$. This example is an abstract spectral diagnostic, not a member of (83.1)–(83.2), and is not a counterexample to (83.32). A negative resolution still requires harmful weighted spectral mass realized by the actual stationary MPS preparations with their original supply and parent-gap constraints. No count pinching, frame resampling, assumed unitary covariance of angle shifts, or renormalization of sector spectra is used in this section.
+
+### 83.7. Sources, attribution, and verification boundary
+
+The physical model, gap, original denominators, risk comparison, finite-support theorems, trace estimate (81.3), and range obstruction are reused from the pinned base and continuation. The Fourier calculation, transfer (83.9), weighted deletion (83.12), energy modulus (83.15), and full-support application are the derivations recorded in the 9 December 2026 proof *The original stationary MPS floor: a uniform trace-norm transfer and weighted spectral cutoff, with the arbitrary-prior band still open*, retained at `mps/runner/f4d865d274128958d61c1c0b/attempt-1/proof.txt` in the research workspace, SHA-256 `de393ee056c195daade0d088cbbf1ff96e56e2d117cff598d576fd184970b049`. They are classified here as `repo-derived` relative to the pinned material, with no literature-priority claim.
+
+| Original source | Exact use and limitation |
+| --- | --- |
+| [Pinned base volume][83-base], §§1, 13–15, 45–48 and 60–67; [pinned Continuation I][83-cont], §§68–82 | `repo-derived`: the precise physical experiment and prior conventions, parent-gap input, original spectral quantities, actual collective POVM comparison, and the existing resolved regimes and open boundary. |
+| Milán Mosonyi, Zsombor Szilágyi and Mihály Weiner, *On the error exponents of binary state discrimination with composite hypotheses*, [arXiv:2011.04645v2, Theorem IV.15 and proof][83-msw], [DOI:10.1109/TIT.2021.3125683][83-msw-doi] | `literature-attested`: equality with the worst pairwise exponent for finite collections of pure states in the paper's tensor-power setting. The proof uses a fixed finite within-class Gram converging to the identity, so its least eigenvalue is eventually greater than $1/2$. This does not provide a uniform bound for refining continuous physical frame supports. |
+| Ke Li, *Discriminating quantum states: the multiple Chernoff distance*, [arXiv:1508.06624, Theorem 2, equation (4)][83-li], [DOI:10.1214/16-AOS1436][83-li-doi] | `literature-attested`: a finite-dimensional positive-matrix discrimination upper bound using weighted spectral overlaps and an explicit factor depending on the number of hypotheses and distinct eigenspaces. It does not estimate those overlaps for the present continuous stationary MPS mixtures, and is not a source for (83.9). |
+
+The originating proof records scoped read-only checks of `Library/Quantum/montanaro2007distinguishability.md`, `D5/S3/Quantum/Algebra/StationaryGramRank.lean`, `D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean`, and `D5/S3/Estimation/ErrorExponents/ChernoffInformationZeroCriterion.lean`, together with a local continuous-functional-calculus search. These checks supplied background rather than a theorem closing (83.32); they are not an exhaustive literature or priority search. The retained original-paper excerpts support the precise finite-collection and weighted-spectral statements in the table.
+
+The accompanying `replay.py` and `verification.json` in the originating attempt record 8,798 finite algebraic and numerical checks, including Fourier/filter identities, random-matrix perturbations, spectral cutoffs, actual stationary paths and mixtures, and the grouped physical POVM. Those reported checks are corroboration, not certified asymptotic enclosures or a replacement for the proofs. This append preparation read that record; it does not claim a new replay, build, kernel check, or independent multi-agent audit. The originating proof and this publication draft were prepared sequentially by Codex workers; no Pro or additional review seat is claimed. The publication worker directly checked the displayed constants, the source scope and author metadata, and the consistency with the pinned definitions. The writing context is the pinned `theory-volume-template` skill. Only the worker-owned append artifact and completion metadata are produced here; published manuscript bytes and repository ledgers are untouched.
+
+[83-pin]: https://github.com/the-omega-institute/trureturing-source-theories/tree/4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd
+[83-base]: https://github.com/the-omega-institute/trureturing-source-theories/blob/4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md
+[83-cont]: https://github.com/the-omega-institute/trureturing-source-theories/blob/4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md
+[83-msw]: https://arxiv.org/html/2011.04645v2
+[83-msw-doi]: https://doi.org/10.1109/TIT.2021.3125683
+[83-li]: https://arxiv.org/html/1508.06624
+[83-li-doi]: https://doi.org/10.1214/16-AOS1436
+
+## 追加锚（本行以下为增补区）

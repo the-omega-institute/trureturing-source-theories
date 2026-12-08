@@ -1,0 +1,40 @@
+**Lemma 83.1 (Fourier trace-ideal estimate).** For any selfadjoint operators $X,Y$ on the same finite-dimensional Hilbert space, the function $g(x)=x e^{-|x|}$ satisfies
+
+$$
+\|g(X)-g(Y)\|_1\le\|X-Y\|_1.
+\tag{83.5}
+$$
+
+Consequently, for $t>0$, $H,J\ge0$, and $f_t(H)=He^{-tH}$,
+
+$$
+\|f_t(H)-f_t(J)\|_1\le\|H-J\|_1,\qquad
+\|f_t(H)\|\le\frac1{\mathrm e t}.
+\tag{83.6}
+$$
+
+If also $\|H\|\le1$, then $\|f_t(H)\|\le1$. Here $\mathrm e$ is Euler's number.
+
+**Proof.** With the convention $\widehat g(\xi)=\int_{\mathbb R}e^{-i\xi x}g(x)\,dx$, differentiate the transform $2/(1+\xi^2)$ of $e^{-|x|}$ to obtain
+
+$$
+\widehat g(\xi)=-\frac{4i\xi}{(1+\xi^2)^2},\qquad
+\frac1{2\pi}\int_{\mathbb R}|\xi|\,|\widehat g(\xi)|\,d\xi
+=\frac2\pi\int_{\mathbb R}\frac{\xi^2}{(1+\xi^2)^2}\,d\xi=1.
+\tag{83.7}
+$$
+
+The last integral is $\pi/2$, by $\xi=\tan\theta$. Both the Fourier inversion integral and its displayed first moment are absolutely convergent. Spectral calculus therefore gives matrix-norm Fourier inversion. Duhamel's identity gives
+
+$$
+\begin{aligned}
+e^{i\xi X}-e^{i\xi Y}
+&=i\xi\int_0^1e^{i\xi(1-u)X}(X-Y)e^{i\xi uY}\,du,\\
+\|e^{i\xi X}-e^{i\xi Y}\|_1
+&\le|\xi|\,\|X-Y\|_1.
+\end{aligned}
+\tag{83.8}
+$$
+
+Integrate this estimate against $|\widehat g|/(2\pi)$ and use (83.7). For positive $H$, $f_t(H)=t^{-1}g(tH)$, so scaling proves the first estimate in (83.6). Maximizing $x e^{-tx}$ on $x\ge0$ proves the second, and $x e^{-tx}\le x$ proves the additional norm bound. The proof allows noncommuting and singular matrices. Its auxiliary complex Fourier integrals do not change the real physical states or effects. $\square$
+

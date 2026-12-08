@@ -1,0 +1,4 @@
+## 83. Fourier trace-norm transfer, weighted spectral cutoff, and full-support moving priors
+
+This section extends Lemma 78.1 at Theory commit [`4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd`][83-pin] by an additive estimate proportional to the common floor $q$. It also gives a weighted spectral cutoff, an energy continuity modulus, and a physical application with smooth full-support priors that depend on the supply size. The existing statements and their hypotheses are retained. In particular, the intermediate-band assertion for arbitrary independent Borel priors at every prescribed fixed contrast remains open. The arguments below are ordinary finite-dimensional mathematical proofs, without a claim of Lean/kernel verification or official acceptance of that open assertion.
+

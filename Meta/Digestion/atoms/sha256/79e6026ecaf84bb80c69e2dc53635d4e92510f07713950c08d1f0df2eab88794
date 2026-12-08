@@ -1,0 +1,56 @@
+### 83.1. The physical experiment and its original spectra
+
+Retain the physical families and true-supply convention of §68 and [base §§1, 13–15 and 45][83-base]. Thus
+
+$$
+\begin{gathered}
+P=\frac{\mathbf1\mathbf1^{\mathsf T}}3,\qquad Q=I-P,\qquad
+r=\frac1{75},\qquad a=\frac{24}{25},\qquad b=\frac{79}{75},\\
+M(W,\delta)=P+rQ+r(uv^{\mathsf T}+\delta vu^{\mathsf T}),\qquad
+W=(u,v)\in O(2),\qquad \delta\in\{0,h\},\qquad 0<h\le1.
+\end{gathered}
+\tag{83.1}
+$$
+
+Here $h$ is fixed independently of $T$, and the ordered frames of $\mathbf1^\perp$ include both orientations. Write $\mathcal M_0,\mathcal M_h$ for the sets of distinct physical matrices. All entries lie in $[a/3,b/3]$. At $h=1$, push the alternative measure to its single physical circle before computing supports or masses, merging repeated physical labels. The tensors remain $\sqrt{M_{ij}}\,|i\rangle\langle j|$ in the column-transition convention. Their length-one injectivity and parent-gap lower bound $41/81$ are inherited from base §1; they are not consequences of the spectral estimates below.
+
+A true supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ consists of independently stationary blocks with positive integer lengths and $T=\sum_b\ell_b$. Under each hypothesis one frame is shared throughout all true blocks. The null and alternative priors are independent probability measures. For an endpoint tuple $z=((i_b,j_b))_{b=1}^B$, let $v_{M,z}$ have legal-path coordinates $3^{-B/2}\prod_{\text{edges}}\sqrt{M_{x_tx_{t-1}}}$. Then
+
+$$
+\begin{aligned}
+\rho_{M,\mathcal S}&=\bigoplus_z|v_{M,z}\rangle\langle v_{M,z}|,
+&p_z(M)&=\|v_{M,z}\|^2=3^{-B}\prod_b(M^{\ell_b})_{i_bj_b},\\
+\langle v_{M,z},v_{N,z}\rangle
+&=3^{-B}\prod_b(G(M,N)^{\ell_b})_{i_bj_b},
+&G(M,N)_{ij}&=\sqrt{M_{ij}N_{ij}}.
+\end{aligned}
+\tag{83.2}
+$$
+
+There is one stationary factor $1/3$ per true block, and $\operatorname{Tr}\rho_{M,\mathcal S}=1$. Put
+
+$$
+A=\int\rho_{M,\mathcal S}\,d\pi_0(M),\qquad
+C=\int\rho_{N,\mathcal S}\,d\pi_1(N),\qquad
+e(M,N)=-2\log\rho(G(M,N)),\qquad
+E=E_{\rm pair}(h)=\min_{\mathcal M_0\times\mathcal M_h}e(M,N)>0.
+\tag{83.3}
+$$
+
+The minimum is attained by compactness. All logarithms are natural. For the positive eigenpairs $(\lambda_{z,i},a_{z,i})$ of $A_z$ and $(\mu_{z,j},c_{z,j})$ of $C_z$, use exactly
+
+$$
+\begin{aligned}
+F_{A,C}(q)&=\sum_{z,i,j}
+\frac{q^2\lambda_{z,i}\mu_{z,j}|\langle a_{z,i},c_{z,j}\rangle|^2}
+{(\lambda_{z,i}+\mu_{z,j}+q)^2},\qquad q>0,\\
+K_{A,C}&=\sum_{z,i,j}
+\frac{\lambda_{z,i}\mu_{z,j}|\langle a_{z,i},c_{z,j}\rangle|^2}
+{\lambda_{z,i}+\mu_{z,j}}
+=\int_0^\infty F_{A,C}(q)\,\frac{dq}{q^2}.
+\end{aligned}
+\tag{83.4}
+$$
+
+The eigenvalues include their actual endpoint masses and prior weights. The scalar $q$ is common to all sectors. The abstract operator lemmas below use the same formulas without $z$; orthogonality makes them identical to (83.4) for the physical direct sums. Zero eigenvalues contribute zero.
+
