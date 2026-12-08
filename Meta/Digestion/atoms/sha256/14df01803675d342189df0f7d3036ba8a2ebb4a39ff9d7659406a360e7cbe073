@@ -1,0 +1,105 @@
+**Proposition 987.6 (Fixed physical data, arbitrary independent-cutoff limits).**
+Let $c=1/\zeta(2)$ and, for $n\ge1$, set
+
+$$
+ p_n=\frac{c}{n^2},\qquad
+ Z=\sum_{n\ge1}p_ne^{-n},\qquad q_n=\frac{p_ne^{-n}}Z.
+ \tag{987.27}
+$$
+
+Choose strictly positive Bernoulli laws $\alpha,\beta$ and put
+
+$$
+ \rho(n,z)=p_n\alpha_z,\qquad \sigma(n,z)=q_n\beta_z,\qquad
+ d=D(\alpha\Vert\beta)\in[0,\infty).
+ \tag{987.28}
+$$
+
+The observation forgetting $z$ is the predual channel of the normal
+unital inclusion
+$\Phi:\ell^\infty(\mathbb N)\to\ell^\infty(\mathbb N\times\{0,1\})$,
+$\Phi(f)(n,z)=f(n)$. Both states are faithful normal states, as are
+their output states. The channel is UCP, and
+
+$$
+ D(\rho\Vert\sigma)=D(p\Vert q)=+\infty,\qquad
+ \mathcal L_\Phi=d.
+ \tag{987.29}
+$$
+
+Common soft and hard floors converge to $d$, as do all profiles in
+Theorem 987.4. In contrast, for every fixed $k>0$,
+
+$$
+ \lim_{T\to\infty}
+ \left[\mathbb E_\rho\min(X_{\rm in},T)
+       -\mathbb E_p\min(X_{\rm out},kT)\right]
+ =d-c\log k.
+ \tag{987.30}
+$$
+
+Consequently independent spectral floors $e^{-T}$ and $e^{-kT}$
+give every real limiting difference for these same states and
+channel. Replacing the output log threshold by $T^\theta$, with
+$0<\theta\ne1$, gives $+\infty$ if $\theta<1$ and $-\infty$ if
+$\theta>1$.
+
+*Proof.* Normalization and strict positivity in (987.27)–(987.28)
+are immediate, with $0<Z<1$. The actual spectral random variables
+are
+
+$$
+ X_{\rm out}=n+\log Z,\qquad
+ X_{\rm in}=X_{\rm out}+Y_z,\qquad
+ Y_z=\log(\alpha_z/\beta_z).
+ \tag{987.31}
+$$
+
+The shift $Y$ is bounded. Since $\mathbb E_p n=\infty$, both
+entropies in (987.29) are infinite. Formula (987.25) gives
+$\mathcal L=d$. Equivalently,
+$x\mapsto\min(x,T)$ is 1-Lipschitz, and the difference of its
+values at $X_{\rm out}+Y$ and $X_{\rm out}$ converges pointwise to
+$Y$, bounded by $|Y|$. Dominated convergence proves the common
+hard limit $d$. Proposition 987.5 and Theorem 987.4 give all the
+common Borel profile limits.
+
+To compute independent cutoffs, first note, for real $T\to\infty$,
+
+$$
+ \begin{aligned}
+ \mathbb E_p\min(n,T)
+ &=c\sum_{n\le T}\frac1n+cT\sum_{n>T}\frac1{n^2}\\
+ &=c\log T+c(\gamma_{\rm Euler}+1)+o(1).
+ \end{aligned}
+ \tag{987.32}
+$$
+
+The harmonic-sum asymptotic and $T\sum_{n>T}n^{-2}\to1$ give the
+last line. Adding the fixed shift $\log Z$ changes the expectation
+by $\log Z+o(1)$, again by the Lipschitz bound and dominated
+convergence. The same bounded-shift argument for $Y$ changes the
+input expectation by $d+o(1)$. Subtract (987.32) at $T$ and $kT$
+to obtain (987.30). At $T$ and $T^\theta$, the difference is
+$d+c(1-\theta)\log T+o(1)$, with the stated infinite limits.
+
+Every prescribed finite $d\ge0$ is realized: take
+$\alpha=(1/2,1/2)$ and vary $\beta=(b,1-b)$ with $0<b\le1/2$;
+then $d=-\tfrac12\log(4b(1-b))$ ranges continuously from zero to
+infinity. At $d=0$, use $\alpha=\beta$. The recovery operation
+which appends an independent bit of law $\alpha$ recovers both
+states exactly. Thus independent-cutoff ambiguity occurs even
+for a reversible pair. These independent cutoffs are outside the
+common-profile class in Theorem 987.4.
+
+If a type I realization is desired, take the faithful diagonal
+trace-class densities $\operatorname{diag}(p_n)\otimes
+\operatorname{diag}(\alpha)$ and
+$\operatorname{diag}(q_n)\otimes\operatorname{diag}(\beta)$ on
+$\ell^2(\mathbb N)\otimes\mathbb C^2$, and the partial trace over
+$\mathbb C^2$. Their relative-modular spectral measures on the
+square-root density vectors are exactly those in (987.31).
+The construction is therefore an actual state/channel example,
+with the abelian version already proving the claimed separation.
+$\square$
+

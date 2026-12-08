@@ -1,0 +1,10 @@
+### 987.7 Attribution, source pin and outstanding scope
+
+| Source | Exact use and verification boundary |
+| --- | --- |
+| [H1] F. Hiai, *Quantum f-divergences in von Neumann algebras I. Standard f-divergences*, [arXiv:1805.02050v1](https://arxiv.org/html/1805.02050v1), §2.1 (2.1)–(2.2), §2.2, Proposition 2.4 and Theorem 4.1(iv) | Literature-attested supported Tomita operators, spectral entropy conventions, transpose symmetry and monotonicity for normal unital Schwarz maps. The supplied full text was inspected at these statements. |
+| Main repository, *ResolventDefectRigidity.lean*, revision 1f2bd0d0c5f0ac9b3bdff0ddc54c5ba1b625cfc7, declaration named above | Repo-derived finite comparison identity (987.13), including norm saturation and the precise zero-defect statement. Source inspected; no new build or formalization is asserted. |
+| Theory XVI §986, revision 2a7dc0efbbdac101344b051f97e7da7bd1f851d3 | Repo-derived relative-modular integral context. Its special product-source theorem and its existing bytes are preserved. |
+| T. Faulkner and S. Hollands, *Approximate recoverability and relative entropy II: 2-positive channels of general v. Neumann algebras*, [arXiv:2010.05513](https://arxiv.org/abs/2010.05513) | The supplied abstract attests prior general von Neumann approximate-recovery bounds. No detailed theorem from that paper is used as a missing proof here. |
+| L. Gao and M. M. Wilde, *Recoverability for optimized quantum f-divergences*, J. Phys. A 54 (2021), 385302, [arXiv:2008.01668](https://arxiv.org/abs/2008.01668) | Related prior recoverability literature, identified in Yang v2 reference [15]. Its full text was not supplied or independently checked in this attempt; no theorem from it is invoked. |
+| Yang, *Quantum data processing equality*, [arXiv:2609.33815v2, §V.3](https://arxiv.org/html/2609.33815v2#S5.SS3), with Theorem II.1 for the distinction | The full supplied v2 text explicitly leaves extension of its strip boundary identity to general von Neumann algebras open. This section proves a resolvent identity and scalar regulator results; it does not establish that strip boundary/surface equality. |

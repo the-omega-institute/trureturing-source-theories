@@ -1,0 +1,66 @@
+**Proposition 987.3 (Matched floor independence).**
+For $\varepsilon>0$, define finite scalar quantities
+
+$$
+ \begin{aligned}
+ S_\varepsilon&=\int-\log(\lambda+\varepsilon)\,d\mu
+                 -\int-\log(\lambda+\varepsilon)\,d\nu,\\
+ K_\varepsilon&=\int-\log\max(\lambda,\varepsilon)\,d\mu
+                 -\int-\log\max(\lambda,\varepsilon)\,d\nu.
+ \end{aligned}
+ \tag{987.14}
+$$
+
+Then $S_\varepsilon=\int_\varepsilon^\infty g(t)\,dt$ increases
+to $\mathcal L$ as $\varepsilon\downarrow0$, and
+$K_\varepsilon\to\mathcal L$ in $[0,\infty]$ as well. The hard
+difference itself is not asserted to be monotone.
+
+More generally, let $f_\varepsilon$ be common real Borel functions
+such that
+
+$$
+ \sup_{\varepsilon,\lambda\ge0}
+  |f_\varepsilon(\lambda)+\log(\lambda+\varepsilon)|<\infty,\qquad
+ f_\varepsilon(\lambda)+\log(\lambda+\varepsilon)\longrightarrow0
+ \quad(\lambda>0).
+ \tag{987.15}
+$$
+
+The differences $\int f_\varepsilon\,d\mu-\int f_\varepsilon\,d\nu$
+also converge to $\mathcal L$. A fixed positive spectral lower bound
+is unnecessary, and no equality of the zero atoms is assumed.
+
+*Proof.* First integrate the resolvents over $[\varepsilon,T]$.
+The mass terms cancel. The contribution
+$\int\log(1+\lambda/T)\,d\mu$ tends to zero, bounded by
+$T^{-1}\int\lambda\,d\mu$, and likewise for $\nu$. This proves the
+formula for $S_\varepsilon$; all logarithms at positive
+$\varepsilon$ are absolutely integrable by (987.9).
+Monotone convergence of the nonnegative $g$ gives its limit.
+
+The scalar difference between the soft and hard functions has
+absolute value at most $\log2$ and tends to zero for every
+$\lambda\ge0$. At $\lambda=0$ the two functions are identical.
+Dominated convergence on each probability measure therefore gives
+$K_\varepsilon-S_\varepsilon\to0$, including support mismatch and
+double-infinite entropies.
+
+For (987.15), set
+$\delta_\varepsilon=f_\varepsilon+\log(\lambda+\varepsilon)$.
+Dominated convergence makes its signed integral over $(0,\infty)$
+tend to zero. At zero its contribution is
+$\delta_\varepsilon(0)(\mu\{0\}-\nu\{0\})$. Physical positivity gives
+
+$$
+ 0\le\lim_{t\downarrow0}t\,g(t)=\mu\{0\}-\nu\{0\}.
+ \tag{987.16}
+$$
+
+Indeed $t/(\lambda+t)\to\mathbf1_{\{0\}}(\lambda)$ boundedly.
+If the atoms agree, their contribution cancels exactly.
+If their difference is positive, $g(t)$ is bounded below by a
+positive multiple of $1/t$ near zero, so $\mathcal L=\infty$.
+The uniformly bounded regulator difference cannot change that
+infinite limit. These alternatives prove the assertion. $\square$
+

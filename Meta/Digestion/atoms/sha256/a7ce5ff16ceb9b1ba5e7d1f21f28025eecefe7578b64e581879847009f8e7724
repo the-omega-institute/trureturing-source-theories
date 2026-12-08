@@ -1,0 +1,64 @@
+**Proposition 987.5 (Classical finite loss automatically has absolute tails).**
+Suppose $\rho(n,z),\sigma(n,z)$ are strictly positive probability
+laws on a countable space and the channel observes $n$. For their
+actual relative-modular spectral laws, if $\mathcal L<\infty$ then
+
+$$
+ \int_0^\infty |H(u)|\,du\le \mathcal L+2<\infty.
+ \tag{987.23}
+$$
+
+This conclusion includes the case where both global relative
+entropies are infinite.
+
+*Proof.* Put $p_n=\rho_N(n)$, $q_n=\sigma_N(n)$,
+$\alpha_n(z)=\rho(z\mid n)$, $\beta_n(z)=\sigma(z\mid n)$,
+$\ell_n=q_n/p_n$ and $r_n(z)=\beta_n(z)/\alpha_n(z)$.
+Under $\rho$, couple
+
+$$
+ X_{\rm out}=-\log\ell_n,\qquad
+ X_{\rm in}=X_{\rm out}-\log r_n(z),\qquad
+ \mathbb E_{\alpha_n}r_n=1.
+ \tag{987.24}
+$$
+
+The function $r\mapsto(\ell_n r+t)^{-1}$ is convex, so each
+conditional resolvent gap is nonnegative by Jensen. Its integral
+is $D(\alpha_n\Vert\beta_n)$ by the scalar log formula, with
+$\mathbb E_{\alpha_n}\log^+r_n\le1$ making the negative logarithmic
+part integrable. Summing those gaps and applying Tonelli gives
+
+$$
+ \mathcal L=\sum_n p_n D(\alpha_n\Vert\beta_n),
+ \tag{987.25}
+$$
+
+without subtracting global infinite entropies. When this is finite,
+$\mathbb E_\rho\log^+r_n\le1$ implies
+
+$$
+ \mathbb E_\rho|\log r_n|
+ =\mathcal L+2\mathbb E_\rho\log^+r_n\le\mathcal L+2.
+ \tag{987.26}
+$$
+
+For the coupled variables, integrate
+$|\mathbb E(\mathbf1_{\{X_{\rm in}>u\}}-
+\mathbf1_{\{X_{\rm out}>u\}})|$ over $u\ge0$ and use Tonelli.
+This is at most
+$\mathbb E|(X_{\rm in})_+-(X_{\rm out})_+|
+\le\mathbb E|X_{\rm in}-X_{\rm out}|$, proving (987.23).
+Here $H$ uses the actual input and output marginals of this coupling.
+$\square$
+
+Thus the necessity part of Theorem 987.4 is a characterization for
+the stated profile class, not a construction of a physical
+finite-loss channel with divergent absolute tails. In particular,
+no such finite-loss classical counterexample is asserted. The
+normal-map form argument in Lemma 987.1 applies also to
+noncommutative algebras; the coupling proof (987.24)–(987.26) is
+specifically classical. Arbitrary spectral probability laws with
+bounded first moments do not by themselves supply the contraction,
+saturation and form domination of a physical map.
+

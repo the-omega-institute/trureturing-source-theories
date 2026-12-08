@@ -1,0 +1,93 @@
+**Lemma 987.1 (Supported Schwarz contraction).**
+Let $M,N$ be von Neumann algebras in standard form, let $\rho,\sigma$ be
+normal states on $M$, and let $\Phi:N\to M$ be normal, unital and Schwarz:
+
+$$
+ \Phi(x)^\ast\Phi(x)\le\Phi(x^\ast x)\qquad(x\in N).
+ \tag{987.1}
+$$
+
+Write $\rho'=\rho\circ\Phi$, $\sigma'=\sigma\circ\Phi$,
+$a=\xi_\rho$, $b=\xi_{\rho'}$, $p=s_M(\rho)$ and $p'=s_N(\rho')$.
+Let $P=J_MpJ_M$ and $P'=J_Np'J_N$ be the projections onto
+$\overline{Ma}$ and $\overline{Nb}$, respectively. Use the supported
+relative modular operators
+
+$$
+ A=\Delta_{\sigma,\rho},\qquad B=\Delta_{\sigma',\rho'},
+ \tag{987.2}
+$$
+
+on the full standard Hilbert spaces, with zero extension on
+$(1-P)\mathcal H_M$ and $(1-P')\mathcal H_N$. In particular, zero
+eigenvalues inside these right supports are retained. Then
+
+$$
+ V(xb)=\Phi(x)a\quad(x\in N),\qquad
+ V|_{(1-P')\mathcal H_N}=0
+ \tag{987.3}
+$$
+
+defines a contraction $\mathcal H_N\to\mathcal H_M$, and
+
+$$
+ \begin{gathered}
+ Vb=a,\qquad V^\ast a=b,\\
+ V\operatorname{Dom}B^{1/2}\subseteq\operatorname{Dom}A^{1/2},\qquad
+ q_A(V\eta)\le q_B(\eta)\quad(\eta\in\operatorname{Dom}B^{1/2}),
+ \quad q_T(\eta)=\|T^{1/2}\eta\|^2.
+ \end{gathered}
+ \tag{987.4}
+$$
+
+No faithfulness or relation between the supports of $\rho$ and $\sigma$
+is required.
+
+*Proof.* Schwarz gives
+$\|\Phi(x)a\|^2\le\rho(\Phi(x^\ast x))=\|xb\|^2$.
+This proves well-definedness even when $xb$ has more than one
+representative, and permits the asserted extension. Unitality gives
+$Vb=a$. Since $a,b$ are unit vectors,
+$\langle b,(1-V^\ast V)b\rangle=0$; positivity of $1-V^\ast V$
+therefore gives $V^\ast Vb=b$.
+
+For completeness, the preclosed graph defining $A$ is
+
+$$
+ S_{\sigma,\rho,0}(ya+\zeta)=p\,y^\ast\xi_\sigma,\qquad
+ y\in M,\quad \zeta\in(1-P)\mathcal H_M,\qquad
+ \overline S_{\sigma,\rho,0}=J_M A^{1/2}.
+ \tag{987.5}
+$$
+
+Use the corresponding graph for $B$. These are the supported conventions
+of [H1, §2.1, (2.1)–(2.2)]. In the Haagerup realization, they give
+$A^{1/2}(ya)=\xi_\sigma yp$, and likewise for $B$.
+Every vector $xb$ can be represented with $x=xp'$. On this form core,
+
+$$
+ \begin{aligned}
+ q_A(V(xb))
+ &=\|\xi_\sigma\Phi(x)p\|_2^2\\
+ &\le \sigma(\Phi(x)\Phi(x)^\ast)
+ \le \sigma(\Phi(xx^\ast))
+ =\sigma'(xx^\ast)
+ =\|\xi_{\sigma'}xp'\|_2^2
+ =q_B(xb).
+ \end{aligned}
+ \tag{987.6}
+$$
+
+The second inequality is Schwarz applied to $x^\ast$. The equality
+with the $B$ form uses $x=xp'$; dropping this qualification would
+not give that equality in the nonfaithful case. The complement of
+$P'$ has zero $B$ form and is killed by $V$.
+
+For $\eta\in\operatorname{Dom}B^{1/2}$ take a sequence from this graph
+core converging in the $B$ form norm. Inequality (987.6), also applied
+to differences, makes its image Cauchy in the $A$ form norm.
+Boundedness of $V$ identifies the Hilbert-space limit with $V\eta$,
+and closedness of $A^{1/2}$ proves (987.4). This argument uses the
+closed form domain, and makes no assertion that
+$V\operatorname{Dom}B\subseteq\operatorname{Dom}A$. $\square$
+
