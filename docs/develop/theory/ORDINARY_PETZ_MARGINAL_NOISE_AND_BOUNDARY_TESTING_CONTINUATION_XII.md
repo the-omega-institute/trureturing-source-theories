@@ -541,3 +541,74 @@ $$
 Concavity and monotonicity give the desired coefficient. If a logarithmic expectation diverges the bound holds in the extended sense. To see sharpness use one tail copy with $T=kD$ and $W=uD$ for $0<u<\sqrt k$. The difference is an orthogonal sum of equal scalar blocks weighted by $d$ and each scalar loss is the same. As $u\downarrow0$, the ratio of the squared trace difference to $4\|PL\|^2\operatorname{Tr}[D(\log D-E^*\log J E)]$ tends to $g(k)$ by the scalar expansions of §§909 and 914. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 916. Ordinary Petz with a product main environment of arbitrary rank
+
+**Theorem 916.1 (The sharp coefficient with several main flags).** Use the physical qubit reference of §914, replacing the main environment flag by a state $D$ with $D\ge\kappa I$ for a fixed $\kappa>0$. In unnormalized reference coordinates the main block is $c\,\operatorname{diag}(D,sD)$, where $c=1-r$. The physical reverse block $V_g$ joins main high to tail low, and the physical forward block $V_f$ joins main low to tail high. All other bridge entries are zero. Keep the exact retained reference marginal $Q=\operatorname{diag}(1,s)/(1+s)$, the physical tail $N$ with retained marginal $r\operatorname{diag}(1,s)$, and $K=\limsup r/s<\infty$ as $r,s\to0$. The actual source has main block $A_M=cP_M\otimes D$, tail trace $r$, retained marginal $P$ in a fixed compact faithful set, and any cross block $X$ that gives a positive source supported on the reference. Let $e,\Delta$ have their meanings in §914. If $\Delta\to0$ along positive loss, then
+$$
+\limsup\frac{e^2\langle L,PL\rangle}{\Delta\|PL\|^2}\le4g(K).
+$$
+If $D$ is flat, the same estimate holds along all positive-loss sequences. The coefficient is attained for every fixed $D$ and faithful $P$ at $0<K<\infty$, with both reference directions and nonzero source coherence, and the ordinary common product recovery bound of §909 holds.
+
+*Proof.* The compact source floor and the retained marginal identity give $P_M=P+O(r)$ and a fixed positive lower bound on $A_M$. Put $\ell=\log(1/r)$, $\Lambda=\log(1/s)$ and $m=cs$. All inverses of $N$ at zero are supported inverses. Put $C=A_T-X^*A_M^{-1}X$, $Y_X=A_M^{-1/2}X$, and $\mu=\|Y_X\|_2^2$. The entropy split in §889 still holds. The main term is $c D(P_M\Vert P)$ because both main blocks share the same environmental factor. The remaining baseline entropy pays the Gibbs quantity $\mathcal H$ and $\operatorname{Tr}(Y_X L_0Y_X^*)$, where on the tail support $S$
+$$
+L_0=-\log N_S-\Lambda P_S P_LP_S-C_0 I_S\ge(\ell-O(1))I_S .
+$$
+Here $P_L$ denotes the physical low tail projection. The order bound follows from $N\le 2r\operatorname{diag}(1,s)$ and supported logarithm order as in §909. The Gibbs proof gives $\|\sqrt C-G_T^*\|_2^2\le C_1\mathcal H$ and bounds the pinched baseline trace residual by $O(\sqrt{r(\mathcal H+\mu)})$. In the main block this last estimate uses $\|A_M-cP\otimes D\|_1=c\|P_M-P\|_1$ and the physical marginal identity in §889.
+
+The positive remainder $\mathcal R_A(\xi)$ of §871, paired with the actual source, and $\mathcal H$ pay $R_b=\|V_g\|_2^2/s$ with a fixed coefficient. To verify this, apply the integrated $W_{0,\xi}$ comparison in §912 with the same positive Schur source $C$. On $[0,1]$ the main high inverse dominates a fixed multiple of its projection, so the resulting reference amplitude term is at least a constant times the sum of $a_i\|v_i\|^2/s$. The row $v_i$ is the $i$th reverse row in an eigenbasis of $D$ and $a_i$ is the projected resolvent mass in Lemma 912.1 for $v_i^*/\|v_i\|$. Ignore zero rows. For $a_i<1/2$, Lemma 912.1 gives $\|[P_L,\sqrt N]\|_2^2\langle v_i^*/\|v_i\|,N^{-1}v_i^*/\|v_i\|\rangle\ge c_1>0$. Positivity of the reference gives $\|v_i\|^2\langle v_i^*/\|v_i\|,N^{-1}v_i^*/\|v_i\|\rangle\le c d_i$. Thus $\Gamma\ge c_2\|v_i\|^2/(s d_i)$ by Theorem 913.1. Summing for these rows uses $\sum_i d_i=1$. The other rows are paid by the positive remainder and the Gibbs comparison above. Splitting the resulting lower bound retains a fixed multiple of $\mathcal H$ as well. This argument works if one keeps any fixed positive fraction of the remainder. At a reference support boundary use fixed-data mixing with the pinched reference as in §912.
+
+For the principal quadratic and signed linear integral of §871 define $U=A_M^{1/2}M^{-1}V_f$, $B=A_M^{1/2}M^{-1}V_g$, where the two bridges are extended as main-by-tail blocks. In particular $\|B\|_2^2=O(s R_b)$. Before applying the fixed output factor $A_M^{1/2}$, the scalar profiles in each environmental row are $m d_i/(m d_i+\xi)$ and $c d_i/(c d_i+\xi)$. In each row the bounds for these profiles in the interval $d_i\in[\kappa,1]$ hold with constants depending only on $\kappa$. Equivalently, after the output factor, the two left profile matrices are conjugates by $A_M^{1/2}$ of the corresponding diagonal profiles on their main retained subspaces. This conjugation is uniformly bounded in both directions. On the image of each bridge it gives the same profile errors below. The initial columns retain their physical right supports, $UP_L=0$ and $BP_L=B$.
+
+Split the positive tail eigenvalues at $s e^{-d_0}$ with $d_0=\sqrt\ell$ and denote the shallow and deep projections by $E_+,E_-$. The physical low tail mass gives $\|P_LE_+\|\le\delta=\sqrt{r e^{d_0}}$. As in §910 the off-diagonal block of $L_0$ has norm at most $\Lambda\delta=o(1)$. Bound $L_0$ below by its block diagonal minus the identity and use this weight for square completion. Its floor is $\ell-O(1)$. Write $T_{f,+}$ for the shallow forward principal energy. The squared norm of its linear integral is $O((1+d_0)T_{f,+})$ by the scalar estimates of §896 row by row, using that the output vectors in different environmental rows remain orthogonal. The shallow reverse energy and its linear integral squared divided by the floor are both $O(\ell\delta^2\|B\|_2^2)=o(R_b)$. This uses the upper log depth $\Lambda+d_0$ and the reverse bound on $B E_+$. Cauchy–Schwarz controls their mixed quadratic by the product of the two energy square roots. After completion, the shallow forward energy retains coefficient $1-o(1)$, the reverse cost is $o(R_b)$, and the squared norm of the shallow centre is $o(T_{f,+}+R_b)$.
+
+For the deep columns put $Z=UE_-$, $Y=BE_-$, $J_D=E_-(\log m-\log N_S)E_-$ and $W_D=E_-P_LE_-$. The deep source weight is $L_D=J_D+\Lambda(I-W_D)-O(1)I$. The leading linear and quadratic terms are
+$$
+ k_0=(Z+Y)J_D+\Lambda Y,\qquad
+ T_0=\operatorname{Tr}((Z+Y)J_D(Z+Y)^*)+\Lambda\|Y\|_2^2 .
+$$
+The errors are $O_2(\|Z\|_2+\|Y\|_2)$ and $O((\|Z\|_2+\|Y\|_2)^2)$, respectively. These are obtained by fitting both profiles with one below $m$, then with zero and one on $[m,c]$. The first error has operator size $C\xi/m$. The second has size $C(m/\xi+\xi/c)$. Against $(\beta+\xi)^{-1}$ both errors have bounded integrals, and the two decaying profiles handle the upper tail. The compact range of all $d_i$ makes the constants uniform.
+
+Here are the estimates in the deep fitted expression. Put $D_1=(Z+Y)L_D-k_0$. Its principal parts are $(\Lambda-O(1))Z$ and $-(\Lambda+O(1))Y$. The error is bounded by $C\Lambda\delta(\sqrt{T_{f,+}}+\|B\|_2)$ since $ZP_L=-UE_+P_L$ and $Y(I-W_D)=BE_+P_LE_-$. The first bound also uses $\|UE_+\|_2\le C\sqrt{T_{f,+}}$, obtained by integrating on $[0,m]$ with $\|N\|=O(s)$. The exact fitted value is
+$$
+ T_0-\|k_0 L_D^{-1/2}\|_2^2
+ =\Re\operatorname{Tr}((Z+Y)D_1^*)-\Lambda\Re\operatorname{Tr}(ZY^*)
+  -\|D_1L_D^{-1/2}\|_2^2 .
+$$
+With $a=d_0-O(1)$, inverse comparison with $aI+\Lambda(I-W_D)$ gives
+$$
+ \|Z L_D^{-1/2}\|_2^2\le
+ \frac{\|Z\|_2^2}{a+\Lambda}+
+ \frac{\Lambda\|Z W_D^{1/2}\|_2^2}{a(a+\Lambda)}.
+$$
+Thus the pure $Z$ term retains a fixed multiple of $\min(d_0,\Lambda)\|Z\|_2^2$. All leakage terms are absorbed because each fixed power of $\ell$ times $\delta$ tends to zero. The mixed cost is bounded by $C(1+\Lambda)\|Z\|_2\|Y\|_2$ using the floor $\ell-O(1)$ and $\Lambda\le\ell+O(1)$. The pure $Y$ cost is bounded by $C(1+\Lambda)\|Y\|_2^2$. These terms consume vanishing fractions of the deep and reverse budgets since $s(1+\Lambda)^2\to0$. Finally the fitted centre $k_0 L_D^{-1}$ is $O_2(\|Z\|_2+\|Y\|_2+\delta\sqrt{T_{f,+}})$ by the identity defining $D_1$ and the floor. This absorbs the stated errors on returning to the exact integrals. The remaining centred source squares are nonnegative with weights bounded below by $\ell-O(1)$.
+
+We have proved that $\Delta$ pays, with uniform positive coefficients, $\mathcal H$, $R_b$, the growing deep forward budget and both centred squares. It pays $(1-o(1))T_{f,+}$. The centre bounds imply $\mu=o(\Delta)$. The same completion works after reserving $(1-\varepsilon)\int_{m\alpha}^{m\omega}\mathcal R_A(\xi)\,d\xi$ for any fixed $\varepsilon,\alpha,\omega>0$ with $\alpha<\omega,\varepsilon<1$. The unreserved remainder dominates $\varepsilon\int\mathcal R_A$, and all principal terms and the source penalty retain their coefficients. The cutoff and the reverse budget can be fixed independently of the reference mixing parameter. This proves the entropy estimates at saturation by fixed-data passage to the limit.
+
+Suppose first $\Delta\to0$. The source cross trace is $o(\sqrt\Delta)$ by the main floor and its bounded rank. The reference linear Sylvester term at $M\oplus N$ has normalized forward main-column norm $O(\sqrt\Delta)$ by the paid forward budgets. In fact the shallow bound follows from $\|UE_+\|_2\le C\sqrt{T_{f,+}}$ and each Sylvester denominator is at least $\sqrt{m\kappa}$. The deep forward norm after normalization is $o(\sqrt\Delta)$ by the growing deep budget. The normalized reverse main high columns cost $O(\sqrt{sR_b})=o(\sqrt\Delta)$. The full linear root term divided by $\sqrt s$ has Hilbert–Schmidt norm $O(\sqrt\Delta)$ because the reverse denominators are bounded below and $\|V_g\|_2^2=sR_b$. Hence the endpoint root estimate of §909 bounds the exact weighted factor increment by $O(\sqrt\Delta)=o(1)$ and gives $o(\sqrt\Delta)$ error in its linear approximation on the main columns. For the latter use the exact mixed Sylvester equation for each column as in §909, with each main eigenvalue at least $m\kappa$. Pairing with the baseline tail costs $O(\sqrt{r\Delta})$ and the quadratic factor term costs $O(\Delta)$. The baseline trace residual is also $o(\sqrt\Delta)$ by the Gibbs bound.
+
+Use scaled forward data $J=\left(\begin{smallmatrix}D&W_f\\W_f^*&T\end{smallmatrix}\right)$, $T=N/m$, $W_f=V_f/m$ in the main low and tail block. Let $Y_f$ be the linear Sylvester matrix of Lemma 915.1 for $W_f E_+$. The only leading trace term has norm $2c\|PL\|\|\sqrt D\,Y_f\|_1$. To obtain the factor, the baseline main root after weighting is $\sqrt c\, I_2\otimes\sqrt D$. The main low rows of the weighted forward linear term are $\sqrt c\, Y_f$, so their product is the tensor of $PL$ with $c\sqrt D\,Y_f$. The top energy is exactly
+$$
+ T_{f,+}=c(P_M)_{LL}\sum_{i,j:\,j\ {\rm shallow}}|(W_f)_{ij}|^2 I(\beta_j/m,d_i),
+$$
+where here $\beta_j$ are the unscaled tail eigenvalues. Lemma 915.1 and $\operatorname{Tr}T=(1+s)r/m$ give the claimed inequality along small loss.
+
+It remains to consider $D=dI_n$, $d=1/n$, along subsequences where $\Delta$ is bounded below. The proof in §914 of the isometric residual applies with a main high block $cD$ in place of the scalar $c$. In detail, $\|V_g\|_2^2\le csr$ follows from positivity and the physical low mass, so the endpoint root comparison after removing the reverse block gives weighted Hilbert–Schmidt error $O(\sqrt r)$ by the uniform main high floor. Since both weighted factors have norm one, their Gram trace error is $O(\sqrt r)$. The environmental tail contribution for the remaining Petz factor has trace $r$. Its main contribution is $c U(P\otimes D)U^*$ with the isometry of Theorem 915.2, since $E^*J E=D$. Source positivity and the exact marginal give $\|X\|_1=O(\sqrt r)$ and $A_M=cP\otimes D+O_1(r)$. Consequently $e$ differs by $o(1)$ from the isometric trace difference in Theorem 915.2.
+
+Write $\mathcal D(x)=E^*(J+xI)^{-1}E-(D+xI)^{-1}$. On any fixed window $[\alpha,\omega]$ the reservation argument of §914 gives
+$$
+ \Delta\ge(1-\varepsilon)p\,\operatorname{Tr}D\int_\alpha^\omega\mathcal D(x)\,dx-o(1),
+ \qquad p=\langle L,PL\rangle .
+$$
+For this identity the forward principal term becomes $c(P_M)_{LL}$ times the trace against $D$ of the first quadratic resolvent at scale $m$. Reinstating its deep columns changes the window integral by $o(1)$ since $W_f^*D^{-1}W_f\le T$ gives $\|W_f E_-\|^2\le e^{-d_0}/c$. The positive remainder contributes the exact difference between the full increment and that quadratic, up to $o(1)$. Indeed the scale-$m$ high main block $D/s$ has inverse of size $O(s)$. Its coupling into the arrow is bounded after scaling, so its Schur correction is $O(s)$ on the fixed window. The scaled full resolvent, pinched resolvent and principal terms are bounded in operator norm there. Pairing them with the tail source and the source cross block costs $O(r+\sqrt r)$. This identifies the exact window cost and works at saturation by the same mixing argument.
+
+To transfer the finite-window estimate uniformly across singular tails, apply the proof of Theorem 915.2 to $J+\alpha I$, whose main diagonal is $(d+\alpha)I_n$. Use the physical state weights $d$, the isometry with low part $\sqrt{J+\alpha I}E/\sqrt{d+\alpha}$, and the displaced logarithm loss
+$$
+ L_\alpha=\operatorname{Tr}D\big[\log(D+\alpha I)-E^*\log(J+\alpha I)E\big]
+ =\operatorname{Tr}D\int_\alpha^\infty\mathcal D(x)\,dx .
+$$
+The compressed tail costs in that proof sum to at most $\operatorname{Tr}T+n\alpha$ because at most $n$ orthogonal tail directions are used. Concavity with the state weights $d$ gives coefficient at most $g((\operatorname{Tr}T+n\alpha)/(1+n\alpha))$. The isometry change has operator norm $O(\sqrt\alpha)$ by scalar calculus for the shifted root and the uniform floor on $d$. The omitted window cost above $\omega$ is $O(\omega^{-2})$ uniformly, by the exact Schur formula and the $O(x^{-3})$ main resolvent increment, using bounded $\|W_f\|,\|T\|$. Let the sequence tend to the limit at fixed window, then let $\omega\uparrow\infty$, $\alpha\downarrow0$ and $\varepsilon\downarrow0$. The loss floor and continuity of $g$ prove the claimed normalized bound.
+
+The attaining family of §910 tensored with $D$ gives the same loss and trace error and stays physical with both directions and source coherence. The common product recovery estimate follows from the general supported amplitude estimate in §909, which applies to the present physical pair. $\square$
+
+## 追加锚（本行以下为增补区）
