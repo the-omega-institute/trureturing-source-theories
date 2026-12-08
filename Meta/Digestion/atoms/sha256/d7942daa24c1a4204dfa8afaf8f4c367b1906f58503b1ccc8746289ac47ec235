@@ -1,0 +1,81 @@
+**Corollary 455.3 (Arbitrary faithful diagonal suffixes at the quadratic exponent).**
+Let (p=2), and in (455.3) allow any positive (d_z). Write
+(pi_z=d_z^2/S_d) for the resulting suffix probability and (q_z) for
+the suffix Gibbs product probability. For (R_w>0), put
+(
+u_z=|w_z|^2/R_w). Then the exact coefficient of (w) obeys
+$$
+mathcal Q(w)ge (2-alphaGamma)R_w+
+ 2alpha R_w D_{
+m rel}(
+uVertpi).
+	ag{455.16}
+$$
+It is positive definite unless (pi=q) and (eta=2L), when its
+kernel is (455.7). At each fixed positive definite base the finite
+local excess (455.13) holds with (	au=operatorname{diag}(pi_z)).
+
+Proof. The entropy calculation in (455.6) gives the coefficient
+(Gamma+2log(pi_z/q_z)) with arbitrary positive (d_z).
+At (p=2) one has (h=k=0), (P=2) and (F(x)=1).
+On each edge, the suffix energy coefficient is therefore
+(2W_{0j}|w_0-arepsilon_{1,j+1}v_j^{-1}w_1|^2), independently of
+the ratio of the two unperturbed blocks. Set
+(chi_z=prod_jarepsilon_{1,j+1}^{z_j}) and
+(w_z=chi_zsqrt{q_z},f_z). The edge sum is
+$$
+4sum_{j,u}q(u)q_j(0)q_j(1)|f_{(u,0)}-f_{(u,1)}|^2 .
+$$
+The reverse triangle inequality bounds this below by the same sum
+with (|f_z|). The latter is twice the physical suffix energy (448.2)
+at the diagonal root with entries (|w_z|). The diagonal product
+logarithmic Sobolev inequality gives an energy of at least
+(alpha R_w D_{
+m rel}(
+uVert q)) before that factor of two.
+For this inequality, apply the one-mode Wu bound to each conditional
+binary row and average with the actual row masses. Their conditional
+relative entropies sum to at least (D_{
+m rel}(
+uVert q)) by
+(H(
+u)gesum_j H(Z_jmid Z_{-j})).
+Now subtract the exact potential
+(2alphasum_z |w_z|^2log(pi_z/q_z)) and use
+$$
+sum_z
+u_zlog(pi_z/q_z)
+ = D_{
+m rel}(
+uVert q)-D_{
+m rel}(
+uVertpi).
+$$
+This proves (455.16).
+
+If (pi
+e q) and (
+u=pi), at least one conditional row differs
+from its Gibbs row. Indeed, if every row agreed, all ratios
+(pi_z/q_z) would coincide along the connected cube. That differing
+row has positive mass and contributes a strict one-mode gap. If
+(
+u
+epi), the relative entropy in (455.16) is positive. The
+Gibbs case is already Theorem 455.1 and yields exactly the stated
+kernel. The compression calculation (455.4) and identity (455.14)
+hold with this diagonal (	au), since
+(B/sqrt N=Gotimessqrt	au). The quartic remainder therefore gives
+(455.13) at every positive definite base. (square)
+
+The hypercube lift is repo-derived from the supplied `wu-product-hypercube-proof.txt`;
+§§453–454 supply the two-mode power and unshifted positivity inputs, and Theorem 15.1 the
+finite Gibbs input. GPT Pro checked the edge transport and entropy allocation. Independent Codex CLI supplied an all-temperature two-site proof and an exact 320-coefficient replay. The direct physical three-mode replay also checks both complex coordinates across all eight sign matrices at two parameter tuples. The quadratic correlated extension follows from the actual classical entropy potential. Wu retains authorship of the model, functionals, coefficient and original question.
+The surviving transverse scope is one active first mode's entire complex coherence array over any
+faithful product occupation suffix, at arbitrary finite $n$, signs, positive finite temperatures and
+common finite cap, for every real $p>1$. Signs between suffix modes cancel in this curvature.
+Correlated suffix bases at general real exponents, other directions away from the Gibbs neighborhood and arbitrary
+finite amplitudes require further control. The universal all-observable (3.54), hence the unrestricted
+exact-time Conjecture 3.14, is not established. No dimension- or temperature-uniform radius,
+exhaustive literature priority, Lean/kernel verification or frozen status is asserted.
+

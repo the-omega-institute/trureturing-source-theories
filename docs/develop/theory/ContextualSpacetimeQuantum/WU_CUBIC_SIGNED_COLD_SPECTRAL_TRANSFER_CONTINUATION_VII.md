@@ -4442,3 +4442,336 @@ all-observable inequality (3.54) with $1\le\mu_j^4\le e^\beta$ and coefficient (
 Conjecture 3.14, remain outstanding here. No radius uniform at unbounded temperatures is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 455. Product-occupation hypercube factorization of the full prefix-coherence Hessian
+
+This append extends §§453–454 at immutable Theory commit
+`1fcdce64a45bbd7fcdadad24ef7a5bb61f440e1a` to any finite number of modes and a common cap.
+Jinsong Wu's original question is Conjecture 3.14 of *Sharp Logarithmic Sobolev Inequalities
+for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, (3.53) and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E53):
+for the original semigroup with $\beta=\log\|A\|<\infty$ and $1<u\le r<\infty$,
+$\|\Phi_\theta\|_{u\to r}\le1$ if and only if $e^{-2\theta}\le B_u(\beta)/B_r(\beta)$,
+where $B_s(b)=\sinh(b/(2s'))/\sinh(b/(2s))$ and $B_s(0)=s-1$.
+The sufficient premise (3.54) asks for the sharp inequality for every finite signed-spin
+system, every commutation-sign pattern, every $1\le\mu_i^4\le e^\beta$, every real
+$1<p<\infty$ and every positive invertible observable, with exactly (3.55).
+Wu explicitly notes that a one-qubit proof is insufficient. The crossing-two and tracial
+cases already proved in v1 retain their scope; the unrestricted question remains open here.
+
+Use ordinary trace and natural logarithms. Fix $n=m+1\ge1$, arbitrary symmetric signs
+$\varepsilon_{ik}\in\{-1,1\}$ for $i\ne k$, $L,M_1,\ldots,M_m>0$, and a finite cap
+$\beta\ge2\max(L,M_1,\ldots,M_m)$ (for $m=0$, just $\beta\ge2L$). Put
+
+$$
+\begin{gathered}
+1<p<\infty,\quad p'=p/(p-1),\quad h=|2/p-1|,\quad r=1+h,\quad s=1-h,\quad c=2/(1-h^2),\\
+t=e^L,\quad v_j=e^{M_j},\quad T=\operatorname{diag}(1,t),\quad
+d_b=\operatorname{diag}(1,e^b)/(1+e^b),\quad D=d_{2L}\otimes\bigotimes_{j=1}^m d_{2M_j},\\
+\alpha=\alpha_p^*(\beta)=\frac{pp'}\beta
+\frac{\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\sinh(\beta/2)}.
+\end{gathered}\tag{455.1}
+$$
+
+In the literal bare Jordan–Wigner frame let $e=|0\rangle\langle1|$,
+$Z_i=\operatorname{diag}(1,-1)$ on site $i$ and
+$J_i=(\prod_{k<i:\,\varepsilon_{ki}=-1}Z_k)e_i$; in particular $J_1=e\otimes I$.
+Set $q_1=t^{-2}$, $q_{j+1}=v_j^{-2}$, $Q_i=J_iJ_i^*$ and use exactly the
+homogeneous positive-root functionals of (453.2), now summed over all $n$ modes:
+
+$$
+\begin{aligned}
+\mathcal E_p(X)&=\sum_{i=1}^n\frac c{1+q_i}\left[
+\operatorname{Tr}X^2(Q_i+q_i(I-Q_i))
+-q_i^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^*
+-q_i^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^*\right],\\
+\mathcal U(X)&=\operatorname{Tr}X^2(\log X^2-\log D)-n_X\log n_X,
+\quad n_X=\operatorname{Tr}X^2,\qquad \Phi=\mathcal E_p-\alpha\mathcal U.
+\end{aligned}\tag{455.2}
+$$
+
+Both functionals are homogeneous of degree two; the mass term in $\mathcal U$ is essential.
+Fix $\delta_j>0$ and all independent $w_z\in\mathbb C$, $z\in\{0,1\}^m$. In suffix-block order set
+
+$$
+\begin{gathered}
+d_z=\prod_{j:z_j=0}\delta_j,\quad K(w)=\begin{pmatrix}0&w\\\overline w&0\end{pmatrix},\quad
+B=\bigoplus_z d_zT,\quad H(w)=\bigoplus_zK(w_z),\quad R_w=\sum_z|w_z|^2,\\
+S_d=\sum_zd_z^2=\prod_j(1+\delta_j^2),\quad N=(1+t^2)S_d,\quad N_w=N+2R_w,\quad
+\rho_w=(B+H(w))^2/N_w.
+\end{gathered}\tag{455.3}
+$$
+
+For $\max_z|w_z|<\min_zd_z$ the root is positive. The actual weighted root compression is
+
+$$
+\begin{gathered}
+G=T/\sqrt{1+t^2},\quad V=\operatorname{Tr}_1[(G\otimes I)\sqrt{\rho_w}]
+=\frac{\sqrt{1+t^2}}{\sqrt{N_w}}\operatorname{diag}(d_z),\quad G\otimes V=B/\sqrt{N_w},\\
+m_w=\operatorname{Tr}V^2=N/N_w,\qquad
+\tau=V^2/m_w=\bigotimes_j\frac{\operatorname{diag}(\delta_j^2,1)}{1+\delta_j^2}.
+\end{gathered}\tag{455.4}
+$$
+
+Indeed the weighted trace kills every $K(w_z)$. Thus $\tau$ is the physical compressed
+suffix; the true marginal instead has masses $[(1+t^2)d_z^2+2|w_z|^2]/N_w$.
+
+**Theorem 455.1 (all complex prefix coherences over a product occupation suffix).** Define
+
+$$
+\begin{gathered}
+k=\frac{\cosh(hL)-1}{\cosh L-1},\quad S=1-k,\quad P=cS,\quad \Gamma=2L\coth(L/2),\quad
+F(x)=\frac{1-e^{-x}[k\cosh(hx)+h\sinh(hx)]}{S},\\
+p_j(0)=\frac{\delta_j^2}{1+\delta_j^2},\quad q_j(0)=\frac1{1+v_j^2},\quad
+p_j(1)=1-p_j(0),\quad q_j(1)=1-q_j(0),\\
+W_{0j}=\frac2{1+v_j^{-2}},\quad W_{1j}=\frac{2v_j^{-2}}{1+v_j^{-2}},\quad
+x_j=\log(v_j\delta_j),\quad R_j=\cosh(hx_j),\\
+U_j=F(x_j)-\frac{2\alpha}{PW_{0j}}\log\frac{p_j(0)}{q_j(0)},\quad
+V_j=F(-x_j)-\frac{2\alpha}{PW_{1j}}\log\frac{p_j(1)}{q_j(1)},\\
+H_j=P\operatorname{diag}(\sqrt{W_{0j}},\sqrt{W_{1j}})
+\begin{pmatrix}U_j&-\varepsilon_{1,j+1}R_j\\-\varepsilon_{1,j+1}R_j&V_j\end{pmatrix}
+\operatorname{diag}(\sqrt{W_{0j}},\sqrt{W_{1j}}).
+\end{gathered}\tag{455.5}
+$$
+
+For $u\in\{0,1\}^{m-1}$ let $w_{u,j}=(w_{(u,j=0)},w_{(u,j=1)})^\mathsf T$, inserting the
+$j$th bit in its original position. At fixed data the exact expansion is
+
+$$
+\Phi(B+H(w))-\Phi(B)=\mathcal Q(w)+O(R_w^2),\qquad
+\mathcal Q(w)=(P-\alpha\Gamma)\sum_z|w_z|^2
++\sum_{j=1}^m\sum_u w_{u,j}^*H_jw_{u,j}.
+\tag{455.6}
+$$
+
+Every edge matrix $H_j$ is unshifted: the common prefix slack occurs exactly once.
+The form is positive definite unless every $\delta_j=v_j^{-1}$ and $\beta=2L$.
+In that exceptional case its kernel is exactly the one-complex-dimensional line
+
+$$
+w_z=w_{\mathbf0}\prod_{j=1}^m(\varepsilon_{1,j+1}v_j)^{z_j}.
+\tag{455.7}
+$$
+
+Its complex rank is then $2^m-1$. The real Hessian is twice $\mathcal Q$ and has real
+nullity two in this case. Empty products and edge sums include $n=1$.
+
+*Proof.* We first justify the powers and every physical coefficient. For any real $a$ and $b>0$,
+the off-diagonal linear and diagonal quadratic terms of $(bT+K(w))^a$ are
+$b^{a-1}\ell_aK(w)$ and $b^{a-2}|w|^2\operatorname{diag}(A_a,B_a)$, where
+
+$$
+\ell_a=\frac{t^a-1}{t-1},\quad
+A_a=\frac{t^a-1-a(t-1)}{(t-1)^2},\quad
+B_a=\frac{1-t^a+at^{a-1}(t-1)}{(t-1)^2}.
+\tag{455.8}
+$$
+
+Indeed the eigenvalues are $b-|w|^2/[b(t-1)]+O(|w|^4)$ and
+$tb+|w|^2/[b(t-1)]+O(|w|^4)$; substituting these in
+$f(X)=f(\lambda_-)I+\frac{f(\lambda_+)-f(\lambda_-)}{\lambda_+-\lambda_-}(X-\lambda_-I)$
+with $f(y)=y^a$ proves (455.8). In particular direct substitution gives
+
+$$
+\ell_r\ell_s=S,\quad A_r+t^sB_r=k+h,\quad A_s+t^rB_s=k-h,\quad
+A_r+A_s+t^{-r}B_r+t^{-s}B_s=(1+t^{-2})k.
+\tag{455.9}
+$$
+
+The prefix jump acts separately in each suffix block. Its quadratic coefficient is
+$c[(1+t^{-2})-(1+t^{-2})k]/(1+t^{-2})=P$, independently of $d_z$.
+For a suffix jump $j+1$, fix the other bits $u$. Its earlier suffix signs are a scalar
+$\pm1$ common to that edge's jump and adjoint, so cancel in each trace. The remaining
+prefix unitary is $E_j=\operatorname{diag}(1,\varepsilon_{1,j+1})$.
+Write $d_u=\prod_{k\ne j:u_k=0}\delta_k$,
+$X_0=d_u\delta_jT+K(w_0)$ and $X_1=d_uT+K(w_1)$. This edge's exact energy is
+
+$$
+\frac c{1+v_j^{-2}}\left[\operatorname{Tr}X_0^2+v_j^{-2}\operatorname{Tr}X_1^2
+-v_j^{-r}\operatorname{Tr}X_0^sE_jX_1^rE_j
+-v_j^{-s}\operatorname{Tr}X_0^rE_jX_1^sE_j\right].
+\tag{455.10}
+$$
+
+Since $r+s=2$, every quadratic term in the absolute variables $w_0,w_1$ has total
+$d_u$-power zero. Substitution of (455.8)–(455.9) gives the two diagonal coefficients
+
+$$
+\begin{aligned}
+\frac c{1+v_j^{-2}}[2-(k-h)e^{-rx_j}-(k+h)e^{-sx_j}]&=PW_{0j}F(x_j),\\
+\frac {cv_j^{-2}}{1+v_j^{-2}}[2-(k+h)e^{sx_j}-(k-h)e^{rx_j}]&=PW_{1j}F(-x_j).
+\end{aligned}\tag{455.11}
+$$
+
+The coefficient multiplying $2\operatorname{Re}(\overline w_0w_1)$ is
+$-\varepsilon_{1,j+1}cS(v_j^{-r}\delta_j^{-h}+v_j^{-s}\delta_j^h)/(1+v_j^{-2})
+=-\varepsilon_{1,j+1}P\sqrt{W_{0j}W_{1j}}R_j$.
+All other edges are direct summands. No relation between complex phases was imposed.
+
+For entropy put $p(z)=d_z^2/S_d=\prod_jp_j(z_j)$ and $q(z)=\prod_jq_j(z_j)$.
+For $f(y)=y^2\log y^2$ the trace coefficient on block $z$ is
+$[f'(td_z)-f'(d_z)]/[d_z(t-1)]=4\log d_z+4tL/(t-1)+2$.
+The reference-field coefficient is the sum of its two diagonal entries,
+$2L-2\log(1+t^2)+2\log q(z)$; the mass correction subtracts $2(\log N+1)$.
+Thus the coefficient in $\mathcal U$ is exactly
+
+$$
+4\log d_z+\frac{4tL}{t-1}+2
+-[2L-2\log(1+t^2)+2\log q(z)]-2(\log N+1)
+=\Gamma+2\log\frac{p(z)}{q(z)}
+=\Gamma+2\sum_j\log\frac{p_j(z_j)}{q_j(z_j)}.
+\tag{455.12}
+$$
+
+This proves (455.6), including its single prefix entropy term. Analyticity at $B>0$ and
+conjugation by $\operatorname{diag}(1,-1)\otimes I$, which preserves both functionals and
+sends $H$ to $-H$, give the quartic remainder, uniformly over complex unit directions.
+
+By (453.8), $\alpha\le\alpha_p^*(2L)=P/\Gamma$ and
+$\alpha\le\alpha_p^*(2M_j)$. The unshifted-matrix proof (454.6)–(454.12) uses exactly
+these two bounds: the first controls $g$ on $x\le0$ and the small-$M$ estimate from §453;
+the second is (454.9) in the positive-primitive comparison. It therefore applies verbatim
+with this common cap, without using the added $\kappa$-diagonal of (454.5).
+It gives $U_j,V_j>0$, $U_jV_j>R_j^2$ for $x_j\ne0$, and $U_j=V_j=R_j=1$ at zero.
+Consequently $H_j$ is positive definite off Gibbs and otherwise has rank one with kernel
+$w_1=\varepsilon_{1,j+1}v_jw_0$. Also $P-\alpha\Gamma\ge0$, with equality exactly at
+$\beta=2L$, by strict decrease of $\alpha_p^*(b)$ on $b>0$.
+If one $\delta_j$ is non-Gibbs, its disjoint edges cover every vertex and already give
+positive definiteness; positive prefix slack does likewise. Otherwise a zero must obey
+every edge transport. The hypercube is connected and these scalar transports commute
+around each square, giving exactly (455.7). For $m=0$ only the prefix slack remains. $\square$
+
+**Corollary 455.2 (physical finite local transfer).** For every fixed parameter tuple above there
+is $\eta>0$ such that $\Delta_p(\rho_w)\ge0$ for $R_w<\eta^2$, with equality exactly when
+all $\delta_j=v_j^{-1}$ and $w=0$, where
+$\Delta_p(\rho)=\mathcal E_p(\sqrt\rho)-\alpha D_{\rm rel}(\rho\Vert D)$.
+If $\lambda=\lambda_{\min}(\mathcal Q)>0$, one moreover has
+
+$$
+\Delta_p(\rho_w)\ge m_w\Delta_p^{\rm suf}(\tau)+\frac{\lambda R_w}{2N_w}
+>m_w\Delta_p^{\rm suf}(\tau)\qquad(0<R_w<\eta^2).
+\tag{455.13}
+$$
+
+Here the suffix deficit uses its actual restricted signed jumps, product Gibbs density and
+the same $\alpha$. At each fixed $n,p$, signs, temperatures and cap, a full neighborhood
+of faithful densities around $D$ also has nonnegative deficit, strictly positive off $D$.
+
+*Proof.* The Gibbs prefix contributes zero. On the diagonal product suffix, powers commute
+with all sign factors; the spectator trace factors are one. Entropy is additive, so
+$\Delta_p^{\rm suf}(\tau)=\sum_j\Delta_p^{(j)}(\tau_j)\ge0$, with equality exactly at all
+$\delta_j=v_j^{-1}$, by Wu v1 Theorem 3.1, coefficient ordering and the strict one-mode
+criterion [Continuation III, (153.3)](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md).
+Compression (455.4) and degree-two homogeneity give exactly
+
+$$
+\Phi(B)=N\Delta_p^{\rm suf}(\tau),\qquad
+N_w[\Delta_p(\rho_w)-m_w\Delta_p^{\rm suf}(\tau)]
+=\Phi(B+H(w))-\Phi(B).
+\tag{455.14}
+$$
+
+The quartic remainder proves (455.13) after shrinking $\eta$ to preserve positivity.
+It remains to handle the Gibbs base, including the complex kernel, without inferring a
+finite inequality from a semidefinite Hessian. Apply the existing
+[Theorem 15.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes)
+at this finite $n$, bound $B_{\rm cap}=\beta$, exponent interval $[p,p]$, and actual biases
+$2L,2M_j\in[0,\beta]$. For any faithful density near $D$, set
+
+$$
+X_\rho=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)},\quad c_\rho=\operatorname{Tr}(DX_\rho)>0,\quad
+C|b\rangle=(-1)^{\sum_{i<k:\,\varepsilon_{ik}=-1}b_ib_k}|b\rangle,\quad
+Y_\rho=CX_\rho C/c_\rho.
+\tag{455.15}
+$$
+
+Then $Y_\rho>0$, $\operatorname{Tr}(DY_\rho)=1$, and $\|Y_\rho-I\|_{\rm op}\to0$.
+Since $CD=DC$, (15.2) conjugates the bare jumps to the original Wick frame, and
+$(D^{1/(2p)}Y_\rho D^{1/(2p)})^p=c_\rho^{-p}C\rho C$.
+Its exact deficit (15.3) is therefore $c_\rho^{-p}\Delta_p(\rho)$ with $A_p(\beta)=\alpha$.
+Theorem 15.1 supplies positivity and equality only at $Y_\rho=I$, equivalent to $\rho=D$
+after trace normalization. At the Gibbs product base $\rho_w\to D$, while nonzero $w$
+has a nondiagonal positive root and cannot give $D$. This completes the local transfer. $\square$
+
+**Corollary 455.3 (Arbitrary faithful diagonal suffixes at the quadratic exponent).**
+Let (p=2), and in (455.3) allow any positive (d_z). Write
+(pi_z=d_z^2/S_d) for the resulting suffix probability and (q_z) for
+the suffix Gibbs product probability. For (R_w>0), put
+(
+u_z=|w_z|^2/R_w). Then the exact coefficient of (w) obeys
+$$
+mathcal Q(w)ge (2-alphaGamma)R_w+
+ 2alpha R_w D_{
+m rel}(
+uVertpi).
+	ag{455.16}
+$$
+It is positive definite unless (pi=q) and (eta=2L), when its
+kernel is (455.7). At each fixed positive definite base the finite
+local excess (455.13) holds with (	au=operatorname{diag}(pi_z)).
+
+Proof. The entropy calculation in (455.6) gives the coefficient
+(Gamma+2log(pi_z/q_z)) with arbitrary positive (d_z).
+At (p=2) one has (h=k=0), (P=2) and (F(x)=1).
+On each edge, the suffix energy coefficient is therefore
+(2W_{0j}|w_0-arepsilon_{1,j+1}v_j^{-1}w_1|^2), independently of
+the ratio of the two unperturbed blocks. Set
+(chi_z=prod_jarepsilon_{1,j+1}^{z_j}) and
+(w_z=chi_zsqrt{q_z},f_z). The edge sum is
+$$
+4sum_{j,u}q(u)q_j(0)q_j(1)|f_{(u,0)}-f_{(u,1)}|^2 .
+$$
+The reverse triangle inequality bounds this below by the same sum
+with (|f_z|). The latter is twice the physical suffix energy (448.2)
+at the diagonal root with entries (|w_z|). The diagonal product
+logarithmic Sobolev inequality gives an energy of at least
+(alpha R_w D_{
+m rel}(
+uVert q)) before that factor of two.
+For this inequality, apply the one-mode Wu bound to each conditional
+binary row and average with the actual row masses. Their conditional
+relative entropies sum to at least (D_{
+m rel}(
+uVert q)) by
+(H(
+u)gesum_j H(Z_jmid Z_{-j})).
+Now subtract the exact potential
+(2alphasum_z |w_z|^2log(pi_z/q_z)) and use
+$$
+sum_z
+u_zlog(pi_z/q_z)
+ = D_{
+m rel}(
+uVert q)-D_{
+m rel}(
+uVertpi).
+$$
+This proves (455.16).
+
+If (pi
+e q) and (
+u=pi), at least one conditional row differs
+from its Gibbs row. Indeed, if every row agreed, all ratios
+(pi_z/q_z) would coincide along the connected cube. That differing
+row has positive mass and contributes a strict one-mode gap. If
+(
+u
+epi), the relative entropy in (455.16) is positive. The
+Gibbs case is already Theorem 455.1 and yields exactly the stated
+kernel. The compression calculation (455.4) and identity (455.14)
+hold with this diagonal (	au), since
+(B/sqrt N=Gotimessqrt	au). The quartic remainder therefore gives
+(455.13) at every positive definite base. (square)
+
+The hypercube lift is repo-derived from the supplied `wu-product-hypercube-proof.txt`;
+§§453–454 supply the two-mode power and unshifted positivity inputs, and Theorem 15.1 the
+finite Gibbs input. GPT Pro checked the edge transport and entropy allocation. Independent Codex CLI supplied an all-temperature two-site proof and an exact 320-coefficient replay. The direct physical three-mode replay also checks both complex coordinates across all eight sign matrices at two parameter tuples. The quadratic correlated extension follows from the actual classical entropy potential. Wu retains authorship of the model, functionals, coefficient and original question.
+The surviving transverse scope is one active first mode's entire complex coherence array over any
+faithful product occupation suffix, at arbitrary finite $n$, signs, positive finite temperatures and
+common finite cap, for every real $p>1$. Signs between suffix modes cancel in this curvature.
+Correlated suffix bases at general real exponents, other directions away from the Gibbs neighborhood and arbitrary
+finite amplitudes require further control. The universal all-observable (3.54), hence the unrestricted
+exact-time Conjecture 3.14, is not established. No dimension- or temperature-uniform radius,
+exhaustive literature priority, Lean/kernel verification or frozen status is asserted.
+
+## 追加锚（本行以下为增补区）

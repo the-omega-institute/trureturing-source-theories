@@ -1,0 +1,73 @@
+## 455. Product-occupation hypercube factorization of the full prefix-coherence Hessian
+
+This append extends §§453–454 at immutable Theory commit
+`1fcdce64a45bbd7fcdadad24ef7a5bb61f440e1a` to any finite number of modes and a common cap.
+Jinsong Wu's original question is Conjecture 3.14 of *Sharp Logarithmic Sobolev Inequalities
+for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, (3.53) and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E53):
+for the original semigroup with $\beta=\log\|A\|<\infty$ and $1<u\le r<\infty$,
+$\|\Phi_\theta\|_{u\to r}\le1$ if and only if $e^{-2\theta}\le B_u(\beta)/B_r(\beta)$,
+where $B_s(b)=\sinh(b/(2s'))/\sinh(b/(2s))$ and $B_s(0)=s-1$.
+The sufficient premise (3.54) asks for the sharp inequality for every finite signed-spin
+system, every commutation-sign pattern, every $1\le\mu_i^4\le e^\beta$, every real
+$1<p<\infty$ and every positive invertible observable, with exactly (3.55).
+Wu explicitly notes that a one-qubit proof is insufficient. The crossing-two and tracial
+cases already proved in v1 retain their scope; the unrestricted question remains open here.
+
+Use ordinary trace and natural logarithms. Fix $n=m+1\ge1$, arbitrary symmetric signs
+$\varepsilon_{ik}\in\{-1,1\}$ for $i\ne k$, $L,M_1,\ldots,M_m>0$, and a finite cap
+$\beta\ge2\max(L,M_1,\ldots,M_m)$ (for $m=0$, just $\beta\ge2L$). Put
+
+$$
+\begin{gathered}
+1<p<\infty,\quad p'=p/(p-1),\quad h=|2/p-1|,\quad r=1+h,\quad s=1-h,\quad c=2/(1-h^2),\\
+t=e^L,\quad v_j=e^{M_j},\quad T=\operatorname{diag}(1,t),\quad
+d_b=\operatorname{diag}(1,e^b)/(1+e^b),\quad D=d_{2L}\otimes\bigotimes_{j=1}^m d_{2M_j},\\
+\alpha=\alpha_p^*(\beta)=\frac{pp'}\beta
+\frac{\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\sinh(\beta/2)}.
+\end{gathered}\tag{455.1}
+$$
+
+In the literal bare Jordan–Wigner frame let $e=|0\rangle\langle1|$,
+$Z_i=\operatorname{diag}(1,-1)$ on site $i$ and
+$J_i=(\prod_{k<i:\,\varepsilon_{ki}=-1}Z_k)e_i$; in particular $J_1=e\otimes I$.
+Set $q_1=t^{-2}$, $q_{j+1}=v_j^{-2}$, $Q_i=J_iJ_i^*$ and use exactly the
+homogeneous positive-root functionals of (453.2), now summed over all $n$ modes:
+
+$$
+\begin{aligned}
+\mathcal E_p(X)&=\sum_{i=1}^n\frac c{1+q_i}\left[
+\operatorname{Tr}X^2(Q_i+q_i(I-Q_i))
+-q_i^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^*
+-q_i^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^*\right],\\
+\mathcal U(X)&=\operatorname{Tr}X^2(\log X^2-\log D)-n_X\log n_X,
+\quad n_X=\operatorname{Tr}X^2,\qquad \Phi=\mathcal E_p-\alpha\mathcal U.
+\end{aligned}\tag{455.2}
+$$
+
+Both functionals are homogeneous of degree two; the mass term in $\mathcal U$ is essential.
+Fix $\delta_j>0$ and all independent $w_z\in\mathbb C$, $z\in\{0,1\}^m$. In suffix-block order set
+
+$$
+\begin{gathered}
+d_z=\prod_{j:z_j=0}\delta_j,\quad K(w)=\begin{pmatrix}0&w\\\overline w&0\end{pmatrix},\quad
+B=\bigoplus_z d_zT,\quad H(w)=\bigoplus_zK(w_z),\quad R_w=\sum_z|w_z|^2,\\
+S_d=\sum_zd_z^2=\prod_j(1+\delta_j^2),\quad N=(1+t^2)S_d,\quad N_w=N+2R_w,\quad
+\rho_w=(B+H(w))^2/N_w.
+\end{gathered}\tag{455.3}
+$$
+
+For $\max_z|w_z|<\min_zd_z$ the root is positive. The actual weighted root compression is
+
+$$
+\begin{gathered}
+G=T/\sqrt{1+t^2},\quad V=\operatorname{Tr}_1[(G\otimes I)\sqrt{\rho_w}]
+=\frac{\sqrt{1+t^2}}{\sqrt{N_w}}\operatorname{diag}(d_z),\quad G\otimes V=B/\sqrt{N_w},\\
+m_w=\operatorname{Tr}V^2=N/N_w,\qquad
+\tau=V^2/m_w=\bigotimes_j\frac{\operatorname{diag}(\delta_j^2,1)}{1+\delta_j^2}.
+\end{gathered}\tag{455.4}
+$$
+
+Indeed the weighted trace kills every $K(w_z)$. Thus $\tau$ is the physical compressed
+suffix; the true marginal instead has masses $[(1+t^2)d_z^2+2|w_z|^2]/N_w$.
+
