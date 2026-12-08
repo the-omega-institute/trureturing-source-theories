@@ -124,15 +124,15 @@ Consider any joint sequence $a,S\to0$ and $t\to t_0<1$.
 
 The potentially negative logarithmic contributions in (1004.B7) occur only when $T>S$. Their magnitudes are bounded by
 $$
-C\bigl(S^2+\sqrt a\,S\bigr)|\log S|=o(1004.B1).
+C\bigl(S^2+\sqrt a\,S\bigr)|\log S|=o(1).
 $$
 When $T\le S$, those contributions have nonnegative sign, since eventually $t<u$. Together with (1004.B5)–(1004.B7), this yields
 $$
-G_a(t,u)\ge 2(1-t)+o(1004.B1).
+G_a(t,u)\ge 2(1-t)+o(1).
 $$
-Formula (1004.B8) gives $J_a(t,u)=1-t^2+o(1004.B1)$. Therefore
+Formula (1004.B8) gives $J_a(t,u)=1-t^2+o(1)$. Therefore
 $$
-G_a(t,u)-J_a(t,u)\ge (1-t)^2+o(1004.B1).
+G_a(t,u)-J_a(t,u)\ge (1-t)^2+o(1).
 $$
 This also covers $t\to-1$ with arbitrarily fast spectral collapse.
 
@@ -145,7 +145,11 @@ Using
 $$
 t-u=-\frac{S^2(r^2-1)}{t+u}
 $$
-in (1004.B7) and factoring $T-S$ in (1004.B8) gives
+in (1004.B7) gives the main bracket $S^2[2L(r)+(r-1)^2]+\delta^2$. In (1004.B8) the numerator before squaring factors exactly as
+$$
+(r-1)S\left[u+\frac{(S+\sqrt{a/b})S(r+1)}{t+u}\right].
+$$
+The bracket and both denominators converge uniformly to one for $r\le M$. The angle error after subtracting $b^2S^2(r-1)^2$ is therefore $o(S^2(r-1)^2)$. Also $\delta^2=O_M(S^4(r-1)^2)$, the cross logarithm in (1004.B7) is bounded by $C_M\sqrt a S^3|r^2-1||\log r|$, and $\alpha-b^2=O(aS^2)$. The two elementary inequalities below absorb these errors into $o(S^2L(r))$. This gives
 $$
 G_a(t,u)-J_a(t,u)
 =
@@ -160,7 +164,7 @@ $$
 $$
 These bounds control the cross logarithm in (1004.B7), even when $|\log r|$ diverges. Also,
 $$
-J_a(t,u)=b^2S^2(r-1)^2(1+o(1004.B1))
+J_a(t,u)=b^2S^2(r-1)^2(1+o(1))
 $$
 uniformly on that range. Thus, for $t\ne u$,
 $$
@@ -171,7 +175,11 @@ At $t=u$, both sides of (1004.B2) vanish.
 The final case is $t\to1$ and $T/S\to\infty$.
 This is the higher-small-eigenvalue branch responsible for near equality.
 
-Put $\rho=\sqrt{a/b}$. From (1004.B8),
+Put $\rho=\sqrt{a/b}$. The determinant numerator in (1004.B8) before the factor $b$ is
+$$
+T-S+\tfrac12\rho T^2+O(S^2T+ST^2+\rho S^2+\rho T^4),
+$$
+by $u=\sqrt{1-S^2}$, $t=\sqrt{1-T^2}$ and $u-t=(T^2-S^2)/(t+u)$. The inverse denominator is $1-2cT+O(cS+c^2T^2)$. Squaring and multiplying gives cubic coefficient $\rho-2c=-d_0\rho$, hence
 $$
 \begin{aligned}
 J_a(t,u)
@@ -190,7 +198,7 @@ $$
 S^2\!\left(1+\log\frac TS\right)=o(ST),\qquad
 \sqrt a\,ST^2\log\frac TS=o(\sqrt a\,T^3).
 $$
-Combining (1004.B6), (1004.B7), and (1004.B10) therefore gives
+The difference $(\alpha-b^2)T^2$ is $O(aS^2T^2)=o(ST)$ and (1004.B6) is $O(aT^4)=o(T^4)$. The five errors in (1004.B10) are $o(ST+\sqrt a T^3+T^4)$ since $S/T\to0$ and $a,T\to0$. In (1004.B7) the cross logarithm is bounded by $C\sqrt a ST^2\log(T/S)$. The other logarithm and the $-S^2$ term are bounded by $CS^2(1+\log(T/S))$. The preceding limits absorb both bounds. Subtracting (1004.B10) from (1004.B7) now gives
 $$
 \begin{aligned}
 G_a(t,u)-J_a(t,u)
@@ -237,7 +245,7 @@ $$
 
 The mean also bounds $j$ uniformly. Let
 $$
-v=\phi_a(1004.B1)=(\sqrt a,\sqrt b)^{\mathsf T}.
+v=\phi_a(1)=(\sqrt a,\sqrt b)^{\mathsf T}.
 $$
 The vector formula gives
 $$

@@ -82,7 +82,7 @@ $$
 $$
 Fix a sufficiently small $\tau>0$. For $k/s\le\tau$, the expression in (1004.C5) is bounded below by $c r^2k/s$. The ratio of the error in (1004.C4) to $r^2k/s$ is at most
 $$
-Cks\bigl(1+|\log k|+|\log s|\bigr)=o(1004.C1)
+Cks\bigl(1+|\log k|+|\log s|\bigr)=o(1)
 $$
 uniformly: $s\ge k/\tau$ bounds $|\log s|$ by $|\log k|$. Hence
 $$
@@ -120,7 +120,7 @@ $$
 f_k(z,u)+p^2\log a
 \longrightarrow -(1-u^2)\log(1-z^2)
 $$
-with all derivatives through order six. The error is $O(k(1+|\log k|))$. The added constant cancels from the divided difference. Hence $F_k\to F_0$ in $C^2$.
+with all derivatives through order six. The factors $s_z,g_z,g_z+b-a$ are bounded away from zero on the small interval. The two terms in $W_k-p^2$ in (1004.C2) have these derivative bounds of order $O(k^2)$ and $O(k)$, respectively. The remaining renormalized terms of (1004.C3) are smooth in $k,z,u$. Thus the error is $O(k(1+|\log k|))$. The added constant cancels from the divided difference. The second divided difference is the integral of $h''$ over the simplex of convex combinations of its three arguments. Differentiating under this integral gives convergence of its first two parameter derivatives. The logarithm quotient in (1004.C7) has a smooth power series at $\mathcal V=0$, so $F_k\to F_0$ in $C^2$.
 
 Expansion of the limiting elementary formulas gives
 $$
@@ -208,7 +208,7 @@ $$
 s_x^2=s^2(1+2rV-s^2V^2),\qquad
 s_y^2=s^2(1-2rV-s^2V^2).
 $$
-Substitution in (1004.C2)–(1004.C3) gives the derivative bound
+Write $R_x=s_x/s$ and $R_y=s_y/s$. The square formulas give $R_x=\sqrt{1+2V}+O_{C^2}(s^2)$ and $R_y=\sqrt{1-2V}+O_{C^2}(s^2)$ on a fixed small neighborhood of $(U,V)=(0,0)$. Both stay away from zero. The weights are $1/2+O_{C^2}(s)$, and the source coordinates are $p=1+O_{C^2}(s^2)$ and $q=sU+O_{C^2}(s^3)$. Here $C^2$ always denotes derivatives in the scaled parameters $U,V$. At $z=x,y,u$ the factors $g_z,g_z+b-a$ have uniformly bounded inverse $C^2$ norms. Equation (1004.C2) then gives $W_k(z,u)-p^2=O_{C^2}(s^2t)$ because $ab=O(s^2t^2)$ and $\sqrt{ab}\,pq=O_{C^2}(s^2t)$. In the mean loss the $p^2\log(ab)$ part cancels. Multiplication of the remaining weight errors by the flag logarithms and $\log(ab)$ costs $O_{C^2}(s^2t(1+|\log s|+|\log t|))$. The flag logarithms are $2\log s+2\log R_z$, with bounded $C^2$ remainders. The base logarithm $\log(1-s^2U^2)$ is $O_{C^2}(s^2)$, and the upper eigenvalue logarithms are $O_{C^2}(s^2t^2)$. Therefore $\Delta+2\log s$ differs from $-\tfrac12\log(1-4V^2)$ by $O_{C^2}(s+s^2(1+|\log s|)+s^2t|\log t|)$. The two exact overlaps divided by $s$ are $R_x+t-U+O_{C^2}(s^2)$ and $R_y+t+U+O_{C^2}(s^2)$. Their actual mean squared is bounded away from zero. The logarithm of that mean differs from the first line of (1004.C13) by $O_{C^2}(s)$. Summing gives
 $$
 \|\mathcal H_{s,t}-\mathcal F_t\|_{C^2}
 \le C\left[
@@ -216,8 +216,7 @@ s+s^2(1+|\log s|)+s^2t|\log t|
 \right].
 \tag{1004.C14}
 $$
-The potentially singular $\log a$ coefficient is
-$\mathbb EW_k-W_k(u,u)=O_{C^2}(s^2t)$, the constant $p^2$ cancels exactly. This explains the last term in (1004.C14).
+The bound extends to $t=0$ in the limiting chart by $t|\log t|\to0$.
 
 At $t=0,U=V=0$,
 $$
@@ -264,16 +263,16 @@ P=\frac{s_x+s_y}{2},\qquad
 D=\frac{s_y-s_x}{2},\qquad
 \zeta=P+k+|u|.
 $$
-The exact vector formula gives, uniformly over all relative rates,
+In the vector formula the source has $p=1+O(u^2)$ and $q=u(1+o(1))$. The denominators tend to one, and $x\to-1$, $y\to1$. Thus the overlaps are $s_x+k-u+o(\zeta)$ and $s_y+k+u+o(\zeta)$, with additive errors uniform over relative rates. The weights are $1/2+O(|u|+P^2)$. The mean of the two leading squares is $(P+k)^2+(u+D)^2\ge c\zeta^2$ since $|D|\le P$. Hence
 $$
 m_1=
-\bigl((P+k)^2+(u+D)^2\bigr)(1+o(1004.C1))
+\bigl((P+k)^2+(u+D)^2\bigr)(1+o(1))
 \ge c\zeta^2.
 \tag{1004.C17}
 $$
-Also, (1004.C2)–(1004.C3) give
+For $z=x,y,u$, equation (1004.C2) gives $W_k(z,u)-p^2=O(k^2+k|u|)$. Multiplying this by $|\log(ab)|$ gives $o(1)$ independently of the conditional radii. The $p^2\log(ab)$ part cancels in the loss. The base logarithm of $s_u^2$ tends to zero and the upper eigenvalue logarithms are $O(k^2)$. Thus (1004.C3) gives
 $$
-\Delta=\mathbb E[W_k(-\log s_z^2)]+o(1004.C1),
+\Delta=\mathbb E[W_k(-\log s_z^2)]+o(1),
 \qquad
 W_k=1+O(k^2+u^2+k|u|).
 \tag{1004.C18}
@@ -283,15 +282,15 @@ $$
 \mathbb E[-\log s_z^2]
 =O\bigl(1+\log(1/\zeta)\bigr).
 $$
-Thus the coefficient error in (1004.C18) contributes $o(1004.C1)$. The weights differ from $1/2$ by $O(|u|+P^2)$, whose contribution is also $o(1004.C1)$. Hence
+Thus the coefficient error in (1004.C18) contributes $o(1)$. The weights are bounded below along this subsequence, so each flag logarithmic moment is $O(1+\log(1/\zeta))$. Replacing the weights by $1/2$ costs $O((|u|+P^2)(1+\log(1/\zeta)))=o(1)$. Hence
 $$
-\Delta=-\log(s_xs_y)+o(1004.C1).
+\Delta=-\log(s_xs_y)+o(1).
 \tag{1004.C19}
 $$
 Combining $m_1\le e^{-\Delta}$ with (1004.C17)–(1004.C19), and dividing by $P^2$, yields
 $$
 (1+k/P)^2+(u/P+D/P)^2
-\le (1-D^2/P^2)(1+o(1004.C1)).
+\le (1-D^2/P^2)(1+o(1)).
 $$
 It follows that
 $$

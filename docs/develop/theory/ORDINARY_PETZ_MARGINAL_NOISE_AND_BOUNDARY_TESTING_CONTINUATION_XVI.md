@@ -2700,7 +2700,7 @@ The order-relative entropy comparison in the proof is the BKM estimate of Gao an
 
 Use the balanced pure retained qubit chart of §999, with normalized conditional coordinate $z$, actual mean $u=\mathbb E z$, and $X_a(z,u)=|\langle\phi_a(u),\phi_a(z)\rangle|^2=1-J_a(z,u)$. Put $m_1=\mathbb E X_a(z,u)$. Theorem 995.1 identifies $m_1\ge e^{-\Delta}$ as the condition for the exact Helstrom profile at all copy numbers. At $a=0$, $m_{1,0}$ and $\Delta_0$ will mean the expressions obtained from the explicit limiting functions in §999.
 
-**Theorem 1004.1 (Exact endpoint and eventual profile on every compact annulus).** For every finite flag law with actual complex mean $|u|<1$, the limiting values satisfy $m_{1,0}\ge e^{-\Delta_0}$. At positive finite loss equality holds exactly when $u=0$ and the conditional radii are constant. Fix $0<r_0\le r_1<1$. There exists $a_*(r_0,r_1)>0$ so that for $0<a<a_*$ and $r_0\le|u|\le r_1$, the positive-$a$ quantities satisfy $m_1\ge e^{-\Delta}$ at every finite loss. In particular any asymptotic violation as $a\to0$ has a subsequence with $|u|\to0$ or $|u|\to1$.
+**Theorem 1004.1 (Exact endpoint and eventual profile on every compact annulus).** For every probability law on the closed disk with actual complex mean $|u|<1$, the limiting values satisfy $m_{1,0}\ge e^{-\Delta_0}$. At positive finite loss equality holds exactly when $u=0$ and the conditional radii are constant. Fix $0<r_0\le r_1<1$. There exists $a_*(r_0,r_1)>0$ so that for $0<a<a_*$ and $r_0\le|u|\le r_1$, the positive-$a$ quantities satisfy $m_1\ge e^{-\Delta}$ at every finite loss. In particular any asymptotic violation as $a\to0$ has a subsequence with $|u|\to0$ or $|u|\to1$.
 
 *Proof.* Write $d=1-|u|^2$, $s(z)=\sqrt{1-|z|^2}$ and $S=\sqrt d$. The exact mean cancels the affine term in $G_0$ and gives
 $$
@@ -2723,7 +2723,7 @@ uniformly on the annulus. For the first formula use the imaginary overlap $r y$ 
 
 For large loss the mean overlap converges uniformly in the flag law to $1-d+S\mathbb E s(z)\ge r_0^2$. Indeed the explicit unit-vector formula is uniformly convergent on the closed disk for $a\downarrow0$. Consequently $m_1\ge r_0^4/4$ for small enough $a$. This proves the exact bound for all $\Delta\ge\log(4/r_0^4)$.
 
-If the intervening compact loss interval had violations at $a_n\to0$, take a subsequence with $u_n\to u$ in the annulus, $\Delta_n\to D>0$, and the conditional laws converging weakly on the closed disk. The limiting mean is $u$ and uniform convergence gives $m_{1,n}\to m_{1,0}$. The spectral logarithm formula in §999.1 gives $\Delta_0\le D$. Indeed its singular term is $-W_a(z,u_n)\log(1-|z|^2)$, with $W_a$ converging uniformly to $d>0$. Truncating this nonnegative logarithm by any fixed finite level gives the lower bound after weak convergence. Send the level to infinity by monotone convergence. The other renormalized terms converge uniformly because $W_a(z,u_n)-(1-|u_n|^2)=O(\sqrt{a_n})$ and the logarithm of the upper eigenvalue is uniformly $O(a_n)$. Subtracting the value at $u_n$ preserves the comparison, and the tangent term averages to zero. If $\Delta_0=0$, strict concavity of the squared radius, or (999.2) integrated, forces the limiting law to be concentrated at $u$, so $m_{1,0}=1>e^{-D}$. If $\Delta_0>0$, the strict endpoint bound gives $m_{1,0}>e^{-\Delta_0}\ge e^{-D}$. Both contradict the violations. $\square$
+If the intervening compact loss interval had violations at $a_n\to0$, take a subsequence with $u_n\to u$ in the annulus, $\Delta_n\to D>0$, and the conditional laws converging weakly on the closed disk. The limiting mean is $u$ and uniform convergence gives $m_{1,n}\to m_{1,0}$. After adding $(1-|u_n|^2)\log a_n$ to $f_{a_n}$, the spectral formula of §999.1 leaves the singular term $W_{a_n}(z,u_n)\ell(z)$ for $\ell(z)=-\log(1-|z|^2)$. The remaining terms converge uniformly to zero by $W_{a_n}(z,u_n)-(1-|u_n|^2)=O(\sqrt{a_n})$ and $\log\lambda_+=O(a_n)$. At the base mean the singular term converges to $d\ell(u)$. The tangent term averages to zero. For every $R<\infty$, $\ell_R=\min(\ell,R)$ is continuous on the closed disk. Since $W_{a_n}$ is nonnegative and tends uniformly to $d>0$, weak convergence to the probability law $\mu$ gives $D\ge d\int\ell_R\,d\mu-d\ell(u)$. Monotone convergence gives $D\ge\Delta_0$ and excludes boundary mass at finite $D$. The endpoint Jensen argument applies directly to $\mu$. If $\Delta_0=0$, strict concavity of the squared radius, or (999.2) integrated, forces the limiting law to be concentrated at $u$, so $m_{1,0}=1>e^{-D}$. If $\Delta_0>0$, the strict endpoint bound gives $m_{1,0}>e^{-\Delta_0}\ge e^{-D}$. Both contradict the violations. $\square$
 
 **Theorem 1004.2 (Two real flags suffice for an exact-profile violation).** Fix $0<a<1$ and $|u|<1$. If a physical finite balanced experiment has $m_1<e^{-\Delta}$, then there is a faithful balanced experiment with two real flags having the same retained mean after phase rotation and also with $m_1<e^{-\Delta}$. In particular strict violations anywhere on the complex disk are equivalent to strict violations of the two-real-flag scalar expression
 $$
@@ -2822,7 +2822,7 @@ $$
 $$
 Fix a sufficiently small $\tau>0$. For $k/s\le\tau$, the expression in (1004.C5) is bounded below by $c r^2k/s$. The ratio of the error in (1004.C4) to $r^2k/s$ is at most
 $$
-Cks\bigl(1+|\log k|+|\log s|\bigr)=o(1004.C1)
+Cks\bigl(1+|\log k|+|\log s|\bigr)=o(1)
 $$
 uniformly: $s\ge k/\tau$ bounds $|\log s|$ by $|\log k|$. Hence
 $$
@@ -2860,7 +2860,7 @@ $$
 f_k(z,u)+p^2\log a
 \longrightarrow -(1-u^2)\log(1-z^2)
 $$
-with all derivatives through order six. The error is $O(k(1+|\log k|))$. The added constant cancels from the divided difference. Hence $F_k\to F_0$ in $C^2$.
+with all derivatives through order six. The factors $s_z,g_z,g_z+b-a$ are bounded away from zero on the small interval. The two terms in $W_k-p^2$ in (1004.C2) have these derivative bounds of order $O(k^2)$ and $O(k)$, respectively. The remaining renormalized terms of (1004.C3) are smooth in $k,z,u$. Thus the error is $O(k(1+|\log k|))$. The added constant cancels from the divided difference. The second divided difference is the integral of $h''$ over the simplex of convex combinations of its three arguments. Differentiating under this integral gives convergence of its first two parameter derivatives. The logarithm quotient in (1004.C7) has a smooth power series at $\mathcal V=0$, so $F_k\to F_0$ in $C^2$.
 
 Expansion of the limiting elementary formulas gives
 $$
@@ -2948,7 +2948,7 @@ $$
 s_x^2=s^2(1+2rV-s^2V^2),\qquad
 s_y^2=s^2(1-2rV-s^2V^2).
 $$
-Substitution in (1004.C2)–(1004.C3) gives the derivative bound
+Write $R_x=s_x/s$ and $R_y=s_y/s$. The square formulas give $R_x=\sqrt{1+2V}+O_{C^2}(s^2)$ and $R_y=\sqrt{1-2V}+O_{C^2}(s^2)$ on a fixed small neighborhood of $(U,V)=(0,0)$. Both stay away from zero. The weights are $1/2+O_{C^2}(s)$, and the source coordinates are $p=1+O_{C^2}(s^2)$ and $q=sU+O_{C^2}(s^3)$. Here $C^2$ always denotes derivatives in the scaled parameters $U,V$. At $z=x,y,u$ the factors $g_z,g_z+b-a$ have uniformly bounded inverse $C^2$ norms. Equation (1004.C2) then gives $W_k(z,u)-p^2=O_{C^2}(s^2t)$ because $ab=O(s^2t^2)$ and $\sqrt{ab}\,pq=O_{C^2}(s^2t)$. In the mean loss the $p^2\log(ab)$ part cancels. Multiplication of the remaining weight errors by the flag logarithms and $\log(ab)$ costs $O_{C^2}(s^2t(1+|\log s|+|\log t|))$. The flag logarithms are $2\log s+2\log R_z$, with bounded $C^2$ remainders. The base logarithm $\log(1-s^2U^2)$ is $O_{C^2}(s^2)$, and the upper eigenvalue logarithms are $O_{C^2}(s^2t^2)$. Therefore $\Delta+2\log s$ differs from $-\tfrac12\log(1-4V^2)$ by $O_{C^2}(s+s^2(1+|\log s|)+s^2t|\log t|)$. The two exact overlaps divided by $s$ are $R_x+t-U+O_{C^2}(s^2)$ and $R_y+t+U+O_{C^2}(s^2)$. Their actual mean squared is bounded away from zero. The logarithm of that mean differs from the first line of (1004.C13) by $O_{C^2}(s)$. Summing gives
 $$
 \|\mathcal H_{s,t}-\mathcal F_t\|_{C^2}
 \le C\left[
@@ -2956,8 +2956,7 @@ s+s^2(1+|\log s|)+s^2t|\log t|
 \right].
 \tag{1004.C14}
 $$
-The potentially singular $\log a$ coefficient is
-$\mathbb EW_k-W_k(u,u)=O_{C^2}(s^2t)$, the constant $p^2$ cancels exactly. This explains the last term in (1004.C14).
+The bound extends to $t=0$ in the limiting chart by $t|\log t|\to0$.
 
 At $t=0,U=V=0$,
 $$
@@ -3004,16 +3003,16 @@ P=\frac{s_x+s_y}{2},\qquad
 D=\frac{s_y-s_x}{2},\qquad
 \zeta=P+k+|u|.
 $$
-The exact vector formula gives, uniformly over all relative rates,
+In the vector formula the source has $p=1+O(u^2)$ and $q=u(1+o(1))$. The denominators tend to one, and $x\to-1$, $y\to1$. Thus the overlaps are $s_x+k-u+o(\zeta)$ and $s_y+k+u+o(\zeta)$, with additive errors uniform over relative rates. The weights are $1/2+O(|u|+P^2)$. The mean of the two leading squares is $(P+k)^2+(u+D)^2\ge c\zeta^2$ since $|D|\le P$. Hence
 $$
 m_1=
-\bigl((P+k)^2+(u+D)^2\bigr)(1+o(1004.C1))
+\bigl((P+k)^2+(u+D)^2\bigr)(1+o(1))
 \ge c\zeta^2.
 \tag{1004.C17}
 $$
-Also, (1004.C2)–(1004.C3) give
+For $z=x,y,u$, equation (1004.C2) gives $W_k(z,u)-p^2=O(k^2+k|u|)$. Multiplying this by $|\log(ab)|$ gives $o(1)$ independently of the conditional radii. The $p^2\log(ab)$ part cancels in the loss. The base logarithm of $s_u^2$ tends to zero and the upper eigenvalue logarithms are $O(k^2)$. Thus (1004.C3) gives
 $$
-\Delta=\mathbb E[W_k(-\log s_z^2)]+o(1004.C1),
+\Delta=\mathbb E[W_k(-\log s_z^2)]+o(1),
 \qquad
 W_k=1+O(k^2+u^2+k|u|).
 \tag{1004.C18}
@@ -3023,15 +3022,15 @@ $$
 \mathbb E[-\log s_z^2]
 =O\bigl(1+\log(1/\zeta)\bigr).
 $$
-Thus the coefficient error in (1004.C18) contributes $o(1004.C1)$. The weights differ from $1/2$ by $O(|u|+P^2)$, whose contribution is also $o(1004.C1)$. Hence
+Thus the coefficient error in (1004.C18) contributes $o(1)$. The weights are bounded below along this subsequence, so each flag logarithmic moment is $O(1+\log(1/\zeta))$. Replacing the weights by $1/2$ costs $O((|u|+P^2)(1+\log(1/\zeta)))=o(1)$. Hence
 $$
-\Delta=-\log(s_xs_y)+o(1004.C1).
+\Delta=-\log(s_xs_y)+o(1).
 \tag{1004.C19}
 $$
 Combining $m_1\le e^{-\Delta}$ with (1004.C17)–(1004.C19), and dividing by $P^2$, yields
 $$
 (1+k/P)^2+(u/P+D/P)^2
-\le (1-D^2/P^2)(1+o(1004.C1)).
+\le (1-D^2/P^2)(1+o(1)).
 $$
 It follows that
 $$
@@ -3176,15 +3175,15 @@ Consider any joint sequence $a,S\to0$ and $t\to t_0<1$.
 
 The potentially negative logarithmic contributions in (1004.B7) occur only when $T>S$. Their magnitudes are bounded by
 $$
-C\bigl(S^2+\sqrt a\,S\bigr)|\log S|=o(1004.B1).
+C\bigl(S^2+\sqrt a\,S\bigr)|\log S|=o(1).
 $$
 When $T\le S$, those contributions have nonnegative sign, since eventually $t<u$. Together with (1004.B5)–(1004.B7), this yields
 $$
-G_a(t,u)\ge 2(1-t)+o(1004.B1).
+G_a(t,u)\ge 2(1-t)+o(1).
 $$
-Formula (1004.B8) gives $J_a(t,u)=1-t^2+o(1004.B1)$. Therefore
+Formula (1004.B8) gives $J_a(t,u)=1-t^2+o(1)$. Therefore
 $$
-G_a(t,u)-J_a(t,u)\ge (1-t)^2+o(1004.B1).
+G_a(t,u)-J_a(t,u)\ge (1-t)^2+o(1).
 $$
 This also covers $t\to-1$ with arbitrarily fast spectral collapse.
 
@@ -3197,7 +3196,11 @@ Using
 $$
 t-u=-\frac{S^2(r^2-1)}{t+u}
 $$
-in (1004.B7) and factoring $T-S$ in (1004.B8) gives
+in (1004.B7) gives the main bracket $S^2[2L(r)+(r-1)^2]+\delta^2$. In (1004.B8) the numerator before squaring factors exactly as
+$$
+(r-1)S\left[u+\frac{(S+\sqrt{a/b})S(r+1)}{t+u}\right].
+$$
+The bracket and both denominators converge uniformly to one for $r\le M$. The angle error after subtracting $b^2S^2(r-1)^2$ is therefore $o(S^2(r-1)^2)$. Also $\delta^2=O_M(S^4(r-1)^2)$, the cross logarithm in (1004.B7) is bounded by $C_M\sqrt a S^3|r^2-1||\log r|$, and $\alpha-b^2=O(aS^2)$. The two elementary inequalities below absorb these errors into $o(S^2L(r))$. This gives
 $$
 G_a(t,u)-J_a(t,u)
 =
@@ -3212,7 +3215,7 @@ $$
 $$
 These bounds control the cross logarithm in (1004.B7), even when $|\log r|$ diverges. Also,
 $$
-J_a(t,u)=b^2S^2(r-1)^2(1+o(1004.B1))
+J_a(t,u)=b^2S^2(r-1)^2(1+o(1))
 $$
 uniformly on that range. Thus, for $t\ne u$,
 $$
@@ -3223,7 +3226,11 @@ At $t=u$, both sides of (1004.B2) vanish.
 The final case is $t\to1$ and $T/S\to\infty$.
 This is the higher-small-eigenvalue branch responsible for near equality.
 
-Put $\rho=\sqrt{a/b}$. From (1004.B8),
+Put $\rho=\sqrt{a/b}$. The determinant numerator in (1004.B8) before the factor $b$ is
+$$
+T-S+\tfrac12\rho T^2+O(S^2T+ST^2+\rho S^2+\rho T^4),
+$$
+by $u=\sqrt{1-S^2}$, $t=\sqrt{1-T^2}$ and $u-t=(T^2-S^2)/(t+u)$. The inverse denominator is $1-2cT+O(cS+c^2T^2)$. Squaring and multiplying gives cubic coefficient $\rho-2c=-d_0\rho$, hence
 $$
 \begin{aligned}
 J_a(t,u)
@@ -3242,7 +3249,7 @@ $$
 S^2\!\left(1+\log\frac TS\right)=o(ST),\qquad
 \sqrt a\,ST^2\log\frac TS=o(\sqrt a\,T^3).
 $$
-Combining (1004.B6), (1004.B7), and (1004.B10) therefore gives
+The difference $(\alpha-b^2)T^2$ is $O(aS^2T^2)=o(ST)$ and (1004.B6) is $O(aT^4)=o(T^4)$. The five errors in (1004.B10) are $o(ST+\sqrt a T^3+T^4)$ since $S/T\to0$ and $a,T\to0$. In (1004.B7) the cross logarithm is bounded by $C\sqrt a ST^2\log(T/S)$. The other logarithm and the $-S^2$ term are bounded by $CS^2(1+\log(T/S))$. The preceding limits absorb both bounds. Subtracting (1004.B10) from (1004.B7) now gives
 $$
 \begin{aligned}
 G_a(t,u)-J_a(t,u)
@@ -3289,7 +3296,7 @@ $$
 
 The mean also bounds $j$ uniformly. Let
 $$
-v=\phi_a(1004.B1)=(\sqrt a,\sqrt b)^{\mathsf T}.
+v=\phi_a(1)=(\sqrt a,\sqrt b)^{\mathsf T}.
 $$
 The vector formula gives
 $$
