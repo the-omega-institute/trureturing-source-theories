@@ -1,0 +1,36 @@
+## 983. Source-sensitive finite recovery and a flagged obstruction beyond the collapse window
+
+This append uses the shared Theory pin
+`07e2d05c0af925630170bef88a56b0ec126a1d9a`, XV §§980–982.
+It first records the independently derived finite source-sensitive
+estimate of research seat `9953e8fac619305df032ad8f/attempt-1` and its
+complementary source/loss boundary. It then proves the obstruction in
+the separately supplied `petz-two-flag-fidelity-obstruction.txt`,
+including the full Poisson experiment and its sharp large-window
+error exponent. The obstruction concerns ordinary Petz root fidelity
+and an extension of Theorem 981.3; it does not contradict that theorem
+on its stated window. No existing manuscript bytes or claims are changed.
+
+Use natural logarithms, ordinary traces and the full trace norm for
+single-copy error. Write half trace norm explicitly for collective
+state-simulation and binary discrimination. Throughout the finite
+upper estimates, the retained space is $H=\mathbb C^2$, the environment
+$E$ is any finite-dimensional space, and
+
+$$
+\begin{gathered}
+Q>0,\quad P\succeq0,\quad\tau\succeq0,\qquad
+\operatorname{Tr}_E B=Q,\quad\operatorname{Tr}_H B=\tau,\\
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad
+\mathfrak e=\|R-A\|_1.
+\end{gathered}
+\tag{983.1}
+$$
+
+All four inputs are densities. Both displayed marginals are actual
+marginals of $B$. There is no bound on $\dim E$, environmental
+condition number, source rank or positive loss, and no relative-order
+band. Complex source coherences are retained.
+

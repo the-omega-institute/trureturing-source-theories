@@ -1,0 +1,85 @@
+**Corollary 983.2 (Complementary source and loss boundaries).**
+For sequences of (983.1) with $\Delta>0$, if
+
+$$
+\frac{q_L}{q_H}\longrightarrow0,\qquad
+\frac{q_Lp_H}{q_Hp_L}\longrightarrow0,
+\tag{983.15}
+$$
+
+then $\limsup\mathfrak e^2/\Delta\le4$. No comparison of
+$\Delta$ with $q_L$ is needed. More quantitatively, any instance
+with $\mathfrak e^2/\Delta\ge4+\epsilon$, $\epsilon>0$, must have
+$p_Lp_H>0$, $[P,Q]\ne0$ and
+
+$$
+p_L\le\frac{64K_\eta^2}{\epsilon^2}
+             \frac{q_L}{q_H}p_H,\qquad
+K_\eta^2\le6+3\sqrt3.
+\tag{983.16}
+$$
+
+Independently, whenever
+$\Gamma_\epsilon(\gamma):=\sqrt{1+\epsilon/4}
+-(1-\gamma^2)^{-1/2}>0$, it must also have
+
+$$
+\Delta\le
+\frac{3p_H(q_L/q_H)}{\Gamma_\epsilon(\gamma)^2}.
+\tag{983.17}
+$$
+
+Thus a persistent excess above four along $q_L\to0$ requires
+simultaneously $p_L=O(q_L)$ and $\Delta=O(q_L)$, with a
+noncommuting source. A search for such an excess can be reduced to
+pure coherent sources approaching the high retained eigenstate.
+These necessary conditions do not decide the simultaneous boundary
+or exclude a finite witness away from spectral collapse.
+
+*Proof.* The explicit formula for $K_\eta$ is bounded on $0<\eta\le1$;
+its maximum is at $a_\eta=3$ and equals $6+3\sqrt3$ after squaring.
+Under (983.15), $\beta\to0$, so (983.3) proves the first conclusion,
+uniformly over $m\in[0,1]$. Also its multiplier divided by four is
+at most $1+2\beta$. Hence an excess $\epsilon$ requires
+$\epsilon\le8\beta\le8K_\eta\eta\sqrt{p_H/p_L}$, proving
+(983.16). Theorem 981.1, specifically (981.3), gives
+
+$$
+\sqrt{1+\epsilon/4}\le(1-\gamma^2)^{-1/2}
+  +\sqrt{\frac{3p_Hq_L}{q_H\Delta}}.
+$$
+
+When the stated difference is positive this proves (983.17).
+For fixed $\epsilon>0$, it is positive for all sufficiently
+collapsing spectra, since $\gamma\to0$ and $q_H\to1$.
+
+For the pure-source reduction first take $B,\tau>0$. For fixed
+$Q,\tau,B$, the loss is linear in $P$:
+
+$$
+\begin{gathered}
+H_{\rm loss}=\log Q+
+\operatorname{Tr}(\tau\log\tau)I_H
+-\operatorname{Tr}_E[(I_H\otimes\tau)\log B],\qquad
+\Delta(P)=\operatorname{Tr}(PH_{\rm loss}),\\
+P=\sum_j t_jP_j\quad(P_j\text{ pure})
+\ \Longrightarrow\quad
+\mathfrak e(P)^2\le\sum_jt_j\mathfrak e(P_j)^2,\qquad
+\Delta(P)=\sum_jt_j\Delta(P_j).
+\end{gathered}
+\tag{983.18}
+$$
+
+Linearity of the return and convexity of the squared trace norm
+prove the inequality. Every loss is nonnegative, and zero-loss
+components have zero error. Consequently an excess of a fixed size
+for a mixed source furnishes at least that excess for a pure
+component. For singular finite-loss $B$, every spectral component
+$P_j\otimes\tau$ is supported in $\operatorname{supp}A\subseteq
+\operatorname{supp}B$; the same linear loss and convexity argument
+therefore applies. The upper bounds just proved apply to those pure
+instances with the same $Q,\tau,B$. By (983.16) their low source
+mass is $O(q_L)$, so their projectors approach $\Pi_H$ in trace norm.
+This reduction neither bounds the environment nor replaces its
+spectrum by a tracial one. $\square$
+

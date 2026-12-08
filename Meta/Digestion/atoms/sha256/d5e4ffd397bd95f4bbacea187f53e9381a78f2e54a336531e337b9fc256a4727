@@ -1,0 +1,159 @@
+**Theorem 983.5 (Marked Poisson limit and failure of a global tensor modulus).**
+For the exact family (983.23), let $N=N(q)$ be positive integers
+with $Nv\to a\in(0,\infty)$, equivalently $N\Delta\to\ell=ad$.
+Define
+
+$$
+\begin{gathered}
+\chi=\frac{c^2}{M}\in(0,1),\qquad
+a_k=e^{-a}\frac{a^k}{k!},\qquad
+b_k=e^{-Ma}\frac{(Ma)^k}{k!},\\
+\mathcal D(a)=\frac12\sum_{k=0}^\infty
+\sqrt{(a_k+b_k)^2-4a_kb_k\chi^k}.
+\end{gathered}
+\tag{983.33}
+$$
+
+Then the actual ordinary-decoder source error has the full limit
+
+$$
+\frac12\|A^{\otimes N}-R^{\otimes N}\|_1
+\longrightarrow\mathcal D(a).
+\tag{983.34}
+$$
+
+Writing
+
+$$
+w_*:=M-c^2=\frac{28+6\sqrt3}{16},\qquad
+\kappa_0=\frac{w_*}{d}>1,
+\tag{983.35}
+$$
+
+one has $\mathcal D(a)\ge1-e^{-aw_*}=1-e^{-\kappa_0\ell}$.
+Consequently for every
+$\ell>\log2/(\kappa_0-1)$,
+
+$$
+\mathcal D(\ell/d)>\sqrt{1-e^{-\ell}}.
+\tag{983.36}
+$$
+
+Thus the modulus of Theorem 981.3 in its window $q_L=o(\Delta)$
+cannot be extended to all both-marginal finite sequences merely from
+$N\Delta\to\ell$. The assertion concerns the specified ordinary
+decoder, rather than a lower bound on optimized reverse deficiency.
+
+*Proof.* Put
+$M_q=\|\phi_X\|^2$, $T_q=\|\phi_Y\|^2$,
+$\chi_q=|c_X(q)|^2/M_q$ and
+$\zeta_q=|c_Y(q)|^2/T_q$.
+The rare return probability is $vM_q$, not $v$. From (983.25),
+the bulk return probability is $(1-v)T_q=1-vM_q$.
+Also $M_q\to M$, $\chi_q\to\chi$, $T_q\to1$, and
+
+$$
+1-\zeta_q
+=\frac{\|(I_H-P)\phi_Y\|^2}{T_q}
+=O(v^2/q^2),\qquad
+N(1-\zeta_q)=O(v/q^2)\longrightarrow0.
+\tag{983.37}
+$$
+
+For a fixed flag string with $k$ rare flags, both conditional states
+are pure and their squared overlap is
+$\chi_q^k\zeta_q^{N-k}$. The total weights for its count are
+
+$$
+\alpha_{N,k}=\binom Nk v^k(1-v)^{N-k},\qquad
+\beta_{N,k}=\binom Nk(vM_q)^k(1-vM_q)^{N-k}.
+\tag{983.38}
+$$
+
+For unit vectors $x,y$ and weights $A_0,B_0\ge0$, the exact
+two-dimensional trace formula is
+
+$$
+\bigl\|A_0|x\rangle\langle x|
+       -B_0|y\rangle\langle y|\bigr\|_1
+=\sqrt{(A_0+B_0)^2-4A_0B_0|\langle x,y\rangle|^2}.
+\tag{983.39}
+$$
+
+Its compression has trace $A_0-B_0$ and determinant
+$-A_0B_0(1-|\langle x,y\rangle|^2)$, giving the formula,
+including coincident vectors and zero weights by continuity.
+Add the orthogonal flag blocks and group strings by $k$.
+Homogeneity of (983.39) gives the exact finite expression
+
+$$
+\frac12\|A^{\otimes N}-R^{\otimes N}\|_1
+=\frac12\sum_{k=0}^N
+\sqrt{(\alpha_{N,k}+\beta_{N,k})^2
+ -4\alpha_{N,k}\beta_{N,k}\chi_q^k\zeta_q^{N-k}}.
+\tag{983.40}
+$$
+
+The two binomial count laws converge in total variation to the
+Poisson laws $(a_k)$ and $(b_k)$. This follows, for example, from
+the elementary binomial-to-Poisson bound of order $Np^2$, here
+with $p=v$ and $p=vM_q$, together with convergence of their means.
+For each fixed $k$, (983.37) makes
+$\chi_q^k\zeta_q^{N-k}\to\chi^k$. The sum over $k>K$ in
+(983.40) is bounded by half the combined binomial tail; the same
+bound holds with the two Poisson tails in (983.33).
+First pass to the limit on $0\le k\le K$, then let $K\to\infty$.
+This proves (983.34), with no lost bulk-overlap or tail term.
+
+The limit can also be realized as an explicit countably flagged
+experiment: on each two-dimensional block choose unit vectors
+$x_k,y_k$ with squared overlap $\chi^k$, and take states
+$\bigoplus_k a_k|x_k\rangle\langle x_k|$ and
+$\bigoplus_k b_k|y_k\rangle\langle y_k|$.
+Their half trace distance is exactly $\mathcal D(a)$.
+
+To obtain the lower bound, measure the support projection
+$\Pi=P\otimes I_E$ of $A$. Its one-copy rejection probability on
+$R$ is exactly
+
+$$
+\begin{aligned}
+s_q&=\operatorname{Tr}((I-\Pi)R)\\
+&=v\bigl(M_q-|c_X(q)|^2\bigr)
+ +(1-v)\bigl(T_q-|c_Y(q)|^2\bigr)
+=v(w_*+o(1)).
+\end{aligned}
+\tag{983.41}
+$$
+
+The last equality uses the common-flag estimate $O(v^2/q^2)=o(v)$.
+The tensor support test accepts $A^{\otimes N}$ with certainty and
+$R^{\otimes N}$ with probability $(1-s_q)^N\to e^{-aw_*}$.
+Its classical separation gives
+$\mathcal D(a)\ge1-e^{-aw_*}$.
+
+The exponent is strictly larger than one by rational inequalities:
+$3>25/9$ implies $\sqrt3>5/3$, so
+
+$$
+w_*>\frac{19}{8}>\frac{47}{20}>d,
+\qquad \kappa_0>\frac{95}{94}>1.
+\tag{983.42}
+$$
+
+The last bound on $d$ uses (983.31); the middle rational gap is
+$1/40$. For $x=e^{-\ell}\in(0,1)$,
+$1-\sqrt{1-x}=x/(1+\sqrt{1-x})\ge x/2$.
+If $(\kappa_0-1)\ell>\log2$, then
+$e^{-\kappa_0\ell}<e^{-\ell}/2
+\le1-\sqrt{1-e^{-\ell}}$, proving (983.36).
+In particular $\ell>94\log2$ is a sufficient explicit window.
+
+The ordinary Petz channel maps $P$ to $R$ and $Q$ exactly to $B$;
+its tensor power therefore has source-label error (983.34) and
+zero reference-label error on the binary experiments of §981.
+This is a physical decoder statement with true marginals. Here
+$q_L=q$ and $\Delta\sim dq^3$, so $q_L=o(\Delta)$ fails.
+The counterexample is to removing that hypothesis, not to (981.16)
+as stated. $\square$
+

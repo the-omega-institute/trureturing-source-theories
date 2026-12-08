@@ -1,0 +1,121 @@
+**Theorem 983.6 (Sharp large-window exponent and prefactor).**
+For the limiting experiment (983.33),
+
+$$
+1-\mathcal D(a)\sim e^{-aw_*}\qquad(a\to\infty).
+\tag{983.43}
+$$
+
+Its optimal equal-prior discrimination error, in loss units
+$\ell=ad$, consequently satisfies
+
+$$
+p_{\rm err}^*(\ell)
+=\frac{1-\mathcal D(\ell/d)}2
+\sim\frac12e^{-\kappa_0\ell},\qquad
+\lim_{\ell\to\infty}-\frac1\ell\log p_{\rm err}^*(\ell)
+=\kappa_0>1.
+\tag{983.44}
+$$
+
+The prefactor of the trace-distance complement is one. These are
+large-window asymptotics of the Poisson limit: first take
+$q\downarrow0$, $Nv\to a$ for fixed $a$, then $a\to\infty$.
+No unproved uniform interchange of these two limits is asserted.
+
+*Proof.* Since $\sum_k(a_k+b_k)=2$, rationalizing every summand gives
+
+$$
+\begin{gathered}
+1-\mathcal D(a)=\sum_{k=0}^\infty b_k\chi^k L_k(a),\\
+L_k(a)=\frac{2a_k}{a_k+b_k+
+ \sqrt{(a_k+b_k)^2-4a_kb_k\chi^k}},\qquad 0\le L_k(a)\le1.
+\end{gathered}
+\tag{983.45}
+$$
+
+The upper bound follows from the square root being at least
+$|a_k-b_k|$. The weights before $L_k$ sum exactly to
+
+$$
+\sum_k b_k\chi^k=e^{-a(M-c^2)}=e^{-aw_*}.
+\tag{983.46}
+$$
+
+After division by this sum they are the probabilities of a Poisson
+variable $K_a$ with mean $ac^2$. Chebyshev's inequality gives
+$K_a/a\to c^2$ in probability. At that count the likelihood ratio is
+
+$$
+\log\frac{a_{K_a}}{b_{K_a}}
+=(M-1)a-K_a\log M.
+\tag{983.47}
+$$
+
+Its limiting drift per unit $a$ is strictly positive, with exact
+certificates. The same bound $\sqrt3>5/3$ gives
+$c^2=(28-6\sqrt3)/16<9/8$, and
+
+$$
+e^{3/2}>\sum_{j=0}^4\frac{(3/2)^j}{j!}
+=\frac{563}{128}=\frac72+\frac{115}{128}>\frac72=M.
+\tag{983.48}
+$$
+
+Thus $\log M<3/2$ and
+$(M-1)-c^2\log M>5/2-(9/8)(3/2)=13/16$.
+It follows that $b_{K_a}/a_{K_a}\to0$ in probability.
+Dividing the expression for $L_{K_a}$ by $a_{K_a}$, and using
+$0\le\chi^{K_a}\le1$, now gives $L_{K_a}(a)\to1$ in probability.
+Its boundedness in (983.45) implies convergence of its expectation
+to one. Equations (983.45)–(983.46) prove (983.43).
+The equal-prior Helstrom identity proves (983.44). $\square$
+
+*Sources, attribution and scope.* Theorem 983.1, the complementary
+source/loss boundary and pure-source reduction in Corollary 983.2,
+and the critical-scale extension in Proposition 983.3 come from the
+independent research seat's supplied proof
+`petz/runner/9953e8fac619305df032ad8f/attempt-1/proof.txt`
+(SHA-256 `31715e8aad67a690ae33b499195b4d3541e8915b2703f766913f163b9922f2d4`).
+That proof uses the exact finite row identity and inverse Sylvester
+estimate already in §§980–982; the inverse Sylvester ingredient
+retains the attribution recorded in §982. This append reproduces
+the source-sensitive inference without assigning that earlier
+ingredient to the new research seat.
+
+The flagged construction, root-fidelity obstruction, marked Poisson
+limit, support test and large-window exponent are supplied in
+`petz-two-flag-fidelity-obstruction.txt`
+(SHA-256 `49c6d79da7226c43d1bb69ad68a00033e8a0a7c0faf4854414ad623bccc44d2f`).
+The manuscript editor checks and expands those proofs here, including
+the exact finite count formula, both rational exponential sums and
+the order of limits. This is a proof-source handoff, not a claim of
+independent multi-seat agreement or a literature priority claim.
+
+The shared pinned XV file is
+`ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md`
+(SHA-256 `487eefb072745cca7c3143e2a48350e764362dc341fecc81fcf9c3cccddcd284`).
+Its bytes were checked against the shared pin. The research seat's
+main-library read pin is
+`6456d7c2a7eb1008949bae0dcdd1f8a0fb06f696`; its reported library
+search and numerical replays are not substituted for the mathematical
+proofs above. In particular an unsquared trace-norm bound with
+constant four is not a squared-loss coefficient-four theorem.
+
+Independent Pro review verified the flag weights, Poisson convergence and
+large-window exponent. Its question about source and reference marginals
+is resolved by the hypotheses of (981.1). They prescribe both reference
+marginals and use the product source $P\otimes\tau$ for arbitrary $P$.
+
+The established single-copy baseline remains $4\le C_{\rm pair}<6$
+from Theorem 982.1. Neither an unrestricted finite upper coefficient
+four nor a strict single-copy physical quotient above four is proved
+here. The flagged family instead has (983.32), despite its strict
+root-fidelity obstruction and collective modulus violation. The
+results concern product sources, both actual marginals and the
+ordinary Petz return; no optimized reverse-deficiency lower bound or
+general-channel conclusion is inferred. This is a mathematical
+manuscript append prepared under `theory-volume-template`; no
+repository edits, builds, worktrees, ingestion, Lean/kernel
+verification, freezing or official acceptance are claimed.
+
