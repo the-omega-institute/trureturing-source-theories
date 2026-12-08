@@ -1,0 +1,48 @@
+**Proposition 65.2 (Sharpness at every exact pair of physical orders).**
+For every prescribed $m,n\ge1$, the best positive and negative
+directional coefficients are respectively $m,n$, even when the two
+networks have exactly $m,n$ visible modes, strictly positive port
+coordinates, unit collocated spectral mass
+$H_1(0)=H_2(0)=\|g_1\|^2=\|g_2\|^2=1$, and connected induced
+interior graphs. Thus the best absolute coefficient at these orders
+is $\max(m,n)$.
+
+*Proof.* For $\varepsilon\downarrow0$ take $b_j=\varepsilon^j$,
+$1\le j\le m$, choose distinct fixed $\beta_i>1$ and positive
+$a_i$ with $\sum_{i=1}^n a_i=1$, and set
+
+$$
+W_\varepsilon=\sum_{j=1}^m\sqrt{b_j},\qquad
+\mu_\varepsilon=W_\varepsilon^{-1}
+                  \sum_{j=1}^m\sqrt{b_j}\,\delta_{b_j},\qquad
+\nu_\varepsilon=\sum_{i=1}^n a_i\delta_{\beta_i}.
+\tag{65.4}
+$$
+
+Before the common normalization by $W_\varepsilon$, the reading
+difference tends to $m$. The resolvent of the negative part has
+$L^2(ds)$ norm $O(W_\varepsilon)$, whereas (948.19) gives
+
+$$
+\left\|\sum_{j=1}^m\frac{\sqrt{b_j}}{s+b_j}\right\|_2^2
+ \longrightarrow m.
+$$
+
+Thus $I^2/\mathcal E\to m$ with $I>0$. Common normalization
+preserves this quotient and makes both masses exactly one. Interchange
+the roles, using $n$ separated slow poles in the second network, to
+obtain the negative coefficient $n$ at the same prescribed orders.
+
+Realize either probability law by unit-capacitance interior vertices,
+each joined to a common Dirichlet ground with conductance equal to
+its pole; the port coordinates are the positive square roots of its
+weights. To connect the interiors, add conductance $\delta>0$ along
+an interior spanning path, keeping each unit port unchanged. At each
+fixed $\varepsilon$, sufficiently small $\delta$ preserves simplicity,
+visibility and disjointness of the two spectra. Fractional powers and
+spectral projections are continuous there. The squared resolvent
+difference is dominated by $4/(s+c_\varepsilon)^2$ for a common
+$c_\varepsilon>0$, so the energy is continuous too. Choosing $\delta$
+small at each $\varepsilon$ preserves the limiting quotient. The
+residual counts remain exactly $m,n$. $\square$
+

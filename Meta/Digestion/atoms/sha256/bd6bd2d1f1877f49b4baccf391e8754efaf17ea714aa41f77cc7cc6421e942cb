@@ -1,0 +1,54 @@
+**Proposition 65.4 (Exact conditional constant on a finite age window).**
+If the distinct candidate residual poles $b_1,\ldots,b_q>0$ are
+known, define $d_j=b_j^{-1/2}$, $\mathbf1=(1,\ldots,1)^T$ and
+
+$$
+Q_{ij}=\int_a^T e^{-(b_i+b_j)t}\,dt
+ =\frac{e^{-(b_i+b_j)a}-e^{-(b_i+b_j)T}}{b_i+b_j}.
+$$
+
+For arbitrary real residual coefficients on this support, the exact
+constant in $|I|^2\le C\int_a^T|H(t)|^2\,dt$ is
+$C=d^TQ^{-1}d$. Under the equal-mass constraint
+$\sum_jc_j=0$, it improves to the exact constant
+
+$$
+C_0=d^TQ^{-1}d
+ -\frac{(\mathbf1^TQ^{-1}d)^2}{\mathbf1^TQ^{-1}\mathbf1}.
+\tag{65.6}
+$$
+
+Exactness here is on the indicated real coefficient space; an
+additional prescribed sign pattern may reduce its optimum.
+
+*Proof.* Distinct exponentials are linearly independent on every
+nondegenerate interval, so $Q$ is positive definite. The energy is
+$c^TQc$ and the reading is $d^Tc$. Cauchy–Schwarz in this Gram
+inner product gives $C$ with equality at $c=Q^{-1}d$. On
+$\mathbf1^Tc=0$, subtract $\gamma\mathbf1$ from $d$, where
+$\gamma=(\mathbf1^TQ^{-1}d)/(\mathbf1^TQ^{-1}\mathbf1)$.
+The vector $Q^{-1}(d-\gamma\mathbf1)$ satisfies the constraint
+and attains (65.6). For $q=1$ this constrained space is zero and
+$C_0=0$. For $q\ge2$ any nonzero constrained extremizer has both
+signs; dividing its Jordan parts by their common mass realizes it
+as a difference of unit positive spectral laws. In the two-pole
+example (65.5),
+
+$$
+C_0=\frac{(\varepsilon^{-1/2}-(4\varepsilon)^{-1/2})^2}
+ {\int_a^T(e^{-\varepsilon t}-e^{-4\varepsilon t})^2\,dt}
+ \sim\frac1{12(T^3-a^3)\varepsilon^3}.
+$$
+
+Thus the exact conditional constant is consistent with the absence
+of a uniform window bound. $\square$
+
+The earlier [exact spectral recovery and heat-alias results](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#5-finite-spectral-and-path-recovery)
+concern identification and finite observations; the
+[window Gramian estimate](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#4-sharp-stability-on-a-positive-time-window)
+controls an anchored heat response. The target here is instead the
+fractional inverse reading of a signed difference. The interpolation
+witness and separated-scale Gram limit remain attributed to §948;
+the signed comparison, equal-mass sharpness at exact physical orders,
+and conditional window constant are the additions above.
+
