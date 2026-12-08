@@ -1,0 +1,37 @@
+**Corollary 944.5 (Normalized purification and finite-copy consequence).**
+In either Theorem 944.3 or Corollary 944.4 put
+$$
+c=\operatorname{Tr}(M_0^*M_1),\quad
+q=\operatorname{Re}c=1-\tfrac12\|M_1-M_0\|_2^2,\quad
+\gamma=\max\{0,1-L(\eta)\Delta/2\}.
+$$
+The root fidelity satisfies $F(A,R)\ge|c|\ge\gamma$. For every integer
+$N\ge1$ and every common CPTP map $\Lambda_N$,
+$$
+\begin{aligned}
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+ &\le2\sqrt{1-\gamma^{2N}}\\
+ &\le\min\{2,\,2\sqrt{N L(\eta)\Delta}\}.
+\end{aligned}
+\tag{944.22}
+$$
+Here $R^{\otimes N}$ is precisely the ordinary Petz return from
+$P^{\otimes N}$ with reference $B^{\otimes N}$ under the tensor partial
+trace. Consequently $N L(\eta)\Delta\to0$ implies indistinguishability
+under every such collective processing.
+
+*Proof.* Vectorize the actual matrices $M_0,M_1$ in (944.13). They are unit
+vectors whose reduced states are $A,R$, and their overlap is $c$.
+Normalization gives the exact identity for $q$, and (944.20) gives
+$q\ge1-L(\eta)\Delta/2$. Cauchy–Schwarz gives $|c|\le1$; the overlap
+bound for purifications gives $F(A,R)\ge|c|\ge\max(0,q)\ge\gamma$.
+The overlap can be complex; the tensor argument uses $|c^N|=|c|^N$,
+not an unjustified lower bound on $\operatorname{Re}(c^N)$.
+The trace norm between the tensor powers of these two pure purifications
+is $2\sqrt{1-|c|^{2N}}$. Partial trace and $\Lambda_N$ contract it,
+proving the first line of (944.22). If $L(\eta)\Delta\le2$, Bernoulli's
+inequality gives $1-\gamma^{2N}\le N L(\eta)\Delta$; if it is larger,
+the bound by two proves the second line directly. Tensor products of
+positive square roots and retained inverses in the ordinary Petz formula
+prove its claimed tensorization. $\square$
+
