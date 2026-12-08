@@ -1,0 +1,54 @@
+**Question 977.2 (Outstanding small-loss finite trace coefficient).**
+For all physical tuples (976.1)–(976.3), is the unconditional finite
+inequality $\mathfrak e^2\le4\Delta$ valid? This continuation proves it
+for $\Delta\ge1-\gamma_Q^2$ for every faithful retained qubit, and
+additionally for $m\le8\Delta^2/7$ in the retained interval. The case
+$\gamma_Q=1$ is fully covered by Corollary 976.3. The genuinely
+unresolved part here can therefore be confined to
+$0<\Delta<1-\gamma_Q^2$; in the retained interval it can be further
+confined to $m>8\Delta^2/7$ at the stated cutoff. These complements
+describe the part not settled by the sufficient conditions; they are
+not necessary conditions for a violation. The certificate in
+Proposition 977.1 invalidates a blanket nonnegative-deficit assertion
+for the omitted columns, but neither disproves the full amplitude
+inequality $\mathfrak a^2\le\Delta$ at that tuple nor supplies a global
+trace counterexample. This question remains outstanding, separately
+from the proved theorems and exact finite certificate.
+
+*Connections, source scope and verification.* The finite environmental
+column argument extends §975 by localizing its exact Gram debt in input
+labels, rather than replacing it with §954's paired directional entries.
+XIV §§952 and 975 provide the exact finite loss and row identities;
+§954's sharper paired amplitude statement and §967's finite trace
+remainder have relative-perturbation hypotheses. §974 proves the
+all-source directional trace coefficient four and its relative-band
+finite transfer. None of those tangent or relative-band facts is used
+as an unrestricted finite theorem here.
+
+The physical column estimate connects Schatten norm duality with the
+actual returned trace masses; the second marginal makes $r\le m/q_1$.
+The purification step connects that additive finite-column control to
+multiplicative overlaps in product experiments. The underlying
+trace-distance/fidelity comparison is a standard external connection:
+[Fuchs and van de Graaf, *Cryptographic distinguishability measures for
+quantum-mechanical states*](https://arxiv.org/abs/quant-ph/9712042).
+Here only its elementary pure-state formula and partial-trace contraction
+are needed, and both are exhibited in (976.18) and (976.26). Pinching
+and relative-entropy data processing connect the physical example's
+loss lower bound to its simpler classical record. These standard
+connections are `literature-attested`; they do not attribute T1–T4,
+G1–G2, the owner extensions or the particular certificate to that paper.
+Those new statements are `repo-derived`, with the worker and owner
+attribution above. No literature-priority or optimal-constant claim is
+made, and no external oracle review is asserted for this continuation.
+
+The worker's numerical checks of the actual finite row sums, masses and
+loss on this model and nine further complex mixed-source physical points
+were consistency checks, not universal proofs. The mathematical arguments
+above prove the quantified inequalities; the exact replay proves only
+the stated rational witness enclosures. Its complete executable evidence
+is included in this manuscript so no separate research artifact is needed
+in the repository. Standard Theory intake registers these source bytes
+and their principal claims; it does not constitute Lean or official
+formal acceptance of the mathematical statements.
+

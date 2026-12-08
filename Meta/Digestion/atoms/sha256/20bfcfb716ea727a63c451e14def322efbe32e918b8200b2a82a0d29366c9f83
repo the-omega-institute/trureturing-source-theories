@@ -1,0 +1,347 @@
+**Theorem 976.1 (Finite physical tail budget, T1–T4).** Let
+$H=\mathbb C^2$, let $Q>0$ and $\tau>0$ be density matrices on $H$ and
+a finite-dimensional environment $E$, and let $P\succeq0$ be any density
+matrix on $H$. Let $B\succeq0$ be a joint density with both actual marginals
+
+$$
+\operatorname{Tr}_E B=Q,\qquad \operatorname{Tr}_H B=\tau.
+\tag{976.1}
+$$
+
+Define
+
+$$
+\begin{gathered}
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\\
+\mathfrak a^2=\|M_1-M_0\|_2^2
+=\|(\sqrt B-\sqrt D)D^{-1/2}\sqrt A\|_2^2,\qquad
+\mathfrak e=\|A-R\|_1.
+\end{gathered}
+\tag{976.2}
+$$
+
+Here $D(\rho\Vert\sigma)=\operatorname{Tr}\rho(\log\rho-\log\sigma)$
+with the usual support convention. In particular $\Delta\ge0$ by
+relative-entropy data processing under $\operatorname{Tr}_E$.
+Write $0<q_1\le q_2$ for the eigenvalues of $Q$ and put
+
+$$
+\gamma_Q=\frac{\sqrt{q_1q_2}\log(q_2/q_1)}{q_2-q_1},\qquad
+\gamma_Q=1\ \text{if }q_1=q_2,\qquad K=\frac2{1+\gamma_Q}.
+\tag{976.3}
+$$
+
+Assume for T1–T4 that $\operatorname{spec}(Q)\subset[1/4,3/4]$.
+With the strict spectral cutoff
+
+$$
+\begin{gathered}
+b=\mathbf1_{\{\tau<\lambda_{\max}(\tau)/1300\}},\qquad
+m=\operatorname{Tr}(\tau b),\\
+r=\operatorname{Tr}\bigl[B(Q^{-1/2}PQ^{-1/2}\otimes b)\bigr],\qquad
+0\le r\le\min(1,m/q_1),\\
+c_g=(\sqrt{1-m}+\sqrt{1-r})^2,\qquad
+c_b=(\sqrt m+\sqrt r)^2,
+\end{gathered}
+\tag{976.4}
+$$
+
+one has all four finite estimates
+
+$$
+\begin{aligned}
+\mathfrak e^2&\le(4+m/4)\Delta, &&\text{(T1)}\\
+\mathfrak a^2&\le\Delta+\frac7{32}m, &&\text{(T2)}\\
+m\le\frac87\Delta^2\quad&\Longrightarrow\quad
+\mathfrak e^2\le4\Delta, &&\text{(T3)}\\
+\mathfrak e^2&\le(c_g+Kc_b)\Delta. &&\text{(T4)}
+\end{aligned}
+\tag{976.5}
+$$
+
+Independently of the tail condition, $\Delta\ge1$ implies
+$\mathfrak e^2\le4\Delta$. There is no upper bound on the environmental
+condition number, relative-radius restriction on $B-D$, or lower floor
+on positive eigenvalues of $B$. The conclusions include finite-loss
+singular $B$ and arbitrary complex $P$; no conditional normalization of
+the good or bad part is assumed.
+
+*Proof.* Begin with $B>0$. Set $X=B-D$ and $G_Y(s)=(s+Y)^{-1}$.
+Product logarithms give $\Delta=\operatorname{Tr}A(\log D-\log B)$.
+The exact resolvent identity gives
+
+$$
+\Delta=\int_0^\infty
+\operatorname{Tr}A G_D(s)XG_B(s)XG_D(s)\,ds.
+\tag{976.6}
+$$
+
+To justify the missing linear term, diagonalize $\tau$. On its label $l$
+substitute $s=\tau_l u$ in
+$\int\operatorname{Tr}A G_D(s)XG_D(s)\,ds$.
+The source factor, Jacobian and two inverse scales cancel, leaving
+
+$$
+\int_0^\infty\operatorname{Tr}P(u+Q)^{-1}
+\Bigl(\sum_lX_{ll}\Bigr)(u+Q)^{-1}\,du=0,
+$$
+
+because $\sum_lX_{ll}=\operatorname{Tr}_E X=0$.
+This cancellation is integrated; it is not imposed pointwise in $s$ or
+separately on the good and bad columns.
+
+Resolve $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle
+\langle\psi_\alpha|$ and choose product eigenbases of $Q,\tau$.
+For each input $(\alpha,l)$ and each unit $B$ eigenvector $v_y$ of
+eigenvalue $y^2>0$, let
+
+$$
+\begin{gathered}
+a=\sqrt{q_1\tau_l},\quad d=\sqrt{q_2\tau_l},\quad
+z_i=X((\Pi_i\psi_\alpha)\otimes e_l),\\
+u=\frac{\langle v_y,z_1\rangle}{a(y+a)},\qquad
+v=\frac{\langle v_y,z_2\rangle}{d(y+d)},\qquad
+\rho=a/y,\quad\sigma=d/y,\\
+h_t(w)=\frac{t}{w+t},\qquad
+\mathcal H=L^2((0,\infty),dw/(1+w)).
+\end{gathered}
+$$
+
+The exact finite reading and energy from XIV (952.7)–(952.8) are
+
+$$
+\begin{aligned}
+L&=|u+v|^2,\\
+\mathcal E&=|u|^2+|v|^2+2\gamma_Q\operatorname{Re}(\bar u v)
+       +2\|u h_\rho+v h_\sigma\|_{\mathcal H}^2.
+\end{aligned}
+\tag{976.7}
+$$
+
+Each row has the same single weight $p_\alpha\tau_l$ in the reading
+and energy. Their sums are precisely $\mathfrak a^2$ and $\Delta$.
+For completeness, the reading follows from the mixed Sylvester identity
+$\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=X$.
+For the energy, scaling the scalar integral in (976.6) by $s=y^2w$
+and using $p=\rho^2,q=\sigma^2$ reduces it to
+
+$$
+\begin{aligned}
+&(1+\sqrt p)(1+\sqrt q)
+\int_0^\infty\frac{dw}{(1+w)(w+p)(w+q)}\\
+&\qquad=\int_0^\infty\frac{dw}{(w+p)(w+q)}
++2\int_0^\infty\frac{dw}{(1+w)(w+\sqrt p)(w+\sqrt q)}.
+\end{aligned}
+$$
+
+Partial fractions prove this identity, with continuous values at
+coincident poles. Multiplication by $\sqrt{pq}$ yields (976.7).
+Thus no tangent energy or fixed output basis is being substituted.
+When $q_1=q_2$, combine the identical input poles. In all cases the
+nonnegative last Gram in (976.7) gives the bare bound
+
+$$
+\mathcal E\ge\frac{1+\gamma_Q}{2}|u+v|^2=L/K.
+\tag{976.8}
+$$
+
+The other actual marginal supplies the output ceiling
+
+$$
+B\preceq2\operatorname{pin}_H(B)\preceq2(I_H\otimes\tau),
+\qquad y^2\le2\lambda_{\max}(\tau).
+\tag{976.9}
+$$
+
+Indeed the two positive retained diagonal blocks sum to $\tau$, so
+each is bounded by $\tau$; the first inequality is two-block pinching.
+If the input label is good, $\tau_l\ge\lambda_{\max}(\tau)/1300$,
+then
+
+$$
+(\rho,\sigma)=c(\sqrt{q_1/2600},\sqrt{q_2/2600}),\qquad c\ge1.
+$$
+
+The debt Gram increases as a Hermitian form under simultaneous pole
+scaling: substitute $w=cz$ to get the increasing measure
+$c\,dz/(1+cz)$. XIV Theorem 975.1's explicit rational verification at
+these two poles therefore gives $L\le\mathcal E$ for every good row.
+Its output label still ranges over every eigenvector of the full $B$;
+we have not restricted $B$ to a good conditional model.
+
+Here is the numerical-free content of that retained-interval verification.
+For $I(t)=\|h_t\|_{\mathcal H}^2$ and
+$J(s,t)=\langle h_s,h_t\rangle_{\mathcal H}$, the matrix of
+$\mathcal E-L$ has diagonal $2I(\rho),2I(\sigma)$ and off-diagonal
+$2J(\rho,\sigma)-(1-\gamma_Q)$. Its PSD test reduces to
+$2J+2\sqrt{I(\rho)I(\sigma)}\ge1-\gamma_Q$.
+Write $\rho_* =\sqrt{q_1/2600}$ and $\sigma_* =\sqrt{q_2/2600}$.
+At these reference poles, $J$ is minimized on the retained interval at
+$(q_1,q_2)=(1/4,3/4)$, and these poles exceed $1/102,1/59$.
+The rational bounds in §975 give
+
+$$
+\begin{aligned}
+1-\gamma_Q&<\frac{243}{5000}\\
+&<\frac4{43}\left(
+\frac{102}{101}\frac{462497}{100000}
+-\frac{59}{58}\frac{203877}{50000}\right)\\
+&<4J(\rho_*,\sigma_*)
+\le2J(\rho_*,\sigma_*)+2\sqrt{I(\rho_*)I(\sigma_*)}.
+\end{aligned}
+\tag{976.10}
+$$
+
+This establishes the required PSD condition at the reference poles
+before scaling.
+The required logarithm bounds are
+$\log3>109861/100000$, $\log102>462497/100000$ and
+$\log59<203877/50000$, together with $\sqrt3>34641/20000$.
+They follow by powers-of-two reduction and the positive atanh series
+with its geometric tail, the same exact logarithm principle used in §977.
+This also records the strict estimate $\delta:=1-\gamma_Q<243/5000$.
+
+Let $E_g,E_b$ be the positive exact energy sums over good and bad input
+labels, and let $\mathfrak a_g^2,\mathfrak a_b^2$ be their reading sums.
+Then
+
+$$
+E_g+E_b=\Delta,\quad
+\mathfrak a_g^2+\mathfrak a_b^2=\mathfrak a^2,\quad
+\mathfrak a_g^2\le E_g,\quad\mathfrak a_b^2\le K E_b.
+\tag{976.11}
+$$
+
+Set $\Pi_b=I_H\otimes b$ and $\Pi_g=I-\Pi_b$. They are right column
+projections and commute with $\sqrt A$. Expanding
+$\sqrt A=\sqrt P\otimes\sqrt\tau$ identifies the reading sums with
+$\|(M_1-M_0)\Pi_j\|_2^2$ for arbitrary mixed $P$.
+Also $M_0M_0^*=A$, $M_1M_1^*=R$, and
+$\|M_0\|_2=\|M_1\|_2=1$. The last equality follows from
+$\operatorname{Tr}_E B=Q$. The actual column masses are
+
+$$
+\begin{array}{ll}
+\|M_0\Pi_b\|_2^2=m,&\|M_1\Pi_b\|_2^2=r,\\
+\|M_0\Pi_g\|_2^2=1-m,&\|M_1\Pi_g\|_2^2=1-r.
+\end{array}
+\tag{976.12}
+$$
+
+Since $0\preceq P\preceq I$, one has
+$Q^{-1/2}PQ^{-1/2}\preceq I/q_1$. Hence
+
+$$
+r\le\frac1{q_1}\operatorname{Tr}[B(I_H\otimes b)]
+=m/q_1,
+\tag{976.13}
+$$
+
+using $\operatorname{Tr}_H B=\tau$. This is the small physical budget
+from the second actual marginal; a separately normalized bad channel
+would lose it.
+
+For rectangular matrices $U,V$, Schatten Hölder gives
+
+$$
+\|UU^*-VV^*\|_1\le(\|U\|_2+\|V\|_2)\|U-V\|_2.
+\tag{976.14}
+$$
+
+For example, expand
+$UU^*-VV^*=(U-V)U^*+V(U-V)^*$ and apply Hölder to both terms.
+Apply this to $M_0\Pi_j,M_1\Pi_j$. Orthogonal right column projections
+give $A=A_g+A_b$, $R=R_g+R_b$ with
+$A_j=M_0\Pi_jM_0^*$, $R_j=M_1\Pi_jM_1^*$; there are no omitted cross
+terms. Thus Cauchy–Schwarz in the two positive energies yields
+
+$$
+\begin{aligned}
+\mathfrak e&\le\sqrt{c_g}\,\mathfrak a_g+\sqrt{c_b}\,\mathfrak a_b
+\le\sqrt{c_g E_g}+\sqrt{Kc_b E_b},\\
+\mathfrak e^2&\le(c_g+Kc_b)(E_g+E_b)=(c_g+Kc_b)\Delta.
+\end{aligned}
+\tag{976.15}
+$$
+
+This proves T4. The physical trace masses, rather than unit traces of
+two artificial states, are essential in this trace-dual estimate.
+For $0\le m,r\le1$, Cauchy–Schwarz gives
+
+$$
+c_g+c_b\le4,\qquad c_b\le2(m+r).
+$$
+
+Since $r\le4m$, $K-1=\delta/(2-\delta)$ and
+$\delta<243/5000$, it follows that
+
+$$
+c_g+Kc_b\le4+10\frac{\delta}{2-\delta}m
+\le4+\frac{2430}{9757}m\le4+\frac m4,
+\tag{976.16}
+$$
+
+where $4\cdot2430=9720<9757$. This proves T1, including $m=0$.
+From (976.11) one also obtains
+
+$$
+\begin{aligned}
+\mathfrak a^2-\Delta&\le(1-1/K)\mathfrak a_b^2
+=(\delta/2)\mathfrak a_b^2,\\
+\mathfrak a_b^2&\le c_b\le(1+1/\sqrt{q_1})^2m\le9m,\\
+\mathfrak a^2&\le\Delta+\frac{2187}{10000}m
+\le\Delta+\frac7{32}m.
+\end{aligned}
+\tag{976.17}
+$$
+
+Here $2187\cdot32=69984<70000$. This proves T2.
+
+Vectorize $M_0,M_1$ into normalized vectors $\xi_0,\xi_1$ whose reduced
+states are $A,R$. Their real overlap is
+$\operatorname{Re}\langle\xi_0,\xi_1\rangle=1-\mathfrak a^2/2$.
+The pure-state trace formula followed by partial-trace contraction gives
+
+$$
+\mathfrak a^2\le2\quad\Longrightarrow\quad
+\mathfrak e^2\le4\bigl(1-|\langle\xi_0,\xi_1\rangle|^2\bigr)
+\le4\mathfrak a^2-(\mathfrak a^2)^2.
+\tag{976.18}
+$$
+
+If $\Delta\ge1$, use $\mathfrak e\le2$. If $\Delta<1$ and
+$m\le8\Delta^2/7$, T2 gives
+$\mathfrak a^2\le u=\Delta+\Delta^2/4<5/4<2$.
+Because $4x-x^2$ increases on $[0,2]$,
+
+$$
+\mathfrak e^2\le4u-u^2
+=4\Delta-\frac12\Delta^3-\frac1{16}\Delta^4\le4\Delta.
+\tag{976.19}
+$$
+
+This proves T3; T1 also settles zero loss directly.
+
+For singular $B$ with finite loss, use
+$B_\epsilon=(1-\epsilon)B+\epsilon D$, $0<\epsilon<1$.
+Both actual marginals and the cutoff $b$ stay fixed. The returned masses,
+square roots, amplitudes and returns converge by finite-dimensional
+continuity. The actual entropies converge: lower semicontinuity gives
+one direction, and logarithmic monotonicity, first with $uI$
+regularization, gives
+
+$$
+D(A\Vert B_\epsilon)\le D(A\Vert B)-\log(1-\epsilon).
+\tag{976.20}
+$$
+
+The finite support assumption makes this estimate meaningful. Taking
+$\epsilon\downarrow0$ proves convergence of $\Delta_\epsilon$ to
+$\Delta$ and passes T1, T2 and T4 to the limit. Equations (976.18)–(976.19)
+then prove T3 at the limit, including its boundary condition.
+No artificial spectral floor or changed physical marginal remains.
+$\square$
+

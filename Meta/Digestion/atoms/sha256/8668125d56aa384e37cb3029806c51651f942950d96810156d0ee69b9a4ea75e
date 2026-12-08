@@ -1,0 +1,11 @@
+## 978. A coupled row and column trace budget below four
+
+After §976's physical column localization and §977's counterexample to
+separate tail-amplitude domination, we retain one common trace-dual
+contraction across all rows and columns. The exact finite energy comes from
+[XIV §952](https://github.com/the-omega-institute/trureturing-source-theories/blob/d1a5eba8fcfa9f681e050707ad937a81e7546e21/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md#952-uniform-finite-relative-perturbation-coefficient-six-at-retained-dimension-two)
+and the scalar calculation from
+[XIV §975](https://github.com/the-omega-institute/trureturing-source-theories/blob/d1a5eba8fcfa9f681e050707ad937a81e7546e21/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md#975-finite-ordinary-petz-recovery-from-both-actual-marginals-and-a-spectral-ceiling),
+both at immutable Theory revision `d1a5eba8fcfa9f681e050707ad937a81e7546e21`.
+Use natural logarithms, ordinary traces and the full trace norm.
+

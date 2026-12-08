@@ -1,0 +1,1297 @@
+# Ordinary Petz Marginal Noise and Boundary Testing — Continuation XV
+
+> Machine contract: `generic-v1`; locators derive from these manuscript bytes.
+> Preserve published bytes and numbering. Subsequent additions begin with a
+> new heading after the terminal append anchor.
+
+## Physical chart, conventions and attribution
+
+This volume continues [XIV §§952–975](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md).
+The analytic worker read Theory revision
+`03a180946e56065fd99164c6b631ee71c1e634be`; its XIV source snapshot has
+SHA-256 `57e5c52134fd6a06cdc516d47977809543c88dc041272279bcd727e97d5620e8`.
+XIV has 4,992 lines and is preserved byte for byte. The present §§976–977
+are a new continuation, rather than an alteration of §975.
+
+Use natural logarithms, ordinary traces and the full trace norm
+$\|C\|_1=\operatorname{Tr}|C|$. Every entropy loss below is the actual
+finite loss of a physical joint density. The retained space has dimension
+two; the environment is any finite-dimensional space. Its dimension and
+spectrum may vary. A retained density $P$ may be mixed, singular, complex
+Hermitian and noncommuting with $Q$.
+
+The environmental-column theorem, its general retained-spectrum version,
+the physical example and the exact interval certificate are due to the
+analytic Codex worker in attempt `6b18124f7bc9a46d2a278aba/attempt-1`.
+Its complete proof `bound-proof.txt` has SHA-256
+`e1817e5b69569c29127fbd943bc4b39ca8d0923c787bfefa94a167b220bc9d80`;
+the original certificate replay `certify_bad_sector.py` has SHA-256
+`03177d09c804d172453fa2fc829bc47161c3fa17c497c75bdc8b955fc8df7943`.
+The Theory owner supplied the all-faithful-qubit medium-loss extension
+and the tensor consequence in Corollaries 976.3–976.4. The manuscript
+editor transcribes and checks these arguments and reformats the worker's
+certificate into the self-contained executable appendix in §977.
+This is a serial handoff, not a claim of independent multi-seat approval.
+The applicable writing and intake skills are `theory-volume-template`
+and `codex-theory-ingest`. The results are ordinary mathematical proofs
+with exact finite arithmetic; no Lean verification or frozen declaration
+is asserted.
+
+## 976. Finite physical environmental-column control and purification transfer
+
+**Theorem 976.1 (Finite physical tail budget, T1–T4).** Let
+$H=\mathbb C^2$, let $Q>0$ and $\tau>0$ be density matrices on $H$ and
+a finite-dimensional environment $E$, and let $P\succeq0$ be any density
+matrix on $H$. Let $B\succeq0$ be a joint density with both actual marginals
+
+$$
+\operatorname{Tr}_E B=Q,\qquad \operatorname{Tr}_H B=\tau.
+\tag{976.1}
+$$
+
+Define
+
+$$
+\begin{gathered}
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\\
+\mathfrak a^2=\|M_1-M_0\|_2^2
+=\|(\sqrt B-\sqrt D)D^{-1/2}\sqrt A\|_2^2,\qquad
+\mathfrak e=\|A-R\|_1.
+\end{gathered}
+\tag{976.2}
+$$
+
+Here $D(\rho\Vert\sigma)=\operatorname{Tr}\rho(\log\rho-\log\sigma)$
+with the usual support convention. In particular $\Delta\ge0$ by
+relative-entropy data processing under $\operatorname{Tr}_E$.
+Write $0<q_1\le q_2$ for the eigenvalues of $Q$ and put
+
+$$
+\gamma_Q=\frac{\sqrt{q_1q_2}\log(q_2/q_1)}{q_2-q_1},\qquad
+\gamma_Q=1\ \text{if }q_1=q_2,\qquad K=\frac2{1+\gamma_Q}.
+\tag{976.3}
+$$
+
+Assume for T1–T4 that $\operatorname{spec}(Q)\subset[1/4,3/4]$.
+With the strict spectral cutoff
+
+$$
+\begin{gathered}
+b=\mathbf1_{\{\tau<\lambda_{\max}(\tau)/1300\}},\qquad
+m=\operatorname{Tr}(\tau b),\\
+r=\operatorname{Tr}\bigl[B(Q^{-1/2}PQ^{-1/2}\otimes b)\bigr],\qquad
+0\le r\le\min(1,m/q_1),\\
+c_g=(\sqrt{1-m}+\sqrt{1-r})^2,\qquad
+c_b=(\sqrt m+\sqrt r)^2,
+\end{gathered}
+\tag{976.4}
+$$
+
+one has all four finite estimates
+
+$$
+\begin{aligned}
+\mathfrak e^2&\le(4+m/4)\Delta, &&\text{(T1)}\\
+\mathfrak a^2&\le\Delta+\frac7{32}m, &&\text{(T2)}\\
+m\le\frac87\Delta^2\quad&\Longrightarrow\quad
+\mathfrak e^2\le4\Delta, &&\text{(T3)}\\
+\mathfrak e^2&\le(c_g+Kc_b)\Delta. &&\text{(T4)}
+\end{aligned}
+\tag{976.5}
+$$
+
+Independently of the tail condition, $\Delta\ge1$ implies
+$\mathfrak e^2\le4\Delta$. There is no upper bound on the environmental
+condition number, relative-radius restriction on $B-D$, or lower floor
+on positive eigenvalues of $B$. The conclusions include finite-loss
+singular $B$ and arbitrary complex $P$; no conditional normalization of
+the good or bad part is assumed.
+
+*Proof.* Begin with $B>0$. Set $X=B-D$ and $G_Y(s)=(s+Y)^{-1}$.
+Product logarithms give $\Delta=\operatorname{Tr}A(\log D-\log B)$.
+The exact resolvent identity gives
+
+$$
+\Delta=\int_0^\infty
+\operatorname{Tr}A G_D(s)XG_B(s)XG_D(s)\,ds.
+\tag{976.6}
+$$
+
+To justify the missing linear term, diagonalize $\tau$. On its label $l$
+substitute $s=\tau_l u$ in
+$\int\operatorname{Tr}A G_D(s)XG_D(s)\,ds$.
+The source factor, Jacobian and two inverse scales cancel, leaving
+
+$$
+\int_0^\infty\operatorname{Tr}P(u+Q)^{-1}
+\Bigl(\sum_lX_{ll}\Bigr)(u+Q)^{-1}\,du=0,
+$$
+
+because $\sum_lX_{ll}=\operatorname{Tr}_E X=0$.
+This cancellation is integrated; it is not imposed pointwise in $s$ or
+separately on the good and bad columns.
+
+Resolve $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle
+\langle\psi_\alpha|$ and choose product eigenbases of $Q,\tau$.
+For each input $(\alpha,l)$ and each unit $B$ eigenvector $v_y$ of
+eigenvalue $y^2>0$, let
+
+$$
+\begin{gathered}
+a=\sqrt{q_1\tau_l},\quad d=\sqrt{q_2\tau_l},\quad
+z_i=X((\Pi_i\psi_\alpha)\otimes e_l),\\
+u=\frac{\langle v_y,z_1\rangle}{a(y+a)},\qquad
+v=\frac{\langle v_y,z_2\rangle}{d(y+d)},\qquad
+\rho=a/y,\quad\sigma=d/y,\\
+h_t(w)=\frac{t}{w+t},\qquad
+\mathcal H=L^2((0,\infty),dw/(1+w)).
+\end{gathered}
+$$
+
+The exact finite reading and energy from XIV (952.7)–(952.8) are
+
+$$
+\begin{aligned}
+L&=|u+v|^2,\\
+\mathcal E&=|u|^2+|v|^2+2\gamma_Q\operatorname{Re}(\bar u v)
+       +2\|u h_\rho+v h_\sigma\|_{\mathcal H}^2.
+\end{aligned}
+\tag{976.7}
+$$
+
+Each row has the same single weight $p_\alpha\tau_l$ in the reading
+and energy. Their sums are precisely $\mathfrak a^2$ and $\Delta$.
+For completeness, the reading follows from the mixed Sylvester identity
+$\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=X$.
+For the energy, scaling the scalar integral in (976.6) by $s=y^2w$
+and using $p=\rho^2,q=\sigma^2$ reduces it to
+
+$$
+\begin{aligned}
+&(1+\sqrt p)(1+\sqrt q)
+\int_0^\infty\frac{dw}{(1+w)(w+p)(w+q)}\\
+&\qquad=\int_0^\infty\frac{dw}{(w+p)(w+q)}
++2\int_0^\infty\frac{dw}{(1+w)(w+\sqrt p)(w+\sqrt q)}.
+\end{aligned}
+$$
+
+Partial fractions prove this identity, with continuous values at
+coincident poles. Multiplication by $\sqrt{pq}$ yields (976.7).
+Thus no tangent energy or fixed output basis is being substituted.
+When $q_1=q_2$, combine the identical input poles. In all cases the
+nonnegative last Gram in (976.7) gives the bare bound
+
+$$
+\mathcal E\ge\frac{1+\gamma_Q}{2}|u+v|^2=L/K.
+\tag{976.8}
+$$
+
+The other actual marginal supplies the output ceiling
+
+$$
+B\preceq2\operatorname{pin}_H(B)\preceq2(I_H\otimes\tau),
+\qquad y^2\le2\lambda_{\max}(\tau).
+\tag{976.9}
+$$
+
+Indeed the two positive retained diagonal blocks sum to $\tau$, so
+each is bounded by $\tau$; the first inequality is two-block pinching.
+If the input label is good, $\tau_l\ge\lambda_{\max}(\tau)/1300$,
+then
+
+$$
+(\rho,\sigma)=c(\sqrt{q_1/2600},\sqrt{q_2/2600}),\qquad c\ge1.
+$$
+
+The debt Gram increases as a Hermitian form under simultaneous pole
+scaling: substitute $w=cz$ to get the increasing measure
+$c\,dz/(1+cz)$. XIV Theorem 975.1's explicit rational verification at
+these two poles therefore gives $L\le\mathcal E$ for every good row.
+Its output label still ranges over every eigenvector of the full $B$;
+we have not restricted $B$ to a good conditional model.
+
+Here is the numerical-free content of that retained-interval verification.
+For $I(t)=\|h_t\|_{\mathcal H}^2$ and
+$J(s,t)=\langle h_s,h_t\rangle_{\mathcal H}$, the matrix of
+$\mathcal E-L$ has diagonal $2I(\rho),2I(\sigma)$ and off-diagonal
+$2J(\rho,\sigma)-(1-\gamma_Q)$. Its PSD test reduces to
+$2J+2\sqrt{I(\rho)I(\sigma)}\ge1-\gamma_Q$.
+Write $\rho_* =\sqrt{q_1/2600}$ and $\sigma_* =\sqrt{q_2/2600}$.
+At these reference poles, $J$ is minimized on the retained interval at
+$(q_1,q_2)=(1/4,3/4)$, and these poles exceed $1/102,1/59$.
+The rational bounds in §975 give
+
+$$
+\begin{aligned}
+1-\gamma_Q&<\frac{243}{5000}\\
+&<\frac4{43}\left(
+\frac{102}{101}\frac{462497}{100000}
+-\frac{59}{58}\frac{203877}{50000}\right)\\
+&<4J(\rho_*,\sigma_*)
+\le2J(\rho_*,\sigma_*)+2\sqrt{I(\rho_*)I(\sigma_*)}.
+\end{aligned}
+\tag{976.10}
+$$
+
+This establishes the required PSD condition at the reference poles
+before scaling.
+The required logarithm bounds are
+$\log3>109861/100000$, $\log102>462497/100000$ and
+$\log59<203877/50000$, together with $\sqrt3>34641/20000$.
+They follow by powers-of-two reduction and the positive atanh series
+with its geometric tail, the same exact logarithm principle used in §977.
+This also records the strict estimate $\delta:=1-\gamma_Q<243/5000$.
+
+Let $E_g,E_b$ be the positive exact energy sums over good and bad input
+labels, and let $\mathfrak a_g^2,\mathfrak a_b^2$ be their reading sums.
+Then
+
+$$
+E_g+E_b=\Delta,\quad
+\mathfrak a_g^2+\mathfrak a_b^2=\mathfrak a^2,\quad
+\mathfrak a_g^2\le E_g,\quad\mathfrak a_b^2\le K E_b.
+\tag{976.11}
+$$
+
+Set $\Pi_b=I_H\otimes b$ and $\Pi_g=I-\Pi_b$. They are right column
+projections and commute with $\sqrt A$. Expanding
+$\sqrt A=\sqrt P\otimes\sqrt\tau$ identifies the reading sums with
+$\|(M_1-M_0)\Pi_j\|_2^2$ for arbitrary mixed $P$.
+Also $M_0M_0^*=A$, $M_1M_1^*=R$, and
+$\|M_0\|_2=\|M_1\|_2=1$. The last equality follows from
+$\operatorname{Tr}_E B=Q$. The actual column masses are
+
+$$
+\begin{array}{ll}
+\|M_0\Pi_b\|_2^2=m,&\|M_1\Pi_b\|_2^2=r,\\
+\|M_0\Pi_g\|_2^2=1-m,&\|M_1\Pi_g\|_2^2=1-r.
+\end{array}
+\tag{976.12}
+$$
+
+Since $0\preceq P\preceq I$, one has
+$Q^{-1/2}PQ^{-1/2}\preceq I/q_1$. Hence
+
+$$
+r\le\frac1{q_1}\operatorname{Tr}[B(I_H\otimes b)]
+=m/q_1,
+\tag{976.13}
+$$
+
+using $\operatorname{Tr}_H B=\tau$. This is the small physical budget
+from the second actual marginal; a separately normalized bad channel
+would lose it.
+
+For rectangular matrices $U,V$, Schatten Hölder gives
+
+$$
+\|UU^*-VV^*\|_1\le(\|U\|_2+\|V\|_2)\|U-V\|_2.
+\tag{976.14}
+$$
+
+For example, expand
+$UU^*-VV^*=(U-V)U^*+V(U-V)^*$ and apply Hölder to both terms.
+Apply this to $M_0\Pi_j,M_1\Pi_j$. Orthogonal right column projections
+give $A=A_g+A_b$, $R=R_g+R_b$ with
+$A_j=M_0\Pi_jM_0^*$, $R_j=M_1\Pi_jM_1^*$; there are no omitted cross
+terms. Thus Cauchy–Schwarz in the two positive energies yields
+
+$$
+\begin{aligned}
+\mathfrak e&\le\sqrt{c_g}\,\mathfrak a_g+\sqrt{c_b}\,\mathfrak a_b
+\le\sqrt{c_g E_g}+\sqrt{Kc_b E_b},\\
+\mathfrak e^2&\le(c_g+Kc_b)(E_g+E_b)=(c_g+Kc_b)\Delta.
+\end{aligned}
+\tag{976.15}
+$$
+
+This proves T4. The physical trace masses, rather than unit traces of
+two artificial states, are essential in this trace-dual estimate.
+For $0\le m,r\le1$, Cauchy–Schwarz gives
+
+$$
+c_g+c_b\le4,\qquad c_b\le2(m+r).
+$$
+
+Since $r\le4m$, $K-1=\delta/(2-\delta)$ and
+$\delta<243/5000$, it follows that
+
+$$
+c_g+Kc_b\le4+10\frac{\delta}{2-\delta}m
+\le4+\frac{2430}{9757}m\le4+\frac m4,
+\tag{976.16}
+$$
+
+where $4\cdot2430=9720<9757$. This proves T1, including $m=0$.
+From (976.11) one also obtains
+
+$$
+\begin{aligned}
+\mathfrak a^2-\Delta&\le(1-1/K)\mathfrak a_b^2
+=(\delta/2)\mathfrak a_b^2,\\
+\mathfrak a_b^2&\le c_b\le(1+1/\sqrt{q_1})^2m\le9m,\\
+\mathfrak a^2&\le\Delta+\frac{2187}{10000}m
+\le\Delta+\frac7{32}m.
+\end{aligned}
+\tag{976.17}
+$$
+
+Here $2187\cdot32=69984<70000$. This proves T2.
+
+Vectorize $M_0,M_1$ into normalized vectors $\xi_0,\xi_1$ whose reduced
+states are $A,R$. Their real overlap is
+$\operatorname{Re}\langle\xi_0,\xi_1\rangle=1-\mathfrak a^2/2$.
+The pure-state trace formula followed by partial-trace contraction gives
+
+$$
+\mathfrak a^2\le2\quad\Longrightarrow\quad
+\mathfrak e^2\le4\bigl(1-|\langle\xi_0,\xi_1\rangle|^2\bigr)
+\le4\mathfrak a^2-(\mathfrak a^2)^2.
+\tag{976.18}
+$$
+
+If $\Delta\ge1$, use $\mathfrak e\le2$. If $\Delta<1$ and
+$m\le8\Delta^2/7$, T2 gives
+$\mathfrak a^2\le u=\Delta+\Delta^2/4<5/4<2$.
+Because $4x-x^2$ increases on $[0,2]$,
+
+$$
+\mathfrak e^2\le4u-u^2
+=4\Delta-\frac12\Delta^3-\frac1{16}\Delta^4\le4\Delta.
+\tag{976.19}
+$$
+
+This proves T3; T1 also settles zero loss directly.
+
+For singular $B$ with finite loss, use
+$B_\epsilon=(1-\epsilon)B+\epsilon D$, $0<\epsilon<1$.
+Both actual marginals and the cutoff $b$ stay fixed. The returned masses,
+square roots, amplitudes and returns converge by finite-dimensional
+continuity. The actual entropies converge: lower semicontinuity gives
+one direction, and logarithmic monotonicity, first with $uI$
+regularization, gives
+
+$$
+D(A\Vert B_\epsilon)\le D(A\Vert B)-\log(1-\epsilon).
+\tag{976.20}
+$$
+
+The finite support assumption makes this estimate meaningful. Taking
+$\epsilon\downarrow0$ proves convergence of $\Delta_\epsilon$ to
+$\Delta$ and passes T1, T2 and T4 to the limit. Equations (976.18)–(976.19)
+then prove T3 at the limit, including its boundary condition.
+No artificial spectral floor or changed physical marginal remains.
+$\square$
+
+**Theorem 976.2 (All faithful retained spectra, G1–G2).** Retain
+(976.1)–(976.3), with any faithful qubit $Q$, without the retained-interval
+restriction. Fix any $k_c\ge1$ and now define
+$b=\mathbf1_{\{\tau<\lambda_{\max}(\tau)/k_c\}}$ and $m,r,c_g,c_b$
+as in (976.4). Set
+
+$$
+\begin{gathered}
+\rho_0=\sqrt{q_1/(2k_c)},\qquad \sigma_0=\sqrt{q_2/(2k_c)},\\
+I(t)=\int_0^\infty\frac{t^2\,dw}{(w+t)^2(1+w)}
+=\frac{t}{1-t}+\frac{t^2\log t}{(1-t)^2},\qquad I(1)=\tfrac12,\\
+F(t)=\frac{\log t}{t-1},\quad F(1)=1,\qquad
+J(s,t)=\frac{st(F(s)-F(t))}{t-s},\quad J(s,s)=I(s),\\
+G=\begin{pmatrix}
+1+2I(\rho_0)&\gamma_Q+2J(\rho_0,\sigma_0)\\
+\gamma_Q+2J(\rho_0,\sigma_0)&1+2I(\sigma_0)
+\end{pmatrix}.
+\end{gathered}
+\tag{976.21}
+$$
+
+For $q_1<q_2$ put $K_g=(1,1)G^{-1}(1,1)^{\mathsf T}$.
+For $q_1=q_2$, combine the poles and put
+$K_g=1/(1+2I(\rho_0))$. Then $0<K_g<K$ and
+
+$$
+\begin{aligned}
+\mathfrak e^2&\le(K_gc_g+Kc_b)\Delta, &&\text{(G1)}\\
+\mathfrak e^2&\le\min\left(4K,\,
+4K_g+2(K-K_g)(1+1/q_1)m\right)\Delta. &&\text{(G2)}
+\end{aligned}
+\tag{976.22}
+$$
+
+For every fixed finite faithful environment the coefficient in G1 is
+strictly less than $4K$. No uniform positive gap from $4K$ over varying
+spectra or dimensions is claimed. The conclusions include singular
+finite-loss $B$.
+
+*Proof.* For distinct retained eigenvalues, $0<\gamma_Q<1$.
+The bare matrix $G_0=\left(\begin{smallmatrix}1&\gamma_Q\\
+\gamma_Q&1\end{smallmatrix}\right)$ is positive definite.
+The two distinct functions $h_{\rho_0},h_{\sigma_0}$ are linearly
+independent, so their debt Gram is positive definite. Thus
+$G\succ G_0\succ0$ and
+
+$$
+0<(1,1)G^{-1}(1,1)^{\mathsf T}
+<(1,1)G_0^{-1}(1,1)^{\mathsf T}=K.
+$$
+
+Cauchy–Schwarz in the $G$ inner product gives $L\le K_g\mathcal E$
+at the reference poles. Simultaneous scaling and (976.9) extend it
+to every good finite row. The equal-pole formula follows directly
+from $\mathcal E=(1+2I(\rho_0))L$ before scaling.
+Consequently $\mathfrak a_g^2\le K_gE_g$ and
+$\mathfrak a_b^2\le KE_b$. The physical column argument (976.12)–(976.15)
+gives G1. Since $c_g+c_b\le4$, $c_b\le2(m+r)$ and $r\le m/q_1$,
+
+$$
+K_gc_g+Kc_b
+\le4K_g+2(K-K_g)(1+1/q_1)m,\qquad
+K_gc_g+Kc_b\le4K.
+$$
+
+This proves G2. At least one maximal environmental eigenvalue is good,
+so $m<1$, hence $c_g>0$ and
+$K_gc_g+Kc_b=K(c_g+c_b)-(K-K_g)c_g<4K$.
+The same $B_\epsilon$ limit as in Theorem 976.1 proves the singular case.
+In the retained interval with $k_c=1300$, (976.10) implies $K_g\le1$,
+recovering T4. $\square$
+
+**Corollary 976.3 (Bare Gram and the all-faithful-qubit medium-loss sector).**
+For every faithful retained qubit $Q$ and all the physical data
+(976.1)–(976.3), including finite-loss singular $B$,
+
+$$
+\mathfrak a^2\le K\Delta,\qquad
+\mathfrak a^2\le2\ \Longrightarrow\
+\mathfrak e^2\le4\mathfrak a^2-(\mathfrak a^2)^2.
+\tag{976.23}
+$$
+
+In particular
+
+$$
+\Delta\ge1-\gamma_Q^2\quad\Longrightarrow\quad
+\mathfrak e^2\le4\Delta.
+\tag{976.24}
+$$
+
+When $Q=I_H/2$, this covers every finite loss, including zero.
+
+*Proof.* Sum the bare Gram bound (976.8) with its exact weights to get
+$\mathfrak a^2\le K\Delta$ for $B>0$; (976.20) passes it to singular
+finite-loss $B$. The normalized vectors that vectorize $M_0,M_1$ purify
+$A,R$, so (976.18) proves the second assertion. If $\Delta\ge1$ use
+$\mathfrak e\le2$. If $1-\gamma_Q^2\le\Delta<1$, faithfulness gives
+$0<\gamma_Q\le1$, hence $K\Delta<2$ and
+
+$$
+\mathfrak e^2\le4K\Delta-K^2\Delta^2\le4\Delta,
+\qquad \frac{4(K-1)}{K^2}=1-\gamma_Q^2.
+\tag{976.25}
+$$
+
+The last inequality follows by factoring
+$4K\Delta-K^2\Delta^2-4\Delta
+=K^2\Delta(1-\gamma_Q^2-\Delta)\le0$.
+It also holds at $\Delta=0$ when $K=1$. $\square$
+
+**Corollary 976.4 (Tensor transfer with vanishing physical tail cost).**
+In the retained interval of Theorem 976.1 define
+
+$$
+U=\min\left(K\Delta,\,\Delta+\frac7{32}m\right),\qquad
+\mathfrak e_N=\|A^{\otimes N}-R^{\otimes N}\|_1.
+$$
+
+For every integer $N\ge1$,
+
+$$
+\boxed{\quad
+\mathfrak e_N\le2\sqrt{1-\max(0,1-U/2)^{2N}}.
+\quad}
+\tag{976.26}
+$$
+
+For any sequence of these physical tuples with $N\to\infty$, if
+$L:=\limsup NU<\infty$ and $Nm\to0$, then
+
+$$
+\limsup N\Delta=L,\qquad
+\limsup\mathfrak e_N\le2\sqrt{1-e^{-L}}<2.
+\tag{976.27}
+$$
+
+In particular $N\Delta\to\lambda<\infty$ and $Nm\to0$ imply the
+upper bound $2\sqrt{1-e^{-\lambda}}$ on the limiting upper trace
+distance; $N\Delta\to0$ and $Nm\to0$ imply $\mathfrak e_N\to0$.
+These are upper bounds on the actual collective experiment, not
+assertions of equality or optimal testing constants.
+
+*Proof.* T2 and (976.23) give $\mathfrak a^2\le U$.
+For $U\le2$ the real purification overlap is at least $1-U/2\ge0$.
+Tensoring the same purifications gives modulus of overlap at least
+$(1-U/2)^N$. The pure-state trace formula and contraction under the
+partial trace prove (976.26). For $U>2$, its right side is $2$ and the
+trace-distance bound for densities suffices.
+As $K\ge1$,
+
+$$
+0\le U-\Delta\le\frac7{32}m.
+$$
+
+Thus $N(U-\Delta)\to0$ under the tail hypothesis. If $NU$ is bounded,
+then $U\to0$, $NU^2\to0$, and
+$2N\log(1-U/2)=-NU+o(1)$. Therefore the limiting upper value of the
+right side of (976.26) is $2\sqrt{1-e^{-\limsup NU}}$.
+This proves (976.27) and its stated consequences. $\square$
+
+## 977. Positive physical witness, exact certificate replay and remaining trace question
+
+**Proposition 977.1 (A faithful physical missing-column deficit beyond the old ceiling).**
+There is a finite physical tuple satisfying Theorem 976.1 with
+$\operatorname{cond}(\tau)=10^8$, positive definite complex mixed $P$,
+nonzero coherences between environmental labels, and an aggregate bad
+input-column amplitude deficit
+
+$$
+\frac{52}{10^{15}}<\mathfrak a_b^2-E_b<\frac{53}{10^{15}}.
+\tag{977.1}
+$$
+
+It nevertheless lies in T3's exact coefficient-four sector.
+The deficit is a statement about the omitted input columns; it is
+not a global amplitude or trace counterexample.
+
+*Proof and physical construction.* In environmental block order set
+
+$$
+\begin{gathered}
+n=10000,\quad Z=2n^2+1,\quad t=1/100,\quad
+Q=\begin{pmatrix}1/4&0\\0&3/4\end{pmatrix},\\
+C_\pm=Q\pm\frac15\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+W=\begin{pmatrix}1&1/3\\-1/5&-1\end{pmatrix},\quad
+P=\begin{pmatrix}2/5&3/20+i/10\\3/20-i/10&3/5\end{pmatrix},\\
+\tau=\frac1Z\operatorname{diag}(n^2,n^2,1),\qquad
+B=\frac1Z\begin{pmatrix}
+n^2C_+&0&ntW\\0&n^2C_-&0\\ntW^*&0&Q
+\end{pmatrix}.
+\end{gathered}
+\tag{977.2}
+$$
+
+Since $\operatorname{Tr}W=0$ and $C_++C_-=2Q$, the actual marginals
+are exactly $\operatorname{Tr}_H B=\tau$ and
+$\operatorname{Tr}_E B=Q$. The eigenvalues of either $C_\pm$ are
+$(10\pm\sqrt{41})/20$, so $C_+\succ17I/100$ and $C_-\succ0$.
+Also $\|W\|_{\mathrm{op}}^2\le\|W\|_2^2=484/225<3$.
+The Schur complement of $n^2C_+$ in the first and third flags obeys
+
+$$
+Q-t^2W^*C_+^{-1}W\succ
+\left(\frac14-\frac3{1700}\right)I\succ0.
+\tag{977.3}
+$$
+
+The second flag is an independent positive block. Hence $B$ is faithful.
+Moreover $\det P=83/400>0$,
+$\det(P-I/4)=1/50>0$ with positive diagonal entries, so $P\succeq I/4$.
+It is complex Hermitian, genuinely mixed and noncommuting with $Q$.
+Here $m=1/Z$ and $r=m$, since the rare diagonal block of $B$ is $Q/Z$.
+
+To prove T3's condition without numerical matrix logarithms, pinch the
+environment. This channel fixes $A$, and relative-entropy data processing
+gives $\Delta\ge\Delta_{\rm pin}$. On the two large flags the
+perturbations are $X_\pm=\pm\sigma_x/5$ and their integrated linear
+terms cancel. Each conditional positive quadratic energy is at least
+
+$$
+\frac14\frac1{25}\int_0^\infty\frac{2\,ds}{(s+1)^3}
+=\frac1{100}.
+\tag{977.4}
+$$
+
+Indeed $P\succeq I/4$, $Q,C_\pm\preceq I$, and
+$X_\pm^2=I/25$; insert these bounds into
+$\int\operatorname{Tr}P G_Q X_\pm G_{C_\pm}X_\pm G_Q$.
+The rare pinched flag equals its reference. Consequently
+
+$$
+\Delta\ge\frac{2n^2}{100Z}>\frac9{1000},\qquad
+m=\frac1{200000001}<\frac87\left(\frac9{1000}\right)^2
+\le\frac87\Delta^2.
+\tag{977.5}
+$$
+
+Thus $\mathfrak e^2\le4\Delta$ despite the environmental condition
+number $10^8$. The model has no purity or reality restriction on $P$.
+
+It remains to establish the exact finite deficit (977.1).
+Only the coupled first and third flags are needed for the rare-column
+matrix functions; write $B_c$ for that rational $4\times4$ block and
+$S_b=(\sqrt{B_c})_{\rm rare,rare}$,
+$L_b=(\log B_c)_{\rm rare,rare}$.
+The rare diagonal block of $X=B-D$ is exactly zero. Its linear resolvent
+term vanishes, so its positive exact row energy is
+
+$$
+\begin{aligned}
+E_b&=m\operatorname{Tr}P\bigl(\log(mQ)-L_b\bigr),\\
+\mathfrak a_b^2&=2m-\sqrt m\operatorname{Tr}P
+\bigl(S_bQ^{-1/2}+Q^{-1/2}S_b\bigr).
+\end{aligned}
+\tag{977.6}
+$$
+
+The second identity uses the two column masses $m=r$ and the cross
+term in the squared Hilbert–Schmidt norm. The matrices paired with $P$
+in these traces are real symmetric, so its imaginary skew-symmetric
+part cancels exactly. All expressions are the finite physical ones.
+
+The integer multiple of the monic characteristic polynomial of $B_c$
+has coefficients, in descending powers,
+
+$$
+\begin{aligned}
+(&230400004608000034560000115200000144,\\
+&-115200002880000025920000100800000144,\\
+&8496000660836103051160985196902427,\\
+&-42442368751907202698476800,\quad39717492544000000).
+\end{aligned}
+\tag{977.7}
+$$
+
+Each interval $(L_i/10^{30},(L_i+1)/10^{30})$ contains exactly one
+root, and these are all four roots, where
+
+$$
+\begin{aligned}
+L_1&=1247151325513839846942,\\
+L_2&=3748419270885778627929,\\
+L_3&=89921893618563032065881624070,\\
+L_4&=410078103885866359034499963557.
+\end{aligned}
+\tag{977.8}
+$$
+
+The replay below verifies these rational root counts exactly, isolates
+the roots further to width at most $10^{-100}$, and reconstructs each
+spectral projector as
+$\prod_{j\ne i}(B_c-\lambda_jI)/(\lambda_i-\lambda_j)$.
+It encloses $\sqrt{B_c}$ and $\log B_c$ at 400 binary fractional bits
+using outward integer interval arithmetic. Square roots use integer
+`isqrt`. For logarithms, powers-of-two reduction gives $1\le z\le2$,
+and for $u=(z-1)/(z+1)\le1/3$ it uses
+
+$$
+\log z=2\sum_{j=0}^{149}\frac{u^{2j+1}}{2j+1}+\mathcal R,
+\qquad 0\le\mathcal R\le
+\frac{2(1/3)^{301}}{301(1-1/9)}.
+\tag{977.9}
+$$
+
+Exact evaluation of (977.6) then proves simultaneously
+
+$$
+\frac{7029}{10^{15}}<\mathfrak a_b^2<\frac{7030}{10^{15}},\qquad
+\frac{6976}{10^{15}}<E_b<\frac{6978}{10^{15}},\qquad
+\frac{52}{10^{15}}<\mathfrak a_b^2-E_b<\frac{53}{10^{15}}.
+\tag{977.10}
+$$
+
+The last enclosure is evaluated directly by interval subtraction;
+it is sharper than subtracting the two displayed coarse intervals.
+This proves (977.1). The omitted columns can have a positive amplitude
+deficit in aggregate, and Theorem 976.1 pays it using physical masses.
+$\square$
+
+*Executable exact replay for Proposition 977.1.* Save the following
+single code block as a Python file and run it with Python 3 and SymPy.
+It uses no floating-point input or numerical eigensolver, writes no
+files, and prints its rational root evidence and full final enclosures.
+The original worker certificate used the same 400-bit arithmetic and
+150-term logarithm series; this presentation adds the readable coarse
+root brackets and characteristic-polynomial assertions.
+
+```python
+"""XV §977: exact finite physical environmental-column certificate.
+
+Dependency: SymPy for rational matrices and exact real-root isolation.
+All matrix-function enclosures use outward integer fixed-point intervals.
+"""
+from fractions import Fraction as F
+from math import isqrt
+import json
+import sympy as sp
+
+BITS = 400
+SCALE = 1 << BITS
+
+
+def ceildiv(a, b):
+    return -((-a) // b)
+
+
+class IV:
+    """The closed interval [lo / SCALE, hi / SCALE]."""
+    __slots__ = ("lo", "hi")
+
+    def __init__(self, lo, hi=None):
+        self.lo = int(lo)
+        self.hi = int(lo if hi is None else hi)
+        assert self.lo <= self.hi
+
+    @classmethod
+    def rational(cls, q):
+        q = F(q)
+        return cls(q.numerator * SCALE // q.denominator,
+                   ceildiv(q.numerator * SCALE, q.denominator))
+
+    @classmethod
+    def enclose(cls, a, b):
+        a, b = F(a), F(b)
+        assert a <= b
+        return cls(a.numerator * SCALE // a.denominator,
+                   ceildiv(b.numerator * SCALE, b.denominator))
+
+    def __add__(self, other):
+        other = cv(other)
+        return IV(self.lo + other.lo, self.hi + other.hi)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return IV(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-cv(other))
+
+    def __rsub__(self, other):
+        return cv(other) + (-self)
+
+    def __mul__(self, other):
+        other = cv(other)
+        products = [a * b for a in (self.lo, self.hi)
+                    for b in (other.lo, other.hi)]
+        return IV(min(products) // SCALE, ceildiv(max(products), SCALE))
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        other = cv(other)
+        assert not other.lo <= 0 <= other.hi
+        quotients = [F(a * SCALE, b) for a in (self.lo, self.hi)
+                     for b in (other.lo, other.hi)]
+        low, high = min(quotients), max(quotients)
+        return IV(low.numerator // low.denominator,
+                  ceildiv(high.numerator, high.denominator))
+
+    def __rtruediv__(self, other):
+        return cv(other) / self
+
+    def sqrt(self):
+        assert self.lo >= 0
+        low = isqrt(self.lo * SCALE)
+        high = isqrt(self.hi * SCALE)
+        if high * high != self.hi * SCALE:
+            high += 1
+        return IV(low, high)
+
+    def lower(self):
+        return F(self.lo, SCALE)
+
+    def upper(self):
+        return F(self.hi, SCALE)
+
+    def record(self):
+        return {"lower_numerator": str(self.lo),
+                "upper_numerator": str(self.hi),
+                "common_denominator": str(SCALE)}
+
+
+def cv(value):
+    return value if isinstance(value, IV) else IV.rational(value)
+
+
+def atanh_log(q):
+    assert F(1) <= q <= F(2)
+    u = cv((q - 1) / (q + 1))
+    u2 = u * u
+    power, total = u, cv(0)
+    terms = 150
+    for j in range(terms):
+        total += power / (2 * j + 1)
+        power *= u2
+    tail = (2 * F(1, 3) ** (2 * terms + 1)
+            / ((2 * terms + 1) * (1 - F(1, 9))))
+    return 2 * total + IV.enclose(0, tail)
+
+
+LOG2 = atanh_log(F(2))
+
+
+def log_point(q):
+    q = F(q)
+    assert q > 0
+    k = q.numerator.bit_length() - q.denominator.bit_length()
+    power = F(2) ** k
+    if q < power:
+        k -= 1
+        power /= 2
+    if q >= 2 * power:
+        k += 1
+        power *= 2
+    z = q / power
+    assert 1 <= z < 2
+    return atanh_log(z) + k * LOG2
+
+
+def log_iv(interval):
+    low = log_point(interval.lower())
+    high = log_point(interval.upper())
+    return IV(low.lo, high.hi)
+
+
+def eye(n):
+    return [[cv(int(i == j)) for j in range(n)] for i in range(n)]
+
+
+def zero(n):
+    return [[cv(0) for _ in range(n)] for _ in range(n)]
+
+
+def mm(left, right):
+    return [[sum((left[i][k] * right[k][j] for k in range(len(right))),
+                 cv(0))
+             for j in range(len(right[0]))] for i in range(len(left))]
+
+
+def scale(matrix, scalar):
+    return [[entry * scalar for entry in row] for row in matrix]
+
+
+def add(left, right):
+    return [[a + b for a, b in zip(row, other)]
+            for row, other in zip(left, right)]
+
+
+def subtract_root(matrix, root):
+    return [[entry - root if i == j else entry
+             for j, entry in enumerate(row)] for i, row in enumerate(matrix)]
+
+
+def trace_prod(left, right):
+    return sum((left[i][j] * right[j][i]
+                for i in range(len(left)) for j in range(len(left))), cv(0))
+
+
+n = 10000
+Z = 2 * n * n + 1
+Q = sp.diag(sp.Rational(1, 4), sp.Rational(3, 4))
+Cplus = Q + sp.Matrix([[0, sp.Rational(1, 5)], [sp.Rational(1, 5), 0]])
+W = sp.Matrix([[1, sp.Rational(1, 3)], [-sp.Rational(1, 5), -1]])
+Bc = sp.BlockMatrix([
+    [n * n * Cplus, n * sp.Rational(1, 100) * W],
+    [n * sp.Rational(1, 100) * W.T, Q],
+]).as_explicit() / Z
+
+integer_poly = Bc.charpoly().as_poly().clear_denoms()[1]
+expected_coefficients = [
+    230400004608000034560000115200000144,
+    -115200002880000025920000100800000144,
+    8496000660836103051160985196902427,
+    -42442368751907202698476800,
+    39717492544000000,
+]
+assert [int(c) for c in integer_poly.all_coeffs()] == expected_coefficients
+bracket_lowers = [
+    1247151325513839846942,
+    3748419270885778627929,
+    89921893618563032065881624070,
+    410078103885866359034499963557,
+]
+for lower in bracket_lowers:
+    left = sp.Rational(lower, 10**30)
+    right = sp.Rational(lower + 1, 10**30)
+    assert integer_poly.eval(left) != 0 and integer_poly.eval(right) != 0
+    assert integer_poly.count_roots(left, right) == 1
+
+isolated = integer_poly.intervals(eps=sp.Rational(1, 10**100))
+assert len(isolated) == 4 and all(mult == 1 for _, mult in isolated)
+roots, root_evidence = [], []
+for index, ((lo, hi), multiplicity) in enumerate(isolated):
+    lo, hi = F(lo), F(hi)
+    assert 0 < lo <= hi and hi - lo <= F(1, 10**100)
+    assert F(bracket_lowers[index], 10**30) < lo
+    assert hi < F(bracket_lowers[index] + 1, 10**30)
+    roots.append(IV.enclose(lo, hi))
+    root_evidence.append({"lower": str(lo), "upper": str(hi),
+                          "multiplicity": multiplicity})
+assert all(roots[i].hi < roots[i + 1].lo for i in range(3))
+
+BB = [[cv(F(entry)) for entry in row] for row in Bc.tolist()]
+sqrtB, logB = zero(4), zero(4)
+for i, root in enumerate(roots):
+    projector, denominator = eye(4), cv(1)
+    for j, other in enumerate(roots):
+        if i != j:
+            projector = mm(projector, subtract_root(BB, other))
+            denominator *= root - other
+    projector = scale(projector, 1 / denominator)
+    sqrtB = add(sqrtB, scale(projector, root.sqrt()))
+    logB = add(logB, scale(projector, log_iv(root)))
+
+# Imaginary entries of the physical P cancel against real symmetric traces.
+Preal = [[cv(F(2, 5)), cv(F(3, 20))],
+         [cv(F(3, 20)), cv(F(3, 5))]]
+Sr = [[sqrtB[i + 2][j + 2] for j in range(2)] for i in range(2)]
+Lr = [[logB[i + 2][j + 2] for j in range(2)] for i in range(2)]
+Qih = [[cv(4).sqrt(), cv(0)], [cv(0), cv(F(4, 3)).sqrt()]]
+m = cv(F(1, Z))
+anticommutator = add(mm(Sr, Qih), mm(Qih, Sr))
+amplitude_bad = 2 * m - m.sqrt() * trace_prod(Preal, anticommutator)
+logD = [[log_point(F(1, 4 * Z)), cv(0)],
+        [cv(0), log_point(F(3, 4 * Z))]]
+energy_bad = m * trace_prod(Preal, add(logD, scale(Lr, -1)))
+deficit = amplitude_bad - energy_bad
+
+assert F(7029, 10**15) < amplitude_bad.lower()
+assert amplitude_bad.upper() < F(7030, 10**15)
+assert F(6976, 10**15) < energy_bad.lower()
+assert energy_bad.upper() < F(6978, 10**15)
+assert F(52, 10**15) < deficit.lower()
+assert deficit.upper() < F(53, 10**15)
+
+record = {
+    "status": "certified",
+    "arithmetic": "exact root isolation and outward integer intervals",
+    "bits": BITS,
+    "integer_characteristic_coefficients": expected_coefficients,
+    "isolated_eigenvalues": root_evidence,
+    "amplitude_bad_squared": amplitude_bad.record(),
+    "exact_quadratic_energy_bad": energy_bad.record(),
+    "bad_sector_amplitude_minus_energy": deficit.record(),
+    "scope": "finite physical column deficit; no global trace violation",
+}
+print(json.dumps(record, indent=2))
+print("ALL_FINITE_COLUMN_CERTIFICATE_CHECKS_PASSED")
+```
+
+**Question 977.2 (Outstanding small-loss finite trace coefficient).**
+For all physical tuples (976.1)–(976.3), is the unconditional finite
+inequality $\mathfrak e^2\le4\Delta$ valid? This continuation proves it
+for $\Delta\ge1-\gamma_Q^2$ for every faithful retained qubit, and
+additionally for $m\le8\Delta^2/7$ in the retained interval. The case
+$\gamma_Q=1$ is fully covered by Corollary 976.3. The genuinely
+unresolved part here can therefore be confined to
+$0<\Delta<1-\gamma_Q^2$; in the retained interval it can be further
+confined to $m>8\Delta^2/7$ at the stated cutoff. These complements
+describe the part not settled by the sufficient conditions; they are
+not necessary conditions for a violation. The certificate in
+Proposition 977.1 invalidates a blanket nonnegative-deficit assertion
+for the omitted columns, but neither disproves the full amplitude
+inequality $\mathfrak a^2\le\Delta$ at that tuple nor supplies a global
+trace counterexample. This question remains outstanding, separately
+from the proved theorems and exact finite certificate.
+
+*Connections, source scope and verification.* The finite environmental
+column argument extends §975 by localizing its exact Gram debt in input
+labels, rather than replacing it with §954's paired directional entries.
+XIV §§952 and 975 provide the exact finite loss and row identities;
+§954's sharper paired amplitude statement and §967's finite trace
+remainder have relative-perturbation hypotheses. §974 proves the
+all-source directional trace coefficient four and its relative-band
+finite transfer. None of those tangent or relative-band facts is used
+as an unrestricted finite theorem here.
+
+The physical column estimate connects Schatten norm duality with the
+actual returned trace masses; the second marginal makes $r\le m/q_1$.
+The purification step connects that additive finite-column control to
+multiplicative overlaps in product experiments. The underlying
+trace-distance/fidelity comparison is a standard external connection:
+[Fuchs and van de Graaf, *Cryptographic distinguishability measures for
+quantum-mechanical states*](https://arxiv.org/abs/quant-ph/9712042).
+Here only its elementary pure-state formula and partial-trace contraction
+are needed, and both are exhibited in (976.18) and (976.26). Pinching
+and relative-entropy data processing connect the physical example's
+loss lower bound to its simpler classical record. These standard
+connections are `literature-attested`; they do not attribute T1–T4,
+G1–G2, the owner extensions or the particular certificate to that paper.
+Those new statements are `repo-derived`, with the worker and owner
+attribution above. No literature-priority or optimal-constant claim is
+made, and no external oracle review is asserted for this continuation.
+
+The worker's numerical checks of the actual finite row sums, masses and
+loss on this model and nine further complex mixed-source physical points
+were consistency checks, not universal proofs. The mathematical arguments
+above prove the quantified inequalities; the exact replay proves only
+the stated rational witness enclosures. Its complete executable evidence
+is included in this manuscript so no separate research artifact is needed
+in the repository. Standard Theory intake registers these source bytes
+and their principal claims; it does not constitute Lean or official
+formal acceptance of the mathematical statements.
+
+## 追加锚（本行以下为增补区）
+
+## 978. A coupled row and column trace budget below four
+
+After §976's physical column localization and §977's counterexample to
+separate tail-amplitude domination, we retain one common trace-dual
+contraction across all rows and columns. The exact finite energy comes from
+[XIV §952](https://github.com/the-omega-institute/trureturing-source-theories/blob/d1a5eba8fcfa9f681e050707ad937a81e7546e21/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md#952-uniform-finite-relative-perturbation-coefficient-six-at-retained-dimension-two)
+and the scalar calculation from
+[XIV §975](https://github.com/the-omega-institute/trureturing-source-theories/blob/d1a5eba8fcfa9f681e050707ad937a81e7546e21/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md#975-finite-ordinary-petz-recovery-from-both-actual-marginals-and-a-spectral-ceiling),
+both at immutable Theory revision `d1a5eba8fcfa9f681e050707ad937a81e7546e21`.
+Use natural logarithms, ordinary traces and the full trace norm.
+
+**Theorem 978.1 (A uniform finite trace bound on a retained spectral interval).**
+Let $H=\mathbb C^2$, let $Q>0$ and $\tau\succeq0$ be densities on $H$ and a
+finite-dimensional environment $E$, and let $P$ be any density on $H$.
+Suppose $\operatorname{spec}(Q)\subset[1/4,3/4]$ and let $B\succeq0$
+be a joint density with actual retained marginal $\operatorname{Tr}_E B=Q$.
+Put
+
+$$
+\begin{gathered}
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad
+\mathfrak e=\|R-A\|_1,\\
+\gamma=\frac{\sqrt{q_1q_2}\log(q_2/q_1)}{q_2-q_1},\qquad
+K=\frac2{1+\gamma},\qquad
+c(Q)=\left(\sqrt K+\sqrt{\frac{K+3/4}{2}}\right)^2,
+\end{gathered}
+\tag{978.1}
+$$
+
+where $q_1\le q_2$ are the eigenvalues of $Q$ and $\gamma=1$ at equality.
+Then
+
+$$
+\mathfrak e^2\le c(Q)\Delta
+\le(3K+3/4)\Delta
+\le\frac{153}{40}\Delta.
+\tag{978.2}
+$$
+
+Thus $\mathfrak e^2<4\Delta$ for $\Delta>0$, and $\mathfrak e=0$ at
+zero loss. There is no relative-radius assumption, bound on
+$\operatorname{cond}(\tau)$, tail-mass condition, environmental dimension
+bound, or positive joint spectral floor. Mixed, singular, complex and
+noncommuting sources $P$ are allowed. In particular the result applies
+when both actual marginals are prescribed, $\operatorname{Tr}_H B=\tau$.
+Singular $\tau$ is allowed. The displayed coefficients are upper bounds.
+
+*Proof.* First take $B>0$, $\tau>0$ and $q_1<q_2$. Resolve
+$P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$,
+$\tau=\sum_l\tau_l|l\rangle\langle l|$ and
+$B=\sum_y\lambda_y|v_y\rangle\langle v_y|$, retaining every orthonormal
+label at repeated eigenvalues. Set $X=B-D$, $a_l=\sqrt{q_1\tau_l}$,
+$b_l=\sqrt{q_2\tau_l}$, $y=\sqrt{\lambda_y}$, and
+$z_i=X((\Pi_i\psi_\alpha)\otimes|l\rangle)$, where $\Pi_i$ are the
+retained eigenprojections. In each row $(y,\alpha,l)$ write
+
+$$
+u=\frac{\langle v_y,z_1\rangle}{a_l(y+a_l)},\qquad
+v=\frac{\langle v_y,z_2\rangle}{b_l(y+b_l)},\qquad
+r=a_l/y,\quad t=b_l/y.
+$$
+
+With $h_s(w)=s/(w+s)$ and
+$\mathcal H=L^2((0,\infty),dw/(1+w))$, the exact row energy is
+
+$$
+E_{y,\alpha,l}=|u|^2+|v|^2+2\gamma\operatorname{Re}(\bar u v)
+                 +2\|u h_r+v h_t\|_{\mathcal H}^2.
+\tag{978.3}
+$$
+
+Define rectangular amplitudes with the same source-column labels:
+
+$$
+\begin{gathered}
+U_{\alpha,l}=\sqrt{p_\alpha\tau_l}\,\psi_\alpha\otimes|l\rangle,
+\qquad
+V_{\alpha,l}=\sqrt{p_\alpha}\sqrt B
+                    (Q^{-1/2}\psi_\alpha\otimes|l\rangle),\\
+C=V-U,\qquad W=U+V.
+\end{gathered}
+$$
+
+Equations (952.7)–(952.8) and (975.6)–(975.7) give exactly
+
+$$
+\begin{gathered}
+\Delta=\sum_{y,\alpha,l}p_\alpha\tau_l E_{y,\alpha,l},\qquad
+C_{y,\alpha,l}=\sqrt{p_\alpha\tau_l}(u+v),\\
+UU^\dagger=A,\quad VV^\dagger=R,\qquad
+\|U\|_2^2=\|V\|_2^2=1.
+\end{gathered}
+\tag{978.4}
+$$
+
+The last equality uses the actual retained marginal. In particular the
+weight $p_\alpha\tau_l$ occurs once. The energy identity is
+
+$$
+\Delta=\int_0^\infty\operatorname{Tr}
+A(s+D)^{-1}X(s+B)^{-1}X(s+D)^{-1}\,ds.
+$$
+
+Its integrated linear term vanishes by $\operatorname{Tr}_E X=0$ after
+the substitution $s=\tau_l w$; no pointwise cancellation is assumed.
+The mixed Sylvester identity
+$\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=X$
+gives the reading in (978.4), with the indicated factor order.
+
+Let $I(s)=\|h_s\|_{\mathcal H}^2$ and
+$J(r,t)=\langle h_r,h_t\rangle_{\mathcal H}$. The positive definite
+row Gram and its reading coefficient are
+
+$$
+G_{y,l}=\begin{pmatrix}
+1+2I(r)&\gamma+2J(r,t)\\
+\gamma+2J(r,t)&1+2I(t)
+\end{pmatrix},\qquad
+k_{y,l}=(1,1)G_{y,l}^{-1}(1,1)^{\mathsf T}.
+\tag{978.5}
+$$
+
+Thus $|u+v|^2\le k_{y,l}E_{y,\alpha,l}$. The bare Gram is
+$\frac{1+\gamma}{2}|u+v|^2+\frac{1-\gamma}{2}|u-v|^2$, so
+
+$$
+k_{y,l}\le K,\qquad
+\lambda_y\le2\tau_l\ \Longrightarrow\ k_{y,l}\le\frac34.
+\tag{978.6}
+$$
+
+For the second implication, put
+$r_0=\sqrt{q_1/2}$, $t_0=\sqrt{q_2/2}$. Then
+$(r,t)=c(r_0,t_0)$ with $c=\sqrt{2\tau_l/\lambda_y}\ge1$.
+Substitution $w=cz$ in the debt gives the increasing measure
+$c\,dz/(1+cz)$. The explicit scalar calculation proving (975.5), at
+$(r_0,t_0)$, gives $E\ge4|u+v|^2/3$ for every complex $u,v$.
+This is an individual row test: it requires only
+$\lambda_y\le2\tau_l$ for that pair $(y,l)$, and assumes neither a
+tracial environment nor commutation of $B$ with $I_H\otimes\tau$.
+
+Fix one Hermitian contraction $T$. The exact full trace pairing and
+energy-dual Cauchy–Schwarz give
+
+$$
+\begin{aligned}
+\operatorname{Tr}T(R-A)&=\operatorname{Re}\operatorname{Tr}C^\dagger TW,\\
+|\operatorname{Tr}T(R-A)|^2&\le\Delta D_T,\qquad
+D_T=\sum_{y,\alpha,l}k_{y,l}|(TW)_{y,\alpha,l}|^2.
+\end{aligned}
+\tag{978.7}
+$$
+
+The same $T$ acts on every row and every source column. Weighted
+Minkowski gives $\sqrt{D_T}\le\sqrt{S_U}+\sqrt{S_V}$, where
+$S_Z=\sum_{y,\alpha,l}k_{y,l}|(TZ)_{y,\alpha,l}|^2$ for $Z=U,V$.
+For the returned amplitude,
+
+$$
+S_V\le K\|TV\|_2^2\le K.
+\tag{978.8}
+$$
+
+For the source amplitude, put $a_0=3/4$ and $\beta=(K-a_0)/2$.
+The two bounds in (978.6) imply the affine majorant
+
+$$
+k_{y,l}\le a_0+\beta\frac{\lambda_y}{\tau_l}.
+\tag{978.9}
+$$
+
+Indeed its right side is at least $a_0$ below the threshold $2$ and
+at least $K$ above it. Substituting into the exact source sum yields
+
+$$
+\begin{aligned}
+S_U&\le a_0\sum_{\alpha,l}p_\alpha\tau_l
+             \|T(\psi_\alpha\otimes|l\rangle)\|^2\\
+&\quad+\beta\sum_y\lambda_y\sum_{\alpha,l}p_\alpha
+       |\langle v_y,T(\psi_\alpha\otimes|l\rangle)\rangle|^2\\
+&=a_0\operatorname{Tr}(AT^2)
+  +\beta\operatorname{Tr}\bigl(BT(P\otimes I_E)T\bigr)\\
+&\le a_0+\beta=\frac{K+3/4}{2}.
+\end{aligned}
+\tag{978.10}
+$$
+
+Here $T^2\preceq I$, $P\preceq I$, and
+$T(P\otimes I_E)T\preceq T^2\preceq I$, while
+$\operatorname{Tr}A=\operatorname{Tr}B=1$. The source factor $\tau_l$
+cancels the denominator in (978.9); the common contraction spends a
+total $B$-row budget of one. No inverse environmental eigenvalue,
+dimension factor, discarded row, or sign assumption on a column deficit
+remains. Optimizing this same Hermitian contraction in (978.7) proves
+the first inequality of (978.2). The inequality
+$(\sqrt a+\sqrt b)^2\le2(a+b)$ proves the second. The exact bound
+$1-\gamma<243/5000$ from the pinned §975 gives
+$K<10000/9757<41/40$, proving the rational bound. At $\Delta=0$,
+(978.7) makes every trace pairing zero.
+
+If $q_1=q_2$, combine the coincident poles: (978.3) becomes
+$E=(1+2I(r))|u+v|^2$, and set
+$k_{y,l}=(1+2I(r))^{-1}$ and $K=1$. The same scalar calculation and
+budgets apply. Zero eigenvalues of $P$ contribute zero source weight.
+All repeated spectral labels remain in the sums.
+
+For general $B,\tau$ of finite loss, let $\sigma=\operatorname{Tr}_H B$.
+Positivity places $B$ in $H\otimes\operatorname{supp}\sigma$, and finite
+loss places $P\otimes\tau$ in the support of $B$. Since $P$ has trace one,
+$\operatorname{supp}\tau\subseteq\operatorname{supp}\sigma$.
+On this environmental support set
+
+$$
+\tau_\varepsilon=(1-\varepsilon)\tau+\varepsilon\sigma,
+\qquad
+B_\varepsilon=(1-\varepsilon)B+\varepsilon(Q\otimes\sigma).
+$$
+
+Both $\tau_\varepsilon$ and $B_\varepsilon$ are faithful, and the actual
+marginals of $B_\varepsilon$ are still $Q,\sigma$. In the case
+$\sigma=\tau$, the environmental source stays fixed as well.
+Joint convexity of Umegaki relative entropy and
+$D(P\otimes\sigma\Vert Q\otimes\sigma)=D(P\Vert Q)$ give
+$0\le\Delta_\varepsilon\le(1-\varepsilon)\Delta$. Joint lower
+semicontinuity gives the converse bound on the limit inferior.
+Square-root continuity gives $R_\varepsilon\to R$, so (978.2) passes to
+the limit. $\square$
+
+**Corollary 978.2 (Optimizing the two column masses).** In the setting of
+Theorem 976.1, the coefficient of (T4) obeys
+
+$$
+c_g+Kc_b\le4+\frac{2(1-\gamma)}{\gamma}\min(m,r)
+\le4+\frac{m}{9}.
+$$
+
+Proof. Arithmetic and geometric mean comparison on the good masses
+gives $c_g+Kc_b\le4+(K-2)(m+r)+2K\sqrt{mr}$. For
+$z=\sqrt r$, complete the square in the last two terms:
+
+$$
+(K-2)(m+z^2)+2K\sqrt m\,z
+=\frac{4(K-1)}{2-K}m
+ -(2-K)\left(z-\frac{K\sqrt m}{2-K}\right)^2.
+$$
+
+Symmetry allows the smaller mass. The exact bound
+$1-\gamma<243/5000$ implies $2(1-\gamma)/\gamma<486/4757<1/9$.
+$\square$
+
+Theorem 978.1 covers the small-loss sector described at the end of §977.
+Its exact finite trace-dual proof is due to the independent Codex CLI
+research flight `6b1816c51895e85dc8cc8ed6`. The audit confirmed the
+energy weights, common contraction, affine coefficient and exact
+environmental cancellation. The simultaneous support regularization
+and Corollary 978.2 are subsequent calculations by the Theory owner.
+The unrestricted ordinary CPTP coefficient and sharpness remain open.
+
+## 追加锚（本行以下为增补区）

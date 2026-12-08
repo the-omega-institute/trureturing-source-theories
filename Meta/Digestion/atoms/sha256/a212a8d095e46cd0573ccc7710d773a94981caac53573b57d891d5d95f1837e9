@@ -1,0 +1,72 @@
+**Theorem 976.2 (All faithful retained spectra, G1–G2).** Retain
+(976.1)–(976.3), with any faithful qubit $Q$, without the retained-interval
+restriction. Fix any $k_c\ge1$ and now define
+$b=\mathbf1_{\{\tau<\lambda_{\max}(\tau)/k_c\}}$ and $m,r,c_g,c_b$
+as in (976.4). Set
+
+$$
+\begin{gathered}
+\rho_0=\sqrt{q_1/(2k_c)},\qquad \sigma_0=\sqrt{q_2/(2k_c)},\\
+I(t)=\int_0^\infty\frac{t^2\,dw}{(w+t)^2(1+w)}
+=\frac{t}{1-t}+\frac{t^2\log t}{(1-t)^2},\qquad I(1)=\tfrac12,\\
+F(t)=\frac{\log t}{t-1},\quad F(1)=1,\qquad
+J(s,t)=\frac{st(F(s)-F(t))}{t-s},\quad J(s,s)=I(s),\\
+G=\begin{pmatrix}
+1+2I(\rho_0)&\gamma_Q+2J(\rho_0,\sigma_0)\\
+\gamma_Q+2J(\rho_0,\sigma_0)&1+2I(\sigma_0)
+\end{pmatrix}.
+\end{gathered}
+\tag{976.21}
+$$
+
+For $q_1<q_2$ put $K_g=(1,1)G^{-1}(1,1)^{\mathsf T}$.
+For $q_1=q_2$, combine the poles and put
+$K_g=1/(1+2I(\rho_0))$. Then $0<K_g<K$ and
+
+$$
+\begin{aligned}
+\mathfrak e^2&\le(K_gc_g+Kc_b)\Delta, &&\text{(G1)}\\
+\mathfrak e^2&\le\min\left(4K,\,
+4K_g+2(K-K_g)(1+1/q_1)m\right)\Delta. &&\text{(G2)}
+\end{aligned}
+\tag{976.22}
+$$
+
+For every fixed finite faithful environment the coefficient in G1 is
+strictly less than $4K$. No uniform positive gap from $4K$ over varying
+spectra or dimensions is claimed. The conclusions include singular
+finite-loss $B$.
+
+*Proof.* For distinct retained eigenvalues, $0<\gamma_Q<1$.
+The bare matrix $G_0=\left(\begin{smallmatrix}1&\gamma_Q\\
+\gamma_Q&1\end{smallmatrix}\right)$ is positive definite.
+The two distinct functions $h_{\rho_0},h_{\sigma_0}$ are linearly
+independent, so their debt Gram is positive definite. Thus
+$G\succ G_0\succ0$ and
+
+$$
+0<(1,1)G^{-1}(1,1)^{\mathsf T}
+<(1,1)G_0^{-1}(1,1)^{\mathsf T}=K.
+$$
+
+Cauchy–Schwarz in the $G$ inner product gives $L\le K_g\mathcal E$
+at the reference poles. Simultaneous scaling and (976.9) extend it
+to every good finite row. The equal-pole formula follows directly
+from $\mathcal E=(1+2I(\rho_0))L$ before scaling.
+Consequently $\mathfrak a_g^2\le K_gE_g$ and
+$\mathfrak a_b^2\le KE_b$. The physical column argument (976.12)–(976.15)
+gives G1. Since $c_g+c_b\le4$, $c_b\le2(m+r)$ and $r\le m/q_1$,
+
+$$
+K_gc_g+Kc_b
+\le4K_g+2(K-K_g)(1+1/q_1)m,\qquad
+K_gc_g+Kc_b\le4K.
+$$
+
+This proves G2. At least one maximal environmental eigenvalue is good,
+so $m<1$, hence $c_g>0$ and
+$K_gc_g+Kc_b=K(c_g+c_b)-(K-K_g)c_g<4K$.
+The same $B_\epsilon$ limit as in Theorem 976.1 proves the singular case.
+In the retained interval with $k_c=1300$, (976.10) implies $K_g\le1$,
+recovering T4. $\square$
+

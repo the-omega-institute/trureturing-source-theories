@@ -1,0 +1,39 @@
+**Corollary 976.3 (Bare Gram and the all-faithful-qubit medium-loss sector).**
+For every faithful retained qubit $Q$ and all the physical data
+(976.1)–(976.3), including finite-loss singular $B$,
+
+$$
+\mathfrak a^2\le K\Delta,\qquad
+\mathfrak a^2\le2\ \Longrightarrow\
+\mathfrak e^2\le4\mathfrak a^2-(\mathfrak a^2)^2.
+\tag{976.23}
+$$
+
+In particular
+
+$$
+\Delta\ge1-\gamma_Q^2\quad\Longrightarrow\quad
+\mathfrak e^2\le4\Delta.
+\tag{976.24}
+$$
+
+When $Q=I_H/2$, this covers every finite loss, including zero.
+
+*Proof.* Sum the bare Gram bound (976.8) with its exact weights to get
+$\mathfrak a^2\le K\Delta$ for $B>0$; (976.20) passes it to singular
+finite-loss $B$. The normalized vectors that vectorize $M_0,M_1$ purify
+$A,R$, so (976.18) proves the second assertion. If $\Delta\ge1$ use
+$\mathfrak e\le2$. If $1-\gamma_Q^2\le\Delta<1$, faithfulness gives
+$0<\gamma_Q\le1$, hence $K\Delta<2$ and
+
+$$
+\mathfrak e^2\le4K\Delta-K^2\Delta^2\le4\Delta,
+\qquad \frac{4(K-1)}{K^2}=1-\gamma_Q^2.
+\tag{976.25}
+$$
+
+The last inequality follows by factoring
+$4K\Delta-K^2\Delta^2-4\Delta
+=K^2\Delta(1-\gamma_Q^2-\Delta)\le0$.
+It also holds at $\Delta=0$ when $K=1$. $\square$
+

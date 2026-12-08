@@ -1,0 +1,429 @@
+**Proposition 977.1 (A faithful physical missing-column deficit beyond the old ceiling).**
+There is a finite physical tuple satisfying Theorem 976.1 with
+$\operatorname{cond}(\tau)=10^8$, positive definite complex mixed $P$,
+nonzero coherences between environmental labels, and an aggregate bad
+input-column amplitude deficit
+
+$$
+\frac{52}{10^{15}}<\mathfrak a_b^2-E_b<\frac{53}{10^{15}}.
+\tag{977.1}
+$$
+
+It nevertheless lies in T3's exact coefficient-four sector.
+The deficit is a statement about the omitted input columns; it is
+not a global amplitude or trace counterexample.
+
+*Proof and physical construction.* In environmental block order set
+
+$$
+\begin{gathered}
+n=10000,\quad Z=2n^2+1,\quad t=1/100,\quad
+Q=\begin{pmatrix}1/4&0\\0&3/4\end{pmatrix},\\
+C_\pm=Q\pm\frac15\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+W=\begin{pmatrix}1&1/3\\-1/5&-1\end{pmatrix},\quad
+P=\begin{pmatrix}2/5&3/20+i/10\\3/20-i/10&3/5\end{pmatrix},\\
+\tau=\frac1Z\operatorname{diag}(n^2,n^2,1),\qquad
+B=\frac1Z\begin{pmatrix}
+n^2C_+&0&ntW\\0&n^2C_-&0\\ntW^*&0&Q
+\end{pmatrix}.
+\end{gathered}
+\tag{977.2}
+$$
+
+Since $\operatorname{Tr}W=0$ and $C_++C_-=2Q$, the actual marginals
+are exactly $\operatorname{Tr}_H B=\tau$ and
+$\operatorname{Tr}_E B=Q$. The eigenvalues of either $C_\pm$ are
+$(10\pm\sqrt{41})/20$, so $C_+\succ17I/100$ and $C_-\succ0$.
+Also $\|W\|_{\mathrm{op}}^2\le\|W\|_2^2=484/225<3$.
+The Schur complement of $n^2C_+$ in the first and third flags obeys
+
+$$
+Q-t^2W^*C_+^{-1}W\succ
+\left(\frac14-\frac3{1700}\right)I\succ0.
+\tag{977.3}
+$$
+
+The second flag is an independent positive block. Hence $B$ is faithful.
+Moreover $\det P=83/400>0$,
+$\det(P-I/4)=1/50>0$ with positive diagonal entries, so $P\succeq I/4$.
+It is complex Hermitian, genuinely mixed and noncommuting with $Q$.
+Here $m=1/Z$ and $r=m$, since the rare diagonal block of $B$ is $Q/Z$.
+
+To prove T3's condition without numerical matrix logarithms, pinch the
+environment. This channel fixes $A$, and relative-entropy data processing
+gives $\Delta\ge\Delta_{\rm pin}$. On the two large flags the
+perturbations are $X_\pm=\pm\sigma_x/5$ and their integrated linear
+terms cancel. Each conditional positive quadratic energy is at least
+
+$$
+\frac14\frac1{25}\int_0^\infty\frac{2\,ds}{(s+1)^3}
+=\frac1{100}.
+\tag{977.4}
+$$
+
+Indeed $P\succeq I/4$, $Q,C_\pm\preceq I$, and
+$X_\pm^2=I/25$; insert these bounds into
+$\int\operatorname{Tr}P G_Q X_\pm G_{C_\pm}X_\pm G_Q$.
+The rare pinched flag equals its reference. Consequently
+
+$$
+\Delta\ge\frac{2n^2}{100Z}>\frac9{1000},\qquad
+m=\frac1{200000001}<\frac87\left(\frac9{1000}\right)^2
+\le\frac87\Delta^2.
+\tag{977.5}
+$$
+
+Thus $\mathfrak e^2\le4\Delta$ despite the environmental condition
+number $10^8$. The model has no purity or reality restriction on $P$.
+
+It remains to establish the exact finite deficit (977.1).
+Only the coupled first and third flags are needed for the rare-column
+matrix functions; write $B_c$ for that rational $4\times4$ block and
+$S_b=(\sqrt{B_c})_{\rm rare,rare}$,
+$L_b=(\log B_c)_{\rm rare,rare}$.
+The rare diagonal block of $X=B-D$ is exactly zero. Its linear resolvent
+term vanishes, so its positive exact row energy is
+
+$$
+\begin{aligned}
+E_b&=m\operatorname{Tr}P\bigl(\log(mQ)-L_b\bigr),\\
+\mathfrak a_b^2&=2m-\sqrt m\operatorname{Tr}P
+\bigl(S_bQ^{-1/2}+Q^{-1/2}S_b\bigr).
+\end{aligned}
+\tag{977.6}
+$$
+
+The second identity uses the two column masses $m=r$ and the cross
+term in the squared Hilbert–Schmidt norm. The matrices paired with $P$
+in these traces are real symmetric, so its imaginary skew-symmetric
+part cancels exactly. All expressions are the finite physical ones.
+
+The integer multiple of the monic characteristic polynomial of $B_c$
+has coefficients, in descending powers,
+
+$$
+\begin{aligned}
+(&230400004608000034560000115200000144,\\
+&-115200002880000025920000100800000144,\\
+&8496000660836103051160985196902427,\\
+&-42442368751907202698476800,\quad39717492544000000).
+\end{aligned}
+\tag{977.7}
+$$
+
+Each interval $(L_i/10^{30},(L_i+1)/10^{30})$ contains exactly one
+root, and these are all four roots, where
+
+$$
+\begin{aligned}
+L_1&=1247151325513839846942,\\
+L_2&=3748419270885778627929,\\
+L_3&=89921893618563032065881624070,\\
+L_4&=410078103885866359034499963557.
+\end{aligned}
+\tag{977.8}
+$$
+
+The replay below verifies these rational root counts exactly, isolates
+the roots further to width at most $10^{-100}$, and reconstructs each
+spectral projector as
+$\prod_{j\ne i}(B_c-\lambda_jI)/(\lambda_i-\lambda_j)$.
+It encloses $\sqrt{B_c}$ and $\log B_c$ at 400 binary fractional bits
+using outward integer interval arithmetic. Square roots use integer
+`isqrt`. For logarithms, powers-of-two reduction gives $1\le z\le2$,
+and for $u=(z-1)/(z+1)\le1/3$ it uses
+
+$$
+\log z=2\sum_{j=0}^{149}\frac{u^{2j+1}}{2j+1}+\mathcal R,
+\qquad 0\le\mathcal R\le
+\frac{2(1/3)^{301}}{301(1-1/9)}.
+\tag{977.9}
+$$
+
+Exact evaluation of (977.6) then proves simultaneously
+
+$$
+\frac{7029}{10^{15}}<\mathfrak a_b^2<\frac{7030}{10^{15}},\qquad
+\frac{6976}{10^{15}}<E_b<\frac{6978}{10^{15}},\qquad
+\frac{52}{10^{15}}<\mathfrak a_b^2-E_b<\frac{53}{10^{15}}.
+\tag{977.10}
+$$
+
+The last enclosure is evaluated directly by interval subtraction;
+it is sharper than subtracting the two displayed coarse intervals.
+This proves (977.1). The omitted columns can have a positive amplitude
+deficit in aggregate, and Theorem 976.1 pays it using physical masses.
+$\square$
+
+*Executable exact replay for Proposition 977.1.* Save the following
+single code block as a Python file and run it with Python 3 and SymPy.
+It uses no floating-point input or numerical eigensolver, writes no
+files, and prints its rational root evidence and full final enclosures.
+The original worker certificate used the same 400-bit arithmetic and
+150-term logarithm series; this presentation adds the readable coarse
+root brackets and characteristic-polynomial assertions.
+
+```python
+"""XV §977: exact finite physical environmental-column certificate.
+
+Dependency: SymPy for rational matrices and exact real-root isolation.
+All matrix-function enclosures use outward integer fixed-point intervals.
+"""
+from fractions import Fraction as F
+from math import isqrt
+import json
+import sympy as sp
+
+BITS = 400
+SCALE = 1 << BITS
+
+
+def ceildiv(a, b):
+    return -((-a) // b)
+
+
+class IV:
+    """The closed interval [lo / SCALE, hi / SCALE]."""
+    __slots__ = ("lo", "hi")
+
+    def __init__(self, lo, hi=None):
+        self.lo = int(lo)
+        self.hi = int(lo if hi is None else hi)
+        assert self.lo <= self.hi
+
+    @classmethod
+    def rational(cls, q):
+        q = F(q)
+        return cls(q.numerator * SCALE // q.denominator,
+                   ceildiv(q.numerator * SCALE, q.denominator))
+
+    @classmethod
+    def enclose(cls, a, b):
+        a, b = F(a), F(b)
+        assert a <= b
+        return cls(a.numerator * SCALE // a.denominator,
+                   ceildiv(b.numerator * SCALE, b.denominator))
+
+    def __add__(self, other):
+        other = cv(other)
+        return IV(self.lo + other.lo, self.hi + other.hi)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return IV(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-cv(other))
+
+    def __rsub__(self, other):
+        return cv(other) + (-self)
+
+    def __mul__(self, other):
+        other = cv(other)
+        products = [a * b for a in (self.lo, self.hi)
+                    for b in (other.lo, other.hi)]
+        return IV(min(products) // SCALE, ceildiv(max(products), SCALE))
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        other = cv(other)
+        assert not other.lo <= 0 <= other.hi
+        quotients = [F(a * SCALE, b) for a in (self.lo, self.hi)
+                     for b in (other.lo, other.hi)]
+        low, high = min(quotients), max(quotients)
+        return IV(low.numerator // low.denominator,
+                  ceildiv(high.numerator, high.denominator))
+
+    def __rtruediv__(self, other):
+        return cv(other) / self
+
+    def sqrt(self):
+        assert self.lo >= 0
+        low = isqrt(self.lo * SCALE)
+        high = isqrt(self.hi * SCALE)
+        if high * high != self.hi * SCALE:
+            high += 1
+        return IV(low, high)
+
+    def lower(self):
+        return F(self.lo, SCALE)
+
+    def upper(self):
+        return F(self.hi, SCALE)
+
+    def record(self):
+        return {"lower_numerator": str(self.lo),
+                "upper_numerator": str(self.hi),
+                "common_denominator": str(SCALE)}
+
+
+def cv(value):
+    return value if isinstance(value, IV) else IV.rational(value)
+
+
+def atanh_log(q):
+    assert F(1) <= q <= F(2)
+    u = cv((q - 1) / (q + 1))
+    u2 = u * u
+    power, total = u, cv(0)
+    terms = 150
+    for j in range(terms):
+        total += power / (2 * j + 1)
+        power *= u2
+    tail = (2 * F(1, 3) ** (2 * terms + 1)
+            / ((2 * terms + 1) * (1 - F(1, 9))))
+    return 2 * total + IV.enclose(0, tail)
+
+
+LOG2 = atanh_log(F(2))
+
+
+def log_point(q):
+    q = F(q)
+    assert q > 0
+    k = q.numerator.bit_length() - q.denominator.bit_length()
+    power = F(2) ** k
+    if q < power:
+        k -= 1
+        power /= 2
+    if q >= 2 * power:
+        k += 1
+        power *= 2
+    z = q / power
+    assert 1 <= z < 2
+    return atanh_log(z) + k * LOG2
+
+
+def log_iv(interval):
+    low = log_point(interval.lower())
+    high = log_point(interval.upper())
+    return IV(low.lo, high.hi)
+
+
+def eye(n):
+    return [[cv(int(i == j)) for j in range(n)] for i in range(n)]
+
+
+def zero(n):
+    return [[cv(0) for _ in range(n)] for _ in range(n)]
+
+
+def mm(left, right):
+    return [[sum((left[i][k] * right[k][j] for k in range(len(right))),
+                 cv(0))
+             for j in range(len(right[0]))] for i in range(len(left))]
+
+
+def scale(matrix, scalar):
+    return [[entry * scalar for entry in row] for row in matrix]
+
+
+def add(left, right):
+    return [[a + b for a, b in zip(row, other)]
+            for row, other in zip(left, right)]
+
+
+def subtract_root(matrix, root):
+    return [[entry - root if i == j else entry
+             for j, entry in enumerate(row)] for i, row in enumerate(matrix)]
+
+
+def trace_prod(left, right):
+    return sum((left[i][j] * right[j][i]
+                for i in range(len(left)) for j in range(len(left))), cv(0))
+
+
+n = 10000
+Z = 2 * n * n + 1
+Q = sp.diag(sp.Rational(1, 4), sp.Rational(3, 4))
+Cplus = Q + sp.Matrix([[0, sp.Rational(1, 5)], [sp.Rational(1, 5), 0]])
+W = sp.Matrix([[1, sp.Rational(1, 3)], [-sp.Rational(1, 5), -1]])
+Bc = sp.BlockMatrix([
+    [n * n * Cplus, n * sp.Rational(1, 100) * W],
+    [n * sp.Rational(1, 100) * W.T, Q],
+]).as_explicit() / Z
+
+integer_poly = Bc.charpoly().as_poly().clear_denoms()[1]
+expected_coefficients = [
+    230400004608000034560000115200000144,
+    -115200002880000025920000100800000144,
+    8496000660836103051160985196902427,
+    -42442368751907202698476800,
+    39717492544000000,
+]
+assert [int(c) for c in integer_poly.all_coeffs()] == expected_coefficients
+bracket_lowers = [
+    1247151325513839846942,
+    3748419270885778627929,
+    89921893618563032065881624070,
+    410078103885866359034499963557,
+]
+for lower in bracket_lowers:
+    left = sp.Rational(lower, 10**30)
+    right = sp.Rational(lower + 1, 10**30)
+    assert integer_poly.eval(left) != 0 and integer_poly.eval(right) != 0
+    assert integer_poly.count_roots(left, right) == 1
+
+isolated = integer_poly.intervals(eps=sp.Rational(1, 10**100))
+assert len(isolated) == 4 and all(mult == 1 for _, mult in isolated)
+roots, root_evidence = [], []
+for index, ((lo, hi), multiplicity) in enumerate(isolated):
+    lo, hi = F(lo), F(hi)
+    assert 0 < lo <= hi and hi - lo <= F(1, 10**100)
+    assert F(bracket_lowers[index], 10**30) < lo
+    assert hi < F(bracket_lowers[index] + 1, 10**30)
+    roots.append(IV.enclose(lo, hi))
+    root_evidence.append({"lower": str(lo), "upper": str(hi),
+                          "multiplicity": multiplicity})
+assert all(roots[i].hi < roots[i + 1].lo for i in range(3))
+
+BB = [[cv(F(entry)) for entry in row] for row in Bc.tolist()]
+sqrtB, logB = zero(4), zero(4)
+for i, root in enumerate(roots):
+    projector, denominator = eye(4), cv(1)
+    for j, other in enumerate(roots):
+        if i != j:
+            projector = mm(projector, subtract_root(BB, other))
+            denominator *= root - other
+    projector = scale(projector, 1 / denominator)
+    sqrtB = add(sqrtB, scale(projector, root.sqrt()))
+    logB = add(logB, scale(projector, log_iv(root)))
+
+# Imaginary entries of the physical P cancel against real symmetric traces.
+Preal = [[cv(F(2, 5)), cv(F(3, 20))],
+         [cv(F(3, 20)), cv(F(3, 5))]]
+Sr = [[sqrtB[i + 2][j + 2] for j in range(2)] for i in range(2)]
+Lr = [[logB[i + 2][j + 2] for j in range(2)] for i in range(2)]
+Qih = [[cv(4).sqrt(), cv(0)], [cv(0), cv(F(4, 3)).sqrt()]]
+m = cv(F(1, Z))
+anticommutator = add(mm(Sr, Qih), mm(Qih, Sr))
+amplitude_bad = 2 * m - m.sqrt() * trace_prod(Preal, anticommutator)
+logD = [[log_point(F(1, 4 * Z)), cv(0)],
+        [cv(0), log_point(F(3, 4 * Z))]]
+energy_bad = m * trace_prod(Preal, add(logD, scale(Lr, -1)))
+deficit = amplitude_bad - energy_bad
+
+assert F(7029, 10**15) < amplitude_bad.lower()
+assert amplitude_bad.upper() < F(7030, 10**15)
+assert F(6976, 10**15) < energy_bad.lower()
+assert energy_bad.upper() < F(6978, 10**15)
+assert F(52, 10**15) < deficit.lower()
+assert deficit.upper() < F(53, 10**15)
+
+record = {
+    "status": "certified",
+    "arithmetic": "exact root isolation and outward integer intervals",
+    "bits": BITS,
+    "integer_characteristic_coefficients": expected_coefficients,
+    "isolated_eigenvalues": root_evidence,
+    "amplitude_bad_squared": amplitude_bad.record(),
+    "exact_quadratic_energy_bad": energy_bad.record(),
+    "bad_sector_amplitude_minus_energy": deficit.record(),
+    "scope": "finite physical column deficit; no global trace violation",
+}
+print(json.dumps(record, indent=2))
+print("ALL_FINITE_COLUMN_CERTIFICATE_CHECKS_PASSED")
+```
+
