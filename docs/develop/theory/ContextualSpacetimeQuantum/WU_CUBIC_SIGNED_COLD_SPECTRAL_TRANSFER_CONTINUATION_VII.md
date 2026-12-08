@@ -1988,3 +1988,684 @@ This supplement records the analytic proof and the exact Gibbs example.
 The full finite-temperature signed Wu positivity problem and its associated time condition remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 447. A localized quadratic charge removes every fast lower-slope condition
+
+This section continues §§443–446 at Theory revision
+`01fd7e78072581217084fc8e8f194e0451bec7eb`. The physical energy and sharp
+cap coefficient retain their attribution to Jinsong Wu, *Sharp Logarithmic
+Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+Remark 3.15, (3.54)–(3.55),
+[arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+The localization and reset proof below are repo-derived. They retain the
+original functional and the actual reduced marginal. In particular, no
+high/low spectral truncation of the physical density is used.
+
+The earlier restrictions on the smallest suffix temperature came from
+estimating active flips outside the thermal prefix. We instead include
+every active suffix site in a larger prefix. A localized entropy estimate
+allows that larger prefix to have temperatures of order $\mu\beta$.
+Its Gibbs product retains all simultaneous flips and their exact
+normalization.
+
+**Lemma 447.1 (signed root gap and localized quadratic-charge entropy).**
+Consider any finite signed-spin system in a chosen order, with an initial
+prefix $U$ and a complementary auxiliary factor $W$. For finite $t_i\ge0$
+put
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z_i=\operatorname{diag}(1,-1)_i,\qquad
+J_i=\left(\prod_{l<i:\,\varepsilon_{li}=-1}Z_l\right)e_i,
+\qquad Q_i=J_iJ_i^*,\qquad \varepsilon_{li}\in\{-1,1\},\\
+q_i=e^{-t_i},\qquad d_t=\frac{\operatorname{diag}(e^{-t},1)}{1+e^{-t}},
+\qquad D_U=\bigotimes_{i\in U}d_{t_i},\qquad G=\sqrt{D_U}.
+\end{gathered}
+\tag{447.1}
+$$
+
+For $0<\theta<1$ let $c_p=[2\theta(1-\theta)]^{-1}$ and use exactly
+
+$$
+\begin{aligned}
+w_i&=\operatorname{Tr}\rho Q_i,\\
+M_i&=\operatorname{Tr}(\rho^{1-\theta}J_i\rho^\theta J_i^*),\qquad
+M'_i=\operatorname{Tr}(\rho^\theta J_i\rho^{1-\theta}J_i^*),\\
+E_i(\rho)&=\frac{c_p}{1+q_i}
+ [w_i+q_i(1-w_i)-q_i^\theta M_i-q_i^{1-\theta}M'_i],\qquad
+E_U=\sum_{i\in U}E_i(\rho).
+\end{aligned}
+\tag{447.2}
+$$
+
+For any density $\rho$, including singular densities, define
+
+$$
+\begin{gathered}
+X=\sqrt\rho,\qquad V=\operatorname{Tr}_U[(G\otimes I)X]\ge0,
+\qquad Y=G\otimes V,\qquad Z=X-Y,\\
+h=\|Z\|_2^2,\qquad b_0=\operatorname{Tr}V^2=1-h,\qquad
+\tau=V^2/b_0,\\
+H_U(\rho)=\operatorname{Tr}\rho[\log\rho-\log(D_U\otimes I)],
+\qquad m_U=\max_{i\in U}t_i.
+\end{gathered}
+\tag{447.3}
+$$
+
+Products involving $\tau$ are zero if $b_0=0$. For the empty prefix set
+$m_U=h=E_U=0$, $D_U=1$, $V=X$, and $\tau=\rho$. Then
+
+$$
+E_i(\rho)\ge\frac{2}{1+q_i}
+ \|XJ_i-\sqrt{q_i}J_iX\|_2^2,\qquad h\le E_U,
+\tag{447.4}
+$$
+
+and the entropy estimate before bounding the potential is
+
+$$
+H_U(\rho)\le b_0\log b_0-b_0S(\tau)+3h
+                +\operatorname{Tr}Z^2[-\log(D_U\otimes I)].
+\tag{447.5}
+$$
+
+Here $S(A)=-\operatorname{Tr}A\log A$ for a density. The charge in
+(447.5) gives the bound
+$$
+H_U(\rho)\le b_0\log b_0-b_0 S(\tau)+\frac12\sum_{i\in U} t_i E_i(\rho)+C_{|U|}h ,
+\tag{447.6}
+$$
+where
+$$
+C_k=3+k(\log 2+2/e)
+\tag{447.7}
+$$
+suffices. These statements require no lower bound on the Gibbs spectrum
+and no sublinear-temperature hypothesis on $U$.
+
+**Proof.** Write
+$\Phi_\theta(x,y)=(x^\theta-y^\theta)(x^{1-\theta}-y^{1-\theta})$.
+For $x,y>0$, writing $x=re^z$, $y=re^{-z}$ gives
+
+$$
+\Phi_\theta(x,y)=2r[\cosh z-\cosh((2\theta-1)z)]
+ \ge4\theta(1-\theta)(\sqrt x-\sqrt y)^2.
+\tag{447.8}
+$$
+
+Indeed, for $0\le c\le1$, the power series gives
+$\cosh(cz)-1\le c^2(\cosh z-1)$. Continuity includes zero inputs.
+In an eigenbasis of $\rho$, (447.2) is the sum of
+$c_p\Phi_\theta(\lambda_a,q_i\lambda_b)|(J_i)_{ab}|^2/(1+q_i)$.
+This proves the first inequality in (447.4), including $\theta=1/2$,
+where it is an equality.
+
+For completeness, the signed projection argument of (441.4)–(441.5)
+does not use any temperature separation. On Hermitian matrices let
+$P_i$ project onto the kernel of $A\mapsto AJ_i-\sqrt{q_i}J_iA$.
+In the bit-$i$ block representation, with preceding sign string $B_i$,
+one has
+
+$$
+\begin{aligned}
+\|(1-P_i)A\|_2^2
+ &=\frac{\|A_{00}-\sqrt{q_i}B_iA_{11}B_i\|_2^2}{1+q_i}
+       +2\|A_{01}\|_2^2\\
+ &\le\frac{2}{1+q_i}\|AJ_i-\sqrt{q_i}J_iA\|_2^2.
+\end{aligned}
+\tag{447.9}
+$$
+
+These Hermitian orthogonal projections commute. To see this, complexify
+their ranges and group matrix units by their XOR $\delta=x\oplus y$.
+If $\delta_i=1$, $P_i$ vanishes on that block. Otherwise it projects
+the common bit onto
+$(\sqrt{q_i}\chi_i(\delta),1)/\sqrt{1+q_i}$, where
+$\chi_i(\delta)=(-1)^{\sum_{l<i:\varepsilon_{li}=-1}\delta_l}$.
+The surviving projections act on distinct common bits and preserve
+$\delta$. They preserve adjoints, so this computation restricts to the
+stated real Hermitian projections. Because $U$ is initial, their joint
+range is precisely $G\otimes\operatorname{Herm}(W)$. Its projection of
+$X$ is $Y$ from (447.3). The weighted partial trace $V$ is positive,
+and $1-\prod_U P_i\le\sum_U(1-P_i)$. Equations (447.8)–(447.9)
+give $h\le E_U$. Orthogonality gives $\operatorname{Tr}V^2=1-h$.
+In particular
+
+$$
+YJ_i=\sqrt{q_i}J_iY\quad(i\in U).
+\tag{447.10}
+$$
+
+The root entropy calculation is also valid without a spectrum floor.
+Let $f(x)=x^2\log x^2$ with $f(0)=f'(0)=0$. On $[0,1]$,
+$f''(x)=2\log x^2+6\le6$. Both $X$ and $Y$ are positive contractions:
+$\|X\|_2=1$ and $\|Y\|_2^2=b_0\le1$. Summing the scalar upper
+Taylor inequality in their two spectral bases yields
+
+$$
+\operatorname{Tr}f(X)\le\operatorname{Tr}f(Y)
+                         +\operatorname{Tr}f'(Y)Z+3h.
+\tag{447.11}
+$$
+
+In $f'(Y)$ the term $2G\otimes V(\log V^2+1)$ is orthogonal to
+$Z$. Its continuous value is used on the kernel of $V$. The other
+linear term is $2Y\log(D_U\otimes I)$. Since $Y$ commutes with
+$D_U\otimes I$, this term cancels the cross terms in
+$\operatorname{Tr}(Y+Z)^2\log(D_U\otimes I)$ exactly. Finally,
+
+$$
+\operatorname{Tr}f(Y)-\operatorname{Tr}Y^2\log(D_U\otimes I)
+ =\operatorname{Tr}V^2\log V^2=b_0\log b_0-b_0S(\tau).
+$$
+
+This proves (447.5). To localize its quadratic potential, use the exact
+physical identity
+
+$$
+-\log D_U=\sum_{i\in U}t_iQ_i+
+                         \sum_{i\in U}\log(1+q_i)I.
+\tag{447.12}
+$$
+
+Here and below a prefix operator is extended by the identity on $W$.
+Write $J_i=\left(\begin{smallmatrix}0&P_i\\0&0\end{smallmatrix}\right)$
+in the empty and occupied sectors and
+$Z=\left(\begin{smallmatrix}A&B\\ B^*&D'\end{smallmatrix}\right)$.
+The sign $P_i$ is unitary. Put $D''=P_iD'P_i^*$ and let $r_i$ be the
+quadratic form on the right of (447.4). By (447.10) calculate it on $Z$.
+Block multiplication gives
+$$
+\frac{r_i}{2}=\|B\|_2^2+\frac{1}{1+q_i}\|A-\sqrt{q_i}D''\|_2^2,
+\qquad
+\operatorname{Tr}Z^2Q_i=\|A\|_2^2+\|B\|_2^2 .
+$$
+Their difference is the quadratic form on $(A,D'')$ with matrix
+$\left(\begin{smallmatrix}q_i&\sqrt{q_i}\\ \sqrt{q_i}&-q_i
+\end{smallmatrix}\right)/(1+q_i)$.
+Its operator norm is $\sqrt{q_i/(1+q_i)}$ and
+$\|A\|_2^2+\|D''\|_2^2\le h$. Thus
+$$
+\operatorname{Tr}Z^2Q_i\le \frac12 E_i(\rho)
+                    +\sqrt{\frac{q_i}{1+q_i}}h .
+\tag{447.13}
+$$
+Since $t_ie^{-t_i/2}\le2/e$ and $\log(1+q_i)\le\log2$,
+summing in (447.12) proves (447.6)–(447.7). $\square$
+
+**Lemma 447.2 (adjacent signed permutation inside the suffix).**
+An arbitrary subset of a suffix $F$ can be moved to its beginning by
+adjacent permutations, together with diagonal unitaries on $F$, so that
+all literal signed jumps are transported to those for the new order,
+with their original labelled pair signs. The Gibbs product is
+transported exactly. Every jump and temperature in the original initial
+prefix $S$ is preserved. The original total deficit, actual reduced
+deficit, mutual information, thermal reset and fast energy gap are
+invariant under this simultaneous transport.
+
+**Proof.** Suppose adjacent labelled sites $i,j$ are in that order.
+For $\varepsilon_{ij}=+1$ no phase is needed. For
+$\varepsilon_{ij}=-1$, let $n_i=|1\rangle\langle1|_i$ and put
+$C_{ij}=(-1)^{n_in_j}$. Directly on the two-bit basis,
+
+$$
+C_{ij}e_iC_{ij}^*=e_iZ_j,\qquad
+C_{ij}e_jC_{ij}^*=Z_ie_j.
+\tag{447.14}
+$$
+
+The old jumps have the form $A_ie_i$ and $A_jZ_ie_j$, with the
+earlier sign factors $A_i,A_j$. Their conjugates are $A_iZ_je_i$
+and $A_je_j$, precisely the literal jumps with $j$ preceding $i$.
+All other jumps are unchanged: the phase is diagonal, and their flipped
+bits are elsewhere. The coordinate permutation then presents the tensor
+factors in the new order. Each phase commutes with every diagonal Gibbs
+factor. Restricting all swaps to $F$ gives a unitary $I_S\otimes W_F$
+and leaves the original $S$ initial. In particular,
+
+$$
+(I_S\otimes W_F)(D_S\otimes\rho_F)(I_S\otimes W_F)^*
+ =D_S\otimes W_F\rho_FW_F^*.
+\tag{447.15}
+$$
+
+Unitary invariance of powers, trace and entropy proves every claimed
+invariance, with coordinates and reference transported together.
+Iterating adjacent swaps proves the lemma. $\square$
+
+**Theorem 447.3 (actual cap-scale prefix reset without a fast lower slope).**
+Fix finite qubit dimensions and $K\Subset(1,\infty)$. Use ordinary
+matrix trace, natural logarithms, arbitrary literal pair signs as in
+(447.1), and their exact physical energy (447.2). Let
+$S=\{1,\ldots,k\}$ be the original initial prefix, possibly empty,
+and let $F$ be its nonempty suffix. Along a sequential family suppose
+only
+
+$$
+\begin{gathered}
+p\in K,\qquad\theta=1/p,\qquad\mu=\min(\theta,1-\theta),\qquad
+c_p=[2\theta(1-\theta)]^{-1},\\
+0\le t_i\le T=o(\beta)\quad(i\in S),\qquad
+0\le t_j\le\beta\quad(j\in F),\qquad
+\beta=\max_{j\in F}t_j\longrightarrow\infty,\\
+D_S=\bigotimes_{i\in S}d_{t_i},\qquad
+D_F=\bigotimes_{j\in F}d_{t_j},\qquad
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta},\\
+g=\frac{(1-e^{-\theta\beta})(1-e^{-(1-\theta)\beta})}{1-e^{-\beta}},
+\qquad\alpha=\frac{c_pg}{\beta},\\
+\Delta(\rho)=\sum_iE_i(\rho)-\alpha D(\rho\Vert D_S\otimes D_F)
+                \le\eta_\beta a,\qquad\eta_\beta\to0.
+\end{gathered}
+\tag{447.16}
+$$
+
+Here $D_S=1$ if $S$ is empty, and the densities $\rho$ may have any
+rank. There is no condition on $t_{\min}=\min_Ft_j$, and no relation
+between $T=o(\beta)$ and the individual suffix temperatures.
+
+For the actual marginal $\sigma=\rho_F$, factor the original jumps as
+$J_j=P_j^S\otimes J_j^F$ and define
+
+$$
+\begin{gathered}
+\Delta_F(\sigma)=\sum_{j\in F}E_j^F(\sigma)
+                          -\alpha D(\sigma\Vert D_F),\qquad
+T_S\rho=D_S\otimes\sigma,\\
+D_s=D(\rho_S\Vert D_S),\qquad I=I(S:F)_\rho,\qquad
+H_F=\sum_{j\in F}[E_j(\rho)-E_j(T_S\rho)].
+\end{gathered}
+\tag{447.17}
+$$
+
+The reduced energies use exactly $J_j^F$ and the same actual
+$\beta,g,\alpha,D_F$. Then
+
+$$
+\begin{gathered}
+E_S=o(a),\qquad D_s=o(\beta a),\qquad I=o(\beta a),\qquad H_F=o(a),\\
+\Delta=o(a),\qquad\Delta_F(\sigma)=o(a),\qquad
+\mathfrak R_S:=\Delta-\Delta_F(\sigma)=o(a),\\
+\|\rho-D_S\otimes D_F\|_1\longrightarrow0,\qquad
+\|\sigma-D_F\|_1\longrightarrow0.
+\end{gathered}
+\tag{447.18}
+$$
+
+If $t_{\min}\to\infty$, the actual $\sigma$ consequently converges
+to the fully occupied line. All conclusions are sequentially uniform
+for the fixed dimensions and $K$, all literal signs and all ranks,
+including $p=2$.
+
+**Proof.** Choose $\epsilon>0$ with
+$\theta,1-\theta,\mu\ge\epsilon$ on $K$. Thus
+$a=A_\beta e^{-\mu\beta}$ with $1\le A_\beta\le2$,
+$g\to1$ uniformly, and
+$\epsilon\beta-\log2\le\log(1/a)\le\beta/2$.
+
+*Absorb every active site into a thermal prefix.* Define the moving sets
+
+$$
+\mathcal C=\{j\in F:t_j\le\mu\beta+\log\beta\},\qquad
+U=S\cup\mathcal C,\qquad W=F\setminus\mathcal C.
+\tag{447.19}
+$$
+
+The actual cap site belongs to $W$ eventually, since $\mu\le1/2$;
+hence $W\ne\varnothing$. By Lemma 447.2 we may order the factors as
+$S,\mathcal C,W$, preserving the original $S$ and every quantity in
+(447.17). In this order $U$ is initial, and
+
+$$
+m_U\le\mu\beta+\log\beta\quad\hbox{eventually},\qquad
+q_j<e^{-\mu\beta}/\beta\le a/\beta\quad(j\in W).
+\tag{447.20}
+$$
+
+The first bound also includes the original $S$, because $T=o(\beta)$.
+Using $h\le E_U$, set $A_U=m_U/2+C_{|U|}$. As the number of sites is fixed,
+
+$$
+c_p\mu=\frac1{2(1-\mu)}\le1,\qquad
+\limsup\alpha A_U\le\frac12,
+\qquad 1-\alpha A_U\ge\frac14\quad\hbox{eventually}.
+\tag{447.21}
+$$
+
+This positive margin is independent of the possibly exponentially
+small least eigenvalue of $D_U$.
+
+*Exact residual fields and the first cap-scale bootstrap.* Put
+$v_j=\beta-t_j$, $d_j=v_j/\beta$ on $W$. Expanding the physical
+relative entropy, just as in (445.21), gives exactly
+
+$$
+\begin{aligned}
+\Delta&=E_U-\alpha H_U(\rho)+\sum_{j\in W}R_j,\\
+R_j/c_p&=\left[gd_j+1-g-\frac{2q_j}{1+q_j}\right]w_j
+ +\frac{q_j}{1+q_j}-\frac g\beta\log(1+q_j)
+ -\frac{q_j^\theta M_j+q_j^{1-\theta}M'_j}{1+q_j},\\
+1-g&=\frac{a-2e^{-\beta}}{1-e^{-\beta}}\ge0.
+\end{aligned}
+\tag{447.22}
+$$
+
+All powers here are those of the actual full density; no compression
+or substitute density appears. Apply Lemma 447.1 for $U$ and use
+$b_0\log b_0\le0$ to obtain
+
+$$
+\Delta\ge\frac14E_U+\alpha b_0S(\tau)+\sum_{j\in W}R_j.
+\tag{447.23}
+$$
+
+Compression concavity and trace Hölder give
+$M_j\le w_j^{1-\theta}(1-w_j)^\theta$ and
+$M'_j\le w_j^\theta(1-w_j)^{1-\theta}$.
+For $d_j>0$, retain a fixed fraction of $gd_jw_j$ in (447.22)
+and apply scalar Young to the two mixed terms. The two error powers
+are $(1-\theta)/\theta$ and $\theta/(1-\theta)$, giving, for a fixed
+$N$ uniform on $K$,
+
+$$
+R_j\ge c d_jw_j-Cq_j(1+d_j^{-N}).
+\tag{447.24}
+$$
+
+The omitted negative denominator field is at most $2q_j$, and the
+partition-logarithm loss is $O(q_j/\beta)$, so both are included in
+this bound. If $d_j\ge1/4$ its error is $O(a/\beta)$. If
+$d_j<1/4$ and $v_j\ge1$, it is at most
+$Ce^{-3\beta/4}(1+\beta^N)=o(a)$. If $v_j\le1$, use (447.22)
+directly: $q_j\le e e^{-\beta}=o(a)$, the mixed coefficients are
+$O(a)$, and $R_j=c_pgd_jw_j+O(a)$. Consequently
+
+$$
+\sum_{j\in W}R_j\ge c\sum_{j\in W}d_jw_j-Ca.
+\tag{447.25}
+$$
+
+Equations (447.16), (447.23)–(447.25) imply
+
+$$
+E_U+h=O(a),\qquad \sum_{j\in W}d_jw_j=O(a),\qquad
+S(\tau)=O(\beta a).
+\tag{447.26}
+$$
+
+Indeed $h\le E_U$ makes $b_0\to1$, justifying the last bound.
+Entropy inversion gives $z_\tau=1-\lambda_{\max}(\tau)=O(a)$:
+first $S(\tau)\ge-\log\lambda_{\max}(\tau)$ implies
+$z_\tau\to0$ and $z_\tau=O(\beta a)$; then
+$S(\tau)\ge z_\tau\log(1/z_\tau)$ and
+$\log(1/a)\ge\epsilon\beta-\log2$ give the stated rate.
+The top eigenline $P=|\xi\rangle\langle\xi|$ of $\tau$ is therefore
+eventually simple. Since $V\ge0$ and $\operatorname{Tr}V^2=1-h$,
+its largest eigenvalue is $1-O(a)$ and
+
+$$
+\|X-G\otimes P\|_2=O(\sqrt a),\qquad
+\|\rho-D_U\otimes P\|_1=O(\sqrt a).
+\tag{447.27}
+$$
+
+The trace-norm bound follows from
+$\|A^2-B^2\|_1\le(\|A\|_2+\|B\|_2)\|A-B\|_2$.
+No eigenvalue of the physical $\rho$ has been split or truncated.
+
+*Refine at the true cap.* Refine any subsequence so that $\mathcal C$
+is fixed and, for every $j\in W$, either $v_j\to0$ (the set $N_0$)
+or $v_j\ge\delta_0>0$ (the set $N_+$). Finiteness permits a common
+$\delta_0$. On $N_+$, (447.24) now has error $o(a)$: it is
+$O(a/\beta)$ for $d_j\ge1/4$, and otherwise at most
+$Ce^{-3\beta/4}[1+(\beta/\delta_0)^N]$. Thus
+
+$$
+R_j\ge c d_jw_j-o(a)\qquad(j\in N_+).
+\tag{447.28}
+$$
+
+On $N_0$, factor the reordered literal jump as
+$J_j=P_j^U\otimes J_j^W$. At the reference $D_U\otimes P$ both
+directed mixed traces are exactly
+$|\langle\xi,J_j^W\xi\rangle|^2$, since
+
+$$
+\operatorname{Tr}D_U^{1-\theta}P_j^UD_U^\theta(P_j^U)^*
+ =\operatorname{Tr}D_U=1.
+\tag{447.29}
+$$
+
+The other ordering of the exponents has the same value. Positive
+matrix powers are uniformly continuous on fixed-dimensional positive
+contractions for exponents in $[\epsilon,1-\epsilon]$.
+Thus (447.27) replaces each actual mixed trace by this value with an
+$o(1)$ error, without a lower spectral bound for $D_U$. On $N_0$,
+the coefficients $q_j^\theta/a$ and $q_j^{1-\theta}/a$ are bounded,
+and, uniformly also for exponents crossing $1/2$,
+
+$$
+\frac{1-g}{a}\to1,\qquad \frac{q_j}{a}\to0,\qquad
+\frac{q_j^\theta+q_j^{1-\theta}}{a}\to1.
+\tag{447.30}
+$$
+
+Write $w_j^\xi=\langle\xi,Q_j^W\xi\rangle$. Equation (447.27)
+gives $w_j-w_j^\xi=o(1)$, and the two bit sectors give
+$|\langle\xi,J_j^W\xi\rangle|^2\le w_j^\xi(1-w_j^\xi)$.
+The exact field (447.22) therefore yields
+
+$$
+R_j\ge c_pgd_jw_j+c_pa(w_j^\xi)^2-o(a)
+\qquad(j\in N_0).
+\tag{447.31}
+$$
+
+This includes every exact cap site $t_j=\beta$. In particular no
+artificial cap or offset bounded away from zero has been substituted.
+Combining (447.23), (447.28) and (447.31) gives
+
+$$
+\begin{aligned}
+\Delta\ge{}&\tfrac14E_U+\alpha b_0S(\tau)
+  +c\sum_{j\in N_+}d_jw_j\\
+ &+\sum_{j\in N_0}[c_pgd_jw_j+c_pa(w_j^\xi)^2]-o(a).
+\end{aligned}
+\tag{447.32}
+$$
+
+Every displayed term is nonnegative. The upper bound in (447.16)
+forces $E_U=o(a)$, $S(\tau)=o(\beta a)$, $\Delta=o(a)$ and $w_j^\xi\to0$ on $N_0$.
+On $N_+$, the bootstrap gives
+$w_j\le C\beta a/\delta_0\to0$, and (447.27) gives
+$w_j^\xi\to0$ there as well. Since the empty-bit projections commute,
+
+$$
+1-|\langle1_W,\xi\rangle|^2\le\sum_{j\in W}w_j^\xi\to0.
+\tag{447.33}
+$$
+
+Thus $P\to|1_W\rangle\langle1_W|$. The Gibbs product $D_W$ has
+total empty-bit mass at most $\sum_Wq_j=O(a/\beta)$, so (447.27)
+gives $\|\rho-D_U\otimes D_W\|_1\to0$. Undo Lemma 447.2 to
+obtain both trace-norm assertions in (447.18). Each initial subsequence
+has the refinement used here, so the conclusions hold along the full
+family, including moving active sets and signs.
+
+*Return to the original slow prefix and rerun on the actual marginal.*
+Since every $E_i\ge0$ and the transport left $S$ untouched,
+$E_S\le E_U=o(a)$. Apply the original-prefix estimates (445.20),
+with the original independent $T=o(\beta)$, to get
+
+$$
+D_s\le C(1+T)E_S=o(\beta a),\qquad
+I\le E_S[\log(1/E_S)+C]=o(\beta a).
+\tag{447.34}
+$$
+
+These bounds concern the original density and its actual marginals.
+Their ingredients are the signed root projection on $S$, the scalar
+relative-entropy/Hellinger comparison, and the canonical purification
+$\operatorname{vec}\sqrt\rho$. Projection of its $SS'$ factor onto
+$\operatorname{vec}\sqrt{D_S}$ has failure probability $h_S\le E_S$;
+pinching bounds its $SS'$ entropy by
+$h_2(h_S)+h_S\log(d_S^2-1)$. In this purification the $S$ and $S'$
+marginal spectra coincide, giving $I(S:FF')=S(SS')$; data processing
+bounds the actual $I(S:F)$. For its asserted scale, write $E_S=au$,
+$u\to0$, and use $\log(1/a)=O(\beta)$ and $u\log(1/u)\to0$.
+The empty-prefix quantities are zero.
+
+For clarity the required fast energy comparison holds at the exact
+original signs. Twirl $S$ over its Pauli group. Each Pauli conjugates
+$P_j^S$ by a scalar sign, so joint concavity of each directed mixed
+trace shows that this twirl cannot increase $E_j$. The twirled density
+is $I_S/d_S\otimes\sigma$. The prefix mixed factor equals one for
+both $I_S/d_S$ and $D_S$, since each commutes with $P_j^S$.
+Their linear terms also agree. Hence
+
+$$
+E_j(\rho)\ge E_j(D_S\otimes\sigma)=E_j^F(\sigma),
+\qquad H_F\ge0.
+\tag{447.35}
+$$
+
+The exact entropy chain rule, with the physical reference unchanged,
+gives the original reset identity
+
+$$
+\Delta-\Delta_F(\sigma)=E_S-\alpha(D_s+I)+H_F.
+\tag{447.36}
+$$
+
+Consequently $\Delta_F(\sigma)\le\Delta+\alpha(D_s+I)=o(a)$.
+Apply the proof through (447.32) to this actual $\sigma$ with empty
+original prefix, the same suffix temperatures and actual cap, and the
+same $\beta,g,\alpha,D_F$. Its active sites are again moved first by
+suffix-only adjacent gauges. Every hypothesis of (447.19)–(447.32)
+still holds, with $D_S=1$ and no slow-prefix condition to check.
+That argument precedes and uses none of the reset conclusions; it gives
+$\Delta_F\ge-o(a)$. Thus $\Delta_F=o(a)$. Now (447.36) gives
+$\mathfrak R_S=o(a)$ and $H_F=o(a)$, proving (447.18). $\square$
+
+**Endpoint and scope.** The Gibbs example at the end of §446, with
+$t_1=t_2=\mu\beta/2$ and $t_3=\beta$, is included for every literal
+sign and every compact interior exponent, including $p=2$. Here the
+first two sites belong to $U$, and their exact two-bit Gibbs product
+retains the double-flip mass $q_1q_2/[(1+q_1)(1+q_2)]$ and its
+normalization. Nothing labels that mass an $o(a)$ residual debt.
+The same proof covers bounded suffix temperatures, zero parameters,
+arbitrarily small positive slopes and moving nonuniform scales.
+
+When suffix temperatures remain bounded, $D_F$ need not approach a pure
+state. Accordingly the unconditional conclusion is trace convergence to
+the actual $D_F$, with full occupation added only if $t_{\min}\to\infty$.
+The exact reduced spectral comparison below gives the applicable entropy
+and low-weight expansions. The general interior-exponent finite-temperature
+inequality (3.54) and its exact time condition remain open.
+
+The predecessor statements (443.2), (444.2), (445.13) and (446.3) all
+retain fast-temperature restrictions absent from (447.16). The signed
+root gap itself is inherited from (441.4)–(441.5); the new step is
+(447.5)–(447.13) and its use on the enlarged thermal prefix. Wu v1
+Remark 3.15 supplies the original problem and coefficient, rather than
+this asymptotic reset theorem. A targeted search of these theory
+predecessors and the local Wu library found no identical theorem;
+Independent Codex CLI and GPT Pro checked the signed permutation, actual
+cap estimate and reduced rerun. The local charge estimate (447.13) uses
+the two-sector calculation supplied in the independent audit.
+
+**Corollary 447.4 (Physical rare events and copies of the actual reset).**
+In the reordered coordinates let $U$ comprise the original prefix and the
+fast sites absorbed into the prefix in the preceding proof. Put
+$h=\|\sqrt\rho-\sqrt{D_U}\otimes V\|_2^2=o(a)$.
+For a projection $Q$ on $U$, lifted by the identity on the remaining
+sites, let $w=\operatorname{Tr}\rho Q$ and $d=\operatorname{Tr}D_U Q$.
+Then
+$$
+|w-d|\le 2\sqrt{dh}+h+hd .
+$$
+For a physical diagonal event, this statement holds in the original
+coordinates as well. In particular, two fast sites with
+$t_i=\mu\beta/2+O(1)$ have simultaneous empty-bit probability
+$q_1q_2/[(1+q_1)(1+q_2)]+o(a)$ in the actual fast marginal.
+
+For the original initial prefix $S$, put $h_S$ equal to its own squared
+root projection error. Then $h_S=o(a)$ and for every integer $N\ge1$
+and common channel $\Lambda_N$,
+$$
+\left\|\Lambda_N\bigl(\rho^{\otimes N}\bigr)-
+       \Lambda_N\bigl((D_S\otimes\rho_F)^{\otimes N}\bigr)\right\|_1
+\le \min\{2,4\sqrt{Nh_S}\}.
+$$
+Thus the error tends to zero uniformly over bounded $Na$.
+
+**Proof.** The square-root masses $\sqrt w$ and $\sqrt{(1-h)d}$
+are the Hilbert–Schmidt norms of $Q\sqrt\rho$ and
+$Q(\sqrt{D_U}\otimes V)$. Their difference is at most $\sqrt h$.
+Squaring and using $b_0=1-h$ gives the probability bound. The
+controlled-phase conjugations preserve diagonal occupation events. At the
+stated temperature the two physical empty-bit Gibbs probability is of
+order $a$, which makes every error term $o(a)$.
+
+For the original prefix let $Y_S=\sqrt{D_S}\otimes V_S$ and
+$\tau_S=V_S^2/(1-h_S)$. The normalized vectorizations of
+$\sqrt\rho$ and $Y_S/\sqrt{1-h_S}$ purify $\rho$ and
+$D_S\otimes\tau_S$, with inner product $\sqrt{1-h_S}$ by orthogonal
+projection. Their tensor powers give trace distance at most
+$2\sqrt{1-(1-h_S)^N}$. The same bound holds after the product of the
+channels that trace out $S$ and prepare $D_S$, which maps $\rho$ to
+$D_S\otimes\rho_F$ and fixes $D_S\otimes\tau_S$. Contractivity and the
+triangle inequality give the stated estimate. $\square$
+
+**Corollary 447.5 (Actual reduced spectrum and exact Gibbs entropy).**
+Let $b=\max\{a,\max_{j\in F}q_j\}$ and write the eigenvalues in
+decreasing order. Then
+$$
+\begin{gathered}
+\|\sqrt{\lambda(\sigma)}-\sqrt{\lambda(D_F)}\|_{\ell^2}=o(\sqrt a),\\
+1-\lambda_{\max}(\sigma)
+ =1-\lambda_{\max}(D_F)+o(\sqrt{ab}),\qquad
+S(\sigma)=S(D_F)+o(\beta\sqrt{ab}).
+\end{gathered}
+$$
+At the precision in the second line, the exact Gibbs tail can be
+replaced by $\sum_F q_j$ precisely when $b^3=o(a)$.
+
+**Proof.** In the actual empty-prefix rerun retain the positive
+$\alpha b_0 S(\tau)$ term through the refined cap estimate.
+It gives $S(\tau)=o(\beta a)$ and
+$1-\lambda_{\max}(\tau)=o(a)$ by the same entropy inversion.
+In these coordinates the remaining sites have total Gibbs tail
+$O(a/\beta)=o(a)$. The squared distance between the square-root
+spectra of $\tau$ and this remaining Gibbs density is $o(a)$,
+since both tails have that weight and their leading coordinates
+tend to one. Tensoring with the same active Gibbs factor preserves
+the square-root spectral distance before sorting. Sorting can only
+decrease it by the rearrangement inequality.
+The actual normalized product root $Y/\sqrt{b_0}$ differs from
+$\sqrt\sigma$ in Hilbert–Schmidt norm by $o(\sqrt a)$.
+Hoffman–Wielandt therefore proves the first line, also after undoing
+the physical permutation.
+
+Write $z,z_F$ for the two eigenvalue tails. The norm of their
+square-root tail vectors differs by $o(\sqrt a)$. As $z_F=O(b)$,
+both are $O(\sqrt b)$. Cauchy–Schwarz now bounds the sum of absolute
+differences of the tail eigenvalues by $o(\sqrt{ab})$. The top
+eigenvalue difference is bounded by this same sum. The classical
+finite-dimensional entropy continuity bound applied to the two
+spectra gives an error $o(\beta\sqrt{ab})$ because
+$\log(1/\sqrt{ab})=O(\beta)$.
+
+Finally, with $q_*=\max_Fq_j$, the exact Gibbs tail is
+$z_F=1-\prod_F(1+q_j)^{-1}$. The bounds
+$z_F\le\sum_Fq_j/(1+q_j)$ and the elementary finite-product expansion
+give
+$$
+\frac{q_*^2}{1+q_*}\le\sum_Fq_j-z_F\le C_F q_*^2.
+$$
+For $b=q_*$ their ratio to $\sqrt{ab}$ is comparable to
+$\sqrt{b^3/a}$. On the branch $b=a$ both ratios tend to zero.
+This proves the stated criterion. The exact Gibbs state with a fast
+site at $t=0$ can have a multiple top eigenvalue, which explains the
+use of eigenvalue tails at arbitrary temperatures. $\square$
+
+## 追加锚（本行以下为增补区）

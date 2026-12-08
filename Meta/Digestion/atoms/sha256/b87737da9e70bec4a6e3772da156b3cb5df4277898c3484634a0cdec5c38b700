@@ -1,0 +1,43 @@
+**Corollary 447.4 (Physical rare events and copies of the actual reset).**
+In the reordered coordinates let $U$ comprise the original prefix and the
+fast sites absorbed into the prefix in the preceding proof. Put
+$h=\|\sqrt\rho-\sqrt{D_U}\otimes V\|_2^2=o(a)$.
+For a projection $Q$ on $U$, lifted by the identity on the remaining
+sites, let $w=\operatorname{Tr}\rho Q$ and $d=\operatorname{Tr}D_U Q$.
+Then
+$$
+|w-d|\le 2\sqrt{dh}+h+hd .
+$$
+For a physical diagonal event, this statement holds in the original
+coordinates as well. In particular, two fast sites with
+$t_i=\mu\beta/2+O(1)$ have simultaneous empty-bit probability
+$q_1q_2/[(1+q_1)(1+q_2)]+o(a)$ in the actual fast marginal.
+
+For the original initial prefix $S$, put $h_S$ equal to its own squared
+root projection error. Then $h_S=o(a)$ and for every integer $N\ge1$
+and common channel $\Lambda_N$,
+$$
+\left\|\Lambda_N\bigl(\rho^{\otimes N}\bigr)-
+       \Lambda_N\bigl((D_S\otimes\rho_F)^{\otimes N}\bigr)\right\|_1
+\le \min\{2,4\sqrt{Nh_S}\}.
+$$
+Thus the error tends to zero uniformly over bounded $Na$.
+
+**Proof.** The square-root masses $\sqrt w$ and $\sqrt{(1-h)d}$
+are the Hilbert–Schmidt norms of $Q\sqrt\rho$ and
+$Q(\sqrt{D_U}\otimes V)$. Their difference is at most $\sqrt h$.
+Squaring and using $b_0=1-h$ gives the probability bound. The
+controlled-phase conjugations preserve diagonal occupation events. At the
+stated temperature the two physical empty-bit Gibbs probability is of
+order $a$, which makes every error term $o(a)$.
+
+For the original prefix let $Y_S=\sqrt{D_S}\otimes V_S$ and
+$\tau_S=V_S^2/(1-h_S)$. The normalized vectorizations of
+$\sqrt\rho$ and $Y_S/\sqrt{1-h_S}$ purify $\rho$ and
+$D_S\otimes\tau_S$, with inner product $\sqrt{1-h_S}$ by orthogonal
+projection. Their tensor powers give trace distance at most
+$2\sqrt{1-(1-h_S)^N}$. The same bound holds after the product of the
+channels that trace out $S$ and prepare $D_S$, which maps $\rho$ to
+$D_S\otimes\rho_F$ and fixes $D_S\otimes\tau_S$. Contractivity and the
+triangle inequality give the stated estimate. $\square$
+

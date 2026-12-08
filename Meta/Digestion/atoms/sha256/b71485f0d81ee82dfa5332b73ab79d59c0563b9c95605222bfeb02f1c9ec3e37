@@ -1,0 +1,19 @@
+## 447. A localized quadratic charge removes every fast lower-slope condition
+
+This section continues §§443–446 at Theory revision
+`01fd7e78072581217084fc8e8f194e0451bec7eb`. The physical energy and sharp
+cap coefficient retain their attribution to Jinsong Wu, *Sharp Logarithmic
+Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+Remark 3.15, (3.54)–(3.55),
+[arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+The localization and reset proof below are repo-derived. They retain the
+original functional and the actual reduced marginal. In particular, no
+high/low spectral truncation of the physical density is used.
+
+The earlier restrictions on the smallest suffix temperature came from
+estimating active flips outside the thermal prefix. We instead include
+every active suffix site in a larger prefix. A localized entropy estimate
+allows that larger prefix to have temperatures of order $\mu\beta$.
+Its Gibbs product retains all simultaneous flips and their exact
+normalization.
+

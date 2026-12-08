@@ -1,0 +1,185 @@
+**Lemma 447.1 (signed root gap and localized quadratic-charge entropy).**
+Consider any finite signed-spin system in a chosen order, with an initial
+prefix $U$ and a complementary auxiliary factor $W$. For finite $t_i\ge0$
+put
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z_i=\operatorname{diag}(1,-1)_i,\qquad
+J_i=\left(\prod_{l<i:\,\varepsilon_{li}=-1}Z_l\right)e_i,
+\qquad Q_i=J_iJ_i^*,\qquad \varepsilon_{li}\in\{-1,1\},\\
+q_i=e^{-t_i},\qquad d_t=\frac{\operatorname{diag}(e^{-t},1)}{1+e^{-t}},
+\qquad D_U=\bigotimes_{i\in U}d_{t_i},\qquad G=\sqrt{D_U}.
+\end{gathered}
+\tag{447.1}
+$$
+
+For $0<\theta<1$ let $c_p=[2\theta(1-\theta)]^{-1}$ and use exactly
+
+$$
+\begin{aligned}
+w_i&=\operatorname{Tr}\rho Q_i,\\
+M_i&=\operatorname{Tr}(\rho^{1-\theta}J_i\rho^\theta J_i^*),\qquad
+M'_i=\operatorname{Tr}(\rho^\theta J_i\rho^{1-\theta}J_i^*),\\
+E_i(\rho)&=\frac{c_p}{1+q_i}
+ [w_i+q_i(1-w_i)-q_i^\theta M_i-q_i^{1-\theta}M'_i],\qquad
+E_U=\sum_{i\in U}E_i(\rho).
+\end{aligned}
+\tag{447.2}
+$$
+
+For any density $\rho$, including singular densities, define
+
+$$
+\begin{gathered}
+X=\sqrt\rho,\qquad V=\operatorname{Tr}_U[(G\otimes I)X]\ge0,
+\qquad Y=G\otimes V,\qquad Z=X-Y,\\
+h=\|Z\|_2^2,\qquad b_0=\operatorname{Tr}V^2=1-h,\qquad
+\tau=V^2/b_0,\\
+H_U(\rho)=\operatorname{Tr}\rho[\log\rho-\log(D_U\otimes I)],
+\qquad m_U=\max_{i\in U}t_i.
+\end{gathered}
+\tag{447.3}
+$$
+
+Products involving $\tau$ are zero if $b_0=0$. For the empty prefix set
+$m_U=h=E_U=0$, $D_U=1$, $V=X$, and $\tau=\rho$. Then
+
+$$
+E_i(\rho)\ge\frac{2}{1+q_i}
+ \|XJ_i-\sqrt{q_i}J_iX\|_2^2,\qquad h\le E_U,
+\tag{447.4}
+$$
+
+and the entropy estimate before bounding the potential is
+
+$$
+H_U(\rho)\le b_0\log b_0-b_0S(\tau)+3h
+                +\operatorname{Tr}Z^2[-\log(D_U\otimes I)].
+\tag{447.5}
+$$
+
+Here $S(A)=-\operatorname{Tr}A\log A$ for a density. The charge in
+(447.5) gives the bound
+$$
+H_U(\rho)\le b_0\log b_0-b_0 S(\tau)+\frac12\sum_{i\in U} t_i E_i(\rho)+C_{|U|}h ,
+\tag{447.6}
+$$
+where
+$$
+C_k=3+k(\log 2+2/e)
+\tag{447.7}
+$$
+suffices. These statements require no lower bound on the Gibbs spectrum
+and no sublinear-temperature hypothesis on $U$.
+
+**Proof.** Write
+$\Phi_\theta(x,y)=(x^\theta-y^\theta)(x^{1-\theta}-y^{1-\theta})$.
+For $x,y>0$, writing $x=re^z$, $y=re^{-z}$ gives
+
+$$
+\Phi_\theta(x,y)=2r[\cosh z-\cosh((2\theta-1)z)]
+ \ge4\theta(1-\theta)(\sqrt x-\sqrt y)^2.
+\tag{447.8}
+$$
+
+Indeed, for $0\le c\le1$, the power series gives
+$\cosh(cz)-1\le c^2(\cosh z-1)$. Continuity includes zero inputs.
+In an eigenbasis of $\rho$, (447.2) is the sum of
+$c_p\Phi_\theta(\lambda_a,q_i\lambda_b)|(J_i)_{ab}|^2/(1+q_i)$.
+This proves the first inequality in (447.4), including $\theta=1/2$,
+where it is an equality.
+
+For completeness, the signed projection argument of (441.4)–(441.5)
+does not use any temperature separation. On Hermitian matrices let
+$P_i$ project onto the kernel of $A\mapsto AJ_i-\sqrt{q_i}J_iA$.
+In the bit-$i$ block representation, with preceding sign string $B_i$,
+one has
+
+$$
+\begin{aligned}
+\|(1-P_i)A\|_2^2
+ &=\frac{\|A_{00}-\sqrt{q_i}B_iA_{11}B_i\|_2^2}{1+q_i}
+       +2\|A_{01}\|_2^2\\
+ &\le\frac{2}{1+q_i}\|AJ_i-\sqrt{q_i}J_iA\|_2^2.
+\end{aligned}
+\tag{447.9}
+$$
+
+These Hermitian orthogonal projections commute. To see this, complexify
+their ranges and group matrix units by their XOR $\delta=x\oplus y$.
+If $\delta_i=1$, $P_i$ vanishes on that block. Otherwise it projects
+the common bit onto
+$(\sqrt{q_i}\chi_i(\delta),1)/\sqrt{1+q_i}$, where
+$\chi_i(\delta)=(-1)^{\sum_{l<i:\varepsilon_{li}=-1}\delta_l}$.
+The surviving projections act on distinct common bits and preserve
+$\delta$. They preserve adjoints, so this computation restricts to the
+stated real Hermitian projections. Because $U$ is initial, their joint
+range is precisely $G\otimes\operatorname{Herm}(W)$. Its projection of
+$X$ is $Y$ from (447.3). The weighted partial trace $V$ is positive,
+and $1-\prod_U P_i\le\sum_U(1-P_i)$. Equations (447.8)–(447.9)
+give $h\le E_U$. Orthogonality gives $\operatorname{Tr}V^2=1-h$.
+In particular
+
+$$
+YJ_i=\sqrt{q_i}J_iY\quad(i\in U).
+\tag{447.10}
+$$
+
+The root entropy calculation is also valid without a spectrum floor.
+Let $f(x)=x^2\log x^2$ with $f(0)=f'(0)=0$. On $[0,1]$,
+$f''(x)=2\log x^2+6\le6$. Both $X$ and $Y$ are positive contractions:
+$\|X\|_2=1$ and $\|Y\|_2^2=b_0\le1$. Summing the scalar upper
+Taylor inequality in their two spectral bases yields
+
+$$
+\operatorname{Tr}f(X)\le\operatorname{Tr}f(Y)
+                         +\operatorname{Tr}f'(Y)Z+3h.
+\tag{447.11}
+$$
+
+In $f'(Y)$ the term $2G\otimes V(\log V^2+1)$ is orthogonal to
+$Z$. Its continuous value is used on the kernel of $V$. The other
+linear term is $2Y\log(D_U\otimes I)$. Since $Y$ commutes with
+$D_U\otimes I$, this term cancels the cross terms in
+$\operatorname{Tr}(Y+Z)^2\log(D_U\otimes I)$ exactly. Finally,
+
+$$
+\operatorname{Tr}f(Y)-\operatorname{Tr}Y^2\log(D_U\otimes I)
+ =\operatorname{Tr}V^2\log V^2=b_0\log b_0-b_0S(\tau).
+$$
+
+This proves (447.5). To localize its quadratic potential, use the exact
+physical identity
+
+$$
+-\log D_U=\sum_{i\in U}t_iQ_i+
+                         \sum_{i\in U}\log(1+q_i)I.
+\tag{447.12}
+$$
+
+Here and below a prefix operator is extended by the identity on $W$.
+Write $J_i=\left(\begin{smallmatrix}0&P_i\\0&0\end{smallmatrix}\right)$
+in the empty and occupied sectors and
+$Z=\left(\begin{smallmatrix}A&B\\ B^*&D'\end{smallmatrix}\right)$.
+The sign $P_i$ is unitary. Put $D''=P_iD'P_i^*$ and let $r_i$ be the
+quadratic form on the right of (447.4). By (447.10) calculate it on $Z$.
+Block multiplication gives
+$$
+\frac{r_i}{2}=\|B\|_2^2+\frac{1}{1+q_i}\|A-\sqrt{q_i}D''\|_2^2,
+\qquad
+\operatorname{Tr}Z^2Q_i=\|A\|_2^2+\|B\|_2^2 .
+$$
+Their difference is the quadratic form on $(A,D'')$ with matrix
+$\left(\begin{smallmatrix}q_i&\sqrt{q_i}\\ \sqrt{q_i}&-q_i
+\end{smallmatrix}\right)/(1+q_i)$.
+Its operator norm is $\sqrt{q_i/(1+q_i)}$ and
+$\|A\|_2^2+\|D''\|_2^2\le h$. Thus
+$$
+\operatorname{Tr}Z^2Q_i\le \frac12 E_i(\rho)
+                    +\sqrt{\frac{q_i}{1+q_i}}h .
+\tag{447.13}
+$$
+Since $t_ie^{-t_i/2}\le2/e$ and $\log(1+q_i)\le\log2$,
+summing in (447.12) proves (447.6)–(447.7). $\square$
+

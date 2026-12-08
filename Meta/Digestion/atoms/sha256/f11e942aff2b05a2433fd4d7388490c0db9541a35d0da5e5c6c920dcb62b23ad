@@ -1,0 +1,313 @@
+**Theorem 447.3 (actual cap-scale prefix reset without a fast lower slope).**
+Fix finite qubit dimensions and $K\Subset(1,\infty)$. Use ordinary
+matrix trace, natural logarithms, arbitrary literal pair signs as in
+(447.1), and their exact physical energy (447.2). Let
+$S=\{1,\ldots,k\}$ be the original initial prefix, possibly empty,
+and let $F$ be its nonempty suffix. Along a sequential family suppose
+only
+
+$$
+\begin{gathered}
+p\in K,\qquad\theta=1/p,\qquad\mu=\min(\theta,1-\theta),\qquad
+c_p=[2\theta(1-\theta)]^{-1},\\
+0\le t_i\le T=o(\beta)\quad(i\in S),\qquad
+0\le t_j\le\beta\quad(j\in F),\qquad
+\beta=\max_{j\in F}t_j\longrightarrow\infty,\\
+D_S=\bigotimes_{i\in S}d_{t_i},\qquad
+D_F=\bigotimes_{j\in F}d_{t_j},\qquad
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta},\\
+g=\frac{(1-e^{-\theta\beta})(1-e^{-(1-\theta)\beta})}{1-e^{-\beta}},
+\qquad\alpha=\frac{c_pg}{\beta},\\
+\Delta(\rho)=\sum_iE_i(\rho)-\alpha D(\rho\Vert D_S\otimes D_F)
+                \le\eta_\beta a,\qquad\eta_\beta\to0.
+\end{gathered}
+\tag{447.16}
+$$
+
+Here $D_S=1$ if $S$ is empty, and the densities $\rho$ may have any
+rank. There is no condition on $t_{\min}=\min_Ft_j$, and no relation
+between $T=o(\beta)$ and the individual suffix temperatures.
+
+For the actual marginal $\sigma=\rho_F$, factor the original jumps as
+$J_j=P_j^S\otimes J_j^F$ and define
+
+$$
+\begin{gathered}
+\Delta_F(\sigma)=\sum_{j\in F}E_j^F(\sigma)
+                          -\alpha D(\sigma\Vert D_F),\qquad
+T_S\rho=D_S\otimes\sigma,\\
+D_s=D(\rho_S\Vert D_S),\qquad I=I(S:F)_\rho,\qquad
+H_F=\sum_{j\in F}[E_j(\rho)-E_j(T_S\rho)].
+\end{gathered}
+\tag{447.17}
+$$
+
+The reduced energies use exactly $J_j^F$ and the same actual
+$\beta,g,\alpha,D_F$. Then
+
+$$
+\begin{gathered}
+E_S=o(a),\qquad D_s=o(\beta a),\qquad I=o(\beta a),\qquad H_F=o(a),\\
+\Delta=o(a),\qquad\Delta_F(\sigma)=o(a),\qquad
+\mathfrak R_S:=\Delta-\Delta_F(\sigma)=o(a),\\
+\|\rho-D_S\otimes D_F\|_1\longrightarrow0,\qquad
+\|\sigma-D_F\|_1\longrightarrow0.
+\end{gathered}
+\tag{447.18}
+$$
+
+If $t_{\min}\to\infty$, the actual $\sigma$ consequently converges
+to the fully occupied line. All conclusions are sequentially uniform
+for the fixed dimensions and $K$, all literal signs and all ranks,
+including $p=2$.
+
+**Proof.** Choose $\epsilon>0$ with
+$\theta,1-\theta,\mu\ge\epsilon$ on $K$. Thus
+$a=A_\beta e^{-\mu\beta}$ with $1\le A_\beta\le2$,
+$g\to1$ uniformly, and
+$\epsilon\beta-\log2\le\log(1/a)\le\beta/2$.
+
+*Absorb every active site into a thermal prefix.* Define the moving sets
+
+$$
+\mathcal C=\{j\in F:t_j\le\mu\beta+\log\beta\},\qquad
+U=S\cup\mathcal C,\qquad W=F\setminus\mathcal C.
+\tag{447.19}
+$$
+
+The actual cap site belongs to $W$ eventually, since $\mu\le1/2$;
+hence $W\ne\varnothing$. By Lemma 447.2 we may order the factors as
+$S,\mathcal C,W$, preserving the original $S$ and every quantity in
+(447.17). In this order $U$ is initial, and
+
+$$
+m_U\le\mu\beta+\log\beta\quad\hbox{eventually},\qquad
+q_j<e^{-\mu\beta}/\beta\le a/\beta\quad(j\in W).
+\tag{447.20}
+$$
+
+The first bound also includes the original $S$, because $T=o(\beta)$.
+Using $h\le E_U$, set $A_U=m_U/2+C_{|U|}$. As the number of sites is fixed,
+
+$$
+c_p\mu=\frac1{2(1-\mu)}\le1,\qquad
+\limsup\alpha A_U\le\frac12,
+\qquad 1-\alpha A_U\ge\frac14\quad\hbox{eventually}.
+\tag{447.21}
+$$
+
+This positive margin is independent of the possibly exponentially
+small least eigenvalue of $D_U$.
+
+*Exact residual fields and the first cap-scale bootstrap.* Put
+$v_j=\beta-t_j$, $d_j=v_j/\beta$ on $W$. Expanding the physical
+relative entropy, just as in (445.21), gives exactly
+
+$$
+\begin{aligned}
+\Delta&=E_U-\alpha H_U(\rho)+\sum_{j\in W}R_j,\\
+R_j/c_p&=\left[gd_j+1-g-\frac{2q_j}{1+q_j}\right]w_j
+ +\frac{q_j}{1+q_j}-\frac g\beta\log(1+q_j)
+ -\frac{q_j^\theta M_j+q_j^{1-\theta}M'_j}{1+q_j},\\
+1-g&=\frac{a-2e^{-\beta}}{1-e^{-\beta}}\ge0.
+\end{aligned}
+\tag{447.22}
+$$
+
+All powers here are those of the actual full density; no compression
+or substitute density appears. Apply Lemma 447.1 for $U$ and use
+$b_0\log b_0\le0$ to obtain
+
+$$
+\Delta\ge\frac14E_U+\alpha b_0S(\tau)+\sum_{j\in W}R_j.
+\tag{447.23}
+$$
+
+Compression concavity and trace Hölder give
+$M_j\le w_j^{1-\theta}(1-w_j)^\theta$ and
+$M'_j\le w_j^\theta(1-w_j)^{1-\theta}$.
+For $d_j>0$, retain a fixed fraction of $gd_jw_j$ in (447.22)
+and apply scalar Young to the two mixed terms. The two error powers
+are $(1-\theta)/\theta$ and $\theta/(1-\theta)$, giving, for a fixed
+$N$ uniform on $K$,
+
+$$
+R_j\ge c d_jw_j-Cq_j(1+d_j^{-N}).
+\tag{447.24}
+$$
+
+The omitted negative denominator field is at most $2q_j$, and the
+partition-logarithm loss is $O(q_j/\beta)$, so both are included in
+this bound. If $d_j\ge1/4$ its error is $O(a/\beta)$. If
+$d_j<1/4$ and $v_j\ge1$, it is at most
+$Ce^{-3\beta/4}(1+\beta^N)=o(a)$. If $v_j\le1$, use (447.22)
+directly: $q_j\le e e^{-\beta}=o(a)$, the mixed coefficients are
+$O(a)$, and $R_j=c_pgd_jw_j+O(a)$. Consequently
+
+$$
+\sum_{j\in W}R_j\ge c\sum_{j\in W}d_jw_j-Ca.
+\tag{447.25}
+$$
+
+Equations (447.16), (447.23)–(447.25) imply
+
+$$
+E_U+h=O(a),\qquad \sum_{j\in W}d_jw_j=O(a),\qquad
+S(\tau)=O(\beta a).
+\tag{447.26}
+$$
+
+Indeed $h\le E_U$ makes $b_0\to1$, justifying the last bound.
+Entropy inversion gives $z_\tau=1-\lambda_{\max}(\tau)=O(a)$:
+first $S(\tau)\ge-\log\lambda_{\max}(\tau)$ implies
+$z_\tau\to0$ and $z_\tau=O(\beta a)$; then
+$S(\tau)\ge z_\tau\log(1/z_\tau)$ and
+$\log(1/a)\ge\epsilon\beta-\log2$ give the stated rate.
+The top eigenline $P=|\xi\rangle\langle\xi|$ of $\tau$ is therefore
+eventually simple. Since $V\ge0$ and $\operatorname{Tr}V^2=1-h$,
+its largest eigenvalue is $1-O(a)$ and
+
+$$
+\|X-G\otimes P\|_2=O(\sqrt a),\qquad
+\|\rho-D_U\otimes P\|_1=O(\sqrt a).
+\tag{447.27}
+$$
+
+The trace-norm bound follows from
+$\|A^2-B^2\|_1\le(\|A\|_2+\|B\|_2)\|A-B\|_2$.
+No eigenvalue of the physical $\rho$ has been split or truncated.
+
+*Refine at the true cap.* Refine any subsequence so that $\mathcal C$
+is fixed and, for every $j\in W$, either $v_j\to0$ (the set $N_0$)
+or $v_j\ge\delta_0>0$ (the set $N_+$). Finiteness permits a common
+$\delta_0$. On $N_+$, (447.24) now has error $o(a)$: it is
+$O(a/\beta)$ for $d_j\ge1/4$, and otherwise at most
+$Ce^{-3\beta/4}[1+(\beta/\delta_0)^N]$. Thus
+
+$$
+R_j\ge c d_jw_j-o(a)\qquad(j\in N_+).
+\tag{447.28}
+$$
+
+On $N_0$, factor the reordered literal jump as
+$J_j=P_j^U\otimes J_j^W$. At the reference $D_U\otimes P$ both
+directed mixed traces are exactly
+$|\langle\xi,J_j^W\xi\rangle|^2$, since
+
+$$
+\operatorname{Tr}D_U^{1-\theta}P_j^UD_U^\theta(P_j^U)^*
+ =\operatorname{Tr}D_U=1.
+\tag{447.29}
+$$
+
+The other ordering of the exponents has the same value. Positive
+matrix powers are uniformly continuous on fixed-dimensional positive
+contractions for exponents in $[\epsilon,1-\epsilon]$.
+Thus (447.27) replaces each actual mixed trace by this value with an
+$o(1)$ error, without a lower spectral bound for $D_U$. On $N_0$,
+the coefficients $q_j^\theta/a$ and $q_j^{1-\theta}/a$ are bounded,
+and, uniformly also for exponents crossing $1/2$,
+
+$$
+\frac{1-g}{a}\to1,\qquad \frac{q_j}{a}\to0,\qquad
+\frac{q_j^\theta+q_j^{1-\theta}}{a}\to1.
+\tag{447.30}
+$$
+
+Write $w_j^\xi=\langle\xi,Q_j^W\xi\rangle$. Equation (447.27)
+gives $w_j-w_j^\xi=o(1)$, and the two bit sectors give
+$|\langle\xi,J_j^W\xi\rangle|^2\le w_j^\xi(1-w_j^\xi)$.
+The exact field (447.22) therefore yields
+
+$$
+R_j\ge c_pgd_jw_j+c_pa(w_j^\xi)^2-o(a)
+\qquad(j\in N_0).
+\tag{447.31}
+$$
+
+This includes every exact cap site $t_j=\beta$. In particular no
+artificial cap or offset bounded away from zero has been substituted.
+Combining (447.23), (447.28) and (447.31) gives
+
+$$
+\begin{aligned}
+\Delta\ge{}&\tfrac14E_U+\alpha b_0S(\tau)
+  +c\sum_{j\in N_+}d_jw_j\\
+ &+\sum_{j\in N_0}[c_pgd_jw_j+c_pa(w_j^\xi)^2]-o(a).
+\end{aligned}
+\tag{447.32}
+$$
+
+Every displayed term is nonnegative. The upper bound in (447.16)
+forces $E_U=o(a)$, $S(\tau)=o(\beta a)$, $\Delta=o(a)$ and $w_j^\xi\to0$ on $N_0$.
+On $N_+$, the bootstrap gives
+$w_j\le C\beta a/\delta_0\to0$, and (447.27) gives
+$w_j^\xi\to0$ there as well. Since the empty-bit projections commute,
+
+$$
+1-|\langle1_W,\xi\rangle|^2\le\sum_{j\in W}w_j^\xi\to0.
+\tag{447.33}
+$$
+
+Thus $P\to|1_W\rangle\langle1_W|$. The Gibbs product $D_W$ has
+total empty-bit mass at most $\sum_Wq_j=O(a/\beta)$, so (447.27)
+gives $\|\rho-D_U\otimes D_W\|_1\to0$. Undo Lemma 447.2 to
+obtain both trace-norm assertions in (447.18). Each initial subsequence
+has the refinement used here, so the conclusions hold along the full
+family, including moving active sets and signs.
+
+*Return to the original slow prefix and rerun on the actual marginal.*
+Since every $E_i\ge0$ and the transport left $S$ untouched,
+$E_S\le E_U=o(a)$. Apply the original-prefix estimates (445.20),
+with the original independent $T=o(\beta)$, to get
+
+$$
+D_s\le C(1+T)E_S=o(\beta a),\qquad
+I\le E_S[\log(1/E_S)+C]=o(\beta a).
+\tag{447.34}
+$$
+
+These bounds concern the original density and its actual marginals.
+Their ingredients are the signed root projection on $S$, the scalar
+relative-entropy/Hellinger comparison, and the canonical purification
+$\operatorname{vec}\sqrt\rho$. Projection of its $SS'$ factor onto
+$\operatorname{vec}\sqrt{D_S}$ has failure probability $h_S\le E_S$;
+pinching bounds its $SS'$ entropy by
+$h_2(h_S)+h_S\log(d_S^2-1)$. In this purification the $S$ and $S'$
+marginal spectra coincide, giving $I(S:FF')=S(SS')$; data processing
+bounds the actual $I(S:F)$. For its asserted scale, write $E_S=au$,
+$u\to0$, and use $\log(1/a)=O(\beta)$ and $u\log(1/u)\to0$.
+The empty-prefix quantities are zero.
+
+For clarity the required fast energy comparison holds at the exact
+original signs. Twirl $S$ over its Pauli group. Each Pauli conjugates
+$P_j^S$ by a scalar sign, so joint concavity of each directed mixed
+trace shows that this twirl cannot increase $E_j$. The twirled density
+is $I_S/d_S\otimes\sigma$. The prefix mixed factor equals one for
+both $I_S/d_S$ and $D_S$, since each commutes with $P_j^S$.
+Their linear terms also agree. Hence
+
+$$
+E_j(\rho)\ge E_j(D_S\otimes\sigma)=E_j^F(\sigma),
+\qquad H_F\ge0.
+\tag{447.35}
+$$
+
+The exact entropy chain rule, with the physical reference unchanged,
+gives the original reset identity
+
+$$
+\Delta-\Delta_F(\sigma)=E_S-\alpha(D_s+I)+H_F.
+\tag{447.36}
+$$
+
+Consequently $\Delta_F(\sigma)\le\Delta+\alpha(D_s+I)=o(a)$.
+Apply the proof through (447.32) to this actual $\sigma$ with empty
+original prefix, the same suffix temperatures and actual cap, and the
+same $\beta,g,\alpha,D_F$. Its active sites are again moved first by
+suffix-only adjacent gauges. Every hypothesis of (447.19)–(447.32)
+still holds, with $D_S=1$ and no slow-prefix condition to check.
+That argument precedes and uses none of the reset conclusions; it gives
+$\Delta_F\ge-o(a)$. Thus $\Delta_F=o(a)$. Now (447.36) gives
+$\mathfrak R_S=o(a)$ and $H_F=o(a)$, proving (447.18). $\square$
+
