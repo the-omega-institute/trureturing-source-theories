@@ -1,0 +1,97 @@
+**Theorem 942.1 (Source bridge, exact loss and coefficient six).** The map
+$$
+ \Phi(X)=\sqrt T\,\mathcal E(X)\sqrt T
+$$
+is CPTP, and
+$$
+ \mathcal E(T)=I,\qquad R=\Phi(R_0),\qquad
+ \Delta=x+J,\qquad x,J\ge0. \tag{942.1}
+$$
+At every loss, including zero,
+$$
+ e\le\min\{2,\,2\sqrt{1-e^{-J}}+\sqrt{2x}\}
+ \le\sqrt{6\Delta}. \tag{942.2}
+$$
+Consequently $e^2/\Delta\le6$ whenever $\Delta>0$.
+For every integer $N\ge1$ and every CPTP map $\Lambda_N$ on the joint $N$-copy input,
+the same-channel comparison satisfies
+$$
+\begin{aligned}
+ d_N(\Lambda_N)
+ &:=\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1\\
+ &\le\min\{2,\,2\sqrt{1-e^{-NJ}}+\sqrt{2Nx}\}
+ \le\sqrt{6N\Delta}. \tag{942.3}
+\end{aligned}
+$$
+Here $R^{\otimes N}$ is precisely the ordinary Petz return of $P^{\otimes N}$
+for reference $B^{\otimes N}$ and the retained partial trace; its entropy loss is $N\Delta$.
+
+*Proof.* A pinching is self-adjoint for the trace pairing and a bimodule map
+over its fixed algebra. In particular $B_0^{-1/2}$ lies in that algebra, giving
+$\mathcal E(T)=B_0^{-1/2}\mathcal E(B)B_0^{-1/2}=I$.
+Complete positivity of $\Phi$ is immediate, and for every matrix $X$,
+$$
+ \operatorname{Tr}\Phi(X)
+ =\operatorname{Tr}T\mathcal E(X)
+ =\operatorname{Tr}\mathcal E(T)X=\operatorname{Tr}X.
+$$
+Also $\mathcal E(R_0)=R_0$. The assumed commutation gives
+$\sqrt B=\sqrt T\sqrt{B_0}=\sqrt{B_0}\sqrt T$, so the ordinary return is exactly
+$$
+ R=\sqrt T\bigl[\sqrt{B_0}
+       (Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt{B_0}\bigr]\sqrt T
+   =\sqrt T R_0\sqrt T=\Phi(R_0).
+$$
+This calculation uses neither $[P,Q]=0$ nor $[R_0,T]=0$.
+
+For singular $P$, positivity and $\operatorname{Tr}_E A=P$ imply
+$\operatorname{supp}A\subseteq\operatorname{supp}P\otimes H_E
+=\operatorname{supp}R_0$: for $v\in\ker P$, the nonnegative diagonal
+expectations of $A$ on $v\otimes H_E$ sum to zero, and positivity annihilates
+that whole subspace. Thus $x$ is finite. Entropy expressions use logarithms of
+$A,P,R_0$ on their supports, with $0\log0=0$.
+Commutation also gives $\log B=\log B_0+\log T$, while tensor logarithms give
+$$
+ D(A\Vert B_0)-D(P\Vert Q)=D(A\Vert P\otimes\tau)=x.
+$$
+Subtracting $\operatorname{Tr}A\log T$ proves the exact split.
+
+Since $A$ is fixed by $\mathcal E$,
+$\operatorname{Tr}AT=\operatorname{Tr}A\mathcal E(T)=1$.
+For the spectral resolution $T=\sum_k t_k F_k$, the numbers
+$w_k=\operatorname{Tr}AF_k\ge0$ sum to one and satisfy $\sum_k w_kt_k=1$.
+Scalar logarithmic Jensen gives $J=-\sum_k w_k\log t_k\ge0$.
+Exponential Jensen and Cauchy--Schwarz give
+$$
+ q:=\operatorname{Tr}A\sqrt T
+   =\sum_k w_k e^{(\log t_k)/2}
+   \ge e^{-J/2},\qquad q\le\sqrt{\sum_k w_kt_k}=1. \tag{942.4}
+$$
+Vectorizing $\sqrt A$ and $\sqrt T\sqrt A$ gives unit purifications of
+$A$ and $\Phi(A)=\sqrt T A\sqrt T$ with overlap $q$.
+The pure-state trace formula and partial-trace contraction therefore yield
+$$
+ \|A-\Phi(A)\|_1^2\le4(1-q^2)
+ \le4(1-e^{-J})\le4J. \tag{942.5}
+$$
+Contractivity of the CPTP map $\Phi$ and supported quantum Pinsker give
+$$
+ \|\Phi(A)-R\|_1
+ =\|\Phi(A)-\Phi(R_0)\|_1
+ \le\|A-R_0\|_1\le\sqrt{2x}.
+$$
+The triangle inequality proves the first part of (942.2), and
+$(2\sqrt J+\sqrt{2x})^2\le(4+2)(J+x)$ proves its second part.
+
+The ordinary return tensorizes by its displayed formula. For $N$ copies,
+the tensor purifications of $A^{\otimes N}$ and
+$\Phi^{\otimes N}(A^{\otimes N})$ have overlap $q^N$.
+Their reduced states are thus at distance at most
+$2\sqrt{1-q^{2N}}\le2\sqrt{1-e^{-NJ}}$.
+The remaining comparison to
+$\Phi^{\otimes N}(R_0^{\otimes N})=R^{\otimes N}$ is at most $\sqrt{2Nx}$
+by contraction and $D(A^{\otimes N}\Vert R_0^{\otimes N})=Nx$.
+Apply the triangle inequality, then contract both states by the same $\Lambda_N$.
+The trivial bound two and the preceding scalar Cauchy--Schwarz argument prove
+(942.3). No step divides by $x,J$ or $\Delta$. $\square$
+
