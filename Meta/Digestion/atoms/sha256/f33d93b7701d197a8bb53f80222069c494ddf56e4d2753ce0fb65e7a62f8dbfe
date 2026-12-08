@@ -1,0 +1,27 @@
+**Corollary 954.2 (Collective testing with both marginals fixed).**
+In the setting of Theorem 954.1, if $\eta\to0$ and $N\Delta\to\lambda>0$,
+
+$$
+\limsup T(A^{\otimes N},R^{\otimes N})\le\sqrt{1-e^{-c\lambda}}.
+\tag{954.9}
+$$
+
+If also $\delta\to0$, the sharp upper curve is
+$\sqrt{1-e^{-\lambda}}$. The two-qubit family (954.7) attains it with
+both exact marginals.
+
+*Proof.* Tensor the two purifications as in Theorem 953.1 and use
+(954.2). For (954.7) at fixed $\delta$, choose
+$t_N=\sqrt{\lambda/(N\mathcal E_\delta)}$. The exact loss comparison
+gives $N\Delta\to\lambda$. Each sign likelihood equals one. The squared
+conditional overlap in each sign is
+$1-b_\delta t_N^2+O_\delta(|t_N|^3)$. Thus the product overlap tends
+uniformly over all sign strings to
+$e^{-\lambda b_\delta/\mathcal E_\delta}$. The block formula (953.4)
+gives $\sqrt{1-e^{-\lambda b_\delta/\mathcal E_\delta}}$, attained by
+the conditional rank-one Helstrom test. For $\delta_j\downarrow0$,
+choose increasing $N_j$ so on each interval $N_j\le N<N_{j+1}$ all
+three of the loss scaling, the trace distance and $|t_N|$ approach
+their fixed-$\delta_j$ limits within $1/j$. Equations (954.7)–(954.8)
+then give the joint sharp limit. $\square$
+

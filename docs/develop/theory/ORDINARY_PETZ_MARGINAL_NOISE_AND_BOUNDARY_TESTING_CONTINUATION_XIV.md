@@ -774,3 +774,244 @@ and (953.3). The threshold choices can include the two reduced distances
 alongside the joint distance. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 954. Ordinary Petz with both marginals prescribed at retained dimension two
+
+Use the product-source setting of §952. Assume in addition that
+$\operatorname{Tr}_H B=\tau$, so that $B$ and $D=Q\otimes\tau$ have
+both marginals in common. Write $q_L\le q_H$ for the retained eigenvalues
+and $\delta=q_L/q_H$. The uppercase labels $L,H$ on retained indices
+refer to these eigenvalues. Environment indices below range over an
+arbitrary eigenbasis of the faithful state $\tau$.
+
+**Theorem 954.1 (Uniform gap and sharp collapsing-spectrum coefficient).**
+In the directional setting of (950.1)–(950.2), require both
+$\operatorname{Tr}_E V=0$ and $\operatorname{Tr}_H V=0$. There is an
+absolute $c<3/2$ such that $b\le c\mathcal E$ for every tuple. With an
+absolute $C$, for all sufficiently small $\delta>0$,
+
+$$
+b\le (1+C\rho(\delta))\mathcal E,
+\qquad
+\rho(\delta)=\sqrt\delta+(1+\log(1/\delta))^{-1/2}.
+\tag{954.1}
+$$
+
+In the finite setting (952.1), with $0<\eta\le1/2$, the corresponding
+bounds are
+
+$$
+\mathfrak a^2\le(c+C\eta)\Delta,
+\qquad
+\mathfrak a^2\le(1+C\rho(\delta)+C\eta)\Delta
+\quad\text{for sufficiently small }\delta.
+\tag{954.2}
+$$
+
+The full trace norm squared is at most $4\mathfrak a^2$. The limiting
+coefficients one for $\mathfrak a^2/\Delta$ and four for
+$\mathfrak e^2/\Delta$ in the joint regime $\eta,\delta\to0$ are sharp.
+All upper bounds allow arbitrary complex joint coherences, arbitrary
+source rank and arbitrary environmental dimension and spectrum.
+
+*Proof of the upper bounds.* Resolve $P$ into orthonormal eigenvectors
+$\psi_\alpha$ with probabilities $p_\alpha$. Fix $\alpha$ for a row
+calculation. For output $(i,r)$ and input $(j,l)$, formula (951.7) and
+the mixed Sylvester equation give the weighted reading coordinate
+
+$$
+c_{i,r;j,l}=
+\frac{\sqrt{p_\alpha}\,\psi_{\alpha j}V_{ir;jl}}
+ {\sqrt{q_j}(\sqrt{q_i\tau_r}+\sqrt{q_j\tau_l})}.
+\tag{954.3}
+$$
+
+For each row $(i,r,l)$ let $a=c_{i,r;i,l}$ and
+$z=c_{i,r;j,l}$ for $j\ne i$. Put $v=\sqrt{\tau_l/\tau_r}$,
+$w=\sqrt{q_j/q_i}v$, and $h_x(s)=x/(s+x)$. The exact reading
+contribution is $|a+z|^2$ and the loss contribution is
+
+$$
+E_i(r,l)=|a|^2+|z|^2+2\gamma_Q\operatorname{Re}(\bar a z)
+          +2\|a h_v+z h_w\|^2_{L^2(ds/(1+s))}.
+\tag{954.4}
+$$
+
+This is (951.2) at the actual output eigenvalue, with weight absorbed
+by (954.3). Sum over all indices and both retained outputs to recover
+$b$ and $\mathcal E$. With $S=\sum (|a|^2+|z|^2)$, the bare Gram term
+in (954.4) gives $(1-\gamma_Q)S\le\mathcal E$. Take $\delta$ small enough
+that $\gamma_Q\le1/2$. We then have
+
+$$
+b\le\mathcal E+2(1-\gamma_Q)\sum |az|.
+\tag{954.5}
+$$
+
+The large-eigenvalue row has the exact reverse relation
+
+$$
+ |a_H(r,l)z_H(r,l)|=\sqrt\delta\,|a_L(l,r)z_L(l,r)|.
+\tag{954.6}
+$$
+
+Indeed the two same-retained matrix entries have equal magnitude as
+$V_{Hr;Hl}=-V_{Lr;Ll}$ and $V$ is Hermitian. Their normalized denominator
+ratio contributes $\delta$ to (954.6). The cross-retained entry in the
+reverse row is the conjugate of the original one. Its square-root sum
+in (954.3) is identical and its input factor contributes
+$\delta^{-1/2}$. Multiplying leaves identical source factors and
+$\sqrt\delta$. This argument also covers zero source coordinates and
+$r=l$ by direct multiplication. Summing gives
+$\sum_{i=H}|az|\le\sqrt\delta\,S/2$.
+
+For the small-eigenvalue rows write $R=\delta^{-1/2}$ and $J=\log R$,
+so $w=Rv$. Take $J\ge4$. For rows with $v\ge e^{-J/2}$,
+$w/\max(1,v)\ge e^{J/2}$. On $[\max(1,v),w]$ we have $h_w\ge1/2$.
+Also, on the entire half-line above $\max(1,v)$,
+
+$$
+\int h_v(s)^2\frac{ds}{1+s}
+\le\frac{v^2}{2\max(1,v)^2}\le\frac12.
+$$
+
+The inequality $|x+y|^2\ge |y|^2/2-|x|^2$ bounds the last term of (954.4) using the length in measure
+$ds/(1+s)$ of the interval.
+
+$$
+ 2\|a h_v+z h_w\|^2
+ \ge \frac{|z|^2}{4}(J/2-\log2)-|a|^2.
+$$
+
+The bare Gram controls $|a|^2+|z|^2$ with factor at least $1/2$, so
+$(1+J)|z|^2\le C E_L(r,l)$ in this first set of rows. In the other set,
+$v<e^{-J/2}$, the reverse small-eigenvalue row has $v'=1/v>e^{J/2}$
+and obeys that bound for its coordinate $z'$. On $[1,e^{J/2}]$ we have
+$h_{v'}\ge1/2$ and $h_{Rv'}\le1$. Denoting this interval's measure by
+$M\ge J/2-\log2$, the reverse row debt is at least
+$M|a'|^2/4-2M|z'|^2$. Since $M\le J/2+1$ and $|a'|=|a|$, this yields
+$(1+J)|a|^2\le C E_L(l,r)$. Reversal is injective. Cauchy–Schwarz in the
+two sets gives $\sum_{i=L}|az|\le C\mathcal E/\sqrt{1+J}$. Together
+(954.5)–(954.6) prove (954.1).
+
+Choose $\delta_*>0$ so the coefficient in (954.1) is at most $5/4$
+for $\delta\le\delta_*$. On $[\delta_*,1]$, Theorem 951.2 gives
+$b\le 3\mathcal E/(2+\gamma(\delta_*))$, since $\gamma$ is increasing.
+The maximum of these two bounds is an absolute $c<3/2$. For the finite
+statements take $V=B-D$ in the same energy. The additive amplitude
+estimates in §952 give $\mathfrak a^2\le b+C\eta\mathcal E$. Use
+$\mathcal E\le(1+\eta)\Delta$ from (952.5) to obtain (954.2). Finally
+$\mathfrak e\le2\mathfrak a$ by (952.3).
+
+*Sharpness.* Take
+
+$$
+P=|L\rangle\langle L|,\quad \tau=I_2/2,\quad
+Q=\operatorname{diag}(\delta,1)/(1+\delta),\quad
+V=\tfrac12(Q^{1/2}\sigma_x Q^{1/2})\otimes\sigma_x.
+\tag{954.7}
+$$
+
+Both partial traces of $V$ vanish and $B=D+tV$ has radius $|t|$.
+In the environmental $\sigma_x$ basis, $A$ and $R$ have fair signs.
+The conditional vector for $R$ is
+$u(st)=\sqrt{Q+stQ^{1/2}\sigma_xQ^{1/2}}Q^{-1/2}|L\rangle$.
+It is real and has norm one because $\langle L|\sigma_x|L\rangle=0$.
+The mixed Sylvester derivative is
+$u'(0)=(0,(1+\sqrt\delta)^{-1})^{\mathsf T}$. Thus
+$b_\delta=(1+\sqrt\delta)^{-2}$ and the full trace derivative has norm
+$2\sqrt{b_\delta}$. By the same positive loss identity as (953.3),
+
+$$
+\mathcal E_\delta=\delta\int_0^\infty
+  \frac{ds}{(s+1)(s+\delta)^2}\longrightarrow1.
+\tag{954.8}
+$$
+
+Use $s=\delta x$ and the majorant $(1+x)^{-2}$. At each fixed $\delta$
+take $t$ sufficiently small that the actual quotients approach their
+directional values. A diagonal sequence has $\eta,\delta\to0$ and
+attains one and four, respectively. $\square$
+
+**Corollary 954.2 (Collective testing with both marginals fixed).**
+In the setting of Theorem 954.1, if $\eta\to0$ and $N\Delta\to\lambda>0$,
+
+$$
+\limsup T(A^{\otimes N},R^{\otimes N})\le\sqrt{1-e^{-c\lambda}}.
+\tag{954.9}
+$$
+
+If also $\delta\to0$, the sharp upper curve is
+$\sqrt{1-e^{-\lambda}}$. The two-qubit family (954.7) attains it with
+both exact marginals.
+
+*Proof.* Tensor the two purifications as in Theorem 953.1 and use
+(954.2). For (954.7) at fixed $\delta$, choose
+$t_N=\sqrt{\lambda/(N\mathcal E_\delta)}$. The exact loss comparison
+gives $N\Delta\to\lambda$. Each sign likelihood equals one. The squared
+conditional overlap in each sign is
+$1-b_\delta t_N^2+O_\delta(|t_N|^3)$. Thus the product overlap tends
+uniformly over all sign strings to
+$e^{-\lambda b_\delta/\mathcal E_\delta}$. The block formula (953.4)
+gives $\sqrt{1-e^{-\lambda b_\delta/\mathcal E_\delta}}$, attained by
+the conditional rank-one Helstrom test. For $\delta_j\downarrow0$,
+choose increasing $N_j$ so on each interval $N_j\le N<N_{j+1}$ all
+three of the loss scaling, the trace distance and $|t_N|$ approach
+their fixed-$\delta_j$ limits within $1/j$. Equations (954.7)–(954.8)
+then give the joint sharp limit. $\square$
+
+**Proposition 954.3 (A strict amplitude excess at finite spectra).**
+There are real two-qubit directions with both exact marginals and
+$b/\mathcal E>11/10$. In (954.1), the limit of the coefficient as
+$\delta\to0$ gives no global upper constant one for the amplitude.
+
+*Proof.* Normalize the weights $(10^{-4},1)$ and $(1,40000^2)$ to
+obtain $Q$ and $\tau$. Let $P$ project onto the normalization of
+$(1/2500,1)^{\mathsf T}$. In the environmental eigenbasis take
+$V_{00}=V_{11}=0$ and take the two off-diagonal environmental blocks
+$V_{01}=W$, $V_{10}=W^{\mathsf T}$, where
+
+$$
+W=\begin{pmatrix}-1&10/3\\-3/10&1\end{pmatrix}.
+$$
+
+The environmental placement gives $\operatorname{Tr}_E V=0$ and
+$\operatorname{Tr}W=0$ gives $\operatorname{Tr}_H V=0$.
+A positive joint reference results at sufficiently small $|t|$.
+For the computation use the unnormalized weights and vector in (954.3).
+Restoring their normalizations multiplies all coordinates by the same
+positive factor and leaves the quotient unchanged. With the raw
+coordinates, (954.4) gives
+
+$$
+\frac{7204}{10^{10}}<b_{\rm raw}<\frac{7205}{10^{10}},\qquad
+\frac{6443}{10^{10}}<\mathcal E_{\rm raw}<\frac{6444}{10^{10}}.
+\tag{954.10}
+$$
+
+These rational bounds can be computed as follows. In each of the four
+rows, write $v_i$ for the square root of its $i$-th input pole divided
+by the square root of its output eigenvalue. The Gram entry for
+$v_i=x$, $v_j=y$ is
+
+$$
+\begin{cases}
+2 & x=y=1,\\
+1-2x/(x-1)+2x^2\log(x)/(x-1)^2 & x=y\ne1,\\
+\displaystyle\frac{xy\log((y/x)^2)}{y^2-x^2}
+    +2xy\frac{F(x)-F(y)}{y-x} & x\ne y,
+\end{cases}
+\qquad F(x)=\frac{\log x}{x-1},\quad F(1)=1.
+$$
+
+Multiply by the two rational reading coordinates and sum.
+For (954.10), range-reduce each positive rational log argument by a
+power of two to $1\le x\le2$ and set $u=(x-1)/(x+1)$. Use the first
+32 terms of $2\sum_{j\ge0}u^{2j+1}/(2j+1)$ and bound the tail above by
+$2u^{65}/(65(1-u^2))$. Apply the same bound at $x=2$ to restore the
+removed powers of two. Interval addition with the signs of the rational
+coefficients gives the second interval in (954.10). The first interval
+uses the sum of squares of the rational row readings. The displayed
+intervals give the claimed strict inequality. $\square$
+
+## 追加锚（本行以下为增补区）
