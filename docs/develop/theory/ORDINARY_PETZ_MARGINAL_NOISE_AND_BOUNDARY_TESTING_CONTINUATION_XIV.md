@@ -1545,3 +1545,177 @@ retained eigenvector sources and apply the convexity bound of Theorem
 956.1. The case $m>n$ follows by swapping the two spaces. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 959. Qubit channel Grams and a quantitative obstruction at intermediate multiplicity
+
+Let $U$ be a $2m$ by $2n$ coisometry, $1\le m\le n$. Write its
+four $m$ by $n$ blocks as $A,B,C,D$ in row order, and let $\Gamma$ be
+their normalized row Gram,
+$\Gamma_{ij}=\operatorname{Tr}(U_i U_j^*)/m$ for $(U_i)=(A,B,C,D)$.
+For a two-qubit matrix indexed by $(a,b),(a',b')$, use
+$(\operatorname{Tr}_2\Gamma)_{a,a'}=\sum_b\Gamma_{(a,b),(a',b)}$ and
+$(\operatorname{Tr}_1\Gamma)_{b,b'}=\sum_a\Gamma_{(a,b),(a,b')}$. The
+constraints $UU^*=I_{2m}$ and $U^*U\preceq I_{2n}$ give
+
+$$
+\Gamma\succeq0,\qquad \operatorname{Tr}_2\Gamma=I_2,
+\qquad \operatorname{Tr}_1\Gamma\preceq(n/m)I_2.
+\tag{959.1}
+$$
+
+For the second relation on the marginals, the normalized block trace
+of $U^*U$ is the transpose of $\operatorname{Tr}_1\Gamma$, which
+preserves the positive semidefinite order. These conditions retain all
+four blocks of the trace-dual problem of §958.
+
+**Theorem 959.1 (Equal multiplicities at each fixed source).** In the
+physical setting of Theorem 956.1, the supremum of
+$\|L\|_1^2/\mathcal E$ at multiplicities $(k,k)$ equals that at $(1,1)$
+for every fixed retained density $P$, including mixed densities. For
+$n\ge2m$ the quotient at fixed $P$ is exactly
+$4m/(mf+ng)$ times the maximum of $\sum_{a,b}K_{ab}\Gamma_{ab}$
+over $\Gamma\succeq0$ with $\operatorname{Tr}_2\Gamma=I_2$.
+Here $K=R\mathbf E^{-1}R^{\mathsf T}$ uses all four entries of the
+scalar tangent, with $R$ defined in the proof.
+
+*Proof.* The energy and Sylvester scaling in (956.2) applies to any
+fixed $P$. Keep all four entries of each scalar tangent $C_j$ as the
+columns of a $4$ by $3$ matrix $R$. In the $Q$ eigenbasis a diagonal
+phase choice makes $P$ real, so $R$ and the positive definite energy
+matrix $\mathbf E$ are real. Set $K=R\mathbf E^{-1}R^{\mathsf T}$.
+The trace-duality argument of (956.3), now with all four blocks,
+gives the quotient supremum as
+$4\sup_{U\ \mathrm{unitary}}\sum_{a,b}K_{ab}\Gamma_{ab}$, with
+$m=n=k$. Since $\operatorname{Tr}\Gamma=2$, both marginals in (959.1)
+are the identity. Hence $\Gamma$ is the Choi matrix, in the output
+then input ordering, of a bistochastic qubit channel. Explicitly, a
+Gram factorization gives matrices $S_i\in M_2$ such that
+$\Gamma=\sum_i\operatorname{vec}(S_i)\operatorname{vec}(S_i)^*$,
+with $\sum_i S_i S_i^*=\sum_i S_i^*S_i=I_2$.
+
+Every such qubit channel is a convex combination of unitary channels.
+To recall the argument, its action on the traceless Hermitian matrices
+is a real $3$ by $3$ matrix in the Pauli basis. A real singular value
+decomposition, with determinant signs absorbed into the diagonal,
+reduces this action to a real diagonal by pre- and post-rotations in
+$\mathrm{SO}(3)$. Both rotations are implemented by conjugation by
+qubit unitaries. In the diagonal case the channel is a signed sum of
+conjugations by the four Pauli matrices, including the identity. Its
+coefficients are the inverse transform of the diagonal eigenvalues
+under the four Pauli sign patterns. In the Choi matrix these are
+coefficients of the orthogonal rank-one projections onto the four
+normalized Pauli vectorizations, with a common factor two. Choi
+positivity makes the coefficients nonnegative, and preservation of
+the identity makes their sum one. Undo the two rotations to obtain
+the unitary mixture for the original channel.
+
+In particular $\Gamma$ is a convex combination of the row Grams of
+scalar unitaries. The maximum of its linear objective is bounded by
+the scalar unitary maximum. Conversely, repeat any scalar direction
+as $W\otimes I_k$, which multiplies the trace norm by $k$ and the
+energy by $k^2$. This gives equality for equal multiplicities.
+
+For $n\ge2m$ the column inequality in (959.1) follows from positivity
+and $\operatorname{Tr}\Gamma=2$. The same trace-dual calculation,
+using coisometries and energy normalization $Z=mf+ng$ as in (958.3),
+gives the claimed expression as an upper bound. Choose an extreme
+maximizing Gram over $\operatorname{Tr}_2\Gamma=I_2$. It has rank at
+most two. If its rank were $r\ge3$, the real dimension $r^2$ of
+Hermitian perturbations on its support would exceed the four real
+row-marginal constraints. A nonzero perturbation in their kernel
+could be added and subtracted in small multiples, keeping positivity.
+Factor an optimal Gram of rank at most two as the row Gram of four
+vectors in $\mathbb C^2$. Arranged in two block rows they make a
+$2$ by $4$ coisometry because the row marginal is the identity.
+Tensor the blocks by $I_m$ and pad the columns to $n$. Its Gram is the
+optimal one, which gives an attaining direction by the ellipsoid
+calculation of §958. $\square$
+
+**Proposition 959.2 (A rank constraint beyond the row and column marginals).**
+Suppose $m\le n<2m$, and write the block rows of a coisometry as
+$(X,V)$ and $(Y,W)$. For $0<s<1$ set $p=1-s^2$ and let
+
+$$
+v_0=\frac{\|V\|_2^2}{m},\qquad
+w_0=\frac{\|W-sX\|_2^2}{m},\qquad
+\alpha=1+\sqrt{2/p}+s^2/p,\qquad \beta=(1+s)/p.
+$$
+
+Then every such coisometry satisfies
+
+$$
+ \alpha\sqrt{v_0}+\beta\sqrt{w_0}\ge\sqrt{2-n/m}.
+\tag{959.2}
+$$
+
+In particular $2(\alpha^2 v_0+\beta^2 w_0)\ge2-n/m$ is a necessary
+linear inequality in the normalized block Gram. It also applies after
+any common unitary rotation of the two retained block rows.
+
+*Proof.* The $2m$ by $n$ matrix $T$ with row blocks $X,Y/\sqrt p$ has
+rank at most $n$. Consequently
+$\|I-TT^*\|_2\ge\sqrt{2m-n}$. The coisometry identities give
+$XX^*=I-VV^*$, $XY^*=-VW^*$ and $YY^*=I-WW^*$. Every block is a
+contraction. The top diagonal defect of $TT^*$ has Hilbert–Schmidt
+norm at most $\|V\|_2$ and the two off-diagonal defects together have
+norm at most $\sqrt{2/p}\|V\|_2$. For the last diagonal block write
+
+$$
+ WW^*-s^2I=(WW^*-s^2XX^*)-s^2 VV^*.
+$$
+
+The norm of the first term is at most $(1+s)\|W-sX\|_2$. Combine the
+block estimates by the triangle inequality and divide by $\sqrt m$
+to obtain (959.2). The linear inequality follows from Cauchy–Schwarz.
+A unitary on the retained output preserves coisometry. $\square$
+
+**Corollary 959.3 (A strict gap for a positive three-block objective).**
+For $23/16\le n/m<2$, there is a positive definite real $3$ by $3$
+matrix $K_0$ for which maximization over (959.1) strictly exceeds
+maximization over physical coisometries. Its physical objective gap
+is at least $(2m-n)/(49m)$. Here the objective is the real pairing
+of $K_0$ with the first three blocks of $\Gamma$ in row order.
+
+*Proof.* Set $s=3/4$, $p=7/16$, $\rho=2/s=8/3$ and
+
+$$
+ K_0=\begin{pmatrix}19&-8/3&1\\-8/3&98/9&-8/3\\1&-8/3&1\end{pmatrix}.
+$$
+
+Its Schur complement at the last diagonal entry is
+$\operatorname{diag}(18,34/9)$. Define the nonnegative Gram quantities
+$P_1=\|A+C+\rho B\|_2^2/m$ and $P_2=\|B+D\|_2^2/m$ using any
+Gram realization of (959.1). The row marginal gives
+$\Gamma_{11}+\Gamma_{22}=1$, $\Gamma_{33}+\Gamma_{44}=1$ and
+$\Gamma_{13}+\Gamma_{24}=0$. Direct expansion shows that the
+objective equals $22-P_1-2P_2$.
+
+For orthonormal scalar row vectors $x,y\in\mathbb C^2$, take the Gram
+of the four rows
+
+$$
+ a=(x-\sqrt p\,y)/\sqrt2,\quad b=-sx/\sqrt2,\quad
+ c=(x+\sqrt p\,y)/\sqrt2,\quad d=sx/\sqrt2.
+$$
+
+Its row marginal is $I_2$. Rotating the retained rows gives blocks
+$(x,0)$ and $(\sqrt p\,y,sx)$, from which its column marginal is
+$\operatorname{diag}(1+p,1-p)$. Thus it satisfies (959.1). It has
+$P_1=P_2=0$ and attains the relaxed maximum $22$.
+
+For a physical coisometry use the same rotation, writing
+$X=(A+C)/\sqrt2$, $V=(B+D)/\sqrt2$, $Y=(C-A)/\sqrt2$ and
+$W=(D-B)/\sqrt2$. Then
+$\|V\|_2=\sqrt{mP_2/2}$ and
+$\|W-sX\|_2\le\|V\|_2+(\sqrt2/\rho)\sqrt{mP_1}$.
+For these parameters $\beta=4$, $\sqrt{2/p}<9/4$ and $s^2/p<4/3$.
+As $\beta\sqrt2/\rho<9/4$, substituting in (959.2) gives
+$\sqrt{2m-n}\le7\sqrt{m(P_1+2P_2)}$. Therefore the physical
+objective is at most $22-(2m-n)/(49m)$. $\square$
+
+The matrix $K_0$ in Corollary 959.3 is an abstract positive objective
+on the same block Gram space as (958.3). Its construction leaves open
+the exact intermediate-multiplicity optimum for the specific physical
+Petz matrices $R\mathbf E^{-1}R^{\mathsf T}$.
+
+## 追加锚（本行以下为增补区）

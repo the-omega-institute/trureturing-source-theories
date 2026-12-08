@@ -1,0 +1,22 @@
+## 959. Qubit channel Grams and a quantitative obstruction at intermediate multiplicity
+
+Let $U$ be a $2m$ by $2n$ coisometry, $1\le m\le n$. Write its
+four $m$ by $n$ blocks as $A,B,C,D$ in row order, and let $\Gamma$ be
+their normalized row Gram,
+$\Gamma_{ij}=\operatorname{Tr}(U_i U_j^*)/m$ for $(U_i)=(A,B,C,D)$.
+For a two-qubit matrix indexed by $(a,b),(a',b')$, use
+$(\operatorname{Tr}_2\Gamma)_{a,a'}=\sum_b\Gamma_{(a,b),(a',b)}$ and
+$(\operatorname{Tr}_1\Gamma)_{b,b'}=\sum_a\Gamma_{(a,b),(a,b')}$. The
+constraints $UU^*=I_{2m}$ and $U^*U\preceq I_{2n}$ give
+
+$$
+\Gamma\succeq0,\qquad \operatorname{Tr}_2\Gamma=I_2,
+\qquad \operatorname{Tr}_1\Gamma\preceq(n/m)I_2.
+\tag{959.1}
+$$
+
+For the second relation on the marginals, the normalized block trace
+of $U^*U$ is the transpose of $\operatorname{Tr}_1\Gamma$, which
+preserves the positive semidefinite order. These conditions retain all
+four blocks of the trace-dual problem of §958.
+

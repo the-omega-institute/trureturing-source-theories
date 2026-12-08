@@ -1,0 +1,63 @@
+**Theorem 959.1 (Equal multiplicities at each fixed source).** In the
+physical setting of Theorem 956.1, the supremum of
+$\|L\|_1^2/\mathcal E$ at multiplicities $(k,k)$ equals that at $(1,1)$
+for every fixed retained density $P$, including mixed densities. For
+$n\ge2m$ the quotient at fixed $P$ is exactly
+$4m/(mf+ng)$ times the maximum of $\sum_{a,b}K_{ab}\Gamma_{ab}$
+over $\Gamma\succeq0$ with $\operatorname{Tr}_2\Gamma=I_2$.
+Here $K=R\mathbf E^{-1}R^{\mathsf T}$ uses all four entries of the
+scalar tangent, with $R$ defined in the proof.
+
+*Proof.* The energy and Sylvester scaling in (956.2) applies to any
+fixed $P$. Keep all four entries of each scalar tangent $C_j$ as the
+columns of a $4$ by $3$ matrix $R$. In the $Q$ eigenbasis a diagonal
+phase choice makes $P$ real, so $R$ and the positive definite energy
+matrix $\mathbf E$ are real. Set $K=R\mathbf E^{-1}R^{\mathsf T}$.
+The trace-duality argument of (956.3), now with all four blocks,
+gives the quotient supremum as
+$4\sup_{U\ \mathrm{unitary}}\sum_{a,b}K_{ab}\Gamma_{ab}$, with
+$m=n=k$. Since $\operatorname{Tr}\Gamma=2$, both marginals in (959.1)
+are the identity. Hence $\Gamma$ is the Choi matrix, in the output
+then input ordering, of a bistochastic qubit channel. Explicitly, a
+Gram factorization gives matrices $S_i\in M_2$ such that
+$\Gamma=\sum_i\operatorname{vec}(S_i)\operatorname{vec}(S_i)^*$,
+with $\sum_i S_i S_i^*=\sum_i S_i^*S_i=I_2$.
+
+Every such qubit channel is a convex combination of unitary channels.
+To recall the argument, its action on the traceless Hermitian matrices
+is a real $3$ by $3$ matrix in the Pauli basis. A real singular value
+decomposition, with determinant signs absorbed into the diagonal,
+reduces this action to a real diagonal by pre- and post-rotations in
+$\mathrm{SO}(3)$. Both rotations are implemented by conjugation by
+qubit unitaries. In the diagonal case the channel is a signed sum of
+conjugations by the four Pauli matrices, including the identity. Its
+coefficients are the inverse transform of the diagonal eigenvalues
+under the four Pauli sign patterns. In the Choi matrix these are
+coefficients of the orthogonal rank-one projections onto the four
+normalized Pauli vectorizations, with a common factor two. Choi
+positivity makes the coefficients nonnegative, and preservation of
+the identity makes their sum one. Undo the two rotations to obtain
+the unitary mixture for the original channel.
+
+In particular $\Gamma$ is a convex combination of the row Grams of
+scalar unitaries. The maximum of its linear objective is bounded by
+the scalar unitary maximum. Conversely, repeat any scalar direction
+as $W\otimes I_k$, which multiplies the trace norm by $k$ and the
+energy by $k^2$. This gives equality for equal multiplicities.
+
+For $n\ge2m$ the column inequality in (959.1) follows from positivity
+and $\operatorname{Tr}\Gamma=2$. The same trace-dual calculation,
+using coisometries and energy normalization $Z=mf+ng$ as in (958.3),
+gives the claimed expression as an upper bound. Choose an extreme
+maximizing Gram over $\operatorname{Tr}_2\Gamma=I_2$. It has rank at
+most two. If its rank were $r\ge3$, the real dimension $r^2$ of
+Hermitian perturbations on its support would exceed the four real
+row-marginal constraints. A nonzero perturbation in their kernel
+could be added and subtracted in small multiples, keeping positivity.
+Factor an optimal Gram of rank at most two as the row Gram of four
+vectors in $\mathbb C^2$. Arranged in two block rows they make a
+$2$ by $4$ coisometry because the row marginal is the identity.
+Tensor the blocks by $I_m$ and pad the columns to $n$. Its Gram is the
+optimal one, which gives an attaining direction by the ellipsoid
+calculation of §958. $\square$
+
