@@ -1,0 +1,141 @@
+**Corollary 456.2 (physical finite local compression over a correlated suffix).**
+Fix the data of Theorem 456.1 and an exponent satisfying
+$|2/p-1|<\eta$. Define
+
+$$
+\Delta_p(\rho)=\mathcal E_p(\sqrt\rho)-\alpha_hD_{\rm rel}(\rho\Vert D),
+\qquad \tau_\pi=\operatorname{diag}(\pi_z).
+$$
+
+Let $\Delta_p^{\rm suf}$ use the actual restricted suffix strings,
+Gibbs density $\operatorname{diag}(q_z)$ and the same cap coefficient
+$\alpha_h$. At every fixed faithful $\pi$ there is $\epsilon>0$
+such that $\Delta_p(\rho_{\pi,w})\ge0$ for $R_w<\epsilon^2$.
+Within this neighborhood equality holds exactly when $\pi=q$ and
+$w=0$. Whenever the coefficient matrix of $\mathcal Q_h^\pi$ is
+positive definite, with least eigenvalue $\lambda>0$, the radius
+can be chosen so that
+
+$$
+\Delta_p(\rho_{\pi,w})
+\ge m_w\Delta_p^{\rm suf}(\tau_\pi)
++\frac{\lambda R_w}{2N_w}
+>m_w\Delta_p^{\rm suf}(\tau_\pi)
+\quad(0<R_w<\epsilon^2),\qquad m_w=\frac N{N_w}.
+\tag{456.34}
+$$
+
+*Proof.* The weighted root compression keeps the physical mass exactly.
+With $G=T/\sqrt{1+t^2}$,
+
+$$
+\begin{gathered}
+V=\operatorname{Tr}_1[(G\otimes I)\sqrt{\rho_{\pi,w}}]
+=\frac{\sqrt{1+t^2}}{\sqrt{N_w}}\operatorname{diag}(\sqrt{\pi_z}),\\
+G\otimes V=B_\pi/\sqrt{N_w},\qquad
+\operatorname{Tr}V^2=m_w=N/N_w,\qquad V^2/m_w=\tau_\pi.
+\end{gathered}
+\tag{456.35}
+$$
+
+The trace kills every off-diagonal prefix block. The resulting suffix
+is the compressed-root suffix $\tau_\pi$; the true marginal has
+entries $[N\pi_z+2|w_z|^2]/N_w$. These generally differ.
+
+At $B_\pi/\sqrt N=G\otimes\sqrt{\tau_\pi}$ the prefix energy
+vanishes, each spectator prefix trace is one, and the suffix sign
+factors cancel against the diagonal matrices. Relative entropy is
+additive against the product reference even though $\pi$ itself is
+correlated. Consequently homogeneity gives the exact identities
+
+$$
+\begin{gathered}
+\Phi_h(B_\pi)=N\Delta_p^{\rm suf}(\tau_\pi),\\
+N_w\left[\Delta_p(\rho_{\pi,w})
+-m_w\Delta_p^{\rm suf}(\tau_\pi)\right]
+=\Phi_h(B_\pi+H(w))-\Phi_h(B_\pi).
+\end{gathered}
+\tag{456.36}
+$$
+
+For completeness, the diagonal correlated suffix deficit is
+nonnegative by the actual conditional-row argument. In direction
+$j$ its energy is the sum of the one-site physical energies of
+$\pi_j(\cdot\mid u)$ with their actual row masses $\pi(u)$.
+There is no replacement by a product surrogate. Wu v1 Theorem 3.1
+and the one-site coefficient ordering
+$\alpha_p^*(2M_j)\ge\alpha_p^*(2C)=\alpha_h$ give a lower bound
+$\alpha_h\sum_{j,u}\pi(u)D_{\rm rel}(\pi_j(\cdot\mid u)\Vert q_j)$.
+Equation (456.25) applied to $\pi$ bounds this below by
+$\alpha_hD_{\rm rel}(\pi\Vert q)$. The strict one-site diagonal
+equality criterion used in Corollary 455.2 shows that a non-Gibbs
+conditional row contributes a strict gap. If every conditional
+row equals $q_j$, then $\pi_z/q_z$ is constant along every cube
+edge, hence $\pi=q$ by connectivity and normalization. Thus
+$\Delta_p^{\rm suf}(\tau_\pi)>0$ unless $\pi=q$.
+
+At a positive definite base, (456.6) and (456.36) imply (456.34)
+after shrinking $\epsilon$ so that the quartic error is at most
+$\lambda R_w/2$ and the root remains positive. This proves the
+corollary at all such bases.
+
+At the remaining base $\pi=q$, $C=L$, the Hessian has the genuine
+kernel (456.8); its semidefiniteness alone would not imply a finite
+inequality. We use the established full local Gibbs theorem,
+[Theorem 15.1 and the physical-frame identity (15.2)](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes),
+at this fixed finite $n$, cap bound $\beta$ and exponent $p$.
+To specify the transport, for a faithful density near $D$ put
+
+$$
+\begin{gathered}
+X_\rho=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)},\qquad
+\gamma_\rho=\operatorname{Tr}(DX_\rho)>0,\\
+\mathscr C|b\rangle
+=(-1)^{\sum_{i<k:\,\varepsilon_{ik}=-1}b_ib_k}|b\rangle,
+\qquad Y_\rho=\mathscr C X_\rho\mathscr C/\gamma_\rho.
+\end{gathered}
+\tag{456.37}
+$$
+
+Then $\operatorname{Tr}(DY_\rho)=1$ and
+$\|Y_\rho-I\|_{\rm op}\to0$ as $\rho\to D$.
+The unitary $\mathscr C$ commutes with $D$ and conjugates the literal
+forward-string generator to Wu's signed-Wick generator as in (15.2).
+Moreover
+
+$$
+(D^{1/(2p)}Y_\rho D^{1/(2p)})^p
+=\gamma_\rho^{-p}\mathscr C\rho\mathscr C.
+$$
+
+Thus the exact operator deficit of (15.3), including its mass
+entropy, is $\gamma_\rho^{-p}\Delta_p(\rho)$. Theorem 15.1 gives
+nonnegativity, with equality only at $Y_\rho=I$, equivalently
+$\rho=D$ after trace normalization. At this base
+$\rho_{q,w}\to D$ as $w\to0$; nonzero $w$ makes its positive
+root nondiagonal, so it cannot equal $D$. This handles the entire
+kernel as well as its transverse complement, and proves the stated
+finite local conclusion. $\square$
+
+The proof supplies an interval
+$2/(1+\eta)<p<2/(1-\eta)$ for the fixed mode count, biases and cap.
+It does not assert an unrestricted exponent result. The curvature
+estimate is uniform as a faithful correlated suffix collapses, while
+the finite amplitude radius in Corollary 456.2 may shrink with that
+suffix. Other transverse directions away from the Gibbs neighborhood,
+arbitrary amplitudes, and Wu's universal all-observable assertion
+(3.54)–(3.55), hence the unrestricted exact-time Conjecture 3.14,
+remain outside the conclusion.
+
+The Bernoulli input (456.22) is literature-attested in the cited
+Diaconis–Saloff-Coste source, with its two-state rate normalization
+translated explicitly in (456.23). Wu retains credit for the model,
+functionals, coefficient, original question and one-mode inequality.
+The exact correlated matrix, all-ratio comparison, quantitative margin,
+saturation cancellation and local–global argument here are repo-derived
+from `wu-correlated-suffix-uniform-exponent-proof.txt` and the pinned
+predecessors. This ordinary mathematical exposition was prepared by
+Codex using the Theory writing and ingest conventions. It introduces
+no claim of independent review, exhaustive literature priority,
+Lean/kernel verification, frozen membership or official acceptance.
+

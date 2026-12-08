@@ -1,0 +1,18 @@
+# Wu cubic signed cold spectral transfer, continuation VIII — a uniform exponent interval over correlated suffixes
+
+This continuation follows §§453–455 of
+[Continuation VII](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VII.md)
+at Theory revision `8776ef3814c8e4e5b57ff87e72a6e88e82af4915`.
+It extends the product-suffix curvature result to correlated suffix laws
+on a fixed interval of exponents about $p=2$.
+
+The original motivation, physical functionals and proposed coefficient are
+Jinsong Wu's *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Remark 3.15 and (3.54)–(3.55)](https://arxiv.org/abs/2610.33686v1).
+We prove a neighborhood of the quadratic exponent for one active first mode's
+entire complex coherence array over an arbitrary faithful diagonal suffix,
+including correlated suffixes approaching the boundary of their simplex.
+The exponent interval depends on the fixed finite system. The finite
+compression consequence is local at each faithful base.
+
