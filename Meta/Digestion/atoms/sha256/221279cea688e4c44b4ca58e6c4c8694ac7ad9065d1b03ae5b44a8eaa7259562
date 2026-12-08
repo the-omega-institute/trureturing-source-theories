@@ -1,0 +1,4 @@
+**Corollary 918.2 (Finite-dimensional detection of strict excess at a loss floor).** Fix $\kappa,K_0,\delta,q,\eta>0$ with the data in Theorem 918.1. Suppose along a sequence $r,s\to0$ one has $\Delta\ge\delta$ and $\|A-R\|_1^2/\Delta\ge q+\eta$. Then the same physically compressed chart with environment dimension bounded in terms of $\kappa,K_0,\delta,q,\eta$ has score strictly greater than $q+\eta/2$ eventually. The compressed sources may retain arbitrary source coherence on the kept space, and $\mathcal C_j$ uses the same reference for all source labels.
+
+*Proof.* Choose $a>0$ with $(\sqrt{q+\eta}-a)^2>q+\eta/2$ and $a<\sqrt{q+\eta}$. Fix $j$ sufficiently large that $C j^{-1}<a\sqrt\delta/2$. Then for sufficiently small $r$ the additional $C\sqrt r$ also costs at most $a\sqrt\delta/2$. Apply Theorem 918.1 and use $n\le\lfloor1/\kappa\rfloor$. $\square$
+
