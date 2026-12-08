@@ -1,0 +1,38 @@
+**Corollary 85.3 (Conditional pair-exponent attainment).** Fix $h\in(0,1]$, fixed independent allowed Borel priors, and any true-supply sequence with $B=o(T)$. If the choices in (85.5) and (85.8) satisfy
+
+$$
+\varepsilon_0^2,\ \varepsilon_1^2,\ U,\ X
+\le e^{-ET+o(T)},\qquad E=E_{\rm pair}(h),
+\tag{85.14}
+$$
+
+then the actual test (85.9) has equal-weight Bayes error at most $e^{-ET+o(T)}$, and
+
+$$
+F_{A_0,A_1}(e^{-sT})\le e^{-(E+s)T+o(T)}
+\qquad(s\ge0),
+\tag{85.15}
+$$
+
+with a remainder independent of $s$.
+
+**Proof.** Equations (85.11)–(85.12) give both conclusions; the fixed number of summed terms costs only $O(1)$ in the logarithm. $\square$
+
+For any fixed $\gamma>0$, either tail bound supplies $\varepsilon_i^2\le e^{-\gamma T+O(1)}$ if, eventually with fixed positive slack,
+
+$$
+\frac{n_i+1}{T}>
+\min_{0<y\le1}\frac{\gamma+\kappa_i y^2}{4y}
+=\begin{cases}
+\frac12\sqrt{\kappa_i\gamma},&\gamma\le\kappa_i,\\
+(\gamma+\kappa_i)/4,&\gamma\ge\kappa_i.
+\end{cases}
+\tag{85.16}
+$$
+
+Thus $\gamma=E$ ensures the amplitude conditions in (85.14). The ridge budget $U$ and weighted physical cross sum $X$, including every $(1-\rho_z)^{-1}$ penalty, remain to be controlled. The amplitude cutoff (85.16) is not a claim about the node count needed for trace-accurate positive quadrature in Theorem 84.2.
+
+For both full physical Haar priors, if (85.14) is established, the Loewner comparison in base §14 transfers the same effect's errors to worst conditional error at most $C_h(T+1)\mathcal D$. Conversely (84.26), $K\ge\operatorname{Tr}(A_0A_1)/2$, and $R_{\rm Bayes}^*\ge K/2$ give the matching lower exponent $E$ when $B=o(T)$. Hence exact Haar Bayes and full-family minimax exponent $E$ would follow conditionally; no such general equality is proved here.
+
+In particular, (85.14) has not been established for **every** prescribed fixed $h\in(0,1]$, **every** pair of fixed independent allowed Borel priors, and **every** positive-length true-supply sequence with $B=o(T)$. The universal band (84.28), for every $0<s<E_{\rm pair}(h)$ with its required uniform remainder and physical attainment, remains unresolved, including general fixed full Haar. A sequence-specific certificate yields only its corresponding remainder; stronger uniformity requires uniform bounds in (85.14). Singular fixed priors need not have a density lower bound. The finite theorem also allows moving priors and positive-density block counts, but supplies no universal asymptotic conclusion for them. No counterexample or harmful weighted common mode has been produced. The genuinely weighted linear-rank obstruction of Theorem 84.3 and Corollary 84.5, and the full node-Gram obstruction of Theorem 84.6, retain their force; they do not estimate $X$. Small rank, linear-size quadrature, or entrywise pair overlaps alone do not establish (85.14).
+

@@ -1,0 +1,63 @@
+**Lemma 85.1 (Squared physical amplitude tails).** For every $0<y\le1$ and every allowed Borel prior,
+
+$$
+\varepsilon_i^2\le
+\frac{4\exp\{\kappa_iTy^2-4(n_i+1)y\}}{(1-e^{-2y})^2}.
+\tag{85.3}
+$$
+
+If each positive-mass component has uniform angular measure, with its original mass, then Parseval gives the exact identity and sharper bound
+
+$$
+\varepsilon_i^2
+=\sum_o w_{i,o}\sum_{|k|>n_i}\sum_z\|\widehat v_{i,o,z,k}\|^2
+\le\frac{2\exp\{\kappa_iTy^2-4(n_i+1)y\}}{1-e^{-4y}}.
+\tag{85.4}
+$$
+
+Both bounds are uniform in the number and lengths of true blocks, without an endpoint-count factor.
+
+**Proof.** Apply (84.4) to $V_{i,o}(t)=\bigoplus_zv_{i,o,z}(t)$, whose holomorphic norm is at most $e^{\kappa_iTy^2/2}$. For $k>0$ shift its coefficient contour downward, and for $k<0$ upward. The period-$\pi$ holomorphic roots checked in Theorem 84.1 give
+
+$$
+\sum_z\|\widehat v_{i,o,z,k}\|^2
+\le e^{\kappa_iTy^2-4|k|y}.
+$$
+
+The triangle inequality and two geometric tails bound the uniform remainder norm by $2e^{\kappa_iTy^2/2-2(n_i+1)y}/(1-e^{-2y})$. Integrate its square against each original subprobability measure and sum their masses to obtain (85.3). For uniform angular measures use Parseval before summing the geometric tails, obtaining (85.4). $\square$
+
+Use the real orthonormal trigonometric vector
+
+$$
+c_n(t)=(1,\sqrt2\cos2t,\sqrt2\sin2t,\ldots,
+\sqrt2\cos2nt,\sqrt2\sin2nt)^{\mathsf T}.
+$$
+
+Let $V_{i,o,z}$ have columns $\widehat v_0$, $\sqrt2\operatorname{Re}\widehat v_k$, $-\sqrt2\operatorname{Im}\widehat v_k$ for $1\le k\le n_i$, so $w_{i,o,z}=V_{i,o,z}c_{n_i}$. Concatenate these matrices over $o$ to form $V_{i,z}$, and put
+
+$$
+S_i=\bigoplus_o\int c_{n_i}(t)c_{n_i}(t)^{\mathsf T}\,d\nu_{i,o}(t),
+\qquad L_iL_i^{\mathsf T}=S_i,\qquad Q_{i,z}=V_{i,z}L_i.
+\tag{85.5}
+$$
+
+Any real factor is allowed, including a rectangular factor deleting exact zero eigenvalues. No inverse moment matrix is needed. Exactly,
+
+$$
+A_i^{(n)}:=\bigoplus_zQ_{i,z}Q_{i,z}^{\mathsf T}
+=\bigoplus_z\sum_o\int w_{i,o,z}(t)w_{i,o,z}(t)^{\mathsf T}\,d\nu_{i,o}(t).
+\tag{85.6}
+$$
+
+For component-Haar priors $S_i=\bigoplus_o w_{i,o}I$, retaining the orientation masses $1/2$ before merging. The physical cross kernel is exactly
+
+$$
+\langle v_{0,o,z}(t),v_{1,o',z}(u)\rangle
+=3^{-B}\prod_b
+\bigl(G(M_{0,o}(t),M_{h,o'}(u))^{\ell_b}\bigr)_{i_bj_b},
+\qquad G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+\tag{85.7}
+$$
+
+Integrating this kernel against the real Fourier basis, and multiplying by $L_0^{\mathsf T},L_1$, gives $Q_{0,z}^{\mathsf T}Q_{1,z}$; the same-class kernel gives $Q_{i,z}^{\mathsf T}Q_{i,z}$. These are weighted physical integrals with their endpoint masses.
+

@@ -1,0 +1,28 @@
+### 85.1. Physical Fourier columns with the original prior weights
+
+Retain (84.1)–(84.3): $\delta_0=0$, $\delta_1=h\in(0,1]$, both physical orientations, and the merged alternative circle at $h=1$. The tensors are $\sqrt{M_{ij}}\,|i\rangle\langle j|$ with column transitions; the length-one injectivity and parent-gap lower bound $41/81$ remain the inputs of [base §1][85-base]. Every true block length is positive, $T=\sum_b\ell_b$, and one frame is shared throughout the true supply. Let $\nu_{i,o}$ be the restriction of the original class-$i$ prior to component $o$, with mass $w_{i,o}$ and $\sum_o w_{i,o}=1$. Atoms, singular measures and zero component masses are allowed. In the original endpoint sector $z=((i_b,j_b))_b$,
+
+$$
+\begin{aligned}
+v_{i,o,z}(t)[\omega]&=3^{-B/2}\prod_{\text{edges of }\omega}
+\sqrt{M_{\delta_i,o}(t)_{x_kx_{k-1}}},\\
+\|v_{i,o,z}(t)\|^2&=3^{-B}\prod_b
+\bigl(M_{\delta_i,o}(t)^{\ell_b}\bigr)_{i_bj_b},\\
+A_i&=\bigoplus_z\sum_o\int v_{i,o,z}(t)v_{i,o,z}(t)^{\mathsf T}\,d\nu_{i,o}(t).
+\end{aligned}
+\tag{85.1}
+$$
+
+Thus $\operatorname{Tr}A_i=1$. No bridge or endpoint sector is normalized. For integers $n_i\ge0$, define the physical vector coefficients and their partial sums by
+
+$$
+\widehat v_{i,o,z,k}=\frac1\pi\int_0^\pi v_{i,o,z}(t)e^{-2ikt}\,dt,
+\qquad
+w_{i,o,z}(t)=\sum_{|k|\le n_i}\widehat v_{i,o,z,k}e^{2ikt},
+\qquad
+\varepsilon_i^2=\sum_{o,z}\int\|v_{i,o,z}(t)-w_{i,o,z}(t)\|^2\,d\nu_{i,o}(t).
+\tag{85.2}
+$$
+
+The vectors $w(t)$ are real for real $t$. Set $\kappa_i=r^2(1+\delta_i)^2\sinh(2)^2/(2a)$, as in Theorem 84.1.
+
