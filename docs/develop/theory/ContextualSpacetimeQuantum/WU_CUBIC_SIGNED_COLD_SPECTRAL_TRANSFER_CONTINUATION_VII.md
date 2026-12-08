@@ -2966,3 +2966,181 @@ The example identifies the cubic contribution that any such bound
 must accommodate near this prefix reset.
 
 ## 追加锚（本行以下为增补区）
+
+## 450. The nonquadratic signed prefix remainder on faithful root bands
+
+Use the jumps and physical energies (447.1)–(447.2), with arbitrary
+finite nonnegative temperatures and pair signs. Fix an initial prefix
+$U$ and its complement $W$. Write $G=sqrt{D_U}$ and fix a faithful
+suffix density $\tau$. Let $Y=G\otimes\sqrt\tau$. For Hermitian $H$
+satisfying $\operatorname{Tr}_U[(G\otimes I)H]=0$, put
+$u=\|H\|_2$, $b=(1+u^2)^{-1}$ and $\rho=b(Y+H)^2$. For sufficiently
+small $u$, the actual prefix root compression of $\rho$ has weight
+$b$ and reduced state $\tau$.
+
+**Theorem 450.1 (Even exponent dependence of the signed higher remainder).**
+Fix $0<a_0<1$ and a positive lower bound $\lambda$ for the minimum
+eigenvalue of $Y$. At fixed matrix dimension, let $a=2/p-1$,
+$|a|\le a_0$, and $u\le\lambda/4$. With $A_p(H)$ the quadratic
+Taylor term of the unnormalized physical energy at $Y$, one has
+
+$$
+\left|(1+u^2)\left[\sum_i E_{i,p}(\rho)
+                   -b\sum_{j\in W}E^W_{j,p}(\tau)\right]-A_p(H)\right|
+   \le C a^2 u^3 .
+\tag{450.1}
+$$
+
+The constant depends only on the dimension, $\lambda$ and $a_0$.
+The entropy $D(\rho\Vert D)$ has the following compatible estimate.
+Set $\alpha_p=c_p g_p(\beta)/\beta$ at $\beta=\max_i t_i$, with its
+continuous value at zero. Let $B(H)$ be the quadratic Taylor term
+of the mass-corrected entropy at $Y$. Then
+
+$$
+(1+u^2)\left[\sum_i E_{i,p}(\rho)-\alpha_p D(\rho\Vert D)\right]
+\ge \delta_p + A_p(H)-\alpha_p B(H)
+         -C' (a^2+\alpha_p)u^3 ,
+\tag{450.2}
+$$
+
+where $\delta_p=\sum_{j\in W}E^W_{j,p}(\tau)-
+\alpha_p D(\tau\Vert D_W)$. Here $C'$ may also depend on
+$\|\log D_W\|$. The exponent order in (450.1) and the
+order in $u$ are achieved jointly along the path of Proposition 449.1.
+
+*Proof.* Define the homogeneous energy $\mathcal E_p(X)$ by (447.2)
+with $\rho=X^2$ and with the complement term
+$\operatorname{Tr}X^2(I-Q_i)$, so it is quadratic under scalar
+multiplication of $X$. Define the mass-corrected entropy by
+
+$$
+\mathcal U(X)=\operatorname{Tr}X^2(2\log X-\log D)
+            -\operatorname{Tr}X^2\log\operatorname{Tr}X^2.
+$$
+
+At $Y$ the prefix energies vanish because each prefix mode is in
+its Gibbs density. Each suffix jump is a product of a prefix
+diagonal sign and the suffix jump. Since the sign commutes with $G$
+and squares to one, every mixed trace of the suffix energy contracts
+on the prefix to $\operatorname{Tr}G^2=1$. Thus $\mathcal E_p(Y)$ is
+the suffix energy and $\mathcal U(Y)=D(\tau\Vert D_W)$.
+
+The first derivative of each prefix energy vanishes, because it is
+nonnegative on positive roots and achieves zero at $Y$. To see
+nonnegativity, expand in an eigenbasis of $X$ and apply weighted
+arithmetic–geometric mean to the two mixed powers on each matrix
+element of the jump. Their sum is at most $x_i^2+q x_j^2$ for
+root eigenvalues $x_i,x_j$ and thermal weight $q$. Summing the
+occupation contributions gives the claim. For each
+suffix term, use the diagonal basis of $G$ with eigenvalues $g_i$.
+Only diagonal prefix blocks $H_{ii}$ contribute to a linear trace,
+because $Y$ and the suffix jump are block diagonal in that basis.
+The diagonal blocks of the differential of $X^r$ are
+$g_i^{r-1}d(X^r)_{\sqrt\tau}[H_{ii}]$. In the first mixed trace,
+the other power has exponent $2-r$ and contributes $g_i^{2-r}$.
+Both sign factors multiply to one, so the net scalar coefficient
+of the linear functional on $H_{ii}$ is $g_i$. The second mixed
+trace and the occupation terms have the same contraction. Their
+derivatives vanish because $\sum_i g_i H_{ii}=0$. Likewise,
+$2\log Y-\log D=I\otimes(\log\tau-\log D_W)$ and
+$\operatorname{Tr}Y^2=1$. Differentiating the two log trace terms
+and the linear potential gives zero, again by the same contraction.
+This proves the two first derivative assertions.
+
+For a Hilbert–Schmidt unit Hermitian transverse direction $K$,
+complexify
+$F(a,z)=\mathcal E_{2/(1+a)}(Y+zK)$ using principal powers.
+Choose $a_0<r<1$ and $R=\lambda/2$. On $|z|\le R$ the Hermitian
+part of $Y+zK$ is at least $\lambda I/2$, so its principal logarithm
+exists and is uniformly bounded. Indeed the log resolvent formula
+gives $\|\log(Y+zK)-\log Y\|\le\log2$ by integrating
+$|z|/[(s+\lambda-R)(s+\lambda)]$. The remaining powers in the
+energy have exponents $1\pm a$, thermal weights $q_i^{(1\pm a)/2}$,
+and prefactor $2/(1-a^2)$. The two thermal weights have modulus
+at most one for $|a|\le r$, and the jumps have operator norm at
+most one. The resulting holomorphic function has an absolute
+bound $M$ on the indicated polydisk in terms of dimension,
+$\lambda$ and $r$.
+
+The symmetry exchanging the two mixed traces makes $F$ even in
+$a$. At $a=0$ the signed energy is exactly quadratic in the root
+by Theorem 448.1. For $F(a,z)=\sum_{j,k} c_{jk}a^jz^k$, Cauchy's
+estimate gives $|c_{jk}|\le M r^{-j}R^{-k}$. For all $k\ge3$ the only
+possibly nonzero $j$ are even and at least two. Therefore, for
+$z=u\le R/2$, the sum of those terms is at most
+
+$$
+M\frac{a^2}{r^2-a^2}\frac{(u/R)^3}{1-u/R}.
+$$
+
+This proves (450.1) with the exact quadratic term. The entropy
+is holomorphic on the same $z$ disk because
+$\operatorname{Tr}(Y+zK)^2=1+z^2$. Its principal scalar logarithm
+is regular on that disk. For the prefix,
+each factor's smallest Gibbs mass is at least $\lambda^2$ since
+$\lambda_{\min}(Y)^2=\lambda_{\min}(D_U)\lambda_{\min}(\tau)$.
+The suffix potential contributes $\|\log D_W\|$ to the uniform
+entropy bound on the disk. Cauchy's estimate bounds the higher entropy terms
+by $C'u^3$. Homogeneity of the physical energy and of the
+mass-corrected entropy gives (450.2) after multiplying by $1+u^2$.
+
+The cubic coefficient in §449 is $2(1-a_1)(2^{-a_1}-2^{a_1-2})$
+with $a_1=1+a$. Its leading term at $a=0$ is $2(\log2)a^2$.
+The transverse direction of that path has $u=\sqrt{5/10}|s|$ in
+the unnormalized state, and the energies in (449.1) differ from
+the present unnormalized energies by the constant factor ten.
+Thus this coefficient yields a nonzero limit of the suitably
+normalized cubic coefficient. The same two-variable Cauchy
+estimate bounds the degree at least four terms by $O(a^2u^4)$,
+which gives sharp orders in the simultaneous limit. $\square$
+
+**Proposition 450.2 (Explicit signed positive-deficit neighborhood).**
+For the two-mode model of Proposition 449.1, let
+$Y=\operatorname{diag}(1,1,2,2)/\sqrt{10}$ and $p=4$. For every
+Hermitian prefix-transverse $H$ with $\|H\|_2\le1/16000$, the
+actual signed deficit in (450.2) is strictly greater than $1/20$.
+
+*Proof.* In the proof of Theorem 450.1 use $R=1/(2\sqrt{10})$
+and $r=3/4$. Then $\|\log(Y+zK)\|\le L=\log(2\sqrt{10})$.
+On the complex disks $\|Y+zK\|\le3/2$, so the physical two-mode
+energy has modulus at most
+
+$$
+M=\frac{16}{1-r^2}\left(\frac94+2e^{4L}\right)=\frac{819776}{7}.
+$$
+
+Indeed each trace is bounded by four times the operator norm of
+its integrand. The occupation weight matrix $Q_i+q_i(I-Q_i)$ is
+a contraction, and each mixed trace product has norm at most
+$e^{4L}$. There are two modes and $c_p$ has modulus at most
+$2/(1-r^2)$. The entropy has modulus at most
+$N=9(2L+\log25)+1=27\log10+1<64$ on the same $z$ disk.
+Here $|1+z^2|\le41/40$ and
+$|\log(1+z^2)|\le1/39$ bound the mass correction by one.
+
+At the reset the entropy is $\log(5/4)$ and the energy is at least
+its value $1/5$ at exponent two by the scalar power comparison
+in §447. The sharp coefficient satisfies $\alpha_4\le1/2$,
+as follows from $\coth x\ge1/x$ in its hyperbolic-sine formula.
+The reset deficit is therefore greater than $7/80$ by
+$\log(1+x)<x-x^2/2+x^3/3$ at $x=1/4$.
+The first variation is zero. Summing Cauchy's bound for all
+terms of degree at least two at $p=4$ gives a deficit loss at most
+$2(M+N/2)\|H\|_2^2/R^2$. Here $M+N/2<118000$, so for the
+stated radius the loss is less than $59/1600$ and the
+unnormalized deficit is greater than $81/1600$. Since
+$1+\|H\|_2^2<81/80$, the normalized deficit is greater than $1/20$.
+
+These directions include
+$H=s\sigma_x\otimes(I+\sigma_x)/(2\sqrt2)$, where $\sigma_x$
+is the qubit bit-flip matrix. It is transverse and has
+$\|H\|_2=|s|$. For this direction, the quadratic formula (448.2)
+gives a difference of $4s^2/[5(1+s^2)]$ between signed and unsigned
+second-mode energies at $p=2$. Indeed the signed jump replaces
+the difference $(I+\sigma_x)e-r_2 e(I+\sigma_x)$ by the corresponding
+sum after factoring the first-mode matrices, and the cross term
+of their squared norms gives this difference at $r_2=1/2$.
+$\square$
+
+## 追加锚（本行以下为增补区）

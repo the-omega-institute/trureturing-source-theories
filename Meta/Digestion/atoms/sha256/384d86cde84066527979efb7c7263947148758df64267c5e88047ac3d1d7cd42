@@ -1,0 +1,11 @@
+## 450. The nonquadratic signed prefix remainder on faithful root bands
+
+Use the jumps and physical energies (447.1)–(447.2), with arbitrary
+finite nonnegative temperatures and pair signs. Fix an initial prefix
+$U$ and its complement $W$. Write $G=sqrt{D_U}$ and fix a faithful
+suffix density $\tau$. Let $Y=G\otimes\sqrt\tau$. For Hermitian $H$
+satisfying $\operatorname{Tr}_U[(G\otimes I)H]=0$, put
+$u=\|H\|_2$, $b=(1+u^2)^{-1}$ and $\rho=b(Y+H)^2$. For sufficiently
+small $u$, the actual prefix root compression of $\rho$ has weight
+$b$ and reduced state $\tau$.
+
